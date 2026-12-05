@@ -2,8 +2,8 @@
 
 我々の論文（`structured-latex/content/`）と先行研究の対応を、論文ごとに1ファイルで整理する。
 目的は、(−) セクター（全スピン反転 ε の固有値 −1 の側）の `V^{(−)}` の対角化と転送行列 `W` の全固有値を本文へ足し、
-Kaufman と Schultz–Mattis–Lieb の方法と我々の論文が対応するようにする作業（`docs/tasks/lean-end-to-end-runbook.md` の
-「(−) セクターと全固有値の段」）の材料にすることである。
+Kaufman と Schultz–Mattis–Lieb の方法と我々の論文が対応するようにする作業
+（[minus-sector-full-spectrum-runbook.md](../tasks/minus-sector-full-spectrum-runbook.md)）の材料にすることである。
 
 | ファイル | 論文 | 本文をどこから読んだか |
 | --- | --- | --- |
