@@ -335,10 +335,10 @@ cd lean
   置換行列 `permMat`）は、`PartitionFunction/ProjectionAndJordanWigner/ClaimV1RestrictionToEigenspaces.lean`,
   `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonIsRealSymmetric.lean`, `NecSuf/PermMatrix.lean` へ移した。
   同じとき `NecSuf/PermMatrix.lean` へ移した成分の絶対値 `absVec` の側は、今は形式化の記録（`NecSuf/EvenSectorUpperBound.lean`・`NecSuf/PermSector.lean`）と、その特殊化を述べる導出 `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean` だけが使う（`RoutesNotAdopted/MinusSector/` の具体版は本文の具体版 `real_bilinear_value_at_most_value_at_absolute_vector` を使う）。
-  境界項の符号を引数に持つ一般形（`H1 M η`, `V1pm`, `V1pmHalf`, `V1pmUnits`, `V1pmHalfUnits`,
-  `V1pmFromDefinition`, `epsProj M η`）は、これらの記録と整数運動量の経路のために補助として残し、
+  境界項の符号を引数に持つ一般形（`H1 M η`, `V1pm`, `V1pmHalf`, `V1pmHalfUnits`,
+  `epsProj M η`）は、これらの記録と整数運動量の経路のために補助として残し、
   本文のラベルに対応する (+) の定義・主張（`H1plus`, `V1plus`, `V1plusHalf`, `epsProjPlus` ほか）は
-  その `η` を固定した場合と定義から一致する（`H1plus_eq_H1`, `V1plus_eq_V1pm`, `V1plusHalf_eq_V1pmHalf`,
+  その `η` を固定した場合と定義から一致する（`V1plus_eq_V1pm`, `V1plusHalf_eq_V1pmHalf`,
   `epsProjPlus_eq_epsProj`）。
 - **どの章のゴールの主張からも使われない 5 主張は本文から参照用ノートへ退避してある（2026-10-31）。**
   `def_eigenspaces_of_epsilon`, `epsilon_action_eigenvalues_are_signs`,
@@ -816,10 +816,10 @@ Lean も同じ構成にしてある。
 | `Ising2D.V1PauliForm M K1` | `first_transfer_matrix_pauli_form` の右辺 `exp(K_1∑σ^z_mσ^z_{m+1})`（`K1 : ℂ` の一般の値。定義ではなく式の名前） |
 | `Ising2D.V2PauliForm M s2 K2star` | `second_transfer_matrix_pauli_form` の右辺 `(2s_2)^{M/2}exp(K_2^*∑σ^x_m)`（`s2`, `K2star` は独立な引数） |
 | `Ising2D.V2FromJordanWigner` / `Ising2D.V2H2Form` | `V2_in_Z_Y` / `V2_exponential_representation` の右辺（同上） |
-| `Ising2D.V1plus M K1` / `V1plusUnits` | `V_1^{(+)}`（`def_V1_plus`）とその単元。`V_1` とは別の行列 |
+| `Ising2D.V1plus M K1` | `V_1^{(+)}`（`def_V1_plus`）。`V_1` とは別の行列 |
 | `Ising2D.V1plusHalf M K1` / `V1plusHalfUnits` | `(V_1^{(+)})^{1/2}`（`def_V1_plus_square_root`、`PartitionFunction/ProjectionAndJordanWigner/DefinitionV1PlusSquareRoot.lean`）とその単元 |
 | `Ising2D.VPlusOfTransfer M K1 K2` | `V^{(+)} = (V_1^{(+)})^{1/2}V_2(V_1^{(+)})^{1/2}`（`def_V_plus`。`V_2` は `def_transfer_matrix` の `V_2`） |
-| `Ising2D.V1pm M K1 η` / `V1pmHalf` / `V1pmUnits` / `V1pmHalfUnits` / `V1pmFromDefinition` | 境界項の係数を `η` にした補助の一般形（`η = -1` が `(+)`）。整数運動量の経路と退避した `(−)` セクターの形式化の記録が使う |
+| `Ising2D.V1pm M K1 η` / `V1pmHalf` / `V1pmHalfUnits` | 境界項の係数を `η` にした補助の一般形（`η = -1` が `(+)`）。整数運動量の経路と退避した `(−)` セクターの形式化の記録が使う |
 | `Ising2D.V2H2FormUnits` | `V2H2Form` の単元 |
 | `Ising2D.V2Units` | `def_transfer_matrix` の `V_2` の単元（`K_2 > 0`） |
 
@@ -827,6 +827,7 @@ Lean も同じ構成にしてある。
 `V2pauli → V2PauliForm`, 旧 `V1 → V1pm`, `V1half → V1pmHalf`, `V1Units → V1pmUnits`,
 `V1halfUnits → V1pmHalfUnits`, `V1FromDefinition → V1pmFromDefinition`, 旧 `V2 → V2H2Form`,
 `V2Units → V2H2FormUnits`（これらを名前に含む定理も同じ規則で改名した）。
+このうち `V1pmUnits`・`V1pmFromDefinition` と、下の `V1plusUnits` は、どこからも使われない補助だったので 2026-12-05 に消した。
 (−) セクターの退避（同日）に伴う変更: `(+)` の定義 `H1plus` / `V1plus` / `V1plusUnits` /
 `V1plusHalf` / `V1plusHalfUnits` / `VPlusOfTransfer` / `epsProjPlus` を新設し、
 `V1plusHalf_mul_V2_mul_V1plusHalf → VPlusOfTransfer_eq_VPlus`、
@@ -1005,15 +1006,15 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.V1plus` | `V_1^{(+)}` の有限和を省略しない定義 | `def_V1_plus` |
 | `Ising2D.V1plus_exponential_representation` | `V_1^{(+)}=\exp(iK_1H_1^{(+)})` | `V1_plus_exponential_representation` |
 | `Ising2D.V1plusHalf` | `(V_1^{(+)})^{1/2} := \exp((i/2)K_1H_1^{(+)})` | `def_V1_plus_square_root` |
-| `Ising2D.V1pmFromDefinition` / `V1pm` / `V1pmHalf` / `V1pm_exponential_representation` | 上の 3 つの、境界項の係数を `η` にした補助の一般形 | （補助。整数運動量の経路と退避した `(−)` セクターの記録が使う） |
+| `Ising2D.V1pm` / `V1pmHalf` | 上の `V1plus`・`V1plusHalf` の、境界項の係数を `η` にした補助の一般形 | （補助。整数運動量の経路と退避した `(−)` セクターの記録が使う） |
 | `Ising2D.V2FromJordanWigner` | `V2_in_Z_Y` の右辺 `(2s_2)^{M/2}\exp(iK_2^*\sum_m Z_mY_m)`（`s2`, `K2star` は独立な引数） | `V2_in_Z_Y` |
 | `Ising2D.V2H2Form` / `Ising2D.V2FromJordanWigner_eq_V2H2Form` | `V2_exponential_representation` の右辺 `(2s_2)^{M/2}\exp(iK_2^*H_2)`（同上） | `V2_exponential_representation` |
 | `Ising2D.V2_in_Z_Y` / `Ising2D.V2_exponential_representation` | **`def_transfer_matrix` の `V_2` について** `V_2 = (2s_2)^{M/2}\exp(iK_2^*\sum_m Z_mY_m) = (2s_2)^{M/2}\exp(iK_2^*H_2)`（`s_2 = \sinh 2K_2`, `K_2^*`、`K_2 > 0`） | `V2_in_Z_Y` / `V2_exponential_representation` |
 | `Ising2D.V1_plus_square_root_property` | `((V_1^{(+)})^{1/2})^2 = V_1^{(+)}` | `V1_plus_square_root_property` |
 | `Ising2D.V1pmHalf_sq` | 上の補助の一般形 | （補助） |
 | `Ising2D.matExpUnits` / `smulUnits` | `exp X` と 0 でないスカラー倍の可逆性 | 補助（原文は暗黙に可逆性を使用） |
-| `Ising2D.V1plusUnits` / `V1plusHalfUnits` / `V2H2FormUnits` | `V_1^{(+)}`, `(V_1^{(+)})^{1/2}`, `V2H2Form` を単元 `(TensorPow M)ˣ` として（`V1pmUnits` / `V1pmHalfUnits` は補助の一般形） | 同上（`V2H2Form` には `s_2 > 0` が要る） |
-| `Ising2D.isUnit_V1plus` / `isUnit_V1plusHalf` / `isUnit_V2H2Form` | 上記の `IsUnit` 版 | 同上（`Ising2D.isUnit_V1plusHalf` は `V1_plus_half_invertible`） |
+| `Ising2D.V1plusHalfUnits` / `V2H2FormUnits` | `(V_1^{(+)})^{1/2}`, `V2H2Form` を単元 `(TensorPow M)ˣ` として（`V1pmHalfUnits` は補助の一般形） | 同上（`V2H2Form` には `s_2 > 0` が要る） |
+| `Ising2D.isUnit_V1plusHalf` | `V1plusHalfUnits` の `IsUnit` 版 | `V1_plus_half_invertible` |
 | `Ising2D.V2Units` / `Ising2D.isUnit_V2` / `Ising2D.V2Units_inv_val` | **`def_transfer_matrix` の `V_2`** の単元と可逆性と逆元 `(a^{-1})_ℂ exp(-Y)`（`K_2 > 0`。人手の二つの鎖 `V2_mul_V2Inv`・`V2Inv_mul_V2` から作る。`EigenvalueProblem/ReductionToATheta/DefinitionVPlus.lean`） | `V2_invertible` |
 | `Ising2D.H1JordanWigner` / `sum_sigmaZ_sigmaZ_eq_jordanWigner` / `V1PauliForm_eq_jordanWigner` / `V1_in_Z_Y_epsilon` | `V_1 = exp(iK_1(Y_1Z_2+⋯+Y_{M-1}Z_M-εY_MZ_1))`（最後が `def_transfer_matrix` の `V_1` について） | `V1_in_Z_Y_epsilon` |
 | `Ising2D.TConj` | `T_g : X ↦ g X g⁻¹` を **ℂ-代数自己同型**として | `def_T_g` |

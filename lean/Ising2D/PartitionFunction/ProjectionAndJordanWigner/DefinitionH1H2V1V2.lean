@@ -33,12 +33,12 @@
 
 人手の本文は `(+)` セクターの `H_1^{(+)}`, `V_1^{(+)}` だけを定義する（`(−)` セクターは参照用ノート
 `structured-latex/notes/minus_sector_not_adopted.ts` へ退避済み）。Lean では、境界項の係数を
-引数 `η` に持たせた一般形 `H1 M η` / `V1pm M K1 η` / `V1pmHalf M K1 η` / `V1pmUnits` /
-`V1pmHalfUnits` / `V1pmFromDefinition` を**補助**として残す。`η = -1` が `(+)`、`η = +1` が `(−)` である。
+引数 `η` に持たせた一般形 `H1 M η` / `V1pm M K1 η` / `V1pmHalf M K1 η` /
+`V1pmHalfUnits` を**補助**として残す。`η = -1` が `(+)`、`η = +1` が `(−)` である。
 一般形を使うのは、形式化の記録として残した整数運動量の経路（章 008・009）と `(−)` セクターの議論
 （章 010 の旧セクター分解・章 019）、および両符号に共通な計算（`H1_transpose` など）である。
-人手のラベルに対応する `(+)` の定義は `H1plus` / `V1plus` / `V1plusUnits` で、
-一般形との一致 `H1plus_eq_H1` / `V1plus_eq_V1pm` は定義からただちに従う（`rfl`）。
+人手のラベルに対応する `(+)` の定義は `H1plus` / `V1plus` で、
+一般形との一致 `V1plus_eq_V1pm` は定義からただちに従う（`rfl`）。
 
 ## 形式化の方針
 
@@ -163,9 +163,6 @@ theorem lastSign_of_last {η : ℂ} {m : Fin M} (h : (m : ℕ) + 1 = M) : lastSi
 theorem lastSign_of_not_last {η : ℂ} {m : Fin M} (h : (m : ℕ) + 1 ≠ M) : lastSign η m = 1 := by
   simp [lastSign, h]
 
-theorem lastSign_one (m : Fin M) : lastSign 1 m = 1 := by
-  rw [lastSign]; split <;> rfl
-
 /-! ## `H_1^{(+)}` と `H_2` -/
 
 /-- **人手本文 `def_H1_plus` の `H_1^{(+)} = Y_1 Z_2 + Y_2 Z_3 + ⋯ + Y_{M-1} Z_M - Y_M Z_1`**。
@@ -176,9 +173,6 @@ noncomputable def H1plus (M : ℕ) : TensorPow M :=
 /-- 補助: 境界項の係数を一般の `η` にした `∑_m lastSign η m • Y_m Z_{m+1}`（`H1plus` は `η = -1`）。 -/
 noncomputable def H1 (M : ℕ) (η : ℂ) : TensorPow M :=
   ∑ m : Fin M, lastSign η m • (Y m * Z (nextSite m))
-
-/-- `H_1^{(+)}` は一般形 `H1` の `η = -1`。 -/
-theorem H1plus_eq_H1 : H1plus M = H1 M (-1) := rfl
 
 /-- **人手本文 `def_H1_plus` の式そのもの**: `M_col = r + 2 ≥ 2` のとき
 `H_1^{(+)} = Σ_{m=1}^{M_col-1} Y_m Z_{m+1} - Y_{M_col} Z_1`。
@@ -328,7 +322,7 @@ theorem indexedHyperbolicAbbreviations_pos
   別の行列であり、`V_1` は `Ising2D.V1`（`PartitionFunction/TransferMatrixRepresentation/DefinitionTransferMatrix.lean`）である。
   平方根 `(V_1^{(+)})^{1/2}`（人手 `def_V1_plus_square_root`、章 010）は
   `Ising2D.V1plusHalf`（`PartitionFunction/ProjectionAndJordanWigner/DefinitionV1PlusSquareRoot.lean`）。
-* `V1pm M K1 η` / `V1pmHalf M K1 η` / `V1pmFromDefinition M K1 η` は符号引数つきの補助の一般形。
+* `V1pm M K1 η` / `V1pmHalf M K1 η` は符号引数つきの補助の一般形。
 * `V2FromJordanWigner M s2 K2star`, `V2H2Form M s2 K2star` は、人手 `V2_in_Z_Y`・
   `V2_exponential_representation` の**右辺の式**に名前を付けたもの。`s2`, `K2star` を
   独立な引数として持つ一般化であり、人手の `V_2`（`Ising2D.V2`）と一致するのは
@@ -348,19 +342,9 @@ theorem V1plus_exponential_representation (M : ℕ) (K1 : ℂ) :
     V1plus M K1 = matExp ((Complex.I * K1) • H1plus M) := by
   rfl
 
-/-- 補助: 符号引数つきの一般形 `exp(√-1 K_1 ∑_m lastSign η m • Y_m Z_{m+1})`（有限和を省略しない形）。 -/
-noncomputable def V1pmFromDefinition (M : ℕ) (K1 η : ℂ) : TensorPow M :=
-  matExp ((Complex.I * K1) •
-    (∑ m : Fin M, lastSign η m • (Y m * Z (nextSite m))))
-
 /-- 補助: 符号引数つきの一般形 `exp(√-1 K_1 H1 M η)`（`V1plus` は `η = -1`）。 -/
 noncomputable def V1pm (M : ℕ) (K1 η : ℂ) : TensorPow M :=
   matExp ((Complex.I * K1) • H1 M η)
-
-/-- 補助: 一般形で有限和を `H1 M η` へ置き換える一段。 -/
-theorem V1pm_exponential_representation (M : ℕ) (K1 η : ℂ) :
-    V1pmFromDefinition M K1 η = V1pm M K1 η := by
-  rfl
 
 /-- `V_1^{(+)}` は一般形 `V1pm` の `η = -1`。 -/
 theorem V1plus_eq_V1pm (K1 : ℂ) : V1plus M K1 = V1pm M K1 (-1) := rfl
@@ -437,39 +421,9 @@ noncomputable def smulUnits (c : ℂ) (hc : c ≠ 0) (u : (TensorPow M)ˣ) : (Te
   inv_val := by
     rw [smul_mul_smul_comm, u.inv_mul, inv_mul_cancel₀ hc, one_smul]
 
-@[simp]
-theorem smulUnits_val (c : ℂ) (hc : c ≠ 0) (u : (TensorPow M)ˣ) :
-    ((smulUnits c hc u : (TensorPow M)ˣ) : TensorPow M) = c • (u : TensorPow M) := rfl
-
-/-- `V_1^{(+)}` を単元として。 -/
-noncomputable def V1plusUnits (M : ℕ) (K1 : ℂ) : (TensorPow M)ˣ :=
-  matExpUnits ((Complex.I * K1) • H1plus M)
-
-@[simp]
-theorem V1plusUnits_val (K1 : ℂ) :
-    ((V1plusUnits M K1 : (TensorPow M)ˣ) : TensorPow M) = V1plus M K1 := rfl
-
-theorem isUnit_V1plus (K1 : ℂ) : IsUnit (V1plus M K1) := ⟨V1plusUnits M K1, rfl⟩
-
-/-- 補助: 一般形の `V1pm` を単元として。 -/
-noncomputable def V1pmUnits (M : ℕ) (K1 η : ℂ) : (TensorPow M)ˣ :=
-  matExpUnits ((Complex.I * K1) • H1 M η)
-
 /-- 補助: 一般形の `V1pmHalf` を単元として。 -/
 noncomputable def V1pmHalfUnits (M : ℕ) (K1 η : ℂ) : (TensorPow M)ˣ :=
   matExpUnits (((1 / 2 : ℂ) * Complex.I * K1) • H1 M η)
-
-@[simp]
-theorem V1pmUnits_val (K1 η : ℂ) :
-    ((V1pmUnits M K1 η : (TensorPow M)ˣ) : TensorPow M) = V1pm M K1 η := rfl
-
-@[simp]
-theorem V1pmHalfUnits_val (K1 η : ℂ) :
-    ((V1pmHalfUnits M K1 η : (TensorPow M)ˣ) : TensorPow M) = V1pmHalf M K1 η := rfl
-
-theorem isUnit_V1pm (K1 η : ℂ) : IsUnit (V1pm M K1 η) := ⟨V1pmUnits M K1 η, rfl⟩
-
-theorem isUnit_V1pmHalf (K1 η : ℂ) : IsUnit (V1pmHalf M K1 η) := ⟨V1pmHalfUnits M K1 η, rfl⟩
 
 /-- `(2 s_2)^{M/2} ≠ 0`（`s_2 > 0` のとき）。原文 `def_transfer_matrix_symbols` 末尾の
 「`K_i > 0` より `s_i > 0`」に対応する仮定。 -/
@@ -482,14 +436,5 @@ theorem rpow_two_s2_ne_zero {s2 : ℝ} (hs2 : 0 < s2) (M : ℕ) :
 noncomputable def V2H2FormUnits (M : ℕ) {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℂ) : (TensorPow M)ˣ :=
   smulUnits ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) (rpow_two_s2_ne_zero hs2 M)
     (matExpUnits ((Complex.I * K2star) • H2 M))
-
-@[simp]
-theorem V2H2FormUnits_val {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℂ) :
-    ((V2H2FormUnits M hs2 K2star : (TensorPow M)ˣ) : TensorPow M) = V2H2Form M s2 K2star := rfl
-
-/-- `V2H2Form` は可逆（人手 `V2_invertible` の一般化。人手の `V_2` については
-`Ising2D.isUnit_V2`（`PartitionFunction/ProjectionAndJordanWigner/ClaimV2InZY.lean`））。 -/
-theorem isUnit_V2H2Form {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℂ) : IsUnit (V2H2Form M s2 K2star) :=
-  ⟨V2H2FormUnits M hs2 K2star, rfl⟩
 
 end Ising2D

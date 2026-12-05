@@ -151,10 +151,6 @@ noncomputable def V1plusHalfUnits (M : ℕ) (K1 : ℂ) : (TensorPow M)ˣ :=
 theorem V1plusHalfUnits_val (K1 : ℂ) :
     ((V1plusHalfUnits M K1 : (TensorPow M)ˣ) : TensorPow M) = V1plusHalf M K1 := rfl
 
-/-- 単元としても一般形の `η = -1`。 -/
-theorem V1plusHalfUnits_eq_V1pmHalfUnits (K1 : ℂ) :
-    V1plusHalfUnits M K1 = V1pmHalfUnits M K1 (-1) := rfl
-
 /-- **人手本文 `def_V_plus`**: `V^{(+)} := (V_1^{(+)})^{1/2} V_2 (V_1^{(+)})^{1/2}`
 （`V_2` は `def_transfer_matrix` の `V_2`）。 -/
 noncomputable def VPlusOfTransfer (M : ℕ) (K1 : ℂ) (K2 : ℝ) : TensorPow M :=

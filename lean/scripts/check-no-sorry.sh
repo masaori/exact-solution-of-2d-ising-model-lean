@@ -388,7 +388,6 @@ targets=(
   Ising2D.nextSite_val_of_last
   Ising2D.lastSign_of_last
   Ising2D.lastSign_of_not_last
-  Ising2D.lastSign_one
   Ising2D.H1
   Ising2D.H2
   Ising2D.I_smul_H2_eq_sum_sigmaX
@@ -400,17 +399,9 @@ targets=(
   Ising2D.matExpUnits_val
   Ising2D.matExpUnits_inv
   Ising2D.smulUnits
-  Ising2D.smulUnits_val
-  Ising2D.V1pmUnits
   Ising2D.V1pmHalfUnits
-  Ising2D.V1pmUnits_val
-  Ising2D.V1pmHalfUnits_val
-  Ising2D.isUnit_V1pm
-  Ising2D.isUnit_V1pmHalf
   Ising2D.rpow_two_s2_ne_zero
   Ising2D.V2H2FormUnits
-  Ising2D.V2H2FormUnits_val
-  Ising2D.isUnit_V2H2Form
   Ising2D.I_mul_real_neg_eq_neg_I_mul
   Ising2D.complex_minus_one_mul_minus_one
   Ising2D.complex_double_negation
@@ -1076,14 +1067,11 @@ targets=(
   Ising2D.symmetrized_transfer_matrix_on_sectors
   Ising2D.V_plus_exponential_form
   Ising2D.W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form
-  Ising2D.H1plus_eq_H1
   Ising2D.H1plus_eq_sub
   Ising2D.V1plus_exponential_representation
   Ising2D.V1plus_eq_V1pm
-  Ising2D.isUnit_V1plus
   Ising2D.V1_plus_square_root_property
   Ising2D.V1plusHalf_eq_V1pmHalf
-  Ising2D.V1plusHalfUnits_eq_V1pmHalfUnits
   Ising2D.epsProjPlus_eq_epsProj
   Ising2D.epsProjPlus_sq
   Ising2D.epsProjPlus_mulVec_mem

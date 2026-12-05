@@ -40,21 +40,11 @@ def sgn : Fin 2 → ℝ := ![1, -1]
 theorem sgn_mem (i : Fin 2) : sgn i = 1 ∨ sgn i = -1 := by
   fin_cases i <;> simp
 
-theorem sgn_ne_zero (i : Fin 2) : sgn i ≠ 0 := by
-  rcases sgn_mem i with h | h <;> rw [h] <;> norm_num
-
-theorem sgn_mul_self (i : Fin 2) : sgn i * sgn i = 1 := by
-  fin_cases i <;> norm_num [sgn]
-
 /-- `sgn` を ℂ の値として見たもの（行列の成分に使う）。 -/
 noncomputable def sgnC (i : Fin 2) : ℂ := (sgn i : ℝ)
 
 @[simp] theorem sgnC_zero : sgnC 0 = 1 := by simp [sgnC]
 @[simp] theorem sgnC_one : sgnC 1 = -1 := by simp [sgnC]
-
-/-- 人手の `σ^z = !![1, 0; 0, -1]` は `sgn` の対角行列である。 -/
-theorem sgnC_eq_ite (i : Fin 2) : sgnC i = if i = 0 then 1 else -1 := by
-  fin_cases i <;> simp
 
 /-! ## 成分ごとの全単射 `SpinVal ≃ Fin 2` -/
 
