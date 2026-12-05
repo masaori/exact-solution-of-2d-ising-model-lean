@@ -10,9 +10,11 @@ abstract: >-
   The proof uses only complex numbers and concrete complex matrices, except for
   the thermodynamic limit.
 authors:
-  # TODO(publication): authors, affiliations and ORCID iDs, in citation order.
-  - family-names: "TODO(publication)"
-    given-names: "TODO(publication)"
+  - family-names: "Asaka"
+    given-names: "Takeru"
+    affiliation: "Graduate School of Information Sciences, Tohoku University"
+  - family-names: "Hirono"
+    given-names: "Masaori"
 license: Apache-2.0
 keywords:
   - Lean 4

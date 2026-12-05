@@ -73,7 +73,8 @@ human-written proof by their labels (for example `def_partition_function_2d_isin
 
 ## Authors
 
-TODO(publication): authors, affiliations and ORCID iDs.
+- Takeru Asaka (Graduate School of Information Sciences, Tohoku University)
+- Masaori Hirono
 
 ## How to cite
 

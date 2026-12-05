@@ -58,7 +58,7 @@ Zenodo は `.zenodo.json` があるとそちらだけを読み、`CITATION.cff` 
 
 ### 1. GitHub
 
-1. `overlay/README.md` と `overlay/CITATION.cff` の `TODO(publication)` を、著者・所属・ORCID iD で埋める。
+1. `overlay/README.md` と `overlay/CITATION.cff` の著者・所属が最新であることを確かめる。ORCID iD は任意で、取った著者の分だけ `orcid:` に足す。
 2. `bash publication/export.sh <出力先>` で組み立てる。
 3. 公開用のリポジトリを作り、出力先を1つのコミットにして push する。
 4. GitHub Actions の `Lean` が通ることを確かめる。
