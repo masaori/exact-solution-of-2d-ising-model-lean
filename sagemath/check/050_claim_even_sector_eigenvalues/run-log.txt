@@ -198,111 +198,111 @@ checked 1044 relations (M = 2, 3 with all eps, K = 0..20); a model eps with gche
 RESULT: PASS
 
 ##### 2026-11-03 に check_max_eigenvalue_simple_step3_eigenspace_chains を足した（max_eigenvalue_of_V_plus_simple (3) の後半の鎖）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_max_eigenvalue_simple_step3_eigenspace_chains.sage
+# 実行コマンド: sage check_max_eigenvalue_simple_step3_eigenspace_chains.sage
 PASS max_eigenvalue_of_V_plus_simple (3) の後半の鎖（差・割り算・項を消す・逆向きの 2 本）: 279 段、否定コントロール 9 件
 # レビューを受けて割り算の鎖の否定コントロールを足して再実行
 PASS max_eigenvalue_of_V_plus_simple (3) の後半の鎖（差・割り算・項を消す・逆向きの 2 本）: 279 段、否定コントロール 12 件
 
 
 ##### 2026-11-03 に check_max_eigenvalue_simple_step1_lambda_half_chain を足した（max_eigenvalue_of_V_plus_simple (1) の 4 行の鎖）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_max_eigenvalue_simple_step1_lambda_half_chain.sage
+# 実行コマンド: sage check_max_eigenvalue_simple_step1_lambda_half_chain.sage
 (1) の鎖: 角の一致 35 項（QQ）、隣どうしの行 140 段（RealField(200)）、否定コントロール 105 件
 RESULT: PASS
 
 ##### 2026-11-03 に check_37_iH_real_symmetric_step0_pauli_product_chains を足した（iH_is_real_symmetric Step 0 の準備の 2 本と 2×2 の積の 3 本の鎖）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_37_iH_real_symmetric_step0_pauli_product_chains.sage
+# 実行コマンド: sage check_37_iH_real_symmetric_step0_pauli_product_chains.sage
 判定 44 段、否定コントロール 5 件
 ALL PASS
 
 ##### 2026-11-03 に check_38_iH_real_symmetric_step1_ZY_kronecker_chain を足した（iH_is_real_symmetric Step 1 の準備と Z_mY_m の 8 行の鎖）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_38_iH_real_symmetric_step1_ZY_kronecker_chain.sage
+# 実行コマンド: sage check_38_iH_real_symmetric_step1_ZY_kronecker_chain.sage
 判定 150 段（M_col = 1..5、全ての m）
 ALL PASS
 
 ##### 2026-11-03 に check_39_iH_real_symmetric_step2_YZ_kronecker_chain を足した（iH_is_real_symmetric Step 2 の準備と Y_mZ_{m+1} の 9 行の鎖）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_39_iH_real_symmetric_step2_YZ_kronecker_chain.sage
+# 実行コマンド: sage check_39_iH_real_symmetric_step2_YZ_kronecker_chain.sage
 判定 255 段（M_col = 2..6、全ての m ∈ {1,…,M_col-1}）、否定コントロール 29 件
 ALL PASS
 
 ##### 2026-11-03 に check_40_iH_real_symmetric_step2_boundary_YZ_kronecker_chain を足した（iH_is_real_symmetric Step 2 の境界項の準備と Y_{M_col}Z_1 の 8 行の鎖）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_40_iH_real_symmetric_step2_boundary_YZ_kronecker_chain.sage
+# 実行コマンド: sage check_40_iH_real_symmetric_step2_boundary_YZ_kronecker_chain.sage
 判定 66 段（M_col = 2..7）、否定コントロール 12 件
 ALL PASS
 
 ##### 2026-11-03 に check_41_iH_real_symmetric_step3_transpose_chains を足した（iH_is_real_symmetric Step 3 の転置の 3 本の鎖）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_41_iH_real_symmetric_step3_transpose_chains.sage
+# 実行コマンド: sage check_41_iH_real_symmetric_step3_transpose_chains.sage
 判定 306 段（M_col = 2..7）、否定コントロール 33 件
 ALL PASS
 
 ##### 2026-11-03 に check_42_iH_real_symmetric_step3_real_entries を足した（iH_is_real_symmetric Step 3 の σ_m^x・σ_m^zσ_{m+1}^z の成分の実性）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_42_iH_real_symmetric_step3_real_entries.sage
+# 実行コマンド: sage check_42_iH_real_symmetric_step3_real_entries.sage
   48 個の行列（σ_m^x と σ_m^zσ_{m+1}^z、M_col = 2..7）の全成分が ι(r) の形（QQ[i] の厳密計算）
   否定コントロール 6 件: σ_1^y は虚部 0 でない成分を持つ
 RESULT: PASS
 ##### 2026-11-03 に check_43_iH_real_symmetric_step3_G_real_entries を足した（iH_is_real_symmetric Step 3 の G の成分の実性の 7 行の鎖）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_43_iH_real_symmetric_step3_G_real_entries.sage
+# 実行コマンド: sage check_43_iH_real_symmetric_step3_G_real_entries.sage
   42 段（M_col = 2..7 の 7 行の鎖）と、G・R^y⊠σ^x⊠⋯⊠σ^x⊠R^y の全成分の虚部 0（QQ[i] の厳密計算）
   否定コントロール 6 件: σ^y を 1 個だけ含む並びは虚部 0 でない成分を持つ
 RESULT: PASS
 
 ##### 2026-11-03 に check_44_iH_real_symmetric_step3_S_transpose_chains を足した（iH_is_real_symmetric Step 3 の S_2・S_1^{(+)} の転置の 2 本の鎖）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_44_iH_real_symmetric_step3_S_transpose_chains.sage
+# 実行コマンド: sage check_44_iH_real_symmetric_step3_S_transpose_chains.sage
   72 段（M_col = 2..7 の S_2 の 5 行と S_1^(+) の 7 行の鎖。係数は不定元、QQ[i] の厳密計算）
   否定コントロール 7 件: G^T = G の行の符号を壊すと一致しない（M_col ごと）、Y_1Z_2 は転置で対称でない
 RESULT: PASS
 
 ##### 2026-11-03 に check_45_iH_real_symmetric_step3_S_real_entries を足した（iH_is_real_symmetric Step 3 の S_2・S_1^{(+)} の成分の実性の 2 段落）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_45_iH_real_symmetric_step3_S_real_entries.sage
+# 実行コマンド: sage check_45_iH_real_symmetric_step3_S_real_entries.sage
   66 項（M_col = 2..7 で σ^x・Σσ^x・K_2^*Σσ^x・S_2・σ^zσ^z・Σσ^zσ^z・G・K_1Σσ^zσ^z・K_1G・差・S_1^(+) の成分の実性。係数は不定元、QQ[i] の厳密計算）
   否定コントロール 6 件: i を掛けない H_2・H_1^(+) は成分が実でない（M_col ごと）
 RESULT: PASS
 
 ##### 2026-11-03 に check_46_iH_real_symmetric_step3_hermitian を足した（iH_is_real_symmetric Step 3 の最後の文: 実対称なのでエルミート）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_46_iH_real_symmetric_step3_hermitian.sage
+# 実行コマンド: sage check_46_iH_real_symmetric_step3_hermitian.sage
   36 項（M_col = 2..7 で S_2・S_1^(+) の成分の実性・転置での対称性・A^* = A。係数は不定元、QQ[i] の厳密計算）
   否定コントロール 6 件: i を掛けない H_2 は転置で対称だが成分が実でなく、エルミートでない（M_col ごと）
 RESULT: PASS
 
 ##### 2026-11-03 に check_48_joint_eigenspace_factor_as_R_chains を足した（check_joint_eigenspace_decomposition の証明の冒頭: 定義の因子 = R_μ^{(ε_μ)} の二場合の鎖と Q̌_ε = ∏R の鎖）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_48_joint_eigenspace_factor_as_R_chains.sage
+# 実行コマンド: sage check_48_joint_eigenspace_factor_as_R_chains.sage
   236 段（M_col = 2..4 の全ての μ の二場合の 10 行の鎖、全ての語 ε の Q̌_ε = ∏R、不定元の成分の 2×2 行列での二場合の鎖、スカラーの差の鎖 8 段（QQ[i]）。QQ の厳密計算）
   否定コントロール 2 件: 場合の仮定を取り違えると場合の仮定の行が外れる
 RESULT: PASS
 
 ##### 2026-11-03 に check_eigenvalues_of_check_Vprime_positivity を足した（eigenvalues_of_check_Vprime の証明の最後の段落: exp(ǧ(ε)) > 0 を real_exp_positive で引く行と、real_exp_positive の 2 本の鎖を x := ǧ(ε) で）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_eigenvalues_of_check_Vprime_positivity.sage
+# 実行コマンド: sage check_eigenvalues_of_check_Vprime_positivity.sage
 checked steps: 4048
 negative controls (broken lines detected): 880
 negative controls (Z counterexample): 1
 RESULT: PASS
 
 ##### 2026-11-03 に check_trace_of_check_Vprime_step1_chain を足した（trace_of_check_Vprime の Step 1: tr(V̌') から Σ_ε (exp ǧ(ε))_C までの 8 行の鎖）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_trace_of_check_Vprime_step1_chain.sage
+# 実行コマンド: sage check_trace_of_check_Vprime_step1_chain.sage
 checked 24 lines
 negative controls: 3
 RESULT: PASS
 
 ##### 2026-11-03 に check_trace_of_check_Vprime_step2_real_inclusion を足した（trace_of_check_Vprime の Step 2 の 1 行目: ℂ の和 Σ_ε (exp ǧ(ε))_C を ℝ の和の包含へ移す行）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_trace_of_check_Vprime_step2_real_inclusion.sage
+# 実行コマンド: sage check_trace_of_check_Vprime_step2_real_inclusion.sage
 checked 1 line in 5 cases (M_col = 1..5)
 negative controls: 5
 RESULT: PASS
 
 ##### 2026-11-04 に check_trace_of_check_Vprime_step2_exp_product を足した（trace_of_check_Vprime の Step 2 の指数法則の 2 行: ǧ の定義を開く行と real_exp_of_finite_sum の行）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_trace_of_check_Vprime_step2_exp_product.sage
+# 実行コマンド: sage check_trace_of_check_Vprime_step2_exp_product.sage
 checked 992 lines
 negative controls (broken lines detected): 496
 RESULT: PASS
 
 ##### 2026-11-04 に check_trace_of_check_Vprime_step2_expansion を足した（trace_of_check_Vprime の Step 2 の展開の行: 直前の鎖を各項へ入れる行と expansion_of_finite_product_of_two_term_sums_of_real_numbers の行、続く 2 行）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_trace_of_check_Vprime_step2_expansion.sage
+# 実行コマンド: sage check_trace_of_check_Vprime_step2_expansion.sage
 checked 80 lines (M_col = 2..6, 4 coupling pairs)
 checked the expansion line exactly in 6 cases (M_col = 1..6)
 negative controls (broken lines detected): 20
 RESULT: PASS
 
 ##### 2026-11-04 に check_eigenvalues_of_inverse_of_check_Vprime を足した（eigenvalues_of_inverse_of_check_Vprime の証明の 11 行の鎖: (V̌')^{-1}Q̌_ε = (exp(−ǧ(ε)))_C Q̌_ε）
-# 実行コマンド: ~/micromamba/envs/sage/bin/sage check_eigenvalues_of_inverse_of_check_Vprime.sage
+# 実行コマンド: sage check_eigenvalues_of_inverse_of_check_Vprime.sage
 checked 308 matrix lines (M_col = 2..4, all ε)
 checked 1488 real lines with balls (M_col = 2..6, 4 coupling pairs)
 negative controls: 84

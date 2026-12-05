@@ -28,7 +28,7 @@
 1. **論文の道具がこのリポジトリ単独で動く。** いまは `structured-latex/schema.ts` が `../../structured-latex/domain-model/`、
    `tools/build-latex.ts` が `../../../structured-latex/renderers/`、`npm run gen` が `../../structured-latex/codegen/` を読み、
    元のリポジトリ masaori/math の部品が無いと動かない。部品は単体のリポジトリ masaori/structured-latex へ切り出す
-   （2026-12-05 の代表の指示で、repository-map が masaori/math から切り出す）。このリポジトリは、版を固定して masaori/structured-latex を読む形に変え、
+   （2026-12-05 の代表の指示で、masaori/math から切り出す）。このリポジトリは、版を固定して masaori/structured-latex を読む形に変え、
    このリポジトリだけを clone した場所で `npm run check` と `npm run build:pdf` が通る。部品をこのリポジトリへ写さない。
    写すと masaori/math の 8 つの研究が使う部品と別々に変わるためである。
 2. **用語集がある。** `structured-latex/content-en/glossary.md` に、本文の定義のブロックが導入する語と、地の文で繰り返し使う語
@@ -50,7 +50,7 @@
 
 ## 行と依存
 
-行の一覧・依存・受け持ち・主に触るファイルの正本は、状態台帳 [english-translation-state.md](english-translation-state.md) の表である。依存の要点:
+行の一覧・依存・主に触るファイルの正本は、状態台帳 [english-translation-state.md](english-translation-state.md) の表である。依存の要点:
 
 - 英道具1 は、Kaufman・SML の段の本文の行が `npm run check` を要するので、Kaufman・SML の段の状態台帳の先頭の行「道具1」へ移した。
 - 道具の行（英道具2）と用語集の行（英用語）は互いに依らないので、段の始めに並行して進める。
@@ -58,16 +58,6 @@
 - 訳の行の中では、一回に一ファイルを訳し、同じ回に別のエージェントの確かめ（ゴールラインの 6）を受けてから main に入れる。
   一回に収まらないファイル（`eigenvalue_problem_diagonalization_and_exponential_form.ts` など）は、見出しのブロックの単位で割る。
 - 英語版の PDF の行（英PDF）は、全ての訳の行の後に、組み上がった版を通しで読んで直す。
-
-## 受け持ち
-
-Lean の点検の三本の連続実行（主経路・並列・codex）が、Kaufman・SML の段の次にこの段を進める。
-どの行をどの連続実行が進めるかは、状態台帳の表の列「受け持ち」だけで決める。
-
-## 研究管理
-
-研究管理の定時実行が、Kaufman・SML の段と同じやり方で、行の進み具合・手の空いた連続実行・待たされている行を見て、表の順序と受け持ちを直す。
-訳の行は、残りの日本語の字数（`content/` で英語版がまだ無いファイルの、かな・漢字の数）を記録に書く。
 
 ## 毎回の手順
 

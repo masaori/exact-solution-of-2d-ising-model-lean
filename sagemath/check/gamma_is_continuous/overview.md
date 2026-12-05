@@ -57,4 +57,4 @@ exact は `check_lines_exact.sage`、ball は `check_statement_with_balls.sage`�
 bash sagemath/tools/run-all-checks.sh gamma_is_continuous
 ```
 
-`sage` が PATH に無いときは `~/micromamba/envs/sage/bin/sage` を PATH に足す。実行ログは `logs/` に保存する。
+`sage` が PATH に無いときは、SageMath を入れたディレクトリの `bin` を PATH に足す。実行ログは `logs/` に保存する。

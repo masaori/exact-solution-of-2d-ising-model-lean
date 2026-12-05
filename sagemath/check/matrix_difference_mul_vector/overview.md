@@ -24,7 +24,7 @@
 
 ```bash
 cd sagemath/check/matrix_difference_mul_vector
-~/micromamba/envs/sage/bin/sage check_steps.sage
+sage check_steps.sage
 ```
 
 実行ログは `logs/` に保存してある（2026-11-01）。

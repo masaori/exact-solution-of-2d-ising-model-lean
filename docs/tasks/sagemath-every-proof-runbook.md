@@ -23,7 +23,7 @@
 - ディレクトリは `sagemath/check/<内容の分かる名前>/` とし、**番号を付けない**（リポジトリの CLAUDE.md
   「文書・定理を番号や記号で管理しない」）。既存の番号付きディレクトリは改名しない。
 - 形式は [sagemath/README.md](../../sagemath/README.md) と skill `sagemath-checker` に従う。実行ログを `logs/` に残す。
-- この VM の SageMath は `~/micromamba/envs/sage/bin/sage`（非対話シェルの PATH に無い）。
+- SageMath の `sage` が非対話シェルの PATH に無いときは、SageMath を入れたディレクトリの `bin` を PATH に足す。
 
 ## 作業の順序
 

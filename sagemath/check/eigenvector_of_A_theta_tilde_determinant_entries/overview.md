@@ -30,10 +30,10 @@
 
 ```bash
 cd sagemath/check/eigenvector_of_A_theta_tilde_determinant_entries
-~/micromamba/envs/sage/bin/sage check_steps.sage
-~/micromamba/envs/sage/bin/sage check_factorization_identity.sage
-~/micromamba/envs/sage/bin/sage check_det_expansion.sage
-~/micromamba/envs/sage/bin/sage check_ab_substitution.sage
+sage check_steps.sage
+sage check_factorization_identity.sage
+sage check_det_expansion.sage
+sage check_ab_substitution.sage
 ```
 
 実行ログは `logs/` に保存してある（2026-11-01。因数分解の鎖と `check_steps.sage` の再実行、`check_det_expansion.sage`・`check_ab_substitution.sage` は 2026-11-14）。

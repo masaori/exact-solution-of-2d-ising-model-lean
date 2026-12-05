@@ -57,4 +57,4 @@
 bash sagemath/tools/run-all-checks.sh kappa_of_K_basic cosh_derivative
 ```
 
-`sage` が PATH に無いときは `~/micromamba/envs/sage/bin/sage` を PATH に足す。実行ログは `logs/` に保存する。
+`sage` が PATH に無いときは、SageMath を入れたディレクトリの `bin` を PATH に足す。実行ログは `logs/` に保存する。

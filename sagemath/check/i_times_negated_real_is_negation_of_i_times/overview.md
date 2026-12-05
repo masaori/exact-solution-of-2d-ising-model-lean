@@ -24,4 +24,4 @@
 bash sagemath/tools/run-all-checks.sh i_times_negated_real_is_negation_of_i_times
 ```
 
-`sage` が PATH に無いときは `~/micromamba/envs/sage/bin/sage` を PATH に足す。実行ログは `logs/` に保存する（2026-11-09）。
+`sage` が PATH に無いときは、SageMath を入れたディレクトリの `bin` を PATH に足す。実行ログは `logs/` に保存する（2026-11-09）。

@@ -79,7 +79,7 @@ Ising 模型の本筋とは関係がない。
   式の後ろや証明の末尾に、引いたブロックの一覧を置かない。
 
 **このプロジェクトの既存の証明はこの形になっていないものが多い。**
-自動ループが tick ごとに 1 件ずつ書き換える（進捗の正本は
+既存の証明は 1 件ずつ書き換える（進捗の正本は
 [masaori/math の exact-solution-of-2d-ising-model-lambda/docs/tasks/auto-loop-state.md](https://github.com/masaori/math/blob/main/exact-solution-of-2d-ising-model-lambda/docs/tasks/auto-loop-state.md)
 の「式変形の書き方の統一」の台帳）。**書き換えでは中身を変えない。**
 もとの証明が使っていた根拠は $(\because\ \dots)$ とラベル参照の両方に必ず残す。

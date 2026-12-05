@@ -1,8 +1,8 @@
 name = "Ising2D"
 defaultTargets = ["Ising2D"]
 
-# ビルドの出力を作業ツリーをまたいで共有する Lake の artifact cache（~/.elan/toolchains/<toolchain>/lake/cache）に置く。
-# 連続実行は実行ごとに新しい作業ツリーで始まるので、入力が同じモジュールはコンパイルせずにそこから取り出す。
+# ビルドの出力を作業ツリーをまたいで共有する Lake の artifact cache に置く。
+# 新しい作業ツリーでも、入力が同じモジュールはコンパイルせずにそこから取り出す。
 # 検査のスクリプトは .lake/build の .olean を読むので、restoreAllArtifacts で出力を必ず build に置かせる。
 enableArtifactCache = true
 restoreAllArtifacts = true

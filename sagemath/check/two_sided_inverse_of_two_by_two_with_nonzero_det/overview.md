@@ -23,7 +23,7 @@
 
 ```bash
 cd sagemath/check/two_sided_inverse_of_two_by_two_with_nonzero_det
-~/micromamba/envs/sage/bin/sage check_steps.sage
+sage check_steps.sage
 ```
 
 実行ログは `logs/` に保存してある（2026-11-11）。

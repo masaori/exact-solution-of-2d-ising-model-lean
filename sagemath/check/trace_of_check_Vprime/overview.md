@@ -92,7 +92,7 @@ I と重なることを確かめる。そのうえで (i) tr(V̌')・tr((V̌')^{
 | `check_step3_final_lines.sage` | Step 3 のトレースの鎖の 20〜22 行目（模型の ň_μ と有理数 γ_μ、M_col = 2, 3, 4） | **PASS** | 等号 9 個（半径 < 10^{-80}）、否定コントロール 9 件 |
 | `check_step5_chain.sage` | Step 5 の 3 行と Step 4 の最後の不等号（模型の ň_μ と有理数 γ_μ、M_col = 2, 3, 4） | **PASS** | 等号 9 個（半径 < 10^{-80}）、不等号 3 個（各段の部分積も正）、否定コントロール 10 件 |
 | `check_claim_statement.sage` | 模型の ň_μ と有理数 γ_μ（M_col = 2, 3, 4）で主張 | **PASS** | 主張 15 件、否定コントロール 6 件 |
-| `check_with_check_psi.sage` | 本物の ψ̌ の ň_μ（数体 F、結合定数 3 組 × M_col = 2, 3）で `check_step1_chain.sage`・`check_step3_chain.sage`・`check_claim_statement.sage` | **PASS** | Step 1 の鎖 48 段・否定コントロール 6 件、Step 3 の鎖 48 段・Step 3 の行 24 個・否定コントロール 48 件、主張 30 件・否定コントロール 12 件。この VM で約 4 分 |
+| `check_with_check_psi.sage` | 本物の ψ̌ の ň_μ（数体 F、結合定数 3 組 × M_col = 2, 3）で `check_step1_chain.sage`・`check_step3_chain.sage`・`check_claim_statement.sage` | **PASS** | Step 1 の鎖 48 段・否定コントロール 6 件、Step 3 の鎖 48 段・Step 3 の行 24 個・否定コントロール 48 件、主張 30 件・否定コントロール 12 件。約 4 分 |
 
 ## 計算の帰属と範囲
 
@@ -108,12 +108,12 @@ I と重なることを確かめる。そのうえで (i) tr(V̌')・tr((V̌')^{
 
 ## 本文について
 
-- 2026-11-04、Lean の通しの証明の連続実行が、Step 3 の 1 行目の名前だけの根拠「Step 1〜2 を γ(θ̃_μ) ↦ −γ(θ̃_μ) として適用」のうちトレースの部分を、
+- 2026-11-04、Lean の通しの証明の作業が、Step 3 の 1 行目の名前だけの根拠「Step 1〜2 を γ(θ̃_μ) ↦ −γ(θ̃_μ) として適用」のうちトレースの部分を、
   Step 1 の 8 行の鎖を (V̌')^{-1} で組み 5 行目を `eigenvalues_of_inverse_of_check_Vprime` に替えたものと包含の行の 9 行の鎖として本文に書いた
   （`check_step3_chain.sage` の 8 行の鎖と `check_step3_real_inclusion.sage`）。
-- 同じ日、同じ連続実行が、残っていた「Step 2 を γ ↦ −γ として適用」を、Step 3 の冒頭の exp(−ǧ(ε)) の 4 行の鎖（新しく足した `finite_sum_of_negated_real_numbers` を引く）と、
+- 同じ日、同じ作業が、残っていた「Step 2 を γ ↦ −γ として適用」を、Step 3 の冒頭の exp(−ǧ(ε)) の 4 行の鎖（新しく足した `finite_sum_of_negated_real_numbers` を引く）と、
   トレースの鎖の 10〜17 行目（Step 2 の展開と 6 行を γ → −γ で書き下したもの）にした（`check_step3_exp_product.sage`・`check_step3_expansion_and_cosh.sage`）。
-  同じ日、同じ連続実行が、最後の行「Step 1--2 の V̌' のトレース表示」を、Step 2 の鎖・包含の行・Step 1 の鎖をそれぞれ右辺から左辺へ当てる 3 行（20〜22 行目）にした（`check_step3_final_lines.sage`）。
+  同じ日、同じ作業が、最後の行「Step 1--2 の V̌' のトレース表示」を、Step 2 の鎖・包含の行・Step 1 の鎖をそれぞれ右辺から左辺へ当てる 3 行（20〜22 行目）にした（`check_step3_final_lines.sage`）。
 - Step 4 の「cosh x ≥ 1」の根拠に `cosh_sinh_basic_properties` を引いていたが、その主張（(1)〜(4)）に cosh x ≥ 1 は無かった（レビューで見つかった）。
   `cosh_at_least_one`（x → γ(θ̃_μ)/2）を行末で引き、両辺に 2 を掛ける行と 2·1 = 2 の行に分けた。計算の誤りではない。
 - Step 3 の旧い 2 行目の根拠「cosh は偶関数」はラベル参照が無かった（二回目のレビューで見つかった）。ℝ で (−a)/2 = −(a/2) の行と

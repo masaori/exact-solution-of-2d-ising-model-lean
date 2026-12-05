@@ -23,7 +23,7 @@
 
 ```bash
 cd sagemath/check/column_matrix_times_diagonal_matrix_scales_columns
-~/micromamba/envs/sage/bin/sage check_steps.sage
+sage check_steps.sage
 ```
 
 実行ログは `logs/` に保存してある（2026-11-11）。

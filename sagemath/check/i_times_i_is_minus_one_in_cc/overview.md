@@ -25,4 +25,4 @@
 bash sagemath/tools/run-all-checks.sh i_times_i_is_minus_one_in_cc
 ```
 
-`sage` が PATH に無いときは `~/micromamba/envs/sage/bin/sage` を PATH に足す。実行ログは `logs/` に保存する（2026-11-13。3 行目「ℝ の四則」を 7 行に割ったのに合わせて 2026-11-15 に鎖を更新）。
+`sage` が PATH に無いときは、SageMath を入れたディレクトリの `bin` を PATH に足す。実行ログは `logs/` に保存する（2026-11-13。3 行目「ℝ の四則」を 7 行に割ったのに合わせて 2026-11-15 に鎖を更新）。

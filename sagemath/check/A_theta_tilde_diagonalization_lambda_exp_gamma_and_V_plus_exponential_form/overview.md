@@ -34,7 +34,7 @@
 
 ```bash
 cd sagemath/check/A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form
-~/micromamba/envs/sage/bin/sage check_goal.sage
+sage check_goal.sage
 ```
 
 実行ログは `logs/` に保存してある（2026-10-31）。

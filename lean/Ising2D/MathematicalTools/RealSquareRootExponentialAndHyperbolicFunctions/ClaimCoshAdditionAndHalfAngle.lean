@@ -219,7 +219,7 @@ theorem self_le_sinh_of_nonneg {t : ℝ} (ht : 0 ≤ t) : t ≤ Real.sinh t :=
 (R4) は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、(R3) の単調性は `intervalIntegral.integral_mono_on`、
 本文の「`cosh` は連続」は `Real.continuous_cosh` である。
 本文が引く `real_minus_zero_is_self`・`real_zero_times_is_zero` の段は、同じ等式の mathlib の `sub_zero`・`zero_mul` で受ける
-（本文のこのブロックに欄 `lean` が無いため。理由は状態台帳の 2026-11-25（並列）の記録）。 -/
+（本文のこのブロックに欄 `lean` が無いため。理由は状態台帳の 2026-11-25 の記録）。 -/
 theorem sinh_le_mul_cosh_of_nonneg {t : ℝ} (ht : 0 ≤ t) : Real.sinh t ≤ t * Real.cosh t := by
   rcases ht.eq_or_lt with h0 | hpos
   · -- `t = 0`: `sinh_zero` より `sinh t = 0 = t cosh t`（`0 · cosh 0 = 0` は本文が書いていない段）

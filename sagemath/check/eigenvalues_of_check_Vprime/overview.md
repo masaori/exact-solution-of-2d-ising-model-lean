@@ -77,7 +77,7 @@ P^{-1}V̌'P が diag(exp ǧ(ε)) と重なる（対角化可能、固有値は�
 | `check_step4_eigenvector_chain.sage` | 362 | 3 行 |
 | `check_claim_statements.sage`（γ(θ̃_μ) の球） | 主張 291 件 | 36 件 |
 
-否定コントロールのうち `check_claim_statements.sage` 以外は `QQ` 上の不定元の行列で作るので、供給元に依らず同じ件数である。この VM で約 15 分かかる。
+否定コントロールのうち `check_claim_statements.sage` 以外は `QQ` 上の不定元の行列で作るので、供給元に依らず同じ件数である。約 15 分かかる。
 
 `check_last_paragraph_positivity.sage` は ň_μ を使わない（γ(θ̃_μ) と ǧ(ε) の値だけを扱い、既に実際の値の球で計算している）ので読み込まない。
 

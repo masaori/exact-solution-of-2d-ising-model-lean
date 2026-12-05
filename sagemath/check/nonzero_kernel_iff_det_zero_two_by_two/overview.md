@@ -25,7 +25,7 @@
 
 ```bash
 cd sagemath/check/nonzero_kernel_iff_det_zero_two_by_two
-~/micromamba/envs/sage/bin/sage check_steps.sage
+sage check_steps.sage
 ```
 
 実行ログは `logs/` に保存してある（2026-11-01）。
