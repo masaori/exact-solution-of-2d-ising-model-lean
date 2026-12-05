@@ -370,7 +370,7 @@ export default defineBlocks([
     kind: "claim",
     title: { text: "零行列を左から足しても行列は変わらない" },
     labels: ["zero_matrix_plus_matrix"],
-    lean: ["Ising2D.zero_matrix_add_matrix", "Ising2D.zero_matrix_add_matrix_apply"],
+    lean: ["Ising2D.zero_matrix_add_matrix", "Ising2D.zero_matrix_add_matrix_apply", "Ising2D.zero_matrix_plus_matrix_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
@@ -2702,7 +2702,7 @@ X - (-Y)
     kind: "claim",
     title: { text: "零行列を右から掛けると零行列" },
     labels: ["zero_matrix_is_right_zero_of_mat_mult"],
-    lean: ["Ising2D.matrix_mul_zero_matrix", "Ising2D.matrix_mul_zero_matrix_apply"],
+    lean: ["Ising2D.matrix_mul_zero_matrix", "Ising2D.matrix_mul_zero_matrix_apply", "Ising2D.zero_matrix_is_right_zero_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n, p \in \mathbb{Z}_{\geq 1}`),
@@ -2796,7 +2796,7 @@ X - (-Y)
     kind: "claim",
     title: { text: "単位行列の有限積は単位行列" },
     labels: ["finite_product_of_identity_matrices"],
-    lean: ["Ising2D.finite_product_of_identity_matrices"],
+    lean: ["Ising2D.finite_product_of_identity_matrices", "Ising2D.tensorPow_finite_product_of_identity_matrices"],
     statement: [
       paragraph([
         math(String.raw`n, r \in \mathbb{Z}_{\geq 1}`),
@@ -2843,7 +2843,7 @@ X - (-Y)
     kind: "definition",
     title: { tex: String.raw`\{0,1\}^{r}\ \text{の上の行列の和}` },
     labels: ["def_sum_over_binary_words"],
-    lean: ["Ising2D.binaryWordMatrixSum", "Ising2D.binaryWordMatrixSum_zero", "Ising2D.binaryWordMatrixSum_succ"],
+    lean: ["Ising2D.binaryWordMatrixSum", "Ising2D.binaryWordMatrixSum_zero", "Ising2D.binaryWordMatrixSum_succ", "Ising2D.binaryWordMatrixSum_tensorPow", "Ising2D.binaryWordMatrixSum_zero_tensorPow", "Ising2D.binaryWordMatrixSum_succ_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`r \in \mathbb{Z}_{\geq 1}`),
@@ -3256,7 +3256,7 @@ X - (-Y)
     kind: "claim",
     title: { tex: String.raw`\{0,1\}^{r}\ \text{の上の和に右から行列を掛けると、各項に掛けた和になる}` },
     labels: ["sum_over_binary_words_distributes_in_left_factor"],
-    lean: ["Ising2D.binaryWordMatrixSum_mul"],
+    lean: ["Ising2D.binaryWordMatrixSum_mul", "Ising2D.binaryWordMatrixSum_mul_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n, p, r \in \mathbb{Z}_{\geq 1}`),
@@ -3696,7 +3696,7 @@ B_{(\delta,1)} + B_{(\delta,0)}
     kind: "claim",
     title: { text: "二項の和の有限積の展開" },
     labels: ["expansion_of_finite_product_of_two_term_sums"],
-    lean: ["Ising2D.expansion_of_finite_product_of_two_term_sums"],
+    lean: ["Ising2D.expansion_of_finite_product_of_two_term_sums", "Ising2D.tensorPow_expansion_of_finite_product_of_two_term_sums"],
     statement: [
       paragraph([
         math(String.raw`n, r \in \mathbb{Z}_{\geq 1}`),
@@ -3782,7 +3782,7 @@ B_{(\delta,1)} + B_{(\delta,0)}
     kind: "claim",
     title: { text: "各因子と可換な行列は有限積とも可換" },
     labels: ["matrix_commuting_with_each_factor_commutes_with_finite_product"],
-    lean: ["Ising2D.matrix_commuting_with_each_factor_commutes_with_finite_product"],
+    lean: ["Ising2D.matrix_commuting_with_each_factor_commutes_with_finite_product", "Ising2D.matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`n, r \in \mathbb{Z}_{\geq 1}`),
@@ -3864,7 +3864,7 @@ X\prod_{j=1}^{r+1} A_j
     kind: "claim",
     title: { text: "二つの有限積の積は、因子ごとの積の有限積" },
     labels: ["product_of_two_finite_products_of_matrices"],
-    lean: ["Ising2D.product_of_two_finite_products_of_matrices"],
+    lean: ["Ising2D.product_of_two_finite_products_of_matrices", "Ising2D.product_of_two_finite_products_of_matrices_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`n, r \in \mathbb{Z}_{\geq 1}`),
@@ -3958,7 +3958,7 @@ X\prod_{j=1}^{r+1} A_j
     kind: "definition",
     title: { text: "一つの添字を除いた行列の有限積" },
     labels: ["def_finite_product_of_matrices_omitting_one_index"],
-    lean: ["Ising2D.finiteMatrixProductOmitting", "Ising2D.finiteMatrixProductOmitting_def"],
+    lean: ["Ising2D.finiteMatrixProductOmitting", "Ising2D.finiteMatrixProductOmitting_def", "Ising2D.finiteMatrixProductOmitting_tensorPow", "Ising2D.finiteMatrixProductOmitting_def_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
@@ -4018,7 +4018,7 @@ X\prod_{j=1}^{r+1} A_j
     kind: "claim",
     title: { text: "有限積の一つの因子を末尾へ寄せる" },
     labels: ["moving_one_factor_of_finite_product_to_the_end"],
-    lean: ["Ising2D.moving_one_factor_of_finite_product_to_the_end", "Ising2D.moving_one_factor_of_finite_product_to_the_end_two_first", "Ising2D.moving_one_factor_of_finite_product_to_the_end_two_second"],
+    lean: ["Ising2D.moving_one_factor_of_finite_product_to_the_end", "Ising2D.moving_one_factor_of_finite_product_to_the_end_two_first", "Ising2D.moving_one_factor_of_finite_product_to_the_end_two_second", "Ising2D.moving_one_factor_of_finite_product_to_the_end_tensorPow", "Ising2D.moving_one_factor_of_finite_product_to_the_end_two_first_tensorPow", "Ising2D.moving_one_factor_of_finite_product_to_the_end_two_second_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),

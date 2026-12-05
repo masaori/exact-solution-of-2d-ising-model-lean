@@ -107,7 +107,7 @@ theorem checkGam_pos (P : IsingParam) (hM : M ≠ 0) (j : Fin M) : 0 < checkGam 
 （添字 `j : Fin M` を写像の像 `finIndexToZZ M j ∈ 𝓜̌`（`finCheckIdxEquiv M j`。`def_index_set_from_one_to_n`）へ送る付け替えで、人手の証明の行ではない）。 -/
 
 /-- 運ぶ段: 具体的な `ψ̌` について、`CheckFermi` の `Q̌_T` と `CheckFermiSetup` の `Q̌_{e(T)}`（`e = finCheckIdxEquiv`）は
-同じ行列。どちらも人手の左から掛ける積 `∏_{ν=1}^{M_col}`（`NecSuf.finProdLeft`、人手の `M_col` が Lean の `r + 1`）に等しく、
+同じ行列。どちらも人手の左から掛ける積 `∏_{ν=1}^{M_col}`（`NecSuf.finProdLeft`、人手の `M_col` が Lean の `r + 1`。`CheckFermi` の側は具体版の有限積 `finiteMatrixProduct` を `finiteMatrixProduct_eq_finProdLeft` で移す）に等しく、
 因子の `ň_ν` は両側で `ψ̌_ν^†ψ̌_{M_col+1−ν}` の同じ行列、`ν ∈ T ⟺ e(ν) ∈ e(T)` である。 -/
 theorem checkFermiOf_Qproj_eq (P : IsingParam) {r : ℕ} (T : Finset (Fin (r + 1))) :
     (checkFermiOf P (Nat.succ_ne_zero r)).Qproj T
@@ -115,9 +115,6 @@ theorem checkFermiOf_Qproj_eq (P : IsingParam) {r : ℕ} (T : Finset (Fin (r + 1
   set F := checkFermiOf P (Nat.succ_ne_zero r)
   set Fs := checkFermiSetupOf P (Nat.succ_ne_zero r)
   set e := finCheckIdxEquiv (r + 1)
-  have h := NecSuf.finProdLeft_eq_noncommProd_image (NecSuf.projFactor F.nOp T)
-    (fun i j => NecSuf.commute_projFactor F.commute_nOp_nOp T T i j) r id Function.injective_id
-  rw [Finset.image_id] at h
   have hfac : ∀ j : Fin (r + 1),
       NecSuf.projFactor F.nOp T j
         = NecSuf.projFactor Fs.nOp (T.map e.toEmbedding) (CheckFermiSetup.checkIdxOfFin j) := by
@@ -130,9 +127,12 @@ theorem checkFermiOf_Qproj_eq (P : IsingParam) {r : ℕ} (T : Finset (Fin (r + 1
     · rw [NecSuf.projFactor_of_notMem hT,
         NecSuf.projFactor_of_notMem (fun h' => hT (by simpa using Finset.mem_map_equiv.1 h')), hn]
   calc F.Qproj T
-      = (Finset.univ : Finset (Fin (r + 1))).noncommProd (NecSuf.projFactor F.nOp T)
-          (fun i _ j _ _ => NecSuf.commute_projFactor F.commute_nOp_nOp T T i j) := rfl
-    _ = NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T j) := h.symm
+      = NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T j) := by
+        rw [CheckFermi.Qproj_succ, finiteMatrixProduct_eq_finProdLeft]
+        congr 1; funext j
+        by_cases hT : j ∈ T
+        · rw [CheckFermi.defFactor_of_mem' F hT, NecSuf.projFactor_of_mem hT]
+        · rw [CheckFermi.defFactor_of_notMem' F hT, NecSuf.projFactor_of_notMem hT]
     _ = NecSuf.finProdLeft r
           (fun j => NecSuf.projFactor Fs.nOp (T.map e.toEmbedding) (CheckFermiSetup.checkIdxOfFin j)) :=
         congrArg (NecSuf.finProdLeft r) (funext hfac)

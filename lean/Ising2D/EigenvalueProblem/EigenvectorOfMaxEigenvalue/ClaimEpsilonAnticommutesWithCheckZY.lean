@@ -28,7 +28,6 @@
 `CheckFermi` が受け取る生成・消滅演算子へは、「`Ž, Y̌` の 1 次結合であること」を述語 `Ising2D.IsCheckMode`
 として受け取る `epsilon_anticomm_of_isCheckMode` で渡す。
 -/
-import Ising2D.NecSuf.ParityFermion
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonCommutes
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckFermi

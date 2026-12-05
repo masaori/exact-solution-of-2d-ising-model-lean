@@ -16,6 +16,7 @@ import Ising2D.NecSuf.SignReversalOnGeneratorVector
 import Ising2D.NecSuf.SignAfterReplacingComponents
 import Ising2D.NecSuf.FactorsActingAsScalarsOnProjection
 import Ising2D.NecSuf.ParityFormFromSignsOnProjections
+import Ising2D.NecSuf.ParityFermion
 
 namespace Ising2D
 

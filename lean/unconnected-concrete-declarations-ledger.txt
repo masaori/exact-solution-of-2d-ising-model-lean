@@ -8,9 +8,7 @@ Ising2D.ActsBy.eigen
 Ising2D.B1_mul_B2_mul_B1_eq_AMat
 Ising2D.B1_mul_B2_mul_B1_eq_explicit
 Ising2D.Bconst_nonneg
-Ising2D.CheckFermi.Qproj_eq
 Ising2D.CheckFermi.Qproj_mulVec_of_mem_range
-Ising2D.CheckFermi.Qproj_mul_Qproj_of_ne
 Ising2D.CheckFermi.epsilon_eq_neg_one_pow_smul_parityProd
 Ising2D.CheckFermi.epsilon_eq_parityProd
 Ising2D.CheckFermi.epsilon_eq_parityProd_succ
@@ -412,8 +410,6 @@ Ising2D.matrix_mul_left_tendsto
 Ising2D.matrix_mul_right_tendsto
 Ising2D.matrix_mul_smul_comm_of_commute
 Ising2D.matrix_mul_sub_eq_sub_mul_of_commute
-Ising2D.matrix_mul_zero_matrix
-Ising2D.matrix_mul_zero_matrix_apply
 Ising2D.matrix_of_basis_columns_has_inverse
 Ising2D.matrix_smul_add
 Ising2D.matrix_smul_sub

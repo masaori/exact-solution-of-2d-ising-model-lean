@@ -76,8 +76,12 @@ namespace CheckFermi
 
 variable (F : CheckFermi M)
 
-theorem Qproj_eq (T : Finset (Fin M)) :
-    F.Qproj T = NecSuf.projOn (NecSuf.num F.cre F.ann) F.commute_nOp_nOp Finset.univ T := rfl
+/-- Lean の `Qproj`（`def_check_Q_epsilon` の具体版の有限積 `finiteMatrixProduct`。人手の `M_col` が Lean の `r + 1`）を、
+この章の鎖が因子を末尾へ運ぶのに使う左から掛ける積 `NecSuf.finProdLeft` で書いたもの。人手の証明の行ではなく、
+二つの積の書き方をつなぐ等式である（`finiteMatrixProduct_eq_finProdLeft`）。 -/
+theorem Qproj_eq_finProdLeft_defFactor {r : ℕ} (F : CheckFermi (r + 1)) (T : Finset (Fin (r + 1))) :
+    F.Qproj T = NecSuf.finProdLeft r (fun ν => F.defFactor T ν) := by
+  rw [Qproj_succ, finiteMatrixProduct_eq_finProdLeft]
 
 /-- `w ∈ im Q̌_ε` なら `Q̌_ε w = w`（冪等性）。下流（`TheoremCPlusEqualsLambda.lean` ほか）が使う `exists_Qproj_generator` の形のための補題で、
 人手の (1) の鎖は下の `Qproj_mulVec_generator` である。 -/
@@ -92,7 +96,7 @@ theorem Qproj_mulVec_of_mem_range {T : Finset (Fin M)} {w : Conf M → ℂ}
 `tr(Q̌_ε) = 1` と冪等性から `dim im Q̌_ε = 1`。 -/
 theorem finrank_range_Qproj (T : Finset (Fin M)) :
     Module.finrank ℂ (LinearMap.range (Matrix.toLin' (F.Qproj T))) = 1 := by
-  have h := trace_of_idempotent (F.Qproj T) ((idempotent_sq_eq_mul_self _).trans (F.Qproj_mul_self T))
+  have h := trace_of_idempotent (F.Qproj T) ((F.Qproj_mul_Qproj).2 T)  -- `check_joint_eigenspace_decomposition` (1) の `Q̌_ε^2 = Q̌_ε`
   rw [F.trace_Qproj T] at h
   exact_mod_cast h.symm
 

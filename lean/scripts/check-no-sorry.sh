@@ -2716,7 +2716,6 @@ targets=(
   Ising2D.CheckFermi
   Ising2D.CheckFermi.nOp
   Ising2D.CheckFermi.nOp_def
-  Ising2D.CheckFermi.acomm_cre_ann_self
   Ising2D.CheckFermi.cre_sq
   Ising2D.CheckFermi.ann_sq
   Ising2D.CheckFermi.ann_mul_cre
@@ -2730,6 +2729,14 @@ targets=(
   Ising2D.CheckFermi.sum_Qproj
   Ising2D.CheckFermi.nOp_mul_Qproj
   Ising2D.CheckFermi.trace_Qproj
+  Ising2D.CheckFermi.Qproj_succ
+  Ising2D.CheckFermi.Qproj_sq
+  Ising2D.CheckFermi.sum_Qproj_step2
+  Ising2D.CheckFermi.Qproj_mul_Qproj_of_ne_step1
+  Ising2D.CheckFermi.nOp_mul_Qproj_step3
+  Ising2D.CheckFermi.Qproj_mul_nOp
+  Ising2D.CheckFermi.trace_rFactor_prod
+  Ising2D.CheckFermi.trace_Qproj_step4
   Ising2D.CheckFermi.Qproj_ne_zero
   Ising2D.CheckFermi.epsilon_anticomm_cre
   Ising2D.CheckFermi.epsilon_anticomm_ann
@@ -2739,10 +2746,8 @@ targets=(
   Ising2D.CheckFermi.defFactor
   Ising2D.CheckFermi.epsilon_mul_identity_eq_identity_mul_epsilon
   Ising2D.CheckFermi.commute_epsilon_defFactor
-  Ising2D.CheckFermi.projFactor_eq_defFactor
   Ising2D.CheckFermi.Qproj_eq_finProdLeft_defFactor
   Ising2D.CheckFermi.commute_epsilon_Qproj_succ
-  Ising2D.CheckFermi.commute_epsilon_Qproj_of_necSuf
   Ising2D.CheckFermi.commute_epsilon_Qproj_succ_of_necSuf
   Ising2D.CheckFermi.ann_conjTranspose
   Ising2D.CheckFermi.nOp_conjTranspose
@@ -2756,7 +2761,6 @@ targets=(
   Ising2D.epsilon_anticomm_checkY_of_necSuf
   Ising2D.IsCheckMode
   Ising2D.epsilon_anticomm_of_isCheckMode
-  Ising2D.CheckFermi.Qproj_eq
   Ising2D.CheckFermi.Qproj_mulVec_of_mem_range
   Ising2D.CheckFermi.finrank_range_Qproj
   Ising2D.CheckFermi.exists_Qproj_spanning_vector

@@ -47,20 +47,22 @@
 | `CheckFermi.cre_sq` / `ann_sq` / `ann_mul_cre` / `acomm_cre_ann_self` | `(ψ̌^†)² = 0`, `ψ̌² = 0`, `ψ̌ψ̌^† = I − ň` | `anticommutator_of_check_psi` |
 | `CheckFermi.nOp_mul_self` | `ň_μ² = ň_μ`（射影） | `def_check_number_operator` |
 | `CheckFermi.commute_cre_nOp` / `commute_ann_nOp` / `commute_nOp_nOp` | `ň` どうし・`ň` と `ψ̌` の可換性（異なる添字） | 同上 |
-| `Ising2D.CheckFermi.Qproj` | `Q̌_ε = ∏_μ (ň_μ or I−ň_μ)` | `check_joint_eigenspace_decomposition` |
-| `CheckFermi.Qproj_mul_self` / `Qproj_mul_Qproj_of_ne` / `sum_Qproj` | 直交射影系で和が `I` | 同上 |
-| `CheckFermi.nOp_mul_Qproj` / `nOp_mul_Qproj_of_mem` / `nOp_mul_Qproj_of_notMem` | `ň_μ Q̌_ε` を `μ ∈ T` で場合分けした係数で書いた形と、人手の場合分けの形 `ε(μ) = 1` なら `ň_μQ̌_ε = Q̌_ε`、`ε(μ) = 0` なら `ň_μQ̌_ε = O` | 同上 |
-| `CheckFermi.trace_Qproj` / `Qproj_ne_zero` | `tr Q̌_ε = 1`（`im Q̌_ε` は 1 次元） | 同上 |
+| `Ising2D.CheckFermi.Qproj` / `coefFactor_of_mem` / `coefFactor_of_notMem` / `Qproj_succ` | `Q̌_ε := ∏_{μ=1}^{M_col}(ε_μň_μ + (1−ε_μ)(I−ň_μ))`（本文の係数の形）と、証明の冒頭の 10 行の二つの鎖で `∏R_μ^{(ε_μ)}` へ移すこと（`M = 0` は `I`） | `check_joint_eigenspace_decomposition` |
+| `CheckFermi.nOp_mul_nOp_of_sq` / `nOp_mul_one_sub_nOp` / `one_sub_nOp_mul_nOp` / `one_sub_nOp_mul_self` / `rFactor_*_step0` / `rFactor_comm_of_ne` / `rFactor_mul_self` / `defFactor_comm_of_ne` | Step 0（本文の鎖と同じ行の `calc`） | 同上 |
+| `CheckFermi.Qproj_mul_Qproj`（(1) の両側をまとめた主張） / `Qproj_sq` / `Qproj_mul_self_step1` / `Qproj_mul_Qproj_of_ne_step1` | Step 1（`moving_one_factor_of_finite_product_to_the_end` の `Mat(2^M,ℂ)` の具体版を引く 10 行。`M = 0, 1` は本文の範囲外の場合分け） | 同上 |
+| `CheckFermi.sum_Qproj_step2` / `sum_Qproj` | Step 2（語の上の和 `def_sum_over_binary_words` の 4 行と、部分集合の上の和への付け替え） | 同上 |
+| `CheckFermi.nOp_comm_defFactor_step3` / `nOp_mul_defFactor_self_step3` / `nOp_mul_Qproj_step3` / `Qproj_mul_nOp_step3` / `nOp_mul_Qproj` / `Qproj_mul_nOp` / `nOp_mul_Qproj_and_Qproj_mul_nOp`（(3) の両側をまとめた主張） / `nOp_mul_Qproj_of_mem` / `nOp_mul_Qproj_of_notMem` | Step 3（9 行と、右から掛けた側の 4 行） | 同上 |
+| `CheckFermi.trace_rFactor_prod`（準備 2・3 と帰納段の鎖） | 相異なる `μ_1..μ_k` で `tr(∏R_{μ_j}^{(e_j)}) = 2^{M_col−k}`（`2^{-1}` を使う本文の帰納法） | `trace_of_check_number_operator_product` |
+| `CheckFermi.trace_Qproj_step4` / `trace_Qproj` / `Qproj_ne_zero` | Step 4: `tr Q̌_ε = 2^{M_col−M_col} = 2^0 = 1` | `check_joint_eigenspace_decomposition` |
 | `CheckFermi.epsilon_anticomm_cre` / `epsilon_anticomm_ann` | `ε ψ̌^† = −ψ̌^† ε`, `ε ψ̌ = −ψ̌ ε` | `epsilon_anticommutes_with_check_Z_Y` (3) |
 | **`CheckFermi.commute_epsilon_nOp`** | **`ε ň_μ = ň_μ ε`**（人手の 3 行の鎖と同じ calc。2 行目は `product_of_anticommuting_matrices_commutes` の `Mat(2^M, ℂ)` の場合の具体版 `mul_comm_of_anticomm_pair_tensorPow`） | **同 (4) 前半** |
 | `CheckFermi.epsVal` / `rFactor` / `defFactor` | 人手の `ε(ν) ∈ {0,1}`（`ν ∈ T` なら `1`）、def_check_R_factor（2026-12-05 に本文を巻き戻して本文から外れた） の `R_ν^{(e)}`、def_check_Q_epsilon（2026-12-05 に本文を巻き戻して本文から外れた） の因子 `R_ν^{(ε(ν))}` | def_binary_assignments_on_check_index_set（2026-12-05 に本文を巻き戻して本文から外れた）・def_check_R_factor・def_check_Q_epsilon |
 | `CheckFermi.epsilon_mul_identity_eq_identity_mul_epsilon` | `εI = Iε`（2 行） | 同 (4) |
 | `CheckFermi.commute_epsilon_defFactor` | `εR_ν^{(ε(ν))} = R_ν^{(ε(ν))}ε`（`ε(I − ň_ν) = (I − ň_ν)ε` の 1 式と、`ε(ν) = 1`・`ε(ν) = 0` の場合の 5 行ずつの鎖） | 同 (4) |
-| `CheckFermi.projFactor_eq_defFactor` / `Qproj_eq_finProdLeft_defFactor` | Lean の `Qproj` は人手の `Q̌_ε = ∏_{ν∈𝓜̌} R_ν^{(ε(ν))}`（`def_product_over_check_index_set` により左から掛ける積 `∏_{ν=1}^{M_col}`）に等しい（人手の行ではなく、定義どうしをつなぐ等式。`∏_{ν∈𝓜̌}` と `∏_{ν=1}^{M_col}` を行き来する人手の行は Lean の `rfl` の段） | def_check_Q_epsilon（2026-12-05 に本文を巻き戻して本文から外れた） |
 | `CheckFermi.commute_epsilon_Qproj_succ` | `M_col = r + 1` での `ε Q̌_ε = Q̌_ε ε`（人手の 3 行の鎖と同じ calc） | 同 (4) 後半 |
-| **`CheckFermi.commute_epsilon_Qproj`** | **`ε Q̌_ε = Q̌_ε ε`**（`M = r + 1` は `commute_epsilon_Qproj_succ`。`M = 0` は人手の主張の外で、必要十分版の特殊化） | **同 (4) 後半** |
-| `CheckFermi.commute_epsilon_nOp_of_necSuf` / `commute_epsilon_Qproj_of_necSuf` / `commute_epsilon_Qproj_succ_of_necSuf` | 同じ主張を必要十分版 `NecSuf.commute_parity_num` / `commute_parity_projOn` / `commute_parity_finProdLeft_defFactor` の特殊化として | 同 (4) |
-| `CheckFermi.ann_conjTranspose` / `nOp_conjTranspose` / `Qproj_conjTranspose` | `ψ̌^* = ψ̌^†`, `ň^* = ň`, `Q̌^* = Q̌` | `check_number_operator_is_hermitian` (3)(4) |
+| **`CheckFermi.commute_epsilon_Qproj`** | **`ε Q̌_ε = Q̌_ε ε`**（`M = r + 1` は `commute_epsilon_Qproj_succ`。`M = 0` は人手の主張の外で、`Q̌ = I` なので `εI = Iε`） | **同 (4) 後半** |
+| `CheckFermi.commute_epsilon_nOp_of_necSuf` / `commute_epsilon_Qproj_succ_of_necSuf`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/CheckFermiInputFromNecSuf.lean`） | 同じ主張を必要十分版 `NecSuf.commute_parity_num` / `commute_parity_finProdLeft_defFactor` の特殊化として | 同 (4) |
+| `CheckFermi.ann_conjTranspose` / `nOp_conjTranspose` / `defFactor_conjTranspose` / `Qproj_conjTranspose` | `ψ̌^* = ψ̌^†`, `ň^* = ň`, `R^* = R`, `Q̌^* = Q̌` | `check_number_operator_is_hermitian` (3)(4) |
 
 #### `EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimEpsilonAnticommutesWithCheckZY.lean`（ラベル `epsilon_anticommutes_with_check_Z_Y`）
 
@@ -347,7 +349,7 @@
 | --- | --- | --- | --- |
 | `epsilon_anticommutes_with_check_Z_Y` (2) | `Ising2D.epsilon_anticomm_checkZ` / `checkY`（人手の鎖と同じ行の `epsilon_anticomm_phase_sum` で証明） | `NecSuf.anticomm_sum_smul`（具体版と同じ 7 段の calc。効くのは積が各因子について `𝕜` 倍と交換すること、分配律、`𝕜` の作用が符号反転と交換することだけ） | **系としても得られる**（`epsilon_anticomm_checkZ_of_necSuf` / `checkY_of_necSuf`） |
 | 同 (3) | `Ising2D.epsilon_anticomm_checkPsiDag` / `checkPsi`（人手の鎖と同じ行の `epsilon_anticomm_two_term` で証明） | `NecSuf.anticomm_add_smul`（具体版と同じ 7 段の calc） | **系としても得られる**（`epsilon_anticomm_checkPsiDag_of_necSuf` / `checkPsi_of_necSuf`） |
-| 同 (4) | `CheckFermi.commute_epsilon_nOp` / `commute_epsilon_Qproj`（人手の鎖と同じ行の calc。`Q̌_ε` は `commute_epsilon_Qproj_succ`） | `NecSuf.commute_parity_num`（具体版と同じ 3 行）/ `commute_parity_finProdLeft_defFactor`（具体版と同じ並び）/ `commute_parity_projOn` | **系としても得られる**（`commute_epsilon_nOp_of_necSuf` / `commute_epsilon_Qproj_succ_of_necSuf` / `commute_epsilon_Qproj_of_necSuf`） |
+| 同 (4) | `CheckFermi.commute_epsilon_nOp` / `commute_epsilon_Qproj`（人手の鎖と同じ行の calc。`Q̌_ε` は `commute_epsilon_Qproj_succ`） | `NecSuf.commute_parity_num`（具体版と同じ 3 行）/ `commute_parity_finProdLeft_defFactor`（具体版と同じ並び） | **系としても得られる**（`CheckFermiInputFromNecSuf.lean` の `commute_epsilon_nOp_of_necSuf` / `commute_epsilon_Qproj_succ_of_necSuf`） |
 | `epsilon_eigenvalue_on_check_Q` (1) | `CheckFermi.exists_eta` / `eta` / `eta_unique` | `NecSuf.smul_left_cancel_of_ne_zero`（一意性のみ） | **存在の部分は系にならない**（1 次元性が要る。下記参照） |
 | 同 (2) の冒頭・Step 1・Step 2 の後半・Step 3 | `CheckFermi.epsilon_mulVec_generator_eq_eta_smul` / `cre_mulVec_generator_ne_zero` / `Qproj_insert_mulVec_cre_mulVec_generator` / `epsilon_mulVec_cre_mulVec_generator` / `eta_insert_smul_cre_mulVec_generator`（人手の鎖と同じ行の calc） | `NecSuf/SignReversalOnGeneratorVector.lean` の 9 つ（具体版と同じ行の calc） | **系としても得られる**（`*_of_necSuf`） |
 | 同 (2) | `CheckFermi.eta_insert`（数ベクトルの鎖を人手の順に組む） | 各段の `NecSuf/SignReversalOnGeneratorVector.lean`（行列 `c_μQ_T` の上で同じ結論を出す `NecSuf.projOn_insert_mul_cre` / `cre_mul_projOn_ne_zero` は手順が違うので対応に数えない） | **系**（`eta_insert_of_necSuf` が冒頭・Step 1〜3 の段を特殊化に替えて同じ組み方をする。`q` を取る段・`Q̌_ε q = q`・`M = 1`・約す段は具体版と共通） |
