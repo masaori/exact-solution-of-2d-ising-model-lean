@@ -10,7 +10,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 
 | 行 | 中身 | 依存 | 受け持ち | 主に触るファイル | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| 道具1 | 英訳の段の状態台帳から移した行。`schema.ts`・`tools/`・`npm run gen` が相対パスで読む部品（`domain-model/`・`renderers/`・`codegen/`）を、版を固定した masaori/structured-latex から読む形に変え、このリポジトリだけで `npm run check` と `npm run build:pdf` を通す（英訳の runbook のゴールラインの 1。`build:pdf` が組めない文字 22 件もここで直す） | Lean の点検の完了・masaori/structured-latex の切り出し | 主経路 | `structured-latex/schema.ts`、`structured-latex/tools/`、`structured-latex/package.json` | 未着手 |
+| 道具1 | 英訳の段の状態台帳から移した行。`schema.ts`・`tools/`・`npm run gen` が相対パスで読む部品（`domain-model/`・`renderers/`・`codegen/`）を、版を固定した masaori/structured-latex から読む形に変え、このリポジトリだけで `npm run check` と `npm run build:pdf` を通す（英訳の runbook のゴールラインの 1。`build:pdf` が組めない文字 22 件もここで直す） | Lean の点検の完了（masaori/structured-latex の切り出しは済んだ） | 主経路 | `structured-latex/schema.ts`、`structured-latex/tools/`、`structured-latex/package.json` | 未着手 |
 | 本文1 | `𝓕^{(−)}`・`P^{(−)}`・`H_1^{(−)}`・`V_1^{(−)}`・`V^{(−)}`・`WP^{(−)} = V^{(−)}P^{(−)}`・`Z` のセクター分解を、ノート `minus_sector_not_adopted.ts` からいまの記法で移す。検算を付ける | 道具1 | 主経路 | `eigenvalue_problem_minus_sector_diagonalization.ts`（新）、`minus_sector_not_adopted.ts` | 未着手 |
 | 本文2 | 整数運動量の Fourier 変換（`μ = 1,…,M`、対 `μ ↔ M − μ`、零モード `μ = M`、`M` 偶数の `μ = M/2`）と `A(θ_μ)` の分解・対角化を、ノート `integer_momentum_route_not_adopted.ts` から移す。零モードの値を符号つきの `e(0) = 2(K_2^* − K_1)` で定め、`γ(0) = |e(0)|` を示す | 本文1 | 主経路 | 同上の章、`integer_momentum_route_not_adopted.ts` | 未着手 |
 | 本文3 | `V^{(−)} = cV'^{(−)}`、`c = (2 sinh 2K_2)^{M/2}`、数演算子と同時固有空間、全空間の `2^M` 個の固有値 | 本文2 | 主経路 | 同上の章、同上のノート | 未着手 |
@@ -52,3 +52,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 - 2026-12-05: 代表の指示で、この段の後に本文の英訳の段（[english-translation-runbook.md](english-translation-runbook.md)）を置いた。この段の行は変えていない。
 - 2026-12-05: 本文の行は `npm run check` を通すことが要るが、論文の道具はこのリポジトリ単体の作業ツリーでは動かない（CLAUDE.md「共通ツール」）。
   それを直す英訳の段の行「英道具1」が Kaufman・SML の段の完了を待っていて、二つの段が互いに待ち合うので、その行をこの表の先頭の行「道具1」へ移した。
+- 2026-12-05: masaori/structured-latex の切り出しが済んだ（非公開、main 16e9bc283）。masaori/math はリポジトリ直下の submodule `structured-latex/` に 16e9bc283 を固定して読む。
+  道具1 で要ること: このリポジトリの直下の `structured-latex/` は本文の置き場なので、システムの submodule は別の名前の置き場に置く。
+  npm の git 依存にはできない（Node 22.23.5 は `node_modules` の下の `.ts` を型の除去で実行せず、`ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING` で拒む）。
+  `../../structured-latex/` と `../../../structured-latex/` を指す参照（domain-model・renderers・codegen・tsconfig）を新しい置き場へ直し、版を 16e9bc283 以降に固定する。
+  Actions で読むなら、masaori/structured-latex を読むだけの鍵をこのリポジトリの secret に置く。切り替えたら、台帳へ依存「このリポジトリ → masaori/structured-latex」を足すよう repository-map に頼む。
