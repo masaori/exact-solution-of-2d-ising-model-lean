@@ -1,5 +1,7 @@
 # Lean の通しの証明と章立てへの組み直しの状態
 
+2026-12-07: 冪等行列のトレース（`trace_of_idempotent`）の具体版から必要十分版への依存を外した（分離 −7・繋がり −1）。準備・Step 1〜3 の段を閉じる項を `Matrix.one_mul`・`sub_self`・定義どおりの `rfl` にし、`P'` は `SubspacesBasesAndDimension.lean` の `matrix_of_basis_columns_has_inverse`（数ベクトルの添字を一般の有限型へ広げた）で取る。ファイル内の写し `exists_inverse_of_basis_columns` を消した。必要十分版は mathlib の `IsCompl`・`Module.finBasis` をやめ、自前の `FamIsBasis`・`famDim`・`IsDirectSumOfTwo` で具体版と同じ段に揃え、仮定を `im Q`・`ker Q` が有限の基底を持つことにした。本文は変えていない。
+
 2026-12-06: `det_A_theta_tilde` の双対関係、`anticommutator_of_check_psi` の共役関係と積、`Ã` の固有値と `r²` の証明を本文が引く具体版へ揃えた。一対一の台帳から 6 行を除いた。本文に使われなくなった参照用の `γ₂(θ)γ₂(-θ)` の別証明も消した。本文の主張と証明は変更していない。
 
 2026-12-06: `Z_m, Y_m` の生成性を本文の四つの閉包条件で示し、逆 Fourier 復元と共役写像の一致へ使った。一般論の台帳は 33 行、繋がりの台帳は 11 行、一対一の台帳は 4 行減った。`T_{(V^{(+)})}` の作用は、本文の `V_2` を使う具体形へ改めた。使われない `V2H2Form` による作用の一般形を外し、生成集合の包含を閉包の定義から示した。

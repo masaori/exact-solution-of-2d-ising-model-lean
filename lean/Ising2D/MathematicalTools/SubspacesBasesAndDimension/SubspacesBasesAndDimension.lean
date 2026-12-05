@@ -505,14 +505,17 @@ theorem concatenated_bases_of_direct_sum_form_basis {Vs U W : Set (Matrix ι κ 
 
 end DirectSum
 
-/-- 本文にブロックの無い補助（基底を列に並べた行列が逆行列を持つこと）: 基底 `v_1, …, v_n` を列に並べた `P` は両側逆行列を持つ。 -/
-theorem matrix_of_basis_columns_has_inverse {n : ℕ} (v : Fin n → Matrix (Fin n) (Fin 1) ℂ)
-    (hv : MatIsBasis Set.univ v) :
-    ∃ P' : Matrix (Fin n) (Fin n) ℂ,
+/-- 本文にブロックの無い補助（基底を列に並べた行列が逆行列を持つこと）: 基底 `v_1, …, v_N` を列に並べた `P` は両側逆行列を持つ。
+数ベクトルの添字は一般の有限型 `n`、基底の番号は `Fin N` に取る（`trace_of_idempotent` の Step 3 で、数ベクトルの添字が `Conf M` の行列と、
+`im Q`・`ker Q` の基底をつないだ番号 `Fin (r + s)` へ当てるため。`N` が `n` の元の個数に等しいことは使わず、仮定もしない）。
+`mat_mult_associative` の具体版は添字が `Fin m` に限るので、mathlib の `Matrix.mul_assoc`。 -/
+theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [DecidableEq n] {N : ℕ}
+    (v : Fin N → Matrix n (Fin 1) ℂ) (hv : MatIsBasis Set.univ v) :
+    ∃ P' : Matrix (Fin N) n ℂ,
       P' * Matrix.of (fun i j => v j i 0) = 1 ∧ Matrix.of (fun i j => v j i 0) * P' = 1 := by
-  set P : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i j => v j i 0 with hP
+  set P : Matrix n (Fin N) ℂ := Matrix.of fun i j => v j i 0 with hP
   -- 準備 (L): `P y = Σ_j y_j v_j`
-  have hL : ∀ y : Matrix (Fin n) (Fin 1) ℂ, P * y = matLinComb (fun j => y j 0) v := by
+  have hL : ∀ y : Matrix (Fin N) (Fin 1) ℂ, P * y = matLinComb (fun j => y j 0) v := by
     intro y; ext i z
     have hz : z = 0 := Subsingleton.elim _ _
     subst hz
@@ -522,37 +525,39 @@ theorem matrix_of_basis_columns_has_inverse {n : ℕ} (v : Fin n → Matrix (Fin
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [hP, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, complex_multiplication_is_commutative]
       -- `mat_columnwise` の成分・`complex_multiplication_is_commutative`・`def_matrix_scalar_multiple`
-  -- 標準基底 `e_k`（`(e_k)_i = δ_{ik}`）
-  let e : Fin n → Matrix (Fin n) (Fin 1) ℂ := fun k => Matrix.of fun i _ => if k = i then 1 else 0
+  -- 標準基底 `e_k`（`(e_k)_i = δ_{ik}`、`k ∈ n`）
+  let e : n → Matrix n (Fin 1) ℂ := fun k => Matrix.of fun i _ => if k = i then 1 else 0
   -- Step 1: `PC = I`
   choose cc hcc using fun k => hv.1.2 (e k) trivial
-  let C : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun j k => cc k j
+  let C : Matrix (Fin N) n ℂ := Matrix.of fun j k => cc k j
   have hPC : P * C = 1 := by
     ext i k
-    have h := congrArg (fun X : Matrix (Fin n) (Fin 1) ℂ => X i 0) (hL (Matrix.of fun j _ => cc k j))
+    have h := congrArg (fun X : Matrix n (Fin 1) ℂ => X i 0) (hL (Matrix.of fun j _ => cc k j))
     simp only [Matrix.mul_apply, Matrix.of_apply] at h
     rw [Matrix.mul_apply]                                     -- `mat_mult`
     simp only [C, Matrix.of_apply]                            -- `C`・`c^{(k)}` の定め方
     rw [h, ← hcc k]                                           -- (L)・`c_{jk}` の取り方
     simp [e, Matrix.one_apply, eq_comm]                       -- `e_k` の定め方・`def_identity_matrix`
+  -- 係数の側の標準基底 `e'_l`（`(e'_l)_t = δ_{lt}`、`l ∈ Fin N`）
+  let e' : Fin N → Matrix (Fin N) (Fin 1) ℂ := fun l => Matrix.of fun t _ => if l = t then 1 else 0
   -- Step 2: `CP = I`
   have hCP : C * P = 1 := by
     ext j l
-    let y : Matrix (Fin n) (Fin 1) ℂ := (C * P) * e l - e l
+    let y : Matrix (Fin N) (Fin 1) ℂ := (C * P) * e' l - e' l
     have hPy : P * y = 0 := by
-      simp only [y, Matrix.mul_sub, ← mat_mult_associative, hPC, Matrix.one_mul, sub_self]
+      simp only [y, Matrix.mul_sub, ← Matrix.mul_assoc, hPC, Matrix.one_mul, sub_self]
         -- `mat_mult_vector_difference`・`mat_mult_associative`・Step 1・`identity_matrix_is_left_unit_of_mat_mult`・`matrix_difference_zero_iff_equal`
     have hy : ∀ t, y t 0 = 0 := hv.2 _ (by rw [← hL]; exact hPy)   -- (L) と線型独立性
-    have hcol : ((C * P) * e l) j 0 = (C * P) j l := by        -- `finite_sum_with_single_nonzero_term`
+    have hcol : ((C * P) * e' l) j 0 = (C * P) j l := by       -- `finite_sum_with_single_nonzero_term`
       rw [Matrix.mul_apply]
-      simp only [e, Matrix.of_apply, mul_ite, complex_one_is_multiplicative_identity_right, complex_times_zero_is_zero]  -- `k ≠ l` の項は `(CP)_{jk} 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
+      simp only [e', Matrix.of_apply, mul_ite, complex_one_is_multiplicative_identity_right, complex_times_zero_is_zero]  -- `k ≠ l` の項は `(CP)_{jk} 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
       rw [Finset.sum_ite_eq]
       simp
     have h := hy j
     simp only [y, Matrix.sub_apply, hcol] at h
     rw [sub_eq_zero] at h                                     -- `matrix_difference_zero_iff_equal` の `⇒`
     rw [h]
-    simp [e, Matrix.one_apply, eq_comm]                       -- `e_l` の定め方・`def_identity_matrix`
+    simp [e', Matrix.one_apply, eq_comm]                      -- `e'_l` の定め方・`def_identity_matrix`
   exact ⟨C, hCP, hPC⟩
 
 section OneDimensional

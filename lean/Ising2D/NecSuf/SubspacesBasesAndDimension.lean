@@ -446,14 +446,15 @@ section ColumnsInverse
 
 variable {K : Type*} [CommRing K]
 
-/-- **`matrix_of_basis_columns_has_inverse`**: 列ベクトル `v_j : Mat(n,1)` を並べた `P` は両側逆行列を持つ。 -/
-theorem matrix_of_basis_columns_has_inverse {n : ℕ} (v : Fin n → Matrix (Fin n) (Fin 1) K)
-    (hv : FamIsBasis K Set.univ v) :
-    ∃ P' : Matrix (Fin n) (Fin n) K,
+/-- **`matrix_of_basis_columns_has_inverse`**: 列ベクトル `v_j : Mat(n,1)` を並べた `P` は両側逆行列を持つ
+（具体版と同じく、行の添字は一般の有限型 `n`、基底の番号は `Fin N`）。 -/
+theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [DecidableEq n] {N : ℕ}
+    (v : Fin N → Matrix n (Fin 1) K) (hv : FamIsBasis K Set.univ v) :
+    ∃ P' : Matrix (Fin N) n K,
       P' * Matrix.of (fun i j => v j i 0) = 1 ∧ Matrix.of (fun i j => v j i 0) * P' = 1 := by
-  set P : Matrix (Fin n) (Fin n) K := Matrix.of fun i j => v j i 0 with hP
+  set P : Matrix n (Fin N) K := Matrix.of fun i j => v j i 0 with hP
   -- 準備 (L): `P y = Σ_j y_j v_j`（`y` の第 `j` 成分は `y j 0`）
-  have hL : ∀ y : Matrix (Fin n) (Fin 1) K, P * y = famLinComb (fun j => y j 0) v := by
+  have hL : ∀ y : Matrix (Fin N) (Fin 1) K, P * y = famLinComb (fun j => y j 0) v := by
     intro y; ext i z
     have hz : z = 0 := Subsingleton.elim _ _
     subst hz
@@ -462,39 +463,41 @@ theorem matrix_of_basis_columns_has_inverse {n : ℕ} (v : Fin n → Matrix (Fin
     rw [Matrix.sum_apply]                                          -- `finite_sum_of_matrices_entrywise`
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [hP, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, mul_comm]  -- `mat_columnwise`・可換律・`def_matrix_scalar_multiple`
-  -- 標準基底 `e_k`
-  let e : Fin n → Matrix (Fin n) (Fin 1) K := fun k => Matrix.of fun i _ => if k = i then 1 else 0
+  -- 標準基底 `e_k`（`k ∈ n`）
+  let e : n → Matrix n (Fin 1) K := fun k => Matrix.of fun i _ => if k = i then 1 else 0
   -- Step 1: `PC = I`
   choose cc hcc using fun k => hv.1.2 (e k) trivial
-  let C : Matrix (Fin n) (Fin n) K := Matrix.of fun j k => cc k j
+  let C : Matrix (Fin N) n K := Matrix.of fun j k => cc k j
   have hPC : P * C = 1 := by
     ext i k
-    have h := congrArg (fun X : Matrix (Fin n) (Fin 1) K => X i 0)
+    have h := congrArg (fun X : Matrix n (Fin 1) K => X i 0)
       (hL (Matrix.of fun j _ => cc k j))
     simp only [Matrix.mul_apply, Matrix.of_apply] at h
     rw [Matrix.mul_apply]
     simp only [C, Matrix.of_apply]
     rw [h, ← hcc k]                                                -- (L)・`c_{jk}` の取り方
     simp [e, Matrix.one_apply, eq_comm]                            -- `e_k` の定め方・`def_identity_matrix`
+  -- 係数の側の標準基底 `e'_l`（`l ∈ Fin N`）
+  let e' : Fin N → Matrix (Fin N) (Fin 1) K := fun l => Matrix.of fun t _ => if l = t then 1 else 0
   -- Step 2: `CP = I`
   have hCP : C * P = 1 := by
     ext j l
-    let y : Matrix (Fin n) (Fin 1) K := (C * P) * e l - e l
+    let y : Matrix (Fin N) (Fin 1) K := (C * P) * e' l - e' l
     have hPy : P * y = 0 := by
       simp only [y, Matrix.mul_sub, ← Matrix.mul_assoc, hPC, Matrix.one_mul, sub_self]
         -- `mat_mult_vector_difference`・`mat_mult_associative`・Step 1・`identity_matrix_is_left_unit_of_mat_mult`
     have hy : ∀ t, y t 0 = 0 := hv.2 _ (by rw [← hL]; exact hPy)   -- (L) と線型独立性
-    -- `(CP)e_l` の第 `j` 成分は `(CP)_{jl}`（`finite_sum_with_single_nonzero_term`）
-    have hcol : ((C * P) * e l) j 0 = (C * P) j l := by
+    -- `(CP)e'_l` の第 `j` 成分は `(CP)_{jl}`（`finite_sum_with_single_nonzero_term`）
+    have hcol : ((C * P) * e' l) j 0 = (C * P) j l := by
       rw [Matrix.mul_apply]
-      simp only [e, Matrix.of_apply, mul_ite, mul_one, mul_zero]
+      simp only [e', Matrix.of_apply, mul_ite, mul_one, mul_zero]
       rw [Finset.sum_ite_eq]
       simp
     have h := hy j
     simp only [y, Matrix.sub_apply, hcol] at h
     rw [sub_eq_zero] at h
     rw [h]
-    simp [e, Matrix.one_apply, eq_comm]                            -- `e_l` の定め方・`def_identity_matrix`
+    simp [e', Matrix.one_apply, eq_comm]                           -- `e'_l` の定め方・`def_identity_matrix`
   exact ⟨C, hCP, hPC⟩
 
 end ColumnsInverse

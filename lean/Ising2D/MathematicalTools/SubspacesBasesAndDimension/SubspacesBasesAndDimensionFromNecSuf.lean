@@ -163,9 +163,9 @@ theorem one_dimensional_subspace_is_multiples_of_nonzero_element_of_necSuf {U : 
 
 end Claims
 
-theorem matrix_of_basis_columns_has_inverse_of_necSuf {n : ℕ} (v : Fin n → Matrix (Fin n) (Fin 1) ℂ)
-    (hv : MatIsBasis Set.univ v) :
-    ∃ P' : Matrix (Fin n) (Fin n) ℂ,
+theorem matrix_of_basis_columns_has_inverse_of_necSuf {n : Type*} [Fintype n] [DecidableEq n] {N : ℕ}
+    (v : Fin N → Matrix n (Fin 1) ℂ) (hv : MatIsBasis Set.univ v) :
+    ∃ P' : Matrix (Fin N) n ℂ,
       P' * Matrix.of (fun i j => v j i 0) = 1 ∧ Matrix.of (fun i j => v j i 0) * P' = 1 :=
   NecSuf.matrix_of_basis_columns_has_inverse v hv
 
