@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+type: software
+title: "Exact solution of the two-dimensional Ising model, formalized in Lean 4"
+abstract: >-
+  A Lean 4 + mathlib formalization of the exact solution of the two-dimensional
+  Ising model on a periodic square lattice: Onsager's closed form of the free
+  energy, the critical point K_c = (1/2) log(1 + sqrt 2), and the logarithmic
+  divergence of the second derivative of the free energy at the critical point.
+  The proof uses only complex numbers and concrete complex matrices, except for
+  the thermodynamic limit.
+authors:
+  # TODO(publication): authors, affiliations and ORCID iDs, in citation order.
+  - family-names: "TODO(publication)"
+    given-names: "TODO(publication)"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - mathlib
+  - formal verification
+  - Ising model
+  - Onsager solution
+  - transfer matrix
+  - statistical mechanics

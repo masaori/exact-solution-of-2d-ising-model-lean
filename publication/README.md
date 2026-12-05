@@ -1,0 +1,76 @@
+# 公開の準備
+
+Lean の形式化を、次の5段階で公開する。
+
+1. GitHub: コード・著者・検証手順を公開する。
+2. Zenodo: GitHub の Release を保存し、DOI を取って研究ソフトウェアとして引用できるようにする。
+3. Lean Zulip: 成果を紹介する。
+4. arXiv: 証明の戦略、形式化の困難、AI の使い方、既存の形式化との違いを論文にまとめる。
+5. 査読付き論文: 形式化に伴う数学的・方法論的な新規性が十分にあれば投稿する。
+
+公開に進むのは、次の2つが済んでからである。
+
+- Lean の記述の修正
+- V(−) の対角化と転送行列の全固有値。Kaufman と Schultz–Mattis–Lieb の方法と、本文の証明を対応させる
+
+## 公開する形
+
+**このリポジトリそのものは公開しない。** 履歴と作業ツリーに、作業の記録（`MEMORY.md`、`docs/tasks/`）、
+管理の台帳、元の原稿の共著者の連絡先が入っているためである。公開用のリポジトリを別に作り、
+`export.sh` が組み立てた中身だけを入れる。履歴は写さない。
+
+```sh
+bash publication/export.sh <出力先>          # 公開に使う。未確定の欄が残っていれば失敗する
+bash publication/export.sh <出力先> --draft  # 中身の確認用
+```
+
+| ファイル | 役割 |
+| --- | --- |
+| `public-files.txt` | 公開するパスの許可の一覧。ここに無いものは写らない |
+| `forbidden-patterns.txt` | 出力に現れたら失敗させる語（作業の記録の名前、連絡先、鍵の形） |
+| `overlay/README.md` | 公開用の README（英語）。主定理・検証手順・構成 |
+| `overlay/CITATION.cff` | 引用情報。GitHub の「Cite this repository」と Zenodo の記録の元になる |
+| `overlay/LICENSE` | Apache License 2.0（mathlib と同じ） |
+| `overlay/.github/workflows/lean.yml` | push ごとに `lake build`・主定理の型と公理の検査・sorry の検査を走らせる |
+
+Zenodo は `.zenodo.json` があるとそちらだけを読み、`CITATION.cff` を無視する。
+引用情報を1か所で持つため、`.zenodo.json` は置かない。
+
+### 公開する範囲
+
+- `lean/` の Lean のソース（`Ising2D.lean`、`Ising2D/`）、ツールチェーンと依存の固定
+  （`lean-toolchain`、`lakefile.toml`、`lake-manifest.json`）、検証のスクリプト2本
+  （`check-end-to-end.sh`、`check-no-sorry.sh`）。
+
+### 公開しない範囲と理由
+
+- `MEMORY.md`、`docs/`: 作業の記録と手順書である。
+- `lean/*ledger*.txt`、`lean/mathlib-symbols-*.txt` と、それを読む検査のスクリプト: 改修の管理の台帳である。
+  主定理の正しさは `check-end-to-end.sh` と `check-no-sorry.sh` で確かめられる。
+- `lean/README.md`、`lean/docs/`: 元のリポジトリ（masaori/math）の道筋を指していて、このリポジトリ単独では辿れない。
+- `structured-latex/`（人手証明の正本）: PDF を組む `tools/build-latex.ts` が元のリポジトリの
+  `structured-latex/renderers/` を読み込むので、このリポジトリ単独では組めない。単独で組めるようになったら、
+  人手証明の PDF を公開に足す（arXiv の段階でも要る）。
+- `Ising(自著).typst`、`_old/`、`sage/`、`sagemath/` ほか直下のメモ: 元の原稿と途中の検討である。
+  `Ising(自著).typst` には共著者の連絡先が書いてある。
+
+## 公開の手順
+
+### 1. GitHub
+
+1. `overlay/README.md` と `overlay/CITATION.cff` の `TODO(publication)` を、著者・所属・ORCID iD で埋める。
+2. `bash publication/export.sh <出力先>` で組み立てる。
+3. 公開用のリポジトリを作り、出力先を1つのコミットにして push する。
+4. GitHub Actions の `Lean` が通ることを確かめる。
+
+### 2. Zenodo
+
+1. Zenodo に GitHub のアカウントでログインし、GitHub 連携の画面で公開用のリポジトリを有効にする
+   （リポジトリの持ち主の操作）。**Release を作るより前に行う。** 有効にする前の Release は Zenodo に保存されない。
+2. GitHub で Release（例: `v1.0.0`）を作る。Zenodo が保存し、DOI を発行する。
+3. 発行された DOI を `overlay/README.md` と `overlay/CITATION.cff`（`doi:`）に足し、書き出し直して push する。
+
+### 3〜5. Lean Zulip、arXiv、査読付き論文
+
+DOI が出てから行う。紹介文と論文には、主定理（`Ising2D.onsager_exact_solution_end_to_end`）、
+検証手順、DOI を書く。

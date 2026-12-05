@@ -1,0 +1,9 @@
+# 公開する GitHub リポジトリへ写すパス（このリポジトリの直下から見たパス）。
+# ディレクトリは配下の追跡されているファイルを全部写す。ここに無いものは写さない。
+lean/Ising2D.lean
+lean/Ising2D
+lean/lakefile.toml
+lean/lake-manifest.json
+lean/lean-toolchain
+lean/scripts/check-end-to-end.sh
+lean/scripts/check-no-sorry.sh

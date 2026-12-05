@@ -1,0 +1,14 @@
+# 公開する木に1件でも現れたら、書き出しを失敗させる正規表現（grep -E、大文字小文字を区別しない）。
+# 作業の記録・運用の文書・個人の連絡先が、許可の一覧の変更で紛れ込むことを防ぐ。
+MEMORY\.md
+supervision-log
+auto-loop-state
+web\.app
+slack
+@gmail\.com
+/home/
+/Users/
+ghp_[A-Za-z0-9]
+github_pat_
+xox[abp]-
+AKIA[0-9A-Z]{16}

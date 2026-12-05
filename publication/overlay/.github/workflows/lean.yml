@@ -1,0 +1,27 @@
+name: Lean
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Check the end-to-end theorem statement and its axioms
+        working-directory: lean
+        run: ./scripts/check-end-to-end.sh
+      - name: Check that no sorry remains
+        working-directory: lean
+        run: ./scripts/check-no-sorry.sh
