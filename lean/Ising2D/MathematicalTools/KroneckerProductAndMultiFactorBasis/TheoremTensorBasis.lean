@@ -2,7 +2,7 @@
 # 抽象テンソル冪の基底
 
 mathlib の抽象テンソル冪 `⨂[K] (_ : Fin M), V` の基底を、`V` の基底から作る。
-`Ising2D/Representation.lean` の `toMatrixAlgHom_basis` が使う。
+`Ising2D/Representation.lean` の `tensorPowAlgEquiv` が使う。
 
 本文の `tensor_basis`（`structured-latex/content/002_linear_space_general.ts`）は、行列単位のクロネッカー積の族が
 `Mat(2^M, ℂ)` の基底であり、標準基底のクロネッカー積の族が `ℂ^{2^M}` の基底であるという具体的な主張で、
@@ -52,7 +52,7 @@ theorem tensorPowBasis_repr_tprod_apply (M : ℕ) (b : Basis ι K V)
 `Mat(2, ℂ)` の標準基底（行列単位 `E_{ij}`）から作られる族
 `p ↦ E_{p(0)} ⊗ ⋯ ⊗ E_{p(M-1)}` は `Mat(2, ℂ)^{⊗M}` の ℂ-基底である。
 
-`toMatrixAlgHom_basis`（`Ising2D/Representation.lean`）が、行列表現の行列単位へ写ることを述べる。 -/
+`tensorPowAlgEquiv`（`Ising2D/Representation.lean`）の証明が、行列表現の行列単位へ写ることを示す。 -/
 noncomputable def matTensorPowBasis (M : ℕ) :
     Basis (Fin M → Fin 2 × Fin 2) ℂ (AbstractTensorPow M) :=
   tensorPowBasis M (Matrix.stdBasis ℂ (Fin 2) (Fin 2))

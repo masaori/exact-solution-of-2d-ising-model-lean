@@ -515,9 +515,6 @@ Ising2D.thetaTilde_of_self_conj
 Ising2D.thetaTilde_one_sub
 Ising2D.thetaTilde_period_for_checkZY
 Ising2D.thetaTilde_sub
-Ising2D.toMatrixAlgHom
-Ising2D.toMatrixAlgHom_basis
-Ising2D.toMatrixAlgHom_tprod
 Ising2D.trace_add_matrix
 Ising2D.trace_binaryWordMatrixSum
 Ising2D.trace_of_scalar_multiple

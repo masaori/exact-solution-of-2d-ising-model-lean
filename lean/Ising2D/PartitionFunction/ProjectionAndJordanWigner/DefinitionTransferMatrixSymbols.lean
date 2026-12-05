@@ -461,19 +461,18 @@ end PauliTransposes
 
 原文の `σ^a_k := I ⊗ ⋯ ⊗ σ^a (k 番目) ⊗ ⋯ ⊗ I` を、
 `Ising2D.siteProd`（`Ising2D/Representation.lean`）で作る。
-`siteProd` は多重線型写像なので、第 `k` 成分だけを動かす線型写像
-`MultilinearMap.toLinearMap` としてまとめて定義できる。 -/
+第 `k` 因子だけを `A` に置き換えた並び `Function.update 1 k A` のクロネッカー積として定める。 -/
 
 section SiteOp
 
 variable {M : ℕ}
 
 /-- 第 `k` テンソル因子だけを `A` に置き換えたテンソル積
-`I ⊗ ⋯ ⊗ A (k 番目) ⊗ ⋯ ⊗ I ∈ Mat(2, ℂ)^{⊗M}`。
+`I ⊗ ⋯ ⊗ A (k 番目) ⊗ ⋯ ⊗ I ∈ Mat(2, ℂ)^{⊗M}`（人手 `def_site_pauli_matrices`）。
 
-`A` について線型であることは `siteProd` の多重線型性から自動的に従う。 -/
-noncomputable def siteOp (k : Fin M) : Matrix (Fin 2) (Fin 2) ℂ →ₗ[ℂ] TensorPow M :=
-  (siteProd M).toLinearMap 1 k
+`A` についてのスカラー倍は `siteProd_update_smul`（人手 `kronecker_multilinear` の `r = 1` の場合）で外へ出す。 -/
+noncomputable def siteOp (k : Fin M) (A : Matrix (Fin 2) (Fin 2) ℂ) : TensorPow M :=
+  siteProd M (Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) k A)
 
 theorem siteOp_apply (k : Fin M) (A : Matrix (Fin 2) (Fin 2) ℂ) :
     siteOp k A = siteProd M (Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) k A) :=

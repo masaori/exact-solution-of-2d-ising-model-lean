@@ -31,6 +31,33 @@ theorem eq_sum_siteProd_single (X : TensorPow M) :
   conv_lhs => rw [matrix_eq_sum_E M X]
   exact Finset.sum_congr rfl fun IJ _ => by rw [E_eq_siteProd_single]
 
+/-- 必要十分版が仮定する多重線型写像として束ねたクロネッカー積。各因子についての和とスカラー倍の保存は、
+具体版の `kronecker_multilinear` と同じ成分の計算（積を第 `j` 因子とそれ以外の因子に分ける）で示す。 -/
+noncomputable def siteProdMultilinear (M : ℕ) :
+    MultilinearMap ℂ (fun _ : Fin M => Matrix (Fin 2) (Fin 2) ℂ) (TensorPow M) where
+  toFun := siteProd M
+  map_update_add' x j a b := by
+    ext s t
+    simp only [siteProd_apply, Matrix.add_apply]
+    rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ j),
+      ← Finset.prod_erase_mul _ _ (Finset.mem_univ j),
+      ← Finset.prod_erase_mul _ _ (Finset.mem_univ j)]
+    simp only [Function.update_self, Matrix.add_apply, mul_add]
+    congr 2 <;> exact Finset.prod_congr rfl fun k hk => by
+      rw [Function.update_of_ne (Finset.ne_of_mem_erase hk),
+        Function.update_of_ne (Finset.ne_of_mem_erase hk)]
+  map_update_smul' x j c a := by
+    ext s t
+    simp only [siteProd_apply, Matrix.smul_apply, smul_eq_mul]
+    rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ j),
+      ← Finset.prod_erase_mul _ _ (Finset.mem_univ j)]
+    simp only [Function.update_self, Matrix.smul_apply, smul_eq_mul]
+    rw [mul_left_comm]
+    congr 2
+    exact Finset.prod_congr rfl fun k hk => by
+      rw [Function.update_of_ne (Finset.ne_of_mem_erase hk),
+        Function.update_of_ne (Finset.ne_of_mem_erase hk)]
+
 /-- **`<kronecker_family_of_spanning_family_spans>` を必要十分版から導出した形**（具体版と同じ型）。 -/
 theorem kronecker_family_of_spanning_family_spans_of_necSuf (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
     (hb : ∀ A : Matrix (Fin 2) (Fin 2) ℂ, ∃ c : Fin 4 → ℂ, A = ∑ a, c a • b a) (X : TensorPow M) :
@@ -40,7 +67,7 @@ theorem kronecker_family_of_spanning_family_spans_of_necSuf (b : Fin 4 → Matri
         Matrix.single (IJ.1 k) (IJ.2 k) (1 : ℂ)) t) :=
     eq_sum_siteProd_single
   have h := NecSuf.mem_familyCombinations_of_spanning (R := ℂ) (V := Matrix (Fin 2) (Fin 2) ℂ)
-    (W := TensorPow M) (n := M) (ι := Fin 4) (κ := Conf M × Conf M) (siteProd M) b hb
+    (W := TensorPow M) (n := M) (ι := Fin 4) (κ := Conf M × Conf M) (siteProdMultilinear M) b hb
     (fun IJ k => Matrix.single (IJ.1 k) (IJ.2 k) (1 : ℂ)) hf X
   obtain ⟨d, hd⟩ := h
   exact ⟨d, hd⟩

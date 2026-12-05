@@ -143,16 +143,22 @@ theorem siteOp_pow (m : Fin M) (B : Matrix (Fin 2) (Fin 2) ℂ) (p : ℕ) :
 /-- **人手の中間目標**: `exp(t σ^x_m) = I⊠⋯⊠exp(t σ^x)⊠⋯⊠I`（`t = K_2^*`）。 -/
 theorem exp_smul_sigmaX (t : ℂ) (m : Fin M) :
     exp (t • sigmaX m) = siteOp m (exp (t • pauliX)) := by
-  open scoped Matrix.Norms.Operator in
-  let L : Matrix (Fin 2) (Fin 2) ℂ →L[ℂ] TensorPow M := (siteOp m).toContinuousLinearMap
-  -- 指数級数の部分和への冪の等式の適用
-  have hterm : ∀ p : ℕ, L (((Nat.factorial p : ℂ))⁻¹ • (t • pauliX) ^ p)
+  -- 指数級数の各項への冪の等式の適用（スカラーは `kronecker_multilinear` の `r = 1` の場合で前へ出す）
+  have hterm : ∀ p : ℕ, siteOp m (((Nat.factorial p : ℂ))⁻¹ • (t • pauliX) ^ p)
       = ((Nat.factorial p : ℂ))⁻¹ • (t • sigmaX m) ^ p := fun p => by
-    rw [LinearMap.coe_toContinuousLinearMap', map_smul, siteOp_pow, map_smul]
+    rw [smul_pow, smul_pow, smul_smul, smul_smul, siteOp_apply, siteProd_update_smul,
+      ← siteOp_apply, siteOp_pow]
     rfl
-  -- 成分ごとの極限（連続線型写像による級数の像と、極限の一意性）
   open scoped Matrix.Norms.Operator in
-  have hL := (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) (t • pauliX)).mapL L
+  have h0 := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) (t • pauliX)
+  -- 成分ごとの極限: `(I⊠⋯⊠A⊠⋯⊠I)_{s,u} = (∏_{k≠m} I_{s_k u_k}) · A_{s_m u_m}` なので、
+  -- 級数の各成分に定数を掛けた和をとる
+  have hL : HasSum (fun p : ℕ => siteOp m (((Nat.factorial p : ℂ))⁻¹ • (t • pauliX) ^ p))
+      (siteOp m (exp (t • pauliX))) := by
+    refine Pi.hasSum.mpr fun s => Pi.hasSum.mpr fun u => ?_
+    simp only [siteOp_apply, siteProd_update_apply]
+    exact ((Pi.hasSum.mp ((Pi.hasSum.mp h0) (s m))) (u m)).mul_left _
+  -- 極限の一意性
   open scoped Matrix.Norms.Operator in
   have hR := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) (t • sigmaX m)
   simp only [hterm] at hL
@@ -218,8 +224,10 @@ theorem exp_smul_sum_sigmaX (t : ℂ) :
 /-- 人手の「`kronecker_multilinear` で各因子のスカラーを前へ出す」段。 -/
 theorem siteProd_smul_const (c : ℂ) (B : Matrix (Fin 2) (Fin 2) ℂ) :
     siteProd M (fun _ => c • B) = c ^ M • siteProd M (fun _ => B) := by
-  rw [MultilinearMap.map_smul_univ (siteProd M) (fun _ => c) (fun _ => B), Finset.prod_const,
-    Finset.card_univ, Fintype.card_fin]
+  -- 成分ごとに、`(cB)` の成分の `M` 個の積を `c^M` と `B` の成分の積に分ける（`def_kronecker` (2)）
+  ext s t
+  simp only [siteProd_apply, Matrix.smul_apply, smul_eq_mul, Finset.prod_mul_distrib,
+    Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 
 /-- **人手 `second_transfer_matrix_pauli_form`:
 `V_2 = (2 sinh 2K_2)^{M_col/2} exp(K_2^* ∑_{m=1}^{M_col} σ^x_m)`**（前係数は人手の定義

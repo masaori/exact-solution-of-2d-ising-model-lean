@@ -45,8 +45,10 @@ private theorem epsilon_eq_siteProd_for_jordanWigner :
 
 private theorem siteProd_smul_family_for_jordanWigner (c : Fin M → ℂ)
     (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
-    siteProd M (fun i => c i • x i) = (∏ i, c i) • siteProd M x :=
-  MultilinearMap.map_smul_univ (siteProd M) c x
+    siteProd M (fun i => c i • x i) = (∏ i, c i) • siteProd M x := by
+  -- 成分ごとに、`(c_i A_i)` の成分の積を `∏ c_i` と `∏ (A_i)` の成分の積に分ける（`def_kronecker` (2)）
+  ext s t
+  simp only [siteProd_apply, Matrix.smul_apply, smul_eq_mul, Finset.prod_mul_distrib]
 
 /-! ## 単一サイトの Pauli 行列の積 -/
 

@@ -176,7 +176,10 @@ theorem Y_transpose (m : Fin M) : (Y m)ᵀ = -(Y m) := by
     · split
       · exact pauliY_transpose
       · exact Matrix.transpose_one
-  rw [hfam, jw_eq_xString_mul, map_neg, Matrix.mul_neg, ← jw_eq_xString_mul]
+  -- 第 `m` 因子の `-1` 倍は `kronecker_multilinear` の `r = 1` の場合で前へ出す
+  have hneg : siteOp m (-pauliY) = -siteOp m pauliY := by
+    rw [siteOp_apply, siteOp_apply, ← neg_one_smul ℂ pauliY, siteProd_update_smul, neg_one_smul]
+  rw [hfam, jw_eq_xString_mul, hneg, Matrix.mul_neg, ← jw_eq_xString_mul]
 
 /-! ## `Z_j^*`, `Y_j^*`
 

@@ -28,18 +28,16 @@ section Bridge
 
 variable (M : ℕ)
 
-/-- 各サイトの行列を成分ごとに掛け合わせる多重線型写像
+/-- 各サイトの行列を成分ごとに掛け合わせたクロネッカー積（人手 `def_kronecker` (2) の成分の式）
 
 `(x_0, …, x_{M-1}) ↦ [ (s, t) ↦ ∏_{i} (x_i)_{s(i), t(i)} ]`。
 
 これは Kronecker 積 `x_0 ⊗ₖ ⋯ ⊗ₖ x_{M-1}` を、添字を `Fin (2^M)` ではなく
-スピン配置 `Conf M` で書いたものにほかならない。 -/
-noncomputable def siteProd :
-    MultilinearMap ℂ (fun _ : Fin M => Matrix (Fin 2) (Fin 2) ℂ) (TensorPow M) :=
-  (Matrix.ofLinearEquiv ℂ).toLinearMap.compMultilinearMap <|
-    MultilinearMap.pi fun s : Conf M => MultilinearMap.pi fun t : Conf M =>
-      (MultilinearMap.mkPiAlgebra ℂ (Fin M) ℂ).compLinearMap fun i =>
-        Matrix.entryLinearMap ℂ ℂ (s i) (t i)
+スピン配置 `Conf M` で書いたものにほかならない。本文の定義どおり成分の有限積で定める、ただの関数である
+（各因子についての線型性は本文 `kronecker_multilinear` の成分の計算で示す。
+`MathematicalTools/KroneckerProductAndMultiFactorBasis/ClaimKroneckerMultilinear.lean`）。 -/
+noncomputable def siteProd (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) : TensorPow M :=
+  Matrix.of fun s t => ∏ i : Fin M, x i (s i) (t i)
 
 @[simp]
 theorem siteProd_apply (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) (s t : Conf M) :
@@ -61,54 +59,72 @@ theorem siteProd_mul (x y : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
   rw [Finset.prod_univ_sum, Fintype.piFinset_univ]
   exact Finset.sum_congr rfl fun u _ => Finset.prod_mul_distrib
 
-/-- 抽象テンソル冪から行列表現への ℂ-代数準同型。 -/
-noncomputable def toMatrixAlgHom : AbstractTensorPow M →ₐ[ℂ] TensorPow M :=
-  PiTensorProduct.liftAlgHom (siteProd M) (siteProd_one M) (siteProd_mul M)
-
-@[simp]
-theorem toMatrixAlgHom_tprod (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
-    toMatrixAlgHom M (⨂ₜ[ℂ] i, x i) = siteProd M x := by
-  simp [toMatrixAlgHom]
-
 /-- 多重添字 `p : Fin M → Fin 2 × Fin 2` と行列単位の添字対 `(I, J) : Conf M × Conf M` の対応。 -/
 def confPairEquiv : (Fin M → Fin 2 × Fin 2) ≃ Conf M × Conf M :=
   Equiv.arrowProdEquivProdArrow _ _ _
-
-/-- `toMatrixAlgHom` は、抽象テンソル冪の基底（`matTensorPowBasis`）を
-行列環の標準基底（行列単位）へ全単射に写す。 -/
-theorem toMatrixAlgHom_basis (p : Fin M → Fin 2 × Fin 2) :
-    toMatrixAlgHom M (matTensorPowBasis M p) =
-      Matrix.stdBasis ℂ (Conf M) (Conf M) (confPairEquiv M p) := by
-  rw [matTensorPowBasis_apply, toMatrixAlgHom_tprod, Matrix.stdBasis_eq_single]
-  ext s t
-  simp only [siteProd_apply, Matrix.single_apply, confPairEquiv,
-    Equiv.arrowProdEquivProdArrow_apply]
-  rw [Finset.prod_boole]
-  simp [funext_iff, forall_and]
 
 /-- **`Mat(2, ℂ)^{⊗M}` の 2 通りの表現は ℂ-代数として同型**。
 
 抽象テンソル冪 `⨂[ℂ] (_ : Fin M), Mat(2, ℂ)` と、スピン配置で添字づけた行列環
 `Matrix (Conf M) (Conf M) ℂ` は ℂ-代数同型である。
-同型写像は `⨂ₜ x ↦ [ (s,t) ↦ ∏_i (x_i)_{s(i)t(i)} ]`（= Kronecker 積）。 -/
+同型写像は `⨂ₜ x ↦ [ (s,t) ↦ ∏_i (x_i)_{s(i)t(i)} ]`（= Kronecker 積）。
+
+`PiTensorProduct.liftAlgHom` は多重線型写像を要求するので、`siteProd M` の各因子についての
+加法性・スカラー倍を成分の有限積の計算（第 `j` 因子とそれ以外への分解）で示し、この定義の中でだけ
+多重線型写像に組む。全単射であることは、抽象テンソル冪の基底（`matTensorPowBasis`）を
+行列環の標準基底（行列単位）へ添字の全単射 `confPairEquiv` で写すことから従う。 -/
 noncomputable def tensorPowAlgEquiv : AbstractTensorPow M ≃ₐ[ℂ] TensorPow M := by
-  refine AlgEquiv.ofBijective (toMatrixAlgHom M) ?_
-  have h : (toMatrixAlgHom M).toLinearMap =
+  let f : AbstractTensorPow M →ₐ[ℂ] TensorPow M := PiTensorProduct.liftAlgHom
+      { toFun := siteProd M
+        map_update_add' := fun x j a b => by
+          ext s t
+          simp only [siteProd_apply, Matrix.add_apply]
+          rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ j),
+            ← Finset.prod_erase_mul _ _ (Finset.mem_univ j),
+            ← Finset.prod_erase_mul _ _ (Finset.mem_univ j)]
+          simp only [Function.update_self, Matrix.add_apply, mul_add]
+          congr 2 <;> exact Finset.prod_congr rfl fun k hk => by
+            rw [Function.update_of_ne (Finset.ne_of_mem_erase hk),
+              Function.update_of_ne (Finset.ne_of_mem_erase hk)]
+        map_update_smul' := fun x j c a => by
+          ext s t
+          simp only [siteProd_apply, Matrix.smul_apply, smul_eq_mul]
+          rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ j),
+            ← Finset.prod_erase_mul _ _ (Finset.mem_univ j)]
+          simp only [Function.update_self, Matrix.smul_apply, smul_eq_mul]
+          rw [mul_left_comm]
+          congr 2
+          exact Finset.prod_congr rfl fun k hk => by
+            rw [Function.update_of_ne (Finset.ne_of_mem_erase hk),
+              Function.update_of_ne (Finset.ne_of_mem_erase hk)] }
+      (siteProd_one M) (siteProd_mul M)
+  have htprod : ∀ x : Fin M → Matrix (Fin 2) (Fin 2) ℂ, f (⨂ₜ[ℂ] i, x i) = siteProd M x :=
+    fun x => by simp [f]
+  have hbasis : ∀ p : Fin M → Fin 2 × Fin 2, f (matTensorPowBasis M p) =
+      Matrix.stdBasis ℂ (Conf M) (Conf M) (confPairEquiv M p) := fun p => by
+    rw [matTensorPowBasis_apply, htprod, Matrix.stdBasis_eq_single]
+    ext s t
+    simp only [siteProd_apply, Matrix.single_apply, confPairEquiv,
+      Equiv.arrowProdEquivProdArrow_apply]
+    rw [Finset.prod_boole]
+    simp [funext_iff, forall_and]
+  refine AlgEquiv.ofBijective f ?_
+  have h : f.toLinearMap =
       ((matTensorPowBasis M).equiv (Matrix.stdBasis ℂ (Conf M) (Conf M))
         (confPairEquiv M) : AbstractTensorPow M ≃ₗ[ℂ] TensorPow M).toLinearMap := by
     refine (matTensorPowBasis M).ext fun p => ?_
-    rw [AlgHom.toLinearMap_apply, LinearEquiv.coe_coe, Basis.equiv_apply,
-      toMatrixAlgHom_basis]
-  have : ⇑(toMatrixAlgHom M) =
+    rw [AlgHom.toLinearMap_apply, LinearEquiv.coe_coe, Basis.equiv_apply, hbasis]
+  have : ⇑f =
       ⇑((matTensorPowBasis M).equiv (Matrix.stdBasis ℂ (Conf M) (Conf M)) (confPairEquiv M)) :=
-    congrArg (fun f : AbstractTensorPow M →ₗ[ℂ] TensorPow M => ⇑f) h
+    congrArg (fun g : AbstractTensorPow M →ₗ[ℂ] TensorPow M => ⇑g) h
   rw [this]
   exact LinearEquiv.bijective _
 
 @[simp]
 theorem tensorPowAlgEquiv_tprod (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
-    tensorPowAlgEquiv M (⨂ₜ[ℂ] i, x i) = siteProd M x :=
-  toMatrixAlgHom_tprod M x
+    tensorPowAlgEquiv M (⨂ₜ[ℂ] i, x i) = siteProd M x := by
+  show PiTensorProduct.lift _ (⨂ₜ[ℂ] i, x i) = siteProd M x
+  exact PiTensorProduct.lift.tprod x
 
 /-- 添字を `Fin (2^M)` にした Kronecker 表現 `Matrix (Fin (2^M)) (Fin (2^M)) ℂ` は、
 `TensorPow M` の**添字の付け替えにすぎない**（`finFunctionFinEquiv : (Fin M → Fin 2) ≃ Fin (2^M)`）。
