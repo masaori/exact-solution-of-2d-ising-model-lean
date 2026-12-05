@@ -69,7 +69,6 @@ sinh²(γ(θ)/2) = sinh²(κ/2) + A sin²(θ/2)
 | 03 | check_03_elementary_bounds.sage | `elementary_sine_bounds`（`c_0`）、`closed_form_log_integral`・`arcsinh_two_sided_log_bounds`・`log_integral_two_sided_bounds`・`three_halves_power_integral_bound`（旧 `closed_form_log_integral` の三つの主張）、`sine_integral_two_sided` の両側評価、`γ` の導関数の式と `\|∂_κγ\|≤1` | PASS | （run-log.txt 参照） |
 | 04 | check_04_G_second_derivative.sage | 本文 Step 1（(R5) の交換・`\|G'\|≤1/2`）／Step 2,3（折り返しと `J,T` 分解）／Step 4,5,6 の各定数／Step 7 の `6/5`、偶関数性、発散 | PASS | （run-log.txt 参照） |
 | 05 | check_05_specific_heat.sage | `f''` の分解式、主定理の `45` / `49`、比 `f''/log(1/\|K−K_c\|) → 8/π`、有限 `M` からの収束、`C = k_B K² f''` | PASS | （run-log.txt 参照） |
-| 06 | check_06_x_log_inverse_at_most_inverse_e.sage | `specific_heat_log_divergence` の Step 4 の準備 `g(x) = x log(1/x) ≤ 1/e`（`0 < x ≤ 1`）の各行: `1/t` と `log(1/t)` の導関数、`g'(t) = log(1/t) − 1`、`g'` の符号（`t = 1/e` で 0）、(R4)・(R3) の二つの鎖、`g(1/e) = 1/e`、Step 4 の 1 行目の絶対値の積。e を含む符号は区間演算（256 ビット）で判定 | PASS | logs/check_06_x_log_inverse_at_most_inverse_e.sage.log |
 
 ## 実測値（本文の定数はいずれも最適化していない）
 
@@ -88,7 +87,6 @@ Step 6 の実測 2.1492 は本文の限界 2.201 に最も近い。**この段�
 
 ## 備考
 
-- check 05 の比 `f''/log(1/|K−K_c|) → 8/π` と両側の評価は、2026-12-01 に `specific_heat_log_divergence` の主張と証明（Step 8）から参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避した側の検算で、本文の行ではない（本文が引くのは `45` と `49` の評価だけ）。検算は退避した主張の裏付けとして残す。
 - **`κ → 0` の比の収束は遅い**（`|比 − 8/π| ≤ 49/log(1/|K−K_c|)` の速さしか出ない）。
   `|K−K_c| = 1e-24` でも比は 2.480 で `8/π = 2.5465` に届かない。これは対数発散の性質であって
   誤りではないので、check 05 では「理論限界内にあること」と「単調に近づくこと」で判定する。

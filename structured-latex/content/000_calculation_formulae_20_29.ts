@@ -1138,27 +1138,17 @@ z\cdot 1_{\mathbb{C}}
         math(String.raw`z=(a,b)\in\mathbb{C}`),
         " について ",
         math(String.raw`z\ne(0,0)\iff a^2+b^2>0`),
-        " を示す。まず、",
-        ref("real_square_is_nonnegative"),
-        "（",
-        math(String.raw`r\to a`),
-        "、",
-        math(String.raw`r\to b`),
-        "）の ",
-        math(String.raw`0\le a^2`),
-        " と ",
-        math(String.raw`0\le b^2`),
-        " から",
+        " を示す。まず",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 a^2+b^2
 &\ge 0+b^2
-&&\bigl(\because\ 0\le a^2\ \text{に}\ \mathbb{R}\ \text{の順序と加法の両立}\ x\le y\Rightarrow x+t\le y+t\ (x\to 0,\ y\to a^2,\ t\to b^2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= b^2
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to b^2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&\ge 0
-&&(\because\ \text{上の}\ 0\le b^2)
+&&(\because\ \mathbb{R}\ \text{では平方は非負であることと、和が順序を保つこと})\\
+&\ge 0+0
+&&(\because\ \mathbb{R}\ \text{では平方は非負であることと、和が順序を保つこと})\\
+&= 0
+&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to 0)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -1239,8 +1229,8 @@ a^2+b^2
         " であるから ",
         math(String.raw`(a^2+b^2)(c^2+d^2)>0`),
         " である（",
-        ref("real_product_of_positives_is_positive"),
-        "）。",
+        math(String.raw`\mathbb{R}`),
+        " では正の元どうしの積は正）。",
         ref("product_of_sums_of_two_squares_identity"),
         " より ",
         math(String.raw`zw=(ac-bd,\ ad+bc)`),
@@ -1411,7 +1401,6 @@ t
     conversion: {
       status: "converted",
       notes: [
-        "2026-11-28（Lean の点検の直し、行「ℝ の数・順序・差・商」の順序の (a)）: 名前だけで引いていた「実数の平方は非負」を主張 real_square_is_nonnegative の参照にした。零でないことと平方和が正であることの同値の a²+b² ≥ 0 の鎖は、平方の非負と加法との両立を一行で使っていたので、a²・b² の非負を先に述べ、順序と加法の両立・加法の単位元・b² の非負の 3 行にした（鎖の両端は不変）。",
         "原文の proof は TODO のみ。ここで証明を与えた。" +
           "原文の z^{-1}=1/z は、商 w/z := w z^{-1} を定めたうえでの記法の一致として解釈した。",
         "2026-08-09: 式変形の書き方を統一した。Step 1〜Step 8 の番号を内容の分かる名前へ改め、" +
@@ -1430,62 +1419,6 @@ t
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: 「積について閉じること」の段の恒等式 (ac−bd)²+(ad+bc)² = (a²+b²)(c²+d²) は、abs_basic_properties の (4) の鎖が「multiplicative_group_of_cc の「積について閉じること」の恒等式」として証明の中の段を引いていた。この主張（ℂ^× は群をなす）からは引けないので、鎖の式を変えずに新しい主張 product_of_sums_of_two_squares_identity（このブロックの直前）の証明へ移し、ここではその参照を置いた。",
         "2026-11-18（Lean の通しの証明のゴールラインの確認）: 「逆元の存在」の鎖の 2 行が参照の無い根拠（「C の積の定義」「1_C = (1,0)」）だったので、definition_of_cc の積（a → a, b → b, c → a/(a²+b²), d → −b/(a²+b²)）と inclusion_rr_to_cc の 1_C = (1,0) を右辺から左辺へ、の参照に替えた。式・鎖の両端・段数は不変。数値検証: sagemath/check/121_multiplicative_group_of_cc/check_inverse_chain_cited_rows.sage。",
         "2026-11-18（Lean の通しの証明のゴールラインの確認）: 「逆元の一意性」の段は S の元を a, b, b' と書いており、同じ証明の z=(a,b) の実数の成分 a, b と文字が衝突していたので、S の元を s, t, t' に替えた（a → s, b → t, b' → t'。単位元 e と鎖の形・段数は不変）。この証明の中で s, t は他に使っていない。",
-      ],
-    },
-  },
-  {
-    id: "calc_formulae_definition_complex_inverse",
-    kind: "definition",
-    title: { text: "0 でない複素数の逆数" },
-    labels: ["def_complex_inverse"],
-    lean: ["Ising2D.complex_mul_inv_cancel", "Ising2D.complex_inv_mul_cancel"],
-    statement: [
-      paragraph([
-        math(String.raw`z \in \mathbb{C}^{\times}`),
-        "（",
-        math(String.raw`z \in \mathbb{C}`),
-        "、",
-        math(String.raw`z \neq 0_{\mathbb{C}}`),
-        "）について、",
-        math(String.raw`z`),
-        " の逆数 ",
-        math(String.raw`z^{-1} \in \mathbb{C}^{\times}`),
-        " を、",
-      ]),
-      displayMath(String.raw`z\,w = 1_{\mathbb{C}}\quad\text{かつ}\quad w\,z = 1_{\mathbb{C}}`),
-      paragraph([
-        "を満たす ",
-        math(String.raw`w \in \mathbb{C}^{\times}`),
-        " と定める。積は ",
-        ref("definition_of_cc"),
-        " の積、",
-        math(String.raw`1_{\mathbb{C}}`),
-        " は ",
-        ref("inclusion_rr_to_cc"),
-        " の ",
-        math(String.raw`1_{\mathbb{C}} = (1_{\mathbb{R}})_{\mathbb{C}}`),
-        " である。そのような ",
-        math(String.raw`w`),
-        " は、",
-        ref("multiplicative_group_of_cc"),
-        "（",
-        math(String.raw`\mathbb{C}^{\times}`),
-        " は群をなす。群の逆元は一つに定まり、その主張が逆元を ",
-        math(String.raw`z^{-1}`),
-        " と一つの記号で書くのはこのためである）の群の逆元としてただ一つ存在するので、",
-        math(String.raw`z^{-1}`),
-        " は定まる。",
-        ref("multiplicative_group_of_cc"),
-        " の主張が ",
-        math(String.raw`z^{-1}`),
-        " と書いた逆元はこれである。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℂ とその演算」のうち逆数）: 原文（Typst）に対応ブロックは無い。ℂ の逆数 z^{-1} は multiplicative_group_of_cc の主張の中で記法として導入されるだけで、定めるブロックが無かった（def_complex_quotient も右辺の w^{-1} をその主張の逆元として引いていた）。" +
-          "Lean の具体版は Ising2D.complex_mul_inv_cancel・Ising2D.complex_inv_mul_cancel（MathematicalTools/SetNotationAndComplexCartesianArithmetic/DefinitionComplexInverse.lean）。Lean の ℂ の ⁻¹ は 0 でも値を持つ全域の写像で、ℂ^× への制限が定める二つの式を満たすことを示し、逆元の一意性によって人手の z^{-1} と一致する。",
       ],
     },
   },
@@ -1607,7 +1540,7 @@ t
         " は可換群である。",
       ]),
       paragraph([
-        "この加法の逆元は ",
+        "この加法逆元は ",
         ref("multiply_by_minus_one"),
         " の ",
         math(String.raw`-z:=(-1_{\mathbb{C}})\cdot z`),
@@ -1754,8 +1687,8 @@ t
         "で定める。右辺の ",
         math(String.raw`w^{-1}`),
         " は ",
-        ref("def_complex_inverse"),
-        " の逆数、積は ",
+        ref("multiplicative_group_of_cc"),
+        " の逆元、積は ",
         ref("definition_of_cc"),
         " の積である。",
         math(String.raw`z = 1_{\mathbb{C}}`),
@@ -1776,7 +1709,6 @@ t
         "2026-11-10（Lean の通しの証明）: 原文（Typst）に対応ブロックは無い。ℂ の分数は本文全体で使われていたが、定めるブロックが無く、" +
           "exp_of_negative_i_real_as_cos_minus_i_sin の主鎖が「2_C ≠ 0_C による分数」「分配法則」「i ≠ 0_C による分数」を 1 行で当てていた。" +
           "一ステップ一定理に割るために足した（multiplicative_group_of_cc の 1/z = z^{-1} とは、1_C z^{-1} = z^{-1} で一致する）。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℂ とその演算」のうち商）: 右辺の w^{-1} の参照を、multiplicative_group_of_cc の逆元から、それを定める def_complex_inverse に替えた。Lean の具体版を Ising2D.complex_div_eq_mul_inv（MathematicalTools/SetNotationAndComplexCartesianArithmetic/DefinitionComplexQuotient.lean）とし、欄 lean に書いた。Lean の ℂ の / は 0 でも値を持つ全域の写像で、人手の商はその w ≠ 0_C への制限に当たる。定義の式は不変。",
       ],
     },
   },
@@ -1792,8 +1724,8 @@ t
         " を ",
         ref("inclusion_rr_to_cc"),
         " の略記とし、",
-        math(String.raw`2_{\mathbb{C}} = (2_{\mathbb{R}})_{\mathbb{C}} = (2, 0) \in \mathbb{C}`),
-        " である。",
+        math(String.raw`2_{\mathbb{C}} := (2_{\mathbb{R}})_{\mathbb{C}} = (2, 0) \in \mathbb{C}`),
+        " とする。",
         math(String.raw`2_{\mathbb{C}} \neq 0_{\mathbb{C}} = (0, 0)`),
         "（実部が ",
         math(String.raw`2 \neq 0`),
@@ -2631,93 +2563,6 @@ b
     },
   },
   {
-    id: "calculation_formulae_claim_real_product_of_positives_is_positive",
-    kind: "claim",
-    title: { text: "正の実数どうしの積は正" },
-    labels: ["real_product_of_positives_is_positive"],
-    lean: ["Ising2D.real_product_of_positives_is_positive"],
-    statement: [
-      paragraph([
-        math(String.raw`a, b \in \mathbb{R}`),
-        "、",
-        math(String.raw`0 < a`),
-        "、",
-        math(String.raw`0 < b`),
-        " とする。積・",
-        math(String.raw`0`),
-        "・順序 ",
-        math(String.raw`\leq`),
-        " は ",
-        ref("set_and_algebra_notation"),
-        " の順序体 ",
-        math(String.raw`\mathbb{R}`),
-        " のもの、",
-        math(String.raw`<`),
-        " は ",
-        ref("def_real_strict_order"),
-        " の狭義の順序である。このとき",
-      ]),
-      displayMath(String.raw`0 < a\cdot b`),
-      paragraph(["が成り立つ。"]),
-    ],
-    proof: [
-      paragraph([
-        "準備。",
-        math(String.raw`0 < a`),
-        "・",
-        math(String.raw`0 < b`),
-        " から、",
-        math(String.raw`0 \leq a`),
-        "・",
-        math(String.raw`0 \leq b`),
-        "・",
-        math(String.raw`a \neq 0`),
-        "・",
-        math(String.raw`b \neq 0`),
-        " を出す。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 < a
-&\Longrightarrow 0 \leq a\ \wedge\ 0 \neq a
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to a)\bigr)\\
-&\Longrightarrow 0 \leq a\ \wedge\ a \neq 0
-&&\bigl(\because\ \text{等号の対称律}\ x = y \Rightarrow y = x\ (x \to a,\ y \to 0)\ \text{の対偶}\bigr)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-0 < b
-&\Longrightarrow 0 \leq b\ \wedge\ 0 \neq b
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to b)\bigr)\\
-&\Longrightarrow 0 \leq b\ \wedge\ b \neq 0
-&&\bigl(\because\ \text{等号の対称律}\ x = y \Rightarrow y = x\ (x \to b,\ y \to 0)\ \text{の対偶}\bigr)
-\end{aligned}`),
-      paragraph(["準備の 4 つの事実から、"]),
-      displayMath(String.raw`\begin{aligned}
-0 \leq a\ \wedge\ 0 \leq b
-&\Longrightarrow 0 \leq a\cdot b
-&&\bigl(\because\ \mathbb{R}\ \text{の順序と乗法の両立}\ (0 \leq x\ \wedge\ 0 \leq y) \Rightarrow 0 \leq x\cdot y\ (x \to a,\ y \to b)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-a \neq 0\ \wedge\ b \neq 0
-&\Longrightarrow a\cdot b \neq 0
-&&\bigl(\because\ \blkref{real_product_of_nonzero_is_nonzero}\ (a \to a,\ b \to b)\bigr)\\
-&\Longrightarrow 0 \neq a\cdot b
-&&\bigl(\because\ \text{等号の対称律}\ x = y \Rightarrow y = x\ (x \to 0,\ y \to a\cdot b)\ \text{の対偶}\bigr)
-\end{aligned}`),
-      paragraph(["であり、この 2 つを合わせて"]),
-      displayMath(String.raw`\begin{aligned}
-0 \leq a\cdot b\ \wedge\ 0 \neq a\cdot b
-&\Longrightarrow 0 < a\cdot b
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to a\cdot b)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-27（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」のうち順序の (a)）: 原文（Typst）に対応ブロックは無い。set_and_algebra_notation の順序と乗法の両立は ≤ の形 (0 ≤ x ∧ 0 ≤ y) ⇒ 0 ≤ xy だけなのに、本文の証明が狭義の形「ℝ で正の数どうしの積は正（ℝ は順序体）」を名前だけで根拠にしていたので、≤ の両立と real_product_of_nonzero_is_nonzero と def_real_strict_order から示す主張として足し、その根拠をこのブロックへの参照に替えた。Lean の具体版は Ising2D.real_product_of_positives_is_positive（MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimRealProductOfPositivesIsPositive.lean）。数値検証: sagemath/check/real_product_of_positives_is_positive/。",
-      ],
-    },
-  },
-  {
     id: "calculation_formulae_claim_real_product_of_inverses_is_inverse_of_product",
     kind: "claim",
     title: { text: "0 でない実数の逆元どうしの積は積の逆元" },
@@ -2815,15 +2660,19 @@ a^{-1}\cdot b^{-1}
         math(String.raw`0`),
         "・",
         math(String.raw`1`),
+        "・順序 ",
+        math(String.raw`<`),
         " は ",
         ref("set_and_algebra_notation"),
         " の順序体 ",
         math(String.raw`\mathbb{R}`),
-        " のもの、狭義の順序 ",
-        math(String.raw`<`),
+        " のものである（",
+        math(String.raw`x < y`),
         " は ",
-        ref("def_real_strict_order"),
-        " で定めたものである。このとき",
+        math(String.raw`x \leq y`),
+        " かつ ",
+        math(String.raw`x \neq y`),
+        " のこと）。このとき",
       ]),
       displayMath(String.raw`0 < 1`),
       paragraph(["が成り立つ。"]),
@@ -2836,12 +2685,6 @@ a^{-1}\cdot b^{-1}
         ref("set_and_algebra_notation"),
         "）の公理より ",
         math(String.raw`0 \neq 1`),
-        " であり、等号の対称律 ",
-        math(String.raw`x = y \Rightarrow y = x`),
-        "（",
-        math(String.raw`x \to 1,\ y \to 0`),
-        "）の対偶より ",
-        math(String.raw`1 \neq 0`),
         " である。",
         math(String.raw`-1 \in \mathbb{R}`),
         " は ",
@@ -2849,41 +2692,26 @@ a^{-1}\cdot b^{-1}
         " の ",
         math(String.raw`1`),
         " の加法の逆元である。",
-      ]),
-      paragraph([
+        math(String.raw`\mathbb{R}`),
+        " の順序は全順序（",
+        math(String.raw`\mathbb{R}`),
+        " は順序体 ",
         ref("set_and_algebra_notation"),
-        " の全順序 ",
-        math(String.raw`x \le y \vee y \le x`),
-        "（",
-        math(String.raw`x \to 0,\ y \to 1`),
-        "）より ",
-        math(String.raw`0 \le 1`),
+        "）なので ",
+        math(String.raw`0 \leq 1`),
         " か ",
-        math(String.raw`1 \le 0`),
-        " である。それぞれの場合について",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 \le 1
-&\Longrightarrow 0 \le 1\ \wedge\ 0 \neq 1
-&&\bigl(\because\ \text{準備の}\ 0 \neq 1\bigr)\\
-&\Longrightarrow 0 < 1
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to 1)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-1 \le 0
-&\Longrightarrow 1 \le 0\ \wedge\ 1 \neq 0
-&&\bigl(\because\ \text{準備の}\ 1 \neq 0\bigr)\\
-&\Longrightarrow 1 < 0
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 1,\ y \to 0)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph([
-        "である。",
-        math(String.raw`0 \le 1`),
-        " の場合は、上の第一の鎖の結論が主張そのものである。",
-        math(String.raw`1 \le 0`),
-        " の場合は、上の第二の鎖の結論 ",
+        math(String.raw`1 \leq 0`),
+        " であり、",
+        math(String.raw`0 \neq 1`),
+        " と合わせて ",
+        math(String.raw`0 < 1`),
+        " か ",
         math(String.raw`1 < 0`),
-        " から ",
+        " である。",
+        math(String.raw`0 < 1`),
+        " の場合は主張そのものである。",
+        math(String.raw`1 < 0`),
+        " の場合にも ",
         math(String.raw`0 < 1`),
         " となることを示す。",
       ]),
@@ -2892,14 +2720,14 @@ a^{-1}\cdot b^{-1}
 &= 1 + (-1)
 &&\bigl(\because\ \blkref{def_real_difference}\ \text{の加法の逆元}\ z + (-z) = 0\ (z \to 1)\ \text{を右辺から左辺へ}\bigr)\\
 &< 0 + (-1)
-&&\bigl(\because\ \text{上の第二の鎖の結論}\ 1 < 0\ \text{と、}\blkref{real_less_than_preserved_by_adding_on_right}\ \text{の}\ x < y \Rightarrow x + c < y + c\ (x \to 1,\ y \to 0,\ c \to -1)\bigr)\\
+&&\bigl(\because\ \text{場合の仮定}\ 1 < 0\ \text{と、}\mathbb{R}\ \text{の順序と加法の両立}\ x < y \Rightarrow x + c < y + c\ \text{（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）の}\ x \to 1,\ y \to 0,\ c \to -1\bigr)\\
 &= -1
 &&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to -1)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 0
 &< (-1)\cdot(-1)
-&&\bigl(\because\ \text{上の第三の鎖の結論}\ 0 < -1\ \text{を 2 つの因子へ当て、}\blkref{real_product_of_positives_is_positive}\ (a \to -1,\ b \to -1)\bigr)\\
+&&\bigl(\because\ \text{上の鎖の}\ 0 < -1\ \text{を 2 つの因子へ当て、}\mathbb{R}\ \text{で正の数どうしの積は正（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）}\bigr)\\
 &= 1\cdot 1
 &&\bigl(\because\ \blkref{real_negation_times_negation_is_product}\ (a \to 1,\ b \to 1)\bigr)\\
 &= 1
@@ -2916,8 +2744,6 @@ a^{-1}\cdot b^{-1}
       notes: [
         "2026-11-15（Lean の通しの証明のゴールラインの確認）: 原文（Typst）に対応ブロックは無い。本文は ℝ の 0 < 1・0 < 2・2 ≠ 0 を名前だけで根拠にしており（zero_in_closed_interval_from_minus_half_pi_to_half_pi・inverse_of_sqrt_cc・relation_of_gamma_2_theta_tilde ほか）、0 < 1 は順序体の公理に含まれないので、ℝ の 2 を定めて 0 < 2 を示す前段として示す主張にした。Lean の具体版は Ising2D.real_zero_less_than_one（MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimRealZeroLessThanOne.lean）、必要十分版は Ising2D.NecSuf.zero_lt_one_of_orderedAxioms（NecSuf/ZeroLtOneOfOrderedAxioms.lean）。数値検証: sagemath/check/real_zero_less_than_one/。",
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: ℝ の単位元を set_and_algebra_notation で引く行に、使った形と代入が書かれていない、または形が参照の後ろに置かれていたので、multiplicative_group_of_cc・monoid_of_polar_representation の同じ行と同じ「0（1）は ℝ の加法（乗法）の単位元 形 (代入)（参照）」の並びにした: 0 + (−1) = −1（0 + x = x の x → −1）と 1·1 = 1（x·1 = x の x → 1）。式・鎖の両端・段数は不変。SageMath の検算 check_unit_rows_cite_set_and_algebra_notation.sage を足した。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」のうち順序の (a)）: 狭義の順序と加法の両立 x < y ⇒ x + c < y + c を「ℝ の順序と加法の両立（ℝ は順序体 set_and_algebra_notation）」として名前だけで引いていた行の根拠を、この回に足した主張 real_less_than_preserved_by_adding_on_right への参照に替えた（1 < 0 の場合の第 1 の鎖の 2 行目）。式・鎖の両端・段数は不変。",
-        "2026-11-27（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」のうち順序の (e)）: 準備の「全順序なので 0 ≤ 1 か 1 ≤ 0 であり、0 ≠ 1 と合わせて 0 < 1 か 1 < 0」の段は、< の定義を名前を出さずに使っていた。set_and_algebra_notation の全順序（x → 0, y → 1）で 0 ≤ 1 か 1 ≤ 0 に分け、それぞれを 0 ≠ 1（1 ≤ 0 の側は、準備に足した等号の対称律の対偶による 1 ≠ 0）と def_real_strict_order で 0 < 1・1 < 0 にする 2 本の鎖に割った。主張の「x < y は x ≤ y かつ x ≠ y のこと」も def_real_strict_order への参照に替えた。1 < 0 の側の後の 2 本の鎖は不変（引く結論の呼び方だけ替えた）。",
       ],
     },
   },
@@ -2964,7 +2790,7 @@ a^{-1}\cdot b^{-1}
 &= 0 + 1
 &&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to 1)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\text{を右辺から左辺へ}\bigr)\\
 &< 1 + 1
-&&\bigl(\because\ \blkref{real_zero_less_than_one}\ \text{の}\ 0 < 1\ \text{と、}\blkref{real_less_than_preserved_by_adding_on_right}\ \text{の}\ x < y \Rightarrow x + c < y + c\ (x \to 0,\ y \to 1,\ c \to 1)\bigr)\\
+&&\bigl(\because\ \blkref{real_zero_less_than_one}\ \text{の}\ 0 < 1\ \text{と、}\mathbb{R}\ \text{の順序と加法の両立}\ x < y \Rightarrow x + c < y + c\ \text{（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）の}\ x \to 0,\ y \to 1,\ c \to 1\bigr)\\
 &= 2
 &&\bigl(\because\ \blkref{def_real_two}\ \text{を右辺から左辺へ}\bigr)
 \end{aligned}`),
@@ -2980,7 +2806,6 @@ a^{-1}\cdot b^{-1}
       notes: [
         "2026-11-15（Lean の通しの証明のゴールラインの確認）: 原文（Typst）に対応ブロックは無い。本文は ℝ の 0 < 2 を名前だけで根拠にしており（zero_in_closed_interval_from_minus_half_pi_to_half_pi の準備の 0 < 2^{-1} など）、2 を def_real_two で定めたので、その 2 について 0 < 2 を real_zero_less_than_one から示す主張にした。Lean の具体版は Ising2D.real_zero_less_than_two（MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimRealZeroLessThanTwo.lean）、必要十分版は Ising2D.NecSuf.zero_lt_two_of_orderedAxioms（NecSuf/ZeroLtTwoOfOrderedAxioms.lean）。数値検証: sagemath/check/real_zero_less_than_two/。",
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: ℝ の単位元を set_and_algebra_notation で引く行に、使った形と代入が書かれていない、または形が参照の後ろに置かれていたので、multiplicative_group_of_cc・monoid_of_polar_representation の同じ行と同じ「0（1）は ℝ の加法（乗法）の単位元 形 (代入)（参照）」の並びにした: 1 = 0 + 1（0 + x = x の x → 1 を右辺から左辺へ）。式・鎖の両端・段数は不変。SageMath の検算 check_unit_rows_cite_set_and_algebra_notation.sage を足した。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」のうち順序の (a)）: 狭義の順序と加法の両立 x < y ⇒ x + c < y + c を「ℝ の順序と加法の両立（ℝ は順序体 set_and_algebra_notation）」として名前だけで引いていた行の根拠を、この回に足した主張 real_less_than_preserved_by_adding_on_right への参照に替えた（準備の鎖の 2 行目）。式・鎖の両端・段数は不変。",
       ],
     },
   },
@@ -3270,60 +3095,6 @@ a + a
     },
   },
   {
-    id: "calculation_formulae_claim_real_half_plus_half_is_original",
-    kind: "claim",
-    title: { text: "実数を 2 で割った商を二つ足すともとの実数に戻る" },
-    labels: ["real_half_plus_half_is_original"],
-    lean: ["Ising2D.real_half_plus_half_is_original"],
-    statement: [
-      paragraph([
-        math(String.raw`b \in \mathbb{R}`),
-        " とする。和・積・",
-        math(String.raw`1`),
-        "・乗法の逆元 ",
-        math(String.raw`x^{-1}`),
-        " は ",
-        ref("set_and_algebra_notation"),
-        " の順序体 ",
-        math(String.raw`\mathbb{R}`),
-        " のもの、",
-        math(String.raw`2`),
-        " は ",
-        ref("def_real_two"),
-        " の ",
-        math(String.raw`2 = 1 + 1 \in \mathbb{R}`),
-        "、",
-        math(String.raw`\tfrac{b}{2} \in \mathbb{R}`),
-        " は ",
-        ref("def_real_quotient"),
-        " の商（",
-        math(String.raw`y \to b,\ z \to 2`),
-        "。",
-        math(String.raw`2 \neq 0`),
-        " は ",
-        ref("real_two_is_nonzero"),
-        "）である。このとき",
-      ]),
-      displayMath(String.raw`\tfrac{b}{2} + \tfrac{b}{2} = b`),
-      paragraph(["が成り立つ。"]),
-    ],
-    proof: [
-      displayMath(String.raw`\begin{aligned}
-\tfrac{b}{2} + \tfrac{b}{2}
-&= 2\cdot\tfrac{b}{2}
-&&\bigl(\because\ \blkref{real_sum_of_two_equal_terms_is_twice}\ (a \to \tfrac{b}{2})\bigr)\\
-&= b
-&&\bigl(\because\ \blkref{real_twice_quotient_by_two_is_original}\ (b \to b)\bigr)
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-21（Lean の通しの証明のゴールラインの確認、状態台帳の「本文が定義のブロック無しに使っている語の解消」の全実数上の sin・cos の件）: 原文（Typst）に対応ブロックは無い。全実数上の sin・cos を定める準備の主張（real_section_minus_half_pi_in_principal_interval・reflected_real_section_in_principal_interval・principal_angle_plus_half_pi_at_most_pi）がそれぞれ π/2 + π/2 = π の 2 行の鎖を持っていたので、b → π で引ける主張にまとめた。Lean の具体版は Ising2D.real_half_plus_half_is_original（MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimRealHalfPlusHalfIsOriginal.lean）。数値検証: sagemath/check/real_half_plus_half_is_original/。",
-      ],
-    },
-  },
-  {
     id: "calculation_formulae_claim_real_inverse_of_positive_is_positive",
     kind: "claim",
     title: { text: "正の実数の乗法の逆元は正" },
@@ -3460,14 +3231,14 @@ a^{-1} \neq 0
 &= a^{-1} + (-a^{-1})
 &&\bigl(\because\ \blkref{def_real_difference}\ \text{の加法の逆元}\ z + (-z) = 0\ (z \to a^{-1})\ \text{を右辺から左辺へ}\bigr)\\
 &< 0 + (-a^{-1})
-&&\bigl(\because\ \text{場合の仮定}\ a^{-1} < 0\ \text{と、}\blkref{real_less_than_preserved_by_adding_on_right}\ \text{の}\ x < y \Rightarrow x + c < y + c\ (x \to a^{-1},\ y \to 0,\ c \to -a^{-1})\bigr)\\
+&&\bigl(\because\ \text{場合の仮定}\ a^{-1} < 0\ \text{と、}\mathbb{R}\ \text{の順序と加法の両立}\ x < y \Rightarrow x + c < y + c\ \text{（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）の}\ x \to a^{-1},\ y \to 0,\ c \to -a^{-1}\bigr)\\
 &= -a^{-1}
 &&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to -a^{-1})\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 0
 &< a\cdot(-a^{-1})
-&&\bigl(\because\ \text{主張の仮定}\ 0 < a\ \text{と上の鎖の}\ 0 < -a^{-1}\ \text{と、}\blkref{real_product_of_positives_is_positive}\ (a \to a,\ b \to -a^{-1})\bigr)\\
+&&\bigl(\because\ \text{主張の仮定}\ 0 < a\ \text{と上の鎖の}\ 0 < -a^{-1}\ \text{と、}\mathbb{R}\ \text{で正の数どうしの積は正（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）}\bigr)\\
 &= a\cdot\bigl((-1)\cdot a^{-1}\bigr)
 &&\bigl(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to a^{-1})\ \text{を右辺から左辺へ}\bigr)\\
 &= \bigl(a\cdot(-1)\bigr)\cdot a^{-1}
@@ -3486,7 +3257,7 @@ a^{-1} \neq 0
 &= 0 + 1
 &&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to 1)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\text{を右辺から左辺へ}\bigr)\\
 &< (-1) + 1
-&&\bigl(\because\ \text{上の鎖の}\ 0 < -1\ \text{と、}\blkref{real_less_than_preserved_by_adding_on_right}\ \text{の}\ x < y \Rightarrow x + c < y + c\ (x \to 0,\ y \to -1,\ c \to 1)\bigr)\\
+&&\bigl(\because\ \text{上の鎖の}\ 0 < -1\ \text{と、}\mathbb{R}\ \text{の順序と加法の両立}\ x < y \Rightarrow x + c < y + c\ \text{（}\blkref{set_and_algebra_notation}\text{）の}\ x \to 0,\ y \to -1,\ c \to 1\bigr)\\
 &= 1 + (-1)
 &&\bigl(\because\ \mathbb{R}\ \text{の加法の可換律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
 &= 0
@@ -3516,7 +3287,6 @@ a^{-1} \neq 0
       notes: [
         "2026-11-15（Lean の通しの証明のゴールラインの確認）: 原文（Typst）に対応ブロックは無い。正の数の乗法の逆元が正であることは順序体の公理に含まれないのに、zero_in_closed_interval_from_minus_half_pi_to_half_pi の準備の 0 < 2^{-1} ほかが「ℝ で正の数の逆数は正（ℝ は順序体）」を名前だけで根拠にしていたので、示す主張として足した。Lean の具体版は Ising2D.real_inverse_of_positive_is_positive（MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimRealInverseOfPositiveIsPositive.lean）、必要十分版は Ising2D.NecSuf.inv_pos_of_orderedAxioms（NecSuf/InvPosOfOrderedAxioms.lean）。数値検証: sagemath/check/real_inverse_of_positive_is_positive/。",
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: ℝ の単位元を set_and_algebra_notation で引く行に、使った形と代入が書かれていない、または形が参照の後ろに置かれていたので、multiplicative_group_of_cc・monoid_of_polar_representation の同じ行と同じ「0（1）は ℝ の加法（乗法）の単位元 形 (代入)（参照）」の並びにした: 0 + (−a^{-1}) = −a^{-1}（0 + x = x の x → −a^{-1}）と 1 = 0 + 1（x → 1 を右辺から左辺へ）。式・鎖の両端・段数は不変。SageMath の検算 check_unit_rows_cite_set_and_algebra_notation.sage を足した。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」のうち順序の (a)）: 狭義の順序と加法の両立 x < y ⇒ x + c < y + c を「ℝ の順序と加法の両立（ℝ は順序体 set_and_algebra_notation）」として名前だけで引いていた行の根拠を、この回に足した主張 real_less_than_preserved_by_adding_on_right への参照に替えた（第 1 の鎖の 2 行目と第 3 の鎖の 2 行目）。式・鎖の両端・段数は不変。",
       ],
     },
   },
@@ -3562,7 +3332,7 @@ a^{-1} \neq 0
 &= 0 + (-a)
 &&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to -a)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\text{を右辺から左辺へ}\bigr)\\
 &< a + (-a)
-&&\bigl(\because\ \text{主張の仮定}\ 0 < a\ \text{と、}\blkref{real_less_than_preserved_by_adding_on_right}\ \text{の}\ x < y \Rightarrow x + c < y + c\ (x \to 0,\ y \to a,\ c \to -a)\bigr)\\
+&&\bigl(\because\ \text{主張の仮定}\ 0 < a\ \text{と、}\mathbb{R}\ \text{の順序と加法の両立}\ x < y \Rightarrow x + c < y + c\ \text{（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）の}\ x \to 0,\ y \to a,\ c \to -a\bigr)\\
 &= 0
 &&\bigl(\because\ \blkref{def_real_difference}\ \text{の加法の逆元}\ z + (-z) = 0\ (z \to a)\bigr)
 \end{aligned}`),
@@ -3572,7 +3342,6 @@ a^{-1} \neq 0
       notes: [
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: 原文（Typst）に対応ブロックは無い。正の数の加法の逆元が負であることは順序体の公理に含まれないのに、trace_of_epsilon_V_plus_via_check_eigenvalues の Step 7 の ȟ = −1 の背理の鎖の 4 行目が「ℝ で a > 0 なら −a < 0」を名前だけで根拠にしていたので、示す主張として足した。Lean の具体版は Ising2D.real_negation_of_positive_is_negative（MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimRealNegationOfPositiveIsNegative.lean）、必要十分版は Ising2D.NecSuf.neg_lt_zero_of_zero_lt（NecSuf/NegLtZeroOfZeroLt.lean）。数値検証: sagemath/check/real_negation_of_positive_is_negative/。",
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: ℝ の単位元を set_and_algebra_notation で引く行に、使った形と代入が書かれていない、または形が参照の後ろに置かれていたので、multiplicative_group_of_cc・monoid_of_polar_representation の同じ行と同じ「0（1）は ℝ の加法（乗法）の単位元 形 (代入)（参照）」の並びにした: −a = 0 + (−a)（0 + x = x の x → −a を右辺から左辺へ）。式・鎖の両端・段数は不変。SageMath の検算 check_unit_rows_cite_set_and_algebra_notation.sage を足した。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」のうち順序の (a)）: 狭義の順序と加法の両立 x < y ⇒ x + c < y + c を「ℝ の順序と加法の両立（ℝ は順序体 set_and_algebra_notation）」として名前だけで引いていた行の根拠を、この回に足した主張 real_less_than_preserved_by_adding_on_right への参照に替えた（鎖の 2 行目）。式・鎖の両端・段数は不変。",
       ],
     },
   },
@@ -3587,15 +3356,19 @@ a^{-1} \neq 0
         math(String.raw`a, b \in \mathbb{R}`),
         " とする。順序 ",
         math(String.raw`\leq`),
+        "・",
+        math(String.raw`<`),
         " は ",
         ref("set_and_algebra_notation"),
         " の順序体 ",
         math(String.raw`\mathbb{R}`),
-        " のもの、",
-        math(String.raw`<`),
+        " のもの（",
+        math(String.raw`x < y`),
         " は ",
-        ref("def_real_strict_order"),
-        " の狭義の順序である。",
+        math(String.raw`x \leq y`),
+        " かつ ",
+        math(String.raw`x \neq y`),
+        " のこと）である。",
         math(String.raw`a < b`),
         " ならば、",
         math(String.raw`b < a`),
@@ -3607,17 +3380,13 @@ a^{-1} \neq 0
         math(String.raw`b < a`),
         " と仮定する。",
         math(String.raw`a < b`),
-        " の定義（",
-        ref("def_real_strict_order"),
-        "）から ",
+        " の定義から ",
         math(String.raw`a \leq b`),
         " と ",
         math(String.raw`a \neq b`),
         "、",
         math(String.raw`b < a`),
-        " の定義（",
-        ref("def_real_strict_order"),
-        "）から ",
+        " の定義から ",
         math(String.raw`b \leq a`),
         " であり、",
       ]),
@@ -3638,7 +3407,6 @@ a
       status: "added",
       notes: [
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: 原文（Typst）に対応ブロックは無い。狭義の順序の非対称律は順序体の公理に含まれないのに、trace_of_epsilon_V_plus_via_check_eigenvalues の Step 7 の ȟ = −1 の背理が「r < 0 となり r > 0 に反する」を散文だけで根拠にしていたので、示す主張として足した。Lean の具体版は Ising2D.real_less_than_is_asymmetric（MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimRealLessThanIsAsymmetric.lean）、必要十分版は Ising2D.NecSuf.not_lt_of_lt_of_antisymm（NecSuf/NotLtOfLtOfAntisymm.lean）。数値検証: sagemath/check/real_less_than_is_asymmetric/。",
-        "2026-11-22（Lean の点検の直し、未定義の記号）: 主張の中で断っていた < の意味を、新しく足した定義のブロック def_real_strict_order への参照に替え、証明の「a < b の定義から」の二か所もそれを引く形にした。論法は不変。",
       ],
     },
   },
@@ -3971,7 +3739,7 @@ z - 0_{\mathbb{C}}
 &= \Bigl(\prod_{j=1}^{m} r_j\Bigr)\, r_{m+1}
 &&\bigl(\because\ \blkref{def_finite_product_of_real_numbers}\bigr)\\
 &> 0
-&&\bigl(\because\ \blkref{real_product_of_positives_is_positive}\ \bigl(a \to \textstyle\prod_{j=1}^{m} r_j,\ b \to r_{m+1}\bigr)\ \text{に前置きの 2 つの不等号を当てる}\bigr)
+&&\bigl(\because\ \mathbb{R}\ \text{で}\ a > 0,\ b > 0\ \text{なら}\ ab > 0\ \bigl(a \to \textstyle\prod_{j=1}^{m} r_j,\ b \to r_{m+1}\bigr)\ \text{に前置きの 2 つの不等号を当てる}\bigr)
 \end{aligned}`),
       paragraph(["である。"]),
     ],
@@ -4737,8 +4505,7 @@ z^{m+1} := z^m\, z`),
       status: "added",
       notes: [
         "2026-11-02: 原文（Typst）に対応ブロックは無い。check_joint_eigenspace_decomposition の Step 4 の最後の行 2^0 = 1 が「冪の零乗」を名前だけで根拠にしていたので足した。" +
-          "行列の冪（def_exp (1) の A^0 := I、A^{m+1} := A^m A）と同じ形に揃えた。",
-        "2026-11-27（Lean の点検の直し、状態台帳の行「ℂ とその演算」の冪）: Lean の具体版は mathlib の ℂ の冪 Monoid.npow（npowRec）で、二つの式との一致を Ising2D.complex_pow_zero_and_succ（MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionPowerOfComplexNumber.lean。rfl）で示す。",
+          "行列の冪（def_exp (1) の A^0 := I、A^{m+1} := A^m A）と同じ形に揃えた。Lean の ℂ の冪は Monoid.npow で、二つの式は pow_zero・pow_succ である。",
       ],
     },
   },
@@ -4901,7 +4668,7 @@ z^2
 &= 1_{\mathbb{C}}\, 1_{\mathbb{C}}
 &&(\because\ \text{帰納法の仮定})\\
 &= 1_{\mathbb{C}}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元})
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の乗法の単位元})
 \end{aligned}`),
     ],
     conversion: {
@@ -5547,8 +5314,12 @@ z^2
         " と ",
         math(String.raw`0<2`),
         " から、",
-        ref("real_product_of_positives_is_positive"),
-        "（正の実数どうしの積は正）なので ",
+        math(String.raw`\mathbb{R}`),
+        " で正の数どうしの積は正（",
+        math(String.raw`\mathbb{R}`),
+        " は順序体 ",
+        ref("set_and_algebra_notation"),
+        "）なので ",
         math(String.raw`0<2\pi`),
         " である。また",
       ]),
@@ -5748,855 +5519,6 @@ s_{[0,2\pi)}\!\left([0]_{\sim_{\mathrm{angle}}}\right)
         "2026-11-15（Lean の通しの証明のゴールラインの確認）: 原文（Typst）に対応ブロックは無い。relation_of_gamma_2_theta_tilde の準備の地の文が、0 < π だけを根拠に角度 0 と π の整数がどちらも 0 であるとしていた（π < 2π と π − 2·0·π = π が書かれていなかった）ので、角度 π の側を 1 つの主張にした（角度 0 の側は angle_section_integer_of_zero_is_zero）。Lean の具体版は無い（Lean は角度表現の切断 s_{[0,2π)} を形式化していない）。数値検証: sagemath/check/angle_section_integer_of_pi_is_zero/。",
         "2026-11-15（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p51d)。「ℝ で 1 + 1 = 2」の名前だけの根拠の件）: 準備の π < 2π の鎖の最後の行 (1+1)π = 2π の根拠「ℝ で 1 + 1 = 2」は名前だけだったので、def_real_two を右辺から左辺へ当てる参照に替えた（式の両端と主張は不変）。",
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: ℝ の単位元を set_and_algebra_notation で引く行に、使った形と代入が書かれていない、または形が参照の後ろに置かれていたので、multiplicative_group_of_cc・monoid_of_polar_representation の同じ行と同じ「0（1）は ℝ の加法（乗法）の単位元 形 (代入)（参照）」の並びにした: π = 0 + π（0 + x = x の x → π を右辺から左辺へ）と π + π = 1·π + 1·π（1·x = x の x → π を 2 箇所へ、右辺から左辺へ）。式・鎖の両端・段数は不変。SageMath の検算 check_unit_rows_cite_set_and_algebra_notation.sage を足した。",
-      ],
-    },
-  },
-  {
-    id: "calculation_formulae_claim_real_section_minus_half_pi_in_principal_interval",
-    kind: "claim",
-    title: { tex: String.raw`0 \leq x \leq \pi \text{ なら } x - \pi/2 \in [-\pi/2,\pi/2]` },
-    labels: ["real_section_minus_half_pi_in_principal_interval"],
-    statement: [
-      paragraph([
-        math(String.raw`x \in \mathbb{R}`),
-        " が ",
-        math(String.raw`0 \leq x \leq \pi`),
-        " を満たすとする。和・",
-        math(String.raw`0`),
-        "・順序 ",
-        math(String.raw`\leq`),
-        " は ",
-        ref("set_and_algebra_notation"),
-        " の順序体 ",
-        math(String.raw`\mathbb{R}`),
-        " のもの、差と加法の逆元 ",
-        math(String.raw`-z`),
-        " は ",
-        ref("def_real_difference"),
-        " のもの、",
-        math(String.raw`\pi/2 \in \mathbb{R}`),
-        " は ",
-        ref("def_real_quotient"),
-        " の商（",
-        math(String.raw`y \to \pi,\ z \to 2`),
-        "。",
-        math(String.raw`2`),
-        " は ",
-        ref("def_real_two"),
-        " の ",
-        math(String.raw`2 = 1 + 1 \in \mathbb{R}`),
-        "）、",
-        math(String.raw`\pi \in \mathbb{R}`),
-        " は ",
-        ref("pi_is_positive"),
-        " の円周率であり、",
-        math(String.raw`-\pi/2`),
-        " は ",
-        math(String.raw`-(\pi/2)`),
-        " を表す。このとき",
-      ]),
-      displayMath(String.raw`-\pi/2 \leq x - \pi/2 \leq \pi/2`),
-      paragraph([
-        "が成り立つ。すなわち ",
-        math(String.raw`x - \pi/2`),
-        " は ",
-        ref("def_sin"),
-        " の定義域 ",
-        math(String.raw`[-\pi/2,\pi/2]`),
-        " に入る。",
-      ]),
-    ],
-    proof: [
-      paragraph(["左側の不等号を示す。"]),
-      displayMath(String.raw`\begin{aligned}
--\pi/2
-&= 0 + (-\pi/2)
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to -\pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&\leq x + (-\pi/2)
-&&\bigl(\because\ \text{仮定の}\ 0 \leq x\ \text{と、}\mathbb{R}\ \text{の順序と加法の両立}\ a \leq b \Rightarrow a + c \leq b + c\ \text{（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）の}\ a \to 0,\ b \to x,\ c \to -\pi/2\bigr)\\
-&= x - \pi/2
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to x,\ z \to \pi/2)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph(["右側の不等号を示す。"]),
-      displayMath(String.raw`\begin{aligned}
-x - \pi/2
-&= x + (-\pi/2)
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to x,\ z \to \pi/2)\bigr)\\
-&\leq \pi + (-\pi/2)
-&&\bigl(\because\ \text{仮定の}\ x \leq \pi\ \text{と、}\mathbb{R}\ \text{の順序と加法の両立}\ a \leq b \Rightarrow a + c \leq b + c\ \text{（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）の}\ a \to x,\ b \to \pi,\ c \to -\pi/2\bigr)\\
-&= (\pi/2 + \pi/2) + (-\pi/2)
-&&\bigl(\because\ \blkref{real_half_plus_half_is_original}\ (b \to \pi)\ \text{を右辺から左辺へ}\bigr)\\
-&= \pi/2 + \bigl(\pi/2 + (-\pi/2)\bigr)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の結合律}\ (x + y) + t = x + (y + t)\ (x, y \to \pi/2,\ t \to -\pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \pi/2 + 0
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の逆元}\ x + (-x) = 0\ (x \to \pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \pi/2
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ x + 0 = x\ (x \to \pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-21（Lean の通しの証明のゴールラインの確認、状態台帳の「本文が定義のブロック無しに使っている語の解消」の全実数上の sin・cos の件）: 原文（Typst）に対応ブロックは無い。def_sin_on_all_reals・def_cos_on_all_reals の一つ目の場合の引数が def_sin・def_cos の定義域に入ることを示すために足した。Lean の具体版はまだ無い。証明は π の性質を使わない（0 < π も使わない）ので、π を実数の変数に置いた形で人手と 1 対 1 の具体版を置ける。状態台帳の同じ件の次の一歩とした。数値検証: sagemath/check/real_section_minus_half_pi_in_principal_interval/。",
-      ],
-    },
-  },
-  {
-    id: "calculation_formulae_claim_reflected_real_section_in_principal_interval",
-    kind: "claim",
-    title: { tex: String.raw`\pi < x < 2\pi \text{ なら } (\pi + \pi/2) - x \in [-\pi/2,\pi/2]` },
-    labels: ["reflected_real_section_in_principal_interval"],
-    statement: [
-      paragraph([
-        math(String.raw`x \in \mathbb{R}`),
-        " が ",
-        math(String.raw`\pi < x < 2\pi`),
-        " を満たすとする。和・積・",
-        math(String.raw`0`),
-        "・順序 ",
-        math(String.raw`\leq`),
-        "・",
-        math(String.raw`<`),
-        " は ",
-        ref("set_and_algebra_notation"),
-        " の順序体 ",
-        math(String.raw`\mathbb{R}`),
-        " のもの（",
-        math(String.raw`a < b`),
-        " は ",
-        math(String.raw`a \leq b`),
-        " かつ ",
-        math(String.raw`a \neq b`),
-        " のこと）、差と加法の逆元 ",
-        math(String.raw`-z`),
-        " は ",
-        ref("def_real_difference"),
-        " のもの、",
-        math(String.raw`2`),
-        " は ",
-        ref("def_real_two"),
-        " の ",
-        math(String.raw`2 = 1 + 1 \in \mathbb{R}`),
-        "、",
-        math(String.raw`\pi/2 \in \mathbb{R}`),
-        " は ",
-        ref("def_real_quotient"),
-        " の商（",
-        math(String.raw`y \to \pi,\ z \to 2`),
-        "）、",
-        math(String.raw`\pi \in \mathbb{R}`),
-        " は ",
-        ref("pi_is_positive"),
-        " の円周率であり、",
-        math(String.raw`-\pi/2`),
-        " は ",
-        math(String.raw`-(\pi/2)`),
-        " を表す。このとき",
-      ]),
-      displayMath(String.raw`-\pi/2 \leq (\pi + \pi/2) - x \leq \pi/2`),
-      paragraph([
-        "が成り立つ。すなわち ",
-        math(String.raw`(\pi + \pi/2) - x`),
-        " は ",
-        ref("def_sin"),
-        " の定義域 ",
-        math(String.raw`[-\pi/2,\pi/2]`),
-        " に入る。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "準備の第一。仮定の ",
-        math(String.raw`\pi < x`),
-        " と ",
-        math(String.raw`x < 2\pi`),
-        " に ",
-        math(String.raw`\mathbb{R}`),
-        " の順序と符号反転 ",
-        math(String.raw`a < b \Rightarrow -b < -a`),
-        "（",
-        math(String.raw`\mathbb{R}`),
-        " は順序体 ",
-        ref("set_and_algebra_notation"),
-        "）を ",
-        math(String.raw`a \to \pi,\ b \to x`),
-        " と ",
-        math(String.raw`a \to x,\ b \to 2\pi`),
-        " で当てて、",
-      ]),
-      displayMath(String.raw`-x < -\pi,\qquad -(2\pi) < -x`),
-      paragraph(["である。準備の第二。"]),
-      displayMath(String.raw`\begin{aligned}
-(\pi + \pi/2) + (-\pi)
-&= (\pi/2 + \pi) + (-\pi)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ x + y = y + x\ (x \to \pi,\ y \to \pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \pi/2 + \bigl(\pi + (-\pi)\bigr)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の結合律}\ (x + y) + t = x + (y + t)\ (x \to \pi/2,\ y \to \pi,\ t \to -\pi)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \pi/2 + 0
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の逆元}\ x + (-x) = 0\ (x \to \pi)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \pi/2
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ x + 0 = x\ (x \to \pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
-\end{aligned}`),
-      paragraph(["右側の不等号を示す。"]),
-      displayMath(String.raw`\begin{aligned}
-(\pi + \pi/2) - x
-&= (\pi + \pi/2) + (-x)
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to \pi + \pi/2,\ z \to x)\bigr)\\
-&= (-x) + (\pi + \pi/2)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ x + y = y + x\ (x \to \pi + \pi/2,\ y \to -x)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&< (-\pi) + (\pi + \pi/2)
-&&\bigl(\because\ \text{準備の第一の}\ -x < -\pi\ \text{に}\ \blkref{real_less_than_preserved_by_adding_on_right}\ (x \to -x,\ y \to -\pi,\ c \to \pi + \pi/2)\bigr)\\
-&= (\pi + \pi/2) + (-\pi)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ x + y = y + x\ (x \to -\pi,\ y \to \pi + \pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \pi/2
-&&\bigl(\because\ \text{準備の第二}\bigr)
-\end{aligned}`),
-      paragraph(["左側の不等号を示す。"]),
-      displayMath(String.raw`\begin{aligned}
-(\pi + \pi/2) - x
-&= (\pi + \pi/2) + (-x)
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to \pi + \pi/2,\ z \to x)\bigr)\\
-&= (-x) + (\pi + \pi/2)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ x + y = y + x\ (x \to \pi + \pi/2,\ y \to -x)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&> \bigl(-(2\pi)\bigr) + (\pi + \pi/2)
-&&\bigl(\because\ \text{準備の第一の}\ -(2\pi) < -x\ \text{に}\ \blkref{real_less_than_preserved_by_adding_on_right}\ (x \to -(2\pi),\ y \to -x,\ c \to \pi + \pi/2)\bigr)\\
-&= (\pi + \pi/2) + \bigl(-(2\pi)\bigr)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ x + y = y + x\ (x \to -(2\pi),\ y \to \pi + \pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= (\pi + \pi/2) + \bigl(-(\pi + \pi)\bigr)
-&&\bigl(\because\ \blkref{real_sum_of_two_equal_terms_is_twice}\ (a \to \pi)\ \text{を右辺から左辺へ}\bigr)\\
-&= (\pi + \pi/2) + \bigl((-\pi) + (-\pi)\bigr)
-&&\bigl(\because\ \blkref{real_negation_of_sum_is_sum_of_negations}\ (x, y \to \pi)\bigr)\\
-&= \bigl((\pi + \pi/2) + (-\pi)\bigr) + (-\pi)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の結合律}\ (x + y) + t = x + (y + t)\ (x \to \pi + \pi/2,\ y, t \to -\pi)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&= \pi/2 + (-\pi)
-&&\bigl(\because\ \text{準備の第二}\bigr)\\
-&= \pi/2 + \bigl(-(\pi/2 + \pi/2)\bigr)
-&&\bigl(\because\ \blkref{real_half_plus_half_is_original}\ (b \to \pi)\ \text{を右辺から左辺へ}\bigr)\\
-&= \pi/2 + \bigl((-\pi/2) + (-\pi/2)\bigr)
-&&\bigl(\because\ \blkref{real_negation_of_sum_is_sum_of_negations}\ (x, y \to \pi/2)\bigr)\\
-&= \bigl(\pi/2 + (-\pi/2)\bigr) + (-\pi/2)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の結合律}\ (x + y) + t = x + (y + t)\ (x \to \pi/2,\ y, t \to -\pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&= 0 + (-\pi/2)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の逆元}\ x + (-x) = 0\ (x \to \pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= -\pi/2
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to -\pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
-\end{aligned}`),
-      paragraph([
-        "狭義の不等号 ",
-        math(String.raw`(\pi + \pi/2) - x < \pi/2`),
-        "・",
-        math(String.raw`-\pi/2 < (\pi + \pi/2) - x`),
-        " は、",
-        math(String.raw`<`),
-        " の意味（",
-        math(String.raw`a < b`),
-        " は ",
-        math(String.raw`a \leq b`),
-        " かつ ",
-        math(String.raw`a \neq b`),
-        "）より、それぞれ等号を含む不等号 ",
-        math(String.raw`\leq`),
-        " を含意する。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-21（Lean の通しの証明のゴールラインの確認、状態台帳の「本文が定義のブロック無しに使っている語の解消」の全実数上の sin・cos の件）: 原文（Typst）に対応ブロックは無い。def_sin_on_all_reals・def_cos_on_all_reals の二つ目の場合の引数が def_sin・def_cos の定義域に入ることを示すために足した。Lean の具体版はまだ無い。証明は π の性質を使わない（0 < π も使わない）ので、π を実数の変数に置いた形で人手と 1 対 1 の具体版を置ける。状態台帳の同じ件の次の一歩とした。数値検証: sagemath/check/reflected_real_section_in_principal_interval/。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」のうち順序の (a) の左から足す形）: 右側・左側の鎖の不等号の行は、左から足す形 a < b ⇒ c + a < c + b を「ℝ の順序と加法の両立（ℝ は順序体 set_and_algebra_notation）」として名前だけで引いていた（set_and_algebra_notation の両立は ≤ の右から足す形だけ）。それぞれを、加法の交換律（c + (−x) を (−x) + c へ）・real_less_than_preserved_by_adding_on_right（右から c を足す）・加法の交換律（戻す）の 3 行に割った（各鎖は 1 行が 3 行）。鎖の両端と主張は不変。Lean の具体版は無い。数値検証: sagemath/check/reflected_real_section_in_principal_interval/check_proof_lines.sage",
-      ],
-    },
-  },
-  {
-    id: "calculation_formulae_claim_principal_angle_plus_half_pi_at_most_pi",
-    kind: "claim",
-    title: { tex: String.raw`\theta \leq \pi/2 \text{ なら } \theta + \pi/2 \leq \pi` },
-    labels: ["principal_angle_plus_half_pi_at_most_pi"],
-    statement: [
-      paragraph([
-        math(String.raw`\theta \in \mathbb{R}`),
-        " が ",
-        math(String.raw`\theta \leq \pi/2`),
-        " を満たすとする。和・順序 ",
-        math(String.raw`\leq`),
-        " は ",
-        ref("set_and_algebra_notation"),
-        " の順序体 ",
-        math(String.raw`\mathbb{R}`),
-        " のもの、",
-        math(String.raw`\pi/2 \in \mathbb{R}`),
-        " は ",
-        ref("def_real_quotient"),
-        " の商（",
-        math(String.raw`y \to \pi,\ z \to 2`),
-        "。",
-        math(String.raw`2`),
-        " は ",
-        ref("def_real_two"),
-        " の ",
-        math(String.raw`2 = 1 + 1 \in \mathbb{R}`),
-        "）、",
-        math(String.raw`\pi \in \mathbb{R}`),
-        " は ",
-        ref("pi_is_positive"),
-        " の円周率である。このとき",
-      ]),
-      displayMath(String.raw`\theta + \pi/2 \leq \pi`),
-      paragraph(["が成り立つ。"]),
-    ],
-    proof: [
-      displayMath(String.raw`\begin{aligned}
-\theta + \pi/2
-&\leq \pi/2 + \pi/2
-&&\bigl(\because\ \text{仮定の}\ \theta \leq \pi/2\ \text{と、}\mathbb{R}\ \text{の順序と加法の両立}\ a \leq b \Rightarrow a + c \leq b + c\ \text{（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）の}\ a \to \theta,\ b \to \pi/2,\ c \to \pi/2\bigr)\\
-&= \pi
-&&\bigl(\because\ \blkref{real_half_plus_half_is_original}\ (b \to \pi)\bigr)
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-21（Lean の通しの証明のゴールラインの確認、状態台帳の「本文が定義のブロック無しに使っている語の解消」の全実数上の sin・cos の件）: 原文（Typst）に対応ブロックは無い。angle_section_of_principal_angle_plus_half_pi・sin_on_all_reals_agrees_on_principal_interval・cos_on_all_reals_agrees_on_principal_interval が同じ θ + π/2 ≤ π の鎖を持たないよう、1 つの主張にした。Lean の具体版はまだ無い。証明は π の性質を使わないので、π を実数の変数に置いた形で人手と 1 対 1 の具体版を置ける。状態台帳の同じ件の次の一歩とした。数値検証: sagemath/check/principal_angle_plus_half_pi_at_most_pi/。",
-      ],
-    },
-  },
-  {
-    id: "calculation_formulae_definition_angle_section_of_theta_plus_half_pi",
-    kind: "definition",
-    title: { tex: String.raw`\xi_\theta := s_{[0,2\pi)}([\theta + \pi/2])` },
-    labels: ["def_angle_section_of_theta_plus_half_pi"],
-    statement: [
-      paragraph([
-        math(String.raw`\theta \in \mathbb{R}`),
-        " について、",
-        ref("section_of_angle_representation"),
-        " の切断 ",
-        math(String.raw`s_{[0,2\pi)}`),
-        " と ",
-        ref("angle_equivalence_class"),
-        " の同値類を使って",
-      ]),
-      displayMath(String.raw`\xi_\theta := s_{[0,2\pi)}\!\left([\theta + \pi/2]_{\sim_{\mathrm{angle}}}\right) \in \mathbb{R}`),
-      paragraph([
-        "と定める。ここで和・積・順序 ",
-        math(String.raw`\leq`),
-        "・",
-        math(String.raw`<`),
-        " は ",
-        ref("set_and_algebra_notation"),
-        " の順序体 ",
-        math(String.raw`\mathbb{R}`),
-        " のもの、差は ",
-        ref("def_real_difference"),
-        " のもの、",
-        math(String.raw`\pi/2 \in \mathbb{R}`),
-        " は ",
-        ref("def_real_quotient"),
-        " の商（",
-        math(String.raw`y \to \pi,\ z \to 2`),
-        "）、",
-        math(String.raw`\pi \in \mathbb{R}`),
-        " は ",
-        ref("pi_is_positive"),
-        " の円周率である。",
-        ref("angle_section_existence_uniqueness"),
-        "（",
-        math(String.raw`\theta \to \theta + \pi/2`),
-        "）の整数を ",
-        math(String.raw`n`),
-        " とすると、",
-        ref("section_of_angle_representation"),
-        " より ",
-        math(String.raw`\xi_\theta = (\theta + \pi/2) - 2n\pi`),
-        " であり、",
-        math(String.raw`n`),
-        " の条件より ",
-        math(String.raw`0 \leq \xi_\theta < 2\pi`),
-        " である。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-21（Lean の通しの証明のゴールラインの確認、状態台帳の「本文が定義のブロック無しに使っている語の解消」の全実数上の sin・cos の件）: 原文（Typst）に対応ブロックは無い。def_sin_on_all_reals・def_cos_on_all_reals が場合分けに使う量を、1 ブロック 1 定義にするために独立させた。" +
-          "θ + π/2 を [0, 2π) へ送ってから π/2 を引くと θ − 2nπ ∈ [−π/2, π + π/2) になり、その前半（ξ_θ ≤ π）はそのまま、後半（π < ξ_θ）は π − (θ − 2nπ) = (π + π/2) − ξ_θ へ折り返して、def_sin・def_cos の定義域 [−π/2, π/2] へ戻す。Lean の具体版は無い（Lean は本文の弧の長さによる sin・cos と角度表現の切断 s_{[0,2π)} を形式化していない。angle_section_of_zero_is_zero と同じ理由）。",
-      ],
-    },
-  },
-  {
-    id: "calculation_formulae_definition_sin_on_all_reals",
-    kind: "definition",
-    title: { text: "全実数上の sin" },
-    labels: ["def_sin_on_all_reals"],
-    statement: [
-      paragraph([
-        math(String.raw`\theta \in \mathbb{R}`),
-        " について、",
-        ref("def_angle_section_of_theta_plus_half_pi"),
-        " の ",
-        math(String.raw`\xi_\theta`),
-        "（",
-        math(String.raw`0 \leq \xi_\theta < 2\pi`),
-        "）を使う。",
-        math(String.raw`\mathbb{R}`),
-        " の順序は全順序なので（",
-        math(String.raw`\mathbb{R}`),
-        " は順序体 ",
-        ref("set_and_algebra_notation"),
-        "）、",
-        math(String.raw`\xi_\theta \leq \pi`),
-        " と ",
-        math(String.raw`\pi < \xi_\theta`),
-        "（",
-        math(String.raw`<`),
-        " は ",
-        math(String.raw`\leq`),
-        " かつ ",
-        math(String.raw`\neq`),
-        " のこと）の少なくとも一方が成り立ち、両方が成り立てば順序の反対称律より ",
-        math(String.raw`\xi_\theta = \pi`),
-        " となって ",
-        math(String.raw`\pi < \xi_\theta`),
-        " の ",
-        math(String.raw`\neq`),
-        " に反するので、ちょうど一方が成り立つ。",
-        math(String.raw`\sin_{\mathbb{R}} : \mathbb{R} \to \mathbb{R}`),
-        " を次で定める。",
-      ]),
-      list([
-        [
-          paragraph([
-            math(String.raw`\xi_\theta \leq \pi`),
-            " のとき、",
-            ref("real_section_minus_half_pi_in_principal_interval"),
-            "（",
-            math(String.raw`x \to \xi_\theta`),
-            "。",
-            math(String.raw`0 \leq \xi_\theta`),
-            "）より ",
-            math(String.raw`\xi_\theta - \pi/2 \in [-\pi/2,\pi/2]`),
-            " なので、",
-          ]),
-          displayMath(String.raw`\sin_{\mathbb{R}}(\theta) := \sin(\xi_\theta - \pi/2)`),
-          paragraph(["と定める。"]),
-        ],
-        [
-          paragraph([
-            math(String.raw`\pi < \xi_\theta`),
-            " のとき、",
-            ref("reflected_real_section_in_principal_interval"),
-            "（",
-            math(String.raw`x \to \xi_\theta`),
-            "。",
-            math(String.raw`\xi_\theta < 2\pi`),
-            "）より ",
-            math(String.raw`(\pi + \pi/2) - \xi_\theta \in [-\pi/2,\pi/2]`),
-            " なので、",
-          ]),
-          displayMath(String.raw`\sin_{\mathbb{R}}(\theta) := \sin\bigl((\pi + \pi/2) - \xi_\theta\bigr)`),
-          paragraph(["と定める。"]),
-        ],
-      ]),
-      paragraph([
-        "右辺の ",
-        math(String.raw`\sin`),
-        " は ",
-        ref("def_sin"),
-        " の ",
-        math(String.raw`[-\pi/2,\pi/2]`),
-        " 上の関数、差は ",
-        ref("def_real_difference"),
-        " のもの、",
-        math(String.raw`\pi/2`),
-        " は ",
-        ref("def_real_quotient"),
-        " の商（",
-        math(String.raw`y \to \pi,\ z \to 2`),
-        "）である。",
-        math(String.raw`\sin_{\mathbb{R}}`),
-        " を全実数上の正弦と呼ぶ（",
-        math(String.raw`\mathbb{R}`),
-        " を使うのは、",
-        math(String.raw`\pi`),
-        " と ",
-        ref("def_sin"),
-        " の値が弧の長さで定まる実数だからである）。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-21（Lean の通しの証明のゴールラインの確認、状態台帳の「本文が定義のブロック無しに使っている語の解消」の全実数上の sin・cos の件）: 原文（Typst）に対応ブロックは無い。def_sin は [−π/2, π/2] の上だけの関数で、euler_formula_cos_sin・def_phi_cartesian・def_gamma1_gamma2_of_theta ほかが全実数の引数の sin を定義なしに使っていたので、主値区間の値と角度表現の切断から全実数上の関数を定めた。主値区間の上で def_sin と一致することは sin_on_all_reals_agrees_on_principal_interval で示す。2π 周期性・奇関数であること・特殊値・Euler の公式との関係は別の主張で扱う（まだ無い）。Lean の具体版は無い（Lean は本文の弧の長さによる sin・cos と角度表現の切断 s_{[0,2π)} を形式化していない。angle_section_of_zero_is_zero と同じ理由）。",
-      ],
-    },
-  },
-  {
-    id: "calculation_formulae_definition_cos_on_all_reals",
-    kind: "definition",
-    title: { text: "全実数上の cos" },
-    labels: ["def_cos_on_all_reals"],
-    statement: [
-      paragraph([
-        math(String.raw`\theta \in \mathbb{R}`),
-        " について、",
-        ref("def_angle_section_of_theta_plus_half_pi"),
-        " の ",
-        math(String.raw`\xi_\theta`),
-        "（",
-        math(String.raw`0 \leq \xi_\theta < 2\pi`),
-        "）を使う。",
-        math(String.raw`\mathbb{R}`),
-        " の順序は全順序なので（",
-        math(String.raw`\mathbb{R}`),
-        " は順序体 ",
-        ref("set_and_algebra_notation"),
-        "）、",
-        math(String.raw`\xi_\theta \leq \pi`),
-        " と ",
-        math(String.raw`\pi < \xi_\theta`),
-        "（",
-        math(String.raw`<`),
-        " は ",
-        math(String.raw`\leq`),
-        " かつ ",
-        math(String.raw`\neq`),
-        " のこと）の少なくとも一方が成り立ち、両方が成り立てば順序の反対称律より ",
-        math(String.raw`\xi_\theta = \pi`),
-        " となって ",
-        math(String.raw`\pi < \xi_\theta`),
-        " の ",
-        math(String.raw`\neq`),
-        " に反するので、ちょうど一方が成り立つ。",
-        math(String.raw`\cos_{\mathbb{R}} : \mathbb{R} \to \mathbb{R}`),
-        " を次で定める。",
-      ]),
-      list([
-        [
-          paragraph([
-            math(String.raw`\xi_\theta \leq \pi`),
-            " のとき、",
-            ref("real_section_minus_half_pi_in_principal_interval"),
-            "（",
-            math(String.raw`x \to \xi_\theta`),
-            "。",
-            math(String.raw`0 \leq \xi_\theta`),
-            "）より ",
-            math(String.raw`\xi_\theta - \pi/2 \in [-\pi/2,\pi/2]`),
-            " なので、",
-          ]),
-          displayMath(String.raw`\cos_{\mathbb{R}}(\theta) := \cos(\xi_\theta - \pi/2)`),
-          paragraph(["と定める。"]),
-        ],
-        [
-          paragraph([
-            math(String.raw`\pi < \xi_\theta`),
-            " のとき、",
-            ref("reflected_real_section_in_principal_interval"),
-            "（",
-            math(String.raw`x \to \xi_\theta`),
-            "。",
-            math(String.raw`\xi_\theta < 2\pi`),
-            "）より ",
-            math(String.raw`(\pi + \pi/2) - \xi_\theta \in [-\pi/2,\pi/2]`),
-            " なので、",
-          ]),
-          displayMath(String.raw`\cos_{\mathbb{R}}(\theta) := -\cos\bigl((\pi + \pi/2) - \xi_\theta\bigr)`),
-          paragraph(["と定める。"]),
-        ],
-      ]),
-      paragraph([
-        "右辺の ",
-        math(String.raw`\cos`),
-        " は ",
-        ref("def_cos"),
-        " の ",
-        math(String.raw`[-\pi/2,\pi/2]`),
-        " 上の関数、差と ",
-        math(String.raw`-\cos(\cdot)`),
-        " の加法の逆元は ",
-        ref("def_real_difference"),
-        " のもの、",
-        math(String.raw`\pi/2`),
-        " は ",
-        ref("def_real_quotient"),
-        " の商（",
-        math(String.raw`y \to \pi,\ z \to 2`),
-        "）である。",
-        math(String.raw`\cos_{\mathbb{R}}`),
-        " を全実数上の余弦と呼ぶ（",
-        math(String.raw`\mathbb{R}`),
-        " を使うのは、",
-        math(String.raw`\pi`),
-        " と ",
-        ref("def_cos"),
-        " の値が弧の長さで定まる実数だからである）。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-21（Lean の通しの証明のゴールラインの確認、状態台帳の「本文が定義のブロック無しに使っている語の解消」の全実数上の sin・cos の件）: 原文（Typst）に対応ブロックは無い。def_cos は [−π/2, π/2] の上だけの関数で、euler_formula_cos_sin・def_gamma1_gamma2_of_theta・gamma1_lower_bound_all_theta ほかが全実数の引数の cos を定義なしに使っていたので、主値区間の値と角度表現の切断から全実数上の関数を定めた。二つ目の場合の符号は cos(π − t) = −cos t に合わせた。主値区間の上で def_cos と一致することは cos_on_all_reals_agrees_on_principal_interval で示す。2π 周期性・偶関数であること・特殊値・Euler の公式との関係は別の主張で扱う（まだ無い）。Lean の具体版は無い（Lean は本文の弧の長さによる sin・cos と角度表現の切断 s_{[0,2π)} を形式化していない。angle_section_of_zero_is_zero と同じ理由）。",
-      ],
-    },
-  },
-  {
-    id: "calculation_formulae_claim_angle_section_of_principal_angle_plus_half_pi",
-    kind: "claim",
-    title: { tex: String.raw`\theta \in [-\pi/2,\pi/2] \text{ なら } s_{[0,2\pi)}([\theta + \pi/2]) = \theta + \pi/2` },
-    labels: ["angle_section_of_principal_angle_plus_half_pi"],
-    statement: [
-      paragraph([
-        math(String.raw`\theta \in \mathbb{R}`),
-        " が ",
-        math(String.raw`-\pi/2 \leq \theta \leq \pi/2`),
-        " を満たすとする。和・積・",
-        math(String.raw`0`),
-        "・順序 ",
-        math(String.raw`\leq`),
-        "・",
-        math(String.raw`<`),
-        " は ",
-        ref("set_and_algebra_notation"),
-        " の順序体 ",
-        math(String.raw`\mathbb{R}`),
-        " のもの（",
-        math(String.raw`a < b`),
-        " は ",
-        math(String.raw`a \leq b`),
-        " かつ ",
-        math(String.raw`a \neq b`),
-        " のこと）、差と加法の逆元 ",
-        math(String.raw`-z`),
-        " は ",
-        ref("def_real_difference"),
-        " のもの、",
-        math(String.raw`2`),
-        " は ",
-        ref("def_real_two"),
-        " の ",
-        math(String.raw`2 = 1 + 1 \in \mathbb{R}`),
-        "、",
-        math(String.raw`\pi/2 \in \mathbb{R}`),
-        " は ",
-        ref("def_real_quotient"),
-        " の商（",
-        math(String.raw`y \to \pi,\ z \to 2`),
-        "）、",
-        math(String.raw`\pi \in \mathbb{R}`),
-        " は ",
-        ref("pi_is_positive"),
-        " の円周率であり、",
-        math(String.raw`-\pi/2`),
-        " は ",
-        math(String.raw`-(\pi/2)`),
-        " を表す。このとき ",
-        ref("section_of_angle_representation"),
-        " の切断 ",
-        math(String.raw`s_{[0,2\pi)}`),
-        " について",
-      ]),
-      displayMath(String.raw`s_{[0,2\pi)}\!\left([\theta + \pi/2]_{\sim_{\mathrm{angle}}}\right) = \theta + \pi/2`),
-      paragraph(["が成り立つ。"]),
-    ],
-    proof: [
-      paragraph(["準備の第一。"]),
-      displayMath(String.raw`\begin{aligned}
-(\theta + \pi/2) - 2\cdot 0\cdot\pi
-&= (\theta + \pi/2) - 0\cdot\pi
-&&\bigl(\because\ \blkref{real_times_zero_is_zero}\ (x\to 2)\bigr)\\
-&= (\theta + \pi/2) - 0
-&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x\to\pi)\bigr)\\
-&= \theta + \pi/2
-&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to \theta + \pi/2)\bigr)
-\end{aligned}`),
-      paragraph(["準備の第二（", math(String.raw`0 \leq \theta + \pi/2`), "）。"]),
-      displayMath(String.raw`\begin{aligned}
-0
-&= (-\pi/2) + \pi/2
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の逆元}\ (-x) + x = 0\ (x \to \pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&\leq \theta + \pi/2
-&&\bigl(\because\ \text{仮定の}\ -\pi/2 \leq \theta\ \text{と、}\mathbb{R}\ \text{の順序と加法の両立}\ a \leq b \Rightarrow a + c \leq b + c\ \text{（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）の}\ a \to -\pi/2,\ b \to \theta,\ c \to \pi/2\bigr)
-\end{aligned}`),
-      paragraph(["準備の第三（", math(String.raw`\theta + \pi/2 < 2\pi`), "）。"]),
-      displayMath(String.raw`\begin{aligned}
-\theta + \pi/2
-&\leq \pi
-&&\bigl(\because\ \text{仮定の}\ \theta \leq \pi/2\ \text{と}\ \blkref{principal_angle_plus_half_pi_at_most_pi}\ (\theta \to \theta)\bigr)\\
-&= 0 + \pi
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to \pi)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&< \pi + \pi
-&&\bigl(\because\ \blkref{pi_is_positive}\ \text{の}\ 0 < \pi\ \text{と、}\blkref{real_less_than_preserved_by_adding_on_right}\ \text{の}\ x < y \Rightarrow x + c < y + c\ (x \to 0,\ y \to \pi,\ c \to \pi)\bigr)\\
-&= 2\pi
-&&\bigl(\because\ \blkref{real_sum_of_two_equal_terms_is_twice}\ (a \to \pi)\bigr)
-\end{aligned}`),
-      paragraph([
-        "この鎖の両端から ",
-        math(String.raw`\theta + \pi/2 < 2\pi`),
-        " を得る（",
-        math(String.raw`\mathbb{R}`),
-        " の順序の推移律 ",
-        math(String.raw`a \leq b,\ b < c \Rightarrow a < c`),
-        "。",
-        math(String.raw`\mathbb{R}`),
-        " は順序体 ",
-        ref("set_and_algebra_notation"),
-        "）。準備の第二と第三に準備の第一の値を当てると ",
-        math(String.raw`0 \leq (\theta + \pi/2) - 2\cdot 0\cdot\pi < 2\pi`),
-        " であり、",
-        math(String.raw`n = 0`),
-        " は ",
-        ref("angle_section_existence_uniqueness"),
-        "（",
-        math(String.raw`\theta \to \theta + \pi/2`),
-        "）の条件を満たす。その一意性より、条件を満たす整数は ",
-        math(String.raw`0`),
-        " だけである。主張の左辺から始める。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-s_{[0,2\pi)}\!\left([\theta + \pi/2]_{\sim_{\mathrm{angle}}}\right)
-&= (\theta + \pi/2) - 2\cdot 0\cdot\pi
-&&\bigl(\because\ \blkref{section_of_angle_representation}\ (\theta \to \theta + \pi/2,\ n \to 0)\bigr)\\
-&= \theta + \pi/2
-&&\bigl(\because\ \text{準備の第一}\bigr)
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-21（Lean の通しの証明のゴールラインの確認、状態台帳の「本文が定義のブロック無しに使っている語の解消」の全実数上の sin・cos の件）: 原文（Typst）に対応ブロックは無い。def_angle_section_of_theta_plus_half_pi の ξ_θ が主値区間の θ で θ + π/2 になることを、sin_on_all_reals_agrees_on_principal_interval・cos_on_all_reals_agrees_on_principal_interval の共通の準備として足した。Lean の具体版は無い（Lean は角度表現の切断 s_{[0,2π)} を形式化していない。angle_section_of_zero_is_zero と同じ理由）。数値検証: sagemath/check/angle_section_of_principal_angle_plus_half_pi/。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」のうち順序の (a)）: 狭義の順序と加法の両立 x < y ⇒ x + c < y + c を「ℝ の順序と加法の両立（ℝ は順序体 set_and_algebra_notation）」として名前だけで引いていた行の根拠を、この回に足した主張 real_less_than_preserved_by_adding_on_right への参照に替えた（準備の第三の鎖の 3 行目。代入の変数名を a, b から x, y に替えた）。式・鎖の両端・段数は不変。",
-      ],
-    },
-  },
-  {
-    id: "calculation_formulae_claim_sin_on_all_reals_agrees_on_principal_interval",
-    kind: "claim",
-    title: { text: "全実数上の sin は主値区間で sin の定義と一致する" },
-    labels: ["sin_on_all_reals_agrees_on_principal_interval"],
-    statement: [
-      paragraph([
-        math(String.raw`\theta \in \mathbb{R}`),
-        " が ",
-        math(String.raw`-\pi/2 \leq \theta \leq \pi/2`),
-        " を満たすとする（記号の所属は ",
-        ref("angle_section_of_principal_angle_plus_half_pi"),
-        " と同じ）。このとき ",
-        ref("def_sin_on_all_reals"),
-        " の ",
-        math(String.raw`\sin_{\mathbb{R}}`),
-        " と ",
-        ref("def_sin"),
-        " の ",
-        math(String.raw`\sin`),
-        " について",
-      ]),
-      displayMath(String.raw`\sin_{\mathbb{R}}(\theta) = \sin(\theta)`),
-      paragraph(["が成り立つ。"]),
-    ],
-    proof: [
-      paragraph(["準備。"]),
-      displayMath(String.raw`\begin{aligned}
-\xi_\theta
-&= s_{[0,2\pi)}\!\left([\theta + \pi/2]_{\sim_{\mathrm{angle}}}\right)
-&&\bigl(\because\ \blkref{def_angle_section_of_theta_plus_half_pi}\bigr)\\
-&= \theta + \pi/2
-&&\bigl(\because\ \blkref{angle_section_of_principal_angle_plus_half_pi}\ (\theta \to \theta)\bigr)\\
-&\leq \pi
-&&\bigl(\because\ \text{仮定の}\ \theta \leq \pi/2\ \text{と}\ \blkref{principal_angle_plus_half_pi_at_most_pi}\ (\theta \to \theta)\bigr)
-\end{aligned}`),
-      paragraph([
-        "より ",
-        math(String.raw`\xi_\theta \leq \pi`),
-        " であり、",
-        ref("def_sin_on_all_reals"),
-        " の一つ目の場合に当たる。主張の左辺から始める。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\sin_{\mathbb{R}}(\theta)
-&= \sin(\xi_\theta - \pi/2)
-&&\bigl(\because\ \blkref{def_sin_on_all_reals}\ \text{の一つ目の場合。準備の}\ \xi_\theta \leq \pi\bigr)\\
-&= \sin\bigl((\theta + \pi/2) - \pi/2\bigr)
-&&\bigl(\because\ \text{準備の}\ \xi_\theta = \theta + \pi/2\bigr)\\
-&= \sin\bigl((\theta + \pi/2) + (-\pi/2)\bigr)
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to \theta + \pi/2,\ z \to \pi/2)\bigr)\\
-&= \sin\bigl(\theta + (\pi/2 + (-\pi/2))\bigr)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の結合律}\ (x + y) + t = x + (y + t)\ (x \to \theta,\ y \to \pi/2,\ t \to -\pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \sin(\theta + 0)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の逆元}\ x + (-x) = 0\ (x \to \pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \sin(\theta)
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ x + 0 = x\ (x \to \theta)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-21（Lean の通しの証明のゴールラインの確認、状態台帳の「本文が定義のブロック無しに使っている語の解消」の全実数上の sin・cos の件）: 原文（Typst）に対応ブロックは無い。def_sin_on_all_reals の sin_ℝ が def_sin の拡張であることを示すために足した。Lean の具体版は無い（Lean は本文の弧の長さによる sin と角度表現の切断を形式化していない）。数値検証: sagemath/check/sin_on_all_reals_agrees_on_principal_interval/。",
-      ],
-    },
-  },
-  {
-    id: "calculation_formulae_claim_cos_on_all_reals_agrees_on_principal_interval",
-    kind: "claim",
-    title: { text: "全実数上の cos は主値区間で cos の定義と一致する" },
-    labels: ["cos_on_all_reals_agrees_on_principal_interval"],
-    statement: [
-      paragraph([
-        math(String.raw`\theta \in \mathbb{R}`),
-        " が ",
-        math(String.raw`-\pi/2 \leq \theta \leq \pi/2`),
-        " を満たすとする（記号の所属は ",
-        ref("angle_section_of_principal_angle_plus_half_pi"),
-        " と同じ）。このとき ",
-        ref("def_cos_on_all_reals"),
-        " の ",
-        math(String.raw`\cos_{\mathbb{R}}`),
-        " と ",
-        ref("def_cos"),
-        " の ",
-        math(String.raw`\cos`),
-        " について",
-      ]),
-      displayMath(String.raw`\cos_{\mathbb{R}}(\theta) = \cos(\theta)`),
-      paragraph(["が成り立つ。"]),
-    ],
-    proof: [
-      paragraph(["準備。"]),
-      displayMath(String.raw`\begin{aligned}
-\xi_\theta
-&= s_{[0,2\pi)}\!\left([\theta + \pi/2]_{\sim_{\mathrm{angle}}}\right)
-&&\bigl(\because\ \blkref{def_angle_section_of_theta_plus_half_pi}\bigr)\\
-&= \theta + \pi/2
-&&\bigl(\because\ \blkref{angle_section_of_principal_angle_plus_half_pi}\ (\theta \to \theta)\bigr)\\
-&\leq \pi
-&&\bigl(\because\ \text{仮定の}\ \theta \leq \pi/2\ \text{と}\ \blkref{principal_angle_plus_half_pi_at_most_pi}\ (\theta \to \theta)\bigr)
-\end{aligned}`),
-      paragraph([
-        "より ",
-        math(String.raw`\xi_\theta \leq \pi`),
-        " であり、",
-        ref("def_cos_on_all_reals"),
-        " の一つ目の場合に当たる。主張の左辺から始める。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\cos_{\mathbb{R}}(\theta)
-&= \cos(\xi_\theta - \pi/2)
-&&\bigl(\because\ \blkref{def_cos_on_all_reals}\ \text{の一つ目の場合。準備の}\ \xi_\theta \leq \pi\bigr)\\
-&= \cos\bigl((\theta + \pi/2) - \pi/2\bigr)
-&&\bigl(\because\ \text{準備の}\ \xi_\theta = \theta + \pi/2\bigr)\\
-&= \cos\bigl((\theta + \pi/2) + (-\pi/2)\bigr)
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to \theta + \pi/2,\ z \to \pi/2)\bigr)\\
-&= \cos\bigl(\theta + (\pi/2 + (-\pi/2))\bigr)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の結合律}\ (x + y) + t = x + (y + t)\ (x \to \theta,\ y \to \pi/2,\ t \to -\pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \cos(\theta + 0)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の逆元}\ x + (-x) = 0\ (x \to \pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \cos(\theta)
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ x + 0 = x\ (x \to \theta)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-21（Lean の通しの証明のゴールラインの確認、状態台帳の「本文が定義のブロック無しに使っている語の解消」の全実数上の sin・cos の件）: 原文（Typst）に対応ブロックは無い。def_cos_on_all_reals の cos_ℝ が def_cos の拡張であることを示すために足した。Lean の具体版は無い（Lean は本文の弧の長さによる cos と角度表現の切断を形式化していない）。数値検証: sagemath/check/cos_on_all_reals_agrees_on_principal_interval/。",
       ],
     },
   },

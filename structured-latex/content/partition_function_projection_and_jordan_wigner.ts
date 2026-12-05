@@ -1185,7 +1185,7 @@ Q_{r+1}
 &=(i(-i))^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}
 &&(\because\ i(-i)=1)\\
 &=i^{M_{\mathrm{col}}}(-i)^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}
-&&(\because\ \mathbb{C}\text{ の積の可換律（}\blkref{complex_numbers_form_a_field}\text{）と冪の法則})\\
+&&(\because\ \mathbb{C}\text{ の乗法の可換律と冪の法則})\\
 &=i^{M_{\mathrm{col}}}Q_{M_{\mathrm{col}}}
 &&(\because\ \text{有限帰納法の終端})\\
 &=i^{M_{\mathrm{col}}}(Z_1Y_1)(Z_2Y_2)\cdots(Z_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}})
@@ -1308,7 +1308,7 @@ K_1^*&=-\frac12\log(\tanh K_1)
 &=\frac{\frac1{\tanh K_1}-\tanh K_1}{2}
 &&\left(\because\ \exp(-2K_1^*)=\tanh K_1\right)\\
 &=\frac12\left(\frac1{\tanh K_1}-\tanh K_1\right)
-&&\left(\because\ \mathbb{R}\text{ の分配律}\right)
+&&\left(\because\ \mathbb{R}\text{ の分配法則}\right)
 \end{aligned}`),
       paragraph(["一方、倍角の双曲線正弦は定義から"]),
       displayMath(String.raw`\begin{aligned}
@@ -1462,7 +1462,7 @@ K_2^*&=-\frac12\log(\tanh K_2)
 &=\frac{\frac1{\tanh K_2}-\tanh K_2}{2}
 &&\left(\because\ \exp(-2K_2^*)=\tanh K_2\right)\\
 &=\frac12\left(\frac1{\tanh K_2}-\tanh K_2\right)
-&&\left(\because\ \mathbb{R}\text{ の分配律}\right)
+&&\left(\because\ \mathbb{R}\text{ の分配法則}\right)
 \end{aligned}`),
       paragraph(["一方、倍角の双曲線正弦は定義から"]),
       displayMath(String.raw`\begin{aligned}
@@ -1539,9 +1539,9 @@ K_2^*&=-\frac12\log(\tanh K_2)
       ]),
       displayMath(String.raw`\begin{aligned}
 2K_i&>0
-&&\bigl(\because 2>0,\ K_i>0,\ \blkref{real_product_of_positives_is_positive}\ (a \to 2,\ b \to K_i)\bigr),\\
+&&\bigl(\because 2>0,\ K_i>0,\ \text{正数の積}\bigr),\\
 2K_i^*&>0
-&&\bigl(\because 2>0,\ K_i^*>0,\ \blkref{real_product_of_positives_is_positive}\ (a \to 2,\ b \to K_i^*)\bigr).
+&&\bigl(\because 2>0,\ K_i^*>0,\ \text{正数の積}\bigr).
 \end{aligned}`),
       paragraph([
         ref("cosh_sinh_basic_properties"),
@@ -2707,9 +2707,7 @@ Y_m = \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\overbr
         math(String.raw`\varepsilon`),
         " と可換な元の ",
         math(String.raw`\mathbb{C}`),
-        "-線型結合（",
-        ref("def_linear_combination"),
-        "）であり、積の双線型性より ",
+        "-線型結合であり、積の双線型性より ",
         math(String.raw`\varepsilon G = G\varepsilon`),
         "、",
         math(String.raw`\varepsilon G^{(+)} = G^{(+)}\varepsilon`),
@@ -2997,7 +2995,6 @@ S_N := \sum_{n=0}^{N}\frac{1}{n!}\hat{G}^{\,n}f
         "式変形の書き方の統一（2026-08-14）: 同一の点列の極限の一意性を散文中で圧縮していた箇所を、" +
           "三角不等式・二つの収束・ノルム零からの一致を一行ずつ根拠付きで示す鎖へ開いた。内容は変えていない。",
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。",
-        "2026-11-21: 「線型結合」に def_linear_combination を引いた。主張は変えていない",
       ],
     },
   },
@@ -3309,7 +3306,7 @@ V_2
         " と書き、",
         math(String.raw`\mathbb{C}^{n}`),
         " の元は ",
-        ref("def_complex_number_vectors"),
+        ref("mat_mult"),
         " のとおり ",
         math(String.raw`n`),
         " 行 1 列の行列として積に入れる。スカラー ",
@@ -3483,7 +3480,6 @@ P^{(+)} f
         "式変形の書き方の統一（2026-09-03）: 各鎖の直後に置かれた参照段落を削り、参照を実際に使う各式変形行の行末の \\blkref へ移した。内容・式変形・根拠・参照は不変である。",
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。旧 (1) の P^{(+)}P^{(-)}=0 と旧 (2) の P^{(+)}+P^{(-)}=I を除き、旧 (3) を (2) とした。F^{(+)} の定義の参照先を <def_even_eigenvectors_of_epsilon> にし、像を数ベクトル空間 C^{2^M} の部分集合として書いた。",
         "2026-11-02（全証明の SageMath 検算 epsilon_projector_properties）: 分配法則と単位行列の性質を一行に束ねていた行、スカラー倍の出し入れ・結合法則を根拠なしで行っていた行、P(Px) = (P^2)x で行列の積の結合法則を引いていなかった行を、002_linear_space_general の行列の演算の主張へのラベル参照付きの一行一操作に分けた。X^2 := XX の表記を主張に、n := 2^{M_col}・C^n の元を n 行 1 列の行列として積に入れること・スカラー 1/2, 1/4, 2 が inclusion_rr_to_cc による C の元であることを証明の冒頭に置いた。(I+ε)+(ε+I) = 2I+2ε の行を、加法の可換性と A+A = 2A の二行に分けた。数の積の行に real_inclusion_preserves_product を引いた。計算の誤りは無かった。",
-        "2026-11-26（Lean の点検の直し、状態台帳の行「行列とその演算」の三単位目）: 数ベクトルを n 行 1 列の行列として扱う根拠を、mat_mult の「みなし」の文（名前を付けた写像を通さない同一視で、削った）から、定義のブロック def_complex_number_vectors（ℂ^n := Mat(n,1,ℂ)）の参照にした。式は不変。",
       ],
     },
   },
@@ -3518,7 +3514,7 @@ P^{(+)} f
         " は ",
         ref("def_imaginary_unit"),
         " の虚数単位である。",
-        math(String.raw`2_{\mathbb{C}} = (2_{\mathbb{R}})_{\mathbb{C}} = (2,0) \neq (0,0) = 0_{\mathbb{C}}`),
+        math(String.raw`2_{\mathbb{C}} := (2_{\mathbb{R}})_{\mathbb{C}} = (2,0) \neq (0,0) = 0_{\mathbb{C}}`),
         "（",
         ref("inclusion_rr_to_cc"),
         "。第 1 成分が ",
@@ -4341,7 +4337,7 @@ P^{(+)}\left(V_1^{(+)}\right)^{1/2}
         math(String.raw`B:=V_1^{1/2}`), "（", ref("def_transfer_matrix_square_root"), "）、",
         math(String.raw`C:=\left(V_1^{(+)}\right)^{1/2}`), "（", ref("def_V1_plus_square_root"), "）、",
         math(String.raw`P:=P^{(+)}`), " と書く。",
-        math(String.raw`\mathbb{C}^{n}`), " の元は ", ref("def_complex_number_vectors"),
+        math(String.raw`\mathbb{C}^{n}`), " の元は ", ref("mat_mult"),
         " のとおり ", math(String.raw`n`), " 行 1 列の行列として積に入れる。",
         math(String.raw`V_1'\in\mathrm{Mat}(n,\mathbb{C})`), " を、",
         ref("def_transfer_matrix"), " の ", math(String.raw`V_1`),
@@ -4438,10 +4434,8 @@ WP
         "2026-11-11（Lean の通しの証明のゴールラインの確認）: 第一の鎖の i·2_C^{-1} を i/2 に戻す行の根拠を、def_V1_plus_square_root の読みから def_complex_quotient（z→i, w→2_C。右辺から左辺へ）の参照に替えた。鎖の式は変えていない。",
         "2026-11-04（Lean の通しの証明のゴールラインの確認）: 第一の鎖の局所の置き方 i/2 := i·(1/2) をやめ、def_V1_plus_square_root の i/2 = i·2_C^{-1} の読みへ、real_inclusion_preserves_product・ℂ の積の結合律・real_inclusion_of_one_half_is_inverse_of_two・def_V1_plus_square_root の 2 つの読みの 5 行でつないだ（後ろから 3〜6 行目は包含を (·)_C で書く）。主張は変えていない。",
         "セクター射影子による表示を上限の最大値分解から分離した。Lean の具体版は PhysicalSymTransferBridge.lean の Ising2D.symmetrized_transfer_matrix_on_sectors で、2026-11-02 に書き直す前の人手証明（九段）の形のままであり、新しい鎖と 1 対 1 ではない。",
-        "2026-11-28（Lean の点検の直し、分離の行）: Lean の具体版 Ising2D.symmetrized_transfer_matrix_on_sectors の最後の段を、必要十分版 sandwich_mul_proj_eq の適用から、本文の 15 行の鎖と 1 対 1 の calc に書き直した。主張と証明は不変。",
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。V^{(+)} の定義の参照先を <def_V_plus> にし、射影子の像の参照を <epsilon_projector_properties> (2) に直した。",
         "2026-11-02（全証明の SageMath 検算 symmetrized_transfer_matrix_on_sectors）: 主張に M_col ≥ 2・K_1, K_2 > 0 の帰属を書いた。散文で「K_1/2 を代入すると Bf = Cf」としていた段を、def_transfer_matrix_square_root・first_transfer_matrix_pauli_form（結合定数 K_1/2 の V_1'）・end_agrees_with_matrix_vector_product・V1_restriction_to_eigenspaces・def_H1_plus・real_inclusion_preserves_product・ℂ の結合律・def_V1_plus_square_root の一行一操作の鎖に、「すべての数ベクトルへの作用が等しいため BP = CP」を end の単射性（end_is_algebra_isomorphism (1)）から示す形に、ラベルの無かった「行列積の結合則」を mat_mult_associative の参照にした。W と V^{(+)} の定義に積の括弧を明示し、WP の鎖を括弧どおりの十六等号にして、括弧の付け替えを mat_mult_associative の一行ずつにした。044 の九本の浮動小数点の行単位検査は厳密な検算 sagemath/check/symmetrized_transfer_matrix_on_sectors/ に置き換えた。計算の誤りは無かった。",
-        "2026-11-26（Lean の点検の直し、状態台帳の行「行列とその演算」の三単位目）: 数ベクトルを n 行 1 列の行列として扱う根拠を、mat_mult の「みなし」の文（名前を付けた写像を通さない同一視で、削った）から、定義のブロック def_complex_number_vectors（ℂ^n := Mat(n,1,ℂ)）の参照にした。式は不変。",
       ],
     },
   },

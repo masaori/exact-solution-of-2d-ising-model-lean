@@ -162,29 +162,9 @@ export default defineBlocks([
         " 個のサイトのスピン配置の全体を",
       ]),
       displayMath(String.raw`\mathfrak{M} := \mathrm{Map}(\{1,\dots,M_{\mathrm{col}}\},\{-1,1\})`),
-      paragraph([
-        "と定める。ここで ",
-        math(String.raw`\{-1,1\} := \{-1_{\mathbb{R}},\ 1_{\mathbb{R}}\} \subset \mathbf{R}`),
-        " であり、",
-        math(String.raw`1_{\mathbb{R}}`),
-        " は ",
-        ref("set_and_algebra_notation"),
-        " の ",
-        math(String.raw`\mathbb{R}`),
-        " の乗法の単位元、",
-        math(String.raw`-1_{\mathbb{R}}`),
-        " はその符号反転 ",
-        math(String.raw`-_{\mathbb{R}}(1_{\mathbb{R}})`),
-        " である。",
-      ]),
+      paragraph(["と定める。"]),
     ],
-    conversion: {
-      status: "added",
-      notes: [
-        SYMBOL_NOTE,
-        "2026-11-24（Lean の点検の直し、未定義の記号の行「ℤ の狭義の順序・数字」の残り）: {−1,1} の所属を書いていなかったので、ℝ の部分集合 {−1_ℝ, 1_ℝ}（−1_ℝ は set_and_algebra_notation の符号反転 −_ℝ の 1_ℝ での値）と定めた。Lean の SpinVal も ℝ の部分型 {r : ℝ // r = 1 ∨ r = -1} で、-1 は Neg.neg 1 なので変えていない。",
-      ],
-    },
+    conversion: { status: "added", notes: [SYMBOL_NOTE] },
   },
   {
     id: "partition_function_2d_ising_definition_row_configuration_numbering",
@@ -390,119 +370,6 @@ export default defineBlocks([
         SYMBOL_NOTE +
           "旧版は行・列の番号と 𝔐 の間の全単射を「ひとつ固定して同一視する（取り方に依らない）」としていた。" +
           "その全単射を 2 進展開の式 ord として明示し、全単射であることをこの主張で示した。論法は <def_kronecker> の番号付け ν の証明と同じである。",
-      ],
-    },
-  },
-  {
-    id: "partition_function_2d_ising_definition_inverse_of_row_configuration_numbering",
-    kind: "definition",
-    title: { text: "1 行ぶんのスピン配置の番号付けの逆写像" },
-    labels: ["def_inverse_of_row_configuration_numbering"],
-    lean: ["Ising2D.exists_inverse_of_row_configuration_numbering"],
-    statement: [
-      paragraph([
-        ref("row_configuration_numbering_bijective"),
-        " より ",
-        ref("def_row_configuration_numbering"),
-        " の ",
-        math(String.raw`\mathrm{ord} : \mathfrak{M} \to \{1,\dots,2^{M_{\mathrm{col}}}\}`),
-        " は全単射なので、各 ",
-        math(String.raw`k \in \{1,\dots,2^{M_{\mathrm{col}}}\}`),
-        " について ",
-        math(String.raw`\mathrm{ord}(s) = k`),
-        " を満たす ",
-        math(String.raw`s \in \mathfrak{M}`),
-        " がただ一つある。この ",
-        math(String.raw`s`),
-        " を ",
-        math(String.raw`\mathrm{ord}^{-1}(k)`),
-        " と書き、写像 ",
-        math(String.raw`\mathrm{ord}^{-1} : \{1,\dots,2^{M_{\mathrm{col}}}\} \to \mathfrak{M}`),
-        " を定める。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-25（Lean の点検の直し、状態台帳の行「有限和と有限集合の記号」の六単位目）: 𝔐 の上の和の定義（def_finite_sum_of_complex_numbers_over_row_configurations・def_finite_sum_of_real_numbers_over_row_configurations）が使う ord^{-1} を、和の定義とは別のブロックにした。",
-      ],
-    },
-  },
-  {
-    id: "partition_function_2d_ising_definition_finite_sum_of_complex_numbers_over_row_configurations",
-    kind: "definition",
-    title: { text: "1 行ぶんのスピン配置の全体の上の複素数の有限和" },
-    labels: ["def_finite_sum_of_complex_numbers_over_row_configurations"],
-    lean: ["Ising2D.finset_sum_spinConf_complex_eq_finite_sum_over_row_configurations"],
-    statement: [
-      paragraph([
-        ref("def_row_configurations"),
-        " の ",
-        math(String.raw`\mathfrak{M}`),
-        " と ",
-        ref("def_inverse_of_row_configuration_numbering"),
-        " の ",
-        math(String.raw`\mathrm{ord}^{-1}`),
-        " を用いる。写像 ",
-        math(String.raw`a : \mathfrak{M} \to \mathbb{C}`),
-        " について、",
-        math(String.raw`\mathfrak{M}`),
-        " の上の有限和 ",
-        math(String.raw`\sum_{s\in\mathfrak{M}} a(s) \in \mathbb{C}`),
-        " を",
-      ]),
-      displayMath(
-        String.raw`\sum_{s\in\mathfrak{M}} a(s) := \sum_{k=1}^{2^{M_{\mathrm{col}}}} a\bigl(\mathrm{ord}^{-1}(k)\bigr)`,
-      ),
-      paragraph([
-        "と定める。右辺は ",
-        ref("def_finite_sum_of_complex_numbers"),
-        " の有限和である。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-25（Lean の点検の直し、状態台帳の行「有限和と有限集合の記号」の六単位目）: trace_of_epsilon_V_plus の証明の準備がその場で置いていた 𝔐 の上の和の定め方を、定義のブロックにした（ord^{-1} は def_inverse_of_row_configuration_numbering に分けた）。Lean の具体版は 𝔐 の上の和を mathlib の Finset.sum で書くので、本文の定義と一致することを補題一本で示す。",
-      ],
-    },
-  },
-  {
-    id: "partition_function_2d_ising_definition_finite_sum_of_real_numbers_over_row_configurations",
-    kind: "definition",
-    title: { text: "1 行ぶんのスピン配置の全体の上の実数の有限和" },
-    labels: ["def_finite_sum_of_real_numbers_over_row_configurations"],
-    lean: ["Ising2D.finset_sum_spinConf_real_eq_finite_sum_over_row_configurations"],
-    statement: [
-      paragraph([
-        ref("def_row_configurations"),
-        " の ",
-        math(String.raw`\mathfrak{M}`),
-        " と ",
-        ref("def_inverse_of_row_configuration_numbering"),
-        " の ",
-        math(String.raw`\mathrm{ord}^{-1}`),
-        " を用いる。写像 ",
-        math(String.raw`a : \mathfrak{M} \to \mathbb{R}`),
-        " について、",
-        math(String.raw`\mathfrak{M}`),
-        " の上の有限和 ",
-        math(String.raw`\sum_{s\in\mathfrak{M}} a(s) \in \mathbb{R}`),
-        " を",
-      ]),
-      displayMath(
-        String.raw`\sum_{s\in\mathfrak{M}} a(s) := \sum_{k=1}^{2^{M_{\mathrm{col}}}} a\bigl(\mathrm{ord}^{-1}(k)\bigr)`,
-      ),
-      paragraph([
-        "と定める。右辺は ",
-        ref("def_finite_sum_of_real_numbers"),
-        " の有限和である。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-25（Lean の点検の直し、状態台帳の行「有限和と有限集合の記号」の六単位目）: def_finite_sum_of_complex_numbers_over_row_configurations と同じく、trace_of_epsilon_V_plus の証明の準備がその場で置いていた実数の和の定め方を定義のブロックにした（open_chain_partition_sum・open_chain_endpoint_product_sum の左辺の和もこの和である）。",
       ],
     },
   },
@@ -1236,11 +1103,7 @@ y_ix_i
         math(String.raw`M := M_{\mathrm{col}}`),
         " として用いたときの多重添字の集合 ",
         math(String.raw`\mathcal{I} = \{1,2\}^{M_{\mathrm{col}}}`),
-        "・基底（",
-        ref("tensor_basis"),
-        " (2)。",
-        ref("def_basis_indexed_by_finite_set"),
-        "）",
+        "・基底 ",
         math(String.raw`f_I = e_{i_1}\boxtimes\cdots\boxtimes e_{i_{M_{\mathrm{col}}}} \in \mathcal{F} = \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
         " を用いる。写像 ",
         math(String.raw`\iota : \mathfrak{M} \to \mathcal{I}`),
@@ -1268,7 +1131,6 @@ i_m := \begin{cases} 1 & (\mu(m) = +1) \\ 2 & (\mu(m) = -1) \end{cases}
         "2026-09-26: V_1, V_2 の定義を分配関数の章の成分定義 1 つにし、パウリ行列表示を転送行列の章の主張にした（記号を M_col, N_row, K_1, K_2 に統一）。" +
           "分配関数の転送行列の章から転送行列の章へ移した。旧版の「転送行列の定義の全単射として ι を取る（取り方に依らない）」という同一視は、" +
           "<def_transfer_matrix> が番号付け ord を明示したため不要になり削除した。ord と ι の関係は <config_numbering_equals_kronecker_numbering> で示す。",
-        "2026-11-21: 「基底」に tensor_basis (2) と def_basis_indexed_by_finite_set を引いた。定義の中身は変えていない",
       ],
     },
   },
@@ -1413,7 +1275,7 @@ i_m := \begin{cases} 1 & (\mu(m) = +1) \\ 2 & (\mu(m) = -1) \end{cases}
   1 + 0 \\
   0 + 0
 \end{pmatrix}
-\quad (\because \blkref{complex_numbers_form_a_field}\text{ の積の単位元},\ \blkref{complex_zero_times_is_zero},\ \blkref{complex_times_zero_is_zero}) \\
+\quad (\because \blkref{complex_numbers_form_a_field}\text{ の乗法の単位元},\ \blkref{complex_zero_times_is_zero},\ \blkref{complex_times_zero_is_zero}) \\
 &=
 \begin{pmatrix}
   1 \\
@@ -1448,7 +1310,7 @@ i_m := \begin{cases} 1 & (\mu(m) = +1) \\ 2 & (\mu(m) = -1) \end{cases}
   0 + 0 \\
   0 + (-1)
 \end{pmatrix}
-\quad (\because \blkref{complex_times_zero_is_zero},\ \blkref{complex_zero_times_is_zero},\ \blkref{complex_numbers_form_a_field}\text{ の積の単位元}) \\
+\quad (\because \blkref{complex_times_zero_is_zero},\ \blkref{complex_zero_times_is_zero},\ \blkref{complex_numbers_form_a_field}\text{ の乗法の単位元}) \\
 &=
 \begin{pmatrix}
   0 \\
@@ -1466,7 +1328,7 @@ i_m := \begin{cases} 1 & (\mu(m) = +1) \\ 2 & (\mu(m) = -1) \end{cases}
   (-1_{\mathbb{C}})\,0_{\mathbb{C}} \\
   (-1_{\mathbb{C}})\,1_{\mathbb{C}}
 \end{pmatrix}
-\quad (\because \blkref{complex_times_zero_is_zero},\ \blkref{complex_numbers_form_a_field}\text{ の積の単位元}) \\
+\quad (\because \blkref{complex_times_zero_is_zero},\ \blkref{complex_numbers_form_a_field}\text{ の乗法の単位元}) \\
 &=
 \begin{pmatrix}
   -(0_{\mathbb{C}}) \\
@@ -1868,7 +1730,7 @@ i_m := \begin{cases} 1 & (\mu(m) = +1) \\ 2 & (\mu(m) = -1) \end{cases}
         String.raw`\begin{aligned}
 (\sigma_m^z\sigma_{m'}^z)_{kk}
 &= (\sigma_m^z\sigma_{m'}^z)_{kk}\,1_{\mathbb{C}}
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の積の単位元}) \\
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の乗法の単位元}) \\
 &= (\sigma_m^z\sigma_{m'}^z)_{kk}\,(f_{\iota(\mu)})_{k}
    \quad (\because \blkref{config_basis_vector_own_component}\text{ を }I = \iota(\mu)\text{ で}) \\
 &= \sum_{l=1}^{2^{M_{\mathrm{col}}}} (\sigma_m^z\sigma_{m'}^z)_{kl}\,(f_{\iota(\mu)})_{l}
@@ -1882,7 +1744,7 @@ i_m := \begin{cases} 1 & (\mu(m) = +1) \\ 2 & (\mu(m) = -1) \end{cases}
 &= \mu(m)_{\mathbb{C}}\,\mu(m')_{\mathbb{C}}\, 1_{\mathbb{C}}
    \quad (\because \blkref{config_basis_vector_own_component}\text{ を }I = \iota(\mu)\text{ で}) \\
 &= \mu(m)_{\mathbb{C}}\,\mu(m')_{\mathbb{C}}
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の積の単位元}).
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の乗法の単位元}).
 \end{aligned}`,
       ),
     ],
@@ -2820,8 +2682,8 @@ x_{\mathbb{C}} - y_{\mathbb{C}}
         " を ",
         math(String.raw`p`),
         " の帰納法で示す。冪は ",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`A^0 := I,\ A^{m+1} := A^m A`),
         " である。",
         math(String.raw`p = 0`),
@@ -2831,7 +2693,7 @@ x_{\mathbb{C}} - y_{\mathbb{C}}
         String.raw`\begin{aligned}
 B_\tau^{\,0}
 &= I
-&&(\because \blkref{def_matrix_power}\ \text{の}\ A^0 := I) \\
+&&(\because \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I) \\
 &= 1_{\mathbb{C}}\,I
 &&(\because \blkref{scalar_multiple_by_one}) \\
 &= (\tau^{0})_{\mathbb{C}}\,I
@@ -2847,7 +2709,7 @@ B_\tau^{\,0}
         String.raw`\begin{aligned}
 B_\tau^{\,2p+1}
 &= B_\tau^{\,2p}\,B_\tau
-&&(\because \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^m A) \\
+&&(\because \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^m A) \\
 &= \bigl((\tau^{2p})_{\mathbb{C}}\,I\bigr)\,B_\tau
 &&(\because \text{帰納法の仮定}) \\
 &= \bigl((\tau^{2p})_{\mathbb{C}}\,I\bigr)\bigl(\tau_{\mathbb{C}}\,\sigma^x\bigr)
@@ -2868,7 +2730,7 @@ B_\tau^{\,2p+1}
         String.raw`\begin{aligned}
 B_\tau^{\,2p+2}
 &= B_\tau^{\,2p+1}\,B_\tau
-&&(\because \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^m A) \\
+&&(\because \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^m A) \\
 &= \bigl((\tau^{2p+1})_{\mathbb{C}}\,\sigma^x\bigr)\,B_\tau
 &&(\because \text{直前の式}) \\
 &= \bigl((\tau^{2p+1})_{\mathbb{C}}\,\sigma^x\bigr)\bigl(\tau_{\mathbb{C}}\,\sigma^x\bigr)

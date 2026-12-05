@@ -28,9 +28,7 @@ export default defineBlocks([
       paragraph([
         "とおく（",
         math(String.raw`2^M`),
-        " 次元（",
-        ref("dimension_of_matrix_space"),
-        "）の数ベクトル全体。",
+        " 次元の数ベクトル全体。",
         ref("def_kronecker"),
         " のクロネッカー積 ",
         math(String.raw`v_1\boxtimes\cdots\boxtimes v_M`),
@@ -78,11 +76,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         " の ",
         math(String.raw`\mathbb{C}`),
         "-基底（",
-        ref("def_basis_indexed_by_finite_set"),
-        "。",
         math(String.raw`\dim_{\mathbb{C}}\mathcal{F} = 2^M`),
-        "、",
-        ref("def_dimension"),
         "）であり、",
         math(String.raw`(E_{I,J})_{I,J\in\mathcal{I}}`),
         " は ",
@@ -90,7 +84,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         " の ",
         math(String.raw`\mathbb{C}`),
         "-基底（",
-        math(String.raw`\dim_{\mathbb{C}} \mathrm{Mat}(2^M,\mathbb{C}) = 4^M`),
+        math(String.raw`\dim_{\mathbb{C}} = 4^M`),
         "）である。さらに ",
         math(String.raw`\Theta_{I,J} \in \mathrm{End}(\mathcal{F})`),
         " を、基底 ",
@@ -149,7 +143,6 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         "Mat(2,C)^{⊗M} 上の exp（<def_transfer_matrix_symbols> の V_1, V_2 で使われている）は、" +
           "どの位相での級数か原文に書かれていない。ここで end による移送として定義を与えた。",
         "2026-09-26: V_1, V_2 の定義を分配関数の章の成分定義 1 つにし、パウリ行列表示を転送行列の章の主張にした（記号を M_col, N_row, K_1, K_2 に統一）。V_1, V_2 のパウリ行列表示の証明が基底 f_I と行列の作用を使うため、転送行列の章の冒頭（サイトごとの Pauli 行列族の直後）へ移した。内容は変えていない。",
-        "2026-11-21: 「基底」「次元」を定義せずに使っていたので、F と Mat(2^M,ℂ) の基底に def_basis_indexed_by_finite_set、次元に def_dimension・dimension_of_matrix_space を引いた。End(F) と線型写像（「基底上の値を与えれば線型写像が一意に定まる」）は今回の定義の範囲（Mat(m,n,ℂ) の部分空間）の外なので手を付けていない。定義の中身は変えていない",
       ],
     },
   },
@@ -340,13 +333,13 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         "、",
         math(String.raw`d_k^{\,p+1} := d_k^{\,p}\,d_k`),
         " で、行列の冪を ",
-        ref("def_matrix_power"),
+        ref("def_exp"),
         " の ",
         math(String.raw`D^0 := I`),
         "、",
         math(String.raw`D^{p+1} := D^p D`),
         " で表す。",
-        ref("def_matrix_power"),
+        ref("def_exp"),
         " を ",
         math(String.raw`K := \mathbb{C}`),
         " として用いるので、その単位行列 ",
@@ -409,7 +402,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         String.raw`\begin{aligned}
 (D^0)_{kl}
 &= \left(I_{\mathrm{Mat}(n,\mathbb{C})}\right)_{kl}
-   \quad (\because D^0 := I\text{。}\blkref{def_matrix_power}) \\
+   \quad (\because D^0 := I\text{。}\blkref{def_exp}) \\
 &= \delta_{kl}
    \quad (\because \blkref{def_identity_matrix}) \\
 &= 0_{\mathbb{C}}
@@ -421,7 +414,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         String.raw`\begin{aligned}
 (D^0)_{kk}
 &= \left(I_{\mathrm{Mat}(n,\mathbb{C})}\right)_{kk}
-   \quad (\because D^0 := I\text{。}\blkref{def_matrix_power}) \\
+   \quad (\because D^0 := I\text{。}\blkref{def_exp}) \\
 &= \delta_{kk}
    \quad (\because \blkref{def_identity_matrix}) \\
 &= 1_{\mathbb{C}}
@@ -441,7 +434,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         String.raw`\begin{aligned}
 (D^{p+1})_{kl}
 &= (D^p D)_{kl}
-   \quad (\because D^{p+1} := D^p D\text{。}\blkref{def_matrix_power}) \\
+   \quad (\because D^{p+1} := D^p D\text{。}\blkref{def_exp}) \\
 &= 0
    \quad (\because D^p \text{ は対角行列（帰納法の仮定）で、上の対角行列の積を } P := D^p,\ Q := D \text{ として適用})
 \end{aligned}`,
@@ -451,7 +444,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         String.raw`\begin{aligned}
 (D^{p+1})_{kk}
 &= (D^p D)_{kk}
-   \quad (\because D^{p+1} := D^p D\text{。}\blkref{def_matrix_power}) \\
+   \quad (\because D^{p+1} := D^p D\text{。}\blkref{def_exp}) \\
 &= (D^p)_{kk}\,D_{kk}
    \quad (\because D^p \text{ は対角行列（帰納法の仮定）で、上の対角行列の積を } P := D^p,\ Q := D \text{ として適用}) \\
 &= d_k^{\,p}\,D_{kk}
@@ -702,11 +695,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
       ),
       paragraph([
         math(String.raw`(f_I)`),
-        " が基底（",
-        ref("def_basis_indexed_by_finite_set"),
-        "。線型独立性 ",
-        ref("def_linearly_independent"),
-        "）だからすべての ",
+        " が基底だからすべての ",
         math(String.raw`I`),
         " で ",
         math(String.raw`c_{I,K}=0`),
@@ -870,7 +859,6 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
           "正準な単位的代数同型として構成したため、その性質（<V1_restriction_to_eigenspaces> の証明で" +
           "実際に使うのは線型性・乗法性・単位元の保存）をここで証明した。",
         "クロネッカー積で作る行列の作用公式は代数同型性とは独立した出力なので、別の主張へ分離した。",
-        "2026-11-21: F の基底 (f_I) の線型独立性を使う行に def_basis_indexed_by_finite_set・def_linearly_independent を引いた。End(F) の基底・線型写像の一般論（Step 1・Step 2）は今回の定義の範囲（Mat(m,n,ℂ) の部分空間）の外なので手を付けていない。主張は変えていない",
       ],
     },
   },
@@ -1032,13 +1020,11 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
         math(String.raw`(E_{ij})_{kl}=\delta_{i,k}\delta_{j,l}`),
         " である（",
         ref("def_end_iso"),
-        " の標準基底と行列単位の定義。基底は ",
-        ref("def_basis_indexed_by_finite_set"),
-        " の意味）。",
+        " の標準基底と行列単位の定義）。",
         math(String.raw`\mathcal{F}=\mathbb{C}^{2^M}`),
         " の数ベクトルの和とスカラー倍は、",
-        ref("def_complex_number_vectors"),
-        " のとおり数ベクトルを ",
+        ref("mat_mult"),
+        " の約束どおり数ベクトルを ",
         math(String.raw`2^M`),
         " 行 1 列の行列として、",
         ref("def_finite_sum_of_matrices"),
@@ -1077,7 +1063,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
 &= \prod_{m=1}^{M}\delta_{i_m,k_m}\delta_{j_m,l_m}
 &&(\because\ (E_{ij})_{kl}=\delta_{i,k}\delta_{j,l}\ \text{を各因子へ同時に適用})\\
 &= \left(\prod_{m=1}^{M}\delta_{i_m,k_m}\right)\left(\prod_{m=1}^{M}\delta_{j_m,l_m}\right)
-&&(\because\ \text{複素数の積の交換律と結合律})\\
+&&(\because\ \text{複素数の積の交換法則と結合法則})\\
 &= \delta_{I,K}\,\delta_{J,L}
 &&(\because\ \delta_{I,K}=\prod_{m=1}^{M}\delta_{i_m,k_m},\ \delta_{J,L}=\prod_{m=1}^{M}\delta_{j_m,l_m})
 \end{aligned}`,
@@ -1176,8 +1162,6 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
       status: "added",
       notes: [
         "2026-11-01: SageMath の検算（sagemath/check/end_preserves_matrix_exponential/）を付けるにあたり足した。行列表示と線型写像表示は指数関数を保つこと（labels: end_preserves_matrix_exponential）の証明は、exp 級数の各点収束（labels: exp_converges (1a)。行列と数ベクトルの積は mat_mult のもの）を、end の作用の記法 Av := (end(A))(v) で書いた数ベクトルの収束として使っていた。二つの積が一致することを示すブロックが無かったので、ここで成分計算から示した。",
-        "2026-11-21: 「基底」に def_basis_indexed_by_finite_set を引いた。主張・証明の中身は変えていない",
-        "2026-11-26（Lean の点検の直し、状態台帳の行「行列とその演算」の三単位目）: 数ベクトルを n 行 1 列の行列として扱う根拠を、mat_mult の「みなし」の文（名前を付けた写像を通さない同一視で、削った）から、定義のブロック def_complex_number_vectors（ℂ^n := Mat(n,1,ℂ)）の参照にした。式は不変。",
       ],
     },
   },
@@ -1220,8 +1204,8 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
         "記号は主張のとおりとし、",
         math(String.raw`A`),
         " の冪は ",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`A^0:=I_{\mathrm{Mat}(2^M,\mathbb{C})}`),
         "、",
         math(String.raw`A^{n+1}:=A^nA`),
@@ -1245,9 +1229,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
         math(String.raw`l`),
         " 成分で、",
         ref("def_end_iso"),
-        " の基底（",
-        ref("def_basis_indexed_by_finite_set"),
-        "）の数ベクトル ",
+        " の基底の数ベクトル ",
         math(String.raw`f_J`),
         "（",
         math(String.raw`J\in\mathcal{I}`),
@@ -1302,7 +1284,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
         String.raw`\begin{aligned}
 \mathbf{end}(A^0)
 &= \mathbf{end}\!\left(I_{\mathrm{Mat}(2^M,\mathbb{C})}\right)
-&&\left(\because\ A^0:=I_{\mathrm{Mat}(2^M,\mathbb{C})}\text{。}\blkref{def_matrix_power}\right)\\
+&&\left(\because\ A^0:=I_{\mathrm{Mat}(2^M,\mathbb{C})}\text{。}\blkref{def_exp}\ (1)\right)\\
 &= \mathrm{id}_{\mathcal{F}}
 &&\left(\because\ \blkref{end_is_algebra_isomorphism}\ (3)\right)\\
 &= \mathbf{end}(A)^0
@@ -1318,7 +1300,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
         String.raw`\begin{aligned}
 \mathbf{end}(A^{n+1})
 &= \mathbf{end}(A^nA)
-&&\left(\because\ A^{n+1}:=A^nA\text{。}\blkref{def_matrix_power}\right)\\
+&&\left(\because\ A^{n+1}:=A^nA\text{。}\blkref{def_exp}\ (1)\right)\\
 &= \mathbf{end}(A^n)\circ\mathbf{end}(A)
 &&\left(\because\ \blkref{end_is_algebra_isomorphism}\ (2)\right)\\
 &= \mathbf{end}(A)^n\circ\mathbf{end}(A)
@@ -1370,7 +1352,6 @@ S_N\bullet f
         "代数同型の有限積に関する主張と、級数極限を使う指数関数保存を依存境界で分離した。",
         "End(F) 上の指数関数は現行本文で定義していないため、数ベクトルごとの具体的な部分和の極限として記述した。",
         "2026-11-01: SageMath の検算（sagemath/check/end_preserves_matrix_exponential/）を付けるにあたり、証明を書き直した。exp 級数の各点収束（labels: exp_converges (1a)）は mat_mult の積の収束なのに、それを end の作用の記法 Af := (end(A))(f) の収束として断りなく使っていたので、二つの積の一致を新しい主張（labels: end_agrees_with_matrix_vector_product）として示して引き、mat_mult の積をこの証明の中では B•f と書いて区別した。冪の保存の各行に def_exp (1) と end_is_algebra_isomorphism の (1)〜(3) への参照を付け、最後の散文の推論を根拠付きの鎖にした（exp(A) を級数に書く行を def_exp (1) から足し、数ベクトルの列の極限の記法・一意性と ℝ への脱出を証明の冒頭に書いた）。Step 1・Step 2 を中間目標の名前（冪の保存・部分和の書き換え）にした。",
-        "2026-11-21: 「基底」に def_basis_indexed_by_finite_set を引いた。主張・証明の中身は変えていない",
       ],
     },
   },

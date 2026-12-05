@@ -902,9 +902,7 @@ P_{m-1}Y_m
         math(String.raw`\mathrm{Mat}(2,\mathbb{C})`),
         " を ",
         math(String.raw`\mathbb{C}`),
-        " 上張る（",
-        ref("def_spanning_family"),
-        "）。実際、任意の ",
+        " 上張る。実際、任意の ",
         math(String.raw`A=\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}\in\mathrm{Mat}(2,\mathbb{C})`),
         "（",
         math(String.raw`a_{11},a_{12},a_{21},a_{22}\in\mathbb{C}`),
@@ -1156,9 +1154,7 @@ R_{22}
         math(String.raw`\mathcal{B}`),
         " の元の ",
         math(String.raw`\mathbb{C}`),
-        "-線型結合（",
-        ref("def_linear_combination"),
-        "）",
+        "-線型結合 ",
         math(String.raw`\kappa_0 I_{\mathrm{Mat}(2,\mathbb{C})} + \kappa_x\sigma^x + \kappa_y\sigma^y + \kappa_z\sigma^z`),
         " で書ける）。次に ",
         math(String.raw`\mathcal{B}^{\boxtimes M_{\mathrm{col}}}:=\{e_1\boxtimes\cdots\boxtimes e_{M_{\mathrm{col}}}: e_1,\dots,e_{M_{\mathrm{col}}}\in\mathcal{B}\}`),
@@ -1344,7 +1340,6 @@ Q_{s+1}
           "言い換えへ直した（goal-alignment-audit の A-6。README 2 節「環・体などの一般論に持ち上げた証明」" +
           "を避けるため）。主張の内容と証明は変えていない。あわせて、最小の集合が存在すること" +
           "（閉じている部分集合の共通部分もまた閉じている）を明示した。",
-        "2026-11-21: 「張る」「線型結合」に def_spanning_family・def_linear_combination を引いた。主張は変えていない",
       ],
     },
   },
@@ -1559,7 +1554,7 @@ Q_{s+1}
 &= \Bigl(2\pi\left((M_{\mathrm{col}})_{\mathbb R}+\left(-\left(\mu_{\mathbb R}-\tfrac12\right)\right)\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
    &&\bigl(\because\ \blkref{def_real_quotient}\bigr) \\
 &= \Bigl(2\pi(M_{\mathrm{col}})_{\mathbb R}+2\pi\left(-\left(\mu_{\mathbb R}-\tfrac12\right)\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
-   &&\bigl(\because\ \mathbb R\text{ の分配律}\bigr) \\
+   &&\bigl(\because\ \mathbb R\text{ の分配法則}\bigr) \\
 &= \Bigl(2\pi(M_{\mathrm{col}})_{\mathbb R}\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}+\Bigl(2\pi\left(-\left(\mu_{\mathbb R}-\tfrac12\right)\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
    &&\bigl(\because\ \mathbb R\text{ の右からの分配律}\bigr) \\
 &= 2\pi\Bigl((M_{\mathrm{col}})_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}^{-1}\Bigr)+\Bigl(2\pi\left(-\left(\mu_{\mathbb R}-\tfrac12\right)\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
@@ -1591,7 +1586,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
 &= j_{\mathbb R}\left(2\pi - \tilde\theta_\mu\right)
    &&(\because\ \text{直前の (1)}) \\
 &= j_{\mathbb R}\cdot2\pi - j_{\mathbb R}\tilde\theta_\mu
-   &&(\because\ \mathbb R\text{ の分配律}) \\
+   &&(\because\ \mathbb R\text{ の分配法則}) \\
 &= 2\pi j_{\mathbb R} - j_{\mathbb R}\tilde\theta_\mu
    &&(\because\ \mathbb R\text{ の積の交換律}) \\
 &= 2\pi j_{\mathbb R} + \left(-(j_{\mathbb R}\tilde\theta_\mu)\right)
@@ -1649,7 +1644,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
 &= \exp\!\left(-i\left((2\pi j_{\mathbb R})_{\mathbb C} + \left(-(j_{\mathbb R}\tilde\theta_\mu)\right)_{\mathbb C}\right)\right)
    &&\bigl(\because\ \blkref{real_inclusion_preserves_finite_sum}\text{ を }m=2,\ r_1=2\pi j_{\mathbb R},\ r_2=-(j_{\mathbb R}\tilde\theta_\mu)\text{ で。二項の有限和は }\blkref{def_finite_sum_of_complex_numbers}\text{ と }\mathbb R\text{ の有限和の定義で }r_1+r_2\text{ の形に開く}\bigr) \\
 &= \exp\!\left((-i)(2\pi j_{\mathbb R})_{\mathbb C} + (-i)\left(-(j_{\mathbb R}\tilde\theta_\mu)\right)_{\mathbb C}\right)
-   &&(\because\ \mathbb C\text{ の分配律。}\blkref{complex_numbers_form_a_field}) \\
+   &&(\because\ \mathbb C\text{ の分配法則。}\blkref{complex_numbers_form_a_field}) \\
 &= \exp\!\left((-i)(2\pi j_{\mathbb R})_{\mathbb C} + i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\right)
    &&(\because\ \text{準備の第二の鎖}) \\
 &= \exp((-i)(2\pi j_{\mathbb R})_{\mathbb C})\,\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
@@ -1673,7 +1668,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
 &= \left(1_{\mathbb C} + 0_{\mathbb C}\right)\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
    &&(\because\ \blkref{complex_times_zero_is_zero}) \\
 &= 1_{\mathbb C}\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
-   &&(\because\ 0_{\mathbb C}\text{ は加法の単位元}\ (\blkref{complex_numbers_form_a_field})) \\
+   &&(\because\ 0_{\mathbb C}\text{ は和の単位元}\ (\blkref{complex_numbers_form_a_field})) \\
 &= \exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
    &&(\because\ 1_{\mathbb C}\text{ は積の単位元}\ (\blkref{complex_numbers_form_a_field}))
 \end{aligned}`,
@@ -1894,7 +1889,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
       ),
       paragraph([
         "準備 2（指数）。",
-        math(String.raw`\kappa := -\left((\mu+\nu)-1_{\mathbb Z}\right) \in \mathbb Z`),
+        math(String.raw`\kappa := -(\mu+\nu-1) \in \mathbb Z`),
         " と置く。",
         ref("antiperiodic_exp_sum"),
         " より ",
@@ -1907,13 +1902,13 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
         String.raw`\begin{aligned}
 j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &= j_{\mathbb R}\left(\tilde\theta_\mu + \tilde\theta_\nu\right)
-&&(\because\ \mathbb R\text{ の分配律}) \\
+&&(\because\ \mathbb R\text{ の分配法則}) \\
 &= j_{\mathbb R}\left(\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}} + \frac{2\pi\left(\nu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}\right)
 &&\bigl(\because\ \tilde\theta\text{ の定義を 2 箇所へ同時適用。}\blkref{antiperiodic_exp_sum}\bigr) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right) + 2\pi\left(\nu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ (M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ を分母とする分数の和}) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(\left(\mu_{\mathbb R}-\tfrac12\right) + \left(\nu_{\mathbb R}-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&(\because\ \mathbb R\text{ の分配律}) \\
+&&(\because\ \mathbb R\text{ の分配法則}) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(\left(\mu_{\mathbb R}+\left(-\tfrac12\right)\right)+\left(\nu_{\mathbb R}+\left(-\tfrac12\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{ の差は加法の逆元の和を 2 箇所へ同時適用}) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(\mu_{\mathbb R}+\left(\left(-\tfrac12\right)+\left(\nu_{\mathbb R}+\left(-\tfrac12\right)\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
@@ -1932,16 +1927,8 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &&(\because\ \mathbb R\text{ の差は加法の逆元の和}) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{ で }-(-x)=x) \\
-&= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-\iota_{\mathbb Z\to\mathbb R}(1_{\mathbb Z})\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&(\because\ \blkref{inclusion_zz_to_rr_of_one}\ \text{を右辺から左辺へ}) \\
-&= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\iota_{\mathbb Z\to\mathbb R}(\mu+\nu)-\iota_{\mathbb Z\to\mathbb R}(1_{\mathbb Z})\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a \to \mu,\ b \to \nu)\ \text{を右辺から左辺へ。}\mu_{\mathbb R}=\iota_{\mathbb Z\to\mathbb R}(\mu),\ \nu_{\mathbb R}=\iota_{\mathbb Z\to\mathbb R}(\nu)\text{ は }\blkref{antiperiodic_exp_sum}\text{ の記号}\bigr) \\
-&= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\iota_{\mathbb Z\to\mathbb R}\left((\mu+\nu)-1_{\mathbb Z}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a \to \mu+\nu,\ b \to 1_{\mathbb Z})\ \text{を右辺から左辺へ}) \\
-&= j_{\mathbb R}\cdot\frac{2\pi\left(-\iota_{\mathbb Z\to\mathbb R}\left(-\left((\mu+\nu)-1_{\mathbb Z}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&(\because\ \blkref{inclusion_zz_to_rr_preserves_negation}\ (a \to (\mu+\nu)-1_{\mathbb Z})\ \text{を右辺から左辺へ}) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\kappa_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \text{準備 2 の }\kappa := -\left((\mu+\nu)-1_{\mathbb Z}\right)\text{ と、}\blkref{antiperiodic_exp_sum}\text{ の記号 }a_{\mathbb R} := \iota_{\mathbb Z\to\mathbb R}(a)\ (a \to \kappa)\bigr) \\
+&&\bigl(\because\ \iota_{\mathbb Z\to\mathbb R}\text{ は和・零・単位元を保つので差と加法の逆元を保ち、}\kappa_{\mathbb R}=-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\text{。}\blkref{antiperiodic_exp_sum}\bigr) \\
 &= \frac{j_{\mathbb R}\left(2\pi\left(-\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{ で }a\cdot\tfrac{b}{c}=\tfrac{ab}{c}) \\
 &= \frac{j_{\mathbb R}\left(-\left(2\pi\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
@@ -1965,7 +1952,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
         String.raw`\begin{aligned}
 (-i)(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C} + (-i)(j_{\mathbb R}\tilde\theta_\nu)_{\mathbb C}
 &= (-i)\left((j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C} + (j_{\mathbb R}\tilde\theta_\nu)_{\mathbb C}\right)
-&&(\because\ \mathbb C\text{ の分配律。}\blkref{complex_numbers_form_a_field}) \\
+&&(\because\ \mathbb C\text{ の分配法則。}\blkref{complex_numbers_form_a_field}) \\
 &= (-i)\left(j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu\right)_{\mathbb C}
 &&\bigl(\because\ \blkref{real_inclusion_preserves_finite_sum}\text{ を }m=2\text{ で。二項の有限和は }\blkref{def_finite_sum_of_complex_numbers}\text{ と }\mathbb R\text{ の有限和の定義で二項の和の形に開く}\bigr) \\
 &= (-i)\left(-y_j\right)_{\mathbb C}
@@ -2034,7 +2021,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &= \left((M_{\mathrm{col}})_{\mathbb C}\,\delta^{(M_{\mathrm{col}})}_{(\kappa,\,0)}\right)\left(2_{\mathbb C}I\right)
    &&\bigl(\because \blkref{exp_sum}\text{ を }N\text{ と }\kappa\text{ で。準備 2 の読み}\bigr) \\
 &= \left((M_{\mathrm{col}})_{\mathbb C}\,\delta^{(M_{\mathrm{col}})}_{(\mu+\nu,\,1)}\right)\left(2_{\mathbb C}I\right)
-   &&\bigl(\because \kappa - 0 = -\left((\mu+\nu)-1_{\mathbb Z}\right)\text{ なので }\kappa\equiv0 \iff \mu+\nu\equiv1 \pmod{M_{\mathrm{col}}}\text{。}\blkref{def_delta_M}\bigr) \\
+   &&\bigl(\because \kappa - 0 = -\left((\mu+\nu)-1\right)\text{ なので }\kappa\equiv0 \iff \mu+\nu\equiv1 \pmod{M_{\mathrm{col}}}\text{。}\blkref{def_delta_M}\bigr) \\
 &= \left((M_{\mathrm{col}})_{\mathbb C}\,\delta_{\nu,\,M_{\mathrm{col}}+1-\mu}\right)\left(2_{\mathbb C}I\right)
    &&\bigl(\because \blkref{def_check_index_set}\ (5)\ (\mu,\nu \in \check{\mathcal{M}})\bigr) \\
 &= \left(\left((M_{\mathrm{col}})_{\mathbb C}\,\delta_{\nu,\,M_{\mathrm{col}}+1-\mu}\right)2_{\mathbb C}\right)I
@@ -2095,7 +2082,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &= \left((M_{\mathrm{col}})_{\mathbb C}\,\delta^{(M_{\mathrm{col}})}_{(\kappa,\,0)}\right)\left(2_{\mathbb C}I\right)
    &&\bigl(\because \blkref{exp_sum}\text{ を }N\text{ と }\kappa\text{ で。準備 2 の読み}\bigr) \\
 &= \left((M_{\mathrm{col}})_{\mathbb C}\,\delta^{(M_{\mathrm{col}})}_{(\mu+\nu,\,1)}\right)\left(2_{\mathbb C}I\right)
-   &&\bigl(\because \kappa - 0 = -\left((\mu+\nu)-1_{\mathbb Z}\right)\text{ なので }\kappa\equiv0 \iff \mu+\nu\equiv1 \pmod{M_{\mathrm{col}}}\text{。}\blkref{def_delta_M}\bigr) \\
+   &&\bigl(\because \kappa - 0 = -\left((\mu+\nu)-1\right)\text{ なので }\kappa\equiv0 \iff \mu+\nu\equiv1 \pmod{M_{\mathrm{col}}}\text{。}\blkref{def_delta_M}\bigr) \\
 &= \left((M_{\mathrm{col}})_{\mathbb C}\,\delta_{\nu,\,M_{\mathrm{col}}+1-\mu}\right)\left(2_{\mathbb C}I\right)
    &&\bigl(\because \blkref{def_check_index_set}\ (5)\ (\mu,\nu \in \check{\mathcal{M}})\bigr) \\
 &= \left(\left((M_{\mathrm{col}})_{\mathbb C}\,\delta_{\nu,\,M_{\mathrm{col}}+1-\mu}\right)2_{\mathbb C}\right)I
@@ -2118,7 +2105,6 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
         "2026-11-10（Lean の通しの証明）: 準備 2 の複素数の鎖の (-i)(-y_j)_C から i(y_j)_C までの 11 行（-y_j を (-1_R)y_j に開き、-1_C と i の積を結合律・交換律で並べ替える鎖）を、主張 negative_i_times_complex_is_negation_of_i_times（z → (-y_j)_C）と negation_of_i_times_negated_real_is_i_times（θ → y_j）の 2 行に替えた。鎖の両端は変えていない。",
         "2026-11-18（Lean の通しの証明のゴールラインの確認）: j_ℝ(2π(−κ_ℝ)) の鎖の 2 行の根拠「ℝ で a(−b)=−(ab)」を、主張 real_times_negation_is_negation_of_product（x → 2π, t → κ_ℝ と x → j_ℝ, t → 2πκ_ℝ）の参照にした。式・鎖の両端・段数は不変。",
         "2026-11-18（Lean の通しの証明のゴールラインの確認）: (−½)+(−½) = −(½+½) の行の根拠「ℝ で (−a)+(−b) = −(a+b)」を、この回に足した主張 real_negation_of_sum_is_sum_of_negations（x → ½, y → ½）を右辺から左辺へ当てる参照にした。式・鎖の両端・段数は不変。",
-        "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49b5)。整数の実数の像の差と符号反転についての名前だけの根拠の件）: 準備 2 の実数の鎖の -(-(μ_ℝ+ν_ℝ-1_ℝ)) を -κ_ℝ に置く行の根拠「ι_{ℤ→ℝ} は和・零・単位元を保つので差と加法の逆元を保ち、κ_ℝ = -(μ_ℝ+ν_ℝ-1_ℝ)」（複数の性質を 1 行で使っていた）を、inclusion_zz_to_rr_of_one を右辺から左辺へ・inclusion_zz_to_rr_preserves_sum（a → μ、b → ν）を右辺から左辺へ・inclusion_zz_to_rr_preserves_difference（a → μ+ν、b → 1_ℤ）を右辺から左辺へ・新しく足した inclusion_zz_to_rr_preserves_negation（a → (μ+ν)-1_ℤ）を右辺から左辺へ・κ の置き方の 5 行に割った（実数の鎖は 20 等号 → 24 等号）。主張は不変。Lean の anticomm_exponent_real_chain の Int.cast_neg・Int.cast_sub・Int.cast_add・Int.cast_one を 1 段にまとめた段も、同じ 4 段に割った。同じ回に、準備 2 の κ の置き方を κ := -((μ+ν)-1_ℤ) と書き、鎖の κ を置く行と主鎖の def_delta_M の 2 行の根拠の字面を揃えた（値は不変）。",
       ],
     },
   },
@@ -2296,7 +2282,7 @@ j_{\mathbb R}x + \left(-(k_{\mathbb R}x)\right)
 &= j_{\mathbb R}x + \left(-k_{\mathbb R}\right)x
 &&(\because\ \blkref{real_negation_times_is_negation_of_product}\ \text{の}\ (-x)t = -(xt)\ \text{を文字を}\ p, q\ \text{に替えた}\ (-p)q = -(pq)\ (p \to k_{\mathbb R},\ q \to x)\ \text{を右辺から左辺へ}) \\
 &= \left(j_{\mathbb R} + \left(-k_{\mathbb R}\right)\right)x
-&&(\because\ \mathbb R\text{ の分配律}) \\
+&&(\because\ \mathbb R\text{ の分配法則}) \\
 &= \left(j_{\mathbb R} - k_{\mathbb R}\right)x
 &&(\because\ \mathbb R\text{ の差は加法の逆元の和}) \\
 &= (j_{\mathbb Z} - k_{\mathbb Z})_{\mathbb R}\,x
@@ -2312,7 +2298,7 @@ i\,(j_{\mathbb R}x)_{\mathbb C} + (-i)(k_{\mathbb R}x)_{\mathbb C}
 &= i\,(j_{\mathbb R}x)_{\mathbb C} + i\left(-(k_{\mathbb R}x)\right)_{\mathbb C}
 &&\bigl(\because\ \blkref{i_times_negated_real_is_negation_of_i_times}\ (\theta \to k_{\mathbb R}x)\text{ を右辺から左辺へ}\bigr) \\
 &= i\left((j_{\mathbb R}x)_{\mathbb C} + \left(-(k_{\mathbb R}x)\right)_{\mathbb C}\right)
-&&(\because\ \mathbb C\text{ の分配律。}\blkref{complex_numbers_form_a_field}) \\
+&&(\because\ \mathbb C\text{ の分配法則。}\blkref{complex_numbers_form_a_field}) \\
 &= i\left(j_{\mathbb R}x + \left(-(k_{\mathbb R}x)\right)\right)_{\mathbb C}
 &&\bigl(\because\ \blkref{real_inclusion_preserves_sum}\ (a \to j_{\mathbb R}x,\ b \to -(k_{\mathbb R}x))\bigr) \\
 &= i\left((j_{\mathbb Z} - k_{\mathbb Z})_{\mathbb R}\,x\right)_{\mathbb C}
@@ -3282,7 +3268,7 @@ s_1c_2
         String.raw`\begin{aligned}
 0
 &< s_1c_2
-   \quad (\because \text{Step 0 の } s_1 > 0,\ c_2 > 0 \text{ と }\blkref{real_product_of_positives_is_positive}\ (a \to s_1,\ b \to c_2)) \\
+   \quad (\because \text{Step 0 の } s_1 > 0,\ c_2 > 0 \text{ と正数の積}) \\
 &= -c_1
    \quad (\because \text{直前の鎖}) \\
 &< 0
@@ -4284,7 +4270,7 @@ s_1c_2
      A(\theta)_{11} - \lambda & A(\theta)_{12} - \lambda \cdot 0_{\mathbb{C}} \\
      A(\theta)_{21} - \lambda \cdot 0_{\mathbb{C}} & A(\theta)_{22} - \lambda
    \end{pmatrix}
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の積の単位元 }\lambda\cdot 1_{\mathbb{C}} = \lambda\text{ を 2 成分へ同時適用}) \\
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の乗法の単位元 }\lambda\cdot 1_{\mathbb{C}} = \lambda\text{ を 2 成分へ同時適用}) \\
 &= \det\begin{pmatrix}
      A(\theta)_{11} - \lambda & A(\theta)_{12} - 0_{\mathbb{C}} \\
      A(\theta)_{21} - 0_{\mathbb{C}} & A(\theta)_{22} - \lambda
@@ -4746,11 +4732,7 @@ A(\tilde\theta_\mu) = \check{P}_\mu\,\check{D}_\mu\,\check{P}_\mu^{-1}`,
         math(String.raw`2_{\mathbb{C}} = (2,0) \neq (0,0)`),
         "（",
         ref("inclusion_rr_to_cc"),
-        "。どちらも第 1 成分（",
-        ref("def_real_imag_parts"),
-        " の ",
-        math(String.raw`\mathrm{Re}`),
-        "）が ",
+        "。どちらも第 1 成分が ",
         math(String.raw`0`),
         " でない）。よって ",
         math(String.raw`2_{\mathbb{C}},\ s,\ b \in \mathbb{C}^{\times}`),
@@ -4920,7 +4902,7 @@ A(\tilde\theta_\mu)\,\check{P}_\mu
 &= \left[\,\lambda_{+,\mu}v_{+,\mu}\ \ \lambda_{-,\mu}v_{-,\mu}\,\right]
    &&(\because\ \blkref{eigenvector_of_A_theta_tilde}\ \text{を 2 列へ同時適用})\\
 &= \left[\,(\check{D}_\mu)_{11}\,v_{+,\mu}\ \ (\check{D}_\mu)_{22}\,v_{-,\mu}\,\right]
-   &&(\because\ \check{D}_\mu\ \text{の定義（statement）を右辺から左辺へ 2 か所同時適用})\\
+   &&(\because\ \check{D}_\mu\ \text{の定義（statement）を右辺から左辺へ 2 か所へ同時適用})\\
 &= \left[\,v_{+,\mu}\ \ v_{-,\mu}\,\right]\check{D}_\mu
    &&\bigl(\because\ \blkref{column_matrix_times_diagonal_matrix_scales_columns}\ (n, p \to 2,\ b_1 \to v_{+,\mu},\ b_2 \to v_{-,\mu},\ D \to \check{D}_\mu)\ \text{を右辺から左辺へ}\bigr)\\
 &= \check{P}_\mu\,\check{D}_\mu
@@ -5352,7 +5334,7 @@ A(\tilde\theta_\mu)
         ref("real_inclusion_preserves_difference"),
         "）なので、実数の和・差・積の像は像の和・差・積である。",
         math(String.raw`\mathbb{C}`),
-        " の和と積の結合律・可換律・分配律・単位元・零元・加法の逆元・逆元の存在は ",
+        " の和と積の結合律・可換律・分配律・単位元・零元・加法逆元・乗法の逆元は ",
         ref("complex_numbers_form_a_field"),
         " による。",
         math(String.raw`w \neq 0_{\mathbb{C}}`),
@@ -5430,7 +5412,7 @@ e_+e_-
 &= \exp\bigl(i\theta + (-i\theta)\bigr)
 &&(\because\ \blkref{scalar_exp_product}\ \text{を}\ K = \mathbb{C}\ \text{で})\\
 &= \exp(0_{\mathbb{C}})
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の逆元})\\
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法逆元})\\
 &= 1_{\mathbb{C}}
 &&(\because\ \blkref{scalar_exp_zero}\ \text{を}\ K = \mathbb{C}\ \text{で})
 \end{aligned}`),
@@ -5453,7 +5435,7 @@ e_+e_-
 &= xx + \Bigl((iy)x + \bigl(-((iy)x)\bigr)\Bigr) + (-1_{\mathbb{C}})\bigl((iy)(iy)\bigr)
 &&(\because\ \blkref{multiply_by_minus_one}\ \text{を右辺から左辺へ})\\
 &= xx + 0_{\mathbb{C}} + (-1_{\mathbb{C}})\bigl((iy)(iy)\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の逆元})\\
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法逆元})\\
 &= xx + (-1_{\mathbb{C}})\bigl((iy)(iy)\bigr)
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の零元})\\
 &= xx + (-1_{\mathbb{C}})\bigl((ii)(yy)\bigr)
@@ -5519,7 +5501,7 @@ u + iv
 &= (e_+ + e_-)\,2_{\mathbb{C}}^{-1} + (e_+ - e_-)\bigl(2_{\mathbb{C}}^{-1}(i\,i^{-1})\bigr)
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律・可換律})\\
 &= (e_+ + e_-)\,2_{\mathbb{C}}^{-1} + (e_+ - e_-)\bigl(2_{\mathbb{C}}^{-1}1_{\mathbb{C}}\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の逆元の存在})\\
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の乗法の逆元})\\
 &= (e_+ + e_-)\,2_{\mathbb{C}}^{-1} + (e_+ - e_-)\,2_{\mathbb{C}}^{-1}
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元})\\
 &= \bigl((e_+ + e_-) + (e_+ - e_-)\bigr)\,2_{\mathbb{C}}^{-1}
@@ -5529,7 +5511,7 @@ u + iv
 &= \Bigl(e_+ + e_+ + \bigl(e_- + (-e_-)\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の和の結合律・可換律})\\
 &= \bigl(e_+ + e_+ + 0_{\mathbb{C}}\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の逆元})\\
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法逆元})\\
 &= \bigl(e_+ + e_+\bigr)\,2_{\mathbb{C}}^{-1}
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の零元})\\
 &= \bigl(1_{\mathbb{C}}e_+ + 1_{\mathbb{C}}e_+\bigr)\,2_{\mathbb{C}}^{-1}
@@ -5543,7 +5525,7 @@ u + iv
 &= e_+\bigl(2_{\mathbb{C}}\,2_{\mathbb{C}}^{-1}\bigr)
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律・可換律})\\
 &= e_+\,1_{\mathbb{C}}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の逆元の存在})\\
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の乗法の逆元})\\
 &= e_+
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元})
 \end{aligned}`),
@@ -5799,7 +5781,7 @@ c_2s_2^*
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の和の結合律})\\
 &\quad= \bigl(c_1^2 + (-1_{\mathbb{C}})s_1^2\bigr)(c_2^*)^2 + (-1_{\mathbb{C}})(s_2^*)^2
  + \bigl(s_1^2 + (-1_{\mathbb{C}})c_1^2 + 1_{\mathbb{C}}\bigr)\bigl((s_2^*)^2u^2\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の分配律を右辺から左辺へ}\ ((c_2^*)^2\ \text{の 2 項に 1 回、}(s_2^*)^2u^2\ \text{の 3 項に 2 回}))\\
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の分配律を右辺から左辺へ}\ ((c_2^*)^2\ \text{の 2 項に 1 回}、(s_2^*)^2u^2\ \text{の 3 項に 2 回}))\\
 &\quad= \bigl(c_1^2 + (-1_{\mathbb{C}})s_1^2\bigr)(c_2^*)^2 + (-1_{\mathbb{C}})(s_2^*)^2
  + \bigl((-1_{\mathbb{C}})c_1^2 + s_1^2 + 1_{\mathbb{C}}\bigr)\bigl((s_2^*)^2u^2\bigr)
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の和の可換律})\\
@@ -5908,7 +5890,7 @@ c_2s_2^*
 &= \gamma_1(\theta)\gamma_1(\theta) + \Bigl(\Bigl(r\gamma_1(\theta) + \bigl(-\bigl(r\gamma_1(\theta)\bigr)\bigr)\Bigr) + \bigl(-(rr)\bigr)\Bigr)
 &&(\because\ \blkref{multiply_by_minus_one}\ \text{を 2 箇所へ右辺から左辺へ})\\
 &= \gamma_1(\theta)\gamma_1(\theta) + \bigl(0_{\mathbb{C}} + (-(rr))\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の逆元})\\
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法逆元})\\
 &= \bigl(\gamma_1(\theta)\gamma_1(\theta) + 0_{\mathbb{C}}\bigr) + \bigl(-(rr)\bigr)
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の和の結合律を右辺から左辺へ})\\
 &= \gamma_1(\theta)\gamma_1(\theta) + \bigl(-(rr)\bigr)
@@ -7079,7 +7061,7 @@ g
 &= \Bigl(\exp(ix) + \bigl(\exp(ix) + (\exp(-ix) + (-\exp(-ix)))\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の和の結合律})\\
 &= \bigl(\exp(ix) + (\exp(ix) + 0_{\mathbb{C}})\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の逆元})\\
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法逆元})\\
 &= \bigl(\exp(ix) + \exp(ix)\bigr)\,2_{\mathbb{C}}^{-1}
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の零元})\\
 &= \bigl(1_{\mathbb{C}}\exp(ix) + 1_{\mathbb{C}}\exp(ix)\bigr)\,2_{\mathbb{C}}^{-1}
@@ -7207,7 +7189,7 @@ g
 &= \frac{2\pi\left(\left(\mu_{\mathbb R}-\tfrac12\right)+k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ p + q = q + p\ (p \to k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R},\ q \to \mu_{\mathbb R}-\tfrac12)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
 &= \frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)+2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&(\because\ \mathbb{R}\ \text{の分配律})\\
+&&(\because\ \mathbb{R}\ \text{の分配法則})\\
 &= \Bigl(2\pi\left(\mu_{\mathbb R}-\tfrac12\right)+2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
 &&\bigl(\because\ \blkref{def_real_quotient}\bigr)\\
 &= \Bigl(2\pi\left(\mu_{\mathbb R}-\tfrac12\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}+\Bigl(2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
@@ -7688,7 +7670,7 @@ h := 1_{\mathbb C}\,t^{-1}`,
 &= \bigl((uu')\omega + (hh)\omega\bigr)I
 &&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\bigr)\\
 &= \bigl((uu' + hh)\,\omega\bigr)I
-&&\bigl(\because\ \mathbb{C}\text{ の分配律。}\blkref{complex_numbers_form_a_field}\bigr)
+&&\bigl(\because\ \mathbb{C}\text{ の分配法則。}\blkref{complex_numbers_form_a_field}\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -8068,7 +8050,7 @@ u^{+}_\mu u^{+}_\nu + h\,h
 &= \bigl(1_{\mathbb C}(t\,t)^{-1} + 1_{\mathbb C}(t\,t)^{-1}\bigr)\,\omega
 &&\bigl(\because\ 1_{\mathbb C}\text{ は積の単位元を 2 箇所へ同時適用。}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl((1_{\mathbb C} + 1_{\mathbb C})(t\,t)^{-1}\bigr)\,\omega
-&&\bigl(\because\ \mathbb{C}\text{ の分配律。}\blkref{complex_numbers_form_a_field}\bigr)\\
+&&\bigl(\because\ \mathbb{C}\text{ の分配法則。}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl(2_{\mathbb C}(t\,t)^{-1}\bigr)\,\omega
 &&\bigl(\because\ 1_{\mathbb C} + 1_{\mathbb C} = (1_{\mathbb R} + 1_{\mathbb R}, 0_{\mathbb R}) = 2_{\mathbb C}\ (\blkref{definition_of_cc}\text{ の和})\bigr)\\
 &= \bigl(2_{\mathbb C}(t\,t)^{-1}\bigr)\Bigl(\bigl(2_{\mathbb C}(M_{\mathrm{col}})_{\mathbb C}\bigr)1_{\mathbb C}\Bigr)
@@ -8362,7 +8344,7 @@ T_{(V^{(+)})}\!\left(\check\psi_\mu\right) = \left(\exp(-\gamma(\tilde\theta_\mu
 &= \sum_{k=1}^{2} h_{kl}\Bigl(\sum_{i=1}^{2} g_{ik}X_i\Bigr)
 &&\bigl(\because\ \text{準備 1 を }k = 1, 2\text{ の 2 か所へ同時適用}\bigr)\\
 &= \sum_{k=1}^{2} \sum_{i=1}^{2} h_{kl}\left(g_{ik}X_i\right)
-&&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples}\text{ を右辺から左辺へ、}k = 1, 2\text{ の 2 か所に同時適用}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples}\text{ を右辺から左辺へ、}k = 1, 2\text{ の 2 か所へ同時適用}\bigr)\\
 &= \sum_{k=1}^{2} \sum_{i=1}^{2} \left(h_{kl}g_{ik}\right)X_i
 &&\bigl(\because\ \blkref{scalar_multiple_is_associative}\text{ を 4 か所へ同時適用}\bigr)\\
 &= \sum_{i=1}^{2} \sum_{k=1}^{2} \left(h_{kl}g_{ik}\right)X_i
@@ -8924,8 +8906,8 @@ U := \left(\tfrac12\right)_{\mathbb{C}} I \in R`),
         "（",
         math(String.raw`W \in R`),
         "）である。冪は ",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`A^0 := I`),
         "、",
         math(String.raw`A^{m+1} := A^m A`),
@@ -9142,7 +9124,7 @@ c\,\delta_{kk}
 &= c\,1_{\mathbb{C}}
 &&\bigl(\because\ \blkref{def_kronecker_delta}\bigr)\\
 &= c
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元}\bigr)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の乗法の単位元}\bigr)
 \end{aligned}
 \qquad
 \begin{aligned}
@@ -9181,7 +9163,7 @@ c\,\delta_{kl}
 &= \begin{cases} \exp(c) & (k = l) \\ 0_{\mathbb{C}} & (k \neq l) \end{cases}
 &&\bigl(\because\ \text{準備 6 の対角成分}\bigr)\\
 &= \begin{cases} \exp(c)\,1_{\mathbb{C}} & (k = l) \\ 0_{\mathbb{C}} & (k \neq l) \end{cases}
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元を右辺から左辺へ}\ (k = l)\bigr)\\
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の乗法の単位元を右辺から左辺へ}\ (k = l)\bigr)\\
 &= \begin{cases} \exp(c)\,1_{\mathbb{C}} & (k = l) \\ \exp(c)\,0_{\mathbb{C}} & (k \neq l) \end{cases}
 &&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z \to \exp(c))\ \text{を右辺から左辺へ}\ (k \neq l)\bigr)\\
 &= \exp(c)\,\delta_{kl}
@@ -9443,13 +9425,13 @@ g_\nu\left(-\left(\delta_{\mu,\,M_{\mathrm{col}}+1-\nu}\,\check\psi_{M_{\mathrm{
       displayMath(String.raw`\begin{aligned}
 \check{X}^0 W
 &= IW
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I\bigr)\\
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\bigr)\\
 &= W
 &&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\bigr)\\
 &= WI
 &&\bigl(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\ \text{を右辺から左辺へ}\bigr)\\
 &= W\left(\check{X} + cI\right)^0
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I\bigr)
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\bigr)
 \end{aligned}`),
       paragraph([
         math(String.raw`n`),
@@ -9458,7 +9440,7 @@ g_\nu\left(-\left(\delta_{\mu,\,M_{\mathrm{col}}+1-\nu}\,\check\psi_{M_{\mathrm{
       displayMath(String.raw`\begin{aligned}
 \check{X}^{n+1} W
 &= \left(\check{X}^{n}\check{X}\right)W
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^m A\bigr)\\
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^m A\bigr)\\
 &= \check{X}^{n}\left(\check{X}W\right)
 &&\bigl(\because\ \blkref{mat_mult_associative}\bigr)\\
 &= \check{X}^{n}\left(W\left(\check{X} + cI\right)\right)
@@ -9470,7 +9452,7 @@ g_\nu\left(-\left(\delta_{\mu,\,M_{\mathrm{col}}+1-\nu}\,\check\psi_{M_{\mathrm{
 &= W\left(\left(\check{X} + cI\right)^{n}\left(\check{X} + cI\right)\right)
 &&\bigl(\because\ \blkref{mat_mult_associative}\bigr)\\
 &= W\left(\check{X} + cI\right)^{n+1}
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^m A\bigr)
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^m A\bigr)
 \end{aligned}`),
       paragraph([
         "Step 5（部分和と極限）。",
@@ -9815,23 +9797,23 @@ X_l
 &= \sum_{i=1}^{2} \delta_{il}X_i
 &&\bigl(\because\ \blkref{finite_sum_of_matrices_with_single_nonzero_term}\text{（和の添字 }a\text{ を }i\text{ に、項 }X_a\text{ を }\delta_{al}X_a\text{ に、定理の }r, q\text{ を }2, l\text{ に取る）を右辺から左辺へ。}i \neq l\text{ の項が }O\text{ であることは上の鎖}\bigr)\\
 &= \sum_{i=1}^{2} \left(I_{\mathrm{Mat}(2,\mathbb{C})}\right)_{il}X_i
-&&\bigl(\because\ \blkref{def_identity_matrix}\ (n \to 2)\text{ を右辺から左辺へ、}i = 1, 2\text{ の 2 か所に同時適用}\bigr)\\
+&&\bigl(\because\ \blkref{def_identity_matrix}\ (n \to 2)\text{ を右辺から左辺へ、}i = 1, 2\text{ の 2 か所へ同時適用}\bigr)\\
 &= \sum_{i=1}^{2} \left(\check{P}_\mu\check{P}_\mu^{-1}\right)_{il}X_i
-&&\bigl(\because\ \blkref{def_invertible_elements_of_R}\ (M \to 1)\text{ の }\check{P}_\mu\check{P}_\mu^{-1} = I_{\mathrm{Mat}(2,\mathbb{C})}\text{ を右辺から左辺へ、}i = 1, 2\text{ の 2 か所に同時適用}\bigr)\\
+&&\bigl(\because\ \blkref{def_invertible_elements_of_R}\ (M \to 1)\text{ の }\check{P}_\mu\check{P}_\mu^{-1} = I_{\mathrm{Mat}(2,\mathbb{C})}\text{ を右辺から左辺へ、}i = 1, 2\text{ の 2 か所へ同時適用}\bigr)\\
 &= \sum_{i=1}^{2} \Bigl(\sum_{k=1}^{2} p_{ik}q_{kl}\Bigr)X_i
 &&\bigl(\because\ \blkref{mat_mult}\text{ を }i = 1, 2\text{ の 2 か所へ同時適用}\bigr)\\
 &= \sum_{i=1}^{2} \Bigl(\sum_{k=1}^{2} q_{kl}p_{ik}\Bigr)X_i
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の可換律を 4 か所へ同時適用}\bigr)\\
 &= \sum_{i=1}^{2} \sum_{k=1}^{2} \left(q_{kl}p_{ik}\right)X_i
-&&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\text{ を右辺から左辺へ、}i = 1, 2\text{ の 2 か所に同時適用}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\text{ を右辺から左辺へ、}i = 1, 2\text{ の 2 か所へ同時適用}\bigr)\\
 &= \sum_{i=1}^{2} \sum_{k=1}^{2} q_{kl}\left(p_{ik}X_i\right)
-&&\bigl(\because\ \blkref{scalar_multiple_is_associative}\text{ を右辺から左辺へ、4 か所同時適用}\bigr)\\
+&&\bigl(\because\ \blkref{scalar_multiple_is_associative}\text{ を右辺から左辺へ、4 か所へ同時適用}\bigr)\\
 &= \sum_{k=1}^{2} \sum_{i=1}^{2} q_{kl}\left(p_{ik}X_i\right)
 &&\bigl(\because\ \blkref{finite_double_sum_of_matrices_interchange}\bigr)\\
 &= \sum_{k=1}^{2} q_{kl}\Bigl(\sum_{i=1}^{2} p_{ik}X_i\Bigr)
 &&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples}\text{ を }k = 1, 2\text{ の 2 か所へ同時適用}\bigr)\\
 &= \sum_{k=1}^{2} q_{kl}\Psi_k
-&&\bigl(\because\ \text{準備 1 を右辺から左辺へ、}k = 1, 2\text{ の 2 か所に同時適用}\bigr)\\
+&&\bigl(\because\ \text{準備 1 を右辺から左辺へ、}k = 1, 2\text{ の 2 か所へ同時適用}\bigr)\\
 &= \Bigl(\sum_{k=1}^{1} q_{kl}\Psi_k\Bigr) + q_{2l}\Psi_2
 &&\bigl(\because\ \blkref{def_finite_sum_of_matrices}\text{ の }r+1\text{ の式}\ (r \to 1)\bigr)\\
 &= q_{1l}\Psi_1 + q_{2l}\Psi_2
@@ -9878,7 +9860,7 @@ T_{(V^{(+)})}\!\left(X_l\right)
 &= q_{1l}\,T_{V^{(+)}}\!\left(\Psi_1\right) + q_{2l}\,T_{V^{(+)}}\!\left(\Psi_2\right)
 &&\bigl(\because\ \blkref{linearity_of_T}\ (M \to M_{\mathrm{col}},\ g \to V^{(+)},\ a \to q_{1l},\ b \to q_{2l},\ X \to \Psi_1,\ W \to \Psi_2)\bigr)\\
 &= q_{1l}\,T_{(V^{(+)})}\!\left(\Psi_1\right) + q_{2l}\,T_{(V^{(+)})}\!\left(\Psi_2\right)
-&&\bigl(\because\ \blkref{T_V_plus_is_conjugation}\text{ を右辺から左辺へ、2 か所同時適用}\bigr)\\
+&&\bigl(\because\ \blkref{T_V_plus_is_conjugation}\text{ を右辺から左辺へ、2 か所へ同時適用}\bigr)\\
 &= q_{1l}\left(\left(\exp(+\gamma(\tilde\theta_\mu))\right)_{\mathbb{C}}\Psi_1\right)
    + q_{2l}\left(\left(\exp(-\gamma(\tilde\theta_\mu))\right)_{\mathbb{C}}\Psi_2\right)
 &&\bigl(\because\ \blkref{commutation_V_plus_check_psi}\text{ の二つの式}\bigr)\\
@@ -10199,7 +10181,7 @@ T_{(V^{(+)})}(x + y)
 &= T'_{V^{(+)}}(x) + T'_{V^{(+)}}(y)
 &&\bigl(\because\ \blkref{mat_conj}\text{ の和の式}\bigr)\\
 &= T_{(V^{(+)})}(x) + T_{(V^{(+)})}(y)
-&&\bigl(\because\ \text{準備 1 の第 1 の鎖を右辺から左辺へ、2 か所同時適用}\bigr)\\
+&&\bigl(\because\ \text{準備 1 の第 1 の鎖を右辺から左辺へ、2 か所へ同時適用}\bigr)\\
 &= T_{(\check{V}')}(x) + T_{(\check{V}')}(y)
 &&\bigl(\because\ x, y \in \mathcal{E}\bigr)\\
 &= T'_{\check{V}'}(x) + T'_{\check{V}'}(y)
@@ -10233,7 +10215,7 @@ T_{(V^{(+)})}(xy)
 &= T'_{V^{(+)}}(x)\,T'_{V^{(+)}}(y)
 &&\bigl(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の乗法性}\ (B \to V^{(+)})\bigr)\\
 &= T_{(V^{(+)})}(x)\,T_{(V^{(+)})}(y)
-&&\bigl(\because\ \text{準備 1 の第 1 の鎖を右辺から左辺へ、2 か所同時適用}\bigr)\\
+&&\bigl(\because\ \text{準備 1 の第 1 の鎖を右辺から左辺へ、2 か所へ同時適用}\bigr)\\
 &= T_{(\check{V}')}(x)\,T_{(\check{V}')}(y)
 &&\bigl(\because\ x, y \in \mathcal{E}\bigr)\\
 &= T'_{\check{V}'}(x)\,T'_{\check{V}'}(y)
@@ -10651,28 +10633,12 @@ V^{(+)}
 &&(\because\ \sigma\ \text{の定義}\ (\mu \to \sigma(\mu))) \\
 &= M_{\mathrm{col}}+1-\left(M_{\mathrm{col}}+1-\mu\right)
 &&(\because\ \sigma\ \text{の定義}) \\
-&= \left(M_{\mathrm{col}}+1\right) + \bigl(-\bigl(\left(M_{\mathrm{col}}+1\right)-\mu\bigr)\bigr)
-&&(\because\ \blkref{def_int_difference}\ (y \to M_{\mathrm{col}}+1,\ z \to \left(M_{\mathrm{col}}+1\right)-\mu)) \\
-&= \left(M_{\mathrm{col}}+1\right) + \bigl(-\bigl(\left(M_{\mathrm{col}}+1\right)+(-\mu)\bigr)\bigr)
-&&(\because\ \blkref{def_int_difference}\ (y \to M_{\mathrm{col}}+1,\ z \to \mu)) \\
-&= \left(M_{\mathrm{col}}+1\right) + \bigl(\bigl(-\left(M_{\mathrm{col}}+1\right)\bigr)+\bigl(-(-\mu)\bigr)\bigr)
-&&(\because\ \blkref{int_negation_of_sum_is_sum_of_negations}\ (x \to M_{\mathrm{col}}+1,\ y \to -\mu)) \\
-&= \bigl(\left(M_{\mathrm{col}}+1\right)+\bigl(-\left(M_{\mathrm{col}}+1\right)\bigr)\bigr)+\bigl(-(-\mu)\bigr)
-&&(\because\ \mathbb{Z}\ \text{の加法の結合律}\ (x + y) + t = x + (y + t)\ (x \to M_{\mathrm{col}}+1,\ y \to -\left(M_{\mathrm{col}}+1\right),\ t \to -(-\mu))\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ \text{を右辺から左辺へ}) \\
-&= 0_{\mathbb{Z}}+\bigl(-(-\mu)\bigr)
-&&(\because\ \mathbb{Z}\ \text{の加法の逆元}\ x + (-x) = 0_{\mathbb{Z}}\ (x \to M_{\mathrm{col}}+1)\ \text{（}\blkref{set_and_algebra_notation}\text{）}) \\
-&= -(-\mu)
-&&(\because\ \mathbb{Z}\ \text{の和の単位元}\ 0_{\mathbb{Z}} + x = x\ (x \to -(-\mu))\ \text{（}\blkref{set_and_algebra_notation}\text{）}) \\
-&= \bigl(-(-\mu)\bigr)+0_{\mathbb{Z}}
-&&(\because\ \mathbb{Z}\ \text{の和の単位元}\ x + 0_{\mathbb{Z}} = x\ (x \to -(-\mu))\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ \text{を右辺から左辺へ}) \\
-&= \bigl(-(-\mu)\bigr)+\bigl((-\mu)+\mu\bigr)
-&&(\because\ \mathbb{Z}\ \text{の加法の逆元}\ (-x) + x = 0_{\mathbb{Z}}\ (x \to \mu)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ \text{を右辺から左辺へ}) \\
-&= \bigl(\bigl(-(-\mu)\bigr)+(-\mu)\bigr)+\mu
-&&(\because\ \mathbb{Z}\ \text{の加法の結合律}\ (x + y) + t = x + (y + t)\ (x \to -(-\mu),\ y \to -\mu,\ t \to \mu)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ \text{を右辺から左辺へ}) \\
-&= 0_{\mathbb{Z}}+\mu
-&&(\because\ \mathbb{Z}\ \text{の加法の逆元}\ (-x) + x = 0_{\mathbb{Z}}\ (x \to -\mu)\ \text{（}\blkref{set_and_algebra_notation}\text{）}) \\
+&= \left(M_{\mathrm{col}}+1\right)-\left(M_{\mathrm{col}}+1\right)+\mu
+&&(\because\ \mathbb{Z}\ \text{の減法}\ a-(b-c) = a-b+c) \\
+&= 0+\mu
+&&(\because\ \mathbb{Z}\ \text{の加法の逆元}\ a-a = 0) \\
 &= \mu
-&&(\because\ \mathbb{Z}\ \text{の和の単位元}\ 0_{\mathbb{Z}} + x = x\ (x \to \mu)\ \text{（}\blkref{set_and_algebra_notation}\text{）})
+&&(\because\ \mathbb{Z}\ \text{の加法の単位元}\ 0+a = a)
 \end{aligned}`,
       ),
       paragraph([
@@ -10779,7 +10745,6 @@ V^{(+)}
         "数値検証: sagemath/check/050_claim_even_sector_eigenvalues/check_01。対を −μ に取り違えると冪等性が残差 2.59 で破れることも対照として確認した。",
         "2026-11-03: 全証明の SageMath 検算で、証明の (1) を σ(σ(μ)) = μ の等号の鎖と単射・全射の鎖に、(2) を def_check_Vprime の X̌ から始まる鎖に書き直し、主張 (2) の実数係数を包含の像 (·)_C で書いた（中身は不変）。検算は sagemath/check/def_check_number_operator/。",
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℤ の狭義の順序・数字」の残りのうち「ℤ の減法」）: 証明の (1) の σ(σ(μ)) の鎖の 3〜5 行目が「ℤ の減法 a−(b−c) = a−b+c」「ℤ の加法の逆元 a−a = 0」「ℤ の加法の単位元 0+a = a」と名前だけで引いていた（a−b+c の結合の向きも書かれていなかった）ので、def_int_difference（2 行）・int_negation_of_sum_is_sum_of_negations・set_and_algebra_notation の ℤ の加法の結合律・加法の逆元・和の単位元の 11 行に割った（鎖は 5 行から 13 行）。−(−μ) = μ を別の主張に切り出さず鎖の中で示したのは、ℤ の側に対応する主張が無く、立てると一対一と繋がりの台帳を確かめる宣言が増えるため。Lean の具体版 conjIdx_involutive の simp を同じ 13 段の calc に替えた。鎖の両端と主張は不変。",
       ],
     },
   },

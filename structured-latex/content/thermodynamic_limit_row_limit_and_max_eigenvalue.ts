@@ -63,10 +63,8 @@ export default defineBlocks([
         "である。右辺の ",
         math(String.raw`2^{M_{\mathrm{col}}}`),
         " は ",
-        math(String.raw`2_{\mathbb{R}}`),
-        "（",
-        ref("def_real_two"),
-        "）の ",
+        math(String.raw`2_{\mathbb{R}} := 1_{\mathbb{R}} +_{\mathbb{R}} 1_{\mathbb{R}}`),
+        " の ",
         ref("def_power_of_real_number"),
         " の冪 ",
         math(String.raw`2_{\mathbb{R}}^{\,M_{\mathrm{col}}} \in \mathbb{R}`),
@@ -160,8 +158,8 @@ export default defineBlocks([
         " のものである。行列の積は ",
         ref("mat_mult"),
         "、行列の冪は ",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`X^0 := I`),
         "、",
         math(String.raw`X^{m+1} := X^m X`),
@@ -199,15 +197,15 @@ W &= \left(BV_2\right)B
         String.raw`\begin{aligned}
 \left(X(YX)^{0}\right)Y
   &= (XI)Y
-  &&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ (YX)^0 := I\bigr)\\
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ (YX)^0 := I\bigr)\\
   &= XY
   &&\bigl(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\bigr)\\
   &= I(XY)
   &&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\bigr)\\
   &= (XY)^{0}(XY)
-  &&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ (XY)^0 := I\bigr)\\
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ (XY)^0 := I\bigr)\\
   &= (XY)^{1}
-  &&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ (XY)^{0+1} := (XY)^0(XY)\bigr)
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ (XY)^{0+1} := (XY)^0(XY)\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -218,7 +216,7 @@ W &= \left(BV_2\right)B
         String.raw`\begin{aligned}
 \left(X(YX)^{k+1}\right)Y
   &= \left(X\left((YX)^{k}(YX)\right)\right)Y
-  &&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ (YX)^{k+1} := (YX)^k(YX)\bigr)\\
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ (YX)^{k+1} := (YX)^k(YX)\bigr)\\
   &= \left(\left(X(YX)^{k}\right)(YX)\right)Y
   &&\bigl(\because\ \blkref{mat_mult_associative}\bigr)\\
   &= \left(\left(\left(X(YX)^{k}\right)Y\right)X\right)Y
@@ -228,7 +226,7 @@ W &= \left(BV_2\right)B
   &= (XY)^{k+1}(XY)
   &&\bigl(\because\ \blkref{mat_mult_associative}\bigr)\\
   &= (XY)^{k+2}
-  &&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ (XY)^{(k+1)+1} := (XY)^{k+1}(XY)\bigr)
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ (XY)^{(k+1)+1} := (XY)^{k+1}(XY)\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -255,9 +253,9 @@ W &= \left(BV_2\right)B
         String.raw`\begin{aligned}
 W^{1}
   &= W^{0}W
-  &&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ W^{0+1} := W^0W\bigr)\\
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ W^{0+1} := W^0W\bigr)\\
   &= IW
-  &&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ W^0 := I\bigr)\\
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ W^0 := I\bigr)\\
   &= W
   &&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\bigr)\\
   &= \left(BV_2\right)B
@@ -265,7 +263,7 @@ W^{1}
   &= \left(\left(BI\right)V_2\right)B
   &&\bigl(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\bigr)\\
   &= \left(\left(B(V_2V_1)^{0}\right)V_2\right)B
-  &&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ (V_2V_1)^0 := I\bigr)
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ (V_2V_1)^0 := I\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -278,7 +276,7 @@ W^{1}
         String.raw`\begin{aligned}
 W^{k+2}
   &= W^{k+1}W
-  &&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ W^{(k+1)+1} := W^{k+1}W\bigr)\\
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ W^{(k+1)+1} := W^{k+1}W\bigr)\\
   &= \left(\left(\left(B(V_2V_1)^{k}\right)V_2\right)B\right)W
   &&\bigl(\because\ \text{帰納法の仮定}\bigr)\\
   &= \left(\left(CV_2\right)B\right)W
@@ -300,7 +298,7 @@ W^{k+2}
   &= \left(\left(B\left((V_2V_1)^{k}\left(V_2V_1\right)\right)\right)V_2\right)B
   &&\bigl(\because\ \blkref{mat_mult_associative}\bigr)\\
   &= \left(\left(B(V_2V_1)^{k+1}\right)V_2\right)B
-  &&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ (V_2V_1)^{k+1} := (V_2V_1)^k(V_2V_1)\bigr)
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ (V_2V_1)^{k+1} := (V_2V_1)^k(V_2V_1)\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -1268,8 +1266,8 @@ u^\top W_{\mathbb{R}} u
         " の有限和、",
         math(String.raw`W^q`),
         " は ",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`K = \mathbb{C}`),
         " の冪、",
         math(String.raw`(W_{\mathbb{R}})^q`),
@@ -1726,8 +1724,8 @@ c(M_{\mathrm{col}})
         "）のもの、冪 ",
         math(String.raw`(W_{\mathbb{R}})^k`),
         " は ",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`K = \mathbb{R}`),
         " のもの（積は ",
         ref("def_real_matrix_product"),
@@ -1847,7 +1845,7 @@ c(M_{\mathrm{col}})
       displayMath(String.raw`\begin{aligned}
 \|(W_{\mathbb{R}})^0x\|
 &=\|I_{\mathrm{Mat}(d,\mathbb{R})}\,x\|
-  &&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0:=I\ (K = \mathbb{R}\text{。}I\ \text{は}\ \blkref{def_real_identity_matrix})\bigr)\\
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0:=I\ (K = \mathbb{R}\text{。}I\ \text{は}\ \blkref{def_real_identity_matrix})\bigr)\\
 &=\|x\|
   &&\bigl(\because\ \blkref{real_identity_matrix_is_left_unit_of_real_matrix_vector_product}\ (n \to d,\ x \to x)\bigr)\\
 &=c^0\|x\|
@@ -1867,7 +1865,7 @@ c(M_{\mathrm{col}})
       displayMath(String.raw`\begin{aligned}
 \|(W_{\mathbb{R}})^{k+1}x\|
 &=\|((W_{\mathbb{R}})^kW_{\mathbb{R}})x\|
-  &&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1}:=A^mA\ (K = \mathbb{R}\text{。積は}\ \blkref{def_real_matrix_product})\bigr)\\
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1}:=A^mA\ (K = \mathbb{R}\text{。積は}\ \blkref{def_real_matrix_product})\bigr)\\
 &=\|(W_{\mathbb{R}})^k(W_{\mathbb{R}}x)\|
   &&\bigl(\because\ \blkref{real_matrix_vector_product_is_associative}\ (m, n, p \to d,\ P \to (W_{\mathbb{R}})^k,\ Q \to W_{\mathbb{R}},\ x \to x)\bigr)\\
 &\leq c^k\|W_{\mathbb{R}}x\|
@@ -1929,18 +1927,16 @@ c(M_{\mathrm{col}})
         "が成り立つ。左辺の ",
         math(String.raw`(W_{\mathbb{R}})^{n}`),
         " は ",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`K = \mathbb{R}`),
         " の冪、和は ",
         ref("def_finite_sum_of_real_numbers"),
         " の有限和である。右辺の ",
         math(String.raw`2^{M_{\mathrm{col}}}`),
         " は ",
-        math(String.raw`2_{\mathbb{R}}`),
-        "（",
-        ref("def_real_two"),
-        "）の ",
+        math(String.raw`2_{\mathbb{R}} := 1_{\mathbb{R}} +_{\mathbb{R}} 1_{\mathbb{R}}`),
+        " の ",
         ref("def_power_of_real_number"),
         " の冪 ",
         math(String.raw`2_{\mathbb{R}}^{\,M_{\mathrm{col}}} \in \mathbb{R}`),
@@ -2046,8 +2042,8 @@ c(M_{\mathrm{col}})
         "（",
         math(String.raw`W^p`),
         " は ",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`K = \mathbb{C}`),
         " の冪）であり、",
       ]),
@@ -2230,31 +2226,6 @@ u_l
 \end{aligned}`),
       paragraph(["である。"]),
       paragraph([
-        "【添字の等式】",
-        math(String.raw`a \in \mathbb{Z}_{\geq 0}`),
-        " について、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-2_{\mathbb{Z}}\cdot a
-&=(1_{\mathbb{Z}}+1_{\mathbb{Z}})\cdot a
-&&\bigl(\because\ \blkref{def_power_of_integer}\ \text{の}\ 2_{\mathbb{Z}}:=1_{\mathbb{Z}}+1_{\mathbb{Z}}\bigr)\\
-&=1_{\mathbb{Z}}\cdot a+1_{\mathbb{Z}}\cdot a
-&&\bigl(\because\ \mathbb{Z}\ \text{の分配律}\ (x+y)\cdot t=x\cdot t+y\cdot t\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 1_{\mathbb{Z}},\ y \to 1_{\mathbb{Z}},\ t \to a)\bigr)\\
-&=a+a
-&&\bigl(\because\ \mathbb{Z}\ \text{の乗法の単位元}\ 1_{\mathbb{Z}}\cdot x=x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to a)\ \text{を 2 か所へ}\bigr)
-\end{aligned}`),
-      paragraph(["であり、"]),
-      displayMath(String.raw`\begin{aligned}
-2_{\mathbb{Z}}\cdot a+1_{\mathbb{Z}}
-&=(a+a)+1_{\mathbb{Z}}
-&&\bigl(\because\ \text{上の}\ 2_{\mathbb{Z}}\cdot a=a+a\bigr)\\
-&=a+(a+1_{\mathbb{Z}})
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の結合律}\ (x+y)+t=x+(y+t)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to a,\ y \to a,\ t \to 1_{\mathbb{Z}})\bigr)\\
-&=a+(1_{\mathbb{Z}}+a)
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の交換律}\ x+y=y+x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to a,\ y \to 1_{\mathbb{Z}})\bigr)
-\end{aligned}`),
-      paragraph(["である。"]),
-      paragraph([
         math(String.raw`n = 2a`),
         "（",
         math(String.raw`a \in \mathbb{Z}_{\geq 1}`),
@@ -2265,7 +2236,7 @@ u_l
 &=(W^{2a})_{\mathbb{R}}
 &&\bigl(\because\ \text{【冪の実数の行列】}\ (p \to 2a)\bigr)\\
 &=(W^{a+a})_{\mathbb{R}}
-&&\bigl(\because\ \text{【添字の等式】の}\ 2_{\mathbb{Z}}\cdot a=a+a\bigr)\\
+&&\bigl(\because\ \mathbb{Z}\ \text{で}\ 2a = a+a\bigr)\\
 &=(W^aW^a)_{\mathbb{R}}
 &&\bigl(\because\ \blkref{matrix_power_exponent_law}\ (n \to d,\ A \to W,\ p, q \to a)\bigr)\\
 &=(W^a)_{\mathbb{R}}\,(W^a)_{\mathbb{R}}
@@ -2319,17 +2290,17 @@ e_k^\top (W_{\mathbb{R}})^{2a}e_k
       displayMath(String.raw`\begin{aligned}
 W^{2a+1}
 &=W^{a+(1+a)}
-&&\bigl(\because\ \text{【添字の等式】の}\ 2_{\mathbb{Z}}\cdot a+1_{\mathbb{Z}}=a+(1_{\mathbb{Z}}+a)\bigr)\\
+&&\bigl(\because\ \mathbb{Z}\ \text{で}\ 2a+1 = a+(1+a)\bigr)\\
 &=W^aW^{1+a}
 &&\bigl(\because\ \blkref{matrix_power_exponent_law}\ (n \to d,\ A \to W,\ p \to a,\ q \to 1+a)\bigr)\\
 &=W^a\bigl(W^1W^a\bigr)
 &&\bigl(\because\ \blkref{matrix_power_exponent_law}\ (n \to d,\ A \to W,\ p \to 1,\ q \to a)\bigr)\\
 &=W^a\bigl(W^{0+1}W^a\bigr)
-&&\bigl(\because\ \mathbb{Z}\ \text{の和の単位元}\ 0_{\mathbb{Z}}+x=x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 1_{\mathbb{Z}})\ \text{を右辺から左辺へ}\bigr)\\
+&&\bigl(\because\ \mathbb{Z}\ \text{で}\ 1 = 0+1\bigr)\\
 &=W^a\bigl((W^0W)W^a\bigr)
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA\ \text{を}\ m = 0\ \text{に適用}\bigr)\\
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA\ \text{を}\ m = 0\ \text{に適用}\bigr)\\
 &=W^a\bigl((I_{\mathrm{Mat}(d,\mathbb{C})}W)W^a\bigr)
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I\bigr)\\
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\bigr)\\
 &=W^a\bigl(WW^a\bigr)
 &&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\bigr)
 \end{aligned}`),
@@ -2379,7 +2350,7 @@ e_k^\top (W_{\mathbb{R}})^{2a+1}e_k
 &=\sum_{l=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{kl}\sum_{r=1}^{d}(W_{\mathbb{R}})_{lr}\,\bigl((W_{\mathbb{R}})^a\bigr)_{rk}
 &&\bigl(\because\ \blkref{def_real_matrix_product}\ (m, n, p \to d,\ P \to W_{\mathbb{R}},\ Q \to (W_{\mathbb{R}})^a,\ i \to l,\ j \to r,\ k \to k)\bigr)\\
 &=\sum_{l=1}^{d}\sum_{r=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{kl}\,(W_{\mathbb{R}})_{lr}\,\bigl((W_{\mathbb{R}})^a\bigr)_{rk}
-&&\bigl(\because\ \blkref{finite_sum_of_real_scalar_multiples}\ (c \to ((W_{\mathbb{R}})^a)_{kl})\ \text{を右辺から左辺へ各}\ l\ \text{の項へ同時に適用し、乗法の結合律}\bigr)\\
+&&\bigl(\because\ \text{分配律と乗法の結合律}\bigr)\\
 &=\sum_{l=1}^{d}\sum_{r=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{lk}\,(W_{\mathbb{R}})_{lr}\,\bigl((W_{\mathbb{R}})^a\bigr)_{rk}
 &&\bigl(\because\ \text{【冪の対称性】の}\ ((W_{\mathbb{R}})^a)_{kl} = ((W_{\mathbb{R}})^a)_{lk}\bigr)\\
 &=\sum_{l=1}^{d}\sum_{r=1}^{d}u_l\,(W_{\mathbb{R}})_{lr}\,u_r
@@ -2430,7 +2401,6 @@ e_k^\top (W_{\mathbb{R}})^{2a+1}e_k
     conversion: {
       status: "added",
       notes: [
-        "2026-11-24（Lean の点検の直し、未定義の記号の行「ℤ の狭義の順序・数字」の残りの「ℤ の根拠を名前だけで引く残り」）: 偶数・奇数の場合の冪の指数の等式を名前だけの「ℤ で 2a = a+a」「ℤ で 2a+1 = a+(1+a)」「ℤ で 1 = 0+1」で引いていた。偶数の場合の前に準備【添字の等式】を置き、2a = a+a（def_power_of_integer の 2_ℤ := 1_ℤ + 1_ℤ・分配律・乗法の単位元の 3 行）と 2a+1 = a+(1+a)（前の等式・加法の結合律・加法の交換律の 3 行）を set_and_algebra_notation の ℤ の行と def_power_of_integer を一行ずつ引く鎖で示し、主の鎖の 2 か所をその参照にした。1 = 0+1 は set_and_algebra_notation の ℤ の和の単位元を右辺から左辺へ引く根拠にした。主張と主の鎖の値は不変。Lean の具体版の Nat.two_mul・omega・Nat.zero_add の段も同じ鎖の補題（trace_power_index_*）にした。",
         "2026-11-08（Lean の通しの証明のゴールラインの確認）: 【e_k のノルム】の 2 行目「i ≠ k の項は |(e_k)_i|^2 = |0|^2 = 0」（(e_k)_i = 0・|0| = 0・0^2 = 0・0 の項を和から落とすことを 1 行で使っていた）を、i ≠ k の |(e_k)_i|^2 の 3 行の鎖（def_rayleigh_sup の |(e_1)_i|^2 の鎖と同じ書き方）と、ノルムの鎖の「各項へ当てる」「0 の項を落とす」の 2 行に割った（値は不変）。",
         "2026-11-08（Lean の通しの証明のゴールラインの確認）: 【e_k のノルム】の最後の行 √1 = 1 を sqrt_of_real_one_is_one の参照にした（値は不変）。",
         "2026-11-08（Lean の通しの証明のゴールラインの確認）: 【e_k のノルム】の 4 行目 √(|1|^2) = √1（根拠 |1|^2 = 1 が |1| = 1 と 1^2 = 1 の 2 つの事実を 1 行で使っていた）を、def_real_absolute_value の 1 ≥ 0 の場合 |1| = 1 の行と power_of_real_one_is_one（m → 2）の行の 2 行に割った（def_rayleigh_sup の |(e_1)_1|^2 の鎖と同じ書き方。値は不変）。",
@@ -2483,8 +2453,8 @@ e_k^\top (W_{\mathbb{R}})^{2a+1}e_k
         "（",
         math(String.raw`(W_{\mathbb{R}})^k`),
         " は ",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`K = \mathbb{R}`),
         " の冪で積は ",
         ref("def_real_matrix_product"),
@@ -2533,8 +2503,8 @@ e_k^\top (W_{\mathbb{R}})^{2a+1}e_k
         "）と書く。",
         math(String.raw`W^p`),
         " は ",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`K = \mathbb{C}`),
         " の冪で積は ",
         ref("mat_mult"),
@@ -2564,8 +2534,8 @@ e_k^\top (W_{\mathbb{R}})^{2a+1}e_k
         "である。とくに ",
         math(String.raw`I = W^0`),
         "（",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`A^0 := I`),
         "、",
         math(String.raw`K = \mathbb{C}`),
@@ -2576,11 +2546,11 @@ e_k^\top (W_{\mathbb{R}})^{2a+1}e_k
       displayMath(String.raw`\begin{aligned}
 I_{\mathbb{R}}
 &=(W_{\mathbb{R}})^0
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I\ (K = \mathbb{R}\text{、}I = I_{\mathrm{Mat}(d,\mathbb{R})}\ \text{は}\ \blkref{def_real_identity_matrix})\bigr)\\
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\ (K = \mathbb{R}\text{、}I = I_{\mathrm{Mat}(d,\mathbb{R})}\ \text{は}\ \blkref{def_real_identity_matrix})\bigr)\\
 &=(W^0)_{\mathbb{R}}
 &&\bigl(\because\ \text{【冪の実数の行列】}\ (p \to 0)\bigr)\\
 &=\varrho^{d,d}_{\mathbb{C}\to\mathbb{R}}(I)
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I\ (K = \mathbb{C})\bigr)
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\ (K = \mathbb{C})\bigr)
 \end{aligned}`),
       paragraph([
         "である。",
@@ -2668,49 +2638,6 @@ I_{\mathbb{R}}
         " である。",
       ]),
       paragraph([
-        "【添字の等式】",
-        math(String.raw`a, b \in \mathbb{Z}_{\geq 0}`),
-        " について、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-(a+b)+1_{\mathbb{Z}}
-&=(b+a)+1_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の交換律}\ x+y=y+x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to a,\ y \to b)\bigr)\\
-&=b+(a+1_{\mathbb{Z}})
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の結合律}\ (x+y)+t=x+(y+t)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to b,\ y \to a,\ t \to 1_{\mathbb{Z}})\bigr)\\
-&=b+(1_{\mathbb{Z}}+a)
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の交換律}\ x+y=y+x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to a,\ y \to 1_{\mathbb{Z}})\bigr)
-\end{aligned}`),
-      paragraph(["であり、"]),
-      displayMath(String.raw`\begin{aligned}
-1_{\mathbb{Z}}
-&=0_{\mathbb{Z}}+1_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の和の単位元}\ 0_{\mathbb{Z}}+x=x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 1_{\mathbb{Z}})\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph(["であり、"]),
-      displayMath(String.raw`\begin{aligned}
-a+1_{\mathbb{Z}}
-&=(a+0_{\mathbb{Z}})+1_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の和の単位元}\ x+0_{\mathbb{Z}}=x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to a)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph(["であり、"]),
-      displayMath(String.raw`\begin{aligned}
-2_{\mathbb{Z}}\cdot a
-&=(1_{\mathbb{Z}}+1_{\mathbb{Z}})\cdot a
-&&\bigl(\because\ \blkref{def_power_of_integer}\ \text{の}\ 2_{\mathbb{Z}}:=1_{\mathbb{Z}}+1_{\mathbb{Z}}\bigr)\\
-&=1_{\mathbb{Z}}\cdot a+1_{\mathbb{Z}}\cdot a
-&&\bigl(\because\ \mathbb{Z}\ \text{の分配律}\ (x+y)\cdot t=x\cdot t+y\cdot t\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 1_{\mathbb{Z}},\ y \to 1_{\mathbb{Z}},\ t \to a)\bigr)\\
-&=a+a
-&&\bigl(\because\ \mathbb{Z}\ \text{の乗法の単位元}\ 1_{\mathbb{Z}}\cdot x=x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to a)\ \text{を 2 か所へ}\bigr)
-\end{aligned}`),
-      paragraph(["であり、"]),
-      displayMath(String.raw`\begin{aligned}
-2_{\mathbb{Z}}\cdot a+1_{\mathbb{Z}}
-&=(a+a)+1_{\mathbb{Z}}
-&&\bigl(\because\ \text{上の}\ 2_{\mathbb{Z}}\cdot a=a+a\bigr)
-\end{aligned}`),
-      paragraph(["である。"]),
-      paragraph([
         "【冪の分け方】",
         math(String.raw`a, b \in \mathbb{Z}_{\geq 0}`),
         " について、",
@@ -2720,7 +2647,7 @@ a+1_{\mathbb{Z}}
       displayMath(String.raw`\begin{aligned}
 W^{a+b}
 &=W^{b+a}
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の交換律}\ x+y=y+x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to a,\ y \to b)\bigr)\\
+&&\bigl(\because\ \mathbb{Z}\ \text{の加法の交換律}\bigr)\\
 &=W^bW^a
 &&\bigl(\because\ \blkref{matrix_power_exponent_law}\ (n \to d,\ A \to W,\ p \to b,\ q \to a)\bigr)\\
 &=W^b\bigl(IW^a\bigr)
@@ -2730,17 +2657,17 @@ W^{a+b}
       displayMath(String.raw`\begin{aligned}
 W^{a+b+1}
 &=W^{b+(1+a)}
-&&\bigl(\because\ \text{【添字の等式】の}\ (a+b)+1_{\mathbb{Z}}=b+(1_{\mathbb{Z}}+a)\bigr)\\
+&&\bigl(\because\ \mathbb{Z}\ \text{で}\ a+b+1 = b+(1+a)\bigr)\\
 &=W^bW^{1+a}
 &&\bigl(\because\ \blkref{matrix_power_exponent_law}\ (n \to d,\ A \to W,\ p \to b,\ q \to 1+a)\bigr)\\
 &=W^b\bigl(W^1W^a\bigr)
 &&\bigl(\because\ \blkref{matrix_power_exponent_law}\ (n \to d,\ A \to W,\ p \to 1,\ q \to a)\bigr)\\
 &=W^b\bigl(W^{0+1}W^a\bigr)
-&&\bigl(\because\ \text{【添字の等式】の}\ 1_{\mathbb{Z}}=0_{\mathbb{Z}}+1_{\mathbb{Z}}\bigr)\\
+&&\bigl(\because\ \mathbb{Z}\ \text{で}\ 1 = 0+1\bigr)\\
 &=W^b\bigl((W^0W)W^a\bigr)
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA\ \text{を}\ m = 0\ \text{に適用}\bigr)\\
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA\ \text{を}\ m = 0\ \text{に適用}\bigr)\\
 &=W^b\bigl((IW)W^a\bigr)
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I\bigr)\\
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\bigr)\\
 &=W^b\bigl(WW^a\bigr)
 &&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\bigr)
 \end{aligned}`),
@@ -2803,17 +2730,11 @@ x^\top\Bigl((W_{\mathbb{R}})^b\bigl(C_{\mathbb{R}}(W_{\mathbb{R}})^a\bigr)\Bigr)
 &=\sum_{i=1}^{d}\sum_{j=1}^{d}x_i\Bigl(\sum_{l=1}^{d}\bigl((W_{\mathbb{R}})^b\bigr)_{il}\sum_{m=1}^{d}(C_{\mathbb{R}})_{lm}\,\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\Bigr)x_j
 &&\bigl(\because\ \blkref{def_real_matrix_product}\bigr)\\
 &=\sum_{i=1}^{d}\sum_{j=1}^{d}\sum_{l=1}^{d}\sum_{m=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{il}\,(C_{\mathbb{R}})_{lm}\,\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j
-&&\bigl(\because\ \blkref{finite_sum_of_real_scalar_multiples}\ \text{を右辺から左辺へ各段の和へ適用し（掛ける数が右にある段は}\ \mathbb{R}\ \text{の乗法の交換律で左へ移す）、乗法の交換律・結合律}\bigr)\\
-&=\sum_{i=1}^{d}\sum_{l=1}^{d}\sum_{j=1}^{d}\sum_{m=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{il}\,(C_{\mathbb{R}})_{lm}\,\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j
-&&\bigl(\because\ \blkref{finite_double_sum_of_real_numbers_interchange}\ (n_1 \to d,\ n_2 \to d,\ k \to j,\ c_{j,l} \to \textstyle\sum_{m=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{il}\,(C_{\mathbb{R}})_{lm}\,\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j)\ \text{を各}\ i\ \text{の項へ}\bigr)\\
-&=\sum_{i=1}^{d}\sum_{l=1}^{d}\sum_{m=1}^{d}\sum_{j=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{il}\,(C_{\mathbb{R}})_{lm}\,\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j
-&&\bigl(\because\ \blkref{finite_double_sum_of_real_numbers_interchange}\ (n_1 \to d,\ n_2 \to d,\ k \to j,\ l \to m,\ c_{j,m} \to x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{il}\,(C_{\mathbb{R}})_{lm}\,\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j)\ \text{を各}\ (i,l)\ \text{の項へ}\bigr)\\
-&=\sum_{l=1}^{d}\sum_{i=1}^{d}\sum_{m=1}^{d}\sum_{j=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{il}\,(C_{\mathbb{R}})_{lm}\,\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j
-&&\bigl(\because\ \blkref{finite_double_sum_of_real_numbers_interchange}\ (n_1 \to d,\ n_2 \to d,\ k \to i,\ c_{i,l} \to \textstyle\sum_{m=1}^{d}\sum_{j=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{il}\,(C_{\mathbb{R}})_{lm}\,\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j)\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の結合律}\bigr)\\
 &=\sum_{l=1}^{d}\sum_{m=1}^{d}\sum_{i=1}^{d}\sum_{j=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{il}\,(C_{\mathbb{R}})_{lm}\,\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j
-&&\bigl(\because\ \blkref{finite_double_sum_of_real_numbers_interchange}\ (n_1 \to d,\ n_2 \to d,\ k \to i,\ l \to m,\ c_{i,m} \to \textstyle\sum_{j=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{il}\,(C_{\mathbb{R}})_{lm}\,\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j)\ \text{を各}\ l\ \text{の項へ}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の有限和の順序の交換}\bigr)\\
 &=\sum_{l=1}^{d}\sum_{m=1}^{d}\Bigl(\sum_{i=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{il}\Bigr)(C_{\mathbb{R}})_{lm}\Bigl(\sum_{j=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j\Bigr)
-&&\bigl(\because\ \blkref{finite_sum_of_real_scalar_multiples}\ \text{を各}\ (l,m)\ \text{の項の}\ i\ \text{の和と}\ j\ \text{の和へ適用し（掛ける数が右にある和は}\ \mathbb{R}\ \text{の乗法の交換律で左へ移す）、乗法の交換律・結合律}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の交換律・結合律}\bigr)\\
 &=\sum_{l=1}^{d}\sum_{m=1}^{d}\Bigl(\sum_{i=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{li}\Bigr)(C_{\mathbb{R}})_{lm}\Bigl(\sum_{j=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j\Bigr)
 &&\bigl(\because\ \text{【冪の対称性】の}\ ((W_{\mathbb{R}})^b)_{il} = ((W_{\mathbb{R}})^b)_{li}\bigr)\\
 &=\sum_{l=1}^{d}\sum_{m=1}^{d}\Bigl(\sum_{i=1}^{d}\bigl((W_{\mathbb{R}})^b\bigr)_{li}\,x_i\Bigr)(C_{\mathbb{R}})_{lm}\Bigl(\sum_{j=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j\Bigr)
@@ -2959,7 +2880,7 @@ u^{(0)}_l
 &=\sum_{m=1}^{d}\bigl((W_{\mathbb{R}})^0\bigr)_{lm}\,x_m
 &&\bigl(\because\ \text{【}(W_{\mathbb{R}})^ax\text{ の成分】}\ (a \to 0)\bigr)\\
 &=\sum_{m=1}^{d}(I_{\mathbb{R}})_{lm}\,x_m
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I\ (K = \mathbb{R})\bigr)\\
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\ (K = \mathbb{R})\bigr)\\
 &=0 + \cdots + 0 + (I_{\mathbb{R}})_{ll}\,x_l + 0 + \cdots + 0
 &&\bigl(\because\ \text{上の}\ m \neq l\ \text{の}\ (I_{\mathbb{R}})_{lm}x_m = 0\ \text{を}\ l\ \text{以外の各項へ。和は}\ \blkref{def_finite_sum_of_real_numbers}\ \text{の左から順に足したもの。前に}\ 0\ \text{が}\ l-1\ \text{個、後に}\ d-l\ \text{個（}0\ \text{個のときは書かない）}\bigr)\\
 &=(I_{\mathbb{R}})_{ll}\,x_l
@@ -2979,11 +2900,11 @@ u^{(0)}_l
 &=(W^{a+1})_{\mathbb{R}}
 &&\bigl(\because\ \text{【冪の実数の行列】}\ (p \to a+1)\bigr)\\
 &=(W^{a+0+1})_{\mathbb{R}}
-&&\bigl(\because\ \text{【添字の等式】の}\ a+1_{\mathbb{Z}}=(a+0_{\mathbb{Z}})+1_{\mathbb{Z}}\bigr)\\
+&&\bigl(\because\ \mathbb{Z}\ \text{で}\ a+1 = a+0+1\bigr)\\
 &=\bigl(W^0(WW^a)\bigr)_{\mathbb{R}}
 &&\bigl(\because\ \text{【冪の分け方】の}\ \mathrm{Mat}(d,\mathbb{C})\ \text{の二つ目の鎖}\ (b \to 0)\bigr)\\
 &=\bigl(I(WW^a)\bigr)_{\mathbb{R}}
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I\ (K = \mathbb{C})\bigr)\\
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\ (K = \mathbb{C})\bigr)\\
 &=(WW^a)_{\mathbb{R}}
 &&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\bigr)\\
 &=W_{\mathbb{R}}\,(W^a)_{\mathbb{R}}
@@ -3005,11 +2926,11 @@ u^{(a+1)}_l
 &=\sum_{m=1}^{d}\Bigl(\sum_{n=1}^{d}(W_{\mathbb{R}})_{ln}\,\bigl((W_{\mathbb{R}})^a\bigr)_{nm}\Bigr)x_m
 &&\bigl(\because\ \blkref{def_real_matrix_product}\bigr)\\
 &=\sum_{m=1}^{d}\sum_{n=1}^{d}(W_{\mathbb{R}})_{ln}\,\bigl((W_{\mathbb{R}})^a\bigr)_{nm}\,x_m
-&&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律で掛ける数}\ x_m\ \text{を左へ移し、}\blkref{finite_sum_of_real_scalar_multiples}\ (c \to x_m)\ \text{を右辺から左辺へ各}\ m\ \text{の項へ同時に適用し、乗法の交換律で}\ x_m\ \text{を右へ戻す}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の結合律}\bigr)\\
 &=\sum_{n=1}^{d}\sum_{m=1}^{d}(W_{\mathbb{R}})_{ln}\,\bigl((W_{\mathbb{R}})^a\bigr)_{nm}\,x_m
-&&\bigl(\because\ \blkref{finite_double_sum_of_real_numbers_interchange}\ (n_1 \to d,\ n_2 \to d,\ k \to m,\ l \to n,\ c_{m,n} \to (W_{\mathbb{R}})_{ln}\,\bigl((W_{\mathbb{R}})^a\bigr)_{nm}\,x_m)\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の有限和の順序の交換}\bigr)\\
 &=\sum_{n=1}^{d}(W_{\mathbb{R}})_{ln}\sum_{m=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{nm}\,x_m
-&&\bigl(\because\ \text{乗法の結合律と、}\blkref{finite_sum_of_real_scalar_multiples}\ (c \to (W_{\mathbb{R}})_{ln})\ \text{を各}\ n\ \text{の項へ同時に適用}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の結合律}\bigr)\\
 &=\sum_{n=1}^{d}(W_{\mathbb{R}})_{ln}\,u^{(a)}_n
 &&\bigl(\because\ \text{【}(W_{\mathbb{R}})^ax\text{ の成分】}\bigr)\\
 &=\bigl(W_{\mathbb{R}}u^{(a)}\bigr)_l
@@ -3027,7 +2948,7 @@ u^{(a+1)}_l
 &=\sum_{k=1}^{d}\sum_{l=1}^{d}u^{(a)}_k\,(W_{\mathbb{R}})_{kl}\,u^{(a)}_l
 &&\bigl(\because\ \blkref{def_real_bilinear_value}\bigr)\\
 &=\sum_{k=1}^{d}u^{(a)}_k\sum_{l=1}^{d}(W_{\mathbb{R}})_{kl}\,u^{(a)}_l
-&&\bigl(\because\ \text{乗法の結合律と、}\blkref{finite_sum_of_real_scalar_multiples}\ (c \to u^{(a)}_k)\ \text{を各}\ k\ \text{の項へ同時に適用}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の結合律}\bigr)\\
 &=\sum_{k=1}^{d}u^{(a)}_k\,\bigl(W_{\mathbb{R}}u^{(a)}\bigr)_k
 &&\bigl(\because\ \blkref{def_real_matrix_vector_product}\bigr)\\
 &=\sum_{k=1}^{d}u^{(a)}_k\cdot 0
@@ -3070,7 +2991,7 @@ m_{2a}
 &=x^\top (W_{\mathbb{R}})^{2a}x
 &&\bigl(\because\ m_k := x^\top (W_{\mathbb{R}})^kx\bigr)\\
 &=x^\top (W_{\mathbb{R}})^{a+a}x
-&&\bigl(\because\ \text{【添字の等式】の}\ 2_{\mathbb{Z}}\cdot a=a+a\bigr)\\
+&&\bigl(\because\ \mathbb{Z}\ \text{で}\ 2a = a+a\bigr)\\
 &=x^\top\Bigl((W_{\mathbb{R}})^a\bigl(I_{\mathbb{R}}(W_{\mathbb{R}})^a\bigr)\Bigr)x
 &&\bigl(\because\ \text{【冪の分け方】の一つ目}\ (b \to a)\bigr)\\
 &=\bigl(u^{(a)}\bigr)^\top I_{\mathbb{R}}\,u^{(a)}
@@ -3088,7 +3009,7 @@ m_{2a+1}
 &=x^\top (W_{\mathbb{R}})^{2a+1}x
 &&\bigl(\because\ m_k := x^\top (W_{\mathbb{R}})^kx\bigr)\\
 &=x^\top (W_{\mathbb{R}})^{a+a+1}x
-&&\bigl(\because\ \text{【添字の等式】の}\ 2_{\mathbb{Z}}\cdot a+1_{\mathbb{Z}}=(a+a)+1_{\mathbb{Z}}\bigr)\\
+&&\bigl(\because\ \mathbb{Z}\ \text{で}\ 2a+1 = a+a+1\bigr)\\
 &=x^\top\Bigl((W_{\mathbb{R}})^a\bigl(W_{\mathbb{R}}(W_{\mathbb{R}})^a\bigr)\Bigr)x
 &&\bigl(\because\ \text{【冪の分け方】の二つ目}\ (b \to a)\bigr)\\
 &=\bigl(u^{(a)}\bigr)^\top W_{\mathbb{R}}\,u^{(a)}
@@ -3121,7 +3042,7 @@ m_{2a+1}
 &=\left(x^\top (W_{\mathbb{R}})^{a+a+1}x\right)\left(x^\top (W_{\mathbb{R}})^{b+b+1}x\right)
 &&\bigl(\because\ \text{【冪の分け方】の二つ目を両因子へ同時に適用}\bigr)\\
 &=\left(x^\top (W_{\mathbb{R}})^{2a+1}x\right)\left(x^\top (W_{\mathbb{R}})^{2b+1}x\right)
-&&\bigl(\because\ \text{【添字の等式】の}\ 2_{\mathbb{Z}}\cdot a+1_{\mathbb{Z}}=(a+a)+1_{\mathbb{Z}}\ \text{を右辺から左辺へ}\ (a \to a),\ (a \to b)\ \text{で両因子へ同時に適用}\bigr)\\
+&&\bigl(\because\ \mathbb{Z}\ \text{で}\ a+a+1 = 2a+1,\ b+b+1 = 2b+1\bigr)\\
 &=m_{2a+1}\,m_{2b+1}
 &&\bigl(\because\ m_k := x^\top (W_{\mathbb{R}})^kx\ \text{を両因子へ同時に適用}\bigr)
 \end{aligned}`),
@@ -3148,7 +3069,7 @@ m_{2a+1}
 &=\left(x^\top (W_{\mathbb{R}})^{a+a}x\right)\left(x^\top (W_{\mathbb{R}})^{b+b}x\right)
 &&\bigl(\because\ \text{【冪の分け方】の一つ目を両因子へ同時に適用}\bigr)\\
 &=\left(x^\top (W_{\mathbb{R}})^{2a}x\right)\left(x^\top (W_{\mathbb{R}})^{2b}x\right)
-&&\bigl(\because\ \text{【添字の等式】の}\ 2_{\mathbb{Z}}\cdot a=a+a\ \text{を右辺から左辺へ}\ (a \to a),\ (a \to b)\ \text{で両因子へ同時に適用}\bigr)\\
+&&\bigl(\because\ \mathbb{Z}\ \text{で}\ a+a = 2a,\ b+b = 2b\bigr)\\
 &=m_{2a}\,m_{2b}
 &&\bigl(\because\ m_k := x^\top (W_{\mathbb{R}})^kx\ \text{を両因子へ同時に適用}\bigr)
 \end{aligned}`),
@@ -3178,120 +3099,75 @@ m_{2a+1}
         math(String.raw`p\in\mathbb{Z}_{\geq0}`),
         "）の場合は ",
         math(String.raw`(a,b)=(p,p+1)`),
-        " と取る。添字は",
+        " と取る。このとき",
       ]),
-      displayMath(String.raw`\begin{aligned}
-a+b &= p+(p+1_{\mathbb{Z}})
-&&(\because\ a=p,\ b=p+1_{\mathbb{Z}})\\
-&= (p+p)+1_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の結合律}\ (x+y)+t=x+(y+t)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to p,\ y \to p,\ t \to 1_{\mathbb{Z}})\ \text{を右辺から左辺へ}\bigr)\\
-&= (1_{\mathbb{Z}}\cdot p+1_{\mathbb{Z}}\cdot p)+1_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の乗法の単位元}\ 1_{\mathbb{Z}}\cdot x=x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to p)\ \text{を右辺から左辺へ 2 か所へ}\bigr)\\
-&= (1_{\mathbb{Z}}+1_{\mathbb{Z}})\cdot p+1_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の分配律}\ (x+y)\cdot t=x\cdot t+y\cdot t\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 1_{\mathbb{Z}},\ y \to 1_{\mathbb{Z}},\ t \to p)\ \text{を右辺から左辺へ}\bigr)\\
-&= 2_{\mathbb{Z}}\cdot p+1_{\mathbb{Z}}
-&&\bigl(\because\ \blkref{def_power_of_integer}\ \text{の}\ 2_{\mathbb{Z}}:=1_{\mathbb{Z}}+1_{\mathbb{Z}}\ \text{を右辺から左辺へ}\bigr)\\
-&= k
-&&(\because\ k=2p+1\ \text{を右辺から左辺へ}),\\
-2a &= 2_{\mathbb{Z}}\cdot p
-&&(\because\ a=p)\\
-&= 2_{\mathbb{Z}}\cdot p+0_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の和の単位元}\ x+0_{\mathbb{Z}}=x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 2_{\mathbb{Z}}\cdot p)\ \text{を右辺から左辺へ}\bigr)\\
-&= 2_{\mathbb{Z}}\cdot p+\bigl(1_{\mathbb{Z}}+(-1_{\mathbb{Z}})\bigr)
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の逆元}\ x+(-x)=0_{\mathbb{Z}}\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 1_{\mathbb{Z}})\ \text{を右辺から左辺へ}\bigr)\\
-&= (2_{\mathbb{Z}}\cdot p+1_{\mathbb{Z}})+(-1_{\mathbb{Z}})
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の結合律}\ (x+y)+t=x+(y+t)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 2_{\mathbb{Z}}\cdot p,\ y \to 1_{\mathbb{Z}},\ t \to -1_{\mathbb{Z}})\ \text{を右辺から左辺へ}\bigr)\\
-&= k+(-1_{\mathbb{Z}})
-&&(\because\ k=2p+1\ \text{を右辺から左辺へ})\\
-&= k-1_{\mathbb{Z}}
-&&\bigl(\because\ \blkref{def_int_difference}\ (y \to k,\ z \to 1_{\mathbb{Z}})\ \text{を右辺から左辺へ}\bigr),\\
-2b &= 2_{\mathbb{Z}}\cdot(p+1_{\mathbb{Z}})
-&&(\because\ b=p+1)\\
-&= 2_{\mathbb{Z}}\cdot p+2_{\mathbb{Z}}\cdot 1_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の分配律}\ x\cdot(y+t)=x\cdot y+x\cdot t\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 2_{\mathbb{Z}},\ y \to p,\ t \to 1_{\mathbb{Z}})\bigr)\\
-&= 2_{\mathbb{Z}}\cdot p+2_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の乗法の単位元}\ x\cdot 1_{\mathbb{Z}}=x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 2_{\mathbb{Z}})\bigr)\\
-&= 2_{\mathbb{Z}}\cdot p+(1_{\mathbb{Z}}+1_{\mathbb{Z}})
-&&\bigl(\because\ \blkref{def_power_of_integer}\ \text{の}\ 2_{\mathbb{Z}}:=1_{\mathbb{Z}}+1_{\mathbb{Z}}\ \text{を項}\ 2_{\mathbb{Z}}\cdot p\ \text{の外の}\ 2_{\mathbb{Z}}\ \text{へ}\bigr)\\
-&= (2_{\mathbb{Z}}\cdot p+1_{\mathbb{Z}})+1_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の結合律}\ (x+y)+t=x+(y+t)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 2_{\mathbb{Z}}\cdot p,\ y \to 1_{\mathbb{Z}},\ t \to 1_{\mathbb{Z}})\ \text{を右辺から左辺へ}\bigr)\\
-&= k+1_{\mathbb{Z}}
-&&(\because\ k=2p+1\ \text{を右辺から左辺へ})
-\end{aligned}`),
-      paragraph(["である。このとき"]),
       displayMath(String.raw`\begin{aligned}
 m_k^{\,2}
 &=\left(m_{a+b}\right)^2
-&&(\because\ \text{上の}\ a+b=k\ \text{を右辺から左辺へ})\\
+&&(\because\ k=2p+1=a+b)\\
 &\leq m_{2a}\,m_{2b}
 &&(\because\ \text{【}P = I_{\mathbb{R}}\text{ の不等式】})\\
-&=m_{k-1}\,m_{2b}
-&&(\because\ \text{上の}\ 2a=k-1_{\mathbb{Z}})\\
+&=m_{2p}\,m_{2p+2}
+&&(\because\ a=p,\ b=p+1)\\
 &=m_{k-1}\,m_{k+1}
-&&(\because\ \text{上の}\ 2b=k+1_{\mathbb{Z}})
+&&(\because\ k=2p+1)
 \end{aligned}`),
       paragraph([
-        "である。",
         math(String.raw`k=2p+2`),
         "（偶数、",
         math(String.raw`p\in\mathbb{Z}_{\geq0}`),
         "）の場合も ",
         math(String.raw`(a,b)=(p,p+1)`),
-        " と取る。添字は",
+        " と取る。このとき",
       ]),
       displayMath(String.raw`\begin{aligned}
-(a+b)+1_{\mathbb{Z}} &= \bigl(p+(p+1_{\mathbb{Z}})\bigr)+1_{\mathbb{Z}}
-&&(\because\ a=p,\ b=p+1)\\
-&= \bigl((p+p)+1_{\mathbb{Z}}\bigr)+1_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の結合律}\ (x+y)+t=x+(y+t)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to p,\ y \to p,\ t \to 1_{\mathbb{Z}})\ \text{を右辺から左辺へ}\bigr)\\
-&= \bigl((1_{\mathbb{Z}}\cdot p+1_{\mathbb{Z}}\cdot p)+1_{\mathbb{Z}}\bigr)+1_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の乗法の単位元}\ 1_{\mathbb{Z}}\cdot x=x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to p)\ \text{を右辺から左辺へ 2 か所へ}\bigr)\\
-&= \bigl((1_{\mathbb{Z}}+1_{\mathbb{Z}})\cdot p+1_{\mathbb{Z}}\bigr)+1_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の分配律}\ (x+y)\cdot t=x\cdot t+y\cdot t\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 1_{\mathbb{Z}},\ y \to 1_{\mathbb{Z}},\ t \to p)\ \text{を右辺から左辺へ}\bigr)\\
-&= (2_{\mathbb{Z}}\cdot p+1_{\mathbb{Z}})+1_{\mathbb{Z}}
-&&\bigl(\because\ \blkref{def_power_of_integer}\ \text{の}\ 2_{\mathbb{Z}}:=1_{\mathbb{Z}}+1_{\mathbb{Z}}\ \text{を右辺から左辺へ}\bigr)\\
-&= 2_{\mathbb{Z}}\cdot p+(1_{\mathbb{Z}}+1_{\mathbb{Z}})
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の結合律}\ (x+y)+t=x+(y+t)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 2_{\mathbb{Z}}\cdot p,\ y \to 1_{\mathbb{Z}},\ t \to 1_{\mathbb{Z}})\bigr)\\
-&= 2_{\mathbb{Z}}\cdot p+2_{\mathbb{Z}}
-&&\bigl(\because\ \blkref{def_power_of_integer}\ \text{の}\ 2_{\mathbb{Z}}:=1_{\mathbb{Z}}+1_{\mathbb{Z}}\ \text{を右辺から左辺へ}\bigr)\\
-&= k
-&&(\because\ k=2p+2\ \text{を右辺から左辺へ}),\\
-2a+1_{\mathbb{Z}} &= 2_{\mathbb{Z}}\cdot p+1_{\mathbb{Z}}
-&&(\because\ a=p)\\
-&= (2_{\mathbb{Z}}\cdot p+1_{\mathbb{Z}})+0_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の和の単位元}\ x+0_{\mathbb{Z}}=x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 2_{\mathbb{Z}}\cdot p+1_{\mathbb{Z}})\ \text{を右辺から左辺へ}\bigr)\\
-&= (2_{\mathbb{Z}}\cdot p+1_{\mathbb{Z}})+\bigl(1_{\mathbb{Z}}+(-1_{\mathbb{Z}})\bigr)
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の逆元}\ x+(-x)=0_{\mathbb{Z}}\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 1_{\mathbb{Z}})\ \text{を右辺から左辺へ}\bigr)\\
-&= \bigl((2_{\mathbb{Z}}\cdot p+1_{\mathbb{Z}})+1_{\mathbb{Z}}\bigr)+(-1_{\mathbb{Z}})
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の結合律}\ (x+y)+t=x+(y+t)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 2_{\mathbb{Z}}\cdot p+1_{\mathbb{Z}},\ y \to 1_{\mathbb{Z}},\ t \to -1_{\mathbb{Z}})\ \text{を右辺から左辺へ}\bigr)\\
-&= \bigl(2_{\mathbb{Z}}\cdot p+(1_{\mathbb{Z}}+1_{\mathbb{Z}})\bigr)+(-1_{\mathbb{Z}})
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の結合律}\ (x+y)+t=x+(y+t)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 2_{\mathbb{Z}}\cdot p,\ y \to 1_{\mathbb{Z}},\ t \to 1_{\mathbb{Z}})\bigr)\\
-&= (2_{\mathbb{Z}}\cdot p+2_{\mathbb{Z}})+(-1_{\mathbb{Z}})
-&&\bigl(\because\ \blkref{def_power_of_integer}\ \text{の}\ 2_{\mathbb{Z}}:=1_{\mathbb{Z}}+1_{\mathbb{Z}}\ \text{を右辺から左辺へ}\bigr)\\
-&= k+(-1_{\mathbb{Z}})
-&&(\because\ k=2p+2\ \text{を右辺から左辺へ})\\
-&= k-1_{\mathbb{Z}}
-&&\bigl(\because\ \blkref{def_int_difference}\ (y \to k,\ z \to 1_{\mathbb{Z}})\ \text{を右辺から左辺へ}\bigr),\\
-2b+1_{\mathbb{Z}} &= 2_{\mathbb{Z}}\cdot(p+1_{\mathbb{Z}})+1_{\mathbb{Z}}
-&&(\because\ b=p+1)\\
-&= (2_{\mathbb{Z}}\cdot p+2_{\mathbb{Z}}\cdot 1_{\mathbb{Z}})+1_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の分配律}\ x\cdot(y+t)=x\cdot y+x\cdot t\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 2_{\mathbb{Z}},\ y \to p,\ t \to 1_{\mathbb{Z}})\bigr)\\
-&= (2_{\mathbb{Z}}\cdot p+2_{\mathbb{Z}})+1_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の乗法の単位元}\ x\cdot 1_{\mathbb{Z}}=x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 2_{\mathbb{Z}})\bigr)\\
-&= k+1_{\mathbb{Z}}
-&&(\because\ k=2p+2\ \text{を右辺から左辺へ})
-\end{aligned}`),
-      paragraph(["である。このとき"]),
-      displayMath(String.raw`\begin{aligned}
 m_k^{\,2}
-&=\left(m_{(a+b)+1}\right)^2
-&&(\because\ \text{上の}\ (a+b)+1_{\mathbb{Z}}=k\ \text{を右辺から左辺へ})\\
+&=\left(m_{a+b+1}\right)^2
+&&(\because\ k=2p+2=a+b+1)\\
 &\leq m_{2a+1}\,m_{2b+1}
 &&(\because\ \text{【}P = W_{\mathbb{R}}\text{ の不等式】})\\
-&=m_{k-1}\,m_{2b+1}
-&&(\because\ \text{上の}\ 2a+1_{\mathbb{Z}}=k-1_{\mathbb{Z}})\\
+&=m_{2p+1}\,m_{2p+3}
+&&(\because\ a=p,\ b=p+1)\\
 &=m_{k-1}\,m_{k+1}
-&&(\because\ \text{上の}\ 2b+1_{\mathbb{Z}}=k+1_{\mathbb{Z}})
+&&(\because\ k=2p+2)
+\end{aligned}`),
+      paragraph(["（添字の確認。奇数の場合は"]),
+      displayMath(String.raw`\begin{aligned}
+a+b &= p+(p+1)
+&&(\because\ a=p,\ b=p+1)\\
+&= 2p+1
+&&(\because\ \mathbb{Z}\text{ の加法})\\
+&= k
+&&(\because\ k=2p+1)\\
+2a &= 2p
+&&(\because\ a=p)\\
+&= k-1
+&&(\because\ k=2p+1\ \text{の両辺から }1\text{ を引く})\\
+2b &= 2(p+1)
+&&(\because\ b=p+1)\\
+&= 2p+2
+&&(\because\ \mathbb{Z}\text{ の分配律})\\
+&= k+1
+&&(\because\ k=2p+1\ \text{の両辺へ }1\text{ を足す})
+\end{aligned}`),
+      paragraph(["であり、偶数の場合は"]),
+      displayMath(String.raw`\begin{aligned}
+a+b+1 &= p+(p+1)+1
+&&(\because\ a=p,\ b=p+1)\\
+&= 2p+2
+&&(\because\ \mathbb{Z}\text{ の加法})\\
+&= k
+&&(\because\ k=2p+2)\\
+2a+1 &= 2p+1
+&&(\because\ a=p)\\
+&= k-1
+&&(\because\ k=2p+2\ \text{の両辺から }1\text{ を引く})\\
+2b+1 &= 2(p+1)+1
+&&(\because\ b=p+1)\\
+&= 2p+3
+&&(\because\ \mathbb{Z}\text{ の分配律と加法})\\
+&= k+1
+&&(\because\ k=2p+2\ \text{の両辺へ }1\text{ を足す})
 \end{aligned}`),
       paragraph([
         "である。また ",
@@ -3308,14 +3184,12 @@ m_k^{\,2}
         math(String.raw`\mathbb{Z}_{\geq 0}`),
         " に収まるので、",
         math(String.raw`m_j`),
-        " はいずれも定義済みである。",
+        " はいずれも定義済みである。）",
       ]),
     ],
     conversion: {
       status: "added",
       notes: [
-        "2026-11-24（Lean の点検の直し、未定義の記号の行「ℤ の狭義の順序・数字」の残りの「ℤ の根拠を名前だけで引く残り」、その二）: 【冪の分け方】【(W_ℝ)^ax は零でない】【正値性】【P = W_ℝ の不等式】【P = I_ℝ の不等式】の鎖は、冪の指数の等式を名前だけの「ℤ の加法の交換律」「ℤ で a+b+1 = b+(1+a)」「ℤ で 1 = 0+1」「ℤ で a+1 = a+0+1」「ℤ で 2a = a+a」「ℤ で 2a+1 = a+a+1」「ℤ で a+a+1 = 2a+1, b+b+1 = 2b+1」「ℤ で a+a = 2a, b+b = 2b」で引いていた。【冪の分け方】の前に準備【添字の等式】を置き、(a+b)+1 = b+(1+a)（交換律・結合律・交換律の 3 行）、1 = 0+1（和の単位元の 1 行）、a+1 = (a+0)+1（和の単位元の 1 行）、2a = a+a（def_power_of_integer の 2_ℤ := 1_ℤ + 1_ℤ・分配律・乗法の単位元の 3 行）、2a+1 = (a+a)+1（前の等式の 1 行）を set_and_algebra_notation の ℤ の行と def_power_of_integer を一行ずつ引く鎖で示し、主の鎖の 7 か所をその参照にした。W^{a+b} = W^{b+a} の交換律には set_and_algebra_notation の参照と代入を書いた。主張と主の鎖の値は不変。Lean の具体版の指数の omega・Nat.zero_add・Nat.add_zero・Nat.two_mul の段も、同じ鎖の補題（moment_index_*）にした。",
-        "2026-11-24（Lean の点検の直し、未定義の記号の行「ℤ の狭義の順序・数字」の残りの「ℤ の根拠を名前だけで引く残り」）: 奇数・偶数の場合の添字の確認は、根拠を名前だけの「ℤ の加法」「ℤ の分配律」「ℤ の分配律と加法」「両辺から 1 を引く」「両辺へ 1 を足す」で書き、主の鎖の後ろに括弧書きで置いていた。添字の確認を各場合の主の鎖の前に移し、set_and_algebra_notation の ℤ の加法の結合律・乗法の単位元・分配律・和の単位元・加法の逆元の行と def_power_of_integer の 2_ℤ := 1_ℤ + 1_ℤ、def_int_difference を一行ずつ引く鎖にした（等号の行は奇数の a+b・2a・2b が 6・6・6 行、偶数の (a+b)+1・2a+1・2b+1 が 8・8・4 行）。偶数の場合の 2p+3 は ℤ の数字 3 を定めていないので (2p+2)+1 のまま書き、主の鎖の m_{2p}m_{2p+2}・m_{2p+1}m_{2p+3} の行は、添字の確認の等式を一つずつ引く 2 行にした（主張と主の鎖の両端は不変）。Lean の具体版 moment_log_convexity の添字の確認の omega も、ℕ の同じ段の calc にした。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認）: 【(W_ℝ)^a x は零でない】の x ≠ 0 を、def_rayleigh_sup の中の 6 行の鎖を散文で指す書き方から、主張 unit_norm_vector_is_nonzero（d → d、x → x）を引く形にした（値は不変）。",
         "2026-11-08（Lean の通しの証明のゴールラインの確認）: 【(W_ℝ)^a x は零でない】の √0 = 0 の根拠（definition_of_sqrt_r_positive の 0 ≥ 0, 0^2 = 0）を sqrt_of_real_zero_is_zero の参照にした（値は不変）。",
         "2026-11-08（Lean の通しの証明のゴールラインの確認）: 【(W_ℝ)^a x は零でない】の x ≠ 0 は「def_matrix_norm より ‖x‖ = √0 = 0」の 1 文で |0| = 0・0^2 = 0・和の計算をまとめて使っていたので、def_rayleigh_sup の同じ段（x = 0 と仮定して ‖x‖ = 0 に着く 6 行の鎖）を引く形にした（値は不変）。",
@@ -3363,8 +3237,8 @@ m_k^{\,2}
         "が成り立つ。",
         math(String.raw`(W_{\mathbb{R}})^{n}`),
         " は ",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`K = \mathbb{R}`),
         " の冪、和は ",
         ref("def_finite_sum_of_real_numbers"),
@@ -3375,10 +3249,8 @@ m_k^{\,2}
         " の冪である。右辺の ",
         math(String.raw`2^{M_{\mathrm{col}}}`),
         " は ",
-        math(String.raw`2_{\mathbb{R}}`),
-        "（",
-        ref("def_real_two"),
-        "）の ",
+        math(String.raw`2_{\mathbb{R}} := 1_{\mathbb{R}} +_{\mathbb{R}} 1_{\mathbb{R}}`),
+        " の ",
         ref("def_power_of_real_number"),
         " の冪 ",
         math(String.raw`2_{\mathbb{R}}^{\,M_{\mathrm{col}}} \in \mathbb{R}`),
@@ -3431,8 +3303,8 @@ m_k^{\,2}
         "）と書く。",
         math(String.raw`W^p`),
         " は ",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`K = \mathbb{C}`),
         " の冪で積は ",
         ref("mat_mult"),
@@ -3468,11 +3340,11 @@ m_k^{\,2}
 &=(W^1)_{\mathbb{R}}
 &&\bigl(\because\ \text{【冪の実数の行列】}\ (p \to 1)\bigr)\\
 &=(W^{0+1})_{\mathbb{R}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の和の単位元}\ 0_{\mathbb{Z}}+x=x\ \text{（}\blkref{set_and_algebra_notation}\text{）}\ (x \to 1_{\mathbb{Z}})\ \text{を右辺から左辺へ}\bigr)\\
+&&\bigl(\because\ \mathbb{Z}\ \text{で}\ 1 = 0+1\bigr)\\
 &=(W^0W)_{\mathbb{R}}
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA\ (K = \mathbb{C},\ m = 0)\bigr)\\
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA\ (K = \mathbb{C},\ m = 0)\bigr)\\
 &=(IW)_{\mathbb{R}}
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I\ (K = \mathbb{C})\bigr)\\
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\ (K = \mathbb{C})\bigr)\\
 &=\varrho^{d,d}_{\mathbb{C}\to\mathbb{R}}(W)
 &&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ \text{の}\ IW = W\bigr)\\
 &=W_{\mathbb{R}}
@@ -3606,7 +3478,7 @@ z^\top (W_{\mathbb{R}})^nz
 &=|z_{j_0}|\,|z_{j_0}|
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to |z_{j_0}|)\bigr)\\
 &>0
-&&\bigl(\because\ \text{上の}\ |z_{j_0}| > 0\ \text{と、}\blkref{real_product_of_positives_is_positive}\ (a \to |z_{j_0}|,\ b \to |z_{j_0}|)\bigr)
+&&\bigl(\because\ \text{上の}\ |z_{j_0}| > 0\ \text{と、}\mathbb{R}\ \text{の順序で正の数の積は正}\bigr)
 \end{aligned}`),
       paragraph([
         "である。",
@@ -3724,7 +3596,7 @@ z^\top (W_{\mathbb{R}})^nz
 &=\|z\|^2\,\bigl(w^\top (W_{\mathbb{R}})^nw\bigr)
 &&\bigl(\because\ \blkref{def_real_bilinear_value}\bigr)\\
 &>0
-&&\bigl(\because\ \text{上の}\ \|z\|^2 > 0\ \text{と}\ w^\top (W_{\mathbb{R}})^nw > 0\ \text{で、}\blkref{real_product_of_positives_is_positive}\ (a \to \|z\|^2,\ b \to w^\top (W_{\mathbb{R}})^nw)\bigr)
+&&\bigl(\because\ \text{上の}\ \|z\|^2 > 0\ \text{と}\ w^\top (W_{\mathbb{R}})^nw > 0\ \text{で、}\mathbb{R}\ \text{の順序で正の数の積は正}\bigr)
 \end{aligned}`),
       paragraph([
         "である。いずれの場合も ",
@@ -3830,7 +3702,7 @@ z^\top (W_{\mathbb{R}})^nz
  - x_lx_k\sum_{i=1}^{d}\sum_{j=1}^{d}(e_k)_i((W_{\mathbb{R}})^n)_{ij}(e_l)_j\\
 &\qquad - x_kx_l\sum_{i=1}^{d}\sum_{j=1}^{d}(e_l)_i((W_{\mathbb{R}})^n)_{ij}(e_k)_j
  + (x_kx_k)\sum_{i=1}^{d}\sum_{j=1}^{d}(e_l)_i((W_{\mathbb{R}})^n)_{ij}(e_l)_j
-&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の交換律・結合律、}\blkref{finite_sum_of_real_scalar_multiples}\text{・}\blkref{finite_sum_of_real_differences}\text{・}\blkref{finite_sum_of_real_sums}\ \text{を内側と外側の和へ適用}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の交換律・結合律、}\blkref{finite_sum_of_real_scalar_multiples}\ \text{を内側と外側の和へ適用}\bigr)\\
 &=x_l^2\sum_{i=1}^{d}\sum_{j=1}^{d}(e_k)_i((W_{\mathbb{R}})^n)_{ij}(e_k)_j
  - x_lx_k\sum_{i=1}^{d}\sum_{j=1}^{d}(e_k)_i((W_{\mathbb{R}})^n)_{ij}(e_l)_j\\
 &\qquad - x_kx_l\sum_{i=1}^{d}\sum_{j=1}^{d}(e_l)_i((W_{\mathbb{R}})^n)_{ij}(e_k)_j
@@ -3904,7 +3776,7 @@ m_0
 &=x^\top (W_{\mathbb{R}})^0x
 &&\bigl(\because\ m_0 := x^\top (W_{\mathbb{R}})^0x\bigr)\\
 &=x^\top I_{\mathbb{R}}x
-&&\bigl(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I\ (K = \mathbb{R}\text{、}I = I_{\mathbb{R}}\ \text{は}\ \blkref{def_real_identity_matrix})\bigr)\\
+&&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\ (K = \mathbb{R}\text{、}I = I_{\mathbb{R}}\ \text{は}\ \blkref{def_real_identity_matrix})\bigr)\\
 &=\sum_{k=1}^{d}\sum_{l=1}^{d}x_k\,(I_{\mathbb{R}})_{kl}\,x_l
 &&\bigl(\because\ \blkref{def_real_bilinear_value}\bigr)\\
 &=\sum_{k=1}^{d}\bigl(0 + \cdots + 0 + x_k\,(I_{\mathbb{R}})_{kk}\,x_k + 0 + \cdots + 0\bigr)
@@ -4014,7 +3886,7 @@ m_n
 &\leq 2^{-1}\sum_{k=1}^{d}\sum_{l=1}^{d}\bigl(x_l^2\,((W_{\mathbb{R}})^n)_{kk} + x_k^2\,((W_{\mathbb{R}})^n)_{ll}\bigr)
 &&\bigl(\because\ \text{【}(W_{\mathbb{R}})^n\text{ の成分の評価】を}\ k, l \in \{1,\dots,d\}\ \text{の組}\ (k,l)\ \text{ごとの項へ同時に適用し、項ごとの不等式の有限和と}\ 2^{-1} > 0\ \text{倍は順序を保つ}\bigr)\\
 &=2^{-1}\Bigl(\sum_{k=1}^{d}\sum_{l=1}^{d}x_l^2\,((W_{\mathbb{R}})^n)_{kk} + \sum_{k=1}^{d}\sum_{l=1}^{d}x_k^2\,((W_{\mathbb{R}})^n)_{ll}\Bigr)
-&&\bigl(\because\ \blkref{finite_sum_of_real_sums}\ \text{を内側と外側の和へ適用}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の有限和の加法の交換律・結合律}\bigr)\\
 &=2^{-1}\Bigl(\sum_{k=1}^{d}((W_{\mathbb{R}})^n)_{kk}\sum_{l=1}^{d}x_l^2 + \sum_{k=1}^{d}x_k^2\sum_{l=1}^{d}((W_{\mathbb{R}})^n)_{ll}\Bigr)
 &&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律と、}\blkref{finite_sum_of_real_scalar_multiples}\ \text{を内側の和へ適用}\bigr)\\
 &=2^{-1}\Bigl(\Bigl(\sum_{k=1}^{d}((W_{\mathbb{R}})^n)_{kk}\Bigr)\Bigl(\sum_{l=1}^{d}x_l^2\Bigr) + \Bigl(\sum_{k=1}^{d}x_k^2\Bigr)\Bigl(\sum_{l=1}^{d}((W_{\mathbb{R}})^n)_{ll}\Bigr)\Bigr)
@@ -4217,7 +4089,6 @@ T
     conversion: {
       status: "added",
       notes: [
-        "2026-11-24（Lean の点検の直し、未定義の記号の行「ℤ の狭義の順序・数字」の残りの「ℤ の根拠を名前だけで引く残り」）: (W_ℝ)^1 = W_ℝ の鎖の 2 行目の根拠を、名前だけの「ℤ で 1 = 0+1」から set_and_algebra_notation の ℤ の和の単位元 0_ℤ + x = x（x → 1_ℤ）を右辺から左辺へ引く形にした（値は不変）。",
         "2026-11-08（Lean の通しの証明のゴールラインの確認）: 【(W_ℝ)^n の半正定値性】の ‖w‖ の鎖の最後の行 √1 = 1 を sqrt_of_real_one_is_one の参照にした（値は不変）。",
         "この証明はスペクトル定理（実対称行列の対角化可能性）を使っていない。c(M) は上限として定義され、上からの評価は rayleigh_bounds_operator_norm、下からの評価はモーメント列の対数凸性による。対角化可能性は正しいが本文にまだ無く、挟み撃ちには不要である。",
         "2026-08-14 の式変形統一で、Step 2 の対数凸性を任意の k へ移す奇数・偶数の場合分けを、それぞれ四段の一続きの不等式鎖へ開き、各行末に根拠を置いた。内容は変えていない。",
@@ -4280,10 +4151,8 @@ T
         " の冪である。",
         math(String.raw`2^{M_{\mathrm{col}}}`),
         " は ",
-        math(String.raw`2_{\mathbb{R}}`),
-        "（",
-        ref("def_real_two"),
-        "）の ",
+        math(String.raw`2_{\mathbb{R}} := 1_{\mathbb{R}} +_{\mathbb{R}} 1_{\mathbb{R}}`),
+        " の ",
         ref("def_power_of_real_number"),
         " の冪 ",
         math(String.raw`2_{\mathbb{R}}^{\,M_{\mathrm{col}}} \in \mathbb{R}`),
@@ -4323,8 +4192,8 @@ T
         "（",
         math(String.raw`(W_{\mathbb{R}})^{N_{\mathrm{row}}}`),
         " は ",
-        ref("def_matrix_power"),
-        " の ",
+        ref("def_exp"),
+        " (1) の ",
         math(String.raw`K = \mathbb{R}`),
         " の冪、和は ",
         ref("def_finite_sum_of_real_numbers"),
@@ -4455,10 +4324,8 @@ Z(K_1,K_2)
         " より ",
         math(String.raw`c \in \mathbb{R}_{>0}`),
         " である。",
-        math(String.raw`2_{\mathbb{R}}`),
-        "（",
-        ref("def_real_two"),
-        "）を以下 ",
+        math(String.raw`2_{\mathbb{R}} := 1_{\mathbb{R}} +_{\mathbb{R}} 1_{\mathbb{R}}`),
+        " を以下 ",
         math(String.raw`2`),
         "、その ",
         ref("def_power_of_real_number"),
@@ -4596,20 +4463,10 @@ Z(K_1,K_2)
 &&\left(\because\ \text{上の行と }N_0\text{ の取り方}\right)\\
 \Longrightarrow\ &0 < \iota_{\mathbb{Z}\to\mathbb{R}}(N_0)
 &&\left(\because\ \text{不等号の推移律}\right)\\
-\Longrightarrow\ &\neg\,(N_0 \le 0_{\mathbb{Z}})
+\Longrightarrow\ &N_0 > 0
 &&\left(\because\ \blkref{inclusion_zz_to_rr_of_nonpositive_is_nonpositive}\text{ の対偶を }n=N_0\text{ に}\right)\\
-\Longrightarrow\ &0_{\mathbb{Z}} \le N_0
-&&\left(\because\ \mathbb{Z}\text{ の全順序 }x \le y \vee y \le x\ (x \to N_0,\ y \to 0_{\mathbb{Z}})\text{ の左を前の行が否定する}\right)\\
-\Longrightarrow\ &N_0 = 0_{\mathbb{Z}}\ \vee\ \exists n \in \mathbf{Z},\ \bigl(0_{\mathbb{Z}} \le n\ \wedge\ N_0 = n +_{\mathbb{Z}} 1_{\mathbb{Z}}\bigr)
-&&\left(\because\ \mathbb{Z}\text{ の }0_{\mathbb{Z}}\text{ 以上の元の分解 }(x \to N_0)\right)\\
-\Longrightarrow\ &\exists n \in \mathbf{Z},\ \bigl(0_{\mathbb{Z}} \le n\ \wedge\ N_0 = n +_{\mathbb{Z}} 1_{\mathbb{Z}}\bigr)
-&&\left(\because\ N_0 = 0_{\mathbb{Z}}\text{ なら }\mathbb{Z}\text{ の順序の反射律で }N_0 \le 0_{\mathbb{Z}}\text{ となり、3 行上と矛盾する}\right)\\
-\Longrightarrow\ &0_{\mathbb{Z}} +_{\mathbb{Z}} 1_{\mathbb{Z}} \le n +_{\mathbb{Z}} 1_{\mathbb{Z}}
-&&\left(\because\ \mathbb{Z}\text{ の順序と加法の両立 }(x \to 0_{\mathbb{Z}},\ y \to n,\ t \to 1_{\mathbb{Z}})\text{ を前の行の }0_{\mathbb{Z}} \le n\text{ に}\right)\\
-\Longrightarrow\ &0_{\mathbb{Z}} +_{\mathbb{Z}} 1_{\mathbb{Z}} \le N_0
-&&\left(\because\ \text{2 行上の }N_0 = n +_{\mathbb{Z}} 1_{\mathbb{Z}}\text{ を等号の代入で右辺へ}\right)\\
-\Longrightarrow\ &1_{\mathbb{Z}} \le N_0
-&&\left(\because\ 0_{\mathbb{Z}}\text{ は }\mathbb{Z}\text{ の和の単位元 }0_{\mathbb{Z}} +_{\mathbb{Z}} x = x\ (x \to 1_{\mathbb{Z}})\right),
+\Longrightarrow\ &N_0 \geq 1
+&&\left(\because\ N_0 \in \mathbb{Z}\text{。}0\text{ と }1\text{ の間に整数は無い}\right),
 \end{aligned}`,
       ),
       displayMath(
@@ -4666,7 +4523,6 @@ Z(K_1,K_2)
         "2026-11-07（Lean の通しの証明のゴールラインの確認）: 含意の鎖の最後の行の根拠「非負の実数の絶対値はそれ自身」を def_real_absolute_value の q ≥ 0 の場合への参照にした。「ℝ のアルキメデス性より N_0ε > log 2 となる N_0 ∈ ℤ_{≥1} を取る」を、アルキメデス性の述べ方（任意の t ∈ ℝ に t < m となる m ∈ ℤ がある）と適用先 t = log 2/ε の文と、log 2/ε > 0・0 < N_0・N_0 ≥ 1・N_0ε > log 2 の表示式の鎖にした（アルキメデス性は ℝ の性質で、本文に引ける主張は無い）。正の数で割る・共通の因子を約す・引く・u ≤ v の場合分けの行は、高校教科書レベルの四則と順序の操作なので名前のまま残した。値と手順は変えていない。",
         "2026-11-07（Lean の通しの証明のゴールラインの確認）: ℤ の元 M_col・N_row・N_0 を ℝ の式に入れる箇所と ℝ の元と比べる箇所を、inclusion_zz_to_rr の ι_{ℤ→ℝ} を通して書いた（証明の書き方の「同一視をしない」）。real_log_of_power の右辺が ι(n) log a になったのに合わせ、ι(M_col), ι(N_row) ∈ ℝ_{>0} を新しい主張 inclusion_zz_to_rr_of_positive_is_at_least_one で、アルキメデス性で取る N_0 ∈ ℤ について 0 < ι(N_0) から N_0 > 0 を inclusion_zz_to_rr_of_nonpositive_is_nonpositive の対偶で、ι(N_0) ≤ ι(N_row) を inclusion_zz_to_rr_is_monotone_on_nonnegatives で引いた。主張の M_col N_row は ι(M_col)ι(N_row) の略記と書いた。値・手順は不変。",
         "2026-11-07（Lean の通しの証明のゴールラインの確認）: 証明の準備で 2^{M_col} を def_power_of_real_number の冪とだけ書き、底の 2 がどの集合の元かを書いていなかった。2_ℝ := 1_ℝ +_ℝ 1_ℝ とその冪 2_ℝ^{M_col} ∈ ℝ を置き、以下 2・2^{M_col} と略記すること、def_power_of_integer の ℤ の元 2_ℤ^{M_col} とは別の元で partition_function_sandwich の右辺と同じ元であることを書いた（証明に出る 2^{M_col} の 9 か所と log 2・a=2 はこの略記で読む）。値と手順は変えていない。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℤ の差・狭義の順序・数字」）: 0 < ι(N_0) から N_0 > 0 を経て N_0 ≥ 1 を得る 2 行（N_0 > 0 は ℤ の狭義の順序を定めずに書いており、N_0 ≥ 1 の根拠は名前だけの「0 と 1 の間に整数は無い」）を、¬(N_0 ≤ 0_ℤ)・0_ℤ ≤ N_0・0 以上の元の分解・N_0 = 0_ℤ の場合を除く行・0_ℤ + 1_ℤ ≤ n + 1_ℤ・0_ℤ + 1_ℤ ≤ N_0・1_ℤ ≤ N_0 の 7 行にし、どの行も set_and_algebra_notation の ℤ の一覧の行（全順序、0 以上の元の分解、反射律、順序と加法の両立、等号の代入、和の単位元）か既存の主張を引く形にした。ℤ の狭義の順序を使わなくなった。Lean の具体版の hN0gt・hN0 も同じ 7 段にした。",
       ],
     },
   },
@@ -4741,10 +4597,8 @@ Z(K_1,K_2)
           " の順序。",
           math(String.raw`2^{M_{\mathrm{col}}}`),
           " は ",
-          math(String.raw`2_{\mathbb{R}}`),
-          "（",
-          ref("def_real_two"),
-          "）の ",
+          math(String.raw`2_{\mathbb{R}} := 1_{\mathbb{R}} +_{\mathbb{R}} 1_{\mathbb{R}}`),
+          " の ",
           ref("def_power_of_real_number"),
           " の冪 ",
           math(String.raw`2_{\mathbb{R}}^{\,M_{\mathrm{col}}} \in \mathbb{R}`),

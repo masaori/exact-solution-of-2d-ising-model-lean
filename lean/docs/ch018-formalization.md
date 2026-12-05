@@ -53,10 +53,10 @@
 | `CheckFermi.trace_Qproj` / `Qproj_ne_zero` | `tr Q̌_ε = 1`（`im Q̌_ε` は 1 次元） | 同上 |
 | `CheckFermi.epsilon_anticomm_cre` / `epsilon_anticomm_ann` | `ε ψ̌^† = −ψ̌^† ε`, `ε ψ̌ = −ψ̌ ε` | `epsilon_anticommutes_with_check_Z_Y` (3) |
 | **`CheckFermi.commute_epsilon_nOp`** | **`ε ň_μ = ň_μ ε`**（人手の 3 行の鎖と同じ calc。2 行目は `product_of_anticommuting_matrices_commutes` の `Mat(2^M, ℂ)` の場合の具体版 `mul_comm_of_anticomm_pair_tensorPow`） | **同 (4) 前半** |
-| `CheckFermi.epsVal` / `rFactor` / `defFactor` | 人手の `ε(ν) ∈ {0,1}`（`ν ∈ T` なら `1`）、`def_check_R_factor` の `R_ν^{(e)}`、`def_check_Q_epsilon` の因子 `R_ν^{(ε(ν))}` | `def_binary_assignments_on_check_index_set`・`def_check_R_factor`・`def_check_Q_epsilon` |
+| `CheckFermi.epsVal` / `rFactor` / `defFactor` | 人手の `ε(ν) ∈ {0,1}`（`ν ∈ T` なら `1`）、def_check_R_factor（2026-12-05 に本文を巻き戻して本文から外れた） の `R_ν^{(e)}`、def_check_Q_epsilon（2026-12-05 に本文を巻き戻して本文から外れた） の因子 `R_ν^{(ε(ν))}` | def_binary_assignments_on_check_index_set（2026-12-05 に本文を巻き戻して本文から外れた）・def_check_R_factor・def_check_Q_epsilon |
 | `CheckFermi.epsilon_mul_identity_eq_identity_mul_epsilon` | `εI = Iε`（2 行） | 同 (4) |
 | `CheckFermi.commute_epsilon_defFactor` | `εR_ν^{(ε(ν))} = R_ν^{(ε(ν))}ε`（`ε(I − ň_ν) = (I − ň_ν)ε` の 1 式と、`ε(ν) = 1`・`ε(ν) = 0` の場合の 5 行ずつの鎖） | 同 (4) |
-| `CheckFermi.projFactor_eq_defFactor` / `Qproj_eq_finProdLeft_defFactor` | Lean の `Qproj` は人手の `Q̌_ε = ∏_{ν∈𝓜̌} R_ν^{(ε(ν))}`（`def_product_over_check_index_set` により左から掛ける積 `∏_{ν=1}^{M_col}`）に等しい（人手の行ではなく、定義どうしをつなぐ等式。`∏_{ν∈𝓜̌}` と `∏_{ν=1}^{M_col}` を行き来する人手の行は Lean の `rfl` の段） | `def_check_Q_epsilon` |
+| `CheckFermi.projFactor_eq_defFactor` / `Qproj_eq_finProdLeft_defFactor` | Lean の `Qproj` は人手の `Q̌_ε = ∏_{ν∈𝓜̌} R_ν^{(ε(ν))}`（`def_product_over_check_index_set` により左から掛ける積 `∏_{ν=1}^{M_col}`）に等しい（人手の行ではなく、定義どうしをつなぐ等式。`∏_{ν∈𝓜̌}` と `∏_{ν=1}^{M_col}` を行き来する人手の行は Lean の `rfl` の段） | def_check_Q_epsilon（2026-12-05 に本文を巻き戻して本文から外れた） |
 | `CheckFermi.commute_epsilon_Qproj_succ` | `M_col = r + 1` での `ε Q̌_ε = Q̌_ε ε`（人手の 3 行の鎖と同じ calc） | 同 (4) 後半 |
 | **`CheckFermi.commute_epsilon_Qproj`** | **`ε Q̌_ε = Q̌_ε ε`**（`M = r + 1` は `commute_epsilon_Qproj_succ`。`M = 0` は人手の主張の外で、必要十分版の特殊化） | **同 (4) 後半** |
 | `CheckFermi.commute_epsilon_nOp_of_necSuf` / `commute_epsilon_Qproj_of_necSuf` / `commute_epsilon_Qproj_succ_of_necSuf` | 同じ主張を必要十分版 `NecSuf.commute_parity_num` / `commute_parity_projOn` / `commute_parity_finProdLeft_defFactor` の特殊化として | 同 (4) |

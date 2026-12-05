@@ -18,11 +18,11 @@
 - `lake build`、`scripts/check-no-sorry.sh`、`scripts/check-end-to-end.sh` が通る。`lean/README.md` と `lean/docs/` の対応表が
   新しい配置と一致している。
 
-- **2026-11-21 の代表の指示（「複素版イジング全然ダメなので、連続実行と定期実行で全て修正して」）による四つの条件。** 同じ日の点検（<https://hexcomp-artifacts.web.app/masaori/math/complex-ising-lean-audit-2026-11-21>）がどれも満たしていないと判定した。直す行は節「Lean の点検で見つかった直し」にあり、状態台帳の「次の一歩」の先頭に置いた。
-  - **分離**: リポジトリ直下から `bash scripts/lean-concrete-necsuf-separation/check.sh exact-solution-of-2d-ising-model/lean` が出す四つの件数が全て 0 で、台帳 `lean/concrete-necsuf-separation-ledger.txt` が空である。
+- **2026-11-21 の代表の指示（「複素版イジング全然ダメなので、連続実行と定期実行で全て修正して」）による条件。** 同じ日の点検（<https://hexcomp-artifacts.web.app/masaori/math/complex-ising-lean-audit-2026-11-21>）が四つの条件を立て、どれも満たしていないと判定した。2026-12-05 に代表が次の変更を承認した（<https://hexcomp-artifacts.web.app/masaori/exact-solution-of-2d-ising-model-lean/lean-review-2026-12-05>）: 未定義の記号の条件を外す。一般論の検査の対象に線型写像・多重線型写像・代数の準同型と部分代数・抽象テンソル積を足す。一対一は演算律の章の主張を比べない。同じ日に、四つの検査に合わせて 11-21 以降に書き換えた本文を、11-20 の版へ戻した（本文は Lean の都合で変えない。下の「本文を変えてよいとき」）。直す行は節「Lean の点検で見つかった直し」にあり、状態台帳の「次の一歩」の先頭に置いた。
+  - **分離**: リポジトリ直下から `bash scripts/lean-concrete-necsuf-separation/check.sh lean` が出す四つの件数が全て 0 で、台帳 `lean/concrete-necsuf-separation-ledger.txt` が空である。
   - **繋がり**: 具体版の宣言（`Ising2D/RoutesNotAdopted/` を除く）が全て、ただ一つの最終定理の依存に入っている。判定は `lean/` で `lake build` の後に `bash scripts/connection-to-final-theorem/check.sh` を通し、台帳 `lean/unconnected-concrete-declarations-ledger.txt` が空であることで行う。
-  - **未定義の記号**: 具体版の定義と主張に出る mathlib の記号は、本文に定義のブロックがあってその具体版が本文の定義どおりに定義されているか（mathlib の構成の別名にしない。一致は補題一本）、本文が「外から持ち込み、使う性質はこれだけ」と宣言したものだけである。判定は `lean/` で `lake build` の後に `bash scripts/mathlib-symbols-undefined-in-text/check.sh` を通し、台帳 `lean/mathlib-symbols-undefined-in-text-ledger.txt` が空であることで行う。許してよい記号は許可の一覧 `lean/mathlib-symbols-defined-or-declared-in-text.txt` に、それを定義か宣言する本文の定義のブロックのラベルと組にして載せる。
-  - **一対一**: 本文の定義・主張・定理の全てに、対応する具体版の宣言が機械で読める形で書かれ、本文の証明が根拠として引く主張と、具体版の証明が使う対応先が一致する。判定は `lean/` で `lake build` の後に `bash scripts/text-and-concrete-one-to-one/check.sh` を通し、台帳 `lean/text-and-concrete-one-to-one-ledger.txt` が空であることで行う（対応の正本は本文のブロックの欄 `lean`（具体版の宣言の完全な名前の列。主の宣言を先頭に置く）である。欄の無いブロックは具体版の宣言を持たないとみなし、台帳の `NO_CONCRETE_DECLARATION` の行に出る。docstring の先頭の太字は対応を決めず、欄と食い違わないことだけを確かめる。読み方と突き合わせの規則は `lean/scripts/text-and-concrete-one-to-one/compare.ts`）。
+  - **一般論**: リポジトリ直下から `bash scripts/lean-concrete-general-theory/check.sh lean` を通し、台帳 `lean/concrete-general-theory-ledger.txt` が空である。見る一般論は `scripts/lean-concrete-general-theory/general-theory-prefixes.txt` の接頭辞である。
+  - **一対一**: 本文の定義・主張・定理の全てに、対応する具体版の宣言が機械で読める形で書かれ、本文の証明が根拠として引く主張と、具体版の証明が使う対応先が一致する。ただし演算律の章（計算公式 `000_calculation_formulae_*`・線型空間の一般論 `002_linear_space_general`）の主張は、引く側・使う側のどちらに現れても比べない。判定は `lean/` で `lake build` の後に `bash scripts/text-and-concrete-one-to-one/check.sh` を通し、台帳 `lean/text-and-concrete-one-to-one-ledger.txt` が空であることで行う（対応の正本は本文のブロックの欄 `lean`（具体版の宣言の完全な名前の列。主の宣言を先頭に置く）である。欄の無いブロックは具体版の宣言を持たないとみなし、台帳の `NO_CONCRETE_DECLARATION` の行に出る。docstring の先頭の太字は対応を決めず、欄と食い違わないことだけを確かめる。読み方と突き合わせの規則は `lean/scripts/text-and-concrete-one-to-one/compare.ts`）。
 
 ## 作業の順序
 
@@ -89,9 +89,10 @@
 
 行は状態台帳の「次の一歩」の先頭の表にある。上から、依存の済んだ行を一つずつ進める。行が一回に収まらなければ、補題の単位で割って表を書き換える。
 
-- **台帳の行は減らすだけにする。** 分離の台帳も、繋がりの台帳 `lean/unconnected-concrete-declarations-ledger.txt` も、未定義の記号の台帳 `lean/mathlib-symbols-undefined-in-text-ledger.txt` も、一対一の台帳 `lean/text-and-concrete-one-to-one-ledger.txt` も、新しい違反を足して通さない。直した行は同じ回に消す。
+- **台帳の行は減らすだけにする。** 分離の台帳も、繋がりの台帳 `lean/unconnected-concrete-declarations-ledger.txt` も、一般論の台帳 `lean/concrete-general-theory-ledger.txt` も、一対一の台帳 `lean/text-and-concrete-one-to-one-ledger.txt` も、新しい違反を足して通さない。直した行は同じ回に消す。
 - **分離の直し方**: 具体版が必要十分版の定義を使っているなら、本文の定義どおりの定義を具体版に置いて参照を移す。具体版が必要十分版か導出の定理で証明しているなら（`identity_matrix_mul_tensorPow` などの `TensorPow` への特殊化を含む）、具体版の対象について本文の証明と一対一に書き直す。必要十分版が具体版の定義を使っているなら、必要十分版の側に一般の型の定義を置く。具体版が必要十分版の特殊化であることは `*FromNecSuf.lean` だけが述べ、具体版のファイルはそれを import しない。
-- **一対一の直し方**: Lean が使うのに本文が引かない主張は、本文に根拠を足すか Lean を本文の経路に直す。本文が引くのに Lean が使わない主張は、Lean を本文の経路に直す（同じ内容をファイル内の補題として作り直すことも一致しないものに数える）。証明の後の注で触れるだけの参照は根拠に数えない。
+- **本文を変えてよいとき**: Lean の形式化で本文の数学の誤りか欠け（仮定の抜け、定義せずに使う数学の語）が見つかったときだけである。検査の台帳を減らすために本文を変えない（Lean の記号に合わせて本文に定義を足す、Lean の証明に合わせて本文の引用や式変形を変える、など）。
+- **一対一の直し方**: Lean が使うのに本文が引かない主張は、Lean を本文の経路に直す。本文の証明に数学の欠けがあるときだけ本文に根拠を足す。本文が引くのに Lean が使わない主張は、Lean を本文の経路に直す（同じ内容をファイル内の補題として作り直すことも一致しないものに数える）。証明の後の注で触れるだけの参照は根拠に数えない。
 - 既に在る「次の一歩」の件（本文が定義のブロック無しに使っている語の解消、`matrix_exp_conjugation` の Lean が本文と一対一でない件など）は、この節の行の部品として扱い、済んだら両方に記録する。
 
 ## 一回の作業の大きさ
@@ -110,7 +111,7 @@
 - 状態台帳の「次の一歩」だけを行い、別のエージェントにレビューさせる。レビューは、人手証明との 1 対 1 対応、
   mathlib の一般論への丸投げが無いこと（README 4 節）、主張を弱めていないことを見る。
 - `lake build`、`bash scripts/check-no-sorry.sh`、`bash scripts/check-end-to-end.sh`（項目 6 より前は失敗してよい。失敗の理由が
-  「定理が無い」であることだけを確かめる）、`bash scripts/check-docs-references.sh`（README と `lean/docs/` が書くパスと名前の実在）を通す。リポジトリ直下から `bash scripts/lean-concrete-necsuf-separation/check.sh exact-solution-of-2d-ising-model/lean`（分離）と、`lean/` で `bash scripts/connection-to-final-theorem/check.sh`（繋がり。台帳と一致すること）と `bash scripts/mathlib-symbols-undefined-in-text/check.sh`（未定義の記号。台帳と一致すること）と `bash scripts/text-and-concrete-one-to-one/check.sh`（一対一。台帳と一致すること）を通す。人手証明の正本や SageMath を変えたら、論文側の `npm run check` と
+  「定理が無い」であることだけを確かめる）、`bash scripts/check-docs-references.sh`（README と `lean/docs/` が書くパスと名前の実在）を通す。リポジトリ直下から `bash scripts/lean-concrete-necsuf-separation/check.sh lean`（分離）と `bash scripts/lean-concrete-general-theory/check.sh lean`（一般論。台帳と一致すること）と、`lean/` で `bash scripts/connection-to-final-theorem/check.sh`（繋がり。台帳と一致すること）と `bash scripts/text-and-concrete-one-to-one/check.sh`（一対一。台帳と一致すること）を通す。人手証明の正本や SageMath を変えたら、論文側の `npm run check` と
   `node sagemath/tools/verify-check-linkage.ts` も通す。
 - 人手に証明を持つブロックを足したら、同じ回でそのブロックの SageMath の検算を足し、
   `node sagemath/tools/verify-every-proof-has-check.ts` の未検算の件数が作業の前より増えていないことを確かめる。

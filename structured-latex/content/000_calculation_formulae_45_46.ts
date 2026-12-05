@@ -51,7 +51,7 @@ export default defineBlocks([
     ],
     proof: [
       paragraph([
-        "鎖が引く 3 つの主張（行列の積の結合律と、単位行列を左右から掛けること）は、どれもその行列の大きさをすべてこの主張の ",
+        "鎖が引く 3 つの主張（行列の積の結合法則と、単位行列を左右から掛けること）は、どれもその行列の大きさをすべてこの主張の ",
         math("n"),
         " として使う。",
       ]),
@@ -236,10 +236,10 @@ T_B(I)
         String.raw`\begin{aligned}
 [ab, c]
 &= (ab)c - c(ab) &&\bigl(\because \text{交換子の定義}\bigr) \\
-&= abc - cab &&\bigl(\because \text{行列の積の結合律}\bigr) \\
+&= abc - cab &&\bigl(\because \text{行列の積の結合法則}\bigr) \\
 &= abc + acb - acb - cab &&\bigl(\because\ acb - acb = O\bigr) \\
-&= a(bc + cb) - acb - cab &&\bigl(\because \text{行列の積の分配律}\bigr) \\
-&= a(bc + cb) - (ac + ca)b &&\bigl(\because \text{行列の積の分配律}\bigr) \\
+&= a(bc + cb) - acb - cab &&\bigl(\because \text{行列の積の分配法則}\bigr) \\
+&= a(bc + cb) - (ac + ca)b &&\bigl(\because \text{行列の積の分配法則}\bigr) \\
 &= a[b, c]_+ - [a, c]_+ b &&\bigl(\because \text{反交換子の定義}\bigr)
 \end{aligned}`,
       ),
@@ -274,7 +274,7 @@ T_B(I)
         "で定める。右辺は ",
         ref("def_complex_difference"),
         " の複素数の差である。数ベクトルの差も ",
-        ref("def_complex_number_vectors"),
+        ref("mat_mult"),
         " のとおり ",
         math(String.raw`m`),
         " 行 1 列の行列の差としてこの式で定まる。",
@@ -284,9 +284,6 @@ T_B(I)
       status: "added",
       notes: [
         "2026-11-01: 本文の多くの証明が「行列の差は成分ごと」を定義のブロックを置かずに根拠にしていた。eigenvector_of_A_theta_tilde Step 1 の同値の鎖を定義から引けるよう足した。",
-        "2026-11-26（Lean の点検の直し、状態台帳の行「行列とその演算」の三単位目）: 数ベクトルを n 行 1 列の行列として扱う根拠を、mat_mult の「みなし」の文（名前を付けた写像を通さない同一視で、削った）から、定義のブロック def_complex_number_vectors（ℂ^n := Mat(n,1,ℂ)）の参照にした。式は不変。",
-        "2026-11-26（Lean の点検の直し、状態台帳の分離の行「TensorPow 上の行列の基本恒等式」の三単位目）: 欄 lean に、Lean の TensorPow M（添字が 𝓘_M の行列）の差がこの定義の成分の式を ν を通して読んだものに等しいことを述べる補題 Ising2D.tensorPow_sub_apply を足した（MathematicalTools/KroneckerProductAndMultiFactorBasis/DefinitionMatrixOperationsOverMultiIndices.lean）。式は不変。",
-        "2026-11-28（Lean の点検の直し、状態台帳の行「行列とその演算」の四単位目）: 欄 lean に、左右の項の一方を Matrix (Conf M) (Conf M) ℂ、他方を TensorPow M と書いた差の成分がこの定義の成分の式に等しいことを述べる補題 Ising2D.matrix_conf_sub_tensorPow_apply・Ising2D.matrix_conf_sub_tensorPow_apply_as_tensorPow・Ising2D.tensorPow_sub_matrix_conf_apply を足した（MathematicalTools/KroneckerProductAndMultiFactorBasis/DefinitionMatrixOperationsOverMultiIndices.lean）。式は不変。",
       ],
     },
   },
@@ -317,8 +314,6 @@ T_B(I)
       status: "added",
       notes: [
         "2026-11-01: 本文の証明が「零行列」「零ベクトル」を定義のブロックを置かずに使っていた。matrix_difference_zero_iff_equal と def_eigenvector が引けるよう足した。",
-        "2026-11-26（Lean の点検の直し、状態台帳の行「行列とその演算」の一単位目）: 欄 lean に、Lean の TensorPow M（添字が 𝓘_M の行列）の演算がこの定義の成分の式を ν を通して読んだものに等しいことを述べる補題 Ising2D.tensorPow_zero_apply を足した（MathematicalTools/KroneckerProductAndMultiFactorBasis/DefinitionMatrixOperationsOverMultiIndices.lean）。本文は変えていない。",
-        "2026-11-27（Lean の点検の直し、状態台帳の行「行列とその演算」の四単位目）: 欄 lean に、Lean の数ベクトル Conf M → ℂ（本文の ℂ^{2^M} の元を、第 k 成分を ν^{-1}(k) での値として持つ）の零ベクトルの成分がこの定義の p = 1 の場合 O_{k1} := 0 を ν を通して読んだものに等しいことを述べる補題 Ising2D.confVec_zero_apply を足した（同じファイル）。本文は変えていない。",
       ],
     },
   },
@@ -351,7 +346,6 @@ T_B(I)
       status: "added",
       notes: [
         "2026-11-01: 本文の証明が行列の符号反転 -A を定義のブロックを置かずに使っていた（pauli_matrix_products の反可換性の 3 式など）。pauli_matrix_products が引けるよう足した。",
-        "2026-11-26（Lean の点検の直し、状態台帳の分離の行「TensorPow 上の行列の基本恒等式」の二単位目）: 欄 lean に、Lean の TensorPow M（添字が 𝓘_M の行列）の符号反転がこの定義の成分の式を ν を通して読んだものに等しいことを述べる補題 Ising2D.tensorPow_neg_apply を足した（MathematicalTools/KroneckerProductAndMultiFactorBasis/DefinitionMatrixOperationsOverMultiIndices.lean）。本文は変えていない。",
       ],
     },
   },
@@ -411,7 +405,6 @@ T_B(I)
       status: "added",
       notes: [
         "2026-11-01: eigenvector_of_A_theta_tilde Step 1 の「Av = λv ⟺ Av − λv = 0」が「移項」とだけ書いて行列（数ベクトル）の差の定義を経ていなかったので、成分ごとの移項に帰着する主張として足した。",
-        "2026-11-27（Lean の点検の直し、状態台帳の分離の行「TensorPow 上の行列の基本恒等式」の二十一単位目）: 欄 lean に、Mat(2^M, ℂ) の場合の具体版 Ising2D.matrix_sub_eq_zero_iff_tensorPow を足した（MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimTensorPowMatrixDifferenceZeroIffEqual.lean。番号 ν^{-1} で Fin n の行列へ移して、この主張の Fin n の具体版 Ising2D.matrix_sub_eq_zero_iff を引く）。主張・証明は不変。",
       ],
     },
   },
@@ -607,70 +600,6 @@ T_B(I)
       status: "added",
       notes: [
         "2026-11-01: eigenvector_of_A_theta_tilde の Step 1 が「固有値」を定義せずに「固有値 ⟺ det(A(θ) − λI) = 0」を使っていたので足した。",
-      ],
-    },
-  },
-  {
-    id: "finite_matrix_definition_simple_eigenvalue",
-    kind: "definition",
-    title: { text: "単純固有値" },
-    labels: ["def_simple_eigenvalue"],
-    lean: ["Ising2D.IsSimpleEigenvalue", "Ising2D.eigenSubspace"],
-    statement: [
-      paragraph([
-        math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
-        "、",
-        math(String.raw`A \in \mathrm{Mat}(n,\mathbb{C})`),
-        "、",
-        math(String.raw`\lambda \in \mathbb{C}`),
-        " とし、",
-      ]),
-      displayMath(String.raw`E_\lambda(A) := \left\{x \in \mathbb{C}^n \mid Ax = \lambda x\right\}`),
-      paragraph([
-        "とおく（",
-        math(String.raw`Ax`),
-        " は ",
-        ref("mat_mult"),
-        " の行列とベクトルの積、",
-        math(String.raw`\lambda x`),
-        " は ",
-        ref("def_matrix_scalar_multiple"),
-        " のスカラー倍）。",
-        ref("eigenvalue_equation_solution_set_is_subspace"),
-        " より ",
-        math(String.raw`E_\lambda(A)`),
-        " は ",
-        math(String.raw`\mathbb{C}^n`),
-        " の部分空間（",
-        ref("def_subspace"),
-        "）であり、その次元 ",
-        math(String.raw`\dim_{\mathbb{C}} E_\lambda(A)`),
-        " は ",
-        ref("def_dimension"),
-        " による。",
-      ]),
-      displayMath(String.raw`\dim_{\mathbb{C}} E_\lambda(A) = 1`),
-      paragraph([
-        "が成り立つとき、",
-        math(String.raw`\lambda`),
-        " を ",
-        math(String.raw`A`),
-        " の単純固有値と呼ぶ。この論文で「単純」と言うのは、",
-        math(String.raw`\lambda`),
-        " に属する固有ベクトル（",
-        ref("def_eigenvector"),
-        "）に零ベクトルを足した集合 ",
-        math(String.raw`E_\lambda(A)`),
-        " の次元が ",
-        math(String.raw`1`),
-        " であることだけである。特性多項式の根としての重複度は、この論文では定義せず使わない。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-21: max_eigenvalue_of_V_plus_simple の題と (3)、eigenvector_of_max_eigenvalue の章の道筋が「単純固有値」「単純」を定義せずに使っていたので足した。中身は max_eigenvalue_of_V_plus_simple (3) が示していること（固有空間が im Q̌_{(1,…,1)} に一致し、その次元が 1）に合わせ、固有空間の次元で定めた。",
-        "2026-11-21: 部分空間と次元を定義せずに使っていたので、E_λ(A) が部分空間であること（eigenvalue_equation_solution_set_is_subspace）と次元の定義（def_dimension）を引いた。定義の中身は変えていない。",
       ],
     },
   },

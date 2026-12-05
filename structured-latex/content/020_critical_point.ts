@@ -13,145 +13,6 @@ export default defineBlocks([
   },
 
   {
-    id: "critical_definition_derivative_of_real_function",
-    kind: "definition",
-    title: { text: "実数の関数の微分係数（外から持ち込む）" },
-    labels: ["def_derivative_of_real_function"],
-    lean: ["Ising2D.real_deriv_eq_of_hasDerivAt"],
-    statement: [
-      paragraph([
-        math(String.raw`D \subseteq \mathbb{R}`),
-        "、",
-        math(String.raw`f : D \to \mathbb{R}`),
-        "、",
-        math(String.raw`x \in D`),
-        "（ある ",
-        math(String.raw`\delta \in \mathbb{R}_{>0}`),
-        " について ",
-        math(String.raw`\{\,y \in \mathbb{R} \mid |y - x| < \delta\,\} \subseteq D`),
-        " となるもの）、",
-        math(String.raw`c \in \mathbb{R}`),
-        " について、命題「",
-        math(String.raw`f`),
-        " は ",
-        math(String.raw`x`),
-        " で微分可能で、",
-        math(String.raw`x`),
-        " での微分係数は ",
-        math(String.raw`c`),
-        " である」を、実数解析の定義（",
-        math(String.raw`0 < |h| < \delta`),
-        " なる ",
-        math(String.raw`h \in \mathbb{R}`),
-        " についての差分商 ",
-        math(String.raw`\frac{f(x+h)-f(x)}{h}`),
-        " の ",
-        math(String.raw`h \to 0`),
-        " の極限が ",
-        math(String.raw`c`),
-        " であること）として外から持ち込む（",
-        math(String.raw`\mathbb{R}`),
-        " の位相での極限を使うので ",
-        math(String.raw`\mathbb{R}`),
-        " に住む。極限による脱出）。この本文がこの命題について使う性質は、次の一意性と、",
-        ref("remark_real_analysis_facts_R3_R4"),
-        " の (R4)・微分の公式・正弦と余弦の導関数と、",
-        ref("remark_real_analysis_escape_chapter_E"),
-        " の (R5)・(R6) に挙げたものだけである（区間の端点での片側の微分は、それらの注記が述べる範囲でだけ使う）。",
-      ]),
-      list([
-        [
-          "**微分係数の一意性**：",
-          math(String.raw`f`),
-          " が ",
-          math(String.raw`x`),
-          " で微分可能で、",
-          math(String.raw`x`),
-          " での微分係数が ",
-          math(String.raw`c \in \mathbb{R}`),
-          " でも ",
-          math(String.raw`d \in \mathbb{R}`),
-          " でもあれば ",
-          math(String.raw`c = d`),
-          "。",
-        ],
-      ]),
-      paragraph([
-        math(String.raw`f`),
-        " が ",
-        math(String.raw`x`),
-        " で微分可能なとき、その微分係数（一意性によりただ一つ）を ",
-        math(String.raw`f'(x) \in \mathbb{R}`),
-        " と書く。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-30（Lean の点検の直し（並列）、未定義の記号の行「臨界点の主張を通しの定理に書くのに要る記号」の微分）: 原文（Typst）に対応ブロックは無い。本文は微分可能・微分係数を定義のブロック無しに使い、remark_real_analysis_facts_R3_R4 は微分の公式だけを持ち込んでいた。具体版の主張に出る mathlib の HasDerivAt と deriv を許可の一覧に載せるために、外から持ち込む命題と使う性質をこのブロックに置いた。欄 lean の具体版 Ising2D.real_deriv_eq_of_hasDerivAt は、mathlib の deriv f x が、f が x で微分係数 c を持つ（HasDerivAt f c x）とき c に等しいこと（f'(x) の定め方）を述べる補題一本である。導関数と 2 回微分可能は def_second_derivative_of_real_function に分けた。",
-      ],
-    },
-  },
-
-  {
-    id: "critical_definition_second_derivative_of_real_function",
-    kind: "definition",
-    title: { text: "実数の関数の導関数と 2 回微分可能" },
-    labels: ["def_second_derivative_of_real_function"],
-    lean: ["Ising2D.real_second_deriv_eq_of_hasDerivAt"],
-    statement: [
-      paragraph([
-        math(String.raw`D \subseteq \mathbb{R}`),
-        "、",
-        math(String.raw`f : D \to \mathbb{R}`),
-        "、",
-        math(String.raw`U \subseteq D`),
-        " とする。",
-        math(String.raw`U`),
-        " の各点で ",
-        math(String.raw`f`),
-        " が微分可能なとき（",
-        ref("def_derivative_of_real_function"),
-        "）、",
-        math(String.raw`f' : U \to \mathbb{R},\ y \mapsto f'(y)`),
-        " を ",
-        math(String.raw`f`),
-        " の ",
-        math(String.raw`U`),
-        " 上の導関数と呼ぶ。",
-        math(String.raw`x \in U`),
-        " について、ある ",
-        math(String.raw`\delta \in \mathbb{R}_{>0}`),
-        " で ",
-        math(String.raw`\{\,y \in \mathbb{R} \mid |y - x| < \delta\,\} \subseteq U`),
-        " となり、",
-        math(String.raw`f'`),
-        " が ",
-        math(String.raw`x`),
-        " で微分可能なとき（",
-        ref("def_derivative_of_real_function"),
-        "）、",
-        math(String.raw`f`),
-        " は ",
-        math(String.raw`x`),
-        " で 2 回微分可能であるといい、",
-        math(String.raw`f''(x) := (f')'(x) \in \mathbb{R}`),
-        " と書く。関数の変数を ",
-        math(String.raw`K`),
-        " と書くときは ",
-        math(String.raw`\frac{d^2f}{dK^2}(K) := f''(K)`),
-        " とも書く。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-30（Lean の点検の直し（並列）、未定義の記号の行「臨界点の主張を通しの定理に書くのに要る記号」の微分）: 原文（Typst）に対応ブロックは無い。本文は導関数・2 回微分可能・f'' を定義のブロック無しに使っていた。欄 lean の具体版 Ising2D.real_second_deriv_eq_of_hasDerivAt は、mathlib の deriv f の微分係数が x で c なら deriv (deriv f) x = c であること（f''(x) := (f')'(x) の定め方）を述べる補題一本である。",
-      ],
-    },
-  },
-
-  {
     id: "critical_remark_real_analysis_facts_R3_R4",
     kind: "remark",
     title: { text: "積分の評価で持ち込む実数解析の事実（(R3)・(R4)・微分の公式・円周率の数値）" },
@@ -1020,15 +881,15 @@ u \neq v
       ]),
     ],
     proof: [
-      paragraph([ref("real_square_is_nonnegative"), "（", math(String.raw`r \to y`), "）から ", math(String.raw`y^2 \geq 0`), " である。"]),
+      paragraph(["実数の平方は非負なので ", math(String.raw`y^2 \geq 0`), " である。"]),
       displayMath(String.raw`\begin{aligned}
 y^2+1
 &\geq 0+1
-&&\bigl(\because\ y^2 \geq 0\ \text{に}\ \mathbb{R}\ \text{の順序と加法の両立}\ x\le y\Rightarrow x+t\le y+t\ (x\to 0,\ y\to y^2,\ t\to 1)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&&(\because\ y^2 \geq 0\ \text{の両辺に }1\text{ を加える})\\
 &= 1
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to 1)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&&(\because\ \mathbb{R}\ \text{の四則})\\
 &> 0
-&&(\because\ \blkref{real_zero_less_than_one})
+&&(\because\ \mathbb{R}\ \text{の順序})
 \end{aligned}`),
       paragraph([
         "とくに ",
@@ -1067,7 +928,6 @@ s = 0
     conversion: {
       status: "added",
       notes: [
-        "2026-11-28（Lean の点検の直し、行「ℝ の数・順序・差・商」の順序の (a)）: 名前だけで引いていた「実数の平方は非負」を主張 real_square_is_nonnegative の参照にした。続く鎖の名前だけの根拠「両辺に 1 を加える」「ℝ の四則」「ℝ の順序」も、順序と加法の両立・加法の単位元（set_and_algebra_notation）と real_zero_less_than_one の参照にした（式は不変）。",
         "2026-11-02: arcsinh の定義・微分の証明が使う √(y²+1) > 0 を、他のブロックの証明の中身を引かずに済むよう独立の主張にした。",
       ],
     },
@@ -1448,7 +1308,7 @@ s'(y)
       ]),
     ],
     proof: [
-      paragraph([ref("real_square_is_nonnegative"), "（", math(String.raw`r \to \sinh\!\left(\tfrac{x}{2}\right)`), "）から ", math(String.raw`\sinh^2\!\left(\tfrac{x}{2}\right) = \left(\sinh\!\left(\tfrac{x}{2}\right)\right)^2 \geq 0`), " である（", math(String.raw`\sinh^2 a := (\sinh a)^2`), "）。"]),
+      paragraph(["実数の平方は非負なので ", math(String.raw`\sinh^2\!\left(\tfrac{x}{2}\right) \geq 0`), " である。"]),
       displayMath(String.raw`\begin{aligned}
 \sinh^2\!\left(\tfrac{x}{2}\right) \geq 0
 &\Longrightarrow 2\sinh^2\!\left(\tfrac{x}{2}\right) \geq 2\cdot 0
@@ -1469,7 +1329,6 @@ s'(y)
     conversion: {
       status: "added",
       notes: [
-        "2026-11-28（Lean の点検の直し、行「ℝ の数・順序・差・商」の順序の (a)）: 名前だけで引いていた「実数の平方は非負」を、新しく足した主張 real_square_is_nonnegative の参照にした。Lean の具体版の sq_nonneg も同じ主張にした。",
         "2026-11-02: 旧 cosh_addition_and_half_angle (5) の証明が積分の単調性から導いていた cosh u ≥ 1 を、半角公式から導く独立の主張にした。",
       ],
     },
@@ -1764,17 +1623,19 @@ t
       displayMath(String.raw`\begin{aligned}
 0
 &< \pi\cdot 2^{-1}
-&&\bigl(\because\ \blkref{pi_is_positive}\ \text{の}\ 0 < \pi\ \text{と準備の}\ 0 < 2^{-1}\ \text{と、}\blkref{real_product_of_positives_is_positive}\ (a \to \pi,\ b \to 2^{-1})\bigr)\\
+&&\bigl(\because\ \blkref{pi_is_positive}\ \text{の}\ 0 < \pi\ \text{と準備の}\ 0 < 2^{-1}\ \text{と、}\mathbb{R}\ \text{で正の数どうしの積は正（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）}\bigr)\\
 &= \pi/2
 &&\bigl(\because\ \blkref{def_real_quotient}\ (y \to \pi,\ z \to 2)\ \text{を右辺から左辺へ}\bigr)
 \end{aligned}`),
       paragraph(["主張の左側の不等号 ", math(String.raw`-\pi/2 \leq 0`), " を示す。"]),
       displayMath(String.raw`\begin{aligned}
 -\pi/2
-&= 0 + (-\pi/2)
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to -\pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&< \pi/2 + (-\pi/2)
-&&\bigl(\because\ \text{上の}\ 0 < \pi/2\ \text{に}\ \blkref{real_less_than_preserved_by_adding_on_right}\ (x \to 0,\ y \to \pi/2,\ c \to -\pi/2)\bigr)\\
+&= -\pi/2 + 0
+&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ x + 0 = x\ (x \to -\pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
+&< -\pi/2 + \pi/2
+&&\bigl(\because\ \text{上の}\ 0 < \pi/2\ \text{と、}\mathbb{R}\ \text{の順序と加法の両立}\ x < y \Rightarrow c + x < c + y\ \text{（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）の}\ x \to 0,\ y \to \pi/2,\ c \to -\pi/2\bigr)\\
+&= \pi/2 + (-\pi/2)
+&&\bigl(\because\ \mathbb{R}\ \text{の加法の可換律}\ a + b = b + a\ \text{（}\blkref{set_and_algebra_notation}\text{）の}\ a \to -\pi/2,\ b \to \pi/2\bigr)\\
 &= 0
 &&\bigl(\because\ \blkref{def_real_difference}\ \text{の加法の逆元}\ z + (-z) = 0\ (z \to \pi/2)\bigr)
 \end{aligned}`),
@@ -1799,7 +1660,6 @@ t
         "2026-11-15（Lean の通しの証明のゴールラインの確認）: 0 < π/2 の鎖の根拠「x < y, c > 0 ⇒ x/c < y/c」は順序体の公理ではなく導いた事実だったので、準備に 0 < 2^{-1}（正の数の逆数は正）を置き、鎖を 0 < π·2^{-1}（正の数どうしの積は正）= π/2（def_real_quotient を右辺から左辺へ）の 2 行に替えた（1 行目の 0 = 0/2 は要らなくなったので外した）。−π/2 < 0 の鎖の a + 0 = a・順序と加法の両立に set_and_algebra_notation の参照を付け、「−a + a = 0」の 1 行を加法の可換則と def_real_difference の加法の逆元の 2 行に割った。鎖の両端と主張は不変。",
         "2026-11-15（Lean の通しの証明のゴールラインの確認）: 準備の 2 ≠ 0・0 < 2 と「ℝ で正の数の逆数は正」の名前だけの根拠を、2 を def_real_two の 1 + 1 と明記したうえで real_two_is_nonzero・real_zero_less_than_two・新しく足した主張 real_inverse_of_positive_is_positive（a → 2）の参照に替えた。準備の結論 0 < 2^{-1} と鎖・主張は不変。",
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: −π/2 < 0 の鎖の 1 行目で、ℝ の加法の単位元を set_and_algebra_notation で引く根拠が、使った式 −π/2 + 0 = −π/2 を参照の後ろに置き、形と代入を書いていなかったので、000_calculation_formulae_20_29.ts の同じ行と同じ「0 は ℝ の加法の単位元 形 (代入)（参照）」の並びにした（x + 0 = x の x → −π/2 を右辺から左辺へ）。式・鎖の両端・段数は不変。SageMath の検算 check_unit_rows_cite_set_and_algebra_notation.sage を足した。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」のうち順序の (a) の左から足す形）: −π/2 < 0 の鎖は、左から足す形 x < y ⇒ c + x < c + y を「ℝ の順序と加法の両立（ℝ は順序体 set_and_algebra_notation）」として名前だけで引いていた（set_and_algebra_notation の両立は ≤ の右から足す形だけ）。1 行目を加法の単位元 0 + x = x（x → −π/2）を右辺から左辺へ当てる −π/2 = 0 + (−π/2) にし、不等号の行を real_less_than_preserved_by_adding_on_right（x → 0, y → π/2, c → −π/2）で 0 + (−π/2) < π/2 + (−π/2) とした。これで加法の可換律の行が要らなくなった（4 行が 3 行）。鎖の両端と主張は不変。数値検証: sagemath/check/zero_in_closed_interval_from_minus_half_pi_to_half_pi/",
       ],
     },
   },
@@ -2592,40 +2452,20 @@ c_0
         " で割って ",
         math(String.raw`0 \leq \tfrac{\theta}{2} \leq \tfrac{\pi}{2}`),
         " である。また ",
-        ref("real_zero_less_than_two"),
+        ref("pi_is_positive"),
         " の ",
-        math(String.raw`0 < 2`),
+        math(String.raw`0 < \pi`),
         " と ",
-        ref("def_real_strict_order"),
-        " より ",
-        math(String.raw`0 < 2`),
-        " は ",
-        math(String.raw`0 \neq 2`),
-        " を含むので ",
-        math(String.raw`2 \neq 0`),
-        " であり、",
-        ref("def_real_quotient"),
-        " の乗法の逆元 ",
-        math(String.raw`2^{-1} \in \mathbb{R}`),
-        "（",
-        math(String.raw`z \to 2`),
-        "）がある。",
-        ref("real_inverse_of_positive_is_positive"),
-        "（",
-        math(String.raw`a \to 2`),
-        "）より ",
-        math(String.raw`0 < 2^{-1}`),
-        " である。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0
-&< \pi\cdot 2^{-1}
-&&\bigl(\because\ \blkref{pi_is_positive}\ \text{の}\ 0 < \pi\ \text{と上の}\ 0 < 2^{-1}\ \text{に}\ \blkref{real_product_of_positives_is_positive}\ (a \to \pi,\ b \to 2^{-1})\bigr)\\
-&= \frac{\pi}{2}
-&&\bigl(\because\ \blkref{def_real_quotient}\ (y \to \pi,\ z \to 2)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph([
-        "これから次を得る。",
+        math(String.raw`0 < \tfrac{1}{2}`),
+        "（有理数の大小比較）から、",
+        math(String.raw`\mathbb{R}`),
+        " で正の数どうしの積は正（",
+        math(String.raw`\mathbb{R}`),
+        " は順序体 ",
+        ref("set_and_algebra_notation"),
+        "）なので ",
+        math(String.raw`0 < \tfrac{\pi}{2}`),
+        " である。これから次を得る。",
       ]),
       displayMath(String.raw`\begin{aligned}
 \left(\frac{\theta}{2}\right)^2
@@ -2672,7 +2512,6 @@ c_0
     conversion: {
       status: "added",
       notes: [
-        "2026-11-27（Lean の通しの証明のゴールラインの確認）: 準備の 0 < π/2 を、名前だけで引いていた「正の数どうしの積は正（ℝ は順序体）」と「0 < 1/2（有理数の大小比較）」から、real_zero_less_than_two・def_real_strict_order・real_inverse_of_positive_is_positive で 0 < 2^{-1}、pi_is_positive と real_product_of_positives_is_positive で 0 < π·2^{-1}、def_real_quotient で π/2 へ戻す鎖にした。値と主張は不変。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認）: 準備に pi_is_positive の 0 < π と 0 < 1/2（正の数どうしの積は正。ℝ は順序体 set_and_algebra_notation）から 0 < π/2 を出す文を置き、鎖の根拠「π/2 > 0」をその参照にした。値と主張は不変。",
         "2026-11-02: 旧 elementary_sine_bounds の主張の第二の行を独立の主張にした。(θ/2)² ≤ π²/4 を準備の鎖にした。",
         "2026-11-16（Lean の通しの証明のゴールラインの確認）: 上からの評価の鎖の最後の行 θ/2 − 0 = θ/2 に根拠が無かったので、real_minus_zero_is_self（a → θ/2）の参照を付けた。式は不変。",
@@ -2709,9 +2548,7 @@ c_0
         math(String.raw`a > 0`),
         " と ",
         math(String.raw`b > 0`),
-        " より、",
-        ref("real_product_of_positives_is_positive"),
-        "（正の実数どうしの積は正）なので ",
+        " より、正の数の積は正なので ",
         math(String.raw`ab > 0`),
         " である。",
         math(String.raw`\log a, \log b \in \mathbb{R}`),
@@ -2780,7 +2617,6 @@ a^{m+1} := a^m\, a`),
       status: "added",
       notes: [
         "2026-11-05: limit_of_log_Z_in_N_row の証明の c^N・2^M（正の実数の冪）を定めるブロックが本文に無かったので足した。def_power_of_complex_number と同じ形（零乗から始める帰納法）にした。",
-        "2026-11-27（Lean の点検の直し、状態台帳の行「ℝ の数・順序・差・商」の冪）: Lean の具体版は mathlib の ℝ の冪 Monoid.npow（npowRec）で、二つの式との一致を Ising2D.real_pow_zero_and_succ（MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionPowerOfRealNumber.lean。rfl）で示す。",
       ],
     },
   },
@@ -2866,7 +2702,7 @@ a^{m+1} := a^m \cdot_{\mathbb{Z}} a`),
 &= 2_{\mathbb{Z}}^{\,M} \cdot_{\mathbb{Z}} (1_{\mathbb{Z}} +_{\mathbb{Z}} 1_{\mathbb{Z}})
   &&\bigl(\because\ \blkref{def_power_of_integer}\ \text{の}\ 2_{\mathbb{Z}} := 1_{\mathbb{Z}} +_{\mathbb{Z}} 1_{\mathbb{Z}}\bigr)\\
 &= 2_{\mathbb{Z}}^{\,M} \cdot_{\mathbb{Z}} 1_{\mathbb{Z}} +_{\mathbb{Z}} 2_{\mathbb{Z}}^{\,M} \cdot_{\mathbb{Z}} 1_{\mathbb{Z}}
-  &&\bigl(\because\ \mathbb{Z}\ \text{の分配律}\bigr)\\
+  &&\bigl(\because\ \mathbb{Z}\ \text{の分配法則}\bigr)\\
 &= 2_{\mathbb{Z}}^{\,M} +_{\mathbb{Z}} 2_{\mathbb{Z}}^{\,M}
   &&\bigl(\because\ 1_{\mathbb{Z}}\ \text{は}\ \mathbb{Z}\ \text{の乗法の単位元}\ x \cdot_{\mathbb{Z}} 1_{\mathbb{Z}} = x\ (x \to 2_{\mathbb{Z}}^{\,M})\ \text{（}\blkref{set_and_algebra_notation}\text{）}\text{を 2 箇所へ}\bigr)\\
 &\geq 1_{\mathbb{Z}} +_{\mathbb{Z}} 2_{\mathbb{Z}}^{\,M}
@@ -2913,10 +2749,8 @@ a^{m+1} := a^m \cdot_{\mathbb{Z}} a`),
         "）、右辺の ",
         math(String.raw`2_{\mathbb{R}}^{\,M} \in \mathbb{R}`),
         " は ",
-        math(String.raw`2_{\mathbb{R}}`),
-        "（",
-        ref("def_real_two"),
-        "）の ",
+        math(String.raw`2_{\mathbb{R}} := 1_{\mathbb{R}} +_{\mathbb{R}} 1_{\mathbb{R}}`),
+        " の ",
         ref("def_power_of_real_number"),
         " の冪、",
         math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}`),
@@ -2957,7 +2791,7 @@ a^{m+1} := a^m \cdot_{\mathbb{Z}} a`),
 &= \iota_{\mathbb{Z}\to\mathbb{R}}\bigl(2_{\mathbb{Z}}^{\,M} \cdot_{\mathbb{Z}} (1_{\mathbb{Z}} +_{\mathbb{Z}} 1_{\mathbb{Z}})\bigr)
   &&\bigl(\because\ \blkref{def_power_of_integer}\ \text{の}\ 2_{\mathbb{Z}} := 1_{\mathbb{Z}} +_{\mathbb{Z}} 1_{\mathbb{Z}}\bigr)\\
 &= \iota_{\mathbb{Z}\to\mathbb{R}}\bigl(2_{\mathbb{Z}}^{\,M} \cdot_{\mathbb{Z}} 1_{\mathbb{Z}} +_{\mathbb{Z}} 2_{\mathbb{Z}}^{\,M} \cdot_{\mathbb{Z}} 1_{\mathbb{Z}}\bigr)
-  &&\bigl(\because\ \mathbb{Z}\ \text{の分配律}\bigr)\\
+  &&\bigl(\because\ \mathbb{Z}\ \text{の分配法則}\bigr)\\
 &= \iota_{\mathbb{Z}\to\mathbb{R}}\bigl(2_{\mathbb{Z}}^{\,M} +_{\mathbb{Z}} 2_{\mathbb{Z}}^{\,M}\bigr)
   &&\bigl(\because\ 1_{\mathbb{Z}}\ \text{は}\ \mathbb{Z}\ \text{の乗法の単位元}\ x \cdot_{\mathbb{Z}} 1_{\mathbb{Z}} = x\ (x \to 2_{\mathbb{Z}}^{\,M})\ \text{（}\blkref{set_and_algebra_notation}\text{）}\text{を 2 箇所へ}\bigr)\\
 &= \iota_{\mathbb{Z}\to\mathbb{R}}\bigl(2_{\mathbb{Z}}^{\,M}\bigr) +_{\mathbb{R}} \iota_{\mathbb{Z}\to\mathbb{R}}\bigl(2_{\mathbb{Z}}^{\,M}\bigr)
@@ -2967,9 +2801,9 @@ a^{m+1} := a^m \cdot_{\mathbb{Z}} a`),
 &= 2_{\mathbb{R}}^{\,M}\, 1_{\mathbb{R}} +_{\mathbb{R}} 2_{\mathbb{R}}^{\,M}\, 1_{\mathbb{R}}
   &&\bigl(\because\ 1_{\mathbb{R}}\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元}\ x\, 1_{\mathbb{R}} = x\ (x \to 2_{\mathbb{R}}^{\,M})\ \text{（}\blkref{set_and_algebra_notation}\text{）}\text{を 2 箇所へ右辺から左辺へ}\bigr)\\
 &= 2_{\mathbb{R}}^{\,M}\,(1_{\mathbb{R}} +_{\mathbb{R}} 1_{\mathbb{R}})
-  &&\bigl(\because\ \mathbb{R}\ \text{の分配律}\bigr)\\
+  &&\bigl(\because\ \mathbb{R}\ \text{の分配法則}\bigr)\\
 &= 2_{\mathbb{R}}^{\,M}\, 2_{\mathbb{R}}
-  &&\bigl(\because\ \blkref{def_real_two}\ \text{を右辺から左辺へ}\bigr)\\
+  &&\bigl(\because\ 2_{\mathbb{R}} := 1_{\mathbb{R}} +_{\mathbb{R}} 1_{\mathbb{R}}\bigr)\\
 &= 2_{\mathbb{R}}^{\,M+1}
   &&\bigl(\because\ \blkref{def_power_of_real_number}\ \text{の}\ a^{m+1} := a^m\, a\ (a \to 2_{\mathbb{R}},\ m \to M)\ \text{を右辺から左辺へ}\bigr)
 \end{aligned}`),
@@ -3161,7 +2995,7 @@ a^1
 &= \iota_{\mathbb{Z}\to\mathbb{R}}(n)\,\log a + 1_{\mathbb{R}}\cdot\log a
 &&\bigl(\because\ 1_{\mathbb{R}}\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元}\ 1_{\mathbb{R}}\cdot x = x\ (x \to \log a)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\text{を右辺から左辺へ}\bigr)\\
 &= \bigl(\iota_{\mathbb{Z}\to\mathbb{R}}(n) +_{\mathbb{R}} 1_{\mathbb{R}}\bigr)\log a
-&&(\because\ \mathbb{R}\ \text{の分配律})\\
+&&(\because\ \mathbb{R}\ \text{の分配法則})\\
 &= \iota_{\mathbb{Z}\to\mathbb{R}}(n +_{\mathbb{Z}} 1_{\mathbb{Z}})\,\log a
 &&(\because\ \blkref{inclusion_zz_to_rr}\ \text{の}\ \iota_{\mathbb{Z}\to\mathbb{R}}(n +_{\mathbb{Z}} 1_{\mathbb{Z}}) := \iota_{\mathbb{Z}\to\mathbb{R}}(n) +_{\mathbb{R}} 1_{\mathbb{R}}\ \text{を右辺から左辺へ})
 \end{aligned}`),
@@ -3490,174 +3324,19 @@ y + s
         math(String.raw`q(\theta) := \dfrac{\theta}{2\delta} \in \mathbb{R}`),
         "、",
         math(String.raw`F(\theta) := 2\,\mathrm{arcsinh}(q(\theta)) \in \mathbb{R}`),
-        " と置く。",
-      ]),
-      paragraph([
-        "仮定の ",
-        math(String.raw`0 < \delta`),
-        " から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0
-&< \delta\,\delta
-&&\bigl(\because\ \text{仮定の}\ 0 < \delta\ \text{に}\ \blkref{real_product_of_positives_is_positive}\ (a \to \delta,\ b \to \delta)\bigr)\\
-&= \delta^2
-&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to \delta)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph([
-        "であり、同じ仮定から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 < \delta
-&\Longrightarrow 0 \leq \delta\ \wedge\ 0 \neq \delta
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to \delta)\bigr)\\
-&\Longrightarrow 0 \neq \delta
-&&(\because\ \text{論理積の後半})\\
-&\Longrightarrow \delta \neq 0
-&&\bigl(\because\ \text{等号の対称律}\ x = y \Rightarrow y = x\ (x \to \delta,\ y \to 0)\ \text{の対偶}\bigr)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-0 < \delta
-&\Longrightarrow 0 < \delta^{-1}
-&&\bigl(\because\ \blkref{real_inverse_of_positive_is_positive}\ (a \to \delta)\bigr)\\
-&\Longrightarrow 0 \leq \delta^{-1}\ \wedge\ 0 \neq \delta^{-1}
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to \delta^{-1})\bigr)\\
-&\Longrightarrow 0 \leq \delta^{-1}
-&&(\because\ \text{論理積の前半})
-\end{aligned}`),
-      paragraph([
-        "である。有理数の大小比較の ",
-        math(String.raw`0 < 4`),
-        " から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 < 4
-&\Longrightarrow 0 \leq 4\ \wedge\ 0 \neq 4
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to 4)\bigr)\\
-&\Longrightarrow 0 \neq 4
-&&(\because\ \text{論理積の後半})\\
-&\Longrightarrow 4 \neq 0
-&&\bigl(\because\ \text{等号の対称律}\ x = y \Rightarrow y = x\ (x \to 4,\ y \to 0)\ \text{の対偶}\bigr)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-0 < 4
-&\Longrightarrow 0 < 4^{-1}
-&&\bigl(\because\ \blkref{real_inverse_of_positive_is_positive}\ (a \to 4)\bigr)\\
-&\Longrightarrow 0 \leq 4^{-1}\ \wedge\ 0 \neq 4^{-1}
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to 4^{-1})\bigr)\\
-&\Longrightarrow 0 \leq 4^{-1}
-&&(\because\ \text{論理積の前半})
-\end{aligned}`),
-      paragraph([
-        "である。",
-        ref("real_square_is_nonnegative"),
-        "（",
-        math(String.raw`r \to \theta`),
-        "）の ",
-        math(String.raw`0 \leq \theta^2`),
-        " と上の ",
-        math(String.raw`0 \leq 4^{-1}`),
-        " から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 \leq \theta^2\ \wedge\ 0 \leq 4^{-1}
-&\Longrightarrow 0 \leq \theta^2\cdot 4^{-1}
-&&\bigl(\because\ \mathbb{R}\ \text{の順序と乗法の両立}\ (x \to \theta^2,\ y \to 4^{-1})\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&\Longrightarrow 0 \leq \theta^2/4
-&&\bigl(\because\ \blkref{def_real_quotient}\ (y \to \theta^2,\ z \to 4)\ \text{を右辺から左辺へ。}4 \neq 0\bigr)
-\end{aligned}`),
-      paragraph([
-        "である。これから",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\delta^2
-&= 0 + \delta^2
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to \delta^2)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&\leq \theta^2/4 + \delta^2
-&&\bigl(\because\ 0 \leq \theta^2/4\ \text{に}\ \mathbb{R}\ \text{の順序と加法の両立}\ x \le y \Rightarrow x + t \le y + t\ (x \to 0,\ y \to \theta^2/4,\ t \to \delta^2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \delta^2 + \theta^2/4
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ (x \to \theta^2/4,\ y \to \delta^2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
-\end{aligned}`),
-      paragraph([
-        "である。上の ",
-        math(String.raw`0 < \delta^2`),
-        " から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 < \delta^2
-&\Longrightarrow 0 \leq \delta^2\ \wedge\ 0 \neq \delta^2
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to \delta^2)\bigr)
-\end{aligned}`),
-      paragraph([
-        "であり、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 \leq \delta^2\ \wedge\ \delta^2 \leq \delta^2 + \theta^2/4
-&\Longrightarrow 0 \leq \delta^2 + \theta^2/4
-&&\bigl(\because\ \mathbb{R}\ \text{の順序の推移律}\ (x \to 0,\ y \to \delta^2,\ t \to \delta^2 + \theta^2/4)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
-\end{aligned}`),
-      paragraph([
-        "であり、",
-        math(String.raw`0 = \delta^2 + \theta^2/4`),
-        " と仮定すると",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 = \delta^2 + \theta^2/4
-&\Longrightarrow \delta^2 \leq 0
-&&\bigl(\because\ \text{上の}\ \delta^2 \leq \delta^2 + \theta^2/4\ \text{の右辺に代入}\bigr)\\
-&\Longrightarrow \delta^2 \leq 0\ \wedge\ 0 \leq \delta^2
-&&\bigl(\because\ \text{上の}\ 0 \leq \delta^2\bigr)\\
-&\Longrightarrow \delta^2 = 0
-&&\bigl(\because\ \mathbb{R}\ \text{の順序の反対称律}\ (x \to \delta^2,\ y \to 0)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&\Longrightarrow 0 = \delta^2
-&&\bigl(\because\ \text{等号の対称律}\ (x \to \delta^2,\ y \to 0)\bigr)
-\end{aligned}`),
-      paragraph([
-        "となり、上の ",
-        math(String.raw`0 \neq \delta^2`),
-        " に反する。よって ",
-        math(String.raw`0 \neq \delta^2 + \theta^2/4`),
-        " であり、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 \leq \delta^2 + \theta^2/4\ \wedge\ 0 \neq \delta^2 + \theta^2/4
-&\Longrightarrow 0 < \delta^2 + \theta^2/4
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to \delta^2 + \theta^2/4)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph([
-        "である。",
-        math(String.raw`0 \leq \delta^2 + \theta^2/4`),
-        " なので、",
-        ref("definition_of_sqrt_r_positive"),
-        " の平方根で ",
+        "、",
         math(String.raw`W(\theta) := \sqrt{\delta^2 + \theta^2/4} \in \mathbb{R}_{\geq 0}`),
-        " と置く。上の ",
-        math(String.raw`0 < \delta^2 + \theta^2/4`),
-        " から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 < \delta^2 + \theta^2/4
-&\Longrightarrow 0 < W(\theta)
-&&\bigl(\because\ \blkref{sqrt_of_positive_real_is_positive}\ (x \to \delta^2 + \theta^2/4)\ \text{と}\ W\ \text{の置き方}\bigr)\\
-&\Longrightarrow 0 \leq W(\theta)\ \wedge\ 0 \neq W(\theta)
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to W(\theta))\bigr)\\
-&\Longrightarrow 0 \leq W(\theta)\ \wedge\ W(\theta) \neq 0
-&&\bigl(\because\ \text{等号の対称律}\ x = y \Rightarrow y = x\ (x \to W(\theta),\ y \to 0)\ \text{の対偶を後半に}\bigr)
-\end{aligned}`),
-      paragraph([
-        "である。この前半と上の ",
-        math(String.raw`0 \leq \delta^{-1}`),
-        " から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 \leq W(\theta)\ \wedge\ 0 \leq \delta^{-1}
-&\Longrightarrow 0 \leq W(\theta)\cdot\delta^{-1}
-&&\bigl(\because\ \mathbb{R}\ \text{の順序と乗法の両立}\ (0 \leq x\ \wedge\ 0 \leq y) \Rightarrow 0 \leq x\cdot y\ (x \to W(\theta),\ y \to \delta^{-1})\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&\Longrightarrow 0 \leq \frac{W(\theta)}{\delta}
-&&\bigl(\because\ \blkref{def_real_quotient}\ (y \to W(\theta),\ z \to \delta)\ \text{を右辺から左辺へ。}\delta \neq 0\bigr)
-\end{aligned}`),
-      paragraph([
-        "であり",
+        " と置く。",
+        math(String.raw`\delta^2 + \theta^2/4 \geq \delta^2 > 0`),
+        " と ",
+        math(String.raw`W(\theta)^2 = \delta^2 + \theta^2/4`),
+        " より ",
+        math(String.raw`W(\theta) \neq 0`),
+        "、したがって ",
+        math(String.raw`W(\theta) > 0`),
+        " である。",
+        math(String.raw`\tfrac{W(\theta)}{\delta} \geq 0`),
+        " であり",
       ]),
       displayMath(String.raw`\begin{aligned}
 \left(\frac{W(\theta)}{\delta}\right)^2
@@ -3700,17 +3379,13 @@ F'(\theta)
 \end{aligned}`),
       paragraph([
         math(String.raw`W`),
-        " は平方根と微分可能な関数 ",
-        math(String.raw`\theta \mapsto \delta^2 + \theta^2/4`),
-        " の合成で、上の ",
-        math(String.raw`0 < \delta^2 + \theta^2/4`),
-        " からこの関数は ",
+        " は平方根と ",
         math(String.raw`\mathbb{R}_{>0}`),
-        " に値をとるので微分可能で（微分の公式の平方根と合成）、",
+        " に値をとる微分可能な関数 ",
+        math(String.raw`\theta \mapsto \delta^2 + \theta^2/4`),
+        " の合成なので微分可能で、",
         math(String.raw`F' = \tfrac{1}{W}`),
-        " は上の ",
-        math(String.raw`W(\theta) \neq 0`),
-        " から分母が 0 でない商なので微分可能、したがって連続である（微分の公式）。",
+        " は分母が 0 でない商なので微分可能、したがって連続である（微分の公式）。",
       ]),
       displayMath(String.raw`\begin{aligned}
 F(0)
@@ -3745,9 +3420,6 @@ F(0)
     conversion: {
       status: "added",
       notes: [
-        "2026-11-28（Lean の点検の直し、行「ℝ の数・順序・差・商」の順序の (a)）: 準備が「上の 0 < δ² から δ²+θ²/4 ≥ δ² > 0」と根拠を書かずに述べ、平方根の引数の非負を示す前に W(θ) を置いていた。0 < 4 から 4 ≠ 0 と 0 ≤ 4^{-1}、real_square_is_nonnegative（r → θ。新しく足した主張）と順序と乗法の両立と def_real_quotient で 0 ≤ θ²/4、加法の単位元・順序と加法の両立・加法の交換律で δ² ≤ δ²+θ²/4、def_real_strict_order・順序の推移律・反対称律・等号の対称律で 0 < δ²+θ²/4 を出す鎖にし、W(θ) を置く段をその後へ移した。Lean の具体版 integral_inv_sqrt_pi の sq_nonneg・linarith を同じ鎖にした。",
-        "2026-11-27（Lean の点検の直し、行「ℝ の数・順序・差・商」の順序の (a)）: 準備の根拠を書かずに述べていた δ ≠ 0・W(θ) ≠ 0・W(θ) > 0・W(θ)/δ ≥ 0 を、def_real_strict_order と等号の対称律の対偶で δ ≠ 0、real_inverse_of_positive_is_positive と def_real_strict_order で 0 ≤ δ^{-1}、sqrt_of_positive_real_is_positive（x → δ²+θ²/4）で 0 < W(θ)、def_real_strict_order と対称律の対偶で 0 ≤ W(θ) と W(θ) ≠ 0（W(θ)² = δ²+θ²/4 から W(θ) ≠ 0 を出していた根拠の無い段を置き換えた）、順序と乗法の両立（set_and_algebra_notation）と def_real_quotient で 0 ≤ W(θ)/δ を出す鎖にした。Lean の integral_inv_sqrt_pi の ne_of_gt・W(θ) ≠ 0 の linarith・lt_of_le_of_ne・div_nonneg を同じ鎖にした。値と主張は不変。",
-        "2026-11-27（Lean の点検の直し、行「ℝ の数・順序・差・商」の順序の (a)）: 準備の δ² > 0 を、仮定の 0 < δ に real_product_of_positives_is_positive（a → δ, b → δ）を当てて 0 < δδ、square_of_real_number_is_product（r → δ）を右辺から左辺へ当てて δ² に戻す鎖にした。Lean の integral_inv_sqrt_pi の positivity を同じ鎖にした。値と主張は不変。",
         "2026-11-02: 旧 closed_form_log_integral は (1) の閉じた形、(2) の arcsinh と積分の log 評価、(3) の 3/2 乗の積分の評価を束ねていたので、1 ブロック 1 主張に分け、このブロックには (1) だけを残した。" +
           "旧証明の √((θ²+4δ²)/(4δ²)) = √(θ²+4δ²)/(2δ) は平方根の商の規則を定めるブロックが本文に無いので、平方根の一意性から √(q²+1) = W/δ を示す形に改め、F(0) = 0 と F' の連続性を書いた。",
         "2026-11-08（Lean の通しの証明のゴールラインの確認）: F(0) の鎖の √1 = 1 の行の名前だけの根拠を sqrt_of_real_one_is_one の参照にし、準備の文の「同じ一意性と 1 ≥ 0、1^2 = 1 より √1 = 1」を消した（その主張が担う）。値と主張は不変。",
@@ -3845,16 +3517,13 @@ F(0)
       ]),
       displayMath(String.raw`w^{3/2} := w\sqrt{w} \in \mathbb{R}_{>0}`),
       paragraph([
-        "と定める。値は正である。",
-        "なぜなら、",
+        "と定める。値が正であるのは、",
         math(String.raw`\sqrt{w} \geq 0`),
         " と ",
         math(String.raw`(\sqrt{w})^2 = w > 0`),
         " より ",
         math(String.raw`\sqrt{w} > 0`),
-        " であり、",
-        ref("real_product_of_positives_is_positive"),
-        "（正の実数どうしの積は正）が成り立つからである。",
+        " であり、正の数の積は正だからである。",
         math(String.raw`\mathbb{R}`),
         " を使うのは、平方根の値が実数だからである。",
       ]),
@@ -3895,200 +3564,22 @@ F(0)
         "準備。",
         math(String.raw`\theta \in [0,\pi]`),
         " について ",
-        math(String.raw`w(\theta) := \delta^2 + a^2\theta^2/4 \in \mathbb{R}`),
+        math(String.raw`w(\theta) := \delta^2 + a^2\theta^2/4`),
+        "、",
+        math(String.raw`r(\theta) := \sqrt{w(\theta)}`),
+        "、",
+        math(String.raw`G(\theta) := \dfrac{\theta}{\delta^2\,r(\theta)}`),
         " と置く。",
-      ]),
-      paragraph([
-        "仮定の ",
-        math(String.raw`0 < \delta`),
-        " から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0
-&< \delta\,\delta
-&&\bigl(\because\ \text{仮定の}\ 0 < \delta\ \text{に}\ \blkref{real_product_of_positives_is_positive}\ (a \to \delta,\ b \to \delta)\bigr)\\
-&= \delta^2
-&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to \delta)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph([
-        "である。有理数の大小比較の ",
-        math(String.raw`0 < 4`),
-        " から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 < 4
-&\Longrightarrow 0 \leq 4\ \wedge\ 0 \neq 4
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to 4)\bigr)\\
-&\Longrightarrow 0 \neq 4
-&&(\because\ \text{論理積の後半})\\
-&\Longrightarrow 4 \neq 0
-&&\bigl(\because\ \text{等号の対称律}\ x = y \Rightarrow y = x\ (x \to 4,\ y \to 0)\ \text{の対偶}\bigr)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-0 < 4
-&\Longrightarrow 0 < 4^{-1}
-&&\bigl(\because\ \blkref{real_inverse_of_positive_is_positive}\ (a \to 4)\bigr)\\
-&\Longrightarrow 0 \leq 4^{-1}\ \wedge\ 0 \neq 4^{-1}
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to 4^{-1})\bigr)\\
-&\Longrightarrow 0 \leq 4^{-1}
-&&(\because\ \text{論理積の前半})
-\end{aligned}`),
-      paragraph([
-        "である。",
-        ref("real_square_is_nonnegative"),
-        "（",
-        math(String.raw`r \to a`),
-        " と ",
-        math(String.raw`r \to \theta`),
-        "）の ",
-        math(String.raw`0 \leq a^2`),
-        "・",
-        math(String.raw`0 \leq \theta^2`),
-        " と上の ",
-        math(String.raw`0 \leq 4^{-1}`),
-        " から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 \leq a^2\ \wedge\ 0 \leq \theta^2
-&\Longrightarrow 0 \leq a^2\theta^2
-&&\bigl(\because\ \mathbb{R}\ \text{の順序と乗法の両立}\ (x \to a^2,\ y \to \theta^2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&\Longrightarrow 0 \leq a^2\theta^2\cdot 4^{-1}
-&&\bigl(\because\ \text{上の}\ 0 \leq 4^{-1}\ \text{と}\ \mathbb{R}\ \text{の順序と乗法の両立}\ (x \to a^2\theta^2,\ y \to 4^{-1})\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&\Longrightarrow 0 \leq a^2\theta^2/4
-&&\bigl(\because\ \blkref{def_real_quotient}\ (y \to a^2\theta^2,\ z \to 4)\ \text{を右辺から左辺へ。}4 \neq 0\bigr)
-\end{aligned}`),
-      paragraph([
-        "である。これから",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\delta^2
-&= 0 + \delta^2
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to \delta^2)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&\leq a^2\theta^2/4 + \delta^2
-&&\bigl(\because\ 0 \leq a^2\theta^2/4\ \text{に}\ \mathbb{R}\ \text{の順序と加法の両立}\ x \le y \Rightarrow x + t \le y + t\ (x \to 0,\ y \to a^2\theta^2/4,\ t \to \delta^2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \delta^2 + a^2\theta^2/4
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ (x \to a^2\theta^2/4,\ y \to \delta^2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= w(\theta)
-&&(\because\ w\ \text{の置き方})
-\end{aligned}`),
-      paragraph([
-        "である。上の ",
-        math(String.raw`0 < \delta^2`),
-        " から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 < \delta^2
-&\Longrightarrow 0 \leq \delta^2\ \wedge\ 0 \neq \delta^2
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to \delta^2)\bigr)
-\end{aligned}`),
-      paragraph([
-        "であり、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 \leq \delta^2\ \wedge\ \delta^2 \leq w(\theta)
-&\Longrightarrow 0 \leq w(\theta)
-&&\bigl(\because\ \mathbb{R}\ \text{の順序の推移律}\ (x \to 0,\ y \to \delta^2,\ t \to w(\theta))\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
-\end{aligned}`),
-      paragraph([
-        "であり、",
-        math(String.raw`0 = w(\theta)`),
-        " と仮定すると",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 = w(\theta)
-&\Longrightarrow \delta^2 \leq 0
-&&\bigl(\because\ \text{上の}\ \delta^2 \leq w(\theta)\ \text{の右辺に代入}\bigr)\\
-&\Longrightarrow \delta^2 \leq 0\ \wedge\ 0 \leq \delta^2
-&&\bigl(\because\ \text{上の}\ 0 \leq \delta^2\bigr)\\
-&\Longrightarrow \delta^2 = 0
-&&\bigl(\because\ \mathbb{R}\ \text{の順序の反対称律}\ (x \to \delta^2,\ y \to 0)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&\Longrightarrow 0 = \delta^2
-&&\bigl(\because\ \text{等号の対称律}\ (x \to \delta^2,\ y \to 0)\bigr)
-\end{aligned}`),
-      paragraph([
-        "となり、上の ",
-        math(String.raw`0 \neq \delta^2`),
-        " に反する。よって ",
-        math(String.raw`0 \neq w(\theta)`),
-        " であり、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 \leq w(\theta)\ \wedge\ 0 \neq w(\theta)
-&\Longrightarrow 0 < w(\theta)
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to w(\theta))\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph([
-        "である。",
-        math(String.raw`0 \leq w(\theta)`),
+        math(String.raw`w(\theta) \geq \delta^2 > 0`),
         " なので、",
-        ref("definition_of_sqrt_r_positive"),
-        " の平方根で ",
-        math(String.raw`r(\theta) := \sqrt{w(\theta)} \in \mathbb{R}_{\geq 0}`),
-        " と置き、",
+        ref("def_three_halves_power"),
+        " と同じ理由で ",
+        math(String.raw`r(\theta) > 0`),
+        " であり、",
         math(String.raw`r(\theta)^2 = w(\theta)`),
         "（",
         ref("definition_of_sqrt_r_positive"),
-        "）である。上の ",
-        math(String.raw`0 < w(\theta)`),
-        " から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 < w(\theta)
-&\Longrightarrow 0 < r(\theta)
-&&\bigl(\because\ \blkref{sqrt_of_positive_real_is_positive}\ (x \to w(\theta))\ \text{と}\ r\ \text{の置き方}\bigr)
-\end{aligned}`),
-      paragraph([
-        "であり、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 < r(\theta)
-&\Longrightarrow 0 \leq r(\theta)\ \wedge\ 0 \neq r(\theta)
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to r(\theta))\bigr)\\
-&\Longrightarrow 0 \neq r(\theta)
-&&(\because\ \text{論理積の後半})\\
-&\Longrightarrow r(\theta) \neq 0
-&&\bigl(\because\ \text{等号の対称律}\ (x \to r(\theta),\ y \to 0)\ \text{の対偶}\bigr)
-\end{aligned}`),
-      paragraph([
-        "であり、上の ",
-        math(String.raw`0 < r(\theta)`),
-        " から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 < r(\theta)
-&\Longrightarrow 0 < \delta^2\,r(\theta)
-&&\bigl(\because\ \text{上の}\ 0 < \delta^2\ \text{に}\ \blkref{real_product_of_positives_is_positive}\ (a \to \delta^2,\ b \to r(\theta))\bigr)\\
-&\Longrightarrow 0 \leq \delta^2\,r(\theta)\ \wedge\ 0 \neq \delta^2\,r(\theta)
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to \delta^2\,r(\theta))\bigr)\\
-&\Longrightarrow 0 \neq \delta^2\,r(\theta)
-&&(\because\ \text{論理積の後半})\\
-&\Longrightarrow \delta^2\,r(\theta) \neq 0
-&&\bigl(\because\ \text{等号の対称律}\ (x \to \delta^2\,r(\theta),\ y \to 0)\ \text{の対偶}\bigr)
-\end{aligned}`),
-      paragraph([
-        "であり、上の ",
-        math(String.raw`0 < r(\theta)`),
-        " から",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0 < r(\theta)
-&\Longrightarrow 0 < w(\theta)\,r(\theta)
-&&\bigl(\because\ \text{上の}\ 0 < w(\theta)\ \text{に}\ \blkref{real_product_of_positives_is_positive}\ (a \to w(\theta),\ b \to r(\theta))\bigr)\\
-&\Longrightarrow 0 \leq w(\theta)\,r(\theta)\ \wedge\ 0 \neq w(\theta)\,r(\theta)
-&&\bigl(\because\ \blkref{def_real_strict_order}\ (x \to 0,\ y \to w(\theta)\,r(\theta))\bigr)\\
-&\Longrightarrow 0 \neq w(\theta)\,r(\theta)
-&&(\because\ \text{論理積の後半})\\
-&\Longrightarrow w(\theta)\,r(\theta) \neq 0
-&&\bigl(\because\ \text{等号の対称律}\ (x \to w(\theta)\,r(\theta),\ y \to 0)\ \text{の対偶}\bigr)
-\end{aligned}`),
-      paragraph([
-        "である。",
-        math(String.raw`\delta^2\,r(\theta) \neq 0`),
-        " なので ",
-        math(String.raw`G(\theta) := \dfrac{\theta}{\delta^2\,r(\theta)} \in \mathbb{R}`),
-        " と置く（",
-        ref("def_real_quotient"),
-        "）。",
+        "）である。",
         ref("remark_real_analysis_facts_R3_R4"),
         " の微分の公式（定数倍・積・和・平方根・合成・商）より ",
         math(String.raw`w, r, G`),
@@ -4104,7 +3595,7 @@ w'(\theta)
       displayMath(String.raw`\begin{aligned}
 r'(\theta)
 &= \frac{1}{2\sqrt{w(\theta)}}\,w'(\theta)
-&&(\because\ \text{微分の公式の平方根と合成。上の}\ 0 < w(\theta)\ \text{から}\ w\ \text{は}\ \mathbb{R}_{>0}\ \text{に値をとる})\\
+&&(\because\ \text{微分の公式の平方根と合成。}w(\theta) > 0)\\
 &= \frac{1}{2\,r(\theta)}\cdot\frac{a^2\theta}{2}
 &&(\because\ r\ \text{の置き方と}\ w'(\theta) = \tfrac{a^2\theta}{2})\\
 &= \frac{a^2\theta}{4\,r(\theta)}
@@ -4113,7 +3604,7 @@ r'(\theta)
       displayMath(String.raw`\begin{aligned}
 G'(\theta)
 &= \frac{1\cdot\delta^2 r(\theta) - \theta\cdot\delta^2 r'(\theta)}{\left(\delta^2 r(\theta)\right)^2}
-&&(\because\ \text{微分の公式の商と定数倍。上の}\ \delta^2 r(\theta) \neq 0)\\
+&&(\because\ \text{微分の公式の商と定数倍。}\delta^2 r(\theta) \neq 0)\\
 &= \frac{\delta^2 r(\theta) - \theta\cdot\delta^2\,\dfrac{a^2\theta}{4\,r(\theta)}}{\left(\delta^2 r(\theta)\right)^2}
 &&(\because\ r'(\theta) = \tfrac{a^2\theta}{4 r(\theta)})\\
 &= \frac{\delta^2 r(\theta) - \delta^2\,\dfrac{a^2\theta^2}{4\,r(\theta)}}{\delta^4\,r(\theta)^2}
@@ -4132,34 +3623,22 @@ G'(\theta)
 &&(\because\ \blkref{def_three_halves_power})
 \end{aligned}`),
       paragraph([
-        math(String.raw`G'(\theta) = \tfrac{1}{w(\theta)\,r(\theta)}`),
-        "（",
-        ref("def_three_halves_power"),
-        " と ",
-        math(String.raw`r`),
-        " の置き方）の分母 ",
-        math(String.raw`\theta \mapsto w(\theta)\,r(\theta)`),
-        " は微分可能な関数の積なので微分可能で（微分の公式の積）、上の ",
-        math(String.raw`w(\theta)\,r(\theta) \neq 0`),
-        " から ",
         math(String.raw`G'`),
-        " は分母が 0 でない微分可能な関数の商なので微分可能、したがって連続である（微分の公式の商）。",
+        " は分母が 0 でない微分可能な関数の商なので微分可能、したがって連続である（微分の公式）。",
         ref("pi_is_positive"),
         " の ",
         math(String.raw`0 < \pi`),
         " と仮定の ",
         math(String.raw`0 < a`),
         " から、",
-        ref("real_product_of_positives_is_positive"),
-        "（正の実数どうしの積は正）なので ",
+        math(String.raw`\mathbb{R}`),
+        " で正の数どうしの積は正（",
+        math(String.raw`\mathbb{R}`),
+        " は順序体 ",
+        ref("set_and_algebra_notation"),
+        "）なので ",
         math(String.raw`0 < a\pi`),
-        "、",
-        ref("def_real_strict_order"),
-        " より ",
-        math(String.raw`0 < a\pi`),
-        " は ",
-        math(String.raw`0 \neq a\pi`),
-        " を含むので ",
+        "、したがって ",
         math(String.raw`a\pi \neq 0`),
         " である。",
         math(String.raw`0 < a\pi`),
@@ -4173,64 +3652,25 @@ G'(\theta)
         math(String.raw`0 < r(\pi)`),
         " から同じ理由で ",
         math(String.raw`0 < a\pi\,r(\pi)`),
-        " である。",
-        ref("def_real_strict_order"),
-        " より ",
-        math(String.raw`0 < a\pi\,r(\pi)`),
-        " は ",
-        math(String.raw`0 \neq a\pi\,r(\pi)`),
-        " を含むので ",
-        math(String.raw`a\pi\,r(\pi) \neq 0`),
-        " であり、",
-        ref("def_real_quotient"),
-        " の乗法の逆元 ",
-        math(String.raw`\left(a\pi\,r(\pi)\right)^{-1} \in \mathbb{R}`),
-        "（",
-        math(String.raw`z \to a\pi\,r(\pi)`),
-        "）がある。",
-        ref("real_inverse_of_positive_is_positive"),
-        "（",
-        math(String.raw`a \to a\pi\,r(\pi)`),
-        "）より ",
-        math(String.raw`0 < \left(a\pi\,r(\pi)\right)^{-1}`),
-        " である。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0
-&< 2\cdot\left(a\pi\,r(\pi)\right)^{-1}
-&&\bigl(\because\ \blkref{real_zero_less_than_two}\ \text{の}\ 0 < 2\ \text{と上の}\ 0 < \left(a\pi\,r(\pi)\right)^{-1}\ \text{に}\ \blkref{real_product_of_positives_is_positive}\ (a \to 2,\ b \to \left(a\pi\,r(\pi)\right)^{-1})\bigr)\\
-&= \frac{2}{a\pi\,r(\pi)}
-&&\bigl(\because\ \blkref{def_real_quotient}\ (y \to 2,\ z \to a\pi\,r(\pi))\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph([
-        "準備の ",
+        "、",
+        math(String.raw`\mathbb{R}`),
+        " で正の数の逆数は正（同じく順序体）なので ",
+        math(String.raw`0 < \tfrac{1}{a\pi\,r(\pi)}`),
+        "、これと ",
+        math(String.raw`0 < 2`),
+        " の積で ",
+        math(String.raw`0 < \tfrac{2}{a\pi\,r(\pi)}`),
+        " である。仮定の ",
+        math(String.raw`0 < \delta`),
+        " から同じ理由で ",
         math(String.raw`0 < \delta^2`),
-        " について、",
-        ref("def_real_strict_order"),
-        " より同じく ",
-        math(String.raw`\delta^2 \neq 0`),
-        " であり、",
-        ref("def_real_quotient"),
-        " の乗法の逆元 ",
-        math(String.raw`\left(\delta^2\right)^{-1} \in \mathbb{R}`),
-        "（",
-        math(String.raw`z \to \delta^2`),
-        "）がある。",
-        ref("real_inverse_of_positive_is_positive"),
-        "（",
-        math(String.raw`a \to \delta^2`),
-        "）より ",
-        math(String.raw`0 < \left(\delta^2\right)^{-1}`),
+        "、逆数をとって ",
+        math(String.raw`0 < \tfrac{1}{\delta^2}`),
+        "、これと ",
+        math(String.raw`0 < \pi`),
+        " の積で ",
+        math(String.raw`0 < \tfrac{\pi}{\delta^2}`),
         " である。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0
-&< \pi\cdot\left(\delta^2\right)^{-1}
-&&\bigl(\because\ \blkref{pi_is_positive}\ \text{の}\ 0 < \pi\ \text{と上の}\ 0 < \left(\delta^2\right)^{-1}\ \text{に}\ \blkref{real_product_of_positives_is_positive}\ (a \to \pi,\ b \to \left(\delta^2\right)^{-1})\bigr)\\
-&= \frac{\pi}{\delta^2}
-&&\bigl(\because\ \blkref{def_real_quotient}\ (y \to \pi,\ z \to \delta^2)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph([
         math(String.raw`r(\pi) \leq \tfrac{a\pi}{2}`),
         " と仮定すると",
       ]),
@@ -4280,10 +3720,7 @@ r(\pi)^2
     conversion: {
       status: "added",
       notes: [
-        "2026-11-28（Lean の点検の直し、行「ℝ の数・順序・差・商」の順序の (a)）: 準備が「上の 0 < δ² から w(θ) ≥ δ² > 0」「def_three_halves_power と同じ理由で r(θ) > 0」と根拠を書かずに述べ、G' の鎖が δ² r(θ) ≠ 0 を根拠なしに使い、平方根の引数の非負と分母の非零を示す前に r(θ)・G(θ) を置いていた。0 < 4 から 4 ≠ 0 と 0 ≤ 4^{-1}、real_square_is_nonnegative（r → a, r → θ）と順序と乗法の両立と def_real_quotient で 0 ≤ a²θ²/4、加法の単位元・順序と加法の両立・加法の交換律で δ² ≤ w(θ)、def_real_strict_order・順序の推移律・反対称律・等号の対称律で 0 < w(θ)、sqrt_of_positive_real_is_positive（x → w(θ)）で 0 < r(θ)、def_real_strict_order と対称律の対偶で r(θ) ≠ 0、real_product_of_positives_is_positive（a → δ², b → r(θ)）と def_real_strict_order と対称律の対偶で δ² r(θ) ≠ 0 を出す鎖にし、r(θ)・G(θ) を置く段をそれぞれの後へ移した。Lean の具体版 integral_inv_pow_three_half_pi の sq_nonneg・linarith・Real.sqrt_nonneg・lt_of_le_of_ne・mul_ne_zero を同じ鎖にした。値と主張は不変。",
-        "2026-11-27（Lean の点検の直し、行「ℝ の数・順序・差・商」の順序の (a)）: 準備の δ² > 0 を、仮定の 0 < δ に real_product_of_positives_is_positive（a → δ, b → δ）を当てて 0 < δδ、square_of_real_number_is_product（r → δ）を右辺から左辺へ当てて δ² に戻す鎖にし、正値性の段の「同じ理由で 0 < δ²」を準備の 0 < δ² への参照に替えた。Lean の integral_inv_pow_three_half_pi の mul_pos・pow_two を同じ鎖にした。値と主張は不変。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認、二回目）: π > 0 から出す aπ > 0・aπ ≠ 0・aπ/2 > 0・2/(aπ r(π)) > 0・π/δ² > 0 を、正の数どうしの積と正の数の逆数は正（ℝ は順序体 set_and_algebra_notation）の段を書いて G' の連続性の後の段落に置き、鎖の根拠 5 か所（δ² > 0 を含む）を「上の」で引く形にした。値と主張は不変。",
-        "2026-11-27（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」の順序の (a) の残り）: 正値性の段の「ℝ で正の数の逆数は正（ℝ は順序体）」と「0 < 2 の積で」「逆数をとって」「0 < π の積で」を、def_real_strict_order で ≠ 0 を出し、real_inverse_of_positive_is_positive で逆元の正値、real_zero_less_than_two・real_product_of_positives_is_positive で積の正値、def_real_quotient で商へ戻す二つの鎖にした。aπ ≠ 0 も def_real_strict_order から出す。Lean の具体版 integral_inv_pow_three_half_pi の one_div_pos・ne_of_gt の段を同じ主張で書き直した。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認）: 散文の「remark_real_analysis_facts_R3_R4 の円周率の数値の評価より π > 0」を pi_is_positive の参照にした。値と主張は不変。",
         "2026-11-02: 旧 closed_form_log_integral (3) を独立の主張にした。3/2 乗を def_three_halves_power で定め、G' の計算を w'・r' の鎖と 1 行 1 操作の鎖に分け、√(δ² + a²π²/4) ≥ aπ/2 を平方根の単調性ではなく背理法の鎖で示した。",
       ],

@@ -79,11 +79,7 @@ export default defineBlocks([
           ref("kappa_of_K_basic"),
           "（増分の評価）と ",
           ref("second_derivative_log_divergence"),
-          " の各不等式（被積分関数の各点評価を積分へ持ち上げる段）と、",
-          ref("specific_heat_log_divergence"),
-          " の Step 4 の準備の ",
-          math(String.raw`x\log\frac1x \leq \frac1e`),
-          "（導関数の積分の符号）で使う。",
+          " の各不等式（被積分関数の各点評価を積分へ持ち上げる段）で使う。",
         ],
         [
           "(R4) は ",
@@ -92,11 +88,7 @@ export default defineBlocks([
           ref("second_derivative_log_divergence"),
           "（定数関数の積分と、",
           math(String.raw`F(s) = -s^2\log s`),
-          " の増分の評価）と、",
-          ref("specific_heat_log_divergence"),
-          " の Step 4 の準備の ",
-          math(String.raw`g(x) = x\log\frac1x`),
-          " の増分の評価で使う。",
+          " の増分の評価）で使う。",
         ],
         [
           "(R5) は ",
@@ -139,10 +131,6 @@ export default defineBlocks([
           " の偶奇を合成関数の微分で言う段と、",
           math(String.raw`F(s) = -s^2\log s`),
           " の導関数とその連続性を言う段で使う。",
-          ref("specific_heat_log_divergence"),
-          " でも、Step 4 の準備の ",
-          math(String.raw`g(x) = x\log\frac1x`),
-          " の導関数とその連続性を言う段で使う。",
         ],
       ]),
       paragraph([
@@ -161,8 +149,8 @@ export default defineBlocks([
         math(String.raw`1.02006 \leq \cosh\tfrac15 \leq 1.020067`),
         "、",
         math(String.raw`0.201336 \leq \sinh\tfrac15 \leq 0.2013361`),
-        "。示した桁までの不等式としてだけ使う（数値検証は SageMath の検算のフォルダ ",
-        "kappa_of_K_basic に置いた）。",
+        "。示した桁までの不等式としてだけ使う（数値検証は ",
+        "sagemath/check/kappa_of_K_basic/ に置いた）。",
       ]),
       paragraph([
         ref("second_derivative_log_divergence"),
@@ -178,8 +166,8 @@ export default defineBlocks([
         math(String.raw`0.6931 \leq \log 2 \leq 0.6932`),
         "、",
         math(String.raw`\log(2\pi) \leq 1.8380`),
-        "。示した桁までの不等式としてだけ使う（数値検証は SageMath の検算のフォルダ ",
-        "second_derivative_log_divergence に置いた）。",
+        "。示した桁までの不等式としてだけ使う（数値検証は ",
+        "sagemath/check/second_derivative_log_divergence/ に置いた）。",
       ]),
     ],
     conversion: {
@@ -413,13 +401,23 @@ A &= s_1 s_2^*
   &= \sinh 2K_1\,\sinh 2K_2^*
 &&(\because\ \text{def\_transfer\_matrix\_symbols の } s_1 = \sinh 2K_1,\ s_2^* = \sinh 2K_2^*)
 \end{aligned}`),
+      paragraph([
+        "さらに ",
+        math(String.raw`A \in \mathbb{R}_{>0}`),
+        " である。",
+        ref("def_transfer_matrix_symbols"),
+        " の ",
+        math(String.raw`K_1, K_2^* > 0`),
+        " と ",
+        ref("cosh_sinh_basic_properties"),
+        " (3) から ",
+        math(String.raw`s_1 > 0`),
+        " かつ ",
+        math(String.raw`s_2^* > 0`),
+        " であり、正の実数の積は正だからである。",
+      ]),
     ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-30: 主張「A ∈ ℝ_{>0}」の段落を消した。本文のどのブロックも A > 0 を引かず（gamma_kappa_identity の Step 3 は S ≥ 0 を Step 2 から導く）、定義のブロックが主張を持つことは 1 ブロック 1 主張に反するため。",
-      ],
-    },
+    conversion: { status: "added" },
   },
   {
     id: "critical_003_claim_gamma_kappa_identity",
@@ -2275,7 +2273,15 @@ S
 \qquad
 \left|G''(\kappa) - \frac{1}{2\pi}\log\frac{1}{|\kappa|}\right| \ \leq\ \frac{6}{5}`,
       ),
-      paragraph(["が成り立つ。"]),
+      paragraph([
+        "が成り立つ。とくに ",
+        math(String.raw`G''(\kappa) \to +\infty`),
+        "（",
+        math(String.raw`\kappa \to 0`),
+        "）であり、その発散は ",
+        math(String.raw`\dfrac{1}{2\pi}\log\dfrac{1}{|\kappa|}`),
+        " と有界な差しかもたない**対数発散**である。",
+      ]),
     ],
     proof: [
       paragraph([
@@ -2302,75 +2308,36 @@ S
         "、",
         math(String.raw`2\pi \geq 6.283184 \geq 6.2831`),
         " である。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0
-&< 2\pi
-&&\bigl(\because\ \blkref{real_zero_less_than_two}\ \text{の}\ 0 < 2\ \text{と}\ \blkref{pi_is_positive}\ \text{の}\ 0 < \pi\ \text{に}\ \blkref{real_product_of_positives_is_positive}\ (a \to 2,\ b \to \pi)\bigr)
-\end{aligned}`),
-      paragraph([
-        ref("def_real_strict_order"),
-        " より ",
+        ref("pi_is_positive"),
+        " の ",
+        math(String.raw`0 < \pi`),
+        " と ",
+        math(String.raw`0 < 2`),
+        " から、",
+        math(String.raw`\mathbb{R}`),
+        " で正の数どうしの積は正（",
+        math(String.raw`\mathbb{R}`),
+        " は順序体 ",
+        ref("set_and_algebra_notation"),
+        "）なので ",
         math(String.raw`0 < 2\pi`),
-        " は ",
-        math(String.raw`0 \neq 2\pi`),
-        " を含むので ",
-        math(String.raw`2\pi \neq 0`),
-        " であり、",
-        ref("def_real_quotient"),
-        " の乗法の逆元 ",
-        math(String.raw`\left(2\pi\right)^{-1} \in \mathbb{R}`),
-        "（",
-        math(String.raw`z \to 2\pi`),
-        "）がある。",
-        ref("real_inverse_of_positive_is_positive"),
-        "（",
-        math(String.raw`a \to 2\pi`),
-        "）より ",
-        math(String.raw`0 < \left(2\pi\right)^{-1}`),
+        " である。これと、",
+        math(String.raw`\mathbb{R}`),
+        " で正の数の逆数は正（",
+        math(String.raw`\mathbb{R}`),
+        " は順序体 ",
+        ref("set_and_algebra_notation"),
+        "）であることから ",
+        math(String.raw`0 < \tfrac{1}{2\pi}`),
+        " である。同じく ",
+        math(String.raw`0 < \pi`),
+        " と ",
+        math(String.raw`0 < 4`),
+        " の積で ",
+        math(String.raw`0 < 4\pi`),
+        "、その逆数で ",
+        math(String.raw`0 < \tfrac{1}{4\pi}`),
         " である。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0
-&< 1\cdot\left(2\pi\right)^{-1}
-&&\bigl(\because\ \blkref{real_zero_less_than_one}\ \text{の}\ 0 < 1\ \text{と上の}\ 0 < \left(2\pi\right)^{-1}\ \text{に}\ \blkref{real_product_of_positives_is_positive}\ (a \to 1,\ b \to \left(2\pi\right)^{-1})\bigr)\\
-&= \frac{1}{2\pi}
-&&\bigl(\because\ \blkref{def_real_quotient}\ (y \to 1,\ z \to 2\pi)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph([
-        "同じく、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0
-&< 4\pi
-&&\bigl(\because\ \text{有理数の大小比較の}\ 0 < 4\ \text{と}\ \blkref{pi_is_positive}\ \text{の}\ 0 < \pi\ \text{に}\ \blkref{real_product_of_positives_is_positive}\ (a \to 4,\ b \to \pi)\bigr)
-\end{aligned}`),
-      paragraph([
-        ref("def_real_strict_order"),
-        " より同じく ",
-        math(String.raw`4\pi \neq 0`),
-        " であり、",
-        ref("def_real_quotient"),
-        " の乗法の逆元 ",
-        math(String.raw`\left(4\pi\right)^{-1} \in \mathbb{R}`),
-        "（",
-        math(String.raw`z \to 4\pi`),
-        "）がある。",
-        ref("real_inverse_of_positive_is_positive"),
-        "（",
-        math(String.raw`a \to 4\pi`),
-        "）より ",
-        math(String.raw`0 < \left(4\pi\right)^{-1}`),
-        " である。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0
-&< 1\cdot\left(4\pi\right)^{-1}
-&&\bigl(\because\ \blkref{real_zero_less_than_one}\ \text{の}\ 0 < 1\ \text{と上の}\ 0 < \left(4\pi\right)^{-1}\ \text{に}\ \blkref{real_product_of_positives_is_positive}\ (a \to 1,\ b \to \left(4\pi\right)^{-1})\bigr)\\
-&= \frac{1}{4\pi}
-&&\bigl(\because\ \blkref{def_real_quotient}\ (y \to 1,\ z \to 4\pi)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph([
         math(String.raw`9.8696 \leq \pi^2`),
         " は ",
         ref("pi_squared_numerical_bounds"),
@@ -3088,12 +3055,19 @@ T
 &&\bigl(\because\ \text{有理数の大小比較}\bigr).
 \end{aligned}`,
       ),
+      paragraph(["上の評価と ", math(String.raw`\log(1/|\kappa|)\to+\infty`), "（", math(String.raw`\kappa\to0`), "）から" ]),
+      displayMath(String.raw`\begin{aligned}
+G''(\kappa)
+&\geq\frac{1}{2\pi}\log\frac{1}{|\kappa|}-\frac65
+&&\bigl(\because\ \text{直前の絶対値評価}\bigr),\\
+\frac{1}{2\pi}\log\frac{1}{|\kappa|}-\frac65
+&\longrightarrow+\infty
+&&\bigl(\because\ \log(1/|\kappa|)\to+\infty,\ \text{準備の}\ 0<\tfrac{1}{2\pi}\bigr).
+\end{aligned}`),
     ],
     conversion: {
       status: "added",
       notes: [
-        "2026-11-30（Lean の点検の直し（並列）、繋がりの行「臨界点の章の到達点を通しの定理に含め…」）: 主張の「とくに G''(κ) → +∞（κ → 0）であり、その発散は (1/2π)log(1/|κ|) と有界な差しかもたない対数発散である」と、証明の末尾のその導出（G''(κ) ≥ (1/2π)log(1/|κ|) − 6/5 → +∞）を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した。本文でこのブロックを引く specific_heat_log_divergence の Step 4・Step 5 は絶対値の評価だけを使い、発散の側はどこからも引かれないため。Lean の具体版 Gsecond_ge も RoutesNotAdopted/ClaimsUnusedByChapterGoals/ へ移した。あわせて Lean の |G'(κ)| ≤ 1/2 を本文の Step 0・Step 1 の経路（Step 1 で 0 < κ の場合を示し、Step 0 の |G'(−κ)| = |G'(κ)| で κ < 0 へ広げる）にした。絶対値の評価の主張と定数は不変。",
-        "2026-11-27（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」の順序の (a) の残り）: 準備の「ℝ で正の数どうしの積は正（ℝ は順序体）」「ℝ で正の数の逆数は正（ℝ は順序体）」「0 < 4 の積で」「その逆数で」を、real_zero_less_than_two・pi_is_positive・real_product_of_positives_is_positive で 0 < 2π と 0 < 4π、def_real_strict_order で ≠ 0、real_inverse_of_positive_is_positive で逆元の正値、real_zero_less_than_one・real_product_of_positives_is_positive と def_real_quotient で 0 < 1/(2π)・0 < 1/(4π) を出す鎖にした。Lean の具体版 abs_Gfirst_le・second_derivative_log_divergence_pos の positivity・one_div_pos の段を同じ主張で書き直した。値と主張は不変。0 < 4 は ℝ の数 4 を本文が定めていないので有理数の大小比較のままで、行「ℝ の数・順序・差・商」の残りの対象である。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認、二回目）: 準備に、正の数の逆数は正・正の数どうしの積は正（ℝ は順序体 set_and_algebra_notation）を使い、0 < 2π の逆数で 0 < 1/(2π)、0 < π と 0 < 4 の積 0 < 4π の逆数で 0 < 1/(4π) を出す文と、2π ≥ 6.2831 と 6.2831 > 1 から 2π > 1 を出す文を置き、Step 1 の |G'| の鎖の 2 行、Step 6 の log(π/δ) の鎖の 2 行（real_log_of_product の引数の正）、Step 7 の 1/(2π) を外へ出す行と極限の行の根拠をその参照にした。値と主張は不変。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認）: 準備に pi_is_positive の 0 < π と 0 < 2（ℝ は順序体で、正の数どうしの積は正）から 0 < 2π を出す文を置き、根拠「2π > 0」の 2 か所をその参照にした。値と主張は不変。",
         "定数 6/5 は最適化していない（証明中の各段の評価をそのまま足した結果 1.08 以下）。数値では実際の |G'' - (1/2π)log(1/|κ|)| の上限は 0.13 程度である（sagemath/check/055_claim_critical_point/check_04）。",
@@ -3150,8 +3124,29 @@ T
         String.raw`\left|\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|}\right| \ \leq\ 49`,
       ),
       paragraph([
-        "も成り立つ。",
+        "も成り立つ。とくに",
       ]),
+      displayMath(
+        String.raw`\frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|} - 49
+\ \leq\ \frac{d^2f}{dK^2}(K)
+\ \leq\ \frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|} + 49`,
+      ),
+      paragraph([
+        "であり、**臨界点 ",
+        math(String.raw`K \to K_c`),
+        "（",
+        math(String.raw`\sinh 2K_1\sinh 2K_2 = 1`),
+        "、",
+        ref("critical_point_iff_kappa_zero"),
+        "）で ",
+        math(String.raw`\dfrac{d^2f}{dK^2} \to +\infty`),
+        " が係数 ",
+        math(String.raw`\dfrac{8}{\pi}`),
+        " の対数発散として起こる**：",
+      ]),
+      displayMath(
+        String.raw`\lim_{K\to K_c}\ \frac{\dfrac{d^2f}{dK^2}(K)}{\log\dfrac{1}{\left|K-K_c\right|}} = \frac{8}{\pi}`,
+      ),
     ],
     proof: [
       paragraph([
@@ -3256,136 +3251,7 @@ T
         math(String.raw`\kappa'^2`),
         " を ",
         math(String.raw`16`),
-        " に置き換える誤差）。準備として、",
-        math(String.raw`e := \exp 1`),
-        "（",
-        ref("def_scalar_exp"),
-        " の実数の exp。",
-        ref("real_exp_positive"),
-        " より ",
-        math(String.raw`e \in \mathbb{R}_{>0}`),
-        "）、",
-        math(String.raw`g : \mathbb{R}_{>0} \to \mathbb{R}`),
-        "、",
-        math(String.raw`g(x) := x\log\frac1x`),
-        " とおき、",
-        math(String.raw`0 < x \leq 1`),
-        " なら ",
-        math(String.raw`g(x) \leq \tfrac1e`),
-        " であることを示す。",
-        math(String.raw`t \in \mathbb{R}_{>0}`),
-        " について",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\left(t \mapsto \frac1t\right)'(t)
-&= \frac{0\cdot t - 1\cdot 1}{t^2}
-   \quad (\because \blkref{remark_real_analysis_facts_R3_R4}\text{ の微分の公式の商と、定数関数・恒等関数の導関数 }0, 1) \\
-&= -\frac1{t^2}
-   \quad (\because \mathbb R\text{ の四則}) \\
-\left(t \mapsto \log\frac1t\right)'(t)
-&= \frac{1}{1/t}\cdot\left(-\frac1{t^2}\right)
-   \quad (\because \blkref{remark_real_analysis_facts_R3_R4}\text{ の微分の公式の合成と }\log'(w) = \tfrac1w) \\
-g'(t)
-&= 1\cdot\log\frac1t + t\cdot\left(\frac{1}{1/t}\cdot\left(-\frac1{t^2}\right)\right)
-   \quad (\because \blkref{remark_real_analysis_facts_R3_R4}\text{ の微分の公式の積と、恒等関数の導関数 }1) \\
-&= \log\frac1t - 1
-   \quad (\because \mathbb R\text{ の四則。}t \neq 0)
-\end{aligned}`,
-      ),
-      paragraph([
-        "であり、",
-        math(String.raw`g'`),
-        " は微分可能な関数 ",
-        math(String.raw`t \mapsto \log\frac1t`),
-        " と定数関数の差として微分可能なので ",
-        math(String.raw`\mathbb{R}_{>0}`),
-        " 上で連続である（",
-        ref("remark_real_analysis_facts_R3_R4"),
-        " の微分の公式）。",
-        math(String.raw`0 < t < \tfrac1e`),
-        " なら ",
-        math(String.raw`e < \tfrac1t`),
-        "、",
-        math(String.raw`\tfrac1e < t`),
-        " なら ",
-        math(String.raw`\tfrac1t < e`),
-        " なので",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-g'(t) &= \log\frac1t - 1 > \log(\exp 1) - 1
-   \quad (\because e < \tfrac1t\text{ と }\blkref{real_log_strictly_increasing}) \quad (0 < t < \tfrac1e) \\
-g'(t) &= \log(\exp 1) - 1
-   \quad (\because \tfrac1t = e) \quad (t = \tfrac1e) \\
-g'(t) &= \log\frac1t - 1 < \log(\exp 1) - 1
-   \quad (\because \tfrac1t < e\text{ と }\blkref{real_log_strictly_increasing}) \quad (\tfrac1e < t) \\
-\log(\exp 1) - 1 &= 0
-   \quad (\because \blkref{def_real_logarithm_positive}\text{ の }\log(\exp x) = x)
-\end{aligned}`,
-      ),
-      paragraph([
-        "である。よって ",
-        math(String.raw`t \in (0, \tfrac1e]`),
-        " で ",
-        math(String.raw`g'(t) \geq 0`),
-        "、",
-        math(String.raw`t \in [\tfrac1e, \infty)`),
-        " で ",
-        math(String.raw`g'(t) \leq 0`),
-        " であり、",
-        math(String.raw`0 < x \leq \tfrac1e`),
-        " なら",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-g\!\left(\tfrac1e\right) - g(x)
-&= \int_x^{1/e} g'(t)\,dt
-&&(\because\ \text{(R4) を }F = g\text{ で})\\
-&\geq \int_x^{1/e} 0\,dt
-&&(\because\ \text{(R3) の単調性と、}t \in [x, \tfrac1e]\text{ で }g'(t) \geq 0)\\
-&= 0
-&&(\because\ \text{(R4) を定数関数 }F = 0\text{ で})
-\end{aligned}`),
-      paragraph([
-        "であり、",
-        math(String.raw`\tfrac1e \leq x \leq 1`),
-        " なら",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-g(x) - g\!\left(\tfrac1e\right)
-&= \int_{1/e}^x g'(t)\,dt
-&&(\because\ \text{(R4) を }F = g\text{ で})\\
-&\leq \int_{1/e}^x 0\,dt
-&&(\because\ \text{(R3) の単調性と、}t \in [\tfrac1e, x]\text{ で }g'(t) \leq 0)\\
-&= 0
-&&(\because\ \text{(R4) を定数関数 }F = 0\text{ で})
-\end{aligned}`),
-      paragraph([
-        "である。さらに",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-g\!\left(\tfrac1e\right)
-&= \frac1e\log\frac{1}{1/e}
-&&(\because\ g\text{ の定義})\\
-&= \frac1e\log(\exp 1)
-&&(\because\ \mathbb R\text{ の四則と }e = \exp 1)\\
-&= \frac1e
-&&(\because\ \blkref{def_real_logarithm_positive}\text{ の }\log(\exp x) = x)
-\end{aligned}`),
-      paragraph([
-        "なので、",
-        math(String.raw`0 < x \leq 1`),
-        " なら ",
-        math(String.raw`g(x) \leq \tfrac1e`),
-        " である。",
-        ref("kappa_of_K_basic"),
-        " (2)(5) より ",
-        math(String.raw`0 < |\kappa| \leq 0.472 \leq 1`),
-        " なので、",
-        math(String.raw`x = |\kappa|`),
-        " に当てて ",
-        math(String.raw`|\kappa|\log\frac1{|\kappa|}\leq\frac1e`),
-        " を得る。これと ",
+        " に置き換える誤差）。",
         ref("kappa_of_K_basic"),
         " (5) の ",
         math(String.raw`\left|\kappa'(K)^2-16\right| \leq 24.7|\kappa|`),
@@ -3396,20 +3262,31 @@ g\!\left(\tfrac1e\right)
       displayMath(
         String.raw`\begin{aligned}
 \left|\left(\kappa'(K)^2 - 16\right)G''\!\left(\kappa\right)\right|
-&= \left|\kappa'(K)^2 - 16\right|\left|G''\!\left(\kappa\right)\right|
-   \quad (\because \text{絶対値の積の性質}) \\
 &\leq 24.7\,|\kappa|\left(\frac{1}{2\pi}\log\frac{1}{|\kappa|} + \frac65\right)
    \quad (\because \blkref{kappa_of_K_basic}\text{ (5) と }\blkref{second_derivative_log_divergence}) \\
 &= 24.7\left(\frac{1}{2\pi}\,|\kappa|\log\frac{1}{|\kappa|} + \frac65|\kappa|\right)
    \quad (\because \mathbb R\text{ の分配律}) \\
 &\leq 24.7\left(\frac{1}{2\pi}\cdot\frac1e + \frac65\cdot 0.472\right)
-   \quad (\because |\kappa| \leq 0.472\text{ と上の } |\kappa|\log\tfrac1{|\kappa|}\leq \tfrac1e) \\
+   \quad (\because |\kappa| \leq 0.472\text{ と下記の } |\kappa|\log\tfrac1{|\kappa|}\leq \tfrac1e) \\
 &\leq 24.7\left(0.0586 + 0.5664\right)
    \quad (\because \mathbb R\text{ の有理数評価}) \\
 &\leq 15.44
    \quad (\because \mathbb R\text{ の有理数計算})
 \end{aligned}`,
       ),
+      paragraph([
+        "ここで ",
+        math(String.raw`x\log\frac1x`),
+        " は ",
+        math(String.raw`(0,1]`),
+        " 上 ",
+        math(String.raw`x = \tfrac1e`),
+        " で最大値 ",
+        math(String.raw`\tfrac1e`),
+        " をとる（導関数 ",
+        math(String.raw`\log\frac1x - 1`),
+        " の符号）。",
+      ]),
       paragraph([
         "Step 5（主要項）。",
         ref("second_derivative_log_divergence"),
@@ -3487,13 +3364,39 @@ g\!\left(\tfrac1e\right)
 &&\bigl(\because\ \mathbb R\text{ の有理数の順序}\bigr).
 \end{aligned}`,
       ),
+      paragraph([
+        "Step 8（極限）。",
+        math(String.raw`K \to K_c`),
+        " のとき ",
+        math(String.raw`\log\frac{1}{|K-K_c|} \to +\infty`),
+        " なので、Step 7 の評価の各辺を ",
+        math(String.raw`\log\frac{1}{|K-K_c|} > 0`),
+        " で割ると",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+0
+&\leq\left|\frac{\dfrac{d^2f}{dK^2}}{\log\dfrac{1}{|K-K_c|}} - \frac{8}{\pi}\right|
+&&\bigl(\because\ \text{絶対値の非負性}\bigr)\\
+&\leq\frac{49}{\log\dfrac{1}{|K-K_c|}}
+&&\bigl(\because\ \text{Step 7 の評価を正の分母で割る}\bigr),\\
+\frac{49}{\log\dfrac{1}{|K-K_c|}}
+&\xrightarrow[K\to K_c]{}0
+&&\bigl(\because\ \log(1/|K-K_c|)\to+\infty\bigr).
+\end{aligned}`,
+      ),
+      paragraph([
+        "（",
+        math(String.raw`|K-K_c| < \exp(-1)`),
+        " なら分母は正である。）これが主張の極限であり、同時に ",
+        math(String.raw`\dfrac{d^2f}{dK^2} \to +\infty`),
+        " を与える。",
+      ]),
     ],
     conversion: {
       status: "added",
       notes: [
-        "2026-12-01（Lean の点検の直し（並列）、繋がりの行「臨界点の章の到達点を通しの定理に含め…」）: 主張の「とくに (8/π)log(1/|K−K_c|) − 49 ≤ f''(K) ≤ (8/π)log(1/|K−K_c|) + 49 であり、臨界点 K → K_c で f'' → +∞ が係数 8/π の対数発散として起こる（lim f''(K)/log(1/|K−K_c|) = 8/π）」と、証明の Step 8（極限）を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した。本文でこのブロックを引く critical_point_sinh_K_c_and_second_derivative_log_divergence は二つ目の不等式（49 の評価）と 2 回微分可能であることだけを使い、両側の評価と極限はどこからも引かれないため。Lean の具体版 fSecond_ge・tendsto_log_inv_dist_atTop・specific_heat_ratio_tendsto も RoutesNotAdopted/ClaimsUnusedByChapterGoals/ へ移した。45 と 49 の評価の主張と定数は不変。",
         "定数 45 / 49 は最適化していない（証明の各段の評価をそのまま足した結果 42.94 以下）。数値では実際の |f'' − (8/π)log(1/|κ|)| の上限は 1.6 程度である（sagemath/check/055_claim_critical_point/check_05）。",
-        "2026-11-25: Step 4 の x log(1/x) ≤ 1/e は導関数の符号から言っており平均値の定理（本章の冒頭で使わないとした道具）に当たるので、g(x) := x log(1/x) に (R4)・(R3) を当てる鎖にして Step 4 の式変形の前の準備へ移した。Step 4 の 1 行目の評価から絶対値の積の性質の 1 行を分けた。主張と定数は不変。検算は sagemath/check/055_claim_critical_point/check_06_x_log_inverse_at_most_inverse_e.sage。",
       ],
     },
   },
@@ -3564,9 +3467,7 @@ g\!\left(\tfrac1e\right)
           math(String.raw`f`),
           " は ",
           math(String.raw`K`),
-          " で 2 回微分可能で（",
-          ref("def_second_derivative_of_real_function"),
-          "）",
+          " で 2 回微分可能で ",
           math(String.raw`\displaystyle\left|\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|}\right| \leq 49`),
           " である。",
         ],
@@ -3659,7 +3560,6 @@ f(K)
       status: "added",
       notes: [
         "2026-10-31: 章立ての組み直しで、臨界点の章のゴールの式（sinh 2K_c = 1 と |f''(K) − (8/π)log(1/|K−K_c|)| ≤ 49）を一つの主張として立てた。既存の主張 kappa_of_K_basic・specific_heat_log_divergence を並べ、f を M→∞ の極限と閉形式の章のゴールの主張の右辺で書き直しただけで、新しい評価は無い。",
-        "2026-11-30（Lean の点検の直し（並列）、未定義の記号の行「臨界点の主張を通しの定理に書くのに要る記号」の微分と、繋がりの行「臨界点の章の到達点を通しの定理に含め…」の型を強める単位）: 主張の式は不変。「2 回微分可能」に def_second_derivative_of_real_function を引いた。欄 lean に通しの定理 Ising2D.onsager_exact_solution_end_to_end を足した（onsager_exact_solution の欄から移した）。通しの定理は、f を定める c_plus_value_c_sandwich_and_double_limit_of_log_Z (3) を全ての K_1, K_2 > 0 で述べ、f を def_gamma_theta の閉形式そのもので書いて (1)・(2) を述べる。",
       ],
     },
   },

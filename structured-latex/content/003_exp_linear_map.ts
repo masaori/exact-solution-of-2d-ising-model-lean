@@ -10,57 +10,6 @@ export default defineBlocks([
     labels: [],
   },
   {
-    id: "exp_linear_map_definition_factorial",
-    kind: "definition",
-    title: { text: "階乗" },
-    labels: ["def_factorial"],
-    lean: ["Ising2D.nat_factorial_zero_and_succ"],
-    statement: [
-      paragraph([
-        math(String.raw`m \in \mathbf{N}`),
-        " について、階乗 ",
-        math(String.raw`m! \in \mathbf{N}`),
-        " を、",
-        math(String.raw`m`),
-        " についての帰納法（",
-        ref("set_and_algebra_notation"),
-        " の ",
-        math(String.raw`\mathbb{N}`),
-        " の再帰による定義。",
-        math(String.raw`X \to \mathbf{N}`),
-        "、",
-        math(String.raw`a \to 1_{\mathbb{N}}`),
-        "、",
-        math(String.raw`f(m, y) \to (m +_{\mathbb{N}} 1_{\mathbb{N}}) \cdot_{\mathbb{N}} y`),
-        "）で",
-      ]),
-      displayMath(String.raw`0_{\mathbb{N}}! := 1_{\mathbb{N}},
-\qquad
-(m +_{\mathbb{N}} 1_{\mathbb{N}})! := (m +_{\mathbb{N}} 1_{\mathbb{N}}) \cdot_{\mathbb{N}} m!`),
-      paragraph([
-        "と定める（再帰による定義により、この二つの式を満たす写像はただ一つである）。和 ",
-        math(String.raw`+_{\mathbb{N}}`),
-        "・積 ",
-        math(String.raw`\cdot_{\mathbb{N}}`),
-        "・",
-        math(String.raw`0_{\mathbb{N}}`),
-        "・",
-        math(String.raw`1_{\mathbb{N}}`),
-        " は ",
-        ref("set_and_algebra_notation"),
-        " の ",
-        math(String.raw`\mathbb{N}`),
-        " のものである。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-12-04（Lean の点検の直し、行「指数関数の行が待つ、極限・階乗・和の範囲・行列のノルムの記号」の階乗の単位）: 原文（Typst）に対応ブロックは無い。本文は指数級数の係数 1/m! を多くのブロックで使いながら、m! を定めるブロックを持たず、real_exp_series_converges・scalar_exp_is_limit_of_partial_sums の主張の中で「0! := 1」とだけ置き、証明の根拠に「(m+1)! = (m+1)·m!」「0! = 1」と名前なしで書いていた（real_exp_series_converges・matrix_exp_series_converges・theorem_exp_zero・scalar_exp_zero・real_exp_strictly_increasing の証明と、005 の ad_binomial の Pascal の法則の行）。それらの行はこのブロックを引く形に替えた。inclusion_nn_to_zz と同じ形（ℕ の再帰による定義）で定め、最初に使う real_exp_series_converges の前に置いた。Lean の具体版は mathlib の Nat.factorial で、Nat.factorial は同じ二つの式で定義されているので、一致は定義を開くだけの補題一本 Ising2D.nat_factorial_zero_and_succ（MathematicalTools/MatrixExponentialAndCommutators/DefinitionFactorial.lean）である。",
-      ],
-    },
-  },
-  {
     id: "exp_linear_map_000a_claim_real_exp_series_converges",
     kind: "claim",
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 1 },
@@ -75,9 +24,9 @@ export default defineBlocks([
       ]),
       displayMath(
         String.raw`E_N(a) := \sum_{m=0}^{N}\frac{a^m}{m!}
-\qquad (a^0 := 1)`,
+\qquad (a^0 := 1,\ 0! := 1)`,
       ),
-      paragraph(["とおく（階乗 ", math(String.raw`m!`), " は ", ref("def_factorial"), " のもの）。このとき次が成り立つ。"]),
+      paragraph(["とおく。このとき次が成り立つ。"]),
       list([
         [
           "(1) ",
@@ -134,7 +83,7 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 \frac{a^{m+1}}{(m+1)!}
 &= \frac{a}{m+1}\cdot\frac{a^m}{m!}
-&&\bigl(\because\ \blkref{def_factorial}\ \text{の}\ (m+1)! := (m+1)\cdot m!\bigr)\\
+&&\bigl(\because\ (m+1)! = (m+1)\cdot m!\bigr)\\
 &\le \frac{1}{2}\cdot\frac{a^m}{m!}
 &&\bigl(\because\ a/(m+1)\le 1/2 \text{ と } a^m/m!\ge 0\bigr)
 \end{aligned}`,
@@ -335,7 +284,7 @@ export default defineBlocks([
 &\le \|I\| + \sum_{m=1}^{N}\frac{\|A\|^m}{m!}
 &&\bigl(\because\ \text{Step 1}\bigr) \\
 &= \|I\| + \bigl(E_N(\|A\|) - 1\bigr)
-&&\bigl(\because\ \blkref{real_exp_series_converges}\ \text{の}\ E_N(a)\ \text{の定義}\ (a \to \|A\| \in \mathbb{R}_{\ge 0},\ \blkref{def_matrix_norm})\ \text{で}\ m=0\ \text{の項は}\ \|A\|^0/0! = 1\ (\blkref{def_factorial}\ \text{の}\ 0! := 1)\text{。}N=0\ \text{では左の和は空の和}\ 0\ \text{で}\ E_0(\|A\|)-1=0\bigr) \\
+&&\bigl(\because\ \blkref{real_exp_series_converges}\ \text{の}\ E_N(a)\ \text{の定義}\ (a \to \|A\| \in \mathbb{R}_{\ge 0},\ \blkref{def_matrix_norm})\ \text{で}\ m=0\ \text{の項は}\ \|A\|^0/0! = 1\text{。}N=0\ \text{では左の和は空の和}\ 0\ \text{で}\ E_0(\|A\|)-1=0\bigr) \\
 &\le \|I\| + E_N(\|A\|)
 &&\bigl(\because\ 1 \ge 0\ \text{より}\ E_N(\|A\|) - 1 \le E_N(\|A\|)\bigr) \\
 &\le \|I\| + E(\|A\|)
@@ -1158,65 +1107,6 @@ s_i
     },
   },
   {
-    id: "exp_linear_map_definition_matrix_power",
-    kind: "definition",
-    title: { text: "行列の冪" },
-    labels: ["def_matrix_power"],
-    lean: ["Ising2D.realMatrix_conf_pow_zero_and_succ", "Ising2D.tensorPow_pow_zero_and_succ", "Ising2D.matrix_conf_pow_zero_and_succ", "Ising2D.matrix_fin_pow_zero_and_succ", "Ising2D.realMatrix_fin_pow_zero_and_succ"],
-    statement: [
-      paragraph([
-        math(String.raw`K := \mathbb{R}`),
-        " または ",
-        math(String.raw`K := \mathbb{C}`),
-        "、",
-        math(String.raw`n \in \mathbb{Z}_{\ge 1}`),
-        " とする。",
-        math(String.raw`\mathrm{Mat}(n,K)`),
-        " は、",
-        math(String.raw`K = \mathbb{C}`),
-        " なら ",
-        ref("def_complex_matrices"),
-        "、",
-        math(String.raw`K = \mathbb{R}`),
-        " なら ",
-        ref("def_real_matrices"),
-        " のものとする。行列の積と単位行列 ",
-        math(String.raw`I`),
-        " は、",
-        math(String.raw`K = \mathbb{C}`),
-        " なら ",
-        ref("mat_mult"),
-        " と ",
-        ref("def_identity_matrix"),
-        "、",
-        math(String.raw`K = \mathbb{R}`),
-        " なら ",
-        ref("def_real_matrix_product"),
-        " と ",
-        ref("def_real_identity_matrix"),
-        " のものとする。",
-        math(String.raw`A \in \mathrm{Mat}(n,K)`),
-        " と ",
-        math(String.raw`m \in \mathbb{Z}_{\geq 0}`),
-        " について、冪 ",
-        math(String.raw`A^m \in \mathrm{Mat}(n,K)`),
-        " を ",
-        math(String.raw`m`),
-        " についての帰納法で",
-      ]),
-      displayMath(String.raw`A^0 := I,
-\qquad
-A^{m+1} := A^m A`),
-      paragraph(["と定める。"]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-26（Lean の点検の直し、状態台帳の行「行列とその演算」の三単位目）: 原文（Typst）に対応ブロックは無い。行列の冪は def_exp (1) の中で exp の定義と一緒に置かれ、冪だけを根拠に引く本文の行（A^0 := I・A^{m+1} := A^mA を当てる行）も def_exp (1) を引いていたので、def_power_of_real_number と同じ形（零乗から始める帰納法）の定義のブロックとして切り出し、冪だけを引く行をこのブロックの参照にした。Lean の具体版は mathlib の Matrix の冪で、K = ℝ・添字 Conf M（本文の Mat(2^M,ℝ)）の場合の一致を Ising2D.realMatrix_conf_pow_zero_and_succ で示す（MathematicalTools/KroneckerProductAndMultiFactorBasis/DefinitionRealMatrixOperationsOverMultiIndices.lean）。",
-      ],
-    },
-  },
-  {
     id: "exp_linear_map_002_definition_exp_of_endomorphism",
     kind: "definition",
     origin: {
@@ -1243,11 +1133,7 @@ A^{m+1} := A^m A`),
         ref("def_real_identity_matrix"),
         " のものとする。実数係数の複素数への包含は ",
         ref("inclusion_rr_to_cc"),
-        " を用いる。階乗 ",
-        math(String.raw`m!`),
-        " は ",
-        ref("def_factorial"),
-        " のものとする。",
+        " を用いる。",
       ]),
       paragraph([
         math(String.raw`K := \mathbb{R}`),
@@ -1262,11 +1148,11 @@ A^{m+1} := A^m A`),
       paragraph([
         "(1)（行列の exp）",
         math(String.raw`A \in \mathrm{Mat}(n,K)`),
-        " について、冪 ",
-        math(String.raw`A^m`),
-        " を ",
-        ref("def_matrix_power"),
-        " のものとして",
+        " について、",
+        math(String.raw`A^0 := I`),
+        "（単位行列）、",
+        math(String.raw`A^{m+1} := A^m A`),
+        " とおき",
       ]),
       displayMath(
         String.raw`\exp(A) := \sum_{m=0}^{\infty}\frac{1}{m!}A^m
@@ -1319,7 +1205,6 @@ A^{m+1} := A^m A`),
     conversion: {
       status: "converted",
       notes: [
-        "2026-11-26（Lean の点検の直し、状態台帳の行「行列とその演算」の三単位目）: (1) の冪 A^0 := I、A^{m+1} := A^mA を定義のブロック def_matrix_power へ切り出し、(1) はそれを引く形にした。冒頭の段落の積と単位行列の指定と、exp の定義は変えていない。",
         "2026-11-06（Lean の通しの証明のゴールラインの確認）: K = ℝ の冪の積と単位行列を定めるブロックが無かった（mat_mult・def_identity_matrix は係数が ℂ のものだけ）ので、冒頭の段落で K ごとに def_real_matrix_product・def_real_identity_matrix を引くようにした。K = ℂ の内容は不変。",
         "原文は「有限次元線型空間 V の自己準同型 X ∈ End(V) の exp」として定義していた。" +
           "README 4 節（主張は複素行列について具体的に述べる）に従い、" +
@@ -1344,8 +1229,8 @@ A^{m+1} := A^m A`),
         "、",
         math(String.raw`A \in \mathrm{Mat}(n,\mathbb{C})`),
         " とし、冪は ",
-        ref("def_matrix_power"),
-        " のもの、積は ",
+        ref("def_exp"),
+        " (1) のもの、積は ",
         ref("mat_mult"),
         " のものとする。すべての ",
         math(String.raw`p, q \in \mathbb{Z}_{\geq 0}`),
@@ -1370,7 +1255,7 @@ A^{p+0}
 &= A^p\,I_{\mathrm{Mat}(n,\mathbb{C})}
 &&(\because \blkref{identity_matrix_is_right_unit_of_mat_mult}) \\
 &= A^pA^0
-&&(\because \blkref{def_matrix_power}\ \text{の}\ A^0 := I)
+&&(\because \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I)
 \end{aligned}`),
       paragraph([
         "である。",
@@ -1382,13 +1267,13 @@ A^{p+(q+1)}
 &= A^{(p+q)+1}
 &&(\because \mathbb{Z}\ \text{の加法の結合律}) \\
 &= A^{p+q}A
-&&(\because \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA\ \text{を}\ m = p+q\ \text{に適用}) \\
+&&(\because \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA\ \text{を}\ m = p+q\ \text{に適用}) \\
 &= (A^pA^q)A
 &&(\because \text{帰納法の仮定}) \\
 &= A^p(A^qA)
 &&(\because \blkref{mat_mult_associative}) \\
 &= A^pA^{q+1}
-&&(\because \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA\ \text{を}\ m = q\ \text{に適用})
+&&(\because \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA\ \text{を}\ m = q\ \text{に適用})
 \end{aligned}`),
       paragraph([
         "であり、",
@@ -1421,9 +1306,7 @@ A^{p+(q+1)}
         math(String.raw`B^p`),
         "（",
         math(String.raw`p \in \mathbb{Z}_{\geq 0}`),
-        "）は ",
-        ref("def_matrix_power"),
-        "、",
+        "）と ",
         math(String.raw`\exp`),
         " は ",
         ref("def_exp"),
@@ -1494,13 +1377,13 @@ A^{p+(q+1)}
       displayMath(String.raw`\begin{aligned}
 AB^0
 &= AI_{\mathrm{Mat}(n,\mathbb{C})}
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ B^0 := I)\\
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ B^0 := I)\\
 &= A
 &&(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult})\\
 &= I_{\mathrm{Mat}(n,\mathbb{C})}A
 &&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult})\\
 &= B^0A
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ B^0 := I)
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ B^0 := I)
 \end{aligned}`),
       paragraph([
         math(String.raw`p`),
@@ -1509,7 +1392,7 @@ AB^0
       displayMath(String.raw`\begin{aligned}
 AB^{p+1}
 &= A(B^pB)
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ B^{p+1} := B^pB)\\
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ B^{p+1} := B^pB)\\
 &= (AB^p)B
 &&(\because\ \blkref{mat_mult_associative})\\
 &= (B^pA)B
@@ -1521,7 +1404,7 @@ AB^{p+1}
 &= (B^pB)A
 &&(\because\ \blkref{mat_mult_associative})\\
 &= B^{p+1}A
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ B^{p+1} := B^pB)
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ B^{p+1} := B^pB)
 \end{aligned}`),
       paragraph([
         "Step 2（部分和との可換性）。すべての ",
@@ -2111,7 +1994,7 @@ S_NT_N
     title: { tex: String.raw`\exp(O) = I` },
     labels: ["theorem_exp_zero"],
     statement: [
-      paragraph(["行列指数は ", ref("def_exp"), "、行列の冪は ", ref("def_matrix_power"), "、成分積は ", ref("mat_mult"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), " による。実数級数の収束は ", ref("real_exp_series_converges"), " を引数1に適用する。"]),
+      paragraph(["行列指数は ", ref("def_exp"), "、成分積は ", ref("mat_mult"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), " による。実数級数の収束は ", ref("real_exp_series_converges"), " を引数1に適用する。"]),
       paragraph([math(String.raw`d \in \mathbb{Z}_{\ge 1}`), " とし、", math(String.raw`O,I \in \mathrm{Mat}(d,\mathbb{C})`), " とする。"]),
       paragraph([
         math(String.raw`O`),
@@ -2131,7 +2014,7 @@ S_NT_N
         String.raw`\begin{aligned}
 O^k
 &= O^{k-1}\,O
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^m A\ (K \to \mathbb{C},\ n \to d,\ A \to O,\ m \to k-1))\\
+&&(\because\ \blkref{def_exp}\ \text{(1) の}\ A^{m+1} := A^m A\ (K \to \mathbb{C},\ n \to d,\ A \to O,\ m \to k-1))\\
 &= O
 &&(\because\ \blkref{zero_matrix_is_right_zero_of_mat_mult}\ (m, n, p \to d,\ A \to O^{k-1}))
 \end{aligned}`,
@@ -2145,11 +2028,11 @@ O^k
 &= \frac{O^0}{0!} + \sum_{n=1}^{\infty} \frac{O^n}{n!}
 &&(\because\ \text{収束級数の第 0 項を分ける})\\
 &= \frac{I}{0!} + \sum_{n=1}^{\infty} \frac{O^n}{n!}
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I\ (K \to \mathbb{C},\ n \to d,\ A \to O))\\
+&&(\because\ \blkref{def_exp}\ \text{(1) の}\ A^0 := I\ (K \to \mathbb{C},\ n \to d,\ A \to O))\\
 &= \frac{I}{0!} + \sum_{n=1}^{\infty} \frac{O}{n!}
 &&(\because\ \text{準備の}\ O^k = O\ (k \to n)\ \text{を}\ n \geq 1\ \text{の各項へ})\\
 &= I + \sum_{n=1}^{\infty} \frac{O}{n!}
-&&(\because\ \blkref{def_factorial}\ \text{の}\ 0! := 1)\\
+&&(\because\ 0! = 1)\\
 &= I + \Bigl(\sum_{n=1}^{\infty} \frac{1}{n!}\Bigr)_{\mathbb{C}} O
 &&(\because\ \text{収束級数のスカラー倍は各項のスカラー倍の和である。実数の係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の記法}\ r_{\mathbb{C}}\ \text{で}\ \mathbb{C}\ \text{へ移す})\\
 &= I + O
@@ -2414,11 +2297,8 @@ a
         "（",
         math(String.raw`m \in \mathbb{Z}_{\ge 0}`),
         "）、",
-        "階乗 ",
-        math(String.raw`m!`),
-        " は ",
-        ref("def_factorial"),
-        " のものとする。",
+        math(String.raw`0! := 1`),
+        " とする。",
       ]),
     ],
     proof: [
@@ -2435,7 +2315,7 @@ a
         String.raw`\begin{aligned}
 [x]_K^{\,0}
 &= I
-   \quad (\because \text{行列の冪の定義 } A^0 := I\text{。}\blkref{def_matrix_power}) \\
+   \quad (\because \text{行列の冪の定義 } A^0 := I\text{。}\blkref{def_exp}) \\
 &= \left[I_{11}\right]_K
    \quad (\because \text{1 行 1 列の行列は成分だけで決まる。}\blkref{def_one_by_one_matrix}) \\
 &= [1]_K
@@ -2452,7 +2332,7 @@ a
         String.raw`\begin{aligned}
 \left([x]_K^{\,m+1}\right)_{11}
 &= \left([x]_K^{\,m}[x]_K\right)_{11}
-   \quad (\because \text{行列の冪の定義 } A^{m+1} := A^m A\text{。}\blkref{def_matrix_power}) \\
+   \quad (\because \text{行列の冪の定義 } A^{m+1} := A^m A\text{。}\blkref{def_exp}) \\
 &= \sum_{j=1}^{1}\left([x]_K^{\,m}\right)_{1j}\left([x]_K\right)_{j1}
    \quad (\because \text{行列の積の成分。}\blkref{mat_mult}) \\
 &= \left([x]_K^{\,m}\right)_{11}\left([x]_K\right)_{11}
@@ -2644,7 +2524,7 @@ a
         String.raw`\begin{aligned}
 \left([0]_K^{\,m}\right)_{11}
 &= \left([0]_K^{\,m-1}[0]_K\right)_{11}
-   \quad (\because \text{行列の冪の定義 } A^{m} := A^{m-1} A\text{。}\blkref{def_matrix_power}) \\
+   \quad (\because \text{行列の冪の定義 } A^{m} := A^{m-1} A\text{。}\blkref{def_exp}) \\
 &= \sum_{j=1}^{1}\left([0]_K^{\,m-1}\right)_{1j}\left([0]_K\right)_{j1}
    \quad (\because \text{行列の積の成分。}\blkref{mat_mult}) \\
 &= \left([0]_K^{\,m-1}\right)_{11}\left([0]_K\right)_{11}
@@ -2684,9 +2564,9 @@ S_0([0]_K)
 &= \frac{1}{0!}[0]_K^{\,0}
    \quad (\because K = \mathbb{R} \text{ なら 1 項だけの和はその項、} K = \mathbb{C} \text{ なら }\blkref{def_finite_sum_of_matrices}\text{ の } \textstyle\sum_{j=1}^{1} X_j := X_1) \\
 &= \frac{1}{0!}I
-   \quad (\because \text{行列の冪の定義 } A^0 := I\text{。}\blkref{def_matrix_power}) \\
+   \quad (\because \text{行列の冪の定義 } A^0 := I\text{。}\blkref{def_exp}) \\
 &= I
-   \quad (\because \blkref{def_factorial}\ \text{の}\ 0! := 1) \\
+   \quad (\because 0! = 1) \\
 &= \left[I_{11}\right]_K
    \quad (\because \text{1 行 1 列の行列は成分だけで決まる。}\blkref{def_one_by_one_matrix}) \\
 &= [1]_K
@@ -2706,9 +2586,9 @@ S_N([0]_K)
 &= \frac{1}{0!}[0]_K^{\,0} + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
    \quad (\because \text{第 0 項を分ける}) \\
 &= \frac{1}{0!}I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
-   \quad (\because \text{行列の冪の定義 } A^0 := I\text{。}\blkref{def_matrix_power}) \\
+   \quad (\because \text{行列の冪の定義 } A^0 := I\text{。}\blkref{def_exp}) \\
 &= I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
-   \quad (\because \blkref{def_factorial}\ \text{の}\ 0! := 1) \\
+   \quad (\because 0! = 1) \\
 &= I + \sum_{m=1}^{N}\frac{1}{m!}O
    \quad (\because \text{上の } [0]_K^{\,m} = O\ (m \ge 1)) \\
 &= I + \sum_{m=1}^{N}O
@@ -2920,7 +2800,7 @@ S_N([0]_K)
 &= \left(\exp\!\left(\frac{x}{2}\right)\right)^2
    \quad (\because \text{冪の定義}) \\
 &\ge 0
-   \quad (\because \blkref{real_square_is_nonnegative}\ (r \to \exp(\tfrac{x}{2})))
+   \quad (\because \text{実数の平方は非負})
 \end{aligned}`,
       ),
       paragraph([
@@ -2936,7 +2816,6 @@ S_N([0]_K)
     conversion: {
       status: "added",
       notes: [
-        "2026-11-28（Lean の点検の直し、行「ℝ の数・順序・差・商」の順序の (a)）: 名前だけで引いていた「実数の平方は非負」を主張 real_square_is_nonnegative の参照にした。Step 2 の最後の行（r → exp(x/2)）。Lean の具体版 Ising2D.real_exp_nonneg の同じ段も、mathlib の sq_nonneg から具体版 Ising2D.real_square_is_nonnegative に替えた。",
         "実数の exp を行列の exp から定義したことに伴い置いた。",
         "2026-11-15（Lean の通しの証明のゴールラインの確認）: Step 1 の背理の鎖の最後の行 0·exp(−x) = 0 の根拠が名前だけの「ℝ の元に 0 を掛けると 0」だったので、real_zero_times_is_zero（その x に exp(−x) を入れる）の参照に替えた（式は不変）。Lean の具体版 Ising2D.real_exp_ne_zero の同じ段も、mathlib の zero_mul から具体版 Ising2D.real_zero_times_is_zero に替えた。",
       ],
@@ -3071,7 +2950,7 @@ E(a)
 &\ge E_1(a)
    \quad (\because \blkref{real_exp_series_converges}\text{ (2)}) \\
 &= 1 + a
-   \quad (\because E_1(a) = \tfrac{a^0}{0!} + \tfrac{a^1}{1!}\text{。}\blkref{def_factorial}\ \text{の}\ 0! := 1\ \text{と}\ 1! = (0+1)\cdot 0! = 1) \\
+   \quad (\because E_1(a) = \tfrac{a^0}{0!} + \tfrac{a^1}{1!}) \\
 &> 1
    \quad (\because a > 0)
 \end{aligned}`,

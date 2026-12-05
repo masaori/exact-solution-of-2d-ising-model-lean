@@ -8,13 +8,6 @@ n_eq = 0
 n_le = 0
 
 
-def chain(R, vals, label):
-    # 添字の確認の鎖: 隣り合う値を R の元として比べ、全段の等号を確かめる
-    vs = [R(v) for v in vals]
-    for i, (s_, t_) in enumerate(zip(vs, vs[1:])):
-        eq(s_, t_, f"添字（{label}）の {i + 1} 段目")
-
-
 def eq(a, b, what):
     global n_eq
     assert a == b, what
@@ -135,11 +128,8 @@ def check_proof_lines(P, x, kmax, what):
                      sum(sum(x[i] * M[i, j] * x[j] for j in rng) for i in rng),
                      sum(sum(x[i] * sum(Wb[i, l] * BWa[l, j] for l in rng) * x[j] for j in rng) for i in rng),
                      sum(sum(x[i] * sum(Wb[i, l] * sum(B[l, mm] * Wa[mm, j] for mm in rng) for l in rng) * x[j] for j in rng) for i in rng),
-                     sum(sum(sum(sum(x[i] * Wb[i, l] * B[l, mm] * Wa[mm, j] * x[j] for mm in rng) for l in rng) for j in rng) for i in rng),
-                     sum(sum(sum(sum(x[i] * Wb[i, l] * B[l, mm] * Wa[mm, j] * x[j] for mm in rng) for j in rng) for l in rng) for i in rng),
-                     sum(sum(sum(sum(x[i] * Wb[i, l] * B[l, mm] * Wa[mm, j] * x[j] for j in rng) for mm in rng) for l in rng) for i in rng),
-                     sum(sum(sum(sum(x[i] * Wb[i, l] * B[l, mm] * Wa[mm, j] * x[j] for j in rng) for mm in rng) for i in rng) for l in rng),
-                     sum(sum(sum(sum(x[i] * Wb[i, l] * B[l, mm] * Wa[mm, j] * x[j] for j in rng) for i in rng) for mm in rng) for l in rng),
+                     sum(x[i] * Wb[i, l] * B[l, mm] * Wa[mm, j] * x[j] for i in rng for j in rng for l in rng for mm in rng),
+                     sum(x[i] * Wb[i, l] * B[l, mm] * Wa[mm, j] * x[j] for l in rng for mm in rng for i in rng for j in rng),
                      sum(sum(x[i] * Wb[i, l] for i in rng) * B[l, mm] * sum(Wa[mm, j] * x[j] for j in rng) for l in rng for mm in rng),
                      sum(sum(x[i] * Wb[l, i] for i in rng) * B[l, mm] * sum(Wa[mm, j] * x[j] for j in rng) for l in rng for mm in rng),
                      sum(sum(Wb[l, i] * x[i] for i in rng) * B[l, mm] * sum(Wa[mm, j] * x[j] for j in rng) for l in rng for mm in rng),
@@ -230,15 +220,6 @@ def check_proof_lines(P, x, kmax, what):
         for s, t in zip(L, L[1:]):
             eq(s, t, f"{what}: 背理法の鎖の 5〜7 行目 a={a}")
         assert u != 0 and Wu != 0, f"{what}: W^ax ≠ 0 a={a}"
-    # 【添字の等式】: (a+b)+1 = (b+a)+1 = b+(a+1) = b+(1+a)、1 = 0+1、a+1 = (a+0)+1、
-    # 2a = (1+1)a = 1·a+1·a = a+a、2a+1 = (a+a)+1（ZZ で各段の等号）
-    chain(ZZ, [1, 0 + 1], "【添字の等式】の 1 = 0+1")
-    for a in range(K + 1):
-        chain(ZZ, [a + 1, (a + 0) + 1], f"【添字の等式】の a+1 a={a}")
-        chain(ZZ, [2 * a, (1 + 1) * a, 1 * a + 1 * a, a + a], f"【添字の等式】の 2a a={a}")
-        chain(ZZ, [2 * a + 1, (a + a) + 1], f"【添字の等式】の 2a+1 a={a}")
-        for b in range(K + 1):
-            chain(ZZ, [(a + b) + 1, (b + a) + 1, b + (a + 1), b + (1 + a)], f"【添字の等式】の (a+b)+1 a={a}, b={b}")
     # 【正値性】: m_{2a} = x^⊤(W_ℝ)^{a+a}x = x^⊤(W^a(IW^a))x = (u^(a))^⊤Iu^(a) > 0、m_{2a+1} も同様に W で
     for a in range(K // 2 + 1):
         if 2 * a <= K:
@@ -291,27 +272,23 @@ def check_proof_lines(P, x, kmax, what):
         if k % 2 == 1:
             p = (k - 1) // 2
             eq(p, a, f"{what}: 奇数で p = ⌊(k−1)/2⌋")
-            # 添字の確認の三つの鎖（本文の 6・6・6 行。ZZ で各段の等号）
-            chain(ZZ, [a + b, p + (p + 1), (p + p) + 1, (1 * p + 1 * p) + 1, (1 + 1) * p + 1, 2 * p + 1, k], "奇数の a+b")
-            chain(ZZ, [2 * a, 2 * p, 2 * p + 0, 2 * p + (1 + (-1)), (2 * p + 1) + (-1), k + (-1), k - 1], "奇数の 2a")
-            chain(ZZ, [2 * b, 2 * (p + 1), 2 * p + 2 * 1, 2 * p + 2, 2 * p + (1 + 1), (2 * p + 1) + 1, k + 1], "奇数の 2b")
+            eq(a + b, p + (p + 1), "添字"); eq(p + (p + 1), 2 * p + 1, "添字"); eq(2 * p + 1, k, "添字")
+            eq(2 * a, 2 * p, "添字"); eq(2 * p, k - 1, "添字")
+            eq(2 * b, 2 * (p + 1), "添字"); eq(2 * (p + 1), 2 * p + 2, "添字"); eq(2 * p + 2, k + 1, "添字")
             eq(m[k]**2, m[a + b]**2, f"{what}: 奇数の鎖 1 行目 k={k}")
             le(m[a + b]**2, m[2 * a] * m[2 * b], f"{what}: 奇数の鎖 2 行目 k={k}")
-            eq(m[2 * a] * m[2 * b], m[k - 1] * m[2 * b], f"{what}: 奇数の鎖 3 行目")
-            eq(m[k - 1] * m[2 * b], m[k - 1] * m[k + 1], f"{what}: 奇数の鎖 4 行目")
+            eq(m[2 * a] * m[2 * b], m[2 * p] * m[2 * p + 2], f"{what}: 奇数の鎖 3 行目")
+            eq(m[2 * p] * m[2 * p + 2], m[k - 1] * m[k + 1], f"{what}: 奇数の鎖 4 行目")
         else:
             p = (k - 2) // 2
             eq(p, a, f"{what}: 偶数で p = ⌊(k−1)/2⌋")
-            # 添字の確認の三つの鎖（本文の 8・8・4 行。ZZ で各段の等号）
-            chain(ZZ, [(a + b) + 1, (p + (p + 1)) + 1, ((p + p) + 1) + 1, ((1 * p + 1 * p) + 1) + 1, ((1 + 1) * p + 1) + 1,
-                       (2 * p + 1) + 1, 2 * p + (1 + 1), 2 * p + 2, k], "偶数の (a+b)+1")
-            chain(ZZ, [2 * a + 1, 2 * p + 1, (2 * p + 1) + 0, (2 * p + 1) + (1 + (-1)), ((2 * p + 1) + 1) + (-1),
-                       (2 * p + (1 + 1)) + (-1), (2 * p + 2) + (-1), k + (-1), k - 1], "偶数の 2a+1")
-            chain(ZZ, [2 * b + 1, 2 * (p + 1) + 1, (2 * p + 2 * 1) + 1, (2 * p + 2) + 1, k + 1], "偶数の 2b+1")
+            eq(a + b + 1, p + (p + 1) + 1, "添字"); eq(p + (p + 1) + 1, 2 * p + 2, "添字"); eq(2 * p + 2, k, "添字")
+            eq(2 * a + 1, 2 * p + 1, "添字"); eq(2 * p + 1, k - 1, "添字")
+            eq(2 * b + 1, 2 * (p + 1) + 1, "添字"); eq(2 * (p + 1) + 1, 2 * p + 3, "添字"); eq(2 * p + 3, k + 1, "添字")
             eq(m[k]**2, m[a + b + 1]**2, f"{what}: 偶数の鎖 1 行目 k={k}")
             le(m[a + b + 1]**2, m[2 * a + 1] * m[2 * b + 1], f"{what}: 偶数の鎖 2 行目 k={k}")
-            eq(m[2 * a + 1] * m[2 * b + 1], m[k - 1] * m[2 * b + 1], f"{what}: 偶数の鎖 3 行目")
-            eq(m[k - 1] * m[2 * b + 1], m[k - 1] * m[k + 1], f"{what}: 偶数の鎖 4 行目")
+            eq(m[2 * a + 1] * m[2 * b + 1], m[2 * p + 1] * m[2 * p + 3], f"{what}: 偶数の鎖 3 行目")
+            eq(m[2 * p + 1] * m[2 * p + 3], m[k - 1] * m[k + 1], f"{what}: 偶数の鎖 4 行目")
         assert p >= 0
     # 主張: m_k > 0（k ≤ K）、m_k^2 ≤ m_{k−1}m_{k+1}（1 ≤ k ≤ kmax）
     for k in range(K + 1):

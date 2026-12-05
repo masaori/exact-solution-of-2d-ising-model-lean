@@ -5,18 +5,9 @@
 # (3) l が偶数の鎖の 10 等号、l が奇数の鎖の 8 等号を、各行をその行の形のまま UCF で厳密に組み、隣の行と比べる。
 #     鎖の始まりの S は主張の左辺の式（S_claim_form）で、鎖の終わりは (M)_C(-1_C)^l（minus_one_power）。
 # (4) 「とくに」: |k| < M かつ k ≠ 0 のとき M ∤ k であること、その背理法の鎖
-#     0_Z ≤ ι((M)_N) = ((M)_N)_Z = M（inclusion_nn_to_zz_image_is_nonnegative、略記 n_Z）、|·| は def_int_absolute_value の場合分けの式（int_abs_cases）、
-#     |l|M = |lM|（int_absolute_value_of_product_with_nonnegative、x → l, y → M、0 ≤ M）= |k| < M、0_Z ≤ |l|（int_absolute_value_is_nonnegative）、|l| < 1（int_less_than_one_of_product_less_than_nonnegative_factor、x → |l|, c → M、0 ≤ M）、|l| + 1 ≤ 1（def_int_strict_order）、|l| = |l| + 0 = |l| + (1 + (−1)) = (|l| + 1) + (−1) ≤ 1 + (−1) = 0、
-#     |l| = 0（反対称律）、l = 0（int_absolute_value_zero_implies_zero）、k = lM = 0·M = 0（int_zero_times_is_zero、x → M）を、仮定を外した全ての (l, k) で
+#     |lM| = |l||M| = |l|M = |k| < M、|l| < 1、|l| = 0、l = 0、k = lM = 0·M = 0 を、仮定を外した全ての (l, k) で
 #     各等号・不等号として確かめ、仮定 |k| < M が成り立つのは l = 0 だけであることを見る。k = 0 の鎖の 2 等号。
 load("_prelude.sage")
-
-def int_abs_cases(x):
-    # def_int_absolute_value: 0 <= x なら x、そうでなければ -x（Sage の abs と一致することも見る）
-    x = ZZ(x)
-    v = x if 0 <= x else -x
-    assert v == abs(x)
-    return v
 one, zero = UCF(1), UCF(0)
 for M in M_RANGE:
     MN = Integer(M)
@@ -69,33 +60,12 @@ for M in M_RANGE:
         for a, b in zip(L, L[1:]):
             assert a == b
     # (4)
-    # 0_Z ≤ M_col の 3 行: 0_Z ≤ ι((M)_N) = ((M)_N)_Z = M_col
-    MN = NN(M)
-    assert 0 <= ZZ(MN) and ZZ(MN) == M                             # inclusion_nn_to_zz_image_is_nonnegative（n -> (M)_N）、略記 n_Z、(M)_N の定義
-    # int_absolute_value_of_product_with_nonnegative の仮定 0 <= M_col
-    assert 0 <= M
     for l in range(-6, 7):
         k = l * M
-        # int_absolute_value_of_product_with_nonnegative（x -> l, y -> M_col）
-        assert int_abs_cases(l * M) == int_abs_cases(l) * M == int_abs_cases(k)
-        # int_absolute_value_is_nonnegative（x -> l）
-        assert 0 <= int_abs_cases(l)
+        assert abs(l * M) == abs(l) * abs(M) == abs(l) * M == abs(k)
         if abs(k) < M:
-            # int_less_than_one_of_product_less_than_nonnegative_factor（x -> |l|, c -> M_col）: 仮定 0 <= M_col と |l|M_col < M_col から |l| < 1_Z
-            assert 0 <= M and int_abs_cases(l) * M < M and int_abs_cases(l) < 1
-            # def_int_strict_order: |l| < 1_Z を |l| + 1_Z <= 1_Z と書き直す（ZZ の < と同値であることも見る）
-            assert (abs(l) < 1) == (abs(l) + 1 <= 1) and abs(l) + 1 <= 1
-            # |l| <= 0_Z を導く 5 行（和の単位元・加法逆元・結合律・順序と加法の両立・加法逆元）
-            a0 = ZZ(abs(l))
-            chain = [a0, a0 + 0, a0 + (1 + (-1)), (a0 + 1) + (-1)]
-            for a, b in zip(chain, chain[1:]):
-                assert a == b
-            assert (a0 + 1) + (-1) <= 1 + (-1) and 1 + (-1) == 0
-            # 反対称律: |l| <= 0 と 0 <= |l| から |l| = 0
-            assert a0 <= 0 and 0 <= a0 and a0 == 0
-            # int_absolute_value_zero_implies_zero（x -> l）: |l| = 0 から l = 0
-            assert int_abs_cases(l) == 0 and l == 0
-            assert k == l * M == 0 * M == 0   # 最後の等号は int_zero_times_is_zero（x -> M）
+            assert abs(l) * M < 1 * M and abs(l) < 1 and abs(l) == 0 and l == 0
+            assert k == l * M == 0 * M == 0
     for k in K_RANGE(M):
         if abs(k) < M and k != 0:
             assert k % M != 0

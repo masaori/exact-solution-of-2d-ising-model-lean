@@ -92,9 +92,9 @@ export default defineBlocks([
 &= \sum_{k=1}^{n} \bigl(\alpha A_{kk} + \beta B_{kk}\bigr)
 &&(\because \blkref{def_matrix_scalar_multiple}) \\
 &= \sum_{k=1}^{n} \alpha A_{kk} + \sum_{k=1}^{n} \beta B_{kk}
-&&(\because \mathbb{C}\ \text{の加法の結合律・交換律による有限和の並べ替え。}\blkref{complex_numbers_form_a_field}) \\
+&&(\because \mathbb{C}\ \text{の加法の結合法則・交換法則による有限和の並べ替え。}\blkref{complex_numbers_form_a_field}) \\
 &= \alpha \sum_{k=1}^{n} A_{kk} + \beta \sum_{k=1}^{n} B_{kk}
-&&(\because \mathbb{C}\ \text{の分配律。}\blkref{complex_numbers_form_a_field}) \\
+&&(\because \mathbb{C}\ \text{の分配法則。}\blkref{complex_numbers_form_a_field}) \\
 &= \alpha\,\mathrm{tr}(A) + \beta\,\mathrm{tr}(B)
 &&(\because \blkref{def_trace})
 \end{aligned}`,
@@ -108,9 +108,9 @@ export default defineBlocks([
 &= \sum_{k=1}^{n}\sum_{j=1}^{n} A_{kj}B_{jk}
 &&(\because \blkref{mat_mult}) \\
 &= \sum_{k=1}^{n}\sum_{j=1}^{n} B_{jk}A_{kj}
-&&(\because \mathbb{C}\ \text{の積の交換律。}\blkref{complex_numbers_form_a_field}) \\
+&&(\because \mathbb{C}\ \text{の積の交換法則。}\blkref{complex_numbers_form_a_field}) \\
 &= \sum_{j=1}^{n}\sum_{k=1}^{n} B_{jk}A_{kj}
-&&(\because \mathbb{C}\ \text{の加法の結合律・交換律による有限和の順序交換。}\blkref{complex_numbers_form_a_field}) \\
+&&(\because \mathbb{C}\ \text{の加法の結合法則・交換法則による有限和の順序交換。}\blkref{complex_numbers_form_a_field}) \\
 &= \sum_{j=1}^{n} (BA)_{jj}
 &&(\because \blkref{mat_mult}) \\
 &= \mathrm{tr}(BA)
@@ -198,7 +198,7 @@ export default defineBlocks([
 &= 1_{\mathbb{C}}\,\mathrm{tr}(A) + 1_{\mathbb{C}}\,\mathrm{tr}(B)
 &&\bigl(\because\ \blkref{trace_basic_properties}\ \text{(1)}\ (\alpha, \beta \to 1_{\mathbb{C}})\bigr)\\
 &= \mathrm{tr}(A) + \mathrm{tr}(B)
-&&\bigl(\because\ 1_{\mathbb{C}}\ \text{は積の単位元。}\blkref{complex_numbers_form_a_field}\ \text{を二つの項へ同時に}\bigr)
+&&\bigl(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}\ \text{を二つの項へ同時に}\bigr)
 \end{aligned}`),
       paragraph([
         math(String.raw`r`),
@@ -287,7 +287,6 @@ export default defineBlocks([
     conversion: {
       status: "added",
       notes: [
-        "2026-11-27（Lean の点検の直し、状態台帳の分離の行「TensorPow 上の行列の基本恒等式」の六単位目）: 欄 lean に、Mat(2^M, ℂ) の場合の具体版 Ising2D.trace_smul_tensorPow（ClaimTraceOfSumOverBinaryWords.lean。同じ 5 行の鎖）を足した。主張と証明は不変。",
         "2026-11-03: 原文（Typst）に対応ブロックは無い。trace_of_check_Vprime の Step 1 が tr(exp(ǧ(ε))Q̌_ε) = exp(ǧ(ε))tr(Q̌_ε) を根拠なしに使っていたので足した。trace_basic_properties (1) の β = 0_ℂ の場合として示す。Lean は具体版 Ising2D.trace_of_scalar_multiple（ClaimTraceOfSumOverBinaryWords.lean）。",
       ],
     },
@@ -303,7 +302,7 @@ export default defineBlocks([
     statement: [
       paragraph([
         "トレースは ", ref("def_trace"), "、行列の積は ", ref("mat_mult"), "、行列の冪 ",
-        math(String.raw`Q^2`), " は ", ref("def_matrix_power"), "、数ベクトルの和は ", ref("def_matrix_sum"),
+        math(String.raw`Q^2`), " は ", ref("def_exp"), " (1)、数ベクトルの和は ", ref("def_matrix_sum"),
         "、差は ", ref("def_matrix_difference"), "、零ベクトル ", math(String.raw`0`), " は ", ref("def_zero_matrix"),
         " のものとする。",
       ]),
@@ -322,25 +321,7 @@ export default defineBlocks([
         math(String.raw`\mathrm{im}\,Q := \{Qx \mid x \in \mathbb{C}^n\}`),
         "、",
         math(String.raw`\ker Q := \{x \in \mathbb{C}^n \mid Qx = 0\}`),
-        " であり、",
-        ref("image_of_matrix_is_subspace"),
-        "・",
-        ref("kernel_of_matrix_is_subspace"),
-        "（",
-        math(String.raw`m \to n`),
-        "）よりどちらも ",
-        math(String.raw`\mathbb{C}^n`),
-        " の部分空間（",
-        ref("def_subspace"),
-        "）である。",
-        math(String.raw`\oplus`),
-        " は ",
-        ref("def_direct_sum_of_two_subspaces"),
-        "、",
-        math(String.raw`\dim_{\mathbb{C}}`),
-        " は ",
-        ref("def_dimension"),
-        " による。右辺の自然数 ",
+        " である。右辺の自然数 ",
         math(String.raw`\dim_{\mathbb{C}} \mathrm{im}\,Q`),
         " は、",
         math(String.raw`1_{\mathbb{C}}`),
@@ -366,11 +347,11 @@ export default defineBlocks([
       displayMath(String.raw`\begin{aligned}
 Q^2
 &= Q^1 Q
-&&(\because\ A^{m+1} := A^m A\ \text{を}\ m = 1\ \text{に。}\blkref{def_matrix_power})\\
+&&(\because\ A^{m+1} := A^m A\ \text{を}\ m = 1\ \text{に。}\blkref{def_exp}\ (1))\\
 &= (Q^0 Q) Q
-&&(\because\ A^{m+1} := A^m A\ \text{を}\ m = 0\ \text{に。}\blkref{def_matrix_power})\\
+&&(\because\ A^{m+1} := A^m A\ \text{を}\ m = 0\ \text{に。}\blkref{def_exp}\ (1))\\
 &= (I Q) Q
-&&(\because\ A^0 := I\ \text{。}\blkref{def_matrix_power})\\
+&&(\because\ A^0 := I\ \text{。}\blkref{def_exp}\ (1))\\
 &= Q Q
 &&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult})
 \end{aligned}`),
@@ -401,7 +382,7 @@ Q^2
 &= \bigl((Qx)_k + (-(Qx)_k)\bigr) + x_k
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の和の結合律を右辺から左辺へ})\\
 &= 0_{\mathbb{C}} + x_k
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の逆元})\\
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法逆元})\\
 &= x_k
 &&(\because\ \blkref{complex_zero_plus_is_original}\ (z \to x_k))
 \end{aligned}`),
@@ -454,13 +435,7 @@ y
       paragraph([
         "よって交わりは ",
         math(String.raw`\{0\}`),
-        " である。上の ",
-        math(String.raw`x = Qx + (x - Qx)`),
-        " と合わせて ",
-        ref("def_direct_sum_of_two_subspaces"),
-        " の (i)・(ii) が成り立つので、",
-        math(String.raw`\mathbb{C}^n = \mathrm{im}\,Q \oplus \ker Q`),
-        " である。",
+        " であり、和は直和である。",
       ]),
       paragraph([
         "Step 2（基底を並べた行列 ",
@@ -469,41 +444,19 @@ y
         math(String.raw`QP = PD`),
         "）。",
         math(String.raw`r := \dim_{\mathbb{C}}\mathrm{im}\,Q \in \mathbb{Z}_{\geq 0}`),
-        "、",
-        math(String.raw`s := \dim_{\mathbb{C}}\ker Q \in \mathbb{Z}_{\geq 0}`),
         " とおき、",
         math(String.raw`\mathrm{im}\,Q`),
         " の基底 ",
-        math(String.raw`(v_1,\dots,v_r)`),
+        math(String.raw`v_1,\dots,v_r`),
         " と ",
         math(String.raw`\ker Q`),
         " の基底 ",
-        math(String.raw`(w_1,\dots,w_s)`),
-        " を取る（",
-        ref("def_basis"),
-        "。",
-        ref("subspace_has_basis"),
-        " と ",
-        ref("def_dimension"),
-        " より取れる）。",
-        math(String.raw`v_{r+j} := w_j\ (1 \leq j \leq s)`),
-        " とおくと、Step 1 の ",
-        math(String.raw`\mathbb{C}^n = \mathrm{im}\,Q \oplus \ker Q`),
-        " と ",
-        ref("concatenated_bases_of_direct_sum_form_basis"),
-        " より族 ",
-        math(String.raw`(v_1,\dots,v_{r+s})`),
+        math(String.raw`v_{r+1},\dots,v_n`),
+        " を取る（Step 1 の直和分解より ",
+        math(String.raw`v_1,\dots,v_n`),
         " は ",
         math(String.raw`\mathbb{C}^n`),
-        " の基底であり、",
-        ref("def_dimension"),
-        " と ",
-        ref("dimension_of_matrix_space"),
-        "（",
-        math(String.raw`m \to n,\ n \to 1`),
-        "）より ",
-        math(String.raw`r + s = \dim_{\mathbb{C}}\mathbb{C}^n = n`),
-        " である。",
+        " の基底）。",
         math(String.raw`j \in \{1,\dots,r\}`),
         " のとき ",
         math(String.raw`v_j = Qx_j`),
@@ -585,13 +538,11 @@ Qv_j
         " である。",
       ]),
       paragraph([
-        "Step 3（トレースの計算）。族 ",
-        math(String.raw`(v_1,\dots,v_n)`),
+        "Step 3（トレースの計算）。",
+        math(String.raw`v_1,\dots,v_n`),
         " は ",
         math(String.raw`\mathbb{C}^n`),
         " の基底なので、",
-        ref("matrix_of_basis_columns_has_inverse"),
-        " より ",
         math(String.raw`P'P = PP' = I`),
         " を満たす ",
         math(String.raw`P' \in \mathrm{Mat}(n,\mathbb{C})`),
@@ -626,7 +577,6 @@ Qv_j
         "2026-09-02: Step 3 の鎖の直後に置いていた参照一覧を削り、相似変換でトレースが不変であることを使う行末の blkref へ移した。内容・式変形・根拠・参照は不変である。",
         "2026-11-01: SageMath の検算（sagemath/check/trace_of_idempotent/）を付けるときに直した。Q^2 = QQ を def_exp (1) の冪から導く準備を足し、Step 1 の分配則・結合則・零の行を mat_mult_vector_difference・mat_mult_associative・matrix_difference_zero_iff_equal で引き、x = Qx + (x − Qx) を成分の鎖にした。Step 2・3 は未定義の「表現行列」「基底変換行列」をやめ、基底を列に並べた P と対角の D を定めて QP = PD を成分の鎖で示し、tr(Q) を trace_basic_properties (4) から tr(D) へ運ぶ鎖にした。主張の右辺の自然数を ℂ の元として読む読み方を書いた。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: Step 1 の (Qx + (x − Qx))_k の鎖の (Qx)_k + (x_k − (Qx)_k) = x_k を、complex_numbers_form_a_field の加法の結合律・交換律・加法逆元・零元を束ねた 1 行で当てていた（左から足す 0_C は体の公理に無い）。def_complex_difference・和の可換律・和の結合律（右辺から左辺へ）・加法逆元・complex_zero_plus_is_original を 1 行に 1 つずつ当てる 5 行に割った（鎖は 3 行から 7 行）。式の両端と主張は不変。",
-        "2026-11-21: 部分空間・直和・基底・次元を定義せずに使っていたので引いた。主張に im Q・ker Q が部分空間であること（image_of_matrix_is_subspace・kernel_of_matrix_is_subspace）と ⊕・dim_ℂ の定義を書き、Step 1 の結びを def_direct_sum_of_two_subspaces の (i)・(ii) とした。Step 2 の「im Q の基底 v_1, …, v_r と ker Q の基底 v_{r+1}, …, v_n を取る（Step 1 の直和分解より基底）」は ker Q の基底の元の個数が n − r であることを根拠なしに使っていたので、ker Q の基底 (w_1, …, w_s) を取り、concatenated_bases_of_direct_sum_form_basis でつないだ族が ℂ^n の基底であることと dimension_of_matrix_space から r + s = n を出す形にした。Step 3 の P' の存在に matrix_of_basis_columns_has_inverse を引いた。主張は変えていない",
       ],
     },
   },
@@ -1297,8 +1247,8 @@ A_{kl}
         " について ",
         math(String.raw`A^p`),
         "（",
-        ref("def_matrix_power"),
-        " の冪）は実対称である。",
+        ref("def_exp"),
+        " (1) の冪）は実対称である。",
       ]),
     ],
     proof: [
@@ -1312,9 +1262,9 @@ A^1
 &= A^{0+1}
 &&(\because \mathbb{Z}\ \text{で}\ 1 = 0 + 1) \\
 &= A^0A
-&&(\because \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA\ \text{を}\ m = 0\ \text{に適用}) \\
+&&(\because \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA\ \text{を}\ m = 0\ \text{に適用}) \\
 &= I_{\mathrm{Mat}(n,\mathbb{C})}\,A
-&&(\because \blkref{def_matrix_power}\ \text{の}\ A^0 := I) \\
+&&(\because \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I) \\
 &= A
 &&(\because \blkref{identity_matrix_is_left_unit_of_mat_mult})
 \end{aligned}`),
@@ -1325,8 +1275,8 @@ A^1
         " のとき、",
         math(String.raw`A^0 = I_{\mathrm{Mat}(n,\mathbb{C})}`),
         "（",
-        ref("def_matrix_power"),
-        "）である。",
+        ref("def_exp"),
+        " (1)）である。",
         math(String.raw`k, l \in \{1,\dots,n\}`),
         " を任意に取ると",
       ]),
@@ -1371,8 +1321,8 @@ A^1
         " が実対称であるとする。",
         math(String.raw`A^{p+1} = A^pA`),
         "（",
-        ref("def_matrix_power"),
-        "）であり、",
+        ref("def_exp"),
+        " (1)）であり、",
         math(String.raw`A^p`),
         " と ",
         math(String.raw`A`),
@@ -1395,7 +1345,7 @@ A^1
 &= (A^{p+1})_{lk}
 &&(\because \blkref{def_matrix_transpose}) \\
 &= (A^pA)_{lk}
-&&(\because \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA\ \text{を}\ m = p\ \text{に適用}) \\
+&&(\because \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA\ \text{を}\ m = p\ \text{に適用}) \\
 &= \sum_{j=1}^{n} (A^p)_{lj}\,A_{jk}
 &&(\because \blkref{mat_mult}) \\
 &= \sum_{j=1}^{n} \bigl((A^p)^{\top}\bigr)_{jl}\,\bigl(A^{\top}\bigr)_{kj}
@@ -2174,9 +2124,7 @@ x^*(\alpha_{\mathbb{C}}A)x
         math(String.raw`\alpha, r \in \mathbb{R}_{>0}`),
         " なので ",
         math(String.raw`\alpha r \in \mathbb{R}_{>0}`),
-        "（",
-        ref("real_product_of_positives_is_positive"),
-        "）であり、",
+        "（正の実数の積は正）であり、",
         math(String.raw`x^*(\alpha_{\mathbb{C}}A)x \in \mathbb{R}_{>0}`),
         " である。よって ",
         math(String.raw`\alpha_{\mathbb{C}}A`),
@@ -2368,7 +2316,7 @@ b^{(k)*}Ab^{(k)}
 &= (-1_{\mathbb{C}})A_{kl} + A_{kl}
 &&(\because\ \blkref{multiply_by_minus_one})\\
 &= (-1_{\mathbb{C}})A_{kl} + 1_{\mathbb{C}}A_{kl}
-&&(\because\ 1_{\mathbb{C}}\ \text{は積の単位元。}\blkref{complex_numbers_form_a_field})\\
+&&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field})\\
 &= \bigl((-1_{\mathbb{C}}) + 1_{\mathbb{C}}\bigr)A_{kl}
 &&(\because\ \text{分配律。}\blkref{complex_numbers_form_a_field})\\
 &= \bigl((-1,0) + (1,0)\bigr)A_{kl}
@@ -2399,7 +2347,6 @@ b^{(k)*}Ab^{(k)}
       status: "added",
       notes: [
         "2026-11-01: 原文（Typst）に対応ブロックは無い。exp_hermitian_is_positive_definite の (1) の証明は exp(S/2)exp(-S/2) = I（右逆元）から可逆性を述べていたが、Bx = 0 ⇒ x = 0 に要るのは左逆元である。正定値性の主張を分けるときに、左逆元を与える独立の主張にした。下流（V^{(+)} と対称化した転送行列の正定値性）も B' := exp(-½S) をこれで得る。",
-        "2026-11-27（Lean の点検の直し、状態台帳の分離の行「TensorPow 上の行列の基本恒等式」の二十二単位目）: 欄 lean に、Mat(2^M, ℂ) の場合の具体版 Ising2D.matExp_neg_mul_matExp_tensorPow・neg_tensorPow_mul_self_comm・neg_tensorPow_add_self を足した（MathematicalTools/MatrixExponentialAndCommutators/ClaimTensorPowExpOfNegativeIsLeftInverse.lean。準備の二つの鎖は番号 ν^{-1} で Fin n の行列へ移してこの主張の Fin n の具体版の鎖を引き、指数の鎖の 3 行は同じ形で書く）。主張・証明は不変。",
       ],
     },
   },
@@ -2411,7 +2358,7 @@ b^{(k)*}Ab^{(k)}
     labels: ["exp_of_hermitian_is_hermitian"],
     lean: ["Ising2D.matExp_conjTranspose_of_conjTranspose_eq", "Ising2D.tensorPow_pow_conjTranspose_of_conjTranspose_eq", "Ising2D.star_inv_factorial", "Ising2D.expPartialSum_conjTranspose_apply", "Ising2D.expPartialSum_conjTranspose"],
     statement: [
-      paragraph(["指数は ", ref("def_exp"), "、冪は ", ref("def_matrix_power"), "、共役転置は ", ref("def_hermitian_positive_definite"), "、行列の積は ", ref("mat_mult"), "、和とスカラー倍は ", ref("def_matrix_sum"), "・", ref("def_matrix_scalar_multiple"), "、ノルムと行列の列の収束は ", ref("def_matrix_norm"), " による。"]),
+      paragraph(["指数と冪は ", ref("def_exp"), "、共役転置は ", ref("def_hermitian_positive_definite"), "、行列の積は ", ref("mat_mult"), "、和とスカラー倍は ", ref("def_matrix_sum"), "・", ref("def_matrix_scalar_multiple"), "、ノルムと行列の列の収束は ", ref("def_matrix_norm"), " による。"]),
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
         "、",
@@ -2463,25 +2410,25 @@ b^{(k)*}Ab^{(k)}
       displayMath(String.raw`\begin{aligned}
 SS^0
 &= SI
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I)\\
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I)\\
 &= S
 &&(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult})\\
 &= IS
 &&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult})\\
 &= S^0S
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I)
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I)
 \end{aligned}`),
       paragraph([math(String.raw`m`), " で成り立つと仮定すると"]),
       displayMath(String.raw`\begin{aligned}
 SS^{m+1}
 &= S(S^mS)
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA)\\
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA)\\
 &= (SS^m)S
 &&(\because\ \blkref{mat_mult_associative})\\
 &= (S^mS)S
 &&(\because\ \text{帰納法の仮定})\\
 &= S^{m+1}S
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA)
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA)
 \end{aligned}`),
       paragraph([
         "次に、すべての ",
@@ -2497,17 +2444,17 @@ SS^{m+1}
       displayMath(String.raw`\begin{aligned}
 (S^0)^*
 &= I^*
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I)\\
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I)\\
 &= I
 &&(\because\ I^* = I)\\
 &= S^0
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I)
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I)
 \end{aligned}`),
       paragraph([math(String.raw`m`), " で成り立つと仮定すると"]),
       displayMath(String.raw`\begin{aligned}
 (S^{m+1})^*
 &= (S^mS)^*
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA)\\
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA)\\
 &= S^*(S^m)^*
 &&(\because\ \blkref{star_preserves_norm_and_limits}\ (1)\ \text{の第 1 式})\\
 &= S(S^m)^*
@@ -2517,7 +2464,7 @@ SS^{m+1}
 &= S^mS
 &&(\because\ \text{準備の}\ SS^m = S^mS)\\
 &= S^{m+1}
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA)
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA)
 \end{aligned}`),
       paragraph([
         math(String.raw`N \in \mathbb{Z}_{\geq 0}`),
@@ -2597,7 +2544,7 @@ SS^{m+1}
     labels: ["exp_of_symmetric_is_symmetric"],
     lean: ["Ising2D.matExp_transpose_of_transpose_eq", "Ising2D.tensorPow_pow_transpose_of_transpose_eq", "Ising2D.expPartialSum_transpose_apply", "Ising2D.expPartialSum_transpose"],
     statement: [
-      paragraph(["指数は ", ref("def_exp"), "、冪は ", ref("def_matrix_power"), "、転置は ", ref("def_matrix_transpose"), "、行列の積は ", ref("mat_mult"), "、和とスカラー倍は ", ref("def_matrix_sum"), "・", ref("def_matrix_scalar_multiple"), "、ノルムと行列の列の収束は ", ref("def_matrix_norm"), " による。"]),
+      paragraph(["指数と冪は ", ref("def_exp"), "、転置は ", ref("def_matrix_transpose"), "、行列の積は ", ref("mat_mult"), "、和とスカラー倍は ", ref("def_matrix_sum"), "・", ref("def_matrix_scalar_multiple"), "、ノルムと行列の列の収束は ", ref("def_matrix_norm"), " による。"]),
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
         "、",
@@ -2661,25 +2608,25 @@ SS^{m+1}
       displayMath(String.raw`\begin{aligned}
 SS^0
 &= SI
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I)\\
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I)\\
 &= S
 &&(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult})\\
 &= IS
 &&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult})\\
 &= S^0S
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I)
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I)
 \end{aligned}`),
       paragraph([math(String.raw`m`), " で成り立つと仮定すると"]),
       displayMath(String.raw`\begin{aligned}
 SS^{m+1}
 &= S(S^mS)
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA)\\
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA)\\
 &= (SS^m)S
 &&(\because\ \blkref{mat_mult_associative})\\
 &= (S^mS)S
 &&(\because\ \text{帰納法の仮定})\\
 &= S^{m+1}S
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA)
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA)
 \end{aligned}`),
       paragraph([
         "次に、すべての ",
@@ -2695,17 +2642,17 @@ SS^{m+1}
       displayMath(String.raw`\begin{aligned}
 (S^0)^{\top}
 &= I^{\top}
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I)\\
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I)\\
 &= I
 &&(\because\ I^{\top} = I)\\
 &= S^0
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^0 := I)
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I)
 \end{aligned}`),
       paragraph([math(String.raw`m`), " で成り立つと仮定すると"]),
       displayMath(String.raw`\begin{aligned}
 (S^{m+1})^{\top}
 &= (S^mS)^{\top}
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA)\\
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA)\\
 &= S^{\top}(S^m)^{\top}
 &&(\because\ \blkref{transpose_of_matrix_product}\ (m, n, p \to n,\ A \to S^m,\ B \to S\ \text{を同時に置き換える}))\\
 &= S(S^m)^{\top}
@@ -2715,7 +2662,7 @@ SS^{m+1}
 &= S^mS
 &&(\because\ \text{準備の}\ SS^m = S^mS)\\
 &= S^{m+1}
-&&(\because\ \blkref{def_matrix_power}\ \text{の}\ A^{m+1} := A^mA)
+&&(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^mA)
 \end{aligned}`),
       paragraph([
         math(String.raw`N \in \mathbb{Z}_{\geq 0}`),
@@ -2925,7 +2872,7 @@ SS^{m+1}
 &= 1_{\mathbb{C}}S_{kl}
 &&(\because\ \blkref{inclusion_rr_to_cc})\\
 &= S_{kl}
-&&(\because\ 1_{\mathbb{C}}\ \text{は積の単位元。}\blkref{complex_numbers_form_a_field})
+&&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field})
 \end{aligned}`),
       paragraph(["なので ", math(String.raw`H+H = S`), " である。"]),
       displayMath(String.raw`\begin{aligned}

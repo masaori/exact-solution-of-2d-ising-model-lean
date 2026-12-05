@@ -31,7 +31,7 @@ export default defineBlocks([
     lean: ["Ising2D.complex_conjugate_star_finite_sum", "Ising2D.complex_conjugate_of_finite_sum_succ", "Ising2D.complex_conjugate_of_add", "Ising2D.complex_conjugate_of_sum_two"],
     statement: [
       paragraph([
-        math(String.raw`m \in \mathbb{Z}_{\geq 0}`),
+        math(String.raw`m \in \mathbb{Z}_{\geq 1}`),
         "、",
         math(String.raw`z_1,\dots,z_m \in \mathbb{C}`),
         " について",
@@ -73,28 +73,6 @@ export default defineBlocks([
 &&(\because\ \blkref{def_complex_conjugate})
 \end{aligned}`),
       paragraph([
-        math(String.raw`m = 0`),
-        " のとき",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\overline{\textstyle\sum_{j=1}^{0} z_j}
-&= \overline{0_{\mathbb{C}}}
-&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ \text{の}\ \textstyle\sum_{j=1}^{0} z_j := 0_{\mathbb{C}}\bigr)\\
-&= \overline{(0,0)}
-&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{の}\ 0_{\mathbb{C}} := (0_{\mathbb{R}})_{\mathbb{C}}\ \text{と}\ \iota_{\mathbb{R}\to\mathbb{C}}(x) := (x,0)\ (x \to 0)\bigr)\\
-&= (0,-0)
-&&(\because\ \blkref{def_complex_conjugate})\\
-&= (0,0)
-&&(\because\ \blkref{real_negation_of_zero_is_zero})\\
-&= 0_{\mathbb{C}}
-&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{の}\ 0_{\mathbb{C}} := (0_{\mathbb{R}})_{\mathbb{C}}\ \text{と}\ \iota_{\mathbb{R}\to\mathbb{C}}(x) := (x,0)\ (x \to 0)\ \text{を右辺から左辺へ}\bigr)\\
-&= \textstyle\sum_{j=1}^{0} \overline{z_j}
-&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ \text{の}\ \textstyle\sum_{j=1}^{0} z_j := 0_{\mathbb{C}}\ (z_j \to \overline{z_j})\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph([
-        "である。",
-        math(String.raw`m \in \mathbb{Z}_{\geq 1}`),
-        " は ",
         math(String.raw`m`),
         " についての帰納法で示す。",
         math(String.raw`m = 1`),
@@ -128,7 +106,6 @@ export default defineBlocks([
       notes: [
         "2026-11-01: 原文（Typst）に対応ブロックは無い。star_preserves_norm_and_limits の証明は「複素共役は和を保つ」を frobenius_inner_product_axioms の証明冒頭から引いていた。証明の中の計算は主張として引けないので、有限和の形で独立の主張にした。",
         "2026-11-18（Lean の通しの証明のゴールラインの確認）: 3 行目の根拠「ℝ で −(y+v) = (−y)+(−v)」を、この回に足した主張 real_negation_of_sum_is_sum_of_negations（文字を p, q に替え p → y, q → v）の参照にした（文書の並びでは前のファイルのブロック）。式・鎖の両端・段数は不変。",
-        "2026-11-25（Lean の点検の直し、状態台帳の行「有限和と有限集合の記号」の三単位目）: def_finite_sum_of_complex_numbers が項の無い族の和 Σ_{j=1}^{0} z_j := 0_ℂ を定めたので、主張の m の範囲を ℤ_{≥1} から ℤ_{≥0} へ広げ、証明の冒頭に m = 0 の鎖（空の和の式と、0_ℂ の共役が 0_ℂ であること）を足した。m ≥ 1 の帰納法の鎖は変えていない。Lean の m = 0 の段は Fin.sum_univ_zero から finset_sum_fin_complex_eq_finite_sum_of_complex_numbers の空の和の式へ替えた。数値検証に m = 0 を足した。",
       ],
     },
   },
@@ -931,8 +908,8 @@ u
         " より ",
         math(String.raw`\beta=\|B\|\,\|B\|>0`),
         "（",
-        ref("real_product_of_positives_is_positive"),
-        "）なので ",
+        math(String.raw`\mathbb{R}`),
+        " で正の数どうしの積は正）なので ",
         math(String.raw`\beta\neq 0`),
         " であり、",
         ref("real_inclusion_preserves_inverse"),
@@ -1386,13 +1363,13 @@ u+\overline{u}
 &= \frac{m!}{(k-1)!\,(m-k+1)!}+\frac{m!}{k!\,(m-k)!}
    \quad (\because \text{二項係数の定義}) \\
 &= \frac{m!\cdot k}{k!\,(m+1-k)!}+\frac{m!\cdot (m+1-k)}{k!\,(m+1-k)!}
-   \quad \left(\because \blkref{def_factorial}\ \text{の}\ (j+1)! := (j+1)\cdot j!\ (j \to k-1,\ j \to m-k)\right) \\
+   \quad \left(\because k!=k\cdot(k-1)!,\ (m+1-k)!=(m+1-k)\cdot(m-k)!\right) \\
 &= \frac{m!\left(k+(m+1-k)\right)}{k!\,(m+1-k)!}
    \quad (\because \text{分配律}) \\
 &= \frac{m!\,(m+1)}{k!\,(m+1-k)!}
    \quad (\because k+(m+1-k)=m+1) \\
 &= \frac{(m+1)!}{k!\,(m+1-k)!}
-   \quad (\because \blkref{def_factorial}\ \text{の}\ (m+1)! := (m+1)\cdot m!) \\
+   \quad (\because (m+1)!=(m+1)\cdot m!) \\
 &= \binom{m+1}{k}
    \quad (\because \text{二項係数の定義})
 \end{aligned}`,
@@ -1409,9 +1386,9 @@ u+\overline{u}
 &= \binom{m}{0}
    \quad (\because \text{零元との和}) \\
 &= 1
-   \quad (\because \text{二項係数の定義と }\blkref{def_factorial}\text{ の } 0! := 1) \\
+   \quad (\because \text{二項係数の定義と } 0!=1) \\
 &= \binom{m+1}{0}
-   \quad (\because \text{二項係数の定義と }\blkref{def_factorial}\text{ の } 0! := 1)
+   \quad (\because \text{二項係数の定義と } 0!=1)
 \end{aligned}`,
       ),
       paragraph([
@@ -1426,9 +1403,9 @@ u+\overline{u}
 &= \binom{m}{m}
    \quad (\because \text{零元との和}) \\
 &= 1
-   \quad (\because \text{二項係数の定義と }\blkref{def_factorial}\text{ の } 0! := 1) \\
+   \quad (\because \text{二項係数の定義と } 0!=1) \\
 &= \binom{m+1}{m+1}
-   \quad (\because \text{二項係数の定義と }\blkref{def_factorial}\text{ の } 0! := 1)
+   \quad (\because \text{二項係数の定義と } 0!=1)
 \end{aligned}`,
       ),
       paragraph([
@@ -1891,8 +1868,6 @@ h
         math(String.raw`\mathbb{C}`),
         "-線型空間（次元 ",
         math(String.raw`n^2`),
-        "。",
-        ref("dimension_of_matrix_space"),
         "）なので、",
         ref("def_exp"),
         " の ",
@@ -2456,7 +2431,6 @@ X(-X)
         "2026-09-04 の式変形統一で、Step 7 の指数の積の定理に前置きしていた参照段落を削った（各適用行の末尾に同じ \\blkref が既にある）。内容・式変形・根拠は変えていない。",
         "2026-11-02: Step 1 の ad_X(cZ) の鎖で、名前だけの根拠「スカラー倍と行列の積の両立」で 2 つの項を同時に変えていた 1 行を、scalar_multiple_factors_out_of_right_factor（X(cZ)=c(XZ)）と scalar_multiple_factors_out_of_left_factor（(cZ)X=c(ZX)）の 2 行に割ってラベル参照に替えた。",
         "2026-11-02: Step 1 の ad_X(cZ) の鎖の名前だけの根拠「スカラー倍の分配律」を scalar_multiple_distributes_over_matrix_difference へ、Step 7 の X(−X)=(−X)X の鎖の「行列のスカラー倍と積の両立を c=−1 に取ること」2 か所を negation_factors_out_of_right_factor・negation_factors_out_of_left_factor へのラベル参照に替えた（−X は def_matrix_negation の成分ごとの符号反転なので、(−1)X のスカラー倍としてではなく符号反転の主張として引く）。",
-        "2026-11-21: 「次元 n^2」に dimension_of_matrix_space を引いた。証明の中身は変えていない",
       ],
     },
   },
@@ -2500,9 +2474,7 @@ X(-X)
         math(String.raw`\mathrm{M}(n,\mathbb{C})`),
         "（次元 ",
         math(String.raw`n^2`),
-        "（",
-        ref("dimension_of_matrix_space"),
-        "）、ノルムは ",
+        "、ノルムは ",
         ref("def_matrix_norm"),
         "）の自己準同型 ",
         math(String.raw`\mathrm{ad}_X`),
@@ -2620,7 +2592,6 @@ X(-X)
           "（ad_X の定義域・exp の適用先が有限次元線型空間の自己準同型であること）を明示した。",
         "2026-09-04 の式変形統一で、指数写像の定義・級数の収束・共役公式への後置き参照を削り、" +
           "それらを使う等号の行末の (∵ …) へ \\blkref を移した。内容・式変形・根拠は変えていない。",
-        "2026-11-21: 「次元 n^2」に dimension_of_matrix_space を引いた。主張は変えていない",
       ],
     },
   },

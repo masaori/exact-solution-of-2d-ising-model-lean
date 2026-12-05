@@ -29,17 +29,15 @@ export default defineBlocks([
         math(String.raw`x = (x_1,\dots,x_n)`),
         " の全体、",
         math(String.raw`\mathrm{Mat}(n,\mathbb{R})`),
-        " は ",
-        ref("def_real_matrices"),
-        " の記号で、",
-        math(String.raw`P \in \mathrm{Mat}(n,\mathbb{R})`),
-        " の ",
-        math(String.raw`(k,l)`),
-        " 成分を ",
+        " は成分 ",
         math(String.raw`P_{kl}`),
         "（",
         math(String.raw`k,l \in \{1,\dots,n\}`),
-        "）と書く。",
+        "）が実数である ",
+        math(String.raw`n`),
+        " 行 ",
+        math(String.raw`n`),
+        " 列の行列の全体である。",
         math(String.raw`x, y \in \mathbb{R}^n`),
         "、",
         math(String.raw`P \in \mathrm{Mat}(n,\mathbb{R})`),
@@ -66,7 +64,6 @@ export default defineBlocks([
       status: "added",
       notes: [
         "2026-11-01: 原文（Typst）に対応ブロックは無い。psd_cauchy_schwarz は x^⊤Px を定めずに使い、根拠を「成分積は mat_mult の式を実数成分について用い」としていた（mat_mult は複素行列についてだけ述べ、数ベクトルを n×1 行列とみなす同一視を含む）。def_conjugate_bilinear_value と同じく、値を成分の和で定める記号として切り出した。",
-        "2026-11-26（Lean の点検の直し、状態台帳の行「行列とその演算」の三単位目）: Mat(n,ℝ) を「成分が実数である n 行 n 列の行列の全体」と書いていた箇所を def_real_matrices の参照にした。Lean の具体版は x ⬝ᵥ P *ᵥ y（x, y : Conf M → ℝ、P : Matrix (Conf M) (Conf M) ℝ。本文の n = 2^M）で、ν^{-1} で番号へ移すと右辺の二重の和に等しいことを Ising2D.realMatrix_conf_bilinear_value_eq_def_real_bilinear_value で示す（MathematicalTools/KroneckerProductAndMultiFactorBasis/DefinitionRealMatrixOperationsOverMultiIndices.lean）。",
       ],
     },
   },
@@ -103,7 +100,7 @@ export default defineBlocks([
   {
     id: "maxeig_claim_real_bilinear_value_of_symmetric_matrix_is_symmetric",
     kind: "claim",
-    title: { tex: "\\text{対称な実数の行列について、}u^{\\top}Pv\\text{ と }v^{\\top}Pu\\text{ は等しい}" },
+    title: { text: "対称な実数の行列について、u^⊤Pv と v^⊤Pu は等しい" },
     labels: ["real_bilinear_value_of_symmetric_matrix_is_symmetric"],
     lean: ["Ising2D.real_bilinear_value_of_symmetric_matrix_is_symmetric"],
     statement: [
@@ -148,7 +145,7 @@ u^\top Pv
 &=\sum_{l=1}^{n}\sum_{k=1}^{n} \bigl(v_l\,P_{lk}\bigr)\,u_k
 &&\bigl(\because\ \blkref{finite_double_sum_of_real_numbers_interchange}\ (n_1 \to n,\ n_2 \to n,\ c_{k,l} \to (v_l\,P_{lk})\,u_k)\bigr)\\
 &=v^\top Pu
-&&\bigl(\because\ \blkref{def_real_bilinear_value}\ (n \to n,\ P \to P,\ x \to v,\ y \to u\text{。和の添字}\ k, l\ \text{を}\ l, k\ \text{と書く})\ \text{を右辺から左辺へ}\bigr)
+&&\bigl(\because\ \blkref{def_real_bilinear_value}\ (n \to n,\ P \to P,\ x \to v,\ y \to u。\text{和の添字}\ k, l\ \text{を}\ l, k\ \text{と書く})\ \text{を右辺から左辺へ}\bigr)
 \end{aligned}`),
     ],
     conversion: {
@@ -162,7 +159,7 @@ u^\top Pv
   {
     id: "maxeig_claim_real_bilinear_value_is_additive_in_right_vector",
     kind: "claim",
-    title: { tex: "\\text{右のベクトルが成分ごとの和なら、実数の双線型値 }x^{\\top}Pw\\text{ は和に分かれる}" },
+    title: { text: "右のベクトルが成分ごとの和なら、実数の双線型値 x^⊤Pw は和に分かれる" },
     labels: ["real_bilinear_value_is_additive_in_right_vector"],
     lean: ["Ising2D.real_bilinear_value_is_additive_in_right_vector"],
     statement: [
@@ -219,7 +216,7 @@ x^\top Pw
 &=\Bigl(\sum_{k=1}^{n}\sum_{l=1}^{n} \bigl(x_k\,P_{kl}\bigr)\,y_l\Bigr) + \Bigl(\sum_{k=1}^{n}\sum_{l=1}^{n} \bigl(x_k\,P_{kl}\bigr)\,z_l\Bigr)
 &&\bigl(\because\ \blkref{finite_sum_of_real_sums}\ (m \to n,\ \text{添字}\ j \to k,\ a_k \to \textstyle\sum_{l=1}^{n} (x_k\,P_{kl})\,y_l,\ b_k \to \textstyle\sum_{l=1}^{n} (x_k\,P_{kl})\,z_l)\bigr)\\
 &=x^\top Py + x^\top Pz
-&&\bigl(\because\ \blkref{def_real_bilinear_value}\ (n \to n,\ P \to P,\ x \to x,\ y \to y\ \text{と}\ y \to z)\ \text{を右辺から左辺へ 2 か所同時適用}\bigr)
+&&\bigl(\because\ \blkref{def_real_bilinear_value}\ (n \to n,\ P \to P,\ x \to x,\ y \to y\ \text{と}\ y \to z)\ \text{を右辺から左辺へ 2 か所へ同時適用}\bigr)
 \end{aligned}`),
     ],
     conversion: {
@@ -233,7 +230,7 @@ x^\top Pw
   {
     id: "maxeig_claim_real_bilinear_value_is_additive_in_left_vector",
     kind: "claim",
-    title: { tex: "\\text{左のベクトルが成分ごとの和なら、実数の双線型値 }w^{\\top}Px\\text{ は和に分かれる}" },
+    title: { text: "左のベクトルが成分ごとの和なら、実数の双線型値 w^⊤Px は和に分かれる" },
     labels: ["real_bilinear_value_is_additive_in_left_vector"],
     lean: ["Ising2D.real_bilinear_value_is_additive_in_left_vector"],
     statement: [
@@ -292,7 +289,7 @@ w^\top Px
 &=\Bigl(\sum_{k=1}^{n}\sum_{l=1}^{n} \bigl(y_k\,P_{kl}\bigr)\,x_l\Bigr) + \Bigl(\sum_{k=1}^{n}\sum_{l=1}^{n} \bigl(z_k\,P_{kl}\bigr)\,x_l\Bigr)
 &&\bigl(\because\ \blkref{finite_sum_of_real_sums}\ (m \to n,\ \text{添字}\ j \to k,\ a_k \to \textstyle\sum_{l=1}^{n} (y_k\,P_{kl})\,x_l,\ b_k \to \textstyle\sum_{l=1}^{n} (z_k\,P_{kl})\,x_l)\bigr)\\
 &=y^\top Px + z^\top Px
-&&\bigl(\because\ \blkref{def_real_bilinear_value}\ (n \to n,\ P \to P,\ x \to y,\ y \to x\ \text{と}\ x \to z,\ y \to x)\ \text{を右辺から左辺へ 2 か所同時適用}\bigr)
+&&\bigl(\because\ \blkref{def_real_bilinear_value}\ (n \to n,\ P \to P,\ x \to y,\ y \to x\ \text{と}\ x \to z,\ y \to x)\ \text{を右辺から左辺へ 2 か所へ同時適用}\bigr)
 \end{aligned}`),
     ],
     conversion: {
@@ -307,7 +304,7 @@ w^\top Px
     id: "maxeig_claim_real_bilinear_value_with_nonnegative_entries_is_nonnegative",
     kind: "claim",
     title: {
-      tex: "\\text{成分が非負の実数の行列と、成分が非負の二つの実数のベクトルについて、}x^{\\top}Py\\text{ は非負である}",
+      text: "成分が非負の実数の行列と、成分が非負の二つの実数のベクトルについて、x^⊤Py は非負である",
     },
     labels: ["real_bilinear_value_with_nonnegative_entries_is_nonnegative"],
     lean: ["Ising2D.real_bilinear_value_with_nonnegative_entries_is_nonnegative"],
@@ -397,7 +394,7 @@ x^\top Py
     id: "maxeig_claim_real_bilinear_value_of_scalar_multiple_vector",
     kind: "claim",
     title: {
-      tex: "\\text{ベクトルを実数倍すると、実数の双線型値 }w^{\\top}Pw\\text{ はその実数どうしの積の倍になる}",
+      text: "ベクトルを実数倍すると、実数の双線型値 w^⊤Pw はその実数どうしの積の倍になる",
     },
     labels: ["real_bilinear_value_of_scalar_multiple_vector"],
     lean: ["Ising2D.real_bilinear_value_of_scalar_multiple_vector"],
@@ -488,7 +485,7 @@ w^\top Pw
     id: "maxeig_claim_real_bilinear_value_is_sum_with_real_matrix_vector_product",
     kind: "claim",
     title: {
-      tex: "\\text{実数の双線型値 }u^{\\top}Pv\\text{ は、}u\\text{ の成分と }Pv\\text{ の成分の積の和である}",
+      text: "実数の双線型値 u^⊤Pv は、u の成分と Pv の成分の積の和である",
     },
     labels: ["real_bilinear_value_is_sum_with_real_matrix_vector_product"],
     lean: ["Ising2D.real_bilinear_value_is_sum_with_real_matrix_vector_product"],
@@ -540,7 +537,7 @@ u^\top Pv
 &=\sum_{k=1}^{n} u_k\sum_{l=1}^{n} P_{kl}\,v_l
 &&\bigl(\because\ \blkref{finite_sum_of_real_scalar_multiples}\ (m \to n,\ c \to u_k,\ x_j \to P_{kj}\,v_j)\ \text{を各}\ k\ \text{へ}\bigr)\\
 &=\sum_{k=1}^{n} u_k\,(Pv)_k
-&&\bigl(\because\ \blkref{def_real_matrix_vector_product}\ (m \to n,\ n \to n,\ P \to P,\ x \to v,\ i \to k\text{。和の添字}\ j\ \text{を}\ l\ \text{と書く})\ \text{を右辺から左辺へ、各}\ k\ \text{へ}\bigr)
+&&\bigl(\because\ \blkref{def_real_matrix_vector_product}\ (m \to n,\ n \to n,\ P \to P,\ x \to v,\ i \to k。\text{和の添字}\ j\ \text{を}\ l\ \text{と書く})\ \text{を右辺から左辺へ、各}\ k\ \text{へ}\bigr)
 \end{aligned}`),
     ],
     conversion: {
@@ -597,7 +594,7 @@ u^\top Pv
       displayMath(String.raw`\begin{aligned}
 \sum_{k=1}^{n} (Qu)_k\,v_k
 &=\sum_{k=1}^{n} \Bigl(\sum_{l=1}^{n} Q_{kl}\,u_l\Bigr)\,v_k
-&&\bigl(\because\ \blkref{def_real_matrix_vector_product}\ (m \to n,\ n \to n,\ P \to Q,\ x \to u,\ i \to k\text{。和の添字}\ j\ \text{を}\ l\ \text{と書く})\ \text{を各}\ k\ \text{へ}\bigr)\\
+&&\bigl(\because\ \blkref{def_real_matrix_vector_product}\ (m \to n,\ n \to n,\ P \to Q,\ x \to u,\ i \to k。\text{和の添字}\ j\ \text{を}\ l\ \text{と書く})\ \text{を各}\ k\ \text{へ}\bigr)\\
 &=\sum_{k=1}^{n} v_k\sum_{l=1}^{n} Q_{kl}\,u_l
 &&\bigl(\because\ \mathbb{R}\ \text{の乗法の可換律を各}\ k\ \text{へ}\bigr)\\
 &=\sum_{k=1}^{n}\sum_{l=1}^{n} v_k\,\bigl(Q_{kl}\,u_l\bigr)
@@ -615,7 +612,7 @@ u^\top Pv
 &=\sum_{l=1}^{n} u_l\sum_{k=1}^{n} Q_{lk}\,v_k
 &&\bigl(\because\ \blkref{finite_sum_of_real_scalar_multiples}\ (m \to n,\ c \to u_l,\ x_j \to Q_{lj}\,v_j)\ \text{を各}\ l\ \text{へ}\bigr)\\
 &=\sum_{k=1}^{n} u_k\,(Qv)_k
-&&\bigl(\because\ \blkref{def_real_matrix_vector_product}\ (m \to n,\ n \to n,\ P \to Q,\ x \to v,\ i \to l\text{。和の添字}\ j\ \text{を}\ k\ \text{と書く})\ \text{を右辺から左辺へ、各}\ l\ \text{へ。外側の和の添字}\ l\ \text{を}\ k\ \text{と書く}\bigr)
+&&\bigl(\because\ \blkref{def_real_matrix_vector_product}\ (m \to n,\ n \to n,\ P \to Q,\ x \to v,\ i \to l。\text{和の添字}\ j\ \text{を}\ k\ \text{と書く})\ \text{を右辺から左辺へ、各}\ l\ \text{へ。外側の和の添字}\ l\ \text{を}\ k\ \text{と書く}\bigr)
 \end{aligned}`),
     ],
     conversion: {
@@ -630,7 +627,7 @@ u^\top Pv
     id: "maxeig_claim_real_bilinear_value_at_most_value_at_absolute_vector",
     kind: "claim",
     title: {
-      tex: "\\text{成分が非負の実数の行列について、}x^{\\top}Px\\text{ は成分の絶対値を並べたベクトルでの値以下である}",
+      text: "成分が非負の実数の行列について、x^⊤Px は成分の絶対値を並べたベクトルでの値以下である",
     },
     labels: ["real_bilinear_value_at_most_value_at_absolute_vector"],
     lean: ["Ising2D.real_bilinear_value_at_most_value_at_absolute_vector", "Ising2D.abs_real_bilinear_row_le_row_abs_sum"],
@@ -881,9 +878,7 @@ x^\top P x
         math(String.raw`r \to \|v\|`),
         ")）",
         math(String.raw`> 0`),
-        "（",
-        ref("real_product_of_positives_is_positive"),
-        "）、よって ",
+        "（正の実数どうしの積は正）、よって ",
         math(String.raw`\|v\|^2 \neq 0`),
         " である。次に、",
         math(String.raw`x \in \mathbb{R}^{n}`),
@@ -952,7 +947,7 @@ x^\top P x
         "、",
         math(String.raw`P \in \mathrm{Mat}(n,\mathbb{R})`),
         "（",
-        ref("def_real_matrices"),
+        ref("def_real_matrix_of_real_entry_matrix"),
         " の記号）、",
         math(String.raw`v \in \mathbb{R}^n`),
         " が ",
@@ -1144,9 +1139,7 @@ x^\top P x
         math(String.raw`r \to \|v\|`),
         ")）",
         math(String.raw`> 0`),
-        "（",
-        ref("real_product_of_positives_is_positive"),
-        "）より ",
+        "（正の実数どうしの積は正）より ",
         math(String.raw`\|v\|^2 \neq 0`),
         " である。まず、すべての ",
         math(String.raw`k \in \{1,\dots,n\}`),

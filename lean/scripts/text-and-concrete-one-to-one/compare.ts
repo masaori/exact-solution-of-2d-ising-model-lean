@@ -42,6 +42,9 @@
 //   CITED_ONLY_IN_TEXT       <ブロック>  <引くブロック>  本文の証明か主張が引くのに、具体版の証明が使わない主張・定理
 //   USED_ONLY_IN_LEAN        <ブロック>  <使うブロック>  具体版の証明が使うのに、本文の証明も主張も引かない主張・定理
 // 後の二つは、欄に具体版の宣言を持つ主張・定理のブロックについてだけ出す。
+// 演算律の章（ファイル名が LAW_FILE_PREFIXES で始まる本文。計算公式と線型空間の一般論）の主張は、引く側・使う側のどちらに現れても
+// 比べない（2026-12-05 の代表の承認）。本文が 0·z = 0 などの演算律を引き、Lean が mathlib の同じ内容の補題（mul_zero など）を使う組は、
+// 何の法則をどこで使ったかを追えるので、数学の保証は変わらない。演算律の主張そのものに具体版があることは NO_CONCRETE_DECLARATION が見る。
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
@@ -51,7 +54,10 @@ if (!leanTsv || !contentDir || !countsPath) {
   process.exit(2);
 }
 
-type TextBlock = { name: string; kind: string; labels: string[]; cites: Set<string>; lean?: string[] };
+type TextBlock = { name: string; kind: string; file: string; labels: string[]; cites: Set<string>; lean?: string[] };
+
+const LAW_FILE_PREFIXES = ["000_calculation_formulae", "002_linear_space_general"];
+const isLawBlock = (b: TextBlock): boolean => LAW_FILE_PREFIXES.some((p) => b.file.startsWith(p));
 
 const countedKinds = new Set(["definition", "claim", "theorem"]);
 const claimKinds = new Set(["claim", "theorem"]);
@@ -91,7 +97,7 @@ for (const f of readdirSync(contentDir).filter((f) => f.endsWith(".ts")).sort())
       const cites = new Set<string>();
       collectRefs(b.proof ?? [], cites);
       collectRefs((b as { statement?: unknown }).statement ?? [], cites);
-      const tb: TextBlock = { name: b.labels[0], kind: b.kind!, labels: [...b.labels], cites, lean: b.lean ? [...b.lean] : undefined };
+      const tb: TextBlock = { name: b.labels[0], kind: b.kind!, file: f, labels: [...b.labels], cites, lean: b.lean ? [...b.lean] : undefined };
       blocks.push(tb);
       for (const l of b.labels) blockOfLabel.set(l, tb);
     }
@@ -224,10 +230,10 @@ for (const b of blocks) {
   const cited = new Set<string>();
   for (const l of b.cites) {
     const c = blockOfLabel.get(l);
-    if (c && c !== b && claimKinds.has(c.kind)) cited.add(c.name);
+    if (c && c !== b && claimKinds.has(c.kind) && !isLawBlock(c)) cited.add(c.name);
   }
   const used = new Set<string>();
-  for (const c of usedBlocks(b, starts)) if (claimKinds.has(c.kind)) used.add(c.name);
+  for (const c of usedBlocks(b, starts)) if (claimKinds.has(c.kind) && !isLawBlock(c)) used.add(c.name);
   let same = true;
   for (const c of cited) if (!used.has(c)) { rows.push(`CITED_ONLY_IN_TEXT\t${b.name}\t${c}`); same = false; }
   for (const c of used) if (!cited.has(c)) { rows.push(`USED_ONLY_IN_LEAN\t${b.name}\t${c}`); same = false; }

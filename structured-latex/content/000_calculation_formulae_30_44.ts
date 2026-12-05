@@ -378,22 +378,12 @@ x^2+y^2
       ),
       paragraph([
         "Cauchy--Schwarz の不等式（2 成分の場合）。",
-        ref("real_square_is_nonnegative"),
-        "（",
-        math(String.raw`r\to ad-bc`),
-        "）から ",
-        math(String.raw`0\le(ad-bc)^2`),
-        " であり、",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 (ac+bd)^2
-&= 0+(ac+bd)^2
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to (ac+bd)^2)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&\le (ad-bc)^2+(ac+bd)^2
-&&\bigl(\because\ 0\le(ad-bc)^2\ \text{に}\ \mathbb{R}\ \text{の順序と加法の両立}\ x\le y\Rightarrow x+t\le y+t\ (x\to 0,\ y\to (ad-bc)^2,\ t\to (ac+bd)^2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= (ac+bd)^2+(ad-bc)^2
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ (x\to (ad-bc)^2,\ y\to (ac+bd)^2)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&\le (ac+bd)^2+(ad-bc)^2
+&&(\because\ \mathbb{R}\ \text{では平方は非負であることと、和が順序を保つこと})\\
 &= (a^2+b^2)(c^2+d^2)
 &&(\because\ \text{上で示した Lagrange の恒等式})\\
 &= |z_1|^2|z_2|^2
@@ -521,7 +511,6 @@ x^2+y^2
     conversion: {
       status: "added",
       notes: [
-        "2026-11-28（Lean の点検の直し、行「ℝ の数・順序・差・商」の順序の (a)）: 名前だけで引いていた「実数の平方は非負」を主張 real_square_is_nonnegative の参照にした。Cauchy–Schwarz の不等式（2 成分）の最初の行は平方の非負と加法との両立を一行で使っていたので、(ad−bc)² の非負を先に述べ、加法の単位元・順序と加法の両立・加法の交換律の 3 行に割った（鎖の両端は不変）。",
         "2026-11-18（Lean の通しの証明のゴールラインの確認）: (1) の x = 0 の三つの場合の鎖・(4) の Lagrange の恒等式の鎖・(6) の鎖で、名前だけの根拠「ℝ では 0 は和の単位元」だった 5 行を、「0 は ℝ の加法の単位元 形 (代入)（set_and_algebra_notation）」の行にした（0 + p = p の p → y^2 を 2 か所、p → 0、p + 0 = p の p → a^2c^2+b^2d^2+a^2d^2+b^2c^2、p → x^2。形の文字は証明の x, y と衝突しないよう p にした）。式は不変。",
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: (4) の鎖の (ac−bd)²+(ad+bc)² = (a²+b²)(c²+d²) の行は、multiplicative_group_of_cc の証明の中の段（「積について閉じること」の恒等式）を引いていた。その主張は「ℂ^× は群をなす」だけなので、恒等式を独立した主張 product_of_sums_of_two_squares_identity にし、その参照に替えた（a, b, c, d はこの段の z_1 = (a,b), z_2 = (c,d) の成分で、主張の文字と同じ）。式・鎖の両端・段数は不変。",
         "2026-11-15（Lean の通しの証明のゴールラインの確認）: (1) の x = 0, y < 0 の鎖の √(y^2) = √((−y)^2) と (6) の x < 0 の鎖の √(x^2) = √((−x)^2) の行の根拠が「ℝ では (−y)^2 = y^2」「(−x)^2 = x^2」の名前だけだったので、それぞれを square_of_real_number_is_product（r → y、r → x）・real_negation_times_negation_is_product（a, b → y、a, b → x を右辺から左辺へ。この回に足した主張）・square_of_real_number_is_product（r → −y、r → −x を右辺から左辺へ）の 3 行に割った。鎖の両端と主張は変えていない。数値検証: sagemath/check/103_abs_basic_properties/check_negation_square_rows.sage。",
@@ -3496,7 +3485,7 @@ i(-\theta)_{\mathbb C}
     title: { tex: String.raw`\cos,\sin\text{のEuler表示}` },
     labels: ["euler_formula_cos_sin"],
     statement: [
-      paragraph(["現行の正弦・余弦は ", ref("def_sin"), "、", ref("def_cos"), " で ", math(String.raw`[-\pi/2,\pi/2]`), " の上に定め、", ref("def_sin_on_all_reals"), "・", ref("def_cos_on_all_reals"), " で全実数上の ", math(String.raw`\sin_{\mathbb{R}}, \cos_{\mathbb{R}}`), " へ拡張した（主値区間での一致は ", ref("sin_on_all_reals_agrees_on_principal_interval"), "、", ref("cos_on_all_reals_agrees_on_principal_interval"), "）。複素数は ", ref("definition_of_cc"), " で定めている。複素数の exp は行列の exp の章で 1 行 1 列の行列の exp として定める。以下の ", math(String.raw`\cos\theta, \sin\theta\ (\theta \in \mathbb{R})`), " を ", math(String.raw`\cos_{\mathbb{R}}(\theta), \sin_{\mathbb{R}}(\theta)`), " の値として読む記法、", math(String.raw`\sin_{\mathbb{R}}, \cos_{\mathbb{R}}`), " の性質（", math(String.raw`2\pi`), " 周期性・偶奇性など）、以下で使うEuler公式の導出は未整備である。"]),
+      paragraph(["現行の正弦・余弦は ", ref("def_sin"), "、", ref("def_cos"), "、複素数は ", ref("definition_of_cc"), " で定めている。複素数の exp は行列の exp の章で 1 行 1 列の行列の exp として定める。全実数上への拡張と、以下で使うEuler公式の導出は未整備である。"]),
       paragraph([math(String.raw`\forall \theta \in \mathbb{R}`)]),
       displayMath(
         String.raw`\cos\theta = \frac{\exp(i\theta) + \exp(-i\theta)}{2}`,
@@ -3650,7 +3639,6 @@ i(-\theta)_{\mathbb C}
           "第 1 の等式の鎖の「i sin θ を足して引いた」の行を主張 sum_plus_difference_is_twice_first_in_cc（a → cos θ、b → i sin θ）を右辺から左辺へ引く行にし、" +
           "第 2 の等式の鎖の「cos θ を足して引いた」の行を、積の結合律で (2_ℂ i)sin θ を 2_ℂ(i sin θ) にする行と、主張 sum_minus_difference_is_twice_second_in_cc（同じ置き換え）を右辺から左辺へ引く行の 2 行に割った。" +
           "cos の偶性・sin の奇性と Euler の公式を名前だけで引く行は、全実数上の cos・sin が未整備なので変えていない。",
-        "2026-11-21（Lean の通しの証明のゴールラインの確認、状態台帳の「本文が定義のブロック無しに使っている語の解消」の全実数上の sin・cos の件）: 冒頭の段落の「全実数上への拡張は未整備」を、拡張 sin_ℝ・cos_ℝ を定めた def_sin_on_all_reals・def_cos_on_all_reals と主値区間での一致の 2 主張への参照に替え、未整備として残るもの（cos θ・sin θ を sin_ℝ・cos_ℝ の値として読む記法、2π 周期性・偶奇性などの性質、Euler の公式の導出）を書き分けた。主張の式と証明は不変。",
       ],
     },
   },

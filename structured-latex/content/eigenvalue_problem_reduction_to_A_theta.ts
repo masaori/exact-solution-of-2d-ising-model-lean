@@ -1788,32 +1788,20 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
-        " とする。自然数を整数へ送る包含 ",
+        " とする。自然数を整数へ送る標準包含 ",
         math(String.raw`\iota_{\mathbb N\to\mathbb Z}:\mathbb N\to\mathbb Z`),
-        "（",
-        ref("inclusion_nn_to_zz"),
-        "）と整数を実数へ送る包含 ",
+        " と整数を実数へ送る標準包含 ",
         math(String.raw`\iota_{\mathbb Z\to\mathbb R}:\mathbb Z\to\mathbb R`),
-        "（",
-        ref("inclusion_zz_to_rr"),
-        "）を用いる。また、",
+        " は零、単位元、和、積、順序を保つものとする。また、",
         ref("inclusion_rr_to_cc"),
-        " の実数から複素数への包含と、自然数を実数へ送る包含 ",
-        math(String.raw`\iota_{\mathbb N\to\mathbb R}:\mathbb N\to\mathbb R`),
-        "（",
-        ref("inclusion_nn_to_rr"),
-        "）と、自然数を複素数へ送る包含 ",
-        math(String.raw`\iota_{\mathbb N\to\mathbb C}:\mathbb N\to\mathbb C`),
-        "（",
-        ref("inclusion_nn_to_cc"),
-        "）を用いる。",
+        " の実数から複素数への包含を用いる。",
       ]),
       displayMath(
         String.raw`n_{\mathbb Z}:=\iota_{\mathbb N\to\mathbb Z}(n)\quad(n\in\mathbb N),
 \qquad a_{\mathbb R}:=\iota_{\mathbb Z\to\mathbb R}(a)\quad(a\in\mathbb Z),
-\qquad n_{\mathbb R}:=\iota_{\mathbb N\to\mathbb R}(n),
+\qquad n_{\mathbb R}:=(n_{\mathbb Z})_{\mathbb R},
 \qquad a_{\mathbb C}:=(a_{\mathbb R})_{\mathbb C},
-\qquad n_{\mathbb C}:=\iota_{\mathbb N\to\mathbb C}(n)`,
+\qquad n_{\mathbb C}:=(n_{\mathbb R})_{\mathbb C}`,
       ),
       paragraph([
         "と書く。",
@@ -1827,76 +1815,7 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
         " を用いる。",
       ]),
       paragraph([
-        math(String.raw`\iota_{\mathbb N\to\mathbb Z}(2)=2_{\mathbb Z}`),
-        " を確かめる。",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\iota_{\mathbb N\to\mathbb Z}(2)
-&=\iota_{\mathbb N\to\mathbb Z}(1_{\mathbb N}+_{\mathbb N}1_{\mathbb N})
-&&\bigl(\because\ \mathbb N\ \text{の数字}\ 2:=1+1\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&=\iota_{\mathbb N\to\mathbb Z}(1_{\mathbb N})+_{\mathbb Z}1_{\mathbb Z}
-&&\bigl(\because\ \blkref{inclusion_nn_to_zz}\ \text{の}\ \iota_{\mathbb N\to\mathbb Z}(m+_{\mathbb N}1_{\mathbb N}):=\iota_{\mathbb N\to\mathbb Z}(m)+_{\mathbb Z}1_{\mathbb Z}\ (m\to1_{\mathbb N})\bigr)\\
-&=\iota_{\mathbb N\to\mathbb Z}(0_{\mathbb N}+_{\mathbb N}1_{\mathbb N})+_{\mathbb Z}1_{\mathbb Z}
-&&\bigl(\because\ \mathbb N\ \text{の加法の単位元}\ 0_{\mathbb N}+x=x\ (x\to1_{\mathbb N})\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&=(\iota_{\mathbb N\to\mathbb Z}(0_{\mathbb N})+_{\mathbb Z}1_{\mathbb Z})+_{\mathbb Z}1_{\mathbb Z}
-&&\bigl(\because\ \blkref{inclusion_nn_to_zz}\ \text{の}\ \iota_{\mathbb N\to\mathbb Z}(m+_{\mathbb N}1_{\mathbb N}):=\iota_{\mathbb N\to\mathbb Z}(m)+_{\mathbb Z}1_{\mathbb Z}\ (m\to0_{\mathbb N})\bigr)\\
-&=(0_{\mathbb Z}+_{\mathbb Z}1_{\mathbb Z})+_{\mathbb Z}1_{\mathbb Z}
-&&\bigl(\because\ \blkref{inclusion_nn_to_zz}\ \text{の}\ \iota_{\mathbb N\to\mathbb Z}(0_{\mathbb N}):=0_{\mathbb Z}\bigr)\\
-&=1_{\mathbb Z}+_{\mathbb Z}1_{\mathbb Z}
-&&\bigl(\because\ \mathbb Z\ \text{の和の単位元}\ 0_{\mathbb Z}+x=x\ (x\to1_{\mathbb Z})\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&=2_{\mathbb Z}
-&&\bigl(\because\ \blkref{def_power_of_integer}\ \text{の}\ 2_{\mathbb Z}:=1_{\mathbb Z}+_{\mathbb Z}1_{\mathbb Z}\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "である。",
-        math(String.raw`(M_{\mathrm{col}})_{\mathbb N}\ge2`),
-        " から ",
-        ref("inclusion_nn_to_zz_preserves_order"),
-        "（",
-        math(String.raw`x\to2,\ y\to(M_{\mathrm{col}})_{\mathbb N}`),
-        "）により ",
-        math(String.raw`\iota_{\mathbb N\to\mathbb Z}(2)\le\iota_{\mathbb N\to\mathbb Z}((M_{\mathrm{col}})_{\mathbb N})`),
-        " であり、",
-        ref("inclusion_nn_to_zz_image_is_nonnegative"),
-        "（",
-        math(String.raw`n\to2`),
-        "、",
-        math(String.raw`n\to(M_{\mathrm{col}})_{\mathbb N}`),
-        "）により両辺は ",
-        math(String.raw`\mathbb Z_{\ge0}`),
-        " に入るので",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-(2_{\mathbb Z})_{\mathbb R}
-&=\bigl(\iota_{\mathbb N\to\mathbb Z}(2)\bigr)_{\mathbb R}
-&&\bigl(\because\ \text{上の}\ \iota_{\mathbb N\to\mathbb Z}(2)=2_{\mathbb Z}\ \text{を右辺から左辺へ}\bigr)\\
-&\le\bigl(\iota_{\mathbb N\to\mathbb Z}((M_{\mathrm{col}})_{\mathbb N})\bigr)_{\mathbb R}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives}\ (a\to\iota_{\mathbb N\to\mathbb Z}(2),\ b\to\iota_{\mathbb N\to\mathbb Z}((M_{\mathrm{col}})_{\mathbb N}))\bigr)\\
-&=(M_{\mathrm{col}})_{\mathbb R}
-&&\bigl(\because\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "であり、",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-(2_{\mathbb Z})_{\mathbb R}
-&=(1_{\mathbb Z}+_{\mathbb Z}1_{\mathbb Z})_{\mathbb R}
-&&\bigl(\because\ \blkref{def_power_of_integer}\ \text{の}\ 2_{\mathbb Z}:=1_{\mathbb Z}+_{\mathbb Z}1_{\mathbb Z}\bigr)\\
-&=(1_{\mathbb Z})_{\mathbb R}+_{\mathbb R}(1_{\mathbb Z})_{\mathbb R}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a,b\to1_{\mathbb Z})\bigr)\\
-&=1_{\mathbb R}+_{\mathbb R}1_{\mathbb R}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\ \text{を 2 か所へ}\bigr)\\
-&=2_{\mathbb R}
-&&\bigl(\because\ \blkref{def_real_two}\ \text{の}\ 2:=1+1\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "なので ",
+        "順序を保つ包含写像により ",
         math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\ge2_{\mathbb R}>0_{\mathbb R}`),
         " である。したがって ",
         math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\ne0_{\mathbb R}`),
@@ -1965,161 +1884,21 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
       ]),
     ],
     proof: [
-      paragraph([
-        "最初に、包含写像の像を計算する。",
-        math(String.raw`n\in\mathbb N`),
-        " について",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-(2n)_{\mathbb Z}
-&=\iota_{\mathbb N\to\mathbb Z}\bigl(2\cdot_{\mathbb N}n\bigr)
-&&\bigl(\because\ \text{略記}\ n_{\mathbb Z}:=\iota_{\mathbb N\to\mathbb Z}(n)\ (n\to2\cdot_{\mathbb N}n)\bigr)\\
-&=\iota_{\mathbb N\to\mathbb Z}(2)\cdot_{\mathbb Z}\iota_{\mathbb N\to\mathbb Z}(n)
-&&\bigl(\because\ \blkref{inclusion_nn_to_zz_preserves_product}\ (x\to2,\ y\to n)\bigr)\\
-&=\iota_{\mathbb N\to\mathbb Z}(1_{\mathbb N}+_{\mathbb N}1_{\mathbb N})\cdot_{\mathbb Z}\iota_{\mathbb N\to\mathbb Z}(n)
-&&\bigl(\because\ \mathbb N\ \text{の数字}\ 2:=1+1\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&=\bigl(\iota_{\mathbb N\to\mathbb Z}(1_{\mathbb N})+_{\mathbb Z}1_{\mathbb Z}\bigr)\cdot_{\mathbb Z}\iota_{\mathbb N\to\mathbb Z}(n)
-&&\bigl(\because\ \blkref{inclusion_nn_to_zz}\ \text{の}\ \iota_{\mathbb N\to\mathbb Z}(m+_{\mathbb N}1_{\mathbb N}):=\iota_{\mathbb N\to\mathbb Z}(m)+_{\mathbb Z}1_{\mathbb Z}\ (m\to1_{\mathbb N})\bigr)\\
-&=\bigl(\iota_{\mathbb N\to\mathbb Z}(0_{\mathbb N}+_{\mathbb N}1_{\mathbb N})+_{\mathbb Z}1_{\mathbb Z}\bigr)\cdot_{\mathbb Z}\iota_{\mathbb N\to\mathbb Z}(n)
-&&\bigl(\because\ \mathbb N\ \text{の加法の単位元}\ 0_{\mathbb N}+x=x\ (x\to1_{\mathbb N})\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&=\bigl((\iota_{\mathbb N\to\mathbb Z}(0_{\mathbb N})+_{\mathbb Z}1_{\mathbb Z})+_{\mathbb Z}1_{\mathbb Z}\bigr)\cdot_{\mathbb Z}\iota_{\mathbb N\to\mathbb Z}(n)
-&&\bigl(\because\ \blkref{inclusion_nn_to_zz}\ \text{の}\ \iota_{\mathbb N\to\mathbb Z}(m+_{\mathbb N}1_{\mathbb N}):=\iota_{\mathbb N\to\mathbb Z}(m)+_{\mathbb Z}1_{\mathbb Z}\ (m\to0_{\mathbb N})\bigr)\\
-&=\bigl((0_{\mathbb Z}+_{\mathbb Z}1_{\mathbb Z})+_{\mathbb Z}1_{\mathbb Z}\bigr)\cdot_{\mathbb Z}\iota_{\mathbb N\to\mathbb Z}(n)
-&&\bigl(\because\ \blkref{inclusion_nn_to_zz}\ \text{の}\ \iota_{\mathbb N\to\mathbb Z}(0_{\mathbb N}):=0_{\mathbb Z}\bigr)\\
-&=(1_{\mathbb Z}+_{\mathbb Z}1_{\mathbb Z})\cdot_{\mathbb Z}\iota_{\mathbb N\to\mathbb Z}(n)
-&&\bigl(\because\ \mathbb Z\ \text{の和の単位元}\ 0_{\mathbb Z}+x=x\ (x\to1_{\mathbb Z})\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&=2_{\mathbb Z}\cdot_{\mathbb Z}\iota_{\mathbb N\to\mathbb Z}(n)
-&&\bigl(\because\ \blkref{def_power_of_integer}\ \text{の}\ 2_{\mathbb Z}:=1_{\mathbb Z}+_{\mathbb Z}1_{\mathbb Z}\ \text{を右辺から左辺へ}\bigr)\\
-&=2_{\mathbb Z}\cdot_{\mathbb Z}n_{\mathbb Z}
-&&\bigl(\because\ \text{略記}\ n_{\mathbb Z}:=\iota_{\mathbb N\to\mathbb Z}(n)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "であり、",
-        math(String.raw`a\in\mathbb Z`),
-        " について",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-(2_{\mathbb Z}\cdot_{\mathbb Z}a)_{\mathbb R}
-&=(2_{\mathbb Z})_{\mathbb R}\cdot_{\mathbb R}a_{\mathbb R}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_product}\ (a\to2_{\mathbb Z},\ b\to a)\bigr)\\
-&=(1_{\mathbb Z}+_{\mathbb Z}1_{\mathbb Z})_{\mathbb R}\cdot_{\mathbb R}a_{\mathbb R}
-&&\bigl(\because\ \blkref{def_power_of_integer}\ \text{の}\ 2_{\mathbb Z}:=1_{\mathbb Z}+_{\mathbb Z}1_{\mathbb Z}\bigr)\\
-&=\bigl((1_{\mathbb Z})_{\mathbb R}+_{\mathbb R}(1_{\mathbb Z})_{\mathbb R}\bigr)\cdot_{\mathbb R}a_{\mathbb R}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a,b\to1_{\mathbb Z})\bigr)\\
-&=(1_{\mathbb R}+_{\mathbb R}1_{\mathbb R})\cdot_{\mathbb R}a_{\mathbb R}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\ \text{を 2 か所へ}\bigr)\\
-&=2_{\mathbb R}\cdot_{\mathbb R}a_{\mathbb R}
-&&\bigl(\because\ \blkref{def_real_two}\ \text{の}\ 2:=1+1\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "である。",
-        math(String.raw`\mu\in\mathbb N`),
-        "、",
-        math(String.raw`1_{\mathbb N}\le\mu`),
-        " について、",
-        ref("set_and_algebra_notation"),
-        " の順序と和の行により ",
-        math(String.raw`1_{\mathbb N}+_{\mathbb N}d=\mu`),
-        " を満たす ",
-        math(String.raw`d\in\mathbb N`),
-        " があり、",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-2\mu
-&=(1_{\mathbb N}+_{\mathbb N}1_{\mathbb N})\cdot_{\mathbb N}\mu
-&&\bigl(\because\ \mathbb N\ \text{の数字}\ 2:=1+1\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&=1_{\mathbb N}\cdot_{\mathbb N}\mu+_{\mathbb N}1_{\mathbb N}\cdot_{\mathbb N}\mu
-&&\bigl(\because\ \mathbb N\ \text{の分配律}\ (x+y)\cdot t=x\cdot t+y\cdot t\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&=\mu+_{\mathbb N}\mu
-&&\bigl(\because\ \mathbb N\ \text{の乗法の単位元}\ 1_{\mathbb N}\cdot x=x\ (x\to\mu)\ \text{を 2 か所へ（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&=(1_{\mathbb N}+_{\mathbb N}d)+_{\mathbb N}\mu
-&&\bigl(\because\ 1_{\mathbb N}+_{\mathbb N}d=\mu\ \text{を左の}\ \mu\ \text{へ右辺から左辺へ}\bigr)\\
-&=1_{\mathbb N}+_{\mathbb N}(d+_{\mathbb N}\mu)
-&&\bigl(\because\ \mathbb N\ \text{の加法の結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "なので、順序と和の行により ",
-        math(String.raw`1_{\mathbb N}\le2\mu`),
-        " であり、",
-        math(String.raw`\mathbb N`),
-        " の差 ",
-        math(String.raw`2\mu-1`),
-        " が定まる。",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-(2\mu-1)+_{\mathbb N}1_{\mathbb N}
-&=1_{\mathbb N}+_{\mathbb N}(2\mu-1)
-&&\bigl(\because\ \mathbb N\ \text{の加法の交換律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&=2\mu
-&&\bigl(\because\ \mathbb N\ \text{の差の定義}\ x+(y-x)=y\ (x\to1_{\mathbb N},\ y\to2\mu)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "である。これと上の二つの鎖から",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-(2\mu-1)_{\mathbb Z}
-&=(2\mu-1)_{\mathbb Z}+_{\mathbb Z}0_{\mathbb Z}
-&&\bigl(\because\ \mathbb Z\ \text{の和の単位元（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&=(2\mu-1)_{\mathbb Z}+_{\mathbb Z}\bigl(1_{\mathbb Z}+_{\mathbb Z}(-1_{\mathbb Z})\bigr)
-&&\bigl(\because\ \mathbb Z\ \text{の加法の逆元（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&=\bigl((2\mu-1)_{\mathbb Z}+_{\mathbb Z}1_{\mathbb Z}\bigr)+_{\mathbb Z}(-1_{\mathbb Z})
-&&\bigl(\because\ \mathbb Z\ \text{の加法の結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&=\bigl((2\mu-1)+_{\mathbb N}1_{\mathbb N}\bigr)_{\mathbb Z}+_{\mathbb Z}(-1_{\mathbb Z})
-&&\bigl(\because\ \blkref{inclusion_nn_to_zz}\ \text{の}\ \iota_{\mathbb N\to\mathbb Z}(m+_{\mathbb N}1_{\mathbb N}):=\iota_{\mathbb N\to\mathbb Z}(m)+_{\mathbb Z}1_{\mathbb Z}\ (m\to2\mu-1)\ \text{を右辺から左辺へ}\bigr)\\
-&=(2\mu)_{\mathbb Z}+_{\mathbb Z}(-1_{\mathbb Z})
-&&\bigl(\because\ (2\mu-1)+_{\mathbb N}1_{\mathbb N}=2\mu\bigr)\\
-&=2_{\mathbb Z}\cdot_{\mathbb Z}\mu_{\mathbb Z}+_{\mathbb Z}(-1_{\mathbb Z})
-&&\bigl(\because\ \text{上の鎖}\ (2n)_{\mathbb Z}=2_{\mathbb Z}\cdot_{\mathbb Z}n_{\mathbb Z}\ (n\to\mu)\bigr)\\
-&=2_{\mathbb Z}\cdot_{\mathbb Z}\mu_{\mathbb Z}-_{\mathbb Z}1_{\mathbb Z}
-&&\bigl(\because\ \blkref{def_int_difference}\ \text{を右辺から左辺へ}\bigr)\\
-((2\mu-1)_{\mathbb Z})_{\mathbb R}
-&=(2_{\mathbb Z}\cdot_{\mathbb Z}\mu_{\mathbb Z}-_{\mathbb Z}1_{\mathbb Z})_{\mathbb R}
-&&\bigl(\because\ \text{直前の鎖}\bigr)\\
-&=(2_{\mathbb Z}\cdot_{\mathbb Z}\mu_{\mathbb Z})_{\mathbb R}-_{\mathbb R}(1_{\mathbb Z})_{\mathbb R}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a\to2_{\mathbb Z}\cdot_{\mathbb Z}\mu_{\mathbb Z},\ b\to1_{\mathbb Z})\bigr)\\
-&=2_{\mathbb R}\cdot_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}-_{\mathbb R}(1_{\mathbb Z})_{\mathbb R}
-&&\bigl(\because\ \text{上の鎖}\ (2_{\mathbb Z}\cdot_{\mathbb Z}a)_{\mathbb R}=2_{\mathbb R}\cdot_{\mathbb R}a_{\mathbb R}\ (a\to\mu_{\mathbb Z})\bigr)\\
-&=2_{\mathbb R}\cdot_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}-_{\mathbb R}1_{\mathbb R}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\bigr)\\
-((2\mu)_{\mathbb Z})_{\mathbb R}
-&=(2_{\mathbb Z}\cdot_{\mathbb Z}\mu_{\mathbb Z})_{\mathbb R}
-&&\bigl(\because\ \text{上の鎖}\ (2n)_{\mathbb Z}=2_{\mathbb Z}\cdot_{\mathbb Z}n_{\mathbb Z}\ (n\to\mu)\bigr)\\
-&=2_{\mathbb R}\cdot_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}
-&&\bigl(\because\ \text{上の鎖}\ (2_{\mathbb Z}\cdot_{\mathbb Z}a)_{\mathbb R}=2_{\mathbb R}\cdot_{\mathbb R}a_{\mathbb R}\ (a\to\mu_{\mathbb Z})\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "を得る。これらにより、自然数の項数と整数の格子幅の像を対応させる。",
-      ]),
+      paragraph(["最初に、自然数の項数と整数の格子幅の像を対応させる。包含写像の保存性より"]),
       displayMath(
         String.raw`\begin{aligned}
 (2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}
-&=2_{\mathbb Z}\cdot_{\mathbb Z}((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}
-&&\bigl(\because\ \text{上の鎖}\ (2n)_{\mathbb Z}=2_{\mathbb Z}\cdot_{\mathbb Z}n_{\mathbb Z}\ (n\to(M_{\mathrm{col}})_{\mathbb N})\bigr)\\
-&=2_{\mathbb Z}\cdot_{\mathbb Z}M_{\mathrm{col}}
-&&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb N}\ \text{の定義}\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr)\\
+&=2M_{\mathrm{col}}
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}\text{ は積を保つ},\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr)\\
 ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}
 &=(M_{\mathrm{col}})_{\mathbb R}
-&&\bigl(\because\ \text{略記}\ n_{\mathbb R}:=\iota_{\mathbb N\to\mathbb R}(n)\ \text{と、}\blkref{inclusion_nn_to_rr}\ \text{の定義}\ \iota_{\mathbb N\to\mathbb R}(n)=\iota_{\mathbb Z\to\mathbb R}(n_{\mathbb Z})\ (n\to(M_{\mathrm{col}})_{\mathbb N})\ \text{と、}((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr)\\
+&&\bigl(\because\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr)\\
+(2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}
+&=2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z},\iota_{\mathbb Z\to\mathbb R}\text{ は積を保つ}\bigr)\\
 (2M_{\mathrm{col}})_{\mathbb R}
 &=2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}
-&&\bigl(\because\ \text{上の鎖}\ (2_{\mathbb Z}\cdot_{\mathbb Z}a)_{\mathbb R}=2_{\mathbb R}\cdot_{\mathbb R}a_{\mathbb R}\ (a\to M_{\mathrm{col}})\bigr)\\
-(2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}
-&=((2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z})_{\mathbb R}
-&&\bigl(\because\ \text{略記}\ n_{\mathbb R}:=\iota_{\mathbb N\to\mathbb R}(n)\ \text{と、}\blkref{inclusion_nn_to_rr}\ \text{の定義}\ \iota_{\mathbb N\to\mathbb R}(n)=\iota_{\mathbb Z\to\mathbb R}(n_{\mathbb Z})\ (n\to2(M_{\mathrm{col}})_{\mathbb N})\bigr)\\
-&=(2_{\mathbb Z}\cdot_{\mathbb Z}M_{\mathrm{col}})_{\mathbb R}
-&&\bigl(\because\ (2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=2_{\mathbb Z}\cdot_{\mathbb Z}M_{\mathrm{col}}\bigr)\\
-&=2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}
-&&\bigl(\because\ (2M_{\mathrm{col}})_{\mathbb R}=2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\bigr)\\
+&&\bigl(\because\ \iota_{\mathbb Z\to\mathbb R}\text{ は積を保つ}\bigr)\\
 ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb C}
 &=(M_{\mathrm{col}})_{\mathbb C}
 &&\bigl(\because\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}=(M_{\mathrm{col}})_{\mathbb R}\bigr)\\
@@ -2158,7 +1937,7 @@ k_{\mathbb R}\tilde\theta_\mu
 &=\frac{2\pi k_{\mathbb R}\cdot2_{\mathbb R}\left(\mu_{\mathbb R}-\frac12\right)}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb R}\ne0_{\mathbb R},\ 2_{\mathbb R}\ne0_{\mathbb R}\text{ なので分子と分母に }2_{\mathbb R}\text{ を掛ける}\bigr)\\
 &=\frac{2\pi k_{\mathbb R}\left(2_{\mathbb R}\mu_{\mathbb R}-2_{\mathbb R}\cdot\frac12\right)}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の分配律}\bigr)\\
+&&\bigl(\because\ \mathbb R\text{ の分配法則}\bigr)\\
 &=\frac{2\pi k_{\mathbb R}(2_{\mathbb R}\mu_{\mathbb R}-1_{\mathbb R})}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ 2_{\mathbb R}\cdot\tfrac12=1_{\mathbb R}\bigr)\\
 &=\frac{2\pi(2_{\mathbb R}\mu_{\mathbb R}-1_{\mathbb R})k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}
@@ -2185,53 +1964,9 @@ S_{M_{\mathrm{col}},k}
       paragraph([
         "また、正の自然数 ",
         math(String.raw`N\in\mathbb N_{\ge1}`),
-        " については、",
-        math(String.raw`1_{\mathbb N}\le N`),
-        " から ",
-        ref("inclusion_nn_to_zz_preserves_order"),
-        "（",
-        math(String.raw`x\to1_{\mathbb N},\ y\to N`),
-        "）により ",
-        math(String.raw`(1_{\mathbb N})_{\mathbb Z}\le N_{\mathbb Z}`),
-        " であり、",
-        ref("inclusion_nn_to_zz_image_is_nonnegative"),
-        "（",
-        math(String.raw`n\to1_{\mathbb N}`),
-        "、",
-        math(String.raw`n\to N`),
-        "）により両辺は ",
-        math(String.raw`\mathbb Z_{\ge0}`),
-        " に入るので、",
-        ref("inclusion_zz_to_rr_is_monotone_on_nonnegatives"),
-        "（",
-        math(String.raw`a\to(1_{\mathbb N})_{\mathbb Z},\ b\to N_{\mathbb Z}`),
-        "）と略記 ",
-        math(String.raw`n_{\mathbb R}:=(n_{\mathbb Z})_{\mathbb R}`),
-        " により ",
-        math(String.raw`((1_{\mathbb N})_{\mathbb Z})_{\mathbb R}\le N_{\mathbb R}`),
-        " であり、",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-((1_{\mathbb N})_{\mathbb Z})_{\mathbb R}
-&=\bigl(\iota_{\mathbb N\to\mathbb Z}(1_{\mathbb N})\bigr)_{\mathbb R}
-&&\bigl(\because\ \text{略記}\ n_{\mathbb Z}:=\iota_{\mathbb N\to\mathbb Z}(n)\ (n\to1_{\mathbb N})\bigr)\\
-&=\bigl(\iota_{\mathbb N\to\mathbb Z}(0_{\mathbb N}+_{\mathbb N}1_{\mathbb N})\bigr)_{\mathbb R}
-&&\bigl(\because\ \mathbb N\ \text{の加法の単位元}\ 0_{\mathbb N}+x=x\ (x\to1_{\mathbb N})\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&=\bigl(\iota_{\mathbb N\to\mathbb Z}(0_{\mathbb N})+_{\mathbb Z}1_{\mathbb Z}\bigr)_{\mathbb R}
-&&\bigl(\because\ \blkref{inclusion_nn_to_zz}\ \text{の}\ \iota_{\mathbb N\to\mathbb Z}(m+_{\mathbb N}1_{\mathbb N}):=\iota_{\mathbb N\to\mathbb Z}(m)+_{\mathbb Z}1_{\mathbb Z}\ (m\to0_{\mathbb N})\bigr)\\
-&=(0_{\mathbb Z}+_{\mathbb Z}1_{\mathbb Z})_{\mathbb R}
-&&\bigl(\because\ \blkref{inclusion_nn_to_zz}\ \text{の}\ \iota_{\mathbb N\to\mathbb Z}(0_{\mathbb N}):=0_{\mathbb Z}\bigr)\\
-&=(1_{\mathbb Z})_{\mathbb R}
-&&\bigl(\because\ \mathbb Z\ \text{の和の単位元}\ 0_{\mathbb Z}+x=x\ (x\to1_{\mathbb Z})\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&=1_{\mathbb R}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "なので ",
+        " については、順序を保つ包含写像により ",
         math(String.raw`N_{\mathbb R}\ge1_{\mathbb R}>0_{\mathbb R}`),
-        " であり、",
+        " なので ",
         math(String.raw`N_{\mathbb R}\ne0_{\mathbb R}`),
         " である。したがって",
       ]),
@@ -2262,7 +1997,7 @@ T_{2(M_{\mathrm{col}})_{\mathbb N},k}
 &&\bigl(\because\ r\text{ の奇偶による有限和の分割}\bigr)\\
 &=\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi(2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}-1_{\mathbb R})k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
 +\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi(2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R})k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
-&&\bigl(\because\ \text{準備の鎖}\ ((2\mu-1)_{\mathbb Z})_{\mathbb R}=2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}-1_{\mathbb R}\ \text{と}\ ((2\mu)_{\mathbb Z})_{\mathbb R}=2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}\ \text{を各項へ}\bigr)\\
+&&\bigl(\because\ (2\mu-1)+1=2\mu\text{ と、}\iota_{\mathbb N\to\mathbb Z},\iota_{\mathbb Z\to\mathbb R}\text{ が単位元・和・積を保つことから }((2\mu-1)_{\mathbb Z})_{\mathbb R}+1_{\mathbb R}=2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}\bigr)\\
 &=S_{M_{\mathrm{col}},k}+\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi(2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R})k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
 &&\bigl(\because\ S_{M_{\mathrm{col}},k}\text{ の上の式}\bigr)\\
 &=S_{M_{\mathrm{col}},k}+\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2_{\mathbb R}\left(2\pi(\mu_{\mathbb Z})_{\mathbb R}k_{\mathbb R}\right)}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
@@ -2403,7 +2138,7 @@ S_{M_{\mathrm{col}},k}
 &=2_{\mathbb C}(M_{\mathrm{col}})_{\mathbb C}-1_{\mathbb C}(M_{\mathrm{col}})_{\mathbb C}
 &&\bigl(\because\ 1_{\mathbb C}\text{ は積の単位元}\ (\blkref{complex_numbers_form_a_field})\bigr)\\
 &=(2_{\mathbb C}-1_{\mathbb C})(M_{\mathrm{col}})_{\mathbb C}
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{ の分配律}\bigr)\\
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{ の分配法則}\bigr)\\
 &=1_{\mathbb C}(M_{\mathrm{col}})_{\mathbb C}
 &&\bigl(\because\ \blkref{inclusion_rr_to_cc},\ \blkref{definition_of_cc}\text{ と }\blkref{def_complex_difference}\text{ により }2_{\mathbb C}-1_{\mathbb C}=(2_{\mathbb R}-1_{\mathbb R},0_{\mathbb R})=(1_{\mathbb R},0_{\mathbb R})=1_{\mathbb C}\bigr)\\
 &=(M_{\mathrm{col}})_{\mathbb C}\cdot1_{\mathbb C}
@@ -2454,27 +2189,15 @@ S_{M_{\mathrm{col}},k}
         math(String.raw`l\in\mathbb{Z}`),
         " が存在して ",
         math(String.raw`k=lM_{\mathrm{col}}`),
-        " である。",
-        math(String.raw`0_{\mathbb{Z}}\le M_{\mathrm{col}}`),
-        " を先に確かめておく。",
+        " である。このとき",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-0_{\mathbb{Z}}
-&\le\iota_{\mathbb N\to\mathbb Z}\bigl((M_{\mathrm{col}})_{\mathbb N}\bigr)
-&&\bigl(\because\ \blkref{inclusion_nn_to_zz_image_is_nonnegative}\ (n\to(M_{\mathrm{col}})_{\mathbb N})\bigr)\\
-&=((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}
-&&\bigl(\because\ \text{略記}\ n_{\mathbb Z}:=\iota_{\mathbb N\to\mathbb Z}(n)\ (n\to(M_{\mathrm{col}})_{\mathbb N})\ \text{を右辺から左辺へ}\bigr)\\
-&=M_{\mathrm{col}}
-&&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb N}\ \text{の定義}\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr)
-\end{aligned}`,
-      ),
-      paragraph(["である。このとき"]),
-      displayMath(
-        String.raw`\begin{aligned}
-|l|M_{\mathrm{col}}
-&=|lM_{\mathrm{col}}|
-&&\bigl(\because\ \blkref{int_absolute_value_of_product_with_nonnegative}\ (x\to l,\ y\to M_{\mathrm{col}})\ \text{に、上の}\ 0_{\mathbb{Z}}\le M_{\mathrm{col}}\ \text{を右辺から左辺へ}\bigr)\\
+|lM_{\mathrm{col}}|
+&=|l|\,|M_{\mathrm{col}}|
+&&\bigl(\because\ \text{積の絶対値}\bigr)\\
+&=|l|M_{\mathrm{col}}
+&&\bigl(\because\ M_{\mathrm{col}}>0\text{ なので }|M_{\mathrm{col}}|=M_{\mathrm{col}}\bigr)\\
 &= |k|
 &&\bigl(\because\ k=lM_{\mathrm{col}}\bigr) \\
 &< M_{\mathrm{col}}
@@ -2482,51 +2205,29 @@ S_{M_{\mathrm{col}},k}
 \end{aligned}`,
       ),
       paragraph([
-        "したがって",
+        math(String.raw`M_{\mathrm{col}}>0`),
+        " なので、整数における正数倍は狭義順序を反映する。したがって",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 |l|
-&<1_{\mathbb{Z}}
-&&\bigl(\because\ \blkref{int_less_than_one_of_product_less_than_nonnegative_factor}\ (x\to|l|,\ c\to M_{\mathrm{col}})\ \text{に、上の}\ 0_{\mathbb{Z}}\le M_{\mathrm{col}}\ \text{と}\ |l|M_{\mathrm{col}}<M_{\mathrm{col}}\bigr).
+&<1
+&&\bigl(\because\ |l|M_{\mathrm{col}}<1\cdot M_{\mathrm{col}},\ M_{\mathrm{col}}>0\bigr).
 \end{aligned}`,
       ),
       paragraph([
-        "一方、",
-        ref("int_absolute_value_is_nonnegative"),
-        "（",
-        math(String.raw`x\to l`),
-        "）より ",
-        math(String.raw`0_{\mathbb{Z}}\le|l|`),
-        " であり、",
+        "一方、整数 ",
+        math(String.raw`l`),
+        " の絶対値は非負整数なので、",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-|l|+1_{\mathbb{Z}}
-&\le 1_{\mathbb{Z}}
-&&\bigl(\because\ \blkref{def_int_strict_order}\ (x\to|l|,\ y\to1_{\mathbb{Z}})\ \text{で}\ |l|<1_{\mathbb{Z}}\ \text{を書き直す}\bigr)
-\end{aligned}`,
-      ),
-      paragraph(["である。これを使うと"]),
-      displayMath(
-        String.raw`\begin{aligned}
 |l|
-&=|l|+0_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の和の単位元}\ x+0_{\mathbb{Z}}=x\ (x\to|l|)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr) \\
-&=|l|+\bigl(1_{\mathbb{Z}}+(-1_{\mathbb{Z}})\bigr)
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法逆元}\ x+(-x)=0_{\mathbb{Z}}\ (x\to1_{\mathbb{Z}})\bigr) \\
-&=\bigl(|l|+1_{\mathbb{Z}}\bigr)+(-1_{\mathbb{Z}})
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法の結合律}\ (x\to|l|,\ y\to1_{\mathbb{Z}},\ t\to-1_{\mathbb{Z}})\bigr) \\
-&\le 1_{\mathbb{Z}}+(-1_{\mathbb{Z}})
-&&\bigl(\because\ |l|+1_{\mathbb{Z}}\le1_{\mathbb{Z}}\ \text{に}\ \mathbb{Z}\ \text{の順序と加法の両立}\ (x\to|l|+1_{\mathbb{Z}},\ y\to1_{\mathbb{Z}},\ t\to-1_{\mathbb{Z}})\bigr) \\
-&=0_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の加法逆元}\ x+(-x)=0_{\mathbb{Z}}\ (x\to1_{\mathbb{Z}})\bigr) \\
-|l|
-&=0_{\mathbb{Z}}
-&&\bigl(\because\ \mathbb{Z}\ \text{の順序の反対称律}\ (x\to|l|,\ y\to0_{\mathbb{Z}})\ \text{に}\ |l|\le0_{\mathbb{Z}}\ \text{と}\ 0_{\mathbb{Z}}\le|l|\bigr) \\
+&=0
+&&\bigl(\because\ |l|\in\mathbb{Z}_{\ge0},\ |l|<1\bigr) \\
 l
-&=0_{\mathbb{Z}}
-&&\bigl(\because\ \blkref{int_absolute_value_zero_implies_zero}\ (x\to l)\ \text{に}\ |l|=0_{\mathbb{Z}}\bigr).
+&=0
+&&\bigl(\because\ |l|=0\bigr).
 \end{aligned}`,
       ),
       paragraph([
@@ -2537,10 +2238,10 @@ l
 k
 &=lM_{\mathrm{col}}
 &&\bigl(\because\ k=lM_{\mathrm{col}}\bigr) \\
-&=0_{\mathbb{Z}}\cdot M_{\mathrm{col}}
-&&\bigl(\because\ l=0_{\mathbb{Z}}\bigr) \\
-&=0_{\mathbb{Z}}
-&&\bigl(\because\ \blkref{int_zero_times_is_zero}\ (x\to M_{\mathrm{col}})\bigr),
+&=0\cdot M_{\mathrm{col}}
+&&\bigl(\because\ l=0\bigr) \\
+&=0
+&&\bigl(\because\ 0\cdot M_{\mathrm{col}}=0\bigr),
 \end{aligned}`,
       ),
       paragraph([
@@ -2572,21 +2273,8 @@ k
     conversion: {
       status: "added",
       notes: [
-        "2026-11-27（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」の残りの Nat.cast@Real）: 前置きの略記 n_ℝ（n ∈ ℕ）を、同じ合成 (n_ℤ)_ℝ を定める定義のブロック inclusion_nn_to_rr の ι_{ℕ→ℝ}(n) に結び付けた。証明の ((M_col)_ℕ)_ℝ = (M_col)_ℝ の行と (2(M_col)_ℕ)_ℝ = ((2(M_col)_ℕ)_ℤ)_ℝ の行の根拠に、この略記と inclusion_nn_to_rr の定義（n の置き換えを添えて）を blkref で書いた。主張と証明の式は変えていない。",
-        "2026-11-27（Lean の点検の直し、未定義の記号の行「ℂ とその演算」の残りの Nat.cast@Complex）: 前置きの略記 n_ℂ（n ∈ ℕ）を、同じ合成 ((n_ℤ)_ℝ)_ℂ を定める定義のブロック inclusion_nn_to_cc の ι_{ℕ→ℂ}(n) に結び付けた。主張と証明の式は変えていない。証明の ((M_col)_ℕ)_ℂ = (M_col)_ℂ と (2(M_col)_ℕ)_ℂ = (2M_col)_ℂ の行は、根拠（inclusion_nn_to_cc の定義と ((M_col)_ℕ)_ℤ = M_col）をまだ blkref で書いていない。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: k ≢ 0 (mod M) の鎖と l が奇数の鎖で、左から足す 0_C を消す行（0_C + (−0_C) = −0_C と 0_C + (−(M_col)_C) = −(M_col)_C）の根拠を、complex_numbers_form_a_field の「和の単位元」（右から足す z + 0_C = z しか示していない）から complex_zero_plus_is_original に替えた。式は不変。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: 二つの鎖で右から 0_C を掛ける行（(2M_col)_C·0_C = 0_C の 2 行、(M_col)_C·0_C = 0_C、(−1_C)·0_C = 0_C）の根拠を、complex_numbers_form_a_field（体の公理は z·0 = 0 を含まない）から complex_times_zero_is_zero（z → (2M_col)_C、(M_col)_C、−1_C）に替えた。式は不変。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℤ の狭義の順序・数字」の残りのうち正数倍と狭義の順序）: 「とくに」の |l| < 1 の行は根拠が「M_col > 0 なので、整数における正数倍は狭義順序を反映する」（|l|M_col < 1·M_col, M_col > 0）と名前だけで、M_col > 0 も示していなかった。int_less_than_one_of_product_less_than_nonnegative_factor（0 ≤ c かつ x·c < c なら x < 1_ℤ）を足し、その主張（x → |l|, c → M_col）に既に示した 0_ℤ ≤ M_col と |l|M_col < M_col を使う 1 行にした（M_col > 0 は要らなくなった）。主張は不変。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℤ の狭義の順序・数字」の残りのうち積の絶対値）: 「とくに」の |lM_col| = |l||M_col|（根拠「積の絶対値」の名前だけ）= |l|M_col（def_int_absolute_value に 0 ≤ M_col）の 2 行を、主張 int_absolute_value_of_product_with_nonnegative（x → l, y → M_col）に 0 ≤ M_col を使う 1 行にした。あわせて鎖を |l|M_col = |lM_col| = |k| < M_col の向きに並べ直した（もとは |lM_col| から始まり、次の行が使う |l|M_col < M_col が鎖の両端に出ていなかった）。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℤ の狭義の順序・数字」の残りのうち 0 を掛けた整数）: 「とくに」の鎖 k = lM_col = 0_ℤ·M_col = 0_ℤ の最後の等号の根拠が「0_ℤ·M_col = 0_ℤ」と結論そのものだった。int_zero_times_is_zero を足し、その主張（x → M_col）を引く形にした。主張は不変。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℤ の狭義の順序・数字」の残りのうち ℤ の絶対値が 0 の整数）: 「とくに」の「l = 0 (∵ |l| = 0_ℤ)」は名前だけの根拠だった。int_absolute_value_zero_implies_zero を足し、その主張（x → l）を引く形にした。主張は不変。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℤ の狭義の順序・数字」の残りのうち ℤ の絶対値）: 「とくに」の「M_col > 0 なので |M_col| = M_col」と「整数 l の絶対値は非負整数なので 0_ℤ ≤ |l|」は名前だけの根拠で、ℤ の絶対値を定めるブロックも無かった。def_int_absolute_value と int_absolute_value_is_nonnegative を足し、|M_col| = M_col をその定義の 0_ℤ ≤ x の場合の式で、0_ℤ ≤ |l| をその主張で引くようにした。0_ℕ ≤ (M_col)_ℕ を ℕ の加法の単位元と順序と和の 2 行で、0_ℤ ≤ M_col を主張の前置きにある ι_{ℕ→ℤ} が零と順序を保つことと略記 n_ℤ の 4 行で先に示した。「積の絶対値」「|l| = 0_ℤ なので l = 0」「整数における正数倍は狭義順序を反映する」の名前だけの根拠は残っている（状態台帳の行「ℤ の狭義の順序・数字」）。主張は不変。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「ℤ の狭義の順序・数字」）: 「とくに」の |l| = 0 の行は根拠が「|l| ∈ ℤ_{≥0}, |l| < 1」と名前だけで、ℤ の < を定めるブロックも無かった。def_int_strict_order を足し、|l| < 1_ℤ をその定義で |l| + 1_ℤ ≤ 1_ℤ と書き直す行、|l| ≤ 0_ℤ を set_and_algebra_notation の ℤ の行（和の単位元・加法逆元・加法の結合律・順序と加法の両立）で導く 5 行、反対称律で |l| = 0_ℤ とする行に割った。主張は不変。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「本文の ℤ_{≥k} と Lean の ℕ の間の写像」の先頭）: 主張の前置きが ι_{ℕ→ℤ} を「標準包含」と名前だけで置き、0_ℤ ≤ M_col の鎖の 1 行目が「ι_{ℕ→ℤ} は零を保つ」と仮定を引いていた。ι_{ℕ→ℤ} の定義のブロック inclusion_nn_to_zz を足し、前置きをそのブロックの参照にし、1 行目をその定義の式 ι(0_ℕ) := 0_ℤ を右辺から左辺へ当てる形にした。単位元・和・積・順序を保つことはまだ前置きの仮定のまま残る（状態台帳の同じ行の続きで主張に替える）。Lean の具体版の同じ段の Nat.cast_zero を inclusion_nn_to_zz の零の式に替えた。主張は不変。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「本文の ℤ_{≥k} と Lean の ℕ の間の写像」の続き）: 0_ℤ ≤ M_col の鎖が「ι_{ℕ→ℤ} は順序を保つ」と前置きの仮定を引き、そのために 0_ℕ ≤ (M_col)_ℕ の 2 行を置いていた。新しい主張 inclusion_nn_to_zz_image_is_nonnegative（n → (M_col)_ℕ）を引く 1 行にし、ℕ の 2 行と ι(0_ℕ) := 0_ℤ の行を外した（鎖は 6 行から 3 行）。前置きの「ι_{ℕ→ℤ} が零を保つことは定義の式 ι(0_ℕ) := 0_ℤ である」の括弧書きも、それを使う行が無くなったので外した。前置きの「順序を保つ」の仮定は、「順序を保つ包含写像により (M_col)_ℝ ≥ 2_ℝ」などがまだ使うので残る。Lean の具体版の同じ段の Nat.zero_add・Nat.le.intro・Nat.cast_le を新しい具体版に替えた。主張は不変。",
-        "2026-11-23（Lean の点検の直し、未定義の記号の行「本文の ℤ_{≥k} と Lean の ℕ の間の写像」の続き）: 準備の鎖の (2(M_col)_ℕ)_ℤ = 2M_col が根拠を「ι_{ℕ→ℤ} は積を保つ」と主張の前置きの仮定で引き、ℤ の数字 2 と ℕ の数字 2 の行き来も書いていなかった。新しい主張 inclusion_nn_to_zz_preserves_product（x → 2, y → (M_col)_ℕ）、inclusion_nn_to_zz の二つの式、set_and_algebra_notation の ℕ の数字 2 := 1 + 1・ℕ の加法の単位元・ℤ の和の単位元、def_power_of_integer の 2_ℤ := 1_ℤ + 1_ℤ、略記 n_ℤ を引く 11 行に割った。Lean の具体版 antiperiodic_exp_sum_not_dvd の 2M ∤ k の段が push_cast で示していた ((2M)_ℕ)_ℤ = M·2 を、同じ 11 段の calc（証明の中の have。主張の型に数字 2 が出る補題にすると未定義の記号の台帳に行が増えるため）と ℤ の乗法の交換律に替えた。前置きの「ι_{ℕ→ℤ} は和・積を保つ」の仮定は、(2(M_col)_ℕ)_ℝ = 2_ℝ(M_col)_ℝ の行と奇偶の分割の行がまだ名前だけで引くので残る。主張は不変。",
-        "2026-11-24（Lean の点検の直し、未定義の記号の行「本文の ℤ_{≥k} と Lean の ℕ の間の写像」の続き）: 主張の前置きが ι_{ℕ→ℤ}・ι_{ℤ→ℝ} について「単位元、和、積を保つ」「ι_{ℤ→ℝ} は零も保つ」と仮定し、準備の鎖の (2(M_col)_ℕ)_ℝ = 2_ℝ(M_col)_ℝ・(2M_col)_ℝ = 2_ℝ(M_col)_ℝ と奇偶の分割の行の ((2μ−1)_ℤ)_ℝ + 1_ℝ = 2_ℝ(μ_ℤ)_ℝ がそれを名前だけで引いていた。準備の鎖を、n ∈ ℕ の (2n)_ℤ = 2_ℤ n_ℤ（inclusion_nn_to_zz_preserves_product ほかの 10 行）、a ∈ ℤ の (2_ℤ a)_ℝ = 2_ℝ a_ℝ（inclusion_zz_to_rr_preserves_product・inclusion_zz_to_rr_preserves_sum・inclusion_zz_to_rr_of_one・def_real_two の 5 行）、1 ≤ μ の μ ∈ ℕ について ℕ の差 2μ−1 が定まること（2μ = 1 + (d + μ) の 5 行）と (2μ−1) + 1 = 2μ、(2μ−1)_ℤ = 2_ℤμ_ℤ − 1_ℤ（7 行）、((2μ−1)_ℤ)_ℝ = 2_ℝ(μ_ℤ)_ℝ − 1_ℝ（inclusion_zz_to_rr_preserves_difference ほかの 4 行）、((2μ)_ℤ)_ℝ = 2_ℝ(μ_ℤ)_ℝ（2 行）に書き直し、二つの行をこれらの参照にした。前置きの仮定は順序を保つことだけになった。順序を保つことを使う「(M_col)_ℝ ≥ 2_ℝ」「N_ℝ ≥ 1_ℝ」は、順序からは (M_col)_ℝ ≥ (2_ℤ)_ℝ・N_ℝ ≥ ((1_ℕ)_ℤ)_ℝ までしか出ないので、(2_ℤ)_ℝ = 2_ℝ（def_power_of_integer・inclusion_zz_to_rr_preserves_sum・inclusion_zz_to_rr_of_one・def_real_two の 4 行）と ((1_ℕ)_ℤ)_ℝ = 1_ℝ（略記・ℕ の加法の単位元・inclusion_nn_to_zz の二つの式・ℤ の和の単位元・inclusion_zz_to_rr_of_one の 6 行）の鎖を足した。ι_{ℤ→ℝ} に inclusion_zz_to_rr の参照を足した。Lean の具体版は、同じ鎖を使う証明の中の have（htwoZ・htwoR・h2MR・hoddZ・hoddR）として置き、expPhase_two_mul・antiperiodic_exp_sum_delta_difference の奇偶の分割・antiperiodic_complex_exp_sum_eq_checkPhase・antiperiodic_exp_sum_dvd の 4 行目の push_cast と Nat.cast_mul の段をこれらに替えた（定理にしないのは、型の ℕ・ℤ の数字と Int.cast が未定義の記号の台帳に行を足すため）。checkPhase_eq_exp はほかの章の主張も使うので変えていない。Lean は M ≠ 0 だけを使うので、(M_col)_ℝ ≥ 2_ℝ・N_ℝ ≥ 1_ℝ の段は持たない。",
-        "2026-11-24（Lean の点検の直し、未定義の記号の行「本文の ℤ_{≥k} と Lean の ℕ の間の写像」の続き）: 主張の前置きに残っていた仮定「ι_{ℕ→ℤ}・ι_{ℤ→ℝ} は順序を保つものとする」を外した。それを引いていた前置きの (M_col)_ℝ ≥ (2_ℤ)_ℝ は、ι_{ℕ→ℤ}(2) = 2_ℤ の 7 行の鎖と、(M_col)_ℕ ≥ 2 に inclusion_nn_to_zz_preserves_order・inclusion_nn_to_zz_image_is_nonnegative・inclusion_zz_to_rr_is_monotone_on_nonnegatives を当てる 3 行の鎖にした。証明の N_ℝ ≥ ((1_ℕ)_ℤ)_ℝ（N ∈ ℕ_{≥1}）も同じ三つの主張を引く形にした。Lean の具体版は expPhase_two_mul の M_ℂ ≠ 0 をこの N_ℝ ≥ ((1_ℕ)_ℤ)_ℝ = 1_ℝ > 0_ℝ の段（N → M）で示す（前置きの (M_col)_ℝ ≥ 2_ℝ の段は、Lean が M ≠ 0 だけを使うので持たない）。",
       ],
     },
   },
@@ -2810,7 +2498,7 @@ k
 &=2\pi\left(\mu_{\mathbb R}-\tfrac12\right)
 &&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ による約分}\bigr)\\
 &=2\pi\mu_{\mathbb R}-2\pi\cdot\tfrac12
-&&\bigl(\because\ \mathbb R\text{ の分配律}\bigr)\\
+&&\bigl(\because\ \mathbb R\text{ の分配法則}\bigr)\\
 &=2\pi\mu_{\mathbb R}-(\pi\cdot2)\cdot\tfrac12
 &&\bigl(\because\ \mathbb R\text{ の積の交換律}\ (2\pi=\pi\cdot2)\bigr)\\
 &=2\pi\mu_{\mathbb R}-\pi\left(2\cdot\tfrac12\right)
@@ -2857,7 +2545,7 @@ k
 &=(-1_{\mathbb R})_{\mathbb C}+0_{\mathbb C}
 &&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z\to-1_{\mathbb C})\bigr) \\
 &=(-1_{\mathbb R})_{\mathbb C}
-&&\bigl(\because\ 0_{\mathbb C}\text{ は加法の単位元}\ (\blkref{complex_numbers_form_a_field})\bigr) \\
+&&\bigl(\because\ 0_{\mathbb C}\text{ は和の単位元}\ (\blkref{complex_numbers_form_a_field})\bigr) \\
 &=-1_{\mathbb C}
 &&\bigl(\because\ \blkref{inclusion_rr_to_cc}\text{ と }\blkref{definition_of_cc}\text{ の和により }(1_{\mathbb R},0_{\mathbb R})+(-1_{\mathbb R},0_{\mathbb R})=(0_{\mathbb R},0_{\mathbb R})=0_{\mathbb C}\text{ なので、}(-1_{\mathbb R})_{\mathbb C}=(-1_{\mathbb R},0_{\mathbb R})\text{ は }1_{\mathbb C}\text{ の加法の逆元 }-1_{\mathbb C}\ (\blkref{complex_numbers_form_a_field})\bigr)
 \end{aligned}`,
@@ -2962,7 +2650,7 @@ k
 &=\frac{2\pi\left(\left(\mu_{\mathbb R}-\tfrac12\right)+(M_{\mathrm{col}})_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ \mathbb R\text{ の加法の交換律}\bigr)\\
 &=\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)+2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の分配律}\bigr)\\
+&&\bigl(\because\ \mathbb R\text{ の分配法則}\bigr)\\
 &=\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}+\frac{2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ を分母とする分数の和}\bigr)\\
 &=\tilde\theta_\mu+\frac{2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
@@ -2976,7 +2664,7 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
 &=j_{\mathbb R}\left(\tilde\theta_\mu+2\pi\right)
 &&\bigl(\because\ \text{上の鎖}\bigr)\\
 &=j_{\mathbb R}\tilde\theta_\mu+j_{\mathbb R}\cdot2\pi
-&&\bigl(\because\ \mathbb R\text{ の分配律}\bigr)\\
+&&\bigl(\because\ \mathbb R\text{ の分配法則}\bigr)\\
 &=j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}
 &&\bigl(\because\ \mathbb R\text{ の積の交換律}\bigr)
 \end{aligned}`),
@@ -3255,16 +2943,16 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
         "(1) ",
         ref("antiperiodic_exp_sum"),
         " より ",
-        math(String.raw`\tilde\theta_\mu = \dfrac{2\pi\left(\mu_{\mathbb R}-\frac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}`),
+        math(String.raw`\tilde\theta_\mu = \dfrac{2\pi\left(\mu-\frac12\right)}{M_{\mathrm{col}}}`),
         " である。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \tilde\theta_\nu - \tilde\theta_\mu
-&= \frac{2\pi\left(\nu_{\mathbb R}-\frac12\right)}{(M_{\mathrm{col}})_{\mathbb R}} - \frac{2\pi\left(\mu_{\mathbb R}-\frac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&= \frac{2\pi\left(\nu-\frac12\right)}{M_{\mathrm{col}}} - \frac{2\pi\left(\mu-\frac12\right)}{M_{\mathrm{col}}}
 &&\bigl(\because \blkref{antiperiodic_exp_sum}\text{ の } \tilde\theta \text{ の定義}\bigr) \\
-&= \frac{2\pi}{(M_{\mathrm{col}})_{\mathbb R}}\left(\nu_{\mathbb R} - \mu_{\mathbb R}\right)
-&&\bigl(\because \text{通分と分配律}\bigr)
+&= \frac{2\pi}{M_{\mathrm{col}}}\left(\nu - \mu\right)
+&&\bigl(\because \text{通分と分配法則}\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -3273,96 +2961,26 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
         " の ",
         math(String.raw`0 < \pi`),
         " と ",
-        ref("real_zero_less_than_two"),
-        " の ",
         math(String.raw`0 < 2`),
         " から、",
-        ref("real_product_of_positives_is_positive"),
-        "（正の実数どうしの積は正）なので ",
+        math(String.raw`\mathbb{R}`),
+        " で正の数どうしの積は正（",
+        math(String.raw`\mathbb{R}`),
+        " は順序体 ",
+        ref("set_and_algebra_notation"),
+        "）なので ",
         math(String.raw`0 < 2\pi`),
         " である。",
-        math(String.raw`(M_{\mathrm{col}})_{\mathbb R} := \iota_{\mathbb{Z}\to\mathbb{R}}(M_{\mathrm{col}})`),
-        "（",
-        ref("inclusion_zz_to_rr"),
-        "）とおく。",
-        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2} \subset \mathbb{Z}_{\geq 1}`),
-        " なので ",
-        ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
-        "（",
-        math(String.raw`n \to M_{\mathrm{col}}`),
-        "）より ",
-        math(String.raw`1_{\mathbb R} \leq (M_{\mathrm{col}})_{\mathbb R}`),
-        " である。",
-        ref("real_zero_less_than_one"),
-        " の ",
-        math(String.raw`0_{\mathbb R} < 1_{\mathbb R}`),
-        " は ",
-        ref("def_real_strict_order"),
-        " より ",
-        math(String.raw`0_{\mathbb R} \leq 1_{\mathbb R}`),
-        " かつ ",
-        math(String.raw`0_{\mathbb R} \neq 1_{\mathbb R}`),
-        " のことである。",
-        math(String.raw`0_{\mathbb R} \leq 1_{\mathbb R}`),
-        " と ",
-        math(String.raw`1_{\mathbb R} \leq (M_{\mathrm{col}})_{\mathbb R}`),
-        " に ",
-        ref("set_and_algebra_notation"),
-        " の ",
-        math(String.raw`\leq`),
-        " の推移律を当てて ",
-        math(String.raw`0_{\mathbb R} \leq (M_{\mathrm{col}})_{\mathbb R}`),
-        " である。",
-        math(String.raw`(M_{\mathrm{col}})_{\mathbb R} = 0_{\mathbb R}`),
-        " と仮定すると、",
-        math(String.raw`1_{\mathbb R} \leq 0_{\mathbb R}`),
-        " と ",
-        math(String.raw`0_{\mathbb R} \leq 1_{\mathbb R}`),
-        " に ",
-        ref("set_and_algebra_notation"),
-        " の ",
-        math(String.raw`\leq`),
-        " の反対称律を当てて ",
-        math(String.raw`0_{\mathbb R} = 1_{\mathbb R}`),
-        " となり、",
-        math(String.raw`0_{\mathbb R} \neq 1_{\mathbb R}`),
-        " に反する。よって ",
-        math(String.raw`(M_{\mathrm{col}})_{\mathbb R} \neq 0_{\mathbb R}`),
-        "、すなわち ",
-        math(String.raw`0_{\mathbb R} \neq (M_{\mathrm{col}})_{\mathbb R}`),
-        " であり、",
-        ref("def_real_strict_order"),
-        " より ",
-        math(String.raw`0_{\mathbb R} < (M_{\mathrm{col}})_{\mathbb R}`),
-        " である。",
-        ref("def_real_quotient"),
-        " の乗法の逆元 ",
-        math(String.raw`(M_{\mathrm{col}})_{\mathbb R}^{-1} \in \mathbb{R}`),
-        "（",
-        math(String.raw`z \to (M_{\mathrm{col}})_{\mathbb R}`),
-        "）がある。",
-        ref("real_inverse_of_positive_is_positive"),
-        "（",
-        math(String.raw`a \to (M_{\mathrm{col}})_{\mathbb R}`),
-        "）より ",
-        math(String.raw`0 < (M_{\mathrm{col}})_{\mathbb R}^{-1}`),
-        " である。",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-0
-&< 2\pi\cdot (M_{\mathrm{col}})_{\mathbb R}^{-1}
-&&\bigl(\because\ \text{上の}\ 0 < 2\pi\ \text{と}\ 0 < (M_{\mathrm{col}})_{\mathbb R}^{-1}\ \text{に}\ \blkref{real_product_of_positives_is_positive}\ (a \to 2\pi,\ b \to (M_{\mathrm{col}})_{\mathbb R}^{-1})\bigr)\\
-&= \frac{2\pi}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_quotient}\ (y \to 2\pi,\ z \to (M_{\mathrm{col}})_{\mathbb R})\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "上の鎖の ",
-        math(String.raw`0 < \frac{2\pi}{(M_{\mathrm{col}})_{\mathbb R}}`),
-        " と ",
-        math(String.raw`\tilde\theta_\nu - \tilde\theta_\mu = \frac{2\pi}{(M_{\mathrm{col}})_{\mathbb R}}\left(\nu_{\mathbb R} - \mu_{\mathbb R}\right)`),
-        " から、",
+        math(String.raw`M_{\mathrm{col}} \geq 2 > 0`),
+        " と、",
+        math(String.raw`\mathbb{R}`),
+        " で正の数の逆数は正（同じく順序体）であることから ",
+        math(String.raw`0 < \frac{1}{M_{\mathrm{col}}}`),
+        "、これと ",
+        math(String.raw`0 < 2\pi`),
+        " の積で ",
+        math(String.raw`\frac{2\pi}{M_{\mathrm{col}}} > 0`),
+        " なので、",
         math(String.raw`\mu \neq \nu`),
         " なら ",
         math(String.raw`\tilde\theta_\mu \neq \tilde\theta_\nu`),
@@ -3375,43 +2993,29 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
       displayMath(
         String.raw`\begin{aligned}
 \tilde\theta_1
-&=\frac{2\pi\left((1)_{\mathbb R}-\frac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&=\frac{2\pi\left(1-\frac12\right)}{M_{\mathrm{col}}}
 &&\left(\because\ \blkref{antiperiodic_exp_sum}\text{ の }\tilde\theta\text{ の定義}\right)\\
-&=\frac{2\pi\left(1_{\mathbb R}-\frac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\left(\because\ \blkref{inclusion_zz_to_rr_of_one}\right)\\
-&=\frac{\pi}{(M_{\mathrm{col}})_{\mathbb R}}
+&=\frac{\pi}{M_{\mathrm{col}}}
 &&\left(\because\ \mathbb R\text{ の四則}\right)\\
 &\leq\tilde\theta_\mu
 &&\left(\because\ 1\leq\mu\text{ と }\mu\mapsto\tilde\theta_\mu\text{ の単調増加}\right)\\
 &\leq\tilde\theta_{M_{\mathrm{col}}}
 &&\left(\because\ \mu\leq M_{\mathrm{col}}\text{ と }\mu\mapsto\tilde\theta_\mu\text{ の単調増加}\right)\\
-&=\frac{2\pi\left((M_{\mathrm{col}})_{\mathbb R}-\frac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&=\frac{2\pi\left(M_{\mathrm{col}}-\frac12\right)}{M_{\mathrm{col}}}
 &&\left(\because\ \blkref{antiperiodic_exp_sum}\text{ の }\tilde\theta\text{ の定義}\right)\\
-&=2\pi-\frac{\pi}{(M_{\mathrm{col}})_{\mathbb R}}
+&=2\pi-\frac{\pi}{M_{\mathrm{col}}}
 &&\left(\because\ \mathbb R\text{ の四則}\right)
 \end{aligned}`,
       ),
       paragraph([
         "であり、",
-        ref("pi_is_positive"),
-        " の ",
         math(String.raw`0 < \pi`),
         " と上の ",
-        math(String.raw`0 < (M_{\mathrm{col}})_{\mathbb R}^{-1}`),
-        " に ",
-        ref("real_product_of_positives_is_positive"),
-        "（",
-        math(String.raw`a \to \pi,\ b \to (M_{\mathrm{col}})_{\mathbb R}^{-1}`),
-        "）を当てて ",
-        math(String.raw`0 < \pi\cdot (M_{\mathrm{col}})_{\mathbb R}^{-1}`),
-        "、",
-        ref("def_real_quotient"),
-        "（",
-        math(String.raw`y \to \pi,\ z \to (M_{\mathrm{col}})_{\mathbb R}`),
-        "）を右辺から左辺へ当てて ",
-        math(String.raw`0 < \frac{\pi}{(M_{\mathrm{col}})_{\mathbb R}}`),
+        math(String.raw`0 < \frac{1}{M_{\mathrm{col}}}`),
+        " の積で ",
+        math(String.raw`0 < \frac{\pi}{M_{\mathrm{col}}}`),
         " かつ ",
-        math(String.raw`2\pi - \frac{\pi}{(M_{\mathrm{col}})_{\mathbb R}} < 2\pi`),
+        math(String.raw`2\pi - \frac{\pi}{M_{\mathrm{col}}} < 2\pi`),
         " なので ",
         math(String.raw`0 < \tilde\theta_\mu < 2\pi`),
         "。",
@@ -3554,91 +3158,7 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
       notes: [
         "𝓜̌ = {1,…,M} はこれ以上減らせない: θ~_μ (μ = 1..M) は (0,2π) 内の相異なる M 個であり ((1))、共役 μ ↦ M+1−μ について閉じている ((2))。008 章の 𝓜 = {−M,…,−1,1,…,M} が μ ↦ −μ について閉じていたのと同じ構造である。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認）: (1) の 2π/M_col > 0 と 0 < π/M_col を、pi_is_positive の 0 < π から正の数どうしの積と正の数の逆数は正（ℝ は順序体 set_and_algebra_notation）の段を書いて導く形にした。値と主張は不変。",
-        "2026-11-27（Lean の点検の直し、未定義の記号の行「ℝ の数・順序・差・商」の順序の (a) の残り）: (1) の「ℝ で正の数の逆数は正（ℝ は順序体）」を real_inverse_of_positive_is_positive の参照にし、整数 M_col を ℝ の式に入れる箇所を θ̃ の定義どおり (M_col)_ℝ = ι_{ℤ→ℝ}(M_col) と書き分けた。0 < (M_col)_ℝ は inclusion_zz_to_rr_of_positive_is_at_least_one・real_zero_less_than_one と ≤ の推移律・反対称律、def_real_strict_order から出す。積の正値と商は real_product_of_positives_is_positive・def_real_quotient を引く。定義のブロックなので一対一の検査は比べず、Lean の thetaTilde_pos・thetaTilde_lt_two_pi は本文のこの鎖と一対一でないまま（div_pos・nlinarith）。「μ ≠ ν なら θ̃_μ ≠ θ̃_ν」に要る ι_{ℤ→ℝ} の単射性の根拠は本文にまだ無い（残り）。",
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",
-      ],
-    },
-  },
-  {
-    id: "evensector_definition_sum_over_check_index_set",
-    kind: "definition",
-    title: { tex: String.raw`\check{\mathcal{M}} \text{ の上の和}` },
-    labels: ["def_sum_over_check_index_set"],
-    lean: ["Ising2D.CheckFermiSetup.sum_fin_eq_sum_checkIdx", "Ising2D.sum_checkIdx_eq_sum_fin_real"],
-    statement: [
-      paragraph([
-        ref("def_check_index_set"),
-        " の ",
-        math(String.raw`\check{\mathcal{M}} = \{1,\dots,M_{\mathrm{col}}\}`),
-        " の各元 ",
-        math(String.raw`\mu`),
-        " に実数 ",
-        math(String.raw`r_\mu \in \mathbb{R}`),
-        " が一つずつ与えられているとき、",
-      ]),
-      displayMath(String.raw`\sum_{\mu \in \check{\mathcal{M}}} r_\mu := \sum_{\mu=1}^{M_{\mathrm{col}}} r_\mu \ \in\ \mathbb{R}`),
-      paragraph([
-        "と定める（右辺は ",
-        ref("def_finite_sum_of_real_numbers"),
-        "（",
-        math(String.raw`m \to M_{\mathrm{col}}`),
-        "）の有限和）。複素数 ",
-        math(String.raw`z_\mu \in \mathbb{C}`),
-        " の族については右辺を ",
-        ref("def_finite_sum_of_complex_numbers"),
-        " の有限和とし、行列 ",
-        math(String.raw`X_\mu \in \mathrm{Mat}(m,n,\mathbb{C})`),
-        " の族については右辺を ",
-        ref("def_finite_sum_of_matrices"),
-        "（",
-        math(String.raw`r \to M_{\mathrm{col}}`),
-        "）の有限和として、同じ記号で書く。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-21: 代表の指摘（Σ の和がわたる集合を明示する）を受けて足した。ε ∈ {0,1}^{M̌} は M̌ の上の写像なので、ε(μ) を含む和は μ ∈ M̌ の上の和として書く。値は Σ_{μ=1}^{M_col} と同じである。",
-      ],
-    },
-  },
-  {
-    id: "evensector_definition_product_over_check_index_set",
-    kind: "definition",
-    title: { tex: String.raw`\check{\mathcal{M}} \text{ の上の積}` },
-    labels: ["def_product_over_check_index_set"],
-    statement: [
-      paragraph([
-        ref("def_check_index_set"),
-        " の ",
-        math(String.raw`\check{\mathcal{M}} = \{1,\dots,M_{\mathrm{col}}\}`),
-        " の各元 ",
-        math(String.raw`\mu`),
-        " に行列 ",
-        math(String.raw`A_\mu \in \mathrm{Mat}(n,\mathbb{C})`),
-        " が一つずつ与えられているとき、",
-      ]),
-      displayMath(String.raw`\prod_{\mu \in \check{\mathcal{M}}} A_\mu := \prod_{\mu=1}^{M_{\mathrm{col}}} A_\mu \ \in\ \mathrm{Mat}(n,\mathbb{C})`),
-      paragraph([
-        "と定める（右辺は ",
-        ref("def_finite_product_of_matrices"),
-        "（",
-        math(String.raw`r \to M_{\mathrm{col}}`),
-        "）の、",
-        math(String.raw`\mu = 1`),
-        " から順に左から掛ける有限積）。実数 ",
-        math(String.raw`r_\mu \in \mathbb{R}`),
-        " の族については右辺を ",
-        ref("def_finite_product_of_real_numbers"),
-        "（",
-        math(String.raw`m \to M_{\mathrm{col}}`),
-        "）の有限積として、同じ記号で書く。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-21: def_sum_over_check_index_set と対にして足した。行列の積は掛ける順序で値が変わりうるので、順序を μ = 1, …, M_col に固定した。",
       ],
     },
   },
@@ -3760,17 +3280,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_aY_a\right)Z_j - Z_j\left(Z_aY_a\right)
    &&(\because \text{交換子の定義}) \\
 &= Z_a\left(Y_aZ_j\right) - Z_j\left(Z_aY_a\right)
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= Z_a\left(-Z_jY_a\right) - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= -\left(Z_aZ_j\right)Y_a - Z_j\left(Z_aY_a\right)
-   &&(\because \text{結合律とスカラー倍}) \\
+   &&(\because \text{結合法則とスカラー倍}) \\
 &= -\left(-Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aZ_j = -Z_jZ_a,\ a \neq j)) \\
 &= \left(Z_jZ_a\right)Y_a - Z_j\left(Z_aY_a\right)
    &&(\because -(-1) = 1 \text{ の符号の消去}) \\
 &= Z_j\left(Z_aY_a\right) - Z_j\left(Z_aY_a\right)
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{の}\ \Leftarrow\ \text{を}\ A = B = Z_j\left(Z_aY_a\right)\ \text{へ適用})
 \end{aligned}`,
@@ -3786,17 +3306,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_aY_a\right)Y_j - Y_j\left(Z_aY_a\right)
    &&(\because \text{交換子の定義}) \\
 &= Z_a\left(Y_aY_j\right) - Y_j\left(Z_aY_a\right)
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= Z_a\left(-Y_jY_a\right) - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= -\left(Z_aY_j\right)Y_a - Y_j\left(Z_aY_a\right)
-   &&(\because \text{結合律とスカラー倍}) \\
+   &&(\because \text{結合法則とスカラー倍}) \\
 &= -\left(-Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_aY_j = -Y_jZ_a)) \\
 &= \left(Y_jZ_a\right)Y_a - Y_j\left(Z_aY_a\right)
    &&(\because -(-1) = 1 \text{ の符号の消去}) \\
 &= Y_j\left(Z_aY_a\right) - Y_j\left(Z_aY_a\right)
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{の}\ \Leftarrow\ \text{を}\ A = B = Y_j\left(Z_aY_a\right)\ \text{へ適用})
 \end{aligned}`,
@@ -3812,17 +3332,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_aZ_b\right)Z_j - Z_j\left(Y_aZ_b\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_a\left(Z_bZ_j\right) - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= Y_a\left(-Z_jZ_b\right) - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bZ_j = -Z_jZ_b,\ b \neq j)) \\
 &= -\left(Y_aZ_j\right)Z_b - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{結合律とスカラー倍}) \\
+   &&(\because \text{結合法則とスカラー倍}) \\
 &= -\left(-Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aZ_j = -Z_jY_a)) \\
 &= \left(Z_jY_a\right)Z_b - Z_j\left(Y_aZ_b\right)
    &&(\because -(-1) = 1 \text{ の符号の消去}) \\
 &= Z_j\left(Y_aZ_b\right) - Z_j\left(Y_aZ_b\right)
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{の}\ \Leftarrow\ \text{を}\ A = B = Z_j\left(Y_aZ_b\right)\ \text{へ適用})
 \end{aligned}`,
@@ -3838,17 +3358,17 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_aZ_b\right)Y_j - Y_j\left(Y_aZ_b\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_a\left(Z_bY_j\right) - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= Y_a\left(-Y_jZ_b\right) - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_bY_j = -Y_jZ_b)) \\
 &= -\left(Y_aY_j\right)Z_b - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{結合律とスカラー倍}) \\
+   &&(\because \text{結合法則とスカラー倍}) \\
 &= -\left(-Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_aY_j = -Y_jY_a,\ a \neq j)) \\
 &= \left(Y_jY_a\right)Z_b - Y_j\left(Y_aZ_b\right)
    &&(\because -(-1) = 1 \text{ の符号の消去}) \\
 &= Y_j\left(Y_aZ_b\right) - Y_j\left(Y_aZ_b\right)
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= O
    &&(\because \blkref{matrix_difference_zero_iff_equal}\ \text{の}\ \Leftarrow\ \text{を}\ A = B = Y_j\left(Y_aZ_b\right)\ \text{へ適用})
 \end{aligned}`,
@@ -3864,11 +3384,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_jY_j\right)Z_j - Z_j\left(Z_jY_j\right)
    &&(\because \text{交換子の定義}) \\
 &= Z_j\left(Y_jZ_j\right) - \left(Z_jZ_j\right)Y_j
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= Z_j\left(-Z_jY_j\right) - \left(Z_jZ_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= -\left(Z_jZ_j\right)Y_j - \left(Z_jZ_j\right)Y_j
-   &&(\because \text{結合律とスカラー倍}) \\
+   &&(\because \text{結合法則とスカラー倍}) \\
 &= -I\,Y_j - I\,Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_jZ_j = I)) \\
 &= -Y_j - Y_j
@@ -3884,7 +3404,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Z_jY_j\right)Y_j - Y_j\left(Z_jY_j\right)
    &&(\because \text{交換子の定義}) \\
 &= Z_j\left(Y_jY_j\right) - \left(Y_jZ_j\right)Y_j
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= Z_j\,I - \left(Y_jZ_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jY_j = I)) \\
 &= Z_j - \left(Y_jZ_j\right)Y_j
@@ -3892,7 +3412,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= Z_j - \left(-Z_jY_j\right)Y_j
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jZ_j = -Z_jY_j)) \\
 &= Z_j + Z_j\left(Y_jY_j\right)
-   &&(\because \text{結合律とスカラー倍}) \\
+   &&(\because \text{結合法則とスカラー倍}) \\
 &= Z_j + Z_j\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_jY_j = I)) \\
 &= Z_j + Z_j
@@ -3912,7 +3432,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_mZ_{m+1}\right)Z_{m+1} - Z_{m+1}\left(Y_mZ_{m+1}\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_m\left(Z_{m+1}Z_{m+1}\right) - \left(Z_{m+1}Y_m\right)Z_{m+1}
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= Y_m\,I - \left(Z_{m+1}Y_m\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Z_{m+1} = I)) \\
 &= Y_m - \left(Z_{m+1}Y_m\right)Z_{m+1}
@@ -3920,7 +3440,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= Y_m - \left(-Y_mZ_{m+1}\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= Y_m + Y_m\left(Z_{m+1}Z_{m+1}\right)
-   &&(\because \text{結合律とスカラー倍}) \\
+   &&(\because \text{結合法則とスカラー倍}) \\
 &= Y_m + Y_m\,I
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Z_{m+1} = I)) \\
 &= Y_m + Y_m
@@ -3936,11 +3456,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= \left(Y_mZ_{m+1}\right)Y_m - Y_m\left(Y_mZ_{m+1}\right)
    &&(\because \text{交換子の定義}) \\
 &= Y_m\left(Z_{m+1}Y_m\right) - \left(Y_mY_m\right)Z_{m+1}
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= Y_m\left(-Y_mZ_{m+1}\right) - \left(Y_mY_m\right)Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_{m+1}Y_m = -Y_mZ_{m+1})) \\
 &= -\left(Y_mY_m\right)Z_{m+1} - \left(Y_mY_m\right)Z_{m+1}
-   &&(\because \text{結合律とスカラー倍}) \\
+   &&(\because \text{結合法則とスカラー倍}) \\
 &= -I\,Z_{m+1} - I\,Z_{m+1}
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_mY_m = I)) \\
 &= -Z_{m+1} - Z_{m+1}
@@ -3960,7 +3480,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= -\left(\left(Y_{M_{\mathrm{col}}}Z_1\right)Z_1 - Z_1\left(Y_{M_{\mathrm{col}}}Z_1\right)\right)
    &&(\because \text{交換子の定義}) \\
 &= -\left(Y_{M_{\mathrm{col}}}\left(Z_1Z_1\right) - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1\right)
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= -\left(Y_{M_{\mathrm{col}}}\,I - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Z_1 = I)) \\
 &= -\left(Y_{M_{\mathrm{col}}} - \left(Z_1Y_{M_{\mathrm{col}}}\right)Z_1\right)
@@ -3968,7 +3488,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= -\left(Y_{M_{\mathrm{col}}} - \left(-Y_{M_{\mathrm{col}}}Z_1\right)Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= -\left(Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\left(Z_1Z_1\right)\right)
-   &&(\because \text{結合律とスカラー倍}) \\
+   &&(\because \text{結合法則とスカラー倍}) \\
 &= -\left(Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\,I\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Z_1 = I)) \\
 &= -\left(Y_{M_{\mathrm{col}}} + Y_{M_{\mathrm{col}}}\right)
@@ -3990,11 +3510,11 @@ Z_jZ_j &= I,\quad Y_jY_j = I
 &= -\left(\left(Y_{M_{\mathrm{col}}}Z_1\right)Y_{M_{\mathrm{col}}} - Y_{M_{\mathrm{col}}}\left(Y_{M_{\mathrm{col}}}Z_1\right)\right)
    &&(\because \text{交換子の定義}) \\
 &= -\left(Y_{M_{\mathrm{col}}}\left(Z_1Y_{M_{\mathrm{col}}}\right) - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1\right)
-   &&(\because \text{行列の積の結合律}) \\
+   &&(\because \text{行列の積の結合法則}) \\
 &= -\left(Y_{M_{\mathrm{col}}}\left(-Y_{M_{\mathrm{col}}}Z_1\right) - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Z_1Y_{M_{\mathrm{col}}} = -Y_{M_{\mathrm{col}}}Z_1)) \\
 &= -\left(-\left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1 - \left(Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}\right)Z_1\right)
-   &&(\because \text{結合律とスカラー倍}) \\
+   &&(\because \text{結合法則とスカラー倍}) \\
 &= -\left(-I\,Z_1 - I\,Z_1\right)
    &&(\because \blkref{anticommutator_of_Z_and_Y}\ (Y_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}} = I)) \\
 &= -\left(-Z_1 - Z_1\right)
@@ -5048,7 +4568,7 @@ T_{(V^{(+)})}(X)
         " の元であり、係数に現れる ",
         math(String.raw`2`),
         " は ",
-        math(String.raw`2_{\mathbb{C}} = (2_{\mathbb{R}})_{\mathbb{C}}`),
+        math(String.raw`2_{\mathbb{C}} := (2_{\mathbb{R}})_{\mathbb{C}}`),
         "（",
         ref("inclusion_rr_to_cc"),
         "）を表す。",
@@ -5545,7 +5065,7 @@ F_{n+1}
         "（",
         ref("multiply_by_minus_one"),
         "）とし、",
-        math(String.raw`2_{\mathbb{C}} = (2_{\mathbb{R}})_{\mathbb{C}} = (2,0) \neq (0,0) = 0_{\mathbb{C}}`),
+        math(String.raw`2_{\mathbb{C}} := (2_{\mathbb{R}})_{\mathbb{C}} = (2,0) \neq (0,0) = 0_{\mathbb{C}}`),
         "（",
         ref("inclusion_rr_to_cc"),
         "。第 1 成分が ",
@@ -6497,7 +6017,7 @@ b_n
         String.raw`\begin{aligned}
 2\,(K_2^*)_{\mathbb{C}}
 &= (2_{\mathbb{R}})_{\mathbb{C}}\,(K_2^*)_{\mathbb{C}}
-&&(\because \blkref{cosh_sinh_coefficient_conversion_for_check}\ \text{の}\ 2 = 2_{\mathbb{C}} = (2_{\mathbb{R}})_{\mathbb{C}}) \\
+&&(\because \blkref{cosh_sinh_coefficient_conversion_for_check}\ \text{の}\ 2 = 2_{\mathbb{C}} := (2_{\mathbb{R}})_{\mathbb{C}}) \\
 &= (2K_2^*)_{\mathbb{C}}
 &&(\because \blkref{real_inclusion_preserves_product})
 \end{aligned}`,
@@ -7234,9 +6754,7 @@ T_{V_2}\!\left(a\check Z_\mu+b\check Y_\mu\right)
         "（",
         ref("def_cosh_sinh"),
         "）の値の像 ",
-        math(String.raw`(\cosh K_1)_{\mathbb{C}}, (\sinh K_1)_{\mathbb{C}},`),
-        " ",
-        math(String.raw`(\cosh 2K_2^*)_{\mathbb{C}}, (\sinh 2K_2^*)_{\mathbb{C}}`),
+        math(String.raw`(\cosh K_1)_{\mathbb{C}}, (\sinh K_1)_{\mathbb{C}}, (\cosh 2K_2^*)_{\mathbb{C}}, (\sinh 2K_2^*)_{\mathbb{C}}`),
         "、数の ",
         math(String.raw`\exp`),
         "（",
