@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Lean の点検の直しの研究管理の記録（docs/tasks/lean-audit-research-management-log.md）の表「件数」から、
- * 四つの観点（分離・繋がり・未定義の記号・一対一）ごとの一日の減りと、件数が零になる見込みの日を出す。
+ * 四つの観点（分離・繋がり・一般論・一対一）ごとの一日の減りと、件数が零になる見込みの日を出す。
  *
  * 研究管理は、この出力を毎回そのまま報告と記録に使う。見込みを回ごとに別の数え方で出すと、
  * 前回の見込みから早まったか遅れたかを比べられないので、出し方をここに固定する。
@@ -30,7 +30,7 @@ import { structuredLatexDir } from "./content-modules.ts";
 
 const logPath = join(structuredLatexDir, "..", "docs", "tasks", "lean-audit-research-management-log.md");
 
-const ASPECTS = ["分離", "繋がり", "未定義の記号", "一対一"] as const;
+const ASPECTS = ["分離", "繋がり", "一般論", "一対一"] as const;
 type Aspect = (typeof ASPECTS)[number];
 
 type MeasurementRecord = { label: string; at: number; counts: Record<Aspect, number> };
@@ -51,13 +51,13 @@ function readRecords(): MeasurementRecord[] {
   for (const line of lines.slice(start + 1)) {
     if (line.startsWith("## ")) break;
     if (!line.startsWith("| 20")) continue;
-    // 列は 日付・読解終点のコミット・分離・繋がり・未定義の記号・一対一・和・差 の順。
-    const [dateCell, , separation, connection, undefinedSymbols, oneToOne] = line.split("|").slice(1, -1);
+    // 列は 日付・読解終点のコミット・分離・繋がり・一般論・一対一・和・差 の順。
+    const [dateCell, , separation, connection, generalTheory, oneToOne] = line.split("|").slice(1, -1);
     if (
       dateCell === undefined ||
       separation === undefined ||
       connection === undefined ||
-      undefinedSymbols === undefined ||
+      generalTheory === undefined ||
       oneToOne === undefined
     ) {
       throw new Error(`表「件数」の行の欄が足りない: ${line}`);
@@ -77,7 +77,7 @@ function readRecords(): MeasurementRecord[] {
       counts: {
         分離: leadingInteger(separation),
         繋がり: leadingInteger(connection),
-        未定義の記号: leadingInteger(undefinedSymbols),
+        一般論: leadingInteger(generalTheory),
         一対一: leadingInteger(oneToOne),
       },
     });
