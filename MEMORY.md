@@ -1,3 +1,5 @@
+2026-12-05（codex）: 現行本文と他の Lean 宣言が使わない `real_half_plus_half_is_original` を参照用へ移した。繋がりと一対一の台帳はそれぞれ 1 行減り、本文と検査条件は変えていない。
+
 2026-12-05（公開の準備と論文の道具）: 公開用リポジトリの中身を組み立てる `publication/`（許可の一覧・公開しない語の検査・英語の README・CITATION.cff・Apache 2.0・CI）を足した。著者は Takeru Asaka（東北大学 情報科学研究科）、Masaori Hirono（Hexagonal Computation Inc.）の順。公開は Lean の点検・Kaufman・SML の段・英訳の段の後。論文の道具の仕組みは masaori/structured-latex（非公開、main 16e9bc283）へ切り出された。このリポジトリの切り替えは Kaufman・SML の段の行「道具1」で行う（要ることは同じ段の状態台帳の記録）。
 
 2026-12-05（Kaufman・SML の段）: Lean の点検の直しの次の段（`docs/tasks/minus-sector-full-spectrum-runbook.md`）の呼び名を、代表の言い方に合わせて「Kaufman・SML の段」にした。中身は (−) セクターの対角化と転送行列の全固有値を足し、論文の方法が Kaufman・SML の方法に対応すると示すこと。Kaufman・SML の方法の 19 段の判定（入れるもの・入れないもの）は同じ runbook にある。論文の道具をこのリポジトリで動かす行「道具1」をこの段の先頭に置いた（本文の行が `npm run check` を要するため）。

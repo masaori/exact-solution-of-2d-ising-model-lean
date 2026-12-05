@@ -1,8 +1,8 @@
 /-
-# 実数を 2 で割った商を二つ足すともとの実数に戻る（**具体版**）
+# 実数を 2 で割った商を二つ足すともとの実数に戻る（参照用）
 
-正本: `structured-latex/content/000_calculation_formulae_20_29.ts`
-（`calculation_formulae_claim_real_half_plus_half_is_original`、ラベル **`real_half_plus_half_is_original`**）
+この主張は現行本文に無く、他の具体版もこの宣言を使わないため、参照用に置く。
+対応していた人手証明のラベルは `real_half_plus_half_is_original`。
 
 ## 人手証明との対応
 
