@@ -331,8 +331,6 @@ Ising2D.finite_sum_of_zero_matrices
 Ising2D.finite_sum_smul_of_matrices
 Ising2D.finite_sum_smul_one_matrix
 Ising2D.finite_sum_smul_one_matrix_apply
-Ising2D.finite_sum_with_single_nonzero_term_fintype
-Ising2D.finite_sum_with_single_nonzero_term_succ
 Ising2D.finrank_range_Qproj_univ
 Ising2D.gamma1R_periodic
 Ising2D.gamma1R_thetaTilde_add_int_mul

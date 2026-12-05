@@ -30,7 +30,7 @@
 - `row_configuration_numbering_bijective` で `l = ord(t)` と書く段は `ι` の全射性 `(configBasisIso _).surjective` である
   （`mulVec_basisVec_configBasisIso_apply` と同じ扱い）。
 - `real_inclusion_preserves_product` は `real_inclusion_mul`、`real_inclusion_preserves_finite_sum` は `𝓘_M`（Lean の `Conf M`）の上の和へ当てた `real_inclusion_of_finite_sum_over_multi_indices`、
-  `finite_sum_with_single_nonzero_term` は具体版が無く `Finset.sum_eq_single`、`finite_product_of_complex_ones` は `Finset.prod_const_one`、
+  `finite_sum_with_single_nonzero_term` は具体版 `finite_sum_with_single_nonzero_term_fintype`、`finite_product_of_complex_ones` は `Finset.prod_const_one`、
   `finite_product_with_zero_factor_is_zero` は `Finset.prod_eq_zero`、`complex_zero_times_is_zero` は具体版 `complex_zero_times_is_zero`、
   `complex_numbers_form_a_field` の積の単位元は `one_mul` である（いずれも既存の慣行どおり）。
 
@@ -48,6 +48,7 @@ import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPl
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealFixedVectorIffInclusionInEvenEigenvectors
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimFiniteSumsOverMultiIndices
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
 
 namespace Ising2D
 
@@ -170,8 +171,8 @@ theorem epsilon_real_permutes_entries_by_spin_flip (n : ℕ) (u : Conf (n + 1) �
     _ = ((∑ l, r l : ℝ) : ℂ) := rfl                                 -- `y_l` の置き方を `d` 個の項へ
     _ = ∑ l, ((r l : ℝ) : ℂ) := (real_inclusion_of_finite_sum_over_multi_indices _).symm -- `real_inclusion_preserves_finite_sum` を右辺から左辺へ
     _ = ((r (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ) :=
-        Finset.sum_eq_single _ (fun l _ hl => hoff l hl)
-          (fun h => absurd (Finset.mem_univ _) h)                   -- `finite_sum_with_single_nonzero_term`（`n → ord(-s)`）
+        finite_sum_with_single_nonzero_term_fintype _ _
+          (fun l hl => hoff l hl)                                  -- `finite_sum_with_single_nonzero_term`（`n → ord(-s)`）
     _ = ((u (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ) := hon
                                                                     -- 上で示した `(y_{ord(-s)})_ℂ = (u_{ord(-s)})_ℂ`
 
