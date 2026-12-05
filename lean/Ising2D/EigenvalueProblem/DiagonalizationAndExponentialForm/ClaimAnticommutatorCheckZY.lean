@@ -49,6 +49,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimCosSinAndITimesAtNegatedReal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfSumIsSumOfNegations
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
 
 namespace Ising2D
 
@@ -287,6 +288,14 @@ theorem acomm_checkY_checkY (hM : M ≠ 0) (μ ν : ℤ) :
 
 /-- **原文第 2 式**: `[check(Z)_μ, check(Y)_ν]₊ = 0`（二重和のすべての項が `0`）。 -/
 theorem acomm_checkZ_checkY (μ ν : ℤ) : acomm (checkZ M μ) (checkY M ν) = 0 := by
+  have hzero (c : ℂ) : c • (0 : TensorPow M) = 0 := by
+    apply Matrix.ext
+    intro i j
+    have hfin := congrArg
+      (fun A : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ =>
+        A (finFunctionFinEquiv i) (finFunctionFinEquiv j))
+      (matrix_smul_zero_matrix (m := 2 ^ M) (n := 2 ^ M) c)
+    simpa only [Matrix.smul_apply, Matrix.zero_apply] using hfin
   calc acomm (checkZ M μ) (checkY M ν)
       -- (∵ def_half_integer_checkZ, def_half_integer_checkY)
       = acomm (∑ j : Fin M, checkPhase M (finIndexToZZ M j) μ • Z j)
@@ -302,9 +311,11 @@ theorem acomm_checkZ_checkY (μ ν : ℤ) : acomm (checkZ M μ) (checkY M ν) = 
           (checkPhase M (finIndexToZZ M j) μ * checkPhase M (finIndexToZZ M k) ν)
             • (0 : TensorPow M) := by
         simp_rw [anticomm_Z_Y]
-      -- (∵ ℂ の四則)
-    _ = 0 := by
-        simp_rw [smul_zero, Finset.sum_const_zero]
+      -- (∵ scalar_multiple_of_zero_matrix)
+    _ = ∑ j : Fin M, ∑ k : Fin M, (0 : TensorPow M) := by
+        simp_rw [hzero]
+      -- (∵ finite_sum_of_zero_matrices)
+    _ = 0 := by simp_rw [Finset.sum_const_zero]
 
 /-- `[check(Y)_μ, check(Z)_ν]₊ = 0`（上の左右を入れ替えた形）。 -/
 theorem acomm_checkY_checkZ (μ ν : ℤ) : acomm (checkY M μ) (checkZ M ν) = 0 := by

@@ -1,5 +1,7 @@
 # Lean の通しの証明と章立てへの組み直しの状態
 
+2026-12-05: `anticommutator_of_check_Z_Y` の零行列の項を、本文が引く `scalar_multiple_of_zero_matrix` の具体版で示した。最終定理への接続の台帳から二宣言を除いた。本文の主張と証明は変更していない。
+
 2026-12-05: `matExp_conj_eigen` の具体版で、交換子の移項、冪の帰納法、指数級数の有限部分和と極限、指数の積の計算を本文の順に示した。本文対応の結論では対角行列の指数公式も使った。必要十分版への依存を外し、分離の台帳から一宣言と一つの import、一般論から三行、一対一から一行を除いた。主張の型と本文は変更していない。
 
 2026-12-05: 一般論の行「具体版が mathlib の線型代数の一般論…を使っている箇所を…直し、一般論の台帳を零にする」の一単位として、全章の土台のクロネッカー積 `siteProd`（`Representation.lean`）を mathlib の多重線型写像から本文 `def_kronecker` どおりの成分の有限積の関数に、第 k 因子だけの作用素 `siteOp`（`DefinitionTransferMatrixSymbols.lean`）を線型写像から `siteProd M (Function.update 1 k A)` に定義し直した。スカラー倍の取り出し・指数関数の級数の各項・符号反転は成分の計算で示し直した。抽象テンソル積との橋渡し `toMatrixAlgHom` と補題 2 つは消し、中身を `tensorPowAlgEquiv` の証明へ移した（本文の欄 `lean` に無く、ほかに使い手が無い）。台帳は一般論 511→311、繋がり 537→534。残る件: `siteProd_smul_const`（`ClaimSecondTransferMatrixPauliForm.lean`）・`siteProd_smul_family`（`ClaimAnticommutatorZY.lean`）・`siteProd_smul_family_for_jordanWigner`（`ClaimV1InZYEpsilon.lean`）は、本文が `kronecker_multilinear` で因子ごとにスカラーを前へ出す段を、成分の積を一度に分ける計算で済ませている（前の版の `MultilinearMap.map_smul_univ` と同じく、本文と一段ずつは合っていない。`kronecker_multilinear` は演算律の章なので一対一の検査は拾わない）。
