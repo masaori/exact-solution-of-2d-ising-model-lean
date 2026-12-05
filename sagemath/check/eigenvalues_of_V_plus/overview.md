@@ -4,6 +4,7 @@
 
 **対象ラベル**: `eigenvalues_of_V_plus`
 
+- 2026-12-05: (1) の対角化可能性と「固有値はどれもある (Λ̌_ε)_ℂ に等しい」、(2) の正値性と、証明のそれらの段落は、代表の承認で本文から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した。下の該当部分の検算は、退避したノートの証明の検算として残す。
 - ファイル: `structured-latex/content/eigenvalue_problem_eigenvalues_of_V_plus.ts`
 - ブロック: `evenEigen_010_theorem_eigenvalues_of_V_plus`（Λ̌_ε := (2 sinh 2K_2)^{M_col/2} exp(Σ_μ γ(θ̃_μ)(ε_μ − 1/2)) と置くと
   V^{(+)}Q̌_ε = Q̌_εV^{(+)} = (Λ̌_ε)_ℂQ̌_ε。固有値は正の実数で、最大は全ての ε_μ = 1、最小は全ての ε_μ = 0）

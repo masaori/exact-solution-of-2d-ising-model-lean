@@ -4,6 +4,7 @@
 
 **対象ラベル**: `check_joint_eigenspace_decomposition`
 
+- 2026-12-05: (5) と証明の Step 5（次元の整合の段落を含む）は、代表の承認で本文から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した。下の該当部分の検算は、退避したノートの証明の検算として残す。
 - ファイル: `structured-latex/content/eigenvalue_problem_eigenvalues_of_V_plus.ts`
 - ブロック: `evenEigen_005_claim_check_joint_eigenspace_decomposition`（ε ∈ {0,1}^{M̌} について
   Q̌_ε := ∏_μ (ε_μň_μ + (1−ε_μ)(I − ň_μ)) と置くと、(1) Q̌_εQ̌_{ε'} = 0（ε ≠ ε'）、Q̌_ε^2 = Q̌_ε、(2) Σ_ε Q̌_ε = I、

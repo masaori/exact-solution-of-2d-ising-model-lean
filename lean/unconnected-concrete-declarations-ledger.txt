@@ -43,8 +43,6 @@ Ising2D.CheckFermiSetup.Qproj_mul_Xop
 Ising2D.CheckFermiSetup.Qproj_mul_Xop_of_commute
 Ising2D.CheckFermiSetup.Qproj_mul_Xop_pow
 Ising2D.CheckFermiSetup.Qproj_mul_Xop_step1
-Ising2D.CheckFermiSetup.Qproj_mul_colVec_of_ne_step5
-Ising2D.CheckFermiSetup.Qproj_mul_colVec_self_step5
 Ising2D.CheckFermiSetup.Qproj_mul_image_of_ne
 Ising2D.CheckFermiSetup.Qproj_mul_image_self
 Ising2D.CheckFermiSetup.Qproj_mul_nOp
@@ -66,19 +64,10 @@ Ising2D.CheckFermiSetup.Vprime_mul_Vprime_neg
 Ising2D.CheckFermiSetup.Vprime_neg_mul_Vprime
 Ising2D.CheckFermiSetup.ann_def
 Ising2D.CheckFermiSetup.card_conf_eq_card_finset_checkIdx
-Ising2D.CheckFermiSetup.colVec_eq_sum_Qproj_mul_step5
 Ising2D.CheckFermiSetup.commute_nOp_Qproj
-Ising2D.CheckFermiSetup.eq_zero_of_binWordSum_eq_zero_step5
-Ising2D.CheckFermiSetup.eq_zero_of_sum_eq_zero
-Ising2D.CheckFermiSetup.exists_conj_diagonal_Vprime
-Ising2D.CheckFermiSetup.exists_eigenBasis_Vprime
-Ising2D.CheckFermiSetup.exp_gval_pos
 Ising2D.CheckFermiSetup.finrank_range_Qproj
 Ising2D.CheckFermiSetup.gval_eq_sum_fin
 Ising2D.CheckFermiSetup.gval_neg
-Ising2D.CheckFermiSetup.iSupIndep_range_Qproj
-Ising2D.CheckFermiSetup.iSup_range_Qproj_eq_top
-Ising2D.CheckFermiSetup.isInternal_range_Qproj
 Ising2D.CheckFermiSetup.nOpProd
 Ising2D.CheckFermiSetup.nOpProd_empty
 Ising2D.CheckFermiSetup.nOpProd_eq
@@ -91,8 +80,6 @@ Ising2D.CheckFermiSetup.one_sub_nOp_mul_self
 Ising2D.CheckFermiSetup.projFactor_comm_factor_step1
 Ising2D.CheckFermiSetup.projFactor_mul_projFactor_eq_zero_step1
 Ising2D.CheckFermiSetup.projFactor_mul_self_step0
-Ising2D.CheckFermiSetup.replicateCol_finset_sum
-Ising2D.CheckFermiSetup.sum_Qproj_mulVec
 Ising2D.CheckFermiSetup.trace_nOp
 Ising2D.CheckFermiSetup.trace_nOpProd
 Ising2D.CheckFermiSetup.trace_nOpProd_univ
@@ -161,7 +148,6 @@ Ising2D.VPlusData.eta_eq_sign
 Ising2D.VPlusData.lamMax_pos
 Ising2D.VPlusUnits_val
 Ising2D.VPlus_eq_smul_checkVprime
-Ising2D.VPlus_mulVec_of_mem_range
 Ising2D.VPlus_mulVec_of_mem_range_Qproj_univ
 Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum
 Ising2D.V_plus_eq_c_exp_sum_gamma_check_number_operator
@@ -201,7 +187,6 @@ Ising2D.binaryWord_snoc_ne_of_ne_last
 Ising2D.boundaryG_eq_diagonal
 Ising2D.c0_le_one
 Ising2D.card_conf
-Ising2D.card_eps_index
 Ising2D.card_le_of_finset
 Ising2D.centralizer_is_scalar_abstract
 Ising2D.charPoly_factor_thetaTilde
@@ -214,7 +199,6 @@ Ising2D.checkBigLambda_max_mul_min
 Ising2D.checkBigLambda_max_mul_min_eq_c_sq
 Ising2D.checkBigLambda_max_mul_min_eq_sq_prefactor
 Ising2D.checkBigLambda_min_eq
-Ising2D.checkBigLambda_pos
 Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigen
 Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigenvalue
 Ising2D.checkBigLambda_univ_eq_LambdaM
@@ -290,7 +274,6 @@ Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ
 Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf
 Ising2D.eigenspace_VPlus_max_subset_evenSector
 Ising2D.eigenvalue_AMat_iff
-Ising2D.eigenvalue_VPlus_eq_positive_real
 Ising2D.eigenvalue_equation_solution_set_is_subspace
 Ising2D.eigenvector_neg_ne_zero
 Ising2D.eigenvector_pos_ne_zero
@@ -322,9 +305,6 @@ Ising2D.evenEigenspace_carrier
 Ising2D.evenOddPartialSum_apply_eq
 Ising2D.evenOddPartialSum_eq
 Ising2D.exists_checkBigLambda_eq_of_eigenvalue
-Ising2D.exists_conj_diagonal_VPlus
-Ising2D.exists_eigenBasis_VPlus
-Ising2D.exists_eigenBasis_VPlus_of_joint_eigenspaces
 Ising2D.exists_ne_zero_mulVec_eq_zero_iff_det_fin_two
 Ising2D.expPhase_neg
 Ising2D.expPhase_sum_zero_based

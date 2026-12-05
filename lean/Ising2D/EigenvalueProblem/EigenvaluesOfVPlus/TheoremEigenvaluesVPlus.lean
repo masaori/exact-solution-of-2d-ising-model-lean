@@ -93,54 +93,6 @@ theorem Qproj_mul_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
         rw [real_inclusion_mul]                                       -- `real_inclusion_preserves_product`
     _ = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T := rfl         -- 人手の 6・7・9 行目（`checkBigLambda` の定義。8 行目は `s2` が引数なので無い）
 
-/-- **原文 `eigenvalues_of_V_plus` (1) の対角化可能性の段落の後の鎖**: `im Q̌_ε` の元は固有値 `Λ̌_ε` の固有ベクトル。
-`y = Q̌_ε x` について、人手の 5 行 `V^{(+)}y = V^{(+)}(Q̌_εy) = (V^{(+)}Q̌_ε)y = ((Λ̌_ε)_ℂ Q̌_ε)y = (Λ̌_ε)_ℂ(Q̌_εy) = (Λ̌_ε)_ℂ y`
-と 1 対 1 の calc。`Q̌_εy = y` は同じ段落の前の 8 行の鎖で、`eigenvalues_of_check_Vprime` Step 4 の同じ 8 行の具体版
-`CheckFermiSetup.Qproj_mulVec_Qproj_mulVec` が受け持つ（範囲もそれに合わせて `M_col = r + 1` とする）。 -/
-theorem VPlus_mulVec_of_mem_range {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckIdx (r + 1) → ℝ)
-    {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g) (T : Finset (CheckIdx (r + 1)))
-    (x : Conf (r + 1) → ℂ) :
-    (VPlus (r + 1) s2 K1 K2star).mulVec ((F.Qproj T).mulVec x)
-      = ((checkBigLambda F g s2 T : ℝ) : ℂ) • ((F.Qproj T).mulVec x) := by
-  set y := (F.Qproj T).mulVec x
-  have hQy : (F.Qproj T).mulVec y = y := CheckFermiSetup.Qproj_mulVec_Qproj_mulVec F T x
-                                                        -- 前の 8 行の鎖 `Q̌_εy = y`
-  calc (VPlus (r + 1) s2 K1 K2star).mulVec y
-      = (VPlus (r + 1) s2 K1 K2star).mulVec ((F.Qproj T).mulVec y) := by rw [hQy]
-                                                        -- 上の等式 `Q̌_εy = y` を右辺から左辺へ
-    _ = (VPlus (r + 1) s2 K1 K2star * F.Qproj T).mulVec y := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
-                                                        -- `mat_mult_associative`（`m,n,p → 2^{M_col}`、`q → 1`、`A → V^{(+)}`、`B → Q̌_ε`、`C → y`）
-                                                        -- を右辺から左辺へ。Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので、
-                                                        -- 具体版 `mat_mult_associative_mulVec_tensorPow`（`Qproj_mulVec_Qproj_mulVec` の 1 行目と同じ）
-    _ = (((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T).mulVec y := by
-          rw [VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq T]  -- (1) の第一の鎖
-    _ = ((checkBigLambda F g s2 T : ℝ) : ℂ) • (F.Qproj T).mulVec y := smul_mulVec_tensorPow _ _ _
-                                                        -- `scalar_multiple_factors_out_of_left_factor`（`m,n → 2^{M_col}`、`p → 1`、
-                                                        -- `a → (Λ̌_ε)_ℂ`、`A → Q̌_ε`、`B → y`）
-    _ = ((checkBigLambda F g s2 T : ℝ) : ℂ) • y := by rw [hQy]
-                                                        -- 上の等式 `Q̌_εy = y`
-
-/-- **原文 `eigenvalues_of_V_plus` (2) の正値性**: `Λ̌_ε > 0`。
-
-人手の (2) の前置きの 2 つの不等号と 5 行の鎖と 1 対 1 である。前置きの `a > 0`（所属は `def_second_transfer_matrix_prefactor`）は
-`hapos`、`exp(ǧ(ε)) > 0`（`real_exp_positive`（`x → ǧ(ε)`））は `eigenvalues_of_check_Vprime` 最後の具体版 `exp_gval_pos` を引く `hexp` である。
-`hapos` は `constant_c_value_even_sector` の準備の `a ∈ ℝ_{>0}` と同じく、Lean の `a` が `(2s_2)^{M/2}`（`Real.rpow`）なので
-`Real.rpow_pos_of_pos` で作る（Lean の `s2` は `K_2` から独立な正の引数で、`2s_2 > 0` は `hs2` から出る）。
-鎖の 1・3・4 行目（`Λ̌_ε` の定義、`ǧ(ε)` の定義、`a` の置き方）は `checkBigLambda` の定義の展開 `rfl` の 1 段が受け持つ。
-2 行目（`s_2 = sinh 2K_2`）に当たる段は `s2` が引数なので無い（`VPlus_mul_Qproj` の 8 行目と同じ）。5 行目は `real_product_of_positives_is_positive` である。 -/
-theorem checkBigLambda_pos (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) {s2 : ℝ} (hs2 : 0 < s2)
-    (T : Finset (CheckIdx M)) : 0 < checkBigLambda F g s2 T := by
-  have hapos : 0 < (2 * s2) ^ ((M : ℝ) / 2) := Real.rpow_pos_of_pos (by linarith) _
-                                                        -- 前置き: `a > 0`（所属は `def_second_transfer_matrix_prefactor`）
-  have hexp : 0 < Real.exp (F.gval g T) := F.exp_gval_pos g T
-                                                        -- 前置き: `real_exp_positive`（`x → ǧ(ε)`）
-  calc checkBigLambda F g s2 T
-      = (2 * s2) ^ ((M : ℝ) / 2) * Real.exp (F.gval g T) := rfl
-                                                        -- 1・3・4 行目（`Λ̌_ε`・`ǧ(ε)` の定義、`a` の置き方）
-    _ > 0 := real_product_of_positives_is_positive _ _ hapos hexp  -- `real_product_of_positives_is_positive`（`a → a`、`b → exp(ǧ(ε))`）
-
 open CheckFermiSetup in
 /-- `def_sum_over_check_index_set`（`Σ_{μ∈𝓜̌}` を `Σ_{μ=1}^{M_col}` へ開く）を `ǧ(ε)` の和に当てたもの（`ℝ` の値）:
 `ǧ(ε) = Σ_{μ=1}^{M_col} γ(θ~_μ) h(ε(μ))`（人手の添字 `μ` は写像の像 `finIndexToZZ M j`（`checkIdxOfFin j`））。 -/
@@ -271,9 +223,9 @@ theorem real_exp_le_exp_of_le {x y : ℝ} (hxy : x ≤ y) : Real.exp x ≤ Real.
   · rw [h]                                              -- `x = y`: `exp(x) = exp(y)`
 
 /-- **原文 `eigenvalues_of_V_plus` (2) の大小の比較の `Λ̌_ε ≤ Λ̌_{(1,…,1)}` の鎖**。人手の 9 行と 1 対 1 の calc。
-人手の 1〜4 行目（`Λ̌_ε` の定義、`s_2 = sinh 2K_2`、`ǧ(ε)` の定義、`a` の置き方）は `checkBigLambda_pos` と同じく `rfl` の 1 段が受け持ち、
-2 行目に当たる段は `s2` が引数なので無い。6〜9 行目も同じく `rfl` の 1 段である。`a > 0` は (2) の正値性の前置きと同じく
-`Real.rpow_pos_of_pos` で作る。必要十分版の特殊化は `TheoremEigenvaluesVPlusFromNecSuf.lean` の `checkBigLambda_le_checkBigLambda_univ_of_necSuf`。 -/
+人手の 1〜4 行目（`Λ̌_ε` の定義、`s_2 = sinh 2K_2`、`ǧ(ε)` の定義、`a` の置き方）は `rfl` の 1 段が受け持ち、
+2 行目に当たる段は `s2` が引数なので無い。6〜9 行目も同じく `rfl` の 1 段である。`a > 0`（人手の (1) の `a` の置き方。所属は
+`def_second_transfer_matrix_prefactor`）は `Real.rpow_pos_of_pos` で作る。必要十分版の特殊化は `TheoremEigenvaluesVPlusFromNecSuf.lean` の `checkBigLambda_le_checkBigLambda_univ_of_necSuf`。 -/
 theorem checkBigLambda_le_checkBigLambda_univ (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     (hgpos : ∀ i, 0 < g i) {s2 : ℝ} (hs2 : 0 < s2) (T : Finset (CheckIdx M)) :
     checkBigLambda F g s2 T ≤ checkBigLambda F g s2 Finset.univ := by

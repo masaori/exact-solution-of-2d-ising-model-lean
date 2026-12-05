@@ -33,6 +33,13 @@ import type { Label } from "../schema.ts";
 // 理由: Z_Y_generate_algebra は kronecker_family_of_spanning_family_spans を、Z_Y_linearly_independent は
 // kronecker_family_of_independent_family_is_independent を直接引くようになり、(2) を引く箇所が本文に無くなった。
 
+// 2026-12-05 に、代表の承認（Slack）で、check_joint_eigenspace_decomposition の (5)（直和性）と証明の Step 5、
+// eigenvalues_of_check_Vprime の「V̌' は対角化可能で、固有値は重複度を込めて exp(ǧ(ε)) で尽くされ、すべて正の実数」と証明の最後の 2 段落、
+// eigenvalues_of_V_plus の (1) の「V^{(+)} は対角化可能」と (2) の「Λ̌_ε > 0」「固有値はどれも正の実数」と
+// その証明の段落を足した。理由: 本文で 3 つの主張を引く箇所は、射影の等式 V̌'Q̌_ε = Q̌_εV̌' = exp(ǧ(ε))Q̌_ε・V^{(+)}Q̌_ε = Q̌_εV^{(+)} = Λ̌_εQ̌_ε、
+// (1)〜(4)、Λ̌_max・Λ̌_min の式と大小だけを使い、直和性・対角化可能性・正値性はどこからも使われない。
+// V^{(+)} の「固有値はどれもある (Λ̌_ε)_ℂ に等しい」は、Λ̌_max を「V^{(+)} の最大固有値」と呼ぶ本文の主張の根拠なので本文に残した。
+
 const NOT_ADOPTED = paragraph<Label>([
   "【本文不採用。理由: 本文のどの章のゴールの主張の証明もこの主張を引かず、本文のどこからも使われないため。】",
 ]);
@@ -2522,6 +2529,474 @@ p
         "すなわち ",
         math(String.raw`Z_1,\dots,Z_{M_{\mathrm{col}}},Y_1,\dots,Y_{M_{\mathrm{col}}}`),
         " は線型独立である。",
+      ]),
+    ],
+  },
+  {
+    id: "note_evenEigen_005_claim_check_joint_eigenspace_direct_sum_unused_by_chapter_goals",
+    targets: ["check_joint_eigenspace_decomposition"],
+    title: { tex: String.raw`\mathbb{C}^{2^{M_{\mathrm{col}}}} = \bigoplus_{\epsilon} \mathrm{im}\,\check{Q}_\epsilon` },
+    body: [
+      NOT_ADOPTED,
+      paragraph([
+        "（もと content/eigenvalue_problem_eigenvalues_of_V_plus.ts の主張ブロック evenEigen_005_claim_check_joint_eigenspace_decomposition（labels: check_joint_eigenspace_decomposition）の statement の (5) と、証明の Step 5 を退避した。",
+        "記号 ",
+        math(String.raw`\check{Q}_\epsilon`),
+        " と、下の Step 1・Step 2 は、本文の ",
+        ref("check_joint_eigenspace_decomposition"),
+        " の定義と証明の Step を指す。）",
+      ]),
+      list([
+        [
+          math(String.raw`\text{(5)}\quad \mathbb{C}^{2^{M_{\mathrm{col}}}}
+= \bigoplus_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \mathrm{im}\,\check{Q}_\epsilon`),
+        ],
+      ]),
+      paragraph([
+        "すなわち ",
+        math(String.raw`\mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " は ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " 個の ",
+        math(String.raw`1`),
+        " 次元部分空間の直和に分解される。",
+      ]),
+      paragraph([
+        "Step 5（(5) の証明）。本 Step では、数ベクトル ",
+        math(String.raw`x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " を ",
+        ref("mat_mult"),
+        " のとおり ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " 行 1 列の行列として扱う。",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " で添字付けられた数ベクトルの和は ",
+        ref("def_sum_over_binary_words"),
+        "（",
+        math(String.raw`m \to 2^{M_{\mathrm{col}}},\ n \to 1,\ r \to M_{\mathrm{col}}`),
+        "）により、零ベクトルは零行列 ",
+        math(String.raw`O_{2^{M_{\mathrm{col}}},1}`),
+        "（",
+        ref("def_zero_matrix"),
+        "）である。任意の ",
+        math(String.raw`x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+x
+&= Ix
+  \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 1,\ A \to x)\ \text{を右辺から左辺へ}\right) \\
+&= \left(\sum_\epsilon \check{Q}_\epsilon\right)x
+  \quad (\because \text{Step 2 で示した (2) を右辺から左辺へ}) \\
+&= \sum_\epsilon \check{Q}_\epsilon x
+  \quad \left(\because\ \blkref{sum_over_binary_words_distributes_in_left_factor}\ (m,n \to 2^{M_{\mathrm{col}}},\ p \to 1,\ r \to M_{\mathrm{col}},\ X_\epsilon \to \check{Q}_\epsilon,\ C \to x)\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。各 ", math(String.raw`\epsilon`), " について ",
+        math(String.raw`\check{Q}_\epsilon x \in \mathrm{im}\,\check{Q}_\epsilon`),
+        " である（",
+        math(String.raw`\mathrm{im}\,Q := \{Qx \mid x \in \mathbb{C}^n\}`),
+        " は ",
+        ref("trace_of_idempotent"),
+        " の定義。",
+        math(String.raw`n \to 2^{M_{\mathrm{col}}},\ Q \to \check{Q}_\epsilon`),
+        "）。よって任意の ",
+        math(String.raw`x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " は、各 ",
+        math(String.raw`\epsilon`),
+        " について ",
+        math(String.raw`\mathrm{im}\,\check{Q}_\epsilon`),
+        " の元を一つずつ取った和として書ける。",
+      ]),
+      paragraph([
+        "直和であることを見るために、各 ",
+        math(String.raw`\epsilon`),
+        " について ",
+        math(String.raw`y_\epsilon \in \mathrm{im}\,\check{Q}_\epsilon`),
+        " を取り、",
+        math(String.raw`\sum_\epsilon y_\epsilon = O_{2^{M_{\mathrm{col}}},1}`),
+        " とする。",
+        ref("trace_of_idempotent"),
+        " の ",
+        math(String.raw`\mathrm{im}`),
+        " の定義により、各 ",
+        math(String.raw`\epsilon`),
+        " について ",
+        math(String.raw`y_\epsilon = \check{Q}_\epsilon x_\epsilon`),
+        " を満たす ",
+        math(String.raw`x_\epsilon \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " を取る。任意の ", math(String.raw`\epsilon'`), " を固定する。",
+        math(String.raw`\epsilon\ne\epsilon'`), " なら",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check{Q}_{\epsilon'}y_\epsilon
+&= \check{Q}_{\epsilon'}\left(\check{Q}_\epsilon x_\epsilon\right)
+  \quad (\because x_\epsilon\ \text{の取り方}) \\
+&= \left(\check{Q}_{\epsilon'}\check{Q}_\epsilon\right)x_\epsilon
+  \quad \left(\because\ \blkref{mat_mult_associative}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ q \to 1,\ A \to \check{Q}_{\epsilon'},\ B \to \check{Q}_\epsilon,\ C \to x_\epsilon)\ \text{を右辺から左辺へ}\right) \\
+&= O_{2^{M_{\mathrm{col}}},2^{M_{\mathrm{col}}}}\,x_\epsilon
+  \quad (\because \text{Step 1 で示した (1) の}\ \check{Q}_\epsilon\check{Q}_{\epsilon'} = 0\ (\epsilon \to \epsilon',\ \epsilon' \to \epsilon)) \\
+&= O_{2^{M_{\mathrm{col}}},1}
+  \quad \left(\because\ \blkref{zero_matrix_is_left_zero_of_mat_mult}\ (m,n \to 2^{M_{\mathrm{col}}},\ p \to 1,\ B \to x_\epsilon)\right)
+\end{aligned}`,
+      ),
+      paragraph(["であり、"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check{Q}_{\epsilon'}y_{\epsilon'}
+&= \check{Q}_{\epsilon'}\left(\check{Q}_{\epsilon'}x_{\epsilon'}\right)
+  \quad (\because x_{\epsilon'}\ \text{の取り方}) \\
+&= \left(\check{Q}_{\epsilon'}\check{Q}_{\epsilon'}\right)x_{\epsilon'}
+  \quad \left(\because\ \blkref{mat_mult_associative}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ q \to 1,\ A,B \to \check{Q}_{\epsilon'},\ C \to x_{\epsilon'})\ \text{を右辺から左辺へ}\right) \\
+&= \check{Q}_{\epsilon'}x_{\epsilon'}
+  \quad (\because \text{Step 1 の}\ \epsilon = \epsilon'\ \text{の鎖で示した}\ \check{Q}_\epsilon\check{Q}_\epsilon = \check{Q}_\epsilon\ (\epsilon \to \epsilon')) \\
+&= y_{\epsilon'}
+  \quad (\because x_{\epsilon'}\ \text{の取り方})
+\end{aligned}`,
+      ),
+      paragraph(["である。したがって"]),
+      displayMath(
+        String.raw`\begin{aligned}
+y_{\epsilon'}
+&= \check{Q}_{\epsilon'}y_{\epsilon'}
+  \quad (\because \check{Q}_{\epsilon'}y_{\epsilon'}\ \text{の鎖を右辺から左辺へ}) \\
+&= \sum_\epsilon \check{Q}_{\epsilon'}y_\epsilon
+  \quad \left(\because\ \blkref{sum_over_binary_words_with_one_nonzero_term}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 1,\ r \to M_{\mathrm{col}},\ B_\epsilon \to \check{Q}_{\epsilon'}y_\epsilon)\ \text{を右辺から左辺へ。前提}\ \check{Q}_{\epsilon'}y_\epsilon = O_{2^{M_{\mathrm{col}}},1}\ (\epsilon \neq \epsilon')\ \text{は}\ \epsilon \neq \epsilon'\ \text{の}\ \check{Q}_{\epsilon'}y_\epsilon\ \text{の鎖}\right) \\
+&= \check{Q}_{\epsilon'}\left(\sum_\epsilon y_\epsilon\right)
+  \quad \left(\because\ \blkref{sum_over_binary_words_distributes_in_right_factor}\ (m,n \to 2^{M_{\mathrm{col}}},\ p \to 1,\ r \to M_{\mathrm{col}},\ C \to \check{Q}_{\epsilon'},\ X_\epsilon \to y_\epsilon)\ \text{を右辺から左辺へ}\right) \\
+&= \check{Q}_{\epsilon'}\,O_{2^{M_{\mathrm{col}}},1}
+  \quad (\because \textstyle\sum_\epsilon y_\epsilon = O_{2^{M_{\mathrm{col}}},1}) \\
+&= O_{2^{M_{\mathrm{col}}},1}
+  \quad \left(\because\ \blkref{zero_matrix_is_right_zero_of_mat_mult}\ (m,n \to 2^{M_{\mathrm{col}}},\ p \to 1,\ A \to \check{Q}_{\epsilon'})\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "が各 ",
+        math(String.raw`\epsilon'`),
+        " について成り立ち、直和である。",
+      ]),
+      paragraph([
+        "（次元の整合：",
+        math(String.raw`\left|\{0,1\}^{\check{\mathcal{M}}}\right| = 2^{M_{\mathrm{col}}}`),
+        " 個の空間がそれぞれ ",
+        math(String.raw`1`),
+        " 次元で、合計 ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " となり ",
+        math(String.raw`\mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " の次元に一致する。）",
+      ]),
+    ],
+  },
+  {
+    id: "note_evenEigen_006_claim_check_Vprime_is_diagonalizable_unused_by_chapter_goals",
+    targets: ["eigenvalues_of_check_Vprime"],
+    title: { tex: String.raw`\check{V}' \text{ は対角化可能で、固有値はすべて正の実数}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph([
+        "（もと content/eigenvalue_problem_eigenvalues_of_V_plus.ts の主張ブロック evenEigen_006_claim_eigenvalues_of_check_Vprime（labels: eigenvalues_of_check_Vprime）の statement の後半と、証明の最後の 2 段落を退避した。",
+        "記号 ",
+        math(String.raw`\check{g}(\epsilon)`),
+        " は本文の ",
+        ref("eigenvalues_of_check_Vprime"),
+        " の定義を指し、下の (5) は同じファイルのノート「",
+        math(String.raw`\mathbb{C}^{2^{M_{\mathrm{col}}}} = \bigoplus_{\epsilon} \mathrm{im}\,\check{Q}_\epsilon`),
+        "」へ退避した (5) を指す。証明の「上の等式」は本文の同じ主張の証明の Step 4 の鎖を指す。）",
+      ]),
+      paragraph([
+        math(String.raw`\mathrm{im}\,\check{Q}_\epsilon`),
+        " の 0 でない各元は ",
+        math(String.raw`\check{V}'`),
+        " の固有値 ",
+        math(String.raw`\exp(\check{g}(\epsilon))`),
+        " の固有ベクトルであり（",
+        ref("eigenvalues_of_check_Vprime"),
+        "）、",
+        ref("check_joint_eigenspace_decomposition"),
+        " (5) より ",
+        math(String.raw`\check{V}'`),
+        " は対角化可能で、その固有値は重複度を込めて",
+      ]),
+      displayMath(
+        String.raw`\left\{\,\exp(\check{g}(\epsilon)) \ \middle|\
+\epsilon \in \{0,1\}^{\check{\mathcal{M}}}\,\right\}
+\qquad (\text{各 } \epsilon \text{ が重複度 } 1 \text{ を与え、総個数 } 2^{M_{\mathrm{col}}})`,
+      ),
+      paragraph([
+        "で尽くされる。とくに ",
+        math(String.raw`\check{V}'`),
+        " の固有値はすべて正の実数である。",
+      ]),
+      paragraph([
+        "**「固有値がすべて相異なる」ことは主張しない。** ",
+        ref("periodicity_of_check_fermi"),
+        " (3) より ",
+        math(String.raw`\gamma(\tilde\theta_{M_{\mathrm{col}}+1-\mu}) = \gamma(\tilde\theta_\mu)`),
+        " なので、",
+        math(String.raw`\epsilon`),
+        " の成分を ",
+        math(String.raw`\mu \leftrightarrow M_{\mathrm{col}}+1-\mu`),
+        " で入れ替えても ",
+        math(String.raw`\check{g}(\epsilon)`),
+        " は変わらない。したがって相異なる ",
+        math(String.raw`\epsilon`),
+        " が同じ固有値を与えることは実際に起こる。",
+        "**単純性を主張するのは最大固有値だけである**（",
+        ref("max_eigenvalue_of_V_plus_simple"),
+        "）。",
+      ]),
+      paragraph([
+        ref("check_joint_eigenspace_decomposition"),
+        " (5) より ",
+        math(String.raw`\mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " は ",
+        math(String.raw`\mathrm{im}\,\check{Q}_\epsilon`),
+        " たちの直和だから、各 ",
+        math(String.raw`\mathrm{im}\,\check{Q}_\epsilon`),
+        " の基底（",
+        ref("check_joint_eigenspace_decomposition"),
+        " (4) より 1 次元なので 1 本。0 でないので上の等式から固有ベクトルである）を合わせると ",
+        math(String.raw`\check{V}'`),
+        " の固有ベクトルからなる ",
+        math(String.raw`\mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " の基底が得られる。したがって ",
+        math(String.raw`\check{V}'`),
+        " は対角化可能で、固有値は ",
+        math(String.raw`\exp(\check{g}(\epsilon))`),
+        " が各 ",
+        math(String.raw`\epsilon`),
+        " について 1 つずつ現れるもので尽くされる（総個数 ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        "）。",
+      ]),
+      paragraph([
+        math(String.raw`\check{g}(\epsilon) \in \mathbb{R}`),
+        "（主張の ",
+        math(String.raw`\check{g}`),
+        " の定義）なので、",
+      ]),
+      displayMath(
+        String.raw`\exp(\check{g}(\epsilon)) > 0
+   \quad \left(\because\ \blkref{real_exp_positive}\ (x \to \check{g}(\epsilon))\right)`,
+      ),
+      paragraph(["である。"]),
+    ],
+  },
+  {
+    id: "note_evenEigen_010_theorem_V_plus_is_diagonalizable_with_positive_eigenvalues_unused_by_chapter_goals",
+    targets: ["eigenvalues_of_V_plus"],
+    title: { tex: String.raw`V^{(+)} \text{ は対角化可能で、固有値はどれも正の実数 }\check\Lambda_\epsilon` },
+    body: [
+      NOT_ADOPTED,
+      paragraph([
+        "（もと content/eigenvalue_problem_eigenvalues_of_V_plus.ts の定理ブロック evenEigen_010_theorem_eigenvalues_of_V_plus（labels: eigenvalues_of_V_plus）の (1) の「対角化可能」と (2) の前半、証明の「対角化可能性と本数」「(2) 正値性」の段落を退避した。記号 ",
+        math(String.raw`\check\Lambda_\epsilon`),
+        "、",
+        math(String.raw`a`),
+        "、「(1) の第一の鎖」と「(1) より」（固有値はどれもある ",
+        math(String.raw`(\check\Lambda_\epsilon)_{\mathbb{C}}`),
+        " に等しいこと）は本文の ",
+        ref("eigenvalues_of_V_plus"),
+        " の主張と証明を指し、下の (5) は同じファイルのノート「",
+        math(String.raw`\mathbb{C}^{2^{M_{\mathrm{col}}}} = \bigoplus_{\epsilon} \mathrm{im}\,\check{Q}_\epsilon`),
+        "」へ退避した (5) を指す。）",
+      ]),
+      paragraph([
+        "（もとの (1) の後半）",
+          math(String.raw`V^{(+)}`),
+          " は対角化可能である：各 ",
+          math(String.raw`\epsilon`),
+          " について ",
+          math(String.raw`\mathrm{im}\,\check{Q}_\epsilon`),
+          " の 0 でない元を 1 本ずつ取った ",
+          math(String.raw`2^{M_{\mathrm{col}}}`),
+          " 本のベクトルは、",
+          math(String.raw`V^{(+)}`),
+          " の固有ベクトル（",
+          ref("def_eigenvector"),
+          "。",
+          math(String.raw`\epsilon`),
+          " の 1 本は ",
+          math(String.raw`(\check\Lambda_\epsilon)_{\mathbb{C}}`),
+          " に属する）からなる ",
+          math(String.raw`\mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+          " の基底である。",
+      ]),
+      paragraph([
+          "（もとの (2) の前半）各 ",
+          math(String.raw`\epsilon`),
+          " について ",
+          math(String.raw`\check\Lambda_\epsilon > 0`),
+          " である。したがって ",
+          math(String.raw`V^{(+)}`),
+          " の固有値はどれも、正の実数 ",
+          math(String.raw`\check\Lambda_\epsilon`),
+          " を ",
+          ref("inclusion_rr_to_cc"),
+          " で ",
+          math(String.raw`\mathbb{C}`),
+          " へ移した ",
+          math(String.raw`(\check\Lambda_\epsilon)_{\mathbb{C}}`),
+          " である。",
+      ]),
+      paragraph([
+        "対角化可能性と本数。数ベクトル ",
+        math(String.raw`x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " は ",
+        ref("mat_mult"),
+        " のとおり ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " 行 1 列の行列として扱う。",
+        math(String.raw`y \in \mathrm{im}\,\check{Q}_\epsilon`),
+        "（",
+        math(String.raw`\mathrm{im}`),
+        " は ",
+        ref("trace_of_idempotent"),
+        " の定義。",
+        math(String.raw`n \to 2^{M_{\mathrm{col}}},\ Q \to \check{Q}_\epsilon`),
+        "）なら ",
+        math(String.raw`y = \check{Q}_\epsilon x`),
+        " と書けて",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check{Q}_\epsilon y
+&= \check{Q}_\epsilon\left(\check{Q}_\epsilon x\right)
+   \quad (\because y = \check{Q}_\epsilon x \text{ と書いた}) \\
+&= \left(\check{Q}_\epsilon\check{Q}_\epsilon\right)x
+   \quad \left(\because\ \blkref{mat_mult_associative}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ q \to 1,\ A \to \check{Q}_\epsilon,\ B \to \check{Q}_\epsilon,\ C \to x)\ \text{を右辺から左辺へ}\right) \\
+&= \left(\left(I\check{Q}_\epsilon\right)\check{Q}_\epsilon\right)x
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (m,n \to 2^{M_{\mathrm{col}}},\ A \to \check{Q}_\epsilon)\ \text{を右辺から左辺へ}\right) \\
+&= \left(\left(\check{Q}_\epsilon^0\check{Q}_\epsilon\right)\check{Q}_\epsilon\right)x
+   \quad \left(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\ (A \to \check{Q}_\epsilon)\ \text{を右辺から左辺へ}\right) \\
+&= \left(\check{Q}_\epsilon^1\check{Q}_\epsilon\right)x
+   \quad \left(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^m A\ (m \to 0,\ A \to \check{Q}_\epsilon)\ \text{を右辺から左辺へ}\right) \\
+&= \check{Q}_\epsilon^2 x
+   \quad \left(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^m A\ (m \to 1,\ A \to \check{Q}_\epsilon)\ \text{を右辺から左辺へ}\right) \\
+&= \check{Q}_\epsilon x
+   \quad \left(\because\ \blkref{check_joint_eigenspace_decomposition}\ (1)\ \text{の}\ \check{Q}_\epsilon^2 = \check{Q}_\epsilon\right) \\
+&= y
+   \quad (\because y = \check{Q}_\epsilon x \text{ と書いた})
+\end{aligned}`,
+      ),
+      paragraph(["である。だから"]),
+      displayMath(
+        String.raw`\begin{aligned}
+V^{(+)} y
+&= V^{(+)}\left(\check{Q}_\epsilon y\right)
+   \quad (\because \text{上の等式 }\check{Q}_\epsilon y = y\ \text{を右辺から左辺へ}) \\
+&= \left(V^{(+)}\check{Q}_\epsilon\right)y
+   \quad \left(\because\ \blkref{mat_mult_associative}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ q \to 1,\ A \to V^{(+)},\ B \to \check{Q}_\epsilon,\ C \to y)\ \text{を右辺から左辺へ}\right) \\
+&= \left((\check\Lambda_\epsilon)_{\mathbb{C}}\check{Q}_\epsilon\right)y
+   \quad (\because \text{(1) の第一の鎖}) \\
+&= (\check\Lambda_\epsilon)_{\mathbb{C}}\left(\check{Q}_\epsilon y\right)
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (m,n \to 2^{M_{\mathrm{col}}},\ p \to 1,\ a \to (\check\Lambda_\epsilon)_{\mathbb{C}},\ A \to \check{Q}_\epsilon,\ B \to y)\right) \\
+&= (\check\Lambda_\epsilon)_{\mathbb{C}}y
+   \quad (\because \text{上の等式 }\check{Q}_\epsilon y = y)
+\end{aligned}`,
+      ),
+      paragraph([
+        ref("check_joint_eigenspace_decomposition"),
+        " (5) より ",
+        math(String.raw`\mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " は ",
+        math(String.raw`\mathrm{im}\,\check{Q}_\epsilon`),
+        " たちの直和である。各 ",
+        math(String.raw`\epsilon`),
+        " について ",
+        math(String.raw`\mathrm{im}\,\check{Q}_\epsilon`),
+        " の 0 でない元 ",
+        math(String.raw`q_\epsilon`),
+        " を任意に取ると、",
+        ref("check_joint_eigenspace_decomposition"),
+        " (4) より ",
+        math(String.raw`\mathrm{im}\,\check{Q}_\epsilon`),
+        " は 1 次元なので ",
+        math(String.raw`q_\epsilon`),
+        " 1 本が ",
+        math(String.raw`\mathrm{im}\,\check{Q}_\epsilon`),
+        " の基底であり、",
+        math(String.raw`q_\epsilon`),
+        " は上の等式（",
+        math(String.raw`y \to q_\epsilon`),
+        "）から ",
+        math(String.raw`(\check\Lambda_\epsilon)_{\mathbb{C}}`),
+        " に属する固有ベクトル（",
+        ref("def_eigenvector"),
+        "）である。直和なので、これらを合わせた ",
+        math(String.raw`\{q_\epsilon\}_\epsilon`),
+        " は ",
+        math(String.raw`V^{(+)}`),
+        " の固有ベクトルからなる ",
+        math(String.raw`\mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " の基底である。本数は ",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " の個数 ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " である。これが主張の基底である。",
+      ]),
+      paragraph([
+        "(2) 正値性。",
+        math(String.raw`\epsilon`),
+        " を任意に取る。(1) の ",
+        math(String.raw`a`),
+        " の置き方より ",
+        math(String.raw`a > 0`),
+        "（所属は ",
+        ref("def_second_transfer_matrix_prefactor"),
+        "）である。",
+        math(String.raw`\check{g}(\epsilon) \in \mathbb{R}`),
+        "（",
+        ref("eigenvalues_of_check_Vprime"),
+        " の ",
+        math(String.raw`\check{g}`),
+        " の定義）なので、",
+        ref("real_exp_positive"),
+        "（",
+        math(String.raw`x \to \check{g}(\epsilon)`),
+        "）より ",
+        math(String.raw`\exp(\check{g}(\epsilon)) > 0`),
+        " である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check\Lambda_\epsilon
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)
+   &&(\because\ \check\Lambda_\epsilon\ \text{の定義}) \\
+&= (2s_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)
+   &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ (i \to 2)\ \text{の}\ s_2 = \sinh 2K_2\ \text{を右辺から左辺へ}) \\
+&= (2s_2)^{M_{\mathrm{col}}/2}\exp(\check{g}(\epsilon))
+   &&(\because\ \blkref{eigenvalues_of_check_Vprime}\ \text{の}\ \check{g}(\epsilon)\ \text{の定義を右辺から左辺へ}) \\
+&= a\exp(\check{g}(\epsilon))
+   &&(\because\ a\ \text{の置き方を右辺から左辺へ}) \\
+&> 0
+   &&(\because\ \mathbb{R}\ \text{で}\ u > 0,\ v > 0\ \text{なら}\ uv > 0\ \bigl(u \to a,\ v \to \exp(\check{g}(\epsilon))\bigr)\ \text{に前置きの 2 つの不等号を当てる})
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。",
+        math(String.raw`\epsilon`),
+        " は任意だったので、全ての ",
+        math(String.raw`\epsilon`),
+        " について ",
+        math(String.raw`\check\Lambda_\epsilon > 0`),
+        " である。(1) より ",
+        math(String.raw`V^{(+)}`),
+        " の固有値はどれもある ",
+        math(String.raw`\epsilon`),
+        " の ",
+        math(String.raw`(\check\Lambda_\epsilon)_{\mathbb{C}}`),
+        " に等しいので、正の実数 ",
+        math(String.raw`\check\Lambda_\epsilon`),
+        " を ",
+        ref("inclusion_rr_to_cc"),
+        " で ",
+        math(String.raw`\mathbb{C}`),
+        " へ移した元である。",
       ]),
     ],
   },

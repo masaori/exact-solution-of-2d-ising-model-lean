@@ -4,6 +4,7 @@
 
 **対象ラベル**: `eigenvalues_of_check_Vprime`
 
+- 2026-12-05: 主張の「V̌' は対角化可能で、固有値は重複度を込めて exp(ǧ(ε)) で尽くされ、すべて正の実数」と、証明の直和の段落と exp(ǧ(ε)) > 0 の段落は、代表の承認で本文から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した。下の該当部分の検算は、退避したノートの証明の検算として残す。
 - ファイル: `structured-latex/content/eigenvalue_problem_eigenvalues_of_V_plus.ts`
 - ブロック: `evenEigen_006_claim_eigenvalues_of_check_Vprime`（ε ∈ {0,1}^{M̌} について ǧ(ε) := Σ_μ γ(θ̃_μ)(ε_μ − 1/2) ∈ ℝ と置くと、
   V̌'Q̌_ε = Q̌_εV̌' = (exp(ǧ(ε)))_ℂ Q̌_ε。V̌' は対角化可能で、固有値は重複度を込めて {exp(ǧ(ε))}_ε（総個数 2^{M_col}）で尽くされ、
