@@ -47,15 +47,6 @@ theorem TConj_eq_of_eq_on_checkZY (hM : M ≠ 0) (u v : (TensorPow M)ˣ)
   intro x
   exact hle (Algebra.mem_top (R := ℂ) (x := x))
 
-/-- 上を「線型写像としての一致」の形で述べた版（原文の statement に近い形）。 -/
-theorem TConj_toLinearMap_eq_of_eq_on_checkZY (hM : M ≠ 0) (u v : (TensorPow M)ˣ)
-    (hZ : ∀ j : Fin M,
-      TConj u (checkZ M (finIndexToZZ M j)) = TConj v (checkZ M (finIndexToZZ M j)))
-    (hY : ∀ j : Fin M,
-      TConj u (checkY M (finIndexToZZ M j)) = TConj v (checkY M (finIndexToZZ M j))) :
-    (TConj u).toLinearMap = (TConj v).toLinearMap :=
-  LinearMap.ext (TConj_eq_of_eq_on_checkZY hM u v hZ hY)
-
 /-- **原文 `T_V_plus_eq_T_check_Vprime` そのもの**。
 
 `T_{(V^{(+)})}` を可逆元 `uPlus` による共役として与え、014 章・015 章の内容を

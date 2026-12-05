@@ -11,7 +11,7 @@ set -euo pipefail
 lean_dir=$(pwd)
 [ -f "$lean_dir/lake-manifest.json" ] || { echo "lean/ で実行する" >&2; exit 1; }
 rel=$(git rev-parse --show-prefix)
-main_worktree=$(git worktree list --porcelain | awk '/^worktree /{print substr($0, 10); exit}')
+main_worktree=$(git worktree list --porcelain | awk '/^worktree / && !found {print substr($0, 10); found=1}')
 source_packages="$main_worktree/$rel.lake/packages"
 if [ "$main_worktree/$rel" = "$lean_dir/" ] || [ ! -d "$source_packages" ]; then
   echo "メインの作業ツリーにパッケージが無いので何もしない: $source_packages"

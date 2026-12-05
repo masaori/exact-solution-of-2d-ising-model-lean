@@ -114,7 +114,6 @@ Ising2D.Qproj_mul_VPlus
 Ising2D.TCheckVprime_checkPsi_pair
 Ising2D.TConj_V2_checkY
 Ising2D.TConj_V2_checkZ
-Ising2D.TConj_toLinearMap_eq_of_eq_on_checkZY
 Ising2D.TVPlus_apply_eq_conj
 Ising2D.TVPlus_checkPsiDag_checkPsi
 Ising2D.TVPlus_checkZ_checkY_components

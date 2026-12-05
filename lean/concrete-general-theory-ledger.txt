@@ -86,8 +86,6 @@ GT	Ising2D.TConj_eq_of_eq_on_checkZY	AlgHom
 GT	Ising2D.TConj_eq_of_eq_on_checkZY	Algebra.adjoin
 GT	Ising2D.TConj_eq_of_eq_on_checkZY	Subalgebra
 GT	Ising2D.TConj_one_apply	AlgEquiv
-GT	Ising2D.TConj_toLinearMap_eq_of_eq_on_checkZY	AlgEquiv
-GT	Ising2D.TConj_toLinearMap_eq_of_eq_on_checkZY	LinearMap
 GT	Ising2D.TConj_trans	AlgEquiv
 GT	Ising2D.TV	AlgEquiv
 GT	Ising2D.TVPlus	AlgEquiv
