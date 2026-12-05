@@ -74,7 +74,7 @@ human-written proof by their labels (for example `def_partition_function_2d_isin
 ## Authors
 
 - Takeru Asaka (Graduate School of Information Sciences, Tohoku University)
-- Masaori Hirono
+- Masaori Hirono (Hexagonal Computation Inc.)
 
 ## How to cite
 
