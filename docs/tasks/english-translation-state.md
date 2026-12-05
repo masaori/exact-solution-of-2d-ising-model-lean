@@ -1,0 +1,32 @@
+# 本文の英訳 状態台帳
+
+Runbook: [english-translation-runbook.md](english-translation-runbook.md)。
+**(−) セクターと全固有値の段（minus-sector-full-spectrum-runbook のゴールライン）が済むまで、どの行にも手を付けない。**
+
+## 次の一歩
+
+各連続実行は、列「受け持ち」が自分の行のうち、依存が全て済んだ一番上の行を進める。済んだ行は「状態」を「済み」にし、記録に一行書く。
+訳の行の字数は、計画した時点の `content/` のかな・漢字の数である（(−) セクターの段が足す 3 章は含まない）。
+
+| 行 | 中身 | 依存 | 受け持ち | 主に触るファイル | 状態 |
+| --- | --- | --- | --- | --- | --- |
+| 英道具1 | masaori/math から、`schema.ts`・`tools/`・`npm run gen` が読む部品（`structured-latex/domain-model/`・`renderers/`・`codegen/` のうち使うもの）を移し、このリポジトリだけで `npm run check` と `npm run build:pdf` を通す（ゴールラインの 1） | (−) セクターの段の完了 | 主経路 | `structured-latex/schema.ts`、`structured-latex/tools/`、`structured-latex/package.json`、移した部品の置き場（新） | 未着手 |
+| 英用語 | 用語集（ゴールラインの 2） | (−) セクターの段の完了 | codex | `structured-latex/content-en/glossary.md`（新） | 未着手 |
+| 英道具2 | 対応の検査 `tools/verify-translation.ts` と `npm run check` への追加、`build-latex.ts` の英語版の指定（ゴールラインの 4・5 の道具） | 英道具1 | 並列 | `structured-latex/tools/`、`structured-latex/package.json` | 未着手 |
+| 英訳A | `000_calculation_formulae_*` の 5 ファイル（約 7.0 万字） | 英用語・英道具2 | 主経路 | `content-en/000_calculation_formulae_*.ts`（新） | 未着手 |
+| 英訳B | `002`〜`020` の番号の付いた 10 ファイル（約 9.1 万字） | 英用語・英道具2 | 並列 | `content-en/0[0-2][0-9]_*.ts` のうち `000_` 以外（新） | 未着手 |
+| 英訳C | `chapter_organization.ts`、`eigenvalue_problem_diagonalization_and_exponential_form.ts`、`eigenvalue_problem_reduction_to_A_theta.ts`（約 6.6 万字） | 英用語・英道具2 | 主経路 | 同名の `content-en/` のファイル（新） | 未着手 |
+| 英訳D | `eigenvalue_problem_eigenvalues_of_V_plus.ts`、`eigenvalue_problem_eigenvector_of_max_eigenvalue.ts`、`partition_function_*` の 2 ファイル（約 6.8 万字） | 英用語・英道具2 | codex | 同名の `content-en/` のファイル（新） | 未着手 |
+| 英訳E | `thermodynamic_limit_*` の 2 ファイル、`critical_point_and_log_divergence.ts`（約 5.1 万字）と、(−) セクターの段が足す 3 章 | 英用語・英道具2 | 並列 | 同名の `content-en/` のファイル（新） | 未着手 |
+| 英PDF | 英語版の PDF を組み、通しで読んで直す。`publication/README.md` に英語版の PDF を足す（ゴールラインの 5・7） | 英訳A〜E | 主経路 | `content-en/`、`publication/` | 未着手 |
+
+## 依存の図
+
+```
+(−) セクターの段の完了 ─┬─ 英道具1 ── 英道具2 ─┐
+                         └─ 英用語 ──────────────┴─ 英訳A〜E（並行）── 英PDF
+```
+
+## 記録
+
+- 2026-12-05: 代表の指示（「全文を英語に翻訳する必要もあったので、英語版の記述を、その後に計画しておいて」「リーンとカウフマンの件が終わってからで良い」）で段を計画した。

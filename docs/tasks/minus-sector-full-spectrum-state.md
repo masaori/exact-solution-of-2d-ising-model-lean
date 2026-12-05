@@ -48,3 +48,4 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 - 2026-12-05: 代表の指示（「この論文では何を入れるべきなの？…できるだけカウフマンSMSの方法に沿っていると言う主張をしたい」）で、
   両論文の方法を 19 段に分けて入れるもの・入れないものを判定し（runbook の「入れるもの・入れないもの」）、対応の節を SML と Kaufman の両方にした。
   行の分け方と依存は変えていない。
+- 2026-12-05: 代表の指示で、この段の後に本文の英訳の段（[english-translation-runbook.md](english-translation-runbook.md)）を置いた。この段の行は変えていない。

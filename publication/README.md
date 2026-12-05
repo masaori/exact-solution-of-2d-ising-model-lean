@@ -8,10 +8,12 @@ Lean の形式化を、次の5段階で公開する。
 4. arXiv: 証明の戦略、形式化の困難、AI の使い方、既存の形式化との違いを論文にまとめる。
 5. 査読付き論文: 形式化に伴う数学的・方法論的な新規性が十分にあれば投稿する。
 
-公開に進むのは、次の2つが済んでからである。
+公開に進むのは、次の3つが済んでからである。
 
 - Lean の記述の修正
 - V(−) の対角化と転送行列の全固有値。Kaufman と Schultz–Mattis–Lieb の方法と、本文の証明を対応させる
+  （[docs/tasks/minus-sector-full-spectrum-runbook.md](../docs/tasks/minus-sector-full-spectrum-runbook.md)）
+- 本文の英訳（[docs/tasks/english-translation-runbook.md](../docs/tasks/english-translation-runbook.md)）。上の2つの後に行う
 
 ## 公開する形
 
@@ -49,8 +51,8 @@ Zenodo は `.zenodo.json` があるとそちらだけを読み、`CITATION.cff` 
   主定理の正しさは `check-end-to-end.sh` と `check-no-sorry.sh` で確かめられる。
 - `lean/README.md`、`lean/docs/`: 元のリポジトリ（masaori/math）の道筋を指していて、このリポジトリ単独では辿れない。
 - `structured-latex/`（人手証明の正本）: PDF を組む `tools/build-latex.ts` が元のリポジトリの
-  `structured-latex/renderers/` を読み込むので、このリポジトリ単独では組めない。単独で組めるようになったら、
-  人手証明の PDF を公開に足す（arXiv の段階でも要る）。
+  `structured-latex/renderers/` を読み込むので、このリポジトリ単独では組めない。英訳の段で単独で組めるようにし、
+  英語版の PDF を公開に足す（arXiv の段階でも要る）。
 - `Ising(自著).typst`、`_old/`、`sage/`、`sagemath/` ほか直下のメモ: 元の原稿と途中の検討である。
   `Ising(自著).typst` には共著者の連絡先が書いてある。
 
