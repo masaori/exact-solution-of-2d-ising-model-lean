@@ -526,7 +526,6 @@ Ising2D.sq_I_absGamma2
 Ising2D.sq_absGamma2
 Ising2D.subspace_has_basis
 Ising2D.sum_Icc_one_gammaFn_tagPoint_eq_sum_fin
-Ising2D.sum_checkIdx_eq_sum_fin_real
 Ising2D.sum_checkPhase
 Ising2D.tendsto_modulus_gamma
 Ising2D.tensorPowAlgEquiv

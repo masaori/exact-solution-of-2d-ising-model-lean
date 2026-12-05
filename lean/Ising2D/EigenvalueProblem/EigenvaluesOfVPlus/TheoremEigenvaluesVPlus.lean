@@ -93,20 +93,20 @@ theorem Qproj_mul_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
         rw [real_inclusion_mul]                                       -- `real_inclusion_preserves_product`
     _ = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T := rfl         -- 人手の 6・7・9 行目（`checkBigLambda` の定義。8 行目は `s2` が引数なので無い）
 
-open CheckFermiSetup in
-/-- `def_sum_over_check_index_set`（`Σ_{μ∈𝓜̌}` を `Σ_{μ=1}^{M_col}` へ開く）を `ǧ(ε)` の和に当てたもの（`ℝ` の値）:
-`ǧ(ε) = Σ_{μ=1}^{M_col} γ(θ~_μ) h(ε(μ))`（人手の添字 `μ` は写像の像 `finIndexToZZ M j`（`checkIdxOfFin j`））。 -/
-theorem gval_eq_sum_fin_real (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
-    F.gval g T = ∑ j : Fin M, g (checkIdxOfFin j) * halfSign (binOfMem T (checkIdxOfFin j)) := by
-  rw [CheckFermiSetup.gval]
-  exact (Fintype.sum_bijective checkIdxOfFin ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩ _ _
-    (fun _ => rfl)).symm
-
-/-- `def_sum_over_check_index_set` の、`Fin M` で添字付けた形（`ℝ` の値）: `Σ_{μ∈𝓜̌} r_μ = Σ_{μ=1}^{M_col} r_μ`。 -/
+/-- `def_check_index_set` の `𝓜̌ = {1,…,M_col}` に沿って、`CheckIdx M` 上の実数和を
+`checkIdxOfFin j`（`finIndexToZZ M j` の像）で添字付け直す。 -/
 theorem sum_checkIdx_eq_sum_fin_real (f : CheckIdx M → ℝ) :
     ∑ i : CheckIdx M, f i = ∑ j : Fin M, f (CheckFermiSetup.checkIdxOfFin j) :=
   (Fintype.sum_bijective CheckFermiSetup.checkIdxOfFin
     ⟨CheckFermiSetup.checkIdxOfFin_injective, CheckFermiSetup.checkIdxOfFin_surjective⟩ _ _ (fun _ => rfl)).symm
+
+open CheckFermiSetup in
+/-- `eigenvalues_of_check_Vprime` の `ǧ(ε)` の実数和を、`def_check_index_set` の
+`𝓜̌ = {1,…,M_col}` に沿って `checkIdxOfFin j`（`finIndexToZZ M j` の像）で添字付け直す。 -/
+theorem gval_eq_sum_fin_real (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
+    F.gval g T = ∑ j : Fin M, g (checkIdxOfFin j) * halfSign (binOfMem T (checkIdxOfFin j)) := by
+  rw [CheckFermiSetup.gval]
+  exact sum_checkIdx_eq_sum_fin_real _
 
 /-- 人手の `h(1) - h(0) = ½ - h(0) = ½ - (−(½)) = 1` の 3 行（`def_half_sign_of_binary_value` を 2 回と ℝ の計算）。 -/
 theorem halfSign_one_sub_halfSign_zero : halfSign 1 - halfSign 0 = 1 :=
