@@ -39,7 +39,15 @@ Step 3〜6 を人手証明の順に行列の計算で示す。
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckVprime
 import Ising2D.NecSuf.FermionLadder
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTgAndTV
-import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixPlusDifferenceCancels
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 
 namespace Ising2D
 
@@ -51,62 +59,198 @@ variable {M : ℕ}
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **人手証明の Step 3〜6（一般の `W`, `c`）の具体版**: `[X, a] = c a ⟹ exp(X) a exp(-X) = e^c a`。 -/
-theorem matExp_conj_eigen {X a : TensorPow M} {c : ℂ} (h : X * a - a * X = c • a) :
+theorem matExp_conj_eigen_of_scalar {X a : TensorPow M} {c : ℂ}
+    (h : X * a - a * X = c • a)
+    (hscalar : matExp (c • (1 : TensorPow M)) = Complex.exp c • 1) :
     matExp X * a * matExp (-X) = Complex.exp c • a := by
   letI : NormedRing (TensorPow M) := Matrix.frobeniusNormedRing
   letI : NormedAlgebra ℂ (TensorPow M) := Matrix.frobeniusNormedAlgebra
   let Y : TensorPow M := X + c • 1
   -- Step 3: 交換子の等式を `Xa = a(X + cI)` に移項する。
   have hmove : X * a = a * Y := by
-    dsimp [Y]
-    rw [mul_add, mul_smul_matrix_tensorPow, mul_one]
+    change X * a = a * (X + c • 1)
     calc
-      X * a = a * X + (X * a - a * X) := by abel
+      X * a = a * X + (X * a - a * X) := (add_sub_cancel_tensorPow (a * X) (X * a)).symm
       _ = a * X + c • a := by rw [h]
+      _ = a * X + c • (a * 1) := by rw [mul_one]
+      _ = a * X + a * (c • 1) := by rw [mul_smul_matrix_tensorPow]
+      _ = a * (X + c • 1) := (mul_add_matrix_tensorPow a X (c • 1)).symm
   -- Step 4: 同じ等式を冪について帰納する。
   have hpow : ∀ n : ℕ, X ^ n * a = a * Y ^ n := by
     intro n
     induction n with
-    | zero => simp
+    | zero =>
+        calc
+          X ^ 0 * a = (1 : TensorPow M) * a := by rw [pow_zero]
+          _ = a := identity_matrix_mul_tensorPow a
+          _ = a * (1 : TensorPow M) := (mul_identity_matrix_tensorPow a).symm
+          _ = a * Y ^ 0 := by rw [pow_zero]
     | succ n ih =>
         calc
-          X ^ (n + 1) * a = X ^ n * (X * a) := by rw [pow_succ, mul_assoc]
+          X ^ (n + 1) * a = (X ^ n * X) * a := by rw [pow_succ]
+          _ = X ^ n * (X * a) := mat_mult_associative_tensorPow _ _ _
           _ = X ^ n * (a * Y) := by rw [hmove]
-          _ = (X ^ n * a) * Y := by rw [mul_assoc]
+          _ = (X ^ n * a) * Y := (mat_mult_associative_tensorPow _ _ _).symm
           _ = (a * Y ^ n) * Y := by rw [ih]
-          _ = a * Y ^ (n + 1) := by rw [mul_assoc, pow_succ]
+          _ = a * (Y ^ n * Y) := mat_mult_associative_tensorPow _ _ _
+          _ = a * Y ^ (n + 1) := by rw [pow_succ]
   -- Step 5: 部分和の等式とその両辺の極限。
+  have hsum_mul (N : ℕ) (f : ℕ → TensorPow M) :
+      (∑ n ∈ Finset.range N, f n) * a = ∑ n ∈ Finset.range N, f n * a := by
+    induction N with
+    | zero => simp
+    | succ N ih =>
+        rw [Finset.sum_range_succ, Finset.sum_range_succ]
+        calc
+          ((∑ n ∈ Finset.range N, f n) + f N) * a
+              = (∑ n ∈ Finset.range N, f n) * a + f N * a := add_mul_matrix_tensorPow _ _ _
+          _ = (∑ n ∈ Finset.range N, f n * a) + f N * a := by rw [ih]
+  have hmul_sum (N : ℕ) (f : ℕ → TensorPow M) :
+      a * (∑ n ∈ Finset.range N, f n) = ∑ n ∈ Finset.range N, a * f n := by
+    induction N with
+    | zero => simp
+    | succ N ih =>
+        rw [Finset.sum_range_succ, Finset.sum_range_succ]
+        calc
+          a * ((∑ n ∈ Finset.range N, f n) + f N)
+              = a * (∑ n ∈ Finset.range N, f n) + a * f N := mul_add_matrix_tensorPow _ _ _
+          _ = (∑ n ∈ Finset.range N, a * f n) + a * f N := by rw [ih]
   have hpartial (N : ℕ) :
       (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a =
         a * (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n) := by
-    rw [Finset.sum_mul, Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro n _
-    rw [smul_mul_matrix_tensorPow, mul_smul_matrix_tensorPow, hpow]
+    calc
+      (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a
+          = ∑ n ∈ Finset.range N, (((n.factorial : ℂ))⁻¹ • X ^ n) * a := hsum_mul N _
+      _ = ∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • (X ^ n * a) := by
+          apply Finset.sum_congr rfl
+          intro n _
+          exact smul_mul_matrix_tensorPow _ _ _
+      _ = ∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • (a * Y ^ n) := by
+          apply Finset.sum_congr rfl
+          intro n _
+          rw [hpow]
+      _ = ∑ n ∈ Finset.range N, a * (((n.factorial : ℂ))⁻¹ • Y ^ n) := by
+          apply Finset.sum_congr rfl
+          intro n _
+          exact (mul_smul_matrix_tensorPow _ _ _).symm
+      _ = a * (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n) := (hmul_sum N _).symm
   have hX := (matExp_hasSum X).tendsto_sum_nat
   have hY := (matExp_hasSum Y).tendsto_sum_nat
-  have hlimX := hX.mul_const a
-  have hlimY := hY.const_mul a
+  have hlimX : Filter.Tendsto
+      (fun N => (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a)
+      Filter.atTop (nhds (matExp X * a)) := by
+    have hn := (tendsto_iff_norm_sub_tendsto_zero).mp hX
+    apply (tendsto_iff_norm_sub_tendsto_zero).mpr
+    have hb (N : ℕ) :
+        ‖(∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a - matExp X * a‖ ≤
+          ‖(∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) - matExp X‖ * ‖a‖ := by
+      rw [← Matrix.sub_mul]
+      exact Matrix.frobenius_norm_mul _ _
+    have hzero := hn.mul_const ‖a‖
+    simpa using squeeze_zero (fun N => norm_nonneg _) hb (by simpa using hzero)
+  have hlimY : Filter.Tendsto
+      (fun N => a * (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n))
+      Filter.atTop (nhds (a * matExp Y)) := by
+    have hn := (tendsto_iff_norm_sub_tendsto_zero).mp hY
+    apply (tendsto_iff_norm_sub_tendsto_zero).mpr
+    have hb (N : ℕ) :
+        ‖a * (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n) - a * matExp Y‖ ≤
+          ‖a‖ * ‖(∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n) - matExp Y‖ := by
+      rw [← Matrix.mul_sub]
+      exact Matrix.frobenius_norm_mul _ _
+    have hzero := hn.const_mul ‖a‖
+    simpa using squeeze_zero (fun N => norm_nonneg _) hb (by simpa using hzero)
   have hseries : matExp X * a = a * matExp Y := by
     apply tendsto_nhds_unique hlimX
     exact hlimY.congr' (Filter.Eventually.of_forall fun N => (hpartial N).symm)
   -- Step 6: 可換な二つの指数を積にまとめ、スカラー行列の指数を読む。
-  have hscalar : matExp (c • (1 : TensorPow M)) = Complex.exp c • (1 : TensorPow M) := by
-    rw [show c • (1 : TensorPow M) = Matrix.diagonal (fun _ => c) by
-      simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) c)]
-    rw [matExp_diagonal]
-    simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) (Complex.exp c)).symm
+  have hscalarcomm : (c • (1 : TensorPow M)) * (-X) = (-X) * (c • 1) := by
+    calc
+      (c • (1 : TensorPow M)) * (-X) = c • ((1 : TensorPow M) * (-X)) := smul_mul_matrix_tensorPow _ _ _
+      _ = c • (-X) := by rw [identity_matrix_mul_tensorPow]
+      _ = c • ((-X) * (1 : TensorPow M)) := by rw [mul_identity_matrix_tensorPow]
+      _ = (-X) * (c • (1 : TensorPow M)) := (mul_smul_matrix_tensorPow _ _ _).symm
   have hcomm : Commute Y (-X) := by
-    dsimp [Y]
-    simp [Commute, SemiconjBy, add_mul, mul_add]
+    change (X + c • 1) * (-X) = (-X) * (X + c • 1)
+    calc
+      (X + c • 1) * (-X) = X * (-X) + (c • 1) * (-X) := add_mul_matrix_tensorPow _ _ _
+      _ = -(X * X) + (c • 1) * (-X) := by rw [mul_neg_matrix_tensorPow]
+      _ = -(X * X) + (-X) * (c • 1) := by rw [hscalarcomm]
+      _ = (-X) * X + (-X) * (c • 1) := by rw [← neg_mul_matrix_tensorPow X X]
+      _ = (-X) * (X + c • 1) := (mul_add_matrix_tensorPow _ _ _).symm
+  have hsum : Y + -X = c • (1 : TensorPow M) := by
+    change (X + c • 1) + -X = c • (1 : TensorPow M)
+    calc
+      (X + c • 1) + -X = -X + (X + c • 1) := add_comm_tensorPow _ _
+      _ = -X + (c • 1 + X) := by rw [add_comm_tensorPow X (c • 1)]
+      _ = -X + (c • 1 + -(-X)) := by rw [neg_neg_tensorPow]
+      _ = -X + (c • 1 - (-X)) := by rw [sub_eq_add_neg_tensorPow]
+      _ = c • 1 := add_sub_cancel_tensorPow (-X) (c • 1)
   calc
-    matExp X * a * matExp (-X) = a * (matExp Y * matExp (-X)) := by rw [hseries, mul_assoc]
+    matExp X * a * matExp (-X) = (a * matExp Y) * matExp (-X) := by rw [hseries]
+    _ = a * (matExp Y * matExp (-X)) := mat_mult_associative_tensorPow _ _ _
     _ = a * matExp (Y + -X) := by
       congr 1
       exact (Matrix.exp_add_of_commute Y (-X) hcomm).symm
-    _ = a * matExp (c • (1 : TensorPow M)) := by simp [Y, add_assoc]
+    _ = a * matExp (c • (1 : TensorPow M)) := by rw [hsum]
     _ = a * (Complex.exp c • (1 : TensorPow M)) := by rw [hscalar]
-    _ = Complex.exp c • a := by rw [mul_smul_matrix_tensorPow, mul_one]
+    _ = Complex.exp c • (a * (1 : TensorPow M)) := mul_smul_matrix_tensorPow _ _ _
+    _ = Complex.exp c • a := by rw [mul_identity_matrix_tensorPow]
+
+
+set_option backward.isDefEq.respectTransparency false in
+/-- 汎用のスカラー行列指数を級数の冪・部分和・極限から得る版。 -/
+theorem matExp_conj_eigen {X a : TensorPow M} {c : ℂ} (h : X * a - a * X = c • a) :
+    matExp X * a * matExp (-X) = Complex.exp c • a := by
+  letI : NormedRing (TensorPow M) := Matrix.frobeniusNormedRing
+  letI : NormedAlgebra ℂ (TensorPow M) := Matrix.frobeniusNormedAlgebra
+  have hscalar : matExp (c • (1 : TensorPow M)) = Complex.exp c • (1 : TensorPow M) := by
+    have hpowScalar (n : ℕ) : (c • (1 : TensorPow M)) ^ n = c ^ n • (1 : TensorPow M) := by
+      induction n with
+      | zero =>
+          calc
+            (c • (1 : TensorPow M)) ^ 0 = (1 : TensorPow M) := pow_zero _
+            _ = (1 : ℂ) • (1 : TensorPow M) := (one_smul_tensorPow _).symm
+            _ = c ^ 0 • (1 : TensorPow M) := by rw [pow_zero]
+      | succ n ih =>
+          calc
+            (c • (1 : TensorPow M)) ^ (n + 1)
+                = (c • (1 : TensorPow M)) ^ n * (c • 1) := pow_succ _ _
+            _ = (c ^ n • (1 : TensorPow M)) * (c • 1) := by rw [ih]
+            _ = c ^ n • ((1 : TensorPow M) * (c • 1)) := smul_mul_matrix_tensorPow _ _ _
+            _ = c ^ n • (c • (1 : TensorPow M)) := by rw [identity_matrix_mul_tensorPow]
+            _ = (c ^ n * c) • (1 : TensorPow M) := scalar_multiple_is_associative_tensorPow _ _ _
+            _ = c ^ (n + 1) • (1 : TensorPow M) := by rw [pow_succ]
+    have hpartialScalar (N : ℕ) :
+        (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • (c • (1 : TensorPow M)) ^ n) =
+          (∑ n ∈ Finset.range N, c ^ n / (n.factorial : ℂ)) • (1 : TensorPow M) := by
+      calc
+        (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • (c • (1 : TensorPow M)) ^ n)
+            = ∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • (c ^ n • (1 : TensorPow M)) := by
+                apply Finset.sum_congr rfl
+                intro n _
+                rw [hpowScalar]
+        _ = ∑ n ∈ Finset.range N, (((n.factorial : ℂ))⁻¹ * c ^ n) • (1 : TensorPow M) := by
+              apply Finset.sum_congr rfl
+              intro n _
+              exact scalar_multiple_is_associative_tensorPow _ _ _
+        _ = ∑ n ∈ Finset.range N, (c ^ n / (n.factorial : ℂ)) • (1 : TensorPow M) := by
+              apply Finset.sum_congr rfl
+              intro n _
+              rw [inv_mul_eq_div]
+        _ = (∑ n ∈ Finset.range N, c ^ n / (n.factorial : ℂ)) • (1 : TensorPow M) := by
+              rw [Finset.sum_smul]
+    have hmatrix := (matExp_hasSum (c • (1 : TensorPow M))).tendsto_sum_nat
+    have hcomplex : Filter.Tendsto
+        (fun N => ∑ n ∈ Finset.range N, c ^ n / (n.factorial : ℂ))
+        Filter.atTop (nhds (Complex.exp c)) := by
+      have h := NormedSpace.expSeries_div_hasSum_exp c
+      rw [← Complex.exp_eq_exp_ℂ] at h
+      exact h.tendsto_sum_nat
+    exact tendsto_nhds_unique
+      (hmatrix.congr' (Filter.Eventually.of_forall hpartialScalar))
+      (hcomplex.smul_const (1 : TensorPow M))
+  exact matExp_conj_eigen_of_scalar h hscalar
 
 /-! ## Step 2 / Step 2': `X̌` との交換子 -/
 

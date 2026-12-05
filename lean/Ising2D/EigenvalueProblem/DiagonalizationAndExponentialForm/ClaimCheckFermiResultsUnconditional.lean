@@ -31,6 +31,7 @@ import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimVPlusEqC
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGammaTildeMu
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTVPlusAction
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
 
 namespace Ising2D
 
@@ -94,11 +95,24 @@ theorem TCheckVprime_checkPsi_pair (hM : M ≠ 0) (j : Fin M) :
         = Complex.exp (gammaTildeC P M (finIndexToZZ M j))
           • checkPsiDag P.const M (finIndexToZZ M j)
       ∧ TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsi P.const M (finIndexToZZ M j))
-        = Complex.exp (-gammaTildeC P M (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j) :=
-  ⟨TCheckVprime_checkPsiDag P.const (gammaTildeC P M) hM
-      (gamma2_thetaTilde_ne_zero_of_checkIndex P hM) j,
-   TCheckVprime_checkPsi P.const (gammaTildeC P M) hM
-      (gamma2_thetaTilde_ne_zero_of_checkIndex P hM) (fun μ _ => gammaTildeC_conj P hM μ) j⟩
+        = Complex.exp (-gammaTildeC P M (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j) := by
+  have hscalar (z : ℂ) : matExp (z • (1 : TensorPow M)) = Complex.exp z • (1 : TensorPow M) := by
+    rw [show z • (1 : TensorPow M) = Matrix.diagonal (fun _ => z) by
+      simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) z)]
+    rw [matExp_diagonal]
+    simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) (Complex.exp z)).symm
+  constructor
+  · rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
+    exact matExp_conj_eigen_of_scalar
+      (lie_checkX_checkPsiDag P.const (gammaTildeC P M) hM
+        (gamma2_thetaTilde_ne_zero_of_checkIndex P hM) j)
+      (hscalar (gammaTildeC P M (finIndexToZZ M j)))
+  · rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
+    exact matExp_conj_eigen_of_scalar
+      (lie_checkX_checkPsi P.const (gammaTildeC P M) hM
+        (gamma2_thetaTilde_ne_zero_of_checkIndex P hM)
+        (fun μ _ => gammaTildeC_conj P hM μ) j)
+      (hscalar (-gammaTildeC P M (finIndexToZZ M j)))
 
 /-- **`T_V_plus_eq_T_check_Vprime`（015 章の仮定なし。残るのは 014 章の `hT` だけ）**。 -/
 theorem TVPlus_eq_TCheckVprime' (hM : M ≠ 0)
