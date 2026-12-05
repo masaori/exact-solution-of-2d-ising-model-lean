@@ -36,7 +36,7 @@
   （`ClaimConjugateIndex.lean`・`ClaimAnticommutatorCheckZY.lean` と同じ扱い）。
   `finite_sum_of_scalar_multiples`・`finite_sum_of_scalar_multiples_of_one_matrix` の行は `TensorPow M` に当てられる具体版が無く、
   mathlib の `Finset.smul_sum`・`Finset.sum_smul` で表す。`finite_sum_of_matrices_with_single_nonzero_term` の行は
-  mathlib の `Finset.sum_eq_single_of_mem` で表し、具体版を当てていない。`scalar_multiple_is_associative`・
+  具体版 `finite_sum_of_matrices_with_single_nonzero_term` で表す。`scalar_multiple_is_associative`・
   `finite_double_sum_of_matrices_interchange` の行は具体版 `scalar_multiple_is_associative_tensorPow`・`finite_double_sum_of_matrices_interchange` を当てる。
 * 準備 2 の 2 本の鎖が実際に使うのは、実数の鎖では環の等式（`-(yx) = (-y)x`、分配律、差は加法の逆元の和。可換性は使わない）と
   `ℤ` からの環準同型が差を保つこと（`x` は任意の実数でよく、ℝ の順序・完備性は使わない）、複素数の鎖では `(-i)z = -(iz)` と
@@ -51,6 +51,7 @@ import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimAnticomm
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimZYGenerateAlgebra
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesWithSingleNonzeroTerm
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimCosSinAndITimesAtNegatedReal
@@ -184,9 +185,8 @@ theorem inverse_dft_check (hM : M ≠ 0) (x : Fin M → TensorPow M) (m : Fin M)
     _ = (∑ μ : Fin M,
           Complex.exp (Complex.I * ((((finIndexToZZ M m - finIndexToZZ M m : ℤ) : ℝ)
             * thetaTilde M (finIndexToZZ M μ) : ℝ) : ℂ))) • x m := by
-        rw [Finset.sum_eq_single_of_mem m (Finset.mem_univ m)]
-        intro j _ hj
-        exact recover_off_diagonal_term hM hj (x j)
+        exact finite_sum_of_matrices_with_single_nonzero_term _ m
+          (fun j hj => recover_off_diagonal_term hM hj (x j))
       -- (∵ ℤ で j_ℤ - j_ℤ = 0)
     _ = (∑ μ : Fin M,
           Complex.exp (Complex.I * ((((0 : ℤ) : ℝ)
