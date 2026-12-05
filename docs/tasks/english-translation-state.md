@@ -31,3 +31,4 @@ Runbook: [english-translation-runbook.md](english-translation-runbook.md)。
 
 - 2026-12-05: 代表の指示（「全文を英語に翻訳する必要もあったので、英語版の記述を、その後に計画しておいて」「リーンとカウフマンの件が終わってからで良い」）で段を計画した。
 - 2026-12-05: 代表の指示で、論文の道具をこのリポジトリへ写すのをやめ、masaori/structured-latex として単体のリポジトリへ切り出すことにした。切り出しは repository-map が受け持つ。英道具1 はその版を読む形に変える行にした。
+- 2026-12-05: 11/20 の版の本文では、`npm run build:pdf` が組めない文字 22 件で落ちる（主張の見出しの `⊤` 10 件・`ℝ` 7 件と、`。` 4 件・`、` 1 件。`tools/build-latex.ts` の検査「PDF に組めない文字がある」）。masaori/math の部品を一時的に写して確かめた。英道具1 で `build:pdf` を通すときに直す。
