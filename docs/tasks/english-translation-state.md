@@ -10,7 +10,7 @@ Runbook: [english-translation-runbook.md](english-translation-runbook.md)。
 
 | 行 | 中身 | 依存 | 受け持ち | 主に触るファイル | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| 英道具1 | masaori/math から、`schema.ts`・`tools/`・`npm run gen` が読む部品（`structured-latex/domain-model/`・`renderers/`・`codegen/` のうち使うもの）を移し、このリポジトリだけで `npm run check` と `npm run build:pdf` を通す（ゴールラインの 1） | (−) セクターの段の完了 | 主経路 | `structured-latex/schema.ts`、`structured-latex/tools/`、`structured-latex/package.json`、移した部品の置き場（新） | 未着手 |
+| 英道具1 | `schema.ts`・`tools/`・`npm run gen` が相対パスで読む部品（`domain-model/`・`renderers/`・`codegen/`）を、版を固定した masaori/structured-latex から読む形に変え、このリポジトリだけで `npm run check` と `npm run build:pdf` を通す（ゴールラインの 1） | (−) セクターの段の完了・masaori/structured-latex の切り出し | 主経路 | `structured-latex/schema.ts`、`structured-latex/tools/`、`structured-latex/package.json` | 未着手 |
 | 英用語 | 用語集（ゴールラインの 2） | (−) セクターの段の完了 | codex | `structured-latex/content-en/glossary.md`（新） | 未着手 |
 | 英道具2 | 対応の検査 `tools/verify-translation.ts` と `npm run check` への追加、`build-latex.ts` の英語版の指定（ゴールラインの 4・5 の道具） | 英道具1 | 並列 | `structured-latex/tools/`、`structured-latex/package.json` | 未着手 |
 | 英訳A | `000_calculation_formulae_*` の 5 ファイル（約 7.0 万字） | 英用語・英道具2 | 主経路 | `content-en/000_calculation_formulae_*.ts`（新） | 未着手 |
@@ -30,3 +30,4 @@ Runbook: [english-translation-runbook.md](english-translation-runbook.md)。
 ## 記録
 
 - 2026-12-05: 代表の指示（「全文を英語に翻訳する必要もあったので、英語版の記述を、その後に計画しておいて」「リーンとカウフマンの件が終わってからで良い」）で段を計画した。
+- 2026-12-05: 代表の指示で、論文の道具をこのリポジトリへ写すのをやめ、masaori/structured-latex として単体のリポジトリへ切り出すことにした。切り出しは repository-map が受け持つ。英道具1 はその版を読む形に変える行にした。

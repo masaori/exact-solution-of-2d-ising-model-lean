@@ -27,8 +27,10 @@
 
 1. **論文の道具がこのリポジトリ単独で動く。** いまは `structured-latex/schema.ts` が `../../structured-latex/domain-model/`、
    `tools/build-latex.ts` が `../../../structured-latex/renderers/`、`npm run gen` が `../../structured-latex/codegen/` を読み、
-   元のリポジトリ masaori/math の部品が無いと動かない。使っている部品をこのリポジトリへ移し、このリポジトリだけを clone した場所で
-   `npm run check` と `npm run build:pdf` が通る。
+   元のリポジトリ masaori/math の部品が無いと動かない。部品は単体のリポジトリ masaori/structured-latex へ切り出す
+   （2026-12-05 の代表の指示で、repository-map が masaori/math から切り出す）。このリポジトリは、版を固定して masaori/structured-latex を読む形に変え、
+   このリポジトリだけを clone した場所で `npm run check` と `npm run build:pdf` が通る。部品をこのリポジトリへ写さない。
+   写すと masaori/math の 8 つの研究が使う部品と別々に変わるためである。
 2. **用語集がある。** `structured-latex/content-en/glossary.md` に、本文の定義のブロックが導入する語と、地の文で繰り返し使う語
    （具体版・必要十分版のような本文固有の語、転送行列・同時固有空間のような分野の語）の英語を一つずつ決めてある。
    分野の語は SML 1964・Kaufman 1949 の英語に合わせる（[docs/research/](../research/)）。
