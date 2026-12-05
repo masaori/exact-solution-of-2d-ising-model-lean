@@ -577,7 +577,6 @@ Ising2D.suffixLetterIndicator_update_of_lt
 Ising2D.sum_Icc_one_gammaFn_tagPoint_eq_sum_fin
 Ising2D.sum_checkIdx_eq_sum_fin_real
 Ising2D.sum_checkPhase
-Ising2D.symmetrized_transfer_matrix_on_sector_exponential_form
 Ising2D.tendsto_modulus_gamma
 Ising2D.tensorPowAlgEquiv
 Ising2D.tensorPowAlgEquiv_tprod

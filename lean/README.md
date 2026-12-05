@@ -373,7 +373,7 @@ cd lean
   （`W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`）が `W P^{(+)} = V^{(+)} P^{(+)}` と
   `V^{(+)}` の指数表示（`V_plus_exponential_form`）を別々に挙げるようになり、使われなくなったためである。ノートは
   `structured-latex/notes/symmetrized_transfer_matrix_on_sector_exponential_form_not_adopted.ts`、Lean は
-  `PartitionFunction/ProjectionAndJordanWigner/ClaimSymmetrizedTransferMatrixOnSectorExponentialForm.lean` に記録として残す。
+  `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSymmetrizedTransferMatrixOnSectorExponentialForm.lean` に記録として残す。
 - 各 Lean ファイルの冒頭コメントに、対応する `.typ` ファイル名と Typst のラベル（`<...>`）を書く。
 - 原文のステートメントをそのまま形式化できない場合（記号の重複・「元」と「族」の混同など）は、
   **冒頭コメントに原文の問題点と、形式化した修正版ステートメントを明記する**
