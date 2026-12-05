@@ -3759,7 +3759,7 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
     conversion: {
       status: "added",
       notes: [
-        "2026-12-05: 代表の承認（Slack）で、(5)（直和性）と、主張の最後の「すなわち … 直和に分解される」と、証明の Step 5 と次元の整合の段落を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した。本文でこの主張を引く箇所は (1)〜(4) だけを使い、(5) はどこからも使われないため。",
+        "2026-12-05: 代表の承認で、(5)（直和性）と、主張の最後の「すなわち … 直和に分解される」と、証明の Step 5 と次元の整合の段落を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した。本文でこの主張を引く箇所は (1)〜(4) だけを使い、(5) はどこからも使われないため。",
         "2026-11-02: Step 2 の「可換な有限個の因子の積の分配法則による展開」を expansion_of_finite_product_of_two_term_sums の参照（右辺から左辺へ）にし、(2) の和を def_sum_over_binary_words で定めた（展開の項の数え方を説明していた段落は消した）。主張の中身は変えていない。数値検証: sagemath/check/050_claim_even_sector_eigenvalues/check_33。",
         "009 章の joint_eigenspace_decomposition の半整数運動量版。段階構造は同じで、添字集合 I が {1,…,M} に、m が M に、tr(Q_ε) = 2^{M−m} が 1 に置き換わる。",
         "数値検証: sagemath/check/050_claim_even_sector_eigenvalues/check_02（M=2,3,4,5 の {0,1}^M を全列挙。tr(Q̌_ε) = 1 の残差 ≤ 1.1e-15、rank Q̌_ε = 1 を特異値で判定して違反 0 件）。",
@@ -4221,7 +4221,7 @@ E_K \check{Q}_\epsilon
     conversion: {
       status: "added",
       notes: [
-        "2026-12-05: 代表の承認（Slack）で、主張の「(5) より V̌' は対角化可能で、固有値は重複度を込めて exp(ǧ(ε)) で尽くされる。とくに固有値はすべて正の実数」と「固有値がすべて相異なることは主張しない」の段落、証明の直和の段落と exp(ǧ(ε)) > 0 の段落を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した。本文でこの主張を引く箇所は射影の等式と ǧ の定義だけを使うため。Step 4 の鎖の後に、im Q̌_ε の 0 でない元が固有ベクトルであることを def_eigenvector で結ぶ一文を足した（もとは退避した直和の段落の中で述べていた）。",
+        "2026-12-05: 代表の承認で、主張の「(5) より V̌' は対角化可能で、固有値は重複度を込めて exp(ǧ(ε)) で尽くされる。とくに固有値はすべて正の実数」と「固有値がすべて相異なることは主張しない」の段落、証明の直和の段落と exp(ǧ(ε)) > 0 の段落を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した。本文でこの主張を引く箇所は射影の等式と ǧ の定義だけを使うため。Step 4 の鎖の後に、im Q̌_ε の 0 でない元が固有ベクトルであることを def_eigenvector で結ぶ一文を足した（もとは退避した直和の段落の中で述べていた）。",
         "009 章の eigenvalues_of_Vprime の半整数運動量版。重複度 2^{M-m} が m = M により 1 になる。",
         "V̌' Q̌_ε = Q̌_ε V̌' = e^{ǧ(ε)} Q̌_ε の「左から掛ける形」（Step 3'）を明示してある。max_eigenvalue_of_V_plus_simple (3) がこの形を使うため（Lean 側は Ising2D.CheckFermiSetup.Qproj_mul_Vprime / Ising2D.Qproj_mul_VPlus）。根拠は X̌ と Q̌_ε の可換性で、これは check_joint_eigenspace_decomposition (3) の両側版から従う。",
         "「固有値がすべて相異なるわけではない」ことは一次情報で確認した（sagemath/check/050_claim_even_sector_eigenvalues/check_03。M=2..5・6 組の (K1,K2) で、相異なる ε が同じ固有値を与える隣接ペアが 144 件現れる）。本文でも相異なるとは主張していない。",
@@ -6649,7 +6649,7 @@ x &= Ix
     conversion: {
       status: "added",
       notes: [
-        "2026-12-05: 代表の承認（Slack）で、(1) の「V^{(+)} は対角化可能」と (2) の「Λ̌_ε > 0」「固有値はどれも正の実数」、証明の「対角化可能性と本数」「(2) 正値性」の段落を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した。本文でこの定理を引く箇所は (1) の射影の等式と (2) の Λ̌_max・Λ̌_min の式と大小だけを使うため。(1) の「固有値はどれもある (Λ̌_ε)_ℂ に等しい」とその証明は本文に残した。max_eigenvalue_of_V_plus_simple (1) と eigenvector_of_max_eigenvalue の章が Λ̌_max を「V^{(+)} の最大固有値」と呼ぶのは、これと (2) の大小があって成り立つため。大小の比較の段落が引いていた「(2) の正値性の前置きの a > 0」は、(1) の a の置き方（所属は def_second_transfer_matrix_prefactor）を引く形にした。",
+        "2026-12-05: 代表の承認で、(1) の「V^{(+)} は対角化可能」と (2) の「Λ̌_ε > 0」「固有値はどれも正の実数」、証明の「対角化可能性と本数」「(2) 正値性」の段落を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した。本文でこの定理を引く箇所は (1) の射影の等式と (2) の Λ̌_max・Λ̌_min の式と大小だけを使うため。(1) の「固有値はどれもある (Λ̌_ε)_ℂ に等しい」とその証明は本文に残した。max_eigenvalue_of_V_plus_simple (1) と eigenvector_of_max_eigenvalue の章が Λ̌_max を「V^{(+)} の最大固有値」と呼ぶのは、これと (2) の大小があって成り立つため。大小の比較の段落が引いていた「(2) の正値性の前置きの a > 0」は、(1) の a の置き方（所属は def_second_transfer_matrix_prefactor）を引く形にした。",
         "009 章の eigenvalues_of_V の (+) セクター版。重複度が 2^{M-m} から 1 に、和の範囲が I から {1,…,M} に変わる。γ(θ~_μ) > 0 が狭義なので、大小比較も狭義になる（009 章では ≥ しか言えなかった）。",
         "式変形の書き方の統一（2026-09-04）。式変形の直後に置いていた「第 2 行で用いた」の参照を、定数 c の決定を使う行末の (∵ …) の blkref へ移した。内容・式変形・根拠・参照は変えていない。",
         "数値検証: sagemath/check/050_claim_even_sector_eigenvalues/check_06（M=2,3,4,5・6 組の (K_1,K_2) で、V^{(+)} の 2^M 個の固有値全体が {Λ̌_ε} と相対誤差 9.0e-12 以下で一致。V^{(+)} は行列指数関数から直接構成しており、証明の経路とは独立）。",

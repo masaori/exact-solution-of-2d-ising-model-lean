@@ -33,7 +33,7 @@ import type { Label } from "../schema.ts";
 // 理由: Z_Y_generate_algebra は kronecker_family_of_spanning_family_spans を、Z_Y_linearly_independent は
 // kronecker_family_of_independent_family_is_independent を直接引くようになり、(2) を引く箇所が本文に無くなった。
 
-// 2026-12-05 に、代表の承認（Slack）で、check_joint_eigenspace_decomposition の (5)（直和性）と証明の Step 5、
+// 2026-12-05 に、代表の承認で、check_joint_eigenspace_decomposition の (5)（直和性）と証明の Step 5、
 // eigenvalues_of_check_Vprime の「V̌' は対角化可能で、固有値は重複度を込めて exp(ǧ(ε)) で尽くされ、すべて正の実数」と証明の最後の 2 段落、
 // eigenvalues_of_V_plus の (1) の「V^{(+)} は対角化可能」と (2) の「Λ̌_ε > 0」「固有値はどれも正の実数」と
 // その証明の段落を足した。理由: 本文で 3 つの主張を引く箇所は、射影の等式 V̌'Q̌_ε = Q̌_εV̌' = exp(ǧ(ε))Q̌_ε・V^{(+)}Q̌_ε = Q̌_εV^{(+)} = Λ̌_εQ̌_ε、
