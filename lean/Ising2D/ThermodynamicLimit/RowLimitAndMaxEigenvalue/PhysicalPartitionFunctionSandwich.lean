@@ -76,7 +76,7 @@
 | 可逆性: `W = (BV_2)B ∈ R^×` の 2 行（`def_symmetrized_transfer_matrix`、`def_invertible_elements_of_R` (ii)（`g_1 → BV_2`, `g_2 → B`）） | `physicalSymTransferC_isUnit` |
 | `trace_power_upper_bound` を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの（`W` の実対称性は `W_is_real_symmetric_positive_definite`、`rayleigh_bounds_operator_norm` が要る `W_ℝ` の対称性・正定値性は `W_real_is_symmetric`・`W_real_is_positive_definite`） | `trace_power_upper_bound_physical`（一般の `W` の具体版は `ClaimTracePowerUpperBound.lean` の `trace_power_upper_bound`） |
 | `moment_log_convexity` を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの（`W` の実対称性は `W_is_real_symmetric_positive_definite`、`W_ℝ` の対称性・正定値性は `W_real_is_symmetric`・`W_real_is_positive_definite`） | `moment_log_convexity_physical`（一般の `W` の具体版は `ClaimMomentLogConvexity.lean` の `moment_log_convexity`） |
-| `trace_power_sandwich` を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの（仮定の渡し方は上の 2 行と同じ） | `trace_power_sandwich_physical`（一般の `W` の具体版は `ClaimTracePowerSandwich.lean` の `trace_power_sandwich`） |
+| `trace_power_sandwich` を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの（下側は【上限への移行】、上側は `trace_power_upper_bound`） | `trace_power_sandwich_physical` |
 | `partition_function_sandwich`（準備の `Z(K_1,K_2) = T`（`T := Σ_k ((W_ℝ)^{N_row})_kk`）→ `trace_power_sandwich` の両側の評価を `n = N_row` に適用） | `partition_function_sandwich_physical` |
 
 - Step 3 の `scalar_multiple_factors_out_of_right_factor`・`scalar_multiple_factors_out_of_left_factor` は、添字が `Conf M` の行列なので
@@ -124,6 +124,7 @@ import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimIHPauliForm
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.PhysicalSymTransferBridge
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionSymmetrizedTransferMatrix
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimTracePowerSandwich
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowPositiveDefiniteCongruenceRealMultipleAndTrace
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealMultipleOfHermitianIsHermitian
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimTensorPowExpOfNegativeIsLeftInverse
@@ -721,10 +722,21 @@ theorem partition_function_eq_sum_diag_W_real_pow {K1 K2 : ℝ} (hK1 : 0 < K1) (
           (physicalSymTransferC_hasRealEntries K1 hK2)) ^ Nrow) k k : ℝ) : ℂ) :=
         trace_of_W_power_via_W_real K1 hK2 Nrow                               -- `trace_of_W_power_via_W_real`（`q → N_row`）
 
-/-- **人手 `trace_power_sandwich`（本文の具体的な `W` について）**: `n ≥ 1` について
-`c(M_col)^n ≤ Σ_k ((W_ℝ)^n)_kk ≤ 2^{M_col} c(M_col)^n`（`W_ℝ := ϱ(W)`、`def_W_real`）。一般の `W` の具体版 `trace_power_sandwich`
-（`ClaimTracePowerSandwich.lean`）に、`W_is_real_symmetric_positive_definite`（実対称性、`physicalSymTransferC_isRealSymmetric`）と
+/-- **人手 `trace_power_upper_bound`（本文の具体的な `W` について）**: `n ≥ 1` について
+`Σ_k ((W_ℝ)^n)_kk ≤ 2^{M_col} c(M_col)^n`（`W_ℝ := ϱ(W)`、`def_W_real`）。一般の `W` の具体版 `trace_power_upper_bound` に、
+`W_is_real_symmetric_positive_definite`（実対称性、`physicalSymTransferC_isRealSymmetric`）と、`rayleigh_bounds_operator_norm` が要る
 `W_real_is_symmetric`・`W_real_is_positive_definite` を渡す。 -/
+theorem trace_power_upper_bound_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {n : ℕ} (hn : 1 ≤ n) :
+    ∑ k, ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+        (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n) k k
+      ≤ 2 ^ M * rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n :=
+  trace_power_upper_bound (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2)
+    (W_real_is_symmetric K1 hK2) (W_real_is_positive_definite K1 hK2) hn
+
+/-- **人手 `trace_power_sandwich`（本文の具体的な `W` について）**: `n ≥ 1` について
+`c(M_col)^n ≤ Σ_k ((W_ℝ)^n)_kk ≤ 2^{M_col} c(M_col)^n`（`W_ℝ := ϱ(W)`、`def_W_real`）。
+下側は本文の【上限への移行】、上側は `trace_power_upper_bound` を直接引く。 -/
 theorem trace_power_sandwich_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {n : ℕ} (hn : 1 ≤ n) :
     rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
         (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n
@@ -733,9 +745,14 @@ theorem trace_power_sandwich_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {n : 
       ∧ ∑ k, ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
           (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n) k k
         ≤ 2 ^ M * rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n :=
-  trace_power_sandwich (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2)
-    (W_real_is_symmetric K1 hK2) (W_real_is_positive_definite K1 hK2) hn
+          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n := by
+  have hcard : 1 ≤ Fintype.card (Conf M) := by
+    rw [card_conf_nat]
+    exact power_of_two_in_integers_is_at_least_one M
+  exact ⟨rayleighSup_pow_le_trace_of_power (physicalSymTransferC M K1 K2)
+      (physicalSymTransferC_isRealSymmetric K1 hK2)
+      (W_real_is_symmetric K1 hK2) (W_real_is_positive_definite K1 hK2) hcard hn,
+    trace_power_upper_bound_physical K1 hK2 hn⟩
 
 /-- **人手 `partition_function_sandwich`（具体的な `Z(K_1,K_2)` と具体的な `W` について）**:
 `c(M_col)^{N_row} ≤ Z(K_1,K_2) ≤ 2^{M_col} c(M_col)^{N_row}`（`ℝ` の順序）、`c(M_col) := sup{x^⊤W_ℝx | ‖x‖ = 1}`。
@@ -760,18 +777,6 @@ theorem partition_function_sandwich_physical {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
   · calc partitionFunction Nrow M K1 K2
         = ∑ k, (WR ^ Nrow) k k := hZT                                              -- 準備
       _ ≤ 2 ^ M * rayleighSup WR ^ Nrow := h.2                                     -- `trace_power_sandwich`（`n → N_row`）の右の不等式
-
-/-- **人手 `trace_power_upper_bound`（本文の具体的な `W` について）**: `n ≥ 1` について
-`Σ_k ((W_ℝ)^n)_kk ≤ 2^{M_col} c(M_col)^n`（`W_ℝ := ϱ(W)`、`def_W_real`）。一般の `W` の具体版 `trace_power_upper_bound` に、
-`W_is_real_symmetric_positive_definite`（実対称性、`physicalSymTransferC_isRealSymmetric`）と、`rayleigh_bounds_operator_norm` が要る
-`W_real_is_symmetric`・`W_real_is_positive_definite` を渡す。 -/
-theorem trace_power_upper_bound_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {n : ℕ} (hn : 1 ≤ n) :
-    ∑ k, ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-        (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n) k k
-      ≤ 2 ^ M * rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n :=
-  trace_power_upper_bound (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2)
-    (W_real_is_symmetric K1 hK2) (W_real_is_positive_definite K1 hK2) hn
 
 /-- **人手 `moment_log_convexity`** を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの:
 単位ベクトル `x` について、すべての `k ≥ 0` で `m_k > 0`、すべての `k ≥ 1` で `m_k^2 ≤ m_{k-1}m_{k+1}`（`m_k := x^⊤(W_ℝ)^kx`）。 -/

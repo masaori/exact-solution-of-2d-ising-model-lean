@@ -1049,7 +1049,6 @@ targets=(
   Ising2D.pow_pred_pos_of_pos
   Ising2D.trace_of_power_pos
   Ising2D.rayleighSup_pow_le_trace_of_power
-  Ising2D.trace_power_sandwich
   Ising2D.trace_power_sandwich_physical
   Ising2D.symTransfer
   Ising2D.open_product_pow

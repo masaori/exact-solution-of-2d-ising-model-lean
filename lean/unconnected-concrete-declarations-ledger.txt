@@ -448,8 +448,6 @@ Ising2D.physicalV1halfR_mul_self_map
 Ising2D.product_of_two_finite_products_of_matrices
 Ising2D.rayleighSup_nonneg
 Ising2D.real_exp_le_exp_of_le
-Ising2D.real_inclusion_inv
-Ising2D.real_inclusion_ne_zero
 Ising2D.real_zero_divided_is_zero
 Ising2D.riemann_sum_to_integral_indep_delta
 Ising2D.scalar_identity_commutes
@@ -491,7 +489,6 @@ Ising2D.thetaTilde_sub
 Ising2D.trace_add_matrix
 Ising2D.trace_binaryWordMatrixSum
 Ising2D.trace_of_scalar_multiple
-Ising2D.trace_power_upper_bound_physical
 Ising2D.two_real_inclusion_sub_one
 Ising2D.vPlusDataOf_C
 Ising2D.vPlusDataOf_eta_univ_eq_one

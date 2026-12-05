@@ -26,12 +26,12 @@
 | 同じ段の `δ < c` の 7 行 | `rayleighSup_pow_le_trace_of_power` の `δ` の `calc` の 7 段 |
 | 同じ段の「`r` は `𝓡` の上界でない」 | 同じ定理の `exists_lt_of_lt_csSup` |
 | 同じ段の `T > T` の 6 行 | 同じ定理の最後の `calc` の 6 段 |
-| 主張（上からの評価 `trace_power_upper_bound` と合わせる） | `trace_power_sandwich` |
+| 主張（上からの評価 `trace_power_upper_bound` と合わせる） | `trace_power_sandwich_physical` |
 
 - 人手の `W ∈ Mat(d,ℂ)` は Lean の `W : TensorPow M`（添字 `Conf M`。`d = 2_ℤ^M` に当たるのは `ℕ` の等式 `card_conf_nat`、`d ∈ ℤ_{≥1}` は人手 `power_of_two_in_integers_is_at_least_one`）である。兄弟の具体版と同じく一般の `W` で述べ、
   人手が引く主張を仮定に置く: `hW` は `W_is_real_symmetric_positive_definite` の実対称性、`hWRsymm`・`hpd` は
   `W_real_is_symmetric`・`W_real_is_positive_definite`。本文の `W` への当てはめは `PhysicalPartitionFunctionSandwich.lean` の
-  `trace_power_sandwich_physical`。
+  `trace_power_sandwich_physical`。行列の大きさの正値性は、本文の `power_of_two_in_integers_is_at_least_one` から渡す。
 - 人手の `W_ℝ = ϱ(W)` は `realMatrixOfRealEntries W hW.1`、`c := c(M_col)` は `rayleighSup W_ℝ`、`𝓡` は `rayleighSet W_ℝ`、
   `T := Σ_k ((W_ℝ)^n)_kk` は `∑ k, (W_ℝ ^ n) k k` である。
 - 人手の `e_1` は Lean の `Pi.single i 1`（`i` は値がすべて `0` の配位）である。
@@ -45,7 +45,6 @@
   `def_rayleigh_sup` の上限と同じものである）。
 -/
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimTracePowerSandwichUnitVectorBound
-import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimTracePowerUpperBound
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfRealNumber
 
 set_option linter.unusedSectionVars false
@@ -128,10 +127,11 @@ theorem trace_of_power_pos (n : ℕ) : 0 < ∑ k, (realMatrixOfRealEntries W hW.
         moment_le_trace_of_power W hW hWRsymm hpd he n                      -- 【単位ベクトルでの評価】の `m_n ≤ T`
 
 /-- **人手【上限への移行】**: `n ≥ 1` について `c^n ≤ T`（`c := c(M_col)`、`T := Σ_k ((W_ℝ)^n)_kk`）を背理法で示す。 -/
-theorem rayleighSup_pow_le_trace_of_power {n : ℕ} (hn : 1 ≤ n) :
+theorem rayleighSup_pow_le_trace_of_power (hcard : 1 ≤ Fintype.card (Conf M))
+    {n : ℕ} (hn : 1 ≤ n) :
     rayleighSup (realMatrixOfRealEntries W hW.1) ^ n
       ≤ ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k := by
-  haveI : Nonempty (Conf M) := ⟨fun _ => 0⟩
+  haveI : Nonempty (Conf M) := Fintype.card_pos_iff.mp (by omega)
   set WR := realMatrixOfRealEntries W hW.1 with hWR
   set c := rayleighSup WR with hcdef
   set T := ∑ k, (WR ^ n) k k with hT
@@ -180,16 +180,6 @@ theorem rayleighSup_pow_le_trace_of_power {n : ℕ} (hn : 1 ≤ n) :
                                                                             -- `δ` の定義と `n c^{n-1}(n c^{n-1})^{-1} = 1`
       _ = T := by ring                                                      -- `ℝ` の加法
   exact lt_irrefl T hTT                                                     -- `T > T` で矛盾
-
-/-- **仮定 `hW`・`hWRsymm`・`hpd` を持つ任意の `W` についての一般形**（人手 `trace_power_sandwich`。本文の `W` の版は `trace_power_sandwich_physical`）: `n ≥ 1` について `c(M_col)^n ≤ Σ_k ((W_ℝ)^n)_kk ≤ 2^{M_col} c(M_col)^n`。
-下からの評価は【上限への移行】、上からの評価は `trace_power_upper_bound`。 -/
-theorem trace_power_sandwich {n : ℕ} (hn : 1 ≤ n) :
-    rayleighSup (realMatrixOfRealEntries W hW.1) ^ n
-        ≤ ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k
-      ∧ ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k
-        ≤ 2 ^ M * rayleighSup (realMatrixOfRealEntries W hW.1) ^ n :=
-  ⟨rayleighSup_pow_le_trace_of_power W hW hWRsymm hpd hn,                  -- 【上限への移行】の `c^n ≤ T`
-    trace_power_upper_bound W hW hWRsymm hpd hn⟩                            -- `trace_power_upper_bound` の `T ≤ 2^{M_col}c^n`
 
 end General
 
