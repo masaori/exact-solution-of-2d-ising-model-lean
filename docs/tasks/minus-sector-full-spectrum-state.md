@@ -1,4 +1,4 @@
-# (−) セクターの対角化と転送行列の全固有値 状態台帳
+# Kaufman・SML の方法との対応の段 状態台帳
 
 Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runbook.md)。
 **Lean の点検の直し（lean-end-to-end-runbook のゴールライン）が済むまで、どの行にも手を付けない。**
@@ -51,4 +51,4 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
   行の分け方と依存は変えていない。
 - 2026-12-05: 代表の指示で、この段の後に本文の英訳の段（[english-translation-runbook.md](english-translation-runbook.md)）を置いた。この段の行は変えていない。
 - 2026-12-05: 本文の行は `npm run check` を通すことが要るが、論文の道具はこのリポジトリ単体の作業ツリーでは動かない（CLAUDE.md「共通ツール」）。
-  それを直す英訳の段の行「英道具1」が (−) セクターの段の完了を待っていて、二つの段が互いに待ち合うので、その行をこの表の先頭の行「道具1」へ移した。
+  それを直す英訳の段の行「英道具1」が Kaufman・SML の段の完了を待っていて、二つの段が互いに待ち合うので、その行をこの表の先頭の行「道具1」へ移した。

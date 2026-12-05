@@ -1,29 +1,29 @@
 # 本文の英訳 状態台帳
 
 Runbook: [english-translation-runbook.md](english-translation-runbook.md)。
-**(−) セクターと全固有値の段（minus-sector-full-spectrum-runbook のゴールライン）が済むまで、どの行にも手を付けない。**
+**Kaufman・SML の段（minus-sector-full-spectrum-runbook のゴールライン）が済むまで、どの行にも手を付けない。**
 
 ## 次の一歩
 
 各連続実行は、列「受け持ち」が自分の行のうち、依存が全て済んだ一番上の行を進める。済んだ行は「状態」を「済み」にし、記録に一行書く。
-訳の行の字数は、計画した時点の `content/` のかな・漢字の数である（(−) セクターの段が足す 3 章は含まない）。
+訳の行の字数は、計画した時点の `content/` のかな・漢字の数である（Kaufman・SML の段が足す 3 章は含まない）。
 
 | 行 | 中身 | 依存 | 受け持ち | 主に触るファイル | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| 英道具1 | (−) セクターの段の状態台帳の先頭の行「道具1」へ移した（本文の行の `npm run check` に要るため） | — | — | — | 移した |
-| 英用語 | 用語集（ゴールラインの 2） | (−) セクターの段の完了 | codex | `structured-latex/content-en/glossary.md`（新） | 未着手 |
-| 英道具2 | 対応の検査 `tools/verify-translation.ts` と `npm run check` への追加、`build-latex.ts` の英語版の指定（ゴールラインの 4・5 の道具） | (−) セクターの段の完了 | 並列 | `structured-latex/tools/`、`structured-latex/package.json` | 未着手 |
+| 英道具1 | Kaufman・SML の段の状態台帳の先頭の行「道具1」へ移した（本文の行の `npm run check` に要るため） | — | — | — | 移した |
+| 英用語 | 用語集（ゴールラインの 2） | Kaufman・SML の段の完了 | codex | `structured-latex/content-en/glossary.md`（新） | 未着手 |
+| 英道具2 | 対応の検査 `tools/verify-translation.ts` と `npm run check` への追加、`build-latex.ts` の英語版の指定（ゴールラインの 4・5 の道具） | Kaufman・SML の段の完了 | 並列 | `structured-latex/tools/`、`structured-latex/package.json` | 未着手 |
 | 英訳A | `000_calculation_formulae_*` の 5 ファイル（約 7.0 万字） | 英用語・英道具2 | 主経路 | `content-en/000_calculation_formulae_*.ts`（新） | 未着手 |
 | 英訳B | `002`〜`020` の番号の付いた 10 ファイル（約 9.1 万字） | 英用語・英道具2 | 並列 | `content-en/0[0-2][0-9]_*.ts` のうち `000_` 以外（新） | 未着手 |
 | 英訳C | `chapter_organization.ts`、`eigenvalue_problem_diagonalization_and_exponential_form.ts`、`eigenvalue_problem_reduction_to_A_theta.ts`（約 6.6 万字） | 英用語・英道具2 | 主経路 | 同名の `content-en/` のファイル（新） | 未着手 |
 | 英訳D | `eigenvalue_problem_eigenvalues_of_V_plus.ts`、`eigenvalue_problem_eigenvector_of_max_eigenvalue.ts`、`partition_function_*` の 2 ファイル（約 6.8 万字） | 英用語・英道具2 | codex | 同名の `content-en/` のファイル（新） | 未着手 |
-| 英訳E | `thermodynamic_limit_*` の 2 ファイル、`critical_point_and_log_divergence.ts`（約 5.1 万字）と、(−) セクターの段が足す 3 章 | 英用語・英道具2 | 並列 | 同名の `content-en/` のファイル（新） | 未着手 |
+| 英訳E | `thermodynamic_limit_*` の 2 ファイル、`critical_point_and_log_divergence.ts`（約 5.1 万字）と、Kaufman・SML の段が足す 3 章 | 英用語・英道具2 | 並列 | 同名の `content-en/` のファイル（新） | 未着手 |
 | 英PDF | 英語版の PDF を組み、通しで読んで直す。`publication/README.md` に英語版の PDF を足す（ゴールラインの 5・7） | 英訳A〜E | 主経路 | `content-en/`、`publication/` | 未着手 |
 
 ## 依存の図
 
 ```
-(−) セクターの段の完了 ─┬─ 英道具2 ─────────┐
+Kaufman・SML の段の完了 ─┬─ 英道具2 ─────────┐
                          └─ 英用語 ──────────────┴─ 英訳A〜E（並行）── 英PDF
 ```
 
@@ -32,4 +32,4 @@ Runbook: [english-translation-runbook.md](english-translation-runbook.md)。
 - 2026-12-05: 代表の指示（「全文を英語に翻訳する必要もあったので、英語版の記述を、その後に計画しておいて」「リーンとカウフマンの件が終わってからで良い」）で段を計画した。
 - 2026-12-05: 代表の指示で、論文の道具をこのリポジトリへ写すのをやめ、masaori/structured-latex として単体のリポジトリへ切り出すことにした。切り出しは repository-map が受け持つ。英道具1 はその版を読む形に変える行にした。
 - 2026-12-05: 11/20 の版の本文では、`npm run build:pdf` が組めない文字 22 件で落ちる（主張の見出しの `⊤` 10 件・`ℝ` 7 件と、`。` 4 件・`、` 1 件。`tools/build-latex.ts` の検査「PDF に組めない文字がある」）。masaori/math の部品を一時的に写して確かめた。英道具1 で `build:pdf` を通すときに直す。
-- 2026-12-05: (−) セクターの段の本文の行が `npm run check` を要し、英道具1 を待つと二つの段が互いに待ち合うので、英道具1 を (−) セクターの段の状態台帳の先頭の行「道具1」へ移した。英道具2 は (−) セクターの段の完了（道具1 を含む）を待つ。
+- 2026-12-05: Kaufman・SML の段の本文の行が `npm run check` を要し、英道具1 を待つと二つの段が互いに待ち合うので、英道具1 を Kaufman・SML の段の状態台帳の先頭の行「道具1」へ移した。英道具2 は Kaufman・SML の段の完了（道具1 を含む）を待つ。
