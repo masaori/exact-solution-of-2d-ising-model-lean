@@ -11,7 +11,8 @@
 * `Ising2D/NecSuf/ExpEigenvector.lean` — Step 3〜6（`ad X` の固有ベクトルは
   `exp` 共役の固有ベクトル）
 
-本ファイルの具体版は**両方の特殊化として導出している**。
+本ファイルの具体版は、Step 1・2 に `NecSuf/FermionLadder.lean` を用い、
+Step 3〜6 を人手証明の順に行列の計算で示す。
 
 ## 人手証明の Step との対応
 
@@ -21,16 +22,12 @@
 | Step 1' | `NecSuf.lie_creAnn_ann`（`hee`, `hde` を与えて適用） |
 | 準備 5 と Step 2 | `lie_checkX_checkPsiDag` |
 | 準備 5 と Step 2' | `lie_checkX_checkPsi` |
-| Step 3〜6（一般の `W`, `c`） | `matExp_conj_eigen`（必要十分版 `NecSuf.exp_conj_of_lie_eigen` の特殊化。論法は人手証明と異なる。下の注記） |
+| Step 3〜6（一般の `W`, `c`） | `matExp_conj_eigen` の移項・冪の帰納法・部分和の極限・指数の積公式 |
 | 結論（`W → ψ̌`, `c → ±γ` の当てはめ） | `TCheckVprime_checkPsiDag` / `TCheckVprime_checkPsi` |
 
-人手証明が Step 3（移項）・Step 4（帰納法）・Step 5（部分和の極限）・Step 6（`exp` の積公式）と
-`[X̌, W] = cW` を満たす一般の `W`, `c` について書いているところは、008 章で用意した `exp` 共役の級数展開
-（`Ising2D/NecSuf/ExpConjugation.lean`）の **1 次元不変部分空間への退化**であり、
-新しい解析は要らなかった。
-**この部分は人手証明と 1 対 1 ではない**: 人手証明は移項・帰納法・部分和の極限・`theorem_exp_product` の
-順に進むが、`matExp_conj_eigen` は `exp_conj_two_dim_z` を `z = y = a` で使い `cosh + sinh = exp` で閉じる別の論法である
-（README の具体版の 1 対 1 要件を満たすには、帰納法・部分和・積公式の具体版を足す必要がある）。
+`matExp_conj_eigen` の極限は `matExp_hasSum`、積公式は
+`NormedSpace.exp_add_of_commute` で読む。指数関数の級数の収束と積公式の解析部分は
+本文の `def_exp` と `theorem_exp_product` に対応する。
 
 ## 015 章への依存（**仮定として受け取る**）
 
@@ -41,8 +38,8 @@
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckVprime
 import Ising2D.NecSuf.FermionLadder
-import Ising2D.NecSuf.ExpEigenvector
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTgAndTV
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
 
 namespace Ising2D
 
@@ -52,17 +49,64 @@ variable {M : ℕ}
 
 /-! ## Step 3〜6: `ad X` の固有ベクトルは `exp` 共役の固有ベクトル（具体版） -/
 
-open scoped Matrix.Norms.Operator in
-/-- 必要十分版 `NecSuf.exp_conj_of_lie_eigen` の特殊化（`l^∞` 作用素ノルムの文脈での版）。 -/
-private theorem matExp_conj_eigen_aux {X a : TensorPow M} {c : ℂ} (h : X * a - a * X = c • a) :
-    NormedSpace.exp X * a * NormedSpace.exp (-X) = Complex.exp c • a :=
-  NecSuf.exp_conj_of_lie_eigen h
-
 set_option backward.isDefEq.respectTransparency false in
 /-- **人手証明の Step 3〜6（一般の `W`, `c`）の具体版**: `[X, a] = c a ⟹ exp(X) a exp(-X) = e^c a`。 -/
 theorem matExp_conj_eigen {X a : TensorPow M} {c : ℂ} (h : X * a - a * X = c • a) :
-    matExp X * a * matExp (-X) = Complex.exp c • a :=
-  matExp_conj_eigen_aux h
+    matExp X * a * matExp (-X) = Complex.exp c • a := by
+  letI : NormedRing (TensorPow M) := Matrix.frobeniusNormedRing
+  letI : NormedAlgebra ℂ (TensorPow M) := Matrix.frobeniusNormedAlgebra
+  let Y : TensorPow M := X + c • 1
+  -- Step 3: 交換子の等式を `Xa = a(X + cI)` に移項する。
+  have hmove : X * a = a * Y := by
+    dsimp [Y]
+    rw [mul_add, mul_smul_matrix_tensorPow, mul_one]
+    calc
+      X * a = a * X + (X * a - a * X) := by abel
+      _ = a * X + c • a := by rw [h]
+  -- Step 4: 同じ等式を冪について帰納する。
+  have hpow : ∀ n : ℕ, X ^ n * a = a * Y ^ n := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+        calc
+          X ^ (n + 1) * a = X ^ n * (X * a) := by rw [pow_succ, mul_assoc]
+          _ = X ^ n * (a * Y) := by rw [hmove]
+          _ = (X ^ n * a) * Y := by rw [mul_assoc]
+          _ = (a * Y ^ n) * Y := by rw [ih]
+          _ = a * Y ^ (n + 1) := by rw [mul_assoc, pow_succ]
+  -- Step 5: 部分和の等式とその両辺の極限。
+  have hpartial (N : ℕ) :
+      (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a =
+        a * (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n) := by
+    rw [Finset.sum_mul, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro n _
+    rw [smul_mul_matrix_tensorPow, mul_smul_matrix_tensorPow, hpow]
+  have hX := (matExp_hasSum X).tendsto_sum_nat
+  have hY := (matExp_hasSum Y).tendsto_sum_nat
+  have hlimX := hX.mul_const a
+  have hlimY := hY.const_mul a
+  have hseries : matExp X * a = a * matExp Y := by
+    apply tendsto_nhds_unique hlimX
+    exact hlimY.congr' (Filter.Eventually.of_forall fun N => (hpartial N).symm)
+  -- Step 6: 可換な二つの指数を積にまとめ、スカラー行列の指数を読む。
+  have hscalar : matExp (c • (1 : TensorPow M)) = Complex.exp c • (1 : TensorPow M) := by
+    rw [show c • (1 : TensorPow M) = Matrix.diagonal (fun _ => c) by
+      simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) c)]
+    rw [matExp_diagonal]
+    simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) (Complex.exp c)).symm
+  have hcomm : Commute Y (-X) := by
+    dsimp [Y]
+    simp [Commute, SemiconjBy, add_mul, mul_add]
+  calc
+    matExp X * a * matExp (-X) = a * (matExp Y * matExp (-X)) := by rw [hseries, mul_assoc]
+    _ = a * matExp (Y + -X) := by
+      congr 1
+      exact (Matrix.exp_add_of_commute Y (-X) hcomm).symm
+    _ = a * matExp (c • (1 : TensorPow M)) := by simp [Y, add_assoc]
+    _ = a * (Complex.exp c • (1 : TensorPow M)) := by rw [hscalar]
+    _ = Complex.exp c • a := by rw [mul_smul_matrix_tensorPow, mul_one]
 
 /-! ## Step 2 / Step 2': `X̌` との交換子 -/
 

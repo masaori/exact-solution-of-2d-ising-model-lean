@@ -100,7 +100,6 @@ DEP	concrete	Ising2D.idempotent_sq_eq_mul_self
 DEP	concrete	Ising2D.idempotent_sub_mem_ker
 DEP	concrete	Ising2D.lie_checkX_checkPsi
 DEP	concrete	Ising2D.lie_checkX_checkPsiDag
-DEP	concrete	Ising2D.matExp_conj_eigen_aux
 DEP	concrete	Ising2D.matExp_conj_two_dim_y
 DEP	concrete	Ising2D.matExp_conj_two_dim_y_aux
 DEP	concrete	Ising2D.matExp_conj_two_dim_z

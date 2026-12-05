@@ -236,9 +236,6 @@ GT	Ising2D.matDim_eq_finrank	LinearIndependent
 GT	Ising2D.matDim_eq_finrank	Module.Basis
 GT	Ising2D.matDim_eq_finrank	Module.finrank
 GT	Ising2D.matDim_eq_finrank	Submodule
-GT	Ising2D.matExp_conj_eigen_aux	FiniteDimensional
-GT	Ising2D.matExp_conj_eigen_aux	Module.Finite
-GT	Ising2D.matExp_conj_eigen_aux	Module.Free
 GT	Ising2D.matExp_hasSum	FiniteDimensional
 GT	Ising2D.matExp_hasSum	Module.Finite
 GT	Ising2D.matExp_hasSum	Module.Free
