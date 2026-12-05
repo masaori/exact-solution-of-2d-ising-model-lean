@@ -816,7 +816,7 @@ C_-B_-
   },
   {
     id: "note_linear_space_general_001_theorem_tensor_product_basis_kronecker_family_of_basis_unused_by_chapter_goals",
-    targets: ["tensor_basis", "kronecker_family_of_spanning_family_spans", "kronecker_family_of_independent_family_is_independent"],
+    targets: ["tensor_basis", "kronecker_family_of_spanning_family_spans"],
     title: { tex: String.raw`\mathrm{Mat}(2,\mathbb{C})\text{ の一般の基底のクロネッカー積の族は }\mathrm{Mat}(2^M,\mathbb{C})\text{ の基底である}` },
     origin: { path: "_old/typst/parts/002_線型空間の一般論/000_theorem_テンソル積の基底は基底のテンソル積.typ", ordinal: 1 },
     body: [
@@ -889,7 +889,7 @@ C_-B_-
         " は ",
         math(String.raw`\mathrm{Mat}(2^M,\mathbb{C})`),
         " を張り、",
-        ref("kronecker_family_of_independent_family_is_independent"),
+        "線型独立な族のクロネッカー積の族は線型独立",
         " より ",
         math(String.raw`(F_q)_{q\in\{1,\dots,N\}}`),
         " は線型独立である。張り、かつ線型独立なので、",
@@ -918,14 +918,1610 @@ C_-B_-
         " は張ることだけを使うので ",
         ref("kronecker_family_of_spanning_family_spans"),
         " を、",
-        ref("Z_Y_linearly_independent"),
+        "Z_m, Y_m の線型独立性",
         " は線型独立であることだけを使うので ",
-        ref("kronecker_family_of_independent_family_is_independent"),
+        "線型独立な族のクロネッカー積の族は線型独立",
         " を直接引くようになり、(2) は本文のどこからも引かれない。本文へ戻すなら、この主張文と Step 3 をそのまま ",
         ref("tensor_basis"),
-        " へ戻せばよい（Step 3 が引く二つの主張は本文にある）。Lean の形式化は ",
+        " へ戻せばよい（張る側の主張は本文にあり、線型独立の側はこの参照用ノートにある）。Lean の形式化は ",
         math(String.raw`\texttt{Ising2D.tensor\_basis\_kronecker\_family\_of\_basis}`),
         "（lean/Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/TheoremTensorBasisKroneckerFamilyOfBasis.lean）にある。",
+      ]),
+    ],
+  },
+  {
+    id: "note_linear_space_general_claim_kronecker_family_of_independent_family_is_independent_unused_by_chapter_goals",
+    targets: ["kronecker_family_of_spanning_family_spans"],
+    title: { text: "線型独立な族のクロネッカー積の族は線型独立" },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/002_linear_space_general.ts の主張ブロック linear_space_general_claim_kronecker_family_of_independent_family_is_independent。labels: kronecker_family_of_independent_family_is_independent。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`M \in \mathbb{Z}_{\geq 1}`),
+        " とし、記号は ",
+        ref("def_kronecker"),
+        " のものとする。",
+        math(String.raw`b_1,b_2,b_3,b_4 \in \mathrm{Mat}(2,\mathbb{C})`),
+        " は ",
+        math(String.raw`\mathbb{C}`),
+        " 上線型独立、すなわち ",
+        math(String.raw`c_1,c_2,c_3,c_4 \in \mathbb{C}`),
+        " が ",
+        math(String.raw`\sum_{a=1}^{4} c_a b_a = O`),
+        " を満たすならば ",
+        math(String.raw`c_1 = c_2 = c_3 = c_4 = 0_{\mathbb{C}}`),
+        " であるとする。",
+        math(String.raw`\mathcal{P} := \{1,2,3,4\}^M`),
+        "、",
+        math(String.raw`N := 4^M`),
+        " とし、",
+        math(String.raw`\pi : \{1,\dots,N\} \to \mathcal{P}`),
+        " を任意の全単射として ",
+        math(String.raw`\pi(q) = (\pi(q)_1,\dots,\pi(q)_M)`),
+        " と書き",
+      ]),
+      displayMath(
+        String.raw`F_q := b_{\pi(q)_1}\boxtimes\cdots\boxtimes b_{\pi(q)_M} \in \mathrm{Mat}(2^M,\mathbb{C}) \qquad (q \in \{1,\dots,N\})`,
+      ),
+      paragraph([
+        "とおく（",
+        math(String.raw`\mathcal{P}`),
+        "・",
+        math(String.raw`\pi`),
+        "・",
+        math(String.raw`F_q`),
+        " の置き方は ",
+        ref("kronecker_family_of_spanning_family_spans"),
+        " と同じ）。このとき族 ",
+        math(String.raw`(F_q)_{q\in\{1,\dots,N\}}`),
+        " は ",
+        math(String.raw`\mathbb{C}`),
+        " 上線型独立である。すなわち ",
+        math(String.raw`d_1,\dots,d_N \in \mathbb{C}`),
+        " が ",
+        math(String.raw`\sum_{q=1}^{N} d_q F_q = O`),
+        " を満たすならば、すべての ",
+        math(String.raw`q \in \{1,\dots,N\}`),
+        " について ",
+        math(String.raw`d_q = 0_{\mathbb{C}}`),
+        " である。行列の有限和は ",
+        ref("def_finite_sum_of_matrices"),
+        "、スカラー倍は ",
+        ref("def_matrix_scalar_multiple"),
+        "、",
+        math(String.raw`O`),
+        " は ",
+        ref("def_zero_matrix"),
+        " の零行列、",
+        math(String.raw`0_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記による。",
+      ]),
+      paragraph(["証明"]),
+      paragraph([
+        math(String.raw`d_1,\dots,d_N \in \mathbb{C}`),
+        " が ",
+        math(String.raw`\sum_{q=1}^{N} d_q F_q = O`),
+        " を満たすとする。証明の中だけで使う記号を次のように置く。",
+        math(String.raw`s \in \{0,1,\dots,M\}`),
+        " について、",
+        math(String.raw`\{1,2\}^{s}`),
+        " は ",
+        math(String.raw`\{1,2\}`),
+        " の元の ",
+        math(String.raw`s`),
+        " 個組の全体、",
+        math(String.raw`\{1,2,3,4\}^{M-s}`),
+        " は ",
+        math(String.raw`\{1,2,3,4\}`),
+        " の元の ",
+        math(String.raw`M-s`),
+        " 個組 ",
+        math(String.raw`\tau = (\tau_{s+1},\dots,\tau_M)`),
+        "（成分の番号は ",
+        math(String.raw`s+1`),
+        " から ",
+        math(String.raw`M`),
+        "）の全体とする。",
+        math(String.raw`0`),
+        " 個組の集合は空の組 ",
+        math(String.raw`()`),
+        " だけを元にもつ。",
+        math(String.raw`\{1,2\}^{M} = \mathcal{I}_M`),
+        " である。",
+      ]),
+      paragraph([
+        "(a) ",
+        math(String.raw`q \in \{1,\dots,N\}`),
+        "、",
+        math(String.raw`U = (u_1,\dots,u_s),\ V = (v_1,\dots,v_s) \in \{1,2\}^{s}`),
+        " について ",
+        math(String.raw`P^{(s)}_q(U,V) \in \mathbb{C}`),
+        " を",
+      ]),
+      displayMath(
+        String.raw`P^{(0)}_q((),()) := 1_{\mathbb{C}},
+\qquad
+P^{(s)}_q(U,V) := \prod_{k=1}^{s}\bigl(b_{\pi(q)_k}\bigr)_{u_kv_k}\quad (s \geq 1)`,
+      ),
+      paragraph([
+        "と定める（有限積は ",
+        ref("def_finite_product_of_complex_numbers"),
+        "）。",
+        math(String.raw`s \in \{1,\dots,M\}`),
+        "、",
+        math(String.raw`U' = (u_1,\dots,u_{s-1}),\ V' = (v_1,\dots,v_{s-1}) \in \{1,2\}^{s-1}`),
+        "、",
+        math(String.raw`u, v \in \{1,2\}`),
+        " について ",
+        math(String.raw`(U',u) := (u_1,\dots,u_{s-1},u)`),
+        "、",
+        math(String.raw`(V',v) := (v_1,\dots,v_{s-1},v)`),
+        " と書くと",
+      ]),
+      displayMath(
+        String.raw`P^{(s)}_q((U',u),(V',v)) = P^{(s-1)}_q(U',V')\,\bigl(b_{\pi(q)_s}\bigr)_{uv}`,
+      ),
+      paragraph([
+        "が成り立つ。",
+        math(String.raw`s \geq 2`),
+        " では、",
+        math(String.raw`u_s := u`),
+        "、",
+        math(String.raw`v_s := v`),
+        " として",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+P^{(s)}_q((U',u),(V',v))
+&= \prod_{k=1}^{s}\bigl(b_{\pi(q)_k}\bigr)_{u_kv_k}
+&&\bigl(\because\ P^{(s)}_q\ \text{の定義}\bigr)\\
+&= \Bigl(\prod_{k=1}^{s-1}\bigl(b_{\pi(q)_k}\bigr)_{u_kv_k}\Bigr)\bigl(b_{\pi(q)_s}\bigr)_{uv}
+&&\bigl(\because\ \blkref{def_finite_product_of_complex_numbers}\ (m \to s-1,\ z_j \to (b_{\pi(q)_j})_{u_jv_j})\bigr)\\
+&= P^{(s-1)}_q(U',V')\,\bigl(b_{\pi(q)_s}\bigr)_{uv}
+&&\bigl(\because\ P^{(s-1)}_q\ \text{の定義を右辺から左辺へ}\bigr)
+\end{aligned}`),
+      paragraph([
+        "であり、",
+        math(String.raw`s = 1`),
+        " では",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+P^{(1)}_q((u),(v))
+&= \prod_{k=1}^{1}\bigl(b_{\pi(q)_k}\bigr)_{u_kv_k}
+&&\bigl(\because\ P^{(1)}_q\ \text{の定義}\ (u_1 := u,\ v_1 := v)\bigr)\\
+&= \bigl(b_{\pi(q)_1}\bigr)_{uv}
+&&\bigl(\because\ \blkref{def_finite_product_of_complex_numbers}\ \text{の}\ m = 1\ \text{の式}\bigr)\\
+&= 1_{\mathbb{C}}\,\bigl(b_{\pi(q)_1}\bigr)_{uv}
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元を右辺から左辺へ}\bigr)\\
+&= P^{(0)}_q((),())\,\bigl(b_{\pi(q)_1}\bigr)_{uv}
+&&\bigl(\because\ P^{(0)}_q\ \text{の定義を右辺から左辺へ}\bigr)
+\end{aligned}`),
+      paragraph([
+        "である。この式を (R) と呼ぶ。",
+      ]),
+      paragraph([
+        "(b) ",
+        math(String.raw`q \in \{1,\dots,N\}`),
+        " と ",
+        math(String.raw`\tau \in \{1,2,3,4\}^{M-s}`),
+        " について ",
+        math(String.raw`\chi^{(s)}_q(\tau) \in \mathbb{C}`),
+        " を、",
+        math(String.raw`s`),
+        " を ",
+        math(String.raw`M`),
+        " から下げる帰納法で",
+      ]),
+      displayMath(
+        String.raw`\chi^{(M)}_q(()) := 1_{\mathbb{C}},
+\qquad
+\chi^{(s-1)}_q((a,\tau')) := \delta_{\pi(q)_s\,a}\,\chi^{(s)}_q(\tau')
+\quad (s \in \{1,\dots,M\},\ a \in \{1,2,3,4\},\ \tau' \in \{1,2,3,4\}^{M-s})`,
+      ),
+      paragraph([
+        "と定める。ここで ",
+        math(String.raw`(a,\tau') := (a,\tau'_{s+1},\dots,\tau'_M) \in \{1,2,3,4\}^{M-s+1}`),
+        "（成分の番号は ",
+        math(String.raw`s`),
+        " から ",
+        math(String.raw`M`),
+        "）であり、",
+        math(String.raw`\{1,2,3,4\}^{M-s+1}`),
+        " の元はどれもただ一通りにこの形に書ける。",
+        math(String.raw`\delta`),
+        " は ",
+        ref("def_kronecker_delta"),
+        "（",
+        math(String.raw`n \to 4`),
+        "）である。",
+      ]),
+      paragraph([
+        "(c) ",
+        math(String.raw`s \in \{0,1,\dots,M\}`),
+        " について主張 ",
+        math(String.raw`A(s)`),
+        " を次で定める（左辺の和は ",
+        ref("def_finite_sum_of_complex_numbers"),
+        "）。",
+      ]),
+      list([
+        [
+          math(String.raw`A(s)`),
+          ": すべての ",
+          math(String.raw`U, V \in \{1,2\}^{s}`),
+          " と ",
+          math(String.raw`\tau \in \{1,2,3,4\}^{M-s}`),
+          " について ",
+          math(String.raw`\sum_{q=1}^{N} d_q\Bigl(P^{(s)}_q(U,V)\,\chi^{(s)}_q(\tau)\Bigr) = 0_{\mathbb{C}}`),
+          "。",
+        ],
+      ]),
+      paragraph([
+        "Step 1: ",
+        math(String.raw`A(M)`),
+        " が成り立つ。",
+        math(String.raw`U = (u_1,\dots,u_M),\ V = (v_1,\dots,v_M) \in \mathcal{I}_M`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{q=1}^{N} d_q\Bigl(P^{(M)}_q(U,V)\,\chi^{(M)}_q(())\Bigr)
+&= \sum_{q=1}^{N} d_q\Bigl(P^{(M)}_q(U,V)\,1_{\mathbb{C}}\Bigr)
+&&\bigl(\because\ \chi^{(M)}_q\ \text{の定義を各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} d_q\,P^{(M)}_q(U,V)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元を各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} d_q\prod_{k=1}^{M}\bigl(b_{\pi(q)_k}\bigr)_{u_kv_k}
+&&\bigl(\because\ P^{(M)}_q\ \text{の定義を各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} d_q\,\bigl(F_q\bigr)_{\nu(U),\nu(V)}
+&&\bigl(\because\ \blkref{def_kronecker}\ (2)\ (A_k \to b_{\pi(q)_k},\ I \to U,\ J \to V)\ \text{を右辺から左辺へ、各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} \bigl(d_qF_q\bigr)_{\nu(U),\nu(V)}
+&&\bigl(\because\ \blkref{def_matrix_scalar_multiple}\ \text{を右辺から左辺へ、各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \Bigl(\sum_{q=1}^{N} d_qF_q\Bigr)_{\nu(U),\nu(V)}
+&&\bigl(\because\ \blkref{finite_sum_of_matrices_entrywise}\ (m, n \to 2^M,\ r \to N,\ X_j \to d_jF_j)\ \text{を右辺から左辺へ}\bigr)\\
+&= O_{\nu(U),\nu(V)}
+&&\bigl(\because\ \textstyle\sum_{q=1}^{N} d_qF_q = O\ \text{の仮定}\bigr)\\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{def_zero_matrix})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`\{1,2,3,4\}^{0}`),
+        " の元は ",
+        math(String.raw`()`),
+        " だけなので ",
+        math(String.raw`A(M)`),
+        " が成り立つ。",
+      ]),
+      paragraph([
+        "Step 2: ",
+        math(String.raw`s \in \{1,\dots,M\}`),
+        " について、",
+        math(String.raw`A(s)`),
+        " が成り立てば ",
+        math(String.raw`A(s-1)`),
+        " が成り立つ。",
+        math(String.raw`U', V' \in \{1,2\}^{s-1}`),
+        " と ",
+        math(String.raw`\tau' \in \{1,2,3,4\}^{M-s}`),
+        " を固定し、",
+      ]),
+      displayMath(
+        String.raw`w_q := d_q\Bigl(P^{(s-1)}_q(U',V')\,\chi^{(s)}_q(\tau')\Bigr) \in \mathbb{C}\quad (q \in \{1,\dots,N\}),
+\qquad
+B := \sum_{q=1}^{N} w_q\,b_{\pi(q)_s} \in \mathrm{Mat}(2,\mathbb{C})`,
+      ),
+      paragraph([
+        "とおく。",
+      ]),
+      paragraph([
+        "(2a) ",
+        math(String.raw`B = O`),
+        "。",
+        math(String.raw`u, v \in \{1,2\}`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+B_{uv}
+&= \Bigl(\sum_{q=1}^{N} w_q\,b_{\pi(q)_s}\Bigr)_{uv}
+&&(\because\ B\ \text{の定義})\\
+&= \sum_{q=1}^{N} \bigl(w_q\,b_{\pi(q)_s}\bigr)_{uv}
+&&\bigl(\because\ \blkref{finite_sum_of_matrices_entrywise}\ (m, n \to 2,\ r \to N,\ X_j \to w_jb_{\pi(j)_s})\bigr)\\
+&= \sum_{q=1}^{N} w_q\bigl(b_{\pi(q)_s}\bigr)_{uv}
+&&\bigl(\because\ \blkref{def_matrix_scalar_multiple}\ \text{を各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} \Bigl(d_q\Bigl(P^{(s-1)}_q(U',V')\,\chi^{(s)}_q(\tau')\Bigr)\Bigr)\bigl(b_{\pi(q)_s}\bigr)_{uv}
+&&\bigl(\because\ w_q\ \text{の定義を各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} d_q\Bigl(\Bigl(P^{(s-1)}_q(U',V')\,\chi^{(s)}_q(\tau')\Bigr)\bigl(b_{\pi(q)_s}\bigr)_{uv}\Bigr)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律を各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} d_q\Bigl(P^{(s-1)}_q(U',V')\Bigl(\chi^{(s)}_q(\tau')\bigl(b_{\pi(q)_s}\bigr)_{uv}\Bigr)\Bigr)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律を各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} d_q\Bigl(P^{(s-1)}_q(U',V')\Bigl(\bigl(b_{\pi(q)_s}\bigr)_{uv}\,\chi^{(s)}_q(\tau')\Bigr)\Bigr)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の可換律を各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} d_q\Bigl(\Bigl(P^{(s-1)}_q(U',V')\bigl(b_{\pi(q)_s}\bigr)_{uv}\Bigr)\chi^{(s)}_q(\tau')\Bigr)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律を右辺から左辺へ、各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} d_q\Bigl(P^{(s)}_q((U',u),(V',v))\,\chi^{(s)}_q(\tau')\Bigr)
+&&\bigl(\because\ \text{(R) を右辺から左辺へ、各}\ q\ \text{へ同時に適用}\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ A(s)\ (U \to (U',u),\ V \to (V',v),\ \tau \to \tau')\bigr)\\
+&= O_{uv}
+&&\bigl(\because\ \blkref{def_zero_matrix}\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`u, v \in \{1,2\}`),
+        " は任意なので ",
+        math(String.raw`B`),
+        " と ",
+        math(String.raw`O`),
+        " の 4 つの成分がすべて一致し、",
+        math(String.raw`B = O`),
+        "。",
+      ]),
+      paragraph([
+        "(2b) ",
+        math(String.raw`B = \sum_{a=1}^{4}\Bigl(\sum_{q=1}^{N} w_q\,\delta_{\pi(q)_s\,a}\Bigr)b_a`),
+        "。",
+        math(String.raw`q \in \{1,\dots,N\}`),
+        " を固定する。",
+        math(String.raw`a \neq \pi(q)_s`),
+        " のすべての ",
+        math(String.raw`a \in \{1,2,3,4\}`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\delta_{\pi(q)_s\,a}\,b_a
+&= 0_{\mathbb{C}}\,b_a
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ (n \to 4)\bigr)\\
+&= O
+&&(\because\ \blkref{zero_scalar_multiple_is_zero_matrix})
+\end{aligned}`),
+      paragraph(["であり、"]),
+      displayMath(String.raw`\begin{aligned}
+b_{\pi(q)_s}
+&= 1_{\mathbb{C}}\,b_{\pi(q)_s}
+&&\bigl(\because\ \blkref{scalar_multiple_by_one}\ \text{を右辺から左辺へ}\bigr)\\
+&= \delta_{\pi(q)_s\,\pi(q)_s}\,b_{\pi(q)_s}
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ (n \to 4)\ \text{を右辺から左辺へ}\bigr)\\
+&= \sum_{a=1}^{4}\delta_{\pi(q)_s\,a}\,b_a
+&&\bigl(\because\ \blkref{finite_sum_of_matrices_with_single_nonzero_term}\ (\text{このブロックの}\ m, n \to 2,\ r \to 4,\ X_a \to \delta_{\pi(q)_s\,a}b_a,\ \text{このブロックの}\ q \to \pi(q)_s)\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`),
+      paragraph([
+        "である（最後の行の前提「",
+        math(String.raw`a \neq \pi(q)_s`),
+        " なら ",
+        math(String.raw`\delta_{\pi(q)_s\,a}b_a = O`),
+        "」は、この鎖の前に置いた式）。これを使って",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+B
+&= \sum_{q=1}^{N} w_q\,b_{\pi(q)_s}
+&&(\because\ B\ \text{の定義})\\
+&= \sum_{q=1}^{N} w_q\Bigl(\sum_{a=1}^{4}\delta_{\pi(q)_s\,a}\,b_a\Bigr)
+&&\bigl(\because\ \text{上の}\ b_{\pi(q)_s}\ \text{の表示を各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N}\sum_{a=1}^{4} w_q\bigl(\delta_{\pi(q)_s\,a}\,b_a\bigr)
+&&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples}\ (\text{このブロックの}\ m, n \to 2,\ r \to 4,\ c \to w_q,\ X_j \to \delta_{\pi(q)_s\,j}b_j)\ \text{を右辺から左辺へ、各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N}\sum_{a=1}^{4}\bigl(w_q\,\delta_{\pi(q)_s\,a}\bigr)b_a
+&&\bigl(\because\ \blkref{scalar_multiple_is_associative}\ (\text{このブロックの}\ a \to w_q,\ b \to \delta_{\pi(q)_s\,a},\ A \to b_a)\ \text{を各項へ同時に適用}\bigr)\\
+&= \sum_{a=1}^{4}\sum_{q=1}^{N}\bigl(w_q\,\delta_{\pi(q)_s\,a}\bigr)b_a
+&&\bigl(\because\ \blkref{finite_double_sum_of_matrices_interchange}\ (\text{このブロックの}\ m, n \to 2,\ r \to N,\ s \to 4,\ \text{添字}\ a \to q,\ b \to a)\bigr)\\
+&= \sum_{a=1}^{4}\Bigl(\sum_{q=1}^{N} w_q\,\delta_{\pi(q)_s\,a}\Bigr)b_a
+&&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (m, n \to 2,\ r \to N)\ \text{を各}\ a\ \text{へ同時に適用}\bigr)
+\end{aligned}`),
+      paragraph([
+        "(2c) (2a) と (2b) より ",
+        math(String.raw`\sum_{a=1}^{4}\Bigl(\sum_{q=1}^{N} w_q\,\delta_{\pi(q)_s\,a}\Bigr)b_a = O`),
+        " である。",
+        math(String.raw`b_1,\dots,b_4`),
+        " の線型独立性の仮定（",
+        math(String.raw`c_a \to \sum_{q=1}^{N} w_q\,\delta_{\pi(q)_s\,a}`),
+        "）より、すべての ",
+        math(String.raw`a \in \{1,2,3,4\}`),
+        " について ",
+        math(String.raw`\sum_{q=1}^{N} w_q\,\delta_{\pi(q)_s\,a} = 0_{\mathbb{C}}`),
+        " である。",
+      ]),
+      paragraph([
+        "(2d) ",
+        math(String.raw`a \in \{1,2,3,4\}`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{q=1}^{N} d_q\Bigl(P^{(s-1)}_q(U',V')\,\chi^{(s-1)}_q((a,\tau'))\Bigr)
+&= \sum_{q=1}^{N} d_q\Bigl(P^{(s-1)}_q(U',V')\Bigl(\delta_{\pi(q)_s\,a}\,\chi^{(s)}_q(\tau')\Bigr)\Bigr)
+&&\bigl(\because\ \chi^{(s-1)}_q\ \text{の定義を各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} d_q\Bigl(P^{(s-1)}_q(U',V')\Bigl(\chi^{(s)}_q(\tau')\,\delta_{\pi(q)_s\,a}\Bigr)\Bigr)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の可換律を各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} d_q\Bigl(\Bigl(P^{(s-1)}_q(U',V')\,\chi^{(s)}_q(\tau')\Bigr)\delta_{\pi(q)_s\,a}\Bigr)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律を右辺から左辺へ、各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} \Bigl(d_q\Bigl(P^{(s-1)}_q(U',V')\,\chi^{(s)}_q(\tau')\Bigr)\Bigr)\delta_{\pi(q)_s\,a}
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律を右辺から左辺へ、各}\ q\ \text{へ同時に適用}\bigr)\\
+&= \sum_{q=1}^{N} w_q\,\delta_{\pi(q)_s\,a}
+&&\bigl(\because\ w_q\ \text{の定義を右辺から左辺へ、各}\ q\ \text{へ同時に適用}\bigr)\\
+&= 0_{\mathbb{C}}
+&&(\because\ \text{(2c)})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`U', V' \in \{1,2\}^{s-1}`),
+        "、",
+        math(String.raw`\tau'`),
+        "、",
+        math(String.raw`a`),
+        " は任意で、",
+        math(String.raw`\{1,2,3,4\}^{M-s+1}`),
+        " の元はどれも ",
+        math(String.raw`(a,\tau')`),
+        " の形なので、",
+        math(String.raw`A(s-1)`),
+        " が成り立つ。",
+      ]),
+      paragraph([
+        "Step 3: ",
+        math(String.raw`A(0)`),
+        "。Step 1 と Step 2 から、",
+        math(String.raw`s`),
+        " を ",
+        math(String.raw`M`),
+        " から ",
+        math(String.raw`0`),
+        " まで下げる帰納法で ",
+        math(String.raw`A(0)`),
+        " が成り立つ。",
+      ]),
+      paragraph([
+        "Step 4: ",
+        math(String.raw`\chi^{(s)}_q`),
+        " の値。",
+        math(String.raw`s \in \{0,1,\dots,M\}`),
+        "、",
+        math(String.raw`q \in \{1,\dots,N\}`),
+        "、",
+        math(String.raw`\tau \in \{1,2,3,4\}^{M-s}`),
+        " について、次の主張 ",
+        math(String.raw`E(s)`),
+        " を ",
+        math(String.raw`s`),
+        " を ",
+        math(String.raw`M`),
+        " から下げる帰納法で示す。",
+      ]),
+      list([
+        [
+          math(String.raw`E(s)`),
+          ": ",
+          math(String.raw`s < k \leq M`),
+          " のすべての ",
+          math(String.raw`k`),
+          " で ",
+          math(String.raw`\pi(q)_k = \tau_k`),
+          " ならば ",
+          math(String.raw`\chi^{(s)}_q(\tau) = 1_{\mathbb{C}}`),
+          "、そうでなければ ",
+          math(String.raw`\chi^{(s)}_q(\tau) = 0_{\mathbb{C}}`),
+          "。",
+        ],
+      ]),
+      paragraph([
+        math(String.raw`s = M`),
+        " のとき、",
+        math(String.raw`M < k \leq M`),
+        " となる ",
+        math(String.raw`k`),
+        " は無く条件は空であり、",
+        math(String.raw`\chi^{(M)}_q(()) = 1_{\mathbb{C}}`),
+        "（",
+        math(String.raw`\chi^{(M)}_q`),
+        " の定義）。",
+        math(String.raw`E(s)`),
+        " が成り立つとし、",
+        math(String.raw`(a,\tau') \in \{1,2,3,4\}^{M-s+1}`),
+        " を取る。",
+        math(String.raw`\pi(q)_s = a`),
+        " かつ ",
+        math(String.raw`s < k \leq M`),
+        " のすべての ",
+        math(String.raw`k`),
+        " で ",
+        math(String.raw`\pi(q)_k = \tau'_k`),
+        " のとき",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\chi^{(s-1)}_q((a,\tau'))
+&= \delta_{\pi(q)_s\,a}\,\chi^{(s)}_q(\tau')
+&&\bigl(\because\ \chi^{(s-1)}_q\ \text{の定義}\bigr)\\
+&= 1_{\mathbb{C}}\,\chi^{(s)}_q(\tau')
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ (n \to 4)\ \text{と}\ \pi(q)_s = a\bigr)\\
+&= 1_{\mathbb{C}}\,1_{\mathbb{C}}
+&&\bigl(\because\ \text{帰納法の仮定}\ E(s)\bigr)\\
+&= 1_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元}\bigr)
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`\pi(q)_s \neq a`),
+        " のとき",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\chi^{(s-1)}_q((a,\tau'))
+&= \delta_{\pi(q)_s\,a}\,\chi^{(s)}_q(\tau')
+&&\bigl(\because\ \chi^{(s-1)}_q\ \text{の定義}\bigr)\\
+&= 0_{\mathbb{C}}\,\chi^{(s)}_q(\tau')
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ (n \to 4)\ \text{と}\ \pi(q)_s \neq a\bigr)\\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_zero_times_is_zero})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`\pi(q)_s = a`),
+        " で、",
+        math(String.raw`s < k \leq M`),
+        " のある ",
+        math(String.raw`k`),
+        " で ",
+        math(String.raw`\pi(q)_k \neq \tau'_k`),
+        " のとき",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\chi^{(s-1)}_q((a,\tau'))
+&= \delta_{\pi(q)_s\,a}\,\chi^{(s)}_q(\tau')
+&&\bigl(\because\ \chi^{(s-1)}_q\ \text{の定義}\bigr)\\
+&= \delta_{\pi(q)_s\,a}\,0_{\mathbb{C}}
+&&\bigl(\because\ \text{帰納法の仮定}\ E(s)\bigr)\\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_times_zero_is_zero})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`(a,\tau')`),
+        " の第 ",
+        math(String.raw`s`),
+        " 成分は ",
+        math(String.raw`a`),
+        "、第 ",
+        math(String.raw`k`),
+        " 成分（",
+        math(String.raw`s < k \leq M`),
+        "）は ",
+        math(String.raw`\tau'_k`),
+        " なので、三つの場合を合わせて ",
+        math(String.raw`E(s-1)`),
+        " が成り立つ。",
+      ]),
+      paragraph([
+        "Step 5: 結論。",
+        math(String.raw`q_0 \in \{1,\dots,N\}`),
+        " を任意に取る。",
+        math(String.raw`E(0)`),
+        "（",
+        math(String.raw`\tau \to \pi(q_0)`),
+        "）より、",
+        math(String.raw`\pi(q) = \pi(q_0)`),
+        " ならば ",
+        math(String.raw`\chi^{(0)}_q(\pi(q_0)) = 1_{\mathbb{C}}`),
+        "、そうでなければ ",
+        math(String.raw`\chi^{(0)}_q(\pi(q_0)) = 0_{\mathbb{C}}`),
+        "。",
+        math(String.raw`\pi`),
+        " は単射なので、",
+        math(String.raw`\pi(q) = \pi(q_0)`),
+        " は ",
+        math(String.raw`q = q_0`),
+        " と同値である。よって ",
+        math(String.raw`q \neq q_0`),
+        " のすべての ",
+        math(String.raw`q \in \{1,\dots,N\}`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+d_q\Bigl(P^{(0)}_q((),())\,\chi^{(0)}_q(\pi(q_0))\Bigr)
+&= d_q\Bigl(P^{(0)}_q((),())\,0_{\mathbb{C}}\Bigr)
+&&\bigl(\because\ E(0)\ \text{と}\ q \neq q_0\bigr)\\
+&= d_q\,0_{\mathbb{C}}
+&&(\because\ \blkref{complex_times_zero_is_zero})\\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_times_zero_is_zero})
+\end{aligned}`),
+      paragraph(["であり、"]),
+      displayMath(String.raw`\begin{aligned}
+d_{q_0}
+&= d_{q_0}\,1_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元を右辺から左辺へ}\bigr)\\
+&= d_{q_0}\bigl(1_{\mathbb{C}}\,1_{\mathbb{C}}\bigr)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元を右辺から左辺へ}\bigr)\\
+&= d_{q_0}\Bigl(P^{(0)}_{q_0}((),())\,1_{\mathbb{C}}\Bigr)
+&&\bigl(\because\ P^{(0)}_{q_0}\ \text{の定義を右辺から左辺へ}\bigr)\\
+&= d_{q_0}\Bigl(P^{(0)}_{q_0}((),())\,\chi^{(0)}_{q_0}(\pi(q_0))\Bigr)
+&&\bigl(\because\ E(0)\ (q \to q_0,\ \tau \to \pi(q_0))\ \text{を右辺から左辺へ}\bigr)\\
+&= \sum_{q=1}^{N} d_q\Bigl(P^{(0)}_q((),())\,\chi^{(0)}_q(\pi(q_0))\Bigr)
+&&\bigl(\because\ \blkref{finite_sum_with_single_nonzero_term}\ (m \to N,\ z_j \to d_j(P^{(0)}_j((),())\,\chi^{(0)}_j(\pi(q_0))),\ n \to q_0)\ \text{と上の}\ q \neq q_0\ \text{の項を右辺から左辺へ}\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \text{Step 3 の}\ A(0)\ (U, V \to (),\ \tau \to \pi(q_0))\bigr)
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`q_0`),
+        " は任意なので、すべての ",
+        math(String.raw`q \in \{1,\dots,N\}`),
+        " について ",
+        math(String.raw`d_q = 0_{\mathbb{C}}`),
+        "。",
+      ]),
+    ],
+  },
+  {
+    id: "note_transfer_matrix_002_claim_Z_Y_linearly_independent_unused_by_chapter_goals",
+    targets: ["def_jordan_wigner_Z_matrices"],
+    title: { text: "Z_m, Y_m の線型独立性" },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/thermodynamic_limit_column_limit_and_closed_form.ts の主張ブロック transfer_matrix_002_claim_Z_Y_linearly_independent。labels: Z_Y_linearly_independent。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
+        " とし、",
+        ref("def_jordan_wigner_Z_matrices"),
+        " の ",
+        math(String.raw`Z_1,\dots,Z_{M_{\mathrm{col}}}`),
+        " と ",
+        ref("def_jordan_wigner_Y_matrices"),
+        " の ",
+        math(String.raw`Y_1,\dots,Y_{M_{\mathrm{col}}}`),
+        " を ",
+        math(String.raw`\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " の元として考える。このとき",
+      ]),
+      displayMath(
+        String.raw`Z_1, \dots, Z_{M_{\mathrm{col}}}, Y_1, \dots, Y_{M_{\mathrm{col}}} \text{ は } \mathbb{C} \text{ 上線型独立}`,
+      ),
+      paragraph([
+        "すなわち ",
+        math(String.raw`\alpha_1,\dots,\alpha_{M_{\mathrm{col}}},\beta_1,\dots,\beta_{M_{\mathrm{col}}} \in \mathbb{C}`),
+        " が ",
+        math(String.raw`\sum_{m=1}^{M_{\mathrm{col}}}\alpha_m Z_m+\sum_{m=1}^{M_{\mathrm{col}}}\beta_m Y_m=O`),
+        "（",
+        math(String.raw`O\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " は ",
+        ref("def_zero_matrix"),
+        " の零行列。行列の有限和は ",
+        ref("def_finite_sum_of_matrices"),
+        "、スカラー倍は ",
+        ref("def_matrix_scalar_multiple"),
+        "、二つの有限和の和は ",
+        ref("def_matrix_sum"),
+        "）を満たすならば、すべての ",
+        math(String.raw`m\in\{1,\dots,M_{\mathrm{col}}\}`),
+        " について ",
+        math(String.raw`\alpha_m=\beta_m=0_{\mathbb{C}}`),
+        " である（",
+        math(String.raw`0_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記）。",
+      ]),
+      paragraph(["証明"]),
+      paragraph([
+        "以下、",
+        math(String.raw`\sigma^x,\sigma^y,\sigma^z\in\mathrm{Mat}(2,\mathbb{C})`),
+        " は ",
+        ref("def_pauli_matrices"),
+        " で定めた二次の Pauli 行列、",
+        math(String.raw`I:=I_{\mathrm{Mat}(2,\mathbb{C})}`),
+        " は ",
+        ref("def_identity_matrix"),
+        " の単位行列（",
+        math(String.raw`n=2`),
+        "）である（",
+        math(String.raw`i\in\mathbb{C}`),
+        " は ",
+        ref("def_imaginary_unit"),
+        " の虚数単位）。",
+        ref("def_site_pauli_matrices"),
+        " のとおり ",
+        math(String.raw`\sigma_k^a`),
+        "（",
+        math(String.raw`a\in\{x,y,z\}`),
+        "）は第 ",
+        math(String.raw`k`),
+        " 番目の因子（サイト）のみが ",
+        math(String.raw`\sigma^a`),
+        " で他の因子がすべて ",
+        math(String.raw`I`),
+        " である元である。",
+      ]),
+      paragraph([
+        "Step 1: ",
+        math(String.raw`\mathcal{B}:=(I,\sigma^x,\sigma^y,\sigma^z)`),
+        " を 4 つの元の族とする。",
+        math(String.raw`2_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記 ",
+        math(String.raw`r_{\mathbb{C}}`),
+        " の ",
+        math(String.raw`r=2`),
+        " で、",
+        math(String.raw`2_{\mathbb{C}}=(2,0)\neq(0,0)=0_{\mathbb{C}}`),
+        " なので ",
+        math(String.raw`2_{\mathbb{C}}\in\mathbb{C}^{\times}`),
+        "（",
+        ref("multiplicative_group_of_cc"),
+        "）である。",
+        math(String.raw`\mathcal{B}`),
+        " が線型独立であること、すなわち ",
+        math(String.raw`c_0,c_x,c_y,c_z\in\mathbb{C}`),
+        " が ",
+        math(String.raw`c_0 I + c_x\sigma^x + c_y\sigma^y + c_z\sigma^z = O`),
+        "（",
+        math(String.raw`O\in\mathrm{Mat}(2,\mathbb{C})`),
+        " は ",
+        ref("def_zero_matrix"),
+        " の零行列。左辺の和は左から結ぶ）を満たすならば ",
+        math(String.raw`c_0=c_x=c_y=c_z=0_{\mathbb{C}}`),
+        " であることを、成分の比較で示す。左辺を ",
+        math(String.raw`L := c_0 I + c_x\sigma^x + c_y\sigma^y + c_z\sigma^z`),
+        " とおく。体の公理（積の可換律・結合律・単位元、加法の可換律・単位元）は ",
+        ref("complex_numbers_form_a_field"),
+        " のものである。Pauli 行列の成分の行は ",
+        ref("def_pauli_matrices"),
+        " で定めた ",
+        math(String.raw`\sigma^x,\sigma^y,\sigma^z`),
+        " の成分であり、成分の ",
+        math(String.raw`0, 1, -1`),
+        " は ",
+        math(String.raw`0_{\mathbb{C}}, 1_{\mathbb{C}}, -1_{\mathbb{C}}`),
+        "、",
+        math(String.raw`-z`),
+        " は ",
+        ref("multiply_by_minus_one"),
+        " の ",
+        math(String.raw`(-1_{\mathbb{C}})z`),
+        "、差は ",
+        ref("def_complex_difference"),
+        " の差である。まず ",
+        math(String.raw`L`),
+        " の 4 つの成分を求める。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+L_{11}
+&= \bigl(c_0 I + c_x\sigma^x + c_y\sigma^y + c_z\sigma^z\bigr)_{11}
+&&(\because\ L\ \text{の定義})\\
+&= \bigl(((c_0 I)_{11} + (c_x\sigma^x)_{11}) + (c_y\sigma^y)_{11}\bigr) + (c_z\sigma^z)_{11}
+&&\bigl(\because\ \blkref{def_matrix_sum}\ \text{を 3 か所へ}\bigr)\\
+&= \bigl((c_0 I_{11} + c_x(\sigma^x)_{11}) + c_y(\sigma^y)_{11}\bigr) + c_z(\sigma^z)_{11}
+&&\bigl(\because\ \blkref{def_matrix_scalar_multiple}\ \text{を 4 か所へ}\bigr)\\
+&= \bigl((c_0 \delta_{11} + c_x(\sigma^x)_{11}) + c_y(\sigma^y)_{11}\bigr) + c_z(\sigma^z)_{11}
+&&\bigl(\because\ \blkref{def_identity_matrix}\bigr)\\
+&= \bigl((c_0 1_{\mathbb{C}} + c_x(\sigma^x)_{11}) + c_y(\sigma^y)_{11}\bigr) + c_z(\sigma^z)_{11}
+&&\bigl(\because\ \blkref{def_kronecker_delta}\bigr)\\
+&= \bigl((c_0 1_{\mathbb{C}} + c_x 0_{\mathbb{C}}) + c_y 0_{\mathbb{C}}\bigr) + c_z 1_{\mathbb{C}}
+&&(\because\ \blkref{def_pauli_matrices}\ \text{の}\ \sigma^x, \sigma^y, \sigma^z\ \text{の}\ (1,1)\ \text{成分})\\
+&= \bigl((c_0 1_{\mathbb{C}} + 0_{\mathbb{C}}) + 0_{\mathbb{C}}\bigr) + c_z 1_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ \text{を 2 か所へ}\bigr)\\
+&= (c_0 1_{\mathbb{C}} + 0_{\mathbb{C}}) + c_z 1_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の単位元}\ (z \to c_0 1_{\mathbb{C}} + 0_{\mathbb{C}})\bigr)\\
+&= c_0 1_{\mathbb{C}} + c_z 1_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の単位元}\ (z \to c_0 1_{\mathbb{C}})\bigr)\\
+&= c_0 + c_z
+&&(\because\ \text{積の単位元を 2 か所へ})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+L_{12}
+&= \bigl(c_0 I + c_x\sigma^x + c_y\sigma^y + c_z\sigma^z\bigr)_{12}
+&&(\because\ L\ \text{の定義})\\
+&= \bigl(((c_0 I)_{12} + (c_x\sigma^x)_{12}) + (c_y\sigma^y)_{12}\bigr) + (c_z\sigma^z)_{12}
+&&\bigl(\because\ \blkref{def_matrix_sum}\ \text{を 3 か所へ}\bigr)\\
+&= \bigl((c_0 I_{12} + c_x(\sigma^x)_{12}) + c_y(\sigma^y)_{12}\bigr) + c_z(\sigma^z)_{12}
+&&\bigl(\because\ \blkref{def_matrix_scalar_multiple}\ \text{を 4 か所へ}\bigr)\\
+&= \bigl((c_0 \delta_{12} + c_x(\sigma^x)_{12}) + c_y(\sigma^y)_{12}\bigr) + c_z(\sigma^z)_{12}
+&&\bigl(\because\ \blkref{def_identity_matrix}\bigr)\\
+&= \bigl((c_0 0_{\mathbb{C}} + c_x(\sigma^x)_{12}) + c_y(\sigma^y)_{12}\bigr) + c_z(\sigma^z)_{12}
+&&\bigl(\because\ \blkref{def_kronecker_delta}\bigr)\\
+&= \bigl((c_0 0_{\mathbb{C}} + c_x 1_{\mathbb{C}}) + c_y(-i)\bigr) + c_z 0_{\mathbb{C}}
+&&(\because\ \blkref{def_pauli_matrices}\ \text{の}\ \sigma^x, \sigma^y, \sigma^z\ \text{の}\ (1,2)\ \text{成分})\\
+&= \bigl((0_{\mathbb{C}} + c_x 1_{\mathbb{C}}) + c_y(-i)\bigr) + 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ \text{を 2 か所へ}\bigr)\\
+&= \bigl(c_x 1_{\mathbb{C}} + c_y(-i)\bigr) + 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_zero_plus_is_original}\ (z \to c_x 1_{\mathbb{C}})\bigr)\\
+&= c_x 1_{\mathbb{C}} + c_y(-i)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の単位元}\bigr)\\
+&= c_x + c_y(-i)
+&&(\because\ \text{積の単位元})\\
+&= c_x + (-i)c_y
+&&(\because\ \text{積の可換律})\\
+&= c_x + \bigl(-(ic_y)\bigr)
+&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to c_y)\bigr)\\
+&= c_x - ic_y
+&&\bigl(\because\ \blkref{def_complex_difference}\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+L_{21}
+&= \bigl(c_0 I + c_x\sigma^x + c_y\sigma^y + c_z\sigma^z\bigr)_{21}
+&&(\because\ L\ \text{の定義})\\
+&= \bigl(((c_0 I)_{21} + (c_x\sigma^x)_{21}) + (c_y\sigma^y)_{21}\bigr) + (c_z\sigma^z)_{21}
+&&\bigl(\because\ \blkref{def_matrix_sum}\ \text{を 3 か所へ}\bigr)\\
+&= \bigl((c_0 I_{21} + c_x(\sigma^x)_{21}) + c_y(\sigma^y)_{21}\bigr) + c_z(\sigma^z)_{21}
+&&\bigl(\because\ \blkref{def_matrix_scalar_multiple}\ \text{を 4 か所へ}\bigr)\\
+&= \bigl((c_0 \delta_{21} + c_x(\sigma^x)_{21}) + c_y(\sigma^y)_{21}\bigr) + c_z(\sigma^z)_{21}
+&&\bigl(\because\ \blkref{def_identity_matrix}\bigr)\\
+&= \bigl((c_0 0_{\mathbb{C}} + c_x(\sigma^x)_{21}) + c_y(\sigma^y)_{21}\bigr) + c_z(\sigma^z)_{21}
+&&\bigl(\because\ \blkref{def_kronecker_delta}\bigr)\\
+&= \bigl((c_0 0_{\mathbb{C}} + c_x 1_{\mathbb{C}}) + c_y i\bigr) + c_z 0_{\mathbb{C}}
+&&(\because\ \blkref{def_pauli_matrices}\ \text{の}\ \sigma^x, \sigma^y, \sigma^z\ \text{の}\ (2,1)\ \text{成分})\\
+&= \bigl((0_{\mathbb{C}} + c_x 1_{\mathbb{C}}) + c_y i\bigr) + 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ \text{を 2 か所へ}\bigr)\\
+&= \bigl(c_x 1_{\mathbb{C}} + c_y i\bigr) + 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_zero_plus_is_original}\ (z \to c_x 1_{\mathbb{C}})\bigr)\\
+&= c_x 1_{\mathbb{C}} + c_y i
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の単位元}\bigr)\\
+&= c_x + c_y i
+&&(\because\ \text{積の単位元})\\
+&= c_x + ic_y
+&&(\because\ \text{積の可換律})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+L_{22}
+&= \bigl(c_0 I + c_x\sigma^x + c_y\sigma^y + c_z\sigma^z\bigr)_{22}
+&&(\because\ L\ \text{の定義})\\
+&= \bigl(((c_0 I)_{22} + (c_x\sigma^x)_{22}) + (c_y\sigma^y)_{22}\bigr) + (c_z\sigma^z)_{22}
+&&\bigl(\because\ \blkref{def_matrix_sum}\ \text{を 3 か所へ}\bigr)\\
+&= \bigl((c_0 I_{22} + c_x(\sigma^x)_{22}) + c_y(\sigma^y)_{22}\bigr) + c_z(\sigma^z)_{22}
+&&\bigl(\because\ \blkref{def_matrix_scalar_multiple}\ \text{を 4 か所へ}\bigr)\\
+&= \bigl((c_0 \delta_{22} + c_x(\sigma^x)_{22}) + c_y(\sigma^y)_{22}\bigr) + c_z(\sigma^z)_{22}
+&&\bigl(\because\ \blkref{def_identity_matrix}\bigr)\\
+&= \bigl((c_0 1_{\mathbb{C}} + c_x(\sigma^x)_{22}) + c_y(\sigma^y)_{22}\bigr) + c_z(\sigma^z)_{22}
+&&\bigl(\because\ \blkref{def_kronecker_delta}\bigr)\\
+&= \bigl((c_0 1_{\mathbb{C}} + c_x 0_{\mathbb{C}}) + c_y 0_{\mathbb{C}}\bigr) + c_z(-1_{\mathbb{C}})
+&&(\because\ \blkref{def_pauli_matrices}\ \text{の}\ \sigma^x, \sigma^y, \sigma^z\ \text{の}\ (2,2)\ \text{成分})\\
+&= \bigl((c_0 1_{\mathbb{C}} + 0_{\mathbb{C}}) + 0_{\mathbb{C}}\bigr) + c_z(-1_{\mathbb{C}})
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ \text{を 2 か所へ}\bigr)\\
+&= (c_0 1_{\mathbb{C}} + 0_{\mathbb{C}}) + c_z(-1_{\mathbb{C}})
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の単位元}\ (z \to c_0 1_{\mathbb{C}} + 0_{\mathbb{C}})\bigr)\\
+&= c_0 1_{\mathbb{C}} + c_z(-1_{\mathbb{C}})
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の単位元}\ (z \to c_0 1_{\mathbb{C}})\bigr)\\
+&= c_0 + c_z(-1_{\mathbb{C}})
+&&(\because\ \text{積の単位元})\\
+&= c_0 + (-1_{\mathbb{C}})c_z
+&&(\because\ \text{積の可換律})\\
+&= c_0 + (-c_z)
+&&\bigl(\because\ \blkref{multiply_by_minus_one}\ (z \to c_z)\ \text{を右辺から左辺へ}\bigr)\\
+&= c_0 - c_z
+&&\bigl(\because\ \blkref{def_complex_difference}\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`),
+      paragraph([
+        math(String.raw`L = O`),
+        " と上の 4 本の鎖から、次の (p)〜(s) を得る。",
+      ]),
+      displayMath(String.raw`\text{(p)}\quad \begin{aligned}
+c_0 + c_z
+&= L_{11}
+&&(\because\ L_{11}\ \text{の鎖を右辺から左辺へ})\\
+&= O_{11}
+&&(\because\ L = O)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{def_zero_matrix}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\text{(q)}\quad \begin{aligned}
+c_x - ic_y
+&= L_{12}
+&&(\because\ L_{12}\ \text{の鎖を右辺から左辺へ})\\
+&= O_{12}
+&&(\because\ L = O)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{def_zero_matrix}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\text{(r)}\quad \begin{aligned}
+c_x + ic_y
+&= L_{21}
+&&(\because\ L_{21}\ \text{の鎖を右辺から左辺へ})\\
+&= O_{21}
+&&(\because\ L = O)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{def_zero_matrix}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\text{(s)}\quad \begin{aligned}
+c_0 - c_z
+&= L_{22}
+&&(\because\ L_{22}\ \text{の鎖を右辺から左辺へ})\\
+&= O_{22}
+&&(\because\ L = O)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{def_zero_matrix}\bigr)
+\end{aligned}`),
+      paragraph(["これらから 4 つの係数が零であることを導く。"]),
+      displayMath(String.raw`\begin{aligned}
+c_0
+&= (2_{\mathbb{C}}c_0)\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{twice_times_inverse_of_two_is_original_in_cc}\ (z \to c_0)\ \text{を右辺から左辺へ}\bigr)\\
+&= \bigl((c_0 + c_z) + (c_0 - c_z)\bigr)\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{sum_plus_difference_is_twice_first_in_cc}\ (a \to c_0,\ b \to c_z)\ \text{を右辺から左辺へ}\bigr)\\
+&= \bigl(0_{\mathbb{C}} + (c_0 - c_z)\bigr)\,2_{\mathbb{C}}^{-1}
+&&(\because\ \text{(p)})\\
+&= (0_{\mathbb{C}} + 0_{\mathbb{C}})\,2_{\mathbb{C}}^{-1}
+&&(\because\ \text{(s)})\\
+&= 0_{\mathbb{C}}\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の単位元}\ (z \to 0_{\mathbb{C}})\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_zero_times_is_zero}\ (z \to 2_{\mathbb{C}}^{-1})\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+c_z
+&= (2_{\mathbb{C}}c_z)\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{twice_times_inverse_of_two_is_original_in_cc}\ (z \to c_z)\ \text{を右辺から左辺へ}\bigr)\\
+&= \bigl((c_0 + c_z) - (c_0 - c_z)\bigr)\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{sum_minus_difference_is_twice_second_in_cc}\ (a \to c_0,\ b \to c_z)\ \text{を右辺から左辺へ}\bigr)\\
+&= \bigl(0_{\mathbb{C}} - (c_0 - c_z)\bigr)\,2_{\mathbb{C}}^{-1}
+&&(\because\ \text{(p)})\\
+&= (0_{\mathbb{C}} - 0_{\mathbb{C}})\,2_{\mathbb{C}}^{-1}
+&&(\because\ \text{(s)})\\
+&= \bigl(0_{\mathbb{C}} + (-0_{\mathbb{C}})\bigr)\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{def_complex_difference}\bigr)\\
+&= \bigl((-0_{\mathbb{C}}) + 0_{\mathbb{C}}\bigr)\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の可換律}\bigr)\\
+&= 0_{\mathbb{C}}\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{negation_plus_self_is_zero_in_cc}\ (x \to 0_{\mathbb{C}})\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_zero_times_is_zero}\ (z \to 2_{\mathbb{C}}^{-1})\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+c_x
+&= (2_{\mathbb{C}}c_x)\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{twice_times_inverse_of_two_is_original_in_cc}\ (z \to c_x)\ \text{を右辺から左辺へ}\bigr)\\
+&= \bigl((c_x + ic_y) + (c_x - ic_y)\bigr)\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{sum_plus_difference_is_twice_first_in_cc}\ (a \to c_x,\ b \to ic_y)\ \text{を右辺から左辺へ}\bigr)\\
+&= \bigl(0_{\mathbb{C}} + (c_x - ic_y)\bigr)\,2_{\mathbb{C}}^{-1}
+&&(\because\ \text{(r)})\\
+&= (0_{\mathbb{C}} + 0_{\mathbb{C}})\,2_{\mathbb{C}}^{-1}
+&&(\because\ \text{(q)})\\
+&= 0_{\mathbb{C}}\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の単位元}\ (z \to 0_{\mathbb{C}})\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_zero_times_is_zero}\ (z \to 2_{\mathbb{C}}^{-1})\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+ic_y
+&= \bigl(2_{\mathbb{C}}(ic_y)\bigr)\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{twice_times_inverse_of_two_is_original_in_cc}\ (z \to ic_y)\ \text{を右辺から左辺へ}\bigr)\\
+&= \bigl((c_x + ic_y) - (c_x - ic_y)\bigr)\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{sum_minus_difference_is_twice_second_in_cc}\ (a \to c_x,\ b \to ic_y)\ \text{を右辺から左辺へ}\bigr)\\
+&= \bigl(0_{\mathbb{C}} - (c_x - ic_y)\bigr)\,2_{\mathbb{C}}^{-1}
+&&(\because\ \text{(r)})\\
+&= (0_{\mathbb{C}} - 0_{\mathbb{C}})\,2_{\mathbb{C}}^{-1}
+&&(\because\ \text{(q)})\\
+&= \bigl(0_{\mathbb{C}} + (-0_{\mathbb{C}})\bigr)\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{def_complex_difference}\bigr)\\
+&= \bigl((-0_{\mathbb{C}}) + 0_{\mathbb{C}}\bigr)\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の可換律}\bigr)\\
+&= 0_{\mathbb{C}}\,2_{\mathbb{C}}^{-1}
+&&\bigl(\because\ \blkref{negation_plus_self_is_zero_in_cc}\ (x \to 0_{\mathbb{C}})\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_zero_times_is_zero}\ (z \to 2_{\mathbb{C}}^{-1})\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+c_y
+&= 1_{\mathbb{C}}c_y
+&&(\because\ \text{積の単位元を右辺から左辺へ})\\
+&= \bigl((-i)\,i\bigr)c_y
+&&\bigl(\because\ \blkref{negative_i_times_i_is_one_in_cc}\ \text{を右辺から左辺へ}\bigr)\\
+&= (-i)(ic_y)
+&&(\because\ \text{積の結合律})\\
+&= (-i)\,0_{\mathbb{C}}
+&&(\because\ \text{上の}\ ic_y = 0_{\mathbb{C}})\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z \to -i)\bigr)
+\end{aligned}`),
+      paragraph([
+        "よって ",
+        math(String.raw`\mathcal{B}`),
+        " は線型独立である。以下",
+      ]),
+      displayMath(
+        String.raw`e_1:=I,\quad e_2:=\sigma^x,\quad e_3:=\sigma^y,\quad e_4:=\sigma^z`,
+      ),
+      paragraph(["と番号を付ける。"]),
+      paragraph([
+        "Step 2: クロネッカー積の族の線型独立性。",
+        math(String.raw`\mathcal{P} := \{1,2,3,4\}^{M_{\mathrm{col}}}`),
+        "、",
+        math(String.raw`N := 4^{M_{\mathrm{col}}}`),
+        " とし、",
+        math(String.raw`\pi : \{1,\dots,N\} \to \mathcal{P}`),
+        " を全単射（",
+        math(String.raw`\mathcal{P}`),
+        " の元は各成分が 4 通りの ",
+        math(String.raw`M_{\mathrm{col}}`),
+        " 個組なので ",
+        math(String.raw`\#\mathcal{P} = 4^{M_{\mathrm{col}}}`),
+        " であり、存在する）として ",
+        math(String.raw`\pi(q) = (\pi(q)_1,\dots,\pi(q)_{M_{\mathrm{col}}})`),
+        " と書き、",
+      ]),
+      displayMath(
+        String.raw`F_q := e_{\pi(q)_1}\boxtimes\cdots\boxtimes e_{\pi(q)_{M_{\mathrm{col}}}} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C}) \qquad (q \in \{1,\dots,N\})`,
+      ),
+      paragraph([
+        "とおく（",
+        math(String.raw`\boxtimes`),
+        " は ",
+        ref("def_kronecker"),
+        " (2) のクロネッカー積）。",
+        math(String.raw`c_1,c_2,c_3,c_4\in\mathbb{C}`),
+        " が ",
+        math(String.raw`\sum_{a=1}^{4} c_a e_a = O`),
+        " を満たすとする。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+((c_1I+c_2\sigma^x)+c_3\sigma^y)+c_4\sigma^z
+&= ((c_1e_1+c_2e_2)+c_3e_3)+c_4e_4
+&&(\because\ \text{Step 1 の}\ e_1,e_2,e_3,e_4\ \text{の定義を右辺から左辺へ 4 か所へ})\\
+&= \Bigl(\Bigl(\sum_{a=1}^{1} c_ae_a+c_2e_2\Bigr)+c_3e_3\Bigr)+c_4e_4
+&&\bigl(\because\ \blkref{def_finite_sum_of_matrices}\ (X_j \to c_je_j)\ \text{の}\ r=1\ \text{の段を右辺から左辺へ}\bigr)\\
+&= \Bigl(\sum_{a=1}^{2} c_ae_a+c_3e_3\Bigr)+c_4e_4
+&&\bigl(\because\ \blkref{def_finite_sum_of_matrices}\ (X_j \to c_je_j)\ \text{の}\ r+1=2\ \text{の段を右辺から左辺へ}\bigr)\\
+&= \sum_{a=1}^{3} c_ae_a+c_4e_4
+&&\bigl(\because\ \blkref{def_finite_sum_of_matrices}\ (X_j \to c_je_j)\ \text{の}\ r+1=3\ \text{の段を右辺から左辺へ}\bigr)\\
+&= \sum_{a=1}^{4} c_ae_a
+&&\bigl(\because\ \blkref{def_finite_sum_of_matrices}\ (X_j \to c_je_j)\ \text{の}\ r+1=4\ \text{の段を右辺から左辺へ}\bigr)\\
+&= O
+&&(\because\ \text{仮定})
+\end{aligned}`),
+      paragraph([
+        "なので、Step 1 の線型独立性（",
+        math(String.raw`c_0 \to c_1,\ c_x \to c_2,\ c_y \to c_3,\ c_z \to c_4`),
+        "）より ",
+        math(String.raw`c_1=c_2=c_3=c_4=0_{\mathbb{C}}`),
+        " である。よって ",
+        math(String.raw`e_1,e_2,e_3,e_4`),
+        " は ",
+        "線型独立な族のクロネッカー積の族は線型独立",
+        " の仮定を満たし（",
+        math(String.raw`M \to M_{\mathrm{col}},\ b_a \to e_a,\ \pi \to \text{この Step の}\ \pi`),
+        "）、族 ",
+        math(String.raw`(F_q)_{q\in\{1,\dots,N\}}`),
+        " は ",
+        math(String.raw`\mathbb{C}`),
+        " 上線型独立である。すなわち ",
+        math(String.raw`d_1,\dots,d_N\in\mathbb{C}`),
+        " が ",
+        math(String.raw`\sum_{q=1}^{N} d_q F_q = O`),
+        " を満たすならば、すべての ",
+        math(String.raw`q\in\{1,\dots,N\}`),
+        " について ",
+        math(String.raw`d_q = 0_{\mathbb{C}}`),
+        " である。",
+      ]),
+      paragraph([
+        "Step 3: ",
+        math(String.raw`Z_m,Y_m`),
+        " のクロネッカー積による表示。",
+        math(String.raw`m\in\{1,\dots,M_{\mathrm{col}}\}`),
+        " を固定し、",
+        math(String.raw`j\in\{1,\dots,m\}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`a_j^{(z)}:=\begin{cases}x & (j<m)\\ z & (j=m)\end{cases}
+\qquad
+a_j^{(y)}:=\begin{cases}x & (j<m)\\ y & (j=m)\end{cases}`,
+      ),
+      paragraph([
+        "と置く（",
+        math(String.raw`a_j^{(z)},a_j^{(y)}\in\{x,y,z\}`),
+        "）。",
+        ref("def_jordan_wigner_Z_matrices"),
+        "・",
+        ref("def_jordan_wigner_Y_matrices"),
+        " の因子 ",
+        math(String.raw`F_j^{(z)},F_j^{(y)}`),
+        "（それぞれの定義で、",
+        math(String.raw`m`),
+        " をこの Step で固定した ",
+        math(String.raw`m`),
+        " として置いた記号である。Step 2 の族 ",
+        math(String.raw`(F_q)_{q\in\{1,\dots,N\}}`),
+        " とは別に定めた記号で、下付きの ",
+        math(String.raw`j`),
+        " はサイトの番号であって ",
+        math(String.raw`F_q`),
+        " の添字 ",
+        math(String.raw`q`),
+        " ではない。この証明では上付きの ",
+        math(String.raw`(z)`),
+        "・",
+        math(String.raw`(y)`),
+        " を必ず付けて書き分ける）について、",
+        math(String.raw`j<m`),
+        " のとき",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+F_j^{(z)}
+&= \sigma_j^x
+&&(\because\ \blkref{def_jordan_wigner_Z_matrices}\ \text{の}\ F_j^{(z)}\ (j<m))\\
+&= \sigma_j^{a_j^{(z)}}
+&&(\because\ a_j^{(z)}\ \text{の定義}\ (j<m)\ \text{を右辺から左辺へ})
+\end{aligned}
+\qquad
+\begin{aligned}
+F_j^{(y)}
+&= \sigma_j^x
+&&(\because\ \blkref{def_jordan_wigner_Y_matrices}\ \text{の}\ F_j^{(y)}\ (j<m))\\
+&= \sigma_j^{a_j^{(y)}}
+&&(\because\ a_j^{(y)}\ \text{の定義}\ (j<m)\ \text{を右辺から左辺へ})
+\end{aligned}`),
+      paragraph([math(String.raw`j=m`), " のとき"]),
+      displayMath(String.raw`\begin{aligned}
+F_m^{(z)}
+&= \sigma_m^z
+&&(\because\ \blkref{def_jordan_wigner_Z_matrices}\ \text{の}\ F_m^{(z)})\\
+&= \sigma_m^{a_m^{(z)}}
+&&(\because\ a_m^{(z)}\ \text{の定義を右辺から左辺へ})
+\end{aligned}
+\qquad
+\begin{aligned}
+F_m^{(y)}
+&= \sigma_m^y
+&&(\because\ \blkref{def_jordan_wigner_Y_matrices}\ \text{の}\ F_m^{(y)})\\
+&= \sigma_m^{a_m^{(y)}}
+&&(\because\ a_m^{(y)}\ \text{の定義を右辺から左辺へ})
+\end{aligned}`),
+      paragraph([
+        "である。これらを (k) と呼ぶ。このとき（",
+        math(String.raw`m=1`),
+        " のとき ",
+        math(String.raw`\sigma^x`),
+        " の因子は無く、",
+        math(String.raw`m=M_{\mathrm{col}}`),
+        " のとき ",
+        math(String.raw`I`),
+        " の因子は無い）",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+Z_m
+&= \prod_{j=1}^{m}F_j^{(z)}
+&&(\because\ \blkref{def_jordan_wigner_Z_matrices})\\
+&= \prod_{j=1}^{m}\sigma_j^{a_j^{(z)}}
+&&(\because\ \text{(k) を}\ m\ \text{個の因子へ})\\
+&= \sigma^{a_1^{(z)}}\boxtimes\cdots\boxtimes\sigma^{a_m^{(z)}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ \blkref{site_pauli_prefix_product_kronecker_form}\ (r\to m,\ a_j\to a_j^{(z)}))\\
+&= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
+\boxtimes\overbrace{\sigma^z}^{m\text{th}}
+\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ a_j^{(z)}\ \text{の定義を}\ m\ \text{か所へ})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+Y_m
+&= \prod_{j=1}^{m}F_j^{(y)}
+&&(\because\ \blkref{def_jordan_wigner_Y_matrices})\\
+&= \prod_{j=1}^{m}\sigma_j^{a_j^{(y)}}
+&&(\because\ \text{(k) を}\ m\ \text{個の因子へ})\\
+&= \sigma^{a_1^{(y)}}\boxtimes\cdots\boxtimes\sigma^{a_m^{(y)}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ \blkref{site_pauli_prefix_product_kronecker_form}\ (r\to m,\ a_j\to a_j^{(y)}))\\
+&= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
+\boxtimes\overbrace{\sigma^y}^{m\text{th}}
+\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ a_j^{(y)}\ \text{の定義を}\ m\ \text{か所へ})
+\end{aligned}`),
+      paragraph([
+        "Step 4: 対応する多重添字。Step 1 の番号付け ",
+        math(String.raw`e_1=I,\ e_2=\sigma^x,\ e_3=\sigma^y,\ e_4=\sigma^z`),
+        " のもとで、",
+        math(String.raw`m\in\{1,\dots,M_{\mathrm{col}}\}`),
+        " について多重添字 ",
+        math(String.raw`\zeta(m),\eta(m)\in\mathcal{P}`),
+        " を",
+      ]),
+      displayMath(
+        String.raw`\zeta(m)_k:=\begin{cases}2 & (k<m)\\ 4 & (k=m)\\ 1 & (k>m)\end{cases}
+\qquad
+\eta(m)_k:=\begin{cases}2 & (k<m)\\ 3 & (k=m)\\ 1 & (k>m)\end{cases}`,
+      ),
+      paragraph([
+        "で定める（",
+        math(String.raw`k\in\{1,\dots,M_{\mathrm{col}}\}`),
+        "）。",
+        math(String.raw`\pi^{-1}:\mathcal{P}\to\{1,\dots,N\}`),
+        " を Step 2 の全単射 ",
+        math(String.raw`\pi`),
+        " の逆写像とし（",
+        math(String.raw`\pi(\pi^{-1}(p)) = p`),
+        "、",
+        math(String.raw`p\in\mathcal{P}`),
+        "）、",
+      ]),
+      displayMath(
+        String.raw`q_Z(m) := \pi^{-1}(\zeta(m)),\qquad q_Y(m) := \pi^{-1}(\eta(m)) \qquad (m\in\{1,\dots,M_{\mathrm{col}}\})`,
+      ),
+      paragraph([
+        "とおく。",
+        math(String.raw`q_Z(m),q_Y(m)\in\{1,\dots,N\}`),
+        " である。このとき",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+F_{q_Z(m)}
+&= e_{\pi(q_Z(m))_1}\boxtimes\cdots\boxtimes e_{\pi(q_Z(m))_{M_{\mathrm{col}}}}
+&&(\because\ F_q\ \text{の定義}\ (q \to q_Z(m)))\\
+&= e_{\pi(\pi^{-1}(\zeta(m)))_1}\boxtimes\cdots\boxtimes e_{\pi(\pi^{-1}(\zeta(m)))_{M_{\mathrm{col}}}}
+&&(\because\ q_Z(m)\ \text{の定義})\\
+&= e_{\zeta(m)_1}\boxtimes\cdots\boxtimes e_{\zeta(m)_{M_{\mathrm{col}}}}
+&&(\because\ \pi(\pi^{-1}(p)) = p\ (p \to \zeta(m)))\\
+&= \overbrace{e_2\boxtimes\cdots\boxtimes e_2}^{m-1}\boxtimes\overbrace{e_4}^{m\text{th}}\boxtimes\overbrace{e_1\boxtimes\cdots\boxtimes e_1}^{M_{\mathrm{col}}-m}
+&&(\because\ \zeta(m)\ \text{の定義を}\ M_{\mathrm{col}}\ \text{か所へ})\\
+&= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\overbrace{\sigma^z}^{m\text{th}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ \text{Step 1 の}\ e_1,e_2,e_3,e_4\ \text{の定義を}\ M_{\mathrm{col}}\ \text{か所へ})\\
+&= Z_m
+&&(\because\ \text{Step 3 の}\ Z_m\ \text{の表示を右辺から左辺へ})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+F_{q_Y(m)}
+&= e_{\pi(q_Y(m))_1}\boxtimes\cdots\boxtimes e_{\pi(q_Y(m))_{M_{\mathrm{col}}}}
+&&(\because\ F_q\ \text{の定義}\ (q \to q_Y(m)))\\
+&= e_{\pi(\pi^{-1}(\eta(m)))_1}\boxtimes\cdots\boxtimes e_{\pi(\pi^{-1}(\eta(m)))_{M_{\mathrm{col}}}}
+&&(\because\ q_Y(m)\ \text{の定義})\\
+&= e_{\eta(m)_1}\boxtimes\cdots\boxtimes e_{\eta(m)_{M_{\mathrm{col}}}}
+&&(\because\ \pi(\pi^{-1}(p)) = p\ (p \to \eta(m)))\\
+&= \overbrace{e_2\boxtimes\cdots\boxtimes e_2}^{m-1}\boxtimes\overbrace{e_3}^{m\text{th}}\boxtimes\overbrace{e_1\boxtimes\cdots\boxtimes e_1}^{M_{\mathrm{col}}-m}
+&&(\because\ \eta(m)\ \text{の定義を}\ M_{\mathrm{col}}\ \text{か所へ})\\
+&= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\overbrace{\sigma^y}^{m\text{th}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ \text{Step 1 の}\ e_1,e_2,e_3,e_4\ \text{の定義を}\ M_{\mathrm{col}}\ \text{か所へ})\\
+&= Y_m
+&&(\because\ \text{Step 3 の}\ Y_m\ \text{の表示を右辺から左辺へ})
+\end{aligned}`),
+      paragraph([
+        "Step 5: これら ",
+        math(String.raw`2M_{\mathrm{col}}`),
+        " 個の多重添字は相異なる。",
+        math(String.raw`m,m'\in\{1,\dots,M_{\mathrm{col}}\}`),
+        " について次のように場合分けする。",
+      ]),
+      list([
+        [
+          math(String.raw`\zeta(m)`),
+          " と ",
+          math(String.raw`\zeta(m')`),
+          "（",
+          math(String.raw`m<m'`),
+          "）: 第 ",
+          math(String.raw`m`),
+          " 成分は ",
+          math(String.raw`\zeta(m)_m=4`),
+          "、",
+          math(String.raw`\zeta(m')_m=2`),
+          "（",
+          math(String.raw`m<m'`),
+          " より）であり相異なる。",
+        ],
+        [
+          math(String.raw`\eta(m)`),
+          " と ",
+          math(String.raw`\eta(m')`),
+          "（",
+          math(String.raw`m<m'`),
+          "）: 第 ",
+          math(String.raw`m`),
+          " 成分は ",
+          math(String.raw`\eta(m)_m=3`),
+          "、",
+          math(String.raw`\eta(m')_m=2`),
+          " であり相異なる。",
+        ],
+        [
+          math(String.raw`\zeta(m)`),
+          " と ",
+          math(String.raw`\eta(m')`),
+          " で ",
+          math(String.raw`m=m'`),
+          " のとき: 第 ",
+          math(String.raw`m`),
+          " 成分は ",
+          math(String.raw`4`),
+          " と ",
+          math(String.raw`3`),
+          " で相異なる。",
+        ],
+        [
+          math(String.raw`\zeta(m)`),
+          " と ",
+          math(String.raw`\eta(m')`),
+          " で ",
+          math(String.raw`m<m'`),
+          " のとき: 第 ",
+          math(String.raw`m`),
+          " 成分は ",
+          math(String.raw`4`),
+          " と ",
+          math(String.raw`2`),
+          " で相異なる。",
+        ],
+        [
+          math(String.raw`\zeta(m)`),
+          " と ",
+          math(String.raw`\eta(m')`),
+          " で ",
+          math(String.raw`m>m'`),
+          " のとき: 第 ",
+          math(String.raw`m'`),
+          " 成分は ",
+          math(String.raw`\zeta(m)_{m'}=2`),
+          "（",
+          math(String.raw`m'<m`),
+          " より）と ",
+          math(String.raw`\eta(m')_{m'}=3`),
+          " で相異なる。",
+        ],
+      ]),
+      paragraph([
+        math(String.raw`\zeta(m)`),
+        " と ",
+        math(String.raw`\zeta(m')`),
+        "、",
+        math(String.raw`\eta(m)`),
+        " と ",
+        math(String.raw`\eta(m')`),
+        " で ",
+        math(String.raw`m>m'`),
+        " の場合は、",
+        math(String.raw`m`),
+        " と ",
+        math(String.raw`m'`),
+        " の役割を入れ替えれば上の 1 つ目・2 つ目の場合になる。",
+      ]),
+      paragraph([
+        "以上より ",
+        math(String.raw`\zeta(1),\dots,\zeta(M_{\mathrm{col}}),\eta(1),\dots,\eta(M_{\mathrm{col}})`),
+        " は相異なる ",
+        math(String.raw`2M_{\mathrm{col}}`),
+        " 個の多重添字である。",
+        math(String.raw`\pi^{-1}`),
+        " は単射である。実際 ",
+        math(String.raw`p,p'\in\mathcal{P}`),
+        " が ",
+        math(String.raw`\pi^{-1}(p)=\pi^{-1}(p')`),
+        " を満たすならば",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+p
+&= \pi(\pi^{-1}(p))
+&&(\because\ \pi(\pi^{-1}(p)) = p\ \text{を右辺から左辺へ})\\
+&= \pi(\pi^{-1}(p'))
+&&(\because\ \text{仮定}\ \pi^{-1}(p)=\pi^{-1}(p'))\\
+&= p'
+&&(\because\ \pi(\pi^{-1}(p)) = p\ (p \to p'))
+\end{aligned}`),
+      paragraph([
+        "である。相異なる ",
+        math(String.raw`2M_{\mathrm{col}}`),
+        " 個の多重添字を単射 ",
+        math(String.raw`\pi^{-1}`),
+        " で送ったものなので、",
+        math(String.raw`q_Z(1),\dots,q_Z(M_{\mathrm{col}}),q_Y(1),\dots,q_Y(M_{\mathrm{col}})\in\{1,\dots,N\}`),
+        " は相異なる。",
+      ]),
+      paragraph([
+        "Step 6: 結論。",
+        math(String.raw`\alpha_1,\dots,\alpha_{M_{\mathrm{col}}},\beta_1,\dots,\beta_{M_{\mathrm{col}}}\in\mathbb{C}`),
+        " が",
+      ]),
+      displayMath(
+        String.raw`\sum_{m=1}^{M_{\mathrm{col}}}\alpha_m Z_m+\sum_{m=1}^{M_{\mathrm{col}}}\beta_m Y_m=O`,
+      ),
+      paragraph([
+        "を満たすとする。",
+        math(String.raw`\delta_{qq'}\in\mathbb{C}`),
+        "（",
+        math(String.raw`q,q'\in\{1,\dots,N\}`),
+        "）は ",
+        ref("def_kronecker_delta"),
+        "（",
+        math(String.raw`n \to N`),
+        "）のクロネッカーのデルタ、複素数の有限和は ",
+        ref("def_finite_sum_of_complex_numbers"),
+        "、行列の有限和は ",
+        ref("def_finite_sum_of_matrices"),
+        " による。係数の族を",
+      ]),
+      displayMath(
+        String.raw`d_q := \sum_{m=1}^{M_{\mathrm{col}}}\alpha_m\delta_{q\,q_Z(m)} + \sum_{m=1}^{M_{\mathrm{col}}}\beta_m\delta_{q\,q_Y(m)} \in \mathbb{C} \qquad (q\in\{1,\dots,N\})`,
+      ),
+      paragraph([
+        "とおく。この Step で引く行列の主張の行列の大きさ ",
+        math(String.raw`m, n`),
+        " はどれも ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " に取る（和の添字 ",
+        math(String.raw`m`),
+        " とは別の文字である）。まず準備として次の (t)・(u)・(v) を示す。",
+        math(String.raw`m, m_0\in\{1,\dots,M_{\mathrm{col}}\}`),
+        "、",
+        math(String.raw`q\in\{1,\dots,N\}`),
+        " とする。(t) ",
+        math(String.raw`q\neq q_Z(m)`),
+        " ならば ",
+        math(String.raw`\alpha_m(\delta_{q\,q_Z(m)}F_q)=O`),
+        "、",
+        math(String.raw`q\neq q_Y(m)`),
+        " ならば ",
+        math(String.raw`\beta_m(\delta_{q\,q_Y(m)}F_q)=O`),
+        "。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\alpha_m(\delta_{q\,q_Z(m)}F_q)
+&= \alpha_m(0_{\mathbb{C}}F_q)
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ (q\neq q_Z(m))\bigr)\\
+&= \alpha_m O
+&&\bigl(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}\ (A \to F_q)\bigr)\\
+&= O
+&&\bigl(\because\ \blkref{scalar_multiple_of_zero_matrix}\ (a \to \alpha_m)\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\beta_m(\delta_{q\,q_Y(m)}F_q)
+&= \beta_m(0_{\mathbb{C}}F_q)
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ (q\neq q_Y(m))\bigr)\\
+&= \beta_m O
+&&\bigl(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}\ (A \to F_q)\bigr)\\
+&= O
+&&\bigl(\because\ \blkref{scalar_multiple_of_zero_matrix}\ (a \to \beta_m)\bigr)
+\end{aligned}`),
+      paragraph([
+        "(u) ",
+        math(String.raw`m\neq m_0`),
+        " ならば ",
+        math(String.raw`\alpha_m\delta_{q_Z(m_0)\,q_Z(m)}=0_{\mathbb{C}}`),
+        " かつ ",
+        math(String.raw`\beta_m\delta_{q_Y(m_0)\,q_Y(m)}=0_{\mathbb{C}}`),
+        "。Step 5 より ",
+        math(String.raw`q_Z(m_0)\neq q_Z(m)`),
+        "、",
+        math(String.raw`q_Y(m_0)\neq q_Y(m)`),
+        " だからである。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\alpha_m\delta_{q_Z(m_0)\,q_Z(m)}
+&= \alpha_m 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ (q_Z(m_0)\neq q_Z(m)\ \text{は Step 5 から})\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z \to \alpha_m)\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\beta_m\delta_{q_Y(m_0)\,q_Y(m)}
+&= \beta_m 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ (q_Y(m_0)\neq q_Y(m)\ \text{は Step 5 から})\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z \to \beta_m)\bigr)
+\end{aligned}`),
+      paragraph([
+        "(v) すべての ",
+        math(String.raw`m, m_0`),
+        " について ",
+        math(String.raw`\beta_m\delta_{q_Z(m_0)\,q_Y(m)}=0_{\mathbb{C}}`),
+        " かつ ",
+        math(String.raw`\alpha_m\delta_{q_Y(m_0)\,q_Z(m)}=0_{\mathbb{C}}`),
+        "。Step 5 より ",
+        math(String.raw`q_Z(m_0)\neq q_Y(m)`),
+        "、",
+        math(String.raw`q_Y(m_0)\neq q_Z(m)`),
+        " だからである。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\beta_m\delta_{q_Z(m_0)\,q_Y(m)}
+&= \beta_m 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ (q_Z(m_0)\neq q_Y(m)\ \text{は Step 5 から})\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z \to \beta_m)\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\alpha_m\delta_{q_Y(m_0)\,q_Z(m)}
+&= \alpha_m 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ (q_Y(m_0)\neq q_Z(m)\ \text{は Step 5 から})\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z \to \alpha_m)\bigr)
+\end{aligned}`),
+      paragraph([
+        "次に、",
+        math(String.raw`(d_q)_{q}`),
+        " を係数とする ",
+        math(String.raw`(F_q)_{q}`),
+        " の有限和が ",
+        math(String.raw`O`),
+        " であることを示す。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{q=1}^{N} d_qF_q
+&= \sum_{q=1}^{N}\Bigl(\Bigl(\sum_{m=1}^{M_{\mathrm{col}}}\alpha_m\delta_{q\,q_Z(m)}\Bigr) + \Bigl(\sum_{m=1}^{M_{\mathrm{col}}}\beta_m\delta_{q\,q_Y(m)}\Bigr)\Bigr)F_q
+&&(\because\ d_q\ \text{の定義を}\ N\ \text{か所へ})\\
+&= \sum_{q=1}^{N}\Bigl(\Bigl(\sum_{m=1}^{M_{\mathrm{col}}}\alpha_m\delta_{q\,q_Z(m)}\Bigr)F_q + \Bigl(\sum_{m=1}^{M_{\mathrm{col}}}\beta_m\delta_{q\,q_Y(m)}\Bigr)F_q\Bigr)
+&&\bigl(\because\ \blkref{scalar_sum_distributes_over_matrix}\ (a \to \textstyle\sum_{m}\alpha_m\delta_{q\,q_Z(m)},\ b \to \sum_{m}\beta_m\delta_{q\,q_Y(m)},\ A \to F_q)\ \text{を}\ N\ \text{か所へ}\bigr)\\
+&= \sum_{q=1}^{N}\Bigl(\sum_{m=1}^{M_{\mathrm{col}}}\bigl((\alpha_m\delta_{q\,q_Z(m)})F_q\bigr) + \sum_{m=1}^{M_{\mathrm{col}}}\bigl((\beta_m\delta_{q\,q_Y(m)})F_q\bigr)\Bigr)
+&&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (r \to M_{\mathrm{col}},\ c_j \to \alpha_j\delta_{q\,q_Z(j)}\ \text{または}\ \beta_j\delta_{q\,q_Y(j)},\ A \to F_q)\ \text{を右辺から左辺へ}\ 2N\ \text{か所へ}\bigr)\\
+&= \sum_{q=1}^{N}\Bigl(\sum_{m=1}^{M_{\mathrm{col}}}\alpha_m(\delta_{q\,q_Z(m)}F_q) + \sum_{m=1}^{M_{\mathrm{col}}}\beta_m(\delta_{q\,q_Y(m)}F_q)\Bigr)
+&&\bigl(\because\ \blkref{scalar_multiple_is_associative}\ (a \to \alpha_m\ \text{または}\ \beta_m,\ b \to \delta_{q\,q_Z(m)}\ \text{または}\ \delta_{q\,q_Y(m)},\ A \to F_q)\ \text{を右辺から左辺へ}\ 2NM_{\mathrm{col}}\ \text{か所へ}\bigr)\\
+&= \sum_{q=1}^{N}\sum_{m=1}^{M_{\mathrm{col}}}\alpha_m(\delta_{q\,q_Z(m)}F_q) + \sum_{q=1}^{N}\sum_{m=1}^{M_{\mathrm{col}}}\beta_m(\delta_{q\,q_Y(m)}F_q)
+&&\bigl(\because\ \blkref{finite_sum_of_matrix_sums}\ (r \to N,\ X_j \to \textstyle\sum_{m}\alpha_m(\delta_{j\,q_Z(m)}F_j),\ \text{主張の}\ Y_j \to \sum_{m}\beta_m(\delta_{j\,q_Y(m)}F_j))\bigr)\\
+&= \sum_{m=1}^{M_{\mathrm{col}}}\sum_{q=1}^{N}\alpha_m(\delta_{q\,q_Z(m)}F_q) + \sum_{m=1}^{M_{\mathrm{col}}}\sum_{q=1}^{N}\beta_m(\delta_{q\,q_Y(m)}F_q)
+&&\bigl(\because\ \blkref{finite_double_sum_of_matrices_interchange}\ (r \to N,\ s \to M_{\mathrm{col}},\ X_{a,b} \to \alpha_b(\delta_{a\,q_Z(b)}F_a)\ \text{または}\ \beta_b(\delta_{a\,q_Y(b)}F_a))\ \text{を}\ 2\ \text{か所へ}\bigr)\\
+&= \sum_{m=1}^{M_{\mathrm{col}}}\alpha_m(\delta_{q_Z(m)\,q_Z(m)}F_{q_Z(m)}) + \sum_{m=1}^{M_{\mathrm{col}}}\beta_m(\delta_{q_Y(m)\,q_Y(m)}F_{q_Y(m)})
+&&\bigl(\because\ \blkref{finite_sum_of_matrices_with_single_nonzero_term}\ (r \to N,\ X_a \to \alpha_m(\delta_{a\,q_Z(m)}F_a),\ \text{主張の}\ q \to q_Z(m)\ \text{または}\ X_a \to \beta_m(\delta_{a\,q_Y(m)}F_a),\ \text{主張の}\ q \to q_Y(m))\ \text{を}\ 2M_{\mathrm{col}}\ \text{か所へ。(t)}\bigr)\\
+&= \sum_{m=1}^{M_{\mathrm{col}}}\alpha_m(1_{\mathbb{C}}F_{q_Z(m)}) + \sum_{m=1}^{M_{\mathrm{col}}}\beta_m(1_{\mathbb{C}}F_{q_Y(m)})
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ \text{を}\ 2M_{\mathrm{col}}\ \text{か所へ}\bigr)\\
+&= \sum_{m=1}^{M_{\mathrm{col}}}\alpha_mF_{q_Z(m)} + \sum_{m=1}^{M_{\mathrm{col}}}\beta_mF_{q_Y(m)}
+&&\bigl(\because\ \blkref{scalar_multiple_by_one}\ (A \to F_{q_Z(m)}\ \text{または}\ F_{q_Y(m)})\ \text{を}\ 2M_{\mathrm{col}}\ \text{か所へ}\bigr)\\
+&= \sum_{m=1}^{M_{\mathrm{col}}}\alpha_mZ_m + \sum_{m=1}^{M_{\mathrm{col}}}\beta_mY_m
+&&(\because\ \text{Step 4 の}\ F_{q_Z(m)} = Z_m,\ F_{q_Y(m)} = Y_m\ \text{を}\ 2M_{\mathrm{col}}\ \text{か所へ})\\
+&= O
+&&(\because\ \text{仮定})
+\end{aligned}`),
+      paragraph([
+        "よって Step 2（その ",
+        math(String.raw`d_1,\dots,d_N`),
+        " をここで定めた ",
+        math(String.raw`d_1,\dots,d_N`),
+        " とする）より、すべての ",
+        math(String.raw`q\in\{1,\dots,N\}`),
+        " について ",
+        math(String.raw`d_q=0_{\mathbb{C}}`),
+        " である。",
+        math(String.raw`m_0\in\{1,\dots,M_{\mathrm{col}}\}`),
+        " を任意に取り、これを ",
+        math(String.raw`q \to q_Z(m_0)`),
+        " と ",
+        math(String.raw`q \to q_Y(m_0)`),
+        " で使う。",
+        math(String.raw`M_{\mathrm{col}}\geq 1`),
+        " なので ",
+        math(String.raw`1\in\{1,\dots,M_{\mathrm{col}}\}`),
+        " であり、下の鎖の (v) と ",
+        ref("finite_sum_with_single_nonzero_term"),
+        " は ",
+        math(String.raw`m \to 1`),
+        "・",
+        math(String.raw`n \to 1`),
+        " で使える。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\alpha_{m_0}
+&= \alpha_{m_0}1_{\mathbb{C}}
+&&(\because\ \text{積の単位元を右辺から左辺へ})\\
+&= \alpha_{m_0}\delta_{q_Z(m_0)\,q_Z(m_0)}
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ \text{を右辺から左辺へ}\bigr)\\
+&= \sum_{m=1}^{M_{\mathrm{col}}}\alpha_m\delta_{q_Z(m_0)\,q_Z(m)}
+&&\bigl(\because\ \blkref{finite_sum_with_single_nonzero_term}\ (\text{主張の}\ m \to M_{\mathrm{col}},\ z_j \to \alpha_j\delta_{q_Z(m_0)\,q_Z(j)},\ n \to m_0)\ \text{を右辺から左辺へ。(u)}\bigr)\\
+&= \sum_{m=1}^{M_{\mathrm{col}}}\alpha_m\delta_{q_Z(m_0)\,q_Z(m)} + 0_{\mathbb{C}}
+&&(\because\ \text{加法の単位元を右辺から左辺へ})\\
+&= \sum_{m=1}^{M_{\mathrm{col}}}\alpha_m\delta_{q_Z(m_0)\,q_Z(m)} + \beta_1\delta_{q_Z(m_0)\,q_Y(1)}
+&&(\because\ \text{(v)}\ (m \to 1)\ \text{を右辺から左辺へ})\\
+&= \sum_{m=1}^{M_{\mathrm{col}}}\alpha_m\delta_{q_Z(m_0)\,q_Z(m)} + \sum_{m=1}^{M_{\mathrm{col}}}\beta_m\delta_{q_Z(m_0)\,q_Y(m)}
+&&\bigl(\because\ \blkref{finite_sum_with_single_nonzero_term}\ (\text{主張の}\ m \to M_{\mathrm{col}},\ z_j \to \beta_j\delta_{q_Z(m_0)\,q_Y(j)},\ n \to 1)\ \text{を右辺から左辺へ。(v)}\bigr)\\
+&= d_{q_Z(m_0)}
+&&(\because\ d_q\ \text{の定義}\ (q \to q_Z(m_0)))\\
+&= 0_{\mathbb{C}}
+&&(\because\ \text{上の}\ d_q = 0_{\mathbb{C}}\ (q \to q_Z(m_0)))
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\beta_{m_0}
+&= \beta_{m_0}1_{\mathbb{C}}
+&&(\because\ \text{積の単位元を右辺から左辺へ})\\
+&= \beta_{m_0}\delta_{q_Y(m_0)\,q_Y(m_0)}
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ \text{を右辺から左辺へ}\bigr)\\
+&= \sum_{m=1}^{M_{\mathrm{col}}}\beta_m\delta_{q_Y(m_0)\,q_Y(m)}
+&&\bigl(\because\ \blkref{finite_sum_with_single_nonzero_term}\ (\text{主張の}\ m \to M_{\mathrm{col}},\ z_j \to \beta_j\delta_{q_Y(m_0)\,q_Y(j)},\ n \to m_0)\ \text{を右辺から左辺へ。(u)}\bigr)\\
+&= 0_{\mathbb{C}} + \sum_{m=1}^{M_{\mathrm{col}}}\beta_m\delta_{q_Y(m_0)\,q_Y(m)}
+&&\bigl(\because\ \blkref{complex_zero_plus_is_original}\ \bigl(z \to \textstyle\sum_{m=1}^{M_{\mathrm{col}}}\beta_m\delta_{q_Y(m_0)\,q_Y(m)}\bigr)\ \text{を右辺から左辺へ}\bigr)\\
+&= \alpha_1\delta_{q_Y(m_0)\,q_Z(1)} + \sum_{m=1}^{M_{\mathrm{col}}}\beta_m\delta_{q_Y(m_0)\,q_Y(m)}
+&&(\because\ \text{(v)}\ (m \to 1)\ \text{を右辺から左辺へ})\\
+&= \sum_{m=1}^{M_{\mathrm{col}}}\alpha_m\delta_{q_Y(m_0)\,q_Z(m)} + \sum_{m=1}^{M_{\mathrm{col}}}\beta_m\delta_{q_Y(m_0)\,q_Y(m)}
+&&\bigl(\because\ \blkref{finite_sum_with_single_nonzero_term}\ (\text{主張の}\ m \to M_{\mathrm{col}},\ z_j \to \alpha_j\delta_{q_Y(m_0)\,q_Z(j)},\ n \to 1)\ \text{を右辺から左辺へ。(v)}\bigr)\\
+&= d_{q_Y(m_0)}
+&&(\because\ d_q\ \text{の定義}\ (q \to q_Y(m_0)))\\
+&= 0_{\mathbb{C}}
+&&(\because\ \text{上の}\ d_q = 0_{\mathbb{C}}\ (q \to q_Y(m_0)))
+\end{aligned}`),
+      paragraph([
+        math(String.raw`m_0\in\{1,\dots,M_{\mathrm{col}}\}`),
+        " は任意だったので ",
+      ]),
+      displayMath(
+        String.raw`\alpha_1=\cdots=\alpha_{M_{\mathrm{col}}}=\beta_1=\cdots=\beta_{M_{\mathrm{col}}}=0_{\mathbb{C}}`,
+      ),
+      paragraph([
+        "すなわち ",
+        math(String.raw`Z_1,\dots,Z_{M_{\mathrm{col}}},Y_1,\dots,Y_{M_{\mathrm{col}}}`),
+        " は線型独立である。",
       ]),
     ],
   },

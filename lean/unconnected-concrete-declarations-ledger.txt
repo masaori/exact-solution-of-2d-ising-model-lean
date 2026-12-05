@@ -108,7 +108,6 @@ Ising2D.Conjugation.units_mul_inv_rev_matrix
 Ising2D.EvenSectorBridge.cvec_reVec_add
 Ising2D.EvenSectorBridge.exists_maximizer
 Ising2D.H1plus_eq_H1
-Ising2D.IndependenceStatement
 Ising2D.IsDirectSumOfTwoMat
 Ising2D.IsDirectSumOverBinaryWordsMat
 Ising2D.IsEigenvalue
@@ -381,13 +380,6 @@ Ising2D.halfSign_sub_zero_nonneg
 Ising2D.homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution
 Ising2D.idxOfSpin_val_eq_spinBit
 Ising2D.image_of_matrix_is_subspace
-Ising2D.independenceStatement_pred
-Ising2D.independenceStatement_top
-Ising2D.independenceStatement_zero
-Ising2D.independenceStepCoeff
-Ising2D.independenceStepMatrix
-Ising2D.independenceStep_B_eq_sum
-Ising2D.independenceStep_B_eq_zero
 Ising2D.invertible_product_isUnit
 Ising2D.invertible_product_left_inverse
 Ising2D.invertible_product_right_inverse
@@ -407,7 +399,6 @@ Ising2D.isUnit_VPlus
 Ising2D.isUnit_checkVprime
 Ising2D.jw_mul_jw_same
 Ising2D.kernel_of_matrix_is_subspace
-Ising2D.kronecker_family_of_independent_family_is_independent
 Ising2D.lambdaPlusR_ne_lambdaMinusR
 Ising2D.lambda_mul_lambda_thetaTilde
 Ising2D.lambda_separation
@@ -459,7 +450,6 @@ Ising2D.matrix_conjTranspose_norm
 Ising2D.matrix_conjTranspose_sub
 Ising2D.matrix_conjTranspose_sub_apply
 Ising2D.matrix_conjTranspose_tendsto
-Ising2D.matrix_eq_sum_delta_smul
 Ising2D.matrix_mul_left_tendsto
 Ising2D.matrix_mul_right_tendsto
 Ising2D.matrix_mul_smul_comm_of_commute
@@ -529,10 +519,6 @@ Ising2D.physicalV1halfC_isUnit
 Ising2D.physicalV1halfC_mul_V2_isUnit
 Ising2D.physicalV1halfC_mul_physicalV1halfInvC
 Ising2D.physicalV1halfR_mul_self_map
-Ising2D.prefixEntryProduct
-Ising2D.prefixEntryProduct_eq_prod
-Ising2D.prefixEntryProduct_succ
-Ising2D.prefixEntryProduct_update_of_le
 Ising2D.product_of_two_finite_products_of_matrices
 Ising2D.rayleighSup_nonneg
 Ising2D.rayleigh_bounds_operator_normSq
@@ -569,11 +555,6 @@ Ising2D.spinBit_eq_zero_iff
 Ising2D.sq_I_absGamma2
 Ising2D.sq_absGamma2
 Ising2D.subspace_has_basis
-Ising2D.suffixLetterIndicator
-Ising2D.suffixLetterIndicator_eq
-Ising2D.suffixLetterIndicator_of_le
-Ising2D.suffixLetterIndicator_of_lt
-Ising2D.suffixLetterIndicator_update_of_lt
 Ising2D.sum_Icc_one_gammaFn_tagPoint_eq_sum_fin
 Ising2D.sum_checkIdx_eq_sum_fin_real
 Ising2D.sum_checkPhase

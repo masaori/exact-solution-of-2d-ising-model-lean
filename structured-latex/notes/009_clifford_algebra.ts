@@ -88,7 +88,7 @@ export default defineNotes([
   },
   {
     id: "note_clifford_002_dimension_and_jordan_wigner",
-    targets: ["Z_Y_generate_algebra", "Z_Y_linearly_independent"],
+    targets: ["Z_Y_generate_algebra"],
     title: { text: "読み物：生成される代数の次元が行列全体と一致すること（Jordan–Wigner 構成）" },
     body: [
       paragraph([
@@ -144,16 +144,14 @@ Y_m = \sigma_1^x \cdots \sigma_{m-1}^x\, \sigma_m^y`,
         " を発生させる。弦がなければ異なるサイトの行列は可換になってしまい、クリフォードの関係式は成立しない。",
       ]),
       paragraph([
-        "本文で言えば、",
+        "本文の ",
         ref("Z_Y_generate_algebra"),
         "（",
         math(String.raw`Z, Y`),
         " が ",
         math(String.raw`\mathrm{Mat}(2^M,\mathbb{C})`),
-        " を環として生成する）と ",
-        ref("Z_Y_linearly_independent"),
-        " が、この同型の 2 つの側面（全射性・単射性）に対応している。",
-        "本文はこれを抽象的な同型定理としてではなく、Pauli 行列の具体的な語の計算として示している。",
+        " を環として生成する）が張る側に対応する。",
+        "Z_m, Y_m の線型独立性の証明は、参照用ノートに保存した。",
       ]),
       paragraph([
         "この同型が効いているのは、次の一点である。",

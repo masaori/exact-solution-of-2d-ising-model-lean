@@ -2,7 +2,7 @@
 # 線型独立な族のクロネッカー積の族は線型独立
 
 対応する人手証明:
-`structured-latex/content/002_linear_space_general.ts` の `kronecker_family_of_independent_family_is_independent`
+`structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の「線型独立な族のクロネッカー積の族は線型独立」
 
 記号の読み替え（`ClaimKroneckerFamilyOfSpanningFamilySpans.lean` と同じ）:
 - 人手の `b_1, …, b_4` は Lean の `b : Fin 4 → Mat(2, ℂ)`（添字は `0, …, 3`）、人手の `π(q) ∈ 𝒫 = {1,2,3,4}^M` は

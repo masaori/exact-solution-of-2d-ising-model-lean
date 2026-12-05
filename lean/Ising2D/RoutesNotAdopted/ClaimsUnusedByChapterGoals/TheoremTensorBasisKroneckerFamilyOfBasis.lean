@@ -5,9 +5,8 @@
 `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の
 `note_linear_space_general_001_theorem_tensor_product_basis_kronecker_family_of_basis_unused_by_chapter_goals`
 （もと `structured-latex/content/002_linear_space_general.ts` の `tensor_basis` の (2) と、その証明の Step 3）。
-本文の `Z_Y_generate_algebra` は張ることだけを `kronecker_family_of_spanning_family_spans` で、
-`Z_Y_linearly_independent` は線型独立であることだけを `kronecker_family_of_independent_family_is_independent` で引き、
-この主張を引く箇所が本文に無いので、参照用ノートへ退避した（`Z_Y_linearly_independent` そのものも、2026-12-01 に同じノートへ退避した）。この Lean は形式化の記録として残す。
+本文の `Z_Y_generate_algebra` は張ることだけを `kronecker_family_of_spanning_family_spans` で引き、
+線型独立性の二つの主張とこの主張は本文から引かれないため、参照用ノートに置く。
 
 記号の読み替え（`ClaimKroneckerFamilyOfSpanningFamilySpans.lean` と同じ）:
 - 人手の `𝓑 = {b_1, …, b_4}` は Lean の `b : Fin 4 → Mat(2, ℂ)`（添字は `0, …, 3`）、人手の `π(q) ∈ 𝒫 = {1,2,3,4}^M` は
@@ -35,7 +34,7 @@ Step 3 は、2 つの主張を当てはめて結論を `∧` で並べるだけ�
 
 人手の主張は `M ≥ 1` で述べるが、引く 2 つの主張の Lean が `M` に条件を置かないので、ここでも置かない。
 -/
-import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerFamilyOfIndependentFamilyIsIndependent
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimKroneckerFamilyOfIndependentFamilyIsIndependent
 
 namespace Ising2D
 

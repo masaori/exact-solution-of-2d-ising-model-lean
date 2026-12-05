@@ -7,7 +7,7 @@
 
 対応する人手証明のラベル: **`<kronecker_family_of_independent_family_is_independent>`**
 （`structured-latex/content/002_linear_space_general.ts`。具体版は
-`Ising2D/MathematicalTools/KroneckerProductAndMultiFactorBasis/ClaimKroneckerFamilyOfIndependentFamilyIsIndependent.lean` の
+`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimKroneckerFamilyOfIndependentFamilyIsIndependent.lean` の
 `Ising2D.kronecker_family_of_independent_family_is_independent`、特殊化による導出は同じフォルダの
 `ClaimKroneckerFamilyOfIndependentFamilyIsIndependentFromNecSuf.lean`）。
 

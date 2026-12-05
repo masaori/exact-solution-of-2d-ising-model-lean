@@ -2,7 +2,7 @@
 # `<kronecker_family_of_independent_family_is_independent>` の具体版を必要十分版から導く
 
 対応する人手証明:
-`structured-latex/content/002_linear_space_general.ts` の `kronecker_family_of_independent_family_is_independent`
+`structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の「線型独立な族のクロネッカー積の族は線型独立」
 
 必要十分版は `Ising2D/NecSuf/ProductFamilyOfIndependentFamilyIsIndependent.lean`。具体版は
 `ClaimKroneckerFamilyOfIndependentFamilyIsIndependent.lean` の `kronecker_family_of_independent_family_is_independent` で、
@@ -18,7 +18,7 @@
 3. `x₀ := (0, 0)`（具体版の `U₀` の成分）。
 -/
 import Ising2D.NecSuf.ProductFamilyOfIndependentFamilyIsIndependent
-import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerFamilyOfIndependentFamilyIsIndependent
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimKroneckerFamilyOfIndependentFamilyIsIndependent
 
 namespace Ising2D
 

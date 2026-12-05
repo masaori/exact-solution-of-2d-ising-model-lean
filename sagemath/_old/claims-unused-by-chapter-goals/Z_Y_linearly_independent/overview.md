@@ -36,4 +36,4 @@ check_01 の許容誤差は既定の相対誤差 `1.0e-09`（成分の最大絶�
 bash sagemath/tools/run-all-checks.sh 163
 ```
 
-実行ログは `sagemath/check/163_Z_Y_linearly_independent/logs/` に保存してある（この表の数値はそのログから取った）。
+実行ログは `sagemath/_old/claims-unused-by-chapter-goals/Z_Y_linearly_independent/logs/` に保存してある（この表の数値はそのログから取った）。
