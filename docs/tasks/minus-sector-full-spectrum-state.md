@@ -10,13 +10,14 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 
 | 行 | 中身 | 依存 | 受け持ち | 主に触るファイル | 状態 |
 | --- | --- | --- | --- | --- | --- |
-| 本文1 | `𝓕^{(−)}`・`P^{(−)}`・`H_1^{(−)}`・`V_1^{(−)}`・`V^{(−)}`・`WP^{(−)} = V^{(−)}P^{(−)}`・`Z` のセクター分解を、ノート `minus_sector_not_adopted.ts` からいまの記法で移す。検算を付ける | Lean の点検の完了 | 主経路 | `eigenvalue_problem_minus_sector_diagonalization.ts`（新）、`minus_sector_not_adopted.ts` | 未着手 |
+| 道具1 | 英訳の段の状態台帳から移した行。`schema.ts`・`tools/`・`npm run gen` が相対パスで読む部品（`domain-model/`・`renderers/`・`codegen/`）を、版を固定した masaori/structured-latex から読む形に変え、このリポジトリだけで `npm run check` と `npm run build:pdf` を通す（英訳の runbook のゴールラインの 1。`build:pdf` が組めない文字 22 件もここで直す） | Lean の点検の完了・masaori/structured-latex の切り出し | 主経路 | `structured-latex/schema.ts`、`structured-latex/tools/`、`structured-latex/package.json` | 未着手 |
+| 本文1 | `𝓕^{(−)}`・`P^{(−)}`・`H_1^{(−)}`・`V_1^{(−)}`・`V^{(−)}`・`WP^{(−)} = V^{(−)}P^{(−)}`・`Z` のセクター分解を、ノート `minus_sector_not_adopted.ts` からいまの記法で移す。検算を付ける | 道具1 | 主経路 | `eigenvalue_problem_minus_sector_diagonalization.ts`（新）、`minus_sector_not_adopted.ts` | 未着手 |
 | 本文2 | 整数運動量の Fourier 変換（`μ = 1,…,M`、対 `μ ↔ M − μ`、零モード `μ = M`、`M` 偶数の `μ = M/2`）と `A(θ_μ)` の分解・対角化を、ノート `integer_momentum_route_not_adopted.ts` から移す。零モードの値を符号つきの `e(0) = 2(K_2^* − K_1)` で定め、`γ(0) = |e(0)|` を示す | 本文1 | 主経路 | 同上の章、`integer_momentum_route_not_adopted.ts` | 未着手 |
 | 本文3 | `V^{(−)} = cV'^{(−)}`、`c = (2 sinh 2K_2)^{M/2}`、数演算子と同時固有空間、全空間の `2^M` 個の固有値 | 本文2 | 主経路 | 同上の章、同上のノート | 未着手 |
 | 本文4 | `tr(εV^{(−)}) = (2e^{−K_2}cosh K_1)^M − (2e^{K_2}sinh K_1)^M` を開鎖のスピン和で示す | 本文1 | 並列 | `eigenvalue_problem_minus_sector_selection_rule.ts`（新） | 未着手 |
 | 本文5 | 同時固有空間の `ε` の固有値、`𝓕^{(−)}` に入る固有ベクトル（臨界点を含む）、`c_−(M)` の値。ノートの誤った注意を消す | 本文3・本文4 | 主経路 | 本文4 と同じ章、`minus_sector_not_adopted.ts` | 未着手 |
 | 本文6 | `W` の全固有値の主張と、系として有限の `Z` の 4 項の式（Kaufman）。`c_between_Lambda_half_and_twice_Lambda_half` の注記を直す | 本文5 | 主経路 | `eigenvalue_problem_full_spectrum_of_transfer_matrix.ts`（新）、`thermodynamic_limit_column_limit_and_closed_form.ts` | 未着手 |
-| 本文7a | 冒頭の節「Schultz–Mattis–Lieb と Kaufman の方法との対応」のうち、記号の対応と、runbook の 19 段の表の段 1〜4・7・8・10・11・13（(+) 側）・14・18・19、道具が違う 2 段の理由、入れなかった内容 | Lean の点検の完了 | 並列 | `chapter_organization.ts` | 未着手 |
+| 本文7a | 冒頭の節「Schultz–Mattis–Lieb と Kaufman の方法との対応」のうち、記号の対応と、runbook の 19 段の表の段 1〜4・7・8・10・11・13（(+) 側）・14・18・19、道具が違う 2 段の理由、入れなかった内容 | 道具1 | 並列 | `chapter_organization.ts` | 未着手 |
 | 本文7b | 同じ節の段 5・6・9・12・13（(−) 側）・15〜17、「部と章の並び」と論文のゴールへの三つの章の追加、ゴールの段落に閉形式の導出の筋が SML・Kaufman に沿うことの一文 | 本文6・本文7a | 主経路 | `chapter_organization.ts` | 未着手 |
 | 本文8 | README 6 節、使い終えたノートの片付け、`docs/research/` の対応表の書き換え | 本文7b | 主経路 | `README.md`、`structured-latex/notes/`、`docs/research/` | 未着手 |
 | Lean1 | 本文1 の具体版（`RoutesNotAdopted/MinusSector/` から移して直す） | 本文1 | codex | `MinusSectorDiagonalization/`、`RoutesNotAdopted/MinusSector/` | 未着手 |
@@ -29,10 +30,10 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 ## 依存の図
 
 ```
-本文1 ─┬─ 本文2 ── 本文3 ─┬─ 本文5 ── 本文6 ── 本文7b ── 本文8
-       │                   │
-       └─ 本文4 ───────────┘
-本文7a ──────────────────────────────────── 本文7b
+道具1 ─┬─ 本文1 ─┬─ 本文2 ── 本文3 ─┬─ 本文5 ── 本文6 ── 本文7b ── 本文8
+       │         │                   │                     │
+       │         └─ 本文4 ───────────┘                     │
+       └─ 本文7a ──────────────────────────────────────────┘
 本文1 → Lean1 → Lean2（本文2・本文3 を追う）─┐
 本文4 + Lean1 → Lean3 ───────────────────────┴─ Lean4（本文5 を待つ）→ Lean5（本文6 を待つ）→ Lean6
 ```
@@ -49,3 +50,5 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
   両論文の方法を 19 段に分けて入れるもの・入れないものを判定し（runbook の「入れるもの・入れないもの」）、対応の節を SML と Kaufman の両方にした。
   行の分け方と依存は変えていない。
 - 2026-12-05: 代表の指示で、この段の後に本文の英訳の段（[english-translation-runbook.md](english-translation-runbook.md)）を置いた。この段の行は変えていない。
+- 2026-12-05: 本文の行は `npm run check` を通すことが要るが、論文の道具はこのリポジトリ単体の作業ツリーでは動かない（CLAUDE.md「共通ツール」）。
+  それを直す英訳の段の行「英道具1」が (−) セクターの段の完了を待っていて、二つの段が互いに待ち合うので、その行をこの表の先頭の行「道具1」へ移した。
