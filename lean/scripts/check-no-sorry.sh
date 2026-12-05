@@ -2223,7 +2223,7 @@ targets=(
   Ising2D.matrix_transpose_sub_of_necSuf
   Ising2D.finite_sum_transpose_of_matrices_of_necSuf
   Ising2D.transpose_smul_tensorPow
-  Ising2D.transpose_sub_tensorPow
+  Ising2D.transpose_sub_tensorPow_of_necSuf
   Ising2D.finite_sum_transpose_tensorPow
   "Ising2D.NecSuf.transpose_add_matrix_apply'"
   "Ising2D.NecSuf.transpose_add_matrix'"

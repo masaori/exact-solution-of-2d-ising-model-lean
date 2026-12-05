@@ -16,8 +16,8 @@
 
 * 行列の等号を、番号で読んだ全ての成分の等号にする（`tensorPow_entries_by_kronecker_numbering`、`def_complex_matrices`）。
 * 差・スカラー倍の成分を、番号の上の本文の式へ移す（`tensorPow_sub_apply`（`def_matrix_difference`）・`tensorPow_smul_apply`（`def_matrix_scalar_multiple`））。
-* 番号で読んだ成分の行列（`Fin n` の添字の行列）について、人手の主張の成分の鎖（`ClaimScalarMultiplesOfOneMatrix.lean` の
-  `smul_sub_smul_matrix_apply`）を引く。人手の主張は任意の `m, n` について述べてあり、ここはその `2^M` の場合である。
+* 番号で読んだ成分の行列（`Fin n` の添字の行列）について、人手の主張の具体版（`ClaimScalarMultiplesOfOneMatrix.lean` の
+  `smul_sub_smul_matrix`）を引く。人手の主張は任意の `m, n` について述べてあり、ここはその `2^M` の場合である。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
@@ -39,7 +39,7 @@ theorem smul_sub_smul_tensorPow {M : ℕ} (a b : ℂ) (A : TensorPow M) : a • 
     _ = (a • Aν) i k - (b • Aν) i k := by
         rw [matrix_smul_apply, matrix_smul_apply]                                 -- `def_matrix_scalar_multiple` を 2 箇所
     _ = (a • Aν - b • Aν) i k := (matrix_sub_apply _ _ _ _).symm                  -- `def_matrix_difference`
-    _ = ((a - b) • Aν) i k := smul_sub_smul_matrix_apply a b Aν i k               -- `difference_of_scalar_multiples_of_one_matrix`
+    _ = ((a - b) • Aν) i k := by rw [smul_sub_smul_matrix a b Aν]                 -- `difference_of_scalar_multiples_of_one_matrix`
     _ = (a - b) * Aν i k := matrix_smul_apply _ _ _ _                             -- `def_matrix_scalar_multiple`
     _ = (a - b) * A (σ i) (σ k) := by simp only [hAν, Matrix.of_apply]            -- 番号で読んだ成分の行列 `Aν` の定義
     _ = ((a - b) • A) (σ i) (σ k) := (tensorPow_smul_apply _ _ _ _).symm          -- `def_matrix_scalar_multiple`

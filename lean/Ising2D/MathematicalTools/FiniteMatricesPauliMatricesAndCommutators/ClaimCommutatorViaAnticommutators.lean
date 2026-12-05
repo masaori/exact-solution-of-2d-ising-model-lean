@@ -77,10 +77,10 @@ theorem acomm_sum_smul (c : ι → S) (d : κ → S) (x : ι → R) (y : κ → 
     rw [sum_smul_mul_sum_smul, Finset.sum_comm]
     exact Finset.sum_congr rfl fun i _ =>
       Finset.sum_congr rfl fun j _ => by rw [mul_comm]
-  rw [acomm, sum_smul_mul_sum_smul, hBA, ← Finset.sum_add_distrib]
+  rw [acomm_def, sum_smul_mul_sum_smul, hBA, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun j _ => by rw [acomm, smul_add]
+  exact Finset.sum_congr rfl fun j _ => by rw [acomm_def, smul_add]
 
 end Bilinear
 

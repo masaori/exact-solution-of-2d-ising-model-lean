@@ -86,16 +86,16 @@
   `Mat(2^M, ℂ)` の場合の具体版 `positive_real_multiple_preserves_positive_definite_tensorPow`（番号で読んだ成分の行列について、人手の 13 行の鎖と
   1 対 1 の添字 `Fin n` の具体版を引く。`ClaimTensorPowPositiveDefiniteCongruenceRealMultipleAndTrace.lean`）を引く。
 - Step 1 の `transpose_of_matrix_product`・`transpose_of_matrix_scalar_multiple`・`transpose_of_finite_sum_of_matrices`、Step 2 の `(½K_1D)^⊤` の鎖の `transpose_of_matrix_scalar_multiple` は、添字が `Conf M` の行列なので、
-  `TensorPow M` の系 `transpose_mul_tensorPow`・`transpose_smul_tensorPow`・`finite_sum_transpose_tensorPow`（必要十分版を添字 `Conf M` へ特殊化したもの。
-  具体版（添字 `Fin m`）と手順は同じ。`ClaimIHPauliForm.lean` の Step 3 の節と同じ扱い）を引く。
+  `Mat(2^M, ℂ)` の場合の具体版 `transpose_mul_tensorPow`・`transpose_smul_tensorPow`・`finite_sum_transpose_tensorPow`
+  （`ClaimTensorPowTransposeOfMatrixSumsProductsAndScalarMultiples.lean`。番号で読んだ成分の行列へ添字 `Fin m` の具体版を当てる）を引く。
 - 人手の Step 1 は `M_col ≥ 1` で述べる。Lean の鎖は `M = n + 1` で述べ（`K1D_transpose_succ`・`K1D_hasRealEntries_succ`）、
   人手の範囲外の `M = 0` は、添字が空で `D` が零行列であることによる補助の場合分けで一般の `M` の形（`K1D_transpose`・`K1D_hasRealEntries`）へ広げる。
 - Step 2 の `exp_of_real_symmetric_is_real_symmetric` と Step 3 の `V_2^⊤ = V_2` の鎖の `transpose_of_matrix_scalar_multiple` は、添字が `Conf M` の行列なので、
-  `TensorPow M` で述べた具体版 `exp_of_real_symmetric_is_real_symmetric` と系 `transpose_smul_tensorPow` を引く。
+  `TensorPow M` で述べた具体版 `exp_of_real_symmetric_is_real_symmetric` と具体版 `transpose_smul_tensorPow` を引く。
 - `W_real_is_positive_definite` の鎖と `trace_of_W_power_via_W_real` の鎖の 4 段目の `real_inclusion_preserves_finite_sum` は、
   添字が `𝓘_M`（Lean の `Conf M`。成分の番号 `{1,…,2^M}`）の和なので、本文の `𝓘_M` の上の和の定義で `{1,…,2^M}` の上の和へ開いて
   具体版 `real_inclusion_of_finite_sum` を当てる `real_inclusion_of_finite_sum_over_multi_indices` を引く。各項へ当てる行は `Finset.sum_congr` で項ごとに 1 回ずつ当てる。
-- Step 3 の `W^⊤ = W` の鎖の `transpose_of_matrix_product` は、添字が `Conf M` の行列なので `TensorPow M` の系 `transpose_mul_tensorPow` を引き、
+- Step 3 の `W^⊤ = W` の鎖の `transpose_of_matrix_product` は、添字が `Conf M` の行列なので `Mat(2^M, ℂ)` の場合の具体版 `transpose_mul_tensorPow` を引き、
   `mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を引く。
 - 可逆性の段の `matrix_double_negation`・`exp_of_negative_is_left_inverse`・`def_invertible_elements_of_R` (ii) は、添字が `Conf M` の行列なので
   `TensorPow M` の系 `neg_neg_tensorPow`（具体版。`ClaimTensorPowDoubleNegation.lean`）・`matExp_neg_mul_matExp_tensorPow`（具体版。`ClaimTensorPowExpOfNegativeIsLeftInverse.lean`）と、(ii) の `Mat(2^M, ℂ)` の 2 本の 6 行の鎖の具体版
@@ -127,7 +127,7 @@ import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimTracePowerSandwi
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowPositiveDefiniteCongruenceRealMultipleAndTrace
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealMultipleOfHermitianIsHermitian
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimTensorPowExpOfNegativeIsLeftInverse
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixProductFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowTransposeOfMatrixSumsProductsAndScalarMultiples
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimProductOfRealEntryMatricesHasRealEntries
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimExpOfRealSymmetricIsRealSymmetric
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTensorPowInvertibleElementsProduct
@@ -234,7 +234,7 @@ theorem sigmaZ_mul_sigmaZ_nextSite_transpose {M : ℕ} (m : Fin M) :
   calc (sigmaZ m * sigmaZ (nextSite m))ᵀ
       = (sigmaZ m * sigmaZ (nextSite m))ᵀ := rfl                            -- 準備の `σ^z_{m+1} = σ^z_{m^+}`（Lean の `D` は `nextSite` で書いてある）
     _ = (sigmaZ (nextSite m))ᵀ * (sigmaZ m)ᵀ :=
-        transpose_mul_tensorPow _ _                                         -- `transpose_of_matrix_product`（必要十分版の `Conf M` への特殊化。`m, n, p → d`, `A → σ^z_m`, `B → σ^z_{m^+}`）
+        transpose_mul_tensorPow _ _                                         -- `transpose_of_matrix_product`（`Mat(2^M, ℂ)` の場合の具体版。`m, n, p → d`, `A → σ^z_m`, `B → σ^z_{m^+}`）
     _ = sigmaZ (nextSite m) * sigmaZ m := by
         rw [sigmaZ_transpose, sigmaZ_transpose]                             -- 上で得た `(σ^z_k)^⊤ = σ^z_k` を `k → m^+` と `k → m` へ同時に適用
     _ = sigmaZ m * sigmaZ (nextSite m) :=
@@ -249,9 +249,9 @@ theorem K1D_transpose_succ (K1 : ℝ) (n : ℕ) :
       = ((K1 : ℂ) • ∑ m : Fin (n + 1), sigmaZ m * sigmaZ (nextSite m))ᵀ := rfl
                                                                             -- `def_transfer_matrix_square_root` の `D` の定義
     _ = (K1 : ℂ) • (∑ m : Fin (n + 1), sigmaZ m * sigmaZ (nextSite m))ᵀ :=
-        transpose_smul_tensorPow _ _                                        -- `transpose_of_matrix_scalar_multiple`（必要十分版の `Conf M` への特殊化。`m, n → d`, `c → (K_1)_ℂ`, `A → Σσ^z_ℓσ^z_{ℓ+1}`）
+        transpose_smul_tensorPow _ _                                        -- `transpose_of_matrix_scalar_multiple`（`Mat(2^M, ℂ)` の場合の具体版。`m, n → d`, `c → (K_1)_ℂ`, `A → Σσ^z_ℓσ^z_{ℓ+1}`）
     _ = (K1 : ℂ) • ∑ m : Fin (n + 1), (sigmaZ m * sigmaZ (nextSite m))ᵀ := by
-        rw [finite_sum_transpose_tensorPow n]                               -- `transpose_of_finite_sum_of_matrices`（必要十分版の `Conf M` への特殊化。主張の行数・列数 `m, n → d`, `r → M_col`, `X_ℓ → σ^z_ℓσ^z_{ℓ+1}`（`1 ≤ ℓ ≤ M_col`））
+        rw [finite_sum_transpose_tensorPow n]                               -- `transpose_of_finite_sum_of_matrices`（`Mat(2^M, ℂ)` の場合の具体版。主張の行数・列数 `m, n → d`, `r → M_col`, `X_ℓ → σ^z_ℓσ^z_{ℓ+1}`（`1 ≤ ℓ ≤ M_col`））
     _ = (K1 : ℂ) • ∑ m : Fin (n + 1), sigmaZ m * sigmaZ (nextSite m) := by
         rw [Finset.sum_congr rfl fun m _ => sigmaZ_mul_sigmaZ_nextSite_transpose m]
                                                                             -- 上で得た `(σ^z_mσ^z_{m+1})^⊤ = σ^z_mσ^z_{m+1}` を各項へ
@@ -348,7 +348,7 @@ theorem halfK1D_transpose (K1 : ℝ) :
       = ((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) :=
   calc (((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)))ᵀ
       = ((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m))ᵀ :=
-        transpose_smul_tensorPow _ _                    -- `transpose_of_matrix_scalar_multiple`（必要十分版の `Conf M` への特殊化。主張の行数・列数 `m, n → d`, `c → (½)_ℂ`, `A → K_1D`）
+        transpose_smul_tensorPow _ _                    -- `transpose_of_matrix_scalar_multiple`（`Mat(2^M, ℂ)` の場合の具体版。主張の行数・列数 `m, n → d`, `c → (½)_ℂ`, `A → K_1D`）
     _ = ((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) := by
         rw [K1D_transpose]                              -- Step 1 の `(K_1D)^⊤ = K_1D`
     _ = ((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) := rfl   -- `½K_1D` の略記
@@ -429,7 +429,7 @@ theorem V2_transpose {K2 : ℝ} (hK2 : 0 < K2) : (V2 M K2)ᵀ = V2 M K2 :=
       = (((twoS2Pow M K2 : ℝ) : ℂ) • expS2C M K2)ᵀ := by
         rw [V2_eq_twoS2Pow_smul_expS2C hK2]                                     -- `V_2 = (2s_2)^{M_col/2}A`
     _ = ((twoS2Pow M K2 : ℝ) : ℂ) • (expS2C M K2)ᵀ :=
-        transpose_smul_tensorPow _ _                                            -- `transpose_of_matrix_scalar_multiple`（必要十分版の `Conf M` への特殊化。主張の行数・列数 `m, n → d`, `c → ((2s_2)^{M_col/2})_ℂ`, `A → A`）
+        transpose_smul_tensorPow _ _                                            -- `transpose_of_matrix_scalar_multiple`（`Mat(2^M, ℂ)` の場合の具体版。主張の行数・列数 `m, n → d`, `c → ((2s_2)^{M_col/2})_ℂ`, `A → A`）
     _ = ((twoS2Pow M K2 : ℝ) : ℂ) • expS2C M K2 := by
         rw [(expS2C_isRealSymmetric K2).2]                                      -- Step 2 の `A^⊤ = A`（`def_real_symmetric_complex_matrix` の第 2 成分）
     _ = V2 M K2 := (V2_eq_twoS2Pow_smul_expS2C hK2).symm                        -- `V_2 = (2s_2)^{M_col/2}A`

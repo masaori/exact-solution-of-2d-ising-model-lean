@@ -157,16 +157,10 @@ Ising2D.Y_zero
 Ising2D.absGamma2_thetaTilde_sq_pos
 Ising2D.acomm_Y_Y_clifford
 Ising2D.acomm_Z_Z_clifford
-Ising2D.acomm_def
 Ising2D.acomm_sum_smul_left
 Ising2D.actsBy_TConj_V2_check
 Ising2D.add_mem_evenEigenvectors
 Ising2D.add_mul_matrix
-Ising2D.adjTwo_mul
-Ising2D.adjTwo_mul_apply_00
-Ising2D.adjTwo_mul_apply_01
-Ising2D.adjTwo_mul_apply_10
-Ising2D.adjTwo_mul_apply_11
 Ising2D.antiperiodic_complex_exp_sum
 Ising2D.antiperiodic_complex_exp_sum_delta_difference
 Ising2D.antiperiodic_complex_exp_sum_dvd
@@ -255,7 +249,6 @@ Ising2D.cosh_sinh_basic_properties_1
 Ising2D.cvec_apply
 Ising2D.cvec_ne_zero
 Ising2D.cvec_smul
-Ising2D.detInv_smul_adjTwo_mul
 Ising2D.det_AMat_eq_gamma1_sq_add
 Ising2D.det_AMat_sub_smul_eq_zero_iff
 Ising2D.det_AMat_thetaTilde_eq_one
@@ -326,8 +319,6 @@ Ising2D.finite_sum_of_negated_real_numbers
 Ising2D.finite_sum_of_real_numbers_with_single_nonzero_term_succ
 Ising2D.finite_sum_of_zero_matrices
 Ising2D.finite_sum_smul_of_matrices
-Ising2D.finite_sum_smul_one_matrix
-Ising2D.finite_sum_smul_one_matrix_apply
 Ising2D.finrank_range_Qproj_univ
 Ising2D.gamma1R_periodic
 Ising2D.gamma1R_thetaTilde_add_int_mul
@@ -502,9 +493,7 @@ Ising2D.sinh_two_Kstar_eq_half_inv_tanh_sub_tanh
 Ising2D.smulUnits_val
 Ising2D.smul_matrix_tendsto
 Ising2D.smul_mem_evenEigenvectors
-Ising2D.smul_mul_matrix
 Ising2D.smul_neg_matrix
-Ising2D.smul_sub_smul_matrix
 Ising2D.spinBit_eq
 Ising2D.spinBit_eq_zero_iff
 Ising2D.sq_I_absGamma2
@@ -534,7 +523,6 @@ Ising2D.trace_binaryWordMatrixSum
 Ising2D.trace_of_scalar_multiple
 Ising2D.trace_power_upper_bound_physical
 Ising2D.two_real_inclusion_sub_one
-Ising2D.two_sided_inverse_of_two_by_two
 Ising2D.vPlusDataOf_C
 Ising2D.vPlusDataOf_eta_univ_eq_one
 Ising2D.vPlusDataOf_gam

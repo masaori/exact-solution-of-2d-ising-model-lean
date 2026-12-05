@@ -2005,7 +2005,7 @@ X - O
     kind: "claim",
     title: { text: "一つの行列のスカラー倍の有限和は係数の有限和によるスカラー倍に等しい" },
     labels: ["finite_sum_of_scalar_multiples_of_one_matrix"],
-    lean: ["Ising2D.finite_sum_smul_one_matrix", "Ising2D.finite_sum_smul_one_matrix_apply"],
+    lean: ["Ising2D.finite_sum_smul_one_matrix", "Ising2D.finite_sum_smul_one_matrix_apply", "Ising2D.finite_sum_smul_one_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n, r \in \mathbb{Z}_{\geq 1}`),
@@ -5393,7 +5393,7 @@ G(X - W)
     kind: "claim",
     title: { text: "行列のスカラー倍の転置は転置のスカラー倍" },
     labels: ["transpose_of_matrix_scalar_multiple"],
-    lean: ["Ising2D.matrix_transpose_smul", "Ising2D.matrix_transpose_smul_apply"],
+    lean: ["Ising2D.matrix_transpose_smul", "Ising2D.matrix_transpose_smul_apply", "Ising2D.transpose_smul_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
@@ -5499,7 +5499,7 @@ G(X - W)
     kind: "claim",
     title: { text: "行列の有限和の転置は転置の有限和" },
     labels: ["transpose_of_finite_sum_of_matrices"],
-    lean: ["Ising2D.finite_sum_transpose_of_matrices"],
+    lean: ["Ising2D.finite_sum_transpose_of_matrices", "Ising2D.finite_sum_transpose_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n, r \in \mathbb{Z}_{\geq 1}`),
@@ -5568,7 +5568,7 @@ G(X - W)
     kind: "claim",
     title: { text: "行列の積の転置は転置を逆の順に掛けた積" },
     labels: ["transpose_of_matrix_product"],
-    lean: ["Ising2D.matrix_transpose_mul", "Ising2D.matrix_transpose_mul_apply"],
+    lean: ["Ising2D.matrix_transpose_mul", "Ising2D.matrix_transpose_mul_apply", "Ising2D.transpose_mul_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n, p \in \mathbb{Z}_{\geq 1}`),

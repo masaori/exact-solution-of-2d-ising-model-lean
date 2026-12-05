@@ -5,10 +5,12 @@
 係数 `R := ℂ`、添字 `Fin m`・`Fin n` の特殊化として得る。人手のラベルは `transpose_of_matrix_sum`・`transpose_of_matrix_scalar_multiple`・
 `transpose_of_matrix_difference`・`transpose_of_finite_sum_of_matrices`。
 
-`TensorPow M`（添字 `Conf M`）の系も同じ必要十分版の特殊化として置く。具体版は添字が `Fin m` の行列について述べてあり、
-`Conf M` の行列には当てはまらないためである（`ClaimScalarMultipleDistributesOverMatrixSumFromNecSuf.lean` と同じ）。
+`TensorPow M`（添字 `Conf M`）の具体版 `ClaimTensorPowTransposeOfMatrixSumsProductsAndScalarMultiples.lean` の主張
+`transpose_smul_tensorPow`・`finite_sum_transpose_tensorPow` も、同じ必要十分版の添字 `Conf M` の特殊化として得る
+（`transpose_smul_tensorPow_of_necSuf`・`transpose_sub_tensorPow_of_necSuf`・`finite_sum_transpose_tensorPow_of_necSuf`）。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixSumsAndScalarMultiples
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowTransposeOfMatrixSumsProductsAndScalarMultiples
 import Ising2D.NecSuf.TransposeOfMatrixSums
 import Ising2D.Basic
 
@@ -33,16 +35,19 @@ theorem finite_sum_transpose_of_matrices_of_necSuf {m n : ℕ} (r : ℕ) (X : Fi
     (∑ j, X j)ᵀ = ∑ j, (X j)ᵀ :=
   NecSuf.finite_sum_transpose_matrix' r X
 
-/-- `transpose_of_matrix_scalar_multiple` の `TensorPow M` での系（`NecSuf.transpose_smul_matrix'` の添字 `Conf M` の特殊化）。 -/
-theorem transpose_smul_tensorPow {M : ℕ} (c : ℂ) (A : TensorPow M) : (c • A)ᵀ = c • Aᵀ :=
+/-- 具体版 `transpose_smul_tensorPow`（`transpose_of_matrix_scalar_multiple` の `TensorPow M` での具体版）を
+`NecSuf.transpose_smul_matrix'` の添字 `Conf M` の特殊化として得る。 -/
+theorem transpose_smul_tensorPow_of_necSuf {M : ℕ} (c : ℂ) (A : TensorPow M) : (c • A)ᵀ = c • Aᵀ :=
   NecSuf.transpose_smul_matrix' c A
 
-/-- `transpose_of_matrix_difference` の `TensorPow M` での系（`NecSuf.transpose_sub_matrix'` の添字 `Conf M` の特殊化）。 -/
-theorem transpose_sub_tensorPow {M : ℕ} (A B : TensorPow M) : (A - B)ᵀ = Aᵀ - Bᵀ :=
+/-- 具体版 `transpose_sub_tensorPow`（`transpose_of_matrix_difference` の `TensorPow M` での具体版）を
+`NecSuf.transpose_sub_matrix'` の添字 `Conf M` の特殊化として得る。 -/
+theorem transpose_sub_tensorPow_of_necSuf {M : ℕ} (A B : TensorPow M) : (A - B)ᵀ = Aᵀ - Bᵀ :=
   NecSuf.transpose_sub_matrix' A B
 
-/-- `transpose_of_finite_sum_of_matrices` の `TensorPow M` での系（`NecSuf.finite_sum_transpose_matrix'` の添字 `Conf M` の特殊化）。 -/
-theorem finite_sum_transpose_tensorPow {M : ℕ} (r : ℕ) (X : Fin (r + 1) → TensorPow M) :
+/-- 具体版 `finite_sum_transpose_tensorPow`（`transpose_of_finite_sum_of_matrices` の `TensorPow M` での具体版）を
+`NecSuf.finite_sum_transpose_matrix'` の添字 `Conf M` の特殊化として得る。 -/
+theorem finite_sum_transpose_tensorPow_of_necSuf {M : ℕ} (r : ℕ) (X : Fin (r + 1) → TensorPow M) :
     (∑ j, X j)ᵀ = ∑ j, (X j)ᵀ :=
   NecSuf.finite_sum_transpose_matrix' r X
 

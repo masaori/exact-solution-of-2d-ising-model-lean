@@ -1,5 +1,7 @@
 # Lean の通しの証明と章立てへの組み直しの状態
 
+2026-12-05: 繋がりの行「全ての具体版の宣言を一つの最終定理へ繋ぐ」の一単位として、有限行列の道具（行列の和・積・スカラー倍・有限和の転置、スカラー倍の有限和、スカラー倍の差、2×2 の両側逆元、反交換子の定義の補題）を、本文が根拠に引く箇所の Lean の証明でそれを使う形にして繋いだ。`Mat(2^M, ℂ)` の転置とスカラー倍の有限和の具体版（`ClaimTensorPowTransposeOfMatrixSumsProductsAndScalarMultiples.lean`・`ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix.lean`）を立て、これまで必要十分版の特殊化だった同名の宣言は導出の側で `_of_necSuf` に改名した。本文は `002_linear_space_general.ts` の 4 ブロックの欄 `lean` に具体版の名前を足しただけで、主張と証明は変えていない。差の転置の具体版は、使う側（`ClaimIHPauliForm.lean`）が既にファイル内の補題で済ませていて繋がらないので立てなかった（その補題を具体版へ寄せるのは固有値問題の章の行の件）。反交換子は定義の補題 `acomm_def` だけが繋がり、本文の反交換子の定義（`matAcomm`）は繋がっていない。
+
 2026-12-05: `recover_Z_Y_from_check_Z_Y` の逆変換で一項だけを残す段を、本文が引く行列の有限和の具体版に替えた。行列全体の主張と、そこから使う成分の主張が最終定理へ繋がり、繋がりの台帳から二宣言を除いた。本文は変更していない。
 
 2026-12-05: `epsilon_real_permutes_entries_by_spin_flip` の最後の有限和の段で、本文が引く `finite_sum_with_single_nonzero_term` の具体版を使う形にした。添字が有限型の場合の補題と、その証明が引く連番添字の場合の補題が最終定理へ繋がり、繋がりの台帳から二宣言を除いた。本文は変更していない。

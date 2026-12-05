@@ -246,7 +246,7 @@ theorem inv_eq_detInv_smul_adjTwo (B : Matrix (Fin 2) (Fin 2) ℂ) (hB : B.det �
   calc B⁻¹
       = B⁻¹ * 1 := (mul_identity_matrix _).symm
           -- `identity_matrix_is_right_unit_of_mat_mult`
-    _ = B⁻¹ * (B * (B.det⁻¹ • adjTwo B)) := by rw [mul_detInv_smul_adjTwo B hB]
+    _ = B⁻¹ * (B * (B.det⁻¹ • adjTwo B)) := by rw [(two_sided_inverse_of_two_by_two B hB).1]
           -- `B h_2 = I`（`two_sided_inverse_of_two_by_two_with_nonzero_det`）
     _ = (B⁻¹ * B) * (B.det⁻¹ • adjTwo B) := (Matrix.mul_assoc _ _ _).symm
           -- `mat_mult_associative`（既存の慣行どおり mathlib の `Matrix.mul_assoc`）

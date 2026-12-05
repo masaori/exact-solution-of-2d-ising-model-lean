@@ -39,7 +39,7 @@
 - `def_finite_sum_of_complex_numbers` の `m = 1` と `m + 1 = 2` の段は、Lean の `Fin 2` の上の和が本文の一項の式と帰納の式を満たす補題
   `finset_sum_fin_complex_eq_finite_sum_of_complex_numbers` で出す（人手の添字 `1, 2` は Lean の `0, 1`）。
   `def_finite_sum_of_matrices` の `r = 1` と `r + 1 = 2` の段は `Fin.sum_univ_castSucc`・`Fin.sum_univ_one` で出す。`finite_sum_of_scalar_multiples_of_one_matrix`（`r → 2`）は
-  `TensorPow M` の系 `finite_sum_smul_one_tensorPow`（人手の `r` は Lean の `r + 1`）。
+  `Mat(2^M, ℂ)` の場合の具体版 `finite_sum_smul_one_tensorPow`（人手の `r` は Lean の `r + 1`）。
 - `ℂ` の体の公理（`complex_numbers_form_a_field`）は取り出し補題 `complex_numbers_form_a_field_mul_add`・`_mul_one`・`_mul_comm`・`_mul_assoc`・`_one_mul`。
   `2_ℂ ∈ ℂ^×` の逆元の性質 `2_ℂ^{-1}2_ℂ = 1_ℂ`（`multiplicative_group_of_cc`）は `def_complex_inverse` の具体版 `complex_inv_mul_cancel`、`2_ℂ ≠ 0_ℂ` は `real_inclusion_two_ne_zero`。
 - 人手の主張の前置き `M_col ≥ 2` は証明で使わないので、Lean の主張は `M` に条件を付けない。
@@ -51,7 +51,7 @@ import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionTransfer
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimOnePlusOneIsTwoInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionOfOneHalfIsInverseOfTwo
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrixFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 

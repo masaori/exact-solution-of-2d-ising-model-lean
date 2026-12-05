@@ -9,11 +9,13 @@
 `ClaimTensorPowDifferenceOfScalarMultiplesOfOneMatrix.lean` の主張 `smul_sub_smul_tensorPow` も、同じ必要十分版の添字 `Conf M` の特殊化として得る
 （`smul_sub_smul_tensorPow_of_necSuf`）。
 
-`finite_sum_of_scalar_multiples_of_one_matrix` の `TensorPow M` の系は、同じ必要十分版の特殊化として置く。具体版は添字が `Fin m` の行列について述べてあり、
-`Conf M` の行列には当てはまらないためである。
+`finite_sum_of_scalar_multiples_of_one_matrix` の `TensorPow M`（添字 `Conf M`）の具体版
+`ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix.lean` の主張 `finite_sum_smul_one_tensorPow` も、同じ必要十分版の添字 `Conf M` の特殊化として得る
+（`finite_sum_smul_one_tensorPow_of_necSuf`）。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroScalarMultipleAndMatrixSumCommutativeFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 import Ising2D.NecSuf.SmulOneMatrix
@@ -36,8 +38,9 @@ theorem finite_sum_smul_one_matrix_of_necSuf {m n : ℕ} (r : ℕ) (c : Fin (r +
 theorem smul_sub_smul_tensorPow_of_necSuf {M : ℕ} (a b : ℂ) (A : TensorPow M) : a • A - b • A = (a - b) • A :=
   NecSuf.smul_sub_smul_matrix' sub_eq_add_neg a b A
 
-/-- `finite_sum_of_scalar_multiples_of_one_matrix` の `TensorPow M` での系（`NecSuf.finite_sum_smul_one_matrix'` の添字 `Conf M` の特殊化）。 -/
-theorem finite_sum_smul_one_tensorPow {M : ℕ} (r : ℕ) (c : Fin (r + 1) → ℂ) (A : TensorPow M) :
+/-- 具体版 `finite_sum_smul_one_tensorPow`（`finite_sum_of_scalar_multiples_of_one_matrix` の `TensorPow M` での具体版）を
+`NecSuf.finite_sum_smul_one_matrix'` の添字 `Conf M` の特殊化として得る。 -/
+theorem finite_sum_smul_one_tensorPow_of_necSuf {M : ℕ} (r : ℕ) (c : Fin (r + 1) → ℂ) (A : TensorPow M) :
     ∑ j, c j • A = (∑ j, c j) • A :=
   NecSuf.finite_sum_smul_one_matrix' r c A
 
