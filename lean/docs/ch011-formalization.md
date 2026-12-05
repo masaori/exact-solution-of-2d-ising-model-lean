@@ -47,7 +47,7 @@
 
 | Lean の名前 | 内容 | 人手証明のラベル |
 | --- | --- | --- |
-| `Ising2D.psd_cauchy_schwarz`（`ClaimPsdCauchySchwarz.lean`） | `(yᵀPx)² ≤ (xᵀPx)(yᵀPy)`（`P` 実対称半正定値） | `psd_cauchy_schwarz` |
+| `Ising2D.psd_cauchy_schwarz` / `psd_cauchy_schwarz_q_expand`（`ClaimPsdCauchySchwarz.lean`） | `(yᵀPx)² ≤ (xᵀPx)(yᵀPy)`（`P` 実対称半正定値。`q(t)` の展開の 7 行と (i)(ii) の場合分けを人手と同じ順に、成分の和で書く） | `psd_cauchy_schwarz` |
 | `Ising2D.rayleighSet` / `Ising2D.rayleighSup` | `𝓡 = {xᵀW_ℝx : ‖x‖=1}` と `c(M) := sup 𝓡` | `def_rayleigh_sup` |
 | `Ising2D.physicalSymTransferR_eq_realMatrixOfRealEntries`（`PhysicalPartitionFunctionSandwich.lean`） | `W_ℝ := ϱ(W)`（`def_real_matrix_of_real_entry_matrix`、`B → W`）を具体的な `W` について: 実成分で組んだ `physicalSymTransferR` は `ϱ(physicalSymTransferC)` に等しい | `def_W_real` |
 | `Ising2D.rayleighSup_physicalSymTransferR_eq`（`PhysicalPartitionFunctionSandwich.lean`） | Lean の `c(M)` は人手の `sup{xᵀW_ℝx \| ‖x‖ = 1}` と同じ値 | `def_rayleigh_sup` |
@@ -71,8 +71,8 @@
 | `Ising2D.vecNorm_mulVec_sq_eq_bilinear` | `‖Wx‖² = (Wx)ᵀWx`（人手の一つ目の鎖 6 行） | `rayleigh_bounds_operator_norm`（一つ目の鎖） |
 | `Ising2D.rayleigh_bounds_operator_norm` | `‖Wx‖ ≤ c(M)‖x‖`（人手の二つ目の鎖・場合分け・割り算と平方の 3 行を同じ順に。正定値性 `hpd` を取る） | 同上 |
 | `Ising2D.rayleigh_bounds_operator_norm_pow` | `‖W^k x‖ ≤ c(M)^k‖x‖`（人手の `k = 0` の 3 行と帰納法の 5 行。`Ix = x` は `real_identity_matrix_is_left_unit_of_real_matrix_vector_product`、`(W^kW)x = W^k(Wx)` は `real_matrix_vector_product_is_associative` の具体版を引く） | 同上（帰納法の部分） |
-| `Ising2D.rayleigh_bounds_operator_normSq` / `rayleigh_bounds_operator_normSq_pow` | `‖Wx‖² ≤ c(M)²‖x‖²` / `‖W^k x‖² ≤ (c(M)²)^k‖x‖²`（必要十分版の特殊化。具体版の証明には使わない） | 同上 |
-| `Ising2D.rayleigh_bounds_operator_norm_of_necSuf` / `rayleigh_bounds_operator_norm_pow_of_necSuf` | 上の 2 つの平方根を取った `‖Wx‖ ≤ c(M)‖x‖` / `‖W^k x‖ ≤ c(M)^k‖x‖`（具体版と同じ主張を必要十分版から得たもの） | 同上 |
+| `Ising2D.rayleigh_bounds_operator_normSq` / `rayleigh_bounds_operator_normSq_pow`（導出 `ClaimOperatorBoundFromNecSuf.lean`） | `‖Wx‖² ≤ c(M)²‖x‖²` / `‖W^k x‖² ≤ (c(M)²)^k‖x‖²`（必要十分版の特殊化。具体版の証明には使わない） | 同上 |
+| `Ising2D.rayleigh_bounds_operator_norm_of_necSuf` / `rayleigh_bounds_operator_norm_pow_of_necSuf`（導出 `ClaimOperatorBoundFromNecSuf.lean`） | 上の 2 つの平方根を取った `‖Wx‖ ≤ c(M)‖x‖` / `‖W^k x‖ ≤ c(M)^k‖x‖`（具体版と同じ主張を必要十分版から得たもの） | 同上 |
 | `Ising2D.norm_of_standard_basis_vector` / `power_of_W_real_entry_symm` / `diagonal_entry_via_standard_basis` / `power_of_W_real_mulVec_standard_basis_apply` / `norm_power_of_W_real_mulVec_standard_basis_le` / `norm_sq_power_of_W_real_mulVec_standard_basis_le`（`ClaimTracePowerUpperBound.lean`） | `i ≠ k` の `|(e_k)_i|^2 = 0`（3 行）と `‖e_k‖ = 1`（7 行）/ `((W_ℝ)^p)_kl = ((W_ℝ)^p)_lk`（6 行と単射性）/ `e_k^⊤(W_ℝ)^pe_k = ((W_ℝ)^p)_kk`（準備の 3 行・2 行・2 行と 9 行）/ `u_l = ((W_ℝ)^a)_lk`（準備の 2 行と 5 行）/ `‖u‖ ≤ c^a`（3 行）/ `‖u‖^2 ≤ c^{2a}`（2 行） | `trace_power_upper_bound` の【e_k のノルム】【冪の対称性】【対角成分の表示】【(W_ℝ)^ae_k の成分とノルム】 |
 | `Ising2D.power_of_W_real_even_split` / `diagonal_bound_even` / `power_of_W_odd_split` / `power_of_W_real_odd_split` / `diagonal_bound_odd` | `(W_ℝ)^{2a} = (W_ℝ)^a(W_ℝ)^a`（5 行）/ `n = 2a` について `e_k^⊤(W_ℝ)^{2a}e_k ≤ c^n`（9 行）/ `W^{2a+1} = W^a(WW^a)`（7 行）/ `(W_ℝ)^{2a+1} = (W_ℝ)^a(W_ℝ(W_ℝ)^a)`（5 行）/ `n = 2a+1` について `e_k^⊤(W_ℝ)^{2a+1}e_k ≤ c^n`（12 行） | `trace_power_upper_bound` の偶数・奇数の場合 |
 | **`Ising2D.trace_power_upper_bound`** / `trace_power_upper_bound_physical`（`PhysicalPartitionFunctionSandwich.lean`） | 一般の `W : TensorPow M`（実対称、`W_ℝ := ϱ(W)` は対称で正定値）について `n ≥ 1` で `Σ_k ((W_ℝ)^n)_kk ≤ 2^M c(M)^n`（最後のトレースの 5 行。`Σ_k c^n = ι(d)c^n` は `finite_sum_over_multi_indices_of_constant_real_number`、`ι(2^M) = 2^M` は `inclusion_zz_to_rr_of_power_of_two`）/ 本文の `W` に当てたもの | **`trace_power_upper_bound`** |
@@ -150,7 +150,7 @@
 | `Ising2D.sectorSet` / `sectorRayleighSup` / `sectorSet_one_eq` / `sectorRayleighSup_one_eq` | 符号つきの `𝓡_±`, `c_±(M)`（`s = 1` で本文の `𝓡_+`, `c_+`） | ノート（`sector_decomposition_of_rayleigh_sup`） |
 | `Ising2D.sector_invariant` / `sector_orthogonal` / `projPlus` / `projMinus` / `proj_add_eq_one` / `projPlus_mulVec_eigen` / `projMinus_mulVec_eigen` / `sector_quad_le` / `sectorRayleighSup_le`（`ClaimRayleighSupSectorDecomposition.lean`） | `W` は `F^{(±)}` を保つ、直交性、実行列の `P^{(±)}`、セクター内の評価 | ノート（同上） |
 | `Ising2D.sector_decomposition_of_rayleigh_sup` | `c(M) = max(c₊(M), c₋(M))` | ノート `sector_decomposition_of_rayleigh_sup` (3) |
-| `Ising2D.matBilin` / `dotProduct_mulVec_comm` / `mulVec_dotProduct_selfadjoint` / `single_dotProduct_mulVec_single` / `vecNormSq` 系 / `vecNorm_eq_sqrt_sum_abs_sq` / `mulVecLin_pow` / `isPsdPair_of_matrix` / `isPdPair_of_matrix`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/RealMatrixBilinearFormAndNorm.lean`） | 実行列の双線型形式、実ベクトルの二乗ノルム（必要十分版の側の同じ定義は `NecSuf/RealVectorSquaredNorm.lean` の `vecNormSq'`、二つの一致は同じフォルダの `RealMatrixBilinearFormAndNormFromNecSuf.lean`）、Lean の `vecNorm` を `def_matrix_norm`（`K = ℝ`）の `√(Σ\|w_i\|^2)` の形に書く読み替え、必要十分版の半正定値・正定値の対への受け渡し | 補助（対応する人手の項目は無い） |
+| `Ising2D.dotProduct_mulVec_comm` / `mulVec_dotProduct_selfadjoint` / `single_dotProduct_mulVec_single` / `vecNormSq` 系 / `vecNorm_eq_sqrt_sum_abs_sq`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/RealMatrixBilinearFormAndNorm.lean`）、`Ising2D.matBilin` / `mulVecLin_pow` / `isPsdPair_of_matrix` / `isPdPair_of_matrix`（導出 `RealMatrixBilinearFormAndNormFromNecSuf.lean`） | 実行列の双線型形式、実ベクトルの二乗ノルム（必要十分版の側の同じ定義は `NecSuf/RealVectorSquaredNorm.lean` の `vecNormSq'`、二つの一致は同じフォルダの `RealMatrixBilinearFormAndNormFromNecSuf.lean`）、Lean の `vecNorm` を `def_matrix_norm`（`K = ℝ`）の `√(Σ\|w_i\|^2)` の形に書く読み替え、必要十分版の半正定値・正定値の対への受け渡し | 補助（対応する人手の項目は無い） |
 
 ### 1.2 必要十分版（`lean/Ising2D/NecSuf/`）
 
@@ -178,7 +178,7 @@
 
 | 人手証明のラベル | 具体版 | 必要十分版 | 具体版は必要十分版の系か |
 | --- | --- | --- | --- |
-| `psd_cauchy_schwarz` | `Ising2D.psd_cauchy_schwarz` | `Ising2D.NecSuf.psd_cauchy_schwarz` | **はい**（`matBilin P` を代入） |
+| `psd_cauchy_schwarz` | `Ising2D.psd_cauchy_schwarz` | `Ising2D.NecSuf.psd_cauchy_schwarz` | **はい**（`psd_cauchy_schwarz_of_necSuf`（`ClaimPsdCauchySchwarzFromNecSuf.lean`）。`matBilin P` を代入） |
 | `rayleigh_bounds_operator_norm` | `Ising2D.rayleigh_bounds_operator_norm(_pow)`（人手の鎖と 1 対 1） | `NecSuf.IsPsdPair.rayleigh_bounds_operator_norm(_pow)` | **はい**（`Ising2D.rayleigh_bounds_operator_norm(_pow)_of_necSuf`。`isPsdPair_of_matrix` 経由） |
 | `trace_power_upper_bound` | `Ising2D.trace_power_upper_bound`（人手の鎖と 1 対 1） | `NecSuf.IsPsdPair.moment_le_pow`（各 `k` の評価。同じ偶奇の手順で、人手の【冪の対称性】と成分の鎖に当たる段は自己共役性から出る `moment_split`） | 各 `k` の評価は**はい**（`trace_power_upper_bound_of_necSuf`）。対角成分の和の段は有限の添字と ℝ の順序に固有なので具体版のみ（`Σ_k c^n = ι(d)c^n`・`ι(2^{M_col}) = 2^{M_col}` の段が引く主張の必要十分版は `NecSuf/NaturalNumberCastIntoSemiring.lean`） |
 | `trace_power_sandwich` | `Ising2D.trace_power_sandwich`（人手の鎖と 1 対 1） | 【単位ベクトルでの評価】の `NecSuf.IsPdPair.moment_ratio_le` / `moment_pow_le`（上からの評価は `trace_power_upper_bound` の行） | 【単位ベクトルでの評価】は**はい**（`moment_ge_moment_one_pow_of_necSuf`）。【正の実数の冪の比較】・【上限への移行】・跡の段は ℝ の順序と `sup` に固有なので具体版のみ |

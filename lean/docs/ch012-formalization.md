@@ -38,9 +38,14 @@ Lean: `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/Th
 | `Ising2D.log_two_pos` | `log 2 > 0` | `limit_of_log_Z_in_N_row` の準備 |
 | `Ising2D.limit_of_log_Z_in_N_row` | **`(1/(M N_row))log Z → (1/M)log c(M)`** | `limit_of_log_Z_in_N_row`（ε と N₀ の鎖） |
 | `Ising2D.tagPoint` | `t^{(M)}_μ = 2π(μ-δ)/M` | `riemann_sum_to_integral` |
-| `Ising2D.sum_Icc_one_eq_sum_range` / `sum_Icc_eq_sum_range_tag`（`TheoremRiemannSumToIntegral.lean`） | 添字の付け替え `μ = k+1` | 同上（記法の橋渡し） |
-| `Ising2D.riemann_sum_to_integral_error` | **`\|(1/M)Σγ(t_μ) - (1/2π)∫₀^{2π}γ\| ≤ ω(2π/M)`** | `riemann_sum_to_integral` statement の評価 |
-| `Ising2D.tendsto_modulus_gamma` | `ω(2π/M) → 0`（外部前提の一様連続性の帰結） | 同 Step 6 |
+| `Ising2D.sum_Icc_one_eq_sum_range`（`TheoremRiemannSumToIntegral.lean`） | 添字の付け替え `μ = k+1` | 同上（記法の橋渡し） |
+| `Ising2D.riemannNode` | 分点 `x_ν = 2πν/M` | `riemann_sum_to_integral` Step 0 |
+| `Ising2D.continuityModulusSet` / `continuityModulus` | 連続度 `ω(h) := sup{\|g(s)-g(t)\| ; s,t ∈ [0,2π], \|s-t\| ≤ h}` | `riemann_sum_to_integral` statement |
+| `Ising2D.uniform_continuity_on_zero_two_pi` | 外部前提（`[0,2π]` 上の一様連続性）を人手の ε–η の形で述べたもの | 同 statement の外部前提 |
+| `Ising2D.abs_sub_le_of_steps_on_zero_two_pi` | `K` 個の刻みでつないで `\|g(t)-g(s)\| ≤ K` | 同 Step 1 |
+| `Ising2D.continuityModulus_well_defined_nonneg` | `ω(h)` は `ℝ_{≥0}` の元として定まる（集合が上に有界で空でなく `0 ≤ ω(h)`） | 同 Step 1 |
+| `Ising2D.riemann_sum_to_integral_error` | **`\|(1/M)Σγ(t_μ) - (1/2π)∫₀^{2π}γ\| ≤ ω(2π/M)`** | `riemann_sum_to_integral` statement の評価（Step 0〜5） |
+| `Ising2D.continuityModulus_tendsto_zero` | `ω(h) → 0 (h → +0)`（ε–η の形。外部前提の一様連続性の帰結） | 同 Step 6 |
 | `Ising2D.riemann_sum_to_integral` | **`(1/M)Σ g(t^{(M)}_μ) → (1/2π)∫₀^{2π} g`（★実数解析への移行点）** | `riemann_sum_to_integral` |
 | `Ising2D.riemann_sum_to_integral_indep_delta` | 極限は `δ ∈ [0,1]` に依らない | 同 statement 末尾 |
 | `Ising2D.LambdaM` | `Λ^{(δ)}_M = (2 sinh 2K_2)^{M/2}\exp((1/2)Σγ)` | `def_Lambda_delta_M` |
@@ -81,7 +86,7 @@ Lean: `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/Th
 | `gamma1_lower_bound_all_theta` | `Ising2D.gamma1R_ge_cosh_sub` / `one_le_gamma1R` | `NecSuf.cosh_sub_le_cosh_mul_cosh_sub` / `one_le_cosh_mul_cosh_sub` | **している**（`ClaimGamma1LowerBoundFromNecSuf.lean` の `gamma1R_ge_cosh_sub_of_necSuf`。具体版 `gamma1R_ge_cosh_sub` は人手の鎖と 1 対 1 で、必要十分版を使わない） |
 | `gamma_is_continuous` | `Ising2D.gamma_is_continuous` | `NecSuf.continuous_arcosh_comp` | **している**（`ClaimGammaContinuousFromNecSuf.lean` の `gamma_is_continuous_of_necSuf`。具体版 `gamma_is_continuous` は人手の Step 1〜3 と 1 対 1 で、必要十分版を使わない） |
 | `limit_of_log_Z_in_N_row` | `Ising2D.abs_log_Z_sub_log_c_le` / `limit_of_log_Z_in_N_row` | `NecSuf.abs_div_sub_le_of_sandwich` / `NecSuf.tendsto_of_abs_sub_le_div` | **している**（`ClaimLimitInNRowFromNecSuf.lean`。`L := log`、`b := 2`、`C := log 2`） |
-| `riemann_sum_to_integral` | `Ising2D.riemann_sum_to_integral_error` / `riemann_sum_to_integral` | `NecSuf.abs_integral_sub_riemann_sum_le_modulus` / `NecSuf.tendsto_riemann_sum` | **している**（`a = 0`, `b = 2π` の特殊化と添字の付け替え） |
+| `riemann_sum_to_integral` | `Ising2D.riemann_sum_to_integral_error` / `riemann_sum_to_integral` | `NecSuf.abs_integral_sub_riemann_sum_le_modulus` / `NecSuf.tendsto_riemann_sum` | **している**（`a = 0`, `b = 2π` の特殊化と添字の付け替え。導出は `TheoremRiemannSumToIntegralFromNecSuf.lean` の `riemann_sum_to_integral_error_of_necSuf` / `riemann_sum_to_integral_of_necSuf`。具体版のファイルは必要十分版を import しない） |
 | `onsager_free_energy_expression` | `Ising2D.log_LambdaM` / `inv_M_log_LambdaM` / `onsager_free_energy_expression` | `NecSuf.log_rpow_mul_exp` / `NecSuf.tendsto_affine`（＋上の `tendsto_riemann_sum`） | **している**（`TheoremOnsagerFreeEnergyFromNecSuf.lean` の `log_LambdaM_of_necSuf`・`onsager_free_energy_expression_of_necSuf`。具体版は人手の鎖と 1 対 1 で、必要十分版を使わない） |
 
 ### 必要十分版で判明した本質（本文には持ち込まないが、解説パートの素材になる）

@@ -45,6 +45,7 @@ import Ising2D.NecSuf.PairedFermion
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionIntegerDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimIntegerNegationOfSumIsSumOfNegations
 import Ising2D.NecSuf.NumberOperator
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
@@ -52,7 +53,6 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixProductAndSumEquations
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroMatrixProductAndSumEquationsFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionMatrixAnticommutator
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixEqualsNegationIfSumIsZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
@@ -146,14 +146,11 @@ theorem conjIdx_injective (M : ℕ) : Function.Injective (conjIdx M) :=
 
 /-! ## `Mat(2^M, ℂ)` に 2-捩れが無いこと（原文 `check_number_operator_idempotent` (1) で使う） -/
 
-/-- `Mat(2^M, ℂ)` の `x` について `x + x = 0` なら `x = 0`。必要十分版 `NecSuf.sq_eq_zero_of_acomm_self`・`NecSuf.num_mul_num` が、
-環の公理と反交換関係のほかに仮定する唯一の性質である。人手 `matrix_sum_with_itself_zero_implies_zero` の `Mat(2^M, ℂ)` の場合の
-導出 `eq_zero_of_add_self_eq_zero_tensorPow_of_necSuf` で示す（分離の台帳に載る違反）。具体版 `eq_zero_of_add_self_eq_zero_tensorPow`
-で示すと、章 018 の設定 `CheckFermiInput.lean` の `CheckFermi.cre_sq`・`ann_sq`・`nOp_mul_self`（必要十分版を使う具体版）を通して、
-本文がこの主張を引かない主張（`c_plus_equals_Lambda_half_integer` ほか）の具体版がこの主張を使うことになるためである。
-章 018 の設定を本文の経路へ直すときに、具体版へ移す。 -/
+/-- `Mat(2^M, ℂ)` の `x` について `x + x = 0` なら `x = 0`（人手 `matrix_sum_with_itself_zero_implies_zero` の `Mat(2^M, ℂ)` の場合）。
+必要十分版 `NecSuf.sq_eq_zero_of_acomm_self`・`NecSuf.num_mul_num` が、環の公理と反交換関係のほかに仮定する唯一の性質で、
+導出の `*_of_necSuf` はこれを渡す。 -/
 theorem tensorPow_two_torsion_free {M : ℕ} (x : TensorPow M) (h : x + x = 0) : x = 0 :=
-  eq_zero_of_add_self_eq_zero_tensorPow_of_necSuf x h
+  eq_zero_of_add_self_eq_zero_tensorPow x h
 
 /-! ## 原文 `def_check_fermi` / `anticommutator_of_check_psi` の受け取り -/
 
@@ -381,7 +378,8 @@ theorem anticomm_cre_cre_eq_zero (i j : CheckIdx M) : matAnticomm (F.cre i) (F.c
 theorem ite_one_zero_eq_delta_smul (c : Prop) [Decidable c] :
     (if c then (1 : TensorPow M) else 0) = (if c then (1 : ℂ) else 0) • (1 : TensorPow M) := by
   by_cases hc : c
-  · rw [if_pos hc, if_pos hc, one_smul]       -- `scalar_multiple_by_one`（`TensorPow M` の系が無いので mathlib の `one_smul`）
+  · rw [if_pos hc, if_pos hc, one_smul_tensorPow]
+                                              -- `scalar_multiple_by_one`
   · rw [if_neg hc, if_neg hc, zero_smul_tensorPow]
                                               -- `zero_scalar_multiple_is_zero_matrix`
 

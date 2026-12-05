@@ -31,6 +31,7 @@
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonAnticommutesWithCheckZY
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckNumberOperator
 import Ising2D.NecSuf.JointEigenspace
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionTrace
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimPositiveDefinite
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowProductOfAnticommutingMatricesCommutes
@@ -67,7 +68,7 @@ namespace CheckFermi
 variable (F : CheckFermi M)
 
 /-- **原文 `def_check_number_operator`**: `ň_μ := ψ̌_μ^† ψ̌_{M+1-μ}`。 -/
-noncomputable def nOp (i : Fin M) : TensorPow M := NecSuf.num F.cre F.ann i
+noncomputable def nOp (i : Fin M) : TensorPow M := F.cre i * F.ann i
 
 theorem nOp_def (i : Fin M) : F.nOp i = F.cre i * F.ann i := rfl
 
@@ -75,41 +76,209 @@ theorem acomm_cre_ann_self (i : Fin M) : F.cre i * F.ann i + F.ann i * F.cre i =
   have := F.acomm_cre_ann i i
   simpa using this
 
+/-! ## `ψ̌` の 2 乗と `ň_μ` の冪等性（原文 `check_number_operator_idempotent` の鎖）
+
+章 017 の具体版 `CheckFermiSetup` の同名の宣言と同じ鎖を、場として受け取った反交換関係からたどる。 -/
+
+/-- 原文 `check_number_operator_idempotent` (1) の第 1 の鎖: `ψ̌_μ^†ψ̌_μ^† + ψ̌_μ^†ψ̌_μ^† = [ψ̌_μ^†, ψ̌_μ^†]_+ = O`。 -/
+theorem cre_add_self_eq_zero (i : Fin M) : F.cre i * F.cre i + F.cre i * F.cre i = 0 :=
+  calc F.cre i * F.cre i + F.cre i * F.cre i
+      = matAnticomm (F.cre i) (F.cre i) := rfl     -- `def_matrix_anticommutator` を右辺から左辺へ
+    _ = 0 := F.acomm_cre_cre i i                   -- `anticommutator_of_check_psi` の第 1 式（`ν → μ`）
+
+/-- 原文 `check_number_operator_idempotent` (1): `ψ̌_μ^†ψ̌_μ^† = O`（`matrix_sum_with_itself_zero_implies_zero`）。 -/
 theorem cre_sq (i : Fin M) : F.cre i * F.cre i = 0 :=
-  NecSuf.sq_eq_zero_of_acomm_self tensorPow_two_torsion_free (F.acomm_cre_cre i i)
+  tensorPow_two_torsion_free _ (F.cre_add_self_eq_zero i)
 
+/-- 原文 `check_number_operator_idempotent` (1) の第 2 の鎖:
+`ψ̌_{M+1-μ}ψ̌_{M+1-μ} + ψ̌_{M+1-μ}ψ̌_{M+1-μ} = [ψ̌_{M+1-μ}, ψ̌_{M+1-μ}]_+ = O`。 -/
+theorem ann_add_self_eq_zero (i : Fin M) : F.ann i * F.ann i + F.ann i * F.ann i = 0 :=
+  calc F.ann i * F.ann i + F.ann i * F.ann i
+      = matAnticomm (F.ann i) (F.ann i) := rfl     -- `def_matrix_anticommutator` を右辺から左辺へ
+    _ = 0 := F.acomm_ann_ann i i                   -- `anticommutator_of_check_psi` の第 3 式（`μ, ν → M+1-μ`）
+
+/-- 原文 `check_number_operator_idempotent` (1): `ψ̌_{M+1-μ}ψ̌_{M+1-μ} = O`（`matrix_sum_with_itself_zero_implies_zero`）。 -/
 theorem ann_sq (i : Fin M) : F.ann i * F.ann i = 0 :=
-  NecSuf.sq_eq_zero_of_acomm_self tensorPow_two_torsion_free (F.acomm_ann_ann i i)
+  tensorPow_two_torsion_free _ (F.ann_add_self_eq_zero i)
 
+/-- 場 `acomm_cre_ann` の右辺の形 `if c then I else O` を、人手の `δ I`（係数 `δ ∈ ℂ` のスカラー倍）へ読み替える。
+人手の式には現れない、場の形と人手の記法をつなぐ段である。 -/
+theorem ite_one_zero_eq_delta_smul (c : Prop) [Decidable c] :
+    (if c then (1 : TensorPow M) else 0) = (if c then (1 : ℂ) else 0) • (1 : TensorPow M) := by
+  by_cases hc : c
+  · rw [if_pos hc, if_pos hc, one_smul_tensorPow]
+                                              -- `scalar_multiple_by_one`
+  · rw [if_neg hc, if_neg hc, zero_smul_tensorPow]
+                                              -- `zero_scalar_multiple_is_zero_matrix`
+
+/-- 原文 `check_number_operator_idempotent` (2) の第 1 の鎖:
+`ψ̌_μ^†ψ̌_{M+1-μ} + ψ̌_{M+1-μ}ψ̌_μ^† = [ψ̌_μ^†, ψ̌_{M+1-μ}]_+ = δ I = 1_ℂ I = I`。
+場 `acomm_cre_ann` は `δ_{M+1-μ, M+1-μ}` を付け替え後の `if i = i` で持つ。 -/
+theorem cre_ann_add_ann_cre_eq_one (i : Fin M) : F.cre i * F.ann i + F.ann i * F.cre i = 1 :=
+  calc F.cre i * F.ann i + F.ann i * F.cre i
+      = matAnticomm (F.cre i) (F.ann i) := rfl              -- `def_matrix_anticommutator` を右辺から左辺へ
+    _ = (if i = i then (1 : ℂ) else 0) • (1 : TensorPow M) := by
+          rw [← ite_one_zero_eq_delta_smul]; exact F.acomm_cre_ann i i
+                                                            -- `anticommutator_of_check_psi` の第 2 式（`ν → M+1-μ`）
+    _ = (1 : ℂ) • (1 : TensorPow M) := by rw [if_pos rfl]   -- `def_kronecker_delta` の `i = j` の場合
+    _ = 1 := one_smul_tensorPow _                           -- `scalar_multiple_by_one`
+
+/-- 原文 `check_number_operator_idempotent` (2): `ψ̌_{M+1-μ} ψ̌_μ^† = I - ň_μ`。人手の 2 行の鎖。 -/
 theorem ann_mul_cre (i : Fin M) : F.ann i * F.cre i = 1 - F.nOp i :=
-  NecSuf.ann_mul_cre F.cre F.ann i (F.acomm_cre_ann_self i)
+  calc F.ann i * F.cre i
+      = 1 - F.cre i * F.ann i := eq_sub_of_add_eq_tensorPow _ _ _ (F.cre_ann_add_ann_cre_eq_one i)
+                                                            -- `matrix_summand_from_sum_equation` と直前の鎖
+    _ = 1 - F.nOp i := rfl                                  -- `ň_μ` の定義（`def_check_number_operator`）
 
+/-- 原文 `check_number_operator_idempotent` (3) の鎖のうち、`ň_μň_μ` から `ň_μ` までの 19 行。 -/
 theorem nOp_mul_self (i : Fin M) : F.nOp i * F.nOp i = F.nOp i :=
-  NecSuf.num_mul_num F.cre F.ann i tensorPow_two_torsion_free
-    (F.acomm_cre_cre i i) (F.acomm_ann_ann i i) (F.acomm_cre_ann_self i)
+  calc F.nOp i * F.nOp i
+      = (F.cre i * F.ann i) * (F.cre i * F.ann i) := rfl
+                                                        -- `ň_μ` の定義（`def_check_number_operator`）
+    _ = F.cre i * (F.ann i * (F.cre i * F.ann i)) := mat_mult_associative_tensorPow _ _ _
+                                                        -- `mat_mult_associative`
+    _ = F.cre i * ((F.ann i * F.cre i) * F.ann i) := by
+          rw [mat_mult_associative_tensorPow (F.ann i) (F.cre i) (F.ann i)]
+                                                        -- `mat_mult_associative` を右辺から左辺へ
+    _ = F.cre i * ((1 - F.nOp i) * F.ann i) := by rw [F.ann_mul_cre i]
+                                                        -- (2)
+    _ = F.cre i * ((1 + (-F.nOp i)) * F.ann i) := by rw [sub_eq_add_neg_tensorPow]
+                                                        -- `matrix_difference_is_sum_with_negation`
+    _ = F.cre i * (1 * F.ann i + (-F.nOp i) * F.ann i) := by rw [add_mul_matrix_tensorPow]
+                                                        -- `mat_mult_distributes_over_sum_in_left_factor`
+    _ = F.cre i * (F.ann i + (-F.nOp i) * F.ann i) := by rw [identity_matrix_mul_tensorPow]
+                                                        -- `identity_matrix_is_left_unit_of_mat_mult`
+    _ = F.cre i * (F.ann i + (-(F.nOp i * F.ann i))) := by rw [neg_mul_matrix_tensorPow]
+                                                        -- `negation_factors_out_of_left_factor`
+    _ = F.cre i * F.ann i + F.cre i * (-(F.nOp i * F.ann i)) := mul_add_matrix_tensorPow _ _ _
+                                                        -- `mat_mult_distributes_over_sum_in_right_factor`
+    _ = F.cre i * F.ann i + (-(F.cre i * (F.nOp i * F.ann i))) := by rw [mul_neg_matrix_tensorPow]
+                                                        -- `negation_factors_out_of_right_factor`
+    _ = F.cre i * F.ann i - F.cre i * (F.nOp i * F.ann i) := (sub_eq_add_neg_tensorPow _ _).symm
+                                                        -- `matrix_difference_is_sum_with_negation` を右辺から左辺へ
+    _ = F.nOp i - F.cre i * (F.nOp i * F.ann i) := rfl
+                                                        -- `ň_μ` の定義
+    _ = F.nOp i - F.cre i * ((F.cre i * F.ann i) * F.ann i) := rfl
+                                                        -- `ň_μ` の定義
+    _ = F.nOp i - F.cre i * (F.cre i * (F.ann i * F.ann i)) := by
+          rw [mat_mult_associative_tensorPow (F.cre i) (F.ann i) (F.ann i)]
+                                                        -- `mat_mult_associative`
+    _ = F.nOp i - (F.cre i * F.cre i) * (F.ann i * F.ann i) := by
+          rw [← mat_mult_associative_tensorPow (F.cre i) (F.cre i) (F.ann i * F.ann i)]
+                                                        -- `mat_mult_associative` を右辺から左辺へ
+    _ = F.nOp i - 0 * (F.ann i * F.ann i) := by rw [F.cre_sq i]
+                                                        -- (1) の第 1 式
+    _ = F.nOp i - 0 * 0 := by rw [F.ann_sq i]           -- (1) の第 2 式
+    _ = F.nOp i - 0 := by rw [zero_matrix_mul_tensorPow]
+                                                        -- `zero_matrix_is_left_zero_of_mat_mult`（`B → O`）
+    _ = F.nOp i := matrix_sub_zero_matrix_tensorPow _   -- `matrix_minus_zero_matrix`
 
+/-! ## `ň_μ` どうしの可換性（原文 `check_number_operators_commute` の鎖） -/
+
+/-- 原文 `check_number_operators_commute` Step 2 の鎖: `X ψ̌_ν^† = -(ψ̌_ν^† X)` と
+`X ψ̌_{M+1-ν} = -(ψ̌_{M+1-ν} X)`（Step 1）から `X ň_ν = ň_ν X`。人手の 10 行。 -/
+theorem mul_nOp_of_anticommute (X : TensorPow M) (j : Fin M)
+    (hD : X * F.cre j = -(F.cre j * X)) (hP : X * F.ann j = -(F.ann j * X)) :
+    X * F.nOp j = F.nOp j * X :=
+  calc X * F.nOp j
+      = X * (F.cre j * F.ann j) := rfl                  -- `ň_ν` の定義
+    _ = (X * F.cre j) * F.ann j := (mat_mult_associative_tensorPow _ _ _).symm
+                                                        -- `mat_mult_associative` を右辺から左辺へ
+    _ = (-(F.cre j * X)) * F.ann j := by rw [hD]        -- Step 1 の `Xψ̌_ν^† = -(ψ̌_ν^†X)`
+    _ = -((F.cre j * X) * F.ann j) := neg_mul_matrix_tensorPow _ _
+                                                        -- `negation_factors_out_of_left_factor`
+    _ = -(F.cre j * (X * F.ann j)) := by rw [mat_mult_associative_tensorPow (F.cre j) X (F.ann j)]
+                                                        -- `mat_mult_associative`
+    _ = -(F.cre j * (-(F.ann j * X))) := by rw [hP]     -- Step 1 の `Xψ̌_{M+1-ν} = -(ψ̌_{M+1-ν}X)`
+    _ = -(-(F.cre j * (F.ann j * X))) := by rw [mul_neg_matrix_tensorPow]
+                                                        -- `negation_factors_out_of_right_factor`
+    _ = F.cre j * (F.ann j * X) := neg_neg_tensorPow _  -- `matrix_double_negation`
+    _ = (F.cre j * F.ann j) * X := (mat_mult_associative_tensorPow _ _ _).symm
+                                                        -- `mat_mult_associative` を右辺から左辺へ
+    _ = F.nOp j * X := rfl                              -- `ň_ν` の定義
+
+/-- 原文 `check_number_operators_commute` Step 1 の第 2 式（`μ ≠ ν`）: `[ψ̌_μ^†, ψ̌_{M+1-ν}]_+ = δ I = 0_ℂ I = O`。
+場 `acomm_cre_ann` は右辺の `δ_{M+1-ν, M+1-μ}` を付け替え後の `δ_{μ,ν}`（`if i = j`）で受け取るので、
+人手の `δ` の計算の 1 行目（付け替え）は Lean に現れない。 -/
+theorem anticomm_cre_ann_eq_zero {i j : Fin M} (hij : i ≠ j) :
+    matAnticomm (F.cre i) (F.ann j) = 0 :=
+  calc matAnticomm (F.cre i) (F.ann j)
+      = (if i = j then (1 : ℂ) else 0) • (1 : TensorPow M) := by
+          rw [← ite_one_zero_eq_delta_smul]; exact F.acomm_cre_ann i j
+                                                        -- `anticommutator_of_check_psi` の第 2 式（`ν → M+1-ν`）
+    _ = (0 : ℂ) • (1 : TensorPow M) := by rw [if_neg hij]
+                                                        -- `δ` の計算（`μ ≠ ν`）
+    _ = 0 := zero_smul_tensorPow _                      -- `zero_scalar_multiple_is_zero_matrix`（`A → I`）
+
+/-- 原文 `check_number_operators_commute` Step 1 の第 3 式（`μ ≠ ν`）: 人手の 7 行の鎖
+`[ψ̌_{M+1-μ}, ψ̌_ν^†]_+ = ψ̌_{M+1-μ}ψ̌_ν^† + ψ̌_ν^†ψ̌_{M+1-μ} = ψ̌_ν^†ψ̌_{M+1-μ} + ψ̌_{M+1-μ}ψ̌_ν^† = [ψ̌_ν^†, ψ̌_{M+1-μ}]_+
+= δ I = δ I = 0_ℂ I = O`。`δ` は付け替え後の `δ_{ν,μ}`・`δ_{μ,ν}`（`if j = i`・`if i = j`）で持つ。 -/
+theorem anticomm_ann_cre_eq_zero {i j : Fin M} (hij : i ≠ j) :
+    matAnticomm (F.ann i) (F.cre j) = 0 :=
+  calc matAnticomm (F.ann i) (F.cre j)
+      = F.ann i * F.cre j + F.cre j * F.ann i := rfl    -- `def_matrix_anticommutator`
+    _ = F.cre j * F.ann i + F.ann i * F.cre j := add_comm_tensorPow _ _
+                                                        -- `matrix_sum_is_commutative`
+    _ = matAnticomm (F.cre j) (F.ann i) := rfl          -- `def_matrix_anticommutator` を右辺から左辺へ
+    _ = (if j = i then (1 : ℂ) else 0) • (1 : TensorPow M) := by
+          rw [← ite_one_zero_eq_delta_smul]; exact F.acomm_cre_ann j i
+                                                        -- `anticommutator_of_check_psi` の第 2 式（`μ → ν`, `ν → M+1-μ`）
+    _ = (if i = j then (1 : ℂ) else 0) • (1 : TensorPow M) := by
+          simp only [eq_comm]
+                                                        -- `def_kronecker_delta`（`i = j` と `j = i` は同値）
+    _ = (0 : ℂ) • (1 : TensorPow M) := by rw [if_neg hij]
+                                                        -- `δ` の計算（`μ ≠ ν`）
+    _ = 0 := zero_smul_tensorPow _                      -- `zero_scalar_multiple_is_zero_matrix`（`A → I`）
+
+/-- 原文 `check_number_operators_commute` Step 1 の結論: `[X, W]_+ = O` なら `XW = -(WX)`。
+人手の 2 行の鎖 `XW + WX = [X, W]_+ = O` と、`matrix_equals_negation_if_sum_is_zero`（`X → XW`, `Y → WX`）。 -/
+theorem mul_eq_neg_of_anticomm_eq_zero (X W : TensorPow M) (h : matAnticomm X W = 0) :
+    X * W = -(W * X) :=
+  eq_neg_of_add_eq_zero_tensorPow (X * W) (W * X)
+    (calc X * W + W * X
+        = matAnticomm X W := rfl                        -- `def_matrix_anticommutator` を右辺から左辺へ
+      _ = 0 := h)                                       -- Step 1 の 4 式のうち `[X, W]_+` を左辺に持つ式
+                                                        -- 外側: `matrix_equals_negation_if_sum_is_zero`
+
+/-- 原文 `check_number_operators_commute` (1) 前半: `X = ψ̌_μ^†` で Step 2 の鎖を使う。
+Step 1 の 2 式は、第 1 式（場 `acomm_cre_cre`）と第 2 式（`anticomm_cre_ann_eq_zero`）を `mul_eq_neg_of_anticomm_eq_zero` に渡す。 -/
 theorem commute_cre_nOp {i j : Fin M} (hij : i ≠ j) :
     Commute (F.cre i) (F.nOp j) :=
-  NecSuf.commute_cre_num F.cre F.ann (F.acomm_cre_cre i j)
-    (by have := F.acomm_cre_ann i j; rwa [if_neg hij] at this)
+  F.mul_nOp_of_anticommute (F.cre i) j
+    (mul_eq_neg_of_anticomm_eq_zero _ _ (F.acomm_cre_cre i j))
+    (mul_eq_neg_of_anticomm_eq_zero _ _ (F.anticomm_cre_ann_eq_zero hij))
 
+/-- 原文 `check_number_operators_commute` (1) 後半: `X = ψ̌_{M+1-μ}` で Step 2 の鎖を使う。
+Step 1 の 2 式は、第 3 式（`anticomm_ann_cre_eq_zero`）と第 4 式（場 `acomm_ann_ann`）を `mul_eq_neg_of_anticomm_eq_zero` に渡す。 -/
 theorem commute_ann_nOp {i j : Fin M} (hij : i ≠ j) :
     Commute (F.ann i) (F.nOp j) :=
-  NecSuf.commute_ann_num F.cre F.ann
-    (by
-      have := F.acomm_cre_ann j i
-      rw [if_neg (Ne.symm hij)] at this
-      linear_combination (norm := noncomm_ring) this)
-    (F.acomm_ann_ann i j)
+  F.mul_nOp_of_anticommute (F.ann i) j
+    (mul_eq_neg_of_anticomm_eq_zero _ _ (F.anticomm_ann_cre_eq_zero hij))
+    (mul_eq_neg_of_anticomm_eq_zero _ _ (F.acomm_ann_ann i j))
 
+/-- 原文 `check_number_operators_commute` (2) の Step 3 の鎖（`μ ≠ ν`）。人手の 7 行。 -/
+theorem nOp_mul_nOp_of_ne {i j : Fin M} (hij : i ≠ j) :
+    F.nOp i * F.nOp j = F.nOp j * F.nOp i :=
+  calc F.nOp i * F.nOp j
+      = (F.cre i * F.ann i) * F.nOp j := rfl            -- `ň_μ` の定義
+    _ = F.cre i * (F.ann i * F.nOp j) := mat_mult_associative_tensorPow _ _ _
+                                                        -- `mat_mult_associative`
+    _ = F.cre i * (F.nOp j * F.ann i) := by rw [(F.commute_ann_nOp hij).eq]
+                                                        -- (1) を `X = ψ̌_{M+1-μ}` に適用
+    _ = (F.cre i * F.nOp j) * F.ann i := (mat_mult_associative_tensorPow _ _ _).symm
+                                                        -- `mat_mult_associative` を右辺から左辺へ
+    _ = (F.nOp j * F.cre i) * F.ann i := by rw [(F.commute_cre_nOp hij).eq]
+                                                        -- (1) を `X = ψ̌_μ^†` に適用
+    _ = F.nOp j * (F.cre i * F.ann i) := mat_mult_associative_tensorPow _ _ _
+                                                        -- `mat_mult_associative`
+    _ = F.nOp j * F.nOp i := rfl                        -- `ň_μ` の定義
+
+/-- 原文 `check_number_operators_commute` (2): `ň_μ ň_ν = ň_ν ň_μ`。
+人手は `μ ≠ ν` について述べる。`μ = ν` は両辺が同じ行列なので自明（`Commute.refl`）で、使う側の型のために足している。 -/
 theorem commute_nOp_nOp (i j : Fin M) : Commute (F.nOp i) (F.nOp j) := by
   by_cases hij : i = j
   · subst hij; exact Commute.refl _
-  · refine NecSuf.commute_num_num F.cre F.ann (F.acomm_cre_cre i j) ?_ ?_ (F.acomm_ann_ann i j)
-    · have := F.acomm_cre_ann i j; rwa [if_neg hij] at this
-    · have := F.acomm_cre_ann j i
-      rw [if_neg (Ne.symm hij)] at this
-      linear_combination (norm := noncomm_ring) this
+  · exact F.nOp_mul_nOp_of_ne hij
 
 /-! ## 同時固有射影 `Q̌_ε`（原文 `check_joint_eigenspace_decomposition`） -/
 

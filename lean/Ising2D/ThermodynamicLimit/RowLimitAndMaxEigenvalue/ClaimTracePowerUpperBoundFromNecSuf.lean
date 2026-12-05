@@ -10,6 +10,7 @@
 必要十分版の側では `W_ℝ` の正定値性は要らず、半正定値性（`psd_of_pd` で正定値性から出す）で足りる。
 -/
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimTracePowerUpperBound
+import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimOperatorBoundFromNecSuf
 
 set_option linter.unusedSectionVars false
 

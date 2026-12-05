@@ -11,7 +11,6 @@ Ising2D.Bconst_nonneg
 Ising2D.CheckFermi.Qproj_eq
 Ising2D.CheckFermi.Qproj_mulVec_of_mem_range
 Ising2D.CheckFermi.Qproj_mul_Qproj_of_ne
-Ising2D.CheckFermi.ann_sq
 Ising2D.CheckFermi.epsilon_eq_neg_one_pow_smul_parityProd
 Ising2D.CheckFermi.epsilon_eq_parityProd
 Ising2D.CheckFermi.epsilon_eq_parityProd_succ
@@ -361,8 +360,6 @@ Ising2D.invertible_product_left_inverse
 Ising2D.invertible_product_right_inverse
 Ising2D.isEigenvector_smul_eigen_neg
 Ising2D.isEigenvector_smul_eigen_pos
-Ising2D.isPdPair_of_matrix
-Ising2D.isPsdPair_of_matrix
 Ising2D.isSimpleEigenvalue_VPlus_max
 Ising2D.isSubspaceMat_univ
 Ising2D.isUnit_V1plus
@@ -391,9 +388,6 @@ Ising2D.matAcomm
 Ising2D.matAcomm_def
 Ising2D.matAcomm_eq_acomm
 Ising2D.matAnticomm_def
-Ising2D.matBilin_apply
-Ising2D.matBilin_one_apply
-Ising2D.matBilin_one_mulVecLin_pow
 Ising2D.matComm
 Ising2D.matComm_def
 Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm
@@ -453,8 +447,6 @@ Ising2D.moment_log_convexity_physical
 Ising2D.moving_one_factor_of_finite_product_to_the_end
 Ising2D.moving_one_factor_of_finite_product_to_the_end_two_first
 Ising2D.moving_one_factor_of_finite_product_to_the_end_two_second
-Ising2D.mulVecLin_pow
-Ising2D.mulVecLin_pow_apply
 Ising2D.mulVec_dotProduct_selfadjoint
 Ising2D.mulVec_row0_ne_zero
 Ising2D.mulVec_row0_zero_row1_ne_zero
@@ -489,13 +481,10 @@ Ising2D.physicalV1halfC_mul_physicalV1halfInvC
 Ising2D.physicalV1halfR_mul_self_map
 Ising2D.product_of_two_finite_products_of_matrices
 Ising2D.rayleighSup_nonneg
-Ising2D.rayleigh_bounds_operator_normSq
-Ising2D.rayleigh_bounds_operator_normSq_pow
 Ising2D.real_exp_le_exp_of_le
 Ising2D.real_inclusion_inv
 Ising2D.real_inclusion_ne_zero
 Ising2D.real_zero_divided_is_zero
-Ising2D.riemann_sum_to_integral_error
 Ising2D.riemann_sum_to_integral_indep_delta
 Ising2D.scalar_identity_commutes
 Ising2D.second_dual_coupling_relation
@@ -525,7 +514,6 @@ Ising2D.sq_absGamma2
 Ising2D.subspace_has_basis
 Ising2D.sum_Icc_one_gammaFn_tagPoint_eq_sum_fin
 Ising2D.sum_checkPhase
-Ising2D.tendsto_modulus_gamma
 Ising2D.tensorPowAlgEquiv
 Ising2D.tensorPowAlgEquiv_tprod
 Ising2D.tensorPowBasis

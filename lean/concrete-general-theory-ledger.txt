@@ -307,8 +307,6 @@ GT	Ising2D.isCompl_range_ker_of_idempotent	LinearMap
 GT	Ising2D.isCompl_range_ker_of_idempotent	LinearMap.ker
 GT	Ising2D.isCompl_range_ker_of_idempotent	LinearMap.range
 GT	Ising2D.isCompl_range_ker_of_idempotent	Submodule
-GT	Ising2D.isPdPair_of_matrix	LinearMap
-GT	Ising2D.isPsdPair_of_matrix	LinearMap
 GT	Ising2D.isSimpleEigenvalue_VPlus_max	LinearEquiv
 GT	Ising2D.isSimpleEigenvalue_VPlus_max	LinearMap
 GT	Ising2D.isSimpleEigenvalue_VPlus_max	LinearMap.range
@@ -332,10 +330,6 @@ GT	Ising2D.linearity_of_T_V1plusHalf	AlgEquiv
 GT	Ising2D.linearity_of_T_V2	AlgEquiv
 GT	Ising2D.linearity_of_T_V2H2Form	AlgEquiv
 GT	Ising2D.linearity_of_T_on_check	AlgEquiv
-GT	Ising2D.matBilin	LinearMap
-GT	Ising2D.matBilin_apply	LinearMap
-GT	Ising2D.matBilin_one_apply	LinearMap
-GT	Ising2D.matBilin_one_mulVecLin_pow	LinearMap
 GT	Ising2D.matDim_eq_finrank	LinearIndependent
 GT	Ising2D.matDim_eq_finrank	Module.Basis
 GT	Ising2D.matDim_eq_finrank	Module.finrank
@@ -357,17 +351,12 @@ GT	Ising2D.max_eigenvector_in_even_sector	LinearEquiv
 GT	Ising2D.max_eigenvector_in_even_sector	LinearMap
 GT	Ising2D.max_eigenvector_in_even_sector	LinearMap.range
 GT	Ising2D.max_eigenvector_in_even_sector	Submodule
-GT	Ising2D.mulVecLin_pow	LinearMap
-GT	Ising2D.mulVecLin_pow_apply	LinearMap
 GT	Ising2D.neg_I_smul_Y_lastSite_mul_Z_firstSite	MultilinearMap
 GT	Ising2D.noncommProd_siteOp	LinearMap
 GT	Ising2D.noncommProd_siteOp	MultilinearMap
 GT	Ising2D.oddEigenspace	Submodule
 GT	Ising2D.pauliFamily_linearIndependent	LinearIndependent
 GT	Ising2D.pauliKroneckerFamily	MultilinearMap
-GT	Ising2D.psd_cauchy_schwarz	LinearMap
-GT	Ising2D.rayleigh_bounds_operator_normSq	LinearMap
-GT	Ising2D.rayleigh_bounds_operator_normSq_pow	LinearMap
 GT	Ising2D.rowApply	LinearMap
 GT	Ising2D.rowApply_checkPsi_row	LinearMap
 GT	Ising2D.rowApply_rowMul	LinearMap

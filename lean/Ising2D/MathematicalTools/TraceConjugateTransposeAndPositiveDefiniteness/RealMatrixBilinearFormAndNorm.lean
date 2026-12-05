@@ -10,13 +10,14 @@
 
 ここでは以下を用意する。
 
-* `Ising2D.matBilin A` — 実行列が定める双線型形式 `(x, y) ↦ xᵀ A y`
 * `Ising2D.dotProduct_mulVec_eq_real_bilinear_value` — Lean の `x ⬝ᵥ P *ᵥ y` を人手 `def_real_bilinear_value` の和の形へ開く
 * `Ising2D.vecNormSq` / `Ising2D.vecNorm` — `‖x‖²` と `‖x‖`
   （`n → ℝ` に mathlib が入れている既定のノルムは sup ノルムなので、
   ユークリッドノルムは自前で定義する）
-* 必要十分版（`Ising2D/NecSuf/RayleighMoments.lean`）の
-  `IsPsdPair` / `IsPdPair` を実対称（半）正定値行列から作る橋渡し
+
+必要十分版（`Ising2D/NecSuf/RayleighMoments.lean`）の `IsPsdPair` / `IsPdPair` を実対称（半）正定値行列から作る橋渡し
+（`matBilin`・`isPsdPair_of_matrix`・`isPdPair_of_matrix`）は導出のファイル `RealMatrixBilinearFormAndNormFromNecSuf.lean` に置く。
+本ファイルは必要十分版を取り込まない。
 
 ## 他章への依存について
 
@@ -26,7 +27,6 @@
 `W = V_1^{1/2} V_2 V_1^{1/2}` という具体形は
 `Ising2D/PartitionFunction/ProjectionAndJordanWigner/DefinitionSymmetrizedTransferMatrix.lean` で扱う。
 -/
-import Ising2D.NecSuf.RayleighMoments
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealAbsoluteValueAndOfRealSum
 import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.LinearAlgebra.Matrix.ToLin
@@ -42,25 +42,6 @@ namespace Ising2D
 open Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
-
-/-! ## 実行列が定める双線型形式 -/
-
-/-- 実行列 `A` が定める双線型形式 `(x, y) ↦ xᵀ A y`。 -/
-def matBilin (A : Matrix n n ℝ) : (n → ℝ) →ₗ[ℝ] (n → ℝ) →ₗ[ℝ] ℝ :=
-  LinearMap.mk₂ ℝ (fun x y => x ⬝ᵥ A *ᵥ y)
-    (fun _ _ _ => by simp [add_dotProduct])
-    (fun _ _ _ => by simp [smul_dotProduct])
-    (fun _ _ _ => by simp [Matrix.mulVec_add, dotProduct_add])
-    (fun _ _ _ => by simp [Matrix.mulVec_smul, dotProduct_smul])
-
-@[simp]
-theorem matBilin_apply (A : Matrix n n ℝ) (x y : n → ℝ) :
-    matBilin A x y = x ⬝ᵥ A *ᵥ y := rfl
-
-@[simp]
-theorem matBilin_one_apply (x y : n → ℝ) :
-    matBilin (1 : Matrix n n ℝ) x y = x ⬝ᵥ y := by
-  simp [matBilin]
 
 omit [DecidableEq n] in
 /-- 人手 `def_real_bilinear_value` の行: Lean の `x ⬝ᵥ P *ᵥ y`（`Σ_k x_k (Σ_l P_kl y_l)`）を、人手の `Σ_kΣ_l (x_kP_kl)y_l` へ開く。
@@ -160,56 +141,5 @@ theorem vecNorm_eq_one_of_vecNormSq_eq_one {x : n → ℝ} (h : vecNormSq x = 1)
 /-- `‖x‖ = 1` から `‖x‖^2 = vecNormSq x = 1`。人手の行ではない（`vecNorm_eq_one_of_vecNormSq_eq_one` の逆向き）。 -/
 theorem vecNormSq_eq_one_of_vecNorm_eq_one {x : n → ℝ} (h : vecNorm x = 1) : vecNormSq x = 1 := by
   rw [← vecNorm_sq, h, one_pow]
-
-/-! ## 行列の冪と線型写像の冪 -/
-
-/-- `A^k` の定める線型写像は `A` の定める線型写像の `k` 乗。 -/
-theorem mulVecLin_pow (A : Matrix n n ℝ) (k : ℕ) :
-    (A ^ k).mulVecLin = A.mulVecLin ^ k := by
-  induction k with
-  | zero => ext x i; simp
-  | succ k ih =>
-      rw [pow_succ, pow_succ, Matrix.mulVecLin_mul, ih]
-      rfl
-
-theorem mulVecLin_pow_apply (A : Matrix n n ℝ) (k : ℕ) (x : n → ℝ) :
-    (A.mulVecLin ^ k) x = A ^ k *ᵥ x := by
-  rw [← mulVecLin_pow]
-  rfl
-
-/-! ## 必要十分版への橋渡し -/
-
-/-- 実対称半正定値行列から必要十分版の `IsPsdPair` を作る。 -/
-theorem isPsdPair_of_matrix {A : Matrix n n ℝ} (hA : A.IsSymm)
-    (hpsd : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ A *ᵥ x) :
-    NecSuf.IsPsdPair (matBilin (1 : Matrix n n ℝ)) A.mulVecLin where
-  ip_symm := by intro u v; simp [dotProduct_comm]
-  ip_psd := by
-    intro u
-    simpa [vecNormSq] using vecNormSq_nonneg u
-  W_selfadjoint := by
-    intro u v
-    simp only [matBilin_one_apply, Matrix.mulVecLin_apply]
-    rw [dotProduct_comm (A *ᵥ u) v]
-    exact dotProduct_mulVec_comm hA u v
-  W_psd := by
-    intro u
-    simpa using hpsd u
-
-/-- 実対称正定値行列から必要十分版の `IsPdPair` を作る。 -/
-theorem isPdPair_of_matrix {A : Matrix n n ℝ} (hA : A.IsSymm)
-    (hpd : ∀ x : n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ A *ᵥ x) :
-    NecSuf.IsPdPair (matBilin (1 : Matrix n n ℝ)) A.mulVecLin where
-  toIsPsdPair := isPsdPair_of_matrix hA (by
-    intro x
-    rcases eq_or_ne x 0 with rfl | hx
-    · simp
-    · exact (hpd x hx).le)
-  ip_pos := by
-    intro u hu
-    simpa [vecNormSq] using vecNormSq_pos hu
-  W_pos := by
-    intro u hu
-    simpa using hpd u hu
 
 end Ising2D

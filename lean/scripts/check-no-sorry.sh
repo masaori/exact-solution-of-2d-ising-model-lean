@@ -839,6 +839,8 @@ targets=(
   Ising2D.riemann_sum_to_integral_error
   Ising2D.riemann_sum_to_integral
   Ising2D.riemann_sum_to_integral_indep_delta
+  Ising2D.continuityModulus_well_defined_nonneg
+  Ising2D.continuityModulus_tendsto_zero
   Ising2D.c0
   Ising2D.c0_bounds
   Ising2D.c0_pos

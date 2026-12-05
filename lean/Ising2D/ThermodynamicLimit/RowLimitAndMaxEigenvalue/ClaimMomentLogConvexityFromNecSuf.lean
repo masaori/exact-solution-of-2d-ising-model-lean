@@ -10,6 +10,7 @@
 具体版が必要十分版の特殊化として得られることの記録で、具体版の証明と通しの証明には使わない。
 -/
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimMomentLogConvexity
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.RealMatrixBilinearFormAndNormFromNecSuf
 
 set_option linter.unusedSectionVars false
 

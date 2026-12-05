@@ -1181,6 +1181,7 @@ x^\top P x
     origin: { path: SRC, ordinal: 7 },
     title: { text: "半正定値双線型形式の Cauchy–Schwarz の不等式" },
     labels: ["psd_cauchy_schwarz"],
+    lean: ["Ising2D.psd_cauchy_schwarz", "Ising2D.psd_cauchy_schwarz_q_expand"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),

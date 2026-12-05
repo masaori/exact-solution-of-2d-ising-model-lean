@@ -14,9 +14,8 @@
 `conjTranspose_add_smul_tensorPow` も、同じ必要十分版の添字 `Conf M` の特殊化として得る（`conjTranspose_mul_tensorPow_of_necSuf`・
 `conjTranspose_add_smul_tensorPow_of_necSuf`）。この特殊化の `hsum`（添字 `Conf M` の和）には、
 添字を `finFunctionFinEquiv` で `Fin (2^M)` へ付け替えて当てる `complex_conjugate_star_sum_conf` を渡す。
-(3) の `TensorPow M` での系 `conjTranspose_tendsto_tensorPow` は、具体版が無いので必要十分版の特殊化として置く
-（具体版は添字が `Fin n` の行列について述べてあり、`Conf M` の行列には当てはまらないため。`ClaimTransposePreservesMatrixNormAndLimitsFromNecSuf.lean` と同じ）。
-使う側は人手 `exp_of_hermitian_is_hermitian` の具体版（`ClaimExpOfHermitianIsHermitian.lean`）である。
+(3) の `TensorPow M` の具体版 `ClaimTensorPowStarPreservesNormAndLimits.lean` の `conjTranspose_tendsto_tensorPow` も、
+同じ必要十分版の添字 `Conf M` の特殊化として得る（`conjTranspose_tendsto_tensorPow_of_necSuf`）。
 -/
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimStarPreservesNormAndLimits
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowStarOfProductAndLinearCombination
@@ -70,8 +69,8 @@ theorem conjTranspose_add_smul_tensorPow_of_necSuf {M : ℕ} (α β : ℂ) (A B 
     (α • A + β • B)ᴴ = star α • Aᴴ + star β • Bᴴ :=
   NecSuf.conjTranspose_add_smul_matrix' complex_conjugate_of_sum_two complex_conjugate_of_product_eq α β A B
 
-/-- `star_preserves_norm_and_limits` (3) の `TensorPow M` での系（`NecSuf.conjTranspose_tendsto'` の添字 `Conf M` の特殊化）。 -/
-theorem conjTranspose_tendsto_tensorPow {M : ℕ} (A : ℕ → TensorPow M) (Alim : TensorPow M)
+/-- `conjTranspose_tendsto_tensorPow` を `NecSuf.conjTranspose_tendsto'`（添字 `Conf M`）の特殊化として得る。 -/
+theorem conjTranspose_tendsto_tensorPow_of_necSuf {M : ℕ} (A : ℕ → TensorPow M) (Alim : TensorPow M)
     (h : Tendsto (fun N => ‖A N - Alim‖) atTop (𝓝 0)) :
     Tendsto (fun N => ‖(A N)ᴴ - Alimᴴ‖) atTop (𝓝 0) :=
   NecSuf.conjTranspose_tendsto' norm_star complex_conjugate_of_difference_eq A Alim h
