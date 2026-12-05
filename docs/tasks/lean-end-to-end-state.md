@@ -1,5 +1,7 @@
 # Lean の通しの証明と章立てへの組み直しの状態
 
+2026-12-05: `ClaimEpsilonEigenvalueOnCheckQ.lean` の零行列を引く二つの段を、本文が引く `matrix_minus_zero_matrix` の具体版で示した。最終定理への接続の台帳から一宣言を除いた。本文の主張と証明は変更していない。
+
 2026-12-05: `trace_of_check_Vprime` の有限和の符号反転を、本文が引く `finite_sum_of_negated_real_numbers` の具体版で示した。最終定理への接続の台帳から一宣言を除いた。本文の主張と証明は変更していない。
 
 2026-12-05: `anticommutator_of_check_Z_Y` の零行列の項を、本文が引く `scalar_multiple_of_zero_matrix` の具体版で示した。最終定理への接続の台帳から二宣言を除いた。本文の主張と証明は変更していない。

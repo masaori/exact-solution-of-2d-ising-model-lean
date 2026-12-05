@@ -53,12 +53,24 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 
 namespace Ising2D
 
 open Matrix
 
 variable {M : ℕ}
+
+private theorem matrix_sub_zero_tensorPow_from_concrete (A : TensorPow M) : A - 0 = A := by
+  let B : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ :=
+    fun i j => A (finFunctionFinEquiv.symm i) (finFunctionFinEquiv.symm j)
+  have h := matrix_sub_zero_matrix B
+  apply Matrix.ext
+  intro i j
+  have hij := congrArg
+    (fun C : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ =>
+      C (finFunctionFinEquiv i) (finFunctionFinEquiv j)) h
+  simpa only [B, Matrix.sub_apply, Matrix.zero_apply, Equiv.symm_apply_apply] using hij
 
 namespace CheckFermi
 
@@ -417,7 +429,7 @@ theorem nOp_mul_cre (μ : Fin M) : F.nOp μ * F.cre μ = F.cre μ :=
     _ = F.cre μ - 0 * F.ann μ := by rw [F.cre_sq μ]     -- `check_number_operator_idempotent` (1) の `(ψ̌_μ^†)^2 = O`
     _ = F.cre μ - 0 := by rw [zero_matrix_mul_tensorPow]
                                                         -- `zero_matrix_is_left_zero_of_mat_mult`
-    _ = F.cre μ := matrix_sub_zero_matrix_tensorPow _   -- `matrix_minus_zero_matrix`
+    _ = F.cre μ := matrix_sub_zero_tensorPow_from_concrete _ -- `matrix_minus_zero_matrix`
 
 /-- **原文 (2) Step 2** の `R_μ^{(ε(μ))} = I − ň_μ` の 2 行の鎖（`ε(μ) = 0`、すなわち `μ ∉ T`）。 -/
 theorem defFactor_of_notMem {T : Finset (Fin M)} {μ : Fin M} (hμ : μ ∉ T) :
@@ -836,7 +848,7 @@ theorem parityFactor_mul_Qproj_of_notMem {μ : Fin M} {T : Finset (Fin M)} (hμ 
     _ = F.Qproj T - (2 : ℂ) • (0 : TensorPow M) := by rw [F.nOp_mul_Qproj_of_notMem hμ]
                                                         -- `check_joint_eigenspace_decomposition` (3) の `ε(ν) = 0` の場合（`ν → μ`）
     _ = F.Qproj T - 0 := by rw [smul_zero]              -- `scalar_multiple_of_zero_matrix`（具体版が無く mathlib の `smul_zero`）
-    _ = F.Qproj T := matrix_sub_zero_matrix_tensorPow _ -- `matrix_minus_zero_matrix`
+    _ = F.Qproj T := matrix_sub_zero_tensorPow_from_concrete _ -- `matrix_minus_zero_matrix`
 
 /-- **原文 (4) の `P_kQ̌_ε = (−1)^{|ε|_k}Q̌_ε` の `k` についての帰納法**。人手の `P_k := ∏_{μ=1}^{k}(I − 2ň_μ)`
 （`def_finite_product_of_matrices`。左から掛ける）は Lean の `NecSuf.finProdLeft r A`、人手の `k` が Lean の `r + 1`、
