@@ -15,7 +15,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 本文3 | `V^{(−)} = cV'^{(−)}`、`c = (2 sinh 2K_2)^{M/2}`、数演算子と同時固有空間、全空間の `2^M` 個の固有値 | 本文2 | 主経路 | 同上の章、同上のノート | 未着手 |
 | 本文4 | `tr(εV^{(−)}) = (2e^{−K_2}cosh K_1)^M − (2e^{K_2}sinh K_1)^M` を開鎖のスピン和で示す | 本文1 | 並列 | `eigenvalue_problem_minus_sector_selection_rule.ts`（新） | 未着手 |
 | 本文5 | 同時固有空間の `ε` の固有値、`𝓕^{(−)}` に入る固有ベクトル（臨界点を含む）、`c_−(M)` の値。ノートの誤った注意を消す | 本文3・本文4 | 主経路 | 本文4 と同じ章、`minus_sector_not_adopted.ts` | 未着手 |
-| 本文6 | `W` の全固有値の主張。`c_between_Lambda_half_and_twice_Lambda_half` の注記を直す | 本文5 | 主経路 | `eigenvalue_problem_full_spectrum_of_transfer_matrix.ts`（新）、`thermodynamic_limit_column_limit_and_closed_form.ts` | 未着手 |
+| 本文6 | `W` の全固有値の主張と、系として有限の `Z` の 4 項の式（Kaufman）。`c_between_Lambda_half_and_twice_Lambda_half` の注記を直す | 本文5 | 主経路 | `eigenvalue_problem_full_spectrum_of_transfer_matrix.ts`（新）、`thermodynamic_limit_column_limit_and_closed_form.ts` | 未着手 |
 | 本文7a | 冒頭の節「Schultz–Mattis–Lieb の方法との対応」のうち、記号の対応と、(+) 側と共通の段（転送行列・Jordan–Wigner・(+) 側の対角化・最大固有値・自由エネルギー・臨界点）の対応 | Lean の点検の完了 | 並列 | `chapter_organization.ts` | 未着手 |
 | 本文7b | 同じ節の (−) 側と全固有値の段の対応、「部と章の並び」と論文のゴールへの三つの章の追加 | 本文6・本文7a | 主経路 | `chapter_organization.ts` | 未着手 |
 | 本文8 | README 6 節、使い終えたノートの片付け、`docs/research/` の対応表の書き換え | 本文7b | 主経路 | `README.md`、`structured-latex/notes/`、`docs/research/` | 未着手 |
@@ -23,7 +23,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | Lean2 | 本文2・本文3 の具体版（`RoutesNotAdopted/IntegerMomentum/` から移して直す）。本文2 が入ったら本文2 の分から始めてよい | 本文2（本文3 の分は本文3）・Lean1 | codex | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
 | Lean3 | 本文4 の具体版 | 本文4・Lean1 | 並列 | `MinusSectorSelectionRule/` | 未着手 |
 | Lean4 | 本文5 の具体版 | 本文5・Lean2・Lean3 | 並列 | `MinusSectorSelectionRule/` | 未着手 |
-| Lean5 | 本文6 の具体版、`Ising2D.transfer_matrix_full_spectrum_end_to_end`、`lean/scripts/check-full-spectrum.sh`、繋がりの検査の最終定理への追加 | 本文6・Lean4 | codex | `FullSpectrumOfTransferMatrix/`、`lean/scripts/` | 未着手 |
+| Lean5 | 本文6 の具体版（`Z` の 4 項の式を含む）、`Ising2D.transfer_matrix_full_spectrum_end_to_end`、`lean/scripts/check-full-spectrum.sh`、繋がりの検査の最終定理への追加 | 本文6・Lean4 | codex | `FullSpectrumOfTransferMatrix/`、`lean/scripts/` | 未着手 |
 | Lean6 | `RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の残りの片付けと、点検の検査の台帳を空に保つこと | Lean5 | codex | `RoutesNotAdopted/` | 未着手 |
 
 ## 依存の図
@@ -43,3 +43,5 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 - 2026-12-05: 代表の指示（「基本はSMLの方法との対応が説明できれば良い。論文の冒頭の証明の流れの後にセクションを作成し説明する」
   「依存関係を整理し、並列で最高効率で作業行えるよう段取り工夫して」）で組み直した。Kaufman にだけある `Z` の 4 項の式を外し、
   零モードの符号を SML に合わせ、章を三つに分けて並行の行がファイルを共有しないようにした。
+- 2026-12-05: 代表の指示（「カウフマンとSMLの差分がその部分だけならゴールに含めちゃって」）で、`Z` の 4 項の式を本文6・Lean5 に戻した。
+  Kaufman と SML の内容の差は、この式のほかに双対変換 `D` がある（`docs/research/kaufman-1949.md`）。`D` は入れていない。
