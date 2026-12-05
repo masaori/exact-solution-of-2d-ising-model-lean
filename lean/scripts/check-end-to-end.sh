@@ -2,7 +2,7 @@
 # 厳密解と臨界点の主張が、具体的な分配関数から閉形式と K_c・F'' の評価まで仮定なしで通しに証明されていることを確かめる。
 #
 # 使い方:
-#   cd exact-solution-of-2d-ising-model/lean && lake build && ./scripts/check-end-to-end.sh
+#   cd lean && lake build && ./scripts/check-end-to-end.sh
 #
 # 主張の形はこのスクリプトが固定する。Lean 側の定理 `Ising2D.onsager_exact_solution_end_to_end` が
 # 下の型をそのまま持ち、結合定数の正値性以外の仮定を取らず、sorryAx に依存しないときだけ exit 0。

@@ -181,7 +181,7 @@
 ## 4. 検証
 
 ```
-$ cd exact-solution-of-2d-ising-model/lean
+$ cd lean
 $ lake build            # 成功（エラー 0）
 $ ./scripts/check-no-sorry.sh   # exit 0（ソース中の sorry/admit 無し、sorryAx 依存無し）
 ```

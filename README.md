@@ -70,7 +70,7 @@ Ising 模型の本筋とは関係がない。
 
 ## 式変形の書き方
 
-**規則の正本は [docs/context/証明の書き方.md](../docs/context/証明の書き方.md) の
+**規則の正本は [docs/context/証明の書き方.md](docs/context/証明の書き方.md) の
 「式変形は一続き」「根拠の明示」と「式変形の書き方」である**（2026-08-08 に全プロジェクト共通へ昇格）。
 ここでは繰り返さない。要点だけ再掲する。
 
@@ -80,7 +80,7 @@ Ising 模型の本筋とは関係がない。
 
 **このプロジェクトの既存の証明はこの形になっていないものが多い。**
 自動ループが tick ごとに 1 件ずつ書き換える（進捗の正本は
-[exact-solution-of-2d-ising-model-lambda/docs/tasks/auto-loop-state.md](../exact-solution-of-2d-ising-model-lambda/docs/tasks/auto-loop-state.md)
+[masaori/math の exact-solution-of-2d-ising-model-lambda/docs/tasks/auto-loop-state.md](https://github.com/masaori/math/blob/main/exact-solution-of-2d-ising-model-lambda/docs/tasks/auto-loop-state.md)
 の「式変形の書き方の統一」の台帳）。**書き換えでは中身を変えない。**
 もとの証明が使っていた根拠は $(\because\ \dots)$ とラベル参照の両方に必ず残す。
 
@@ -190,7 +190,7 @@ Ising 模型の本筋とは関係がない。
 
 ## 7. 構成と検証
 
-構成・命名規則・検証コマンドはリポジトリ直下の [CLAUDE.md](../CLAUDE.md) を参照。要点だけ再掲する。
+構成・命名規則・検証コマンドはリポジトリ直下の [CLAUDE.md](CLAUDE.md) を参照。要点だけ再掲する。
 
 - **証明の正本**は `structured-latex/content/`。ここだけから最終成果物を生成する。
 - **参照用ノート**は `structured-latex/notes/`。出版物には載らない。

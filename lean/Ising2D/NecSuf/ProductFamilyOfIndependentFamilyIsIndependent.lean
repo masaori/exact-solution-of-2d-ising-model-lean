@@ -3,7 +3,7 @@
 
 **このファイルには必要十分版だけを置く。必要十分版は Lean の中だけの道具であり、
 人手証明の本文にも参照用ノートにも持ち込まない**
-（`exact-solution-of-2d-ising-model/README.md` 4 節）。
+（リポジトリ直下の `README.md` 4 節）。
 
 対応する人手証明のラベル: **`<kronecker_family_of_independent_family_is_independent>`**
 （`structured-latex/content/002_linear_space_general.ts`。具体版は

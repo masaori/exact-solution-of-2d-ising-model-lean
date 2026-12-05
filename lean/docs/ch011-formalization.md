@@ -284,7 +284,7 @@
 ## 6. 検証結果
 
 ```
-cd exact-solution-of-2d-ising-model/lean
+cd lean
 lake build                 # exit 0
 ./scripts/check-no-sorry.sh # exit 0（新規定理 91 本を targets に追加済み）
 ```

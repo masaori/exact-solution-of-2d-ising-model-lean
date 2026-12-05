@@ -4,7 +4,7 @@ runbook（[lean-end-to-end-runbook.md](lean-end-to-end-runbook.md)）のゴー�
 毎回同じ検査で数えた値と、状態台帳（[lean-end-to-end-state.md](lean-end-to-end-state.md)）の先頭の表の順序・割り方を変えた理由を残す。
 
 数え方: `lean/` で `lake build` の後、
-分離はリポジトリ直下から `bash scripts/lean-concrete-necsuf-separation/check.sh exact-solution-of-2d-ising-model/lean` の四つの件数の和、
+分離はリポジトリ直下から `bash scripts/lean-concrete-necsuf-separation/check.sh lean` の四つの件数の和、
 繋がりは `bash scripts/connection-to-final-theorem/check.sh` の「最終定理の依存に入らない具体版の宣言」、
 未定義の記号は `bash scripts/mathlib-symbols-undefined-in-text/check.sh` の「宣言と記号の組」、
 一対一は `bash scripts/text-and-concrete-one-to-one/check.sh` の五つの食い違いの件数の和（一致する主張・定理の数は含めない）。

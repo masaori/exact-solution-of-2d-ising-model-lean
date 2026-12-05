@@ -3,7 +3,7 @@
 
 **このファイルには必要十分版だけを置く。必要十分版は Lean の中だけの道具であり、
 人手証明の本文にも参照用ノートにも持ち込まない**
-（`exact-solution-of-2d-ising-model/README.md` 4 節）。
+（リポジトリ直下の `README.md` 4 節）。
 
 対応する人手証明のラベル: `action_of_T_check_Vprime_on_check_psi`
 （`structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts` の

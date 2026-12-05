@@ -5,7 +5,7 @@
 `parts/002_線型空間の一般論/000_theorem_テンソル積の基底は基底のテンソル積.typ` (`<tensor_basis>`)
 
 必要十分版は `Ising2D/NecSuf/TensorPowerBasis.lean`。本ファイルは
-`exact-solution-of-2d-ising-model/README.md` 4 節の規約
+リポジトリ直下の `README.md` 4 節の規約
 「必要十分版から具体版が特殊化で得られる場合は、その導出を明示的に書く」に従って、
 既存の宣言（抽象テンソル冪の基底 `Ising2D.tensorPowBasis` / `Ising2D.matTensorPowBasis` と
 `Ising2D.matrixUnitBasis`）が必要十分版の特殊化であることを明示する。どれも本文の `tensor_basis` の具体版ではない。

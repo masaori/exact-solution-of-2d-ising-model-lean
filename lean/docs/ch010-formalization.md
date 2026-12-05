@@ -154,7 +154,7 @@
 ## 4. 検証
 
 ```
-cd exact-solution-of-2d-ising-model/lean
+cd lean
 lake build            # 成功（警告のみ）
 ./scripts/check-no-sorry.sh   # exit 0
 ```

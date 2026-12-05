@@ -28,7 +28,7 @@
 本ファイルはこの事実を、台を任意の環 `A`（係数は任意の可換半環 `S` 上の代数）、
 `z, y` を任意の族として述べることで示す。具体版はここからの特殊化として導く。
 
-**必要十分版は Lean の中だけに置く**（`exact-solution-of-2d-ising-model/README.md` 4 節）。
+**必要十分版は Lean の中だけに置く**（リポジトリ直下の `README.md` 4 節）。
 人手証明の本文にも参照用ノートにも持ち込まない。
 -/
 import Ising2D.NecSuf.CommutatorViaAnticommutators

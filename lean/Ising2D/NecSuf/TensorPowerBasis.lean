@@ -3,7 +3,7 @@
 
 **このファイルには必要十分版だけを置く。必要十分版は Lean の中だけの道具であり、
 人手証明の本文にも参照用ノートにも持ち込まない**
-（`exact-solution-of-2d-ising-model/README.md` 4 節）。
+（リポジトリ直下の `README.md` 4 節）。
 
 対応する人手証明:
 `parts/002_線型空間の一般論/000_theorem_テンソル積の基底は基底のテンソル積.typ` (`<tensor_basis>`)

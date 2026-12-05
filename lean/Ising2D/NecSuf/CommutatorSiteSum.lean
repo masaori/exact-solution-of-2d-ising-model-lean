@@ -45,7 +45,7 @@
   （`η = p(M) = 1` の周期境界と整数運動量でも同じ 4 式が出る）。
 * `M ≠ 0`（(A)(B) の境界の二項を書くのに要る。(C)(D) は `M = 0` でも成り立つ）。
 
-**必要十分版は Lean の中だけに置く**（`exact-solution-of-2d-ising-model/README.md` 4 節）。
+**必要十分版は Lean の中だけに置く**（リポジトリ直下の `README.md` 4 節）。
 -/
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.BigOperators.Fin

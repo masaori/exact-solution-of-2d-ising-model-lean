@@ -463,7 +463,7 @@
 ## 5. 検証
 
 ```
-$ cd exact-solution-of-2d-ising-model/lean
+$ cd lean
 $ lake build                    # Build completed successfully
 $ ./scripts/check-no-sorry.sh   # exit 0
 OK: ソース中に sorry / admit は無い
@@ -542,7 +542,7 @@ OK: 主要定理はいずれも sorryAx に依存していない
 ### 6.5 検証
 
 ```
-$ cd exact-solution-of-2d-ising-model/lean
+$ cd lean
 $ export PATH="$HOME/.elan/bin:$PATH" && lake build   # Build completed successfully
 $ ./scripts/check-no-sorry.sh                          # exit 0
 $ ./scripts/check-end-to-end.sh                        # OK（sorryAx に依存しない）

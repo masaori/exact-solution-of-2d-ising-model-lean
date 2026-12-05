@@ -10,7 +10,7 @@
 必要十分版は `Ising2D/NecSuf/Conjugation.lean`（`Ising2D.NecSuf.Conj.*`）にある。
 
 本ファイルは、**具体版（`Mat(n,ℂ)` の単元による共役）を必要十分版の系として導出する**
-（`exact-solution-of-2d-ising-model/README.md` 4 節の規約）。
+（リポジトリ直下の `README.md` 4 節の規約）。
 
 導出の要点は、必要十分版が仮定を最小まで削ってあるので、行列側で用意すべき事実が
 次の 3 つに限られることである。

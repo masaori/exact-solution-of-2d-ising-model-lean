@@ -2,7 +2,7 @@
 # 本プロジェクトの主要定理が sorry に依存していないことを確認する。
 #
 # 使い方:
-#   cd exact-solution-of-2d-ising-model/lean && ./scripts/check-no-sorry.sh
+#   cd lean && ./scripts/check-no-sorry.sh
 #
 # 終了コード 0 = すべて sorry 非依存。1 = sorryAx への依存またはソース中の sorry を検出。
 set -euo pipefail

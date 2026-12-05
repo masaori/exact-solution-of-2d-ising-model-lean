@@ -64,7 +64,7 @@
 - `origin` を fetch し、remote default branch は fetch 後のローカル `origin/HEAD` から取得する。作業ツリーが遅れていれば、
   未コミット成果を失わない方法で取り込む。lambda 版（`exact-solution-of-2d-ising-model-lambda/`）には触れない。
 - npm の対象は常に論文側の `structured-latex/package.json` とする。リポジトリ直下からは
-  `npm --prefix exact-solution-of-2d-ising-model/structured-latex run gen`、同じ prefix で `run inventory:organization`、`run check` を実行する。
+  `npm --prefix structured-latex run gen`、同じ prefix で `run inventory:organization`、`run check` を実行する。
   別の作業場所からは prefix をその作業ツリー内の絶対パスにする。cwd に暗黙依存した `npm run` は使わない。
 - 状態台帳の「次の一歩」だけを担当者が行い、別のエージェントが、章の割り当て・依存方向（前方参照の有無）・
   ゴールの式との一致・物理用語の混入・数学の中身が変わっていないこと・高校生可読性をレビューする。
@@ -93,4 +93,4 @@ lambda 版の証明の積み上げは、式変形の書き方の統一のため�
 - 状態: `docs/tasks/paper-organization-state.md`
 - 棚卸し: `docs/organization/flat-inventory.json`
 - 棚卸し生成器: `structured-latex/tools/build-flat-inventory.ts`
-- 公開物の検証: `scripts/verify-complex-matrix-ising-paper-artifacts.sh`（リポジトリ直下）
+- 公開物の検証: `scripts/verify-complex-matrix-ising-paper-artifacts.sh`（masaori/math のリポジトリ直下。公開は masaori/math が行う）

@@ -167,7 +167,7 @@ p (n+1) = p n * x n                       -- P_{n+1} = P_n σ^x_{n+1}（0 始ま
 
 ## 5. 検証
 
-`exact-solution-of-2d-ising-model/lean` で以下を実行して確認する。
+`lean/` で以下を実行して確認する。
 
 ```
 lake build

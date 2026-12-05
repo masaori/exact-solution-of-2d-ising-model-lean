@@ -10,7 +10,7 @@
 `Ising2D/EigenvalueProblem/ReductionToATheta/DefinitionHalfIntegerModes.lean`、
 必要十分版は `Ising2D/NecSuf/AntiperiodicFourier.lean` と
 `Ising2D/NecSuf/DiscreteFourier.lean`。本ファイルは両者をつなぐ
-（`exact-solution-of-2d-ising-model/README.md` 4 節「必要十分版から具体版が特殊化で
+（リポジトリ直下の `README.md` 4 節「必要十分版から具体版が特殊化で
 得られる場合は、具体版を必要十分版の系として導出する」）。
 
 ## 何が特殊化で得られるか

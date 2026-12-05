@@ -9,7 +9,7 @@
 - `node sagemath/tools/verify-every-proof-has-check.ts` が exit 0 で終わる（本文で証明を持つブロックのすべてが、
   どれかの検算の `overview.md` の「**対象ラベル**」に宣言されている）。
 - `node sagemath/tools/verify-check-linkage.ts` が通り、足した検算が `bash sagemath/tools/run-all-checks.sh <対象名>` で全部通る。
-- 足した検算が、リポジトリの [証明の書き方](../../../docs/context/証明の書き方.md) の「SageMath 検証」を満たす。
+- 足した検算が、リポジトリの [証明の書き方](../../docs/context/証明の書き方.md) の「SageMath 検証」を満たす。
 
 ## 一つの検算の作り方
 

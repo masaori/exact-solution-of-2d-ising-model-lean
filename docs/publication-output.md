@@ -7,7 +7,7 @@
 ## 使い方
 
 ```sh
-cd exact-solution-of-2d-ising-model/structured-latex
+cd structured-latex
 pnpm install          # 初回のみ（Node 側の依存）
 npm run build:tex     # build/document.tex を生成する
 npm run build:pdf     # 生成 → PDF ビルド → ノート混入の検査

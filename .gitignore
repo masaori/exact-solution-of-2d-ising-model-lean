@@ -1,9 +1,22 @@
+.claude/worktrees/
+.codex/worktrees/
+/main.pdf
+
 # Lean 4 (lake) のビルド生成物・依存クローン
 .lake/
 *.olean
 
-# Node の依存
+# Node の依存（各パッケージ配下）
 node_modules/
+
+# sage が .sage から生成する中間ファイル
+*.sage.py
+
+# sage の save() が書く再生成可能なキャッシュ（正本は各 check.sage の生成コード）
+*.sobj
+
+# Python の実行時キャッシュ（sagemath/tools の単体試験が生成する）
+__pycache__/
 
 # 構造化テキストから生成する成果物
 structured-latex/build/

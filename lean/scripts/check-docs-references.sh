@@ -4,7 +4,7 @@
 # 終了コード 0 なら OK。実在しないものがあれば、その行を列挙して 1 で終わる。
 #
 # 使い方:
-#   cd exact-solution-of-2d-ising-model/lean && ./scripts/check-docs-references.sh
+#   cd lean && ./scripts/check-docs-references.sh
 #
 # 検査すること:
 #   1. 本文に書かれた `.lean` のパスがすべて実在する。パスは lean/ 起点・Ising2D/ 起点・

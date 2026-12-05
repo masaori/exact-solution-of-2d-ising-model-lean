@@ -25,7 +25,7 @@ elan が自動的に該当バージョン（`leanprover/lean4:v4.32.1`）を取�
 ### 2. 依存の取得と mathlib のビルド済みキャッシュ
 
 ```bash
-cd exact-solution-of-2d-ising-model/lean
+cd lean
 lake exe cache get     # mathlib のビルド済み .olean を取得（初回は数 GB のダウンロード）
 lake build
 ```
@@ -46,7 +46,7 @@ lake build
 ## ビルド
 
 ```bash
-cd exact-solution-of-2d-ising-model/lean
+cd lean
 lake build          # 全体
 lake build Ising2D.Representation   # 単一モジュール
 ```
@@ -80,7 +80,7 @@ EOF
 ファイルを動かす・改名する、定理を消す・改名したら、同じ回で通す。
 
 ```bash
-cd exact-solution-of-2d-ising-model/lean
+cd lean
 ./scripts/check-docs-references.sh   # 書かれた .lean のパスと Ising2D. の名前がすべて実在すれば終了コード 0
 ```
 
@@ -382,7 +382,7 @@ cd exact-solution-of-2d-ising-model/lean
 
 ## 具体版と必要十分版の 2 本立て
 
-`exact-solution-of-2d-ising-model/README.md` 4 節の方針にしたがい、**同じ主張について
+リポジトリ直下の `README.md` 4 節の方針にしたがい、**同じ主張について
 具体版と必要十分版の 2 つを置く**。
 
 | | 何を書くか | 何のためか |

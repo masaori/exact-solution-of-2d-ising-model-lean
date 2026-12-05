@@ -252,7 +252,7 @@
 ## 4. 人手証明に見つかった問題
 
 **結論を覆す誤りは見つからなかった。** 冗長・不要と分かった箇所が 3 つある
-（`exact-solution-of-2d-ising-model/docs/tasks/2026-07_lean-ch009-013/004_ch017_冗長な手順と暗黙の前提.md`
+（`docs/tasks/2026-07_lean-ch009-013/004_ch017_冗長な手順と暗黙の前提.md`
 に一次情報つきで記録した）。要約:
 
 1. `check_joint_eigenspace_decomposition` (4) の二項展開と二項定理は**不要**

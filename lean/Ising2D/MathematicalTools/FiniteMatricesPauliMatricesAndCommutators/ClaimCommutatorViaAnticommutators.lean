@@ -86,7 +86,7 @@ end Bilinear
 
 /-! ## 原文と 1 対 1 に対応する具体版（複素行列）
 
-`exact-solution-of-2d-ising-model/README.md` 4 節の方針にしたがい、必要十分版
+リポジトリ直下の `README.md` 4 節の方針にしたがい、必要十分版
 （任意の環 `R`。`NecSuf/CommutatorViaAnticommutators.lean`）とは別に、**人手証明 `<commutator_via_anticommutators>` と 1 対 1 に
 対応する形**をここで立てる。原文は
 
