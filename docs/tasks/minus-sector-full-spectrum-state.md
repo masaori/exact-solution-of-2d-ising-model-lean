@@ -16,8 +16,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 本文4 | `tr(εV^{(−)}) = (2e^{−K_2}cosh K_1)^M − (2e^{K_2}sinh K_1)^M` を開鎖のスピン和で示す | 本文1 | 並列 | `eigenvalue_problem_minus_sector_selection_rule.ts`（新） | 未着手 |
 | 本文5 | 同時固有空間の `ε` の固有値、`𝓕^{(−)}` に入る固有ベクトル（臨界点を含む）、`c_−(M)` の値。ノートの誤った注意を消す | 本文3・本文4 | 主経路 | 本文4 と同じ章、`minus_sector_not_adopted.ts` | 未着手 |
 | 本文6 | `W` の全固有値の主張と、系として有限の `Z` の 4 項の式（Kaufman）。`c_between_Lambda_half_and_twice_Lambda_half` の注記を直す | 本文5 | 主経路 | `eigenvalue_problem_full_spectrum_of_transfer_matrix.ts`（新）、`thermodynamic_limit_column_limit_and_closed_form.ts` | 未着手 |
-| 本文7a | 冒頭の節「Schultz–Mattis–Lieb の方法との対応」のうち、記号の対応と、(+) 側と共通の段（転送行列・Jordan–Wigner・(+) 側の対角化・最大固有値・自由エネルギー・臨界点）の対応 | Lean の点検の完了 | 並列 | `chapter_organization.ts` | 未着手 |
-| 本文7b | 同じ節の (−) 側と全固有値の段の対応、「部と章の並び」と論文のゴールへの三つの章の追加 | 本文6・本文7a | 主経路 | `chapter_organization.ts` | 未着手 |
+| 本文7a | 冒頭の節「Schultz–Mattis–Lieb と Kaufman の方法との対応」のうち、記号の対応と、runbook の 19 段の表の段 1〜4・7・8・10・11・13（(+) 側）・14・18・19、道具が違う 2 段の理由、入れなかった内容 | Lean の点検の完了 | 並列 | `chapter_organization.ts` | 未着手 |
+| 本文7b | 同じ節の段 5・6・9・12・13（(−) 側）・15〜17、「部と章の並び」と論文のゴールへの三つの章の追加、ゴールの段落に閉形式の導出の筋が SML・Kaufman に沿うことの一文 | 本文6・本文7a | 主経路 | `chapter_organization.ts` | 未着手 |
 | 本文8 | README 6 節、使い終えたノートの片付け、`docs/research/` の対応表の書き換え | 本文7b | 主経路 | `README.md`、`structured-latex/notes/`、`docs/research/` | 未着手 |
 | Lean1 | 本文1 の具体版（`RoutesNotAdopted/MinusSector/` から移して直す） | 本文1 | codex | `MinusSectorDiagonalization/`、`RoutesNotAdopted/MinusSector/` | 未着手 |
 | Lean2 | 本文2・本文3 の具体版（`RoutesNotAdopted/IntegerMomentum/` から移して直す）。本文2 が入ったら本文2 の分から始めてよい | 本文2（本文3 の分は本文3）・Lean1 | codex | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
@@ -45,3 +45,6 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
   零モードの符号を SML に合わせ、章を三つに分けて並行の行がファイルを共有しないようにした。
 - 2026-12-05: 代表の指示（「カウフマンとSMLの差分がその部分だけならゴールに含めちゃって」）で、`Z` の 4 項の式を本文6・Lean5 に戻した。
   Kaufman と SML の内容の差は、この式のほかに双対変換 `D` がある（`docs/research/kaufman-1949.md`）。`D` は入れていない。
+- 2026-12-05: 代表の指示（「この論文では何を入れるべきなの？…できるだけカウフマンSMSの方法に沿っていると言う主張をしたい」）で、
+  両論文の方法を 19 段に分けて入れるもの・入れないものを判定し（runbook の「入れるもの・入れないもの」）、対応の節を SML と Kaufman の両方にした。
+  行の分け方と依存は変えていない。
