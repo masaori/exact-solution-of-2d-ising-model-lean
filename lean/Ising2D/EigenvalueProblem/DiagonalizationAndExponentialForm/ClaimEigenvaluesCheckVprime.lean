@@ -32,8 +32,7 @@ Step 3・Step 3' の具体版 `Vprime_mul_Qproj`・`Qproj_mul_Vprime` は人手�
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumFromIndexZero
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimCheckJointEigenspace
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesDistributesInLeftFactorFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesDistributesInRightFactorFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfMatricesDistributes
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrixFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
@@ -291,7 +290,7 @@ theorem Xop_mul_Qproj_step1 {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckId
   calc F.Xop g * Q
       = (∑ j, γ j • (n j - h • (1 : TensorPow (r + 1)))) * Q := by rw [F.Xop_eq_sum_fin g]
                                                         -- `def_check_number_operator` (2)（`Σ_{μ=1}^{M_col}`）
-    _ = ∑ j, (γ j • (n j - h • (1 : TensorPow (r + 1)))) * Q := finite_sum_mul_tensorPow r _ Q
+    _ = ∑ j, (γ j • (n j - h • (1 : TensorPow (r + 1)))) * Q := finite_sum_mul_of_matrices_tensorPow Q r _
                                                         -- `finite_sum_of_matrices_distributes_in_left_factor`
     _ = ∑ j, γ j • ((n j - h • (1 : TensorPow (r + 1))) * Q) :=
         Finset.sum_congr rfl fun j _ => smul_mul_matrix_tensorPow _ _ _
@@ -340,7 +339,7 @@ theorem Qproj_mul_Xop_step1 {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckId
   calc Q * F.Xop g
       = Q * (∑ j, γ j • (n j - h • (1 : TensorPow (r + 1)))) := by rw [F.Xop_eq_sum_fin g]
                                                         -- `def_check_number_operator` (2)（`Σ_{μ=1}^{M_col}`）
-    _ = ∑ j, Q * (γ j • (n j - h • (1 : TensorPow (r + 1)))) := mul_finite_sum_tensorPow r Q _
+    _ = ∑ j, Q * (γ j • (n j - h • (1 : TensorPow (r + 1)))) := mul_finite_sum_of_matrices_tensorPow Q r _
                                                         -- `finite_sum_of_matrices_distributes_in_right_factor`
     _ = ∑ j, γ j • (Q * (n j - h • (1 : TensorPow (r + 1)))) :=
         Finset.sum_congr rfl fun j _ => mul_smul_matrix_tensorPow _ _ _
@@ -474,7 +473,7 @@ theorem partialExpSum_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M
     _ = (∑ j : Fin (K + 1), (1 / ((j : ℕ).factorial : ℂ)) • X ^ (j : ℕ)) * Q := by
           rw [Finset.sum_range (fun k => (1 / (k.factorial : ℂ)) • X ^ k)]
                                                         -- `def_finite_sum_of_matrices_from_index_zero`（項 `(1/k!)X̌^k`）
-    _ = ∑ j : Fin (K + 1), ((1 / ((j : ℕ).factorial : ℂ)) • X ^ (j : ℕ)) * Q := finite_sum_mul_tensorPow K _ Q
+    _ = ∑ j : Fin (K + 1), ((1 / ((j : ℕ).factorial : ℂ)) • X ^ (j : ℕ)) * Q := finite_sum_mul_of_matrices_tensorPow Q K _
                                                         -- `finite_sum_of_matrices_distributes_in_left_factor`（`r → K + 1`）
     _ = ∑ j : Fin (K + 1), (1 / ((j : ℕ).factorial : ℂ)) • (X ^ (j : ℕ) * Q) :=
         Finset.sum_congr rfl fun j _ => smul_mul_matrix_tensorPow _ _ _
@@ -506,7 +505,7 @@ theorem Qproj_mul_partialExpSum (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M
     _ = Q * (∑ j : Fin (K + 1), (1 / ((j : ℕ).factorial : ℂ)) • X ^ (j : ℕ)) := by
           rw [Finset.sum_range (fun k => (1 / (k.factorial : ℂ)) • X ^ k)]
                                                         -- `def_finite_sum_of_matrices_from_index_zero`（項 `(1/k!)X̌^k`）
-    _ = ∑ j : Fin (K + 1), Q * ((1 / ((j : ℕ).factorial : ℂ)) • X ^ (j : ℕ)) := mul_finite_sum_tensorPow K Q _
+    _ = ∑ j : Fin (K + 1), Q * ((1 / ((j : ℕ).factorial : ℂ)) • X ^ (j : ℕ)) := mul_finite_sum_of_matrices_tensorPow Q K _
                                                         -- `finite_sum_of_matrices_distributes_in_right_factor`（`r → K + 1`）
     _ = ∑ j : Fin (K + 1), (1 / ((j : ℕ).factorial : ℂ)) • (Q * X ^ (j : ℕ)) :=
         Finset.sum_congr rfl fun j _ => mul_smul_matrix_tensorPow _ _ _

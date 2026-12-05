@@ -87,7 +87,12 @@ theorem gammaFn_eq_two_arsinh (P : IsingParam) (θ : ℝ) :
     gammaFn P θ = 2 * Real.arsinh (Real.sqrt (Sparam P θ)) := by
   have hnn : 0 ≤ gammaFn P θ := gammaFn_nonneg P θ
   have hhalf : 0 ≤ gammaFn P θ / 2 := by linarith
-  have hsnn : 0 ≤ Real.sinh (gammaFn P θ / 2) := Real.sinh_nonneg_iff.2 hhalf
+  -- 人手 Step 3: `γ(θ)/2 > 0` なら `cosh_sinh_basic_properties` (3) で `sinh(γ(θ)/2) > 0`、
+  -- `γ(θ)/2 = 0` なら `sinh_zero`（具体版の宣言が無いので mathlib の `Real.sinh_zero`）で `sinh(γ(θ)/2) = 0`。
+  have hsnn : 0 ≤ Real.sinh (gammaFn P θ / 2) := by
+    rcases hhalf.eq_or_lt with h0 | hpos
+    · rw [← h0, Real.sinh_zero]
+    · exact (real_sinh_pos_of_pos hpos).le
   have hsq := sinh_half_gammaFn_sq P θ
   -- `sqrt_nonnegative_existence_uniqueness` の一意性: `√S`（`S ≥ 0` は `Sparam_nonneg`）も `sinh(γ(θ)/2) ≥ 0` も、
   -- 0 以上で 2 乗が `S` の実数である。一意性は具体版の宣言が無いので mathlib の `pow_left_inj₀` で読む。

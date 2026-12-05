@@ -38,9 +38,9 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimConjugationIsRingHom
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimTensorPowConjugationIsRingHom
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatrixConjugationPreservesSumsFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesFiniteSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesScalarMultiple
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverMatrixSumFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfNegatedMatrices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesNegationAndDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
@@ -738,8 +738,8 @@ theorem Uflip_conj_ZY (j : Fin M) : Uflip M * (Z j * Y j) * UflipInv M = -(Z j *
 
 /-- **人手本文 `sign_flip_conjugation`（Step 3）**: `U H_2 U^{-1} = -H_2`。
 人手は `M_col ≥ 2` で、`M = r + 1` の場合の `calc` の 7 段が人手の `H_2` の鎖の 7 行と 1 対 1 である
-（`matrix_conjugation_preserves_finite_sum`・`finite_sum_of_negated_matrices` の `TensorPow M` の系は、人手の `r ∈ ℤ_{≥1}` を
-`Fin (r + 1)` の上の和として述べる）。`M = 0` は Lean の `ℕ` だけにある場合で、`H_2` は空の和 `0` なので両辺とも `0` である。 -/
+（`matrix_conjugation_preserves_finite_sum`・`finite_sum_of_negated_matrices` の `TensorPow M` の具体版
+`conj_finite_sum_tensorPow`・`neg_finite_sum_tensorPow` は、人手の `r ∈ ℤ_{≥1}` を `Fin (r + 1)` の上の和として述べる）。`M = 0` は Lean の `ℕ` だけにある場合で、`H_2` は空の和 `0` なので両辺とも `0` である。 -/
 theorem Uflip_conj_H2 : Uflip M * H2 M * UflipInv M = -(H2 M) := by
   cases M with
   | zero => rw [H2, Finset.univ_eq_empty, Finset.sum_empty, mul_zero, zero_mul, neg_zero]
@@ -748,7 +748,7 @@ theorem Uflip_conj_H2 : Uflip M * H2 M * UflipInv M = -(H2 M) := by
         = Uflip (r + 1) * (∑ m : Fin (r + 1), Z m * Y m) * UflipInv (r + 1) := rfl  -- `def_H2`
       _ = Conjugation.T (UflipUnit (r + 1)) (∑ m : Fin (r + 1), Z m * Y m) := rfl -- `T_B` の定義（`n → 2^{M_col}`, `B → U`）
       _ = ∑ m : Fin (r + 1), Conjugation.T (UflipUnit (r + 1)) (Z m * Y m) :=
-          conj_finite_sum_tensorPow _ r _                                    -- `matrix_conjugation_preserves_finite_sum`（`n → 2^{M_col}`, `B → U`, `r → M_col`, `(X_1, …, X_r) → (Z_1Y_1, …, Z_{M_col}Y_{M_col})`）
+          conj_finite_sum_tensorPow (Uflip (r + 1)) (UflipInv (r + 1)) r _   -- `matrix_conjugation_preserves_finite_sum`（`n → 2^{M_col}`, `B → U`, `r → M_col`, `(X_1, …, X_r) → (Z_1Y_1, …, Z_{M_col}Y_{M_col})`）
       _ = ∑ m : Fin (r + 1), Uflip (r + 1) * (Z m * Y m) * UflipInv (r + 1) := rfl -- `T_B` の定義（`n → 2^{M_col}`, `B → U`）を各項に
       _ = ∑ m : Fin (r + 1), -(Z m * Y m) :=
           Finset.sum_congr rfl fun m _ => Uflip_conj_ZY m                    -- 上の項の鎖を各項に
@@ -805,7 +805,8 @@ theorem Uflip_conj_H1plus : Uflip M * H1plus M * UflipInv M = -(H1plus M) := by
           conj_sub_tensorPow (Uflip (r + 2)) (UflipInv (r + 2)) _ _          -- `matrix_conjugation_preserves_difference`（`n → 2^{M_col}`, `B → U`, `X → Σ_{ℓ=1}^{M_col-1} Y_ℓZ_{ℓ+1}`, `W → Y_{M_col}Z_1`）
       _ = (∑ m : Fin (r + 1), Conjugation.T (UflipUnit (r + 2)) (Y (Fin.castSucc m) * Z (Fin.succ m)))
             - Conjugation.T (UflipUnit (r + 2)) (Y (Fin.last (r + 1)) * Z 0) := by
-          rw [conj_finite_sum_tensorPow (UflipUnit (r + 2)) r]              -- `matrix_conjugation_preserves_finite_sum`（`n → 2^{M_col}`, `B → U`, `r → M_col-1`, `(X_1, …, X_r) → (Y_1Z_2, …, Y_{M_col-1}Z_{M_col})`）
+          exact congrArg (· - Conjugation.T (UflipUnit (r + 2)) (Y (Fin.last (r + 1)) * Z 0))
+            (conj_finite_sum_tensorPow (Uflip (r + 2)) (UflipInv (r + 2)) r _) -- `matrix_conjugation_preserves_finite_sum`（`n → 2^{M_col}`, `B → U`, `r → M_col-1`, `(X_1, …, X_r) → (Y_1Z_2, …, Y_{M_col-1}Z_{M_col})`）
       _ = (∑ m : Fin (r + 1), Uflip (r + 2) * (Y (Fin.castSucc m) * Z (Fin.succ m)) * UflipInv (r + 2))
             - Uflip (r + 2) * (Y (Fin.last (r + 1)) * Z 0) * UflipInv (r + 2) :=
           rfl                                                               -- `T_B` の定義（`n → 2^{M_col}`, `B → U`）を各項と引く項に

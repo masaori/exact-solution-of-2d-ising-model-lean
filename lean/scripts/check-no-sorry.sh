@@ -1934,12 +1934,14 @@ targets=(
   Ising2D.conj_add_tensorPow_of_necSuf
   Ising2D.conj_smul_tensorPow
   Ising2D.conj_finite_sum_tensorPow
+  Ising2D.conj_finite_sum_tensorPow_of_necSuf
   Ising2D.neg_add_matrix
   Ising2D.neg_finite_sum_of_matrices
   Ising2D.neg_add_matrix_of_necSuf
   Ising2D.neg_finite_sum_of_matrices_of_necSuf
   Ising2D.neg_add_tensorPow
   Ising2D.neg_finite_sum_tensorPow
+  Ising2D.neg_finite_sum_tensorPow_of_necSuf
   Ising2D.matrix_sub_eq_add_neg
   Ising2D.neg_sub_neg_matrix
   Ising2D.matrix_sub_eq_add_neg_of_necSuf
@@ -2149,10 +2151,12 @@ targets=(
   Ising2D.finite_sum_smul_tensorPow
   Ising2D.finite_sum_mul_of_matrices
   Ising2D.finite_sum_mul_of_matrices_of_necSuf
-  Ising2D.finite_sum_mul_tensorPow
+  Ising2D.finite_sum_mul_of_matrices_tensorPow
+  Ising2D.finite_sum_mul_of_matrices_tensorPow_of_necSuf
   Ising2D.mul_finite_sum_of_matrices
   Ising2D.mul_finite_sum_of_matrices_of_necSuf
-  Ising2D.mul_finite_sum_tensorPow
+  Ising2D.mul_finite_sum_of_matrices_tensorPow
+  Ising2D.mul_finite_sum_of_matrices_tensorPow_of_necSuf
   Ising2D.smul_sub_smul_matrix_apply
   Ising2D.smul_sub_smul_matrix
   Ising2D.smul_sub_smul_matrix_of_necSuf

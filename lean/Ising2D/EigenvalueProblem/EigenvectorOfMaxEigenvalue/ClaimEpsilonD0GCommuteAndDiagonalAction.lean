@@ -36,8 +36,7 @@ import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimH1PlusInSigmaZF
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimSignFlipConjugation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesDistributesInLeftFactorFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesDistributesInRightFactorFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfMatricesDistributes
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
@@ -53,8 +52,8 @@ variable {M : ℕ}
 `mat_mult_associative` の段は、`Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を 1 回ずつ引く。
 `negation_factors_out_of_left_factor`・`negation_factors_out_of_right_factor`・`matrix_double_negation`・
 `finite_sum_of_matrices_distributes_in_left_factor`・`finite_sum_of_matrices_distributes_in_right_factor` の段は、
-具体版の `TensorPow M` の系 `neg_mul_matrix_tensorPow`・`mul_neg_matrix_tensorPow`・`neg_neg_tensorPow`・`finite_sum_mul_tensorPow`・
-`mul_finite_sum_tensorPow` を引く。和の鎖は `H1_plus_in_sigma_z_form` と同じく `M_col = r + 2` と置き、人手の和 `Σ_{m=1}^{M_col-1}` を
+具体版の `TensorPow M` の系 `neg_mul_matrix_tensorPow`・`mul_neg_matrix_tensorPow`・`neg_neg_tensorPow`・`finite_sum_mul_of_matrices_tensorPow`・
+`mul_finite_sum_of_matrices_tensorPow` を引く。和の鎖は `H1_plus_in_sigma_z_form` と同じく `M_col = r + 2` と置き、人手の和 `Σ_{m=1}^{M_col-1}` を
 `Fin (r + 1)` の上の和（人手の `m` は `Fin.castSucc j`）で書く。1 段目と 5 段目（`def_D0_open_chain_operator`）は、
 Lean の `openChainD0` の和（`Fin (r + 2 - 1)` の上、サイトは `Fin.castLE`）をこの和と定義として等しいものとして読む。 -/
 
@@ -139,13 +138,13 @@ theorem epsilon_mul_openChainD0 (hM : 2 ≤ M) :
       = epsilon (r + 2) * ∑ j : Fin (r + 1), sigmaZ (Fin.castSucc j) * sigmaZ (nextSite (Fin.castSucc j)) := by
         rw [openChainD0]; rfl                           -- `def_D0_open_chain_operator`（`Fin (r + 2 - 1)` は `Fin (r + 1)`、`Fin.castLE` は `Fin.castSucc` と定義として等しい）
     _ = ∑ j : Fin (r + 1), epsilon (r + 2) * (sigmaZ (Fin.castSucc j) * sigmaZ (nextSite (Fin.castSucc j))) :=
-        mul_finite_sum_tensorPow r _ _                  -- `finite_sum_of_matrices_distributes_in_right_factor`（`r → M_col - 1`）
+        mul_finite_sum_of_matrices_tensorPow _ r _                  -- `finite_sum_of_matrices_distributes_in_right_factor`（`r → M_col - 1`）
     _ = ∑ j : Fin (r + 1), (sigmaZ (Fin.castSucc j) * sigmaZ (nextSite (Fin.castSucc j))) * epsilon (r + 2) :=
         Finset.sum_congr rfl fun j _ =>
           epsilon_mul_sigmaZ_mul_sigmaZ (Fin.castSucc j) (nextSite (Fin.castSucc j))
                                                         -- 準備（`ε` と `σ^z` の対の可換）（`j → m`、`k → m+1`）
     _ = (∑ j : Fin (r + 1), sigmaZ (Fin.castSucc j) * sigmaZ (nextSite (Fin.castSucc j))) * epsilon (r + 2) :=
-        (finite_sum_mul_tensorPow r _ _).symm           -- `finite_sum_of_matrices_distributes_in_left_factor`（`r → M_col - 1`）
+        (finite_sum_mul_of_matrices_tensorPow _ r _).symm           -- `finite_sum_of_matrices_distributes_in_left_factor`（`r → M_col - 1`）
     _ = openChainD0 (r + 2) * epsilon (r + 2) := by
         rw [openChainD0]; rfl                           -- `def_D0_open_chain_operator`（`Fin (r + 2 - 1)` は `Fin (r + 1)`、`Fin.castLE` は `Fin.castSucc` と定義として等しい）
 
@@ -170,13 +169,13 @@ theorem openChainD0_mul_boundaryG (hM : 2 ≤ M) :
       = (∑ j : Fin (r + 1), sigmaZ (Fin.castSucc j) * sigmaZ (nextSite (Fin.castSucc j))) * boundaryG (r + 2) hM0 := by
         rw [openChainD0]; rfl                           -- `def_D0_open_chain_operator`（`Fin (r + 2 - 1)` は `Fin (r + 1)`、`Fin.castLE` は `Fin.castSucc` と定義として等しい）
     _ = ∑ j : Fin (r + 1), (sigmaZ (Fin.castSucc j) * sigmaZ (nextSite (Fin.castSucc j))) * boundaryG (r + 2) hM0 :=
-        finite_sum_mul_tensorPow r _ _                  -- `finite_sum_of_matrices_distributes_in_left_factor`（`r → M_col - 1`）
+        finite_sum_mul_of_matrices_tensorPow _ r _                  -- `finite_sum_of_matrices_distributes_in_left_factor`（`r → M_col - 1`）
     _ = ∑ j : Fin (r + 1), boundaryG (r + 2) hM0 * (sigmaZ (Fin.castSucc j) * sigmaZ (nextSite (Fin.castSucc j))) :=
         Finset.sum_congr rfl fun j _ =>
           sigmaZ_mul_sigmaZ_mul_boundaryG hM0 (Fin.castSucc j) (nextSite (Fin.castSucc j))
                                                         -- 準備（`σ^z` の対と `G` の可換）
     _ = boundaryG (r + 2) hM0 * ∑ j : Fin (r + 1), sigmaZ (Fin.castSucc j) * sigmaZ (nextSite (Fin.castSucc j)) :=
-        (mul_finite_sum_tensorPow r _ _).symm           -- `finite_sum_of_matrices_distributes_in_right_factor`（`r → M_col - 1`）
+        (mul_finite_sum_of_matrices_tensorPow _ r _).symm           -- `finite_sum_of_matrices_distributes_in_right_factor`（`r → M_col - 1`）
     _ = boundaryG (r + 2) hM0 * openChainD0 (r + 2) := by
         rw [openChainD0]; rfl                           -- `def_D0_open_chain_operator`（`Fin (r + 2 - 1)` は `Fin (r + 1)`、`Fin.castLE` は `Fin.castSucc` と定義として等しい）
 

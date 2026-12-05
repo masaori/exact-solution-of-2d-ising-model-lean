@@ -1623,7 +1623,7 @@ X - O
     kind: "claim",
     title: { text: "符号反転した行列の有限和は有限和の符号反転に等しい" },
     labels: ["finite_sum_of_negated_matrices"],
-    lean: ["Ising2D.neg_finite_sum_of_matrices"],
+    lean: ["Ising2D.neg_finite_sum_of_matrices", "Ising2D.neg_finite_sum_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n, r \in \mathbb{Z}_{\geq 1}`),
@@ -2059,7 +2059,7 @@ X - O
     kind: "claim",
     title: { text: "行列の有限和を左の因子とする積は各項の積の有限和に等しい" },
     labels: ["finite_sum_of_matrices_distributes_in_left_factor"],
-    lean: ["Ising2D.finite_sum_mul_of_matrices"],
+    lean: ["Ising2D.finite_sum_mul_of_matrices", "Ising2D.finite_sum_mul_of_matrices_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n, p, r \in \mathbb{Z}_{\geq 1}`),
@@ -2117,7 +2117,7 @@ X - O
     kind: "claim",
     title: { text: "行列の有限和を右の因子とする積は各項の積の有限和に等しい" },
     labels: ["finite_sum_of_matrices_distributes_in_right_factor"],
-    lean: ["Ising2D.mul_finite_sum_of_matrices"],
+    lean: ["Ising2D.mul_finite_sum_of_matrices", "Ising2D.mul_finite_sum_of_matrices_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n, p, r \in \mathbb{Z}_{\geq 1}`),

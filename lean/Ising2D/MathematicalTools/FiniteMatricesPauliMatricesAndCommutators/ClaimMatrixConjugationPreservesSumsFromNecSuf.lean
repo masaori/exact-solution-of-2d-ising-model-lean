@@ -5,14 +5,14 @@
 係数 `R := ℂ`、添字 `Fin n`、`B := ↑B`、`B' := ↑B⁻¹`（単元 `B` の逆元）の特殊化として得る。
 人手のラベルは `mat_conj`・`matrix_conjugation_preserves_finite_sum`。
 
-有限和を保つことの `TensorPow M`（添字 `Conf M`）の系 `conj_finite_sum_tensorPow` も同じ必要十分版の特殊化として置く。
-具体版 `ClaimMatrixConjugationPreservesSums.lean` は添字が `Fin n` の行列について述べてあり、`Conf M` の行列には当てはまらないためである。和・スカラー倍を保つことの `TensorPow M` の具体版は
+和・スカラー倍・有限和を保つことの `TensorPow M`（添字 `Conf M`）の具体版は
 `ClaimTensorPowConjugationPreservesSum.lean` の `conj_add_tensorPow`・`ClaimTensorPowConjugationPreservesScalarMultiple.lean` の
-`conj_smul_tensorPow` にあり、ここではそれらを特殊化として導く。
+`conj_smul_tensorPow`・`ClaimTensorPowConjugationPreservesFiniteSum.lean` の `conj_finite_sum_tensorPow` にあり、ここではそれらを特殊化として導く。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatrixConjugationPreservesSums
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesScalarMultiple
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesFiniteSum
 import Ising2D.NecSuf.MatrixConjugationSum
 import Ising2D.Basic
 
@@ -47,9 +47,10 @@ theorem conj_smul_tensorPow_of_necSuf {M : ℕ} (B Binv : TensorPow M) (α : ℂ
     B * (α • A) * Binv = α • (B * A * Binv) :=
   NecSuf.conj_smul_matrix' α B Binv A
 
-/-- `matrix_conjugation_preserves_finite_sum` の `TensorPow M` での系（`NecSuf.conj_finite_sum_matrix'` の添字 `Conf M` の特殊化）。 -/
-theorem conj_finite_sum_tensorPow {M : ℕ} (B : (TensorPow M)ˣ) (r : ℕ) (X : Fin (r + 1) → TensorPow M) :
-    Conjugation.T B (∑ j, X j) = ∑ j, Conjugation.T B (X j) :=
-  NecSuf.conj_finite_sum_matrix' (B : TensorPow M) ((B⁻¹ : (TensorPow M)ˣ) : TensorPow M) r X
+/-- `matrix_conjugation_preserves_finite_sum` の `TensorPow M` での具体版 `conj_finite_sum_tensorPow`
+（`ClaimTensorPowConjugationPreservesFiniteSum.lean`）を、`NecSuf.conj_finite_sum_matrix'` の添字 `Conf M`、`B' := Binv` の特殊化として得る。 -/
+theorem conj_finite_sum_tensorPow_of_necSuf {M : ℕ} (B Binv : TensorPow M) (r : ℕ) (X : Fin (r + 1) → TensorPow M) :
+    B * (∑ j, X j) * Binv = ∑ j, B * X j * Binv :=
+  NecSuf.conj_finite_sum_matrix' B Binv r X
 
 end Ising2D

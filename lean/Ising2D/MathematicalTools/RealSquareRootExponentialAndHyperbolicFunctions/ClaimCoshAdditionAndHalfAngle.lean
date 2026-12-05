@@ -4,6 +4,8 @@
 人手証明（正本は `structured-latex/content/020_critical_point.ts`）:
 - 下の (2)〜(5) は旧ラベル `cosh_addition_and_half_angle` の項の番号である。本文ではこのブロックは 1 ブロック 1 主張へ
   分割されて無い（(2) は `cosh_half_angle_formula`・`sinh_double_angle_formula` など）。
+- 半角公式 `critical_claim_cosh_half_angle_formula`（ラベル `cosh_half_angle_formula`）は `cosh_eq_one_add_two_sinh_half_sq`。
+  人手の 5 行の鎖と 1 対 1 の `calc` である。
 - (1) の加法定理は `critical_claim_cosh_addition_formula`（ラベル `cosh_addition_formula`）と
   `critical_claim_sinh_addition_formula`（ラベル `sinh_addition_formula`）。`cosh_add_formula`・`cosh_sub_formula`・
   `sinh_add_formula`・`sinh_sub_formula` の `calc` は、それぞれの複号の人手の鎖と 1 対 1 である。
@@ -145,13 +147,24 @@ theorem sinh_sub_formula (x y : ℝ) :
           rw [← sub_eq_add_neg (Real.sinh x * Real.cosh y) (Real.cosh x * Real.sinh y)]
           -- `def_real_difference`（`y → sinh x·cosh y`, `z → cosh x·sinh y`）を右辺から左辺へ
 
-/-- 人手証明 (2): `cosh x = 1 + 2 sinh²(x/2)`。 -/
+/-- **人手 `cosh_half_angle_formula`**: `cosh x = 1 + 2 sinh²(x/2)`。人手の 5 行の鎖と 1 対 1 の `calc`。
+人手が「(2) を移項」と引く `cosh_sinh_basic_properties` (2) は、その移項した形の具体版 `cosh_sq_eq_one_add_sinh_sq` で引く。
+mathlib の `Real.cosh_two_mul`・`Real.cosh_sq` は使わない。 -/
 theorem cosh_eq_one_add_two_sinh_half_sq (x : ℝ) :
-    Real.cosh x = 1 + 2 * Real.sinh (x / 2) ^ 2 := by
-  have hcs := cosh_sq_eq_one_add_sinh_sq (x / 2)
-  have h2 := Real.cosh_two_mul (x / 2)
-  rw [show 2 * (x / 2) = x by ring] at h2
-  rw [h2, hcs]; ring
+    Real.cosh x = 1 + 2 * Real.sinh (x / 2) ^ 2 :=
+  calc Real.cosh x
+      = Real.cosh (x / 2 + x / 2) := by rw [add_halves x]
+          -- `x = x/2 + x/2`
+    _ = Real.cosh (x / 2) * Real.cosh (x / 2) + Real.sinh (x / 2) * Real.sinh (x / 2) :=
+          cosh_add_formula (x / 2) (x / 2)
+          -- `cosh_addition_formula` の複号 `+` を `x → x/2`, `y → x/2` で
+    _ = Real.cosh (x / 2) ^ 2 + Real.sinh (x / 2) ^ 2 := by rw [← pow_two, ← pow_two]
+          -- 二乗の記法
+    _ = (1 + Real.sinh (x / 2) ^ 2) + Real.sinh (x / 2) ^ 2 := by
+          rw [cosh_sq_eq_one_add_sinh_sq (x / 2)]
+          -- `cosh_sinh_basic_properties` (2) を `x/2` で移項
+    _ = 1 + 2 * Real.sinh (x / 2) ^ 2 := by ring
+          -- 同類項をまとめる
 
 /-- **人手 `sinh_double_angle_formula`**: `sinh x = 2 sinh(x/2) cosh(x/2)`。人手の 4 行の鎖と 1 対 1 の `calc`。
 mathlib の `Real.sinh_two_mul` は使わない。

@@ -33,11 +33,10 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonCommutes
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckFermi
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesDistributesInRightFactorFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesDistributesInLeftFactorFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfMatricesDistributes
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleOfNegatedMatrix
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverMatrixSumFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfNegatedMatrices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverTensorPowSum
 
 namespace Ising2D
@@ -56,7 +55,7 @@ theorem epsilon_anticomm_phase_sum (r : ℕ) (c : Fin (r + 1) → ℂ) (W : Fin 
     (hW : ∀ j, epsilon (r + 1) * W j = -(W j * epsilon (r + 1))) :
     epsilon (r + 1) * (∑ j, c j • W j) = -((∑ j, c j • W j) * epsilon (r + 1)) := by
   calc epsilon (r + 1) * (∑ j, c j • W j)
-      = ∑ j, epsilon (r + 1) * (c j • W j) := mul_finite_sum_tensorPow r _ _
+      = ∑ j, epsilon (r + 1) * (c j • W j) := mul_finite_sum_of_matrices_tensorPow _ r _
                                                         -- `finite_sum_of_matrices_distributes_in_right_factor`（`C → ε`）
     _ = ∑ j, c j • (epsilon (r + 1) * W j) :=
         Finset.sum_congr rfl fun j _ => mul_smul_matrix_tensorPow _ _ _
@@ -72,7 +71,7 @@ theorem epsilon_anticomm_phase_sum (r : ℕ) (c : Fin (r + 1) → ℂ) (W : Fin 
                                                         -- `scalar_multiple_factors_out_of_left_factor` を各項へ同時適用
     _ = -∑ j, (c j • W j) * epsilon (r + 1) := neg_finite_sum_tensorPow r _
                                                         -- `finite_sum_of_negated_matrices`
-    _ = -((∑ j, c j • W j) * epsilon (r + 1)) := by rw [finite_sum_mul_tensorPow]
+    _ = -((∑ j, c j • W j) * epsilon (r + 1)) := by rw [finite_sum_mul_of_matrices_tensorPow]
                                                         -- `finite_sum_of_matrices_distributes_in_left_factor`（`C → ε`）
 
 /-- **人手証明 (2)**: `ε Ž_μ = -Ž_μ ε`（`M_col = r + 1`）。

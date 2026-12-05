@@ -7,11 +7,12 @@
 
 `TensorPow M`（添字 `Conf M`）の具体版 `ClaimNegationDistributesOverTensorPowSum.lean` の主張 `neg_add_tensorPow` も、
 同じ必要十分版の添字 `Conf M` の特殊化として得る（`neg_add_tensorPow_of_necSuf`）。
-`finite_sum_of_negated_matrices` の `TensorPow M` での系 `neg_finite_sum_tensorPow` は、具体版がまだ無いので必要十分版の特殊化として置く
-（主張の `TensorPow M` の値の `Fin (r + 1)` の上の和 `Finset.sum` が、未定義の記号の許可の一覧にまだ無い）。
+`finite_sum_of_negated_matrices` の `TensorPow M` での具体版 `ClaimTensorPowFiniteSumOfNegatedMatrices.lean` の主張 `neg_finite_sum_tensorPow` も、
+同じ必要十分版の添字 `Conf M` の特殊化として得る（`neg_finite_sum_tensorPow_of_necSuf`）。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverMatrixSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatrixDoubleNegationFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfNegatedMatrices
 import Ising2D.NecSuf.NegMatrixSum
 import Ising2D.Basic
 
@@ -31,8 +32,9 @@ theorem neg_finite_sum_of_matrices_of_necSuf {m n : ℕ} (r : ℕ) (X : Fin (r +
 theorem neg_add_tensorPow_of_necSuf {M : ℕ} (A B : TensorPow M) : -(A + B) = (-A) + (-B) :=
   NecSuf.neg_add_matrix' complex_neg_eq_neg_one_mul A B
 
-/-- `finite_sum_of_negated_matrices` の `TensorPow M` での系（`NecSuf.neg_finite_sum_matrix'` の添字 `Conf M` の特殊化）。 -/
-theorem neg_finite_sum_tensorPow {M : ℕ} (r : ℕ) (X : Fin (r + 1) → TensorPow M) :
+/-- 具体版 `neg_finite_sum_tensorPow`（`finite_sum_of_negated_matrices` の `TensorPow M` での具体版）を
+`NecSuf.neg_finite_sum_matrix'` の添字 `Conf M` の特殊化として得る。 -/
+theorem neg_finite_sum_tensorPow_of_necSuf {M : ℕ} (r : ℕ) (X : Fin (r + 1) → TensorPow M) :
     ∑ j, -X j = -∑ j, X j :=
   NecSuf.neg_finite_sum_matrix' complex_neg_eq_neg_one_mul r X
 

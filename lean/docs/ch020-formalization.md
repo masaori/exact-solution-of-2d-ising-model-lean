@@ -41,7 +41,7 @@
 | `Ising2D.cosh_add_formula` / `cosh_sub_formula` | `cosh` の加法定理（複号 `+` の 8 行・複号 `−` の 6 行と 1 対 1 の `calc`） | `cosh_addition_formula` |
 | `Ising2D.sinh_add_formula` / `sinh_sub_formula` | `sinh` の加法定理（複号 `+` の 8 行・複号 `−` の 6 行と 1 対 1 の `calc`） | `sinh_addition_formula` |
 | `Ising2D.cosh_add_formula_of_necSuf` / `cosh_sub_formula_of_necSuf` / `sinh_add_formula_of_necSuf` / `sinh_sub_formula_of_necSuf` | 同じ 4 本を `NecSuf.symmetrized_add_formula'` ほか 3 本の特殊化として得る（`ClaimCoshAdditionAndHalfAngleFromNecSuf.lean`） | `cosh_addition_formula`・`sinh_addition_formula` |
-| `Ising2D.cosh_eq_one_add_two_sinh_half_sq` | **`cosh x = 1 + 2 sinh²(x/2)`** | (2) |
+| `Ising2D.cosh_eq_one_add_two_sinh_half_sq` | **`cosh x = 1 + 2 sinh²(x/2)`**（人手の 5 行と 1 対 1 の `calc`。`cosh_addition_formula` は `cosh_add_formula`、`cosh_sinh_basic_properties` (2) の移項は `cosh_sq_eq_one_add_sinh_sq`） | `cosh_half_angle_formula` |
 | `Ising2D.sinh_eq_two_sinh_half_mul_cosh_half` | **`sinh x = 2 sinh(x/2) cosh(x/2)`**（人手の 4 行と 1 対 1 の `calc`。最後に Lean にだけ乗法の結合律の段がある） | `sinh_double_angle_formula` |
 | `Ising2D.sinh_eq_two_sinh_half_mul_cosh_half_of_necSuf` | 同じ主張を `NecSuf.double_angle_formula'` の特殊化として得る（`ClaimCoshAdditionAndHalfAngleFromNecSuf.lean`） | `sinh_double_angle_formula` |
 | `Ising2D.real_neg_lt_neg_of_lt` / `sinh_strictly_increasing` | **`x < y ⟹ sinh x < sinh y`**（準備の 2 本の鎖・3 本の含意・`sinh y − sinh x` の 4 行の鎖・最後の含意と 1 対 1。`ClaimSinhStrictlyIncreasing.lean`） | `sinh_strictly_increasing` |
@@ -291,7 +291,7 @@
 ## 4. 人手証明との定数の差（原文の数値評価を持ち込まなかったことによる）
 
 原文は `cosh 0.2 ≤ 1.020067` 等を「初等関数の数値評価」として外から持ち込むと宣言している。
-本形式化はこれを持ち込まない。`cosh 0.2` の評価 `cosh_02_bounds` は、具体版の半角の公式 `cosh_eq_one_add_two_sinh_half_sq`・
+本形式化はこれを持ち込まない。`cosh 0.2` の評価 `cosh_02_bounds` は、mathlib の `Real.cosh_two_mul`・
 `self_le_sinh_of_nonneg`・`sinh_le_mul_cosh_of_nonneg`・`cosh_sq_eq_one_add_sinh_sq` から導いた。
 この評価では、そのぶん定数が悪くなる。
 

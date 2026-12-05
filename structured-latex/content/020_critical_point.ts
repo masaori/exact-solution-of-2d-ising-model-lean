@@ -502,6 +502,7 @@ export default defineBlocks([
     kind: "claim",
     title: { tex: String.raw`\cosh \text{ の半角公式}` },
     labels: ["cosh_half_angle_formula"],
+    lean: ["Ising2D.cosh_eq_one_add_two_sinh_half_sq"],
     statement: [
       paragraph([ref("def_cosh_sinh"), " の ", math(String.raw`x \in \mathbb{R}`), " について"]),
       displayMath(String.raw`\cosh x = 1 + 2\sinh^2\!\left(\tfrac{x}{2}\right)`),

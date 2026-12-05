@@ -1029,7 +1029,7 @@ T_B(\alpha A)
     kind: "claim",
     title: { text: "行列の共役は有限和を保つ" },
     labels: ["matrix_conjugation_preserves_finite_sum"],
-    lean: ["Ising2D.conj_finite_sum_of_matrices"],
+    lean: ["Ising2D.conj_finite_sum_of_matrices", "Ising2D.conj_finite_sum_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`n, r \in \mathbb{Z}_{\geq 1}`),
