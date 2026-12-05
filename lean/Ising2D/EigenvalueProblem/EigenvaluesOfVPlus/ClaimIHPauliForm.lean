@@ -65,6 +65,8 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationIsScalarMultipleByMinusOne
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerTranspose
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixSumsAndScalarMultiples
+-- `PhysicalPartitionFunctionSandwich.lean` が `TensorPow` の転置の系を使うため、この導出の import を保つ。
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixSumsAndScalarMultiplesFromNecSuf
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerOfRealEntryMatricesHasRealEntries
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealScalarMultipleOfRealEntryMatrixHasRealEntries
@@ -76,6 +78,7 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimHermitianAndTransposeInvariantMatrixIsRealSymmetric
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.Representation
 
 namespace Ising2D
 
@@ -743,8 +746,35 @@ theorem boundaryYXY_hasRealEntries (r : ℕ) :
 
 人手の Step 3 の `(S_2)^⊤ = S_2` の 5 行と `(S_1^{(+)})^⊤ = S_1^{(+)}` の 7 行の鎖と 1 対 1 に対応する。
 `transpose_of_matrix_scalar_multiple`・`transpose_of_matrix_difference`・`transpose_of_finite_sum_of_matrices` は、`TensorPow M` の系
-`transpose_smul_tensorPow`・`transpose_sub_tensorPow`・`finite_sum_transpose_tensorPow`
-（`MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimTransposeOfMatrixSumsAndScalarMultiplesFromNecSuf.lean`）で引く。これらは必要十分版を添字 `Conf M` へ特殊化したもので、具体版（添字 `Fin m`）と手順は同じである（`finite_sum_smul_tensorPow` と同じ構成）。 -/
+`transpose_smul_conf`・`transpose_sub_conf`・`finite_sum_transpose_conf` で引く。
+これらは添字を `Conf M` から `Fin (2^M)` へ付け替え、複素行列の具体版を当てて戻す。付け替えは人手の行ではない。 -/
+
+private theorem transpose_smul_conf {M : ℕ} (c : ℂ) (A : TensorPow M) :
+    (c • A)ᵀ = c • Aᵀ := by
+  let e : Conf M ≃ Fin (2 ^ M) := finFunctionFinEquiv
+  have h := matrix_transpose_smul c (Matrix.reindex e e A)
+  ext i j
+  have hij := congrArg (fun B : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ => B (e i) (e j)) h
+  simpa [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.transpose_apply,
+    Matrix.smul_apply] using hij
+
+private theorem transpose_sub_conf {M : ℕ} (A B : TensorPow M) :
+    (A - B)ᵀ = Aᵀ - Bᵀ := by
+  let e : Conf M ≃ Fin (2 ^ M) := finFunctionFinEquiv
+  have h := matrix_transpose_sub (Matrix.reindex e e A) (Matrix.reindex e e B)
+  ext i j
+  have hij := congrArg (fun C : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ => C (e i) (e j)) h
+  simpa [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.transpose_apply,
+    Matrix.sub_apply] using hij
+
+private theorem finite_sum_transpose_conf {M : ℕ} (r : ℕ) (X : Fin (r + 1) → TensorPow M) :
+    (∑ j, X j)ᵀ = ∑ j, (X j)ᵀ := by
+  let e : Conf M ≃ Fin (2 ^ M) := finFunctionFinEquiv
+  have h := finite_sum_transpose_of_matrices r (fun j => Matrix.reindex e e (X j))
+  ext i j
+  have hij := congrArg (fun C : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ => C (e i) (e j)) h
+  simpa [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.transpose_apply,
+    Matrix.sum_apply] using hij
 
 /-- **人手 `iH_is_real_symmetric` Step 3 の `(S_2)^⊤ = S_2` の 5 行の鎖**（`M = r + 1`）。 -/
 theorem S2_transpose_by_pauli_form (K2star : ℂ) (r : ℕ) :
@@ -753,9 +783,9 @@ theorem S2_transpose_by_pauli_form (K2star : ℂ) (r : ℕ) :
       = (K2star • ∑ m : Fin (r + 1), sigmaX m)ᵀ := by
         rw [S2_eq_K2star_smul_sum_sigmaX]                                    -- Step 1 の `S_2` の表示
     _ = K2star • (∑ m : Fin (r + 1), sigmaX m)ᵀ :=
-        transpose_smul_tensorPow _ _                                         -- `transpose_of_matrix_scalar_multiple`（必要十分版の `Conf M` への特殊化。`m, n → 2^{M_col}`, `c → K_2^*`, `A → Σσ^x_ℓ`）
+        transpose_smul_conf _ _                                           -- `transpose_of_matrix_scalar_multiple`（`m, n → 2^{M_col}`, `c → K_2^*`, `A → Σσ^x_ℓ`）
     _ = K2star • ∑ m : Fin (r + 1), (sigmaX m)ᵀ := by
-        rw [finite_sum_transpose_tensorPow r]                                -- `transpose_of_finite_sum_of_matrices`（必要十分版の `Conf M` への特殊化。`r → M_col`, `(X_1, …, X_r) → (σ^x_1, …, σ^x_{M_col})`）
+        rw [finite_sum_transpose_conf r]                                  -- `transpose_of_finite_sum_of_matrices`（`r → M_col`, `(X_1, …, X_r) → (σ^x_1, …, σ^x_{M_col})`）
     _ = K2star • ∑ m : Fin (r + 1), sigmaX m := by
         rw [Finset.sum_congr rfl fun m _ => sigmaX_transpose m]              -- 上で得た `(σ^x_m)^⊤ = σ^x_m` を各項へ
     _ = (Complex.I * K2star) • H2 (r + 1) :=
@@ -770,13 +800,13 @@ theorem S1plus_transpose_by_pauli_form (K1 : ℂ) (r : ℕ) :
         rw [S1plus_eq_K1_smul_sub]                                           -- Step 2 の `S_1^{(+)}` の表示
     _ = (K1 • (∑ m : Fin (r + 1), sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m)))ᵀ
           - (K1 • siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)))ᵀ :=
-        transpose_sub_tensorPow _ _                                          -- `transpose_of_matrix_difference`（必要十分版の `Conf M` への特殊化。`m, p → 2^{M_col}`, `A → K_1Σσ^zσ^z`, `B → K_1G`）
+        transpose_sub_conf _ _                                           -- `transpose_of_matrix_difference`（`m, p → 2^{M_col}`, `A → K_1Σσ^zσ^z`, `B → K_1G`）
     _ = K1 • (∑ m : Fin (r + 1), sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m))ᵀ
           - K1 • (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)))ᵀ := by
-        rw [transpose_smul_tensorPow, transpose_smul_tensorPow]              -- `transpose_of_matrix_scalar_multiple`（必要十分版の `Conf M` への特殊化。`c → K_1`, `A → Σσ^zσ^z` と `A → G`）を 2 箇所へ同時に適用
+        rw [transpose_smul_conf, transpose_smul_conf]                    -- `transpose_of_matrix_scalar_multiple`（`c → K_1`, `A → Σσ^zσ^z` と `A → G`）を 2 箇所へ同時に適用
     _ = K1 • (∑ m : Fin (r + 1), (sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m))ᵀ)
           - K1 • (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)))ᵀ := by
-        rw [finite_sum_transpose_tensorPow r]                                -- `transpose_of_finite_sum_of_matrices`（必要十分版の `Conf M` への特殊化。`r → M_col-1`, `(X_1, …, X_r) → (σ^z_1σ^z_2, …, σ^z_{M_col-1}σ^z_{M_col})`）
+        rw [finite_sum_transpose_conf r]                                  -- `transpose_of_finite_sum_of_matrices`（`r → M_col-1`, `(X_1, …, X_r) → (σ^z_1σ^z_2, …, σ^z_{M_col-1}σ^z_{M_col})`）
     _ = K1 • (∑ m : Fin (r + 1), sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m))
           - K1 • (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)))ᵀ := by
         rw [Finset.sum_congr rfl fun m _ => sigmaZ_castSucc_mul_sigmaZ_succ_transpose m]

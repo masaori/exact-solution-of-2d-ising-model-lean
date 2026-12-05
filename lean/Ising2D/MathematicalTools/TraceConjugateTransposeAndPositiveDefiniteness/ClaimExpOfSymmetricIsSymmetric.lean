@@ -20,7 +20,8 @@
 
 * 行列は `TensorPow M`（添字 `Conf M`）で述べる。使う側（`W_is_real_symmetric_positive_definite` の Step 2 の `B = exp(½K_1D)`・`A = exp(S_2)`）が
   `TensorPow M` の `matExp` だからである。人手の `n` は `2^{M_col}` にあたる。添字が `Conf M` なので、
-  `transpose_of_matrix_product`・`transpose_preserves_matrix_limits` は、必要十分版を添字 `Conf M` へ特殊化した系 `transpose_mul_tensorPow`・`transpose_tendsto_tensorPow` を引く。
+  `transpose_of_matrix_product` は添字を `Fin (2^M)` へ付け替えて具体版 `matrix_transpose_mul` を引く。
+  `transpose_preserves_matrix_limits` は必要十分版を添字 `Conf M` へ特殊化した系 `transpose_tendsto_tensorPow` を引く。
   `identity_matrix_is_left_unit_of_mat_mult`・`identity_matrix_is_right_unit_of_mat_mult` は、`TensorPow M` での具体版 `identity_matrix_mul_tensorPow`・`mul_identity_matrix_tensorPow`
   （`ClaimIdentityAndScalarMultipleInTensorPowProduct.lean`）を引く。
 * `def_matrix_power` の冪 `A^0 := I`・`A^{m+1} := A^mA` は、`TensorPow M` での一致の補題 `tensorPow_pow_zero_and_succ`
@@ -36,8 +37,8 @@
   `Uflip_conj_matExp` と同じく mathlib の `tendsto_nhds_unique` を引く。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixProduct
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTransposePreservesMatrixNormAndLimitsFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixProductFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 -- 次の導出の import はこのファイルでは使わない。`ClaimPositiveDefinite.lean` の `commute_xString_of_commute_sigmaX` の r = 0 の段へ導出を届けるために残す（状態台帳の分離の行の備考）。
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProductFromNecSuf
@@ -87,6 +88,22 @@ theorem tensorPow_mul_pow_comm (S : TensorPow M) (m : ℕ) : S * S ^ m = S ^ m *
       _ = (S ^ m * S) * S := by rw [ih]                               -- 帰納法の仮定
       _ = S ^ (m + 1) * S := by rw [(tensorPow_pow_zero_and_succ S).2 m]                         -- `def_matrix_power` の `A^{m+1} := A^mA`
 
+private theorem transpose_mul_tensorPow_from_fin (A B : TensorPow M) :
+    (A * B)ᵀ = Bᵀ * Aᵀ := by
+  let e : Conf M ≃ Fin (2 ^ M) := finFunctionFinEquiv
+  apply (Matrix.reindex e e).injective
+  calc
+    Matrix.reindex e e ((A * B)ᵀ)
+        = (Matrix.reindex e e (A * B))ᵀ := (Matrix.transpose_reindex e e (A * B)).symm
+    _ = (Matrix.reindex e e A * Matrix.reindex e e B)ᵀ := by
+          simp only [Matrix.reindex_apply, Matrix.submatrix_mul_equiv]
+    _ = (Matrix.reindex e e B)ᵀ * (Matrix.reindex e e A)ᵀ :=
+          matrix_transpose_mul _ _
+    _ = Matrix.reindex e e (Bᵀ) * Matrix.reindex e e (Aᵀ) := by
+          rw [Matrix.transpose_reindex, Matrix.transpose_reindex]
+    _ = Matrix.reindex e e (Bᵀ * Aᵀ) := by
+          simp only [Matrix.reindex_apply, Matrix.submatrix_mul_equiv]
+
 /-- 人手 準備: `S^⊤ = S` なら、すべての `m` について `(S^m)^⊤ = S^m`（`m` についての帰納法）。 -/
 theorem tensorPow_pow_transpose_of_transpose_eq (S : TensorPow M) (hS : Sᵀ = S) (m : ℕ) :
     (S ^ m)ᵀ = S ^ m := by
@@ -97,7 +114,7 @@ theorem tensorPow_pow_transpose_of_transpose_eq (S : TensorPow M) (hS : Sᵀ = S
       _ = S ^ 0 := (tensorPow_pow_zero_and_succ S).1.symm                                  -- `def_matrix_power` の `A^0 := I`
   | succ m ih =>
     calc (S ^ (m + 1))ᵀ = (S ^ m * S)ᵀ := by rw [(tensorPow_pow_zero_and_succ S).2 m]          -- `def_matrix_power` の `A^{m+1} := A^mA`
-      _ = Sᵀ * (S ^ m)ᵀ := transpose_mul_tensorPow _ _                -- `transpose_of_matrix_product`（`A → S^m`, `B → S`）
+      _ = Sᵀ * (S ^ m)ᵀ := transpose_mul_tensorPow_from_fin _ _         -- `transpose_of_matrix_product`（`A → S^m`, `B → S`）
       _ = S * (S ^ m)ᵀ := by rw [hS]                                  -- `S^⊤ = S`
       _ = S * S ^ m := by rw [ih]                                     -- 帰納法の仮定
       _ = S ^ m * S := tensorPow_mul_pow_comm S m                     -- 準備の `SS^m = S^mS`

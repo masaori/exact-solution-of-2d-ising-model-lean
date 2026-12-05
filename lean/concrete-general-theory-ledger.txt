@@ -135,10 +135,6 @@ GT	Ising2D.V2_apply_configBasisIso_eq_siteProd	MultilinearMap
 GT	Ising2D.V2_eq_siteProd_twoByTwo	MultilinearMap
 GT	Ising2D.VPlus_eq_smul_checkVprime	AlgEquiv
 GT	Ising2D.VPlus_eq_smul_checkVprime'	AlgEquiv
-GT	Ising2D.VPlus_mulVec_of_mem_range_Qproj_univ	LinearEquiv
-GT	Ising2D.VPlus_mulVec_of_mem_range_Qproj_univ	LinearMap
-GT	Ising2D.VPlus_mulVec_of_mem_range_Qproj_univ	LinearMap.range
-GT	Ising2D.VPlus_mulVec_of_mem_range_Qproj_univ	Submodule
 GT	Ising2D.Y	MultilinearMap
 GT	Ising2D.Y_castSucc_mul_Z_succ	MultilinearMap
 GT	Ising2D.Y_conjTranspose	LinearMap
@@ -265,14 +261,6 @@ GT	Ising2D.exp_smul_sigmaX	Module.Finite
 GT	Ising2D.exp_smul_sigmaX	Module.Free
 GT	Ising2D.exp_smul_sum_sigmaX	LinearMap
 GT	Ising2D.exp_smul_sum_sigmaX	MultilinearMap
-GT	Ising2D.extract_taylor_H1Plus_checkY	AlgEquiv
-GT	Ising2D.extract_taylor_H1Plus_checkY	AlgHom
-GT	Ising2D.extract_taylor_H1Plus_checkZ	AlgEquiv
-GT	Ising2D.extract_taylor_H1Plus_checkZ	AlgHom
-GT	Ising2D.extract_taylor_H2_checkY	AlgEquiv
-GT	Ising2D.extract_taylor_H2_checkY	AlgHom
-GT	Ising2D.extract_taylor_H2_checkZ	AlgEquiv
-GT	Ising2D.extract_taylor_H2_checkZ	AlgHom
 GT	Ising2D.finiteMatrixProduct_jwFactor_kronecker_form	LinearMap
 GT	Ising2D.finiteMatrixProduct_jwFactor_kronecker_form	MultilinearMap
 GT	Ising2D.finrank_range_Qproj_univ	LinearEquiv

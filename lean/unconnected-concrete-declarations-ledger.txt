@@ -332,7 +332,6 @@ Ising2D.finite_sum_of_zero_matrices
 Ising2D.finite_sum_smul_of_matrices
 Ising2D.finite_sum_smul_one_matrix
 Ising2D.finite_sum_smul_one_matrix_apply
-Ising2D.finite_sum_transpose_of_matrices
 Ising2D.finite_sum_with_single_nonzero_term_fintype
 Ising2D.finite_sum_with_single_nonzero_term_succ
 Ising2D.finrank_range_Qproj_univ
@@ -445,15 +444,7 @@ Ising2D.matrix_sub_eq_add_real_neg_one_smul
 Ising2D.matrix_sub_hasRealEntries
 Ising2D.matrix_sub_zero_matrix
 Ising2D.matrix_sum_is_associative
-Ising2D.matrix_transpose_add
-Ising2D.matrix_transpose_add_apply
-Ising2D.matrix_transpose_mul
-Ising2D.matrix_transpose_mul_apply
 Ising2D.matrix_transpose_norm
-Ising2D.matrix_transpose_smul
-Ising2D.matrix_transpose_smul_apply
-Ising2D.matrix_transpose_sub
-Ising2D.matrix_transpose_sub_apply
 Ising2D.matrix_transpose_tendsto
 Ising2D.matrix_units_form_basis
 Ising2D.maxOfRealFamily
