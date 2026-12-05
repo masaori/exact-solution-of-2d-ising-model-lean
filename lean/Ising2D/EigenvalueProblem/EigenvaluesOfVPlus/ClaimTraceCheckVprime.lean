@@ -33,7 +33,7 @@ Step 3 のトレースの 9 行の鎖は `trace_Vprime_inv_step3` の `calc` と
 （`Vprime_inv_mul_Qproj`）を引き、ほかは Step 1 の鎖と Step 2 の 1 行目と同じ根拠）。人手の `(V̌')^{-1}` は `↑(F.VprimeUnits g)⁻¹` で、
 `trace_Vprime_inv` の左辺の `F.Vprime (fun i => -(g i))` へは `VprimeUnits_inv` で付け替える。
 Step 3 の冒頭の `exp(−ǧ(ε))` の 5 行の鎖は `exp_neg_gval_step3_product` の `calc` と 1 対 1 である（ℝ の `−(ab) = (−a)b` は `real_negation_times_is_negation_of_product` を右辺から左辺へ。
-`finite_sum_of_negated_real_numbers` は具体版 `finite_sum_of_negated_real_numbers_succ`）。トレースの鎖の 10・11 行目は `sum_exp_neg_gval_step3_expansion`
+`finite_sum_of_negated_real_numbers` は同名の具体版を引く）。トレースの鎖の 10・11 行目は `sum_exp_neg_gval_step3_expansion`
 （Step 2 の `sum_exp_gval_step2_expansion` と同じ並び）、続く 6 行は Step 2 の `prod_step2_cosh` を `γ → −γ`（`g → fun i => -(g i)`）で使う段で、
 人手もこの 6 行を Step 2 の 6 行に `γ(θ̃_μ) → −γ(θ̃_μ)` を代入した形で書いている。その先の 5 行（ℝ の `(−a)/2 = −(a/2)`、`cosh_is_even`
 （具体版 `Ising2D.cosh_is_even`）、Step 2 の鎖を右辺から左辺へ、`real_inclusion_preserves_sum_over_binary_words`（`binaryWordComplexSum_ofReal`）を右辺から左辺へ、
@@ -449,7 +449,7 @@ theorem exp_neg_gval_step3_product {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : 
                                                         -- `def_sum_over_check_index_set`（`Σ_{μ∈𝓜̌}` を `Σ_{μ=1}^{M_col}` へ。
                                                         -- Lean は `μ = finIndexToZZ M j` の全単射で添字を付け替える）
     _ = Real.exp (∑ j : Fin (r + 1), -(g (checkIdxOfFin j) * halfSign (ε j))) := by
-        rw [finite_sum_of_negated_real_numbers_succ r]  -- `finite_sum_of_negated_real_numbers`（`m → M_col`、`j → μ`、
+        rw [finite_sum_of_negated_real_numbers (r + 1)] -- `finite_sum_of_negated_real_numbers`（`m → M_col`、`j → μ`、
                                                         -- `x_j → γ(θ̃_μ)h(ε(μ))`）を右辺から左辺へ
     _ = Real.exp (∑ j : Fin (r + 1), (-(g (checkIdxOfFin j))) * halfSign (ε j)) := by
         refine congrArg Real.exp (Finset.sum_congr rfl fun j _ => ?_)
