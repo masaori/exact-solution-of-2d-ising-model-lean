@@ -43,12 +43,6 @@ GT	Ising2D.exists_eigenBasis_VPlus	LinearMap
 GT	Ising2D.exists_eigenBasis_VPlus	Module.Basis
 GT	Ising2D.exp_epsilon_mul_boundaryG	AlgEquiv
 GT	Ising2D.exp_epsilon_mul_boundaryG	AlgHom
-GT	Ising2D.exp_smul_pauliX_hasSum	FiniteDimensional
-GT	Ising2D.exp_smul_pauliX_hasSum	Module.Finite
-GT	Ising2D.exp_smul_pauliX_hasSum	Module.Free
-GT	Ising2D.exp_smul_sigmaX	FiniteDimensional
-GT	Ising2D.exp_smul_sigmaX	Module.Finite
-GT	Ising2D.exp_smul_sigmaX	Module.Free
 GT	Ising2D.linearIndependent_of_clifford	LinearIndependent
 GT	Ising2D.matExp_hasSum	FiniteDimensional
 GT	Ising2D.matExp_hasSum	Module.Finite
