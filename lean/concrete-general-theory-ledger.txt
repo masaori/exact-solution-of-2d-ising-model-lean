@@ -49,11 +49,6 @@ GT	Ising2D.IsSubspaceMat.toSubmodule	Submodule
 GT	Ising2D.TConj_eq_of_eq_on_checkZY	AlgHom
 GT	Ising2D.TConj_eq_of_eq_on_checkZY	Algebra.adjoin
 GT	Ising2D.TConj_eq_of_eq_on_checkZY	Subalgebra
-GT	Ising2D.V1_mulVec_eq_V1pm	FiniteDimensional
-GT	Ising2D.V1_mulVec_eq_V1pm	LinearEquiv
-GT	Ising2D.V1_mulVec_eq_V1pm	LinearMap
-GT	Ising2D.V1_mulVec_eq_V1pm	Module.Finite
-GT	Ising2D.V1_mulVec_eq_V1pm	Module.Free
 GT	Ising2D.Y_mem_adjoin	Algebra.adjoin
 GT	Ising2D.Y_mem_adjoin	Subalgebra
 GT	Ising2D.ZYSet_linearIndepOn	LinearIndependent
