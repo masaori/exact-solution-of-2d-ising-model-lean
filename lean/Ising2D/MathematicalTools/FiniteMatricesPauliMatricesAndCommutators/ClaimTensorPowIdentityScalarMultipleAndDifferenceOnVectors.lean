@@ -34,7 +34,7 @@ namespace Ising2D
 
 open Matrix
 
-/-- **`def_complex_number_vectors`**（`ℂ^{2^M}`）: Lean の数ベクトル `Conf M → ℂ` の二つが等しいことは、`ν^{-1}` で番号へ移した全ての成分
+/-- 本文にブロックの無い補助（複素数ベクトル `ℂ^n` と Lean の数ベクトルの対応）（`ℂ^{2^M}`）: Lean の数ベクトル `Conf M → ℂ` の二つが等しいことは、`ν^{-1}` で番号へ移した全ての成分
 `u (ν^{-1}(k))`・`w (ν^{-1}(k))` が等しいことと同じである（Lean だけの段の補題。`tensorPow_entries_by_kronecker_numbering` の数ベクトルの場合）。 -/
 theorem confVec_eq_iff_entries_by_kronecker_numbering (M : ℕ) :
     ∀ (n : ℕ), (∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k) →

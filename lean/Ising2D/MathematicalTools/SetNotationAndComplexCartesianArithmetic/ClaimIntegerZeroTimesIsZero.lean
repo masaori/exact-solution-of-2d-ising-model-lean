@@ -21,7 +21,7 @@ import Mathlib.Algebra.Ring.Int.Defs
 
 namespace Ising2D
 
-/-- **人手 `int_zero_times_is_zero`**: `x ∈ ℤ` について `0·x = 0`（人手の 6 行の鎖と 1 対 1 の `calc`）。 -/
+/-- 本文にブロックの無い補助（整数で `0` を掛けると `0` になること）: `x ∈ ℤ` について `0·x = 0`（人手の 6 行の鎖と 1 対 1 の `calc`）。 -/
 theorem int_zero_times_is_zero (x : ℤ) : 0 * x = 0 :=
   calc 0 * x
       = 0 * x + 0 := (add_zero (0 * x)).symm                                   -- ℤ の和の単位元（`y → 0·x`）を右辺から左辺へ

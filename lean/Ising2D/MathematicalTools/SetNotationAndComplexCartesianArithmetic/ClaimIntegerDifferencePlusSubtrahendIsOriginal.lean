@@ -22,7 +22,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 
 namespace Ising2D
 
-/-- **人手 `int_difference_plus_subtrahend_is_original`**: `x, y ∈ ℤ` について `(x − y) + y = x`
+/-- 本文にブロックの無い補助（整数の差に引いた数を足すと元に戻ること）: `x, y ∈ ℤ` について `(x − y) + y = x`
 （人手の 4 行の鎖と 1 対 1 の `calc`）。 -/
 theorem int_difference_plus_subtrahend_is_original (x y : ℤ) : (x - y) + y = x :=
   calc (x - y) + y

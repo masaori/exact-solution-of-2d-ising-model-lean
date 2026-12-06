@@ -195,7 +195,7 @@ theorem finite_sum_of_real_sums_fintype {κ : Type*} [Fintype κ] (a b : κ → 
         finite_sum_of_real_sums _ (fun j => a (e.symm j)) (fun j => b (e.symm j))   -- `finite_sum_of_real_sums`（`a_j → a(e^{-1}(j))`、`b_j → b(e^{-1}(j))`）
     _ = (∑ j, a j) + ∑ j, b j := by rw [e.symm.sum_comp a, e.symm.sum_comp b]       -- 番号を外す
 
-/-- **`finite_sum_of_real_zeros`**（`m + 1` 項）: `Σ_{j=1}^{m+1} 0 = 0`。`m` についての帰納法。 -/
+/-- 本文にブロックの無い補助（実数の `0` の有限和が `0` であること）（`m + 1` 項）: `Σ_{j=1}^{m+1} 0 = 0`。`m` についての帰納法。 -/
 theorem finite_sum_of_real_zeros_succ (m : ℕ) : ∑ _j : Fin (m + 1), (0 : ℝ) = 0 := by
   induction m with
   | zero =>
@@ -208,7 +208,7 @@ theorem finite_sum_of_real_zeros_succ (m : ℕ) : ∑ _j : Fin (m + 1), (0 : ℝ
       _ = 0 + 0 := by rw [ih]                                              -- 帰納法の仮定
       _ = 0 := add_zero 0                                                  -- `0` は ℝ の加法の単位元 `y + 0 = y`（`y → 0`）（`set_and_algebra_notation`）
 
-/-- **`finite_sum_of_real_zeros`**（`m ∈ ℤ_{≥0}`）: `m = 0` の段は人手の `m = 0` の 1 行、`m ≥ 1` は `finite_sum_of_real_zeros_succ`。 -/
+/-- 本文にブロックの無い補助（実数の `0` の有限和が `0` であること）（`m ∈ ℤ_{≥0}`）: `m = 0` の段は人手の `m = 0` の 1 行、`m ≥ 1` は `finite_sum_of_real_zeros_succ`。 -/
 theorem finite_sum_of_real_zeros (m : ℕ) : ∑ _j : Fin m, (0 : ℝ) = 0 := by
   cases m with
   | zero =>

@@ -25,7 +25,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimI
 
 namespace Ising2D
 
-/-- **人手 `inclusion_nn_to_zz_image_is_nonnegative`**: すべての `n ∈ ℕ` で `0_ℤ ≤ ι_{ℕ→ℤ}(n)`
+/-- 本文にブロックの無い補助（ℕ から ℤ への埋め込みの像が `0` 以上であること）: すべての `n ∈ ℕ` で `0_ℤ ≤ ι_{ℕ→ℤ}(n)`
 （人手の論法: ℕ の数学的帰納法。`n + 1` の段は `int_zero_at_most_one` と順序と加法の両立）。 -/
 theorem inclusion_nn_to_zz_image_is_nonnegative (n : ℕ) : (0 : ℤ) ≤ inclusionNNtoZZ n := by
   induction n with

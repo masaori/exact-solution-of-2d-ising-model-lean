@@ -376,7 +376,7 @@ end VPlusData
 
 namespace CheckFermi
 
-/-- **原文 `def_half_sign_of_binary_value`** の `h : {0,1} → ℝ`、`h(1) := 1/2`、`h(0) := −(1/2)`（`{0,1}` は Lean の `Fin 2`）。 -/
+/-- 本文にブロックの無い補助（二値 `{0,1}` の元に `±½` を割り当てる写像）: `h : {0,1} → ℝ`、`h(1) := 1/2`、`h(0) := −(1/2)`（`{0,1}` は Lean の `Fin 2`）。 -/
 noncomputable def halfSign (e : Fin 2) : ℝ := if e = 1 then 1 / 2 else -(1 / 2)
 
 theorem halfSign_one : halfSign 1 = 1 / 2 := if_pos rfl
