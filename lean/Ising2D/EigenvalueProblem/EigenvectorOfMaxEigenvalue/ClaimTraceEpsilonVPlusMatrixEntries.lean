@@ -69,8 +69,6 @@ def negSpinVal (a : SpinVal) : SpinVal :=
       rw [h]                                          -- `s(m) = -1_ℝ` の代入
       exact real_double_negation 1⟩                   -- `real_double_negation`（`a → 1_ℝ`）
 
-@[simp] theorem coe_negSpinVal (a : SpinVal) : ((negSpinVal a : SpinVal) : ℝ) = -(a : ℝ) := rfl
-
 /-- **人手 Step 3 (b) の `(-s)(m) := -s(m)`。** -/
 def negSpinConf (s : SpinConf M) : SpinConf M := fun m => negSpinVal (s m)
 

@@ -131,8 +131,6 @@ variable {F : CheckFermi M} (D : VPlusData M F)
 /-- `Λ̌_{max} = Λ̌_{(1,…,1)}`。 -/
 noncomputable def lamMax : ℝ := checkLambda D.C D.gam (Finset.univ : Finset (Fin M))
 
-theorem lamMax_pos : 0 < D.lamMax := checkLambda_pos D.hC D.gam _
-
 theorem checkLambda_le_lamMax (T : Finset (Fin M)) : checkLambda D.C D.gam T ≤ D.lamMax :=
   checkLambda_le_univ D.hC D.hgam T
 

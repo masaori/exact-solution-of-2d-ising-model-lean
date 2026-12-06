@@ -61,6 +61,9 @@ targets=(
   Ising2D.finite_sum_over_multi_indices_of_real_numbers_is_invariant_under_bijective_reindexing
   Ising2D.finite_double_sum_over_multi_indices_of_real_numbers_interchange
   Ising2D.config_numbering_equals_kronecker_numbering
+  Ising2D.kroneckerNumbering_mem_Icc
+  Ising2D.configBasisIso_injective_via_numbering
+  Ising2D.configBasisIso_surjective_via_numbering
   Ising2D.V1
   Ising2D.V2
   Ising2D.V1_apply_configBasisIso
@@ -2734,7 +2737,6 @@ targets=(
   Ising2D.epsilon_anticomm_checkY_of_necSuf
   Ising2D.IsCheckMode
   Ising2D.epsilon_anticomm_of_isCheckMode
-  Ising2D.CheckFermi.Qproj_mulVec_of_mem_range
   Ising2D.CheckFermi.finrank_range_Qproj
   Ising2D.CheckFermi.exists_Qproj_spanning_vector
   Ising2D.CheckFermi.Qproj_mulVec_generator
@@ -2791,7 +2793,6 @@ targets=(
   Ising2D.checkLambda_lt_univ
   Ising2D.VPlusData
   Ising2D.VPlusData.lamMax
-  Ising2D.VPlusData.lamMax_pos
   Ising2D.VPlusData.checkLambda_le_lamMax
   Ising2D.VPlusData.trace_epsilon_mul_V_step1
   Ising2D.checkU
@@ -3277,7 +3278,6 @@ targets=(
   Ising2D.checkFermiOf
   Ising2D.checkFermiOf_nOp
   Ising2D.finCheckIdxEquiv
-  Ising2D.finCheckIdxEquiv_val
   Ising2D.checkFermiSetupOf
   Ising2D.checkFermiSetupOf_Xop
   Ising2D.checkFermiSetupOf_Vprime

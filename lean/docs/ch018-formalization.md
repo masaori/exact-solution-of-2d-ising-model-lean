@@ -87,7 +87,7 @@
 | --- | --- | --- |
 | `CheckFermi.Qproj_eq` / `finrank_range_Qproj` / `exists_Qproj_spanning_vector` | `im Q̌_ε` が 1 次元で、`im Q̌_ε = ℂq`・`q = Q̌_ε x` なる `q ≠ 0`・`x` がとれる | (1) の冒頭（1 次元性はここだけで使う） |
 | `CheckFermi.Qproj_mulVec_generator` | `Q̌_ε q = q`（人手の 4 行） | (1) |
-| `CheckFermi.exists_Qproj_generator` / `Qproj_mulVec_of_mem_range` | 下流（`TheoremCPlusEqualsLambda.lean`）が使う形の `q` | (1) の帰結 |
+| `CheckFermi.exists_Qproj_generator` | 下流（`TheoremCPlusEqualsLambda.lean`）が使う形の `q` | (1) の帰結 |
 | `CheckFermi.Qproj_mulVec_epsilon_mulVec_generator` | `Q̌_ε(εq) = εq`（人手の 4 行） | (1) |
 | `CheckFermi.generator_eq_eta_mul_eta_smul` / `eta_mul_eta_sub_one_smul_generator` / `eta_mem_of_mul_self_sub_one` | `q = (ηη)q`（7 行）、`(ηη − 1)q = O`（4 行）、`(η − 1)(η + 1) = 0`（9 行）から `η ∈ {±1}` | (1) |
 | `CheckFermi.smul_generator_cancel` | `q ≠ 0`, `aq = bq ⇒ a = b`（成分 `q_k ≠ 0` で約す） | (1) の「一意に定まる」 |
@@ -124,7 +124,7 @@
 | `Ising2D.checkLambda` / `CheckFermi.halfSign` | `Λ̌_ε = C·exp(∑_μ γ_μ h(ε(μ)))`（Lean の定義は値の等しい `(μ ∈ T なら 1、そうでなければ 0) − 1/2` の形。下流のファイルが展開して使うので変えず、`checkLambda_finsetOfWord` で `h` の形へ読む）、`def_half_sign_of_binary_value` の `h(1) := 1/2`・`h(0) := −(1/2)` | `eigenvalues_of_V_plus` |
 | `Ising2D.checkLambda_pos` / `checkLambda_le_univ` / `checkLambda_lt_univ` | `Λ̌_ε > 0`、`Λ̌_ε ≤ Λ̌_{(1,…,1)}`（`ε ≠ (1,…,1)` なら狭義） | 同 (2) |
 | `Ising2D.VPlusData` | 章 015・017 から受け取る入力 | 同上 |
-| `VPlusData.lamMax` / `lamMax_pos` / `checkLambda_le_lamMax` | `Λ̌_max = Λ̌_{(1,…,1)}` とその最大性 | 同 (2) |
+| `VPlusData.lamMax` / `checkLambda_le_lamMax` | `Λ̌_max = Λ̌_{(1,…,1)}` とその最大性 | 同 (2) |
 | `VPlusData.trace_epsilon_mul_V_step1` | `tr(εV^{(+)}) = tr((εV^{(+)})I) = … = Σ_εη_ε(Λ̌_ε)_ℂ`（人手の 13 行と同じ行の calc。人手の `M_col` が `r + 1`、行列の和は `binaryWordMatrixSum_tensorPow r`、複素数の和は `binaryWordComplexSum r`） | Step 1 |
 | `Ising2D.checkU` / `ite_eq_one_eq_val` / `card_finsetOfWord_one` / `card_finsetOfWord_castSucc` / `card_finsetOfWord_le` | `ǔ^{(1)} := 1`、`ǔ^{(0)} := −1`、`\|ε\|_1` は `ε(1) = 1` なら `1`、`0` なら `0`、`\|ε\|_{k+1}` は `ε(k+1) = 1` なら `\|ε\|_k + 1`、`0` なら `\|ε\|_k`（Lean では値 `ε(1)`・`ε(k+1)` の自然数としての値を足す 1 つの式）、`\|ε\|_k ≤ k`（数え上げの 4 つは `ClaimEpsilonEigenvalueOnCheckQ.lean`） | 準備 |
 | `Ising2D.checkU_prod_eq_neg_one_pow` / `checkU_prod_eq_neg_one_pow_of_necSuf`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimTraceEpsilonVPlusViaCheckEigenvaluesFromNecSuf.lean`） / `checkU_prod_univ_eq_neg_one_pow` | `(Π_{μ≤k}ǔ^{(ε(μ))})_ℂ = (−1_ℂ)^{k−\|ε\|_k}`（`k` の帰納法。人手の `k = 1` の 5 行・7 行、`k → k+1` の 6 行・6 行と同じ行の calc。人手の `k` が `n + 1`。2 つ目は必要十分版の特殊化）と、最後の 3 行の鎖 `(Π_{μ∈𝓜̌}ǔ^{(ε(μ))})_ℂ = (−1_ℂ)^{M_col−\|ε\|}` | Step 2 |

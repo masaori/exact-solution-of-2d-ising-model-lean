@@ -24,8 +24,22 @@ Lean の `A I J` であり、本主張により人手の成分 `A_{ord(μ),ord(�
 ## 人手証明との対応
 
 人手証明は `i_m - 1 = (1-μ(m))/2`（`idxOfSpin_val_eq_spinBit`）を各項へ代入する一段である。
+
+## 本文が番号 `ord(μ)` で行・列を指す段の Lean での形
+
+本文は行列の行・列を番号 `{1,…,2^{M_col}}` で指し、`ord` の全単射性（`row_configuration_numbering_bijective`）と
+この主張から「`𝔐 ∋ μ ↦ ν(ι(μ)) = ord(μ)` は全単射」と読む（人手 `W_has_positive_entries` の最後の段がこの形で書く）。
+Lean の行列の添字は `Conf M` で、添字 `I` の番号は `ν(I)` である。そこで本文の次の二つの段を、Lean の添字について述べる:
+
+* 「`ord(μ) = ord(μ') ⟺ μ = μ'`」（`ord` の単射性）→ `configBasisIso_injective_via_numbering`
+  （`ι(μ) = ι(μ')` なら `ord(μ) = ν(ι(μ)) = ν(ι(μ')) = ord(μ')`、`ord` の単射性で `μ = μ'`）。
+* 「すべての行・列番号は `ord(μ)` の形に書ける」（`ord` の全射性）→ `configBasisIso_surjective_via_numbering`
+  （添字 `I` の番号 `ν(I) ∈ {1,…,2^{M_col}}` は `ord` の全射性で `ord(μ)` と書け、`ν(ι(μ)) = ord(μ) = ν(I)` と
+  `ν` の単射性（`def_kronecker` の証明 Step 3）で `ι(μ) = I`）。
+  番号 `ν(I)` の値域（`def_kronecker` の証明 Step 2）は `kroneckerNumbering_mem_Icc`。
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionRowConfigurationNumbering
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRowConfigurationNumberingBijective
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionKroneckerNumbering
 
@@ -47,5 +61,51 @@ theorem config_numbering_equals_kronecker_numbering (μ : SpinConf M) :
   congr 1
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [configBasisIso_apply, idxOfSpin_val_eq_spinBit]
+
+/-- 人手 `def_kronecker` の証明 Step 2（値域 `1 ≤ ν(I) ≤ 2^M`）。`def_kronecker` の Lean は主張の型に冪と区間を出さないよう
+この段を宣言にしていない（`DefinitionKroneckerNumbering.lean` の `exists_inverse_of_kronecker_numbering` の `hrange`）ので、
+本文が行・列番号を `{1,…,2^{M_col}}` の元として読む段のためにここで立てる。 -/
+theorem kroneckerNumbering_mem_Icc (I : Conf M) :
+    kroneckerNumbering I ∈ Set.Icc (1 : ℤ) (2 ^ M) := by
+  have hlow : 0 ≤ ∑ m : Fin M, (((I m : Fin 2) : ℕ) : ℤ) * 2 ^ (M - 1 - (m : ℕ)) :=
+    Finset.sum_nonneg fun m _ => mul_nonneg (Int.natCast_nonneg _) (by positivity)
+                                                              -- 各項は `0 ≤ i_k - 1` と `2^{M-k} > 0` の積で非負
+  have hup : ∑ m : Fin M, (((I m : Fin 2) : ℕ) : ℤ) * 2 ^ (M - 1 - (m : ℕ)) ≤ 2 ^ M - 1 :=
+    calc ∑ m : Fin M, (((I m : Fin 2) : ℕ) : ℤ) * 2 ^ (M - 1 - (m : ℕ))
+        ≤ ∑ m : Fin M, (2 : ℤ) ^ (M - 1 - (m : ℕ)) :=
+          Finset.sum_le_sum fun m _ => by
+            have : ((I m : ℕ) : ℤ) ≤ 1 := by have := (I m).isLt; omega
+            have : (0 : ℤ) < 2 ^ (M - 1 - (m : ℕ)) := by positivity
+            nlinarith                                         -- 各項で `i_k - 1 ≤ 1` かつ `2^{M-k} > 0`
+      _ = ∑ t ∈ Finset.range M, (2 : ℤ) ^ t := sum_two_pow_rev M -- 添字の置き換え `t := M - k`
+      _ = 2 ^ M - 1 := geom_sum_two M                         -- `Σ_{t=0}^{n-1} 2^t = 2^n - 1` を `n := M` で
+  rw [kroneckerNumbering]
+  exact ⟨by linarith, by linarith⟩
+
+/-- 本文の「`ord(μ) = ord(μ') ⟺ μ = μ'`（`row_configuration_numbering_bijective` の単射性）」を Lean の添字で述べたもの:
+`ι(μ) = ι(μ')` なら `μ = μ'`。`ord(μ) = ν(ι(μ))`（本主張）を両辺へ当て、`ord` の単射性で結ぶ。 -/
+theorem configBasisIso_injective_via_numbering {μ μ' : SpinConf M}
+    (h : configBasisIso M μ = configBasisIso M μ') : μ = μ' := by
+  have hord : rowConfigOrd μ = rowConfigOrd μ' :=
+    calc rowConfigOrd μ
+        = kroneckerNumbering (configBasisIso M μ) :=
+          config_numbering_equals_kronecker_numbering μ      -- `config_numbering_equals_kronecker_numbering`
+      _ = kroneckerNumbering (configBasisIso M μ') := by rw [h]
+      _ = rowConfigOrd μ' :=
+          (config_numbering_equals_kronecker_numbering μ').symm -- `config_numbering_equals_kronecker_numbering`
+  exact (row_configuration_numbering_bijective (M := M)).injOn (Set.mem_univ _) (Set.mem_univ _) hord
+                                                              -- `row_configuration_numbering_bijective` の単射性
+
+/-- 本文の「すべての行・列番号は `ord(μ)` の形に書ける（`row_configuration_numbering_bijective` の全射性）」を
+Lean の添字で述べたもの: 添字 `I` は `ι(μ)` の形に書ける。`I` の番号 `ν(I)` を `ord` の全射性で `ord(μ)` と書き、
+`ν(ι(μ)) = ord(μ)`（本主張）と `ν` の単射性（`def_kronecker` の証明 Step 3）で `ι(μ) = I`。 -/
+theorem configBasisIso_surjective_via_numbering (I : Conf M) : ∃ μ : SpinConf M, configBasisIso M μ = I := by
+  obtain ⟨μ, -, hμ⟩ := (row_configuration_numbering_bijective (M := M)).surjOn (kroneckerNumbering_mem_Icc I)
+                                                              -- `row_configuration_numbering_bijective` の全射性
+  refine ⟨μ, kronecker_numbering_injective _ _ ?_⟩            -- `def_kronecker` の `ν` の単射性
+  calc kroneckerNumbering (configBasisIso M μ)
+      = rowConfigOrd μ := (config_numbering_equals_kronecker_numbering μ).symm
+                                                              -- `config_numbering_equals_kronecker_numbering`
+    _ = kroneckerNumbering I := hμ
 
 end Ising2D

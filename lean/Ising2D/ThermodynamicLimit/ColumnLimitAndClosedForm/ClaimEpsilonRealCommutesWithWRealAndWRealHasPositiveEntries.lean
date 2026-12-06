@@ -19,7 +19,8 @@
   `physicalSymTransferR_eq_realMatrixOfRealEntries`）、人手の `ε_ℝ` は `epsilonReal n`（`def_epsilon_real`、人手の `M_col` は `n + 1`）である。
 - 人手の `W_has_positive_entries` の主張の形（複素行列 `W` の `ι(μ), ι(μ')` 成分が `w_ℂ`、`w ∈ ℝ_{>0}`）は
   `ClaimPhysicalWHasPositiveEntries.lean` の `W_has_positive_entries`。`W_has_positive_entries_as_inclusion` は、
-  人手の最後の段どおり `configBasisIso` の全射性で `k = ι(λ)`・`l = ι(λ')` と書き、それを `(λ, λ')` で引く。
+  人手の最後の段どおり、`config_numbering_equals_kronecker_numbering` と `row_configuration_numbering_bijective` から
+  `k = ι(λ)`・`l = ι(λ')` と書き（`configBasisIso_surjective_via_numbering`）、それを `(λ, λ')` で引く。
 - 人手の `εW = Wε`（`epsilon_commutes_with_W`。複素行列の等式）は Lean の `epsilon_commute_physicalSymTransferC`。
   Lean の `epsilon_commutes_with_W` は同じ内容を実成分で組んだ `epsilonR`・`physicalSymTransferR` について述べたもので、
   人手の `ϱ` を経由する形と 1 対 1 なのは本ファイルの `epsilon_real_commutes_with_W_real` である。
@@ -39,6 +40,7 @@ import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealIsSym
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonCommutesWithW
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimPhysicalWHasPositiveEntries
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.PhysicalPartitionFunctionSandwich
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimConfigNumberingEqualsKroneckerNumbering
 
 namespace Ising2D
 
@@ -47,11 +49,11 @@ open Matrix
 /-- **人手 `W_has_positive_entries` の言い換えの形**: すべての `k, l` について `W_kl > 0`、すなわち
 `W_kl = w_ℂ` を満たす `w ∈ ℝ_{>0}` が在る（人手の主張文の「`z > 0`」の読み方）。
 人手の最後の段: `μ ↦ ν(ι(μ))` は全単射（`config_numbering_equals_kronecker_numbering`・`row_configuration_numbering_bijective`。
-Lean では `configBasisIso` の全射性）なので `k = ι(λ)`・`l = ι(λ')` と書け、`W_has_positive_entries` を `(μ, μ') := (λ, λ')`（Lean の `lam`・`lam'`）で引く。 -/
+Lean では添字の番号 `ν(k)` を `ord(λ)` と書いて `k = ι(λ)` とする `configBasisIso_surjective_via_numbering`）なので `k = ι(λ)`・`l = ι(λ')` と書け、`W_has_positive_entries` を `(μ, μ') := (λ, λ')`（Lean の `lam`・`lam'`）で引く。 -/
 theorem W_has_positive_entries_as_inclusion {M : ℕ} {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2) (k l : Conf M) :
     ∃ w : ℝ, 0 < w ∧ physicalSymTransferC M K1 K2 k l = (w : ℂ) := by
-  obtain ⟨lam, rfl⟩ := (configBasisIso M).surjective k
-  obtain ⟨lam', rfl⟩ := (configBasisIso M).surjective l
+  obtain ⟨lam, rfl⟩ := configBasisIso_surjective_via_numbering k
+  obtain ⟨lam', rfl⟩ := configBasisIso_surjective_via_numbering l
   exact W_has_positive_entries hK1 hK2 lam lam'
 
 /-- **人手 `W_real_has_positive_entries`**: `W_ℝ`（`def_W_real`）のすべての成分は `ℝ` の順序で正。

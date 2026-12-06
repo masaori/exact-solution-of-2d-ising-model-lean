@@ -30,8 +30,9 @@
   `V2_apply_configBasisIso_eq_siteProd` の `calc` の中で一行ずつ対応する。行番号 `ord(μ)` と `ν(ι(μ))` の
   読み替え（`config_numbering_equals_kronecker_numbering`）は、Lean では行列の添字が `ι(μ)` そのもの
   であることにあたる（`PartitionFunction/TransferMatrixRepresentation/DefinitionTransferMatrix.lean` 冒頭）。すべての行・列番号が
-  `(ord(μ), ord(μ'))` の形に書けること（`row_configuration_numbering_bijective` の全射性）は
-  `ι` の全射性にあたる。
+  `(ord(μ), ord(μ'))` の形に書けること（`row_configuration_numbering_bijective` の全射性）は、添字の番号 `ν(I)` を
+  `ord(μ)` と書き `ord = ν ∘ ι` で `I = ι(μ)` とする `configBasisIso_surjective_via_numbering` で
+  `V2_eq_siteProd_twoByTwo` が使う。
 * 中間目標「1 因子の `exp` をサイト演算子の `exp` にする」→ `exp_smul_sigmaX`。
   人手の「冪の等式 `(σ^x_m)^p = I⊠⋯⊠(σ^x)^p⊠⋯⊠I` を指数級数の部分和へ適用し、成分ごとの極限を取る」を、
   冪の等式 `siteOp_pow`、部分和の像（連続線型写像 `siteOp m` による級数の像 `HasSum.mapL`）、
@@ -52,6 +53,7 @@
 が扱っている。
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionTransferMatrix
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimConfigNumberingEqualsKroneckerNumbering
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimTwoByTwoTransferIdentity
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
@@ -129,9 +131,10 @@ theorem V2_apply_configBasisIso_eq_siteProd (K2 : ℝ) (μ μ' : SpinConf M) :
 theorem V2_eq_siteProd_twoByTwo (K2 : ℝ) :
     V2 M K2 = siteProd M (fun _ => twoByTwo (K2 : ℂ)) := by
   ext I J
-  -- すべての行・列番号の組は `(ι(μ), ι(μ'))` の形に書ける
-  obtain ⟨μ, rfl⟩ := (configBasisIso M).surjective I
-  obtain ⟨μ', rfl⟩ := (configBasisIso M).surjective J
+  -- `row_configuration_numbering_bijective` の全射性より、すべての行・列番号の組は `(ι(μ), ι(μ'))` の形に書ける
+  -- （添字の番号を `ord(μ)` と書き、`config_numbering_equals_kronecker_numbering` で `ν(ι(μ))` と読む）
+  obtain ⟨μ, rfl⟩ := configBasisIso_surjective_via_numbering I
+  obtain ⟨μ', rfl⟩ := configBasisIso_surjective_via_numbering J
   exact V2_apply_configBasisIso_eq_siteProd K2 μ μ'
 
 /-! ## 中間目標「1 因子の `exp` をサイト演算子の `exp` にする」 -/

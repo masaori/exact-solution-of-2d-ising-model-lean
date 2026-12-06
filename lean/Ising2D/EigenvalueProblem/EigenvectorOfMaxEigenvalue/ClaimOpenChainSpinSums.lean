@@ -90,8 +90,6 @@ theorem spinVal_mul_self (a : SpinVal) : (a : ℝ) * (a : ℝ) = 1 :=
 def spinMul (a b : SpinVal) : SpinVal :=
   ⟨(a : ℝ) * (b : ℝ), by rcases a.2 with h | h <;> rcases b.2 with h' | h' <;> simp [h, h']⟩
 
-@[simp] theorem coe_spinMul (a b : SpinVal) : ((spinMul a b : SpinVal) : ℝ) = (a : ℝ) * (b : ℝ) := rfl
-
 /-! ## `def_open_chain_spin_energy` -/
 
 /-- **人手 `def_open_chain_spin_energy`**: `E(s) := ∑_{m=1}^{M_col-1} s(m)s(m+1)`。 -/

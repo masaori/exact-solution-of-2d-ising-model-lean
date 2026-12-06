@@ -35,12 +35,14 @@
   * 2 行目の `exp_of_diagonal_matrix` を対角行列 `K_1D` へ → `matrixExp_diagonal_apply`。
   * 3 行目の `real_inclusion_preserves_product` → `real_inclusion_mul`、4 行目の `complex_exp_of_real_argument` →
     具体版 `complex_exp_of_real_argument`。mathlib の `push_cast`・`Complex.ofReal_mul` は使わない。
-  * 6 行目の `ord(μ) = ord(μ') ⟺ μ = μ'`（`row_configuration_numbering_bijective` の単射性）
-    → Lean の添字では `ι(μ) = ι(μ') ⟺ μ = μ'`（`configBasisIso_eq_iff`）。
+  * 5 行目・6 行目の `ν(ι(μ)) = ν(ι(μ')) ⟺ ord(μ) = ord(μ') ⟺ μ = μ'`（`config_numbering_equals_kronecker_numbering` と
+    `row_configuration_numbering_bijective` の単射性）→ Lean の添字では `ι(μ) = ι(μ')` から `μ = μ'` を、この二つを当てて導く
+    （`configBasisIso_injective_via_numbering`。`ClaimConfigNumberingEqualsKroneckerNumbering.lean`）。
   * 7 行目の `= (V_1)_{ord(μ),ord(μ')}`（`def_transfer_matrix`）→ `V1_apply_configBasisIso`
     （`first_transfer_matrix_pauli_form` の中で当てる）。
 * 「全射性より、すべての行・列番号の組は `(ord(μ), ord(μ'))` の形に書ける」
-  → `ι` の全射性（`(configBasisIso M).surjective`）。以上が `first_transfer_matrix_pauli_form`。
+  → 添字 `I` の番号 `ν(I)` を `ord` の全射性で `ord(μ)` と書き、`ord = ν ∘ ι` と `ν` の単射性で `I = ι(μ)` とする
+  （`configBasisIso_surjective_via_numbering`）。以上が `first_transfer_matrix_pauli_form`。
 
 人手 `W_has_positive_entries` の Step 1 の `D` の 2 本の鎖も同じ式なので、
 `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimPhysicalWHasPositiveEntries.lean` は本ファイルの
@@ -52,6 +54,7 @@
 具体的な行列 `V_1` の成分定義とパウリ行列表示の突き合わせだからである。
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionTransferMatrix
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimConfigNumberingEqualsKroneckerNumbering
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSigmaZDiagonalAction
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
@@ -193,19 +196,19 @@ theorem V1PauliForm_apply_configBasisIso (K1 : ℝ) (μ μ' : SpinConf M) :
         rw [complex_exp_of_real_argument]                     -- `complex_exp_of_real_argument`
     _ = (((if μ = μ' then 1 else 0 : ℝ) *
           Real.exp (K1 * ∑ m : Fin M, (μ m : ℝ) * (μ (nextSite m) : ℝ)) : ℝ) : ℂ) := by
-        -- `row_configuration_numbering_bijective` の単射性より `ι(μ) = ι(μ') ⟺ μ = μ'`
+        -- `config_numbering_equals_kronecker_numbering` と `row_configuration_numbering_bijective` の単射性より `ι(μ) = ι(μ') ⟺ μ = μ'`
         by_cases h : μ = μ'
         · rw [if_pos (congrArg (configBasisIso M) h), if_pos h, one_mul]
           rfl                                                 -- `d(μ)` の定義
-        · rw [if_neg (fun hc => h ((configBasisIso_eq_iff μ μ').mp hc)), if_neg h, zero_mul,
+        · rw [if_neg (fun hc => h (configBasisIso_injective_via_numbering hc)), if_neg h, zero_mul,
             Complex.ofReal_zero]                              -- `0_ℂ = (0)_ℂ`（`inclusion_rr_to_cc` の略記）
 
 /-- **人手 `first_transfer_matrix_pauli_form`: `V_1 = exp(K_1 ∑_{m=1}^{M_col} σ^z_m σ^z_{m+1})`。** -/
 theorem first_transfer_matrix_pauli_form (K1 : ℝ) : V1 M K1 = V1PauliForm M (K1 : ℂ) := by
   ext I J
-  -- すべての行・列番号の組は `(ι(μ), ι(μ'))` の形に書ける
-  obtain ⟨μ, rfl⟩ := (configBasisIso M).surjective I
-  obtain ⟨μ', rfl⟩ := (configBasisIso M).surjective J
+  -- `row_configuration_numbering_bijective` の全射性より、すべての行・列番号の組は `(ι(μ), ι(μ'))` の形に書ける
+  obtain ⟨μ, rfl⟩ := configBasisIso_surjective_via_numbering I
+  obtain ⟨μ', rfl⟩ := configBasisIso_surjective_via_numbering J
   rw [V1PauliForm_apply_configBasisIso, V1_apply_configBasisIso]
 
 end Ising2D

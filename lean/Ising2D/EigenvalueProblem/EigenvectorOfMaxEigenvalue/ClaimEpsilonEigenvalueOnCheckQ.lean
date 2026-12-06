@@ -75,13 +75,6 @@ namespace CheckFermi
 
 variable (F : CheckFermi M)
 
-/-- `w ∈ im Q̌_ε` なら `Q̌_ε w = w`（冪等性）。下流（`TheoremCPlusEqualsLambda.lean` ほか）が使う `exists_Qproj_generator` の形のための補題で、
-人手の (1) の鎖は下の `Qproj_mulVec_generator` である。 -/
-theorem Qproj_mulVec_of_mem_range {T : Finset (Fin M)} {w : Conf M → ℂ}
-    (h : ∃ y, F.Qproj T *ᵥ y = w) : F.Qproj T *ᵥ w = w := by
-  obtain ⟨y, rfl⟩ := h
-  rw [← mat_mult_associative_mulVec_tensorPow, F.Qproj_mul_self]
-
 /-! ## 原文 (1): `im Q̌_ε` は 1 次元 -/
 
 /-- **原文 `check_joint_eigenspace_decomposition` (4) の帰結**:

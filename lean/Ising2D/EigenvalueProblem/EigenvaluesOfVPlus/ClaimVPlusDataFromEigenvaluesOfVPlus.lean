@@ -48,10 +48,6 @@ noncomputable def finCheckIdxEquiv (M : ℕ) : Fin M ≃ CheckIdx M :=
   Equiv.ofBijective CheckFermiSetup.checkIdxOfFin
     ⟨CheckFermiSetup.checkIdxOfFin_injective, CheckFermiSetup.checkIdxOfFin_surjective⟩
 
-@[simp]
-theorem finCheckIdxEquiv_val (M : ℕ) (j : Fin M) :
-    (finCheckIdxEquiv M j).1 = finIndexToZZ M j := rfl
-
 /-! ## 章 016 の `ψ̌` から章 017 の `CheckFermiSetup` を作る -/
 
 /-- **章 016 から `Ising2D.CheckFermiSetup` を構成する**（仮定は `M ≠ 0` だけ）。 -/
