@@ -32,7 +32,7 @@ Step 7 の `⟹` の 2 行目と `η_{(1,…,1)} = ȟ_ℂ = 1_ℂ` の 2 行目�
 
 | 原文の行 | Lean |
 | --- | --- |
-| Step 1 の 13 行の鎖 `tr(εV^{(+)}) = … = Σ_εη_ε(Λ̌_ε)_ℂ` | `VPlusData.trace_epsilon_mul_V_step1`（同じ行の calc。人手の `M_col` が `r + 1`。行列の和は `NecSuf.binWordSum r`、複素数の和は具体版 `binaryWordComplexSum r` で、4 行目の直後に付け替えの運ぶ段が 1 つある） |
+| Step 1 の 13 行の鎖 `tr(εV^{(+)}) = … = Σ_εη_ε(Λ̌_ε)_ℂ` | `VPlusData.trace_epsilon_mul_V_step1`（同じ行の calc。人手の `M_col` が `r + 1`。行列の和は `def_sum_over_binary_words` の `Mat(2^M, ℂ)` の場合 `binaryWordMatrixSum_tensorPow r`、複素数の和は `binaryWordComplexSum r`） |
 | Step 2 の `(Π_{μ≤k}ǔ^{(ε(μ))})_ℂ = (−1_ℂ)^{k−\|ε\|_k}` の `k` の帰納法（`k = 1` の 5 行・7 行、`k → k+1` の 6 行・6 行）、最後の 3 行の鎖 `(Π_{μ∈𝓜̌}ǔ^{(ε(μ))})_ℂ = … = (−1_ℂ)^{M_col−\|ε\|}` と準備の `ǔ^{(e)}`・`\|ε\|_k` の数え上げ | `checkU_prod_eq_neg_one_pow`（同じ行の calc。人手の `k` が `n + 1`）・`checkU_prod_univ_eq_neg_one_pow`（最後の 3 行）・`checkU`・数え上げの `ite_eq_one_eq_val`・`card_finsetOfWord_one`・`card_finsetOfWord_castSucc`・`card_finsetOfWord_le`（この 4 つは `ClaimEpsilonEigenvalueOnCheckQ.lean`）（必要十分版の特殊化は `checkU_prod_eq_neg_one_pow_of_necSuf`。必要十分版は `NecSuf/PowerFromProductOfTwoValuedFactors.lean`） |
 | Step 3 の `η_ε(Λ̌_ε)_ℂ = … = (ť_εȟ)_ℂ` の 7 行と準備の `ȟ`・`ť_ε` | `VPlusData.eta_mul_checkLambda_eq_checkT_mul_checkH`（同じ行の calc。人手の `M_col` が `r + 1`）・`CheckFermi.checkH`・`CheckFermi.checkH_mem`・`CheckFermi.checkH_ofReal`・`VPlusData.checkT`（必要十分版の特殊化は `eta_mul_checkLambda_eq_checkT_mul_checkH_of_necSuf`。必要十分版は `NecSuf/SignedTermAsImageOfReorderedProduct.lean`） |
 | Step 4 の 1 本目の 9 行の鎖 `ť_ε = … = (Π_μw̌_μ^{(ε(μ))})(2sinh 2K_2)^{M_col/2}` と `w̌_μ^{(e)}`・`h` の置き方 | `VPlusData.checkT_eq_prod_checkW_mul`（同じ行の calc。人手の `M_col` が `r + 1`。`Π_{μ∈𝓜̌}`・`Σ_{μ∈𝓜̌}` を開く 2 行は `rfl` の段）・`VPlusData.checkW`・`CheckFermi.halfSign`・`checkLambda_finsetOfWord`（`Λ̌_ε` の定義を語の値 `h(ε(μ))` で読む運ぶ段）。必要十分版は置かない（効くのは、引いた `real_exp_of_finite_sum`・`finite_product_of_real_products`（それぞれ必要十分版あり）と ℝ の `a(bc) = b(ac)`・`ab = ba` だけで、この鎖に固有の取り払える構造が無い） |
@@ -45,13 +45,11 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonEigenvalueOnCheckQ
-import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfSumOverBinaryWordsFromNecSuf
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfSumOverBinaryWords
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfRealProducts
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimExpansionOfFiniteProductOfTwoTermSumsOfRealNumbers
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimRealInclusionPreservesSumOverBinaryWords
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWordsFromNecSuf
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfPositiveRealsIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
@@ -145,10 +143,9 @@ theorem checkLambda_le_lamMax (T : Finset (Fin M)) : checkLambda D.C D.gam T ≤
 = Σ_εtr(ε(V^{(+)}Q̌_ε)) = Σ_εtr(ε((Λ̌_ε)_ℂQ̌_ε)) = Σ_εtr((Λ̌_ε)_ℂ(εQ̌_ε)) = Σ_εtr((Λ̌_ε)_ℂ(η_εQ̌_ε))
 = Σ_εtr(((Λ̌_ε)_ℂη_ε)Q̌_ε) = Σ_ε((Λ̌_ε)_ℂη_ε)tr(Q̌_ε) = Σ_ε((Λ̌_ε)_ℂη_ε)1_ℂ = Σ_ε(Λ̌_ε)_ℂη_ε = Σ_εη_ε(Λ̌_ε)_ℂ`
 （人手の `M_col` が Lean の `r + 1`、`Q̌_ε` が `F.Qproj (CheckFermi.finsetOfWord ε)`。2〜3 行目の行列の和
-（`def_sum_over_binary_words`）は `TensorPow M` の和の具体版がまだ無いので `NecSuf.binWordSum r`、4〜13 行目の複素数の和
-（`def_sum_over_binary_words_of_complex_numbers`）は具体版 `binaryWordComplexSum r` で、4 行目の直後の 1 段は複素数の和を
-`NecSuf.binWordSum r` から `binaryWordComplexSum r` へ付け替える運ぶ段（人手の行は無い。`ClaimTraceCheckVprime.lean` の
-`trace_Vprime_step1` と同じ作り））。`mat_mult_associative` の行は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` で、
+（`def_sum_over_binary_words`）は `Mat(2^M, ℂ)` の場合の `binaryWordMatrixSum_tensorPow r`、4〜13 行目の複素数の和
+（`def_sum_over_binary_words_of_complex_numbers`）は `binaryWordComplexSum r` で、4 行目は `trace_of_sum_over_binary_words` の
+`Mat(2^M, ℂ)` の場合 `trace_binaryWordMatrixSum_tensorPow`）。`mat_mult_associative` の行は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` で、
 `scalar_multiple_is_associative` の行は `Mat(2^M, ℂ)` の場合の具体版 `scalar_multiple_is_associative_tensorPow` である。 -/
 theorem trace_epsilon_mul_V_step1 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusData (r + 1) F) :
     (epsilon (r + 1) * D.V).trace
@@ -157,15 +154,13 @@ theorem trace_epsilon_mul_V_step1 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusD
   calc (epsilon (r + 1) * D.V).trace
       = (epsilon (r + 1) * D.V * 1).trace := by rw [mul_identity_matrix_tensorPow]
                                                         -- `identity_matrix_is_right_unit_of_mat_mult`（`A → εV^{(+)}`）を右辺から左辺へ
-    _ = (epsilon (r + 1) * D.V * NecSuf.binWordSum r (fun ε => F.Qproj (CheckFermi.finsetOfWord ε))).trace := by
+    _ = (epsilon (r + 1) * D.V * binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (CheckFermi.finsetOfWord ε))).trace := by
         rw [CheckFermi.binWordSum_Qproj F]              -- `check_joint_eigenspace_decomposition` (2) を右辺から左辺へ
-    _ = (NecSuf.binWordSum r (fun ε => epsilon (r + 1) * D.V * F.Qproj (CheckFermi.finsetOfWord ε))).trace := by
-        rw [mul_binWordSum_tensorPow]                   -- `sum_over_binary_words_distributes_in_right_factor`
+    _ = (binaryWordMatrixSum_tensorPow r (fun ε => epsilon (r + 1) * D.V * F.Qproj (CheckFermi.finsetOfWord ε))).trace := by
+        rw [mul_binaryWordMatrixSum_tensorPow]          -- `sum_over_binary_words_distributes_in_right_factor`
                                                         -- （`C → εV^{(+)}`、`X_ε → Q̌_ε`）
-    _ = NecSuf.binWordSum r (fun ε => (epsilon (r + 1) * D.V * F.Qproj (CheckFermi.finsetOfWord ε)).trace) :=
-        trace_binWordSum_tensorPow r _                  -- `trace_of_sum_over_binary_words`（`B_ε → (εV^{(+)})Q̌_ε`）
     _ = binaryWordComplexSum r (fun ε => (epsilon (r + 1) * D.V * F.Qproj (CheckFermi.finsetOfWord ε)).trace) :=
-        (binaryWordComplexSum_eq_binWordSum r _).symm   -- 人手の複素数の和の Lean の二つの表し方を付け替える（運ぶ段。人手の行は無い）
+        trace_binaryWordMatrixSum_tensorPow r _         -- `trace_of_sum_over_binary_words`（`B_ε → (εV^{(+)})Q̌_ε`）
     _ = binaryWordComplexSum r (fun ε => (epsilon (r + 1) * (D.V * F.Qproj (CheckFermi.finsetOfWord ε))).trace) := by
         congr 1; funext ε; rw [mat_mult_associative_tensorPow] -- `mat_mult_associative` を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
