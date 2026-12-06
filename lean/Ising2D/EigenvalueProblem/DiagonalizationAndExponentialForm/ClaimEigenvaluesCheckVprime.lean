@@ -116,18 +116,6 @@ theorem Xop_eq_sum_fin (g : CheckIdx M → ℝ) :
   (Fintype.sum_bijective checkIdxOfFin ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩ _ _
     (fun _ => rfl)).symm
 
-/-- 人手の Step 1 の最後の 2 行「`def_sum_over_check_index_set` を右辺から左辺へ」「`ǧ` の定義」をまとめて、
-`ǧ(ε) = Σ_{μ=1}^{M_col} γ(θ~_μ) h(ε(μ))` を `ℂ` の値として `Fin M` の上の和で書く。人手は `γ(θ~_μ)`・`h(ε(μ))`・`ǧ(ε) ∈ ℝ` を
-そのまま `ℂ` の係数として使っており、ℝ から ℂ への包含（`Complex.ofReal` が和・積を保つこと）を書いていない。Lean ではそれを `push_cast` で出す。
-Step 1 の鎖そのものは 2 行を `sum_fin_eq_sum_checkIdx`（`def_sum_over_check_index_set`）と `gval_ofReal`（`ǧ` の定義）に分けて書く。 -/
-theorem gval_eq_sum_fin (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
-    ((F.gval g T : ℝ) : ℂ)
-      = ∑ j : Fin M, ((g (checkIdxOfFin j) : ℂ)) * ((halfSign (binOfMem T (checkIdxOfFin j)) : ℝ) : ℂ) := by
-  rw [gval, ← Fintype.sum_bijective checkIdxOfFin ⟨checkIdxOfFin_injective, checkIdxOfFin_surjective⟩ _ _
-    (fun _ => rfl)]
-  push_cast
-  rfl
-
 /-- `def_sum_over_check_index_set`（`Σ_{μ∈𝓜̌} r_μ := Σ_{μ=1}^{M_col} r_μ`）: Lean の `𝓜̌` の上の和（`Finset.univ`）と、
 人手の添字 `μ = finIndexToZZ M j`（`checkIdxOfFin`）の `Fin M` の上の和は等しい。 -/
 theorem sum_fin_eq_sum_checkIdx (f : CheckIdx M → ℂ) :

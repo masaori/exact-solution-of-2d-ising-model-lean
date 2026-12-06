@@ -29,7 +29,6 @@
 | `Ising2D.expPhase_two_mul` | `expPhase (2M) (2n) = expPhase M n`（偶数周波数は `M` 乗根） | 同上 |
 | `Ising2D.expPhase_two_mul_half` | `expPhase (2M) M = -1`（**反周期性の正体**） | `half_integer_phase_antiperiodicity` |
 | `Ising2D.expPhase_sum_zero_based` | `∑_{μ=0}^{M-1} e^{-2π√-1 μk/M} = M δ^M_{k,0}` | 同上（補助） |
-| `Ising2D.antiperiodic_complex_exp_sum_delta_difference` | 本文と同じ `Complex.exp` で `2M` 項を奇数番目と偶数番目へ分け、半整数運動量の和を `2M δ^{2M}_{k,0}-M δ^M_{k,0}` とする本文の中間式 | 同上 |
 | `Ising2D.antiperiodic_exp_sum_delta_difference` | 直前のデルタ差を内部表現 `checkPhase` で書いたもの | 同上（補助） |
 | `Ising2D.antiperiodic_complex_exp_sum` | 定数位相を括り出した補助的な閉形式 `∑_{μ=1}^{M} e^{ikθ~_μ} = e^{-iπk/M} M δ^M_{k,0}` | `antiperiodic_exp_sum`（補助） |
 | `Ising2D.antiperiodic_exp_sum` | 直前の補助的な閉形式を内部表現 `checkPhase` で書いたもの | 同上（補助） |
@@ -63,7 +62,7 @@
 | `Ising2D.checkPhase_conj'` | (2) `e^{-ijθ~_{M+1-μ}} = e^{ijθ~_μ}`（主張の左辺からの鎖の 15 行。二項の和の像は `real_inclusion_add`） | 同上 (2) |
 | `Ising2D.checkPhase_conj` | (2) の右辺を `2M` 乗根の位相因子で書いた形 | 同上 (2) |
 | `Ising2D.checkZ_conj` / `checkY_conj`（`ClaimConjugateIndex.lean`） | (3) `check(Z)_{M+1-μ} = check(Z)_{1-μ}` | 同上 (3) |
-| `Ising2D.checkZ_conj_eq` / `checkY_conj_eq` | (3) の展開形（`H_1, H_2` の証明で使う） | 同上 |
+| `Ising2D.checkZ_conj_eq` | (3) の展開形（`H_1, H_2` の証明で使う） | 同上 |
 | `Ising2D.sum_sum_smul_two_deltaM_smul_one` | 証明中の行「`1 ≤ j,k ≤ M` では `δ^M_{(j,k)} = 1 ⟺ j = k`」（二重和の `j = k` の項だけが残る） | `anticommutator_of_check_Z_Y` |
 | `Ising2D.deltaMod_neg_sub_one` | 証明中の行 `δ^M_{(κ,0)} = δ^M_{(μ+ν,1)}`（`κ = -(μ+ν-1)`。`def_delta_M`） | `anticommutator_of_check_Z_Y` |
 | `Ising2D.anticomm_exponent_real_chain` | 準備 2 の実数の鎖 `j_ℝθ~_μ + j_ℝθ~_ν = -(2πj_ℝκ_ℝ/(M_col)_ℝ)`（人手の 20 行） | 同上 |

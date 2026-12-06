@@ -76,9 +76,7 @@
 | `Ising2D.one_lt_gamma1R_sq_thetaTilde` | `γ_1(θ~_μ)^2 > 1`（人手の 3 行と 1 対 1） | `gamma1_gt_1_theta_tilde` の `g^2` の鎖 |
 | `Ising2D.gamma1R_thetaTilde_sq_le_one_of_le_one` | `0 < γ_1`・`γ_1 ≤ 1` なら `γ_1^2 ≤ 1`（人手の 4 行と 1 対 1） | 同 背理の鎖 |
 | **`Ising2D.one_lt_gamma1R_thetaTilde`** | **`γ_1(θ~_μ) > 1`（狭義）** | **`gamma1_gt_1_theta_tilde`** |
-| `Ising2D.one_le_gamma1R_thetaTilde` | `γ_1(θ~_μ) ≥ 1` | 同上（併記） |
-| `Ising2D.gammaTilde` | `γ(θ~_μ) = arccosh(γ_1(θ~_μ))` | `def_gamma_theta` の `θ = θ~_μ` での値 |
-| `Ising2D.cosh_gammaTilde` / `gammaTilde_nonneg`（`DefinitionGammaTildeMu.lean`） | `cosh γ = γ_1`、`γ ≥ 0` | 同上 |
+| `Ising2D.gammaTilde`（`DefinitionGammaTildeMu.lean`） | `γ(θ~_μ) = arccosh(γ_1(θ~_μ))` | `def_gamma_theta` の `θ = θ~_μ` での値 |
 | **`Ising2D.gammaTilde_pos`** | **`γ(θ~_μ) > 0`（狭義）** | **`gamma_theta_tilde_mu_positive`** |
 | `Ising2D.gammaTilde_pos_of_necSuf` / `gammaFn_thetaTilde_pos_of_necSuf`（`ClaimGammaThetaTildeMuPositiveFromNecSuf.lean`） | `gammaTilde_pos`・`gammaFn_thetaTilde_pos` を必要十分版 `NecSuf.arcosh_pos_of_one_lt` の `g := γ_1(θ~_μ)` の特殊化として導出した版 | `gamma_theta_tilde_mu_positive` |
 | `Ising2D.sinh_gammaTilde` | `sinh γ(θ~_μ) = |γ_2(θ~_μ)|`（仮定 `M ≠ 0`） | `lambda_eq_exp_gamma_theta_tilde` Step 1 |

@@ -36,15 +36,6 @@ variable (P : IsingParam)
 /-- **人手 `def_gamma_theta` の `θ = θ~_μ` での値**: `γ(θ~_μ) = arccosh(γ_1(θ~_μ))`。 -/
 noncomputable def gammaTilde (M : ℕ) (μ : ℤ) : ℝ := gammaFn P (thetaTilde M μ)
 
-/-- `cosh γ(θ~_μ) = γ_1(θ~_μ)`（人手 `def_gamma_theta` の `cosh γ(θ) = γ_1(θ)`）。 -/
-theorem cosh_gammaTilde (M : ℕ) (μ : ℤ) :
-    Real.cosh (gammaTilde P M μ) = gamma1R P.const (thetaTilde M μ) :=
-  cosh_gammaFn P (thetaTilde M μ)
-
-/-- `γ(θ~_μ) ≥ 0`。 -/
-theorem gammaTilde_nonneg (M : ℕ) (μ : ℤ) : 0 ≤ gammaTilde P M μ :=
-  gammaFn_nonneg P (thetaTilde M μ)
-
 /-- **人手証明 `gamma_theta_tilde_mu_positive`**: `γ(θ~_μ) > 0`（**狭義**）。
 人手の準備（`g := γ_1(θ~_μ)`、`t := γ(θ~_μ)`、`g > 1`、`t = arccosh g`、`t ≥ 0`、`cosh t = g`）と、
 背理の鎖 `g = cosh t = cosh 0 = (exp 0 + exp(−0))/2 = (exp 0 + exp 0)/2 = (1 + 1)/2 = 1` の 6 行と、

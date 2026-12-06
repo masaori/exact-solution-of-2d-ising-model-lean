@@ -12,7 +12,8 @@
 
 **本ファイルは `V^{(+)}` の定義（014 章）に依存しない。**
 「共役が一致する 2 つの可逆元は定数倍を除いて等しい」という形で述べており、
-原文の主張はその特殊化である。008 章の `V_eq_Vprime` と同じく
+原文の主張はその特殊化で、`V^{(+)}` について述べた具体版は `ClaimCheckFermiResultsUnconditional.lean` の
+`VPlus_eq_smul_checkVprime_of_dual` である。008 章の `V_eq_Vprime` と同じく
 クリフォード群には依存しない。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimTVPlusEqTCheckVprime
@@ -69,21 +70,5 @@ theorem exists_smul_of_TConj_eq (u v : (TensorPow M)ˣ)
   have huv : (u : TensorPow M) = (v : TensorPow M) * (W : TensorPow M) := by
     rw [hWdef, Units.val_mul, ← mul_assoc, Units.mul_inv, one_mul]
   rw [huv, hc, mul_smul_comm, mul_one]
-
-/-- **仮定 `hT`・`hlamPlus`・`hlamMinus` と任意の重み `g` を取る一般形**: 原文 `V_plus_eq_c_check_Vprime`（本文どおりの版は `VPlus_eq_smul_checkVprime_of_dual`）。
-ある `c ∈ ℂ^×` について `V^{(+)} = c V̌'`。 -/
-theorem VPlus_eq_smul_checkVprime (P : IsingParam) (g : ℤ → ℂ) (hM : M ≠ 0)
-    (hgconj : ∀ μ : ℤ, CheckIndex M μ → g ((M : ℤ) + 1 - μ) = g μ)
-    (uPlus : (TensorPow M)ˣ)
-    (hT : ∀ j : Fin M, ActsBy (TConj uPlus)
-      (checkZ M (finIndexToZZ M j)) (checkY M (finIndexToZZ M j))
-      (AMat P.const (thetaTilde M (finIndexToZZ M j))))
-    (hlamPlus : ∀ j : Fin M,
-      ((lambdaPlusR P.const (thetaTilde M (finIndexToZZ M j)) : ℝ) : ℂ) = Complex.exp (g (finIndexToZZ M j)))
-    (hlamMinus : ∀ j : Fin M,
-      ((lambdaMinusR P.const (thetaTilde M (finIndexToZZ M j)) : ℝ) : ℂ) = Complex.exp (-g (finIndexToZZ M j))) :
-    ∃ c : ℂ, c ≠ 0 ∧ (uPlus : TensorPow M) = c • checkVprime P.const M g :=
-  exists_smul_of_TConj_eq uPlus (checkVprimeUnits P.const M g)
-    (TVPlus_eq_TCheckVprime P g hM hgconj uPlus hT hlamPlus hlamMinus)
 
 end Ising2D

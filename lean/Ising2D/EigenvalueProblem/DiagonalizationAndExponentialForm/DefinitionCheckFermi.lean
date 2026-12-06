@@ -282,9 +282,6 @@ theorem gamma1R_thetaTilde_conj (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
 noncomputable def checkR (K : IsingConst) (M : ℕ) (μ : ℤ) : ℝ :=
   Real.sqrt (Complex.normSq (gamma2 K (thetaTilde M μ)))
 
-theorem checkR_nonneg (K : IsingConst) (M : ℕ) (μ : ℤ) : 0 ≤ checkR K M μ :=
-  Real.sqrt_nonneg _
-
 /-- **分枝の議論が要らないことの核**: `(r : ℂ)^2 = -(γ_2(θ̃_μ) γ_2(-θ̃_μ))` が**無条件**に成り立つ。
 
 008 章では `t^2 = γ_2(θ_μ)γ_2(-θ_μ)` を満たす `t` を仮定として受け取るため
@@ -433,18 +430,6 @@ noncomputable def checkPsiDag (K : IsingConst) (M : ℕ) (μ : ℤ) : TensorPow 
 `Ž_μ` の係数は人手の定義式どおり `checkPPlus`（`r_ℂ/d`）で、`ψ̌_μ^†` の係数 `checkP` の符号を反転したものとしては定義しない。 -/
 noncomputable def checkPsi (K : IsingConst) (M : ℕ) (μ : ℤ) : TensorPow M :=
   checkPPlus K M μ • checkZ M μ + checkQ M • checkY M μ
-
-/-- 人手の「すなわち」の明示式との一致（`ψ̌^†` 側）。 -/
-theorem checkPsiDag_eq (K : IsingConst) (M : ℕ) (μ : ℤ) :
-    checkPsiDag K M μ
-      = (-((checkR K M μ : ℝ) : ℂ) / (2 * sqrtM M * gamma2 K (-thetaTilde M μ)))
-          • checkZ M μ + (1 / (2 * sqrtM M)) • checkY M μ := rfl
-
-/-- 人手の「すなわち」の明示式との一致（`ψ̌` 側）。定義が人手の式そのものなので `rfl` である。 -/
-theorem checkPsi_eq (K : IsingConst) (M : ℕ) (μ : ℤ) :
-    checkPsi K M μ
-      = (((checkR K M μ : ℝ) : ℂ) / (2 * sqrtM M * gamma2 K (-thetaTilde M μ)))
-          • checkZ M μ + (1 / (2 * sqrtM M)) • checkY M μ := rfl
 
 /-- `ψ̌_μ` の `Ž_μ` の係数は `ψ̌_μ^†` の係数の符号反転である: `r_ℂ/d = -((-(r_ℂ))/d)`。
 

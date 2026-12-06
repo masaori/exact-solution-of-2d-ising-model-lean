@@ -33,7 +33,6 @@
 | `Ising2D.sqrt_normSq_mk_eq_sqrt_sq_add_sq` | `√(normSq (x, y)) = √(x^2 + y^2)`（`checkR` の表し方で読んだ `abs_basic_properties` (1)） | `abs_basic_properties` (1) |
 | `Ising2D.sqrtM` / `sqrtM_ne_zero` / `sqrtM_sq` | `√M`（`M ∈ ℕ`）を ℂ の元として、`M ≠ 0` なら `s = (√M, 0) ≠ (0, 0)`（`√M > 0` は `inclusion_zz_to_rr_of_positive_is_at_least_one` と `sqrt_of_positive_real_is_positive`、続けて第 1 成分の比較）、`(√M)^2 = M` | `def_check_fermi` の係数の分母（分母 `u`・`d` が `ℂ^×` に属することは `diagonalization_check_P_D` Step 1） |
 | `Ising2D.checkPsiDag` / `Ising2D.checkPsi` | `ψ̌_μ^†`, `ψ̌_μ` | **`def_check_fermi`** |
-| `Ising2D.checkPsiDag_eq` / `checkPsi_eq` | 原文の「すなわち」の明示式との一致（`ψ̌_μ` の `Ž_μ` の係数は人手どおり `checkPPlus = r_ℂ/d` で、どちらも `rfl`） | 同（検算） |
 | `Ising2D.checkPPlus_eq_neg_checkP` / `checkPsi_eq_neg_checkP_of_necSuf`（導出） | `r_ℂ/d = -((-(r_ℂ))/d)`（`def_complex_quotient`・`double_negation_in_cc`・`negation_times_complex_is_negation_of_product_in_cc` を 1 段ずつ引く 6 行の `calc`）と、それを当てた `ψ̌_μ = (-p_μ) Ž_μ + q Y̌_μ` | `check_number_operator_is_hermitian` (3) の準備 (e)（`r_ℂ/d_ν = -α_ν` の 5 行。(3) の鎖の 6 行目が右辺から左辺へ引く）、`anticommutator_of_check_psi` の必要十分版への受け渡し |
 | `Ising2D.checkP_mul_checkP_conj` | `p_μ p_{M+1-μ} = -1/(4M)` | `anticommutator_of_check_psi` Step 1 |
 | `Ising2D.checkQ_mul_checkQ` | `q^2 = 1/(4M)` | 同 |
@@ -70,7 +69,6 @@
 | `Ising2D.TConj_one_apply`（`ClaimVPlusEqCCheckVprime.lean`） | `T_1 = id` | 補助（原文は暗黙） |
 | `Ising2D.commute_of_TConj_eq` | `W := v^{-1}u` はすべての元と可換 | `V_plus_eq_c_check_Vprime` Step 1・2 |
 | `Ising2D.exists_smul_of_TConj_eq` | 共役が一致する 2 つの可逆元は `0` でないスカラー倍を除いて等しい | **`V_plus_eq_c_check_Vprime`** |
-| `Ising2D.VPlus_eq_smul_checkVprime` | `∃ c ≠ 0, V^{(+)} = c V̌'`（**本章の結論**） | 同 |
 | `Ising2D.NecSuf.lie_creAnn_cre` / `lie_creAnn_ann` | `[d a, c] = δ d`, `[d a, b] = -(δ a)`（**必要十分版**） | `action_of_T_check_Vprime_on_check_psi` Step 1, 1' |
 | `Ising2D.NecSuf.carHam` / `lie_carHam_cre` / `lie_carHam_ann` | `[Σ g_ν (d_ν e_{σν} - κ), d_μ] = g_μ d_μ` ほか（**必要十分版**） | 同 準備 5 と Step 2, 2' |
 | `Ising2D.NecSuf.cosh_add_sinh_eq_exp` | `cosh c + sinh c = e^c` | 補助 |
