@@ -11,12 +11,12 @@
 `check_number_operator_idempotent` の `cre_add_self_eq_zero`・`cre_sq`・`ann_add_self_eq_zero`・`ann_sq`（(1)）、
 `cre_ann_add_ann_cre_eq_one`・`ann_mul_cre`（(2)）、`nOp_sq`・`nOp_mul_self`（(3)）と、`check_number_operators_commute` の
 `mul_nOp_of_anticommute`・`commute_cre_nOp`・`commute_ann_nOp`・`nOp_mul_nOp_of_ne` は、人手の鎖と 1 対 1 の具体版である。
-同じ主張を必要十分版の特殊化として得たものを `*_of_necSuf` の名前で並べて置く。
+同じ主張を必要十分版の特殊化として得たものは `DefinitionCheckNumberOperatorFromNecSuf.lean` の `*_of_necSuf` である。
 
 ## 章 009 との関係（本章の要点）
 
 章 009 の `n_μ = ψ_μ^† ψ_{-μ}` と本章の `ň_μ = ψ̌_μ^† ψ̌_{M+1-μ}` は、どちらも本文どおりに定義し、
-**同じ必要十分版 `NecSuf.numPaired` に等しい**（本章の側は導出 `nOp_eq_numPaired_of_necSuf`）。違いは
+**同じ必要十分版 `NecSuf.numPaired` に等しい**（本章の側は導出 `nOp_eq_numPaired_of_necSuf`（`DefinitionCheckNumberOperatorFromNecSuf.lean`））。違いは
 「対をなす添字を与える単射 `σ`」だけで、章 009 では `σ(μ) = -μ`、
 本章では `σ(μ) = M+1-μ` である（`Ising2D/NecSuf/PairedFermion.lean` 冒頭）。
 
@@ -41,10 +41,8 @@
   `[ψ̌_μ, ψ̌_ν]_+ = 0`.
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionCheckIndexSet
-import Ising2D.NecSuf.PairedFermion
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionIntegerDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimIntegerNegationOfSumIsSumOfNegations
-import Ising2D.NecSuf.NumberOperator
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
@@ -148,7 +146,7 @@ theorem conjIdx_injective (M : ℕ) : Function.Injective (conjIdx M) :=
 
 /-- `Mat(2^M, ℂ)` の `x` について `x + x = 0` なら `x = 0`（人手 `matrix_sum_with_itself_zero_implies_zero` の `Mat(2^M, ℂ)` の場合）。
 必要十分版 `NecSuf.sq_eq_zero_of_acomm_self`・`NecSuf.num_mul_num` が、環の公理と反交換関係のほかに仮定する唯一の性質で、
-導出の `*_of_necSuf` はこれを渡す。 -/
+導出の `*_of_necSuf`（`DefinitionCheckNumberOperatorFromNecSuf.lean`）はこれを渡す。 -/
 theorem tensorPow_two_torsion_free {M : ℕ} (x : TensorPow M) (h : x + x = 0) : x = 0 :=
   eq_zero_of_add_self_eq_zero_tensorPow x h
 
@@ -191,10 +189,6 @@ theorem nOp_def (i : CheckIdx M) : F.nOp i = F.cre i * F.ann i := rfl
 
 /-- `ň_μ` を原文の記法のまま書いたもの。 -/
 theorem nOp_eq (i : CheckIdx M) : F.nOp i = F.psiDag i.1 * F.psi ((M : ℤ) + 1 - i.1) := rfl
-
-/-- `ň_μ` が必要十分版 `NecSuf.numPaired`（対合 `σ` で対をなす個数演算子）の特殊化であること。 -/
-theorem nOp_eq_numPaired_of_necSuf (i : CheckIdx M) :
-    F.nOp i = NecSuf.numPaired F.cre F.annRaw (conjIdx M) i := rfl
 
 /-! ## 正準反交換関係（原文 `anticommutator_of_check_psi` の `𝓜̌` への制限） -/
 
@@ -271,18 +265,6 @@ theorem ann_mul_cre (i : CheckIdx M) : F.ann i * F.cre i = 1 - F.nOp i :=
                                                             -- `matrix_summand_from_sum_equation` と直前の鎖
     _ = 1 - F.nOp i := rfl                                  -- `ň_μ` の定義（`def_check_number_operator`）
 
-/-- `cre_sq` を必要十分版 `NecSuf.sq_eq_zero_of_acomm_self` の特殊化として得る。 -/
-theorem cre_sq_of_necSuf (i : CheckIdx M) : F.cre i * F.cre i = 0 :=
-  NecSuf.sq_eq_zero_of_acomm_self tensorPow_two_torsion_free (F.acomm_cre_cre i i)
-
-/-- `ann_sq` を必要十分版 `NecSuf.sq_eq_zero_of_acomm_self` の特殊化として得る。 -/
-theorem ann_sq_of_necSuf (i : CheckIdx M) : F.ann i * F.ann i = 0 :=
-  NecSuf.sq_eq_zero_of_acomm_self tensorPow_two_torsion_free (F.acomm_ann_ann i i)
-
-/-- `ann_mul_cre` を必要十分版 `NecSuf.ann_mul_cre` の特殊化として得る。 -/
-theorem ann_mul_cre_of_necSuf (i : CheckIdx M) : F.ann i * F.cre i = 1 - F.nOp i :=
-  NecSuf.ann_mul_cre F.cre F.ann i (F.acomm_cre_ann_self i)
-
 /-- **原文 `check_number_operator_idempotent` (3)** の鎖のうち、`ň_μň_μ` から `ň_μ` までの 19 行と 1 対 1 に書く。
 冪を積へ運ぶ先頭の 4 行は `nOp_sq`。 -/
 theorem nOp_mul_self (i : CheckIdx M) : F.nOp i * F.nOp i = F.nOp i :=
@@ -338,11 +320,6 @@ theorem nOp_sq (i : CheckIdx M) : F.nOp i ^ 2 = F.nOp i :=
     _ = F.nOp i * F.nOp i := by rw [identity_matrix_mul_tensorPow]
                                                         -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = F.nOp i := F.nOp_mul_self i                     -- 続く 19 行（`nOp_mul_self`）
-
-/-- `nOp_mul_self` を必要十分版 `NecSuf.num_mul_num` の特殊化として得る。 -/
-theorem nOp_mul_self_of_necSuf (i : CheckIdx M) : F.nOp i * F.nOp i = F.nOp i :=
-  NecSuf.num_mul_num F.cre F.ann i tensorPow_two_torsion_free
-    (F.acomm_cre_cre i i) (F.acomm_ann_ann i i) (F.acomm_cre_ann_self i)
 
 /-! ## 原文 `check_number_operators_commute` -/
 
@@ -469,33 +446,6 @@ theorem commute_nOp_nOp (i j : CheckIdx M) : Commute (F.nOp i) (F.nOp j) := by
   by_cases hij : i = j
   · subst hij; exact Commute.refl _
   · exact F.nOp_mul_nOp_of_ne hij
-
-/-- `commute_cre_nOp` を必要十分版 `NecSuf.commute_cre_num` の特殊化として得る。 -/
-theorem commute_cre_nOp_of_necSuf {i j : CheckIdx M} (hij : i ≠ j) :
-    F.cre i * F.nOp j = F.nOp j * F.cre i :=
-  NecSuf.commute_cre_num F.cre F.ann (F.acomm_cre_cre i j)
-    (by have := F.acomm_cre_ann i j; rwa [if_neg hij] at this)
-
-/-- `commute_ann_nOp` を必要十分版 `NecSuf.commute_ann_num` の特殊化として得る。 -/
-theorem commute_ann_nOp_of_necSuf {i j : CheckIdx M} (hij : i ≠ j) :
-    F.ann i * F.nOp j = F.nOp j * F.ann i :=
-  NecSuf.commute_ann_num F.cre F.ann
-    (by
-      have := F.acomm_cre_ann j i
-      rw [if_neg (Ne.symm hij)] at this
-      linear_combination (norm := noncomm_ring) this)
-    (F.acomm_ann_ann i j)
-
-/-- `nOp_mul_nOp_of_ne` を必要十分版 `NecSuf.commute_num_num` の特殊化として得る。 -/
-theorem nOp_mul_nOp_of_ne_of_necSuf {i j : CheckIdx M} (hij : i ≠ j) :
-    F.nOp i * F.nOp j = F.nOp j * F.nOp i :=
-  NecSuf.commute_num_num F.cre F.ann (F.acomm_cre_cre i j)
-    (by have := F.acomm_cre_ann i j; rwa [if_neg hij] at this)
-    (by
-      have := F.acomm_cre_ann j i
-      rw [if_neg (Ne.symm hij)] at this
-      linear_combination (norm := noncomm_ring) this)
-    (F.acomm_ann_ann i j)
 
 end CheckFermiSetup
 
