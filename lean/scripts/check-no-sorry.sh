@@ -1979,6 +1979,8 @@ targets=(
   "Ising2D.NecSuf.finProdLeft_eq_omitting_mul"
   Ising2D.binaryWordMatrixSum_mul
   Ising2D.binaryWordMatrixSum_eq_binWordSum
+  Ising2D.binaryWordMatrixSum_tensorPow_eq_binWordSum
+  Ising2D.mul_binaryWordMatrixSum_tensorPow
   Ising2D.binaryWordComplexSum_eq_binWordSum
   Ising2D.binaryWordRealSum_eq_binWordSum
   Ising2D.real_inclusion_add
@@ -2791,6 +2793,8 @@ targets=(
   Ising2D.CheckFermi.finsetOfWord_bijective
   Ising2D.CheckFermi.sum_Qproj_eq_binWordSum
   Ising2D.CheckFermi.binWordSum_Qproj
+  Ising2D.CheckFermi.binWordSum_Qproj_of_necSuf
+  Ising2D.CheckFermi.cre_mul_omittingDefFactor_of_necSuf
   Ising2D.CheckFermi.epsilon_eq_parityProd_succ
   Ising2D.CheckFermi.neg_one_pow_mul_self_of_necSuf
   Ising2D.CheckFermi.epsilon_mul_Qproj_eq_smul_parityProd_mul_of_necSuf

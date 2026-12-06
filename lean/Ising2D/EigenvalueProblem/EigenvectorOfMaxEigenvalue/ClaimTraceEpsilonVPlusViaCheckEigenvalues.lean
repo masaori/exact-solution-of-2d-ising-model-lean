@@ -158,7 +158,9 @@ theorem trace_epsilon_mul_V_step1 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusD
       = (epsilon (r + 1) * D.V * 1).trace := by rw [mul_identity_matrix_tensorPow]
                                                         -- `identity_matrix_is_right_unit_of_mat_mult`（`A → εV^{(+)}`）を右辺から左辺へ
     _ = (epsilon (r + 1) * D.V * NecSuf.binWordSum r (fun ε => F.Qproj (CheckFermi.finsetOfWord ε))).trace := by
-        rw [CheckFermi.binWordSum_Qproj F]              -- `check_joint_eigenspace_decomposition` (2) を右辺から左辺へ
+        rw [← binaryWordMatrixSum_tensorPow_eq_binWordSum, CheckFermi.binWordSum_Qproj F]
+                                                        -- `check_joint_eigenspace_decomposition` (2) を右辺から左辺へ
+                                                        -- （その主張の和 `binaryWordMatrixSum_tensorPow` を `NecSuf.binWordSum` へ付け替える運ぶ段を含む）
     _ = (NecSuf.binWordSum r (fun ε => epsilon (r + 1) * D.V * F.Qproj (CheckFermi.finsetOfWord ε))).trace := by
         rw [mul_binWordSum_tensorPow]                   -- `sum_over_binary_words_distributes_in_right_factor`
                                                         -- （`C → εV^{(+)}`、`X_ε → Q̌_ε`）

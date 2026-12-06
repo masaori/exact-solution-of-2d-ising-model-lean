@@ -12,6 +12,7 @@
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWords
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSumFromNecSuf
 import Ising2D.NecSuf.BinaryWordSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowExpansionOfFiniteProductOfTwoTermSums
 
 namespace Ising2D
 
@@ -21,6 +22,13 @@ theorem binaryWordMatrixSum_eq_binWordSum {m n : ℕ} :
   | 0, _ => rfl
   | r + 1, B => by
     rw [binaryWordMatrixSum_succ, NecSuf.binWordSum_succ, binaryWordMatrixSum_eq_binWordSum r]
+
+/-- 具体版の和 `binaryWordMatrixSum_tensorPow`（`Mat(2^M, ℂ)`）は、必要十分版 `NecSuf.binWordSum` の `α := TensorPow M` の場合である（2 つの節が一致する）。 -/
+theorem binaryWordMatrixSum_tensorPow_eq_binWordSum {M : ℕ} :
+    ∀ (r : ℕ) (B : (Fin (r + 1) → Fin 2) → TensorPow M), binaryWordMatrixSum_tensorPow r B = NecSuf.binWordSum r B
+  | 0, _ => rfl
+  | r + 1, B => by
+    rw [binaryWordMatrixSum_succ_tensorPow, NecSuf.binWordSum_succ, binaryWordMatrixSum_tensorPow_eq_binWordSum r]
 
 /-- 具体版の複素数の和 `binaryWordComplexSum` は、必要十分版 `NecSuf.binWordSum` の `α := ℂ` の場合である（2 つの節が一致する）。 -/
 theorem binaryWordComplexSum_eq_binWordSum :
