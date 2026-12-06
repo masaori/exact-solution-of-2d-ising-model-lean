@@ -31,7 +31,7 @@ Step 3 の鎖は `nOp_mul_projFactor_comm_step3`・`nOp_mul_Qproj_common_step3`�
 Lean の他の章は (3) を係数の形 `ň_νQ̌_ε = (if ν ∈ T then 1 else 0) • Q̌_ε`（`nOp_mul_Qproj`・`Qproj_mul_nOp`。`nOp_mul_projFactor_step3`・
 `nOp_mul_Qproj_step3`・`Qproj_mul_nOp_step3` も同じ形）で引くので、二つの場合をまとめたこの形も置く（人手の行ではない）。
 もとの (5)（`ℂ^{2^M}` の直和分解）と Step 5 は本文から参照用ノートへ退避したので、その具体版は
-`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimDirectSumAndDiagonalization.lean` に置く。
+`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimDirectSumAndDiagonalizationFromNecSuf.lean` に置く。
 
 ## 章 009 との違い（本章の要点）
 

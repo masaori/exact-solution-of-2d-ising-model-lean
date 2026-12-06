@@ -1,5 +1,5 @@
 /-
-# 同時固有空間分解の直和形と `V̌'`・`V^{(+)}` の対角化可能性（具体版。本文から参照用ノートへ退避した主張の形式化の記録）
+# 同時固有空間分解の直和形と `V̌'`・`V^{(+)}` の対角化可能性（導出。本文から参照用ノートへ退避した主張の形式化の記録）
 
 **本文には採用しなかった。** 次の主張は、本文から参照用ノート
 `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した
@@ -11,7 +11,8 @@
 - `eigenvalues_of_V_plus` の (1) の「`V^{(+)}` は対角化可能」と、
   (2) の「`Λ̌_ε > 0`」「固有値はどれも正の実数 `Λ̌_ε` を `ℂ` へ移した元」
 
-このファイルはその形式化の記録として残す。
+このファイルはその形式化の記録として残す。宣言はどれも必要十分版の和 `NecSuf.binWordSum` とその導出の補題で述べ、
+必要十分版の特殊化なので、導出のファイル（`*FromNecSuf.lean`）として置く。
 
 **必要十分版**は `Ising2D/NecSuf/JointEigenspaceDecomposition.lean`。
 章 009（導出 `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimDirectSumAndDiagonalizationOfVFromNecSuf.lean`）と
@@ -36,6 +37,11 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlus
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimEveryEigenvalueOfVPlusIsCheckLambda
 import Ising2D.NecSuf.JointEigenspaceDecomposition
+import Ising2D.NecSuf.BinaryWordSumAsFinsetSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWordsFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProductFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroMatrixIsRightZeroOfMatMultFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroMatrixProductAndSumEquationsFromNecSuf
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.TheoremMaxEigenvalueSimple
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
