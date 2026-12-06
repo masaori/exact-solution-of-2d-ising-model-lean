@@ -1,19 +1,16 @@
 /-
 # 部分空間・基底・次元・直和の具体版を必要十分版から導く
 
-具体版 `SubspacesBasesAndDimension.lean`・`ClaimNonzeroElementsOfImagesOfCheckQFormBasis.lean` の各宣言を、必要十分版
-`Ising2D/NecSuf/SubspacesBasesAndDimension.lean`・`Ising2D/NecSuf/NonzeroElementsOfImagesOfProjectionsFormBasis.lean` の
+具体版 `SubspacesBasesAndDimension.lean` の各宣言を、必要十分版
+`Ising2D/NecSuf/SubspacesBasesAndDimension.lean` の
 `K := ℂ`、`V := Matrix ι κ ℂ`（数ベクトルは `Matrix ι (Fin 1) ℂ`）の特殊化として得る（README 4 節の要件 4）。
 
 - 定義は、具体版と必要十分版が同じ式なので `Iff.rfl`（部分空間は構造体の欄の入れ替え）で一致する。
 - 人手の `x ↦ Qx` は、必要十分版の線型写像 `f` に `matMulLeftLinear Q` を渡す。
-- `nonzero_elements_of_images_of_check_Q_form_basis` は、必要十分版の自己準同型の族 `Pr` に `x ↦ Q̌_ε x` を渡し、
-  全体を張る族に行列単位の族（`matrix_units_form_basis`）を渡す。
 -/
-import Ising2D.MathematicalTools.SubspacesBasesAndDimension.ClaimNonzeroElementsOfImagesOfCheckQFormBasis
+import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWordsFromNecSuf
 import Ising2D.NecSuf.SubspacesBasesAndDimension
-import Ising2D.NecSuf.NonzeroElementsOfImagesOfProjectionsFormBasis
 
 namespace Ising2D
 
@@ -38,9 +35,6 @@ theorem matLinIndep_iff_necSuf {p : ℕ} (u : Fin p → Matrix ι κ ℂ) :
 
 theorem matIsBasis_iff_necSuf (U : Set (Matrix ι κ ℂ)) {p : ℕ} (u : Fin p → Matrix ι κ ℂ) :
     MatIsBasis U u ↔ NecSuf.FamIsBasis ℂ U u := Iff.rfl
-
-theorem matIsBasisIndexed_iff_necSuf (U : Set (Matrix ι κ ℂ)) {α : Type*} [Fintype α] (u : α → Matrix ι κ ℂ) :
-    MatIsBasisIndexed U u ↔ NecSuf.FamIsBasisIndexed ℂ U u := Iff.rfl
 
 theorem isDirectSumOfTwoMat_iff_necSuf (Vs U W : Set (Matrix ι κ ℂ)) :
     IsDirectSumOfTwoMat Vs U W ↔ NecSuf.IsDirectSumOfTwo Vs U W := Iff.rfl
@@ -151,38 +145,5 @@ theorem matrix_of_basis_columns_has_inverse_of_necSuf {n : Type*} [Fintype n] [D
     ∃ P' : Matrix (Fin N) n ℂ,
       P' * Matrix.of (fun i j => v j i 0) = 1 ∧ Matrix.of (fun i j => v j i 0) * P' = 1 :=
   NecSuf.matrix_of_basis_columns_has_inverse v hv
-
-/-- 列ベクトルの空間 `Matrix ι (Fin 1) ℂ` の行列単位を、元の個数が `N` の添字で並べる全単射（`π(t) := (t,1)`）。 -/
-noncomputable def columnUnitEquiv {ι : Type*} [Fintype ι] [DecidableEq ι] {N : ℕ} (hN : Fintype.card ι = N) : Fin N ≃ ι × Fin 1 where
-  toFun t := ((Fintype.equivFinOfCardEq hN).symm t, 0)
-  invFun x := Fintype.equivFinOfCardEq hN x.1
-  left_inv t := by simp
-  right_inv x := Prod.ext (by simp) (Subsingleton.elim _ _)
-
-theorem linearly_independent_family_of_n_vectors_is_basis_of_necSuf {ι : Type*} [Fintype ι] [DecidableEq ι] {N : ℕ}
-    (hN : Fintype.card ι = N) (v : Fin N → Matrix ι (Fin 1) ℂ) (hv : MatLinIndep v) : MatIsBasis Set.univ v :=
-  NecSuf.linearly_independent_family_of_n_vectors_is_basis _
-    (fun A => (matrix_units_form_basis (columnUnitEquiv hN)).1.2 A trivial) v hv
-
-namespace CheckFermiSetup
-
-variable {M : ℕ} (F : CheckFermiSetup M)
-
-theorem nonzero_elements_of_images_of_check_Q_form_basis_of_necSuf
-    (q : Finset (CheckIdx M) → Matrix (Conf M) (Fin 1) ℂ) (hq : ∀ T, ∃ x, q T = F.Qproj T * x)
-    (hq0 : ∀ T, q T ≠ 0) (π : Fin (Fintype.card (Finset (CheckIdx M))) ≃ Finset (CheckIdx M)) :
-    MatIsBasis Set.univ (q ∘ π) ∧ MatIsBasisIndexed Set.univ q := by
-  let Pr : Finset (CheckIdx M) → Module.End ℂ (Matrix (Conf M) (Fin 1) ℂ) := fun T => matMulLeftLinear (F.Qproj T)
-  have hne : ∀ T T', T ≠ T' → Pr T' * Pr T = 0 := fun T T' h => LinearMap.ext fun x => by
-    show F.Qproj T' * (F.Qproj T * x) = 0
-    rw [← Matrix.mul_assoc, F.Qproj_mul_Qproj_of_ne h.symm, Matrix.zero_mul]
-  have hsq : ∀ T, Pr T ^ 2 = Pr T := fun T => LinearMap.ext fun x => by
-    rw [pow_two, Module.End.mul_apply]
-    show F.Qproj T * (F.Qproj T * x) = F.Qproj T * x
-    rw [← Matrix.mul_assoc, F.Qproj_mul_self T]
-  exact NecSuf.nonzero_elements_of_images_of_projections_form_basis Pr hne hsq q hq hq0 _
-    (fun A => (matrix_units_form_basis (columnUnitEquiv (card_conf_eq_card_finset_checkIdx (M := M)))).1.2 A trivial) π
-
-end CheckFermiSetup
 
 end Ising2D

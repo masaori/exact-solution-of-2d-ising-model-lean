@@ -4,7 +4,7 @@
 具体版 `RealMatrixBilinearFormAndNorm.lean` の `Ising2D.vecNormSq` と、必要十分版
 `Ising2D/NecSuf/RealVectorSquaredNorm.lean` の `NecSuf.vecNormSq'` は、同じ式 `x ⬝ᵥ x` で定義した同じ値である
 （対応する人手の項目は無い補助の定義）。具体版の `Ising2D.vecNorm` と必要十分版 `Ising2D/NecSuf/RealVectorNorm.lean` の
-`NecSuf.vecNorm'` も、同じ式 `√(x ⬝ᵥ x)` で定義した同じ値である。具体版 `mulVec_dotProduct_selfadjoint` は、
+`NecSuf.vecNorm'` も、同じ式 `√(x ⬝ᵥ x)` で定義した同じ値である。具体版 `mulVec_dotProduct_selfadjoint`（`RoutesNotAdopted/MinusSector/ClaimRayleighSupSectorDecomposition.lean`）は、
 係数を可換半環へ上げた必要十分版 `NecSuf.mulVec_dotProduct_selfadjoint'`（`NecSuf/RayleighSupAndSectorRayleighSup.lean`）の係数を `ℝ` にしたものである。必要十分版の主張（`NecSuf.vecNormSq_absVec` など）から具体版を導くときは、
 この一致で具体版の `vecNormSq` へ読み替える。
 
@@ -38,6 +38,15 @@ theorem vecNorm_eq_vecNorm_necSuf (x : n → ℝ) : vecNorm x = NecSuf.vecNorm' 
 theorem mulVec_dotProduct_selfadjoint_of_necSuf {A : Matrix n n ℝ} (hA : A.IsSymm) (x y : n → ℝ) :
     x ⬝ᵥ A *ᵥ y = (A *ᵥ x) ⬝ᵥ y :=
   NecSuf.mulVec_dotProduct_selfadjoint' hA x y
+
+/-- 対称行列に対する `xᵀ A y = yᵀ A x`。 -/
+theorem dotProduct_mulVec_comm {n : Type*} [Fintype n] {A : Matrix n n ℝ} (hA : A.IsSymm) (x y : n → ℝ) :
+    x ⬝ᵥ A *ᵥ y = y ⬝ᵥ A *ᵥ x := by
+  have hAt : Aᵀ = A := hA.eq
+  have hvm : x ᵥ* A = A *ᵥ x := by
+    conv_lhs => rw [← hAt]
+    exact Matrix.vecMul_transpose A x
+  rw [Matrix.dotProduct_mulVec, hvm, dotProduct_comm]
 
 /-! ## 実行列が定める双線型形式 -/
 

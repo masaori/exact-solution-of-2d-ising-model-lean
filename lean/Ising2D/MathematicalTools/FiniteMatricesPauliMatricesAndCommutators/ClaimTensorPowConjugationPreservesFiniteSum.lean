@@ -6,42 +6,36 @@
 `Mat(n, ℂ)`（添字 `Fin n`）の場合の具体版は `ClaimMatrixConjugationPreservesSums.lean` の `conj_finite_sum_of_matrices`。
 
 **必要十分版**: `Ising2D/NecSuf/MatrixConjugationSum.lean` の `NecSuf.conj_finite_sum_matrix'`。
-この具体版をその特殊化として得るのは `ClaimMatrixConjugationPreservesSumsFromNecSuf.lean` の `conj_finite_sum_tensorPow_of_necSuf`。
+`TensorPow M` の場合をその特殊化として述べるのは `ClaimMatrixConjugationPreservesSumsFromNecSuf.lean` の `conj_finite_sum_tensorPow_of_necSuf`。
 
 ## 人手証明との対応
 
-* 人手の正則な `B` とその逆行列 `B^{-1}` は、行列 `B`・`Binv : TensorPow M` で受ける。帰納法の鎖は `B^{-1}` と `B` の積を使わないので、
-  逆行列の等式の仮定は置かない（本文の主張はこの主張に `Binv → B^{-1}` を入れたものである）。
-  単元 `(TensorPow M)ˣ` と `Conjugation.T` で書かない理由は `ClaimTensorPowConjugationPreservesSum.lean` と同じである。
-* 人手の `T_B(A) := (BA)B^{-1}` は Lean の `B * A * Binv` で、主張の両辺は `T_B` を定義どおりに開いた形で書く。
-* 帰納法は、Lean では `r + 1` 項の和（`Fin (r + 1)` の上の和）について `r` の帰納法で書く。人手の `r ∈ ℤ_{≥1}` が Lean の `r + 1` に当たる。
-  `def_finite_sum_of_matrices` の 2 つの式は `Fin.sum_univ_one`・`Fin.sum_univ_castSucc` で出す。
-  `r = 1` の 2 行 ↔ `| 0` の `calc` の 2 段、帰納法の段の 4 行 ↔ `| r + 1` の `calc` の 4 段
-  （`mat_conj` の和を保つことは `Mat(2^M, ℂ)` の具体版 `conj_add_tensorPow`（`ClaimTensorPowConjugationPreservesSum.lean`））。
+* 人手の正則な `B` とその逆行列 `B^{-1}` の受け方、`T_B(A) := (BA)B^{-1}` の書き方は `ClaimTensorPowConjugationPreservesSum.lean` と同じである。
+  人手の `r ∈ ℤ_{≥1}` が Lean の `r + 1` に当たる。
+* 本文の主張は任意の `n` の `Mat(n, ℂ)` について述べてあり、ここはその `n → 2^M` の場合である。両辺を番号で読んだ行列にし、
+  `T_B` を番号で読むこと（`numberedMatrix_conj_tensorPow`）・有限和を番号で読むこと（`numberedMatrix_finite_sum`（`def_finite_sum_of_matrices`））と
+  入れ替えて、添字 `Fin n` の行列の具体版 `conj_finite_sum_of_matrices`（人手の帰納法の 2 つの鎖と 1 対 1）を引く。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesSum
 
 namespace Ising2D
 
-/-- **`matrix_conjugation_preserves_finite_sum`**（`Mat(2^M, ℂ)`）: `T_B(Σ_{j=1}^{r+1} X_j) = Σ_{j=1}^{r+1} T_B(X_j)`
-（`T_B(X) = (BX)B^{-1}` を開いた形。`Binv` は `B^{-1}`。人手の `r` は Lean の `r + 1`）。`r` についての帰納法。 -/
-theorem conj_finite_sum_tensorPow {M : ℕ} (B Binv : TensorPow M) :
-    ∀ (r : ℕ) (X : Fin (r + 1) → TensorPow M),
-      B * (∑ j, X j) * Binv = ∑ j, B * X j * Binv
-  | 0, X =>
-    calc B * (∑ j : Fin 1, X j) * Binv
-        = B * X 0 * Binv := by rw [Fin.sum_univ_one]                         -- `def_finite_sum_of_matrices`
-      _ = ∑ j : Fin 1, B * X j * Binv := (Fin.sum_univ_one (fun j => B * X j * Binv)).symm
-                                                                              -- `def_finite_sum_of_matrices`（項 `T_B(X_j)`）
-  | r + 1, X =>
-    calc B * (∑ j : Fin (r + 2), X j) * Binv
-        = B * ((∑ j : Fin (r + 1), X j.castSucc) + X (Fin.last _)) * Binv := by
-          rw [Fin.sum_univ_castSucc]                                          -- `def_finite_sum_of_matrices`
-      _ = B * (∑ j : Fin (r + 1), X j.castSucc) * Binv + B * X (Fin.last _) * Binv :=
-          conj_add_tensorPow _ _ _ _                                          -- `mat_conj` の和を保つこと
-      _ = (∑ j : Fin (r + 1), B * X j.castSucc * Binv) + B * X (Fin.last _) * Binv := by
-          rw [conj_finite_sum_tensorPow B Binv r (fun j => X j.castSucc)]     -- 帰納法の仮定
-      _ = ∑ j : Fin (r + 2), B * X j * Binv :=
-          (Fin.sum_univ_castSucc (fun j => B * X j * Binv)).symm             -- `def_finite_sum_of_matrices`（項 `T_B(X_j)`）
+/-- **`matrix_conjugation_preserves_finite_sum`**（`Mat(2^M, ℂ)`）: 正則な `B`（`B^{-1}` は `Binv`）について
+`T_B(Σ_{j=1}^{r+1} X_j) = Σ_{j=1}^{r+1} T_B(X_j)`（`T_B(X) = (BX)B^{-1}` を開いた形。人手の `r` は Lean の `r + 1`）。
+添字 `Fin n` の行列の具体版 `conj_finite_sum_of_matrices` を番号で読んだ行列に引く（`n → 2^M`）。 -/
+theorem conj_finite_sum_tensorPow {M : ℕ} (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv * B = 1)
+    (r : ℕ) (X : Fin (r + 1) → TensorPow M) :
+    B * (∑ j, X j) * Binv = ∑ j, B * X j * Binv := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  obtain ⟨U, hU⟩ := numberedMatrix_conj_tensorPow hord hσ B Binv hB hB'
+  apply numberedMatrix_injective hord hσ                                       -- `def_complex_matrices`
+  calc numberedMatrix σ (B * (∑ j, X j) * Binv)
+      = Conjugation.T U (∑ j, numberedMatrix σ (X j)) := by
+        rw [hU, numberedMatrix_finite_sum]                                     -- `T_B` を番号で読む, `def_finite_sum_of_matrices`
+    _ = ∑ j, Conjugation.T U (numberedMatrix σ (X j)) :=
+        conj_finite_sum_of_matrices U r _                                      -- `matrix_conjugation_preserves_finite_sum`
+    _ = numberedMatrix σ (∑ j, B * X j * Binv) := by
+        rw [numberedMatrix_finite_sum]
+        simp only [hU]                                                         -- `def_finite_sum_of_matrices`, `T_B` を番号で読む
 
 end Ising2D

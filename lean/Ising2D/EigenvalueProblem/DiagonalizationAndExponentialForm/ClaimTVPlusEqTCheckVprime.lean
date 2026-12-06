@@ -36,17 +36,17 @@ theorem TConj_eq_of_eq_on_checkZY (hM : M ≠ 0) (u v : (TensorPow M)ˣ)
   let E : Set (TensorPow M) := {x | TConj u x = TConj v x}
   have hone (w : (TensorPow M)ˣ) : TConj w 1 = 1 := by
     exact Conjugation.conj_one_tensorPow (w : TensorPow M)
-      (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) (Units.mul_inv w)
+      (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) (Units.mul_inv w) (Units.inv_mul w)
   have hadd (w : (TensorPow M)ˣ) (a b : TensorPow M) :
       TConj w (a + b) = TConj w a + TConj w b :=
-    conj_add_tensorPow (w : TensorPow M) (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) a b
+    conj_add_tensorPow (w : TensorPow M) (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) (Units.mul_inv w) (Units.inv_mul w) a b
   have hsmul (w : (TensorPow M)ˣ) (c : ℂ) (a : TensorPow M) :
       TConj w (c • a) = c • TConj w a :=
-    conj_smul_tensorPow (w : TensorPow M) (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) c a
+    conj_smul_tensorPow (w : TensorPow M) (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) (Units.mul_inv w) (Units.inv_mul w) c a
   have hmul (w : (TensorPow M)ˣ) (a b : TensorPow M) :
       TConj w (a * b) = TConj w a * TConj w b := by
     exact Conjugation.conj_mul_tensorPow (w : TensorPow M)
-      (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) (Units.inv_mul w) a b
+      (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) (Units.mul_inv w) (Units.inv_mul w) a b
   have hE : MatrixClosed M E := {
     containsOne := by
       change TConj u 1 = TConj v 1

@@ -7,13 +7,16 @@
 必要十分版 `Ising2D/NecSuf/ContinuityOfProductsAndScalarMultiples.lean` の、行列の集合 `Matrix (Fin n) (Fin n) ℂ` と
 Frobenius ノルム（`def_matrix_norm` の行列ノルムと値が一致する）の特殊化として得る。
 
-`TensorPow M`（添字 `Conf M`）の系も同じ必要十分版の特殊化として置く。具体版は添字が `Fin n` の行列について述べてあり、
-`Conf M` の行列には当てはまらないためである。人手の `eigenvalues_of_check_Vprime` Step 3・Step 3' の極限の鎖は
-`n → 2^{M_col}` としてこれらの主張を引き、Lean の `CheckFermiSetup.Vprime_mul_Qproj`・`Qproj_mul_Vprime` の calc がこの系を使う。
+`TensorPow M`（添字 `Conf M`）の具体版 `ClaimTensorPowMatrixMultiplicationContinuity.lean`・
+`ClaimTensorPowScalarSequenceTimesMatrixConverges.lean` の主張も、同じ必要十分版の添字 `Conf M` の特殊化として得る（`*_tensorPow_of_necSuf`）。
+`matrix_multiplication_continuity_in_right_factor` の `TensorPow M` の形（具体版は `CheckFermiSetup.Qproj_mul_Vprime` の証明の中で
+`matrix_mul_left_tendsto` を番号付けで引く）も、同じく `mul_left_tendsto_tensorPow_of_necSuf` として得る。
 -/
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixMultiplicationContinuity
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixMultiplicationContinuityInRightFactor
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimScalarSequenceTimesMatrixConverges
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimTensorPowMatrixMultiplicationContinuity
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimTensorPowScalarSequenceTimesMatrixConverges
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrixFromNecSuf
 import Ising2D.NecSuf.ContinuityOfProductsAndScalarMultiples
 import Ising2D.Basic
@@ -42,20 +45,20 @@ theorem smul_matrix_tendsto_of_necSuf {n : ℕ} (c : ℕ → ℂ) (clim : ℂ) (
     Tendsto (fun N => ‖c N • A - clim • A‖) atTop (𝓝 0) :=
   NecSuf.smul_tendsto' smul_sub_smul_matrix norm_smul c clim A h
 
-/-- `matrix_multiplication_continuity` の `TensorPow M` での系（`NecSuf.mul_right_tendsto'` の添字 `Conf M` の特殊化）。 -/
-theorem mul_right_tendsto_tensorPow {M : ℕ} (B : TensorPow M) (A : ℕ → TensorPow M) (Alim : TensorPow M)
+/-- 具体版 `mul_right_tendsto_tensorPow`（`matrix_multiplication_continuity` の `TensorPow M` での具体版）を `NecSuf.mul_right_tendsto'` の添字 `Conf M` の特殊化として得る。 -/
+theorem mul_right_tendsto_tensorPow_of_necSuf {M : ℕ} (B : TensorPow M) (A : ℕ → TensorPow M) (Alim : TensorPow M)
     (h : Tendsto (fun N => ‖A N - Alim‖) atTop (𝓝 0)) :
     Tendsto (fun N => ‖A N * B - Alim * B‖) atTop (𝓝 0) :=
   NecSuf.mul_right_tendsto' norm_nonneg (fun b x y => (Matrix.sub_mul x y b).symm) Matrix.frobenius_norm_mul B A Alim h
 
-/-- `matrix_multiplication_continuity_in_right_factor` の `TensorPow M` での系（`NecSuf.mul_left_tendsto'` の添字 `Conf M` の特殊化）。 -/
-theorem mul_left_tendsto_tensorPow {M : ℕ} (B : TensorPow M) (A : ℕ → TensorPow M) (Alim : TensorPow M)
+/-- `matrix_multiplication_continuity_in_right_factor` の `TensorPow M` の形を `NecSuf.mul_left_tendsto'` の添字 `Conf M` の特殊化として得る。 -/
+theorem mul_left_tendsto_tensorPow_of_necSuf {M : ℕ} (B : TensorPow M) (A : ℕ → TensorPow M) (Alim : TensorPow M)
     (h : Tendsto (fun N => ‖A N - Alim‖) atTop (𝓝 0)) :
     Tendsto (fun N => ‖B * A N - B * Alim‖) atTop (𝓝 0) :=
   NecSuf.mul_left_tendsto' norm_nonneg (fun b x y => (Matrix.mul_sub b x y).symm) Matrix.frobenius_norm_mul B A Alim h
 
-/-- `scalar_sequence_times_matrix_converges` の `TensorPow M` での系（`NecSuf.smul_tendsto'` の添字 `Conf M` の特殊化）。 -/
-theorem smul_tendsto_tensorPow {M : ℕ} (c : ℕ → ℂ) (clim : ℂ) (A : TensorPow M)
+/-- 具体版 `smul_tendsto_tensorPow`（`scalar_sequence_times_matrix_converges` の `TensorPow M` での具体版）を `NecSuf.smul_tendsto'` の添字 `Conf M` の特殊化として得る。 -/
+theorem smul_tendsto_tensorPow_of_necSuf {M : ℕ} (c : ℕ → ℂ) (clim : ℂ) (A : TensorPow M)
     (h : Tendsto (fun N => ‖c N - clim‖) atTop (𝓝 0)) :
     Tendsto (fun N => ‖c N • A - clim • A‖) atTop (𝓝 0) :=
   NecSuf.smul_tendsto' smul_sub_smul_tensorPow norm_smul c clim A h

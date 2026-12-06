@@ -22,6 +22,7 @@
 
 * 乗法性の鎖の 9 行 ↔ `conj_mul_matrix` の `calc` の 9 段。
 * 単位性の鎖の 3 行 ↔ `conj_one_matrix` の 3 段。
+  `Mat(2^M, ℂ)` の場合（`ClaimTensorPowConjugationIsRingHom.lean`）は、番号で読んだ `B`・`B^{-1}` がなす単元でこの 2 本を引く。
 * 合成則の準備の 2 本（右逆元・左逆元の各 5 行）↔ `mul_mul_inv_rev_matrix`・`inv_rev_mul_mul_matrix`。
   人手の「`H^{-1}G^{-1}` は `GH` の両側逆元であり、`GH` は正則」↔ `mulUnitOfChains`（2 本の鎖から組んだ単元）。
   人手の `(GH)^{-1} = H^{-1}G^{-1}` の 5 行の鎖 ↔ `units_mul_inv_rev_matrix` の 5 段（値が `GH` のどの単元 `U` についても述べる）。

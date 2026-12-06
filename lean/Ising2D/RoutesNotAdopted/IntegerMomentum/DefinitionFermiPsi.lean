@@ -291,6 +291,26 @@ end Anticomm
 
 /-! ## `T_{(V)}` の `ψ` への作用（原文 `commutation_V_psi`） -/
 
+/-- **固有ベクトルの移送**（整数運動量の経路 `RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean` が使う）。
+
+`(T z, T y) = (z, y) B` のとき、`B` の固有ベクトル `v`（固有値 `lam`）に対して
+`v_0 z + v_1 y` は `T` の固有値 `lam` の固有ベクトルである。`T` の ℂ 線型性 `hTlin` を使う。 -/
+theorem ActsBy.eigen {A : Type*} [AddCommMonoid A] [Module ℂ A] {T : A → A} {z y : A} {B : Matrix (Fin 2) (Fin 2) ℂ}
+    (h : ActsBy T z y B) (hTlin : PreservesLinComb T) {v : Fin 2 → ℂ} {lam : ℂ}
+    (hv : B.mulVec v = lam • v) :
+    T (v 0 • z + v 1 • y) = lam • (v 0 • z + v 1 • y) := by
+  have h0 : B 0 0 * v 0 + B 0 1 * v 1 = lam * v 0 := by
+    have := congrFun hv 0
+    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
+  have h1 : B 1 0 * v 0 + B 1 1 * v 1 = lam * v 1 := by
+    have := congrFun hv 1
+    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
+  rw [hTlin, h.1, h.2]
+  match_scalars
+  · linear_combination h0
+  · linear_combination h1
+
+
 /-- `D_μ` の対角成分（原文の `λ_{+,μ}`）。 -/
 theorem Dmat_zero_zero (θ : ℝ) (t : ℂ) :
     Dmat K θ t 0 0 = gamma1 K θ - Complex.I * t := by simp [Dmat]

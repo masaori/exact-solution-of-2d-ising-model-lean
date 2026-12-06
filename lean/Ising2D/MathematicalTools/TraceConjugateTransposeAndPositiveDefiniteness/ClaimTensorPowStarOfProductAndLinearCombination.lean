@@ -18,7 +18,7 @@
 | 人手 | Lean（具体版） |
 | --- | --- |
 | (1) の第 1 式の `(k, l)` 成分の鎖の 7 行と「すべての成分が等しい」 | `conjTranspose_mul_tensorPow` の `calc` の 7 段と、その前の `refine` |
-| (1) の第 2 式の `(k, l)` 成分の鎖の 8 行と「すべての成分が等しい」 | `conjTranspose_add_smul_tensorPow` の `calc` の 8 段と、その前の `refine` |
+| (1) の第 2 式 | `conjTranspose_add_smul_tensorPow`（両辺を番号で読んだ `Fin n` の行列 `numberedMatrix` で書き、`Mat(n, ℂ)` の具体版 `matrix_conjTranspose_add_smul` の `n → 2^M` を引く） |
 
 * 成分の式との接点は、共役転置 `matrix_conf_conjTranspose_apply`（`def_hermitian_positive_definite`）、積 `tensorPow_mul_apply_eq_mat_mult`・
   `matrix_conf_mul_apply_eq_mat_mult`（`mat_mult`）、和 `tensorPow_add_apply`・`matrix_conf_add_apply`（`def_matrix_sum`）、
@@ -33,6 +33,8 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifferenceStarForm
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.Representation
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimStarPreservesNormAndLimits
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.TensorPowReadAsNumberedMatrixConjugateTransposeNormAndTrace
 
 namespace Ising2D
 
@@ -59,27 +61,20 @@ theorem conjTranspose_mul_tensorPow {M : ℕ} (A B : TensorPow M) : (A * B)ᴴ =
         (matrix_conf_mul_apply_eq_mat_mult M n hord σ hσ _ _ k l).symm           -- `mat_mult`
 
 /-- **`star_preserves_norm_and_limits` (1) の第 2 式**（`Mat(2^M, ℂ)`）:
-`(αA + βB)^* = \overline{α}A^* + \overline{β}B^*`（`A, B ∈ TensorPow M`）。 -/
+`(αA + βB)^* = \overline{α}A^* + \overline{β}B^*`（`A, B ∈ TensorPow M`）。両辺を番号 `ν^{-1}` で読んだ `Fin n` の行列で書き、
+`Mat(n, ℂ)` の具体版 `matrix_conjTranspose_add_smul` の `n → 2^M` を引く。 -/
 theorem conjTranspose_add_smul_tensorPow {M : ℕ} (α β : ℂ) (A B : TensorPow M) :
     (α • A + β • B)ᴴ = star α • Aᴴ + star β • Bᴴ := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
-  have hent := tensorPow_entries_by_kronecker_numbering M n hord σ hσ
-  refine (hent.1 _ _).2 (fun k l => ?_)                                         -- すべての成分が等しい（`def_complex_matrices`）
-  calc (α • A + β • B)ᴴ (σ k) (σ l)
-      = star ((α • A + β • B) (σ l) (σ k)) := matrix_conf_conjTranspose_apply _ _ _  -- `def_hermitian_positive_definite`
-    _ = star ((α • A) (σ l) (σ k) + (β • B) (σ l) (σ k)) := by
-        rw [tensorPow_add_apply]                                                 -- `def_matrix_sum`
-    _ = star (α * A (σ l) (σ k) + β * B (σ l) (σ k)) := by
-        rw [tensorPow_smul_apply, tensorPow_smul_apply]                          -- `def_matrix_scalar_multiple`（2 項へ同時に）
-    _ = star (α * A (σ l) (σ k)) + star (β * B (σ l) (σ k)) :=
-        complex_conjugate_of_sum_two _ _                                         -- `complex_conjugate_of_sum` の `m = 2`
-    _ = star α * star (A (σ l) (σ k)) + star β * star (B (σ l) (σ k)) := by
-        rw [complex_conjugate_of_product_eq, complex_conjugate_of_product_eq]    -- `complex_conjugate_of_product` を各項へ
-    _ = star α * Aᴴ (σ k) (σ l) + star β * Bᴴ (σ k) (σ l) := by
-        rw [matrix_conf_conjTranspose_apply, matrix_conf_conjTranspose_apply]    -- `def_hermitian_positive_definite` を各項へ
-    _ = (star α • Aᴴ) (σ k) (σ l) + (star β • Bᴴ) (σ k) (σ l) := by
-        rw [matrix_conf_smul_apply, matrix_conf_smul_apply]                      -- `def_matrix_scalar_multiple`（2 項へ同時に）
-    _ = (star α • Aᴴ + star β • Bᴴ) (σ k) (σ l) :=
-        (matrix_conf_add_apply _ _ _ _).symm                                     -- `def_matrix_sum`
+  apply numberedMatrix_injective hord hσ                                        -- すべての成分が等しい（`def_complex_matrices`）
+  calc numberedMatrix σ (α • A + β • B)ᴴ
+      = (α • numberedMatrix σ A + β • numberedMatrix σ B)ᴴ := by
+        rw [numberedMatrix_conjTranspose, numberedMatrix_add, numberedMatrix_smul, numberedMatrix_smul]
+                                                        -- 共役転置・`def_matrix_sum`・`def_matrix_scalar_multiple` を番号で読む
+    _ = star α • (numberedMatrix σ A)ᴴ + star β • (numberedMatrix σ B)ᴴ :=
+        matrix_conjTranspose_add_smul α β _ _           -- `star_preserves_norm_and_limits` (1) の第 2 式の `n → 2^M`
+    _ = numberedMatrix σ (star α • Aᴴ + star β • Bᴴ) := by
+        rw [numberedMatrix_add, numberedMatrix_smul, numberedMatrix_smul, numberedMatrix_conjTranspose,
+          numberedMatrix_conjTranspose]                 -- 共役転置・`def_matrix_sum`・`def_matrix_scalar_multiple` を番号で読む
 
 end Ising2D

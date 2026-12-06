@@ -22,6 +22,15 @@ section RealMatrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
 
+/-- 標準基底ベクトルによる成分の取り出し `e_iᵀ A e_j = A_ij`。 -/
+theorem single_dotProduct_mulVec_single (A : Matrix n n ℝ) (i j : n) :
+    (Pi.single i (1 : ℝ)) ⬝ᵥ A *ᵥ (Pi.single j (1 : ℝ)) = A i j := by
+  simp [Matrix.mulVec_single_one, single_one_dotProduct]
+
+/-- 標準基底ベクトルは単位ベクトル。 -/
+theorem vecNormSq_single (i : n) : vecNormSq (Pi.single i (1 : ℝ)) = 1 := by
+  simp [vecNormSq]
+
 /-- **必要十分版の特殊化**: 対称で半正定値な任意の実数の行列 `W` と `N ≥ 0` について `Σ_k (W^N)_kk ≤ (dim) c(W)^N`。
 各 `k` の評価 `e_k^⊤W^Ne_k ≤ c^N` を `NecSuf.IsPsdPair.moment_le_pow` の特殊化で得る。 -/
 theorem trace_pow_le {W : Matrix n n ℝ} (hW : W.IsSymm)

@@ -6,45 +6,39 @@
 `Mat(n, ℂ)`（添字 `Fin n`）の場合の具体版は `ClaimMatrixConjugationPreservesDifference.lean` の `conj_neg_matrix`・`conj_sub_matrix`。
 
 **必要十分版**: `Ising2D/NecSuf/MatrixConjugationNegSub.lean` の `NecSuf.conj_neg_matrix'`・`NecSuf.conj_sub_matrix'`。
-この具体版をその特殊化として得るのは `ClaimMatrixConjugationPreservesDifferenceFromNecSuf.lean` の
+`TensorPow M` の場合をその特殊化として述べるのは `ClaimMatrixConjugationPreservesDifferenceFromNecSuf.lean` の
 `conj_neg_tensorPow_of_necSuf`・`conj_sub_tensorPow_of_necSuf`。
 
 ## 人手証明との対応
 
-* 人手の正則な `B` とその逆行列 `B^{-1}` は、行列 `B`・`Binv : TensorPow M` で受ける。どちらの鎖も `B^{-1}` と `B` の積を使わないので、
-  逆行列の等式の仮定は置かない（本文の主張はこの主張に `Binv → B^{-1}` を入れたものである）。
-  単元 `(TensorPow M)ˣ` と `Conjugation.T` で書かない理由は `ClaimTensorPowConjugationPreservesSum.lean` と同じである。
-* 人手の `T_B(A) := (BA)B^{-1}` は Lean の `B * A * Binv` で、主張の両辺は `T_B` を定義どおりに開いた形で書く。
-* `matrix_conjugation_preserves_negation` の 4 行のうち、1・4 行目（`T_B` の定義）は主張の式に入っており、
-  2・3 行目 ↔ `conj_neg_tensorPow` の `calc` の 2 段（`negation_factors_out_of_right_factor`・`..._left_factor` の
-  `Mat(2^M, ℂ)` の具体版 `mul_neg_matrix_tensorPow`・`neg_mul_matrix_tensorPow`（`ClaimNegationFactorsOutOfTensorPowProduct.lean`））。
-* `matrix_conjugation_preserves_difference` の 4 行 ↔ `conj_sub_tensorPow` の `calc` の 4 段
-  （`matrix_difference_is_sum_with_negation` の `Mat(2^M, ℂ)` の具体版 `sub_eq_add_neg_tensorPow`
-  （`ClaimTensorPowDifferenceIsSumWithNegation.lean`）→ `mat_conj` の和を保つことの具体版 `conj_add_tensorPow`
-  （`ClaimTensorPowConjugationPreservesSum.lean`）→ `conj_neg_tensorPow` → `sub_eq_add_neg_tensorPow` を右辺から左辺へ）。
+* 人手の正則な `B` とその逆行列 `B^{-1}` の受け方、`T_B(A) := (BA)B^{-1}` の書き方は `ClaimTensorPowConjugationPreservesSum.lean` と同じである。
+* 本文の主張は任意の `n` の `Mat(n, ℂ)` について述べてあり、ここはその `n → 2^M` の場合である。両辺を番号で読んだ行列にし、
+  `T_B` を番号で読むこと（`numberedMatrix_conj_tensorPow`）・符号反転と差を番号で読むこと（`numberedMatrix_neg`（`def_matrix_negation`）・
+  `numberedMatrix_sub`（`def_matrix_difference`））と入れ替えて、添字 `Fin n` の行列の具体版 `conj_neg_matrix`・`conj_sub_matrix`
+  （それぞれ人手の 4 行と 1 対 1）を引く。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatrixConjugationPreservesDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesSum
 
 namespace Ising2D
 
-/-- **`matrix_conjugation_preserves_negation`**（`Mat(2^M, ℂ)`）: `T_B(-W) = -T_B(W)`
-（`T_B(X) = (BX)B^{-1}` を開いた形。`Binv` は `B^{-1}`）。人手の 4 行。 -/
-theorem conj_neg_tensorPow {M : ℕ} (B Binv : TensorPow M) (W : TensorPow M) :
-    B * (-W) * Binv = -(B * W * Binv) :=
-  calc B * (-W) * Binv
-      = (-(B * W)) * Binv := by rw [mul_neg_matrix_tensorPow]                -- `negation_factors_out_of_right_factor`
-    _ = -(B * W * Binv) := neg_mul_matrix_tensorPow _ _                      -- `negation_factors_out_of_left_factor`
 
-/-- **`matrix_conjugation_preserves_difference`**（`Mat(2^M, ℂ)`）: `T_B(X - W) = T_B(X) - T_B(W)`
-（`T_B(X) = (BX)B^{-1}` を開いた形。`Binv` は `B^{-1}`）。人手の 4 行。 -/
-theorem conj_sub_tensorPow {M : ℕ} (B Binv : TensorPow M) (X W : TensorPow M) :
-    B * (X - W) * Binv = B * X * Binv - B * W * Binv :=
-  calc B * (X - W) * Binv
-      = B * (X + (-W)) * Binv := by rw [sub_eq_add_neg_tensorPow]            -- `matrix_difference_is_sum_with_negation`
-    _ = B * X * Binv + B * (-W) * Binv := conj_add_tensorPow _ _ _ _          -- `mat_conj` の和を保つこと
-    _ = B * X * Binv + (-(B * W * Binv)) := by rw [conj_neg_tensorPow]       -- `matrix_conjugation_preserves_negation`
-    _ = B * X * Binv - B * W * Binv := (sub_eq_add_neg_tensorPow _ _).symm   -- `matrix_difference_is_sum_with_negation`
+/-- **`matrix_conjugation_preserves_difference`**（`Mat(2^M, ℂ)`）: 正則な `B`（`B^{-1}` は `Binv`）について `T_B(X - W) = T_B(X) - T_B(W)`
+（`T_B(X) = (BX)B^{-1}` を開いた形）。添字 `Fin n` の行列の具体版 `conj_sub_matrix` を番号で読んだ行列に引く（`n → 2^M`）。 -/
+theorem conj_sub_tensorPow {M : ℕ} (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv * B = 1)
+    (X W : TensorPow M) :
+    B * (X - W) * Binv = B * X * Binv - B * W * Binv := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  obtain ⟨U, hU⟩ := numberedMatrix_conj_tensorPow hord hσ B Binv hB hB'
+  apply numberedMatrix_injective hord hσ                                       -- `def_complex_matrices`
+  calc numberedMatrix σ (B * (X - W) * Binv)
+      = Conjugation.T U (numberedMatrix σ X - numberedMatrix σ W) := by
+        rw [hU, numberedMatrix_sub]                                            -- `T_B` を番号で読む, `def_matrix_difference`
+    _ = Conjugation.T U (numberedMatrix σ X) - Conjugation.T U (numberedMatrix σ W) :=
+        conj_sub_matrix U _ _                                                  -- `matrix_conjugation_preserves_difference`
+    _ = numberedMatrix σ (B * X * Binv - B * W * Binv) := by
+        rw [numberedMatrix_sub, hU, hU]                                        -- `def_matrix_difference`, `T_B` を番号で読む
 
 end Ising2D

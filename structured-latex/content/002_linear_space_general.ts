@@ -3256,7 +3256,7 @@ X - (-Y)
     kind: "claim",
     title: { tex: String.raw`\{0,1\}^{r}\ \text{の上の和に右から行列を掛けると、各項に掛けた和になる}` },
     labels: ["sum_over_binary_words_distributes_in_left_factor"],
-    lean: ["Ising2D.binaryWordMatrixSum_mul", "Ising2D.binaryWordMatrixSum_mul_tensorPow"],
+    lean: ["Ising2D.binaryWordMatrixSum_mul"],
     statement: [
       paragraph([
         math(String.raw`m, n, p, r \in \mathbb{Z}_{\geq 1}`),
@@ -4018,7 +4018,7 @@ X\prod_{j=1}^{r+1} A_j
     kind: "claim",
     title: { text: "有限積の一つの因子を末尾へ寄せる" },
     labels: ["moving_one_factor_of_finite_product_to_the_end"],
-    lean: ["Ising2D.moving_one_factor_of_finite_product_to_the_end", "Ising2D.moving_one_factor_of_finite_product_to_the_end_two_first", "Ising2D.moving_one_factor_of_finite_product_to_the_end_two_second", "Ising2D.moving_one_factor_of_finite_product_to_the_end_tensorPow", "Ising2D.moving_one_factor_of_finite_product_to_the_end_two_first_tensorPow", "Ising2D.moving_one_factor_of_finite_product_to_the_end_two_second_tensorPow"],
+    lean: ["Ising2D.moving_one_factor_of_finite_product_to_the_end", "Ising2D.moving_one_factor_of_finite_product_to_the_end_two_first", "Ising2D.moving_one_factor_of_finite_product_to_the_end_two_second", "Ising2D.moving_one_factor_of_finite_product_to_the_end_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
@@ -5970,7 +5970,7 @@ G(X - W)
     kind: "claim",
     title: { text: "成分がすべて実数の行列の差は成分がすべて実数" },
     labels: ["difference_of_real_entry_matrices_has_real_entries"],
-    lean: ["Ising2D.matrix_sub_hasRealEntries", "Ising2D.matrix_sub_eq_add_real_neg_one_smul", "Ising2D.sub_hasRealEntries_tensorPow", "Ising2D.sub_eq_add_real_neg_one_smul_tensorPow"],
+    lean: ["Ising2D.matrix_sub_hasRealEntries", "Ising2D.matrix_sub_eq_add_real_neg_one_smul", "Ising2D.sub_hasRealEntries_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m,n \in \mathbb{Z}_{\geq 1}`),
@@ -9051,7 +9051,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
     origin: { path: "_old/typst/parts/002_線型空間の一般論/002_claim_行列ノルムの劣乗法性.typ", ordinal: 3 },
     title: { text: "行列乗算の連続性" },
     labels: ["matrix_multiplication_continuity"],
-    lean: ["Ising2D.matrix_mul_right_tendsto"],
+    lean: ["Ising2D.matrix_mul_right_tendsto", "Ising2D.mul_right_tendsto_tensorPow"],
     statement: [
       paragraph(["ノルムと収束は ", ref("def_matrix_norm"), "、行列積は ", ref("mat_mult"), "、積のノルムの評価は ", ref("matrix_norm_submultiplicativity"), " による。", math(String.raw`(A_N)_{N\in\mathbb Z_{\ge0}}`), " は以下の行列空間の列とする。"]),
       paragraph([
@@ -9137,7 +9137,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
     kind: "claim",
     title: { text: "収束する複素数の列による行列のスカラー倍は収束する" },
     labels: ["scalar_sequence_times_matrix_converges"],
-    lean: ["Ising2D.smul_matrix_tendsto"],
+    lean: ["Ising2D.smul_matrix_tendsto", "Ising2D.smul_tendsto_tensorPow"],
     statement: [
       paragraph([
         "ノルムと収束は ",

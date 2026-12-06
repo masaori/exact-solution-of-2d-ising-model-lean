@@ -25,6 +25,6 @@ theorem trace_binaryWordMatrixSum_of_necSuf {n : ℕ} (r : ℕ) (B : (Fin (r + 1
 /-- `trace_of_sum_over_binary_words` の `TensorPow M` での系。 -/
 theorem trace_binWordSum_tensorPow {M : ℕ} (r : ℕ) (B : (Fin (r + 1) → Fin 2) → TensorPow M) :
     (NecSuf.binWordSum r B).trace = NecSuf.binWordSum r (fun ε => (B ε).trace) :=
-  NecSuf.binWordSum_map Matrix.trace (fun A B => trace_add_tensorPow A B) r B
+  NecSuf.binWordSum_map Matrix.trace (fun A B => Matrix.trace_add A B) r B
 
 end Ising2D

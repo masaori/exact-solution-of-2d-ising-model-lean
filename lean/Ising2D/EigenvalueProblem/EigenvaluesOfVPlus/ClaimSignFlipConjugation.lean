@@ -572,7 +572,7 @@ theorem Uflip_conj_mul (A B : TensorPow M) :
   calc Uflip M * (A * B) * UflipInv M
       = Conjugation.T (UflipUnit M) (A * B) := rfl                           -- `T_B` の定義（`B = U`）
     _ = Conjugation.T (UflipUnit M) A * Conjugation.T (UflipUnit M) B :=
-        Conjugation.conj_mul_tensorPow (Uflip M) (UflipInv M) UflipInv_mul _ _  -- 乗法性
+        Conjugation.conj_mul_tensorPow (Uflip M) (UflipInv M) Uflip_mul_inv UflipInv_mul _ _  -- 乗法性
     _ = (Uflip M * A * UflipInv M) * (Uflip M * B * UflipInv M) := rfl       -- `T_B` の定義（`B = U`）
 
 /-- 人手 Step 4 の 2 行: `(U(cA))U^{-1} = (c(UA))U^{-1} = c((UA)U^{-1})`。 -/
@@ -600,7 +600,7 @@ theorem Uflip_conj_xString_zero :
   calc Uflip M * xString M 0 * UflipInv M
       = Uflip M * 1 * UflipInv M := by rw [xString_zero]                   -- `P_0` の定義
     _ = Conjugation.T (UflipUnit M) 1 := rfl                                -- `T_B` の定義（`B = U`）
-    _ = 1 := Conjugation.conj_one_tensorPow (Uflip M) (UflipInv M) Uflip_mul_inv -- 単位性（`n → 2^{M_col}`, `B → U`）
+    _ = 1 := Conjugation.conj_one_tensorPow (Uflip M) (UflipInv M) Uflip_mul_inv UflipInv_mul -- 単位性（`n → 2^{M_col}`, `B → U`）
     _ = xString M 0 := xString_zero.symm                                    -- `P_0` の定義
 
 /-- 人手 Step 2 の帰納法の段の前半（場合分けの前の 6 行）:
@@ -733,7 +733,7 @@ theorem Uflip_conj_ZY (j : Fin M) : Uflip M * (Z j * Y j) * UflipInv M = -(Z j *
   calc Uflip M * (Z j * Y j) * UflipInv M
       = Conjugation.T (UflipUnit M) (Z j * Y j) := rfl                      -- `T_B` の定義（`n → 2^{M_col}`, `B → U`）
     _ = Conjugation.T (UflipUnit M) (Z j) * Conjugation.T (UflipUnit M) (Y j) :=
-        Conjugation.conj_mul_tensorPow (Uflip M) (UflipInv M) UflipInv_mul _ _  -- 乗法性（`n → 2^{M_col}`, `B → U`）
+        Conjugation.conj_mul_tensorPow (Uflip M) (UflipInv M) Uflip_mul_inv UflipInv_mul _ _  -- 乗法性（`n → 2^{M_col}`, `B → U`）
     _ = (Uflip M * Z j * UflipInv M) * (Uflip M * Y j * UflipInv M) := rfl   -- `T_B` の定義（`n → 2^{M_col}`, `B → U`）
     _ = (-(Z j)) * Y j := by rw [Uflip_conj_Z, Uflip_conj_Y]                 -- Step 2 の `UZ_mU^{-1} = -Z_m` と `UY_mU^{-1} = Y_m` を `m = j` で
     _ = -(Z j * Y j) := neg_mul_matrix_tensorPow _ _                         -- `negation_factors_out_of_left_factor`（`m, n, p → 2^{M_col}`, `A → Z_j`, `B → Y_j`）
@@ -750,7 +750,7 @@ theorem Uflip_conj_H2 : Uflip M * H2 M * UflipInv M = -(H2 M) := by
         = Uflip (r + 1) * (∑ m : Fin (r + 1), Z m * Y m) * UflipInv (r + 1) := rfl  -- `def_H2`
       _ = Conjugation.T (UflipUnit (r + 1)) (∑ m : Fin (r + 1), Z m * Y m) := rfl -- `T_B` の定義（`n → 2^{M_col}`, `B → U`）
       _ = ∑ m : Fin (r + 1), Conjugation.T (UflipUnit (r + 1)) (Z m * Y m) :=
-          conj_finite_sum_tensorPow (Uflip (r + 1)) (UflipInv (r + 1)) r _   -- `matrix_conjugation_preserves_finite_sum`（`n → 2^{M_col}`, `B → U`, `r → M_col`, `(X_1, …, X_r) → (Z_1Y_1, …, Z_{M_col}Y_{M_col})`）
+          conj_finite_sum_tensorPow (Uflip (r + 1)) (UflipInv (r + 1)) Uflip_mul_inv UflipInv_mul r _   -- `matrix_conjugation_preserves_finite_sum`（`n → 2^{M_col}`, `B → U`, `r → M_col`, `(X_1, …, X_r) → (Z_1Y_1, …, Z_{M_col}Y_{M_col})`）
       _ = ∑ m : Fin (r + 1), Uflip (r + 1) * (Z m * Y m) * UflipInv (r + 1) := rfl -- `T_B` の定義（`n → 2^{M_col}`, `B → U`）を各項に
       _ = ∑ m : Fin (r + 1), -(Z m * Y m) :=
           Finset.sum_congr rfl fun m _ => Uflip_conj_ZY m                    -- 上の項の鎖を各項に
@@ -784,7 +784,7 @@ theorem Uflip_conj_YZ (j k : Fin M) : Uflip M * (Y j * Z k) * UflipInv M = -(Y j
   calc Uflip M * (Y j * Z k) * UflipInv M
       = Conjugation.T (UflipUnit M) (Y j * Z k) := rfl                      -- `T_B` の定義（`n → 2^{M_col}`, `B → U`）
     _ = Conjugation.T (UflipUnit M) (Y j) * Conjugation.T (UflipUnit M) (Z k) :=
-        Conjugation.conj_mul_tensorPow (Uflip M) (UflipInv M) UflipInv_mul _ _  -- 乗法性（`n → 2^{M_col}`, `B → U`）
+        Conjugation.conj_mul_tensorPow (Uflip M) (UflipInv M) Uflip_mul_inv UflipInv_mul _ _  -- 乗法性（`n → 2^{M_col}`, `B → U`）
     _ = (Uflip M * Y j * UflipInv M) * (Uflip M * Z k * UflipInv M) := rfl   -- `T_B` の定義（`n → 2^{M_col}`, `B → U`）
     _ = Y j * (-(Z k)) := by rw [Uflip_conj_Y, Uflip_conj_Z]                 -- Step 2 の `UY_mU^{-1} = Y_m` を `m = j` で、`UZ_mU^{-1} = -Z_m` を `m = k` で
     _ = -(Y j * Z k) := mul_neg_matrix_tensorPow _ _                         -- `negation_factors_out_of_right_factor`（`m, n, p → 2^{M_col}`, `A → Y_j`, `B → Z_k`）
@@ -808,11 +808,11 @@ theorem Uflip_conj_H1plus : Uflip M * H1plus M * UflipInv M = -(H1plus M) := by
           rfl                                                               -- `T_B` の定義（`n → 2^{M_col}`, `B → U`）
       _ = Conjugation.T (UflipUnit (r + 2)) (∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m))
             - Conjugation.T (UflipUnit (r + 2)) (Y (Fin.last (r + 1)) * Z 0) :=
-          conj_sub_tensorPow (Uflip (r + 2)) (UflipInv (r + 2)) _ _          -- `matrix_conjugation_preserves_difference`（`n → 2^{M_col}`, `B → U`, `X → Σ_{ℓ=1}^{M_col-1} Y_ℓZ_{ℓ+1}`, `W → Y_{M_col}Z_1`）
+          conj_sub_tensorPow (Uflip (r + 2)) (UflipInv (r + 2)) Uflip_mul_inv UflipInv_mul _ _          -- `matrix_conjugation_preserves_difference`（`n → 2^{M_col}`, `B → U`, `X → Σ_{ℓ=1}^{M_col-1} Y_ℓZ_{ℓ+1}`, `W → Y_{M_col}Z_1`）
       _ = (∑ m : Fin (r + 1), Conjugation.T (UflipUnit (r + 2)) (Y (Fin.castSucc m) * Z (Fin.succ m)))
             - Conjugation.T (UflipUnit (r + 2)) (Y (Fin.last (r + 1)) * Z 0) := by
           exact congrArg (· - Conjugation.T (UflipUnit (r + 2)) (Y (Fin.last (r + 1)) * Z 0))
-            (conj_finite_sum_tensorPow (Uflip (r + 2)) (UflipInv (r + 2)) r _) -- `matrix_conjugation_preserves_finite_sum`（`n → 2^{M_col}`, `B → U`, `r → M_col-1`, `(X_1, …, X_r) → (Y_1Z_2, …, Y_{M_col-1}Z_{M_col})`）
+            (conj_finite_sum_tensorPow (Uflip (r + 2)) (UflipInv (r + 2)) Uflip_mul_inv UflipInv_mul r _) -- `matrix_conjugation_preserves_finite_sum`（`n → 2^{M_col}`, `B → U`, `r → M_col-1`, `(X_1, …, X_r) → (Y_1Z_2, …, Y_{M_col-1}Z_{M_col})`）
       _ = (∑ m : Fin (r + 1), Uflip (r + 2) * (Y (Fin.castSucc m) * Z (Fin.succ m)) * UflipInv (r + 2))
             - Uflip (r + 2) * (Y (Fin.last (r + 1)) * Z 0) * UflipInv (r + 2) :=
           rfl                                                               -- `T_B` の定義（`n → 2^{M_col}`, `B → U`）を各項と引く項に
@@ -857,7 +857,7 @@ theorem Uflip_conj_S1plus (K1 : ℂ) :
 
 /-- 人手本文 `conjugation_commutes_with_matrix_exp` Step 1（冪の共役）: 正則な `B`（`B^{-1}` は `Binv`）について
 `T_B(X^p) = (T_B(X))^p`（`p` についての帰納法。`p = 0` は `BB^{-1} = I`、帰納段階は `conjugation_is_ring_homomorphism` の乗法性
-（`Mat(2^M, ℂ)` の具体版 `Conjugation.conj_mul_tensorPow`。`B^{-1}B = I` を渡す））。
+（`Mat(2^M, ℂ)` の具体版 `Conjugation.conj_mul_tensorPow`。`BB^{-1} = I`・`B^{-1}B = I` を渡す））。
 名前は `constant_c_value_even_sector` Step 2 が `B → U` で使うことによる。必要十分版は `NecSuf.conj_pow_of_inv`。 -/
 theorem Uflip_conj_pow (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv * B = 1)
     (S : TensorPow M) (k : ℕ) :
@@ -875,7 +875,7 @@ theorem Uflip_conj_pow (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv * 
         = B * (S ^ k * S) * Binv := by
           rw [(tensorPow_pow_zero_and_succ S).2 k]      -- `def_matrix_power` の `A^{m+1} := A^mA`
       _ = (B * S ^ k * Binv) * (B * S * Binv) :=
-          Conjugation.conj_mul_tensorPow B Binv hB' _ _ -- `conjugation_is_ring_homomorphism` の乗法性
+          Conjugation.conj_mul_tensorPow B Binv hB hB' _ _ -- `conjugation_is_ring_homomorphism` の乗法性
       _ = (B * S * Binv) ^ k * (B * S * Binv) := by rw [ih]
       _ = (B * S * Binv) ^ (k + 1) :=
           ((matrix_conf_pow_zero_and_succ _).2 k).symm  -- `def_matrix_power` の `A^{m+1} := A^mA`（`A → T_B(X)`）
@@ -891,7 +891,7 @@ theorem Uflip_conj_expPartialSum (B Binv : TensorPow M) (hB : B * Binv = 1) (hB'
       = ∑ k ∈ Finset.range n, B * (((k.factorial : ℂ))⁻¹ • S ^ k) * Binv := by
         rw [Finset.mul_sum, Finset.sum_mul]             -- 分配律
     _ = ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (B * S ^ k * Binv) := by
-        simp only [conj_smul_tensorPow B Binv]          -- `mat_conj` のスカラー倍を保つこと（`n → 2^{M_col}`, `α → (k!)^{-1}`, `A → S^k`）
+        simp only [conj_smul_tensorPow B Binv hB hB']          -- `mat_conj` のスカラー倍を保つこと（`n → 2^{M_col}`, `α → (k!)^{-1}`, `A → S^k`）
     _ = ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (B * S * Binv) ^ k := by
         simp only [Uflip_conj_pow B Binv hB hB']        -- Step 1
 

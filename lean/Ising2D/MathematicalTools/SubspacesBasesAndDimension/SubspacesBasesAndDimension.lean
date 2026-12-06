@@ -2,8 +2,7 @@
 # 部分空間・線型結合・張る・線型独立・基底・次元・直和（具体版）
 
 対応する人手証明: `structured-latex/content/002_linear_space_general.ts` の、`def_subspace` から
-`linearly_independent_family_of_n_vectors_is_basis` までのブロック（定義 9 個と主張 20 個。主張
-`nonzero_elements_of_images_of_check_Q_form_basis` は同じフォルダの `ClaimNonzeroElementsOfImagesOfCheckQFormBasis.lean`）。
+`one_dimensional_subspace_is_multiples_of_nonzero_element` までのブロック。
 
 記号の読み替え:
 - 人手の `Mat(m,n,ℂ)` は Lean の `Matrix ι κ ℂ`（`ι, κ` は有限型）。本文の行列の添字は `Fin m` か
@@ -69,10 +68,6 @@ def MatLinIndep {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
 /-- **`def_basis`**。 -/
 def MatIsBasis (U : Set (Matrix ι κ ℂ)) {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
   MatSpans U u ∧ MatLinIndep u
-
-/-- 本文にブロックの無い補助（有限集合で添字づけた基底の定義）: 全単射 `π : {1,…,#𝒜} → 𝒜` で並べた族が基底になるもの。 -/
-def MatIsBasisIndexed (U : Set (Matrix ι κ ℂ)) {α : Type*} [Fintype α] (u : α → Matrix ι κ ℂ) : Prop :=
-  ∃ π : Fin (Fintype.card α) ≃ α, MatIsBasis U (u ∘ π)
 
 /-- 本文にブロックの無い補助（二つの部分空間の直和の定義）: `V = U ⊕ W`。 -/
 def IsDirectSumOfTwoMat (Vs U W : Set (Matrix ι κ ℂ)) : Prop :=
@@ -525,29 +520,5 @@ theorem one_dimensional_subspace_is_multiples_of_nonzero_element {U : Set (Matri
     exact hU.smul_mem c (hu.1.1 0)                            -- `def_subspace` (iii)
 
 end OneDimensional
-
-/-- 本文にブロックの無い補助（数ベクトルの空間の次元と同じ個数の線型独立な族が基底であること）: `ℂ^N` の `N` 個の元の線型独立な族は基底。
-人手の `ℂ^n` の添字 `{1,…,n}` を、元の個数が `N` の有限型 `ι` に広げた（`nonzero_elements_of_images_of_check_Q_form_basis` の
-具体版の数ベクトルの添字は `Conf M` なので）。 -/
-theorem linearly_independent_family_of_n_vectors_is_basis {ι : Type*} [Fintype ι] [DecidableEq ι] {N : ℕ}
-    (hN : Fintype.card ι = N) (v : Fin N → Matrix ι (Fin 1) ℂ) (hv : MatLinIndep v) : MatIsBasis Set.univ v := by
-  -- 標準基底 `e_t := E^{(N,1)}_{t1}`（`matrix_units_form_basis` の `π(t) := (t,1)`）
-  let σ : ι ≃ Fin N := Fintype.equivFinOfCardEq hN
-  let π : Fin N ≃ ι × Fin 1 :=
-    { toFun := fun t => (σ.symm t, 0), invFun := fun x => σ x.1,
-      left_inv := fun t => by simp,
-      right_inv := fun x => Prod.ext (by simp) (Subsingleton.elim _ _) }
-  have he := matrix_units_form_basis π
-  refine ⟨⟨fun _ => trivial, fun x _ => ?_⟩, hv⟩
-  by_contra hx
-  rcases Nat.eq_zero_or_pos N with hn | hn
-  · -- `N = 0`（人手では `n ≥ 1`）: `ℂ^0` の元は `O` で、元を持たない族の線型結合
-    subst hn
-    have hemp : IsEmpty ι := Fintype.card_eq_zero_iff.mp hN
-    exact hx ⟨Fin.elim0, Matrix.ext fun i _ => (hemp.false i).elim⟩
-  have := linearly_independent_family_is_no_longer_than_spanning_family hn (Fin.snoc (α := fun _ => _) v x) _
-    (fun i => he.1.2 _ trivial)                               -- `(e_1,…,e_N)` は `ℂ^N` を張る
-    (extending_independent_family_by_element_outside_span hv hx)  -- `extending_independent_family_by_element_outside_span`
-  omega                                                       -- `N + 1 ≤ N` の矛盾
 
 end Ising2D

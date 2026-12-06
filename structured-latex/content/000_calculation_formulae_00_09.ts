@@ -1090,7 +1090,7 @@ T_B\Bigl(\sum_{j=1}^{r+1} X_j\Bigr)
     kind: "claim",
     title: { text: "行列の共役は符号反転を保つ" },
     labels: ["matrix_conjugation_preserves_negation"],
-    lean: ["Ising2D.conj_neg_matrix", "Ising2D.conj_neg_tensorPow"],
+    lean: ["Ising2D.conj_neg_matrix"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),

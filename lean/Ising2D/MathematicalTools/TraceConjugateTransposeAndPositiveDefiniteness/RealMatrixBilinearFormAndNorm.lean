@@ -53,29 +53,6 @@ theorem dotProduct_mulVec_eq_real_bilinear_value (x y : n → ℝ) (P : Matrix n
     _ = ∑ k, ∑ l, x k * (P k l * y l) := by simp only [Finset.mul_sum]         -- `x_k` を内側の和へ入れる
     _ = ∑ k, ∑ l, x k * P k l * y l := by simp only [mul_assoc]                -- 積の括弧を付け替える
 
-/-- 対称行列に対する `xᵀ A y = yᵀ A x`。 -/
-theorem dotProduct_mulVec_comm {A : Matrix n n ℝ} (hA : A.IsSymm) (x y : n → ℝ) :
-    x ⬝ᵥ A *ᵥ y = y ⬝ᵥ A *ᵥ x := by
-  have hAt : Aᵀ = A := hA.eq
-  have hvm : x ᵥ* A = A *ᵥ x := by
-    conv_lhs => rw [← hAt]
-    exact Matrix.vecMul_transpose A x
-  rw [Matrix.dotProduct_mulVec, hvm, dotProduct_comm]
-
-/-- 対称行列に対する自己共役性 `(A x)ᵀ y = xᵀ (A y)`。 -/
-theorem mulVec_dotProduct_selfadjoint {A : Matrix n n ℝ} (hA : A.IsSymm) (x y : n → ℝ) :
-    x ⬝ᵥ A *ᵥ y = (A *ᵥ x) ⬝ᵥ y := by
-  have hAt : Aᵀ = A := hA.eq
-  have hvm : x ᵥ* A = A *ᵥ x := by
-    conv_lhs => rw [← hAt]
-    exact Matrix.vecMul_transpose A x
-  rw [Matrix.dotProduct_mulVec, hvm]
-
-/-- 標準基底ベクトルによる成分の取り出し `e_iᵀ A e_j = A_ij`。 -/
-theorem single_dotProduct_mulVec_single (A : Matrix n n ℝ) (i j : n) :
-    (Pi.single i (1 : ℝ)) ⬝ᵥ A *ᵥ (Pi.single j (1 : ℝ)) = A i j := by
-  simp [Matrix.mulVec_single_one, single_one_dotProduct]
-
 /-! ## ユークリッドノルム -/
 
 /-- `‖x‖² = xᵀx`。 -/
@@ -122,10 +99,6 @@ theorem vecNormSq_pos {x : n → ℝ} (hx : x ≠ 0) : 0 < vecNormSq x :=
 theorem vecNormSq_smul (c : ℝ) (x : n → ℝ) :
     vecNormSq (c • x) = c ^ 2 * vecNormSq x := by
   simp [vecNormSq_eq_sum, Finset.mul_sum, mul_pow]
-
-/-- 標準基底ベクトルは単位ベクトル。 -/
-theorem vecNormSq_single (i : n) : vecNormSq (Pi.single i (1 : ℝ)) = 1 := by
-  simp [vecNormSq]
 
 theorem vecNorm_nonneg (x : n → ℝ) : 0 ≤ vecNorm x :=
   (real_sqrt_nonneg_and_sq _ (vecNormSq_nonneg x)).1   -- `definition_of_sqrt_r_positive` の `y ≥ 0`

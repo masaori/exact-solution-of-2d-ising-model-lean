@@ -16,10 +16,9 @@
 * `trace_basic_properties` (1) は `trace_linear`、`scalar_multiple_by_one` は `matrix_one_smul`、`matrix_plus_zero_matrix` は
   `matrix_add_zero_matrix`、`zero_scalar_multiple_is_zero_matrix` は `matrix_zero_smul` である。
   `complex_numbers_form_a_field` の乗法・加法の単位元は、主張から取り出した `complex_numbers_form_a_field_one_mul`・`complex_numbers_form_a_field_add_zero` で受ける。`complex_zero_times_is_zero` は具体版 `complex_zero_times_is_zero` で受ける。
-* 添字が `Conf M` の `TensorPow M` は添字が `Fin n` の行列ではないので、同じ鎖を `TensorPow M` の系の補題で書いたものを
-  `trace_add_tensorPow`・`trace_smul_tensorPow` に置く。そこでの `trace_basic_properties` (1) は `Mat(2^M, ℂ)` の場合の `tensorPow_trace_linear` である。`{0,1}^r` の上の和の系は
-  `trace_binaryWordMatrixSum_tensorPow`（行列の和は `Mat(2^M, ℂ)` の場合の `binaryWordMatrixSum_tensorPow`）で、帰納法の鎖は
-  `trace_binaryWordMatrixSum` と同じ行である。必要十分版 `NecSuf.binWordSum_map`（`f := trace`）の特殊化 `trace_binWordSum_tensorPow` は
+* 本文の主張は任意の `n` の `Mat(n, ℂ)` について述べてあり、`Mat(2^M, ℂ)`（Lean の `TensorPow M`、添字 `Conf M`）の場合
+  `trace_smul_tensorPow`・`trace_binaryWordMatrixSum_tensorPow`（行列の和は `binaryWordMatrixSum_tensorPow`）は、
+  両辺を番号 `ν^{-1}` で読んだ `Fin n` の行列（`numberedMatrix`）で書いて、`Mat(n, ℂ)` の具体版を引く。必要十分版 `NecSuf.binWordSum_map`（`f := trace`）の特殊化 `trace_binWordSum_tensorPow` は
   `ClaimTraceOfSumOverBinaryWordsFromNecSuf.lean` に置く。
 
 ## 必要十分版
@@ -42,6 +41,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsLinear
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowExpansionOfFiniteProductOfTwoTermSums
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.TensorPowReadAsNumberedMatrixConjugateTransposeNormAndTrace
 
 namespace Ising2D
 
@@ -94,52 +94,31 @@ theorem trace_of_scalar_multiple {n : ℕ} (α : ℂ) (A : Matrix (Fin n) (Fin n
     _ = α * A.trace + 0 := by rw [complex_zero_times_is_zero]  -- `complex_zero_times_is_zero`（`z → tr(A)`）
     _ = α * A.trace := complex_numbers_form_a_field_add_zero _ -- `0_ℂ` は加法の単位元（`complex_numbers_form_a_field`）
 
-/-- `trace_of_sum_over_binary_words` の準備の鎖の `TensorPow M` での系（同じ 3 行）。 -/
-theorem trace_add_tensorPow {M : ℕ} (A B : TensorPow M) : (A + B).trace = A.trace + B.trace :=
-  calc (A + B).trace
-      = ((1 : ℂ) • A + (1 : ℂ) • B).trace := by rw [one_smul_tensorPow A, one_smul_tensorPow B]
-                                                        -- `scalar_multiple_by_one` を二つの項へ同時に右辺から左辺へ
-    _ = 1 * A.trace + 1 * B.trace := tensorPow_trace_linear 1 1 A B
-                                                        -- `trace_basic_properties` (1)（`α, β → 1_ℂ`）
-    _ = A.trace + B.trace := by rw [complex_numbers_form_a_field_one_mul, complex_numbers_form_a_field_one_mul]
-                                                        -- `1_ℂ` は積の単位元を二つの項へ同時に
 
-/-- `trace_of_scalar_multiple` の `TensorPow M` での系（同じ 5 行）。 -/
-theorem trace_smul_tensorPow {M : ℕ} (α : ℂ) (A : TensorPow M) : (α • A).trace = α * A.trace :=
+/-- `trace_of_scalar_multiple` の `Mat(2^M, ℂ)` の場合: `tr(αA) = αtr(A)`（`A ∈ TensorPow M`）。
+両辺を番号 `ν^{-1}` で読んだ `Fin n` の行列で書き、`Mat(n, ℂ)` の具体版 `trace_of_scalar_multiple` の `n → 2^M` を引く。 -/
+theorem trace_smul_tensorPow {M : ℕ} (α : ℂ) (A : TensorPow M) : (α • A).trace = α * A.trace := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
   calc (α • A).trace
-      = (α • A + 0).trace := by rw [matrix_add_zero_matrix_tensorPow]
-                                                        -- `matrix_plus_zero_matrix`（`X → αA`）を右辺から左辺へ
-    _ = (α • A + (0 : ℂ) • A).trace := by rw [zero_smul_tensorPow A]
-                                                        -- `zero_scalar_multiple_is_zero_matrix` を右辺から左辺へ
-    _ = α * A.trace + 0 * A.trace := tensorPow_trace_linear α 0 A A
-                                                        -- `trace_basic_properties` (1)（`β → 0_ℂ`、`B → A`）
-    _ = α * A.trace + 0 := by rw [complex_zero_times_is_zero]  -- `complex_zero_times_is_zero`（`z → tr(A)`）
-    _ = α * A.trace := complex_numbers_form_a_field_add_zero _ -- `0_ℂ` は加法の単位元
+      = (numberedMatrix σ (α • A)).trace := (numberedMatrix_trace hord hσ _).symm   -- `def_trace`（番号で読む）
+    _ = (α • numberedMatrix σ A).trace := by rw [numberedMatrix_smul]             -- `def_matrix_scalar_multiple`（番号で読む）
+    _ = α * (numberedMatrix σ A).trace := trace_of_scalar_multiple _ _             -- `trace_of_scalar_multiple` の `n → 2^M`
+    _ = α * A.trace := by rw [numberedMatrix_trace hord hσ]                        -- `def_trace`（番号で読む）
 
-/-- **原文 `trace_of_sum_over_binary_words`** の `TensorPow M` での系: `tr(Σ_{ε∈{0,1}^r} B_ε) = Σ_{ε∈{0,1}^r} tr(B_ε)`
-（人手の `r` は Lean の `r + 1`。`trace_binaryWordMatrixSum` と同じ行の鎖）。 -/
-theorem trace_binaryWordMatrixSum_tensorPow {M : ℕ} :
-    ∀ (r : ℕ) (B : (Fin (r + 1) → Fin 2) → TensorPow M),
-      (binaryWordMatrixSum_tensorPow r B).trace = binaryWordComplexSum r (fun ε => (B ε).trace)
-  | 0, B =>
-    calc (binaryWordMatrixSum_tensorPow 0 B).trace
-        = (B (fun _ => 1) + B (fun _ => 0)).trace := rfl  -- `def_sum_over_binary_words`
-      _ = (B (fun _ => 1)).trace + (B (fun _ => 0)).trace := trace_add_tensorPow _ _
-                                                        -- 準備の鎖（`A → B_{(1)}`、`B → B_{(0)}`）
-      _ = binaryWordComplexSum 0 (fun ε => (B ε).trace) := rfl
-                                                        -- `def_sum_over_binary_words_of_complex_numbers`（`z_ε → tr(B_ε)`）を右辺から左辺へ
-  | r + 1, B =>
-    calc (binaryWordMatrixSum_tensorPow (r + 1) B).trace
-        = (binaryWordMatrixSum_tensorPow r
-            (fun ε' => B (Fin.snoc (α := fun _ => Fin 2) ε' 1) + B (Fin.snoc (α := fun _ => Fin 2) ε' 0))).trace := rfl
-                                                        -- `def_sum_over_binary_words`
-      _ = binaryWordComplexSum r
-            (fun ε' => (B (Fin.snoc (α := fun _ => Fin 2) ε' 1) + B (Fin.snoc (α := fun _ => Fin 2) ε' 0)).trace) :=
-          trace_binaryWordMatrixSum_tensorPow r _       -- 帰納法の仮定（`B_{ε'} → B_{(ε',1)} + B_{(ε',0)}`）
-      _ = binaryWordComplexSum r
-            (fun ε' => (B (Fin.snoc (α := fun _ => Fin 2) ε' 1)).trace + (B (Fin.snoc (α := fun _ => Fin 2) ε' 0)).trace) := by
-          congr 1; funext ε'; exact trace_add_tensorPow _ _ -- 準備の鎖を各項へ同時に
-      _ = binaryWordComplexSum (r + 1) (fun ε => (B ε).trace) := rfl
-                                                        -- `def_sum_over_binary_words_of_complex_numbers`（`z_ε → tr(B_ε)`）を右辺から左辺へ
+/-- **原文 `trace_of_sum_over_binary_words`** の `Mat(2^M, ℂ)` の場合: `tr(Σ_{ε∈{0,1}^r} B_ε) = Σ_{ε∈{0,1}^r} tr(B_ε)`
+（人手の `r` は Lean の `r + 1`）。両辺を番号 `ν^{-1}` で読んだ `Fin n` の行列で書き、`Mat(n, ℂ)` の具体版
+`trace_binaryWordMatrixSum` の `n → 2^M` を引く。 -/
+theorem trace_binaryWordMatrixSum_tensorPow {M : ℕ} (r : ℕ) (B : (Fin (r + 1) → Fin 2) → TensorPow M) :
+    (binaryWordMatrixSum_tensorPow r B).trace = binaryWordComplexSum r (fun ε => (B ε).trace) := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  calc (binaryWordMatrixSum_tensorPow r B).trace
+      = (numberedMatrix σ (binaryWordMatrixSum_tensorPow r B)).trace :=
+        (numberedMatrix_trace hord hσ _).symm                                     -- `def_trace`（番号で読む）
+    _ = (binaryWordMatrixSum r (fun ε => numberedMatrix σ (B ε))).trace := by
+        rw [numberedMatrix_binaryWordMatrixSum]                                   -- `def_sum_over_binary_words`（番号で読む）
+    _ = binaryWordComplexSum r (fun ε => (numberedMatrix σ (B ε)).trace) :=
+        trace_binaryWordMatrixSum r _                                             -- `trace_of_sum_over_binary_words` の `n → 2^M`
+    _ = binaryWordComplexSum r (fun ε => (B ε).trace) := by
+        simp only [numberedMatrix_trace hord hσ]                                  -- `def_trace`（番号で読む）を各項へ
 
 end Ising2D

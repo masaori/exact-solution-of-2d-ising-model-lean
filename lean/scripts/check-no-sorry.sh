@@ -172,12 +172,8 @@ targets=(
   Ising2D.concatenated_bases_of_direct_sum_form_basis
   Ising2D.matrix_of_basis_columns_has_inverse
   Ising2D.one_dimensional_subspace_is_multiples_of_nonzero_element
-  Ising2D.linearly_independent_family_of_n_vectors_is_basis
-  Ising2D.CheckFermiSetup.nonzero_elements_of_images_of_check_Q_form_basis
-  Ising2D.CheckFermiSetup.nonzero_elements_of_images_of_check_Q_form_basis_of_necSuf
   Ising2D.subspace_has_basis_of_necSuf
   Ising2D.one_dimensional_subspace_is_multiples_of_nonzero_element_of_necSuf
-  Ising2D.linearly_independent_family_of_n_vectors_is_basis_of_necSuf
   Ising2D.matrix_of_basis_columns_has_inverse_of_necSuf
   Ising2D.concatenated_bases_of_direct_sum_form_basis_of_necSuf
   Ising2D.matDim_eq_finrank
@@ -734,7 +730,6 @@ targets=(
   Ising2D.trace_binaryWordMatrixSum
   Ising2D.trace_binaryWordMatrixSum_of_necSuf
   Ising2D.trace_of_scalar_multiple
-  Ising2D.trace_add_tensorPow
   Ising2D.trace_smul_tensorPow
   Ising2D.trace_binWordSum_tensorPow
   Ising2D.trace_binaryWordMatrixSum_tensorPow
@@ -2097,7 +2092,6 @@ targets=(
   Ising2D.conj_sub_matrix
   Ising2D.conj_neg_matrix_of_necSuf
   Ising2D.conj_sub_matrix_of_necSuf
-  Ising2D.conj_neg_tensorPow
   Ising2D.conj_sub_tensorPow
   Ising2D.conj_neg_tensorPow_of_necSuf
   Ising2D.conj_sub_tensorPow_of_necSuf
@@ -2154,7 +2148,7 @@ targets=(
   Ising2D.smul_matrix_tendsto
   Ising2D.matrix_mul_left_tendsto_of_necSuf
   Ising2D.smul_matrix_tendsto_of_necSuf
-  Ising2D.mul_left_tendsto_tensorPow
+  Ising2D.mul_left_tendsto_tensorPow_of_necSuf
   Ising2D.smul_tendsto_tensorPow
   "Ising2D.NecSuf.mul_left_tendsto'"
   "Ising2D.NecSuf.smul_tendsto'"
@@ -2217,7 +2211,6 @@ targets=(
   Ising2D.matrix_add_hasRealEntries
   Ising2D.matrix_sub_eq_add_real_neg_one_smul
   Ising2D.matrix_sub_hasRealEntries
-  Ising2D.sub_eq_add_real_neg_one_smul_tensorPow
   Ising2D.sub_hasRealEntries_tensorPow
   Ising2D.finite_sum_hasRealEntries
   Ising2D.real_image_add_closed

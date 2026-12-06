@@ -41,7 +41,6 @@
   `[ψ̌_μ, ψ̌_ν]_+ = 0`.
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionCheckIndexSet
-import Ising2D.NecSuf.PairedFermion
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionIntegerDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimIntegerNegationOfSumIsSumOfNegations
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne

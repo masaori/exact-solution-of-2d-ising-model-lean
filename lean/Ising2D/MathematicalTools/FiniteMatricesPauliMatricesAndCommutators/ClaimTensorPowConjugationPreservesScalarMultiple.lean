@@ -6,29 +6,34 @@
 `Mat(n, ℂ)`（添字 `Fin n`）の場合の具体版は `ClaimMatrixConjugationPreservesSums.lean` の `conj_smul_matrix`。
 
 **必要十分版**: `Ising2D/NecSuf/MatrixConjugationSum.lean` の `NecSuf.conj_smul_matrix'`。
-この具体版をその特殊化として得るのは `ClaimMatrixConjugationPreservesSumsFromNecSuf.lean` の `conj_smul_tensorPow_of_necSuf`。
+`TensorPow M` の場合をその特殊化として述べるのは `ClaimMatrixConjugationPreservesSumsFromNecSuf.lean` の `conj_smul_tensorPow_of_necSuf`。
 
 ## 人手証明との対応
 
-* 人手の正則な `B` とその逆行列 `B^{-1}` は、行列 `B`・`Binv : TensorPow M` で受ける。スカラー倍の鎖は `B^{-1}` と `B` の積を使わないので、
-  逆行列の等式の仮定は置かない（本文の主張はこの主張に `Binv → B^{-1}` を入れたものである）。
-  Lean の単元 `(TensorPow M)ˣ` と `Conjugation.T` で主張を書かないのは、単元の記号が本文の定義の一覧
-  （`lean/mathlib-symbols-defined-or-declared-in-text.txt`）に無いためである。
-* 人手の `T_B(A) := (BA)B^{-1}` は Lean の `B * A * Binv`（Lean の `x * y * z` は `(x * y) * z`）で、
-  主張の両辺は `T_B` を定義どおりに開いた形で書く。スカラー倍の鎖の 1・4 行目（「`T_B` の定義」の行）はこの書き方で主張の式に入っている。
-* スカラー倍の鎖の 2・3 行目 ↔ `conj_smul_tensorPow` の `calc` の 2 段。`scalar_multiple_factors_out_of_right_factor`・`..._left_factor` は
-  `Mat(2^M, ℂ)` の具体版 `mul_smul_matrix_tensorPow`・`smul_mul_matrix_tensorPow`（`ClaimIdentityAndScalarMultipleInTensorPowProduct.lean`）。
+* 人手の正則な `B` とその逆行列 `B^{-1}` の受け方、`T_B(A) := (BA)B^{-1}` の書き方は `ClaimTensorPowConjugationPreservesSum.lean` と同じである。
+* 本文の主張は任意の `n` の `Mat(n, ℂ)` について述べてあり、ここはその `n → 2^M` の場合である。両辺を番号で読んだ行列にし、
+  `T_B` を番号で読むこと（`numberedMatrix_conj_tensorPow`）・スカラー倍を番号で読むこと（`numberedMatrix_smul`（`def_matrix_scalar_multiple`））と
+  入れ替えて、添字 `Fin n` の行列の具体版 `conj_smul_matrix`（人手のスカラー倍の鎖の 4 行と 1 対 1）を引く。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 
 namespace Ising2D
 
-/-- **`mat_conj`**（スカラー倍を保つ、`Mat(2^M, ℂ)`）: `T_B(αA) = α T_B(A)`
-（`T_B(X) = (BX)B^{-1}` を開いた形。`Binv` は `B^{-1}`）。人手のスカラー倍の鎖の 4 行。 -/
-theorem conj_smul_tensorPow {M : ℕ} (B Binv : TensorPow M) (α : ℂ) (A : TensorPow M) :
-    B * (α • A) * Binv = α • (B * A * Binv) :=
-  calc B * (α • A) * Binv
-      = (α • (B * A)) * Binv := by rw [mul_smul_matrix_tensorPow]       -- `scalar_multiple_factors_out_of_right_factor`
-    _ = α • (B * A * Binv) := smul_mul_matrix_tensorPow _ _ _           -- `scalar_multiple_factors_out_of_left_factor`
+/-- **`mat_conj`**（スカラー倍を保つ、`Mat(2^M, ℂ)`）: 正則な `B`（`B^{-1}` は `Binv`）について `T_B(αA) = α T_B(A)`
+（`T_B(X) = (BX)B^{-1}` を開いた形）。添字 `Fin n` の行列の具体版 `conj_smul_matrix` を番号で読んだ行列に引く（`n → 2^M`）。 -/
+theorem conj_smul_tensorPow {M : ℕ} (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv * B = 1)
+    (α : ℂ) (A : TensorPow M) :
+    B * (α • A) * Binv = α • (B * A * Binv) := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  obtain ⟨U, hU⟩ := numberedMatrix_conj_tensorPow hord hσ B Binv hB hB'
+  apply numberedMatrix_injective hord hσ                                       -- `def_complex_matrices`
+  calc numberedMatrix σ (B * (α • A) * Binv)
+      = Conjugation.T U (α • numberedMatrix σ A) := by
+        rw [hU, numberedMatrix_smul]                                           -- `T_B` を番号で読む, `def_matrix_scalar_multiple`
+    _ = α • Conjugation.T U (numberedMatrix σ A) :=
+        conj_smul_matrix U _ _                                                 -- `mat_conj` のスカラー倍を保つこと
+    _ = numberedMatrix σ (α • (B * A * Binv)) := by
+        rw [numberedMatrix_smul, hU]                                           -- `def_matrix_scalar_multiple`, `T_B` を番号で読む
 
 end Ising2D

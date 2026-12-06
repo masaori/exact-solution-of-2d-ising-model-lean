@@ -1,12 +1,7 @@
 # 具体版と必要十分版の分離の既知の違反。scripts/lean-concrete-necsuf-separation/check.sh（リポジトリ直下）が読む。
 # DEP 行は「使う側の分類・使う側の宣言」、IMPORT 行は「取り込む側の分類・モジュール・取り込まれる側の分類・モジュール」。
 # 行は減らすだけにする。直して違反でなくなった行は同じ回に消す。
-DEP	concrete	Ising2D.CheckFermiSetup.Qproj_mul_Vprime
-DEP	concrete	Ising2D.CheckFermiSetup.Vprime_mul_Qproj
 DEP	concrete	Ising2D.actsBy_TConj_V1pmHalf
 DEP	concrete	Ising2D.actsBy_TConj_V2H2Form
-IMPORT	concrete	Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenvaluesCheckVprime	derivation	Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrixFromNecSuf
-IMPORT	concrete	Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenvaluesCheckVprime	derivation	Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimContinuityOfProductsAndScalarMultiplesFromNecSuf
-IMPORT	concrete	Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckNumberOperator	necsuf	Ising2D.NecSuf.PairedFermion
 IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimTVActionsOnHatZHatY	derivation	Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheckFromNecSuf
 IMPORT	concrete	Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimTVActionsOnHatZHatY	necsuf	Ising2D.NecSuf.TVAction

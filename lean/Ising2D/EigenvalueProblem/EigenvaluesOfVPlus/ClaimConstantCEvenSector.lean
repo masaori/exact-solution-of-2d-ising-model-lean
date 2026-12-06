@@ -177,7 +177,7 @@ theorem tauPlusPrime_eq_tauPlus (K1 K2star : ℂ) :
         rw [Uflip_conj_matExp _ _ hU hU' S1, Uflip_conj_matExp _ _ hU hU' S2]
     _ = (Uflip M * (matExp S1 * matExp S2) * UflipInv M).trace := by
         -- `conjugation_is_ring_homomorphism` の乗法的（`B → U`）を右辺から左辺へ
-        rw [Conjugation.conj_mul_tensorPow (Uflip M) (UflipInv M) hU']
+        rw [Conjugation.conj_mul_tensorPow (Uflip M) (UflipInv M) hU hU']
     _ = (Uflip M * ((matExp S1 * matExp S2) * UflipInv M)).trace := by
         -- `mat_mult_associative`
         rw [mat_mult_associative_tensorPow (Uflip M) (matExp S1 * matExp S2) (UflipInv M)]

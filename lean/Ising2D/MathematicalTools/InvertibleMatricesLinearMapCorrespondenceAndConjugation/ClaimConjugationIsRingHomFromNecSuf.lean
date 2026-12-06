@@ -110,15 +110,17 @@ section TensorPow
 
 具体版 `conj_mul_tensorPow`・`conj_one_tensorPow`（`ClaimTensorPowConjugationIsRingHom.lean`。`sign_flip_conjugation` Step 2・Step 3 が
 `B = U`、`n = 2^{M_col}` で使う乗法性と単位性）を、`Conj.sandwich_mul`・`Conj.sandwich_one` の係数 `TensorPow M` の特殊化として得る。
-`B^{-1}` は行列 `Binv` で、`Conj.sandwich_mul` の `u * b = 1` に `Binv * B = 1` を、`Conj.sandwich_one` の `b * u = 1` に `B * Binv = 1` を渡す。 -/
+`B^{-1}` は行列 `Binv` で、具体版と同じく両側の等式 `B * Binv = 1`・`Binv * B = 1` を仮定に取り、
+`Conj.sandwich_mul` の `u * b = 1` には `Binv * B = 1` だけを、`Conj.sandwich_one` の `b * u = 1` には `B * Binv = 1` だけを渡す。 -/
 
-theorem conj_mul_tensorPow_of_necSuf {M : ℕ} (B Binv : TensorPow M) (hinv : Binv * B = 1) (A C : TensorPow M) :
+theorem conj_mul_tensorPow_of_necSuf {M : ℕ} (B Binv : TensorPow M) (_hB : B * Binv = 1) (hB' : Binv * B = 1)
+    (A C : TensorPow M) :
     B * (A * C) * Binv = (B * A * Binv) * (B * C * Binv) :=
-  Conj.sandwich_mul (b := B) (u := Binv) hinv A C
+  Conj.sandwich_mul (b := B) (u := Binv) hB' A C
 
-theorem conj_one_tensorPow_of_necSuf {M : ℕ} (B Binv : TensorPow M) (hinv : B * Binv = 1) :
+theorem conj_one_tensorPow_of_necSuf {M : ℕ} (B Binv : TensorPow M) (hB : B * Binv = 1) (_hB' : Binv * B = 1) :
     B * (1 : TensorPow M) * Binv = 1 :=
-  Conj.sandwich_one (b := B) (u := Binv) hinv
+  Conj.sandwich_one (b := B) (u := Binv) hB
 
 end TensorPow
 

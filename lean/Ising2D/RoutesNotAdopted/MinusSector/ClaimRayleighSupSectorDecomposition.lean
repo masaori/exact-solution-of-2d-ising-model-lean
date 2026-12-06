@@ -42,6 +42,15 @@ open Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
 
+/-- 対称行列に対する自己共役性 `(A x)ᵀ y = xᵀ (A y)`。 -/
+theorem mulVec_dotProduct_selfadjoint {n : Type*} [Fintype n] {A : Matrix n n ℝ} (hA : A.IsSymm) (x y : n → ℝ) :
+    x ⬝ᵥ A *ᵥ y = (A *ᵥ x) ⬝ᵥ y := by
+  have hAt : Aᵀ = A := hA.eq
+  have hvm : x ᵥ* A = A *ᵥ x := by
+    conv_lhs => rw [← hAt]
+    exact Matrix.vecMul_transpose A x
+  rw [Matrix.dotProduct_mulVec, hvm]
+
 /-- ノートの `{xᵀWx | x ∈ F^{(s)}, ‖x‖ = 1}`（`s = ±1`）。 -/
 def sectorSet (W ε : Matrix n n ℝ) (s : ℝ) : Set ℝ :=
   {r | ∃ x : n → ℝ, ε *ᵥ x = s • x ∧ vecNorm x = 1 ∧ r = x ⬝ᵥ W *ᵥ x}

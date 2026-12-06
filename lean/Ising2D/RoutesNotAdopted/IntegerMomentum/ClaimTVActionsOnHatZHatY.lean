@@ -97,6 +97,79 @@ theorem TV_preservesLinComb (g1 g2 : (TensorPow M)ˣ) : PreservesLinComb (TV g1 
   (TConj_preservesLinComb g1).comp ((TConj_preservesLinComb g2).comp (TConj_preservesLinComb g1))
 
 
+/-- **合成則**: `(z,y)` に `P` で作用する `T` のあとに `Q` で作用する `S` を施すと `Q P` で作用する。
+原文が `T_{(V)}` の作用を `B_1 B_2 B_1` と計算しているのはこれ。`S` の ℂ 線型性 `hSlin` を使う。 -/
+theorem ActsBy.comp {A : Type*} [AddCommMonoid A] [Module ℂ A] {S T : A → A} {z y : A} {P Q : Matrix (Fin 2) (Fin 2) ℂ}
+    (hT : ActsBy T z y P) (hS : ActsBy S z y Q) (hSlin : PreservesLinComb S) :
+    ActsBy (S ∘ T) z y (Q * P) := by
+  constructor
+  · show S (T z) = _
+    rw [hT.1, hSlin, hS.1, hS.2]
+    match_scalars <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  · show S (T y) = _
+    rw [hT.2, hSlin, hS.1, hS.2]
+    match_scalars <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+/-! ## `B_1(θ) B_2 B_1(θ) = A(θ)` -/
+
+set_option maxHeartbeats 2000000 in
+/-- **`B_1(θ) B_2 B_1(θ)` の明示計算**（原文 `T_V_hatZ_hatY` の最後の一行）。
+
+右辺は原文 `def_A_theta` の `A(θ)` を 5 個の複素パラメータで書き下したものである
+（`A(θ)` の定義そのものは `Ising2D.AMat` ただ 1 つで、こちらは実パラメータ版。
+両者をつなぐのが次の `B1_mul_B2_mul_B1_eq_AMat`）。
+
+`hdual` は双対関係 `sinh 2K_2 · sinh 2K_2^* = 1` から従う等式 `c_2^* = s_2^* c_2`。
+原文はこれを明示していない（ファイル冒頭「原文の問題」参照）。 -/
+theorem B1_mul_B2_mul_B1_eq_explicit (K1 K2star θ c1 s1 c2 c2star s2star : ℂ)
+    (hc1 : c1 = Complex.cosh (2 * K1)) (hs1 : s1 = Complex.sinh (2 * K1))
+    (hc2star : c2star = Complex.cosh (2 * K2star))
+    (hs2star : s2star = Complex.sinh (2 * K2star))
+    (hdual : s2star * c2 = c2star) :
+    B1mat K1 θ * B2mat K2star * B1mat K1 θ =
+      !![c1 * c2star - s1 * s2star * Complex.cos θ,
+         Complex.I * Complex.exp (θ * Complex.I) * s2star *
+           (c1 * Complex.cos θ - Complex.I * Complex.sin θ - s1 * c2);
+         -Complex.I * Complex.exp (-θ * Complex.I) * s2star *
+           (c1 * Complex.cos θ + Complex.I * Complex.sin θ - s1 * c2),
+         c1 * c2star - s1 * s2star * Complex.cos θ] := by
+  subst hc1; subst hs1; subst hc2star; subst hs2star
+  -- 先に行列を展開してから双対関係を使い、`cosh 2K_2^*` を左右とも `s_2^* c_2` に揃える。
+  simp only [B1mat, B2mat]
+  rw [← hdual]
+  have hu : Complex.exp K1 ≠ 0 := Complex.exp_ne_zero _
+  have hq : Complex.exp K2star ≠ 0 := Complex.exp_ne_zero _
+  have hw : Complex.exp (θ * Complex.I) ≠ 0 := Complex.exp_ne_zero _
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two,
+      Complex.cosh, Complex.sinh, Complex.cos, Complex.sin,
+      neg_mul, Complex.exp_neg, two_mul, Complex.exp_add] <;>
+    field_simp <;>
+    ring_nf <;>
+    (try simp only [Complex.I_sq]) <;>
+    (try ring)
+
+/-- **`B_1(θ) B_2 B_1(θ) = A(θ)`**（原文 `T_V_hatZ_hatY` の最後の一行、`AMat` 版）。
+
+原文の `c_1, s_1, c_2, c_2^*, s_2^*` はすべて実数、`θ = θ_μ = 2πμ/M` も実数なので、
+`B1_mul_B2_mul_B1_eq_explicit` の複素パラメータへ `IsingConst` の実数を coe すれば
+`AMat`（`EigenvalueProblem/ReductionToATheta/DefinitionThetaGamma.lean`、`A(θ)` の唯一の定義）に一致する。 -/
+theorem B1_mul_B2_mul_B1_eq_AMat (K : IsingConst) (K1 K2star : ℂ) (θ : ℝ)
+    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
+    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
+    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
+    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
+    (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
+    B1mat K1 (θ : ℂ) * B2mat K2star * B1mat K1 (θ : ℂ) = AMat K θ := by
+  rw [B1_mul_B2_mul_B1_eq_explicit K1 K2star (θ : ℂ)
+    (K.c1 : ℂ) (K.s1 : ℂ) (K.c2 : ℂ) (K.c2star : ℂ) (K.s2star : ℂ)
+    hc1 hs1 hc2star hs2star hdual]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [AMat, Complex.ofReal_cos, Complex.ofReal_sin, Complex.exp_mul_I,
+      mul_comm (Complex.I : ℂ)]
+
 /-! ## 位相因子と `θ_μ` -/
 
 /-- `exp(-i 2πμ/M) = exp(-θ_μ i)`（`θ_μ = 2πμ/M`）。`M = 0` でも両辺 `1` で成り立つ。 -/
