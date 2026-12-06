@@ -7,8 +7,8 @@
 ## 人手証明との対応
 
 人手の交換子 `[P, Q] := PQ − QP`（`def_ad_X_matrix`）は、Lean では式 `P * Q - Q * P` をそのまま書く。
-具体版は、本文がこの主張を引く二つの証明（`nesting_of_commutator_of_H_and_check_Z`・`cosh_sinh_coefficient_conversion_for_check`）が
-使う `n = 2^M` の場合（Lean の `TensorPow M`）だけを置く。人手の 10 行の鎖と、`commutator_of_scalar_multiples_tensorPow` の
+本文がこの主張を引く二つの証明（`nesting_of_commutator_of_H_and_check_Z`・`cosh_sinh_coefficient_conversion_for_check`）が
+使う `n = 2^M` の場合（Lean の `TensorPow M`）だけを置く。本文は一般の `n` で述べるので、この宣言は本文のブロックの具体版ではない。人手の 10 行の鎖と、`commutator_of_scalar_multiples_tensorPow` の
 `calc` の 10 段が 1 対 1 に対応する。
 
 | 人手の行の根拠 | Lean |
@@ -29,8 +29,8 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 
 namespace Ising2D
 
-/-- **人手 `commutator_of_scalar_multiples`**（`Mat(2^M, ℂ)`）: `α, β ∈ ℂ`、`X, W ∈ TensorPow M` について
-`[αX, βW] = (αβ)[X, W]`（人手の 10 行の鎖と 1 対 1 の `calc`）。 -/
+/-- 本文 `commutator_of_scalar_multiples` の `n = 2^M` の場合（本文は一般の `n` で述べるので、本文の欄 `lean` には載せない）:
+`α, β ∈ ℂ`、`X, W ∈ TensorPow M` について `[αX, βW] = (αβ)[X, W]`（人手の 10 行の鎖と 1 対 1 の `calc`）。 -/
 theorem commutator_of_scalar_multiples_tensorPow {M : ℕ} (α β : ℂ) (X W : TensorPow M) :
     (α • X) * (β • W) - (β • W) * (α • X) = (α * β) • (X * W - W * X) :=
   calc (α • X) * (β • W) - (β • W) * (α • X)

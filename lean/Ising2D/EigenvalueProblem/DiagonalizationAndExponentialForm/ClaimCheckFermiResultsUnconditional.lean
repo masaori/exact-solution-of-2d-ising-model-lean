@@ -94,7 +94,7 @@ theorem checkPsi_car' (hM : M ≠ 0) {μ ν : ℤ}
 
 /-- **`action_of_T_check_Vprime_on_check_psi`（015 章の仮定なし）**:
 `T_{(V̌')}(ψ̌_μ^†) = (exp(+γ(θ̃_μ)))_ℂ ψ̌_μ^†`、`T_{(V̌')}(ψ̌_μ) = (exp(-γ(θ̃_μ)))_ℂ ψ̌_μ`。
-Step 6 の一般形は `matExp_conj_eigen_of_scalar_of_exp_product`（`W → ψ̌_μ^†, c → g_μ` と `W → ψ̌_μ, c → -g_μ`）で、
+Step 6 の一般形は `matExp_conj_eigen_of_scalar`（`W → ψ̌_μ^†, c → g_μ` と `W → ψ̌_μ, c → -g_μ`）で、
 結論の鎖の最後の行は `complex_exp_of_real_argument`（`x → ±γ(θ̃_μ)`）である。 -/
 theorem TCheckVprime_checkPsi_pair (hM : M ≠ 0) (j : Fin M) :
     TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
