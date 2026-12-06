@@ -6,6 +6,7 @@ Step 3・Step 3' の極限の鎖と 1 対 1 の calc）と同じ主張を、必�
 `NecSuf.exp_mul_eq_of_mul_eq_smul` と `Ising2D/NecSuf/SimpleEigenvalue.lean` の `NecSuf.mul_exp_eq_of_mul_eq_smul`
 （ℂ 上の完備ノルム環で、`XQ = gQ ⇒ exp(X)Q = e^gQ` とその左右反転）の特殊化として得る。
 -/
+import Ising2D.NecSuf.JointEigenspace
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenvaluesCheckVprime
 import Ising2D.NecSuf.SimpleEigenvalue
 
