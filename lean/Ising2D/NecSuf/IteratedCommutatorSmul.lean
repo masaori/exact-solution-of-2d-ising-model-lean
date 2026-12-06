@@ -8,9 +8,10 @@
 
 ## 手順の対応
 
-具体版と同じく、(i) `ad_{αx} = α ad_x`（`iterComm_smul_left_one`。具体版 `ad_smul_left`）、
-(ii) `ad_x` の線型性（`iterComm_smul_right_one`。具体版 `ad_smul_right`）、
+(i) `ad_{αx} = α ad_x`（`iterComm_smul_left_one`）、(ii) `ad_x` の線型性（`iterComm_smul_right_one`）、
 (iii) `n` についての帰納法で `ad_{αx}^n = α^n ad_x^n`（`iterComm_smul_left`。具体版 `adPow_smul_left`）の 3 段で示す。
+具体版の帰納段階は、(i) と (ii) を合わせた `[αX, βW] = (αβ)[X, W]`（`commutator_of_scalar_multiples_tensorPow`）を
+`β = α^n` で一度に当て、`α α^n = α^n α`（ℂ の積の可換律）と冪の約束で `α^{n+1}` にする。
 
 ## 何が効いているか / 効いていないか
 

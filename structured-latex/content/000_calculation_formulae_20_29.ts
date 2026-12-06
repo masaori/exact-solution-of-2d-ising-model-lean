@@ -3576,6 +3576,7 @@ z\,0_{\mathbb{C}}
     kind: "claim",
     title: { text: "複素数から 0 を引いても変わらない" },
     labels: ["complex_minus_zero_is_self"],
+    lean: ["Ising2D.complex_minus_zero_is_self"],
     statement: [
       paragraph([
         math(String.raw`z \in \mathbb{C}`),
@@ -3619,6 +3620,7 @@ z - 0_{\mathbb{C}}
     kind: "definition",
     title: { text: "複素数の有限積" },
     labels: ["def_finite_product_of_complex_numbers"],
+    lean: ["Ising2D.finset_prod_fin_complex_eq_finite_product_of_complex_numbers"],
     statement: [
       paragraph([
         math(String.raw`m \in \mathbb{Z}_{\geq 1}`),
@@ -4556,6 +4558,7 @@ z^2
     kind: "claim",
     title: { text: "0 の因子を持つ複素数の有限積は 0" },
     labels: ["finite_product_with_zero_factor_is_zero"],
+    lean: ["Ising2D.finite_product_with_zero_factor_is_zero"],
     statement: [
       paragraph([
         math(String.raw`m \in \mathbb{Z}_{\geq 1}`),
@@ -4639,6 +4642,7 @@ z^2
     kind: "claim",
     title: { text: "1 の有限積は 1" },
     labels: ["finite_product_of_complex_ones"],
+    lean: ["Ising2D.finite_product_of_complex_ones"],
     statement: [
       paragraph([
         math(String.raw`m \in \mathbb{Z}_{\geq 1}`),
