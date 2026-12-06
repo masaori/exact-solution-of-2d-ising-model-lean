@@ -35,9 +35,9 @@
 * 行列の冪 `D^0 := I`・`D^{p+1} := D^p D`（`def_matrix_power`）は、具体版 `matrix_conf_pow_zero_and_succ` の添字が `Conf M` に
   限るので、mathlib の `pow_zero`・`pow_succ` で開く。数の冪 `d_k^0 := 1`・`d_k^{p+1} := d_k^p d_k` も `pow_zero`・`pow_succ` である。部分和の係数は、本文の実数 `1/p!` の ℂ への包含（`inclusion_rr_to_cc`）を、Lean では `(p! : ℂ)⁻¹` と読み替えて置く
   （`Representation.lean` の `matExp_hasSum` の係数と同じ形。両者が等しいことはここでは示していない）。
-* `exp_converges` (1b)・`scalar_limit_is_unique`・`complex_minus_zero_is_self`・`abs_basic_properties` は Lean の具体版が無く、部分和の極限は `Representation.lean` の
+* `complex_minus_zero_is_self` は具体版 `complex_minus_zero_is_self` を引く。`exp_converges` (1b)・`scalar_limit_is_unique`・`abs_basic_properties` は Lean の具体版が無く、部分和の極限は `Representation.lean` の
   `matExp_hasSum` と同じく Frobenius ノルムを入れた `NormedSpace.exp_series_hasSum_exp'` から（完備性は直積 `ι → ι → ℂ` のもの）、極限の一意性は
-  mathlib の `tendsto_nhds_unique` から、`0 − 0 = 0`・`|0| = 0` は `sub_zero`・`norm_zero` から得る。
+  mathlib の `tendsto_nhds_unique` から、`|0| = 0` は `norm_zero` から得る。
   `scalar_exp_is_limit_of_partial_sums` は具体版 `CheckFermiSetup.complex_exp_partial_sum_tendsto`
   （`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimEigenvaluesCheckVprime.lean`）を引く。
 * 行列の列・数の列の収束（`def_matrix_norm` の意味の `‖A_N − A‖ → 0`）と Lean の `Tendsto … (𝓝 A)` は、
@@ -49,6 +49,7 @@
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.Representation
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenvaluesCheckVprime
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMinusZeroIsSelf
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Topology.Instances.Matrix
@@ -177,7 +178,7 @@ theorem matrixExp_diagonal_apply (d : ι → ℂ) (k l : ι) :
     have habs : ∀ N : ℕ, ‖S N k l - 0‖ = 0 := fun N =>
       calc ‖S N k l - 0‖
           = ‖(0 : ℂ) - 0‖ := by rw [hS_ne N k l hkl]    -- 上の部分和の成分 `(S_N)_{kl} = 0`
-        _ = ‖(0 : ℂ)‖ := by rw [sub_zero]                -- `complex_minus_zero_is_self`（`z → 0_ℂ`）
+        _ = ‖(0 : ℂ)‖ := by rw [complex_minus_zero_is_self]  -- `complex_minus_zero_is_self`（`z → 0_ℂ`）
         _ = 0 := norm_zero                               -- `abs_basic_properties` (3)
     -- 各項が 0 の実数列なので `|(S_N)_{kl} − 0| → 0`。これが `def_matrix_norm` の `ℂ` の列の収束 `(S_N)_{kl} → 0` である
     have hs_ne : Tendsto (fun N => S N k l) atTop (𝓝 0) := by
