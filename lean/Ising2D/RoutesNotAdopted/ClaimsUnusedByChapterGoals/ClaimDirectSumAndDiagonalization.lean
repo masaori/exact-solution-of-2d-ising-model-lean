@@ -22,7 +22,7 @@
 固有ベクトルからなる基底は「各 `ε` にちょうど 1 本」という形になる
 （`EigenvalueProblem/EigenvaluesOfVPlus/ClaimCheckJointEigenspace.lean` の `trace_Qproj` 参照）。
 
-`V^{(+)}` の対角化可能性の段落と 1 対 1 の具体版は `exists_eigenBasis_VPlus_of_joint_eigenspaces`（段落の中の
+`V^{(+)}` の対角化可能性の段落を一般論で読む導出は `ClaimDirectSumAndDiagonalizationFromNecSuf.lean` の `exists_eigenBasis_VPlus_of_joint_eigenspaces`（段落の中の
 `im Q̌_ε` の元が固有ベクトルであることの鎖は `VPlus_mulVec_of_mem_range`）、
 (1) の「固有値はどれもある `(Λ̌_ε)_ℂ` に等しい」は本文に残したので、その具体版
 （`checkBigLambda_smul_Qproj_mulVec_of_eigenvalue`・`Qproj_mulVec_eq_zero_of_ne_eigenvalue`・`exists_checkBigLambda_eq_of_eigenvalue`）は
@@ -314,45 +314,6 @@ theorem checkBigLambda_pos (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) {s2 
                                                         -- 1・3・4 行目（`Λ̌_ε`・`ǧ(ε)` の定義、`a` の置き方）
     _ > 0 := real_product_of_positives_is_positive _ _ hapos hexp  -- `real_product_of_positives_is_positive`（`a → a`、`b → exp(ǧ(ε))`）
 
-/-- **原文 `eigenvalues_of_V_plus` (1) の対角化可能性の段落（具体版）**: 人手の主張文のとおり、各 `ε` について
-`im Q̌_ε` の 0 でない元 `v ε` を**どう取っても**、`v` は `V^{(+)}` の固有ベクトルからなる `ℂ^{2^{M_col}}` の基底であり
-（`b ε = v ε` を満たす `Basis` がある）、`v ε` は `(Λ̌_ε)_ℂ` に属する。
-人手の段落と 1 対 1 に、`check_joint_eigenspace_decomposition` (5) の直和 `isInternal_range_Qproj` の各成分 `im Q̌_ε` に、
-(4) の `dim im Q̌_ε = 1`（`finrank_range_Qproj`）から `v ε` 1 本の基底（mathlib の `FiniteDimensional.basisSingleton`。1 次元の空間では
-0 でない元 1 本が基底）を取り、それらを合わせた基底（`DirectSum.IsInternal.collectedBasis`。添字は `Σ ε, Unit` で、
-`Equiv.sigmaPUnit` で `ε` の集合へ付け替える）を作る。固有ベクトルであることは段落の後の鎖 `VPlus_mulVec_of_mem_range`。
-添字が `ε` の集合 `Finset (CheckIdx M)`（`{0,1}^𝓜̌` を `ε(μ) = 1` の `μ` の集合で表した Lean の型）そのものなので、
-「各 `ε` が 1 本ずつ」はこの添字の付け方で、「`2^{M_col}` 本」は `card_eps_index` である。
-人手の段落は直和と基底の言葉を本文で定めずに使っており、Lean はそれを mathlib の `DirectSum.IsInternal`・`Basis` で読む。 -/
-theorem exists_eigenBasis_VPlus_of_joint_eigenspaces {r : ℕ} (F : CheckFermiSetup (r + 1))
-    (g : CheckIdx (r + 1) → ℝ) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g)
-    (v : Finset (CheckIdx (r + 1)) → Conf (r + 1) → ℂ)
-    (hvmem : ∀ T, v T ∈ LinearMap.range (Matrix.toLin' (F.Qproj T))) (hv0 : ∀ T, v T ≠ 0) :
-    (∃ b : Basis (Finset (CheckIdx (r + 1))) ℂ (Conf (r + 1) → ℂ), ∀ T, b T = v T) ∧
-      ∀ T, (VPlus (r + 1) s2 K1 K2star).mulVec (v T) = ((checkBigLambda F g s2 T : ℝ) : ℂ) • v T := by
-  -- (4) の `dim_ℂ im Q̌_ε = 1`（`finrank_range_Qproj` は `ℂ` の元としての等式なので、自然数へ戻す）
-  have hfin : ∀ T : Finset (CheckIdx (r + 1)),
-      Module.finrank ℂ (LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T))) = 1 := fun T => by
-    have h := F.finrank_range_Qproj T
-    exact_mod_cast h
-  -- 各 `im Q̌_ε` の、`v ε` 1 本の基底（1 次元なので 1 本）
-  let w : ∀ T : Finset (CheckIdx (r + 1)), LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T)) :=
-    fun T => ⟨v T, hvmem T⟩
-  have hw0 : ∀ T, w T ≠ 0 := fun T h => hv0 T (congrArg Subtype.val h)
-  let bT : ∀ T : Finset (CheckIdx (r + 1)),
-      Basis Unit ℂ (LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T))) :=
-    fun T => FiniteDimensional.basisSingleton Unit (hfin T) (w T) (hw0 T)
-  refine ⟨?_, fun T => ?_⟩
-  · -- (5) の直和から、それらを合わせた `ℂ^{2^{M_col}}` の基底
-    refine ⟨(F.isInternal_range_Qproj.collectedBasis bT).reindex (Equiv.sigmaPUnit _), fun T => ?_⟩
-    simp [Basis.reindex_apply, Equiv.sigmaPUnit, DirectSum.IsInternal.collectedBasis_coe, bT, w]
-  · -- 段落の後の鎖: `y = Q̌_ε x` と書いて `VPlus_mulVec_of_mem_range`
-    obtain ⟨x, hx⟩ := hvmem T
-    rw [← hx, Matrix.toLin'_apply]
-    exact VPlus_mulVec_of_mem_range F g hK1 hK2 hs2 hVeq T x
-
 /-- **原文 `eigenvalues_of_V_plus` (2) の最初の段落の結び**: `V^{(+)}` の固有値はどれも、正の実数 `Λ̌_ε` を
 `inclusion_rr_to_cc` で `ℂ` へ移した `(Λ̌_ε)_ℂ` である。人手と同じく、(1) の「固有値はどれもある `(Λ̌_ε)_ℂ` に等しい」
 （`exists_checkBigLambda_eq_of_eigenvalue`）と上の `checkBigLambda_pos` を合わせる。 -/
@@ -375,7 +336,7 @@ theorem card_eps_index (r : ℕ) : Fintype.card (Finset (CheckIdx (r + 1))) = 2 
 /-- **原文 `eigenvalues_of_V_plus` の「`V^{(+)}` は対角化可能」**（必要十分版
 `NecSuf.exists_eigenBasis_of_matrix_proj` の特殊化）:
 `V^{(+)}` の固有ベクトルからなる基底が存在し、固有値は `Λ̌_ε` である。
-人手の段落と 1 対 1 の具体版は上の `exists_eigenBasis_VPlus_of_joint_eigenspaces` である。 -/
+人手の段落に対応する導出は `exists_eigenBasis_VPlus_of_joint_eigenspaces` である。 -/
 theorem exists_eigenBasis_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)

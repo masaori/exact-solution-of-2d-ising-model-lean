@@ -3,8 +3,8 @@
 
 `SubspacesBasesAndDimension.lean` は人手の `def_dimension` を、mathlib の一般論を使わずに自前で定めて示した
 （`matDim`。存在は `subspace_has_basis`、取り方によらないことは `bases_of_subspace_have_same_number_of_elements`）。
-本文の他の Lean のファイル（`trace_of_idempotent` の `ClaimTraceOfIdempotentFromNecSuf.lean`、`check_joint_eigenspace_decomposition`
-の `ClaimCheckJointEigenspace.lean` など）は次元を mathlib の `Module.finrank` で書いている。両者が同じ数であることを、
+導出版 `ClaimTraceOfIdempotentFromNecSuf.lean` と退避した経路では、次元を mathlib の `Module.finrank` でも読む。
+自前の `matDim` とそれが同じ数であることを、
 自前の基底から mathlib の `Basis` を組んで示す補題を 1 本だけ置く（README 4 節の要件 3）。
 -/
 import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension

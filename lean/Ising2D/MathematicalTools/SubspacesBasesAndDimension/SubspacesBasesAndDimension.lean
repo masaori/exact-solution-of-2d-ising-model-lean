@@ -19,7 +19,7 @@
 
 必要十分版は `Ising2D/NecSuf/SubspacesBasesAndDimension.lean`、特殊化による導出は同じフォルダの
 `SubspacesBasesAndDimensionFromNecSuf.lean`、`def_dimension` の次元と mathlib の `Module.finrank` の一致は
-`DimensionAgreesWithFinrank.lean`。各宣言の段のコメントの根拠名は人手の行の根拠のラベルである。
+`DimensionAgreesWithFinrankFromNecSuf.lean`。各宣言の段のコメントの根拠名は人手の行の根拠のラベルである。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Algebra.BigOperators.Fin

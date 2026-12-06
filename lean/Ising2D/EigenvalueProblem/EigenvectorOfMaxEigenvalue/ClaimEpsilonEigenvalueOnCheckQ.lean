@@ -36,7 +36,6 @@
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.CheckFermiInput
-import Ising2D.MathematicalTools.SubspacesBasesAndDimension.DimensionAgreesWithFinrank
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatColumnwise
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
@@ -94,47 +93,55 @@ theorem Qproj_mulVec_of_mem_range {T : Finset (Fin M)} {w : Conf M → ℂ}
 /-! ## 原文 (1): `im Q̌_ε` は 1 次元 -/
 
 /-- **原文 `check_joint_eigenspace_decomposition` (4) の帰結**:
-`tr(Q̌_ε) = 1` と冪等性から `dim im Q̌_ε = 1`。 -/
+`tr(Q̌_ε) = 1` と冪等性から、行列列の像の次元は 1。 -/
 theorem finrank_range_Qproj (T : Finset (Fin M)) :
-    Module.finrank ℂ (LinearMap.range (Matrix.toLin' (F.Qproj T))) = 1 := by
-  -- `def_dimension` の次元 `matDim` と mathlib の `Module.finrank` の一致（`matDim_eq_finrank` と、列の行列を数ベクトルへ移す線型同型）
-  have hdim : Module.finrank ℂ (LinearMap.range (Matrix.toLin' (F.Qproj T)))
-      = matDim {y : Matrix (Conf M) (Fin 1) ℂ | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
-          (image_of_matrix_is_subspace (F.Qproj T)) := by
-    rw [matDim_eq_finrank]
-    let e : Matrix (Conf M) (Fin 1) ℂ ≃ₗ[ℂ] (Conf M → ℂ) :=
-      LinearEquiv.piCongrRight fun _ => LinearEquiv.funUnique (Fin 1) ℂ ℂ
-    have hmap : (image_of_matrix_is_subspace (F.Qproj T)).toSubmodule.map
-        (e : Matrix (Conf M) (Fin 1) ℂ →ₗ[ℂ] (Conf M → ℂ)) = LinearMap.range (Matrix.toLin' (F.Qproj T)) := by
-      ext y
-      rw [Submodule.mem_map, LinearMap.mem_range]
-      constructor
-      · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
-        exact ⟨fun k => x k 0, funext fun i => rfl⟩
-      · rintro ⟨z, rfl⟩
-        exact ⟨F.Qproj T * Matrix.of (fun k (_ : Fin 1) => z k), ⟨_, rfl⟩, funext fun i => rfl⟩
-    rw [← hmap, (e.submoduleMap _).finrank_eq]
-  have h := trace_of_idempotent (F.Qproj T) ((F.Qproj_mul_Qproj).2 T)  -- `check_joint_eigenspace_decomposition` (1) の `Q̌_ε^2 = Q̌_ε`
+    matDim {y : Matrix (Conf M) (Fin 1) ℂ | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
+      (image_of_matrix_is_subspace (F.Qproj T)) = 1 := by
+  have h := trace_of_idempotent (F.Qproj T) ((F.Qproj_mul_Qproj).2 T)
   rw [F.trace_Qproj T] at h
-  rw [hdim]
   exact_mod_cast h.symm
 
 /-- **原文 (1) の冒頭**: `dim_ℂ im Q̌_ε = 1` なので `im Q̌_ε = ℂq` なる `q ≠ 0` が取れ、`q ∈ im Q̌_ε` なので `q = Q̌_ε x` なる
 `x` が取れる。三つ目の成分が「`im Q̌_ε = ℂq`」の `⊆`（`Q̌_ε y = zq` なる `z ∈ ℂ` が取れること）である。
-`dim = 1` から生成元を取る段は、mathlib の定理 `finrank_eq_one_iff'`（次元が 1 の空間は 1 つの非零元で張られる）を使う。 -/
+`dim = 1` から `matDim_spec` で 1 元の基底を取り、線型独立性からその元が非零であること、
+張る性質から像の各元がそのスカラー倍であることを示す。 -/
 theorem exists_Qproj_spanning_vector (T : Finset (Fin M)) :
     ∃ q : Conf M → ℂ, q ≠ 0 ∧ (∃ x : Conf M → ℂ, F.Qproj T *ᵥ x = q) ∧
       ∀ y : Conf M → ℂ, ∃ z : ℂ, F.Qproj T *ᵥ y = z • q := by
-  obtain ⟨v, hv, hgen⟩ := finrank_eq_one_iff'.1 (F.finrank_range_Qproj T)
-  have hmem : ∀ y : Conf M → ℂ, F.Qproj T *ᵥ y ∈ LinearMap.range (Matrix.toLin' (F.Qproj T)) :=
-    fun y => ⟨y, by simp only [Matrix.toLin'_apply]⟩
-  obtain ⟨x, hx⟩ := v.2
-  refine ⟨(v : Conf M → ℂ), ?_, ⟨x, by simpa only [Matrix.toLin'_apply] using hx⟩, ?_⟩
-  · intro h
-    exact hv (Subtype.ext h)
-  · intro y
-    obtain ⟨c, hc⟩ := hgen ⟨F.Qproj T *ᵥ y, hmem y⟩
-    exact ⟨c, by simpa using congrArg Subtype.val hc.symm⟩
+  let U : Set (Matrix (Conf M) (Fin 1) ℂ) :=
+    {y | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
+  have hU : IsSubspaceMat U := image_of_matrix_is_subspace (F.Qproj T)
+  have hdim : matDim U hU = 1 := F.finrank_range_Qproj T
+  have hspec := matDim_spec U hU
+  rw [hdim] at hspec
+  obtain ⟨b, hb⟩ := hspec
+  let q : Conf M → ℂ := fun i => b 0 i 0
+  have hq0 : q ≠ 0 := by
+    intro hq
+    have hb0 : b 0 ≠ 0 := linearly_independent_family_has_no_zero_element hb.2 0
+    apply hb0
+    ext i j
+    have hj : j = 0 := Subsingleton.elim j 0
+    subst j
+    simpa only [q, Pi.zero_apply, Matrix.zero_apply] using congrFun hq i
+  obtain ⟨xcol, hxcol⟩ : ∃ x : Matrix (Conf M) (Fin 1) ℂ, b 0 = F.Qproj T * x := hb.1.1 0
+  let x : Conf M → ℂ := fun i => xcol i 0
+  have hx : F.Qproj T *ᵥ x = q := by
+    ext i
+    have hi := congrArg (fun A : Matrix (Conf M) (Fin 1) ℂ => A i 0) hxcol
+    simpa only [q, x, Matrix.mul_apply, Matrix.mulVec_apply_eq_sum] using hi.symm
+  refine ⟨q, hq0, ⟨x, hx⟩, ?_⟩
+  intro y
+  let ycol : Matrix (Conf M) (Fin 1) ℂ :=
+    F.Qproj T * Matrix.of (fun k (_ : Fin 1) => y k)
+  have hyU : ycol ∈ U := ⟨_, rfl⟩
+  obtain ⟨c, hc⟩ := hb.1.2 ycol hyU
+  have hc' : ycol = c 0 • b 0 := by simpa only [matLinComb, Fin.sum_univ_one] using hc
+  refine ⟨c 0, ?_⟩
+  ext i
+  have hi := congrArg (fun A : Matrix (Conf M) (Fin 1) ℂ => A i 0) hc'
+  simpa only [ycol, q, Matrix.mul_apply, Matrix.mulVec_apply_eq_sum, Matrix.smul_apply,
+    Pi.smul_apply, Matrix.of_apply] using hi
 
 /-- **原文 (1)** の `Q̌_ε q = q` の 4 行の鎖。 -/
 theorem Qproj_mulVec_generator {T : Finset (Fin M)} {q x : Conf M → ℂ} (hx : F.Qproj T *ᵥ x = q) :
