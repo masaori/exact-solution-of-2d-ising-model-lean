@@ -226,7 +226,7 @@ theorem oneByOne_exp_zero_real : NormedSpace.exp (oneByOneMatrix (0 : ℝ)) = on
       _ = 0 := norm_zero                              -- `matrix_norm_triangle_inequality` (1)
   -- 値が 0 の定数の実数列は 0 に収束するので、`def_matrix_norm` の意味で `S_N([0]_ℝ) → [1]_ℝ`
   have hC : Tendsto S atTop (𝓝 (oneByOneMatrix (1 : ℝ))) := by
-    rw [tendsto_iff_norm_sub_tendsto_zero]
+    refine tendsto_iff_norm_sub_tendsto_zero.mpr ?_
     simp only [hnorm]
     exact tendsto_const_nhds
   -- `S_N([0]_ℝ) → exp([0]_ℝ)`（`def_exp` (1)）
@@ -405,7 +405,7 @@ theorem oneByOne_exp_zero_complex : NormedSpace.exp (oneByOneMatrix (0 : ℂ)) =
       _ = 0 := norm_zero                              -- `matrix_norm_triangle_inequality` (1)
   -- 値が 0 の定数の実数列は 0 に収束するので、`def_matrix_norm` の意味で `S_N([0]_ℂ) → [1]_ℂ`
   have hC : Tendsto S atTop (𝓝 (oneByOneMatrix (1 : ℂ))) := by
-    rw [tendsto_iff_norm_sub_tendsto_zero]
+    refine tendsto_iff_norm_sub_tendsto_zero.mpr ?_
     simp only [hnorm]
     exact tendsto_const_nhds
   -- `S_N([0]_ℂ) → exp([0]_ℂ)`（`def_exp` (1)）
