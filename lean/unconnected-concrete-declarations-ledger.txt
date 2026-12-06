@@ -72,9 +72,6 @@ Ising2D.CheckFermiSetup.nOp_mul_projFactor_step3
 Ising2D.CheckFermiSetup.nonzero_elements_of_images_of_check_Q_form_basis
 Ising2D.CheckFermiSetup.projFactor_comm_factor_step1
 Ising2D.CheckFermiSetup.projFactor_mul_projFactor_eq_zero_step1
-Ising2D.CheckFermiSetup.trace_nOp
-Ising2D.CheckFermiSetup.trace_nOpProd
-Ising2D.CheckFermiSetup.trace_nOpProd_univ
 Ising2D.Conjugation.conj_comp_matrix
 Ising2D.Conjugation.conj_comp_matrix_of_chains
 Ising2D.Conjugation.conj_mul_matrix
@@ -337,8 +334,6 @@ Ising2D.matrix_smul_add
 Ising2D.matrix_smul_sub
 Ising2D.matrix_sub_eq_add_real_neg_one_smul
 Ising2D.matrix_sub_hasRealEntries
-Ising2D.matrix_transpose_norm
-Ising2D.matrix_transpose_tendsto
 Ising2D.maxOfRealFamily
 Ising2D.maxOfRealFamily_eq
 Ising2D.max_eigenvector_in_even_sector

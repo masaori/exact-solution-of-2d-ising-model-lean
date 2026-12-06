@@ -2937,7 +2937,7 @@ targets=(
   Ising2D.CheckFermiSetup.commute_cre_nOp_of_necSuf
   Ising2D.CheckFermiSetup.commute_ann_nOp_of_necSuf
   Ising2D.CheckFermiSetup.nOp_mul_nOp_of_ne_of_necSuf
-  Ising2D.CheckFermiSetup.trace_nOpProd
+  Ising2D.CheckFermiSetup.trace_nOpProd_of_necSuf
   Ising2D.CheckFermiSetup.trace_projFactorProd
   Ising2D.CheckFermiSetup.trace_identity_base_case
   Ising2D.CheckFermiSetup.ann_mul_identity_prep2
@@ -2948,8 +2948,8 @@ targets=(
   Ising2D.CheckFermiSetup.trace_mul_projFactor_eq_half
   Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft
   Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft_of_necSuf
-  Ising2D.CheckFermiSetup.trace_nOp
-  Ising2D.CheckFermiSetup.trace_nOpProd_univ
+  Ising2D.CheckFermiSetup.trace_nOp_of_necSuf
+  Ising2D.CheckFermiSetup.trace_nOpProd_univ_of_necSuf
   Ising2D.CheckFermiSetup.nOp_mul_nOp_of_sq
   Ising2D.CheckFermiSetup.nOp_mul_one_sub_nOp
   Ising2D.CheckFermiSetup.one_sub_nOp_mul_nOp
