@@ -10,32 +10,31 @@
 
 ## 人手証明との対応
 
-* 帰納法は、Lean では `r + 1` 項の和（`Fin (r + 1)` の上の和）について `r` の帰納法で書く。人手の `r ∈ ℤ_{≥1}` が Lean の `r + 1` に当たる。
-  `def_finite_sum_of_matrices` の 2 つの式は `Fin.sum_univ_one`・`Fin.sum_univ_castSucc` で出す。
-* `r = 1` の 2 行 ↔ `| 0` の `calc` の 2 段、帰納法の段の 4 行（有限和の定義 → 帰納法の仮定 → `negation_distributes_over_matrix_sum`
-  → 有限和の定義）↔ `| r + 1` の `calc` の 4 段。`negation_distributes_over_matrix_sum` は `Mat(2^M, ℂ)` の具体版 `neg_add_tensorPow`
-  （`ClaimNegationDistributesOverTensorPowSum.lean`）。
+本文の主張は任意の `m, n` の行列について述べてあり、ここはその `m = n = 2^M` の場合である。両辺を番号で読んだ行列
+（`numberedMatrix σ`、`TensorPowReadAsNumberedMatrix.lean`）にし、符号反転・有限和を番号で読むことと入れ替えて
+（`numberedMatrix_neg`（`def_matrix_negation`）・`numberedMatrix_finite_sum`（`def_finite_sum_of_matrices`））、
+添字 `Fin m`・`Fin n` の行列の具体版 `neg_finite_sum_of_matrices`（人手の帰納法の鎖と 1 対 1）を引く。
+行列の等号は番号で読んだ行列の等号から戻す（`numberedMatrix_injective`、`def_complex_matrices`）。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.TensorPowReadAsNumberedMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverTensorPowSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverMatrixSum
 
 namespace Ising2D
 
 /-- **`finite_sum_of_negated_matrices`**（`Mat(2^M, ℂ)`）: `Σ_{j=1}^{r+1} (-X_j) = -Σ_{j=1}^{r+1} X_j`
-（人手の `r` は Lean の `r + 1`）。`r` についての帰納法。 -/
+（人手の `r` は Lean の `r + 1`）。添字 `Fin n` の行列の具体版 `neg_finite_sum_of_matrices` を番号で読んだ行列に引く。 -/
 theorem neg_finite_sum_tensorPow {M : ℕ} :
-    ∀ (r : ℕ) (X : Fin (r + 1) → TensorPow M), ∑ j, -X j = -∑ j, X j
-  | 0, X =>
-    calc ∑ j : Fin 1, -X j
-        = -X 0 := Fin.sum_univ_one (fun j => -X j)                           -- `def_finite_sum_of_matrices`（項 `-X_j`）
-      _ = -∑ j : Fin 1, X j := by rw [Fin.sum_univ_one]                      -- `def_finite_sum_of_matrices`
-  | r + 1, X =>
-    calc ∑ j : Fin (r + 2), -X j
-        = (∑ j : Fin (r + 1), -X j.castSucc) + -X (Fin.last _) :=
-          Fin.sum_univ_castSucc (fun j => -X j)                              -- `def_finite_sum_of_matrices`（項 `-X_j`）
-      _ = (-∑ j : Fin (r + 1), X j.castSucc) + -X (Fin.last _) := by
-          rw [neg_finite_sum_tensorPow r (fun j => X j.castSucc)]            -- 帰納法の仮定
-      _ = -((∑ j : Fin (r + 1), X j.castSucc) + X (Fin.last _)) :=
-          (neg_add_tensorPow _ _).symm                                       -- `negation_distributes_over_matrix_sum`
-      _ = -∑ j : Fin (r + 2), X j := by rw [Fin.sum_univ_castSucc X]          -- `def_finite_sum_of_matrices`
+    ∀ (r : ℕ) (X : Fin (r + 1) → TensorPow M), ∑ j, -X j = -∑ j, X j := by
+  intro r X
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  apply numberedMatrix_injective hord hσ                                       -- `def_complex_matrices`
+  calc numberedMatrix σ (∑ j, -X j)
+      = ∑ j, -numberedMatrix σ (X j) := by
+        rw [numberedMatrix_finite_sum]
+        simp only [numberedMatrix_neg]                                         -- `def_finite_sum_of_matrices`, `def_matrix_negation`
+    _ = -∑ j, numberedMatrix σ (X j) := neg_finite_sum_of_matrices r _         -- `finite_sum_of_negated_matrices`
+    _ = numberedMatrix σ (-∑ j, X j) := by
+        rw [numberedMatrix_neg, numberedMatrix_finite_sum]                     -- `def_matrix_negation`, `def_finite_sum_of_matrices`
 
 end Ising2D

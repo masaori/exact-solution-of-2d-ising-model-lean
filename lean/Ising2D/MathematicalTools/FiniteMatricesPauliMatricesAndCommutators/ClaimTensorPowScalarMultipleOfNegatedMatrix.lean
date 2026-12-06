@@ -16,8 +16,8 @@
 
 * 行列の等号を、番号で読んだ全ての成分の等号にする（`tensorPow_entries_by_kronecker_numbering`、`def_complex_matrices`）。
 * スカラー倍・符号反転の成分を、番号の上の本文の式へ移す（`tensorPow_smul_apply`（`def_matrix_scalar_multiple`）・`tensorPow_neg_apply`（`def_matrix_negation`））。
-* 番号で読んだ成分の行列（`Fin n` の添字の行列）について、人手の主張の成分の鎖（`ClaimScalarMultipleOfNegatedMatrix.lean` の
-  `smul_neg_matrix_apply`）を引く。人手の主張は任意の `m, n` について述べてあり、ここはその `2^M` の場合である。
+* 番号で読んだ成分の行列（`Fin n` の添字の行列）について、人手の主張（`ClaimScalarMultipleOfNegatedMatrix.lean` の
+  `smul_neg_matrix`）の行列の等号を引き、成分で読む。人手の主張は任意の `m, n` について述べてあり、ここはその `2^M` の場合である。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfNegatedMatrix
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
@@ -37,7 +37,7 @@ theorem smul_neg_matrix_tensorPow {M : ℕ} (a : ℂ) (A : TensorPow M) : a • 
     _ = a * (-Aν i k) := by simp only [hAν, Matrix.of_apply]           -- 番号で読んだ成分の行列 `Aν` の定義
     _ = a * (-Aν) i k := by rw [matrix_neg_apply]                      -- `def_matrix_negation`
     _ = (a • (-Aν)) i k := (matrix_smul_apply _ _ _ _).symm            -- `def_matrix_scalar_multiple`
-    _ = (-(a • Aν)) i k := smul_neg_matrix_apply a Aν i k              -- `scalar_multiple_of_negated_matrix`
+    _ = (-(a • Aν)) i k := congrArg (fun X => X i k) (smul_neg_matrix a Aν)              -- `scalar_multiple_of_negated_matrix`
     _ = -((a • Aν) i k) := matrix_neg_apply _ _ _                      -- `def_matrix_negation`
     _ = -(a * Aν i k) := by rw [matrix_smul_apply]                     -- `def_matrix_scalar_multiple`
     _ = -(a * A (σ i) (σ k)) := by simp only [hAν, Matrix.of_apply]    -- 番号で読んだ成分の行列 `Aν` の定義

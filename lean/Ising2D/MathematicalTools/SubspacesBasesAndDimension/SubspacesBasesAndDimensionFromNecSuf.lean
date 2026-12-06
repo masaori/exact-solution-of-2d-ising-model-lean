@@ -53,11 +53,6 @@ theorem matDim_eq_necSuf (U : Set (Matrix ι κ ℂ)) (hU : IsSubspaceMat U)
 
 end Definitions
 
-theorem isDirectSumOverBinaryWordsMat_iff_necSuf {m n : ℕ} (r : ℕ) (Vs : Set (Matrix (Fin m) (Fin n) ℂ))
-    (U : (Fin (r + 1) → Fin 2) → Set (Matrix (Fin m) (Fin n) ℂ)) :
-    IsDirectSumOverBinaryWordsMat r Vs U ↔ NecSuf.IsDirectSumOverBinaryWords r Vs U := by
-  simp only [IsDirectSumOverBinaryWordsMat, NecSuf.IsDirectSumOverBinaryWords, binaryWordMatrixSum_eq_binWordSum]
-
 theorem finite_sum_of_complex_numbers_times_complex_number_of_necSuf (m : ℕ) (y : Fin (m + 1) → ℂ) (w : ℂ) :
     ∑ j, y j * w = (∑ j, y j) * w :=
   NecSuf.finite_sum_of_complex_numbers_times_complex_number m y w
@@ -121,18 +116,6 @@ theorem subspace_has_basis_of_necSuf (U : Set (Matrix ι κ ℂ)) (_hU : IsSubsp
   classical
   obtain ⟨p, hp, u, hu⟩ := NecSuf.subspace_has_basis (K := ℂ) _ (fun A => matUnit_spans A) U
   exact ⟨p, by rw [← Fintype.card_prod]; exact hp, u, hu⟩
-
-theorem bases_of_subspace_have_same_number_of_elements_of_necSuf {U : Set (Matrix ι κ ℂ)} (_hU : IsSubspaceMat U)
-    {p q : ℕ} {u : Fin p → Matrix ι κ ℂ} {w : Fin q → Matrix ι κ ℂ}
-    (hu : MatIsBasis U u) (hw : MatIsBasis U w) : p = q :=
-  NecSuf.bases_of_subspace_have_same_number_of_elements hu hw
-
-theorem dimension_of_matrix_space_of_necSuf :
-    matDim (Set.univ : Set (Matrix ι κ ℂ)) isSubspaceMat_univ = Fintype.card ι * Fintype.card κ := by
-  classical
-  obtain ⟨u, hu⟩ := matDim_spec (Set.univ : Set (Matrix ι κ ℂ)) isSubspaceMat_univ
-  rw [NecSuf.bases_of_subspace_have_same_number_of_elements hu
-    (NecSuf.matrix_units_form_basis (K := ℂ) (Fintype.equivFin (ι × κ)).symm), Fintype.card_prod]
 
 theorem image_of_matrix_is_subspace_of_necSuf (Q : Matrix ι κ ℂ) :
     IsSubspaceMat {y : Matrix ι (Fin 1) ℂ | ∃ x : Matrix κ (Fin 1) ℂ, y = Q * x} :=
