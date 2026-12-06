@@ -12,8 +12,7 @@
 
 人手証明の略記 `g_1 := γ_1(θ)`、`a := γ_2(θ)`、`b := γ_2(-θ)`、`r := |a|` をそのまま使う
 （`r` は `absGamma2 K θ`）。根拠に引く `relation_of_gamma_2_theta_tilde` (1) の `b = -ā` は
-`gamma2_neg_eq_neg_conj`（その `θ := θ~_μ` への特殊化が (1) の形式化 `gamma2_neg_thetaTilde_eq`。
-本ファイルの Step 1・Step 2 の定理は任意の実数 `θ` について述べるので、特殊化する前の定理を引く）、
+`gamma2_neg_thetaTilde_eq`（`θ := θ~_μ` への特殊化）、
 (2) の `ab = (-|a|^2)_ℂ` は (2) の形式化 `gamma2_mul_gamma2_neg_eq_neg_absSq`（Step 1 の det の鎖は人手どおりこれを代入し、
 実数の符号反転と冪の像を `-(r_ℂ)^2` へ書き換える 6 段を踏む）、その `-(r_ℂ)^2` の形の言い換え
 `gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq` は必要十分版からの導出で引く、
@@ -386,20 +385,20 @@ theorem eigenvalue_AMat_iff (lam : ℂ) :
         det_AMat_sub_smul_eq_zero_iff K θ lam                           -- 準備の因数分解と零因子が無いこと
 
 /-- **人手証明 Step 2**: `v_{+,μ} = (-r, b)` は固有値 `λ_{+,μ} = g_1 + r` の固有ベクトル。 -/
-theorem AMat_mulVec_eigen_pos :
-    AMat K θ *ᵥ ![-((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)]
-      = ((lambdaPlusR K θ : ℝ) : ℂ) • ![-((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)] := by
-  set g₁ := gamma1 K θ with hg₁
-  set a := gamma2 K θ with ha
-  set b := gamma2 K (-θ) with hb₀
-  set r : ℂ := ((absGamma2 K θ : ℝ) : ℂ)
-  have hb : b = -star a := gamma2_neg_eq_neg_conj K θ
-  have haa : a * star a = r ^ 2 := gamma2_mul_conj_eq_absGamma2_sq K θ
+theorem AMat_mulVec_eigen_pos (M : ℕ) (μ : ℤ) :
+    AMat K (thetaTilde M μ) *ᵥ ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]
+      = ((lambdaPlusR K (thetaTilde M μ) : ℝ) : ℂ) • ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)] := by
+  set g₁ := gamma1 K (thetaTilde M μ) with hg₁
+  set a := gamma2 K (thetaTilde M μ) with ha
+  set b := gamma2 K (-thetaTilde M μ) with hb₀
+  set r : ℂ := ((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ)
+  have hb : b = -star a := gamma2_neg_thetaTilde_eq K M μ
+  have haa : a * star a = r ^ 2 := gamma2_mul_conj_eq_absGamma2_sq K (thetaTilde M μ)
   rw [lambdaPlusR_ofReal]
   ext i
   fin_cases i
   · -- 第 1 成分
-    calc (AMat K θ *ᵥ ![-r, b]) 0
+    calc (AMat K (thetaTilde M μ) *ᵥ ![-r, b]) 0
         = g₁ * (-r) + a * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
           rw [AMat_eq]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
@@ -408,7 +407,7 @@ theorem AMat_mulVec_eigen_pos :
       _ = (g₁ + r) * (-r) := by ring                                          -- 分配律
       _ = ((g₁ + r) • ![-r, b]) 0 := by simp                                   -- `(v_+)_1 = -r`
   · -- 第 2 成分（`b = -ā` を使わない）
-    calc (AMat K θ *ᵥ ![-r, b]) 1
+    calc (AMat K (thetaTilde M μ) *ᵥ ![-r, b]) 1
         = (-b) * (-r) + g₁ * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
           rw [AMat_eq]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
@@ -419,20 +418,20 @@ theorem AMat_mulVec_eigen_pos :
       _ = ((g₁ + r) • ![-r, b]) 1 := by simp                       -- `λ_+ = g_1 + r`、`(v_+)_2 = b`
 
 /-- **人手証明 Step 2**: `v_{-,μ} = (+r, b)` は固有値 `λ_{-,μ} = g_1 - r` の固有ベクトル。 -/
-theorem AMat_mulVec_eigen_neg :
-    AMat K θ *ᵥ ![((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)]
-      = ((lambdaMinusR K θ : ℝ) : ℂ) • ![((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)] := by
-  set g₁ := gamma1 K θ with hg₁
-  set a := gamma2 K θ with ha
-  set b := gamma2 K (-θ) with hb₀
-  set r : ℂ := ((absGamma2 K θ : ℝ) : ℂ)
-  have hb : b = -star a := gamma2_neg_eq_neg_conj K θ
-  have haa : a * star a = r ^ 2 := gamma2_mul_conj_eq_absGamma2_sq K θ
+theorem AMat_mulVec_eigen_neg (M : ℕ) (μ : ℤ) :
+    AMat K (thetaTilde M μ) *ᵥ ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]
+      = ((lambdaMinusR K (thetaTilde M μ) : ℝ) : ℂ) • ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)] := by
+  set g₁ := gamma1 K (thetaTilde M μ) with hg₁
+  set a := gamma2 K (thetaTilde M μ) with ha
+  set b := gamma2 K (-thetaTilde M μ) with hb₀
+  set r : ℂ := ((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ)
+  have hb : b = -star a := gamma2_neg_thetaTilde_eq K M μ
+  have haa : a * star a = r ^ 2 := gamma2_mul_conj_eq_absGamma2_sq K (thetaTilde M μ)
   rw [lambdaMinusR_ofReal]
   ext i
   fin_cases i
   · -- 第 1 成分
-    calc (AMat K θ *ᵥ ![r, b]) 0
+    calc (AMat K (thetaTilde M μ) *ᵥ ![r, b]) 0
         = g₁ * r + a * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
           rw [AMat_eq]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
@@ -441,7 +440,7 @@ theorem AMat_mulVec_eigen_neg :
       _ = (g₁ - r) * r := by ring                                             -- 分配律
       _ = ((g₁ - r) • ![r, b]) 0 := by simp                                    -- `(v_-)_1 = +r`
   · -- 第 2 成分（`b = -ā` を使わない）
-    calc (AMat K θ *ᵥ ![r, b]) 1
+    calc (AMat K (thetaTilde M μ) *ᵥ ![r, b]) 1
         = (-b) * r + g₁ * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
           rw [AMat_eq]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
@@ -464,27 +463,27 @@ theorem eigenvector_neg_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : 
   exact gamma2_neg_thetaTilde_ne_zero P hM μ (by simpa using congrFun h 1)
 
 /-- **人手証明 Step 2**: `c` 倍しても固有ベクトルである（`v_{+,μ}` の側）。 -/
-theorem AMat_mulVec_smul_eigen_pos (c : ℂ) :
-    AMat K θ *ᵥ (c • ![-((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)])
-      = ((lambdaPlusR K θ : ℝ) : ℂ) • (c • ![-((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)]) :=
-  calc AMat K θ *ᵥ (c • ![-((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)])
-      = c • (AMat K θ *ᵥ ![-((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)]) :=
+theorem AMat_mulVec_smul_eigen_pos (M : ℕ) (μ : ℤ) (c : ℂ) :
+    AMat K (thetaTilde M μ) *ᵥ (c • ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)])
+      = ((lambdaPlusR K (thetaTilde M μ) : ℝ) : ℂ) • (c • ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
+  calc AMat K (thetaTilde M μ) *ᵥ (c • ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)])
+      = c • (AMat K (thetaTilde M μ) *ᵥ ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
         Matrix.mulVec_smul _ _ _                       -- スカラー倍は積の外へ出る
-    _ = c • (((lambdaPlusR K θ : ℝ) : ℂ) • ![-((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)]) := by
-        rw [AMat_mulVec_eigen_pos]                     -- `A(θ)v = λv` の代入
-    _ = ((lambdaPlusR K θ : ℝ) : ℂ) • (c • ![-((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)]) :=
+    _ = c • (((lambdaPlusR K (thetaTilde M μ) : ℝ) : ℂ) • ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) := by
+        rw [AMat_mulVec_eigen_pos K M μ]                     -- `A(θ)v = λv` の代入
+    _ = ((lambdaPlusR K (thetaTilde M μ) : ℝ) : ℂ) • (c • ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
         smul_comm _ _ _                                -- 積の可換性とスカラー倍の結合
 
 /-- **人手証明 Step 2**: `c` 倍しても固有ベクトルである（`v_{-,μ}` の側）。 -/
-theorem AMat_mulVec_smul_eigen_neg (c : ℂ) :
-    AMat K θ *ᵥ (c • ![((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)])
-      = ((lambdaMinusR K θ : ℝ) : ℂ) • (c • ![((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)]) :=
-  calc AMat K θ *ᵥ (c • ![((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)])
-      = c • (AMat K θ *ᵥ ![((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)]) :=
+theorem AMat_mulVec_smul_eigen_neg (M : ℕ) (μ : ℤ) (c : ℂ) :
+    AMat K (thetaTilde M μ) *ᵥ (c • ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)])
+      = ((lambdaMinusR K (thetaTilde M μ) : ℝ) : ℂ) • (c • ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
+  calc AMat K (thetaTilde M μ) *ᵥ (c • ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)])
+      = c • (AMat K (thetaTilde M μ) *ᵥ ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
         Matrix.mulVec_smul _ _ _                       -- スカラー倍は積の外へ出る
-    _ = c • (((lambdaMinusR K θ : ℝ) : ℂ) • ![((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)]) := by
-        rw [AMat_mulVec_eigen_neg]                     -- `A(θ)v = λv` の代入
-    _ = ((lambdaMinusR K θ : ℝ) : ℂ) • (c • ![((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)]) :=
+    _ = c • (((lambdaMinusR K (thetaTilde M μ) : ℝ) : ℂ) • ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) := by
+        rw [AMat_mulVec_eigen_neg K M μ]                     -- `A(θ)v = λv` の代入
+    _ = ((lambdaMinusR K (thetaTilde M μ) : ℝ) : ℂ) • (c • ![((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]) :=
         smul_comm _ _ _                                -- 積の可換性とスカラー倍の結合
 
 /-- **人手証明の statement**: `c ∈ ℂ^×` について `c v_{+,μ}` は `A(θ~_μ)` の `λ_{+,μ}` に属する固有ベクトル
@@ -493,14 +492,14 @@ theorem AMat_mulVec_smul_eigen_neg (c : ℂ) :
 theorem isEigenvector_smul_eigen_pos (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) {c : ℂ} (hc : c ≠ 0) :
     IsEigenvector (AMat P.const (thetaTilde M μ)) ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ)
       (c • ![-((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ), gamma2 P.const (-thetaTilde M μ)]) :=
-  ⟨smul_ne_zero hc (eigenvector_pos_ne_zero P hM μ), AMat_mulVec_smul_eigen_pos _ _ c⟩
+  ⟨smul_ne_zero hc (eigenvector_pos_ne_zero P hM μ), AMat_mulVec_smul_eigen_pos P.const M μ c⟩
 
 /-- **人手証明の statement**: `c ∈ ℂ^×` について `c v_{-,μ}` は `A(θ~_μ)` の `λ_{-,μ}` に属する固有ベクトル
 （`def_eigenvector`）。 -/
 theorem isEigenvector_smul_eigen_neg (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) {c : ℂ} (hc : c ≠ 0) :
     IsEigenvector (AMat P.const (thetaTilde M μ)) ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ)
       (c • ![((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ), gamma2 P.const (-thetaTilde M μ)]) :=
-  ⟨smul_ne_zero hc (eigenvector_neg_ne_zero P hM μ), AMat_mulVec_smul_eigen_neg _ _ c⟩
+  ⟨smul_ne_zero hc (eigenvector_neg_ne_zero P hM μ), AMat_mulVec_smul_eigen_neg P.const M μ c⟩
 
 /-- **人手証明 Step 1 の末尾**: `λ_{+,μ} ≠ λ_{-,μ}`（`|γ_2| > 0` による）。 -/
 theorem lambdaPlusR_ne_lambdaMinusR (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
@@ -653,8 +652,8 @@ theorem AMat_mulVec_checkCols (P : IsingParam) (M : ℕ) (μ : ℤ) :
       = Matrix.of (fun i k => (checkLambdas P.const M μ k • checkCols P.const M μ k) i) := by
   ext i k
   fin_cases k
-  · exact congrFun (AMat_mulVec_smul_eigen_pos (K := P.const) (θ := thetaTilde M μ) (checkC P.const M μ)) i
-  · exact congrFun (AMat_mulVec_smul_eigen_neg (K := P.const) (θ := thetaTilde M μ) (checkC P.const M μ)) i
+  · exact congrFun (AMat_mulVec_smul_eigen_pos P.const M μ (checkC P.const M μ)) i
+  · exact congrFun (AMat_mulVec_smul_eigen_neg P.const M μ (checkC P.const M μ)) i
 
 /-- **人手証明 Step 2**: `A(θ~_μ) P̌_μ = P̌_μ Ď_μ`（6 行。人手と 1 段ずつの `calc`）。 -/
 theorem AMat_mul_checkPmat (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
