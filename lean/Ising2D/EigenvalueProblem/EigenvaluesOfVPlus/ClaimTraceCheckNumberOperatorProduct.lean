@@ -5,13 +5,11 @@
 `trace_of_check_number_operator_product`（`evenEigen_004_claim_...`）。
 
 **人手の証明と 1 対 1 の具体版**は下の節の `trace_projFactor_finProdLeft`（`k ≥ 1`。積は `def_finite_product_of_matrices` の左から掛ける
-`NecSuf.finProdLeft`、相異なる添字の列は単射 `μ : Fin k → 𝓜̌`）と、基底段階 `trace_identity_base_case`（`k = 0`）である。
+`finiteMatrixProduct`、相異なる添字の列は単射 `μ : Fin k → 𝓜̌`）と、基底段階 `trace_identity_base_case`（`k = 0`）である。
 その**必要十分版**は `Ising2D/NecSuf/TraceOfNumberOperatorProductByLastFactor.lean` の `NecSuf.tau_finProdLeft_projFactor`（同じ手順）で、
 特殊化は `ClaimTraceCheckNumberOperatorProductFromNecSuf.lean` の `trace_projFactor_finProdLeft_of_necSuf`。
-
 同じ主張を添字の集合 `S` と `Finset.noncommProd` で述べた `trace_projFactorProd`、`ň` だけの積の `trace_nOpProd`（人手の「とくに」）は、
-人手と別の手順の必要十分版 `Ising2D/NecSuf/JointEigenspace.lean` の `NecSuf.two_pow_smul_tau_projOn`・`Ising2D/NecSuf/PairedFermion.lean` の
-`NecSuf.two_pow_smul_tau_noncommProd` の特殊化である。
+人手と別の手順の必要十分版の特殊化なので、導出 `ClaimTraceCheckNumberOperatorProductFromNecSuf.lean` に置く。
 
 ## 章 009 との違い
 
@@ -19,12 +17,11 @@
 `k` は `|I|` までしか走れなかった。半整数運動量では `𝓜̌ = {1,…,M}` なので
 `k = M` まで走れて `tr(R_1^{(e_1)}⋯R_M^{(e_M)}) = 2^0 = 1` になる。
 `tr(Q̌_ε) = 1`（同時固有空間が 1 次元）の根拠は、`trace_projFactor_finProdLeft` を `μ → checkIdxOfFin`（`𝓜̌` 全体）で使う
-`ClaimCheckJointEigenspace.lean` の `trace_Qproj_step4` である（人手の範囲外の `M = 0` だけ `trace_projFactorProd` を使う）。
+`ClaimCheckJointEigenspace.lean` の `trace_Qproj_step4` である。
 
 ## 積の順序について
 
 人手証明の帰納法は、相異なる添字の全ての列について、最後の因子を分けて示す。積の順序の入れ替えは使わない。
-`trace_projFactorProd` は `Finset.noncommProd`（可換性の証明を引数に取る積）で述べてある（章 009 の `NecSuf.projOn` と同じ扱い）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckNumberOperator
@@ -35,9 +32,9 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
-import Ising2D.NecSuf.FiniteProductLeft
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatrices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimOnePlusOneIsTwoInCC
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteProductsOfCommutingMatricesFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteProductsOfCommutingMatrices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
@@ -58,74 +55,24 @@ namespace CheckFermiSetup
 
 variable {M : ℕ} (F : CheckFermiSetup M)
 
-/-- 相異なる添字の集合 `S` にわたる `ň_μ` の積（人手証明の `ň_{μ_1}⋯ň_{μ_k}`）。 -/
-noncomputable def nOpProd (S : Finset (CheckIdx M)) : TensorPow M :=
-  S.noncommProd F.nOp fun i _ j _ _ => F.commute_nOp_nOp i j
+/-- 人手の `R_μ^{(e)}`（`R_μ^{(1)} := ň_μ`、`R_μ^{(0)} := I − ň_μ`。`trace_of_check_number_operator_product` の主張と
+`def_check_R_factor`）の、`e = 1` を `μ ∈ T` で表した形。 -/
+noncomputable def projFactor (T : Finset (CheckIdx M)) (μ : CheckIdx M) : TensorPow M :=
+  if μ ∈ T then F.nOp μ else 1 - F.nOp μ
 
-theorem nOpProd_eq (S : Finset (CheckIdx M)) :
-    F.nOpProd S = S.noncommProd F.nOp fun i _ j _ _ => F.commute_nOp_nOp i j := rfl
+theorem projFactor_of_mem {T : Finset (CheckIdx M)} {μ : CheckIdx M} (h : μ ∈ T) : F.projFactor T μ = F.nOp μ :=
+  if_pos h
 
-@[simp]
-theorem nOpProd_empty : F.nOpProd ∅ = 1 := Finset.noncommProd_empty _ _
-
-/-- **原文 `trace_of_check_number_operator_product`**:
-相異なる `μ_1,…,μ_k ∈ 𝓜̌` について `tr(ň_{μ_1}⋯ň_{μ_k}) = 2^{M-k}`。 -/
-theorem trace_nOpProd (S : Finset (CheckIdx M)) :
-    (F.nOpProd S).trace = ((2 ^ (M - S.card) : ℕ) : ℂ) := by
-  have h : ((2 ^ S.card : ℕ) : ℂ) * (F.nOpProd S).trace = ((2 ^ M : ℕ) : ℂ) := by
-    have h0 := NecSuf.two_pow_smul_tau_noncommProd F.cre F.ann F.commute_nOp_nOp
-      (Matrix.trace : TensorPow M → ℂ) (fun x y => Matrix.trace_add x y)
-      (fun x y => Matrix.trace_mul_comm x y) F.acomm_cre_ann_self
-      (fun i j hij => F.commute_cre_nOp hij) (fun i j hij => F.commute_ann_nOp hij) S
-    rw [trace_one_tensorPow, nsmul_eq_mul] at h0
-    exact h0
-  have hle : S.card ≤ M := by
-    have := Finset.card_le_univ S
-    rwa [CheckIdx.card] at this
-  have hsplit : ((2 ^ M : ℕ) : ℂ)
-      = ((2 ^ S.card : ℕ) : ℂ) * ((2 ^ (M - S.card) : ℕ) : ℂ) := by
-    rw [← Nat.cast_mul, ← pow_add]
-    congr 2
-    omega
-  have hne : ((2 ^ S.card : ℕ) : ℂ) ≠ 0 := by simp
-  exact mul_left_cancel₀ hne (h.trans hsplit)
-
-/-- **原文 `trace_of_check_number_operator_product`**（因子の混在を許す主張そのもの）:
-相異なる `μ_1,…,μ_k ∈ 𝓜̌` と `e_1,…,e_k ∈ {0,1}` について `tr(R_{μ_1}^{(e_1)}⋯R_{μ_k}^{(e_k)}) = 2^{M_col-k}`
-（`R_μ^{(1)} = ň_μ`、`R_μ^{(0)} = I - ň_μ`）。
-人手の `{μ_1,…,μ_k}` が Lean の `S`（`k = |S|`）、`e_i = 1` が `μ_i ∈ T`、`R_μ^{(e)}` が `NecSuf.projFactor F.nOp T μ` で、
-積は `NecSuf.projOn`（`Finset.noncommProd`。人手の「積の順序に依らない」）である。右辺の `2^{M_col-k}` は `ℂ` の冪
-（`def_power_of_complex_number`）で、指数は `ℕ` の差（`k ≤ M_col` なので切り捨ては起きない）である。
-必要十分版 `NecSuf.two_pow_smul_tau_projOn` の特殊化で、`2^k · tr(R_{μ_1}^{(e_1)}⋯) = tr(I) = 2^{M_col}` から `2^k` を約分する。
-人手の証明（`k` についての帰納法）と 1 対 1 の具体版は、積を `def_finite_product_of_matrices` の形で書いた下の
-`trace_projFactor_finProdLeft` である。 -/
-theorem trace_projFactorProd (S T : Finset (CheckIdx M)) :
-    (NecSuf.projOn F.nOp F.commute_nOp_nOp S T).trace = (2 : ℂ) ^ (M - S.card) := by
-  have h : (2 : ℂ) ^ S.card * (NecSuf.projOn F.nOp F.commute_nOp_nOp S T).trace = (2 : ℂ) ^ M := by
-    have h0 := NecSuf.two_pow_smul_tau_projOn F.cre F.ann F.commute_nOp_nOp
-      (Matrix.trace : TensorPow M → ℂ) (fun x y => Matrix.trace_add x y)
-      (fun x y => Matrix.trace_mul_comm x y) F.acomm_cre_ann_self
-      (fun i j hij => F.commute_cre_nOp hij) (fun i j hij => F.commute_ann_nOp hij) S T
-    rw [trace_one_tensorPow, nsmul_eq_mul] at h0
-    push_cast at h0
-    exact h0
-  have hle : S.card ≤ M := by
-    have := Finset.card_le_univ S
-    rwa [CheckIdx.card] at this
-  have hsplit : (2 : ℂ) ^ M = (2 : ℂ) ^ S.card * (2 : ℂ) ^ (M - S.card) := by
-    rw [← pow_add]
-    congr 1
-    omega
-  have hne : (2 : ℂ) ^ S.card ≠ 0 := pow_ne_zero _ two_ne_zero
-  exact mul_left_cancel₀ hne (h.trans hsplit)
+theorem projFactor_of_notMem {T : Finset (CheckIdx M)} {μ : CheckIdx M} (h : μ ∉ T) :
+    F.projFactor T μ = 1 - F.nOp μ :=
+  if_neg h
 
 /-! ## 人手の帰納法と 1 対 1 の具体版
 
 人手の証明（`k` についての帰納法。帰納段階は最後の因子 `R_{μ_k}^{(e_k)}` を分ける）の各鎖を、同じ順の `calc` で置く。
 人手の `k ∈ ℤ_{≥1}` が Lean の `r + 1`、相異なる添字の列 `μ_1, …, μ_k` が単射 `μ : Fin (r + 1) → 𝓜̌`（人手の `μ_j` が Lean の `μ (j - 1)`）、
-`e_j` は `μ_j ∈ T` かどうか（`R_{μ_j}^{(e_j)}` が `NecSuf.projFactor F.nOp T (μ (j - 1))`）である。積は人手の
-`def_finite_product_of_matrices` の左から掛ける積で、`Qproj_eq_finProdLeft` と同じく必要十分版の `NecSuf.finProdLeft`（`R := TensorPow M`）で書いてある
-（具体版 `finiteMatrixProduct` は添字の型を一般にしてあり `ι := Conf M` で使えるので、そちらへ移すことは状態台帳の件 (cl3c3j8n2d3d4c44p19)）。人手の `ψ̌_μ^†` が `F.cre μ`、`ψ̌_{M_col+1-μ}` が
+`e_j` は `μ_j ∈ T` かどうか（`R_{μ_j}^{(e_j)}` が `projFactor T (μ (j - 1))`）である。積は人手の
+`def_finite_product_of_matrices` の左から掛ける積 `finiteMatrixProduct`（`ι := Conf M`）である。人手の `ψ̌_μ^†` が `F.cre μ`、`ψ̌_{M_col+1-μ}` が
 `F.ann μ`、`ň_μ = ψ̌_μ^†ψ̌_{M_col+1-μ}` が `F.nOp_def` である。`mat_mult_associative` の行は、
 `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` で受ける。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
 
@@ -169,22 +116,22 @@ theorem ann_mul_identity_prep2 (ν : CheckIdx M) : F.ann ν * 1 = 1 * F.ann ν :
 /-- **人手の準備 2** の `e_j` ごとの鎖（各 3 行）: `μ_j ≠ μ_k` なら
 `ψ̌_{M_col+1-μ_k} R_{μ_j}^{(e_j)} = R_{μ_j}^{(e_j)} ψ̌_{M_col+1-μ_k}`（人手の `μ_k` が `ν`、`μ_j` が `μ`）。 -/
 theorem ann_mul_projFactor_prep2 (T : Finset (CheckIdx M)) {ν μ : CheckIdx M} (h : ν ≠ μ) :
-    F.ann ν * NecSuf.projFactor F.nOp T μ = NecSuf.projFactor F.nOp T μ * F.ann ν := by
+    F.ann ν * F.projFactor T μ = F.projFactor T μ * F.ann ν := by
   by_cases hμ : μ ∈ T
   · -- `e_j = 1`
-    calc F.ann ν * NecSuf.projFactor F.nOp T μ
-        = F.ann ν * F.nOp μ := by rw [NecSuf.projFactor_of_mem hμ]   -- `R_{μ_j}^{(1)}` の定義（主張）
+    calc F.ann ν * F.projFactor T μ
+        = F.ann ν * F.nOp μ := by rw [F.projFactor_of_mem hμ]   -- `R_{μ_j}^{(1)}` の定義（主張）
       _ = F.nOp μ * F.ann ν := F.commute_ann_nOp h                   -- `check_number_operators_commute` (1) の第 2 式（`μ → μ_k`、`ν → μ_j`）
-      _ = NecSuf.projFactor F.nOp T μ * F.ann ν := by rw [NecSuf.projFactor_of_mem hμ]
+      _ = F.projFactor T μ * F.ann ν := by rw [F.projFactor_of_mem hμ]
                                                                       -- `R_{μ_j}^{(1)}` の定義（主張）
   · -- `e_j = 0`
-    calc F.ann ν * NecSuf.projFactor F.nOp T μ
-        = F.ann ν * (1 - F.nOp μ) := by rw [NecSuf.projFactor_of_notMem hμ]
+    calc F.ann ν * F.projFactor T μ
+        = F.ann ν * (1 - F.nOp μ) := by rw [F.projFactor_of_notMem hμ]
                                                                       -- `R_{μ_j}^{(0)}` の定義（主張）
       _ = (1 - F.nOp μ) * F.ann ν :=
           mul_sub_eq_sub_mul_of_commute_tensorPow (F.ann ν) 1 (F.nOp μ)
             (F.ann_mul_identity_prep2 ν) (F.commute_ann_nOp h)        -- `commuting_with_difference`（`G → ψ̌_{M_col+1-μ_k}`、`X → I`、`W → ň_{μ_j}`）。前提は上の 2 つの鎖
-      _ = NecSuf.projFactor F.nOp T μ * F.ann ν := by rw [NecSuf.projFactor_of_notMem hμ]
+      _ = F.projFactor T μ * F.ann ν := by rw [F.projFactor_of_notMem hμ]
                                                                       -- `R_{μ_j}^{(0)}` の定義（主張）
 
 /-- **人手の準備 3**（10 行）: `tr(P(I - ň_{μ_k})) = tr(P) - tr(Pň_{μ_k})`。 -/
@@ -280,13 +227,13 @@ theorem trace_mul_nOp_eq_half (P : TensorPow M) (ν : CheckIdx M) (hP : F.ann ν
 /-- **人手の帰納段階**の二場合（`e_k = 1` の 2 行、`e_k = 0` の 8 行）: `tr(PR_{μ_k}^{(e_k)}) = 2_ℂ^{-1} tr(P)`。 -/
 theorem trace_mul_projFactor_eq_half (T : Finset (CheckIdx M)) (P : TensorPow M) (ν : CheckIdx M)
     (hP : F.ann ν * P = P * F.ann ν) :
-    (P * NecSuf.projFactor F.nOp T ν).trace = (2 : ℂ)⁻¹ * P.trace := by
+    (P * F.projFactor T ν).trace = (2 : ℂ)⁻¹ * P.trace := by
   by_cases hν : ν ∈ T
-  · calc (P * NecSuf.projFactor F.nOp T ν).trace
-        = (P * F.nOp ν).trace := by rw [NecSuf.projFactor_of_mem hν]   -- `R_{μ_k}^{(1)}` の定義（主張）
+  · calc (P * F.projFactor T ν).trace
+        = (P * F.nOp ν).trace := by rw [F.projFactor_of_mem hν]   -- `R_{μ_k}^{(1)}` の定義（主張）
       _ = (2 : ℂ)⁻¹ * P.trace := F.trace_mul_nOp_eq_half P ν hP         -- 直前の鎖
-  · calc (P * NecSuf.projFactor F.nOp T ν).trace
-        = (P * (1 - F.nOp ν)).trace := by rw [NecSuf.projFactor_of_notMem hν]
+  · calc (P * F.projFactor T ν).trace
+        = (P * (1 - F.nOp ν)).trace := by rw [F.projFactor_of_notMem hν]
                                                                        -- `R_{μ_k}^{(0)}` の定義（主張）
       _ = P.trace - (P * F.nOp ν).trace := F.trace_mul_one_sub_nOp_prep3 P ν
                                                                        -- 準備 3
@@ -309,16 +256,16 @@ theorem trace_mul_projFactor_eq_half (T : Finset (CheckIdx M)) (P : TensorPow M)
 `k = 0` の場合は `trace_identity_base_case`。 -/
 theorem trace_projFactor_finProdLeft (T : Finset (CheckIdx M)) :
     ∀ (r : ℕ) (μ : Fin (r + 1) → CheckIdx M), Function.Injective μ →
-      (NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (μ j))).trace = (2 : ℂ) ^ (M - (r + 1))
+      (finiteMatrixProduct r (fun j => F.projFactor T (μ j))).trace = (2 : ℂ) ^ (M - (r + 1))
   | 0, μ, hμ => by
     have hle : 0 + 1 ≤ M := by
       simpa [CheckIdx.card] using Fintype.card_le_of_injective μ hμ   -- `k ≤ M_col`
     have hP : F.ann (μ 0) * 1 = 1 * F.ann (μ 0) :=
       F.ann_mul_identity_prep2 (μ 0)                           -- 準備 2（`k = 1`、`P := I`）の 3 行。`P := I` なので単位行列との積の鎖そのもの
-    calc (NecSuf.finProdLeft 0 (fun j => NecSuf.projFactor F.nOp T (μ j))).trace
-        = (NecSuf.projFactor F.nOp T (μ 0)).trace := by rw [NecSuf.finProdLeft_zero]
+    calc (finiteMatrixProduct 0 (fun j => F.projFactor T (μ j))).trace
+        = (F.projFactor T (μ 0)).trace := by rw [finiteMatrixProduct_zero]
                                                                 -- 準備 1: `def_finite_product_of_matrices`
-      _ = (1 * NecSuf.projFactor F.nOp T (μ 0)).trace := by rw [identity_matrix_mul_tensorPow]
+      _ = (1 * F.projFactor T (μ 0)).trace := by rw [identity_matrix_mul_tensorPow]
                                                                 -- 準備 1: `identity_matrix_is_left_unit_of_mat_mult` を右辺から左辺へ
       _ = (2 : ℂ)⁻¹ * (1 : TensorPow M).trace := F.trace_mul_projFactor_eq_half T 1 (μ 0) hP
                                                                 -- 直前の二場合
@@ -341,16 +288,16 @@ theorem trace_projFactor_finProdLeft (T : Finset (CheckIdx M)) :
       simpa [CheckIdx.card] using Fintype.card_le_of_injective μ hμ   -- `k ≤ M_col`
     have hIH := trace_projFactor_finProdLeft T r (fun j => μ (Fin.castSucc j))
       (hμ.comp (Fin.castSucc_injective _))                            -- 帰納法の仮定（`k → k - 1`）
-    have hP : F.ann (μ (Fin.last (r + 1))) * NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (μ (Fin.castSucc j)))
-        = NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (μ (Fin.castSucc j))) * F.ann (μ (Fin.last (r + 1))) :=
-      commute_finProdLeft_tensorPow r _ _ (fun j =>
+    have hP : F.ann (μ (Fin.last (r + 1))) * finiteMatrixProduct r (fun j => F.projFactor T (μ (Fin.castSucc j)))
+        = finiteMatrixProduct r (fun j => F.projFactor T (μ (Fin.castSucc j))) * F.ann (μ (Fin.last (r + 1))) :=
+      matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow r _ _ (fun j =>
         F.ann_mul_projFactor_prep2 T (fun h => (Fin.castSucc_lt_last j).ne' (hμ h)))
                                                                 -- 準備 2: `matrix_commuting_with_each_factor_commutes_with_finite_product`（`r → k - 1`）
-    calc (NecSuf.finProdLeft (r + 1) (fun j => NecSuf.projFactor F.nOp T (μ j))).trace
-        = (NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (μ (Fin.castSucc j)))
-            * NecSuf.projFactor F.nOp T (μ (Fin.last (r + 1)))).trace := by rw [NecSuf.finProdLeft_succ]
+    calc (finiteMatrixProduct (r + 1) (fun j => F.projFactor T (μ j))).trace
+        = (finiteMatrixProduct r (fun j => F.projFactor T (μ (Fin.castSucc j)))
+            * F.projFactor T (μ (Fin.last (r + 1)))).trace := by rw [finiteMatrixProduct_succ]
                                                                 -- 準備 1: `def_finite_product_of_matrices`（`r → k - 1`）
-      _ = (2 : ℂ)⁻¹ * (NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (μ (Fin.castSucc j)))).trace :=
+      _ = (2 : ℂ)⁻¹ * (finiteMatrixProduct r (fun j => F.projFactor T (μ (Fin.castSucc j)))).trace :=
           F.trace_mul_projFactor_eq_half T _ _ hP               -- 直前の二場合
       _ = (2 : ℂ)⁻¹ * (2 : ℂ) ^ (M - (r + 1)) := by rw [hIH] -- 帰納法の仮定
       _ = (2 : ℂ)⁻¹ * (2 : ℂ) ^ ((M - (r + 1 + 1)) + 1) := by
@@ -365,21 +312,6 @@ theorem trace_projFactor_finProdLeft (T : Finset (CheckIdx M)) :
       _ = 1 * (2 : ℂ) ^ (M - (r + 1 + 1)) := by rw [inv_two_mul_two_prep4]
                                                                 -- 準備 4 の `2_ℂ^{-1} 2_ℂ = 1_ℂ`
       _ = (2 : ℂ) ^ (M - (r + 1 + 1)) := complex_numbers_form_a_field_one_mul _                    -- `complex_numbers_form_a_field` の積の単位元
-
-/-- **原文の「とくに」**: `tr(ň_μ) = 2^{M-1}`。 -/
-theorem trace_nOp (i : CheckIdx M) : (F.nOp i).trace = ((2 ^ (M - 1) : ℕ) : ℂ) := by
-  have h := F.trace_nOpProd {i}
-  rw [Finset.card_singleton] at h
-  have he : F.nOpProd {i} = F.nOp i := by
-    simp [nOpProd, CheckFermiSetup.nOp]
-  rwa [he] at h
-
-/-- **原文の「とくに」**: `k = M` のとき `tr(ň_1⋯ň_M) = 1`。
-章 009 では `|I| = M` が言えないのでこの形にはならない。 -/
-theorem trace_nOpProd_univ :
-    (F.nOpProd (Finset.univ : Finset (CheckIdx M))).trace = 1 := by
-  have h := F.trace_nOpProd Finset.univ
-  rwa [Finset.card_univ, CheckIdx.card, Nat.sub_self, pow_zero, Nat.cast_one] at h
 
 end CheckFermiSetup
 
