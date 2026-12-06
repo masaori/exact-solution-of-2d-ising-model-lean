@@ -632,6 +632,15 @@ targets=(
   Ising2D.matrixExp_diagonal
   Ising2D.matrixExp_diagonal_apply
   Ising2D.matExp_diagonal
+  Ising2D.oneByOneMatrix_eq_of_entry
+  Ising2D.real_exp_eq_oneByOne_exp_entry
+  Ising2D.complex_exp_eq_oneByOne_exp_entry
+  Ising2D.real_scalar_exp_product
+  Ising2D.complex_scalar_exp_product
+  Ising2D.oneByOne_exp_zero_real
+  Ising2D.oneByOne_exp_zero_complex
+  Ising2D.real_scalar_exp_zero
+  Ising2D.complex_scalar_exp_zero
   Ising2D.real_exp_mul_exp_neg
   Ising2D.real_exp_ne_zero
   Ising2D.real_exp_nonneg

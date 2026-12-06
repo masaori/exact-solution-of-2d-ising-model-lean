@@ -43,6 +43,7 @@
   背理の鎖（`0 < g ∧ g ≤ 1 ⟹ g^2 ≤ 1`）と結論の段（`g^2 > 1` と背理の鎖から `g > 1`）である。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealTwo
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenATildeDiag
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfComplexNumberIsProduct
@@ -157,11 +158,11 @@ theorem exp_I_mul_exp_neg_I_mul (θ : ℝ) :
   calc ep * em
       = Complex.exp (Complex.I * (θ : ℂ)) * Complex.exp (-(Complex.I * (θ : ℂ))) := rfl
                           -- 1 行目: `e_±` の定義
-    _ = Complex.exp (Complex.I * (θ : ℂ) + -(Complex.I * (θ : ℂ))) := (Complex.exp_add _ _).symm
+    _ = Complex.exp (Complex.I * (θ : ℂ) + -(Complex.I * (θ : ℂ))) := complex_scalar_exp_product _ _
                           -- 2 行目: `scalar_exp_product` を `K = ℂ` で
     _ = Complex.exp 0 := by rw [complex_numbers_form_a_field_add_neg]
                           -- 3 行目: `complex_numbers_form_a_field` の加法の逆元
-    _ = 1 := Complex.exp_zero
+    _ = 1 := complex_scalar_exp_zero
                           -- 4 行目: `scalar_exp_zero` を `K = ℂ` で
 
 /-- **人手証明 `det_A_theta_tilde` の第一の準備の `-(-z) = z`**（`z ∈ ℂ`、人手の 5 行）。 -/

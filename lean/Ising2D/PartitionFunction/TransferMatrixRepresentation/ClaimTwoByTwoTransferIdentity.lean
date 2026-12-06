@@ -33,7 +33,9 @@
   （`exp_smul_pauliX_eq_cosh_add_sinh`）、成分の書き下し（`exp_smul_pauliX`）を経て、`t = τ_ℂ` を代入し
   `Complex.ofReal_cosh`・`Complex.ofReal_sinh` で読み替える。
 * 「`exp(±K_2^*)` を `r` で書く」→ `exp_neg_Kstar`（`e^{-K_2^*} = r`）・`exp_Kstar`（`e^{K_2^*} = 1/r`）。
-  人手の `exp(-2K_2^*) = t` と平方根の一意性の段ではなく、`Real.rpow_def_of_pos` と `ring_nf` で閉じる。
+  `exp_neg_Kstar` は人手の `exp(-2K_2^*) = t` と平方根の一意性の段ではなく、`Real.rpow_def_of_pos` と `ring_nf` で閉じる。
+  `exp_Kstar` は人手の鎖 `exp(K_2^*) r = exp(K_2^*)exp(-K_2^*) = exp(0) = 1` を `scalar_exp_product`・`scalar_exp_zero` の
+  具体版で引く。
   人手の `cosh K_2^* = (1+t)/(2r)`・`sinh K_2^* = (1-t)/(2r)`・`1 ± t = exp(±K_2)/cosh K_2` に当たる補題は無い。
 * 「前因子」と「示すべき 2 つの等式」`q cosh K_2^* = exp(K_2)`・`q sinh K_2^* = exp(-K_2)` →
   `sqrt_two_s2_eq`（`q = 2(sinh K_2 cosh K_2)^{1/2}`。人手の `q/(2r) = cosh K_2` とは別の式）・
@@ -53,6 +55,7 @@
 具体的な恒等式そのものであり、取り払える構造が無いので必要十分版を置かない。
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionSecondDualCouplingConstant
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
@@ -150,12 +153,24 @@ theorem exp_neg_Kstar {K2 : ℝ} (h : 0 < K2) :
   -- `sqrt_nonnegative_existence_uniqueness` の一意性と `definition_of_sqrt_r_positive` より `exp(-K_2^*) = r`
   rw [← hsq, Real.sqrt_sq (real_exp_positive _).le]
 
-/-- 同じ中間目標の `e^{K_2^*} = 1/r`（人手の段と 1 対 1 でない）。 -/
+/-- 同じ中間目標の `e^{K_2^*} = 1/r`。人手の鎖 `exp(K_2^*) r = exp(K_2^*)exp(-K_2^*) = exp(0) = 1` と 1 対 1
+（`exp(K_2^*)exp(-K_2^*) = exp(0)` の行は、Lean では `scalar_exp_product` の段と `K_2^* + (-K_2^*) = 0` の段に分かれる）。
+`exp(K_2^*) r = 1` から `exp(K_2^*) = 1/r` へは `r = exp(-K_2^*) > 0`（`real_exp_positive`）で割る。 -/
 theorem exp_Kstar {K2 : ℝ} (h : 0 < K2) :
     Real.exp (Kstar K2) = 1 / Real.sqrt (Real.tanh K2) := by
-  have h1 : Real.exp (Kstar K2) = (Real.exp (-(Kstar K2)))⁻¹ := by
-    rw [Real.exp_neg, inv_inv]
-  rw [h1, exp_neg_Kstar h, one_div]
+  have hr : Real.exp (Kstar K2) * Real.sqrt (Real.tanh K2) = 1 :=
+    calc Real.exp (Kstar K2) * Real.sqrt (Real.tanh K2)
+        = Real.exp (Kstar K2) * Real.exp (-(Kstar K2)) := by rw [exp_neg_Kstar h]
+                                        -- `exp(-K_2^*) = r`
+      _ = Real.exp (Kstar K2 + -(Kstar K2)) := real_scalar_exp_product _ _
+                                        -- `scalar_exp_product`
+      _ = Real.exp 0 := by rw [add_neg_cancel]
+                                        -- `K_2^* + (-K_2^*) = 0`
+      _ = 1 := real_scalar_exp_zero     -- `scalar_exp_zero`
+  have hr0 : Real.sqrt (Real.tanh K2) ≠ 0 := by
+    rw [← exp_neg_Kstar h]
+    exact ne_of_gt (real_exp_positive _)
+  exact (eq_div_iff hr0).2 hr
 
 /-! ## 前因子 `(2 s_2)^{1/2}` -/
 
