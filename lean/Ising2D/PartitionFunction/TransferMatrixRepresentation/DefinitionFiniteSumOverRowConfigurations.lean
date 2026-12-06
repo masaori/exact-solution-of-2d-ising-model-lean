@@ -31,7 +31,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 
 namespace Ising2D
 
-/-- **`def_inverse_of_row_configuration_numbering`**: 人手の `ord^{-1} : {1,…,2^{M_col}} → 𝔐` は在る。
+/-- 本文にブロックの無い補助（行配位の番号付け `ord` の逆写像があること）: 人手の `ord^{-1} : {1,…,2^{M_col}} → 𝔐` は在る。
 Lean の添字 `k : Fin n` の像 `finIndexToZZ n k` を人手の添字とし、`n` を `2^{M_col}` と書く代わりに
 「`ord` の値は全て `{1,…,n}` の元の像であり、`{1,…,n}` の全ての元の像は `ord` の値である」という条件で定める
 （主張の型に冪の記号を出さないため。`row_configuration_numbering_bijective` から `n = 2^{M_col}` に決まる）。
@@ -58,7 +58,7 @@ theorem exists_inverse_of_row_configuration_numbering (M : ℕ) :
   choose σ hσ using hinv
   exact ⟨2 ^ M, σ, hord, hσ⟩
 
-/-- **`def_finite_sum_of_complex_numbers_over_row_configurations`**: Lean の `SpinConf M` の上の複素数の `Finset.sum` は、
+/-- 本文にブロックの無い補助（行配位の上の複素数の有限和と Lean の `Finset.sum` の一致）: Lean の `SpinConf M` の上の複素数の `Finset.sum` は、
 本文の `Σ_{s∈𝔐} a(s) := Σ_{k=1}^{2^{M_col}} a(ord^{-1}(k))` の右辺に等しい（Lean だけの段の補題。上の説明を見よ）。 -/
 theorem finset_sum_spinConf_complex_eq_finite_sum_over_row_configurations (M : ℕ) :
     ∀ (n : ℕ), (∀ μ : SpinConf M, ∃ k : Fin n, rowConfigOrd μ = finIndexToZZ n k) →
@@ -74,7 +74,7 @@ theorem finset_sum_spinConf_complex_eq_finite_sum_over_row_configurations (M : �
       (by rw [hσ, hk])⟩
   exact (Fintype.sum_bijective σ hbij (fun k => a (σ k)) a (fun _ => rfl)).symm
 
-/-- **`def_finite_sum_of_real_numbers_over_row_configurations`**: Lean の `SpinConf M` の上の実数の `Finset.sum` は、
+/-- 本文にブロックの無い補助（行配位の上の実数の有限和と Lean の `Finset.sum` の一致）: Lean の `SpinConf M` の上の実数の `Finset.sum` は、
 本文の `Σ_{s∈𝔐} a(s) := Σ_{k=1}^{2^{M_col}} a(ord^{-1}(k))` の右辺に等しい（Lean だけの段の補題。上の説明を見よ）。 -/
 theorem finset_sum_spinConf_real_eq_finite_sum_over_row_configurations (M : ℕ) :
     ∀ (n : ℕ), (∀ μ : SpinConf M, ∃ k : Fin n, rowConfigOrd μ = finIndexToZZ n k) →

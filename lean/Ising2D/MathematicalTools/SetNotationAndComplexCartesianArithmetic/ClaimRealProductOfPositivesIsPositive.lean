@@ -22,7 +22,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 
 namespace Ising2D
 
-/-- **人手 `real_product_of_positives_is_positive`**: `a, b ∈ ℝ`、`0 < a`、`0 < b` について `0 < a·b`
+/-- 本文にブロックの無い補助（正の実数の積が正であること）: `a, b ∈ ℝ`、`0 < a`、`0 < b` について `0 < a·b`
 （`≤` の乗法との両立で `0 ≤ a·b`、`real_product_of_nonzero_is_nonzero` で `a·b ≠ 0` を出し、`def_real_strict_order` で合わせる）。 -/
 theorem real_product_of_positives_is_positive (a b : ℝ) (ha : 0 < a) (hb : 0 < b) : 0 < a * b := by
   have ha' : 0 ≤ a ∧ (0 : ℝ) ≠ a := (real_lt_iff_le_and_ne 0 a).mp ha      -- 準備: `def_real_strict_order`（`x → 0, y → a`）

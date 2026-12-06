@@ -51,18 +51,18 @@ structure IsSubspaceMat (U : Set (Matrix ι κ ℂ)) : Prop where
   add_mem : ∀ {A B : Matrix ι κ ℂ}, A ∈ U → B ∈ U → A + B ∈ U
   smul_mem : ∀ (a : ℂ) {A : Matrix ι κ ℂ}, A ∈ U → a • A ∈ U
 
-/-- **`def_linear_combination`**: `Σ_{t=1}^{p} c_t u_t`（`p = 0` では `O`）。 -/
+/-- 本文にブロックの無い補助（線型結合の定義）: `Σ_{t=1}^{p} c_t u_t`（`p = 0` では `O`）。 -/
 def matLinComb {p : ℕ} (c : Fin p → ℂ) (u : Fin p → Matrix ι κ ℂ) : Matrix ι κ ℂ := ∑ t, c t • u t
 
 /-- `A` は族 `(u_1,…,u_p)` の線型結合である（`def_linear_combination` の最後の文）。 -/
 def MatIsLinComb (A : Matrix ι κ ℂ) {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
   ∃ c : Fin p → ℂ, A = matLinComb c u
 
-/-- **`def_spanning_family`**。 -/
+/-- 本文にブロックの無い補助（部分空間を張る族の定義）。 -/
 def MatSpans (U : Set (Matrix ι κ ℂ)) {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
   (∀ t, u t ∈ U) ∧ ∀ A ∈ U, MatIsLinComb A u
 
-/-- **`def_linearly_independent`**。 -/
+/-- 本文にブロックの無い補助（数ベクトルの族の線型独立性の定義）。 -/
 def MatLinIndep {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
   ∀ c : Fin p → ℂ, matLinComb c u = 0 → ∀ t, c t = 0
 
@@ -70,17 +70,17 @@ def MatLinIndep {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
 def MatIsBasis (U : Set (Matrix ι κ ℂ)) {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
   MatSpans U u ∧ MatLinIndep u
 
-/-- **`def_basis_indexed_by_finite_set`**: 全単射 `π : {1,…,#𝒜} → 𝒜` で並べた族が基底になるもの。 -/
+/-- 本文にブロックの無い補助（有限集合で添字づけた基底の定義）: 全単射 `π : {1,…,#𝒜} → 𝒜` で並べた族が基底になるもの。 -/
 def MatIsBasisIndexed (U : Set (Matrix ι κ ℂ)) {α : Type*} [Fintype α] (u : α → Matrix ι κ ℂ) : Prop :=
   ∃ π : Fin (Fintype.card α) ≃ α, MatIsBasis U (u ∘ π)
 
-/-- **`def_direct_sum_of_two_subspaces`**: `V = U ⊕ W`。 -/
+/-- 本文にブロックの無い補助（二つの部分空間の直和の定義）: `V = U ⊕ W`。 -/
 def IsDirectSumOfTwoMat (Vs U W : Set (Matrix ι κ ℂ)) : Prop :=
   U ⊆ Vs ∧ W ⊆ Vs ∧ (∀ v ∈ Vs, ∃ u ∈ U, ∃ w ∈ W, v = u + w) ∧ ∀ x, x ∈ U → x ∈ W → x = 0
 
 end Definitions
 
-/-- **`def_direct_sum_over_binary_words`**: `V = ⨁_{ε∈{0,1}^{r+1}} U_ε`（和は `def_sum_over_binary_words` の
+/-- 本文にブロックの無い補助（二値の語で添字づけた部分空間の直和の定義）: `V = ⨁_{ε∈{0,1}^{r+1}} U_ε`（和は `def_sum_over_binary_words` の
 `binaryWordMatrixSum`。人手の `r` は Lean の `r + 1`）。 -/
 def IsDirectSumOverBinaryWordsMat {m n : ℕ} (r : ℕ) (Vs : Set (Matrix (Fin m) (Fin n) ℂ))
     (U : (Fin (r + 1) → Fin 2) → Set (Matrix (Fin m) (Fin n) ℂ)) : Prop :=
@@ -88,7 +88,7 @@ def IsDirectSumOverBinaryWordsMat {m n : ℕ} (r : ℕ) (Vs : Set (Matrix (Fin m
     (∀ v ∈ Vs, ∃ u : (Fin (r + 1) → Fin 2) → Matrix (Fin m) (Fin n) ℂ, (∀ ε, u ε ∈ U ε) ∧ v = binaryWordMatrixSum r u) ∧
     ∀ u : (Fin (r + 1) → Fin 2) → Matrix (Fin m) (Fin n) ℂ, (∀ ε, u ε ∈ U ε) → binaryWordMatrixSum r u = 0 → ∀ ε, u ε = 0
 
-/-- **`finite_sum_of_complex_numbers_times_complex_number`**: `Σ_{j=1}^{m} (y_j w) = (Σ y_j) w`（人手の `m ≥ 1` は Lean の `m + 1`）。 -/
+/-- 本文にブロックの無い補助（複素数の有限和に複素数を右から掛ける分配）: `Σ_{j=1}^{m} (y_j w) = (Σ y_j) w`（人手の `m ≥ 1` は Lean の `m + 1`）。 -/
 theorem finite_sum_of_complex_numbers_times_complex_number :
     ∀ (m : ℕ) (y : Fin (m + 1) → ℂ) (w : ℂ), ∑ j, y j * w = (∑ j, y j) * w
   | 0, y, w => by
@@ -109,18 +109,18 @@ section MatrixSpace
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **`linear_combination_splits_off_last_term`**。 -/
+/-- 本文にブロックの無い補助（線型結合から最後の項を分けること）。 -/
 theorem linear_combination_splits_off_last_term {p : ℕ} (c : Fin (p + 1) → ℂ) (u : Fin (p + 1) → Matrix ι κ ℂ) :
     matLinComb c u = matLinComb (fun t => c t.castSucc) (fun t => u t.castSucc) + c (Fin.last p) • u (Fin.last p) :=
   Fin.sum_univ_castSucc _                                    -- `def_linear_combination`・`def_finite_sum_of_matrices`（`p = 0` では `zero_matrix_plus_matrix`）
 
-/-- **`matrix_sum_is_associative`**（成分ごとの `ℂ` の和の結合律）。 -/
+/-- 本文にブロックの無い補助（行列の和の結合律）（成分ごとの `ℂ` の和の結合律）。 -/
 theorem matrix_sum_is_associative (A B C : Matrix ι κ ℂ) : (A + B) + C = A + (B + C) := by
   ext i k
   simp only [Matrix.add_apply]                               -- `def_matrix_sum`
   exact complex_numbers_form_a_field_add_assoc _ _ _  -- `complex_numbers_form_a_field` の和の結合律
 
-/-- **`linear_combination_splits_into_two_blocks`**（`s` についての帰納法）。 -/
+/-- 本文にブロックの無い補助（線型結合を二つの塊に分けること）（`s` についての帰納法）。 -/
 theorem linear_combination_splits_into_two_blocks {r : ℕ} :
     ∀ (s : ℕ) (c : Fin (r + s) → ℂ) (v : Fin (r + s) → Matrix ι κ ℂ),
       matLinComb c v
@@ -137,7 +137,7 @@ theorem linear_combination_splits_into_two_blocks {r : ℕ} :
     rw [h2, matrix_sum_is_associative, h3]                    -- `matrix_sum_is_associative`・`linear_combination_splits_off_last_term` を右辺から左辺へ
     rfl
 
-/-- **`linear_combination_of_subspace_elements_stays_in_subspace`**（`p` についての帰納法）。 -/
+/-- 本文にブロックの無い補助（部分空間の元の線型結合が部分空間に留まること）（`p` についての帰納法）。 -/
 theorem linear_combination_of_subspace_elements_stays_in_subspace {U : Set (Matrix ι κ ℂ)} (hU : IsSubspaceMat U) :
     ∀ {p : ℕ} (c : Fin p → ℂ) (u : Fin p → Matrix ι κ ℂ), (∀ t, u t ∈ U) → matLinComb c u ∈ U
   | 0, c, u, _ => by
@@ -148,7 +148,7 @@ theorem linear_combination_of_subspace_elements_stays_in_subspace {U : Set (Matr
       (linear_combination_of_subspace_elements_stays_in_subspace hU _ _ fun t => hu _)  -- 帰納法の仮定
       (hU.smul_mem _ (hu _))                                  -- `def_subspace` (iii)
 
-/-- **`linearly_independent_family_has_no_zero_element`**（`c_t := δ_{ts}`）。 -/
+/-- 本文にブロックの無い補助（線型独立な族が零を含まないこと）（`c_t := δ_{ts}`）。 -/
 theorem linearly_independent_family_has_no_zero_element {p : ℕ} {u : Fin p → Matrix ι κ ℂ}
     (hu : MatLinIndep u) (s : Fin p) : u s ≠ 0 := by
   intro hs
@@ -165,7 +165,7 @@ theorem linearly_independent_family_has_no_zero_element {p : ℕ} {u : Fin p →
 
 end MatrixSpace
 
-/-- **`homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution`**（`q` についての帰納法。
+/-- 本文にブロックの無い補助（未知数の方が多い斉次連立一次方程式が零でない解を持つこと）（`q` についての帰納法。
 人手の `p` は Lean の `p' + 1`。`q = 0` の段の `δ` を置かない場合分けは、Lean では `Fin 0` の上の空の条件に含まれる）。 -/
 theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
     ∀ (q p : ℕ), q < p → ∀ a : Fin p → Fin q → ℂ,
@@ -222,7 +222,7 @@ section MatrixSpace2
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **`linearly_independent_family_is_no_longer_than_spanning_family`**（人手の `q ≥ 1`。Lean の証明はこれを使わない）。 -/
+/-- 本文にブロックの無い補助（線型独立な族の長さが張る族の長さ以下であること）（人手の `q ≥ 1`。Lean の証明はこれを使わない）。 -/
 theorem linearly_independent_family_is_no_longer_than_spanning_family {p q : ℕ} (_hq : 1 ≤ q)
     (u : Fin p → Matrix ι κ ℂ) (w : Fin q → Matrix ι κ ℂ) (hu : ∀ i, MatIsLinComb (u i) w)
     (hind : MatLinIndep u) : p ≤ q := by
@@ -254,7 +254,7 @@ theorem linearly_independent_family_is_no_longer_than_spanning_family_of_zero {p
   have h0 : u ⟨0, Nat.pos_of_ne_zero hp⟩ = 0 := by rw [hc]; simp [matLinComb]
   exact linearly_independent_family_has_no_zero_element hind _ h0
 
-/-- **`extending_independent_family_by_element_outside_span`**: `u_{p+1} := x`。 -/
+/-- 本文にブロックの無い補助（張る空間の外の元を足しても線型独立な族のままであること）: `u_{p+1} := x`。 -/
 theorem extending_independent_family_by_element_outside_span {p : ℕ} {u : Fin p → Matrix ι κ ℂ}
     {x : Matrix ι κ ℂ} (hu : MatLinIndep u) (hx : ¬ MatIsLinComb x u) :
     MatLinIndep (Fin.snoc (α := fun _ => Matrix ι κ ℂ) u x) := by
@@ -321,7 +321,7 @@ theorem matUnit_linComb_apply {N : ℕ} (π : Fin N ≃ ι × κ) (b : Fin N →
         complex_times_zero_is_zero]                           -- `b_t 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
   · intro h; exact absurd (Finset.mem_univ _) h
 
-/-- **`matrix_units_form_basis`**: どの全単射 `π : {1,…,N} → {1,…,m}×{1,…,n}` で並べても基底。 -/
+/-- 本文にブロックの無い補助（行列単位が基底をなすこと）: どの全単射 `π : {1,…,N} → {1,…,m}×{1,…,n}` で並べても基底。 -/
 theorem matrix_units_form_basis {N : ℕ} (π : Fin N ≃ ι × κ) :
     MatIsBasis (Set.univ : Set (Matrix ι κ ℂ)) (fun t => matUnit (π t).1 (π t).2) := by
   refine ⟨⟨fun _ => trivial, fun A _ => ⟨fun t => A (π t).1 (π t).2, ?_⟩⟩, fun c hc t₀ => ?_⟩
@@ -345,7 +345,7 @@ section BasisExistence
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **`subspace_has_basis`**（人手の `N := mn` は `Fintype.card (ι × κ)`）。 -/
+/-- 本文にブロックの無い補助（部分空間が基底を持つこと）（人手の `N := mn` は `Fintype.card (ι × κ)`）。 -/
 theorem subspace_has_basis (U : Set (Matrix ι κ ℂ)) (_hU : IsSubspaceMat U) :
     ∃ p, p ≤ Fintype.card ι * Fintype.card κ ∧ ∃ u : Fin p → Matrix ι κ ℂ, MatIsBasis U u := by
   classical
@@ -374,7 +374,7 @@ theorem subspace_has_basis (U : Set (Matrix ι κ ℂ)) (_hU : IsSubspaceMat U) 
       extending_independent_family_by_element_outside_span hind hx⟩   -- `extending_independent_family_by_element_outside_span`
   exact Nat.findGreatest_is_greatest (Nat.lt_succ_self p₀) (hle _ hS) hS
 
-/-- **`bases_of_subspace_have_same_number_of_elements`**。 -/
+/-- 本文にブロックの無い補助（部分空間の基底の元の個数が一つに決まること）。 -/
 theorem bases_of_subspace_have_same_number_of_elements {U : Set (Matrix ι κ ℂ)} (_hU : IsSubspaceMat U)
     {p q : ℕ} {u : Fin p → Matrix ι κ ℂ} {w : Fin q → Matrix ι κ ℂ}
     (hu : MatIsBasis U u) (hw : MatIsBasis U w) : p = q := by
@@ -411,7 +411,7 @@ theorem matDim_eq_of_isBasis {U : Set (Matrix ι κ ℂ)} (hU : IsSubspaceMat U)
 theorem isSubspaceMat_univ : IsSubspaceMat (Set.univ : Set (Matrix ι κ ℂ)) :=
   ⟨trivial, fun _ _ => trivial, fun _ _ _ => trivial⟩
 
-/-- **`dimension_of_matrix_space`**: `dim_ℂ Mat(m,n,ℂ) = mn`。 -/
+/-- 本文にブロックの無い補助（行列の空間の次元）: `dim_ℂ Mat(m,n,ℂ) = mn`。 -/
 theorem dimension_of_matrix_space :
     matDim (Set.univ : Set (Matrix ι κ ℂ)) isSubspaceMat_univ = Fintype.card ι * Fintype.card κ := by
   classical
@@ -424,7 +424,7 @@ section ImageKernel
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **`image_of_matrix_is_subspace`**: `im Q := {Qx | x ∈ ℂ^n}` は `ℂ^m` の部分空間。 -/
+/-- 本文にブロックの無い補助（行列の像が部分空間であること）: `im Q := {Qx | x ∈ ℂ^n}` は `ℂ^m` の部分空間。 -/
 theorem image_of_matrix_is_subspace (Q : Matrix ι κ ℂ) :
     IsSubspaceMat {y : Matrix ι (Fin 1) ℂ | ∃ x : Matrix κ (Fin 1) ℂ, y = Q * x} where
   zero_mem := ⟨0, (Matrix.mul_zero Q).symm⟩                    -- `zero_matrix_is_right_zero_of_mat_mult`
@@ -435,7 +435,7 @@ theorem image_of_matrix_is_subspace (Q : Matrix ι κ ℂ) :
     rintro a _ ⟨x, rfl⟩
     exact ⟨a • x, (Matrix.mul_smul Q a x).symm⟩               -- `scalar_multiple_factors_out_of_right_factor`
 
-/-- **`kernel_of_matrix_is_subspace`**: `ker Q := {x | Qx = O}` は `ℂ^n` の部分空間。 -/
+/-- 本文にブロックの無い補助（行列の核が部分空間であること）: `ker Q := {x | Qx = O}` は `ℂ^n` の部分空間。 -/
 theorem kernel_of_matrix_is_subspace (Q : Matrix ι κ ℂ) :
     IsSubspaceMat {x : Matrix κ (Fin 1) ℂ | Q * x = 0} where
   zero_mem := Matrix.mul_zero Q                                -- `zero_matrix_is_right_zero_of_mat_mult`
@@ -448,7 +448,7 @@ theorem kernel_of_matrix_is_subspace (Q : Matrix ι κ ℂ) :
     show Q * (a • x) = 0
     rw [Matrix.mul_smul, hx, smul_zero]                       -- `scalar_multiple_factors_out_of_right_factor`・`scalar_multiple_of_zero_matrix`
 
-/-- **`eigenvalue_equation_solution_set_is_subspace`**: `E_λ(A) := {x | Ax = λx}` は `ℂ^n` の部分空間。 -/
+/-- 本文にブロックの無い補助（固有値の方程式の解の集合が部分空間であること）: `E_λ(A) := {x | Ax = λx}` は `ℂ^n` の部分空間。 -/
 theorem eigenvalue_equation_solution_set_is_subspace (A : Matrix κ κ ℂ) (lam : ℂ) :
     IsSubspaceMat {x : Matrix κ (Fin 1) ℂ | A * x = lam • x} where
   zero_mem := by
@@ -470,7 +470,7 @@ section DirectSum
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **`concatenated_bases_of_direct_sum_form_basis`**（つないだ族は `Fin.append u w`）。 -/
+/-- 本文にブロックの無い補助（直和の各部分空間の基底をつないだ族が基底になること）（つないだ族は `Fin.append u w`）。 -/
 theorem concatenated_bases_of_direct_sum_form_basis {Vs U W : Set (Matrix ι κ ℂ)}
     (hU : IsSubspaceMat U) (hW : IsSubspaceMat W) (hds : IsDirectSumOfTwoMat Vs U W)
     {r s : ℕ} {u : Fin r → Matrix ι κ ℂ} {w : Fin s → Matrix ι κ ℂ} (hu : MatIsBasis U u) (hw : MatIsBasis W w) :
@@ -505,7 +505,7 @@ theorem concatenated_bases_of_direct_sum_form_basis {Vs U W : Set (Matrix ι κ 
 
 end DirectSum
 
-/-- **`matrix_of_basis_columns_has_inverse`**: 基底 `v_1, …, v_n` を列に並べた `P` は両側逆行列を持つ。 -/
+/-- 本文にブロックの無い補助（基底を列に並べた行列が逆行列を持つこと）: 基底 `v_1, …, v_n` を列に並べた `P` は両側逆行列を持つ。 -/
 theorem matrix_of_basis_columns_has_inverse {n : ℕ} (v : Fin n → Matrix (Fin n) (Fin 1) ℂ)
     (hv : MatIsBasis Set.univ v) :
     ∃ P' : Matrix (Fin n) (Fin n) ℂ,
@@ -559,7 +559,7 @@ section OneDimensional
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **`one_dimensional_subspace_is_multiples_of_nonzero_element`**。 -/
+/-- 本文にブロックの無い補助（1 次元の部分空間が零でない元の倍数の全体であること）。 -/
 theorem one_dimensional_subspace_is_multiples_of_nonzero_element {U : Set (Matrix ι κ ℂ)} (hU : IsSubspaceMat U)
     (hdim : matDim U hU = 1) :
     ∃ q ∈ U, q ≠ 0 ∧ U = {A | ∃ c : ℂ, A = c • q} := by
@@ -576,7 +576,7 @@ theorem one_dimensional_subspace_is_multiples_of_nonzero_element {U : Set (Matri
 
 end OneDimensional
 
-/-- **`linearly_independent_family_of_n_vectors_is_basis`**: `ℂ^N` の `N` 個の元の線型独立な族は基底。
+/-- 本文にブロックの無い補助（数ベクトルの空間の次元と同じ個数の線型独立な族が基底であること）: `ℂ^N` の `N` 個の元の線型独立な族は基底。
 人手の `ℂ^n` の添字 `{1,…,n}` を、元の個数が `N` の有限型 `ι` に広げた（`nonzero_elements_of_images_of_check_Q_form_basis` の
 具体版の数ベクトルの添字は `Conf M` なので）。 -/
 theorem linearly_independent_family_of_n_vectors_is_basis {ι : Type*} [Fintype ι] [DecidableEq ι] {N : ℕ}

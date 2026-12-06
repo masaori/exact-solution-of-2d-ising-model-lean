@@ -45,7 +45,7 @@ namespace Ising2D
 
 open Matrix
 
-/-- **`def_real_matrices`**（添字が `Fin m`・`Fin n` の場合）: Lean の `Matrix (Fin m) (Fin n) ℝ` は本文の `Mat(m, n, ℝ)` と対応する
+/-- 本文にブロックの無い補助（実行列 `Mat(m, n, ℝ)` と Lean の行列の対応）（添字が `Fin m`・`Fin n` の場合）: Lean の `Matrix (Fin m) (Fin n) ℝ` は本文の `Mat(m, n, ℝ)` と対応する
 （Lean だけの段の補題）。一つ目は、二つの行列が等しいことと全ての成分が等しいことが同じであること（行列の等号は成分ごとの等号）、
 二つ目は、番号 `finIndexToZZ` で読んだ成分の割り当て `c` がどれも行列の成分になることである。人手の番号 `p ∈ {1,…,m}` は Lean の
 `i : Fin m` の `finIndexToZZ m i` である（係数が ℂ の場合の `matrix_fin_complex_entries_determine_and_realize` と同じ）。 -/
@@ -69,12 +69,12 @@ theorem realMatrix_fin_one_apply {n : ℕ} :
       ∀ s t : Fin n, s ≠ t → (1 : Matrix (Fin n) (Fin n) ℝ) s t = 0 :=
   ⟨fun _ => Matrix.one_apply_eq _, fun _ _ h => Matrix.one_apply_ne h⟩  -- mathlib の単位行列の成分
 
-/-- **`def_matrix_power`**（`K = ℝ`、添字が `Fin` の場合）: `P^0 = I`、`P^{m+1} = P^m P`（mathlib の冪 `npowRec` の定義を開く）。 -/
+/-- 本文にブロックの無い補助（行列の冪の定義式と Lean の冪の一致）（`K = ℝ`、添字が `Fin` の場合）: `P^0 = I`、`P^{m+1} = P^m P`（mathlib の冪 `npowRec` の定義を開く）。 -/
 theorem realMatrix_fin_pow_zero_and_succ {n : ℕ} (P : Matrix (Fin n) (Fin n) ℝ) :
     P ^ 0 = (1 : Matrix (Fin n) (Fin n) ℝ) ∧ ∀ m : ℕ, P ^ (m + 1) = P ^ m * P :=
   ⟨rfl, fun _ => rfl⟩
 
-/-- **`def_real_matrices`**（`Mat(2^M, ℝ)`）: Lean の `Matrix (Conf M) (Conf M) ℝ`（添字が多重添字の集合 `𝓘_M`）は、成分を `ν^{-1}` で
+/-- 本文にブロックの無い補助（実行列 `Mat(m, n, ℝ)` と Lean の行列の対応）（`Mat(2^M, ℝ)`）: Lean の `Matrix (Conf M) (Conf M) ℝ`（添字が多重添字の集合 `𝓘_M`）は、成分を `ν^{-1}` で
 番号へ移すと本文の `Mat(n, ℝ)`（`n = 2^M`）と対応する（Lean だけの段の補題。冒頭の説明を見よ）。一つ目は、二つの行列が等しいことと
 番号で読んだ全ての成分 `P (ν^{-1}(i)) (ν^{-1}(k))` が等しいことが同じであること、二つ目は、番号の上の成分の割り当て `C` がどれも行列の成分になることである。
 `ν^{-1}` は `σ` で、`ν(σ(k)) = finIndexToZZ n k`（`exists_inverse_of_kronecker_numbering`）によって定まる。 -/
@@ -256,7 +256,7 @@ theorem realMatrix_conf_bilinear_value_apply {M : ℕ} (x y : Conf M → ℝ) (P
           (fun K => ∑ L : Conf M, x K * P K L * y L)).symm
                                                             -- `def_finite_sum_of_real_numbers_over_multi_indices` を外側の和へ
 
-/-- **`def_matrix_power`**（`K = ℝ`、`Mat(2^M, ℝ)`）: Lean の `Matrix (Conf M) (Conf M) ℝ` の冪 `P ^ m`（mathlib の `Monoid.npow`）は、本文の
+/-- 本文にブロックの無い補助（行列の冪の定義式と Lean の冪の一致）（`K = ℝ`、`Mat(2^M, ℝ)`）: Lean の `Matrix (Conf M) (Conf M) ℝ` の冪 `P ^ m`（mathlib の `Monoid.npow`）は、本文の
 `P^0 := I`、`P^{m+1} := P^m P` の二つの式を満たす（Lean だけの段の補題。冒頭の説明を見よ）。右辺の積は `def_real_matrix_product`、
 `I` は `def_real_identity_matrix` の具体版（mathlib の `*` と `1`。一致は上の補題）である。mathlib の行列の冪は
 `npowRec`（`a^0 := 1`、`a^{m+1} := a^m * a`）で定義されているので、二つの式はどちらも定義を開くだけで成り立つ。 -/

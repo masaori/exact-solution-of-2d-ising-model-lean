@@ -14,7 +14,7 @@ import Mathlib.Data.Real.Basic
 
 namespace Ising2D
 
-/-- **`def_int_strict_order`**: `x < y ⇔ x + 1 ≤ y`（`x, y ∈ ℤ`）。 -/
+/-- 本文にブロックの無い補助（整数の狭義の順序の定義式）: `x < y ⇔ x + 1 ≤ y`（`x, y ∈ ℤ`）。 -/
 theorem int_lt_iff_add_one_le (x y : ℤ) : x < y ↔ x + 1 ≤ y := Iff.rfl
 
 end Ising2D

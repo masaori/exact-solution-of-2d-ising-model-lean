@@ -358,7 +358,7 @@ theorem inclusion_zz_to_rr_preserves_difference (a b : ℤ) :
     _ = ((a : ℤ) : ℝ) + -((b : ℤ) : ℝ) := by rw [add_zero a]              -- `0_ℤ` は `ℤ` の和の単位元
     _ = ((a : ℤ) : ℝ) - ((b : ℤ) : ℝ) := (sub_eq_add_neg _ _).symm        -- `def_real_difference`（`y → ι(a)`, `z → ι(b)`）を右辺から左辺へ
 
-/-- **人手 `inclusion_zz_to_rr_preserves_negation`**: `a ∈ ℤ` なら `ι(-a) = -ι(a)`（`a` の符号を問わない）。
+/-- 本文にブロックの無い補助（ℤ から ℝ への埋め込みが符号反転を保つこと）: `a ∈ ℤ` なら `ι(-a) = -ι(a)`（`a` の符号を問わない）。
 人手の 6 行と 1 対 1 の `calc` で、`inclusion_zz_to_rr_preserves_difference` と定義の `ι(0) := 0` を引く。 -/
 theorem inclusion_zz_to_rr_preserves_negation (a : ℤ) :
     ((-a : ℤ) : ℝ) = -((a : ℤ) : ℝ) :=

@@ -34,7 +34,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 
 namespace Ising2D
 
-/-- **人手 `int_less_than_one_of_product_less_than_nonnegative_factor`**: `x, c ∈ ℤ`、`0 ≤ c`、`x·c < c` なら `x < 1`
+/-- 本文にブロックの無い補助（整数の積の不等式から `x < 1` を出すこと）: `x, c ∈ ℤ`、`0 ≤ c`、`x·c < c` なら `x < 1`
 （人手の論法: `x ≤ 0` を全順序と 0 以上の元の分解で示し、`x = n + 1` の側は `1 ≤ 0` から矛盾）。 -/
 theorem int_less_than_one_of_product_less_than_nonnegative_factor (x c : ℤ) (hc : 0 ≤ c)
     (hxc : x * c < c) : x < 1 := by

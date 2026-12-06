@@ -94,7 +94,7 @@ theorem TConj_trans (g h : Aˣ) : TConj g ∘ TConj h = TConj (g * h) := by
   simp only [Units.val_mul]
   noncomm_ring
 
-/-- **原文 `def_T_V`**: `T_{(V)}(X) := T_{g_1}(T_{g_2}(T_{g_1}(X)))`
+/-- 本文にブロックの無い補助（共役 `T_g` を三つ合成した写像 `T_{(V)}` の定義）: `T_{(V)}(X) := T_{g_1}(T_{g_2}(T_{g_1}(X)))`
 （`g_1 = (V_1^{(±)})^{1/2}`, `g_2 = V_2`）。 -/
 def TV (g1 g2 : Aˣ) : A → A := fun X => TConj g1 (TConj g2 (TConj g1 X))
 
