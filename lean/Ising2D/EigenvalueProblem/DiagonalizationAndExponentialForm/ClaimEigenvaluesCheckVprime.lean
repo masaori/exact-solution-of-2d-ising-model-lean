@@ -29,6 +29,7 @@ Step 3・Step 3' の具体版 `Vprime_mul_Qproj`・`Qproj_mul_Vprime` は人手�
 `γ(θ~_μ) > 0` が要るところ（章 017 の単純性）でだけ狭義正値性を仮定に加える
 （`TheoremMaxEigenvalueSimple.lean` で `gammaFn` との同定と狭義正値性を証明する）。
 -/
+import Mathlib.Analysis.SpecialFunctions.Exponential
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumFromIndexZero
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimCheckJointEigenspace

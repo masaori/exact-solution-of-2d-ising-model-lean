@@ -67,6 +67,13 @@ theorem exp_gval_pos (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
 零ベクトル `O_{2^{M_col},1}` は Lean の `0` である。`mat_mult_associative` の行は、mathlib の `Matrix.mul_assoc` で受ける
 （右の因子が 1 列の行列 `Matrix (Conf M) (Fin 1) ℂ` の場合の具体版が無い。Step 1・Step 3 の `Mat(2^M, ℂ)` どうしの積は具体版 `mat_mult_associative_tensorPow`）。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
 
+/-- 人手の和 `Σ_{ε∈{0,1}^r}` の Lean の二つの表し方（具体版 `binaryWordMatrixSum_tensorPow` と `NecSuf.binWordSum`）は等しい（運ぶ段。人手の行ではない）。 -/
+theorem binaryWordMatrixSum_tensorPow_eq_binWordSum :
+    ∀ (r : ℕ) (B : (Fin (r + 1) → Fin 2) → TensorPow M),
+      binaryWordMatrixSum_tensorPow r B = NecSuf.binWordSum r B
+  | 0, _ => rfl
+  | r + 1, B => binaryWordMatrixSum_tensorPow_eq_binWordSum r _
+
 /-- **原文 Step 5** の前半の鎖（3 行）: `x = Ix = (Σ_ε Q̌_ε)x = Σ_ε Q̌_εx`。人手の `M_col` が Lean の `r + 1`、
 人手の `x` が 1 列の行列 `x : Matrix (Conf (r + 1)) (Fin 1) ℂ` である。 -/
 theorem colVec_eq_sum_Qproj_mul_step5 {r : ℕ} (F : CheckFermiSetup (r + 1))
@@ -76,7 +83,8 @@ theorem colVec_eq_sum_Qproj_mul_step5 {r : ℕ} (F : CheckFermiSetup (r + 1))
       = (1 : TensorPow (r + 1)) * x := (identity_matrix_mul_colVec x).symm
                                                         -- `identity_matrix_is_left_unit_of_mat_mult`
                                                         -- （`m → 2^{M_col}`、`n → 1`、`A → x`）を右辺から左辺へ
-    _ = NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfBinWord ε)) * x := by rw [sum_Qproj_step2 F]
+    _ = NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfBinWord ε)) * x := by
+        rw [← binaryWordMatrixSum_tensorPow_eq_binWordSum, sum_Qproj_step2 F]
                                                         -- Step 2 で示した (2) を右辺から左辺へ
     _ = NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfBinWord ε) * x) := binWordSum_mul_colVec r _ x
                                                         -- `sum_over_binary_words_distributes_in_left_factor`
