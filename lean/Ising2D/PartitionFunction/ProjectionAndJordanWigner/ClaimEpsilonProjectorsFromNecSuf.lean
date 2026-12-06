@@ -4,11 +4,12 @@
 正本: `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`
 （ラベル **`epsilon_projector_properties`**・**`epsilon_projector_commutes_with_epsilon_commuting_matrix`**）
 
-具体版は `ClaimEpsilonProjectors.lean` の一般形 `epsProj M η = (1/2)(I + ηε)` の性質
-`epsProj_sq`・`epsProj_add_epsProj_neg` と、`ClaimEpsilonCommutes.lean` の
-`commute_epsProj_of_commute_epsilon` である（`P^{(+)}` はその `η = 1`）。ここではこの一般形の 3 本を、
-必要十分版 `NecSuf/Projector.lean` の対合から作る射影子 `invProj e = ⅟2 (1 + e)` を
+具体版は `ClaimEpsilonProjectors.lean` の一般形 `epsProj M η = (1/2)(I + ηε)` についての
+`ClaimEpsilonCommutes.lean` の `commute_epsProj_of_commute_epsilon` である（`P^{(+)}` はその `η = 1`）。
+ここではこれを、必要十分版 `NecSuf/Projector.lean` の対合から作る射影子 `invProj e = ⅟2 (1 + e)` を
 `R = Mat(2^{M_col}, ℂ)`、`e = ηε` に特殊化して導く。
+退避した `(−)` セクターの議論が使う一般形の性質 `epsProj_sq`・`epsProj_add_epsProj_neg` の導出は
+`Ising2D/RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSignFromNecSuf.lean` にある。
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonCommutes
 import Ising2D.NecSuf.Projector
@@ -39,20 +40,6 @@ theorem invOf_two_tensorPow : ⅟(2 : TensorPow M) = (1 / 2 : ℂ) • (1 : Tens
 theorem epsProj_eq_invProj (η : ℂ) :
     epsProj M η = NecSuf.invProj (η • epsilon M) := by
   rw [epsProj, NecSuf.invProj, invOf_two_tensorPow, smul_mul_assoc, one_mul]
-
-/-- 具体版 `epsProj_sq` の必要十分版 `NecSuf.invProj_sq` からの導出。 -/
-theorem epsProj_sq_of_necSuf {η : ℂ} (hη : η * η = 1) :
-    epsProj M η * epsProj M η = epsProj M η := by
-  rw [epsProj_eq_invProj]
-  exact NecSuf.invProj_sq (eta_smul_epsilon_sq hη)
-
-/-- 具体版 `epsProj_add_epsProj_neg` の必要十分版 `NecSuf.invProj_add_invProj_neg` からの導出。 -/
-theorem epsProj_add_epsProj_neg_of_necSuf (η : ℂ) :
-    epsProj M η + epsProj M (-η) = 1 := by
-  have h : epsProj M (-η) = NecSuf.invProj (-(η • epsilon M)) := by
-    rw [epsProj_eq_invProj, neg_smul]
-  rw [epsProj_eq_invProj, h]
-  exact NecSuf.invProj_add_invProj_neg _
 
 /-- 具体版 `commute_epsProj_of_commute_epsilon` の必要十分版 `NecSuf.commute_invProj` からの導出。 -/
 theorem commute_epsProj_of_commute_epsilon_of_necSuf {a : TensorPow M} (η : ℂ)

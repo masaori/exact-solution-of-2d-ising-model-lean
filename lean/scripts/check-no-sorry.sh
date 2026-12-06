@@ -913,7 +913,6 @@ targets=(
   Ising2D.epsProj_sq
   Ising2D.epsProj_add_epsProj_neg
   Ising2D.epsProj_mulVec_mem
-  Ising2D.epsProj_mulVec_eq_self
   Ising2D.epsilon_commute_sigmaX
   Ising2D.epsilon_anticomm_sigmaZ
   Ising2D.epsilon_anticomm_sigmaY

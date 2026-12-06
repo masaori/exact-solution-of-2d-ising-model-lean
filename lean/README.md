@@ -328,6 +328,7 @@ cd lean
   `abs_vector_moves_to_even_sector`, `c_minus_le_c_plus`, `c_equals_c_plus`））は
   `structured-latex/notes/minus_sector_not_adopted.ts` にある。
   これらに対応する Lean ファイル（`RoutesNotAdopted/MinusSector/DefinitionOddEigenvectors.lean`, `NecSuf/NegatedVectorsSubmodule.lean`, `RoutesNotAdopted/MinusSector/DefinitionOddEigenvectorsFromNecSuf.lean`,
+  `RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSign.lean`, `RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSignFromNecSuf.lean`,
   `RoutesNotAdopted/MinusSector/ClaimSectorReplacementOfV1.lean`, `RoutesNotAdopted/MinusSector/ClaimPartitionFunctionSectorDecomposition.lean`,
   `RoutesNotAdopted/MinusSector/ClaimRayleighSupSectorDecomposition.lean`, `NecSuf/PermSector.lean`, `RoutesNotAdopted/MinusSector/` の章 019 の 4 本と導出 `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean`）は形式化の記録として
   残してあり（ビルドは通し続ける）、対応先は本文ではなくそのノートである。本文の主張の Lean はこれらに依存しない。

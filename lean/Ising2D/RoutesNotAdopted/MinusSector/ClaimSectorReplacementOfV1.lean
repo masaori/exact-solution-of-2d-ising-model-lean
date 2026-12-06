@@ -25,6 +25,7 @@
 「`V_1 P = V_1^{(±)} P`」の 3 点だけで、`P` が射影子の形をしていることすら使わない。
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV1RestrictionToEigenspaces
+import Ising2D.RoutesNotAdopted.MinusSector.ClaimEpsilonProjectorsOfGeneralSign
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV2InZY
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndAgreesWithMatrixVectorProduct
 
