@@ -18,8 +18,7 @@
 
 | 人手 | Lean |
 | --- | --- |
-| 補題 1 の `ad_{αX}(W) = α ad_X(W)` の 3 行 | `ad_smul_left`（必要十分版 `NecSuf.iterComm_smul_left_one`） |
-| 補題 1 の「`ad_X` は ℂ 線型で、合成の各段からスカラーを前へ出せる」 | `ad_smul_right` と `adPow_smul_left` の帰納法（必要十分版 `NecSuf.iterComm_smul_right_one`・`NecSuf.iterComm_smul_left`） |
+| 補題 1（準備（生成子のスカラー倍））の基底段階の 4 行と帰納段階の 6 行 | `adPow_smul_left` の `m` についての帰納法（帰納段階の 3 行目は `commutator_of_scalar_multiples` の `Mat(2^M, ℂ)` の版 `commutator_of_scalar_multiples_tensorPow`。必要十分版 `NecSuf.iterComm_smul_left`） |
 | 補題 2 の偶数・奇数の 2 行ずつ | `I_pow_even`・`I_pow_odd` |
 | (h1.z)(h1.y)(h2.z)(h2.y) の鎖 | `conversion_*_even`・`conversion_*_odd` の `calc` |
 
@@ -27,13 +26,14 @@
 （`(-1)^{n/2} = (-1)^k`、`(-1)^{(n-1)/2} = (-1)^k`、`(-1)^{(n+1)/2} = (-1)^{k+1}`）。
 `calc` の最初の行は、人手が `[\tfrac{i}{2}K_1H_1^{(+)}, …]` と書く生成子を `α = i/2`、`X = K_1H_1^{(+)}` に
 分ける書き直し（`((1/2)·i·K_1)H = (i/2)(K_1H)`）で、人手では記法の読み方に当たる（人手の行は無い）。
-この段と補題 1 の帰納段階が使うスカラー倍の結合律も、本文の鎖の行と同じ具体版 `scalar_multiple_is_associative_tensorPow` で受ける。
+この段が使うスカラー倍の結合律も、本文の鎖の行と同じ具体版 `scalar_multiple_is_associative_tensorPow` で受ける。
 人手の `2^{-n}` は `(2^n)^{-1}` と書く。
 人手の `i/2` は `def_complex_quotient` の商 `i·2_ℂ^{-1}`（`z→i, w→2_ℂ`）で、Lean は `(1/2 : ℂ) * i` と書く。
 Lean の `1/2 : ℂ` は同じ定義の商（`z→1_ℂ, w→2_ℂ`）で、`one_div` が定義に書いてある `1_ℂ/w = w^{-1}` に当たる。
 人手の `i·2_ℂ^{-1}` と Lean の `2⁻¹·i` の並びの違いは、`half_I_pow` では冪を取った後の `mul_comm` で吸収する。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimNestedCommutator
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimCommutatorOfScalarMultiples
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
@@ -42,44 +42,29 @@ variable {M : ℕ}
 
 /-! ## 補題 1（生成子のスカラー倍） -/
 
-/-- 人手の補題 1 の `ad_{αX}(W) = α ad_X(W)`（交換子の第 1 引数についての ℂ 線型性）。 -/
-theorem ad_smul_left (α : ℂ) (X W : TensorPow M) :
-    (α • X) * W - W * (α • X) = α • (X * W - W * X) := by
-  -- 両辺は `ad` の定義（`ad_X(W) = XW - WX`）で開いた形で書いてある
-  calc (α • X) * W - W * (α • X)
-      -- 交換子の第 1 引数についての ℂ 線型性（スカラー倍を積の外へ出す）
-      = α • (X * W) - α • (W * X) := by rw [smul_mul_assoc, mul_smul_comm]
-    -- 分配律
-    _ = α • (X * W - W * X) := (smul_sub _ _ _).symm
-
-/-- 人手の補題 1 の「`ad_X` は ℂ 線型」: `ad_X(αW) = α ad_X(W)`。 -/
-theorem ad_smul_right (α : ℂ) (X W : TensorPow M) :
-    X * (α • W) - (α • W) * X = α • (X * W - W * X) := by
-  calc X * (α • W) - (α • W) * X
-      -- スカラー倍を積の外へ出す
-      = α • (X * W) - α • (W * X) := by rw [mul_smul_comm, smul_mul_assoc]
-    -- 分配律
-    _ = α • (X * W - W * X) := (smul_sub _ _ _).symm
-
-/-- **人手の補題 1**: `ad_{αX}^n(W) = α^n ad_X^n(W)`。
-`n = 0` は両辺とも `W`（`α^0 = 1`）。`n` から `n+1` へは `ad_{αX} = α ad_X` と、
-`ad_X` の合成の各段からスカラーを前へ出せることを当てる。 -/
+/-- **人手の補題 1**: `ad_{αX}^n(W) = α^n ad_X^n(W)`（人手の準備（生成子のスカラー倍）の `m` についての帰納法）。
+基底段階は人手の 4 行、帰納段階は人手の 6 行と 1 対 1 の `calc`。 -/
 theorem adPow_smul_left (α : ℂ) (X W : TensorPow M) :
     ∀ n : ℕ, adPow (α • X) n W = α ^ n • adPow X n W
   | 0 => by rw [adPow_zero, adPow_zero, pow_zero, one_smul]
+                                                  -- `ad^0_X(W) = W`、`scalar_multiple_by_one`、冪の約束 `x^0 := 1_ℂ`
   | n + 1 => by
     calc adPow (α • X) (n + 1) W
-        -- `ad` の定義
+        -- `ad^{m+1}_X(W) = [X, ad^m_X(W)]` の再帰（`def_ad_X_matrix`）
         = (α • X) * adPow (α • X) n W - adPow (α • X) n W * (α • X) := adPow_succ _ _ _
-      -- `ad_{αX} = α ad_X`
-      _ = α • (X * adPow (α • X) n W - adPow (α • X) n W * X) := ad_smul_left _ _ _
       -- 帰納法の仮定
-      _ = α • (X * (α ^ n • adPow X n W) - (α ^ n • adPow X n W) * X) := by
+      _ = (α • X) * (α ^ n • adPow X n W) - (α ^ n • adPow X n W) * (α • X) := by
           rw [adPow_smul_left α X W n]
-      -- `ad_X` は ℂ 線型
-      _ = α • (α ^ n • (X * adPow X n W - adPow X n W * X)) := by rw [ad_smul_right]
-      -- スカラーの積 `α·α^n = α^{n+1}` と `ad` の定義
-      _ = α ^ (n + 1) • adPow X (n + 1) W := by rw [scalar_multiple_is_associative_tensorPow, ← pow_succ', adPow_succ]
+      -- `commutator_of_scalar_multiples` を `β = α^m`、`W → ad^m_X(W)` で
+      _ = (α * α ^ n) • (X * adPow X n W - adPow X n W * X) :=
+          commutator_of_scalar_multiples_tensorPow α (α ^ n) X (adPow X n W)
+      -- `ℂ` の積の可換律（`complex_numbers_form_a_field`）
+      _ = (α ^ n * α) • (X * adPow X n W - adPow X n W * X) := by
+          rw [complex_numbers_form_a_field_mul_comm α (α ^ n)]
+      -- 冪の約束 `x^{m+1} := x^m x`
+      _ = α ^ (n + 1) • (X * adPow X n W - adPow X n W * X) := by rw [pow_succ]
+      -- `ad^{m+1}_X(W) = [X, ad^m_X(W)]` の再帰（`def_ad_X_matrix`）
+      _ = α ^ (n + 1) • adPow X (n + 1) W := by rw [adPow_succ]
 
 /-! ## 補題 2（虚数単位の冪） -/
 

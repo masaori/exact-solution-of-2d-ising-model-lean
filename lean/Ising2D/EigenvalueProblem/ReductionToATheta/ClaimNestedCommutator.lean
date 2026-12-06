@@ -14,7 +14,7 @@
 
 人手は 4 式それぞれを `n ∈ ℤ_{≥0}` についての帰納法で示す。用いるのは
 `commutator_of_H_and_check_Z_Y` の (A)〜(D)（`lie_H1Plus_checkZ`・`lie_H1Plus_checkY`・`lie_H2_checkZ`・`lie_H2_checkY`）、
-交換子の双線型性 `[αX, βW] = αβ[X, W]`（`comm_smul_smul`。人手の 4 行の鎖どおりで、スカラー倍が積と可換な行は `scalar_identity_commutes`）、
+交換子の双線型性 `[αX, βW] = αβ[X, W]`（`commutator_of_scalar_multiples` の `Mat(2^M, ℂ)` の版 `commutator_of_scalar_multiples_tensorPow` を交換子の記法で書いた `comm_smul_smul`）、
 `e^{-iθ~}e^{iθ~} = 1`（人手の準備（位相の積）の 4 行と 1 対 1 の `checkPhase_mul_neg_chain`）だけである。
 帰納段階の係数の並べ替えで人手が引く `complex_numbers_form_a_field` の積の結合律・可換律は、その具体版から取り出した
 `complex_numbers_form_a_field_mul_assoc`・`complex_numbers_form_a_field_mul_comm`
@@ -39,6 +39,7 @@
 （`EigenvalueProblem/ReductionToATheta/ClaimAntiperiodicExpSum.lean`）。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpConjugation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimCommutatorOfScalarMultiples
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimCommutatorHCheckZY
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
@@ -83,19 +84,13 @@ theorem checkPhase_mul_neg_chain (hM : M ≠ 0) (μ : ℤ) :
     -- 人手 4 行目: `scalar_exp_zero` を `K = ℂ` で
     _ = 1 := Complex.exp_zero
 
-/-- 交換子の双線型性 `[αX, βW] = αβ[X, W]`（人手の証明の冒頭の 4 行の鎖）。 -/
+/-- 交換子の双線型性 `[αX, βW] = αβ[X, W]`: 人手の帰納段階の行の根拠 `commutator_of_scalar_multiples` を、
+交換子の記法 `⁅·,·⁆`（`def_ad_X_matrix` の `[P, Q] := PQ − QP`）で書き直したもの。 -/
 theorem comm_smul_smul (α β : ℂ) (X W : TensorPow M) :
     ⁅α • X, β • W⁆ = (α * β) • ⁅X, W⁆ := by
-  calc ⁅α • X, β • W⁆
-      -- 交換子の定義
-      = (α • X) * (β • W) - (β • W) * (α • X) := Ring.lie_def _ _
-    -- スカラー倍が積と可換であること（`scalar_identity_commutes`）
-    _ = (α * β) • (X * W) - (α * β) • (W * X) := by
-        rw [smul_mul_smul_comm, smul_mul_smul_comm, mul_comm β α]
-    -- 分配律
-    _ = (α * β) • (X * W - W * X) := (smul_sub _ _ _).symm
-    -- 交換子の定義
-    _ = (α * β) • ⁅X, W⁆ := by rw [Ring.lie_def]
+  rw [Ring.lie_def, Ring.lie_def]                    -- 交換子の定義（`def_ad_X_matrix`）
+  exact commutator_of_scalar_multiples_tensorPow α β X W
+                                                     -- `commutator_of_scalar_multiples`
 
 /-! ## 人手 (h1.z): `C_n := [K_1H_1^{(+)}, …, [K_1H_1^{(+)}, check(Z)_μ]…]` -/
 
