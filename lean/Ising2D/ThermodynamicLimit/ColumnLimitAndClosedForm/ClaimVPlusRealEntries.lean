@@ -50,7 +50,7 @@ theorem halfS1plus_coeff_eq (K1 : ℝ) :
 theorem halfS1plus_isRealSymmetric (K1 : ℝ) :
     MatrixIsRealSymmetric (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) := by
   rw [halfS1plus_coeff_eq]
-  exact S1plus_isRealSymmetric (K1 / 2)
+  exact (S1plus_isRealSymmetric_and_isHermitian (K1 / 2)).1  -- `iH_is_real_symmetric` の実対称性
 
 /-- `(V_1^{(+)})^{1/2} = exp(½S_1^{(+)})` は実対称（`exp_of_real_symmetric_is_real_symmetric`、`A → ½S_1^{(+)}`）。 -/
 theorem V1plusHalf_isRealSymmetric (K1 : ℝ) : MatrixIsRealSymmetric (V1plusHalf M (K1 : ℂ)) :=
@@ -62,7 +62,7 @@ theorem V1plusHalf_isRealSymmetric (K1 : ℝ) : MatrixIsRealSymmetric (V1plusHal
 theorem V2H2Form_hasRealEntries (s2 K2star : ℝ) :
     MatrixHasRealEntries (V2H2Form M s2 (K2star : ℂ)) :=
   real_smul_hasRealEntries_tensorPow _ _
-    (exp_of_real_symmetric_is_real_symmetric _ (S2_isRealSymmetric K2star)).1
+    (exp_of_real_symmetric_is_real_symmetric _ (S2_isRealSymmetric_and_isHermitian K2star).1).1
 
 /-- **`V^{(+)}` の成分は実である**（`K_1, K_2^*` 実）: 3 つの因子の成分が実なので、
 `product_of_real_entry_matrices_has_real_entries` を 2 回。 -/

@@ -215,10 +215,7 @@ Ising2D.eigenvalue_AMat_iff
 Ising2D.eigenvalue_equation_solution_set_is_subspace
 Ising2D.epsProjPlus_mulVec_eq_self
 Ising2D.epsProjPlus_sq
-Ising2D.epsilonR_isSymm
 Ising2D.epsilonR_mulVec_physicalSymTransferR_of_mem
-Ising2D.epsilonR_mulVec_single
-Ising2D.epsilonR_mul_self
 Ising2D.epsilon_anticomm_checkPsi
 Ising2D.epsilon_anticomm_checkPsiDag
 Ising2D.epsilon_anticomm_sigmaY

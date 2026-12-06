@@ -8,6 +8,7 @@
 `ClaimEpsilonCommutes.lean` の `commute_epsProj_of_commute_epsilon` である（`P^{(+)}` はその `η = 1`）。
 ここではこれを、必要十分版 `NecSuf/Projector.lean` の対合から作る射影子 `invProj e = ⅟2 (1 + e)` を
 `R = Mat(2^{M_col}, ℂ)`、`e = ηε` に特殊化して導く。
+本文 `epsilon_projector_properties` (1) の `(P^{(+)})^2 = P^{(+)}` の導出は `epsProjPlus_sq_of_necSuf`。
 退避した `(−)` セクターの議論が使う一般形の性質 `epsProj_sq`・`epsProj_add_epsProj_neg` の導出は
 `Ising2D/RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSignFromNecSuf.lean` にある。
 -/
@@ -46,5 +47,11 @@ theorem commute_epsProj_of_commute_epsilon_of_necSuf {a : TensorPow M} (η : ℂ
     (h : Commute a (epsilon M)) : Commute a (epsProj M η) := by
   rw [epsProj_eq_invProj]
   exact NecSuf.commute_invProj (h.smul_right η)
+
+/-- 具体版 `epsProjPlus_sq`（本文 `epsilon_projector_properties` (1)）の必要十分版 `NecSuf.invProj_sq` からの導出
+（`P^{(+)} = epsProj M 1`、`e = 1•ε` で `e e = I` は `epsilon_sq`）。 -/
+theorem epsProjPlus_sq_of_necSuf : epsProjPlus M * epsProjPlus M = epsProjPlus M := by
+  rw [epsProjPlus_eq_epsProj, epsProj_eq_invProj]
+  exact NecSuf.invProj_sq (by rw [one_smul]; exact epsilon_sq)
 
 end Ising2D

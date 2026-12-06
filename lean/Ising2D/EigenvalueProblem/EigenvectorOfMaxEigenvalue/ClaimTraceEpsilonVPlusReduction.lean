@@ -34,8 +34,8 @@ Lean の主張は `K_2 > 0` を仮定しない。
 Step 2 の最初の鎖と最後の鎖の根拠は、`V1_plus_exponential_representation` が同名の定理、
 `mat_mult_distributes_over_sum_in_right_factor` が `mul_add_matrix_tensorPow`、`identity_matrix_is_right_unit_of_mat_mult` が
 `mul_identity_matrix_tensorPow`（どちらも `TensorPow M` での系）、`epsilon_square_and_eigenvalues` の `ε^2 = I` が `epsilon_sq`（積の形 `εε = I`）、
-`theorem_exp_product`・`commuting_matrix_commutes_with_exp` は Lean の具体版が無いので既存の慣行どおり mathlib の
-`Matrix.exp_add_of_commute`・`Commute.exp_right` である。
+`theorem_exp_product` は Lean の具体版が無いので既存の慣行どおり mathlib の `Matrix.exp_add_of_commute`、
+`commuting_matrix_commutes_with_exp` は同名の具体版（`ClaimCommutingMatrixCommutesWithExp.lean`）である。
 
 Step 2 の真ん中の鎖は、人手どおり `exponential_series_of_even_odd_power_terms`（具体版は
 `EigenvalueProblem/ReductionToATheta/ClaimExponentialSeriesOfEvenOddPowerTerms.lean`）を当てる。その具体版は人手の `Mat(d,ℂ)` を
@@ -61,6 +61,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.EigenvalueProblem.ReductionToATheta.SeriesSumUnderReindexToFin
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimCommutingMatrixCommutesWithExp
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 
@@ -321,8 +322,7 @@ end MiddleChain
 /-- **人手 `trace_of_epsilon_V_plus` Step 2 の最後の鎖**: `εV_1^{(+)} = exp(κD_0)((cosh K_1)_ℂε + (sinh K_1)_ℂG)`。
 
 人手の 11 行と calc の 11 段が 1 対 1 である（印 `人手 1`〜`人手 11`）。`κ := (K_1)_ℂ` は `(K1 : ℂ)`。
-- 3 行目の `commuting_matrix_commutes_with_exp`（`A = ε`、`B = κD_0`、可換性は (P2) の `ε(κD_0) = (κD_0)ε`）は
-  Lean の具体版が無く、ほかのファイル（`ClaimEpsilonCommutes.lean`）と同じく mathlib の `Commute.exp_right` を引く。
+- 3 行目の `commuting_matrix_commutes_with_exp`（`A = ε`、`B = κD_0`、可換性は (P2) の `ε(κD_0) = (κD_0)ε`）は同名の具体版を引く。
 - 7 行目の `scalar_multiple_factors_out_of_right_factor` は、同じ主張を和の二つの項へ同時に当てる 1 行である。
 - 10 行目の `epsilon_square_and_eigenvalues` の `ε^2 = I` は、Lean の `epsilon_sq` が積の形 `εε = I` で述べている。
 - `mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` で閉じる。 -/
@@ -342,7 +342,7 @@ theorem epsilon_mul_V1plus (hM : 2 ≤ M) (K1 : ℝ) :
           * matExp ((K1 : ℂ) • (epsilon M * boundaryG M hM0)) := by
         -- 人手 3: `commuting_matrix_commutes_with_exp` を `A = ε`, `B = κD_0` に。可換性は (P2)
         have h : Commute (epsilon M) ((K1 : ℂ) • openChainD0 M) := epsilon_mul_smul_openChainD0 hM (K1 : ℂ)
-        exact congrArg (· * matExp ((K1 : ℂ) • (epsilon M * boundaryG M hM0))) h.exp_right.eq
+        exact congrArg (· * matExp ((K1 : ℂ) • (epsilon M * boundaryG M hM0))) (commuting_matrix_commutes_with_exp h).eq
     _ = matExp ((K1 : ℂ) • openChainD0 M)
           * (epsilon M * matExp ((K1 : ℂ) • (epsilon M * boundaryG M hM0))) :=
         mat_mult_associative_tensorPow _ _ _                                   -- 人手 4: `mat_mult_associative`

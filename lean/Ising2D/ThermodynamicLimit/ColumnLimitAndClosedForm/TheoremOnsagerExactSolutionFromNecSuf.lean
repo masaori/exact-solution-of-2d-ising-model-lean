@@ -34,8 +34,11 @@ theorem onsager_step3_c_le_two_c_plus {W : Matrix (Conf M) (Conf M) ℝ} (hW : W
   have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
     Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
   rw [h] at hcomm ⊢
+  -- `π∘π = id`（具体版 `flipConf_involutive` は通しの証明が使わないので `RoutesNotAdopted` にある。ここでは直接示す）
+  have hinv : Function.Involutive (flipConf (M := M)) := fun s =>
+    funext fun m => by rw [flipConf_apply, flipConf_apply]; generalize s m = i; fin_cases i <;> rfl
   exact NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup hW (fun k l => (hpos k l).le)
-    flipConf_involutive hcomm
+    hinv hcomm
 
 namespace EvenSectorBridge
 

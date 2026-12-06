@@ -8,8 +8,7 @@
 Step 3 の転置の 3 本の鎖（`(σ^x_m)^⊤ = σ^x_m`・`(σ^z_mσ^z_{m+1})^⊤ = σ^z_mσ^z_{m+1}`・`G^⊤ = G`）と、Step 3 の成分の実性の `σ^x_m`・`σ^z_mσ^z_{m+1}`・`G` の段落（`sigmaX_hasRealEntries`・`sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries`・`boundaryYXY_eq_neg_one_smul_real`・`boundaryYXY_hasRealEntries`）もこのファイルが持つ。
 Step 3 の `S_2`・`S_1^{(+)}` の転置の鎖（`S2_transpose_by_pauli_form`・`S1plus_transpose_by_pauli_form`）と成分の実性（`S2_hasRealEntries`・`S1plus_hasRealEntries`）もこのファイルが持つ。
 主張の「実対称」そのものの `S1plus_isRealSymmetric`・`S2_isRealSymmetric` は、これらの鎖から得る形でこのファイルの最後に置く（ファイル末尾の節の注意を見よ）。
-Step 3 の最後の文（実対称なので `real_symmetric_matrix_is_hermitian` よりエルミート）は、本文で使う側（`V_plus_is_positive_definite`）が自分の証明の中で
-`real_symmetric_matrix_is_hermitian` を引いて得るので（`ClaimVPlusPositiveDefinite.lean`）、このファイルには宣言を置かない。
+主張の全体（実対称で、とくにエルミート。Step 3 の最後の文が `real_symmetric_matrix_is_hermitian` を引く）は `S1plus_isRealSymmetric_and_isHermitian`・`S2_isRealSymmetric_and_isHermitian` が持つ。
 
 ## 人手証明との対応
 
@@ -37,7 +36,7 @@ Step 3 の最後の文（実対称なので `real_symmetric_matrix_is_hermitian`
 | Step 3 の `(S_1^{(+)})^⊤ = S_1^{(+)}` の 7 行（Step 2 の `S_1^{(+)}` の表示 → `transpose_of_matrix_difference` → `transpose_of_matrix_scalar_multiple` を 2 箇所 → `transpose_of_finite_sum_of_matrices` → `(σ^z_mσ^z_{m+1})^⊤` を各項へ → `G^⊤ = G` → Step 2 の表示） | `S1plus_transpose_by_pauli_form` の `calc` の 7 段 |
 | Step 3 の `S_2` の成分の実性（`σ^x_m` の成分の実性 → `finite_sum_of_real_entry_matrices_has_real_entries`（`r → M_col`） → Step 1 の表示 → `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → K_2^*`）） | `S2_hasRealEntries` |
 | Step 3 の `S_1^{(+)}` の成分の実性（`σ^z_mσ^z_{m+1}` の成分の実性 → `finite_sum_of_real_entry_matrices_has_real_entries`（`r → M_col-1`） → `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → K_1`、`B → Σσ^zσ^z` と `B → G`） → Step 2 の表示 → `difference_of_real_entry_matrices_has_real_entries`） | `S1plus_hasRealEntries` |
-| Step 3 の最後の文（成分の実性と転置での対称性を合わせて実対称（`def_real_symmetric_complex_matrix`） → `real_symmetric_matrix_is_hermitian`） | 実対称までは下の `S1plus_isRealSymmetric`・`S2_isRealSymmetric`。エルミート性は使う側の `VPlus_posDef`（`ClaimVPlusPositiveDefinite.lean`）が `real_symmetric_isHermitian_tensorPow` で得る |
+| Step 3 の最後の文（成分の実性と転置での対称性を合わせて実対称（`def_real_symmetric_complex_matrix`） → `real_symmetric_matrix_is_hermitian`） | `S1plus_isRealSymmetric_and_isHermitian`・`S2_isRealSymmetric_and_isHermitian`（実対称の部分は下の `S1plus_isRealSymmetric`・`S2_isRealSymmetric`） |
 | 主張（`S_1^{(+)}`・`S_2` は実対称。`def_real_symmetric_complex_matrix`） | `S1plus_isRealSymmetric`・`S2_isRealSymmetric`（全ての `M` と `K_1, K_2^* ∈ ℝ` で述べる。`M_col ≥ 2`（`S_2` は `M_col ≥ 1`）では成分の実性と転置の鎖の組） |
 
 - 人手は `K_1, K_2^* ∈ ℝ` を係数の位置で `(K_1)_ℂ`・`(K_2^*)_ℂ`（`inclusion_rr_to_cc` の略記）と書く。Lean は Step 1・Step 2 の表示と転置の鎖では、それを `ℂ` の元 `K1`・`K2star` として受け取る。
@@ -929,5 +928,21 @@ theorem S1plus_isRealSymmetric {M : ℕ} (K1 : ℝ) :
     exact zero_tensorPow_isRealSymmetric
   · exact S1plus_one_isRealSymmetric K1                                          -- 人手の主張の範囲外（`M_col = 1`）
   · exact ⟨S1plus_hasRealEntries K1 r, S1plus_transpose_by_pauli_form _ r⟩      -- Step 3（`def_real_symmetric_complex_matrix`）
+
+/-- **人手 `iH_is_real_symmetric` の結論（`S_2`）**: `S_2` は実対称で、とくにエルミート。
+Step 3 の最後の文（実対称（`def_real_symmetric_complex_matrix`）なので `real_symmetric_matrix_is_hermitian`（`n → 2^{M_col}`, `A → S_2`）でエルミート）。 -/
+theorem S2_isRealSymmetric_and_isHermitian {M : ℕ} (K2star : ℝ) :
+    MatrixIsRealSymmetric ((Complex.I * (K2star : ℂ)) • H2 M)
+      ∧ ((Complex.I * (K2star : ℂ)) • H2 M).IsHermitian :=
+  ⟨S2_isRealSymmetric K2star,
+    real_symmetric_isHermitian_tensorPow _ (S2_isRealSymmetric K2star)⟩  -- `real_symmetric_matrix_is_hermitian`
+
+/-- **人手 `iH_is_real_symmetric` の結論（`S_1^{(+)}`）**: `S_1^{(+)}` は実対称で、とくにエルミート。
+Step 3 の最後の文（実対称（`def_real_symmetric_complex_matrix`）なので `real_symmetric_matrix_is_hermitian`（`n → 2^{M_col}`, `A → S_1^{(+)}`）でエルミート）。 -/
+theorem S1plus_isRealSymmetric_and_isHermitian {M : ℕ} (K1 : ℝ) :
+    MatrixIsRealSymmetric ((Complex.I * (K1 : ℂ)) • H1plus M)
+      ∧ ((Complex.I * (K1 : ℂ)) • H1plus M).IsHermitian :=
+  ⟨S1plus_isRealSymmetric K1,
+    real_symmetric_isHermitian_tensorPow _ (S1plus_isRealSymmetric K1)⟩  -- `real_symmetric_matrix_is_hermitian`
 
 end Ising2D

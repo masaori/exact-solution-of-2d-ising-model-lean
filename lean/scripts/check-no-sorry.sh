@@ -803,6 +803,8 @@ targets=(
   Ising2D.S1_isHermitian
   Ising2D.S1_transpose
   Ising2D.S1plus_isHermitian
+  Ising2D.S1plus_isRealSymmetric_and_isHermitian
+  Ising2D.S2_isRealSymmetric_and_isHermitian
   Ising2D.S2_isHermitian
   Ising2D.S2_isRealSymmetric
   Ising2D.S1plus_isRealSymmetric
