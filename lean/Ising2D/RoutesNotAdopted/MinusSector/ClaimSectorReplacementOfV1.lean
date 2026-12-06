@@ -26,6 +26,7 @@
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV1RestrictionToEigenspaces
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV2InZY
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndAgreesWithMatrixVectorProduct
 
 namespace Ising2D
 
@@ -45,7 +46,9 @@ def RestrictsOnSector (M : ℕ) (K1 : ℝ) (ηsign η : ℂ) : Prop :=
 theorem V1_restrictsOnSector_of_opposite_sign {K1 : ℝ} {η : ℂ} (hM : 2 ≤ M)
     (_hη : η * η = 1) : RestrictsOnSector M K1 (-η) η := by
   intro f hf
-  exact V1_mulVec_eq_V1pm hM rfl hf
+  -- 一般形の補題は `end` の値で述べてあるので、行列と数ベクトルの積へ `endMap_eq_mulVec` で読み替える
+  rw [← endMap_eq_mulVec, ← endMap_eq_mulVec]
+  exact V1_mulVec_eq_V1pm hM rfl (by rw [endMap_eq_mulVec]; exact hf)
 
 /-- 偶セクター `η = 1` では、境界符号は `ηsign = -1`。 -/
 theorem V1_restrictsOnEvenSector (hM : 2 ≤ M) (K1 : ℝ) :

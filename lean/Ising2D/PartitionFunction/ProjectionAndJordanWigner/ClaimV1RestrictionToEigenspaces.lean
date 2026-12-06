@@ -26,10 +26,12 @@ Step 3〜6 の補題は、`ε` の固有値 `η` と境界項の係数 `ηsign` 
 人手の主張に対応する `V1_restriction_to_eigenspaces` は `η = 1` に特殊化した `(+)` だけの主張である。
 
 人手は「両辺は `𝓕^{(+)}` から `𝓕` への写像として一致する」を `end` の制限の等号で述べる。
-Lean では `f ∈ 𝓕^{(+)}`（`ε f = f`）への行列の作用の等号として述べる。
+Lean では `def_end_iso` の `end`（`Ising2D.endMap`）の値の等号として、人手 Step 3 の「`f ∈ 𝓕^{(+)}`（すなわち `\hat{ε}f = f`）」の
+`\hat{ε}f = f` を仮定にして述べる。`end` の積・線型性は `end_is_algebra_isomorphism`（`Ising2D.end_is_algebra_isomorphism`）から読む。
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonCommutes
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV1InZYEpsilon
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndIsAlgebraIsomorphism
 
 namespace Ising2D
 
@@ -40,7 +42,7 @@ variable {M : ℕ}
 /-! ## `V_1` の固有空間への制限
 
 以下は人手本文 `V1_restriction_to_eigenspaces` の Step 3--6 を、同じ順序で
-固有ベクトルへの行列作用として具体化する。冪の一致を射影子の一般定理へ委ねない。 -/
+固有ベクトルへの `\hat{A} = end(A)` の作用として具体化する。冪の一致を射影子の一般定理へ委ねない。 -/
 
 /-- 人手本文 Step 1: `ε Z_m = -Z_m ε`。`tensor_anticommutation_from_single_site` を `X = ε = σ^x⊠⋯⊠σ^x`,
 `Y = Z_m = σ^x⊠⋯⊠σ^x⊠σ^z⊠I⊠⋯⊠I` に当てる。 -/
@@ -88,32 +90,61 @@ theorem V1_restriction_epsilon_commute_H1JordanWigner : Commute (epsilon M) (H1J
     exact ((Commute.refl (epsilon M)).mul_right hYZ).neg_right
   · exact hYZ
 
-/-- 人手本文 Step 3: `εA=Aε` なら、`A` は `η`-固有空間を保つ。 -/
+/-! ### `end` の性質の読み出し（`end_is_algebra_isomorphism`） -/
+
+/-- 人手本文の「`\widehat{AB} = \hat{A}∘\hat{B}`」（`end_is_algebra_isomorphism` (2)）を値で書いたもの。 -/
+theorem V1_restriction_endMap_mul_apply (A B : TensorPow M) (f : Conf M → ℂ) :
+    endMap (A * B) f = endMap A (endMap B f) :=
+  congrFun ((end_is_algebra_isomorphism M).2.1 A B) f
+
+/-- 人手本文の「`A ↦ \hat{A}` は `ℂ`-線型」（`end_is_algebra_isomorphism` (1)）のスカラー倍を値で書いたもの。 -/
+theorem V1_restriction_endMap_smul_apply (c : ℂ) (A : TensorPow M) (f : Conf M → ℂ) :
+    endMap (c • A) f = c • endMap A f :=
+  congrFun ((end_is_algebra_isomorphism M).1.2.1 c A) f
+
+/-- 人手本文の「`A ↦ \hat{A}` は `ℂ`-線型」（`end_is_algebra_isomorphism` (1)）の和を、有限和へ繰り返したもの。 -/
+theorem V1_restriction_endMap_sum_apply {ι : Type*} (s : Finset ι) (A : ι → TensorPow M)
+    (f : Conf M → ℂ) : endMap (∑ i ∈ s, A i) f = ∑ i ∈ s, endMap (A i) f := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+      -- `\hat{0} = \widehat{0·0} = 0·\hat{0} = 0`
+      rw [Finset.sum_empty, Finset.sum_empty, ← zero_smul ℂ (0 : TensorPow M),
+        V1_restriction_endMap_smul_apply, zero_smul]
+  | insert a s ha ih =>
+      rw [Finset.sum_insert ha, Finset.sum_insert ha,
+        congrFun ((end_is_algebra_isomorphism M).1.1 _ _) f, Pi.add_apply, ih]
+
+/-- 人手本文 Step 3: `εA=Aε` なら、`\hat{A}` は `η`-固有空間を保つ。
+`\hat{ε}(\hat{A}f) = \widehat{εA}f = \widehat{Aε}f = \hat{A}(\hat{ε}f) = \hat{A}(ηf) = η\hat{A}f`
+（`end` が積を保つこと（`end_is_algebra_isomorphism` (2)）、Step 2 の `εA = Aε`、`f` は固有ベクトル、`\hat{A}` の線型性）。 -/
 theorem mulVec_mem_sector_of_commute_epsilon {A : TensorPow M} {η : ℂ}
     (hA : Commute (epsilon M) A) {f : Conf M → ℂ}
-    (hf : epsilon M *ᵥ f = η • f) :
-    epsilon M *ᵥ (A *ᵥ f) = η • (A *ᵥ f) := by
+    (hf : endMap (epsilon M) f = η • f) :
+    endMap (epsilon M) (endMap A f) = η • endMap A f := by
   calc
-    epsilon M *ᵥ (A *ᵥ f) = (epsilon M * A) *ᵥ f := by rw [Matrix.mulVec_mulVec]
-    _ = (A * epsilon M) *ᵥ f := by rw [hA.eq]
-    _ = A *ᵥ (epsilon M *ᵥ f) := by rw [Matrix.mulVec_mulVec]
-    _ = A *ᵥ (η • f) := by rw [hf]
-    _ = η • (A *ᵥ f) := by rw [Matrix.mulVec_smul]
+    endMap (epsilon M) (endMap A f) = endMap (epsilon M * A) f :=
+          (V1_restriction_endMap_mul_apply _ _ _).symm      -- `end` が積を保つこと
+    _ = endMap (A * epsilon M) f := by rw [hA.eq]           -- Step 2 の `εA = Aε`
+    _ = endMap A (endMap (epsilon M) f) :=
+          V1_restriction_endMap_mul_apply _ _ _             -- `end` が積を保つこと
+    _ = endMap A (η • f) := by rw [hf]
+    _ = η • endMap A f := endMap_apply_smul _ _ _           -- `\hat{A}` の線型性
 
 /-- 人手本文 Step 3 の `W`: 各 `Y_m Z_{m+1}` は `η`-固有空間を保つ。 -/
 theorem Y_mul_Z_next_mulVec_mem_sector (m : Fin M) {η : ℂ} {f : Conf M → ℂ}
-    (hf : epsilon M *ᵥ f = η • f) :
-    epsilon M *ᵥ ((Y m * Z (nextSite m)) *ᵥ f)
-      = η • ((Y m * Z (nextSite m)) *ᵥ f) := by
+    (hf : endMap (epsilon M) f = η • f) :
+    endMap (epsilon M) (endMap (Y m * Z (nextSite m)) f)
+      = η • endMap (Y m * Z (nextSite m)) f := by
   exact mulVec_mem_sector_of_commute_epsilon
     (commute_of_two_anticomm (V1_restriction_epsilon_anticomm_Y m)
       (V1_restriction_epsilon_anticomm_Z (nextSite m))) hf
 
 /-- 人手本文 Step 3 の `G`: Jordan--Wigner 生成子は `η`-固有空間を保つ。 -/
 theorem V1JordanWigner_generator_mulVec_mem_sector {K1 η : ℂ} (_hM : 2 ≤ M)
-    {f : Conf M → ℂ} (hf : epsilon M *ᵥ f = η • f) :
-    epsilon M *ᵥ (((Complex.I * K1) • H1JordanWigner M) *ᵥ f)
-      = η • (((Complex.I * K1) • H1JordanWigner M) *ᵥ f) :=
+    {f : Conf M → ℂ} (hf : endMap (epsilon M) f = η • f) :
+    endMap (epsilon M) (endMap ((Complex.I * K1) • H1JordanWigner M) f)
+      = η • endMap ((Complex.I * K1) • H1JordanWigner M) f :=
   -- Step 2 の `εG = Gε`（`ε` と可換な元のスカラー倍）
   mulVec_mem_sector_of_commute_epsilon
     (V1_restriction_epsilon_commute_H1JordanWigner.smul_right (Complex.I * K1)) hf
@@ -121,9 +152,9 @@ theorem V1JordanWigner_generator_mulVec_mem_sector {K1 η : ℂ} (_hM : 2 ≤ M)
 /-- 人手本文 Step 3 の `G^{(+)}`（境界符号を一般の `ηsign` にした形）: 境界符号を固定した生成子も
 `η`-固有空間を保つ。 -/
 theorem V1fixed_generator_mulVec_mem_sector {K1 ηsign η : ℂ}
-    {f : Conf M → ℂ} (hf : epsilon M *ᵥ f = η • f) :
-    epsilon M *ᵥ (((Complex.I * K1) • H1 M ηsign) *ᵥ f)
-      = η • (((Complex.I * K1) • H1 M ηsign) *ᵥ f) := by
+    {f : Conf M → ℂ} (hf : endMap (epsilon M) f = η • f) :
+    endMap (epsilon M) (endMap ((Complex.I * K1) • H1 M ηsign) f)
+      = η • endMap ((Complex.I * K1) • H1 M ηsign) f := by
   -- Step 2: `ε` は `G^{(+)}` の括弧の中（境界符号を一般の `ηsign` にした `Σ lastSign ηsign m • Y_mZ_{m+1}`）とも可換
   have hH1 : Commute (epsilon M) (H1 M ηsign) := by
     rw [H1]
@@ -133,106 +164,107 @@ theorem V1fixed_generator_mulVec_mem_sector {K1 ηsign η : ℂ}
   exact mulVec_mem_sector_of_commute_epsilon (hH1.smul_right (Complex.I * K1)) hf
 
 /-- 人手本文 Step 4: 固有ベクトル上では Jordan--Wigner 生成子の境界行列 `ε` を
-固有値 `η` へ置き換えられる。 -/
+固有値 `η` へ置き換えられる（`\widehat{εW} = \hat{ε}∘\hat{W}`、Step 3 の `\hat{W}f ∈ 𝓕^{(η)}`、`end` の線型性）。 -/
 theorem H1JordanWigner_mulVec_eq_H1 {ηsign η : ℂ} (hηsign : ηsign = -η)
-    {f : Conf M → ℂ} (hf : epsilon M *ᵥ f = η • f) :
-    H1JordanWigner M *ᵥ f = H1 M ηsign *ᵥ f := by
-  rw [H1JordanWigner, H1, Matrix.sum_mulVec, Matrix.sum_mulVec]
+    {f : Conf M → ℂ} (hf : endMap (epsilon M) f = η • f) :
+    endMap (H1JordanWigner M) f = endMap (H1 M ηsign) f := by
+  rw [H1JordanWigner, H1, V1_restriction_endMap_sum_apply, V1_restriction_endMap_sum_apply]
   refine Finset.sum_congr rfl fun m _ => ?_
   by_cases hm : (m : ℕ) + 1 = M
   · rw [if_pos hm, lastSign_of_last hm, hηsign]
     have hWf := Y_mul_Z_next_mulVec_mem_sector m hf
     calc
-      (-(epsilon M * Y m * Z (nextSite m))) *ᵥ f
-          = -((epsilon M * (Y m * Z (nextSite m))) *ᵥ f) := by
-              rw [Matrix.neg_mulVec, mul_assoc]
-      _ = -(epsilon M *ᵥ ((Y m * Z (nextSite m)) *ᵥ f)) := by
-              rw [Matrix.mulVec_mulVec]
-      _ = -(η • ((Y m * Z (nextSite m)) *ᵥ f)) := by rw [hWf]
-      _ = (-η) • ((Y m * Z (nextSite m)) *ᵥ f) := by rw [neg_smul]
-      _ = ((-η) • (Y m * Z (nextSite m))) *ᵥ f := by rw [Matrix.smul_mulVec]
+      endMap (-(epsilon M * Y m * Z (nextSite m))) f
+          = endMap ((-1 : ℂ) • (epsilon M * (Y m * Z (nextSite m)))) f := by
+              rw [neg_one_smul, mul_assoc]
+      _ = (-1 : ℂ) • endMap (epsilon M) (endMap (Y m * Z (nextSite m)) f) := by
+              rw [V1_restriction_endMap_smul_apply, V1_restriction_endMap_mul_apply]  -- `end` の線型性と積の保存
+      _ = (-1 : ℂ) • (η • endMap (Y m * Z (nextSite m)) f) := by rw [hWf]          -- Step 3
+      _ = (-η) • endMap (Y m * Z (nextSite m)) f := by rw [smul_smul, neg_one_mul]
+      _ = endMap ((-η) • (Y m * Z (nextSite m))) f :=
+              (V1_restriction_endMap_smul_apply _ _ _).symm                          -- `end` の線型性
   · rw [if_neg hm, lastSign_of_not_last hm, one_smul]
 
-/-- 人手本文 Step 4: 二つの指数生成子は `η`-固有ベクトルへの作用が一致する。 -/
+/-- 人手本文 Step 4: 二つの指数生成子は `η`-固有ベクトルへの作用が一致する（`\hat{G}f = \hat{G}^{(+)}f`）。 -/
 theorem V1_generators_mulVec_eq {K1 ηsign η : ℂ} (hηsign : ηsign = -η)
-    {f : Conf M → ℂ} (hf : epsilon M *ᵥ f = η • f) :
-    ((Complex.I * K1) • H1JordanWigner M) *ᵥ f
-      = ((Complex.I * K1) • H1 M ηsign) *ᵥ f := by
-  rw [Matrix.smul_mulVec, Matrix.smul_mulVec, H1JordanWigner_mulVec_eq_H1 hηsign hf]
+    {f : Conf M → ℂ} (hf : endMap (epsilon M) f = η • f) :
+    endMap ((Complex.I * K1) • H1JordanWigner M) f
+      = endMap ((Complex.I * K1) • H1 M ηsign) f := by
+  rw [V1_restriction_endMap_smul_apply, V1_restriction_endMap_smul_apply,
+    H1JordanWigner_mulVec_eq_H1 hηsign hf]
 
-/-- 人手本文 Step 5: 固有空間の不変性と Step 4 を使い、作用する冪の一致を
-`n` の帰納法で直接示す。 -/
+/-- 人手本文 Step 5: 固有空間の不変性（Step 3）と Step 4 を使い、作用する冪の一致を
+`n` の帰納法で直接示す（`\widehat{G^{n+1}}f = \widehat{G^n}(\hat{G}f)` は `end` が積を保つこと）。 -/
 theorem V1_generators_pow_mulVec_eq {K1 ηsign η : ℂ} (hM : 2 ≤ M)
     (hηsign : ηsign = -η) {f : Conf M → ℂ}
-    (hf : epsilon M *ᵥ f = η • f) (n : ℕ) :
-    (((Complex.I * K1) • H1JordanWigner M) ^ n) *ᵥ f
-      = (((Complex.I * K1) • H1 M ηsign) ^ n) *ᵥ f := by
+    (hf : endMap (epsilon M) f = η • f) (n : ℕ) :
+    endMap (((Complex.I * K1) • H1JordanWigner M) ^ n) f
+      = endMap (((Complex.I * K1) • H1 M ηsign) ^ n) f := by
   let A : TensorPow M := (Complex.I * K1) • H1JordanWigner M
   let B : TensorPow M := (Complex.I * K1) • H1 M ηsign
-  change A ^ n *ᵥ f = B ^ n *ᵥ f
+  change endMap (A ^ n) f = endMap (B ^ n) f
   induction n generalizing f with
-  | zero => simp
+  | zero => rw [pow_zero, pow_zero]
   | succ n ih =>
-      have hAf : epsilon M *ᵥ (A *ᵥ f) = η • (A *ᵥ f) :=
-        V1JordanWigner_generator_mulVec_mem_sector hM hf
-      have hABf : A *ᵥ f = B *ᵥ f := V1_generators_mulVec_eq hηsign hf
-      rw [pow_succ, pow_succ, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, ih hAf, hABf]
+      have hAf : endMap (epsilon M) (endMap A f) = η • endMap A f :=
+        V1JordanWigner_generator_mulVec_mem_sector hM hf             -- Step 3: `g := \hat{G}f ∈ 𝓕^{(η)}`
+      have hABf : endMap A f = endMap B f := V1_generators_mulVec_eq hηsign hf   -- Step 4
+      rw [pow_succ, pow_succ, V1_restriction_endMap_mul_apply, V1_restriction_endMap_mul_apply,
+        ih hAf, hABf]
 
 /-- 人手本文 Step 6: Step 5 を各項へ適用すると、指数級数の有限部分和は一致する。 -/
 theorem V1_generator_partialSums_mulVec_eq {K1 ηsign η : ℂ} (hM : 2 ≤ M)
     (hηsign : ηsign = -η) {f : Conf M → ℂ}
-    (hf : epsilon M *ᵥ f = η • f) (N : ℕ) :
+    (hf : endMap (epsilon M) f = η • f) (N : ℕ) :
     (∑ n ∈ Finset.range N, ((Nat.factorial n : ℂ))⁻¹ •
-        ((((Complex.I * K1) • H1JordanWigner M) ^ n) *ᵥ f))
+        endMap (((Complex.I * K1) • H1JordanWigner M) ^ n) f)
       = ∑ n ∈ Finset.range N, ((Nat.factorial n : ℂ))⁻¹ •
-        ((((Complex.I * K1) • H1 M ηsign) ^ n) *ᵥ f) := by
+        endMap (((Complex.I * K1) • H1 M ηsign) ^ n) f := by
   apply Finset.sum_congr rfl
   intro n _
   rw [V1_generators_pow_mulVec_eq hM hηsign hf n]
 
-/-! 行列指数関数の級数を使う証明の中だけ、mathlib の行列作用素ノルムを有効にする。 -/
-open scoped Matrix.Norms.Operator in
-/-- 人手本文 Step 6: 同じ有限部分和列の極限は一意なので、二つの指数行列も
-固有ベクトルへの作用が一致する（`V_1 = exp(G)` は `V1_in_Z_Y_epsilon` による）。 -/
+/-- 人手本文 Step 6: `X ↦ \hat{X}f` は和を保ち（`end_is_algebra_isomorphism` (1)）、`\hat{X}f = Σ_{I,J} X_{I,J}Θ_{I,J}(f)` は
+`X` の成分の有限和なので連続。指数級数（`def_exp`。Lean は `matExp_hasSum`）をこの写像で送り、同じ有限部分和列の極限は
+一意なので、二つの指数行列も固有ベクトルへの作用が一致する（`V_1 = exp(G)` は `V1_in_Z_Y_epsilon` による）。 -/
 theorem V1_mulVec_eq_V1pm {K1 : ℝ} {ηsign η : ℂ} (hM : 2 ≤ M)
     (hηsign : ηsign = -η) {f : Conf M → ℂ}
-    (hf : epsilon M *ᵥ f = η • f) :
-    V1 M K1 *ᵥ f = V1pm M K1 ηsign *ᵥ f := by
+    (hf : endMap (epsilon M) f = η • f) :
+    endMap (V1 M K1) f = endMap (V1pm M K1 ηsign) f := by
   let A : TensorPow M := (Complex.I * K1) • H1JordanWigner M
   let B : TensorPow M := (Complex.I * K1) • H1 M ηsign
-  let applyTo : TensorPow M →ₗ[ℂ] (Conf M → ℂ) :=
-    { toFun := fun X => X *ᵥ f
-      map_add' := fun X Y => by rw [Matrix.add_mulVec]
-      map_smul' := fun c X => by
-        simpa only [RingHom.id_apply] using Matrix.smul_mulVec c X f }
-  let applyToC := applyTo.toContinuousLinearMap
-  have hAseries :=
-    (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) A).mapL applyToC
-  have hBseries :=
-    (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) B).mapL applyToC
-  have hexp : matExp A *ᵥ f = matExp B *ᵥ f := by
-    have hpartialFunctions :
-        (fun N : ℕ => ∑ n ∈ Finset.range N,
-          applyToC (((Nat.factorial n : ℂ))⁻¹ • A ^ n))
+  let applyTo : TensorPow M →+ (Conf M → ℂ) :=
+    AddMonoidHom.mk' (fun X => endMap X f)
+      (fun X Y => congrFun ((end_is_algebra_isomorphism M).1.1 X Y) f)
+  have hcont : Continuous applyTo := by
+    show Continuous fun X : TensorPow M => ∑ I : Conf M, ∑ J : Conf M, X I J • endTheta I J f
+    exact continuous_finsetSum _ fun I _ => continuous_finsetSum _ fun J _ =>
+      (continuous_id.matrix_elem I J).smul continuous_const
+  have hAseries := (matExp_hasSum A).map applyTo hcont
+  have hBseries := (matExp_hasSum B).map applyTo hcont
+  have hterm : ∀ X : TensorPow M, ∀ k : ℕ,
+      applyTo (((k.factorial : ℂ))⁻¹ • X ^ k) = ((k.factorial : ℂ))⁻¹ • endMap (X ^ k) f :=
+    fun X k => V1_restriction_endMap_smul_apply _ _ _
+  have hexp : endMap (matExp A) f = endMap (matExp B) f := by
+    have hpartial :
+        (fun N : ℕ => ∑ n ∈ Finset.range N, (applyTo ∘ fun k : ℕ => ((k.factorial : ℂ))⁻¹ • A ^ k) n)
           = (fun N : ℕ => ∑ n ∈ Finset.range N,
-            applyToC (((Nat.factorial n : ℂ))⁻¹ • B ^ n)) := by
+              (applyTo ∘ fun k : ℕ => ((k.factorial : ℂ))⁻¹ • B ^ k) n) := by
       funext N
-      simpa [applyToC, applyTo, A, B] using
-        V1_generator_partialSums_mulVec_eq hM hηsign hf N
-    have hexpRaw : applyToC (NormedSpace.exp A) = applyToC (NormedSpace.exp B) := by
-      apply tendsto_nhds_unique hAseries.tendsto_sum_nat
-      rw [hpartialFunctions]
-      exact hBseries.tendsto_sum_nat
-    funext i
-    exact congrFun hexpRaw i
+      simp only [Function.comp_apply, hterm]
+      exact V1_generator_partialSums_mulVec_eq hM hηsign hf N
+    apply tendsto_nhds_unique hAseries.tendsto_sum_nat
+    rw [hpartial]
+    exact hBseries.tendsto_sum_nat
   rw [V1_in_Z_Y_epsilon hM, V1pm]
   exact hexp
 
-/-- **人手本文 `V1_restriction_to_eigenspaces`**: `M_col ≥ 2` のとき、`f ∈ 𝓕^{(+)}`（`ε f = f`）なら
-`V_1 f = V_1^{(+)} f`。Step 3〜6 の一般形を `η = 1`, `ηsign = -1` で使う。 -/
+/-- **人手本文 `V1_restriction_to_eigenspaces`**: `M_col ≥ 2` のとき、`\hat{ε}f = f`（人手 Step 3 の
+「`f ∈ 𝓕^{(+)}`（すなわち `\hat{ε}f = f`）」）なら `(end(V_1))(f) = (end(V_1^{(+)}))(f)`。
+Step 3〜6 の一般形を `η = 1`, `ηsign = -1` で使う。 -/
 theorem V1_restriction_to_eigenspaces {K1 : ℝ} (hM : 2 ≤ M) {f : Conf M → ℂ}
-    (hf : epsilon M *ᵥ f = f) :
-    V1 M K1 *ᵥ f = V1plus M K1 *ᵥ f := by
+    (hf : endMap (epsilon M) f = f) :
+    endMap (V1 M K1) f = endMap (V1plus M K1) f := by
   rw [V1plus_eq_V1pm]
   exact V1_mulVec_eq_V1pm (η := 1) hM rfl (by rw [hf, one_smul])
 

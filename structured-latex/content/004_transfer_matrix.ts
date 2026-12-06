@@ -19,6 +19,7 @@ export default defineBlocks([
     },
     title: { tex: String.raw`\mathbf{end}: \mathrm{Mat}(2^M,\mathbb{C}) \to \mathrm{End}(\mathcal{F})` },
     labels: ["def_end_iso"],
+    lean: ["Ising2D.endMap", "Ising2D.endTheta", "Ising2D.endBasisVec", "Ising2D.endBasisMat"],
     statement: [
       paragraph([
         math(String.raw`M \in \mathbb{Z}_{\geq 1}`),
@@ -585,6 +586,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 5 },
     title: { tex: String.raw`\mathbf{end} \text{ は単位的 } \mathbb{C}\text{-代数の同型}` },
     labels: ["end_is_algebra_isomorphism"],
+    lean: ["Ising2D.end_is_algebra_isomorphism"],
     statement: [
       paragraph([
         ref("def_end_iso"),
@@ -940,6 +942,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 5 },
     title: { text: "線型写像表示の値は行列と数ベクトルの積に等しい" },
     labels: ["end_agrees_with_matrix_vector_product"],
+    lean: ["Ising2D.end_agrees_with_matrix_vector_product", "Ising2D.endMap_eq_mulVec"],
     statement: [
       paragraph([
         math(String.raw`M \in \mathbb{Z}_{\geq 1}`),

@@ -45,7 +45,7 @@
 | `Ising2D.H1JordanWigner_mulVec_eq_H1` / `V1_generators_mulVec_eq` | **`ηsign=-η` のときの固有ベクトル上の生成子一致**（一般形） | 同 Step 4 |
 | `Ising2D.V1_restriction_epsilon_anticomm_Z` / `V1_restriction_epsilon_anticomm_Y` / `V1_restriction_epsilon_commute_H1JordanWigner` | **`εZ_m = −Z_mε`・`εY_m = −Y_mε`（`tensor_anticommutation_from_single_site` を `X = ε` に）と、`ε` と `G` の括弧の中の可換性**（`G^{(+)}` の段は `V1fixed_generator_mulVec_mem_sector` の証明の中） | `V1_restriction_to_eigenspaces` Step 1, 2 |
 | `Ising2D.V1_generators_pow_mulVec_eq` / `V1_generator_partialSums_mulVec_eq` / `V1_mulVec_eq_V1pm` | **ベクトル作用の冪を直接帰納し、有限部分和と指数級数の極限を一致させる**（`M>=2`、一般形） | 同 Step 5, 6 |
-| `Ising2D.V1_restriction_to_eigenspaces` | **`f ∈ 𝓕^{(+)}` なら `V_1 f = V_1^{(+)} f`**（一般形の `η = 1`。`PartitionFunction/ProjectionAndJordanWigner/ClaimV1RestrictionToEigenspaces.lean`） | `V1_restriction_to_eigenspaces` |
+| `Ising2D.V1_restriction_to_eigenspaces` | **`\hat{ε}f = f` なら `(end(V_1))(f) = (end(V_1^{(+)}))(f)`**（`end` は `def_end_iso` の `Ising2D.endMap`。積と線型性は `Ising2D.end_is_algebra_isomorphism` から読む。一般形の `η = 1`。`PartitionFunction/ProjectionAndJordanWigner/ClaimV1RestrictionToEigenspaces.lean`） | `V1_restriction_to_eigenspaces` |
 | `Ising2D.instInvertibleTwoTensorPow` | `Mat(2^M,ℂ)` で `2` が可逆 | `def_epsilon_projectors`（`/2` の意味づけ） |
 | `Ising2D.epsProjPlus` / `epsProjPlus_eq_epsProj` | **`P^{(+)} = (I + ε)/2`**（一般形 `epsProj M η` の `η = 1`） | `def_epsilon_projectors` |
 | `Ising2D.epsilon_sq` | `ε² = I` | `epsilon_square_and_eigenvalues` |

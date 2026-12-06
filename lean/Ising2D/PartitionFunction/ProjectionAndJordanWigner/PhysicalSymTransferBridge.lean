@@ -26,6 +26,7 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV1RestrictionToE
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionSymmetrizedTransferMatrix
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndAgreesWithMatrixVectorProduct
 
 namespace Ising2D
 
@@ -113,7 +114,8 @@ theorem physicalSymTransferC_eq_map (K1 K2 : ℝ) :
 左辺の `W` は本文 `def_symmetrized_transfer_matrix` の複素行列 `physicalSymTransferC`。右辺の `V^{(+)}` は章 010
 `def_V_plus` の `VPlusOfTransfer`（`V_2` は `def_transfer_matrix` の `V_2`）。
 証明は本文と同じく、`V1_restriction_to_eigenspaces` に結合定数 `K_1/2` を代入して
-`f ∈ 𝓕^{(+)}` で `B f = C f` を得、`epsilon_projector_properties` (2) の `P^{(+)} x ∈ 𝓕^{(+)}` から
+`f ∈ 𝓕^{(+)}` で `B f = C f` を得（行列と数ベクトルの積と `end` の値の読み替えは `end_agrees_with_matrix_vector_product`）、
+`epsilon_projector_properties` (2) の `P^{(+)} x ∈ 𝓕^{(+)}` と `end_is_algebra_isomorphism` (1) の単射性から
 `B P = C P` を作り、`P C = C P`, `P V₂ = V₂ P` を一行ずつ代入する。
 この代入の鎖で使う構造だけを残した必要十分版は `Ising2D.NecSuf.sandwich_mul_proj_eq` で、
 特殊化としての導出は `PhysicalSymTransferBridgeFromNecSuf.lean` にある。 -/
@@ -135,17 +137,23 @@ theorem symmetrized_transfer_matrix_on_sectors {K2 : ℝ} (K1 : ℝ)
     rw [Complex.ofReal_div]
     norm_num
     module
-  -- 任意の `f ∈ 𝓕^{(+)}` について `B f = C f`
+  -- 本文の第一の鎖: 任意の `f ∈ 𝓕^{(+)}`（`def_even_eigenvectors_of_epsilon` の `εf = f`）について `Bf = Cf`
   have hBf : ∀ f : Conf M → ℂ, epsilon M *ᵥ f = f → B *ᵥ f = C *ᵥ f := by
     intro f hf
+    -- `V1_restriction_to_eigenspaces` の仮定 `\hat{ε}f = f` は `εf = f` を `end_agrees_with_matrix_vector_product` で読んだもの
+    have hf' : endMap (epsilon M) f = f := by rw [endMap_eq_mulVec, hf]
     dsimp [B]
-    rw [physicalV1halfC, ← first_transfer_matrix_pauli_form, ← hhalf]
-    exact V1_restriction_to_eigenspaces hM hf
-  -- `(BP)x = B(Px) = C(Px) = (CP)x`
+    rw [physicalV1halfC, ← first_transfer_matrix_pauli_form]   -- `def_transfer_matrix_square_root`、`first_transfer_matrix_pauli_form`
+    rw [← endMap_eq_mulVec]                                       -- `end_agrees_with_matrix_vector_product`
+    rw [V1_restriction_to_eigenspaces hM hf']                     -- `V1_restriction_to_eigenspaces`（`K_1 → K_1/2`）
+    rw [endMap_eq_mulVec, hhalf]                                  -- `end_agrees_with_matrix_vector_product`、`def_H1_plus` 以下の読み
+  -- 本文の第二の鎖: `(end(BP))(x) = (BP)x = B(Px) = C(Px) = (CP)x = (end(CP))(x)`、`end` の単射性で `BP = CP`
   have hBP : B * P = C * P := by
-    refine Matrix.ext_of_mulVec_single fun i => ?_
-    rw [mat_mult_associative_mulVec_tensorPow, mat_mult_associative_mulVec_tensorPow]
-    exact hBf _ (epsProjPlus_mulVec_mem _)
+    apply (end_is_algebra_isomorphism M).1.2.2.1                  -- `end_is_algebra_isomorphism` (1) の単射性
+    funext x
+    rw [endMap_eq_mulVec, endMap_eq_mulVec]                       -- `end_agrees_with_matrix_vector_product`
+    rw [mat_mult_associative_mulVec_tensorPow, mat_mult_associative_mulVec_tensorPow]  -- `mat_mult_associative`
+    exact hBf _ (epsProjPlus_mulVec_mem _)                        -- `epsilon_projector_properties` (2) の `Px ∈ 𝓕^{(+)}`
   have hCP : C * P = P * C := (commute_V1plusHalf_epsProjPlus (M := M) (K1 : ℂ)).eq
   have hVP : V * P = P * V := (commute_V2_epsProjPlus (M := M) hK2).eq
   change B * V * B * P = C * V * C * P
