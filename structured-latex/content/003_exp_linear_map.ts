@@ -15,6 +15,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 1 },
     title: { text: "非負実数の指数級数の収束" },
     labels: ["real_exp_series_converges"],
+    lean: ["Ising2D.real_exp_series_converges"],
     statement: [
       paragraph([
         math(String.raw`a \in \mathbb{R}_{\ge 0}`),
@@ -191,6 +192,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 1 },
     title: { text: "行列の exp 級数はノルム収束する" },
     labels: ["matrix_exp_series_converges"],
+    lean: ["Ising2D.matrix_exp_series_converges", "Ising2D.matrix_exp_series_norm_pow_le"],
     statement: [
       paragraph(["行列積は ", ref("mat_mult"), "、実数係数を複素数として使うときの包含は ", ref("inclusion_rr_to_cc"), " による。"]),
       paragraph([

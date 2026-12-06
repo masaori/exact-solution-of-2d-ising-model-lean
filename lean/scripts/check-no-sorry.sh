@@ -639,6 +639,14 @@ targets=(
   Ising2D.oneByOne_exp_zero_complex
   Ising2D.real_scalar_exp_zero
   Ising2D.complex_scalar_exp_zero
+  Ising2D.real_exp_series_converges
+  Ising2D.matrix_exp_series_norm_pow_le
+  Ising2D.matrix_exp_series_converges
+  Ising2D.matrix_exp_product
+  Ising2D.real_exp_add_of_exp_product
+  Ising2D.complex_exp_add_of_exp_product
+  Ising2D.ad_binomial_pascal
+  Ising2D.ad_binomial_pascal_zero
   Ising2D.real_exp_mul_exp_neg
   Ising2D.real_exp_ne_zero
   Ising2D.real_exp_nonneg

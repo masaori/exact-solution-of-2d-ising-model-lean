@@ -1251,6 +1251,7 @@ u+\overline{u}
     },
     title: { text: "ad 展開の二項定理的公式（Brian Hall exercise 14）" },
     labels: ["ad_binomial"],
+    lean: ["Ising2D.adPow_eq_sum_choose", "Ising2D.ad_binomial_pascal", "Ising2D.ad_binomial_pascal_zero"],
     statement: [
       paragraph(["行列の積は ", ref("mat_mult"), " の成分計算による。"]),
       paragraph([

@@ -15,10 +15,13 @@
 
 - 行列の `exp` は `def_exp` (1) の級数で、Lean は mathlib の `NormedSpace.exp`（項 `(m!)⁻¹ • A^m` の級数の和。
   `NormedSpace.exp_eq_tsum`）である。
-- Step 4–6 の極限の段（級数の収束 `matrix_exp_series_converges`・`real_exp_series_converges` と、二つの級数の積が
-  対角線の和の級数になること）は、本文のこれらの主張に Lean の具体版が無いので、mathlib の解析の補題で受ける:
-  各項のノルムの級数の収束は `NormedSpace.norm_expSeries_summable'`、二つの絶対収束する級数の積が添字 `j + l = k` の
-  和の級数に等しいこと（本文の `Q_N \ D_N` の評価の結論）は `tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm`。
+- Step 2 の二項係数と Pascal の関係式は、本文の指示どおり `ad_binomial` の証明の準備の具体版
+  `ad_binomial_pascal`・`ad_binomial_pascal_zero`（`TheoremAdBinomialPascalRule.lean`）を引く。
+- Step 4–5 の各項のノルムの評価（`matrix_exp_series_converges` の Step 1 の `‖A^m‖ ≤ ‖A‖^m`）と、その和が
+  `‖I‖ + E(‖A‖)` で抑えられること（`real_exp_series_converges` の `E_N` の定義と (2)）は、`matrix_exp_series_norm_summable`
+  （`ClaimExpSeriesConverges.lean`。Step 1 の具体版 `matrix_exp_series_norm_pow_le` と `real_exp_series_converges` を引く）で受ける。
+  そこから先の、二つの絶対収束する級数の積が添字 `j + l = k` の和の級数に等しいこと（本文の `Q_N \ D_N` の評価と
+  Step 6–8 の結論）は mathlib の `tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm` で受け、本文の段とは一対一でない。
   ノルムは本文の `def_matrix_norm` と同じ Frobenius ノルム（`Matrix.frobeniusNormedRing`）を使う。
 - 本文の `K = ℝ` または `ℂ` は、Lean では `RCLike 𝕂`（`ℝ` と `ℂ` をまとめて受ける型クラス）の `𝕂` である。
   行列の添字は `Fin n` に限らず有限集合 `m` とし、`Mat(2^M, ℂ)` の添字（スピン配置）もそのまま受ける。
@@ -31,6 +34,8 @@ import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.SpecialFunctions.Exponential
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpSeriesConverges
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremAdBinomialPascalRule
 
 namespace Ising2D
 
@@ -108,8 +113,9 @@ theorem matrix_add_pow_of_mul_comm (A B : Matrix m m 𝕂) (h : A * B = B * A) (
           simp only [add_smul]
       _ = ∑ j ∈ range (k + 1), (((k + 1).choose (j + 1) : ℕ) : 𝕂) • (A ^ (j + 1) * B ^ (k + 1 - (j + 1)))
           + (((k + 1).choose 0 : ℕ) : 𝕂) • (A ^ 0 * B ^ (k + 1 - 0)) := by
-          -- Pascal の関係式 `C(k,j) + C(k,j+1) = C(k+1,j+1)` と `C(k,0) = 1 = C(k+1,0)`
-          simp only [Nat.choose_succ_succ, Nat.cast_add, Nat.choose_zero_right]
+          -- Pascal の関係式 `C(k,j) + C(k,j+1) = C(k+1,j+1)` と `C(k,0) = 1 = C(k+1,0)`（`ad_binomial` の Step 1）
+          simp only [← Nat.cast_add, ad_binomial_pascal]
+          rw [ad_binomial_pascal_zero k]
       _ = ∑ j ∈ range (k + 1 + 1), (((k + 1).choose j : ℕ) : 𝕂) • (A ^ j * B ^ (k + 1 - j)) :=
           -- `j = 0` の項を和へ戻した
           (Finset.sum_range_succ' (fun j => (((k + 1).choose j : ℕ) : 𝕂) • (A ^ j * B ^ (k + 1 - j)))
@@ -158,11 +164,11 @@ theorem matrix_exp_product (A B : Matrix m m 𝕂) (h : A * B = B * A) :
         -- `def_exp` (1): `exp` は部分和 `S_N`・`T_N` の極限
         rw [NormedSpace.exp_eq_tsum 𝕂]
     _ = ∑' k, ∑ jl ∈ antidiagonal k, (((jl.1 ! : 𝕂)⁻¹) • A ^ jl.1) * (((jl.2 ! : 𝕂)⁻¹) • B ^ jl.2) :=
-        -- Step 4–6: 各項のノルムの級数は収束し（`matrix_exp_series_converges`・`real_exp_series_converges`）、
-        -- `S_NT_N` と `C_N` の差は 0 へ行く（二つの絶対収束する級数の積は対角線の和の級数）
+        -- Step 4–5: 各項のノルムの級数は収束する（`matrix_exp_series_converges` の Step 1 と
+        -- `real_exp_series_converges` (2)）。Step 6–8: `S_NT_N` と `C_N` の差は 0 へ行く（二つの絶対収束する級数の積は
+        -- 対角線の和の級数）
         tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm
-          (NormedSpace.norm_expSeries_summable' (𝕂 := 𝕂) A)
-          (NormedSpace.norm_expSeries_summable' (𝕂 := 𝕂) B)
+          (matrix_exp_series_norm_summable A) (matrix_exp_series_norm_summable B)
     _ = ∑' k, ((k ! : 𝕂)⁻¹) • (A + B) ^ k :=
         -- Step 3 を各 `k` へ当てる
         tsum_congr (fun k => (matrix_exp_term_add_eq_sum_antidiagonal A B h k).symm)

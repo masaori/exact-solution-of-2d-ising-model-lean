@@ -17,7 +17,7 @@
 | --- | --- |
 | `ad_X^0(Y) = Y`, `ad_X^{m+1}(Y) = [X, ad_X^m(Y)]`（`<ad_binomial>` の再帰） | `Ising2D.adPow` |
 | `<ad_binomial>` の証明の準備 `(-X)^l X = -(-X)^{l+1}` | `Ising2D.neg_pow_mul_self` |
-| `<ad_binomial>` の `ad_X^m(Y) = Σ_k C(m,k) X^k Y (-X)^{m-k}`（帰納法とパスカルの公式） | `Ising2D.adPow_eq_sum_choose` |
+| `<ad_binomial>` の `ad_X^m(Y) = Σ_k C(m,k) X^k Y (-X)^{m-k}`（帰納法とパスカルの公式。パスカルの公式は `Ising2D.ad_binomial_pascal`） | `Ising2D.adPow_eq_sum_choose` |
 | `<matrix_exp_conjugation>` の証明の冒頭 `S_N(X) → exp(X)` | `Ising2D.matExpPartialSum` / `matExpPartialSum_tendsto` |
 | 同 Step 1 の `P_N` | `Ising2D.adPartialSum` |
 | 同 Step 2（積の同時収束を 2 回: `Q_N = S_N(X) Y S_N(-X) → exp(X) Y exp(-X)`） | `Ising2D.matExpPartialSum_conj_tendsto` |
@@ -43,6 +43,7 @@ Lean の `HasSum` は和の順序に依らない収束（無条件収束）な�
 `exp X` を単元として与えており、その逆元が定義から `exp (-X)` なので、この点に穴は無い。
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremAdBinomialPascalRule
 
 namespace Ising2D
 
@@ -73,9 +74,10 @@ noncomputable def adPow (X : TensorPow M) : ℕ → TensorPow M → TensorPow M
 theorem neg_pow_mul_self (X : TensorPow M) (l : ℕ) : (-X) ^ l * X = -((-X) ^ (l + 1)) := by
   rw [_root_.pow_succ, mul_neg, neg_neg]
 
-/-- 本文 `<ad_binomial>`: `ad_X^m(Y) = Σ_{k=0}^{m} C(m,k) X^k Y (-X)^{m-k}`。
+/-- **`ad_binomial`**（`K = ℂ`、`d = 2^M`）: `ad_X^m(Y) = Σ_{k=0}^{m} C(m,k) X^k Y (-X)^{m-k}`。
 `m` についての帰納法で、`m+1` の段は `ad_X^{m+1}(Y) = X ad_X^m(Y) - ad_X^m(Y) X` に帰納法の仮定を入れ、
-`(-X)^l X = -(-X)^{l+1}`（`neg_pow_mul_self`）とパスカルの公式 `C(m,k-1) + C(m,k) = C(m+1,k)` で和を組み替える。 -/
+`(-X)^l X = -(-X)^{l+1}`（`neg_pow_mul_self`）とパスカルの公式 `C(m,k-1) + C(m,k) = C(m+1,k)`
+（Step 1 の具体版 `ad_binomial_pascal`）で和を組み替える。 -/
 theorem adPow_eq_sum_choose (X Y : TensorPow M) :
     ∀ m : ℕ, adPow X m Y
       = ∑ k ∈ Finset.range (m + 1), ((m.choose k : ℕ) : ℂ) • (X ^ k * Y * (-X) ^ (m - k))
@@ -100,7 +102,7 @@ theorem adPow_eq_sum_choose (X Y : TensorPow M) :
       rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib]
       -- 右辺を `k = 0` と `k + 1` に分け、パスカルの公式で 2 つの和に割る
       rw [Finset.sum_range_succ' _ (m + 1)]
-      simp only [Nat.choose_succ_succ, Nat.cast_add, add_smul, Finset.sum_add_distrib]
+      simp only [← ad_binomial_pascal, Nat.cast_add, add_smul, Finset.sum_add_distrib]
       rw [Finset.sum_range_succ' (fun k => ((m.choose k : ℕ) : ℂ) • (X ^ k * Y * (-X) ^ (m + 1 - k))),
         Finset.sum_range_succ (fun k => ((m.choose (k + 1) : ℕ) : ℂ) •
           (X ^ (k + 1) * Y * (-X) ^ (m + 1 - (k + 1))))]

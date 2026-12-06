@@ -23,17 +23,16 @@
 | Step 2 | `lie_checkX_checkPsiDag` |
 | Step 2' | `lie_checkX_checkPsi` |
 | Step 3〜5（一般の `W`, `c`） | `matExp_mul_eq_mul_matExp_add_smul_one`（移項・冪の帰納法・部分和の極限） |
-| Step 6（一般の `W`, `c`） | `matExp_conj_eigen_of_scalar_of_exp_product`（準備 8 は `add_smul_one_mul_neg_comm`・`add_smul_one_add_neg`、積公式は `theorem_exp_product` の具体版 `matrix_exp_product`） |
+| Step 6（一般の `W`, `c`） | `matExp_conj_eigen_of_scalar`（準備 8 は `add_smul_one_mul_neg_comm`・`add_smul_one_add_neg`、積公式は `theorem_exp_product` の具体版 `matrix_exp_product`） |
 | 結論（`W → ψ̌`, `c → ±γ` の当てはめ） | `TCheckVprime_checkPsiDag` / `TCheckVprime_checkPsi` |
 
 和 `Σ_{ν ∈ 𝓜̌}` は `Fin M` の上の和で、`ν = finIndexToZZ M j` と読む。`M+1-ν` は `Fin.rev j` にあたる
 （`checkIdx_rev`）。
 
 Step 3〜5 の極限は `matExp_hasSum` で読む。指数関数の級数の収束は本文の `def_exp` に対応する。
-`action_of_T_check_Vprime_on_check_psi` の主の宣言 `TCheckVprime_checkPsi_pair`（`ClaimCheckFermiResultsUnconditional.lean`）は
-`matExp_conj_eigen_of_scalar_of_exp_product` を通る。`matExp_conj_eigen`・`TCheckVprime_checkPsiDag`・`TCheckVprime_checkPsi` は
-`TVPlus_eq_TCheckVprime_on_checkZY` が使う版で、Step 6 の積公式を mathlib の `Matrix.exp_add_of_commute` で受ける
-`matExp_conj_eigen_of_scalar` を通る。
+`action_of_T_check_Vprime_on_check_psi` の主の宣言 `TCheckVprime_checkPsi_pair`（`ClaimCheckFermiResultsUnconditional.lean`）と、
+一般の `g` で述べた `TCheckVprime_checkPsiDag`・`TCheckVprime_checkPsi`（`TVPlus_eq_TCheckVprime_on_checkZY` が引く）は、
+どちらも `matExp_conj_eigen_of_scalar` を通る。
 
 ## 015 章への依存（**仮定として受け取る**）
 
@@ -205,7 +204,7 @@ theorem add_smul_one_add_neg (X : TensorPow M) (c : ℂ) :
 set_option backward.isDefEq.respectTransparency false in
 /-- **人手証明の Step 3〜6（一般の `W`, `c`）の具体版**: `[X, a] = c a ⟹ exp(X) a exp(-X) = e^c a`。
 Step 6 の `exp(X + cI)exp(-X) = exp((X + cI) + (-X))` は `theorem_exp_product` の具体版 `matrix_exp_product`。 -/
-theorem matExp_conj_eigen_of_scalar_of_exp_product {X a : TensorPow M} {c : ℂ}
+theorem matExp_conj_eigen_of_scalar {X a : TensorPow M} {c : ℂ}
     (h : X * a - a * X = c • a)
     (hscalar : matExp (c • (1 : TensorPow M)) = Complex.exp c • 1) :
     matExp X * a * matExp (-X) = Complex.exp c • a := by
@@ -216,23 +215,6 @@ theorem matExp_conj_eigen_of_scalar_of_exp_product {X a : TensorPow M} {c : ℂ}
       congr 1
       -- `theorem_exp_product`（`A → X + cI`、`B → -X`）と準備 8 の可換性
       exact matrix_exp_product (X + c • 1) (-X) (add_smul_one_mul_neg_comm X c)
-    _ = a * matExp (c • (1 : TensorPow M)) := by rw [add_smul_one_add_neg]
-    _ = a * (Complex.exp c • (1 : TensorPow M)) := by rw [hscalar]
-    _ = Complex.exp c • (a * (1 : TensorPow M)) := mul_smul_matrix_tensorPow _ _ _
-    _ = Complex.exp c • a := by rw [mul_identity_matrix_tensorPow]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- Step 3〜6 の、Step 6 の積公式を mathlib の `Matrix.exp_add_of_commute` で受ける版（`matExp_conj_eigen` が使う）。 -/
-theorem matExp_conj_eigen_of_scalar {X a : TensorPow M} {c : ℂ}
-    (h : X * a - a * X = c • a)
-    (hscalar : matExp (c • (1 : TensorPow M)) = Complex.exp c • 1) :
-    matExp X * a * matExp (-X) = Complex.exp c • a := by
-  calc
-    matExp X * a * matExp (-X) = (a * matExp (X + c • 1)) * matExp (-X) := by rw [matExp_mul_eq_mul_matExp_add_smul_one h]
-    _ = a * (matExp (X + c • 1) * matExp (-X)) := mat_mult_associative_tensorPow _ _ _
-    _ = a * matExp ((X + c • 1) + -X) := by
-      congr 1
-      exact (Matrix.exp_add_of_commute (X + c • 1) (-X) (add_smul_one_mul_neg_comm X c)).symm
     _ = a * matExp (c • (1 : TensorPow M)) := by rw [add_smul_one_add_neg]
     _ = a * (Complex.exp c • (1 : TensorPow M)) := by rw [hscalar]
     _ = Complex.exp c • (a * (1 : TensorPow M)) := mul_smul_matrix_tensorPow _ _ _
@@ -530,7 +512,7 @@ theorem lie_checkX_checkPsi (hM : M ≠ 0)
 
 /-! ## 人手証明 `action_of_T_check_Vprime_on_check_psi` の結論 -/
 
-/-- **主張の第 1 式**: `T_{(V̌')}(ψ̌_μ^†) = e^{+γ(θ̃_μ)} ψ̌_μ^†`。 -/
+/-- **`action_of_T_check_Vprime_on_check_psi` の第 1 式**（一般の `g`）: `T_{(V̌')}(ψ̌_μ^†) = e^{+γ(θ̃_μ)} ψ̌_μ^†`。 -/
 theorem TCheckVprime_checkPsiDag (hM : M ≠ 0)
     (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0) (j₀ : Fin M) :
     TConj (checkVprimeUnits K M g) (checkPsiDag K M (finIndexToZZ M j₀))
@@ -538,7 +520,7 @@ theorem TCheckVprime_checkPsiDag (hM : M ≠ 0)
   rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
   exact matExp_conj_eigen (lie_checkX_checkPsiDag K g hM hga j₀)
 
-/-- **主張の第 2 式**: `T_{(V̌')}(ψ̌_μ) = e^{-γ(θ̃_μ)} ψ̌_μ`。 -/
+/-- **`action_of_T_check_Vprime_on_check_psi` の第 2 式**（一般の `g`）: `T_{(V̌')}(ψ̌_μ) = e^{-γ(θ̃_μ)} ψ̌_μ`。 -/
 theorem TCheckVprime_checkPsi (hM : M ≠ 0)
     (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0)
     (hgconj : ∀ μ : ℤ, CheckIndex M μ → g ((M : ℤ) + 1 - μ) = g μ) (j₀ : Fin M) :

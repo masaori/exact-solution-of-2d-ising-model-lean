@@ -8664,7 +8664,7 @@ T(\check\psi_\mu)
     origin: { path: "structured-latex/content/016_even_sector_fermions.ts", ordinal: 8 },
     title: { tex: String.raw`T_{(\check{V}')} \text{ の } \check\psi \text{ への作用}` },
     labels: ["action_of_T_check_Vprime_on_check_psi"],
-    lean: ["Ising2D.TCheckVprime_checkPsi_pair"],
+    lean: ["Ising2D.TCheckVprime_checkPsi_pair", "Ising2D.TCheckVprime_checkPsiDag", "Ising2D.TCheckVprime_checkPsi"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
