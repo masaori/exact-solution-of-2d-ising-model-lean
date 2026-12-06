@@ -25,7 +25,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimI
 
 namespace Ising2D
 
-/-- **人手 `inclusion_nn_to_zz_preserves_product`**: すべての `x, y ∈ ℕ` で `ι_{ℕ→ℤ}(x·y) = ι_{ℕ→ℤ}(x)·ι_{ℕ→ℤ}(y)`
+/-- 本文にブロックの無い補助（ℕ から ℤ への埋め込みが積を保つこと）: すべての `x, y ∈ ℕ` で `ι_{ℕ→ℤ}(x·y) = ι_{ℕ→ℤ}(x)·ι_{ℕ→ℤ}(y)`
 （人手の論法: `x` を固定し `y` についての ℕ の数学的帰納法。`y + 1` の段は `inclusion_nn_to_zz_preserves_sum`）。 -/
 theorem inclusion_nn_to_zz_preserves_product (x y : ℕ) :
     inclusionNNtoZZ (x * y) = inclusionNNtoZZ x * inclusionNNtoZZ y := by

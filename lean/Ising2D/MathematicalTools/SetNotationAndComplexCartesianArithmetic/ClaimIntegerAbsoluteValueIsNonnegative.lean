@@ -23,7 +23,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 
 namespace Ising2D
 
-/-- **人手 `int_absolute_value_is_nonnegative`**: `x ∈ ℤ` について `0 ≤ |x|`
+/-- 本文にブロックの無い補助（整数の絶対値が `0` 以上であること）: `x ∈ ℤ` について `0 ≤ |x|`
 （人手の論法: `0 ≤ x` なら `|x| = x`、そうでなければ全順序で `x ≤ 0` とし、両辺に `−x` を足す）。 -/
 theorem int_absolute_value_is_nonnegative (x : ℤ) : 0 ≤ |x| := by
   by_cases hx : 0 ≤ x

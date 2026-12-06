@@ -22,11 +22,11 @@ import Mathlib.Data.Real.Basic
 
 namespace Ising2D
 
-/-- **`inclusion_nn_to_zz`**: `ι_{ℕ→ℤ}`。ℕ の再帰で `ι(0_ℕ) := 0_ℤ`・`ι(n + 1_ℕ) := ι(n) + 1_ℤ` と定める。 -/
+/-- 本文にブロックの無い補助（ℕ から ℤ への埋め込み `ι_{ℕ→ℤ}`）: `ι_{ℕ→ℤ}`。ℕ の再帰で `ι(0_ℕ) := 0_ℤ`・`ι(n + 1_ℕ) := ι(n) + 1_ℤ` と定める。 -/
 def inclusionNNtoZZ (n : ℕ) : ℤ :=
   Nat.rec (motive := fun _ => ℤ) 0 (fun _ z => z + 1) n
 
-/-- **`inclusion_nn_to_zz`**: 具体版 `inclusionNNtoZZ` は Lean の `Nat.cast`（ℕ → ℤ）と一致する。
+/-- 本文にブロックの無い補助（ℕ から ℤ への埋め込み `ι_{ℕ→ℤ}`）: 具体版 `inclusionNNtoZZ` は Lean の `Nat.cast`（ℕ → ℤ）と一致する。
 `n` についての帰納法で、`0` の段も `n + 1` の段も二つの定義の式を当てる。 -/
 theorem inclusionNNtoZZ_eq_natCast (n : ℕ) : inclusionNNtoZZ n = (n : ℤ) := by
   induction n with
@@ -36,7 +36,7 @@ theorem inclusionNNtoZZ_eq_natCast (n : ℕ) : inclusionNNtoZZ n = (n : ℤ) := 
       _ = (n : ℤ) + 1 := by rw [ih]                                 -- 帰納法の仮定
       _ = ((n + 1 : ℕ) : ℤ) := rfl                                  -- `Nat.cast`（`Int.ofNat`）の `n + 1` の値
 
-/-- **`inclusion_nn_to_zz`**: `0_ℤ ≤ a` の `a ∈ ℤ` は、ある `n ∈ ℕ` の像 `ι_{ℕ→ℤ}(n)` である（Lean だけの段の補題）。
+/-- 本文にブロックの無い補助（ℕ から ℤ への埋め込み `ι_{ℕ→ℤ}`）: `0_ℤ ≤ a` の `a ∈ ℤ` は、ある `n ∈ ℕ` の像 `ι_{ℕ→ℤ}(n)` である（Lean だけの段の補題）。
 本文が ℤ_{≥0} の元として扱う元を、Lean の具体版が ℕ の元の像として書き直す段はこの補題を通す（mathlib の `Int.toNat`・`Int.eq_ofNat_of_zero_le` は使わない）。
 Lean の ℤ の二つの形で場合を分け、`Int.ofNat n` なら `n` を取り、`Int.negSucc n` は `0_ℤ` より小さいので `0_ℤ ≤ a` と両立しない。 -/
 theorem inclusionNNtoZZ_exists_preimage_of_nonneg (a : ℤ) (ha : 0 ≤ a) : ∃ n : ℕ, inclusionNNtoZZ n = a := by

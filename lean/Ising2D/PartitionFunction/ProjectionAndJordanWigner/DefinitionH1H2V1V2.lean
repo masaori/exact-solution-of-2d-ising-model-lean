@@ -133,7 +133,7 @@ def firstSite (M : ℕ) (hM : M ≠ 0) : Fin M := ⟨0, Nat.pos_of_ne_zero hM⟩
 def lastSite (M : ℕ) (hM : M ≠ 0) : Fin M :=
   ⟨M - 1, Nat.sub_lt (Nat.pos_of_ne_zero hM) Nat.one_pos⟩
 
-/-- **`def_index_set_from_one_to_n`**: 原文のサイト `1`（`firstSite`）の人手の添字 `finIndexToZZ M (firstSite M hM)` は `1_ℤ` である（Lean だけの段の補題）。 -/
+/-- 本文にブロックの無い補助（Lean の `Fin n` と添字の集合 `{1,…,n} ⊂ ℤ` の対応）: 原文のサイト `1`（`firstSite`）の人手の添字 `finIndexToZZ M (firstSite M hM)` は `1_ℤ` である（Lean だけの段の補題）。 -/
 theorem finIndexToZZ_firstSite (hM : M ≠ 0) : finIndexToZZ M (firstSite M hM) = 1 :=
   calc finIndexToZZ M (firstSite M hM)
       = inclusionNNtoZZ (firstSite M hM : ℕ) + 1 := rfl             -- `finIndexToZZ` の定義 `i ↦ ι_{ℕ→ℤ}(i.val) + 1_ℤ`
@@ -141,7 +141,7 @@ theorem finIndexToZZ_firstSite (hM : M ≠ 0) : finIndexToZZ M (firstSite M hM) 
     _ = 0 + 1 := rfl                                                -- `inclusion_nn_to_zz` の `ι(0_ℕ) := 0_ℤ`
     _ = 1 := zero_add 1                                             -- ℤ の和の単位元 `0 + x = x`（`x → 1_ℤ`）
 
-/-- **`def_index_set_from_one_to_n`**: 原文のサイト `M`（`lastSite`）の人手の添字 `finIndexToZZ M (lastSite M hM)` は `ι_{ℕ→ℤ}(M)` である（Lean だけの段の補題）。 -/
+/-- 本文にブロックの無い補助（Lean の `Fin n` と添字の集合 `{1,…,n} ⊂ ℤ` の対応）: 原文のサイト `M`（`lastSite`）の人手の添字 `finIndexToZZ M (lastSite M hM)` は `ι_{ℕ→ℤ}(M)` である（Lean だけの段の補題）。 -/
 theorem finIndexToZZ_lastSite (hM : M ≠ 0) : finIndexToZZ M (lastSite M hM) = inclusionNNtoZZ M :=
   calc finIndexToZZ M (lastSite M hM)
       = inclusionNNtoZZ (lastSite M hM : ℕ) + 1 := rfl              -- `finIndexToZZ` の定義 `i ↦ ι_{ℕ→ℤ}(i.val) + 1_ℤ`

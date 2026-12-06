@@ -19,11 +19,11 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 
 namespace Ising2D
 
-/-- **`inclusion_nn_to_rr`**: `ι_{ℕ→ℝ}(n) := ι_{ℤ→ℝ}(ι_{ℕ→ℤ}(n))`。 -/
+/-- 本文にブロックの無い補助（ℕ から ℝ への埋め込み `ι_{ℕ→ℝ}`）: `ι_{ℕ→ℝ}(n) := ι_{ℤ→ℝ}(ι_{ℕ→ℤ}(n))`。 -/
 noncomputable def inclusionNNtoRR (n : ℕ) : ℝ :=
   inclusionZZtoRR (inclusionNNtoZZ n)
 
-/-- **`inclusion_nn_to_rr`**: 具体版 `inclusionNNtoRR` は Lean の `Nat.cast`（ℕ → ℝ）と一致する。
+/-- 本文にブロックの無い補助（ℕ から ℝ への埋め込み `ι_{ℕ→ℝ}`）: 具体版 `inclusionNNtoRR` は Lean の `Nat.cast`（ℕ → ℝ）と一致する。
 合成の二つの写像を、それぞれの一致の補題で Lean の写像へ移す。 -/
 theorem inclusionNNtoRR_eq_natCast (n : ℕ) : inclusionNNtoRR n = (n : ℝ) :=
   calc inclusionNNtoRR n = inclusionZZtoRR (inclusionNNtoZZ n) := rfl

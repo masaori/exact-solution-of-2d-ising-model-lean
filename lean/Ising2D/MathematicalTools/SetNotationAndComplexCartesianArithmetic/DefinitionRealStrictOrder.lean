@@ -15,7 +15,7 @@ import Mathlib.Data.Real.Basic
 
 namespace Ising2D
 
-/-- **`def_real_strict_order`**: `x < y ⟺ (x ≤ y ∧ x ≠ y)`（`x, y ∈ ℝ`）。 -/
+/-- 本文にブロックの無い補助（実数の狭義の順序の定義式）: `x < y ⟺ (x ≤ y ∧ x ≠ y)`（`x, y ∈ ℝ`）。 -/
 theorem real_lt_iff_le_and_ne (x y : ℝ) : x < y ↔ (x ≤ y ∧ x ≠ y) := lt_iff_le_and_ne
 
 end Ising2D

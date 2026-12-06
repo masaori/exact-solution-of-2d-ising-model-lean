@@ -25,7 +25,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 
 namespace Ising2D
 
-/-- **人手 `real_less_than_preserved_by_adding_on_right`**: `x, y, c ∈ ℝ` について `x < y` ならば `x + c < y + c`
+/-- 本文にブロックの無い補助（実数の狭義の不等式が右から同じ数を足しても保たれること）: `x, y, c ∈ ℝ` について `x < y` ならば `x + c < y + c`
 （人手の論法: `x ≤ y` から `x + c ≤ y + c`、`x + c = y + c` と仮定すると鎖で `x = y` となり `x ≠ y` に反する）。 -/
 theorem real_less_than_preserved_by_adding_on_right (x y c : ℝ) (h : x < y) : x + c < y + c := by
   have hle : x ≤ y := ((real_lt_iff_le_and_ne x y).1 h).1        -- `x < y` の定義（`def_real_strict_order`）の前半

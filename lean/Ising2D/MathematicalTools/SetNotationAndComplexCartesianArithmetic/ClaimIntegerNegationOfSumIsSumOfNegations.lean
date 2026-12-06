@@ -22,7 +22,7 @@ import Mathlib.Algebra.Group.Int.Defs
 
 namespace Ising2D
 
-/-- **人手 `int_negation_of_sum_is_sum_of_negations`**: `x, y ∈ ℤ` について `−(x + y) = (−x) + (−y)`
+/-- 本文にブロックの無い補助（整数の和の符号反転）: `x, y ∈ ℤ` について `−(x + y) = (−x) + (−y)`
 （人手の 10 行の鎖と 1 対 1 の `calc`）。 -/
 theorem int_negation_of_sum_is_sum_of_negations (x y : ℤ) : -(x + y) = (-x) + (-y) :=
   calc -(x + y)

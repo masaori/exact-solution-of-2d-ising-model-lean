@@ -16,7 +16,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 
 namespace Ising2D
 
-/-- **`def_second_derivative_of_real_function`**: 導関数 `f'` が `x` で微分可能で微分係数が `c` なら、`f''(x) = c`。 -/
+/-- 本文にブロックの無い補助（実関数の 2 階の微分係数の定義式）: 導関数 `f'` が `x` で微分可能で微分係数が `c` なら、`f''(x) = c`。 -/
 theorem real_second_deriv_eq_of_hasDerivAt {f : ℝ → ℝ} {x c : ℝ} (h : HasDerivAt (deriv f) c x) :
     deriv (deriv f) x = c :=
   -- def_derivative_of_real_function の (f')'(x) の定め方を f' に当てはめる
