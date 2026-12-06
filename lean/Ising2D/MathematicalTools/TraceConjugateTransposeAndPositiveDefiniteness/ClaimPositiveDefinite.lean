@@ -53,6 +53,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKronec
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowStarOfProductAndLinearCombination
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimStarPreservesNormAndLimitsFromNecSuf
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimExpOfHermitianIsHermitian
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealMultipleOfHermitianIsHermitian
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimConjugateTransposeOfPauliMatrices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifferenceStarForm
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
@@ -423,16 +424,14 @@ section PosDef
 原文は `T := exp(S/2)` について `exp(S) = T^*(IT)` と書き、`I` が正定値であること（`identity_matrix_is_positive_definite`）と
 `T' := exp(-S/2)` が `T'T = I` を満たすこと（`exp_of_negative_is_left_inverse`）から `congruence_preserves_positive_definite` で示す。
 ここでは `exp(S/2)` の可逆性 → `A^* A` が正定値（mathlib の `Matrix.PosDef.conjTranspose_mul_self`）で示しており、人手の段とは一対一でない。
-人手の `T^* = T`（`exp_of_hermitian_is_hermitian` を `H = S/2` に当てはめる）だけは、その具体版
-`matExp_conjTranspose_of_conjTranspose_eq` を引く。 -/
+人手の `H := (1/2)_ℂ S` の `H^* = H`（`real_multiple_of_hermitian_is_hermitian` の `α = 1/2`）と、`T^* = T`（`exp_of_hermitian_is_hermitian` を
+`H` に当てはめる）は、それぞれの具体版 `real_multiple_isHermitian_tensorPow`・`matExp_conjTranspose_of_conjTranspose_eq` を引く。 -/
 theorem posDef_exp_of_isHermitian {M : ℕ} {S : TensorPow M} (hS : S.IsHermitian) :
     IsPositiveDefiniteTensorPow (NormedSpace.exp S) := by
-  set X : TensorPow M := (1 / 2 : ℂ) • S with hX
-  have hhalf : X.IsHermitian := by
-    have : Xᴴ = X := by
-      rw [hX, Matrix.conjTranspose_smul, (matrix_conf_isHermitian_iff S).1 hS]  -- `def_hermitian_positive_definite` のエルミート
-      norm_num
-    exact (matrix_conf_isHermitian_iff X).2 this           -- `def_hermitian_positive_definite` のエルミート
+  -- 人手の `H := (1/2)_ℂ S`（`inclusion_rr_to_cc`）
+  set X : TensorPow M := ((1 / 2 : ℝ) : ℂ) • S with hX
+  -- 人手の `H^* = H`（`real_multiple_of_hermitian_is_hermitian` の `α = 1/2`）
+  have hhalf : X.IsHermitian := real_multiple_isHermitian_tensorPow (1 / 2) hS
   have hsq : NormedSpace.exp X * NormedSpace.exp X = NormedSpace.exp S := by
     rw [← Matrix.exp_add_of_commute _ _ (Commute.refl _), hX, ← two_smul ℂ, smul_smul]
     norm_num

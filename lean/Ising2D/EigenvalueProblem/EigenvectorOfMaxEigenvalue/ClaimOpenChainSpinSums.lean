@@ -9,13 +9,13 @@
 | 同 `E(s) ∈ ℤ` | `openChainEnergy_mem_int` |
 | `open_chain_partition_sum` の Step 1 の `t_m(s) := s(m)s(m+1)` と `Φ(s) = (s(1); t_1(s),…,t_{M_col-1}(s))` | `bondSpin`・`openChainPhi` |
 | 同 Step 1 の逆向きの手続き `s(1) := u`、`s(m+1) := s(m)τ_m` | `openChainPhiInv`・`openChainPhiInv_zero`・`openChainPhiInv_succ` |
-| 同 Step 1 の「`Φ` は全単射」（`s(m)s(m) = 1` による同値と、手続きで作った `s` が元の組を与えること） | `openChainPhiEquiv` の `left_inv`・`right_inv` |
+| 同 Step 1 の「`Φ` は全単射」（`s(m)s(m) = 1` による同値と、手続きで作った `s` が元の組を与えること） | `openChainPhiEquiv` の `left_inv`・`right_inv` と、それを主張にした `openChainPhi_bijective` |
 | 同 Step 1 の「両側の集合はともに `2^{M_col}` 個の元をもつ」 | 対応する補題は無い（全単射を逆写像で示すので、この文は使わない） |
-| 同 Step 1 の `ς(e) := 2e - 1`、`ς(1) = 1`、`ς(0) = -1`、`ς` と `ε ↦ (ς(ε_1),…)` は全単射 | `varsigma`・`coe_varsigma_one`・`coe_varsigma_zero`・`varsigmaEquiv`・`varsigmaWordEquiv` |
+| 同 Step 1 の `ς(e) := 2e - 1`、`ς(1) = 1`、`ς(0) = -1`、`ς` と `ε ↦ (ς(ε_1),…)` は全単射 | `varsigma`・`coe_varsigma_one`・`coe_varsigma_zero`・`varsigmaEquiv`・`varsigmaWordEquiv`・`varsigmaWord_bijective` |
 | 同 Step 2 の準備の鎖（3 行）`exp(KE(s)) = … = Π_m exp(Kt_m(s))` | `exp_openChainEnergy_eq_prod_bondSpin`（同じ 3 段の calc） |
 | 同 Step 2 の鎖（左辺と 13 行） | `open_chain_partition_sum`（印 `人手 1`〜`人手 13` の calc） |
 | （運ぶ段。人手の行は無い）`{0,1}^r` の上の和を全体の上の `∑` で読む、`E(s)` を添字 `Fin (n + 1)` の和で読む | `binaryWordRealSum_eq_sum_univ`・`openChainEnergy_eq_sum_fin` |
-| `open_chain_endpoint_product_sum` の Step 1（`open_chain_partition_sum` の Step 1 の `Φ` と `ς` を使う） | `openChainPhiEquiv`・`varsigmaWordEquiv` |
+| `open_chain_endpoint_product_sum` の Step 1（`open_chain_partition_sum` の Step 1 の `Φ` と `ς` を使う） | `openChainPhi_bijective`・`varsigmaWord_bijective`（`open_chain_partition_sum` の欄の宣言） |
 | 同 Step 2 の `M_col = 2` の鎖（3 行）`Π_{m=1}^{1}t_m(s) = t_1(s) = s(1)s(2) = s(1)s(M_col)` | `prod_bondSpin_of_two`（同じ 3 段の calc） |
 | 同 Step 2 の `M_col ≥ 3` の鎖（11 行）`Π_{m=1}^{M_col-1}t_m(s) = ⋯ = s(1)s(M_col)` | `prod_bondSpin_of_ge_three`（印 `人手 1`〜`人手 11` の calc）・二つの鎖をまとめた `prod_bondSpin_eq_first_mul_last` |
 | 同 Step 2 の `exp(KE(s))` の鎖（3 行） | `exp_openChainEnergy_eq_prod_bondSpin`（`open_chain_partition_sum` の準備の鎖と同じ行） |
@@ -215,6 +215,17 @@ noncomputable def varsigmaEquiv : Fin 2 ≃ SpinVal where
 noncomputable def varsigmaWordEquiv : (Fin (n + 1) → Fin 2) ≃ (Fin (n + 1) → SpinVal) :=
   Equiv.piCongrRight fun _ => varsigmaEquiv
 
+/-- **人手 `open_chain_partition_sum` の Step 1 の「`Φ` は全単射」**（逆写像は `openChainPhiEquiv` の `s(1) := u`、`s(m+1) := s(m)τ_m`）。
+二つの開鎖のスピン和の Step 2 の和の添字の付け替えは、この主張を引く。 -/
+theorem openChainPhi_bijective : Function.Bijective (openChainPhi (n := n)) :=
+  openChainPhiEquiv.bijective
+
+/-- **人手 `open_chain_partition_sum` の Step 1 の「`ε ↦ (ς(ε_1),…,ς(ε_{M_col-1}))` は全単射」**
+（成分ごとに `ς` の逆写像を当てたものが逆写像。`varsigmaWordEquiv`）。 -/
+theorem varsigmaWord_bijective :
+    Function.Bijective (fun (ε : Fin (n + 1) → Fin 2) (m : Fin (n + 1)) => varsigma (ε m)) :=
+  varsigmaWordEquiv.bijective
+
 /-- 運ぶ段（人手の行は無い）: 人手の `{0,1}^{r}` の上の和（`def_sum_over_binary_words_of_real_numbers`、Lean の
 `binaryWordRealSum`）を、`Fin (r + 1) → Fin 2` の全体の上の `∑` で読む。人手の付け替えの行は値域の全体の上の和を
 引き移すので、Lean の付け替え（`Equiv.sum_comp`）はこの形の和で行い、この補題で人手の和へ戻す。 -/
@@ -267,14 +278,14 @@ theorem open_chain_partition_sum (hM : 2 ≤ M) (K : ℝ) :
                                                         -- 人手 1: 準備の等式を各項へ
     _ = ∑ u : SpinVal, ∑ τ : Fin (n + 1) → SpinVal, ∏ m : Fin (n + 1), Real.exp (K * (τ m : ℝ)) := by
         rw [← Fintype.sum_prod_type']
-        exact openChainPhiEquiv.sum_comp (fun y => ∏ m : Fin (n + 1), Real.exp (K * (y.2 m : ℝ)))
+        exact openChainPhi_bijective.sum_comp (fun y => ∏ m : Fin (n + 1), Real.exp (K * (y.2 m : ℝ)))
                                                         -- 人手 2: Step 1 の全単射 `Φ` で和の添字を `s` から `(u; τ) = Φ(s)` へ付け替える
                                                         -- （`Fintype.sum_prod_type'` は組の上の和を `u` と `τ` の二重の和に読む運ぶ段）
     _ = ∑ u : SpinVal, binaryWordRealSum n
           (fun ε => ∏ m : Fin (n + 1), Real.exp (K * (varsigma (ε m) : ℝ))) := by
         refine Finset.sum_congr rfl fun u _ => ?_
         rw [binaryWordRealSum_eq_sum_univ]
-        exact (varsigmaWordEquiv.sum_comp (fun τ => ∏ m : Fin (n + 1), Real.exp (K * (τ m : ℝ)))).symm
+        exact (varsigmaWord_bijective.sum_comp (fun τ => ∏ m : Fin (n + 1), Real.exp (K * (τ m : ℝ)))).symm
                                                         -- 人手 3: Step 1 の全単射 `ε ↦ (ς(ε_1),…)` で内側の和の添字を付け替える
                                                         -- （`binaryWordRealSum_eq_sum_univ` は上の運ぶ段）
     _ = ∑ u : SpinVal, ∏ m : Fin (n + 1),
@@ -410,16 +421,16 @@ theorem open_chain_endpoint_product_sum (hM : 2 ≤ M) (K : ℝ) :
                                                         -- `lastSite`・`firstSite` で、`Fin.last (n + 1)`・`0` と定義で一致）
     _ = ∑ u : SpinVal, ∑ τ : Fin (n + 1) → SpinVal, ∏ m : Fin (n + 1), (τ m : ℝ) * Real.exp (K * (τ m : ℝ)) := by
         rw [← Fintype.sum_prod_type']
-        exact openChainPhiEquiv.sum_comp (fun y => ∏ m : Fin (n + 1), (y.2 m : ℝ) * Real.exp (K * (y.2 m : ℝ)))
-                                                        -- 人手 2: Step 1 の全単射 `Φ` で和の添字を `s` から `(u; τ) = Φ(s)` へ付け替える
+        exact openChainPhi_bijective.sum_comp (fun y => ∏ m : Fin (n + 1), (y.2 m : ℝ) * Real.exp (K * (y.2 m : ℝ)))
+                                                        -- 人手 2: Step 1 の全単射 `Φ` で和の添字を `s` から `(u; τ) = Φ(s)` へ付け替える（`open_chain_partition_sum` の Step 1 の `openChainPhi_bijective`）
                                                         -- （`Fintype.sum_prod_type'` は組の上の和を `u` と `τ` の二重の和に読む運ぶ段）
     _ = ∑ u : SpinVal, binaryWordRealSum n
           (fun ε => ∏ m : Fin (n + 1), (varsigma (ε m) : ℝ) * Real.exp (K * (varsigma (ε m) : ℝ))) := by
         refine Finset.sum_congr rfl fun u _ => ?_
         rw [binaryWordRealSum_eq_sum_univ]
-        exact (varsigmaWordEquiv.sum_comp
+        exact (varsigmaWord_bijective.sum_comp
           (fun τ => ∏ m : Fin (n + 1), (τ m : ℝ) * Real.exp (K * (τ m : ℝ)))).symm
-                                                        -- 人手 3: Step 1 の全単射 `ε ↦ (ς(ε_1),…)` で内側の和の添字を付け替える
+                                                        -- 人手 3: Step 1 の全単射 `ε ↦ (ς(ε_1),…)` で内側の和の添字を付け替える（`open_chain_partition_sum` の Step 1 の `varsigmaWord_bijective`）
                                                         -- （`binaryWordRealSum_eq_sum_univ` は運ぶ段）
     _ = ∑ u : SpinVal, ∏ m : Fin (n + 1),
           ((varsigma 1 : ℝ) * Real.exp (K * (varsigma 1 : ℝ))

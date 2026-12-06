@@ -107,13 +107,25 @@ theorem VPlus_posDef {K1 K2star : ℂ} {s2 : ℝ}
     IsPositiveDefiniteTensorPow (VPlus M s2 K1 K2star) := by
   set B := matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) with hB
   set A := matExp ((Complex.I * K2star) • H2 M) with hA
-  -- Step 2: `\tfrac12 S_1^{(+)}` はエルミート（`iH_is_real_symmetric` と実係数倍）。`S_2` は `iH_is_real_symmetric` と `real_symmetric_matrix_is_hermitian`（`S2_isHermitian`）
+  -- Step 2: `S_1^{(+)}` は実対称（`iH_is_real_symmetric`。Lean の `K1 : ℂ` を `star K1 = K1` から `((K_1).re)_ℂ` と読む）、
+  -- したがってエルミート（`real_symmetric_matrix_is_hermitian`、`n → 2^{M_col}`、`A → S_1^{(+)}`）
+  have hS1sym : MatrixIsRealSymmetric ((Complex.I * K1) • H1plus M) := by
+    rw [← real_coefficient_of_star_eq hK1]
+    exact S1plus_isRealSymmetric K1.re                      -- `iH_is_real_symmetric`
+  have hS1herm : ((Complex.I * K1) • H1plus M).IsHermitian :=
+    real_symmetric_isHermitian_tensorPow _ hS1sym           -- `real_symmetric_matrix_is_hermitian`
+  -- Step 2: `S_2` は実対称（`iH_is_real_symmetric`）、したがってエルミート（`real_symmetric_matrix_is_hermitian`、`A → S_2`）
+  have hS2sym : MatrixIsRealSymmetric ((Complex.I * K2star) • H2 M) := by
+    rw [← real_coefficient_of_star_eq hK2]
+    exact S2_isRealSymmetric K2star.re                      -- `iH_is_real_symmetric`
+  have hS2herm : ((Complex.I * K2star) • H2 M).IsHermitian :=
+    real_symmetric_isHermitian_tensorPow _ hS2sym           -- `real_symmetric_matrix_is_hermitian`
+  -- Step 2: `\tfrac12 S_1^{(+)}` もエルミート（`real_multiple_of_hermitian_is_hermitian`、`α → 1/2`、`A → S_1^{(+)}`）。
+  -- 主張の略記 `\tfrac12 S_1^{(+)} = (\tfrac12)_ℂ S_1^{(+)}` の `(\tfrac12)_ℂ` は、Lean の `(1 / 2 : ℂ)` と `((1 / 2 : ℝ) : ℂ)` の読み替えで受ける
   have hS1 : ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)).IsHermitian := by
-    have h : ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))ᴴ
-        = (1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M) := by
-      rw [Matrix.conjTranspose_smul, (matrix_conf_isHermitian_iff _).1 (S1plus_isHermitian hK1)]  -- `def_hermitian_positive_definite` のエルミート
-      norm_num
-    exact (matrix_conf_isHermitian_iff _).2 h               -- `def_hermitian_positive_definite` のエルミート
+    have h := real_multiple_isHermitian_tensorPow (1 / 2) hS1herm  -- `real_multiple_of_hermitian_is_hermitian`
+    have hhalf : ((1 / 2 : ℝ) : ℂ) = (1 / 2 : ℂ) := by push_cast; rfl
+    rwa [hhalf] at h
   -- Step 2: `B` はエルミート（`exp_hermitian_is_positive_definite`）
   have hBherm : B.IsHermitian := by
     rw [hB, matExp]
@@ -126,7 +138,7 @@ theorem VPlus_posDef {K1 K2star : ℂ} {s2 : ℝ}
   -- Step 2: `A` は正定値（`exp_hermitian_is_positive_definite`）
   have hApos : IsPositiveDefiniteTensorPow A := by
     rw [hA, matExp]
-    exact posDef_exp_of_isHermitian (S2_isHermitian hK2)
+    exact posDef_exp_of_isHermitian hS2herm
   -- Step 3: `B^*(AB)` は正定値（`congruence_preserves_positive_definite`、`A → A`, `B → B`, `B' → B'`。添字が `Conf M` なので
   -- `Mat(2^M, ℂ)` の場合の具体版 `congruence_preserves_positive_definite_tensorPow`）、`(B^*A)B = B^*(AB)`（`mat_mult_associative`）、
   -- `B^* = B`（`def_hermitian_positive_definite` のエルミートの定義）

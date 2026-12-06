@@ -859,7 +859,7 @@ theorem S1plus_isHermitian_of_real_symmetric (K1 : ℝ) (r : ℕ) :
 
 /-! ## 主張: `S_1^{(+)}`・`S_2` はエルミートで転置で不変、実対称（使う側が引く形）
 
-使う側（`ClaimVPlusPositiveDefinite.lean` はエルミート性を、`ClaimVPlusRealEntries.lean`・`PhysicalPartitionFunctionSandwich.lean` は下の実対称性 `S1plus_isRealSymmetric`・`S2_isRealSymmetric` を引く）は、
+使う側（`ClaimVPlusPositiveDefinite.lean`・`ClaimVPlusRealEntries.lean`・`PhysicalPartitionFunctionSandwich.lean` は下の実対称性 `S1plus_isRealSymmetric`・`S2_isRealSymmetric` を引く）は、
 添字の個数を一般の `M` に、係数をエルミート性・転置では `star K = K` を満たす `K : ℂ`、実対称性では人手どおり `K : ℝ` に取って引く。次の 2 点で人手の主張と読み替える。
 
 - 係数: `star K = K` を満たす `K : ℂ` は `((K.re : ℝ) : ℂ) = K`（`Complex.conj_eq_iff_re`）なので、人手の `K ∈ ℝ` の `K_ℂ` として
@@ -917,7 +917,7 @@ theorem S2_isRealSymmetric {M : ℕ} (K2star : ℝ) :
     MatrixIsRealSymmetric ((Complex.I * (K2star : ℂ)) • H2 M) := by
   rcases M with _ | r
   · exact hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow _
-      (S2_isHermitian_by_anticommutation (Complex.conj_ofReal _)) S2_transpose   -- 人手の主張の範囲外（`M_col = 0`）
+      (S2_isHermitian (Complex.conj_ofReal _)) S2_transpose                      -- 人手の主張の範囲外（`M_col = 0`）
   · exact ⟨S2_hasRealEntries K2star r, S2_transpose_by_pauli_form _ r⟩         -- Step 3（`def_real_symmetric_complex_matrix`）
 
 /-- **人手 `iH_is_real_symmetric` の結論（`S_1^{(+)}`）**: `S_1^{(+)} = i(K_1)_ℂH_1^{(+)}` は実対称（`K_1 ∈ ℝ`、`def_real_symmetric_complex_matrix`）。

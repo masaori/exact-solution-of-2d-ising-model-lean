@@ -1423,7 +1423,7 @@ i_m := \begin{cases} 1 & (\mu(m) = +1) \\ 2 & (\mu(m) = -1) \end{cases}
     kind: "claim",
     title: { tex: String.raw`\sigma_m^z\sigma_{m'}^z \text{ の基底 } f_{\iota(\mu)} \text{ への作用}` },
     labels: ["sigma_z_product_action"],
-    lean: ["Ising2D.sigmaZ_mul_sigmaZ_mulVec_basisVec_spin", "Ising2D.sigmaZ_mul_sigmaZ_mulVec_basisVec"],
+    lean: ["Ising2D.sigmaZ_mul_sigmaZ_mulVec_basisVec"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \mathfrak{M}`),

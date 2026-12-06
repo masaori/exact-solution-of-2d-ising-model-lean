@@ -275,12 +275,9 @@ Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので
 `real_inclusion_preserves_finite_sum` は具体版の主の宣言 `real_inclusion_of_finite_sum`（`Fin m` の上の和。`m → M - 1`）を引く
 （人手と同じく `M_col ≥ 2` を仮定するので `m = M_col - 1 ≥ 1` である）。`real_inclusion_preserves_product` は具体版 `real_inclusion_mul` を引く。 -/
 
-/-- **人手 `sigma_z_product_action`** `(σ^z_aσ^z_b)f_{ι(s)} = ⋯ = (s(a)s(b))_ℂ f_{ι(s)}`。
+/-- **人手 `D0_G_diagonal_action` の準備** `(σ^z_mσ^z_{m+1})f_{ι(s)} = ⋯ = (s(m)s(m+1))_ℂ f_{ι(s)}`。
 
-人手 `sigma_z_product_action` の 6 行の鎖と、最初の 5 段が同じ順で対応する。人手の最後の段（ℂ の積の可換律）は、
-Lean では `real_inclusion_preserves_product` で `(s(b))_ℂ(s(a))_ℂ = (s(b)s(a))_ℂ` とまとめてから ℝ の積の交換律を使う 2 段になる
-（右辺を ℝ の積の像で述べるため）。人手 `D0_G_diagonal_action` の準備の 7 行も同じ鎖で、Lean はこの定理を開鎖項の鎖で
-`a → m`、`b → m + 1` として使う。人手の主張と同じく、`a, b` は相異なるとも限らない任意の 2 サイトである。 -/
+人手の準備の 7 行と同じ順の 7 段である（人手の `m`・`m + 1` を任意の 2 サイト `a`・`b` で述べ、開鎖項の鎖で `a → m`、`b → m + 1` として使う）。 -/
 theorem sigmaZ_mul_sigmaZ_mulVec_basisVec_spin (a b : Fin M) (s : SpinConf M) :
     (sigmaZ a * sigmaZ b) *ᵥ basisVec (configBasisIso M s)
       = (((s a : ℝ) * (s b : ℝ) : ℝ) : ℂ) • basisVec (configBasisIso M s) :=

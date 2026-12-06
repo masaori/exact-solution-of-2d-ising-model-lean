@@ -2366,7 +2366,7 @@ i\,H_1^{(+)}
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 6 },
     title: { tex: String.raw`D_0, G \text{ の配置基底上の対角作用}` },
     labels: ["D0_G_diagonal_action"],
-    lean: ["Ising2D.openChainD0_mulVec_basisVec", "Ising2D.boundaryG_mulVec_basisVec", "Ising2D.openChainD0_mulVec_basisVec_eq_energy"],
+    lean: ["Ising2D.openChainD0_mulVec_basisVec", "Ising2D.boundaryG_mulVec_basisVec", "Ising2D.openChainD0_mulVec_basisVec_eq_energy", "Ising2D.sigmaZ_mul_sigmaZ_mulVec_basisVec_spin"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -2776,7 +2776,7 @@ D_0G
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 7 },
     title: { text: "端点因子のない1次元開鎖のスピン和" },
     labels: ["open_chain_partition_sum"],
-    lean: ["Ising2D.open_chain_partition_sum"],
+    lean: ["Ising2D.open_chain_partition_sum", "Ising2D.openChainPhi_bijective", "Ising2D.varsigmaWord_bijective"],
     statement: [
       paragraph([
         ref("def_open_chain_spin_energy"),
