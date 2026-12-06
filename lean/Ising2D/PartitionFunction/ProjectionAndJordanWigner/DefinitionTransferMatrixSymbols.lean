@@ -801,10 +801,6 @@ theorem Z_mul_Y_same (m : Fin M) : Z m * Y m = (-Complex.I) • sigmaX m := by
                                                         -- `kronecker_multilinear` の `r = 1` の場合（`j → m`, `c → -i`, `A_m → σ^x`）。具体版 `siteProd_update_smul`
     _ = (-Complex.I) • sigmaX m := rfl                  -- `def_site_pauli_matrices`（`k → m`, `a → x`）
 
-/-- `σ^x_m = √-1 Z_m Y_m`（上の言い換え）。 -/
-theorem sigmaX_eq_smul_Z_mul_Y (m : Fin M) : sigmaX m = Complex.I • (Z m * Y m) := by
-  rw [Z_mul_Y_same, smul_smul, mul_neg, Complex.I_mul_I, neg_neg, one_smul]
-
 /-- サイト作用素を左から順に掛けた接頭積。本文の有限帰納法で扱う左辺をそのまま表す。 -/
 noncomputable def sigmaXPrefixProduct (M : ℕ) : ℕ → TensorPow M
   | 0 => 1
@@ -817,8 +813,8 @@ noncomputable def sigmaXPrefixProduct (M : ℕ) : ℕ → TensorPow M
 
 原文はさらに `ε = (√-1)^M Z_1 Y_1 + ⋯ + Z_M Y_M` と書いているが、これは
 **和ではなく積**でなければならない（ファイル冒頭の「原文の記述に対する疑義」参照）。
-積であることの根拠は `sigmaX_eq_smul_Z_mul_Y`（`σ^x_m = √-1 Z_m Y_m`）と
-`xString_succ_eq`（文字列を 1 因子ずつ `√-1 Z_m Y_m` で伸ばせる）である。 -/
+積であることの根拠は `epsilon_eq_i_pow_smul_zyPrefixProduct`（`ε = (√-1)^M Q_M`、`Q_M` は
+`Z_1 Y_1, …, Z_M Y_M` を左から掛けた積 `zyPrefixProduct M M`）である。 -/
 noncomputable def epsilon (M : ℕ) : TensorPow M := sigmaXPrefixProduct M M
 
 /-- 本文の有限帰納法に対応し、サイト作用素の接頭積を各因子のクロネッカー積へ直す。 -/
@@ -896,14 +892,6 @@ theorem epsilon_mul_self : epsilon M * epsilon M = 1 := by
     funext i
     simp [Pi.mul_apply]
   rw [h, siteProd_one]
-
-/-- `ε` の積表示の再帰形: `P_{m+1} = P_m · (√-1 Z_m Y_m)`。
-
-これを `m = 0, …, M-1` と重ねれば `ε = P_M = (√-1)^M Z_1 Y_1 ⋯ Z_M Y_M`（**積**）になる。
-原文の `+`（和）では成り立たない。 -/
-theorem xString_succ_eq (m : ℕ) (h : m < M) :
-    xString M (m + 1) = xString M m * (Complex.I • (Z (⟨m, h⟩ : Fin M) * Y ⟨m, h⟩)) := by
-  rw [xString_succ m h, sigmaX_eq_smul_Z_mul_Y]
 
 /-- `Z_0Y_0,\ldots,Z_{m-1}Y_{m-1}` を添字順に左から掛けた接頭積。
 本文の `Q_m` に対応する。 -/

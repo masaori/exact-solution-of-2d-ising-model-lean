@@ -5,6 +5,7 @@
 - `critical_002_definition_kappa`（ラベル `def_kappa`）
 - `critical_002a_definition_critical_sinh_product_A`（ラベル `def_critical_sinh_product_A`）
 - `critical_003_claim_gamma_kappa_identity`（ラベル `gamma_kappa_identity`）
+- `TV1_hatZ_hatY_044_claim_critical_condition`（ラベル `critical_condition_c1_eq_s1_c2`）
 - `critical_004_claim_critical_point_iff_kappa_zero`（ラベル `critical_point_iff_kappa_zero`）
 - `critical_005_claim_isotropic_setting`（ラベル `isotropic_A_equals_one`）
 - `critical_point_definition_isotropic_dual_coupling`（ラベル `def_isotropic_dual_coupling`。`Kstar`。`def_second_dual_coupling_constant` と同じ関数で、このファイルでは定義しない）
@@ -112,11 +113,63 @@ theorem Sparam_even (κ A θ : ℝ) :
 
 /-! ## 臨界条件 -/
 
+/-- **人手証明 `critical_condition_c1_eq_s1_c2`**:
+`K_1, K_2 > 0` について `c_1 = s_1 c_2 ⟺ s_1 s_2 = 1`（`c_i = cosh 2K_i`、`s_i = sinh 2K_i`）。
+人手の (4)（正の実数の二乗の一意性）は `cosh_sinh_basic_properties` の具体版の宣言が無いので mathlib の `pow_left_inj₀` で読む。 -/
+theorem critical_condition_c1_eq_s1_c2 {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2) :
+    Real.cosh (2 * K1) = Real.sinh (2 * K1) * Real.cosh (2 * K2) ↔
+      Real.sinh (2 * K1) * Real.sinh (2 * K2) = 1 := by
+  -- Step 0: `cosh_sinh_basic_properties` (3) を `x = 2K_1`・`x = 2K_2` に適用して `c_i > s_i > 0`
+  obtain ⟨hc1s1, hs1⟩ := cosh_sinh_basic_properties_3 (show 2 * K1 > 0 by linarith)
+  obtain ⟨hc2s2, hs2⟩ := cosh_sinh_basic_properties_3 (show 2 * K2 > 0 by linarith)
+  have hc1 : 0 < Real.cosh (2 * K1) := lt_trans hs1 hc1s1
+  have hc2 : 0 < Real.cosh (2 * K2) := lt_trans hs2 hc2s2
+  -- Step 0: 同 (2) を `x = 2K_1`・`x = 2K_2` へ適用して `c_i^2 = 1 + s_i^2`
+  have hc1sq : Real.cosh (2 * K1) ^ 2 = 1 + Real.sinh (2 * K1) ^ 2 := by
+    linarith [cosh_sinh_basic_properties_2 (2 * K1)]
+  have hc2sq : Real.cosh (2 * K2) ^ 2 = 1 + Real.sinh (2 * K2) ^ 2 := by
+    linarith [cosh_sinh_basic_properties_2 (2 * K2)]
+  constructor
+  · -- Step 1: `(⟹)`
+    intro h
+    -- 2 乗の代入の鎖 `c_1^2 = (s_1c_2)^2 = s_1^2c_2^2 = s_1^2(1+s_2^2) = s_1^2 + s_1^2s_2^2`
+    have e1 : Real.cosh (2 * K1) ^ 2
+        = Real.sinh (2 * K1) ^ 2 + Real.sinh (2 * K1) ^ 2 * Real.sinh (2 * K2) ^ 2 :=
+      calc Real.cosh (2 * K1) ^ 2
+          = (Real.sinh (2 * K1) * Real.cosh (2 * K2)) ^ 2 := by rw [h]
+        _ = Real.sinh (2 * K1) ^ 2 * Real.cosh (2 * K2) ^ 2 := mul_pow _ _ 2
+        _ = Real.sinh (2 * K1) ^ 2 * (1 + Real.sinh (2 * K2) ^ 2) := by rw [hc2sq]
+        _ = Real.sinh (2 * K1) ^ 2 + Real.sinh (2 * K1) ^ 2 * Real.sinh (2 * K2) ^ 2 := by ring
+    -- `s_1^2` を引く鎖 `(s_1s_2)^2 = s_1^2s_2^2 = c_1^2 − s_1^2 = (1+s_1^2) − s_1^2 = 1`
+    have hsq : (Real.sinh (2 * K1) * Real.sinh (2 * K2)) ^ 2 = 1 ^ 2 :=
+      calc (Real.sinh (2 * K1) * Real.sinh (2 * K2)) ^ 2
+          = Real.sinh (2 * K1) ^ 2 * Real.sinh (2 * K2) ^ 2 := mul_pow _ _ 2
+        _ = Real.cosh (2 * K1) ^ 2 - Real.sinh (2 * K1) ^ 2 := by rw [e1]; ring
+        _ = (1 + Real.sinh (2 * K1) ^ 2) - Real.sinh (2 * K1) ^ 2 := by rw [hc1sq]
+        _ = 1 ^ 2 := by ring
+    -- `s_1s_2 > 0 ∧ 1 > 0 ∧ (s_1s_2)^2 = 1^2 ⟹ s_1s_2 = 1`（正の実数の二乗の一意性、(4)）
+    exact (pow_left_inj₀ (mul_pos hs1 hs2).le zero_le_one two_ne_zero).mp hsq
+  · -- Step 2: `(⟸)`
+    intro h
+    -- 鎖 `(s_1c_2)^2 = s_1^2c_2^2 = s_1^2(1+s_2^2) = s_1^2 + s_1^2s_2^2 = s_1^2 + (s_1s_2)^2 = s_1^2 + 1 = c_1^2`
+    have hsq : (Real.sinh (2 * K1) * Real.cosh (2 * K2)) ^ 2 = Real.cosh (2 * K1) ^ 2 :=
+      calc (Real.sinh (2 * K1) * Real.cosh (2 * K2)) ^ 2
+          = Real.sinh (2 * K1) ^ 2 * Real.cosh (2 * K2) ^ 2 := mul_pow _ _ 2
+        _ = Real.sinh (2 * K1) ^ 2 * (1 + Real.sinh (2 * K2) ^ 2) := by rw [hc2sq]
+        _ = Real.sinh (2 * K1) ^ 2 + Real.sinh (2 * K1) ^ 2 * Real.sinh (2 * K2) ^ 2 := by ring
+        _ = Real.sinh (2 * K1) ^ 2 + (Real.sinh (2 * K1) * Real.sinh (2 * K2)) ^ 2 := by
+            rw [mul_pow]
+        _ = Real.sinh (2 * K1) ^ 2 + 1 := by rw [h, one_pow]
+        _ = Real.cosh (2 * K1) ^ 2 := by rw [hc1sq]; ring
+    -- `s_1c_2 > 0 ∧ c_1 > 0 ∧ (s_1c_2)^2 = c_1^2 ⟹ s_1c_2 = c_1`（正の実数の二乗の一意性、(4)）
+    exact ((pow_left_inj₀ (mul_pos hs1 hc2).le hc1.le two_ne_zero).mp hsq).symm
+
 /-- **人手証明 `critical_point_iff_kappa_zero`**:
-`sinh 2K_1 sinh 2K_2 = 1 ⟺ K_1 = K_2^* ⟺ κ = 0`。 -/
+`sinh 2K_1 sinh 2K_2 = 1 ⟺ K_1 = K_2^* ⟺ κ = 0`、および主張の文の `κ = 0 ⟺ c_1 = s_1c_2`。 -/
 theorem critical_point_iff_kappa_zero {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2) :
     (Real.sinh (2 * K1) * Real.sinh (2 * K2) = 1 ↔ K1 = Kstar K2) ∧
-    (K1 = Kstar K2 ↔ 2 * K1 - 2 * Kstar K2 = 0) := by
+    (K1 = Kstar K2 ↔ 2 * K1 - 2 * Kstar K2 = 0) ∧
+    (Real.cosh (2 * K1) = Real.sinh (2 * K1) * Real.cosh (2 * K2) ↔ 2 * K1 - 2 * Kstar K2 = 0) := by
   -- 人手: `indexed_hyperbolic_abbreviations_positive` の `i = 2` の `s_2 > 0`（`Kstar K1` が人手の `K_1^*`（`def_first_dual_coupling_constant`）に当たる）
   have hs2 : 0 < Real.sinh (2 * K2) :=
     (indexedHyperbolicAbbreviations_pos hK1 hK2 (Kstar_pos hK1) (Kstar_pos hK2)).2.2.2.2.2.1
@@ -127,8 +180,9 @@ theorem critical_point_iff_kappa_zero {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2
         = Real.sinh (2 * K2) * Real.sinh (2 * Kstar K2) / Real.sinh (2 * K2) := by
           field_simp
       _ = 1 / Real.sinh (2 * K2) := by rw [hrel]
-  constructor
-  · constructor
+  -- (1) ⟺ (2)
+  have h12 : Real.sinh (2 * K1) * Real.sinh (2 * K2) = 1 ↔ K1 = Kstar K2 := by
+    constructor
     · intro h
       -- `s_1 s_2 = 1 ⟹ s_1 = 1/s_2`（`s_2 ≠ 0` なので両辺を `s_2` で割る）
       have h1 : Real.sinh (2 * K1) = 1 / Real.sinh (2 * K2) := by
@@ -142,9 +196,13 @@ theorem critical_point_iff_kappa_zero {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2
       -- `⟸`: `K_1 = K_2^*` を代入し、準備の `s_2^* = 1/s_2` の両辺に `s_2` を掛ける
       rw [h, hs2star]
       field_simp
-  · constructor
+  -- (2) ⟺ (3)
+  have h23 : K1 = Kstar K2 ↔ 2 * K1 - 2 * Kstar K2 = 0 := by
+    constructor
     · intro h; rw [h]; ring
     · intro h; linarith
+  -- `c_1 = s_1c_2 ⟺ s_1s_2 = 1`（`critical_condition_c1_eq_s1_c2`）`⟺ K_1 = K_2^*`（(1) ⟺ (2)）`⟺ κ = 0`（(2) ⟺ (3)）
+  exact ⟨h12, h23, (critical_condition_c1_eq_s1_c2 hK1 hK2).trans (h12.trans h23)⟩
 
 /-! ## 等方な場合 -/
 

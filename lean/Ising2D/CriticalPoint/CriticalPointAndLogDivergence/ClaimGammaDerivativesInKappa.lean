@@ -46,6 +46,12 @@ noncomputable def Qfun (θ κ : ℝ) : ℝ := Sfun θ κ * (1 + Sfun θ κ)
 /-- 原文の `γ(θ,κ) := 2 arcsinh(√S)`。 -/
 noncomputable def gammaK (θ κ : ℝ) : ℝ := 2 * Real.arsinh (Real.sqrt (Sfun θ κ))
 
+/-- 人手 `gamma_derivatives_in_kappa` の主張の記法 `γ(θ,κ) := 2 arcsinh(√S(θ,κ))`、
+`S(θ,κ) := sinh²(κ/2) + sin²(θ/2)` を書き下した式。 -/
+theorem gammaK_def (θ κ : ℝ) :
+    gammaK θ κ = 2 * Real.arsinh (Real.sqrt (Real.sinh (κ / 2) ^ 2 + Real.sin (θ / 2) ^ 2)) :=
+  rfl
+
 /-- `∂γ/∂κ`（原文 (2) の第 1 式 `sinh κ / sinh γ`）。 -/
 noncomputable def dgammaK (θ κ : ℝ) : ℝ := Real.sinh κ / Real.sinh (gammaK θ κ)
 

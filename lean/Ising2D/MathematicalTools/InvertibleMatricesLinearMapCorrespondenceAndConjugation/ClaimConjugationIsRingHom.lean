@@ -23,8 +23,7 @@
 * 乗法性の鎖の 9 行 ↔ `conj_mul_matrix` の `calc` の 9 段。
 * 単位性の鎖の 3 行 ↔ `conj_one_matrix` の 3 段。
 * 合成則の準備の 2 本（右逆元・左逆元の各 5 行）↔ `mul_mul_inv_rev_matrix`・`inv_rev_mul_mul_matrix`。
-  人手の「`H^{-1}G^{-1}` は `GH` の両側逆元であり、`GH` は正則」↔ `mulUnitOfChains`（2 本の鎖から組んだ単元）と
-  `mulUnitOfChains_eq_mul`（その単元は単元の積 `G * H` と同じ）。
+  人手の「`H^{-1}G^{-1}` は `GH` の両側逆元であり、`GH` は正則」↔ `mulUnitOfChains`（2 本の鎖から組んだ単元）。
   人手の `(GH)^{-1} = H^{-1}G^{-1}` の 5 行の鎖 ↔ `units_mul_inv_rev_matrix` の 5 段（値が `GH` のどの単元 `U` についても述べる）。
 * 合成則の鎖の 8 行 ↔ `conj_comp_matrix` の 8 段（`T_{GH}` は値が `GH` の単元 `U` の `T U`）。
   2 本の鎖から組んだ単元で述べたものが `conj_comp_matrix_of_chains`。
@@ -158,11 +157,6 @@ def mulUnitOfChains (G H : (Matrix (Fin n) (Fin n) ℂ)ˣ) : (Matrix (Fin n) (Fi
     ((H⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)
       * ((G⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ),
     mul_mul_inv_rev_matrix G H, inv_rev_mul_mul_matrix G H⟩
-
-/-- 2 本の鎖から組んだ単元 `mulUnitOfChains G H` は、単元の積 `G * H` と同じ単元である（値がどちらも `GH`）。
-合成則の `T_{GH}` を `T (G * H)` で書くための橋。 -/
-theorem mulUnitOfChains_eq_mul (G H : (Matrix (Fin n) (Fin n) ℂ)ˣ) : mulUnitOfChains G H = G * H :=
-  Units.ext rfl
 
 /-- **`conjugation_is_ring_homomorphism` の合成則の準備（逆元は一つに定まる）**: 値が `GH` の単元 `U` なら、どれについても
 `U^{-1} = H^{-1}G^{-1}`。人手の 5 行の鎖（`(GH)^{-1}(GH) = I` と右逆元の鎖）。人手の `(GH)^{-1}` は、`GH` を値に持つ

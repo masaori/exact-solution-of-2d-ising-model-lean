@@ -13,8 +13,8 @@
 ## 符号引数つきの一般形（補助）
 
 `epsProj M η := (1/2)(I + ηε)` は符号引数つきの補助の一般形で、`P^{(+)}` は `η = 1`
-（`epsProjPlus_eq_epsProj`）。`η = -1` の `P^{(-)}` と、`P^{(+)}P^{(-)} = 0`・`P^{(+)} + P^{(-)} = I`
-（`epsProj_mul_epsProj_neg` / `epsProj_add_epsProj_neg`）は、人手の本文から参照用ノート
+（`epsProjPlus_eq_epsProj`）。`η = -1` の `P^{(-)}` と、`P^{(+)} + P^{(-)} = I`
+（`epsProj_add_epsProj_neg`）は、人手の本文から参照用ノート
 `structured-latex/notes/minus_sector_not_adopted.ts` へ退避した `(−)` セクターの議論
 （`partition_function_sector_decomposition` ほか）の形式化の記録として残してある。
 
@@ -59,12 +59,6 @@ theorem epsProj_sq {η : ℂ} (hη : η * η = 1) :
   rw [epsProj, smul_mul_smul_comm, mul_add, add_mul, add_mul, one_mul, one_mul, mul_one,
     eta_smul_epsilon_sq hη, add_comm (η • epsilon M) 1, ← two_smul ℂ (1 + η • epsilon M), smul_smul]
   norm_num
-
-/-- 退避した `(−)` セクターの議論の記録: `P^{(+)}P^{(-)} = 0`。 -/
-theorem epsProj_mul_epsProj_neg {η : ℂ} (hη : η * η = 1) :
-    epsProj M η * epsProj M (-η) = 0 := by
-  rw [epsProj, epsProj, smul_mul_smul_comm, neg_smul, ← sub_eq_add_neg, mul_sub, add_mul, add_mul,
-    one_mul, one_mul, mul_one, eta_smul_epsilon_sq hη, add_comm (η • epsilon M) 1, sub_self, smul_zero]
 
 /-- 退避した `(−)` セクターの議論の記録: `P^{(+)} + P^{(-)} = I`。 -/
 theorem epsProj_add_epsProj_neg (η : ℂ) :

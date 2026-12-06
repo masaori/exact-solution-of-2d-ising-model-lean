@@ -31,6 +31,7 @@
 import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.ClaimKappaOfKBasic
 import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.TheoremSecondDerivativeLogDivergence
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerExactSolution
+import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerUnconditional
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSecondDerivativeOfRealFunction
 
@@ -45,14 +46,28 @@ open scoped Topology
 章 020 の `γ(θ, κ(K))`（`gammaK`）に一致する。`isotropic_gamma_in_kappa` そのもの。 -/
 theorem gammaFn_isoParam_eq_gammaK (K : ℝ) (hK : 0 < K) (θ : ℝ) :
     gammaFn (isoParam K hK) θ = gammaK θ (kappaK K) := by
-  rw [gammaFn_isoParam K hK θ]
-  rfl
+  -- `isotropic_gamma_in_kappa` の右辺は、`gamma_derivatives_in_kappa` の記法の `γ(θ,κ(K))` を書き下した式
+  rw [gammaFn_isoParam K hK θ, gammaK_def]
 
 /-- **人手証明 Step 1**: 等方な場合、自由エネルギーの積分項は `G(κ(K))` に一致する。 -/
 theorem integral_gammaFn_isoParam (K : ℝ) (hK : 0 < K) :
     1 / (4 * Real.pi) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaFn (isoParam K hK) θ
       = Gfun (kappaK K) := by
-  simp only [Gfun, gammaFn_isoParam_eq_gammaK K hK]
+  -- `G` の定義（`second_derivative_log_divergence` の主張）と、被積分関数の一致
+  rw [Gfun_eq_integral_gammaK]
+  simp only [gammaFn_isoParam_eq_gammaK K hK]
+
+/-- **人手 `second_derivative_log_divergence` の主張の括弧の中**: `G` は `onsager_exact_solution` の自由エネルギーの
+積分項そのもので、等方な場合 `K_1 = K_2 = K` には `isotropic_gamma_in_kappa` により `κ(K)` だけの関数になる。
+すなわち `(1/M) log c(M)` の `M → ∞` の極限は `(1/2)log(2 sinh 2K) + G(κ(K))` である。 -/
+theorem Gfun_kappaK_is_integral_term_of_free_energy (K : ℝ) (hK : 0 < K) :
+    Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K K)))
+      atTop (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * K)) + Gfun (kappaK K))) := by
+  -- `onsager_exact_solution` の `M → ∞` の極限の側を `K_1 = K_2 = K` で取る
+  have h := (onsager_exact_solution_unconditional (isoParam K hK)).2
+  -- 積分項は `G(κ(K))`
+  rw [integral_gammaFn_isoParam K hK] at h
+  exact h
 
 /-- 人手証明の `f(K) := (1/2)log(2 sinh 2K) + G(κ(K))`。 -/
 noncomputable def fFun (K : ℝ) : ℝ :=
@@ -382,19 +397,43 @@ theorem abs_fSecond_sub_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
     _ ≤ 45 := by norm_num
 
 /-- **人手証明 `specific_heat_log_divergence` そのもの**:
-`0 < |K - K_c| ≤ 1/10` なる `K` について `f` は 2 回微分可能で
+`f` は `onsager_exact_solution` の自由エネルギーを等方な場合 `K_1 = K_2 = K` で取ったもの（人手 Step 1）であり、
+`K_c` は臨界条件 `sinh 2K_1 sinh 2K_2 = 1` を満たす点（`critical_point_iff_kappa_zero`）である。
+`0 < |K - K_c| ≤ 1/10` なる `K` について `f` は 2 回微分可能で（`def_second_derivative_of_real_function`: `K` のまわりの
+開区間の各点で微分可能で、導関数 `deriv fFun` が `K` で微分可能）
 
   `|d²f/dK²(K) - (8/π) log(1/|κ(K)|)| ≤ 45`。
 
 `f` は `Ising2D.fFun`（等方な場合の自由エネルギーの閉形式。`Ising2D.integral_gammaFn_isoParam`）。 -/
 theorem specific_heat_log_divergence {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
-    HasDerivAt (deriv fFun) (fSecond K) K
+    (∃ f : ℕ → ℝ,
+        (∀ M : ℕ, 2 ≤ M →
+          Tendsto (fun N : ℕ => 1 / ((M : ℝ) * N) * Real.log (partitionFunction N M K K))
+            atTop (𝓝 (f M)))
+        ∧ Tendsto f atTop (𝓝 (fFun K)))
+      ∧ Real.sinh (2 * Kc) * Real.sinh (2 * Kc) = 1
+      ∧ (∃ ε : ℝ, 0 < ε ∧ ∀ y : ℝ, |y - K| < ε → HasDerivAt fFun (deriv fFun y) y)
+      ∧ HasDerivAt (deriv fFun) (fSecond K) K
       ∧ deriv (deriv fFun) K = fSecond K
       ∧ |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |kappaK K|)| ≤ 45 := by
   have hKpos : 0 < K := pos_of_mem_Dnbhd hK
-  refine ⟨hasDerivAt_deriv_fFun hKpos hKc, deriv_deriv_fFun hKpos hKc, ?_⟩
-  rw [deriv_deriv_fFun hKpos hKc]
-  exact abs_fSecond_sub_le hK hKc
+  refine ⟨?_, ?_, ?_, hasDerivAt_deriv_fFun hKpos hKc, deriv_deriv_fFun hKpos hKc, ?_⟩
+  · -- 人手 Step 1: `onsager_exact_solution` の自由エネルギー（2 重極限）は、等方な場合 `f(K)` である
+    obtain ⟨hN, -⟩ := onsager_exact_solution_unconditional (isoParam K hKpos)
+    exact ⟨fun M => 1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K K)), hN,
+      Gfun_kappaK_is_integral_term_of_free_energy K hKpos⟩
+  · -- 主張の「臨界点 `K → K_c`（`sinh 2K_1 sinh 2K_2 = 1`、`critical_point_iff_kappa_zero`）」:
+    -- `κ(K_c) = 2K_c − 2K_c^* = 0`（`kappa_of_K_basic` (2)）から (3) ⟹ (2) ⟹ (1)
+    have hcrit := critical_point_iff_kappa_zero Kc_pos Kc_pos
+    exact hcrit.1.2 (hcrit.2.1.2 kappaK_Kc)
+  · -- `K` のまわりの開区間の各点で `fFun` は微分可能で、微分係数は `deriv fFun` の値
+    -- （`def_derivative_of_real_function` の `f'(y)` の定め方）
+    obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.1 (eventually_hasDerivAt_fFun hKpos hKc)
+    refine ⟨ε, hε, fun y hy => ?_⟩
+    have h := hball (by rwa [Real.dist_eq])
+    rwa [← real_deriv_eq_of_hasDerivAt h] at h
+  · rw [deriv_deriv_fFun hKpos hKc]
+    exact abs_fSecond_sub_le hK hKc
 
 /-! ## 5. `|K - K_c|` による表示（人手証明 Step 7） -/
 
@@ -443,7 +482,7 @@ theorem specific_heat_log_divergence_dist {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K 
     |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |K - Kc|)| ≤ 49 := by
   have hpil : (3.141592:ℝ) < Real.pi := Real.pi_gt_d6
   have hpi : (0:ℝ) < Real.pi := Real.pi_pos
-  have h45 := (specific_heat_log_divergence hK hKc).2.2
+  have h45 := (specific_heat_log_divergence hK hKc).2.2.2.2.2
   have hlog := abs_log_kappa_sub_log_dist_le hK hKc
   have hcoef : (8:ℝ) / Real.pi ≤ 2.5465 := by
     rw [div_le_iff₀ hpi]; nlinarith [hpil]

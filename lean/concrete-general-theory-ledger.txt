@@ -63,9 +63,6 @@ GT	Ising2D.Z_Y_generate_algebra	Algebra.adjoin
 GT	Ising2D.Z_Y_generate_algebra	Subalgebra
 GT	Ising2D.Z_mem_adjoin	Algebra.adjoin
 GT	Ising2D.Z_mem_adjoin	Subalgebra
-GT	Ising2D.centralizer_is_scalar_abstract	AlgEquiv
-GT	Ising2D.centralizer_is_scalar_abstract	AlgHom
-GT	Ising2D.centralizer_is_scalar_abstract	PiTensorProduct
 GT	Ising2D.checkY_mem_adjoin	Algebra.adjoin
 GT	Ising2D.checkY_mem_adjoin	Subalgebra
 GT	Ising2D.checkZ_checkY_generate_algebra	Algebra.adjoin

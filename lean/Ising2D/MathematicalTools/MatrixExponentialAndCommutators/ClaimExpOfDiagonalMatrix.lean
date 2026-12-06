@@ -21,7 +21,7 @@
 | 同じく `(PQ)_{kk}` の 2 行（`mat_mult` → `j ≠ k` の項は `P_{kj} = 0`） | `hmul_eq` の `calc` の 2 段 |
 | 中間目標「対角行列の冪」の `p = 0` の非対角 3 行・対角 4 行と、`p → p+1` の非対角 2 行・対角 5 行 | `hpow` の `zero`・`succ` の枝の `calc`（同じ段の数） |
 | 中間目標「指数級数の部分和の成分」の対角 4 行・非対角 5 行 | `hS_eq` の `calc` の 5 段（最後の段は本文に無い `(1/p!) d_k^p = d_k^p/p!` の書き換え）・`hS_ne` の `calc` の 5 段 |
-| 中間目標「極限」の `(S_N)_{kl} → exp(D)_{kl}`（`def_exp` (1)・`exp_converges` (1b)） | `hE`・`hE_kl` |
+| 中間目標「極限」の `(S_N)_{kl} → exp(D)_{kl}`（`def_exp` (1)・`exp_converges` (1b)） | `hE`・`hE_kl`（成分の級数の収束は `matrix_hasSum_entry`） |
 | 同じく `k ≠ l` の `|(S_N)_{kl} − 0| = |0 − 0| = |0| = 0 → 0` の 4 行と、それが `def_matrix_norm` の `ℂ` の列の収束であること、`scalar_limit_is_unique` | `habs` の `calc` の 3 段と `tendsto_const_nhds`、`hs_ne`（`tendsto_iff_norm_sub_tendsto_zero`）、`tendsto_nhds_unique` |
 | 同じく `k = l` の `|(S_N)_{kk} − exp(d_k)| = |Σ_{p=0}^{N} d_k^p/p! − exp(d_k)| → 0` の 2 行（`scalar_exp_is_limit_of_partial_sums`）と、それが `def_matrix_norm` の `ℂ` の列の収束であること、`scalar_limit_is_unique` | `hdiag`（1 段）と `complex_exp_partial_sum_tendsto`、`hs_eq`（`tendsto_iff_norm_sub_tendsto_zero`）、`tendsto_nhds_unique` |
 | 主張の「すなわち `exp(D)` も対角行列で、対角成分は `exp(d_k)`」 | `matrixExp_diagonal`（`Matrix.ext`） |
@@ -42,7 +42,9 @@
   （`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimEigenvaluesCheckVprime.lean`）を引く。
 * 行列の列・数の列の収束（`def_matrix_norm` の意味の `‖A_N − A‖ → 0`）と Lean の `Tendsto … (𝓝 A)` は、
   `tendsto_iff_norm_sub_tendsto_zero` で行き来する（人手の行ではない。収束の定義の読み替え）。
-* `(S_N)_{kl} → exp(D)_{kl}` の「成分の列の収束」は、成分を取る写像の連続性（`Continuous.matrix_elem`）で行列の列の収束から得る。
+* `(S_N)_{kl} → exp(D)_{kl}` の「成分の列の収束」（人手の評価 `|B_{kl}| ≤ ‖B‖` の段）は `matrix_hasSum_entry` で、行列の級数の収束から
+  各成分の級数の収束を得る（Lean の行列の位相は成分ごとの直積の位相なので `Pi.hasSum`）。同じ段を `second_transfer_matrix_pauli_form` の
+  「1 因子の `exp` をサイト演算子の `exp` にする」が引く。
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.Representation
@@ -56,6 +58,12 @@ namespace Ising2D
 open NormedSpace Filter Topology
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- **`exp_of_diagonal_matrix` の極限の段**: 行列の級数 `Σ_p B_p` が `A` へ収束すれば、各成分の級数 `Σ_p (B_p)_{kl}` は `A_{kl}` へ
+収束する（人手の評価 `|B_{kl}| ≤ ‖B‖` による成分ごとの収束）。 -/
+theorem matrix_hasSum_entry {f : ℕ → Matrix ι ι ℂ} {A : Matrix ι ι ℂ} (h : HasSum f A) (k l : ι) :
+    HasSum (fun p => f p k l) (A k l) :=
+  Pi.hasSum.mp (Pi.hasSum.mp h k) l
 
 /-- **`exp_of_diagonal_matrix`**: `exp(D)_{kl} = exp(d_k)`（`k = l`）、`0`（`k ≠ l`）。人手の中間目標
 （対角行列の積・冪・指数級数の部分和の成分・極限）を証明の中の `have` で順にたどる。 -/
@@ -140,17 +148,17 @@ theorem matrixExp_diagonal_apply (d : ι → ℂ) (k l : ι) :
           rw [(hpow p).1 i j hij]                        -- 対角行列の冪より `D^p` は対角行列
       _ = 0 := by simp only [mul_zero, Finset.sum_const_zero]
   -- 中間目標: 極限。`def_exp` (1) と `exp_converges` (1b): `S_N → exp(D)`
-  have hE : Tendsto S atTop (𝓝 (exp D)) := by
+  have hE : HasSum (fun p : ℕ => ((p.factorial : ℂ))⁻¹ • D ^ p) (exp D) := by
     letI : NormedRing (Matrix ι ι ℂ) := Matrix.frobeniusNormedRing
     letI : NormedAlgebra ℂ (Matrix ι ι ℂ) := Matrix.frobeniusNormedAlgebra
     -- 完備性は成分ごとの直積 `ι → ι → ℂ` のものを明示して渡す（インスタンスの探索に任せると、
     -- 有限次元の一般論 `FiniteDimensional.proper_real` を経由した完備性が選ばれる）
     have hc : CompleteSpace (Matrix ι ι ℂ) := inferInstanceAs (CompleteSpace (ι → ι → ℂ))
-    exact ((@NormedSpace.exp_series_hasSum_exp' ℂ (Matrix ι ι ℂ) _ _ _ _ _ hc D).tendsto_sum_nat).comp
-      (tendsto_add_atTop_nat 1)
-  -- 成分ごとに `(S_N)_{kl} → exp(D)_{kl}`
-  have hE_kl : Tendsto (fun N => S N k l) atTop (𝓝 (exp D k l)) :=
-    ((continuous_id.matrix_elem k l).tendsto (exp D)).comp hE
+    exact @NormedSpace.exp_series_hasSum_exp' ℂ (Matrix ι ι ℂ) _ _ _ _ _ hc D
+  -- 成分ごとに `(S_N)_{kl} → exp(D)_{kl}`（上の極限の段 `matrix_hasSum_entry`）
+  have hE_kl : Tendsto (fun N => S N k l) atTop (𝓝 (exp D k l)) := by
+    refine (((matrix_hasSum_entry hE k l).tendsto_sum_nat).comp (tendsto_add_atTop_nat 1)).congr fun N => ?_
+    simp only [Function.comp_apply, hSdef, Matrix.sum_apply]
   by_cases hkl : k = l
   · subst hkl
     rw [if_pos rfl]

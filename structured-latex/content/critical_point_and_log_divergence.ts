@@ -186,6 +186,7 @@ export default defineBlocks([
     },
     title: { tex: String.raw`c_1 = s_1 c_2 \text{ は臨界条件 } s_1 s_2 = 1 \text{ と同値}` },
     labels: ["critical_condition_c1_eq_s1_c2"],
+    lean: ["Ising2D.critical_condition_c1_eq_s1_c2"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -1751,7 +1752,7 @@ h(b) - h(a)
     origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 9 },
     title: { tex: String.raw`\frac{\partial\gamma}{\partial\kappa} = \frac{\sinh\kappa}{\sinh\gamma},\quad \left|\frac{\partial\gamma}{\partial\kappa}\right| \leq 1` },
     labels: ["gamma_derivatives_in_kappa"],
-    lean: ["Ising2D.hasDerivAt_gammaK", "Ising2D.hasDerivAt_dgammaK", "Ising2D.abs_dgammaK_le_one", "Ising2D.continuousOn_dgammaK", "Ising2D.continuousOn_d2gammaK", "Ising2D.sinh_half_gammaK", "Ising2D.cosh_half_gammaK", "Ising2D.sinh_gammaK", "Ising2D.cosh_gammaK", "Ising2D.Sfun_pos_of_ne_zero", "Ising2D.continuous_gammaK"],
+    lean: ["Ising2D.hasDerivAt_gammaK", "Ising2D.hasDerivAt_dgammaK", "Ising2D.abs_dgammaK_le_one", "Ising2D.continuousOn_dgammaK", "Ising2D.continuousOn_d2gammaK", "Ising2D.sinh_half_gammaK", "Ising2D.cosh_half_gammaK", "Ising2D.sinh_gammaK", "Ising2D.cosh_gammaK", "Ising2D.Sfun_pos_of_ne_zero", "Ising2D.continuous_gammaK", "Ising2D.gammaK_def"],
     statement: [
       paragraph([
         ref("isotropic_gamma_in_kappa"),
@@ -2242,7 +2243,7 @@ S
     origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 13 },
     title: { tex: String.raw`\left|G''(\kappa) - \frac{1}{2\pi}\log\frac{1}{|\kappa|}\right| \leq \frac{6}{5} \quad \left(0 < |\kappa| \leq \tfrac12\right)` },
     labels: ["second_derivative_log_divergence"],
-    lean: ["Ising2D.second_derivative_log_divergence", "Ising2D.second_derivative_log_divergence_pos", "Ising2D.abs_Gfirst_le"],
+    lean: ["Ising2D.second_derivative_log_divergence", "Ising2D.second_derivative_log_divergence_pos", "Ising2D.abs_Gfirst_le", "Ising2D.Gfun_eq_integral_gammaK", "Ising2D.Gfun_kappaK_is_integral_term_of_free_energy"],
     statement: [
       paragraph([
         ref("gamma_derivatives_in_kappa"),
@@ -3170,6 +3171,10 @@ G''(\kappa)
       ]),
       paragraph([
         "Step 2（第 1 項の 2 階微分）。",
+        math(String.raw`K > 0`),
+        " と ",
+        ref("cosh_sinh_basic_properties"),
+        " の (3) より ",
         math(String.raw`\sinh 2K > 0`),
         " なので",
       ]),
@@ -3186,7 +3191,7 @@ G''(\kappa)
 &= \frac{2\left(\sinh^2 2K - \cosh^2 2K\right)}{\sinh^2 2K}
    \quad (\because \mathbb R\text{ の分配律}) \\
 &= -\frac{2}{\sinh^2 2K}
-   \quad (\because \text{cosh\_sinh\_basic\_properties (2)})
+   \quad (\because \blkref{cosh_sinh_basic_properties}\text{ の (2)})
 \end{aligned}`,
       ),
       paragraph([

@@ -45,7 +45,7 @@ end RealMatrix
 
 variable {M : ℕ}
 
-/-- **人手 `trace_power_upper_bound` を必要十分版から得たもの**（具体版 `trace_power_upper_bound` と同じ型）。 -/
+/-- **人手 `trace_power_upper_bound` を必要十分版から得たもの**（具体版 `trace_power_upper_bound` と同じ結論。仮定は実対称性と正定値性で、本文の経路に合わせて作用素の評価を仮定に取る具体版とは仮定の形が違う）。 -/
 theorem trace_power_upper_bound_of_necSuf (W : TensorPow M) (hW : MatrixIsRealSymmetric W)
     (hWRsymm : (realMatrixOfRealEntries W hW.1).IsSymm)
     (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)

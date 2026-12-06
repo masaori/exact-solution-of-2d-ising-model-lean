@@ -8,9 +8,9 @@
 （`Ising2D/NecSuf/RayleighMoments.lean`）
 
 具体版 `rayleigh_bounds_operator_norm`・`rayleigh_bounds_operator_norm_pow` は、人手証明の鎖を同じ順に書いた証明である。
-人手の `W_ℝ`（`def_W_real`）は、ここでは仮定 `W.IsSymm`（人手 `W_real_is_symmetric`）と
-正定値性 `hpd`（人手 `W_real_is_positive_definite`）を持つ実行列 `W : Matrix n n ℝ` で表す。
-本文の `W_ℝ` に当てるのは `PhysicalPartitionFunctionSandwich.lean` の `physicalSymTransferR`（`W_real_is_symmetric`・`W_real_is_positive_definite` を持つ）である。
+人手の `W_ℝ`（`def_W_real`）は、ここでは仮定 `W.IsSymm`（人手 `W_real_is_symmetric`）と半正定値性 `hpsd`
+（人手 `W_real_is_positive_semidefinite`）と `c(M_col) > 0`（人手 `def_rayleigh_sup`）を持つ実行列 `W : Matrix n n ℝ` で表す。
+本文の `W_ℝ` に当てたものは `PhysicalPartitionFunctionSandwich.lean` の `rayleigh_bounds_operator_norm_pow_physical` である。
 
 人手の主張の冒頭の `d := 2_ℤ^{M_col}`（行列の大きさ・ベクトルの次元・有限和の上端）は、ここでは任意の有限型の添字 `n` で受ける。
 具体的な `W` に当てるときの添字は `Conf M` で、`d = 2_ℤ^M` に当たるのは `ℕ` の等式 `card_conf_nat`、`d ∈ ℤ_{≥1}` は人手 `power_of_two_in_integers_is_at_least_one` である。
@@ -78,11 +78,9 @@ theorem vecNorm_mulVec_sq_eq_bilinear (W : Matrix n n ℝ) (x : n → ℝ) :
 
 /-- **`‖W_ℝx‖ ≤ c(M)‖x‖`**（人手証明 `rayleigh_bounds_operator_norm` の前半。鎖を人手と同じ順に書いた具体版）。 -/
 theorem rayleigh_bounds_operator_norm {W : Matrix n n ℝ} (hW : W.IsSymm)
-    (hpd : ∀ x : n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ W *ᵥ x) (x : n → ℝ) :
+    (hpsd : ∀ u : n → ℝ, 0 ≤ u ⬝ᵥ W *ᵥ u) (hc : 0 < rayleighSup W) (x : n → ℝ) :
     vecNorm (W *ᵥ x) ≤ rayleighSup W * vecNorm x := by
-  set c := rayleighSup W with hcdef                                           -- `c := c(M_col)`
-  have hc : 0 < c := rayleighSup_pos hpd                                      -- `c ∈ ℝ_{>0}`（`def_rayleigh_sup`）
-  have hpsd : ∀ u : n → ℝ, 0 ≤ u ⬝ᵥ W *ᵥ u := psd_of_pd hpd                  -- 準備: 半正定値
+  set c := rayleighSup W with hcdef                                           -- `c := c(M_col) ∈ ℝ_{>0}`（`def_rayleigh_sup`。仮定 `hc`）
   set y := W *ᵥ x with hy                                                     -- `y := W_ℝx`
   have hRx : x ⬝ᵥ W *ᵥ x ≤ c * vecNorm x ^ 2 := by
     rw [vecNorm_sq]; exact quad_le_rayleighSup_mul x                          -- `def_rayleigh_sup` の `x^⊤W_ℝx ≤ c‖x‖^2`
@@ -114,9 +112,8 @@ theorem rayleigh_bounds_operator_norm {W : Matrix n n ℝ} (hW : W.IsSymm)
 
 /-- **`‖(W_ℝ)^k x‖ ≤ c(M)^k ‖x‖`**（人手証明の帰納法の部分。`k = 0` の 3 行と帰納法の 5 行）。 -/
 theorem rayleigh_bounds_operator_norm_pow {W : Matrix n n ℝ} (hW : W.IsSymm)
-    (hpd : ∀ x : n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ W *ᵥ x) (k : ℕ) (x : n → ℝ) :
+    (hpsd : ∀ u : n → ℝ, 0 ≤ u ⬝ᵥ W *ᵥ u) (hc : 0 < rayleighSup W) (k : ℕ) (x : n → ℝ) :
     vecNorm (W ^ k *ᵥ x) ≤ rayleighSup W ^ k * vecNorm x := by
-  have hc : 0 < rayleighSup W := rayleighSup_pos hpd                          -- `c > 0`（`def_rayleigh_sup`）
   induction k generalizing x with
   | zero =>
       exact le_of_eq <|
@@ -133,7 +130,7 @@ theorem rayleigh_bounds_operator_norm_pow {W : Matrix n n ℝ} (hW : W.IsSymm)
             rw [real_matrix_vector_product_is_associative (W ^ k) W x]       -- 2 行目: `real_matrix_vector_product_is_associative`（`P → (W_ℝ)^k`, `Q → W_ℝ`）
         _ ≤ rayleighSup W ^ k * vecNorm (W *ᵥ x) := ih (W *ᵥ x)               -- 3 行目: 帰納法の仮定を `W_ℝx` に適用
         _ ≤ rayleighSup W ^ k * (rayleighSup W * vecNorm x) :=
-            mul_le_mul_of_nonneg_left (rayleigh_bounds_operator_norm hW hpd x)
+            mul_le_mul_of_nonneg_left (rayleigh_bounds_operator_norm hW hpsd hc x)
               (pow_nonneg hc.le k)                                            -- 4 行目: `‖W_ℝx‖ ≤ c‖x‖` と `c^k ≥ 0`
         _ = rayleighSup W ^ (k + 1) * vecNorm x := by ring                    -- 5 行目: 冪の指数法則と乗法の結合律
 

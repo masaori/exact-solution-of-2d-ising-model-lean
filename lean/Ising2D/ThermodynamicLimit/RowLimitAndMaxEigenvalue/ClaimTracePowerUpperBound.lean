@@ -10,8 +10,8 @@
 人手の【冪の対称性】と成分の鎖で `e_k^⊤(W_ℝ)^{2a}e_k = ‖u‖^2`・`e_k^⊤(W_ℝ)^{2a+1}e_k = u^⊤W_ℝu` に着く段は、
 必要十分版では自己共役性から出る `moment_split`（`⟪x, W^{p+q}x⟫ = ⟪W^px, W^qx⟫`）である）。
 具体版と同じ主張を必要十分版の特殊化として得ることは `ClaimTracePowerUpperBoundFromNecSuf.lean` の `trace_power_upper_bound_of_necSuf` が記録している。
-必要十分版は半正定値性と `c ≥ 0` だけで通る。具体版の `hpd`（正定値性）は、人手が引く `rayleigh_bounds_operator_norm` と
-`c ∈ ℝ_{>0}`（`def_rayleigh_sup`）の仮定から来ており、この主張そのものには要らない。
+必要十分版は半正定値性と `c ≥ 0` だけで通る。具体版の仮定 `hop`・`hcpos` は、人手が引く `rayleigh_bounds_operator_norm` と
+`c ∈ ℝ_{>0}`（`def_rayleigh_sup`）である。
 トレース（対角成分の和）の段は有限の添字と `ℝ` の順序に固有なので、必要十分版を置かない（`Σ_k c^n = ι(d)c^n`・`ι(2^{M_col}) = 2^{M_col}` の段が引く主張の必要十分版は `Ising2D/NecSuf/NaturalNumberCastIntoSemiring.lean`）。
 
 ## 人手証明との対応
@@ -36,8 +36,7 @@
 
 - 人手の `W ∈ Mat(d,ℂ)` は Lean の `W : TensorPow M`（添字 `Conf M`。人手の `d = 2_ℤ^M` は、`Conf M` の上の和を開く `ν^{-1}` の定義域の大きさ `d` と `hd : d = 2^M` で読み、`d ∈ ℤ_{≥1}` は `power_of_two_in_integers_is_at_least_one` を `hd` で移したもの）である。
   一般の `W` で述べ、人手が引く主張を仮定に置く: `hW` は `W_is_real_symmetric_positive_definite` の実対称性、
-  `hWRsymm`・`hpd` は `rayleigh_bounds_operator_norm` が要る `W_real_is_symmetric`・`W_real_is_positive_definite`
-  （`hpd` は `c ∈ ℝ_{>0}`（`def_rayleigh_sup`、Lean の `rayleighSup_pos`）にも使う）。具体的な `W` への当てはめは
+  `hop` は `rayleigh_bounds_operator_norm` の冪の主張、`hcpos` は `c ∈ ℝ_{>0}`（`def_rayleigh_sup`）。具体的な `W` への当てはめは
   `PhysicalPartitionFunctionSandwich.lean` の `trace_power_upper_bound_physical`。
 - 人手の `W_ℝ = ϱ(W)` は `realMatrixOfRealEntries W hW.1`、`(W^p)_ℝ` に渡す証明は `matrix_pow_hasRealEntries_tensorPow`、
   `(AB)_ℝ` に渡す証明は `matrix_mul_hasRealEntries_tensorPow` である（`ClaimRealMatrixOfRealEntryMatrixPreservesProductAndPower.lean`）。
@@ -256,10 +255,12 @@ theorem power_of_W_real_odd_split (a : ℕ) :
           * (realMatrixOfRealEntries W hW.1 * realMatrixOfRealEntries W hW.1 ^ a) := by
         rw [real_matrix_of_real_entry_matrix_preserves_power_tensorPow W hW.1 a]      -- 【冪の実数の行列】（`p → a`）を二か所へ同時に
 
-variable (hWRsymm : (realMatrixOfRealEntries W hW.1).IsSymm)
-  (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)
+variable (hop : ∀ (a : ℕ) (x : Conf M → ℝ),
+    vecNorm (realMatrixOfRealEntries W hW.1 ^ a *ᵥ x)
+      ≤ rayleighSup (realMatrixOfRealEntries W hW.1) ^ a * vecNorm x)
+  (hcpos : 0 < rayleighSup (realMatrixOfRealEntries W hW.1))
 
-include hWRsymm hpd
+include hop hcpos
 
 /-- 人手【`(W_ℝ)^ae_k` の成分とノルム】のノルムの 3 行: `‖u‖ ≤ c^a`。 -/
 theorem norm_power_of_W_real_mulVec_standard_basis_le (a : ℕ) (k : Conf M) :
@@ -270,7 +271,7 @@ theorem norm_power_of_W_real_mulVec_standard_basis_le (a : ℕ) (k : Conf M) :
       = vecNorm ((realMatrixOfRealEntries W hW.1 ^ a) *ᵥ (Pi.single k (1 : ℝ))) := by rw [hu]
                                                                             -- `u := (W_ℝ)^ae_k`
     _ ≤ rayleighSup (realMatrixOfRealEntries W hW.1) ^ a * vecNorm (Pi.single k (1 : ℝ)) :=
-        rayleigh_bounds_operator_norm_pow hWRsymm hpd a _                   -- `rayleigh_bounds_operator_norm` の冪の主張（指数 `k → a`, `x → e_k`）
+        hop a _                                                             -- `rayleigh_bounds_operator_norm` の冪の主張（指数 `k → a`, `x → e_k`）
     _ = rayleighSup (realMatrixOfRealEntries W hW.1) ^ a := by
         rw [norm_of_standard_basis_vector, mul_one]                         -- 【`e_k` のノルム】
 
@@ -281,7 +282,7 @@ theorem norm_sq_power_of_W_real_mulVec_standard_basis_le (a : ℕ) (k : Conf M) 
   calc vecNorm ((realMatrixOfRealEntries W hW.1 ^ a) *ᵥ (Pi.single k (1 : ℝ))) ^ 2
       ≤ (rayleighSup (realMatrixOfRealEntries W hW.1) ^ a) ^ 2 :=
         pow_le_pow_left₀ (vecNorm_nonneg _)
-          (norm_power_of_W_real_mulVec_standard_basis_le W hW hWRsymm hpd a k) 2
+          (norm_power_of_W_real_mulVec_standard_basis_le W hW hop hcpos a k) 2
                                                                             -- `0 ≤ ‖u‖ ≤ c^a` と `ℝ_{≥0}` の平方の単調性
     _ = rayleighSup (realMatrixOfRealEntries W hW.1) ^ (2 * a) := by
         rw [← pow_mul, Nat.mul_comm]                                        -- `ℝ` の冪の指数法則
@@ -307,7 +308,7 @@ theorem diagonal_bound_even (n a : ℕ) (hn : n = 2 * a) (k : Conf M) :
           rw [square_of_real_absolute_value, sq]                            -- `u_l ∈ ℝ` なので `u_lu_l = |u_l|^2`（`square_of_real_absolute_value`。人手は `def_real_absolute_value` を引く）
     _ = vecNorm u ^ 2 := (vecNorm_sq_eq_sum_abs_sq u).symm                  -- `def_matrix_norm` と `(√b)^2 = b`
     _ ≤ rayleighSup WR ^ (2 * a) :=
-        norm_sq_power_of_W_real_mulVec_standard_basis_le W hW hWRsymm hpd a k  -- 【`(W_ℝ)^ae_k` の成分とノルム】の `‖u‖^2 ≤ c^{2a}`
+        norm_sq_power_of_W_real_mulVec_standard_basis_le W hW hop hcpos a k  -- 【`(W_ℝ)^ae_k` の成分とノルム】の `‖u‖^2 ≤ c^{2a}`
     _ = rayleighSup WR ^ n := by rw [hn]                                    -- `n = 2a`
 
 /-- 人手 奇数の場合 `n = 2a+1` の 12 行: `e_k^⊤(W_ℝ)^{2a+1}e_k ≤ c^n`。 -/
@@ -316,7 +317,7 @@ theorem diagonal_bound_odd (n a : ℕ) (hn : n = 2 * a + 1) (k : Conf M) :
       ≤ rayleighSup (realMatrixOfRealEntries W hW.1) ^ n := by
   set WR := realMatrixOfRealEntries W hW.1 with hWR
   set c := rayleighSup WR with hc
-  have hc0 : 0 < c := rayleighSup_pos hpd                                   -- `c ∈ ℝ_{>0}`（`def_rayleigh_sup`）
+  have hc0 : 0 < c := hcpos                                                 -- `c ∈ ℝ_{>0}`（`def_rayleigh_sup`）
   set u := (WR ^ a) *ᵥ (Pi.single k (1 : ℝ)) with hu                       -- `u := (W_ℝ)^ae_k`
   have hul : ∀ l, u l = (WR ^ a) l k :=
     power_of_W_real_mulVec_standard_basis_apply W hW a k                    -- 【`(W_ℝ)^ae_k` の成分とノルム】の `u_l = ((W_ℝ)^a)_lk`
@@ -338,12 +339,12 @@ theorem diagonal_bound_odd (n a : ℕ) (hn : n = 2 * a + 1) (k : Conf M) :
         rw [vecNorm_sq]; exact quad_le_rayleighSup_mul u                    -- `def_rayleigh_sup` の `x^⊤W_ℝx ≤ c‖x‖^2`（`x → u`）
     _ ≤ c * c ^ (2 * a) :=
         mul_le_mul_of_nonneg_left
-          (norm_sq_power_of_W_real_mulVec_standard_basis_le W hW hWRsymm hpd a k) hc0.le
+          (norm_sq_power_of_W_real_mulVec_standard_basis_le W hW hop hcpos a k) hc0.le
                                                                             -- 【`(W_ℝ)^ae_k` の成分とノルム】の `‖u‖^2 ≤ c^{2a}` と `c > 0`
     _ = c ^ (2 * a + 1) := (pow_succ' c (2 * a)).symm                       -- `ℝ` の冪の指数法則
     _ = c ^ n := by rw [hn]                                                 -- `n = 2a + 1`
 
-/-- **仮定 `hW`・`hWRsymm`・`hpd` を持つ任意の `W` についての一般形**（人手 `trace_power_upper_bound`。本文の `W` の版は `trace_power_upper_bound_physical`）: `n ≥ 1` について `Σ_k ((W_ℝ)^n)_kk ≤ 2^{M_col} c(M_col)^n`。
+/-- **仮定 `hW`・`hop`・`hcpos` を持つ任意の `W` についての一般形**（人手 `trace_power_upper_bound`。`hop` は人手 `rayleigh_bounds_operator_norm` の冪の主張、`hcpos` は `def_rayleigh_sup` の `c > 0`。本文の `W` の版は `trace_power_upper_bound_physical`）: `n ≥ 1` について `Σ_k ((W_ℝ)^n)_kk ≤ 2^{M_col} c(M_col)^n`。
 `n` の偶奇で各 `k` の `e_k^⊤(W_ℝ)^ne_k ≤ c^n` を出し、最後のトレースの 5 行で足し合わせる。
 仮定 `1 ≤ n` は人手の主張に合わせて置いたもので、証明は使わない（`n = 0` でも `Σ_k (I_ℝ)_kk = 2^{M_col}` で成り立つ）。 -/
 theorem trace_power_upper_bound {n : ℕ} (_hn : 1 ≤ n) :
@@ -361,9 +362,9 @@ theorem trace_power_upper_bound {n : ℕ} (_hn : 1 ≤ n) :
     intro k
     rcases Nat.even_or_odd' n with ⟨a, hna | hna⟩
     · rw [show WR ^ n = WR ^ (2 * a) by rw [hna]]
-      exact diagonal_bound_even W hW hWRsymm hpd n a hna k                  -- `n = 2a` の場合
+      exact diagonal_bound_even W hW hop hcpos n a hna k                  -- `n = 2a` の場合
     · rw [show WR ^ n = WR ^ (2 * a + 1) by rw [hna]]
-      exact diagonal_bound_odd W hW hWRsymm hpd n a hna k                   -- `n = 2a + 1` の場合
+      exact diagonal_bound_odd W hW hop hcpos n a hna k                   -- `n = 2a + 1` の場合
   calc ∑ k, (WR ^ n) k k
       = ∑ k, (Pi.single k (1 : ℝ)) ⬝ᵥ (WR ^ n) *ᵥ (Pi.single k (1 : ℝ)) :=
         Finset.sum_congr rfl fun k _ =>

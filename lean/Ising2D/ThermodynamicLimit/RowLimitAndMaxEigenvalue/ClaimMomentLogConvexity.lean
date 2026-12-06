@@ -32,7 +32,7 @@
 | 同じ段の `(W_ℝ)^s = (W_ℝ)^b(C_ℝ(W_ℝ)^a)` の 5 行 | `power_of_W_real_split` の `calc` の 5 段（`C = I` は `power_of_W_real_split_with_identity`、`C = W` は `power_of_W_real_split_with_W_real`） |
 | 【二つの冪で挟んだ値】13 行 | `real_bilinear_value_between_two_powers` の `calc` の 13 段（人手の `C_ℝ ∈ {I_ℝ, W_ℝ}` を任意の実数の行列 `CR` で述べる。証明は `C_ℝ` の性質を使わない） |
 | 【`I_ℝ` と `W_ℝ` の正値性】`l ≠ k` の項の 3 行と `y^⊤I_ℝy` の 4 行と、`≥ 0`・`> 0` | `real_bilinear_value_of_real_identity_matrix`（`hterm` の 3 段と `calc` の 4 段）・`real_identity_matrix_is_positive_semidefinite`・`real_identity_matrix_is_positive_definite` |
-| 同じ段の `W_ℝ` の正定値性・半正定値性 | 仮定 `hpd`（`W_real_is_positive_definite`）と `psd_of_pd`（`W_real_is_positive_semidefinite`） |
+| 同じ段の `W_ℝ` の正定値性・半正定値性 | 仮定 `hpd`（`W_real_is_positive_definite`）と仮定 `hpsd`（`W_real_is_positive_semidefinite`） |
 | 同じ段の `(I_ℝ)_kl = (I_ℝ)_lk` の 3 行 | `real_identity_matrix_entry_symm` の `calc` の 3 段（対称性は `real_identity_matrix_is_symmetric`） |
 | 【`(W_ℝ)^ax` は零でない】`x ≠ 0`（`unit_norm_vector_is_nonzero` を引く） | `ne_zero_of_unit_norm`（`ClaimUnitNormVectorIsNonzero.lean`） |
 | 同じ段の `a = 0`: `m ≠ l` の項の 2 行と `u^{(0)}_l = x_l` の 5 行 | `power_zero_of_W_real_mulVec_apply` の `hterm` の 2 段と `calc` の 5 段 |
@@ -45,8 +45,8 @@
 | 奇数 `k = 2p+1`・偶数 `k = 2p+2` の添字の確認（奇数は 6・6・6 行、偶数は 8・8・4 行）と 4 行ずつの主の鎖 | `moment_log_convexity` の `hab`・`h2a`・`h2b` の `calc` と二つの主の `calc` の 4 段（人手と同じく奇数・偶数の順。人手の各鎖の 1 行目（`a = p`・`b = p + 1` の代入）は、Lean が `a`・`b` を `p`・`p + 1` と直接書くので段が無い。人手の `ℤ_{≥0}` の元は Lean の `ℕ` で書き、人手の `k − 1_ℤ` に着く段（`x + 0 = x`・`x + (−x) = 0`・結合律と `def_int_difference`）は、`set_and_algebra_notation` の `ℕ` の差（`Nat.add_sub_cancel`）の 1 段と `k` の代入の段。`k = 2p+1 ∨ k = 2p+2` の `p` を取る段は `omega`） |
 
 - 人手の `W ∈ Mat(d,ℂ)` は Lean の `W : TensorPow M`（添字 `Conf M`。人手の `d = 2_ℤ^M` は `ν^{-1}` の定義域の大きさ `d` と `hd : d = 2^M`（Lean だけの段）で読み、`d ∈ ℤ_{≥1}` は人手 `power_of_two_in_integers_is_at_least_one` を `hd` で移したもの）である。一般の `W` で述べ、人手が引く主張を仮定に置く:
-  `hW` は `W_is_real_symmetric_positive_definite` の実対称性、`hWRsymm`・`hpd` は `W_real_is_symmetric`・`W_real_is_positive_definite`。
-  各補題は使う仮定だけを取る（`hpd` は【`(W_ℝ)^ax` は零でない】と【正値性】と【`P = W_ℝ` の不等式】、`hWRsymm` は【`P = W_ℝ` の不等式】だけ）。
+  `hW` は `W_is_real_symmetric_positive_definite` の実対称性、`hWRsymm`・`hpd`・`hpsd` は `W_real_is_symmetric`・`W_real_is_positive_definite`・`W_real_is_positive_semidefinite`。
+  各補題は使う仮定だけを取る（`hpd` は【`(W_ℝ)^ax` は零でない】と【正値性】、`hWRsymm`・`hpsd` は【`P = W_ℝ` の不等式】だけ）。
   本文の `W` への当てはめは `PhysicalPartitionFunctionSandwich.lean` の `moment_log_convexity_physical`。
 - 人手の `W_ℝ = ϱ(W)` は `realMatrixOfRealEntries W hW.1`、`I_ℝ` は `(1 : Matrix (Conf M) (Conf M) ℝ)`（`def_real_identity_matrix`）、
   `(W^p)_ℝ` に渡す証明は `matrix_pow_hasRealEntries_tensorPow`、`(AB)_ℝ` に渡す証明は `matrix_mul_hasRealEntries_tensorPow` である。
@@ -436,7 +436,7 @@ theorem moment_odd_pos
 /-- 人手【`P = W_ℝ` の不等式】の 8 行: `(m_{a+b+1})^2 ≤ m_{2a+1}m_{2b+1}`。 -/
 theorem moment_sq_le_with_W_real
     (hWRsymm : (realMatrixOfRealEntries W hW.1).IsSymm)
-    (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)
+    (hpsd : ∀ u : Conf M → ℝ, 0 ≤ u ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ u)
     (x : Conf M → ℝ) (a b : ℕ) :
     momentWReal W hW x (a + b + 1) ^ 2
       ≤ momentWReal W hW x (2 * a + 1) * momentWReal W hW x (2 * b + 1) := by
@@ -449,7 +449,7 @@ theorem moment_sq_le_with_W_real
         rw [real_bilinear_value_between_two_powers W hW WR a b x]           -- 【二つの冪で挟んだ値】（`C_ℝ = W_ℝ`）
     _ ≤ (((WR ^ a) *ᵥ x) ⬝ᵥ WR *ᵥ ((WR ^ a) *ᵥ x))
           * (((WR ^ b) *ᵥ x) ⬝ᵥ WR *ᵥ ((WR ^ b) *ᵥ x)) :=
-        psd_cauchy_schwarz hWRsymm (psd_of_pd hpd) _ _                      -- `psd_cauchy_schwarz`（`P → W_ℝ`, `x → u^{(a)}`, `y → u^{(b)}`）
+        psd_cauchy_schwarz hWRsymm hpsd _ _                                  -- `psd_cauchy_schwarz`（`P → W_ℝ`, `x → u^{(a)}`, `y → u^{(b)}`。半正定値は `W_real_is_positive_semidefinite`）
     _ = (x ⬝ᵥ (WR ^ a * (WR * WR ^ a)) *ᵥ x) * (x ⬝ᵥ (WR ^ b * (WR * WR ^ b)) *ᵥ x) := by
         rw [real_bilinear_value_between_two_powers W hW WR a a x,
           real_bilinear_value_between_two_powers W hW WR b b x]             -- 【二つの冪で挟んだ値】を `(a,a)`, `(b,b)` で両因子へ同時に
@@ -488,11 +488,12 @@ theorem moment_sq_le_with_real_identity (x : Conf M → ℝ) (a b : ℕ) :
         rw [moment_index_two_mul_eq_add a, moment_index_two_mul_eq_add b]  -- 【添字の等式】の `2a = a + a` を右辺から左辺へ `(a → a)`, `(a → b)` で両因子へ
     _ = momentWReal W hW x (2 * a) * momentWReal W hW x (2 * b) := rfl      -- `m_k := x^⊤(W_ℝ)^kx` を両因子へ同時に
 
-/-- **仮定 `hW`・`hWRsymm`・`hpd` を持つ任意の `W` についての一般形**（人手 `moment_log_convexity`。本文の `W` の版は `moment_log_convexity_physical`）: 単位ベクトル `x`（`‖x‖ = 1`）について、すべての `k ≥ 0` で `m_k > 0`、
+/-- **仮定 `hW`・`hWRsymm`・`hpd`・`hpsd` を持つ任意の `W` についての一般形**（人手 `moment_log_convexity`。本文の `W` の版は `moment_log_convexity_physical`）: 単位ベクトル `x`（`‖x‖ = 1`）について、すべての `k ≥ 0` で `m_k > 0`、
 すべての `k ≥ 1` で `m_k^2 ≤ m_{k-1}m_{k+1}`（`m_k := x^⊤(W_ℝ)^kx`）。 -/
 theorem moment_log_convexity
     (hWRsymm : (realMatrixOfRealEntries W hW.1).IsSymm)
     (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)
+    (hpsd : ∀ u : Conf M → ℝ, 0 ≤ u ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ u)
     {x : Conf M → ℝ} (hx : vecNorm x = 1) :
     (∀ k : ℕ, 0 < momentWReal W hW x k)
       ∧ ∀ k : ℕ, 1 ≤ k →
@@ -558,7 +559,7 @@ theorem moment_log_convexity
       calc momentWReal W hW x k ^ 2
           = momentWReal W hW x (p + (p + 1) + 1) ^ 2 := by rw [hab]         -- 上の `(a + b) + 1 = k` を右辺から左辺へ
         _ ≤ momentWReal W hW x (2 * p + 1) * momentWReal W hW x (2 * (p + 1) + 1) :=
-            moment_sq_le_with_W_real W hW hWRsymm hpd x p (p + 1)           -- 【`P = W_ℝ` の不等式】
+            moment_sq_le_with_W_real W hW hWRsymm hpsd x p (p + 1)           -- 【`P = W_ℝ` の不等式】
         _ = momentWReal W hW x (k - 1) * momentWReal W hW x (2 * (p + 1) + 1) := by
             rw [h2a]                                                        -- 上の `2a + 1 = k − 1`
         _ = momentWReal W hW x (k - 1) * momentWReal W hW x (k + 1) := by

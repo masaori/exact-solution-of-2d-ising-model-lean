@@ -752,7 +752,9 @@ W
         math(String.raw`(B^*A)B`),
         " も正定値、",
         math(String.raw`K_2 > 0`),
-        " より ",
+        " と ",
+        ref("cosh_sinh_basic_properties"),
+        " の (3) より ",
         math(String.raw`(2s_2)^{M_{\mathrm{col}}/2} > 0`),
         " なので ",
         ref("positive_real_multiple_preserves_positive_definite"),
@@ -1408,7 +1410,7 @@ u^\top W_{\mathbb{R}} u
     origin: { path: "structured-latex/content/011_max_eigenvalue.ts", ordinal: 8 },
     title: { tex: String.raw`c(M_{\mathrm{col}}) := \sup_{\|x\|=1} x^\top W_{\mathbb{R}} x` },
     labels: ["def_rayleigh_sup"],
-    lean: ["Ising2D.rayleighSup", "Ising2D.rayleighSet", "Ising2D.rayleighSet_bddAbove", "Ising2D.rayleighSup_pos", "Ising2D.rayleighSup_physicalSymTransferR_eq"],
+    lean: ["Ising2D.rayleighSup", "Ising2D.rayleighSet", "Ising2D.rayleighSet_bddAbove", "Ising2D.rayleighSup_pos", "Ising2D.rayleighSup_physicalSymTransferR_eq", "Ising2D.rayleighSup_physicalSymTransferR_pos", "Ising2D.rayleighSet_physicalSymTransferR_pos"],
     statement: [
       paragraph([
         math(String.raw`d := 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
@@ -1687,7 +1689,7 @@ c(M_{\mathrm{col}})
     origin: { path: "structured-latex/content/011_max_eigenvalue.ts", ordinal: 9 },
     title: { tex: String.raw`\|W_{\mathbb{R}}x\| \leq c(M_{\mathrm{col}})\,\|x\|` },
     labels: ["rayleigh_bounds_operator_norm"],
-    lean: ["Ising2D.rayleigh_bounds_operator_norm", "Ising2D.vecNorm_mulVec_sq_eq_bilinear", "Ising2D.rayleigh_bounds_operator_norm_pow"],
+    lean: ["Ising2D.rayleigh_bounds_operator_norm", "Ising2D.vecNorm_mulVec_sq_eq_bilinear", "Ising2D.rayleigh_bounds_operator_norm_pow", "Ising2D.rayleigh_bounds_operator_norm_pow_physical"],
     statement: [
       paragraph([
         math(String.raw`d := 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),

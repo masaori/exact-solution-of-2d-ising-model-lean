@@ -5,8 +5,8 @@
 （ラベル **`epsilon_projector_properties`**・**`epsilon_projector_commutes_with_epsilon_commuting_matrix`**）
 
 具体版は `ClaimEpsilonProjectors.lean` の一般形 `epsProj M η = (1/2)(I + ηε)` の性質
-`epsProj_sq`・`epsProj_mul_epsProj_neg`・`epsProj_add_epsProj_neg` と、`ClaimEpsilonCommutes.lean` の
-`commute_epsProj_of_commute_epsilon` である（`P^{(+)}` はその `η = 1`）。ここではこの一般形の 4 本を、
+`epsProj_sq`・`epsProj_add_epsProj_neg` と、`ClaimEpsilonCommutes.lean` の
+`commute_epsProj_of_commute_epsilon` である（`P^{(+)}` はその `η = 1`）。ここではこの一般形の 3 本を、
 必要十分版 `NecSuf/Projector.lean` の対合から作る射影子 `invProj e = ⅟2 (1 + e)` を
 `R = Mat(2^{M_col}, ℂ)`、`e = ηε` に特殊化して導く。
 -/
@@ -45,14 +45,6 @@ theorem epsProj_sq_of_necSuf {η : ℂ} (hη : η * η = 1) :
     epsProj M η * epsProj M η = epsProj M η := by
   rw [epsProj_eq_invProj]
   exact NecSuf.invProj_sq (eta_smul_epsilon_sq hη)
-
-/-- 具体版 `epsProj_mul_epsProj_neg` の必要十分版 `NecSuf.invProj_mul_invProj_neg` からの導出。 -/
-theorem epsProj_mul_epsProj_neg_of_necSuf {η : ℂ} (hη : η * η = 1) :
-    epsProj M η * epsProj M (-η) = 0 := by
-  have h : epsProj M (-η) = NecSuf.invProj (-(η • epsilon M)) := by
-    rw [epsProj_eq_invProj, neg_smul]
-  rw [epsProj_eq_invProj, h]
-  exact NecSuf.invProj_mul_invProj_neg (eta_smul_epsilon_sq hη)
 
 /-- 具体版 `epsProj_add_epsProj_neg` の必要十分版 `NecSuf.invProj_add_invProj_neg` からの導出。 -/
 theorem epsProj_add_epsProj_neg_of_necSuf (η : ℂ) :

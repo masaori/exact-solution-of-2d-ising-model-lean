@@ -81,7 +81,6 @@ Ising2D.Conjugation.conj_mul_matrix
 Ising2D.Conjugation.conj_one_matrix
 Ising2D.Conjugation.inv_rev_mul_mul_matrix
 Ising2D.Conjugation.mulUnitOfChains
-Ising2D.Conjugation.mulUnitOfChains_eq_mul
 Ising2D.Conjugation.mul_mul_inv_rev_matrix
 Ising2D.Conjugation.units_mul_inv_rev_matrix
 Ising2D.IsDirectSumOverBinaryWordsMat
@@ -122,7 +121,6 @@ Ising2D.V_plus_eq_c_exp_sum_gamma_check_number_operator
 Ising2D.V_plus_exponential_form
 Ising2D.W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form
 Ising2D.W_has_positive_entries_physical
-Ising2D.W_real_is_positive_semidefinite
 Ising2D.absGamma2_thetaTilde_sq_pos
 Ising2D.acomm_Y_Y_clifford
 Ising2D.acomm_Z_Z_clifford
@@ -148,7 +146,6 @@ Ising2D.binaryWord_snoc_ne_of_ne_last
 Ising2D.boundaryG_eq_diagonal
 Ising2D.card_conf
 Ising2D.card_le_of_finset
-Ising2D.centralizer_is_scalar_abstract
 Ising2D.charPoly_factor_thetaTilde
 Ising2D.checkBigLambda_empty_le_checkBigLambda
 Ising2D.checkBigLambda_le_checkBigLambda_univ
@@ -226,7 +223,6 @@ Ising2D.epsProjPlus_mulVec_eq_self
 Ising2D.epsProjPlus_sq
 Ising2D.epsProj_add_epsProj_neg
 Ising2D.epsProj_mulVec_eq_self
-Ising2D.epsProj_mul_epsProj_neg
 Ising2D.epsProj_sq
 Ising2D.epsilonR_isSymm
 Ising2D.epsilonR_mulVec_physicalSymTransferR_of_mem
@@ -342,7 +338,6 @@ Ising2D.maxOfRealFamily_eq
 Ising2D.max_eigenvector_in_even_sector
 Ising2D.max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus
 Ising2D.maximum_value_of_real_family_is_unique
-Ising2D.moment_log_convexity_physical
 Ising2D.moving_one_factor_of_finite_product_to_the_end
 Ising2D.moving_one_factor_of_finite_product_to_the_end_two_first
 Ising2D.moving_one_factor_of_finite_product_to_the_end_two_second
@@ -385,7 +380,6 @@ Ising2D.riemann_sum_to_integral_indep_delta
 Ising2D.scalar_identity_commutes
 Ising2D.sgnC_one
 Ising2D.sgnC_zero
-Ising2D.sigmaX_eq_smul_Z_mul_Y
 Ising2D.sigmaZ_mul_sigmaZ_eq_diagonal
 Ising2D.sigmaZ_nextSite_of_last
 Ising2D.sin_thetaMu_eq_zero_iff
@@ -415,13 +409,7 @@ Ising2D.trace_of_scalar_multiple
 Ising2D.two_real_inclusion_sub_one
 Ising2D.vPlusDataOf_C
 Ising2D.vPlusDataOf_gam
-Ising2D.vecKron_apply
-Ising2D.vecKron_update_apply
-Ising2D.vecKron_update_smul
-Ising2D.vecKron_update_sum_smul
-Ising2D.vecKron_update_sum_smul_apply
 Ising2D.vecNormSq_single
-Ising2D.xString_succ_eq
 Ising2D.zero_mem_evenEigenvectors
 Ising2D.zyPrefixProduct
 Ising2D.zyPrefixProduct_eq_neg_i_pow_smul_xString

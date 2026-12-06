@@ -49,6 +49,7 @@ import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimFirstTransfer
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSecondTransferMatrixPauliForm
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZY
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimTensorCommutationFromAllSites
 
 namespace Ising2D
 
@@ -74,15 +75,34 @@ theorem epsilon_anticomm_of_single_site (y : Fin M → Matrix (Fin 2) (Fin 2) �
   rw [epsilon_eq_siteProd]
   linear_combination (norm := module) h
 
-/-- 原文 Step 1 の `ε σ^x_k = σ^x_k ε`。 -/
+/-- **人手 `epsilon_commutes_with_site_sigma_x`**: `ε σ^x_k = σ^x_k ε`。
+
+人手の 3 行の鎖と同じ順の `calc` である（人手の `M_col ∈ ℤ_{≥1}` は、`k : Fin M` があることから `M = n + 1`）。
+準備の「全ての `i` で `y_ix_i = x_iy_i`」は `hsite`: `i ≠ k` では人手の 4 行（`identity_matrix_mul`・`mul_identity_matrix`）、
+`i = k` では `y_kx_k = σ^xσ^x = x_ky_k`（両辺が同じ積）。 -/
 theorem epsilon_commute_sigmaX (k : Fin M) : Commute (epsilon M) (sigmaX k) := by
-  rw [epsilon_eq_siteProd, sigmaX, siteOp_apply, Commute, SemiconjBy,
-    ← siteProd_mul, ← siteProd_mul]
-  congr 1
-  funext i
-  by_cases h : i = k
-  · subst h; simp [Pi.mul_apply]
-  · simp [Pi.mul_apply, h]
+  obtain ⟨n, rfl⟩ : ∃ n, M = n + 1 := ⟨M - 1, by have := k.pos; omega⟩
+  have hsite : ∀ i, Function.update (1 : Fin (n + 1) → Matrix (Fin 2) (Fin 2) ℂ) k pauliX i * pauliX
+      = pauliX * Function.update (1 : Fin (n + 1) → Matrix (Fin 2) (Fin 2) ℂ) k pauliX i := by
+    intro i
+    by_cases hik : i = k
+    · rw [hik, Function.update_self]                    -- `y_kx_k = σ^xσ^x = x_ky_k`
+    · rw [Function.update_of_ne hik, Pi.one_apply]
+      calc (1 : Matrix (Fin 2) (Fin 2) ℂ) * pauliX
+          = pauliX := identity_matrix_mul pauliX       -- `identity_matrix_is_left_unit_of_mat_mult`
+        _ = pauliX * (1 : Matrix (Fin 2) (Fin 2) ℂ) := (mul_identity_matrix pauliX).symm
+                                                        -- `identity_matrix_is_right_unit_of_mat_mult`
+  calc epsilon (n + 1) * sigmaX k
+      = siteProd (n + 1) (fun _ => pauliX)
+          * siteProd (n + 1) (Function.update (1 : Fin (n + 1) → Matrix (Fin 2) (Fin 2) ℂ) k pauliX) := by
+        rw [global_spin_flip_kronecker_form, sigmaX, siteOp_apply]
+                                                        -- `global_spin_flip_kronecker_form` と `def_site_pauli_matrices`
+    _ = siteProd (n + 1) (Function.update (1 : Fin (n + 1) → Matrix (Fin 2) (Fin 2) ℂ) k pauliX)
+          * siteProd (n + 1) (fun _ => pauliX) :=
+        siteProd_commute_of_sitewise_commute _ _ hsite  -- `tensor_commutation_from_all_sites`（`X → ε`, `Y → σ_k^x`）
+    _ = sigmaX k * epsilon (n + 1) := by
+        rw [global_spin_flip_kronecker_form, sigmaX, siteOp_apply]
+                                                        -- `def_site_pauli_matrices` と `global_spin_flip_kronecker_form`
 
 /-- 原文 Step 1 の `ε σ^z_k = -σ^z_k ε`。 -/
 theorem epsilon_anticomm_sigmaZ (k : Fin M) :
@@ -164,9 +184,8 @@ theorem epsilon_commute_sum_sigmaX (M : ℕ) :
   Commute.sum_right _ _ _ fun m _ => epsilon_commute_sigmaX m
 
 /-- 人手 Step 3 の `ε exp(K_1 D) = exp(K_1 D) ε`（右辺の式 `V1PauliForm` について）。 -/
-theorem epsilon_commute_V1PauliForm (K1 : ℂ) : Commute (epsilon M) (V1PauliForm M K1) := by
-  rw [V1PauliForm, matExp]
-  exact ((epsilon_commute_sum_sigmaZ_sigmaZ M).smul_right K1).exp_right
+theorem epsilon_commute_V1PauliForm (K1 : ℂ) : Commute (epsilon M) (V1PauliForm M K1) :=
+  ((epsilon_commute_sum_sigmaZ_sigmaZ M).smul_right K1).exp_right  -- `exp(K_1D)` の `D` と `ε` の可換（`epsilon_commutes_with_bond_sum`）を `K_1` 倍して指数へ
 
 /-- 人手 Step 2 の `ε (2s_2)^{M/2}exp(R) = (2s_2)^{M/2}exp(R) ε`（右辺の式 `V2PauliForm` について）。 -/
 theorem epsilon_commute_V2PauliForm (s2 : ℝ) (K2star : ℂ) :

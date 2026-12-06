@@ -944,11 +944,10 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.one_eq_sum_E` | `I = Σ_P E_PP` | `<centralizer_is_scalar>` Step 2 |
 | `Ising2D.scalar_identity_commutes` | `[c·I, A] = O`（`Mat(n, ℂ)`、交換子は `matComm`） | `<scalar_identity_commutes>` |
 | `Ising2D.centralizer_is_scalar` | 全元と可換な元はスカラー | `<centralizer_is_scalar>` |
-| `Ising2D.centralizer_is_scalar_abstract` | 同上（抽象テンソル冪側） | 同上（移送の例） |
 | `Ising2D.matExp_hasSum` | `exp(X) = ∑_k (k!)^{-1}X^k`（Frobenius ノルムでの級数の和） | `def_exp` |
 | `Ising2D.Conjugation.conj_mul_matrix` | 共役写像は乗法的（`(Matrix (Fin n) (Fin n) ℂ)ˣ` の単元 `B`、人手の乗法性の鎖の 9 行と 1 対 1 の `calc`。`Mat(2^M, ℂ)` の場合の具体版は `ClaimTensorPowConjugationIsRingHom.lean` の `conj_mul_tensorPow`（`B^{-1}` を行列 `Binv` と `B^{-1}B = I` の仮定で受け、`T_B` を開いた形の 6 段）） | `<conjugation_is_ring_homomorphism>` 乗法性 |
 | `Ising2D.Conjugation.conj_one_matrix` | 共役写像は単位的（人手の単位性の鎖の 3 行。`Mat(2^M, ℂ)` の場合の具体版は `conj_one_tensorPow`（`BB^{-1} = I` の仮定で受ける 2 段）） | `<conjugation_is_ring_homomorphism>` 単位性 |
-| `Ising2D.Conjugation.mul_mul_inv_rev_matrix` / `inv_rev_mul_mul_matrix` / `mulUnitOfChains` / `units_mul_inv_rev_matrix` | `(GH)(H^{-1}G^{-1}) = I`・`(H^{-1}G^{-1})(GH) = I`（各 5 行）、2 本から組んだ単元（`GH` は正則。`mulUnitOfChains_eq_mul` で `G * H` と同じ）、`(GH)^{-1} = H^{-1}G^{-1}`（5 行。値が `GH` のどの単元についても） | `<conjugation_is_ring_homomorphism>` 合成則の準備 |
+| `Ising2D.Conjugation.mul_mul_inv_rev_matrix` / `inv_rev_mul_mul_matrix` / `mulUnitOfChains` / `units_mul_inv_rev_matrix` | `(GH)(H^{-1}G^{-1}) = I`・`(H^{-1}G^{-1})(GH) = I`（各 5 行）、2 本から組んだ単元（`GH` は正則）、`(GH)^{-1} = H^{-1}G^{-1}`（5 行。値が `GH` のどの単元についても） | `<conjugation_is_ring_homomorphism>` 合成則の準備 |
 | `Ising2D.Conjugation.conj_comp_matrix` / `conj_comp_matrix_of_chains` | `(T_G ∘ T_H)(X) = T_{GH}(X)`（人手の合成則の鎖の 8 行。`T_{GH}` は値が `GH` の単元の共役、2 本の鎖から組んだ単元で述べたものが `_of_chains`） | `<conjugation_is_ring_homomorphism>` 合成則 |
 | `Ising2D.Conjugation.matrix_conj_*` | 一般の環の版を `Matrix.inv` の記法で述べた版（人手と 1 対 1 ではない。1 対 1 は上の `conj_*_matrix`） | 原文の記法に寄せた版 |
 | `Ising2D.acomm` / `Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm` | 反交換子 `[a, b]₊ = a b + b a`（任意の環）と、`Mat(n, ℂ)` の `[a b, c] = a [b,c]₊ - [a,c]₊ b` | `<commutator_via_anticommutators>` |
@@ -1221,7 +1220,7 @@ Step 2。結論は正しい）、根拠の欠落（章 011 の `c_±(M)` の `su
 | 箇所 | 問題 | 対応 |
 | --- | --- | --- |
 | `parts/002_線型空間の一般論/000_theorem_...`（`<tensor_basis>`） | 「各元が基底」「添字 `m` の二重使用」 | 本文側を修正済み（`structured-latex/content/002_linear_space_general.ts` の `tensor_basis` の変換の記録） |
-| `parts/004_転送行列/000_definition_...`（`<def_transfer_matrix_symbols>`） | `ε = (√-1)^M Z_1 Y_1 + ⋯ + Z_M Y_M` の `+` は**積の誤り**（`M = 2` で反例） | `Ising2D/PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean` 冒頭に記載。`Z_mul_Y_same`（`Z_m Y_m = -√-1 σ^x_m`）と `xString_succ_eq` が積であることの根拠 |
+| `parts/004_転送行列/000_definition_...`（`<def_transfer_matrix_symbols>`） | `ε = (√-1)^M Z_1 Y_1 + ⋯ + Z_M Y_M` の `+` は**積の誤り**（`M = 2` で反例） | `Ising2D/PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean` 冒頭に記載。`Z_mul_Y_same`（`Z_m Y_m = -√-1 σ^x_m`）と `epsilon_eq_i_pow_smul_zyPrefixProduct`（`ε = (√-1)^M Q_M`、`Q_M` は `Z_m Y_m` を左から掛けた積 `zyPrefixProduct`）が積であることの根拠 |
 | `parts/006_ZとYの反交換関係/000_claim_...`（`<anticommutator_of_Z_and_Y>`） | `[Z_μ, Y_ν]₊`, `[Y_μ, Y_ν]₊` の証明が TODO のまま | Lean 側で 3 式とも証明済み（`Ising2D/EigenvalueProblem/ReductionToATheta/ClaimAnticommutatorZY.lean`） |
 | `parts/004_転送行列/001_claim_Z_mとY_mは線型独立.typ` | 形式化時点で証明が「TODO: 証明略」のままだった（その後、別経路の人手証明が追記されている）。また線型独立性は**族**の性質なのに集合 `{Z_1,…,Y_M}` で述べている | Lean 側で証明済み（`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean`）。族の形（`ZY_linearIndependent`）と集合の形（`ZYSet_linearIndepOn`）の両方を用意 |
 | `parts/007_hatZとhatYの反交換関係/000_claim_...`（`<anticommutator_of_hat_Z_and_hat_Y>`） | `[hat(Z), hat(Y)]₊` と `[hat(Y), hat(Y)]₊` を「同様」として省略（原文自身が省略と明記） | Lean 側で 4 式とも証明済み（`Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimAnticommutatorHatZHatY.lean`） |
@@ -1271,9 +1270,8 @@ Step 2。結論は正しい）、根拠の欠落（章 011 の `c_±(M)` の `su
   3. ~~`V_1` を `Z, Y, ε` で表す表式（`V1_in_Z_Y_epsilon`）と、`V_2` を `Z, Y` で表す表式
      （`V2_in_Z_Y`）~~ **形式化済み**。前者は `Ising2D/PartitionFunction/ProjectionAndJordanWigner/ClaimV1InZYEpsilon.lean`、後者は
      `Ising2D/PartitionFunction/ProjectionAndJordanWigner/ClaimV2InZY.lean`（いずれも `def_transfer_matrix` の `V_1, V_2` についての主張）。
-  4. `ε = (√-1)^M Z_1 Y_1 ⋯ Z_M Y_M`（積）の完全形。
-     現状は再帰形 `xString_succ_eq` まで。順序つき積（`List.prod` / `Finset.noncommProd`）の
-     整備が要る
+  4. ~~`ε = (√-1)^M Z_1 Y_1 ⋯ Z_M Y_M`（積）の完全形~~ **形式化済み**。
+     `epsilon_eq_i_pow_smul_zyPrefixProduct`（積は左からの接頭積 `zyPrefixProduct` で表す）
 - **mathlib に無いことが分かっているもの**
   - ~~`Real.arccosh`（自前定義が必要）~~ **これは誤りだった（2026-07-27 に訂正）**。
     現行 mathlib（v4.32.1）には `Real.arcosh`（`arccosh` ではない綴り）が同じ定義式で存在する。

@@ -334,8 +334,12 @@ theorem halfK1D_eq_half_smul_K1D (K1 : ℝ) :
 /-- 人手 `def_transfer_matrix_square_root` の `B = V_1^{1/2} = exp(½K_1D)` を、`½K_1D` の形で書いたもの。 -/
 theorem physicalV1halfC_eq_matExp_half (K1 : ℝ) :
     physicalV1halfC M K1
-      = matExp (((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m))) := by
-  rw [physicalV1halfC, V1PauliForm, halfK1D_eq_half_smul_K1D]
+      = matExp (((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m))) :=
+  calc physicalV1halfC M K1
+      = matExp (((K1 / 2 : ℝ) : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) := rfl
+                                                                                 -- `def_transfer_matrix_square_root` の `B := exp(½K_1D)`
+    _ = matExp (((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m))) := by
+        rw [halfK1D_eq_half_smul_K1D]                                           -- 指数の `(K_1/2)D = ½(K_1D)`
 
 /-- 人手 Step 2: `½K_1D` の成分はすべて実数（Step 1 の `K_1D` の成分の実性と
 `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（主張の行数・列数 `m, n → d`, `c → ½`, `B → K_1D`））。 -/
@@ -506,32 +510,27 @@ theorem rayleighSup_physicalSymTransferR_eq (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2)
 /-- **人手 `W_real_is_symmetric` の 4 行の鎖と単射性**:
 `((W_ℝ)_kl)_ℂ = W_kl = (W^⊤)_kl = W_lk = ((W_ℝ)_lk)_ℂ` に `inclusion_rr_to_cc_is_injective`（`a → (W_ℝ)_kl`, `b → (W_ℝ)_lk`）を当てる。 -/
 theorem W_real_entry_symm (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (k l : Conf M) :
-    realMatrixOfRealEntries (physicalSymTransferC M K1 K2) (physicalSymTransferC_hasRealEntries K1 hK2) k l
-      = realMatrixOfRealEntries (physicalSymTransferC M K1 K2) (physicalSymTransferC_hasRealEntries K1 hK2) l k :=
+    physicalSymTransferR M K1 K2 k l = physicalSymTransferR M K1 K2 l k :=
   inclusion_rr_to_cc_is_injective <|
-    calc ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-            (physicalSymTransferC_hasRealEntries K1 hK2) k l : ℝ) : ℂ)
+    calc ((physicalSymTransferR M K1 K2 k l : ℝ) : ℂ)
         = physicalSymTransferC M K1 K2 k l :=
-          ofReal_realMatrixOfRealEntries_apply _ _ k l                           -- `def_W_real`
+          ofReal_physicalSymTransferR_apply K1 hK2 k l                           -- `def_W_real`
       _ = (physicalSymTransferC M K1 K2)ᵀ k l := by
           rw [physicalSymTransferC_transpose K1 hK2]                             -- `W^⊤ = W`（`W_is_real_symmetric_positive_definite`）
       _ = physicalSymTransferC M K1 K2 l k := Matrix.transpose_apply _ _ _       -- `def_matrix_transpose`
-      _ = ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-            (physicalSymTransferC_hasRealEntries K1 hK2) l k : ℝ) : ℂ) :=
-          (ofReal_realMatrixOfRealEntries_apply _ _ l k).symm                    -- `def_W_real`
+      _ = ((physicalSymTransferR M K1 K2 l k : ℝ) : ℂ) :=
+          (ofReal_physicalSymTransferR_apply K1 hK2 l k).symm                    -- `def_W_real`
 
 /-- **人手 `W_real_is_symmetric`**: `W_ℝ` は対称（`def_real_symmetric_matrix`。Lean の `Matrix.IsSymm` は `W_ℝ^⊤ = W_ℝ`、
 成分では `(W_ℝ)_lk = (W_ℝ)_kl`）。`k, l` は任意なので、上の鎖を各 `k, l` に当てる。 -/
 theorem W_real_is_symmetric (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-      (physicalSymTransferC_hasRealEntries K1 hK2)).IsSymm :=
+    (physicalSymTransferR M K1 K2).IsSymm :=
   Matrix.IsSymm.ext fun k l => W_real_entry_symm K1 hK2 l k
 
-/-- 人手 `W_real_is_symmetric` を、実成分で組んだ `physicalSymTransferR` で読む（`physicalSymTransferR_eq_realMatrixOfRealEntries`）。 -/
+/-- 人手 `W_real_is_symmetric`（`PhysicalEvenSectorBridge.lean` が使う名前）。 -/
 theorem physicalSymTransferR_isSymm (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    (physicalSymTransferR M K1 K2).IsSymm := by
-  rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
-  exact W_real_is_symmetric K1 hK2
+    (physicalSymTransferR M K1 K2).IsSymm :=
+  W_real_is_symmetric K1 hK2
 
 /-! ## Step 3: 具体的な `W` は正定値 -/
 
@@ -629,9 +628,30 @@ theorem physicalSymTransferR_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Co
 /-- **人手 `W_real_is_positive_semidefinite`**: すべての `u` で `u^⊤W_ℝu ≥ 0`（`W_ℝ := ϱ(W)`）。
 人手の `u ≠ 0` の側（`W_real_is_positive_definite`）と `u = 0` の 5 行の鎖は `psd_of_pd`（`ClaimOperatorBound.lean`）の 2 つの場合である。 -/
 theorem W_real_is_positive_semidefinite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (u : Conf M → ℝ) :
-    0 ≤ u ⬝ᵥ realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-      (physicalSymTransferC_hasRealEntries K1 hK2) *ᵥ u :=
-  psd_of_pd (W_real_is_positive_definite K1 hK2) u
+    0 ≤ u ⬝ᵥ physicalSymTransferR M K1 K2 *ᵥ u :=
+  psd_of_pd (physicalSymTransferR_posDef K1 hK2) u
+
+/-- **人手 `def_rayleigh_sup` の `c(M_col) ∈ ℝ_{>0}` を本文の `W_ℝ` について**: `rayleighSup_pos` に
+`W_real_is_positive_definite`（`physicalSymTransferR_posDef`）を渡したもの。 -/
+theorem rayleighSup_physicalSymTransferR_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
+    0 < rayleighSup (physicalSymTransferR M K1 K2) :=
+  rayleighSup_pos (physicalSymTransferR_posDef K1 hK2)
+
+/-- **人手 `def_rayleigh_sup` の `𝓡 ⊆ ℝ_{>0}` を本文の `W_ℝ` について**: `‖x‖ = 1` なら `x ≠ 0`（`unit_norm_vector_is_nonzero`）、
+よって `x^⊤W_ℝx > 0`（`W_real_is_positive_definite`）。 -/
+theorem rayleighSet_physicalSymTransferR_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ)
+    (hx : vecNorm x = 1) : 0 < x ⬝ᵥ physicalSymTransferR M K1 K2 *ᵥ x :=
+  physicalSymTransferR_posDef K1 hK2 x (ne_zero_of_unit_norm hx)
+
+/-- **人手 `rayleigh_bounds_operator_norm` を本文の `W_ℝ` について**（冪の主張 `‖(W_ℝ)^kx‖ ≤ c(M_col)^k‖x‖`）:
+一般形 `rayleigh_bounds_operator_norm_pow` に、人手が引く `W_real_is_symmetric`・`W_real_is_positive_semidefinite` と
+`c ∈ ℝ_{>0}`（`def_rayleigh_sup`、`rayleighSup_physicalSymTransferR_pos`）を渡す。 -/
+theorem rayleigh_bounds_operator_norm_pow_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (k : ℕ)
+    (x : Conf M → ℝ) :
+    vecNorm (physicalSymTransferR M K1 K2 ^ k *ᵥ x)
+      ≤ rayleighSup (physicalSymTransferR M K1 K2) ^ k * vecNorm x :=
+  rayleigh_bounds_operator_norm_pow (W_real_is_symmetric K1 hK2) (W_real_is_positive_semidefinite K1 hK2)
+    (rayleighSup_physicalSymTransferR_pos K1 hK2) k x
 
 /-! ## 可逆性: `B ∈ R^×`、`BV_2 ∈ R^×`、`W ∈ R^×`
 
@@ -722,17 +742,52 @@ theorem partition_function_eq_sum_diag_W_real_pow {K1 K2 : ℝ} (hK1 : 0 < K1) (
           (physicalSymTransferC_hasRealEntries K1 hK2)) ^ Nrow) k k : ℝ) : ℂ) :=
         trace_of_W_power_via_W_real K1 hK2 Nrow                               -- `trace_of_W_power_via_W_real`（`q → N_row`）
 
+/-- **人手 `moment_log_convexity`** を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの:
+単位ベクトル `x` について、すべての `k ≥ 0` で `m_k > 0`、すべての `k ≥ 1` で `m_k^2 ≤ m_{k-1}m_{k+1}`（`m_k := x^⊤(W_ℝ)^kx`）。
+一般形 `moment_log_convexity` に、人手が引く `W_real_is_symmetric`・`W_real_is_positive_definite`・`W_real_is_positive_semidefinite` を渡す
+（前と後の二つは `W_ℝ = ϱ(W)`（`physicalSymTransferR_eq_realMatrixOfRealEntries`）で `ϱ(W)` の形に読む）。 -/
+theorem moment_log_convexity_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {x : Conf M → ℝ}
+    (hx : vecNorm x = 1) :
+    (∀ k : ℕ, 0 < momentWReal (physicalSymTransferC M K1 K2)
+        (physicalSymTransferC_isRealSymmetric K1 hK2) x k)
+      ∧ ∀ k : ℕ, 1 ≤ k →
+          momentWReal (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2) x k ^ 2
+            ≤ momentWReal (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2) x (k - 1)
+              * momentWReal (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2) x (k + 1) := by
+  have hsymm : (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+      (physicalSymTransferC_hasRealEntries K1 hK2)).IsSymm := by
+    rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
+    exact W_real_is_symmetric K1 hK2                                            -- `W_real_is_symmetric`
+  have hpsd : ∀ u : Conf M → ℝ, 0 ≤ u ⬝ᵥ realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+      (physicalSymTransferC_hasRealEntries K1 hK2) *ᵥ u := by
+    rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
+    exact W_real_is_positive_semidefinite K1 hK2                                -- `W_real_is_positive_semidefinite`
+  exact moment_log_convexity (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2)
+    hsymm (W_real_is_positive_definite K1 hK2) hpsd hx
+
 /-- **人手 `trace_power_upper_bound`（本文の具体的な `W` について）**: `n ≥ 1` について
 `Σ_k ((W_ℝ)^n)_kk ≤ 2^{M_col} c(M_col)^n`（`W_ℝ := ϱ(W)`、`def_W_real`）。一般の `W` の具体版 `trace_power_upper_bound` に、
-`W_is_real_symmetric_positive_definite`（実対称性、`physicalSymTransferC_isRealSymmetric`）と、`rayleigh_bounds_operator_norm` が要る
-`W_real_is_symmetric`・`W_real_is_positive_definite` を渡す。 -/
+`W_is_real_symmetric_positive_definite`（実対称性、`physicalSymTransferC_isRealSymmetric`）と、人手が引く `rayleigh_bounds_operator_norm`
+（`rayleigh_bounds_operator_norm_pow_physical`）と `c ∈ ℝ_{>0}`（`def_rayleigh_sup`）を渡す
+（後の二つは `W_ℝ = ϱ(W)`（`physicalSymTransferR_eq_realMatrixOfRealEntries`）で `ϱ(W)` の形に読む）。 -/
 theorem trace_power_upper_bound_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {n : ℕ} (hn : 1 ≤ n) :
     ∑ k, ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
         (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n) k k
       ≤ 2 ^ M * rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n :=
-  trace_power_upper_bound (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2)
-    (W_real_is_symmetric K1 hK2) (W_real_is_positive_definite K1 hK2) hn
+          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n := by
+  have hop : ∀ (a : ℕ) (x : Conf M → ℝ),
+      vecNorm (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+          (physicalSymTransferC_hasRealEntries K1 hK2) ^ a *ᵥ x)
+        ≤ rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ a * vecNorm x := by
+    rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
+    exact rayleigh_bounds_operator_norm_pow_physical K1 hK2                     -- `rayleigh_bounds_operator_norm`
+  have hcpos : 0 < rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+      (physicalSymTransferC_hasRealEntries K1 hK2)) := by
+    rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
+    exact rayleighSup_physicalSymTransferR_pos K1 hK2                           -- `def_rayleigh_sup` の `c ∈ ℝ_{>0}`
+  exact trace_power_upper_bound (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2)
+    hop hcpos hn
 
 /-- **人手 `trace_power_sandwich`（本文の具体的な `W` について）**: `n ≥ 1` について
 `c(M_col)^n ≤ Σ_k ((W_ℝ)^n)_kk ≤ 2^{M_col} c(M_col)^n`（`W_ℝ := ϱ(W)`、`def_W_real`）。
@@ -749,10 +804,18 @@ theorem trace_power_sandwich_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {n : 
   have hcard : 1 ≤ Fintype.card (Conf M) := by
     rw [card_conf_nat]
     exact power_of_two_in_integers_is_at_least_one M
+  have hcpos : 0 < rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+      (physicalSymTransferC_hasRealEntries K1 hK2)) := by
+    rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
+    exact rayleighSup_physicalSymTransferR_pos K1 hK2                           -- `def_rayleigh_sup` の `c ∈ ℝ_{>0}`
+  have hR : ∀ x : Conf M → ℝ, vecNorm x = 1 → 0 < x ⬝ᵥ realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+      (physicalSymTransferC_hasRealEntries K1 hK2) *ᵥ x := by
+    rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
+    exact rayleighSet_physicalSymTransferR_pos K1 hK2                           -- `def_rayleigh_sup` の `𝓡 ⊆ ℝ_{>0}`
   exact ⟨rayleighSup_pow_le_trace_of_power (physicalSymTransferC M K1 K2)
       (physicalSymTransferC_isRealSymmetric K1 hK2)
-      (W_real_is_symmetric K1 hK2) (W_real_is_positive_definite K1 hK2) hcard hn,
-    trace_power_upper_bound_physical K1 hK2 hn⟩
+      (fun _ hx => moment_log_convexity_physical K1 hK2 hx) hcpos hR hcard hn, -- `moment_log_convexity`
+    trace_power_upper_bound_physical K1 hK2 hn⟩                                 -- `trace_power_upper_bound`
 
 /-- **人手 `partition_function_sandwich`（具体的な `Z(K_1,K_2)` と具体的な `W` について）**:
 `c(M_col)^{N_row} ≤ Z(K_1,K_2) ≤ 2^{M_col} c(M_col)^{N_row}`（`ℝ` の順序）、`c(M_col) := sup{x^⊤W_ℝx | ‖x‖ = 1}`。
@@ -777,18 +840,5 @@ theorem partition_function_sandwich_physical {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
   · calc partitionFunction Nrow M K1 K2
         = ∑ k, (WR ^ Nrow) k k := hZT                                              -- 準備
       _ ≤ 2 ^ M * rayleighSup WR ^ Nrow := h.2                                     -- `trace_power_sandwich`（`n → N_row`）の右の不等式
-
-/-- **人手 `moment_log_convexity`** を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの:
-単位ベクトル `x` について、すべての `k ≥ 0` で `m_k > 0`、すべての `k ≥ 1` で `m_k^2 ≤ m_{k-1}m_{k+1}`（`m_k := x^⊤(W_ℝ)^kx`）。 -/
-theorem moment_log_convexity_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {x : Conf M → ℝ}
-    (hx : vecNorm x = 1) :
-    (∀ k : ℕ, 0 < momentWReal (physicalSymTransferC M K1 K2)
-        (physicalSymTransferC_isRealSymmetric K1 hK2) x k)
-      ∧ ∀ k : ℕ, 1 ≤ k →
-          momentWReal (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2) x k ^ 2
-            ≤ momentWReal (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2) x (k - 1)
-              * momentWReal (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2) x (k + 1) :=
-  moment_log_convexity (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2)
-    (W_real_is_symmetric K1 hK2) (W_real_is_positive_definite K1 hK2) hx
 
 end Ising2D

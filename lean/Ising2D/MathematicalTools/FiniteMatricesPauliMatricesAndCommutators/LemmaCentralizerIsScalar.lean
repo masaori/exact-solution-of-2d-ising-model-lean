@@ -29,9 +29,6 @@
 必要十分版は `Ising2D/NecSuf/ScalarCentral.lean` の `Ising2D.NecSuf.centralizer_is_scalar_semiring`
 （係数は任意の半環）と `centralizer_is_scalar_commSemiring`（係数が可換な場合）。具体版がその特殊化として
 得られることは導出 `LemmaCentralizerIsScalarFromNecSuf.lean` だけが述べ、本ファイルは必要十分版を import しない。
-
-なお、下の `centralizer_is_scalar_abstract` の「abstract」は**抽象テンソル冪表現
-`AbstractTensorPow M` の側で述べた**という意味であり、上記の意味での「必要十分版」ではない。
 -/
 import Mathlib.Data.Matrix.Basis
 import Ising2D.Representation
@@ -143,19 +140,5 @@ theorem centralizer_is_scalar {M : ℕ} (W : TensorPow M)
         Finset.sum_congr rfl fun P _ => by rw [hdiag P K₀]
     _ = W K₀ K₀ • ∑ P : Conf M, E P P := (Finset.smul_sum ..).symm
     _ = W K₀ K₀ • (1 : TensorPow M) := by rw [← one_eq_sum_E]
-
-/-- 同じ主張を抽象テンソル冪表現 `AbstractTensorPow M` 側で述べたもの。
-`tensorPowAlgEquiv` による移送で得られる（表現の橋渡しが実際に働くことの確認）。 -/
-theorem centralizer_is_scalar_abstract {M : ℕ} (W : AbstractTensorPow M)
-    (h : ∀ x : AbstractTensorPow M, W * x = x * W) :
-    ∃ c : ℂ, W = c • (1 : AbstractTensorPow M) := by
-  set e := tensorPowAlgEquiv M with he
-  obtain ⟨c, hc⟩ := centralizer_is_scalar (e W) fun y => by
-    have := h (e.symm y)
-    have h' := congrArg e this
-    simpa using h'
-  refine ⟨c, ?_⟩
-  have : e.symm (e W) = e.symm (c • (1 : TensorPow M)) := congrArg e.symm hc
-  simpa using this
 
 end Ising2D

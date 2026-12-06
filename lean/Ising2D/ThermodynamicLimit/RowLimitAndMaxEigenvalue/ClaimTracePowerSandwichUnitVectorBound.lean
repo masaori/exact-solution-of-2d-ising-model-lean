@@ -41,7 +41,7 @@
 
 - 人手の `W ∈ Mat(d,ℂ)` は Lean の `W : TensorPow M`（添字 `Conf M`。本文の `𝓘_M`。和の主張は `𝓘_M` の上の和へ当てた `ClaimFiniteSumsOverMultiIndices.lean` の補題で引く）である。`ClaimTracePowerUpperBound.lean`・
   `ClaimMomentLogConvexity.lean` と同じく一般の `W` で述べ、人手が引く主張を仮定に置く: `hW` は `W_is_real_symmetric_positive_definite` の実対称性、
-  `hWRsymm`・`hpd` は `moment_log_convexity` が要る `W_real_is_symmetric`・`W_real_is_positive_definite`。
+  `hmlc` は `moment_log_convexity` の結論（本文の `W` では `moment_log_convexity_physical`）。
 - 人手の `W_ℝ = ϱ(W)` は `realMatrixOfRealEntries W hW.1`、`m_k := x^⊤(W_ℝ)^kx` は `momentWReal`、`e_q` は `Pi.single q 1`、
   `T := Σ_k ((W_ℝ)^n)_kk` は `∑ k, (W_ℝ ^ n) k k` である。`‖·‖` は `vecNorm`（`def_matrix_norm` の `K = ℝ`）。
 - 人手【`(W_ℝ)^n` の成分の評価】の準備の「`g`（`h`）以外の各項へ 0 を当てる」行は `Finset.sum_congr` で各項を `if _ = g then _ else 0` に書き、
@@ -221,10 +221,12 @@ theorem power_one_of_W_real : realMatrixOfRealEntries W hW.1 ^ 1 = realMatrixOfR
         realMatrixOfRealEntries_congr_tensorPow (identity_matrix_mul_tensorPow W) _ _ -- `identity_matrix_is_left_unit_of_mat_mult` の `IW = W`
     _ = realMatrixOfRealEntries W hW.1 := rfl                               -- `def_W_real`（`W_ℝ := ϱ(W)`）
 
-variable (hWRsymm : (realMatrixOfRealEntries W hW.1).IsSymm)
-  (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)
+variable (hmlc : ∀ x : Conf M → ℝ, vecNorm x = 1 →
+    (∀ k : ℕ, 0 < momentWReal W hW x k)
+      ∧ ∀ k : ℕ, 1 ≤ k →
+          momentWReal W hW x k ^ 2 ≤ momentWReal W hW x (k - 1) * momentWReal W hW x (k + 1))
 
-include hWRsymm hpd
+include hmlc
 
 /-- 人手【`(W_ℝ)^n` の半正定値性】: すべての `z ∈ ℝ^d` で `z^⊤(W_ℝ)^nz ≥ 0`。 -/
 theorem power_of_W_real_is_positive_semidefinite (n : ℕ) (z : Conf M → ℝ) :
@@ -260,7 +262,7 @@ theorem power_of_W_real_is_positive_semidefinite (n : ℕ) (z : Conf M → ℝ) 
     have hw1 : vecNorm w = 1 :=
       norm_of_inverse_norm_multiple_is_one hj0 w fun i => rfl               -- 上の 15 行
     have hwpos : w ⬝ᵥ P *ᵥ w > 0 :=
-      (moment_log_convexity W hW hWRsymm hpd hw1).1 n                       -- `moment_log_convexity` の正値性（`x → w`, `k → n`）
+      (hmlc w hw1).1 n                       -- `moment_log_convexity` の正値性（`x → w`, `k → n`）
     have hpos : z ⬝ᵥ P *ᵥ z > 0 :=
       calc z ⬝ᵥ P *ᵥ z
           = ∑ i, ∑ j, z i * P i j * z j :=
@@ -297,7 +299,7 @@ theorem power_of_W_real_entry_bound (n : ℕ) (x : Conf M → ℝ) (k l : Conf M
       0 ≤ x l ^ 2 * P k k - 2 * x k * P k l * x l + x k ^ 2 * P l l :=
     calc (0 : ℝ)
         ≤ v ⬝ᵥ P *ᵥ v :=
-          power_of_W_real_is_positive_semidefinite W hW hWRsymm hpd n v     -- 【`(W_ℝ)^n` の半正定値性】（`z → v`）
+          power_of_W_real_is_positive_semidefinite W hW hmlc n v     -- 【`(W_ℝ)^n` の半正定値性】（`z → v`）
       _ = ∑ i, ∑ j, v i * P i j * v j :=
           dotProduct_mulVec_eq_real_bilinear_value v v P                    -- `def_real_bilinear_value`
       _ = ∑ i, ∑ j, (x l * ek i - x k * el i) * P i j * (x l * ek j - x k * el j) := rfl
@@ -324,7 +326,7 @@ theorem power_of_W_real_entry_bound (n : ℕ) (x : Conf M → ℝ) (k l : Conf M
                                                                             -- `ℝ` の乗法の交換律と同類項の加法
   linarith                                                                  -- 移項
 
-omit hWRsymm hpd in
+omit hmlc in
 /-- 人手【単位ベクトルでの評価】の `Σ_k x_k^2 = 1`（4 行）。 -/
 theorem sum_sq_of_unit_vector {x : Conf M → ℝ} (hx : vecNorm x = 1) : ∑ k, x k ^ 2 = 1 :=
   calc ∑ k, x k ^ 2
@@ -333,7 +335,7 @@ theorem sum_sq_of_unit_vector {x : Conf M → ℝ} (hx : vecNorm x = 1) : ∑ k,
     _ = (1 : ℝ) ^ 2 := by rw [hx]                                           -- `‖x‖ = 1`
     _ = 1 := power_of_real_one_is_one 2                                     -- `power_of_real_one_is_one`（`m → 2`）
 
-omit hWRsymm hpd in
+omit hmlc in
 /-- 人手【単位ベクトルでの評価】の `m_0 = 1`（準備の 3 行と主の 8 行）。 -/
 theorem moment_zero_eq_one {x : Conf M → ℝ} (hx : vecNorm x = 1) : momentWReal W hW x 0 = 1 := by
   set I : Matrix (Conf M) (Conf M) ℝ := 1 with hI
@@ -361,7 +363,7 @@ theorem moment_zero_eq_one {x : Conf M → ℝ} (hx : vecNorm x = 1) : momentWRe
     _ = ∑ k, x k ^ 2 := by simp only [square_of_real_number_is_product]     -- `square_of_real_number_is_product`（`r → x_k`）を右辺から左辺へ、各項へ同時に
     _ = 1 := sum_sq_of_unit_vector hx                                       -- 上の式変形
 
-omit hWRsymm hpd in
+omit hmlc in
 /-- 人手【単位ベクトルでの評価】の `m_1 = x^⊤W_ℝx`（2 行）。 -/
 theorem moment_one_eq (x : Conf M → ℝ) :
     momentWReal W hW x 1 = x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x :=
@@ -373,7 +375,7 @@ theorem moment_one_eq (x : Conf M → ℝ) :
 /-- 人手【単位ベクトルでの評価】の `k ≥ 1` で `m_k ≥ m_1m_{k-1}`（`k` についての帰納法）。 -/
 theorem moment_ge_moment_one_mul_prev {x : Conf M → ℝ} (hx : vecNorm x = 1) :
     ∀ k : ℕ, 1 ≤ k → momentWReal W hW x k ≥ momentWReal W hW x 1 * momentWReal W hW x (k - 1) := by
-  have hlc := moment_log_convexity W hW hWRsymm hpd hx                      -- `moment_log_convexity`
+  have hlc := hmlc x hx                      -- `moment_log_convexity`
   intro k hk
   induction k, hk using Nat.le_induction with
   | base =>                                                                 -- `k = 1`: `m_1 = m_1·1 = m_1m_0`
@@ -403,7 +405,7 @@ theorem moment_ge_moment_one_mul_prev {x : Conf M → ℝ} (hx : vecNorm x = 1) 
 /-- 人手【単位ベクトルでの評価】の `p ≥ 0` で `m_p ≥ m_1^p`（`p` についての帰納法）。 -/
 theorem moment_ge_moment_one_pow {x : Conf M → ℝ} (hx : vecNorm x = 1) :
     ∀ p : ℕ, momentWReal W hW x p ≥ momentWReal W hW x 1 ^ p := by
-  have hm1 : momentWReal W hW x 1 > 0 := (moment_log_convexity W hW hWRsymm hpd hx).1 1
+  have hm1 : momentWReal W hW x 1 > 0 := (hmlc x hx).1 1
   intro p
   induction p with
   | zero =>                                                                 -- `p = 0`: `m_0 = 1 = m_1^0`（`def_power_of_real_number`）
@@ -411,7 +413,7 @@ theorem moment_ge_moment_one_pow {x : Conf M → ℝ} (hx : vecNorm x = 1) :
   | succ p ih =>
       calc momentWReal W hW x (p + 1)
           ≥ momentWReal W hW x 1 * momentWReal W hW x (p + 1 - 1) :=
-            moment_ge_moment_one_mul_prev W hW hWRsymm hpd hx (p + 1) (Nat.le_add_left 1 p)
+            moment_ge_moment_one_mul_prev W hW hmlc hx (p + 1) (Nat.le_add_left 1 p)
                                                                             -- 上の `m_k ≥ m_1m_{k-1}`（`k → p+1`）
         _ = momentWReal W hW x 1 * momentWReal W hW x p := by
             rw [Nat.add_sub_cancel]                                         -- `ℤ` で `(p+1)−1 = p`
@@ -438,7 +440,7 @@ theorem moment_le_trace_of_power {x : Conf M → ℝ} (hx : vecNorm x = 1) (n : 
         mul_le_mul_of_nonneg_left
           (finite_sum_over_multi_indices_of_real_numbers_is_monotone _ _ fun k =>
             finite_sum_over_multi_indices_of_real_numbers_is_monotone _ _ fun l =>
-              power_of_W_real_entry_bound W hW hWRsymm hpd n x k l)
+              power_of_W_real_entry_bound W hW hmlc n x k l)
           (by norm_num)                                                     -- 【`(W_ℝ)^n` の成分の評価】を組 `(k,l)` ごとの項へ同時に、項ごとの不等式の有限和と `2^{-1} > 0` 倍
     _ = 2⁻¹ * (∑ k, ∑ l, x l ^ 2 * P k k + ∑ k, ∑ l, x k ^ 2 * P l l) := by
         rw [← finite_sum_over_multi_indices_of_real_sums]
@@ -464,10 +466,10 @@ theorem real_bilinear_value_pow_le_trace_of_power {x : Conf M → ℝ} (hx : vec
       ≤ ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k :=
   calc (x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x) ^ n
       = momentWReal W hW x 1 ^ n := by rw [moment_one_eq W hW x]            -- 上の `m_1 = x^⊤W_ℝx`
-    _ ≤ momentWReal W hW x n := moment_ge_moment_one_pow W hW hWRsymm hpd hx n
+    _ ≤ momentWReal W hW x n := moment_ge_moment_one_pow W hW hmlc hx n
                                                                             -- 上の `m_p ≥ m_1^p`（`p → n`）
     _ ≤ ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k :=
-        moment_le_trace_of_power W hW hWRsymm hpd hx n                      -- 上の式変形
+        moment_le_trace_of_power W hW hmlc hx n                      -- 上の式変形
 
 end General
 

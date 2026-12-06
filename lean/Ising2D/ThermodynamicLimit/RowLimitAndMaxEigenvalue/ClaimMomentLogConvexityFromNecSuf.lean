@@ -29,7 +29,7 @@ theorem momentWReal_eq_necSuf_moment (W : TensorPow M) (hW : MatrixIsRealSymmetr
   rw [mulVecLin_pow_apply, matBilin_one_apply]
   rfl
 
-/-- **人手 `moment_log_convexity` を必要十分版から得たもの**（具体版 `moment_log_convexity` と同じ型）。 -/
+/-- **人手 `moment_log_convexity` を必要十分版から得たもの**（具体版 `moment_log_convexity` と同じ結論。具体版は本文どおり半正定値性も仮定に取るが、ここでは正定値性から従うので取らない）。 -/
 theorem moment_log_convexity_of_necSuf (W : TensorPow M) (hW : MatrixIsRealSymmetric W)
     (hWRsymm : (realMatrixOfRealEntries W hW.1).IsSymm)
     (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)

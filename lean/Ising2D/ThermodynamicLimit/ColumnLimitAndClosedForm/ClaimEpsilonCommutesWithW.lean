@@ -37,7 +37,8 @@ variable {M : ℕ}
 theorem epsilon_commute_physicalSymTransferC (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
     Commute (epsilon M) (physicalSymTransferC M K1 K2) := by
   have hS : epsilon M * physicalV1halfC M K1 = physicalV1halfC M K1 * epsilon M :=
-    (epsilon_commute_V1PauliForm _).eq                                          -- 準備の `εS = Sε`
+    Commute.eq (a := epsilon M) (b := physicalV1halfC M K1)
+      (epsilon_commute_V1PauliForm _)                                           -- 準備の `εS = Sε`（`S = exp(½K_1D)` に `epsilon_commutes_with_bond_sum`・`commuting_with_scalar_multiple`・`commuting_matrix_commutes_with_exp`）
   have hV : epsilon M * V2 M K2 = V2 M K2 * epsilon M := (epsilon_commute_V2 hK2).eq -- 準備の `εV_2 = V_2ε`
   show epsilon M * physicalSymTransferC M K1 K2 = physicalSymTransferC M K1 K2 * epsilon M
   calc epsilon M * physicalSymTransferC M K1 K2

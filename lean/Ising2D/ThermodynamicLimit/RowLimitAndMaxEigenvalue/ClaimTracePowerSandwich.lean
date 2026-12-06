@@ -16,7 +16,7 @@
 
 | 人手 | Lean |
 | --- | --- |
-| 準備の `c ∈ ℝ_{>0}`・`𝓡 ⊆ ℝ_{>0}`（`def_rayleigh_sup`） | `rayleighSup_pos`・`hpd`（`DefinitionRayleighSup.lean`） |
+| 準備の `c ∈ ℝ_{>0}`・`𝓡 ⊆ ℝ_{>0}`（`def_rayleigh_sup`） | 仮定 `hcpos`・`hR`（本文の `W` では `rayleighSup_physicalSymTransferR_pos`・`rayleighSet_physicalSymTransferR_pos`） |
 | 【冪の実数の行列】〜【単位ベクトルでの評価】 | `ClaimTracePowerSandwichUnitVectorBound.lean` |
 | 【正の実数の冪の比較】`p = 1` | `power_comparison_of_positive_reals` の帰納法の初段（(a) は `r^1 = r^0r = r`・`s^1 = s`、(b) は 1 段） |
 | 同じ段の (a) の `r^{p+1} < s^{p+1}` の 4 行と `r^{p+1} > 0` | 同じ定理の帰納法の一歩の `calc` の 4 段と `mul_pos` |
@@ -29,8 +29,8 @@
 | 主張（上からの評価 `trace_power_upper_bound` と合わせる） | `trace_power_sandwich_physical` |
 
 - 人手の `W ∈ Mat(d,ℂ)` は Lean の `W : TensorPow M`（添字 `Conf M`。`d = 2_ℤ^M` に当たるのは `ℕ` の等式 `card_conf_nat`、`d ∈ ℤ_{≥1}` は人手 `power_of_two_in_integers_is_at_least_one`）である。兄弟の具体版と同じく一般の `W` で述べ、
-  人手が引く主張を仮定に置く: `hW` は `W_is_real_symmetric_positive_definite` の実対称性、`hWRsymm`・`hpd` は
-  `W_real_is_symmetric`・`W_real_is_positive_definite`。本文の `W` への当てはめは `PhysicalPartitionFunctionSandwich.lean` の
+  人手が引く主張を仮定に置く: `hW` は `W_is_real_symmetric_positive_definite` の実対称性、`hmlc` は `moment_log_convexity`、
+  `hcpos`・`hR` は `def_rayleigh_sup` の `c ∈ ℝ_{>0}`・`𝓡 ⊆ ℝ_{>0}`。本文の `W` への当てはめは `PhysicalPartitionFunctionSandwich.lean` の
   `trace_power_sandwich_physical`。行列の大きさの正値性は、本文の `power_of_two_in_integers_is_at_least_one` から渡す。
 - 人手の `W_ℝ = ϱ(W)` は `realMatrixOfRealEntries W hW.1`、`c := c(M_col)` は `rayleighSup W_ℝ`、`𝓡` は `rayleighSet W_ℝ`、
   `T := Σ_k ((W_ℝ)^n)_kk` は `∑ k, (W_ℝ ^ n) k k` である。
@@ -110,10 +110,12 @@ theorem pow_pred_pos_of_pos {c : ℝ} (hc : 0 < c) {n : ℕ} (hn : 1 ≤ n) : 0 
 section General
 
 variable (W : TensorPow M) (hW : MatrixIsRealSymmetric W)
-  (hWRsymm : (realMatrixOfRealEntries W hW.1).IsSymm)
-  (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)
+  (hmlc : ∀ x : Conf M → ℝ, vecNorm x = 1 →
+    (∀ k : ℕ, 0 < momentWReal W hW x k)
+      ∧ ∀ k : ℕ, 1 ≤ k →
+          momentWReal W hW x k ^ 2 ≤ momentWReal W hW x (k - 1) * momentWReal W hW x (k + 1))
 
-include hWRsymm hpd
+include hmlc
 
 /-- 人手【上限への移行】の冒頭: `‖e_1‖ = 1` の `e_1` に【単位ベクトルでの評価】を当てて `T ≥ m_n > 0`
 （`m_n` は `x = e_1` のもの。`m_n > 0` は `moment_log_convexity` の正値性）。 -/
@@ -121,13 +123,15 @@ theorem trace_of_power_pos (n : ℕ) : 0 < ∑ k, (realMatrixOfRealEntries W hW.
   set e : Conf M → ℝ := Pi.single (fun _ => 0) 1
   have he : vecNorm e = 1 := norm_of_standard_basis_vector _               -- `‖e_1‖ = 1`
   calc (0 : ℝ)
-      < momentWReal W hW e n := (moment_log_convexity W hW hWRsymm hpd he).1 n
+      < momentWReal W hW e n := (hmlc e he).1 n
                                                                             -- `moment_log_convexity` の `m_k > 0`（`k → n`）
     _ ≤ ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k :=
-        moment_le_trace_of_power W hW hWRsymm hpd he n                      -- 【単位ベクトルでの評価】の `m_n ≤ T`
+        moment_le_trace_of_power W hW hmlc he n                      -- 【単位ベクトルでの評価】の `m_n ≤ T`
 
 /-- **人手【上限への移行】**: `n ≥ 1` について `c^n ≤ T`（`c := c(M_col)`、`T := Σ_k ((W_ℝ)^n)_kk`）を背理法で示す。 -/
-theorem rayleighSup_pow_le_trace_of_power (hcard : 1 ≤ Fintype.card (Conf M))
+theorem rayleighSup_pow_le_trace_of_power (hcpos : 0 < rayleighSup (realMatrixOfRealEntries W hW.1))
+    (hR : ∀ x : Conf M → ℝ, vecNorm x = 1 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)
+    (hcard : 1 ≤ Fintype.card (Conf M))
     {n : ℕ} (hn : 1 ≤ n) :
     rayleighSup (realMatrixOfRealEntries W hW.1) ^ n
       ≤ ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k := by
@@ -135,8 +139,8 @@ theorem rayleighSup_pow_le_trace_of_power (hcard : 1 ≤ Fintype.card (Conf M))
   set WR := realMatrixOfRealEntries W hW.1 with hWR
   set c := rayleighSup WR with hcdef
   set T := ∑ k, (WR ^ n) k k with hT
-  have hc : 0 < c := rayleighSup_pos hpd                                    -- `c ∈ ℝ_{>0}`（`def_rayleigh_sup`）
-  have hTpos : 0 < T := trace_of_power_pos W hW hWRsymm hpd n               -- `T ≥ m_n > 0`
+  have hc : 0 < c := hcpos                                                  -- `c ∈ ℝ_{>0}`（`def_rayleigh_sup`）
+  have hTpos : 0 < T := trace_of_power_pos W hW hmlc n               -- `T ≥ m_n > 0`
   by_contra hcon
   have hgt : T < c ^ n := lt_of_not_ge hcon                                 -- `c^n > T` と仮定する
   have hcn1 : 0 < c ^ (n - 1) := pow_pred_pos_of_pos hc hn                  -- `c^{n-1} > 0`
@@ -163,13 +167,13 @@ theorem rayleighSup_pow_le_trace_of_power (hcard : 1 ≤ Fintype.card (Conf M))
   have hrpos : 0 < r := by rw [hr]; linarith                                -- `r = c − δ > 0`
   obtain ⟨t, ⟨x, hx1, rfl⟩, hrt⟩ :=
     exists_lt_of_lt_csSup (rayleighSet_nonempty WR) hrc                     -- `r < c = sup 𝓡` で、上限は最小の上界なので `r` は `𝓡` の上界でない
-  have htpos : 0 < x ⬝ᵥ WR *ᵥ x := hpd x (ne_zero_of_unit_norm hx1)         -- `t ∈ 𝓡 ⊆ ℝ_{>0}`
+  have htpos : 0 < x ⬝ᵥ WR *ᵥ x := hR x hx1                                 -- `t ∈ 𝓡 ⊆ ℝ_{>0}`（`def_rayleigh_sup`）
   have hcomp_t := power_comparison_of_positive_reals hrpos htpos hrt hn
   have hcomp_c := power_comparison_of_positive_reals hrpos hc hrc hn
   have hTT : T > T :=
     calc T
         ≥ (x ⬝ᵥ WR *ᵥ x) ^ n :=
-          real_bilinear_value_pow_le_trace_of_power W hW hWRsymm hpd hx1 n  -- 【単位ベクトルでの評価】の `(x^⊤W_ℝx)^n ≤ T`
+          real_bilinear_value_pow_le_trace_of_power W hW hmlc hx1 n  -- 【単位ベクトルでの評価】の `(x^⊤W_ℝx)^n ≤ T`
       _ > r ^ n := hcomp_t.1.2                                              -- 【正の実数の冪の比較】(a)（`r → r, s → t, p → n`）
       _ ≥ c ^ n - (n : ℝ) * c ^ (n - 1) * (c - r) := by
           have := hcomp_c.2; linarith                                       -- 【正の実数の冪の比較】(b)（`r → r, s → c, p → n`）の移項

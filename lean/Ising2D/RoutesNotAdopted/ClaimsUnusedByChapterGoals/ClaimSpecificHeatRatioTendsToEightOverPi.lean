@@ -22,7 +22,7 @@ open scoped Topology
 `d²f/dK² ≥ (8/π)log(1/|κ(K)|) - 45`。`K → K_c` で `|κ(K)| → 0` なので右辺は `+∞` に発散する。 -/
 theorem fSecond_ge {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
     (8 / Real.pi) * Real.log (1 / |kappaK K|) - 45 ≤ deriv (deriv fFun) K := by
-  have h := (specific_heat_log_divergence hK hKc).2.2
+  have h := (specific_heat_log_divergence hK hKc).2.2.2.2.2
   linarith [(abs_le.1 h).1]
 
 /-- `K → K_c`（`K ≠ K_c`）のとき `log(1/|K-K_c|) → +∞`。 -/

@@ -1634,6 +1634,7 @@ i_m := \begin{cases} 1 & (\mu(m) = +1) \\ 2 & (\mu(m) = -1) \end{cases}
     kind: "claim",
     title: { tex: String.raw`f_I \text{ の第 } \nu(I) \text{ 成分は } 1` },
     labels: ["config_basis_vector_own_component"],
+    lean: ["Ising2D.basisVec_apply_self"],
     statement: [
       paragraph([
         ref("def_end_iso"),
@@ -3218,7 +3219,7 @@ A
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 5 },
     title: { text: "第二の転送行列のパウリ行列表示の前係数" },
     labels: ["def_second_transfer_matrix_prefactor"],
-    lean: ["Ising2D.secondTransferPrefactor"],
+    lean: ["Ising2D.secondTransferPrefactor", "Ising2D.secondTransferPrefactor_base_pos"],
     statement: [
       paragraph([
         ref("def_partition_function_2d_ising"),

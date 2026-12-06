@@ -260,7 +260,6 @@ targets=(
   Ising2D.NecSuf.centralizer_is_scalar_commSemiring
   Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm
   Ising2D.centralizer_is_scalar
-  Ising2D.centralizer_is_scalar_abstract
   Ising2D.matrix_centralizer_is_scalar_of_necSuf
   Ising2D.centralizer_is_scalar_of_necSuf
   Ising2D.E_mul_E_of_necSuf
@@ -312,7 +311,6 @@ targets=(
   Ising2D.Z_eq_xString_mul
   Ising2D.Y_eq_xString_mul
   Ising2D.Z_mul_Y_same
-  Ising2D.xString_succ_eq
   Ising2D.sigmaXPrefixProduct_eq_xString
   Ising2D.epsilon_eq_siteProd_pauliX_by_induction
   Ising2D.epsilon_mul_self
@@ -668,7 +666,6 @@ targets=(
   Ising2D.Conjugation.mul_mul_inv_rev_matrix
   Ising2D.Conjugation.inv_rev_mul_mul_matrix
   Ising2D.Conjugation.mulUnitOfChains
-  Ising2D.Conjugation.mulUnitOfChains_eq_mul
   Ising2D.Conjugation.units_mul_inv_rev_matrix
   Ising2D.Conjugation.conj_comp_matrix
   Ising2D.Conjugation.conj_comp_matrix_of_chains
@@ -911,7 +908,6 @@ targets=(
   Ising2D.NecSuf.smul_mem_negatedVectors
   Ising2D.NecSuf.negatedSubmodule
   Ising2D.epsProj_sq
-  Ising2D.epsProj_mul_epsProj_neg
   Ising2D.epsProj_add_epsProj_neg
   Ising2D.epsProj_mulVec_mem
   Ising2D.epsProj_mulVec_eq_self
@@ -927,7 +923,6 @@ targets=(
   Ising2D.commute_epsProj_of_commute_epsilon
   Ising2D.epsProj_eq_invProj
   Ising2D.epsProj_sq_of_necSuf
-  Ising2D.epsProj_mul_epsProj_neg_of_necSuf
   Ising2D.epsProj_add_epsProj_neg_of_necSuf
   Ising2D.commute_epsProj_of_commute_epsilon_of_necSuf
   Ising2D.sandwich_mul_epsProjPlus_eq_of_necSuf

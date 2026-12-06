@@ -35,10 +35,11 @@
 * 中間目標「1 因子の `exp` をサイト演算子の `exp` にする」→ `exp_smul_sigmaX`。
   人手の「冪の等式 `(σ^x_m)^p = I⊠⋯⊠(σ^x)^p⊠⋯⊠I` を指数級数の部分和へ適用し、成分ごとの極限を取る」を、
   冪の等式 `siteOp_pow`、部分和の像（連続線型写像 `siteOp m` による級数の像 `HasSum.mapL`）、
-  極限の一意性（`HasSum.unique`）の 3 段で書く。
+  極限の一意性（`HasSum.unique`）の 3 段で書く。成分ごとの収束は `exp_of_diagonal_matrix` の極限の段 `matrix_hasSum_entry`。
 * 中間目標「積にまとめる」→ `exp_smul_sum_sigmaX`。
   互いに可換な `K_2^* σ^x_m` の有限和の指数関数が積になること（`theorem_exp_product` の繰り返し適用）は
-  `Matrix.exp_sum_of_commute`、直前の中間目標の全因子への同時適用は `Finset.noncommProd_congr`、
+  `Matrix.exp_sum_of_commute`（互いに可換であることは `commute_smul_sigmaX` で、人手どおり `kronecker_product_rule` (1) から示す）、
+  直前の中間目標の全因子への同時適用は `Finset.noncommProd_congr`、
   クロネッカー積の積の規則でまとめる段は `noncommProd_siteOp`。
 * 中間目標「結論」→ `second_transfer_matrix_pauli_form`。
   `two_by_two_transfer_identity` の全因子への同時適用、多重線型性でスカラーを前へ出す段
@@ -57,6 +58,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
 
 namespace Ising2D
 
@@ -77,14 +79,16 @@ theorem rpow_half_pow (x : ℝ) (hx : 0 ≤ x) (M : ℕ) :
   congr 1
   ring
 
+/-- **人手 `def_second_transfer_matrix_prefactor` の「`K_2>0` と `cosh_sinh_basic_properties` より `2 sinh 2K_2 > 0`」。** -/
+theorem secondTransferPrefactor_base_pos {K2 : ℝ} (h : 0 < K2) : 0 < 2 * Real.sinh (2 * K2) := by
+  have : 0 < Real.sinh (2 * K2) := real_sinh_pos_of_pos (by linarith)  -- `cosh_sinh_basic_properties` (3)（`x → 2K_2`）
+  linarith
+
 /-- 人手の前係数の定義は、`V2PauliForm` / `V2H2Form` の中で使う実冪 `(2 s_2)^{M/2}` に等しい
-（`K_2 > 0` のとき）。 -/
+（`K_2 > 0` のとき。底の正値性は `def_second_transfer_matrix_prefactor` の主張 `secondTransferPrefactor_base_pos`）。 -/
 theorem secondTransferPrefactor_eq_rpow {K2 : ℝ} (h : 0 < K2) (M : ℕ) :
     secondTransferPrefactor M K2 = (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) := by
-  have hs2 : (0 : ℝ) ≤ 2 * Real.sinh (2 * K2) := by
-    have : 0 < Real.sinh (2 * K2) := real_sinh_pos_of_pos (by linarith)
-    linarith
-  rw [secondTransferPrefactor, rpow_half_pow _ hs2]
+  rw [secondTransferPrefactor, rpow_half_pow _ (secondTransferPrefactor_base_pos h).le]
 
 /-! ## パウリ行列表示の右辺 -/
 
@@ -157,7 +161,8 @@ theorem exp_smul_sigmaX (t : ℂ) (m : Fin M) :
       (siteOp m (exp (t • pauliX))) := by
     refine Pi.hasSum.mpr fun s => Pi.hasSum.mpr fun u => ?_
     simp only [siteOp_apply, siteProd_update_apply]
-    exact ((Pi.hasSum.mp ((Pi.hasSum.mp h0) (s m))) (u m)).mul_left _
+    -- 成分ごとの収束（`exp_of_diagonal_matrix` の極限の段 `matrix_hasSum_entry`）に定数を掛ける
+    exact (matrix_hasSum_entry h0 (s m) (u m)).mul_left _
   -- 極限の一意性
   open scoped Matrix.Norms.Operator in
   have hR := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) (t • sigmaX m)
@@ -199,11 +204,35 @@ theorem noncommProd_siteOp (B : Matrix (Fin 2) (Fin 2) ℂ)
   funext i
   simp
 
-/-- 異なるサイトの `t σ^x_m` は互いに可換。 -/
+/-- 人手の「相異なる `m ≠ m'` について `σ_m^x` と `σ_{m'}^x` は可換である（`kronecker_product_rule` (1) より、積はどちらの順でも
+「第 `m` 因子と第 `m'` 因子が `σ^x`、他が `I`」になる）」を、スカラー倍 `t σ^x_m` について述べたもの。 -/
 theorem commute_smul_sigmaX (t : ℂ) {a b : Fin M} (hab : a ≠ b) :
-    Commute (t • sigmaX a) (t • sigmaX b) :=
-  ((siteOp_mul_comm hab pauliX pauliX : sigmaX a * sigmaX b = sigmaX b * sigmaX a)
-    |> fun h => (show Commute (sigmaX a) (sigmaX b) from h)).smul_left t |>.smul_right t
+    Commute (t • sigmaX a) (t • sigmaX b) := by
+  have h : sigmaX a * sigmaX b = sigmaX b * sigmaX a :=
+    calc sigmaX a * sigmaX b
+        = siteProd M (Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) a pauliX)
+            * siteProd M (Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) b pauliX) := rfl
+                                                              -- `def_site_pauli_matrices`
+      _ = siteProd M (Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) a pauliX
+            * Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) b pauliX) :=
+          (siteProd_mul M _ _).symm                           -- `kronecker_product_rule` (1)
+      _ = siteProd M (Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) b pauliX
+            * Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) a pauliX) := by
+          -- どちらの順でも、第 `a` 因子と第 `b` 因子が `σ^x`、他が `I`
+          congr 1
+          funext i
+          simp only [Pi.mul_apply]
+          by_cases ha : i = a
+          · rw [ha, Function.update_self, Function.update_of_ne hab, Pi.one_apply, mul_one, one_mul]
+          · by_cases hb : i = b
+            · rw [hb, Function.update_self, Function.update_of_ne (Ne.symm hab), Pi.one_apply,
+                mul_one, one_mul]
+            · rw [Function.update_of_ne ha, Function.update_of_ne hb]
+      _ = siteProd M (Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) b pauliX)
+            * siteProd M (Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) a pauliX) :=
+          siteProd_mul M _ _                                  -- `kronecker_product_rule` (1)
+      _ = sigmaX b * sigmaX a := rfl                          -- `def_site_pauli_matrices`
+  exact ((show Commute (sigmaX a) (sigmaX b) from h).smul_left t).smul_right t
 
 /-- **人手の中間目標**: `exp(t ∑_m σ^x_m) = exp(t σ^x) ⊠ ⋯ ⊠ exp(t σ^x)`（`t = K_2^*`）。 -/
 theorem exp_smul_sum_sigmaX (t : ℂ) :

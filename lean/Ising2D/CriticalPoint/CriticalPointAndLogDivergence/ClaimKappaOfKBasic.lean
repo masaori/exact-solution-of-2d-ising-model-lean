@@ -202,7 +202,7 @@ theorem kappaK_Kc : kappaK Kc = 0 := by
     rw [sinh_two_Kc]; norm_num
   have hcrit := critical_point_iff_kappa_zero Kc_pos Kc_pos
   -- 鎖を逆にたどる: `s_1 s_2 = 1 ⟹ κ = 0`（`critical_point_iff_kappa_zero` の (1) ⟹ (3)）
-  have hκ : kappaP (isoParam Kc Kc_pos) = 0 := hcrit.2.1 (hcrit.1.1 h1)
+  have hκ : kappaP (isoParam Kc Kc_pos) = 0 := hcrit.2.1.1 (hcrit.1.1 h1)
   -- `κ = κ(K_c)`（`isotropic_kappa_equals_kappa_of_K`）
   rw [← kappaP_isoParam Kc Kc_pos]
   exact hκ
@@ -216,7 +216,7 @@ theorem kappaK_eq_zero_iff {K : ℝ} (hK : 0 < K) : kappaK K = 0 ↔ K = Kc := b
     -- `κ(K) = 0 ⟹ κ = 0`（`isotropic_kappa_equals_kappa_of_K`。左の `κ` は `def_kappa` のもの）
     have hκ : kappaP (isoParam K hK) = 0 := by rw [kappaP_isoParam]; exact h
     have hcrit := critical_point_iff_kappa_zero hK hK
-    have h1 : Real.sinh (2 * K) * Real.sinh (2 * K) = 1 := hcrit.1.2 (hcrit.2.2 hκ)
+    have h1 : Real.sinh (2 * K) * Real.sinh (2 * K) = 1 := hcrit.1.2 (hcrit.2.1.2 hκ)
     have hs : 0 < Real.sinh (2 * K) := real_sinh_pos_of_pos (by linarith)
     have h3 : Real.sinh (2 * K) = 1 := by nlinarith [h1, hs]
     have h4 : Real.sinh (2 * K) = Real.sinh (2 * Kc) := by rw [h3, sinh_two_Kc]
