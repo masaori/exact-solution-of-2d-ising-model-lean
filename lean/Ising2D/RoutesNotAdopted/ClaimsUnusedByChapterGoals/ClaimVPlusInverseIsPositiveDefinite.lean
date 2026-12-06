@@ -21,6 +21,20 @@ section VPlusInverse
 
 variable {M : ℕ}
 
+/-- ノートの証明だけが使う補助: `star K_1 = K_1` を満たす係数の `S_1^{(+)} = iK_1H_1^{(+)}` はエルミート。
+本文 `iH_is_real_symmetric` の実対称性 `S1plus_isRealSymmetric`（係数 `(K_1).re`）に `real_symmetric_isHermitian_tensorPow` を当てる。 -/
+theorem S1plus_isHermitian {K1 : ℂ} (hK1 : star K1 = K1) :
+    ((Complex.I * K1) • H1plus M).IsHermitian := by
+  rw [← real_coefficient_of_star_eq hK1]
+  exact real_symmetric_isHermitian_tensorPow _ (S1plus_isRealSymmetric K1.re)
+
+/-- ノートの証明だけが使う補助: `star K_2^* = K_2^*` を満たす係数の `S_2 = iK_2^*H_2` はエルミート。
+本文 `iH_is_real_symmetric` の実対称性 `S2_isRealSymmetric`（係数 `(K_2^*).re`）に `real_symmetric_isHermitian_tensorPow` を当てる。 -/
+theorem S2_isHermitian {K2star : ℂ} (hK2 : star K2star = K2star) :
+    ((Complex.I * K2star) • H2 M).IsHermitian := by
+  rw [← real_coefficient_of_star_eq hK2]
+  exact real_symmetric_isHermitian_tensorPow _ (S2_isRealSymmetric K2star.re)
+
 /-- **原文 `V_plus_inverse_is_positive_definite`**:
 `(V^{(+)})^{-1}` も正定値（本文の定義の正定値 `IsPositiveDefiniteTensorPow`）。
 

@@ -798,9 +798,7 @@ targets=(
   Ising2D.S1_isHermitian
   Ising2D.S1_transpose
   Ising2D.S1plus_isHermitian
-  Ising2D.S1plus_transpose
   Ising2D.S2_isHermitian
-  Ising2D.S2_transpose
   Ising2D.S2_isRealSymmetric
   Ising2D.S1plus_isRealSymmetric
   Ising2D.S2_isHermitian_by_anticommutation
@@ -2338,8 +2336,6 @@ targets=(
   "Ising2D.NecSuf.pow_succ_transpose_apply'"
   "Ising2D.NecSuf.pow_entries_mem_and_transpose_eq'"
   Ising2D.NecSuf.hermitian_of_star_fixed_symmetric_entries
-  Ising2D.S2_isHermitian_of_real_symmetric
-  Ising2D.S1plus_isHermitian_of_real_symmetric
   Ising2D.real_coefficient_of_star_eq
   Ising2D.epsilon_hasRealEntries
   Ising2D.neg_I_mul_I
