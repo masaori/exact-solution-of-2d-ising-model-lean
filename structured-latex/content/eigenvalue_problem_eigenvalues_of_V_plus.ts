@@ -2586,7 +2586,7 @@ X\,\check{n}_\nu
 \quad \left(R_\mu^{(1)} = \check{n}_\mu,\ R_\mu^{(0)} = I - \check{n}_\mu\right)`,
     },
     labels: ["trace_of_check_number_operator_product"],
-    lean: ["Ising2D.CheckFermiSetup.trace_projFactorProd", "Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft", "Ising2D.CheckFermiSetup.trace_nOpProd", "Ising2D.CheckFermi.trace_rFactor_prod"],
+    lean: ["Ising2D.CheckFermiSetup.trace_projFactorProd", "Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft", "Ising2D.CheckFermi.trace_rFactor_prod"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \check{\mathcal{M}}`),

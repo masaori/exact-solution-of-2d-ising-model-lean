@@ -21,10 +21,10 @@ import Mathlib.Data.Complex.Basic
 
 namespace Ising2D
 
-/-- 本文にブロックの無い補助（複素数の逆数の定義式）: `z ≠ 0` のとき `z z^{-1} = 1_ℂ`（`z ∈ ℂ`）。 -/
+/-- 本文 `multiplicative_group_of_cc` の逆元 `z^{-1}` の性質を述べる補助: `z ≠ 0` のとき `z z^{-1} = 1_ℂ`（`z ∈ ℂ`）。 -/
 theorem complex_mul_inv_cancel (z : ℂ) (hz : z ≠ 0) : z * z⁻¹ = 1 := mul_inv_cancel₀ hz
 
-/-- 本文にブロックの無い補助（複素数の逆数の定義式）: `z ≠ 0` のとき `z^{-1} z = 1_ℂ`（`z ∈ ℂ`）。 -/
+/-- 本文 `multiplicative_group_of_cc` の逆元 `z^{-1}` の性質を述べる補助: `z ≠ 0` のとき `z^{-1} z = 1_ℂ`（`z ∈ ℂ`）。 -/
 theorem complex_inv_mul_cancel (z : ℂ) (hz : z ≠ 0) : z⁻¹ * z = 1 := inv_mul_cancel₀ hz
 
 end Ising2D

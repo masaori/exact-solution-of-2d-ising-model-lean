@@ -69,7 +69,7 @@ theorem realMatrix_fin_one_apply {n : ℕ} :
       ∀ s t : Fin n, s ≠ t → (1 : Matrix (Fin n) (Fin n) ℝ) s t = 0 :=
   ⟨fun _ => Matrix.one_apply_eq _, fun _ _ h => Matrix.one_apply_ne h⟩  -- mathlib の単位行列の成分
 
-/-- 本文にブロックの無い補助（行列の冪の定義式と Lean の冪の一致）（`K = ℝ`、添字が `Fin` の場合）: `P^0 = I`、`P^{m+1} = P^m P`（mathlib の冪 `npowRec` の定義を開く）。 -/
+/-- 本文 `def_exp` (1) の行列の冪の定義 `A^0 := I`・`A^{m+1} := A^m A` と Lean の冪の一致を述べる補助（`K = ℝ`、添字が `Fin` の場合）: `P^0 = I`、`P^{m+1} = P^m P`（mathlib の冪 `npowRec` の定義を開く）。 -/
 theorem realMatrix_fin_pow_zero_and_succ {n : ℕ} (P : Matrix (Fin n) (Fin n) ℝ) :
     P ^ 0 = (1 : Matrix (Fin n) (Fin n) ℝ) ∧ ∀ m : ℕ, P ^ (m + 1) = P ^ m * P :=
   ⟨rfl, fun _ => rfl⟩
@@ -256,7 +256,7 @@ theorem realMatrix_conf_bilinear_value_apply {M : ℕ} (x y : Conf M → ℝ) (P
           (fun K => ∑ L : Conf M, x K * P K L * y L)).symm
                                                             -- `def_finite_sum_of_real_numbers_over_multi_indices` を外側の和へ
 
-/-- 本文にブロックの無い補助（行列の冪の定義式と Lean の冪の一致）（`K = ℝ`、`Mat(2^M, ℝ)`）: Lean の `Matrix (Conf M) (Conf M) ℝ` の冪 `P ^ m`（mathlib の `Monoid.npow`）は、本文の
+/-- 本文 `def_exp` (1) の行列の冪の定義 `A^0 := I`・`A^{m+1} := A^m A` と Lean の冪の一致を述べる補助（`K = ℝ`、`Mat(2^M, ℝ)`）: Lean の `Matrix (Conf M) (Conf M) ℝ` の冪 `P ^ m`（mathlib の `Monoid.npow`）は、本文の
 `P^0 := I`、`P^{m+1} := P^m P` の二つの式を満たす（Lean だけの段の補題。冒頭の説明を見よ）。右辺の積は `def_real_matrix_product`、
 `I` は `def_real_identity_matrix` の具体版（mathlib の `*` と `1`。一致は上の補題）である。mathlib の行列の冪は
 `npowRec`（`a^0 := 1`、`a^{m+1} := a^m * a`）で定義されているので、二つの式はどちらも定義を開くだけで成り立つ。 -/
