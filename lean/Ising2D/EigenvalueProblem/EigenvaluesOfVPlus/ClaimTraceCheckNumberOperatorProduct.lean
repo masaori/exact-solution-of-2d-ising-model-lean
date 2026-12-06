@@ -9,9 +9,10 @@
 その**必要十分版**は `Ising2D/NecSuf/TraceOfNumberOperatorProductByLastFactor.lean` の `NecSuf.tau_finProdLeft_projFactor`（同じ手順）で、
 特殊化は `ClaimTraceCheckNumberOperatorProductFromNecSuf.lean` の `trace_projFactor_finProdLeft_of_necSuf`。
 
-同じ主張を添字の集合 `S` と `Finset.noncommProd` で述べた `trace_projFactorProd`、`ň` だけの積の `trace_nOpProd`（人手の「とくに」）は、
-人手と別の手順の必要十分版 `Ising2D/NecSuf/JointEigenspace.lean` の `NecSuf.two_pow_smul_tau_projOn`・`Ising2D/NecSuf/PairedFermion.lean` の
-`NecSuf.two_pow_smul_tau_noncommProd` の特殊化である。
+同じ主張を添字の集合 `S` と `Finset.noncommProd` で述べた `trace_projFactorProd` は、
+人手と別の手順の必要十分版 `Ising2D/NecSuf/JointEigenspace.lean` の `NecSuf.two_pow_smul_tau_projOn` の特殊化である。
+`ň` だけの積の場合（人手の「とくに」）は、`Ising2D/NecSuf/PairedFermion.lean` の `NecSuf.two_pow_smul_tau_noncommProd` の特殊化として
+導出 `ClaimTraceCheckNumberOperatorProductFromNecSuf.lean` の `trace_nOpProd_of_necSuf` に置いた。
 
 ## 章 009 との違い
 
@@ -38,7 +39,6 @@ import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBa
 import Ising2D.NecSuf.FiniteProductLeft
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimOnePlusOneIsTwoInCC
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteProductsOfCommutingMatrices
-import Ising2D.NecSuf.PairedFermion
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
@@ -68,28 +68,6 @@ theorem nOpProd_eq (S : Finset (CheckIdx M)) :
 
 @[simp]
 theorem nOpProd_empty : F.nOpProd ∅ = 1 := Finset.noncommProd_empty _ _
-
-/-- **原文 `trace_of_check_number_operator_product`**:
-相異なる `μ_1,…,μ_k ∈ 𝓜̌` について `tr(ň_{μ_1}⋯ň_{μ_k}) = 2^{M-k}`。 -/
-theorem trace_nOpProd (S : Finset (CheckIdx M)) :
-    (F.nOpProd S).trace = ((2 ^ (M - S.card) : ℕ) : ℂ) := by
-  have h : ((2 ^ S.card : ℕ) : ℂ) * (F.nOpProd S).trace = ((2 ^ M : ℕ) : ℂ) := by
-    have h0 := NecSuf.two_pow_smul_tau_noncommProd F.cre F.ann F.commute_nOp_nOp
-      (Matrix.trace : TensorPow M → ℂ) (fun x y => Matrix.trace_add x y)
-      (fun x y => Matrix.trace_mul_comm x y) F.acomm_cre_ann_self
-      (fun i j hij => F.commute_cre_nOp hij) (fun i j hij => F.commute_ann_nOp hij) S
-    rw [trace_one_tensorPow, nsmul_eq_mul] at h0
-    exact h0
-  have hle : S.card ≤ M := by
-    have := Finset.card_le_univ S
-    rwa [CheckIdx.card] at this
-  have hsplit : ((2 ^ M : ℕ) : ℂ)
-      = ((2 ^ S.card : ℕ) : ℂ) * ((2 ^ (M - S.card) : ℕ) : ℂ) := by
-    rw [← Nat.cast_mul, ← pow_add]
-    congr 2
-    omega
-  have hne : ((2 ^ S.card : ℕ) : ℂ) ≠ 0 := by simp
-  exact mul_left_cancel₀ hne (h.trans hsplit)
 
 /-- **原文 `trace_of_check_number_operator_product`**（因子の混在を許す主張そのもの）:
 相異なる `μ_1,…,μ_k ∈ 𝓜̌` と `e_1,…,e_k ∈ {0,1}` について `tr(R_{μ_1}^{(e_1)}⋯R_{μ_k}^{(e_k)}) = 2^{M_col-k}`
@@ -373,21 +351,6 @@ theorem trace_projFactor_finProdLeft (T : Finset (CheckIdx M)) :
       _ = 1 * (2 : ℂ) ^ (M - (r + 1 + 1)) := by rw [inv_two_mul_two_prep4]
                                                                 -- 準備 4 の `2_ℂ^{-1} 2_ℂ = 1_ℂ`
       _ = (2 : ℂ) ^ (M - (r + 1 + 1)) := complex_numbers_form_a_field_one_mul _                    -- `complex_numbers_form_a_field` の積の単位元
-
-/-- **原文の「とくに」**: `tr(ň_μ) = 2^{M-1}`。 -/
-theorem trace_nOp (i : CheckIdx M) : (F.nOp i).trace = ((2 ^ (M - 1) : ℕ) : ℂ) := by
-  have h := F.trace_nOpProd {i}
-  rw [Finset.card_singleton] at h
-  have he : F.nOpProd {i} = F.nOp i := by
-    simp [nOpProd, CheckFermiSetup.nOp]
-  rwa [he] at h
-
-/-- **原文の「とくに」**: `k = M` のとき `tr(ň_1⋯ň_M) = 1`。
-章 009 では `|I| = M` が言えないのでこの形にはならない。 -/
-theorem trace_nOpProd_univ :
-    (F.nOpProd (Finset.univ : Finset (CheckIdx M))).trace = 1 := by
-  have h := F.trace_nOpProd Finset.univ
-  rwa [Finset.card_univ, CheckIdx.card, Nat.sub_self, pow_zero, Nat.cast_one] at h
 
 end CheckFermiSetup
 

@@ -397,7 +397,7 @@ theorem tensorPow_trace_apply {M : ℕ} (A : TensorPow M) :
         (finset_sum_conf_complex_eq_finite_sum_over_multi_indices M n hord σ hσ (fun I => A I I)).symm
                                                             -- `def_finite_sum_of_complex_numbers_over_multi_indices`
 
-/-- 本文にブロックの無い補助（行列の冪の定義式と Lean の冪の一致）（`K = ℂ`、`Mat(2^M, ℂ)`）: Lean の `TensorPow M` の冪 `A ^ m`（mathlib の `Monoid.npow`）は、本文の
+/-- 本文 `def_exp` (1) の行列の冪の定義 `A^0 := I`・`A^{m+1} := A^m A` と Lean の冪の一致を述べる補助（`K = ℂ`、`Mat(2^M, ℂ)`）: Lean の `TensorPow M` の冪 `A ^ m`（mathlib の `Monoid.npow`）は、本文の
 `A^0 := I`、`A^{m+1} := A^m A` の二つの式を満たす（Lean だけの段の補題。冒頭の説明を見よ）。右辺の積は `mat_mult`、
 `I` は `def_identity_matrix` の具体版（mathlib の `*` と `1`。一致は上の補題）である。mathlib の行列の冪は
 `npowRec`（`a^0 := 1`、`a^{m+1} := a^m * a`）で定義されているので、二つの式はどちらも定義を開くだけで成り立つ。 -/
@@ -405,12 +405,12 @@ theorem tensorPow_pow_zero_and_succ {M : ℕ} (A : TensorPow M) :
     A ^ 0 = (1 : TensorPow M) ∧ ∀ m : ℕ, A ^ (m + 1) = A ^ m * A :=
   ⟨rfl, fun _ => rfl⟩                                       -- mathlib の冪 `npowRec` の定義を開く
 
-/-- 本文にブロックの無い補助（行列の冪の定義式と Lean の冪の一致）（`K = ℂ`、添字が `Fin` の場合）: `A^0 = I`、`A^{m+1} = A^m A`（mathlib の冪 `npowRec` の定義を開く）。 -/
+/-- 本文 `def_exp` (1) の行列の冪の定義 `A^0 := I`・`A^{m+1} := A^m A` と Lean の冪の一致を述べる補助（`K = ℂ`、添字が `Fin` の場合）: `A^0 = I`、`A^{m+1} = A^m A`（mathlib の冪 `npowRec` の定義を開く）。 -/
 theorem matrix_fin_pow_zero_and_succ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) :
     A ^ 0 = (1 : Matrix (Fin n) (Fin n) ℂ) ∧ ∀ m : ℕ, A ^ (m + 1) = A ^ m * A :=
   ⟨rfl, fun _ => rfl⟩
 
-/-- 本文にブロックの無い補助（行列の冪の定義式と Lean の冪の一致）（`K = ℂ`、`Mat(2^M, ℂ)` を `Matrix (Conf M) (Conf M) ℂ` と書いた形）: `tensorPow_pow_zero_and_succ` と同じく、mathlib の冪は本文の
+/-- 本文 `def_exp` (1) の行列の冪の定義 `A^0 := I`・`A^{m+1} := A^m A` と Lean の冪の一致を述べる補助（`K = ℂ`、`Mat(2^M, ℂ)` を `Matrix (Conf M) (Conf M) ℂ` と書いた形）: `tensorPow_pow_zero_and_succ` と同じく、mathlib の冪は本文の
 `A^0 := I`、`A^{m+1} := A^m A` の二つの式を満たす。積と単位行列は `Matrix (Conf M) (Conf M) ℂ` の上のもので、本文との一致は
 `matrix_conf_mul_apply_eq_mat_mult`・`matrix_conf_one_apply_eq_identity_matrix` である。行列の積の値の型は mathlib では
 `Matrix (Conf M) (Conf M) ℂ` と書かれるので、積の冪（例: `(UAU^{-1})^k`）はこの形になる。 -/
