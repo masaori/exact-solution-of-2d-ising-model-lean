@@ -1570,6 +1570,7 @@ t
     kind: "claim",
     title: { tex: String.raw`0 \in [-\pi/2,\pi/2]` },
     labels: ["zero_in_closed_interval_from_minus_half_pi_to_half_pi"],
+    lean: ["Ising2D.zero_in_closed_interval_from_minus_half_pi_to_half_pi"],
     statement: [
       paragraph([
         ref("arcsin_is_bijection"),
@@ -1676,6 +1677,7 @@ t
     kind: "claim",
     title: { tex: String.raw`\sin 0 = 0` },
     labels: ["sine_zero"],
+    lean: ["Ising2D.sine_zero"],
     statement: [
       paragraph([
         ref("def_sin"),
@@ -1823,6 +1825,7 @@ t
     kind: "claim",
     title: { tex: String.raw`\cos 0 = 1` },
     labels: ["cosine_zero"],
+    lean: ["Ising2D.cosine_zero"],
     statement: [
       paragraph([
         ref("def_cos"),
@@ -1959,6 +1962,7 @@ t
     kind: "claim",
     title: { tex: String.raw`\cos v \leq 1` },
     labels: ["cosine_at_most_one"],
+    lean: ["Ising2D.cosine_at_most_one"],
     statement: [
       paragraph([
         ref("def_cos"),
@@ -2028,6 +2032,7 @@ c^2
     kind: "claim",
     title: { tex: String.raw`t - \sin t \geq 0 \quad (0 \leq t \leq \pi/2)` },
     labels: ["argument_minus_sine_nonnegative"],
+    lean: ["Ising2D.argument_minus_sine_nonnegative"],
     statement: [
       paragraph([
         ref("def_sin"),
@@ -2099,6 +2104,7 @@ t - \sin t
     kind: "claim",
     title: { tex: String.raw`\cos t - 1 + \tfrac{t^2}{2} \geq 0 \quad (0 \leq t \leq \pi/2)` },
     labels: ["cosine_quadratic_lower_bound"],
+    lean: ["Ising2D.cosine_quadratic_lower_bound"],
     statement: [
       paragraph([
         ref("def_cos"),
@@ -2170,6 +2176,7 @@ t - \sin t
     kind: "claim",
     title: { tex: String.raw`\sin t - t + \tfrac{t^3}{6} \geq 0 \quad (0 \leq t \leq \pi/2)` },
     labels: ["sine_cubic_lower_bound"],
+    lean: ["Ising2D.sine_cubic_lower_bound"],
     statement: [
       paragraph([
         ref("def_sin"),
