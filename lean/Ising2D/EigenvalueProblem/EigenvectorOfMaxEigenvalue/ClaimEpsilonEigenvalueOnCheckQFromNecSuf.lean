@@ -19,6 +19,7 @@ import Ising2D.NecSuf.ParityFormFromSignsOnProjections
 import Ising2D.NecSuf.ParityFermion
 import Ising2D.NecSuf.BinaryWordSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatricesFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWordsFromNecSuf
 
 namespace Ising2D
 
@@ -43,14 +44,6 @@ theorem finiteMatrixProductOmitting_tensorPow_eq_finProdLeftOmitting {r : ℕ} (
     finiteMatrixProductOmitting_tensorPow r μ A = NecSuf.finProdLeftOmitting r μ A := by
   rw [finiteMatrixProductOmitting_def_tensorPow, finiteMatrixProduct_eq_finProdLeft]
   rfl
-
-/-- 具体版の和 `binaryWordMatrixSum_tensorPow` は、必要十分版 `NecSuf.binWordSum` の `α := Mat(2^M, ℂ)` の場合である
-（2 つの節が一致する）。 -/
-theorem binaryWordMatrixSum_tensorPow_eq_binWordSum :
-    ∀ (r : ℕ) (B : (Fin (r + 1) → Fin 2) → TensorPow M), binaryWordMatrixSum_tensorPow r B = NecSuf.binWordSum r B
-  | 0, _ => rfl
-  | r + 1, B => by
-    rw [binaryWordMatrixSum_succ_tensorPow, NecSuf.binWordSum_succ, binaryWordMatrixSum_tensorPow_eq_binWordSum r]
 
 theorem nOp_mulVec_generator_eq_zero_of_necSuf {T : Finset (Fin M)} {μ : Fin M} (hμ : μ ∉ T)
     {q : Conf M → ℂ} (hqfix : F.Qproj T *ᵥ q = q) : F.nOp μ *ᵥ q = 0 :=
@@ -194,7 +187,7 @@ theorem epsilon_mul_Qproj_eq_smul_parityProd_mul_of_necSuf (T : Finset (Fin M)) 
 theorem epsilon_eq_parityProd_succ_of_necSuf {r : ℕ} (F : CheckFermi (r + 1)) :
     epsilon (r + 1) = (F.eta Finset.univ * (-1 : ℂ) ^ (r + 1)) • finiteMatrixProduct r F.parityFactor :=
   NecSuf.eq_smul_of_mul_eq_smul_mul' r (epsilon (r + 1)) F.parityProd _ (fun ε => F.Qproj (finsetOfWord ε))
-    ((binaryWordMatrixSum_tensorPow_eq_binWordSum r _).symm.trans (binWordSum_Qproj F))
+    ((Ising2D.binaryWordMatrixSum_tensorPow_eq_binWordSum r _).symm.trans (binWordSum_Qproj F))
     (fun ε => F.epsilon_mul_Qproj_eq_smul_parityProd_mul_of_necSuf (finsetOfWord ε))
 
 end CheckFermi

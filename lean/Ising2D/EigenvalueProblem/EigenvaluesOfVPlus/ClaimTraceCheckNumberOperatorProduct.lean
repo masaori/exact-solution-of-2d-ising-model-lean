@@ -8,8 +8,8 @@
 `finiteMatrixProduct`、相異なる添字の列は単射 `μ : Fin k → 𝓜̌`）と、基底段階 `trace_identity_base_case`（`k = 0`）である。
 その**必要十分版**は `Ising2D/NecSuf/TraceOfNumberOperatorProductByLastFactor.lean` の `NecSuf.tau_finProdLeft_projFactor`（同じ手順）で、
 特殊化は `ClaimTraceCheckNumberOperatorProductFromNecSuf.lean` の `trace_projFactor_finProdLeft_of_necSuf`。
-同じ主張を添字の集合 `S` と `Finset.noncommProd` で述べた `trace_projFactorProd`、`ň` だけの積の `trace_nOpProd_of_necSuf`（人手の「とくに」）は、
-人手と別の手順の必要十分版の特殊化なので、導出 `ClaimTraceCheckNumberOperatorProductFromNecSuf.lean` に置く。
+人手の主張の「とくに」（`ň` だけの積）は、本文で引くブロックが無いので具体版を置かず、同じ導出の
+`trace_nOp_finProdLeft_of_necSuf`・`trace_nOp_of_necSuf`・`trace_nOp_finProdLeft_all_of_necSuf` が述べる。
 
 ## 章 009 との違い
 

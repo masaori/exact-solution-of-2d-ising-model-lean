@@ -4,7 +4,8 @@
 対応する人手証明（`structured-latex/content/eigenvalue_problem_eigenvalues_of_V_plus.ts`）:
 `check_joint_eigenspace_decomposition`（`evenEigen_005_claim_...`）。
 
-**必要十分版**は `Ising2D/NecSuf/JointEigenspace.lean`（章 009 と共通）。このファイルはそれを引かない。
+**必要十分版**は `Ising2D/NecSuf/JointEigenspace.lean`（章 009 と共通）。(1)〜(4) がその特殊化であることは導出
+`ClaimCheckJointEigenspaceFromNecSuf.lean` が述べる。このファイルはそれを引かない。
 
 `Q̌_ε` は人手の定義どおり `Q̌_ε := ∏_{μ=1}^{M_col}(ε(μ)ň_μ + (1 − ε(μ))(I − ň_μ))`（`def_finite_product_of_matrices` の左から掛ける積
 `finiteMatrixProduct`）で置く（`Qproj`）。人手の写像 `ε : 𝓜̌ → {0,1}`（`def_binary_assignments_on_check_index_set`）は、
@@ -31,7 +32,7 @@ Step 3 の鎖は `nOp_mul_projFactor_comm_step3`・`nOp_mul_Qproj_common_step3`�
 Lean の他の章は (3) を係数の形 `ň_νQ̌_ε = (if ν ∈ T then 1 else 0) • Q̌_ε`（`nOp_mul_Qproj`・`Qproj_mul_nOp`。`nOp_mul_projFactor_step3`・
 `nOp_mul_Qproj_step3`・`Qproj_mul_nOp_step3` も同じ形）で引くので、二つの場合をまとめたこの形も置く（人手の行ではない）。
 もとの (5)（`ℂ^{2^M}` の直和分解）と Step 5 は本文から参照用ノートへ退避したので、その具体版は
-`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimDirectSumAndDiagonalizationFromNecSuf.lean` に置く。
+`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimDirectSumAndDiagonalization.lean` に置く。
 
 ## 章 009 との違い（本章の要点）
 
@@ -62,10 +63,6 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 import Mathlib.Logic.Equiv.Fin.Basic
--- 次の 2 つの導出はこのファイルでは使わない。`ClaimColVecEqQprojMulOfZero.lean` の `colVec_eq_Qproj_mul_of_zero` が
--- `2^M` 行 1 列の行列の和を必要十分版の和 `NecSuf.binWordSum` で受けるために、ここから取り込ませている。
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWordsFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProductFromNecSuf
 
 namespace Ising2D
 
