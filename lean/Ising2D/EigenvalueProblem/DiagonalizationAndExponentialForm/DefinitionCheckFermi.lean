@@ -467,9 +467,4 @@ theorem checkPPlus_eq_neg_checkP (K : IsingConst) (M : ℕ) (μ : ℤ) :
         rw [← div_eq_mul_inv]         -- 5 行目: `def_complex_quotient`（`z → -(r_ℂ)`, `w → d`）を右辺から左辺へ
     _ = -checkP K M μ := rfl          -- 6 行目: `checkP` の定義（`def_check_fermi` の `ψ̌_μ^†` の係数）
 
-/-- `ψ̌_μ = (-p_μ) Ž_μ + q Y̌_μ`（`checkPPlus_eq_neg_checkP` を `Ž_μ` の係数へ当てただけ）。 -/
-theorem checkPsi_eq_neg_checkP (K : IsingConst) (M : ℕ) (μ : ℤ) :
-    checkPsi K M μ = (-checkP K M μ) • checkZ M μ + checkQ M • checkY M μ := by
-  rw [checkPsi, checkPPlus_eq_neg_checkP]
-
 end Ising2D

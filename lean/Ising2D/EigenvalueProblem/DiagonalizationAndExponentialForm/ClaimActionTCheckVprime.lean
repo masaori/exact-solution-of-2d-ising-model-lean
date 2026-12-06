@@ -11,19 +11,22 @@
 * `Ising2D/NecSuf/ExpEigenvector.lean` — Step 3〜6（`ad X` の固有ベクトルは
   `exp` 共役の固有ベクトル）
 
-本ファイルの具体版は、Step 1・2 に `NecSuf/FermionLadder.lean` を用い、
-Step 3〜6 を人手証明の順に行列の計算で示す。
+`X̌` が必要十分版の `NecSuf.carHam` の特殊化であることは導出 `ClaimActionTCheckVprimeFromNecSuf.lean` が述べる。
 
 ## 人手証明の Step との対応
 
 | 人手証明 | 本ファイル |
 | --- | --- |
-| Step 1 | `NecSuf.lie_creAnn_cre`（`hed`, `hdd` を与えて適用） |
-| Step 1' | `NecSuf.lie_creAnn_ann`（`hee`, `hde` を与えて適用） |
-| 準備 5 と Step 2 | `lie_checkX_checkPsiDag` |
-| 準備 5 と Step 2' | `lie_checkX_checkPsi` |
+| 準備 1〜5（`[X̌, W] = Σ_ν g_ν [P_ν, W]`） | `lie_checkX_eq_sum` |
+| Step 1 | `lie_checkPsiDagPair_checkPsiDag` |
+| Step 1' | `lie_checkPsiDagPair_checkPsi` |
+| Step 2 | `lie_checkX_checkPsiDag` |
+| Step 2' | `lie_checkX_checkPsi` |
 | Step 3〜6（一般の `W`, `c`） | `matExp_conj_eigen` の移項・冪の帰納法・部分和の極限・指数の積公式 |
 | 結論（`W → ψ̌`, `c → ±γ` の当てはめ） | `TCheckVprime_checkPsiDag` / `TCheckVprime_checkPsi` |
+
+和 `Σ_{ν ∈ 𝓜̌}` は `Fin M` の上の和で、`ν = finIndexToZZ M j` と読む。`M+1-ν` は `Fin.rev j` にあたる
+（`checkIdx_rev`）。
 
 `matExp_conj_eigen` の極限は `matExp_hasSum`、積公式は
 `NormedSpace.exp_add_of_commute` で読む。指数関数の級数の収束と積公式の解析部分は
@@ -37,7 +40,14 @@ Step 3〜6 を人手証明の順に行列の計算で示す。
 * `gamma_2_theta_tilde_nonzero`（015 章）は仮定 `hga` として明示する。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckVprime
-import Ising2D.NecSuf.FermionLadder
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesWithSingleNonzeroTerm
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixProductAndSumEquations
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixDifference
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleOfNegatedMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTgAndTV
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixPlusDifferenceCancels
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
@@ -252,18 +262,156 @@ theorem matExp_conj_eigen {X a : TensorPow M} {c : ℂ} (h : X * a - a * X = c �
       (hcomplex.smul_const (1 : TensorPow M))
   exact matExp_conj_eigen_of_scalar h hscalar
 
-/-! ## Step 2 / Step 2': `X̌` との交換子 -/
-
-/-- `checkX` は必要十分版の `NecSuf.carHam` そのものである（橋渡し）。 -/
-theorem checkX_eq_carHam (K : IsingConst) (M : ℕ) (g : ℤ → ℂ) :
-    checkX K M g
-      = NecSuf.carHam (fun j : Fin M => g (finIndexToZZ M j))
-          (fun j : Fin M => checkPsiDag K M (finIndexToZZ M j))
-          (fun j : Fin M => checkPsi K M (finIndexToZZ M j)) Fin.rev (1 / 2 : ℂ) := by
-  rw [checkX, NecSuf.carHam]
-  exact Finset.sum_congr rfl fun j _ => by rw [checkIdx_rev]
+/-! ## 準備 5: `X̌` との交換子の展開 -/
 
 variable (K : IsingConst) (g : ℤ → ℂ)
+
+/-- **人手証明の準備 5**: `[X̌, W] = Σ_ν g_ν [P_ν, W]`（`P_ν = ψ̌_ν^† ψ̌_{M+1-ν}`、和は `ν ∈ 𝓜̌`）。 -/
+theorem lie_checkX_eq_sum (W : TensorPow M) :
+    checkX K M g * W - W * checkX K M g
+      = ∑ j : Fin M, g (finIndexToZZ M j) •
+          ((checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j)) * W
+            - W * (checkPsiDag K M (finIndexToZZ M j)
+                * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))) := by
+  set U : TensorPow M := (1 / 2 : ℂ) • (1 : TensorPow M) with hU
+  -- 準備 1: `U W = W U`
+  have hUW : U * W = W * U := by
+    calc U * W = (1 / 2 : ℂ) • ((1 : TensorPow M) * W) := smul_mul_matrix_tensorPow _ _ _
+      _ = (1 / 2 : ℂ) • W := by rw [identity_matrix_mul_tensorPow]
+      _ = (1 / 2 : ℂ) • (W * (1 : TensorPow M)) := by rw [mul_identity_matrix_tensorPow]
+      _ = W * U := (mul_smul_matrix_tensorPow _ _ _).symm
+  -- `[C_ν, W] = g_ν [P_ν, W]`（`C_ν = g_ν (P_ν - U)`）
+  have hterm : ∀ (c : ℂ) (P : TensorPow M),
+      (c • (P - U)) * W - W * (c • (P - U)) = c • (P * W - W * P) := by
+    intro c P
+    calc (c • (P - U)) * W - W * (c • (P - U))
+        = c • ((P - U) * W) - W * (c • (P - U)) := by
+          rw [smul_mul_matrix_tensorPow]                  -- `scalar_multiple_factors_out_of_left_factor`
+      _ = c • ((P - U) * W) - c • (W * (P - U)) := by
+          rw [mul_smul_matrix_tensorPow]                  -- `scalar_multiple_factors_out_of_right_factor`
+      _ = c • (P * W - U * W) - c • (W * (P - U)) := by
+          rw [Matrix.sub_mul]                             -- 準備 2 の第 1 式
+      _ = c • (P * W - U * W) - c • (W * P - W * U) := by
+          rw [Matrix.mul_sub]                             -- 準備 2 の第 2 式
+      _ = c • (P * W - U * W) - c • (W * P - U * W) := by
+          rw [hUW]                                        -- 準備 1 を右辺から左辺へ
+      _ = c • ((P * W - U * W) - (W * P - U * W)) := by
+          exact (smul_sub_tensorPow _ _ _).symm           -- `scalar_multiple_distributes_over_matrix_difference`
+      _ = c • (P * W - W * P) := by
+          rw [sub_sub_sub_cancel_right]                   -- 準備 3
+  calc checkX K M g * W - W * checkX K M g
+      = (∑ j : Fin M, g (finIndexToZZ M j) •
+            (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) * W
+          - W * (∑ j : Fin M, g (finIndexToZZ M j) •
+            (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) :=
+        rfl                                               -- `def_check_Vprime` の `X̌` を 2 か所へ同時適用
+    _ = (∑ j : Fin M, (g (finIndexToZZ M j) •
+            (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) * W)
+          - W * (∑ j : Fin M, g (finIndexToZZ M j) •
+            (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) := by
+        rw [Finset.sum_mul]                               -- `finite_sum_of_matrices_distributes_in_left_factor`
+    _ = (∑ j : Fin M, (g (finIndexToZZ M j) •
+            (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) * W)
+          - (∑ j : Fin M, W * (g (finIndexToZZ M j) •
+            (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U))) := by
+        rw [Finset.mul_sum]                               -- `finite_sum_of_matrices_distributes_in_right_factor`
+    _ = ∑ j : Fin M, ((g (finIndexToZZ M j) •
+            (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) * W
+          - W * (g (finIndexToZZ M j) •
+            (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U))) := by
+        rw [Finset.sum_sub_distrib]                       -- 準備 4 を右辺から左辺へ
+    _ = _ := Finset.sum_congr rfl fun j _ => hterm _ _    -- `[C_ν, W]` の式を各項へ同時適用
+
+/-! ## Step 1 / Step 1': 1 項ぶんの交換子 -/
+
+/-- **人手証明の Step 1**: `[P_ν, ψ̌_μ^†] = δ_{μ,ν} ψ̌_ν^†`（`μ = finIndexToZZ M j₀`、`ν = finIndexToZZ M j`）。 -/
+theorem lie_checkPsiDagPair_checkPsiDag (hM : M ≠ 0)
+    (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0) (j j₀ : Fin M) :
+    (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))
+          * checkPsiDag K M (finIndexToZZ M j₀)
+        - checkPsiDag K M (finIndexToZZ M j₀)
+          * (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))
+      = (if j = j₀ then (1 : ℂ) else 0) • checkPsiDag K M (finIndexToZZ M j) := by
+  set a := checkPsiDag K M (finIndexToZZ M j)
+  set b := checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j)
+  set c := checkPsiDag K M (finIndexToZZ M j₀)
+  -- `δ_{M+1-ν, M+1-μ} = δ_{μ,ν}`
+  have hiff : ((M : ℤ) + 1 - finIndexToZZ M j = (M : ℤ) + 1 - finIndexToZZ M j₀) ↔ (j = j₀) := by
+    rw [checkIdx_rev, checkIdx_eq_rev_iff]
+    exact ⟨fun hh => Fin.rev_injective hh, fun hh => by rw [hh]⟩
+  have hcb : acomm c b = (if j = j₀ then (1 : ℂ) else 0) • (1 : TensorPow M) := by
+    have h := acomm_checkPsiDag_checkPsi K hM (checkIndex_checkIdx M j₀)
+      (show CheckIndex M ((M : ℤ) + 1 - finIndexToZZ M j) by
+        rw [checkIdx_rev]; exact checkIndex_checkIdx M (Fin.rev j))
+      (hga _ (checkIndex_checkIdx M j₀))
+    exact h.trans (by rw [if_congr hiff rfl rfl])
+  have hac : acomm a c = 0 :=
+    acomm_checkPsiDag_checkPsiDag K hM (checkIndex_checkIdx M j) (checkIndex_checkIdx M j₀)
+      (hga _ (checkIndex_checkIdx M j))
+  calc (a * b) * c - c * (a * b)
+      = a * acomm b c - acomm a c * b := by
+        simp only [acomm_def, Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc]; abel
+                                                          -- `commutator_via_anticommutators`
+    _ = a * acomm c b - acomm a c * b := by
+        rw [acomm_comm b c]                               -- `def_matrix_anticommutator` と `matrix_sum_is_commutative`
+    _ = a * ((if j = j₀ then (1 : ℂ) else 0) • (1 : TensorPow M)) - acomm a c * b := by
+        rw [hcb]                                          -- `anticommutator_of_check_psi` の第 2 式
+    _ = a * ((if j = j₀ then (1 : ℂ) else 0) • (1 : TensorPow M)) - 0 * b := by
+        rw [hac]                                          -- `anticommutator_of_check_psi` の第 1 式
+    _ = a * ((if j = j₀ then (1 : ℂ) else 0) • (1 : TensorPow M)) - 0 := by
+        rw [zero_matrix_mul_tensorPow]                    -- `zero_matrix_is_left_zero_of_mat_mult`
+    _ = a * ((if j = j₀ then (1 : ℂ) else 0) • (1 : TensorPow M)) := by
+        rw [matrix_sub_zero_matrix_tensorPow]             -- `matrix_minus_zero_matrix`
+    _ = (if j = j₀ then (1 : ℂ) else 0) • (a * (1 : TensorPow M)) := by
+        rw [mul_smul_matrix_tensorPow]                    -- `scalar_multiple_factors_out_of_right_factor`
+    _ = (if j = j₀ then (1 : ℂ) else 0) • a := by
+        rw [mul_identity_matrix_tensorPow]                -- `identity_matrix_is_right_unit_of_mat_mult`
+
+/-- **人手証明の Step 1'**: `[P_ν, ψ̌_μ] = -(δ_{μ,M+1-ν} ψ̌_{M+1-ν})`
+（`μ = finIndexToZZ M j₀`、`ν = finIndexToZZ M j`。`μ = M+1-ν` は `j = Fin.rev j₀` と同値）。 -/
+theorem lie_checkPsiDagPair_checkPsi (hM : M ≠ 0)
+    (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0) (j j₀ : Fin M) :
+    (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))
+          * checkPsi K M (finIndexToZZ M j₀)
+        - checkPsi K M (finIndexToZZ M j₀)
+          * (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))
+      = -((if j = Fin.rev j₀ then (1 : ℂ) else 0)
+          • checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j)) := by
+  set a := checkPsiDag K M (finIndexToZZ M j)
+  set b := checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j)
+  set c := checkPsi K M (finIndexToZZ M j₀)
+  have hmem : CheckIndex M ((M : ℤ) + 1 - finIndexToZZ M j) := by
+    rw [checkIdx_rev]; exact checkIndex_checkIdx M (Fin.rev j)
+  have hiff : (finIndexToZZ M j₀ = (M : ℤ) + 1 - finIndexToZZ M j) ↔ (j = Fin.rev j₀) := by
+    rw [checkIdx_eq_rev_iff]
+    constructor
+    · intro hh; rw [hh, Fin.rev_rev]
+    · intro hh; rw [hh, Fin.rev_rev]
+  have hbc : acomm b c = 0 :=
+    acomm_checkPsi_checkPsi K hM hmem (checkIndex_checkIdx M j₀) (hga _ hmem)
+  have hac : acomm a c = (if j = Fin.rev j₀ then (1 : ℂ) else 0) • (1 : TensorPow M) := by
+    have h := acomm_checkPsiDag_checkPsi K hM (checkIndex_checkIdx M j)
+      (checkIndex_checkIdx M j₀) (hga _ (checkIndex_checkIdx M j))
+    exact h.trans (by rw [if_congr hiff rfl rfl])
+  calc (a * b) * c - c * (a * b)
+      = a * acomm b c - acomm a c * b := by
+        simp only [acomm_def, Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc]; abel
+                                                          -- `commutator_via_anticommutators`
+    _ = a * 0 - acomm a c * b := by rw [hbc]              -- `anticommutator_of_check_psi` の第 3 式
+    _ = 0 - acomm a c * b := by
+        rw [zero_matrix_is_right_zero_tensorPow]          -- `zero_matrix_is_right_zero_of_mat_mult`
+    _ = 0 - ((if j = Fin.rev j₀ then (1 : ℂ) else 0) • (1 : TensorPow M)) * b := by
+        rw [hac]                                          -- `anticommutator_of_check_psi` の第 2 式
+    _ = 0 - (if j = Fin.rev j₀ then (1 : ℂ) else 0) • ((1 : TensorPow M) * b) := by
+        rw [smul_mul_matrix_tensorPow]                    -- `scalar_multiple_factors_out_of_left_factor`
+    _ = 0 - (if j = Fin.rev j₀ then (1 : ℂ) else 0) • b := by
+        rw [identity_matrix_mul_tensorPow]                -- `identity_matrix_is_left_unit_of_mat_mult`
+    _ = 0 + -((if j = Fin.rev j₀ then (1 : ℂ) else 0) • b) := by
+        rw [sub_eq_add_neg_tensorPow]                     -- `matrix_difference_is_sum_with_negation`
+    _ = -((if j = Fin.rev j₀ then (1 : ℂ) else 0) • b) := by
+        rw [zero_matrix_plus_matrix_tensorPow]            -- `zero_matrix_plus_matrix`
+
+/-! ## Step 2 / Step 2': `X̌` との交換子 -/
 
 /-- **人手証明の準備 5 と Step 2**: `[X̌, ψ̌_μ^†] = γ(θ̃_μ) ψ̌_μ^†`（`μ = finIndexToZZ M j₀ ∈ 𝓜̌`）。 -/
 theorem lie_checkX_checkPsiDag (hM : M ≠ 0)
@@ -271,18 +419,30 @@ theorem lie_checkX_checkPsiDag (hM : M ≠ 0)
     checkX K M g * checkPsiDag K M (finIndexToZZ M j₀)
         - checkPsiDag K M (finIndexToZZ M j₀) * checkX K M g
       = g (finIndexToZZ M j₀) • checkPsiDag K M (finIndexToZZ M j₀) := by
-  rw [checkX_eq_carHam]
-  refine NecSuf.lie_carHam_cre (S := ℂ) _ _ _ _ _ j₀ ?_ ?_
-  · intro ν
-    have h := acomm_checkPsi_checkPsiDag K hM (checkIndex_checkIdx M j₀)
-      (checkIndex_checkIdx M (Fin.rev ν)) (hga _ (checkIndex_checkIdx M j₀))
-    have hiff : (finIndexToZZ M (Fin.rev ν) = (M : ℤ) + 1 - finIndexToZZ M j₀) ↔ (ν = j₀) := by
-      rw [checkIdx_eq_rev_iff]
-      exact ⟨fun hh => Fin.rev_injective hh, fun hh => by rw [hh]⟩
-    exact h.trans (by rw [if_congr hiff rfl rfl])
-  · intro ν
-    exact acomm_checkPsiDag_checkPsiDag K hM (checkIndex_checkIdx M ν)
-      (checkIndex_checkIdx M j₀) (hga _ (checkIndex_checkIdx M ν))
+  calc checkX K M g * checkPsiDag K M (finIndexToZZ M j₀)
+        - checkPsiDag K M (finIndexToZZ M j₀) * checkX K M g
+      = ∑ j : Fin M, g (finIndexToZZ M j) •
+          ((checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))
+              * checkPsiDag K M (finIndexToZZ M j₀)
+            - checkPsiDag K M (finIndexToZZ M j₀)
+              * (checkPsiDag K M (finIndexToZZ M j)
+                * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))) :=
+        lie_checkX_eq_sum K g _                           -- 準備 5（`W → ψ̌_μ^†`）
+    _ = ∑ j : Fin M, g (finIndexToZZ M j) •
+          ((if j = j₀ then (1 : ℂ) else 0) • checkPsiDag K M (finIndexToZZ M j)) :=
+        Finset.sum_congr rfl fun j _ => by
+          rw [lie_checkPsiDagPair_checkPsiDag K hM hga j j₀]   -- Step 1 を各項へ同時適用
+    _ = g (finIndexToZZ M j₀) •
+          ((if j₀ = j₀ then (1 : ℂ) else 0) • checkPsiDag K M (finIndexToZZ M j₀)) := by
+        refine finite_sum_of_matrices_with_single_nonzero_term
+          (fun j : Fin M => g (finIndexToZZ M j) •
+            ((if j = j₀ then (1 : ℂ) else 0) • checkPsiDag K M (finIndexToZZ M j))) j₀ fun j hj => ?_
+        rw [if_neg hj, zero_smul_tensorPow, smul_zero]
+                                                          -- `finite_sum_of_matrices_with_single_nonzero_term`
+    _ = g (finIndexToZZ M j₀) • ((1 : ℂ) • checkPsiDag K M (finIndexToZZ M j₀)) := by
+        rw [if_pos rfl]                                   -- `def_kronecker_delta`
+    _ = g (finIndexToZZ M j₀) • checkPsiDag K M (finIndexToZZ M j₀) := by
+        rw [one_smul_tensorPow]                           -- `scalar_multiple_by_one`
 
 /-- **人手証明の準備 5 と Step 2'**: `[X̌, ψ̌_μ] = -γ(θ̃_μ) ψ̌_μ`（`μ = finIndexToZZ M j₀ ∈ 𝓜̌`）。
 
@@ -293,22 +453,50 @@ theorem lie_checkX_checkPsi (hM : M ≠ 0)
     checkX K M g * checkPsi K M (finIndexToZZ M j₀)
         - checkPsi K M (finIndexToZZ M j₀) * checkX K M g
       = (-g (finIndexToZZ M j₀)) • checkPsi K M (finIndexToZZ M j₀) := by
-  rw [checkX_eq_carHam, neg_smul]
-  refine NecSuf.lie_carHam_ann (S := ℂ) _ _ _ _ _ j₀ (Fin.rev_rev j₀) ?_ ?_ ?_
-  · rw [← checkIdx_rev]
-    exact hgconj _ (checkIndex_checkIdx M j₀)
-  · intro ν
-    exact acomm_checkPsi_checkPsi K hM (checkIndex_checkIdx M (Fin.rev ν))
-      (checkIndex_checkIdx M j₀) (hga _ (checkIndex_checkIdx M (Fin.rev ν)))
-  · intro ν
-    have h := acomm_checkPsiDag_checkPsi K hM (checkIndex_checkIdx M ν)
-      (checkIndex_checkIdx M j₀) (hga _ (checkIndex_checkIdx M ν))
-    have hiff : (finIndexToZZ M j₀ = (M : ℤ) + 1 - finIndexToZZ M ν) ↔ (ν = Fin.rev j₀) := by
-      rw [checkIdx_eq_rev_iff]
-      constructor
-      · intro hh; rw [hh, Fin.rev_rev]
-      · intro hh; rw [hh, Fin.rev_rev]
-    exact h.trans (by rw [if_congr hiff rfl rfl])
+  have hrr : (M : ℤ) + 1 - finIndexToZZ M (Fin.rev j₀) = finIndexToZZ M j₀ := by
+    rw [checkIdx_rev, Fin.rev_rev]
+  have hg : g (finIndexToZZ M (Fin.rev j₀)) = g (finIndexToZZ M j₀) := by
+    rw [← checkIdx_rev]; exact hgconj _ (checkIndex_checkIdx M j₀)
+  calc checkX K M g * checkPsi K M (finIndexToZZ M j₀)
+        - checkPsi K M (finIndexToZZ M j₀) * checkX K M g
+      = ∑ j : Fin M, g (finIndexToZZ M j) •
+          ((checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))
+              * checkPsi K M (finIndexToZZ M j₀)
+            - checkPsi K M (finIndexToZZ M j₀)
+              * (checkPsiDag K M (finIndexToZZ M j)
+                * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))) :=
+        lie_checkX_eq_sum K g _                           -- 準備 5（`W → ψ̌_μ`）
+    _ = ∑ j : Fin M, g (finIndexToZZ M j) •
+          (-((if j = Fin.rev j₀ then (1 : ℂ) else 0)
+            • checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))) :=
+        Finset.sum_congr rfl fun j _ => by
+          rw [lie_checkPsiDagPair_checkPsi K hM hga j j₀]      -- Step 1' を各項へ同時適用
+    _ = g (finIndexToZZ M (Fin.rev j₀)) •
+          (-((if Fin.rev j₀ = Fin.rev j₀ then (1 : ℂ) else 0)
+            • checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M (Fin.rev j₀)))) := by
+        refine finite_sum_of_matrices_with_single_nonzero_term
+          (fun j : Fin M => g (finIndexToZZ M j) •
+            (-((if j = Fin.rev j₀ then (1 : ℂ) else 0)
+              • checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j)))) (Fin.rev j₀) fun j hj => ?_
+        rw [if_neg hj, zero_smul_tensorPow, neg_zero, smul_zero]
+                                                          -- `finite_sum_of_matrices_with_single_nonzero_term`
+    _ = g (finIndexToZZ M (Fin.rev j₀)) •
+          (-((if Fin.rev j₀ = Fin.rev j₀ then (1 : ℂ) else 0) • checkPsi K M (finIndexToZZ M j₀))) := by
+        rw [hrr]                                          -- ℤ で `M+1-(M+1-μ) = μ`
+    _ = g (finIndexToZZ M (Fin.rev j₀)) • (-((1 : ℂ) • checkPsi K M (finIndexToZZ M j₀))) := by
+        rw [if_pos rfl]                                   -- `def_kronecker_delta`
+    _ = g (finIndexToZZ M (Fin.rev j₀)) • (-checkPsi K M (finIndexToZZ M j₀)) := by
+        rw [one_smul_tensorPow]                           -- `scalar_multiple_by_one`
+    _ = -(g (finIndexToZZ M (Fin.rev j₀)) • checkPsi K M (finIndexToZZ M j₀)) := by
+        rw [smul_neg_matrix_tensorPow]                    -- `scalar_multiple_of_negated_matrix`
+    _ = -(g (finIndexToZZ M j₀) • checkPsi K M (finIndexToZZ M j₀)) := by
+        rw [hg]                                           -- `periodicity_of_check_fermi` (3)
+    _ = (-1 : ℂ) • (g (finIndexToZZ M j₀) • checkPsi K M (finIndexToZZ M j₀)) := by
+        rw [neg_eq_neg_one_smul_tensorPow]                -- `negation_is_scalar_multiple_by_minus_one`
+    _ = ((-1 : ℂ) * g (finIndexToZZ M j₀)) • checkPsi K M (finIndexToZZ M j₀) := by
+        rw [scalar_multiple_is_associative_tensorPow]     -- `scalar_multiple_is_associative`
+    _ = (-g (finIndexToZZ M j₀)) • checkPsi K M (finIndexToZZ M j₀) := by
+        rw [neg_one_mul]                                  -- `multiply_by_minus_one`
 
 /-! ## 人手証明 `action_of_T_check_Vprime_on_check_psi` の結論 -/
 

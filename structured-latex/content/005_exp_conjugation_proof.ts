@@ -442,6 +442,7 @@ y
     kind: "claim",
     title: { text: "複素共役と自分自身の積は絶対値の二乗の包含" },
     labels: ["complex_conjugate_times_self"],
+    lean: ["Ising2D.complex_conjugate_times_self"],
     statement: [
       paragraph([
         math(String.raw`z \in \mathbb{C}`),

@@ -568,12 +568,21 @@ targets=(
   Ising2D.adPow
   Ising2D.adPow_zero
   Ising2D.adPow_succ
-  Ising2D.adPow_eq_adCLM
+  Ising2D.adPow_eq_adCLM_of_necSuf
+  Ising2D.adPow_eq_sum_choose
+  Ising2D.complex_conjugate_times_self
+  Ising2D.checkPsi_car_of_necSuf
+  Ising2D.lie_checkX_checkPsiDag_of_necSuf
+  Ising2D.lie_checkX_checkPsi_of_necSuf
+  Ising2D.finite_sum_smul_tensorPow
+  Ising2D.pauli_x_times_pauli_z
+  Ising2D.pauli_y_times_pauli_x
   Ising2D.hasSum_matExp_conj
   Ising2D.matExp_conj_eq_tsum
   Ising2D.matExpUnits_conj_eq_tsum
-  Ising2D.matExp_conj_two_dim_z
-  Ising2D.matExp_conj_two_dim_y
+  Ising2D.hasSum_matExp_conj_of_necSuf
+  Ising2D.matExp_conj_two_dim_z_of_necSuf
+  Ising2D.matExp_conj_two_dim_y_of_necSuf
   Ising2D.NecSuf.conj_smul_eq
   Ising2D.NecSuf.twoDimConjMat
   Ising2D.NecSuf.exp_conj_two_dim_actsBy
@@ -1547,7 +1556,7 @@ targets=(
   Ising2D.checkPsiDag_eq
   Ising2D.checkPsi_eq
   Ising2D.checkPPlus_eq_neg_checkP
-  Ising2D.checkPsi_eq_neg_checkP
+  Ising2D.checkPsi_eq_neg_checkP_of_necSuf
   Ising2D.checkPsi_car
   Ising2D.acomm_checkPsiDag_checkPsiDag
   Ising2D.acomm_checkPsiDag_checkPsi
@@ -2129,6 +2138,8 @@ targets=(
   Ising2D.smul_add_tensorPow
   Ising2D.smul_add_tensorPow_of_necSuf
   Ising2D.finite_sum_smul_tensorPow
+  Ising2D.pauli_x_times_pauli_z
+  Ising2D.pauli_y_times_pauli_x
   Ising2D.finite_sum_mul_of_matrices
   Ising2D.finite_sum_mul_of_matrices_of_necSuf
   Ising2D.finite_sum_mul_of_matrices_tensorPow

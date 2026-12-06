@@ -8,8 +8,8 @@
 
 | 人手 | Lean |
 | --- | --- |
-| 1 サイトの積 `σ^yσ^x = -iσ^z`（`pauli_y_times_pauli_x`）, `σ^xσ^x = I`（`pauli_matrix_products`） | `pauliY_mul_pauliX_eq`（`Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV1InZYEpsilon`。その `calc` は旧い `V1_in_Z_Y_epsilon` の Step 0 の鎖に合わせたもので、`pauli_y_times_pauli_x` の 7 行の証明とは 1 対 1 でない）、`pauliX_mul_pauliX`（`Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols`） |
-| 1 サイトの積 `σ^xσ^z = -iσ^y`（`pauli_x_times_pauli_z`） | `pauliX_mul_pauliZ_eq`（人手 `iH_is_real_symmetric` の Step 0 の第 3 の鎖と 1 対 1） |
+| 1 サイトの積 `σ^yσ^x = -iσ^z`（`pauli_y_times_pauli_x`）, `σ^xσ^x = I`（`pauli_matrix_products`） | `pauli_y_times_pauli_x`（`MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimPauliXTimesPauliZAndPauliYTimesPauliX.lean`）、`pauliX_mul_pauliX`（`Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols`） |
+| 1 サイトの積 `σ^xσ^z = -iσ^y`（`pauli_x_times_pauli_z`） | `pauli_x_times_pauli_z`（同じファイル） |
 | 準備 1 の `Z_m`・`Y_m` の表示（各 4 行: 有限積 → (k) → `site_pauli_prefix_product_kronecker_form` → `a_j` の定義。`m ∈ {1,…,M_col}`） | `Z_prefix_kronecker_form`・`Y_prefix_kronecker_form`（`PartitionFunction/ProjectionAndJordanWigner/ClaimSitePauliPrefixProductKroneckerForm.lean`。1 段目が Lean の `Z`・`Y` の定義（クロネッカー積）を人手の有限積へ読み替える橋渡し、2 段目が残りの 3 行） |
 | 準備 1 の `Y_m`・`Z_{m+1}`（各 1 行。準備 1 の表示を `m ≤ M_col-1`・`m → m+1` で引く）と `σ_m^zσ_{m+1}^z` の鎖（4 行） | `Y_kronecker_form`・`Z_nextSite_kronecker_form`（`Y_prefix_kronecker_form`・`Z_prefix_kronecker_form` の当てはめ）と `sigmaZ_mul_sigmaZ_nextSite_kronecker` の `calc` の 4 段（サイト `m` と `m+1` が異なることは `ne_nextSite_of_not_last`） |
 | 準備 2 の `Y_{M_col}`（1 行。準備 1 の `Y_m` の表示を `m → M_col` で引く）・`Z_1` の鎖（2 行）、`ε` の式、`σ_{M_col}^zσ_1^z` の鎖（4 行） | `Y_lastSite_kronecker_form`（`Y_prefix_kronecker_form` の当てはめ）・`Z_firstSite_kronecker_form` の `calc` の 2 段・`epsilon_kronecker_form`・`sigmaZ_lastSite_mul_sigmaZ_firstSite_kronecker` の `calc` の 4 段 |
@@ -28,11 +28,12 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZY
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleDistributesOverMatrixSumFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixDifference
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimPauliXTimesPauliZAndPauliYTimesPauliX
 
 namespace Ising2D
 
@@ -61,8 +62,7 @@ theorem negI_mul_negI_eq_neg_one : (-Complex.I) * (-Complex.I) = -1 :=
     _ = (-1) * 1 := by rw [negI_mul_I_eq_one]                               -- 直前の鎖
     _ = -1 := mul_one _                                                      -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
 
-/-- 人手 `iH_is_real_symmetric` の Step 0 の第 3 の鎖 `σ^xσ^z = (-i)σ^y`。人手の鎖の 12 行と `calc` の 12 段が 1 対 1 に対応する。
-`H1_plus_in_sigma_z_form` の準備 4 が `pauli_x_times_pauli_z` として使う同じ等式でもある。 -/
+/-- 人手 `iH_is_real_symmetric` の Step 0 の第 3 の鎖 `σ^xσ^z = (-i)σ^y`。人手の鎖の 12 行と `calc` の 12 段が 1 対 1 に対応する。 -/
 theorem pauliX_mul_pauliZ_eq : pauliX * pauliZ = (-Complex.I) • pauliY := by
   calc
     -- `def_pauli_matrices`（Pauli 行列）
@@ -313,7 +313,7 @@ theorem I_smul_Y_mul_Z_next_of_not_last (m : Fin M) (hm : (m : ℕ) + 1 ≠ M) :
     _ = Complex.I • siteProd M (fun i =>
           if i = m then (-Complex.I) • pauliZ
           else if i = nextSite m then pauliZ else 1) := by
-      rw [pauliY_mul_pauliX_eq]                         -- `pauli_y_times_pauli_x`
+      rw [pauli_y_times_pauli_x]                        -- `pauli_y_times_pauli_x`
     _ = Complex.I • ((-Complex.I) • siteProd M (fun i =>
           if i = m then pauliZ
           else if i = nextSite m then pauliZ else 1)) := by
@@ -416,7 +416,7 @@ theorem neg_I_smul_Y_lastSite_mul_Z_firstSite (hM : 2 ≤ M) :
     _ = (-Complex.I) • siteProd M (fun i =>
           if i = firstSite M hM0 then (-Complex.I) • pauliY
           else if i = lastSite M hM0 then pauliY else pauliX) := by
-      rw [pauliX_mul_pauliZ_eq]                         -- `pauli_x_times_pauli_z`
+      rw [pauli_x_times_pauli_z]                        -- `pauli_x_times_pauli_z`
     _ = (-Complex.I) • ((-Complex.I) • siteProd M (fun i =>
           if i = firstSite M hM0 then pauliY
           else if i = lastSite M hM0 then pauliY else pauliX)) := by
@@ -432,7 +432,7 @@ theorem neg_I_smul_Y_lastSite_mul_Z_firstSite (hM : 2 ≤ M) :
     _ = siteProd M (fun i =>
           if i = firstSite M hM0 then pauliX * pauliZ
           else if i = lastSite M hM0 then pauliX * pauliZ else pauliX) := by
-      rw [pauliX_mul_pauliZ_eq]                         -- `pauli_x_times_pauli_z` を 2 箇所へ右辺から左辺へ同時適用
+      rw [pauli_x_times_pauli_z]                        -- `pauli_x_times_pauli_z` を 2 箇所へ右辺から左辺へ同時適用
     _ = siteProd M (fun i =>
           if i = firstSite M hM0 then pauliX * pauliZ
           else if i = lastSite M hM0 then pauliX * pauliZ else pauliX * 1) := by

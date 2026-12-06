@@ -282,6 +282,7 @@ i\cdot(-i)
     kind: "claim",
     title: { tex: String.raw`\sigma^y\sigma^x = (-i)\,\sigma^z` },
     labels: ["pauli_y_times_pauli_x"],
+    lean: ["Ising2D.pauli_y_times_pauli_x"],
     statement: [
       paragraph([
         ref("def_pauli_matrices"),
@@ -336,6 +337,7 @@ i\cdot(-i)
     kind: "claim",
     title: { tex: String.raw`\sigma^x\sigma^z = (-i)\,\sigma^y` },
     labels: ["pauli_x_times_pauli_z"],
+    lean: ["Ising2D.pauli_x_times_pauli_z"],
     statement: [
       paragraph([
         ref("def_pauli_matrices"),

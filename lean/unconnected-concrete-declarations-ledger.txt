@@ -317,10 +317,6 @@ Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm
 Ising2D.matDim_eq_of_isBasis
 Ising2D.matExpUnits_conj_eq_tsum
 Ising2D.matExpUnits_val
-Ising2D.matExp_conj_two_dim_y
-Ising2D.matExp_conj_two_dim_y_aux
-Ising2D.matExp_conj_two_dim_z
-Ising2D.matExp_conj_two_dim_z_aux
 Ising2D.matrixExp_neg_mul_matrixExp
 Ising2D.matrix_add_smul
 Ising2D.matrix_add_smul_apply

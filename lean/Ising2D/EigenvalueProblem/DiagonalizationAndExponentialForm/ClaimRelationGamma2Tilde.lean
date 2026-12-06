@@ -40,6 +40,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateTimesSelf
 
 namespace Ising2D
 
@@ -63,8 +64,7 @@ theorem gamma2_neg_thetaTilde_eq (M : ℕ) (μ : ℤ) :
 /-- **人手証明 (2) の等式**: `γ_2(θ)γ_2(-θ) = (-|γ_2(θ)|^2)_ℂ`（右辺は実数 `-|γ_2(θ)|^2` の像。人手の (2) と同じ形）。
 人手の (2) の 9 行の鎖に 1 段ずつ対応する。`complex_numbers_form_a_field`（積の結合律・可換律）は、主張から取り出した
 `complex_numbers_form_a_field_mul_assoc`・`complex_numbers_form_a_field_mul_comm` を当てる。
-`complex_conjugate_times_self` は本文に具体版の宣言が無く、
-`Complex.normSq_eq_conj_mul_self`（`absGamma2_sq` で `normSq` を `|γ_2(θ)|^2` に戻す）で受け取る。
+`complex_conjugate_times_self` は具体版 `complex_conjugate_times_self` を当てる。
 必要十分版 `NecSuf.mul_of_eq_neg_conj` の特殊化としての導出は `ClaimRelationGamma2TildeFromNecSuf.lean` に置く。 -/
 theorem gamma2_mul_gamma2_neg_eq_neg_absSq :
     gamma2 K θ * gamma2 K (-θ) = ((-(absGamma2 K θ ^ 2) : ℝ) : ℂ) :=
@@ -82,9 +82,9 @@ theorem gamma2_mul_gamma2_neg_eq_neg_absSq :
     _ = ((-1 : ℝ) : ℂ) * (star (gamma2 K θ) * gamma2 K θ) := by
         rw [complex_numbers_form_a_field_mul_comm (gamma2 K θ) (star (gamma2 K θ))]                       -- `complex_numbers_form_a_field` の積の可換律
     _ = ((-1 : ℝ) : ℂ) * ((absGamma2 K θ ^ 2 : ℝ) : ℂ) := by
-        rw [absGamma2_sq K θ, Complex.normSq_eq_conj_mul_self]; rfl
-          -- `complex_conjugate_times_self`。具体版の宣言が無いので、`absGamma2` の置き方から来る `absGamma2_sq`
-          -- （`|γ_2(θ)|^2 = normSq(γ_2(θ))`）と mathlib の `Complex.normSq_eq_conj_mul_self` の 2 つで受ける
+        rw [complex_conjugate_times_self (gamma2 K θ)]; rfl
+          -- `complex_conjugate_times_self`（`z → γ_2(θ)`）。`|γ_2(θ)|` の置き方 `absGamma2 K θ = √(normSq(γ_2(θ)))` は
+          -- mathlib の `‖γ_2(θ)‖` の定義と同じ式なので、`‖γ_2(θ)‖` との読み替えは `rfl`
     _ = (((-1) * absGamma2 K θ ^ 2 : ℝ) : ℂ) :=
         real_inclusion_mul (-1) (absGamma2 K θ ^ 2)                          -- `real_inclusion_preserves_product`
     _ = ((-(absGamma2 K θ ^ 2) : ℝ) : ℂ) := by

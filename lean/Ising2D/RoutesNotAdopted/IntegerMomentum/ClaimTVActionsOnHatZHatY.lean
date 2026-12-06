@@ -31,8 +31,8 @@
 
 原文が「入れ子交換子の偶奇の場合分け（`002`）→ テイラー係数の抽出（`005`）」の 2 段で
 やっていることを、Lean では **`ad X` が `span{hat(Z)_μ^{(-)}, hat(Y)_μ}` を保つ**という
-1 つの事実に集約し、既に形式化済みの `matExp_conj_two_dim_z` / `..._y`
-（`EigenvalueProblem/ReductionToATheta/ClaimExpConjugation.lean`）へ渡す。
+1 つの事実に集約し、2 次元不変部分空間での閉じた形 `NecSuf.exp_conj_two_dim_z` / `..._y`
+（`NecSuf/ExpConjugation.lean`。`actsBy_TConj_matExpUnits` を通して）へ渡す。
 
 1. `X_1 := (1/2) i K_1 H_1^{(-)}` について、`<commutator_of_H_and_Z_Y>` の (1) と (3)
    （`lie_H1_hatZ_same`, `lie_H1_hatY`）から

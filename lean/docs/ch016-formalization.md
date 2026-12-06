@@ -34,10 +34,10 @@
 | `Ising2D.sqrtM` / `sqrtM_ne_zero` / `sqrtM_sq` | `√M`（`M ∈ ℕ`）を ℂ の元として、`M ≠ 0` なら `s = (√M, 0) ≠ (0, 0)`（`√M > 0` は `inclusion_zz_to_rr_of_positive_is_at_least_one` と `sqrt_of_positive_real_is_positive`、続けて第 1 成分の比較）、`(√M)^2 = M` | `def_check_fermi` の係数の分母（分母 `u`・`d` が `ℂ^×` に属することは `diagonalization_check_P_D` Step 1） |
 | `Ising2D.checkPsiDag` / `Ising2D.checkPsi` | `ψ̌_μ^†`, `ψ̌_μ` | **`def_check_fermi`** |
 | `Ising2D.checkPsiDag_eq` / `checkPsi_eq` | 原文の「すなわち」の明示式との一致（`ψ̌_μ` の `Ž_μ` の係数は人手どおり `checkPPlus = r_ℂ/d` で、どちらも `rfl`） | 同（検算） |
-| `Ising2D.checkPPlus_eq_neg_checkP` / `checkPsi_eq_neg_checkP` | `r_ℂ/d = -((-(r_ℂ))/d)`（`def_complex_quotient`・`double_negation_in_cc`・`negation_times_complex_is_negation_of_product_in_cc` を 1 段ずつ引く 6 行の `calc`）と、それを当てた `ψ̌_μ = (-p_μ) Ž_μ + q Y̌_μ` | `check_number_operator_is_hermitian` (3) の準備 (e)（`r_ℂ/d_ν = -α_ν` の 5 行。(3) の鎖の 6 行目が右辺から左辺へ引く）、`anticommutator_of_check_psi` の必要十分版への受け渡し |
+| `Ising2D.checkPPlus_eq_neg_checkP` / `checkPsi_eq_neg_checkP_of_necSuf`（導出） | `r_ℂ/d = -((-(r_ℂ))/d)`（`def_complex_quotient`・`double_negation_in_cc`・`negation_times_complex_is_negation_of_product_in_cc` を 1 段ずつ引く 6 行の `calc`）と、それを当てた `ψ̌_μ = (-p_μ) Ž_μ + q Y̌_μ` | `check_number_operator_is_hermitian` (3) の準備 (e)（`r_ℂ/d_ν = -α_ν` の 5 行。(3) の鎖の 6 行目が右辺から左辺へ引く）、`anticommutator_of_check_psi` の必要十分版への受け渡し |
 | `Ising2D.checkP_mul_checkP_conj` | `p_μ p_{M+1-μ} = -1/(4M)` | `anticommutator_of_check_psi` Step 1 |
 | `Ising2D.checkQ_mul_checkQ` | `q^2 = 1/(4M)` | 同 |
-| `Ising2D.checkPsi_car` | CAR 3 式（必要十分版の系として導出） | **`anticommutator_of_check_psi`** |
+| `Ising2D.checkPsi_car` | CAR 3 式（準備 2 の係数つき展開 `acomm_checkZY_lincomb` と準備 5 の係数から具体版で計算） | **`anticommutator_of_check_psi`** |
 | `Ising2D.acomm_checkPsiDag_checkPsiDag` | `[ψ̌_μ^†, ψ̌_ν^†]₊ = 0` | 同 第 1 式 |
 | `Ising2D.acomm_checkPsiDag_checkPsi` | `[ψ̌_μ^†, ψ̌_ν]₊ = δ_{ν,M+1-μ} I` | 同 第 2 式 |
 | `Ising2D.acomm_checkPsi_checkPsi` | `[ψ̌_μ, ψ̌_ν]₊ = 0` | 同 第 3 式 |
@@ -52,7 +52,8 @@
 | `checkIndex_checkIdx` / `checkIdx_rev` / `checkIdx_eq_rev_iff`（`DefinitionCheckVprime.lean`） | `𝓜̌ = {1,…,M}` を `Fin M` で走らせる（人手の添字は名前を付けた写像の像 `Ising2D.finIndexToZZ M j`）。対の添字は `Fin.rev`（対合） | `def_check_Vprime` (1) |
 | `Ising2D.checkX` / `Ising2D.checkVprime` | `X̌`, `V̌' = exp(X̌)` | **`def_check_Vprime`** |
 | `Ising2D.checkVprimeUnits` / `isUnit_checkVprime` | `V̌'` の可逆性と `(V̌')^{-1} = exp(-X̌)` | 同 (2) |
-| `Ising2D.checkX_eq_carHam` | `X̌` は必要十分版 `NecSuf.carHam` そのもの | 橋渡し |
+| `Ising2D.lie_checkX_eq_sum` | `[X̌, W] = Σ g_ν [P_ν, W]` | `action_of_T_check_Vprime_on_check_psi` 準備 1〜5 |
+| `Ising2D.lie_checkPsiDagPair_checkPsiDag` / `lie_checkPsiDagPair_checkPsi` | 対の交換子 `[ψ̌_ν^†ψ̌_{M+1-ν}, ·]` を反交換子で表す | 同 Step 1・Step 1' |
 | `Ising2D.matExp_conj_eigen` | `[X,a] = c a ⟹ exp(X) a exp(-X) = e^c a` | `action_of_T_check_Vprime_on_check_psi` Step 3〜6 |
 | `Ising2D.lie_checkX_checkPsiDag` | `[X̌, ψ̌_μ^†] = γ(θ̃_μ) ψ̌_μ^†` | 同 準備 5 と Step 2 |
 | `Ising2D.lie_checkX_checkPsi` | `[X̌, ψ̌_μ] = -γ(θ̃_μ) ψ̌_μ` | 同 準備 5 と Step 2' |
@@ -112,8 +113,8 @@
 
 | 人手証明のラベル | 具体版 | 必要十分版 |
 | --- | --- | --- |
-| `anticommutator_of_check_psi` | `Ising2D.checkPsi_car` ほか 3 本（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimAnticommutatorCheckPsi.lean`） | **008 章の `Ising2D.NecSuf.car_of_coeffs` がそのまま使える**（`NecSuf/Fermion.lean`。新規作成不要だった） |
-| `action_of_T_check_Vprime_on_check_psi` Step 1〜2'（準備 5 を含む） | `Ising2D.lie_checkX_checkPsiDag` / `lie_checkX_checkPsi` | `Ising2D.NecSuf.lie_creAnn_cre` / `lie_creAnn_ann` / `lie_carHam_cre` / `lie_carHam_ann`（`NecSuf/FermionLadder.lean`、新規） |
+| `anticommutator_of_check_psi` | `Ising2D.checkPsi_car` ほか 3 本（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimAnticommutatorCheckPsi.lean`） | 008 章の `Ising2D.NecSuf.car_of_coeffs`（`NecSuf/Fermion.lean`）。特殊化は導出 `Ising2D.checkPsi_car_of_necSuf`（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimAnticommutatorCheckPsiFromNecSuf.lean`） |
+| `action_of_T_check_Vprime_on_check_psi` Step 1〜2'（準備 5 を含む） | `Ising2D.lie_checkX_checkPsiDag` / `lie_checkX_checkPsi` | `Ising2D.NecSuf.lie_creAnn_cre` / `lie_creAnn_ann` / `lie_carHam_cre` / `lie_carHam_ann`（`NecSuf/FermionLadder.lean`）。特殊化は導出 `Ising2D.checkX_eq_carHam_of_necSuf`・`Ising2D.lie_checkX_checkPsiDag_of_necSuf`・`Ising2D.lie_checkX_checkPsi_of_necSuf`（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimActionTCheckVprimeFromNecSuf.lean`） |
 | `action_of_T_check_Vprime_on_check_psi` Step 3〜6 | `Ising2D.matExp_conj_eigen` | `Ising2D.NecSuf.exp_conj_of_ad_eigen`（`NecSuf/ExpEigenvector.lean`、新規） |
 | `periodicity_of_check_fermi` (3) の `P̌_{M_col+1-μ}` | `Ising2D.checkPmat_conj` / `checkPmat_conj_denominator_ne_zero`（`ClaimCheckPmatConjugateIndex.lean`） | 置かない（必要十分版の要否）。鎖の 2 行目・3 行目は等しい元の代入だけで、代入先の演算（`\|·\|`・積・商）のどの性質も使わないので、抽象度を上げて取り除ける構造が無い |
 | `commutation_V_plus_check_psi` | `Ising2D.rowApply_checkPsi_row` ほか（`ClaimCommutationVPlusCheckPsi.lean`） | 置かない。結合律 `rowMul_rowMul` と Step 1 の `rowApply_rowMul` は具体版の時点で任意の `ℂ` 加群について述べてあり、Step 2 の残りは具体的な `P̌_μ`・`Ď_μ` による対角化の代入だけで、抽象度を上げて取り除ける構造が無い |
@@ -129,7 +130,7 @@
 
 - **008 章の必要十分版 CAR（`NecSuf.car_of_coeffs`）は半整数運動量でも一字一句そのまま使えた。**
   ただし `ψ̌_μ` の定義は人手どおり `Ž_μ` の係数を `r_ℂ/d` とするので、必要十分版が仮定する `(-p) z + q y` の形へは
-  `checkPsi_eq_neg_checkP` を通して渡す（必要十分版の側は書き換えていない）。
+  `checkPsi_eq_neg_checkP_of_necSuf`（導出）を通して渡す（必要十分版の側は書き換えていない）。
   必要十分版が要求するのは「反交換子がスカラー倍の `1` になること」と「係数についてのスカラー恒等式 2 本」
   だけで、対の条件が `μ+ν ≡ 0 (mod M)` から `ν = M+1-μ` へ変わっても、
   そこは `D` と `δ` の中身が変わるだけである。整数運動量／半整数運動量の違いは
