@@ -21,6 +21,7 @@
 `exp(log(tanh K₂))=tanh K₂` を与える箇所にだけ現れる。
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimTwoByTwoTransferIdentity
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 
 namespace Ising2D
@@ -38,9 +39,9 @@ theorem exp_two_Kstar_eq_inv_tanh {K2 : ℝ} (hK2 : 0 < K2) :
     calc
       Real.exp (-Real.log (Real.tanh K2)) * Real.exp (Real.log (Real.tanh K2)) =
           Real.exp (-Real.log (Real.tanh K2) + Real.log (Real.tanh K2)) := by
-            rw [Real.exp_add]
+            rw [real_scalar_exp_product]                -- `scalar_exp_product`
       _ = Real.exp 0 := by ring
-      _ = 1 := Real.exp_zero
+      _ = 1 := real_scalar_exp_zero                 -- `scalar_exp_zero`
   have hproductTanh : Real.exp (-Real.log (Real.tanh K2)) * Real.tanh K2 = 1 := by
     calc
       Real.exp (-Real.log (Real.tanh K2)) * Real.tanh K2 =
@@ -87,12 +88,13 @@ theorem sinh_two_eq_two_sinh_mul_cosh (K2 : ℝ) :
   have hexpSq : Real.exp K2 ^ 2 = Real.exp (2 * K2) := by
     calc
       Real.exp K2 ^ 2 = Real.exp K2 * Real.exp K2 := by ring
-      _ = Real.exp (K2 + K2) := by rw [Real.exp_add]
+      _ = Real.exp (K2 + K2) := real_scalar_exp_product K2 K2     -- `scalar_exp_product`
       _ = Real.exp (2 * K2) := by ring
   have hexpNegSq : Real.exp (-K2) ^ 2 = Real.exp (-(2 * K2)) := by
     calc
       Real.exp (-K2) ^ 2 = Real.exp (-K2) * Real.exp (-K2) := by ring
-      _ = Real.exp ((-K2) + (-K2)) := by rw [Real.exp_add]
+      _ = Real.exp ((-K2) + (-K2)) := real_scalar_exp_product (-K2) (-K2)
+                                                    -- `scalar_exp_product`
       _ = Real.exp (-(2 * K2)) := by ring
   symm
   calc

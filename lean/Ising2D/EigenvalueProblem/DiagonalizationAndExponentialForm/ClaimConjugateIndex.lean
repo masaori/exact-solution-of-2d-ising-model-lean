@@ -21,6 +21,7 @@
 （`𝓜̌` への制限は必要ない）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionCheckIndexSet
@@ -176,8 +177,7 @@ theorem neg_I_mul_real_inclusion_neg (x : ℝ) :
   （`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimExpOfNegativeIRealAsCosMinusISin.lean`）を当てる。
 - `cos(2πn_ℝ) = 1_ℝ` は実数の `Real.cos_int_mul_two_pi` である。`sin(2πn_ℝ) = 0_ℝ` は `2πj_ℝ = (2j)_ℝ π` と読み、
   `sin(nπ) = 0`（`Real.sin_int_mul_pi`）を `2j` に当てる。
-- 指数法則 `scalar_exp_product` の行は、`def_scalar_exp` の具体版が Lean に無いので mathlib の `Complex.exp_add` で表す
-  （`ClaimRealExpPositive.lean` などと同じ扱い）。
+- 指数法則 `scalar_exp_product` の行は、具体版 `complex_scalar_exp_product`（`ClaimScalarExpProductAndZero.lean`）で引く。
 - `(1_ℝ)_ℂ = (1_ℝ, 0_ℝ) = 1_ℂ`・`(0_ℝ)_ℂ = (0_ℝ, 0_ℝ) = 0_ℂ` は `inclusion_rr_to_cc` の `(r, 0)` そのもの（`rfl`）。 -/
 theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
     checkPhase M k ((M : ℤ) + 1 - μ) = checkPhase M (-k) μ := by
@@ -202,10 +202,10 @@ theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
     _ = Complex.exp ((-Complex.I) * ((2 * Real.pi * (k : ℝ) : ℝ) : ℂ)
           + Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by
         rw [neg_I_mul_real_inclusion_neg]
-      -- (∵ scalar_exp_product を K = ℂ で。Lean は mathlib の Complex.exp_add)
+      -- (∵ scalar_exp_product を K = ℂ で)
     _ = Complex.exp ((-Complex.I) * ((2 * Real.pi * (k : ℝ) : ℝ) : ℂ))
           * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) :=
-        Complex.exp_add _ _
+        (complex_scalar_exp_product _ _).symm
       -- (∵ negative_i_times_complex_is_negation_of_i_times を z = (2πj_ℝ)_ℂ で)
     _ = Complex.exp (-(Complex.I * ((2 * Real.pi * (k : ℝ) : ℝ) : ℂ)))
           * Complex.exp (Complex.I * (((k : ℝ) * thetaTilde M μ : ℝ) : ℂ)) := by

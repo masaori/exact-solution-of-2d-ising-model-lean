@@ -27,6 +27,7 @@
   008 章（整数運動量）では `γ(θ_μ) ≥ 0` しか言えない。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimDetATilde
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 
 namespace Ising2D
@@ -51,8 +52,8 @@ theorem gammaTilde_nonneg (M : ℕ) (μ : ℤ) : 0 ≤ gammaTilde P M μ :=
 `1 > 1` の矛盾から `t ≠ 0`、`t ≥ 0` と合わせて `t > 0` とする結論に 1 対 1 に対応する。
 人手は `μ ∈ 𝓜̌` で述べるが、ここは `g > 1` を `μ ∈ ℤ` 全体で与える `one_lt_gamma1R_thetaTilde`（仮定 `hdual`）から取る。
 `μ ∈ 𝓜̌` で述べた版は `TheoremMaxEigenvalueSimple.lean` の `gammaFn_thetaTilde_pos`（同じ鎖）。
-`arccosh_properties` (1)・(2)・`def_cosh_sinh`・`scalar_exp_zero` は本文に具体版の宣言が無く、mathlib の
-`Real.arcosh_nonneg`・`Real.cosh_arcosh`・`Real.cosh_eq`・`Real.exp_zero` で受け取る。
+`arccosh_properties` (1)・(2)・`def_cosh_sinh` は本文に具体版の宣言が無く、mathlib の
+`Real.arcosh_nonneg`・`Real.cosh_arcosh`・`Real.cosh_eq` で受け取る。`scalar_exp_zero` は具体版 `real_scalar_exp_zero` で引く。
 必要十分版 `NecSuf.arcosh_pos_of_one_lt` は同じ手順で、その特殊化は
 `ClaimGammaThetaTildeMuPositiveFromNecSuf.lean` の `gammaTilde_pos_of_necSuf`。 -/
 theorem gammaTilde_pos (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
@@ -79,7 +80,7 @@ theorem gammaTilde_pos (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
         _ = (Real.exp 0 + Real.exp (-0)) / 2 := Real.cosh_eq 0   -- `def_cosh_sinh`
         _ = (Real.exp 0 + Real.exp 0) / 2 := by
             rw [real_negation_of_zero_is_zero]                    -- `real_negation_of_zero_is_zero`
-        _ = (1 + 1) / 2 := by rw [Real.exp_zero]                 -- `scalar_exp_zero`（`K = ℝ`）
+        _ = (1 + 1) / 2 := by rw [real_scalar_exp_zero]         -- `scalar_exp_zero`（`K = ℝ`）
         _ = 1 := by norm_num                                     -- ℝ の四則
     -- 準備の `g > 1` と合わせて `1 > 1`（ℝ の順序に矛盾）
     have h11 : (1 : ℝ) < 1 := by rw [hchain] at hg; exact hg
