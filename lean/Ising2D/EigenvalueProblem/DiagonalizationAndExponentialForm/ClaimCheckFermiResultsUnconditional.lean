@@ -103,12 +103,12 @@ theorem TCheckVprime_checkPsi_pair (hM : M ≠ 0) (j : Fin M) :
     simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) (Complex.exp z)).symm
   constructor
   · rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
-    exact matExp_conj_eigen_of_scalar
+    exact matExp_conj_eigen_of_scalar_of_exp_product
       (lie_checkX_checkPsiDag P.const (gammaTildeC P M) hM
         (gamma2_thetaTilde_ne_zero_of_checkIndex P hM) j)
       (hscalar (gammaTildeC P M (finIndexToZZ M j)))
   · rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
-    exact matExp_conj_eigen_of_scalar
+    exact matExp_conj_eigen_of_scalar_of_exp_product
       (lie_checkX_checkPsi P.const (gammaTildeC P M) hM
         (gamma2_thetaTilde_ne_zero_of_checkIndex P hM)
         (fun μ _ => gammaTildeC_conj P hM μ) j)
