@@ -2940,6 +2940,9 @@ targets=(
   Ising2D.CheckFermiSetup.trace_mul_nOp_eq_half
   Ising2D.CheckFermiSetup.trace_mul_projFactor_eq_half
   Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft
+  Ising2D.CheckFermiSetup.trace_nOpProd
+  Ising2D.CheckFermiSetup.trace_nOp
+  Ising2D.CheckFermiSetup.trace_nOpProd_univ
   Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft_of_necSuf
   Ising2D.CheckFermiSetup.projFactor_eq_of_necSuf
   Ising2D.CheckFermiSetup.trace_nOp_finProdLeft_of_necSuf
@@ -3528,10 +3531,16 @@ targets=(
   Ising2D.CheckFermiSetup.iSup_range_Qproj_eq_top_of_necSuf
   Ising2D.CheckFermiSetup.iSupIndep_range_Qproj
   Ising2D.CheckFermiSetup.iSupIndep_range_Qproj_of_necSuf
+  Ising2D.CheckFermiSetup.exists_eigenBasis_of_mul_Qproj
+  Ising2D.CheckFermiSetup.exists_conj_diagonal_of_mul_Qproj
   Ising2D.CheckFermiSetup.exists_eigenBasis_Vprime
+  Ising2D.CheckFermiSetup.exists_eigenBasis_Vprime_of_necSuf
   Ising2D.CheckFermiSetup.exists_conj_diagonal_Vprime
+  Ising2D.CheckFermiSetup.exists_conj_diagonal_Vprime_of_necSuf
   Ising2D.exists_eigenBasis_VPlus
+  Ising2D.exists_eigenBasis_VPlus_of_necSuf
   Ising2D.exists_conj_diagonal_VPlus
+  Ising2D.exists_conj_diagonal_VPlus_of_necSuf
   # --- 本文から参照用ノートへ退避した整数運動量の経路の形式化の記録（RoutesNotAdopted/IntegerMomentum/。必要十分版は NecSuf/DiscreteFourier.lean・NecSuf/FourierClifford.lean・NecSuf/CommutatorClifford.lean・NecSuf/TVAction.lean・NecSuf/Fermion.lean・NecSuf/NumberOperator.lean・NecSuf/JointEigenspace.lean・NecSuf/JointEigenspaceDecomposition.lean）---
   Ising2D.Vmat_posDef
   Ising2D.trace_Vmat_pos

@@ -8,8 +8,8 @@
 `finiteMatrixProduct`、相異なる添字の列は単射 `μ : Fin k → 𝓜̌`）と、基底段階 `trace_identity_base_case`（`k = 0`）である。
 その**必要十分版**は `Ising2D/NecSuf/TraceOfNumberOperatorProductByLastFactor.lean` の `NecSuf.tau_finProdLeft_projFactor`（同じ手順）で、
 特殊化は `ClaimTraceCheckNumberOperatorProductFromNecSuf.lean` の `trace_projFactor_finProdLeft_of_necSuf`。
-人手の主張の「とくに」（`ň` だけの積）は、本文で引くブロックが無いので具体版を置かず、同じ導出の
-`trace_nOp_finProdLeft_of_necSuf`・`trace_nOp_of_necSuf`・`trace_nOp_finProdLeft_all_of_necSuf` が述べる。
+人手の主張の「とくに」（`ň` だけの積）は、`trace_projFactor_finProdLeft` を `T := 𝓜̌` で使い `projFactor_of_mem` で `ň` へ書き換える
+`trace_nOpProd`・`trace_nOp`・`trace_nOpProd_univ` が述べる（導出の特殊化は `*_of_necSuf`）。
 
 ## 章 009 との違い
 
@@ -312,6 +312,26 @@ theorem trace_projFactor_finProdLeft (T : Finset (CheckIdx M)) :
       _ = 1 * (2 : ℂ) ^ (M - (r + 1 + 1)) := by rw [inv_two_mul_two_prep4]
                                                                 -- 準備 4 の `2_ℂ^{-1} 2_ℂ = 1_ℂ`
       _ = (2 : ℂ) ^ (M - (r + 1 + 1)) := complex_numbers_form_a_field_one_mul _                    -- `complex_numbers_form_a_field` の積の単位元
+
+/-- **原文 `trace_of_check_number_operator_product`** の「とくに」: 相異なる `μ_1,…,μ_k ∈ 𝓜̌` について
+`tr(ň_{μ_1}⋯ň_{μ_k}) = 2^{M_col-k}`（`k ≥ 1`、人手の `k` が Lean の `r + 1`）。 -/
+theorem trace_nOpProd (r : ℕ) (μ : Fin (r + 1) → CheckIdx M) (hμ : Function.Injective μ) :
+    (finiteMatrixProduct r (fun j => F.nOp (μ j))).trace = (2 : ℂ) ^ (M - (r + 1)) := by
+  have he : (fun j => F.projFactor Finset.univ (μ j)) = fun j => F.nOp (μ j) :=
+    funext fun j => F.projFactor_of_mem (Finset.mem_univ _)   -- 「e_1 = ⋯ = e_k = 1 と取れば」: `R_μ^{(1)} = ň_μ`
+  rw [← he]
+  exact F.trace_projFactor_finProdLeft Finset.univ r μ hμ     -- 主張の式（`T := 𝓜̌`）
+
+/-- **原文 `trace_of_check_number_operator_product`** の「とくに」: `tr(ň_μ) = 2^{M_col-1}`（`k = 1`）。 -/
+theorem trace_nOp (i : CheckIdx M) : (F.nOp i).trace = (2 : ℂ) ^ (M - 1) := by
+  have h := F.trace_nOpProd 0 (fun _ => i) (fun a b _ => Fin.ext (by omega))   -- 直前の式の `k = 1`
+  rwa [finiteMatrixProduct_zero] at h                                          -- `def_finite_product_of_matrices`（`r → 1`）
+
+/-- **原文 `trace_of_check_number_operator_product`** の「とくに」: `k = M_col` のとき `tr(ň_1⋯ň_{M_col}) = 1`
+（人手の `M_col` が Lean の `r + 1`、相異なる `M_col` 個の添字は単射 `μ`）。 -/
+theorem trace_nOpProd_univ {r : ℕ} (F : CheckFermiSetup (r + 1)) (μ : Fin (r + 1) → CheckIdx (r + 1))
+    (hμ : Function.Injective μ) : (finiteMatrixProduct r (fun j => F.nOp (μ j))).trace = 1 := by
+  rw [F.trace_nOpProd r μ hμ, Nat.sub_self, pow_zero]   -- `2^{M_col - M_col} = 2^0 = 1`（`def_power_of_complex_number`）
 
 end CheckFermiSetup
 

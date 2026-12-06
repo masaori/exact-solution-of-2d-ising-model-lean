@@ -601,27 +601,6 @@ theorem sum_Qproj_step2 {r : ℕ} (F : CheckFermiSetup (r + 1)) :
     _ = 1 := tensorPow_finite_product_of_identity_matrices r
                                                         -- `finite_product_of_identity_matrices`（`r → M_col`）
 
-/-- `{0,1}^{r+1}` の上の和 `binaryWordMatrixSum_tensorPow` は、語の上の `Finset.sum` に等しい（Lean だけの読み替え。下流の主張の和は
-`Finset.sum` で述べてある）。 -/
-theorem binaryWordMatrixSum_tensorPow_eq_sum :
-    ∀ (r : ℕ) (B : (Fin (r + 1) → Fin 2) → TensorPow M), binaryWordMatrixSum_tensorPow r B = ∑ ε, B ε
-  | 0, B => by
-    rw [binaryWordMatrixSum_zero_tensorPow, add_comm,
-      ← Fin.sum_univ_two (fun e => B (fun _ => e))]
-    exact Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin 2)).symm _ _ (fun _ => rfl)
-  | r + 1, B => by
-    rw [binaryWordMatrixSum_succ_tensorPow, binaryWordMatrixSum_tensorPow_eq_sum r]
-    calc ∑ ε' : Fin (r + 1) → Fin 2,
-          (B (Fin.snoc (α := fun _ => Fin 2) ε' 1) + B (Fin.snoc (α := fun _ => Fin 2) ε' 0))
-        = ∑ ε' : Fin (r + 1) → Fin 2, ∑ e : Fin 2, B (Fin.snoc (α := fun _ => Fin 2) ε' e) := by
-          refine Finset.sum_congr rfl (fun ε' _ => ?_)
-          rw [Fin.sum_univ_two, add_comm]
-      _ = ∑ p : (Fin (r + 1) → Fin 2) × Fin 2, B (Fin.snoc (α := fun _ => Fin 2) p.1 p.2) :=
-          (Fintype.sum_prod_type (fun p : (Fin (r + 1) → Fin 2) × Fin 2 =>
-            B (Fin.snoc (α := fun _ => Fin 2) p.1 p.2))).symm
-      _ = ∑ ε : Fin (r + 2) → Fin 2, B ε :=
-          Fintype.sum_equiv ((Equiv.prodComm _ _).trans (Fin.snocEquiv (fun _ => Fin 2))) _ _ (fun _ => rfl)
-
 /-- Lean の `sum_Qproj` の和（`𝓜̌` の部分集合の上の `Finset.sum`）は、人手の和 `Σ_{ε∈{0,1}^𝓜̌}`（`binaryWordMatrixSum_tensorPow`）に等しい。
 人手の証明の行ではなく、Lean の二つの和をつなぐ等式である。語から部分集合への全単射 `finsetOfBinWord` で添字を付け替え、
 `binaryWordMatrixSum_tensorPow_eq_sum` で二つの和をつなぐ。 -/

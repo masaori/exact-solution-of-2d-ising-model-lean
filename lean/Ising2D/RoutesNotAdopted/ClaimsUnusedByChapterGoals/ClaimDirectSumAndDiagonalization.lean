@@ -12,9 +12,9 @@
   (2) の「`Λ̌_ε > 0`」「固有値はどれも正の実数 `Λ̌_ε` を `ℂ` へ移した元」
 
 このファイルはその具体版の形式化の記録として残す。(5) は `isInternal_range_Qproj`・`iSup_range_Qproj_eq_top`・`iSupIndep_range_Qproj`（Step 5 の鎖から運ぶ）である。
-必要十分版 `Ising2D/NecSuf/JointEigenspaceDecomposition.lean` の特殊化（(5) の `isInternal_range_Qproj_of_necSuf`・`iSup_range_Qproj_eq_top_of_necSuf`・
-`iSupIndep_range_Qproj_of_necSuf`、`V̌'`・`V^{(+)}` の対角化可能性の `exists_eigenBasis_Vprime`・`exists_conj_diagonal_Vprime`・
-`exists_eigenBasis_VPlus`・`exists_conj_diagonal_VPlus`）は、導出 `ClaimDirectSumAndDiagonalizationFromNecSuf.lean` に置く。
+`V̌'`・`V^{(+)}` の対角化可能性は `exists_eigenBasis_Vprime`・`exists_conj_diagonal_Vprime`・`exists_eigenBasis_VPlus`・`exists_conj_diagonal_VPlus`
+で、(5) の直和と (4) の `dim im Q̌_ε = 1` から基底を作る `exists_eigenBasis_of_mul_Qproj`・`exists_conj_diagonal_of_mul_Qproj` に射影の等式を渡す。
+必要十分版 `Ising2D/NecSuf/JointEigenspaceDecomposition.lean` の特殊化（それぞれの `*_of_necSuf`）は、導出 `ClaimDirectSumAndDiagonalizationFromNecSuf.lean` に置く。
 このファイルはそれを引かない。
 
 半整数運動量では `tr(Q̌_ε) = 1` なので、直和成分はすべて 1 次元であり、
@@ -244,6 +244,88 @@ theorem isInternal_range_Qproj :
       LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T)) :=
   DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top F.iSupIndep_range_Qproj F.iSup_range_Qproj_eq_top
 
+/-! ## `V̌'` の対角化可能性（原文 `eigenvalues_of_check_Vprime`） -/
+
+/-- 射影の等式 `A Q̌_ε = c_ε Q̌_ε` を満たす `A` について、(5) の直和 `isInternal_range_Qproj` の各成分 `im Q̌_ε` に
+(4) の `dim im Q̌_ε = 1`（`finrank_range_Qproj`）から 1 本の基底を取り、それらを合わせた基底（`DirectSum.IsInternal.collectedBasis`）を
+作る（`exists_eigenBasis_VPlus_of_joint_eigenspaces` と同じ手順）。`im Q̌_ε` の元 `y = Q̌_ε x` は `Ay = (AQ̌_ε)x = c_ε Q̌_ε x = c_ε y`
+で固有ベクトルなので、その基底での表現行列は対角行列である。添字は次元の一致で `Conf M` へ付け替える。
+人手は直和・基底・表現行列を本文で定めずに使っており、Lean はそれを mathlib の `DirectSum.IsInternal`・`Basis`・`LinearMap.toMatrix` で読む。 -/
+theorem exists_eigenBasis_of_mul_Qproj (A : TensorPow M) (c : Finset (CheckIdx M) → ℂ)
+    (hA : ∀ T, A * F.Qproj T = c T • F.Qproj T) :
+    ∃ (b : Basis (Conf M) ℂ (Conf M → ℂ)) (lam : Conf M → ℂ),
+      (∀ a, ∃ T : Finset (CheckIdx M), lam a = c T) ∧
+      (∀ a, A.mulVec (b a) = lam a • b a) ∧
+      LinearMap.toMatrix b b (Matrix.toLinAlgEquiv' A) = Matrix.diagonal lam := by
+  classical
+  -- (4) の `dim_ℂ im Q̌_ε = 1`（`finrank_range_Qproj` は `ℂ` の元としての等式なので、自然数へ戻す）
+  have hfin : ∀ T : Finset (CheckIdx M),
+      Module.finrank ℂ (LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T))) = 1 := fun T => by
+    have h := F.finrank_range_Qproj T
+    exact_mod_cast h
+  -- 各 `im Q̌_ε` の 1 本の基底
+  let bT : ∀ T : Finset (CheckIdx M),
+      Basis Unit ℂ (LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T))) :=
+    fun T => Module.basisUnique Unit (hfin T)
+  -- `im Q̌_ε` の元は固有値 `c_ε` の固有ベクトル: `A(Q̌_ε x) = (AQ̌_ε)x = (c_ε Q̌_ε)x = c_ε(Q̌_ε x)`
+  have heig : ∀ (T : Finset (CheckIdx M)) (y : Conf M → ℂ),
+      y ∈ LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T)) → A.mulVec y = c T • y := by
+    rintro T _ ⟨x, rfl⟩
+    rw [Matrix.toLinAlgEquiv'_apply, ← mat_mult_associative_mulVec_tensorPow, hA T, smul_mulVec_tensorPow]
+  -- (5) の直和から、それらを合わせた `ℂ^{2^M}` の基底
+  let B := F.isInternal_range_Qproj.collectedBasis bT
+  have hB : ∀ i, A.mulVec (B i) = c i.1 • B i := fun i =>
+    heig i.1 _ (by rw [DirectSum.IsInternal.collectedBasis_coe]; exact (bT i.1 i.2).2)
+  let e := B.indexEquiv (Pi.basisFun ℂ (Conf M))
+  refine ⟨B.reindex e, fun a => c (e.symm a).1, fun a => ⟨(e.symm a).1, rfl⟩, fun a => ?_, ?_⟩
+  · rw [Basis.reindex_apply]
+    exact hB _
+  · ext a b
+    rw [LinearMap.toMatrix_apply, Basis.reindex_apply, Matrix.toLinAlgEquiv'_apply, hB (e.symm b), map_smul,
+      Finsupp.smul_apply, Basis.repr_reindex_apply, Basis.repr_self, Matrix.diagonal_apply]
+    by_cases hab : a = b
+    · subst hab; simp
+    · have hne : e.symm b ≠ e.symm a := fun hc => hab (e.symm.injective hc).symm
+      simp [hab]
+
+/-- 相似変換で対角化できる形: `exists_eigenBasis_of_mul_Qproj` の基底 `b` と標準基底の間の基底の変換行列を `P`・`P'` に取る。 -/
+theorem exists_conj_diagonal_of_mul_Qproj (A : TensorPow M) (c : Finset (CheckIdx M) → ℂ)
+    (hA : ∀ T, A * F.Qproj T = c T • F.Qproj T) :
+    ∃ (P P' : TensorPow M) (lam : Conf M → ℂ),
+      P * P' = 1 ∧ P' * P = 1 ∧ P' * A * P = Matrix.diagonal lam := by
+  classical
+  obtain ⟨b, lam, _, _, hdiag⟩ := F.exists_eigenBasis_of_mul_Qproj A c hA
+  refine ⟨(Pi.basisFun ℂ (Conf M)).toMatrix b, b.toMatrix (Pi.basisFun ℂ (Conf M)), lam,
+    Basis.toMatrix_mul_toMatrix_flip _ _, Basis.toMatrix_mul_toMatrix_flip _ _, ?_⟩
+  have hAe : LinearMap.toMatrix (Pi.basisFun ℂ (Conf M)) (Pi.basisFun ℂ (Conf M))
+      (Matrix.toLinAlgEquiv' A) = A := by
+    ext i j
+    simp [Matrix.toLinAlgEquiv'_apply, Matrix.mulVec_single]
+  calc b.toMatrix (Pi.basisFun ℂ (Conf M)) * A * (Pi.basisFun ℂ (Conf M)).toMatrix b
+      = b.toMatrix (Pi.basisFun ℂ (Conf M))
+          * LinearMap.toMatrix (Pi.basisFun ℂ (Conf M)) (Pi.basisFun ℂ (Conf M)) (Matrix.toLinAlgEquiv' A)
+          * (Pi.basisFun ℂ (Conf M)).toMatrix b := by rw [hAe]
+    _ = LinearMap.toMatrix b b (Matrix.toLinAlgEquiv' A) :=
+        _root_.basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix
+          (b := b) (b' := Pi.basisFun ℂ (Conf M)) (c := b) (c' := Pi.basisFun ℂ (Conf M)) _
+    _ = Matrix.diagonal lam := hdiag
+
+/-- **原文 `eigenvalues_of_check_Vprime` の「`V̌'` は対角化可能」**（具体版）:
+`V̌'` の固有ベクトルからなる `ℂ^{2^M}` の基底が存在し、固有値は `exp(ǧ(ε))`、表現行列は対角行列である。
+射影の等式 `V̌' Q̌_ε = e^{ǧ(ε)} Q̌_ε`（`Vprime_mul_Qproj`）を `exists_eigenBasis_of_mul_Qproj` に渡す。 -/
+theorem exists_eigenBasis_Vprime (g : CheckIdx M → ℝ) :
+    ∃ (b : Basis (Conf M) ℂ (Conf M → ℂ)) (lam : Conf M → ℂ),
+      (∀ a, ∃ T : Finset (CheckIdx M), lam a = ((Real.exp (F.gval g T) : ℝ) : ℂ)) ∧
+      (∀ a, (F.Vprime g).mulVec (b a) = lam a • b a) ∧
+      LinearMap.toMatrix b b (Matrix.toLinAlgEquiv' (F.Vprime g)) = Matrix.diagonal lam :=
+  F.exists_eigenBasis_of_mul_Qproj (F.Vprime g) _ (F.Vprime_mul_Qproj g)
+
+/-- **原文 `eigenvalues_of_check_Vprime` の「相似変換で対角化できる」形**（具体版）。 -/
+theorem exists_conj_diagonal_Vprime (g : CheckIdx M → ℝ) :
+    ∃ (P P' : TensorPow M) (lam : Conf M → ℂ),
+      P * P' = 1 ∧ P' * P = 1 ∧ P' * F.Vprime g * P = Matrix.diagonal lam :=
+  F.exists_conj_diagonal_of_mul_Qproj (F.Vprime g) _ (F.Vprime_mul_Qproj g)
+
 end CheckFermiSetup
 
 /-! ## `V^{(+)}` の対角化可能性（原文 `eigenvalues_of_V_plus`） -/
@@ -358,6 +440,31 @@ theorem eigenvalue_VPlus_eq_positive_real {r : ℕ} (F : CheckFermiSetup (r + 1)
 theorem card_eps_index (r : ℕ) : Fintype.card (Finset (CheckIdx (r + 1))) = 2 ^ (r + 1) := by
   rw [Fintype.card_finset, CheckIdx.card]
 
+
+/-- **原文 `eigenvalues_of_V_plus` の「`V^{(+)}` は対角化可能」**（具体版）:
+`V^{(+)}` の固有ベクトルからなる基底が存在し、固有値は `Λ̌_ε`、表現行列は対角行列である。
+射影の等式 `V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`（`VPlus_mul_Qproj`）を `exists_eigenBasis_of_mul_Qproj` に渡す
+（人手の段落と 1 対 1 の形は `exists_eigenBasis_VPlus_of_joint_eigenspaces`）。 -/
+theorem exists_eigenBasis_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
+    {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
+    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
+    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) :
+    ∃ (b : Basis (Conf M) ℂ (Conf M → ℂ)) (lam : Conf M → ℂ),
+      (∀ a, ∃ T : Finset (CheckIdx M), lam a = ((checkBigLambda F g s2 T : ℝ) : ℂ)) ∧
+      (∀ a, (VPlus M s2 K1 K2star).mulVec (b a) = lam a • b a) ∧
+      LinearMap.toMatrix b b (Matrix.toLinAlgEquiv' (VPlus M s2 K1 K2star))
+        = Matrix.diagonal lam :=
+  F.exists_eigenBasis_of_mul_Qproj (VPlus M s2 K1 K2star) _ (VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq)
+
+/-- **原文 `eigenvalues_of_V_plus` の「相似変換で対角化できる」形**（具体版）。 -/
+theorem exists_conj_diagonal_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
+    {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
+    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
+    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) :
+    ∃ (P P' : TensorPow M) (lam : Conf M → ℂ),
+      P * P' = 1 ∧ P' * P = 1 ∧
+        P' * VPlus M s2 K1 K2star * P = Matrix.diagonal lam :=
+  F.exists_conj_diagonal_of_mul_Qproj (VPlus M s2 K1 K2star) _ (VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq)
 
 end EigenVPlus
 

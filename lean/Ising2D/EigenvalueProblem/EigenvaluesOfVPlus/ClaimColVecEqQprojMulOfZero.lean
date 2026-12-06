@@ -31,7 +31,7 @@ theorem colVec_eq_Qproj_mul_of_zero {r : ℕ} (F : CheckFermiSetup (r + 1)) (ε�
         rw [CheckFermiSetup.sum_Qproj_step2 F]
                                                         -- `check_joint_eigenspace_decomposition` (2) を右辺から左辺へ
     _ = (∑ ε : Fin (r + 1) → Fin 2, F.Qproj (CheckFermiSetup.finsetOfBinWord ε)) * x := by
-        rw [CheckFermiSetup.binaryWordMatrixSum_tensorPow_eq_sum]
+        rw [binaryWordMatrixSum_tensorPow_eq_sum]
                                                         -- 運ぶ段（人手の行は無い）: 同じ和の二つの表し方を付け替える
     _ = ∑ ε : Fin (r + 1) → Fin 2, F.Qproj (CheckFermiSetup.finsetOfBinWord ε) * x := Matrix.sum_mul _ _ x
                                                         -- `sum_over_binary_words_distributes_in_left_factor`

@@ -9,9 +9,8 @@
 具体版の有限積 `finiteMatrixProduct` は `finiteMatrixProduct_eq_finProdLeft` で必要十分版の `NecSuf.finProdLeft` へ、
 具体版の因子 `projFactor` は `projFactor_eq_of_necSuf` で必要十分版の `NecSuf.projFactor` へ移す。
 
-人手の主張の「とくに」（`e_1 = ⋯ = e_k = 1` の `ň` だけの積）も、同じ特殊化を `T := 𝓜̌` で使って具体版の形で述べる
-（`trace_nOp_finProdLeft_of_necSuf`・`trace_nOp_of_necSuf`・`trace_nOp_finProdLeft_all_of_necSuf`）。
-本文で「とくに」を引くブロックが無いので、具体版の宣言は置かない。
+人手の主張の「とくに」（`e_1 = ⋯ = e_k = 1` の `ň` だけの積）の具体版 `trace_nOpProd`・`trace_nOp`・`trace_nOpProd_univ` も、
+同じ特殊化を `T := 𝓜̌` で使って同じ形で得る（`trace_nOp_finProdLeft_of_necSuf`・`trace_nOp_of_necSuf`・`trace_nOp_finProdLeft_all_of_necSuf`）。
 -/
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimTraceCheckNumberOperatorProduct
 import Ising2D.NecSuf.TraceOfNumberOperatorProductByLastFactor
@@ -39,7 +38,7 @@ theorem trace_projFactor_finProdLeft_of_necSuf (T : Finset (CheckIdx M)) (r : �
   rw [finiteMatrixProduct_eq_finProdLeft, F.projFactor_eq_of_necSuf]
   exact h
 
-/-- 人手の「とくに」: 相異なる `μ_1,…,μ_k ∈ 𝓜̌` について `tr(ň_{μ_1}⋯ň_{μ_k}) = 2^{M_col-k}`（`k ≥ 1`、人手の `k` が Lean の `r + 1`）。
+/-- 具体版 `trace_nOpProd`（人手の「とくに」）: 相異なる `μ_1,…,μ_k ∈ 𝓜̌` について `tr(ň_{μ_1}⋯ň_{μ_k}) = 2^{M_col-k}`（`k ≥ 1`、人手の `k` が Lean の `r + 1`）。
 `trace_projFactor_finProdLeft_of_necSuf` を `T := 𝓜̌`（`e_1 = ⋯ = e_k = 1`）で使う。 -/
 theorem trace_nOp_finProdLeft_of_necSuf (r : ℕ) (μ : Fin (r + 1) → CheckIdx M) (hμ : Function.Injective μ) :
     (finiteMatrixProduct r (fun j => F.nOp (μ j))).trace = (2 : ℂ) ^ (M - (r + 1)) := by
@@ -48,12 +47,12 @@ theorem trace_nOp_finProdLeft_of_necSuf (r : ℕ) (μ : Fin (r + 1) → CheckIdx
     funext fun j => F.projFactor_of_mem (Finset.mem_univ _)
   rwa [he] at h
 
-/-- 人手の「とくに」: `tr(ň_μ) = 2^{M_col-1}`（`k = 1`）。 -/
+/-- 具体版 `trace_nOp`（人手の「とくに」）: `tr(ň_μ) = 2^{M_col-1}`（`k = 1`）。 -/
 theorem trace_nOp_of_necSuf (i : CheckIdx M) : (F.nOp i).trace = (2 : ℂ) ^ (M - 1) := by
   have h := F.trace_nOp_finProdLeft_of_necSuf 0 (fun _ => i) (fun a b _ => Fin.ext (by omega))
   rwa [finiteMatrixProduct_zero] at h
 
-/-- 人手の「とくに」: `k = M_col` のとき `tr(ň_1⋯ň_{M_col}) = 1`（人手の `M_col` が Lean の `r + 1`、相異なる `M_col` 個の添字は単射 `μ`）。 -/
+/-- 具体版 `trace_nOpProd_univ`（人手の「とくに」）: `k = M_col` のとき `tr(ň_1⋯ň_{M_col}) = 1`（人手の `M_col` が Lean の `r + 1`、相異なる `M_col` 個の添字は単射 `μ`）。 -/
 theorem trace_nOp_finProdLeft_all_of_necSuf {r : ℕ} (F : CheckFermiSetup (r + 1)) (μ : Fin (r + 1) → CheckIdx (r + 1))
     (hμ : Function.Injective μ) : (finiteMatrixProduct r (fun j => F.nOp (μ j))).trace = 1 := by
   rw [F.trace_nOp_finProdLeft_of_necSuf r μ hμ, Nat.sub_self, pow_zero]

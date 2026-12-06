@@ -53,9 +53,9 @@ theorem iSupIndep_range_Qproj_of_necSuf :
 
 /-! ## `V̌'` の対角化可能性（原文 `eigenvalues_of_check_Vprime`） -/
 
-/-- **原文 `eigenvalues_of_check_Vprime` の「`V̌'` は対角化可能」**:
+/-- **原文 `eigenvalues_of_check_Vprime` の「`V̌'` は対角化可能」**（具体版 `exists_eigenBasis_Vprime` を必要十分版の特殊化として得る）:
 `V̌'` の固有ベクトルからなる `ℂ^{2^M}` の基底が存在し、表現行列は対角行列である。 -/
-theorem exists_eigenBasis_Vprime (g : CheckIdx M → ℝ) :
+theorem exists_eigenBasis_Vprime_of_necSuf (g : CheckIdx M → ℝ) :
     ∃ (b : Basis (Conf M) ℂ (Conf M → ℂ)) (lam : Conf M → ℂ),
       (∀ a, ∃ T : Finset (CheckIdx M), lam a = ((Real.exp (F.gval g T) : ℝ) : ℂ)) ∧
       (∀ a, (F.Vprime g).mulVec (b a) = lam a • b a) ∧
@@ -64,8 +64,8 @@ theorem exists_eigenBasis_Vprime (g : CheckIdx M → ℝ) :
     (A := F.Vprime g) (Q := F.Qproj) (c := fun T => ((Real.exp (F.gval g T) : ℝ) : ℂ))
     (fun _ _ h => F.Qproj_mul_Qproj_of_ne h) F.sum_Qproj (F.Vprime_mul_Qproj g)
 
-/-- **原文 `eigenvalues_of_check_Vprime` の「相似変換で対角化できる」形**。 -/
-theorem exists_conj_diagonal_Vprime (g : CheckIdx M → ℝ) :
+/-- **原文 `eigenvalues_of_check_Vprime` の「相似変換で対角化できる」形**（具体版 `exists_conj_diagonal_Vprime` の特殊化）。 -/
+theorem exists_conj_diagonal_Vprime_of_necSuf (g : CheckIdx M → ℝ) :
     ∃ (P P' : TensorPow M) (lam : Conf M → ℂ),
       P * P' = 1 ∧ P' * P = 1 ∧ P' * F.Vprime g * P = Matrix.diagonal lam :=
   NecSuf.exists_conj_diagonal_of_matrix_proj
@@ -80,8 +80,8 @@ variable {M : ℕ}
 /-- **原文 `eigenvalues_of_V_plus` の「`V^{(+)}` は対角化可能」**（必要十分版
 `NecSuf.exists_eigenBasis_of_matrix_proj` の特殊化）:
 `V^{(+)}` の固有ベクトルからなる基底が存在し、固有値は `Λ̌_ε` である。
-人手の段落と 1 対 1 の具体版は `ClaimDirectSumAndDiagonalization.lean` の `exists_eigenBasis_VPlus_of_joint_eigenspaces` である。 -/
-theorem exists_eigenBasis_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
+具体版は `ClaimDirectSumAndDiagonalization.lean` の `exists_eigenBasis_VPlus`（人手の段落と 1 対 1 の形は `exists_eigenBasis_VPlus_of_joint_eigenspaces`）である。 -/
+theorem exists_eigenBasis_VPlus_of_necSuf (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
     (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) :
@@ -96,8 +96,8 @@ theorem exists_eigenBasis_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     (fun _ _ h => F.Qproj_mul_Qproj_of_ne h) F.sum_Qproj
     (VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq)
 
-/-- **原文 `eigenvalues_of_V_plus` の「相似変換で対角化できる」形**。 -/
-theorem exists_conj_diagonal_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
+/-- **原文 `eigenvalues_of_V_plus` の「相似変換で対角化できる」形**（具体版 `exists_conj_diagonal_VPlus` の特殊化）。 -/
+theorem exists_conj_diagonal_VPlus_of_necSuf (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
     (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) :
