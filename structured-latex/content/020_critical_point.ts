@@ -1664,6 +1664,7 @@ t
         "2026-11-08: 証明の準備にあった arcsin(−1) = −π/2・−π/2 < π/2・0 < π の 3 本の鎖を独立の主張 pi_is_positive へ移し、0 < π/2 の鎖の根拠をその参照にした。",
         "2026-11-09: 主張の π の説明を、remark_real_analysis_facts_R3_R4 の円周率の項から、arcsin_is_bijection の π と arcsin_of_one_is_half_pi の参照にした（pi_is_positive と揃えた）。値と主張は不変。",
         "四層のうち記述と SageMath まで。Lean は置かない: 本文の π は弧の長さで定めた実数（arcsin(1) = π/2）で、Lean の Real.pi は定義が違い、本文の arcsin・sin・弧の長さの具体版も Lean に無いので、人手と 1 対 1 の具体版を置けない。",
+        "2026-12-06: Lean の具体版 zero_in_closed_interval_from_minus_half_pi_to_half_pi を置いた。π は Lean の Real.pi で読む（pi_squared_numerical_bounds の具体版と同じ読み方）。sine_zero・cosine_zero の具体版がこの主張を引くため。直前の「Lean は置かない」はこの日までの扱いである。",
         "2026-11-15（Lean の通しの証明のゴールラインの確認）: 0 < π/2 の鎖の 1 行目 0 = 0/2 の名前だけの根拠「ℝ で 0/x = 0（x ≠ 0）」を real_zero_divided_is_zero（x → 2）を右辺から左辺へ当てる参照に替えた。式は不変。",
         "2026-11-15（Lean の通しの証明のゴールラインの確認）: 0 < π/2 の鎖の根拠「x < y, c > 0 ⇒ x/c < y/c」は順序体の公理ではなく導いた事実だったので、準備に 0 < 2^{-1}（正の数の逆数は正）を置き、鎖を 0 < π·2^{-1}（正の数どうしの積は正）= π/2（def_real_quotient を右辺から左辺へ）の 2 行に替えた（1 行目の 0 = 0/2 は要らなくなったので外した）。−π/2 < 0 の鎖の a + 0 = a・順序と加法の両立に set_and_algebra_notation の参照を付け、「−a + a = 0」の 1 行を加法の可換則と def_real_difference の加法の逆元の 2 行に割った。鎖の両端と主張は不変。",
         "2026-11-15（Lean の通しの証明のゴールラインの確認）: 準備の 2 ≠ 0・0 < 2 と「ℝ で正の数の逆数は正」の名前だけの根拠を、2 を def_real_two の 1 + 1 と明記したうえで real_two_is_nonzero・real_zero_less_than_two・新しく足した主張 real_inverse_of_positive_is_positive（a → 2）の参照に替えた。準備の結論 0 < 2^{-1} と鎖・主張は不変。",
