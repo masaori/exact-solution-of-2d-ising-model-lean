@@ -19,10 +19,6 @@ GT	Ising2D.CheckFermiSetup.isInternal_range_Qproj	Submodule
 GT	Ising2D.ZYSet_linearIndepOn	LinearIndependent
 GT	Ising2D.ZY_injective	LinearIndependent
 GT	Ising2D.ZY_linearIndependent	LinearIndependent
-GT	Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ	LinearEquiv
-GT	Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ	LinearMap
-GT	Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ	LinearMap.range
-GT	Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ	Submodule
 GT	Ising2D.exp_epsilon_mul_boundaryG	AlgEquiv
 GT	Ising2D.exp_epsilon_mul_boundaryG	AlgHom
 GT	Ising2D.linearIndependent_of_clifford	LinearIndependent

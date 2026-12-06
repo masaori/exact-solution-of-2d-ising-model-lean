@@ -84,6 +84,10 @@ theorem TVPlus_apply_checkZ (hM : M ≠ 0) {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℝ) 
       = rowMulCol (checkZ M μ, checkY M μ)
           (B1mat K1 ((thetaTilde M μ : ℝ) : ℂ) *ᵥ
             (B2mat (Kstar K2) *ᵥ fun i => B1mat K1 ((thetaTilde M μ : ℝ) : ℂ) i 0)) := by
+  let hunit : IsUnit (V1plusHalf M K1) := isUnit_V1plusHalf (K1 : ℂ)
+  have hunit_eq : hunit.unit = V1plusHalfUnits M K1 := by
+    apply Units.ext
+    rw [hunit.unit_spec, V1plusHalfUnits_val]
   set θ : ℂ := ((thetaTilde M μ : ℝ) : ℂ)
   set β₁ : Fin 2 → ℂ := fun i => B1mat K1 θ i 0
   set T1 := TConj (V1plusHalfUnits M K1)
@@ -97,7 +101,8 @@ theorem TVPlus_apply_checkZ (hM : M ≠ 0) {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℝ) 
   have h2y : T2 (checkY M μ) = (rowMul (checkZ M μ, checkY M μ) (B2mat (Kstar K2))).2 :=
     (actsBy_TConj_V2_check hK2 μ).2
   calc TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkZ M μ)
-      = T1 (T2 (T1 (checkZ M μ))) := rfl
+      = TV hunit.unit (V2Units M hK2) (checkZ M μ) := by rw [hunit_eq]
+    _ = T1 (T2 (T1 (checkZ M μ))) := by rw [hunit_eq]; rfl
                     -- 1 行目: `def_T_V_plus`
     _ = T1 (T2 (Complex.cosh K1 • checkZ M μ
           + (Complex.I * Complex.exp (-θ * Complex.I) * Complex.sinh K1) • checkY M μ)) := by

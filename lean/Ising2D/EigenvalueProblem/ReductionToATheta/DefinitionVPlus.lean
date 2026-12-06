@@ -260,7 +260,14 @@ theorem TV_V1plusHalfUnits_V2Units {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
 theorem TVPlus_eq_TConj {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
     TV (V1plusHalfUnits M K1) (V2Units M hK2) =
       TConj (VPlusOfTransferUnits M hK2 K1) := by
-  have hunit := isUnit_VPlus (M := M) hK2 K1
+  have hB := isUnit_V1plusHalf (M := M) K1
+  have hV2 := isUnit_V2 (M := M) hK2
+  have hSV2 : IsUnit (V1plusHalf M K1 * V2 M K2) :=
+    isUnit_mul_tensorPow hB hV2
+  have hSV2_eq : hSV2.unit = V1plusHalfUnits M K1 * V2Units M hK2 := by
+    apply Units.ext
+    rw [hSV2.unit_spec, Units.val_mul, V1plusHalfUnits_val, V2Units_val]
+  have hunit : IsUnit (VPlusOfTransfer M K1 K2) := isUnit_VPlus hK2 K1
   have hunit_eq : hunit.unit = VPlusOfTransferUnits M hK2 K1 := by
     apply Units.ext
     rw [hunit.unit_spec, VPlusOfTransferUnits_val]
@@ -270,8 +277,12 @@ theorem TVPlus_eq_TConj {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
   calc
     TV uB uV2 X = TConj uB (TConj uV2 (TConj uB X)) := rfl
     _ = (TConj uB ∘ TConj uV2) (TConj uB X) := rfl
-    _ = TConj (uB * uV2) (TConj uB X) :=
-      congrFun (TConj_trans uB uV2) _
+    _ = TConj (uB * uV2) (TConj uB X) := by
+      have htrans : TConj uB ∘ TConj uV2 = TConj hSV2.unit := by
+        rw [hSV2_eq]
+        exact TConj_trans uB uV2
+      rw [← hSV2_eq]
+      exact congrFun htrans _
     _ = (TConj (uB * uV2) ∘ TConj uB) X := rfl
     _ = TConj ((uB * uV2) * uB) X :=
       congrFun (TConj_trans (uB * uV2) uB) X

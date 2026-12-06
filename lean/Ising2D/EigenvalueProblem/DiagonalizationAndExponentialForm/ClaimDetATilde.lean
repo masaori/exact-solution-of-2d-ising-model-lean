@@ -63,11 +63,11 @@ variable (P : IsingParam)
 
 /-- (i) `c_1^2 - s_1^2 = 1`（`cosh^2 - sinh^2 = 1`）。 -/
 theorem IsingParam.c1_sq_sub_s1_sq : P.const.c1 ^ 2 - P.const.s1 ^ 2 = 1 := by
-  simp [IsingParam.const, cosh_sinh_basic_properties_2]
+  simpa only [IsingParam.const] using cosh_sinh_basic_properties_2 (2 * P.K1)
 
 /-- (ii) `(c_2^*)^2 - (s_2^*)^2 = 1`。 -/
 theorem IsingParam.c2star_sq_sub_s2star_sq : P.const.c2star ^ 2 - P.const.s2star ^ 2 = 1 := by
-  simp [IsingParam.const, cosh_sinh_basic_properties_2]
+  simpa only [IsingParam.const] using cosh_sinh_basic_properties_2 (2 * P.K2star)
 
 /-- 実数の 2 乗の像は像の 2 乗: `(c_ℂ)^2 = (c^2)_ℂ`（`c ∈ ℝ`）。人手 `det_A_theta_tilde` の最後の等式の鎖の最初の 3 行
 （`square_of_real_number_is_product`・`real_inclusion_preserves_product`・`square_of_complex_number_is_product`）を、右辺から左辺へ並べた。 -/
@@ -765,7 +765,11 @@ theorem gamma1_sq_add_gamma2_mul_chain_second_half (c₁ s₁ c₂' s₂' u : �
 theorem gamma1_sq_add_gamma2_mul_thetaTilde
     (hdual : P.const.c2 * P.const.s2star = P.const.c2star) (M : ℕ) (μ : ℤ) :
     gamma1 P.const (thetaTilde M μ) ^ 2
-      + gamma2 P.const (thetaTilde M μ) * gamma2 P.const (-thetaTilde M μ) = 1 :=
+      + gamma2 P.const (thetaTilde M μ) * gamma2 P.const (-thetaTilde M μ) = 1 := by
+  have H1 : (P.const.c1 : ℂ) ^ 2 - (P.const.s1 : ℂ) ^ 2 = 1 :=
+    P.c1_sq_sub_s1_sq_inclusion
+  have H2 : (P.const.c2star : ℂ) ^ 2 - (P.const.s2star : ℂ) ^ 2 = 1 :=
+    P.c2star_sq_sub_s2star_sq_inclusion
   calc gamma1 P.const (thetaTilde M μ) ^ 2
         + gamma2 P.const (thetaTilde M μ) * gamma2 P.const (-thetaTilde M μ)
       = (P.const.c1 : ℂ) ^ 2 * (P.const.c2star : ℂ) ^ 2
@@ -779,8 +783,7 @@ theorem gamma1_sq_add_gamma2_mul_thetaTilde
           + (P.const.s2star : ℂ) ^ 2 * (Real.cos (thetaTilde M μ) : ℂ) ^ 2 :=
         gamma1_sq_add_gamma2_mul_chain_first_half P.const (thetaTilde M μ) hdual _ rfl   -- 人手の 1〜29 行
     _ = 1 :=
-        gamma1_sq_add_gamma2_mul_chain_second_half _ _ _ _ _
-          P.c1_sq_sub_s1_sq_inclusion P.c2star_sq_sub_s2star_sq_inclusion          -- 人手の 30〜57 行
+        gamma1_sq_add_gamma2_mul_chain_second_half _ _ _ _ _ H1 H2          -- 人手の 30〜57 行
 
 /-- **人手証明 `det_A_theta_tilde` の第 1 式**: `det A(θ~_μ) = 1`（第 1 の等式の鎖の 1〜9 行 `det_AMat_eq_gamma1_sq_add` と、
 10 行目「上の第 2 の等式の鎖」`gamma1_sq_add_gamma2_mul_thetaTilde`）。
@@ -924,7 +927,9 @@ theorem gamma1R_sq_thetaTilde (hdual : P.const.c2 * P.const.s2star = P.const.c2s
 （人手の 3 行 `r·r > 0·r`・`r·r > 0`・`r^2 > 0` と 1 対 1）。 -/
 theorem gamma1_gt_1_prep_absGamma2_sq_pos {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     0 < absGamma2 P.const (thetaTilde M μ) ^ 2 := by
-  have hr := absGamma2_thetaTilde_pos P hM μ                 -- 準備の `r > 0`
+  have hnonzero := gamma2_thetaTilde_ne_zero P hM μ        -- `gamma_2_theta_tilde_nonzero`
+  have hr := absGamma2_pos_of_ne_zero P.const (thetaTilde M μ) hnonzero
+                          -- `abs_basic_properties` (3) の対偶から準備の `r > 0`
   have h1 : 0 * absGamma2 P.const (thetaTilde M μ)
       < absGamma2 P.const (thetaTilde M μ) * absGamma2 P.const (thetaTilde M μ) :=
     mul_lt_mul_of_pos_right hr hr                             -- `r > 0` の両辺に `0 < r` を掛ける

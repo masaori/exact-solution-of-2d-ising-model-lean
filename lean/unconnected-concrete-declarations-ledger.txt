@@ -92,7 +92,6 @@ Ising2D.V1plusHalf_eq_V1pmHalf
 Ising2D.V1pmHalf
 Ising2D.V1pmHalfUnits
 Ising2D.V1pmHalf_sq
-Ising2D.V2Units_val
 Ising2D.VPlus_mulVec_of_mem_range_Qproj_univ
 Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum
 Ising2D.V_plus_eq_c_exp_sum_gamma_check_number_operator

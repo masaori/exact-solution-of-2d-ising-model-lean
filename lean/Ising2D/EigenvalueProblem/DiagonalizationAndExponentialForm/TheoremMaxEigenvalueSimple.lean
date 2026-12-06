@@ -401,17 +401,15 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ {r : ℕ} (F : CheckFermiSetup 
     (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g) :
     {x : Conf (r + 1) → ℂ |
         (VPlus (r + 1) s2 K1 K2star).mulVec x = ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • x}
-      = (LinearMap.range (Matrix.toLin' (F.Qproj (Finset.univ : Finset (CheckIdx (r + 1)))))
-          : Set (Conf (r + 1) → ℂ)) := by
+      = {x : Conf (r + 1) → ℂ | ∃ z : Conf (r + 1) → ℂ,
+          x = (F.Qproj (Finset.univ : Finset (CheckIdx (r + 1)))).mulVec z} := by
   ext x
   constructor
   · intro hx                                            -- `⊆`
-    exact ⟨x, by
-      rw [Matrix.toLin'_apply]
-      exact (eq_Qproj_univ_mulVec_of_eigen F g hgpos hK1 hK2 hs2 hVeq hx).symm⟩
+    exact ⟨x, eq_Qproj_univ_mulVec_of_eigen F g hgpos hK1 hK2 hs2 hVeq hx⟩
   · intro hx                                            -- `⊇`
     obtain ⟨z, hz⟩ := hx
-    exact VPlus_mulVec_of_mem_range_Qproj_univ F g hK1 hK2 hs2 hVeq ⟨z, by simpa [Matrix.toLin'_apply] using hz.symm⟩
+    exact VPlus_mulVec_of_mem_range_Qproj_univ F g hK1 hK2 hs2 hVeq ⟨z, hz⟩
 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の最後**: 固有空間 `im Q̌_{(1,…,1)}` の次元は `1`
 （`check_joint_eigenspace_decomposition` (4)）。 -/

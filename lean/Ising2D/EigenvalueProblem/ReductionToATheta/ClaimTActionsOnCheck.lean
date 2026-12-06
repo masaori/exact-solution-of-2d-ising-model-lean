@@ -90,14 +90,20 @@ theorem TConj_V1plusHalf_checkZ (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
     TConj (V1plusHalfUnits M K1) (checkZ M μ)
       = Complex.cosh K1 • checkZ M μ
         + (Complex.I * checkPhase M 1 μ * Complex.sinh K1) • checkY M μ := by
+  let hunit : IsUnit (V1plusHalf M K1) := isUnit_V1plusHalf (K1 : ℂ)
+  have hunit_eq : hunit.unit = V1plusHalfUnits M K1 := by
+    apply Units.ext
+    rw [hunit.unit_spec, V1plusHalfUnits_val]
   calc TConj (V1plusHalfUnits M K1) (checkZ M μ)
       -- `def_T_g`
-      = ((V1plusHalfUnits M K1 : (TensorPow M)ˣ) : TensorPow M) * checkZ M μ *
-          (((V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := TConj_apply _ _
+      = ((hunit.unit : (TensorPow M)ˣ) : TensorPow M) * checkZ M μ *
+          (((V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := by
+            rw [hunit_eq]
+            exact TConj_apply _ _
       -- `def_V1_plus_square_root`
     _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkZ M μ *
           (((matExpUnits (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M))⁻¹ : (TensorPow M)ˣ) :
-            TensorPow M) := by rw [V1plusHalfUnits_val, V1plusHalf]; rfl
+            TensorPow M) := by rw [hunit_eq, V1plusHalfUnits_val, V1plusHalf]; rfl
       -- `matrix_exp_conjugation` (3): `exp(X)^{-1} = exp(-X)`
     _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkZ M μ *
           matExp (-(((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)) := by rw [matExpUnits_inv]
@@ -297,8 +303,14 @@ theorem TConj_preservesLinComb (g : (TensorPow M)ˣ) : PreservesLinComb (TConj g
 theorem linearity_of_T_V1plusHalf (K1 : ℂ) (a b : ℂ) (μ : ℤ) :
     TConj (V1plusHalfUnits M K1) (a • checkZ M μ + b • checkY M μ)
       = a • TConj (V1plusHalfUnits M K1) (checkZ M μ)
-        + b • TConj (V1plusHalfUnits M K1) (checkY M μ) :=
-  by simpa only [TConj_apply, TConjMatrix] using linearity_of_T_on_check (V1plusHalfUnits M K1) a b (checkZ M μ) (checkY M μ)
+        + b • TConj (V1plusHalfUnits M K1) (checkY M μ) := by
+  let hunit : IsUnit (V1plusHalf M K1) := isUnit_V1plusHalf K1
+  have hunit_eq : hunit.unit = V1plusHalfUnits M K1 := by
+    apply Units.ext
+    rw [hunit.unit_spec, V1plusHalfUnits_val]
+  rw [← hunit_eq]
+  simpa only [TConj_apply, TConjMatrix] using
+    linearity_of_T_on_check hunit.unit a b (checkZ M μ) (checkY M μ)
 
 /-- **本文 `linearity_of_T_V2`**: `g = V_2`（`def_transfer_matrix` の `V_2`、`V2_invertible` による単元）への特殊化。
 `μ` の範囲は `linearity_of_T_V1plusHalf` と同じ理由で置かない。 -/
