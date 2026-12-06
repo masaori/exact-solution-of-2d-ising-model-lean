@@ -156,7 +156,19 @@
 | `Ising2D.pi_squared_numerical_bounds` | `9.8696 ≤ π² ≤ 9.8697` | `pi_squared_numerical_bounds` |
 | `Ising2D.c0` / `c0_bounds` / `c0_pos` | **`c_0 := 1 - π²/24`**、`0.5887 ≤ c_0 ≤ 0.5888` | `def_sine_bound_constant`・`sine_bound_constant_numerical_bounds` |
 | `Ising2D.elementary_sine_bounds_cube` | **`θ/2 - sin(θ/2) ≤ θ³/48`**（`0 ≤ θ ≤ π`） | `elementary_sine_bounds` |
-| `Ising2D.elementary_sine_bounds_linear` | **`c_0(θ/2) ≤ sin(θ/2) ≤ θ/2`**（`0 ≤ θ ≤ π`） | `sine_half_angle_linear_bounds`（証明は人手の鎖と 1 対 1 でない） |
+| `Ising2D.elementary_sine_bounds_linear` | **`c_0(θ/2) ≤ sin(θ/2) ≤ θ/2`**（`0 ≤ θ ≤ π`） | `sine_half_angle_linear_bounds` |
+
+### 正弦・余弦の初等的な評価が引く主張（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/` の 7 ファイル）
+
+| Lean の名前 | 内容 | 人手証明 |
+| --- | --- | --- |
+| `Ising2D.zero_in_closed_interval_from_minus_half_pi_to_half_pi`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimZeroInClosedIntervalFromMinusHalfPiToHalfPi.lean`） | `0 ∈ [−π/2, π/2]`（π は `Real.pi` で読む） | `zero_in_closed_interval_from_minus_half_pi_to_half_pi` |
+| `Ising2D.sine_zero`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimSineZero.lean`） | `sin 0 = 0`（本文と同じく arcsin を経る場合分け） | `sine_zero` |
+| `Ising2D.cosine_zero`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimCosineZero.lean`） | `cos 0 = 1` | `cosine_zero` |
+| `Ising2D.cosine_at_most_one`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimCosineAtMostOne.lean`） | `cos v ≤ 1`（`−π/2 ≤ v ≤ π/2`） | `cosine_at_most_one` |
+| `Ising2D.argument_minus_sine_nonnegative`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimArgumentMinusSineNonnegative.lean`） | `t − sin t ≥ 0`（`0 ≤ t ≤ π/2`。本文の積分の鎖） | `argument_minus_sine_nonnegative` |
+| `Ising2D.cosine_quadratic_lower_bound`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimCosineQuadraticLowerBound.lean`） | `cos t ≥ 1 − t²/2`（`0 ≤ t ≤ π/2`。本文の積分の鎖） | `cosine_quadratic_lower_bound` |
+| `Ising2D.sine_cubic_lower_bound`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimSineCubicLowerBound.lean`） | `sin t ≥ t − t³/6`（`0 ≤ t ≤ π/2`。本文の積分の鎖） | `sine_cubic_lower_bound` |
 
 ### 1.6 `MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimClosedFormLogIntegral.lean`（ラベル `closed_form_log_integral`・`arcsinh_two_sided_log_bounds`・`log_integral_two_sided_bounds`・`three_halves_power_integral_bound`）
 
