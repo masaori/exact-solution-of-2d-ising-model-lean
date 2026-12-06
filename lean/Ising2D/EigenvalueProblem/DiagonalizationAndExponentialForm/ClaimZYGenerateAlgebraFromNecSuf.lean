@@ -11,7 +11,7 @@
 | **具体版** | `Ising2D.Z_Y_generate_algebra`（`ClaimZYGenerateAlgebra.lean`） | 複素行列・クロネッカー積・Pauli 行列 |
 | **必要十分版** | `NecSuf.string_mem` / `NecSuf.local_mem`（中は `string_mem_of_previous`・`local_mem_of_previous`）/ `NecSuf.xl_mul_string_comm` / `NecSuf.string_mul_self` / `NecSuf.string_eq_finProdLeft` / `NecSuf.map_mem_of_mulSingle_mem` / `NecSuf.eq_top_of_span_eq_top`（`NecSuf/GeneratedByBasis.lean`） | 可換半環 `R` 上の代数、モノイドでの `x n * x n = 1` と相異なる番号どうしの可換性、積の表示は `*` と `1` と `1 * x 0 = x 0` だけ、`Fin n` 添字の直積への積を保つ写像（`0 < n`）、全体を張る集合 |
 
-本ファイルは、同じ結論 `Algebra.adjoin ℂ (ZYSet M) = ⊤` を
+本ファイルは、同じ結論 `ZYGenerated M = Set.univ` を
 **必要十分版だけを論法として使って**導き直す（`Z_Y_generate_algebra_of_necSuf`）。
 
 ## 特殊化で埋めた「具体的な部分」
@@ -170,8 +170,8 @@ theorem sigma_mem_adjoin_of_necSuf (k : Fin M) :
     (by intro n hn; rw [sigmaXNat, dif_pos hn, sigmaYNat, dif_pos hn, sigmaZNat, dif_pos hn,
       sigmaX_eq])
     (fun _ _ => rfl)
-    (by intro n hn; rw [ZNat, dif_pos hn]; exact Z_mem_adjoin _)
-    (by intro n hn; rw [YNat, dif_pos hn]; exact Y_mem_adjoin _)
+    (by intro n hn; rw [ZNat, dif_pos hn]; exact Algebra.subset_adjoin (Or.inl ⟨_, rfl⟩))
+    (by intro n hn; rw [YNat, dif_pos hn]; exact Algebra.subset_adjoin (Or.inr ⟨_, rfl⟩))
     (k : ℕ) k.isLt
   rw [sigmaZNat, dif_pos k.isLt, sigmaYNat, dif_pos k.isLt, sigmaXNat, dif_pos k.isLt] at h
   simpa using h
@@ -236,9 +236,32 @@ theorem siteProd_mem_of_necSuf (A : Subalgebra ℂ (TensorPow M))
 必要十分版（`eq_top_of_span_eq_top`・`map_mem_of_mulSingle_mem`・`string_mem`・`local_mem`）に委ねている。
 必要十分版へ渡すのは `𝓑^{⊠M}` が全体を張ること（`<kronecker_family_of_spanning_family_spans>` の必要十分版からの導出
 `span_kroneckerFamily_eq_top_of_necSuf`）だけである。 -/
-theorem Z_Y_generate_algebra_of_necSuf (M : ℕ) : Algebra.adjoin ℂ (ZYSet M) = ⊤ := by
-  refine NecSuf.eq_top_of_span_eq_top _ ?_ (span_kroneckerFamily_eq_top_of_necSuf pauliFamily pauliFamily_spans)
-  rintro _ ⟨p, rfl⟩
-  exact siteProd_mem_of_necSuf _ _ fun k => siteOp_pauliFamily_mem_adjoin_of_necSuf k (p k)
+theorem Z_Y_generate_algebra_of_necSuf (M : ℕ) : ZYGenerated M = Set.univ := by
+  have hadjoin : Algebra.adjoin ℂ (ZYSet M) = ⊤ := by
+    refine NecSuf.eq_top_of_span_eq_top _ ?_
+      (span_kroneckerFamily_eq_top_of_necSuf pauliFamily pauliFamily_spans)
+    rintro _ ⟨p, rfl⟩
+    exact siteProd_mem_of_necSuf _ _ fun k => siteOp_pauliFamily_mem_adjoin_of_necSuf k (p k)
+  apply Set.eq_univ_of_forall
+  intro X T hT
+  let S : Subalgebra ℂ (TensorPow M) :=
+    { carrier := T
+      zero_mem' := by
+        simpa using hT.closedSmul (0 : ℂ) hT.containsOne
+      one_mem' := hT.containsOne
+      add_mem' := fun hA hB => hT.closedAdd hA hB
+      mul_mem' := fun hA hB => hT.closedMul hA hB
+      algebraMap_mem' := fun c => by
+        simpa [Algebra.smul_def] using hT.closedSmul c hT.containsOne }
+  have hZS : ZYSet M ⊆ S := by
+    intro A hA
+    rcases hA with ⟨m, rfl⟩ | ⟨m, rfl⟩
+    · simpa [S] using hT.containsZ m
+    · simpa [S] using hT.containsY m
+  have hXS : X ∈ S := by
+    apply Algebra.adjoin_le hZS
+    rw [hadjoin]
+    trivial
+  simpa [S] using hXS
 
 end Ising2D

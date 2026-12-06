@@ -5,7 +5,7 @@
 （`structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts`）。
 
 人手証明と 1 対 1 に対応する具体版は `EigenvalueProblem/ReductionToATheta/ClaimTActionsOnCheck.lean` の
-`actsBy_TConj_V1plusHalf`・`actsBy_TConj_V2H2Form_check`・`actsBy_TConj_V2_check`（人手の `V_2`）である（4 式を `def_T_g` → `exp_X_Y_exp_-X` →
+`actsBy_TConj_V1plusHalf`・`actsBy_TConj_V2_check`（人手の `V_2`）である（4 式を `def_T_g` → `exp_X_Y_exp_-X` →
 `extract_taylor_coefficient_of_check_Z_Y` で示し、2 列に並べる）。本ファイルは同じ主張を
 必要十分版 `Ising2D/NecSuf/TVAction.lean` の特殊化として導出し、README 4 節の要件 4 を満たす。
 
@@ -142,8 +142,8 @@ theorem actsBy_TConj_V1plusHalf_fromNecSuf (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) 
     (K1 ^ 2 * Complex.exp (-((thetaTilde M μ : ℝ) : ℂ) * Complex.I) *
       Complex.exp (((thetaTilde M μ : ℝ) : ℂ) * Complex.I)) * hI
 
-/-- **`calc_of_TxT_check_Z_Y` の第 2 式を必要十分版の特殊化として得たもの**
-（`K2star : ℝ` の像で使うと具体版 `actsBy_TConj_V2H2Form_check` の主張になる）。 -/
+/-- **`calc_of_TxT_check_Z_Y` の第 2 式を必要十分版の特殊化として得る準備**。
+実際の `V_2` の作用は `actsBy_TConj_V2_check_fromNecSuf` でこの補題から導く。 -/
 theorem actsBy_TConj_V2H2Form_check_fromNecSuf {s2 : ℝ} (hs2 : 0 < s2)
     (K2star : ℂ) (μ : ℤ) :
     ActsBy (TConj (V2H2FormUnits M hs2 K2star)) (checkZ M μ) (checkY M μ)

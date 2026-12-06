@@ -7,8 +7,8 @@
 原文の主張: `S = {Z_1, …, Z_M, Y_1, …, Y_M}` を含む最小の ℂ-部分多元環 `𝒜` は
 `Mat(2^M, ℂ)` 全体に一致する。
 
-Lean では「`S` を含む最小の ℂ-部分多元環」を mathlib の `Algebra.adjoin ℂ S`
-（`Subalgebra ℂ (TensorPow M)`）とし、結論を `Algebra.adjoin ℂ (ZYSet M) = ⊤` と述べる。
+Lean では、人手証明にある四つの閉包条件を `ZYClosed` として直接記述する。
+最小閉包集合 `ZYGenerated` が全行列に等しいことを示す。
 
 ## 原文の証明との対応
 
@@ -55,11 +55,55 @@ variable {M : ℕ}
 noncomputable def ZYSet (M : ℕ) : Set (TensorPow M) :=
   Set.range (Z : Fin M → TensorPow M) ∪ Set.range (Y : Fin M → TensorPow M)
 
-theorem Z_mem_adjoin (m : Fin M) : Z m ∈ Algebra.adjoin ℂ (ZYSet M) :=
-  Algebra.subset_adjoin (Or.inl ⟨m, rfl⟩)
+/-- A subset satisfies the four closure conditions in `Z_Y_generate_algebra`. -/
+structure MatrixClosed (M : ℕ) (T : Set (TensorPow M)) : Prop where
+  containsOne : (1 : TensorPow M) ∈ T
+  closedAdd : ∀ ⦃A B⦄, A ∈ T → B ∈ T → A + B ∈ T
+  closedSmul : ∀ (c : ℂ) ⦃A⦄, A ∈ T → c • A ∈ T
+  closedMul : ∀ ⦃A B⦄, A ∈ T → B ∈ T → A * B ∈ T
 
-theorem Y_mem_adjoin (m : Fin M) : Y m ∈ Algebra.adjoin ℂ (ZYSet M) :=
-  Algebra.subset_adjoin (Or.inr ⟨m, rfl⟩)
+structure ZYClosed (M : ℕ) (T : Set (TensorPow M)) : Prop extends MatrixClosed M T where
+  containsZ : ∀ m : Fin M, Z m ∈ T
+  containsY : ∀ m : Fin M, Y m ∈ T
+
+/-- The intersection of the subsets satisfying the four closure conditions. -/
+def ZYGenerated (M : ℕ) : Set (TensorPow M) :=
+  {A | ∀ T : Set (TensorPow M), ZYClosed M T → A ∈ T}
+
+theorem ZYGenerated_closed (M : ℕ) : ZYClosed M (ZYGenerated M) where
+  containsZ m T hT := hT.containsZ m
+  containsY m T hT := hT.containsY m
+  containsOne T hT := hT.containsOne
+  closedAdd _ _ hA hB T hT := hT.closedAdd (hA T hT) (hB T hT)
+  closedSmul c _ hA T hT := hT.closedSmul c (hA T hT)
+  closedMul _ _ hA hB T hT := hT.closedMul (hA T hT) (hB T hT)
+
+theorem MatrixClosed.sum_mem {T : Set (TensorPow M)} (hT : MatrixClosed M T)
+    {ι : Type*} (s : Finset ι) (f : ι → TensorPow M)
+    (hf : ∀ i ∈ s, f i ∈ T) : (∑ i ∈ s, f i) ∈ T := by
+  classical
+  have hzero : (0 : TensorPow M) ∈ T := by
+    simpa using hT.closedSmul (0 : ℂ) hT.containsOne
+  induction s using Finset.induction_on with
+  | empty => simpa using hzero
+  | @insert i s hi ih =>
+      rw [Finset.sum_insert hi]
+      exact hT.closedAdd (hf i (Finset.mem_insert_self i s))
+        (ih (fun j hj => hf j (Finset.mem_insert_of_mem hj)))
+
+theorem ZYSet_subset_ZYGenerated (M : ℕ) : ZYSet M ⊆ ZYGenerated M := by
+  intro A hA
+  change A ∈ Set.range (Z : Fin M → TensorPow M) ∪
+    Set.range (Y : Fin M → TensorPow M) at hA
+  rcases hA with ⟨m, rfl⟩ | ⟨m, rfl⟩
+  · exact (ZYGenerated_closed M).containsZ m
+  · exact (ZYGenerated_closed M).containsY m
+
+theorem Z_mem_adjoin (m : Fin M) : Z m ∈ ZYGenerated M :=
+  ZYSet_subset_ZYGenerated M (Or.inl ⟨m, rfl⟩)
+
+theorem Y_mem_adjoin (m : Fin M) : Y m ∈ ZYGenerated M :=
+  ZYSet_subset_ZYGenerated M (Or.inr ⟨m, rfl⟩)
 
 /-! ## Step 2: `σ^x_k, σ^y_k, σ^z_k ∈ 𝒜`
 
@@ -255,34 +299,34 @@ theorem sigmaY_eq_sigmaXPrefixProduct_mul (r : ℕ) (h : r + 1 < M) :
 /-- 人手 Step 2 の `m ≥ 2` の段の「`P_0 ∈ 𝒜` は (ii)、`P_{r-1} ∈ 𝒜` なら `σ_r^x ∈ 𝒜` と (iv) で `P_r ∈ 𝒜`」の `r` の帰納法。
 仮定 `h` は人手の外側の帰納法の仮定 `σ_1^x, …, σ_{m-1}^x ∈ 𝒜`（Lean の 0 始まりで `j < r` のサイト）。 -/
 theorem sigmaXPrefixProduct_mem_adjoin (r : ℕ) (hr : r ≤ M)
-    (h : ∀ j : Fin M, (j : ℕ) < r → sigmaX j ∈ Algebra.adjoin ℂ (ZYSet M)) :
-    sigmaXPrefixProduct M r ∈ Algebra.adjoin ℂ (ZYSet M) := by
+    (h : ∀ j : Fin M, (j : ℕ) < r → sigmaX j ∈ ZYGenerated M) :
+    sigmaXPrefixProduct M r ∈ ZYGenerated M := by
   induction r with
-  | zero => exact one_mem _                                          -- `P_0 = I` と (ii)
+  | zero => exact (ZYGenerated_closed M).containsOne                                          -- `P_0 = I` と (ii)
   | succ r ih =>
       have hrM : r < M := Nat.lt_of_succ_le hr
       rw [sigmaXPrefixProduct_succ_of_lt r hrM]                     -- `P_{r+1} = P_rσ_{r+1}^x`
-      exact mul_mem (ih (le_of_lt hrM) (fun j hj => h j (Nat.lt_succ_of_lt hj)))
+      exact (ZYGenerated_closed M).closedMul (ih (le_of_lt hrM) (fun j hj => h j (Nat.lt_succ_of_lt hj)))
         (h ⟨r, hrM⟩ (Nat.lt_succ_self r))                           -- 帰納法の仮定・`σ_{r+1}^x ∈ 𝒜` と (iv)
 
 /-- 人手 Step 2 の外側の帰納法の一段（`m ≥ 2`）: `σ_1^x, …, σ_{m-1}^x ∈ 𝒜` なら `σ_m^z, σ_m^y, σ_m^x ∈ 𝒜`。
 人手の `m` は Lean の `r + 2`（`k = ⟨r + 1, h⟩`）。人手の `m = 1` は `sigma_mem_adjoin_first_site` で扱う。
 `σ_m^z = P_{m-1}Z_m`・`σ_m^y = P_{m-1}Y_m` と (iv)、`σ_m^x = (-i)(σ_m^yσ_m^z)`（Step 1）と (iii)(iv)。 -/
 theorem sigma_mem_adjoin_of_previous_sigmaX (r : ℕ) (h : r + 1 < M)
-    (hprev : ∀ j : Fin M, (j : ℕ) < r + 1 → sigmaX j ∈ Algebra.adjoin ℂ (ZYSet M)) :
-    sigmaZ (⟨r + 1, h⟩ : Fin M) ∈ Algebra.adjoin ℂ (ZYSet M) ∧
-      sigmaY (⟨r + 1, h⟩ : Fin M) ∈ Algebra.adjoin ℂ (ZYSet M) ∧
-      sigmaX (⟨r + 1, h⟩ : Fin M) ∈ Algebra.adjoin ℂ (ZYSet M) := by
+    (hprev : ∀ j : Fin M, (j : ℕ) < r + 1 → sigmaX j ∈ ZYGenerated M) :
+    sigmaZ (⟨r + 1, h⟩ : Fin M) ∈ ZYGenerated M ∧
+      sigmaY (⟨r + 1, h⟩ : Fin M) ∈ ZYGenerated M ∧
+      sigmaX (⟨r + 1, h⟩ : Fin M) ∈ ZYGenerated M := by
   have hP := sigmaXPrefixProduct_mem_adjoin (r + 1) (le_of_lt h) hprev   -- `P_{m-1} ∈ 𝒜`
-  have hZ : sigmaZ (⟨r + 1, h⟩ : Fin M) ∈ Algebra.adjoin ℂ (ZYSet M) := by
+  have hZ : sigmaZ (⟨r + 1, h⟩ : Fin M) ∈ ZYGenerated M := by
     rw [sigmaZ_eq_sigmaXPrefixProduct_mul]
-    exact mul_mem hP (Z_mem_adjoin _)                               -- `σ_m^z = P_{m-1}Z_m ∈ 𝒜`
-  have hY : sigmaY (⟨r + 1, h⟩ : Fin M) ∈ Algebra.adjoin ℂ (ZYSet M) := by
+    exact (ZYGenerated_closed M).closedMul hP (Z_mem_adjoin _)                               -- `σ_m^z = P_{m-1}Z_m ∈ 𝒜`
+  have hY : sigmaY (⟨r + 1, h⟩ : Fin M) ∈ ZYGenerated M := by
     rw [sigmaY_eq_sigmaXPrefixProduct_mul]
-    exact mul_mem hP (Y_mem_adjoin _)                               -- `σ_m^y = P_{m-1}Y_m ∈ 𝒜`
+    exact (ZYGenerated_closed M).closedMul hP (Y_mem_adjoin _)                               -- `σ_m^y = P_{m-1}Y_m ∈ 𝒜`
   refine ⟨hZ, hY, ?_⟩
   rw [sigmaX_eq]
-  exact Subalgebra.smul_mem _ (mul_mem hY hZ) _                     -- `σ_m^x = (-i)(σ_m^yσ_m^z) ∈ 𝒜`
+  exact (ZYGenerated_closed M).closedSmul _ ((ZYGenerated_closed M).closedMul hY hZ)                     -- `σ_m^x = (-i)(σ_m^yσ_m^z) ∈ 𝒜`
 
 /-- 人手 Step 2 の `m = 1` の段の `σ_1^z = Z_1`。人手 `def_jordan_wigner_Z_matrices` の `m = 1` の場合の 3 段
 （`F_1^{(z)} = σ_1^z`（`F_m^{(z)}` の定義で `m = 1`）、`def_finite_product_of_matrices` の `r = 1` の式 `∏_{j=1}^{1}F_j^{(z)} = F_1^{(z)}`、
@@ -313,9 +357,9 @@ theorem sigmaY_zero_eq_Y (h : 0 < M) : sigmaY (⟨0, h⟩ : Fin M) = Y ⟨0, h�
 /-- 人手 Step 2 の `m = 1` の段: `σ_1^z = Z_1 ∈ 𝒜`・`σ_1^y = Y_1 ∈ 𝒜` と、`σ_1^x` の 2 行の鎖
 （Step 1 の `σ_k^x = (-i)(σ_k^yσ_k^z)` を `k = 1` に取る、`σ_1^y = Y_1`・`σ_1^z = Z_1`）と (iii)(iv)。 -/
 theorem sigma_mem_adjoin_first_site (h : 0 < M) :
-    sigmaZ (⟨0, h⟩ : Fin M) ∈ Algebra.adjoin ℂ (ZYSet M) ∧
-      sigmaY (⟨0, h⟩ : Fin M) ∈ Algebra.adjoin ℂ (ZYSet M) ∧
-      sigmaX (⟨0, h⟩ : Fin M) ∈ Algebra.adjoin ℂ (ZYSet M) := by
+    sigmaZ (⟨0, h⟩ : Fin M) ∈ ZYGenerated M ∧
+      sigmaY (⟨0, h⟩ : Fin M) ∈ ZYGenerated M ∧
+      sigmaX (⟨0, h⟩ : Fin M) ∈ ZYGenerated M := by
   have hX : sigmaX (⟨0, h⟩ : Fin M) = (-Complex.I) • (Y ⟨0, h⟩ * Z ⟨0, h⟩) := by
     calc sigmaX (⟨0, h⟩ : Fin M)
         = (-Complex.I) • (sigmaY ⟨0, h⟩ * sigmaZ ⟨0, h⟩) := sigmaX_eq _
@@ -325,14 +369,14 @@ theorem sigma_mem_adjoin_first_site (h : 0 < M) :
   refine ⟨?_, ?_, ?_⟩
   · rw [sigmaZ_zero_eq_Z]; exact Z_mem_adjoin _
   · rw [sigmaY_zero_eq_Y]; exact Y_mem_adjoin _
-  · rw [hX]; exact Subalgebra.smul_mem _ (mul_mem (Y_mem_adjoin _) (Z_mem_adjoin _)) _
+  · rw [hX]; exact (ZYGenerated_closed M).closedSmul _ ((ZYGenerated_closed M).closedMul (Y_mem_adjoin _) (Z_mem_adjoin _))
 
 /-- 人手 Step 2 の外側の `m` の帰納法（仮定は `σ_1^x, …, σ_{m-1}^x ∈ 𝒜`。Lean は累積帰納法）。
 人手の `m = 1` は `sigma_mem_adjoin_first_site`、`m ≥ 2` は `sigma_mem_adjoin_of_previous_sigmaX`。 -/
 theorem sigma_mem_adjoin_all : ∀ n : ℕ, ∀ hn : n < M,
-    sigmaZ (⟨n, hn⟩ : Fin M) ∈ Algebra.adjoin ℂ (ZYSet M) ∧
-      sigmaY (⟨n, hn⟩ : Fin M) ∈ Algebra.adjoin ℂ (ZYSet M) ∧
-      sigmaX (⟨n, hn⟩ : Fin M) ∈ Algebra.adjoin ℂ (ZYSet M) := by
+    sigmaZ (⟨n, hn⟩ : Fin M) ∈ ZYGenerated M ∧
+      sigmaY (⟨n, hn⟩ : Fin M) ∈ ZYGenerated M ∧
+      sigmaX (⟨n, hn⟩ : Fin M) ∈ ZYGenerated M := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
@@ -342,13 +386,13 @@ theorem sigma_mem_adjoin_all : ∀ n : ℕ, ∀ hn : n < M,
       · exact sigma_mem_adjoin_of_previous_sigmaX n hn
           (fun j hj => (ih j hj j.isLt).2.2)
 
-theorem sigmaZ_mem_adjoin (k : Fin M) : sigmaZ k ∈ Algebra.adjoin ℂ (ZYSet M) :=
+theorem sigmaZ_mem_adjoin (k : Fin M) : sigmaZ k ∈ ZYGenerated M :=
   (sigma_mem_adjoin_all (k : ℕ) k.isLt).1
 
-theorem sigmaY_mem_adjoin (k : Fin M) : sigmaY k ∈ Algebra.adjoin ℂ (ZYSet M) :=
+theorem sigmaY_mem_adjoin (k : Fin M) : sigmaY k ∈ ZYGenerated M :=
   (sigma_mem_adjoin_all (k : ℕ) k.isLt).2.1
 
-theorem sigmaX_mem_adjoin (k : Fin M) : sigmaX k ∈ Algebra.adjoin ℂ (ZYSet M) :=
+theorem sigmaX_mem_adjoin (k : Fin M) : sigmaX k ∈ ZYGenerated M :=
   (sigma_mem_adjoin_all (k : ℕ) k.isLt).2.2
 
 /-! ## Step 3 前半: `{I, σ^x, σ^y, σ^z}` は `Mat(2, ℂ)` を張る
@@ -609,7 +653,7 @@ noncomputable def siteFactorPrefixProduct (x : Fin M → Matrix (Fin 2) (Fin 2) 
 `s = 1` の 2 行の鎖と、`s → s + 1` の 6 行の鎖は、下の 2 つの節の `calc` と 1 段ずつ対応する
 （Lean の最後の段は、人手の因子の並び `e_1 ⊠ ⋯ ⊠ e_{s+1} ⊠ I ⊠ ⋯ ⊠ I` を `if` の書き方へ移すだけである）。
 `Q_s ∈ 𝒜` は、`s = 1` では `E_1 ∈ 𝒜`、`s → s + 1` では帰納法の仮定と `E_{s+1} ∈ 𝒜` と (iv) である。 -/
-theorem siteFactorPrefixProduct_eq_and_mem (A : Subalgebra ℂ (TensorPow M))
+theorem siteFactorPrefixProduct_eq_and_mem (A : Set (TensorPow M)) (hA : ZYClosed M A)
     (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) (hE : ∀ k, siteOp k (x k) ∈ A) :
     ∀ (s : ℕ) (h : s < M),
       siteFactorPrefixProduct x s h = siteProd M (fun i => if (i : ℕ) ≤ s then x i else 1)
@@ -629,7 +673,7 @@ theorem siteFactorPrefixProduct_eq_and_mem (A : Subalgebra ℂ (TensorPow M))
           · have hne : i ≠ ⟨0, h⟩ := fun he => hi (congrArg Fin.val he)
             rw [Function.update_of_ne hne, if_neg (by omega), Pi.one_apply]
   | s + 1, h => by
-    obtain ⟨ihEq, ihMem⟩ := siteFactorPrefixProduct_eq_and_mem A x hE s (Nat.lt_of_succ_lt h)
+    obtain ⟨ihEq, ihMem⟩ := siteFactorPrefixProduct_eq_and_mem A hA x hE s (Nat.lt_of_succ_lt h)
     refine ⟨?_, ?_⟩
     · calc siteFactorPrefixProduct x (s + 1) h
           = siteFactorPrefixProduct x s (Nat.lt_of_succ_lt h) * siteOp ⟨s + 1, h⟩ (x ⟨s + 1, h⟩) :=
@@ -682,7 +726,7 @@ theorem siteFactorPrefixProduct_eq_and_mem (A : Subalgebra ℂ (TensorPow M))
             · by_cases hs : (i : ℕ) = s + 1
               · rw [if_neg hi, if_pos hs, if_pos (by omega)]
               · rw [if_neg hi, if_neg hs, if_neg (by omega)]
-    · exact mul_mem ihMem (hE _)                                       -- 帰納法の仮定・`E_{s+1} ∈ 𝒜`・(iv)
+    · exact hA.closedMul ihMem (hE _)                                       -- 帰納法の仮定・`E_{s+1} ∈ 𝒜`・(iv)
 
 /-- クロネッカー積 `e_1 ⊠ ⋯ ⊠ e_M` は、各 `E_k = I ⊠ ⋯ ⊠ e_k ⊠ ⋯ ⊠ I` を含む部分多元環に属する。
 
@@ -690,14 +734,14 @@ theorem siteFactorPrefixProduct_eq_and_mem (A : Subalgebra ℂ (TensorPow M))
 人手の `s = M_col`（Lean の `M - 1`）で使い、`(i : ℕ) ≤ M - 1` がすべてのサイトで成り立つことから因子の並びを `x` に戻す。
 `M = 0` の場合は人手に現れない（人手は `M_col ∈ ℤ_{≥2}`）。主張の型を `M : ℕ` のままにするため、Lean はこの場合を
 `Fin 0 → Mat(2,ℂ)` の元が単位元しかないこと・`kronecker_product_rule` (2)（`siteProd_one`）・(ii) で別に閉じる。 -/
-theorem siteProd_mem (A : Subalgebra ℂ (TensorPow M)) (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ)
+theorem siteProd_mem (A : Set (TensorPow M)) (hA : ZYClosed M A) (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ)
     (h : ∀ k, siteOp k (x k) ∈ A) : siteProd M x ∈ A := by
   rcases Nat.eq_zero_or_pos M with hM | hM
   · subst hM
     have hx : x = 1 := funext fun i => i.elim0
     rw [hx, siteProd_one]
-    exact one_mem A
-  · obtain ⟨hform, hmem⟩ := siteFactorPrefixProduct_eq_and_mem A x h (M - 1) (by omega)
+    exact hA.containsOne
+  · obtain ⟨hform, hmem⟩ := siteFactorPrefixProduct_eq_and_mem A hA x h (M - 1) (by omega)
     have hall : (fun i : Fin M => if (i : ℕ) ≤ M - 1 then x i else 1) = x := by
       funext i
       rw [if_pos (by omega)]
@@ -708,11 +752,11 @@ theorem siteProd_mem (A : Subalgebra ℂ (TensorPow M)) (x : Fin M → Matrix (F
 `siteOp k e_k`。`e_k = I` なら `E_k = I_{Mat(2^M,ℂ)}`（`kronecker_product_rule` (2)。Lean の `siteOp_one`）で (ii)、
 `e_k = σ^x, σ^y, σ^z` なら `E_k = σ_k^x, σ_k^y, σ_k^z`（`def_site_pauli_matrices`。Lean の `sigmaX` などの定義）で Step 2。 -/
 theorem siteOp_pauliFamily_mem_adjoin (k : Fin M) (j : Fin 4) :
-    siteOp k (pauliFamily j) ∈ Algebra.adjoin ℂ (ZYSet M) := by
+    siteOp k (pauliFamily j) ∈ ZYGenerated M := by
   fin_cases j
-  · change siteOp k (1 : Matrix (Fin 2) (Fin 2) ℂ) ∈ Algebra.adjoin ℂ (ZYSet M)
+  · change siteOp k (1 : Matrix (Fin 2) (Fin 2) ℂ) ∈ ZYGenerated M
     rw [siteOp_one]                                                   -- `kronecker_product_rule` (2)
-    exact one_mem _                                                   -- (ii)
+    exact (ZYGenerated_closed M).containsOne                                                   -- (ii)
   · exact sigmaX_mem_adjoin k                                         -- `def_site_pauli_matrices` と Step 2
   · exact sigmaY_mem_adjoin k                                         -- `def_site_pauli_matrices` と Step 2
   · exact sigmaZ_mem_adjoin k                                         -- `def_site_pauli_matrices` と Step 2
@@ -726,12 +770,16 @@ theorem siteOp_pauliFamily_mem_adjoin (k : Fin M) (j : Fin 4) :
 `𝓑` に適用した `kronecker_family_of_spanning_family_spans pauliFamily pauliFamily_spans`）と、その元
 `e_1 ⊠ ⋯ ⊠ e_M` がすべて `𝒜` に入ること（`siteProd_mem` と `siteOp_pauliFamily_mem_adjoin`）から、
 `Mat(2^M, ℂ) = span_ℂ(𝓑^{⊠M}) ⊆ 𝒜`（`𝒜` は ℂ-線型結合について閉じる）を得る。 -/
-theorem Z_Y_generate_algebra (M : ℕ) : Algebra.adjoin ℂ (ZYSet M) = ⊤ := by
-  refine eq_top_iff.2 fun X _ => ?_
+theorem Z_Y_generate_algebra (M : ℕ) : ZYGenerated M = Set.univ := by
+  apply Set.eq_univ_of_forall
+  intro X
   obtain ⟨d, hd⟩ := kronecker_family_of_spanning_family_spans pauliFamily pauliFamily_spans X
                                                                         -- `Mat(2^M,ℂ) = span(𝓑^{⊠M})`
   rw [hd]
-  exact Subalgebra.sum_mem _ fun p _ => Subalgebra.smul_mem _
-    (siteProd_mem _ _ fun k => siteOp_pauliFamily_mem_adjoin k (p k)) _  -- `𝒜` は ℂ-線型結合について閉じる
+  let A := ZYGenerated M
+  have hA : ZYClosed M A := ZYGenerated_closed M
+  exact hA.toMatrixClosed.sum_mem Finset.univ _
+    (fun p _ => hA.closedSmul (d p)
+      (siteProd_mem A hA _ fun k => siteOp_pauliFamily_mem_adjoin k (p k)))
 
 end Ising2D

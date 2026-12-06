@@ -229,37 +229,30 @@ theorem Y_eq_inverse_dft_check (hM : M ≠ 0) (m : Fin M) :
 
 /-! ## 生成性 -/
 
-/-- 原文の `{check(Z)_1, …, check(Z)_M, check(Y)_1, …, check(Y)_M}`（添字 `μ ∈ {1,…,M}` は和の添字 `μ : Fin M` の像 `finIndexToZZ M μ`）。 -/
-noncomputable def checkZYSet (M : ℕ) : Set (TensorPow M) :=
-  (Set.range fun μ : Fin M => checkZ M (finIndexToZZ M μ)) ∪
-    (Set.range fun μ : Fin M => checkY M (finIndexToZZ M μ))
-
-/-- 人手の `check(Z)_{μ_ℤ}`（`μ_ℤ` は和の添字 `μ : Fin M` の像 `finIndexToZZ M μ`）は生成系 `checkZYSet M` の生成する代数に入る。 -/
-theorem checkZ_mem_adjoin (μ : Fin M) :
-    checkZ M (finIndexToZZ M μ) ∈ Algebra.adjoin ℂ (checkZYSet M) :=
-  Algebra.subset_adjoin (Or.inl ⟨μ, rfl⟩)
-
-/-- 人手の `check(Y)_μ` について、`checkZ_mem_adjoin` と同じ。 -/
-theorem checkY_mem_adjoin (μ : Fin M) :
-    checkY M (finIndexToZZ M μ) ∈ Algebra.adjoin ℂ (checkZYSet M) :=
-  Algebra.subset_adjoin (Or.inr ⟨μ, rfl⟩)
-
-/-- **原文の「とくに」**: `check(Z), check(Y)` は `Mat(2^M, ℂ)` を単位的 `ℂ` 代数として生成する。
-
-復元公式により各 `Z_j, Y_j` が `check(Z)_μ, check(Y)_μ` の `ℂ` 線型結合なので、
-`<Z_Y_generate_algebra>` に帰着する。 -/
-theorem checkZ_checkY_generate_algebra (hM : M ≠ 0) :
-    Algebra.adjoin ℂ (checkZYSet M) = ⊤ := by
-  have hsub : ZYSet M ⊆ (Algebra.adjoin ℂ (checkZYSet M) : Set (TensorPow M)) := by
-    rintro w (⟨m, rfl⟩ | ⟨m, rfl⟩)
-    · rw [Z_eq_inverse_dft_check hM m]
-      exact Subalgebra.smul_mem _
-        (Subalgebra.sum_mem _ fun μ _ => Subalgebra.smul_mem _ (checkZ_mem_adjoin μ) _) _
-    · rw [Y_eq_inverse_dft_check hM m]
-      exact Subalgebra.smul_mem _
-        (Subalgebra.sum_mem _ fun μ _ => Subalgebra.smul_mem _ (checkY_mem_adjoin μ) _) _
-  refine top_le_iff.1 ?_
-  rw [← Z_Y_generate_algebra M]
-  exact Algebra.adjoin_le hsub
+/-- 復元公式で `check(Z), check(Y)` を含む四則閉包は全行列を含む。 -/
+theorem checkZ_checkY_generate_algebra (hM : M ≠ 0)
+    (A : Set (TensorPow M)) (hA : MatrixClosed M A)
+    (hCheckZ : ∀ μ : Fin M, checkZ M (finIndexToZZ M μ) ∈ A)
+    (hCheckY : ∀ μ : Fin M, checkY M (finIndexToZZ M μ) ∈ A) :
+    A = Set.univ := by
+  have hZ : ∀ m : Fin M, Z m ∈ A := by
+    intro m
+    rw [Z_eq_inverse_dft_check hM m]
+    apply hA.closedSmul
+    apply hA.sum_mem
+    intro μ _
+    exact hA.closedSmul _ (hCheckZ μ)
+  have hY : ∀ m : Fin M, Y m ∈ A := by
+    intro m
+    rw [Y_eq_inverse_dft_check hM m]
+    apply hA.closedSmul
+    apply hA.sum_mem
+    intro μ _
+    exact hA.closedSmul _ (hCheckY μ)
+  have hZY : ZYClosed M A := { hA with containsZ := hZ, containsY := hY }
+  apply Set.eq_univ_of_forall
+  intro X
+  have hX : X ∈ ZYGenerated M := by rw [Z_Y_generate_algebra]; trivial
+  exact hX A hZY
 
 end Ising2D

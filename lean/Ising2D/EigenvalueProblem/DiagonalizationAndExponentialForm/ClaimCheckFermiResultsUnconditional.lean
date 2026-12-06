@@ -162,13 +162,13 @@ theorem TVPlus_actsBy_checkZY (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
       = ((P.const.c2star : ℝ) : ℂ) := by
     rw [← Complex.ofReal_mul]
     exact_mod_cast congrArg (fun r : ℝ => (r : ℂ)) (by rw [mul_comm]; exact hdual)
-  have h := TVPlus_checkZ_checkY (M := M) hM P.const μ P.K1 P.K2star
-    (sinh_two_K2_pos P)
-    (by simp [IsingParam.const, Complex.ofReal_cosh])
-    (by simp [IsingParam.const, Complex.ofReal_sinh])
-    (by simp [IsingParam.const, Complex.ofReal_cosh])
-    (by simp [IsingParam.const, Complex.ofReal_sinh])
+  have h := TVPlus_checkZ_checkY (M := M) hM P.const μ P.K1 P.K2_pos
+    (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_cosh])
+    (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_sinh])
+    (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_cosh])
+    (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_sinh])
     hdualC
+  rw [TV_V1plusHalfUnits_V2Units P.K2_pos (P.K1 : ℂ)] at h
   rwa [TVPlus_eq_TConj] at h
 
 /-- **人手 `commutation_V_plus_check_psi`（仮定なし）**:

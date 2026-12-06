@@ -205,12 +205,6 @@ noncomputable def TVPlus (M : ℕ) {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) :
     TensorPow M → TensorPow M :=
   TV (V1plusHalfUnits M K1) (V2H2FormUnits M hs2 K2star)
 
-@[simp]
-theorem TVPlus_apply {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) (x : TensorPow M) :
-    TVPlus M hs2 K1 K2star x =
-      TConj (V1plusHalfUnits M K1)
-        (TConj (V2H2FormUnits M hs2 K2star) (TConj (V1plusHalfUnits M K1) x)) := rfl
-
 /-- **原文 `T_V_plus_is_conjugation`**: 合成として定めた `T_{(V^{(+)})}` は `V^{(+)}` による共役そのものに一致する。 -/
 theorem TVPlus_eq_TConj {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) :
     TVPlus M hs2 K1 K2star = TConj (VPlusUnits M hs2 K1 K2star) :=

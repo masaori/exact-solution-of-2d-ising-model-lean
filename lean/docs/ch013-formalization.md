@@ -93,7 +93,7 @@
 | `Ising2D.inverse_dft_check` | 反周期的離散フーリエ逆変換（任意の族に対する形。人手の第 1 式の鎖と 1 段ずつ対応する calc） | 同上 |
 | `Ising2D.recover_checkZ` / `recover_checkY`（`ClaimRecoverZYFromCheckZY.lean`） | `∑_μ check(Z)_μ e^{ijθ~_μ} = M Z_j` ほか | 同上 |
 | `Ising2D.Z_eq_inverse_dft_check` / `Y_eq_inverse_dft_check` | `Z_j = (1/M) ∑_μ …` ほか | 同上 |
-| `Ising2D.checkZYSet` / `checkZ_checkY_generate_algebra` | `check(Z), check(Y)` が `Mat(2^M,ℂ)` を生成する | 同上（「とくに」） |
+| `Ising2D.checkZ_checkY_generate_algebra` | `check(Z), check(Y)` が `Mat(2^M,ℂ)` を生成する | 同上（「とくに」） |
 
 ### 必要十分版（`Ising2D/NecSuf/AntiperiodicFourier.lean`、名前空間 `Ising2D.NecSuf`）
 

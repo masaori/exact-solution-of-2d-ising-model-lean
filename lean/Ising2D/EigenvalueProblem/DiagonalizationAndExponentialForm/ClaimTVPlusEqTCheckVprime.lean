@@ -7,16 +7,8 @@
 
 ## 形式化の方針
 
-原文 Step 1〜4（両者が単位的環準同型かつ線型 → `Z_m, Y_m` 上で一致 →
-一致する元の集合 `ℰ` が部分代数 → `Z_Y_generate_algebra` で `ℰ = Mat(2^M,ℂ)`）は、
-mathlib の `AlgHom.equalizer`（2 つの代数準同型が一致する部分代数。`T_g` はこの証明の中でだけ
-代数の準同型として組む）と
-013 章の `Ising2D.checkZ_checkY_generate_algebra`（`Ǎdjoin{Ž,Y̌} = ⊤`）で尽きる。
-
-原文が `Z_m, Y_m` を経由している（Step 2 で `recover_Z_Y_from_check_Z_Y` を使う）のに対し、
-本ファイルは `Ž_μ, Y̌_μ` の生成性を直接使う。013 章の
-`checkZ_checkY_generate_algebra` が原文 Step 2 と Step 4 を合わせたものになっている
-（その証明の中で復元公式を使っている）ので、内容は同じである。
+原文 Step 1〜4 に合わせ、両共役が一致する行列の集合について、単位・加法・複素スカラー倍・乗法への閉性を示す。
+復元公式から `check(Z), check(Y)` の生成性を適用し、一致集合が全行列であることを得る。
 
 **本ファイルは `V^{(+)}` の定義（014 章）に依存しない。**
 「可逆元による共役どうしが `Ž, Y̌` 上で一致すれば全体で一致する」という形で述べており、
@@ -24,6 +16,9 @@ mathlib の `AlgHom.equalizer`（2 つの代数準同型が一致する部分代
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimTVPlusEqTCheckVprimeOnCheckZY
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRecoverZYFromCheckZY
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesScalarMultiple
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimTensorPowConjugationIsRingHom
 
 namespace Ising2D
 
@@ -38,33 +33,40 @@ theorem TConj_eq_of_eq_on_checkZY (hM : M ≠ 0) (u v : (TensorPow M)ˣ)
     (hY : ∀ j : Fin M,
       TConj u (checkY M (finIndexToZZ M j)) = TConj v (checkY M (finIndexToZZ M j))) :
     ∀ x : TensorPow M, TConj u x = TConj v x := by
-  -- 原文 Step 1: `T_w` は単位的環準同型かつ ℂ 線型（スカラーを固定する）。`AlgHom.equalizer` に渡すため、
-  -- この証明の中でだけ `T_w` を ℂ 代数の準同型として組む。
-  let conjAlgHom : (TensorPow M)ˣ → TensorPow M →ₐ[ℂ] TensorPow M := fun w =>
-    { toFun := TConj w
-      map_one' := by rw [TConj_apply, mul_one, Units.mul_inv]
-      map_mul' := fun a b => by
-        simp only [TConj_apply]
-        rw [show (w : TensorPow M) * a * ((w⁻¹ : (TensorPow M)ˣ) : TensorPow M) *
-              ((w : TensorPow M) * b * ((w⁻¹ : (TensorPow M)ˣ) : TensorPow M))
-            = (w : TensorPow M) * a * (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M) * (w : TensorPow M)) *
-              b * ((w⁻¹ : (TensorPow M)ˣ) : TensorPow M) by noncomm_ring,
-          Units.inv_mul, mul_one, mul_assoc (w : TensorPow M) a b]
-      map_zero' := by rw [TConj_apply, mul_zero, zero_mul]
-      map_add' := fun a b => by simp only [TConj_apply, mul_add, add_mul]
-      commutes' := fun r => by
-        show (w : TensorPow M) * algebraMap ℂ (TensorPow M) r * ((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)
-          = algebraMap ℂ (TensorPow M) r
-        rw [← Algebra.commutes, mul_assoc, Units.mul_inv, mul_one] }
-  have hle : Algebra.adjoin ℂ (checkZYSet M)
-      ≤ AlgHom.equalizer (conjAlgHom u) (conjAlgHom v) := by
-    apply Algebra.adjoin_le
-    rintro w (⟨j, rfl⟩ | ⟨j, rfl⟩)
-    · exact hZ j
-    · exact hY j
-  rw [checkZ_checkY_generate_algebra hM] at hle
+  let E : Set (TensorPow M) := {x | TConj u x = TConj v x}
+  have hone (w : (TensorPow M)ˣ) : TConj w 1 = 1 := by
+    exact Conjugation.conj_one_tensorPow (w : TensorPow M)
+      (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) (Units.mul_inv w)
+  have hadd (w : (TensorPow M)ˣ) (a b : TensorPow M) :
+      TConj w (a + b) = TConj w a + TConj w b :=
+    conj_add_tensorPow (w : TensorPow M) (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) a b
+  have hsmul (w : (TensorPow M)ˣ) (c : ℂ) (a : TensorPow M) :
+      TConj w (c • a) = c • TConj w a :=
+    conj_smul_tensorPow (w : TensorPow M) (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) c a
+  have hmul (w : (TensorPow M)ˣ) (a b : TensorPow M) :
+      TConj w (a * b) = TConj w a * TConj w b := by
+    exact Conjugation.conj_mul_tensorPow (w : TensorPow M)
+      (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) (Units.inv_mul w) a b
+  have hE : MatrixClosed M E := {
+    containsOne := by
+      change TConj u 1 = TConj v 1
+      rw [hone u, hone v]
+    closedAdd := by
+      intro a b ha hb
+      change TConj u (a + b) = TConj v (a + b)
+      rw [hadd u, hadd v, ha, hb]
+    closedSmul := by
+      intro c a ha
+      change TConj u (c • a) = TConj v (c • a)
+      rw [hsmul u, hsmul v, ha]
+    closedMul := by
+      intro a b ha hb
+      change TConj u (a * b) = TConj v (a * b)
+      rw [hmul u, hmul v, ha, hb] }
+  have hAll := checkZ_checkY_generate_algebra hM E hE hZ hY
   intro x
-  exact hle (Algebra.mem_top (R := ℂ) (x := x))
+  have hx : x ∈ E := by rw [hAll]; trivial
+  exact hx
 
 /-- **原文 `T_V_plus_eq_T_check_Vprime` そのもの**。
 

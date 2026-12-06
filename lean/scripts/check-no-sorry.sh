@@ -95,7 +95,6 @@ targets=(
   Ising2D.TConj_V2_checkZ
   Ising2D.TConj_V2_checkY
   Ising2D.linearity_of_T_V2
-  Ising2D.linearity_of_T_V2H2Form
   # --- 数学的道具立て「クロネッカー積と多因子基底」（MathematicalTools/KroneckerProductAndMultiFactorBasis/。必要十分版は NecSuf/TensorPowerBasis.lean）---
   Ising2D.tensorPowBasis
   Ising2D.matTensorPowBasis
@@ -1684,12 +1683,8 @@ targets=(
   "Ising2D.NecSuf.evenOdd_err_tendsto'"
   Ising2D.TConj_V1plusHalf_checkZ
   Ising2D.TConj_V1plusHalf_checkY
-  Ising2D.smul_conj_smul_inv_eq
-  Ising2D.TConj_V2H2Form_checkZ
-  Ising2D.TConj_V2H2Form_checkY
   Ising2D.linearity_of_T_on_check
   Ising2D.actsBy_TConj_V1plusHalf
-  Ising2D.actsBy_TConj_V2H2Form_check
   Ising2D.actsBy_TConj_V2_check
   Ising2D.B1mat_eq_twoDimConjMat
   Ising2D.B2mat_eq_twoDimConjMat

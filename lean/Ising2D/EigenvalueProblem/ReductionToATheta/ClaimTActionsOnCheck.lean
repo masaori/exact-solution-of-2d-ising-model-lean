@@ -21,7 +21,7 @@
 | --- | --- |
 | `exp_X_Y_exp_-X` と `extract_taylor_coefficient_of_check_Z_Y` の 2 行（`exp(X)A exp(-X)` を `cosh`・`sinh` の係数に直す） | `NecSuf.exp_conj_two_dim_z` / `exp_conj_two_dim_y` |
 | 4 式を 2 列に並べて `B_1(θ~_μ)`, `B_2` と突き合わせる行 | `NecSuf.exp_conj_two_dim_actsBy`（作用行列 `twoDimConjMat`） |
-| `V_2` の前因子を打ち消す行（人手の 6〜13 行目（`TConj_V2_checkZ` の calc の 4〜11 段）、`V2H2Form` 版は `smul_conj_smul_inv_eq`） | `NecSuf.conj_smul_eq` |
+| `V_2` の前因子を打ち消す行（人手の 6〜13 行目、`TConj_V2_checkZ` の calc の 4〜11 段） | `NecSuf.conj_smul_eq` |
 
 ## 人手証明との対応
 
@@ -47,9 +47,6 @@
 `T_{V_2}` の作用は、人手の `V_2`（`def_transfer_matrix`）の単元 `V2Units`
 （`EigenvalueProblem/ReductionToATheta/DefinitionVPlus.lean`。逆元は人手 `V2_invertible` の `(a^{-1})_ℂ exp(-Y)`）による共役
 （`TConj_V2_checkZ`・`TConj_V2_checkY`）を人手の鎖と 1 対 1 に示す。主張の係数は人手どおり `(cosh 2K_2^*)_ℂ` の像で書く。
-`V2H2Form`（`V2_exponential_representation` の右辺の式、`s2`, `K2star` は独立な引数）による共役（`TConj_V2H2Form_checkZ` ほか）は
-人手に無い一般化で、単元の逆元が複素数の逆数 `c^{-1}` なので、前因子を mathlib の `smul_comm`・`mul_inv_cancel₀` で閉じる `smul_conj_smul_inv_eq` で打ち消す。
-
 Lean の `B2mat`（`DefinitionB1B2.lean`）の成分は複素数の `cosh (2K)`・`sinh (2K)` で、人手 `def_B1_theta_B2` の
 `(cosh 2K_2^*)_ℂ` と定義が違う。`actsBy_TConj_V2_check` はその読み替えを `Complex.ofReal_cosh`・`Complex.ofReal_mul` の段で行う
 （人手の行ではない）。
@@ -142,78 +139,6 @@ theorem TConj_V1plusHalf_checkY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
         (extract_taylor_H1Plus_checkY hM K1 μ).2.trans (by
           rw [Complex.ofReal_cosh, Complex.ofReal_sinh])
           -- 右の `rw` は値の像 `(cosh K_1)_ℂ` を mathlib の `Complex.cosh` で書き直す段（人手の行ではない）
-
-/-- 人手に無い一般化 `V2H2Form` 版（`TConj_V2H2Form_checkZ`・`_checkY`）で、前因子 `c = (2s_2)^{M/2}` を打ち消す段。
-`V2H2FormUnits` の逆元の係数は複素数の逆数 `c^{-1}` なので、人手の `V_2` 版（人手の 6〜13 行目、`TConj_V2_checkZ` の calc の 4〜11 段。
-`(a^{-1})_ℂ` と `real_inclusion_preserves_product`）とは手順が違い、mathlib の `smul_comm`・`mul_inv_cancel₀` で閉じる。 -/
-theorem smul_conj_smul_inv_eq {s2 : ℝ} (hs2 : 0 < s2) (X A : TensorPow M) :
-    ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) • matExp X) * A *
-        (((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ))⁻¹ • matExp (-X))
-      = matExp X * A * matExp (-X) := by
-  set c : ℂ := (((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) with hc
-  calc (c • matExp X) * A * (c⁻¹ • matExp (-X))
-      -- `scalar_identity_commutes`（スカラー `c^{-1}` を左端へ移す）
-      = c • c⁻¹ • (matExp X * A * matExp (-X)) := by
-        rw [mul_smul_comm, smul_mul_assoc, smul_mul_assoc, smul_comm]
-      -- `(2s_2)^{M/2}((2s_2)^{M/2})^{-1} = 1`
-    _ = matExp X * A * matExp (-X) := by
-        rw [smul_smul, mul_inv_cancel₀ (rpow_two_s2_ne_zero hs2 M), one_smul]
-
-/-- **原文 第 3 式**（`V_2` を `V2_exponential_representation` の右辺 `V2H2Form` で書いた形）:
-`T_{V_2}(check(Z)_μ) = cosh(2K_2^*) check(Z)_μ - i sinh(2K_2^*) check(Y)_μ`。 -/
-theorem TConj_V2H2Form_checkZ {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℝ) (μ : ℤ) :
-    TConj (V2H2FormUnits M hs2 K2star) (checkZ M μ)
-      = Complex.cosh (2 * K2star) • checkZ M μ
-        + (-Complex.I * Complex.sinh (2 * K2star)) • checkY M μ := by
-  calc TConj (V2H2FormUnits M hs2 K2star) (checkZ M μ)
-      -- `def_T_g`
-      = ((V2H2FormUnits M hs2 K2star : (TensorPow M)ˣ) : TensorPow M) * checkZ M μ *
-          (((V2H2FormUnits M hs2 K2star)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := TConj_apply _ _
-      -- `V2_exponential_representation` の右辺と `V_2^{-1}` の表示
-    _ = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) • matExp ((Complex.I * K2star) • H2 M)) *
-          checkZ M μ *
-          (((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ))⁻¹ •
-            matExp (-((Complex.I * K2star) • H2 M))) := rfl
-      -- `scalar_identity_commutes` と `(2s_2)^{M/2}((2s_2)^{M/2})^{-1} = 1`
-    _ = matExp ((Complex.I * K2star) • H2 M) * checkZ M μ *
-          matExp (-((Complex.I * K2star) • H2 M)) := smul_conj_smul_inv_eq hs2 _ _
-      -- `exp_X_Y_exp_-X`
-    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow ((Complex.I * K2star) • H2 M) n (checkZ M μ) :=
-        matExp_conj_eq_tsum _ _
-      -- `extract_taylor_coefficient_of_check_Z_Y` (h2.z)
-    _ = Complex.cosh (2 * K2star) • checkZ M μ
-          + (-Complex.I * Complex.sinh (2 * K2star)) • checkY M μ :=
-        (extract_taylor_H2_checkZ K2star μ).2.trans (by
-          simp only [Complex.ofReal_cosh, Complex.ofReal_sinh, Complex.ofReal_mul, ← complex_two_eq_ofReal_two])
-          -- 右の `simp only` は値の像 `(cosh 2K_2^*)_ℂ` を mathlib の `Complex.cosh` で書き直す段（人手の行ではない）
-
-/-- **原文 第 4 式**（`V_2` を `V2H2Form` で書いた形）:
-`T_{V_2}(check(Y)_μ) = i sinh(2K_2^*) check(Z)_μ + cosh(2K_2^*) check(Y)_μ`。 -/
-theorem TConj_V2H2Form_checkY {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℝ) (μ : ℤ) :
-    TConj (V2H2FormUnits M hs2 K2star) (checkY M μ)
-      = (Complex.I * Complex.sinh (2 * K2star)) • checkZ M μ
-        + Complex.cosh (2 * K2star) • checkY M μ := by
-  calc TConj (V2H2FormUnits M hs2 K2star) (checkY M μ)
-      -- `def_T_g`
-      = ((V2H2FormUnits M hs2 K2star : (TensorPow M)ˣ) : TensorPow M) * checkY M μ *
-          (((V2H2FormUnits M hs2 K2star)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := TConj_apply _ _
-      -- `V2_exponential_representation` の右辺と `V_2^{-1}` の表示
-    _ = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) • matExp ((Complex.I * K2star) • H2 M)) *
-          checkY M μ *
-          (((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ))⁻¹ •
-            matExp (-((Complex.I * K2star) • H2 M))) := rfl
-      -- `scalar_identity_commutes` と `(2s_2)^{M/2}((2s_2)^{M/2})^{-1} = 1`
-    _ = matExp ((Complex.I * K2star) • H2 M) * checkY M μ *
-          matExp (-((Complex.I * K2star) • H2 M)) := smul_conj_smul_inv_eq hs2 _ _
-      -- `exp_X_Y_exp_-X`
-    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow ((Complex.I * K2star) • H2 M) n (checkY M μ) :=
-        matExp_conj_eq_tsum _ _
-      -- `extract_taylor_coefficient_of_check_Z_Y` (h2.y)
-    _ = (Complex.I * Complex.sinh (2 * K2star)) • checkZ M μ
-          + Complex.cosh (2 * K2star) • checkY M μ :=
-        (extract_taylor_H2_checkY K2star μ).2.trans (by
-          simp only [Complex.ofReal_cosh, Complex.ofReal_sinh, Complex.ofReal_mul, ← complex_two_eq_ofReal_two])
-          -- 右の `simp only` は値の像 `(cosh 2K_2^*)_ℂ` を mathlib の `Complex.cosh` で書き直す段（人手の行ではない）
 
 /-- **原文 第 3 式**（`V_2` は `def_transfer_matrix` の `V_2`、`K_2^*` はその双対結合定数）:
 `T_{V_2}(check(Z)_μ) = (cosh 2K_2^*)_ℂ check(Z)_μ + ((-i)(sinh 2K_2^*)_ℂ) check(Y)_μ`。
@@ -319,18 +244,6 @@ theorem actsBy_TConj_V1plusHalf (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
     rw [TConj_V1plusHalf_checkY hM K1 μ, B1mat_zero_one, B1mat_one_one,
       checkPhase_neg_one_eq_exp hM μ]
 
-/-- **`V_2` を結合定数を独立にした `V2H2Form` で書いた一般形**（原文 `calc_of_TxT_check_Z_Y` の第 2 式の形）:
-`(T_{V_2}(check(Z)_μ), T_{V_2}(check(Y)_μ)) = (check(Z)_μ, check(Y)_μ) B_2`
-（人手の `V_2` 版は `actsBy_TConj_V2_check`）。 -/
-theorem actsBy_TConj_V2H2Form_check {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℝ) (μ : ℤ) :
-    ActsBy (TConj (V2H2FormUnits M hs2 K2star)) (checkZ M μ) (checkY M μ)
-      (B2mat K2star) := by
-  constructor
-  · change TConj (V2H2FormUnits M hs2 K2star) (checkZ M μ) = _
-    rw [TConj_V2H2Form_checkZ hs2 K2star μ, B2mat_zero_zero, B2mat_one_zero]
-  · change TConj (V2H2FormUnits M hs2 K2star) (checkY M μ) = _
-    rw [TConj_V2H2Form_checkY hs2 K2star μ, B2mat_zero_one, B2mat_one_one]
-
 /-- **原文 `calc_of_TxT_check_Z_Y` の第 2 式**（`V_2` は `def_transfer_matrix` の `V_2`）:
 `(T_{V_2}(check(Z)_μ), T_{V_2}(check(Y)_μ)) = (check(Z)_μ, check(Y)_μ) B_2`。 -/
 theorem actsBy_TConj_V2_check {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
@@ -395,14 +308,5 @@ theorem linearity_of_T_V2 {K2 : ℝ} (hK2 : 0 < K2)
       = a • TConj (V2Units M hK2) (checkZ M μ)
         + b • TConj (V2Units M hK2) (checkY M μ) :=
   by simpa only [TConj_apply, TConjMatrix] using linearity_of_T_on_check (V2Units M hK2) a b (checkZ M μ) (checkY M μ)
-
-/-- 本文 `linearity_of_T_V2` を、`V_2` の代わりに `V2H2Form`（`s2`, `K2star` は独立な引数）で述べた一般化。
-人手の `V_2` についての主張は `linearity_of_T_V2`。 -/
-theorem linearity_of_T_V2H2Form {s2 : ℝ} (hs2 : 0 < s2)
-    (K2star : ℂ) (a b : ℂ) (μ : ℤ) :
-    TConj (V2H2FormUnits M hs2 K2star) (a • checkZ M μ + b • checkY M μ)
-      = a • TConj (V2H2FormUnits M hs2 K2star) (checkZ M μ)
-        + b • TConj (V2H2FormUnits M hs2 K2star) (checkY M μ) :=
-  by simpa only [TConj_apply, TConjMatrix] using linearity_of_T_on_check (V2H2FormUnits M hs2 K2star) a b (checkZ M μ) (checkY M μ)
 
 end Ising2D

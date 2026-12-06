@@ -47,15 +47,13 @@
 | `Ising2D.evenOddPartialSum_sub_limit_norm_le_of_necSuf` / `evenOddPartialSum_sub_limit_norm_tendsto_of_necSuf`（`ClaimExponentialSeriesOfEvenOddPowerTermsFromNecSuf.lean`） | ノルムの評価と `ε` の鎖を、必要十分版 `NecSuf.evenOdd_norm_le'`・`NecSuf.evenOdd_err_tendsto'`（`NecSuf/EvenOddSeriesNormEstimate.lean`。元の集合はノルムの三角不等式と斉次性だけ、係数の集合は `‖kl‖ = ‖k‖‖l‖` と絶対値を保つ `ι : ℝ → K` だけ）の特殊化として導いたもの | 同上 |
 | `Ising2D.checkPhase_one_eq_exp` / `checkPhase_neg_one_eq_exp`（`ClaimTActionsOnCheck.lean`） | `e^{∓iθ~_μ}` の指数表示との橋渡し | `T_actions_on_check_Z_Y` |
 | `Ising2D.TConj_V1plusHalf_checkZ` / `..._checkY` | 原文 第 1・第 2 式（`def_T_g` → `def_V1_plus_square_root` → `exp(X)^{-1}=exp(-X)` → `exp_X_Y_exp_-X` → (h1.z)(h1.y) の `calc`） | `T_actions_on_check_Z_Y` |
-| `Ising2D.smul_conj_smul_inv_eq` | 人手に無い一般化 `V2H2Form` 版の第 3・第 4 式で、前因子 `(2s_2)^{M/2}` を打ち消す段（逆元の係数が複素数の逆数 `c^{-1}`。人手の `V_2` 版は `TConj_V2_checkZ` の中で `real_inclusion_mul` を引く） | 同上 |
-| `Ising2D.TConj_V2H2Form_checkZ` / `..._checkY` | 原文 第 3・第 4 式を `V2H2Form` の単元（一般形）で述べたもの（前因子 `(2s_2)^{M/2}` の相殺つき） | `T_actions_on_check_Z_Y` |
 | `Ising2D.TConj_V2_checkZ` / `..._checkY` | 原文 第 3・第 4 式（人手の `V_2` の単元 `V2Units` について。人手の鎖と 1 対 1、係数は `(cosh 2K_2^*)_ℂ` の像） | 同上 |
 | `Ising2D.linearity_of_T_on_check` | `T_g` の ℂ 線型性（人手の鎖の 6 行と 1 対 1 の `calc`。分配は `mul_add_matrix_tensorPow`・`add_mul_matrix_tensorPow`、スカラー倍は `mul_smul_matrix_tensorPow`・`smul_mul_matrix_tensorPow`。これらは添字が `Conf M` の行列についての具体版で、番号 ν^{-1} で `Fin n` の行列へ移し、本文の成分の鎖を引く（`ClaimTensorPowMatMultDistributesOverSum.lean`・`ClaimIdentityAndScalarMultipleInTensorPowProduct.lean`）） | `linearity_of_T` |
 | `Ising2D.linearity_of_T_V1plusHalf` | `T_g` の ℂ 線型性の半指数行列への特殊化 | `linearity_of_T_on_check_Z_Y` |
-| `Ising2D.linearity_of_T_V2` / `linearity_of_T_V2H2Form` | `T_g` の ℂ 線型性の `V_2`（人手の `V_2`／一般形 `V2H2Form`）への特殊化 | `linearity_of_T_V2` |
+| `Ising2D.linearity_of_T_V2` | `T_g` の ℂ 線型性の `V_2` への特殊化 | `linearity_of_T_V2` |
 | `Ising2D.B1mat_zero_zero` ほか 8 本（`DefinitionB1B2.lean`） | `B_1(θ), B_2` の 4 成分が原文の行列と一致すること | `def_B1_theta_B2` |
 | `Ising2D.actsBy_TConj_V1plusHalf` | `(T Ž, T Y̌) = (Ž, Y̌) B_1(θ~_μ)`（上の第 1・第 2 式を 2 列に並べ、`def_B1_theta_B2` の成分と突き合わせる） | `calc_of_TxT_check_Z_Y` 第 1 式 |
-| `Ising2D.actsBy_TConj_V2H2Form_check` / `actsBy_TConj_V2_check` | `(T Ž, T Y̌) = (Ž, Y̌) B_2`（同じく第 3・第 4 式から。`V_2` を `V2H2Form`／人手の `V_2` で書いた 2 本） | 同 第 2 式 |
+| `Ising2D.actsBy_TConj_V2_check` | `(T Ž, T Y̌) = (Ž, Y̌) B_2`（同じく第 3・第 4 式から。人手の `V_2` による式） | 同 第 2 式 |
 | `Ising2D.actsBy_TConj_V1plusHalf_fromNecSuf` / `actsBy_TConj_V2H2Form_check_fromNecSuf` / `actsBy_TConj_V2_check_fromNecSuf` | 上の 2 式を必要十分版 `NecSuf.exp_conj_two_dim_actsBy`・`NecSuf.conj_smul_eq` の特殊化として得たもの（`ClaimTActionsOnCheckFromNecSuf.lean`） | 同 第 1・第 2 式 |
 | `Ising2D.B1mat_eq_twoDimConjMat` / `B2mat_eq_twoDimConjMat` / `actsBy_TConj_matExpUnits` / `actsBy_TConj_smulUnits` | 特殊化に使う、運動量の取り方に依らない補題（同じファイル。整数運動量の経路の記録もこれを使う） | 同上 |
 | `Ising2D.factorization_of_A_theta_general`（`ClaimFactorizationATheta.lean`） | `B_1(θ) B_2 B_1(θ) = A(θ)`（`K_1, K_2^*, θ ∈ ℝ`、`IsingConst` の成分が `cosh 2K_1` などであることと双対関係 `s_2^*c_2 = c_2^*` を仮定に取る。人手の Step 6 を、`mat_mult_associative`・記号の橋・Step 2〜5 の `_real` 版（Step 2・3 の右辺は末尾の 3 行で実数の像になっている）・Step 5 の指数の読み・`def_A_theta` を使う 5 段の calc で組み立てる） | `factorization_of_A_theta_general` |
@@ -116,7 +114,7 @@
 | `nesting_of_commutator_of_H_and_check_Z` | `Ising2D.nesting_H1Plus_checkZ_even` ほか 8 本（人手の帰納法どおり） | `NecSuf.nested_z_even` / `nested_z_odd` / `nested_y_even` / `nested_y_odd`（同じ帰納段階 1・2。スカラーは可換環、台は引き算と積があればよい。導出は `Ising2D.nesting_*_of_necSuf`） |
 | `cosh_sinh_coefficient_conversion_for_check` | `Ising2D.conversion_H1Plus_checkZ_even` ほか 8 本（人手の補題 1・補題 2 と代入の鎖どおり） | 補題 1 は `NecSuf.iterComm_smul_left`（台は引き算と積があればよく、スカラーは任意のモノイド）。8 本は補題 1 と `NecSuf.nested_*` の特殊化から具体版と同じ手順で得る（導出は `Ising2D.adPow_smul_left_of_necSuf`・`conversion_*_of_necSuf`） |
 | `extract_taylor_coefficient_of_check_Z_Y` | `Ising2D.extract_taylor_H1Plus_checkZ` ほか 4 本（各項の鎖と `exponential_series_of_even_odd_power_terms` の適用が人手どおり） | 置かない（このファイル固有の段は ℂ の積の並べ替えと実数の積の像だけで、部品の係数変換とノルムの評価はそれぞれ既存の必要十分版を持つ） |
-| `T_actions_on_check_Z_Y` / `calc_of_TxT_check_Z_Y` | `Ising2D.actsBy_TConj_V1plusHalf` / `actsBy_TConj_V2H2Form_check` ほか | 既存の `NecSuf.twoDimConjMat` / `exp_conj_two_dim_actsBy` / `conj_smul_eq` |
+| `T_actions_on_check_Z_Y` / `calc_of_TxT_check_Z_Y` | `Ising2D.actsBy_TConj_V1plusHalf` / `actsBy_TConj_V2_check` | 既存の `NecSuf.twoDimConjMat` / `exp_conj_two_dim_actsBy` / `conj_smul_eq` |
 | `linearity_of_T` | `Ising2D.linearity_of_T_on_check` | 置かない（必要十分版の側では `NecSuf/TVActionSandwich.lean` の `NecSuf.TConj'` の `map_add'`・`map_smul'` が線型性の証明を持ち、`ActsBy'.comp` がそれを使う） |
 | `linearity_of_T_on_check_Z_Y` | `Ising2D.linearity_of_T_V1plusHalf` | 置かない（`linearity_of_T` と同じ） |
 | `linearity_of_T_V2` | `Ising2D.linearity_of_T_V2` | 置かない（`linearity_of_T` と同じ） |
