@@ -1,13 +1,14 @@
 /-
-# 共役添字の `P̌_{M+1-μ}`（**具体版**）
+# 共役添字の `P̌_{M+1-μ}`（**具体版**、参照用）
 
-対応する人手証明のラベル: `periodicity_of_check_fermi` (3) の `P̌_{M_col+1-μ}` の式
-（`structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts` の
-`evenfermi_002_claim_periodicity`）
+この主張は現行本文に無く、他の具体版もこの宣言を使わないため、参照用に置く。
+対応する人手証明は、本文 `periodicity_of_check_fermi` (3) から退避した参照用ノート
+`note_evenfermi_002_claim_check_P_conjugate_index_unused_by_chapter_goals`
+（`structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`）の `P̌_{M_col+1-μ}` の式と分母の主張である。
 
 ## 人手証明との対応
 
-人手の証明の最後の段落と 1 対 1 に対応させる。`ν := M_col + 1 - μ` と書く。
+ノートの証明と 1 対 1 に対応させる。`ν := M_col + 1 - μ` と書く。
 
 * 分母が `ℂ^×` に属すること: `u := 2_ℂ (√M_col)_ℂ` と `d_ν := u γ_2(-θ̃_ν)` は
   `diagonalization_check_P_D` の Step 1 を `ν` で読んだもの（`checkU_ne_zero`・`checkD_ne_zero` を `ν` で）。

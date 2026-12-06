@@ -173,8 +173,6 @@ Ising2D.checkPhase_mul_neg
 Ising2D.checkPhase_one_sub
 Ising2D.checkPhase_period
 Ising2D.checkPhase_period_for_checkZY
-Ising2D.checkPmat_conj
-Ising2D.checkPmat_conj_denominator_ne_zero
 Ising2D.checkPsiDag_eq
 Ising2D.checkPsi_eq
 Ising2D.checkR_eq_absGamma2

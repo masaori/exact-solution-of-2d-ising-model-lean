@@ -40,6 +40,11 @@ import type { Label } from "../schema.ts";
 // (1)〜(4)、Λ̌_max・Λ̌_min の式と大小だけを使い、直和性・対角化可能性・正値性はどこからも使われない。
 // V^{(+)} の「固有値はどれもある (Λ̌_ε)_ℂ に等しい」は、Λ̌_max を「V^{(+)} の最大固有値」と呼ぶ本文の主張の根拠なので本文に残した。
 
+// 2026-12-06 に、代表の承認で、periodicity_of_check_fermi の (3) のうち P̌_{M_col+1−μ} の式とその分母が ℂ^× に属することを
+// 述べた部分と、証明の最後の段落を足した。理由: 本文で periodicity_of_check_fermi を引く箇所は (3) の
+// γ_2(θ̃_{M_col+1−μ}) = γ_2(−θ̃_μ)・γ_2(−θ̃_{M_col+1−μ}) = γ_2(θ̃_μ)・γ(θ̃_{M_col+1−μ}) = γ(θ̃_μ) だけを使い、
+// P̌_{M_col+1−μ} の式はどこからも使われない。
+
 const NOT_ADOPTED = paragraph<Label>([
   "【本文不採用。理由: 本文のどの章のゴールの主張の証明もこの主張を引かず、本文のどこからも使われないため。】",
 ]);
@@ -2998,6 +3003,153 @@ V^{(+)} y
         math(String.raw`\mathbb{C}`),
         " へ移した元である。",
       ]),
+    ],
+  },
+  {
+    id: "note_evenfermi_002_claim_check_P_conjugate_index_unused_by_chapter_goals",
+    targets: ["periodicity_of_check_fermi"],
+    title: { tex: String.raw`\check{P}_{M_{\mathrm{col}}+1-\mu}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph([
+        "（もと content/eigenvalue_problem_diagonalization_and_exponential_form.ts の主張ブロック evenfermi_002_claim_periodicity（labels: periodicity_of_check_fermi）の statement の (3) のうち ",
+        math(String.raw`\check{P}_{M_{\mathrm{col}}+1-\mu}`),
+        " の式と、その分母が ",
+        math(String.raw`\mathbb{C}^{\times}`),
+        " に属することを述べた部分と、証明の最後の段落を退避した。",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\mu \in \check{\mathcal{M}}`),
+        "、",
+        math(String.raw`\nu := M_{\mathrm{col}}+1-\mu`),
+        " とし、記号は本文の ",
+        ref("periodicity_of_check_fermi"),
+        " と ",
+        ref("diagonalization_check_P_D"),
+        " のものである。）",
+      ]),
+      paragraph([
+        ref("diagonalization_check_P_D"),
+        " の ",
+        math(String.raw`\check{P}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`\check{P}_{M_{\mathrm{col}}+1-\mu}
+= \begin{pmatrix}
+\dfrac{-\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(\tilde\theta_\mu)}
+& \dfrac{+\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(\tilde\theta_\mu)} \\[8pt]
+\dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
+\end{pmatrix}`,
+      ),
+      paragraph([
+        "（",
+        math(String.raw`\check{P}_\mu`),
+        " の式の ",
+        math(String.raw`\gamma_2(\tilde\theta_\mu)`),
+        " と ",
+        math(String.raw`\gamma_2(-\tilde\theta_\mu)`),
+        " を入れ替えたもの）。右辺の成分の分数は ",
+        ref("def_complex_quotient"),
+        " の商 ",
+        math(String.raw`z/w = z\,w^{-1}`),
+        " である。分母の ",
+        math(String.raw`2\sqrt{M_{\mathrm{col}}}\,\gamma_2(\tilde\theta_\mu)`),
+        "・",
+        math(String.raw`2\sqrt{M_{\mathrm{col}}}`),
+        " は、",
+        ref("diagonalization_check_P_D"),
+        " の分母の読みのとおり ",
+        math(String.raw`\bigl(2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}\bigr)\,\gamma_2(\tilde\theta_\mu)`),
+        "・",
+        math(String.raw`2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}`),
+        "、分子の ",
+        math(String.raw`-\left|\gamma_2(-\tilde\theta_\mu)\right|`),
+        "・",
+        math(String.raw`+\left|\gamma_2(-\tilde\theta_\mu)\right|`),
+        "・",
+        math(String.raw`1`),
+        " は ",
+        math(String.raw`-\left(\left|\gamma_2(-\tilde\theta_\mu)\right|_{\mathbb{C}}\right)`),
+        "（",
+        ref("multiply_by_minus_one"),
+        "）・",
+        math(String.raw`\left|\gamma_2(-\tilde\theta_\mu)\right|_{\mathbb{C}}`),
+        "・",
+        math(String.raw`1_{\mathbb{C}}`),
+        " である。分母が ",
+        math(String.raw`\mathbb{C}^{\times}`),
+        " に属することは証明で示す。",
+      ]),
+      paragraph([
+        "証明。",
+        math(String.raw`\nu \in \check{\mathcal{M}}`),
+        "（本文の ",
+        ref("periodicity_of_check_fermi"),
+        " の証明の (3) の段落）なので ",
+        ref("diagonalization_check_P_D"),
+        " の ",
+        math(String.raw`\check{P}_\nu`),
+        " が定まる。",
+        math(String.raw`u := 2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}} \in \mathbb{C}`),
+        "、",
+        math(String.raw`d_\nu := u\,\gamma_2(-\tilde\theta_\nu) \in \mathbb{C}`),
+        " とおくと、",
+        math(String.raw`\check{P}_\nu`),
+        " の成分の分数は ",
+        ref("def_complex_quotient"),
+        " の商で、分母は ",
+        math(String.raw`d_\nu`),
+        "・",
+        math(String.raw`u`),
+        " であり、",
+        ref("diagonalization_check_P_D"),
+        " の証明の Step 1 を ",
+        math(String.raw`\nu`),
+        " で読むと ",
+        math(String.raw`u,\ d_\nu \in \mathbb{C}^{\times}`),
+        " である。下の鎖の 3 行目の分母 ",
+        math(String.raw`u\,\gamma_2(\tilde\theta_\mu)`),
+        " は次の鎖で ",
+        math(String.raw`d_\nu`),
+        " に等しいので ",
+        math(String.raw`\mathbb{C}^{\times}`),
+        " に属する（主張の分母が ",
+        math(String.raw`\mathbb{C}^{\times}`),
+        " に属すること）。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+d_\nu
+&= u\,\gamma_2(-\tilde\theta_\nu)
+&&(\because\ d_\nu\ \text{の定義})\\
+&= u\,\gamma_2(\tilde\theta_\mu)
+&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (3)\ \text{の}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\bigr)
+\end{aligned}`),
+      paragraph(["分母が ", math(String.raw`\mathbb{C}^{\times}`), " に属するので下の鎖の成分の分数はすべて定まり、"]),
+      displayMath(String.raw`\begin{aligned}
+\check{P}_\nu
+&= \begin{pmatrix}
+\dfrac{-\left|\gamma_2(\tilde\theta_\nu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\nu)}
+& \dfrac{+\left|\gamma_2(\tilde\theta_\nu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\nu)} \\[8pt]
+\dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
+\end{pmatrix}
+&&(\because\ \blkref{diagonalization_check_P_D}\ \text{を}\ \nu\ \text{で})\\
+&= \begin{pmatrix}
+\dfrac{-\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\nu)}
+& \dfrac{+\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\nu)} \\[8pt]
+\dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
+\end{pmatrix}
+&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (3)\ \text{の}\ \gamma_2(\tilde\theta_\nu) = \gamma_2(-\tilde\theta_\mu)\ \text{を 2 箇所へ同時代入}\bigr)\\
+&= \begin{pmatrix}
+\dfrac{-\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(\tilde\theta_\mu)}
+& \dfrac{+\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(\tilde\theta_\mu)} \\[8pt]
+\dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
+\end{pmatrix}
+&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (3)\ \text{の}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\ \text{を 2 箇所へ同時代入}\bigr)
+\end{aligned}`),
+      paragraph(["となる。"]),
     ],
   },
 ]);

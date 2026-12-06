@@ -4,6 +4,7 @@
 
 **対象ラベル**: `periodicity_of_check_fermi`
 
+- 2026-12-06: (3) の P̌_{M_col+1-μ} の式と分母が ℂ^× に属すること、証明の最後の段落（P̌_ν の 3 等号と分母の鎖）は、代表の承認で本文から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した。下の該当部分の検算は、退避したノートの証明の検算として残す。
 - ファイル: `structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts`
 - ブロック: `evenfermi_002_claim_periodicity`（γ_1, γ_2 の 2π 周期性と共役添字 M_col+1-μ）
 - 範囲: 準備の第一の cos x + i sin x の 22 等号（6 行目が引く `i(2_C i)^{-1} = 2_C^{-1}` は主張 `i_times_inverse_of_two_i_is_inverse_of_two_in_cc` の参照で、その鎖は同名のラベルのディレクトリが確かめる）、第二の (-k)_R の 7 等号、第三の ℝ の等式 cos(-x) = cos x（`cos_of_negated_real` と `inclusion_rr_to_cc_is_injective` から作る）、(1) の γ_1 の 3 等号と γ_2 の 6 等号、

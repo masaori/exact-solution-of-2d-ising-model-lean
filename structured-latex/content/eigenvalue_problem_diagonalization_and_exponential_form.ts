@@ -6802,7 +6802,7 @@ g
     origin: { path: "structured-latex/content/016_even_sector_fermions.ts", ordinal: 4 },
     title: { tex: String.raw`\gamma_1, \gamma_2 \text{ の周期性と共役添字 } M_{\mathrm{col}}+1-\mu` },
     labels: ["periodicity_of_check_fermi"],
-    lean: ["Ising2D.checkPmat_conj", "Ising2D.checkPmat_conj_denominator_ne_zero", "Ising2D.gammaTilde_conj"],
+    lean: ["Ising2D.gammaTilde_conj"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -6862,59 +6862,8 @@ g
           math(String.raw`\gamma(\tilde\theta_{M_{\mathrm{col}}+1-\mu}) = \gamma(\tilde\theta_\mu)`),
           "（",
           ref("def_gamma_theta"),
-          "）、および ",
-          ref("diagonalization_check_P_D"),
-          " の ",
-          math(String.raw`\check{P}`),
-          " について",
+          "）。",
         ],
-      ]),
-      displayMath(
-        String.raw`\check{P}_{M_{\mathrm{col}}+1-\mu}
-= \begin{pmatrix}
-\dfrac{-\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(\tilde\theta_\mu)}
-& \dfrac{+\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(\tilde\theta_\mu)} \\[8pt]
-\dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
-\end{pmatrix}`,
-      ),
-      paragraph([
-        "（",
-        math(String.raw`\check{P}_\mu`),
-        " の式の ",
-        math(String.raw`\gamma_2(\tilde\theta_\mu)`),
-        " と ",
-        math(String.raw`\gamma_2(-\tilde\theta_\mu)`),
-        " を入れ替えたもの）。右辺の成分の分数は ",
-        ref("def_complex_quotient"),
-        " の商 ",
-        math(String.raw`z/w = z\,w^{-1}`),
-        " である。分母の ",
-        math(String.raw`2\sqrt{M_{\mathrm{col}}}\,\gamma_2(\tilde\theta_\mu)`),
-        "・",
-        math(String.raw`2\sqrt{M_{\mathrm{col}}}`),
-        " は、",
-        ref("diagonalization_check_P_D"),
-        " の分母の読みのとおり ",
-        math(String.raw`\bigl(2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}\bigr)\,\gamma_2(\tilde\theta_\mu)`),
-        "・",
-        math(String.raw`2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}`),
-        "、分子の ",
-        math(String.raw`-\left|\gamma_2(-\tilde\theta_\mu)\right|`),
-        "・",
-        math(String.raw`+\left|\gamma_2(-\tilde\theta_\mu)\right|`),
-        "・",
-        math(String.raw`1`),
-        " は ",
-        math(String.raw`-\left(\left|\gamma_2(-\tilde\theta_\mu)\right|_{\mathbb{C}}\right)`),
-        "（",
-        ref("multiply_by_minus_one"),
-        "）・",
-        math(String.raw`\left|\gamma_2(-\tilde\theta_\mu)\right|_{\mathbb{C}}`),
-        "・",
-        math(String.raw`1_{\mathbb{C}}`),
-        " である。分母が ",
-        math(String.raw`\mathbb{C}^{\times}`),
-        " に属することは証明で示す。",
       ]),
       paragraph([
         "**この主張は全実数上の ",
@@ -7311,71 +7260,6 @@ g
 &= \gamma(\tilde\theta_\mu)
 &&(\because\ \blkref{def_gamma_theta})
 \end{aligned}`),
-      paragraph([
-        "最後に ",
-        math(String.raw`\nu \in \check{\mathcal{M}}`),
-        " なので ",
-        ref("diagonalization_check_P_D"),
-        " の ",
-        math(String.raw`\check{P}_\nu`),
-        " が定まる。",
-        math(String.raw`u := 2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}} \in \mathbb{C}`),
-        "、",
-        math(String.raw`d_\nu := u\,\gamma_2(-\tilde\theta_\nu) \in \mathbb{C}`),
-        " とおくと、",
-        math(String.raw`\check{P}_\nu`),
-        " の成分の分数は ",
-        ref("def_complex_quotient"),
-        " の商で、分母は ",
-        math(String.raw`d_\nu`),
-        "・",
-        math(String.raw`u`),
-        " であり、",
-        ref("diagonalization_check_P_D"),
-        " の証明の Step 1 を ",
-        math(String.raw`\nu`),
-        " で読むと ",
-        math(String.raw`u,\ d_\nu \in \mathbb{C}^{\times}`),
-        " である。下の鎖の 3 行目の分母 ",
-        math(String.raw`u\,\gamma_2(\tilde\theta_\mu)`),
-        " は次の鎖で ",
-        math(String.raw`d_\nu`),
-        " に等しいので ",
-        math(String.raw`\mathbb{C}^{\times}`),
-        " に属する（主張の分母が ",
-        math(String.raw`\mathbb{C}^{\times}`),
-        " に属すること）。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-d_\nu
-&= u\,\gamma_2(-\tilde\theta_\nu)
-&&(\because\ d_\nu\ \text{の定義})\\
-&= u\,\gamma_2(\tilde\theta_\mu)
-&&(\because\ \text{上の}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu))
-\end{aligned}`),
-      paragraph(["分母が ", math(String.raw`\mathbb{C}^{\times}`), " に属するので下の鎖の成分の分数はすべて定まり、"]),
-      displayMath(String.raw`\begin{aligned}
-\check{P}_\nu
-&= \begin{pmatrix}
-\dfrac{-\left|\gamma_2(\tilde\theta_\nu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\nu)}
-& \dfrac{+\left|\gamma_2(\tilde\theta_\nu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\nu)} \\[8pt]
-\dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
-\end{pmatrix}
-&&(\because\ \blkref{diagonalization_check_P_D}\ \text{を}\ \nu\ \text{で})\\
-&= \begin{pmatrix}
-\dfrac{-\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\nu)}
-& \dfrac{+\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\nu)} \\[8pt]
-\dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
-\end{pmatrix}
-&&(\because\ \text{上の}\ \gamma_2(\tilde\theta_\nu) = \gamma_2(-\tilde\theta_\mu)\ \text{を 2 箇所へ同時代入})\\
-&= \begin{pmatrix}
-\dfrac{-\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(\tilde\theta_\mu)}
-& \dfrac{+\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(\tilde\theta_\mu)} \\[8pt]
-\dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
-\end{pmatrix}
-&&(\because\ \text{上の}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\ \text{を 2 箇所へ同時代入})
-\end{aligned}`),
-      paragraph(["となる。"]),
     ],
     conversion: {
       status: "added",
@@ -7413,6 +7297,7 @@ d_\nu
         "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49b1)。整数の実数の像の和と零についての名前だけの根拠の件）: 準備の第二の (-k)_ℝ = -k_ℝ の鎖の 6 行目の名前だけの根拠「ι_{ℤ→ℝ} は零を保つ」を、inclusion_zz_to_rr の ι_{ℤ→ℝ}(0_ℤ) := 0_ℝ の参照にした。主張・鎖・段数は不変。",
         "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49b2)。ℤ 全体で和を保つ主張の件）: 準備の第二の 4 行目と (2) の θ̃_{μ+kM_col} の鎖の 2 行目の名前だけの根拠「ι_{ℤ→ℝ} は和を保つ」を、新しく足した inclusion_zz_to_rr_preserves_sum の参照にした（準備の第二は a → −k、b → k を右辺から左辺へ、(2) は a → μ、b → kM_col。−k・k・μ・kM_col は符号が決まっていないので inclusion_zz_to_rr_preserves_sum_of_nonnegatives は引けない）。主張・鎖・段数は不変。Lean の periodicity_prep_int_cast_neg・thetaTilde_add_int_mul の対応する段の Int.cast_add を Ising2D.inclusion_zz_to_rr_preserves_sum に替えた。",
         "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49b3)。ℤ 全体で積を保つ主張の件）: (2) の θ̃_{μ+kM_col} の鎖の 3 行目の名前だけの根拠「ι_{ℤ→ℝ} は積を保つ」を、新しく足した inclusion_zz_to_rr_preserves_product（a → k、b → M_col。k は符号が決まっていない）の参照にした。主張・鎖・段数は不変。Lean の thetaTilde_add_int_mul の対応する段の Int.cast_mul を Ising2D.inclusion_zz_to_rr_preserves_product に替えた。",
+        "2026-12-06（代表の承認）: (3) のうち P̌_{M_col+1−μ} の式とその分母が ℂ^× に属することを述べた部分と、証明の最後の段落（u・d_ν を置いて分母を示す段落と P̌_ν の 3 行の鎖）を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts の note_evenfermi_002_claim_check_P_conjugate_index_unused_by_chapter_goals へ退避した。理由: 本文でこのブロックを引く箇所は (3) の γ_2・γ の関係だけを使い、P̌_{M_col+1−μ} の式はどこからも使われない。(1)(2) と (3) の γ_2・γ_1・γ の関係とその証明は変えていない。",
       ],
     },
   },
