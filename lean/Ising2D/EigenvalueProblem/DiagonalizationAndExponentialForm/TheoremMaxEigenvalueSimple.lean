@@ -38,6 +38,7 @@
 `def_gamma_theta` の `γ(θ) = arccosh(γ_1(θ))` である。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlus
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremOnsagerFreeEnergy
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
@@ -93,8 +94,8 @@ theorem one_lt_gamma1R_thetaTilde_checkIndex (P : IsingParam) (hM : M ≠ 0) {μ
 人手の準備（`g := γ_1(θ~_μ)`、`t := γ(θ~_μ)`、`g > 1`、`t = arccosh g`、`t ≥ 0`、`cosh t = g`）と、
 背理の鎖 `g = cosh t = cosh 0 = (exp 0 + exp(−0))/2 = (exp 0 + exp 0)/2 = (1 + 1)/2 = 1` の 6 行と、
 `1 > 1` の矛盾から `t ≠ 0`、`t ≥ 0` と合わせて `t > 0` とする結論に 1 対 1 に対応する。
-`arccosh_properties` (1)・(2)・`def_cosh_sinh`・`scalar_exp_zero` は本文に具体版の宣言が無く、mathlib の
-`Real.arcosh_nonneg`・`Real.cosh_arcosh`・`Real.cosh_eq`・`Real.exp_zero` で受け取る。
+`arccosh_properties` (1)・(2)・`def_cosh_sinh` は本文に具体版の宣言が無く、mathlib の
+`Real.arcosh_nonneg`・`Real.cosh_arcosh`・`Real.cosh_eq` で受け取る。`scalar_exp_zero` は具体版 `real_scalar_exp_zero` で引く。
 必要十分版 `NecSuf.arcosh_pos_of_one_lt` は同じ手順で、その特殊化は
 `ClaimGammaThetaTildeMuPositiveFromNecSuf.lean` の `gammaFn_thetaTilde_pos_of_necSuf`。 -/
 theorem gammaFn_thetaTilde_pos (P : IsingParam) (hM : M ≠ 0) {μ : ℤ}
@@ -121,7 +122,7 @@ theorem gammaFn_thetaTilde_pos (P : IsingParam) (hM : M ≠ 0) {μ : ℤ}
         _ = (Real.exp 0 + Real.exp (-0)) / 2 := Real.cosh_eq 0   -- `def_cosh_sinh`
         _ = (Real.exp 0 + Real.exp 0) / 2 := by
             rw [real_negation_of_zero_is_zero]                    -- `real_negation_of_zero_is_zero`
-        _ = (1 + 1) / 2 := by rw [Real.exp_zero]                 -- `scalar_exp_zero`（`K = ℝ`）
+        _ = (1 + 1) / 2 := by rw [real_scalar_exp_zero]         -- `scalar_exp_zero`（`K = ℝ`）
         _ = 1 := by norm_num                                     -- ℝ の四則
     -- 準備の `g > 1` と合わせて `1 > 1`（ℝ の順序に矛盾）
     have h11 : (1 : ℝ) < 1 := by rw [hchain] at hg; exact hg

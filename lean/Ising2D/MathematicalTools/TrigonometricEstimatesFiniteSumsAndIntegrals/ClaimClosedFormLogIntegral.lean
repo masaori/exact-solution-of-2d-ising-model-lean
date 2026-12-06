@@ -17,6 +17,7 @@
 `arsinh_log_bounds_of_necSuf`・`integral_inv_pow_three_half_pi_of_necSuf`）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealSquareIsNonnegative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
@@ -41,13 +42,12 @@ open Real MeasureTheory
 
 人手の準備・`F'` の鎖・`F(0)` の鎖・積分の鎖と 1 対 1 に書く。人手が引く主張のうち
 `sqrt_nonnegative_existence_uniqueness`・`remark_real_analysis_facts_R3_R4`・
-`scalar_exp_zero`・`def_real_logarithm_positive` には具体版の宣言が無いので、証明の中の段で受ける。
+`def_real_logarithm_positive` には具体版の宣言が無いので、証明の中の段で受ける。`scalar_exp_zero` は具体版 `real_scalar_exp_zero` で引く。
 `arcsinh_derivative` にも具体版の宣言が無いので、`hasDerivAt_arsinh_form`（mathlib の `Real.hasDerivAt_arsinh` の
 言い換え）で受ける。`W(θ)² = δ²+θ²/4` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq` の二つ目の成分、平方根の一意性は `Real.sqrt_eq_iff_eq_sq`、
 微分の公式は mathlib の `hasDerivAt_id`・`hasDerivAt_id'`・`HasDerivAt.mul`・`HasDerivAt.div_const`・`HasDerivAt.const_add`・
 `HasDerivAt.const_mul`・`HasDerivAt.comp`・`HasDerivAt.sqrt`・`HasDerivAt.inv`、「微分可能な関数は連続」は
-`HasDerivAt.continuousAt`、(R4) は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、`exp 0 = 1` は
-`Real.exp_zero`、`log(exp x) = x` は `Real.log_exp` で受ける。準備の `0 < δ²` は人手の鎖どおり
+`HasDerivAt.continuousAt`、(R4) は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、`log(exp x) = x` は `Real.log_exp` で受ける。準備の `0 < δ²` は人手の鎖どおり
 `real_product_of_positives_is_positive` と `square_of_real_number_is_product` で、`δ ≠ 0`・`0 ≤ δ⁻¹`・`W(θ) > 0`・
 `W(θ)/δ ≥ 0` は人手の鎖どおり `def_real_strict_order`・論理積の前半と後半・等号の対称律の対偶・
 `real_inverse_of_positive_is_positive`・`sqrt_of_positive_real_is_positive`・順序と乗法の両立（`mul_nonneg`）・
@@ -205,7 +205,7 @@ theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
                                         -- ℝ の四則
       _ = 2 * Real.log 1 := by rw [sqrt_of_real_one_is_one]
                                         -- `sqrt_of_real_one_is_one`
-      _ = 2 * Real.log (Real.exp 0) := by rw [Real.exp_zero]
+      _ = 2 * Real.log (Real.exp 0) := by rw [real_scalar_exp_zero]
                                         -- `scalar_exp_zero`
       _ = 2 * 0 := by rw [Real.log_exp 0]
                                         -- `def_real_logarithm_positive` の `log(exp x) = x`
