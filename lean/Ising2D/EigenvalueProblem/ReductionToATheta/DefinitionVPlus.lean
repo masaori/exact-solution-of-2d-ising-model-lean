@@ -214,7 +214,16 @@ theorem TVPlus_apply {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) (x : TensorPow 
 /-- **原文 `T_V_plus_is_conjugation`**: 合成として定めた `T_{(V^{(+)})}` は `V^{(+)}` による共役そのものに一致する。 -/
 theorem TVPlus_eq_TConj {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) :
     TVPlus M hs2 K1 K2star = TConj (VPlusUnits M hs2 K1 K2star) :=
-  TV_eq_TConj _ _
+  by
+    let hunit : IsUnit (VPlus M s2 K1 K2star) := isUnit_VPlus hs2 K1 K2star
+    have hunit_eq : hunit.unit = VPlusUnits M hs2 K1 K2star := by
+      apply Units.ext
+      rw [hunit.unit_spec, VPlusUnits_val]
+    calc
+      TVPlus M hs2 K1 K2star = TConj hunit.unit := by
+        rw [hunit_eq]
+        exact TV_eq_TConj _ _
+      _ = TConj (VPlusUnits M hs2 K1 K2star) := by rw [hunit_eq]
 
 /-- 原文 `T_V_plus_is_conjugation` を「値」で書いた版: `T_{(V^{(+)})}(X) = V^{(+)} X (V^{(+)})^{-1}`。 -/
 theorem TVPlus_apply_eq_conj {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) (x : TensorPow M) :
