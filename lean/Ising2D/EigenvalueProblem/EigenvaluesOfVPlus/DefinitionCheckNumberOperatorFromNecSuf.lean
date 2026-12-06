@@ -16,6 +16,17 @@ namespace CheckFermiSetup
 
 variable {M : ℕ} (F : CheckFermiSetup M)
 
+/-- 必要十分版へ渡す形の `[ψ̌_μ^†, ψ̌_{M+1-μ}]_+ = I`（`anticommutator_of_check_psi` の第 2 式の `ν → M+1-μ`）。 -/
+theorem acomm_cre_ann_self (i : CheckIdx M) : F.cre i * F.ann i + F.ann i * F.cre i = 1 := by
+  simpa using F.acomm_cre_ann i i
+
+/-- 必要十分版の積 `Finset.noncommProd` へ渡す形の `ň_μ ň_ν = ň_ν ň_μ`（`check_number_operators_commute` (2) の具体版 `nOp_mul_nOp_of_ne` に、
+両辺が同じ行列になる `μ = ν` を足して `Commute` の形にしたもの）。 -/
+theorem commute_nOp_nOp (i j : CheckIdx M) : Commute (F.nOp i) (F.nOp j) := by
+  by_cases hij : i = j
+  · subst hij; exact Commute.refl _
+  · exact F.nOp_mul_nOp_of_ne hij
+
 /-- `ň_μ` が必要十分版 `NecSuf.numPaired`（対合 `σ` で対をなす個数演算子）の特殊化であること。 -/
 theorem nOp_eq_numPaired_of_necSuf (i : CheckIdx M) :
     F.nOp i = NecSuf.numPaired F.cre F.annRaw (conjIdx M) i := rfl

@@ -129,7 +129,7 @@ section StepTwoProduct
 variable {R : Type*} [NonUnitalSemiring R]
 
 /-- **`Π'q = q`**（人手 (2) Step 2 の 6 行の鎖（`def_check_Q_epsilon`・`def_product_over_check_index_set` の行は、ここでは同じ項なので省いた 5 段）。具体版 `CheckFermi.omittingDefFactor_mulVec_generator`）。
-`Q̌_ε` はここでは有限積 `finProdLeft (r + 1) A` そのものである（具体版では `Qproj_eq_finProdLeft_defFactor` で付け替える）。 -/
+`Q̌_ε` はここでは有限積 `finProdLeft (r + 1) A` そのものである（具体版では `Qproj_succ` で有限積 `finiteMatrixProduct` に開く）。 -/
 theorem finProdLeftOmitting_mulVec_eq_of_fixed (r : ℕ) (μ : Fin (r + 2)) (A : Fin (r + 2) → Matrix ι ι R)
     (hcomm : ∀ j, μ < j → A μ * A j = A j * A μ) {q : ι → R} (hA : A μ *ᵥ q = q)
     (hqfix : finProdLeft (r + 1) A *ᵥ q = q) : finProdLeftOmitting r μ A *ᵥ q = q :=

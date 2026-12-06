@@ -1,5 +1,5 @@
 /-
-# 同時固有空間分解の直和形と `V̌'`・`V^{(+)}` の対角化可能性（具体版。本文から参照用ノートへ退避した主張の形式化の記録）
+# 同時固有空間分解の直和形と `V^{(+)}` の対角化可能性（具体版。本文から参照用ノートへ退避した主張の形式化の記録）
 
 **本文には採用しなかった。** 次の主張は、本文から参照用ノート
 `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した
@@ -11,12 +11,11 @@
 - `eigenvalues_of_V_plus` の (1) の「`V^{(+)}` は対角化可能」と、
   (2) の「`Λ̌_ε > 0`」「固有値はどれも正の実数 `Λ̌_ε` を `ℂ` へ移した元」
 
-このファイルはその形式化の記録として残す。
-
-**必要十分版**は `Ising2D/NecSuf/JointEigenspaceDecomposition.lean`。
-章 009（導出 `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimDirectSumAndDiagonalizationOfVFromNecSuf.lean`）と
-**まったく同じ必要十分版の特殊化**であり、違いは同時固有空間の次元
-（章 009 の `2^{M-m}` が `m = M` により `1` になる）だけである。
+このファイルはその具体版の形式化の記録として残す。(5) は `isInternal_range_Qproj`・`iSup_range_Qproj_eq_top`・`iSupIndep_range_Qproj`（Step 5 の鎖から運ぶ）である。
+必要十分版 `Ising2D/NecSuf/JointEigenspaceDecomposition.lean` の特殊化（(5) の `isInternal_range_Qproj_of_necSuf`・`iSup_range_Qproj_eq_top_of_necSuf`・
+`iSupIndep_range_Qproj_of_necSuf`、`V̌'`・`V^{(+)}` の対角化可能性の `exists_eigenBasis_Vprime`・`exists_conj_diagonal_Vprime`・
+`exists_eigenBasis_VPlus`・`exists_conj_diagonal_VPlus`）は、導出 `ClaimDirectSumAndDiagonalizationFromNecSuf.lean` に置く。
+このファイルはそれを引かない。
 
 半整数運動量では `tr(Q̌_ε) = 1` なので、直和成分はすべて 1 次元であり、
 固有ベクトルからなる基底は「各 `ε` にちょうど 1 本」という形になる
@@ -29,17 +28,13 @@
 `EigenvalueProblem/EigenvaluesOfVPlus/ClaimEveryEigenvalueOfVPlusIsCheckLambda.lean` に置く。
 `Λ̌_ε > 0` は `checkBigLambda_pos`（`exp(ǧ(ε)) > 0` は `CheckFermiSetup.exp_gval_pos`）、
 「固有値はどれも正の実数 `Λ̌_ε` を `ℂ` へ移した元」は `eigenvalue_VPlus_eq_positive_real` である。
-基底の構成の必要十分版は既存の `NecSuf.exists_eigenBasis_of_matrix_proj`（同じ `collectedBasis` の手順で、各成分が 1 次元であることは使わない。
-その特殊化が `exists_eigenBasis_VPlus`）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlus
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimEveryEigenvalueOfVPlusIsCheckLambda
-import Ising2D.NecSuf.JointEigenspaceDecomposition
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.TheoremMaxEigenvalueSimple
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
-
 namespace Ising2D
 
 open Matrix
@@ -60,25 +55,30 @@ theorem exp_gval_pos (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
 人手は数ベクトル `x ∈ ℂ^{2^{M_col}}` を `mat_mult` のとおり `2^{M_col}` 行 1 列の行列として扱う。Lean の 1 列の行列は
 `Matrix (Conf M) (Fin 1) ℂ` で、Lean の数ベクトル `Conf M → ℂ` とは別の型である。そこで Step 5 の鎖は 1 列の行列について
 人手の行と 1 対 1 の calc で置き（`colVec_eq_sum_Qproj_mul_step5`・`Qproj_mul_colVec_of_ne_step5`・`Qproj_mul_colVec_self_step5`・
-`eq_zero_of_binWordSum_eq_zero_step5`）、(5) の `sum_Qproj_mulVec`・`eq_zero_of_sum_eq_zero`（数ベクトルの型、和は `𝓜̌` の部分集合の上の
+`eq_zero_of_sum_over_words_eq_zero_step5`）、(5) の `sum_Qproj_mulVec`・`eq_zero_of_sum_eq_zero`（数ベクトルの型、和は `𝓜̌` の部分集合の上の
 `Finset.sum`）へは、数ベクトルを 1 列の行列へ送る mathlib の単射 `Matrix.replicateCol (Fin 1)` と、語から部分集合への全単射
-`finsetOfBinWord`・`NecSuf.binWordSum_eq_sum` で運ぶ。運ぶ段は人手の証明の行ではない。
-人手の `M_col` が Lean の `r + 1`、人手の和 `Σ_{ε∈{0,1}^𝓜̌}` は `NecSuf.binWordSum r`（`def_sum_over_binary_words`、`m → 2^{M_col}`、`n → 1`、`r → M_col`）、
-零ベクトル `O_{2^{M_col},1}` は Lean の `0` である。`mat_mult_associative` の行は、mathlib の `Matrix.mul_assoc` で受ける
-（右の因子が 1 列の行列 `Matrix (Conf M) (Fin 1) ℂ` の場合の具体版が無い。Step 1・Step 3 の `Mat(2^M, ℂ)` どうしの積は具体版 `mat_mult_associative_tensorPow`）。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
+`finsetOfBinWord` で運ぶ。運ぶ段は人手の証明の行ではない。
+人手の `M_col` が Lean の `r + 1`、零ベクトル `O_{2^{M_col},1}` は Lean の `0` である。人手の和 `Σ_{ε∈{0,1}^𝓜̌}`（`def_sum_over_binary_words`）は、
+正方行列の和では具体版 `binaryWordMatrixSum_tensorPow`（Step 2 の `sum_Qproj_step2`）で、1 列の行列の和では語の上の `Finset.sum` で書く
+（`def_sum_over_binary_words` の 1 列の行列 `Matrix (Conf M) (Fin 1) ℂ` の場合の具体版が無いため。二つは `binaryWordMatrixSum_tensorPow_eq_sum` でつなぐ）。
+同じ理由で、1 列の行列についての `mat_mult_associative`・`identity_matrix_is_left_unit_of_mat_mult`・`zero_matrix_is_left_zero_of_mat_mult`・
+`zero_matrix_is_right_zero_of_mat_mult`・`sum_over_binary_words_distributes_in_left_factor`・`sum_over_binary_words_distributes_in_right_factor`・
+`sum_over_binary_words_with_one_nonzero_term` の行は、mathlib の `Matrix.mul_assoc`・`Matrix.one_mul`・`Matrix.zero_mul`・`Matrix.mul_zero`・
+`Matrix.sum_mul`・`Matrix.mul_sum`・`Finset.sum_eq_single` で受ける。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
 
 /-- **原文 Step 5** の前半の鎖（3 行）: `x = Ix = (Σ_ε Q̌_ε)x = Σ_ε Q̌_εx`。人手の `M_col` が Lean の `r + 1`、
 人手の `x` が 1 列の行列 `x : Matrix (Conf (r + 1)) (Fin 1) ℂ` である。 -/
 theorem colVec_eq_sum_Qproj_mul_step5 {r : ℕ} (F : CheckFermiSetup (r + 1))
     (x : Matrix (Conf (r + 1)) (Fin 1) ℂ) :
-    x = NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfBinWord ε) * x) :=
+    x = ∑ ε : Fin (r + 1) → Fin 2, F.Qproj (finsetOfBinWord ε) * x :=
   calc x
-      = (1 : TensorPow (r + 1)) * x := (identity_matrix_mul_colVec x).symm
+      = (1 : TensorPow (r + 1)) * x := (Matrix.one_mul x).symm
                                                         -- `identity_matrix_is_left_unit_of_mat_mult`
                                                         -- （`m → 2^{M_col}`、`n → 1`、`A → x`）を右辺から左辺へ
-    _ = NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfBinWord ε)) * x := by rw [sum_Qproj_step2 F]
+    _ = (∑ ε : Fin (r + 1) → Fin 2, F.Qproj (finsetOfBinWord ε)) * x := by
+        rw [← binaryWordMatrixSum_tensorPow_eq_sum, sum_Qproj_step2 F]
                                                         -- Step 2 で示した (2) を右辺から左辺へ
-    _ = NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfBinWord ε) * x) := binWordSum_mul_colVec r _ x
+    _ = ∑ ε : Fin (r + 1) → Fin 2, F.Qproj (finsetOfBinWord ε) * x := Matrix.sum_mul _ _ x
                                                         -- `sum_over_binary_words_distributes_in_left_factor`
                                                         -- （`m,n → 2^{M_col}`、`p → 1`、`r → M_col`、`X_ε → Q̌_ε`、`C → x`）
 
@@ -97,7 +97,7 @@ theorem Qproj_mul_colVec_of_ne_step5 {r : ℕ} (F : CheckFermiSetup (r + 1)) {ε
         rw [F.Qproj_mul_Qproj_of_ne (fun hT => h (finsetOfBinWord_bijective.1 hT).symm)]
                                                         -- Step 1 で示した (1) の `Q̌_εQ̌_{ε'} = 0`（`ε → ε'`、`ε' → ε`）。
                                                         -- `ε ≠ ε'` を `finsetOfBinWord`（単射）で Lean の添字 `T ≠ T'` へ移すのは運ぶ段
-    _ = 0 := zero_matrix_mul_colVec x                  -- `zero_matrix_is_left_zero_of_mat_mult`（`m,n → 2^{M_col}`、`p → 1`、`B → x_ε`）
+    _ = 0 := Matrix.zero_mul x                          -- `zero_matrix_is_left_zero_of_mat_mult`（`m,n → 2^{M_col}`、`p → 1`、`B → x_ε`）
 
 /-- **原文 Step 5** の `Q̌_{ε'}y_{ε'}` の鎖（4 行）: `Q̌_{ε'}y_{ε'} = Q̌_{ε'}(Q̌_{ε'}x_{ε'}) = (Q̌_{ε'}Q̌_{ε'})x_{ε'} = Q̌_{ε'}x_{ε'} = y_{ε'}`。 -/
 theorem Qproj_mul_colVec_self_step5 {r : ℕ} (F : CheckFermiSetup (r + 1)) (ε' : Fin (r + 1) → Fin 2)
@@ -116,26 +116,26 @@ theorem Qproj_mul_colVec_self_step5 {r : ℕ} (F : CheckFermiSetup (r + 1)) (ε'
 /-- **原文 Step 5** の直和の鎖（5 行）: `y_ε ∈ im Q̌_ε`（`trace_of_idempotent` の `im` の定義により `y_ε = Q̌_εx_ε` となる `x_ε` を取る）、
 `Σ_ε y_ε = O` なら、各 `ε'` について
 `y_{ε'} = Q̌_{ε'}y_{ε'} = Σ_ε Q̌_{ε'}y_ε = Q̌_{ε'}(Σ_ε y_ε) = Q̌_{ε'}O = O`。 -/
-theorem eq_zero_of_binWordSum_eq_zero_step5 {r : ℕ} (F : CheckFermiSetup (r + 1))
+theorem eq_zero_of_sum_over_words_eq_zero_step5 {r : ℕ} (F : CheckFermiSetup (r + 1))
     (y : (Fin (r + 1) → Fin 2) → Matrix (Conf (r + 1)) (Fin 1) ℂ)
     (hy : ∀ ε, ∃ x : Matrix (Conf (r + 1)) (Fin 1) ℂ, y ε = F.Qproj (finsetOfBinWord ε) * x)
-    (hsum : NecSuf.binWordSum r y = 0) (ε' : Fin (r + 1) → Fin 2) : y ε' = 0 := by
+    (hsum : ∑ ε : Fin (r + 1) → Fin 2, y ε = 0) (ε' : Fin (r + 1) → Fin 2) : y ε' = 0 := by
   choose x hx using hy                                  -- `im` の定義により `x_ε` を取る
   calc y ε'
       = F.Qproj (finsetOfBinWord ε') * y ε' := (Qproj_mul_colVec_self_step5 F ε' (y ε') (x ε') (hx ε')).symm
                                                         -- `Q̌_{ε'}y_{ε'}` の鎖を右辺から左辺へ
-    _ = NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfBinWord ε') * y ε) :=
-        (binWordSum_eq_of_eq_zero_colVec r ε' (fun ε => F.Qproj (finsetOfBinWord ε') * y ε)
-          (fun ε h => Qproj_mul_colVec_of_ne_step5 F h (y ε) (x ε) (hx ε))).symm
+    _ = ∑ ε : Fin (r + 1) → Fin 2, F.Qproj (finsetOfBinWord ε') * y ε :=
+        (Finset.sum_eq_single ε' (fun ε _ h => Qproj_mul_colVec_of_ne_step5 F h (y ε) (x ε) (hx ε))
+          (fun h => absurd (Finset.mem_univ ε') h)).symm
                                                         -- `sum_over_binary_words_with_one_nonzero_term`
                                                         -- （`m → 2^{M_col}`、`n → 1`、`r → M_col`、`B_ε → Q̌_{ε'}y_ε`）を右辺から左辺へ。
                                                         -- 前提は `ε ≠ ε'` の `Q̌_{ε'}y_ε` の鎖
-    _ = F.Qproj (finsetOfBinWord ε') * NecSuf.binWordSum r y := (mul_binWordSum_colVec r _ y).symm
+    _ = F.Qproj (finsetOfBinWord ε') * ∑ ε : Fin (r + 1) → Fin 2, y ε := (Matrix.mul_sum _ _ _).symm
                                                         -- `sum_over_binary_words_distributes_in_right_factor`
                                                         -- （`m,n → 2^{M_col}`、`p → 1`、`r → M_col`、`C → Q̌_{ε'}`、`X_ε → y_ε`）を右辺から左辺へ
     _ = F.Qproj (finsetOfBinWord ε') * (0 : Matrix (Conf (r + 1)) (Fin 1) ℂ) := by rw [hsum]
                                                         -- `Σ_ε y_ε = O_{2^{M_col},1}`
-    _ = 0 := matrix_mul_zero_colVec _                   -- `zero_matrix_is_right_zero_of_mat_mult`（`m,n → 2^{M_col}`、`p → 1`、`A → Q̌_{ε'}`）
+    _ = 0 := Matrix.mul_zero _                          -- `zero_matrix_is_right_zero_of_mat_mult`（`m,n → 2^{M_col}`、`p → 1`、`A → Q̌_{ε'}`）
 
 /-! ## 原文 (5): `ℂ^{2^M}` の直和分解
 
@@ -164,13 +164,11 @@ theorem sum_Qproj_mulVec (x : Conf M → ℂ) :
       _ = ∑ ε : Fin (r + 1) → Fin 2, F.Qproj (finsetOfBinWord ε) * Matrix.replicateCol (Fin 1) x :=
           (Fintype.sum_bijective finsetOfBinWord finsetOfBinWord_bijective _ _ (fun _ => rfl)).symm
                                                         -- 語から部分集合への全単射で添字を付け替える（運ぶ段）
-      _ = NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfBinWord ε) * Matrix.replicateCol (Fin 1) x) :=
-          (NecSuf.binWordSum_eq_sum r _).symm           -- Lean の和を人手の和へ付け替える（運ぶ段）
       _ = Matrix.replicateCol (Fin 1) x := (colVec_eq_sum_Qproj_mul_step5 F _).symm
                                                         -- Step 5 の前半の鎖を右辺から左辺へ
 
 /-- **原文 (5) 後半**: `y_ε ∈ im Q̌_ε` かつ `∑_ε y_ε = 0` なら各 `y_ε = 0`（直和性）。
-`M = r + 1` では、1 列の行列へ送って Step 5 の直和の鎖 `eq_zero_of_binWordSum_eq_zero_step5` から示す。 -/
+`M = r + 1` では、1 列の行列へ送って Step 5 の直和の鎖 `eq_zero_of_sum_over_words_eq_zero_step5` から示す。 -/
 theorem eq_zero_of_sum_eq_zero (y : Finset (CheckIdx M) → Conf M → ℂ)
     (hy : ∀ T, ∃ x, y T = (F.Qproj T).mulVec x)
     (hsum : ∑ T : Finset (CheckIdx M), y T = 0) (T₀ : Finset (CheckIdx M)) : y T₀ = 0 := by
@@ -198,65 +196,53 @@ theorem eq_zero_of_sum_eq_zero (y : Finset (CheckIdx M) → Conf M → ℂ)
       obtain ⟨x, hx⟩ := hy (finsetOfBinWord ε)
       exact ⟨Matrix.replicateCol (Fin 1) x, by rw [hx, Matrix.replicateCol_mulVec]⟩
                                                         -- 1 列の行列へ送る（運ぶ段）
-    have hsumY : NecSuf.binWordSum r (fun ε => Matrix.replicateCol (Fin 1) (y (finsetOfBinWord ε))) = 0 :=
-      calc NecSuf.binWordSum r (fun ε => Matrix.replicateCol (Fin 1) (y (finsetOfBinWord ε)))
-          = ∑ ε : Fin (r + 1) → Fin 2, Matrix.replicateCol (Fin 1) (y (finsetOfBinWord ε)) :=
-            NecSuf.binWordSum_eq_sum r _                -- 人手の和を Lean の和へ付け替える（運ぶ段）
-        _ = ∑ T : Finset (CheckIdx (r + 1)), Matrix.replicateCol (Fin 1) (y T) :=
+    have hsumY : ∑ ε : Fin (r + 1) → Fin 2, Matrix.replicateCol (Fin 1) (y (finsetOfBinWord ε)) = 0 :=
+      calc ∑ ε : Fin (r + 1) → Fin 2, Matrix.replicateCol (Fin 1) (y (finsetOfBinWord ε))
+          = ∑ T : Finset (CheckIdx (r + 1)), Matrix.replicateCol (Fin 1) (y T) :=
             Fintype.sum_bijective finsetOfBinWord finsetOfBinWord_bijective _ _ (fun _ => rfl)
                                                         -- 語から部分集合への全単射で添字を付け替える（運ぶ段）
         _ = Matrix.replicateCol (Fin 1) (∑ T : Finset (CheckIdx (r + 1)), y T) :=
             (replicateCol_finset_sum _ _).symm          -- 1 列の行列へ送る（運ぶ段）
         _ = 0 := by rw [hsum, Matrix.replicateCol_zero]
     exact (Matrix.replicateCol_eq_zero (ι := Fin 1) _).1
-      (eq_zero_of_binWordSum_eq_zero_step5 F _ hY hsumY ε')
+      (eq_zero_of_sum_over_words_eq_zero_step5 F _ hY hsumY ε')
                                                         -- Step 5 の直和の鎖
 
-/-! ## 原文 (5) の `DirectSum.IsInternal` 形 -/
+/-- **原文 `check_joint_eigenspace_decomposition` (5) 後半（直和性）**（具体版）を `Submodule` の言葉で述べた版:
+`im Q̌_ε` たちは独立である。(5) 後半 `eq_zero_of_sum_eq_zero` から運ぶ（運ぶ段は人手の行ではない）。 -/
+theorem iSupIndep_range_Qproj :
+    iSupIndep fun T : Finset (CheckIdx M) =>
+      LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T)) := by
+  classical
+  rw [iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero]
+  intro s v hv hv0 T hT
+  have hy : ∀ T', ∃ x, (if T' ∈ s then v T' else 0) = (F.Qproj T').mulVec x := by
+    intro T'
+    by_cases h : T' ∈ s
+    · obtain ⟨x, hx⟩ := hv T' h
+      exact ⟨x, by rw [if_pos h, ← hx, Matrix.toLinAlgEquiv'_apply]⟩
+    · exact ⟨0, by rw [if_neg h, Matrix.mulVec_zero]⟩
+  have hsum : ∑ T' : Finset (CheckIdx M), (if T' ∈ s then v T' else 0) = 0 := by
+    rw [Finset.sum_ite_mem, Finset.univ_inter, hv0]
+  have h := F.eq_zero_of_sum_eq_zero _ hy hsum T
+  rwa [if_pos hT] at h
 
-/-- **原文 `check_joint_eigenspace_decomposition` (5)**:
-`ℂ^{2^M} = ⊕_ε im Q̌_ε`（`Submodule` の族としての内部直和）。 -/
+/-- **原文 `check_joint_eigenspace_decomposition` (5) 前半（張ること）**（具体版）を `Submodule` の言葉で述べた版:
+`im Q̌_ε` たちが全体を張る。(5) 前半 `sum_Qproj_mulVec` から運ぶ（運ぶ段は人手の行ではない）。 -/
+theorem iSup_range_Qproj_eq_top :
+    (⨆ T : Finset (CheckIdx M), LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T))) = ⊤ := by
+  refine top_unique fun x _ => ?_
+  rw [← F.sum_Qproj_mulVec x]
+  exact Submodule.sum_mem _ fun T _ =>
+    Submodule.mem_iSup_of_mem T ⟨x, by rw [Matrix.toLinAlgEquiv'_apply]⟩
+
+/-- **原文 `check_joint_eigenspace_decomposition` (5)**（具体版）: `ℂ^{2^M} = ⊕_ε im Q̌_ε`（`Submodule` の族としての内部直和）。
+人手は直和を本文で定めずに使っており、Lean はそれを mathlib の `DirectSum.IsInternal` で読む。張ること（`⨆ = ⊤`）は
+`iSup_range_Qproj_eq_top`、直和性（`iSupIndep`）は `iSupIndep_range_Qproj` から運ぶ。 -/
 theorem isInternal_range_Qproj :
     DirectSum.IsInternal fun T : Finset (CheckIdx M) =>
       LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T)) :=
-  NecSuf.isInternal_range_matrix_proj
-    (fun _ _ h => F.Qproj_mul_Qproj_of_ne h) F.sum_Qproj
-
-/-- 原文 (5) 前半（`im Q̌_ε` たちが全体を張る）を `Submodule` の言葉で述べた版。 -/
-theorem iSup_range_Qproj_eq_top :
-    (⨆ T : Finset (CheckIdx M), LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T))) = ⊤ :=
-  NecSuf.iSup_range_proj_eq_top
-    (p := fun T : Finset (CheckIdx M) => Matrix.toLinAlgEquiv' (F.Qproj T))
-    (by rw [← map_sum, F.sum_Qproj, map_one])
-
-/-- 原文 (5) 後半（直和性）を `Submodule` の言葉で述べた版。 -/
-theorem iSupIndep_range_Qproj :
-    iSupIndep fun T : Finset (CheckIdx M) =>
-      LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T)) :=
-  NecSuf.iSupIndep_range_proj
-    (p := fun T : Finset (CheckIdx M) => Matrix.toLinAlgEquiv' (F.Qproj T))
-    (fun _ _ h => by rw [← map_mul, F.Qproj_mul_Qproj_of_ne h, map_zero])
-    (by rw [← map_sum, F.sum_Qproj, map_one])
-
-/-! ## `V̌'` の対角化可能性（原文 `eigenvalues_of_check_Vprime`） -/
-
-/-- **原文 `eigenvalues_of_check_Vprime` の「`V̌'` は対角化可能」**:
-`V̌'` の固有ベクトルからなる `ℂ^{2^M}` の基底が存在し、表現行列は対角行列である。 -/
-theorem exists_eigenBasis_Vprime (g : CheckIdx M → ℝ) :
-    ∃ (b : Basis (Conf M) ℂ (Conf M → ℂ)) (lam : Conf M → ℂ),
-      (∀ a, ∃ T : Finset (CheckIdx M), lam a = ((Real.exp (F.gval g T) : ℝ) : ℂ)) ∧
-      (∀ a, (F.Vprime g).mulVec (b a) = lam a • b a) ∧
-      LinearMap.toMatrix b b (Matrix.toLinAlgEquiv' (F.Vprime g)) = Matrix.diagonal lam :=
-  NecSuf.exists_eigenBasis_of_matrix_proj
-    (A := F.Vprime g) (Q := F.Qproj) (c := fun T => ((Real.exp (F.gval g T) : ℝ) : ℂ))
-    (fun _ _ h => F.Qproj_mul_Qproj_of_ne h) F.sum_Qproj (F.Vprime_mul_Qproj g)
-
-/-- **原文 `eigenvalues_of_check_Vprime` の「相似変換で対角化できる」形**。 -/
-theorem exists_conj_diagonal_Vprime (g : CheckIdx M → ℝ) :
-    ∃ (P P' : TensorPow M) (lam : Conf M → ℂ),
-      P * P' = 1 ∧ P' * P = 1 ∧ P' * F.Vprime g * P = Matrix.diagonal lam :=
-  NecSuf.exists_conj_diagonal_of_matrix_proj
-    (fun _ _ h => F.Qproj_mul_Qproj_of_ne h) F.sum_Qproj (F.Vprime_mul_Qproj g)
+  DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top F.iSupIndep_range_Qproj F.iSup_range_Qproj_eq_top
 
 end CheckFermiSetup
 
@@ -333,37 +319,6 @@ theorem eigenvalue_VPlus_eq_positive_real {r : ℕ} (F : CheckFermiSetup (r + 1)
 theorem card_eps_index (r : ℕ) : Fintype.card (Finset (CheckIdx (r + 1))) = 2 ^ (r + 1) := by
   rw [Fintype.card_finset, CheckIdx.card]
 
-/-- **原文 `eigenvalues_of_V_plus` の「`V^{(+)}` は対角化可能」**（必要十分版
-`NecSuf.exists_eigenBasis_of_matrix_proj` の特殊化）:
-`V^{(+)}` の固有ベクトルからなる基底が存在し、固有値は `Λ̌_ε` である。
-人手の段落に対応する導出は `exists_eigenBasis_VPlus_of_joint_eigenspaces` である。 -/
-theorem exists_eigenBasis_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
-    {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) :
-    ∃ (b : Basis (Conf M) ℂ (Conf M → ℂ)) (lam : Conf M → ℂ),
-      (∀ a, ∃ T : Finset (CheckIdx M), lam a = ((checkBigLambda F g s2 T : ℝ) : ℂ)) ∧
-      (∀ a, (VPlus M s2 K1 K2star).mulVec (b a) = lam a • b a) ∧
-      LinearMap.toMatrix b b (Matrix.toLinAlgEquiv' (VPlus M s2 K1 K2star))
-        = Matrix.diagonal lam :=
-  NecSuf.exists_eigenBasis_of_matrix_proj
-    (A := VPlus M s2 K1 K2star) (Q := F.Qproj)
-    (c := fun T => ((checkBigLambda F g s2 T : ℝ) : ℂ))
-    (fun _ _ h => F.Qproj_mul_Qproj_of_ne h) F.sum_Qproj
-    (VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq)
-
-/-- **原文 `eigenvalues_of_V_plus` の「相似変換で対角化できる」形**。 -/
-theorem exists_conj_diagonal_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
-    {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) :
-    ∃ (P P' : TensorPow M) (lam : Conf M → ℂ),
-      P * P' = 1 ∧ P' * P = 1 ∧
-        P' * VPlus M s2 K1 K2star * P = Matrix.diagonal lam :=
-  NecSuf.exists_conj_diagonal_of_matrix_proj
-    (Q := F.Qproj) (c := fun T => ((checkBigLambda F g s2 T : ℝ) : ℂ))
-    (fun _ _ h => F.Qproj_mul_Qproj_of_ne h) F.sum_Qproj
-    (VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq)
 
 end EigenVPlus
 

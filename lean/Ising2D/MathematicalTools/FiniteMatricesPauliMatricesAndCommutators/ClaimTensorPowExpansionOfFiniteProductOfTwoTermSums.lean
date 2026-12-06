@@ -2,7 +2,7 @@
 # `Mat(2^M, ℂ)` の、二値の語の上の和と、二項の和の有限積の展開（**具体版**）
 
 対応する人手証明のラベル: `def_sum_over_binary_words`・`sum_over_binary_words_distributes_in_left_factor`・
-`expansion_of_finite_product_of_two_term_sums`（`structured-latex/content/002_linear_space_general.ts`）の、
+`sum_over_binary_words_distributes_in_right_factor`・`expansion_of_finite_product_of_two_term_sums`（`structured-latex/content/002_linear_space_general.ts`）の、
 行列が `Mat(2^M, ℂ)`（Lean の `TensorPow M`）の場合。
 
 ## 人手証明との対応
@@ -36,6 +36,27 @@ theorem binaryWordMatrixSum_succ_tensorPow {M : ℕ} (r : ℕ) (B : (Fin (r + 2)
       = binaryWordMatrixSum_tensorPow r
           (fun ε' => B (Fin.snoc (α := fun _ => Fin 2) ε' 1) + B (Fin.snoc (α := fun _ => Fin 2) ε' 0)) := rfl
 
+/-- `{0,1}^{r+1}` の上の和 `binaryWordMatrixSum_tensorPow` は、語の上の `Finset.sum` に等しい（Lean だけの読み替え。人手の証明の行ではない。
+下流の主張の和は `Finset.sum` で述べてある）。語の長さについての帰納法で、末尾の文字を分ける付け替えは mathlib の `Fin.snocEquiv`。 -/
+theorem binaryWordMatrixSum_tensorPow_eq_sum {M : ℕ} :
+    ∀ (r : ℕ) (B : (Fin (r + 1) → Fin 2) → TensorPow M), binaryWordMatrixSum_tensorPow r B = ∑ ε, B ε
+  | 0, B => by
+    rw [binaryWordMatrixSum_zero_tensorPow, add_comm,
+      ← Fin.sum_univ_two (fun e => B (fun _ => e))]
+    exact Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin 2)).symm _ _ (fun _ => rfl)
+  | r + 1, B => by
+    rw [binaryWordMatrixSum_succ_tensorPow, binaryWordMatrixSum_tensorPow_eq_sum r]
+    calc ∑ ε' : Fin (r + 1) → Fin 2,
+          (B (Fin.snoc (α := fun _ => Fin 2) ε' 1) + B (Fin.snoc (α := fun _ => Fin 2) ε' 0))
+        = ∑ ε' : Fin (r + 1) → Fin 2, ∑ e : Fin 2, B (Fin.snoc (α := fun _ => Fin 2) ε' e) := by
+          refine Finset.sum_congr rfl (fun ε' _ => ?_)
+          rw [Fin.sum_univ_two, add_comm]
+      _ = ∑ p : (Fin (r + 1) → Fin 2) × Fin 2, B (Fin.snoc (α := fun _ => Fin 2) p.1 p.2) :=
+          (Fintype.sum_prod_type (fun p : (Fin (r + 1) → Fin 2) × Fin 2 =>
+            B (Fin.snoc (α := fun _ => Fin 2) p.1 p.2))).symm
+      _ = ∑ ε : Fin (r + 2) → Fin 2, B ε :=
+          Fintype.sum_equiv ((Equiv.prodComm _ _).trans (Fin.snocEquiv (fun _ => Fin 2))) _ _ (fun _ => rfl)
+
 /-- **`sum_over_binary_words_distributes_in_left_factor`**（`Mat(2^M, ℂ)`）: `(Σ_{ε∈{0,1}^r} X_ε) C = Σ_{ε∈{0,1}^r} X_ε C`（人手の `r` は Lean の `r + 1`）。 -/
 theorem binaryWordMatrixSum_mul_tensorPow {M : ℕ} :
     ∀ (r : ℕ) (X : (Fin (r + 1) → Fin 2) → TensorPow M) (C : TensorPow M),
@@ -57,6 +78,28 @@ theorem binaryWordMatrixSum_mul_tensorPow {M : ℕ} :
             (fun ε' => X (Fin.snoc (α := fun _ => Fin 2) ε' 1) * C + X (Fin.snoc (α := fun _ => Fin 2) ε' 0) * C) := by
           congr 1; funext ε'; exact add_mul_matrix_tensorPow _ _ _                      -- `mat_mult_distributes_over_sum_in_left_factor` を各項へ
       _ = binaryWordMatrixSum_tensorPow (r + 1) (fun ε => X ε * C) := rfl               -- `def_sum_over_binary_words` を右辺から左辺へ
+
+/-- **`sum_over_binary_words_distributes_in_right_factor`**（`Mat(2^M, ℂ)`）: `C (Σ_{ε∈{0,1}^r} X_ε) = Σ_{ε∈{0,1}^r} C X_ε`（人手の `r` は Lean の `r + 1`）。 -/
+theorem mul_binaryWordMatrixSum_tensorPow {M : ℕ} :
+    ∀ (r : ℕ) (C : TensorPow M) (X : (Fin (r + 1) → Fin 2) → TensorPow M),
+      C * binaryWordMatrixSum_tensorPow r X = binaryWordMatrixSum_tensorPow r (fun ε => C * X ε)
+  | 0, C, X =>
+    calc C * binaryWordMatrixSum_tensorPow 0 X
+        = C * (X (fun _ => 1) + X (fun _ => 0)) := rfl                       -- `def_sum_over_binary_words`
+      _ = C * X (fun _ => 1) + C * X (fun _ => 0) := mul_add_matrix_tensorPow _ _ _     -- `mat_mult_distributes_over_sum_in_right_factor`
+      _ = binaryWordMatrixSum_tensorPow 0 (fun ε => C * X ε) := rfl                     -- `def_sum_over_binary_words` を右辺から左辺へ
+  | r + 1, C, X =>
+    calc C * binaryWordMatrixSum_tensorPow (r + 1) X
+        = C * binaryWordMatrixSum_tensorPow r
+            (fun ε' => X (Fin.snoc (α := fun _ => Fin 2) ε' 1) + X (Fin.snoc (α := fun _ => Fin 2) ε' 0)) := rfl
+                                                                              -- `def_sum_over_binary_words`
+      _ = binaryWordMatrixSum_tensorPow r
+            (fun ε' => C * (X (Fin.snoc (α := fun _ => Fin 2) ε' 1) + X (Fin.snoc (α := fun _ => Fin 2) ε' 0))) :=
+          mul_binaryWordMatrixSum_tensorPow r C _                                       -- 帰納法の仮定
+      _ = binaryWordMatrixSum_tensorPow r
+            (fun ε' => C * X (Fin.snoc (α := fun _ => Fin 2) ε' 1) + C * X (Fin.snoc (α := fun _ => Fin 2) ε' 0)) := by
+          congr 1; funext ε'; exact mul_add_matrix_tensorPow _ _ _                      -- `mat_mult_distributes_over_sum_in_right_factor` を各項へ
+      _ = binaryWordMatrixSum_tensorPow (r + 1) (fun ε => C * X ε) := rfl               -- `def_sum_over_binary_words` を右辺から左辺へ
 
 /-- **`expansion_of_finite_product_of_two_term_sums`**（`Mat(2^M, ℂ)`）: `∏_{j=1}^{r}(A_j^{(1)} + A_j^{(0)}) = Σ_{ε∈{0,1}^r} ∏_{j=1}^{r} A_j^{(ε_j)}`（人手の `r` は Lean の `r + 1`）。 -/
 theorem tensorPow_expansion_of_finite_product_of_two_term_sums {M : ℕ} :

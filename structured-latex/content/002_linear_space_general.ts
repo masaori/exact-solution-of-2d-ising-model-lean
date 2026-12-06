@@ -3327,7 +3327,7 @@ X - (-Y)
     kind: "claim",
     title: { tex: String.raw`\{0,1\}^{r}\ \text{の上の和に左から行列を掛けると、各項に掛けた和になる}` },
     labels: ["sum_over_binary_words_distributes_in_right_factor"],
-    lean: ["Ising2D.mul_binaryWordMatrixSum"],
+    lean: ["Ising2D.mul_binaryWordMatrixSum", "Ising2D.mul_binaryWordMatrixSum_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`m, n, p, r \in \mathbb{Z}_{\geq 1}`),
