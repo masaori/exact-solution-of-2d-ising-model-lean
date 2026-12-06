@@ -45,6 +45,7 @@ targets=(
   Ising2D.rowConfigOrd_injective
   Ising2D.card_spinConf
   Ising2D.row_configuration_numbering_bijective
+  Ising2D.row_configuration_numbering_bijective_on_conf_indices
   Ising2D.kroneckerNumbering
   Ising2D.kronecker_numbering_injective
   Ising2D.exists_inverse_of_kronecker_numbering
@@ -314,6 +315,7 @@ targets=(
   Ising2D.sigmaXPrefixProduct_eq_xString
   Ising2D.epsilon_eq_siteProd_pauliX_by_induction
   Ising2D.epsilon_mul_self
+  Ising2D.epsilon_square_and_eigenvalues_kronecker_form
   Ising2D.NecSuf.prefix_eq_of_same_recursion
   Ising2D.NecSuf.prefix_terminal_mul_self
   Ising2D.epsilon_mul_self_of_necSuf
