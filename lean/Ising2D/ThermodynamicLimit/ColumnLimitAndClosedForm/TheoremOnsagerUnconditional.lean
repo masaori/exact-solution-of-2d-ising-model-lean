@@ -44,8 +44,8 @@
 `Ising2D.partition_function_sandwich_physical`（`ThermodynamicLimit/RowLimitAndMaxEigenvalue/PhysicalPartitionFunctionSandwich.lean`）が与える。
 Step 1 で `log c(M)` を定めるための `c(M) > 0` は、人手 `limit_of_log_Z_in_N_row` と同じく `def_rayleigh_sup` から
 （`W` の正定値性と `rayleighSup_pos` で）出す（`onsager_limit_in_N_row_physical`）。挟み撃ち `Λ ≤ c(M)` からは出さない。
-`c_+(M)` を経る挟み撃ち `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` も、同じ具体的な `W` についての橋渡し
-`Ising2D.physicalEvenSectorBridge` から得る。
+`c_+(M)` を経る挟み撃ち `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` が引く `c_+(M) = Λ^{(1/2)}_M` は、同じ具体的な `W` についての橋渡し
+`Ising2D.physicalEvenSectorBridge` から得る（`c_plus_eq_LambdaM_half_physical`）。
 -/
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.PhysicalPartitionFunctionSandwich
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimPhysicalWHasPositiveEntries
@@ -72,7 +72,7 @@ variable {M : ℕ}
 theorem c_plus_eq_LambdaM_half_physical (P : IsingParam) {M : ℕ} (hM2 : 2 ≤ M) :
     evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M) = LambdaM P (1 / 2) M :=
   have hM : M ≠ 0 := by omega
-  have hcheck : (vPlusDataOf P hM P.c2_mul_s2star_eq_c2star).lamMax
+  have hcheck : (vPlusDataOf P hM).lamMax
       = checkBigLambda (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1)
           (Real.sinh (2 * P.K2)) Finset.univ := by
     rw [VPlusData.lamMax, checkBigLambda_max_eq]
@@ -93,7 +93,7 @@ theorem c_plus_eq_LambdaM_half_physical (P : IsingParam) {M : ℕ} (hM2 : 2 ≤ 
     exact fun x => (checkFermiOf P hM).epsilon_mulVec_of_mem_range_univ
       (vPlusDataOf_eta_univ_eq_one P hM2) (checkFermiOf_Qproj_univ_mul_self P (r := r)) rfl
   calc evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M)
-      = (vPlusDataOf P hM P.c2_mul_s2star_eq_c2star).lamMax :=
+      = (vPlusDataOf P hM).lamMax :=
         (physicalEvenSectorBridge P hM2 hM).c_plus_equals_lamMax heven
                                       -- Step 1〜3: `c_+(M) = Λ̌_max`
     _ = checkBigLambda (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1)
@@ -105,28 +105,28 @@ theorem c_plus_eq_LambdaM_half_physical (P : IsingParam) {M : ℕ} (hM2 : 2 ≤ 
 
 /-- **`Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M`**（人手 `c_between_Lambda_half_and_twice_Lambda_half`）。
 
-`W` は具体的な `W = V_1^{1/2} V_2 V_1^{1/2}`（`physicalSymTransferR`）である。
-Step 1 は人手の 2 行の鎖 `c(M) ≥ c_+(M) = Λ^{(1/2)}_M`（`c_plus_le_c` と `c_plus_equals_Lambda_half_integer`）、
+`W_ℝ` は `def_W_real` の Lean `physicalSymTransferR`（`W = V_1^{1/2} V_2 V_1^{1/2}` を実成分で組んだもの）である。
+Step 1 は人手の 2 行の鎖 `Λ^{(1/2)}_M = c_+(M) ≤ c(M)`（`c_plus_equals_Lambda_half_integer` と `c_plus_le_c`）、
 Step 2 は人手の鎖と 1 対 1 の `Ising2D.c_le_twice_c_plus_physical` に、`c_plus_equals_Lambda_half_integer` の
-`Λ = c_+(M)` を、Lean の `W = physicalSymTransferR` と `ε = epsilonR (n+1)` から
-人手の `W_ℝ = ϱ(W)`（`physicalSymTransferR_eq_realMatrixOfRealEntries`）と `ε_ℝ`（`epsilonR_eq_epsilonReal`）へ書き換えて渡す。 -/
+`Λ = c_+(M)` を、Lean の `ε = epsilonR (n+1)` から人手の `ε_ℝ`（`epsilonR_eq_epsilonReal`）へ書き換えて渡す。 -/
 theorem rayleighSup_sandwich_LambdaM_physical (P : IsingParam) (hM2 : 2 ≤ M) :
     LambdaM P (1 / 2) M ≤ rayleighSup (physicalSymTransferR M P.K1 P.K2)
       ∧ rayleighSup (physicalSymTransferR M P.K1 P.K2) ≤ 2 * LambdaM P (1 / 2) M := by
   have hc := c_plus_eq_LambdaM_half_physical P hM2
                                       -- `c_plus_equals_Lambda_half_integer`: `c_+(M) = Λ^{(1/2)}_M`
   refine ⟨?_, ?_⟩
-  · -- Step 1（下からの評価）: `c(M) ≥ c_+(M) = Λ^{(1/2)}_M`（`c_plus_le_c` と `c_plus_equals_Lambda_half_integer`）
-    exact (physicalEvenSectorBridge P hM2 (by omega)).LambdaM_le_rayleighSup P hc
+  · -- Step 1（下からの評価）: `Λ^{(1/2)}_M = c_+(M) ≤ c(M)`
+    calc LambdaM P (1 / 2) M
+        = evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M) := hc.symm
+                                      -- `c_plus_equals_Lambda_half_integer` を右辺から左辺へ
+      _ ≤ rayleighSup (physicalSymTransferR M P.K1 P.K2) := c_plus_le_c _
+                                      -- `c_plus_le_c`
   · -- Step 2（上からの評価）
     obtain ⟨n, rfl⟩ : ∃ n, M = n + 1 := ⟨M - 1, by omega⟩
     have hΛ : LambdaM P (1 / 2) (n + 1)
-        = evenSectorRayleighSup
-            (realMatrixOfRealEntries (physicalSymTransferC (n + 1) P.K1 P.K2)
-              (physicalSymTransferC_hasRealEntries P.K1 P.K2_pos)) (epsilonReal n) := by
-      rw [← physicalSymTransferR_eq_realMatrixOfRealEntries P.K1 P.K2_pos, ← epsilonR_eq_epsilonReal]
+        = evenSectorRayleighSup (physicalSymTransferR (n + 1) P.K1 P.K2) (epsilonReal n) := by
+      rw [← epsilonR_eq_epsilonReal]
       exact hc.symm
-    rw [rayleighSup_physicalSymTransferR_eq P.K1 P.K2_pos]
     exact c_le_twice_c_plus_physical n P.K1_pos P.K2_pos _ hΛ
 
 /-! ## Step 1: `N_row → ∞` の極限

@@ -43,7 +43,7 @@ theorem T_V_plus_check_Z_Y_via_B1_B2_B1 (hM : M ≠ 0) (K : IsingConst) (μ : �
     (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
     (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (Kstar K2)))
     (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (Kstar K2)))
-    (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
+    (hc2 : (K.c2 : ℂ) = Complex.cosh (2 * K2)) :
     (VPlusOfTransfer M K1 K2 * checkZ M μ *
           (((V1plusHalfUnits M K1 * V2Units M hK2 * V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
         = TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkZ M μ))
@@ -78,8 +78,8 @@ theorem T_V_plus_check_Z_Y_via_B1_B2_B1 (hM : M ≠ 0) (K : IsingConst) (μ : �
               rfl
       _ = TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkY M μ) := by
             rw [hunit_eq, TVPlus_eq_TConj hK2 K1]
-  have h1 := TVPlus_checkZ_checkY hM K μ K1 hK2 hc1 hs1 hc2star hs2star hdual  -- 人手の 3 行目
+  have h1 := TVPlus_checkZ_checkY hM K μ K1 hK2 hc1 hs1 hc2star hs2star hc2  -- 人手の 3 行目
   refine ⟨h1, ?_⟩
-  rwa [factorization_of_A_thetaTilde (M := M) K K1 (Kstar K2) μ hc1 hs1 hc2star hs2star hdual]  -- 人手の 4 行目
+  rwa [factorization_of_A_thetaTilde (M := M) K K1 hK2 μ hc1 hs1 hc2star hs2star hc2]  -- 人手の 4 行目
 
 end Ising2D

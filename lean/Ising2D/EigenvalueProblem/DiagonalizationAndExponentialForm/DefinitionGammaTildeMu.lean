@@ -41,16 +41,15 @@ noncomputable def gammaTilde (M : ℕ) (μ : ℤ) : ℝ := gammaFn P (thetaTilde
 人手の準備（`g := γ_1(θ~_μ)`、`t := γ(θ~_μ)`、`g > 1`、`t = arccosh g`、`t ≥ 0`、`cosh t = g`）と、
 背理の鎖 `g = cosh t = cosh 0 = (exp 0 + exp(−0))/2 = (exp 0 + exp 0)/2 = (1 + 1)/2 = 1` の 6 行と、
 `1 > 1` の矛盾から `t ≠ 0`、`t ≥ 0` と合わせて `t > 0` とする結論に 1 対 1 に対応する。
-人手は `μ ∈ 𝓜̌` で述べるが、ここは `g > 1` を `μ ∈ ℤ` 全体で与える `one_lt_gamma1R_thetaTilde`（仮定 `hdual`）から取る。
+人手は `μ ∈ 𝓜̌` で述べるが、ここは `g > 1` を `μ ∈ ℤ` 全体で与える `one_lt_gamma1R_thetaTilde` から取る。
 `μ ∈ 𝓜̌` で述べた版は `TheoremMaxEigenvalueSimple.lean` の `gammaFn_thetaTilde_pos`（同じ鎖）。
 `arccosh_properties` (1)・(2)・`def_cosh_sinh`・`scalar_exp_zero` は本文に具体版の宣言が無く、mathlib の
 `Real.arcosh_nonneg`・`Real.cosh_arcosh`・`Real.cosh_eq`・`Real.exp_zero` で受け取る。
 必要十分版 `NecSuf.arcosh_pos_of_one_lt` は同じ手順で、その特殊化は
 `ClaimGammaThetaTildeMuPositiveFromNecSuf.lean` の `gammaTilde_pos_of_necSuf`。 -/
-theorem gammaTilde_pos (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
-    {M : ℕ} (hM : M ≠ 0) (μ : ℤ) : 0 < gammaTilde P M μ := by
+theorem gammaTilde_pos {M : ℕ} (hM : M ≠ 0) (μ : ℤ) : 0 < gammaTilde P M μ := by
   -- 準備: `g := γ_1(θ~_μ)`、`t := γ(θ~_μ)`
-  have hg : 1 < gamma1R P.const (thetaTilde M μ) := one_lt_gamma1R_thetaTilde P hdual hM μ
+  have hg : 1 < gamma1R P.const (thetaTilde M μ) := one_lt_gamma1R_thetaTilde P hM μ
     -- `gamma1_gt_1_theta_tilde`
   have hg1 : 1 ≤ gamma1R P.const (thetaTilde M μ) := hg.le
     -- とくに `g ≥ 1`
@@ -92,11 +91,10 @@ theorem gammaTilde_pos (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
 宣言を立てると未定義の記号の台帳に行が増える）ので、人手の (4) の逆向きの証明の 5 行（`(a−b)(a+b) = a^2 − b^2 = 0`、
 `a+b > 0`、`a+b ≠ 0`、`a−b = 0`、`a = b`）を証明の中の段として書く。
 必要十分版 `NecSuf.sinh_arcosh_of_sq` の特殊化としての導出は `ClaimLambdaEqExpGammaThetaTildeFromNecSuf.lean`。 -/
-theorem sinh_gammaTilde (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
-    {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
+theorem sinh_gammaTilde {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     Real.sinh (gammaTilde P M μ) = absGamma2 P.const (thetaTilde M μ) := by
   -- 準備 (a): `g > 1`、とくに `g ≥ 1`、`t = arccosh g`、`cosh t = g`
-  have hg : 1 < gamma1R P.const (thetaTilde M μ) := one_lt_gamma1R_thetaTilde P hdual hM μ
+  have hg : 1 < gamma1R P.const (thetaTilde M μ) := one_lt_gamma1R_thetaTilde P hM μ
     -- `gamma1_gt_1_theta_tilde`
   have ht : gammaTilde P M μ = Real.arcosh (gamma1R P.const (thetaTilde M μ)) := rfl
     -- `def_gamma_theta`
@@ -104,7 +102,7 @@ theorem sinh_gammaTilde (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
     rw [ht]; exact Real.cosh_arcosh hg.le
     -- `arccosh_properties` (2)（`y = g`。具体版の宣言が無いので mathlib の `Real.cosh_arcosh` で受ける）
   -- 準備 (b): `t > 0`
-  have htpos : gammaTilde P M μ > 0 := gammaTilde_pos P hdual hM μ
+  have htpos : gammaTilde P M μ > 0 := gammaTilde_pos P hM μ
     -- `gamma_theta_tilde_mu_positive`
   -- 準備 (c): `r > 0`（`γ_2(θ~_μ) ≠ 0 ⟹ r ≠ 0 ⟹ r > 0` の鎖）
   have hrpos : absGamma2 P.const (thetaTilde M μ) > 0 :=
@@ -113,7 +111,7 @@ theorem sinh_gammaTilde (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
     -- `def_abs_arg` の `r ≥ 0` と合わせて `r > 0`（`absGamma2_pos_of_ne_zero` の 3 段）
   -- 準備 (d): `g^2 = 1 + r^2`
   have hd : gamma1R P.const (thetaTilde M μ) ^ 2 = 1 + absGamma2 P.const (thetaTilde M μ) ^ 2 :=
-    gamma1R_sq_thetaTilde P hdual M μ
+    gamma1R_sq_thetaTilde P M μ
     -- `det_A_theta_tilde`
   -- Step 1 の平方の鎖: `(sinh t)^2 = r^2`
   have hsq : Real.sinh (gammaTilde P M μ) ^ 2 = absGamma2 P.const (thetaTilde M μ) ^ 2 :=
@@ -156,18 +154,17 @@ theorem sinh_gammaTilde (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
 人手の 5 行の鎖 `λ_+ = g + r = cosh t + r = cosh t + sinh t = exp(t) = exp(+t)` と 1 対 1 の `calc`
 （最後の `exp(t) = exp(+t)` は Lean に単項の `+` が無いので行を置かない）。
 必要十分版 `NecSuf.exp_arcosh_of_sq` の特殊化としての導出は `ClaimLambdaEqExpGammaThetaTildeFromNecSuf.lean`。 -/
-theorem lambdaPlusR_eq_exp (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
-    {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
+theorem lambdaPlusR_eq_exp {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     lambdaPlusR P.const (thetaTilde M μ) = Real.exp (gammaTilde P M μ) :=
   calc lambdaPlusR P.const (thetaTilde M μ)
       = gamma1R P.const (thetaTilde M μ) + absGamma2 P.const (thetaTilde M μ) := rfl
         -- 準備 (e)（`eigenvector_of_A_theta_tilde` の `λ_{+,μ} = g + r`）
     _ = Real.cosh (gammaTilde P M μ) + absGamma2 P.const (thetaTilde M μ) := by
         rw [show gammaTilde P M μ = Real.arcosh (gamma1R P.const (thetaTilde M μ)) from rfl,
-          Real.cosh_arcosh (one_lt_gamma1R_thetaTilde P hdual hM μ).le]
+          Real.cosh_arcosh (one_lt_gamma1R_thetaTilde P hM μ).le]
         -- 準備 (a) の `cosh t = g`（`def_gamma_theta`、`gamma1_gt_1_theta_tilde` の `g ≥ 1` で `arccosh_properties` (2)）
     _ = Real.cosh (gammaTilde P M μ) + Real.sinh (gammaTilde P M μ) := by
-        rw [sinh_gammaTilde P hdual hM μ]
+        rw [sinh_gammaTilde P hM μ]
         -- Step 1 の `sinh t = r`
     _ = Real.exp (gammaTilde P M μ) := cosh_add_sinh_eq_exp (gammaTilde P M μ)
         -- `cosh_sinh_basic_properties` (1) を `x = t` に適用
@@ -175,18 +172,17 @@ theorem lambdaPlusR_eq_exp (hdual : P.const.c2 * P.const.s2star = P.const.c2star
 /-- **人手証明 `lambda_eq_exp_gamma_theta_tilde` の Step 2**: `λ_{-,μ} = e^{-γ(θ~_μ)}`。
 人手の 4 行の鎖 `λ_- = g − r = cosh t − r = cosh t − sinh t = exp(−t)` と 1 対 1 の `calc`。
 必要十分版 `NecSuf.exp_neg_arcosh_of_sq` の特殊化としての導出は `ClaimLambdaEqExpGammaThetaTildeFromNecSuf.lean`。 -/
-theorem lambdaMinusR_eq_exp (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
-    {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
+theorem lambdaMinusR_eq_exp {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     lambdaMinusR P.const (thetaTilde M μ) = Real.exp (-gammaTilde P M μ) :=
   calc lambdaMinusR P.const (thetaTilde M μ)
       = gamma1R P.const (thetaTilde M μ) - absGamma2 P.const (thetaTilde M μ) := rfl
         -- 準備 (e)（`eigenvector_of_A_theta_tilde` の `λ_{-,μ} = g − r`）
     _ = Real.cosh (gammaTilde P M μ) - absGamma2 P.const (thetaTilde M μ) := by
         rw [show gammaTilde P M μ = Real.arcosh (gamma1R P.const (thetaTilde M μ)) from rfl,
-          Real.cosh_arcosh (one_lt_gamma1R_thetaTilde P hdual hM μ).le]
+          Real.cosh_arcosh (one_lt_gamma1R_thetaTilde P hM μ).le]
         -- 準備 (a) の `cosh t = g`（`def_gamma_theta`、`gamma1_gt_1_theta_tilde` の `g ≥ 1` で `arccosh_properties` (2)）
     _ = Real.cosh (gammaTilde P M μ) - Real.sinh (gammaTilde P M μ) := by
-        rw [sinh_gammaTilde P hdual hM μ]
+        rw [sinh_gammaTilde P hM μ]
         -- Step 1 の `sinh t = r`
     _ = Real.exp (-gammaTilde P M μ) := cosh_sub_sinh_eq_exp_neg (gammaTilde P M μ)
         -- `cosh_sinh_basic_properties` (1) を `x = t` に適用
@@ -195,19 +191,18 @@ theorem lambdaMinusR_eq_exp (hdual : P.const.c2 * P.const.s2star = P.const.c2sta
 
 008 章（整数運動量）では臨界点で `λ_+ = λ_- = 1` が起こりうるのに対し、
 半整数運動量では `γ(θ~_μ) > 0` が確定しているので**必ず分離する**。 -/
-theorem lambda_separation (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
-    {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
+theorem lambda_separation {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     1 < lambdaPlusR P.const (thetaTilde M μ)
       ∧ lambdaMinusR P.const (thetaTilde M μ) < 1
       ∧ 0 < lambdaMinusR P.const (thetaTilde M μ) := by
-  have hγ := gammaTilde_pos P hdual hM μ
+  have hγ := gammaTilde_pos P hM μ
   refine ⟨?_, ?_, ?_⟩
-  · rw [lambdaPlusR_eq_exp P hdual hM μ]
+  · rw [lambdaPlusR_eq_exp P hM μ]
     simpa using Real.exp_lt_exp.2 hγ
-  · rw [lambdaMinusR_eq_exp P hdual hM μ]
+  · rw [lambdaMinusR_eq_exp P hM μ]
     have : Real.exp (-gammaTilde P M μ) < Real.exp 0 := Real.exp_lt_exp.2 (by linarith)
     simpa using this
-  · rw [lambdaMinusR_eq_exp P hdual hM μ]
+  · rw [lambdaMinusR_eq_exp P hM μ]
     exact real_exp_positive (-gammaTilde P M μ)
 
 end Ising2D

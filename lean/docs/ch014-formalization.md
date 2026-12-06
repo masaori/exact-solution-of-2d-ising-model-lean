@@ -60,7 +60,7 @@
 | `Ising2D.factorization_A_diag_as_inclusion`（同じファイル） | Step 2・3 の末尾の 3 行 `(c_1)_ℂ(c_2^*)_ℂ - (s_1)_ℂ(s_2^*)_ℂ(cos θ)_ℂ = (c_1c_2^* - s_1s_2^* cos θ)_ℂ`（`real_inclusion_preserves_product` を 2 箇所へ・1 箇所へ、`real_inclusion_preserves_difference`。終点は `def_A_theta` の (1,1)・(2,2) 成分の実数の像。人手の 3 行と calc の 3 段が 1 対 1） | 同上（Step 2・3） |
 | `Ising2D.factorizationConst` / `factorization_of_A_theta_general_of_coupling`（同じファイル） | 人手の記号 `K_2^* := Kstar K_2`（`K_2 ∈ ℝ_{>0}`）のまま述べた形（双対関係を `duality_c2_star_eq_s2_star_c2` で埋める） | 同上 |
 | `Ising2D.factorization_real_cosh_of_complex` / `factorization_real_sinh_of_complex` / `factorization_of_A_theta_general_of_complex_hyps`（同じファイル） | 利用箇所の持つ ℂ の等式の形の仮定 `(c_1)_ℂ = cosh(2(K_1)_ℂ)` などを実数の等式へ移す橋と、その形で述べた主張 | 同上 |
-| `Ising2D.factorization_of_A_thetaTilde` | 上の `θ = θ~_μ` への特殊化（`factorization_of_A_theta_general_of_complex_hyps` を当てる） | 同上（「とくに」） |
+| `Ising2D.factorization_of_A_thetaTilde` | 上の `θ = θ~_μ` への特殊化（`K_2^* = Kstar K_2`・`c_2 = cosh 2K_2` の下で、双対関係を `duality_c2_star_eq_s2_star_c2` で埋めて `factorization_of_A_theta_general_of_complex_hyps` を当てる） | 同上（「とくに」） |
 | `Ising2D.factorization_prep_sq_add_sq` / `factorization_prep_two_mul_mul` / `factorization_prep_sq_sub_sq`（同じファイル） | 証明の準備の `a^2 + b^2 = (cosh 2K_1)_ℂ`・`2ab = (sinh 2K_1)_ℂ`・`a^2 - b^2 = 1_ℂ`（人手の行と 1 段ずつの calc。`factorization_of_A_theta_general` の Step 6 が使う） | 同上（準備） |
 | `Ising2D.factorization_prep_exp_mul_exp_neg` / `factorization_prep_exp_add_exp_neg` / `factorization_prep_exp_eq_cos_add_sin` / `factorization_prep_exp_neg_eq_cos_sub_sin`（同じファイル） | 証明の準備の `e_+e_- = 1_ℂ`・`e_+ + e_- = (2)_ℂ(cos θ)_ℂ`・`e_± = (cos θ)_ℂ ± i(sin θ)_ℂ`（人手の行と 1 段ずつの calc。`e_-` を `exp(-(i(θ)_ℂ))` へ書き換える行は `neg_I_mul_eq_neg_of_I_mul`、`euler_formula_cos_sin` は `euler_cos_real_inclusion`・`euler_sin_real_inclusion`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimEulerFormulaCosSin.lean`）。`factorization_of_A_theta_general` の Step 6 が使う） | 同上（準備） |
 | `Ising2D.factorization_aux_plus` / `factorization_aux_minus` / `factorization_prep_C_eq_S_mul_c2` / `factorization_prep_C_eq_S_mul_c2_of_dual`（同じファイル） | 証明の準備の補助的な等式 2 本 `a^2 + b^2e_±e_± = e_±((cosh 2K_1)_ℂ(cos θ)_ℂ ∓ i(sin θ)_ℂ)` と `C = S(c_2)_ℂ`（人手の行と 1 段ずつの calc。`factorization_prep_C_eq_S_mul_c2_of_dual` は双対関係を仮定に取る形で、Step 4・5 の `_real` 版が使う） | 同上（準備） |
@@ -171,17 +171,19 @@ Lean での機械的裏づけである。
 
 無し。章 014 の 11 主張はすべて形式化した（`sorry` / `admit` はゼロ）。
 
-ただし次の 2 点は**仮定として残している**。いずれも 008 章と同じもので、
-未形式化に由来する穴ではなく**数学的に必要な前提**である。
+双対関係と記号の定義は次のとおり扱う。
 
-1. `hdual : s_2^* c_2 = c_2^*`（双対関係 `sinh 2K_2 · sinh 2K_2^* = 1` の帰結）。
+1. 双対関係の帰結 `s_2^* c_2 = c_2^*`（`sinh 2K_2 · sinh 2K_2^* = 1` から従う）。
    `B_1(θ)B_2B_1(θ)` の非対角成分に現れるのは `c_2^*` だが、`def_A_theta` の `A(θ)` には
    `c_2` が現れるため、一致にこの等式が要る。
    **本章の原文はこれを `duality_c2_star_eq_s2_star_c2` として proof 中で明示的に引用しており、
    008 章で欠けていた前提がここでは補われている**（008 章の問題点は
    `lean/README.md`「形式化の過程で見つかった原文の問題」を参照）。
-2. `IsingConst` の 5 成分が `K_1, K_2^*` の双曲線関数であること
-   （`hc1 : c_1 = cosh 2K_1` など）。原文が記号 `c_1, s_1, c_2, c_2^*, s_2^*` の定義として
+   Lean では `factorization_of_A_theta_general`（`K_2^*` が任意の実数）だけがこの等式を仮定 `hdual` に取り、
+   `factorization_of_A_thetaTilde` が原文と同じく `duality_c2_star_eq_s2_star_c2` で埋める。
+   `TVPlus_checkZ_checkY` 以降は双対関係を仮定に取らない。
+2. `IsingConst` の 5 成分が `K_1, K_2, K_2^* = Kstar K_2` の双曲線関数であること
+   （`hc1 : c_1 = cosh 2K_1`、`hc2 : c_2 = cosh 2K_2` など）。原文が記号 `c_1, s_1, c_2, c_2^*, s_2^*` の定義として
    `def_transfer_matrix_symbols` に置いているものであり、Lean の `IsingConst` は
    5 個の実数を保持するだけなので仮定として渡す。
 

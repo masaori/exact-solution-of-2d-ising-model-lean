@@ -90,9 +90,8 @@ noncomputable def VPlusR (P : IsingParam) (M : ℕ) : Matrix (Conf M) (Conf M) �
   reMat (VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ))
 
 /-- **`Ising2D.EvenSectorBridge.hVr`**: `vPlusDataOf` の `V^{(+)}` は実行列 `VPlusR` を成分ごとに `ℂ` へ埋め込んだもの。 -/
-theorem vPlusDataOf_V_eq_map (P : IsingParam) (hM : M ≠ 0)
-    (hdual : P.const.c2 * P.const.s2star = P.const.c2star) :
-    (vPlusDataOf P hM hdual).V = (VPlusR P M).map (fun r : ℝ => (r : ℂ)) := by
+theorem vPlusDataOf_V_eq_map (P : IsingParam) (hM : M ≠ 0) :
+    (vPlusDataOf P hM).V = (VPlusR P M).map (fun r : ℝ => (r : ℂ)) := by
   rw [vPlusDataOf_V, VPlusR]
   exact eq_map_reMat (VPlus_hasRealEntries _ _ _)
 

@@ -22,9 +22,9 @@ Lean 側の既存定理 `Ising2D.B1_mul_B2_mul_B1_eq_AMat`
 `c_2^* = s_2^* c_2` が要る。**本章の原文 `factorization_of_A_theta_general` の proof は
 準備の `C = S(c_2)_ℂ` でこの等式を `duality_c2_star_eq_s2_star_c2` として明示的に引用しており（Step 4・5 がそれを使う）、
 008 章で欠けていた前提がここでは補われている。**
-Lean 側の `factorization_of_A_theta_general` は `K_2^*` を任意の実数とし、双対関係を仮定 `hdual` として持つ
-（利用箇所 `TVPlus_checkZ_checkY` などが `K_2^*` を任意の実数として受けるため）。
-人手の記号 `K_2^* := Kstar K_2` のまま述べた形 `factorization_of_A_theta_general_of_coupling` では、
+Lean 側の `factorization_of_A_theta_general` は `K_2^*` を任意の実数とし、双対関係を仮定 `hdual` として持つ。
+人手の記号 `K_2^* := Kstar K_2` のまま述べた形 `factorization_of_A_theta_general_of_coupling` と、
+`θ = θ~_μ` とした形 `factorization_of_A_thetaTilde`（利用箇所 `TVPlus_checkZ_checkY` などが使う）では、
 `hdual` を `duality_c2_star_eq_s2_star_c2` で埋める。
 
 ## 準備の実数の像の鎖
@@ -797,15 +797,24 @@ theorem factorization_of_A_theta_general_of_coupling (K1 θ : ℝ) {K2 : ℝ} (h
     (duality_c2_star_eq_s2_star_c2 hK2).symm
 
 /-- **原文の「とくに」の部分**: `θ = θ~_μ` としたもの（`antiperiodic_exp_sum` の `θ~_μ ∈ ℝ`）。
-仮定は利用箇所の持つ ℂ の等式の形で取り、`factorization_of_A_theta_general_of_complex_hyps` を当てる。 -/
-theorem factorization_of_A_thetaTilde (K : IsingConst) (K1 K2star : ℝ) (μ : ℤ)
+仮定は利用箇所の持つ ℂ の等式の形で取り、`factorization_of_A_theta_general_of_complex_hyps` を当てる。
+`K_2^* := Kstar K_2`（`def_second_dual_coupling_constant`、`K_2 ∈ ℝ_{>0}`）と `c_2 = cosh 2K_2`（仮定 `hc2`）の下で、
+双対関係 `s_2^* c_2 = c_2^*` は人手の準備の `C = S(c_2)_ℂ` と同じく `duality_c2_star_eq_s2_star_c2` で埋める。 -/
+theorem factorization_of_A_thetaTilde (K : IsingConst) (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ)
     (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * (K1 : ℂ)))
     (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * (K1 : ℂ)))
-    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (K2star : ℂ)))
-    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (K2star : ℂ)))
-    (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    B1mat (K1 : ℂ) ((thetaTilde M μ : ℝ) : ℂ) * B2mat (K2star : ℂ) * B1mat (K1 : ℂ) ((thetaTilde M μ : ℝ) : ℂ)
-      = AMat K (thetaTilde M μ) :=
-  factorization_of_A_theta_general_of_complex_hyps K K1 K2star (thetaTilde M μ) hc1 hs1 hc2star hs2star hdual
+    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * ((Kstar K2 : ℝ) : ℂ)))
+    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * ((Kstar K2 : ℝ) : ℂ)))
+    (hc2 : (K.c2 : ℂ) = Complex.cosh (2 * (K2 : ℂ))) :
+    B1mat (K1 : ℂ) ((thetaTilde M μ : ℝ) : ℂ) * B2mat ((Kstar K2 : ℝ) : ℂ)
+        * B1mat (K1 : ℂ) ((thetaTilde M μ : ℝ) : ℂ)
+      = AMat K (thetaTilde M μ) := by
+  have hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ) := by
+    rw [factorization_real_sinh_of_complex hs2star, factorization_real_cosh_of_complex hc2,
+      factorization_real_cosh_of_complex hc2star]                  -- `s_2^*, c_2, c_2^*` の定義（仮定 `hs2star`・`hc2`・`hc2star`）
+    rw [duality_c2_star_eq_s2_star_c2 hK2]                         -- `duality_c2_star_eq_s2_star_c2`（`c_2^* = s_2^* c_2`）
+    exact real_inclusion_mul _ _                                   -- `real_inclusion_preserves_product`
+  exact factorization_of_A_theta_general_of_complex_hyps K K1 (Kstar K2) (thetaTilde M μ)
+    hc1 hs1 hc2star hs2star hdual
 
 end Ising2D

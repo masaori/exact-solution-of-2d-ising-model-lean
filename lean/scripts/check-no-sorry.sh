@@ -1325,7 +1325,6 @@ targets=(
   "Ising2D.NecSuf.int_cast_mono'"
   Ising2D.card_conf_nat
   Ising2D.physicalSymTransferR_eq_realMatrixOfRealEntries
-  Ising2D.rayleighSup_physicalSymTransferR_eq
   Ising2D.trace_of_W_power_via_W_real
   Ising2D.partition_function_eq_sum_diag_W_real_pow
   Ising2D.partition_function_sandwich_physical
@@ -2858,7 +2857,6 @@ targets=(
   Ising2D.EvenSectorBridge.c_plus_equals_lamMax
   Ising2D.EvenSectorBridge.exists_maximizer
   Ising2D.EvenSectorBridge.lamMax_eq_LambdaM
-  Ising2D.EvenSectorBridge.LambdaM_le_rayleighSup
   Ising2D.EvenSectorBridge.rayleighSup_le_two_mul_LambdaM
   Ising2D.c_le_twice_c_plus_physical
   Ising2D.EvenSectorBridge.rayleighSup_sandwich_LambdaM

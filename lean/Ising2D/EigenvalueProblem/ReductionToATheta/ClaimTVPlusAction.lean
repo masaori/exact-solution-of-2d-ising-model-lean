@@ -60,11 +60,11 @@ Lean の `TVPlus_apply_checkZ`・`TVPlus_apply_checkY` の `calc` の 12 段と�
 | 2 列を並べる鎖の 1〜7 行目（列を並べて `(B_1 B_2) B_1`） | `actsBy_sandwich` の `mul_assoc` |
 | 2 列を並べる鎖の 8 行目 `factorization_of_A_theta_general` | 導出 `TVPlus_checkZ_checkY_of_necSuf` の `factorization_of_A_thetaTilde` |
 
-## 残る仮定について（008 章と同じ）
+## 残る仮定について
 
-`IsingConst` の 5 成分が `K_1, K_2^*` の双曲線関数であることと、双対関係の帰結
-`hdual : s_2^* c_2 = c_2^*` だけである。いずれも**数学的に必要**で、
-未形式化に由来する仮定は無い。
+`IsingConst` の 5 成分が `K_1, K_2, K_2^* = Kstar K_2` の双曲線関数であること
+（`hc1`・`hs1`・`hc2star`・`hs2star`・`hc2`）だけである。双対関係 `s_2^* c_2 = c_2^*` は
+8 行目の `factorization_of_A_thetaTilde` が `duality_c2_star_eq_s2_star_c2` で埋める。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheck
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimFactorizationATheta
@@ -194,7 +194,7 @@ theorem TVPlus_checkZ_checkY (hM : M ≠ 0) (K : IsingConst) (μ : ℤ)
     (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
     (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (Kstar K2)))
     (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (Kstar K2)))
-    (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
+    (hc2 : (K.c2 : ℂ) = Complex.cosh (2 * K2)) :
     ActsBy (TV (V1plusHalfUnits M K1) (V2Units M hK2)) (checkZ M μ) (checkY M μ)
       (AMat K (thetaTilde M μ)) := by
   set θ : ℂ := ((thetaTilde M μ : ℝ) : ℂ)
@@ -229,7 +229,7 @@ theorem TVPlus_checkZ_checkY (hM : M ≠ 0) (K : IsingConst) (μ : ℤ)
       _ = rowMul (checkZ M μ, checkY M μ) (B1 * B2 * B1) := rfl
                     -- 7 行目: `def_pair_of_matrices_times_two_by_two_matrix`
       _ = rowMul (checkZ M μ, checkY M μ) (AMat K (thetaTilde M μ)) := by
-          rw [factorization_of_A_thetaTilde (M := M) K K1 (Kstar K2) μ hc1 hs1 hc2star hs2star hdual]
+          rw [factorization_of_A_thetaTilde (M := M) K K1 hK2 μ hc1 hs1 hc2star hs2star hc2]
                     -- 8 行目: `factorization_of_A_theta_general`（`θ → θ~_μ`）
   exact actsBy_iff_rowApply_eq_rowMul.2 hpair
 
@@ -240,13 +240,13 @@ theorem TVPlus_checkZ_checkY_components (hM : M ≠ 0) (K : IsingConst) (μ : �
     (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
     (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (Kstar K2)))
     (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (Kstar K2)))
-    (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
+    (hc2 : (K.c2 : ℂ) = Complex.cosh (2 * K2)) :
     TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkZ M μ)
         = AMat K (thetaTilde M μ) 0 0 • checkZ M μ
           + AMat K (thetaTilde M μ) 1 0 • checkY M μ
       ∧ TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkY M μ)
         = AMat K (thetaTilde M μ) 0 1 • checkZ M μ
           + AMat K (thetaTilde M μ) 1 1 • checkY M μ :=
-  TVPlus_checkZ_checkY hM K μ K1 hK2 hc1 hs1 hc2star hs2star hdual
+  TVPlus_checkZ_checkY hM K μ K1 hK2 hc1 hs1 hc2star hs2star hc2
 
 end Ising2D

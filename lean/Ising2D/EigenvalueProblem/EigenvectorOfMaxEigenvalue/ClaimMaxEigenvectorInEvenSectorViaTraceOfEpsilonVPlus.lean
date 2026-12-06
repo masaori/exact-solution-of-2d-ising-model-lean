@@ -71,7 +71,7 @@ theorem max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus (P : IsingPar
   refine ⟨h1, fun x => ?_⟩
   obtain ⟨m, rfl⟩ : ∃ m, M = m + 1 := ⟨M - 1, by omega⟩
   set F := checkFermiOf P (Nat.succ_ne_zero m) with hF
-  set D := vPlusDataOf P (Nat.succ_ne_zero m) P.c2_mul_s2star_eq_c2star with hD
+  set D := vPlusDataOf P (Nat.succ_ne_zero m) with hD
   -- (2) 含意の鎖の 1 行目 `tr(εV^{(+)}) = r_ℂ` かつ `r ∈ ℝ_{>0}` は (1) の `h1`。
   -- 2 行目: `tr(εV^{(+)}) > 0`（ℂ の元の `z > 0` の定め方で、存在する実数として人手の `r`（下の `_`）を取る）
   have htr : ∃ s : ℝ, 0 < s ∧ (epsilon (m + 1) * D.V).trace = (s : ℂ) := by

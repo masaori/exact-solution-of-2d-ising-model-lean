@@ -19,16 +19,19 @@
 | 並べ替え: `l = ord(-s)` の 5 行 `(y_{ord(-s)})_ℂ = ⋯ = (u_{ord(-s)})_ℂ` | 同じ定理の `hon` の `calc` の 5 段 |
 | 並べ替え: 5 行の鎖 `((ε_ℝu)_{ord(s)})_ℂ = ⋯ = (u_{ord(-s)})_ℂ` と `inclusion_rr_to_cc_is_injective` | 同じ定理の最後の `calc` の 5 段と単射性 |
 
-- 人手の `ord(s)` で番号を付けた行・列は、Lean では添字 `configBasisIso M s : Conf M` そのものである
-  （`PartitionFunction/TransferMatrixRepresentation/DefinitionTransferMatrix.lean` 冒頭の「行列の添字」）。このため人手の鎖の 1 行目
-  `ε_{ord(s),ord(s')} = ε_{ν(I),ν(J)}`（`config_numbering_equals_kronecker_numbering`）は Lean では添字の読み方であって段は無い
-  （`basisVec_configBasisIso_apply` と同じ扱い）。人手の `I = ι(s)` の第 `m` 成分 `i_m` は `configBasisIso M s m`、
+- 人手の番号 `k ∈ {1,…,2^{M_col}}` で指す行・列・成分は、Lean では番号 `ν(I) = k`（`kroneckerNumbering`、`def_kronecker`）の
+  添字 `I : Conf M` の行・列・成分である。主張の `ε_{ord(s),ord(s')}` は `ν(I) = ord(s)`・`ν(J) = ord(s')` の `ε I J` と述べる。
+  人手の鎖の 1 行目 `ε_{ord(s),ord(s')} = ε_{ν(I),ν(J)}`（`I = ι(s)`）は、`I` を `ι(μ)` と書き（`configBasisIso_surjective_via_numbering`）、
+  `ord(μ) = ν(ι(μ)) = ν(I) = ord(s)`（`config_numbering_equals_kronecker_numbering`）と `ord` の単射性
+  （`row_configuration_numbering_bijective`）で `μ = s` とする段である。人手の `I = ι(s)` の第 `m` 成分 `i_m` は `configBasisIso M s m`、
   `-s` は `negSpinConf s`（`ClaimTraceEpsilonVPlusMatrixEntries.lean`）である。
+- 番号から添字を取る段（番号 `ord(-s)` の成分 `u_{ord(-s)}` を読むところ）は `exists_index_with_kronecker_number`（`def_kronecker` の
+  `ν` の全射の側）、添字の番号が `{1,…,2^{M_col}}` に入ることは `kroneckerNumbering_mem_Icc` である。
 - 人手の `global_spin_flip_kronecker_form` は `epsilon_eq_siteProd`、`def_kronecker` (2) は `siteProd_apply` である。
 - 人手の `ε_ℝ` は `epsilonReal n`（人手の `M_col` は `n + 1`）、`def_epsilon_real` の `((ε_ℝ)_kl)_ℂ = ε_kl` は `ofReal_epsilonReal_apply`、
   `def_real_matrix_vector_product` は `*ᵥ`（成分は `dotProduct` で人手の式と `rfl`）である。
-- `row_configuration_numbering_bijective` で `l = ord(t)` と書く段は `ι` の全射性 `(configBasisIso _).surjective` である
-  （`mulVec_basisVec_configBasisIso_apply` と同じ扱い）。
+- `row_configuration_numbering_bijective` で `l = ord(t)` と書く段は、添字 `l` の番号 `ν(l)` に `ord` の全射性を当てて
+  `ord(t) = ν(l)` の `t` を取る段である。
 - `real_inclusion_preserves_product` は `real_inclusion_mul`、`real_inclusion_preserves_finite_sum` は `𝓘_M`（Lean の `Conf M`）の上の和へ当てた `real_inclusion_of_finite_sum_over_multi_indices`、
   `finite_sum_with_single_nonzero_term` は具体版 `finite_sum_with_single_nonzero_term_fintype`、`finite_product_of_complex_ones` は具体版 `finite_product_of_complex_ones`、
   `finite_product_with_zero_factor_is_zero` は具体版 `finite_product_with_zero_factor_is_zero`、`complex_zero_times_is_zero` は具体版 `complex_zero_times_is_zero`、
@@ -50,6 +53,7 @@ import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealFixed
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimFiniteSumsOverMultiIndices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteProductsOfComplexOnesAndWithZeroFactor
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimConfigNumberingEqualsKroneckerNumbering
 
 namespace Ising2D
 
@@ -94,11 +98,45 @@ theorem pauliX_configBasisIso_apply_of_ne_neg (_hM : 1 ≤ M) (s s' : SpinConf M
   generalize configBasisIso M s m = a
   fin_cases a <;> simp [pauliX]
 
-/-- **人手 `epsilon_entries_in_row_configuration_numbering`**: `ε_{ord(s),ord(s')}` は `s' = -s` のとき `1_ℂ`、
-そうでないとき `0_ℂ`。人手は場合ごとに `ε_{ord(s),ord(s')}` から始まる 1 本の鎖を書き、Lean も共通の 3 行（2 段）を
-2 つの場合の `calc` にそれぞれ書く。 -/
-theorem epsilon_entries_in_row_configuration_numbering (hM : 1 ≤ M) (s s' : SpinConf M) :
-    epsilon M (configBasisIso M s) (configBasisIso M s') = if s' = negSpinConf s then 1 else 0 := by
+/-- 本文の `d = 2^{M_col}` 次の数ベクトル・行列の番号 `{1,…,2^{M_col}}` の各元は、Lean の添字 `I : Conf M` の番号 `ν(I)` である
+（`def_kronecker` の `ν` が `𝓘_M` から `{1,…,2^M}` への全単射であることの全射の側。`def_kronecker` の Lean はこの段を宣言にせず
+`exists_inverse_of_kronecker_numbering` の証明の中に置くので、番号から添字を取る段のためにここで立てる。証明は同じ段と同じく、
+元数の等しい有限集合の間の単射 `ν`（`kronecker_numbering_injective`、値域は `kroneckerNumbering_mem_Icc`）は全射であることによる）。 -/
+theorem exists_index_with_kronecker_number {x : ℤ} (hx : x ∈ Set.Icc (1 : ℤ) (2 ^ M)) :
+    ∃ I : Conf M, kroneckerNumbering I = x := by
+  classical
+  have hsub : Finset.univ.image (kroneckerNumbering (M := M)) ⊆ Finset.Icc 1 (2 ^ M) := by
+    intro y hy
+    obtain ⟨I, -, rfl⟩ := Finset.mem_image.mp hy
+    exact Finset.mem_Icc.mpr (kroneckerNumbering_mem_Icc I)
+  have hcardle : (Finset.Icc (1 : ℤ) (2 ^ M)).card
+      ≤ (Finset.univ.image (kroneckerNumbering (M := M))).card := by
+    rw [Finset.card_image_of_injective _ (fun I J h => kronecker_numbering_injective I J h), Finset.card_univ,
+      Int.card_Icc]
+    simp [Conf]
+  have heqs := Finset.eq_of_subset_of_card_le hsub hcardle
+  have hx' : x ∈ Finset.Icc (1 : ℤ) (2 ^ M) := Finset.mem_Icc.mpr hx
+  rw [← heqs] at hx'
+  obtain ⟨I, -, hI⟩ := Finset.mem_image.mp hx'
+  exact ⟨I, hI⟩
+
+/-- **人手 `epsilon_entries_in_row_configuration_numbering`**: 番号 `ord(s)` の行（Lean では番号 `ν(I) = ord(s)` の添字 `I`）と
+番号 `ord(s')` の列（`ν(J) = ord(s')` の `J`）の `ε` の成分 `ε_{ord(s),ord(s')}` は、`s' = -s` のとき `1_ℂ`、そうでないとき `0_ℂ`。
+人手は場合ごとに `ε_{ord(s),ord(s')}` から始まる 1 本の鎖を書き、Lean も共通の 3 行（2 段）を 2 つの場合の `calc` にそれぞれ書く。
+鎖の 1 行目 `ε_{ord(s),ord(s')} = ε_{ν(I),ν(J)}`（`I = ι(s)`, `J = ι(s')`）は、番号 `ν(I)` の添字が `ι(s)` であることで、
+`I` を `ι(μ)` と書き（`configBasisIso_surjective_via_numbering`）、`ord(μ) = ν(ι(μ)) = ν(I) = ord(s)`
+（`config_numbering_equals_kronecker_numbering`）と `ord` の単射性（`row_configuration_numbering_bijective`）で `μ = s` とする。 -/
+theorem epsilon_entries_in_row_configuration_numbering (hM : 1 ≤ M) (s s' : SpinConf M) (I J : Conf M)
+    (hI : kroneckerNumbering I = rowConfigOrd s) (hJ : kroneckerNumbering J = rowConfigOrd s') :
+    epsilon M I J = if s' = negSpinConf s then 1 else 0 := by
+  -- 鎖の 1 行目: 番号 `ord(s)`・`ord(s')` の添字は `ι(s)`・`ι(s')`
+  obtain ⟨μ, rfl⟩ := configBasisIso_surjective_via_numbering I
+  obtain ⟨μ', rfl⟩ := configBasisIso_surjective_via_numbering J
+  have hμ : μ = s := (row_configuration_numbering_bijective (M := M)).injOn (Set.mem_univ _) (Set.mem_univ _)
+    (by rw [config_numbering_equals_kronecker_numbering μ, hI])   -- `config_numbering_equals_kronecker_numbering` と `ord` の単射性
+  have hμ' : μ' = s' := (row_configuration_numbering_bijective (M := M)).injOn (Set.mem_univ _) (Set.mem_univ _)
+    (by rw [config_numbering_equals_kronecker_numbering μ', hJ])  -- 同じく（`μ → s'`）
+  rw [hμ, hμ']
   by_cases h : s' = negSpinConf s
   · -- `s' = -s`: すべての `m` で `s'(m) = -s(m)`
     rw [if_pos h]
@@ -125,56 +163,49 @@ theorem epsilon_entries_in_row_configuration_numbering (hM : 1 ≤ M) (s s' : Sp
           rw [siteProd_apply]                                       -- `def_kronecker` (2)（`A_k → σ^x`）
       _ = 0 := finite_product_with_zero_factor_is_zero M hM _ n hn0 -- `finite_product_with_zero_factor_is_zero`（`n → n`）
 
-/-- **人手 `epsilon_real_permutes_entries_by_spin_flip`**: `(ε_ℝu)_{ord(s)} = u_{ord(-s)}`（人手の `M_col` は `n + 1`）。人手の `y_l` は Lean の `r l`。 -/
-theorem epsilon_real_permutes_entries_by_spin_flip (n : ℕ) (u : Conf (n + 1) → ℝ) (s : SpinConf (n + 1)) :
-    (epsilonReal n *ᵥ u) (configBasisIso (n + 1) s)
-      = u (configBasisIso (n + 1) (negSpinConf s)) := by
+/-- **人手 `epsilon_real_permutes_entries_by_spin_flip`**: `(ε_ℝu)_{ord(s)} = u_{ord(-s)}`（人手の `M_col` は `n + 1`）。
+人手の番号 `ord(s)`・`ord(-s)` の成分は、Lean では番号 `ν(I) = ord(s)`・`ν(J) = ord(-s)` の添字 `I`・`J` の成分である。人手の `y_l` は Lean の `r l`。 -/
+theorem epsilon_real_permutes_entries_by_spin_flip (n : ℕ) (u : Conf (n + 1) → ℝ) (s : SpinConf (n + 1))
+    (I J : Conf (n + 1)) (hI : kroneckerNumbering I = rowConfigOrd s)
+    (hJ : kroneckerNumbering J = rowConfigOrd (negSpinConf s)) :
+    (epsilonReal n *ᵥ u) I = u J := by
   -- `y_l := (ε_ℝ)_{ord(s),l} u_l`
-  let r : Conf (n + 1) → ℝ := fun l => epsilonReal n (configBasisIso (n + 1) s) l * u l
-  have hoff : ∀ l, l ≠ configBasisIso (n + 1) (negSpinConf s) → ((r l : ℝ) : ℂ) = 0 := by
+  let r : Conf (n + 1) → ℝ := fun l => epsilonReal n I l * u l
+  have hoff : ∀ l, l ≠ J → ((r l : ℝ) : ℂ) = 0 := by
     intro l hl
-    obtain ⟨t, rfl⟩ := (configBasisIso (n + 1)).surjective l      -- `row_configuration_numbering_bijective`（`l = ord(t)`）
-    have ht : t ≠ negSpinConf s := fun hc => hl (by rw [hc])
-    calc ((r (configBasisIso (n + 1) t) : ℝ) : ℂ)
-        = ((epsilonReal n (configBasisIso (n + 1) s) (configBasisIso (n + 1) t)
-              * u (configBasisIso (n + 1) t) : ℝ) : ℂ) := rfl     -- `y_l` の置き方と `l = ord(t)`
-      _ = ((epsilonReal n (configBasisIso (n + 1) s) (configBasisIso (n + 1) t) : ℝ) : ℂ)
-            * ((u (configBasisIso (n + 1) t) : ℝ) : ℂ) :=
+    obtain ⟨t, -, ht⟩ := (row_configuration_numbering_bijective (M := n + 1)).surjOn (kroneckerNumbering_mem_Icc l)
+                                                                    -- `row_configuration_numbering_bijective`（`l = ord(t)`）
+    have hneg : t ≠ negSpinConf s := fun hc =>
+      hl (kronecker_numbering_injective _ _ (by rw [← ht, hc, hJ]))  -- `t = -s` なら `l = ord(-s)`
+    calc ((r l : ℝ) : ℂ)
+        = ((epsilonReal n I l * u l : ℝ) : ℂ) := rfl                -- `y_l` の置き方
+      _ = ((epsilonReal n I l : ℝ) : ℂ) * ((u l : ℝ) : ℂ) :=
           (real_inclusion_mul _ _).symm                             -- `real_inclusion_preserves_product`（`a → (ε_ℝ)_{ord(s),l}`, `b → u_l`）を右辺から左辺へ
-      _ = epsilon (n + 1) (configBasisIso (n + 1) s) (configBasisIso (n + 1) t)
-            * ((u (configBasisIso (n + 1) t) : ℝ) : ℂ) := by
+      _ = epsilon (n + 1) I l * ((u l : ℝ) : ℂ) := by
           rw [ofReal_epsilonReal_apply]                             -- `def_epsilon_real`
-      _ = 0 * ((u (configBasisIso (n + 1) t) : ℝ) : ℂ) := by
-          rw [epsilon_entries_in_row_configuration_numbering (Nat.le_add_left 1 n), if_neg ht]
+      _ = 0 * ((u l : ℝ) : ℂ) := by
+          rw [epsilon_entries_in_row_configuration_numbering (Nat.le_add_left 1 n) s t I l hI ht.symm, if_neg hneg]
                                                                     -- `epsilon_entries_in_row_configuration_numbering`（`s' → t`）
       _ = 0 := complex_zero_times_is_zero _                         -- `complex_zero_times_is_zero`
-  have hon : ((r (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ)
-      = ((u (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ) :=
-    calc ((r (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ)
-        = ((epsilonReal n (configBasisIso (n + 1) s) (configBasisIso (n + 1) (negSpinConf s))
-              * u (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ) := rfl
-                                                                    -- `y_l` の置き方（`l → ord(-s)`）
-      _ = ((epsilonReal n (configBasisIso (n + 1) s) (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ)
-            * ((u (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ) :=
+  have hon : ((r J : ℝ) : ℂ) = ((u J : ℝ) : ℂ) :=
+    calc ((r J : ℝ) : ℂ)
+        = ((epsilonReal n I J * u J : ℝ) : ℂ) := rfl                -- `y_l` の置き方（`l → ord(-s)`）
+      _ = ((epsilonReal n I J : ℝ) : ℂ) * ((u J : ℝ) : ℂ) :=
           (real_inclusion_mul _ _).symm                             -- `real_inclusion_preserves_product`（`a → (ε_ℝ)_{ord(s),l}`, `b → u_l`）を右辺から左辺へ
-      _ = epsilon (n + 1) (configBasisIso (n + 1) s) (configBasisIso (n + 1) (negSpinConf s))
-            * ((u (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ) := by
+      _ = epsilon (n + 1) I J * ((u J : ℝ) : ℂ) := by
           rw [ofReal_epsilonReal_apply]                             -- `def_epsilon_real`
-      _ = 1 * ((u (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ) := by
-          rw [epsilon_entries_in_row_configuration_numbering (Nat.le_add_left 1 n), if_pos rfl]
-                                                                    -- `epsilon_entries_in_row_configuration_numbering`（`s' → -s`）
-      _ = ((u (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ) := one_mul _
-                                                                    -- `complex_numbers_form_a_field` の積の単位元
+      _ = 1 * ((u J : ℝ) : ℂ) := by
+          rw [epsilon_entries_in_row_configuration_numbering (Nat.le_add_left 1 n) s (negSpinConf s) I J hI hJ,
+            if_pos rfl]                                             -- `epsilon_entries_in_row_configuration_numbering`（`s' → -s`）
+      _ = ((u J : ℝ) : ℂ) := one_mul _                              -- `complex_numbers_form_a_field` の積の単位元
   apply inclusion_rr_to_cc_is_injective                             -- `a → (ε_ℝu)_{ord(s)}`, `b → u_{ord(-s)}`
-  calc (((epsilonReal n *ᵥ u) (configBasisIso (n + 1) s) : ℝ) : ℂ)
-      = ((∑ l, epsilonReal n (configBasisIso (n + 1) s) l * u l : ℝ) : ℂ) := rfl
-                                                                    -- `def_real_matrix_vector_product`（`i → ord(s)`）
+  calc (((epsilonReal n *ᵥ u) I : ℝ) : ℂ)
+      = ((∑ l, epsilonReal n I l * u l : ℝ) : ℂ) := rfl             -- `def_real_matrix_vector_product`（`i → ord(s)`）
     _ = ((∑ l, r l : ℝ) : ℂ) := rfl                                 -- `y_l` の置き方を `d` 個の項へ
     _ = ∑ l, ((r l : ℝ) : ℂ) := (real_inclusion_of_finite_sum_over_multi_indices _).symm -- `real_inclusion_preserves_finite_sum` を右辺から左辺へ
-    _ = ((r (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ) :=
+    _ = ((r J : ℝ) : ℂ) :=
         finite_sum_with_single_nonzero_term_fintype _ _
           (fun l hl => hoff l hl)                                  -- `finite_sum_with_single_nonzero_term`（`n → ord(-s)`）
-    _ = ((u (configBasisIso (n + 1) (negSpinConf s)) : ℝ) : ℂ) := hon
-                                                                    -- 上で示した `(y_{ord(-s)})_ℂ = (u_{ord(-s)})_ℂ`
+    _ = ((u J : ℝ) : ℂ) := hon                                      -- 上で示した `(y_{ord(-s)})_ℂ = (u_{ord(-s)})_ℂ`
 
 end Ising2D

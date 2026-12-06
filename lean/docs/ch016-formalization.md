@@ -87,7 +87,7 @@
 | `Ising2D.lambdaPlusR_eq_exp_gammaTildeC` / `lambdaMinusR_eq_exp_gammaTildeC` | 仮定 `hlamPlus` / `hlamMinus`（`λ_{±,μ} = e^{±γ(θ̃_μ)}`）が（双対関係の下で）無条件に成り立つこと | 015 章 `lambda_eq_exp_gamma_theta_tilde` |
 | `Ising2D.checkPsi_car'` | CAR 3 式（015 章由来の仮定なし） | `anticommutator_of_check_psi` |
 | `Ising2D.TCheckVprime_checkPsi_pair` | `T_{(V̌')}(ψ̌^†) = e^{+γ}ψ̌^†`, `T_{(V̌')}(ψ̌) = e^{-γ}ψ̌`（同上） | `action_of_T_check_Vprime_on_check_psi` |
-| `Ising2D.TVPlus_eq_TCheckVprime'` | `T_{V^{(+)}} = T_{V̌'}`（残る仮定は 014 章の `hT` と双対関係 `hdual` だけ） | `T_V_plus_eq_T_check_Vprime` |
+| `Ising2D.TVPlus_eq_TCheckVprime'` | `T_{V^{(+)}} = T_{V̌'}`（残る仮定は 014 章の `hT` だけ） | `T_V_plus_eq_T_check_Vprime` |
 | `Ising2D.VPlus_eq_smul_checkVprime'` | `∃ c ≠ 0, V^{(+)} = c V̌'`（**本章の結論**。同上） | `V_plus_eq_c_check_Vprime` |
 
 さらに 014 章（`Ising2D/EigenvalueProblem/ReductionToATheta/`）も `origin/main` に入ったため、最後に残っていた仮定
@@ -96,9 +96,9 @@
 | Lean の名前 | 内容 | 対応する人手証明のラベル |
 | --- | --- | --- |
 | `Ising2D.sinh_two_K2_pos` | `s_2 = sinh 2K_2 > 0`（`K_2 > 0` から） | 補助 |
-| `Ising2D.TVPlus_actsBy_checkZY` | 仮定 `hT` が（双対関係の下で）無条件に成り立つこと | 014 章 `T_V_plus_check_Z_Y` |
+| `Ising2D.TVPlus_actsBy_checkZY` | 仮定 `hT` が無条件に成り立つこと | 014 章 `T_V_plus_check_Z_Y` |
 | `Ising2D.TVPlus_checkPsiDag_checkPsi` | `T_{(V^{(+)})}(ψ̌_μ^†) = e^{+γ(θ̃_μ)}ψ̌_μ^†`、`T_{(V^{(+)})}(ψ̌_μ) = e^{-γ(θ̃_μ)}ψ̌_μ`（仮定なし） | `commutation_V_plus_check_psi` |
-| `Ising2D.VPlus_eq_smul_checkVprime_of_dual` | `∃ c ≠ 0, V^{(+)} = c V̌'`（**本章の結論の完全な無条件版**。仮定は双対関係だけ） | `V_plus_eq_c_check_Vprime` |
+| `Ising2D.VPlus_eq_smul_checkVprime_of_dual` | `∃ c ≠ 0, V^{(+)} = c V̌'`（**本章の結論の完全な無条件版**。仮定なし） | `V_plus_eq_c_check_Vprime` |
 
 ### 章「A(θ~_μ) の対角化と V^{(+)} の指数表示」の章末の主張
 
@@ -161,11 +161,10 @@
 ## 3. 形式化できなかった主張・残っている仮定
 
 **担当範囲の 9 主張はすべて形式化した**（`sorry` / `admit` ゼロ。形式化を断念した主張は無い）。
-**残る引数は双対関係 `c_2 s_2^* = c_2^*` の 1 つだけ**である。本章の定理は 008 章以来の
-形のまま、この等式を引数 `hdual` に取る。この等式は人手 `duality_c2_star_eq_s2_star_c2` で証明済みで、
-`IsingParam` の上では定理 `IsingParam.c2_mul_s2star_eq_c2star`
-（人手 `duality_c2_star_eq_s2_star_c2`、`EigenvalueProblem/ReductionToATheta/ClaimDualityC2StarEqS2StarC2.lean`）として得られ、
-`IsingParam` を取る章 018 の最終定理には仮定として残らない。
+**引数として残る仮定は無い。** 双対関係 `c_2 s_2^* = c_2^*` は、人手の証明が引く上流の主張の具体版
+（`factorization_of_A_thetaTilde`（人手 `factorization_of_A_theta_general`）と
+`gamma1_sq_add_gamma2_mul_thetaTilde`（人手 `det_A_theta_tilde`））が `duality_c2_star_eq_s2_star_c2` の具体版で埋めるので、
+本章の定理は双対関係を仮定に取らない。
 
 当初あった仮定は、014 章・015 章がマージされたことにより
 `EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimCheckFermiResultsUnconditional.lean` ですべて解消した（上記 1-2 節）。

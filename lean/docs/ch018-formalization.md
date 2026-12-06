@@ -196,10 +196,9 @@
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
 | `EvenSectorBridge.lamMax_eq_LambdaM`（導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`） | `Λ̌_max = Λ^{(1/2)}_M`（任意の橋渡しでの章 012 の記法との突き合わせ） | 記法の同定 |
-| **`EvenSectorBridge.LambdaM_le_rayleighSup`** | **`Λ^{(1/2)}_M = c_+(M) ≤ c(M)`**（章 011 の `c_plus_le_c` と `c_plus_equals_lamMax`） | `c_between_Lambda_half_and_twice_Lambda_half` Step 1 |
 | `Ising2D.NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup`（`NecSuf/EvenSectorUpperBound.lean`）/ `Ising2D.onsager_step3_c_le_two_c_plus`（導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`） | **`c(M) ≤ 2c_+(M)`**（Step 2 の前の形の形式化の記録とその `ε = epsilonR M` への特殊化。今の Step 2 の必要十分版ではない） | `c_between_Lambda_half_and_twice_Lambda_half` Step 2 |
 | **`EvenSectorBridge.rayleighSup_le_two_mul_LambdaM`**（導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`） | **`c(M) ≤ 2c_+(M) = 2Λ^{(1/2)}_M`**（任意の橋渡しの `W` について、記録の特殊化を通す。形式化の記録で、通しの定理は使わない） | `c_between_Lambda_half_and_twice_Lambda_half` Step 2 |
-| **`Ising2D.c_le_twice_c_plus_physical`**（`TheoremOnsagerExactSolution.lean`） | 具体的な `W_ℝ = ϱ(W)` と `ε_ℝ` について、`Λ = c_+(M)` なら **`c(M) ≤ 2Λ`**（人手の準備の各行・7 行の鎖・2 行・2 行と 1 対 1） | `c_between_Lambda_half_and_twice_Lambda_half` Step 2（通しの定理が引く） |
+| **`Ising2D.c_le_twice_c_plus_physical`**（`TheoremOnsagerExactSolution.lean`） | 具体的な `W_ℝ`（`physicalSymTransferR`）と `ε_ℝ` について、`Λ = c_+(M)` なら **`c(M) ≤ 2Λ`**（人手の準備の各行・7 行の鎖・2 行・2 行と 1 対 1） | `c_between_Lambda_half_and_twice_Lambda_half` Step 2（通しの定理が引く） |
 | `EvenSectorBridge.rayleighSup_sandwich_LambdaM`（導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`） | `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M`（任意の橋渡しの `W` について。形式化の記録で、通しの定理は具体的な `W` の `rayleighSup_sandwich_LambdaM_physical` を使う） | `c_between_Lambda_half_and_twice_Lambda_half` |
 | `Ising2D.onsager_limit_in_N_row` | `N_row → ∞` の極限は `(1/M) log c(M)` | Step 1（章 012 の `limit_of_log_Z_in_N_row`） |
 | `Ising2D.onsager_limit_in_M` | 挟み撃ち `(1/M)log Λ ≤ (1/M)log c(M) ≤ (1/M)log Λ + (log 2)/M` から、`M → ∞` の極限が Onsager の表式になる | Step 3（`log` の単調性、`(log 2)/M → 0`、章 012 の `onsager_free_energy_expression` を `δ = 1/2` で適用） |
@@ -425,7 +424,7 @@
 人手証明 `c_between_Lambda_half_and_twice_Lambda_half`（もとは `onsager_exact_solution` の Step 2・Step 3。2026-10-31 に独立した主張へ分けた）は
 `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` という**粗い挟み撃ち**を採る（原文 `conversion.notes` に
 よれば `c_-(M)` の値に依存しないため）。Lean も同じ挟み撃ちで述べる
-（通しの定理は `rayleighSup_sandwich_LambdaM_physical` で、Step 1 は `EvenSectorBridge.LambdaM_le_rayleighSup`、Step 2 は `c_le_twice_c_plus_physical`。
+（通しの定理は `rayleighSup_sandwich_LambdaM_physical` で、Step 1 は `c_plus_equals_Lambda_half_integer` と `c_plus_le_c` の 2 段、Step 2 は `c_le_twice_c_plus_physical`。
 `onsager_exact_solution` の Step 3 の `onsager_limit_in_M` で `(log 2)/M → 0` を使う）。
 
 以前の Lean は、章 019 の `Ising2D.c_minus_le_c_plus`（`c_-(M) ≤ c_+(M)`）と `Ising2D.c_equals_c_plus`

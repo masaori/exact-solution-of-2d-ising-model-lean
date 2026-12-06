@@ -479,8 +479,7 @@ theorem physicalSymTransferC_isRealSymmetric (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2
 /-- **人手 `def_W_real` の `W_ℝ := ϱ(W)`（`def_real_matrix_of_real_entry_matrix`、`B → W`）を具体的な `W` について**:
 成分がすべて実数の `W = physicalSymTransferC`（`physicalSymTransferC_hasRealEntries`）を `ϱ` で実数の行列へ移すと、
 実成分で組んだ `physicalSymTransferR` になる（各成分で `W_pq = (physicalSymTransferR_pq)_ℂ`（`physicalSymTransferC_eq_map`）に
-`realMatrixOfRealEntries_apply_eq` を当てる）。Lean の `c(M_col) = rayleighSup (physicalSymTransferR …)` は、この等式で人手の
-`sup{x^⊤W_ℝx | ‖x‖ = 1}` と同じ値である（`rayleighSup_physicalSymTransferR_eq`）。 -/
+`realMatrixOfRealEntries_apply_eq` を当てる）。 -/
 theorem physicalSymTransferR_eq_realMatrixOfRealEntries (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
     physicalSymTransferR M K1 K2
       = realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
@@ -496,14 +495,6 @@ theorem ofReal_physicalSymTransferR_apply (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (
     ((physicalSymTransferR M K1 K2 k l : ℝ) : ℂ) = physicalSymTransferC M K1 K2 k l := by
   rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
   exact ofReal_realMatrixOfRealEntries_apply _ _ k l
-
-/-- **人手 `def_rayleigh_sup` の `c(M_col) := sup 𝓡`、`𝓡 = {x^⊤W_ℝx | ‖x‖ = 1}`、`W_ℝ = ϱ(W)` を具体的な `W` について**:
-Lean の `rayleighSup (physicalSymTransferR …)` は `rayleighSup (ϱ(W))` に等しい。 -/
-theorem rayleighSup_physicalSymTransferR_eq (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    rayleighSup (physicalSymTransferR M K1 K2)
-      = rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-          (physicalSymTransferC_hasRealEntries K1 hK2)) := by
-  rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
 
 /-- **人手 `W_real_is_symmetric` の 4 行の鎖と単射性**:
 `((W_ℝ)_kl)_ℂ = W_kl = (W^⊤)_kl = W_lk = ((W_ℝ)_lk)_ℂ` に `inclusion_rr_to_cc_is_injective`（`a → (W_ℝ)_kl`, `b → (W_ℝ)_lk`）を当てる。 -/

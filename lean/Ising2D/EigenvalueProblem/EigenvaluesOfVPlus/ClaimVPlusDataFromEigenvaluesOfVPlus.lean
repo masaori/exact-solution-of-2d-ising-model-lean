@@ -141,8 +141,7 @@ theorem checkFermiOf_Qproj_eq (P : IsingParam) {r : ℕ} (T : Finset (Fin (r + 1
 `Λ̌_ε` の付け替え `hLam` は、`eigenvalues_of_V_plus` の `Λ̌_{e(T)}`（`checkBigLambda`。`ǧ(ε) = Σ_{μ∈𝓜̌} γ(θ~_μ) h(ε(μ))`）を
 `gval_eq_sum_fin_real` で `Fin M` の和に開き、各項の `h(ε(μ))` を `def_half_sign_of_binary_value` の `h(1) = ½`・`h(0) = −(½)` で読んで、
 章「`V^{(+)}` の最大固有値の固有ベクトル」の `checkLambda`（`h(ε(μ))` を `χ_T(μ) − ½` と書く）と同じ実数であることを示す。 -/
-noncomputable def vPlusDataOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
-    (hdual : P.const.c2 * P.const.s2star = P.const.c2star) :
+noncomputable def vPlusDataOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) :
     VPlusData M (checkFermiOf P hM) where
   V := VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
   C := ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ)
@@ -153,7 +152,7 @@ noncomputable def vPlusDataOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
   hgam := checkGam_pos P hM
   hV T := by
     obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
-    obtain ⟨c, -, hc⟩ := VPlus_eq_smul_checkVprime_of_dual P hM hdual
+    obtain ⟨c, -, hc⟩ := VPlus_eq_smul_checkVprime_of_dual P hM
     have hVeq : VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
         = c • (checkFermiSetupOf P (Nat.succ_ne_zero r)).Vprime (fun i => gammaTilde P (r + 1) i.1) := by
       rw [hc, checkFermiSetupOf_Vprime]
@@ -188,18 +187,15 @@ noncomputable def vPlusDataOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
           rw [hLam, ← checkFermiOf_Qproj_eq P T]        -- 運ぶ段（二つの `Λ̌_ε`・`Q̌_ε` を戻す）
 
 @[simp]
-theorem vPlusDataOf_V (P : IsingParam) (hM : M ≠ 0)
-    (hdual : P.const.c2 * P.const.s2star = P.const.c2star) :
-    (vPlusDataOf P hM hdual).V = VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) := rfl
+theorem vPlusDataOf_V (P : IsingParam) (hM : M ≠ 0) :
+    (vPlusDataOf P hM).V = VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) := rfl
 
 @[simp]
-theorem vPlusDataOf_C (P : IsingParam) (hM : M ≠ 0)
-    (hdual : P.const.c2 * P.const.s2star = P.const.c2star) :
-    (vPlusDataOf P hM hdual).C = ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ) := rfl
+theorem vPlusDataOf_C (P : IsingParam) (hM : M ≠ 0) :
+    (vPlusDataOf P hM).C = ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ) := rfl
 
 @[simp]
-theorem vPlusDataOf_gam (P : IsingParam) (hM : M ≠ 0)
-    (hdual : P.const.c2 * P.const.s2star = P.const.c2star) :
-    (vPlusDataOf P hM hdual).gam = checkGam P M := rfl
+theorem vPlusDataOf_gam (P : IsingParam) (hM : M ≠ 0) :
+    (vPlusDataOf P hM).gam = checkGam P M := rfl
 
 end Ising2D

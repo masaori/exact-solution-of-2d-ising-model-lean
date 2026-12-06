@@ -19,8 +19,7 @@
 
 * (1): `diagonalization_check_P_D`（`det_checkPmat_ne_zero`、
   `AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv`。`Ď_μ` は `checkDmat` で、その定義が `diag(λ_+, λ_-)`）
-* (2): `lambda_eq_exp_gamma_theta_tilde`（`lambdaPlusR_eq_exp`、`lambdaMinusR_eq_exp`。
-  双対関係は定理 `IsingParam.c2_mul_s2star_eq_c2star` で与える）
+* (2): `lambda_eq_exp_gamma_theta_tilde`（`lambdaPlusR_eq_exp`、`lambdaMinusR_eq_exp`）
 * (3): `def_gamma_theta`・`def_gamma1_gamma2_of_theta`・`def_indexed_hyperbolic_abbreviations` の展開（`gammaFn_eq`）
 * (4): `def_check_fermi`（`checkPsiDag_eq_checkPmat_col`、`checkPsi_eq_checkPmat_col`）と
   `def_check_number_operator`（`checkFermiOf_nOp`）
@@ -69,8 +68,8 @@ theorem A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_fo
                 ((checkFermiOf P hM).nOp j - (1 / 2 : ℂ) • (1 : TensorPow M)))) :=
   ⟨fun j => ⟨det_checkPmat_ne_zero P hM (finIndexToZZ M j),                         -- 人手の (1)
       AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv P hM (finIndexToZZ M j)⟩,
-    fun j => ⟨lambdaPlusR_eq_exp P P.c2_mul_s2star_eq_c2star hM (finIndexToZZ M j),    -- 人手の (2)
-      lambdaMinusR_eq_exp P P.c2_mul_s2star_eq_c2star hM (finIndexToZZ M j)⟩,
+    fun j => ⟨lambdaPlusR_eq_exp P hM (finIndexToZZ M j),    -- 人手の (2)
+      lambdaMinusR_eq_exp P hM (finIndexToZZ M j)⟩,
     gammaFn_eq P,                                                                  -- 人手の (3)
     fun j => ⟨checkPsiDag_eq_checkPmat_col P.const M (finIndexToZZ M j),              -- 人手の (4)
       checkPsi_eq_checkPmat_col P.const M (finIndexToZZ M j), checkFermiOf_nOp P hM j⟩,

@@ -16,8 +16,7 @@
 
 人手の証明は式変形 4 行で、各行が次の定理・定義の適用に当たる。
 
-1. `V^{(+)} = c V̌'`: `V_plus_eq_c_check_Vprime`（`VPlus_eq_smul_checkVprime_of_dual`。
-   双対関係は定理 `IsingParam.c2_mul_s2star_eq_c2star` で与える）
+1. `V^{(+)} = c V̌'`: `V_plus_eq_c_check_Vprime`（`VPlus_eq_smul_checkVprime_of_dual`）
 2. `V̌' = exp(X̌)`: `def_check_Vprime`（`checkVprime` の展開）
 3. `X̌ = Σ γ(θ~_μ)(ψ̌_μ^† ψ̌_{M+1-μ} - ½ I)`: `def_check_Vprime`（`checkX` の展開）
 4. `ψ̌_μ^† ψ̌_{M+1-μ} = ň_μ`: `def_check_number_operator`（`checkFermiOf_nOp`）
@@ -38,7 +37,7 @@ theorem V_plus_eq_c_exp_sum_gamma_check_number_operator (P : IsingParam) (hM : M
         = c • matExp (∑ j : Fin M, gammaTildeC P M (finIndexToZZ M j) •
             ((checkFermiOf P hM).nOp j - (1 / 2 : ℂ) • (1 : TensorPow M))) := by
   obtain ⟨c, hc, h⟩ :=
-    VPlus_eq_smul_checkVprime_of_dual P hM P.c2_mul_s2star_eq_c2star  -- 人手の 1 行目
+    VPlus_eq_smul_checkVprime_of_dual P hM  -- 人手の 1 行目
   refine ⟨c, hc, ?_⟩
   rw [h, checkVprime, checkX]  -- 人手の 2 行目・3 行目
   simp only [checkFermiOf_nOp]  -- 人手の 4 行目

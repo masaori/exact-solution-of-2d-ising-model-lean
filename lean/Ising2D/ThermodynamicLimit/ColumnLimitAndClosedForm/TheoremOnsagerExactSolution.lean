@@ -13,7 +13,7 @@
 | --- | --- |
 | Step 1（`N_row → ∞`） | `onsager_limit_in_N_row`（章 012 の `Ising2D.limit_of_log_Z_in_N_row`） |
 | Step 2（`c_between_Lambda_half_and_twice_Lambda_half` を引く `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M`） | 通しの定理では `rayleighSup_sandwich_LambdaM_physical`（`TheoremOnsagerUnconditional.lean`。下の 2 行の組で、Step 2 は `c_le_twice_c_plus_physical`）。本ファイルの条件つきの `onsager_exact_solution` は仮定 `hc` で受け取る |
-| `c_between_Lambda_half_and_twice_Lambda_half` Step 1（`c(M) ≥ c_+(M) = Λ^{(1/2)}_M`） | `EvenSectorBridge.LambdaM_le_rayleighSup`（`c_plus_le_c` と `c_plus_equals_Lambda_half_integer`（`EvenSectorBridge.c_plus_equals_lamMax`）） |
+| `c_between_Lambda_half_and_twice_Lambda_half` Step 1（`c(M) ≥ c_+(M) = Λ^{(1/2)}_M`） | `rayleighSup_sandwich_LambdaM_physical` の前半の 2 段（`c_plus_equals_Lambda_half_integer`（`c_plus_eq_LambdaM_half_physical`）と `c_plus_le_c`） |
 | `c_between_Lambda_half_and_twice_Lambda_half` Step 2（`c(M) ≤ 2c_+(M) = 2Λ^{(1/2)}_M`） | `c_le_twice_c_plus_physical`（準備の各行と 3 つの鎖と 1 対 1。通しの定理はこれを `rayleighSup_sandwich_LambdaM_physical` から引く） |
 | Step 3（挟み撃ち、`M → ∞`） | `onsager_limit_in_M`（`log` の単調性、`(log 2)/M → 0`、章 012 の `Ising2D.onsager_free_energy_expression` を `δ = 1/2` で適用） |
 | 主張 | `onsager_exact_solution` |
@@ -23,7 +23,7 @@
 `epsilon_real_fixes_sum_of_vector_and_its_image`・`norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four`・
 `W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice`・
 `real_matrix_fixed_vector_stays_fixed_after_normalization`・`real_bilinear_value_of_normalized_vector` ほか）で 1 つずつ引く。
-具体版 `c_le_twice_c_plus_physical` は、具体的な `W_ℝ = ϱ(W)`（`M_col = n + 1`）と `ε_ℝ = epsilonReal n` について、
+具体版 `c_le_twice_c_plus_physical` は、具体的な `W_ℝ`（`def_W_real` の Lean `physicalSymTransferR`。`M_col = n + 1`）と `ε_ℝ = epsilonReal n` について、
 その準備の各行と鎖の各行を同じ順に引く。
 
 任意の橋渡し `EvenSectorBridge` の `W` について Step 2 を必要十分版の記録 `NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup`
@@ -72,7 +72,7 @@ variable {M : ℕ}
 /-! ## `c_between_Lambda_half_and_twice_Lambda_half` の Step 2 の不等式 `c(M) ≤ 2c_+(M)` -/
 
 /-- **人手証明 `c_between_Lambda_half_and_twice_Lambda_half` Step 2 の具体版**（人手の準備と 3 つの鎖と 1 対 1）:
-`d = 2^{M_col}`、`M_col = n + 1`、`W_ℝ = ϱ(W)`（`def_W_real`）、`ε_ℝ`（`def_epsilon_real`）について、
+`d = 2^{M_col}`、`M_col = n + 1`、`W_ℝ`（`def_W_real`。Lean は `physicalSymTransferR`）、`ε_ℝ`（`def_epsilon_real`）について、
 `Λ = c_+(M_col)`（人手は `c_plus_equals_Lambda_half_integer` で与える。ここでは仮定 `hΛ`）なら `c(M_col) ≤ 2Λ`。
 
 - 人手の `x ∈ ℝ^d`、`‖x‖ = 1` は、Lean の `𝓡`（`rayleighSet`）の条件 `vecNorm x = 1` で受け取る。
@@ -85,13 +85,8 @@ variable {M : ℕ}
   `W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice`（どちらも人手どおり
   `K_1, K_2 > 0` を取る）へ渡す。 -/
 theorem c_le_twice_c_plus_physical (n : ℕ) {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2) (Λ : ℝ)
-    (hΛ : Λ = evenSectorRayleighSup
-      (realMatrixOfRealEntries (physicalSymTransferC (n + 1) K1 K2)
-        (physicalSymTransferC_hasRealEntries K1 hK2)) (epsilonReal n)) :
-    rayleighSup (realMatrixOfRealEntries (physicalSymTransferC (n + 1) K1 K2)
-        (physicalSymTransferC_hasRealEntries K1 hK2)) ≤ 2 * Λ := by
-  -- `W_ℝ = ϱ(W)`（`def_W_real`）を、引く主張が述べる形の `physicalSymTransferR` で読む
-  rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2] at hΛ ⊢
+    (hΛ : Λ = evenSectorRayleighSup (physicalSymTransferR (n + 1) K1 K2) (epsilonReal n)) :
+    rayleighSup (physicalSymTransferR (n + 1) K1 K2) ≤ 2 * Λ := by
   set W := physicalSymTransferR (n + 1) K1 K2 with hWdef
   -- 準備: `W_real_has_positive_entries` より `(W_ℝ)_kl > 0`、とくに `(W_ℝ)_kl ≥ 0`
   have hWnn : ∀ k l, 0 ≤ W k l := fun k l => (W_real_has_positive_entries (Nat.le_add_left 1 n) hK1 hK2 k l).le
@@ -172,23 +167,6 @@ theorem c_le_twice_c_plus_physical (n : ℕ) {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
         rintro r ⟨x, hx1, rfl⟩
         exact hbound x hx1)                                                 -- 上限は上界のうち最小で、`2Λ` は `𝓡` の上界
                                                                             --（`𝓡` が空でないことは `def_rayleigh_sup` の `rayleighSet_nonempty`）
-
-namespace EvenSectorBridge
-
-variable {F : CheckFermi M} {D : VPlusData M F} (B : EvenSectorBridge M F D)
-
-/-- **任意の橋渡し `B` についての一般形**（人手証明 `c_between_Lambda_half_and_twice_Lambda_half` Step 1。本文の `W` の版は `rayleighSup_sandwich_LambdaM_physical` の前半）: `c(M) ≥ c_+(M) = Λ^{(1/2)}_M`
-（`c_plus_le_c` と `c_plus_equals_Lambda_half_integer`。後者の `c_+(M) = Λ^{(1/2)}_M` を仮定 `hc` で受ける）。 -/
-theorem LambdaM_le_rayleighSup (P : IsingParam)
-    (hc : evenSectorRayleighSup B.W (epsilonR M) = LambdaM P (1 / 2) M) :
-    LambdaM P (1 / 2) M ≤ rayleighSup B.W :=
-  calc LambdaM P (1 / 2) M
-      = evenSectorRayleighSup B.W (epsilonR M) := hc.symm
-                                      -- 2 行目: `c_plus_equals_Lambda_half_integer` を右辺から左辺へ
-    _ ≤ rayleighSup B.W := c_plus_le_c B.W
-                                      -- 1 行目: `c_plus_le_c`
-
-end EvenSectorBridge
 
 /-! ## 2 重極限（人手証明 `onsager_exact_solution`） -/
 

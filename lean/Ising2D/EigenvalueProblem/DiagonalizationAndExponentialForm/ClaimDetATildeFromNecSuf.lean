@@ -32,11 +32,10 @@ theorem gamma1R_thetaTilde_sq_le_one_of_le_one_of_necSuf (M : ℕ) (μ : ℤ)
   NecSuf.sq_le_one_of_le_one_chain hg0 h
 
 /-- `one_lt_gamma1R_thetaTilde` を `NecSuf.one_lt_of_sq_gt_one`（`R := ℝ`）の特殊化として得る。 -/
-theorem one_lt_gamma1R_thetaTilde_of_necSuf (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
-    {M : ℕ} (hM : M ≠ 0) (μ : ℤ) : 1 < gamma1R P.const (thetaTilde M μ) :=
+theorem one_lt_gamma1R_thetaTilde_of_necSuf {M : ℕ} (hM : M ≠ 0) (μ : ℤ) : 1 < gamma1R P.const (thetaTilde M μ) :=
   NecSuf.one_lt_of_sq_gt_one
     (lt_of_lt_of_le one_pos (one_le_gamma1R P (thetaTilde M μ)))
-    (one_lt_gamma1R_sq_thetaTilde P hdual hM μ)
+    (one_lt_gamma1R_sq_thetaTilde P hM μ)
 
 /-- **必要十分版からの導出**（同じ主張の別証明）: `det A(θ~_μ) = 1` は
 `NecSuf.gamma_det_identity`（任意の可換環の多項式恒等式）を ℂ に特殊化したものである。 -/

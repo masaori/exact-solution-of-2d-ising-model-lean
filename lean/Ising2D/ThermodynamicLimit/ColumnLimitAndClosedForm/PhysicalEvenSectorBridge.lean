@@ -52,12 +52,12 @@ theorem physicalSymTransferR_nonneg (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Co
 /-- **具体的な `W` と `vPlusDataOf` の `V^{(+)}` についての `Ising2D.EvenSectorBridge`**
 （各欄の人手との対応はファイル冒頭の表）。 -/
 noncomputable def physicalEvenSectorBridge (P : IsingParam) (hM2 : 2 ≤ M) (hM : M ≠ 0) :
-    EvenSectorBridge M (checkFermiOf P hM) (vPlusDataOf P hM P.c2_mul_s2star_eq_c2star) where
+    EvenSectorBridge M (checkFermiOf P hM) (vPlusDataOf P hM) where
   W := physicalSymTransferR M P.K1 P.K2
   hWsymm := physicalSymTransferR_isSymm P.K1 P.K2_pos
   hWpsd := physicalSymTransferR_nonneg P.K1 P.K2_pos
   Vr := VPlusR P M
-  hVr := vPlusDataOf_V_eq_map P hM P.c2_mul_s2star_eq_c2star
+  hVr := vPlusDataOf_V_eq_map P hM
   hWV := hWV_physical P hM2
 
 end Ising2D

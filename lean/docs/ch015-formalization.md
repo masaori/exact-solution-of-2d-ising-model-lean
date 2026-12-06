@@ -164,16 +164,15 @@
 
 `det A(θ~_μ) = 1` は `A(θ)` の定義だけからは出ず、双対関係の帰結
 `c_2 s_2^* = c_2^*`（人手証明 Step 0 の (iii)、`duality_c2_star_eq_s2_star_c2`）が要る。
-本章の定理はこの関係を引数 `hdual` に取る形で置いてある（`Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionTgAndTV.lean` の `hdual` と同じ扱い）。
+`IsingConst` の上の補助定理（`c2_mul_s2star_inclusion`・`gamma1_sq_add_gamma2_mul_chain_first_half`）はこの関係を引数 `hdual` に取り、
+`IsingParam`（`K2star := Kstar K2`）の上の `gamma1_sq_add_gamma2_mul_thetaTilde` が、人手の第三の準備と同じく
+定理 `IsingParam.c2_mul_s2star_eq_c2star`（人手 `duality_c2_star_eq_s2_star_c2` の具体版）で埋める。
 `det A(θ~_μ) = 1` に依存する `gamma1_gt_1_theta_tilde` 以降（`γ(θ~_μ) > 0`、`λ_± = e^{±γ}`、
-固有値の分離）も同じ引数を引き継ぐ。この関係は人手 `duality_c2_star_eq_s2_star_c2` で証明済みであり、
-`IsingParam`（`K2star := Kstar K2`）の上では定理 `IsingParam.c2_mul_s2star_eq_c2star`
-（`EigenvalueProblem/ReductionToATheta/ClaimDualityC2StarEqS2StarC2.lean`）で埋まる。
+固有値の分離）は双対関係を仮定に取らない。
 
 ## 5. 人手証明に見つかった誤り・穴
 
-**無い。** 章 015 の 9 主張は、上記の `hdual`（人手証明も Step 0 で明示的に引用している）を除き、
-すべて書かれているとおりに閉じた。008 章について既知の問題
+**無い。** 章 015 の 9 主張は、すべて書かれているとおりに閉じた（双対関係は人手証明も Step 0 で明示的に引用している）。008 章について既知の問題
 （`det A = 1` に (iii) が要ること、`P_μ` の可逆性が確認されていないこと）は、
 015 章では人手証明の側で解消されている（Step 0 で (iii) を引用し、Step 3 で `det P̌_μ ≠ 0` を確認している）。
 

@@ -175,7 +175,7 @@ Lean の `trace_of_epsilon_V_plus` は `∈ ℝ_{>0}` を `0 < Re tr(εV^{(+)})`
 theorem vPlusDataOf_eta_univ_eq_one (P : IsingParam) (hM2 : 2 ≤ M) :
     (checkFermiOf P (by omega : M ≠ 0)).eta (Finset.univ : Finset (Fin M)) = 1 := by
   have hM : M ≠ 0 := by omega
-  set D := vPlusDataOf P hM P.c2_mul_s2star_eq_c2star with hD
+  set D := vPlusDataOf P hM with hD
   set r : ℝ := (2 * Real.exp (-P.K2) * Real.cosh P.K1) ^ M + (2 * Real.exp P.K2 * Real.sinh P.K1) ^ M with hr
   -- 人手 1 行目: `tr(εV^{(+)}) = r_ℂ` かつ `r ∈ ℝ_{>0}`（`trace_of_epsilon_V_plus`）
   have h1 : (epsilon M * D.V).trace = (r : ℂ) ∧ 0 < r := by
@@ -230,7 +230,7 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingPar
   have hVeq : VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
       = ((((2 * Real.sinh (2 * P.K2)) ^ (((r + 1 : ℕ) : ℝ) / 2) : ℝ) : ℂ))
           • Fs.Vprime (fun i => gammaTilde P (r + 1) i.1) := by
-    obtain ⟨c, -, hc0⟩ := VPlus_eq_smul_checkVprime_of_dual P (Nat.succ_ne_zero r) P.c2_mul_s2star_eq_c2star
+    obtain ⟨c, -, hc0⟩ := VPlus_eq_smul_checkVprime_of_dual P (Nat.succ_ne_zero r)
     have hVeq0 : VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
         = c • Fs.Vprime (fun i => gammaTilde P (r + 1) i.1) := by
       rw [hc0, checkFermiSetupOf_Vprime]

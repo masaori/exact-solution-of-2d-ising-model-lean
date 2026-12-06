@@ -91,13 +91,15 @@ theorem rayleighSup_sandwich_LambdaM (P : IsingParam)
     (hgam : ∑ μ : Fin M, D.gam μ
       = ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint (1 / 2) M μ)) :
     LambdaM P (1 / 2) M ≤ rayleighSup B.W ∧ rayleighSup B.W ≤ 2 * LambdaM P (1 / 2) M :=
-  ⟨B.LambdaM_le_rayleighSup P (by
-      rw [B.c_plus_equals_lamMax (fun _ => F.epsilon_mulVec_of_mem_range_univ
-          (D.eta_univ_eq_one_iff_trace_pos.mpr ⟨F.checkH * D.traceFactor,
-            by rw [D.trace_epsilon_mul_V_eq_ofReal, Complex.ofReal_re] at htr; exact htr,
-            D.trace_epsilon_mul_V_eq_ofReal⟩)
-          (F.Qproj_mul_self Finset.univ) rfl),
-        lamMax_eq_LambdaM P hC hgam]),
+  ⟨calc LambdaM P (1 / 2) M
+        = evenSectorRayleighSup B.W (epsilonR M) := by
+          rw [B.c_plus_equals_lamMax (fun _ => F.epsilon_mulVec_of_mem_range_univ
+              (D.eta_univ_eq_one_iff_trace_pos.mpr ⟨F.checkH * D.traceFactor,
+                by rw [D.trace_epsilon_mul_V_eq_ofReal, Complex.ofReal_re] at htr; exact htr,
+                D.trace_epsilon_mul_V_eq_ofReal⟩)
+              (F.Qproj_mul_self Finset.univ) rfl),
+            lamMax_eq_LambdaM P hC hgam]
+      _ ≤ rayleighSup B.W := c_plus_le_c B.W,
     B.rayleighSup_le_two_mul_LambdaM P htr hpos hcomm hC hgam⟩
 
 end EvenSectorBridge

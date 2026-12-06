@@ -34,9 +34,9 @@
 * **双対関係が要る。** `det A(θ) = 1` は `A(θ)` の定義だけからは出ず、
   (iii) `c_2 s_2^* = c_2^*`（双対関係 `sinh 2K_2 · sinh 2K_2^* = 1` の帰結）が要る。
   人手証明の第三の準備は (iii) を `duality_c2_star_eq_s2_star_c2` として引用している。
-  補助定理では (iii) を引数 `hdual` に取り、行列式の主張では具体版の (iii) を直接渡す。
-  `IsingParam` の上では (iii) は定理 `IsingParam.c2_mul_s2star_eq_c2star`
-  （`EigenvalueProblem/ReductionToATheta/ClaimDualityC2StarEqS2StarC2.lean`）で埋まる。
+  `IsingConst` の上の補助定理（`c2_mul_s2star_inclusion`・`gamma1_sq_add_gamma2_mul_chain_first_half`）では (iii) を引数 `hdual` に取り、
+  `IsingParam` の上の主張（`gamma1_sq_add_gamma2_mul_thetaTilde` とそれを使う主張）では (iii) を定理
+  `IsingParam.c2_mul_s2star_eq_c2star`（人手 `duality_c2_star_eq_s2_star_c2` の具体版）で埋める。
 * `γ_1(θ~_μ) ≥ 1` は `Ising2D.one_le_gamma1R`（**すべての実数 `θ`** で成立。
   人手 `gamma1_lower_bound_all_theta`）として証明済みなので、`gamma1_gt_1_theta_tilde` の準備の第一の含意の鎖（`g ≥ 1 ⟹ g > 0`）はそれで置き換わる。
   本章に固有なのは `g^2` の鎖（`γ_1^2 = 1 + |γ_2|^2 > 1`、`gamma_2_theta_tilde_nonzero` による）と、
@@ -762,8 +762,7 @@ theorem gamma1_sq_add_gamma2_mul_chain_second_half (c₁ s₁ c₂' s₂' u : �
 
 /-- **人手証明 `det_A_theta_tilde` の第 2 式**（第 2 の等式の鎖）: `γ_1^2 + γ_2(θ~)γ_2(-θ~) = 1`。
 人手の 1〜29 行は `gamma1_sq_add_gamma2_mul_chain_first_half`、30〜57 行は `gamma1_sq_add_gamma2_mul_chain_second_half` である。 -/
-theorem gamma1_sq_add_gamma2_mul_thetaTilde
-    (hdual : P.const.c2 * P.const.s2star = P.const.c2star) (M : ℕ) (μ : ℤ) :
+theorem gamma1_sq_add_gamma2_mul_thetaTilde (M : ℕ) (μ : ℤ) :
     gamma1 P.const (thetaTilde M μ) ^ 2
       + gamma2 P.const (thetaTilde M μ) * gamma2 P.const (-thetaTilde M μ) = 1 := by
   have H1 : (P.const.c1 : ℂ) ^ 2 - (P.const.s1 : ℂ) ^ 2 = 1 :=
@@ -781,7 +780,8 @@ theorem gamma1_sq_add_gamma2_mul_thetaTilde
               * (Real.cos (thetaTilde M μ) : ℂ)
           - (P.const.s1 : ℂ) ^ 2 * (P.const.c2star : ℂ) ^ 2 - (P.const.s2star : ℂ) ^ 2
           + (P.const.s2star : ℂ) ^ 2 * (Real.cos (thetaTilde M μ) : ℂ) ^ 2 :=
-        gamma1_sq_add_gamma2_mul_chain_first_half P.const (thetaTilde M μ) hdual _ rfl   -- 人手の 1〜29 行
+        gamma1_sq_add_gamma2_mul_chain_first_half P.const (thetaTilde M μ)
+          P.c2_mul_s2star_eq_c2star _ rfl   -- 人手の 1〜29 行（第三の準備の `c_2s_2^* = c_2^*` は `duality_c2_star_eq_s2_star_c2`）
     _ = 1 :=
         gamma1_sq_add_gamma2_mul_chain_second_half _ _ _ _ _ H1 H2          -- 人手の 30〜57 行
 
@@ -791,15 +791,14 @@ theorem gamma1_sq_add_gamma2_mul_thetaTilde
 theorem det_AMat_thetaTilde_eq_one (M : ℕ) (μ : ℤ) :
     (AMat P.const (thetaTilde M μ)).det = 1 := by
   rw [det_AMat_eq_gamma1_sq_add,
-    gamma1_sq_add_gamma2_mul_thetaTilde P P.c2_mul_s2star_eq_c2star M μ]
+    gamma1_sq_add_gamma2_mul_thetaTilde P M μ]
 
 /-- **人手証明 `det_A_theta_tilde` の第 3 式**: `λ_{+,μ} λ_{-,μ} = 1`。
 人手の「まず ℂ の中で」の 24 行の鎖（左辺だけの行を 1 行目と数える）と 1 段ずつの `calc` で `((λ_+λ_- : ℝ) : ℂ) = ((1 : ℝ) : ℂ)` を示し、
 `inclusion_rr_to_cc` の対の第 1 成分の比較（`Complex.ofReal_injective`）で ℝ の等式に戻す。
 `A := |γ_2(θ)|`（人手の `r`）とし、人手が像の記号を省く `γ_1(θ)`（5 行目以降）・`r`（5〜16 行）は `gamma1 P.const θ`・`(A : ℂ)` である。
 23 行目で引く (2) の Lean の形 `gamma2_mul_gamma2_neg_eq_neg_absSq` の右辺は人手と同じ `(-A^2)_ℂ` である。 -/
-theorem lambda_mul_lambda_thetaTilde (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
-    (M : ℕ) (μ : ℤ) :
+theorem lambda_mul_lambda_thetaTilde (M : ℕ) (μ : ℤ) :
     lambdaPlusR P.const (thetaTilde M μ) * lambdaMinusR P.const (thetaTilde M μ) = 1 := by
   set θ := thetaTilde M μ
   set A : ℝ := absGamma2 P.const θ with hA
@@ -863,7 +862,7 @@ theorem lambda_mul_lambda_thetaTilde (hdual : P.const.c2 * P.const.s2star = P.co
       _ = g ^ 2 + gamma2 P.const θ * gamma2 P.const (-θ) := by
           rw [gamma2_mul_gamma2_neg_eq_neg_absSq]
                           -- 23 行目: `relation_of_gamma_2_theta_tilde` (2) を右辺から左辺へ
-      _ = 1 := gamma1_sq_add_gamma2_mul_thetaTilde P hdual M μ
+      _ = 1 := gamma1_sq_add_gamma2_mul_thetaTilde P M μ
                           -- 24 行目: 上の第 2 の等式の鎖
       _ = ((1 : ℝ) : ℂ) := Complex.ofReal_one.symm
                           -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `(1)_ℂ`（対の比較の 3・4 行目への橋渡し）
@@ -877,15 +876,14 @@ theorem lambda_mul_lambda_thetaTilde (hdual : P.const.c2 * P.const.s2star = P.co
 ℝ の等式に戻す。人手が像の記号を省く第 5〜10 行の `γ_1(θ)^2` は `((g : ℂ))^2`（`γ_1(θ)_ℂ` の ℂ の冪）である。
 第 9 行の `relation_of_gamma_2_theta_tilde` (2) は、人手の (2) と同じ形 `γ_2(θ)γ_2(-θ) = (-r^2)_ℂ` の
 `gamma2_mul_gamma2_neg_eq_neg_absSq` で受ける。 -/
-theorem gamma1R_sq_thetaTilde (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
-    (M : ℕ) (μ : ℤ) :
+theorem gamma1R_sq_thetaTilde (M : ℕ) (μ : ℤ) :
     gamma1R P.const (thetaTilde M μ) ^ 2 = 1 + absGamma2 P.const (thetaTilde M μ) ^ 2 := by
   set θ := thetaTilde M μ
   set g : ℝ := gamma1R P.const θ
   set r : ℝ := absGamma2 P.const θ
   have hg : gamma1 P.const θ = (g : ℂ) := gamma1_eq_ofReal P.const θ
   have hsecond : (g : ℂ) ^ 2 + gamma2 P.const θ * gamma2 P.const (-θ) = 1 := by
-    rw [← hg]; exact gamma1_sq_add_gamma2_mul_thetaTilde P hdual M μ
+    rw [← hg]; exact gamma1_sq_add_gamma2_mul_thetaTilde P M μ
   have hC : ((g ^ 2 : ℝ) : ℂ) = ((1 + r ^ 2 : ℝ) : ℂ) :=
     calc ((g ^ 2 : ℝ) : ℂ)
         = ((g * g : ℝ) : ℂ) := by rw [square_of_real_number_is_product g]
@@ -939,11 +937,10 @@ theorem gamma1_gt_1_prep_absGamma2_sq_pos {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
                           -- `square_of_real_number_is_product`（`r → |γ_2(θ)|`）を右辺から左辺へ
 
 /-- **人手証明 `gamma1_gt_1_theta_tilde` の `g^2` の鎖**: `γ_1(θ~_μ)^2 > 1`（人手の 3 行と 1 対 1 の `calc`）。 -/
-theorem one_lt_gamma1R_sq_thetaTilde (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
-    {M : ℕ} (hM : M ≠ 0) (μ : ℤ) : 1 < gamma1R P.const (thetaTilde M μ) ^ 2 := by
+theorem one_lt_gamma1R_sq_thetaTilde {M : ℕ} (hM : M ≠ 0) (μ : ℤ) : 1 < gamma1R P.const (thetaTilde M μ) ^ 2 := by
   have hr2 := gamma1_gt_1_prep_absGamma2_sq_pos P hM μ  -- 準備の `r^2 > 0`
   calc gamma1R P.const (thetaTilde M μ) ^ 2
-      = 1 + absGamma2 P.const (thetaTilde M μ) ^ 2 := gamma1R_sq_thetaTilde P hdual M μ
+      = 1 + absGamma2 P.const (thetaTilde M μ) ^ 2 := gamma1R_sq_thetaTilde P M μ
                           -- `det_A_theta_tilde`（`γ_1(θ~_μ)^2 = 1 + |γ_2(θ~_μ)|^2`）
     _ > 1 + 0 := (add_lt_add_iff_left 1).2 hr2
                           -- 準備の `r^2 > 0` の両辺に `1` を加える
@@ -972,13 +969,12 @@ theorem gamma1R_thetaTilde_sq_le_one_of_le_one (M : ℕ) (μ : ℤ)
 `ClaimDetATildeFromNecSuf.lean` の `one_lt_gamma1R_thetaTilde_of_necSuf`。
 
 008 章（整数運動量）では `γ_1(θ_μ) ≥ 1` しか言えず、臨界点の `θ_μ = 0` で等号が起こる。 -/
-theorem one_lt_gamma1R_thetaTilde (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
-    {M : ℕ} (hM : M ≠ 0) (μ : ℤ) : 1 < gamma1R P.const (thetaTilde M μ) := by
+theorem one_lt_gamma1R_thetaTilde {M : ℕ} (hM : M ≠ 0) (μ : ℤ) : 1 < gamma1R P.const (thetaTilde M μ) := by
   have hg0 : 0 < gamma1R P.const (thetaTilde M μ) :=
     lt_of_lt_of_le one_pos (gamma1_lower_bound_all_theta P (thetaTilde M μ)).2
       -- `gamma1_lower_bound_all_theta` を `θ = θ̃_μ` に適用し、`1 > 0` と推移律
   exact lt_of_not_ge fun hle =>
-    lt_irrefl (1 : ℝ) (lt_of_lt_of_le (one_lt_gamma1R_sq_thetaTilde P hdual hM μ)
+    lt_irrefl (1 : ℝ) (lt_of_lt_of_le (one_lt_gamma1R_sq_thetaTilde P hM μ)
       (gamma1R_thetaTilde_sq_le_one_of_le_one P M μ hg0 hle))
 
 end Ising2D
