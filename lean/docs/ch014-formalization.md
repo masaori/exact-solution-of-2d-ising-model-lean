@@ -35,10 +35,10 @@
 | `Ising2D.nesting_H2_checkZ_even` / `..._odd` | (h2.z) の偶数側・奇数側 | 同上 (h2.z) |
 | `Ising2D.nesting_H2_checkY_even` / `..._odd` | (h2.y) の偶数側・奇数側 | 同上 (h2.y) |
 | `Ising2D.adPow_eq_iterComm` / `Ising2D.nesting_*_of_necSuf` 8 本（`ClaimNestedCommutatorFromNecSuf.lean`） | 同じ 8 本を、必要十分版 `NecSuf.nested_*`（`NecSuf/NestedCommutatorTwoDim.lean`。`[h,z] = 2p y`・`[h,y] = -2q z`・`pq = 1`）に `(h, p, q) = (H_1^{(+)}, e^{-iθ~}, e^{iθ~})`・`(H_2, -1, -1)` を渡して導いたもの | 同上 |
-| `Ising2D.adPow_smul_left`（`ClaimCoefficientConversion.lean`） | 準備（生成子のスカラー倍）`ad_{αX}^n = α^n ad_X^n`（`n` の帰納法。帰納段階は `Ising2D.commutator_of_scalar_multiples_tensorPow` を引く人手の 6 行の鎖） | `cosh_sinh_coefficient_conversion_for_check` の準備 |
+| `Ising2D.adPow_smul_left`（`ClaimCoefficientConversion.lean`） | 準備（生成子のスカラー倍）`ad_{αX}^n = α^n ad_X^n`（`n` の帰納法。基底段階は `Ising2D.one_smul_tensorPow` を引く人手の 4 行、帰納段階は `Ising2D.commutator_of_scalar_multiples_tensorPow` を引く人手の 6 行の鎖） | `cosh_sinh_coefficient_conversion_for_check` の準備 |
 | `Ising2D.I_pow_even` / `I_pow_odd` | 補題 2 `i^{2k} = (-1)^k`、`i^{2k+1} = i(-1)^k` | 同上の補題 2 |
-| `Ising2D.conversion_H1Plus_checkZ_even` / `..._odd` ほか 8 本 | (h1.z)(h1.y)(h2.z)(h2.y)。人手の鎖（補題 1 → `nesting_*` の代入 → `(i/2)^n = i^n2^{-n}`・`(2K_1)^n = 2^nK_1^n`・`2^{-n}2^n = 1` → 補題 2 → 符号の整理）どおりの `calc` | `cosh_sinh_coefficient_conversion_for_check` |
-| `Ising2D.adPow_smul_left_of_necSuf` / `conversion_*_of_necSuf` 8 本（`ClaimCoefficientConversionFromNecSuf.lean`） | 同じ 8 本を、具体版と同じ手順のまま補題 1 を `NecSuf.iterComm_smul_left` の特殊化、代入する入れ子交換子を `nesting_*_of_necSuf` に差し替えて導いたもの | 同上 |
+| `Ising2D.conversion_H1Plus_checkZ_even` / `..._odd` ほか 8 本 | (h1.z)(h1.y)(h2.z)(h2.y)。人手の鎖（生成子のスカラー倍 → `nesting_*` の代入 → `(i/2)^n = i^n2^{-n}`・`(2K_1)^n = 2^nK_1^n`・`2^{-n}2^n = 1` → 補題 2 → 符号の整理）どおりの `calc` | `cosh_sinh_coefficient_conversion_for_check` |
+| `Ising2D.adPow_smul_left_of_necSuf` / `conversion_*_of_necSuf` 8 本（`ClaimCoefficientConversionFromNecSuf.lean`） | 同じ 8 本を、具体版と同じ手順のまま生成子のスカラー倍を `NecSuf.iterComm_smul_left` の特殊化、代入する入れ子交換子を `nesting_*_of_necSuf` に差し替えて導いたもの | 同上 |
 | `Ising2D.ad_V1plusHalf_checkZ` / `ad_V1plusHalf_checkY` / `ad_V2H2Form_checkZ` / `ad_V2H2Form_checkY` / `sK1_sq` / `sK2_sq`（同） | スカラー倍した生成子 `(i/2)K_1H_1^{(+)}`・`iK_2^*H_2` の 2 次元不変性（`αβ = K_1^2`, `(2K_2^*)^2`）。`T_actions_on_check_Z_Y` を必要十分版から導く `ClaimTActionsOnCheckFromNecSuf.lean` が使う | `T_actions_on_check_Z_Y` |
 | `Ising2D.two_mul_real_inclusion` / `adPow_G1_checkZ_of_even` / `_of_odd` / `adPow_G1_checkY_of_even` / `_of_odd` / `adPow_G2_checkZ_of_even` / `_of_odd` / `adPow_G2_checkY_of_even` / `_of_odd`（`ClaimExtractTaylor.lean`） | 準備 `2(K_2^*)_ℂ = (2K_2^*)_ℂ` と、各項 `ad^n_G(·)` を `exponential_series_of_even_odd_power_terms` の仮定の形 `(x_ℂ)^nA`・`(c(x_ℂ)^n)B` へ並べ替える人手の鎖（係数変換 → 積の結合律・可換律、または準備の代入） | `extract_taylor_coefficient_of_check_Z_Y` |
 | `Ising2D.extract_taylor_H1Plus_checkZ` / `..._checkY` / `extract_taylor_H2_checkZ` / `..._checkY`（同） | 4 式。`Φ := toFinPowAlgEquiv M` で移した部分和の収束と、級数の和 `∑'` の値。人手の最後の行（`exponential_series_of_even_odd_power_terms`、(h1.y)(h2.y) は続けて `matrix_sum_is_commutative`）を `Φ` で移して当て、逆写像で戻す。`K_1, K_2^*` は実数 | 同上 |
@@ -85,7 +85,7 @@
 | `Ising2D.NecSuf.actsBy_sandwich`（`TVActionSandwich.lean`） | `T_1` が `B_1`、`T_2` が `B_2` で作用するなら `T_1∘T_2∘T_1` は `B_1B_2B_1` で作用する（ℂ 上の任意の加群・任意の ℂ 線型写像） | `T_V_plus_check_Z_Y` / `calc_of_TxT_check_Z_Y` / `linearity_of_T_on_check_Z_Y` / `linearity_of_T_V2` |
 | `Ising2D.NecSuf.actsBy_TV_sandwich` | 上を `T_{(V)} = T_{g_1}∘T_{g_2}∘T_{g_1}` の形で述べた版（任意の ℂ-代数の単元。共役 `NecSuf.TConj'` は ℂ 線型写像） | 同上 |
 | `Ising2D.NecSuf.ActsBy'` / `ActsBy'.comp` / `TConj'` / `TV'`（`TVActionSandwich.lean`） | 行ベクトル記法・合成則・共役作用・その 3 つの合成の必要十分版の側の定義（具体版 `ActsBy`・`ActsBy.comp`・`TConj`・`TV` と同じ式。一致は導出 `DefinitionTgAndTVFromNecSuf.lean` の `actsBy_iff_actsBy_necSuf`・`TConj_eq_TConj_necSuf`・`TV_eq_TV_necSuf` だけが述べる） | `def_T_g` |
-| `Ising2D.NecSuf.iterComm` / `iterComm_smul_left_one` / `iterComm_smul_right_one` / `iterComm_smul_left`（`IteratedCommutatorSmul.lean`） | `ad_{αx} = α ad_x`、`ad_x` の線型性、`ad_{αx}^n = α^n ad_x^n`（台は積を持つ加法群で、スカラーの作用が引き算と分配し、積と `(αx)w = α(xw)`・`x(αw) = α(xw)` で両立すればよい。スカラーは任意のモノイド） | `cosh_sinh_coefficient_conversion_for_check` の補題 1 |
+| `Ising2D.NecSuf.iterComm` / `iterComm_smul_smul` / `iterComm_smul_left`（`IteratedCommutatorSmul.lean`） | `[αx, βw] = (αβ)[x, w]`（`α` と `β` が可換のとき。具体版 `commutator_of_scalar_multiples` と同じ段）、`ad_{αx}^n = α^n ad_x^n`（具体版 `adPow_smul_left` と同じ基底段階・帰納段階。台は積を持つ加法群で、スカラーの作用が引き算と分配し、積と `(αx)w = α(xw)`・`x(αw) = α(xw)` で両立すればよい。スカラーは任意のモノイド） | `cosh_sinh_coefficient_conversion_for_check` の準備（生成子のスカラー倍） |
 
 ---
 
@@ -114,7 +114,7 @@
 | --- | --- | --- |
 | `def_H1_plus` / `def_V1_plus_square_root` / `V1_plus_square_root_property` / `def_V_plus` / `V_plus_factors_invertible` / `def_T_V_plus` / `T_V_plus_is_conjugation` | `Ising2D.H1plus` / `V1plusHalf` / `V1_plus_square_root_property` / `VPlus` / `TVPlus` / `TVPlus_eq_TConj` / `VPlusOfTransfer_eq_VPlus` / `TV_V1plusHalfUnits_V2Units` / `isUnit_V2` | `def_T_V_plus` の `T_g`・`T_{(V)}` の定義の側だけ `NecSuf.TConj'` / `TV'`（`TVActionSandwich.lean`。任意の ℂ 上の半環の上の ℂ 線型写像。具体版 `Ising2D.TConj` / `TV`（`DefinitionTgAndTV.lean`）との一致は導出 `DefinitionTgAndTVFromNecSuf.lean`）。ほかのラベルには必要十分版を置かない |
 | `nesting_of_commutator_of_H_and_check_Z` | `Ising2D.nesting_H1Plus_checkZ_even` ほか 8 本（人手の帰納法どおり） | `NecSuf.nested_z_even` / `nested_z_odd` / `nested_y_even` / `nested_y_odd`（同じ帰納段階 1・2。スカラーは可換環、台は引き算と積があればよい。導出は `Ising2D.nesting_*_of_necSuf`） |
-| `cosh_sinh_coefficient_conversion_for_check` | `Ising2D.conversion_H1Plus_checkZ_even` ほか 8 本（人手の補題 1・補題 2 と代入の鎖どおり） | 補題 1 は `NecSuf.iterComm_smul_left`（台は引き算と積があればよく、スカラーは任意のモノイド）。8 本は補題 1 と `NecSuf.nested_*` の特殊化から具体版と同じ手順で得る（導出は `Ising2D.adPow_smul_left_of_necSuf`・`conversion_*_of_necSuf`） |
+| `cosh_sinh_coefficient_conversion_for_check` | `Ising2D.conversion_H1Plus_checkZ_even` ほか 8 本（人手の準備（生成子のスカラー倍）・補題 2 と代入の鎖どおり） | 生成子のスカラー倍は `NecSuf.iterComm_smul_left`（台は引き算と積があればよく、スカラーは任意のモノイド）。8 本は生成子のスカラー倍と `NecSuf.nested_*` の特殊化から具体版と同じ手順で得る（導出は `Ising2D.adPow_smul_left_of_necSuf`・`conversion_*_of_necSuf`） |
 | `extract_taylor_coefficient_of_check_Z_Y` | `Ising2D.extract_taylor_H1Plus_checkZ` ほか 4 本（各項の鎖と `exponential_series_of_even_odd_power_terms` の適用が人手どおり） | 置かない（このファイル固有の段は ℂ の積の並べ替えと実数の積の像だけで、部品の係数変換とノルムの評価はそれぞれ既存の必要十分版を持つ） |
 | `T_actions_on_check_Z_Y` / `calc_of_TxT_check_Z_Y` | `Ising2D.actsBy_TConj_V1plusHalf` / `actsBy_TConj_V2H2Form_check` ほか | 既存の `NecSuf.twoDimConjMat` / `exp_conj_two_dim_actsBy` / `conj_smul_eq` |
 | `linearity_of_T` | `Ising2D.linearity_of_T_on_check` | 置かない（必要十分版の側では `NecSuf/TVActionSandwich.lean` の `NecSuf.TConj'` の `map_add'`・`map_smul'` が線型性の証明を持ち、`ActsBy'.comp` がそれを使う） |
@@ -151,9 +151,9 @@ Lean での機械的裏づけである。
 
 1. **原文が「入れ子交換子の偶奇の場合分け」（`nesting_of_commutator_of_H_and_check_Z`）と
    「テイラー係数の抽出」（`extract_taylor_coefficient_of_check_Z_Y`）と
-   「補題 1・補題 2 によるスカラーの付け替え」（`cosh_sinh_coefficient_conversion_for_check`）の
+   「生成子のスカラー倍と補題 2 によるスカラーの付け替え」（`cosh_sinh_coefficient_conversion_for_check`）の
    3 段でやっていることは、「`ad X` が `span{Ž_μ, Y̌_μ}` を保つ」という 1 つの事実に集約できる。**
-   とくに原文の補題 1（`ad_{αX}^n = α^n ad_X^n`）と補題 2（`i^n` の偶奇）は、
+   とくに原文の準備（生成子のスカラー倍 `ad_{αX}^n = α^n ad_X^n`）と補題 2（`i^n` の偶奇）は、
    `T_actions_on_check_Z_Y` の導出が使う 2 次元の必要十分版 `NecSuf.exp_conj_two_dim_*` では `(α, β, s)` の付け替えに完全に吸収される
    （各主張の必要十分版は、具体版と同じ手順をたどる `NecSuf.nested_*`・`NecSuf.iterComm_smul_left` である）。原文で
    `(-1)^{n/2}(2K_1)^n` が `K_1^n` へ変わるのは、`s` が純虚数 `2iK_1` から実の `K_1` へ

@@ -1606,8 +1606,6 @@ targets=(
   Ising2D.nesting_H2_checkZ_odd
   Ising2D.nesting_H2_checkY_even
   Ising2D.nesting_H2_checkY_odd
-  Ising2D.ad_smul_left
-  Ising2D.ad_smul_right
   Ising2D.adPow_smul_left
   Ising2D.I_pow_even
   Ising2D.I_pow_odd
@@ -1627,8 +1625,7 @@ targets=(
   Ising2D.nesting_H2_checkZ_odd_of_necSuf
   Ising2D.nesting_H2_checkY_even_of_necSuf
   Ising2D.nesting_H2_checkY_odd_of_necSuf
-  Ising2D.NecSuf.iterComm_smul_left_one
-  Ising2D.NecSuf.iterComm_smul_right_one
+  Ising2D.NecSuf.iterComm_smul_smul
   Ising2D.NecSuf.iterComm_smul_left
   Ising2D.NecSuf.comm_smul_smul_necSuf
   Ising2D.NecSuf.nested_z_step_even_to_odd
@@ -3013,6 +3010,8 @@ targets=(
   Ising2D.CheckFermiSetup.partialExpSum_tendsto
   Ising2D.CheckFermiSetup.complex_exp_partial_sum_tendsto
   Ising2D.real_exp_partial_sum_tendsto
+  Ising2D.commutator_of_scalar_multiples
+  Ising2D.commutator_of_scalar_multiples_tensorPow
   Ising2D.complex_exp_of_real_argument
   Ising2D.CheckFermiSetup.Vprime_mul_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.Qproj_mul_Vprime_of_necSuf

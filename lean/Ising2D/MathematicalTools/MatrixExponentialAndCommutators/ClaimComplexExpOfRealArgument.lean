@@ -74,8 +74,8 @@ theorem complex_exp_of_real_argument_mul (a b : ℝ) : (a : ℂ) * (b : ℂ) = (
 /-- **`complex_exp_of_real_argument` の準備の差の鎖**: `a_ℂ − b_ℂ = (a−b)_ℂ`。 -/
 theorem complex_exp_of_real_argument_sub (a b : ℝ) : (a : ℂ) - (b : ℂ) = ((a - b : ℝ) : ℂ) :=
   calc (a : ℂ) - (b : ℂ)
-      = (a : ℂ) + -(b : ℂ) := sub_eq_add_neg _ _
-                                        -- `ℂ` の差は加法の逆元を足すこと
+      = (a : ℂ) + -(b : ℂ) := complex_sub_eq_add_neg _ _
+                                        -- `ℂ` の差は加法の逆元を足すこと（`def_complex_difference`）
     _ = (a : ℂ) + ((-1 : ℝ) : ℂ) * (b : ℂ) := by rw [complex_neg_eq_ofReal_neg_one_mul]
                                         -- `multiply_by_minus_one`（`-1_ℂ` は `inclusion_rr_to_cc` の略記の `r = -1`）
     _ = (a : ℂ) + (((-1) * b : ℝ) : ℂ) := by rw [complex_exp_of_real_argument_mul]

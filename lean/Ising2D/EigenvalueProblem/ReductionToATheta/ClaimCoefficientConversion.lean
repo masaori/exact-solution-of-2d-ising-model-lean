@@ -5,20 +5,20 @@
 （`structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts` の
 `evensectorT_003_claim_coefficient_conversion`）
 
-人手証明と 1 対 1 に対応する。必要十分版は補題 1 について `Ising2D/NecSuf/IteratedCommutatorSmul.lean` の
+人手証明と 1 対 1 に対応する。必要十分版は準備（生成子のスカラー倍）について `Ising2D/NecSuf/IteratedCommutatorSmul.lean` の
 `Ising2D.NecSuf.iterComm_smul_left`、代入する `nesting_of_commutator_of_H_and_check_Z` について
 `Ising2D/NecSuf/NestedCommutatorTwoDim.lean` の `nested_z_even` / `nested_z_odd` / `nested_y_even` / `nested_y_odd` である。
 具体版をそれらの特殊化として得る定理は `EigenvalueProblem/ReductionToATheta/ClaimCoefficientConversionFromNecSuf.lean` にある。
 
 ## 人手証明との対応
 
-人手は補題 1（生成子のスカラー倍 `ad_{αX}^n = α^n ad_X^n`）と補題 2（`i^n` の偶奇）を用意し、
-4 式それぞれで「補題 1 → `nesting_of_commutator_of_H_and_check_Z` の代入 → スカラーの整理 → 補題 2 → 符号の整理」
+人手は準備（生成子のスカラー倍 `ad_{αX}^n = α^n ad_X^n`）と補題 2（`i^n` の偶奇）を用意し、
+4 式それぞれで「生成子のスカラー倍 → `nesting_of_commutator_of_H_and_check_Z` の代入 → スカラーの整理 → 補題 2 → 符号の整理」
 の鎖を書く。
 
 | 人手 | Lean |
 | --- | --- |
-| 準備（生成子のスカラー倍）`(⋆)` の基底段階と帰納段階の 6 行（帰納段階は `commutator_of_scalar_multiples` を引く） | `adPow_smul_left` の `n = 0` と `n + 1` の `calc`（`commutator_of_scalar_multiples_tensorPow` を引く。必要十分版 `NecSuf.iterComm_smul_left`） |
+| 準備（生成子のスカラー倍）`(⋆)` の基底段階の 4 行と帰納段階の 6 行（基底段階は `scalar_multiple_by_one`、帰納段階は `commutator_of_scalar_multiples` を引く） | `adPow_smul_left` の `n = 0` の `calc` の 4 段（`one_smul_tensorPow`）と `n + 1` の `calc` の 6 段（`commutator_of_scalar_multiples_tensorPow`）。必要十分版 `NecSuf.iterComm_smul_left` は同じ段をたどる |
 | 補題 2 の偶数・奇数の 2 行ずつ | `I_pow_even`・`I_pow_odd` |
 | (h1.z)(h1.y)(h2.z)(h2.y) の鎖 | `conversion_*_even`・`conversion_*_odd` の `calc` |
 
@@ -35,18 +35,24 @@ Lean の `1/2 : ℂ` は同じ定義の商（`z→1_ℂ, w→2_ℂ`）で、`one
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimNestedCommutator
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimCommutatorOfScalarMultiples
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 
 namespace Ising2D
 
 variable {M : ℕ}
 
-/-! ## 補題 1（生成子のスカラー倍） -/
+/-! ## 準備（生成子のスカラー倍） -/
 
 /-- **人手の準備（生成子のスカラー倍）** `(⋆)`: `ad_{αX}^m(W) = α^m ad_X^m(W)`（`m` についての帰納法）。
-`m = 0` は両辺とも `W`（`1_ℂ W = W`、`α^0 = 1_ℂ`）。帰納段階は人手の 6 行の鎖と 1 段ずつ対応する。 -/
+基底段階の 4 行と帰納段階の 6 行の鎖が、`calc` の段と 1 段ずつ対応する。 -/
 theorem adPow_smul_left (α : ℂ) (X W : TensorPow M) :
     ∀ n : ℕ, adPow (α • X) n W = α ^ n • adPow X n W
-  | 0 => by rw [adPow_zero, adPow_zero, pow_zero, one_smul]
+  | 0 =>
+    calc adPow (α • X) 0 W
+        = W := adPow_zero _ _                                  -- `ad^0_X(W) = W`（`def_ad_X_matrix`）
+      _ = (1 : ℂ) • W := (one_smul_tensorPow W).symm          -- `scalar_multiple_by_one`
+      _ = α ^ 0 • W := by rw [pow_zero]                       -- 冪の約束 `x^0 := 1_ℂ`（`scalar_exp_is_limit_of_partial_sums`）
+      _ = α ^ 0 • adPow X 0 W := by rw [adPow_zero]           -- `ad^0_X(W) = W`（`def_ad_X_matrix`）
   | n + 1 => by
     calc adPow (α • X) (n + 1) W
         -- `ad^{m+1}_X(W) = [X, ad^m_X(W)]` の再帰（`def_ad_X_matrix`）
@@ -101,7 +107,7 @@ theorem conversion_H1Plus_checkZ_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : 
   calc adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k) (checkZ M μ)
       = adPow (((1 / 2 : ℂ) * Complex.I) • (K1 • H1plus M)) (2 * k) (checkZ M μ) := by
         rw [scalar_multiple_is_associative_tensorPow]
-    -- 補題 1
+    -- 準備（生成子のスカラー倍）
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k) • adPow (K1 • H1plus M) (2 * k) (checkZ M μ) :=
         adPow_smul_left _ _ _ _
     -- `nesting_of_commutator_of_H_and_check_Z` (h1.z)
@@ -142,7 +148,7 @@ theorem conversion_H1Plus_checkZ_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
   calc adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k + 1) (checkZ M μ)
       = adPow (((1 / 2 : ℂ) * Complex.I) • (K1 • H1plus M)) (2 * k + 1) (checkZ M μ) := by
         rw [scalar_multiple_is_associative_tensorPow]
-    -- 補題 1
+    -- 準備（生成子のスカラー倍）
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1)
           • adPow (K1 • H1plus M) (2 * k + 1) (checkZ M μ) :=
         adPow_smul_left _ _ _ _
@@ -187,7 +193,7 @@ theorem conversion_H1Plus_checkY_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : 
   calc adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k) (checkY M μ)
       = adPow (((1 / 2 : ℂ) * Complex.I) • (K1 • H1plus M)) (2 * k) (checkY M μ) := by
         rw [scalar_multiple_is_associative_tensorPow]
-    -- 補題 1
+    -- 準備（生成子のスカラー倍）
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k) • adPow (K1 • H1plus M) (2 * k) (checkY M μ) :=
         adPow_smul_left _ _ _ _
     -- `nesting_of_commutator_of_H_and_check_Z` (h1.y)
@@ -228,7 +234,7 @@ theorem conversion_H1Plus_checkY_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
   calc adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k + 1) (checkY M μ)
       = adPow (((1 / 2 : ℂ) * Complex.I) • (K1 • H1plus M)) (2 * k + 1) (checkY M μ) := by
         rw [scalar_multiple_is_associative_tensorPow]
-    -- 補題 1
+    -- 準備（生成子のスカラー倍）
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1)
           • adPow (K1 • H1plus M) (2 * k + 1) (checkY M μ) :=
         adPow_smul_left _ _ _ _
@@ -277,7 +283,7 @@ theorem conversion_H2_checkZ_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
       = ((2 * K2star) ^ (2 * k)) • checkZ M μ := by
   calc adPow ((Complex.I * K2star) • H2 M) (2 * k) (checkZ M μ)
       = adPow (Complex.I • (K2star • H2 M)) (2 * k) (checkZ M μ) := by rw [scalar_multiple_is_associative_tensorPow]
-    -- 補題 1
+    -- 準備（生成子のスカラー倍）
     _ = Complex.I ^ (2 * k) • adPow (K2star • H2 M) (2 * k) (checkZ M μ) :=
         adPow_smul_left _ _ _ _
     -- `nesting_of_commutator_of_H_and_check_Z` (h2.z)
@@ -299,7 +305,7 @@ theorem conversion_H2_checkZ_odd (K2star : ℂ) (μ : ℤ) (k : ℕ) :
       = (-Complex.I * (2 * K2star) ^ (2 * k + 1)) • checkY M μ := by
   calc adPow ((Complex.I * K2star) • H2 M) (2 * k + 1) (checkZ M μ)
       = adPow (Complex.I • (K2star • H2 M)) (2 * k + 1) (checkZ M μ) := by rw [scalar_multiple_is_associative_tensorPow]
-    -- 補題 1
+    -- 準備（生成子のスカラー倍）
     _ = Complex.I ^ (2 * k + 1) • adPow (K2star • H2 M) (2 * k + 1) (checkZ M μ) :=
         adPow_smul_left _ _ _ _
     -- `nesting_of_commutator_of_H_and_check_Z` (h2.z)
@@ -323,7 +329,7 @@ theorem conversion_H2_checkY_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
       = ((2 * K2star) ^ (2 * k)) • checkY M μ := by
   calc adPow ((Complex.I * K2star) • H2 M) (2 * k) (checkY M μ)
       = adPow (Complex.I • (K2star • H2 M)) (2 * k) (checkY M μ) := by rw [scalar_multiple_is_associative_tensorPow]
-    -- 補題 1
+    -- 準備（生成子のスカラー倍）
     _ = Complex.I ^ (2 * k) • adPow (K2star • H2 M) (2 * k) (checkY M μ) :=
         adPow_smul_left _ _ _ _
     -- `nesting_of_commutator_of_H_and_check_Z` (h2.y)
@@ -345,7 +351,7 @@ theorem conversion_H2_checkY_odd (K2star : ℂ) (μ : ℤ) (k : ℕ) :
       = (Complex.I * (2 * K2star) ^ (2 * k + 1)) • checkZ M μ := by
   calc adPow ((Complex.I * K2star) • H2 M) (2 * k + 1) (checkY M μ)
       = adPow (Complex.I • (K2star • H2 M)) (2 * k + 1) (checkY M μ) := by rw [scalar_multiple_is_associative_tensorPow]
-    -- 補題 1
+    -- 準備（生成子のスカラー倍）
     _ = Complex.I ^ (2 * k + 1) • adPow (K2star • H2 M) (2 * k + 1) (checkY M μ) :=
         adPow_smul_left _ _ _ _
     -- `nesting_of_commutator_of_H_and_check_Z` (h2.y)

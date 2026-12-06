@@ -39,7 +39,7 @@
   `matExp_hasSum` と同じく Frobenius ノルムを入れた `NormedSpace.exp_series_hasSum_exp'` から（完備性は直積 `ι → ι → ℂ` のもの）、極限の一意性は
   mathlib の `tendsto_nhds_unique` から、`|0| = 0` は `norm_zero` から得る。
   `scalar_exp_is_limit_of_partial_sums` は具体版 `CheckFermiSetup.complex_exp_partial_sum_tendsto`
-  （`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimEigenvaluesCheckVprime.lean`）を引く。
+  （`MathematicalTools/MatrixExponentialAndCommutators/ClaimScalarExpIsLimitOfPartialSums.lean`）を引く。
 * 行列の列・数の列の収束（`def_matrix_norm` の意味の `‖A_N − A‖ → 0`）と Lean の `Tendsto … (𝓝 A)` は、
   `tendsto_iff_norm_sub_tendsto_zero` で行き来する（人手の行ではない。収束の定義の読み替え）。
 * `(S_N)_{kl} → exp(D)_{kl}` の「成分の列の収束」（人手の評価 `|B_{kl}| ≤ ‖B‖` の段）は `matrix_hasSum_entry` で、行列の級数の収束から
@@ -48,7 +48,7 @@
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.Representation
-import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenvaluesCheckVprime
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpIsLimitOfPartialSums
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMinusZeroIsSelf
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
