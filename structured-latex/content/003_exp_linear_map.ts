@@ -2096,6 +2096,7 @@ O^k
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 5 },
     title: { text: "数の列の極限は一意" },
     labels: ["scalar_limit_is_unique"],
+    lean: ["Ising2D.real_scalar_limit_is_unique", "Ising2D.oneByOneReal_sub", "Ising2D.norm_oneByOneReal"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),
