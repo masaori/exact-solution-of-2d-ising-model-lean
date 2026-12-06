@@ -586,6 +586,7 @@ export default defineBlocks([
     kind: "claim",
     title: { tex: String.raw`\sinh 0 = 0` },
     labels: ["sinh_zero"],
+    lean: ["Ising2D.sinh_zero_real"],
     statement: [
       paragraph([ref("def_cosh_sinh"), " の ", math(String.raw`\sinh`), " について"]),
       displayMath(String.raw`\sinh 0 = 0`),
@@ -1086,6 +1087,7 @@ p < 0\ \land\ q < 0
     kind: "claim",
     title: { tex: String.raw`\sinh(\mathrm{arcsinh}(y)) = y` },
     labels: ["sinh_of_arcsinh"],
+    lean: ["Ising2D.sinh_of_arcsinh_real"],
     statement: [
       paragraph([
         ref("def_arcsinh"),
@@ -1168,6 +1170,7 @@ p < 0\ \land\ q < 0
     kind: "claim",
     title: { tex: String.raw`\sinh u = y \iff u = \mathrm{arcsinh}(y)` },
     labels: ["sinh_equation_solved_by_arcsinh"],
+    lean: ["Ising2D.sinh_eq_iff_eq_arsinh"],
     statement: [
       paragraph([
         ref("def_arcsinh"),

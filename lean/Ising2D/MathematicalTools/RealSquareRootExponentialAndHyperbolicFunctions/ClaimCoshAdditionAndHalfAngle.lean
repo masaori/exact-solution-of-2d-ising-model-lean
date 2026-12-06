@@ -208,12 +208,6 @@ theorem arsinh_eq_log_form (y : ℝ) : Real.arsinh y = Real.log (y + Real.sqrt (
   rw [Real.arsinh]
   ring_nf
 
-/-- 人手証明 (4): `sinh u = y ⟺ u = arcsinh y`。 -/
-theorem sinh_eq_iff_eq_arsinh (u y : ℝ) : Real.sinh u = y ↔ u = Real.arsinh y := by
-  constructor
-  · intro h; rw [← h, Real.arsinh_sinh]
-  · intro h; rw [h, Real.sinh_arsinh]
-
 /-- **人手 `sqrt_of_square_plus_one_is_positive`**: `y ∈ ℝ` について `y²+1 ∈ ℝ_{≥0}` であり `√(y²+1) > 0`。
 前半は本文の 1 本目の鎖（`y²+1 ≥ 0+1 = 1 > 0`）、後半は本文の 2 本目の鎖（`s = 0 ⇒ s² = 0 ⇒ y²+1 = 0` が
 `y²+1 ≥ 1` に反する）と 1 対 1。`s ≥ 0`・`s² = y²+1` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq`。 -/
