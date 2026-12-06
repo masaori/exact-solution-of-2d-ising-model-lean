@@ -190,7 +190,7 @@ theorem sum_Icc_one_gammaFn_tagPoint_eq_sum_fin (P : IsingParam) (δ : ℝ) (M :
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (1)**: `Λ̌_max = Λ^{(1/2)}_M`。人手の 4 行の鎖と 1 対 1 の calc。
 
 人手の `Λ̌_max` は Lean の `checkBigLambda … Finset.univ`（`ε = (1,…,1)`）である。1 行目の `eigenvalues_of_V_plus` (2) の表式は、
-Lean では `checkBigLambda` の定義と `ǧ(1,…,1) = (1/2)Σ_{μ=1}^{M_col} γ(θ~_μ)` の展開で出す（`eigenvalues_of_V_plus` (2) の Lean の主張は無い）。
+具体版 `checkBigLambda_max_eq` で出す。
 人手の `Σ_{μ=1}^{M_col}` は `Fin M` の上の和（`μ` は写像の像 `finIndexToZZ M j`）、`γ(θ~_μ)` は仮定 `hg` の `g`（`gammaFn P (thetaTilde M μ)`）である。
 最後の行は `LambdaM` の定義と、その和の添字の付け替え `sum_Icc_one_gammaFn_tagPoint_eq_sum_fin`（人手の鎖の行ではない）。 -/
 theorem checkBigLambda_univ_eq_LambdaM (F : CheckFermiSetup M) (P : IsingParam)
@@ -198,13 +198,14 @@ theorem checkBigLambda_univ_eq_LambdaM (F : CheckFermiSetup M) (P : IsingParam)
     checkBigLambda F g (Real.sinh (2 * P.K2)) Finset.univ = LambdaM P (1 / 2) M :=
   calc checkBigLambda F g (Real.sinh (2 * P.K2)) Finset.univ
       = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2)
+          * Real.exp (1 / 2 * ∑ j : Fin M, g (CheckFermiSetup.checkIdxOfFin j)) :=
+        checkBigLambda_max_eq F g _
+                                                        -- `eigenvalues_of_V_plus` (2) の `Λ̌_max` の表式
+    _ = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2)
           * Real.exp (1 / 2 * ∑ j : Fin M, gammaFn P (thetaTilde M (finIndexToZZ M j))) := by
-        rw [checkBigLambda, gval_eq_sum_fin_real, Finset.mul_sum]
         congr 2
-        refine Finset.sum_congr rfl fun j _ => ?_
-        rw [hg (CheckFermiSetup.checkIdxOfFin j), binOfMem_of_mem (Finset.mem_univ _), halfSign_one]
-        exact mul_comm _ _                              -- `checkIdxOfFin j` の値は写像の像 `finIndexToZZ M j`
-                                                        -- `eigenvalues_of_V_plus` (2)
+        exact Finset.sum_congr rfl fun j _ => hg (CheckFermiSetup.checkIdxOfFin j)
+                                                        -- 重み `g` を `γ(θ̃_μ)` に付け替える
     _ = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2)
           * Real.exp (1 / 2 * ∑ j : Fin M,
               gammaFn P (2 * Real.pi * (((finIndexToZZ M j : ℤ) : ℝ) - 1 / 2) / ((inclusionNNtoZZ M : ℤ) : ℝ))) := rfl

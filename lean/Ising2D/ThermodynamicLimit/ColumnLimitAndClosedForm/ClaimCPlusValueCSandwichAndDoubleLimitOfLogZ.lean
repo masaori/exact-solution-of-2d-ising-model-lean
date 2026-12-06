@@ -20,7 +20,8 @@
 ## 人手証明との対応
 
 - (1): 人手 `c_plus_equals_Lambda_half_integer`（`EvenSectorBridge.c_plus_equals_lamMax` を具体的な `W` の橋渡し
-  `physicalEvenSectorBridge` に適用し、`EvenSectorBridge.lamMax_eq_LambdaM` で `Λ̌_max = Λ^{(1/2)}_M` に読み替える）
+  `physicalEvenSectorBridge` に適用し、二つの `Λ̌_max` の表記を `checkBigLambda_max_eq` で揃え、
+  `checkBigLambda_univ_eq_LambdaM`（人手 `max_eigenvalue_of_V_plus_simple` (1)）で `Λ^{(1/2)}_M` に移す）
 - (2): 人手 `c_between_Lambda_half_and_twice_Lambda_half`（`rayleighSup_sandwich_LambdaM_physical`）
 - (3): 人手 `onsager_exact_solution`（`onsager_exact_solution_unconditional`）
 
@@ -38,16 +39,6 @@ namespace Ising2D
 
 open Filter
 open scoped Topology
-
-/-- **人手 `c_plus_equals_Lambda_half_integer`**（`c_plus_value_c_sandwich_and_double_limit_of_log_Z` の (1) が引く）:
-`c_+(M_col) = Λ^{(1/2)}_{M_col}`。仮定は `M_col ≥ 2` だけ。 -/
-theorem c_plus_eq_LambdaM_half_physical (P : IsingParam) {M : ℕ} (hM2 : 2 ≤ M) :
-    evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M) = LambdaM P (1 / 2) M :=
-  have hM : M ≠ 0 := by omega
-  calc evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M)
-      = (vPlusDataOf P hM P.c2_mul_s2star_eq_c2star).lamMax :=
-        (physicalEvenSectorBridge P hM2 hM).c_plus_equals_lamMax (trace_epsilon_vPlusDataOf_pos P hM2 hM)
-    _ = LambdaM P (1 / 2) M := EvenSectorBridge.lamMax_eq_LambdaM P rfl (sum_checkGam P M)
 
 /-- **人手 `c_plus_value_c_sandwich_and_double_limit_of_log_Z`**:
 (1) `c_+(M_col) = Λ^{(1/2)}_{M_col}`、(2) `Λ^{(1/2)}_{M_col} ≤ c(M_col) ≤ 2Λ^{(1/2)}_{M_col}`、

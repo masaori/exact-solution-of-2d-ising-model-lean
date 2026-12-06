@@ -76,6 +76,30 @@ theorem sum_checkGam (P : IsingParam) (M : ℕ) :
   exact Finset.sum_congr rfl fun j _ => by
     rw [tagPoint_half_eq_thetaTilde, checkGam, gammaTilde]
 
+/-- **人手 `c_plus_equals_Lambda_half_integer`**: 実セクターの上限を `Λ̌_max` に同定し、
+`max_eigenvalue_of_V_plus_simple` (1) で `Λ^{(1/2)}_M` へ移す。 -/
+theorem c_plus_eq_LambdaM_half_physical (P : IsingParam) {M : ℕ} (hM2 : 2 ≤ M) :
+    evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M) = LambdaM P (1 / 2) M := by
+  have hM : M ≠ 0 := by omega
+  have hcheck : (vPlusDataOf P hM P.c2_mul_s2star_eq_c2star).lamMax
+      = checkBigLambda (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1)
+          (Real.sinh (2 * P.K2)) Finset.univ := by
+    rw [VPlusData.lamMax, checkBigLambda_max_eq]
+    unfold checkLambda
+    rw [vPlusDataOf_C, vPlusDataOf_gam]
+    congr 2
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by
+      simp only [Finset.mem_univ, if_true]
+      change checkGam P M j * (1 - 1 / 2) = 1 / 2 * checkGam P M j
+      ring
+  calc evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M)
+      = (vPlusDataOf P hM P.c2_mul_s2star_eq_c2star).lamMax :=
+        (physicalEvenSectorBridge P hM2 hM).c_plus_equals_lamMax (trace_epsilon_vPlusDataOf_pos P hM2 hM)
+    _ = checkBigLambda (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1)
+          (Real.sinh (2 * P.K2)) Finset.univ := hcheck
+    _ = LambdaM P (1 / 2) M := checkBigLambda_univ_eq_LambdaM _ P _ (fun _ => rfl)
+
 /-! ## 挟み撃ち `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` -/
 
 /-- **`Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M`**（人手 `c_between_Lambda_half_and_twice_Lambda_half`。
@@ -100,8 +124,7 @@ theorem rayleighSup_sandwich_LambdaM_physical (P : IsingParam) (hM2 : 2 ≤ M) :
           (realMatrixOfRealEntries (physicalSymTransferC (n + 1) P.K1 P.K2)
             (physicalSymTransferC_hasRealEntries P.K1 P.K2_pos)) (epsilonReal n) := by
     rw [← physicalSymTransferR_eq_realMatrixOfRealEntries P.K1 P.K2_pos, ← epsilonR_eq_epsilonReal]
-    exact ((physicalEvenSectorBridge P hM2 hM).c_plus_equals_lamMax htr).trans
-      (EvenSectorBridge.lamMax_eq_LambdaM P rfl (sum_checkGam P (n + 1))) |>.symm
+    exact (c_plus_eq_LambdaM_half_physical P hM2).symm
   rw [rayleighSup_physicalSymTransferR_eq P.K1 P.K2_pos]
   exact c_le_twice_c_plus_physical n P.K1_pos P.K2_pos _ hΛ
 
