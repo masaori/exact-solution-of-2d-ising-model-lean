@@ -51,7 +51,8 @@
 | `Ising2D.sinh_injective_real` | `sinh` は単射（人手の対偶の 3 行と 1 対 1） | `sinh_is_injective` |
 | `Ising2D.arsinh_eq_log_form` | 原文の `arcsinh y = log(y+√(y²+1))` が mathlib の `Real.arsinh` と一致 | (4) |
 | `Ising2D.sinh_eq_iff_eq_arsinh` | `arsinh` の逆関数性 | (4) |
-| `Ising2D.hasDerivAt_arsinh_form` | **`arcsinh'(y) = 1/√(1+y²)`** | (4) |
+| `Ising2D.sqrt_of_square_plus_one_is_positive` / `arcsinh_argument_times_conjugate_is_one` / `arcsinh_argument_is_positive` | **`√(y²+1) > 0`**・**`(y+√(y²+1))(√(y²+1)−y) = 1`**・**`y+√(y²+1) > 0`**（本文の鎖と 1 対 1） | `sqrt_of_square_plus_one_is_positive`・`arcsinh_argument_times_conjugate_is_one`・`arcsinh_argument_is_positive` |
+| `Ising2D.hasDerivAt_arsinh_form` | **`arcsinh'(y) = 1/√(y²+1)`**（本文の `r'`・`s'`・`arcsinh'` の三つの鎖と 1 対 1。mathlib の `Real.hasDerivAt_arsinh` は使わない） | (4)・`arcsinh_derivative` |
 | `Ising2D.self_le_sinh_of_nonneg` | **`t ≤ sinh t`**（`t ≥ 0`） | (5) 前半 |
 | `Ising2D.sinh_le_mul_cosh_of_nonneg` | **`sinh t ≤ t cosh t`**（`t ≥ 0`。`t = 0` の場合と、`t > 0` の 7 行の鎖と 1 対 1） | `sinh_at_most_argument_times_cosh` |
 | `Ising2D.sinh_le_mul_cosh_of_nonneg_of_necSuf` | 同じ主張を `NecSuf.sinh_le_mul_cosh` の特殊化として得る（`ClaimCoshAdditionAndHalfAngleFromNecSuf.lean`） | `sinh_at_most_argument_times_cosh` |

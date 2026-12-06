@@ -30,6 +30,7 @@
 mathlib に**無かった**のは `sinh t ≤ t cosh t` だけで、これは本文の積分の鎖で証明した。
 -/
 import Mathlib.Analysis.SpecialFunctions.Arsinh
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -39,6 +40,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhIsOdd
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhStrictlyIncreasing
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 namespace Ising2D
 
@@ -211,12 +213,111 @@ theorem sinh_eq_iff_eq_arsinh (u y : ℝ) : Real.sinh u = y ↔ u = Real.arsinh 
   · intro h; rw [← h, Real.arsinh_sinh]
   · intro h; rw [h, Real.sinh_arsinh]
 
-/-- 人手証明 (4): `arcsinh'(y) = 1/√(y²+1)`。 -/
+/-- **人手 `sqrt_of_square_plus_one_is_positive`**: `y ∈ ℝ` について `y²+1 ∈ ℝ_{≥0}` であり `√(y²+1) > 0`。
+前半は本文の 1 本目の鎖（`y²+1 ≥ 0+1 = 1 > 0`）、後半は本文の 2 本目の鎖（`s = 0 ⇒ s² = 0 ⇒ y²+1 = 0` が
+`y²+1 ≥ 1` に反する）と 1 対 1。`s ≥ 0`・`s² = y²+1` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq`。 -/
+theorem sqrt_of_square_plus_one_is_positive (y : ℝ) :
+    y ^ 2 + 1 ≥ 0 ∧ Real.sqrt (y ^ 2 + 1) > 0 := by
+  have hy2 : y ^ 2 ≥ 0 := sq_nonneg y                 -- 実数の平方は非負
+  have h1 : y ^ 2 + 1 ≥ 1 :=
+    calc y ^ 2 + 1 ≥ 0 + 1 := add_le_add_left hy2 1   -- y² ≥ 0 の両辺に 1 を加える
+      _ = 1 := zero_add 1                             -- ℝ の四則
+  have hnn : y ^ 2 + 1 ≥ 0 := le_trans zero_le_one h1 -- ℝ の順序（1 > 0）
+  obtain ⟨hs0, hs2⟩ := real_sqrt_nonneg_and_sq (y ^ 2 + 1) hnn
+                                                      -- `definition_of_sqrt_r_positive`: s ≥ 0, s² = y²+1
+  have hne : Real.sqrt (y ^ 2 + 1) ≠ 0 := by
+    intro hs                                          -- s = 0 と仮定する
+    have hsq : Real.sqrt (y ^ 2 + 1) ^ 2 = 0 := by rw [hs]; norm_num  -- 0² = 0
+    have : y ^ 2 + 1 = 0 := by rw [← hs2]; exact hsq                   -- s² = y²+1
+    linarith                                          -- y²+1 ≥ 1 に反する
+  exact ⟨hnn, lt_of_le_of_ne hs0 (Ne.symm hne)⟩       -- s ≥ 0 と s ≠ 0 から s > 0
+
+/-- **人手 `arcsinh_argument_times_conjugate_is_one`**: `(y+√(y²+1))(√(y²+1)−y) = 1`。本文の 4 行の鎖と 1 対 1。
+平方根が定まることは主張が引く `sqrt_of_square_plus_one_is_positive`（`y²+1 ≥ 0`）、`s² = y²+1` は
+`definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq`。 -/
+theorem arcsinh_argument_times_conjugate_is_one (y : ℝ) :
+    (y + Real.sqrt (y ^ 2 + 1)) * (Real.sqrt (y ^ 2 + 1) - y) = 1 := by
+  have hs2 : Real.sqrt (y ^ 2 + 1) ^ 2 = y ^ 2 + 1 :=
+    (real_sqrt_nonneg_and_sq (y ^ 2 + 1) (sqrt_of_square_plus_one_is_positive y).1).2
+  calc (y + Real.sqrt (y ^ 2 + 1)) * (Real.sqrt (y ^ 2 + 1) - y)
+      = y * Real.sqrt (y ^ 2 + 1) - y ^ 2 + Real.sqrt (y ^ 2 + 1) ^ 2 - Real.sqrt (y ^ 2 + 1) * y := by
+        ring                                          -- 分配律
+    _ = Real.sqrt (y ^ 2 + 1) ^ 2 - y ^ 2 := by ring  -- ys = sy と項の並べ替え
+    _ = (y ^ 2 + 1) - y ^ 2 := by rw [hs2]            -- s² = y²+1
+    _ = 1 := by ring                                  -- ℝ の四則
+
+/-- **人手 `arcsinh_argument_is_positive`**: `y + √(y²+1) > 0`。本文の `p + q > 0` の 4 行の鎖と、
+`p ≤ 0` を仮定する背理法の 3 行の含意と 1 対 1（`p := y+s`、`q := s−y`、`s := √(y²+1)`）。 -/
+theorem arcsinh_argument_is_positive (y : ℝ) : y + Real.sqrt (y ^ 2 + 1) > 0 := by
+  have hpq : (y + Real.sqrt (y ^ 2 + 1)) * (Real.sqrt (y ^ 2 + 1) - y) = 1 :=
+    arcsinh_argument_times_conjugate_is_one y         -- `arcsinh_argument_times_conjugate_is_one`: pq = 1
+  have hs : Real.sqrt (y ^ 2 + 1) > 0 := (sqrt_of_square_plus_one_is_positive y).2
+  have hsum : (y + Real.sqrt (y ^ 2 + 1)) + (Real.sqrt (y ^ 2 + 1) - y) > 0 :=
+    calc (y + Real.sqrt (y ^ 2 + 1)) + (Real.sqrt (y ^ 2 + 1) - y)
+        = 2 * Real.sqrt (y ^ 2 + 1) := by ring        -- ℝ の四則
+      _ > 2 * 0 := by linarith                        -- `sqrt_of_square_plus_one_is_positive` の s > 0 に 2 > 0 を掛ける
+      _ = 0 := by ring                                -- ℝ の四則
+  by_contra hp
+  have hp0 : y + Real.sqrt (y ^ 2 + 1) ≤ 0 := not_lt.1 hp  -- p ≤ 0 と仮定する
+  have hpneg : y + Real.sqrt (y ^ 2 + 1) < 0 := by     -- p = 0 なら pq = 0 ≠ 1
+    refine lt_of_le_of_ne hp0 (fun h => ?_)
+    rw [h, zero_mul] at hpq
+    exact zero_ne_one hpq
+  have hqneg : Real.sqrt (y ^ 2 + 1) - y < 0 := by     -- q ≥ 0 なら pq ≤ 0 < 1
+    by_contra hq
+    have hq0 : Real.sqrt (y ^ 2 + 1) - y ≥ 0 := not_lt.1 hq
+    have : (y + Real.sqrt (y ^ 2 + 1)) * (Real.sqrt (y ^ 2 + 1) - y) ≤ 0 :=
+      mul_nonpos_of_nonpos_of_nonneg hpneg.le hq0
+    linarith
+  linarith                                            -- 負の実数の和は負で、p + q > 0 に反する
+
+/-- **人手 `arcsinh_derivative`**: `arcsinh'(y) = 1/√(y²+1)`。本文の `r'`・`s'`・`arcsinh'` の三つの鎖と 1 対 1
+（`r(y) := y²+1`、`s(y) := √(r(y))`、`p(y) := y + s(y)`、`arcsinh = log ∘ p`）。
+`arcsinh = log ∘ p` は `def_arcsinh` の具体版 `arsinh_eq_log_form`、値が正であることは
+`sqrt_of_square_plus_one_is_positive`・`arcsinh_argument_is_positive`。微分の公式（`remark_real_analysis_facts_R3_R4`）は
+mathlib の `HasDerivAt.mul`・`HasDerivAt.add_const`・`HasDerivAt.sqrt`・`HasDerivAt.add`・`HasDerivAt.log` で受ける。
+mathlib の `Real.hasDerivAt_arsinh` は使わない。 -/
 theorem hasDerivAt_arsinh_form (y : ℝ) :
     HasDerivAt Real.arsinh (1 / Real.sqrt (y ^ 2 + 1)) y := by
-  have h := Real.hasDerivAt_arsinh y
-  rw [show (1:ℝ) + y ^ 2 = y ^ 2 + 1 by ring] at h
-  simpa [one_div] using h
+  have hs : Real.sqrt (y ^ 2 + 1) > 0 := (sqrt_of_square_plus_one_is_positive y).2
+  have hp : y + Real.sqrt (y ^ 2 + 1) > 0 := arcsinh_argument_is_positive y
+  -- r' の鎖: r = id·id + 1 に微分の公式の和・積と恒等関数の導関数 1、1·y + y·1 = 2y
+  have hr0 : HasDerivAt (fun x : ℝ => x * x + 1) (1 * y + y * 1) y :=
+    ((hasDerivAt_id' y).mul (hasDerivAt_id' y)).add_const 1
+  have hr : HasDerivAt (fun x : ℝ => x ^ 2 + 1) (2 * y) y := by
+    have e : (fun x : ℝ => x ^ 2 + 1) = (fun x : ℝ => x * x + 1) := by funext x; ring
+    rw [e, show 2 * y = 1 * y + y * 1 by ring]
+    exact hr0
+  -- s' の鎖: 微分の公式の合成と平方根（r(y) = s(y)² ≠ 0）で (1/(2√r(y)))·r'(y) = 2y/(2√(y²+1))
+  have hr_ne : y ^ 2 + 1 ≠ 0 := by
+    rw [← Real.sq_sqrt (sqrt_of_square_plus_one_is_positive y).1]
+    exact pow_ne_zero 2 (ne_of_gt hs)
+  have hsd0 : HasDerivAt (fun x : ℝ => Real.sqrt (x ^ 2 + 1)) (2 * y / (2 * Real.sqrt (y ^ 2 + 1))) y :=
+    hr.sqrt hr_ne
+  have hsd : HasDerivAt (fun x : ℝ => Real.sqrt (x ^ 2 + 1)) (y / Real.sqrt (y ^ 2 + 1)) y := by
+    rw [← mul_div_mul_left y (Real.sqrt (y ^ 2 + 1)) (two_ne_zero' ℝ)]   -- s' の鎖の最後: 2 で約分
+    exact hsd0
+  -- arcsinh' の鎖: p = id + s に微分の公式の和、log ∘ p に合成と log'(w) = 1/w（p(y) > 0）
+  have hpd : HasDerivAt (fun x : ℝ => x + Real.sqrt (x ^ 2 + 1))
+      (1 + y / Real.sqrt (y ^ 2 + 1)) y := (hasDerivAt_id' y).add hsd
+  have hl : HasDerivAt (fun x : ℝ => Real.log (x + Real.sqrt (x ^ 2 + 1)))
+      ((1 + y / Real.sqrt (y ^ 2 + 1)) / (y + Real.sqrt (y ^ 2 + 1))) y :=
+    hpd.log (ne_of_gt hp)
+  have e : Real.arsinh = fun x : ℝ => Real.log (x + Real.sqrt (x ^ 2 + 1)) :=
+    funext arsinh_eq_log_form                         -- `def_arcsinh`: arcsinh = log ∘ p
+  have hval : (1 + y / Real.sqrt (y ^ 2 + 1)) / (y + Real.sqrt (y ^ 2 + 1))
+      = 1 / Real.sqrt (y ^ 2 + 1) :=
+    calc (1 + y / Real.sqrt (y ^ 2 + 1)) / (y + Real.sqrt (y ^ 2 + 1))
+        = ((Real.sqrt (y ^ 2 + 1) + y) / Real.sqrt (y ^ 2 + 1)) / (y + Real.sqrt (y ^ 2 + 1)) := by
+          rw [one_add_div (ne_of_gt hs)]               -- 通分（s(y) > 0）
+      _ = ((y + Real.sqrt (y ^ 2 + 1)) / Real.sqrt (y ^ 2 + 1)) / (y + Real.sqrt (y ^ 2 + 1)) := by
+          rw [add_comm (Real.sqrt (y ^ 2 + 1)) y]
+      _ = ((y + Real.sqrt (y ^ 2 + 1)) / (y + Real.sqrt (y ^ 2 + 1))) / Real.sqrt (y ^ 2 + 1) :=
+          div_right_comm _ _ _
+      _ = 1 / Real.sqrt (y ^ 2 + 1) := by
+          rw [div_self (ne_of_gt hp)]                 -- 約分（p(y) > 0）
+  rw [e, ← hval]
+  exact hl
 
 /-- 人手証明 (5) の前半: `t ≤ sinh t`（`t ≥ 0`）。 -/
 theorem self_le_sinh_of_nonneg {t : ℝ} (ht : 0 ≤ t) : t ≤ Real.sinh t :=

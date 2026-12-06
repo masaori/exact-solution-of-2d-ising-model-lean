@@ -130,18 +130,19 @@ theorem hasDerivAt_gammaK {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
   have hroot : HasDerivAt (fun x => Real.sqrt (Sfun θ x))
       (Real.sinh κ / 2 / (2 * Real.sqrt (Sfun θ κ))) κ :=
     (hasDerivAt_Sfun θ κ).sqrt (ne_of_gt hS0)
-  have harc := hroot.arsinh
+  -- 本文 (2) の第 1 式の鎖の `arcsinh'(r) = 1/√(r²+1)`（`arcsinh_derivative`）と微分の公式の合成
+  have harc := (hasDerivAt_arsinh_form (Real.sqrt (Sfun θ κ))).comp κ hroot
   have h := harc.const_mul (2 : ℝ)
   have hsq : Real.sqrt (Sfun θ κ) ^ 2 = Sfun θ κ := (real_sqrt_nonneg_and_sq _ (Sfun_nonneg θ κ)).2
-  have hs1 : Real.sqrt (1 + Real.sqrt (Sfun θ κ) ^ 2) = Real.sqrt (1 + Sfun θ κ) := by
-    rw [hsq]
+  have hs1 : Real.sqrt (Real.sqrt (Sfun θ κ) ^ 2 + 1) = Real.sqrt (1 + Sfun θ κ) := by
+    rw [hsq, add_comm]
   have h1S : 0 < Real.sqrt (1 + Sfun θ κ) := Real.sqrt_pos.2 (by linarith)
   have h2rt : Real.sinh (gammaK θ κ) = 2 * Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ) := by
     -- 人手証明 (1) の証明の `sinh γ = 2rt`（`r := √S`、`t := √(1+S)`）
     rw [sinh_eq_two_sinh_half_mul_cosh_half (gammaK θ κ), sinh_half_gammaK, cosh_half_gammaK]
-  have hval : 2 * ((Real.sqrt (1 + Real.sqrt (Sfun θ κ) ^ 2))⁻¹
-      • (Real.sinh κ / 2 / (2 * Real.sqrt (Sfun θ κ)))) = dgammaK θ κ := by
-    simp only [smul_eq_mul, hs1, dgammaK, h2rt]
+  have hval : 2 * (1 / Real.sqrt (Real.sqrt (Sfun θ κ) ^ 2 + 1)
+      * (Real.sinh κ / 2 / (2 * Real.sqrt (Sfun θ κ)))) = dgammaK θ κ := by
+    simp only [hs1, dgammaK, h2rt]
     field_simp
   rw [hval] at h
   simpa [gammaK] using h

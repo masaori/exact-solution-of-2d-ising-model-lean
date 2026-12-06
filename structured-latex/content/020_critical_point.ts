@@ -871,6 +871,7 @@ u \neq v
     kind: "claim",
     title: { tex: String.raw`\sqrt{y^2+1} > 0` },
     labels: ["sqrt_of_square_plus_one_is_positive"],
+    lean: ["Ising2D.sqrt_of_square_plus_one_is_positive"],
     statement: [
       paragraph([
         math(String.raw`y \in \mathbb{R}`),
@@ -941,6 +942,7 @@ s = 0
     kind: "claim",
     title: { tex: String.raw`\left(y+\sqrt{y^2+1}\right)\left(\sqrt{y^2+1}-y\right) = 1` },
     labels: ["arcsinh_argument_times_conjugate_is_one"],
+    lean: ["Ising2D.arcsinh_argument_times_conjugate_is_one"],
     statement: [
       paragraph([
         math(String.raw`y \in \mathbb{R}`),
@@ -984,6 +986,7 @@ s = 0
     kind: "claim",
     title: { tex: String.raw`y + \sqrt{y^2+1} > 0` },
     labels: ["arcsinh_argument_is_positive"],
+    lean: ["Ising2D.arcsinh_argument_is_positive"],
     statement: [
       paragraph([
         math(String.raw`y \in \mathbb{R}`),
@@ -1210,6 +1213,7 @@ u = \mathrm{arcsinh}(y)
     kind: "claim",
     title: { tex: String.raw`\mathrm{arcsinh}'(y) = \tfrac{1}{\sqrt{y^2+1}}` },
     labels: ["arcsinh_derivative"],
+    lean: ["Ising2D.hasDerivAt_arsinh_form"],
     statement: [
       paragraph([
         ref("def_arcsinh"),

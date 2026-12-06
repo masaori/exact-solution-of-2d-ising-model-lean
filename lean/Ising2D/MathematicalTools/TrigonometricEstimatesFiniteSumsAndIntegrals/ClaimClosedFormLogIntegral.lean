@@ -42,8 +42,7 @@ open Real MeasureTheory
 人手の準備・`F'` の鎖・`F(0)` の鎖・積分の鎖と 1 対 1 に書く。人手が引く主張のうち
 `sqrt_nonnegative_existence_uniqueness`・`remark_real_analysis_facts_R3_R4`・
 `scalar_exp_zero`・`def_real_logarithm_positive` には具体版の宣言が無いので、証明の中の段で受ける。
-`arcsinh_derivative` にも具体版の宣言が無いので、`hasDerivAt_arsinh_form`（mathlib の `Real.hasDerivAt_arsinh` の
-言い換え）で受ける。`W(θ)² = δ²+θ²/4` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq` の二つ目の成分、平方根の一意性は `Real.sqrt_eq_iff_eq_sq`、
+`arcsinh_derivative` は具体版 `hasDerivAt_arsinh_form` で引く。`W(θ)² = δ²+θ²/4` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq` の二つ目の成分、平方根の一意性は `Real.sqrt_eq_iff_eq_sq`、
 微分の公式は mathlib の `hasDerivAt_id`・`hasDerivAt_id'`・`HasDerivAt.mul`・`HasDerivAt.div_const`・`HasDerivAt.const_add`・
 `HasDerivAt.const_mul`・`HasDerivAt.comp`・`HasDerivAt.sqrt`・`HasDerivAt.inv`、「微分可能な関数は連続」は
 `HasDerivAt.continuousAt`、(R4) は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、`exp 0 = 1` は

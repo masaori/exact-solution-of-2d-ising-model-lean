@@ -2558,6 +2558,9 @@ targets=(
   Ising2D.sinh_injective_real
   Ising2D.arsinh_eq_log_form
   Ising2D.sinh_eq_iff_eq_arsinh
+  Ising2D.sqrt_of_square_plus_one_is_positive
+  Ising2D.arcsinh_argument_times_conjugate_is_one
+  Ising2D.arcsinh_argument_is_positive
   Ising2D.hasDerivAt_arsinh_form
   Ising2D.self_le_sinh_of_nonneg
   Ising2D.sinh_le_mul_cosh_of_nonneg
