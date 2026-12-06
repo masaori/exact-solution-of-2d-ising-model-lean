@@ -4,44 +4,32 @@
 対応する人手証明（`structured-latex/content/eigenvalue_problem_eigenvalues_of_V_plus.ts`）:
 `check_joint_eigenspace_decomposition`（`evenEigen_005_claim_...`）。
 
-**必要十分版**は `Ising2D/NecSuf/JointEigenspace.lean`（章 009 と共通）。
-(1)(2)(3)(4) は、(1) の `Qproj_mul_Qproj_of_ne`・`Qproj_mul_self`、(2) の `sum_Qproj`、(3) の `nOp_mul_Qproj`・`commute_nOp_Qproj`（人手の範囲 `M_col ≥ 2` では Step 1〜Step 3 の鎖を使い、特殊化は `Qproj_mul_Qproj_of_ne_of_necSuf`・`Qproj_mul_self_of_necSuf`・`sum_Qproj_of_necSuf`・`nOp_mul_Qproj_of_necSuf`・`commute_nOp_Qproj_of_necSuf`）と、(4) 前半の `trace_Qproj`（Step 4 の鎖 `trace_Qproj_step4`）を除き、**必要十分版の特殊化として導出する**。
-ただし証明の Step 0 の冒頭の `ň_μň_μ = ň_μ` と 4 本の鎖（`R_μ^{(1)}R_μ^{(0)} = 0`・`R_μ^{(0)}R_μ^{(1)} = 0`・
-`R_μ^{(0)}R_μ^{(0)} = R_μ^{(0)}`・`R_μ^{(1)} + R_μ^{(0)} = I`）は、人手の行と 1 対 1 の `calc` を
-`nOp_mul_nOp_of_sq`・`nOp_mul_one_sub_nOp`・`one_sub_nOp_mul_nOp`・`one_sub_nOp_mul_self`・`nOp_add_one_sub_nOp` に置く
-（`R_μ^{(1)} + R_μ^{(0)} = I` の定義の行まで含めた 2 行は、Step 2 の節の `rFactor_one_add_rFactor_zero`）
-（Step 3 の `ň_ν R_ν^{(0)} = 0` も `nOp_mul_one_sub_nOp` と同じ行である。`R_μ^{(1)}R_μ^{(1)} = R_μ^{(1)}` と
-Step 3 の `ň_ν R_ν^{(1)} = R_ν^{(1)}` は、定義の行を除くと `nOp_mul_nOp_of_sq` の 1 行である）。
-Step 3 の `ň_ν R_ν^{(1)} = R_ν^{(1)}`（3 行）と `ň_ν R_ν^{(0)} = 0`（8 行）は、`ν ∈ T`（人手の `ε(ν) = 1`）・`ν ∉ T`（`ε(ν) = 0`）の下で
-`nOp_mul_projFactor_of_mem`・`nOp_mul_projFactor_of_not_mem` に置く。人手の `R_ν^{(ε(ν))}`（`def_check_R_factor`）は `NecSuf.projFactor F.nOp T ν` である。
-Step 0 の異なる添字の因子の可換性の鎖（`YI = IY` の 2 行と、4 通りの上付き添字の組 `R_ν^{(e')}R_μ^{(e)} = R_μ^{(e)}R_ν^{(e')}` の鎖）は、
-`mul_identity_eq_identity_mul_step0`・`nOp_mul_nOp_comm_step0`・`nOp_mul_one_sub_nOp_comm_step0`・`one_sub_nOp_mul_nOp_comm_step0`・
-`one_sub_nOp_mul_one_sub_nOp_comm_step0` に人手の行と 1 対 1 の `calc` で置き、まとめた「Step 0 の可換性」を `projFactor_mul_comm_step0` に置く。
-人手の写像 `ε : 𝓜̌ → {0,1}`（`def_binary_assignments_on_check_index_set`）は、Lean の `Qproj` では `ε(μ) = 1` となる `μ` の集合 `T`、
-語として書く鎖（Step 2）では `ε : Fin M → Fin 2`（`ε(finIndexToZZ M j) = ε j`）である。
-`Qproj`（`Finset.noncommProd`）が人手の冒頭の `Q̌_ε = ∏_{μ∈𝓜̌} R_μ^{(ε(μ))} = ∏_{μ=1}^{M_col} R_μ^{(ε(μ))}`（`def_check_Q_epsilon`・
-`def_product_over_check_index_set`。左から掛ける積）に等しいことは `Qproj_eq_finProdLeft` に置く（人手の添字 `μ` は写像の像 `finIndexToZZ M j`（`checkIdxOfFin j`））。
-語で添字付けた形 `Q̌_ε = ∏R_μ^{(ε(μ))}`（`R_μ^{(e)}` は `rFactor`）は `Qproj_eq_finProdLeft_rFactor` に置き、これを経るのは Step 2 の `sum_Qproj_step2` である。
-Step 1・Step 3・Step 4 の鎖の「`Q̌_ε` の定義（冒頭）」の行は、Lean の `Qproj` から `Qproj_eq_finProdLeft` で `R_μ^{(ε(μ))}` の積へ移る。
-Step 1 の `ε ≠ ε'` の鎖（`R_ν^{(ε(ν))}` と `Q̌_{ε'}` の因子の可換性と、10 行の鎖）は
-`projFactor_mul_projFactor_eq_zero_step1`・`projFactor_comm_factor_step1`・`Qproj_mul_Qproj_of_ne_step1` に置き、
-(1) 前半の `Qproj_mul_Qproj_of_ne` は人手の範囲 `M_col ≥ 2` でこの鎖を使う。
-Step 1 の `ε = ε'` の鎖（8 行）は、`Q̌_ε^2 = Q̌_εQ̌_ε` の 4 行 `Qproj_sq_eq_mul_self_step1` と `Q̌_εQ̌_ε = Q̌_ε` の 4 行 `Qproj_mul_self_step1`
-（各因子の冪等性は `projFactor_mul_self_step0`）に分けて置き、`Qproj_sq_step1` でつなぐ。(1) 後半の `Qproj_mul_self` は `M ≥ 1`（人手の範囲 `M_col ≥ 2` を含む）で
-`Qproj_mul_self_step1` を使う。
-Step 2 の 4 行の鎖（`Σ_ε Q̌_ε = Σ_ε ∏R_μ^{(ε(μ))} = ∏(R_μ^{(1)} + R_μ^{(0)}) = ∏I = I`）は `sum_Qproj_step2` に置き、
-(2) の `sum_Qproj` は `M ≥ 1`（人手の範囲 `M_col ≥ 2` を含む）で、和を人手の `Σ_{ε∈{0,1}^𝓜̌}`（`NecSuf.binWordSum`）へ付け替える
-`sum_Qproj_eq_binWordSum` とこの鎖から示す（`M = 0` は必要十分版の特殊化 `sum_Qproj_of_necSuf`）。
-Step 3 の最初の三つの場合（`ň_ν R_μ^{(ε(μ))} = R_μ^{(ε(μ))} ň_ν`）は `nOp_mul_projFactor_comm_step3`、`ε(ν)` によらない 5 行の鎖は
-`nOp_mul_Qproj_common_step3`、`ε(ν) = 1` の 6 行・`ε(ν) = 0` の 4 行の鎖は `nOp_mul_Qproj_of_mem_step3`・`nOp_mul_Qproj_of_not_mem_step3`、
-右から掛けた側の 3 行の鎖は `Qproj_mul_nOp_eq_nOp_mul_Qproj_step3` に置く。(3) の `nOp_mul_Qproj_of_mem`・`nOp_mul_Qproj_of_not_mem`・
-`commute_nOp_Qproj`・`Qproj_mul_nOp_of_mem`・`Qproj_mul_nOp_of_not_mem` は人手の範囲 `M_col ≥ 2` でこの鎖を使う（`M = 0, 1` は必要十分版の特殊化
-`nOp_mul_Qproj_of_necSuf`・`commute_nOp_Qproj_of_necSuf`）。Lean の他の章は (3) を係数の形 `ň_νQ̌_ε = (if ν ∈ T then 1 else 0) • Q̌_ε`
-（`nOp_mul_Qproj`・`Qproj_mul_nOp`。`nOp_mul_projFactor_step3`・`nOp_mul_Qproj_step3`・`Qproj_mul_nOp_step3` も同じ形）で引くので、
-二つの場合をまとめたこの形も置く（人手の行ではない）。
-Step 4 の `tr(Q̌_ε) = 2^{M−M} = 2^0 = 1` の 3 行（`trace_of_check_number_operator_product`・`M_col − M_col = 0`・`def_power_of_complex_number` の `z^0 := 1_ℂ`）は
-`trace_Qproj_step4` に人手と 1 対 1 の calc で置き、(4) 前半の `trace_Qproj` はこの鎖から示す。1 行目が引く主張は、因子の混在を許す
-人手の主張そのものの、人手の帰納法と 1 対 1 の具体版 `trace_projFactor_finProdLeft`（`ClaimTraceCheckNumberOperatorProduct.lean`）である。
+**必要十分版**は `Ising2D/NecSuf/JointEigenspace.lean`（章 009 と共通）。このファイルはそれを引かない。
+
+`Q̌_ε` は人手の定義どおり `Q̌_ε := ∏_{μ=1}^{M_col}(ε(μ)ň_μ + (1 − ε(μ))(I − ň_μ))`（`def_finite_product_of_matrices` の左から掛ける積
+`finiteMatrixProduct`）で置く（`Qproj`）。人手の写像 `ε : 𝓜̌ → {0,1}`（`def_binary_assignments_on_check_index_set`）は、
+Lean の `Qproj` では `ε(μ) = 1` となる `μ` の集合 `T`、語として書く鎖（Step 2）では `ε : Fin M → Fin 2`（`ε(finIndexToZZ M j) = ε j`）である。
+人手の添字 `μ ∈ 𝓜̌` は写像の像 `finIndexToZZ M j`（`checkIdxOfFin j`）で、人手の `R_μ^{(ε(μ))}`（`def_check_R_factor`）は
+`projFactor T μ`（`ClaimTraceCheckNumberOperatorProduct.lean`）である。
+
+証明の冒頭の「各因子は `ε(μ)` の場合分けで `R_μ^{(ε(μ))}`」の二つの鎖は `coefFactor_of_mem`・`coefFactor_of_notMem`、それをまとめた
+`Q̌_ε = ∏R_μ^{(ε(μ))}` は `Qproj_eq_finProdLeft`（語の添字では `Qproj_eq_finProdLeft_rFactor`）に置く。
+Step 0 の冒頭の `ň_μň_μ = ň_μ` と 4 本の鎖（`R_μ^{(1)}R_μ^{(0)} = 0`・`R_μ^{(0)}R_μ^{(1)} = 0`・
+`R_μ^{(0)}R_μ^{(0)} = R_μ^{(0)}`・`R_μ^{(1)} + R_μ^{(0)} = I`）は `nOp_mul_nOp_of_sq`・`nOp_mul_one_sub_nOp`・`one_sub_nOp_mul_nOp`・
+`one_sub_nOp_mul_self`・`nOp_add_one_sub_nOp`（定義の行まで含めた 2 行は Step 2 の節の `rFactor_one_add_rFactor_zero`）、
+異なる添字の因子の可換性は `mul_identity_eq_identity_mul_step0`・`nOp_mul_nOp_comm_step0`・`nOp_mul_one_sub_nOp_comm_step0`・
+`one_sub_nOp_mul_nOp_comm_step0`・`one_sub_nOp_mul_one_sub_nOp_comm_step0` と、まとめた `projFactor_mul_comm_step0` に置く。
+Step 1 の `ε = ε'` の鎖は `Qproj_sq_eq_mul_self_step1`・`Qproj_mul_self_step1`（各因子の冪等性は `projFactor_mul_self_step0`）と
+`Qproj_sq_step1`、`ε ≠ ε'` の鎖は `projFactor_mul_projFactor_eq_zero_step1`・`projFactor_comm_factor_step1`・`Qproj_mul_Qproj_of_ne_step1` に置く。
+Step 2 の 4 行の鎖は `sum_Qproj_step2`（和は `def_sum_over_binary_words` の `binaryWordMatrixSum_tensorPow`）、
+Step 3 の鎖は `nOp_mul_projFactor_comm_step3`・`nOp_mul_Qproj_common_step3`・`nOp_mul_Qproj_of_mem_step3`・
+`nOp_mul_Qproj_of_not_mem_step3`・`Qproj_mul_nOp_eq_nOp_mul_Qproj_step3`（`ň_ν R_ν^{(1)} = R_ν^{(1)}`・`ň_ν R_ν^{(0)} = 0` は
+`nOp_mul_projFactor_of_mem`・`nOp_mul_projFactor_of_not_mem`）、Step 4 の 3 行は `trace_Qproj_step4` に置く。
+人手の主張は `M_col ≥ 2` で、(1)〜(4) の Lean の主張（`Qproj_mul_Qproj_of_ne`・`Qproj_mul_self`・`sum_Qproj`・`nOp_mul_Qproj_of_mem`・
+`nOp_mul_Qproj_of_not_mem`・`commute_nOp_Qproj`・`trace_Qproj`）は、下流が `M` を限らないので人手の範囲の外の `M = 0, 1` も含めて述べる。
+`M = 0` は `Q̌ = I`（空の積）で添字が無く、`M = 1` は `Q̌_ε = R_1^{(ε(1))}`（積が 1 因子）なので Step 0・Step 3 の 1 因子の計算そのものである。
+Lean の他の章は (3) を係数の形 `ň_νQ̌_ε = (if ν ∈ T then 1 else 0) • Q̌_ε`（`nOp_mul_Qproj`・`Qproj_mul_nOp`。`nOp_mul_projFactor_step3`・
+`nOp_mul_Qproj_step3`・`Qproj_mul_nOp_step3` も同じ形）で引くので、二つの場合をまとめたこの形も置く（人手の行ではない）。
 もとの (5)（`ℂ^{2^M}` の直和分解）と Step 5 は本文から参照用ノートへ退避したので、その具体版は
 `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimDirectSumAndDiagonalization.lean` に置く。
 
@@ -51,34 +39,29 @@ Step 4 の `tr(Q̌_ε) = 2^{M−M} = 2^0 = 1` の 3 行（`trace_of_check_number
 臨界点では `m = M-1` なので `2` になりえた。半整数運動量では
 `𝓜̌ = {1,…,M}` すなわち `m = M` が**無条件に**確定するので、
 `tr(Q̌_ε) = 2^0 = 1` であり、同時固有空間は**すべて 1 次元**である。
-
-計算そのものは章 009 とまったく同じ（同じ必要十分版の特殊化）で、
-違うのは `Fintype.card (CheckIdx M) = M` という 1 行だけである。
 -/
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimTraceCheckNumberOperatorProduct
 import Ising2D.MathematicalTools.SubspacesBasesAndDimension.DimensionAgreesWithFinrank
-import Ising2D.NecSuf.FiniteProductLeftAsNoncommProd
-import Ising2D.NecSuf.BinaryWordSumAsFinsetSum
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimExpansionOfFiniteProductOfTwoTermSumsFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatricesFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatrices
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteProductsOfCommutingMatrices
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMovingOneFactorOfFiniteProductToTheEnd
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowExpansionOfFiniteProductOfTwoTermSums
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWords
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixDifferenceZeroIffEqual
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixPlusDifferenceCancels
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOneFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroScalarMultipleAndMatrixSumCommutativeFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteProductsOfCommutingMatricesFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroMatrixIsRightZeroOfMatMultFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatricesOmittingOneIndexFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWordsFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProductFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroMatrixProductAndSumEquationsFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
-import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
+import Mathlib.Logic.Equiv.Fin.Basic
 
 namespace Ising2D
 
@@ -210,52 +193,43 @@ theorem one_sub_nOp_mul_one_sub_nOp_comm_step0 {μ ν : CheckIdx M} (h : μ ≠ 
                                                         -- 前提は上の `(I - ň_ν)I = I(I - ň_ν)` と直前の鎖
 
 /-- **原文 Step 0 の可換性**: `μ ≠ ν` と全ての `e, e' ∈ {0,1}` について `R_ν^{(e')}R_μ^{(e)} = R_μ^{(e)}R_ν^{(e')}`。
-人手の `e'` は `ν ∈ T'`、`e` は `μ ∈ T` で表す（`NecSuf.projFactor`）。4 通りの組は上の 4 本の鎖である。 -/
+人手の `e'` は `ν ∈ T'`、`e` は `μ ∈ T` で表す（`projFactor`）。4 通りの組は上の 4 本の鎖である。 -/
 theorem projFactor_mul_comm_step0 {μ ν : CheckIdx M} (h : μ ≠ ν) (T T' : Finset (CheckIdx M)) :
-    NecSuf.projFactor F.nOp T' ν * NecSuf.projFactor F.nOp T μ
-      = NecSuf.projFactor F.nOp T μ * NecSuf.projFactor F.nOp T' ν := by
+    F.projFactor T' ν * F.projFactor T μ
+      = F.projFactor T μ * F.projFactor T' ν := by
   by_cases hν : ν ∈ T' <;> by_cases hμ : μ ∈ T
-  · rw [NecSuf.projFactor_of_mem hν, NecSuf.projFactor_of_mem hμ]
+  · rw [F.projFactor_of_mem hν, F.projFactor_of_mem hμ]
     exact F.nOp_mul_nOp_comm_step0 h                    -- `(e', e) = (1, 1)`
-  · rw [NecSuf.projFactor_of_mem hν, NecSuf.projFactor_of_notMem hμ]
+  · rw [F.projFactor_of_mem hν, F.projFactor_of_notMem hμ]
     exact F.nOp_mul_one_sub_nOp_comm_step0 h            -- `(e', e) = (1, 0)`
-  · rw [NecSuf.projFactor_of_notMem hν, NecSuf.projFactor_of_mem hμ]
+  · rw [F.projFactor_of_notMem hν, F.projFactor_of_mem hμ]
     exact F.one_sub_nOp_mul_nOp_comm_step0 h            -- `(e', e) = (0, 1)`
-  · rw [NecSuf.projFactor_of_notMem hν, NecSuf.projFactor_of_notMem hμ]
+  · rw [F.projFactor_of_notMem hν, F.projFactor_of_notMem hμ]
     exact F.one_sub_nOp_mul_one_sub_nOp_comm_step0 h    -- `(e', e) = (0, 0)`
 
 /-! ## 原文 Step 3 の `ň_ν R_ν^{(1)} = R_ν^{(1)}` と `ň_ν R_ν^{(0)} = 0`
 
-人手の `R_ν^{(e)}`（`def_check_R_factor`）を、`ν ∈ T`（人手の `ε(ν) = 1`）なら `NecSuf.projFactor F.nOp T ν = ň_ν`、
-`ν ∉ T`（人手の `ε(ν) = 0`）なら `NecSuf.projFactor F.nOp T ν = I - ň_ν` として受ける。人手の鎖は `R_ν^{(1)}`・`R_ν^{(0)}` から始めるので、
+人手の `R_ν^{(e)}`（`def_check_R_factor`）を、`ν ∈ T`（人手の `ε(ν) = 1`）なら `F.projFactor T ν = ň_ν`、
+`ν ∉ T`（人手の `ε(ν) = 0`）なら `F.projFactor T ν = I - ň_ν` として受ける。人手の鎖は `R_ν^{(1)}`・`R_ν^{(0)}` から始めるので、
 Lean の 1 段目は `projFactor` を `R_ν^{(1)}`（`R_ν^{(0)}`）へ開く段と定義の行を合わせて運ぶ。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
 
 /-- **原文 Step 3** の `ň_ν R_ν^{(1)} = ň_νň_ν = ň_ν = R_ν^{(1)}`（3 行。`ν ∈ T` で `projFactor` が `R_ν^{(1)}`）。 -/
 theorem nOp_mul_projFactor_of_mem {ν : CheckIdx M} {T : Finset (CheckIdx M)} (hν : ν ∈ T) :
-    F.nOp ν * NecSuf.projFactor F.nOp T ν = NecSuf.projFactor F.nOp T ν :=
-  calc F.nOp ν * NecSuf.projFactor F.nOp T ν
-      = F.nOp ν * F.nOp ν := by rw [NecSuf.projFactor_of_mem hν]
+    F.nOp ν * F.projFactor T ν = F.projFactor T ν :=
+  calc F.nOp ν * F.projFactor T ν
+      = F.nOp ν * F.nOp ν := by rw [F.projFactor_of_mem hν]
                                                         -- `R_ν^{(1)}` の定義（`def_check_R_factor`）
     _ = F.nOp ν := F.nOp_mul_nOp_of_sq ν                -- Step 0 冒頭の `ň_μň_μ = ň_μ`（`μ → ν`）
-    _ = NecSuf.projFactor F.nOp T ν := by rw [NecSuf.projFactor_of_mem hν]
+    _ = F.projFactor T ν := by rw [F.projFactor_of_mem hν]
                                                         -- `R_ν^{(1)}` の定義（`def_check_R_factor`）
 
 /-- **原文 Step 3** の `ň_ν R_ν^{(0)} = ň_ν(I - ň_ν) = ⋯ = 0`（8 行。`ν ∉ T` で `projFactor` が `R_ν^{(0)}`）。 -/
 theorem nOp_mul_projFactor_of_not_mem {ν : CheckIdx M} {T : Finset (CheckIdx M)} (hν : ν ∉ T) :
-    F.nOp ν * NecSuf.projFactor F.nOp T ν = 0 :=
-  calc F.nOp ν * NecSuf.projFactor F.nOp T ν
-      = F.nOp ν * (1 - F.nOp ν) := by rw [NecSuf.projFactor_of_notMem hν]
+    F.nOp ν * F.projFactor T ν = 0 :=
+  calc F.nOp ν * F.projFactor T ν
+      = F.nOp ν * (1 - F.nOp ν) := by rw [F.projFactor_of_notMem hν]
                                                         -- `R_ν^{(0)}` の定義（`def_check_R_factor`）
     _ = 0 := F.nOp_mul_one_sub_nOp ν                    -- 人手の続く 7 行（`nOp_mul_one_sub_nOp` の calc と同じ行）
-
-/-- 本文にブロックの無い補助（同時固有空間への射影 `Q̌_ε` の定義）（`check_joint_eigenspace_decomposition` が使う）:
-`Q̌_T = ∏_{μ∈𝓜̌} (μ ∈ T ? ň_μ : I - ň_μ)`。 -/
-noncomputable def Qproj (T : Finset (CheckIdx M)) : TensorPow M :=
-  NecSuf.projOn F.nOp F.commute_nOp_nOp Finset.univ T
-
-/-- `ε : 𝓜̌ → Bool` の形（人手証明の記法に合わせた版）。 -/
-noncomputable def Qproj' (ε : CheckIdx M → Bool) : TensorPow M :=
-  F.Qproj (Finset.univ.filter fun i => ε i)
 
 /-- Lean の添字 `j : Fin M` を、写像の像 `finIndexToZZ M j ∈ 𝓜̌ = {1, …, M_col}`（`def_index_set_from_one_to_n`・`def_check_index_set`）へ送る。 -/
 def checkIdxOfFin (j : Fin M) : CheckIdx M :=
@@ -270,27 +244,93 @@ theorem checkIdxOfFin_surjective : Function.Surjective (checkIdxOfFin (M := M)) 
     (mem_checkIdxFinset.1 hμ).1 ((inclusionNNtoZZ_eq_natCast M).symm ▸ (mem_checkIdxFinset.1 hμ).2)
   exact ⟨j, Subtype.ext hj⟩
 
-/-- **人手の `Q̌_ε = ∏_{μ=1}^{M_col} R_μ^{(ε(μ))}`**（証明の冒頭）: `Qproj`（`Finset.noncommProd`）は、
-`def_finite_product_of_matrices`（`r → M_col`）の左から掛ける積 `NecSuf.finProdLeft` に等しい。
-人手の `M_col` が Lean の `r + 1`、人手の因子 `R_μ^{(ε(μ))}`（`μ = finIndexToZZ M j`）が `NecSuf.projFactor F.nOp T (checkIdxOfFin j)` である。
-必要十分版 `NecSuf.finProdLeft_eq_noncommProd_image`（`Ising2D/NecSuf/FiniteProductLeftAsNoncommProd.lean`）の特殊化で、
-`𝓜̌` 全体が `checkIdxOfFin` の像であること（全射）で添字集合を付け替える。
-`M_col = r + 1` の形でだけ述べる（人手の `M_col ≥ 2` から従う）。`F : CheckFermiSetup M` の主張へ戻すときは `M = r + 1` に分ける。 -/
+/-- `M_col = 0` では `𝓜̌` は空である（`checkIdxOfFin` が全射で `Fin 0` が空）。 -/
+theorem checkIdx_zero_elim (μ : CheckIdx 0) : False := by
+  obtain ⟨j, _⟩ := checkIdxOfFin_surjective μ
+  exact j.elim0
+
+/-- 人手の `Q̌_ε` の係数 `ε(μ)`（`{0,1}` の元を `ℂ` の元として読んだもの。`ε(μ) = 1` は Lean の `μ ∈ T`）。 -/
+noncomputable def epsC (T : Finset (CheckIdx M)) (μ : CheckIdx M) : ℂ := if μ ∈ T then 1 else 0
+
+theorem epsC_of_mem {T : Finset (CheckIdx M)} {μ : CheckIdx M} (h : μ ∈ T) : epsC T μ = 1 := if_pos h
+
+theorem epsC_of_notMem {T : Finset (CheckIdx M)} {μ : CheckIdx M} (h : μ ∉ T) : epsC T μ = 0 := if_neg h
+
+/-- 人手の `Q̌_ε` の定義の因子 `ε(μ)ň_μ + (1 − ε(μ))(I − ň_μ)`。 -/
+noncomputable def coefFactor (T : Finset (CheckIdx M)) (μ : CheckIdx M) : TensorPow M :=
+  epsC T μ • F.nOp μ + (1 - epsC T μ) • (1 - F.nOp μ)
+
+/-- 本文にブロックの無い補助（同時固有空間への射影 `Q̌_ε` の定義）（`check_joint_eigenspace_decomposition` が使う）: `Q̌_ε := ∏_{μ∈𝓜̌}(ε(μ)ň_μ + (1 − ε(μ))(I − ň_μ))`
+（`def_product_over_check_index_set` で `∏_{μ=1}^{M_col}`、`def_finite_product_of_matrices` の左から掛ける積。人手の `M_col` が Lean の `r + 1`、
+人手の `μ` が `checkIdxOfFin j`）。人手の範囲の外の `M = 0` は空の積として `I` と置く（下流が `M` を限らないため）。 -/
+noncomputable def Qproj : {M : ℕ} → CheckFermiSetup M → Finset (CheckIdx M) → TensorPow M
+  | 0, _, _ => 1
+  | r + 1, F, T => finiteMatrixProduct r (fun j => F.coefFactor T (checkIdxOfFin j))
+
+theorem Qproj_zero (F : CheckFermiSetup 0) (T : Finset (CheckIdx 0)) : F.Qproj T = 1 := rfl
+
+/-- `ε : 𝓜̌ → Bool` の形（人手証明の記法に合わせた版）。 -/
+noncomputable def Qproj' (ε : CheckIdx M → Bool) : TensorPow M :=
+  F.Qproj (Finset.univ.filter fun i => ε i)
+
+/-- 証明の冒頭の `ε(μ) = 1` の場合の 10 行: `ε(μ)ň_μ + (1 − ε(μ))(I − ň_μ) = R_μ^{(ε(μ))}`。 -/
+theorem coefFactor_of_mem {T : Finset (CheckIdx M)} {μ : CheckIdx M} (h : μ ∈ T) :
+    F.coefFactor T μ = F.projFactor T μ :=
+  calc F.coefFactor T μ
+      = epsC T μ • F.nOp μ + (1 - epsC T μ) • (1 - F.nOp μ) := rfl
+    _ = (1 : ℂ) • F.nOp μ + (1 - 1 : ℂ) • (1 - F.nOp μ) := by rw [epsC_of_mem h]
+                                                        -- 場合の仮定 `ε(μ) = 1`
+    _ = (1 : ℂ) • F.nOp μ + (1 + -(1 : ℂ)) • (1 - F.nOp μ) := by rw [complex_sub_eq_add_neg]
+                                                        -- `def_complex_difference`（`z → 1_ℂ`、`w → 1_ℂ`）
+    _ = (1 : ℂ) • F.nOp μ + (1 + (-1 : ℂ) * 1) • (1 - F.nOp μ) := by rw [neg_one_mul]
+                                                        -- `multiply_by_minus_one`（`z → 1_ℂ`）
+    _ = (1 : ℂ) • F.nOp μ + (1 + (-1 : ℂ)) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_mul_one]
+                                                        -- `complex_numbers_form_a_field` の乗法の単位元
+    _ = (1 : ℂ) • F.nOp μ + (0 : ℂ) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_add_neg]
+                                                        -- `complex_numbers_form_a_field` の加法の逆元
+    _ = F.nOp μ + (0 : ℂ) • (1 - F.nOp μ) := by rw [one_smul_tensorPow]
+                                                        -- `scalar_multiple_by_one`（`A → ň_μ`）
+    _ = F.nOp μ + 0 := by rw [zero_smul_tensorPow]      -- `zero_scalar_multiple_is_zero_matrix`（`A → I − ň_μ`）
+    _ = F.nOp μ := matrix_add_zero_matrix_tensorPow _   -- `matrix_plus_zero_matrix`（`X → ň_μ`）
+    _ = F.projFactor T μ := (F.projFactor_of_mem h).symm
+                                                        -- `R_μ^{(1)}` の定義（冒頭）と場合の仮定 `ε(μ) = 1`
+
+/-- 証明の冒頭の `ε(μ) = 0` の場合の 10 行: `ε(μ)ň_μ + (1 − ε(μ))(I − ň_μ) = R_μ^{(ε(μ))}`。 -/
+theorem coefFactor_of_notMem {T : Finset (CheckIdx M)} {μ : CheckIdx M} (h : μ ∉ T) :
+    F.coefFactor T μ = F.projFactor T μ :=
+  calc F.coefFactor T μ
+      = epsC T μ • F.nOp μ + (1 - epsC T μ) • (1 - F.nOp μ) := rfl
+    _ = (0 : ℂ) • F.nOp μ + (1 - 0 : ℂ) • (1 - F.nOp μ) := by rw [epsC_of_notMem h]
+                                                        -- 場合の仮定 `ε(μ) = 0`
+    _ = (0 : ℂ) • F.nOp μ + (1 + -(0 : ℂ)) • (1 - F.nOp μ) := by rw [complex_sub_eq_add_neg]
+                                                        -- `def_complex_difference`（`z → 1_ℂ`、`w → 0_ℂ`）
+    _ = (0 : ℂ) • F.nOp μ + (1 + (-1 : ℂ) * 0) • (1 - F.nOp μ) := by rw [neg_one_mul]
+                                                        -- `multiply_by_minus_one`（`z → 0_ℂ`）
+    _ = (0 : ℂ) • F.nOp μ + (1 + 0 : ℂ) • (1 - F.nOp μ) := by rw [complex_times_zero_is_zero]
+                                                        -- `complex_times_zero_is_zero`（`z → −1_ℂ`）
+    _ = (0 : ℂ) • F.nOp μ + (1 : ℂ) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_add_zero]
+                                                        -- `complex_numbers_form_a_field` の加法の単位元
+    _ = 0 + (1 : ℂ) • (1 - F.nOp μ) := by rw [zero_smul_tensorPow]
+                                                        -- `zero_scalar_multiple_is_zero_matrix`（`A → ň_μ`）
+    _ = 0 + (1 - F.nOp μ) := by rw [one_smul_tensorPow] -- `scalar_multiple_by_one`（`A → I − ň_μ`）
+    _ = 1 - F.nOp μ := zero_matrix_plus_matrix_tensorPow _
+                                                        -- `zero_matrix_plus_matrix`（`X → I − ň_μ`）
+    _ = F.projFactor T μ := (F.projFactor_of_notMem h).symm
+                                                        -- `R_μ^{(0)}` の定義（冒頭）と場合の仮定 `ε(μ) = 0`
+
+/-- **人手の証明の冒頭**の 2 行: `Q̌_ε = ∏_{μ=1}^{M_col}(ε(μ)ň_μ + (1 − ε(μ))(I − ň_μ)) = ∏_{μ=1}^{M_col} R_μ^{(ε(μ))}`
+（以下の鎖の「`Q̌_ε` の定義（冒頭）」）。人手の `M_col` が Lean の `r + 1`、人手の `R_μ^{(ε(μ))}`（`μ = finIndexToZZ M j`）が
+`projFactor T (checkIdxOfFin j)` である。 -/
 theorem Qproj_eq_finProdLeft {r : ℕ} (F : CheckFermiSetup (r + 1)) (T : Finset (CheckIdx (r + 1))) :
-    F.Qproj T = NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) :=
+    F.Qproj T = finiteMatrixProduct r (fun j => F.projFactor T (checkIdxOfFin j)) :=
   calc F.Qproj T
-      = (Finset.univ : Finset (CheckIdx (r + 1))).noncommProd (NecSuf.projFactor F.nOp T)
-          (fun i _ j _ _ => NecSuf.commute_projFactor F.commute_nOp_nOp T T i j) := rfl
-                                                        -- `Qproj`・`NecSuf.projOn` の定義
-    _ = ((Finset.univ : Finset (Fin (r + 1))).image checkIdxOfFin).noncommProd
-          (NecSuf.projFactor F.nOp T)
-          (fun i _ j _ _ => NecSuf.commute_projFactor F.commute_nOp_nOp T T i j) :=
-        Finset.noncommProd_congr (Finset.image_univ_of_surjective checkIdxOfFin_surjective).symm
-          (fun _ _ => rfl) _                            -- `𝓜̌ = {finIndexToZZ M j | j ∈ Fin M_col}`（全射）
-    _ = NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) :=
-        (NecSuf.finProdLeft_eq_noncommProd_image (NecSuf.projFactor F.nOp T)
-          (fun i j => NecSuf.commute_projFactor F.commute_nOp_nOp T T i j) r
-          checkIdxOfFin checkIdxOfFin_injective).symm    -- 必要十分版（単射な添字の写像）
+      = finiteMatrixProduct r (fun j => F.coefFactor T (checkIdxOfFin j)) := rfl
+                                                        -- `Q̌_ε` の定義（主張）
+    _ = finiteMatrixProduct r (fun j => F.projFactor T (checkIdxOfFin j)) := by
+        congr 1; funext j
+        by_cases h : checkIdxOfFin j ∈ T
+        · exact F.coefFactor_of_mem h                    -- 直前の二つの場合を各因子へ同時に適用（`ε(μ) = 1`）
+        · exact F.coefFactor_of_notMem h                 -- 直前の二つの場合を各因子へ同時に適用（`ε(μ) = 0`）
 
 /-! ## 原文 Step 1 の `ε = ε'` の鎖
 
@@ -300,11 +340,11 @@ theorem Qproj_eq_finProdLeft {r : ℕ} (F : CheckFermiSetup (r + 1)) (T : Finset
 /-- **原文 Step 1** の「各因子が Step 0 より冪等」: `R_μ^{(ε(μ))}R_μ^{(ε(μ))} = R_μ^{(ε(μ))}`。
 `ε(μ) = 1` なら Step 0 冒頭の `ň_μň_μ = ň_μ`、`ε(μ) = 0` なら Step 0 の `R_μ^{(0)}R_μ^{(0)} = R_μ^{(0)}`（Step 0 の二つの冪等性）。 -/
 theorem projFactor_mul_self_step0 (T : Finset (CheckIdx M)) (μ : CheckIdx M) :
-    NecSuf.projFactor F.nOp T μ * NecSuf.projFactor F.nOp T μ = NecSuf.projFactor F.nOp T μ := by
+    F.projFactor T μ * F.projFactor T μ = F.projFactor T μ := by
   by_cases hμ : μ ∈ T
-  · rw [NecSuf.projFactor_of_mem hμ]
+  · rw [F.projFactor_of_mem hμ]
     exact F.nOp_mul_nOp_of_sq μ                         -- `ε(μ) = 1`: Step 0 冒頭の `ň_μň_μ = ň_μ`
-  · rw [NecSuf.projFactor_of_notMem hμ]
+  · rw [F.projFactor_of_notMem hμ]
     exact F.one_sub_nOp_mul_self μ                      -- `ε(μ) = 0`: Step 0 の `R_μ^{(0)}R_μ^{(0)} = R_μ^{(0)}`
 
 /-- **原文 Step 1** の `ε = ε'` の鎖の 1〜4 行: `Q̌_ε^2 = Q̌_ε^1Q̌_ε = (Q̌_ε^0Q̌_ε)Q̌_ε = (IQ̌_ε)Q̌_ε = Q̌_εQ̌_ε`。 -/
@@ -322,24 +362,24 @@ theorem Qproj_sq_eq_mul_self_step1 (T : Finset (CheckIdx M)) :
 
 /-- **原文 Step 1** の `ε = ε'` の鎖の 5〜8 行: `Q̌_εQ̌_ε = (∏R_μ^{(ε(μ))})(∏R_μ^{(ε(μ))}) = ∏(R_μ^{(ε(μ))}R_μ^{(ε(μ))}) = ∏R_μ^{(ε(μ))} = Q̌_ε`。
 人手の `M_col` が Lean の `r + 1`（人手の `M_col ≥ 2` を含む。`product_of_two_finite_products_of_matrices` は因子が 1 つ以上の積について述べる）、
-人手の `R_j^{(ε(j))}` が `NecSuf.projFactor F.nOp T (checkIdxOfFin j)` である。 -/
+人手の `R_j^{(ε(j))}` が `F.projFactor T (checkIdxOfFin j)` である。 -/
 theorem Qproj_mul_self_step1 {r : ℕ} (F : CheckFermiSetup (r + 1)) (T : Finset (CheckIdx (r + 1))) :
     F.Qproj T * F.Qproj T = F.Qproj T :=
   calc F.Qproj T * F.Qproj T
-      = NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) := by
+      = finiteMatrixProduct r (fun j => F.projFactor T (checkIdxOfFin j))
+          * finiteMatrixProduct r (fun j => F.projFactor T (checkIdxOfFin j)) := by
         rw [Qproj_eq_finProdLeft F T]                   -- `Q̌_ε` の定義（冒頭）を 2 か所
-    _ = NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)
-          * NecSuf.projFactor F.nOp T (checkIdxOfFin j)) :=
-        finProdLeft_mul_finProdLeft_tensorPow r
-          (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
+    _ = finiteMatrixProduct r (fun j => F.projFactor T (checkIdxOfFin j)
+          * F.projFactor T (checkIdxOfFin j)) :=
+        product_of_two_finite_products_of_matrices_tensorPow r
+          (fun j => F.projFactor T (checkIdxOfFin j))
+          (fun j => F.projFactor T (checkIdxOfFin j))
           (fun i j hji => F.projFactor_mul_comm_step0 (checkIdxOfFin_injective.ne hji.ne) T T)
                                                         -- `product_of_two_finite_products_of_matrices`
                                                         -- （`A_j → R_j^{(ε(j))}`、`B_j → R_j^{(ε(j))}`）。前提は Step 0 の可換性
                                                         -- （`ν → i`、`μ → j`、`e' → ε(i)`、`e → ε(j)`）
-    _ = NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) :=
-        congrArg (NecSuf.finProdLeft r) (funext fun j => F.projFactor_mul_self_step0 T (checkIdxOfFin j))
+    _ = finiteMatrixProduct r (fun j => F.projFactor T (checkIdxOfFin j)) :=
+        congrArg (finiteMatrixProduct r) (funext fun j => F.projFactor_mul_self_step0 T (checkIdxOfFin j))
                                                         -- Step 0 の二つの冪等性を各因子へ同時に適用
     _ = F.Qproj T := (Qproj_eq_finProdLeft F T).symm    -- `Q̌_ε` の定義（冒頭）
 
@@ -351,37 +391,33 @@ theorem Qproj_sq_step1 {r : ℕ} (F : CheckFermiSetup (r + 1)) (T : Finset (Chec
                                                         -- 鎖の 1〜4 行
     _ = F.Qproj T := Qproj_mul_self_step1 F T           -- 鎖の 5〜8 行
 
-/-- **原文 (1) 後半** の必要十分版の特殊化（人手の範囲外の `M_col = 0` でも成り立つ）。 -/
-theorem Qproj_mul_self_of_necSuf (T : Finset (CheckIdx M)) : F.Qproj T * F.Qproj T = F.Qproj T :=
-  NecSuf.projOn_mul_self F.nOp_mul_self _ _
-
 /-- **原文 (1) 後半**: `Q̌_εQ̌_ε = Q̌_ε`（人手の主張 `Q̌_ε^2 = Q̌_ε` は `Qproj_sq_step1`。使う側が積の形で引くので、型は積の形のままにする）。
 人手の範囲 `M_col ≥ 2`（`M = r + 1` に含まれる）では Step 1 の鎖の 5〜8 行 `Qproj_mul_self_step1` で示す。
-`M = 0` は人手の範囲外で、必要十分版の特殊化 `Qproj_mul_self_of_necSuf` で閉じる。 -/
+人手の範囲の外の `M = 0` は `Q̌ = I` なので `II = I`。 -/
 theorem Qproj_mul_self (T : Finset (CheckIdx M)) : F.Qproj T * F.Qproj T = F.Qproj T := by
   match M, F, T with
-  | 0, F, T => exact F.Qproj_mul_self_of_necSuf T
+  | 0, F, T => rw [Qproj_zero, identity_matrix_mul_tensorPow]
   | r + 1, F, T => exact Qproj_mul_self_step1 F T
 
 /-! ## 原文 Step 1 の `ε ≠ ε'` の鎖
 
-人手の `ε(ν) ≠ ε'(ν)` は `¬(ν ∈ T ↔ ν ∈ T')`、`R_ν^{(ε(ν))}` は `NecSuf.projFactor F.nOp T ν`、`R_ν^{(ε'(ν))}` は
-`NecSuf.projFactor F.nOp T' ν` である。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
+人手の `ε(ν) ≠ ε'(ν)` は `¬(ν ∈ T ↔ ν ∈ T')`、`R_ν^{(ε(ν))}` は `F.projFactor T ν`、`R_ν^{(ε'(ν))}` は
+`F.projFactor T' ν` である。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
 
 /-- **原文 Step 1** の場合分けの根拠: `ε(ν) ≠ ε'(ν)` なら `R_ν^{(ε(ν))}R_ν^{(ε'(ν))} = 0`。
 `(ε(ν), ε'(ν)) = (1, 0)` なら Step 0 の `R_μ^{(1)}R_μ^{(0)} = 0`、`(0, 1)` なら `R_μ^{(0)}R_μ^{(1)} = 0`（`μ → ν`）。
 人手の鎖の中では `(T, T') → (T', T)` としても引く（`(ε'(ν), ε(ν))` の場合分け）。 -/
 theorem projFactor_mul_projFactor_eq_zero_step1 {ν : CheckIdx M} {T T' : Finset (CheckIdx M)}
     (hν : ¬(ν ∈ T ↔ ν ∈ T')) :
-    NecSuf.projFactor F.nOp T ν * NecSuf.projFactor F.nOp T' ν = 0 := by
+    F.projFactor T ν * F.projFactor T' ν = 0 := by
   by_cases hT : ν ∈ T
   · have hT' : ν ∉ T' := fun h => hν ⟨fun _ => h, fun _ => hT⟩
-    rw [NecSuf.projFactor_of_mem hT, NecSuf.projFactor_of_notMem hT']
+    rw [F.projFactor_of_mem hT, F.projFactor_of_notMem hT']
     exact F.nOp_mul_one_sub_nOp ν                       -- `(ε(ν), ε'(ν)) = (1, 0)`: Step 0 の `R_μ^{(1)}R_μ^{(0)} = 0`
   · have hT' : ν ∈ T' := by
       by_contra h
       exact hν ⟨fun h' => absurd h' hT, fun h' => absurd h' h⟩
-    rw [NecSuf.projFactor_of_notMem hT, NecSuf.projFactor_of_mem hT']
+    rw [F.projFactor_of_notMem hT, F.projFactor_of_mem hT']
     exact F.one_sub_nOp_mul_nOp ν                       -- `(ε(ν), ε'(ν)) = (0, 1)`: Step 0 の `R_μ^{(0)}R_μ^{(1)} = 0`
 
 /-- **原文 Step 1** の「`R_ν^{(ε(ν))}` は `Q̌_{ε'}` のどの因子 `R_μ^{(ε'(μ))}` とも可換」。
@@ -389,14 +425,14 @@ theorem projFactor_mul_projFactor_eq_zero_step1 {ν : CheckIdx M} {T T' : Finset
 `R_ν^{(ε(ν))}R_ν^{(ε'(ν))} = 0 = R_ν^{(ε'(ν))}R_ν^{(ε(ν))}`。 -/
 theorem projFactor_comm_factor_step1 {ν : CheckIdx M} {T T' : Finset (CheckIdx M)}
     (hν : ¬(ν ∈ T ↔ ν ∈ T')) (μ : CheckIdx M) :
-    NecSuf.projFactor F.nOp T ν * NecSuf.projFactor F.nOp T' μ
-      = NecSuf.projFactor F.nOp T' μ * NecSuf.projFactor F.nOp T ν := by
+    F.projFactor T ν * F.projFactor T' μ
+      = F.projFactor T' μ * F.projFactor T ν := by
   by_cases hμ : μ = ν
   · subst hμ
-    calc NecSuf.projFactor F.nOp T μ * NecSuf.projFactor F.nOp T' μ
+    calc F.projFactor T μ * F.projFactor T' μ
         = 0 := F.projFactor_mul_projFactor_eq_zero_step1 hν
                                                         -- `(ε(ν), ε'(ν))` の場合分けで Step 0 の積が零
-      _ = NecSuf.projFactor F.nOp T' μ * NecSuf.projFactor F.nOp T μ :=
+      _ = F.projFactor T' μ * F.projFactor T μ :=
           (F.projFactor_mul_projFactor_eq_zero_step1 (fun h => hν h.symm)).symm
                                                         -- `(ε'(ν), ε(ν))` の場合分けで Step 0 の積が零（`(1,0)` なら `R_μ^{(0)}R_μ^{(1)} = 0`、
                                                         -- `(0,1)` なら `R_μ^{(1)}R_μ^{(0)} = 0`）を右辺から左辺へ
@@ -404,88 +440,83 @@ theorem projFactor_comm_factor_step1 {ν : CheckIdx M} {T T' : Finset (CheckIdx 
 
 /-- **原文 Step 1** の `ε ≠ ε'` の鎖（10 行）: `ε(ν) ≠ ε'(ν)` なら `Q̌_εQ̌_{ε'} = 0`。
 人手の `M_col` が Lean の `r + 2`（人手の `M_col ≥ 2`。`moving_one_factor_of_finite_product_to_the_end` は因子が 2 つ以上の積について述べる）、
-人手の `ν ∈ 𝓜̌` が `checkIdxOfFin ν`（`ν : Fin (r + 2)`）、人手の `R_j^{(ε(j))}` が `NecSuf.projFactor F.nOp T (checkIdxOfFin j)` である。
+人手の `ν ∈ 𝓜̌` が `checkIdxOfFin ν`（`ν : Fin (r + 2)`）、人手の `R_j^{(ε(j))}` が `F.projFactor T (checkIdxOfFin j)` である。
 `mat_mult_associative` の行は、`Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を 1 回ずつ使う。 -/
 theorem Qproj_mul_Qproj_of_ne_step1 {r : ℕ} (F : CheckFermiSetup (r + 2)) {T T' : Finset (CheckIdx (r + 2))}
     (ν : Fin (r + 2)) (hν : ¬(checkIdxOfFin ν ∈ T ↔ checkIdxOfFin ν ∈ T')) :
     F.Qproj T * F.Qproj T' = 0 :=
   have hstep0 : ∀ (S : Finset (CheckIdx (r + 2))) (j : Fin (r + 2)), ν < j →
-      NecSuf.projFactor F.nOp S (checkIdxOfFin ν) * NecSuf.projFactor F.nOp S (checkIdxOfFin j)
-        = NecSuf.projFactor F.nOp S (checkIdxOfFin j) * NecSuf.projFactor F.nOp S (checkIdxOfFin ν) :=
+      F.projFactor S (checkIdxOfFin ν) * F.projFactor S (checkIdxOfFin j)
+        = F.projFactor S (checkIdxOfFin j) * F.projFactor S (checkIdxOfFin ν) :=
     fun S j hj => F.projFactor_mul_comm_step0 (checkIdxOfFin_injective.ne hj.ne') S S
   calc F.Qproj T * F.Qproj T'
-      = NecSuf.finProdLeft (r + 1) (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) * F.Qproj T' := by
+      = finiteMatrixProduct (r + 1) (fun j => F.projFactor T (checkIdxOfFin j)) * F.Qproj T' := by
         rw [Qproj_eq_finProdLeft F T]                   -- `Q̌_ε` の定義（冒頭）
-    _ = (NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * NecSuf.projFactor F.nOp T (checkIdxOfFin ν)) * F.Qproj T' := by
-        rw [finProdLeft_eq_omitting_mul_tensorPow r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
+    _ = (finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * F.projFactor T (checkIdxOfFin ν)) * F.Qproj T' := by
+        rw [moving_one_factor_of_finite_product_to_the_end_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
           (hstep0 T)]
                                                         -- `moving_one_factor_of_finite_product_to_the_end`（`A_j → R_j^{(ε(j))}`）。
                                                         -- 前提は Step 0 の可換性（`μ → j`、`e' → ε(ν)`、`e → ε(j)`）
-    _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * (NecSuf.projFactor F.nOp T (checkIdxOfFin ν) * F.Qproj T') := by
+    _ = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * (F.projFactor T (checkIdxOfFin ν) * F.Qproj T') := by
         rw [mat_mult_associative_tensorPow]
                                                         -- `mat_mult_associative`
-    _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * (NecSuf.projFactor F.nOp T (checkIdxOfFin ν)
-              * NecSuf.finProdLeft (r + 1) (fun j => NecSuf.projFactor F.nOp T' (checkIdxOfFin j))) := by
+    _ = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * (F.projFactor T (checkIdxOfFin ν)
+              * finiteMatrixProduct (r + 1) (fun j => F.projFactor T' (checkIdxOfFin j))) := by
         rw [Qproj_eq_finProdLeft F T']                  -- `Q̌_{ε'}` の定義（冒頭）
-    _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * (NecSuf.finProdLeft (r + 1) (fun j => NecSuf.projFactor F.nOp T' (checkIdxOfFin j))
-              * NecSuf.projFactor F.nOp T (checkIdxOfFin ν)) := by
-        rw [commute_finProdLeft_tensorPow (r + 1) (NecSuf.projFactor F.nOp T (checkIdxOfFin ν))
-          (fun j => NecSuf.projFactor F.nOp T' (checkIdxOfFin j))
+    _ = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * (finiteMatrixProduct (r + 1) (fun j => F.projFactor T' (checkIdxOfFin j))
+              * F.projFactor T (checkIdxOfFin ν)) := by
+        rw [matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow (r + 1) (F.projFactor T (checkIdxOfFin ν))
+          (fun j => F.projFactor T' (checkIdxOfFin j))
           (fun j => F.projFactor_comm_factor_step1 hν (checkIdxOfFin j))]
                                                         -- `matrix_commuting_with_each_factor_commutes_with_finite_product`
                                                         -- （`X → R_ν^{(ε(ν))}`、`A_j → R_j^{(ε'(j))}`）。前提は直前の可換性
-    _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * ((NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T' (checkIdxOfFin j))
-              * NecSuf.projFactor F.nOp T' (checkIdxOfFin ν)) * NecSuf.projFactor F.nOp T (checkIdxOfFin ν)) := by
-        rw [finProdLeft_eq_omitting_mul_tensorPow r ν (fun j => NecSuf.projFactor F.nOp T' (checkIdxOfFin j))
+    _ = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * ((finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T' (checkIdxOfFin j))
+              * F.projFactor T' (checkIdxOfFin ν)) * F.projFactor T (checkIdxOfFin ν)) := by
+        rw [moving_one_factor_of_finite_product_to_the_end_tensorPow r ν (fun j => F.projFactor T' (checkIdxOfFin j))
           (hstep0 T')]
                                                         -- `moving_one_factor_of_finite_product_to_the_end`（`A_j → R_j^{(ε'(j))}`）。
                                                         -- 前提は Step 0 の可換性（`μ → j`、`e' → ε'(ν)`、`e → ε'(j)`）
-    _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * (NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T' (checkIdxOfFin j))
-              * (NecSuf.projFactor F.nOp T' (checkIdxOfFin ν) * NecSuf.projFactor F.nOp T (checkIdxOfFin ν))) := by
+    _ = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * (finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T' (checkIdxOfFin j))
+              * (F.projFactor T' (checkIdxOfFin ν) * F.projFactor T (checkIdxOfFin ν))) := by
         rw [mat_mult_associative_tensorPow]                           -- `mat_mult_associative`
-    _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * (NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T' (checkIdxOfFin j)) * 0) := by
+    _ = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * (finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T' (checkIdxOfFin j)) * 0) := by
         rw [F.projFactor_mul_projFactor_eq_zero_step1 (fun h => hν h.symm)]
                                                         -- `(ε'(ν), ε(ν))` の場合分けで Step 0 の積が零（`μ → ν`）
-    _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) * 0 := by
-        rw [matrix_mul_zero_matrix_tensorPow]           -- `zero_matrix_is_right_zero_of_mat_mult`
-    _ = 0 := matrix_mul_zero_matrix_tensorPow _         -- `zero_matrix_is_right_zero_of_mat_mult`
-
-/-- **原文 (1) 前半** の必要十分版の特殊化（人手の範囲外の `M_col ≤ 1` でも成り立つ）。 -/
-theorem Qproj_mul_Qproj_of_ne_of_necSuf {T T' : Finset (CheckIdx M)} (h : T ≠ T') :
-    F.Qproj T * F.Qproj T' = 0 := by
-  obtain ⟨ν, hν⟩ : ∃ ν : CheckIdx M, ¬(ν ∈ T ↔ ν ∈ T') := by
-    by_contra hc
-    push_neg at hc
-    exact h (Finset.ext fun ν => hc ν)
-  exact NecSuf.projOn_mul_projOn_of_ne F.nOp_mul_self (Finset.mem_univ ν) hν
+    _ = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j)) * 0 := by
+        rw [zero_matrix_is_right_zero_tensorPow]           -- `zero_matrix_is_right_zero_of_mat_mult`
+    _ = 0 := zero_matrix_is_right_zero_tensorPow _         -- `zero_matrix_is_right_zero_of_mat_mult`
 
 /-- **原文 (1) 前半**: `ε ≠ ε'` なら `Q̌_ε Q̌_{ε'} = 0`。
 人手の冒頭「`ε ≠ ε'` なら、ある `ν ∈ 𝓜̌` で `ε(ν) ≠ ε'(ν)`」の後、人手の範囲 `M_col ≥ 2`（`M = r + 2`）では
-Step 1 の鎖 `Qproj_mul_Qproj_of_ne_step1` で示す。`M = 0, 1` は人手の範囲外で、必要十分版の特殊化
-`Qproj_mul_Qproj_of_ne_of_necSuf` で閉じる。 -/
+Step 1 の鎖 `Qproj_mul_Qproj_of_ne_step1` で示す。人手の範囲の外の `M = 0` は `𝓜̌` が空なので `T ≠ T'` が起きず、
+`M = 1` は `Q̌_ε = R_1^{(ε(1))}` なので `R_ν^{(ε(ν))}R_ν^{(ε'(ν))} = 0`（`projFactor_mul_projFactor_eq_zero_step1`）そのものである。 -/
 theorem Qproj_mul_Qproj_of_ne {T T' : Finset (CheckIdx M)} (h : T ≠ T') :
     F.Qproj T * F.Qproj T' = 0 := by
-  match M, F, T, T', h with
-  | 0, F, _, _, h => exact F.Qproj_mul_Qproj_of_ne_of_necSuf h
-  | 1, F, _, _, h => exact F.Qproj_mul_Qproj_of_ne_of_necSuf h
-  | r + 2, F, T, T', h =>
-    obtain ⟨μ, hμ⟩ : ∃ μ : CheckIdx (r + 2), ¬(μ ∈ T ↔ μ ∈ T') := by
-      by_contra hc
-      push_neg at hc
-      exact h (Finset.ext fun μ => hc μ)               -- `ε ≠ ε'` なら、ある `ν` で `ε(ν) ≠ ε'(ν)`
+  obtain ⟨μ, hμ⟩ : ∃ μ : CheckIdx M, ¬(μ ∈ T ↔ μ ∈ T') := by
+    by_contra hc
+    push_neg at hc
+    exact h (Finset.ext fun μ => hc μ)                 -- `ε ≠ ε'` なら、ある `ν` で `ε(ν) ≠ ε'(ν)`
+  match M, F, T, T', μ, hμ with
+  | 0, _, _, _, μ, _ => exact (checkIdx_zero_elim μ).elim
+  | 1, F, T, T', μ, hμ =>
+    obtain ⟨j, rfl⟩ := checkIdxOfFin_surjective μ      -- 人手の `ν = finIndexToZZ M j`
+    obtain rfl : j = 0 := Subsingleton.elim _ _
+    rw [Qproj_eq_finProdLeft F T, Qproj_eq_finProdLeft F T', finiteMatrixProduct_zero, finiteMatrixProduct_zero]
+    exact F.projFactor_mul_projFactor_eq_zero_step1 hμ
+  | r + 2, F, T, T', μ, hμ =>
     obtain ⟨ν, rfl⟩ := checkIdxOfFin_surjective μ      -- 人手の `ν = finIndexToZZ M j`
     exact Qproj_mul_Qproj_of_ne_step1 F ν hμ
 
 /-! ## 原文 Step 2（(2) の証明）
 
-人手の和 `Σ_{ε∈{0,1}^𝓜̌}` は `def_sum_over_binary_words`（Lean の `NecSuf.binWordSum`）で、語 `ε` の成分 `ε(finIndexToZZ M j)` が Lean の `ε j : Fin 2` である。
+人手の和 `Σ_{ε∈{0,1}^𝓜̌}` は `def_sum_over_binary_words`（Lean の `binaryWordMatrixSum_tensorPow`）で、語 `ε` の成分 `ε(finIndexToZZ M j)` が Lean の `ε j : Fin 2` である。
 Lean の `Qproj` は `𝓜̌` の部分集合 `T`（`ε(μ) = 1` となる `μ` の集合）で添字付けるので、語 `ε` を部分集合 `finsetOfBinWord ε` へ送る。
 人手の `R_μ^{(e)}`（`R_μ^{(1)} := ň_μ`、`R_μ^{(0)} := I - ň_μ`）は `rFactor μ e` である。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
 
@@ -517,12 +548,12 @@ theorem finsetOfBinWord_bijective : Function.Bijective (finsetOfBinWord (M := M)
     rw [checkIdxOfFin_mem_finsetOfBinWord]
     by_cases hj : checkIdxOfFin j ∈ T <;> simp [hj]
 
-/-- `Q̌_ε` の因子 `R_μ^{(ε(μ))}`（`μ = finIndexToZZ M j`）: Lean の `NecSuf.projFactor F.nOp (finsetOfBinWord ε) (checkIdxOfFin j)` は `rFactor (checkIdxOfFin j) (ε j)` である。 -/
+/-- `Q̌_ε` の因子 `R_μ^{(ε(μ))}`（`μ = finIndexToZZ M j`）: Lean の `F.projFactor (finsetOfBinWord ε) (checkIdxOfFin j)` は `rFactor (checkIdxOfFin j) (ε j)` である。 -/
 theorem projFactor_finsetOfBinWord (ε : Fin M → Fin 2) (j : Fin M) :
-    NecSuf.projFactor F.nOp (finsetOfBinWord ε) (checkIdxOfFin j) = F.rFactor (checkIdxOfFin j) (ε j) := by
+    F.projFactor (finsetOfBinWord ε) (checkIdxOfFin j) = F.rFactor (checkIdxOfFin j) (ε j) := by
   by_cases h : ε j = 1
-  · rw [NecSuf.projFactor_of_mem ((checkIdxOfFin_mem_finsetOfBinWord ε j).2 h), rFactor, if_pos h]
-  · rw [NecSuf.projFactor_of_notMem (fun hm => h ((checkIdxOfFin_mem_finsetOfBinWord ε j).1 hm)), rFactor, if_neg h]
+  · rw [F.projFactor_of_mem ((checkIdxOfFin_mem_finsetOfBinWord ε j).2 h), rFactor, if_pos h]
+  · rw [F.projFactor_of_notMem (fun hm => h ((checkIdxOfFin_mem_finsetOfBinWord ε j).1 hm)), rFactor, if_neg h]
 
 /-! ## 原文の証明の冒頭: `Q̌_ε` を左から掛ける積で書く
 
@@ -531,16 +562,15 @@ theorem projFactor_finsetOfBinWord (ε : Fin M → Fin 2) (j : Fin M) :
 人手の写像 `ε : 𝓜̌ → {0,1}` は Lean の語 `ε : Fin M → Fin 2`（`ε(finIndexToZZ M j) = ε j`）で、`Qproj` の添字は `finsetOfBinWord ε` である。 -/
 
 /-- **原文の証明の冒頭**の 2 行の鎖 `Q̌_ε = ∏_{μ∈𝓜̌} R_μ^{(ε(μ))} = ∏_{μ=1}^{M_col} R_μ^{(ε(μ))}`（人手の `M_col` が Lean の `r + 1`）。
-以下の鎖の「`Q̌_ε` の定義（冒頭）」はこの等式である。Lean の `Qproj` は `𝓜̌` 全体の上の `Finset.noncommProd` で、人手の
-`∏_{μ∈𝓜̌}`（`def_check_Q_epsilon`）を左から掛ける積へ開く 2 行を `Qproj_eq_finProdLeft` の 1 段で運ぶ。2 段目は、Lean の因子
-`NecSuf.projFactor`（`ν ∈ T` なら `ň_ν`、そうでなければ `I − ň_ν`）を人手の `R_μ^{(ε(μ))}`（`rFactor`）へ書き換える段で、人手の行ではない。 -/
+冒頭の 2 行を `Qproj_eq_finProdLeft` の 1 段で運ぶ。2 段目は、Lean の因子
+`projFactor`（`ν ∈ T` なら `ň_ν`、そうでなければ `I − ň_ν`）を語の添字の `R_μ^{(ε(μ))}`（`rFactor`）へ書き換える段で、人手の行ではない。 -/
 theorem Qproj_eq_finProdLeft_rFactor {r : ℕ} (F : CheckFermiSetup (r + 1)) (ε : Fin (r + 1) → Fin 2) :
-    F.Qproj (finsetOfBinWord ε) = NecSuf.finProdLeft r (fun j => F.rFactor (checkIdxOfFin j) (ε j)) :=
+    F.Qproj (finsetOfBinWord ε) = finiteMatrixProduct r (fun j => F.rFactor (checkIdxOfFin j) (ε j)) :=
   calc F.Qproj (finsetOfBinWord ε)
-      = NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp (finsetOfBinWord ε) (checkIdxOfFin j)) :=
+      = finiteMatrixProduct r (fun j => F.projFactor (finsetOfBinWord ε) (checkIdxOfFin j)) :=
         Qproj_eq_finProdLeft F _                        -- `def_check_Q_epsilon`、続けて `def_product_over_check_index_set`
-    _ = NecSuf.finProdLeft r (fun j => F.rFactor (checkIdxOfFin j) (ε j)) :=
-        congrArg (NecSuf.finProdLeft r) (funext fun j => F.projFactor_finsetOfBinWord ε j)
+    _ = finiteMatrixProduct r (fun j => F.rFactor (checkIdxOfFin j) (ε j)) :=
+        congrArg (finiteMatrixProduct r) (funext fun j => F.projFactor_finsetOfBinWord ε j)
                                                         -- Lean の因子を `R_μ^{(ε(μ))}` へ書き換える（人手の行ではない）
 
 /-- **原文 Step 0** の和が単位行列であること（`R_μ^{(1)} + R_μ^{(0)} = I`）の 2 行の鎖を、定義の行まで含めて `rFactor` で書いたもの
@@ -552,99 +582,120 @@ theorem rFactor_one_add_rFactor_zero (μ : CheckIdx M) : F.rFactor μ 1 + F.rFac
 
 /-- **原文 Step 2** の鎖（4 行）: `Σ_ε Q̌_ε = Σ_ε ∏R_μ^{(ε(μ))} = ∏(R_μ^{(1)} + R_μ^{(0)}) = ∏I = I`。
 人手の `M_col` が Lean の `r + 1`（人手の `M_col ≥ 2` を含む。`expansion_of_finite_product_of_two_term_sums` は因子が 1 つ以上の積について述べる）、
-人手の和 `Σ_{ε∈{0,1}^𝓜̌}` が `NecSuf.binWordSum r`（`def_sum_over_binary_words`。`TensorPow M` の和は `NecSuf.binWordSum`）である。 -/
+人手の和 `Σ_{ε∈{0,1}^𝓜̌}` が `binaryWordMatrixSum_tensorPow r`（`def_sum_over_binary_words`）である。 -/
 theorem sum_Qproj_step2 {r : ℕ} (F : CheckFermiSetup (r + 1)) :
-    NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfBinWord ε)) = 1 :=
-  calc NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfBinWord ε))
-      = NecSuf.binWordSum r (fun ε => NecSuf.finProdLeft r (fun j => F.rFactor (checkIdxOfFin j) (ε j))) := by
+    binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfBinWord ε)) = 1 :=
+  calc binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfBinWord ε))
+      = binaryWordMatrixSum_tensorPow r (fun ε => finiteMatrixProduct r (fun j => F.rFactor (checkIdxOfFin j) (ε j))) := by
         congr 1; funext ε
         exact Qproj_eq_finProdLeft_rFactor F ε          -- `Q̌_ε` の定義（冒頭）
-    _ = NecSuf.finProdLeft r (fun j => F.rFactor (checkIdxOfFin j) 1 + F.rFactor (checkIdxOfFin j) 0) :=
-        (expansion_of_finite_product_of_two_term_sums_tensorPow r (fun j e => F.rFactor (checkIdxOfFin j) e)).symm
+    _ = finiteMatrixProduct r (fun j => F.rFactor (checkIdxOfFin j) 1 + F.rFactor (checkIdxOfFin j) 0) :=
+        (tensorPow_expansion_of_finite_product_of_two_term_sums r (fun j e => F.rFactor (checkIdxOfFin j) e)).symm
                                                         -- `expansion_of_finite_product_of_two_term_sums`
                                                         -- （`n → 2^{M_col}`、`r → M_col`、`A_j^{(e)} → R_j^{(e)}`）を右辺から左辺へ
                                                         -- （人手の `R_μ^{(e)}`（`μ = finIndexToZZ M j`）が `rFactor (checkIdxOfFin j) e`）
-    _ = NecSuf.finProdLeft r (fun _ => (1 : TensorPow (r + 1))) :=
-        congrArg (NecSuf.finProdLeft r) (funext fun j => F.rFactor_one_add_rFactor_zero (checkIdxOfFin j))
+    _ = finiteMatrixProduct r (fun _ => (1 : TensorPow (r + 1))) :=
+        congrArg (finiteMatrixProduct r) (funext fun j => F.rFactor_one_add_rFactor_zero (checkIdxOfFin j))
                                                         -- Step 0 の和が単位行列であることを各因子へ同時に適用
-    _ = 1 := finite_product_of_identity_matrices_tensorPow r
+    _ = 1 := tensorPow_finite_product_of_identity_matrices r
                                                         -- `finite_product_of_identity_matrices`（`r → M_col`）
 
-/-- Lean の `sum_Qproj` の和（`𝓜̌` の部分集合の上の `Finset.sum`）は、人手の和 `Σ_{ε∈{0,1}^𝓜̌}`（`NecSuf.binWordSum`）に等しい。
+/-- `{0,1}^{r+1}` の上の和 `binaryWordMatrixSum_tensorPow` は、語の上の `Finset.sum` に等しい（Lean だけの読み替え。下流の主張の和は
+`Finset.sum` で述べてある）。 -/
+theorem binaryWordMatrixSum_tensorPow_eq_sum :
+    ∀ (r : ℕ) (B : (Fin (r + 1) → Fin 2) → TensorPow M), binaryWordMatrixSum_tensorPow r B = ∑ ε, B ε
+  | 0, B => by
+    rw [binaryWordMatrixSum_zero_tensorPow, add_comm,
+      ← Fin.sum_univ_two (fun e => B (fun _ => e))]
+    exact Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin 2)).symm _ _ (fun _ => rfl)
+  | r + 1, B => by
+    rw [binaryWordMatrixSum_succ_tensorPow, binaryWordMatrixSum_tensorPow_eq_sum r]
+    calc ∑ ε' : Fin (r + 1) → Fin 2,
+          (B (Fin.snoc (α := fun _ => Fin 2) ε' 1) + B (Fin.snoc (α := fun _ => Fin 2) ε' 0))
+        = ∑ ε' : Fin (r + 1) → Fin 2, ∑ e : Fin 2, B (Fin.snoc (α := fun _ => Fin 2) ε' e) := by
+          refine Finset.sum_congr rfl (fun ε' _ => ?_)
+          rw [Fin.sum_univ_two, add_comm]
+      _ = ∑ p : (Fin (r + 1) → Fin 2) × Fin 2, B (Fin.snoc (α := fun _ => Fin 2) p.1 p.2) :=
+          (Fintype.sum_prod_type (fun p : (Fin (r + 1) → Fin 2) × Fin 2 =>
+            B (Fin.snoc (α := fun _ => Fin 2) p.1 p.2))).symm
+      _ = ∑ ε : Fin (r + 2) → Fin 2, B ε :=
+          Fintype.sum_equiv ((Equiv.prodComm _ _).trans (Fin.snocEquiv (fun _ => Fin 2))) _ _ (fun _ => rfl)
+
+/-- Lean の `sum_Qproj` の和（`𝓜̌` の部分集合の上の `Finset.sum`）は、人手の和 `Σ_{ε∈{0,1}^𝓜̌}`（`binaryWordMatrixSum_tensorPow`）に等しい。
 人手の証明の行ではなく、Lean の二つの和をつなぐ等式である。語から部分集合への全単射 `finsetOfBinWord` で添字を付け替え、
-必要十分版 `NecSuf.binWordSum_eq_sum`（`Ising2D/NecSuf/BinaryWordSumAsFinsetSum.lean`）の特殊化で二つの和をつなぐ。 -/
+`binaryWordMatrixSum_tensorPow_eq_sum` で二つの和をつなぐ。 -/
 theorem sum_Qproj_eq_binWordSum {r : ℕ} (F : CheckFermiSetup (r + 1)) :
-    ∑ T : Finset (CheckIdx (r + 1)), F.Qproj T = NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfBinWord ε)) :=
+    ∑ T : Finset (CheckIdx (r + 1)), F.Qproj T = binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfBinWord ε)) :=
   calc ∑ T : Finset (CheckIdx (r + 1)), F.Qproj T
       = ∑ ε : Fin (r + 1) → Fin 2, F.Qproj (finsetOfBinWord ε) :=
         (Fintype.sum_bijective finsetOfBinWord finsetOfBinWord_bijective _ _ (fun _ => rfl)).symm
                                                         -- 語から部分集合への全単射で添字を付け替える
-    _ = NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfBinWord ε)) := (NecSuf.binWordSum_eq_sum r _).symm
-                                                        -- 必要十分版（加法についての可換モノイド）
-
-/-- **原文 (2)** の必要十分版の特殊化（人手の範囲外の `M_col = 0` でも成り立つ）。 -/
-theorem sum_Qproj_of_necSuf : ∑ T : Finset (CheckIdx M), F.Qproj T = 1 := by
-  have := NecSuf.sum_projOn (n := F.nOp) (hn := F.commute_nOp_nOp) Finset.univ
-  rwa [Finset.powerset_univ] at this
+    _ = binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfBinWord ε)) :=
+        (binaryWordMatrixSum_tensorPow_eq_sum r _).symm
 
 /-- **原文 (2)**: `∑_ε Q̌_ε = I`。
 人手の範囲 `M_col ≥ 2`（`M = r + 1` に含まれる）では、和を人手の `Σ_{ε∈{0,1}^𝓜̌}` へ付け替えて Step 2 の鎖 `sum_Qproj_step2` で示す。
-`M = 0` は人手の範囲外で、必要十分版の特殊化 `sum_Qproj_of_necSuf` で閉じる。 -/
+人手の範囲の外の `M = 0` は `𝓜̌` が空なので、和は `Q̌_∅ = I` の 1 項である。 -/
 theorem sum_Qproj : ∑ T : Finset (CheckIdx M), F.Qproj T = 1 := by
   match M, F with
-  | 0, F => exact F.sum_Qproj_of_necSuf
+  | 0, F =>
+    have huniv : (Finset.univ : Finset (Finset (CheckIdx 0))) = {∅} := by
+      ext T
+      simp only [Finset.mem_univ, Finset.mem_singleton, true_iff]
+      exact Finset.eq_empty_of_forall_notMem fun μ _ => checkIdx_zero_elim μ
+    rw [huniv, Finset.sum_singleton, Qproj_zero]
   | r + 1, F =>
     calc ∑ T : Finset (CheckIdx (r + 1)), F.Qproj T
-        = NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfBinWord ε)) := sum_Qproj_eq_binWordSum F
+        = binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfBinWord ε)) := sum_Qproj_eq_binWordSum F
                                                         -- Lean の和を人手の和へ付け替える
       _ = 1 := sum_Qproj_step2 F                        -- Step 2 の鎖
 
 /-! ## 原文 Step 3（(3) の証明）
 
-人手の `ν ∈ 𝓜̌` を固定する。人手の `R_μ^{(ε(μ))}` は `NecSuf.projFactor F.nOp T μ`、`ε(ν)` は `if ν ∈ T then (1 : ℂ) else 0` である。
+人手の `ν ∈ 𝓜̌` を固定する。人手の `R_μ^{(ε(μ))}` は `F.projFactor T μ`、`ε(ν)` は `if ν ∈ T then (1 : ℂ) else 0` である。
 人手の「最初の三つの場合」（`ň_ν R_μ^{(ε(μ))} = R_μ^{(ε(μ))} ň_ν`）を `nOp_mul_projFactor_comm_step3`、「直前の二つの場合」
 （`ň_ν R_ν^{(ε(ν))} = ε(ν) R_ν^{(ε(ν))}`）を `nOp_mul_projFactor_step3`、主張の左辺から始める 9 行の鎖を `nOp_mul_Qproj_step3`、
 右から掛けた側の 4 行の鎖を `Qproj_mul_nOp_step3` に置く。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
 
 /-- **原文 Step 3** の最初の三つの場合: `ň_ν R_μ^{(ε(μ))} = R_μ^{(ε(μ))} ň_ν`（`μ ∈ 𝓜̌`）。
 `μ ≠ ν` の場合の人手の `R_ν^{(1)}` は、Step 0 の可換性 `projFactor_mul_comm_step0` の `e'` を `ν ∈ T'` で表すので、
-`T' → 𝓜̌` 全体（`ν ∈ 𝓜̌`、すなわち `e' → 1`）の `NecSuf.projFactor F.nOp Finset.univ ν` と書く。
+`T' → 𝓜̌` 全体（`ν ∈ 𝓜̌`、すなわち `e' → 1`）の `F.projFactor Finset.univ ν` と書く。
 `μ = ν` の二つの場合は、人手が場合を分ける段落で `R_ν^{(ε(ν))}` を `R_ν^{(1)}`（`R_ν^{(0)}`）にしてから鎖を始めるので、
 Lean の 1 段目と最後の段はその置き換えと定義の行を合わせて運ぶ。 -/
 theorem nOp_mul_projFactor_comm_step3 (ν μ : CheckIdx M) (T : Finset (CheckIdx M)) :
-    F.nOp ν * NecSuf.projFactor F.nOp T μ = NecSuf.projFactor F.nOp T μ * F.nOp ν := by
+    F.nOp ν * F.projFactor T μ = F.projFactor T μ * F.nOp ν := by
   by_cases hμν : μ = ν
   · subst hμν
     by_cases hμ : μ ∈ T
-    · calc F.nOp μ * NecSuf.projFactor F.nOp T μ        -- `μ = ν` で `ε(ν) = 1`
-          = F.nOp μ * F.nOp μ := by rw [NecSuf.projFactor_of_mem hμ]
+    · calc F.nOp μ * F.projFactor T μ        -- `μ = ν` で `ε(ν) = 1`
+          = F.nOp μ * F.nOp μ := by rw [F.projFactor_of_mem hμ]
                                                         -- 場合の仮定で `R_ν^{(ε(ν))} = R_ν^{(1)}`、続けて `R_ν^{(1)}` の定義（冒頭）
-        _ = NecSuf.projFactor F.nOp T μ * F.nOp μ := by rw [NecSuf.projFactor_of_mem hμ]
+        _ = F.projFactor T μ * F.nOp μ := by rw [F.projFactor_of_mem hμ]
                                                         -- `R_ν^{(1)}` の定義（冒頭）、続けて場合の仮定で `R_ν^{(ε(ν))} = R_ν^{(1)}` を右辺から左辺へ
-    · calc F.nOp μ * NecSuf.projFactor F.nOp T μ        -- `μ = ν` で `ε(ν) = 0`
-          = F.nOp μ * (1 - F.nOp μ) := by rw [NecSuf.projFactor_of_notMem hμ]
+    · calc F.nOp μ * F.projFactor T μ        -- `μ = ν` で `ε(ν) = 0`
+          = F.nOp μ * (1 - F.nOp μ) := by rw [F.projFactor_of_notMem hμ]
                                                         -- 場合の仮定で `R_ν^{(ε(ν))} = R_ν^{(0)}`、続けて `R_ν^{(1)}` の定義（冒頭。Lean の `R_ν^{(0)}` は `1 - F.nOp ν` と書く）
         _ = 0 := F.nOp_mul_one_sub_nOp μ                -- Step 0 の `R_μ^{(1)}R_μ^{(0)} = 0`（`μ → ν`）
         _ = (1 - F.nOp μ) * F.nOp μ := (F.one_sub_nOp_mul_nOp μ).symm
                                                         -- Step 0 の `R_μ^{(0)}R_μ^{(1)} = 0`（`μ → ν`）を右辺から左辺へ
-        _ = NecSuf.projFactor F.nOp T μ * F.nOp μ := by rw [NecSuf.projFactor_of_notMem hμ]
+        _ = F.projFactor T μ * F.nOp μ := by rw [F.projFactor_of_notMem hμ]
                                                         -- `R_ν^{(1)}` の定義（冒頭）、続けて場合の仮定で `R_ν^{(ε(ν))} = R_ν^{(0)}` を右辺から左辺へ
-  · calc F.nOp ν * NecSuf.projFactor F.nOp T μ          -- `μ ≠ ν`
-        = NecSuf.projFactor F.nOp Finset.univ ν * NecSuf.projFactor F.nOp T μ := by
-          rw [NecSuf.projFactor_of_mem (Finset.mem_univ ν)]
+  · calc F.nOp ν * F.projFactor T μ          -- `μ ≠ ν`
+        = F.projFactor Finset.univ ν * F.projFactor T μ := by
+          rw [F.projFactor_of_mem (Finset.mem_univ ν)]
                                                         -- `R_ν^{(1)}` の定義（冒頭）
-      _ = NecSuf.projFactor F.nOp T μ * NecSuf.projFactor F.nOp Finset.univ ν :=
+      _ = F.projFactor T μ * F.projFactor Finset.univ ν :=
           F.projFactor_mul_comm_step0 hμν T Finset.univ -- Step 0 の可換性（`e' → 1`、`e → ε(μ)`）
-      _ = NecSuf.projFactor F.nOp T μ * F.nOp ν := by
-          rw [NecSuf.projFactor_of_mem (Finset.mem_univ ν)]
+      _ = F.projFactor T μ * F.nOp ν := by
+          rw [F.projFactor_of_mem (Finset.mem_univ ν)]
                                                         -- `R_ν^{(1)}` の定義（冒頭）
 
 /-- `ň_ν R_ν^{(ε(ν))}` を Lean の他の章が使う係数の形 `(if ν ∈ T then 1 else 0) • R_ν^{(ε(ν))}` にまとめたもの。
 人手の行ではない（人手の Step 3 は `ň_ν R_ν^{(1)} = R_ν^{(1)}`（`nOp_mul_projFactor_of_mem`）と `ň_ν R_ν^{(0)} = 0`
 （`nOp_mul_projFactor_of_not_mem`）の二つの鎖を、`ε(ν)` の場合分けのまま使う）。 -/
 theorem nOp_mul_projFactor_step3 (ν : CheckIdx M) (T : Finset (CheckIdx M)) :
-    F.nOp ν * NecSuf.projFactor F.nOp T ν
-      = (if ν ∈ T then (1 : ℂ) else 0) • NecSuf.projFactor F.nOp T ν := by
+    F.nOp ν * F.projFactor T ν
+      = (if ν ∈ T then (1 : ℂ) else 0) • F.projFactor T ν := by
   by_cases hν : ν ∈ T
   · rw [F.nOp_mul_projFactor_of_mem hν, if_pos hν, one_smul_tensorPow]
   · rw [F.nOp_mul_projFactor_of_not_mem hν, if_neg hν, zero_smul_tensorPow]
@@ -652,40 +703,40 @@ theorem nOp_mul_projFactor_step3 (ν : CheckIdx M) (T : Finset (CheckIdx M)) :
 /-- **原文 Step 3** の主張の左辺から、`ε(ν)` の値によらない部分を進める鎖（5 行）:
 `ň_ν Q̌_ε = ⋯ = (∏_{μ≠ν} R_μ^{(ε(μ))})(ň_ν R_ν^{(ε(ν))})`。
 人手の `M_col` が Lean の `r + 2`（人手の `M_col ≥ 2`。`moving_one_factor_of_finite_product_to_the_end` は因子が 2 つ以上の積について述べる）、
-人手の `ν ∈ 𝓜̌` が `checkIdxOfFin ν`（`ν : Fin (r + 2)`）、人手の `R_j^{(ε(j))}` が `NecSuf.projFactor F.nOp T (checkIdxOfFin j)`、
-人手の `∏_{μ=1, μ≠ν}^{M_col} R_μ^{(ε(μ))}` が `NecSuf.finProdLeftOmitting r ν`（`def_finite_product_of_matrices_omitting_one_index`）である。
+人手の `ν ∈ 𝓜̌` が `checkIdxOfFin ν`（`ν : Fin (r + 2)`）、人手の `R_j^{(ε(j))}` が `F.projFactor T (checkIdxOfFin j)`、
+人手の `∏_{μ=1, μ≠ν}^{M_col} R_μ^{(ε(μ))}` が `finiteMatrixProductOmitting_tensorPow r ν`（`def_finite_product_of_matrices_omitting_one_index`）である。
 `mat_mult_associative` の行は、`Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を 1 回使う（Step 1 の `ε ≠ ε'` の鎖と同じ扱い）。 -/
 theorem nOp_mul_Qproj_common_step3 {r : ℕ} (F : CheckFermiSetup (r + 2)) (ν : Fin (r + 2))
     (T : Finset (CheckIdx (r + 2))) :
     F.nOp (checkIdxOfFin ν) * F.Qproj T
-      = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * (F.nOp (checkIdxOfFin ν) * NecSuf.projFactor F.nOp T (checkIdxOfFin ν)) :=
+      = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * (F.nOp (checkIdxOfFin ν) * F.projFactor T (checkIdxOfFin ν)) :=
   have hstep0 : ∀ j : Fin (r + 2), ν < j →
-      NecSuf.projFactor F.nOp T (checkIdxOfFin ν) * NecSuf.projFactor F.nOp T (checkIdxOfFin j)
-        = NecSuf.projFactor F.nOp T (checkIdxOfFin j) * NecSuf.projFactor F.nOp T (checkIdxOfFin ν) :=
+      F.projFactor T (checkIdxOfFin ν) * F.projFactor T (checkIdxOfFin j)
+        = F.projFactor T (checkIdxOfFin j) * F.projFactor T (checkIdxOfFin ν) :=
     fun j hj => F.projFactor_mul_comm_step0 (checkIdxOfFin_injective.ne hj.ne') T T
   calc F.nOp (checkIdxOfFin ν) * F.Qproj T
       = F.nOp (checkIdxOfFin ν)
-          * NecSuf.finProdLeft (r + 1) (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) := by
+          * finiteMatrixProduct (r + 1) (fun j => F.projFactor T (checkIdxOfFin j)) := by
         rw [Qproj_eq_finProdLeft F T]                   -- `Q̌_ε` の定義（冒頭）
-    _ = NecSuf.finProdLeft (r + 1) (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
+    _ = finiteMatrixProduct (r + 1) (fun j => F.projFactor T (checkIdxOfFin j))
           * F.nOp (checkIdxOfFin ν) :=
-        commute_finProdLeft_tensorPow (r + 1) (F.nOp (checkIdxOfFin ν))
-          (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
+        matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow (r + 1) (F.nOp (checkIdxOfFin ν))
+          (fun j => F.projFactor T (checkIdxOfFin j))
           (fun j => F.nOp_mul_projFactor_comm_step3 (checkIdxOfFin ν) (checkIdxOfFin j) T)
                                                         -- `matrix_commuting_with_each_factor_commutes_with_finite_product`
                                                         -- （`X → ň_ν`、`A_j → R_j^{(ε(j))}`）。前提は最初の三つの場合
-    _ = (NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * NecSuf.projFactor F.nOp T (checkIdxOfFin ν)) * F.nOp (checkIdxOfFin ν) := by
-        rw [finProdLeft_eq_omitting_mul_tensorPow r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) hstep0]
+    _ = (finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * F.projFactor T (checkIdxOfFin ν)) * F.nOp (checkIdxOfFin ν) := by
+        rw [moving_one_factor_of_finite_product_to_the_end_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j)) hstep0]
                                                         -- `moving_one_factor_of_finite_product_to_the_end`（`A_j → R_j^{(ε(j))}`）。
                                                         -- 前提は Step 0 の可換性（`μ → j`、`e' → ε(ν)`、`e → ε(j)`）
-    _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * (NecSuf.projFactor F.nOp T (checkIdxOfFin ν) * F.nOp (checkIdxOfFin ν)) :=
+    _ = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * (F.projFactor T (checkIdxOfFin ν) * F.nOp (checkIdxOfFin ν)) :=
         mat_mult_associative_tensorPow _ _ _                          -- `mat_mult_associative`
-    _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * (F.nOp (checkIdxOfFin ν) * NecSuf.projFactor F.nOp T (checkIdxOfFin ν)) :=
-        congrArg (NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) * ·)
+    _ = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * (F.nOp (checkIdxOfFin ν) * F.projFactor T (checkIdxOfFin ν)) :=
+        congrArg (finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j)) * ·)
           (F.nOp_mul_projFactor_comm_step3 (checkIdxOfFin ν) (checkIdxOfFin ν) T).symm
                                                         -- 最初の三つの場合のうち `μ = ν` の二つを右辺から左辺へ
 
@@ -696,19 +747,19 @@ theorem nOp_mul_Qproj_of_mem_step3 {r : ℕ} (F : CheckFermiSetup (r + 2)) (ν :
     {T : Finset (CheckIdx (r + 2))} (hν : checkIdxOfFin ν ∈ T) :
     F.nOp (checkIdxOfFin ν) * F.Qproj T = F.Qproj T :=
   have hstep0 : ∀ j : Fin (r + 2), ν < j →
-      NecSuf.projFactor F.nOp T (checkIdxOfFin ν) * NecSuf.projFactor F.nOp T (checkIdxOfFin j)
-        = NecSuf.projFactor F.nOp T (checkIdxOfFin j) * NecSuf.projFactor F.nOp T (checkIdxOfFin ν) :=
+      F.projFactor T (checkIdxOfFin ν) * F.projFactor T (checkIdxOfFin j)
+        = F.projFactor T (checkIdxOfFin j) * F.projFactor T (checkIdxOfFin ν) :=
     fun j hj => F.projFactor_mul_comm_step0 (checkIdxOfFin_injective.ne hj.ne') T T
   calc F.nOp (checkIdxOfFin ν) * F.Qproj T
-      = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * (F.nOp (checkIdxOfFin ν) * NecSuf.projFactor F.nOp T (checkIdxOfFin ν)) :=
+      = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * (F.nOp (checkIdxOfFin ν) * F.projFactor T (checkIdxOfFin ν)) :=
         nOp_mul_Qproj_common_step3 F ν T                -- 直前の鎖
-    _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * NecSuf.projFactor F.nOp T (checkIdxOfFin ν) := by
+    _ = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * F.projFactor T (checkIdxOfFin ν) := by
         rw [F.nOp_mul_projFactor_of_mem hν]             -- 場合の仮定 `ε(ν) = 1`、上の `ň_ν R_ν^{(1)} = R_ν^{(1)}` の鎖、
                                                         -- 場合の仮定を右辺から左辺へ
-    _ = NecSuf.finProdLeft (r + 1) (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) :=
-        (finProdLeft_eq_omitting_mul_tensorPow r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) hstep0).symm
+    _ = finiteMatrixProduct (r + 1) (fun j => F.projFactor T (checkIdxOfFin j)) :=
+        (moving_one_factor_of_finite_product_to_the_end_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j)) hstep0).symm
                                                         -- `moving_one_factor_of_finite_product_to_the_end` を右辺から左辺へ
     _ = F.Qproj T := (Qproj_eq_finProdLeft F T).symm    -- `Q̌_ε` の定義（冒頭）
 
@@ -717,12 +768,12 @@ theorem nOp_mul_Qproj_of_not_mem_step3 {r : ℕ} (F : CheckFermiSetup (r + 2)) (
     {T : Finset (CheckIdx (r + 2))} (hν : checkIdxOfFin ν ∉ T) :
     F.nOp (checkIdxOfFin ν) * F.Qproj T = 0 :=
   calc F.nOp (checkIdxOfFin ν) * F.Qproj T
-      = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
-          * (F.nOp (checkIdxOfFin ν) * NecSuf.projFactor F.nOp T (checkIdxOfFin ν)) :=
+      = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j))
+          * (F.nOp (checkIdxOfFin ν) * F.projFactor T (checkIdxOfFin ν)) :=
         nOp_mul_Qproj_common_step3 F ν T                -- 直前の鎖
-    _ = NecSuf.finProdLeftOmitting r ν (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) * 0 := by
+    _ = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (checkIdxOfFin j)) * 0 := by
         rw [F.nOp_mul_projFactor_of_not_mem hν]         -- 場合の仮定 `ε(ν) = 0`、上の `ň_ν R_ν^{(0)} = 0` の鎖
-    _ = 0 := matrix_mul_zero_matrix_tensorPow _         -- `zero_matrix_is_right_zero_of_mat_mult`
+    _ = 0 := zero_matrix_is_right_zero_tensorPow _         -- `zero_matrix_is_right_zero_of_mat_mult`
 
 /-- `ň_ν Q̌_ε` を Lean の他の章が使う係数の形 `(if ν ∈ T then 1 else 0) • Q̌_ε` にまとめたもの（`M_col = r + 2`）。
 人手の行ではない（人手は `ε(ν) = 1` の鎖 `nOp_mul_Qproj_of_mem_step3` と `ε(ν) = 0` の鎖 `nOp_mul_Qproj_of_not_mem_step3` を場合分けのまま使う）。 -/
@@ -739,13 +790,13 @@ theorem Qproj_mul_nOp_eq_nOp_mul_Qproj_step3 {r : ℕ} (F : CheckFermiSetup (r +
     (T : Finset (CheckIdx (r + 2))) :
     F.Qproj T * F.nOp (checkIdxOfFin ν) = F.nOp (checkIdxOfFin ν) * F.Qproj T :=
   calc F.Qproj T * F.nOp (checkIdxOfFin ν)
-      = NecSuf.finProdLeft (r + 1) (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
+      = finiteMatrixProduct (r + 1) (fun j => F.projFactor T (checkIdxOfFin j))
           * F.nOp (checkIdxOfFin ν) := by
         rw [Qproj_eq_finProdLeft F T]                   -- `Q̌_ε` の定義（冒頭）
     _ = F.nOp (checkIdxOfFin ν)
-          * NecSuf.finProdLeft (r + 1) (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j)) :=
-        (commute_finProdLeft_tensorPow (r + 1) (F.nOp (checkIdxOfFin ν))
-          (fun j => NecSuf.projFactor F.nOp T (checkIdxOfFin j))
+          * finiteMatrixProduct (r + 1) (fun j => F.projFactor T (checkIdxOfFin j)) :=
+        (matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow (r + 1) (F.nOp (checkIdxOfFin ν))
+          (fun j => F.projFactor T (checkIdxOfFin j))
           (fun j => F.nOp_mul_projFactor_comm_step3 (checkIdxOfFin ν) (checkIdxOfFin j) T)).symm
                                                         -- `matrix_commuting_with_each_factor_commutes_with_finite_product`
                                                         -- （`X → ň_ν`、`A_j → R_j^{(ε(j))}`）を右辺から左辺へ。前提は最初の三つの場合
@@ -760,36 +811,34 @@ theorem Qproj_mul_nOp_step3 {r : ℕ} (F : CheckFermiSetup (r + 2)) (ν : Fin (r
       = (if checkIdxOfFin ν ∈ T then (1 : ℂ) else 0) • F.Qproj T := by
   rw [Qproj_mul_nOp_eq_nOp_mul_Qproj_step3 F ν T, nOp_mul_Qproj_step3 F ν T]
 
-/-- `ň_ν Q̌_ε = (if ν ∈ T then 1 else 0) • Q̌_ε` の必要十分版の特殊化（人手の範囲外の `M_col ≤ 1` でも成り立つ）。 -/
-theorem nOp_mul_Qproj_of_necSuf (ν : CheckIdx M) (T : Finset (CheckIdx M)) :
-    F.nOp ν * F.Qproj T = (if ν ∈ T then (1 : ℂ) else 0) • F.Qproj T := by
-  have h := NecSuf.num_mul_projOn (n := F.nOp) (hn := F.commute_nOp_nOp)
-    F.nOp_mul_self (T := T) (Finset.mem_univ ν)
-  rw [Qproj, h]
-  by_cases hT : ν ∈ T <;> simp [hT]
-
 /-- **原文 (3)** の `ε(ν) = 1` の場合の `ň_ν Q̌_ε = Q̌_ε`（人手の `ε(ν) = 1` は Lean の `ν ∈ T`）。
 人手の範囲 `M_col ≥ 2`（`M = r + 2`）では Step 3 の鎖 `nOp_mul_Qproj_of_mem_step3` で示す（人手の `ν` は `checkIdxOfFin` の像）。
-`M = 0, 1` は人手の範囲外で、必要十分版の特殊化 `nOp_mul_Qproj_of_necSuf` と `one_smul_tensorPow_of_necSuf` で閉じる
-（具体版 `one_smul_tensorPow` で閉じると、本文 `check_joint_eigenspace_decomposition` が引かない `scalar_multiple_by_one` を Lean が使うことになる）。 -/
+人手の範囲の外の `M = 0` は添字が無く、`M = 1` は `Q̌_ε = R_1^{(ε(1))}` なので `ň_ν R_ν^{(1)} = R_ν^{(1)}`（`nOp_mul_projFactor_of_mem`）そのものである。 -/
 theorem nOp_mul_Qproj_of_mem {ν : CheckIdx M} {T : Finset (CheckIdx M)} (hν : ν ∈ T) :
     F.nOp ν * F.Qproj T = F.Qproj T := by
   match M, F, ν, T, hν with
-  | 0, F, ν, T, hν => rw [F.nOp_mul_Qproj_of_necSuf ν T, if_pos hν, one_smul_tensorPow_of_necSuf]
-  | 1, F, ν, T, hν => rw [F.nOp_mul_Qproj_of_necSuf ν T, if_pos hν, one_smul_tensorPow_of_necSuf]
+  | 0, _, ν, _, _ => exact (checkIdx_zero_elim ν).elim
+  | 1, F, ν, T, hν =>
+    obtain ⟨j, rfl⟩ := checkIdxOfFin_surjective ν       -- 人手の `ν = finIndexToZZ M j`
+    obtain rfl : j = 0 := Subsingleton.elim _ _
+    rw [Qproj_eq_finProdLeft F T, finiteMatrixProduct_zero]
+    exact F.nOp_mul_projFactor_of_mem hν
   | r + 2, F, ν, T, hν =>
     obtain ⟨j, rfl⟩ := checkIdxOfFin_surjective ν       -- 人手の `ν = finIndexToZZ M j`
     exact nOp_mul_Qproj_of_mem_step3 F j hν
 
 /-- **原文 (3)** の `ε(ν) = 0` の場合の `ň_ν Q̌_ε = O`（人手の `ε(ν) = 0` は Lean の `ν ∉ T`）。
-人手の範囲 `M_col ≥ 2` では Step 3 の鎖 `nOp_mul_Qproj_of_not_mem_step3`、`M = 0, 1` は必要十分版の特殊化
-`nOp_mul_Qproj_of_necSuf` と `zero_smul_tensorPow_of_necSuf` で閉じる（具体版 `zero_smul_tensorPow` で閉じると、本文
-`check_joint_eigenspace_decomposition` が引かない `zero_scalar_multiple_is_zero_matrix` を Lean が使うことになる）。 -/
+人手の範囲 `M_col ≥ 2` では Step 3 の鎖 `nOp_mul_Qproj_of_not_mem_step3`、人手の範囲の外の `M = 0` は添字が無く、
+`M = 1` は `ň_ν R_ν^{(0)} = 0`（`nOp_mul_projFactor_of_not_mem`）そのものである。 -/
 theorem nOp_mul_Qproj_of_not_mem {ν : CheckIdx M} {T : Finset (CheckIdx M)} (hν : ν ∉ T) :
     F.nOp ν * F.Qproj T = 0 := by
   match M, F, ν, T, hν with
-  | 0, F, ν, T, hν => rw [F.nOp_mul_Qproj_of_necSuf ν T, if_neg hν, zero_smul_tensorPow_of_necSuf]
-  | 1, F, ν, T, hν => rw [F.nOp_mul_Qproj_of_necSuf ν T, if_neg hν, zero_smul_tensorPow_of_necSuf]
+  | 0, _, ν, _, _ => exact (checkIdx_zero_elim ν).elim
+  | 1, F, ν, T, hν =>
+    obtain ⟨j, rfl⟩ := checkIdxOfFin_surjective ν       -- 人手の `ν = finIndexToZZ M j`
+    obtain rfl : j = 0 := Subsingleton.elim _ _
+    rw [Qproj_eq_finProdLeft F T, finiteMatrixProduct_zero]
+    exact F.nOp_mul_projFactor_of_not_mem hν
   | r + 2, F, ν, T, hν =>
     obtain ⟨j, rfl⟩ := checkIdxOfFin_surjective ν       -- 人手の `ν = finIndexToZZ M j`
     exact nOp_mul_Qproj_of_not_mem_step3 F j hν
@@ -802,20 +851,17 @@ theorem nOp_mul_Qproj (ν : CheckIdx M) (T : Finset (CheckIdx M)) :
   · rw [F.nOp_mul_Qproj_of_mem hν, if_pos hν, one_smul_tensorPow]
   · rw [F.nOp_mul_Qproj_of_not_mem hν, if_neg hν, zero_smul_tensorPow]
 
-/-- `ň_ν` と `Q̌_ε` の可換性の必要十分版の特殊化（人手の範囲外の `M_col ≤ 1` でも成り立つ）。 -/
-theorem commute_nOp_Qproj_of_necSuf (ν : CheckIdx M) (T : Finset (CheckIdx M)) :
-    Commute (F.nOp ν) (F.Qproj T) :=
-  NecSuf.commute_projOn (n := F.nOp) (hn := F.commute_nOp_nOp)
-    (fun i _ => F.commute_nOp_nOp ν i)
-
 /-- **原文 (3)** の `ň_ν Q̌_ε = Q̌_ε ň_ν`。
 人手の範囲 `M_col ≥ 2`（`M = r + 2`）では Step 3 の右から掛けた側の鎖 `Qproj_mul_nOp_eq_nOp_mul_Qproj_step3` を右辺から左辺へ使う。
-`M = 0, 1` は人手の範囲外で、必要十分版の特殊化 `commute_nOp_Qproj_of_necSuf` で閉じる。 -/
+人手の範囲の外の `M = 0` は添字が無く、`M = 1` は `Q̌_ε = R_1^{(ε(1))}` なので最初の三つの場合 `nOp_mul_projFactor_comm_step3` そのものである。 -/
 theorem commute_nOp_Qproj (ν : CheckIdx M) (T : Finset (CheckIdx M)) :
     Commute (F.nOp ν) (F.Qproj T) := by
   match M, F, ν, T with
-  | 0, F, ν, T => exact F.commute_nOp_Qproj_of_necSuf ν T
-  | 1, F, ν, T => exact F.commute_nOp_Qproj_of_necSuf ν T
+  | 0, _, ν, _ => exact (checkIdx_zero_elim ν).elim
+  | 1, F, ν, T =>
+    show F.nOp ν * F.Qproj T = F.Qproj T * F.nOp ν
+    rw [Qproj_eq_finProdLeft F T, finiteMatrixProduct_zero]
+    exact F.nOp_mul_projFactor_comm_step3 ν (checkIdxOfFin 0) T
   | r + 2, F, ν, T =>
     obtain ⟨j, rfl⟩ := checkIdxOfFin_surjective ν       -- 人手の `ν = finIndexToZZ M j`
     exact (Qproj_mul_nOp_eq_nOp_mul_Qproj_step3 F j T).symm
@@ -843,15 +889,14 @@ theorem Qproj_mul_nOp (ν : CheckIdx M) (T : Finset (CheckIdx M)) :
 `(μ_1, …, μ_{M_col}) → (1, …, M_col)`（Lean の `μ → checkIdxOfFin`。単射）、`(e_1, …, e_{M_col}) → (ε(1), …, ε(M_col))`（Lean の `T`）として
 適用する行である。`Q̌_ε` は証明の冒頭の `Q̌_ε = ∏_{μ=1}^{M_col} R_μ^{(ε(μ))}`（`Qproj_eq_finProdLeft`）で左から掛ける積に読む。人手の `M_col` が Lean の `r + 1`。
 3 行目の `z^0 := 1_ℂ`（`def_power_of_complex_number`、`z → 2`）は、その具体版 `complex_pow_zero_and_succ`（`DefinitionPowerOfComplexNumber.lean`）で受ける。
-人手の範囲外の `M = 0` は、必要十分版の特殊化 `trace_projFactorProd`（`S → 𝓜̌` 全体）で同じ 3 行を通す。 -/
+人手の範囲外の `M = 0` は `Q̌ = I` なので、1 行目を `trace_of_check_number_operator_product` の基底段階 `trace_identity_base_case`（`k = 0`）に替えて同じ 3 行を通す。 -/
 theorem trace_Qproj_step4 (T : Finset (CheckIdx M)) : (F.Qproj T).trace = 1 := by
   match M, F, T with
   | 0, F, T =>
     calc (F.Qproj T).trace
         = (2 : ℂ) ^ (0 - 0) := by
-          have h := F.trace_projFactorProd Finset.univ T
-          rw [Finset.card_univ, CheckIdx.card] at h
-          exact h                                       -- `trace_of_check_number_operator_product`（必要十分版の特殊化）
+          rw [Qproj_zero]
+          exact trace_identity_base_case               -- `trace_of_check_number_operator_product` の基底段階（`k = 0`）
       _ = (2 : ℂ) ^ 0 := by rw [Nat.sub_self]           -- `M_col − M_col = 0`
       _ = 1 := (complex_pow_zero_and_succ (2 : ℂ)).1                         -- `def_power_of_complex_number` の `z^0 := 1_ℂ`（`z → 2`）
   | r + 1, F, T =>

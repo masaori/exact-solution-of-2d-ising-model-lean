@@ -739,6 +739,7 @@ targets=(
   Ising2D.trace_add_tensorPow
   Ising2D.trace_smul_tensorPow
   Ising2D.trace_binWordSum_tensorPow
+  Ising2D.trace_binaryWordMatrixSum_tensorPow
   Ising2D.conjugateBilinearValue
   Ising2D.dotProduct_mulVec_eq_conjugateBilinearValue
   Ising2D.IsPositiveDefiniteTensorPow
@@ -1980,6 +1981,7 @@ targets=(
   Ising2D.binWordSum_mul_colVec
   Ising2D.mul_binaryWordMatrixSum
   Ising2D.mul_binaryWordMatrixSum_of_necSuf
+  Ising2D.mul_binaryWordMatrixSum_tensorPow
   Ising2D.mul_binWordSum_tensorPow
   Ising2D.mul_binWordSum_colVec
   Ising2D.binaryWord_one_eq_one_or_zero
@@ -2784,9 +2786,9 @@ targets=(
   Ising2D.CheckFermi.neg_one_pow_mul_self
   Ising2D.CheckFermi.epsilon_mul_Qproj_eq_smul_parityProd_mul
   Ising2D.CheckFermi.finsetOfWord
-  Ising2D.CheckFermi.finsetOfWord_bijective
-  Ising2D.CheckFermi.sum_Qproj_eq_binWordSum
   Ising2D.CheckFermi.binWordSum_Qproj
+  Ising2D.CheckFermi.binaryWordMatrixSum_tensorPow_eq_binWordSum
+  Ising2D.CheckFermi.finiteMatrixProductOmitting_tensorPow_eq_finProdLeftOmitting
   Ising2D.CheckFermi.epsilon_eq_parityProd_succ
   Ising2D.CheckFermi.neg_one_pow_mul_self_of_necSuf
   Ising2D.CheckFermi.epsilon_mul_Qproj_eq_smul_parityProd_mul_of_necSuf

@@ -19,13 +19,13 @@
 | (2) の冒頭: `im Q̌_ε` の `0` でない元 `q` を取り、冪等性で `Q̌_ε q = q`、5 行の鎖で `εq = η_ε q` | `eta_insert` の冒頭（`q` は `exists_ne_zero_mem_range_Qproj` の `q = Q̌_ε x`。1 次元性は使わない）・`Qproj_mulVec_generator`・`epsilon_mulVec_generator_eq_eta_smul` |
 | (2) Step 1: `ň_μ q = 0`（4 行）・`ψ̌_{M+1−μ}(ψ̌_μ^† q) = q`（6 行）・背理法（3 行）で `ψ̌_μ^† q ≠ 0` | `nOp_mulVec_generator_eq_zero`・`ann_mulVec_cre_mulVec_generator`・`cre_mulVec_generator_ne_zero` |
 | (2) Step 2 の前半: `ň_μψ̌_μ^† = ψ̌_μ^†`（13 行）・`R_μ^{(ε(μ))} = I − ň_μ`・`R_μ^{(ε'(μ))} = ň_μ`（2 行ずつ）・`ν ≠ μ` で `R_ν^{(ε'(ν))} = R_ν^{(ε(ν))}`・`XR_ν^{(δ(ν))} = R_ν^{(δ(ν))}X`（`X(I − ň_ν) = (I − ň_ν)X` と `δ(ν) = 1`・`δ(ν) = 0` の 5 行ずつ）と、その `X → ň_κ`・`X → R_κ^{(δ(κ))}`・`X → ψ̌_μ^†`（`R_ν^{(e)}` は `rFactor`、`ε(ν)` は `epsVal`、`R_ν^{(ε(ν))}` は `defFactor`。`CheckFermiInput.lean`） | `nOp_mul_cre`・`defFactor_of_notMem`・`defFactor_of_mem`・`defFactor_insert_of_ne`・`commute_defFactor_of_commute`・`nOp_mul_defFactor`・`defFactor_mul_defFactor`・`cre_mul_defFactor_of_ne`（必要十分版の特殊化は `nOp_mul_cre_of_necSuf`（`NecSuf.num_mul_cre'`）・`commute_defFactor_of_commute_of_necSuf`（`NecSuf.commute_defFactor_of_commute'`）） |
-| (2) Step 2 の後半: `Π' := ∏_{ν≠μ}R_ν^{(ε(ν))}` と `ψ̌_μ^†Π' = Π'ψ̌_μ^†`、`R_μ^{(ε(μ))} q = q`（5 行）・`Π'q = q`（6 行）・`Q̌_{ε'}(ψ̌_μ^† q) = ψ̌_μ^† q`（11 行）の 3 本の鎖（`def_product_over_check_index_set` の行は `rfl` の段） | `cre_mul_omittingDefFactor`・`defFactor_mulVec_generator_of_notMem`・`omittingDefFactor_mulVec_generator`・`omittingDefFactor_insert`・`Qproj_insert_mulVec_cre_mulVec_generator`（`Π'` は `NecSuf.finProdLeftOmitting r μ (F.defFactor T)`、人手の `M_col` が Lean の `r + 2`。必要十分版の特殊化は `*_of_necSuf`） |
+| (2) Step 2 の後半: `Π' := ∏_{ν≠μ}R_ν^{(ε(ν))}` と `ψ̌_μ^†Π' = Π'ψ̌_μ^†`、`R_μ^{(ε(μ))} q = q`（5 行）・`Π'q = q`（6 行）・`Q̌_{ε'}(ψ̌_μ^† q) = ψ̌_μ^† q`（11 行）の 3 本の鎖（`def_product_over_check_index_set` の行は `rfl` の段） | `cre_mul_omittingDefFactor`・`defFactor_mulVec_generator_of_notMem`・`omittingDefFactor_mulVec_generator`・`omittingDefFactor_insert`・`Qproj_insert_mulVec_cre_mulVec_generator`（`Π'` は `def_finite_product_of_matrices_omitting_one_index` の `Mat(2^M, ℂ)` の場合 `finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T)`、人手の `M_col` が Lean の `r + 2`。`ψ̌_μ^†Π' = Π'ψ̌_μ^†` は `matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow`、因子を末尾へ運ぶ行は `moving_one_factor_of_finite_product_to_the_end_tensorPow`。必要十分版の特殊化は `*_of_necSuf`） |
 | (2) Step 3 の前半: `ε(ψ̌_μ^† q) = (−η_ε)(ψ̌_μ^† q)`（9 行） | `epsilon_mulVec_cre_mulVec_generator` |
 | (2) Step 3 の後半: `η_{ε'}(ψ̌_μ^† q) = (−η_ε)(ψ̌_μ^† q)`（6 行） | `eta_insert_smul_cre_mulVec_generator` |
 | (2) `ψ̌_μ^† q ≠ 0` の 0 でない成分を比べて `η_{ε[μ→1]} = -η_ε` | `Ising2D.CheckFermi.eta_insert`（`smul_generator_cancel`。Step 2 は `M` を限らない形 `Qproj_insert_mulVec_cre_mulVec_of_notMem` で受け、人手の範囲外の `M = 1` は `Qproj_insert_mulVec_cre_mulVec_generator_one`） |
 | (3) `η_ε = η_{(1,…,1)}(-1)^{M-\|ε\|}`: `k := M_col − \|ε\|` の帰納法（`k = 0` の 4 行、`k ≥ 1` で `ε(μ) = 0` の `μ` を取り、(2) の両辺に `−1` を掛けた `η_ε = −η_{ε'}` から始まる 7 行の鎖） | `Ising2D.CheckFermi.eta_eq_eta_univ_mul`・`eta_eq_eta_univ_mul_of_sub_card`・`eta_eq_neg_eta_insert`（必要十分版の特殊化は `eta_eq_eta_univ_mul_of_necSuf`・`eta_eq_neg_eta_insert_of_necSuf`） |
-| (4) の前半: `(I − 2ň_μ)Q̌_ε` の共通の 6 行と、`ε(μ) = 1` の 4 行（`(−1)Q̌_ε`）・`ε(μ) = 0` の 3 行（`Q̌_ε`）、`P_kQ̌_ε = (−1)^{\|ε\|_k}Q̌_ε` の `k` の帰納法（`k = 1` の 6 行・5 行、`k → k+1` の 9 行・5 行）、`k = M_col` と `\|ε\|_{M_col} = \|ε\|` | `parityFactor_mul_Qproj`・`parityFactor_mul_Qproj_of_mem`・`parityFactor_mul_Qproj_of_notMem`・`finProdLeft_mul_Qproj`（人手の鎖と同じ行の calc。`P_k` は左から掛ける有限積 `NecSuf.finProdLeft`、`\|ε\|_k` は先頭の `k` 成分の語の `(finsetOfWord e).card`）・`parityProd_mul_Qproj`（`finsetOfWord_epsVal`）。数え上げは `card_finsetOfWord_one`・`card_finsetOfWord_castSucc`（必要十分版の特殊化は `*_of_necSuf`） |
-| (4) の後半: `εQ̌_ε = c(PQ̌_ε)`（7 行。3 行目の根拠 `(−1)^{\|ε\|}(−1)^{\|ε\|} = 1` の 3 つの等号を含む）・`ε = εI = … = cP`（9 行。和 `Σ_ε` は `def_sum_over_binary_words`） | `epsilon_mul_Qproj_eq_smul_parityProd_mul`・`neg_one_pow_mul_self`・`epsilon_eq_parityProd_succ`（人手の鎖と同じ行の calc。和は `NecSuf.binWordSum r` で、Lean の `Finset.sum` との付け替えは `sum_Qproj_eq_binWordSum`・`binWordSum_Qproj`。必要十分版の特殊化は `*_of_necSuf`） |
+| (4) の前半: `(I − 2ň_μ)Q̌_ε` の共通の 6 行と、`ε(μ) = 1` の 4 行（`(−1)Q̌_ε`）・`ε(μ) = 0` の 3 行（`Q̌_ε`）、`P_kQ̌_ε = (−1)^{\|ε\|_k}Q̌_ε` の `k` の帰納法（`k = 1` の 6 行・5 行、`k → k+1` の 9 行・5 行）、`k = M_col` と `\|ε\|_{M_col} = \|ε\|` | `parityFactor_mul_Qproj`・`parityFactor_mul_Qproj_of_mem`・`parityFactor_mul_Qproj_of_notMem`・`finProdLeft_mul_Qproj`（人手の鎖と同じ行の calc。`P_k` は `def_finite_product_of_matrices` の `finiteMatrixProduct`、`\|ε\|_k` は先頭の `k` 成分の語の `(finsetOfWord e).card`）・`parityProd_mul_Qproj`（`finsetOfWord_epsVal`）。数え上げは `card_finsetOfWord_one`・`card_finsetOfWord_castSucc`（必要十分版の特殊化は `*_of_necSuf`） |
+| (4) の後半: `εQ̌_ε = c(PQ̌_ε)`（7 行。3 行目の根拠 `(−1)^{\|ε\|}(−1)^{\|ε\|} = 1` の 3 つの等号を含む）・`ε = εI = … = cP`（9 行。和 `Σ_ε` は `def_sum_over_binary_words`） | `epsilon_mul_Qproj_eq_smul_parityProd_mul`・`neg_one_pow_mul_self`・`epsilon_eq_parityProd_succ`（人手の鎖と同じ行の calc。和は `def_sum_over_binary_words` の `Mat(2^M, ℂ)` の場合 `binaryWordMatrixSum_tensorPow r` で、`Σ_εQ̌_ε = I` は `binWordSum_Qproj`、右因子への分配は `mul_binaryWordMatrixSum_tensorPow`。必要十分版の特殊化は `*_of_necSuf`） |
 | (4) `ε = η_{(1,…,1)}(-1)^M ∏(I - 2ň_μ)` | `Ising2D.CheckFermi.epsilon_eq_parityProd`（`M = r + 1` は 9 行の鎖。人手の範囲外の `M = 0` は 7 行の鎖を全ての `Q̌_ε` に使って `eq_of_mul_Qproj_eq`） |
 
 ## 1 次元性が効いている場所（必要十分版で判明したこと）
@@ -40,16 +40,15 @@ import Ising2D.MathematicalTools.SubspacesBasesAndDimension.DimensionAgreesWithF
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatColumnwise
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
-import Ising2D.NecSuf.BinaryWordSumAsFinsetSum
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWordsFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowExpansionOfFiniteProductOfTwoTermSums
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatricesOmittingOneIndexFromNecSuf
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteProductsOfCommutingMatricesFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMovingOneFactorOfFiniteProductToTheEnd
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteProductsOfCommutingMatrices
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
@@ -76,13 +75,6 @@ private theorem matrix_sub_zero_tensorPow_from_concrete (A : TensorPow M) : A - 
 namespace CheckFermi
 
 variable (F : CheckFermi M)
-
-/-- Lean の `Qproj`（`def_check_Q_epsilon` の具体版の有限積 `finiteMatrixProduct`。人手の `M_col` が Lean の `r + 1`）を、
-この章の鎖が因子を末尾へ運ぶのに使う左から掛ける積 `NecSuf.finProdLeft` で書いたもの。人手の証明の行ではなく、
-二つの積の書き方をつなぐ等式である（`finiteMatrixProduct_eq_finProdLeft`）。 -/
-theorem Qproj_eq_finProdLeft_defFactor {r : ℕ} (F : CheckFermi (r + 1)) (T : Finset (Fin (r + 1))) :
-    F.Qproj T = NecSuf.finProdLeft r (fun ν => F.defFactor T ν) := by
-  rw [Qproj_succ, finiteMatrixProduct_eq_finProdLeft]
 
 /-- `w ∈ im Q̌_ε` なら `Q̌_ε w = w`（冪等性）。下流（`TheoremCPlusEqualsLambda.lean` ほか）が使う `exists_Qproj_generator` の形のための補題で、
 人手の (1) の鎖は下の `Qproj_mulVec_generator` である。 -/
@@ -522,19 +514,21 @@ theorem cre_mul_defFactor_of_ne (T : Finset (Fin M)) {μ ν : Fin M} (hν : ν �
   F.commute_defFactor_of_commute T ν (F.commute_cre_nOp (Ne.symm hν)).eq
 
 /-! 人手の (2) Step 2 の後半: `Π' := ∏_{ν≠μ}R_ν^{(ε(ν))}`（`def_finite_product_of_matrices_omitting_one_index`（`r → M_col`、`ν → μ`）。
-Lean は `NecSuf.finProdLeftOmitting r μ (F.defFactor T)`。人手の `M_col ∈ ℤ_{≥2}` が Lean の `r + 2` で、人手の添字は 1 始まり、Lean の `Fin` は 0 始まりである。
+Lean は `Mat(2^M, ℂ)` の場合の `finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T)`。人手の `M_col ∈ ℤ_{≥2}` が Lean の `r + 2` で、人手の添字は 1 始まり、Lean の `Fin` は 0 始まりである。
 Lean の `μ` は人手の `μ` から 1 を引いた値である。人手の `R_j^{(ε(j))}` は Lean の `F.defFactor T (j − 1)` である。人手の `s(j)` は Lean の `μ.succAbove (j − 1)` に 1 を足した値である）と、
 `ψ̌_μ^†Π' = Π'ψ̌_μ^†`、`R_μ^{(ε(μ))}q = q`（5 行）・`Π'q = q`（6 行）・`Q̌_{ε'}(ψ̌_μ^† q) = ψ̌_μ^† q`（11 行）である。
-人手の `Q̌_δ = ∏_{ν∈𝓜̌}R_ν^{(δ(ν))}`（`def_check_Q_epsilon`）は、Lean の `Qproj` の定義とつなぐ等式 `Qproj_eq_finProdLeft_defFactor` で受ける。
+人手の `Q̌_δ = ∏_{ν∈𝓜̌}R_ν^{(δ(ν))}`（`def_check_Q_epsilon`）は、`check_joint_eigenspace_decomposition` の証明の冒頭の 2 行 `Qproj_succ`
+（`Q̌_δ = ∏_{ν=1}^{M_col}R_ν^{(δ(ν))}`。有限積は `def_finite_product_of_matrices` の `finiteMatrixProduct`）で受ける。
 人手の `∏_{ν∈𝓜̌}` と `∏_{ν=1}^{M_col}` を行き来する行（`def_product_over_check_index_set`）は Lean では同じ項なので `rfl` の段である。
 `Π'` は `δ = ε` の因子で作る（`ν ≠ μ` では `R_ν^{(ε'(ν))} = R_ν^{(ε(ν))}`）。 -/
 
 /-- **原文 (2) Step 2**: `ψ̌_μ^†Π' = Π'ψ̌_μ^†`。`matrix_commuting_with_each_factor_commutes_with_finite_product`
 （`X → ψ̌_μ^†`、`A_j → R_{s(j)}^{(ε(s(j)))}`。`s(j) ≠ μ` なので仮定は上の `ψ̌_μ^†R_ν^{(ε(ν))} = R_ν^{(ε(ν))}ψ̌_μ^†`（`ν → s(j)`））。 -/
 theorem cre_mul_omittingDefFactor {r : ℕ} (F : CheckFermi (r + 2)) (T : Finset (Fin (r + 2))) (μ : Fin (r + 2)) :
-    F.cre μ * NecSuf.finProdLeftOmitting r μ (F.defFactor T)
-      = NecSuf.finProdLeftOmitting r μ (F.defFactor T) * F.cre μ :=
-  commute_finProdLeft_tensorPow r (F.cre μ) (fun j => F.defFactor T (μ.succAbove j))
+    F.cre μ * finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T)
+      = finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) * F.cre μ :=
+  matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow r (F.cre μ)
+    (fun j => F.defFactor T (μ.succAbove j))
     (fun j => F.cre_mul_defFactor_of_ne T (Fin.succAbove_ne μ j))
 
 /-- **原文 (2) Step 2** の `R_μ^{(ε(μ))} q = q` の 5 行の鎖（`ε(μ) = 0`、すなわち `μ ∉ T`。`ň_μ q = 0` は Step 1 の鎖）。 -/
@@ -553,58 +547,57 @@ theorem defFactor_mulVec_generator_of_notMem {T : Finset (Fin M)} {μ : Fin M} (
 /-- **原文 (2) Step 2** の `Π'q = q` の 6 行の鎖。 -/
 theorem omittingDefFactor_mulVec_generator {r : ℕ} (F : CheckFermi (r + 2)) {T : Finset (Fin (r + 2))}
     {μ : Fin (r + 2)} {q : Conf (r + 2) → ℂ} (hA : F.defFactor T μ *ᵥ q = q)
-    (hqfix : F.Qproj T *ᵥ q = q) : NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ q = q :=
-  calc NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ q
-      = NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ (F.defFactor T μ *ᵥ q) := by rw [hA]
+    (hqfix : F.Qproj T *ᵥ q = q) : finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) *ᵥ q = q :=
+  calc finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) *ᵥ q
+      = finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) *ᵥ (F.defFactor T μ *ᵥ q) := by rw [hA]
                                                         -- 上の `R_μ^{(ε(μ))} q = q`
-    _ = (NecSuf.finProdLeftOmitting r μ (F.defFactor T) * F.defFactor T μ) *ᵥ q :=
+    _ = (finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) * F.defFactor T μ) *ᵥ q :=
         (mat_mult_associative_mulVec_tensorPow _ _ _).symm                      -- `mat_mult_associative`
-    _ = NecSuf.finProdLeft (r + 1) (F.defFactor T) *ᵥ q := by
-        rw [finProdLeft_eq_omitting_mul_tensorPow r μ (F.defFactor T)
+    _ = finiteMatrixProduct (r + 1) (F.defFactor T) *ᵥ q := by
+        rw [moving_one_factor_of_finite_product_to_the_end_tensorPow r μ (F.defFactor T)
           (fun j _ => F.defFactor_mul_defFactor T μ j)]
                                                         -- `moving_one_factor_of_finite_product_to_the_end` と因子の可換性
-    _ = NecSuf.finProdLeft (r + 1) (F.defFactor T) *ᵥ q := rfl
+    _ = finiteMatrixProduct (r + 1) (F.defFactor T) *ᵥ q := rfl
                                                         -- `def_product_over_check_index_set` を右辺から左辺へ（Lean では同じ項）
-    _ = F.Qproj T *ᵥ q := by rw [Qproj_eq_finProdLeft_defFactor F T]
-                                                        -- `def_check_Q_epsilon` を右辺から左辺へ
+    _ = F.Qproj T *ᵥ q := by rw [Qproj_succ F T]        -- `def_check_Q_epsilon` を右辺から左辺へ
     _ = q := hqfix                                      -- `Q̌_ε q = q`
 
 /-- 人手の「`ν ≠ μ` で `R_ν^{(ε'(ν))} = R_ν^{(ε(ν))}`」を `Π'` の全ての因子へ同時に使ったもの: `∏_{ν≠μ}R_ν^{(ε'(ν))} = Π'`。 -/
 theorem omittingDefFactor_insert {r : ℕ} (F : CheckFermi (r + 2)) (T : Finset (Fin (r + 2))) (μ : Fin (r + 2)) :
-    NecSuf.finProdLeftOmitting r μ (F.defFactor (insert μ T))
-      = NecSuf.finProdLeftOmitting r μ (F.defFactor T) :=
-  congrArg (NecSuf.finProdLeft r) (funext fun j => F.defFactor_insert_of_ne T (Fin.succAbove_ne μ j))
+    finiteMatrixProductOmitting_tensorPow r μ (F.defFactor (insert μ T))
+      = finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) := by
+  rw [finiteMatrixProductOmitting_def_tensorPow, finiteMatrixProductOmitting_def_tensorPow]
+  exact congrArg (finiteMatrixProduct r) (funext fun j => F.defFactor_insert_of_ne T (Fin.succAbove_ne μ j))
 
 /-- **原文 (2) Step 2** の `Q̌_{ε'}(ψ̌_μ^† q) = ψ̌_μ^† q` の 11 行の鎖（`ε' := ε[μ→1]` は `insert μ T`）。 -/
 theorem Qproj_insert_mulVec_cre_mulVec_generator {r : ℕ} (F : CheckFermi (r + 2)) {T : Finset (Fin (r + 2))}
     {μ : Fin (r + 2)} {q : Conf (r + 2) → ℂ}
-    (hP : NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ q = q) :
+    (hP : finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) *ᵥ q = q) :
     F.Qproj (insert μ T) *ᵥ (F.cre μ *ᵥ q) = F.cre μ *ᵥ q :=
   calc F.Qproj (insert μ T) *ᵥ (F.cre μ *ᵥ q)
-      = NecSuf.finProdLeft (r + 1) (F.defFactor (insert μ T)) *ᵥ (F.cre μ *ᵥ q) := by
-        rw [Qproj_eq_finProdLeft_defFactor F (insert μ T)]
-                                                        -- `def_check_Q_epsilon`
-    _ = NecSuf.finProdLeft (r + 1) (F.defFactor (insert μ T)) *ᵥ (F.cre μ *ᵥ q) := rfl
+      = finiteMatrixProduct (r + 1) (F.defFactor (insert μ T)) *ᵥ (F.cre μ *ᵥ q) := by
+        rw [Qproj_succ F (insert μ T)]                  -- `def_check_Q_epsilon`
+    _ = finiteMatrixProduct (r + 1) (F.defFactor (insert μ T)) *ᵥ (F.cre μ *ᵥ q) := rfl
                                                         -- `def_product_over_check_index_set`（Lean では同じ項）
-    _ = (NecSuf.finProdLeftOmitting r μ (F.defFactor T) * F.defFactor (insert μ T) μ) *ᵥ (F.cre μ *ᵥ q) := by
-        rw [finProdLeft_eq_omitting_mul_tensorPow r μ (F.defFactor (insert μ T))
+    _ = (finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) * F.defFactor (insert μ T) μ) *ᵥ (F.cre μ *ᵥ q) := by
+        rw [moving_one_factor_of_finite_product_to_the_end_tensorPow r μ (F.defFactor (insert μ T))
           (fun j _ => F.defFactor_mul_defFactor (insert μ T) μ j), F.omittingDefFactor_insert T μ]
                                                         -- `moving_one_factor_of_finite_product_to_the_end` と因子の可換性、
                                                         -- `ν ≠ μ` で `R_ν^{(ε'(ν))} = R_ν^{(ε(ν))}`
-    _ = (NecSuf.finProdLeftOmitting r μ (F.defFactor T) * F.nOp μ) *ᵥ (F.cre μ *ᵥ q) := by
+    _ = (finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) * F.nOp μ) *ᵥ (F.cre μ *ᵥ q) := by
         rw [F.defFactor_of_mem (Finset.mem_insert_self μ T)]
                                                         -- 上の `R_μ^{(ε'(μ))} = ň_μ`
-    _ = NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ (F.nOp μ *ᵥ (F.cre μ *ᵥ q)) :=
+    _ = finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) *ᵥ (F.nOp μ *ᵥ (F.cre μ *ᵥ q)) :=
         mat_mult_associative_mulVec_tensorPow _ _ _               -- `mat_mult_associative`
-    _ = NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ ((F.nOp μ * F.cre μ) *ᵥ q) := by
+    _ = finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) *ᵥ ((F.nOp μ * F.cre μ) *ᵥ q) := by
         rw [← mat_mult_associative_mulVec_tensorPow (F.nOp μ) (F.cre μ) q]                       -- `mat_mult_associative`
-    _ = NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ (F.cre μ *ᵥ q) := by
+    _ = finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) *ᵥ (F.cre μ *ᵥ q) := by
         rw [F.nOp_mul_cre μ]                            -- Step 2 冒頭の `ň_μψ̌_μ^† = ψ̌_μ^†`
-    _ = (NecSuf.finProdLeftOmitting r μ (F.defFactor T) * F.cre μ) *ᵥ q :=
+    _ = (finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) * F.cre μ) *ᵥ q :=
         (mat_mult_associative_mulVec_tensorPow _ _ _).symm                      -- `mat_mult_associative`
-    _ = (F.cre μ * NecSuf.finProdLeftOmitting r μ (F.defFactor T)) *ᵥ q := by
+    _ = (F.cre μ * finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T)) *ᵥ q := by
         rw [F.cre_mul_omittingDefFactor T μ]            -- 上の `ψ̌_μ^†Π' = Π'ψ̌_μ^†`
-    _ = F.cre μ *ᵥ (NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ q) :=
+    _ = F.cre μ *ᵥ (finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) *ᵥ q) :=
         mat_mult_associative_mulVec_tensorPow _ _ _               -- `mat_mult_associative`
     _ = F.cre μ *ᵥ q := by rw [hP]                      -- 上の `Π'q = q`
 
@@ -648,9 +641,8 @@ theorem eta_insert_smul_cre_mulVec_generator {T : Finset (Fin M)} {μ : Fin M} {
 theorem Qproj_insert_mulVec_cre_mulVec_generator_one (F : CheckFermi 1) (T : Finset (Fin 1)) (μ : Fin 1)
     (q : Conf 1 → ℂ) : F.Qproj (insert μ T) *ᵥ (F.cre μ *ᵥ q) = F.cre μ *ᵥ q :=
   calc F.Qproj (insert μ T) *ᵥ (F.cre μ *ᵥ q)
-      = NecSuf.finProdLeft 0 (F.defFactor (insert μ T)) *ᵥ (F.cre μ *ᵥ q) := by
-        rw [Qproj_eq_finProdLeft_defFactor F (insert μ T)]
-                                                        -- `Q̌_{ε'}` の定義
+      = finiteMatrixProduct 0 (F.defFactor (insert μ T)) *ᵥ (F.cre μ *ᵥ q) := by
+        rw [Qproj_succ F (insert μ T)]                  -- `Q̌_{ε'}` の定義
     _ = F.defFactor (insert μ T) μ *ᵥ (F.cre μ *ᵥ q) := by rw [Subsingleton.elim μ 0]; rfl
                                                         -- 因子 1 つの有限積（`Fin 1` の元は `μ` だけ）
     _ = F.nOp μ *ᵥ (F.cre μ *ᵥ q) := by rw [F.defFactor_of_mem (Finset.mem_insert_self μ T)]
@@ -780,21 +772,6 @@ theorem eta_eq_eta_univ_mul (T : Finset (Fin M)) :
 def finsetOfWord (ε : Fin M → Fin 2) : Finset (Fin M) :=
   Finset.univ.filter fun j => ε j = 1
 
-theorem finsetOfWord_bijective : Function.Bijective (finsetOfWord (M := M)) := by
-  constructor
-  · intro ε ε' h
-    funext j
-    have hj : ε j = 1 ↔ ε' j = 1 := by
-      have := congrArg (fun S : Finset (Fin M) => j ∈ S) h
-      simpa [finsetOfWord] using this
-    generalize ε j = a at hj
-    generalize ε' j = b at hj
-    fin_cases a <;> fin_cases b <;> simp_all
-  · intro T
-    refine ⟨fun j => if j ∈ T then 1 else 0, ?_⟩
-    ext j
-    by_cases hj : j ∈ T <;> simp [finsetOfWord, hj]
-
 /-- 部分集合 `T`（`ε(μ) = 1 ⟺ μ ∈ T`）の値 `epsVal T` の語に戻すと `T` に戻る。人手の `|ε|_{M_col} = |ε|` を Lean の
 `(finsetOfWord (epsVal T)).card = T.card` で読むための等式で、人手の行は無い。 -/
 theorem finsetOfWord_epsVal (T : Finset (Fin M)) : finsetOfWord (fun μ => epsVal T μ) = T := by
@@ -874,7 +851,7 @@ theorem parityFactor_mul_Qproj_of_notMem {μ : Fin M} {T : Finset (Fin M)} (hμ 
     _ = F.Qproj T := matrix_sub_zero_tensorPow_from_concrete _ -- `matrix_minus_zero_matrix`
 
 /-- **原文 (4) の `P_kQ̌_ε = (−1)^{|ε|_k}Q̌_ε` の `k` についての帰納法**。人手の `P_k := ∏_{μ=1}^{k}(I − 2ň_μ)`
-（`def_finite_product_of_matrices`。左から掛ける）は Lean の `NecSuf.finProdLeft r A`、人手の `k` が Lean の `r + 1`、
+（`def_finite_product_of_matrices`。左から掛ける）は Lean の `finiteMatrixProduct r A`、人手の `k` が Lean の `r + 1`、
 `|ε|_k`（`def_number_of_ones_of_binary_assignment_among_first_indices`）は先頭の `k` 成分の語 `e` の `(finsetOfWord e).card` である。
 人手が「上の `ε(μ) = 1`・`ε(μ) = 0` の場合の鎖（`μ → 1`・`μ → k+1`）」として引く鎖を、仮定 `h1`・`h0` として受ける。
 
@@ -883,12 +860,12 @@ theorem finProdLeft_mul_Qproj (T : Finset (Fin M)) :
     ∀ (r : ℕ) (A : Fin (r + 1) → TensorPow M) (e : Fin (r + 1) → Fin 2),
       (∀ j, e j = 1 → A j * F.Qproj T = (-1 : ℂ) • F.Qproj T) →
       (∀ j, e j = 0 → A j * F.Qproj T = F.Qproj T) →
-      NecSuf.finProdLeft r A * F.Qproj T = (-1 : ℂ) ^ (finsetOfWord e).card • F.Qproj T
+      finiteMatrixProduct r A * F.Qproj T = (-1 : ℂ) ^ (finsetOfWord e).card • F.Qproj T
   | 0, A, e, h1, h0 => by
     rcases binaryWord_fin_two_eq_one_or_zero (e 0) with he | he
     · -- `ε(1) = 1` なら `|ε|_1 = 1`
       have hc : (finsetOfWord e).card = 1 := by rw [card_finsetOfWord_one, he]; rfl
-      calc NecSuf.finProdLeft 0 A * F.Qproj T
+      calc finiteMatrixProduct 0 A * F.Qproj T
           = A 0 * F.Qproj T := rfl                      -- `def_finite_product_of_matrices`
         _ = (-1 : ℂ) • F.Qproj T := h1 0 he             -- 上の `ε(μ) = 1` の場合の鎖（`μ → 1`）
         _ = ((1 : ℂ) * (-1)) • F.Qproj T := by rw [complex_numbers_form_a_field_one_mul]
@@ -901,7 +878,7 @@ theorem finProdLeft_mul_Qproj (T : Finset (Fin M)) :
                                                         -- `|ε|_1 = 1`
     · -- `ε(1) = 0` なら `|ε|_1 = 0`
       have hc : (finsetOfWord e).card = 0 := by rw [card_finsetOfWord_one, he]; rfl
-      calc NecSuf.finProdLeft 0 A * F.Qproj T
+      calc finiteMatrixProduct 0 A * F.Qproj T
           = A 0 * F.Qproj T := rfl                      -- `def_finite_product_of_matrices`
         _ = F.Qproj T := h0 0 he                        -- 上の `ε(μ) = 0` の場合の鎖（`μ → 1`）
         _ = (1 : ℂ) • F.Qproj T := (one_smul_tensorPow _).symm
@@ -920,14 +897,14 @@ theorem finProdLeft_mul_Qproj (T : Finset (Fin M)) :
       have hk : (finsetOfWord e).card
           = (finsetOfWord (fun j : Fin (r + 1) => e (Fin.castSucc j))).card + 1 := by
         rw [hcount, he]; rfl
-      calc NecSuf.finProdLeft (r + 1) A * F.Qproj T
-          = (NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * A (Fin.last (r + 1))) * F.Qproj T := rfl
+      calc finiteMatrixProduct (r + 1) A * F.Qproj T
+          = (finiteMatrixProduct r (fun j => A (Fin.castSucc j)) * A (Fin.last (r + 1))) * F.Qproj T := rfl
                                                         -- `def_finite_product_of_matrices`
-        _ = NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * (A (Fin.last (r + 1)) * F.Qproj T) :=
+        _ = finiteMatrixProduct r (fun j => A (Fin.castSucc j)) * (A (Fin.last (r + 1)) * F.Qproj T) :=
             mat_mult_associative_tensorPow _ _ _        -- `mat_mult_associative`
-        _ = NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * ((-1 : ℂ) • F.Qproj T) := by
+        _ = finiteMatrixProduct r (fun j => A (Fin.castSucc j)) * ((-1 : ℂ) • F.Qproj T) := by
             rw [h1 _ he]                                -- 上の `ε(μ) = 1` の場合の鎖（`μ → k+1`）
-        _ = (-1 : ℂ) • (NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * F.Qproj T) :=
+        _ = (-1 : ℂ) • (finiteMatrixProduct r (fun j => A (Fin.castSucc j)) * F.Qproj T) :=
             mul_smul_matrix_tensorPow _ _ _             -- `scalar_multiple_factors_out_of_right_factor`
         _ = (-1 : ℂ) • ((-1 : ℂ) ^ (finsetOfWord (fun j : Fin (r + 1) => e (Fin.castSucc j))).card
               • F.Qproj T) := by rw [ih]                -- 帰納法の仮定
@@ -945,12 +922,12 @@ theorem finProdLeft_mul_Qproj (T : Finset (Fin M)) :
       have hk : (finsetOfWord e).card
           = (finsetOfWord (fun j : Fin (r + 1) => e (Fin.castSucc j))).card := by
         rw [hcount, he]; rfl
-      calc NecSuf.finProdLeft (r + 1) A * F.Qproj T
-          = (NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * A (Fin.last (r + 1))) * F.Qproj T := rfl
+      calc finiteMatrixProduct (r + 1) A * F.Qproj T
+          = (finiteMatrixProduct r (fun j => A (Fin.castSucc j)) * A (Fin.last (r + 1))) * F.Qproj T := rfl
                                                         -- `def_finite_product_of_matrices`
-        _ = NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * (A (Fin.last (r + 1)) * F.Qproj T) :=
+        _ = finiteMatrixProduct r (fun j => A (Fin.castSucc j)) * (A (Fin.last (r + 1)) * F.Qproj T) :=
             mat_mult_associative_tensorPow _ _ _        -- `mat_mult_associative`
-        _ = NecSuf.finProdLeft r (fun j => A (Fin.castSucc j)) * F.Qproj T := by
+        _ = finiteMatrixProduct r (fun j => A (Fin.castSucc j)) * F.Qproj T := by
             rw [h0 _ he]                                -- 上の `ε(μ) = 0` の場合の鎖（`μ → k+1`）
         _ = (-1 : ℂ) ^ (finsetOfWord (fun j : Fin (r + 1) => e (Fin.castSucc j))).card • F.Qproj T := ih
                                                         -- 帰納法の仮定
@@ -962,7 +939,7 @@ theorem finProdLeft_mul_Qproj (T : Finset (Fin M)) :
 noncomputable def parityProd : TensorPow M :=
   match M, F with
   | 0, _ => 1
-  | r + 1, F => NecSuf.finProdLeft r F.parityFactor
+  | r + 1, F => finiteMatrixProduct r F.parityFactor
 
 /-- 原文 (4) の `P_{M_col}Q̌_ε = (−1)^{|ε|_{M_col}}Q̌_ε = (−1)^{|ε|}Q̌_ε`（帰納法の `k = M_col` と `|ε|_{M_col} = |ε|`）。
 人手の `ε` は Lean の `T`、語 `ε` は `epsVal T`、`|ε|` は `T.card` である。
@@ -981,7 +958,7 @@ theorem parityProd_mul_Qproj (T : Finset (Fin M)) :
                                                         -- `|ε| = 0` と `def_power_of_complex_number` の `z^0 := 1_ℂ`
   | r + 1, F, T =>
     calc F.parityProd * F.Qproj T
-        = NecSuf.finProdLeft r F.parityFactor * F.Qproj T := rfl
+        = finiteMatrixProduct r F.parityFactor * F.Qproj T := rfl
                                                         -- `P := P_{M_col}`
       _ = (-1 : ℂ) ^ (finsetOfWord (fun μ => epsVal T μ)).card • F.Qproj T :=
           F.finProdLeft_mul_Qproj T r _ _
@@ -1028,52 +1005,42 @@ theorem epsilon_mul_Qproj_eq_smul_parityProd_mul (T : Finset (Fin M)) :
     _ = (F.eta Finset.univ * (-1 : ℂ) ^ M) • (F.parityProd * F.Qproj T) := by
         rw [F.parityProd_mul_Qproj T]                   -- 上の `PQ̌_ε = P_{M_col}Q̌_ε = (−1)^{|ε|}Q̌_ε`
 
-/-- Lean の `sum_Qproj` の和（部分集合の上の `Finset.sum`）は、人手の和 `Σ_{ε∈{0,1}^𝓜̌}`（`def_sum_over_binary_words`、
-Lean の `NecSuf.binWordSum`）に等しい。人手の証明の行ではなく、Lean の二つの和をつなぐ等式である
-（`ClaimCheckJointEigenspace.lean` の `CheckFermiSetup.sum_Qproj_eq_binWordSum` と同じ作り）。 -/
-theorem sum_Qproj_eq_binWordSum {r : ℕ} (F : CheckFermi (r + 1)) :
-    ∑ T : Finset (Fin (r + 1)), F.Qproj T = NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfWord ε)) :=
-  calc ∑ T : Finset (Fin (r + 1)), F.Qproj T
-      = ∑ ε : Fin (r + 1) → Fin 2, F.Qproj (finsetOfWord ε) :=
-        (Fintype.sum_bijective finsetOfWord finsetOfWord_bijective _ _ (fun _ => rfl)).symm
-                                                        -- 語から部分集合への全単射で添字を付け替える
-    _ = NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfWord ε)) := (NecSuf.binWordSum_eq_sum r _).symm
-                                                        -- 必要十分版（加法についての可換モノイド）
-
-/-- `check_joint_eigenspace_decomposition` (2) の `Σ_εQ̌_ε = I` を人手の和（`def_sum_over_binary_words`）で述べたもの。 -/
+/-- `check_joint_eigenspace_decomposition` (2) の `Σ_εQ̌_ε = I`（人手の和は `def_sum_over_binary_words` の `Mat(2^M, ℂ)` の場合
+`binaryWordMatrixSum_tensorPow`）。語 `ε` の `Q̌_ε` は `finsetOfWord ε` の `Qproj` で、`finsetOfWord ε` は章 018 の設定の
+`wordFinset ε` と同じ集合なので、その Step 2 の 4 行の鎖 `sum_Qproj_step2` そのものである。 -/
 theorem binWordSum_Qproj {r : ℕ} (F : CheckFermi (r + 1)) :
-    NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfWord ε)) = 1 := by
-  rw [← sum_Qproj_eq_binWordSum F, F.sum_Qproj]
+    binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfWord ε)) = 1 :=
+  sum_Qproj_step2 F
 
 /-- **原文 (4) の 9 行の鎖**: `ε = εI = εΣ_εQ̌_ε = … = cP = η_{(1,…,1)}(−1)^{M_col}∏_{μ=1}^{M_col}(I − 2ň_μ)`。
-人手の `M_col ≥ 1` が Lean の `r + 1`、人手の和 `Σ_ε` が `NecSuf.binWordSum r`、`P` が `F.parityProd`
-（`M = r + 1` では `NecSuf.finProdLeft r F.parityFactor`）である。 -/
+人手の `M_col ≥ 1` が Lean の `r + 1`、人手の和 `Σ_ε` が `binaryWordMatrixSum_tensorPow r`、`P` が `F.parityProd`
+（`M = r + 1` では `finiteMatrixProduct r F.parityFactor`）である。 -/
 theorem epsilon_eq_parityProd_succ {r : ℕ} (F : CheckFermi (r + 1)) :
-    epsilon (r + 1) = (F.eta Finset.univ * (-1 : ℂ) ^ (r + 1)) • NecSuf.finProdLeft r F.parityFactor :=
+    epsilon (r + 1) = (F.eta Finset.univ * (-1 : ℂ) ^ (r + 1)) • finiteMatrixProduct r F.parityFactor :=
   calc epsilon (r + 1)
       = epsilon (r + 1) * 1 := (mul_identity_matrix_tensorPow _).symm
                                                         -- `identity_matrix_is_right_unit_of_mat_mult`
-    _ = epsilon (r + 1) * NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfWord ε)) := by
+    _ = epsilon (r + 1) * binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfWord ε)) := by
         rw [binWordSum_Qproj F]                         -- `check_joint_eigenspace_decomposition` (2)
-    _ = NecSuf.binWordSum r (fun ε => epsilon (r + 1) * F.Qproj (finsetOfWord ε)) :=
-        mul_binWordSum_tensorPow r _ _                  -- `sum_over_binary_words_distributes_in_right_factor`
-    _ = NecSuf.binWordSum r (fun ε =>
+    _ = binaryWordMatrixSum_tensorPow r (fun ε => epsilon (r + 1) * F.Qproj (finsetOfWord ε)) :=
+        mul_binaryWordMatrixSum_tensorPow r _ _                  -- `sum_over_binary_words_distributes_in_right_factor`
+    _ = binaryWordMatrixSum_tensorPow r (fun ε =>
           (F.eta Finset.univ * (-1 : ℂ) ^ (r + 1)) • (F.parityProd * F.Qproj (finsetOfWord ε))) := by
         congr 1; funext ε
         exact F.epsilon_mul_Qproj_eq_smul_parityProd_mul _
                                                         -- 上の式を `2^{M_col}` 箇所へ同時適用
-    _ = NecSuf.binWordSum r (fun ε =>
+    _ = binaryWordMatrixSum_tensorPow r (fun ε =>
           ((F.eta Finset.univ * (-1 : ℂ) ^ (r + 1)) • F.parityProd) * F.Qproj (finsetOfWord ε)) := by
         congr 1; funext ε
         exact (smul_mul_matrix_tensorPow _ _ _).symm    -- `scalar_multiple_factors_out_of_left_factor`
     _ = ((F.eta Finset.univ * (-1 : ℂ) ^ (r + 1)) • F.parityProd)
-          * NecSuf.binWordSum r (fun ε => F.Qproj (finsetOfWord ε)) :=
-        (mul_binWordSum_tensorPow r _ _).symm           -- `sum_over_binary_words_distributes_in_right_factor`
+          * binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfWord ε)) :=
+        (mul_binaryWordMatrixSum_tensorPow r _ _).symm           -- `sum_over_binary_words_distributes_in_right_factor`
     _ = ((F.eta Finset.univ * (-1 : ℂ) ^ (r + 1)) • F.parityProd) * 1 := by
         rw [binWordSum_Qproj F]                         -- `check_joint_eigenspace_decomposition` (2)
     _ = (F.eta Finset.univ * (-1 : ℂ) ^ (r + 1)) • F.parityProd := mul_identity_matrix_tensorPow _
                                                         -- `identity_matrix_is_right_unit_of_mat_mult`
-    _ = (F.eta Finset.univ * (-1 : ℂ) ^ (r + 1)) • NecSuf.finProdLeft r F.parityFactor := rfl
+    _ = (F.eta Finset.univ * (-1 : ℂ) ^ (r + 1)) • finiteMatrixProduct r F.parityFactor := rfl
                                                         -- `c`, `P` の置き方
 
 /-- 全部の `Q̌_ε` に右から掛けて一致すれば行列として一致する（`∑_ε Q̌_ε = I`）。
