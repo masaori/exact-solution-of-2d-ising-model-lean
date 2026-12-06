@@ -388,13 +388,5 @@ theorem linearity_of_T_V2 {K2 : ℝ} (hK2 : 0 < K2)
         + b • TConj (V2Units M hK2) (checkY M μ) :=
   linearity_of_T_on_check _ a b _ _
 
-/-- 本文 `linearity_of_T_V2` を、`V_2` の代わりに `V2H2Form`（`s2`, `K2star` は独立な引数）で述べた一般化。
-人手の `V_2` についての主張は `linearity_of_T_V2`。 -/
-theorem linearity_of_T_V2H2Form {s2 : ℝ} (hs2 : 0 < s2)
-    (K2star : ℂ) (a b : ℂ) (μ : ℤ) :
-    TConj (V2H2FormUnits M hs2 K2star) (a • checkZ M μ + b • checkY M μ)
-      = a • TConj (V2H2FormUnits M hs2 K2star) (checkZ M μ)
-        + b • TConj (V2H2FormUnits M hs2 K2star) (checkY M μ) :=
-  linearity_of_T_on_check _ a b _ _
 
 end Ising2D

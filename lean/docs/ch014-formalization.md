@@ -52,7 +52,7 @@
 | `Ising2D.TConj_V2_checkZ` / `..._checkY` | 原文 第 3・第 4 式（人手の `V_2` の単元 `V2Units` について。人手の鎖と 1 対 1、係数は `(cosh 2K_2^*)_ℂ` の像） | 同上 |
 | `Ising2D.linearity_of_T_on_check` | `T_g` の ℂ 線型性（人手の鎖の 6 行と 1 対 1 の `calc`。分配は `mul_add_matrix_tensorPow`・`add_mul_matrix_tensorPow`、スカラー倍は `mul_smul_matrix_tensorPow`・`smul_mul_matrix_tensorPow`。これらは添字が `Conf M` の行列についての具体版で、番号 ν^{-1} で `Fin n` の行列へ移し、本文の成分の鎖を引く（`ClaimTensorPowMatMultDistributesOverSum.lean`・`ClaimIdentityAndScalarMultipleInTensorPowProduct.lean`）） | `linearity_of_T` |
 | `Ising2D.linearity_of_T_V1plusHalf` | `T_g` の ℂ 線型性の半指数行列への特殊化 | `linearity_of_T_on_check_Z_Y` |
-| `Ising2D.linearity_of_T_V2` / `linearity_of_T_V2H2Form` | `T_g` の ℂ 線型性の `V_2`（人手の `V_2`／一般形 `V2H2Form`）への特殊化 | `linearity_of_T_V2` |
+| `Ising2D.linearity_of_T_V2` | `T_g` の ℂ 線型性の `V_2` への特殊化 | `linearity_of_T_V2` |
 | `Ising2D.B1mat_zero_zero` ほか 8 本（`DefinitionB1B2.lean`） | `B_1(θ), B_2` の 4 成分が原文の行列と一致すること | `def_B1_theta_B2` |
 | `Ising2D.actsBy_TConj_V1plusHalf` | `(T Ž, T Y̌) = (Ž, Y̌) B_1(θ~_μ)`（上の第 1・第 2 式を 2 列に並べ、`def_B1_theta_B2` の成分と突き合わせる） | `calc_of_TxT_check_Z_Y` 第 1 式 |
 | `Ising2D.actsBy_TConj_V2H2Form_check` / `actsBy_TConj_V2_check` | `(T Ž, T Y̌) = (Ž, Y̌) B_2`（同じく第 3・第 4 式から。`V_2` を `V2H2Form`／人手の `V_2` で書いた 2 本） | 同 第 2 式 |

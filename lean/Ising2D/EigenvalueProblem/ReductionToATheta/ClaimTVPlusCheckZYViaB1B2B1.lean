@@ -38,33 +38,32 @@ namespace Ising2D
 variable {M : ℕ}
 
 /-- **人手 `T_V_plus_check_Z_Y_via_B1_B2_B1`**。 -/
-theorem T_V_plus_check_Z_Y_via_B1_B2_B1 (hM : M ≠ 0) (K : IsingConst) (μ : ℤ) (K1 K2star : ℝ)
-    {s2 : ℝ} (hs2 : 0 < s2)
+theorem T_V_plus_check_Z_Y_via_B1_B2_B1 (hM : M ≠ 0) (K : IsingConst) (μ : ℤ) (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2)
     (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
     (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
-    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
-    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
+    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (Kstar K2)))
+    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (Kstar K2)))
     (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    (VPlus M s2 K1 K2star * checkZ M μ *
-          (((VPlusUnits M hs2 K1 K2star)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
-        = TVPlus M hs2 K1 K2star (checkZ M μ))
-      ∧ (VPlus M s2 K1 K2star * checkY M μ *
-          (((VPlusUnits M hs2 K1 K2star)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
-        = TVPlus M hs2 K1 K2star (checkY M μ))
-      ∧ ActsBy (TVPlus M hs2 K1 K2star).toLinearMap (checkZ M μ) (checkY M μ)
+    (VPlus M (Real.sinh (2 * K2)) K1 (Kstar K2) * checkZ M μ *
+          (((VPlusUnits M (sinh_two_mul_pos hK2) K1 (Kstar K2))⁻¹ : (TensorPow M)ˣ) : TensorPow M)
+        = TVPlus M (sinh_two_mul_pos hK2) K1 (Kstar K2) (checkZ M μ))
+      ∧ (VPlus M (Real.sinh (2 * K2)) K1 (Kstar K2) * checkY M μ *
+          (((VPlusUnits M (sinh_two_mul_pos hK2) K1 (Kstar K2))⁻¹ : (TensorPow M)ˣ) : TensorPow M)
+        = TVPlus M (sinh_two_mul_pos hK2) K1 (Kstar K2) (checkY M μ))
+      ∧ ActsBy (TVPlus M (sinh_two_mul_pos hK2) K1 (Kstar K2)).toLinearMap (checkZ M μ) (checkY M μ)
         (AMat K (thetaTilde M μ))
-      ∧ ActsBy (TVPlus M hs2 K1 K2star).toLinearMap (checkZ M μ) (checkY M μ)
-        (B1mat K1 ((thetaTilde M μ : ℝ) : ℂ) * B2mat K2star
+      ∧ ActsBy (TVPlus M (sinh_two_mul_pos hK2) K1 (Kstar K2)).toLinearMap (checkZ M μ) (checkY M μ)
+        (B1mat K1 ((thetaTilde M μ : ℝ) : ℂ) * B2mat (Kstar K2)
           * B1mat K1 ((thetaTilde M μ : ℝ) : ℂ)) := by
   refine ⟨?_, ?_, ?_⟩
   · -- 右辺を人手の 2 行目、1 行目の順に逆向きに書き換えて、左辺に揃える
-    rw [TVPlus_eq_TConj hs2]  -- 人手の 2 行目
+    rw [TVPlus_eq_TConj (sinh_two_mul_pos hK2)]  -- 人手の 2 行目
     rw [TConj_apply, VPlusUnits_val]  -- 人手の 1 行目
   · -- 右辺を人手の 2 行目、1 行目の順に逆向きに書き換えて、左辺に揃える
-    rw [TVPlus_eq_TConj hs2]  -- 人手の 2 行目
+    rw [TVPlus_eq_TConj (sinh_two_mul_pos hK2)]  -- 人手の 2 行目
     rw [TConj_apply, VPlusUnits_val]  -- 人手の 1 行目
-  have h1 := TVPlus_checkZ_checkY hM K μ K1 K2star hs2 hc1 hs1 hc2star hs2star hdual  -- 人手の 3 行目
+  have h1 := TVPlus_checkZ_checkY hM K μ K1 hK2 hc1 hs1 hc2star hs2star hdual  -- 人手の 3 行目
   refine ⟨h1, ?_⟩
-  rwa [factorization_of_A_thetaTilde (M := M) K K1 K2star μ hc1 hs1 hc2star hs2star hdual]  -- 人手の 4 行目
+  rwa [factorization_of_A_thetaTilde (M := M) K K1 (Kstar K2) μ hc1 hs1 hc2star hs2star hdual]  -- 人手の 4 行目
 
 end Ising2D

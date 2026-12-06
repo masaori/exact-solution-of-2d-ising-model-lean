@@ -95,7 +95,6 @@ targets=(
   Ising2D.TConj_V2_checkZ
   Ising2D.TConj_V2_checkY
   Ising2D.linearity_of_T_V2
-  Ising2D.linearity_of_T_V2H2Form
   # --- 数学的道具立て「クロネッカー積と多因子基底」（MathematicalTools/KroneckerProductAndMultiFactorBasis/。必要十分版は NecSuf/TensorPowerBasis.lean）---
   Ising2D.tensorPowBasis
   Ising2D.matTensorPowBasis
