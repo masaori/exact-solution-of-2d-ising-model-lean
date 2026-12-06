@@ -27,8 +27,8 @@
 人手 (a)(b) の鎖は、(P5) の列の読み取り `mulVec_basisVec_configBasisIso_apply` と (P5) の
 `basisVec_configBasisIso_apply` を両端に置く。`D_0f_{ι(s)} = (E(s))_ℂf_{ι(s)}` は `openChainD0_mulVec_basisVec_eq_energy`、
 `Gf_{ι(s)} = (s(M_col)s(1))_ℂf_{ι(s)}` は `boundaryG_mulVec_basisVec`（`D0_G_diagonal_action`）、`exp_of_diagonal_matrix` は
-`matExp_diagonal`、`real_inclusion_preserves_product` は `real_inclusion_mul` である。`complex_exp_of_real_argument` には
-Lean の具体版が無く、mathlib の `Complex.ofReal_exp` を引く。
+`matExp_diagonal`、`real_inclusion_preserves_product` は `real_inclusion_mul` である。`complex_exp_of_real_argument` は
+具体版 `complex_exp_of_real_argument`（`ClaimComplexExpOfRealArgument.lean`）を引く。
 人手 (b) の理由のうち「`ε` はすべての成分を入れ替える」は `epsilon_mulVec_basisVec`（`ε f_I = f_{π(I)}`、
 `π` は `flipConf`）であり、`ι` のもとで `π(ι(s)) = ι(-s)` となること（人手の `+1 ↦ 1`, `-1 ↦ 2` の入れ替え）を
 `configBasisIso_negSpinConf` で示す。
@@ -285,7 +285,7 @@ theorem smul_openChainD0_eq_diagonal (hM : 2 ≤ M) (K1 : ℝ) :
 /-- **人手 Step 3 (a)**: `exp(κD_0)` は対角行列で `(exp(κD_0))_{ord(s),ord(s)} = (exp(K_1E(s)))_ℂ`。
 
 1 段目は `smul_openChainD0_eq_diagonal`、2 段目は `exp_of_diagonal_matrix`（`matExp_diagonal`）、
-3 段目は対角成分ごとに `complex_exp_of_real_argument`（Lean の具体版は無く、mathlib の `Complex.ofReal_exp`）。
+3 段目は対角成分ごとに `complex_exp_of_real_argument`。
 対角成分だけを取り出した 2 行は `matExp_smul_openChainD0_apply`。 -/
 theorem matExp_smul_openChainD0 (hM : 2 ≤ M) (K1 : ℝ) :
     matExp ((K1 : ℂ) • openChainD0 M)
@@ -300,7 +300,7 @@ theorem matExp_smul_openChainD0 (hM : 2 ≤ M) (K1 : ℝ) :
         matExp_diagonal _                                          -- `exp_of_diagonal_matrix`
     _ = Matrix.diagonal (fun I =>
           ((Real.exp (K1 * openChainEnergy ((configBasisIso M).symm I)) : ℝ) : ℂ)) :=
-        congrArg Matrix.diagonal (funext fun _ => (Complex.ofReal_exp _).symm)  -- `complex_exp_of_real_argument`
+        congrArg Matrix.diagonal (funext fun _ => complex_exp_of_real_argument _)  -- `complex_exp_of_real_argument`
 
 /-- **人手 Step 3 (a) の最後の 2 行**: `(exp(κD_0))_{ord(s),ord(s)} = exp((K_1E(s))_ℂ) = (exp(K_1E(s)))_ℂ`。 -/
 theorem matExp_smul_openChainD0_apply (hM : 2 ≤ M) (K1 : ℝ) (s : SpinConf M) :
@@ -311,7 +311,7 @@ theorem matExp_smul_openChainD0_apply (hM : 2 ≤ M) (K1 : ℝ) (s : SpinConf M)
         rw [smul_openChainD0_eq_diagonal hM, matExp_diagonal, Matrix.diagonal_apply_eq,
           Equiv.symm_apply_apply]                                  -- 人手 1: `exp_of_diagonal_matrix`
     _ = ((Real.exp (K1 * openChainEnergy s) : ℝ) : ℂ) :=
-        (Complex.ofReal_exp _).symm                                -- 人手 2: `complex_exp_of_real_argument`
+        complex_exp_of_real_argument _                             -- 人手 2: `complex_exp_of_real_argument`
 
 /-- 人手 Step 4 が「(a) の `exp(κD_0)` の対角性」として使う非対角成分: `t ≠ s` なら
 `(exp(κD_0))_{ord(s),ord(t)} = 0_ℂ`（`matExp_smul_openChainD0` の対角行列の非対角成分）。 -/

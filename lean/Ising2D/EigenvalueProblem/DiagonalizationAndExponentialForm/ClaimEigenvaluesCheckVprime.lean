@@ -38,6 +38,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimContinuityOfProductsAndScalarMultiplesFromNecSuf
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixAndComplexSequenceConvergence
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfRealArgument
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
@@ -555,17 +556,6 @@ theorem partialExpSum_tendsto (g : CheckIdx M → ℝ) :
   refine h.congr fun K => ?_
   simp only [Function.comp_apply, partialExpSum, one_div]
 
-/-- **原文 `scalar_exp_is_limit_of_partial_sums`**（`eigenvalues_of_check_Vprime` Step 3 の極限の鎖の 6 行目が引く）
-（係数の集合 `K → ℂ`、`x → ǧ(ε)_ℂ`）: `Σ_{k=0}^{K} z^k/k! → exp(z)`。本文のこの主張の欄 `lean` が指す具体版で、
-`exp_of_diagonal_matrix` の具体版（`ClaimExpOfDiagonalMatrix.lean`）も引く。人手の証明の段の Lean は無く、
-mathlib の `NormedSpace.expSeries_div_hasSum_exp`（`Complex.exp_eq_exp_ℂ` で `Complex.exp` へ読み替える）で閉じる。
-添字は `partialExpSum_tendsto` と同じく `K ↦ K + 1` で送る。 -/
-theorem complex_exp_partial_sum_tendsto (z : ℂ) :
-    Tendsto (fun K => ∑ k ∈ Finset.range (K + 1), z ^ k / (k.factorial : ℂ)) atTop (𝓝 (Complex.exp z)) := by
-  have h := NormedSpace.expSeries_div_hasSum_exp z
-  rw [← Complex.exp_eq_exp_ℂ] at h
-  exact (h.tendsto_sum_nat).comp (tendsto_add_atTop_nat 1)
-
 set_option backward.isDefEq.respectTransparency false in
 /-- **原文 `eigenvalues_of_check_Vprime` Step 3**: `V̌' Q̌_ε = e^{ǧ(ε)} Q̌_ε`。人手の極限の鎖（7 行）と 1 対 1 の calc。
 
@@ -582,9 +572,9 @@ Frobenius ノルムのまま使う（どちらも人手の行ではない。収�
 - 3 行目: 部分和の鎖 `partialExpSum_mul_Qproj` を各 `K` へ。
 - 4 行目: Lean の `G` は初めから `((ǧ(ε) : ℝ) : ℂ)`（`inclusion_rr_to_cc` の `ǧ(ε)_ℂ`）なので、この行は `rfl` である。
 - 5 行目: `(1/k!) z = z (1/k!) = z/k!`（mathlib の `mul_comm`・`mul_one_div`）を各項へ。
-- 6 行目: `scalar_exp_is_limit_of_partial_sums`（`complex_exp_partial_sum_tendsto`）の極限を仮定に置いた
+- 6 行目: `scalar_exp_is_limit_of_partial_sums`（`complex_exp_partial_sum_tendsto`。`ClaimScalarExpIsLimitOfPartialSums.lean`）の極限を仮定に置いた
   `scalar_sequence_times_matrix_converges`（Lean は `TensorPow M` の系 `smul_tendsto_tensorPow`）と、`matrix_norm_triangle_inequality` (4)。
-- 7 行目: `complex_exp_of_real_argument`（Lean の具体版は無く、mathlib の `Complex.ofReal_exp`）。 -/
+- 7 行目: `complex_exp_of_real_argument`（`x → ǧ(ε)`）。 -/
 theorem Vprime_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
     F.Vprime g * F.Qproj T = ((Real.exp (F.gval g T) : ℝ) : ℂ) • F.Qproj T := by
   letI : NormedAddCommGroup (TensorPow M) := Matrix.frobeniusNormedAddCommGroup
@@ -624,8 +614,8 @@ theorem Vprime_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
     _ = Complex.exp G • Q := hcQ.limUnder_eq
                                                         -- `scalar_exp_is_limit_of_partial_sums`（`x → ǧ(ε)_ℂ`）の極限を仮定に置いた
                                                         -- `scalar_sequence_times_matrix_converges` と `matrix_norm_triangle_inequality` (4)
-    _ = ((Real.exp (F.gval g T) : ℝ) : ℂ) • Q := by rw [Complex.ofReal_exp]
-                                                        -- `complex_exp_of_real_argument`（`x → ǧ(ε)`。Lean の具体版は無く、mathlib の `Complex.ofReal_exp`）
+    _ = ((Real.exp (F.gval g T) : ℝ) : ℂ) • Q := by rw [← complex_exp_of_real_argument]
+                                                        -- `complex_exp_of_real_argument`（`x → ǧ(ε)`）
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **原文 `eigenvalues_of_check_Vprime` Step 3'**: 左右を入れ替えた形 `Q̌_ε V̌' = e^{ǧ(ε)} Q̌_ε`（単純性の証明で使う）。
@@ -671,7 +661,7 @@ theorem Qproj_mul_Vprime (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
     _ = Complex.exp G • Q := hcQ.limUnder_eq
                                                         -- `scalar_exp_is_limit_of_partial_sums` の極限を仮定に置いた
                                                         -- `scalar_sequence_times_matrix_converges` と `matrix_norm_triangle_inequality` (4)
-    _ = ((Real.exp (F.gval g T) : ℝ) : ℂ) • Q := by rw [Complex.ofReal_exp]
+    _ = ((Real.exp (F.gval g T) : ℝ) : ℂ) • Q := by rw [← complex_exp_of_real_argument]
                                                         -- `complex_exp_of_real_argument`（`x → ǧ(ε)`）
 
 /-- **原文 `eigenvalues_of_check_Vprime` Step 4 の後半の鎖**: `im Q̌_ε` の元は固有値 `e^{ǧ(ε)}` の固有ベクトル。
