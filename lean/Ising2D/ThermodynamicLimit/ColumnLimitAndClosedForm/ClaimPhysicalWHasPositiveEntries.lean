@@ -132,8 +132,7 @@ theorem physicalV1halfC_apply_of_ne (K1 : ℝ) {p q : Conf M} (hpq : p ≠ q) :
 
 /-- **人手 Step 1 の `B_{kk}` の鎖**（`k := ν(ι(μ))`）: `B_{kk} = b(μ)_ℂ`。
 
-`def_matrix_scalar_multiple` は具体版が無く `Matrix.smul_apply`、`complex_exp_of_real_argument` は具体版が無く
-`Complex.ofReal_exp`（既存の慣行どおり）。 -/
+`def_matrix_scalar_multiple` は具体版が無く `Matrix.smul_apply`。 -/
 theorem physicalV1halfC_apply_configBasisIso_self (K1 : ℝ) (μ : SpinConf M) :
     physicalV1halfC M K1 (configBasisIso M μ) (configBasisIso M μ)
       = ((squareRootV1DiagonalEntry K1 μ : ℝ) : ℂ) :=
@@ -151,7 +150,7 @@ theorem physicalV1halfC_apply_configBasisIso_self (K1 : ℝ) (μ : SpinConf M) :
     _ = Complex.exp (((K1 / 2 * adjacentSpinProductSum μ : ℝ) : ℂ)) := by
         rw [real_inclusion_mul]                               -- `real_inclusion_preserves_product`
     _ = ((Real.exp (K1 / 2 * adjacentSpinProductSum μ) : ℝ) : ℂ) :=
-        (Complex.ofReal_exp _).symm                           -- `complex_exp_of_real_argument`
+        complex_exp_of_real_argument _                        -- `complex_exp_of_real_argument`
     _ = ((squareRootV1DiagonalEntry K1 μ : ℝ) : ℂ) := rfl     -- `b(μ)` の定義
 
 /-! ## 準備: `e(μ,μ')`・`v(μ,μ')` -/

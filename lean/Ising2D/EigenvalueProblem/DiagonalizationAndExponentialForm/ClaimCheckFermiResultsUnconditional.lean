@@ -32,6 +32,9 @@ import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGam
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTVPlusAction
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfRealArgument
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 
 namespace Ising2D
 
@@ -89,30 +92,70 @@ theorem checkPsi_car' (hM : M ≠ 0) {μ ν : ℤ}
       ∧ acomm (checkPsi P.const M μ) (checkPsi P.const M ν) = 0 :=
   checkPsi_car P.const hM hμ hν (gamma2_thetaTilde_ne_zero_checkIndex P hM hμ)
 
-/-- **`action_of_T_check_Vprime_on_check_psi`（015 章の仮定なし）**。 -/
+/-- **`action_of_T_check_Vprime_on_check_psi`（015 章の仮定なし）**:
+`T_{(V̌')}(ψ̌_μ^†) = (exp(+γ(θ̃_μ)))_ℂ ψ̌_μ^†`、`T_{(V̌')}(ψ̌_μ) = (exp(-γ(θ̃_μ)))_ℂ ψ̌_μ`。
+Step 6 の一般形は `matExp_conj_eigen_of_scalar_of_exp_product`（`W → ψ̌_μ^†, c → g_μ` と `W → ψ̌_μ, c → -g_μ`）で、
+結論の鎖の最後の行は `complex_exp_of_real_argument`（`x → ±γ(θ̃_μ)`）である。 -/
 theorem TCheckVprime_checkPsi_pair (hM : M ≠ 0) (j : Fin M) :
     TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
-        = Complex.exp (gammaTildeC P M (finIndexToZZ M j))
+        = ((Real.exp (gammaTilde P M (finIndexToZZ M j)) : ℝ) : ℂ)
           • checkPsiDag P.const M (finIndexToZZ M j)
       ∧ TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsi P.const M (finIndexToZZ M j))
-        = Complex.exp (-gammaTildeC P M (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j) := by
+        = ((Real.exp (-gammaTilde P M (finIndexToZZ M j)) : ℝ) : ℂ)
+          • checkPsi P.const M (finIndexToZZ M j) := by
   have hscalar (z : ℂ) : matExp (z • (1 : TensorPow M)) = Complex.exp z • (1 : TensorPow M) := by
     rw [show z • (1 : TensorPow M) = Matrix.diagonal (fun _ => z) by
       simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) z)]
     rw [matExp_diagonal]
     simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) (Complex.exp z)).symm
-  constructor
-  · rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
+  -- Step 6（`W → ψ̌_μ^†`、`c → g_μ`）
+  have hDag : TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
+      = Complex.exp (gammaTildeC P M (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j) := by
+    rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
     exact matExp_conj_eigen_of_scalar_of_exp_product
       (lie_checkX_checkPsiDag P.const (gammaTildeC P M) hM
         (gamma2_thetaTilde_ne_zero_of_checkIndex P hM) j)
       (hscalar (gammaTildeC P M (finIndexToZZ M j)))
-  · rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
+  -- Step 6（`W → ψ̌_μ`、`c → -g_μ`）
+  have hPsi : TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsi P.const M (finIndexToZZ M j))
+      = Complex.exp (-gammaTildeC P M (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j) := by
+    rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
     exact matExp_conj_eigen_of_scalar_of_exp_product
       (lie_checkX_checkPsi P.const (gammaTildeC P M) hM
         (gamma2_thetaTilde_ne_zero_of_checkIndex P hM)
         (fun μ _ => gammaTildeC_conj P hM μ) j)
       (hscalar (-gammaTildeC P M (finIndexToZZ M j)))
+  -- `-g_μ = (-γ(θ̃_μ))_ℂ` の鎖
+  have hneg : -gammaTildeC P M (finIndexToZZ M j) = ((-gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) :=
+    calc -gammaTildeC P M (finIndexToZZ M j)
+        = -((gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) := rfl
+                                        -- `g_μ` の定め方
+      _ = ((-1 : ℝ) : ℂ) * ((gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) :=
+          complex_neg_eq_ofReal_neg_one_mul _
+                                        -- `multiply_by_minus_one`（`-1_ℂ = (-1)_ℂ` は `inclusion_rr_to_cc`）
+      _ = (((-1) * gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) := real_inclusion_mul _ _
+                                        -- `real_inclusion_preserves_product`
+      _ = ((-gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) := by rw [neg_one_mul]
+                                        -- `ℝ` の `(-1)x = -x`
+  refine ⟨?_, ?_⟩
+  · calc TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
+        = Complex.exp (gammaTildeC P M (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j) := hDag
+                                        -- Step 6（`W → ψ̌_μ^†`、`c → g_μ`）
+      _ = Complex.exp ((gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ)
+            • checkPsiDag P.const M (finIndexToZZ M j) := rfl
+                                        -- `g_μ` の定め方
+      _ = ((Real.exp (gammaTilde P M (finIndexToZZ M j)) : ℝ) : ℂ)
+            • checkPsiDag P.const M (finIndexToZZ M j) := by rw [complex_exp_of_real_argument]
+                                        -- `complex_exp_of_real_argument`（`x → γ(θ̃_μ)`）
+  · calc TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsi P.const M (finIndexToZZ M j))
+        = Complex.exp (-gammaTildeC P M (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j) := hPsi
+                                        -- Step 6（`W → ψ̌_μ`、`c → -g_μ`）
+      _ = Complex.exp ((-gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ)
+            • checkPsi P.const M (finIndexToZZ M j) := by rw [hneg]
+                                        -- 直前の等式
+      _ = ((Real.exp (-gammaTilde P M (finIndexToZZ M j)) : ℝ) : ℂ)
+            • checkPsi P.const M (finIndexToZZ M j) := by rw [complex_exp_of_real_argument]
+                                        -- `complex_exp_of_real_argument`（`x → -γ(θ̃_μ)`）
 
 /-- **`T_V_plus_eq_T_check_Vprime`（015 章の仮定なし。残るのは 014 章の `hT` だけ）**。 -/
 theorem TVPlus_eq_TCheckVprime' (hM : M ≠ 0)
