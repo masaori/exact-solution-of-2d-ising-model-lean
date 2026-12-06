@@ -4014,7 +4014,7 @@ V_1^{(+)}
 &= \bigl(\exp(\kappa D_0)\bigr)_{\mathrm{ord}(s),\mathrm{ord}(s)}\,\bigl(\varepsilon_{\mathrm{ord}(s),\mathrm{ord}(-s)}(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}\bigr)
 &&(\because \blkref{mat_mult}\ \text{と (b)、} \blkref{finite_sum_with_single_nonzero_term}) \\
 &= \bigl(\exp(\kappa D_0)\bigr)_{\mathrm{ord}(s),\mathrm{ord}(s)}\,\bigl(1_{\mathbb{C}}(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}\bigr)
-&&(\because \text{(b) の}\ \delta_{-(-s)=s} = 1_{\mathbb{C}}) \\
+&&(\because \text{(b) の}\ \delta_{-(-s)=s} = 1_{\mathbb{C}}\ \text{（}-(-s) = s\ \text{は}\ \blkref{negated_row_configuration_is_involutive}\text{）}) \\
 &= \bigl(\exp(\kappa D_0)\bigr)_{\mathrm{ord}(s),\mathrm{ord}(s)}\,(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}
 &&(\because \blkref{complex_numbers_form_a_field}\ \text{の積の単位元}) \\
 &= \Bigl(\exp\bigl(K_1E(s)\bigr)\Bigr)_{\mathbb{C}}\,(V_2)_{\mathrm{ord}(-s),\mathrm{ord}(s)}
