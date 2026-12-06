@@ -4,10 +4,10 @@
 対応する人手証明のラベル: **`cosh_sinh_coefficient_conversion_for_check`**。
 人手証明と 1 対 1 の具体版は `EigenvalueProblem/ReductionToATheta/ClaimCoefficientConversion.lean` にある。
 
-具体版の手順は「補題 1 → `nesting_of_commutator_of_H_and_check_Z` の代入 → スカラーの整理と補題 2」である。
+具体版の手順は「生成子のスカラー倍 → `nesting_of_commutator_of_H_and_check_Z` の代入 → スカラーの整理と補題 2」である。
 ここでは同じ手順のまま、前の 2 段を必要十分版の特殊化に差し替えて 8 本を得る。
 
-- **補題 1** は必要十分版 `Ising2D.NecSuf.iterComm_smul_left`（`Ising2D/NecSuf/IteratedCommutatorSmul.lean`）の特殊化
+- **生成子のスカラー倍**（人手の準備 `(⋆)`）は必要十分版 `Ising2D.NecSuf.iterComm_smul_left`（`Ising2D/NecSuf/IteratedCommutatorSmul.lean`）の特殊化
   `adPow_smul_left_of_necSuf` で当てる。
 - **代入する入れ子交換子**は必要十分版 `Ising2D.NecSuf.nested_*`（`Ising2D/NecSuf/NestedCommutatorTwoDim.lean`）の特殊化
   `nesting_*_of_necSuf`（`ClaimNestedCommutatorFromNecSuf.lean`）で当てる。
@@ -27,9 +27,9 @@ namespace Ising2D
 
 variable {M : ℕ}
 
-/-! ## 補題 1 を必要十分版の特殊化として得る -/
+/-! ## 生成子のスカラー倍を必要十分版の特殊化として得る -/
 
-/-- 人手の補題 1 を必要十分版 `NecSuf.iterComm_smul_left` の特殊化として得たもの。 -/
+/-- 人手の準備（生成子のスカラー倍）を必要十分版 `NecSuf.iterComm_smul_left` の特殊化として得たもの。 -/
 theorem adPow_smul_left_of_necSuf (α : ℂ) (X W : TensorPow M) (n : ℕ) :
     adPow (α • X) n W = α ^ n • adPow X n W := by
   rw [adPow_eq_iterComm, adPow_eq_iterComm, NecSuf.iterComm_smul_left]
@@ -42,7 +42,7 @@ private theorem neg_one_pow_mul_self (k : ℕ) : (-1 : ℂ) ^ k * (-1 : ℂ) ^ k
 private theorem neg_one_pow_mul_succ (k : ℕ) : (-1 : ℂ) ^ k * (-1 : ℂ) ^ (k + 1) = -1 := by
   rw [pow_succ, ← mul_assoc, neg_one_pow_mul_self, one_mul]
 
-/-! ## 8 本を、補題 1 と入れ子交換子の必要十分版の特殊化から得る -/
+/-! ## 8 本を、生成子のスカラー倍と入れ子交換子の必要十分版の特殊化から得る -/
 
 /-- 人手 (h1.z) 偶数側を必要十分版の特殊化から得たもの。 -/
 theorem conversion_H1Plus_checkZ_even_of_necSuf (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :

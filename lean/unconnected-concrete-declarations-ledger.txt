@@ -269,7 +269,6 @@ Ising2D.matrix_mul_right_tendsto
 Ising2D.matrix_mul_smul_comm_of_commute
 Ising2D.matrix_mul_sub_eq_sub_mul_of_commute
 Ising2D.matrix_smul_add
-Ising2D.matrix_smul_sub
 Ising2D.matrix_sub_eq_add_real_neg_one_smul
 Ising2D.matrix_sub_hasRealEntries
 Ising2D.maxOfRealFamily

@@ -34,7 +34,7 @@
     （`PartitionFunction/TransferMatrixRepresentation/DefinitionTransferMatrix.lean` 冒頭の「行列の添字」）なので段は無い。
   * 2 行目の `exp_of_diagonal_matrix` を対角行列 `K_1D` へ → `matrixExp_diagonal_apply`。
   * 3 行目の `real_inclusion_preserves_product` → `real_inclusion_mul`、4 行目の `complex_exp_of_real_argument` →
-    具体版が無く `Complex.ofReal_exp`。mathlib の `push_cast`・`Complex.ofReal_mul` は使わない。
+    具体版 `complex_exp_of_real_argument`。mathlib の `push_cast`・`Complex.ofReal_mul` は使わない。
   * 6 行目の `ord(μ) = ord(μ') ⟺ μ = μ'`（`row_configuration_numbering_bijective` の単射性）
     → Lean の添字では `ι(μ) = ι(μ') ⟺ μ = μ'`（`configBasisIso_eq_iff`）。
   * 7 行目の `= (V_1)_{ord(μ),ord(μ')}`（`def_transfer_matrix`）→ `V1_apply_configBasisIso`
@@ -57,6 +57,7 @@ import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSigmaZDiagona
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfRealArgument
 
 namespace Ising2D
 
@@ -171,8 +172,7 @@ open Classical in
 `(exp(K_1D))_{ord(μ),ord(μ')} = δ_{μ=μ'} exp(K_1 ∑_m μ(m)μ(m+1))`。
 
 人手の 1 行目・5 行目（`config_numbering_equals_kronecker_numbering`、`ord(μ)` と `ν(ι(μ))` の読み替え）は、
-Lean では行列の添字が `ι(μ)` そのものなので段は無い。`complex_exp_of_real_argument` は具体版が無く
-`Complex.ofReal_exp`（既存の慣行どおり）。6 行目の `δ_{μ=μ'}` は人手の記法どおり実数の `1`・`0` で書き、
+Lean では行列の添字が `ι(μ)` そのものなので段は無い。6 行目の `δ_{μ=μ'}` は人手の記法どおり実数の `1`・`0` で書き、
 `0_ℂ = (0)_ℂ` は `inclusion_rr_to_cc` の略記（`Complex.ofReal_zero`）として読む。 -/
 theorem V1PauliForm_apply_configBasisIso (K1 : ℝ) (μ μ' : SpinConf M) :
     V1PauliForm M (K1 : ℂ) (configBasisIso M μ) (configBasisIso M μ')
@@ -190,7 +190,7 @@ theorem V1PauliForm_apply_configBasisIso (K1 : ℝ) (μ μ' : SpinConf M) :
         rw [real_inclusion_mul]                               -- `real_inclusion_preserves_product`
     _ = if configBasisIso M μ = configBasisIso M μ'
           then ((Real.exp (K1 * adjacentSpinProductSum μ) : ℝ) : ℂ) else 0 := by
-        rw [Complex.ofReal_exp]                               -- `complex_exp_of_real_argument`
+        rw [complex_exp_of_real_argument]                     -- `complex_exp_of_real_argument`
     _ = (((if μ = μ' then 1 else 0 : ℝ) *
           Real.exp (K1 * ∑ m : Fin M, (μ m : ℝ) * (μ (nextSite m) : ℝ)) : ℝ) : ℂ) := by
         -- `row_configuration_numbering_bijective` の単射性より `ι(μ) = ι(μ') ⟺ μ = μ'`

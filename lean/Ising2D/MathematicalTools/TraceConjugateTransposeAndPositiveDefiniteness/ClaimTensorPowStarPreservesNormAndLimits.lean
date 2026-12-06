@@ -23,12 +23,13 @@
 * 共役転置は `matrix_conf_conjTranspose_apply`（`def_hermitian_positive_definite`）、差の成分は `matrix_conf_sub_apply`・`tensorPow_sub_apply`
   （`def_matrix_difference`）を引く。共役転置の値は型 `Matrix (Conf M) (Conf M) ℂ` と書かれるので、その差は `matrix_conf_sub_apply` を引く。
 * 複素共役の性質は `Fin n` の場合と同じく、`complex_conjugate_of_difference` の具体版 `complex_conjugate_of_difference_eq` を引き、
-  `abs_of_complex_conjugate` は具体版が無いので mathlib の `norm_star` を引く。`ℝ` の有限和の順序の入れ替えは本文に主張が無く `Finset.sum_comm` を引く
+  `abs_of_complex_conjugate` は具体版 `abs_of_complex_conjugate` を引く。`ℝ` の有限和の順序の入れ替えは本文に主張が無く `Finset.sum_comm` を引く
   （`ClaimStarPreservesNormAndLimits.lean` と同じ扱い）。
 -/
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionConjugateTransposeAndHermitian
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifference
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimAbsOfComplexConjugate
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Complex.Basic
 
@@ -46,7 +47,7 @@ theorem conjTranspose_norm_tensorPow {M : ℕ} (A : TensorPow M) : ‖Aᴴ‖ = 
     _ = (∑ k, ∑ l, ‖star (A l k)‖ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := by
         simp only [matrix_conf_conjTranspose_apply]                           -- `def_hermitian_positive_definite` を各項へ
     _ = (∑ k, ∑ l, ‖A l k‖ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := by
-        simp only [norm_star]                                                 -- `abs_of_complex_conjugate` を各項へ
+        simp only [abs_of_complex_conjugate]                                       -- `abs_of_complex_conjugate` を各項へ
     _ = (∑ l, ∑ k, ‖A l k‖ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := by
         rw [Finset.sum_comm]                                                  -- `ℝ` の有限和の順序の入れ替え
     _ = ‖A‖ := (Matrix.frobenius_norm_def A).symm                             -- `def_matrix_norm` の `i = l`, `j = k`

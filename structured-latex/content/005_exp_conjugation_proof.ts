@@ -232,6 +232,7 @@ export default defineBlocks([
     kind: "claim",
     title: { text: "複素共役の絶対値" },
     labels: ["abs_of_complex_conjugate"],
+    lean: ["Ising2D.abs_of_complex_conjugate"],
     statement: [
       paragraph([
         math(String.raw`z \in \mathbb{C}`),
@@ -1664,6 +1665,7 @@ h
     kind: "claim",
     title: { text: "スカラー倍どうしの交換子は、係数の積のスカラー倍に等しい" },
     labels: ["commutator_of_scalar_multiples"],
+    lean: ["Ising2D.commutator_of_scalar_multiples", "Ising2D.commutator_of_scalar_multiples_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`n\in\mathbb{Z}_{\ge 1}`),

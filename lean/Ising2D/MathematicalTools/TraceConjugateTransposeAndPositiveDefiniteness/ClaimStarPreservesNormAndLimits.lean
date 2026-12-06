@@ -27,7 +27,7 @@
   （`structured-latex/content/005_exp_conjugation_proof.ts`）のうち前の 3 つは、具体版
   `complex_conjugate_of_sum_two`（`m = 2`）・`complex_conjugate_of_product_eq`・`complex_conjugate_of_difference_eq`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifference.lean`）と、
   和の具体版を添字 `Fin n` へ読み替えた `complex_conjugate_star_finite_sum`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifferenceStarForm.lean`）を引く。
-  `abs_of_complex_conjugate` は具体版が無く、mathlib の `norm_star` を引く。
+  `abs_of_complex_conjugate` は具体版 `abs_of_complex_conjugate` を引く。
   `ℂ` の積の可換性（`complex_numbers_form_a_field`）は、主張から取り出した `complex_numbers_form_a_field_mul_comm`、`ℝ` の有限和の順序の入れ替えは本文に主張が無く `Finset.sum_comm` を引く
   （`ClaimTransposePreservesMatrixNormAndLimits.lean` と同じ扱い）。
 * ノルムは mathlib の Frobenius ノルム（`Matrix.frobenius_norm_def`）で、`def_matrix_norm` の行列ノルムと値が一致する。
@@ -39,6 +39,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifferenceStarForm
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimAbsOfComplexConjugate
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Complex.Basic
 
@@ -98,7 +99,7 @@ theorem matrix_conjTranspose_norm {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) : �
         Matrix.frobenius_norm_def _                                           -- `def_matrix_norm`（`A → A^*`）
     _ = (∑ k, ∑ l, ‖star (A l k)‖ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := rfl             -- `def_hermitian_positive_definite` を各項へ
     _ = (∑ k, ∑ l, ‖A l k‖ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := by
-        simp only [norm_star]                                                 -- `abs_of_complex_conjugate` を各項へ
+        simp only [abs_of_complex_conjugate]                                       -- `abs_of_complex_conjugate` を各項へ
     _ = (∑ l, ∑ k, ‖A l k‖ ^ (2 : ℝ)) ^ (1 / 2 : ℝ) := by
         rw [Finset.sum_comm]                                                  -- `ℝ` の有限和の順序の入れ替え
     _ = ‖A‖ := (Matrix.frobenius_norm_def A).symm                             -- `def_matrix_norm` の `i = l`, `j = k`

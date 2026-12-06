@@ -231,7 +231,7 @@ noncomputable def twoByTwo (K2 : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
 
 /-- 人手 `two_by_two_transfer_identity` の略記の取り決めでの `A` の成分 `A_{ij} = (exp(K_2(ς_iς_j)))_ℂ`
 （複素行列の成分に書いた実数 `a` は `a_ℂ`）。Lean の `twoByTwo` は成分を `exp((K_2)_ℂ ς_i ς_j)`（`ς` は `sgnC`）と書くので、
-その読み替え: `complex_exp_of_real_argument`（具体版が無く `Complex.ofReal_exp`）と `real_inclusion_preserves_product`
+その読み替え: `complex_exp_of_real_argument`（本文のこのブロックはこの主張を引かず、読み替えは本文の行ではないので、具体版 `complex_exp_of_real_argument` ではなく mathlib の `Complex.ofReal_exp` で受ける）と `real_inclusion_preserves_product`
 （`real_inclusion_mul` を 2 回）。積の並べ方 `((K_2)_ℂ ς_i)ς_j = (K_2)_ℂ(ς_iς_j)` は ℂ の積の結合律。 -/
 theorem twoByTwo_apply_eq_real_inclusion (K2 : ℝ) (i j : Fin 2) :
     twoByTwo (K2 : ℂ) i j = ((Real.exp (K2 * (sgn i * sgn j)) : ℝ) : ℂ) :=

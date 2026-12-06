@@ -30,8 +30,8 @@
 - `row_configuration_numbering_bijective` で `l = ord(t)` と書く段は `ι` の全射性 `(configBasisIso _).surjective` である
   （`mulVec_basisVec_configBasisIso_apply` と同じ扱い）。
 - `real_inclusion_preserves_product` は `real_inclusion_mul`、`real_inclusion_preserves_finite_sum` は `𝓘_M`（Lean の `Conf M`）の上の和へ当てた `real_inclusion_of_finite_sum_over_multi_indices`、
-  `finite_sum_with_single_nonzero_term` は具体版 `finite_sum_with_single_nonzero_term_fintype`、`finite_product_of_complex_ones` は `Finset.prod_const_one`、
-  `finite_product_with_zero_factor_is_zero` は `Finset.prod_eq_zero`、`complex_zero_times_is_zero` は具体版 `complex_zero_times_is_zero`、
+  `finite_sum_with_single_nonzero_term` は具体版 `finite_sum_with_single_nonzero_term_fintype`、`finite_product_of_complex_ones` は具体版 `finite_product_of_complex_ones`、
+  `finite_product_with_zero_factor_is_zero` は具体版 `finite_product_with_zero_factor_is_zero`、`complex_zero_times_is_zero` は具体版 `complex_zero_times_is_zero`、
   `complex_numbers_form_a_field` の積の単位元は `one_mul` である（いずれも既存の慣行どおり）。
 
 - 人手 `epsilon_entries_in_row_configuration_numbering` は `M_col ∈ ℤ_{≥1}` を置くので、Lean もその定理と証明の準備の 2 補題に
@@ -49,6 +49,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealFixedVectorIffInclusionInEvenEigenvectors
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimFiniteSumsOverMultiIndices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteProductsOfComplexOnesAndWithZeroFactor
 
 namespace Ising2D
 
@@ -110,7 +111,7 @@ theorem epsilon_entries_in_row_configuration_numbering (hM : 1 ≤ M) (s s' : Sp
           Finset.prod_congr rfl fun m _ =>
             pauliX_configBasisIso_apply_of_eq_neg hM s s' m (by rw [h, coe_negSpinConf_apply])
                                                                     -- 準備の `s'(m) = -s(m)` の場合を各因子へ同時に
-      _ = 1 := Finset.prod_const_one                                -- `finite_product_of_complex_ones`
+      _ = 1 := finite_product_of_complex_ones M hM                 -- `finite_product_of_complex_ones`
   · -- `s' ≠ -s`: `s'(n) ≠ -s(n)` なる `n` が在り、準備より `(σ^x)_{i_n j_n} = 0_ℂ`
     rw [if_neg h]
     obtain ⟨n, hn⟩ := Function.ne_iff.mp h
@@ -122,7 +123,7 @@ theorem epsilon_entries_in_row_configuration_numbering (hM : 1 ≤ M) (s s' : Sp
           rw [epsilon_eq_siteProd]                                  -- `global_spin_flip_kronecker_form`
       _ = ∏ m : Fin M, pauliX (configBasisIso M s m) (configBasisIso M s' m) := by
           rw [siteProd_apply]                                       -- `def_kronecker` (2)（`A_k → σ^x`）
-      _ = 0 := Finset.prod_eq_zero (Finset.mem_univ n) hn0          -- `finite_product_with_zero_factor_is_zero`（`n → n`）
+      _ = 0 := finite_product_with_zero_factor_is_zero M hM _ n hn0 -- `finite_product_with_zero_factor_is_zero`（`n → n`）
 
 /-- **人手 `epsilon_real_permutes_entries_by_spin_flip`**: `(ε_ℝu)_{ord(s)} = u_{ord(-s)}`（人手の `M_col` は `n + 1`）。人手の `y_l` は Lean の `r l`。 -/
 theorem epsilon_real_permutes_entries_by_spin_flip (n : ℕ) (u : Conf (n + 1) → ℝ) (s : SpinConf (n + 1)) :
