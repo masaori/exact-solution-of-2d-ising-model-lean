@@ -2058,6 +2058,7 @@ O^k
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 5 },
     title: { text: "数を成分とする 1 行 1 列の行列" },
     labels: ["def_one_by_one_matrix"],
+    lean: ["Ising2D.oneByOneMatrix"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),
@@ -2222,6 +2223,7 @@ a
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 6 },
     title: { text: "実数と複素数の exp" },
     labels: ["def_scalar_exp"],
+    lean: ["Ising2D.real_exp_eq_oneByOne_exp_entry", "Ising2D.complex_exp_eq_oneByOne_exp_entry"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),
@@ -2406,6 +2408,7 @@ a
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 8 },
     title: { tex: String.raw`\exp(x)\exp(y) = \exp(x+y)` },
     labels: ["scalar_exp_product"],
+    lean: ["Ising2D.real_scalar_exp_product", "Ising2D.complex_scalar_exp_product"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),
@@ -2496,6 +2499,7 @@ a
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 9 },
     title: { tex: String.raw`\exp(0) = 1` },
     labels: ["scalar_exp_zero"],
+    lean: ["Ising2D.real_scalar_exp_zero", "Ising2D.complex_scalar_exp_zero"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),

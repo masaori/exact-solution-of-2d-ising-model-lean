@@ -31,6 +31,7 @@ mathlib に**無かった**のは `sinh t ≤ t cosh t` だけで、これは本
 -/
 import Mathlib.Analysis.SpecialFunctions.Arsinh
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -49,7 +50,7 @@ open Real
 /-- **人手 `cosh_addition_formula` の複号 `+`**: 人手の 8 行の鎖と 1 対 1 の `calc`。
 人手の記号 `E_x, E_{−x}, E_y, E_{−y}` は `Real.exp x` などをそのまま書く。
 `def_cosh_sinh` は Lean で定義し直しておらず、`Real.cosh_eq`・`Real.sinh_eq` が人手の定義の式の役を担う。
-`scalar_exp_product` は `def_scalar_exp` の具体版が Lean に無いので mathlib の `Real.exp_add` で引く。
+`scalar_exp_product` は具体版 `real_scalar_exp_product`（`ClaimScalarExpProductAndZero.lean`）で引く。
 mathlib の `Real.cosh_add` は使わない。 -/
 theorem cosh_add_formula (x y : ℝ) :
     Real.cosh (x + y) = Real.cosh x * Real.cosh y + Real.sinh x * Real.sinh y :=
@@ -60,7 +61,7 @@ theorem cosh_add_formula (x y : ℝ) :
           rw [real_negation_of_sum_is_sum_of_negations x y]
           -- `real_negation_of_sum_is_sum_of_negations`
     _ = (Real.exp x * Real.exp y + Real.exp (-x) * Real.exp (-y)) / 2 := by
-          rw [Real.exp_add x y, Real.exp_add (-x) (-y)]
+          rw [← real_scalar_exp_product x y, ← real_scalar_exp_product (-x) (-y)]
           -- `exp(s+t) = exp(s)exp(t)` を 2 箇所へ（`scalar_exp_product`）
     _ = (2 * (Real.exp x * Real.exp y) + 2 * (Real.exp (-x) * Real.exp (-y))) / 4 := by ring
           -- 分母と分子に `2` を掛ける
@@ -110,7 +111,7 @@ theorem sinh_add_formula (x y : ℝ) :
           rw [real_negation_of_sum_is_sum_of_negations x y]
           -- `real_negation_of_sum_is_sum_of_negations`
     _ = (Real.exp x * Real.exp y - Real.exp (-x) * Real.exp (-y)) / 2 := by
-          rw [Real.exp_add x y, Real.exp_add (-x) (-y)]
+          rw [← real_scalar_exp_product x y, ← real_scalar_exp_product (-x) (-y)]
           -- `exp(s+t) = exp(s)exp(t)` を 2 箇所へ（`scalar_exp_product`）
     _ = (2 * (Real.exp x * Real.exp y) - 2 * (Real.exp (-x) * Real.exp (-y))) / 4 := by ring
           -- 分母と分子に `2` を掛ける
