@@ -9,6 +9,7 @@
 -/
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimTraceCheckNumberOperatorProduct
 import Ising2D.NecSuf.TraceOfNumberOperatorProductByLastFactor
+import Ising2D.NecSuf.PairedFermion
 
 namespace Ising2D
 
@@ -27,6 +28,43 @@ theorem trace_projFactor_finProdLeft_of_necSuf (T : Finset (CheckIdx M)) (r : �
     F.cre F.ann F.ann_mul_cre (fun i j hij => F.commute_ann_nOp hij) hτ1 T r μ hμ
   rw [CheckIdx.card] at h
   exact h
+
+/-- 人手 `trace_of_check_number_operator_product` の「とくに」（`ň` だけの積）を、人手と別の手順の必要十分版 `NecSuf.two_pow_smul_tau_noncommProd` の特殊化として得る:
+相異なる `μ_1,…,μ_k ∈ 𝓜̌` について `tr(ň_{μ_1}⋯ň_{μ_k}) = 2^{M-k}`。 -/
+theorem trace_nOpProd_of_necSuf (S : Finset (CheckIdx M)) :
+    (F.nOpProd S).trace = ((2 ^ (M - S.card) : ℕ) : ℂ) := by
+  have h : ((2 ^ S.card : ℕ) : ℂ) * (F.nOpProd S).trace = ((2 ^ M : ℕ) : ℂ) := by
+    have h0 := NecSuf.two_pow_smul_tau_noncommProd F.cre F.ann F.commute_nOp_nOp
+      (Matrix.trace : TensorPow M → ℂ) (fun x y => Matrix.trace_add x y)
+      (fun x y => Matrix.trace_mul_comm x y) F.acomm_cre_ann_self
+      (fun i j hij => F.commute_cre_nOp hij) (fun i j hij => F.commute_ann_nOp hij) S
+    rw [trace_one_tensorPow, nsmul_eq_mul] at h0
+    exact h0
+  have hle : S.card ≤ M := by
+    have := Finset.card_le_univ S
+    rwa [CheckIdx.card] at this
+  have hsplit : ((2 ^ M : ℕ) : ℂ)
+      = ((2 ^ S.card : ℕ) : ℂ) * ((2 ^ (M - S.card) : ℕ) : ℂ) := by
+    rw [← Nat.cast_mul, ← pow_add]
+    congr 2
+    omega
+  have hne : ((2 ^ S.card : ℕ) : ℂ) ≠ 0 := by simp
+  exact mul_left_cancel₀ hne (h.trans hsplit)
+
+/-- 人手の「とくに」を `trace_nOpProd_of_necSuf` から得る: `tr(ň_μ) = 2^{M-1}`。 -/
+theorem trace_nOp_of_necSuf (i : CheckIdx M) : (F.nOp i).trace = ((2 ^ (M - 1) : ℕ) : ℂ) := by
+  have h := F.trace_nOpProd_of_necSuf {i}
+  rw [Finset.card_singleton] at h
+  have he : F.nOpProd {i} = F.nOp i := by
+    simp [nOpProd, CheckFermiSetup.nOp]
+  rwa [he] at h
+
+/-- 人手の「とくに」を `trace_nOpProd_of_necSuf` から得る: `k = M` のとき `tr(ň_1⋯ň_M) = 1`。
+章 009 では `|I| = M` が言えないのでこの形にはならない。 -/
+theorem trace_nOpProd_univ_of_necSuf :
+    (F.nOpProd (Finset.univ : Finset (CheckIdx M))).trace = 1 := by
+  have h := F.trace_nOpProd_of_necSuf Finset.univ
+  rwa [Finset.card_univ, CheckIdx.card, Nat.sub_self, pow_zero, Nat.cast_one] at h
 
 end CheckFermiSetup
 
