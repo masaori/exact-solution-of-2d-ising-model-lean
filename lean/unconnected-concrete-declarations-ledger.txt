@@ -85,7 +85,6 @@ Ising2D.Conjugation.mul_mul_inv_rev_matrix
 Ising2D.Conjugation.units_mul_inv_rev_matrix
 Ising2D.IsDirectSumOverBinaryWordsMat
 Ising2D.IsEigenvalue
-Ising2D.IsEigenvector
 Ising2D.IsMaxValueOfRealFamily
 Ising2D.IsSimpleEigenvalue
 Ising2D.MatIsBasisIndexed
@@ -124,7 +123,6 @@ Ising2D.W_has_positive_entries_physical
 Ising2D.absGamma2_thetaTilde_sq_pos
 Ising2D.acomm_Y_Y_clifford
 Ising2D.acomm_Z_Z_clifford
-Ising2D.acomm_sum_smul_left
 Ising2D.actsBy_TConj_V2_check
 Ising2D.add_mem_evenEigenvectors
 Ising2D.add_mul_matrix
@@ -159,8 +157,6 @@ Ising2D.checkBigLambda_min_eq
 Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigen
 Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigenvalue
 Ising2D.checkBigLambda_univ_eq_LambdaM
-Ising2D.checkC_eq_inv
-Ising2D.checkC_ne_zero
 Ising2D.checkFermiOf_nOp
 Ising2D.checkIndex_conj
 Ising2D.checkIndex_iff
@@ -217,8 +213,6 @@ Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf
 Ising2D.eigenspace_VPlus_max_subset_evenSector
 Ising2D.eigenvalue_AMat_iff
 Ising2D.eigenvalue_equation_solution_set_is_subspace
-Ising2D.eigenvector_neg_ne_zero
-Ising2D.eigenvector_pos_ne_zero
 Ising2D.epsProjPlus_mulVec_eq_self
 Ising2D.epsProjPlus_sq
 Ising2D.epsProj_add_epsProj_neg
@@ -288,8 +282,6 @@ Ising2D.idxOfSpin_val_eq_spinBit
 Ising2D.invertible_product_isUnit
 Ising2D.invertible_product_left_inverse
 Ising2D.invertible_product_right_inverse
-Ising2D.isEigenvector_smul_eigen_neg
-Ising2D.isEigenvector_smul_eigen_pos
 Ising2D.isSimpleEigenvalue_VPlus_max
 Ising2D.isSubspaceMat_univ
 Ising2D.isUnit_V1plusHalf
@@ -302,12 +294,6 @@ Ising2D.lambda_separation
 Ising2D.linearity_of_T_V2
 Ising2D.linearly_independent_family_is_no_longer_than_spanning_family_of_zero
 Ising2D.linearly_independent_family_of_n_vectors_is_basis
-Ising2D.matAcomm
-Ising2D.matAcomm_def
-Ising2D.matAcomm_eq_acomm
-Ising2D.matComm
-Ising2D.matComm_def
-Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm
 Ising2D.matDim_eq_of_isBasis
 Ising2D.matExpUnits_conj_eq_tsum
 Ising2D.matExpUnits_val

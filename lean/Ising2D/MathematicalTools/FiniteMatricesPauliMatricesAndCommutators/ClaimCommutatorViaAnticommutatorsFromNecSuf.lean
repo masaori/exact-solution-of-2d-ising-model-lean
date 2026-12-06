@@ -17,6 +17,10 @@ namespace Ising2D
 theorem acomm_eq_acomm_necSuf {R : Type*} [Ring R] (a b : R) : acomm a b = NecSuf.acomm' a b :=
   rfl
 
+/-- 複素行列の反交換子 `matAcomm` は、任意の環の上の反交換子 `acomm` を複素行列に当てはめたものと一致する
+（下の導出だけが使うので、導出のファイルに置く）。 -/
+theorem matAcomm_eq_acomm {n : ℕ} (x y : Matrix (Fin n) (Fin n) ℂ) : matAcomm x y = acomm x y := rfl
+
 /-- `matComm_mul_eq_matAcomm_sub_matAcomm` を `NecSuf.commutator_via_anticommutators'` の
 `R := Mat(n, ℂ)` への特殊化として得る。 -/
 theorem matComm_mul_eq_matAcomm_sub_matAcomm_of_necSuf {n : ℕ} (a b c : Matrix (Fin n) (Fin n) ℂ) :

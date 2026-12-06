@@ -126,7 +126,7 @@ cd lean
   | `005_exp_conjugation_proof.ts` の `<complex_conjugate_of_sum>`・`<complex_conjugate_of_product>`・`<complex_conjugate_of_difference>`（Typst の原本なし。2026-11-01 に本文へ足した） | `Ising2D/MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifference.lean`（`complex_conjugate_of_sum` を必要十分版 `NecSuf.map_finSumLeft_of_map_add'`（`m ≥ 1`）・`NecSuf.map_finSumLeftFromEmpty_of_map_add_of_map_zero'`（`m ≥ 0`）の系として得るのは同じフォルダの `ClaimComplexConjugateOfSumFromNecSuf.lean`。積・差は必要十分版を置かない。理由はファイル冒頭） |
   | `005_exp_conjugation_proof.ts` の `<complex_conjugate_times_self>` | `Ising2D/MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateTimesSelf.lean`（`Ising2D.complex_conjugate_times_self`。必要十分版は置かない。`ℂ` の成分の計算だけで、取り除ける構造が無い） |
   | `parts/000_計算公式/045_claim_共役写像は環準同型.typ` | `Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/ClaimConjugationIsRingHom.lean` |
-  | `parts/000_計算公式/046_claim_交換子と反交換子の関係.typ` | `Ising2D/MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimCommutatorViaAnticommutators.lean` |
+  | `parts/000_計算公式/046_claim_交換子と反交換子の関係.typ` | `Ising2D/MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimCommutatorViaAnticommutators.lean`（`TensorPow M`（`Mat(2^M, ℂ)`）の場合 `Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm_tensorPow` は同じフォルダの `ClaimTensorPowCommutatorViaAnticommutators.lean`） |
   | `<def_eigenvector>`・`<def_eigenvalue>`・`<def_det_two_by_two>`・`<nonzero_kernel_iff_det_zero_two_by_two>`（Typst の原本なし。2026-11-01 に本文へ足した） | `Ising2D/MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimNonzeroKernelIffDetZeroTwoByTwo.lean`（必要十分版からの導出は同じフォルダの `ClaimNonzeroKernelIffDetZeroTwoByTwoFromNecSuf.lean`） |
   | `<def_simple_eigenvalue>`（Typst の原本なし。2026-11-21 に本文へ足した） | `Ising2D/EigenvalueProblem/DiagonalizationAndExponentialForm/TheoremMaxEigenvalueSimple.lean` の `Ising2D.eigenSubspace`・`Ising2D.IsSimpleEigenvalue`（定義なので必要十分版は置かない） |
   | `<def_adjugate_two_by_two>`・`<matrix_times_adjugate_two_by_two>`・`<adjugate_times_matrix_two_by_two>`・`<two_sided_inverse_of_two_by_two_with_nonzero_det>`（Typst の原本なし。2026-11-11 に本文へ足した） | `Ising2D/MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimTwoSidedInverseOfTwoByTwo.lean`（必要十分版からの導出は同じフォルダの `ClaimTwoSidedInverseOfTwoByTwoFromNecSuf.lean`） |
@@ -980,7 +980,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.siteOp_pauliFamily_mem_adjoin` | 各 `E_k = I ⊠ ⋯ ⊠ e_k ⊠ ⋯ ⊠ I`（`e_k ∈ 𝓑`）は `𝒜` に属する | `<Z_Y_generate_algebra>` Step 3 後半 |
 | `Ising2D.siteFactorPrefixProduct` / `siteFactorPrefixProduct_eq_and_mem` / `siteProd_mem` | `Q_1 := E_1`・`Q_{s+1} := Q_sE_{s+1}` の帰納法で `Q_s = e_1 ⊠ ⋯ ⊠ e_s ⊠ I ⊠ ⋯ ⊠ I` かつ `Q_s ∈ 𝒜`、`s = M_col` で `e_1 ⊠ ⋯ ⊠ e_M ∈ 𝒜`（必要十分版は `NecSuf.prefixProduct_eq_and_mem`・`NecSuf.map_mem_of_mulSingle_mem`） | `<Z_Y_generate_algebra>` Step 3 後半 |
 | `Ising2D.Z_Y_generate_algebra` | `Algebra.adjoin ℂ {Z_m, Y_m} = ⊤` | `<Z_Y_generate_algebra>` |
-| `Ising2D.acomm_sum_smul` / `acomm_sum_smul_left` | 反交換子の双線型性（有限線型結合の展開） | 補助（原文は暗黙に使用） |
+| `Ising2D.acomm_sum_smul` / `acomm_sum_smul_left` | 反交換子の双線型性（有限線型結合の展開）。`acomm_sum_smul_left` は、それだけを使う `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean` に置く | 補助（原文は暗黙に使用） |
 | `Ising2D.ZY_linearIndependent` | `(Z_1,…,Z_M,Y_1,…,Y_M)` は線型独立 | `004/001`（**原文は TODO**） |
 | `Ising2D.ZYSet_linearIndepOn` | 同上を集合 `S` の形で述べた版 | 同上 |
 | `Ising2D.expPhase` | 位相因子 `exp(-√-1·2πk/M)`（`k : ℤ`） | `<def_hatZ_pm>` / `<def_hatY>`（中立な先行定義への分離は次の作業単位） |

@@ -18,8 +18,8 @@
 | 人手証明 | 本ファイル |
 | --- | --- |
 | 準備 1〜5（`[X̌, W] = Σ_ν g_ν [P_ν, W]`） | `lie_checkX_eq_sum` |
-| Step 1 | `lie_checkPsiDagPair_checkPsiDag` |
-| Step 1' | `lie_checkPsiDagPair_checkPsi` |
+| Step 1 | `lie_checkPsiDagPair_checkPsiDag`（1 段目の `commutator_via_anticommutators` は `ClaimTensorPowCommutatorViaAnticommutators.lean` の `matComm_mul_eq_matAcomm_sub_matAcomm_tensorPow`） |
+| Step 1' | `lie_checkPsiDagPair_checkPsi`（1 段目は Step 1 と同じ） |
 | Step 2 | `lie_checkX_checkPsiDag` |
 | Step 2' | `lie_checkX_checkPsi` |
 | Step 3〜6（一般の `W`, `c`） | `matExp_conj_eigen` の移項・冪の帰納法・部分和の極限・指数の積公式 |
@@ -58,6 +58,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutatorViaAnticommutators
 
 namespace Ising2D
 
@@ -349,9 +350,9 @@ theorem lie_checkPsiDagPair_checkPsiDag (hM : M ≠ 0)
     acomm_checkPsiDag_checkPsiDag K hM (checkIndex_checkIdx M j) (checkIndex_checkIdx M j₀)
       (hga _ (checkIndex_checkIdx M j))
   calc (a * b) * c - c * (a * b)
-      = a * acomm b c - acomm a c * b := by
-        simp only [acomm_def, Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc]; abel
-                                                          -- `commutator_via_anticommutators`
+      = a * acomm b c - acomm a c * b :=
+        matComm_mul_eq_matAcomm_sub_matAcomm_tensorPow a b c
+                                                          -- `commutator_via_anticommutators`（`a → ψ̌_ν^†`、`b → ψ̌_{M+1-ν}`）
     _ = a * acomm c b - acomm a c * b := by
         rw [acomm_comm b c]                               -- `def_matrix_anticommutator` と `matrix_sum_is_commutative`
     _ = a * ((if j = j₀ then (1 : ℂ) else 0) • (1 : TensorPow M)) - acomm a c * b := by
@@ -394,9 +395,9 @@ theorem lie_checkPsiDagPair_checkPsi (hM : M ≠ 0)
       (checkIndex_checkIdx M j₀) (hga _ (checkIndex_checkIdx M j))
     exact h.trans (by rw [if_congr hiff rfl rfl])
   calc (a * b) * c - c * (a * b)
-      = a * acomm b c - acomm a c * b := by
-        simp only [acomm_def, Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc]; abel
-                                                          -- `commutator_via_anticommutators`
+      = a * acomm b c - acomm a c * b :=
+        matComm_mul_eq_matAcomm_sub_matAcomm_tensorPow a b c
+                                                          -- `commutator_via_anticommutators`（`a → ψ̌_ν^†`、`b → ψ̌_{M+1-ν}`）
     _ = a * 0 - acomm a c * b := by rw [hbc]              -- `anticommutator_of_check_psi` の第 3 式
     _ = 0 - acomm a c * b := by
         rw [zero_matrix_is_right_zero_tensorPow]          -- `zero_matrix_is_right_zero_of_mat_mult`

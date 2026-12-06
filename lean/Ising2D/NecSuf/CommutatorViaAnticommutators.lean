@@ -6,7 +6,8 @@
 具体版の側では、人手の主張 `commutator_via_anticommutators` は複素行列について
 `Ising2D/MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimCommutatorViaAnticommutators.lean`
 の `Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm` が述べ、同じファイルに反交換子 `Ising2D.acomm`（任意の環）と
-`acomm_comm`・`sum_smul_mul_sum_smul`・`acomm_sum_smul_left`・`acomm_sum_smul` がある。
+`acomm_comm`・`sum_smul_mul_sum_smul`・`acomm_sum_smul` がある（`acomm_sum_smul_left` は、それだけを使う
+`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean` にある）。
 具体版の `acomm` とこのファイルの `acomm'` が同じ値であることは、具体版と同じフォルダの
 `ClaimCommutatorViaAnticommutatorsFromNecSuf.lean` が述べる。
 

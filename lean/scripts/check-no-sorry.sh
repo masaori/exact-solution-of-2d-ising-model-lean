@@ -259,6 +259,7 @@ targets=(
   Ising2D.NecSuf.centralizer_is_scalar_semiring
   Ising2D.NecSuf.centralizer_is_scalar_commSemiring
   Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm
+  Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm_tensorPow
   Ising2D.centralizer_is_scalar
   Ising2D.matrix_centralizer_is_scalar_of_necSuf
   Ising2D.centralizer_is_scalar_of_necSuf

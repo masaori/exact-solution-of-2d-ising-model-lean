@@ -36,7 +36,7 @@
   `0 = [∑_a g_a e_a, e_b]₊ = ∑_a g_a [e_a, e_b]₊ = 2 g_b I`
 
 となり、`I ≠ 0` から `g_b = 0`。これが本ファイルの証明である
-（反交換子の左線型性は `Ising2D.acomm_sum_smul_left`）。
+（反交換子の左線型性は、このファイルの `Ising2D.acomm_sum_smul_left`）。
 
 ## 人手証明の Step と 1 対 1 に対応する部分
 
@@ -143,6 +143,20 @@ theorem acomm_ZY (a b : Fin M ⊕ Fin M) :
           by_cases h : μ = ν
           · rw [h, deltaM_self, if_pos rfl, mul_one]
           · rw [deltaM_of_ne h, if_neg (fun he => h (Sum.inr.inj he)), mul_zero]
+
+section AcommSumSmulLeft
+
+variable {R : Type*} [Ring R] {S : Type*} [CommSemiring S] [Algebra S R]
+variable {ι : Type*} [Fintype ι]
+
+/-- 反交換子は左の引数について線型: `[∑ᵢ cᵢ xᵢ, y]₊ = ∑ᵢ cᵢ [xᵢ, y]₊`
+（下の `linearIndependent_of_clifford` だけが使う補助。必要十分版の側の同じ手順は `NecSuf.acomm'_sum_smul_left`）。 -/
+theorem acomm_sum_smul_left (c : ι → S) (x : ι → R) (y : R) :
+    acomm (∑ i, c i • x i) y = ∑ i, c i • acomm (x i) y := by
+  simp only [acomm, Finset.sum_mul, Finset.mul_sum, Algebra.smul_mul_assoc,
+    Algebra.mul_smul_comm, smul_add, Finset.sum_add_distrib]
+
+end AcommSumSmulLeft
 
 /-- Clifford 関係を満たす族は線型独立、という一般補題（原文が省略した論証そのもの）。
 

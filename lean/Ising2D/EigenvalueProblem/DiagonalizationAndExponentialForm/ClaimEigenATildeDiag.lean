@@ -53,7 +53,7 @@
   `checkPmat_eq_cols`［`skew2_mul_of_cols` の中の `hP`］と `Ď` が対角行列であることの `checkDmat_offdiag`［`skew2_diag_offdiag`］、
   6 行の鎖 `A P̌ = A[v_+ v_-] = [Av_+ Av_-] = [λ_+v_+ λ_-v_-] = [Ď_{11}v_+ Ď_{22}v_-] = [v_+ v_-]Ď = P̌Ď` の
   `AMat_mul_checkPmat`（1 段ずつの `calc`。2 行目は `ClaimMatColumnwise.lean` の `matrix_mul_columns`（`mat_columnwise`）、
-  3 行目は 2 列へ同時に当てた `AMat_mulVec_checkCols`［`skew2_mul_of_cols` の中の `heig`］、4 行目は `Ď` の定義の `rfl`、5 行目は `ClaimColumnMatrixTimesDiagonalMatrix.lean` の
+  3 行目は Step 1 の `c ∈ ℂ^×` で statement の `isEigenvector_smul_eigen_pos`・`isEigenvector_smul_eigen_neg`（`def_eigenvector`）を 2 列へ同時に当てた `AMat_mulVec_checkCols`［`skew2_mul_of_cols` の中の `heig`］、4 行目は `Ď` の定義の `rfl`、5 行目は `ClaimColumnMatrixTimesDiagonalMatrix.lean` の
   `cols_mul_diagonal_matrix`（`column_matrix_times_diagonal_matrix_scales_columns`））［`skew2_mul_of_cols`。同じ 6 段］。
 * `diagonalization_check_P_D` Step 3: 前置き (a) `s s = ℓ` の `sqrtM_mul_sqrtM`（5 行）、(b) `ℓ, q ∈ ℂ^×` の
   `checkM_ne_zero`・`checkW_ne_zero`、(c) `1_ℂ + 1_ℂ = 2_ℂ` の `one_add_one_eq_two_complex`（4 行）、(d) `d u = 2_ℂ q` の
@@ -538,6 +538,22 @@ theorem checkD_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     (2 : ℂ) * sqrtM M * gamma2 P.const (-thetaTilde M μ) ≠ 0 :=
   mul_ne_zero (checkU_ne_zero hM) (gamma2_neg_thetaTilde_ne_zero P hM μ)
 
+/-- **人手証明 Step 1**: `c = 1_ℂ/d = 1_ℂ d^{-1} = d^{-1}`（3 行）。仮定 `hdne` は同じ Step 1 の `d ∈ ℂ^×`（`checkD_ne_zero`）である。 -/
+theorem checkC_eq_inv (K : IsingConst) (M : ℕ) (μ : ℤ)
+    (hdne : 2 * sqrtM M * gamma2 K (-thetaTilde M μ) ≠ 0) :
+    checkC K M μ = (2 * sqrtM M * gamma2 K (-thetaTilde M μ))⁻¹ := by
+  set d : ℂ := 2 * sqrtM M * gamma2 K (-thetaTilde M μ) with hd
+  calc checkC K M μ
+      = 1 / d := rfl                    -- 1 行目: `c` の定義
+    _ = 1 * d⁻¹ := complex_div_eq_mul_inv 1 d hdne -- 2 行目: `def_complex_quotient`（`z → 1_ℂ`, `w → d`）
+    _ = d⁻¹ := complex_numbers_form_a_field_one_mul _                -- 3 行目: `complex_numbers_form_a_field` の積の単位元
+
+/-- **人手証明 Step 1**: `c ∈ ℂ^×`（`c = d^{-1}` は `multiplicative_group_of_cc` の逆元）。 -/
+theorem checkC_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
+    checkC P.const M μ ≠ 0 := by
+  rw [checkC_eq_inv _ _ _ (checkD_ne_zero P hM μ)]
+  exact inv_ne_zero (checkD_ne_zero P hM μ)
+
 /-- **人手証明 Step 2 の第 1 成分の鎖**: `x ∈ ℂ` について `c x = x/d`（5 行）。
 仮定 `hdne` は Step 1 の `d ∈ ℂ^×`（商 `1_ℂ/d`・`x/d` の定義域。`checkD_ne_zero`）である。 -/
 theorem checkC_mul (K : IsingConst) (M : ℕ) (μ : ℤ) (x : ℂ)
@@ -647,14 +663,17 @@ noncomputable def checkLambdas (K : IsingConst) (M : ℕ) (μ : ℤ) : Fin 2 →
   ![((lambdaPlusR K (thetaTilde M μ) : ℝ) : ℂ), ((lambdaMinusR K (thetaTilde M μ) : ℝ) : ℂ)]
 
 /-- **人手証明 Step 2 の 3 行目**: `eigenvector_of_A_theta_tilde` を 2 列へ同時適用した
-`[A v_{+,μ}  A v_{-,μ}] = [λ_{+,μ} v_{+,μ}  λ_{-,μ} v_{-,μ}]`。 -/
-theorem AMat_mulVec_checkCols (P : IsingParam) (M : ℕ) (μ : ℤ) :
+`[A v_{+,μ}  A v_{-,μ}] = [λ_{+,μ} v_{+,μ}  λ_{-,μ} v_{-,μ}]`。
+人手どおり、Step 1 の `c ∈ ℂ^×`（`checkC_ne_zero`）で statement の「`c v_{±,μ}` は固有ベクトル」
+（`isEigenvector_smul_eigen_pos`・`isEigenvector_smul_eigen_neg`）を当て、固有ベクトルの定義（`def_eigenvector`）の
+`A(c v_±) = λ_± (c v_±)` を取り出す。 -/
+theorem AMat_mulVec_checkCols (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     Matrix.of (fun i k => (AMat P.const (thetaTilde M μ) *ᵥ checkCols P.const M μ k) i)
       = Matrix.of (fun i k => (checkLambdas P.const M μ k • checkCols P.const M μ k) i) := by
   ext i k
   fin_cases k
-  · exact congrFun (AMat_mulVec_smul_eigen_pos (K := P.const) (θ := thetaTilde M μ) (checkC P.const M μ)) i
-  · exact congrFun (AMat_mulVec_smul_eigen_neg (K := P.const) (θ := thetaTilde M μ) (checkC P.const M μ)) i
+  · exact congrFun (isEigenvector_smul_eigen_pos P hM μ (checkC_ne_zero P hM μ)).2 i
+  · exact congrFun (isEigenvector_smul_eigen_neg P hM μ (checkC_ne_zero P hM μ)).2 i
 
 /-- **人手証明 Step 2**: `A(θ~_μ) P̌_μ = P̌_μ Ď_μ`（6 行。人手と 1 段ずつの `calc`）。 -/
 theorem AMat_mul_checkPmat (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
@@ -666,7 +685,7 @@ theorem AMat_mul_checkPmat (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) 
     _ = Matrix.of (fun i k => (AMat P.const (thetaTilde M μ) *ᵥ checkCols P.const M μ k) i) :=
         matrix_mul_columns _ _                  -- 2 行目: `mat_columnwise`（`m, n, p → 2`）
     _ = Matrix.of (fun i k => (checkLambdas P.const M μ k • checkCols P.const M μ k) i) :=
-        AMat_mulVec_checkCols P M μ             -- 3 行目: `eigenvector_of_A_theta_tilde` を 2 列へ同時適用
+        AMat_mulVec_checkCols P hM μ            -- 3 行目: `eigenvector_of_A_theta_tilde` を 2 列へ同時適用
     _ = Matrix.of (fun i k => (checkDmat P.const M μ k k • checkCols P.const M μ k) i) := by
         ext i k
         fin_cases k <;> rfl                     -- 4 行目: `Ď_μ` の定義（`(Ď_μ)_{kk} = λ_{±,μ}`）を右辺から左辺へ
@@ -744,22 +763,6 @@ theorem checkD_mul_checkU (K : IsingConst) (M : ℕ) (μ : ℤ) :
     _ = 2 * ((2 * (M : ℂ)) * b) := complex_numbers_form_a_field_mul_assoc _ _ _
                                                 -- 11 行目: `complex_numbers_form_a_field` の積の結合律
     _ = 2 * q := by rw [hq]                     -- 12 行目: `q` の定義を右辺から左辺へ
-
-/-- **人手証明 Step 1**: `c = 1_ℂ/d = 1_ℂ d^{-1} = d^{-1}`（3 行）。仮定 `hdne` は同じ Step 1 の `d ∈ ℂ^×`（`checkD_ne_zero`）である。 -/
-theorem checkC_eq_inv (K : IsingConst) (M : ℕ) (μ : ℤ)
-    (hdne : 2 * sqrtM M * gamma2 K (-thetaTilde M μ) ≠ 0) :
-    checkC K M μ = (2 * sqrtM M * gamma2 K (-thetaTilde M μ))⁻¹ := by
-  set d : ℂ := 2 * sqrtM M * gamma2 K (-thetaTilde M μ) with hd
-  calc checkC K M μ
-      = 1 / d := rfl                    -- 1 行目: `c` の定義
-    _ = 1 * d⁻¹ := complex_div_eq_mul_inv 1 d hdne -- 2 行目: `def_complex_quotient`（`z → 1_ℂ`, `w → d`）
-    _ = d⁻¹ := complex_numbers_form_a_field_one_mul _                -- 3 行目: `complex_numbers_form_a_field` の積の単位元
-
-/-- **人手証明 Step 1**: `c ∈ ℂ^×`（`c = d^{-1}` は `multiplicative_group_of_cc` の逆元）。 -/
-theorem checkC_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
-    checkC P.const M μ ≠ 0 := by
-  rw [checkC_eq_inv _ _ _ (checkD_ne_zero P hM μ)]
-  exact inv_ne_zero (checkD_ne_zero P hM μ)
 
 /-- **人手証明 Step 3 の鎖の 1〜28 行目**: `det P̌_μ = (-ρ) q^{-1}`（`ρ := r_ℂ`、`q := (2_ℂ ℓ) b`）。
 人手の det ≠ 0 の段落が「鎖の最後から 2 行目」として引く形。 -/

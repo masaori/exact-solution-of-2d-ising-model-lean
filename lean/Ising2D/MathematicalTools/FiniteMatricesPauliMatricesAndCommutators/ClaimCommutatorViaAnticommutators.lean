@@ -47,7 +47,9 @@ end Ring
 
 `acomm_sum_smul` は、本文の `anticommutator_of_finite_sums_of_scalar_multiples`（`Mat(n, ℂ)` の反交換子
 `[X, W]_+` についての主張）を任意の環 `R` へ一般化した形である。本文どおりの `Mat(n, ℂ)` と `matAcomm`（下の節）についての
-具体版は無く、証明も本文の成分ごとの計算ではなく `Finset.sum_mul_sum` による。 -/
+具体版は無く、証明も本文の成分ごとの計算ではなく `Finset.sum_mul_sum` による。
+左の引数だけの線型性 `acomm_sum_smul_left` は、使うのが本文から退避した主張の形式化だけなので、
+`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean` に置く。 -/
 
 section Bilinear
 
@@ -60,12 +62,6 @@ theorem sum_smul_mul_sum_smul (c : ι → S) (d : κ → S) (x : ι → R) (y : 
   rw [Finset.sum_mul_sum]
   exact Finset.sum_congr rfl fun i _ =>
     Finset.sum_congr rfl fun j _ => smul_mul_smul_comm _ _ _ _
-
-/-- 反交換子は左の引数について線型: `[∑ᵢ cᵢ xᵢ, y]₊ = ∑ᵢ cᵢ [xᵢ, y]₊`。 -/
-theorem acomm_sum_smul_left (c : ι → S) (x : ι → R) (y : R) :
-    acomm (∑ i, c i • x i) y = ∑ i, c i • acomm (x i) y := by
-  simp only [acomm, Finset.sum_mul, Finset.mul_sum, Algebra.smul_mul_assoc,
-    Algebra.mul_smul_comm, smul_add, Finset.sum_add_distrib]
 
 /-- 反交換子の両引数を線型結合で展開する:
 `[∑ᵢ cᵢ xᵢ, ∑ⱼ dⱼ yⱼ]₊ = ∑ᵢ∑ⱼ (cᵢdⱼ) [xᵢ, yⱼ]₊`。 -/
@@ -116,9 +112,6 @@ theorem matComm_def (x y : Matrix (Fin n) (Fin n) ℂ) : matComm x y = x * y - y
 
 @[simp]
 theorem matAcomm_def (x y : Matrix (Fin n) (Fin n) ℂ) : matAcomm x y = x * y + y * x := rfl
-
-/-- 複素行列の反交換子 `matAcomm` は、任意の環の上の反交換子 `acomm` を複素行列に当てはめたものと一致する。 -/
-theorem matAcomm_eq_acomm (x y : Matrix (Fin n) (Fin n) ℂ) : matAcomm x y = acomm x y := rfl
 
 /-- **`<commutator_via_anticommutators>` の具体版（原文と 1 対 1 に対応する形）**:
 `n ∈ ℤ_{≥1}`、`a, b, c ∈ Mat(n, ℂ)` について `[a b, c] = a [b, c]₊ - [a, c]₊ b`。
