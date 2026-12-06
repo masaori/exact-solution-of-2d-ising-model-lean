@@ -821,17 +821,21 @@ theorem Uflip_conj_H1plus : Uflip M * H1plus M * UflipInv M = -(H1plus M) := by
           neg_sub_neg_tensorPow _ _                                         -- `difference_of_negated_matrices`（`m, n → 2^{M_col}`, `A → Σ_{ℓ=1}^{M_col-1} Y_ℓZ_{ℓ+1}`, `B → Y_{M_col}Z_1`）
       _ = -(H1plus (r + 2)) := by rw [H1plus_eq_sub]                        -- `def_H1_plus`
 
-/-- **人手本文 `sign_flip_conjugation`（Step 4）**: `U S_1^{(+)} U^{-1} = -S_1^{(+)}`
-（`S_1^{(+)} = i K_1 H_1^{(+)}`）。人手の鎖の 6 行と 1 対 1（両端の「`S_1^{(+)}` の定義」の行は Lean では主張の式そのもの）。 -/
+/-- **人手本文 `sign_flip_conjugation`（主張の「`U` は可逆で、`U S_1^{(+)} U^{-1} = -S_1^{(+)}`」）**。
+前半の `U` の可逆性（`UU^{-1} = I`・`U^{-1}U = I`）は人手 Step 0（`Uflip_mul_inv`・`UflipInv_mul`）、
+後半の `U S_1^{(+)} U^{-1} = -S_1^{(+)}`（`S_1^{(+)} = i K_1 H_1^{(+)}`）は人手 Step 4 の鎖の 6 行と 1 対 1
+（両端の「`S_1^{(+)}` の定義」の行は Lean では主張の式そのもの）。 -/
 theorem Uflip_conj_S1plus (K1 : ℂ) :
-    Uflip M * ((Complex.I * K1) • H1plus M) * UflipInv M = -((Complex.I * K1) • H1plus M) :=
+    (Uflip M * UflipInv M = 1 ∧ UflipInv M * Uflip M = 1)
+      ∧ Uflip M * ((Complex.I * K1) • H1plus M) * UflipInv M = -((Complex.I * K1) • H1plus M) :=
+  ⟨⟨Uflip_mul_inv, UflipInv_mul⟩,                                             -- Step 0
   calc Uflip M * ((Complex.I * K1) • H1plus M) * UflipInv M
       = ((Complex.I * K1) • (Uflip M * H1plus M)) * UflipInv M := by
         rw [mul_smul_matrix_tensorPow]                                       -- `scalar_multiple_factors_out_of_right_factor`
     _ = (Complex.I * K1) • (Uflip M * H1plus M * UflipInv M) :=
         smul_mul_matrix_tensorPow _ _ _                                      -- `scalar_multiple_factors_out_of_left_factor`
     _ = (Complex.I * K1) • (-(H1plus M)) := by rw [Uflip_conj_H1plus]        -- Step 3
-    _ = -((Complex.I * K1) • H1plus M) := smul_neg_matrix_tensorPow _ _      -- `scalar_multiple_of_negated_matrix`
+    _ = -((Complex.I * K1) • H1plus M) := smul_neg_matrix_tensorPow _ _⟩     -- `scalar_multiple_of_negated_matrix`
 
 /-! ## 指数関数への作用（人手本文 `constant_c_value_even_sector` Step 2） -/
 
@@ -842,94 +846,99 @@ theorem Uflip_conj_S1plus (K1 : ℂ) :
 `ClaimSignFlipConjugationFromNecSuf.lean` にある。
 -/
 
-/-- 人手本文 `constant_c_value_even_sector` Step 2 の `U S^k U^{-1} = (U S U^{-1})^k`
-（`k` についての帰納法。`k = 0` は `UU^{-1} = I`、帰納段階は `U^{-1}U = I`（`Uflip_conj_mul`））。
-必要十分版は `NecSuf.conj_pow_of_inv`。 -/
-theorem Uflip_conj_pow (S : TensorPow M) (k : ℕ) :
-    Uflip M * S ^ k * UflipInv M = (Uflip M * S * UflipInv M) ^ k := by
+/-- 人手本文 `conjugation_commutes_with_matrix_exp` Step 1（冪の共役）: 正則な `B`（`B^{-1}` は `Binv`）について
+`T_B(X^p) = (T_B(X))^p`（`p` についての帰納法。`p = 0` は `BB^{-1} = I`、帰納段階は `conjugation_is_ring_homomorphism` の乗法性
+（`Mat(2^M, ℂ)` の具体版 `Conjugation.conj_mul_tensorPow`。`B^{-1}B = I` を渡す））。
+名前は `constant_c_value_even_sector` Step 2 が `B → U` で使うことによる。必要十分版は `NecSuf.conj_pow_of_inv`。 -/
+theorem Uflip_conj_pow (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv * B = 1)
+    (S : TensorPow M) (k : ℕ) :
+    B * S ^ k * Binv = (B * S * Binv) ^ k := by
   induction k with
   | zero =>
-    calc Uflip M * S ^ 0 * UflipInv M
-        = Uflip M * UflipInv M := by
+    calc B * S ^ 0 * Binv
+        = B * Binv := by
           rw [(tensorPow_pow_zero_and_succ S).1, mul_one]  -- `def_matrix_power` の `A^0 := I`
-      _ = 1 := Uflip_mul_inv
-      _ = (Uflip M * S * UflipInv M) ^ 0 :=
-          (matrix_conf_pow_zero_and_succ _).1.symm      -- `def_matrix_power` の `A^0 := I`（`A → USU^{-1}`）
+      _ = 1 := hB                                       -- `B` は正則（`BB^{-1} = I`）
+      _ = (B * S * Binv) ^ 0 :=
+          (matrix_conf_pow_zero_and_succ _).1.symm      -- `def_matrix_power` の `A^0 := I`（`A → T_B(X)`）
   | succ k ih =>
-    calc Uflip M * S ^ (k + 1) * UflipInv M
-        = Uflip M * (S ^ k * S) * UflipInv M := by
+    calc B * S ^ (k + 1) * Binv
+        = B * (S ^ k * S) * Binv := by
           rw [(tensorPow_pow_zero_and_succ S).2 k]      -- `def_matrix_power` の `A^{m+1} := A^mA`
-      _ = (Uflip M * S ^ k * UflipInv M) * (Uflip M * S * UflipInv M) := Uflip_conj_mul _ _
-      _ = (Uflip M * S * UflipInv M) ^ k * (Uflip M * S * UflipInv M) := by rw [ih]
-      _ = (Uflip M * S * UflipInv M) ^ (k + 1) :=
-          ((matrix_conf_pow_zero_and_succ _).2 k).symm  -- `def_matrix_power` の `A^{m+1} := A^mA`（`A → USU^{-1}`）
+      _ = (B * S ^ k * Binv) * (B * S * Binv) :=
+          Conjugation.conj_mul_tensorPow B Binv hB' _ _ -- `conjugation_is_ring_homomorphism` の乗法性
+      _ = (B * S * Binv) ^ k * (B * S * Binv) := by rw [ih]
+      _ = (B * S * Binv) ^ (k + 1) :=
+          ((matrix_conf_pow_zero_and_succ _).2 k).symm  -- `def_matrix_power` の `A^{m+1} := A^mA`（`A → T_B(X)`）
 
-/-- 人手本文 `conjugation_commutes_with_matrix_exp` Step 2（部分和の共役）の「共役は行列の積・和・スカラー倍を保ち」を
-`def_exp` の部分和 `∑_{k<n} (k!)^{-1} S^k` に当てたもの（和を保つのは分配律 `Uflip_conj_sum`、
-スカラー倍を保つのは `mat_conj` の `Mat(2^M, ℂ)` の具体版 `conj_smul_tensorPow`）。
-必要十分版は `NecSuf.conj_partialSum_of_inv`。 -/
-theorem Uflip_conj_expPartialSum (S : TensorPow M) (n : ℕ) :
-    Uflip M * (∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k) * UflipInv M
-      = ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (Uflip M * S * UflipInv M) ^ k := by
-  calc Uflip M * (∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k) * UflipInv M
-      = ∑ k ∈ Finset.range n, Uflip M * (((k.factorial : ℂ))⁻¹ • S ^ k) * UflipInv M :=
-        Uflip_conj_sum _ _
-    _ = ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (Uflip M * S ^ k * UflipInv M) := by
-        simp only [conj_smul_tensorPow (Uflip M) (UflipInv M)]  -- `mat_conj` のスカラー倍を保つこと（`n → 2^{M_col}`, `B → U`, `B^{-1} → U^{-1}`, `α → (k!)^{-1}`, `A → S^k`）
-    _ = ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (Uflip M * S * UflipInv M) ^ k := by
-        simp only [Uflip_conj_pow]
+/-- 人手本文 `conjugation_commutes_with_matrix_exp` Step 2（部分和の共役）: 正則な `B` について `T_B(P_N(X)) = P_N(T_B(X))`。
+和を保つのは分配律、スカラー倍を保つのは `mat_conj` の `Mat(2^M, ℂ)` の具体版 `conj_smul_tensorPow`、冪は Step 1（`Uflip_conj_pow`）。
+名前は `constant_c_value_even_sector` Step 2 が `B → U` で使うことによる。必要十分版は `NecSuf.conj_partialSum_of_inv`。 -/
+theorem Uflip_conj_expPartialSum (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv * B = 1)
+    (S : TensorPow M) (n : ℕ) :
+    B * (∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k) * Binv
+      = ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (B * S * Binv) ^ k := by
+  calc B * (∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k) * Binv
+      = ∑ k ∈ Finset.range n, B * (((k.factorial : ℂ))⁻¹ • S ^ k) * Binv := by
+        rw [Finset.mul_sum, Finset.sum_mul]             -- 分配律
+    _ = ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (B * S ^ k * Binv) := by
+        simp only [conj_smul_tensorPow B Binv]          -- `mat_conj` のスカラー倍を保つこと（`n → 2^{M_col}`, `α → (k!)^{-1}`, `A → S^k`）
+    _ = ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (B * S * Binv) ^ k := by
+        simp only [Uflip_conj_pow B Binv hB hB']        -- Step 1
 
-/-- **人手本文 `conjugation_commutes_with_matrix_exp` の `B → U`** の `U exp(S) U^{-1} = exp(U S U^{-1})`（`constant_c_value_even_sector` Step 2 が引く）。
+/-- **人手本文 `conjugation_commutes_with_matrix_exp`**: 正則な `B ∈ Mat(2^M, ℂ)`（`B^{-1}` は `Binv`。人手の主張の
+「`B` は正則」を仮定 `hB`・`hB'` で受ける）について `T_B(exp(X)) = exp(T_B(X))`。名前は `constant_c_value_even_sector` Step 2 が
+`B → U` で使うことによる。
 
-人手どおり、`def_exp`（`matExp_hasSum`）の部分和 `s_n(S) := ∑_{k<n} (k!)^{-1} S^k` について
-1. `U s_n(S) U^{-1} = s_n(USU^{-1})`（`Uflip_conj_expPartialSum`）、
-2. `‖UXU^{-1} - UWU^{-1}‖ = ‖U(X-W)U^{-1}‖ ≤ ‖U‖‖U^{-1}‖‖X-W‖`（`matrix_norm_submultiplicativity`）から
-   `s_n(S) → exp(S)` のとき `U s_n(S) U^{-1} → U exp(S) U^{-1}`、
-3. `s_n(USU^{-1}) → exp(USU^{-1})` と極限の一意性（`def_exp` が引く `matrix_norm_triangle_inequality` (4)）
+人手どおり、`def_exp`（`matExp_hasSum`）の部分和 `P_N(X) := ∑_{k<N} (k!)^{-1} X^k` について
+1. `T_B(P_N(X)) = P_N(T_B(X))`（Step 1・Step 2。`Uflip_conj_expPartialSum`）、
+2. `‖BYB^{-1} - BWB^{-1}‖ = ‖B(Y-W)B^{-1}‖ ≤ ‖B‖‖B^{-1}‖‖Y-W‖`（`matrix_norm_submultiplicativity`）から
+   `P_N(X) → exp(X)` のとき `T_B(P_N(X)) → T_B(exp(X))`、
+3. `P_N(T_B(X)) → exp(T_B(X))` と極限の一意性（`def_exp` が引く `matrix_norm_triangle_inequality` (4)）
 の順に示す。ノルムは mathlib の Frobenius ノルム（成分の絶対値の二乗和の `1/2` 乗）で、
 `def_matrix_norm` の行列ノルム（二乗和の平方根）と値が一致する。劣乗法性 `Matrix.frobenius_norm_mul` は、
 値が一致するこのノルムでの人手 `matrix_norm_submultiplicativity` と同じ主張である。
 必要十分版は `NecSuf.conj_series_limit_of_inv`（連続性を仮定として受け取る）。 -/
-theorem Uflip_conj_matExp (S : TensorPow M) :
-    Uflip M * matExp S * UflipInv M = matExp (Uflip M * S * UflipInv M) := by
+theorem Uflip_conj_matExp (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv * B = 1)
+    (S : TensorPow M) :
+    B * matExp S * Binv = matExp (B * S * Binv) := by
   letI : NormedAddCommGroup (TensorPow M) := Matrix.frobeniusNormedAddCommGroup
-  -- 2 の評価 `‖UXU^{-1} - UWU^{-1}‖ ≤ ‖U‖‖U^{-1}‖‖X-W‖`
+  -- 2 の評価 `‖BYB^{-1} - BWB^{-1}‖ ≤ ‖B‖‖B^{-1}‖‖Y-W‖`
   have hle : ∀ X W : TensorPow M,
-      ‖Uflip M * X * UflipInv M - Uflip M * W * UflipInv M‖
-        ≤ ‖Uflip M‖ * ‖UflipInv M‖ * ‖X - W‖ := by
+      ‖B * X * Binv - B * W * Binv‖ ≤ ‖B‖ * ‖Binv‖ * ‖X - W‖ := by
     intro X W
-    calc ‖Uflip M * X * UflipInv M - Uflip M * W * UflipInv M‖
-        = ‖Uflip M * (X - W) * UflipInv M‖ := by rw [mul_sub, sub_mul]
-      _ ≤ ‖Uflip M * (X - W)‖ * ‖UflipInv M‖ := Matrix.frobenius_norm_mul _ _
-      _ ≤ ‖Uflip M‖ * ‖X - W‖ * ‖UflipInv M‖ := by
+    calc ‖B * X * Binv - B * W * Binv‖
+        = ‖B * (X - W) * Binv‖ := by rw [mul_sub, sub_mul]
+      _ ≤ ‖B * (X - W)‖ * ‖Binv‖ := Matrix.frobenius_norm_mul _ _
+      _ ≤ ‖B‖ * ‖X - W‖ * ‖Binv‖ := by
           gcongr
           exact Matrix.frobenius_norm_mul _ _
-      _ = ‖Uflip M‖ * ‖UflipInv M‖ * ‖X - W‖ := by ring
-  -- `def_exp`: 部分和 `s_n(S) → exp(S)`
+      _ = ‖B‖ * ‖Binv‖ * ‖X - W‖ := by ring
+  -- `def_exp`: 部分和 `P_N(X) → exp(X)`
   have hS : Filter.Tendsto (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k)
       Filter.atTop (nhds (matExp S)) := (matExp_hasSum S).tendsto_sum_nat
-  -- 2: `U s_n(S) U^{-1} → U exp(S) U^{-1}`
+  -- 2: `T_B(P_N(X)) → T_B(exp(X))`
   have hconj : Filter.Tendsto
-      (fun n => Uflip M * (∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k) * UflipInv M)
-      Filter.atTop (nhds (Uflip M * matExp S * UflipInv M)) := by
+      (fun n => B * (∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k) * Binv)
+      Filter.atTop (nhds (B * matExp S * Binv)) := by
     have hS0 := tendsto_iff_norm_sub_tendsto_zero.1 hS
     refine tendsto_iff_norm_sub_tendsto_zero.2 ?_
     have h0 : Filter.Tendsto
-        (fun n => ‖Uflip M‖ * ‖UflipInv M‖
+        (fun n => ‖B‖ * ‖Binv‖
           * ‖(∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k) - matExp S‖)
         Filter.atTop (nhds 0) := by
-      simpa using hS0.const_mul (‖Uflip M‖ * ‖UflipInv M‖)
+      simpa using hS0.const_mul (‖B‖ * ‖Binv‖)
     exact squeeze_zero (fun _ => norm_nonneg _) (fun n => hle _ _) h0
-  -- 1 で `U s_n(S) U^{-1}` を `s_n(USU^{-1})` に書き換える
+  -- 1 で `T_B(P_N(X))` を `P_N(T_B(X))` に書き換える
   have hconj' : Filter.Tendsto
-      (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (Uflip M * S * UflipInv M) ^ k)
-      Filter.atTop (nhds (Uflip M * matExp S * UflipInv M)) := by
-    simpa only [Uflip_conj_expPartialSum] using hconj
-  -- 3: `s_n(USU^{-1}) → exp(USU^{-1})` と極限の一意性
+      (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (B * S * Binv) ^ k)
+      Filter.atTop (nhds (B * matExp S * Binv)) := by
+    simpa only [Uflip_conj_expPartialSum B Binv hB hB'] using hconj
+  -- 3: `P_N(T_B(X)) → exp(T_B(X))` と極限の一意性
   have hUSU : Filter.Tendsto
-      (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (Uflip M * S * UflipInv M) ^ k)
-      Filter.atTop (nhds (matExp (Uflip M * S * UflipInv M))) :=
-    (matExp_hasSum (Uflip M * S * UflipInv M)).tendsto_sum_nat
+      (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (B * S * Binv) ^ k)
+      Filter.atTop (nhds (matExp (B * S * Binv))) :=
+    (matExp_hasSum (B * S * Binv)).tendsto_sum_nat
   exact tendsto_nhds_unique hconj' hUSU
 
 end SignFlip
