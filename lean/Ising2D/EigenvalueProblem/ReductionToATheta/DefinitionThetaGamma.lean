@@ -413,14 +413,6 @@ theorem gamma2_neg_eq_neg_conj :
     _ = -star (gamma2 K θ) := by
         rw [conj_gamma2_eq_neg_gamma2_neg]        -- 2 行目: 上の `\overline{γ_2(θ)} = -γ_2(-θ)`
 
-/-- `γ_2(θ) γ_2(-θ) = -|γ_2(θ)|^2`（`|γ_2(θ)|^2` は `Complex.normSq`）。人手は本文に無く、参照用ノート `integer_momentum_route_not_adopted.ts` の id の末尾が `TV1_hatZ_hatY_023_claim_relation_of_gamma2` の項目
-（本文にあったときのラベル `relation_of_gamma_2`）の「ゆえに」の行である。本文の対応する主張 `relation_of_gamma_2_theta_tilde` (2) の具体版は
-`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimRelationGamma2Tilde.lean` の `gamma2_mul_gamma2_neg_eq_neg_absSq`。 -/
-theorem gamma2_mul_gamma2_neg_eq_neg_normSq :
-    gamma2 K θ * gamma2 K (-θ) = -((Complex.normSq (gamma2 K θ) : ℝ) : ℂ) := by
-  rw [gamma2_neg_eq_neg_conj]
-  rw [mul_neg, ← starRingEnd_apply, Complex.mul_conj]
-
 /-- `γ_2(θ) = 0 ⟺ γ_2(-θ) = 0`。人手に対応するラベルは無い補助の系。参照用ノート `integer_momentum_route_not_adopted.ts` の id の末尾が `TV1_hatZ_hatY_027_claim_eigenvector_A_theta` の項目
 （本文にあったときのラベル `eigenvector_of_A_theta`）の場合分け 1) で使われていた。
 本文の経路では、`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimGamma2TildeNonzero.lean` の `gamma2_neg_thetaTilde_ne_zero`

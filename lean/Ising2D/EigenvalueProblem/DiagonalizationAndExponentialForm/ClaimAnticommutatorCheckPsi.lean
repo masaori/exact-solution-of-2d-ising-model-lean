@@ -57,13 +57,17 @@ theorem checkP_mul_checkP_conj (K : IsingConst) (hM : M ≠ 0) {μ : ℤ}
   have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM
   have hs : sqrtM M ≠ 0 := sqrtM_ne_zero hM
   have hs2 : sqrtM M ^ 2 = (M : ℂ) := sqrtM_sq M
-  have hgb : gamma2 K (-thetaTilde M μ) ≠ 0 := fun h =>
-    hga ((gamma2_neg_eq_zero_iff K _).1 h)
   have hr : ((checkR K M μ : ℝ) : ℂ) ≠ 0 := checkR_ne_zero K M hga
   have hr2 : ((checkR K M μ : ℝ) : ℂ) ^ 2
       = -(gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ)) := checkR_sq K M μ
   have hab : gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ)
       = -(((checkR K M μ : ℝ) : ℂ) ^ 2) := by rw [hr2, neg_neg]
+  have hgb : gamma2 K (-thetaTilde M μ) ≠ 0 := by
+    intro hz
+    have hprod : gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ) ≠ 0 := by
+      rw [hab]
+      exact neg_ne_zero.mpr (pow_ne_zero 2 hr)
+    exact hprod (by rw [hz, mul_zero])
   rw [checkP, checkP, gamma2_neg_thetaTilde_conj K hM μ, checkR_conj K hM μ]
   rw [div_mul_div_comm]
   rw [show (-((checkR K M μ : ℝ) : ℂ)) * (-((checkR K M μ : ℝ) : ℂ))

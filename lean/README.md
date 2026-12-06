@@ -1062,7 +1062,6 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.complex_conjugate_of_finite_sum_succ_of_necSuf` / `complex_conjugate_star_finite_sum_of_necSuf` / `complex_finset_sum_eq_finSumLeftFromEmpty`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumFromNecSuf.lean`） | `complex_conjugate_of_finite_sum_succ` を必要十分版 `NecSuf.map_finSumLeft_of_map_add'` の `f := star`（`ℂ` の `star`）として、`complex_conjugate_star_finite_sum`（`n = 0` を含む）を `NecSuf.map_finSumLeftFromEmpty_of_map_add_of_map_zero'` の `f := star`・`hzero := complex_conjugate_star_zero` として得る | `complex_conjugate_of_sum` |
 | `Ising2D.gamma2_neg` | `γ_2(-θ) = i exp(-iθ) s_2^*(c_1cos θ + i sin θ - s_1c_2)`（6 段の `calc`） | `relation_of_gamma_2_theta_tilde` の証明の「第三に」、`def_gamma1_gamma2_of_theta` の `(2,1)` 成分 |
 | `Ising2D.gamma2_neg_eq_neg_conj` | `γ_2(-θ) = -\overline{γ_2(θ)}` | `relation_of_gamma_2` |
-| `Ising2D.gamma2_mul_gamma2_neg_eq_neg_normSq` | `γ_2(θ)γ_2(-θ) = -|γ_2(θ)|^2` | 同上 |
 | `Ising2D.gamma2_neg_eq_zero_iff` | `γ_2(-θ) = 0 ⟺ γ_2(θ) = 0` | 同上の系 |
 | `Ising2D.gamma2_add_two_pi_mul_int` | `γ_2` の `2π` 周期性 `γ_2(θ + 2π k_ℝ) = γ_2(θ)`（人手の 6 行と 1 対 1。`DefinitionCheckFermi.lean` が使う） | `periodicity_of_check_fermi` の (1) の `γ_2` 側 |
 | `Ising2D.gamma2_thetaMu_of_dvd` | `M ∣ μ+ν ⇒ γ_2(θ_ν) = γ_2(-θ_μ)`（整数運動量の経路の `DefinitionFermiPsi.lean` だけが使う） | 参照用ノート `integer_momentum_route_not_adopted.ts` へ退避した `gamma2_theta_M_periodicity`（`γ_2(θ_M) = γ_2(θ_{-M})`）の一般形 |

@@ -29,7 +29,7 @@
   使う定理は、`γ_2(θ̃_μ) ≠ 0`（`gamma_2_theta_tilde_nonzero`）を仮定
   `hga : gamma2 K (thetaTilde M μ) ≠ 0` として受け取る（`checkR_pos`・`checkR_ne_zero`）。
   `gamma_2_theta_tilde_nonzero` の無条件版 `gamma2_thetaTilde_ne_zero` で `hga` を落とした版は `ClaimCheckFermiResultsUnconditional.lean` に置く。
-  （`γ_2(-θ̃_μ) ≠ 0` は `gamma2_neg_eq_zero_iff` から従うので別に仮定しない。）
+  （`γ_2(-θ̃_μ) ≠ 0` は反交換関係の証明で `(r_μ)_ℂ ≠ 0` と `checkR_sq` から示すので、別に仮定しない。）
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexConjugate
@@ -292,8 +292,11 @@ theorem checkR_nonneg (K : IsingConst) (M : ℕ) (μ : ℤ) : 0 ≤ checkR K M �
 theorem checkR_sq (K : IsingConst) (M : ℕ) (μ : ℤ) :
     ((checkR K M μ : ℝ) : ℂ) ^ 2
       = -(gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ)) := by
-  rw [gamma2_mul_gamma2_neg_eq_neg_normSq, neg_neg, checkR, ← Complex.ofReal_pow,
-    Real.sq_sqrt (Complex.normSq_nonneg _)]
+  rw [gamma2_mul_gamma2_neg_eq_neg_absSq]
+  simp only [Complex.ofReal_neg, neg_neg]
+  change ((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ) ^ 2
+    = ((absGamma2 K (thetaTilde M μ) ^ 2 : ℝ) : ℂ)
+  exact (Complex.ofReal_pow _ 2).symm
 
 /-- 人手 `def_check_fermi` の `r > 0`（人手は `relation_of_gamma_2_theta_tilde` (4) の `|γ_2(θ̃_μ)| > 0`）。
 `r` は `|γ_2(θ̃_μ)|` と定義から一致する（`checkR` と `absGamma2` は同じ `√(normSq ·)`）ので、
@@ -329,7 +332,7 @@ theorem checkR_conj (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
     _ = Real.sqrt (Complex.normSq (gamma2 K (-thetaTilde M μ))) := by
           rw [gamma2_thetaTilde_conj K hM]          -- 上の `a_ν = b_μ`（`periodicity_of_check_fermi` (3)）
     _ = Real.sqrt (Complex.normSq (-star a)) := by
-          rw [gamma2_neg_eq_neg_conj]               -- `relation_of_gamma_2_theta_tilde` (1)
+          rw [gamma2_neg_thetaTilde_eq]             -- `relation_of_gamma_2_theta_tilde` (1)
     _ = Real.sqrt (Complex.normSq ((-1 : ℂ) * star a)) := by
           rw [neg_one_mul]                          -- `multiply_by_minus_one`
     _ = Real.sqrt (Complex.normSq ((-1 : ℂ) * ⟨x, -y⟩)) := by
