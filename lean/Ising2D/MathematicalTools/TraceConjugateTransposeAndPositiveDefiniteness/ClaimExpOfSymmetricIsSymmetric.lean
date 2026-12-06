@@ -21,7 +21,8 @@
 * 行列は `TensorPow M`（添字 `Conf M`）で述べる。使う側（`W_is_real_symmetric_positive_definite` の Step 2 の `B = exp(½K_1D)`・`A = exp(S_2)`）が
   `TensorPow M` の `matExp` だからである。人手の `n` は `2^{M_col}` にあたる。添字が `Conf M` なので、
   `transpose_of_matrix_product` は添字を `Fin (2^M)` へ付け替えて具体版 `matrix_transpose_mul` を引く。
-  `transpose_preserves_matrix_limits` は必要十分版を添字 `Conf M` へ特殊化した系 `transpose_tendsto_tensorPow` を引く。
+  `transpose_preserves_matrix_limits` も同じく、行列の列を添字 `Fin (2^M)` へ付け替えて具体版 `matrix_transpose_tendsto` を引く
+  （`transpose_tendsto_tensorPow_from_fin`。付け替えが行列ノルムを変えないことは、ノルムの和の添字を同じ全単射で付け替えて示す）。
   `identity_matrix_is_left_unit_of_mat_mult`・`identity_matrix_is_right_unit_of_mat_mult` は、`TensorPow M` での具体版 `identity_matrix_mul_tensorPow`・`mul_identity_matrix_tensorPow`
   （`ClaimIdentityAndScalarMultipleInTensorPowProduct.lean`）を引く。
 * `def_matrix_power` の冪 `A^0 := I`・`A^{m+1} := A^mA` は、`TensorPow M` での一致の補題 `tensorPow_pow_zero_and_succ`
@@ -38,10 +39,9 @@
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixProduct
-import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTransposePreservesMatrixNormAndLimitsFromNecSuf
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTransposePreservesMatrixNormAndLimits
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
--- 次の導出の import はこのファイルでは使わない。`ClaimPositiveDefinite.lean` の `commute_xString_of_commute_sigmaX` の r = 0 の段へ導出を届けるために残す（状態台帳の分離の行の備考）。
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProductFromNecSuf
+import Mathlib.Logic.Equiv.Fin.Basic
 import Ising2D.Representation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 
@@ -104,6 +104,42 @@ private theorem transpose_mul_tensorPow_from_fin (A B : TensorPow M) :
     _ = Matrix.reindex e e (Bᵀ * Aᵀ) := by
           simp only [Matrix.reindex_apply, Matrix.submatrix_mul_equiv]
 
+/-- 添字を全単射 `finFunctionFinEquiv : Conf M ≃ Fin (2^M)` で付け替えても行列ノルムは変わらない
+（`def_matrix_norm` の二重和の添字を同じ全単射で付け替える）。 -/
+private theorem norm_reindex_tensorPow (B : TensorPow M) :
+    ‖Matrix.reindex (finFunctionFinEquiv : Conf M ≃ Fin (2 ^ M)) finFunctionFinEquiv B‖ = ‖B‖ := by
+  rw [Matrix.frobenius_norm_def, Matrix.frobenius_norm_def]              -- `def_matrix_norm`
+  congr 1
+  exact Fintype.sum_equiv finFunctionFinEquiv.symm _ _ fun i =>
+    Fintype.sum_equiv finFunctionFinEquiv.symm _ _ fun j => rfl         -- 和の添字を `Conf M` へ付け替える
+
+/-- 付け替えは差を保つ（`def_matrix_difference` の成分ごと）。 -/
+private theorem reindex_sub_tensorPow (X Y : TensorPow M) :
+    Matrix.reindex (finFunctionFinEquiv : Conf M ≃ Fin (2 ^ M)) finFunctionFinEquiv X
+      - Matrix.reindex (finFunctionFinEquiv : Conf M ≃ Fin (2 ^ M)) finFunctionFinEquiv Y
+      = Matrix.reindex (finFunctionFinEquiv : Conf M ≃ Fin (2 ^ M)) finFunctionFinEquiv (X - Y) := by
+  ext i j; rfl
+
+/-- `transpose_preserves_matrix_limits`（具体版 `matrix_transpose_tendsto`、`n → 2^M`）を、添字を `Fin (2^M)` へ付け替えて
+`TensorPow M` の行列の列に当てたもの。 -/
+private theorem transpose_tendsto_tensorPow_from_fin (A : ℕ → TensorPow M) (Alim : TensorPow M)
+    (h : Tendsto (fun N => ‖A N - Alim‖) atTop (𝓝 0)) :
+    Tendsto (fun N => ‖(A N)ᵀ - Alimᵀ‖) atTop (𝓝 0) := by
+  have hA : Tendsto (fun N => ‖Matrix.reindex (finFunctionFinEquiv : Conf M ≃ Fin (2 ^ M)) finFunctionFinEquiv (A N)
+      - Matrix.reindex (finFunctionFinEquiv : Conf M ≃ Fin (2 ^ M)) finFunctionFinEquiv Alim‖) atTop (𝓝 0) := by
+    have heq : ∀ N, ‖Matrix.reindex (finFunctionFinEquiv : Conf M ≃ Fin (2 ^ M)) finFunctionFinEquiv (A N)
+        - Matrix.reindex (finFunctionFinEquiv : Conf M ≃ Fin (2 ^ M)) finFunctionFinEquiv Alim‖ = ‖A N - Alim‖ :=
+      fun N => by rw [reindex_sub_tensorPow, norm_reindex_tensorPow]
+    rw [funext heq]
+    exact h
+  have hT := matrix_transpose_tendsto _ _ hA
+  have heq : ∀ N, ‖(Matrix.reindex (finFunctionFinEquiv : Conf M ≃ Fin (2 ^ M)) finFunctionFinEquiv (A N))ᵀ
+      - (Matrix.reindex (finFunctionFinEquiv : Conf M ≃ Fin (2 ^ M)) finFunctionFinEquiv Alim)ᵀ‖ = ‖(A N)ᵀ - Alimᵀ‖ :=
+    fun N => by
+      rw [Matrix.transpose_reindex, Matrix.transpose_reindex, reindex_sub_tensorPow, norm_reindex_tensorPow]
+  rw [funext heq] at hT
+  exact hT
+
 /-- 人手 準備: `S^⊤ = S` なら、すべての `m` について `(S^m)^⊤ = S^m`（`m` についての帰納法）。 -/
 theorem tensorPow_pow_transpose_of_transpose_eq (S : TensorPow M) (hS : Sᵀ = S) (m : ℕ) :
     (S ^ m)ᵀ = S ^ m := by
@@ -153,7 +189,7 @@ theorem matExp_transpose_of_transpose_eq (S : TensorPow M) (hS : Sᵀ = S) :
   have hE : Tendsto (fun N => expPartialSum S N) atTop (𝓝 (matExp S)) :=
     ((matExp_hasSum S).tendsto_sum_nat).comp (tendsto_add_atTop_nat 1)
   -- `transpose_preserves_matrix_limits`（`A_N → E_N`, `A → exp(S)`）: `E_N^⊤ → exp(S)^⊤`
-  have hT := transpose_tendsto_tensorPow (fun N => expPartialSum S N) (matExp S)
+  have hT := transpose_tendsto_tensorPow_from_fin (fun N => expPartialSum S N) (matExp S)
     (tendsto_iff_norm_sub_tendsto_zero.1 hE)
   -- `E_N^⊤ = E_N` なので `E_N → exp(S)^⊤`
   simp only [expPartialSum_transpose S hS] at hT
