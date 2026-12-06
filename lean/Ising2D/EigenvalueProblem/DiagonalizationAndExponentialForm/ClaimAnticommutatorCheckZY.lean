@@ -30,8 +30,7 @@
   `exp_sum` の Lean の形 `expPhase_sum`（`exp(-√-1·2π jk/M)` の和）を人手の読み
   「左辺の指数 `2πijκ/N` は `i(y_j)_ℂ`」の形に直した `exp_sum_as_I_mul_real`（`k ↦ -κ` で当て、`M ∣ x ⟺ M ∣ -x`）。
   `exp_sum_as_I_mul_real` の和の添字と `checkZ`・`checkY` の位相の添字は、どちらも人手の添字の像 `finIndexToZZ M j`（`def_index_set_from_one_to_n`）である。
-* 指数法則 `scalar_exp_product` の行は、`def_scalar_exp` の具体版が Lean に無いので mathlib の `Complex.exp_add` で表す
-  （`ClaimConjugateIndex.lean` と同じ扱い）。
+* 指数法則 `scalar_exp_product` の行は、具体版 `complex_scalar_exp_product`（`ClaimScalarExpProductAndZero.lean`）で引く。
 * 準備 2 の 2 本の鎖が実際に使うのは、実数の鎖では標数 2 でない体の等式（`1/2 + 1/2 = 1`）と `ℤ` からの環準同型が
   和・符号反転・`1` を保つこと（`π` は任意の元でよく、ℝ の順序・完備性は使わない）、複素数の鎖では可換環への環準同型
   （包含）が和・積を保つこと（`real_inclusion_add` と、`neg_I_mul_real_neg_eq_I_mul` が使う `real_inclusion_mul`）と、`-1`・`i` の積の計算（`neg_I_mul_eq_neg_of_I_mul`・`neg_I_mul_real_neg_eq_I_mul` が持つ）だけである。
@@ -42,6 +41,7 @@
   （段の対応はここだけ 1 段ずれる）。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimConjugateIndex
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZY
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSum
@@ -208,12 +208,12 @@ theorem acomm_checkZ_checkZ (hM : M ≠ 0) (μ ν : ℤ) :
             * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaTilde M ν : ℝ) : ℂ)))
             • (1 : TensorPow M) := by
         simp_rw [checkPhase_eq_exp_neg_I_mul hM]
-      -- (∵ scalar_exp_product を K = ℂ で各 j へ同時適用。Lean は mathlib の Complex.exp_add)
+      -- (∵ scalar_exp_product を K = ℂ で各 j へ同時適用)
     _ = (2 * ∑ j : Fin M,
           Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaTilde M μ : ℝ) : ℂ)
             + (-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaTilde M ν : ℝ) : ℂ)))
             • (1 : TensorPow M) := by
-        simp_rw [← Complex.exp_add]
+        simp_rw [complex_scalar_exp_product]
       -- (∵ 準備 2 の複素数の鎖を各 j へ同時適用)
     _ = (2 * ∑ j : Fin M,
           Complex.exp (Complex.I * ((2 * Real.pi * ((finIndexToZZ M j : ℤ) : ℝ)
@@ -262,12 +262,12 @@ theorem acomm_checkY_checkY (hM : M ≠ 0) (μ ν : ℤ) :
             * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaTilde M ν : ℝ) : ℂ)))
             • (1 : TensorPow M) := by
         simp_rw [checkPhase_eq_exp_neg_I_mul hM]
-      -- (∵ scalar_exp_product を K = ℂ で各 j へ同時適用。Lean は mathlib の Complex.exp_add)
+      -- (∵ scalar_exp_product を K = ℂ で各 j へ同時適用)
     _ = (2 * ∑ j : Fin M,
           Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaTilde M μ : ℝ) : ℂ)
             + (-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaTilde M ν : ℝ) : ℂ)))
             • (1 : TensorPow M) := by
-        simp_rw [← Complex.exp_add]
+        simp_rw [complex_scalar_exp_product]
       -- (∵ 準備 2 の複素数の鎖を各 j へ同時適用)
     _ = (2 * ∑ j : Fin M,
           Complex.exp (Complex.I * ((2 * Real.pi * ((finIndexToZZ M j : ℤ) : ℝ)

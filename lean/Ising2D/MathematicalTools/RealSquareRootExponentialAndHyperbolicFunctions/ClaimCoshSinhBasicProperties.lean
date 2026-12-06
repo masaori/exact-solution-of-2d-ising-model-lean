@@ -24,7 +24,7 @@
 
 人手の `cosh`・`sinh`（`def_cosh_sinh`）は Lean で定義し直していない。mathlib の `Real.cosh`・`Real.sinh` の等式
 `Real.cosh_eq`・`Real.sinh_eq` が、人手の定義の式そのものとしてその役を担う。人手が引く `real_exp_positive` は具体版
-`Ising2D.real_exp_positive`、`scalar_exp_product`（`K → ℝ`）は mathlib の `Real.exp_add`、`scalar_exp_zero`（`K → ℝ`）は mathlib の `Real.exp_zero`、`real_exp_strictly_increasing` は
+`Ising2D.real_exp_positive`、`scalar_exp_product`（`K → ℝ`）は具体版 `real_scalar_exp_product`、`scalar_exp_zero`（`K → ℝ`）は具体版 `real_scalar_exp_zero`、`real_exp_strictly_increasing` は
 Lean の具体版が無いので mathlib の `Real.exp_lt_exp` で受ける。
 
 人手の主張 (1) は `cosh x + sinh x = exp(x) > 0` も述べるが、人手の証明に `exp(x) > 0` の行は無い（`real_exp_positive` の
@@ -34,6 +34,7 @@ Lean の具体版が無いので mathlib の `Real.exp_lt_exp` で受ける。
 `ClaimCoshSinhBasicPropertiesFromNecSuf.lean`。
 -/
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 
 namespace Ising2D
 
@@ -111,9 +112,9 @@ theorem cosh_sinh_basic_properties_2 (x : ℝ) : Real.cosh x ^ 2 - Real.sinh x ^
     _ = Real.exp (-x) * Real.exp x := by
         rw [cosh_sub_sinh_eq_exp_neg, cosh_add_sinh_eq_exp]
                                                         -- (1) の 2 式
-    _ = Real.exp (-x + x) := (Real.exp_add (-x) x).symm  -- `scalar_exp_product`（Lean は mathlib の `Real.exp_add`）
+    _ = Real.exp (-x + x) := real_scalar_exp_product (-x) x    -- `scalar_exp_product`
     _ = Real.exp 0 := by rw [neg_add_cancel]            -- `−x + x = 0`
-    _ = 1 := Real.exp_zero                              -- `scalar_exp_zero`（Lean は mathlib の `Real.exp_zero`）
+    _ = 1 := real_scalar_exp_zero                        -- `scalar_exp_zero`
 
 /-- 人手 `cosh_sinh_basic_properties` (2) を移項した形: `(cosh x)^2 = 1 + (sinh x)^2`。
 人手が「(2) を移項」と引く行（`020_critical_point.ts` の `cosh x = 1 + 2 sinh²(x/2)` の行、
@@ -133,13 +134,13 @@ theorem real_exp_neg_lt_one {x : ℝ} (hx : x > 0) : Real.exp (-x) < 1 :=
   calc Real.exp (-x)
       < Real.exp 0 := Real.exp_lt_exp.mpr (real_neg_lt_zero_of_pos hx)
                                                         -- `−x < 0` と `real_exp_strictly_increasing`
-    _ = 1 := Real.exp_zero                              -- `scalar_exp_zero`
+    _ = 1 := real_scalar_exp_zero                        -- `scalar_exp_zero`
 
 /-- **人手 `cosh_sinh_basic_properties` (3) の 2 本目の鎖**: `1 = exp(0) < exp(x)`。 -/
 theorem real_one_lt_exp {x : ℝ} (hx : x > 0) : 1 < Real.exp x :=
   have h0x : 0 < x := hx                                -- 同じ不等式の左右を入れ替える
   calc (1 : ℝ)
-      = Real.exp 0 := Real.exp_zero.symm                -- `scalar_exp_zero`
+      = Real.exp 0 := real_scalar_exp_zero.symm          -- `scalar_exp_zero`
     _ < Real.exp x := Real.exp_lt_exp.mpr h0x           -- `0 < x` と `real_exp_strictly_increasing`
 
 /-- **人手 `cosh_sinh_basic_properties` (3) の含意の 2 行**:
