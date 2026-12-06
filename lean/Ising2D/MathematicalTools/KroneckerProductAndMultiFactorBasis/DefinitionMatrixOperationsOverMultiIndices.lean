@@ -68,7 +68,7 @@ namespace Ising2D
 
 open Matrix
 
-/-- **`def_complex_matrices`**: Lean の `Matrix (Fin m) (Fin n) ℂ` は、本文の `Mat(m, n, ℂ)`（`{1,…,m} × {1,…,n}` から `ℂ` への写像の全体）と、
+/-- 本文にブロックの無い補助（複素行列 `Mat(m, n, ℂ)` と Lean の行列の対応）: Lean の `Matrix (Fin m) (Fin n) ℂ` は、本文の `Mat(m, n, ℂ)`（`{1,…,m} × {1,…,n}` から `ℂ` への写像の全体）と、
 行と列の添字を名前を付けた写像 `finIndexToZZ` で送って対応する（Lean だけの段の補題。冒頭の説明を見よ）。
 一つ目は、二つの行列が等しいことと全ての成分が等しいことが同じであること（写像の等号は点ごと）、
 二つ目は、`{1,…,m} × {1,…,n}` の上の成分の割り当て `c`（`ℤ × ℤ` の上の写像の制限として与える）がどれも行列の成分になることである。 -/
@@ -81,7 +81,7 @@ theorem matrix_fin_complex_entries_determine_and_realize (m n : ℕ) :
     exact h i k
   · exact ⟨fun i k => c (finIndexToZZ m i) (finIndexToZZ n k), fun _ _ => rfl⟩
 
-/-- **`def_complex_matrices`**（`Mat(2^M, ℂ)`）: Lean の `Matrix (Conf M) (Conf M) ℂ`（添字が多重添字の集合 `𝓘_M`）は、成分を `ν^{-1}` で
+/-- 本文にブロックの無い補助（複素行列 `Mat(m, n, ℂ)` と Lean の行列の対応）（`Mat(2^M, ℂ)`）: Lean の `Matrix (Conf M) (Conf M) ℂ`（添字が多重添字の集合 `𝓘_M`）は、成分を `ν^{-1}` で
 番号へ移すと本文の `Mat(n, ℂ)`（`n = 2^M`）と対応する（Lean だけの段の補題。冒頭の説明を見よ）。一つ目は、二つの行列が等しいことと
 番号で読んだ全ての成分 `A (ν^{-1}(i)) (ν^{-1}(k))` が等しいことが同じであること、二つ目は、番号の上の成分の割り当て `C` がどれも行列の成分になることである。
 `ν^{-1}` は `σ` で、`ν(σ(k)) = finIndexToZZ n k`（`exists_inverse_of_kronecker_numbering`）によって定まる。 -/
@@ -397,7 +397,7 @@ theorem tensorPow_trace_apply {M : ℕ} (A : TensorPow M) :
         (finset_sum_conf_complex_eq_finite_sum_over_multi_indices M n hord σ hσ (fun I => A I I)).symm
                                                             -- `def_finite_sum_of_complex_numbers_over_multi_indices`
 
-/-- **`def_matrix_power`**（`K = ℂ`、`Mat(2^M, ℂ)`）: Lean の `TensorPow M` の冪 `A ^ m`（mathlib の `Monoid.npow`）は、本文の
+/-- 本文にブロックの無い補助（行列の冪の定義式と Lean の冪の一致）（`K = ℂ`、`Mat(2^M, ℂ)`）: Lean の `TensorPow M` の冪 `A ^ m`（mathlib の `Monoid.npow`）は、本文の
 `A^0 := I`、`A^{m+1} := A^m A` の二つの式を満たす（Lean だけの段の補題。冒頭の説明を見よ）。右辺の積は `mat_mult`、
 `I` は `def_identity_matrix` の具体版（mathlib の `*` と `1`。一致は上の補題）である。mathlib の行列の冪は
 `npowRec`（`a^0 := 1`、`a^{m+1} := a^m * a`）で定義されているので、二つの式はどちらも定義を開くだけで成り立つ。 -/
@@ -405,12 +405,12 @@ theorem tensorPow_pow_zero_and_succ {M : ℕ} (A : TensorPow M) :
     A ^ 0 = (1 : TensorPow M) ∧ ∀ m : ℕ, A ^ (m + 1) = A ^ m * A :=
   ⟨rfl, fun _ => rfl⟩                                       -- mathlib の冪 `npowRec` の定義を開く
 
-/-- **`def_matrix_power`**（`K = ℂ`、添字が `Fin` の場合）: `A^0 = I`、`A^{m+1} = A^m A`（mathlib の冪 `npowRec` の定義を開く）。 -/
+/-- 本文にブロックの無い補助（行列の冪の定義式と Lean の冪の一致）（`K = ℂ`、添字が `Fin` の場合）: `A^0 = I`、`A^{m+1} = A^m A`（mathlib の冪 `npowRec` の定義を開く）。 -/
 theorem matrix_fin_pow_zero_and_succ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) :
     A ^ 0 = (1 : Matrix (Fin n) (Fin n) ℂ) ∧ ∀ m : ℕ, A ^ (m + 1) = A ^ m * A :=
   ⟨rfl, fun _ => rfl⟩
 
-/-- **`def_matrix_power`**（`K = ℂ`、`Mat(2^M, ℂ)` を `Matrix (Conf M) (Conf M) ℂ` と書いた形）: `tensorPow_pow_zero_and_succ` と同じく、mathlib の冪は本文の
+/-- 本文にブロックの無い補助（行列の冪の定義式と Lean の冪の一致）（`K = ℂ`、`Mat(2^M, ℂ)` を `Matrix (Conf M) (Conf M) ℂ` と書いた形）: `tensorPow_pow_zero_and_succ` と同じく、mathlib の冪は本文の
 `A^0 := I`、`A^{m+1} := A^m A` の二つの式を満たす。積と単位行列は `Matrix (Conf M) (Conf M) ℂ` の上のもので、本文との一致は
 `matrix_conf_mul_apply_eq_mat_mult`・`matrix_conf_one_apply_eq_identity_matrix` である。行列の積の値の型は mathlib では
 `Matrix (Conf M) (Conf M) ℂ` と書かれるので、積の冪（例: `(UAU^{-1})^k`）はこの形になる。 -/

@@ -29,7 +29,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 
 namespace Ising2D
 
-/-- **`finite_sum_of_complex_numbers_in_consecutive_pairs`**: `Σ_{j=1}^{2n} z_j = Σ_{k=1}^{n} (z_{2k-1} + z_{2k})`。
+/-- 本文にブロックの無い補助（複素数の有限和を隣り合う二項ずつにまとめること）: `Σ_{j=1}^{2n} z_j = Σ_{k=1}^{n} (z_{2k-1} + z_{2k})`。
 人手の `z_{2k-1}`・`z_{2k}` の添字は、Lean の `k : Fin n` について `p k`・`q k : Fin (2 * n)` で、
 その像が `finIndexToZZ (2 * n) (p k) + 1 = finIndexToZZ n k + finIndexToZZ n k`・`finIndexToZZ (2 * n) (q k) = finIndexToZZ n k + finIndexToZZ n k`
 （人手の `2k - 1`・`2k`。`ℤ` の数字 `2` を主張に出さないよう `k + k` と書く）で定まるものとして述べる。 -/

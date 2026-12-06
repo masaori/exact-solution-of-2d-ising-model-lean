@@ -27,7 +27,7 @@ import Mathlib.Algebra.Order.Ring.Int
 
 namespace Ising2D
 
-/-- **人手 `int_zero_at_most_one`**: `0_ℤ ≤ 1_ℤ`
+/-- 本文にブロックの無い補助（整数で `0 ≤ 1` であること）: `0_ℤ ≤ 1_ℤ`
 （人手の論法: 全順序で分け、`1 ≤ 0` の側では `0 ≤ (−1)·(−1) = 1`）。 -/
 theorem int_zero_at_most_one : (0 : ℤ) ≤ 1 := by
   rcases le_total (0 : ℤ) 1 with h | h                                       -- ℤ の全順序（`x → 0, y → 1`）

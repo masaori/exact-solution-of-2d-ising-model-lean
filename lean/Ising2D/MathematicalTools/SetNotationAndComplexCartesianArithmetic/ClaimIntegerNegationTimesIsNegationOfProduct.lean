@@ -21,7 +21,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimI
 
 namespace Ising2D
 
-/-- **人手 `int_negation_times_is_negation_of_product`**: `x, t ∈ ℤ` について `(−x)·t = −(x·t)`
+/-- 本文にブロックの無い補助（整数の符号反転と積）: `x, t ∈ ℤ` について `(−x)·t = −(x·t)`
 （人手の 7 行の鎖と 1 対 1 の `calc`）。 -/
 theorem int_negation_times_is_negation_of_product (x t : ℤ) : (-x) * t = -(x * t) :=
   calc (-x) * t

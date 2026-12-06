@@ -152,7 +152,7 @@ section SimpleEigenvalue
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **`def_simple_eigenvalue` の `E_λ(A) := {x ∈ ℂ^n | Ax = λx}`**。次元を考えるために、和・零・スカラー倍で
+/-- 本文にブロックの無い補助（単純固有値の定義に使う固有空間 `E_λ(A) := {x ∈ ℂ^n | Ax = λx}`）。次元を考えるために、和・零・スカラー倍で
 閉じることを示して `ℂ` 上の部分空間として置く。 -/
 def eigenSubspace (A : Matrix ι ι ℂ) (lam : ℂ) : Submodule ℂ (ι → ℂ) where
   carrier := {x | A *ᵥ x = lam • x}
@@ -167,7 +167,7 @@ def eigenSubspace (A : Matrix ι ι ℂ) (lam : ℂ) : Submodule ℂ (ι → ℂ
     simp only [Set.mem_setOf_eq] at hx ⊢
     rw [Matrix.mulVec_smul, hx, smul_comm]
 
-/-- **`def_simple_eigenvalue`**: `dim_ℂ E_λ(A) = 1` のとき、`λ` を `A` の単純固有値と呼ぶ。 -/
+/-- 本文にブロックの無い補助（単純固有値の定義）: `dim_ℂ E_λ(A) = 1` のとき、`λ` を `A` の単純固有値と呼ぶ。 -/
 def IsSimpleEigenvalue (A : Matrix ι ι ℂ) (lam : ℂ) : Prop :=
   Module.finrank ℂ (eigenSubspace A lam) = 1
 

@@ -40,7 +40,7 @@ import Mathlib.Data.Fin.Tuple.Basic
 
 namespace Ising2D
 
-/-- **`finite_sum_over_multi_indices_split_by_last_component`**:
+/-- 本文にブロックの無い補助（多重添字の上の有限和を最後の成分で分けること）:
 `Σ_{I∈𝓘_{M+1}} a(I) = Σ_{t=1}^{2} Σ_{K∈𝓘_M} a(K,t)`（人手の `M` は Lean の `M + 1`）。
 人手の `a(K,t)` は Lean の `b K t` で、仮定 `hab` は「`I` の成分が人手の `(K,t) = (t_1,…,t_M,t)` のとおりなら `a(I) = b K t`」を、
 成分の添字の像（`finIndexToZZ`）で述べる（主張の型に `Fin.snoc` を出さないため）。 -/

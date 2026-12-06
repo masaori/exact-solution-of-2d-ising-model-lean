@@ -28,7 +28,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionK
 
 namespace Ising2D
 
-/-- **`def_finite_sum_of_complex_numbers_over_multi_indices`**: Lean の `Conf M` の上の複素数の `Finset.sum` は、
+/-- 本文にブロックの無い補助（多重添字の上の複素数の有限和と Lean の `Finset.sum` の一致）: Lean の `Conf M` の上の複素数の `Finset.sum` は、
 本文の `Σ_{I∈𝓘_M} a(I) := Σ_{k=1}^{2^M} a(ν^{-1}(k))` の右辺に等しい（Lean だけの段の補題。上の説明を見よ）。 -/
 theorem finset_sum_conf_complex_eq_finite_sum_over_multi_indices (M : ℕ) :
     ∀ (n : ℕ), (∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k) →
@@ -43,7 +43,7 @@ theorem finset_sum_conf_complex_eq_finite_sum_over_multi_indices (M : ℕ) :
     exact ⟨k, kronecker_numbering_injective _ _ (by rw [hσ, hk])⟩
   exact (Fintype.sum_bijective σ hbij (fun k => a (σ k)) a (fun _ => rfl)).symm
 
-/-- **`def_finite_sum_of_real_numbers_over_multi_indices`**: Lean の `Conf M` の上の実数の `Finset.sum` は、
+/-- 本文にブロックの無い補助（多重添字の上の実数の有限和と Lean の `Finset.sum` の一致）: Lean の `Conf M` の上の実数の `Finset.sum` は、
 本文の `Σ_{I∈𝓘_M} a(I) := Σ_{k=1}^{2^M} a(ν^{-1}(k))` の右辺に等しい（Lean だけの段の補題。上の説明を見よ）。 -/
 theorem finset_sum_conf_real_eq_finite_sum_over_multi_indices (M : ℕ) :
     ∀ (n : ℕ), (∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k) →

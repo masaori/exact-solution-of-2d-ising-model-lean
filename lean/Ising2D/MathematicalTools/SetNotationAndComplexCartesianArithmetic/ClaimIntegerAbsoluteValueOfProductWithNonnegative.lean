@@ -30,7 +30,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimI
 
 namespace Ising2D
 
-/-- **人手 `int_absolute_value_of_product_with_nonnegative`**: `x, y ∈ ℤ`、`0 ≤ y` なら `|x·y| = |x|·y`
+/-- 本文にブロックの無い補助（整数と `0` 以上の整数の積の絶対値）: `x, y ∈ ℤ`、`0 ≤ y` なら `|x·y| = |x|·y`
 （人手の論法: `0 ≤ x` かどうか、続けて `0 ≤ x·y` かどうかで分ける）。 -/
 theorem int_absolute_value_of_product_with_nonnegative (x y : ℤ) (hy : 0 ≤ y) :
     |x * y| = |x| * y := by

@@ -180,7 +180,7 @@ theorem kronecker_numbering_injective :
     rw [heq, sub_self] at this
     exact lt_irrefl _ this
 
-/-- **`def_inverse_of_kronecker_numbering`**: 人手の `ν^{-1} : {1,…,2^M} → 𝓘_M` は在る。
+/-- 本文にブロックの無い補助（クロネッカーの番号付け `ν` の逆写像があること）: 人手の `ν^{-1} : {1,…,2^M} → 𝓘_M` は在る。
 Lean の添字 `k : Fin n` の像 `finIndexToZZ n k` を人手の添字とし、`n` を `2^M` と書く代わりに
 「`ν` の値は全て `{1,…,n}` の元の像であり、`{1,…,n}` の全ての元の像は `ν` の値である」という条件で定める
 （主張の型に冪の記号を出さないため。`def_kronecker` の証明の Step 1〜3 から `n = 2^M` に決まる）。

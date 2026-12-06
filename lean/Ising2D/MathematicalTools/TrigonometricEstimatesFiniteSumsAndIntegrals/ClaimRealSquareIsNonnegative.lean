@@ -25,7 +25,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 
 namespace Ising2D
 
-/-- **人手 `real_square_is_nonnegative`**: `r ∈ ℝ` について `0 ≤ r^2`
+/-- 本文にブロックの無い補助（実数の平方が `0` 以上であること）: `r ∈ ℝ` について `0 ≤ r^2`
 （人手の論法: `0 ≤ r` なら順序と乗法の両立、そうでなければ全順序で `r ≤ 0` とし、両辺に `−r` を足して `0 ≤ −r` から同じく）。 -/
 theorem real_square_is_nonnegative (r : ℝ) : 0 ≤ r ^ 2 := by
   by_cases hr : 0 ≤ r
