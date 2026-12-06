@@ -975,8 +975,4 @@ theorem one_lt_gamma1R_thetaTilde (hdual : P.const.c2 * P.const.s2star = P.const
     lt_irrefl (1 : ℝ) (lt_of_lt_of_le (one_lt_gamma1R_sq_thetaTilde P hdual hM μ)
       (gamma1R_thetaTilde_sq_le_one_of_le_one P M μ hg0 hle))
 
-/-- 人手証明が併記している `γ_1(θ~_μ) ≥ 1`（012 章の `one_le_gamma1R` の特殊化でもある）。 -/
-theorem one_le_gamma1R_thetaTilde (M : ℕ) (μ : ℤ) : 1 ≤ gamma1R P.const (thetaTilde M μ) :=
-  one_le_gamma1R P (thetaTilde M μ)
-
 end Ising2D

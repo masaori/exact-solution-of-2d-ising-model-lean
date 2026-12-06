@@ -376,7 +376,6 @@ targets=(
   Ising2D.siteProd_mem_of_necSuf
   Ising2D.Z_Y_generate_algebra_of_necSuf
   Ising2D.expPhase_add
-  Ising2D.expPhase_neg
   Ising2D.expPhase_natCast_mul
   Ising2D.expPhase_eq_zpow
   Ising2D.expPhase_eq_one_iff
@@ -516,10 +515,8 @@ targets=(
   Ising2D.gamma2_add_two_pi_mul_int
   Ising2D.real_cos_add_two_pi_mul_int
   Ising2D.real_sin_add_two_pi_mul_int
-  Ising2D.gamma2_add_two_pi
   Ising2D.thetaMu_neg
   Ising2D.thetaMu_add_int_mul
-  Ising2D.gamma2_thetaMu_add_M
   Ising2D.gamma2_thetaMu_of_dvd
   Ising2D.gamma2_eq_zero_iff
   Ising2D.gamma2_eq_zero_iff_of_s2star_ne_zero
@@ -1433,7 +1430,6 @@ targets=(
   Ising2D.expPhase_two_mul_half
   Ising2D.checkPhase_eq_exp
   Ising2D.checkPhase_M
-  Ising2D.checkPhase_period
   Ising2D.expPhase_sum_zero_based
   Ising2D.antiperiodic_exp_sum
   Ising2D.sum_checkPhase
@@ -1446,7 +1442,6 @@ targets=(
   Ising2D.checkZ_period
   Ising2D.checkY_period
   Ising2D.thetaTilde_one_sub
-  Ising2D.checkPhase_one_sub
   Ising2D.thetaTilde_ne
   Ising2D.thetaTilde_pos
   Ising2D.thetaTilde_lt_two_pi
@@ -1549,8 +1544,6 @@ targets=(
   Ising2D.sqrtM
   Ising2D.sqrtM_ne_zero
   Ising2D.sqrtM_sq
-  Ising2D.checkPsiDag_eq
-  Ising2D.checkPsi_eq
   Ising2D.checkPPlus_eq_neg_checkP
   Ising2D.checkPsi_eq_neg_checkP_of_necSuf
   Ising2D.checkPsi_car
@@ -1585,7 +1578,6 @@ targets=(
   Ising2D.TConj_eq_of_eq_on_checkZY
   Ising2D.TVPlus_eq_TCheckVprime
   Ising2D.exists_smul_of_TConj_eq
-  Ising2D.VPlus_eq_smul_checkVprime
   Ising2D.VPlus
   Ising2D.isUnit_VPlus
   Ising2D.TVPlus_eq_TConj
@@ -2507,7 +2499,6 @@ targets=(
   Ising2D.NecSuf.sq_pos_of_pos_implication_chain
   Ising2D.gamma1_gt_1_prep_absGamma2_sq_pos
   Ising2D.gamma1_gt_1_prep_absGamma2_sq_pos_of_necSuf
-  Ising2D.cosh_gammaTilde
   Ising2D.gammaTilde_pos
   Ising2D.sinh_gammaTilde
   Ising2D.lambdaPlusR_eq_exp
@@ -3005,7 +2996,6 @@ targets=(
   Ising2D.CheckFermiSetup.replicateCol_finset_sum
   Ising2D.CheckFermiSetup.eq_zero_of_sum_eq_zero
   Ising2D.CheckFermiSetup.Xop_eq_sum_fin
-  Ising2D.CheckFermiSetup.gval_eq_sum_fin
   Ising2D.CheckFermiSetup.Xop_mul_Qproj_step1
   Ising2D.CheckFermiSetup.Xop_mul_Qproj_of_finset_sum
   Ising2D.CheckFermiSetup.Qproj_mul_Xop_step1

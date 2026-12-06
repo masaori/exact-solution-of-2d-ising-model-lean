@@ -223,19 +223,6 @@ theorem checkPhase_M (hM : M ≠ 0) (μ : ℤ) : checkPhase M (inclusionNNtoZZ M
     rw [this, one_zpow]
   rw [checkPhase, hsplit, expPhase_add, hfull, one_mul, expPhase_two_mul_neg_half hM]
 
-/-- 添字 `μ` について `M` 周期（`half_integer_checkZ_periodicity` と
-`half_integer_checkY_periodicity` に共通する位相因子の部分）。 -/
-theorem checkPhase_period (hM : M ≠ 0) (k μ : ℤ) :
-    checkPhase M k (μ + (M : ℤ)) = checkPhase M k μ := by
-  have hsplit : (k * (2 * (μ + (M : ℤ)) - 1)) = k * (2 * μ - 1) + (k * (2 * (M : ℤ))) := by ring
-  have hone : expPhase (2 * M) (k * (2 * (M : ℤ))) = 1 := by
-    rw [expPhase_zpow]
-    have : expPhase (2 * M) (2 * (M : ℤ)) = 1 := by
-      have h2M : ((2 * M : ℕ) : ℤ) = 2 * (M : ℤ) := by push_cast; ring
-      exact (expPhase_eq_one_iff (by omega) _).2 (by rw [h2M])
-    rw [this, one_zpow]
-  rw [checkPhase, checkPhase, hsplit, expPhase_add, hone, mul_one]
-
 /-! ## `0` 始まりの指数和（`exp_sum` の言い換え） -/
 
 /-- `∑_{μ=0}^{M-1} exp(-2π√-1 μ k/M) = M δ^M_{(k,0)}`。
@@ -465,14 +452,6 @@ theorem antiperiodic_complex_exp_sum_eq_checkPhase (hM : M ≠ 0) (k : ℤ) :
     hoddR, ← Complex.ofReal_natCast (2 * M), h2MR]
   push_cast
   field_simp
-
-/-- **本文と同じ `Complex.exp` で書いた、奇偶分割によるデルタ差**。 -/
-theorem antiperiodic_complex_exp_sum_delta_difference (hM : M ≠ 0) (k : ℤ) :
-    ∑ μ : Fin M, Complex.exp (Complex.I * (k : ℂ) *
-        (thetaTilde M (finIndexToZZ M μ) : ℂ))
-      = ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) k 0 - (M : ℂ) * deltaMod M k 0 := by
-  rw [antiperiodic_complex_exp_sum_eq_checkPhase hM k,
-    antiperiodic_exp_sum_delta_difference hM k]
 
 /-- **原文と同じ `Complex.exp` で書いた `antiperiodic_exp_sum`**。 -/
 theorem antiperiodic_complex_exp_sum (hM : M ≠ 0) (k : ℤ) :

@@ -469,11 +469,6 @@ theorem gamma2_add_two_pi_mul_int (k : ℤ) :
     _ = gamma2 K θ := by
         rw [gamma2]                               -- 6 行目: `def_gamma1_gamma2_of_theta`
 
-/-- `γ_2` は `2π` 周期（`gamma2_add_two_pi_mul_int` を `k = 1` で）。人手に対応するラベルは無い補助の系。 -/
-theorem gamma2_add_two_pi : gamma2 K (θ + 2 * Real.pi) = gamma2 K θ := by
-  have := gamma2_add_two_pi_mul_int K θ 1
-  simpa using this
-
 @[simp]
 theorem thetaMu_neg (M : ℕ) (μ : ℤ) : thetaMu M (-μ) = -thetaMu M μ := by
   simp [thetaMu]
@@ -487,14 +482,6 @@ theorem thetaMu_add_int_mul (M : ℕ) (hM : M ≠ 0) (μ k : ℤ) :
   rw [thetaMu, thetaMu]
   push_cast
   field_simp
-
-/-- `γ_2(θ_{μ+M}) = γ_2(θ_μ)`（`θ_μ` の `M` 周期性）。 -/
-theorem gamma2_thetaMu_add_M (M : ℕ) (hM : M ≠ 0) (μ : ℤ) :
-    gamma2 K (thetaMu M (μ + M)) = gamma2 K (thetaMu M μ) := by
-  have h : thetaMu M (μ + M) = thetaMu M μ + 2 * Real.pi * ((1 : ℤ) : ℝ) := by
-    have := thetaMu_add_int_mul M hM μ 1
-    simpa using this
-  rw [h, gamma2_add_two_pi_mul_int]
 
 /-- **後段で使う形**: `μ + ν ≡ 0 (mod M)` のとき `γ_2(θ_ν) = γ_2(-θ_μ)`。 -/
 theorem gamma2_thetaMu_of_dvd (M : ℕ) (hM : M ≠ 0) (μ ν : ℤ) (h : (M : ℤ) ∣ (μ + ν)) :

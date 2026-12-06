@@ -200,11 +200,4 @@ theorem thetaTilde_one_sub (M : ℕ) (μ : ℤ) : thetaTilde M (1 - μ) = -theta
         rw [mul_neg, neg_div]                     -- 13 行目: 積と分数から `-1` をくくり出す
     _ = -thetaTilde M μ := rfl                    -- 14 行目: `θ~_μ` の定義（`antiperiodic_exp_sum`）
 
-/-- (3) の位相因子版: `e^{-i k θ~_{1-μ}} = e^{i k θ~_μ}`。 -/
-theorem checkPhase_one_sub (M : ℕ) (k μ : ℤ) :
-    checkPhase M k (1 - μ) = expPhase (2 * M) (-(k * (2 * μ - 1))) := by
-  rw [checkPhase]
-  congr 1
-  ring
-
 end Ising2D

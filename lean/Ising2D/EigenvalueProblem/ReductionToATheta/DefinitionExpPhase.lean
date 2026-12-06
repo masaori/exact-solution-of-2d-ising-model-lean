@@ -34,11 +34,6 @@ theorem expPhase_add (M : ℕ) (k l : ℤ) :
   push_cast
   ring
 
-theorem expPhase_neg (M : ℕ) (k : ℤ) : expPhase M (-k) = (expPhase M k)⁻¹ := by
-  rw [expPhase, expPhase, ← Complex.exp_neg]
-  congr 1
-  push_cast
-  ring
 
 /-- `expPhase M (n k) = (expPhase M k)^n`（`n : ℕ`）。 -/
 theorem expPhase_natCast_mul (M : ℕ) (n : ℕ) (k : ℤ) :

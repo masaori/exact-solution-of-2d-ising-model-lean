@@ -31,8 +31,6 @@ variable {M : ℕ}
 /-- **原文の `μ ∈ 𝓜̌ = {1,…,M}`**。 -/
 def CheckIndex (M : ℕ) (μ : ℤ) : Prop := 1 ≤ μ ∧ μ ≤ (M : ℤ)
 
-theorem checkIndex_iff (M : ℕ) (μ : ℤ) : CheckIndex M μ ↔ (1 ≤ μ ∧ μ ≤ (M : ℤ)) := Iff.rfl
-
 /-! ## (1) 相異なる `M` 個の運動量 -/
 
 /-- 原文の `θ~_ν - θ~_μ = (2π/M)(ν - μ)`。 -/
