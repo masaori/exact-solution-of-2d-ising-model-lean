@@ -2270,7 +2270,7 @@ a
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 7 },
     title: { text: "数の exp は指数級数の部分和の極限" },
     labels: ["scalar_exp_is_limit_of_partial_sums"],
-    lean: ["Ising2D.CheckFermiSetup.complex_exp_partial_sum_tendsto"],
+    lean: ["Ising2D.CheckFermiSetup.complex_exp_partial_sum_tendsto", "Ising2D.real_exp_partial_sum_tendsto"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),
@@ -2990,6 +2990,7 @@ E(a)
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 12 },
     title: { text: "実数の exp と複素数の exp は実数上で一致する" },
     labels: ["complex_exp_of_real_argument"],
+    lean: ["Ising2D.complex_exp_of_real_argument", "Ising2D.complex_exp_of_real_argument_add", "Ising2D.complex_exp_of_real_argument_mul", "Ising2D.complex_exp_of_real_argument_sub", "Ising2D.complex_exp_of_real_argument_pow", "Ising2D.complex_exp_of_real_argument_term", "Ising2D.complex_exp_of_real_argument_partial_sum", "Ising2D.complex_exp_of_real_argument_tendsto_real", "Ising2D.complex_exp_of_real_argument_tendsto_complex"],
     statement: [
       paragraph([
         math(String.raw`x \in \mathbb{R}`),

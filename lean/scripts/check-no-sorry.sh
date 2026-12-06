@@ -3012,6 +3012,8 @@ targets=(
   Ising2D.CheckFermiSetup.Qproj_mul_Vprime
   Ising2D.CheckFermiSetup.partialExpSum_tendsto
   Ising2D.CheckFermiSetup.complex_exp_partial_sum_tendsto
+  Ising2D.real_exp_partial_sum_tendsto
+  Ising2D.complex_exp_of_real_argument
   Ising2D.CheckFermiSetup.Vprime_mul_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.Qproj_mul_Vprime_of_necSuf
   Ising2D.CheckFermiSetup.Vprime_mulVec_of_mem_range
