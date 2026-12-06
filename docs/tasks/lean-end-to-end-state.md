@@ -2,7 +2,7 @@
 
 2026-12-06: `linearity_of_T` の具体版を行列積の定義から示した。固有値の章で共有する射影の補題を対応する章へ移した。本文の主張と証明は変えていない。
 
-2026-12-06: 代表の承認（Slack）で、本文 `antiperiodic_exp_sum` の前置き（整数・実数・複素数への像の略記、`(M_col)_ℕ`、`(M_col)_ℝ ≠ 0_ℝ`）と `θ~_μ := 2π(μ_ℝ − 1/2)/(M_col)_ℝ` の定義を、新しい定義のブロック `def_theta_tilde`（欄 `lean` は `Ising2D.thetaTilde`）へ分けた。式は不変。本文が θ~_μ の定義・略記・前置きの事実のために `antiperiodic_exp_sum` を引いていた 63 か所を `def_theta_tilde` へ付け替え、指数和の結果を使う `recover_Z_Y_from_check_Z_Y` の「とくに」の 3 か所だけを残した。Lean の証明は不変。一対一の台帳から `antiperiodic_exp_sum` を引く `CITED_ONLY_IN_TEXT` の 19 行を除いた。
+2026-12-06: 代表の承認で、本文 `antiperiodic_exp_sum` の前置き（整数・実数・複素数への像の略記、`(M_col)_ℕ`、`(M_col)_ℝ ≠ 0_ℝ`）と `θ~_μ := 2π(μ_ℝ − 1/2)/(M_col)_ℝ` の定義を、新しい定義のブロック `def_theta_tilde`（欄 `lean` は `Ising2D.thetaTilde`）へ分けた。式は不変。本文が θ~_μ の定義・略記・前置きの事実のために `antiperiodic_exp_sum` を引いていた 63 か所を `def_theta_tilde` へ付け替え、指数和の結果を使う `recover_Z_Y_from_check_Z_Y` の「とくに」の 3 か所だけを残した。Lean の証明は不変。一対一の台帳から `antiperiodic_exp_sum` を引く `CITED_ONLY_IN_TEXT` の 19 行を除いた。
 
 2026-12-05: `ClaimEpsilonEigenvalueOnCheckQ.lean` の零行列を引く二つの段を、本文が引く `matrix_minus_zero_matrix` の具体版で示した。最終定理への接続の台帳から一宣言を除いた。本文の主張と証明は変更していない。
 
