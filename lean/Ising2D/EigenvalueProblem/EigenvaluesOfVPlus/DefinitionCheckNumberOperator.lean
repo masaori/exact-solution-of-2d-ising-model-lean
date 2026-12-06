@@ -221,9 +221,6 @@ theorem acomm_cre_ann (i j : CheckIdx M) :
   · rw [if_pos (hiff.2 hij), if_pos hij]
   · rw [if_neg (fun hc => hij (hiff.1 hc)), if_neg hij]
 
-theorem acomm_cre_ann_self (i : CheckIdx M) : F.cre i * F.ann i + F.ann i * F.cre i = 1 := by
-  simpa using F.acomm_cre_ann i i
-
 /-! ## 原文 `check_number_operator_idempotent` -/
 
 /-- **原文 `check_number_operator_idempotent` (1)** の第 1 の鎖: `ψ̌_μ^†ψ̌_μ^† + ψ̌_μ^†ψ̌_μ^† = [ψ̌_μ^†, ψ̌_μ^†]_+ = O`。 -/
@@ -440,13 +437,6 @@ theorem nOp_mul_nOp_of_ne {i j : CheckIdx M} (hij : i ≠ j) :
     _ = F.nOp j * (F.cre i * F.ann i) := mat_mult_associative_tensorPow _ _ _
                                                         -- `mat_mult_associative`
     _ = F.nOp j * F.nOp i := rfl                        -- `ň_μ` の定義
-
-/-- **原文 `check_number_operators_commute` (2)**: `ň_μ ň_ν = ň_ν ň_μ`。
-人手は `μ ≠ ν` について述べる。`μ = ν` は両辺が同じ行列なので自明（`Commute.refl`）で、使う側の型のために足している。 -/
-theorem commute_nOp_nOp (i j : CheckIdx M) : Commute (F.nOp i) (F.nOp j) := by
-  by_cases hij : i = j
-  · subst hij; exact Commute.refl _
-  · exact F.nOp_mul_nOp_of_ne hij
 
 end CheckFermiSetup
 

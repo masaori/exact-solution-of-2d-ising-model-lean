@@ -164,7 +164,7 @@ export default defineBlocks([
     kind: "claim",
     title: { tex: String.raw`\{0,1\}^{r}\ \text{の上の和のトレース}` },
     labels: ["trace_of_sum_over_binary_words"],
-    lean: ["Ising2D.trace_binaryWordMatrixSum", "Ising2D.trace_add_matrix"],
+    lean: ["Ising2D.trace_binaryWordMatrixSum", "Ising2D.trace_add_matrix", "Ising2D.trace_binaryWordMatrixSum_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`n, r \in \mathbb{Z}_{\geq 1}`),

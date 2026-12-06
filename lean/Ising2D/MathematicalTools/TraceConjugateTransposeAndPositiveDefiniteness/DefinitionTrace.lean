@@ -391,14 +391,4 @@ theorem trace_of_idempotent (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
 
 end TraceIdempotent
 
-/-! ## `Mat(2^M, ℂ)` での `tr(I)` -/
-
-/-- 本プロジェクトの表現 `TensorPow M = Mat(Conf M, ℂ)` では
-添字集合の濃度が `2^M` なので `tr(I) = 2^M`（原文
-`trace_of_number_operator_product` の `k = 0` の場合）。 -/
-theorem trace_one_tensorPow (M : ℕ) : (1 : TensorPow M).trace = ((2 ^ M : ℕ) : ℂ) := by
-  rw [Matrix.trace_one]
-  congr 1
-  simp [Conf]
-
 end Ising2D

@@ -76,7 +76,7 @@ theorem projFactor_of_notMem {T : Finset (CheckIdx M)} {μ : CheckIdx M} (h : μ
 `F.ann μ`、`ň_μ = ψ̌_μ^†ψ̌_{M_col+1-μ}` が `F.nOp_def` である。`mat_mult_associative` の行は、
 `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` で受ける。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
 
-/-- **人手の基底段階**（`k = 0`）: `tr(I) = Σ_{l=1}^{2_ℤ^{M_col}} 1_ℂ = Σ (1_ℝ)_ℂ = (Σ 1_ℝ)_ℂ = (ι(2_ℤ^{M_col})1_ℝ)_ℂ = (ι(2_ℤ^{M_col}))_ℂ
+/-- **`trace_of_check_number_operator_product` の基底段階**（`k = 0`）: `tr(I) = Σ_{l=1}^{2_ℤ^{M_col}} 1_ℂ = Σ (1_ℝ)_ℂ = (Σ 1_ℝ)_ℂ = (ι(2_ℤ^{M_col})1_ℝ)_ℂ = (ι(2_ℤ^{M_col}))_ℂ
 = (2_ℝ^{M_col})_ℂ = ((2_ℝ)_ℂ)^{M_col} = 2^{M_col} = 2^{M_col-0}`。人手の 9 行と 1 対 1 の `calc` に、添字の個数 `#Conf M = 2_ℤ^{M_col}` の
 読み替えの段（人手は和の上端を `2_ℤ^{M_col}` で書くので、Lean だけの段）を足したもの。
 Lean の和の添字は `𝓘_{M_col}`（Lean の `Conf M`）なので、有限和の主張は `𝓘_M` の上の和へ当てた

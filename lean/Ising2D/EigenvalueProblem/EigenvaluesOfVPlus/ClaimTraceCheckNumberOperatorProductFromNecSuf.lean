@@ -15,12 +15,19 @@ import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimTraceCheckNumberOperato
 import Ising2D.NecSuf.TraceOfNumberOperatorProductByLastFactor
 import Ising2D.NecSuf.JointEigenspace
 import Ising2D.NecSuf.PairedFermion
+import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckNumberOperatorFromNecSuf
 
 namespace Ising2D
 
 namespace CheckFermiSetup
 
 variable {M : ℕ} (F : CheckFermiSetup M)
+
+/-- `TensorPow M = Mat(Conf M, ℂ)` の添字集合の濃度が `2^M` なので `tr(I) = 2^M`（下の二つの特殊化が `tr(I)` を約分に使う形）。 -/
+theorem trace_one_tensorPow_of_necSuf : (1 : TensorPow M).trace = ((2 ^ M : ℕ) : ℂ) := by
+  rw [Matrix.trace_one]
+  congr 1
+  simp [Conf]
 
 /-- `trace_projFactor_finProdLeft` を `NecSuf.tau_finProdLeft_projFactor` の特殊化として得る。 -/
 theorem trace_projFactor_finProdLeft_of_necSuf (T : Finset (CheckIdx M)) (r : ℕ) (μ : Fin (r + 1) → CheckIdx M)
@@ -53,7 +60,7 @@ theorem trace_nOpProd_of_necSuf (S : Finset (CheckIdx M)) :
       (Matrix.trace : TensorPow M → ℂ) (fun x y => Matrix.trace_add x y)
       (fun x y => Matrix.trace_mul_comm x y) F.acomm_cre_ann_self
       (fun i j hij => F.commute_cre_nOp hij) (fun i j hij => F.commute_ann_nOp hij) S
-    rw [trace_one_tensorPow, nsmul_eq_mul] at h0
+    rw [trace_one_tensorPow_of_necSuf, nsmul_eq_mul] at h0
     exact h0
   have hle : S.card ≤ M := by
     have := Finset.card_le_univ S
@@ -82,7 +89,7 @@ theorem trace_projFactorProd (S T : Finset (CheckIdx M)) :
       (Matrix.trace : TensorPow M → ℂ) (fun x y => Matrix.trace_add x y)
       (fun x y => Matrix.trace_mul_comm x y) F.acomm_cre_ann_self
       (fun i j hij => F.commute_cre_nOp hij) (fun i j hij => F.commute_ann_nOp hij) S T
-    rw [trace_one_tensorPow, nsmul_eq_mul] at h0
+    rw [trace_one_tensorPow_of_necSuf, nsmul_eq_mul] at h0
     push_cast at h0
     exact h0
   have hle : S.card ≤ M := by

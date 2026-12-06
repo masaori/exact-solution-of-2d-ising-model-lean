@@ -62,6 +62,10 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 import Mathlib.Logic.Equiv.Fin.Basic
+-- 次の 2 つの導出はこのファイルでは使わない。`ClaimColVecEqQprojMulOfZero.lean` の `colVec_eq_Qproj_mul_of_zero` が
+-- `2^M` 行 1 列の行列の和を必要十分版の和 `NecSuf.binWordSum` で受けるために、ここから取り込ませている。
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWordsFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProductFromNecSuf
 
 namespace Ising2D
 
