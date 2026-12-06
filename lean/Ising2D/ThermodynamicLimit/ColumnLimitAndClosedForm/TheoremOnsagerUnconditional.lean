@@ -23,7 +23,7 @@
 | `D.hV`（`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`） | `Ising2D.vPlusDataOf`（章 016 `VPlus_eq_smul_checkVprime_of_dual` ＋ 章 017 `constant_c_value_even_sector`） |
 | `D.C > 0`、`D.C = (2 sinh 2K_2)^{M/2}` | 同上（`C` は構成で `(2 sinh 2K_2)^{M/2}` に確定する） |
 | `D.gam μ > 0`（`γ(θ̃_μ) > 0`） | 章 017 `Ising2D.gammaFn_thetaTilde_pos`（無条件） |
-| `∑_μ D.gam μ = ∑_{μ=1}^{M} γ(t^{(M)}_μ)`（`δ = 1/2`） | 本ファイルの `Ising2D.sum_checkGam`（章 017 `tagPoint_half_eq_thetaTilde` の系） |
+| `Λ̌_max = Λ^{(1/2)}_M` | `checkBigLambda_univ_eq_LambdaM` で、章 017 の最大固有値の表示を章 012 の代表点の和へ直す |
 | `hdual`（双対関係 `c_2 s_2^* = c_2^*`） | `IsingParam.K2star := Kstar K2`（人手 `def_second_dual_coupling_constant`）とし、`IsingParam.c2_mul_s2star_eq_c2star`（人手 `duality_c2_star_eq_s2_star_c2`、`EigenvalueProblem/ReductionToATheta/ClaimDualityC2StarEqS2StarC2.lean`）で証明 |
 | `htr`（`tr(εV^{(+)}) > 0`）と `hM`（`M ≠ 0`） | `max_eigenvector_in_even_sector` (4) の具体版 `Ising2D.max_eigenvector_in_even_sector`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/TheoremMaxEigenvectorInEvenSector.lean`）を、本文の `c_plus_equals_Lambda_half_integer` Step 2 が引く形で橋渡しへ渡す。`M ≠ 0` は `2 ≤ M` から出す |
 | `hWpos`（具体的な `W` の成分が正） | `Ising2D.physicalSymTransferR_pos`（人手 `W_has_positive_entries` の言い換えの形を実成分で組んだ `W` の側で述べたもの。人手 `W_real_has_positive_entries` と同じ手順で主張の形から導く。`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimPhysicalWHasPositiveEntries.lean`）。いまの通しの経路では、Step 2 の `c_le_twice_c_plus_physical` が同じ内容を `W_real_has_positive_entries` で引く |
@@ -51,6 +51,7 @@ import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.PhysicalPartitionFunc
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimPhysicalWHasPositiveEntries
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonCommutesWithW
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimVPlusDataFromEigenvaluesOfVPlus
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.TheoremMaxEigenvalueSimple
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.PhysicalEvenSectorBridge
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPlusClosedForm
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerExactSolution
@@ -63,20 +64,6 @@ open scoped Topology
 
 variable {M : ℕ}
 
-/-! ## `∑_μ γ(θ̃_μ)` と章 012 の代表点の和の一致 -/
-
-/-- `∑_{μ∈𝓜̌} γ(θ̃_μ) = ∑_{μ=1}^{M} γ(t^{(M)}_μ)|_{δ=1/2}`。
-
-`Ising2D.EvenSectorBridge.lamMax_eq_LambdaM` の仮定 `hgam` を埋める。 -/
-theorem sum_checkGam (P : IsingParam) (M : ℕ) :
-    ∑ j : Fin M, checkGam P M j
-      = ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint (1 / 2) M μ) := by
-  rw [Ising2D.sum_Icc_one_eq_sum_range,
-    ← Fin.sum_univ_eq_sum_range (fun k : ℕ => gammaFn P (tagPoint (1 / 2) M (k + 1))) M]
-  -- 右辺は `Icc 1 M` の ℕ の添字を `Fin M` の値 `j.val + 1` に付け替えた和で、`tagPoint_half_eq_thetaTilde` がそれを像 `finIndexToZZ M j` の `θ~` へ送る
-  exact Finset.sum_congr rfl fun j _ => by
-    rw [tagPoint_half_eq_thetaTilde, checkGam, gammaTilde]
-
 /-! ## `c_+(M) = Λ^{(1/2)}_M` -/
 
 /-- **人手 `c_plus_equals_Lambda_half_integer`**（`c_between_Lambda_half_and_twice_Lambda_half` の Step 1 と
@@ -85,6 +72,18 @@ theorem sum_checkGam (P : IsingParam) (M : ℕ) :
 theorem c_plus_eq_LambdaM_half_physical (P : IsingParam) {M : ℕ} (hM2 : 2 ≤ M) :
     evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M) = LambdaM P (1 / 2) M :=
   have hM : M ≠ 0 := by omega
+  have hcheck : (vPlusDataOf P hM P.c2_mul_s2star_eq_c2star).lamMax
+      = checkBigLambda (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1)
+          (Real.sinh (2 * P.K2)) Finset.univ := by
+    rw [VPlusData.lamMax, checkBigLambda_max_eq]
+    unfold checkLambda
+    rw [vPlusDataOf_C, vPlusDataOf_gam]
+    congr 2
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by
+      simp only [Finset.mem_univ, if_true]
+      change checkGam P M j * (1 - 1 / 2) = 1 / 2 * checkGam P M j
+      ring
   -- Step 2 が引く `max_eigenvector_in_even_sector` (4): `ε(Q̌_{(1,…,1)}x) = Q̌_{(1,…,1)}x`（`im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`）
   have heven : ∀ x : Conf M → ℂ,
       epsilon M *ᵥ ((checkFermiOf P hM).Qproj (Finset.univ : Finset (Fin M)) *ᵥ x)
@@ -97,7 +96,9 @@ theorem c_plus_eq_LambdaM_half_physical (P : IsingParam) {M : ℕ} (hM2 : 2 ≤ 
       = (vPlusDataOf P hM P.c2_mul_s2star_eq_c2star).lamMax :=
         (physicalEvenSectorBridge P hM2 hM).c_plus_equals_lamMax heven
                                       -- Step 1〜3: `c_+(M) = Λ̌_max`
-    _ = LambdaM P (1 / 2) M := EvenSectorBridge.lamMax_eq_LambdaM P rfl (sum_checkGam P M)
+    _ = checkBigLambda (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1)
+          (Real.sinh (2 * P.K2)) Finset.univ := hcheck
+    _ = LambdaM P (1 / 2) M := checkBigLambda_univ_eq_LambdaM _ P _ (fun _ => rfl)
                                       -- `Λ̌_max = Λ^{(1/2)}_M`
 
 /-! ## 挟み撃ち `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` -/

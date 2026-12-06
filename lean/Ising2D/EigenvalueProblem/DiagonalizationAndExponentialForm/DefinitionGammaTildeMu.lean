@@ -27,6 +27,7 @@
   008 章（整数運動量）では `γ(θ_μ) ≥ 0` しか言えない。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimDetATilde
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 
 namespace Ising2D
@@ -216,6 +217,6 @@ theorem lambda_separation (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
     have : Real.exp (-gammaTilde P M μ) < Real.exp 0 := Real.exp_lt_exp.2 (by linarith)
     simpa using this
   · rw [lambdaMinusR_eq_exp P hdual hM μ]
-    exact Real.exp_pos _
+    exact real_exp_positive (-gammaTilde P M μ)
 
 end Ising2D

@@ -3454,7 +3454,6 @@ targets=(
   Ising2D.closed_form_of_trace_epsilon_V_plus_pos
   Ising2D.trace_epsilon_VPlusOfTransfer_pos
   Ising2D.trace_of_epsilon_V_plus
-  Ising2D.sum_checkGam
   Ising2D.adjacentSpinProductSum
   Ising2D.sum_sigmaZ_sigmaZ_apply_of_ne
   Ising2D.sum_sigmaZ_sigmaZ_apply_configBasisIso_self

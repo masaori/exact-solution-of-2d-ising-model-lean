@@ -195,7 +195,7 @@
 
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
-| `EvenSectorBridge.lamMax_eq_LambdaM` | `Λ̌_max = Λ^{(1/2)}_M`（章 012 の記法との突き合わせ） | 記法の同定 |
+| `EvenSectorBridge.lamMax_eq_LambdaM`（導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`） | `Λ̌_max = Λ^{(1/2)}_M`（任意の橋渡しでの章 012 の記法との突き合わせ） | 記法の同定 |
 | **`EvenSectorBridge.LambdaM_le_rayleighSup`** | **`Λ^{(1/2)}_M = c_+(M) ≤ c(M)`**（章 011 の `c_plus_le_c` と `c_plus_equals_lamMax`） | `c_between_Lambda_half_and_twice_Lambda_half` Step 1 |
 | `Ising2D.NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup`（`NecSuf/EvenSectorUpperBound.lean`）/ `Ising2D.onsager_step3_c_le_two_c_plus`（導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`） | **`c(M) ≤ 2c_+(M)`**（Step 2 の前の形の形式化の記録とその `ε = epsilonR M` への特殊化。今の Step 2 の必要十分版ではない） | `c_between_Lambda_half_and_twice_Lambda_half` Step 2 |
 | **`EvenSectorBridge.rayleighSup_le_two_mul_LambdaM`**（導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`） | **`c(M) ≤ 2c_+(M) = 2Λ^{(1/2)}_M`**（任意の橋渡しの `W` について、記録の特殊化を通す。形式化の記録で、通しの定理は使わない） | `c_between_Lambda_half_and_twice_Lambda_half` Step 2 |
@@ -502,7 +502,7 @@ OK: 主要定理はいずれも sorryAx に依存していない
 | `VPlusData.hV`（`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`） | 016・017 | `Ising2D.vPlusDataOf` の欄 `hV` の証明（017 の `eigenvalues_of_V_plus` (1) の具体版 `VPlus_mul_Qproj` に、016 の `VPlus_eq_smul_checkVprime_of_dual` を渡し、`checkFermiOf_Qproj_eq` と証明の中の `Λ̌_ε` の付け替えで章 018 の `Q̌_ε`・`Λ̌_ε` へ運ぶ） |
 | `VPlusData.C`, `hC`（`C = (2 sinh 2K_2)^{M/2} > 0`） | 017 | `VPlus_mul_Qproj` の中で `constant_c_value_even_sector` が `c` の値を確定させる |
 | `VPlusData.gam`, `hgam`（`γ(θ̃_μ) > 0`） | 015・017 | `Ising2D.gammaFn_thetaTilde_pos`（`EigenvalueProblem/DiagonalizationAndExponentialForm/TheoremMaxEigenvalueSimple.lean`。**無条件**） |
-| `rayleighSup_sandwich_LambdaM` の `hC` / `hgam`（章 012 の記法との一致） | 012・017 | `rfl` と `Ising2D.sum_checkGam`（`tagPoint_half_eq_thetaTilde` の系） |
+| `c_plus_eq_LambdaM_half_physical` での章 012 の記法との一致 | 012・017 | `checkBigLambda_univ_eq_LambdaM`（`tagPoint_half_eq_thetaTilde` の系） |
 | `hWpos`（具体的な `W` の成分が正） | 011 | `Ising2D.physicalSymTransferR_pos`（人手 `W_has_positive_entries` の言い換えの形を実成分で組んだ `W` の側で述べたもの、`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimPhysicalWHasPositiveEntries.lean`）。いまの通しの経路では、Step 2 の `c_le_twice_c_plus_physical` が同じ内容を `W_real_has_positive_entries` で引く |
 | `hWcomm`（`ε` と具体的な `W` の可換性） | 011 | `Ising2D.epsilon_commutes_with_W`（`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonCommutesWithW.lean`）。いまの通しの経路では使わない（Step 2 の `c_le_twice_c_plus_physical` が引く `W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice` が、`epsilon_real_commutes_with_W_real` を通して可換性を使う） |
 | `htr`（`tr(εV^{(+)}) > 0`）と `hM`（`M ≠ 0`） | 018 | `max_eigenvector_in_even_sector` (4) の具体版 `Ising2D.max_eigenvector_in_even_sector`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/TheoremMaxEigenvectorInEvenSector.lean`）を、本文の `c_plus_equals_Lambda_half_integer` Step 2 が引く形で橋渡しへ渡す。`M ≠ 0` は `2 ≤ M` から出す |

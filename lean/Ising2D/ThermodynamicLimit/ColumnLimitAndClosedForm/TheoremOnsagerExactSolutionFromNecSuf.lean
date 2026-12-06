@@ -44,6 +44,20 @@ namespace EvenSectorBridge
 
 variable {F : CheckFermi M} {D : VPlusData M F} (B : EvenSectorBridge M F D)
 
+/-- `Λ̌_max = Λ^{(1/2)}_M`（章 012 の記法との突き合わせ）。 -/
+theorem lamMax_eq_LambdaM (P : IsingParam)
+    (hC : D.C = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2))
+    (hgam : ∑ μ : Fin M, D.gam μ
+      = ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint (1 / 2) M μ)) :
+    D.lamMax = LambdaM P (1 / 2) M := by
+  unfold VPlusData.lamMax checkLambda LambdaM
+  rw [hC]
+  congr 1
+  congr 1
+  rw [← hgam, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun μ _ => by
+    rw [if_pos (Finset.mem_univ μ)]; ring
+
 /-- 人手 `c_between_Lambda_half_and_twice_Lambda_half` Step 2 の `c(M) ≤ 2c_+(M) = 2Λ^{(1/2)}_M` を、任意の橋渡しの `W` について
 記録の特殊化 `onsager_step3_c_le_two_c_plus` から出したもの（形式化の記録。人手の鎖と 1 対 1 ではない。具体的な `W` では
 `rayleighSup_sandwich_LambdaM_physical` が `c_le_twice_c_plus_physical` を引く）。 -/

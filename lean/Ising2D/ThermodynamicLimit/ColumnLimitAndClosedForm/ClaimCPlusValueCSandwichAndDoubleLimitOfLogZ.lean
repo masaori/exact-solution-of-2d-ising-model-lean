@@ -20,7 +20,7 @@
 ## 人手証明との対応
 
 - (1): 人手 `c_plus_equals_Lambda_half_integer`（`EvenSectorBridge.c_plus_equals_lamMax` を具体的な `W` の橋渡し
-  `physicalEvenSectorBridge` に適用し、`EvenSectorBridge.lamMax_eq_LambdaM` で `Λ̌_max = Λ^{(1/2)}_M` に読み替える）
+  `physicalEvenSectorBridge` に適用し、章 017 の最大固有値の表示を `checkBigLambda_univ_eq_LambdaM` で `Λ^{(1/2)}_M` に読み替える）
 - (2): 人手 `c_between_Lambda_half_and_twice_Lambda_half`（`rayleighSup_sandwich_LambdaM_physical`）
 - (3): 人手 `onsager_exact_solution`（`onsager_exact_solution_unconditional`）
 

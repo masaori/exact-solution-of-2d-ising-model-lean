@@ -156,7 +156,7 @@ theorem sinh_two_K2_pos (P : IsingParam) : 0 < Real.sinh (2 * P.K2) :=
 /-- 014 章 `T_V_plus_check_Z_Y`: 本章の仮定 `hT` は（双対関係の下で）無条件に成り立つ。 -/
 theorem TVPlus_actsBy_checkZY (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
     (hdual : P.const.c2 * P.const.s2star = P.const.c2star) (μ : ℤ) :
-    ActsBy (TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ)))
+    ActsBy (TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)))
       (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ)) := by
   have hdualC : ((P.const.s2star : ℝ) : ℂ) * ((P.const.c2 : ℝ) : ℂ)
       = ((P.const.c2star : ℝ) : ℂ) := by
@@ -168,17 +168,32 @@ theorem TVPlus_actsBy_checkZY (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
     (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_cosh])
     (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_sinh])
     hdualC
-  rw [TV_V1plusHalfUnits_V2Units P.K2_pos (P.K1 : ℂ)] at h
-  rwa [TVPlus_eq_TConj] at h
+  have hgeneral : ActsBy
+      (TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ)))
+      (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ)) := by
+    rw [TV_V1plusHalfUnits_V2Units P.K2_pos (P.K1 : ℂ)] at h
+    rwa [TVPlus_eq_TConj_general] at h
+  have hmaps :
+      TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ)) =
+        TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) := by
+    calc
+      TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ))
+          = TVPlus M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ) :=
+            (TVPlus_eq_TConj_general (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ)).symm
+      _ = TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos) := by
+            exact (TV_V1plusHalfUnits_V2Units P.K2_pos (P.K1 : ℂ)).symm
+      _ = TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) :=
+            TVPlus_eq_TConj P.K2_pos (P.K1 : ℂ)
+  rwa [hmaps] at hgeneral
 
 /-- **人手 `commutation_V_plus_check_psi`（仮定なし）**:
 `T_{(V^{(+)})}(ψ̌_μ^†) = e^{+γ(θ̃_μ)} ψ̌_μ^†`、`T_{(V^{(+)})}(ψ̌_μ) = e^{-γ(θ̃_μ)} ψ̌_μ`。
 `hT` を `TVPlus_actsBy_checkZY`、`λ_{±,μ}` の指数表示を `lambdaPlusR_eq_exp_gammaTildeC`・`lambdaMinusR_eq_exp_gammaTildeC`、
 双対関係を `IsingParam.c2_mul_s2star_eq_c2star` で埋める。 -/
 theorem TVPlus_checkPsiDag_checkPsi (hM : M ≠ 0) (μ : ℤ) :
-    TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ)) (checkPsiDag P.const M μ)
+    TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) (checkPsiDag P.const M μ)
         = Complex.exp (gammaTildeC P M μ) • checkPsiDag P.const M μ
-      ∧ TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ)) (checkPsi P.const M μ)
+      ∧ TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) (checkPsi P.const M μ)
         = Complex.exp (-gammaTildeC P M μ) • checkPsi P.const M μ :=
   TVPlus_checkPsiDag_psi_of_action P M hM μ
     (lambdaPlusR_eq_exp_gammaTildeC P P.c2_mul_s2star_eq_c2star hM μ)
@@ -192,9 +207,12 @@ theorem VPlus_eq_smul_checkVprime_of_dual (hM : M ≠ 0)
     (hdual : P.const.c2 * P.const.s2star = P.const.c2star) :
     ∃ c : ℂ, c ≠ 0 ∧
       VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
-        = c • checkVprime P.const M (gammaTildeC P M) :=
-  VPlus_eq_smul_checkVprime' P hM hdual
-    (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ))
+        = c • checkVprime P.const M (gammaTildeC P M) := by
+  obtain ⟨c, hc, h⟩ := VPlus_eq_smul_checkVprime' P hM hdual
+    (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ))
     (fun j => TVPlus_actsBy_checkZY P hM hdual (finIndexToZZ M j))
+  refine ⟨c, hc, ?_⟩
+  rw [VPlusOfTransferUnits_val, VPlusOfTransfer_eq_VPlus P.K2_pos] at h
+  exact h
 
 end Ising2D

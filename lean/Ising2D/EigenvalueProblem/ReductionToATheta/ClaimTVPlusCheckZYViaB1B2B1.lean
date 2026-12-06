@@ -55,40 +55,25 @@ theorem T_V_plus_check_Z_Y_via_B1_B2_B1 (hM : M ≠ 0) (K : IsingConst) (μ : �
       ∧ ActsBy (TV (V1plusHalfUnits M K1) (V2Units M hK2)) (checkZ M μ) (checkY M μ)
         (B1mat K1 ((thetaTilde M μ : ℝ) : ℂ) * B2mat (Kstar K2)
           * B1mat K1 ((thetaTilde M μ : ℝ) : ℂ)) := by
-  have hs2 : 0 < Real.sinh (2 * K2) := Real.sinh_pos_iff.mpr (by linarith)
-  have hUnits :
-      V1plusHalfUnits M K1 * V2Units M hK2 * V1plusHalfUnits M K1 =
-        VPlusUnits M hs2 K1 (Kstar K2) := by
-    apply Units.ext
-    change VPlusOfTransfer M K1 K2 =
-      VPlus M (Real.sinh (2 * K2)) K1 (Kstar K2)
-    exact VPlusOfTransfer_eq_VPlus hK2 K1
-  have hTV : TV (V1plusHalfUnits M K1) (V2Units M hK2) =
-      TVPlus M hs2 K1 (Kstar K2) := by
-    rw [TV_eq_TConj, TVPlus_eq_TConj hs2, hUnits]
   refine ⟨?_, ?_, ?_⟩
   · -- 右辺を人手の 2 行目、1 行目の順に逆向きに書き換えて、左辺に揃える
     calc
       VPlusOfTransfer M K1 K2 * checkZ M μ *
           (((V1plusHalfUnits M K1 * V2Units M hK2 * V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
-          = VPlus M (Real.sinh (2 * K2)) K1 (Kstar K2) * checkZ M μ *
-              (((VPlusUnits M hs2 K1 (Kstar K2))⁻¹ : (TensorPow M)ˣ) : TensorPow M) := by
-              rw [VPlusOfTransfer_eq_VPlus hK2 K1, hUnits]
-      _ = TVPlus M hs2 K1 (Kstar K2) (checkZ M μ) := by
-            rw [TVPlus_eq_TConj hs2, TConj_apply, VPlusUnits_val]
-      _ = TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkZ M μ) :=
-            (congrArg (· (checkZ M μ)) hTV).symm
+          = TConj (VPlusOfTransferUnits M hK2 K1) (checkZ M μ) := by
+              rw [TConj_apply, VPlusOfTransferUnits_val]
+              rfl
+      _ = TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkZ M μ) := by
+            rw [TVPlus_eq_TConj hK2 K1]
   · -- 右辺を人手の 2 行目、1 行目の順に逆向きに書き換えて、左辺に揃える
     calc
       VPlusOfTransfer M K1 K2 * checkY M μ *
           (((V1plusHalfUnits M K1 * V2Units M hK2 * V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
-          = VPlus M (Real.sinh (2 * K2)) K1 (Kstar K2) * checkY M μ *
-              (((VPlusUnits M hs2 K1 (Kstar K2))⁻¹ : (TensorPow M)ˣ) : TensorPow M) := by
-              rw [VPlusOfTransfer_eq_VPlus hK2 K1, hUnits]
-      _ = TVPlus M hs2 K1 (Kstar K2) (checkY M μ) := by
-            rw [TVPlus_eq_TConj hs2, TConj_apply, VPlusUnits_val]
-      _ = TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkY M μ) :=
-            (congrArg (· (checkY M μ)) hTV).symm
+          = TConj (VPlusOfTransferUnits M hK2 K1) (checkY M μ) := by
+              rw [TConj_apply, VPlusOfTransferUnits_val]
+              rfl
+      _ = TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkY M μ) := by
+            rw [TVPlus_eq_TConj hK2 K1]
   have h1 := TVPlus_checkZ_checkY hM K μ K1 hK2 hc1 hs1 hc2star hs2star hdual  -- 人手の 3 行目
   refine ⟨h1, ?_⟩
   rwa [factorization_of_A_thetaTilde (M := M) K K1 (Kstar K2) μ hc1 hs1 hc2star hs2star hdual]  -- 人手の 4 行目
