@@ -153,8 +153,11 @@ theorem exp_smul_sigmaX (t : ℂ) (m : Fin M) :
     rw [smul_pow, smul_pow, smul_smul, smul_smul, siteOp_apply, siteProd_update_smul,
       ← siteOp_apply, siteOp_pow]
     rfl
+  -- `def_exp` の級数。行列の完備性は成分ごとの位相の積の完備性（`Pi.complete`）で渡す
+  -- （インスタンスの探索に任せると有限次元の一般論 `FiniteDimensional.complete` を経る）
   open scoped Matrix.Norms.Operator in
-  have h0 := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) (t • pauliX)
+  have h0 := @NormedSpace.exp_series_hasSum_exp' ℂ (Matrix (Fin 2) (Fin 2) ℂ) _ _ _ _ _
+    (Pi.complete fun _ : Fin 2 => Fin 2 → ℂ) (t • pauliX)
   -- 成分ごとの極限: `(I⊠⋯⊠A⊠⋯⊠I)_{s,u} = (∏_{k≠m} I_{s_k u_k}) · A_{s_m u_m}` なので、
   -- 級数の各成分に定数を掛けた和をとる
   have hL : HasSum (fun p : ℕ => siteOp m (((Nat.factorial p : ℂ))⁻¹ • (t • pauliX) ^ p))
@@ -165,7 +168,8 @@ theorem exp_smul_sigmaX (t : ℂ) (m : Fin M) :
     exact (matrix_hasSum_entry h0 (s m) (u m)).mul_left _
   -- 極限の一意性
   open scoped Matrix.Norms.Operator in
-  have hR := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) (t • sigmaX m)
+  have hR := @NormedSpace.exp_series_hasSum_exp' ℂ (TensorPow M) _ _ _ _ _
+    (Pi.complete fun _ : Conf M => Conf M → ℂ) (t • sigmaX m)
   simp only [hterm] at hL
   exact hR.unique hL
 

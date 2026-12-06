@@ -82,12 +82,15 @@ theorem pauliX_pow_two_mul_add_one (p : ℕ) : pauliX ^ (2 * p + 1) = pauliX := 
   rw [pow_succ, pauliX_pow_two_mul p, one_mul]
 
 /-- 人手 `def_exp`: `exp(tσ^x) = ∑_k (k!)^{-1}(tσ^x)^k`（級数の和として。Lean 独自の手順の段）。
-収束は `def_matrix_norm` の行列ノルムで述べられているので、`matExp_hasSum` と同じノルムを入れて引く。 -/
+収束は `def_matrix_norm` の行列ノルムで述べられているので、`matExp_hasSum` と同じノルムを入れて引く。
+`Mat(2, ℂ)` の完備性は成分ごとの位相の積の完備性（`Pi.complete`）で渡す（インスタンスの探索に任せると
+有限次元の一般論 `FiniteDimensional.complete` を経る）。 -/
 theorem exp_smul_pauliX_hasSum (t : ℂ) :
     HasSum (fun k : ℕ => ((k.factorial : ℂ))⁻¹ • (t • pauliX) ^ k) (exp (t • pauliX)) := by
   letI : NormedRing (Matrix (Fin 2) (Fin 2) ℂ) := Matrix.frobeniusNormedRing
   letI : NormedAlgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ) := Matrix.frobeniusNormedAlgebra
-  exact exp_series_hasSum_exp' (𝕂 := ℂ) (t • pauliX)
+  exact @exp_series_hasSum_exp' ℂ (Matrix (Fin 2) (Fin 2) ℂ) _ _ _ _ _
+    (Pi.complete fun _ : Fin 2 => Fin 2 → ℂ) (t • pauliX)
 
 /-- **`exp(t σ^x) = cosh(t) I + sinh(t) σ^x`（Lean 独自の手順。人手の「`B_τ` の冪」〜「部分和の成分の極限」と 1 対 1 でない）。**
 

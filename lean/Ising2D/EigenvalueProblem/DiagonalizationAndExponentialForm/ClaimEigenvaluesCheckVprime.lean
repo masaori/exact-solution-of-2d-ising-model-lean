@@ -40,6 +40,7 @@ import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimContinu
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixAndComplexSequenceConvergence
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
@@ -546,25 +547,59 @@ theorem Qproj_mulVec_Qproj_mulVec {r : ℕ} (F : CheckFermiSetup (r + 1)) (T : F
                                                         -- `check_joint_eigenspace_decomposition` (1) の `Q̌_ε^2 = Q̌_ε`
 
 /-- **原文 `eigenvalues_of_check_Vprime` Step 3 の極限の鎖の 1 行目の根拠**: 部分和 `E_K` は `K → ∞` で `V̌' = exp(X̌)` に収束する
-（`def_exp` と `matrix_exp_series_converges` (1)（`N → K`、`A → X̌`））。`matrix_exp_series_converges` の Lean の具体版は無く、Lean の `def_exp` は `matExp_hasSum`（項 `(k!)^{-1} X̌^k` の
-`Finset.range n` の上の和が `n → ∞` で収束する）で、`E_K` は `Finset.range (K + 1)` の上の和なので、添字を `K ↦ K + 1` で送る
-（`Filter.tendsto_add_atTop_nat`）。係数の `(k!)^{-1}` と `1/k!` は mathlib の `one_div` で同じ数である。 -/
+（`def_exp` と `matrix_exp_series_converges` (1)（`N → K`、`A → X̌`））。`E_K` は `matrix_exp_series_converges` の部分和
+`S_K(X̌)` そのもので、係数の `1/k!` と `(k!)^{-1}` は mathlib の `one_div` で同じ数である。 -/
 theorem partialExpSum_tendsto (g : CheckIdx M → ℝ) :
-    Tendsto (fun K => F.partialExpSum g K) atTop (𝓝 (F.Vprime g)) := by
-  have h := ((matExp_hasSum (F.Xop g)).tendsto_sum_nat).comp (tendsto_add_atTop_nat 1)
-  refine h.congr fun K => ?_
-  simp only [Function.comp_apply, partialExpSum, one_div]
+    Tendsto (fun K => F.partialExpSum g K) atTop (𝓝 (F.Vprime g)) :=
+  (matrix_exp_series_converges (F.Xop g)).1.congr fun K => by
+    simp only [matrixExpPartialSum, partialExpSum, one_div]
 
 /-- **原文 `scalar_exp_is_limit_of_partial_sums`**（`eigenvalues_of_check_Vprime` Step 3 の極限の鎖の 6 行目が引く）
 （係数の集合 `K → ℂ`、`x → ǧ(ε)_ℂ`）: `Σ_{k=0}^{K} z^k/k! → exp(z)`。本文のこの主張の欄 `lean` が指す具体版で、
-`exp_of_diagonal_matrix` の具体版（`ClaimExpOfDiagonalMatrix.lean`）も引く。人手の証明の段の Lean は無く、
-mathlib の `NormedSpace.expSeries_div_hasSum_exp`（`Complex.exp_eq_exp_ℂ` で `Complex.exp` へ読み替える）で閉じる。
-添字は `partialExpSum_tendsto` と同じく `K ↦ K + 1` で送る。 -/
+`exp_of_diagonal_matrix` の具体版（`ClaimExpOfDiagonalMatrix.lean`）も引く。人手の 1 行 1 列の行列 `[z]_ℂ ∈ Mat(1, ℂ)`
+（`def_one_by_one_matrix`）は `Matrix (Fin 1) (Fin 1) ℂ` の `Matrix.of fun _ _ => z` で、人手の添字 `1` は Lean の `0` である。
+- Step 1 `[z]^m = [z^m]`: `hpow`（`m` についての帰納法。`m + 1` の段は行列の積の成分の和が 1 項だけであること）。
+- Step 2 `(S_N([z]))_{11} = Σ_{m=0}^{N} z^m/m!`: `hentry`（`matrix_exp_series_converges` の部分和 `matrixExpPartialSum`）。
+- Step 3 の 2 行目 `exp(z) = (exp([z]))_{11}`（`def_scalar_exp`）: Lean の `exp(z)` は mathlib の `Complex.exp` なので、
+  `def_scalar_exp` の具体版は無く、対角行列の指数関数の mathlib の `Matrix.exp_diagonal` と `Complex.exp_eq_exp_ℂ` で読み替える（`hexp`）。
+- Step 3 の 3 行目: `matrix_exp_series_converges` (1)（`A → [z]`）の行列の収束から、`exp_converges` (1b)（`i = j = 1`）の
+  成分の収束を取る。`exp_converges` の具体版は無く、行列の位相が成分ごとの位相の積であること（`tendsto_pi_nhds`）で取る。
+添字は `partialExpSum_tendsto` と同じく `Finset.range (K + 1)` の上の和である。 -/
 theorem complex_exp_partial_sum_tendsto (z : ℂ) :
     Tendsto (fun K => ∑ k ∈ Finset.range (K + 1), z ^ k / (k.factorial : ℂ)) atTop (𝓝 (Complex.exp z)) := by
-  have h := NormedSpace.expSeries_div_hasSum_exp z
-  rw [← Complex.exp_eq_exp_ℂ] at h
-  exact (h.tendsto_sum_nat).comp (tendsto_add_atTop_nat 1)
+  -- `[z]_ℂ ∈ Mat(1, ℂ)`（`def_one_by_one_matrix`）
+  set Z : Matrix (Fin 1) (Fin 1) ℂ := Matrix.of fun _ _ => z with hZ
+  -- Step 1: `[z]^m = [z^m]`
+  have hpow : ∀ m : ℕ, Z ^ m = Matrix.of fun _ _ => z ^ m := by
+    intro m
+    induction m with
+    | zero =>
+      ext i j
+      fin_cases i; fin_cases j
+      simp
+    | succ m ih =>
+      ext i j
+      fin_cases i; fin_cases j
+      rw [pow_succ, ih, Matrix.mul_apply, Fin.sum_univ_one]
+      simp [hZ, pow_succ]
+  -- Step 2: `(S_N([z]))_{11} = Σ_{m=0}^{N} z^m/m!`
+  have hentry : ∀ N, matrixExpPartialSum Z N 0 0 = ∑ k ∈ Finset.range (N + 1), z ^ k / (k.factorial : ℂ) := by
+    intro N
+    rw [matrixExpPartialSum, Matrix.sum_apply]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [Matrix.smul_apply, hpow, Matrix.of_apply, smul_eq_mul, inv_mul_eq_div]
+  -- Step 3 の 2 行目: `exp(z) = (exp([z]))_{11}`（`def_scalar_exp`）
+  have hexp : NormedSpace.exp Z 0 0 = Complex.exp z := by
+    have hdiag : Z = Matrix.diagonal fun _ => z := by
+      ext i j
+      fin_cases i; fin_cases j
+      simp [hZ]
+    rw [hdiag, Matrix.exp_diagonal, Matrix.diagonal_apply_eq, Complex.exp_eq_exp_ℂ, Pi.coe_exp]
+  -- Step 3 の 3 行目: `matrix_exp_series_converges` (1) の行列の収束から成分の収束（`exp_converges` (1b)）
+  have h00 : Tendsto (fun N => matrixExpPartialSum Z N 0 0) atTop (𝓝 (NormedSpace.exp Z 0 0)) :=
+    tendsto_pi_nhds.1 (tendsto_pi_nhds.1 (matrix_exp_series_converges Z).1 0) 0
+  rw [← hexp]
+  exact h00.congr hentry
 
 set_option backward.isDefEq.respectTransparency false in
 /-- **原文 `eigenvalues_of_check_Vprime` Step 3**: `V̌' Q̌_ε = e^{ǧ(ε)} Q̌_ε`。人手の極限の鎖（7 行）と 1 対 1 の calc。

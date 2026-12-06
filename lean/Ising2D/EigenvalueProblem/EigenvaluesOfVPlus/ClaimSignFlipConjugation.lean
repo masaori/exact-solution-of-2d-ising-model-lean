@@ -45,6 +45,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 
 namespace Ising2D
 
@@ -890,11 +891,11 @@ theorem Uflip_conj_expPartialSum (B Binv : TensorPow M) (hB : B * Binv = 1) (hB'
 「`B` は正則」を仮定 `hB`・`hB'` で受ける）について `T_B(exp(X)) = exp(T_B(X))`。名前は `constant_c_value_even_sector` Step 2 が
 `B → U` で使うことによる。
 
-人手どおり、`def_exp`（`matExp_hasSum`）の部分和 `P_N(X) := ∑_{k<N} (k!)^{-1} X^k` について
-1. `T_B(P_N(X)) = P_N(T_B(X))`（Step 1・Step 2。`Uflip_conj_expPartialSum`）、
+人手どおり、`def_exp` と `matrix_exp_series_converges` (1) の部分和 `s_n(X) := ∑_{k<n} (k!)^{-1} X^k` について
+1. `T_B(s_n(X)) = s_n(T_B(X))`（Step 1・Step 2。`Uflip_conj_expPartialSum`）、
 2. `‖BYB^{-1} - BWB^{-1}‖ = ‖B(Y-W)B^{-1}‖ ≤ ‖B‖‖B^{-1}‖‖Y-W‖`（`matrix_norm_submultiplicativity`）から
-   `P_N(X) → exp(X)` のとき `T_B(P_N(X)) → T_B(exp(X))`、
-3. `P_N(T_B(X)) → exp(T_B(X))` と極限の一意性（`def_exp` が引く `matrix_norm_triangle_inequality` (4)）
+   `s_n(X) → exp(X)` のとき `T_B(s_n(X)) → T_B(exp(X))`、
+3. `s_n(T_B(X)) → exp(T_B(X))` と極限の一意性（`def_exp` が引く `matrix_norm_triangle_inequality` (4)）
 の順に示す。ノルムは mathlib の Frobenius ノルム（成分の絶対値の二乗和の `1/2` 乗）で、
 `def_matrix_norm` の行列ノルム（二乗和の平方根）と値が一致する。劣乗法性 `Matrix.frobenius_norm_mul` は、
 値が一致するこのノルムでの人手 `matrix_norm_submultiplicativity` と同じ主張である。
@@ -914,10 +915,12 @@ theorem Uflip_conj_matExp (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv
           gcongr
           exact Matrix.frobenius_norm_mul _ _
       _ = ‖B‖ * ‖Binv‖ * ‖X - W‖ := by ring
-  -- `def_exp`: 部分和 `P_N(X) → exp(X)`
+  -- 準備の `P_N(X) → exp(X)`（`def_exp` (1) と `matrix_exp_series_converges` (1)、`A → S`）。
+  -- 人手の `P_N` は `Finset.range (N + 1)` の上の和で、ここでは `n = N + 1` 項の和 `s_n` を `N ↦ N + 1` で送って読む
   have hS : Filter.Tendsto (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k)
-      Filter.atTop (nhds (matExp S)) := (matExp_hasSum S).tendsto_sum_nat
-  -- 2: `T_B(P_N(X)) → T_B(exp(X))`
+      Filter.atTop (nhds (matExp S)) :=
+    (Filter.tendsto_add_atTop_iff_nat 1).1 (matrix_exp_series_converges S).1
+  -- 2: `T_B(s_n(X)) → T_B(exp(X))`
   have hconj : Filter.Tendsto
       (fun n => B * (∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k) * Binv)
       Filter.atTop (nhds (B * matExp S * Binv)) := by
@@ -934,11 +937,11 @@ theorem Uflip_conj_matExp (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv
       (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (B * S * Binv) ^ k)
       Filter.atTop (nhds (B * matExp S * Binv)) := by
     simpa only [Uflip_conj_expPartialSum B Binv hB hB'] using hconj
-  -- 3: `P_N(T_B(X)) → exp(T_B(X))` と極限の一意性
+  -- 3: 準備の `s_n(T_B(X)) → exp(T_B(X))`（`matrix_exp_series_converges` (1)、`A → BSB^{-1}`）と極限の一意性
   have hUSU : Filter.Tendsto
       (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (B * S * Binv) ^ k)
       Filter.atTop (nhds (matExp (B * S * Binv))) :=
-    (matExp_hasSum (B * S * Binv)).tendsto_sum_nat
+    (Filter.tendsto_add_atTop_iff_nat 1).1 (matrix_exp_series_converges (B * S * Binv)).1
   exact tendsto_nhds_unique hconj' hUSU
 
 end SignFlip
