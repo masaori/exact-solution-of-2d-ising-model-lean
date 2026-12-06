@@ -6,12 +6,18 @@
 
 ## 人手証明との対応
 
-人手の定義と主張は行列の次数 `n` を固定せずに述べてあり、ここはその `n → 2^M` の場合である。定義の式と帰納法の鎖は
+人手の定義と主張は行列の次数 `n` を固定せずに述べてあり、ここはその `n → 2^M` の場合である。定義の式と帰納法の段は
 `DefinitionFiniteProductOfMatricesOmittingOneIndex.lean` の同じ名前の宣言と行ごとに同じで、`mat_mult_associative` を
 `mat_mult_associative_tensorPow` で引く。人手の `r` は Lean の `r + 2`、人手の `s_{r,ν}` は `Fin.succAbove ν` である。
+帰納法の基底の `r = 2` の二つの場合（`…_two_first_tensorPow`・`…_two_second_tensorPow`）は、両辺と仮定を番号で読んだ行列
+（`numberedMatrix σ`、`TensorPowReadAsNumberedMatrix.lean`）にし、積・有限積・一つの添字を除いた有限積を番号で読むことと入れ替えて
+（`numberedMatrix_mul`（`mat_mult`）・`numberedMatrix_finiteMatrixProduct`（`def_finite_product_of_matrices`）・
+`numberedMatrix_finiteMatrixProductOmitting`（`def_finite_product_of_matrices_omitting_one_index`））、添字 `Fin n` の行列の同じ名前の具体版を引く。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatrices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.TensorPowReadAsNumberedMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatricesOmittingOneIndex
 
 namespace Ising2D
 
@@ -27,35 +33,49 @@ def finiteMatrixProductOmitting_tensorPow {M : ℕ} (r : ℕ) (ν : Fin (r + 2))
 theorem finiteMatrixProductOmitting_def_tensorPow {M : ℕ} (r : ℕ) (ν : Fin (r + 2)) (A : Fin (r + 2) → TensorPow M) :
     finiteMatrixProductOmitting_tensorPow r ν A = finiteMatrixProduct r (fun j => A (ν.succAbove j)) := rfl
 
-/-- **`moving_one_factor_of_finite_product_to_the_end`**（`Mat(2^M, ℂ)`）の `r = 2`、`ν = 1` の場合の 6 行（人手の `A_1, A_2` は Lean の `A 0, A 1`）。 -/
+/-- 本文にブロックの無い補助（`def_finite_product_of_matrices_omitting_one_index`）: 一つの添字を除いた有限積を番号で読むと、
+番号で読んだ行列の、同じ添字を除いた有限積である。 -/
+theorem numberedMatrix_finiteMatrixProductOmitting {M n : ℕ} {σ : Fin n → Conf M}
+    (hord : ∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k)
+    (hσ : ∀ k, kroneckerNumbering (σ k) = finIndexToZZ n k) (r : ℕ) (ν : Fin (r + 2)) (A : Fin (r + 2) → TensorPow M) :
+    numberedMatrix σ (finiteMatrixProductOmitting_tensorPow r ν A)
+      = finiteMatrixProductOmitting r ν (fun j => numberedMatrix σ (A j)) := by
+  rw [finiteMatrixProductOmitting_def_tensorPow, finiteMatrixProductOmitting_def,
+    numberedMatrix_finiteMatrixProduct hord hσ]
+
+/-- **`moving_one_factor_of_finite_product_to_the_end`**（`Mat(2^M, ℂ)`）の `r = 2`、`ν = 1` の場合（人手の `A_1, A_2` は Lean の `A 0, A 1`）。
+添字 `Fin n` の行列の具体版 `moving_one_factor_of_finite_product_to_the_end_two_first`（人手の 6 行）を番号で読んだ行列に引く。 -/
 theorem moving_one_factor_of_finite_product_to_the_end_two_first_tensorPow {M : ℕ} (A : Fin 2 → TensorPow M)
     (h : A 0 * A 1 = A 1 * A 0) :
-    finiteMatrixProduct 1 A = finiteMatrixProductOmitting_tensorPow 0 0 A * A 0 :=
-  calc finiteMatrixProduct 1 A
-      = finiteMatrixProduct 0 (fun j => A (Fin.castSucc j)) * A (Fin.last 1) :=
-        finiteMatrixProduct_succ 0 A                                             -- `def_finite_product_of_matrices`
-    _ = A 0 * A 1 := by rw [finiteMatrixProduct_zero]; rfl                       -- `def_finite_product_of_matrices`
-    _ = A 1 * A 0 := h                                                           -- 仮定（`j → 2`）
-    _ = A ((0 : Fin 2).succAbove 0) * A 0 := by
-        rw [Fin.succAbove_of_le_castSucc (0 : Fin 2) 0 (Fin.zero_le _)]; rfl          -- `s_{2,1}(1) = 2`（`s` の定義の `ν ≤ j` の場合）
-    _ = finiteMatrixProduct 0 (fun j => A ((0 : Fin 2).succAbove j)) * A 0 := by
-        rw [finiteMatrixProduct_zero]                                            -- `def_finite_product_of_matrices` を右辺から左辺へ
-    _ = finiteMatrixProductOmitting_tensorPow 0 0 A * A 0 := by rw [finiteMatrixProductOmitting_def_tensorPow]
-                                                  -- `def_finite_product_of_matrices_omitting_one_index` を右辺から左辺へ
+    finiteMatrixProduct 1 A = finiteMatrixProductOmitting_tensorPow 0 0 A * A 0 := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  -- 仮定 `A_1A_2 = A_2A_1` を番号で読む（`mat_mult`）
+  have hν : numberedMatrix σ (A 0) * numberedMatrix σ (A 1) = numberedMatrix σ (A 1) * numberedMatrix σ (A 0) := by
+    rw [← numberedMatrix_mul hord hσ, ← numberedMatrix_mul hord hσ, h]
+  apply numberedMatrix_injective hord hσ                                       -- `def_complex_matrices`
+  calc numberedMatrix σ (finiteMatrixProduct 1 A)
+      = finiteMatrixProduct 1 (fun j => numberedMatrix σ (A j)) :=
+        numberedMatrix_finiteMatrixProduct hord hσ 1 A                         -- `def_finite_product_of_matrices`
+    _ = finiteMatrixProductOmitting 0 0 (fun j => numberedMatrix σ (A j)) * numberedMatrix σ (A 0) :=
+        moving_one_factor_of_finite_product_to_the_end_two_first _ hν          -- `moving_one_factor_of_finite_product_to_the_end`（`r = 2`、`ν = 1`）
+    _ = numberedMatrix σ (finiteMatrixProductOmitting_tensorPow 0 0 A * A 0) := by
+        rw [numberedMatrix_mul hord hσ, numberedMatrix_finiteMatrixProductOmitting hord hσ]
+                                                  -- `mat_mult`, `def_finite_product_of_matrices_omitting_one_index`
 
-/-- **`moving_one_factor_of_finite_product_to_the_end`**（`Mat(2^M, ℂ)`）の `r = 2`、`ν = 2` の場合の 5 行（人手の `A_1, A_2` は Lean の `A 0, A 1`）。 -/
+/-- **`moving_one_factor_of_finite_product_to_the_end`**（`Mat(2^M, ℂ)`）の `r = 2`、`ν = 2` の場合（人手の `A_1, A_2` は Lean の `A 0, A 1`）。
+添字 `Fin n` の行列の具体版 `moving_one_factor_of_finite_product_to_the_end_two_second`（人手の 5 行）を番号で読んだ行列に引く。 -/
 theorem moving_one_factor_of_finite_product_to_the_end_two_second_tensorPow {M : ℕ} (A : Fin 2 → TensorPow M) :
-    finiteMatrixProduct 1 A = finiteMatrixProductOmitting_tensorPow 0 1 A * A 1 :=
-  calc finiteMatrixProduct 1 A
-      = finiteMatrixProduct 0 (fun j => A (Fin.castSucc j)) * A (Fin.last 1) :=
-        finiteMatrixProduct_succ 0 A                                             -- `def_finite_product_of_matrices`
-    _ = A 0 * A 1 := by rw [finiteMatrixProduct_zero]; rfl                       -- `def_finite_product_of_matrices`
-    _ = A ((1 : Fin 2).succAbove 0) * A 1 := by
-        rw [Fin.succAbove_of_castSucc_lt (1 : Fin 2) 0 (by decide)]; rfl         -- `s_{2,2}(1) = 1`（`s` の定義の `j < ν` の場合）
-    _ = finiteMatrixProduct 0 (fun j => A ((1 : Fin 2).succAbove j)) * A 1 := by
-        rw [finiteMatrixProduct_zero]                                            -- `def_finite_product_of_matrices` を右辺から左辺へ
-    _ = finiteMatrixProductOmitting_tensorPow 0 1 A * A 1 := by rw [finiteMatrixProductOmitting_def_tensorPow]
-                                                  -- `def_finite_product_of_matrices_omitting_one_index` を右辺から左辺へ
+    finiteMatrixProduct 1 A = finiteMatrixProductOmitting_tensorPow 0 1 A * A 1 := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  apply numberedMatrix_injective hord hσ                                       -- `def_complex_matrices`
+  calc numberedMatrix σ (finiteMatrixProduct 1 A)
+      = finiteMatrixProduct 1 (fun j => numberedMatrix σ (A j)) :=
+        numberedMatrix_finiteMatrixProduct hord hσ 1 A                         -- `def_finite_product_of_matrices`
+    _ = finiteMatrixProductOmitting 0 1 (fun j => numberedMatrix σ (A j)) * numberedMatrix σ (A 1) :=
+        moving_one_factor_of_finite_product_to_the_end_two_second _            -- `moving_one_factor_of_finite_product_to_the_end`（`r = 2`、`ν = 2`）
+    _ = numberedMatrix σ (finiteMatrixProductOmitting_tensorPow 0 1 A * A 1) := by
+        rw [numberedMatrix_mul hord hσ, numberedMatrix_finiteMatrixProductOmitting hord hσ]
+                                                  -- `mat_mult`, `def_finite_product_of_matrices_omitting_one_index`
 
 /-- **`moving_one_factor_of_finite_product_to_the_end`**（`Mat(2^M, ℂ)`）: `ν < j` で `A_νA_j = A_jA_ν` なら `∏_{j=1}^{r} A_j = (∏_{j=1, j≠ν}^{r} A_j)A_ν`
 （人手の `r` は Lean の `r + 2`）。 -/

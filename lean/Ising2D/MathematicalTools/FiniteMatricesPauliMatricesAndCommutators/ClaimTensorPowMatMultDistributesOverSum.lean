@@ -17,8 +17,8 @@
 * 行列の等号を、番号で読んだ全ての成分の等号にする（`tensorPow_entries_by_kronecker_numbering`、`def_complex_matrices`）。
 * 積・和の成分を、番号の上の本文の式へ移す（`tensorPow_mul_apply_eq_mat_mult`（`mat_mult`）・`tensorPow_add_apply`・
   `matrix_conf_add_apply`（`def_matrix_sum`））。
-* 番号で読んだ成分の行列（`Fin n` の添字の行列）について、人手の主張の成分の鎖（`ClaimMatMultDistributesOverSum.lean` の
-  `mul_add_matrix_apply`・`add_mul_matrix_apply`）を引く。人手の主張は任意の `m, n, p` について述べてあり、ここはその `2^M` の場合である。
+* 番号で読んだ成分の行列（`Fin n` の添字の行列）について、人手の主張（`ClaimMatMultDistributesOverSum.lean` の
+  `mul_add_matrix`・`add_mul_matrix`）の行列の等号を引き、成分で読む。人手の主張は任意の `m, n, p` について述べてあり、ここはその `2^M` の場合である。
 
 右辺の和 `AB + AC` は、mathlib の積の値の型が `Matrix (Conf M) (Conf M) ℂ` と書かれるので、その型の上の和である
 （成分は `matrix_conf_add_apply`）。
@@ -43,7 +43,7 @@ theorem mul_add_matrix_tensorPow {M : ℕ} (A B C : TensorPow M) : A * (B + C) =
     _ = ∑ j : Fin n, Aν i j * (Bν + Cν) j k := by
         simp only [tensorPow_add_apply, matrix_sum_apply, hAν, hBν, hCν, Matrix.of_apply]  -- `def_matrix_sum`、番号で読んだ成分の行列の定義
     _ = (Aν * (Bν + Cν)) i k := (matrix_mul_apply_sum _ _ _ _).symm              -- `mat_mult`
-    _ = (Aν * Bν + Aν * Cν) i k := mul_add_matrix_apply Aν Bν Cν i k              -- `mat_mult_distributes_over_sum_in_right_factor`
+    _ = (Aν * Bν + Aν * Cν) i k := congrArg (fun X => X i k) (mul_add_matrix Aν Bν Cν)             -- `mat_mult_distributes_over_sum_in_right_factor`
     _ = (∑ j : Fin n, Aν i j * Bν j k) + ∑ j : Fin n, Aν i j * Cν j k := by
         rw [matrix_sum_apply, matrix_mul_apply_sum, matrix_mul_apply_sum]         -- `def_matrix_sum`, `mat_mult` を 2 か所
     _ = (∑ j : Fin n, A (σ i) (σ j) * B (σ j) (σ k)) + ∑ j : Fin n, A (σ i) (σ j) * C (σ j) (σ k) := by
@@ -68,7 +68,7 @@ theorem add_mul_matrix_tensorPow {M : ℕ} (A B C : TensorPow M) : (A + B) * C =
     _ = ∑ j : Fin n, (Aν + Bν) i j * Cν j k := by
         simp only [tensorPow_add_apply, matrix_sum_apply, hAν, hBν, hCν, Matrix.of_apply]  -- `def_matrix_sum`、番号で読んだ成分の行列の定義
     _ = ((Aν + Bν) * Cν) i k := (matrix_mul_apply_sum _ _ _ _).symm              -- `mat_mult`
-    _ = (Aν * Cν + Bν * Cν) i k := add_mul_matrix_apply Aν Bν Cν i k              -- `mat_mult_distributes_over_sum_in_left_factor`
+    _ = (Aν * Cν + Bν * Cν) i k := congrArg (fun X => X i k) (add_mul_matrix Aν Bν Cν)             -- `mat_mult_distributes_over_sum_in_left_factor`
     _ = (∑ j : Fin n, Aν i j * Cν j k) + ∑ j : Fin n, Bν i j * Cν j k := by
         rw [matrix_sum_apply, matrix_mul_apply_sum, matrix_mul_apply_sum]         -- `def_matrix_sum`, `mat_mult` を 2 か所
     _ = (∑ j : Fin n, A (σ i) (σ j) * C (σ j) (σ k)) + ∑ j : Fin n, B (σ i) (σ j) * C (σ j) (σ k) := by

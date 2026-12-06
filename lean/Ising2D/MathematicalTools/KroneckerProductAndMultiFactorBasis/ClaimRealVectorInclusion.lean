@@ -12,7 +12,7 @@
 
 | 人手 | Lean |
 | --- | --- |
-| `ι^n_{ℝ→ℂ}(x)_i := (x_i)_ℂ` | `cvec`（成分は `cvec_apply` で `rfl`） |
+| `ι^n_{ℝ→ℂ}(x)_i := (x_i)_ℂ` | `cvec`（成分は `cvec_apply`。`def_real_vector_inclusion` を引く行はこれを使う） |
 | 単射性: 3 行の鎖 `(x_i)_ℂ = (ι(x))_i = (ι(y))_i = (y_i)_ℂ` と `inclusion_rr_to_cc_is_injective` | `real_vector_inclusion_is_injective` の `calc` の 3 段と `inclusion_rr_to_cc_is_injective` |
 | 積との交換: 7 行の鎖 `(ι^m(B_ℝx))_i = … = (Bι^n(x))_i` | `real_vector_inclusion_intertwines_matrix_vector_product` の `calc` の 7 段 |
 
@@ -51,9 +51,9 @@ theorem real_vector_inclusion_is_injective {n : Type*} {x y : n → ℝ} (h : cv
   funext i
   apply inclusion_rr_to_cc_is_injective                                       -- `a → x_i`, `b → y_i`
   calc ((x i : ℝ) : ℂ)
-      = cvec x i := rfl                                                       -- `def_real_vector_inclusion` を右辺から左辺へ
+      = cvec x i := (cvec_apply x i).symm                                     -- `def_real_vector_inclusion` を右辺から左辺へ
     _ = cvec y i := congrFun h i                                              -- 仮定
-    _ = ((y i : ℝ) : ℂ) := rfl                                                -- `def_real_vector_inclusion`（`x → y`）
+    _ = ((y i : ℝ) : ℂ) := cvec_apply y i                                     -- `def_real_vector_inclusion`（`x → y`）
 
 /-- **人手 `real_vector_inclusion_intertwines_matrix_vector_product`**:
 `ι^m_{ℝ→ℂ}(B_ℝx) = B ι^n_{ℝ→ℂ}(x)`（`B` は成分がすべて実数の複素行列、`B_ℝ := ϱ(B)`）。 -/
@@ -62,7 +62,7 @@ theorem real_vector_inclusion_intertwines_matrix_vector_product {α β : Type*} 
     cvec (realMatrixOfRealEntries B hB *ᵥ x) = B *ᵥ cvec x := by
   funext i
   calc cvec (realMatrixOfRealEntries B hB *ᵥ x) i
-      = (((realMatrixOfRealEntries B hB *ᵥ x) i : ℝ) : ℂ) := rfl              -- `def_real_vector_inclusion`（`n → m, x → B_ℝx`）
+      = (((realMatrixOfRealEntries B hB *ᵥ x) i : ℝ) : ℂ) := cvec_apply _ i   -- `def_real_vector_inclusion`（`n → m, x → B_ℝx`）
     _ = ((∑ j, realMatrixOfRealEntries B hB i j * x j : ℝ) : ℂ) := rfl       -- `def_real_matrix_vector_product`（`P → B_ℝ`）
     _ = ∑ j, ((realMatrixOfRealEntries B hB i j * x j : ℝ) : ℂ) :=
         (real_inclusion_of_finite_sum_fintype_or_empty _).symm               -- `real_inclusion_preserves_finite_sum` を右辺から左辺へ
@@ -71,7 +71,8 @@ theorem real_vector_inclusion_intertwines_matrix_vector_product {α β : Type*} 
     _ = ∑ j, B i j * ((x j : ℝ) : ℂ) :=
         Finset.sum_congr rfl fun j _ => by
           rw [ofReal_realMatrixOfRealEntries_apply]                           -- `((B_ℝ)_pq)_ℂ = B_pq`（`p → i, q → j`）を `n` 個の項へ
-    _ = ∑ j, B i j * cvec x j := rfl                                          -- `def_real_vector_inclusion` を右辺から左辺へ `n` 個の項へ
+    _ = ∑ j, B i j * cvec x j :=
+        Finset.sum_congr rfl fun j _ => by rw [cvec_apply]                    -- `def_real_vector_inclusion` を右辺から左辺へ `n` 個の項へ
     _ = (B *ᵥ cvec x) i := rfl                                                -- `mat_mult`（`A → B, a → ι^n(x)`）を右辺から左辺へ
 
 end Ising2D

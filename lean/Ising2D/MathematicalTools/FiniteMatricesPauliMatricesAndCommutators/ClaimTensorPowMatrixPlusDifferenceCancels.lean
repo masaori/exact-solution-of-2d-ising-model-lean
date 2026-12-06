@@ -16,8 +16,8 @@
 
 * 行列の等号を、番号で読んだ全ての成分の等号にする（`tensorPow_entries_by_kronecker_numbering`、`def_complex_matrices`）。
 * 和と差の成分を、番号の上の本文の式へ移す（`tensorPow_add_apply`（`def_matrix_sum`）・`tensorPow_sub_apply`（`def_matrix_difference`））。
-* 番号で読んだ成分の行列（`Fin n` の添字の行列）について、人手の主張の成分の鎖（`ClaimMatrixPlusDifferenceCancels.lean` の
-  `matrix_add_sub_cancel_apply`）を引く。人手の主張は任意の `m, p` について述べてあり、ここはその `2^M` の場合である。
+* 番号で読んだ成分の行列（`Fin n` の添字の行列）について、人手の主張（`ClaimMatrixPlusDifferenceCancels.lean` の
+  `matrix_add_sub_cancel`）の行列の等号を引き、成分で読む。人手の主張は任意の `m, p` について述べてあり、ここはその `2^M` の場合である。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatrixPlusDifferenceCancels
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
@@ -40,7 +40,7 @@ theorem add_sub_cancel_tensorPow {M : ℕ} (A B : TensorPow M) : A + (B - A) = B
                                                                              -- 番号で読んだ成分の行列 `Aν`・`Bν` の定義
     _ = Aν i k + (Bν - Aν) i k := by rw [matrix_sub_apply]                   -- `def_matrix_difference`
     _ = (Aν + (Bν - Aν)) i k := (matrix_sum_apply _ _ _ _).symm              -- `def_matrix_sum`
-    _ = Bν i k := matrix_add_sub_cancel_apply Aν Bν i k                      -- `matrix_plus_difference_cancels`
+    _ = Bν i k := congrArg (fun X => X i k) (matrix_add_sub_cancel Aν Bν)                      -- `matrix_plus_difference_cancels`
     _ = B (σ i) (σ k) := by simp only [hBν, Matrix.of_apply]                 -- 番号で読んだ成分の行列 `Bν` の定義
 
 end Ising2D
