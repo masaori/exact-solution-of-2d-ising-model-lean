@@ -88,8 +88,11 @@ theorem c_plus_eq_LambdaM_half_physical (P : IsingParam) {M : ℕ} (hM2 : 2 ≤ 
   -- Step 2 が引く `max_eigenvector_in_even_sector` (4): `ε(Q̌_{(1,…,1)}x) = Q̌_{(1,…,1)}x`（`im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`）
   have heven : ∀ x : Conf M → ℂ,
       epsilon M *ᵥ ((checkFermiOf P hM).Qproj (Finset.univ : Finset (Fin M)) *ᵥ x)
-        = (checkFermiOf P hM).Qproj Finset.univ *ᵥ x :=
-    (max_eigenvector_in_even_sector P hM2).2.2.2.1
+        = (checkFermiOf P hM).Qproj Finset.univ *ᵥ x := by
+    obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
+    -- (4) は (1) の `η_{(1,…,1)} = +1`（`vPlusDataOf_eta_univ_eq_one`）と `Q̌_{(1,…,1)}` の冪等性から出る
+    exact fun x => (checkFermiOf P hM).epsilon_mulVec_of_mem_range_univ
+      (vPlusDataOf_eta_univ_eq_one P hM2) (checkFermiOf_Qproj_univ_mul_self P (r := r)) rfl
   calc evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M)
       = (vPlusDataOf P hM P.c2_mul_s2star_eq_c2star).lamMax :=
         (physicalEvenSectorBridge P hM2 hM).c_plus_equals_lamMax heven
