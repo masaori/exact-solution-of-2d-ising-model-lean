@@ -3139,6 +3139,7 @@ x - \log(1+x)
     kind: "claim",
     title: { tex: String.raw`2y \leq y + \sqrt{y^2+1} \leq 2y + \tfrac{1}{2y} \quad (y > 0)` },
     labels: ["arcsinh_argument_two_sided_bounds"],
+    lean: ["Ising2D.arcsinh_argument_two_sided_bounds"],
     statement: [
       paragraph([
         "非負実数の平方根は ",
