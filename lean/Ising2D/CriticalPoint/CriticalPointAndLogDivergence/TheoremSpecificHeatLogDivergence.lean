@@ -213,8 +213,8 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
   have hkpos : 0 < |kappaK K| := abs_pos.2 hκ
   have hhalf : |kappaK K| ≤ 1/2 := by linarith
   set L : ℝ := Real.log (1 / |kappaK K|) with hLdef
-  -- 準備: `e := exp 1 ∈ ℝ_{>0}`（本文の Step 4 は引く主張を書かないので、mathlib の `Real.exp_pos`）
-  have hexp0 : (0:ℝ) < Real.exp 1 := Real.exp_pos 1
+  -- 準備: `e := exp 1 ∈ ℝ_{>0}`（`real_exp_positive`）
+  have hexp0 : (0:ℝ) < Real.exp 1 := real_exp_positive 1
   -- 準備: `0 < x ≤ 1` なら `g(x) := x log(1/x) ≤ 1/e`（本文の Step 4 の準備）
   have hxlog : ∀ x : ℝ, 0 < x → x ≤ 1 → x * Real.log (1 / x) ≤ (Real.exp 1)⁻¹ := by
     set g : ℝ → ℝ := fun x => x * Real.log (1 / x) with hgdef
@@ -269,15 +269,14 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
             refine intervalIntegral.integral_mono_on hxe intervalIntegrable_const hint ?_
             intro t ht
             have ht0 : 0 < t := lt_of_lt_of_le hx ht.1
-            -- `0 < t < 1/e` なら `e < 1/t` と対数の単調性（本文は引く主張を書かないので mathlib の `Real.log_lt_log`）で `g'(t) > 0`、
-            -- `t = 1/e` なら `g'(t) = log(exp 1) − 1 = 0`
+            -- `0 < t < 1/e` なら `e < 1/t` と `real_log_strictly_increasing` で `g'(t) > 0`、`t = 1/e` なら `g'(t) = log(exp 1) − 1 = 0`
             rcases lt_or_eq_of_le ht.2 with hlt | heq
             · have h1 : Real.exp 1 < 1 / t := by
                 rw [lt_div_iff₀ ht0]
                 calc Real.exp 1 * t < Real.exp 1 * (Real.exp 1)⁻¹ :=
                       mul_lt_mul_of_pos_left hlt hexp0
                   _ = 1 := mul_inv_cancel₀ (ne_of_gt hexp0)
-              have h2 := Real.log_lt_log hexp0 h1
+              have h2 := real_log_strictly_increasing hexp0 (by positivity) h1
               simp only [hg'def]
               linarith
             · simp only [hg'def, heq, he₀def, one_div, inv_inv]
@@ -299,7 +298,7 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
                 calc (1:ℝ) = Real.exp 1 * (Real.exp 1)⁻¹ :=
                       (mul_inv_cancel₀ (ne_of_gt hexp0)).symm
                   _ < Real.exp 1 * t := mul_lt_mul_of_pos_left hlt hexp0
-              have h2 := Real.log_lt_log (by positivity) h1
+              have h2 := real_log_strictly_increasing (by positivity) hexp0 h1
               simp only [hg'def]
               linarith
             · simp only [hg'def, ← heq, he₀def, one_div, inv_inv]

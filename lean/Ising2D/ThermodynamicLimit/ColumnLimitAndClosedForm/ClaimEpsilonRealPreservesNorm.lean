@@ -9,7 +9,7 @@
 
 | 人手 | Lean |
 | --- | --- |
-| 準備: `ord^{-1}(k)`（`row_configuration_numbering_bijective`）と `ord(ord^{-1}(k)) = k`・`ord^{-1}(ord(t)) = t` | `(configBasisIso _).symm k` と `row_configuration_numbering_bijective_on_conf_indices`（Lean の添字で読んだ形）の二つの等式 |
+| 準備: `ord^{-1}(k)`（`row_configuration_numbering_bijective`）と `ord(ord^{-1}(k)) = k`・`ord^{-1}(ord(t)) = t` | `(configBasisIso _).symm k` と `Equiv.apply_symm_apply`・`Equiv.symm_apply_apply` |
 | 準備: `χ(k) := ord(-ord^{-1}(k))` | `spinFlipIndex n k` |
 | `χ(χ(k)) = k` の 5 行の鎖（`χ` の定義 2 回、`ord^{-1}(ord(t)) = t`、`negated_row_configuration_is_involutive`、`ord(ord^{-1}(k)) = k`） | `spinFlipIndex_spinFlipIndex` の `calc` の 5 段 |
 | `χ` は単射・全射なので全単射 | `spinFlipIndex_bijective`（単射の段 `k = χ(χ(k)) = χ(χ(k')) = k'`、全射の段 `χ(χ(k)) = k`） |
@@ -32,7 +32,6 @@
 1 回ずつ当てることに尽きる（置換行列の一般の性質は `Ising2D/NecSuf/PermMatrix.lean` にある）。
 -/
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealPermutesEntriesBySpinFlip
-import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRowConfigurationNumberingBijectiveOnConfIndices
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.RealMatrixBilinearFormAndNorm
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimFiniteSumsOverMultiIndices
 
@@ -54,12 +53,10 @@ theorem spinFlipIndex_spinFlipIndex (n : ℕ) (k : Conf (n + 1)) :
           (configBasisIso (n + 1) (negSpinConf ((configBasisIso (n + 1)).symm k))))) :=
         rfl                                                         -- `χ` の定義
     _ = configBasisIso (n + 1) (negSpinConf (negSpinConf ((configBasisIso (n + 1)).symm k))) := by
-        rw [(row_configuration_numbering_bijective_on_conf_indices (n + 1)).2]
-                                                                    -- `ord^{-1}(ord(t)) = t`（`t → -ord^{-1}(k)`。`row_configuration_numbering_bijective`）
+        rw [Equiv.symm_apply_apply]                                 -- `ord^{-1}(ord(t)) = t`（`t → -ord^{-1}(k)`）
     _ = configBasisIso (n + 1) ((configBasisIso (n + 1)).symm k) := by
         rw [negSpinConf_negSpinConf]                                -- `negated_row_configuration_is_involutive`（`s → ord^{-1}(k)`）
-    _ = k := (row_configuration_numbering_bijective_on_conf_indices (n + 1)).1 k
-                                                                    -- `ord(ord^{-1}(k)) = k`（`row_configuration_numbering_bijective`）
+    _ = k := Equiv.apply_symm_apply _ k                             -- `ord(ord^{-1}(k)) = k`
 
 /-- 人手の準備の「`χ` は全単射」（`χ(χ(k)) = k` から単射と全射）。 -/
 theorem spinFlipIndex_bijective (n : ℕ) : Function.Bijective (spinFlipIndex n) := by
@@ -77,8 +74,7 @@ theorem epsilon_real_mulVec_eq_spinFlipIndex (n : ℕ) (u : Conf (n + 1) → ℝ
     (epsilonReal n *ᵥ u) k = u (spinFlipIndex n k) := by
   calc (epsilonReal n *ᵥ u) k
       = (epsilonReal n *ᵥ u) (configBasisIso (n + 1) ((configBasisIso (n + 1)).symm k)) := by
-        rw [(row_configuration_numbering_bijective_on_conf_indices (n + 1)).1 k]
-                                                                    -- `ord(ord^{-1}(k)) = k` を右辺から左辺へ（`row_configuration_numbering_bijective`）
+        rw [Equiv.apply_symm_apply]                                 -- `ord(ord^{-1}(k)) = k` を右辺から左辺へ
     _ = u (configBasisIso (n + 1) (negSpinConf ((configBasisIso (n + 1)).symm k))) :=
         epsilon_real_permutes_entries_by_spin_flip n u _            -- `epsilon_real_permutes_entries_by_spin_flip`（`s → ord^{-1}(k)`）
     _ = u (spinFlipIndex n k) := rfl                                -- `χ` の定義を右辺から左辺へ

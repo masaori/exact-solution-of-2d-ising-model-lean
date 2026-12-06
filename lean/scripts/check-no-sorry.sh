@@ -45,7 +45,6 @@ targets=(
   Ising2D.rowConfigOrd_injective
   Ising2D.card_spinConf
   Ising2D.row_configuration_numbering_bijective
-  Ising2D.row_configuration_numbering_bijective_on_conf_indices
   Ising2D.kroneckerNumbering
   Ising2D.kronecker_numbering_injective
   Ising2D.exists_inverse_of_kronecker_numbering

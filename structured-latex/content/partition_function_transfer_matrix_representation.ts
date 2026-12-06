@@ -210,7 +210,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/content/001_partition_function_2d_ising.ts", ordinal: 5 },
     title: { text: "1 行ぶんのスピン配置の番号付けは全単射" },
     labels: ["row_configuration_numbering_bijective"],
-    lean: ["Ising2D.row_configuration_numbering_bijective", "Ising2D.row_configuration_numbering_bijective_on_conf_indices"],
+    lean: ["Ising2D.row_configuration_numbering_bijective"],
     statement: [
       paragraph([
         ref("def_row_configuration_numbering"),

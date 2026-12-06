@@ -9,7 +9,7 @@
 
 | 人手 | Lean |
 | --- | --- |
-| 準備: `row_configuration_numbering_bijective` で `k = ord(s)` を満たす `s ∈ 𝔐` を取る | `row_configuration_numbering_bijective_on_conf_indices`（Lean の添字で読んだ形）の `ord(ord^{-1}(k)) = k` で `s := ord^{-1}(k)` |
+| 準備: `row_configuration_numbering_bijective` で `k = ord(s)` を満たす `s ∈ 𝔐` を取る | `(configBasisIso _).surjective k` |
 | 準備: `-s ∈ 𝔐`（`def_negated_row_configuration`）と `ord(-s) ∈ {1,…,d}` | `negSpinConf s` と添字 `configBasisIso _ (negSpinConf s) : Conf (n + 1)`（型が値域を持つので段は無い） |
 | 鎖の 1 行目 `(ε_ℝu)_k = (ε_ℝu)_{ord(s)}`（`k = ord(s)`） | `obtain ⟨s, rfl⟩` で `k` を `ord(s)` に置いた後の `show`（段は無い） |
 | 鎖の 2 行目 `= u_{ord(-s)}`（`epsilon_real_permutes_entries_by_spin_flip`） | `calc` の 1 段目 |
@@ -23,7 +23,6 @@
 （置換行列の一般の性質は `Ising2D/NecSuf/PermMatrix.lean` にある）。
 -/
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealPermutesEntriesBySpinFlip
-import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRowConfigurationNumberingBijectiveOnConfIndices
 
 namespace Ising2D
 
@@ -34,9 +33,7 @@ open Matrix
 theorem epsilon_real_preserves_nonnegative_vectors (n : ℕ) (u : Conf (n + 1) → ℝ)
     (hu : ∀ k, 0 ≤ u k) : ∀ k, 0 ≤ (epsilonReal n *ᵥ u) k := by
   intro k
-  obtain ⟨s, rfl⟩ : ∃ s, configBasisIso (n + 1) s = k :=
-    ⟨_, (row_configuration_numbering_bijective_on_conf_indices (n + 1)).1 k⟩
-                                                                    -- `row_configuration_numbering_bijective`（`k = ord(s)`）
+  obtain ⟨s, rfl⟩ := (configBasisIso (n + 1)).surjective k        -- `row_configuration_numbering_bijective`（`k = ord(s)`）
   show (epsilonReal n *ᵥ u) (configBasisIso (n + 1) s) ≥ 0         -- 人手の鎖の 1 行目 `(ε_ℝu)_k = (ε_ℝu)_{ord(s)}`（`k = ord(s)`）
   calc (epsilonReal n *ᵥ u) (configBasisIso (n + 1) s)
       = u (configBasisIso (n + 1) (negSpinConf s)) :=
