@@ -644,6 +644,9 @@ targets=(
   Ising2D.neg_matrix_mul_self_comm
   Ising2D.neg_matrix_add_self_apply
   Ising2D.neg_matrix_add_self
+  Ising2D.matrix_exp_product
+  Ising2D.real_exp_add_of_exp_product
+  Ising2D.complex_exp_add_of_exp_product
   Ising2D.matrixExp_neg_mul_matrixExp
   "Ising2D.NecSuf.neg_one_mul_comm'"
   "Ising2D.NecSuf.neg_matrix_mul_self_apply'"

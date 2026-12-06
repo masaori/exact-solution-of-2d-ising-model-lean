@@ -45,7 +45,7 @@
   具体版（`ClaimAddAndSubtractZeroMatrix.lean`）は添字が `Fin m` の行列についてのもので、`TensorPow M` の添字 `Conf M` に当てはまらない。
   加えて有限和の添字の付け方が本文でまだ定まっていない（状態台帳の「有限和の添字の付け方」の件）ので、`Finset.sum_eq_single` にまとめたままにしてある。
 * Step 3 の添字の付け替え `l = j - 1` と Step 4 の `l = j + 1` は、人手の `j_ℤ` に当たる像 `finIndexToZZ M j` のまま、位相の添字を
-  `finIndexToZZ M j - 1_ℤ`・`finIndexToZZ M j + 1_ℤ` と書き、`checkPhase_add_left`（`theorem_exp_product`）と同じ行で行う（像の定義を開かない）。
+  `finIndexToZZ M j - 1_ℤ`・`finIndexToZZ M j + 1_ℤ` と書き、`checkPhase_add_left_of_exp_product`（`theorem_exp_product` の `n = 1`、`K = ℂ`）と同じ行で行う（像の定義を開かない）。
 * 人手の項を分ける準備（`hsumM`・`hsum0`・`hsumLast`・`hsumFirst`）は、人手の位相の添字 `l ∈ {1,…,M}` を像 `finIndexToZZ (n+1) k`、
   `l ∈ {0,…,M-1}` を `finIndexToZZ (n+1) k - 1_ℤ`、分けた残りの `l ∈ {1,…,M-1}` を像 `finIndexToZZ n i` で書く
   （`l = j + 1` の形は像に `1_ℤ` を足す）。`Fin (n+1)` の和を `Fin n` の和と端の元に分ける `Fin.sum_univ_castSucc`・`Fin.sum_univ_succ` の後に、
@@ -78,10 +78,19 @@ import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimAnticomm
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixDifferenceZeroIffEqual
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 
 namespace Ising2D
 
 variable {M : ℕ}
+
+/-- Step 3・Step 4 の位相の積 `e^{-i(k+l)θ~_μ} = e^{-ikθ~_μ}e^{-ilθ~_μ}`（`theorem_exp_product` の `n = 1`、`K = ℂ`）。 -/
+theorem checkPhase_add_left_of_exp_product (M : ℕ) (k l μ : ℤ) :
+    checkPhase M (k + l) μ = checkPhase M k μ * checkPhase M l μ := by
+  rw [checkPhase, checkPhase, checkPhase, expPhase, expPhase, expPhase, ← complex_exp_add_of_exp_product]
+  congr 1
+  push_cast
+  ring
 
 /-! ## 準備: `anticommutator_of_Z_and_Y` から従う関係式 -/
 
@@ -502,7 +511,7 @@ theorem lie_H1Plus_checkZ (hM : M ≠ 0) (ν : ℤ) :
           Yflat (n + 1) (j : ℕ) := by
           congr 1
           refine Finset.sum_congr rfl fun j _ => ?_
-          rw [← checkPhase_add_left]
+          rw [← checkPhase_add_left_of_exp_product]
           congr 2
           ring
     _ = (2 * checkPhase (n + 1) 1 ν) • ∑ j : Fin (n + 1), checkPhase (n + 1) (finIndexToZZ (n + 1) j - 1) ν •
@@ -525,7 +534,7 @@ theorem checkPhase_smul_Zflat_boundary (hM : M ≠ 0) (ν : ℤ) :
     checkPhase M (inclusionNNtoZZ M + 1) ν • Zflat M (M + 1) = checkPhase M 1 ν • Zflat M 1 := by
   calc checkPhase M (inclusionNNtoZZ M + 1) ν • Zflat M (M + 1)
       = (checkPhase M (inclusionNNtoZZ M) ν * checkPhase M 1 ν) • Zflat M (M + 1) := by
-          rw [checkPhase_add_left]
+          rw [checkPhase_add_left_of_exp_product]
     _ = (checkPhase M (inclusionNNtoZZ M) ν * checkPhase M 1 ν) • (-Z (firstSite M hM)) := by rw [Zflat_last hM]
     _ = ((-1) * checkPhase M 1 ν) • (-Z (firstSite M hM)) := by rw [checkPhase_antiperiodic hM]
     _ = checkPhase M 1 ν • Z (firstSite M hM) := by rw [smul_neg, ← neg_smul]; congr 1; ring
@@ -577,7 +586,7 @@ theorem lie_H1Plus_checkY (hM : M ≠ 0) (ν : ℤ) :
           Zflat (n + 1) ((j : ℕ) + 2) := by
           congr 1
           refine Finset.sum_congr rfl fun j _ => ?_
-          rw [← checkPhase_add_left]
+          rw [← checkPhase_add_left_of_exp_product]
           congr 2
           ring
     _ = (-2 * checkPhase (n + 1) (-1) ν) • ∑ j : Fin (n + 1),

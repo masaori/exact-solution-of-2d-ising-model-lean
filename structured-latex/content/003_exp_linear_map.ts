@@ -1563,6 +1563,7 @@ A\exp(B)
     origin: { path: "_old/typst/parts/003_線型写像のexp/002_theorem_可換行列のexpの積公式.typ", ordinal: 3 },
     title: { text: "可換行列の exp 積公式" },
     labels: ["theorem_exp_product"],
+    lean: ["Ising2D.matrix_exp_product", "Ising2D.real_exp_add_of_exp_product", "Ising2D.complex_exp_add_of_exp_product"],
     statement: [
       paragraph(["行列積は ", ref("mat_mult"), "、成分の演算は ", ref("complex_numbers_form_a_field"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), "、非負平方根は ", ref("definition_of_sqrt_r_positive"), " による。二項係数とPascalの関係式は ", ref("ad_binomial"), " の定義と証明の準備で述べたものを使う。"]),
       paragraph([

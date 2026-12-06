@@ -21,7 +21,8 @@
   行の添字 `Fin N_row` の上の `nextSite`（`def_transfer_matrix` の周期規約と同じ巡回後者）で書く。
   「トレースの展開」と同じ等式を必要十分版 `Ising2D.NecSuf.trace_pow_succ`（任意の可換半環上の行列）の特殊化として得ることは
   `ClaimPartitionFunctionViaTransferMatrixFromNecSuf.lean` が述べる。
-* 中間目標「指数の積を指数の和へ」→ `Real.exp_sum`。
+* 中間目標「指数の積を指数の和へ」→ `real_exp_finset_sum_of_exp_product`（`theorem_exp_product` を `n = 1`、`K = ℝ` で有限和へ繰り返し当てる帰納法）。
+  「転送行列の積の成分」の鎖の `theorem_exp_product`（`n = 1`、`K = ℝ`）は `real_exp_add_of_exp_product`。
 * 実数の値の包含（人手 `inclusion_rr_to_cc`）を積の外へ出す段は具体版で書く。「転送行列の積の成分」の鎖の 5 行目の
   `(exp(…))_ℂ(exp(…))_ℂ = (exp(…)exp(…))_ℂ` は `real_inclusion_mul`（人手 `real_inclusion_preserves_product`）、
   「指数の積を指数の和へ」の鎖の 2 行目の `Π_{k=1}^{N_row}(exp(…))_ℂ = (Π_{k=1}^{N_row} exp(…))_ℂ` は
@@ -44,6 +45,7 @@ import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionTransfer
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteProduct
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionPartitionFunction
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 
 namespace Ising2D
 
@@ -58,7 +60,7 @@ theorem V1_mul_V2_apply (K1 K2 : ℝ) (I J : Conf M) :
           (K1 * sgn (I m) * sgn (I (nextSite m)) + K2 * sgn (I m) * sgn (J m))) : ℝ) : ℂ) := by
   rw [V1_eq_diagonal, Matrix.diagonal_mul, V2_apply,
     real_inclusion_mul,                                     -- 5 行目: `real_inclusion_preserves_product`
-    ← Real.exp_add,
+    ← real_exp_add_of_exp_product,                          -- `theorem_exp_product`（`n = 1`、`K = ℝ`）
     Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
   congr 2
   exact Finset.sum_congr rfl fun m _ => by ring
@@ -175,7 +177,7 @@ theorem partition_function_via_transfer_matrix {K1 K2 : ℝ} (_hK1 : 0 < K1) (_h
   -- 転送行列の積の成分を各因子へ代入し、指数の積を指数の和へ
   rw [Finset.prod_congr rfl fun k _ => V1_mul_V2_apply K1 K2 (w k) (w (nextSite k)),
     real_inclusion_preserves_finite_product n,              -- 「指数の積を指数の和へ」2 行目: `real_inclusion_preserves_finite_product`（`m → N_row`）
-    ← Real.exp_sum]
+    ← real_exp_finset_sum_of_exp_product]                   -- `theorem_exp_product`（`n = 1`、`K = ℝ`）を有限和へ繰り返し
   congr 2
   -- 有限集合 `{1,…,N_row}×{1,…,M_col}` 上の和を二重和として書き直す
   rw [Fintype.sum_prod_type]

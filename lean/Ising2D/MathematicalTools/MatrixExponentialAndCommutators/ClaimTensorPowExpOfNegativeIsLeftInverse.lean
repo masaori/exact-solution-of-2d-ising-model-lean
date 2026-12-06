@@ -26,8 +26,8 @@
   （`def_matrix_negation`）・`tensorPow_add_apply`（`def_matrix_sum`）・`tensorPow_zero_apply`（`def_zero_matrix`））、
   `Aν` の鎖（`ClaimExpOfNegativeIsLeftInverse.lean` の `neg_matrix_mul_self_apply`・`neg_matrix_add_self_apply`）を引く。
   行列の等号は、番号で読んだ全ての成分の等号にする（`tensorPow_entries_by_kronecker_numbering`、`def_complex_matrices`）。
-* 指数の鎖の 1 行目 `theorem_exp_product`（`K = ℂ`）と 3 行目 `theorem_exp_zero` は、`Fin n` の場合と同じく Lean の具体版が無く、
-  mathlib の `Matrix.exp_add_of_commute`・`NormedSpace.exp_zero` を引く。
+* 指数の鎖の 1 行目 `theorem_exp_product`（`K = ℂ`）はその具体版 `matrix_exp_product` を引く。3 行目 `theorem_exp_zero` は、
+  `Fin n` の場合と同じく Lean の具体版が無く、mathlib の `NormedSpace.exp_zero` を引く。
 -/
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfNegativeIsLeftInverse
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
@@ -76,7 +76,7 @@ theorem neg_tensorPow_add_self {M : ℕ} (A : TensorPow M) : (-A) + A = 0 := by
 theorem matExp_neg_mul_matExp_tensorPow {M : ℕ} (A : TensorPow M) : matExp (-A) * matExp A = 1 :=
   calc matExp (-A) * matExp A
       = matExp ((-A) + A) :=                                                   -- `theorem_exp_product`（`K = ℂ`）と準備の `(-A)A = A(-A)`
-        (Matrix.exp_add_of_commute (-A) A (neg_tensorPow_mul_self_comm A)).symm
+        matrix_exp_product (-A) A (neg_tensorPow_mul_self_comm A)
     _ = matExp (0 : TensorPow M) := by                                          -- 準備の `(-A)+A = O`
         rw [neg_tensorPow_add_self]
     _ = 1 := NormedSpace.exp_zero                                              -- `theorem_exp_zero`
