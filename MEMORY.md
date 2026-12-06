@@ -4,7 +4,9 @@
 
 2026-12-06（Lean の点検の直し、分配関数・熱力学極限・臨界点の部の一対一ほか）: 一対一 −31・繋がり −12・一般論 −3。臨界点の章・転送行列による表示・射影・行の極限の章の具体版を本文の引用どおりに直した。本文の欠けの直し: `cosh_sinh_basic_properties` の (3)・(2) を引用なしで使っていた 4 か所（W の正定値の Step 3、`onsager_free_energy_expression`、`onsager_exact_solution`、比熱の Step 2）に引用を足した。未解決: `epsilon_is_real_symmetric` が `epsilon_square_and_eigenvalues` の証明の中の表示を引く 2 行は、その表示の具体版の置き方の判断が残る（`epsilon_eq_siteProd_pauliX_by_induction` を欄に足すと他の 4 ブロックに新しい行が出る）。
 
+
 2026-12-06（θ~_μ の定義の分離）: 代表の承認で、本文 `antiperiodic_exp_sum` から前置きの略記と θ~_μ の定義を定義のブロック `def_theta_tilde` へ分け、定義のための引用 63 か所を付け替えた（指数和の結果を使う 3 か所は残した）。一対一の台帳から 19 行を除いた。式・Lean の証明は不変。
+2026-12-06（docstring の太字と、正定値・数演算子の分離）: 具体版の宣言の docstring の先頭の太字が本文に無いラベルを指す 103 件を直し（宣言の中身と本文は変えない）、一対一の台帳を 103 行減らした。正定値・対称行列の指数・数演算子の具体版のファイルから導出の import を外した（分離 −9）。次: 行列の指数の積公式 `theorem_exp_product` と数の指数 `scalar_exp_product`・`scalar_exp_zero` の具体版は、本文の極限の段（`matrix_exp_series_converges`・`real_exp_series_converges`・`ad_binomial`）を具体版で引かないと一対一の台帳に新しい行が出るので、その主張の具体版を先に立てる。章 017・018 の同時固有空間の分離は、`colVec_eq_Qproj_mul_of_zero` の新しい補助の宣言が最終定理に繋がらない件と、docstring の太字が欄に無い宣言を指す件を直してから入れる。
 
 2026-12-06（Lean の点検の表の割り直し）: 一対一だけが期限 12/12 を 1 日越える見込み（12/13）なので、状態台帳の表の行「本文の引用と具体版の依存のずれのうち、引く側のブロックが固有値問題の部の章…」から、章「$V^{(+)}$ の固有値」「最大固有値の固有ベクトル」に在る組（63 行）を新しい行へ割り出し、表の先頭に置いた。元の行に残るのは「対角化と指数関数の形」「$A_\theta$ への帰着」と 009・011 の組（132 行）。件数は `docs/tasks/lean-audit-research-management-log.md` の 2026-12-06 15:45 の行。
 
