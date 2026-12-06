@@ -1,10 +1,10 @@
 /-
 # 必要十分版: 共役と指数級数の部分和の極限の交換
 
-対応する人手証明のラベル: **`constant_c_value_even_sector`** の Step 2 の
-`U exp(S) U^{-1} = exp(USU^{-1})`
-（具体版は `Ising2D/EigenvalueProblem/EigenvaluesOfVPlus/ClaimSignFlipConjugation.lean` の
-`Uflip_conj_pow`・`Uflip_conj_expPartialSum`・`Uflip_conj_matExp`、
+対応する人手証明のラベル: **`conjugation_commutes_with_matrix_exp`** の
+`T_B(exp(X)) = exp(T_B(X))`
+（具体版は `Ising2D/EigenvalueProblem/EigenvaluesOfVPlus/ClaimConjugationCommutesWithMatrixExp.lean` の
+`conj_pow_tensorPow_unit`・`conj_matExpSeriesPartialSum`・`conjugation_commutes_with_matrix_exp_tensorPow`、
 系としての導出は `Ising2D/EigenvalueProblem/EigenvaluesOfVPlus/ClaimSignFlipConjugationFromNecSuf.lean`）
 
 **このファイルには必要十分版だけを置く。必要十分版は Lean の中だけの道具であり、
@@ -14,11 +14,11 @@
 ## 証明手順（具体版と同じ）
 
 1. `u s^k v = (u s v)^k`（`k` についての帰納法。`k = 0` は `uv = 1`、帰納段階は `vu = 1`）。
-   具体版の `Uflip_conj_pow`。
+   具体版の `conj_pow_tensorPow_unit`。
 2. 部分和の共役 `u (∑_{k<n} c_k s^k) v = ∑_{k<n} c_k (usv)^k`（分配律とスカラー倍の交換、手順 1）。
-   具体版の `Uflip_conj_expPartialSum`。
+   具体版の `conj_matExpSeriesPartialSum`。
 3. 部分和が `e` に収束するなら、その共役は `u e v` に収束する（`x ↦ u x v` の連続性）。
-   具体版はこの連続性を `‖UXU^{-1} - UWU^{-1}‖ ≤ ‖U‖‖U^{-1}‖‖X-W‖`（`matrix_norm_submultiplicativity`）から出す。
+   具体版はこの連続性を `‖BXB^{-1} - BWB^{-1}‖ ≤ ‖B‖‖B^{-1}‖‖X-W‖`（`matrix_norm_submultiplicativity`）から出す。
 4. 手順 2 で同じ列と分かった `∑_{k<n} c_k (usv)^k` が `e'` にも収束するなら、極限の一意性で `u e v = e'`。
 
 ## 何が効いているか / 効いていないか

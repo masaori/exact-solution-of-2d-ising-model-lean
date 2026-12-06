@@ -1411,15 +1411,19 @@ targets=(
   Ising2D.sigmaX_sigmaY_sigmaX_site
   Ising2D.sigmaX_sigmaZ_sigmaX_site
   Ising2D.sigmaZ_sigmaZ_sigmaZ_site
-  Ising2D.Uflip_conj_pow
-  Ising2D.Uflip_conj_expPartialSum
+  Ising2D.conj_exp_partialSum_tendsto
+  Ising2D.conj_pow_tensorPow_unit
+  Ising2D.conj_matExpSeriesPartialSum
+  Ising2D.conjugation_commutes_with_matrix_exp_tensorPow
   Ising2D.Uflip_conj_matExp
+  Ising2D.real_exp_series_converges
+  Ising2D.matrix_exp_series_converges
   Ising2D.NecSuf.conj_pow_of_inv
   Ising2D.NecSuf.conj_partialSum_of_inv
   Ising2D.NecSuf.conj_series_limit_of_inv
-  Ising2D.Uflip_conj_pow_of_necSuf
-  Ising2D.Uflip_conj_expPartialSum_of_necSuf
-  Ising2D.Uflip_conj_matExp_of_necSuf
+  Ising2D.conj_pow_tensorPow_unit_of_necSuf
+  Ising2D.conj_matExpSeriesPartialSum_of_necSuf
+  Ising2D.conjugation_commutes_with_matrix_exp_tensorPow_of_necSuf
   Ising2D.NecSuf.pow_half_eq_neg_one
   Ising2D.NecSuf.sq_isPrimitiveRoot
   Ising2D.NecSuf.zpow_mul_natCast

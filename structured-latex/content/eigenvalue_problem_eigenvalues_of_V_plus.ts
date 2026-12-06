@@ -160,7 +160,7 @@ V^{(+)} = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\,\check{V}'`,
     origin: { path: "structured-latex/content/009_eigenvalues_of_V.ts", ordinal: 16 },
     title: { tex: String.raw`i (K_1)_{\mathbb{C}} H_1^{(+)} \text{ と } i (K_2^*)_{\mathbb{C}} H_2 \text{ は実対称}` },
     labels: ["iH_is_real_symmetric"],
-    lean: ["Ising2D.S1plus_isRealSymmetric", "Ising2D.S2_isRealSymmetric", "Ising2D.S1plus_isHermitian", "Ising2D.S2_isHermitian", "Ising2D.S1plus_isHermitian_of_real_symmetric", "Ising2D.S2_isHermitian_of_real_symmetric", "Ising2D.S1plus_transpose", "Ising2D.S2_transpose", "Ising2D.S1plus_hasRealEntries", "Ising2D.S2_hasRealEntries", "Ising2D.H2_eq_neg_I_smul_sum_sigmaX", "Ising2D.S2_eq_K2star_smul_sum_sigmaX", "Ising2D.S1plus_eq_K1_smul_sub", "Ising2D.Z_mul_Y_same_by_kronecker_form", "Ising2D.boundaryG_kronecker_form", "Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_kronecker", "Ising2D.Y_castSucc_mul_Z_succ", "Ising2D.Y_last_mul_Z_zero", "Ising2D.sigmaX_hasRealEntries", "Ising2D.sigmaX_transpose", "Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries", "Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_transpose", "Ising2D.boundaryYXY_eq_neg_one_smul_real", "Ising2D.boundaryYXY_hasRealEntries", "Ising2D.boundaryYXY_transpose", "Ising2D.S1plus_transpose_by_pauli_form", "Ising2D.S2_transpose_by_pauli_form"],
+    lean: ["Ising2D.S1plus_isRealSymmetric", "Ising2D.S2_isRealSymmetric", "Ising2D.S1plus_isHermitian", "Ising2D.S2_isHermitian", "Ising2D.S1plus_isHermitian_of_real_symmetric", "Ising2D.S2_isHermitian_of_real_symmetric", "Ising2D.S1plus_transpose", "Ising2D.S2_transpose", "Ising2D.S1plus_hasRealEntries", "Ising2D.S2_hasRealEntries", "Ising2D.H2_eq_neg_I_smul_sum_sigmaX", "Ising2D.S2_eq_K2star_smul_sum_sigmaX", "Ising2D.S1plus_eq_K1_smul_sub", "Ising2D.Z_mul_Y_same_by_kronecker_form", "Ising2D.boundaryG_kronecker_form", "Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_kronecker", "Ising2D.Y_castSucc_mul_Z_succ", "Ising2D.Y_last_mul_Z_zero", "Ising2D.sigmaX_hasRealEntries", "Ising2D.sigmaX_transpose", "Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries", "Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_transpose", "Ising2D.boundaryYXY_eq_neg_one_smul_real", "Ising2D.boundaryYXY_hasRealEntries", "Ising2D.boundaryYXY_transpose", "Ising2D.S1plus_transpose_by_pauli_form", "Ising2D.S2_transpose_by_pauli_form", "Ising2D.S1plusMat", "Ising2D.S2Mat"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -5233,7 +5233,7 @@ R^{(+)}V^{(+)}
     kind: "claim",
     title: { text: "共役は行列の exp と交換する" },
     labels: ["conjugation_commutes_with_matrix_exp"],
-    lean: ["Ising2D.Uflip_conj_matExp"],
+    lean: ["Ising2D.conjugation_commutes_with_matrix_exp_tensorPow", "Ising2D.Uflip_conj_matExp"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
@@ -5428,6 +5428,7 @@ T_B\bigl(\exp(X)\bigr)
       status: "added",
       notes: [
         "2026-11-04（全証明の SageMath 検算 constant_c_value_even_sector）: 原文（Typst）に対応ブロックは無い。constant_c_value_even_sector の Step 2 が、共役は積・和・スカラー倍を保ち極限とも交換するので U exp(S)U^{-1} = exp(USU^{-1}) である、と散文で示していたので、一つの主張として切り出した。極限の段は commuting_matrix_commutes_with_exp と同じく行列の積の連続性の二つの主張で書いた。数値検証: sagemath/check/conjugation_commutes_with_matrix_exp/。Lean の対応は Ising2D.Uflip_conj_pow・Uflip_conj_expPartialSum・Uflip_conj_matExp（B を U に固定した形）。",
+        "2026-12-06: Lean の具体版を本文どおり一般の正則な B について述べ直した（Ising2D.conjugation_commutes_with_matrix_exp_tensorPow。準備・Step 1〜3・結論が同じ順。Ising2D.Uflip_conj_matExp はその B → U）。本文は変えていない。",
       ],
     },
   },
@@ -7146,6 +7147,10 @@ V^{(+)}y
         " に住むのは、実数 ",
         math(String.raw`\gamma(\tilde\theta_\mu)`),
         " の和を実数の指数関数に入れ、",
+        math(String.raw`K_2 > 0`),
+        " と ",
+        ref("cosh_sinh_basic_properties"),
+        " の (3) による ",
         math(String.raw`2\sinh 2K_2 > 0`),
         " の実数冪を掛けた値だから）について、次が成り立つ。",
       ]),
@@ -7289,6 +7294,7 @@ V^{(+)}
         "2026-10-31: 章立ての組み直しで、V^{(+)} の固有値の章のゴールの式を一つの主張として立てた。既存の主張 constant_c_value_even_sector・eigenvalues_of_V_plus・max_eigenvalue_of_V_plus_simple を並べ、V̌'・X̌・ň_μ・Λ̌_ε の定義を代入するだけで、新しい証明は無い。",
         "2026-11-04: (3) の 5 行の鎖の名前だけの根拠（「eigenvalues_of_V_plus (2)：最大のものは全ての ε_μ = 1 を取ったとき」「Λ̌_ε の定義に ε_μ = 1 を代入」「1 − ½ = ½」「分配法則」）を、主張の二つの等号ごとの 2 本の鎖にした。Λ^{(1/2)}_{M_col} = Λ̌_max（max_eigenvalue_of_V_plus_simple (1) を右辺から左辺へ）= Λ̌_{(1,…,1)}（eigenvalues_of_V_plus (2) の Λ̌_max := Λ̌_{(1,…,1)}）と、Λ̌_{(1,…,1)} = Λ̌_max = (2 sinh 2K_2)^{M_col/2} exp(½Σγ(θ~_μ))（同じ置き方を右辺から左辺へ、eigenvalues_of_V_plus (2) の Λ̌_max の値）である。値の計算（ǧ(1,…,1) = ½Σγ）は eigenvalues_of_V_plus の証明が一ステップ一定理で済ませているので繰り返さない。この置き方は eigenvalues_of_V_plus の証明の中でしか書かれていなかったので、その主張 (2) に Λ̌_max := Λ̌_{(1,…,1)}、Λ̌_min := Λ̌_{(0,…,0)} を書き足した（内容は不変）。(4) の 2 行目の根拠も同じ置き方にした。Lean の Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum の (3) は同じ行の calc 二本で、値の行は Ising2D.checkBigLambda_max_eq。数値検証: sagemath/check/V_plus_eigenvalues_with_c_value_and_strict_maximum/check_goal_chain.sage。",
         "2026-11-04: (4) の後半の散文「集合 {Λ̌_ε} は有限集合で Λ̌_{(1,…,1)} を含み、他の元は小さいので最大元が存在して max = Λ̌_{(1,…,1)}」が最大値と max を定義せずに使っていたので、定義 def_maximum_value_of_real_family（族の最大値: ある i_0 で x_{i_0} = m、すべての i で x_i ≤ m）・主張 maximum_value_of_real_family_is_unique・記号の定義 def_max_of_real_family を 000_calculation_formulae_00_09.ts に足し、(4) の後半を、Λ̌_{(1,…,1)} が最大値の定義の (1)(2) を満たすこと（(2) は ε = (1,…,1) と ε ≠ (1,…,1) の場合分け。後者は前半の鎖）と、記号の定義で max_ε Λ̌_ε = Λ̌_{(1,…,1)} とする行に書き下した。主張の文にも、最大値と記号 max の定義を引く形で書いた（内容は不変）。有限性は使わないので外した。Lean の Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum に同じ内容の 6 つ目の連言（IsMaxValueOfRealFamily と maxOfRealFamily）を足した。",
+        "2026-12-06: 主張の文が 2 sinh 2K_2 > 0 を根拠なしに使っていたので、K_2 > 0 と cosh_sinh_basic_properties の (3)（x > 0 ならば sinh x > 0。x → 2K_2）による、と引用を足した（主張は不変）。",
       ],
     },
   },
