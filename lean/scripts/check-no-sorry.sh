@@ -652,6 +652,9 @@ targets=(
   "Ising2D.NecSuf.neg_matrix_add_self'"
   Ising2D.matrix_power_exponent_law
   Ising2D.matrix_power_exponent_law_of_necSuf
+  Ising2D.real_exp_series_converges
+  Ising2D.matrix_exp_series_converges
+  Ising2D.commuting_matrix_commutes_with_exp
   "Ising2D.NecSuf.power_exponent_law'"
   "Ising2D.NecSuf.matrixExp_neg_mul_matrixExp'"
   Ising2D.matrixExp_neg_mul_matrixExp_of_necSuf

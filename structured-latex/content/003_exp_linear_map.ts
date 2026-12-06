@@ -15,6 +15,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 1 },
     title: { text: "非負実数の指数級数の収束" },
     labels: ["real_exp_series_converges"],
+    lean: ["Ising2D.real_exp_series_converges"],
     statement: [
       paragraph([
         math(String.raw`a \in \mathbb{R}_{\ge 0}`),
@@ -191,6 +192,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 1 },
     title: { text: "行列の exp 級数はノルム収束する" },
     labels: ["matrix_exp_series_converges"],
+    lean: ["Ising2D.matrix_exp_series_converges"],
     statement: [
       paragraph(["行列積は ", ref("mat_mult"), "、実数係数を複素数として使うときの包含は ", ref("inclusion_rr_to_cc"), " による。"]),
       paragraph([
@@ -1293,6 +1295,7 @@ A^{p+(q+1)}
     kind: "claim",
     title: { text: "可換な行列は exp とも可換" },
     labels: ["commuting_matrix_commutes_with_exp"],
+    lean: ["Ising2D.commuting_matrix_commutes_with_exp", "Ising2D.commuting_matrix_commutes_with_pow", "Ising2D.commuting_matrix_commutes_with_exp_partial_sum"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),

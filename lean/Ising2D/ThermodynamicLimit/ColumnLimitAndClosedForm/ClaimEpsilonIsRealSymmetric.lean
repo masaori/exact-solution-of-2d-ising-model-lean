@@ -25,6 +25,10 @@
 置換行列としての性質はこの成分表示から直接示す。これは人手 `trace_of_epsilon_V_plus` の証明 Step 3 の (b)
 （`ε` は各基底ベクトルを別の基底ベクトルへ写す置換行列）であり、`M = 0` の `ε_ℝx^{(+)} = x^{(+)}`
 （`epsilonR_zero_mulVec_evenUnit`）が使う。
+ただし基底ベクトルへの作用 `εf_I = f_{π(I)}`（`epsilon_mulVec_basisVec`）は、人手 `trace_of_epsilon_V_plus` の Step 3 (b) の
+理由のとおり、`ε = σ_1^x ⋯ σ_{M_col}^x`（`def_global_spin_flip_matrix`）の各因子 `σ_m^x` が第 `m` 成分だけを入れ替えること
+（`sigmaX_mulVec_basisVec`）を接頭積について積み上げて示す（`sigmaXPrefixProduct_mulVec_basisVec`）。成分表示 `epsilon_apply` は
+クロネッカー積の表示 `global_spin_flip_kronecker_form` を経るが、Step 3 (b) はそれを引かないからである。
 
 `flipConf`・`epsilon_apply`・`epsilonR` とその置換行列としての性質は、もと
 `RoutesNotAdopted/MinusSector/ClaimEpsilonIsSignFlipPermutation.lean`（章 019 ごとノートへ退避）にあった。
@@ -172,20 +176,70 @@ theorem epsilonR_mul_self : epsilonR M * epsilonR M = 1 := by
   · intro h
     exact absurd (Finset.mem_univ _) h
 
-/-- **人手証明 (1) `ε e_k = e_{π(k)}`**（`def_config_basis_iso` の標準基底 `f_I` で述べた版）。 -/
-theorem epsilon_mulVec_basisVec (I : Conf M) :
-    epsilon M *ᵥ basisVec I = basisVec (flipConf I) := by
+/-- `σ_m^x f_I = f_{I'}`（`I'` は `I` の第 `m` 成分だけを入れ替えた多重添字）。人手 `trace_of_epsilon_V_plus` の
+Step 3 (b) の理由「`kronecker_product_rule` より `σ_m^x` は第 `m` 因子にだけ `σ^x` を作用させ、`σ^xe_1 = e_2`、
+`σ^xe_2 = e_1` なので `σ_m^xf_I` は第 `m` 成分だけを入れ替える」の一段。`σ_m^x` は `def_site_pauli_matrices` の
+クロネッカー積で、成分は `def_kronecker` の因子ごとの積（`siteProd_apply`）である。 -/
+theorem sigmaX_mulVec_basisVec (m : Fin M) (I : Conf M) :
+    sigmaX m *ᵥ basisVec I = basisVec (Function.update I m (flipIdx (I m))) := by
   funext l
   rw [Matrix.mulVec, dotProduct, basisVec, Finset.sum_eq_single I]
-  · rw [Pi.single_eq_same, mul_one, epsilon_apply, basisVec]
-    by_cases h : l = flipConf I
-    · rw [if_pos (by rw [h, flipConf_involutive]), h, Pi.single_eq_same]
-    · rw [if_neg (fun hc => h (by rw [hc, flipConf_involutive])),
-        Pi.single_eq_of_ne h]
+  · rw [Pi.single_eq_same, mul_one, sigmaX, siteOp_apply, siteProd_apply, basisVec, Pi.single_apply]
+    -- 因子ごとに: 第 `m` 因子は `σ^x`（`e_1 ↦ e_2`、`e_2 ↦ e_1`）、ほかの因子は `I`
+    have hf : ∀ i : Fin M, Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) m pauliX i (l i) (I i)
+        = if l i = Function.update I m (flipIdx (I m)) i then 1 else 0 := by
+      intro i
+      by_cases him : i = m
+      · subst him
+        rw [Function.update_self, Function.update_self, pauliX_apply_eq_ite]
+        generalize l i = a
+        generalize I i = b
+        fin_cases a <;> fin_cases b <;> rfl
+      · rw [Function.update_of_ne him, Function.update_of_ne him, Pi.one_apply, Matrix.one_apply]
+    rw [Finset.prod_congr rfl fun i _ => hf i, Finset.prod_boole]
+    simp only [Finset.mem_univ, true_implies, funext_iff]
   · intro j _ hj
     rw [Pi.single_eq_of_ne hj, mul_zero]
   · intro h
     exact absurd (Finset.mem_univ _) h
+
+/-- 多重添字 `I` の第 `1, …, k` 成分（Lean の添字 `0, …, k − 1`）だけを入れ替えたもの。 -/
+def flipBelow (k : ℕ) (I : Conf M) : Conf M := fun m => if (m : ℕ) < k then flipIdx (I m) else I m
+
+/-- `ε` の定義の接頭積 `P_k := σ_1^x ⋯ σ_k^x`（`def_global_spin_flip_matrix`。Lean の `sigmaXPrefixProduct M k`）について
+`P_kf_I = f_{I'}`（`I'` は第 `1, …, k` 成分を入れ替えたもの）。`k` についての帰納法で、各段は `sigmaX_mulVec_basisVec`。 -/
+theorem sigmaXPrefixProduct_mulVec_basisVec :
+    ∀ (k : ℕ), k ≤ M → ∀ I : Conf M, sigmaXPrefixProduct M k *ᵥ basisVec I = basisVec (flipBelow k I)
+  | 0, _, I => by
+    rw [sigmaXPrefixProduct, Matrix.one_mulVec]
+    exact congrArg basisVec (funext fun m => by simp [flipBelow])
+  | k + 1, hk, I => by
+    have hkM : k < M := by omega
+    rw [sigmaXPrefixProduct, dif_pos hkM, ← Matrix.mulVec_mulVec, sigmaX_mulVec_basisVec,
+      sigmaXPrefixProduct_mulVec_basisVec k (by omega)]
+    congr 1
+    funext m
+    simp only [flipBelow, Function.update_apply]
+    rcases lt_trichotomy (m : ℕ) k with h | h | h
+    · have hne : m ≠ ⟨k, hkM⟩ := fun hc => by rw [hc] at h; exact lt_irrefl _ h
+      rw [if_pos h, if_neg hne, if_pos (by omega)]
+    · have heq : m = ⟨k, hkM⟩ := Fin.ext h
+      rw [if_neg (by omega), if_pos heq, if_pos (by omega), heq]
+    · have hne : m ≠ ⟨k, hkM⟩ := fun hc => by rw [hc] at h; exact lt_irrefl _ h
+      rw [if_neg (by omega), if_neg hne, if_neg (by omega)]
+
+/-- **人手証明 (1) `ε e_k = e_{π(k)}`**（`def_config_basis_iso` の標準基底 `f_I` で述べた版）。
+人手 `trace_of_epsilon_V_plus` の Step 3 (b) の理由のとおり、`ε = σ_1^x ⋯ σ_{M_col}^x`（`def_global_spin_flip_matrix`）の
+各因子が一つずつ成分を入れ替える（`sigmaXPrefixProduct_mulVec_basisVec`）ことから、すべての成分が入れ替わる。 -/
+theorem epsilon_mulVec_basisVec (I : Conf M) :
+    epsilon M *ᵥ basisVec I = basisVec (flipConf I) :=
+  calc epsilon M *ᵥ basisVec I
+      = sigmaXPrefixProduct M M *ᵥ basisVec I := rfl          -- `def_global_spin_flip_matrix`
+    _ = basisVec (flipBelow M I) := sigmaXPrefixProduct_mulVec_basisVec M le_rfl I
+    _ = basisVec (flipConf I) := by
+        congr 1
+        funext m
+        simp [flipBelow, flipConf, m.isLt]
 
 /-! ## `ε^⊤ = ε` -/
 

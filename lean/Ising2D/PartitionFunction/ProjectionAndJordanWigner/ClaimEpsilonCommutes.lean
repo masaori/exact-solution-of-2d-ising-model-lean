@@ -19,8 +19,8 @@
   `epsilon_commute_V1PauliForm` と、人手の `V_2`, `V_1`（`def_transfer_matrix`）についての
   `epsilon_commute_V2` / `epsilon_commute_V1`。人手の鎖の第 1 行・最終行で
   `second_transfer_matrix_pauli_form` / `first_transfer_matrix_pauli_form` を引く段が、
-  後者の証明の書き換えにあたる。人手は「可換なら冪とも可換 → 部分和とも可換 → 極限との交換」と
-  3 段で書いているが、Lean ではこれが `Commute.exp_right`（mathlib）1 本にあたる。
+  後者の証明の書き換えにあたる。「可換なら `exp` とも可換」は本文 `commuting_matrix_commutes_with_exp` の具体版
+  （`MathematicalTools/MatrixExponentialAndCommutators/ClaimCommutingMatrixCommutesWithExp.lean`）を引く。
   `epsilon_commute_V2H2Form` は `V2H2Form`（`V2_exponential_representation` の右辺の式）についての版。
 * Step 4（`V_1^{(+)}` と `(V_1^{(+)})^{1/2}`）→ `epsilon_commute_H1plus` から
   `epsilon_commute_V1plus` / `epsilon_commute_V1plusHalf`。
@@ -50,6 +50,7 @@ import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSecondTransfe
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZY
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimTensorCommutationFromAllSites
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimCommutingMatrixCommutesWithExp
 
 namespace Ising2D
 
@@ -185,13 +186,15 @@ theorem epsilon_commute_sum_sigmaX (M : ℕ) :
 
 /-- 人手 Step 3 の `ε exp(K_1 D) = exp(K_1 D) ε`（右辺の式 `V1PauliForm` について）。 -/
 theorem epsilon_commute_V1PauliForm (K1 : ℂ) : Commute (epsilon M) (V1PauliForm M K1) :=
-  ((epsilon_commute_sum_sigmaZ_sigmaZ M).smul_right K1).exp_right  -- `exp(K_1D)` の `D` と `ε` の可換（`epsilon_commutes_with_bond_sum`）を `K_1` 倍して指数へ
+  commuting_matrix_commutes_with_exp                        -- `commuting_matrix_commutes_with_exp`（`A → ε`、`B → K_1D`）
+    ((epsilon_commute_sum_sigmaZ_sigmaZ M).smul_right K1)   -- `epsilon_commutes_with_bond_sum` を `K_1` 倍（`commuting_with_scalar_multiple`）
 
 /-- 人手 Step 2 の `ε (2s_2)^{M/2}exp(R) = (2s_2)^{M/2}exp(R) ε`（右辺の式 `V2PauliForm` について）。 -/
 theorem epsilon_commute_V2PauliForm (s2 : ℝ) (K2star : ℂ) :
     Commute (epsilon M) (V2PauliForm M s2 K2star) := by
   rw [V2PauliForm]
-  exact (((epsilon_commute_sum_sigmaX M).smul_right K2star).exp_right).smul_right _
+  exact (commuting_matrix_commutes_with_exp                 -- `commuting_matrix_commutes_with_exp`（`A → ε`、`B → K_2^*∑σ^x`）
+    ((epsilon_commute_sum_sigmaX M).smul_right K2star)).smul_right _
 
 /-- 同上を `V2H2Form`（`V2_exponential_representation` の右辺の式）について述べた版。 -/
 theorem epsilon_commute_V2H2Form (s2 : ℝ) (K2star : ℂ) :
@@ -239,13 +242,13 @@ theorem epsilon_commute_H1plus : Commute (epsilon M) (H1plus M) := by
 /-- **人手 Step 4: `ε V_1^{(+)} = V_1^{(+)} ε`**（`V1_plus_exponential_representation` で
 `V_1^{(+)} = exp(iK_1H_1^{(+)})` と書いてから、Step 2 と同じ「可換なら `exp` とも可換」）。 -/
 theorem epsilon_commute_V1plus (K1 : ℂ) : Commute (epsilon M) (V1plus M K1) := by
-  rw [V1plus_exponential_representation, matExp]
-  exact (epsilon_commute_H1plus.smul_right _).exp_right
+  rw [V1plus_exponential_representation]
+  exact commuting_matrix_commutes_with_exp (epsilon_commute_H1plus.smul_right _)  -- `commuting_matrix_commutes_with_exp`
 
 /-- **人手 Step 4: `ε (V_1^{(+)})^{1/2} = (V_1^{(+)})^{1/2} ε`**（`def_V1_plus_square_root`）。 -/
 theorem epsilon_commute_V1plusHalf (K1 : ℂ) : Commute (epsilon M) (V1plusHalf M K1) := by
-  rw [V1plusHalf, matExp]
-  exact (epsilon_commute_H1plus.smul_right _).exp_right
+  rw [V1plusHalf]
+  exact commuting_matrix_commutes_with_exp (epsilon_commute_H1plus.smul_right _)  -- `commuting_matrix_commutes_with_exp`
 
 /-! ## 射影子との可換性 -/
 
