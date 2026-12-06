@@ -40,7 +40,8 @@
 `M_col ≤ 1` の場合を埋めるために `S1plus_isHermitian` / `S1plus_transpose` が使う）と、補助
 `S2_isHermitian_by_anticommutation`・`H2_transpose`（整数運動量の経路の形式化の記録 `Vmat_posDef` と、人手の主張の範囲外の `M_col = 0` の場合を埋めるために
 `S2_isHermitian` / `S2_transpose` が使う）である。
-この別の論法の `conjTranspose_Y_mul_Z`・`conjTranspose_Z_mul_Y` は、積の共役転置を導出 `conjTranspose_mul_tensorPow_of_necSuf` で受ける。
+この別の論法の `conjTranspose_Y_mul_Z`・`conjTranspose_Z_mul_Y` は、積の共役転置を mathlib の `Matrix.conjTranspose_mul` で受ける
+（転置の側の `transpose_Y_mul_Z`・`transpose_Z_mul_Y` が `Matrix.transpose_mul` で受けるのと同じ扱い）。
 具体版 `conjTranspose_mul_tensorPow`（`star_preserves_norm_and_limits` (1)）で受けると、人手 `iH_is_real_symmetric` が引かない
 `star_preserves_norm_and_limits` を Lean が使うことになるためである。`Z_j^*` の鎖（人手 `check_number_operator_is_hermitian` が
 `star_preserves_norm_and_limits` を引く）は具体版で受ける。
@@ -51,9 +52,9 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfPositiveDefiniteIsPositive
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerTranspose
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowStarOfProductAndLinearCombination
-import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimStarPreservesNormAndLimitsFromNecSuf
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimExpOfHermitianIsHermitian
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealMultipleOfHermitianIsHermitian
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimConjugateTransposeOfPauliMatrices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifferenceStarForm
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
@@ -244,10 +245,9 @@ theorem commute_xString_of_commute_sigmaX (A : TensorPow M) :
     ∀ r : ℕ, ∀ hr : r ≤ M, (∀ i : ℕ, ∀ hi : i < r, A * sigmaX ⟨i, by omega⟩ = sigmaX ⟨i, by omega⟩ * A) →
       A * xString M r = xString M r * A
   | 0, _, _ => by
-    rw [xString_zero, mul_identity_matrix_tensorPow_of_necSuf, identity_matrix_mul_tensorPow_of_necSuf]
-    -- `AI = A = IA`。Lean は空の積 `P_0` を `I` と置くが、本文は空の積を定義せず `Z_1 = σ_1^z` から始めるので、
-    -- この段は本文に無い Lean だけの段である。具体版の単位律を引くと本文が引かない主張を使うことになるので、導出のままにしてある
-    -- （状態台帳の分離の行「TensorPow 上の行列の基本恒等式」の備考）。
+    rw [xString_zero, mul_identity_matrix_tensorPow, identity_matrix_mul_tensorPow]
+    -- `AI = A = IA`（`identity_matrix_is_right_unit_of_mat_mult`・`identity_matrix_is_left_unit_of_mat_mult`）。
+    -- Lean は空の積 `P_0` を `I` と置くが、本文は空の積を定義せず `Z_1 = σ_1^z` から始めるので、この段は本文に無い Lean だけの段である。
   | r + 1, h, hc =>
     calc A * xString M (r + 1)
         = A * (xString M r * sigmaX ⟨r, h⟩) := by rw [xString_succ r h]   -- `P_{r+1} = P_rσ_{r+1}^x`
@@ -328,7 +328,7 @@ theorem Y_conjTranspose (m : Fin M) : (Y m)ᴴ = Y m :=
 
 /-- `(Y_m Z_n)^* = -(Y_m Z_n)`（`[Z,Y]_+ = 0` による）。 -/
 theorem conjTranspose_Y_mul_Z (m n : Fin M) : (Y m * Z n)ᴴ = -(Y m * Z n) := by
-  rw [conjTranspose_mul_tensorPow_of_necSuf, Z_conjTranspose, Y_conjTranspose]
+  rw [Matrix.conjTranspose_mul, Z_conjTranspose, Y_conjTranspose]
   have h := anticomm_Z_Y n m
   rw [acomm] at h
   linear_combination (norm := noncomm_ring) h
@@ -341,7 +341,7 @@ theorem transpose_Y_mul_Z (m n : Fin M) : (Y m * Z n)ᵀ = Y m * Z n := by
   linear_combination (norm := noncomm_ring) -h
 
 theorem conjTranspose_Z_mul_Y (m : Fin M) : (Z m * Y m)ᴴ = -(Z m * Y m) := by
-  rw [conjTranspose_mul_tensorPow_of_necSuf, Z_conjTranspose, Y_conjTranspose]
+  rw [Matrix.conjTranspose_mul, Z_conjTranspose, Y_conjTranspose]
   have h := anticomm_Z_Y m m
   rw [acomm] at h
   linear_combination (norm := noncomm_ring) h

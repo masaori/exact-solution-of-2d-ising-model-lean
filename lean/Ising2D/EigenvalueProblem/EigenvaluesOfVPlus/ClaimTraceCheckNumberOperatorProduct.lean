@@ -37,7 +37,8 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.NecSuf.FiniteProductLeft
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimOnePlusOneIsTwoInCC
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteProductsOfCommutingMatricesFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteProductsOfCommutingMatrices
+import Ising2D.NecSuf.PairedFermion
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
@@ -341,9 +342,16 @@ theorem trace_projFactor_finProdLeft (T : Finset (CheckIdx M)) :
       simpa [CheckIdx.card] using Fintype.card_le_of_injective μ hμ   -- `k ≤ M_col`
     have hIH := trace_projFactor_finProdLeft T r (fun j => μ (Fin.castSucc j))
       (hμ.comp (Fin.castSucc_injective _))                            -- 帰納法の仮定（`k → k - 1`）
+    -- `NecSuf.finProdLeft` と具体版 `finiteMatrixProduct` は同じ漸化式（`def_finite_product_of_matrices`）で定まるので等しい
+    have hprod : ∀ (s : ℕ) (A : Fin (s + 1) → TensorPow M), NecSuf.finProdLeft s A = finiteMatrixProduct s A := by
+      intro s
+      induction s with
+      | zero => intro A; rw [NecSuf.finProdLeft_zero, finiteMatrixProduct_zero]
+      | succ s ih => intro A; rw [NecSuf.finProdLeft_succ, finiteMatrixProduct_succ, ih]
     have hP : F.ann (μ (Fin.last (r + 1))) * NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (μ (Fin.castSucc j)))
-        = NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (μ (Fin.castSucc j))) * F.ann (μ (Fin.last (r + 1))) :=
-      commute_finProdLeft_tensorPow r _ _ (fun j =>
+        = NecSuf.finProdLeft r (fun j => NecSuf.projFactor F.nOp T (μ (Fin.castSucc j))) * F.ann (μ (Fin.last (r + 1))) := by
+      rw [hprod]
+      exact matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow r _ _ (fun j =>
         F.ann_mul_projFactor_prep2 T (fun h => (Fin.castSucc_lt_last j).ne' (hμ h)))
                                                                 -- 準備 2: `matrix_commuting_with_each_factor_commutes_with_finite_product`（`r → k - 1`）
     calc (NecSuf.finProdLeft (r + 1) (fun j => NecSuf.projFactor F.nOp T (μ j))).trace
