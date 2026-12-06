@@ -17,6 +17,9 @@ import Ising2D.NecSuf.SignAfterReplacingComponents
 import Ising2D.NecSuf.FactorsActingAsScalarsOnProjection
 import Ising2D.NecSuf.ParityFormFromSignsOnProjections
 import Ising2D.NecSuf.ParityFermion
+import Ising2D.NecSuf.BinaryWordSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatricesFromNecSuf
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWordsFromNecSuf
 
 namespace Ising2D
 
@@ -27,6 +30,20 @@ variable {M : ℕ}
 namespace CheckFermi
 
 variable (F : CheckFermi M)
+
+/-- 具体版の `Qproj`（有限積 `finiteMatrixProduct`）を、必要十分版の左から掛ける積 `NecSuf.finProdLeft` で書いたもの
+（`finiteMatrixProduct_eq_finProdLeft`）。 -/
+theorem Qproj_eq_finProdLeft_defFactor {r : ℕ} (F : CheckFermi (r + 1)) (T : Finset (Fin (r + 1))) :
+    F.Qproj T = NecSuf.finProdLeft r (fun ν => F.defFactor T ν) := by
+  rw [Qproj_succ, finiteMatrixProduct_eq_finProdLeft]
+
+/-- 具体版の一つの添字を除いた積 `finiteMatrixProductOmitting_tensorPow` は、必要十分版 `NecSuf.finProdLeftOmitting` の
+`R := Mat(2^M, ℂ)` の場合である。 -/
+theorem finiteMatrixProductOmitting_tensorPow_eq_finProdLeftOmitting {r : ℕ} (μ : Fin (r + 2))
+    (A : Fin (r + 2) → TensorPow M) :
+    finiteMatrixProductOmitting_tensorPow r μ A = NecSuf.finProdLeftOmitting r μ A := by
+  rw [finiteMatrixProductOmitting_def_tensorPow, finiteMatrixProduct_eq_finProdLeft]
+  rfl
 
 theorem nOp_mulVec_generator_eq_zero_of_necSuf {T : Finset (Fin M)} {μ : Fin M} (hμ : μ ∉ T)
     {q : Conf M → ℂ} (hqfix : F.Qproj T *ᵥ q = q) : F.nOp μ *ᵥ q = 0 :=
@@ -62,19 +79,22 @@ theorem defFactor_mulVec_generator_of_notMem_of_necSuf {T : Finset (Fin M)} {μ 
 
 theorem omittingDefFactor_mulVec_generator_of_necSuf {r : ℕ} (F : CheckFermi (r + 2)) {T : Finset (Fin (r + 2))}
     {μ : Fin (r + 2)} {q : Conf (r + 2) → ℂ} (hA : F.defFactor T μ *ᵥ q = q)
-    (hqfix : F.Qproj T *ᵥ q = q) : NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ q = q :=
-  NecSuf.finProdLeftOmitting_mulVec_eq_of_fixed r μ (F.defFactor T)
+    (hqfix : F.Qproj T *ᵥ q = q) : finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) *ᵥ q = q := by
+  rw [finiteMatrixProductOmitting_tensorPow_eq_finProdLeftOmitting]
+  exact NecSuf.finProdLeftOmitting_mulVec_eq_of_fixed r μ (F.defFactor T)
     (fun j _ => F.defFactor_mul_defFactor T μ j) hA (by rw [← Qproj_eq_finProdLeft_defFactor F T]; exact hqfix)
 
 theorem Qproj_insert_mulVec_cre_mulVec_generator_of_necSuf {r : ℕ} (F : CheckFermi (r + 2))
     {T : Finset (Fin (r + 2))} {μ : Fin (r + 2)} {q : Conf (r + 2) → ℂ}
-    (hP : NecSuf.finProdLeftOmitting r μ (F.defFactor T) *ᵥ q = q) :
+    (hP : finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T) *ᵥ q = q) :
     F.Qproj (insert μ T) *ᵥ (F.cre μ *ᵥ q) = F.cre μ *ᵥ q := by
+  have hcP := F.cre_mul_omittingDefFactor T μ
+  rw [finiteMatrixProductOmitting_tensorPow_eq_finProdLeftOmitting] at hP hcP
   rw [Qproj_eq_finProdLeft_defFactor F (insert μ T)]
   exact NecSuf.finProdLeft_mulVec_cre_mulVec_eq_of_omitting_mulVec_eq r μ (F.defFactor (insert μ T))
     (F.defFactor T) (fun j _ => F.defFactor_mul_defFactor (insert μ T) μ j)
     (fun j => F.defFactor_insert_of_ne T (Fin.succAbove_ne μ j))
-    (F.defFactor_of_mem (Finset.mem_insert_self μ T)) (F.nOp_mul_cre μ) (F.cre_mul_omittingDefFactor T μ) hP
+    (F.defFactor_of_mem (Finset.mem_insert_self μ T)) (F.nOp_mul_cre μ) hcP hP
 
 /-- `epsilon_mulVec_generator_eq_eta_smul` を `NecSuf.mulVec_eq_smul_of_fixed_of_mul_eq_smul` の特殊化として。 -/
 theorem epsilon_mulVec_generator_eq_eta_smul_of_necSuf {T : Finset (Fin M)} {q : Conf M → ℂ}
@@ -145,8 +165,9 @@ theorem parityFactor_mul_Qproj_of_notMem_of_necSuf {μ : Fin M} {T : Finset (Fin
 theorem finProdLeft_mul_Qproj_of_necSuf (T : Finset (Fin M)) (r : ℕ) (A : Fin (r + 1) → TensorPow M)
     (e : Fin (r + 1) → Fin 2) (h1 : ∀ j, e j = 1 → A j * F.Qproj T = (-1 : ℂ) • F.Qproj T)
     (h0 : ∀ j, e j = 0 → A j * F.Qproj T = F.Qproj T) :
-    NecSuf.finProdLeft r A * F.Qproj T = (-1 : ℂ) ^ (finsetOfWord e).card • F.Qproj T :=
-  NecSuf.finProdLeft_mul_eq_pow_smul' (F.Qproj T) (-1 : ℂ) r A e h1 h0
+    finiteMatrixProduct r A * F.Qproj T = (-1 : ℂ) ^ (finsetOfWord e).card • F.Qproj T := by
+  rw [finiteMatrixProduct_eq_finProdLeft]
+  exact NecSuf.finProdLeft_mul_eq_pow_smul' (F.Qproj T) (-1 : ℂ) r A e h1 h0
 
 /-- `neg_one_pow_mul_self` を必要十分版 `NecSuf.neg_one_pow_mul_self'` の特殊化として。 -/
 theorem neg_one_pow_mul_self_of_necSuf (k : ℕ) : (-1 : ℂ) ^ k * (-1 : ℂ) ^ k = 1 :=
@@ -164,9 +185,10 @@ theorem epsilon_mul_Qproj_eq_smul_parityProd_mul_of_necSuf (T : Finset (Fin M)) 
 /-- `epsilon_eq_parityProd_succ` を必要十分版 `NecSuf.eq_smul_of_mul_eq_smul_mul'` の特殊化として
 （各 `ε` の仮定は 7 行の鎖の特殊化 `epsilon_mul_Qproj_eq_smul_parityProd_mul_of_necSuf`）。 -/
 theorem epsilon_eq_parityProd_succ_of_necSuf {r : ℕ} (F : CheckFermi (r + 1)) :
-    epsilon (r + 1) = (F.eta Finset.univ * (-1 : ℂ) ^ (r + 1)) • NecSuf.finProdLeft r F.parityFactor :=
+    epsilon (r + 1) = (F.eta Finset.univ * (-1 : ℂ) ^ (r + 1)) • finiteMatrixProduct r F.parityFactor :=
   NecSuf.eq_smul_of_mul_eq_smul_mul' r (epsilon (r + 1)) F.parityProd _ (fun ε => F.Qproj (finsetOfWord ε))
-    (binWordSum_Qproj F) (fun ε => F.epsilon_mul_Qproj_eq_smul_parityProd_mul_of_necSuf (finsetOfWord ε))
+    ((Ising2D.binaryWordMatrixSum_tensorPow_eq_binWordSum r _).symm.trans (binWordSum_Qproj F))
+    (fun ε => F.epsilon_mul_Qproj_eq_smul_parityProd_mul_of_necSuf (finsetOfWord ε))
 
 end CheckFermi
 

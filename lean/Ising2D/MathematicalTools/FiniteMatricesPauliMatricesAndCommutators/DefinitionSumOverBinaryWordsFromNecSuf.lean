@@ -7,9 +7,11 @@
 人手のラベルは `def_sum_over_binary_words`・`sum_over_binary_words_distributes_in_left_factor`・`sum_over_binary_words_distributes_in_right_factor`・
 `sum_over_binary_words_with_one_nonzero_term`（`NecSuf.binWordSum_eq_of_eq_zero`、`α := Mat(m,n,ℂ)`）。
 
-`TensorPow M`（添字 `Conf M`）の系も同じ必要十分版の特殊化として置く。`TensorPow M` の `{0,1}^r` の上の和は `NecSuf.binWordSum` である。
+`TensorPow M`（添字 `Conf M`）の系も同じ必要十分版の特殊化として置く。`TensorPow M` の `{0,1}^r` の上の和の具体版 `binaryWordMatrixSum_tensorPow` が
+`NecSuf.binWordSum` の特殊化であることは `binaryWordMatrixSum_tensorPow_eq_binWordSum` が述べる。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWords
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowExpansionOfFiniteProductOfTwoTermSums
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSumFromNecSuf
 import Ising2D.NecSuf.BinaryWordSum
 
@@ -21,6 +23,14 @@ theorem binaryWordMatrixSum_eq_binWordSum {m n : ℕ} :
   | 0, _ => rfl
   | r + 1, B => by
     rw [binaryWordMatrixSum_succ, NecSuf.binWordSum_succ, binaryWordMatrixSum_eq_binWordSum r]
+
+/-- 具体版の和の `Mat(2^M, ℂ)` の場合 `binaryWordMatrixSum_tensorPow`（`ClaimTensorPowExpansionOfFiniteProductOfTwoTermSums.lean`）は、
+必要十分版 `NecSuf.binWordSum` の `α := Mat(2^M, ℂ)` の場合である（2 つの節が一致する）。 -/
+theorem binaryWordMatrixSum_tensorPow_eq_binWordSum {M : ℕ} :
+    ∀ (r : ℕ) (B : (Fin (r + 1) → Fin 2) → TensorPow M), binaryWordMatrixSum_tensorPow r B = NecSuf.binWordSum r B
+  | 0, _ => rfl
+  | r + 1, B => by
+    rw [binaryWordMatrixSum_succ_tensorPow, NecSuf.binWordSum_succ, binaryWordMatrixSum_tensorPow_eq_binWordSum r]
 
 /-- 具体版の複素数の和 `binaryWordComplexSum` は、必要十分版 `NecSuf.binWordSum` の `α := ℂ` の場合である（2 つの節が一致する）。 -/
 theorem binaryWordComplexSum_eq_binWordSum :

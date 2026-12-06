@@ -62,9 +62,6 @@ Ising2D.CheckFermiSetup.commute_nOp_Qproj
 Ising2D.CheckFermiSetup.finrank_range_Qproj
 Ising2D.CheckFermiSetup.gval_eq_sum_fin
 Ising2D.CheckFermiSetup.gval_neg
-Ising2D.CheckFermiSetup.nOpProd
-Ising2D.CheckFermiSetup.nOpProd_empty
-Ising2D.CheckFermiSetup.nOpProd_eq
 Ising2D.CheckFermiSetup.nOp_eq
 Ising2D.CheckFermiSetup.nOp_mul_Qproj
 Ising2D.CheckFermiSetup.nOp_mul_Qproj_step3

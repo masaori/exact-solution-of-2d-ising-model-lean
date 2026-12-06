@@ -63,7 +63,7 @@
 | `isCompl_range_ker_of_idempotent` | `Q^2 = Q ⇒ ℂ^n = im Q ⊕ ker Q`（上の鎖から組み立てる） | 同 Step 1 |
 | `idempotent_mulVec_of_eq_mulVec`（4 行）/ `idempotentAdaptedBasis`・`idempotentAdaptedBasis_mem_range`・`idempotentAdaptedBasis_mem_ker` / `idempotentDiag` / `idempotent_mul_columns_eq`（11 行） | `v = Qx ⇒ Qv = v`、基底 `v_1,…,v_n`、`D`、`QP = PD` | 同 Step 2 |
 | `exists_inverse_of_basis_columns` / `trace_similarity_invariant_of_columns`（5 行） | `P'P = PP' = I` なる `P'`、行と列の添字の型が違う `P` での (4) | 同 Step 3、`trace_basic_properties` (4) |
-| `trace_one_tensorPow` | `tr(I) = 2^M` | `trace_of_number_operator_product` の `k=0` |
+| `trace_one_tensorPow`（`RoutesNotAdopted/IntegerMomentum/ClaimJointEigenspaceDecomposition.lean`） | `tr(I) = 2^M` | `trace_of_number_operator_product` の `k=0` |
 | `tensorPow_two_torsion_free` | `x+x=0 → x=0`（`Mat(2^M,ℂ)`。定義は本文の `EigenvalueProblem/EigenvaluesOfVPlus/DefinitionCheckNumberOperator.lean` にあり、ここから使う） | `number_operator_idempotent` (1) の「`2≠0`」 |
 | `FermiSetup`（`DefinitionNumberOperator.lean`） | 原文 `def_number_operator` の設定（`𝓘`, 分枝 `t`） | `def_number_operator` |
 | `FermiSetup.nOp` | `n_μ = ψ_μ^† ψ_{-μ}` | `def_number_operator` |

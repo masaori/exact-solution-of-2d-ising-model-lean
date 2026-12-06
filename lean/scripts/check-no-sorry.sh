@@ -744,6 +744,7 @@ targets=(
   Ising2D.trace_add_tensorPow
   Ising2D.trace_smul_tensorPow
   Ising2D.trace_binWordSum_tensorPow
+  Ising2D.trace_binaryWordMatrixSum_tensorPow
   Ising2D.conjugateBilinearValue
   Ising2D.dotProduct_mulVec_eq_conjugateBilinearValue
   Ising2D.IsPositiveDefiniteTensorPow
@@ -1984,6 +1985,7 @@ targets=(
   Ising2D.binWordSum_mul_colVec
   Ising2D.mul_binaryWordMatrixSum
   Ising2D.mul_binaryWordMatrixSum_of_necSuf
+  Ising2D.mul_binaryWordMatrixSum_tensorPow
   Ising2D.mul_binWordSum_tensorPow
   Ising2D.mul_binWordSum_colVec
   Ising2D.binaryWord_one_eq_one_or_zero
@@ -2786,9 +2788,9 @@ targets=(
   Ising2D.CheckFermi.neg_one_pow_mul_self
   Ising2D.CheckFermi.epsilon_mul_Qproj_eq_smul_parityProd_mul
   Ising2D.CheckFermi.finsetOfWord
-  Ising2D.CheckFermi.finsetOfWord_bijective
-  Ising2D.CheckFermi.sum_Qproj_eq_binWordSum
   Ising2D.CheckFermi.binWordSum_Qproj
+  Ising2D.binaryWordMatrixSum_tensorPow_eq_binWordSum
+  Ising2D.CheckFermi.finiteMatrixProductOmitting_tensorPow_eq_finProdLeftOmitting
   Ising2D.CheckFermi.epsilon_eq_parityProd_succ
   Ising2D.CheckFermi.neg_one_pow_mul_self_of_necSuf
   Ising2D.CheckFermi.epsilon_mul_Qproj_eq_smul_parityProd_mul_of_necSuf
@@ -2929,8 +2931,9 @@ targets=(
   Ising2D.CheckFermiSetup.commute_cre_nOp_of_necSuf
   Ising2D.CheckFermiSetup.commute_ann_nOp_of_necSuf
   Ising2D.CheckFermiSetup.nOp_mul_nOp_of_ne_of_necSuf
-  Ising2D.CheckFermiSetup.trace_nOpProd
-  Ising2D.CheckFermiSetup.trace_projFactorProd
+  Ising2D.CheckFermiSetup.projFactor
+  Ising2D.CheckFermiSetup.projFactor_of_mem
+  Ising2D.CheckFermiSetup.projFactor_of_notMem
   Ising2D.CheckFermiSetup.trace_identity_base_case
   Ising2D.CheckFermiSetup.ann_mul_identity_prep2
   Ising2D.CheckFermiSetup.ann_mul_projFactor_prep2
@@ -2939,9 +2942,14 @@ targets=(
   Ising2D.CheckFermiSetup.trace_mul_nOp_eq_half
   Ising2D.CheckFermiSetup.trace_mul_projFactor_eq_half
   Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft
-  Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft_of_necSuf
+  Ising2D.CheckFermiSetup.trace_nOpProd
   Ising2D.CheckFermiSetup.trace_nOp
   Ising2D.CheckFermiSetup.trace_nOpProd_univ
+  Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft_of_necSuf
+  Ising2D.CheckFermiSetup.projFactor_eq_of_necSuf
+  Ising2D.CheckFermiSetup.trace_nOp_finProdLeft_of_necSuf
+  Ising2D.CheckFermiSetup.trace_nOp_of_necSuf
+  Ising2D.CheckFermiSetup.trace_nOp_finProdLeft_all_of_necSuf
   Ising2D.CheckFermiSetup.nOp_mul_nOp_of_sq
   Ising2D.CheckFermiSetup.nOp_mul_one_sub_nOp
   Ising2D.CheckFermiSetup.one_sub_nOp_mul_nOp
@@ -2958,16 +2966,25 @@ targets=(
   Ising2D.NecSuf.finProdLeft_eq_noncommProd_image
   Ising2D.CheckFermiSetup.Qproj_eq_finProdLeft
   Ising2D.CheckFermiSetup.Qproj_mul_self
+  Ising2D.CheckFermiSetup.checkIdx_zero_elim
+  Ising2D.CheckFermiSetup.Qproj_zero
+  Ising2D.CheckFermiSetup.coefFactor_of_mem
+  Ising2D.CheckFermiSetup.coefFactor_of_notMem
+  Ising2D.CheckFermiSetup.Qproj_eq_projOn_of_necSuf
+  Ising2D.CheckFermiSetup.Qproj_mul_self_of_necSuf
+  Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne_of_necSuf
+  Ising2D.CheckFermiSetup.sum_Qproj_of_necSuf
+  Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_necSuf
+  Ising2D.CheckFermiSetup.commute_nOp_Qproj_of_necSuf
+  Ising2D.CheckFermiSetup.trace_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.projFactor_mul_self_step0
   Ising2D.CheckFermiSetup.Qproj_sq_eq_mul_self_step1
   Ising2D.CheckFermiSetup.Qproj_mul_self_step1
   Ising2D.CheckFermiSetup.Qproj_sq_step1
-  Ising2D.CheckFermiSetup.Qproj_mul_self_of_necSuf
   Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne
   Ising2D.CheckFermiSetup.projFactor_mul_projFactor_eq_zero_step1
   Ising2D.CheckFermiSetup.projFactor_comm_factor_step1
   Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne_step1
-  Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne_of_necSuf
   Ising2D.CheckFermiSetup.sum_Qproj
   Ising2D.CheckFermiSetup.projFactor_finsetOfBinWord
   Ising2D.CheckFermiSetup.rFactor_one_add_rFactor_zero
@@ -2975,14 +2992,11 @@ targets=(
   Ising2D.CheckFermiSetup.sum_Qproj_step2
   Ising2D.NecSuf.binWordSum_eq_sum
   Ising2D.CheckFermiSetup.sum_Qproj_eq_binWordSum
-  Ising2D.CheckFermiSetup.sum_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.nOp_mul_projFactor_comm_step3
   Ising2D.CheckFermiSetup.nOp_mul_projFactor_step3
   Ising2D.CheckFermiSetup.nOp_mul_Qproj_step3
   Ising2D.CheckFermiSetup.Qproj_mul_nOp_step3
-  Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.nOp_mul_Qproj
-  Ising2D.CheckFermiSetup.commute_nOp_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.commute_nOp_Qproj
   Ising2D.CheckFermiSetup.trace_Qproj
   Ising2D.CheckFermiSetup.finrank_range_Qproj
@@ -2990,7 +3004,7 @@ targets=(
   Ising2D.CheckFermiSetup.colVec_eq_sum_Qproj_mul_step5
   Ising2D.CheckFermiSetup.Qproj_mul_colVec_of_ne_step5
   Ising2D.CheckFermiSetup.Qproj_mul_colVec_self_step5
-  Ising2D.CheckFermiSetup.eq_zero_of_binWordSum_eq_zero_step5
+  Ising2D.CheckFermiSetup.eq_zero_of_sum_over_words_eq_zero_step5
   Ising2D.CheckFermiSetup.replicateCol_finset_sum
   Ising2D.CheckFermiSetup.eq_zero_of_sum_eq_zero
   Ising2D.CheckFermiSetup.Xop_eq_sum_fin
@@ -3514,8 +3528,11 @@ targets=(
   Ising2D.NecSuf.exists_eigenBasis_of_matrix_proj
   Ising2D.NecSuf.exists_conj_diagonal_of_matrix_proj
   Ising2D.CheckFermiSetup.isInternal_range_Qproj
+  Ising2D.CheckFermiSetup.isInternal_range_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.iSup_range_Qproj_eq_top
+  Ising2D.CheckFermiSetup.iSup_range_Qproj_eq_top_of_necSuf
   Ising2D.CheckFermiSetup.iSupIndep_range_Qproj
+  Ising2D.CheckFermiSetup.iSupIndep_range_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.exists_eigenBasis_Vprime
   Ising2D.CheckFermiSetup.exists_conj_diagonal_Vprime
   Ising2D.exists_eigenBasis_VPlus

@@ -2368,7 +2368,7 @@ U S_2 U^{-1}
     origin: { path: "structured-latex/content/017_even_sector_eigenvalues.ts", ordinal: 5 },
     title: { tex: String.raw`\check{n}_\mu \check{n}_\nu = \check{n}_\nu \check{n}_\mu` },
     labels: ["check_number_operators_commute"],
-    lean: ["Ising2D.CheckFermiSetup.commute_nOp_nOp", "Ising2D.CheckFermiSetup.nOp_mul_nOp_of_ne", "Ising2D.CheckFermiSetup.commute_cre_nOp", "Ising2D.CheckFermiSetup.commute_ann_nOp", "Ising2D.CheckFermiSetup.anticomm_cre_cre_eq_zero", "Ising2D.CheckFermiSetup.anticomm_ann_ann_eq_zero", "Ising2D.CheckFermiSetup.anticomm_cre_ann_eq_zero", "Ising2D.CheckFermiSetup.anticomm_ann_cre_eq_zero", "Ising2D.CheckFermiSetup.mul_eq_neg_of_anticomm_eq_zero", "Ising2D.CheckFermiSetup.mul_nOp_of_anticommute"],
+    lean: ["Ising2D.CheckFermiSetup.nOp_mul_nOp_of_ne", "Ising2D.CheckFermiSetup.commute_cre_nOp", "Ising2D.CheckFermiSetup.commute_ann_nOp", "Ising2D.CheckFermiSetup.anticomm_cre_cre_eq_zero", "Ising2D.CheckFermiSetup.anticomm_ann_ann_eq_zero", "Ising2D.CheckFermiSetup.anticomm_cre_ann_eq_zero", "Ising2D.CheckFermiSetup.anticomm_ann_cre_eq_zero", "Ising2D.CheckFermiSetup.mul_eq_neg_of_anticomm_eq_zero", "Ising2D.CheckFermiSetup.mul_nOp_of_anticommute"],
     statement: [
       paragraph([
         math(String.raw`\mu, \nu \in \check{\mathcal{M}}`),
@@ -2586,7 +2586,7 @@ X\,\check{n}_\nu
 \quad \left(R_\mu^{(1)} = \check{n}_\mu,\ R_\mu^{(0)} = I - \check{n}_\mu\right)`,
     },
     labels: ["trace_of_check_number_operator_product"],
-    lean: ["Ising2D.CheckFermiSetup.trace_projFactorProd", "Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft", "Ising2D.CheckFermiSetup.trace_nOpProd", "Ising2D.CheckFermi.trace_rFactor_prod"],
+    lean: ["Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft", "Ising2D.CheckFermiSetup.trace_nOpProd", "Ising2D.CheckFermiSetup.trace_nOp", "Ising2D.CheckFermiSetup.trace_nOpProd_univ", "Ising2D.CheckFermiSetup.trace_identity_base_case", "Ising2D.CheckFermi.trace_rFactor_prod"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \check{\mathcal{M}}`),
