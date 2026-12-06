@@ -29,8 +29,8 @@
 * `exp(τσ^x)` の成分の形（人手の「`B_τ` の冪」から「部分和の成分の極限」まで）→ `exp_real_smul_pauliX`。
   Lean は `t ∈ ℂ` について、`(σ^x)^2 = I` から `(σ^x)^{2p} = I`・`(σ^x)^{2p+1} = σ^x`（`pauliX_sq`・`pauliX_pow_two_mul`・
   `pauliX_pow_two_mul_add_one`）、`def_exp` の級数（`exp_smul_pauliX_hasSum`）、級数を偶数項と奇数項に分けて
-  `cosh`・`sinh` の級数（`Complex.hasSum_cosh`・`Complex.hasSum_sinh`）と比べ `HasSum.even_add_odd` で足し直す段
-  （`exp_smul_pauliX_eq_cosh_add_sinh`）、成分の書き下し（`exp_smul_pauliX`）を経て、`t = τ_ℂ` を代入し
+  `cosh`・`sinh` の級数（`Complex.hasSum_cosh`・`Complex.hasSum_sinh`）と比べ `HasSum.even_add_odd` で足し直し、
+  部分和の四つの成分の極限へ `scalar_limit_is_unique`（`complex_scalar_limit_is_unique`）を当てる段（`exp_smul_pauliX_eq_cosh_add_sinh`）、成分の書き下し（`exp_smul_pauliX`）を経て、`t = τ_ℂ` を代入し
   `Complex.ofReal_cosh`・`Complex.ofReal_sinh` で読み替える。
 * 「`exp(±K_2^*)` を `r` で書く」→ `exp_neg_Kstar`（`e^{-K_2^*} = r`）・`exp_Kstar`（`e^{K_2^*} = 1/r`）。
   人手の `exp(-2K_2^*) = t` と平方根の一意性の段ではなく、`Real.rpow_def_of_pos` と `ring_nf` で閉じる。
@@ -62,6 +62,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimScalarLimitIsUnique
 
 namespace Ising2D
 
@@ -96,7 +97,9 @@ theorem exp_smul_pauliX_hasSum (t : ℂ) :
 
 指数級数を偶数次の項 `t^{2p}/(2p)! · I` と奇数次の項 `t^{2p+1}/(2p+1)! · σ^x` に分け、
 それぞれの和が `cosh t`・`sinh t` であることを代入する。偶数次の項・奇数次の項・足し直しと極限の一意性の 3 段は、
-必要十分版 `NecSuf.exp_series_sum_of_sq_eq_one` の手順 1・手順 2・手順 3 に当たる。 -/
+必要十分版 `NecSuf.exp_series_sum_of_sq_eq_one` の手順 1・手順 2・手順 3 に当たる。最後の極限の一意性は、人手の
+「部分和の成分の極限」の結論の行どおり、四つの成分へ `scalar_limit_is_unique` の `K = ℂ` の具体版
+`complex_scalar_limit_is_unique` を当てて読む（必要十分版は行列の列の極限の一意性で読む）。 -/
 theorem exp_smul_pauliX_eq_cosh_add_sinh (t : ℂ) :
     exp (t • pauliX) = Complex.cosh t • (1 : Matrix (Fin 2) (Fin 2) ℂ)
       + Complex.sinh t • pauliX := by
@@ -114,8 +117,12 @@ theorem exp_smul_pauliX_eq_cosh_add_sinh (t : ℂ) :
   -- 偶数次と奇数次を足し直す
   have hall := HasSum.even_add_odd
     (f := fun k : ℕ => ((k.factorial : ℂ))⁻¹ • (t • pauliX) ^ k) heven hodd
-  -- 部分和の極限は一つに決まる
-  exact tendsto_nhds_unique (exp_smul_pauliX_hasSum t).tendsto_sum_nat hall.tendsto_sum_nat
+  -- 人手の「部分和の成分の極限」の結論の行: 部分和 `S_N` の `(i,j)` 成分は `exp(tσ^x)_{ij}` と右辺の `(i,j)` 成分の両方へ収束するので、
+  -- 四つの成分へ `scalar_limit_is_unique`（`K = ℂ`）を同時に適用する。行列は成分で定まる
+  ext i j
+  exact complex_scalar_limit_is_unique
+    (Pi.hasSum.mp (Pi.hasSum.mp (exp_smul_pauliX_hasSum t) i) j).tendsto_sum_nat
+    (Pi.hasSum.mp (Pi.hasSum.mp hall i) j).tendsto_sum_nat
 
 /-- `exp(t σ^x) = !![cosh t, sinh t; sinh t, cosh t]`（`I, σ^x` の成分を書き下す。Lean 独自の手順の段）。 -/
 theorem exp_smul_pauliX (t : ℂ) :

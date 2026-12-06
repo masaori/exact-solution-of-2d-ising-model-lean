@@ -6,7 +6,9 @@
 
 人手は `K = ℝ` または `K = ℂ` の列 `(a_N)` について、`def_matrix_norm` の `K` の列の収束の意味で `a_N → a` かつ `a_N → a'` なら
 `a = a'` を、1 行 1 列の行列 `[x]_K`（`def_one_by_one_matrix`）を通して行列の極限の一意性（`matrix_norm_triangle_inequality` (4)）へ
-帰着させて示す。具体版の主張を使うのは章「行の極限と最大固有値」の `limit_of_log_Z_in_N_row`（`K = ℝ`）だけなので、`K = ℝ` の場合を置く。
+帰着させて示す。`K = ℝ` の場合（章「行の極限と最大固有値」の `limit_of_log_Z_in_N_row` が使う）を `real_scalar_limit_is_unique`、
+`K = ℂ` の場合（`exp_of_diagonal_matrix` と `two_by_two_transfer_identity` が使う）を `complex_scalar_limit_is_unique` に置く。
+二つの証明は同じ手順で、1 行 1 列の行列 `[x]_K` の `K` だけが違う。
 
 ## 人手証明との対応
 
@@ -15,11 +17,13 @@
 | `[x]_ℝ ∈ Mat(1,ℝ)`、`([x]_ℝ)_{11} := x`（`def_one_by_one_matrix`） | `oneByOneReal` |
 | `[u]_ℝ − [v]_ℝ = [u − v]_ℝ` の 3 行（行列の差は成分ごと） | `oneByOneReal_sub` |
 | `‖[w]_ℝ‖ = |w|` の 4 行（`def_matrix_norm` を `n = 1` で、和は 1 項、`def_one_by_one_matrix`、根号の値の一意性） | `norm_oneByOneReal` の `calc` の 4 段 |
+| `K = ℂ` の同じ 3 行・4 行・`calc` | `oneByOneComplex`・`oneByOneComplex_sub`・`norm_oneByOneComplex`・`complex_scalar_limit_is_unique` |
 | `b ∈ {a, a'}` について `‖[a_N]_ℝ − [b]_ℝ‖ = |a_N − b| → 0` の 3 行、すなわち `[a_N]_ℝ → [b]_ℝ` | `real_scalar_limit_is_unique` の `hconv` |
 | `a = ([a]_ℝ)_{11} = ([a']_ℝ)_{11} = a'`（2 行目は `matrix_norm_triangle_inequality` (4) を `n = 1` で） | 同じ定理の `calc` の 3 段（行列の極限の一意性は `tendsto_nhds_unique`） |
 
 行列のノルムは `DefinitionMatrixNorm.lean` と同じく mathlib の `Matrix.frobeniusNormedAddCommGroup` を局所的なインスタンスにして書く。
-人手の `|·|` は実数の絶対値（Lean の `|·|`、`‖·‖` と `Real.norm_eq_abs` で一致する）。
+人手の `|·|` は `K = ℝ` では実数の絶対値（Lean の `|·|`、`‖·‖` と `Real.norm_eq_abs` で一致する）、`K = ℂ` では
+`def_abs_arg` の絶対値（Lean の `‖·‖`）である。
 `matrix_norm_triangle_inequality`・`sqrt_nonnegative_existence_uniqueness` は具体版を持たないので、mathlib の
 `tendsto_nhds_unique`・`Real.sqrt_sq` を引く。
 主張は列の極限の一意性だけで、主張に固有の構造は 1 行 1 列の行列の計算だけなので、必要十分版は置かない。
@@ -27,6 +31,7 @@
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixNorm
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.Analysis.Complex.Basic
 
 namespace Ising2D
 
@@ -77,6 +82,48 @@ theorem real_scalar_limit_is_unique {a : ℕ → ℝ} {b b' : ℝ}
     tendsto_nhds_unique (hconv b h) (hconv b' h')     -- `matrix_norm_triangle_inequality` (4) を `n = 1` で
   calc b = oneByOneReal b 0 0 := rfl                  -- `def_one_by_one_matrix`
     _ = oneByOneReal b' 0 0 := by rw [hmat]           -- `[b]_ℝ = [b']_ℝ`
+    _ = b' := rfl                                     -- `def_one_by_one_matrix`
+
+/-- 人手 `def_one_by_one_matrix` の `[x]_ℂ ∈ Mat(1,ℂ)`（ただ 1 つの成分が `x`）。 -/
+def oneByOneComplex (x : ℂ) : Matrix (Fin 1) (Fin 1) ℂ := Matrix.of fun _ _ => x
+
+/-- 人手 `scalar_limit_is_unique` の証明の 1 本目の鎖を `K = ℂ` で: `[u]_ℂ − [v]_ℂ = [u − v]_ℂ`（行列の差は成分ごと）。 -/
+theorem oneByOneComplex_sub (u v : ℂ) :
+    oneByOneComplex u - oneByOneComplex v = oneByOneComplex (u - v) := by
+  ext i j
+  rfl                                                 -- `([u]_ℂ − [v]_ℂ)_{11} = ([u]_ℂ)_{11} − ([v]_ℂ)_{11} = u − v`（`def_one_by_one_matrix`）
+
+/-- 人手 `scalar_limit_is_unique` の証明の 2 本目の鎖を `K = ℂ` で: `‖[w]_ℂ‖ = |w|`。 -/
+theorem norm_oneByOneComplex (w : ℂ) : ‖oneByOneComplex w‖ = ‖w‖ := by
+  calc ‖oneByOneComplex w‖
+      = Real.sqrt (∑ i, ∑ j, ‖oneByOneComplex w i j‖ ^ 2) := by
+        rw [Matrix.frobenius_norm_def, Real.sqrt_eq_rpow]
+        congr 1
+        refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+        exact Real.rpow_two _                         -- `def_matrix_norm` を `n = 1` で
+    _ = Real.sqrt (‖oneByOneComplex w 0 0‖ ^ 2) := by
+        rw [Fin.sum_univ_one, Fin.sum_univ_one]       -- 和は `i = j = 1` の 1 項だけ
+    _ = Real.sqrt (‖w‖ ^ 2) := rfl                    -- `def_one_by_one_matrix`
+    _ = ‖w‖ := Real.sqrt_sq (norm_nonneg w)           -- `|w| ≥ 0` と根号の値の一意性（`sqrt_nonnegative_existence_uniqueness`）
+
+/-- **人手 `scalar_limit_is_unique`**（`K = ℂ`）: 複素数の列 `(a_N)` が `def_matrix_norm` の `ℂ` の列の収束の意味で
+`a_N → b` かつ `a_N → b'` なら `b = b'`。 -/
+theorem complex_scalar_limit_is_unique {a : ℕ → ℂ} {b b' : ℂ}
+    (h : Tendsto a atTop (𝓝 b)) (h' : Tendsto a atTop (𝓝 b')) : b = b' := by
+  -- `c ∈ {b, b'}` について `‖[a_N]_ℂ − [c]_ℂ‖ = |a_N − c| → 0`、すなわち `[a_N]_ℂ → [c]_ℂ`
+  have hconv : ∀ c : ℂ, Tendsto a atTop (𝓝 c) →
+      Tendsto (fun N => oneByOneComplex (a N)) atTop (𝓝 (oneByOneComplex c)) := by
+    intro c hc
+    refine tendsto_iff_norm_sub_tendsto_zero.2 ?_
+    have hrw : (fun N => ‖oneByOneComplex (a N) - oneByOneComplex c‖) = fun N => ‖a N - c‖ := by
+      funext N
+      rw [oneByOneComplex_sub, norm_oneByOneComplex]  -- 上の 2 本の鎖
+    rw [hrw]
+    exact tendsto_iff_norm_sub_tendsto_zero.1 hc      -- 仮定 `a_N → c`（`def_matrix_norm` の `ℂ` の列の収束）
+  have hmat : oneByOneComplex b = oneByOneComplex b' :=
+    tendsto_nhds_unique (hconv b h) (hconv b' h')     -- `matrix_norm_triangle_inequality` (4) を `n = 1` で
+  calc b = oneByOneComplex b 0 0 := rfl               -- `def_one_by_one_matrix`
+    _ = oneByOneComplex b' 0 0 := by rw [hmat]        -- `[b]_ℂ = [b']_ℂ`
     _ = b' := rfl                                     -- `def_one_by_one_matrix`
 
 end Ising2D

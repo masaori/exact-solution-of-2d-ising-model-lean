@@ -22,8 +22,8 @@
 | 中間目標「対角行列の冪」の `p = 0` の非対角 3 行・対角 4 行と、`p → p+1` の非対角 2 行・対角 5 行 | `hpow` の `zero`・`succ` の枝の `calc`（同じ段の数） |
 | 中間目標「指数級数の部分和の成分」の対角 4 行・非対角 5 行 | `hS_eq` の `calc` の 5 段（最後の段は本文に無い `(1/p!) d_k^p = d_k^p/p!` の書き換え）・`hS_ne` の `calc` の 5 段 |
 | 中間目標「極限」の `(S_N)_{kl} → exp(D)_{kl}`（`def_exp` (1)・`exp_converges` (1b)） | `hE`・`hE_kl`（成分の級数の収束は `matrix_hasSum_entry`） |
-| 同じく `k ≠ l` の `|(S_N)_{kl} − 0| = |0 − 0| = |0| = 0 → 0` の 4 行と、それが `def_matrix_norm` の `ℂ` の列の収束であること、`scalar_limit_is_unique` | `habs` の `calc` の 3 段と `tendsto_const_nhds`、`hs_ne`（`tendsto_iff_norm_sub_tendsto_zero`）、`tendsto_nhds_unique` |
-| 同じく `k = l` の `|(S_N)_{kk} − exp(d_k)| = |Σ_{p=0}^{N} d_k^p/p! − exp(d_k)| → 0` の 2 行（`scalar_exp_is_limit_of_partial_sums`）と、それが `def_matrix_norm` の `ℂ` の列の収束であること、`scalar_limit_is_unique` | `hdiag`（1 段）と `complex_exp_partial_sum_tendsto`、`hs_eq`（`tendsto_iff_norm_sub_tendsto_zero`）、`tendsto_nhds_unique` |
+| 同じく `k ≠ l` の `|(S_N)_{kl} − 0| = |0 − 0| = |0| = 0 → 0` の 4 行と、それが `def_matrix_norm` の `ℂ` の列の収束であること、`scalar_limit_is_unique` | `habs` の `calc` の 3 段と `tendsto_const_nhds`、`hs_ne`（`tendsto_iff_norm_sub_tendsto_zero`）、`complex_scalar_limit_is_unique` |
+| 同じく `k = l` の `|(S_N)_{kk} − exp(d_k)| = |Σ_{p=0}^{N} d_k^p/p! − exp(d_k)| → 0` の 2 行（`scalar_exp_is_limit_of_partial_sums`）と、それが `def_matrix_norm` の `ℂ` の列の収束であること、`scalar_limit_is_unique` | `hdiag`（1 段）と `complex_exp_partial_sum_tendsto`、`hs_eq`（`tendsto_iff_norm_sub_tendsto_zero`）、`complex_scalar_limit_is_unique` |
 | 主張の「すなわち `exp(D)` も対角行列で、対角成分は `exp(d_k)`」 | `matrixExp_diagonal`（`Matrix.ext`） |
 
 * 人手の `D` は対角成分 `d_k := D_{kk}` を持つ対角行列（`def_diagonal_matrix`）で、Lean は `D := Matrix.diagonal d` と置く。
@@ -35,9 +35,10 @@
 * 行列の冪 `D^0 := I`・`D^{p+1} := D^p D`（`def_matrix_power`）は、具体版 `matrix_conf_pow_zero_and_succ` の添字が `Conf M` に
   限るので、mathlib の `pow_zero`・`pow_succ` で開く。数の冪 `d_k^0 := 1`・`d_k^{p+1} := d_k^p d_k` も `pow_zero`・`pow_succ` である。部分和の係数は、本文の実数 `1/p!` の ℂ への包含（`inclusion_rr_to_cc`）を、Lean では `(p! : ℂ)⁻¹` と読み替えて置く
   （`Representation.lean` の `matExp_hasSum` の係数と同じ形。両者が等しいことはここでは示していない）。
-* `exp_converges` (1b)・`scalar_limit_is_unique`・`complex_minus_zero_is_self`・`abs_basic_properties` は Lean の具体版が無く、部分和の極限は `Representation.lean` の
-  `matExp_hasSum` と同じく Frobenius ノルムを入れた `NormedSpace.exp_series_hasSum_exp'` から（完備性は直積 `ι → ι → ℂ` のもの）、極限の一意性は
-  mathlib の `tendsto_nhds_unique` から、`0 − 0 = 0`・`|0| = 0` は `sub_zero`・`norm_zero` から得る。
+* `exp_converges` (1b)・`complex_minus_zero_is_self`・`abs_basic_properties` は Lean の具体版が無く、部分和の極限は `Representation.lean` の
+  `matExp_hasSum` と同じく Frobenius ノルムを入れた `NormedSpace.exp_series_hasSum_exp'` から（完備性は直積 `ι → ι → ℂ` のもの）、
+  `0 − 0 = 0`・`|0| = 0` は `sub_zero`・`norm_zero` から得る。極限の一意性 `scalar_limit_is_unique` は、その `K = ℂ` の具体版
+  `complex_scalar_limit_is_unique` を引く。
   `scalar_exp_is_limit_of_partial_sums` は具体版 `CheckFermiSetup.complex_exp_partial_sum_tendsto`
   （`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimEigenvaluesCheckVprime.lean`）を引く。
 * 行列の列・数の列の収束（`def_matrix_norm` の意味の `‖A_N − A‖ → 0`）と Lean の `Tendsto … (𝓝 A)` は、
@@ -49,6 +50,7 @@
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.Representation
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenvaluesCheckVprime
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimScalarLimitIsUnique
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Topology.Instances.Matrix
@@ -171,7 +173,7 @@ theorem matrixExp_diagonal_apply (d : ι → ℂ) (k l : ι) :
       rw [tendsto_iff_norm_sub_tendsto_zero]
       simp only [hdiag]
       exact tendsto_iff_norm_sub_tendsto_zero.1 (CheckFermiSetup.complex_exp_partial_sum_tendsto (d k))
-    exact tendsto_nhds_unique hE_kl hs_eq                -- `scalar_limit_is_unique`
+    exact complex_scalar_limit_is_unique hE_kl hs_eq     -- `scalar_limit_is_unique`（体 `ℂ`、列 `((S_N)_{kk})_N`、`a := exp(D)_{kk}`、`a' := exp(d_k)`）
   · rw [if_neg hkl]
     -- `k ≠ l`: 各項が 0 の列なので `(S_N)_{kl} → 0`
     have habs : ∀ N : ℕ, ‖S N k l - 0‖ = 0 := fun N =>
@@ -184,7 +186,7 @@ theorem matrixExp_diagonal_apply (d : ι → ℂ) (k l : ι) :
       rw [tendsto_iff_norm_sub_tendsto_zero]
       simp only [habs]
       exact tendsto_const_nhds
-    exact tendsto_nhds_unique hE_kl hs_ne                -- `scalar_limit_is_unique`
+    exact complex_scalar_limit_is_unique hE_kl hs_ne     -- `scalar_limit_is_unique`（体 `ℂ`、列 `((S_N)_{kl})_N`、`a := exp(D)_{kl}`、`a' := 0`）
 
 /-- **`exp_of_diagonal_matrix`** の「すなわち `exp(D)` も対角行列で、対角成分は `exp(d_k)`」: すべての成分が等しい。 -/
 theorem matrixExp_diagonal (d : ι → ℂ) :
