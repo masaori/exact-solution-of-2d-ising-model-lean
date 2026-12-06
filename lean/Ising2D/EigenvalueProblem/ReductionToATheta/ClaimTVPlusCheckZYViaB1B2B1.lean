@@ -55,25 +55,29 @@ theorem T_V_plus_check_Z_Y_via_B1_B2_B1 (hM : M ≠ 0) (K : IsingConst) (μ : �
       ∧ ActsBy (TV (V1plusHalfUnits M K1) (V2Units M hK2)) (checkZ M μ) (checkY M μ)
         (B1mat K1 ((thetaTilde M μ : ℝ) : ℂ) * B2mat (Kstar K2)
           * B1mat K1 ((thetaTilde M μ : ℝ) : ℂ)) := by
+  let hunit : IsUnit (VPlusOfTransfer M K1 K2) := isUnit_VPlus hK2 (K1 : ℂ)
+  have hunit_eq : hunit.unit = VPlusOfTransferUnits M hK2 K1 := by
+    apply Units.ext
+    rw [hunit.unit_spec, VPlusOfTransferUnits_val]
   refine ⟨?_, ?_, ?_⟩
   · -- 右辺を人手の 2 行目、1 行目の順に逆向きに書き換えて、左辺に揃える
     calc
       VPlusOfTransfer M K1 K2 * checkZ M μ *
           (((V1plusHalfUnits M K1 * V2Units M hK2 * V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
-          = TConj (VPlusOfTransferUnits M hK2 K1) (checkZ M μ) := by
-              rw [TConj_apply, VPlusOfTransferUnits_val]
+          = TConj hunit.unit (checkZ M μ) := by
+              rw [hunit_eq, TConj_apply, VPlusOfTransferUnits_val]
               rfl
       _ = TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkZ M μ) := by
-            rw [TVPlus_eq_TConj hK2 K1]
+            rw [hunit_eq, TVPlus_eq_TConj hK2 K1]
   · -- 右辺を人手の 2 行目、1 行目の順に逆向きに書き換えて、左辺に揃える
     calc
       VPlusOfTransfer M K1 K2 * checkY M μ *
           (((V1plusHalfUnits M K1 * V2Units M hK2 * V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
-          = TConj (VPlusOfTransferUnits M hK2 K1) (checkY M μ) := by
-              rw [TConj_apply, VPlusOfTransferUnits_val]
+          = TConj hunit.unit (checkY M μ) := by
+              rw [hunit_eq, TConj_apply, VPlusOfTransferUnits_val]
               rfl
       _ = TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkY M μ) := by
-            rw [TVPlus_eq_TConj hK2 K1]
+            rw [hunit_eq, TVPlus_eq_TConj hK2 K1]
   have h1 := TVPlus_checkZ_checkY hM K μ K1 hK2 hc1 hs1 hc2star hs2star hdual  -- 人手の 3 行目
   refine ⟨h1, ?_⟩
   rwa [factorization_of_A_thetaTilde (M := M) K K1 (Kstar K2) μ hc1 hs1 hc2star hs2star hdual]  -- 人手の 4 行目

@@ -76,6 +76,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpIsLimitOfPartialSums
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroScalarMultipleAndMatrixSumCommutative
@@ -458,17 +459,16 @@ theorem evenOddPartialSum_sub_limit_norm_le (A B : Matrix (Fin d) (Fin d) ℂ) (
         rw [evenOddKappa]                                     -- 人手 8: `κ` の定義
 
 /-- 人手が `K = ℝ` で引く `scalar_exp_is_limit_of_partial_sums`: `E_N(y) → exp(y)`。
-Lean の具体版は無く、既存の慣行（`complex_exp_partial_sum_tendsto`）どおり mathlib の `NormedSpace.expSeries_div_hasSum_exp`
-で引く。mathlib の部分和は `Finset.range` の上の和なので、人手の添字 `{0, …, N}`（Lean の `Fin (N + 1)`）へ
-`Fin.sum_univ_eq_sum_range` で読み替える（人手の行ではない。添字の書き方の読み替え）。 -/
+具体版 `real_exp_partial_sum_tendsto` の `Finset.range` の和を、人手の添字 `{0, …, N}`
+（Lean の `Fin (N + 1)`）へ読み替える。 -/
 theorem expPartialSumReal_tendsto (y : ℝ) :
     Tendsto (fun N => expPartialSumReal y N) atTop (𝓝 (Real.exp y)) := by
-  have h := NormedSpace.expSeries_div_hasSum_exp y
-  rw [← Real.exp_eq_exp_ℝ] at h
-  have h' := (h.tendsto_sum_nat).comp (tendsto_add_atTop_nat 1)
-  refine h'.congr fun N => ?_
-  simp only [Function.comp_apply, expPartialSumReal]
-  exact (Fin.sum_univ_eq_sum_range (fun n => y ^ n / (n ! : ℝ)) (N + 1)).symm
+  have hterm : (fun N => expPartialSumReal y N) =
+      (fun N => ∑ k ∈ Finset.range (N + 1), y ^ k / (k.factorial : ℝ)) := by
+    funext N
+    exact Fin.sum_univ_eq_sum_range (fun n => y ^ n / (n ! : ℝ)) (N + 1)
+  rw [hterm]
+  exact real_exp_partial_sum_tendsto y
 
 /-- 人手の「`scalar_exp_is_limit_of_partial_sums` を `K = ℝ` で `x` と `−x` へ当てると `u_N → 0`、`v_N → 0`」から
 `N_1, N_2` を取る段: `δ > 0` に対し、ある `N_0` 以降で `u_N < δ` かつ `v_N < δ`（`N_0 := max(N_1, N_2)`）。

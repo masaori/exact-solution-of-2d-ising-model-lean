@@ -40,8 +40,6 @@ GT	Ising2D.tensorPowAlgEquiv_tprod	AlgEquiv
 GT	Ising2D.tensorPowAlgEquiv_tprod	MultilinearMap
 GT	Ising2D.tensorPowAlgEquiv_tprod	PiTensorProduct
 GT	Ising2D.toFinPowAlgEquiv	AlgEquiv
-GT	Ising2D.toFinPow_eq_evenOddSeriesSum_of_hasSum	AlgEquiv
-GT	Ising2D.toFinPow_eq_evenOddSeriesSum_of_hasSum	AlgHom
 GT	Ising2D.toFinPow_matExp_eq_evenOddSeriesSum	AlgEquiv
 GT	PiTensorProduct.liftAlgHom.congr_simp	AlgHom
 GT	PiTensorProduct.liftAlgHom.congr_simp	MultilinearMap

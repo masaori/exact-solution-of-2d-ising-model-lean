@@ -237,12 +237,18 @@ theorem TVPlus_checkPsiDag_checkPsi (hM : M ≠ 0) (μ : ℤ) :
     TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) (checkPsiDag P.const M μ)
         = Complex.exp (gammaTildeC P M μ) • checkPsiDag P.const M μ
       ∧ TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) (checkPsi P.const M μ)
-        = Complex.exp (-gammaTildeC P M μ) • checkPsi P.const M μ :=
-  TVPlus_checkPsiDag_psi_of_action P M hM μ
+        = Complex.exp (-gammaTildeC P M μ) • checkPsi P.const M μ := by
+  let hunit : IsUnit (VPlusOfTransfer M (P.K1 : ℂ) P.K2) :=
+    isUnit_VPlus P.K2_pos (P.K1 : ℂ)
+  have hunit_eq : hunit.unit = VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ) := by
+    apply Units.ext
+    rw [hunit.unit_spec, VPlusOfTransferUnits_val]
+  rw [← hunit_eq]
+  exact TVPlus_checkPsiDag_psi_of_action P M hM μ
     (lambdaPlusR_eq_exp_gammaTildeC P P.c2_mul_s2star_eq_c2star hM μ)
     (lambdaMinusR_eq_exp_gammaTildeC P P.c2_mul_s2star_eq_c2star hM μ)
-    (TConj_preservesLinComb _)
-    (TVPlus_actsBy_checkZY P hM P.c2_mul_s2star_eq_c2star μ)
+    (TConj_preservesLinComb hunit.unit)
+    (by simpa [hunit_eq] using TVPlus_actsBy_checkZY P hM P.c2_mul_s2star_eq_c2star μ)
 
 /-- **本章の結論の完全な無条件版**（残る仮定は双対関係 `hdual` だけ）:
 `∃ c ≠ 0, V^{(+)} = c V̌'`。 -/
@@ -251,11 +257,16 @@ theorem VPlus_eq_smul_checkVprime_of_dual (hM : M ≠ 0)
     ∃ c : ℂ, c ≠ 0 ∧
       VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
         = c • checkVprime P.const M (gammaTildeC P M) := by
+  let hunit : IsUnit (VPlusOfTransfer M (P.K1 : ℂ) P.K2) :=
+    isUnit_VPlus P.K2_pos (P.K1 : ℂ)
+  have hunit_eq : hunit.unit = VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ) := by
+    apply Units.ext
+    rw [hunit.unit_spec, VPlusOfTransferUnits_val]
   obtain ⟨c, hc, h⟩ := VPlus_eq_smul_checkVprime' P hM hdual
-    (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ))
-    (fun j => TVPlus_actsBy_checkZY P hM hdual (finIndexToZZ M j))
+    hunit.unit
+    (fun j => by simpa [hunit_eq] using TVPlus_actsBy_checkZY P hM hdual (finIndexToZZ M j))
   refine ⟨c, hc, ?_⟩
-  rw [VPlusOfTransferUnits_val, VPlusOfTransfer_eq_VPlus P.K2_pos] at h
+  rw [hunit.unit_spec, VPlusOfTransfer_eq_VPlus P.K2_pos] at h
   exact h
 
 end Ising2D

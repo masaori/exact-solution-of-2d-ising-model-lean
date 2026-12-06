@@ -970,7 +970,8 @@ theorem gamma1R_thetaTilde_sq_le_one_of_le_one (M : ℕ) (μ : ℤ)
 theorem one_lt_gamma1R_thetaTilde (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
     {M : ℕ} (hM : M ≠ 0) (μ : ℤ) : 1 < gamma1R P.const (thetaTilde M μ) := by
   have hg0 : 0 < gamma1R P.const (thetaTilde M μ) :=
-    lt_of_lt_of_le one_pos (one_le_gamma1R P (thetaTilde M μ))   -- 準備の `g ≥ 1` と `1 > 0` に推移律
+    lt_of_lt_of_le one_pos (gamma1_lower_bound_all_theta P (thetaTilde M μ)).2
+      -- `gamma1_lower_bound_all_theta` を `θ = θ̃_μ` に適用し、`1 > 0` と推移律
   exact lt_of_not_ge fun hle =>
     lt_irrefl (1 : ℝ) (lt_of_lt_of_le (one_lt_gamma1R_sq_thetaTilde P hdual hM μ)
       (gamma1R_thetaTilde_sq_le_one_of_le_one P M μ hg0 hle))
