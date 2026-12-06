@@ -27,23 +27,23 @@ variable {M : ℕ} (F : CheckFermiSetup M)
 
 /-! ## 原文 (5) の `DirectSum.IsInternal` 形 -/
 
-/-- **原文 `check_joint_eigenspace_decomposition` (5)** を必要十分版 `NecSuf.isInternal_range_matrix_proj` の特殊化として得る（具体版は `isInternal_range_Qproj_of_step5`）:
+/-- **原文 `check_joint_eigenspace_decomposition` (5)** を必要十分版 `NecSuf.isInternal_range_matrix_proj` の特殊化として得る（具体版は `isInternal_range_Qproj`）:
 `ℂ^{2^M} = ⊕_ε im Q̌_ε`（`Submodule` の族としての内部直和）。 -/
-theorem isInternal_range_Qproj :
+theorem isInternal_range_Qproj_of_necSuf :
     DirectSum.IsInternal fun T : Finset (CheckIdx M) =>
       LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T)) :=
   NecSuf.isInternal_range_matrix_proj
     (fun _ _ h => F.Qproj_mul_Qproj_of_ne h) F.sum_Qproj
 
 /-- 原文 (5) 前半（`im Q̌_ε` たちが全体を張る）を `Submodule` の言葉で述べた版。 -/
-theorem iSup_range_Qproj_eq_top :
+theorem iSup_range_Qproj_eq_top_of_necSuf :
     (⨆ T : Finset (CheckIdx M), LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T))) = ⊤ :=
   NecSuf.iSup_range_proj_eq_top
     (p := fun T : Finset (CheckIdx M) => Matrix.toLinAlgEquiv' (F.Qproj T))
     (by rw [← map_sum, F.sum_Qproj, map_one])
 
 /-- 原文 (5) 後半（直和性）を `Submodule` の言葉で述べた版。 -/
-theorem iSupIndep_range_Qproj :
+theorem iSupIndep_range_Qproj_of_necSuf :
     iSupIndep fun T : Finset (CheckIdx M) =>
       LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T)) :=
   NecSuf.iSupIndep_range_proj

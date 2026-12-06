@@ -3523,9 +3523,11 @@ targets=(
   Ising2D.NecSuf.exists_eigenBasis_of_matrix_proj
   Ising2D.NecSuf.exists_conj_diagonal_of_matrix_proj
   Ising2D.CheckFermiSetup.isInternal_range_Qproj
-  Ising2D.CheckFermiSetup.isInternal_range_Qproj_of_step5
+  Ising2D.CheckFermiSetup.isInternal_range_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.iSup_range_Qproj_eq_top
+  Ising2D.CheckFermiSetup.iSup_range_Qproj_eq_top_of_necSuf
   Ising2D.CheckFermiSetup.iSupIndep_range_Qproj
+  Ising2D.CheckFermiSetup.iSupIndep_range_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.exists_eigenBasis_Vprime
   Ising2D.CheckFermiSetup.exists_conj_diagonal_Vprime
   Ising2D.exists_eigenBasis_VPlus

@@ -11,9 +11,9 @@
 - `eigenvalues_of_V_plus` の (1) の「`V^{(+)}` は対角化可能」と、
   (2) の「`Λ̌_ε > 0`」「固有値はどれも正の実数 `Λ̌_ε` を `ℂ` へ移した元」
 
-このファイルはその具体版の形式化の記録として残す。(5) は `isInternal_range_Qproj_of_step5`（Step 5 の鎖から運ぶ）である。
-必要十分版 `Ising2D/NecSuf/JointEigenspaceDecomposition.lean` の特殊化（(5) の `isInternal_range_Qproj`・`iSup_range_Qproj_eq_top`・
-`iSupIndep_range_Qproj`、`V̌'`・`V^{(+)}` の対角化可能性の `exists_eigenBasis_Vprime`・`exists_conj_diagonal_Vprime`・
+このファイルはその具体版の形式化の記録として残す。(5) は `isInternal_range_Qproj`・`iSup_range_Qproj_eq_top`・`iSupIndep_range_Qproj`（Step 5 の鎖から運ぶ）である。
+必要十分版 `Ising2D/NecSuf/JointEigenspaceDecomposition.lean` の特殊化（(5) の `isInternal_range_Qproj_of_necSuf`・`iSup_range_Qproj_eq_top_of_necSuf`・
+`iSupIndep_range_Qproj_of_necSuf`、`V̌'`・`V^{(+)}` の対角化可能性の `exists_eigenBasis_Vprime`・`exists_conj_diagonal_Vprime`・
 `exists_eigenBasis_VPlus`・`exists_conj_diagonal_VPlus`）は、導出 `ClaimDirectSumAndDiagonalizationFromNecSuf.lean` に置く。
 このファイルはそれを引かない。
 
@@ -208,30 +208,41 @@ theorem eq_zero_of_sum_eq_zero (y : Finset (CheckIdx M) → Conf M → ℂ)
       (eq_zero_of_sum_over_words_eq_zero_step5 F _ hY hsumY ε')
                                                         -- Step 5 の直和の鎖
 
-/-- **原文 `check_joint_eigenspace_decomposition` (5)**（具体版）: `ℂ^{2^M} = ⊕_ε im Q̌_ε`（`Submodule` の族としての内部直和）。
-人手は直和を本文で定めずに使っており、Lean はそれを mathlib の `DirectSum.IsInternal` で読む。張ること（`⨆ = ⊤`）は
-(5) 前半 `sum_Qproj_mulVec`、直和性（`iSupIndep`）は (5) 後半 `eq_zero_of_sum_eq_zero` から運ぶ（運ぶ段は人手の行ではない）。 -/
-theorem isInternal_range_Qproj_of_step5 :
-    DirectSum.IsInternal fun T : Finset (CheckIdx M) =>
+/-- **原文 `check_joint_eigenspace_decomposition` (5) 後半（直和性）**（具体版）を `Submodule` の言葉で述べた版:
+`im Q̌_ε` たちは独立である。(5) 後半 `eq_zero_of_sum_eq_zero` から運ぶ（運ぶ段は人手の行ではない）。 -/
+theorem iSupIndep_range_Qproj :
+    iSupIndep fun T : Finset (CheckIdx M) =>
       LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T)) := by
   classical
-  apply DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top
-  · rw [iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero]
-    intro s v hv hv0 T hT
-    have hy : ∀ T', ∃ x, (if T' ∈ s then v T' else 0) = (F.Qproj T').mulVec x := by
-      intro T'
-      by_cases h : T' ∈ s
-      · obtain ⟨x, hx⟩ := hv T' h
-        exact ⟨x, by rw [if_pos h, ← hx, Matrix.toLinAlgEquiv'_apply]⟩
-      · exact ⟨0, by rw [if_neg h, Matrix.mulVec_zero]⟩
-    have hsum : ∑ T' : Finset (CheckIdx M), (if T' ∈ s then v T' else 0) = 0 := by
-      rw [Finset.sum_ite_mem, Finset.univ_inter, hv0]
-    have h := F.eq_zero_of_sum_eq_zero _ hy hsum T
-    rwa [if_pos hT] at h
-  · refine top_unique fun x _ => ?_
-    rw [← F.sum_Qproj_mulVec x]
-    exact Submodule.sum_mem _ fun T _ =>
-      Submodule.mem_iSup_of_mem T ⟨x, by rw [Matrix.toLinAlgEquiv'_apply]⟩
+  rw [iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero]
+  intro s v hv hv0 T hT
+  have hy : ∀ T', ∃ x, (if T' ∈ s then v T' else 0) = (F.Qproj T').mulVec x := by
+    intro T'
+    by_cases h : T' ∈ s
+    · obtain ⟨x, hx⟩ := hv T' h
+      exact ⟨x, by rw [if_pos h, ← hx, Matrix.toLinAlgEquiv'_apply]⟩
+    · exact ⟨0, by rw [if_neg h, Matrix.mulVec_zero]⟩
+  have hsum : ∑ T' : Finset (CheckIdx M), (if T' ∈ s then v T' else 0) = 0 := by
+    rw [Finset.sum_ite_mem, Finset.univ_inter, hv0]
+  have h := F.eq_zero_of_sum_eq_zero _ hy hsum T
+  rwa [if_pos hT] at h
+
+/-- **原文 `check_joint_eigenspace_decomposition` (5) 前半（張ること）**（具体版）を `Submodule` の言葉で述べた版:
+`im Q̌_ε` たちが全体を張る。(5) 前半 `sum_Qproj_mulVec` から運ぶ（運ぶ段は人手の行ではない）。 -/
+theorem iSup_range_Qproj_eq_top :
+    (⨆ T : Finset (CheckIdx M), LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T))) = ⊤ := by
+  refine top_unique fun x _ => ?_
+  rw [← F.sum_Qproj_mulVec x]
+  exact Submodule.sum_mem _ fun T _ =>
+    Submodule.mem_iSup_of_mem T ⟨x, by rw [Matrix.toLinAlgEquiv'_apply]⟩
+
+/-- **原文 `check_joint_eigenspace_decomposition` (5)**（具体版）: `ℂ^{2^M} = ⊕_ε im Q̌_ε`（`Submodule` の族としての内部直和）。
+人手は直和を本文で定めずに使っており、Lean はそれを mathlib の `DirectSum.IsInternal` で読む。張ること（`⨆ = ⊤`）は
+`iSup_range_Qproj_eq_top`、直和性（`iSupIndep`）は `iSupIndep_range_Qproj` から運ぶ。 -/
+theorem isInternal_range_Qproj :
+    DirectSum.IsInternal fun T : Finset (CheckIdx M) =>
+      LinearMap.range (Matrix.toLinAlgEquiv' (F.Qproj T)) :=
+  DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top F.iSupIndep_range_Qproj F.iSup_range_Qproj_eq_top
 
 end CheckFermiSetup
 
@@ -292,7 +303,7 @@ theorem checkBigLambda_pos (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) {s2 
 /-- **原文 `eigenvalues_of_V_plus` (1) の対角化可能性の段落（具体版）**: 人手の主張文のとおり、各 `ε` について
 `im Q̌_ε` の 0 でない元 `v ε` を**どう取っても**、`v` は `V^{(+)}` の固有ベクトルからなる `ℂ^{2^{M_col}}` の基底であり
 （`b ε = v ε` を満たす `Basis` がある）、`v ε` は `(Λ̌_ε)_ℂ` に属する。
-人手の段落と 1 対 1 に、`check_joint_eigenspace_decomposition` (5) の直和 `isInternal_range_Qproj_of_step5` の各成分 `im Q̌_ε` に、
+人手の段落と 1 対 1 に、`check_joint_eigenspace_decomposition` (5) の直和 `isInternal_range_Qproj` の各成分 `im Q̌_ε` に、
 (4) の `dim im Q̌_ε = 1`（`finrank_range_Qproj`）から `v ε` 1 本の基底（mathlib の `FiniteDimensional.basisSingleton`。1 次元の空間では
 0 でない元 1 本が基底）を取り、それらを合わせた基底（`DirectSum.IsInternal.collectedBasis`。添字は `Σ ε, Unit` で、
 `Equiv.sigmaPUnit` で `ε` の集合へ付け替える）を作る。固有ベクトルであることは段落の後の鎖 `VPlus_mulVec_of_mem_range`。
@@ -321,7 +332,7 @@ theorem exists_eigenBasis_VPlus_of_joint_eigenspaces {r : ℕ} (F : CheckFermiSe
     fun T => FiniteDimensional.basisSingleton Unit (hfin T) (w T) (hw0 T)
   refine ⟨?_, fun T => ?_⟩
   · -- (5) の直和から、それらを合わせた `ℂ^{2^{M_col}}` の基底
-    refine ⟨(F.isInternal_range_Qproj_of_step5.collectedBasis bT).reindex (Equiv.sigmaPUnit _), fun T => ?_⟩
+    refine ⟨(F.isInternal_range_Qproj.collectedBasis bT).reindex (Equiv.sigmaPUnit _), fun T => ?_⟩
     simp [Basis.reindex_apply, Equiv.sigmaPUnit, DirectSum.IsInternal.collectedBasis_coe, bT, w]
   · -- 段落の後の鎖: `y = Q̌_ε x` と書いて `VPlus_mulVec_of_mem_range`
     obtain ⟨x, hx⟩ := hvmem T
