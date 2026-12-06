@@ -15,13 +15,14 @@
 | 結び（`≥ 0` と `≠ 0` から `> 0`） | `real_exp_positive` |
 
 人手の `exp : ℝ → ℝ` は `def_scalar_exp`（行列の exp の 1 行 1 列の成分）で、Lean はこれを mathlib の `Real.exp` で表す
-（`def_scalar_exp` の Lean の具体版は無い）。同じ理由で、人手が引く `scalar_exp_product`・`scalar_exp_zero` は
-mathlib の `Real.exp_add`・`Real.exp_zero` で表す。この 2 つ以外の段は人手の行と 1 対 1 である。
+（`def_scalar_exp` との一致は `real_exp_eq_oneByOne_exp_entry`）。人手が引く `scalar_exp_product`・`scalar_exp_zero` は
+具体版 `real_scalar_exp_product`・`real_scalar_exp_zero`（`ClaimScalarExpProductAndZero.lean`）で引く。ほかの段も人手の行と 1 対 1 である。
 
 必要十分版は `Ising2D/NecSuf/PositivityOfAdditiveToMultiplicativeMap.lean`、具体版をその系として導くのは
 `ClaimRealExpPositiveFromNecSuf.lean`。
 -/
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealSquareIsNonnegative
 
@@ -30,12 +31,12 @@ namespace Ising2D
 /-- **人手 `real_exp_positive` Step 1 の鎖**: `exp(x)exp(-x) = 1`。 -/
 theorem real_exp_mul_exp_neg (x : ℝ) : Real.exp x * Real.exp (-x) = 1 :=
   calc Real.exp x * Real.exp (-x)
-      = Real.exp (x + -x) := (Real.exp_add x (-x)).symm
-                                        -- `scalar_exp_product`（Lean は mathlib の `Real.exp_add`）
+      = Real.exp (x + -x) := real_scalar_exp_product x (-x)
+                                        -- `scalar_exp_product`
     _ = Real.exp 0 := by rw [add_neg_cancel]
                                         -- 加法の逆元
-    _ = 1 := Real.exp_zero
-                                        -- `scalar_exp_zero`（Lean は mathlib の `Real.exp_zero`）
+    _ = 1 := real_scalar_exp_zero
+                                        -- `scalar_exp_zero`
 
 /-- **人手 `real_exp_positive` Step 1**: `exp(x) ≠ 0`。`exp(x) = 0` と仮定して `1 = 0` を導く。 -/
 theorem real_exp_ne_zero (x : ℝ) : Real.exp x ≠ 0 := by
@@ -56,8 +57,8 @@ theorem real_exp_nonneg (x : ℝ) : Real.exp x ≥ 0 :=
   calc Real.exp x
       = Real.exp (x / 2 + x / 2) := by rw [add_halves]
                                         -- `x/2 + x/2 = x`
-    _ = Real.exp (x / 2) * Real.exp (x / 2) := Real.exp_add _ _
-                                        -- `scalar_exp_product`（Lean は mathlib の `Real.exp_add`）
+    _ = Real.exp (x / 2) * Real.exp (x / 2) := (real_scalar_exp_product _ _).symm
+                                        -- `scalar_exp_product`
     _ = (Real.exp (x / 2)) ^ 2 := (sq _).symm
                                         -- 冪の定義
     _ ≥ 0 := real_square_is_nonnegative _

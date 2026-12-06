@@ -39,7 +39,7 @@
 | `def_matrix_norm` の `K = ℝ` の列の収束の意味で `a_N → a`。極限は `scalar_limit_is_unique` で一つに定まる | `real_sequence_tendsto_iff`（`def_matrix_norm` の具体版）。結論の `Tendsto … (𝓝 a)` が値 `a` を名指すので、一意性の段は Lean では要らない |
 
 人手の `log` は `def_real_logarithm_positive` で、Lean は mathlib の `Real.log` で表す（具体版は無い）。
-準備の `scalar_exp_zero`・`def_real_logarithm_positive` の `log(exp x) = x` は mathlib の `Real.exp_zero`・`Real.log_exp`、
+準備の `scalar_exp_zero` は具体版 `real_scalar_exp_zero`、`def_real_logarithm_positive` の `log(exp x) = x` は mathlib の `Real.log_exp`、
 人手の `def_real_absolute_value` は mathlib の `|·|` で表し、`q ≥ 0` の場合をその具体版 `real_abs_of_nonneg_and_of_neg` の一つ目の成分で引く。ℝ のアルキメデス性（`t < ι(m)` となる `m ∈ ℤ`）は mathlib の `exists_int_gt` で表す。人手の `ι_{ℤ→ℝ}` は `inclusion_zz_to_rr` で、
 `ℤ_{≥1}` の `M_col`・`N_row` は Lean の `ℕ` の埋め込み `(M : ℝ)`・`(N : ℝ)`、`N_0 ∈ ℤ` は `Int.cast` で書く（`ClaimInclusionOfIntegersIntoRealNumbers.lean`）。実数列の収束（`def_matrix_norm` の `K = ℝ` の列の収束）は、
 mathlib の `Tendsto … atTop (𝓝 a)` と人手の `∀ ε ∃ N_0 ∀ N ≥ N_0, |a_N − a| < ε` の一致の補題 `real_sequence_tendsto_iff` で開く。
@@ -58,6 +58,7 @@ mathlib の `Tendsto … atTop (𝓝 a)` と人手の `∀ ε ∃ N_0 ∀ N ≥ 
   → 仮定 `hc`
 -/
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRealLogStrictlyIncreasing
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimRealLogOfPower
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
@@ -139,7 +140,7 @@ theorem abs_log_Z_sub_log_c_le
 theorem log_two_pos : Real.log 2 > 0 :=
   calc Real.log 2 > Real.log 1 := real_log_strictly_increasing one_pos two_pos one_lt_two
                                         -- `real_log_strictly_increasing` を `1 < 2` に
-    _ = Real.log (Real.exp 0) := by rw [Real.exp_zero]
+    _ = Real.log (Real.exp 0) := by rw [real_scalar_exp_zero]
                                         -- `scalar_exp_zero`
     _ = 0 := Real.log_exp 0
                                         -- `def_real_logarithm_positive` の `log(exp x) = x`

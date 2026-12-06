@@ -27,6 +27,8 @@
   008 章（整数運動量）では `γ(θ_μ) ≥ 0` しか言えない。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimDetATilde
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 
 namespace Ising2D
@@ -51,8 +53,8 @@ theorem gammaTilde_nonneg (M : ℕ) (μ : ℤ) : 0 ≤ gammaTilde P M μ :=
 `1 > 1` の矛盾から `t ≠ 0`、`t ≥ 0` と合わせて `t > 0` とする結論に 1 対 1 に対応する。
 人手は `μ ∈ 𝓜̌` で述べるが、ここは `g > 1` を `μ ∈ ℤ` 全体で与える `one_lt_gamma1R_thetaTilde`（仮定 `hdual`）から取る。
 `μ ∈ 𝓜̌` で述べた版は `TheoremMaxEigenvalueSimple.lean` の `gammaFn_thetaTilde_pos`（同じ鎖）。
-`arccosh_properties` (1)・(2)・`def_cosh_sinh`・`scalar_exp_zero` は本文に具体版の宣言が無く、mathlib の
-`Real.arcosh_nonneg`・`Real.cosh_arcosh`・`Real.cosh_eq`・`Real.exp_zero` で受け取る。
+`arccosh_properties` (1)・(2)・`def_cosh_sinh` は本文に具体版の宣言が無く、mathlib の
+`Real.arcosh_nonneg`・`Real.cosh_arcosh`・`Real.cosh_eq` で受け取る。`scalar_exp_zero` は具体版 `real_scalar_exp_zero` で引く。
 必要十分版 `NecSuf.arcosh_pos_of_one_lt` は同じ手順で、その特殊化は
 `ClaimGammaThetaTildeMuPositiveFromNecSuf.lean` の `gammaTilde_pos_of_necSuf`。 -/
 theorem gammaTilde_pos (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
@@ -79,7 +81,7 @@ theorem gammaTilde_pos (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
         _ = (Real.exp 0 + Real.exp (-0)) / 2 := Real.cosh_eq 0   -- `def_cosh_sinh`
         _ = (Real.exp 0 + Real.exp 0) / 2 := by
             rw [real_negation_of_zero_is_zero]                    -- `real_negation_of_zero_is_zero`
-        _ = (1 + 1) / 2 := by rw [Real.exp_zero]                 -- `scalar_exp_zero`（`K = ℝ`）
+        _ = (1 + 1) / 2 := by rw [real_scalar_exp_zero]         -- `scalar_exp_zero`（`K = ℝ`）
         _ = 1 := by norm_num                                     -- ℝ の四則
     -- 準備の `g > 1` と合わせて `1 > 1`（ℝ の順序に矛盾）
     have h11 : (1 : ℝ) < 1 := by rw [hchain] at hg; exact hg
@@ -208,14 +210,37 @@ theorem lambda_separation (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
     1 < lambdaPlusR P.const (thetaTilde M μ)
       ∧ lambdaMinusR P.const (thetaTilde M μ) < 1
       ∧ 0 < lambdaMinusR P.const (thetaTilde M μ) := by
-  have hγ := gammaTilde_pos P hdual hM μ
+  -- 準備 (b) の `0 < t`（`t = γ(θ~_μ)`）
+  have hγ : 0 < gammaTilde P M μ := gammaTilde_pos P hdual hM μ
+  -- Step 3 の `-t < 0` の鎖: `0 < t ⟹ 0 + (-t) < t + (-t) ⟹ -t < 0`
+  have hneg : -gammaTilde P M μ < 0 :=
+    have h1 : 0 + -gammaTilde P M μ < gammaTilde P M μ + -gammaTilde P M μ :=
+      add_lt_add_left hγ _              -- ℝ の順序は両辺に同じ数を足しても保たれる
+    by rwa [zero_add, add_neg_cancel] at h1
+                                        -- ℝ の四則
   refine ⟨?_, ?_, ?_⟩
-  · rw [lambdaPlusR_eq_exp P hdual hM μ]
-    simpa using Real.exp_lt_exp.2 hγ
-  · rw [lambdaMinusR_eq_exp P hdual hM μ]
-    have : Real.exp (-gammaTilde P M μ) < Real.exp 0 := Real.exp_lt_exp.2 (by linarith)
-    simpa using this
-  · rw [lambdaMinusR_eq_exp P hdual hM μ]
-    exact Real.exp_pos _
+  · -- Step 3 の 1 本目の鎖: `λ_{+,μ} = exp(t) > exp(0) = 1`
+    show lambdaPlusR P.const (thetaTilde M μ) > 1
+    calc lambdaPlusR P.const (thetaTilde M μ)
+        = Real.exp (gammaTilde P M μ) := lambdaPlusR_eq_exp P hdual hM μ
+                                        -- Step 2
+      _ > Real.exp 0 := Real.exp_lt_exp.2 hγ
+                                        -- `real_exp_strictly_increasing` を `0 < t` に適用
+      _ = 1 := real_scalar_exp_zero     -- `scalar_exp_zero`（`K = ℝ`）
+  · -- Step 3 の 2 本目の鎖: `1 = exp(0) > exp(-t) = λ_{-,μ}`
+    show 1 > lambdaMinusR P.const (thetaTilde M μ)
+    calc (1 : ℝ)
+        = Real.exp 0 := real_scalar_exp_zero.symm
+                                        -- `scalar_exp_zero`（`K = ℝ`）
+      _ > Real.exp (-gammaTilde P M μ) := Real.exp_lt_exp.2 hneg
+                                        -- `real_exp_strictly_increasing` を `-t < 0` に適用
+      _ = lambdaMinusR P.const (thetaTilde M μ) := (lambdaMinusR_eq_exp P hdual hM μ).symm
+                                        -- Step 2
+  · -- Step 3 の 3 本目の鎖: `λ_{-,μ} = exp(-t) > 0`
+    show lambdaMinusR P.const (thetaTilde M μ) > 0
+    calc lambdaMinusR P.const (thetaTilde M μ)
+        = Real.exp (-gammaTilde P M μ) := lambdaMinusR_eq_exp P hdual hM μ
+                                        -- Step 2
+      _ > 0 := real_exp_positive _      -- `real_exp_positive` を `x = -t` に適用
 
 end Ising2D
