@@ -38,7 +38,7 @@
   極限の一意性（`HasSum.unique`）の 3 段で書く。
 * 中間目標「積にまとめる」→ `exp_smul_sum_sigmaX`。
   互いに可換な `K_2^* σ^x_m` の有限和の指数関数が積になること（`theorem_exp_product` の繰り返し適用）は
-  `Matrix.exp_sum_of_commute`、直前の中間目標の全因子への同時適用は `Finset.noncommProd_congr`、
+  `matExp_finset_sum_of_exp_product`（`theorem_exp_product` の具体版 `matrix_exp_product` を有限集合の元の数についての帰納法で繰り返し当てる）、直前の中間目標の全因子への同時適用は `Finset.noncommProd_congr`、
   クロネッカー積の積の規則でまとめる段は `noncommProd_siteOp`。
 * 中間目標「結論」→ `second_transfer_matrix_pauli_form`。
   `two_by_two_transfer_identity` の全因子への同時適用、多重線型性でスカラーを前へ出す段
@@ -56,6 +56,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 
 namespace Ising2D
@@ -98,8 +99,8 @@ noncomputable def V2PauliForm (M : ℕ) (s2 : ℝ) (K2star : ℂ) : TensorPow M 
 /-- 人手の式変形 `(V_2)_{ord(μ),ord(μ')} = ∏_m A_{i_m j_m} = (A ⊠ ⋯ ⊠ A)_{ord(μ),ord(μ')}` の 7 行。
 
 1〜6 行目は `calc` の 6 段と 1 対 1 である（4 行目 `real_inclusion_preserves_finite_product` は `M_col = 0` も含む Lean の版
-`real_inclusion_preserves_finite_product_or_empty`）。3 行目の `theorem_exp_product` の有限和への繰り返し適用は
-mathlib の `Real.exp_sum` で受けている。5 行目の `A` の成分は、`two_by_two_transfer_identity` の略記の取り決めで
+`real_inclusion_preserves_finite_product_or_empty`）。3 行目の `theorem_exp_product`（`n = 1`、`K = ℝ`）の有限和への繰り返し適用は
+`real_exp_finset_sum_of_exp_product`。5 行目の `A` の成分は、`two_by_two_transfer_identity` の略記の取り決めで
 `A_{ij} = (exp(K_2(ς_iς_j)))_ℂ` と読む `twoByTwo_apply_eq_real_inclusion` と、`ς_{i_m} = μ(m)`（`sgn_configBasisIso`）。
 7 行目（`config_numbering_equals_kronecker_numbering`、`ν(ι(μ))` と `ord(μ)` の読み替え）は、Lean では行列の添字が `ι(μ)` そのものなので段は無い。 -/
 theorem V2_apply_configBasisIso_eq_siteProd (K2 : ℝ) (μ μ' : SpinConf M) :
@@ -111,7 +112,7 @@ theorem V2_apply_configBasisIso_eq_siteProd (K2 : ℝ) (μ μ' : SpinConf M) :
     _ = ((Real.exp (∑ m : Fin M, K2 * ((μ m : ℝ) * (μ' m : ℝ))) : ℝ) : ℂ) := by
         rw [Finset.mul_sum]                                                 -- `ℝ` の分配律
     _ = ((∏ m : Fin M, Real.exp (K2 * ((μ m : ℝ) * (μ' m : ℝ))) : ℝ) : ℂ) := by
-        rw [Real.exp_sum]                                                   -- `theorem_exp_product` を有限和へ繰り返し適用
+        rw [real_exp_finset_sum_of_exp_product]                             -- `theorem_exp_product` を有限和へ繰り返し適用
     _ = ∏ m : Fin M, ((Real.exp (K2 * ((μ m : ℝ) * (μ' m : ℝ))) : ℝ) : ℂ) :=
         (real_inclusion_preserves_finite_product_or_empty M _).symm         -- `real_inclusion_preserves_finite_product`
     _ = ∏ m : Fin M, twoByTwo (K2 : ℂ) (configBasisIso M μ m) (configBasisIso M μ' m) :=
@@ -205,15 +206,43 @@ theorem commute_smul_sigmaX (t : ℂ) {a b : Fin M} (hab : a ≠ b) :
   ((siteOp_mul_comm hab pauliX pauliX : sigmaX a * sigmaX b = sigmaX b * sigmaX a)
     |> fun h => (show Commute (sigmaX a) (sigmaX b) from h)).smul_left t |>.smul_right t
 
+/-- 互いに可換な二つの行列の `exp` も可換: `exp(A)exp(B) = exp(A+B) = exp(B+A) = exp(B)exp(A)`（`theorem_exp_product` を 2 回）。 -/
+theorem commute_matExp_of_exp_product (A B : TensorPow M) (h : A * B = B * A) : Commute (exp A) (exp B) :=
+  calc exp A * exp B
+      = exp (A + B) := matrix_exp_product A B h                 -- `theorem_exp_product`
+    _ = exp (B + A) := by rw [add_comm]                        -- 行列の和の可換律
+    _ = exp B * exp A := (matrix_exp_product B A h.symm).symm  -- `theorem_exp_product`
+
+/-- `theorem_exp_product` を互いに可換な行列の有限和へ繰り返し当てる: `exp(Σ_{i∈s} f_i) = Π_{i∈s} exp(f_i)`
+（`s` の元の数についての帰納法。空の和は `exp(O) = I`）。 -/
+theorem matExp_finset_sum_of_exp_product {ι : Type*} (s : Finset ι) (f : ι → TensorPow M)
+    (h : (s : Set ι).Pairwise (fun a b => f a * f b = f b * f a)) :
+    exp (∑ i ∈ s, f i)
+      = s.noncommProd (fun i => exp (f i))
+          (fun a ha b hb hab => commute_matExp_of_exp_product (f a) (f b) (h ha hb hab)) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => rw [Finset.sum_empty, Finset.noncommProd_empty]; exact NormedSpace.exp_zero
+  | insert a s ha ih =>
+    -- `f_a` と `Σ_{i∈s} f_i` は可換（各項と可換）
+    have hcomm : f a * ∑ i ∈ s, f i = (∑ i ∈ s, f i) * f a := by
+      rw [Finset.mul_sum, Finset.sum_mul]
+      exact Finset.sum_congr rfl fun i hi =>
+        h (Finset.mem_coe.2 (Finset.mem_insert_self a s)) (Finset.mem_coe.2 (Finset.mem_insert_of_mem hi))
+          (fun hai => ha (hai ▸ hi))
+    rw [Finset.noncommProd_insert_of_notMem _ _ _ _ ha, Finset.sum_insert ha,
+      ← matrix_exp_product (f a) (∑ i ∈ s, f i) hcomm,
+      ih (h.mono (Finset.coe_subset.2 (Finset.subset_insert a s)))]
+
 /-- **人手の中間目標**: `exp(t ∑_m σ^x_m) = exp(t σ^x) ⊠ ⋯ ⊠ exp(t σ^x)`（`t = K_2^*`）。 -/
 theorem exp_smul_sum_sigmaX (t : ℂ) :
     exp (t • ∑ m : Fin M, sigmaX m) = siteProd M (fun _ => exp (t • pauliX)) := by
   have hpair : ((Finset.univ : Finset (Fin M)) : Set (Fin M)).Pairwise
-      (Function.onFun Commute fun m => t • sigmaX m) := fun a _ b _ hab =>
+      (fun a b => (t • sigmaX a) * (t • sigmaX b) = (t • sigmaX b) * (t • sigmaX a)) := fun a _ b _ hab =>
         commute_smul_sigmaX t hab
   rw [Finset.smul_sum,
     -- `theorem_exp_product` を互いに可換な `t σ^x_m` の有限和へ繰り返し適用
-    Matrix.exp_sum_of_commute _ _ hpair,
+    matExp_finset_sum_of_exp_product _ _ hpair,
     -- 直前の中間目標の等式を全因子へ同時適用
     Finset.noncommProd_congr rfl (fun m _ => exp_smul_sigmaX t m),
     -- クロネッカー積の積の規則で因子ごとの積にまとめる

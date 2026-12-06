@@ -55,6 +55,7 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTensorPowInvertibleElementsProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 
 namespace Ising2D
 
@@ -90,8 +91,8 @@ theorem matExp_half_mul_matExp_half (S : TensorPow M) :
     matExp ((1 / 2 : ℂ) • S) * matExp ((1 / 2 : ℂ) • S) = matExp S :=
   calc matExp ((1 / 2 : ℂ) • S) * matExp ((1 / 2 : ℂ) • S)
       = matExp ((1 / 2 : ℂ) • S + (1 / 2 : ℂ) • S) :=
-        -- `theorem_exp_product`（`K → ℂ`、`A, B → H`）と `HH = HH`。Lean の具体版は無く、mathlib の `Matrix.exp_add_of_commute`
-        (Matrix.exp_add_of_commute _ _ (Commute.refl _)).symm
+        -- `theorem_exp_product`（`K → ℂ`、`A, B → H`）と `HH = HH`
+        matrix_exp_product ((1 / 2 : ℂ) • S) ((1 / 2 : ℂ) • S) rfl
     _ = matExp S := by rw [half_smul_add_half_smul]                   -- `H + H = S_1`
 
 /-- 人手の準備の `exp(-H)exp(-H) = exp(-S_1)`。 -/
@@ -99,8 +100,8 @@ theorem matExp_neg_half_mul_matExp_neg_half (S : TensorPow M) :
     matExp (-((1 / 2 : ℂ) • S)) * matExp (-((1 / 2 : ℂ) • S)) = matExp (-S) :=
   calc matExp (-((1 / 2 : ℂ) • S)) * matExp (-((1 / 2 : ℂ) • S))
       = matExp ((-((1 / 2 : ℂ) • S)) + (-((1 / 2 : ℂ) • S))) :=
-        -- `theorem_exp_product`（`K → ℂ`、`A, B → -H`）と `(-H)(-H) = (-H)(-H)`。mathlib の `Matrix.exp_add_of_commute`
-        (Matrix.exp_add_of_commute _ _ (Commute.refl _)).symm
+        -- `theorem_exp_product`（`K → ℂ`、`A, B → -H`）と `(-H)(-H) = (-H)(-H)`
+        matrix_exp_product (-((1 / 2 : ℂ) • S)) (-((1 / 2 : ℂ) • S)) rfl
     _ = matExp (-((1 / 2 : ℂ) • S + (1 / 2 : ℂ) • S)) := by
         -- `negation_distributes_over_matrix_sum`（`A, B → H`）を右辺から左辺へ（`Mat(2^M, ℂ)` の具体版 `neg_add_tensorPow`）
         rw [neg_add_tensorPow]
