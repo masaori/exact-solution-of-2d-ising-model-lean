@@ -60,6 +60,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 
 namespace Ising2D
 
@@ -425,7 +426,8 @@ section PosDef
 `T' := exp(-S/2)` が `T'T = I` を満たすこと（`exp_of_negative_is_left_inverse`）から `congruence_preserves_positive_definite` で示す。
 ここでは `exp(S/2)` の可逆性 → `A^* A` が正定値（mathlib の `Matrix.PosDef.conjTranspose_mul_self`）で示しており、人手の段とは一対一でない。
 人手の `H := (1/2)_ℂ S` の `H^* = H`（`real_multiple_of_hermitian_is_hermitian` の `α = 1/2`）と、`T^* = T`（`exp_of_hermitian_is_hermitian` を
-`H` に当てはめる）は、それぞれの具体版 `real_multiple_isHermitian_tensorPow`・`matExp_conjTranspose_of_conjTranspose_eq` を引く。 -/
+`H` に当てはめる）は、それぞれの具体版 `real_multiple_isHermitian_tensorPow`・`matExp_conjTranspose_of_conjTranspose_eq` を引き、
+人手の `exp(H)exp(H) = exp(H+H)`（`theorem_exp_product` の `K = ℂ`）はその具体版 `matrix_exp_product` を引く。 -/
 theorem posDef_exp_of_isHermitian {M : ℕ} {S : TensorPow M} (hS : S.IsHermitian) :
     IsPositiveDefiniteTensorPow (NormedSpace.exp S) := by
   -- 人手の `H := (1/2)_ℂ S`（`inclusion_rr_to_cc`）
@@ -433,7 +435,8 @@ theorem posDef_exp_of_isHermitian {M : ℕ} {S : TensorPow M} (hS : S.IsHermitia
   -- 人手の `H^* = H`（`real_multiple_of_hermitian_is_hermitian` の `α = 1/2`）
   have hhalf : X.IsHermitian := real_multiple_isHermitian_tensorPow (1 / 2) hS
   have hsq : NormedSpace.exp X * NormedSpace.exp X = NormedSpace.exp S := by
-    rw [← Matrix.exp_add_of_commute _ _ (Commute.refl _), hX, ← two_smul ℂ, smul_smul]
+    -- 人手の `exp(H)exp(H) = exp(H+H)`（`theorem_exp_product` の `K = ℂ` と `HH = HH`）
+    rw [matrix_exp_product X X rfl, hX, ← two_smul ℂ, smul_smul]
     norm_num
   have hinj : Function.Injective (NormedSpace.exp X).mulVec :=
     Matrix.mulVec_injective_of_isUnit (Matrix.isUnit_exp _)
