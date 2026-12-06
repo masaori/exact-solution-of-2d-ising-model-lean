@@ -708,12 +708,13 @@ theorem physicalSymTransferC_isUnit (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
 /-! ## 挟み撃ち -/
 
 /-- **人手 `trace_of_W_power_via_W_real`**: `tr(W^q) = (Σ_k ((W_ℝ)^q)_kk)_ℂ`（`W_ℝ := ϱ(W)`、`def_W_real`）。
+主張の `W_ℝ` は `def_W_real` の `physicalSymTransferR` で、冒頭の 1 行で `ϱ(W)` の形に読む（`physicalSymTransferR_eq_realMatrixOfRealEntries`）。
 `W` の成分の実性は `physicalSymTransferC_hasRealEntries`（`W_is_real_symmetric_positive_definite`）、`W^q` の成分の実性と
 `(W^q)_ℝ = (W_ℝ)^q` は `real_matrix_of_real_entry_matrix_preserves_power`（`n → d`, `A → W`）。 -/
 theorem trace_of_W_power_via_W_real (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (q : ℕ) :
     (physicalSymTransferC M K1 K2 ^ q).trace
-      = ((∑ k, ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ q) k k : ℝ) : ℂ) := by
+      = ((∑ k, (physicalSymTransferR M K1 K2 ^ q) k k : ℝ) : ℂ) := by
+  rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]                  -- `W_ℝ := ϱ(W)`（`def_W_real`）
   set hW := physicalSymTransferC_hasRealEntries (M := M) K1 hK2
   calc (physicalSymTransferC M K1 K2 ^ q).trace
       = ∑ k, (physicalSymTransferC M K1 K2 ^ q) k k := rfl                    -- `def_trace`（`n → d`, `A → W^q`）
@@ -732,14 +733,12 @@ theorem trace_of_W_power_via_W_real (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (q : �
 theorem partition_function_eq_sum_diag_W_real_pow {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2)
     {Nrow : ℕ} (hN : 1 ≤ Nrow) :
     partitionFunction Nrow M K1 K2
-      = ∑ k, ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ Nrow) k k := by
+      = ∑ k, (physicalSymTransferR M K1 K2 ^ Nrow) k k := by
   apply inclusion_rr_to_cc_is_injective                                       -- `inclusion_rr_to_cc_is_injective`（`a → Z(K_1,K_2)`, `b → T`）
   calc ((partitionFunction Nrow M K1 K2 : ℝ) : ℂ)
       = (physicalSymTransferC M K1 K2 ^ Nrow).trace :=
         partition_function_eq_trace_physicalSymTransferC hK1 hK2 hN           -- `Z_equals_trace_of_W` の「とくに」
-    _ = ((∑ k, ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ Nrow) k k : ℝ) : ℂ) :=
+    _ = ((∑ k, (physicalSymTransferR M K1 K2 ^ Nrow) k k : ℝ) : ℂ) :=
         trace_of_W_power_via_W_real K1 hK2 Nrow                               -- `trace_of_W_power_via_W_real`（`q → N_row`）
 
 /-- **人手 `moment_log_convexity`** を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの:
@@ -791,16 +790,14 @@ theorem trace_power_upper_bound_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {n
 
 /-- **人手 `trace_power_sandwich`（本文の具体的な `W` について）**: `n ≥ 1` について
 `c(M_col)^n ≤ Σ_k ((W_ℝ)^n)_kk ≤ 2^{M_col} c(M_col)^n`（`W_ℝ := ϱ(W)`、`def_W_real`）。
+主張の `W_ℝ` は `def_W_real` の `physicalSymTransferR` で、冒頭の 1 行で `ϱ(W)` の形に読む（`physicalSymTransferR_eq_realMatrixOfRealEntries`）。
 下側は本文の【上限への移行】、上側は `trace_power_upper_bound` を直接引く。 -/
 theorem trace_power_sandwich_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {n : ℕ} (hn : 1 ≤ n) :
-    rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-        (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n
-        ≤ ∑ k, ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n) k k
-      ∧ ∑ k, ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n) k k
-        ≤ 2 ^ M * rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ n := by
+    rayleighSup (physicalSymTransferR M K1 K2) ^ n
+        ≤ ∑ k, (physicalSymTransferR M K1 K2 ^ n) k k
+      ∧ ∑ k, (physicalSymTransferR M K1 K2 ^ n) k k
+        ≤ 2 ^ M * rayleighSup (physicalSymTransferR M K1 K2) ^ n := by
+  rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]                  -- `W_ℝ := ϱ(W)`（`def_W_real`）
   have hcard : 1 ≤ Fintype.card (Conf M) := by
     rw [card_conf_nat]
     exact power_of_two_in_integers_is_at_least_one M
@@ -820,16 +817,14 @@ theorem trace_power_sandwich_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {n : 
 /-- **人手 `partition_function_sandwich`（具体的な `Z(K_1,K_2)` と具体的な `W` について）**:
 `c(M_col)^{N_row} ≤ Z(K_1,K_2) ≤ 2^{M_col} c(M_col)^{N_row}`（`ℝ` の順序）、`c(M_col) := sup{x^⊤W_ℝx | ‖x‖ = 1}`。
 人手の 2 行の鎖 2 本（`Z(K_1,K_2) = T ≥ c^{N_row}`、`Z(K_1,K_2) = T ≤ 2^{M_col}c^{N_row}`）と 1 対 1 の `calc`。準備の `Z(K_1,K_2) = T` は
-`partition_function_eq_sum_diag_W_real_pow`、不等式は `trace_power_sandwich_physical`（`n → N_row`）。主張の `c(M_col)` を実成分で組んだ
-`physicalSymTransferR` の上限で述べるので、冒頭の 1 行で `W_ℝ = ϱ(W)` へ書き換える（`physicalSymTransferR_eq_realMatrixOfRealEntries`。人手の `W_ℝ` は `def_W_real` の `ϱ(W)` 一つなので、この行に人手の行は無い）。 -/
+`partition_function_eq_sum_diag_W_real_pow`、不等式は `trace_power_sandwich_physical`（`n → N_row`）。人手の `W_ℝ`（`def_W_real`）は
+Lean の `physicalSymTransferR` である。 -/
 theorem partition_function_sandwich_physical {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2)
     {Nrow : ℕ} (hN : 1 ≤ Nrow) :
     rayleighSup (physicalSymTransferR M K1 K2) ^ Nrow ≤ partitionFunction Nrow M K1 K2
       ∧ partitionFunction Nrow M K1 K2
         ≤ 2 ^ M * rayleighSup (physicalSymTransferR M K1 K2) ^ Nrow := by
-  rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]                      -- `W_ℝ = physicalSymTransferR`（人手の行なし。主張の読み替え）
-  set WR := realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-    (physicalSymTransferC_hasRealEntries K1 hK2) with hWR
+  set WR := physicalSymTransferR M K1 K2 with hWR                                -- `W_ℝ`（`def_W_real`）
   have hZT : partitionFunction Nrow M K1 K2 = ∑ k, (WR ^ Nrow) k k :=             -- 準備の `Z(K_1,K_2) = T`
     partition_function_eq_sum_diag_W_real_pow hK1 hK2 hN
   have h := trace_power_sandwich_physical (M := M) K1 hK2 hN

@@ -12,10 +12,11 @@
 | --- | --- |
 | `W_has_positive_entries` の言い換えの形「すべての `k, l` について `W_kl > 0`、すなわち `W_kl = w_ℂ` を満たす `w ∈ ℝ_{>0}` が在る」（人手の最後の段: `μ ↦ ν(ι(μ))` の全単射性で `k = ν(ι(λ))`・`l = ν(ι(λ'))` と書き、主張を `(λ, λ')` で使う） | `W_has_positive_entries_as_inclusion` |
 | `W_real_has_positive_entries` の 2 行の鎖 `((W_ℝ)_kl)_ℂ = W_kl = w_ℂ` と `inclusion_rr_to_cc_is_injective`（`a → (W_ℝ)_kl`, `b → w`）、`w > 0` | `W_real_has_positive_entries` の `calc` の 2 段と結び |
+| `epsilon_real_commutes_with_W_real` の準備 `W_ℝ = ϱ(W)`（`def_W_real`。`W` の成分の実性は `W_is_real_symmetric_positive_definite`） | `epsilon_real_commutes_with_W_real` の冒頭の `rw` |
 | `epsilon_real_commutes_with_W_real` の 3 行の鎖 `ε_ℝW_ℝ = ϱ(εW) = ϱ(Wε) = W_ℝε_ℝ` | `epsilon_real_commutes_with_W_real` の `calc` の 3 段 |
 
-- 人手の `W_ℝ` は `realMatrixOfRealEntries (physicalSymTransferC …) (physicalSymTransferC_hasRealEntries …)`（`def_W_real`）、
-  人手の `ε_ℝ` は `epsilonReal n`（`def_epsilon_real`、人手の `M_col` は `n + 1`）である。
+- 人手の `W_ℝ`（`def_W_real`）は Lean の `physicalSymTransferR`（`= realMatrixOfRealEntries (physicalSymTransferC …) (physicalSymTransferC_hasRealEntries …)`、
+  `physicalSymTransferR_eq_realMatrixOfRealEntries`）、人手の `ε_ℝ` は `epsilonReal n`（`def_epsilon_real`、人手の `M_col` は `n + 1`）である。
 - 人手の `W_has_positive_entries` の主張の形（複素行列 `W` の `ι(μ), ι(μ')` 成分が `w_ℂ`、`w ∈ ℝ_{>0}`）は
   `ClaimPhysicalWHasPositiveEntries.lean` の `W_has_positive_entries`。`W_has_positive_entries_as_inclusion` は、
   人手の最後の段どおり `configBasisIso` の全射性で `k = ι(λ)`・`l = ι(λ')` と書き、それを `(λ, λ')` で引く。
@@ -58,16 +59,13 @@ theorem W_has_positive_entries_as_inclusion {M : ℕ} {K1 K2 : ℝ} (hK1 : 0 < K
 （`a → (W_ℝ)_kl`, `b → w`）を当てて `(W_ℝ)_kl = w > 0`。 -/
 theorem W_real_has_positive_entries {M : ℕ} (_hM : 1 ≤ M) {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2)
     (k l : Conf M) :
-    0 < realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-      (physicalSymTransferC_hasRealEntries K1 hK2) k l := by
+    0 < physicalSymTransferR M K1 K2 k l := by
   obtain ⟨w, hw, hW⟩ := W_has_positive_entries_as_inclusion (M := M) hK1 hK2 k l
-  have h : realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-      (physicalSymTransferC_hasRealEntries K1 hK2) k l = w :=
+  have h : physicalSymTransferR M K1 K2 k l = w :=
     inclusion_rr_to_cc_is_injective <|
-      calc ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-              (physicalSymTransferC_hasRealEntries K1 hK2) k l : ℝ) : ℂ)
+      calc ((physicalSymTransferR M K1 K2 k l : ℝ) : ℂ)
           = physicalSymTransferC M K1 K2 k l :=
-            ofReal_realMatrixOfRealEntries_apply _ _ k l                       -- `def_W_real`
+            ofReal_physicalSymTransferR_apply K1 hK2 k l                       -- `def_W_real`
         _ = (w : ℂ) := hW                                                     -- `w` の取り方（`W_has_positive_entries`）
   rw [h]
   exact hw                                                                    -- `w ∈ ℝ_{>0}`
@@ -76,10 +74,9 @@ theorem W_real_has_positive_entries {M : ℕ} (_hM : 1 ≤ M) {K1 K2 : ℝ} (hK1
 準備（`ε, W ∈ Mat^re`、`ε_ℝ = ϱ(ε)`、`W_ℝ = ϱ(W)`）は `epsilonReal` の定義と `epsilon_hasRealEntries`・`physicalSymTransferC_hasRealEntries`。
 人手の `εW = Wε`（`epsilon_commutes_with_W`）は Lean の `epsilon_commute_physicalSymTransferC`。 -/
 theorem epsilon_real_commutes_with_W_real (n : ℕ) {K1 K2 : ℝ} (_hK1 : 0 < K1) (hK2 : 0 < K2) :
-    epsilonReal n * realMatrixOfRealEntries (physicalSymTransferC (n + 1) K1 K2)
-        (physicalSymTransferC_hasRealEntries K1 hK2)
-      = realMatrixOfRealEntries (physicalSymTransferC (n + 1) K1 K2)
-          (physicalSymTransferC_hasRealEntries K1 hK2) * epsilonReal n :=
+    epsilonReal n * physicalSymTransferR (n + 1) K1 K2
+      = physicalSymTransferR (n + 1) K1 K2 * epsilonReal n := by
+  rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]                  -- 準備の `W_ℝ = ϱ(W)`（`def_W_real`）
   calc epsilonReal n * realMatrixOfRealEntries (physicalSymTransferC (n + 1) K1 K2)
           (physicalSymTransferC_hasRealEntries K1 hK2)
       = realMatrixOfRealEntries (epsilon (n + 1) * physicalSymTransferC (n + 1) K1 K2)

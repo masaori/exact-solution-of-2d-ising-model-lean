@@ -90,8 +90,9 @@ theorem c_le_twice_c_plus_physical (n : ℕ) {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
         (physicalSymTransferC_hasRealEntries K1 hK2)) (epsilonReal n)) :
     rayleighSup (realMatrixOfRealEntries (physicalSymTransferC (n + 1) K1 K2)
         (physicalSymTransferC_hasRealEntries K1 hK2)) ≤ 2 * Λ := by
-  set W := realMatrixOfRealEntries (physicalSymTransferC (n + 1) K1 K2)
-    (physicalSymTransferC_hasRealEntries K1 hK2) with hWdef
+  -- `W_ℝ = ϱ(W)`（`def_W_real`）を、引く主張が述べる形の `physicalSymTransferR` で読む
+  rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2] at hΛ ⊢
+  set W := physicalSymTransferR (n + 1) K1 K2 with hWdef
   -- 準備: `W_real_has_positive_entries` より `(W_ℝ)_kl > 0`、とくに `(W_ℝ)_kl ≥ 0`
   have hWnn : ∀ k l, 0 ≤ W k l := fun k l => (W_real_has_positive_entries (Nat.le_add_left 1 n) hK1 hK2 k l).le
   -- 各 `x`（`‖x‖ = 1`）で `x^⊤W_ℝx ≤ 2Λ`

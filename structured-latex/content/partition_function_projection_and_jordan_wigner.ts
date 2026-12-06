@@ -2280,7 +2280,7 @@ Z_mY_m
 &= \overbrace{(\sigma^x\sigma^x)\boxtimes\cdots\boxtimes(\sigma^x\sigma^x)}^{m-1}\boxtimes(\sigma^z\sigma^y)\boxtimes(II)\boxtimes\cdots\boxtimes(II)
 && (\because \text{クロネッカー積の積の規則}) \\
 &= \overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes(-i\,\sigma^x)\boxtimes I\boxtimes\cdots\boxtimes I
-&& (\because \sigma^x\sigma^x=I\ \text{と Step 0}) \\
+&& (\because \sigma^x\sigma^x=I\ \text{（}\blkref{pauli_matrix_products}\text{）と Step 0}) \\
 &= -i\,\sigma_m^x
 && (\because \text{第 }m\text{ 因子についての複素線型性と Step 1})
 \end{aligned}`,
@@ -2342,6 +2342,7 @@ V_2
         "2026-11-01: Step 0 の鎖で、2 つの事実を 1 段に束ねていた「行列のスカラー倍の定義」の段を、def_matrix_scalar_multiple を引く段と、ℂ の事実（0·z = 0、加法の単位元、z·0 = 0、積の単位元・可換律、multiply_by_minus_one）を 1 段に 1 つずつ使う段に割った。「ℂ の四則」で複数の事実を束ねていた段も同じく割り、「2×2 行列の積の成分計算」「Pauli 行列の定義」を mat_mult・pauli_matrix_products へのラベル参照に替えた。主張は変えていない。",
         "2026-11-13（Lean の通しの証明のゴールラインの確認）: 証明の冒頭で σ^x, σ^y, σ^z と I を置く段落の出典と、Step 0 の鎖の 1 行目（σ の成分）と最後の行（= -iσ^x）の根拠 2 行を、pauli_matrix_products（Pauli 行列の積の主張）から Pauli 行列の定義 def_pauli_matrices に替え、I := I_{Mat(2,C)} は def_identity_matrix（n = 2）から引く形にした（Pauli 行列の定義を主張から分けたため）。式は不変。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: Step 0 の鎖で、左から足す 0_C（第 2 行）と右から足す 0_C（第 1 行）を「0_C は加法の単位元」の 1 行でまとめて消していた行を、左から足す 0_C（complex_zero_plus_is_original を 2 か所へ）と右から足す 0_C（complex_numbers_form_a_field の加法の単位元を 2 か所へ）の 2 行に分けた。complex_numbers_form_a_field が示すのは z + 0_C = z だけであるため。式の両端は不変。",
+        "2026-12-06: Step 2 の第 3 行の根拠 σ^xσ^x = I に、出典の pauli_matrix_products の参照を足した（2026-11-13 に Pauli 行列の出典を定義へ替えたとき、この行の積の公式の参照が落ちていた）。式は不変。",
       ],
     },
   },
