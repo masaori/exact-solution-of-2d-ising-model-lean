@@ -62,9 +62,6 @@ Ising2D.CheckFermiSetup.commute_nOp_Qproj
 Ising2D.CheckFermiSetup.finrank_range_Qproj
 Ising2D.CheckFermiSetup.gval_eq_sum_fin
 Ising2D.CheckFermiSetup.gval_neg
-Ising2D.CheckFermiSetup.nOpProd
-Ising2D.CheckFermiSetup.nOpProd_empty
-Ising2D.CheckFermiSetup.nOpProd_eq
 Ising2D.CheckFermiSetup.nOp_eq
 Ising2D.CheckFermiSetup.nOp_mul_Qproj
 Ising2D.CheckFermiSetup.nOp_mul_Qproj_step3
@@ -72,9 +69,6 @@ Ising2D.CheckFermiSetup.nOp_mul_projFactor_step3
 Ising2D.CheckFermiSetup.nonzero_elements_of_images_of_check_Q_form_basis
 Ising2D.CheckFermiSetup.projFactor_comm_factor_step1
 Ising2D.CheckFermiSetup.projFactor_mul_projFactor_eq_zero_step1
-Ising2D.CheckFermiSetup.trace_nOp
-Ising2D.CheckFermiSetup.trace_nOpProd
-Ising2D.CheckFermiSetup.trace_nOpProd_univ
 Ising2D.Conjugation.conj_comp_matrix
 Ising2D.Conjugation.conj_comp_matrix_of_chains
 Ising2D.Conjugation.conj_mul_matrix

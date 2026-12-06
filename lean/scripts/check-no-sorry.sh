@@ -2929,7 +2929,7 @@ targets=(
   Ising2D.CheckFermiSetup.commute_cre_nOp_of_necSuf
   Ising2D.CheckFermiSetup.commute_ann_nOp_of_necSuf
   Ising2D.CheckFermiSetup.nOp_mul_nOp_of_ne_of_necSuf
-  Ising2D.CheckFermiSetup.trace_nOpProd
+  Ising2D.CheckFermiSetup.trace_nOpProd_of_necSuf
   Ising2D.CheckFermiSetup.trace_projFactorProd
   Ising2D.CheckFermiSetup.trace_identity_base_case
   Ising2D.CheckFermiSetup.ann_mul_identity_prep2
@@ -2940,8 +2940,8 @@ targets=(
   Ising2D.CheckFermiSetup.trace_mul_projFactor_eq_half
   Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft
   Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft_of_necSuf
-  Ising2D.CheckFermiSetup.trace_nOp
-  Ising2D.CheckFermiSetup.trace_nOpProd_univ
+  Ising2D.CheckFermiSetup.trace_nOp_of_necSuf
+  Ising2D.CheckFermiSetup.trace_nOpProd_univ_of_necSuf
   Ising2D.CheckFermiSetup.nOp_mul_nOp_of_sq
   Ising2D.CheckFermiSetup.nOp_mul_one_sub_nOp
   Ising2D.CheckFermiSetup.one_sub_nOp_mul_nOp
@@ -2962,12 +2962,10 @@ targets=(
   Ising2D.CheckFermiSetup.Qproj_sq_eq_mul_self_step1
   Ising2D.CheckFermiSetup.Qproj_mul_self_step1
   Ising2D.CheckFermiSetup.Qproj_sq_step1
-  Ising2D.CheckFermiSetup.Qproj_mul_self_of_necSuf
   Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne
   Ising2D.CheckFermiSetup.projFactor_mul_projFactor_eq_zero_step1
   Ising2D.CheckFermiSetup.projFactor_comm_factor_step1
   Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne_step1
-  Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne_of_necSuf
   Ising2D.CheckFermiSetup.sum_Qproj
   Ising2D.CheckFermiSetup.projFactor_finsetOfBinWord
   Ising2D.CheckFermiSetup.rFactor_one_add_rFactor_zero
@@ -2975,14 +2973,11 @@ targets=(
   Ising2D.CheckFermiSetup.sum_Qproj_step2
   Ising2D.NecSuf.binWordSum_eq_sum
   Ising2D.CheckFermiSetup.sum_Qproj_eq_binWordSum
-  Ising2D.CheckFermiSetup.sum_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.nOp_mul_projFactor_comm_step3
   Ising2D.CheckFermiSetup.nOp_mul_projFactor_step3
   Ising2D.CheckFermiSetup.nOp_mul_Qproj_step3
   Ising2D.CheckFermiSetup.Qproj_mul_nOp_step3
-  Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.nOp_mul_Qproj
-  Ising2D.CheckFermiSetup.commute_nOp_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.commute_nOp_Qproj
   Ising2D.CheckFermiSetup.trace_Qproj
   Ising2D.CheckFermiSetup.finrank_range_Qproj
