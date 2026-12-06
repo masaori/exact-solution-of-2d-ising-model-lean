@@ -8,7 +8,7 @@
 具体版のファイルは本ファイルを import しない。
 -/
 import Ising2D.NecSuf.PermMatrix
-import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonIsRealSymmetric
+import Ising2D.RoutesNotAdopted.MinusSector.ClaimEpsilonIsSignFlipPermutation
 
 namespace Ising2D
 

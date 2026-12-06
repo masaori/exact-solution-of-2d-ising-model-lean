@@ -20,7 +20,9 @@ Lean でも `(2 : ℝ) ^ M` である。(2) の `M_col N_row`・`M_col` は人�
 
 ## 人手証明との対応
 
-- 主張の段落の `W_ℝ`（人手 `def_W_real`）: 欄の主の宣言 `physicalSymTransferR` で述べる
+- 主張の段落の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（人手 `power_of_two_in_integers_is_at_least_one`）: `card_conf_eq_power_of_two_at_least_one`
+- 主張の段落の `W_ℝ`（人手 `def_W_real`）: `physicalSymTransferR` で述べる。`W` の成分が実数であること（人手 `W_is_real_symmetric_positive_definite`）は
+  `physicalSymTransferC_hasRealEntries` で、`W_ℝ = ϱ(W)` は `physicalSymTransferR_eq_realMatrixOfRealEntries`
 - 主張の前提 `c(M_col) ∈ ℝ_{>0}`（人手 `def_rayleigh_sup`）: `rayleighSup_physicalSymTransferR_pos`
 - (1): 人手 `partition_function_sandwich`（`partition_function_sandwich_physical`）
 - (2): 人手 `limit_of_log_Z_in_N_row` を具体的な `Z` と `c(M)` に適用した `onsager_limit_in_N_row_physical`
@@ -36,6 +38,7 @@ Lean でも `(2 : ℝ) ^ M` である。(2) の `M_col N_row`・`M_col` は人�
 -/
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.PhysicalPartitionFunctionSandwich
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimLimitInNRow
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimScalarLimitIsUnique
 
 namespace Ising2D
 
@@ -51,14 +54,22 @@ variable {M : ℕ}
 人手 `limit_of_log_Z_in_N_row` の証明冒頭の「`def_rayleigh_sup` より `c > 0`」は、
 `def_rayleigh_sup` の `c(M_col) ∈ ℝ_{>0}` を本文の `W_ℝ` について述べた `rayleighSup_physicalSymTransferR_pos`。
 含意の鎖の 1 行目の挟み撃ち `c^{N_row} ≤ Z ≤ 2^M c^{N_row}` は `partition_function_sandwich_physical`
-（人手 `partition_function_sandwich`）が与える。残りの鎖は一般形 `limit_of_log_Z_in_N_row`（`ClaimLimitInNRow.lean`）。 -/
+（人手 `partition_function_sandwich`）が与える。残りの鎖は一般形 `limit_of_log_Z_in_N_row`（`ClaimLimitInNRow.lean`）。
+証明の結びの「極限は `scalar_limit_is_unique` により一つに定まるので、主張の極限は存在して値は `a`」は、
+同じ列が `a'` へ収束するなら `a' = a`（`real_scalar_limit_is_unique`）の段である。 -/
 theorem onsager_limit_in_N_row_physical {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2) {m : ℕ} (hm : 2 ≤ m) :
     Tendsto (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (partitionFunction N m K1 K2))
-      atTop (𝓝 (1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m K1 K2)))) :=
-  limit_of_log_Z_in_N_row hm
+      atTop (𝓝 (1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m K1 K2)))) := by
+  have hlim := limit_of_log_Z_in_N_row hm
     (rayleighSup_physicalSymTransferR_pos K1 hK2)                               -- `def_rayleigh_sup` より `c > 0`
     (fun _ hN => (partition_function_sandwich_physical (M := m) hK1 hK2 hN).1)
     (fun _ hN => (partition_function_sandwich_physical (M := m) hK1 hK2 hN).2)
+  -- 極限は `scalar_limit_is_unique` により一つに定まる: 同じ列が `a'` へ収束するなら `a' = a`
+  have _huniq : ∀ a' : ℝ,
+      Tendsto (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (partitionFunction N m K1 K2)) atTop (𝓝 a') →
+        a' = 1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m K1 K2)) :=
+    fun _ h' => real_scalar_limit_is_unique h' hlim
+  exact hlim
 
 /-- **人手 `partition_function_sandwich_and_limit_in_N_row`**:
 `K_1, K_2 > 0`、`M_col ≥ 2` で、`c(M_col) > 0`、`N_row ≥ 1` で `c(M_col)^{N_row} ≤ Z ≤ 2^{M_col} c(M_col)^{N_row}`、
@@ -72,6 +83,12 @@ theorem partition_function_sandwich_and_limit_in_N_row {K1 K2 : ℝ} (hK1 : 0 < 
               ≤ 2 ^ M * rayleighSup (physicalSymTransferR M K1 K2) ^ Nrow)
       ∧ Tendsto (fun Nrow : ℕ => 1 / ((M : ℝ) * Nrow) * Real.log (partitionFunction Nrow M K1 K2))
           atTop (𝓝 (1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K1 K2)))) := by
+  -- 主張の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W ∈ Mat(d,ℂ)`・`W_ℝ ∈ Mat(d,ℝ)`・`x ∈ ℝ^d` は添字 `Conf M`
+  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
+  -- 主張の「`W` の成分はすべて実数（`W_is_real_symmetric_positive_definite`）、その成分を実数として並べた `W_ℝ`（`def_W_real`）」
+  have _hWR : physicalSymTransferR M K1 K2
+      = realMatrixOfRealEntries (physicalSymTransferC M K1 K2) (physicalSymTransferC_hasRealEntries K1 hK2) :=
+    physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2
   -- 前提: c(M_col) > 0（人手 def_rayleigh_sup）
   have hc : 0 < rayleighSup (physicalSymTransferR M K1 K2) :=
     rayleighSup_physicalSymTransferR_pos K1 hK2

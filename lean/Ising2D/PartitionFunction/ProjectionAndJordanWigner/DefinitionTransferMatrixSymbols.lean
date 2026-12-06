@@ -662,26 +662,6 @@ theorem xString_succ (m : ℕ) (h : m < M) :
     rw [if_neg (by omega : ¬ ((i : ℕ) < m + 1)), if_neg (by omega : ¬ ((i : ℕ) < m)),
       if_neg hne, mul_one]
 
-/-- 原文どおりの分解 `σ^x_1 ⋯ σ^x_{m-1} A_m = (σ^x_1 ⋯ σ^x_{m-1}) · A_m`。
-`Z_m`（`A = σ^z`）と `Y_m`（`A = σ^y`）に共通の補題。 -/
-theorem jw_eq_xString_mul (m : Fin M) (A : Matrix (Fin 2) (Fin 2) ℂ) :
-    siteProd M (jwFamily m A) = xString M (m : ℕ) * siteOp m A := by
-  rw [xString, siteOp_apply, ← siteProd_mul]
-  congr 1
-  funext i
-  simp only [Pi.mul_apply, Function.update_apply, Pi.one_apply]
-  -- 人手の添字 `finIndexToZZ M i` を人手の `m` の添字 `finIndexToZZ M m` と ℤ で比べる（`def_index_set_from_one_to_n`）。定義 `jwFamily` へは `finIndexToZZ_lt_iff_val_lt` で移す
-  rcases lt_trichotomy (finIndexToZZ M i) (finIndexToZZ M m) with h | h | h
-  · have hv : (i : ℕ) < (m : ℕ) := (finIndexToZZ_lt_iff_val_lt M i m).1 h
-    have hne : i ≠ m := fun he => by rw [he] at h; exact lt_irrefl _ h
-    rw [jwFamily_of_lt hv, if_pos hv, if_neg hne, mul_one]
-  · have he : i = m := (finIndexToZZ_bijective_onto_index_set M).1 _ _ h
-    subst he
-    rw [jwFamily_self, if_neg (lt_irrefl _), if_pos rfl, one_mul]
-  · have hv : (m : ℕ) < (i : ℕ) := (finIndexToZZ_lt_iff_val_lt M m i).1 h
-    have hne : i ≠ m := fun he => by rw [he] at h; exact lt_irrefl _ h
-    rw [jwFamily_of_gt hv, if_neg (by omega : ¬ ((i : ℕ) < (m : ℕ))), if_neg hne, mul_one]
-
 /-- 原文どおりの分解 `Z_m = (σ^x_1 ⋯ σ^x_{m-1}) σ^z_m`。 -/
 theorem Z_eq_xString_mul (m : Fin M) : Z m = xString M (m : ℕ) * sigmaZ m := by
   calc

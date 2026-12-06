@@ -78,6 +78,8 @@
 | `moment_log_convexity` を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの（`W` の実対称性は `W_is_real_symmetric_positive_definite`、`W_ℝ` の対称性・正定値性は `W_real_is_symmetric`・`W_real_is_positive_definite`） | `moment_log_convexity_physical`（一般の `W` の具体版は `ClaimMomentLogConvexity.lean` の `moment_log_convexity`） |
 | `trace_power_sandwich` を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの（下側は【上限への移行】、上側は `trace_power_upper_bound`） | `trace_power_sandwich_physical` |
 | `partition_function_sandwich`（準備の `Z(K_1,K_2) = T`（`T := Σ_k ((W_ℝ)^{N_row})_kk`）→ `trace_power_sandwich` の両側の評価を `n = N_row` に適用） | `partition_function_sandwich_physical` |
+| 主張の冒頭や証明の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`。`W_is_real_symmetric_positive_definite`・`W_real_is_symmetric`・`W_real_is_positive_definite`・`W_real_is_positive_semidefinite`・`trace_of_W_power_via_W_real`・`rayleigh_bounds_operator_norm`・`partition_function_sandwich`） | 各主張の主の宣言の冒頭の `_hd`（`card_conf_eq_power_of_two_at_least_one`、`DefinitionSymmetrizedTransferMatrix.lean`）。`rayleigh_bounds_operator_norm` は本文の `W_ℝ` について述べた `rayleigh_bounds_operator_norm_pow_physical` の冒頭 |
+| `partition_function_sandwich` の主張の「`partition_function_via_transfer_matrix` と同じ設定のもと」 | `partition_function_sandwich_physical` の冒頭の `_hset`（その設定で `(Z(K_1,K_2))_ℂ = tr((V_1V_2)^{N_row})` が成り立つこと） |
 
 - Step 3 の `scalar_multiple_factors_out_of_right_factor`・`scalar_multiple_factors_out_of_left_factor` は、添字が `Conf M` の行列なので
   `TensorPow M` の系 `mul_smul_matrix_tensorPow`・`smul_mul_matrix_tensorPow`（必要十分版の特殊化。具体版は添字 `Fin n` の
@@ -476,6 +478,8 @@ theorem physicalSymTransferC_hasRealEntries (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2)
 /-- **人手 `W_is_real_symmetric_positive_definite` Step 3 の結論「`W` は実対称」**（`def_real_symmetric_complex_matrix`）。 -/
 theorem physicalSymTransferC_isRealSymmetric (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
     MatrixIsRealSymmetric (physicalSymTransferC M K1 K2) :=
+  -- 証明の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W ∈ Mat(d,ℂ)` は Lean の `TensorPow M`
+  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
   ⟨physicalSymTransferC_hasRealEntries K1 hK2, physicalSymTransferC_transpose K1 hK2⟩
 
 /-- **人手 `def_W_real` の `W_ℝ := ϱ(W)`（`def_real_matrix_of_real_entry_matrix`、`B → W`）を具体的な `W` について**:
@@ -525,6 +529,8 @@ theorem W_real_entry_symm (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (k l : Conf M) :
 成分では `(W_ℝ)_lk = (W_ℝ)_kl`）。`k, l` は任意なので、上の鎖を各 `k, l` に当てる。 -/
 theorem W_real_is_symmetric (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
     (physicalSymTransferR M K1 K2).IsSymm :=
+  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W_ℝ ∈ Mat(d,ℝ)` は添字 `Conf M` の実行列
+  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
   Matrix.IsSymm.ext fun k l => W_real_entry_symm K1 hK2 l k
 
 /-- 人手 `W_real_is_symmetric`（`PhysicalEvenSectorBridge.lean` が使う名前）。 -/
@@ -605,6 +611,8 @@ theorem conjugate_bilinear_value_of_real_vector_W (K1 : ℝ) {K2 : ℝ} (hK2 : 0
 theorem W_real_is_positive_definite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ) (hx : x ≠ 0) :
     0 < x ⬝ᵥ realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
       (physicalSymTransferC_hasRealEntries K1 hK2) *ᵥ x := by
+  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`x ∈ ℝ^d` は `x : Conf M → ℝ`
+  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
   have hξ : (fun k => (x k : ℂ)) ≠ 0 := by
     obtain ⟨k, hk⟩ := Function.ne_iff.mp hx                                     -- `x_k ≠ 0` となる `k`
     intro h
@@ -629,6 +637,8 @@ theorem physicalSymTransferR_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Co
 人手の `u ≠ 0` の側（`W_real_is_positive_definite`）と `u = 0` の 5 行の鎖は `psd_of_pd`（`ClaimOperatorBound.lean`）の 2 つの場合である。 -/
 theorem W_real_is_positive_semidefinite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (u : Conf M → ℝ) :
     0 ≤ u ⬝ᵥ physicalSymTransferR M K1 K2 *ᵥ u :=
+  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`u ∈ ℝ^d` は `u : Conf M → ℝ`
+  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
   psd_of_pd (physicalSymTransferR_posDef K1 hK2) u
 
 /-- **人手 `def_rayleigh_sup` の `c(M_col) ∈ ℝ_{>0}` を本文の `W_ℝ` について**: `rayleighSup_pos` に
@@ -650,6 +660,8 @@ theorem rayleigh_bounds_operator_norm_pow_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 
     (x : Conf M → ℝ) :
     vecNorm (physicalSymTransferR M K1 K2 ^ k *ᵥ x)
       ≤ rayleighSup (physicalSymTransferR M K1 K2) ^ k * vecNorm x :=
+  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W_ℝ ∈ Mat(d,ℝ)`・`x ∈ ℝ^d` は添字 `Conf M`
+  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
   rayleigh_bounds_operator_norm_pow (W_real_is_symmetric K1 hK2) (W_real_is_positive_semidefinite K1 hK2)
     (rayleighSup_physicalSymTransferR_pos K1 hK2) k x
 
@@ -714,6 +726,8 @@ theorem physicalSymTransferC_isUnit (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
 theorem trace_of_W_power_via_W_real (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (q : ℕ) :
     (physicalSymTransferC M K1 K2 ^ q).trace
       = ((∑ k, (physicalSymTransferR M K1 K2 ^ q) k k : ℝ) : ℂ) := by
+  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W ∈ Mat(d,ℂ)`・`W_ℝ ∈ Mat(d,ℝ)` は添字 `Conf M`
+  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
   rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]                  -- `W_ℝ := ϱ(W)`（`def_W_real`）
   set hW := physicalSymTransferC_hasRealEntries (M := M) K1 hK2
   calc (physicalSymTransferC M K1 K2 ^ q).trace
@@ -824,6 +838,12 @@ theorem partition_function_sandwich_physical {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
     rayleighSup (physicalSymTransferR M K1 K2) ^ Nrow ≤ partitionFunction Nrow M K1 K2
       ∧ partitionFunction Nrow M K1 K2
         ≤ 2 ^ M * rayleighSup (physicalSymTransferR M K1 K2) ^ Nrow := by
+  -- 主張の「`partition_function_via_transfer_matrix` と同じ設定のもと」: `K_1, K_2 ∈ ℝ_{>0}`、`N_row ∈ ℤ_{≥1}` の
+  -- `Z(K_1,K_2)` と `V_1, V_2` は、その主張 `(Z(K_1,K_2))_ℂ = tr((V_1V_2)^{N_row})` が成り立つ設定である
+  have _hset : ((partitionFunction Nrow M K1 K2 : ℝ) : ℂ) = ((V1 M K1 * V2 M K2) ^ Nrow).trace :=
+    partition_function_via_transfer_matrix hK1 hK2 hN
+  -- 証明の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W ∈ Mat(d,ℂ)`・`W_ℝ ∈ Mat(d,ℝ)` は添字 `Conf M`
+  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
   set WR := physicalSymTransferR M K1 K2 with hWR                                -- `W_ℝ`（`def_W_real`）
   have hZT : partitionFunction Nrow M K1 K2 = ∑ k, (WR ^ Nrow) k k :=             -- 準備の `Z(K_1,K_2) = T`
     partition_function_eq_sum_diag_W_real_pow hK1 hK2 hN

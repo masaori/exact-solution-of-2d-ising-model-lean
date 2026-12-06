@@ -16,7 +16,7 @@
 
 - 人手の `M_col` は Lean の `n + 1`、`ε_ℝ` は `epsilonReal n`（`ClaimEpsilonRealFixedVectorIffInclusionInEvenEigenvectors.lean`）である。
 - 人手の `εε = I`（`epsilon_square_and_eigenvalues`。その `ε^2` は積 `εε`）は Lean の `epsilon_sq`。
-- 既存の `epsilonR_isSymm`・`epsilonR_mul_self`（`ClaimEpsilonIsRealSymmetric.lean`）は、`epsilonR_eq_epsilonReal` で読み替えると
+- 既存の `epsilonR_isSymm`・`epsilonR_mul_self`（`RoutesNotAdopted/MinusSector/ClaimEpsilonIsSignFlipPermutation.lean`）は、`epsilonR_eq_epsilonReal` で読み替えると
   同じ内容だが、成分表示 `epsilonR_apply`（`δ_{k,π(l)}`）から直接示していて人手と 1 対 1 ではない。人手と 1 対 1 なのは本ファイルの 2 つである。
 
 必要十分版は置かない。どちらの主張も、引いた主張（`epsilon_is_real_symmetric`・`epsilon_square_and_eigenvalues`・

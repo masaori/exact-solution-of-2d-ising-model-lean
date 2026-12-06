@@ -216,7 +216,7 @@ T_B(I)
     origin: { path: "_old/typst/parts/000_計算公式/046_claim_交換子と反交換子の関係.typ", ordinal: 47 },
     title: { text: "交換子と反交換子の関係" },
     labels: ["commutator_via_anticommutators"],
-    lean: ["Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm"],
+    lean: ["Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm", "Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),

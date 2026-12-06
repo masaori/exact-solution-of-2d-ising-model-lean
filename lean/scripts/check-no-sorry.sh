@@ -258,6 +258,7 @@ targets=(
   Ising2D.NecSuf.centralizer_is_scalar_semiring
   Ising2D.NecSuf.centralizer_is_scalar_commSemiring
   Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm
+  Ising2D.matComm_mul_eq_matAcomm_sub_matAcomm_tensorPow
   Ising2D.centralizer_is_scalar
   Ising2D.matrix_centralizer_is_scalar_of_necSuf
   Ising2D.centralizer_is_scalar_of_necSuf
@@ -313,6 +314,7 @@ targets=(
   Ising2D.sigmaXPrefixProduct_eq_xString
   Ising2D.epsilon_eq_siteProd_pauliX_by_induction
   Ising2D.epsilon_mul_self
+  Ising2D.epsilon_square_and_eigenvalues_kronecker_form
   Ising2D.NecSuf.prefix_eq_of_same_recursion
   Ising2D.NecSuf.prefix_terminal_mul_self
   Ising2D.epsilon_mul_self_of_necSuf
@@ -649,6 +651,9 @@ targets=(
   "Ising2D.NecSuf.neg_matrix_add_self'"
   Ising2D.matrix_power_exponent_law
   Ising2D.matrix_power_exponent_law_of_necSuf
+  Ising2D.real_exp_series_converges
+  Ising2D.matrix_exp_series_converges
+  Ising2D.commuting_matrix_commutes_with_exp
   "Ising2D.NecSuf.power_exponent_law'"
   "Ising2D.NecSuf.matrixExp_neg_mul_matrixExp'"
   Ising2D.matrixExp_neg_mul_matrixExp_of_necSuf
@@ -797,9 +802,9 @@ targets=(
   Ising2D.S1_isHermitian
   Ising2D.S1_transpose
   Ising2D.S1plus_isHermitian
-  Ising2D.S1plus_transpose
+  Ising2D.S1plus_isRealSymmetric_and_isHermitian
+  Ising2D.S2_isRealSymmetric_and_isHermitian
   Ising2D.S2_isHermitian
-  Ising2D.S2_transpose
   Ising2D.S2_isRealSymmetric
   Ising2D.S1plus_isRealSymmetric
   Ising2D.S2_isHermitian_by_anticommutation
@@ -909,7 +914,6 @@ targets=(
   Ising2D.epsProj_sq
   Ising2D.epsProj_add_epsProj_neg
   Ising2D.epsProj_mulVec_mem
-  Ising2D.epsProj_mulVec_eq_self
   Ising2D.epsilon_commute_sigmaX
   Ising2D.epsilon_anticomm_sigmaZ
   Ising2D.epsilon_anticomm_sigmaY
@@ -2333,8 +2337,6 @@ targets=(
   "Ising2D.NecSuf.pow_succ_transpose_apply'"
   "Ising2D.NecSuf.pow_entries_mem_and_transpose_eq'"
   Ising2D.NecSuf.hermitian_of_star_fixed_symmetric_entries
-  Ising2D.S2_isHermitian_of_real_symmetric
-  Ising2D.S1plus_isHermitian_of_real_symmetric
   Ising2D.real_coefficient_of_star_eq
   Ising2D.epsilon_hasRealEntries
   Ising2D.neg_I_mul_I

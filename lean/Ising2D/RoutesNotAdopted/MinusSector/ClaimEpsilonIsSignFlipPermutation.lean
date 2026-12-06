@@ -9,9 +9,10 @@
 本ファイルはその形式化の記録として残し、ビルドは通し続ける。
 
 本文の主張も使う部分（`π`（`flipConf`）、実行列 `epsilonR`、`ε` の成分表示 `epsilon_apply`、
-`epsilon_eq_ofReal_epsilonR`、`epsilonR_isSymm`、`epsilonR_mul_self`、`epsilonR_mulVec_apply`）は
-`Ising2D/ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonIsRealSymmetric.lean` へ移した。本ファイルに残したのは
-「`π` は不動点をもたない」と奇セクターの単位ベクトル `x_0` など、`(−)` セクターにだけ効く部分である。
+`epsilon_eq_ofReal_epsilonR`、`epsilonR_mulVec_apply`）は
+`Ising2D/ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonIsRealSymmetric.lean` へ移した。本ファイルに置くのは
+「`π` は不動点をもたない」と奇セクターの単位ベクトル `x_0` など、`(−)` セクターにだけ効く部分と、通しの証明が使わない
+`π∘π = id`（`flipConf_involutive`）とそれから従う `epsilonR_isSymm`・`epsilonR_mul_self`・`epsilonR_mulVec_single` である。
 
 必要十分版は `Ising2D/NecSuf/PermSector.lean`（同じラベル）。本ファイルはそれを import しない。
 (1) の成分の `0/1` と行の和は、実行列 `epsilonR` の成分表示 `epsilonR_apply` から直接示す。
@@ -23,8 +24,8 @@
 | 人手証明 | 本ファイル |
 | --- | --- |
 | `π(k) =`（スピン配置 `-s_k` の番号） | `Ising2D.flipConf`（`Conf M = Fin M → Fin 2` の全成分反転） |
-| (1) `ε e_k = e_{π(k)}`、成分は `0/1` | `epsilon_apply` / `epsilon_mulVec_basisVec` / `epsilonR_entry_zero_or_one` |
-| (2) `π∘π = id`、`π(k) ≠ k` | `flipConf_involutive` / `flipConf_ne_self` |
+| (1) `ε e_k = e_{π(k)}`、成分は `0/1` | `epsilon_apply` / `epsilon_mulVec_basisVec` / `epsilonR_mulVec_single` / `epsilonR_entry_zero_or_one` |
+| (2) `π∘π = id`、`π(k) ≠ k` | `flipConf_involutive` / `flipConf_ne_self`（その帰結の `epsilonR_isSymm` / `epsilonR_mul_self`） |
 | (3) `(εx)_k = x_{π(k)}` | `epsilonR_mulVec_apply` |
 | (4) `x_0 = (1/√2)(e_1 - e_{π(1)}) ∈ 𝓕^{(-)}∩ℝ^{2^M}`、`‖x_0‖ = 1` | `oddUnit` / `epsilonR_mulVec_oddUnit` / `vecNormSq_oddUnit` |
 | `c_minus_le_c_plus` Step 1 の `𝓡_- ≠ ∅`（(4) の `x_0`） | `sectorSet_neg_nonempty_epsilonR` |
@@ -52,6 +53,49 @@ open Matrix
 variable {M : ℕ}
 
 /-! ## スピン配置の符号反転 `π` -/
+
+theorem flipIdx_involutive : Function.Involutive flipIdx := by
+  intro i
+  fin_cases i <;> rfl
+
+/-- **人手証明 (2) の前半 `π∘π = id`。** -/
+theorem flipConf_involutive : Function.Involutive (flipConf (M := M)) := by
+  intro s
+  funext m
+  rw [flipConf_apply, flipConf_apply, flipIdx_involutive]
+
+/-! ## 実行列 `ε` の置換行列としての性質（`π∘π = id` から従うもの） -/
+
+/-- **人手証明 (1) `ε e_k = e_{π(k)}` の実行列版。** -/
+theorem epsilonR_mulVec_single (k : Conf M) :
+    epsilonR M *ᵥ (Pi.single k (1 : ℝ)) = Pi.single (flipConf k) 1 := by
+  funext l
+  rw [epsilonR_mulVec_apply]
+  by_cases h : l = flipConf k
+  · rw [h, flipConf_involutive k, Pi.single_eq_same, Pi.single_eq_same]
+  · rw [Pi.single_eq_of_ne (fun hc => h (by rw [← hc, flipConf_involutive])), Pi.single_eq_of_ne h]
+
+/-- 実行列 `ε` は対称（`π` が対合なので `δ_{k, π(l)} = δ_{l, π(k)}`）。 -/
+theorem epsilonR_isSymm : (epsilonR M).IsSymm := by
+  ext l k
+  show epsilonR M k l = epsilonR M l k
+  rw [epsilonR_apply, epsilonR_apply]
+  by_cases h : k = flipConf l
+  · rw [if_pos h, if_pos (by rw [h, flipConf_involutive])]
+  · rw [if_neg h, if_neg (fun hc => h (by rw [hc, flipConf_involutive]))]
+
+/-- 実行列 `ε` の 2 乗は単位行列（`π` が対合）。 -/
+theorem epsilonR_mul_self : epsilonR M * epsilonR M = 1 := by
+  ext l k
+  rw [Matrix.mul_apply, Finset.sum_eq_single (flipConf l)]
+  · rw [epsilonR_apply, if_pos rfl, one_mul, epsilonR_apply, flipConf_involutive, Matrix.one_apply]
+    simp [eq_comm]
+  · intro j _ hj
+    rw [epsilonR_apply, if_neg hj, zero_mul]
+  · intro h
+    exact absurd (Finset.mem_univ _) h
+
+/-! ## `π(k) ≠ k` -/
 
 theorem flipIdx_ne_self (i : Fin 2) : flipIdx i ≠ i := by
   fin_cases i <;> decide

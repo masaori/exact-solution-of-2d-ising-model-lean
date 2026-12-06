@@ -7,9 +7,8 @@
 人手 `iH_is_real_symmetric` の Step 0 の 2×2 の積と、Step 1 と Step 2 の鎖（`S_2 = K_2^*Σσ^x_m`・`S_1^{(+)} = K_1Σσ^z_mσ^z_{m+1} - K_1G`）と 1 対 1 に対応する。
 Step 3 の転置の 3 本の鎖（`(σ^x_m)^⊤ = σ^x_m`・`(σ^z_mσ^z_{m+1})^⊤ = σ^z_mσ^z_{m+1}`・`G^⊤ = G`）と、Step 3 の成分の実性の `σ^x_m`・`σ^z_mσ^z_{m+1}`・`G` の段落（`sigmaX_hasRealEntries`・`sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries`・`boundaryYXY_eq_neg_one_smul_real`・`boundaryYXY_hasRealEntries`）もこのファイルが持つ。
 Step 3 の `S_2`・`S_1^{(+)}` の転置の鎖（`S2_transpose_by_pauli_form`・`S1plus_transpose_by_pauli_form`）と成分の実性（`S2_hasRealEntries`・`S1plus_hasRealEntries`）もこのファイルが持つ。
-Step 3 の最後の文（`S_1^{(+)}`・`S_2` は実対称なので `real_symmetric_matrix_is_hermitian` よりエルミート）は `S2_isHermitian_of_real_symmetric`・`S1plus_isHermitian_of_real_symmetric` が持つ。
-人手の主張（`S_1^{(+)}`・`S_2` はエルミートで転置で不変）を使う側が引く `S1plus_isHermitian`・`S1plus_transpose`・`S2_isHermitian`・`S2_transpose` と、主張の「実対称」そのものの `S1plus_isRealSymmetric`・`S2_isRealSymmetric` も、
-これらの鎖から得る形でこのファイルの最後に置く（ファイル末尾の節の注意を見よ）。
+主張の「実対称」そのものの `S1plus_isRealSymmetric`・`S2_isRealSymmetric` は、これらの鎖から得る形でこのファイルの最後に置く（ファイル末尾の節の注意を見よ）。
+主張の全体（実対称で、とくにエルミート。Step 3 の最後の文が `real_symmetric_matrix_is_hermitian` を引く）は `S1plus_isRealSymmetric_and_isHermitian`・`S2_isRealSymmetric_and_isHermitian` が持つ。
 
 ## 人手証明との対応
 
@@ -37,11 +36,10 @@ Step 3 の最後の文（`S_1^{(+)}`・`S_2` は実対称なので `real_symmetr
 | Step 3 の `(S_1^{(+)})^⊤ = S_1^{(+)}` の 7 行（Step 2 の `S_1^{(+)}` の表示 → `transpose_of_matrix_difference` → `transpose_of_matrix_scalar_multiple` を 2 箇所 → `transpose_of_finite_sum_of_matrices` → `(σ^z_mσ^z_{m+1})^⊤` を各項へ → `G^⊤ = G` → Step 2 の表示） | `S1plus_transpose_by_pauli_form` の `calc` の 7 段 |
 | Step 3 の `S_2` の成分の実性（`σ^x_m` の成分の実性 → `finite_sum_of_real_entry_matrices_has_real_entries`（`r → M_col`） → Step 1 の表示 → `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → K_2^*`）） | `S2_hasRealEntries` |
 | Step 3 の `S_1^{(+)}` の成分の実性（`σ^z_mσ^z_{m+1}` の成分の実性 → `finite_sum_of_real_entry_matrices_has_real_entries`（`r → M_col-1`） → `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → K_1`、`B → Σσ^zσ^z` と `B → G`） → Step 2 の表示 → `difference_of_real_entry_matrices_has_real_entries`） | `S1plus_hasRealEntries` |
-| Step 3 の最後の文（成分の実性と転置での対称性を合わせて実対称（`def_real_symmetric_complex_matrix`） → `real_symmetric_matrix_is_hermitian`（`n → 2^{M_col}`, `A → S_2` と `A → S_1^{(+)}`）） | `S2_isHermitian_of_real_symmetric`・`S1plus_isHermitian_of_real_symmetric` |
-| 主張（`S_1^{(+)}`・`S_2` はエルミートで転置で不変）。係数は `K_1, K_2^* ∈ ℝ` の `(K_1)_ℂ`・`(K_2^*)_ℂ` | `S1plus_isHermitian`・`S1plus_transpose`・`S2_isHermitian`・`S2_transpose`（全ての `M` と、`star K = K` を満たす `K : ℂ` で述べる。`M_col ≥ 2` では上の鎖そのもの） |
+| Step 3 の最後の文（成分の実性と転置での対称性を合わせて実対称（`def_real_symmetric_complex_matrix`） → `real_symmetric_matrix_is_hermitian`） | `S1plus_isRealSymmetric_and_isHermitian`・`S2_isRealSymmetric_and_isHermitian`（実対称の部分は下の `S1plus_isRealSymmetric`・`S2_isRealSymmetric`） |
 | 主張（`S_1^{(+)}`・`S_2` は実対称。`def_real_symmetric_complex_matrix`） | `S1plus_isRealSymmetric`・`S2_isRealSymmetric`（全ての `M` と `K_1, K_2^* ∈ ℝ` で述べる。`M_col ≥ 2`（`S_2` は `M_col ≥ 1`）では成分の実性と転置の鎖の組） |
 
-- 人手は `K_1, K_2^* ∈ ℝ` を係数の位置で `(K_1)_ℂ`・`(K_2^*)_ℂ`（`inclusion_rr_to_cc` の略記）と書く。Lean は Step 1・Step 2 の表示と転置の鎖では、それを `ℂ` の元 `K1`・`K2star` として受け取る（このファイルの末尾の `S1plus_transpose`・`S2_transpose` と同じ）。
+- 人手は `K_1, K_2^* ∈ ℝ` を係数の位置で `(K_1)_ℂ`・`(K_2^*)_ℂ`（`inclusion_rr_to_cc` の略記）と書く。Lean は Step 1・Step 2 の表示と転置の鎖では、それを `ℂ` の元 `K1`・`K2star` として受け取る。
   これらの鎖は係数の実性を使わないので、仮定 `star K1 = K1` は置かない。
   係数の実性を使う成分の実性（`S2_hasRealEntries`・`S1plus_hasRealEntries`）では `K1 K2star : ℝ` として受け取り、人手の主張の前置きの読み方
   `(K_1)_ℂ`・`(K_2^*)_ℂ`（`inclusion_rr_to_cc` の略記）どおり `(K1 : ℂ)`・`(K2star : ℂ)` を係数にする。
@@ -843,81 +841,82 @@ theorem S1plus_hasRealEntries (K1 : ℝ) (r : ℕ) :
   rw [S1plus_eq_K1_smul_sub]                             -- Step 2 の `S_1^{(+)}` の表示
   exact sub_hasRealEntries_tensorPow _ _ hK1sum hK1G     -- `difference_of_real_entry_matrices_has_real_entries`（`A → (K_1)_ℂΣσ^zσ^z`, `B → (K_1)_ℂG`）
 
-/-- **人手 `iH_is_real_symmetric` Step 3 の最後の文（`S_2`）**: `S_2` の成分の実性と `(S_2)^⊤ = S_2` を合わせて実対称
-（`def_real_symmetric_complex_matrix`）とし、`real_symmetric_matrix_is_hermitian`（`n → 2^{M_col}`, `A → S_2`）でエルミートとする。 -/
-theorem S2_isHermitian_of_real_symmetric (K2star : ℝ) (r : ℕ) :
-    ((Complex.I * (K2star : ℂ)) • H2 (r + 1)).IsHermitian :=
-  real_symmetric_isHermitian_tensorPow _
-    ⟨S2_hasRealEntries K2star r, S2_transpose_by_pauli_form (K2star : ℂ) r⟩
-
-/-- **人手 `iH_is_real_symmetric` Step 3 の最後の文（`S_1^{(+)}`）**: `S_1^{(+)}` の成分の実性と `(S_1^{(+)})^⊤ = S_1^{(+)}` を合わせて
-実対称（`def_real_symmetric_complex_matrix`）とし、`real_symmetric_matrix_is_hermitian`（`n → 2^{M_col}`, `A → S_1^{(+)}`）でエルミートとする。 -/
-theorem S1plus_isHermitian_of_real_symmetric (K1 : ℝ) (r : ℕ) :
-    ((Complex.I * (K1 : ℂ)) • H1plus (r + 2)).IsHermitian :=
-  real_symmetric_isHermitian_tensorPow _
-    ⟨S1plus_hasRealEntries K1 r, S1plus_transpose_by_pauli_form (K1 : ℂ) r⟩
-
-/-! ## 主張: `S_1^{(+)}`・`S_2` はエルミートで転置で不変、実対称（使う側が引く形）
+/-! ## 主張: `S_1^{(+)}`・`S_2` は実対称（使う側が引く形）
 
 使う側（`ClaimVPlusPositiveDefinite.lean`・`ClaimVPlusRealEntries.lean`・`PhysicalPartitionFunctionSandwich.lean` は下の実対称性 `S1plus_isRealSymmetric`・`S2_isRealSymmetric` を引く）は、
-添字の個数を一般の `M` に、係数をエルミート性・転置では `star K = K` を満たす `K : ℂ`、実対称性では人手どおり `K : ℝ` に取って引く。次の 2 点で人手の主張と読み替える。
+添字の個数を一般の `M` に、係数を人手どおり `K : ℝ` に取って引く（`star K = K` を満たす `K : ℂ` で持つ使う側は `real_coefficient_of_star_eq` で読み替える）。次の 2 点で人手の主張と読み替える。
 
 - 係数: `star K = K` を満たす `K : ℂ` は `((K.re : ℝ) : ℂ) = K`（`Complex.conj_eq_iff_re`）なので、人手の `K ∈ ℝ` の `K_ℂ` として
   `K.re` を上の鎖に渡す（`real_coefficient_of_star_eq`）。
 - 添字の個数: 人手の主張は `M_col ≥ 2`（`def_H1_plus` の範囲）を主張の文に書いている。
   `S_1^{(+)}` の鎖は `M = r + 2` で述べたので、その範囲では上の鎖そのものである。`S_2` の鎖は Step 1 と Step 3 の `S_2` の段が
   `M_col ≥ 2` を使わないので `M = r + 1` で述べてあり、範囲外のうち `M = 1` も鎖で埋まる。鎖で埋まらない `M ≤ 1`（`S_1^{(+)}`）・`M = 0`（`S_2`）は、
-  反可換性による補助 `S1_isHermitian`・`S1_transpose`・`S2_isHermitian_by_anticommutation`・`H2_transpose`（`ClaimPositiveDefinite.lean`）で埋める。
-  人手の証明のどの段もこの場合を使わない。 -/
+  下の節「人手の主張の範囲外の場合」の、定義の成分を直接計算した補助で埋める。人手の証明のどの段もこの場合を使わない。 -/
+
+/-! ## 人手の主張の範囲外の場合（`M_col = 0`・`M_col = 1`）
+
+人手の主張は `M_col ≥ 2` を主張の文に書いている。使う側が全ての `M` で引くので、範囲外の場合を `H_1^{(+)}`・`H_2` の定義の成分の計算で埋める。
+人手の対応ブロックは無い。 -/
+
+/-- 範囲外の補助: `M_col = 0` では `H_2` は空和で零行列。 -/
+theorem H2_zero : H2 0 = 0 := by
+  simp [H2]
+
+/-- 範囲外の補助: `M_col = 0` では `H_1^{(+)}` は空和で零行列。 -/
+theorem H1plus_zero : H1plus 0 = 0 := by
+  simp [H1plus]
+
+/-- 範囲外の補助: 零行列は実対称（成分 `0 = (0)_ℂ`、`0^⊤ = 0`）。 -/
+theorem zero_tensorPow_isRealSymmetric {M : ℕ} : MatrixIsRealSymmetric (0 : TensorPow M) :=
+  ⟨fun _ _ => ⟨0, by simp⟩, Matrix.transpose_zero⟩
+
+/-- 範囲外の補助: `M_col = 1` では `H_1^{(+)} = -Y_1Z_1` で、その `(s, t)` 成分は `(-i)(σ^x)_{s(0), t(0)}`
+（`Y_1 = σ^y`・`Z_1 = σ^z` の成分の積 `σ^yσ^z = iσ^x` を成分で計算する）。 -/
+theorem H1plus_one_apply (s t : Conf 1) :
+    H1plus 1 s t = (-Complex.I) * pauliX (s 0) (t 0) := by
+  have hnext : nextSite (0 : Fin 1) = 0 := Subsingleton.elim _ _
+  have hsign : lastSign (M := 1) (-1) 0 = -1 := lastSign_of_last (by simp)
+  rw [H1plus, Fin.sum_univ_one, hsign, hnext, Matrix.smul_apply, Y, Z, Matrix.mul_apply,
+    ← Equiv.sum_comp (Equiv.funUnique (Fin 1) (Fin 2)).symm]
+  simp only [siteProd_apply, Fin.prod_univ_one, jwFamily_self, Equiv.funUnique_symm_apply,
+    Fin.sum_univ_two]
+  generalize s 0 = a
+  generalize t 0 = b
+  fin_cases a <;> fin_cases b <;> simp [pauliX, pauliY, pauliZ, uniqueElim]
+
+/-- 範囲外の補助: `M_col = 1` では `(H_1^{(+)})^⊤ = H_1^{(+)}`（`σ^x` の成分は対称）。 -/
+theorem H1plus_one_transpose : (H1plus 1)ᵀ = H1plus 1 := by
+  ext s t
+  rw [Matrix.transpose_apply, H1plus_one_apply, H1plus_one_apply]
+  generalize s 0 = a
+  generalize t 0 = b
+  fin_cases a <;> fin_cases b <;> simp [pauliX]
+
+/-- 範囲外の補助: `M_col = 1` では `S_1^{(+)} = i(K_1)_ℂH_1^{(+)}` は実対称（成分は `(K_1)_ℂ(σ^x)_{s(0), t(0)}`）。 -/
+theorem S1plus_one_isRealSymmetric (K1 : ℝ) :
+    MatrixIsRealSymmetric ((Complex.I * (K1 : ℂ)) • H1plus 1) := by
+  refine ⟨fun s t => ?_, by rw [Matrix.transpose_smul, H1plus_one_transpose]⟩
+  rw [Matrix.smul_apply, H1plus_one_apply, smul_eq_mul]
+  generalize s 0 = a
+  generalize t 0 = b
+  fin_cases a <;> fin_cases b
+  · exact ⟨0, by simp [pauliX]⟩
+  · exact ⟨K1, by simp [pauliX]; linear_combination (-(K1 : ℂ)) * Complex.I_sq⟩
+  · exact ⟨K1, by simp [pauliX]; linear_combination (-(K1 : ℂ)) * Complex.I_sq⟩
+  · exact ⟨0, by simp [pauliX]⟩
 
 /-- `star K = K` を満たす `K : ℂ` は、実数 `K.re` の包含 `(K.re)_ℂ` に等しい（`Complex.conj_eq_iff_re`）。
 人手の対応ブロックは無い（Lean の仮定の形 `star K = K` を、人手の `K ∈ ℝ` の `K_ℂ` へ読み替えるだけ）。 -/
 theorem real_coefficient_of_star_eq {K : ℂ} (hK : star K = K) : ((K.re : ℝ) : ℂ) = K :=
   Complex.conj_eq_iff_re.mp hK
 
-/-- **人手 `iH_is_real_symmetric`（`S_2`）**: `S_2 = iK_2^*H_2` はエルミート（`K_2^*` 実）。
-`M = r + 1` では Step 3 の最後の文 `S2_isHermitian_of_real_symmetric`（`K_2^* → (K_2^*).re`）。 -/
-theorem S2_isHermitian {M : ℕ} {K2star : ℂ} (hK2 : star K2star = K2star) :
-    ((Complex.I * K2star) • H2 M).IsHermitian := by
-  rcases M with _ | r
-  · exact S2_isHermitian_by_anticommutation hK2          -- 人手の主張の範囲外（`M_col = 0`）
-  · rw [← real_coefficient_of_star_eq hK2]               -- 係数 `K_2^* = ((K_2^*).re)_ℂ`
-    exact S2_isHermitian_of_real_symmetric K2star.re r   -- Step 3 の最後の文
-
-/-- **人手 `iH_is_real_symmetric`（`S_2`）**: `S_2 = iK_2^*H_2` は転置で不変。
-`M = r + 1` では Step 3 の `(S_2)^⊤ = S_2` の 5 行の鎖 `S2_transpose_by_pauli_form`。 -/
-theorem S2_transpose {M : ℕ} {K2star : ℂ} :
-    ((Complex.I * K2star) • H2 M)ᵀ = (Complex.I * K2star) • H2 M := by
-  rcases M with _ | r
-  · rw [Matrix.transpose_smul, H2_transpose]             -- 人手の主張の範囲外（`M_col = 0`）
-  · exact S2_transpose_by_pauli_form K2star r            -- Step 3 の `(S_2)^⊤ = S_2` の鎖
-
-/-- **人手 `iH_is_real_symmetric`（`S_1^{(+)}`）**: `S_1^{(+)} = iK_1H_1^{(+)}` はエルミート（`K_1` 実）。
-`M = r + 2` では Step 3 の最後の文 `S1plus_isHermitian_of_real_symmetric`（`K_1 → (K_1).re`）。 -/
-theorem S1plus_isHermitian {M : ℕ} {K1 : ℂ} (hK1 : star K1 = K1) :
-    ((Complex.I * K1) • H1plus M).IsHermitian := by
-  rcases M with _ | _ | r
-  · exact S1_isHermitian hK1 (by simp)                   -- 人手の主張の範囲外（`M_col = 0`）
-  · exact S1_isHermitian hK1 (by simp)                   -- 人手の主張の範囲外（`M_col = 1`）
-  · rw [← real_coefficient_of_star_eq hK1]               -- 係数 `K_1 = ((K_1).re)_ℂ`
-    exact S1plus_isHermitian_of_real_symmetric K1.re r   -- Step 3 の最後の文
-
-/-- **人手 `iH_is_real_symmetric`（`S_1^{(+)}`）**: `S_1^{(+)} = iK_1H_1^{(+)}` は転置で不変。
-`M = r + 2` では Step 3 の `(S_1^{(+)})^⊤ = S_1^{(+)}` の 7 行の鎖 `S1plus_transpose_by_pauli_form`。 -/
-theorem S1plus_transpose {M : ℕ} {K1 : ℂ} :
-    ((Complex.I * K1) • H1plus M)ᵀ = (Complex.I * K1) • H1plus M := by
-  rcases M with _ | _ | r
-  · exact S1_transpose                                   -- 人手の主張の範囲外（`M_col = 0`）
-  · exact S1_transpose                                   -- 人手の主張の範囲外（`M_col = 1`）
-  · exact S1plus_transpose_by_pauli_form K1 r            -- Step 3 の `(S_1^{(+)})^⊤ = S_1^{(+)}` の鎖
-
 /-- **人手 `iH_is_real_symmetric` の結論（`S_2`）**: `S_2 = i(K_2^*)_ℂH_2` は実対称（`K_2^* ∈ ℝ`、`def_real_symmetric_complex_matrix`）。
 `M = r + 1` では Step 3 の `S_2` の成分の実性 `S2_hasRealEntries` と `(S_2)^⊤ = S_2` の鎖 `S2_transpose_by_pauli_form` の組。 -/
 theorem S2_isRealSymmetric {M : ℕ} (K2star : ℝ) :
     MatrixIsRealSymmetric ((Complex.I * (K2star : ℂ)) • H2 M) := by
   rcases M with _ | r
-  · exact hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow _
-      (S2_isHermitian (Complex.conj_ofReal _)) S2_transpose                      -- 人手の主張の範囲外（`M_col = 0`）
+  · rw [H2_zero, smul_zero]                                                     -- 人手の主張の範囲外（`M_col = 0`）
+    exact zero_tensorPow_isRealSymmetric
   · exact ⟨S2_hasRealEntries K2star r, S2_transpose_by_pauli_form _ r⟩         -- Step 3（`def_real_symmetric_complex_matrix`）
 
 /-- **人手 `iH_is_real_symmetric` の結論（`S_1^{(+)}`）**: `S_1^{(+)} = i(K_1)_ℂH_1^{(+)}` は実対称（`K_1 ∈ ℝ`、`def_real_symmetric_complex_matrix`）。
@@ -925,10 +924,25 @@ theorem S2_isRealSymmetric {M : ℕ} (K2star : ℝ) :
 theorem S1plus_isRealSymmetric {M : ℕ} (K1 : ℝ) :
     MatrixIsRealSymmetric ((Complex.I * (K1 : ℂ)) • H1plus M) := by
   rcases M with _ | _ | r
-  · exact hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow _
-      (S1plus_isHermitian (Complex.conj_ofReal _)) S1plus_transpose              -- 人手の主張の範囲外（`M_col = 0`）
-  · exact hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow _
-      (S1plus_isHermitian (Complex.conj_ofReal _)) S1plus_transpose              -- 人手の主張の範囲外（`M_col = 1`）
+  · rw [H1plus_zero, smul_zero]                                                 -- 人手の主張の範囲外（`M_col = 0`）
+    exact zero_tensorPow_isRealSymmetric
+  · exact S1plus_one_isRealSymmetric K1                                          -- 人手の主張の範囲外（`M_col = 1`）
   · exact ⟨S1plus_hasRealEntries K1 r, S1plus_transpose_by_pauli_form _ r⟩      -- Step 3（`def_real_symmetric_complex_matrix`）
+
+/-- **人手 `iH_is_real_symmetric` の結論（`S_2`）**: `S_2` は実対称で、とくにエルミート。
+Step 3 の最後の文（実対称（`def_real_symmetric_complex_matrix`）なので `real_symmetric_matrix_is_hermitian`（`n → 2^{M_col}`, `A → S_2`）でエルミート）。 -/
+theorem S2_isRealSymmetric_and_isHermitian {M : ℕ} (K2star : ℝ) :
+    MatrixIsRealSymmetric ((Complex.I * (K2star : ℂ)) • H2 M)
+      ∧ ((Complex.I * (K2star : ℂ)) • H2 M).IsHermitian :=
+  ⟨S2_isRealSymmetric K2star,
+    real_symmetric_isHermitian_tensorPow _ (S2_isRealSymmetric K2star)⟩  -- `real_symmetric_matrix_is_hermitian`
+
+/-- **人手 `iH_is_real_symmetric` の結論（`S_1^{(+)}`）**: `S_1^{(+)}` は実対称で、とくにエルミート。
+Step 3 の最後の文（実対称（`def_real_symmetric_complex_matrix`）なので `real_symmetric_matrix_is_hermitian`（`n → 2^{M_col}`, `A → S_1^{(+)}`）でエルミート）。 -/
+theorem S1plus_isRealSymmetric_and_isHermitian {M : ℕ} (K1 : ℝ) :
+    MatrixIsRealSymmetric ((Complex.I * (K1 : ℂ)) • H1plus M)
+      ∧ ((Complex.I * (K1 : ℂ)) • H1plus M).IsHermitian :=
+  ⟨S1plus_isRealSymmetric K1,
+    real_symmetric_isHermitian_tensorPow _ (S1plus_isRealSymmetric K1)⟩  -- `real_symmetric_matrix_is_hermitian`
 
 end Ising2D
