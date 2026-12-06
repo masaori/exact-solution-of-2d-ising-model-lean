@@ -407,7 +407,7 @@ theorem Qproj_mulVec_eq_zero_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M �
 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の `x ∈ im Q̌_{(1,…,1)}`**: 固有値 `Λ̌_max` の固有ベクトルは
 `x = Q̌_{(1,…,1)}x` を満たす。
-人手の範囲 `M_col ≥ 2`（`M = r + 1` に含まれる）では、参照用へ退避した `check_joint_eigenspace_decomposition` (5) の `sum_Qproj_mulVec`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimDirectSumAndDiagonalization.lean`）と同じく、
+人手の範囲 `M_col ≥ 2`（`M = r + 1` に含まれる）では、参照用へ退避した `check_joint_eigenspace_decomposition` (5) の `sum_Qproj_mulVec`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimDirectSumAndDiagonalizationFromNecSuf.lean`）と同じく、
 数ベクトルを 1 列の行列へ送る単射 `Matrix.replicateCol (Fin 1)` と、語から部分集合への全単射 `finsetOfBinWord` で
 人手の 4 行の calc `colVec_eq_Qproj_mul_of_zero` へ運ぶ（運ぶ段は人手の証明の行ではない）。`Q̌_εx = O` は
 `Qproj_mulVec_eq_zero_of_eigen`。`M = 0` は人手の範囲外で、mathlib の `Matrix.one_mulVec`・`Matrix.sum_mulVec`・
