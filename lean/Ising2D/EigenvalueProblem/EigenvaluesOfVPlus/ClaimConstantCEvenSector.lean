@@ -36,9 +36,8 @@ Lean ではそれぞれ `F.trace_Vprime_pos g`・`trace_VPlus_pos` の存在の�
 ## Lean の仮定 `hVeq` について
 
 人手は `V_plus_eq_c_check_Vprime` の `c ∈ ℂ^×` を引いて `c ≠ 0` を得る。Lean の `constant_c_value_even_sector` は
-`c ≠ 0` を仮定 `hcne` として受け取る。`c ≠ 0` を持たない `V^{(+)} = cV̌'` だけを持つ使う側（`TheoremEigenvaluesVPlus.lean` ほか）には、
-`V^{(+)}` の可逆性から `c ≠ 0` を出す `c_ne_zero_of_VPlus_eq_smul` を置く（人手の行は無い。使う側の仮定が人手の `c ∈ ℂ^×` を
-持たないことの橋渡しである）。
+`V^{(+)} = cV̌'` だけを仮定 `hVeq` に取り、`c ≠ 0` は証明の中で `V^{(+)}` の可逆性（`V_plus_is_invertible`。人手の証明も Step 1 で引く）から
+`c_ne_zero_of_VPlus_eq_smul` で出す（人手の行は無い。仮定が人手の `c ∈ ℂ^×` を持たないことの橋渡しである）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
@@ -164,25 +163,27 @@ theorem trace_VPlusInv_eq_tauPlusPrime (K1 : ℂ) (s2 : ℝ) (K2star : ℂ) :
 （左結合の積で `(UA)U^{-1}`）と直接書くので、人手の 5 行目（`T_U` の定義を開く）は Lean では書き換えが要らない。 -/
 theorem tauPlusPrime_eq_tauPlus (K1 K2star : ℂ) :
     tauPlusPrime M K1 K2star = tauPlus M K1 K2star := by
+  -- `sign_flip_conjugation` の可逆な `U`（`UU^{-1} = I`・`U^{-1}U = I`）と `US_1^{(+)}U^{-1} = -S_1^{(+)}`
+  obtain ⟨⟨hU, hU'⟩, hUS1⟩ := Uflip_conj_S1plus (M := M) K1
   set S1 := (Complex.I * K1) • H1plus M with hS1
   set S2 := (Complex.I * K2star) • H2 M with hS2
   calc tauPlusPrime M K1 K2star
       = (matExp (-S1) * matExp (-S2)).trace := rfl                     -- `τ'` の定義
     _ = (matExp (Uflip M * S1 * UflipInv M) * matExp (Uflip M * S2 * UflipInv M)).trace := by
         -- `sign_flip_conjugation` の `US_1^{(+)}U^{-1} = -S_1^{(+)}`、`US_2U^{-1} = -S_2` を右辺から左辺へ
-        rw [Uflip_conj_S1plus, Uflip_conj_S2]
+        rw [hUS1, Uflip_conj_S2]
     _ = ((Uflip M * matExp S1 * UflipInv M) * (Uflip M * matExp S2 * UflipInv M)).trace := by
         -- `conjugation_commutes_with_matrix_exp`（`B → U`、`X → S_1, S_2`）を右辺から左辺へ（`Uflip_conj_matExp`）
-        rw [Uflip_conj_matExp S1, Uflip_conj_matExp S2]
+        rw [Uflip_conj_matExp _ _ hU hU' S1, Uflip_conj_matExp _ _ hU hU' S2]
     _ = (Uflip M * (matExp S1 * matExp S2) * UflipInv M).trace := by
-        -- `conjugation_is_ring_homomorphism` の乗法的（`B → U`）を右辺から左辺へ（`Uflip_conj_mul`）
-        rw [Uflip_conj_mul]
+        -- `conjugation_is_ring_homomorphism` の乗法的（`B → U`）を右辺から左辺へ
+        rw [Conjugation.conj_mul_tensorPow (Uflip M) (UflipInv M) hU']
     _ = (Uflip M * ((matExp S1 * matExp S2) * UflipInv M)).trace := by
         -- `mat_mult_associative`
         rw [mat_mult_associative_tensorPow (Uflip M) (matExp S1 * matExp S2) (UflipInv M)]
     _ = (matExp S1 * matExp S2).trace :=
         -- `trace_basic_properties` (4)（`P → U`、`P' → U^{-1}`）と `U^{-1}U = I`
-        trace_similarity_invariant_tensorPow _ _ _ UflipInv_mul
+        trace_similarity_invariant_tensorPow _ _ _ hU'
     _ = tauPlus M K1 K2star := rfl                                    -- `τ` の定義
 
 /-! ### Step 3 -/
@@ -386,7 +387,7 @@ theorem constant_c_steps_four_five {c τ τ' T T' : ℂ} {a r t : ℝ} (hcne : c
 
 /-! ### 主張 -/
 
-/-- 使う側の仮定 `V^{(+)} = cV̌'` が人手の `c ∈ ℂ^×` を持たないときの橋渡し: `V^{(+)}` は可逆（`V_plus_is_invertible`）なので
+/-- 仮定 `V^{(+)} = cV̌'` が人手の `c ∈ ℂ^×` を持たないときの橋渡し: `V^{(+)}` は可逆（`V_plus_is_invertible`）なので
 `c ≠ 0`（`c = 0` なら `V^{(+)} = 0` で、`V^{(+)}R^{(+)} = I` に反する）。人手の行は無い。 -/
 theorem c_ne_zero_of_VPlus_eq_smul (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ} (hs2 : 0 < s2)
@@ -403,9 +404,11 @@ theorem c_ne_zero_of_VPlus_eq_smul (F : CheckFermiSetup M) (g : CheckIdx M → �
 使う側（`TheoremEigenvaluesVPlus.lean` の `VPlus_mul_Qproj` の 1 段目など）の書き換えが受け持つ。 -/
 theorem constant_c_value_even_sector (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2) (hcne : c ≠ 0)
+    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
     (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) :
     c = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) := by
+  -- 準備: 人手の `c ∈ ℂ^×` の `c ≠ 0`。Lean は `V^{(+)} = cV̌'` と `V_plus_is_invertible` から出す（`c_ne_zero_of_VPlus_eq_smul`）
+  have hcne : c ≠ 0 := c_ne_zero_of_VPlus_eq_smul F g hs2 hVeq
   -- 準備: `a ∈ ℝ_{>0}`（`def_second_transfer_matrix_prefactor`）、`t`（`trace_of_check_Vprime`）、`r`（`trace_V_plus_is_positive`）
   have hapos : 0 < (2 * s2) ^ ((M : ℝ) / 2) := Real.rpow_pos_of_pos (by linarith) _
   obtain ⟨t, htpos, ht⟩ := F.trace_Vprime_pos g

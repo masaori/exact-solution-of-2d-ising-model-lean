@@ -231,12 +231,12 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingPar
   have hVeq : VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
       = ((((2 * Real.sinh (2 * P.K2)) ^ (((r + 1 : ℕ) : ℝ) / 2) : ℝ) : ℂ))
           • Fs.Vprime (fun i => gammaTilde P (r + 1) i.1) := by
-    obtain ⟨c, hcne, hc0⟩ := VPlus_eq_smul_checkVprime_of_dual P (Nat.succ_ne_zero r) P.c2_mul_s2star_eq_c2star
+    obtain ⟨c, -, hc0⟩ := VPlus_eq_smul_checkVprime_of_dual P (Nat.succ_ne_zero r) P.c2_mul_s2star_eq_c2star
     have hVeq0 : VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
         = c • Fs.Vprime (fun i => gammaTilde P (r + 1) i.1) := by
       rw [hc0, checkFermiSetupOf_Vprime]
     rw [hVeq0, constant_c_value_even_sector Fs _ (star_ofReal_self P.K1) (star_ofReal_self P.K2star)
-      (sinh_two_K2_pos P) hcne hVeq0]
+      (sinh_two_K2_pos P) hVeq0]
   have hgpos : ∀ i : CheckIdx (r + 1), 0 < gammaTilde P (r + 1) i.1 :=
     fun i => gammaFn_thetaTilde_pos P (Nat.succ_ne_zero r) (CheckIdx.prop' i)
   exact eigenspace_VPlus_max_eq_range_Qproj_univ Fs _ hgpos (star_ofReal_self P.K1)

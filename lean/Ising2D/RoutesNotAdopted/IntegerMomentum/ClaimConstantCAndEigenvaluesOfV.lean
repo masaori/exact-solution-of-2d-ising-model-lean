@@ -131,10 +131,10 @@ theorem trace_exp_neg_eq_tau (K1 η K2star : ℂ) :
   rw [tauTrace]
   have hAU : Uflip M * matExp ((Complex.I * K1) • H1 M η) * UflipInv M
       = matExp (-((Complex.I * K1) • H1 M η)) := by
-    rw [Uflip_conj_matExp, Uflip_conj_S1]
+    rw [Uflip_conj_matExp _ _ Uflip_mul_inv UflipInv_mul, Uflip_conj_S1]
   have hBU : Uflip M * matExp ((Complex.I * K2star) • H2 M) * UflipInv M
       = matExp (-((Complex.I * K2star) • H2 M)) := by
-    rw [Uflip_conj_matExp, Uflip_conj_S2]
+    rw [Uflip_conj_matExp _ _ Uflip_mul_inv UflipInv_mul, Uflip_conj_S2]
   rw [← hAU, ← hBU, ← Uflip_conj_mul, Matrix.mul_assoc]
   exact trace_similarity_invariant_tensorPow _ _ _ UflipInv_mul   -- `trace_basic_properties` (4)（`P → U`、`P' → U^{-1}`）
 
