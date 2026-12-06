@@ -27,7 +27,7 @@ Lean の具体版は `K = ℂ`、`n = 2^{M_col}`（`TensorPow M`）の場合で�
 | Step 2 の最後の文（非負項で上に有界な実数級数は収束する。`ℝ` の連続性） | 主定理の `hsumm`（mathlib の `summable_of_sum_range_le`） |
 | Step 3（`matrix_completeness` (2) の絶対収束判定） | 主定理の (1)（mathlib の `Summable.of_norm`。`Mat(2^M, ℂ)` は完備） |
 | Step 4 の有限和の鎖（`matrix_norm_triangle_inequality` (3) を繰り返す、Step 2 の評価） | 主定理の (2) の前半（`norm_sum_le`） |
-| Step 4 の無限和の鎖（`matrix_completeness` (2) の後半、Step 2 の評価） | 主定理の (2) の後半（`norm_tsum_le_tsum_norm`・`tsum_le_of_sum_range_le`） |
+| Step 4 の無限和の鎖（`matrix_completeness` (2) の後半、Step 2 の評価） | 主定理の (2) の後半（有限和の評価を極限へ運ぶ `le_of_tendsto'`。ノルムの連続性） |
 
 `ℝ` を使うのは、ノルムが実数で、収束が実数列 `‖·‖` の `0` への収束だからである（`def_matrix_norm`）。
 
@@ -80,7 +80,7 @@ theorem matrix_exp_norm_partial_sum_le (A : TensorPow M) {E : ℝ}
       = ‖(1 : TensorPow M)‖ + ∑ m ∈ Finset.range N, ‖A ^ (m + 1)‖ / ((m + 1).factorial : ℝ) := by
         -- `m = 0` の項は `‖A^0‖ = ‖I‖`、他の項は上の等式
         rw [Finset.sum_range_succ', add_comm]
-        simp only [matrix_norm_exp_term, pow_zero, Nat.factorial_zero, Nat.cast_one, div_one]
+        simp only [matrix_norm_exp_term, pow_zero, Nat.factorial_zero, Nat.cast_one, inv_one, one_smul]
     _ ≤ ‖(1 : TensorPow M)‖ + ∑ m ∈ Finset.range N, ‖A‖ ^ (m + 1) / ((m + 1).factorial : ℝ) := by
         -- Step 1
         gcongr with m hm
@@ -122,19 +122,18 @@ theorem matrix_exp_series_converges (A : TensorPow M) :
   have hS : Summable (fun m : ℕ => ((m.factorial : ℂ))⁻¹ • A ^ m) := hsumm.of_norm
   have htend : Tendsto (matExpSeriesPartialSum A) atTop (𝓝 (∑' m, ((m.factorial : ℂ))⁻¹ • A ^ m)) :=
     (tendsto_add_atTop_iff_nat 1).2 hS.hasSum.tendsto_sum_nat
-  refine ⟨⟨_, htend⟩, fun E hE => ⟨fun N => ?_, fun L hL => ?_⟩⟩
-  · -- Step 4 の有限和の鎖
+  -- Step 4 の有限和の鎖
+  have hfin : ∀ E : ℝ, Tendsto (realExpPartialSum ‖A‖) atTop (𝓝 E) →
+      ∀ N, ‖matExpSeriesPartialSum A N‖ ≤ ‖(1 : TensorPow M)‖ + E := by
+    intro E hE N
     calc ‖matExpSeriesPartialSum A N‖
         ≤ ∑ m ∈ Finset.range (N + 1), ‖((m.factorial : ℂ))⁻¹ • A ^ m‖ :=
           norm_sum_le _ _                                    -- `matrix_norm_triangle_inequality` (3) を繰り返し用いる
       _ ≤ ‖(1 : TensorPow M)‖ + E := matrix_exp_norm_partial_sum_le A hE N  -- Step 2 の評価
-  · -- Step 4 の無限和の鎖（`L` は (1) の極限 `Σ_{m=0}^{∞}(1/m!)A^m`。極限の一意性）
-    rw [tendsto_nhds_unique hL htend]
-    calc ‖∑' m, ((m.factorial : ℂ))⁻¹ • A ^ m‖
-        ≤ ∑' m, ‖((m.factorial : ℂ))⁻¹ • A ^ m‖ :=
-          norm_tsum_le_tsum_norm hsumm                       -- `matrix_completeness` (2) の後半
-      _ ≤ ‖(1 : TensorPow M)‖ + E :=
-          tsum_le_of_sum_range_le (fun _ => norm_nonneg _) (hbound E hE)  -- Step 2 の評価
+  refine ⟨⟨_, htend⟩, fun E hE => ⟨hfin E hE, fun L hL => ?_⟩⟩
+  -- Step 4 の無限和の評価: すべての `N` で `‖S_N(A)‖ ≤ M_A` なので、極限 `L` でも `‖L‖ ≤ M_A`
+  -- （`def_matrix_norm` の収束でノルムも収束する。`matrix_norm_triangle_inequality` (4)）
+  exact le_of_tendsto' hL.norm (hfin E hE)
 
 end MatrixExpSeries
 

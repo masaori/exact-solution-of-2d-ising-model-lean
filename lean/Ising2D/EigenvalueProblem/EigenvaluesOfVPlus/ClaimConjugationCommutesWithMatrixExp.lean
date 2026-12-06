@@ -24,6 +24,7 @@ Step 3 の人手は行列の積の連続性（法則の章の主張）を二度�
 ノルムは mathlib の Frobenius ノルムで、`def_matrix_norm` の行列ノルムと値が一致する。
 -/
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
+import Ising2D.Representation
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimConjugationIsRingHom
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimTensorPowConjugationIsRingHom
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesSum
@@ -94,8 +95,9 @@ theorem conj_matExpSeriesPartialSum (B : (TensorPow M)ˣ) (X : TensorPow M) (N :
             + Conjugation.T B (((Nat.factorial (N + 1) : ℂ))⁻¹ • X ^ (N + 1)) := by
           rw [ih]                                                         -- 帰納法の仮定
       _ = matExpSeriesPartialSum (Conjugation.T B X) N
-            + ((Nat.factorial (N + 1) : ℂ))⁻¹ • Conjugation.T B (X ^ (N + 1)) := by
-          rw [Conjugation.T, conj_smul_tensorPow]; rfl                    -- `mat_conj` のスカラー倍を保つこと
+            + ((Nat.factorial (N + 1) : ℂ))⁻¹ • Conjugation.T B (X ^ (N + 1)) :=
+          congrArg (matExpSeriesPartialSum (Conjugation.T B X) N + ·)
+            (conj_smul_tensorPow _ _ _ _)                                 -- `mat_conj` のスカラー倍を保つこと
       _ = matExpSeriesPartialSum (Conjugation.T B X) N
             + ((Nat.factorial (N + 1) : ℂ))⁻¹ • (Conjugation.T B X) ^ (N + 1) := by
           rw [conj_pow_tensorPow_unit]                                    -- Step 1 の `p = N+1`
