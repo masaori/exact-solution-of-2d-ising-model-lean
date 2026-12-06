@@ -39,6 +39,7 @@
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlus
+import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimColVecEqQprojMulOfZero
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremOnsagerFreeEnergy
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAtLeastOne
@@ -190,7 +191,7 @@ theorem sum_Icc_one_gammaFn_tagPoint_eq_sum_fin (P : IsingParam) (δ : ℝ) (M :
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (1)**: `Λ̌_max = Λ^{(1/2)}_M`。人手の 4 行の鎖と 1 対 1 の calc。
 
 人手の `Λ̌_max` は Lean の `checkBigLambda … Finset.univ`（`ε = (1,…,1)`）である。1 行目の `eigenvalues_of_V_plus` (2) の表式は、
-Lean では `checkBigLambda` の定義と `ǧ(1,…,1) = (1/2)Σ_{μ=1}^{M_col} γ(θ~_μ)` の展開で出す（`eigenvalues_of_V_plus` (2) の Lean の主張は無い）。
+具体版 `checkBigLambda_max_eq` で出す。
 人手の `Σ_{μ=1}^{M_col}` は `Fin M` の上の和（`μ` は写像の像 `finIndexToZZ M j`）、`γ(θ~_μ)` は仮定 `hg` の `g`（`gammaFn P (thetaTilde M μ)`）である。
 最後の行は `LambdaM` の定義と、その和の添字の付け替え `sum_Icc_one_gammaFn_tagPoint_eq_sum_fin`（人手の鎖の行ではない）。 -/
 theorem checkBigLambda_univ_eq_LambdaM (F : CheckFermiSetup M) (P : IsingParam)
@@ -198,13 +199,14 @@ theorem checkBigLambda_univ_eq_LambdaM (F : CheckFermiSetup M) (P : IsingParam)
     checkBigLambda F g (Real.sinh (2 * P.K2)) Finset.univ = LambdaM P (1 / 2) M :=
   calc checkBigLambda F g (Real.sinh (2 * P.K2)) Finset.univ
       = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2)
+          * Real.exp (1 / 2 * ∑ j : Fin M, g (CheckFermiSetup.checkIdxOfFin j)) :=
+        checkBigLambda_max_eq F g _
+                                                        -- `eigenvalues_of_V_plus` (2) の `Λ̌_max` の表式
+    _ = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2)
           * Real.exp (1 / 2 * ∑ j : Fin M, gammaFn P (thetaTilde M (finIndexToZZ M j))) := by
-        rw [checkBigLambda, gval_eq_sum_fin_real, Finset.mul_sum]
-        congr 2
-        refine Finset.sum_congr rfl fun j _ => ?_
-        rw [hg (CheckFermiSetup.checkIdxOfFin j), binOfMem_of_mem (Finset.mem_univ _), halfSign_one]
-        exact mul_comm _ _                              -- `checkIdxOfFin j` の値は写像の像 `finIndexToZZ M j`
-                                                        -- `eigenvalues_of_V_plus` (2)
+        simp_rw [hg]
+        rfl
+                                                        -- 重み `g` を `γ(θ̃_μ)` に付け替える
     _ = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2)
           * Real.exp (1 / 2 * ∑ j : Fin M,
               gammaFn P (2 * Real.pi * (((finIndexToZZ M j : ℤ) : ℝ) - 1 / 2) / ((inclusionNNtoZZ M : ℤ) : ℝ))) := rfl
@@ -401,32 +403,6 @@ theorem Qproj_mulVec_eq_zero_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M �
                                                         -- `scalar_multiple_is_associative`（`n → 1`。数ベクトルの具体版）を右辺から左辺へ
     _ = d⁻¹ • (0 : Conf M → ℂ) := by rw [hdv]          -- 上の鎖 `d(Q̌_{ε'}x) = O`
     _ = 0 := smul_zero _                                -- `scalar_multiple_of_zero_matrix`
-
-/-- **`x = Q̌_{ε₀}x` の鎖**（原文 `max_eigenvalue_of_V_plus_simple` (3) と `eigenvalues_of_V_plus` が共有する一般形）（4 行）を、人手と同じく
-数ベクトルを 1 列の行列 `x : Matrix (Conf (r + 1)) (Fin 1) ℂ` に、`ε ∈ {0,1}^𝓜̌` の上の和を `NecSuf.binWordSum r`
-（`def_sum_over_binary_words`、`m → 2^{M_col}`、`n → 1`、`r → M_col`）にして書いた calc。人手の `M_col` が Lean の `r + 1`、
-人手の `(1,…,1)` が Lean の語 `ε₀` である（Lean の添字 `finsetOfBinWord ε₀` が `Finset.univ` のもの）。
-前提 `hzero` は上で示した `Q̌_εx = O`（`ε ≠ (1,…,1)`）。 -/
-theorem colVec_eq_Qproj_mul_of_zero {r : ℕ} (F : CheckFermiSetup (r + 1)) (ε₀ : Fin (r + 1) → Fin 2)
-    (x : Matrix (Conf (r + 1)) (Fin 1) ℂ)
-    (hzero : ∀ ε, ε ≠ ε₀ → F.Qproj (CheckFermiSetup.finsetOfBinWord ε) * x = 0) :
-    x = F.Qproj (CheckFermiSetup.finsetOfBinWord ε₀) * x :=
-  calc x
-      = (1 : TensorPow (r + 1)) * x := (identity_matrix_mul_colVec x).symm
-                                                        -- `identity_matrix_is_left_unit_of_mat_mult`
-                                                        -- （`m → 2^{M_col}`、`n → 1`、`A → x`）を右辺から左辺へ
-    _ = NecSuf.binWordSum r (fun ε => F.Qproj (CheckFermiSetup.finsetOfBinWord ε)) * x := by
-        rw [CheckFermiSetup.sum_Qproj_step2 F]
-                                                        -- `check_joint_eigenspace_decomposition` (2) を右辺から左辺へ
-    _ = NecSuf.binWordSum r (fun ε => F.Qproj (CheckFermiSetup.finsetOfBinWord ε) * x) :=
-        binWordSum_mul_colVec r _ x
-                                                        -- `sum_over_binary_words_distributes_in_left_factor`
-                                                        -- （`m,n → 2^{M_col}`、`p → 1`、`r → M_col`、`X_ε → Q̌_ε`、`C → x`）
-    _ = F.Qproj (CheckFermiSetup.finsetOfBinWord ε₀) * x :=
-        binWordSum_eq_of_eq_zero_colVec r ε₀ _ hzero
-                                                        -- `sum_over_binary_words_with_one_nonzero_term`
-                                                        -- （`m → 2^{M_col}`、`n → 1`、`r → M_col`、`ε' → (1,…,1)`、`B_ε → Q̌_εx`）。
-                                                        -- 前提は上で示した `Q̌_εx = O`
 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の `x ∈ im Q̌_{(1,…,1)}`**: 固有値 `Λ̌_max` の固有ベクトルは
 `x = Q̌_{(1,…,1)}x` を満たす。

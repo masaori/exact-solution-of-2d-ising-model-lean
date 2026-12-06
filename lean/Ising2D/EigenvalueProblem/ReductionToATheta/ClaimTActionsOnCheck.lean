@@ -349,12 +349,16 @@ theorem actsBy_TConj_V2_check {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
 
 /-! ## 共役写像の一般線型性と半指数行列への特殊化 -/
 
-/-- **本文 `linearity_of_T` の具体版**: 人手の鎖の 6 行と 1 対 1 の `calc`（`T_g(h)` は `(gh)g^{-1}`。Lean の `TConj_apply` も同じ括弧）。 -/
+/-- 本文 `def_T_g` の行列積による定義。 -/
+def TConjMatrix (g : (TensorPow M)ˣ) (X : TensorPow M) : TensorPow M :=
+  ((g : TensorPow M) * X) * ((g⁻¹ : (TensorPow M)ˣ) : TensorPow M)
+
+/-- **本文 `linearity_of_T` の具体版**: 人手の鎖の 6 行と 1 対 1 の `calc`。 -/
 theorem linearity_of_T_on_check (g : (TensorPow M)ˣ) (a b : ℂ) (X W : TensorPow M) :
-    TConj g (a • X + b • W) = a • TConj g X + b • TConj g W :=
-  calc TConj g (a • X + b • W)
-      = ((g : TensorPow M) * (a • X + b • W)) * ((g⁻¹ : (TensorPow M)ˣ) : TensorPow M) :=
-        TConj_apply _ _                                                          -- `def_T_g`
+    TConjMatrix g (a • X + b • W) = a • TConjMatrix g X + b • TConjMatrix g W :=
+  calc TConjMatrix g (a • X + b • W)
+    _ = ((g : TensorPow M) * (a • X + b • W)) * ((g⁻¹ : (TensorPow M)ˣ) : TensorPow M) :=
+        rfl                                                                     -- `def_T_g`
     _ = ((g : TensorPow M) * (a • X) + (g : TensorPow M) * (b • W))
           * ((g⁻¹ : (TensorPow M)ˣ) : TensorPow M) := by
         rw [mul_add_matrix_tensorPow]                                            -- `mat_mult_distributes_over_sum_in_right_factor`
@@ -367,8 +371,8 @@ theorem linearity_of_T_on_check (g : (TensorPow M)ˣ) (a b : ℂ) (X W : TensorP
     _ = a • (((g : TensorPow M) * X) * ((g⁻¹ : (TensorPow M)ˣ) : TensorPow M))
           + b • (((g : TensorPow M) * W) * ((g⁻¹ : (TensorPow M)ˣ) : TensorPow M)) := by
         rw [smul_mul_matrix_tensorPow a, smul_mul_matrix_tensorPow b]            -- `scalar_multiple_factors_out_of_left_factor` を 2 か所
-    _ = a • TConj g X + b • TConj g W := by
-        rw [TConj_apply, TConj_apply]                                            -- `def_T_g` を 2 か所
+    _ = a • TConjMatrix g X + b • TConjMatrix g W :=
+        rfl                                                                     -- `def_T_g` を 2 か所
 
 /-- `linearity_of_T_on_check` を述語 `PreservesLinComb` の形で述べたもの。 -/
 theorem TConj_preservesLinComb (g : (TensorPow M)ˣ) : PreservesLinComb (TConj g) :=
@@ -381,7 +385,7 @@ theorem linearity_of_T_V1plusHalf (K1 : ℂ) (a b : ℂ) (μ : ℤ) :
     TConj (V1plusHalfUnits M K1) (a • checkZ M μ + b • checkY M μ)
       = a • TConj (V1plusHalfUnits M K1) (checkZ M μ)
         + b • TConj (V1plusHalfUnits M K1) (checkY M μ) :=
-  linearity_of_T_on_check _ a b _ _
+  by simpa only [TConj_apply, TConjMatrix] using linearity_of_T_on_check (V1plusHalfUnits M K1) a b (checkZ M μ) (checkY M μ)
 
 /-- **本文 `linearity_of_T_V2`**: `g = V_2`（`def_transfer_matrix` の `V_2`、`V2_invertible` による単元）への特殊化。
 `μ` の範囲は `linearity_of_T_V1plusHalf` と同じ理由で置かない。 -/
@@ -390,7 +394,7 @@ theorem linearity_of_T_V2 {K2 : ℝ} (hK2 : 0 < K2)
     TConj (V2Units M hK2) (a • checkZ M μ + b • checkY M μ)
       = a • TConj (V2Units M hK2) (checkZ M μ)
         + b • TConj (V2Units M hK2) (checkY M μ) :=
-  linearity_of_T_on_check _ a b _ _
+  by simpa only [TConj_apply, TConjMatrix] using linearity_of_T_on_check (V2Units M hK2) a b (checkZ M μ) (checkY M μ)
 
 /-- 本文 `linearity_of_T_V2` を、`V_2` の代わりに `V2H2Form`（`s2`, `K2star` は独立な引数）で述べた一般化。
 人手の `V_2` についての主張は `linearity_of_T_V2`。 -/
@@ -399,6 +403,6 @@ theorem linearity_of_T_V2H2Form {s2 : ℝ} (hs2 : 0 < s2)
     TConj (V2H2FormUnits M hs2 K2star) (a • checkZ M μ + b • checkY M μ)
       = a • TConj (V2H2FormUnits M hs2 K2star) (checkZ M μ)
         + b • TConj (V2H2FormUnits M hs2 K2star) (checkY M μ) :=
-  linearity_of_T_on_check _ a b _ _
+  by simpa only [TConj_apply, TConjMatrix] using linearity_of_T_on_check (V2H2FormUnits M hs2 K2star) a b (checkZ M μ) (checkY M μ)
 
 end Ising2D
