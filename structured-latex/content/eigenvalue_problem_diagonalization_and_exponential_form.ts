@@ -4542,7 +4542,7 @@ A(\theta)(cv)
     origin: { path: "structured-latex/content/015_A_theta_tilde_diagonalization.ts", ordinal: 7 },
     title: { tex: String.raw`A(\tilde\theta_\mu) \text{ の対角化 } (\check{P}_\mu,\, \check{D}_\mu)` },
     labels: ["diagonalization_check_P_D"],
-    lean: ["Ising2D.AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv", "Ising2D.det_checkPmat_ne_zero"],
+    lean: ["Ising2D.AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv", "Ising2D.det_checkPmat_ne_zero", "Ising2D.checkU_ne_zero"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -6802,7 +6802,7 @@ g
     origin: { path: "structured-latex/content/016_even_sector_fermions.ts", ordinal: 4 },
     title: { tex: String.raw`\gamma_1, \gamma_2 \text{ の周期性と共役添字 } M_{\mathrm{col}}+1-\mu` },
     labels: ["periodicity_of_check_fermi"],
-    lean: ["Ising2D.gammaTilde_conj"],
+    lean: ["Ising2D.gammaTilde_conj", "Ising2D.gamma2_thetaTilde_conj", "Ising2D.gamma2_neg_thetaTilde_conj"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

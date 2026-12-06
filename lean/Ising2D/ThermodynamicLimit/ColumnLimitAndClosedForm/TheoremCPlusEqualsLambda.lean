@@ -37,6 +37,8 @@ import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.TheoremMaxEigenvecto
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.DefinitionSectorRayleighSup
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealVectorInclusion
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateTimesSelf
 
 namespace Ising2D
 
@@ -49,9 +51,11 @@ variable {M : ℕ}
 /-! 実ベクトルの複素化 `cvec` は人手 `def_real_vector_inclusion` の `ι^n_{ℝ→ℂ}`
 （`MathematicalTools/KroneckerProductAndMultiFactorBasis/ClaimRealVectorInclusion.lean`）。 -/
 
+/-- 人手 `c_plus_equals_Lambda_half_integer` の準備 2 の 4 行目: `\overline{(x_k)_ℂ} = (x_k)_ℂ` を各成分 `k` へ
+（`complex_conjugate_of_real_inclusion`（`r → x_k`））。 -/
 theorem star_cvec {n : Type*} (x : n → ℝ) : star (cvec x) = cvec x := by
   funext k
-  simp [cvec, Complex.star_def]
+  exact complex_conjugate_of_real_inclusion (x k)
 
 theorem cvec_mulVec {n : Type*} [Fintype n] (A : Matrix n n ℝ) (x : n → ℝ) :
     (A.map (fun r : ℝ => (r : ℂ))) *ᵥ cvec x = cvec (A *ᵥ x) := by
@@ -66,12 +70,36 @@ theorem cvec_dotProduct {n : Type*} [Fintype n] (x y : n → ℝ) :
   rw [Complex.ofReal_sum]
   exact Finset.sum_congr rfl fun j _ => (Complex.ofReal_mul _ _).symm
 
-/-- `x^* x = ‖x‖²`（複素ベクトル）。 -/
+/-- 人手 `c_plus_equals_Lambda_half_integer` の準備 4 の鎖: `∑_k \overline{u_k} u_k = (∑_k |u_k|²)_ℂ`（複素ベクトル）。 -/
 theorem star_dotProduct_self {n : Type*} [Fintype n] (v : n → ℂ) :
-    star v ⬝ᵥ v = ((∑ k, Complex.normSq (v k) : ℝ) : ℂ) := by
-  rw [dotProduct, Complex.ofReal_sum]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Pi.star_apply, Complex.star_def, Complex.normSq_eq_conj_mul_self]
+    star v ⬝ᵥ v = ((∑ k, Complex.normSq (v k) : ℝ) : ℂ) :=
+  calc star v ⬝ᵥ v
+      = ∑ k, star (v k) * v k := rfl
+    _ = ∑ k, ((‖v k‖ ^ 2 : ℝ) : ℂ) :=
+        Finset.sum_congr rfl fun k _ => complex_conjugate_times_self (v k)
+                                      -- 1 行目: `complex_conjugate_times_self` を各項へ
+    _ = ((∑ k, ‖v k‖ ^ 2 : ℝ) : ℂ) := (Complex.ofReal_sum _ _).symm
+                                      -- 2 行目: `real_inclusion_preserves_finite_sum`
+    _ = ((∑ k, Complex.normSq (v k) : ℝ) : ℂ) := by simp only [Complex.normSq_eq_norm_sq]
+                                      -- `|u_k|²` の Lean の二つの書き方の読み替え
+
+/-- **人手 `check_number_operator_is_hermitian` の主張の最後の式**: `x^* Q̌_ε x = ‖Q̌_ε x‖²`（`x ∈ ℂ^{2^{M_col}}`）。
+人手の `ε ∈ {0,1}^{M̌}` は Lean では `T := {μ ∈ M̌ ∣ ε(μ) = 1} : Finset (Fin M)` で表す。 -/
+theorem CheckFermi.star_dotProduct_Qproj_mulVec (F : CheckFermi M) (T : Finset (Fin M)) (v : Conf M → ℂ) :
+    star v ⬝ᵥ (F.Qproj T *ᵥ v) = ((∑ k, Complex.normSq ((F.Qproj T *ᵥ v) k) : ℝ) : ℂ) :=
+  calc star v ⬝ᵥ (F.Qproj T *ᵥ v)
+      = star v ⬝ᵥ ((F.Qproj T * F.Qproj T) *ᵥ v) := by rw [F.Qproj_mul_self]
+                                      -- 1 行目: `check_joint_eigenspace_decomposition` (1) の `Q̌_ε = Q̌_ε^2`
+    _ = star v ⬝ᵥ (((F.Qproj T)ᴴ * F.Qproj T) *ᵥ v) := by rw [F.Qproj_conjTranspose]
+                                      -- 2 行目: (4) の `Q̌_ε^* = Q̌_ε`
+    _ = (star v ᵥ* (F.Qproj T)ᴴ) ⬝ᵥ (F.Qproj T *ᵥ v) := by
+        rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec]
+                                      -- 3〜7 行目: `def_conjugate_bilinear_value`・`mat_mult`・分配律と和の並べ替え・
+                                      -- `complex_conjugate_of_product`・`complex_conjugate_of_sum`（`\overline{w_m}` の形へ）
+    _ = star (F.Qproj T *ᵥ v) ⬝ᵥ (F.Qproj T *ᵥ v) := by rw [Matrix.star_mulVec]
+                                      -- 8 行目: `w = Q̌_ε x` の置き方
+    _ = _ := star_dotProduct_self _
+                                      -- 9〜12 行目: `complex_conjugate_times_self` を各項へ・`real_inclusion_preserves_finite_sum`
 
 /-! ## 章 011・017 から受け取る入力 -/
 
@@ -99,16 +127,11 @@ variable {F : CheckFermi M} {D : VPlusData M F} (B : EvenSectorBridge M F D)
 theorem quad_Qproj (x : Conf M → ℝ) (T : Finset (Fin M)) :
     cvec x ⬝ᵥ (F.Qproj T *ᵥ cvec x)
       = ((∑ k, Complex.normSq ((F.Qproj T *ᵥ cvec x) k) : ℝ) : ℂ) := by
-  set u := F.Qproj T *ᵥ cvec x with hu
-  have h1 : F.Qproj T *ᵥ cvec x = F.Qproj T *ᵥ u := by
-    rw [hu, Matrix.mulVec_mulVec, F.Qproj_mul_self]
-  have hstar : star u = star (cvec x) ᵥ* F.Qproj T := by
-    rw [hu, Matrix.star_mulVec, F.Qproj_conjTranspose]
   calc cvec x ⬝ᵥ (F.Qproj T *ᵥ cvec x)
-      = star (cvec x) ⬝ᵥ (F.Qproj T *ᵥ u) := by rw [star_cvec, ← h1]
-    _ = (star (cvec x) ᵥ* F.Qproj T) ⬝ᵥ u := by rw [Matrix.dotProduct_mulVec]
-    _ = star u ⬝ᵥ u := by rw [hstar]
-    _ = _ := star_dotProduct_self u
+      = star (cvec x) ⬝ᵥ (F.Qproj T *ᵥ cvec x) := by rw [star_cvec]
+                                      -- 準備 2 の `\overline{(x_k)_ℂ} = (x_k)_ℂ`
+    _ = _ := F.star_dotProduct_Qproj_mulVec T (cvec x)
+                                      -- `check_number_operator_is_hermitian` の `x^*Q̌_εx = ‖Q̌_εx‖²`
 
 /-- `∑_{ε∈{0,1}^{M̌}} ‖Q̌_ε x‖² = ‖x‖²`（`ε` の上の和は `T : Finset (Fin M)` の上の和）。 -/
 theorem sum_quad_Qproj (x : Conf M → ℝ) :
@@ -123,7 +146,12 @@ theorem sum_quad_Qproj (x : Conf M → ℝ) :
       _ = cvec x ⬝ᵥ ((∑ T : Finset (Fin M), F.Qproj T) *ᵥ cvec x) := by
           rw [Matrix.sum_mulVec, dotProduct_sum]
       _ = cvec x ⬝ᵥ cvec x := by rw [F.sum_Qproj, Matrix.one_mulVec]
-      _ = ((vecNormSq x : ℝ) : ℂ) := by rw [cvec_dotProduct]; rfl
+      _ = star (cvec x) ⬝ᵥ cvec x := by rw [star_cvec]
+      _ = ((∑ k, Complex.normSq (cvec x k) : ℝ) : ℂ) := star_dotProduct_self _
+                                      -- 準備 4 の `∑_k \overline{u_k}u_k = (‖u‖²)_ℂ`（`u = ι^n(x)`）
+      _ = ((vecNormSq x : ℝ) : ℂ) := by
+          simp only [cvec, Complex.normSq_ofReal]; rfl
+                                      -- 準備 4 の `‖ι^n(x)‖² = ‖x‖²`
   exact_mod_cast hC
 
 /-- 人手証明 Step 1 の展開: `x^T V^{(+)} x = ∑_{ε∈{0,1}^{M̌}} Λ̌_ε ‖Q̌_ε x‖²`。 -/
