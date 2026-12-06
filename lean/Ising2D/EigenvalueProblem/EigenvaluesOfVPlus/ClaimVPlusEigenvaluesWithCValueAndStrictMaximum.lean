@@ -21,9 +21,11 @@
 
 ## 人手証明との対応
 
-- (1) 4 行: `constant_c_value_even_sector`（`V_plus_eq_c_check_Vprime` の具体版 `VPlus_eq_smul_checkVprime_of_dual` の `c` へ代入する。双対関係は定理
-  `IsingParam.c2_mul_s2star_eq_c2star` で与える）、`def_check_Vprime` の `V̌' := exp(X̌)` と `X̌`
-  （`checkVprime`・`checkX` の展開）、`def_check_number_operator`（`checkFermiOf_nOp`）
+- (1) 4 行: `constant_c_value_even_sector`（主張 (1) が引く `V_plus_eq_c_exp_sum_gamma_check_number_operator` の `c` へ代入する。
+  その式を `V^{(+)} = cV̌'` と読むのは下の `def_check_Vprime`・`def_check_number_operator` の定義）、`def_check_Vprime` の `V̌' := exp(X̌)` と `X̌`
+  （`checkVprime`・`checkX` の展開）、`def_check_number_operator`（`checkFermiOf_nOp`）。
+  `constant_c_value_even_sector` と `eigenvalues_of_V_plus` (1) に渡す `2 sinh 2K_2 > 0` は、主張の文が述べる `2 sinh 2K_2 > 0` で、
+  `def_second_transfer_matrix_prefactor` の底の正値性（`secondTransferPrefactor_base_pos`）から取る
 - (2): `eigenvalues_of_V_plus` (1)（`VPlus_mul_Qproj`）
 - (3) 前の鎖 2 行: `max_eigenvalue_of_V_plus_simple` (1) を右辺から左辺へ（`checkBigLambda_univ_eq_LambdaM`）、
   `eigenvalues_of_V_plus` (2) の `Λ̌_max := Λ̌_{(1,…,1)}`（Lean の `Λ̌_max` は `checkBigLambda … Finset.univ`
@@ -44,6 +46,7 @@
 -/
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimVPlusDataFromEigenvaluesOfVPlus
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionMaximumValueOfRealFamily
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimVPlusEqCExpSumCheckNumberOperator
 
 namespace Ising2D
 
@@ -87,17 +90,25 @@ theorem V_plus_eigenvalues_with_c_value_and_strict_maximum (P : IsingParam) (hM 
                   (Real.sinh (2 * P.K2)) Finset.univ) := by
   set F := checkFermiSetupOf P hM with hF
   set g : CheckIdx M → ℝ := fun i => gammaTilde P M i.1 with hg
-  -- (1) の 1 行目と (2) が使う `V^{(+)} = ((2s_2)^{M/2})_ℂ V̌'`: `V_plus_eq_c_check_Vprime` の `V^{(+)} = cV̌'` に
+  -- 主張の文の `2 sinh 2K_2 > 0`（`def_second_transfer_matrix_prefactor` の底の正値性）
+  have hs2 : 0 < Real.sinh (2 * P.K2) := by
+    have h := secondTransferPrefactor_base_pos P.K2_pos
+    linarith
+  -- (1) の 1 行目と (2) が使う `V^{(+)} = ((2s_2)^{M/2})_ℂ V̌'`: 主張 (1) が引く
+  -- `V_plus_eq_c_exp_sum_gamma_check_number_operator` の `V^{(+)} = c exp(Σ γ(θ~_μ)(ň_μ - ½I))` を、
+  -- `def_check_Vprime`・`def_check_number_operator` の定義で `V^{(+)} = cV̌'` と読み、
   -- `constant_c_value_even_sector` の `c = ((2s_2)^{M/2})_ℂ` を代入する
   have hc : VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
       = ((((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ))
         • checkVprime P.const M (gammaTildeC P M) := by
-    obtain ⟨c, -, hc0⟩ := VPlus_eq_smul_checkVprime_of_dual P hM P.c2_mul_s2star_eq_c2star
+    obtain ⟨c, -, hc0⟩ := V_plus_eq_c_exp_sum_gamma_check_number_operator P hM
     have hVeq0 : VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
         = c • (checkFermiSetupOf P hM).Vprime (fun i => gammaTilde P M i.1) := by
-      rw [hc0, checkFermiSetupOf_Vprime]
-    rw [hc0, constant_c_value_even_sector (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1)
-      (star_ofReal_self P.K1) (star_ofReal_self P.K2star) (sinh_two_K2_pos P) hVeq0]
+      rw [hc0, checkFermiSetupOf_Vprime, checkVprime, checkX]
+      simp only [checkFermiOf_nOp]
+    rw [hVeq0, checkFermiSetupOf_Vprime,
+      constant_c_value_even_sector (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1)
+        (star_ofReal_self P.K1) (star_ofReal_self P.K2star) hs2 hVeq0]
   -- (2) で使う `V^{(+)} = c V̌'`（章 017 の `CheckFermiSetup.Vprime` の形）
   have hVeq : VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
       = ((((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) • F.Vprime g := by
@@ -133,7 +144,7 @@ theorem V_plus_eigenvalues_with_c_value_and_strict_maximum (P : IsingParam) (hM 
   · -- (2)
     intro T
     exact VPlus_mul_Qproj F g (star_ofReal_self P.K1) (star_ofReal_self P.K2star)
-      (sinh_two_K2_pos P) hVeq T
+      hs2 hVeq T
   · -- (3) 前の鎖
     calc LambdaM P (1 / 2) M
         = checkBigLambda F g (Real.sinh (2 * P.K2)) Finset.univ :=

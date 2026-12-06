@@ -1,7 +1,7 @@
 /-
 # `γ(θ~_μ) > 0`（具体版を必要十分版から導く）
 
-具体版 `TheoremMaxEigenvalueSimple.lean` の `gammaFn_thetaTilde_pos`（`μ ∈ 𝓜̌`）と
+具体版 `ClaimGammaThetaTildeMuPositive.lean` の `gammaFn_thetaTilde_pos`（`μ ∈ 𝓜̌`）と
 `DefinitionGammaTildeMu.lean` の `gammaTilde_pos`（`μ ∈ ℤ`、仮定 `hdual`）の主張を、必要十分版
 `Ising2D/NecSuf/ArcoshExp.lean` の `arcosh_pos_of_one_lt` の `g := γ_1(θ~_μ)` への特殊化として得る。
 人手のラベルは `gamma_theta_tilde_mu_positive`。

@@ -5,8 +5,8 @@
 （人手 `eigenvalues_of_V_plus` (2) の大小の比較）の主張を、必要十分版 `Ising2D/NecSuf/SimpleEigenvalue.lean` の
 `sum_weight_le_univ`・`sum_weight_empty_le` の `R := ℝ`、`k := halfSign` への特殊化として得る。
 
-ここで得る形は重みが非負（`0 ≤ g`）で足り、具体版の仮定 `0 < g`（人手の `γ(θ~_μ) > 0`）より弱い。具体版の主張は、
-この形に `le_of_lt` で `0 < g` から `0 ≤ g` を渡した特殊化である。
+ここで得る形は任意の非負の重み（`0 ≤ g`）で成り立つ。具体版の主張は重みを `g_μ = γ(θ~_μ)` に固定したもので、
+この形に、人手の `γ(θ~_μ) > 0`（`gammaFn_thetaTilde_pos`）から `0 ≤ g` を渡した特殊化である。
 -/
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlus
 import Ising2D.NecSuf.SimpleEigenvalue

@@ -147,7 +147,9 @@ noncomputable def vPlusDataOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
   V := VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
   C := ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ)
   hC := Real.rpow_pos_of_pos (by linarith [sinh_two_K2_pos P]) _
+  P := P
   gam := checkGam P M
+  hgamEq _ := rfl
   hgam := checkGam_pos P hM
   hV T := by
     obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩

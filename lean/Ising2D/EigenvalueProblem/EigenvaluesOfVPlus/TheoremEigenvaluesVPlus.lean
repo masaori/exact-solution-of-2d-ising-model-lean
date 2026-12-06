@@ -19,6 +19,7 @@
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimConstantCEvenSector
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGammaThetaTildeMuPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesIsNegationOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
@@ -131,14 +132,18 @@ theorem halfSign_sub_zero_nonneg (e : Fin 2) : 0 ≤ halfSign e - halfSign 0 := 
     rw [halfSign_one_sub_halfSign_zero]; exact zero_le_one   -- `ε(μ) = 1`: `h(1) - h(0) = 1`
 
 open CheckFermiSetup in
-/-- **原文 `eigenvalues_of_V_plus` (2) の大小の比較の `ǧ(1,…,1) − ǧ(ε) ≥ 0` の鎖**: `γ(θ~_μ) > 0` なら `ǧ(ε) ≤ ǧ(1,…,1)`。
+/-- **原文 `eigenvalues_of_V_plus` (2) の大小の比較の `ǧ(1,…,1) − ǧ(ε) ≥ 0` の鎖**: 重み `g` が `γ(θ~_μ)` なら `ǧ(ε) ≤ ǧ(1,…,1)`。
+前置きの `γ(θ~_μ) > 0` は `gamma_theta_tilde_mu_positive` の具体版 `gammaFn_thetaTilde_pos` から出す。
 人手の 8 行と 1 対 1 の calc（人手の `ε(μ)` は Lean の `binOfMem T μ`、`ε = (1,…,1)` は `T = univ`、`h` は `halfSign`）。5 行目までは
 `max_eigenvalue_of_V_plus_simple` (2) の `gval_lt_gval_univ` と同じ段である。人手の `r_μ` は `let r` で置き、「`r_μ` の置き方」は `rfl` の段にした。
 人手の `k → 1` は `Fin M` の `0`（`μ = finIndexToZZ M j`）で、`M_col ≥ 1` は `F.hM` から出す。最後の「移項」は `sub_nonneg`。
 必要十分版 `NecSuf.sum_weight_le_univ` は同じ並びの calc である。 -/
-theorem gval_le_gval_univ (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) (hgpos : ∀ i, 0 < g i)
-    (T : Finset (CheckIdx M)) :
+theorem gval_le_gval_univ (F : CheckFermiSetup M) (P : IsingParam) (g : CheckIdx M → ℝ)
+    (hg : ∀ i : CheckIdx M, g i = gammaFn P (thetaTilde M i.1)) (T : Finset (CheckIdx M)) :
     F.gval g T ≤ F.gval g Finset.univ := by
+  have hgpos : ∀ i : CheckIdx M, 0 < g i := fun i => by
+    rw [hg i]; exact gammaFn_thetaTilde_pos P F.hM (CheckIdx.prop' i)
+                                                        -- 人手の `γ(θ~_μ) > 0`（`gamma_theta_tilde_mu_positive`）
   let j₀ : Fin M := ⟨0, Nat.pos_of_ne_zero F.hM⟩          -- 人手の `1 ∈ 𝓜̌`（`M_col ≥ 2 ≥ 1`）
   let r : Fin M → ℝ := fun j => g (checkIdxOfFin j) * (halfSign 1 - halfSign (binOfMem T (checkIdxOfFin j)))
                                                         -- 人手の `r_μ := γ(θ~_μ)(h(1) - h(ε(μ)))`
@@ -174,12 +179,16 @@ theorem gval_le_gval_univ (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) (hgpo
   exact sub_nonneg.1 hchain
 
 open CheckFermiSetup in
-/-- **原文 `eigenvalues_of_V_plus` (2) の大小の比較の `ǧ(ε) − ǧ(0,…,0) ≥ 0` の鎖**: `γ(θ~_μ) > 0` なら `ǧ(0,…,0) ≤ ǧ(ε)`。
+/-- **原文 `eigenvalues_of_V_plus` (2) の大小の比較の `ǧ(ε) − ǧ(0,…,0) ≥ 0` の鎖**: 重み `g` が `γ(θ~_μ)` なら `ǧ(0,…,0) ≤ ǧ(ε)`。
+前置きの `γ(θ~_μ) > 0` は `gamma_theta_tilde_mu_positive` の具体版 `gammaFn_thetaTilde_pos` から出す。
 人手の 8 行と 1 対 1 の calc（`ε = (0,…,0)` は `T = ∅`）。人手の `w_μ` は `let w` で置いた。
 必要十分版 `NecSuf.sum_weight_empty_le` は同じ並びの calc である。 -/
-theorem gval_empty_le_gval (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) (hgpos : ∀ i, 0 < g i)
-    (T : Finset (CheckIdx M)) :
+theorem gval_empty_le_gval (F : CheckFermiSetup M) (P : IsingParam) (g : CheckIdx M → ℝ)
+    (hg : ∀ i : CheckIdx M, g i = gammaFn P (thetaTilde M i.1)) (T : Finset (CheckIdx M)) :
     F.gval g ∅ ≤ F.gval g T := by
+  have hgpos : ∀ i : CheckIdx M, 0 < g i := fun i => by
+    rw [hg i]; exact gammaFn_thetaTilde_pos P F.hM (CheckIdx.prop' i)
+                                                        -- 人手の `γ(θ~_μ) > 0`（`gamma_theta_tilde_mu_positive`）
   let j₀ : Fin M := ⟨0, Nat.pos_of_ne_zero F.hM⟩          -- 人手の `1 ∈ 𝓜̌`（`M_col ≥ 2 ≥ 1`）
   let w : Fin M → ℝ := fun j => g (checkIdxOfFin j) * (halfSign (binOfMem T (checkIdxOfFin j)) - halfSign 0)
                                                         -- 人手の `w_μ := γ(θ~_μ)(h(ε(μ)) - h(0))`
@@ -225,13 +234,13 @@ theorem real_exp_le_exp_of_le {x y : ℝ} (hxy : x ≤ y) : Real.exp x ≤ Real.
 人手の 1〜4 行目（`Λ̌_ε` の定義、`s_2 = sinh 2K_2`、`ǧ(ε)` の定義、`a` の置き方）は `rfl` の 1 段が受け持ち、
 2 行目に当たる段は `s2` が引数なので無い。6〜9 行目も同じく `rfl` の 1 段である。`a > 0`（人手の (1) の `a` の置き方。所属は
 `def_second_transfer_matrix_prefactor`）は `Real.rpow_pos_of_pos` で作る。必要十分版の特殊化は `TheoremEigenvaluesVPlusFromNecSuf.lean` の `checkBigLambda_le_checkBigLambda_univ_of_necSuf`。 -/
-theorem checkBigLambda_le_checkBigLambda_univ (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
-    (hgpos : ∀ i, 0 < g i) {s2 : ℝ} (hs2 : 0 < s2) (T : Finset (CheckIdx M)) :
+theorem checkBigLambda_le_checkBigLambda_univ (F : CheckFermiSetup M) (P : IsingParam) (g : CheckIdx M → ℝ)
+    (hg : ∀ i : CheckIdx M, g i = gammaFn P (thetaTilde M i.1)) {s2 : ℝ} (hs2 : 0 < s2) (T : Finset (CheckIdx M)) :
     checkBigLambda F g s2 T ≤ checkBigLambda F g s2 Finset.univ := by
   have hapos : 0 < (2 * s2) ^ ((M : ℝ) / 2) := Real.rpow_pos_of_pos (by linarith) _
                                                         -- (2) の正値性の前置き: `a > 0`
   have hexp : Real.exp (F.gval g T) ≤ Real.exp (F.gval g Finset.univ) :=
-    real_exp_le_exp_of_le (gval_le_gval_univ F g hgpos T)
+    real_exp_le_exp_of_le (gval_le_gval_univ F P g hg T)
                                                         -- `x ≤ y` なら `exp(x) ≤ exp(y)`（`x → ǧ(ε)`、`y → ǧ(1,…,1)`）
   calc checkBigLambda F g s2 T
       = (2 * s2) ^ ((M : ℝ) / 2) * Real.exp (F.gval g T) := rfl
@@ -244,13 +253,13 @@ theorem checkBigLambda_le_checkBigLambda_univ (F : CheckFermiSetup M) (g : Check
 
 /-- **原文 `eigenvalues_of_V_plus` (2) の大小の比較の `Λ̌_{(0,…,0)} ≤ Λ̌_ε` の鎖**。人手の 9 行と 1 対 1 の calc
 （段の割り当ては `checkBigLambda_le_checkBigLambda_univ` と同じ）。必要十分版の特殊化は `TheoremEigenvaluesVPlusFromNecSuf.lean` の `checkBigLambda_empty_le_checkBigLambda_of_necSuf`。 -/
-theorem checkBigLambda_empty_le_checkBigLambda (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
-    (hgpos : ∀ i, 0 < g i) {s2 : ℝ} (hs2 : 0 < s2) (T : Finset (CheckIdx M)) :
+theorem checkBigLambda_empty_le_checkBigLambda (F : CheckFermiSetup M) (P : IsingParam) (g : CheckIdx M → ℝ)
+    (hg : ∀ i : CheckIdx M, g i = gammaFn P (thetaTilde M i.1)) {s2 : ℝ} (hs2 : 0 < s2) (T : Finset (CheckIdx M)) :
     checkBigLambda F g s2 (∅ : Finset (CheckIdx M)) ≤ checkBigLambda F g s2 T := by
   have hapos : 0 < (2 * s2) ^ ((M : ℝ) / 2) := Real.rpow_pos_of_pos (by linarith) _
                                                         -- (2) の正値性の前置き: `a > 0`
   have hexp : Real.exp (F.gval g ∅) ≤ Real.exp (F.gval g T) :=
-    real_exp_le_exp_of_le (gval_empty_le_gval F g hgpos T)
+    real_exp_le_exp_of_le (gval_empty_le_gval F P g hg T)
                                                         -- `x ≤ y` なら `exp(x) ≤ exp(y)`（`x → ǧ(0,…,0)`、`y → ǧ(ε)`）
   calc checkBigLambda F g s2 (∅ : Finset (CheckIdx M))
       = (2 * s2) ^ ((M : ℝ) / 2) * Real.exp (F.gval g ∅) := rfl

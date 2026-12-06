@@ -9,36 +9,33 @@
 
 ## 人手証明との対応
 
-本文の主張は任意の `n` の `Mat(n, ℂ)` の行列について述べてあり、ここはその `n = 2^M` の場合である。両辺と二つの仮定を番号で読んだ行列
-（`numberedMatrix σ`、`TensorPowReadAsNumberedMatrix.lean`）にし、積・差を番号で読むことと入れ替えて
-（`numberedMatrix_mul`（`mat_mult`）・`numberedMatrix_sub`（`def_matrix_difference`））、
-添字 `Fin n` の行列の具体版 `matrix_mul_sub_eq_sub_mul_of_commute`（`ClaimCommutingWithDifference.lean`。人手の 8 行の鎖と 1 対 1）を引く。
-行列の等号は番号で読んだ行列の等号から戻す（`numberedMatrix_injective`、`def_complex_matrices`）。
+人手の鎖 `G(X - W) = G(X + (-W)) = GX + G(-W) = XG + G(-W) = XG + (-(GW)) = XG + (-(WG)) = XG + (-W)G = (X + (-W))G = (X - W)G`
+の 8 行は、`mul_sub_eq_sub_mul_of_commute_tensorPow` の `calc` の 8 段と 1 対 1 である。各段が引く人手の主張の `Mat(2^M, ℂ)` の具体版は
+`matrix_difference_is_sum_with_negation` が `sub_eq_add_neg_tensorPow`、`mat_mult_distributes_over_sum_in_right_factor` が `mul_add_matrix_tensorPow`、
+`negation_factors_out_of_right_factor` が `mul_neg_matrix_tensorPow`、`negation_factors_out_of_left_factor` が `neg_mul_matrix_tensorPow`、
+`mat_mult_distributes_over_sum_in_left_factor` が `add_mul_matrix_tensorPow` である。添字 `Fin n` の行列の具体版
+`matrix_mul_sub_eq_sub_mul_of_commute`（`ClaimCommutingWithDifference.lean`）と同じ鎖である。
+
+符号反転 `-(GW)`・`-(WG)` は、`TensorPow M` の上の演算として明示して書く（`ClaimNegationFactorsOutOfTensorPowProduct.lean` の冒頭の注記の最後の段落と同じ理由）。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.TensorPowReadAsNumberedMatrix
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimCommutingWithDifference
 
 namespace Ising2D
 
 /-- **`commuting_with_difference`**（`Mat(2^M, ℂ)`）: `GX = XG` かつ `GW = WG` なら `G(X - W) = (X - W)G`（`G, X, W ∈ TensorPow M`）。 -/
 theorem mul_sub_eq_sub_mul_of_commute_tensorPow {M : ℕ} (G X W : TensorPow M)
-    (hX : G * X = X * G) (hW : G * W = W * G) : G * (X - W) = (X - W) * G := by
-  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
-  -- 仮定 `GX = XG`・`GW = WG` を番号で読む（`mat_mult`）
-  have hXν : numberedMatrix σ G * numberedMatrix σ X = numberedMatrix σ X * numberedMatrix σ G := by
-    rw [← numberedMatrix_mul hord hσ, ← numberedMatrix_mul hord hσ, hX]
-  have hWν : numberedMatrix σ G * numberedMatrix σ W = numberedMatrix σ W * numberedMatrix σ G := by
-    rw [← numberedMatrix_mul hord hσ, ← numberedMatrix_mul hord hσ, hW]
-  apply numberedMatrix_injective hord hσ                                       -- `def_complex_matrices`
-  calc numberedMatrix σ (G * (X - W))
-      = numberedMatrix σ G * (numberedMatrix σ X - numberedMatrix σ W) := by
-        rw [numberedMatrix_mul hord hσ, numberedMatrix_sub]                    -- `mat_mult`, `def_matrix_difference`
-    _ = (numberedMatrix σ X - numberedMatrix σ W) * numberedMatrix σ G :=
-        matrix_mul_sub_eq_sub_mul_of_commute _ _ _ hXν hWν                     -- `commuting_with_difference`
-    _ = numberedMatrix σ ((X - W) * G) := by
-        rw [numberedMatrix_mul hord hσ, numberedMatrix_sub]                    -- `mat_mult`, `def_matrix_difference`
+    (hX : G * X = X * G) (hW : G * W = W * G) : G * (X - W) = (X - W) * G :=
+  calc G * (X - W)
+      = G * (X + (-W)) := by rw [sub_eq_add_neg_tensorPow]                       -- `matrix_difference_is_sum_with_negation`
+    _ = G * X + G * (-W) := mul_add_matrix_tensorPow G X (-W)                     -- `mat_mult_distributes_over_sum_in_right_factor`
+    _ = X * G + G * (-W) := by rw [hX]                                            -- 仮定 `GX = XG`
+    _ = X * G + @Neg.neg (TensorPow M) _ (G * W) := by
+        rw [mul_neg_matrix_tensorPow]                                             -- `negation_factors_out_of_right_factor`
+    _ = X * G + @Neg.neg (TensorPow M) _ (W * G) := by rw [hW]                    -- 仮定 `GW = WG`
+    _ = X * G + (-W) * G := by rw [neg_mul_matrix_tensorPow]                      -- `negation_factors_out_of_left_factor`
+    _ = (X + (-W)) * G := (add_mul_matrix_tensorPow X (-W) G).symm                -- `mat_mult_distributes_over_sum_in_left_factor`
+    _ = (X - W) * G := by rw [sub_eq_add_neg_tensorPow]                           -- `matrix_difference_is_sum_with_negation`
 
 end Ising2D

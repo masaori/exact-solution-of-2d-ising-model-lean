@@ -80,6 +80,14 @@ def IsDirectSumOfTwoMat (Vs U W : Set (Matrix ι κ ℂ)) : Prop :=
 
 end Definitions
 
+/-- 本文にブロックの無い補助（二値の語で添字づけた部分空間の直和の定義）: `V = ⨁_{ε∈{0,1}^{r+1}} U_ε`（和は `def_sum_over_binary_words` の
+`binaryWordMatrixSum`。人手の `r` は Lean の `r + 1`）。 -/
+def IsDirectSumOverBinaryWordsMat {m n : ℕ} (r : ℕ) (Vs : Set (Matrix (Fin m) (Fin n) ℂ))
+    (U : (Fin (r + 1) → Fin 2) → Set (Matrix (Fin m) (Fin n) ℂ)) : Prop :=
+  (∀ ε, U ε ⊆ Vs) ∧
+    (∀ v ∈ Vs, ∃ u : (Fin (r + 1) → Fin 2) → Matrix (Fin m) (Fin n) ℂ, (∀ ε, u ε ∈ U ε) ∧ v = binaryWordMatrixSum r u) ∧
+    ∀ u : (Fin (r + 1) → Fin 2) → Matrix (Fin m) (Fin n) ℂ, (∀ ε, u ε ∈ U ε) → binaryWordMatrixSum r u = 0 → ∀ ε, u ε = 0
+
 /-- 本文にブロックの無い補助（複素数の有限和に複素数を右から掛ける分配）: `Σ_{j=1}^{m} (y_j w) = (Σ y_j) w`（人手の `m ≥ 1` は Lean の `m + 1`）。 -/
 theorem finite_sum_of_complex_numbers_times_complex_number :
     ∀ (m : ℕ) (y : Fin (m + 1) → ℂ) (w : ℂ), ∑ j, y j * w = (∑ j, y j) * w
@@ -235,6 +243,17 @@ theorem linearly_independent_family_is_no_longer_than_spanning_family {p q : ℕ
     _ = ∑ j, (0 : ℂ) • w j := by simp only [hc]                                        -- `c` の取り方
     _ = 0 := by simp only [zero_smul, Finset.sum_const_zero]                            -- `zero_scalar_multiple_is_zero_matrix`・`finite_sum_of_zero_matrices`
 
+/-- 人手の交換を `q = 0` を含めて使うための形（`bases_of_subspace_have_same_number_of_elements` の Step 1 を Lean で
+まとめて扱うため）。人手の `q = 0` の場合は `linearly_independent_family_has_no_zero_element` で示す。 -/
+theorem linearly_independent_family_is_no_longer_than_spanning_family_of_zero {p : ℕ}
+    (u : Fin p → Matrix ι κ ℂ) (w : Fin 0 → Matrix ι κ ℂ) (hu : ∀ i, MatIsLinComb (u i) w)
+    (hind : MatLinIndep u) : p = 0 := by
+  by_contra hp
+  obtain ⟨c, hc⟩ := hu ⟨0, Nat.pos_of_ne_zero hp⟩
+  -- 元を持たない族の線型結合は `O`（`def_linear_combination`）
+  have h0 : u ⟨0, Nat.pos_of_ne_zero hp⟩ = 0 := by rw [hc]; simp [matLinComb]
+  exact linearly_independent_family_has_no_zero_element hind _ h0
+
 /-- 本文にブロックの無い補助（張る空間の外の元を足しても線型独立な族のままであること）: `u_{p+1} := x`。 -/
 theorem extending_independent_family_by_element_outside_span {p : ℕ} {u : Fin p → Matrix ι κ ℂ}
     {x : Matrix ι κ ℂ} (hu : MatLinIndep u) (hx : ¬ MatIsLinComb x u) :
@@ -355,13 +374,49 @@ theorem subspace_has_basis (U : Set (Matrix ι κ ℂ)) (_hU : IsSubspaceMat U) 
       extending_independent_family_by_element_outside_span hind hx⟩   -- `extending_independent_family_by_element_outside_span`
   exact Nat.findGreatest_is_greatest (Nat.lt_succ_self p₀) (hle _ hS) hS
 
-/-- **`def_dimension`**: 基底の元の個数（存在は `subspace_has_basis`）。 -/
+/-- 本文にブロックの無い補助（部分空間の基底の元の個数が一つに決まること）。 -/
+theorem bases_of_subspace_have_same_number_of_elements {U : Set (Matrix ι κ ℂ)} (_hU : IsSubspaceMat U)
+    {p q : ℕ} {u : Fin p → Matrix ι κ ℂ} {w : Fin q → Matrix ι κ ℂ}
+    (hu : MatIsBasis U u) (hw : MatIsBasis U w) : p = q := by
+  -- Step 1: `q = 0 ⇒ p = 0` と、その逆
+  rcases Nat.eq_zero_or_pos q with hq | hq
+  · subst hq
+    exact (linearly_independent_family_is_no_longer_than_spanning_family_of_zero u w
+      (fun s => hw.1.2 _ (hu.1.1 s)) hu.2).trans rfl
+  rcases Nat.eq_zero_or_pos p with hp | hp
+  · subst hp
+    exact (linearly_independent_family_is_no_longer_than_spanning_family_of_zero w u
+      (fun s => hu.1.2 _ (hw.1.1 s)) hw.2).symm
+  -- Step 2: `p, q ≥ 1`
+  exact le_antisymm
+    (linearly_independent_family_is_no_longer_than_spanning_family hq u w (fun s => hw.1.2 _ (hu.1.1 s)) hu.2)
+    (linearly_independent_family_is_no_longer_than_spanning_family hp w u (fun s => hu.1.2 _ (hw.1.1 s)) hw.2)
+
+/-- **`def_dimension`**: 基底の元の個数（存在は `subspace_has_basis`、取り方によらないことは
+`bases_of_subspace_have_same_number_of_elements` と `matDim_eq_of_isBasis`）。 -/
 noncomputable def matDim (U : Set (Matrix ι κ ℂ)) (hU : IsSubspaceMat U) : ℕ :=
   Classical.choose (subspace_has_basis U hU)
 
 theorem matDim_spec (U : Set (Matrix ι κ ℂ)) (hU : IsSubspaceMat U) :
     ∃ u : Fin (matDim U hU) → Matrix ι κ ℂ, MatIsBasis U u :=
   (Classical.choose_spec (subspace_has_basis U hU)).2
+
+/-- `def_dimension` の well-definedness: どの基底の元の個数も `dim_ℂ U` に等しい。 -/
+theorem matDim_eq_of_isBasis {U : Set (Matrix ι κ ℂ)} (hU : IsSubspaceMat U)
+    {p : ℕ} {u : Fin p → Matrix ι κ ℂ} (hu : MatIsBasis U u) : matDim U hU = p := by
+  obtain ⟨w, hw⟩ := matDim_spec U hU
+  exact bases_of_subspace_have_same_number_of_elements hU hw hu
+
+/-- `Mat(m,n,ℂ)` 自身は部分空間（`def_subspace` の最後の文）。 -/
+theorem isSubspaceMat_univ : IsSubspaceMat (Set.univ : Set (Matrix ι κ ℂ)) :=
+  ⟨trivial, fun _ _ => trivial, fun _ _ _ => trivial⟩
+
+/-- 本文にブロックの無い補助（行列の空間の次元）: `dim_ℂ Mat(m,n,ℂ) = mn`。 -/
+theorem dimension_of_matrix_space :
+    matDim (Set.univ : Set (Matrix ι κ ℂ)) isSubspaceMat_univ = Fintype.card ι * Fintype.card κ := by
+  classical
+  rw [matDim_eq_of_isBasis isSubspaceMat_univ (matrix_units_form_basis (Fintype.equivFin (ι × κ)).symm)]
+  exact Fintype.card_prod ι κ                                 -- 元の個数 `mn`
 
 end BasisExistence
 

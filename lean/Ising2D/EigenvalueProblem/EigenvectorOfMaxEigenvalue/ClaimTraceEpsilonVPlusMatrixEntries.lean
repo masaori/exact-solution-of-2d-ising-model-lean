@@ -19,7 +19,7 @@
 | Step 4 が「(a) の対角性」として使う非対角成分 `(exp(κD_0))_{ord(s),ord(t)} = 0_ℂ`・`G_{ord(s),ord(t)} = 0_ℂ`（`t ≠ s`）と、`G` の対角成分 `G_{ord(s),ord(s)} = (s(M_col)s(1))_ℂ` | `matExp_smul_openChainD0_apply_of_ne`・`boundaryG_apply_configBasisIso_of_ne`・`boundaryG_apply_configBasisIso_self` |
 | Step 3 (b) `εf_{ι(s)} = f_{ι(-s)}` | `epsilon_mulVec_basisVec_configBasisIso` |
 | 同 3 行 `ε_{ord(s'),ord(s)} = (εf_{ι(s)})_{ord(s')} = (f_{ι(-s)})_{ord(s')} = δ_{-s=s'}` | `epsilon_apply_configBasisIso_col` の 3 段 |
-| Step 4 が (b) として使う `ε_{ord(s),ord(t)} = δ_{-t=s} = 0_ℂ`（`t ≠ -s`）と `δ_{-(-s)=s} = 1_ℂ` | `epsilon_apply_configBasisIso_of_ne`・`epsilon_apply_configBasisIso_neg_self`（`-(-s) = s` は `negSpinConf_negSpinConf`） |
+| Step 4 が (b) として使う `ε_{ord(s),ord(t)} = δ_{-t=s} = 0_ℂ`（`t ≠ -s`）と `δ_{-(-s)=s} = 1_ℂ` | `epsilon_apply_configBasisIso_of_ne`・`epsilon_apply_configBasisIso_neg_self`（`-(-s) = s` は準備の `-s` の定義からその場で計算する `negSpinConf_twice`） |
 | Step 3 (c) `(V_2)_{ι(s),ι(s')} = exp(K_2∑_m s(m)s'(m))` | `V2_apply_configBasisIso`（`PartitionFunction/TransferMatrixRepresentation/DefinitionTransferMatrix.lean`） |
 | 同 `(V_2)_{ord(s),ord(s)} = (exp(K_2M_col))_ℂ` | `V2_apply_configBasisIso_self` |
 | 同 `(V_2)_{ord(-s),ord(s)} = (exp(-K_2M_col))_ℂ`（`(-s(m))s(m) = -1` を足す） | `V2_apply_configBasisIso_neg_self`（和は `sum_negSpin_mul_self`） |
@@ -33,7 +33,9 @@
 `π` は `flipConf`）であり、`ι` のもとで `π(ι(s)) = ι(-s)` となること（人手の `+1 ↦ 1`, `-1 ↦ 2` の入れ替え）を
 `configBasisIso_negSpinConf` で示す。
 人手 Step 4 は (b) の 3 行（列 `ord(s)` の成分 `ε_{ord(s'),ord(s)} = δ_{-s=s'}`）を、`s → t`、`s' → s` と置いて行 `ord(s)` の成分に使う。
-`ε_{ord(s),ord(t)} = δ_{-t=s}` が `1_ℂ` になるのは `t = -s` のときだけで、それには `-(-s) = s`（`negSpinConf_negSpinConf`）を使う。
+`ε_{ord(s),ord(t)} = δ_{-t=s}` が `1_ℂ` になるのは `t = -s` のときだけで、それには `-(-s) = s` を使う。人手はこれを
+主張 `negated_row_configuration_is_involutive` を引かずに「準備の `-s` の定義により `(-(-s))(m) = -(-s(m)) = s(m)`」とその場で計算するので、
+Lean も `negSpinConf_twice`（`def_negated_row_configuration` を 2 回と `−(−a) = a`）でその場で計算する。
 人手 (c) の二つの特別な場合は `∑_m s(m)s(m) = M_col`
 （`sum_spin_mul_self`）と `∑_m (-s(m))s(m) = -M_col` による。
 
@@ -371,7 +373,18 @@ theorem epsilon_apply_configBasisIso_col (s s' : SpinConf M) :
     _ = if negSpinConf s = s' then 1 else 0 :=
         basisVec_configBasisIso_apply _ _                          -- 人手 3: (P5)
 
-/-- 人手 `negated_row_configuration_is_involutive`（`trace_of_epsilon_V_plus` の (b) が使う `-(-s) = s`）。
+/-- 人手 `trace_of_epsilon_V_plus` Step 4 の 3 行目の根拠「準備の `-s` の定義により `(-(-s))(m) = -(-s(m)) = s(m)`」:
+`-(-s) = s`。人手はここで主張 `negated_row_configuration_is_involutive` を引かずにその場で計算するので、その具体版
+`negSpinConf_negSpinConf` を使わず、同じ計算を `def_negated_row_configuration` を 2 回と `−(−a) = a` で書く。 -/
+theorem negSpinConf_twice (s : SpinConf M) : negSpinConf (negSpinConf s) = s := by
+  funext m
+  apply Subtype.ext
+  calc ((negSpinConf (negSpinConf s) m : SpinVal) : ℝ)
+      = -((negSpinConf s m : SpinVal) : ℝ) := coe_negSpinConf_apply _ m   -- `def_negated_row_configuration`（`s → -s`）
+    _ = -(-((s m : SpinVal) : ℝ)) := by rw [coe_negSpinConf_apply]       -- `def_negated_row_configuration`（`s → s`）
+    _ = ((s m : SpinVal) : ℝ) := neg_neg _                               -- `−(−s(m)) = s(m)`
+
+/-- 人手 `negated_row_configuration_is_involutive`: `-(-s) = s`。
 人手の 3 行の鎖を `calc` の 3 段にした（`def_negated_row_configuration` を `s → -s`・`s → s` で 2 回、`real_double_negation`）。
 人手も Lean も `s(m) ∈ {-1,1} ⊂ ℝ`（Lean の `SpinVal` は ℝ の部分型）で計算するので、鎖は値を ℝ へ埋め込んで書く。
 写像の等号（すべての `m` で値が等しい）は `funext`・`Subtype.ext` である。 -/
@@ -388,13 +401,13 @@ theorem negSpinConf_negSpinConf (s : SpinConf M) : negSpinConf (negSpinConf s) =
 theorem epsilon_apply_configBasisIso_of_ne (s : SpinConf M) :
     ∀ t : SpinConf M, t ≠ negSpinConf s → epsilon M (configBasisIso M s) (configBasisIso M t) = 0 := by
   intro t ht
-  rw [epsilon_apply_configBasisIso_col, if_neg (fun hc => ht (by rw [← hc, negSpinConf_negSpinConf]))]
+  rw [epsilon_apply_configBasisIso_col, if_neg (fun hc => ht (by rw [← hc, negSpinConf_twice]))]
 
 /-- 人手 Step 4 の 3 行目「(b) の `δ_{-(-s)=s} = 1_ℂ`」: `ε_{ord(s),ord(-s)} = 1_ℂ`
 （(b) の 3 行 `epsilon_apply_configBasisIso_col` を `s → -s`、`s' → s` で）。 -/
 theorem epsilon_apply_configBasisIso_neg_self (s : SpinConf M) :
     epsilon M (configBasisIso M s) (configBasisIso M (negSpinConf s)) = 1 := by
-  rw [epsilon_apply_configBasisIso_col, if_pos (negSpinConf_negSpinConf s)]
+  rw [epsilon_apply_configBasisIso_col, if_pos (negSpinConf_twice s)]
 
 /-! ## Step 3 (c) -/
 

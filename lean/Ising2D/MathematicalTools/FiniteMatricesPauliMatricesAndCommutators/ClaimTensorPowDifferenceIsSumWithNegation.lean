@@ -20,14 +20,12 @@
 * 番号で読んだ成分の行列（`Fin n` の添字の行列）について、人手の主張の成分の鎖（`ClaimMatrixDifferenceIsSumWithNegation.lean` の
   `matrix_sub_eq_add_neg_apply`）を引く。人手の主張は任意の `m, n` について述べてあり、ここはその `2^M` の場合である。
 
-`difference_of_negated_matrices` の `Mat(2^M, ℂ)` の場合 `neg_sub_neg_tensorPow` は、両辺を番号で読んだ行列
-（`numberedMatrix σ`、`TensorPowReadAsNumberedMatrix.lean`）にし、差・符号反転を番号で読むことと入れ替えて
-（`numberedMatrix_sub`（`def_matrix_difference`）・`numberedMatrix_neg`（`def_matrix_negation`））、
-添字 `Fin m`・`Fin n` の行列の具体版 `neg_sub_neg_matrix`（人手の 3 行の鎖と 1 対 1）を引く。
+`difference_of_negated_matrices` の `Mat(2^M, ℂ)` の場合 `neg_sub_neg_tensorPow` は、人手の 3 行の行列の等号の鎖と 1 対 1 で、
+`matrix_difference_is_sum_with_negation` の `Mat(2^M, ℂ)` の場合 `sub_eq_add_neg_tensorPow` と
+`negation_distributes_over_matrix_sum` の `Mat(2^M, ℂ)` の場合 `neg_add_tensorPow`（`ClaimNegationDistributesOverTensorPowSum.lean`）を引く。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatrixDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.TensorPowReadAsNumberedMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverTensorPowSum
 
 namespace Ising2D
@@ -52,14 +50,10 @@ theorem sub_eq_add_neg_tensorPow {M : ℕ} (A B : TensorPow M) : A - B = A + (-B
         rw [tensorPow_add_apply, tensorPow_neg_apply]                         -- `def_matrix_sum`, `def_matrix_negation`
 
 /-- **`difference_of_negated_matrices`**（`Mat(2^M, ℂ)`）: `(-A) - (-B) = -(A - B)`（`A, B ∈ TensorPow M`）。 -/
-theorem neg_sub_neg_tensorPow {M : ℕ} (A B : TensorPow M) : (-A) - (-B) = -(A - B) := by
-  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
-  apply numberedMatrix_injective hord hσ                                       -- `def_complex_matrices`
-  calc numberedMatrix σ ((-A) - (-B))
-      = (-numberedMatrix σ A) - (-numberedMatrix σ B) := by
-        rw [numberedMatrix_sub, numberedMatrix_neg, numberedMatrix_neg]        -- `def_matrix_difference`, `def_matrix_negation`
-    _ = -(numberedMatrix σ A - numberedMatrix σ B) := neg_sub_neg_matrix _ _   -- `difference_of_negated_matrices`
-    _ = numberedMatrix σ (-(A - B)) := by
-        rw [numberedMatrix_neg, numberedMatrix_sub]                            -- `def_matrix_negation`, `def_matrix_difference`
+theorem neg_sub_neg_tensorPow {M : ℕ} (A B : TensorPow M) : (-A) - (-B) = -(A - B) :=
+  calc (-A) - (-B)
+      = (-A) + (-(-B)) := sub_eq_add_neg_tensorPow _ _                        -- `matrix_difference_is_sum_with_negation`（`A → -A`, `B → -B`）
+    _ = -(A + (-B)) := (neg_add_tensorPow A (-B)).symm                        -- `negation_distributes_over_matrix_sum`（`A → A`, `B → -B`）
+    _ = -(A - B) := by rw [sub_eq_add_neg_tensorPow A B]                      -- `matrix_difference_is_sum_with_negation`
 
 end Ising2D

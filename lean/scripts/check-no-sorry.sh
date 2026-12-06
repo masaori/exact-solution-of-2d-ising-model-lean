@@ -166,6 +166,9 @@ targets=(
   Ising2D.extending_independent_family_by_element_outside_span
   Ising2D.matrix_units_form_basis
   Ising2D.subspace_has_basis
+  Ising2D.bases_of_subspace_have_same_number_of_elements
+  Ising2D.matDim_eq_of_isBasis
+  Ising2D.dimension_of_matrix_space
   Ising2D.image_of_matrix_is_subspace
   Ising2D.kernel_of_matrix_is_subspace
   Ising2D.eigenvalue_equation_solution_set_is_subspace
@@ -176,6 +179,7 @@ targets=(
   Ising2D.CheckFermiSetup.nonzero_elements_of_images_of_check_Q_form_basis
   Ising2D.CheckFermiSetup.nonzero_elements_of_images_of_check_Q_form_basis_of_necSuf
   Ising2D.subspace_has_basis_of_necSuf
+  Ising2D.dimension_of_matrix_space_of_necSuf
   Ising2D.one_dimensional_subspace_is_multiples_of_nonzero_element_of_necSuf
   Ising2D.linearly_independent_family_of_n_vectors_is_basis_of_necSuf
   Ising2D.matrix_of_basis_columns_has_inverse_of_necSuf

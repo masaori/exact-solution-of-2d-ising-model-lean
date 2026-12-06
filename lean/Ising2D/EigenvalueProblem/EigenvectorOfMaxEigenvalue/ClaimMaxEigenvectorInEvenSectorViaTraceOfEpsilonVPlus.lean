@@ -30,11 +30,11 @@
     Lean の (1) は `∈ ℝ_{>0}` を `0 < Re tr(εV^{(+)})` で持つので、等号で書き換えて `0 < r` を読む（運ぶ段）
   - 2 行目 `tr(εV^{(+)}) > 0`（ℂ の元の `z > 0` の定め方。存在する実数として `r` を取る）: `htr : ∃ s ∈ ℝ_{>0}, tr(εV^{(+)}) = s_ℂ`
   - 3 行目 `η_{(1,…,1)} = +1`: `trace_of_epsilon_V_plus_via_check_eigenvalues` (3) の `⟸`（`VPlusData.eta_univ_eq_one_iff_trace_pos`）
-- `εQ̌_{(1,…,1)} = η_{(1,…,1)}Q̌_{(1,…,1)} = 1_ℂQ̌_{(1,…,1)} = Q̌_{(1,…,1)}` の 3 行（証明の `hεQ`）:
-  `CheckFermi.epsilon_mul_Qproj_univ_of_eta`（`TheoremMaxEigenvectorInEvenSector.lean`。`max_eigenvector_in_even_sector` (4) の 1 つ目の鎖と同じ 3 行）
+- `εQ̌_{(1,…,1)} = η_{(1,…,1)}Q̌_{(1,…,1)} = 1_ℂQ̌_{(1,…,1)} = Q̌_{(1,…,1)}` の 3 行（証明の `hεQ`）: その場の `calc`
+  （1 行目は `epsilon_eigenvalue_on_check_Q` (1) の具体版 `CheckFermi.epsilon_mul_Qproj`、3 行目は `scalar_multiple_by_one` の `one_smul_tensorPow`）
 - `y = Q̌_{(1,…,1)}x` からの `Q̌_{(1,…,1)}y = y` の 4 行（証明の `hy`）: `CheckFermi.Qproj_univ_mulVec_of_mem_range`
-  （(4) の 2 つ目の鎖と同じ 4 行。3 行目の冪等性は人手 `check_joint_eigenspace_decomposition` (1) と 1 対 1 の
-  `CheckFermiSetup.Qproj_mul_self` から運んだ `checkFermiOf_Qproj_univ_mul_self`）
+  （(4) の 2 つ目の鎖と同じ 4 行。3 行目の冪等性は人手 `check_joint_eigenspace_decomposition` (1) と 1 対 1 の `CheckFermiSetup.Qproj_mul_self` から運んだ
+  `checkFermiOf_Qproj_univ_mul_self`）
 - `εy = ε(Q̌_{(1,…,1)}y) = (εQ̌_{(1,…,1)})y = Q̌_{(1,…,1)}y = y` の 4 行: 証明の最後の `calc`
   （2 行目の `mat_mult_associative` は数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow`。(4) の 3 つ目の鎖 `epsilon_mulVec_of_mem_range_univ` と同じ 4 行）
 
@@ -84,7 +84,11 @@ theorem max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus (P : IsingPar
   have heta : F.eta Finset.univ = 1 := D.eta_univ_eq_one_iff_trace_pos.mpr htr
   -- `εQ̌_{(1,…,1)} = η_{(1,…,1)}Q̌_{(1,…,1)} = 1_ℂQ̌_{(1,…,1)} = Q̌_{(1,…,1)}` の 3 行
   have hεQ : epsilon (m + 1) * F.Qproj Finset.univ = F.Qproj Finset.univ :=
-    F.epsilon_mul_Qproj_univ_of_eta heta
+    calc epsilon (m + 1) * F.Qproj Finset.univ
+        = F.eta Finset.univ • F.Qproj Finset.univ := F.epsilon_mul_Qproj Finset.univ
+                                                              -- 人手 1: `epsilon_eigenvalue_on_check_Q` (1)（`ε → (1,…,1)`）
+      _ = (1 : ℂ) • F.Qproj Finset.univ := by rw [heta]       -- 人手 2: 上の含意の鎖の `η_{(1,…,1)} = +1`
+      _ = F.Qproj Finset.univ := one_smul_tensorPow _         -- 人手 3: `scalar_multiple_by_one`
   -- `y ∈ im Q̌_{(1,…,1)}` を `y = Q̌_{(1,…,1)}x` と取り、`Q̌_{(1,…,1)}y = Q̌(Q̌x) = (Q̌Q̌)x = Q̌x = y` の 4 行
   set y := F.Qproj Finset.univ *ᵥ x with hyx
   have hy : F.Qproj Finset.univ *ᵥ y = y :=

@@ -30,6 +30,7 @@ Lean では境界項の係数を引数 `η` に持たせた一般形 `Uflip_conj
 一般形の `η = -1` で閉じる。`Uflip_conj_S1plus` は人手 Step 4 の鎖の行どおりに `Uflip_conj_H1plus` から示す。
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
+import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionS1PlusAndS2
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTensorPowInvertibleElementsProduct
@@ -762,17 +763,21 @@ theorem Uflip_conj_S1 (K1 η : ℂ) :
     Uflip M * ((Complex.I * K1) • H1 M η) * UflipInv M = -((Complex.I * K1) • H1 M η) := by
   rw [Uflip_conj_smul, Uflip_conj_H1, smul_neg]
 
-/-- **人手本文 `sign_flip_conjugation`（Step 4）**: `U S_2 U^{-1} = -S_2`（`S_2 = i K_2^* H_2`）。人手の鎖の 6 行と 1 対 1（両端の「`S_2` の定義」の行は Lean では主張の式そのもの）。 -/
+/-- **人手本文 `sign_flip_conjugation`（Step 4）**: `U S_2 U^{-1} = -S_2`（`S_2 = i K_2^* H_2`）。人手の鎖の 6 行と 1 対 1。
+両端の行（`iH_is_real_symmetric` の置き方 `S_2 := i(K_2^*)_ℂH_2`）は、その置き方の具体版 `S2Mat` を開く段（`rfl`）である。
+主張の式は置き方を開いた形で書く。 -/
 theorem Uflip_conj_S2 (K2star : ℂ) :
     Uflip M * ((Complex.I * K2star) • H2 M) * UflipInv M
       = -((Complex.I * K2star) • H2 M) :=
-  calc Uflip M * ((Complex.I * K2star) • H2 M) * UflipInv M
-      = ((Complex.I * K2star) • (Uflip M * H2 M)) * UflipInv M := by
+  calc Uflip M * S2Mat M K2star * UflipInv M
+      = Uflip M * ((Complex.I * K2star) • H2 M) * UflipInv M := rfl         -- `iH_is_real_symmetric` の `S_2 := i(K_2^*)_ℂH_2`
+    _ = ((Complex.I * K2star) • (Uflip M * H2 M)) * UflipInv M := by
         rw [mul_smul_matrix_tensorPow]                                       -- `scalar_multiple_factors_out_of_right_factor`
     _ = (Complex.I * K2star) • (Uflip M * H2 M * UflipInv M) :=
         smul_mul_matrix_tensorPow _ _ _                                      -- `scalar_multiple_factors_out_of_left_factor`
     _ = (Complex.I * K2star) • (-(H2 M)) := by rw [Uflip_conj_H2]            -- Step 3
     _ = -((Complex.I * K2star) • H2 M) := smul_neg_matrix_tensorPow _ _      -- `scalar_multiple_of_negated_matrix`
+    _ = -(S2Mat M K2star) := rfl                                             -- `iH_is_real_symmetric` の `S_2 := i(K_2^*)_ℂH_2`
 
 /-- 人手 Step 3 の項の鎖 `U(Y_jZ_k)U^{-1} = -(Y_jZ_k)` の 5 行と 1 対 1。 -/
 theorem Uflip_conj_YZ (j k : Fin M) : Uflip M * (Y j * Z k) * UflipInv M = -(Y j * Z k) :=
@@ -824,19 +829,22 @@ theorem Uflip_conj_H1plus : Uflip M * H1plus M * UflipInv M = -(H1plus M) := by
 
 /-- **人手本文 `sign_flip_conjugation`（主張の「`U` は可逆で、`U S_1^{(+)} U^{-1} = -S_1^{(+)}`」）**。
 前半の `U` の可逆性（`UU^{-1} = I`・`U^{-1}U = I`）は人手 Step 0（`Uflip_mul_inv`・`UflipInv_mul`）、
-後半の `U S_1^{(+)} U^{-1} = -S_1^{(+)}`（`S_1^{(+)} = i K_1 H_1^{(+)}`）は人手 Step 4 の鎖の 6 行と 1 対 1
-（両端の「`S_1^{(+)}` の定義」の行は Lean では主張の式そのもの）。 -/
+後半の `U S_1^{(+)} U^{-1} = -S_1^{(+)}`（`S_1^{(+)} = i K_1 H_1^{(+)}`）は人手 Step 4 の鎖の 6 行と 1 対 1。
+両端の行（`iH_is_real_symmetric` の置き方 `S_1^{(+)} := i(K_1)_ℂH_1^{(+)}`）は、その置き方の具体版 `S1plusMat` を開く段（`rfl`）である。
+主張の式は置き方を開いた形で書く。 -/
 theorem Uflip_conj_S1plus (K1 : ℂ) :
     (Uflip M * UflipInv M = 1 ∧ UflipInv M * Uflip M = 1)
       ∧ Uflip M * ((Complex.I * K1) • H1plus M) * UflipInv M = -((Complex.I * K1) • H1plus M) :=
   ⟨⟨Uflip_mul_inv, UflipInv_mul⟩,                                             -- Step 0
-  calc Uflip M * ((Complex.I * K1) • H1plus M) * UflipInv M
-      = ((Complex.I * K1) • (Uflip M * H1plus M)) * UflipInv M := by
+  calc Uflip M * S1plusMat M K1 * UflipInv M
+      = Uflip M * ((Complex.I * K1) • H1plus M) * UflipInv M := rfl         -- `iH_is_real_symmetric` の `S_1^{(+)} := i(K_1)_ℂH_1^{(+)}`
+    _ = ((Complex.I * K1) • (Uflip M * H1plus M)) * UflipInv M := by
         rw [mul_smul_matrix_tensorPow]                                       -- `scalar_multiple_factors_out_of_right_factor`
     _ = (Complex.I * K1) • (Uflip M * H1plus M * UflipInv M) :=
         smul_mul_matrix_tensorPow _ _ _                                      -- `scalar_multiple_factors_out_of_left_factor`
     _ = (Complex.I * K1) • (-(H1plus M)) := by rw [Uflip_conj_H1plus]        -- Step 3
-    _ = -((Complex.I * K1) • H1plus M) := smul_neg_matrix_tensorPow _ _⟩     -- `scalar_multiple_of_negated_matrix`
+    _ = -((Complex.I * K1) • H1plus M) := smul_neg_matrix_tensorPow _ _      -- `scalar_multiple_of_negated_matrix`
+    _ = -(S1plusMat M K1) := rfl⟩                                            -- `iH_is_real_symmetric` の `S_1^{(+)} := i(K_1)_ℂH_1^{(+)}`
 
 /-! ## 指数関数への作用（人手本文 `constant_c_value_even_sector` Step 2） -/
 

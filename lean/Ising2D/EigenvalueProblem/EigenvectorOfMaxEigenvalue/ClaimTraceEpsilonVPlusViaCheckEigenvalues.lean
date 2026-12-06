@@ -45,6 +45,8 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonEigenvalueOnCheckQ
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGammaThetaTildeMuPositive
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckVprime
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfSumOverBinaryWords
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfRealProducts
@@ -95,8 +97,14 @@ structure VPlusData (M : ℕ) (F : CheckFermi M) where
   /-- `(2 sinh 2K_2)^{M/2}` -/
   C : ℝ
   hC : 0 < C
+  /-- `γ(θ̃_μ)` を定める `K_1, K_2` -/
+  P : IsingParam
   /-- `γ(θ̃_μ)` -/
   gam : Fin M → ℝ
+  /-- `γ_μ` は `def_gamma_theta` の `γ(θ̃_μ)`（人手の `μ` は写像の像 `finIndexToZZ M μ`。`def_index_set_from_one_to_n`）。
+  Step 6 はこの値から `gamma_theta_tilde_mu_positive` で `γ(θ̃_μ) > 0` を出す。 -/
+  hgamEq : ∀ μ, gam μ = gammaFn P (thetaTilde M (finIndexToZZ M μ))
+  /-- `γ(θ̃_μ) > 0`（`Λ̌_ε ≤ Λ̌_max` の比較 `checkLambda_le_lamMax` が使う） -/
   hgam : ∀ μ, 0 < gam μ
   hV : ∀ T : Finset (Fin M),
     V * F.Qproj T = ((checkLambda C gam T : ℝ) : ℂ) • F.Qproj T
@@ -569,17 +577,21 @@ theorem trace_epsilon_mul_V :
 /-! ## Step 6: (2) の不等号 -/
 
 /-- **原文 Step 6** の 1 本目の鎖: `γ(θ̃_μ)/2 = γ(θ̃_μ)·2^{-1} > 0`（`γ(θ̃_μ)` が `D.gam μ`。
-`gamma_theta_tilde_mu_positive` の `γ(θ̃_μ) > 0` は `VPlusData` の入力 `D.hgam μ`）。
+`gamma_theta_tilde_mu_positive` の `γ(θ̃_μ) > 0` は、その具体版 `gammaFn_thetaTilde_pos` を `D.gam μ = γ(θ̃_μ)`（`D.hgamEq μ`）へ当てたもの）。
 鎖の前の準備の `2 ≠ 0` は `real_two_is_nonzero` で、人手の `def_real_quotient` の段の `z ≠ 0` に当たり、
 具体版 `real_div_eq_mul_inv` の仮定（商の定義域）へ渡す。`0 < 2^{-1}` は `real_inverse_of_positive_is_positive`（`a → 2`）に
 `real_zero_less_than_two` を当てたもの。 -/
 theorem gam_half_pos (μ : Fin M) : D.gam μ / 2 > 0 :=
+  have hγ : 0 < D.gam μ := by
+    rw [D.hgamEq μ]
+    exact gammaFn_thetaTilde_pos D.P (Nat.pos_iff_ne_zero.mp (Fin.pos μ)) (checkIndex_checkIdx M μ)
+                                                                       -- 準備: `gamma_theta_tilde_mu_positive`
   have h2 : (2 : ℝ) ≠ 0 := real_two_is_nonzero                        -- 準備: `real_two_is_nonzero`
   have h2inv : (0 : ℝ) < 2⁻¹ :=
     real_inverse_of_positive_is_positive 2 real_zero_less_than_two     -- 準備: `real_inverse_of_positive_is_positive`（`a → 2`）
   calc D.gam μ / 2
       = D.gam μ * 2⁻¹ := real_div_eq_mul_inv _ _ h2     -- `def_real_quotient`（`y → γ(θ̃_μ)`、`z → 2`）
-    _ > 0 := real_product_of_positives_is_positive _ _ (D.hgam μ) h2inv  -- `real_product_of_positives_is_positive`（`a → γ(θ̃_μ), b → 2^{-1}`）に、
+    _ > 0 := real_product_of_positives_is_positive _ _ hγ h2inv  -- `real_product_of_positives_is_positive`（`a → γ(θ̃_μ), b → 2^{-1}`）に、
                                                         -- `γ(θ̃_μ) > 0` と `0 < 2^{-1}` を当てる
 
 /-- **原文 Step 6** の 2 本目の鎖: `sinh(γ(θ̃_μ)/2) > 0`（`γ(θ̃_μ)` が `D.gam μ`）。 -/

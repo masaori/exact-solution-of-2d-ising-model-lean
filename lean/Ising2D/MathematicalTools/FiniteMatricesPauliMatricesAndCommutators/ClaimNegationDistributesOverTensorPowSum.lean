@@ -16,8 +16,8 @@
 
 * 行列の等号を、番号で読んだ全ての成分の等号にする（`tensorPow_entries_by_kronecker_numbering`、`def_complex_matrices`）。
 * 符号反転・和の成分を、番号の上の本文の式へ移す（`tensorPow_neg_apply`（`def_matrix_negation`）・`tensorPow_add_apply`（`def_matrix_sum`））。
-* 番号で読んだ成分の行列（`Fin n` の添字の行列）について、人手の主張（`ClaimNegationDistributesOverMatrixSum.lean` の
-  `neg_add_matrix`）の行列の等号を引き、成分で読む。人手の主張は任意の `m, n` について述べてあり、ここはその `2^M` の場合である。
+* 番号で読んだ成分の行列（`Fin n` の添字の行列）について、人手の主張の成分の鎖（`ClaimNegationDistributesOverMatrixSum.lean` の
+  `neg_add_matrix_apply`）を引く。人手の主張は任意の `m, n` について述べてあり、ここはその `2^M` の場合である。
 
 `finite_sum_of_negated_matrices` の `Mat(2^M, ℂ)` の場合は、まだ導出のファイルにある（そのファイルの冒頭を見よ）。
 -/
@@ -39,7 +39,7 @@ theorem neg_add_tensorPow {M : ℕ} (A B : TensorPow M) : -(A + B) = (-A) + (-B)
         rw [tensorPow_neg_apply, tensorPow_add_apply]                         -- `def_matrix_negation`, `def_matrix_sum`
     _ = -(Aν i k + Bν i k) := by simp only [hAν, hBν, Matrix.of_apply]       -- 番号で読んだ成分の行列 `Aν`・`Bν` の定義
     _ = (-(Aν + Bν)) i k := by rw [matrix_neg_apply, matrix_sum_apply]        -- `def_matrix_negation`, `def_matrix_sum`
-    _ = ((-Aν) + (-Bν)) i k := congrArg (fun X => X i k) (neg_add_matrix Aν Bν)                 -- `negation_distributes_over_matrix_sum`
+    _ = ((-Aν) + (-Bν)) i k := neg_add_matrix_apply Aν Bν i k                 -- `negation_distributes_over_matrix_sum`
     _ = (-Aν i k) + (-Bν i k) := by
         rw [matrix_sum_apply, matrix_neg_apply, matrix_neg_apply]             -- `def_matrix_sum`, `def_matrix_negation`
     _ = (-A (σ i) (σ k)) + (-B (σ i) (σ k)) := by

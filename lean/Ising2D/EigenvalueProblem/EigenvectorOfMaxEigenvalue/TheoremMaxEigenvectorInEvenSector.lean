@@ -213,7 +213,8 @@ theorem checkFermiOf_Qproj_univ_mul_self (P : IsingParam) {r : ℕ} :
 /-- **人手 `max_eigenvalue_of_V_plus_simple` (3)** を具体的な `V^{(+)}` について集合の等号で述べたもの:
 `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)}`（`CheckFermiSetup` の `Q̌`。`Λ̌_max` は `checkBigLambda … univ`）。
 `im Q̌_{(1,…,1)}` は本文どおり `∃ z, x = Q̌_{(1,…,1)}z` で述べ、両包含を具体的な行列の作用で示す。
-`V^{(+)} = c V̌'` は `VPlus_eq_smul_checkVprime_of_dual`・`checkFermiSetupOf_Vprime` と `constant_c_value_even_sector`、`γ(θ~_μ) > 0` は `gammaFn_thetaTilde_pos`。 -/
+`V^{(+)} = c V̌'` は `VPlus_eq_smul_checkVprime_of_dual`・`checkFermiSetupOf_Vprime` と `constant_c_value_even_sector`、`γ(θ~_μ) > 0` は `gammaFn_thetaTilde_pos`、
+`2 sinh 2K_2 > 0` は `def_second_transfer_matrix_prefactor` の底の正値性（`secondTransferPrefactor_base_pos`）。 -/
 theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingParam) {r : ℕ} :
     {x : Conf (r + 1) → ℂ |
         (VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)) *ᵥ x
@@ -222,6 +223,10 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingPar
       = {x : Conf (r + 1) → ℂ | ∃ z : Conf (r + 1) → ℂ,
           x = (checkFermiSetupOf P (Nat.succ_ne_zero r)).Qproj Finset.univ *ᵥ z} := by
   set Fs := checkFermiSetupOf P (Nat.succ_ne_zero r)
+  -- `2 sinh 2K_2 > 0`（`def_second_transfer_matrix_prefactor` の底の正値性）
+  have hs2 : 0 < Real.sinh (2 * P.K2) := by
+    have h := secondTransferPrefactor_base_pos P.K2_pos
+    linarith
   have hVeq : VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
       = ((((2 * Real.sinh (2 * P.K2)) ^ (((r + 1 : ℕ) : ℝ) / 2) : ℝ) : ℂ))
           • Fs.Vprime (fun i => gammaTilde P (r + 1) i.1) := by
@@ -230,17 +235,17 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingPar
         = c • Fs.Vprime (fun i => gammaTilde P (r + 1) i.1) := by
       rw [hc0, checkFermiSetupOf_Vprime]
     rw [hVeq0, constant_c_value_even_sector Fs _ (star_ofReal_self P.K1) (star_ofReal_self P.K2star)
-      (sinh_two_K2_pos P) hVeq0]
+      hs2 hVeq0]
   have hgpos : ∀ i : CheckIdx (r + 1), 0 < gammaTilde P (r + 1) i.1 :=
     fun i => gammaFn_thetaTilde_pos P (Nat.succ_ne_zero r) (CheckIdx.prop' i)
   ext x
   constructor
   · intro hx
     exact ⟨x, (eq_Qproj_univ_mulVec_of_eigen Fs _ hgpos (star_ofReal_self P.K1)
-      (star_ofReal_self P.K2star) (sinh_two_K2_pos P) hVeq hx)⟩
+      (star_ofReal_self P.K2star) hs2 hVeq hx)⟩
   · rintro ⟨z, rfl⟩
     exact VPlus_mulVec_of_mem_range_Qproj_univ Fs _ (star_ofReal_self P.K1)
-      (star_ofReal_self P.K2star) (sinh_two_K2_pos P) hVeq ⟨z, rfl⟩
+      (star_ofReal_self P.K2star) hs2 hVeq ⟨z, rfl⟩
 
 /-- **人手 (4) の言い換えの 2 行**（`M_col ≥ 2`）:
 `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`。
