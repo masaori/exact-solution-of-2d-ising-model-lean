@@ -19,7 +19,7 @@
   （`γ_1, γ_2` が `ℂ` の元として定義されているため）。
   * 第三の準備の三つの双曲線の関係: `c_1^2 - s_1^2 = 1` は `IsingParam.c1_sq_sub_s1_sq`（`ℂ` の式として `IsingParam.c1_sq_sub_s1_sq_inclusion`）、
     `(c_2^*)^2 - (s_2^*)^2 = 1` は `IsingParam.c2star_sq_sub_s2star_sq`（同 `IsingParam.c2star_sq_sub_s2star_sq_inclusion`）、
-    `c_2 s_2^* = c_2^*` は引数 `hdual`（`ℂ` の式として `c2_mul_s2star_inclusion`）。
+    `c_2 s_2^* = c_2^*` は具体版の `IsingParam.c2_mul_s2star_eq_c2star`（`ℂ` の式として `c2_mul_s2star_inclusion`）。
   * 第一の準備の 7 本の鎖 `-(-z) = z`・`ii = -1_ℂ`・`e_+e_- = 1_ℂ`・`(x - iy)(x + iy) = x^2 + y^2`・
     `(x - y)^2 = x^2 - 2_ℂ(xy) + y^2`・`u + iv = e_+`・`u^2 + v^2 = 1_ℂ` は `complex_neg_neg_chain`・
     `complex_I_mul_I_chain`・`exp_I_mul_exp_neg_I_mul`・`complex_sub_I_mul_mul_add_I_mul`・`complex_sub_sq_chain`・
@@ -34,7 +34,7 @@
 * **双対関係が要る。** `det A(θ) = 1` は `A(θ)` の定義だけからは出ず、
   (iii) `c_2 s_2^* = c_2^*`（双対関係 `sinh 2K_2 · sinh 2K_2^* = 1` の帰結）が要る。
   人手証明の第三の準備は (iii) を `duality_c2_star_eq_s2_star_c2` として引用している。
-  本章の定理は (iii) を引数 `hdual` に取る形のまま置く。
+  補助定理では (iii) を引数 `hdual` に取り、行列式の主張では具体版の (iii) を直接渡す。
   `IsingParam` の上では (iii) は定理 `IsingParam.c2_mul_s2star_eq_c2star`
   （`EigenvalueProblem/ReductionToATheta/ClaimDualityC2StarEqS2StarC2.lean`）で埋まる。
 * `γ_1(θ~_μ) ≥ 1` は `Ising2D.one_le_gamma1R`（**すべての実数 `θ`** で成立。
@@ -784,10 +784,11 @@ theorem gamma1_sq_add_gamma2_mul_thetaTilde
 
 /-- **人手証明 `det_A_theta_tilde` の第 1 式**: `det A(θ~_μ) = 1`（第 1 の等式の鎖の 1〜9 行 `det_AMat_eq_gamma1_sq_add` と、
 10 行目「上の第 2 の等式の鎖」`gamma1_sq_add_gamma2_mul_thetaTilde`）。
-仮定 `hdual` は人手の第三の準備の三つ目の双曲線の関係 `c_2 s_2^* = c_2^*`（`duality_c2_star_eq_s2_star_c2`）。 -/
-theorem det_AMat_thetaTilde_eq_one (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
-    (M : ℕ) (μ : ℤ) : (AMat P.const (thetaTilde M μ)).det = 1 := by
-  rw [det_AMat_eq_gamma1_sq_add, gamma1_sq_add_gamma2_mul_thetaTilde P hdual M μ]
+第三の準備の `c_2 s_2^* = c_2^*` は `duality_c2_star_eq_s2_star_c2` の具体版から得る。 -/
+theorem det_AMat_thetaTilde_eq_one (M : ℕ) (μ : ℤ) :
+    (AMat P.const (thetaTilde M μ)).det = 1 := by
+  rw [det_AMat_eq_gamma1_sq_add,
+    gamma1_sq_add_gamma2_mul_thetaTilde P P.c2_mul_s2star_eq_c2star M μ]
 
 /-- **人手証明 `det_A_theta_tilde` の第 3 式**: `λ_{+,μ} λ_{-,μ} = 1`。
 人手の「まず ℂ の中で」の 24 行の鎖（左辺だけの行を 1 行目と数える）と 1 段ずつの `calc` で `((λ_+λ_- : ℝ) : ℂ) = ((1 : ℝ) : ℂ)` を示し、
