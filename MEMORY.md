@@ -1,3 +1,5 @@
+2026-12-06（Slack 依頼・θ~_μ の定義の分離）: 代表の承認で、本文 `antiperiodic_exp_sum` から前置きの略記と θ~_μ の定義を定義のブロック `def_theta_tilde` へ分け、定義のための引用 63 か所を付け替えた（指数和の結果を使う 3 か所は残した）。一対一の台帳から 19 行を除いた。式・Lean の証明は不変。
+
 2026-12-06（Lean の点検の表の割り直し）: 一対一だけが期限 12/12 を 1 日越える見込み（12/13）なので、状態台帳の表の行「本文の引用と具体版の依存のずれのうち、引く側のブロックが固有値問題の部の章…」から、章「$V^{(+)}$ の固有値」「最大固有値の固有ベクトル」に在る組（63 行）を新しい行へ割り出し、表の先頭に置いた。元の行に残るのは「対角化と指数関数の形」「$A_\theta$ への帰着」と 009・011 の組（132 行）。件数は `docs/tasks/lean-audit-research-management-log.md` の 2026-12-06 15:45 の行。
 
 2026-12-06（P̌ の共役添字の式の退避）: 代表の承認で、本文 `periodicity_of_check_fermi` の (3) のうち `P̌_{M_col+1−μ}` の式と分母が ℂ^× に属すること、証明の最後の段落を参照用ノート `note_evenfermi_002_claim_check_P_conjugate_index_unused_by_chapter_goals`（`claims_unused_by_chapter_goals_not_adopted.ts`）へ移し、具体版 `ClaimCheckPmatConjugateIndex.lean`（`checkPmat_conj`・`checkPmat_conj_denominator_ne_zero`）を `RoutesNotAdopted/ClaimsUnusedByChapterGoals/` へ移した。本文が引く (3) の γ_2・γ_1・γ の関係と具体版は残した。繋がりの台帳 −2 行、一対一の台帳 −6 行（本文のこのブロックが `diagonalization_check_P_D` を引かなくなり、具体版の側で P̌ の式だけが使っていた複素共役の主張などの組が消えた）。

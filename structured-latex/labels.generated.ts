@@ -284,6 +284,7 @@ export const ALL_LABELS = [
   "def_sum_over_binary_words_of_complex_numbers",
   "def_sum_over_binary_words_of_real_numbers",
   "def_symmetrized_transfer_matrix",
+  "def_theta_tilde",
   "def_three_halves_power",
   "def_trace",
   "def_transfer_matrix",

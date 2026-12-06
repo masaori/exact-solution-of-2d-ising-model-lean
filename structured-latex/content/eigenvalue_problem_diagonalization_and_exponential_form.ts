@@ -1356,7 +1356,7 @@ Q_{s+1}
         "、",
         math(String.raw`\mu\in\mathbb Z`),
         " とする。",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " の ",
         math(String.raw`\tilde\theta_\mu`),
         " について、旧複合主張の番号を保った次の恒等式が成り立つ。",
@@ -1366,7 +1366,7 @@ Q_{s+1}
     proof: [
       paragraph([
         "(3) 共役添字について示す。",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " より ",
         math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}`),
         " である。主張の左辺から",
@@ -1375,9 +1375,9 @@ Q_{s+1}
         String.raw`\begin{aligned}
 \tilde\theta_{1-\mu}
 &=\frac{2\pi\left((1-\mu)_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \tilde\theta\text{ の定義を }1-\mu\in\mathbb Z\text{ で。}\blkref{antiperiodic_exp_sum}\bigr)\\
+&&\bigl(\because\ \tilde\theta\text{ の定義を }1-\mu\in\mathbb Z\text{ で。}\blkref{def_theta_tilde}\bigr)\\
 &=\frac{2\pi\left((\iota_{\mathbb Z\to\mathbb R}(1)-\mu_{\mathbb R})-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a \to 1_{\mathbb Z},\ b \to \mu)\text{。}\blkref{antiperiodic_exp_sum}\bigr)\\
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a \to 1_{\mathbb Z},\ b \to \mu)\text{。}\blkref{def_theta_tilde}\bigr)\\
 &=\frac{2\pi\left((1_{\mathbb R}-\mu_{\mathbb R})-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\ \text{の}\ \iota_{\mathbb Z\to\mathbb R}(1_{\mathbb Z}) = 1_{\mathbb R}\bigr)\\
 &=\frac{2\pi\left(\left(1_{\mathbb R}+(-\mu_{\mathbb R})\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
@@ -1401,7 +1401,7 @@ Q_{s+1}
 &=-\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ \mathbb R\text{ の積と }(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ を分母とする分数から }-1\text{ をくくり出す}\bigr)\\
 &=-\tilde\theta_\mu
-&&\bigl(\because\ \tilde\theta_\mu\text{ の定義。}\blkref{antiperiodic_exp_sum}\bigr)
+&&\bigl(\because\ \tilde\theta_\mu\text{ の定義。}\blkref{def_theta_tilde}\bigr)
 \end{aligned}`,
       ),
       paragraph(["となる。"]),
@@ -1467,7 +1467,7 @@ Q_{s+1}
         "ここで ",
         math(String.raw`j_{\mathbb R}`),
         " は ",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " の整数の実数への像、",
         math(String.raw`r_{\mathbb C}`),
         "（",
@@ -1513,7 +1513,7 @@ Q_{s+1}
     proof: [
       paragraph([
         "(1) ",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " より ",
         math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}`),
         " である。主張の左辺から",
@@ -1522,11 +1522,11 @@ Q_{s+1}
         String.raw`\begin{aligned}
 \tilde\theta_{M_{\mathrm{col}}+1-\mu}
 &= \frac{2\pi\left((M_{\mathrm{col}}+1-\mu)_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-   &&\bigl(\because\ \tilde\theta\text{ の定義を }M_{\mathrm{col}}+1-\mu\in\mathbb Z\text{ で。}\blkref{antiperiodic_exp_sum}\bigr) \\
+   &&\bigl(\because\ \tilde\theta\text{ の定義を }M_{\mathrm{col}}+1-\mu\in\mathbb Z\text{ で。}\blkref{def_theta_tilde}\bigr) \\
 &= \frac{2\pi\left(\left(\iota_{\mathbb Z\to\mathbb R}(M_{\mathrm{col}}+1)-\mu_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-   &&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a \to M_{\mathrm{col}}+1,\ b \to \mu)\text{。}\blkref{antiperiodic_exp_sum}\bigr) \\
+   &&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a \to M_{\mathrm{col}}+1,\ b \to \mu)\text{。}\blkref{def_theta_tilde}\bigr) \\
 &= \frac{2\pi\left(\left(\left((M_{\mathrm{col}})_{\mathbb R}+\iota_{\mathbb Z\to\mathbb R}(1)\right)-\mu_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-   &&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum_of_nonnegatives}\ (a \to M_{\mathrm{col}},\ b \to 1_{\mathbb Z}\text{。}M_{\mathrm{col}}\in\mathbb Z_{\geq2}\subset\mathbb Z_{\geq0},\ 1_{\mathbb Z}\in\mathbb Z_{\geq0})\text{。}\blkref{antiperiodic_exp_sum}\bigr) \\
+   &&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum_of_nonnegatives}\ (a \to M_{\mathrm{col}},\ b \to 1_{\mathbb Z}\text{。}M_{\mathrm{col}}\in\mathbb Z_{\geq2}\subset\mathbb Z_{\geq0},\ 1_{\mathbb Z}\in\mathbb Z_{\geq0})\text{。}\blkref{def_theta_tilde}\bigr) \\
 &= \frac{2\pi\left(\left(\left((M_{\mathrm{col}})_{\mathbb R}+1_{\mathbb R}\right)-\mu_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
    &&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\ \text{の}\ \iota_{\mathbb Z\to\mathbb R}(1_{\mathbb Z}) = 1_{\mathbb R}\bigr) \\
 &= \frac{2\pi\left(\left(\left((M_{\mathrm{col}})_{\mathbb R}+1_{\mathbb R}\right)+(-\mu_{\mathbb R})\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
@@ -1570,7 +1570,7 @@ Q_{s+1}
 &= 2\pi+\left(-\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}\right)
    &&\bigl(\because\ \blkref{def_real_quotient}\text{ を右辺から左辺へ}\bigr) \\
 &= 2\pi+\left(-\tilde\theta_\mu\right)
-   &&\bigl(\because\ \tilde\theta_\mu\text{ の定義。}\blkref{antiperiodic_exp_sum}\bigr) \\
+   &&\bigl(\because\ \tilde\theta_\mu\text{ の定義。}\blkref{def_theta_tilde}\bigr) \\
 &= 2\pi - \tilde\theta_\mu
    &&\bigl(\because\ \blkref{def_real_difference}\ (y \to 2\pi,\ z \to \tilde\theta_\mu)\text{ を右辺から左辺へ}\bigr)
 \end{aligned}`,
@@ -1734,7 +1734,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
         " とし、",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " の ",
         math(String.raw`(M_{\mathrm{col}})_{\mathbb N}\in\mathbb N_{\geq2}`),
         " と像の記号 ",
@@ -1842,7 +1842,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
         "）の法は ",
         math(String.raw`N`),
         " である（",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         "）。",
       ]),
       paragraph([
@@ -1891,7 +1891,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
         "準備 2（指数）。",
         math(String.raw`\kappa := -(\mu+\nu-1) \in \mathbb Z`),
         " と置く。",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " より ",
         math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}`),
         " である。",
@@ -1904,7 +1904,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &= j_{\mathbb R}\left(\tilde\theta_\mu + \tilde\theta_\nu\right)
 &&(\because\ \mathbb R\text{ の分配法則}) \\
 &= j_{\mathbb R}\left(\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}} + \frac{2\pi\left(\nu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}\right)
-&&\bigl(\because\ \tilde\theta\text{ の定義を 2 箇所へ同時適用。}\blkref{antiperiodic_exp_sum}\bigr) \\
+&&\bigl(\because\ \tilde\theta\text{ の定義を 2 箇所へ同時適用。}\blkref{def_theta_tilde}\bigr) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right) + 2\pi\left(\nu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ (M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ を分母とする分数の和}) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(\left(\mu_{\mathbb R}-\tfrac12\right) + \left(\nu_{\mathbb R}-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
@@ -1928,7 +1928,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{ で }-(-x)=x) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\kappa_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \iota_{\mathbb Z\to\mathbb R}\text{ は和・零・単位元を保つので差と加法の逆元を保ち、}\kappa_{\mathbb R}=-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\text{。}\blkref{antiperiodic_exp_sum}\bigr) \\
+&&\bigl(\because\ \iota_{\mathbb Z\to\mathbb R}\text{ は和・零・単位元を保つので差と加法の逆元を保ち、}\kappa_{\mathbb R}=-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\text{。}\blkref{def_theta_tilde}\bigr) \\
 &= \frac{j_{\mathbb R}\left(2\pi\left(-\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{ で }a\cdot\tfrac{b}{c}=\tfrac{ab}{c}) \\
 &= \frac{j_{\mathbb R}\left(-\left(2\pi\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
@@ -1985,7 +1985,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
         "（",
         math(String.raw`(N)_{\mathbb Z} = M_{\mathrm{col}}`),
         "。",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         "）であり、右辺の積は ",
         math(String.raw`\mathbb C`),
         " の積である。",
@@ -2119,7 +2119,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
         " とし、",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " の ",
         math(String.raw`N := (M_{\mathrm{col}})_{\mathbb N}\in\mathbb N_{\geq2}`),
         "、像の記号 ",
@@ -2135,7 +2135,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
         " の ",
         math(String.raw`\check Y_\mu`),
         " を用いる。",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " より ",
         math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}`),
         " なので ",
@@ -2286,7 +2286,7 @@ j_{\mathbb R}x + \left(-(k_{\mathbb R}x)\right)
 &= \left(j_{\mathbb R} - k_{\mathbb R}\right)x
 &&(\because\ \mathbb R\text{ の差は加法の逆元の和}) \\
 &= (j_{\mathbb Z} - k_{\mathbb Z})_{\mathbb R}\,x
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a \to j_{\mathbb Z},\ b \to k_{\mathbb Z})\ \text{を右辺から左辺へ。}j_{\mathbb R}=(j_{\mathbb Z})_{\mathbb R},\ k_{\mathbb R}=(k_{\mathbb Z})_{\mathbb R}\ (\blkref{antiperiodic_exp_sum})\bigr)
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a \to j_{\mathbb Z},\ b \to k_{\mathbb Z})\ \text{を右辺から左辺へ。}j_{\mathbb R}=(j_{\mathbb Z})_{\mathbb R},\ k_{\mathbb R}=(k_{\mathbb Z})_{\mathbb R}\ (\blkref{def_theta_tilde})\bigr)
 \end{aligned}`,
       ),
       paragraph(["であり、複素数の側で"]),
@@ -2446,7 +2446,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Y}_{\mu_{\mathbb Z}}
     labels: [],
     statement: [
       paragraph([
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " の ",
         math(String.raw`\tilde\theta_\mu = \dfrac{2\pi(\mu-\frac12)}{M_{\mathrm{col}}}`),
         " における ",
@@ -2881,7 +2881,7 @@ s_1s_2^* &> 0\cdot s_2^*
         "）について ",
         math(String.raw`\tilde\theta_\mu \in \mathbb{R}`),
         "（",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         "）であり、",
         math(String.raw`\gamma(\tilde\theta_\mu)`),
         " はこの ",
@@ -2916,7 +2916,7 @@ s_1s_2^* &> 0\cdot s_2^*
         "、",
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
         " とする。",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " の ",
         math(String.raw`\tilde\theta_\mu = \dfrac{2\pi(\mu-\frac12)}{M_{\mathrm{col}}}`),
         " について、**すべての ",
@@ -3189,7 +3189,7 @@ c_1\cos\theta - s_1c_2
         " に対する ",
         math(String.raw`\sin t = 0 \iff \exists k\in\mathbb{Z}: t = k\pi`),
         " と ",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " の ",
         math(String.raw`\tilde\theta_\mu = \dfrac{2\pi(\mu-\frac12)}{M_{\mathrm{col}}}`),
         " より",
@@ -3200,7 +3200,7 @@ c_1\cos\theta - s_1c_2
 &\iff \exists k \in \mathbb{Z}:\ \tilde\theta_\mu = k\pi
    \quad (\because \sin t = 0 \iff \exists k \in \mathbb{Z}:\ t = k\pi) \\
 &\iff \exists k \in \mathbb{Z}:\ \frac{2\pi\left(\mu-\frac12\right)}{M_{\mathrm{col}}} = k\pi
-   \quad (\because \blkref{antiperiodic_exp_sum}\text{ の定義}) \\
+   \quad (\because \blkref{def_theta_tilde}\text{ の定義}) \\
 &\iff \exists k \in \mathbb{Z}:\ \frac{2\left(\mu-\frac12\right)}{M_{\mathrm{col}}} = k
    \quad (\because \text{両辺を } \pi > 0\ (\blkref{pi_is_positive}) \text{ で割る}) \\
 &\iff \exists k \in \mathbb{Z}:\ 2\left(\mu - \tfrac12\right) = kM_{\mathrm{col}}
@@ -3389,7 +3389,7 @@ s_1c_2
         "準備。",
         math(String.raw`\theta := \tilde\theta_\mu`),
         " と略記する。",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " より ",
         math(String.raw`\theta \in \mathbb{R}`),
         " であり、以下の共役の計算はこの実数性を使う。",
@@ -5267,7 +5267,7 @@ A(\tilde\theta_\mu)
         "準備。",
         math(String.raw`\theta := \tilde\theta_\mu`),
         " と略記する。",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " より ",
         math(String.raw`\theta \in \mathbb{R}`),
         " である。",
@@ -6036,7 +6036,7 @@ c_2s_2^*
         "準備。",
         math(String.raw`\theta := \tilde\theta_\mu \in \mathbb{R}`),
         "（",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         "）、",
         math(String.raw`g := \gamma_1(\theta) \in \mathbb{R}`),
         "（",
@@ -6809,7 +6809,7 @@ g
         "、",
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
         " とする。",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " の ",
         math(String.raw`\tilde\theta_\mu \in \mathbb{R}`),
         "（",
@@ -6941,11 +6941,11 @@ g
         " として読み、像の記号を省く。",
         math(String.raw`\iota_{\mathbb Z\to\mathbb R}`),
         " は ",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " のとおり零・単位元・和・積を保つ。",
         math(String.raw`(M_{\mathrm{col}})_{\mathbb R} \neq 0_{\mathbb R}`),
         " も ",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " による。",
       ]),
       paragraph([
@@ -7122,7 +7122,7 @@ g
       displayMath(String.raw`\begin{aligned}
 \tilde\theta_{\mu+kM_{\mathrm{col}}}
 &= \frac{2\pi\left((\mu+kM_{\mathrm{col}})_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&(\because\ \tilde\theta\ \text{の定義を}\ \mu+kM_{\mathrm{col}}\ \text{で。}\blkref{antiperiodic_exp_sum})\\
+&&(\because\ \tilde\theta\ \text{の定義を}\ \mu+kM_{\mathrm{col}}\ \text{で。}\blkref{def_theta_tilde})\\
 &= \frac{2\pi\left(\left(\mu_{\mathbb R}+(kM_{\mathrm{col}})_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a \to \mu,\ b \to kM_{\mathrm{col}})\bigr)\\
 &= \frac{2\pi\left(\left(\mu_{\mathbb R}+k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
@@ -7146,7 +7146,7 @@ g
 &= \frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}+\Bigl(2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
 &&\bigl(\because\ \blkref{def_real_quotient}\ \text{を右辺から左辺へ}\bigr)\\
 &= \tilde\theta_\mu+\Bigl(2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
-&&(\because\ \tilde\theta_\mu\ \text{の定義。}\blkref{antiperiodic_exp_sum})\\
+&&(\because\ \tilde\theta_\mu\ \text{の定義。}\blkref{def_theta_tilde})\\
 &= \tilde\theta_\mu+\Bigl(\left(2\pi k_{\mathbb R}\right)(M_{\mathrm{col}})_{\mathbb R}\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
 &&(\because\ \mathbb{R}\ \text{の乗法の結合律を右辺から左辺へ})\\
 &= \tilde\theta_\mu+\left(2\pi k_{\mathbb R}\right)\Bigl((M_{\mathrm{col}})_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}^{-1}\Bigr)
@@ -7357,7 +7357,7 @@ g
         "・",
         math(String.raw`(M_{\mathrm{col}})_{\mathbb C}`),
         " は ",
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " の像の記号とし、",
         math(String.raw`I := I_{\mathrm{Mat}(2^{N},\mathbb{C})}`),
         "、",
@@ -7807,7 +7807,7 @@ t\,t
 &= (4_{\mathbb R})_{\mathbb C}\,\bigl((M_{\mathrm{col}})_{\mathbb R}\bigr)_{\mathbb C}
 &&\bigl(\because\ \blkref{definition_of_sqrt_r_positive}\ \text{の}\ y^2 = x\ (x \to (M_{\mathrm{col}})_{\mathbb R} \in \mathbb{R}_{\ge 0})\bigr)\\
 &= 4_{\mathbb C}\,(M_{\mathrm{col}})_{\mathbb C}
-&&\bigl(\because\ 4_{\mathbb C} := (4_{\mathbb R})_{\mathbb C}\text{、}\blkref{antiperiodic_exp_sum}\text{ の像の記号}\bigr),\\[4pt]
+&&\bigl(\because\ 4_{\mathbb C} := (4_{\mathbb R})_{\mathbb C}\text{、}\blkref{def_theta_tilde}\text{ の像の記号}\bigr),\\[4pt]
 d_\mu d_\nu
 &= (t\,b_\mu)(t\,b_\nu)
 &&(\because\ d_\lambda\text{ の定義を 2 箇所へ同時適用})\\

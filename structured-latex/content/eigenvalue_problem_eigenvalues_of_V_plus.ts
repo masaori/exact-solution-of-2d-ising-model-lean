@@ -2076,7 +2076,7 @@ U S_2 U^{-1}
     lean: ["Ising2D.tagPoint"],
     statement: [
       paragraph([
-        ref("antiperiodic_exp_sum"),
+        ref("def_theta_tilde"),
         " の整数から実数への包含の略記 ",
         math(String.raw`a_{\mathbb R}\ (a \in \mathbb{Z})`),
         " を用いる。",
@@ -6749,7 +6749,7 @@ x &= Ix
    \quad (\because \blkref{eigenvalues_of_V_plus}\ (2)) \\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}
 \exp\!\left(\frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\!\left(\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}\right)\right)
-   \quad (\because \blkref{antiperiodic_exp_sum}\text{ の }\tilde\theta_\mu\text{ の定義を各項へ同時適用}) \\
+   \quad (\because \blkref{def_theta_tilde}\text{ の }\tilde\theta_\mu\text{ の定義を各項へ同時適用}) \\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}
 \exp\!\left(\frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(1/2)}_{M_{\mathrm{col}},\mu}\bigr)\right)
    \quad \left(\because \blkref{def_Theta_delta_M}\ (\delta \to \tfrac12)\text{ を右辺から左辺へ、各項へ同時適用}\right) \\

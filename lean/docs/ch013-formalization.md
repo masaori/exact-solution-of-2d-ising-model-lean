@@ -23,8 +23,8 @@
 | `Ising2D.lie_H2_hatZPlus_eq` | `[H_2, hat(Z)^{(+)}_μ] = -2 hat(Y)_μ + 4 e^{-iθ_μ} Y_1`（同上） | 同上 |
 | `Ising2D.lie_H2_hatZPlus_ne_lie_H2_hatZMinus` | `[H_2, hat(Z)^{(+)}_μ] ≠ -2 hat(Y)_μ`（**本章で新規**） | 同上 |
 | `Ising2D.lie_H2_hatZPlus_ne_hatZMinus` | 2 つの交換子が一致しないこと | 同上 |
-| `Ising2D.thetaTilde` | `θ~_μ := 2π(μ-1/2)/M ∈ ℝ` | `antiperiodic_exp_sum` |
-| `Ising2D.checkPhase` | `e^{-i k θ~_μ} = expPhase (2M) (k(2μ-1))` | 同上 |
+| `Ising2D.thetaTilde` | `θ~_μ := 2π(μ-1/2)/M ∈ ℝ` | `def_theta_tilde` |
+| `Ising2D.checkPhase` | `e^{-i k θ~_μ} = expPhase (2M) (k(2μ-1))` | `antiperiodic_exp_sum` |
 | `Ising2D.checkPhase_eq_exp` | `checkPhase` が原文の `e^{-ikθ~_μ}` そのものであること | 同上 |
 | `Ising2D.expPhase_two_mul` | `expPhase (2M) (2n) = expPhase M n`（偶数周波数は `M` 乗根） | 同上 |
 | `Ising2D.expPhase_two_mul_half` | `expPhase (2M) M = -1`（**反周期性の正体**） | `half_integer_phase_antiperiodicity` |
