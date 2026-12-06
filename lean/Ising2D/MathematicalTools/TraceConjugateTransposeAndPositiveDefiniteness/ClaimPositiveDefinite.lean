@@ -5,8 +5,6 @@
 - `def_hermitian_positive_definite`（`eigenvalues_of_V_011_definition_...`）
 - `star_preserves_norm_and_limits`（`eigenvalues_of_V_012_claim_...`。具体版は `ClaimStarPreservesNormAndLimits.lean` にあり、ここには置かない）
 - `exp_hermitian_is_positive_definite`（`eigenvalues_of_V_013_claim_...`）
-- `iH_is_real_symmetric`（`eigenvalues_of_V_014_claim_...`。正本は `structured-latex/content/eigenvalue_problem_eigenvalues_of_V_plus.ts`）の、反可換性による別の論法の補助だけ
-  （人手の主張の具体版は `EigenvalueProblem/EigenvaluesOfVPlus/ClaimIHPauliForm.lean`）
 - `check_number_operator_is_hermitian`（正本 `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts`）の (1) の証明の中の、
   クロネッカー積の共役転置の成分の鎖（`siteProd_conjTranspose_apply`）
   と `(σ_k^a)^* = σ_k^a` の鎖（`siteOp_conjTranspose_of_conjTranspose_eq`）と `Z_j^*` の鎖（`jw_conjTranspose_of_siteOp_conjTranspose_eq`。`Z_conjTranspose`・`Y_conjTranspose`）
@@ -21,29 +19,11 @@
 具体版 `matExp_conjTranspose_of_conjTranspose_eq`（`ClaimExpOfHermitianIsHermitian.lean`）を引く。`matExp_conjTranspose_of_conjTranspose_eq` は `TensorPow M` で述べてあるので、`posDef_exp_of_isHermitian` も
 `TensorPow M` で述べる（使う側はすべて `TensorPow M` である）。
 
-## 人手 `iH_is_real_symmetric` との違い（形式化して分かったこと）
+## 反可換性による `S_1`・`S_2` のエルミート性の置き場
 
-人手 `iH_is_real_symmetric` は `S_1^{(+)} = iK_1H_1^{(+)}` を `K_1 ∑ σ^z_m σ^z_{m+1} - K_1 G` へ、
-`S_2` を `K_2^* ∑ σ^x_m` へ書き換えてから成分の実性と転置対称性を数えている。
-このファイルの補助は、その書き換えを経ずに
-
-- `Z_m^⊤ = Z_m`, `Y_m^⊤ = -Y_m`（Pauli 行列の転置の性質だけ）
-- `Z_m^* = Z_m`, `Y_m^* = Y_m`（Pauli 行列がエルミートであること）
-- `[Z_μ, Y_ν]_+ = 0`（既に形式化済みの `anticomm_Z_Y`）
-
-の 3 つから直ちに従う（`G` も `M` の偶奇も出てこない）。
-この論法は人手の論法とは別なので、人手 `iH_is_real_symmetric` の主張の具体版 `S1plus_isHermitian`・`S1plus_transpose`・
-`S2_isHermitian`・`S2_transpose` はここには置かず、人手の Step 3 の鎖（因子ごとの転置と成分の実性）から
-`EigenvalueProblem/EigenvaluesOfVPlus/ClaimIHPauliForm.lean` で示す。このファイルに残すのは、境界項の係数を引数 `η` に
-持たせた一般形 `S1_isHermitian` / `S1_transpose`（整数運動量の経路の形式化の記録（`Vmat` ほか。`V_is_positive_definite` の `Vmat`・`Vmat_posDef`・`trace_Vmat_pos` は
-`RoutesNotAdopted/IntegerMomentum/ClaimVIsPositiveDefinite.lean`）と、人手の主張の範囲外の
-`M_col ≤ 1` の場合を埋めるために `S1plus_isHermitian` / `S1plus_transpose` が使う）と、補助
-`S2_isHermitian_by_anticommutation`・`H2_transpose`（整数運動量の経路の形式化の記録 `Vmat_posDef` と、人手の主張の範囲外の `M_col = 0` の場合を埋めるために
-`S2_isHermitian` / `S2_transpose` が使う）である。
-この別の論法の `conjTranspose_Y_mul_Z`・`conjTranspose_Z_mul_Y` は、積の共役転置を導出 `conjTranspose_mul_tensorPow_of_necSuf` で受ける。
-具体版 `conjTranspose_mul_tensorPow`（`star_preserves_norm_and_limits` (1)）で受けると、人手 `iH_is_real_symmetric` が引かない
-`star_preserves_norm_and_limits` を Lean が使うことになるためである。`Z_j^*` の鎖（人手 `check_number_operator_is_hermitian` が
-`star_preserves_norm_and_limits` を引く）は具体版で受ける。
+`[Z_μ, Y_ν]_+ = 0` から `S_1`・`S_2` のエルミート性を出す別の論法の補助（`S1_isHermitian`・`S2_isHermitian_by_anticommutation` ほか）は、
+それだけを使う整数運動量の経路の記録 `RoutesNotAdopted/IntegerMomentum/ClaimVIsPositiveDefinite.lean` に置く。
+人手 `iH_is_real_symmetric` の主張の具体版は `EigenvalueProblem/EigenvaluesOfVPlus/ClaimIHPauliForm.lean` にある。
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZY
@@ -153,34 +133,6 @@ theorem sigmaY_conjTranspose (k : Fin M) : (sigmaY k)ᴴ = sigmaY k :=
 /-- 人手 `check_number_operator_is_hermitian` の (1) の `(σ_k^z)^* = σ_k^z`（`a = z`）。 -/
 theorem sigmaZ_conjTranspose (k : Fin M) : (sigmaZ k)ᴴ = sigmaZ k :=
   siteOp_conjTranspose_of_conjTranspose_eq k pauliZ_conjTranspose   -- 4 行目は `conjugate_transpose_of_pauli_z`
-
-/-! ## `Z_m`, `Y_m` の転置 -/
-
-theorem Z_transpose (m : Fin M) : (Z m)ᵀ = Z m := by
-  rw [Z, siteProd_transpose]
-  congr 1
-  funext i
-  unfold jwFamily
-  split
-  · exact pauliX_transpose
-  · split
-    · exact pauliZ_transpose
-    · exact Matrix.transpose_one
-
-theorem Y_transpose (m : Fin M) : (Y m)ᵀ = -(Y m) := by
-  rw [Y, siteProd_transpose]
-  have hfam : (fun i => (jwFamily m pauliY i)ᵀ) = jwFamily m (-pauliY) := by
-    funext i
-    unfold jwFamily
-    split
-    · exact pauliX_transpose
-    · split
-      · exact pauliY_transpose
-      · exact Matrix.transpose_one
-  -- 第 `m` 因子の `-1` 倍は `kronecker_multilinear` の `r = 1` の場合で前へ出す
-  have hneg : siteOp m (-pauliY) = -siteOp m pauliY := by
-    rw [siteOp_apply, siteOp_apply, ← neg_one_smul ℂ pauliY, siteProd_update_smul, neg_one_smul]
-  rw [hfam, jw_eq_xString_mul, hneg, Matrix.mul_neg, ← jw_eq_xString_mul]
 
 /-! ## `Z_j^*`, `Y_j^*`
 
@@ -323,95 +275,6 @@ theorem Y_conjTranspose (m : Fin M) : (Y m)ᴴ = Y m :=
     _ = xString M (m : ℕ) * siteOp m pauliY :=
         jw_conjTranspose_of_siteOp_conjTranspose_eq m (sigmaY_conjTranspose m)     -- 2〜4 行目（`A → σ^y`）
     _ = Y m := by rw [Y_eq_xString_mul]; rfl                                       -- `def_jordan_wigner_Y_matrices`
-
-/-! ## `H_1^{(±)}`, `H_2` の反エルミート性・転置対称性 -/
-
-/-- `(Y_m Z_n)^* = -(Y_m Z_n)`（`[Z,Y]_+ = 0` による）。 -/
-theorem conjTranspose_Y_mul_Z (m n : Fin M) : (Y m * Z n)ᴴ = -(Y m * Z n) := by
-  rw [conjTranspose_mul_tensorPow_of_necSuf, Z_conjTranspose, Y_conjTranspose]
-  have h := anticomm_Z_Y n m
-  rw [acomm] at h
-  linear_combination (norm := noncomm_ring) h
-
-/-- `(Y_m Z_n)^⊤ = Y_m Z_n`。 -/
-theorem transpose_Y_mul_Z (m n : Fin M) : (Y m * Z n)ᵀ = Y m * Z n := by
-  rw [Matrix.transpose_mul, Z_transpose, Y_transpose]
-  have h := anticomm_Z_Y n m
-  rw [acomm] at h
-  linear_combination (norm := noncomm_ring) -h
-
-theorem conjTranspose_Z_mul_Y (m : Fin M) : (Z m * Y m)ᴴ = -(Z m * Y m) := by
-  rw [conjTranspose_mul_tensorPow_of_necSuf, Z_conjTranspose, Y_conjTranspose]
-  have h := anticomm_Z_Y m m
-  rw [acomm] at h
-  linear_combination (norm := noncomm_ring) h
-
-theorem transpose_Z_mul_Y (m : Fin M) : (Z m * Y m)ᵀ = Z m * Y m := by
-  rw [Matrix.transpose_mul, Z_transpose, Y_transpose]
-  have h := anticomm_Z_Y m m
-  rw [acomm] at h
-  linear_combination (norm := noncomm_ring) -h
-
-theorem H1_conjTranspose {η : ℂ} (hη : star η = η) :
-    (H1 M η)ᴴ = -(H1 M η) := by
-  rw [H1, Matrix.conjTranspose_sum, ← Finset.sum_neg_distrib]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  have hstar : star (lastSign η m) = lastSign η m := by
-    unfold lastSign
-    split
-    · exact hη
-    · exact star_one _
-  rw [Matrix.conjTranspose_smul, conjTranspose_Y_mul_Z, smul_neg, hstar]
-
-theorem H1_transpose {η : ℂ} : (H1 M η)ᵀ = H1 M η := by
-  rw [H1]
-  rw [Matrix.transpose_sum]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  rw [Matrix.transpose_smul, transpose_Y_mul_Z]
-
-theorem H2_conjTranspose : (H2 M)ᴴ = -(H2 M) := by
-  rw [H2, Matrix.conjTranspose_sum, ← Finset.sum_neg_distrib]
-  exact Finset.sum_congr rfl fun m _ => conjTranspose_Z_mul_Y m
-
-theorem H2_transpose : (H2 M)ᵀ = H2 M := by
-  rw [H2, Matrix.transpose_sum]
-  exact Finset.sum_congr rfl fun m _ => transpose_Z_mul_Y m
-
-/-- 補助: `c` が実（`\bar c = c`）なら `\overline{ic} = -(ic)`。人手の主張ではなく、下の補助 `S1_isHermitian`・
-`S2_isHermitian_by_anticommutation` だけが使う。人手の主張の具体版を当てるのは 1 段目（`complex_conjugate_of_product`）と
-3 段目（`\bar i = -i`）で、ほかは `star` の読み替え・仮定・`(-x)y = -(xy)` の段である。 -/
-private theorem star_I_mul {c : ℂ} (hc : star c = c) :
-    star (Complex.I * c) = -(Complex.I * c) :=
-  calc star (Complex.I * c)
-      = star Complex.I * star c := complex_conjugate_of_product_eq _ _   -- `complex_conjugate_of_product`
-    _ = (-Complex.I) * star c := by
-        rw [conj_I_eq_neg_I]                                        -- `relation_of_gamma_2_theta_tilde` の `\bar i = -i`
-    _ = (-Complex.I) * c := by rw [hc]                              -- 仮定 `\bar c = c`
-    _ = -(Complex.I * c) := neg_mul _ _                             -- `(-x)y = -(xy)`
-
-/-- 補助: 一般形 `i K_1 H1 M η`（`η` 実）はエルミート。 -/
-theorem S1_isHermitian {K1 η : ℂ} (hK1 : star K1 = K1) (hη : star η = η) :
-    (((Complex.I * K1) • H1 M η)).IsHermitian := by
-  have h : (((Complex.I * K1) • H1 M η))ᴴ = (Complex.I * K1) • H1 M η := by
-    rw [Matrix.conjTranspose_smul, H1_conjTranspose hη, star_I_mul hK1,
-      smul_neg, neg_smul, neg_neg]
-  exact (matrix_conf_isHermitian_iff _).2 h               -- `def_hermitian_positive_definite` のエルミート
-
-/-- 補助: 一般形 `i K_1 H1 M η` は転置不変。 -/
-theorem S1_transpose {K1 η : ℂ} : (((Complex.I * K1) • H1 M η))ᵀ = (Complex.I * K1) • H1 M η := by
-  rw [Matrix.transpose_smul, H1_transpose]
-
-/-- 補助: `S_2 = iK_2^*H_2`（`K_2^*` 実）は、`[Z, Y]_+ = 0` からエルミート（全ての `M`）。
-人手 `iH_is_real_symmetric` の論法（Step 3 の転置の鎖と成分の実性）ではない。人手の主張の具体版は
-`S2_isHermitian`（`EigenvalueProblem/EigenvaluesOfVPlus/ClaimIHPauliForm.lean`）で、このファイルの中で `S_2` のエルミート性を要る
-整数運動量の経路の形式化の記録 `Vmat_posDef`（`RoutesNotAdopted/IntegerMomentum/ClaimVIsPositiveDefinite.lean`。このファイルを取り込み、`ClaimIHPauliForm.lean` を取り込まない）と、`S2_isHermitian` の
-人手の主張の範囲外の `M_col = 0` の場合がこちらを使う。 -/
-theorem S2_isHermitian_by_anticommutation {K2star : ℂ} (hK2 : star K2star = K2star) :
-    (((Complex.I * K2star) • H2 M)).IsHermitian := by
-  have h : (((Complex.I * K2star) • H2 M))ᴴ = (Complex.I * K2star) • H2 M := by
-    rw [Matrix.conjTranspose_smul, H2_conjTranspose, star_I_mul hK2,
-      smul_neg, neg_smul, neg_neg]
-  exact (matrix_conf_isHermitian_iff _).2 h               -- `def_hermitian_positive_definite` のエルミート
 
 end Herm
 

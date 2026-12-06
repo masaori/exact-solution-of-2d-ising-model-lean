@@ -867,8 +867,59 @@ theorem S1plus_isHermitian_of_real_symmetric (K1 : ℝ) (r : ℕ) :
 - 添字の個数: 人手の主張は `M_col ≥ 2`（`def_H1_plus` の範囲）を主張の文に書いている。
   `S_1^{(+)}` の鎖は `M = r + 2` で述べたので、その範囲では上の鎖そのものである。`S_2` の鎖は Step 1 と Step 3 の `S_2` の段が
   `M_col ≥ 2` を使わないので `M = r + 1` で述べてあり、範囲外のうち `M = 1` も鎖で埋まる。鎖で埋まらない `M ≤ 1`（`S_1^{(+)}`）・`M = 0`（`S_2`）は、
-  反可換性による補助 `S1_isHermitian`・`S1_transpose`・`S2_isHermitian_by_anticommutation`・`H2_transpose`（`ClaimPositiveDefinite.lean`）で埋める。
-  人手の証明のどの段もこの場合を使わない。 -/
+  下の節「人手の主張の範囲外の場合」の、定義の成分を直接計算した補助で埋める。人手の証明のどの段もこの場合を使わない。 -/
+
+/-! ## 人手の主張の範囲外の場合（`M_col = 0`・`M_col = 1`）
+
+人手の主張は `M_col ≥ 2` を主張の文に書いている。使う側が全ての `M` で引くので、範囲外の場合を `H_1^{(+)}`・`H_2` の定義の成分の計算で埋める。
+人手の対応ブロックは無い。 -/
+
+/-- 範囲外の補助: `M_col = 0` では `H_2` は空和で零行列。 -/
+theorem H2_zero : H2 0 = 0 := by
+  simp [H2]
+
+/-- 範囲外の補助: `M_col = 0` では `H_1^{(+)}` は空和で零行列。 -/
+theorem H1plus_zero : H1plus 0 = 0 := by
+  simp [H1plus]
+
+/-- 範囲外の補助: 零行列は実対称（成分 `0 = (0)_ℂ`、`0^⊤ = 0`）。 -/
+theorem zero_tensorPow_isRealSymmetric {M : ℕ} : MatrixIsRealSymmetric (0 : TensorPow M) :=
+  ⟨fun _ _ => ⟨0, by simp⟩, Matrix.transpose_zero⟩
+
+/-- 範囲外の補助: `M_col = 1` では `H_1^{(+)} = -Y_1Z_1` で、その `(s, t)` 成分は `(-i)(σ^x)_{s(0), t(0)}`
+（`Y_1 = σ^y`・`Z_1 = σ^z` の成分の積 `σ^yσ^z = iσ^x` を成分で計算する）。 -/
+theorem H1plus_one_apply (s t : Conf 1) :
+    H1plus 1 s t = (-Complex.I) * pauliX (s 0) (t 0) := by
+  have hnext : nextSite (0 : Fin 1) = 0 := Subsingleton.elim _ _
+  have hsign : lastSign (M := 1) (-1) 0 = -1 := lastSign_of_last (by simp)
+  rw [H1plus, Fin.sum_univ_one, hsign, hnext, Matrix.smul_apply, Y, Z, Matrix.mul_apply,
+    ← Equiv.sum_comp (Equiv.funUnique (Fin 1) (Fin 2)).symm]
+  simp only [siteProd_apply, Fin.prod_univ_one, jwFamily_self, Equiv.funUnique_symm_apply,
+    Fin.sum_univ_two]
+  generalize s 0 = a
+  generalize t 0 = b
+  fin_cases a <;> fin_cases b <;> simp [pauliX, pauliY, pauliZ, uniqueElim]
+
+/-- 範囲外の補助: `M_col = 1` では `(H_1^{(+)})^⊤ = H_1^{(+)}`（`σ^x` の成分は対称）。 -/
+theorem H1plus_one_transpose : (H1plus 1)ᵀ = H1plus 1 := by
+  ext s t
+  rw [Matrix.transpose_apply, H1plus_one_apply, H1plus_one_apply]
+  generalize s 0 = a
+  generalize t 0 = b
+  fin_cases a <;> fin_cases b <;> simp [pauliX]
+
+/-- 範囲外の補助: `M_col = 1` では `S_1^{(+)} = i(K_1)_ℂH_1^{(+)}` は実対称（成分は `(K_1)_ℂ(σ^x)_{s(0), t(0)}`）。 -/
+theorem S1plus_one_isRealSymmetric (K1 : ℝ) :
+    MatrixIsRealSymmetric ((Complex.I * (K1 : ℂ)) • H1plus 1) := by
+  refine ⟨fun s t => ?_, by rw [Matrix.transpose_smul, H1plus_one_transpose]⟩
+  rw [Matrix.smul_apply, H1plus_one_apply, smul_eq_mul]
+  generalize s 0 = a
+  generalize t 0 = b
+  fin_cases a <;> fin_cases b
+  · exact ⟨0, by simp [pauliX]⟩
+  · exact ⟨K1, by simp [pauliX]; linear_combination (-(K1 : ℂ)) * Complex.I_sq⟩
+  · exact ⟨K1, by simp [pauliX]; linear_combination (-(K1 : ℂ)) * Complex.I_sq⟩
+  · exact ⟨0, by simp [pauliX]⟩
 
 /-- `star K = K` を満たす `K : ℂ` は、実数 `K.re` の包含 `(K.re)_ℂ` に等しい（`Complex.conj_eq_iff_re`）。
 人手の対応ブロックは無い（Lean の仮定の形 `star K = K` を、人手の `K ∈ ℝ` の `K_ℂ` へ読み替えるだけ）。 -/
@@ -880,7 +931,8 @@ theorem real_coefficient_of_star_eq {K : ℂ} (hK : star K = K) : ((K.re : ℝ) 
 theorem S2_isHermitian {M : ℕ} {K2star : ℂ} (hK2 : star K2star = K2star) :
     ((Complex.I * K2star) • H2 M).IsHermitian := by
   rcases M with _ | r
-  · exact S2_isHermitian_by_anticommutation hK2          -- 人手の主張の範囲外（`M_col = 0`）
+  · rw [H2_zero, smul_zero]                              -- 人手の主張の範囲外（`M_col = 0`）
+    exact Matrix.isHermitian_zero
   · rw [← real_coefficient_of_star_eq hK2]               -- 係数 `K_2^* = ((K_2^*).re)_ℂ`
     exact S2_isHermitian_of_real_symmetric K2star.re r   -- Step 3 の最後の文
 
@@ -889,7 +941,7 @@ theorem S2_isHermitian {M : ℕ} {K2star : ℂ} (hK2 : star K2star = K2star) :
 theorem S2_transpose {M : ℕ} {K2star : ℂ} :
     ((Complex.I * K2star) • H2 M)ᵀ = (Complex.I * K2star) • H2 M := by
   rcases M with _ | r
-  · rw [Matrix.transpose_smul, H2_transpose]             -- 人手の主張の範囲外（`M_col = 0`）
+  · rw [H2_zero, smul_zero, Matrix.transpose_zero]       -- 人手の主張の範囲外（`M_col = 0`）
   · exact S2_transpose_by_pauli_form K2star r            -- Step 3 の `(S_2)^⊤ = S_2` の鎖
 
 /-- **人手 `iH_is_real_symmetric`（`S_1^{(+)}`）**: `S_1^{(+)} = iK_1H_1^{(+)}` はエルミート（`K_1` 実）。
@@ -897,8 +949,10 @@ theorem S2_transpose {M : ℕ} {K2star : ℂ} :
 theorem S1plus_isHermitian {M : ℕ} {K1 : ℂ} (hK1 : star K1 = K1) :
     ((Complex.I * K1) • H1plus M).IsHermitian := by
   rcases M with _ | _ | r
-  · exact S1_isHermitian hK1 (by simp)                   -- 人手の主張の範囲外（`M_col = 0`）
-  · exact S1_isHermitian hK1 (by simp)                   -- 人手の主張の範囲外（`M_col = 1`）
+  · rw [H1plus_zero, smul_zero]                          -- 人手の主張の範囲外（`M_col = 0`）
+    exact Matrix.isHermitian_zero
+  · rw [← real_coefficient_of_star_eq hK1]               -- 人手の主張の範囲外（`M_col = 1`）
+    exact real_symmetric_isHermitian_tensorPow _ (S1plus_one_isRealSymmetric K1.re)
   · rw [← real_coefficient_of_star_eq hK1]               -- 係数 `K_1 = ((K_1).re)_ℂ`
     exact S1plus_isHermitian_of_real_symmetric K1.re r   -- Step 3 の最後の文
 
@@ -907,8 +961,8 @@ theorem S1plus_isHermitian {M : ℕ} {K1 : ℂ} (hK1 : star K1 = K1) :
 theorem S1plus_transpose {M : ℕ} {K1 : ℂ} :
     ((Complex.I * K1) • H1plus M)ᵀ = (Complex.I * K1) • H1plus M := by
   rcases M with _ | _ | r
-  · exact S1_transpose                                   -- 人手の主張の範囲外（`M_col = 0`）
-  · exact S1_transpose                                   -- 人手の主張の範囲外（`M_col = 1`）
+  · rw [H1plus_zero, smul_zero, Matrix.transpose_zero]   -- 人手の主張の範囲外（`M_col = 0`）
+  · rw [Matrix.transpose_smul, H1plus_one_transpose]     -- 人手の主張の範囲外（`M_col = 1`）
   · exact S1plus_transpose_by_pauli_form K1 r            -- Step 3 の `(S_1^{(+)})^⊤ = S_1^{(+)}` の鎖
 
 /-- **人手 `iH_is_real_symmetric` の結論（`S_2`）**: `S_2 = i(K_2^*)_ℂH_2` は実対称（`K_2^* ∈ ℝ`、`def_real_symmetric_complex_matrix`）。
@@ -916,8 +970,8 @@ theorem S1plus_transpose {M : ℕ} {K1 : ℂ} :
 theorem S2_isRealSymmetric {M : ℕ} (K2star : ℝ) :
     MatrixIsRealSymmetric ((Complex.I * (K2star : ℂ)) • H2 M) := by
   rcases M with _ | r
-  · exact hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow _
-      (S2_isHermitian (Complex.conj_ofReal _)) S2_transpose                      -- 人手の主張の範囲外（`M_col = 0`）
+  · rw [H2_zero, smul_zero]                                                     -- 人手の主張の範囲外（`M_col = 0`）
+    exact zero_tensorPow_isRealSymmetric
   · exact ⟨S2_hasRealEntries K2star r, S2_transpose_by_pauli_form _ r⟩         -- Step 3（`def_real_symmetric_complex_matrix`）
 
 /-- **人手 `iH_is_real_symmetric` の結論（`S_1^{(+)}`）**: `S_1^{(+)} = i(K_1)_ℂH_1^{(+)}` は実対称（`K_1 ∈ ℝ`、`def_real_symmetric_complex_matrix`）。
@@ -925,10 +979,9 @@ theorem S2_isRealSymmetric {M : ℕ} (K2star : ℝ) :
 theorem S1plus_isRealSymmetric {M : ℕ} (K1 : ℝ) :
     MatrixIsRealSymmetric ((Complex.I * (K1 : ℂ)) • H1plus M) := by
   rcases M with _ | _ | r
-  · exact hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow _
-      (S1plus_isHermitian (Complex.conj_ofReal _)) S1plus_transpose              -- 人手の主張の範囲外（`M_col = 0`）
-  · exact hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow _
-      (S1plus_isHermitian (Complex.conj_ofReal _)) S1plus_transpose              -- 人手の主張の範囲外（`M_col = 1`）
+  · rw [H1plus_zero, smul_zero]                                                 -- 人手の主張の範囲外（`M_col = 0`）
+    exact zero_tensorPow_isRealSymmetric
+  · exact S1plus_one_isRealSymmetric K1                                          -- 人手の主張の範囲外（`M_col = 1`）
   · exact ⟨S1plus_hasRealEntries K1 r, S1plus_transpose_by_pauli_form _ r⟩      -- Step 3（`def_real_symmetric_complex_matrix`）
 
 end Ising2D
