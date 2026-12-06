@@ -25,7 +25,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimI
 
 namespace Ising2D
 
-/-- **人手 `inclusion_nn_to_zz_preserves_order`**: `x, y ∈ ℕ` が `x ≤ y` なら `ι_{ℕ→ℤ}(x) ≤ ι_{ℕ→ℤ}(y)`
+/-- 本文にブロックの無い補助（ℕ から ℤ への埋め込みが順序を保つこと）: `x, y ∈ ℕ` が `x ≤ y` なら `ι_{ℕ→ℤ}(x) ≤ ι_{ℕ→ℤ}(y)`
 （人手の論法: ℕ の順序と和で `x + d = y` の `d` を取り、像が 0 以上であることと和を保つことでつなぐ）。 -/
 theorem inclusion_nn_to_zz_preserves_order (x y : ℕ) (hxy : x ≤ y) :
     inclusionNNtoZZ x ≤ inclusionNNtoZZ y := by

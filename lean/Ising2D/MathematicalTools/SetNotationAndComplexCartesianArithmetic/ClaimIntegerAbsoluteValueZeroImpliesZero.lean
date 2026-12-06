@@ -22,7 +22,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 
 namespace Ising2D
 
-/-- **人手 `int_absolute_value_zero_implies_zero`**: `x ∈ ℤ` について `|x| = 0` なら `x = 0`
+/-- 本文にブロックの無い補助（絶対値が `0` の整数は `0` であること）: `x ∈ ℤ` について `|x| = 0` なら `x = 0`
 （人手の論法: `0 ≤ x` なら `x = |x|`、そうでなければ `−x = |x| = 0` を使って `x = x + 0 = x + (−x) = 0`）。 -/
 theorem int_absolute_value_zero_implies_zero (x : ℤ) (h : |x| = 0) : x = 0 := by
   by_cases hx : 0 ≤ x

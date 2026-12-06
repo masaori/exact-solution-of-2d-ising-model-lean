@@ -48,7 +48,7 @@ namespace Ising2D
 
 open Matrix Filter Topology
 
-/-- **`def_half_sign_of_binary_value`**: `h : {0,1} → ℝ`、`h(1) := ½`、`h(0) := −(½)`（人手の `{0,1}` は Lean の `Fin 2`）。 -/
+/-- 本文にブロックの無い補助（二値 `{0,1}` の元に `±½` を割り当てる写像）: `h : {0,1} → ℝ`、`h(1) := ½`、`h(0) := −(½)`（人手の `{0,1}` は Lean の `Fin 2`）。 -/
 noncomputable def halfSign (e : Fin 2) : ℝ := if e = 1 then 1 / 2 else -(1 / 2)
 
 /-- `def_half_sign_of_binary_value` の `h(1) := ½`。 -/

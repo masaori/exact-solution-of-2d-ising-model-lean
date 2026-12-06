@@ -21,7 +21,7 @@ import Mathlib.Topology.Algebra.Module.ModuleTopology
 
 namespace Ising2D
 
-/-- **`def_derivative_of_real_function`**: `f` が `x` で微分可能で微分係数が `c` なら、`f'(x) = c`。 -/
+/-- 本文にブロックの無い補助（実関数の微分係数の定義式）: `f` が `x` で微分可能で微分係数が `c` なら、`f'(x) = c`。 -/
 theorem real_deriv_eq_of_hasDerivAt {f : ℝ → ℝ} {x c : ℝ} (h : HasDerivAt f c x) :
     deriv f x = c :=
   h.deriv

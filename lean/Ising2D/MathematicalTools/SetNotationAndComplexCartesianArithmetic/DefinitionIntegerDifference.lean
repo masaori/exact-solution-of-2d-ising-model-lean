@@ -13,7 +13,7 @@ import Mathlib.Data.Real.Basic
 
 namespace Ising2D
 
-/-- **`def_int_difference`**: `y − z = y + (−z)`（`y, z ∈ ℤ`）。 -/
+/-- 本文にブロックの無い補助（整数の差の定義式）: `y − z = y + (−z)`（`y, z ∈ ℤ`）。 -/
 theorem int_sub_eq_add_neg (y z : ℤ) : y - z = y + -z := rfl
 
 end Ising2D

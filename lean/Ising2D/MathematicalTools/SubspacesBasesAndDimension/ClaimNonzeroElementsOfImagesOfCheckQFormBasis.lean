@@ -47,7 +47,7 @@ theorem card_conf_eq_card_finset_checkIdx :
     Fintype.card (Conf M) = Fintype.card (Finset (CheckIdx M)) := by
   rw [Fintype.card_finset, CheckIdx.card, Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
 
-/-- **`nonzero_elements_of_images_of_check_Q_form_basis`**。 -/
+/-- 本文にブロックの無い補助（射影 `Q̌_ε` の像の零でない元を集めると基底になること）。 -/
 theorem nonzero_elements_of_images_of_check_Q_form_basis
     (q : Finset (CheckIdx M) → Matrix (Conf M) (Fin 1) ℂ) (hq : ∀ T, ∃ x, q T = F.Qproj T * x)
     (hq0 : ∀ T, q T ≠ 0) (π : Fin (Fintype.card (Finset (CheckIdx M))) ≃ Finset (CheckIdx M)) :

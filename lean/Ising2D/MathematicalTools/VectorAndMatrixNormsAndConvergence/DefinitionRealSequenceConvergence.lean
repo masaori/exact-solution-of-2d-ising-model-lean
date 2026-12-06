@@ -22,7 +22,7 @@ namespace Ising2D
 open Filter
 open scoped Topology
 
-/-- **`def_nonnegative_real_sequence_converges_to_zero`**: 非負の実数列について
+/-- 本文にブロックの無い補助（非負の実数列が `0` に収束することの定義式）: 非負の実数列について
 `r_N → 0 ⟺ ∀ ε ∈ ℝ_{>0}, ∃ N_0, ∀ N ≥ N_0, r_N < ε`。 -/
 theorem nonnegative_real_sequence_tendsto_zero_iff (r : ℕ → ℝ) (hr : ∀ N, 0 ≤ r N) :
     Tendsto r atTop (𝓝 0) ↔ ∀ ε > 0, ∃ N₀ : ℕ, ∀ N ≥ N₀, r N < ε := by

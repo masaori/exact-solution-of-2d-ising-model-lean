@@ -19,21 +19,21 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 
 namespace Ising2D
 
-/-- **`def_binary_set_zero_one`**: Lean の `e : Fin 2` を、人手の二値の集合 `{0,1} ⊂ ℤ` の元 `ι_{ℕ→ℤ}(e.val)` へ送る写像。 -/
+/-- 本文にブロックの無い補助（Lean の `Fin 2` と二値の集合 `{0,1} ⊂ ℤ` の対応）: Lean の `e : Fin 2` を、人手の二値の集合 `{0,1} ⊂ ℤ` の元 `ι_{ℕ→ℤ}(e.val)` へ送る写像。 -/
 def finBinaryToZZ (e : Fin 2) : ℤ :=
   inclusionNNtoZZ e.val
 
-/-- **`def_binary_set_zero_one`**: Lean の `(0 : Fin 2)` は人手の `0_ℤ ∈ {0,1}` へ写る（Lean だけの段の補題）。
+/-- 本文にブロックの無い補助（Lean の `Fin 2` と二値の集合 `{0,1} ⊂ ℤ` の対応）: Lean の `(0 : Fin 2)` は人手の `0_ℤ ∈ {0,1}` へ写る（Lean だけの段の補題）。
 `(0 : Fin 2)` の値は `0 ∈ ℕ` で、`ι_{ℕ→ℤ}(0_ℕ) := 0_ℤ` である。 -/
 theorem finBinaryToZZ_zero : finBinaryToZZ 0 = 0 :=
   rfl
 
-/-- **`def_binary_set_zero_one`**: Lean の `(1 : Fin 2)` は人手の `1_ℤ ∈ {0,1}` へ写る（Lean だけの段の補題）。
+/-- 本文にブロックの無い補助（Lean の `Fin 2` と二値の集合 `{0,1} ⊂ ℤ` の対応）: Lean の `(1 : Fin 2)` は人手の `1_ℤ ∈ {0,1}` へ写る（Lean だけの段の補題）。
 `(1 : Fin 2)` の値は `1 ∈ ℕ` で、`ι_{ℕ→ℤ}(0_ℕ + 1_ℕ) := ι_{ℕ→ℤ}(0_ℕ) + 1_ℤ = 0_ℤ + 1_ℤ` である。 -/
 theorem finBinaryToZZ_one : finBinaryToZZ 1 = 1 := by
   simp only [finBinaryToZZ, inclusionNNtoZZ_eq_natCast, Fin.val_one, Nat.cast_one]
 
-/-- **`def_binary_set_zero_one`**: `finBinaryToZZ` は `Fin 2` から人手の二値の集合 `{k ∈ ℤ | k = 0_ℤ ∨ k = 1_ℤ}` への全単射である。
+/-- 本文にブロックの無い補助（Lean の `Fin 2` と二値の集合 `{0,1} ⊂ ℤ` の対応）: `finBinaryToZZ` は `Fin 2` から人手の二値の集合 `{k ∈ ℤ | k = 0_ℤ ∨ k = 1_ℤ}` への全単射である。
 一つ目は単射、二つ目は値がその集合に入ること、三つ目は全射である（Lean だけの段の補題）。
 `ι_{ℕ→ℤ}` を Lean の `Nat.cast` へ移し（`inclusionNNtoZZ_eq_natCast`）、`e.val < 2` の ℕ と ℤ の一次の式として示す。
 全射の段は、`0_ℤ` には `(0 : Fin 2)`、`1_ℤ` には `(1 : Fin 2)` を取る（`finBinaryToZZ_zero`・`finBinaryToZZ_one`）。 -/

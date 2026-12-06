@@ -23,7 +23,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 
 namespace Ising2D
 
-/-- **人手 `inclusion_nn_to_zz_preserves_sum`**: すべての `x, y ∈ ℕ` で `ι_{ℕ→ℤ}(x + y) = ι_{ℕ→ℤ}(x) + ι_{ℕ→ℤ}(y)`
+/-- 本文にブロックの無い補助（ℕ から ℤ への埋め込みが和を保つこと）: すべての `x, y ∈ ℕ` で `ι_{ℕ→ℤ}(x + y) = ι_{ℕ→ℤ}(x) + ι_{ℕ→ℤ}(y)`
 （人手の論法: `x` を固定し `y` についての ℕ の数学的帰納法）。 -/
 theorem inclusion_nn_to_zz_preserves_sum (x y : ℕ) :
     inclusionNNtoZZ (x + y) = inclusionNNtoZZ x + inclusionNNtoZZ y := by

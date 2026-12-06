@@ -16,7 +16,7 @@ import Mathlib.Data.Real.Basic
 
 namespace Ising2D
 
-/-- **`def_int_absolute_value`**: `0 ≤ x` なら `|x| = x`、`¬(0 ≤ x)` なら `|x| = −x`（`x ∈ ℤ`）。 -/
+/-- 本文にブロックの無い補助（整数の絶対値の定義式）: `0 ≤ x` なら `|x| = x`、`¬(0 ≤ x)` なら `|x| = −x`（`x ∈ ℤ`）。 -/
 theorem int_abs_of_nonneg_and_of_not_nonneg (x : ℤ) :
     (0 ≤ x → |x| = x) ∧ (¬ (0 ≤ x) → |x| = -x) :=
   ⟨fun h => abs_of_nonneg h, fun h => abs_of_neg (lt_of_not_ge h)⟩

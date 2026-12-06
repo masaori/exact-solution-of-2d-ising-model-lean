@@ -101,7 +101,7 @@ theorem vec_sub_apply {m : ℕ} (u w : Fin m → ℂ) (i : Fin m) : (u - w) i = 
 theorem vec_zero_apply {m : ℕ} (i : Fin m) : (0 : Fin m → ℂ) i = 0 :=
   rfl
 
-/-- **`def_complex_number_vectors`**: Lean の数ベクトル `v : Fin n → ℂ`（第 `j` 成分の割り当て）を、本文の `ℂ^n := Mat(n,1,ℂ)` の元
+/-- 本文にブロックの無い補助（複素数ベクトル `ℂ^n` と Lean の数ベクトルの対応）: Lean の数ベクトル `v : Fin n → ℂ`（第 `j` 成分の割り当て）を、本文の `ℂ^n := Mat(n,1,ℂ)` の元
 （`n` 行 1 列の行列で、`(j,1)` 成分が `v_j`）へ送る写像。人手の第 `j` 成分の略記 `a_j := a_{j1}` の逆向きで、列の添字 `1` は Lean の `Fin 1` の唯一の元である。 -/
 def vecToColumn {n : ℕ} (v : Fin n → ℂ) : Matrix (Fin n) (Fin 1) ℂ :=
   fun j _ => v j
