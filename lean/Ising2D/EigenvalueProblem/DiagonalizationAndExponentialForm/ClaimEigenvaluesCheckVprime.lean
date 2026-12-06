@@ -40,6 +40,7 @@ import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimContinu
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixAndComplexSequenceConvergence
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
@@ -546,14 +547,12 @@ theorem Qproj_mulVec_Qproj_mulVec {r : ℕ} (F : CheckFermiSetup (r + 1)) (T : F
                                                         -- `check_joint_eigenspace_decomposition` (1) の `Q̌_ε^2 = Q̌_ε`
 
 /-- **原文 `eigenvalues_of_check_Vprime` Step 3 の極限の鎖の 1 行目の根拠**: 部分和 `E_K` は `K → ∞` で `V̌' = exp(X̌)` に収束する
-（`def_exp` と `matrix_exp_series_converges` (1)（`N → K`、`A → X̌`））。`matrix_exp_series_converges` の Lean の具体版は無く、Lean の `def_exp` は `matExp_hasSum`（項 `(k!)^{-1} X̌^k` の
-`Finset.range n` の上の和が `n → ∞` で収束する）で、`E_K` は `Finset.range (K + 1)` の上の和なので、添字を `K ↦ K + 1` で送る
-（`Filter.tendsto_add_atTop_nat`）。係数の `(k!)^{-1}` と `1/k!` は mathlib の `one_div` で同じ数である。 -/
+（`def_exp` と `matrix_exp_series_converges` (1)（`N → K`、`A → X̌`））。`E_K` は `matrix_exp_series_converges` の部分和
+`S_K(X̌)` そのもので、係数の `1/k!` と `(k!)^{-1}` は mathlib の `one_div` で同じ数である。 -/
 theorem partialExpSum_tendsto (g : CheckIdx M → ℝ) :
-    Tendsto (fun K => F.partialExpSum g K) atTop (𝓝 (F.Vprime g)) := by
-  have h := ((matExp_hasSum (F.Xop g)).tendsto_sum_nat).comp (tendsto_add_atTop_nat 1)
-  refine h.congr fun K => ?_
-  simp only [Function.comp_apply, partialExpSum, one_div]
+    Tendsto (fun K => F.partialExpSum g K) atTop (𝓝 (F.Vprime g)) :=
+  (matrix_exp_series_converges (F.Xop g)).1.congr fun K => by
+    simp only [matrixExpPartialSum, partialExpSum, one_div]
 
 /-- **原文 `scalar_exp_is_limit_of_partial_sums`**（`eigenvalues_of_check_Vprime` Step 3 の極限の鎖の 6 行目が引く）
 （係数の集合 `K → ℂ`、`x → ǧ(ε)_ℂ`）: `Σ_{k=0}^{K} z^k/k! → exp(z)`。本文のこの主張の欄 `lean` が指す具体版で、

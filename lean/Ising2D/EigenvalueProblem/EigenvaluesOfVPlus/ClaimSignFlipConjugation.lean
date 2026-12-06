@@ -45,6 +45,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 
 namespace Ising2D
 
@@ -881,7 +882,7 @@ theorem Uflip_conj_expPartialSum (S : TensorPow M) (n : ℕ) :
 
 /-- **人手本文 `conjugation_commutes_with_matrix_exp` の `B → U`** の `U exp(S) U^{-1} = exp(U S U^{-1})`（`constant_c_value_even_sector` Step 2 が引く）。
 
-人手どおり、`def_exp`（`matExp_hasSum`）の部分和 `s_n(S) := ∑_{k<n} (k!)^{-1} S^k` について
+人手どおり、`def_exp` と `matrix_exp_series_converges` (1) の部分和 `s_n(S) := ∑_{k<n} (k!)^{-1} S^k` について
 1. `U s_n(S) U^{-1} = s_n(USU^{-1})`（`Uflip_conj_expPartialSum`）、
 2. `‖UXU^{-1} - UWU^{-1}‖ = ‖U(X-W)U^{-1}‖ ≤ ‖U‖‖U^{-1}‖‖X-W‖`（`matrix_norm_submultiplicativity`）から
    `s_n(S) → exp(S)` のとき `U s_n(S) U^{-1} → U exp(S) U^{-1}`、
@@ -905,9 +906,11 @@ theorem Uflip_conj_matExp (S : TensorPow M) :
           gcongr
           exact Matrix.frobenius_norm_mul _ _
       _ = ‖Uflip M‖ * ‖UflipInv M‖ * ‖X - W‖ := by ring
-  -- `def_exp`: 部分和 `s_n(S) → exp(S)`
+  -- 準備の `P_N(X) → exp(X)`（`def_exp` (1) と `matrix_exp_series_converges` (1)、`A → S`）。
+  -- 人手の `P_N` は `Finset.range (N + 1)` の上の和で、ここでは `n = N + 1` 項の和 `s_n` を `N ↦ N + 1` で送って読む
   have hS : Filter.Tendsto (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k)
-      Filter.atTop (nhds (matExp S)) := (matExp_hasSum S).tendsto_sum_nat
+      Filter.atTop (nhds (matExp S)) :=
+    (Filter.tendsto_add_atTop_iff_nat 1).1 (matrix_exp_series_converges S).1
   -- 2: `U s_n(S) U^{-1} → U exp(S) U^{-1}`
   have hconj : Filter.Tendsto
       (fun n => Uflip M * (∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k) * UflipInv M)
@@ -925,11 +928,11 @@ theorem Uflip_conj_matExp (S : TensorPow M) :
       (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (Uflip M * S * UflipInv M) ^ k)
       Filter.atTop (nhds (Uflip M * matExp S * UflipInv M)) := by
     simpa only [Uflip_conj_expPartialSum] using hconj
-  -- 3: `s_n(USU^{-1}) → exp(USU^{-1})` と極限の一意性
+  -- 3: 準備の `P_N(T_B(X)) → exp(T_B(X))`（`matrix_exp_series_converges` (1)、`A → USU^{-1}`）と極限の一意性
   have hUSU : Filter.Tendsto
       (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (Uflip M * S * UflipInv M) ^ k)
       Filter.atTop (nhds (matExp (Uflip M * S * UflipInv M))) :=
-    (matExp_hasSum (Uflip M * S * UflipInv M)).tendsto_sum_nat
+    (Filter.tendsto_add_atTop_iff_nat 1).1 (matrix_exp_series_converges (Uflip M * S * UflipInv M)).1
   exact tendsto_nhds_unique hconj' hUSU
 
 end SignFlip
