@@ -114,8 +114,6 @@ Ising2D.W_has_positive_entries_physical
 Ising2D.absGamma2_thetaTilde_sq_pos
 Ising2D.acomm_Y_Y_clifford
 Ising2D.acomm_Z_Z_clifford
-Ising2D.acomm_sum_smul_left
-Ising2D.actsBy_TConj_V2_check
 Ising2D.add_mem_evenEigenvectors
 Ising2D.add_mul_matrix
 Ising2D.antiperiodic_complex_exp_sum
