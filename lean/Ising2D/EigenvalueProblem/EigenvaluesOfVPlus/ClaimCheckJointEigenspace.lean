@@ -56,7 +56,6 @@ Step 4 の `tr(Q̌_ε) = 2^{M−M} = 2^0 = 1` の 3 行（`trace_of_check_number
 違うのは `Fintype.card (CheckIdx M) = M` という 1 行だけである。
 -/
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimTraceCheckNumberOperatorProduct
-import Ising2D.MathematicalTools.SubspacesBasesAndDimension.DimensionAgreesWithFinrank
 import Ising2D.NecSuf.FiniteProductLeftAsNoncommProd
 import Ising2D.NecSuf.BinaryWordSumAsFinsetSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimExpansionOfFiniteProductOfTwoTermSumsFromNecSuf
@@ -248,7 +247,7 @@ theorem nOp_mul_projFactor_of_not_mem {ν : CheckIdx M} {T : Finset (CheckIdx M)
                                                         -- `R_ν^{(0)}` の定義（`def_check_R_factor`）
     _ = 0 := F.nOp_mul_one_sub_nOp ν                    -- 人手の続く 7 行（`nOp_mul_one_sub_nOp` の calc と同じ行）
 
-/-- 本文にブロックの無い補助（同時固有空間への射影 `Q̌_ε` の定義）（`check_joint_eigenspace_decomposition` が使う）:
+/-- `Q̌_ε`（`def_check_Q_epsilon`）（`check_joint_eigenspace_decomposition` が使う）:
 `Q̌_T = ∏_{μ∈𝓜̌} (μ ∈ T ? ň_μ : I - ň_μ)`。 -/
 noncomputable def Qproj (T : Finset (CheckIdx M)) : TensorPow M :=
   NecSuf.projOn F.nOp F.commute_nOp_nOp Finset.univ T
@@ -869,27 +868,14 @@ theorem trace_Qproj_step4 (T : Finset (CheckIdx M)) : (F.Qproj T).trace = 1 := b
 theorem trace_Qproj (T : Finset (CheckIdx M)) : (F.Qproj T).trace = 1 :=
   F.trace_Qproj_step4 T
 
-/-- **原文 (4) 後半**: `dim_ℂ (im Q̌_ε) = 1`。 -/
+/-- **原文 (4) 後半**: `dim_ℂ (im Q̌_ε) = 1`。本文の `dim_ℂ` は `matDim`。 -/
 theorem finrank_range_Qproj (T : Finset (CheckIdx M)) :
-    ((Module.finrank ℂ (LinearMap.range (Matrix.toLin' (F.Qproj T))) : ℕ) : ℂ) = 1 := by
-  -- `def_dimension` の次元 `matDim` と mathlib の `Module.finrank` の一致（`matDim_eq_finrank` と、列の行列を数ベクトルへ移す線型同型）
-  have hdim : Module.finrank ℂ (LinearMap.range (Matrix.toLin' (F.Qproj T)))
-      = matDim {y : Matrix (Conf M) (Fin 1) ℂ | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
-          (image_of_matrix_is_subspace (F.Qproj T)) := by
-    rw [matDim_eq_finrank]
-    let e : Matrix (Conf M) (Fin 1) ℂ ≃ₗ[ℂ] (Conf M → ℂ) :=
-      LinearEquiv.piCongrRight fun _ => LinearEquiv.funUnique (Fin 1) ℂ ℂ
-    have hmap : (image_of_matrix_is_subspace (F.Qproj T)).toSubmodule.map
-        (e : Matrix (Conf M) (Fin 1) ℂ →ₗ[ℂ] (Conf M → ℂ)) = LinearMap.range (Matrix.toLin' (F.Qproj T)) := by
-      ext y
-      rw [Submodule.mem_map, LinearMap.mem_range]
-      constructor
-      · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
-        exact ⟨fun k => x k 0, funext fun i => rfl⟩
-      · rintro ⟨z, rfl⟩
-        exact ⟨F.Qproj T * Matrix.of (fun k (_ : Fin 1) => z k), ⟨_, rfl⟩, funext fun i => rfl⟩
-    rw [← hmap, (e.submoduleMap _).finrank_eq]
-  rw [hdim, ← trace_of_idempotent _ ((idempotent_sq_eq_mul_self _).trans (F.Qproj_mul_self T)), F.trace_Qproj T]
+    matDim {y : Matrix (Conf M) (Fin 1) ℂ | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
+      (image_of_matrix_is_subspace (F.Qproj T)) = 1 := by
+  have h := trace_of_idempotent (F.Qproj T)
+    ((idempotent_sq_eq_mul_self _).trans (F.Qproj_mul_self T))
+  rw [F.trace_Qproj T] at h
+  exact_mod_cast h.symm
 
 end CheckFermiSetup
 

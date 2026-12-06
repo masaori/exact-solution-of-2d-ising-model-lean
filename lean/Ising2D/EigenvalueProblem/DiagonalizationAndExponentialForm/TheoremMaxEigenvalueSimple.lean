@@ -46,6 +46,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension
 
 namespace Ising2D
 
@@ -153,24 +154,14 @@ section SimpleEigenvalue
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- 本文にブロックの無い補助（単純固有値の定義に使う固有空間 `E_λ(A) := {x ∈ ℂ^n | Ax = λx}`）。次元を考えるために、和・零・スカラー倍で
-閉じることを示して `ℂ` 上の部分空間として置く。 -/
-def eigenSubspace (A : Matrix ι ι ℂ) (lam : ℂ) : Submodule ℂ (ι → ℂ) where
-  carrier := {x | A *ᵥ x = lam • x}
-  add_mem' := by
-    intro x y hx hy
-    simp only [Set.mem_setOf_eq] at hx hy ⊢
-    rw [Matrix.mulVec_add, hx, hy, smul_add]
-  zero_mem' := by
-    simp only [Set.mem_setOf_eq, Matrix.mulVec_zero, smul_zero]
-  smul_mem' := by
-    intro a x hx
-    simp only [Set.mem_setOf_eq] at hx ⊢
-    rw [Matrix.mulVec_smul, hx, smul_comm]
+/-- `E_λ(A) := {x ∈ ℂ^n | Ax = λx}`（`def_simple_eigenvalue`）。
+ベクトルは `n` 行 `1` 列の複素行列として持つ。 -/
+def eigenSubspace (A : Matrix ι ι ℂ) (lam : ℂ) : Set (Matrix ι (Fin 1) ℂ) :=
+  {x | A * x = lam • x}
 
-/-- 本文にブロックの無い補助（単純固有値の定義）: `dim_ℂ E_λ(A) = 1` のとき、`λ` を `A` の単純固有値と呼ぶ。 -/
+/-- `def_simple_eigenvalue`: `dim_ℂ E_λ(A) = 1` のとき、`λ` を `A` の単純固有値と呼ぶ。 -/
 def IsSimpleEigenvalue (A : Matrix ι ι ℂ) (lam : ℂ) : Prop :=
-  Module.finrank ℂ (eigenSubspace A lam) = 1
+  matDim (eigenSubspace A lam) (eigenvalue_equation_solution_set_is_subspace A lam) = 1
 
 end SimpleEigenvalue
 
@@ -481,9 +472,7 @@ theorem VPlus_mulVec_of_mem_range_Qproj_univ {r : ℕ} (F : CheckFermiSetup (r +
     _ = ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • y := by rw [hQy]
                                                         -- 上の等式 `Q̌_{(1,…,1)}y = y`
 
-/-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の集合の等号**: `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)}`。
-`⊆` は `eq_Qproj_univ_mulVec_of_eigen`（`x = Q̌_{(1,…,1)}x` なので `x` 自身が `Q̌_{(1,…,1)}` の像）、
-`⊇` は `VPlus_mulVec_of_mem_range_Qproj_univ`。人手の範囲 `M_col ≥ 2` を含む `M = r + 1` で述べる。 -/
+/-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の集合の等号**を数ベクトルで読んだ形。 -/
 theorem eigenspace_VPlus_max_eq_range_Qproj_univ {r : ℕ} (F : CheckFermiSetup (r + 1))
     (g : CheckIdx (r + 1) → ℝ) (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
@@ -505,25 +494,61 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ {r : ℕ} (F : CheckFermiSetup 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の最後**: 固有空間 `im Q̌_{(1,…,1)}` の次元は `1`
 （`check_joint_eigenspace_decomposition` (4)）。 -/
 theorem finrank_range_Qproj_univ (F : CheckFermiSetup M) :
-    ((Module.finrank ℂ
-        (LinearMap.range (Matrix.toLin' (F.Qproj (Finset.univ : Finset (CheckIdx M))))) : ℕ)
-      : ℂ) = 1 :=
+    matDim {x : Matrix (Conf M) (Fin 1) ℂ |
+        ∃ z : Matrix (Conf M) (Fin 1) ℂ,
+          x = F.Qproj (Finset.univ : Finset (CheckIdx M)) * z}
+      (image_of_matrix_is_subspace (F.Qproj Finset.univ)) = 1 :=
   F.finrank_range_Qproj _
 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の結論**: `Λ̌_max` は `V^{(+)}` の単純固有値（`def_simple_eigenvalue`）。
-人手の最後の文と同じく、固有空間が `im Q̌_{(1,…,1)}` に一致すること（`eigenspace_VPlus_max_eq_range_Qproj_univ`）と、
+人手の最後の文と同じく、固有空間が `im Q̌_{(1,…,1)}` に一致すること（行列成分で示す固有空間の一致）と、
 その次元が `1` であること（`finrank_range_Qproj_univ`）から従う。 -/
 theorem isSimpleEigenvalue_VPlus_max {r : ℕ} (F : CheckFermiSetup (r + 1))
     (g : CheckIdx (r + 1) → ℝ) (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
     (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g) :
     IsSimpleEigenvalue (VPlus (r + 1) s2 K1 K2star) ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) := by
-  have hE : eigenSubspace (VPlus (r + 1) s2 K1 K2star) ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ)
-      = LinearMap.range (Matrix.toLin' (F.Qproj (Finset.univ : Finset (CheckIdx (r + 1))))) :=
-    SetLike.coe_injective (eigenspace_VPlus_max_eq_range_Qproj_univ F g hgpos hK1 hK2 hs2 hVeq)
+  have hE : eigenSubspace (VPlus (r + 1) s2 K1 K2star)
+      ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) =
+      {x : Matrix (Conf (r + 1)) (Fin 1) ℂ |
+        ∃ z : Matrix (Conf (r + 1)) (Fin 1) ℂ,
+          x = F.Qproj (Finset.univ : Finset (CheckIdx (r + 1))) * z} := by
+    ext x
+    constructor
+    · intro hx                                            -- `⊆`
+      have hvec : (VPlus (r + 1) s2 K1 K2star).mulVec (fun i => x i 0) =
+          ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • (fun i => x i 0) := by
+        funext i
+        have hi := congrArg (fun y : Matrix (Conf (r + 1)) (Fin 1) ℂ => y i 0) hx
+        simpa [eigenSubspace, Matrix.mul_apply, Matrix.mulVec, dotProduct, Matrix.smul_apply] using hi
+      have hfixed := eq_Qproj_univ_mulVec_of_eigen F g hgpos hK1 hK2 hs2 hVeq hvec
+      refine ⟨x, ?_⟩
+      apply Matrix.ext
+      intro i j
+      have hj : j = 0 := Subsingleton.elim j 0
+      subst j
+      have hi := congrArg (fun y : Conf (r + 1) → ℂ => y i) hfixed
+      simpa [Matrix.mul_apply, Matrix.mulVec, dotProduct] using hi
+    · intro hx                                            -- `⊇`
+      obtain ⟨z, hz⟩ := hx
+      have hvec : (VPlus (r + 1) s2 K1 K2star).mulVec (fun i => x i 0) =
+          ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • (fun i => x i 0) := by
+        apply VPlus_mulVec_of_mem_range_Qproj_univ F g hK1 hK2 hs2 hVeq
+        refine ⟨fun i => z i 0, ?_⟩
+        funext i
+        have hi := congrArg (fun y : Matrix (Conf (r + 1)) (Fin 1) ℂ => y i 0) hz
+        simpa [Matrix.mul_apply, Matrix.mulVec, dotProduct] using hi
+      change (VPlus (r + 1) s2 K1 K2star) * x =
+        ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • x
+      apply Matrix.ext
+      intro i j
+      have hj : j = 0 := Subsingleton.elim j 0
+      subst j
+      have hi := congrArg (fun y : Conf (r + 1) → ℂ => y i) hvec
+      simpa [Matrix.mul_apply, Matrix.mulVec, dotProduct, Matrix.smul_apply] using hi
+
   unfold IsSimpleEigenvalue
-  rw [hE]
-  exact_mod_cast finrank_range_Qproj_univ F
+  simpa only [hE] using finrank_range_Qproj_univ F
 
 end MaxSimple
 

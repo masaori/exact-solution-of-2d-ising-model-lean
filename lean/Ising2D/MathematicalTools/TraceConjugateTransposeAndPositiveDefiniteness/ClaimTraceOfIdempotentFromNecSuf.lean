@@ -8,7 +8,7 @@
 `Module.finrank`（数ベクトルは `n → K`）なので、`matDim_eq_finrank` と、列の行列を数ベクトルへ移す線型同型で両者をつなぐ。
 -/
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionTrace
-import Ising2D.MathematicalTools.SubspacesBasesAndDimension.DimensionAgreesWithFinrank
+import Ising2D.MathematicalTools.SubspacesBasesAndDimension.DimensionAgreesWithFinrankFromNecSuf
 import Ising2D.NecSuf.TraceOfIdempotent
 
 namespace Ising2D

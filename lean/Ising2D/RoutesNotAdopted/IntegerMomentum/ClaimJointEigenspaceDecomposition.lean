@@ -24,7 +24,6 @@ Lean では `T : Finset 𝓘` で添字づける（`ε_μ = 1 ⟺ μ ∈ T`）�
 その可換性は人手証明 Step 0 の末尾（`R_μ^{(e)}` と `R_ν^{(e')}` は可換）である。
 -/
 import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionNumberOperator
-import Ising2D.MathematicalTools.SubspacesBasesAndDimension.DimensionAgreesWithFinrank
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsCyclic
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfSumOverBinaryWords
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithDifference
@@ -687,26 +686,12 @@ theorem trace_Qproj (T : Finset F.Idx) :
 
 /-- **原文 (4) 後半**: `dim_ℂ (im Q_ε) = 2^{M-m}`（冪等性と `trace_of_idempotent` より）。 -/
 theorem finrank_range_Qproj (T : Finset F.Idx) :
-    ((Module.finrank ℂ (LinearMap.range (Matrix.toLin' (F.Qproj T))) : ℕ) : ℂ)
-      = ((2 ^ (M - F.I.card) : ℕ) : ℂ) := by
-  -- `def_dimension` の次元 `matDim` と mathlib の `Module.finrank` の一致（`matDim_eq_finrank` と、列の行列を数ベクトルへ移す線型同型）
-  have hdim : Module.finrank ℂ (LinearMap.range (Matrix.toLin' (F.Qproj T)))
-      = matDim {y : Matrix (Conf M) (Fin 1) ℂ | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
-          (image_of_matrix_is_subspace (F.Qproj T)) := by
-    rw [matDim_eq_finrank]
-    let e : Matrix (Conf M) (Fin 1) ℂ ≃ₗ[ℂ] (Conf M → ℂ) :=
-      LinearEquiv.piCongrRight fun _ => LinearEquiv.funUnique (Fin 1) ℂ ℂ
-    have hmap : (image_of_matrix_is_subspace (F.Qproj T)).toSubmodule.map
-        (e : Matrix (Conf M) (Fin 1) ℂ →ₗ[ℂ] (Conf M → ℂ)) = LinearMap.range (Matrix.toLin' (F.Qproj T)) := by
-      ext y
-      rw [Submodule.mem_map, LinearMap.mem_range]
-      constructor
-      · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
-        exact ⟨fun k => x k 0, funext fun i => rfl⟩
-      · rintro ⟨z, rfl⟩
-        exact ⟨F.Qproj T * Matrix.of (fun k (_ : Fin 1) => z k), ⟨_, rfl⟩, funext fun i => rfl⟩
-    rw [← hmap, (e.submoduleMap _).finrank_eq]
-  rw [hdim, ← trace_of_idempotent _ ((idempotent_sq_eq_mul_self _).trans (F.Qproj_mul_self T)), F.trace_Qproj T]
+    matDim {y : Matrix (Conf M) (Fin 1) ℂ | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
+      (image_of_matrix_is_subspace (F.Qproj T)) = 2 ^ (M - F.I.card) := by
+  have h := trace_of_idempotent (F.Qproj T)
+    ((idempotent_sq_eq_mul_self _).trans (F.Qproj_mul_self T))
+  rw [F.trace_Qproj T] at h
+  exact_mod_cast h.symm
 
 /-! ## 原文 (5): `ℂ^{2^M}` の直和分解 -/
 
