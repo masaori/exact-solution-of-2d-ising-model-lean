@@ -29,6 +29,7 @@ Leibniz 則（`Ising2D/NecSuf/DiffUnderIntegral.lean`）を必要十分版とし
 ここは具体版のみとした。
 -/
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhCoshDerivative
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
@@ -109,8 +110,9 @@ theorem hasDerivAt_Sfun (θ κ : ℝ) :
     HasDerivAt (fun x => Sfun θ x) (Real.sinh κ / 2) κ := by
   have hhalf : HasDerivAt (fun x : ℝ => x / 2) (1 / 2) κ := by
     simpa using (hasDerivAt_id κ).div_const 2
+  -- 微分の公式の合成と `sinh_derivative`: `(sinh(κ/2))' = sinh'(κ/2)·½ = cosh(κ/2)·½`
   have hs : HasDerivAt (fun x : ℝ => Real.sinh (x / 2)) (Real.cosh (κ / 2) * (1 / 2)) κ :=
-    hhalf.sinh
+    HasDerivAt.comp (h₂ := Real.sinh) κ (sinh_derivative (κ / 2)) hhalf
   have hsq : HasDerivAt (fun x : ℝ => Real.sinh (x / 2) ^ 2)
       (2 * Real.sinh (κ / 2) ^ 1 * (Real.cosh (κ / 2) * (1 / 2))) κ := hs.pow 2
   have hval : 2 * Real.sinh (κ / 2) ^ 1 * (Real.cosh (κ / 2) * (1 / 2))
@@ -150,8 +152,11 @@ theorem hasDerivAt_dgammaK {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) :
     HasDerivAt (fun x => dgammaK θ x) (d2gammaK θ κ) κ := by
   have hpos := (show 0 < Real.sinh (gammaK θ κ) by rw [sinh_eq_two_sinh_half_mul_cosh_half, sinh_half_gammaK, cosh_half_gammaK]; exact mul_pos (mul_pos two_pos (Real.sqrt_pos.2 (Sfun_pos_of_ne_zero θ hκ))) (Real.sqrt_pos.2 (by linarith [Sfun_nonneg θ κ])))
   have hden : HasDerivAt (fun x => Real.sinh (gammaK θ x))
-      (Real.cosh (gammaK θ κ) * dgammaK θ κ) κ := (hasDerivAt_gammaK θ hκ).sinh
-  have h := (Real.hasDerivAt_sinh κ).div hden (ne_of_gt hpos)
+      (Real.cosh (gammaK θ κ) * dgammaK θ κ) κ :=
+    -- 微分の公式の合成と `sinh_derivative`: `(sinh γ)' = sinh'(γ)·∂γ/∂κ = cosh γ·∂γ/∂κ`
+    HasDerivAt.comp (h₂ := Real.sinh) κ (sinh_derivative (gammaK θ κ)) (hasDerivAt_gammaK θ hκ)
+  -- 微分の公式の商と `sinh_derivative`（`(sinh κ)' = cosh κ`）
+  have h := (sinh_derivative κ).div hden (ne_of_gt hpos)
   have hval : (Real.cosh κ * Real.sinh (gammaK θ κ)
       - Real.sinh κ * (Real.cosh (gammaK θ κ) * dgammaK θ κ))
       / Real.sinh (gammaK θ κ) ^ 2 = d2gammaK θ κ := by

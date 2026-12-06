@@ -56,7 +56,12 @@ theorem rayleighSup_le_two_mul_LambdaM (P : IsingParam)
       ≤ 2 * evenSectorRayleighSup B.W (epsilonR M) :=
         onsager_step3_c_le_two_c_plus B.hWsymm hpos hcomm
     _ = 2 * LambdaM P (1 / 2) M := by
-        rw [B.c_plus_equals_lamMax htr, lamMax_eq_LambdaM P hC hgam]
+        rw [B.c_plus_equals_lamMax (fun _ => F.epsilon_mulVec_of_mem_range_univ
+          (D.eta_univ_eq_one_iff_trace_pos.mpr ⟨F.checkH * D.traceFactor,
+            by rw [D.trace_epsilon_mul_V_eq_ofReal, Complex.ofReal_re] at htr; exact htr,
+            D.trace_epsilon_mul_V_eq_ofReal⟩)
+          (F.Qproj_mul_self Finset.univ) rfl),
+          lamMax_eq_LambdaM P hC hgam]
 
 /-- 人手 `c_between_Lambda_half_and_twice_Lambda_half`（Step 1・Step 2 を合わせた挟み撃ち）を任意の橋渡しの `W` について述べたもの:
 `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M`。Step 2 は記録の特殊化 `onsager_step3_c_le_two_c_plus` を通す（形式化の記録）。
@@ -69,7 +74,14 @@ theorem rayleighSup_sandwich_LambdaM (P : IsingParam)
     (hgam : ∑ μ : Fin M, D.gam μ
       = ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint (1 / 2) M μ)) :
     LambdaM P (1 / 2) M ≤ rayleighSup B.W ∧ rayleighSup B.W ≤ 2 * LambdaM P (1 / 2) M :=
-  ⟨B.LambdaM_le_rayleighSup P htr hC hgam, B.rayleighSup_le_two_mul_LambdaM P htr hpos hcomm hC hgam⟩
+  ⟨B.LambdaM_le_rayleighSup P (by
+      rw [B.c_plus_equals_lamMax (fun _ => F.epsilon_mulVec_of_mem_range_univ
+          (D.eta_univ_eq_one_iff_trace_pos.mpr ⟨F.checkH * D.traceFactor,
+            by rw [D.trace_epsilon_mul_V_eq_ofReal, Complex.ofReal_re] at htr; exact htr,
+            D.trace_epsilon_mul_V_eq_ofReal⟩)
+          (F.Qproj_mul_self Finset.univ) rfl),
+        lamMax_eq_LambdaM P hC hgam]),
+    B.rayleighSup_le_two_mul_LambdaM P htr hpos hcomm hC hgam⟩
 
 end EvenSectorBridge
 

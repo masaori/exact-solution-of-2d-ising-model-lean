@@ -10,9 +10,13 @@
 
 ## 人手の Step との対応
 
-* Step 1（`ε` と `Z_m`, `Y_m` の反交換）→ `Ising2D.epsilon_anticomm_Z` / `epsilon_anticomm_Y`
-  （`PartitionFunction/ProjectionAndJordanWigner/ClaimEpsilonCommutes.lean`）。
-* Step 2 の `V_1 = exp(G)` → `Ising2D.V1_in_Z_Y_epsilon`（`PartitionFunction/ProjectionAndJordanWigner/ClaimV1InZYEpsilon.lean`）。
+* 記号の固定の `V_1 = exp(G)` → `Ising2D.V1_in_Z_Y_epsilon`（`PartitionFunction/ProjectionAndJordanWigner/ClaimV1InZYEpsilon.lean`）。
+* Step 1（`ε` と `Z_m`, `Y_m` の反交換）→ 下の `V1_restriction_epsilon_anticomm_Z` / `V1_restriction_epsilon_anticomm_Y`
+  （`tensor_anticommutation_from_single_site` の具体版 `Ising2D.siteProd_anticomm_of_single_site` を `X = ε`, `Y = Z_m`（`Y_m`）に）。
+  `ε` のクロネッカー積の表示は `V1_in_Z_Y_epsilon` の証明 Step 1 と同じ有限帰納法 `epsilon_eq_siteProd_pauliX_by_induction`、
+  `Z_m`, `Y_m` のクロネッカー積の表示は Lean の `Z`, `Y` の定義そのものである。
+* Step 2（`ε` と `Y_aZ_b`, `εW`, `G`, `G^{(+)}` の可換性）→ `V1_restriction_epsilon_commute_H1JordanWigner` と、
+  `V1fixed_generator_mulVec_mem_sector` の証明の中の `G^{(+)}` の段（`Y_aZ_b` との可換性は `commute_of_two_anticomm`）。
 * Step 3〜6 → 下の `mulVec_mem_sector_of_commute_epsilon` から `V1_mulVec_eq_V1pm` まで。
 
 Step 3〜6 の補題は、`ε` の固有値 `η` と境界項の係数 `ηsign` を引数にもつ一般形で書いてある
@@ -38,6 +42,52 @@ variable {M : ℕ}
 以下は人手本文 `V1_restriction_to_eigenspaces` の Step 3--6 を、同じ順序で
 固有ベクトルへの行列作用として具体化する。冪の一致を射影子の一般定理へ委ねない。 -/
 
+/-- 人手本文 Step 1: `ε Z_m = -Z_m ε`。`tensor_anticommutation_from_single_site` を `X = ε = σ^x⊠⋯⊠σ^x`,
+`Y = Z_m = σ^x⊠⋯⊠σ^x⊠σ^z⊠I⊠⋯⊠I` に当てる。 -/
+theorem V1_restriction_epsilon_anticomm_Z (m : Fin M) : epsilon M * Z m = -(Z m * epsilon M) := by
+  -- 第 `m` 因子の組 `(σ^x, σ^z)`: `pauli_matrix_products` の `σ^zσ^x = -σ^xσ^z` より反可換
+  have hj : jwFamily m pauliZ m * pauliX = -(pauliX * jwFamily m pauliZ m) := by
+    rw [jwFamily_self, pauliZ_mul_pauliX]
+  -- 第 `k` 因子（`k ≠ m`）の組: `k < m` なら `(σ^x, σ^x)`、`k > m` なら `(σ^x, I)` で可換
+  have hcomm : ∀ i, i ≠ m → jwFamily m pauliZ i * pauliX = pauliX * jwFamily m pauliZ i := by
+    intro i hi
+    rcases Nat.lt_or_gt_of_ne (fun hv => hi (Fin.ext hv)) with h | h
+    · rw [jwFamily_of_lt h]                                    -- `σ^xσ^x = σ^xσ^x`
+    · rw [jwFamily_of_gt h, Matrix.one_mul, Matrix.mul_one]    -- `Iσ^x = σ^xI`
+  have h := siteProd_anticomm_of_single_site (fun _ => pauliX) (jwFamily m pauliZ) m hj hcomm
+                                                               -- `tensor_anticommutation_from_single_site`
+  rw [epsilon_eq_siteProd_pauliX_by_induction, Z]              -- `ε`, `Z_m` のクロネッカー積の表示
+  linear_combination (norm := module) h                        -- `[ε, Z_m]_+ = 0` すなわち `εZ_m = -Z_mε`
+
+/-- 人手本文 Step 1: `ε Y_m = -Y_m ε`（第 `m` 因子の組が `(σ^x, σ^y)` で、`pauli_matrix_products` の `σ^yσ^x = -σ^xσ^y`）。 -/
+theorem V1_restriction_epsilon_anticomm_Y (m : Fin M) : epsilon M * Y m = -(Y m * epsilon M) := by
+  have hj : jwFamily m pauliY m * pauliX = -(pauliX * jwFamily m pauliY m) := by
+    rw [jwFamily_self, pauliY_mul_pauliX]
+  have hcomm : ∀ i, i ≠ m → jwFamily m pauliY i * pauliX = pauliX * jwFamily m pauliY i := by
+    intro i hi
+    rcases Nat.lt_or_gt_of_ne (fun hv => hi (Fin.ext hv)) with h | h
+    · rw [jwFamily_of_lt h]                                    -- `σ^xσ^x = σ^xσ^x`
+    · rw [jwFamily_of_gt h, Matrix.one_mul, Matrix.mul_one]    -- `Iσ^x = σ^xI`
+  have h := siteProd_anticomm_of_single_site (fun _ => pauliX) (jwFamily m pauliY) m hj hcomm
+                                                               -- `tensor_anticommutation_from_single_site`
+  rw [epsilon_eq_siteProd_pauliX_by_induction, Y]              -- `ε`, `Y_m` のクロネッカー積の表示
+  linear_combination (norm := module) h
+
+/-- 人手本文 Step 2: `ε` は各 `Y_mZ_{m+1}`、`εW` と可換なので、`G` の括弧の中の `Σ Y_mZ_{m+1} − εW`
+（Lean の `H1JordanWigner`）とも可換。 -/
+theorem V1_restriction_epsilon_commute_H1JordanWigner : Commute (epsilon M) (H1JordanWigner M) := by
+  rw [H1JordanWigner]
+  refine Commute.sum_right _ _ _ fun m _ => ?_
+  -- `ε(Y_aZ_b) = (Y_aZ_b)ε`（Step 1 を 2 回）
+  have hYZ : Commute (epsilon M) (Y m * Z (nextSite m)) :=
+    commute_of_two_anticomm (V1_restriction_epsilon_anticomm_Y m)
+      (V1_restriction_epsilon_anticomm_Z (nextSite m))
+  split_ifs
+  · -- `ε(εW) = ε(Wε) = (εW)ε`
+    rw [mul_assoc]
+    exact ((Commute.refl (epsilon M)).mul_right hYZ).neg_right
+  · exact hYZ
+
 /-- 人手本文 Step 3: `εA=Aε` なら、`A` は `η`-固有空間を保つ。 -/
 theorem mulVec_mem_sector_of_commute_epsilon {A : TensorPow M} {η : ℂ}
     (hA : Commute (epsilon M) A) {f : Conf M → ℂ}
@@ -56,24 +106,17 @@ theorem Y_mul_Z_next_mulVec_mem_sector (m : Fin M) {η : ℂ} {f : Conf M → �
     epsilon M *ᵥ ((Y m * Z (nextSite m)) *ᵥ f)
       = η • ((Y m * Z (nextSite m)) *ᵥ f) := by
   exact mulVec_mem_sector_of_commute_epsilon
-    (commute_of_two_anticomm (epsilon_anticomm_Y m) (epsilon_anticomm_Z (nextSite m))) hf
+    (commute_of_two_anticomm (V1_restriction_epsilon_anticomm_Y m)
+      (V1_restriction_epsilon_anticomm_Z (nextSite m))) hf
 
 /-- 人手本文 Step 3 の `G`: Jordan--Wigner 生成子は `η`-固有空間を保つ。 -/
-theorem V1JordanWigner_generator_mulVec_mem_sector {K1 η : ℂ} (hM : 2 ≤ M)
+theorem V1JordanWigner_generator_mulVec_mem_sector {K1 η : ℂ} (_hM : 2 ≤ M)
     {f : Conf M → ℂ} (hf : epsilon M *ᵥ f = η • f) :
     epsilon M *ᵥ (((Complex.I * K1) • H1JordanWigner M) *ᵥ f)
-      = η • (((Complex.I * K1) • H1JordanWigner M) *ᵥ f) := by
-  have hgenerator :
-      (Complex.I * K1) • H1JordanWigner M
-        = K1 • (∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) := by
-    rw [sum_sigmaZ_sigmaZ_eq_jordanWigner hM, smul_smul]
-    change (Complex.I * K1) • H1JordanWigner M =
-      (K1 * Complex.I) • H1JordanWigner M
-    rw [mul_comm Complex.I K1]
-  apply mulVec_mem_sector_of_commute_epsilon
-  rw [hgenerator]
-  exact (epsilon_commute_sum_sigmaZ_sigmaZ M).smul_right K1
-  exact hf
+      = η • (((Complex.I * K1) • H1JordanWigner M) *ᵥ f) :=
+  -- Step 2 の `εG = Gε`（`ε` と可換な元のスカラー倍）
+  mulVec_mem_sector_of_commute_epsilon
+    (V1_restriction_epsilon_commute_H1JordanWigner.smul_right (Complex.I * K1)) hf
 
 /-- 人手本文 Step 3 の `G^{(+)}`（境界符号を一般の `ηsign` にした形）: 境界符号を固定した生成子も
 `η`-固有空間を保つ。 -/
@@ -81,8 +124,13 @@ theorem V1fixed_generator_mulVec_mem_sector {K1 ηsign η : ℂ}
     {f : Conf M → ℂ} (hf : epsilon M *ᵥ f = η • f) :
     epsilon M *ᵥ (((Complex.I * K1) • H1 M ηsign) *ᵥ f)
       = η • (((Complex.I * K1) • H1 M ηsign) *ᵥ f) := by
-  exact mulVec_mem_sector_of_commute_epsilon
-    ((epsilon_commute_H1 ηsign).smul_right (Complex.I * K1)) hf
+  -- Step 2: `ε` は `G^{(+)}` の括弧の中（境界符号を一般の `ηsign` にした `Σ lastSign ηsign m • Y_mZ_{m+1}`）とも可換
+  have hH1 : Commute (epsilon M) (H1 M ηsign) := by
+    rw [H1]
+    refine Commute.sum_right _ _ _ fun m _ => ?_
+    exact (commute_of_two_anticomm (V1_restriction_epsilon_anticomm_Y m)
+      (V1_restriction_epsilon_anticomm_Z (nextSite m))).smul_right _
+  exact mulVec_mem_sector_of_commute_epsilon (hH1.smul_right (Complex.I * K1)) hf
 
 /-- 人手本文 Step 4: 固有ベクトル上では Jordan--Wigner 生成子の境界行列 `ε` を
 固有値 `η` へ置き換えられる。 -/

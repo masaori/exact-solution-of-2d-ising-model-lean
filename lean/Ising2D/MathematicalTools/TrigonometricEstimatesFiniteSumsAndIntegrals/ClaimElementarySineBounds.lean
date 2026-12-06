@@ -31,15 +31,38 @@ open Real
 /-- 原文の `c_0 := 1 - π²/24`。 -/
 noncomputable def c0 : ℝ := 1 - Real.pi ^ 2 / 24
 
-/-- 原文の数値評価 `0.5887 ≤ c_0 ≤ 0.5888`。 -/
+/-- **人手 `pi_squared_numerical_bounds`**: `9.8696 ≤ π² ≤ 9.8697`。
+人手が `remark_real_analysis_facts_R3_R4` から持ち込む円周率の数値の評価 `3.141592 ≤ π ≤ 3.141593` は
+mathlib の `Real.pi_gt_d6`・`Real.pi_lt_d6` で、`pi_is_positive` の `π > 0` は `Real.pi_pos` で引く。
+二つの `calc` は人手の二本の鎖と 1 対 1 である（下界の鎖は右から左へ読む）。 -/
+theorem pi_squared_numerical_bounds : (9.8696 : ℝ) ≤ Real.pi ^ 2 ∧ Real.pi ^ 2 ≤ 9.8697 := by
+  have hl : (3.141592 : ℝ) ≤ Real.pi := Real.pi_gt_d6.le
+  have hu : Real.pi ≤ 3.141593 := Real.pi_lt_d6.le
+  have hpos : 0 < Real.pi := Real.pi_pos                       -- `pi_is_positive`
+  constructor
+  · calc (9.8696 : ℝ)
+        ≤ 3.141592 * 3.141592 := by norm_num                     -- `ℚ` の積と大小比較
+      _ ≤ 3.141592 * Real.pi := mul_le_mul_of_nonneg_left hl (by norm_num)
+                                                                  -- `3.141592 ≤ π` の両辺に `3.141592 > 0` を掛ける
+      _ ≤ Real.pi * Real.pi := mul_le_mul_of_nonneg_right hl hpos.le
+                                                                  -- `3.141592 ≤ π` の両辺に `π > 0` を掛ける
+      _ = Real.pi ^ 2 := (sq _).symm
+  · calc Real.pi ^ 2
+        = Real.pi * Real.pi := sq _
+      _ ≤ 3.141593 * Real.pi := mul_le_mul_of_nonneg_right hu hpos.le
+                                                                  -- `π ≤ 3.141593` の両辺に `π > 0` を掛ける
+      _ ≤ 3.141593 * 3.141593 := mul_le_mul_of_nonneg_left hu (by norm_num)
+                                                                  -- `π ≤ 3.141593` の両辺に `3.141593 > 0` を掛ける
+      _ ≤ 9.8697 := by norm_num                                   -- `ℚ` の積と大小比較
+
+/-- **人手 `sine_bound_constant_numerical_bounds`**: `0.5887 ≤ c_0 ≤ 0.5888`。
+人手は `pi_squared_numerical_bounds` の `9.8696 ≤ π² ≤ 9.8697` を `24` で割り、`−1` を掛け、`1` を足して
+`c_0 = 1 − π²/24` を挟む。その `ℚ` の四則と大小比較を `linarith` で受ける。 -/
 theorem c0_bounds : (0.5887 : ℝ) ≤ c0 ∧ c0 ≤ 0.5888 := by
-  have h1 := Real.pi_gt_d6
-  have h2 := Real.pi_lt_d6
-  constructor <;> · simp only [c0]; nlinarith [h1, h2, Real.pi_pos]
+  have hπ := pi_squared_numerical_bounds
+  constructor <;> · simp only [c0]; linarith [hπ.1, hπ.2]
 
 theorem c0_pos : 0 < c0 := by have := c0_bounds; linarith [this.1]
-
-theorem c0_le_one : c0 ≤ 1 := by have := c0_bounds; linarith [this.2]
 
 /-- **人手証明 `elementary_sine_bounds`**: `θ/2 - sin(θ/2) ≤ θ³/48`（`0 ≤ θ ≤ π`）。 -/
 theorem elementary_sine_bounds_cube {θ : ℝ} (h0 : 0 ≤ θ) (_hπ : θ ≤ Real.pi) :

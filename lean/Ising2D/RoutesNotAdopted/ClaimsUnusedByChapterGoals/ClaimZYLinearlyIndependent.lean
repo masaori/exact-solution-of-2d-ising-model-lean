@@ -55,7 +55,7 @@ Lean は `kronecker_family_of_independent_family_is_independent` と同じく多
 | Step 1 の番号付け `e_1, e_2, e_3, e_4 := I, σ^x, σ^y, σ^z` | `pauliFamily`（`ClaimZYGenerateAlgebra.lean`。Lean の添字は `0, …, 3`） |
 | Step 2 の `F_q := e_{π(q)_1} ⊠ ⋯ ⊠ e_{π(q)_M}` | `pauliKroneckerFamily` |
 | Step 2 の `((c_1I+c_2σ^x)+c_3σ^y)+c_4σ^z = ⋯ = O` の 6 行の鎖 | 最後の行（仮定）を除く 5 行は `pauliComb_eq_sum_pauliFamily`、最後の行は `pauliFamily_sum_eq_zero_coeffs` の `.trans h` |
-| Step 2 の「Step 1 の線型独立性より `c_1 = ⋯ = c_4 = 0_ℂ`」 | `pauliFamily_sum_eq_zero_coeffs`（`pauliFamily_linearIndependent` は同じ線型独立性を mathlib の `LinearIndependent` の形で述べた系） |
+| Step 2 の「Step 1 の線型独立性より `c_1 = ⋯ = c_4 = 0_ℂ`」 | `pauliFamily_sum_eq_zero_coeffs`（同じ線型独立性を mathlib の `LinearIndependent` の形で述べた系 `pauliFamily_linearIndependent` は、導出のファイル `ClaimZYLinearlyIndependentFromNecSuf.lean` に置く） |
 | Step 2 の「`kronecker_family_of_independent_family_is_independent` より族 `(F_q)` は線型独立」 | `pauliKroneckerFamily_independent` |
 | Step 6 のクロネッカーのデルタ `δ_{qq'}`（`def_kronecker_delta` の `n → N`） | `multiIndexDelta`（添字は多重添字。値は `multiIndexDelta_self`・`multiIndexDelta_of_ne`） |
 | Step 6 の係数の族 `d_q := Σ_m α_mδ_{q q_Z(m)} + Σ_m β_mδ_{q q_Y(m)}` | `zyStep6Coeff` |
@@ -462,11 +462,6 @@ theorem pauliFamily_sum_eq_zero_coeffs (c : Fin 4 → ℂ) (h : ∑ a, c a • p
   · exact h1
   · exact h2
   · exact h3
-
-/-- `pauliFamily_sum_eq_zero_coeffs` を mathlib の `LinearIndependent` の形で述べたもの。 -/
-theorem pauliFamily_linearIndependent : LinearIndependent ℂ pauliFamily := by
-  rw [Fintype.linearIndependent_iff]
-  exact pauliFamily_sum_eq_zero_coeffs
 
 /-- 人手 Step 2 の結論: `e_1, …, e_4` は `kronecker_family_of_independent_family_is_independent` の仮定を満たし
 （`b_a → e_a`）、族 `(F_q)` は線型独立である。すなわち `Σ_q d_qF_q = O` ならばすべての `q` について `d_q = 0_ℂ`。 -/

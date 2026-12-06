@@ -8,8 +8,7 @@
 対応する人手証明:
 `parts/002_線型空間の一般論/000_theorem_テンソル積の基底は基底のテンソル積.typ` (`<tensor_basis>`)
 
-具体版（人手証明と 1 対 1 に対応する主張）は `Ising2D/Representation.lean` の
-`Ising2D.matrixUnitBasis`、特殊化による導出は
+mathlib の `Matrix.stdBasis` で述べた `Ising2D.matrixUnitBasis`（本文の `tensor_basis` の具体版ではない）と、特殊化による導出は
 `Ising2D/MathematicalTools/KroneckerProductAndMultiFactorBasis/TheoremTensorBasisFromNecSuf.lean`。
 
 ## この主張が本文で使われる形

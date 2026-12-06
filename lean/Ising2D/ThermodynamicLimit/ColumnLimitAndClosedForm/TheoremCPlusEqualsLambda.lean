@@ -49,13 +49,6 @@ variable {M : ℕ}
 /-! 実ベクトルの複素化 `cvec` は人手 `def_real_vector_inclusion` の `ι^n_{ℝ→ℂ}`
 （`MathematicalTools/KroneckerProductAndMultiFactorBasis/ClaimRealVectorInclusion.lean`）。 -/
 
-theorem cvec_ne_zero {n : Type*} {x : n → ℝ} (hx : x ≠ 0) : cvec x ≠ 0 := by
-  intro h
-  apply hx
-  funext k
-  have := congrFun h k
-  simpa [cvec] using this
-
 theorem star_cvec {n : Type*} (x : n → ℝ) : star (cvec x) = cvec x := by
   funext k
   simp [cvec, Complex.star_def]
@@ -72,10 +65,6 @@ theorem cvec_dotProduct {n : Type*} [Fintype n] (x y : n → ℝ) :
   simp only [dotProduct, cvec]
   rw [Complex.ofReal_sum]
   exact Finset.sum_congr rfl fun j _ => (Complex.ofReal_mul _ _).symm
-
-theorem cvec_smul {n : Type*} (c : ℝ) (x : n → ℝ) : cvec (c • x) = (c : ℂ) • cvec x := by
-  funext k
-  simp [cvec]
 
 /-- `x^* x = ‖x‖²`（複素ベクトル）。 -/
 theorem star_dotProduct_self {n : Type*} [Fintype n] (v : n → ℂ) :
@@ -181,9 +170,6 @@ theorem quad_le_lamMax {x : Conf M → ℝ} (hx : epsilonR M *ᵥ x = x) (hn : v
 /-- 複素ベクトルの実部。 -/
 def reVec {n : Type*} (v : n → ℂ) : n → ℝ := fun k => (v k).re
 
-theorem cvec_reVec_add {n : Type*} (v : n → ℂ) (k : n) :
-    (cvec (reVec v) k) = ((v k).re : ℂ) := rfl
-
 /-- 実行列の固有ベクトルの実部も固有ベクトル（固有値が実のとき）。 -/
 theorem reVec_eigen {n : Type*} [Fintype n] {A : Matrix n n ℝ} {v : n → ℂ} {lam : ℝ}
     (h : (A.map (fun r : ℝ => (r : ℂ))) *ᵥ v = (lam : ℂ) • v) :
@@ -197,8 +183,12 @@ theorem reVec_eigen {n : Type*} [Fintype n] {A : Matrix n n ℝ} {v : n → ℂ}
     Complex.ofReal_im, zero_mul, sub_zero, Complex.re_sum] at this
   simpa [Matrix.mulVec, dotProduct, reVec] using this
 
-/-- **人手証明 Step 2**: `Λ̌_max` の固有ベクトルで実のものが存在し、偶セクターに属する。 -/
-theorem exists_real_max_eigenvector (htr : 0 < ((epsilon M * D.V).trace).re) :
+/-- **人手証明 Step 2**: `Λ̌_max` の固有ベクトルで実のものが存在し、偶セクターに属する。
+仮定 `heven` は人手の Step 2 が引く `max_eigenvector_in_even_sector` (4) の `ε(Q̌_{(1,…,1)}x) = Q̌_{(1,…,1)}x`
+（`im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`）である。 -/
+theorem exists_real_max_eigenvector
+    (heven : ∀ x : Conf M → ℂ,
+      epsilon M *ᵥ (F.Qproj (Finset.univ : Finset (Fin M)) *ᵥ x) = F.Qproj Finset.univ *ᵥ x) :
     ∃ y : Conf M → ℝ, y ≠ 0 ∧ B.Vr *ᵥ y = D.lamMax • y ∧ epsilonR M *ᵥ y = y := by
   obtain ⟨q, hq0, hqfix, _⟩ := F.exists_Qproj_generator (Finset.univ : Finset (Fin M))
   -- `V^{(+)} q = Λ̌_max q`
@@ -215,7 +205,10 @@ theorem exists_real_max_eigenvector (htr : 0 < ((epsilon M * D.V).trace).re) :
   -- `ε (c q) = c q`
   have hεq : ∀ c : ℂ, epsilon M *ᵥ (c • q) = c • q := by
     intro c
-    rw [Matrix.mulVec_smul, D.mem_evenSector_of_mem_range_univ htr hqfix.symm]
+    have hq : epsilon M *ᵥ q = q := by
+      have h := heven q
+      rwa [hqfix] at h                -- `max_eigenvector_in_even_sector` (4) を `x → q` で（`Q̌_{(1,…,1)}q = q`）
+    rw [Matrix.mulVec_smul, hq]
   -- 実部を取る
   have hmain : ∀ c : ℂ, reVec (c • q) ≠ 0 →
       ∃ y : Conf M → ℝ, y ≠ 0 ∧ B.Vr *ᵥ y = D.lamMax • y ∧ epsilonR M *ᵥ y = y := by
@@ -254,9 +247,11 @@ theorem exists_real_max_eigenvector (htr : 0 < ((epsilon M * D.V).trace).re) :
 /-- **任意の橋渡し `B`・固有値の構造体 `D` についての一般形**（人手証明 `c_plus_equals_Lambda_half_integer`。本文の `W` の版は `c_plus_eq_LambdaM_half_physical`）: `c_+(M) = Λ̌_max`。
 
 さらに上限は達成される（`x_0` が最大値を与える）。 -/
-theorem c_plus_equals_lamMax (htr : 0 < ((epsilon M * D.V).trace).re) :
+theorem c_plus_equals_lamMax
+    (heven : ∀ x : Conf M → ℂ,
+      epsilon M *ᵥ (F.Qproj (Finset.univ : Finset (Fin M)) *ᵥ x) = F.Qproj Finset.univ *ᵥ x) :
     evenSectorRayleighSup B.W (epsilonR M) = D.lamMax := by
-  obtain ⟨y, hy0, hyeig, hyeps⟩ := B.exists_real_max_eigenvector htr
+  obtain ⟨y, hy0, hyeig, hyeps⟩ := B.exists_real_max_eigenvector heven
   -- `x_0 = y / ‖y‖`
   have ha : 0 < vecNormSq y := vecNormSq_pos hy0
   set a := vecNormSq y with hadef
@@ -281,10 +276,12 @@ theorem c_plus_equals_lamMax (htr : 0 < ((epsilon M * D.V).trace).re) :
     exact le_evenSectorRayleighSup hsec (vecNorm_eq_one_of_vecNormSq_eq_one hunit)
 
 /-- 上限が偶セクターの実単位ベクトルで**達成される**こと（人手証明の最後の一文）。 -/
-theorem exists_maximizer (htr : 0 < ((epsilon M * D.V).trace).re) :
+theorem exists_maximizer
+    (heven : ∀ x : Conf M → ℂ,
+      epsilon M *ᵥ (F.Qproj (Finset.univ : Finset (Fin M)) *ᵥ x) = F.Qproj Finset.univ *ᵥ x) :
     ∃ x0 : Conf M → ℝ, epsilonR M *ᵥ x0 = x0 ∧ vecNormSq x0 = 1 ∧
       x0 ⬝ᵥ B.W *ᵥ x0 = evenSectorRayleighSup B.W (epsilonR M) := by
-  obtain ⟨y, hy0, hyeig, hyeps⟩ := B.exists_real_max_eigenvector htr
+  obtain ⟨y, hy0, hyeig, hyeps⟩ := B.exists_real_max_eigenvector heven
   have ha : 0 < vecNormSq y := vecNormSq_pos hy0
   set a := vecNormSq y with hadef
   set c : ℝ := (Real.sqrt a)⁻¹ with hcdef
@@ -293,7 +290,7 @@ theorem exists_maximizer (htr : 0 < ((epsilon M * D.V).trace).re) :
   have hunit : vecNormSq (c • y) = 1 := by
     rw [vecNormSq_smul, ← hadef, hc2, inv_mul_cancel₀ (ne_of_gt ha)]
   refine ⟨c • y, by rw [Matrix.mulVec_smul, hyeps], hunit, ?_⟩
-  rw [B.c_plus_equals_lamMax htr, quad_smul, B.hWV y hyeps, hyeig, dotProduct_smul, smul_eq_mul,
+  rw [B.c_plus_equals_lamMax heven, quad_smul, B.hWV y hyeps, hyeig, dotProduct_smul, smul_eq_mul,
     hc2, show y ⬝ᵥ y = a from rfl]
   field_simp
 

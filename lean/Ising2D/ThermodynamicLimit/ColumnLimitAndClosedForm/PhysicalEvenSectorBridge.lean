@@ -60,9 +60,4 @@ noncomputable def physicalEvenSectorBridge (P : IsingParam) (hM2 : 2 ≤ M) (hM 
   hVr := vPlusDataOf_V_eq_map P hM P.c2_mul_s2star_eq_c2star
   hWV := hWV_physical P hM2
 
-/-- 橋渡しの `W` は具体的な `W = V_1^{1/2} V_2 V_1^{1/2}` である（定義）。 -/
-theorem physicalEvenSectorBridge_W (P : IsingParam) (hM2 : 2 ≤ M) (hM : M ≠ 0) :
-    (physicalEvenSectorBridge P hM2 hM).W = physicalSymTransferR M P.K1 P.K2 :=
-  rfl
-
 end Ising2D

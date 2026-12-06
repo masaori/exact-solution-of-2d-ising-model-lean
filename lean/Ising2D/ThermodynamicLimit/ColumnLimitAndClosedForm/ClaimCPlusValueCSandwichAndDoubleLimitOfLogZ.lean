@@ -39,16 +39,6 @@ namespace Ising2D
 open Filter
 open scoped Topology
 
-/-- **人手 `c_plus_equals_Lambda_half_integer`**（`c_plus_value_c_sandwich_and_double_limit_of_log_Z` の (1) が引く）:
-`c_+(M_col) = Λ^{(1/2)}_{M_col}`。仮定は `M_col ≥ 2` だけ。 -/
-theorem c_plus_eq_LambdaM_half_physical (P : IsingParam) {M : ℕ} (hM2 : 2 ≤ M) :
-    evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M) = LambdaM P (1 / 2) M :=
-  have hM : M ≠ 0 := by omega
-  calc evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M)
-      = (vPlusDataOf P hM P.c2_mul_s2star_eq_c2star).lamMax :=
-        (physicalEvenSectorBridge P hM2 hM).c_plus_equals_lamMax (trace_epsilon_vPlusDataOf_pos P hM2 hM)
-    _ = LambdaM P (1 / 2) M := EvenSectorBridge.lamMax_eq_LambdaM P rfl (sum_checkGam P M)
-
 /-- **人手 `c_plus_value_c_sandwich_and_double_limit_of_log_Z`**:
 (1) `c_+(M_col) = Λ^{(1/2)}_{M_col}`、(2) `Λ^{(1/2)}_{M_col} ≤ c(M_col) ≤ 2Λ^{(1/2)}_{M_col}`、
 (3) `(1/(M_col N_row)) log Z` の 2 重極限が Onsager の表式に等しい。 -/

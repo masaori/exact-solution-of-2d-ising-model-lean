@@ -36,6 +36,7 @@
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.CheckFermiInput
+import Ising2D.MathematicalTools.SubspacesBasesAndDimension.DimensionAgreesWithFinrank
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatColumnwise
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
@@ -96,8 +97,26 @@ theorem Qproj_mulVec_of_mem_range {T : Finset (Fin M)} {w : Conf M → ℂ}
 `tr(Q̌_ε) = 1` と冪等性から `dim im Q̌_ε = 1`。 -/
 theorem finrank_range_Qproj (T : Finset (Fin M)) :
     Module.finrank ℂ (LinearMap.range (Matrix.toLin' (F.Qproj T))) = 1 := by
+  -- `def_dimension` の次元 `matDim` と mathlib の `Module.finrank` の一致（`matDim_eq_finrank` と、列の行列を数ベクトルへ移す線型同型）
+  have hdim : Module.finrank ℂ (LinearMap.range (Matrix.toLin' (F.Qproj T)))
+      = matDim {y : Matrix (Conf M) (Fin 1) ℂ | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
+          (image_of_matrix_is_subspace (F.Qproj T)) := by
+    rw [matDim_eq_finrank]
+    let e : Matrix (Conf M) (Fin 1) ℂ ≃ₗ[ℂ] (Conf M → ℂ) :=
+      LinearEquiv.piCongrRight fun _ => LinearEquiv.funUnique (Fin 1) ℂ ℂ
+    have hmap : (image_of_matrix_is_subspace (F.Qproj T)).toSubmodule.map
+        (e : Matrix (Conf M) (Fin 1) ℂ →ₗ[ℂ] (Conf M → ℂ)) = LinearMap.range (Matrix.toLin' (F.Qproj T)) := by
+      ext y
+      rw [Submodule.mem_map, LinearMap.mem_range]
+      constructor
+      · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
+        exact ⟨fun k => x k 0, funext fun i => rfl⟩
+      · rintro ⟨z, rfl⟩
+        exact ⟨F.Qproj T * Matrix.of (fun k (_ : Fin 1) => z k), ⟨_, rfl⟩, funext fun i => rfl⟩
+    rw [← hmap, (e.submoduleMap _).finrank_eq]
   have h := trace_of_idempotent (F.Qproj T) ((F.Qproj_mul_Qproj).2 T)  -- `check_joint_eigenspace_decomposition` (1) の `Q̌_ε^2 = Q̌_ε`
   rw [F.trace_Qproj T] at h
+  rw [hdim]
   exact_mod_cast h.symm
 
 /-- **原文 (1) の冒頭**: `dim_ℂ im Q̌_ε = 1` なので `im Q̌_ε = ℂq` なる `q ≠ 0` が取れ、`q ∈ im Q̌_ε` なので `q = Q̌_ε x` なる

@@ -48,7 +48,7 @@ mathlib の `Tendsto … atTop (𝓝 a)` と人手の `∀ ε ∃ N_0 ∀ N ≥ 
 ## 他章への依存（仮定として受け取っている部分）
 
 本章の主張は次の入力を、具体的な `Z` と `c(M)` に依らない仮定として受け取る。
-具体的な分配関数と `c(M)` への適用は `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean` で行う:
+具体的な分配関数と `c(M)` への適用（`onsager_limit_in_N_row_physical`）は `ClaimPartitionFunctionSandwichAndLimitInNRow.lean` で行う:
 
 * `def_partition_function_2d_ising`: 分配関数 `Z(K_1,K_2) > 0`
   → 仮定 `h1` から従う（`0 < c^N ≤ Z`）ので明示的な仮定にしていない

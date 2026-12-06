@@ -15,6 +15,7 @@
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimTVPlusEqTCheckVprimeOnCheckZY
 import Ising2D.NecSuf.RowVectorRightInverse
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTgAndTVFromNecSuf
 
 namespace Ising2D
 
@@ -31,13 +32,14 @@ theorem checkZY_row_eq_rowMul_checkPmat_inv_of_necSuf (P : IsingParam) (hM : M �
 
 /-- **`eq_on_checkZY_of_eq_on_checkPsi` を `NecSuf.linear_eq_on_of_rowMul2_eq` の特殊化として導いたもの**。 -/
 theorem eq_on_checkZY_of_eq_on_checkPsi_of_necSuf (P : IsingParam) (hM : M ≠ 0) (μ : ℤ)
-    {T₁ T₂ : TensorPow M →ₗ[ℂ] TensorPow M}
+    {T₁ T₂ : TensorPow M → TensorPow M} (hT₁lin : PreservesLinComb T₁) (hT₂lin : PreservesLinComb T₂)
     (hdag : T₁ (checkPsiDag P.const M μ) = T₂ (checkPsiDag P.const M μ))
     (hpsi : T₁ (checkPsi P.const M μ) = T₂ (checkPsi P.const M μ)) :
     T₁ (checkZ M μ) = T₂ (checkZ M μ) ∧ T₁ (checkY M μ) = T₂ (checkY M μ) := by
   have hdet : IsUnit (checkPmat P.const M μ).det :=
     isUnit_iff_ne_zero.2 (det_checkPmat_ne_zero P hM μ)
-  exact NecSuf.linear_eq_on_of_rowMul2_eq (Matrix.mul_nonsing_inv _ hdet)
+  exact NecSuf.linear_eq_on_of_rowMul2_eq (T₁ := hT₁lin.toLinearMapNecSuf)
+    (T₂ := hT₂lin.toLinearMapNecSuf) (Matrix.mul_nonsing_inv _ hdet)
     (checkPsi_row_eq_rowMul_checkPmat P.const M μ).symm hdag hpsi
 
 end Ising2D

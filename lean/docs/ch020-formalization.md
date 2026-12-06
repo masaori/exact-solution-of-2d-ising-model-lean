@@ -44,17 +44,17 @@
 | `Ising2D.cosh_eq_one_add_two_sinh_half_sq` | **`cosh x = 1 + 2 sinh²(x/2)`**（人手の 5 行と 1 対 1 の `calc`。`cosh_addition_formula` は `cosh_add_formula`、`cosh_sinh_basic_properties` (2) の移項は `cosh_sq_eq_one_add_sinh_sq`） | `cosh_half_angle_formula` |
 | `Ising2D.sinh_eq_two_sinh_half_mul_cosh_half` | **`sinh x = 2 sinh(x/2) cosh(x/2)`**（人手の 4 行と 1 対 1 の `calc`。最後に Lean にだけ乗法の結合律の段がある） | `sinh_double_angle_formula` |
 | `Ising2D.sinh_eq_two_sinh_half_mul_cosh_half_of_necSuf` | 同じ主張を `NecSuf.double_angle_formula'` の特殊化として得る（`ClaimCoshAdditionAndHalfAngleFromNecSuf.lean`） | `sinh_double_angle_formula` |
+| `Ising2D.hasDerivAt_exp_comp_neg` / `sinh_derivative` / `cosh_derivative` | **`sinh' = cosh`**・**`cosh' = sinh`**（人手の 9 行の鎖と 1 対 1 の `have`。`ClaimSinhCoshDerivative.lean`） | `sinh_derivative`・`cosh_derivative` |
 | `Ising2D.real_neg_lt_neg_of_lt` / `sinh_strictly_increasing` | **`x < y ⟹ sinh x < sinh y`**（準備の 2 本の鎖・3 本の含意・`sinh y − sinh x` の 4 行の鎖・最後の含意と 1 対 1。`ClaimSinhStrictlyIncreasing.lean`） | `sinh_strictly_increasing` |
 | `Ising2D.sinh_le_sinh_of_le` | 人手の「`x ≤ y` と `sinh_strictly_increasing`（等号のときは等しい）」の読み方（`ClaimSinhStrictlyIncreasing.lean`） | `sinh_strictly_increasing` |
 | `Ising2D.sinh_eq_mul_one_half` / `sinh_strictly_increasing_of_necSuf` | 同じ主張を `NecSuf.oddPart_strictly_increasing'` の特殊化として得る（`ClaimSinhStrictlyIncreasingFromNecSuf.lean`） | `sinh_strictly_increasing` |
 | `Ising2D.sinh_injective_real` | `sinh` は単射（人手の対偶の 3 行と 1 対 1） | `sinh_is_injective` |
 | `Ising2D.arsinh_eq_log_form` | 原文の `arcsinh y = log(y+√(y²+1))` が mathlib の `Real.arsinh` と一致 | (4) |
-| `Ising2D.sinh_arsinh_eq` / `sinh_eq_iff_eq_arsinh` | `arsinh` の逆関数性 | (4) |
+| `Ising2D.sinh_eq_iff_eq_arsinh` | `arsinh` の逆関数性 | (4) |
 | `Ising2D.hasDerivAt_arsinh_form` | **`arcsinh'(y) = 1/√(1+y²)`** | (4) |
 | `Ising2D.self_le_sinh_of_nonneg` | **`t ≤ sinh t`**（`t ≥ 0`） | (5) 前半 |
 | `Ising2D.sinh_le_mul_cosh_of_nonneg` | **`sinh t ≤ t cosh t`**（`t ≥ 0`。`t = 0` の場合と、`t > 0` の 7 行の鎖と 1 対 1） | `sinh_at_most_argument_times_cosh` |
 | `Ising2D.sinh_le_mul_cosh_of_nonneg_of_necSuf` | 同じ主張を `NecSuf.sinh_le_mul_cosh` の特殊化として得る（`ClaimCoshAdditionAndHalfAngleFromNecSuf.lean`） | `sinh_at_most_argument_times_cosh` |
-| `Ising2D.cosh_addition_and_half_angle_five` | (1)〜(5) をまとめた形 | 主張全体 |
 
 ### `MathematicalTools/RealSquareRootExponentialAndHyperbolicFunctions/ClaimCoshIsEven.lean`（ラベル `cosh_is_even`）
 
@@ -103,7 +103,6 @@
 | `Ising2D.Sparam` / `Sparam_nonneg` / `Sparam_even` | `S(θ) := sinh²(κ/2) + A sin²(θ/2)`、Step 3 の準備 `S ≥ 0`（Step 2 から）、κ についての偶関数性 | `gamma_kappa_identity` |
 | `Ising2D.sinh_half_gammaFn_sq` | **`sinh²(γ(θ)/2) = sinh²(κ/2) + A sin²(θ/2)`** | `gamma_kappa_identity` (2) |
 | `Ising2D.gammaFn_eq_two_arsinh` | **`γ(θ) = 2 arcsinh √S`** | `gamma_kappa_identity` (3) |
-| `Ising2D.sinh_two_mul_sinh_two_Kstar` | `sinh 2K sinh 2K^* = 1`（`K^*` は `def_second_dual_coupling_constant` の `Kstar`。`s2star_eq_inv_s2` から） | `second_dual_coupling_relation`（`isotropic_A_equals_one` の鎖の 3→4 行目が引く） |
 | `Ising2D.isoParam_K2star` | 等方な場合の `K_2^*` は `Kstar K`（定義から `rfl`） | `isotropic_kappa_equals_kappa_of_K` の準備の `K_2^* = K^*` |
 | `Ising2D.critical_point_iff_kappa_zero` | **`sinh 2K_1 sinh 2K_2 = 1 ⟺ K_1 = K_2^* ⟺ κ = 0`** | `critical_point_iff_kappa_zero` |
 | `Ising2D.isoParam` / `AP_isoParam` | 等方な場合 `K_1=K_2=K` と **`A = 1`** | `isotropic_A_equals_one` |
@@ -120,7 +119,7 @@
 | `Ising2D.hasDerivAt_tanh_real` / `hasDerivAt_Kstar` | `(tanh)' = 1/cosh²`、**`dK^*/dK = -1/sinh 2K`**（`K^* = -(1/2) log(tanh K)` を微分） | (1) の証明 |
 | `Ising2D.hasDerivAt_kappaK` / `kappaDeriv` | **`κ'(K) = 2 + 2/sinh 2K`** | (1) |
 | `Ising2D.hasDerivAt_kappaDeriv` / `kappaSecond` | **`κ''(K)`** | (3) |
-| `Ising2D.kappaK_Kc` / `kappaK_eq_zero_iff` | **`κ(K_c) = 0`、`κ(K) = 0 ⟺ K = K_c`**（`critical_point_iff_kappa_zero` の (1) ⟺ (3) と `sinh` の単射性） | (2) |
+| `Ising2D.kappaK_Kc` / `kappaK_eq_zero_iff` | **`κ(K_c) = 0`、`κ(K) = 0 ⟺ K = K_c`**（`isotropic_kappa_equals_kappa_of_K` の `κ = κ(K)`、`critical_point_iff_kappa_zero` の (1) ⟺ (3) と `sinh` の単射性） | (2) |
 | `Ising2D.Dnbhd` / `pos_of_mem_Dnbhd` | 近傍 `D = [K_c-0.1, K_c+0.1]` と、その点が正であること | (4) |
 | `Ising2D.sinh_two_Kc_sub_fifth` / `sinh_two_Kc_sub_fifth_ge` / `two_Kc_sub_fifth_pos` | 端点の式 `sinh(2K_c − 1/5) = cosh(1/5) − √2 sinh(1/5)`、`sinh(2K_c − 1/5) ≥ 0.7313`（原文は `0.7353`）、`2K_c − 1/5 > 0` | (4) |
 | `Ising2D.sinh_two_K_bounds` | `D` 上での `sinh 2K` の上下界 | (4) |
@@ -153,7 +152,8 @@
 
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
-| `Ising2D.c0` / `c0_bounds` / `c0_pos` / `c0_le_one` | **`c_0 := 1 - π²/24`**、`0.5887 ≤ c_0 ≤ 0.5888` | `def_sine_bound_constant`・`sine_bound_constant_numerical_bounds` |
+| `Ising2D.pi_squared_numerical_bounds` | `9.8696 ≤ π² ≤ 9.8697` | `pi_squared_numerical_bounds` |
+| `Ising2D.c0` / `c0_bounds` / `c0_pos` | **`c_0 := 1 - π²/24`**、`0.5887 ≤ c_0 ≤ 0.5888` | `def_sine_bound_constant`・`sine_bound_constant_numerical_bounds` |
 | `Ising2D.elementary_sine_bounds_cube` | **`θ/2 - sin(θ/2) ≤ θ³/48`**（`0 ≤ θ ≤ π`） | `elementary_sine_bounds` |
 | `Ising2D.elementary_sine_bounds_linear` | **`c_0(θ/2) ≤ sin(θ/2) ≤ θ/2`**（`0 ≤ θ ≤ π`） | `sine_half_angle_linear_bounds`（証明は人手の鎖と 1 対 1 でない） |
 
@@ -175,7 +175,7 @@
 
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
-| `Ising2D.Bconst` / `Bconst_le` / `Bconst_nonneg` | **`B := π²/(12c_0(1+c_0))`**、`0 ≤ B ≤ 0.88` | 主張中の `B` |
+| `Ising2D.Bconst` / `Bconst_le` | **`B := π²/(12c_0(1+c_0))`**、`B ≤ 0.88` | `def_sine_integral_constant`・`sine_integral_constant_numerical_bound` |
 | `Ising2D.continuous_sineIntegrand` / `continuous_quadIntegrand` | 被積分関数の連続性 | 積分可能性 |
 | `Ising2D.sine_integral_two_sided` | **`2log(π/δ) ≤ ∫_0^π dθ/√(δ²+sin²(θ/2)) ≤ 2log(π/δ)+2δ²/π²+B`**（人手の準備・各点の大小・下からの評価・差の各点評価・差の積分の評価・上からの評価を証明の中の段で 1 対 1 に書き、必要十分版を使わない） | 主張全体 |
 | `Ising2D.sine_integral_two_sided_of_necSuf`（`ClaimSineIntegralTwoSidedFromNecSuf.lean`） | `sine_integral_two_sided` を各点評価 `NecSuf.inv_sqrt_diff_bound` の `a = 1/2`, `c₀ = c_0`, `C = 1/48`, `w = sin(θ/2)` への特殊化から導出した版 | `sine_integral_two_sided` |

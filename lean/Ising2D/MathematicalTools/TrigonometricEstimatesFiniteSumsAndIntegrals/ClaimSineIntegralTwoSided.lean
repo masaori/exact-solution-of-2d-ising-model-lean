@@ -27,20 +27,14 @@ open Real MeasureTheory intervalIntegral
 /-- 人手 `def_sine_integral_constant` の `B := π²/(12 c_0(1+c_0))`。 -/
 noncomputable def Bconst : ℝ := Real.pi ^ 2 / (12 * c0 * (1 + c0))
 
-/-- 人手 `sine_integral_constant_numerical_bound` の `B ≤ 0.88`。 -/
+/-- **人手 `sine_integral_constant_numerical_bound`**: `B ≤ 0.88`。
+分母の下界は `sine_bound_constant_numerical_bounds`（`c0_bounds`）、分子の上界は `pi_squared_numerical_bounds` から得る。 -/
 theorem Bconst_le : Bconst ≤ 0.88 := by
-  have hc := c0_bounds
-  have hpi := Real.pi_lt_d6
-  have hpi0 := Real.pi_pos
+  have hc := c0_bounds                                    -- `sine_bound_constant_numerical_bounds`
   have hden : (11.22 : ℝ) ≤ 12 * c0 * (1 + c0) := by nlinarith [hc.1, hc.2]
-  have hnum : Real.pi ^ 2 ≤ 9.8697 := by nlinarith [hpi, hpi0]
+  have hnum : Real.pi ^ 2 ≤ 9.8697 := pi_squared_numerical_bounds.2
   rw [Bconst, div_le_iff₀ (by linarith)]
   nlinarith [hden, hnum]
-
-theorem Bconst_nonneg : 0 ≤ Bconst := by
-  have hc := c0_pos
-  rw [Bconst]
-  positivity
 
 section
 variable {δ : ℝ}

@@ -190,18 +190,16 @@ theorem lamMax_eq_LambdaM (P : IsingParam)
   exact Finset.sum_congr rfl fun μ _ => by
     rw [if_pos (Finset.mem_univ μ)]; ring
 
-/-- **任意の橋渡し `B`・固有値の構造体 `D` についての一般形**（人手証明 `c_between_Lambda_half_and_twice_Lambda_half` Step 1。本文の `W` の版は `rayleighSup_sandwich_LambdaM_physical` の前半）: `c(M) ≥ c_+(M) = Λ^{(1/2)}_M`
-（`c_plus_le_c` と `c_plus_equals_Lambda_half_integer`）。 -/
+/-- **任意の橋渡し `B` についての一般形**（人手証明 `c_between_Lambda_half_and_twice_Lambda_half` Step 1。本文の `W` の版は `rayleighSup_sandwich_LambdaM_physical` の前半）: `c(M) ≥ c_+(M) = Λ^{(1/2)}_M`
+（`c_plus_le_c` と `c_plus_equals_Lambda_half_integer`。後者の `c_+(M) = Λ^{(1/2)}_M` を仮定 `hc` で受ける）。 -/
 theorem LambdaM_le_rayleighSup (P : IsingParam)
-    (htr : 0 < ((epsilon M * D.V).trace).re)
-    (hC : D.C = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2))
-    (hgam : ∑ μ : Fin M, D.gam μ
-      = ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint (1 / 2) M μ)) :
+    (hc : evenSectorRayleighSup B.W (epsilonR M) = LambdaM P (1 / 2) M) :
     LambdaM P (1 / 2) M ≤ rayleighSup B.W :=
   calc LambdaM P (1 / 2) M
-      = evenSectorRayleighSup B.W (epsilonR M) := by
-        rw [B.c_plus_equals_lamMax htr, lamMax_eq_LambdaM P hC hgam]
+      = evenSectorRayleighSup B.W (epsilonR M) := hc.symm
+                                      -- 2 行目: `c_plus_equals_Lambda_half_integer` を右辺から左辺へ
     _ ≤ rayleighSup B.W := c_plus_le_c B.W
+                                      -- 1 行目: `c_plus_le_c`
 
 end EvenSectorBridge
 

@@ -260,17 +260,6 @@ theorem commute_epsProj_of_commute_epsilon {a : TensorPow M} (η : ℂ)
           (mul_smul_matrix_tensorPow _ _ _).symm            -- `scalar_multiple_factors_out_of_right_factor`
     _ = a * epsProj M η := rfl                              -- `def_epsilon_projectors`
 
-theorem commute_V1PauliForm_epsProj (K1 η : ℂ) : Commute (V1PauliForm M K1) (epsProj M η) :=
-  commute_epsProj_of_commute_epsilon η (epsilon_commute_V1PauliForm K1).symm
-
-theorem commute_V2PauliForm_epsProj (s2 : ℝ) (K2star η : ℂ) :
-    Commute (V2PauliForm M s2 K2star) (epsProj M η) :=
-  commute_epsProj_of_commute_epsilon η (epsilon_commute_V2PauliForm s2 K2star).symm
-
-theorem commute_V2H2Form_epsProj (s2 : ℝ) (K2star η : ℂ) :
-    Commute (V2H2Form M s2 K2star) (epsProj M η) :=
-  commute_epsProj_of_commute_epsilon η (epsilon_commute_V2H2Form s2 K2star).symm
-
 /-- 補助: 一般形 `epsProj M η` と `V_1` の可換性。 -/
 theorem commute_V1_epsProj (K1 : ℝ) (η : ℂ) : Commute (V1 M K1) (epsProj M η) :=
   commute_epsProj_of_commute_epsilon η (epsilon_commute_V1 K1).symm

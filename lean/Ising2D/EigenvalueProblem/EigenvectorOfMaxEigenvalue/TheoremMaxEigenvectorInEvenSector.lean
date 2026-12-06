@@ -32,9 +32,6 @@
 (2)〜(4) の鎖は (1) の結論 `η_{(1,…,1)} = +1` だけを使うので、`CheckFermi` について仮定 `heta` で受け取る形で置く。
 人手の主張は具体的な `V^{(+)}`（`vPlusDataOf`）について述べるので、主張 `max_eigenvector_in_even_sector` は
 `heta` を (1) の `vPlusDataOf_eta_univ_eq_one` で埋めて述べる。
-`VPlusData` の名前空間の `htr` 付きの形（`VPlusData.eta_eq_sign` ほか）は、任意の `VPlusData` について述べる下流
-（`TheoremCPlusEqualsLambda.lean`）のための形で、`heta` を (1) の最後の行
-（`trace_of_epsilon_V_plus_via_check_eigenvalues` (3) の `⟸`、`VPlusData.eta_univ_eq_one_of_trace_pos`）で埋める。
 
 人手の「ℂ の積の結合律・単位元」（`complex_numbers_form_a_field`）は具体版の取り出し補題（`complex_numbers_form_a_field_mul_assoc` など）で当てる。
 「可換な二数の冪の積」「`1_ℂ^k = 1_ℂ`」「非負の指数の指数法則」（`def_power_of_complex_number` からの帰納法）は mathlib の
@@ -311,41 +308,5 @@ theorem max_eigenvector_in_even_sector (P : IsingParam) (hM2 : 2 ≤ M) :
       F.epsilon_mul_Qproj_eq_neg_one_pow_add_card heta T⟩,
     F.epsilon_eq_neg_one_pow_smul_parityProd heta,
     fun x => F.epsilon_mulVec_of_mem_range_univ heta hidem rfl, hsub.1, hsub.2⟩
-
-/-! ## 任意の `VPlusData` についての形（下流のため） -/
-
-namespace VPlusData
-
-variable {F : CheckFermi M} (D : VPlusData M F)
-
-/-- 人手 (1) の最後の行だけ（`trace_of_epsilon_V_plus_via_check_eigenvalues` (3) の `⟸`）を、任意の `VPlusData` について
-`0 < Re tr(εV^{(+)})` の形の仮定で読んだもの。 -/
-theorem eta_univ_eq_one (htr : 0 < ((epsilon M * D.V).trace).re) :
-    F.eta (Finset.univ : Finset (Fin M)) = 1 :=
-  D.eta_univ_eq_one_of_trace_pos htr
-
-/-- 人手 (2) の `η_ε = (-1)^{M−|ε|}`（`CheckFermi.eta_eq_neg_one_pow_sub_card` の `heta` を `eta_univ_eq_one` で埋める）。 -/
-theorem eta_eq_sign (htr : 0 < ((epsilon M * D.V).trace).re) (T : Finset (Fin M)) :
-    F.eta T = (-1 : ℂ) ^ (M - T.card) :=
-  F.eta_eq_neg_one_pow_sub_card (D.eta_univ_eq_one htr) T
-
-/-- 人手 (3)（`CheckFermi.epsilon_eq_neg_one_pow_smul_parityProd` の `heta` を `eta_univ_eq_one` で埋める）。 -/
-theorem epsilon_eq_parityProd_of_trace_pos (htr : 0 < ((epsilon M * D.V).trace).re) :
-    epsilon M = ((-1 : ℂ) ^ M) • F.parityProd :=
-  F.epsilon_eq_neg_one_pow_smul_parityProd (D.eta_univ_eq_one htr)
-
-/-- 人手 (4) の 1 つ目の鎖（`CheckFermi.epsilon_mul_Qproj_univ_of_eta` の `heta` を `eta_univ_eq_one` で埋める）。 -/
-theorem epsilon_mul_Qproj_univ (htr : 0 < ((epsilon M * D.V).trace).re) :
-    epsilon M * F.Qproj (Finset.univ : Finset (Fin M)) = F.Qproj Finset.univ :=
-  F.epsilon_mul_Qproj_univ_of_eta (D.eta_univ_eq_one htr)
-
-/-- 人手 (4) の `im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`（`CheckFermi.epsilon_mulVec_of_mem_range_univ` の `heta` を
-`eta_univ_eq_one` で、`hidem` を必要十分版の特殊化 `CheckFermi.Qproj_mul_self` で埋める）。 -/
-theorem mem_evenSector_of_mem_range_univ (htr : 0 < ((epsilon M * D.V).trace).re)
-    {x y : Conf M → ℂ} (hy : y = F.Qproj (Finset.univ : Finset (Fin M)) *ᵥ x) :
-    epsilon M *ᵥ y = y :=
-  F.epsilon_mulVec_of_mem_range_univ (D.eta_univ_eq_one htr) (F.Qproj_mul_self Finset.univ) hy
-
-end VPlusData
 
 end Ising2D

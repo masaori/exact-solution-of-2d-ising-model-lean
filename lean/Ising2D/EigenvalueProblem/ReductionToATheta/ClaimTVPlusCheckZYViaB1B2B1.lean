@@ -51,9 +51,9 @@ theorem T_V_plus_check_Z_Y_via_B1_B2_B1 (hM : M ≠ 0) (K : IsingConst) (μ : �
       ∧ (VPlus M s2 K1 K2star * checkY M μ *
           (((VPlusUnits M hs2 K1 K2star)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
         = TVPlus M hs2 K1 K2star (checkY M μ))
-      ∧ ActsBy (TVPlus M hs2 K1 K2star).toLinearMap (checkZ M μ) (checkY M μ)
+      ∧ ActsBy (TVPlus M hs2 K1 K2star) (checkZ M μ) (checkY M μ)
         (AMat K (thetaTilde M μ))
-      ∧ ActsBy (TVPlus M hs2 K1 K2star).toLinearMap (checkZ M μ) (checkY M μ)
+      ∧ ActsBy (TVPlus M hs2 K1 K2star) (checkZ M μ) (checkY M μ)
         (B1mat K1 ((thetaTilde M μ : ℝ) : ℂ) * B2mat K2star
           * B1mat K1 ((thetaTilde M μ : ℝ) : ℂ)) := by
   refine ⟨?_, ?_, ?_⟩

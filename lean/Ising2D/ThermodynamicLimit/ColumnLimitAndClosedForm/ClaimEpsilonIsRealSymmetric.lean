@@ -73,13 +73,6 @@ theorem flipConf_involutive : Function.Involutive (flipConf (M := M)) := by
   funext m
   rw [flipConf_apply, flipConf_apply, flipIdx_involutive]
 
-/-- スピン配置の言葉での `π`: `ι` の同一視のもとで `flipConf` は `μ ↦ -μ` である
-（人手証明の `(-s_k)(m) = -s_k(m)`）。 -/
-theorem sgn_flipConf (s : Conf M) (m : Fin M) : sgn (flipConf s m) = -sgn (s m) := by
-  rw [flipConf_apply]
-  generalize s m = i
-  fin_cases i <;> simp [flipIdx, sgn]
-
 /-! ## 複素行列 `ε` との一致（成分が実数であること） -/
 
 /-- `σ^x` の成分は `1` サイトの符号反転の置換行列である。 -/

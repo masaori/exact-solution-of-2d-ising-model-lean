@@ -202,7 +202,7 @@ theorem VPlusOfTransfer_eq_VPlus {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
 
 /-- **原文の `T_{(V^{(+)})}(X) := T_{(V_1^{(+)})^{1/2}}(T_{V_2}(T_{(V_1^{(+)})^{1/2}}(X)))`**。 -/
 noncomputable def TVPlus (M : ℕ) {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) :
-    TensorPow M ≃ₐ[ℂ] TensorPow M :=
+    TensorPow M → TensorPow M :=
   TV (V1plusHalfUnits M K1) (V2H2FormUnits M hs2 K2star)
 
 @[simp]

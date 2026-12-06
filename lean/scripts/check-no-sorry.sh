@@ -171,7 +171,6 @@ targets=(
   Ising2D.kernel_of_matrix_is_subspace
   Ising2D.eigenvalue_equation_solution_set_is_subspace
   Ising2D.concatenated_bases_of_direct_sum_form_basis
-  Ising2D.dim_of_direct_sum_of_two
   Ising2D.matrix_of_basis_columns_has_inverse
   Ising2D.one_dimensional_subspace_is_multiples_of_nonzero_element
   Ising2D.linearly_independent_family_of_n_vectors_is_basis
@@ -279,6 +278,9 @@ targets=(
   Ising2D.sum_sigmaZ_sigmaZ_eq_jordanWigner
   Ising2D.V1PauliForm_eq_jordanWigner
   Ising2D.V1_in_Z_Y_epsilon
+  Ising2D.V1_restriction_epsilon_anticomm_Z
+  Ising2D.V1_restriction_epsilon_anticomm_Y
+  Ising2D.V1_restriction_epsilon_commute_H1JordanWigner
   Ising2D.mulVec_mem_sector_of_commute_epsilon
   Ising2D.Y_mul_Z_next_mulVec_mem_sector
   Ising2D.V1JordanWigner_generator_mulVec_mem_sector
@@ -309,8 +311,6 @@ targets=(
   Ising2D.jw_eq_xString_mul
   Ising2D.Z_eq_xString_mul
   Ising2D.Y_eq_xString_mul
-  Ising2D.xString_mul_self
-  Ising2D.jw_mul_jw_same
   Ising2D.Z_mul_Y_same
   Ising2D.xString_succ_eq
   Ising2D.sigmaXPrefixProduct_eq_xString
@@ -670,10 +670,6 @@ targets=(
   Ising2D.Conjugation.conj_one_tensorPow
   Ising2D.Conjugation.conj_mul_tensorPow_of_necSuf
   Ising2D.Conjugation.conj_one_tensorPow_of_necSuf
-  Ising2D.Conjugation.T_mul
-  Ising2D.Conjugation.T_add
-  Ising2D.Conjugation.T_comp
-  Ising2D.Conjugation.TMonoidHom
   Ising2D.NecSuf.Conj.sandwich_comp
   Ising2D.NecSuf.Conj.sandwich_mul
   Ising2D.NecSuf.Conj.sandwich_one
@@ -833,9 +829,9 @@ targets=(
   Ising2D.continuityModulus_well_defined_nonneg
   Ising2D.continuityModulus_tendsto_zero
   Ising2D.c0
+  Ising2D.pi_squared_numerical_bounds
   Ising2D.c0_bounds
   Ising2D.c0_pos
-  Ising2D.c0_le_one
   Ising2D.elementary_sine_bounds_cube
   Ising2D.elementary_sine_bounds_linear
   Ising2D.integral_inv_sqrt_pi
@@ -844,7 +840,6 @@ targets=(
   Ising2D.integral_inv_pow_three_half_pi
   Ising2D.Bconst
   Ising2D.Bconst_le
-  Ising2D.Bconst_nonneg
   Ising2D.continuous_sineIntegrand
   Ising2D.continuous_quadIntegrand
   Ising2D.sine_integral_two_sided
@@ -896,8 +891,7 @@ targets=(
   Ising2D.zero_mem_evenEigenvectors
   Ising2D.add_mem_evenEigenvectors
   Ising2D.smul_mem_evenEigenvectors
-  Ising2D.evenEigenspace
-  Ising2D.evenEigenspace_eq_fixedSubmodule
+  Ising2D.evenEigenvectors_eq_fixedSubmodule_carrier
   Ising2D.NecSuf.zero_mem_fixedVectors
   Ising2D.NecSuf.add_mem_fixedVectors
   Ising2D.NecSuf.smul_mem_fixedVectors
@@ -1739,8 +1733,8 @@ targets=(
   Ising2D.NecSuf.actsBy_TV_sandwich
   "Ising2D.NecSuf.ActsBy'.comp"
   Ising2D.actsBy_iff_actsBy_necSuf
-  Ising2D.TConj_toLinearMap_eq_TConj_necSuf
-  Ising2D.TV_toLinearMap_eq_TV_necSuf
+  Ising2D.TConj_eq_TConj_necSuf
+  Ising2D.TV_eq_TV_necSuf
   Ising2D.TVPlus_apply_checkZ
   Ising2D.TVPlus_apply_checkY
   Ising2D.TVPlus_checkZ_checkY
@@ -1936,7 +1930,6 @@ targets=(
   Ising2D.sub_eq_add_neg_tensorPow
   Ising2D.matrix_sub_zero_matrix_tensorPow
   Ising2D.neg_sub_neg_tensorPow
-  Ising2D.matAnticomm_def
   Ising2D.zero_matrix_mul
   Ising2D.one_add_one_eq_complexTwo
   "Ising2D.NecSuf.zero_mul_matrix'"
@@ -2547,15 +2540,16 @@ targets=(
   Ising2D.sinh_eq_two_sinh_half_mul_cosh_half
   Ising2D.real_neg_lt_neg_of_lt
   Ising2D.sinh_strictly_increasing
+  Ising2D.hasDerivAt_exp_comp_neg
+  Ising2D.sinh_derivative
+  Ising2D.cosh_derivative
   Ising2D.sinh_le_sinh_of_le
   Ising2D.sinh_injective_real
   Ising2D.arsinh_eq_log_form
-  Ising2D.sinh_arsinh_eq
   Ising2D.sinh_eq_iff_eq_arsinh
   Ising2D.hasDerivAt_arsinh_form
   Ising2D.self_le_sinh_of_nonneg
   Ising2D.sinh_le_mul_cosh_of_nonneg
-  Ising2D.cosh_addition_and_half_angle_five
   # --- 020 章（臨界点での比熱の対数発散。CriticalPoint/CriticalPointAndLogDivergence/ ほか）---
   Ising2D.kappaP
   Ising2D.AP
@@ -2566,7 +2560,6 @@ targets=(
   Ising2D.sinh_half_gammaFn_sq
   Ising2D.gammaFn_eq_two_arsinh
   Ising2D.Sparam_even
-  Ising2D.sinh_two_mul_sinh_two_Kstar
   Ising2D.critical_point_iff_kappa_zero
   Ising2D.isoParam
   Ising2D.AP_isoParam
@@ -2844,16 +2837,10 @@ targets=(
   Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos_step7
   Ising2D.VPlusData.trace_epsilon_mul_V_eq_ofReal
   Ising2D.VPlusData.eta_univ_eq_one_iff_trace_pos
-  Ising2D.VPlusData.eta_univ_eq_one_of_trace_pos
   Ising2D.expPhase_conj
   Ising2D.checkPhase_conj_star
   Ising2D.checkZ_conjTranspose
   Ising2D.checkY_conjTranspose
-  Ising2D.VPlusData.eta_univ_eq_one
-  Ising2D.VPlusData.eta_eq_sign
-  Ising2D.VPlusData.epsilon_eq_parityProd_of_trace_pos
-  Ising2D.VPlusData.epsilon_mul_Qproj_univ
-  Ising2D.VPlusData.mem_evenSector_of_mem_range_univ
   Ising2D.neg_one_pow_mul_neg_one_pow
   Ising2D.card_le_of_finset
   Ising2D.CheckFermi.eta_eq_neg_one_pow_sub_card
@@ -2876,11 +2863,9 @@ targets=(
   Ising2D.c_plus_eq_LambdaM_half_physical
   Ising2D.c_plus_value_c_sandwich_and_double_limit_of_log_Z
   Ising2D.cvec
-  Ising2D.cvec_ne_zero
   Ising2D.star_cvec
   Ising2D.cvec_mulVec
   Ising2D.cvec_dotProduct
-  Ising2D.cvec_smul
   Ising2D.star_dotProduct_self
   Ising2D.EvenSectorBridge
   Ising2D.EvenSectorBridge.quad_Qproj
@@ -2888,7 +2873,6 @@ targets=(
   Ising2D.EvenSectorBridge.quad_Vr_eq_sum
   Ising2D.EvenSectorBridge.quad_le_lamMax
   Ising2D.EvenSectorBridge.reVec
-  Ising2D.EvenSectorBridge.cvec_reVec_add
   Ising2D.EvenSectorBridge.reVec_eigen
   Ising2D.EvenSectorBridge.exists_real_max_eigenvector
   Ising2D.EvenSectorBridge.c_plus_equals_lamMax
@@ -3283,8 +3267,6 @@ targets=(
   Ising2D.star_checkP
   Ising2D.checkPsiDag_conjTranspose
   Ising2D.checkFermiOf
-  Ising2D.checkFermiOf_cre
-  Ising2D.checkFermiOf_ann
   Ising2D.checkFermiOf_nOp
   Ising2D.finCheckIdxEquiv
   Ising2D.finCheckIdxEquiv_val
@@ -3315,7 +3297,6 @@ targets=(
   Ising2D.physicalSymTransferR_posDef
   Ising2D.physicalSymTransferR_nonneg
   Ising2D.physicalEvenSectorBridge
-  Ising2D.physicalEvenSectorBridge_W
   Ising2D.openChainD0
   Ising2D.boundaryG
   Ising2D.nextSite_lastSite
@@ -3456,7 +3437,6 @@ targets=(
   Ising2D.closed_form_of_trace_epsilon_V_plus_pos
   Ising2D.trace_epsilon_VPlusOfTransfer_pos
   Ising2D.trace_of_epsilon_V_plus
-  Ising2D.trace_epsilon_vPlusDataOf_pos
   Ising2D.sum_checkGam
   Ising2D.adjacentSpinProductSum
   Ising2D.sum_sigmaZ_sigmaZ_apply_of_ne

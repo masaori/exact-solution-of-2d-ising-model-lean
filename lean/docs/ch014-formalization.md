@@ -24,7 +24,7 @@
 | `Ising2D.isUnit_V1plusHalf` | `(V_1^{(+)})^{1/2}` の可逆性 | `V1_plus_half_invertible` |
 | `Ising2D.isUnit_VPlus` | `V^{(+)}` の可逆性 | `V_plus_factors_invertible` |
 | `Ising2D.V1_plus_square_root_property`（章 010） | `((V_1^{(+)})^{1/2})^2 = V_1^{(+)}` | `V1_plus_square_root_property` |
-| `Ising2D.TVPlus` | `T_{(V^{(+)})}` を ℂ-代数自己同型として（一般形） | `def_T_V_plus` |
+| `Ising2D.TVPlus` | `T_{(V^{(+)})}`（写像 `TensorPow M → TensorPow M`） | `def_T_V_plus` |
 | `Ising2D.TV_V1plusHalfUnits_V2Units` | 人手の `V_2` で作った `T_{(V^{(+)})}` は `TVPlus` の `s_2 = sinh 2K_2`, `K_2^*` での値 | `def_T_V_plus` |
 | `Ising2D.TVPlus_eq_TConj` / `TVPlus_apply_eq_conj` | `T_{(V^{(+)})} = T_{V^{(+)}}` | `T_V_plus_is_conjugation` |
 | `Ising2D.checkPhase_mul_neg_chain`（`ClaimNestedCommutator.lean`） | `e^{-iθ~_μ} e^{iθ~_μ} = 1`（帰納段階で使う唯一の位相の性質。準備（位相の積）の 4 行と 1 対 1 の `calc`。`M_col ≠ 0` を取らない `checkPhase_mul_neg` は必要十分版の特殊化が使う） | `nesting_of_commutator_of_H_and_check_Z` の proof |
@@ -84,7 +84,7 @@
 | --- | --- | --- |
 | `Ising2D.NecSuf.actsBy_sandwich`（`TVActionSandwich.lean`） | `T_1` が `B_1`、`T_2` が `B_2` で作用するなら `T_1∘T_2∘T_1` は `B_1B_2B_1` で作用する（ℂ 上の任意の加群・任意の ℂ 線型写像） | `T_V_plus_check_Z_Y` / `calc_of_TxT_check_Z_Y` / `linearity_of_T_on_check_Z_Y` / `linearity_of_T_V2` |
 | `Ising2D.NecSuf.actsBy_TV_sandwich` | 上を `T_{(V)} = T_{g_1}∘T_{g_2}∘T_{g_1}` の形で述べた版（任意の ℂ-代数の単元。共役 `NecSuf.TConj'` は ℂ 線型写像） | 同上 |
-| `Ising2D.NecSuf.ActsBy'` / `ActsBy'.comp` / `TConj'` / `TV'`（`TVActionSandwich.lean`） | 行ベクトル記法・合成則・共役作用・その 3 つの合成の必要十分版の側の定義（具体版 `ActsBy`・`ActsBy.comp`・`TConj`・`TV` と同じ式。一致は導出 `DefinitionTgAndTVFromNecSuf.lean` の `actsBy_iff_actsBy_necSuf`・`TConj_toLinearMap_eq_TConj_necSuf`・`TV_toLinearMap_eq_TV_necSuf` だけが述べる） | `def_T_g` |
+| `Ising2D.NecSuf.ActsBy'` / `ActsBy'.comp` / `TConj'` / `TV'`（`TVActionSandwich.lean`） | 行ベクトル記法・合成則・共役作用・その 3 つの合成の必要十分版の側の定義（具体版 `ActsBy`・`ActsBy.comp`・`TConj`・`TV` と同じ式。一致は導出 `DefinitionTgAndTVFromNecSuf.lean` の `actsBy_iff_actsBy_necSuf`・`TConj_eq_TConj_necSuf`・`TV_eq_TV_necSuf` だけが述べる） | `def_T_g` |
 | `Ising2D.NecSuf.iterComm` / `iterComm_smul_left_one` / `iterComm_smul_right_one` / `iterComm_smul_left`（`IteratedCommutatorSmul.lean`） | `ad_{αx} = α ad_x`、`ad_x` の線型性、`ad_{αx}^n = α^n ad_x^n`（台は積を持つ加法群で、スカラーの作用が引き算と分配し、積と `(αx)w = α(xw)`・`x(αw) = α(xw)` で両立すればよい。スカラーは任意のモノイド） | `cosh_sinh_coefficient_conversion_for_check` の補題 1 |
 
 ---

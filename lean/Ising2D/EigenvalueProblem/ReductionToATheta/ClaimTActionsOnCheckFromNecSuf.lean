@@ -86,15 +86,15 @@ set_option backward.isDefEq.respectTransparency false in
 共役 `T_{exp X}` は `(z, y)` に `twoDimConjMat α β s` で作用する。 -/
 theorem actsBy_TConj_matExpUnits {X z y : TensorPow M} {α β s : ℂ}
     (hz : X * z - z * X = α • y) (hy : X * y - y * X = β • z) (hs : s ^ 2 = α * β) :
-    ActsBy (TConj (matExpUnits X)).toLinearMap z y (twoDimConjMat α β s) :=
+    ActsBy (TConj (matExpUnits X)) z y (twoDimConjMat α β s) :=
   exp_conj_two_dim_actsBy_tensorPow hz hy hs
 
 /-- **原文「`(2s_2)^{M/2}` のスカラーは共役で打ち消し合う」の具体版**
 （必要十分版は `NecSuf.conj_smul_eq`）。 -/
 theorem actsBy_TConj_smulUnits {c : ℂ} (hc : c ≠ 0) {u : (TensorPow M)ˣ}
     {z y : TensorPow M} {B : Matrix (Fin 2) (Fin 2) ℂ}
-    (h : ActsBy (TConj u).toLinearMap z y B) :
-    ActsBy (TConj (smulUnits c hc u)).toLinearMap z y B := by
+    (h : ActsBy (TConj u) z y B) :
+    ActsBy (TConj (smulUnits c hc u)) z y B := by
   obtain ⟨h1, h2⟩ := h
   constructor
   · show (c • (u : TensorPow M)) * z * (c⁻¹ • ((u⁻¹ : (TensorPow M)ˣ) : TensorPow M)) = _
@@ -131,7 +131,7 @@ private theorem exp_neg_mul_exp_check (θ : ℂ) :
 /-- **`calc_of_TxT_check_Z_Y` の第 1 式を必要十分版の特殊化として得たもの**
 （`K1 : ℝ` の像 `(K1 : ℂ)` で使うと具体版 `actsBy_TConj_V1plusHalf` の主張になる）。 -/
 theorem actsBy_TConj_V1plusHalf_fromNecSuf (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) :
-    ActsBy (TConj (V1plusHalfUnits M K1)).toLinearMap (checkZ M μ) (checkY M μ)
+    ActsBy (TConj (V1plusHalfUnits M K1)) (checkZ M μ) (checkY M μ)
       (B1mat K1 ((thetaTilde M μ : ℝ) : ℂ)) := by
   rw [B1mat_eq_twoDimConjMat]
   refine actsBy_TConj_matExpUnits (ad_V1plusHalf_checkZ_exp hM K1 μ)
@@ -146,7 +146,7 @@ theorem actsBy_TConj_V1plusHalf_fromNecSuf (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) 
 （`K2star : ℝ` の像で使うと具体版 `actsBy_TConj_V2H2Form_check` の主張になる）。 -/
 theorem actsBy_TConj_V2H2Form_check_fromNecSuf {s2 : ℝ} (hs2 : 0 < s2)
     (K2star : ℂ) (μ : ℤ) :
-    ActsBy (TConj (V2H2FormUnits M hs2 K2star)).toLinearMap (checkZ M μ) (checkY M μ)
+    ActsBy (TConj (V2H2FormUnits M hs2 K2star)) (checkZ M μ) (checkY M μ)
       (B2mat K2star) := by
   rw [B2mat_eq_twoDimConjMat]
   refine actsBy_TConj_smulUnits _ ?_
@@ -156,7 +156,7 @@ theorem actsBy_TConj_V2H2Form_check_fromNecSuf {s2 : ℝ} (hs2 : 0 < s2)
 /-- **`calc_of_TxT_check_Z_Y` の第 2 式（人手の `V_2`）を必要十分版の特殊化として得たもの**
 （主張は `actsBy_TConj_V2_check` と同じ）。 -/
 theorem actsBy_TConj_V2_check_fromNecSuf {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
-    ActsBy (TConj (V2Units M hK2)).toLinearMap (checkZ M μ) (checkY M μ)
+    ActsBy (TConj (V2Units M hK2)) (checkZ M μ) (checkY M μ)
       (B2mat ((Kstar K2 : ℝ) : ℂ)) := by
   rw [V2Units_eq_V2H2FormUnits]
   exact actsBy_TConj_V2H2Form_check_fromNecSuf _ _ μ

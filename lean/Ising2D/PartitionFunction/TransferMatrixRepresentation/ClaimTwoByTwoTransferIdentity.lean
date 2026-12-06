@@ -61,6 +61,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 
 namespace Ising2D
 
@@ -124,12 +125,30 @@ theorem exp_smul_pauliX (t : ℂ) :
 
 /-! ## `cosh K_2^*, sinh K_2^*` を `K_2` で書く -/
 
-/-- 人手の中間目標「`exp(±K_2^*)` を `r` で書く」の `e^{-K_2^*} = r = (tanh K_2)^{1/2}`（人手の段と 1 対 1 でない）。 -/
+/-- 人手の中間目標「`exp(±K_2^*)` を `r` で書く」の `e^{-K_2^*} = r = (tanh K_2)^{1/2}`。
+人手の 2 本の鎖（`exp(-2K_2^*) = t`、`(exp(-K_2^*))^2 = t`）と、`real_exp_positive` による非負性と平方根の一意性の段に対応する。 -/
 theorem exp_neg_Kstar {K2 : ℝ} (h : 0 < K2) :
     Real.exp (-(Kstar K2)) = Real.sqrt (Real.tanh K2) := by
   have ht := tanh_pos h
-  rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos ht, Kstar]
-  ring_nf
+  -- 人手の中間目標「`exp(±K_2^*)` を `r` で書く」の 1 本目の鎖: `exp(-2K_2^*) = t`
+  have h2 : Real.exp (-2 * Kstar K2) = Real.tanh K2 :=
+    calc Real.exp (-2 * Kstar K2)
+        = Real.exp (-2 * (-(1 / 2) * Real.log (Real.tanh K2))) := by rw [Kstar]
+                                                    -- `def_second_dual_coupling_constant`
+      _ = Real.exp (Real.log (Real.tanh K2)) := by ring_nf
+                                                    -- `-2·(-1/2) = 1`
+      _ = Real.tanh K2 := Real.exp_log ht           -- `def_real_logarithm_positive` の `exp(log y) = y`
+  -- 2 本目の鎖: `(exp(-K_2^*))^2 = exp(-K_2^*)exp(-K_2^*) = exp(-2K_2^*) = t`
+  have hsq : Real.exp (-(Kstar K2)) ^ 2 = Real.tanh K2 :=
+    calc Real.exp (-(Kstar K2)) ^ 2
+        = Real.exp (-(Kstar K2)) * Real.exp (-(Kstar K2)) := sq _
+                                                    -- 実数の二乗
+      _ = Real.exp (-2 * Kstar K2) := by rw [← Real.exp_add]; ring_nf
+                                                    -- `scalar_exp_product`（Lean は mathlib の `Real.exp_add`）
+      _ = Real.tanh K2 := h2                        -- 直前の式
+  -- `real_exp_positive` より `exp(-K_2^*) ≥ 0` で、その二乗は `t` なので、
+  -- `sqrt_nonnegative_existence_uniqueness` の一意性と `definition_of_sqrt_r_positive` より `exp(-K_2^*) = r`
+  rw [← hsq, Real.sqrt_sq (real_exp_positive _).le]
 
 /-- 同じ中間目標の `e^{K_2^*} = 1/r`（人手の段と 1 対 1 でない）。 -/
 theorem exp_Kstar {K2 : ℝ} (h : 0 < K2) :
@@ -140,11 +159,14 @@ theorem exp_Kstar {K2 : ℝ} (h : 0 < K2) :
 
 /-! ## 前因子 `(2 s_2)^{1/2}` -/
 
-/-- `(2 s_2)^{1/2} = 2 (sinh K_2 cosh K_2)^{1/2}`（Lean 独自の補助の式。人手の前因子 `q/(2r) = cosh K_2` とは別）。 -/
+/-- `(2 s_2)^{1/2} = 2 (sinh K_2 cosh K_2)^{1/2}`（Lean 独自の補助の式。人手の前因子 `q/(2r) = cosh K_2` とは別）。
+`sinh 2K_2 = 2 sinh K_2 cosh K_2` は、人手の前因子の鎖の 5〜6 行と同じく `sinh_double_angle_formula` を `x = 2K_2` へ当て、
+`2K_2/2 = K_2` とする。 -/
 theorem sqrt_two_s2_eq {K2 : ℝ} :
     Real.sqrt (2 * Real.sinh (2 * K2))
       = 2 * Real.sqrt (Real.sinh K2 * Real.cosh K2) := by
-  rw [Real.sinh_two_mul]
+  rw [sinh_eq_two_sinh_half_mul_cosh_half (2 * K2)]   -- `sinh_double_angle_formula` を `x = 2K_2` へ当てた
+  rw [show 2 * K2 / 2 = K2 by ring]                   -- `2K_2/2 = K_2`
   rw [show 2 * (2 * Real.sinh K2 * Real.cosh K2)
       = (2 : ℝ) ^ 2 * (Real.sinh K2 * Real.cosh K2) by ring]
   rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by norm_num)]

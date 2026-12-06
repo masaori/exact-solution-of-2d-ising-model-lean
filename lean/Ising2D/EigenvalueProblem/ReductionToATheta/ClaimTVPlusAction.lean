@@ -102,12 +102,12 @@ theorem TVPlus_apply_checkZ (hM : M ≠ 0) {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star 
                     -- 1 行目: `def_T_V_plus`
     _ = T1 (T2 (Complex.cosh K1 • checkZ M μ
           + (Complex.I * Complex.exp (-θ * Complex.I) * Complex.sinh K1) • checkY M μ)) := by
-        rw [TConj_V1plusHalf_checkZ hM K1 μ, checkPhase_one_eq_exp hM μ]
+        dsimp only [T1]; rw [TConj_V1plusHalf_checkZ hM K1 μ, checkPhase_one_eq_exp hM μ]
                     -- 2 行目: `T_actions_on_check_Z_Y` の `T_S(Ž_μ)` の式の左の等号
     _ = T1 (T2 (β₁ 0 • checkZ M μ + β₁ 1 • checkY M μ)) := rfl
                     -- 3 行目: `β_1` の置き方
     _ = T1 (β₁ 0 • T2 (checkZ M μ) + β₁ 1 • T2 (checkY M μ)) := by
-        rw [linearity_of_T_V2H2Form hs2 K2star (β₁ 0) (β₁ 1) μ]
+        dsimp only [T2]; rw [linearity_of_T_V2H2Form hs2 K2star (β₁ 0) (β₁ 1) μ]
                     -- 4 行目: `linearity_of_T_V2`
     _ = T1 (rowMulCol (T2 (checkZ M μ), T2 (checkY M μ)) β₁) := rfl
                     -- 5 行目: `def_pair_of_matrices_times_column_of_numbers`
@@ -155,12 +155,12 @@ theorem TVPlus_apply_checkY (hM : M ≠ 0) {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star 
                     -- 1 行目: `def_T_V_plus`
     _ = T1 (T2 ((-Complex.I * Complex.exp (θ * Complex.I) * Complex.sinh K1) • checkZ M μ
           + Complex.cosh K1 • checkY M μ)) := by
-        rw [TConj_V1plusHalf_checkY hM K1 μ, checkPhase_neg_one_eq_exp hM μ]
+        dsimp only [T1]; rw [TConj_V1plusHalf_checkY hM K1 μ, checkPhase_neg_one_eq_exp hM μ]
                     -- 2 行目: `T_actions_on_check_Z_Y` の `T_S(Y̌_μ)` の式の左の等号
     _ = T1 (T2 (β₂ 0 • checkZ M μ + β₂ 1 • checkY M μ)) := rfl
                     -- 3 行目: `β_2` の置き方
     _ = T1 (β₂ 0 • T2 (checkZ M μ) + β₂ 1 • T2 (checkY M μ)) := by
-        rw [linearity_of_T_V2H2Form hs2 K2star (β₂ 0) (β₂ 1) μ]
+        dsimp only [T2]; rw [linearity_of_T_V2H2Form hs2 K2star (β₂ 0) (β₂ 1) μ]
                     -- 4 行目: `linearity_of_T_V2`
     _ = T1 (rowMulCol (T2 (checkZ M μ), T2 (checkY M μ)) β₂) := rfl
                     -- 5 行目: `def_pair_of_matrices_times_column_of_numbers`
@@ -197,16 +197,16 @@ theorem TVPlus_checkZ_checkY (hM : M ≠ 0) (K : IsingConst) (μ : ℤ) (K1 K2st
     (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
     (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
     (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    ActsBy (TVPlus M hs2 K1 K2star).toLinearMap (checkZ M μ) (checkY M μ)
+    ActsBy (TVPlus M hs2 K1 K2star) (checkZ M μ) (checkY M μ)
       (AMat K (thetaTilde M μ)) := by
   set θ : ℂ := ((thetaTilde M μ : ℝ) : ℂ)
   set B1 := B1mat K1 θ
   set B2 := B2mat K2star
   set β₁ : Fin 2 → ℂ := fun i => B1 i 0
   set β₂ : Fin 2 → ℂ := fun i => B1 i 1
-  have hpair : rowApply (TVPlus M hs2 K1 K2star).toLinearMap (checkZ M μ, checkY M μ)
+  have hpair : rowApply (TVPlus M hs2 K1 K2star) (checkZ M μ, checkY M μ)
       = rowMul (checkZ M μ, checkY M μ) (AMat K (thetaTilde M μ)) :=
-    calc rowApply (TVPlus M hs2 K1 K2star).toLinearMap (checkZ M μ, checkY M μ)
+    calc rowApply (TVPlus M hs2 K1 K2star) (checkZ M μ, checkY M μ)
         = (rowMulCol (checkZ M μ, checkY M μ) (B1 *ᵥ (B2 *ᵥ β₁)),
             rowMulCol (checkZ M μ, checkY M μ) (B1 *ᵥ (B2 *ᵥ β₂))) := by
           show (TVPlus M hs2 K1 K2star (checkZ M μ), TVPlus M hs2 K1 K2star (checkY M μ)) = _

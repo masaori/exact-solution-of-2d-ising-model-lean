@@ -8,11 +8,11 @@
 本文と同じく、抽象線型写像を経由せず、具体的な複素行列 `epsilon M` の
 数ベクトルへの作用だけで定義する。続いて本文ラベル
 `even_eigenspace_is_complex_subspace`（正本は `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts`）の零・和・複素スカラー倍に関する三つの計算を
-同じ順で形式化し、その集合を台集合とする複素部分加群を構成する。
+同じ順で形式化する。三つの閉性が本文の「複素部分線型空間である」の中身で、mathlib の部分加群は具体版では構成しない
+（部分加群としての読み替えは導出 `EvenEigenvectorsFromNecSuf.lean`）。
 
 本文ラベル `def_eigenspaces_of_epsilon`（`structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`（2026-10-31 に本文から参照用ノートへ退避した。この Lean は形式化の記録として残す）。`𝓕^{(+)}` は `ℂ^{2^M}` の `ℂ`-部分線型空間である、という
-`even_eigenspace_is_complex_subspace` の統合結果。`(+)` だけ）の Lean は、同じ `evenEigenspace` である
-（`evenEigenspace_carrier`）。
+`even_eigenspace_is_complex_subspace` の統合結果。`(+)` だけ）は、同じ三つの閉性で読む。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols
@@ -82,19 +82,5 @@ theorem smul_mem_evenEigenvectors (M : ℕ) (hM : 1 ≤ M)
     _ = a * (epsilon M *ᵥ f) r := rfl
     _ = a * f r := by rw [congrFun hf r]
     _ = (a • f) r := rfl
-
-/-- **`evenEigenvectors M hM` を台集合とする `ℂ`-部分加群**（人手 `even_eigenspace_is_complex_subspace` の結びの「複素部分線型空間である」。
-主張の三つの閉性は `zero_mem_evenEigenvectors`・`add_mem_evenEigenvectors`・`smul_mem_evenEigenvectors`）。 -/
-def evenEigenspace (M : ℕ) (hM : 1 ≤ M) : Submodule ℂ (Conf M → ℂ) where
-  carrier := evenEigenvectors M hM
-  zero_mem' := zero_mem_evenEigenvectors M hM
-  add_mem' := add_mem_evenEigenvectors M hM
-  smul_mem' := smul_mem_evenEigenvectors M hM
-
-/-- **人手本文 `def_eigenspaces_of_epsilon`**: `𝓕^{(+)}` を台集合とする `ℂ`-部分線型空間がある
-（`evenEigenspace` の台集合は `evenEigenvectors`）。 -/
-theorem evenEigenspace_carrier (M : ℕ) (hM : 1 ≤ M) :
-    ((evenEigenspace M hM : Submodule ℂ (Conf M → ℂ)) : Set (Conf M → ℂ))
-      = evenEigenvectors M hM := rfl
 
 end Ising2D

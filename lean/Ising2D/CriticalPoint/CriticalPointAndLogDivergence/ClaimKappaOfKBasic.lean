@@ -42,6 +42,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionDerivativeOfRealFunction
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhCoshDerivative
 
 namespace Ising2D
 
@@ -49,14 +51,17 @@ open Real
 
 /-! ## 数値評価の下準備 -/
 
+/-- 人手 `kappa_of_K_basic` の準備 `1.414213 ≤ √2 ≤ 1.414214`（本形式化の定数は `1.4142135`・`1.4142136`）。
+人手の鎖 `1.414213² ≤ 2 = (√2)² ≤ 1.414214²`（`definition_of_sqrt_r_positive`）の二つの不等号に
+`nonnegative_real_order_from_squares` を当てる。 -/
 theorem sqrt_two_bounds : (1.4142135 : ℝ) ≤ Real.sqrt 2 ∧ Real.sqrt 2 ≤ 1.4142136 := by
+  -- `definition_of_sqrt_r_positive`: `√2 ≥ 0` かつ `(√2)² = 2`
+  have hs := real_sqrt_nonneg_and_sq 2 (by norm_num)
   constructor
-  · have h : Real.sqrt ((1.4142135 : ℝ) ^ 2) ≤ Real.sqrt 2 :=
-      Real.sqrt_le_sqrt (by norm_num)
-    rwa [Real.sqrt_sq (by norm_num)] at h
-  · have h : Real.sqrt 2 ≤ Real.sqrt ((1.4142136 : ℝ) ^ 2) :=
-      Real.sqrt_le_sqrt (by norm_num)
-    rwa [Real.sqrt_sq (by norm_num)] at h
+  · -- `1.4142135² ≤ 2 = (√2)²` に `nonnegative_real_order_from_squares`
+    exact nonnegative_real_order_from_squares (by norm_num) hs.1 (by rw [hs.2]; norm_num)
+  · -- `(√2)² = 2 ≤ 1.4142136²` に `nonnegative_real_order_from_squares`
+    exact nonnegative_real_order_from_squares hs.1 (by norm_num) (by rw [hs.2]; norm_num)
 
 /-- `cosh 0.2` の上下の評価。本文はこの数値を証明せずに持ち込む（`remark_real_analysis_escape_chapter_E` の末尾）ので、
 本文に対応する鎖は無く、Lean だけが既にある具体版の主張から出す。`s = sinh 0.1`, `c = cosh 0.1` として、
@@ -123,7 +128,8 @@ theorem hasDerivAt_tanh_real (K : ℝ) : HasDerivAt Real.tanh (1 / Real.cosh K ^
   have hc : Real.cosh K ≠ 0 := ne_of_gt (cosh_pos_of_two_cosh_pos K)
   have hfun : Real.tanh = Real.sinh / Real.cosh := by
     funext x; exact Real.tanh_eq_sinh_div_cosh x
-  have h := (Real.hasDerivAt_sinh K).div (Real.hasDerivAt_cosh K) hc
+  -- 微分の公式の商と `sinh_derivative`・`cosh_derivative`
+  have h := (sinh_derivative K).div (cosh_derivative K) hc
   -- `cosh² K - sinh² K = 1`
   have hv : (Real.cosh K * Real.cosh K - Real.sinh K * Real.sinh K) / Real.cosh K ^ 2
       = 1 / Real.cosh K ^ 2 := by
@@ -176,7 +182,9 @@ theorem hasDerivAt_kappaDeriv {K : ℝ} (hK : 0 < K) :
   have hs : 0 < Real.sinh (2 * K) := real_sinh_pos_of_pos (by linarith)
   have h2 : HasDerivAt (fun x : ℝ => 2 * x) 2 K := by
     simpa using (hasDerivAt_id K).const_mul (2 : ℝ)
-  have hsin : HasDerivAt (fun x : ℝ => Real.sinh (2 * x)) (Real.cosh (2 * K) * 2) K := h2.sinh
+  -- 微分の公式の合成と `sinh_derivative`: `(sinh∘(2 id))'(K) = sinh'(2K)·2 = cosh 2K·2`
+  have hsin : HasDerivAt (fun x : ℝ => Real.sinh (2 * x)) (Real.cosh (2 * K) * 2) K :=
+    (sinh_derivative (2 * K)).comp K h2
   have hone : HasDerivAt (fun x : ℝ => 2 / Real.sinh (2 * x))
       (2 * (-(Real.cosh (2 * K) * 2) / Real.sinh (2 * K) ^ 2)) K := by
     have := (hsin.inv (ne_of_gt hs)).const_mul (2 : ℝ)
@@ -193,16 +201,22 @@ theorem kappaK_Kc : kappaK Kc = 0 := by
   have h1 : Real.sinh (2 * Kc) * Real.sinh (2 * Kc) = 1 := by
     rw [sinh_two_Kc]; norm_num
   have hcrit := critical_point_iff_kappa_zero Kc_pos Kc_pos
-  exact hcrit.2.1 (hcrit.1.1 h1)
+  -- 鎖を逆にたどる: `s_1 s_2 = 1 ⟹ κ = 0`（`critical_point_iff_kappa_zero` の (1) ⟹ (3)）
+  have hκ : kappaP (isoParam Kc Kc_pos) = 0 := hcrit.2.1 (hcrit.1.1 h1)
+  -- `κ = κ(K_c)`（`isotropic_kappa_equals_kappa_of_K`）
+  rw [← kappaP_isoParam Kc Kc_pos]
+  exact hκ
 
 /-- **人手証明 `kappa_of_K_basic` (2)**: `κ(K) = 0 ⟺ K = K_c`（`K > 0`）。
-`κ(K) = 0` なら `critical_point_iff_kappa_zero` の (3) ⟹ (1) で `sinh² 2K = 1`、
-`sinh 2K > 0` より `sinh 2K = 1 = sinh 2K_c`、`sinh` の単射性で `K = K_c`。 -/
+人手の鎖 `κ(K) = 0 ⟺ κ = 0`（`isotropic_kappa_equals_kappa_of_K`）`⟺ s_1 s_2 = 1`（`critical_point_iff_kappa_zero`）
+`⟺ sinh 2K = 1`（`sinh 2K > 0`）`⟺ sinh 2K = sinh 2K_c ⟺ K = K_c`（`sinh` の単射性）。 -/
 theorem kappaK_eq_zero_iff {K : ℝ} (hK : 0 < K) : kappaK K = 0 ↔ K = Kc := by
   constructor
   · intro h
+    -- `κ(K) = 0 ⟹ κ = 0`（`isotropic_kappa_equals_kappa_of_K`。左の `κ` は `def_kappa` のもの）
+    have hκ : kappaP (isoParam K hK) = 0 := by rw [kappaP_isoParam]; exact h
     have hcrit := critical_point_iff_kappa_zero hK hK
-    have h1 : Real.sinh (2 * K) * Real.sinh (2 * K) = 1 := hcrit.1.2 (hcrit.2.2 h)
+    have h1 : Real.sinh (2 * K) * Real.sinh (2 * K) = 1 := hcrit.1.2 (hcrit.2.2 hκ)
     have hs : 0 < Real.sinh (2 * K) := real_sinh_pos_of_pos (by linarith)
     have h3 : Real.sinh (2 * K) = 1 := by nlinarith [h1, hs]
     have h4 : Real.sinh (2 * K) = Real.sinh (2 * Kc) := by rw [h3, sinh_two_Kc]
@@ -304,7 +318,7 @@ noncomputable def hCoshOverSinhSq (t : ℝ) : ℝ := Real.cosh t / Real.sinh t ^
 
 /-- 人手 (4) の証明の `h'(t) = (−1 − cosh² t)/sinh³ t`（`t > 0`）。
 人手の鎖の 1 行目（微分の公式の商）が `HasDerivAt.div`、2 行目（微分の公式の積）が `HasDerivAt.mul`、
-3 行目（`cosh_derivative`・`sinh_derivative`）が mathlib の `Real.hasDerivAt_cosh`・`Real.hasDerivAt_sinh` で、
+3 行目（`cosh_derivative`・`sinh_derivative`）が具体版 `cosh_derivative`・`sinh_derivative` で、
 Lean ではこの 3 行が導関数の値を作る段に入り、下の `calc` は値の側の残りの行
 （`ℝ` の乗法の交換律、`ℝ` の四則（`sinh t ≠ 0`）、`cosh_sinh_basic_properties` (2) の `sinh² t = cosh² t − 1`）を 1 行ずつ追う。 -/
 theorem hasDerivAt_hCoshOverSinhSq {t : ℝ} (ht : 0 < t) :
@@ -312,9 +326,9 @@ theorem hasDerivAt_hCoshOverSinhSq {t : ℝ} (ht : 0 < t) :
   have hs : Real.sinh t > 0 := real_sinh_pos_of_pos ht
   have hss : Real.sinh t * Real.sinh t ≠ 0 := by positivity
   -- 微分の公式の積: `(sinh·sinh)' = sinh' sinh + sinh sinh'`
-  have hprod := (Real.hasDerivAt_sinh t).mul (Real.hasDerivAt_sinh t)
+  have hprod := (sinh_derivative t).mul (sinh_derivative t)
   -- 微分の公式の商
-  have hquot := (Real.hasDerivAt_cosh t).div hprod hss
+  have hquot := (cosh_derivative t).div hprod hss
   have hfun : hCoshOverSinhSq = fun x => Real.cosh x / (Real.sinh x * Real.sinh x) := by
     funext x; simp only [hCoshOverSinhSq, pow_two]
   have hv :

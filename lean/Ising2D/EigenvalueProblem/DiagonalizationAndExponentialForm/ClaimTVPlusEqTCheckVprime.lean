@@ -9,7 +9,8 @@
 
 原文 Step 1〜4（両者が単位的環準同型かつ線型 → `Z_m, Y_m` 上で一致 →
 一致する元の集合 `ℰ` が部分代数 → `Z_Y_generate_algebra` で `ℰ = Mat(2^M,ℂ)`）は、
-mathlib の `AlgHom.equalizer`（2 つの代数準同型が一致する部分代数）と
+mathlib の `AlgHom.equalizer`（2 つの代数準同型が一致する部分代数。`T_g` はこの証明の中でだけ
+代数の準同型として組む）と
 013 章の `Ising2D.checkZ_checkY_generate_algebra`（`Ǎdjoin{Ž,Y̌} = ⊤`）で尽きる。
 
 原文が `Z_m, Y_m` を経由している（Step 2 で `recover_Z_Y_from_check_Z_Y` を使う）のに対し、
@@ -37,8 +38,26 @@ theorem TConj_eq_of_eq_on_checkZY (hM : M ≠ 0) (u v : (TensorPow M)ˣ)
     (hY : ∀ j : Fin M,
       TConj u (checkY M (finIndexToZZ M j)) = TConj v (checkY M (finIndexToZZ M j))) :
     ∀ x : TensorPow M, TConj u x = TConj v x := by
+  -- 原文 Step 1: `T_w` は単位的環準同型かつ ℂ 線型（スカラーを固定する）。`AlgHom.equalizer` に渡すため、
+  -- この証明の中でだけ `T_w` を ℂ 代数の準同型として組む。
+  let conjAlgHom : (TensorPow M)ˣ → TensorPow M →ₐ[ℂ] TensorPow M := fun w =>
+    { toFun := TConj w
+      map_one' := by rw [TConj_apply, mul_one, Units.mul_inv]
+      map_mul' := fun a b => by
+        simp only [TConj_apply]
+        rw [show (w : TensorPow M) * a * ((w⁻¹ : (TensorPow M)ˣ) : TensorPow M) *
+              ((w : TensorPow M) * b * ((w⁻¹ : (TensorPow M)ˣ) : TensorPow M))
+            = (w : TensorPow M) * a * (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M) * (w : TensorPow M)) *
+              b * ((w⁻¹ : (TensorPow M)ˣ) : TensorPow M) by noncomm_ring,
+          Units.inv_mul, mul_one, mul_assoc (w : TensorPow M) a b]
+      map_zero' := by rw [TConj_apply, mul_zero, zero_mul]
+      map_add' := fun a b => by simp only [TConj_apply, mul_add, add_mul]
+      commutes' := fun r => by
+        show (w : TensorPow M) * algebraMap ℂ (TensorPow M) r * ((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)
+          = algebraMap ℂ (TensorPow M) r
+        rw [← Algebra.commutes, mul_assoc, Units.mul_inv, mul_one] }
   have hle : Algebra.adjoin ℂ (checkZYSet M)
-      ≤ AlgHom.equalizer (TConj u).toAlgHom (TConj v).toAlgHom := by
+      ≤ AlgHom.equalizer (conjAlgHom u) (conjAlgHom v) := by
     apply Algebra.adjoin_le
     rintro w (⟨j, rfl⟩ | ⟨j, rfl⟩)
     · exact hZ j
@@ -54,7 +73,7 @@ theorem TConj_eq_of_eq_on_checkZY (hM : M ≠ 0) (u v : (TensorPow M)ˣ)
 theorem TVPlus_eq_TCheckVprime (P : IsingParam) (g : ℤ → ℂ) (hM : M ≠ 0)
     (hgconj : ∀ μ : ℤ, CheckIndex M μ → g ((M : ℤ) + 1 - μ) = g μ)
     (uPlus : (TensorPow M)ˣ)
-    (hT : ∀ j : Fin M, ActsBy (TConj uPlus).toLinearMap
+    (hT : ∀ j : Fin M, ActsBy (TConj uPlus)
       (checkZ M (finIndexToZZ M j)) (checkY M (finIndexToZZ M j))
       (AMat P.const (thetaTilde M (finIndexToZZ M j))))
     (hlamPlus : ∀ j : Fin M,
@@ -63,7 +82,9 @@ theorem TVPlus_eq_TCheckVprime (P : IsingParam) (g : ℤ → ℂ) (hM : M ≠ 0)
       ((lambdaMinusR P.const (thetaTilde M (finIndexToZZ M j)) : ℝ) : ℂ) = Complex.exp (-g (finIndexToZZ M j))) :
     ∀ x : TensorPow M, TConj uPlus x = TConj (checkVprimeUnits P.const M g) x :=
   TConj_eq_of_eq_on_checkZY hM uPlus (checkVprimeUnits P.const M g)
-    (fun j => (TVPlus_eq_TCheckVprime_on_checkZY P g hM hgconj hT hlamPlus hlamMinus j).1)
-    (fun j => (TVPlus_eq_TCheckVprime_on_checkZY P g hM hgconj hT hlamPlus hlamMinus j).2)
+    (fun j => (TVPlus_eq_TCheckVprime_on_checkZY P g hM hgconj (TConj_preservesLinComb uPlus)
+      hT hlamPlus hlamMinus j).1)
+    (fun j => (TVPlus_eq_TCheckVprime_on_checkZY P g hM hgconj (TConj_preservesLinComb uPlus)
+      hT hlamPlus hlamMinus j).2)
 
 end Ising2D

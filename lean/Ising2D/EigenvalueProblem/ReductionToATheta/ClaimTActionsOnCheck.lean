@@ -309,7 +309,7 @@ theorem TConj_V2_checkY {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
 `T_actions_on_check_Z_Y` の第 1・第 2 式を 2 列へ同時に使い（`ActsBy` の定義が行ベクトルと行列の積の定義）、
 `def_B1_theta_B2` の成分と突き合わせる。 -/
 theorem actsBy_TConj_V1plusHalf (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
-    ActsBy (TConj (V1plusHalfUnits M K1)).toLinearMap (checkZ M μ) (checkY M μ)
+    ActsBy (TConj (V1plusHalfUnits M K1)) (checkZ M μ) (checkY M μ)
       (B1mat K1 ((thetaTilde M μ : ℝ) : ℂ)) := by
   constructor
   · change TConj (V1plusHalfUnits M K1) (checkZ M μ) = _
@@ -323,7 +323,7 @@ theorem actsBy_TConj_V1plusHalf (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
 `(T_{V_2}(check(Z)_μ), T_{V_2}(check(Y)_μ)) = (check(Z)_μ, check(Y)_μ) B_2`
 （人手の `V_2` 版は `actsBy_TConj_V2_check`）。 -/
 theorem actsBy_TConj_V2H2Form_check {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℝ) (μ : ℤ) :
-    ActsBy (TConj (V2H2FormUnits M hs2 K2star)).toLinearMap (checkZ M μ) (checkY M μ)
+    ActsBy (TConj (V2H2FormUnits M hs2 K2star)) (checkZ M μ) (checkY M μ)
       (B2mat K2star) := by
   constructor
   · change TConj (V2H2FormUnits M hs2 K2star) (checkZ M μ) = _
@@ -334,7 +334,7 @@ theorem actsBy_TConj_V2H2Form_check {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℝ) (μ
 /-- **原文 `calc_of_TxT_check_Z_Y` の第 2 式**（`V_2` は `def_transfer_matrix` の `V_2`）:
 `(T_{V_2}(check(Z)_μ), T_{V_2}(check(Y)_μ)) = (check(Z)_μ, check(Y)_μ) B_2`。 -/
 theorem actsBy_TConj_V2_check {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
-    ActsBy (TConj (V2Units M hK2)).toLinearMap (checkZ M μ) (checkY M μ)
+    ActsBy (TConj (V2Units M hK2)) (checkZ M μ) (checkY M μ)
       (B2mat ((Kstar K2 : ℝ) : ℂ)) := by
   constructor
   · change TConj (V2Units M hK2) (checkZ M μ) = _
@@ -369,6 +369,10 @@ theorem linearity_of_T_on_check (g : (TensorPow M)ˣ) (a b : ℂ) (X W : TensorP
         rw [smul_mul_matrix_tensorPow a, smul_mul_matrix_tensorPow b]            -- `scalar_multiple_factors_out_of_left_factor` を 2 か所
     _ = a • TConj g X + b • TConj g W := by
         rw [TConj_apply, TConj_apply]                                            -- `def_T_g` を 2 か所
+
+/-- `linearity_of_T_on_check` を述語 `PreservesLinComb` の形で述べたもの。 -/
+theorem TConj_preservesLinComb (g : (TensorPow M)ˣ) : PreservesLinComb (TConj g) :=
+  linearity_of_T_on_check g
 
 /-- **本文 `linearity_of_T_on_check_Z_Y`**: `g = (V_1^{(+)})^{1/2}` への特殊化。
 人手は `μ ∈ M̌` について述べるが、証明（`linearity_of_T` の代入）は `μ` の範囲を使わないので、

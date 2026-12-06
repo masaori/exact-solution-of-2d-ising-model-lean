@@ -86,6 +86,17 @@ open Ising2D.NecSuf (sinhc twoDimConjMat)
 
 variable {M : ℕ}
 
+/-- ℂ-線型性を保つ写像の合成は ℂ-線型性を保つ（`S` と `T` の線型性を順に使う）。 -/
+theorem PreservesLinComb.comp {A : Type*} [AddCommMonoid A] [Module ℂ A] {S T : A → A} (hS : PreservesLinComb S) (hT : PreservesLinComb T) :
+    PreservesLinComb (S ∘ T) := fun a b X W => by
+  show S (T (a • X + b • W)) = a • S (T X) + b • S (T W)
+  rw [hT, hS]
+
+/-- `T_{(V)} = T_{g_1} ∘ T_{g_2} ∘ T_{g_1}` の ℂ-線型性（3 つの `T_g` の線型性 `linearity_of_T_on_check` を順に使う）。 -/
+theorem TV_preservesLinComb (g1 g2 : (TensorPow M)ˣ) : PreservesLinComb (TV g1 g2) :=
+  (TConj_preservesLinComb g1).comp ((TConj_preservesLinComb g2).comp (TConj_preservesLinComb g1))
+
+
 /-! ## 位相因子と `θ_μ` -/
 
 /-- `exp(-i 2πμ/M) = exp(-θ_μ i)`（`θ_μ = 2πμ/M`）。`M = 0` でも両辺 `1` で成り立つ。 -/
@@ -137,7 +148,7 @@ private theorem exp_neg_mul_exp (θ : ℂ) :
 /-- **原文 `012` の第 1・第 2 式**（`T_{(V_1^{(±)})^{1/2}}` の作用行列は `B_1(θ_μ)`）。
 原文が明示的な仮定として置いていたものを、ここで**証明する**。 -/
 theorem actsBy_TConj_V1pmHalf (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) :
-    ActsBy (TConj (V1pmHalfUnits M K1 1)).toLinearMap (hatZMinus M μ) (hatY M μ)
+    ActsBy (TConj (V1pmHalfUnits M K1 1)) (hatZMinus M μ) (hatY M μ)
       (B1mat K1 ((thetaMu M μ : ℝ) : ℂ)) := by
   rw [B1mat_eq_twoDimConjMat]
   refine actsBy_TConj_matExpUnits (ad_V1pmHalf_hatZMinus hM K1 μ) (ad_V1pmHalf_hatY hM K1 μ) ?_
@@ -173,7 +184,7 @@ theorem ad_V2H2Form_hatY (hM : M ≠ 0) (K2star : ℂ) (μ : ℤ) :
 /-- **原文 `012` の第 3・第 4 式**（`T_{V_2}` の作用行列は `B_2`）。
 `V_2` のスカラー因子 `(2s_2)^{M/2}` は共役で打ち消える。 -/
 theorem actsBy_TConj_V2H2Form (hM : M ≠ 0) {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℂ) (μ : ℤ) :
-    ActsBy (TConj (V2H2FormUnits M hs2 K2star)).toLinearMap (hatZMinus M μ) (hatY M μ)
+    ActsBy (TConj (V2H2FormUnits M hs2 K2star)) (hatZMinus M μ) (hatY M μ)
       (B2mat K2star) := by
   rw [B2mat_eq_twoDimConjMat]
   refine actsBy_TConj_smulUnits _ ?_
@@ -190,7 +201,8 @@ theorem actsBy_TConj_V2H2Form (hM : M ≠ 0) {s2 : ℝ} (hs2 : 0 < s2) (K2star :
 仮定から先（合成則による `B_1 B_2 B_1` の計算と `B_1 B_2 B_1 = A(θ)`）をここで証明する。
 仮定は下の `actsBy_TConj_V1pmHalf`・`actsBy_TConj_V2H2Form` で埋まり、無条件版が `TV_hatZ_hatY` である。 -/
 theorem TV_hatZ_hatY_of_action (K : IsingConst) (μ : ℤ) (K1 K2star : ℂ) (θ : ℝ)
-    (T1 T2 : TensorPow M →ₗ[ℂ] TensorPow M)
+    (T1 T2 : TensorPow M → TensorPow M)
+    (hT1lin : PreservesLinComb T1) (hT2lin : PreservesLinComb T2)
     (hT1 : ActsBy T1 (hatZMinus M μ) (hatY M μ) (B1mat K1 (θ : ℂ)))
     (hT2 : ActsBy T2 (hatZMinus M μ) (hatY M μ) (B2mat K2star))
     (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
@@ -198,24 +210,25 @@ theorem TV_hatZ_hatY_of_action (K : IsingConst) (μ : ℤ) (K1 K2star : ℂ) (θ
     (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
     (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
     (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    ActsBy (T1 ∘ₗ T2 ∘ₗ T1) (hatZMinus M μ) (hatY M μ) (AMat K θ) := by
-  have h := (hT1.comp hT2).comp hT1
+    ActsBy (T1 ∘ T2 ∘ T1) (hatZMinus M μ) (hatY M μ) (AMat K θ) := by
+  have h := (hT1.comp hT2 hT2lin).comp hT1 hT1lin
   rw [← mul_assoc] at h
   rwa [B1_mul_B2_mul_B1_eq_AMat K K1 K2star θ hc1 hs1 hc2star hs2star hdual] at h
 
 /-- 上を `T_{(V)} = T_{g_1} ∘ T_{g_2} ∘ T_{g_1}` の形で述べたもの。 -/
 theorem TV_hatZ_hatY_of_action' (K : IsingConst) (μ : ℤ) (K1 K2star : ℂ) (θ : ℝ)
     (g1 g2 : (TensorPow M)ˣ)
-    (hT1 : ActsBy (TConj g1).toLinearMap (hatZMinus M μ) (hatY M μ) (B1mat K1 (θ : ℂ)))
-    (hT2 : ActsBy (TConj g2).toLinearMap (hatZMinus M μ) (hatY M μ) (B2mat K2star))
+    (hT1 : ActsBy (TConj g1) (hatZMinus M μ) (hatY M μ) (B1mat K1 (θ : ℂ)))
+    (hT2 : ActsBy (TConj g2) (hatZMinus M μ) (hatY M μ) (B2mat K2star))
     (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
     (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
     (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
     (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
     (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    ActsBy (TV g1 g2).toLinearMap (hatZMinus M μ) (hatY M μ) (AMat K θ) := by
+    ActsBy (TV g1 g2) (hatZMinus M μ) (hatY M μ) (AMat K θ) := by
   have h := TV_hatZ_hatY_of_action K μ K1 K2star θ
-    (TConj g1).toLinearMap (TConj g2).toLinearMap hT1 hT2 hc1 hs1 hc2star hs2star hdual
+    (TConj g1) (TConj g2) (TConj_preservesLinComb g1) (TConj_preservesLinComb g2)
+    hT1 hT2 hc1 hs1 hc2star hs2star hdual
   exact h
 
 /-! ## `T_{(V)}` の作用（原文 `<T_V_hatZ_hatY>`、無条件版） -/
@@ -237,7 +250,7 @@ theorem TV_hatZ_hatY (hM : M ≠ 0) (K : IsingConst) (μ : ℤ) (K1 K2star : ℂ
     (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
     (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
     (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    ActsBy (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)).toLinearMap
+    ActsBy (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star))
       (hatZMinus M μ) (hatY M μ) (AMat K (thetaMu M μ)) :=
   TV_hatZ_hatY_of_action' K μ K1 K2star (thetaMu M μ) _ _
     (actsBy_TConj_V1pmHalf hM K1 μ) (actsBy_TConj_V2H2Form hM hs2 K2star μ)
@@ -259,9 +272,9 @@ theorem TV_psiDag (hM : M ≠ 0) (μ : ℤ) (t : ℂ) (K1 K2star : ℂ) {s2 : �
     (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
     (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
     (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)).toLinearMap (psiDag K M μ t)
+    (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)) (psiDag K M μ t)
       = Dmat K (thetaMu M μ) t 0 0 • psiDag K M μ t :=
-  TV_psiDag_of_action K hM μ t ht hg _
+  TV_psiDag_of_action K hM μ t ht hg _ (TV_preservesLinComb _ _)
     (TV_hatZ_hatY hM K μ K1 K2star hs2 hc1 hs1 hc2star hs2star hdual)
 
 /-- **原文 `<commutation_V_psi>` 第 2 式（無条件版）**: `T_{(V)}(ψ_μ) = λ_{-,μ} ψ_μ`。 -/
@@ -273,9 +286,9 @@ theorem TV_psi (hM : M ≠ 0) (μ : ℤ) (t : ℂ) (K1 K2star : ℂ) {s2 : ℝ} 
     (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
     (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
     (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)).toLinearMap (psi K M μ t)
+    (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)) (psi K M μ t)
       = Dmat K (thetaMu M μ) t 1 1 • psi K M μ t :=
-  TV_psi_of_action K hM μ t ht hg _
+  TV_psi_of_action K hM μ t ht hg _ (TV_preservesLinComb _ _)
     (TV_hatZ_hatY hM K μ K1 K2star hs2 hc1 hs1 hc2star hs2star hdual)
 
 /-- 上の 2 式を原文の `λ_{±,μ} = γ_1(θ_μ) ∓ i t` の明示形で書いた無条件版。 -/
@@ -287,11 +300,11 @@ theorem TV_psiDag_psi (hM : M ≠ 0) (μ : ℤ) (t : ℂ) (K1 K2star : ℂ) {s2 
     (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
     (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
     (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)).toLinearMap (psiDag K M μ t)
+    (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)) (psiDag K M μ t)
         = (gamma1 K (thetaMu M μ) - Complex.I * t) • psiDag K M μ t
-      ∧ (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)).toLinearMap (psi K M μ t)
+      ∧ (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)) (psi K M μ t)
         = (gamma1 K (thetaMu M μ) + Complex.I * t) • psi K M μ t :=
-  TV_psiDag_psi_of_action K hM μ t ht hg _
+  TV_psiDag_psi_of_action K hM μ t ht hg _ (TV_preservesLinComb _ _)
     (TV_hatZ_hatY hM K μ K1 K2star hs2 hc1 hs1 hc2star hs2star hdual)
 
 end Ising2D

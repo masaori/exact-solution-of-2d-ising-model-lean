@@ -205,9 +205,6 @@ theorem arsinh_eq_log_form (y : ℝ) : Real.arsinh y = Real.log (y + Real.sqrt (
   rw [Real.arsinh]
   ring_nf
 
-/-- 人手証明 (4): `sinh (arcsinh y) = y`。 -/
-theorem sinh_arsinh_eq (y : ℝ) : Real.sinh (Real.arsinh y) = y := Real.sinh_arsinh y
-
 /-- 人手証明 (4): `sinh u = y ⟺ u = arcsinh y`。 -/
 theorem sinh_eq_iff_eq_arsinh (u y : ℝ) : Real.sinh u = y ↔ u = Real.arsinh y := by
   constructor
@@ -255,10 +252,5 @@ theorem sinh_le_mul_cosh_of_nonneg {t : ℝ} (ht : 0 ≤ t) : Real.sinh t ≤ t 
             (fun u _ => by simpa using (hasDerivAt_id u).mul_const (Real.cosh t)) intervalIntegrable_const
       _ = t * Real.cosh t - 0 := by rw [zero_mul]  -- real_zero_times_is_zero（x → cosh t）
       _ = t * Real.cosh t := sub_zero (t * Real.cosh t)  -- real_minus_zero_is_self（a → t cosh t）
-
-/-- 人手証明 (5) そのもの。 -/
-theorem cosh_addition_and_half_angle_five {t : ℝ} (ht : 0 ≤ t) :
-    t ≤ Real.sinh t ∧ Real.sinh t ≤ t * Real.cosh t :=
-  ⟨self_le_sinh_of_nonneg ht, sinh_le_mul_cosh_of_nonneg ht⟩
 
 end Ising2D

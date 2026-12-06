@@ -23,7 +23,7 @@ namespace Ising2D
 variable {M : ℕ}
 
 /-- `T_1 = id`（`TConj` の単位性）。 -/
-theorem TConj_one_apply {A : Type*} [Ring A] [Algebra ℂ A] (x : A) : TConj (1 : Aˣ) x = x := by
+theorem TConj_one_apply {A : Type*} [Ring A] (x : A) : TConj (1 : Aˣ) x = x := by
   rw [TConj_apply]
   simp
 
@@ -37,8 +37,8 @@ theorem commute_of_TConj_eq (u v : (TensorPow M)ˣ)
     rw [← TConj_trans]
     show TConj v⁻¹ (TConj u x) = x
     rw [h x]
-    show TConj v⁻¹ (TConj v x) = x
-    rw [← AlgEquiv.trans_apply, TConj_trans, inv_mul_cancel, TConj_one_apply]
+    show (TConj v⁻¹ ∘ TConj v) x = x
+    rw [TConj_trans, inv_mul_cancel, TConj_one_apply]
   rw [TConj_apply] at hWx
   calc ((v⁻¹ * u : (TensorPow M)ˣ) : TensorPow M) * x
       = (((v⁻¹ * u : (TensorPow M)ˣ) : TensorPow M) * x
@@ -75,7 +75,7 @@ theorem exists_smul_of_TConj_eq (u v : (TensorPow M)ˣ)
 theorem VPlus_eq_smul_checkVprime (P : IsingParam) (g : ℤ → ℂ) (hM : M ≠ 0)
     (hgconj : ∀ μ : ℤ, CheckIndex M μ → g ((M : ℤ) + 1 - μ) = g μ)
     (uPlus : (TensorPow M)ˣ)
-    (hT : ∀ j : Fin M, ActsBy (TConj uPlus).toLinearMap
+    (hT : ∀ j : Fin M, ActsBy (TConj uPlus)
       (checkZ M (finIndexToZZ M j)) (checkY M (finIndexToZZ M j))
       (AMat P.const (thetaTilde M (finIndexToZZ M j))))
     (hlamPlus : ∀ j : Fin M,

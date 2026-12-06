@@ -503,14 +503,6 @@ theorem concatenated_bases_of_direct_sum_form_basis {Vs U W : Set (Matrix ι κ 
     · exact hu.2 _ hy0 t
     · exact hw.2 _ hz0 t
 
-/-- `concatenated_bases_of_direct_sum_form_basis` の「とくに」: `dim_ℂ V = dim_ℂ U + dim_ℂ W`。 -/
-theorem dim_of_direct_sum_of_two {Vs U W : Set (Matrix ι κ ℂ)} (hV : IsSubspaceMat Vs)
-    (hU : IsSubspaceMat U) (hW : IsSubspaceMat W) (hds : IsDirectSumOfTwoMat Vs U W) :
-    matDim Vs hV = matDim U hU + matDim W hW := by
-  obtain ⟨u, hu⟩ := matDim_spec U hU
-  obtain ⟨w, hw⟩ := matDim_spec W hW
-  exact matDim_eq_of_isBasis hV (concatenated_bases_of_direct_sum_form_basis hU hW hds hu hw)
-
 end DirectSum
 
 /-- **`matrix_of_basis_columns_has_inverse`**: 基底 `v_1, …, v_n` を列に並べた `P` は両側逆行列を持つ。 -/

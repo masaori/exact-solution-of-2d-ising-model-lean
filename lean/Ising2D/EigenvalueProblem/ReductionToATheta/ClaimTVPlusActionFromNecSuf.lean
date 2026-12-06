@@ -30,13 +30,13 @@ theorem TVPlus_checkZ_checkY_of_necSuf (hM : M ≠ 0) (K : IsingConst) (μ : ℤ
     (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
     (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
     (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    ActsBy (TVPlus M hs2 K1 K2star).toLinearMap (checkZ M μ) (checkY M μ)
+    ActsBy (TVPlus M hs2 K1 K2star) (checkZ M μ) (checkY M μ)
       (AMat K (thetaTilde M μ)) := by
   have h₁ := actsBy_TConj_V1plusHalf hM K1 μ
   have h₂ := actsBy_TConj_V2H2Form_check (M := M) hs2 K2star μ
-  rw [actsBy_iff_actsBy_necSuf, TConj_toLinearMap_eq_TConj_necSuf] at h₁ h₂
+  rw [TConj_eq_TConj_necSuf, actsBy_iff_actsBy_necSuf] at h₁ h₂
   have h := NecSuf.actsBy_TV_sandwich h₁ h₂
-  rw [← TV_toLinearMap_eq_TV_necSuf, ← actsBy_iff_actsBy_necSuf] at h
+  rw [← actsBy_iff_actsBy_necSuf, ← TV_eq_TV_necSuf] at h
   rw [TVPlus]
   rwa [factorization_of_A_thetaTilde (M := M) K K1 K2star μ hc1 hs1 hc2star hs2star hdual] at h
 

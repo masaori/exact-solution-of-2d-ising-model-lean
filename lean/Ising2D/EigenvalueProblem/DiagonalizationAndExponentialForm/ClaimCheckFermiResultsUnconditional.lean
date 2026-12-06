@@ -118,7 +118,7 @@ theorem TCheckVprime_checkPsi_pair (hM : M ≠ 0) (j : Fin M) :
 theorem TVPlus_eq_TCheckVprime' (hM : M ≠ 0)
     (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
     (uPlus : (TensorPow M)ˣ)
-    (hT : ∀ j : Fin M, ActsBy (TConj uPlus).toLinearMap
+    (hT : ∀ j : Fin M, ActsBy (TConj uPlus)
       (checkZ M (finIndexToZZ M j)) (checkY M (finIndexToZZ M j))
       (AMat P.const (thetaTilde M (finIndexToZZ M j)))) :
     ∀ x : TensorPow M,
@@ -134,7 +134,7 @@ theorem TVPlus_eq_TCheckVprime' (hM : M ≠ 0)
 theorem VPlus_eq_smul_checkVprime' (hM : M ≠ 0)
     (hdual : P.const.c2 * P.const.s2star = P.const.c2star)
     (uPlus : (TensorPow M)ˣ)
-    (hT : ∀ j : Fin M, ActsBy (TConj uPlus).toLinearMap
+    (hT : ∀ j : Fin M, ActsBy (TConj uPlus)
       (checkZ M (finIndexToZZ M j)) (checkY M (finIndexToZZ M j))
       (AMat P.const (thetaTilde M (finIndexToZZ M j)))) :
     ∃ c : ℂ, c ≠ 0 ∧
@@ -156,7 +156,7 @@ theorem sinh_two_K2_pos (P : IsingParam) : 0 < Real.sinh (2 * P.K2) :=
 /-- 014 章 `T_V_plus_check_Z_Y`: 本章の仮定 `hT` は（双対関係の下で）無条件に成り立つ。 -/
 theorem TVPlus_actsBy_checkZY (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
     (hdual : P.const.c2 * P.const.s2star = P.const.c2star) (μ : ℤ) :
-    ActsBy (TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ))).toLinearMap
+    ActsBy (TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ)))
       (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ)) := by
   have hdualC : ((P.const.s2star : ℝ) : ℂ) * ((P.const.c2 : ℝ) : ℂ)
       = ((P.const.c2star : ℝ) : ℂ) := by
@@ -183,6 +183,7 @@ theorem TVPlus_checkPsiDag_checkPsi (hM : M ≠ 0) (μ : ℤ) :
   TVPlus_checkPsiDag_psi_of_action P M hM μ
     (lambdaPlusR_eq_exp_gammaTildeC P P.c2_mul_s2star_eq_c2star hM μ)
     (lambdaMinusR_eq_exp_gammaTildeC P P.c2_mul_s2star_eq_c2star hM μ)
+    (TConj_preservesLinComb _)
     (TVPlus_actsBy_checkZY P hM P.c2_mul_s2star_eq_c2star μ)
 
 /-- **本章の結論の完全な無条件版**（残る仮定は双対関係 `hdual` だけ）:

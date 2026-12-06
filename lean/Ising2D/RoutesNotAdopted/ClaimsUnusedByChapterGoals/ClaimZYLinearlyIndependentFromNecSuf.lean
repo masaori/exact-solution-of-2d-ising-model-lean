@@ -29,6 +29,12 @@ import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimZYLinearlyIndepe
 
 namespace Ising2D
 
+/-- 具体版の `pauliFamily_sum_eq_zero_coeffs`（人手 Step 1 の線型独立性）を mathlib の `LinearIndependent` の形で述べたもの。
+具体版は mathlib の線型代数の一般論を直接使わないので、mathlib の形との一致はこの導出のファイルに置く。 -/
+theorem pauliFamily_linearIndependent : LinearIndependent ℂ pauliFamily := by
+  rw [Fintype.linearIndependent_iff]
+  exact pauliFamily_sum_eq_zero_coeffs
+
 variable {M : ℕ}
 
 /-- `TensorPow M` ではスカラーが忠実に入る: `s I = 0` なら `s = 0`。

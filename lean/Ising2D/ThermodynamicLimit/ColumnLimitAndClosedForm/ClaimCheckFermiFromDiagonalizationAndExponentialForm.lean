@@ -321,14 +321,6 @@ noncomputable def checkFermiOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) : Check
       rw [if_neg hne, if_neg hij, zero_smul]
   hstar j := checkPsiDag_conjTranspose P hM (finIndexToZZ M j)
 
-@[simp]
-theorem checkFermiOf_cre (P : IsingParam) (hM : M ≠ 0) (j : Fin M) :
-    (checkFermiOf P hM).cre j = checkPsiDag P.const M (finIndexToZZ M j) := rfl
-
-@[simp]
-theorem checkFermiOf_ann (P : IsingParam) (hM : M ≠ 0) (j : Fin M) :
-    (checkFermiOf P hM).ann j = checkPsi P.const M ((M : ℤ) + 1 - finIndexToZZ M j) := rfl
-
 /-- `ň_μ = ψ̌_μ^† ψ̌_{M+1-μ}`（章 016 の `checkX` の被加数と同じ形）。 -/
 theorem checkFermiOf_nOp (P : IsingParam) (hM : M ≠ 0) (j : Fin M) :
     (checkFermiOf P hM).nOp j

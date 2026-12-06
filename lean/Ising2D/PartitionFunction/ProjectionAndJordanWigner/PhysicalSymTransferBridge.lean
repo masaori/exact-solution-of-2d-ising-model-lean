@@ -128,7 +128,9 @@ theorem symmetrized_transfer_matrix_on_sectors {K2 : ℝ} (K1 : ℝ)
   -- `V1_restriction_to_eigenspaces` の右辺の指数の中身は、結合定数 `K_1/2` で `(i/2)K_1H_1^{(+)}`
   have hhalf : V1plus M (((K1 / 2 : ℝ) : ℂ)) = C := by
     dsimp [C]
-    rw [V1plus_exponential_representation, V1plusHalf]
+    -- `def_H1_plus` の行: `V_1^{(+)}` の指数の中身を書き下す
+    change matExp ((Complex.I * (((K1 / 2 : ℝ) : ℂ))) • H1plus M) = V1plusHalf M (K1 : ℂ)
+    rw [V1plusHalf]
     congr 1
     rw [Complex.ofReal_div]
     norm_num

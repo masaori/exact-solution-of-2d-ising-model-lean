@@ -745,6 +745,7 @@ u \neq v
     kind: "claim",
     title: { tex: String.raw`\sinh' = \cosh` },
     labels: ["sinh_derivative"],
+    lean: ["Ising2D.sinh_derivative"],
     statement: [
       paragraph([
         ref("def_cosh_sinh"),
@@ -805,6 +806,7 @@ u \neq v
     kind: "claim",
     title: { tex: String.raw`\cosh' = \sinh` },
     labels: ["cosh_derivative"],
+    lean: ["Ising2D.cosh_derivative"],
     statement: [
       paragraph([
         ref("def_cosh_sinh"),
@@ -2235,6 +2237,7 @@ t - \sin t
     kind: "claim",
     title: { tex: String.raw`9.8696 \leq \pi^2 \leq 9.8697` },
     labels: ["pi_squared_numerical_bounds"],
+    lean: ["Ising2D.pi_squared_numerical_bounds"],
     statement: [
       paragraph([
         ref("remark_real_analysis_facts_R3_R4"),
@@ -2316,6 +2319,7 @@ t - \sin t
     kind: "claim",
     title: { tex: String.raw`0.5887 \leq c_0 \leq 0.5888` },
     labels: ["sine_bound_constant_numerical_bounds"],
+    lean: ["Ising2D.c0_bounds"],
     statement: [
       paragraph([
         ref("def_sine_bound_constant"),
@@ -3821,6 +3825,7 @@ v^2
     kind: "claim",
     title: { tex: String.raw`B \leq 0.88` },
     labels: ["sine_integral_constant_numerical_bound"],
+    lean: ["Ising2D.Bconst_le"],
     statement: [
       paragraph([
         ref("def_sine_integral_constant"),

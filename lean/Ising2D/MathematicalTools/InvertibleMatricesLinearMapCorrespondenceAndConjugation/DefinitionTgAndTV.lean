@@ -22,12 +22,12 @@
 
 ## 形式化の方針
 
-* `T_g` は既存の `Ising2D.Conjugation.*`（`Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/ClaimConjugationIsRingHom.lean`）を
-  再利用する。あちらで `T B (A) = B A B⁻¹` が環自己同型であることまで証明済みなので、
-  ここでは `commutes'`（スカラーを固定すること）だけを足して **ℂ-代数自己同型 `A ≃ₐ[ℂ] A`**
-  に持ち上げる（`TConj`）。ℂ-線型性の本文どおりの具体版は `linearity_of_T_on_check`。
+* `T_g` は本文 `def_T_g` どおり、行列の積で定めた写像 `TConj g : A → A`（`h ↦ g h g⁻¹`）とする。
+  線型写像・代数の自己同型という mathlib の一般論の構造は持たせない。ℂ-線型性は本文 `linearity_of_T` の
+  具体版 `linearity_of_T_on_check` が人手の鎖どおりに示し、それを述語 `PreservesLinComb`
+  （`T(aX + bW) = a T(X) + b T(W)`）の形で使う。`T_{(V)}` も同じく写像 `TV g1 g2 : A → A` とする。
 * 原文の行ベクトル記法 `(T z, T y) = (z, y) B` を述語 `ActsBy T z y B` として定義する。
-  この記法のもとで合成則は `ActsBy T z y P → ActsBy S z y Q → ActsBy (S ∘ₗ T) z y (Q * P)`
+  この記法のもとで合成則は「`ActsBy T z y P`、`ActsBy S z y Q`、`S` の ℂ-線型性 から `ActsBy (S ∘ T) z y (Q * P)`」
   となる（`ActsBy.comp`）。原文が `T_{(V)} = T_{V_1^{1/2}} ∘ T_{V_2} ∘ T_{V_1^{1/2}}` の
   作用を `B_1 B_2 B_1` と計算しているのはこの合成則そのものである。
 * 行ベクトルと `2×2` 行列の積 `(z, y) G` を `rowMul`、行ベクトルへの作用 `(T z, T y)` を `rowApply` とする
@@ -61,33 +61,33 @@
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimConjugationIsRingHom
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
-import Mathlib.Algebra.Algebra.Equiv
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.LinearCombination
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Analysis.Complex.Trigonometric
 
 namespace Ising2D
 
-/-! ## `T_g`（原文 `def_T_g`）: 共役作用を ℂ-代数自己同型として -/
+/-! ## `T_g`（原文 `def_T_g`）: 共役作用を写像 `A → A` として -/
 
 section Conj
 
-variable {A : Type*} [Ring A] [Algebra ℂ A]
+variable {A : Type*} [Ring A]
 
-/-- **原文 `def_T_g`**: `g` が可逆なとき `T_g : X ↦ g X g⁻¹`。
+/-- **原文 `def_T_g`**: `g` が可逆なとき `T_g : h ↦ g h g⁻¹`。
 
-`Ising2D.Conjugation.TMonoidHom g : RingAut A` に「スカラーを固定する」ことを足して
-**ℂ-代数自己同型**に持ち上げたもの。 -/
-def TConj (g : Aˣ) : A ≃ₐ[ℂ] A :=
-  AlgEquiv.ofRingEquiv (f := Conjugation.TMonoidHom g) fun r => by
-    show (g : A) * algebraMap ℂ A r * ((g⁻¹ : Aˣ) : A) = algebraMap ℂ A r
-    rw [← Algebra.commutes, mul_assoc, Units.mul_inv, mul_one]
+本文どおり、行列の積で定めた写像 `A → A` そのものとして置く（線型写像・代数の自己同型という構造は持たせない）。
+ℂ 線型性は本文 `linearity_of_T` の具体版 `linearity_of_T_on_check` が人手の鎖どおりに示す。 -/
+def TConj (g : Aˣ) : A → A := fun h => (g : A) * h * ((g⁻¹ : Aˣ) : A)
 
 @[simp]
 theorem TConj_apply (g : Aˣ) (x : A) : TConj g x = (g : A) * x * ((g⁻¹ : Aˣ) : A) := rfl
 
-/-- 合成則 `T_g ∘ T_h = T_{g h}`（原文 `conjugation_is_ring_homomorphism` (3) の言い換え）。 -/
-theorem TConj_trans (g h : Aˣ) : (TConj h).trans (TConj g) = TConj (g * h) := by
-  ext x
+/-- 合成則 `T_g ∘ T_h = T_{g h}`（原文 `conjugation_is_ring_homomorphism` (3) の言い換え）。
+`(gh)^{-1} = h^{-1}g^{-1}` と行列の積の結合律による。 -/
+theorem TConj_trans (g h : Aˣ) : TConj g ∘ TConj h = TConj (g * h) := by
+  funext x
   change TConj g (TConj h x) = TConj (g * h) x
   rw [TConj_apply, TConj_apply, TConj_apply]
   rw [show (g * h)⁻¹ = h⁻¹ * g⁻¹ by simp]
@@ -96,12 +96,12 @@ theorem TConj_trans (g h : Aˣ) : (TConj h).trans (TConj g) = TConj (g * h) := b
 
 /-- **原文 `def_T_V`**: `T_{(V)}(X) := T_{g_1}(T_{g_2}(T_{g_1}(X)))`
 （`g_1 = (V_1^{(±)})^{1/2}`, `g_2 = V_2`）。 -/
-def TV (g1 g2 : Aˣ) : A ≃ₐ[ℂ] A :=
-  (TConj g1).trans ((TConj g2).trans (TConj g1))
+def TV (g1 g2 : Aˣ) : A → A := fun X => TConj g1 (TConj g2 (TConj g1 X))
 
 /-- `T_{(V)}` は単一の共役 `T_{g_1 g_2 g_1}` に等しい（合成則の帰結）。 -/
 theorem TV_eq_TConj (g1 g2 : Aˣ) : TV g1 g2 = TConj (g1 * g2 * g1) := by
-  rw [TV, TConj_trans, TConj_trans]
+  rw [← TConj_trans, ← TConj_trans]
+  rfl
 
 end Conj
 
@@ -111,31 +111,38 @@ section ActsBy
 
 variable {A : Type*} [AddCommMonoid A] [Module ℂ A]
 
+/-- 写像 `T : A → A` が本文 `linearity_of_T` の形の ℂ 線型性
+`T(aX + bW) = a T(X) + b T(W)` を持つこと。 -/
+def PreservesLinComb (T : A → A) : Prop :=
+  ∀ (a b : ℂ) (X W : A), T (a • X + b • W) = a • T X + b • T W
+
 /-- 原文の行ベクトル記法 `(T z, T y) = (z, y) B` を述語にしたもの。
 
 すなわち `T z = B_{00} z + B_{10} y` かつ `T y = B_{01} z + B_{11} y`
 （`B` の**列**が `T z`, `T y` の `(z, y)` に関する係数）。 -/
-def ActsBy (T : A →ₗ[ℂ] A) (z y : A) (B : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=
+def ActsBy (T : A → A) (z y : A) (B : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=
   T z = B 0 0 • z + B 1 0 • y ∧ T y = B 0 1 • z + B 1 1 • y
 
 /-- **合成則**: `(z,y)` に `P` で作用する `T` のあとに `Q` で作用する `S` を施すと `Q P` で作用する。
-原文が `T_{(V)}` の作用を `B_1 B_2 B_1` と計算しているのはこれ。 -/
-theorem ActsBy.comp {S T : A →ₗ[ℂ] A} {z y : A} {P Q : Matrix (Fin 2) (Fin 2) ℂ}
-    (hT : ActsBy T z y P) (hS : ActsBy S z y Q) : ActsBy (S ∘ₗ T) z y (Q * P) := by
+原文が `T_{(V)}` の作用を `B_1 B_2 B_1` と計算しているのはこれ。`S` の ℂ 線型性 `hSlin` を使う。 -/
+theorem ActsBy.comp {S T : A → A} {z y : A} {P Q : Matrix (Fin 2) (Fin 2) ℂ}
+    (hT : ActsBy T z y P) (hS : ActsBy S z y Q) (hSlin : PreservesLinComb S) :
+    ActsBy (S ∘ T) z y (Q * P) := by
   constructor
   · show S (T z) = _
-    rw [hT.1, map_add, map_smul, map_smul, hS.1, hS.2]
+    rw [hT.1, hSlin, hS.1, hS.2]
     match_scalars <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
   · show S (T y) = _
-    rw [hT.2, map_add, map_smul, map_smul, hS.1, hS.2]
+    rw [hT.2, hSlin, hS.1, hS.2]
     match_scalars <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 /-- **固有ベクトルの移送**（整数運動量の経路 `RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean` が使う）。
 
 `(T z, T y) = (z, y) B` のとき、`B` の固有ベクトル `v`（固有値 `lam`）に対して
-`v_0 z + v_1 y` は `T` の固有値 `lam` の固有ベクトルである。 -/
-theorem ActsBy.eigen {T : A →ₗ[ℂ] A} {z y : A} {B : Matrix (Fin 2) (Fin 2) ℂ}
-    (h : ActsBy T z y B) {v : Fin 2 → ℂ} {lam : ℂ} (hv : B.mulVec v = lam • v) :
+`v_0 z + v_1 y` は `T` の固有値 `lam` の固有ベクトルである。`T` の ℂ 線型性 `hTlin` を使う。 -/
+theorem ActsBy.eigen {T : A → A} {z y : A} {B : Matrix (Fin 2) (Fin 2) ℂ}
+    (h : ActsBy T z y B) (hTlin : PreservesLinComb T) {v : Fin 2 → ℂ} {lam : ℂ}
+    (hv : B.mulVec v = lam • v) :
     T (v 0 • z + v 1 • y) = lam • (v 0 • z + v 1 • y) := by
   have h0 : B 0 0 * v 0 + B 0 1 * v 1 = lam * v 0 := by
     have := congrFun hv 0
@@ -143,7 +150,7 @@ theorem ActsBy.eigen {T : A →ₗ[ℂ] A} {z y : A} {B : Matrix (Fin 2) (Fin 2)
   have h1 : B 1 0 * v 0 + B 1 1 * v 1 = lam * v 1 := by
     have := congrFun hv 1
     simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
-  rw [map_add, map_smul, map_smul, h.1, h.2]
+  rw [hTlin, h.1, h.2]
   match_scalars
   · linear_combination h0
   · linear_combination h1
@@ -154,10 +161,10 @@ def rowMul (p : A × A) (G : Matrix (Fin 2) (Fin 2) ℂ) : A × A :=
   (G 0 0 • p.1 + G 1 0 • p.2, G 0 1 • p.1 + G 1 1 • p.2)
 
 /-- 人手の行ベクトルへの作用 `(T z, T y)`（成分ごとに `T` を施す）。 -/
-def rowApply (T : A →ₗ[ℂ] A) (p : A × A) : A × A := (T p.1, T p.2)
+def rowApply (T : A → A) (p : A × A) : A × A := (T p.1, T p.2)
 
 /-- `ActsBy T z y B` は行ベクトルの等式 `(T z, T y) = (z, y) B` そのものである。 -/
-theorem actsBy_iff_rowApply_eq_rowMul {T : A →ₗ[ℂ] A} {z y : A}
+theorem actsBy_iff_rowApply_eq_rowMul {T : A → A} {z y : A}
     {B : Matrix (Fin 2) (Fin 2) ℂ} :
     ActsBy T z y B ↔ rowApply T (z, y) = rowMul (z, y) B := by
   simp only [ActsBy, rowApply, rowMul, Prod.mk.injEq]

@@ -37,8 +37,7 @@
 
 ## 一般の環での形（下の節 `Ring`）
 
-節 `Ring` は、一般の環 `R` とその可逆元 `B : Rˣ` に対する `T` と、`T_g` を ℂ 代数の自己同型に持ち上げる
-`TConj`（`DefinitionTgAndTV.lean`）の材料 `T_mul`・`T_add`・`T_comp`・`T_T`・`TMonoidHom` だけを持つ（人手と 1 対 1 ではない）。
+節 `Ring` は、一般の環 `R` とその可逆元 `B : Rˣ` に対する `T` だけを持つ（人手と 1 対 1 ではない）。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
@@ -53,44 +52,6 @@ variable {R : Type*} [Ring R]
 
 /-- 共役写像 `T_B(A) = B A B⁻¹`（`B` は環 `R` の可逆元）。 -/
 def T (B : Rˣ) (A : R) : R := (B : R) * A * ((B⁻¹ : Rˣ) : R)
-
-/-- **(1) 乗法的**（一般の環の単元）: `T_B(A C) = T_B(A) T_B(C)`。
-
-結合律と `B⁻¹ B = I` を挿し込む計算だけで示す（mathlib の群作用の一般論には委ねない）。
-`simp` で結合律をまとめて使うので、人手の鎖と 1 段ずつは対応しない。1 対 1 の具体版は節 `ComplexMatrixChains` の `conj_mul_matrix`。 -/
-theorem T_mul (B : Rˣ) (A C : R) : T B (A * C) = T B A * T B C := by
-  calc T B (A * C) = (B : R) * A * C * ((B⁻¹ : Rˣ) : R) := by
-        simp only [T, mul_assoc]
-    _ = (B : R) * A * (((B⁻¹ : Rˣ) : R) * (B : R)) * C * ((B⁻¹ : Rˣ) : R) := by
-        rw [B.inv_mul]; simp only [mul_one]
-    _ = T B A * T B C := by simp only [T, mul_assoc]
-
-/-- 加法性（原文は明示していないが、「環準同型」であるために必要）。
-分配律だけで従う。 -/
-theorem T_add (B : Rˣ) (A C : R) : T B (A + C) = T B A + T B C := by
-  simp only [T, mul_add, add_mul]
-
-/-- **(3) 合成則**: `T_A ∘ T_B = T_{A B}`。 -/
-theorem T_comp (A B : Rˣ) : T A ∘ T B = T (A * B) := by
-  funext x
-  simp only [Function.comp_apply, T, Units.val_mul, mul_inv_rev, Units.val_mul]
-  simp only [mul_assoc]
-
-/-- 合成則の各点版。 -/
-theorem T_T (A B : Rˣ) (x : R) : T A (T B x) = T (A * B) x :=
-  congrFun (T_comp A B) x
-
-/-- 合成則 (3) を「`B ↦ T_B` は群準同型 `Rˣ →* RingAut R` である」という形で述べたもの。 -/
-def TMonoidHom : Rˣ →* RingAut R where
-  toFun B :=
-    { toFun := T B
-      invFun := T B⁻¹
-      left_inv := fun x => by simp [T, mul_assoc]
-      right_inv := fun x => by simp [T, mul_assoc]
-      map_mul' := T_mul B
-      map_add' := T_add B }
-  map_one' := by ext x; simp [T]
-  map_mul' A B := by ext x; simpa using (T_T A B x).symm
 
 end Ring
 

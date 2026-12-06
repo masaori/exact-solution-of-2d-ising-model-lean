@@ -18,15 +18,15 @@
 ## 原文との対応で明示した前提
 
 `K^*` は `def_second_dual_coupling_constant` の `Ising2D.Kstar`（`-(1/2) log(tanh K)`）だけを使う。
-人手の `isotropic_A_equals_one` の鎖の最後の行が `second_dual_coupling_relation` から引く
-`sinh 2K_2 sinh 2K_2^* = 1` は、`duality_c2_star_eq_s2_star_c2` の第一式 `s2star_eq_inv_s2`
-（`sinh 2K^* = 1/sinh 2K`）から得る（`sinh_two_mul_sinh_two_Kstar`）。人手の
+人手の `critical_point_iff_kappa_zero` の準備と `isotropic_A_equals_one` の鎖の最後の行が引く
+`sinh 2K_2 sinh 2K_2^* = 1` は、`second_dual_coupling_relation` の具体版 `Ising2D.second_dual_coupling_relation` を使う。人手の
 `isotropic_kappa_equals_kappa_of_K` の準備 `K_2^* = K^*` は `isoParam_K2star` に当たる。
 -/
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma1LowerBound
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSecondDualCouplingRelation
 
 namespace Ising2D
 
@@ -112,14 +112,6 @@ theorem Sparam_even (κ A θ : ℝ) :
 
 /-! ## 臨界条件 -/
 
-/-- 人手 `second_dual_coupling_relation`（`isotropic_A_equals_one` の鎖の 3→4 行目が引く）の `sinh 2K sinh 2K^* = 1`（`K > 0`）。
-`s2star_eq_inv_s2`（`sinh 2K^* = 1/sinh 2K`）の両辺に `sinh 2K ≠ 0` を掛けたもの。 -/
-theorem sinh_two_mul_sinh_two_Kstar {K : ℝ} (hK : 0 < K) :
-    Real.sinh (2 * K) * Real.sinh (2 * Kstar K) = 1 := by
-  have hs : 0 < Real.sinh (2 * K) := real_sinh_pos_of_pos (by linarith)
-  rw [s2star_eq_inv_s2 hK]
-  field_simp
-
 /-- **人手証明 `critical_point_iff_kappa_zero`**:
 `sinh 2K_1 sinh 2K_2 = 1 ⟺ K_1 = K_2^* ⟺ κ = 0`。 -/
 theorem critical_point_iff_kappa_zero {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2) :
@@ -128,21 +120,28 @@ theorem critical_point_iff_kappa_zero {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2
   -- 人手: `indexed_hyperbolic_abbreviations_positive` の `i = 2` の `s_2 > 0`（`Kstar K1` が人手の `K_1^*`（`def_first_dual_coupling_constant`）に当たる）
   have hs2 : 0 < Real.sinh (2 * K2) :=
     (indexedHyperbolicAbbreviations_pos hK1 hK2 (Kstar_pos hK1) (Kstar_pos hK2)).2.2.2.2.2.1
+  -- 準備の鎖: `s_2^* = (s_2 s_2^*)/s_2`（`s_2 ≠ 0`）`= 1/s_2`（`second_dual_coupling_relation`）
+  have hs2star : Real.sinh (2 * Kstar K2) = 1 / Real.sinh (2 * K2) := by
+    have hrel := second_dual_coupling_relation hK2
+    calc Real.sinh (2 * Kstar K2)
+        = Real.sinh (2 * K2) * Real.sinh (2 * Kstar K2) / Real.sinh (2 * K2) := by
+          field_simp
+      _ = 1 / Real.sinh (2 * K2) := by rw [hrel]
   constructor
   · constructor
     · intro h
-      -- `s_2 > 0` で両辺を割る
+      -- `s_1 s_2 = 1 ⟹ s_1 = 1/s_2`（`s_2 ≠ 0` なので両辺を `s_2` で割る）
       have h1 : Real.sinh (2 * K1) = 1 / Real.sinh (2 * K2) := by
         field_simp at h ⊢; linarith [h]
-      -- `sinh 2K_2^* = 1/s_2`
-      rw [← s2star_eq_inv_s2 hK2] at h1
-      -- `sinh` の単射性（`cosh_addition_and_half_angle` (3)）
+      -- `⟹ s_1 = s_2^*`（準備）
+      rw [← hs2star] at h1
+      -- `⟹ 2K_1 = 2K_2^*`（`sinh_is_injective`）
       have := sinh_injective_real h1
       linarith
     · intro h
-      rw [h]
-      have := sinh_two_mul_sinh_two_Kstar hK2
-      linarith [this]
+      -- `⟸`: `K_1 = K_2^*` を代入し、準備の `s_2^* = 1/s_2` の両辺に `s_2` を掛ける
+      rw [h, hs2star]
+      field_simp
   · constructor
     · intro h; rw [h]; ring
     · intro h; linarith
@@ -162,8 +161,9 @@ theorem isoParam_K2star (K : ℝ) (hK : 0 < K) : (isoParam K hK).K2star = Kstar 
 
 /-- **人手証明 `isotropic_A_equals_one`**: 等方な場合 `A = 1`。 -/
 theorem AP_isoParam (K : ℝ) (hK : 0 < K) : AP (isoParam K hK) = 1 := by
+  -- 鎖: `A = s_1 s_2^* = sinh 2K_1 sinh 2K_2^* = sinh 2K_2 sinh 2K_2^*`（`K_1 = K = K_2`）`= 1`（`second_dual_coupling_relation`）
   rw [AP, isoParam_K2star]
-  exact sinh_two_mul_sinh_two_Kstar hK
+  exact second_dual_coupling_relation hK
 
 /-- 人手の定義 `def_isotropic_kappa_of_K` の `κ(K) = 2K - 2K^*`。 -/
 noncomputable def kappaK (K : ℝ) : ℝ := 2 * K - 2 * Kstar K

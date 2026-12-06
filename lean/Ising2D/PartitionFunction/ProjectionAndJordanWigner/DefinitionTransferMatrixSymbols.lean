@@ -662,22 +662,6 @@ theorem xString_succ (m : ℕ) (h : m < M) :
     rw [if_neg (by omega : ¬ ((i : ℕ) < m + 1)), if_neg (by omega : ¬ ((i : ℕ) < m)),
       if_neg hne, mul_one]
 
-/-- `P_m P_m = I` を、クロネッカー積の因子ごとに `σ^xσ^x = I` を当てて示した形。
-人手 `Z_Y_generate_algebra` Step 2 の二乗の式の鎖と 1 対 1 の具体版は `sigmaXPrefixProduct_mul_self`（`ClaimZYGenerateAlgebra.lean`）。 -/
-@[simp]
-theorem xString_mul_self (m : ℕ) : xString M m * xString M m = 1 := by
-  rw [xString, ← siteProd_mul]
-  have h : ((fun i : Fin M => if (i : ℕ) < m then pauliX else 1) *
-      (fun i : Fin M => if (i : ℕ) < m then pauliX else 1)) = 1 := by
-    funext i
-    -- 人手の「第 `1` から第 `m` 因子」は人手の添字 `finIndexToZZ M i` が `ι_{ℕ→ℤ}(m)` 以下であること（`def_index_set_from_one_to_n`）
-    by_cases hi : finIndexToZZ M i ≤ inclusionNNtoZZ m
-    · have hv : (i : ℕ) < m := (finIndexToZZ_le_inclusion_iff_val_lt M i m).1 hi
-      simp [Pi.mul_apply, hv]
-    · have hv : ¬ (i : ℕ) < m := fun hv => hi ((finIndexToZZ_le_inclusion_iff_val_lt M i m).2 hv)
-      simp [Pi.mul_apply, hv]
-  rw [h, siteProd_one]
-
 /-- 原文どおりの分解 `σ^x_1 ⋯ σ^x_{m-1} A_m = (σ^x_1 ⋯ σ^x_{m-1}) · A_m`。
 `Z_m`（`A = σ^z`）と `Y_m`（`A = σ^y`）に共通の補題。 -/
 theorem jw_eq_xString_mul (m : Fin M) (A : Matrix (Fin 2) (Fin 2) ℂ) :
@@ -763,29 +747,6 @@ theorem Y_eq_xString_mul (m : Fin M) : Y m = xString M (m : ℕ) * sigmaY m := b
 theorem Z_zero (h : 0 < M) : Z (⟨0, h⟩ : Fin M) = sigmaZ ⟨0, h⟩ := by
   rw [Z_eq_xString_mul]
   simp
-
-/-- 原文の `Y_1 = σ^y_1`（Lean の添字では `Y 0 = σ^y_0`）。 -/
-theorem Y_zero (h : 0 < M) : Y (⟨0, h⟩ : Fin M) = sigmaY ⟨0, h⟩ := by
-  rw [Y_eq_xString_mul]
-  simp
-
-/-- 同じサイト `m` に載せた 2 つの Jordan–Wigner 文字列の積は、文字列部分が
-`σ^x σ^x = I` で消えて、サイト `m` の 1 因子だけが残る。 -/
-theorem jw_mul_jw_same (m : Fin M) (A B : Matrix (Fin 2) (Fin 2) ℂ) :
-    siteProd M (jwFamily m A) * siteProd M (jwFamily m B) = siteOp m (A * B) := by
-  rw [← siteProd_mul, siteOp_apply]
-  congr 1
-  funext i
-  simp only [Pi.mul_apply, Function.update_apply, Pi.one_apply]
-  -- 人手の添字 `finIndexToZZ M i` を人手の `m` の添字 `finIndexToZZ M m` と ℤ で比べる（`def_index_set_from_one_to_n`）。定義 `jwFamily` へは `finIndexToZZ_lt_iff_val_lt` で移す
-  rcases lt_trichotomy (finIndexToZZ M i) (finIndexToZZ M m) with h | h | h
-  · have hv : (i : ℕ) < (m : ℕ) := (finIndexToZZ_lt_iff_val_lt M i m).1 h
-    have hne : i ≠ m := fun he => by rw [he] at h; exact lt_irrefl _ h
-    rw [jwFamily_of_lt hv, jwFamily_of_lt hv, pauliX_mul_pauliX, if_neg hne]
-  · rw [(finIndexToZZ_bijective_onto_index_set M).1 _ _ h, jwFamily_self, jwFamily_self, if_pos rfl]
-  · have hv : (m : ℕ) < (i : ℕ) := (finIndexToZZ_lt_iff_val_lt M m i).1 h
-    have hne : i ≠ m := fun he => by rw [he] at h; exact lt_irrefl _ h
-    rw [jwFamily_of_gt hv, jwFamily_of_gt hv, mul_one, if_neg hne]
 
 /-- **`Z_mY_m = (-i)σ^x_m` の 8 行の鎖**（人手 `iH_is_real_symmetric` Step 1 ほかが共有する）（`global_spin_flip_jordan_wigner_representation` の
 `Z_mY_m` の鎖も同じ道で、そちらは 1・2 行目を 1 行にまとめている）。

@@ -693,8 +693,8 @@ set_option maxHeartbeats 1000000 in
 /-- **人手証明 `second_derivative_log_divergence` の `κ > 0` の場合**（本文の Step 4・5・7 の数値の評価と 1 対 1）。
 本文が持ち込む数値の評価 `sinh(1/4) ≤ 0.2527`・`cosh(1/4) ≤ 1.0315`・`cosh(1/2) ≤ 1.1277` は、`step6_bound` と同じく
 証明の中の段で mathlib の指数関数の級数の評価から受ける。`9.8696 ≤ π²`（本文 `pi_squared_numerical_bounds`）・
-`B ≤ 0.88`（本文 `sine_integral_constant_numerical_bound`）・`c₀ ≥ 0.5887`（本文 `sine_bound_constant_numerical_bounds`）は
-欄 `lean` が無いので、`Real.pi_gt_d6`・`Bconst_le`・`c0_bounds` で受ける。 -/
+`B ≤ 0.88`（本文 `sine_integral_constant_numerical_bound`）・`c₀ ≥ 0.5887`（本文 `sine_bound_constant_numerical_bounds`）は、
+それぞれの具体版 `pi_squared_numerical_bounds`・`Bconst_le`・`c0_bounds` で引く。 -/
 theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
     |Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / κ)| ≤ 6/5 := by
   have hκ0 : κ ≠ 0 := ne_of_gt h0
@@ -737,7 +737,7 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
       exact le_trans (show (0.6065314:ℝ)⁻¹ ≤ 1.6487196 by norm_num) hE12l
     linarith
   have hpi_le : Real.pi ≤ 3.1416 := by linarith
-  have hpi_sq : (9.8696:ℝ) ≤ Real.pi ^ 2 := by nlinarith            -- pi_squared_numerical_bounds
+  have hpi_sq : (9.8696:ℝ) ≤ Real.pi ^ 2 := pi_squared_numerical_bounds.1  -- pi_squared_numerical_bounds
   have htwopi : (6.2831:ℝ) ≤ 2 * Real.pi := by linarith
   -- 準備: δ := sinh(κ/2)
   have hδpos : 0 < Real.sinh (κ / 2) := real_sinh_pos_of_pos (by linarith)

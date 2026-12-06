@@ -30,11 +30,6 @@ theorem spinBit_eq (s : SpinVal) : (spinBit s : ℝ) = (1 - (s : ℝ)) / 2 := by
   · rw [spinBit, if_pos h, h]; norm_num
   · rw [spinBit, if_neg (by rw [h]; norm_num), h]; norm_num
 
-theorem spinBit_eq_zero_iff (s : SpinVal) : spinBit s = 0 ↔ (s : ℝ) = 1 := by
-  by_cases h : (s : ℝ) = 1
-  · simp [spinBit, h]
-  · simp [spinBit, h]
-
 theorem spinBit_nonneg (s : SpinVal) : 0 ≤ spinBit s := by
   unfold spinBit; split <;> norm_num
 

@@ -335,34 +335,34 @@ theorem AMat_mulVec_Pmat_col_one (θ : ℝ) (t sM : ℂ)
 theorem TV_psiDag_of_action {M : ℕ} (hM : M ≠ 0) (μ : ℤ) (t : ℂ)
     (ht : t ^ 2 = gamma2 K (thetaMu M μ) * gamma2 K (-thetaMu M μ))
     (hg : gamma2 K (thetaMu M μ) ≠ 0)
-    (T : TensorPow M →ₗ[ℂ] TensorPow M)
+    (T : TensorPow M → TensorPow M) (hTlin : PreservesLinComb T)
     (hT : ActsBy T (hatZMinus M μ) (hatY M μ) (AMat K (thetaMu M μ))) :
     T (psiDag K M μ t) = Dmat K (thetaMu M μ) t 0 0 • psiDag K M μ t := by
   have hh : gamma2 K (-thetaMu M μ) ≠ 0 := fun h => hg ((gamma2_neg_eq_zero_iff K _).1 h)
-  exact hT.eigen (AMat_mulVec_Pmat_col_zero K (thetaMu M μ) t (sqrtM M) ht (sqrtM_ne_zero hM) hh)
+  exact hT.eigen hTlin (AMat_mulVec_Pmat_col_zero K (thetaMu M μ) t (sqrtM M) ht (sqrtM_ne_zero hM) hh)
 
 /-- **原文 `commutation_V_psi` 第 2 式（仮定つきの形）**: `T(ψ_μ) = λ_{-,μ} ψ_μ`。 -/
 theorem TV_psi_of_action {M : ℕ} (hM : M ≠ 0) (μ : ℤ) (t : ℂ)
     (ht : t ^ 2 = gamma2 K (thetaMu M μ) * gamma2 K (-thetaMu M μ))
     (hg : gamma2 K (thetaMu M μ) ≠ 0)
-    (T : TensorPow M →ₗ[ℂ] TensorPow M)
+    (T : TensorPow M → TensorPow M) (hTlin : PreservesLinComb T)
     (hT : ActsBy T (hatZMinus M μ) (hatY M μ) (AMat K (thetaMu M μ))) :
     T (psi K M μ t) = Dmat K (thetaMu M μ) t 1 1 • psi K M μ t := by
   have hh : gamma2 K (-thetaMu M μ) ≠ 0 := fun h => hg ((gamma2_neg_eq_zero_iff K _).1 h)
-  exact hT.eigen (AMat_mulVec_Pmat_col_one K (thetaMu M μ) t (sqrtM M) ht (sqrtM_ne_zero hM) hh)
+  exact hT.eigen hTlin (AMat_mulVec_Pmat_col_one K (thetaMu M μ) t (sqrtM M) ht (sqrtM_ne_zero hM) hh)
 
 /-- 上の 2 式を原文の `λ_{±,μ}` の明示形で書いた版。 -/
 theorem TV_psiDag_psi_of_action {M : ℕ} (hM : M ≠ 0) (μ : ℤ) (t : ℂ)
     (ht : t ^ 2 = gamma2 K (thetaMu M μ) * gamma2 K (-thetaMu M μ))
     (hg : gamma2 K (thetaMu M μ) ≠ 0)
-    (T : TensorPow M →ₗ[ℂ] TensorPow M)
+    (T : TensorPow M → TensorPow M) (hTlin : PreservesLinComb T)
     (hT : ActsBy T (hatZMinus M μ) (hatY M μ) (AMat K (thetaMu M μ))) :
     T (psiDag K M μ t)
         = (gamma1 K (thetaMu M μ) - Complex.I * t) • psiDag K M μ t
       ∧ T (psi K M μ t)
         = (gamma1 K (thetaMu M μ) + Complex.I * t) • psi K M μ t := by
   constructor
-  · simpa [Dmat_zero_zero] using TV_psiDag_of_action K hM μ t ht hg T hT
-  · simpa [Dmat_one_one] using TV_psi_of_action K hM μ t ht hg T hT
+  · simpa [Dmat_zero_zero] using TV_psiDag_of_action K hM μ t ht hg T hTlin hT
+  · simpa [Dmat_one_one] using TV_psi_of_action K hM μ t ht hg T hTlin hT
 
 end Ising2D

@@ -62,13 +62,14 @@ theorem rowMul_one (p : A × A) : rowMul p (1 : Matrix (Fin 2) (Fin 2) ℂ) = p 
   simp [rowMul]
 
 /-- **人手 proof の準備 3**: `T((A_0, B_0) G) = (T(A_0), T(B_0)) G`（`T` の線型性を 2 列へ同時適用）。 -/
-theorem rowApply_rowMul (T : A →ₗ[ℂ] A) (p : A × A) (G : Matrix (Fin 2) (Fin 2) ℂ) :
+theorem rowApply_rowMul (T : A → A) (hTlin : PreservesLinComb T) (p : A × A)
+    (G : Matrix (Fin 2) (Fin 2) ℂ) :
     rowApply T (rowMul p G) = rowMul (rowApply T p) G := by
   calc rowApply T (rowMul p G)
       = (T (G 0 0 • p.1 + G 1 0 • p.2), T (G 0 1 • p.1 + G 1 1 • p.2)) := rfl
         -- 行ベクトルへの作用の定め方
     _ = (G 0 0 • T p.1 + G 1 0 • T p.2, G 0 1 • T p.1 + G 1 1 • T p.2) := by
-        simp only [map_add, map_smul]                                   -- `T` の線型性を 2 列へ同時適用
+        rw [hTlin, hTlin]                                               -- `T` の線型性を 2 列へ同時適用
     _ = rowMul (rowApply T p) G := rfl                                  -- 行ベクトルと `2×2` 行列の積の定義
 
 end RowVector
@@ -139,7 +140,7 @@ theorem checkPsi_row_eq_rowMul_checkPmat (K : IsingConst) (M : ℕ) (μ : ℤ) :
 /-- **人手 proof の本体の鎖**: `(T(ψ̌_μ^†), T(ψ̌_μ)) = (λ_{+,μ} ψ̌_μ^†, λ_{-,μ} ψ̌_μ)`。
 人手の本体は 17 式で、`P̌^{-1}P̌ = I`・単位行列・`Ď` の成分・零行列の行を分けているが、ここでは `rw`・`simp` の 1 段にまとめている。 -/
 theorem rowApply_checkPsi_row (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : ℤ)
-    {T : TensorPow M →ₗ[ℂ] TensorPow M}
+    {T : TensorPow M → TensorPow M} (hTlin : PreservesLinComb T)
     (hT : ActsBy T (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ))) :
     rowApply T (checkPsiDag P.const M μ, checkPsi P.const M μ)
       = (((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsiDag P.const M μ,
@@ -151,7 +152,7 @@ theorem rowApply_checkPsi_row (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : �
       = rowApply T (rowMul (checkZ M μ, checkY M μ) (checkPmat P.const M μ)) := by
         rw [hrow]                                                       -- `ψ̌_μ, ψ̌_μ^†` の定義
     _ = rowMul (rowApply T (checkZ M μ, checkY M μ)) (checkPmat P.const M μ) :=
-        rowApply_rowMul _ _ _                                           -- 準備 3
+        rowApply_rowMul _ hTlin _ _                                     -- 準備 3
     _ = rowMul (rowMul (checkZ M μ, checkY M μ) (AMat P.const (thetaTilde M μ)))
           (checkPmat P.const M μ) := by
         rw [(actsBy_iff_rowApply_eq_rowMul).1 hT]                       -- `T` の `Ž, Y̌` への作用
@@ -177,25 +178,25 @@ theorem rowApply_checkPsi_row (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : �
 
 /-- **人手 `commutation_V_plus_check_psi` の第 1 列**: `T(ψ̌_μ^†) = λ_{+,μ} ψ̌_μ^†`。 -/
 theorem TVPlus_checkPsiDag_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : ℤ)
-    {T : TensorPow M →ₗ[ℂ] TensorPow M}
+    {T : TensorPow M → TensorPow M} (hTlin : PreservesLinComb T)
     (hT : ActsBy T (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ))) :
     T (checkPsiDag P.const M μ)
       = ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsiDag P.const M μ := by
   calc T (checkPsiDag P.const M μ)
       = (rowApply T (checkPsiDag P.const M μ, checkPsi P.const M μ)).1 := rfl
     _ = ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsiDag P.const M μ := by
-        rw [rowApply_checkPsi_row P M hM μ hT]                          -- 本体の鎖の第 1 成分
+        rw [rowApply_checkPsi_row P M hM μ hTlin hT]                          -- 本体の鎖の第 1 成分
 
 /-- **人手 `commutation_V_plus_check_psi` の第 2 列**: `T(ψ̌_μ) = λ_{-,μ} ψ̌_μ`。 -/
 theorem TVPlus_checkPsi_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : ℤ)
-    {T : TensorPow M →ₗ[ℂ] TensorPow M}
+    {T : TensorPow M → TensorPow M} (hTlin : PreservesLinComb T)
     (hT : ActsBy T (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ))) :
     T (checkPsi P.const M μ)
       = ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsi P.const M μ := by
   calc T (checkPsi P.const M μ)
       = (rowApply T (checkPsiDag P.const M μ, checkPsi P.const M μ)).2 := rfl
     _ = ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsi P.const M μ := by
-        rw [rowApply_checkPsi_row P M hM μ hT]                          -- 本体の鎖の第 2 成分
+        rw [rowApply_checkPsi_row P M hM μ hTlin hT]                          -- 本体の鎖の第 2 成分
 
 /-- **人手 `commutation_V_plus_check_psi`**（`T` の `Ž, Y̌` への作用と `λ_{±,μ}` の指数表示を仮定に取る形）。
 
@@ -204,18 +205,18 @@ theorem TVPlus_checkPsi_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ 
 theorem TVPlus_checkPsiDag_psi_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : ℤ) {g : ℂ}
     (hlamPlus : ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) = Complex.exp g)
     (hlamMinus : ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) = Complex.exp (-g))
-    {T : TensorPow M →ₗ[ℂ] TensorPow M}
+    {T : TensorPow M → TensorPow M} (hTlin : PreservesLinComb T)
     (hT : ActsBy T (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ))) :
     T (checkPsiDag P.const M μ) = Complex.exp g • checkPsiDag P.const M μ
       ∧ T (checkPsi P.const M μ) = Complex.exp (-g) • checkPsi P.const M μ := by
   constructor
   · calc T (checkPsiDag P.const M μ)
         = ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsiDag P.const M μ :=
-          TVPlus_checkPsiDag_of_action P M hM μ hT                      -- 第 1 列
+          TVPlus_checkPsiDag_of_action P M hM μ hTlin hT                      -- 第 1 列
       _ = Complex.exp g • checkPsiDag P.const M μ := by rw [hlamPlus]   -- `λ_{+,μ} = e^{+γ(θ̃_μ)}`
   · calc T (checkPsi P.const M μ)
         = ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsi P.const M μ :=
-          TVPlus_checkPsi_of_action P M hM μ hT                         -- 第 2 列
+          TVPlus_checkPsi_of_action P M hM μ hTlin hT                         -- 第 2 列
       _ = Complex.exp (-g) • checkPsi P.const M μ := by rw [hlamMinus]  -- `λ_{-,μ} = e^{-γ(θ̃_μ)}`
 
 end Ising2D

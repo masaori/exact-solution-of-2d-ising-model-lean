@@ -37,6 +37,7 @@ Lean の `checkZY_row_eq_rowMul_checkPmat_inv` は旧い Step 1（`rowMul_one`�
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimActionTCheckVprime
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCommutationVPlusCheckPsi
+import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheck
 
 namespace Ising2D
 
@@ -78,7 +79,7 @@ theorem checkY_eq_checkPmat_inv_col (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
 
 /-- **人手 Step 3**: 2 つの ℂ 線型写像が `ψ̌_μ^†` と `ψ̌_μ` の上で一致すれば、`Ž_μ` と `Y̌_μ` の上でも一致する。 -/
 theorem eq_on_checkZY_of_eq_on_checkPsi (P : IsingParam) (hM : M ≠ 0) (μ : ℤ)
-    {T₁ T₂ : TensorPow M →ₗ[ℂ] TensorPow M}
+    {T₁ T₂ : TensorPow M → TensorPow M} (hT₁lin : PreservesLinComb T₁) (hT₂lin : PreservesLinComb T₂)
     (hdag : T₁ (checkPsiDag P.const M μ) = T₂ (checkPsiDag P.const M μ))
     (hpsi : T₁ (checkPsi P.const M μ) = T₂ (checkPsi P.const M μ)) :
     T₁ (checkZ M μ) = T₂ (checkZ M μ) ∧ T₁ (checkY M μ) = T₂ (checkY M μ) := by
@@ -90,22 +91,22 @@ theorem eq_on_checkZY_of_eq_on_checkPsi (P : IsingParam) (hM : M ≠ 0) (μ : �
         = T₁ (q 0 0 • a + q 1 0 • b) := by
           rw [← checkZ_eq_checkPmat_inv_col P hM μ]                     -- Step 1
       _ = q 0 0 • T₁ a + q 1 0 • T₁ b := by
-          rw [map_add, map_smul, map_smul]                              -- `T₁` の線型性
+          rw [hT₁lin]                                                   -- `T₁` の線型性
       _ = q 0 0 • T₂ a + q 1 0 • T₂ b := by
           rw [hdag, hpsi]                                               -- Step 2
       _ = T₂ (q 0 0 • a + q 1 0 • b) := by
-          rw [map_add, map_smul, map_smul]                              -- `T₂` の線型性
+          rw [hT₂lin]                                                   -- `T₂` の線型性
       _ = T₂ (checkZ M μ) := by
           rw [← checkZ_eq_checkPmat_inv_col P hM μ]                     -- Step 1
   · calc T₁ (checkY M μ)
         = T₁ (q 0 1 • a + q 1 1 • b) := by
           rw [← checkY_eq_checkPmat_inv_col P hM μ]                     -- Step 1
       _ = q 0 1 • T₁ a + q 1 1 • T₁ b := by
-          rw [map_add, map_smul, map_smul]                              -- `T₁` の線型性
+          rw [hT₁lin]                                                   -- `T₁` の線型性
       _ = q 0 1 • T₂ a + q 1 1 • T₂ b := by
           rw [hdag, hpsi]                                               -- Step 2
       _ = T₂ (q 0 1 • a + q 1 1 • b) := by
-          rw [map_add, map_smul, map_smul]                              -- `T₂` の線型性
+          rw [hT₂lin]                                                   -- `T₂` の線型性
       _ = T₂ (checkY M μ) := by
           rw [← checkY_eq_checkPmat_inv_col P hM μ]                     -- Step 1
 
@@ -116,7 +117,7 @@ theorem eq_on_checkZY_of_eq_on_checkPsi (P : IsingParam) (hM : M ≠ 0) (μ : �
 `T_{(V̌')}` の側は `action_of_T_check_Vprime_on_check_psi`（`TCheckVprime_checkPsiDag`・`TCheckVprime_checkPsi`）である。 -/
 theorem TVPlus_eq_TCheckVprime_on_checkZY (P : IsingParam) (g : ℤ → ℂ) (hM : M ≠ 0)
     (hgconj : ∀ μ : ℤ, CheckIndex M μ → g ((M : ℤ) + 1 - μ) = g μ)
-    {TPlus : TensorPow M →ₗ[ℂ] TensorPow M}
+    {TPlus : TensorPow M → TensorPow M} (hTPluslin : PreservesLinComb TPlus)
     (hT : ∀ j : Fin M, ActsBy TPlus (checkZ M (finIndexToZZ M j)) (checkY M (finIndexToZZ M j))
       (AMat P.const (thetaTilde M (finIndexToZZ M j))))
     (hlamPlus : ∀ j : Fin M,
@@ -132,9 +133,10 @@ theorem TVPlus_eq_TCheckVprime_on_checkZY (P : IsingParam) (g : ℤ → ℂ) (hM
   have hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 P.const (thetaTilde M μ) ≠ 0 :=
     fun μ _ => gamma2_thetaTilde_ne_zero P hM μ
   have hcomm := TVPlus_checkPsiDag_psi_of_action P M hM (finIndexToZZ M j)
-    (hlamPlus j) (hlamMinus j) (hT j)
+    (hlamPlus j) (hlamMinus j) hTPluslin (hT j)
   refine eq_on_checkZY_of_eq_on_checkPsi (T₁ := TPlus)
-    (T₂ := (TConj (checkVprimeUnits P.const M g)).toLinearMap) P hM (finIndexToZZ M j) ?_ ?_
+    (T₂ := (TConj (checkVprimeUnits P.const M g))) P hM (finIndexToZZ M j)
+    hTPluslin (TConj_preservesLinComb _) ?_ ?_
   · calc TPlus (checkPsiDag P.const M (finIndexToZZ M j))
         = Complex.exp (g (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j) :=
           hcomm.1                                                       -- `V^{(+)}` と `ψ̌` の交換関係

@@ -39,7 +39,7 @@ Step 7 の `⟹` の 2 行目と `η_{(1,…,1)} = ȟ_ℂ = 1_ℂ` の 2 行目�
 | 主張の `ϰ` の置き方と Step 4 の 2 本目の和の鎖 `Σ_εť_ε = … = ϰ` | `VPlusData.traceFactor`・`VPlusData.sum_checkT_eq_traceFactor`（同じ行の calc。人手の `M_col` が `r + 1`、和は `binaryWordRealSum r`。`h(1) := 1/2`・`h(0) := −(1/2)` の行は `CheckFermi.halfSign_one`・`halfSign_zero`。必要十分版は置かない） |
 | Step 5 の 8 行の鎖 `tr(εV^{(+)}) = Σ_εη_ε(Λ̌_ε)_ℂ = … = η_{(1,…,1)}ϰ_ℂ`（(1) の等式） | `VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six`（1〜6 行目。Step 7 の `⟸` が引く）・`VPlusData.trace_epsilon_mul_V_step5`（それに 7・8 行目を続けた全体。同じ行の calc。人手の `M_col` が `r + 1`。必要十分版は置かない）。`M` を一般に取る形が `VPlusData.trace_epsilon_mul_V`（人手の範囲外の `M = 0` は mathlib の `simp`） |
 | Step 6 の 5 本の鎖（(2) の不等号）`γ(θ̃_μ)/2 > 0`、`sinh(γ(θ̃_μ)/2) > 0`、`2sinh(γ(θ̃_μ)/2) > 0`、`Π_μ2sinh(γ(θ̃_μ)/2) > 0`、`ϰ > 0` | `VPlusData.gam_half_pos`・`VPlusData.sinh_gam_half_pos`・`VPlusData.two_sinh_gam_half_pos`・`VPlusData.prod_two_sinh_gam_half_pos`・`VPlusData.traceFactor_pos_step6`（1・3・5 本目は同じ行の calc（3 本目は 1 段）、2 本目は `cosh_sinh_basic_properties` (3) の適用 1 つ、4 本目は `finite_product_of_positive_reals_is_positive` の適用 1 つ（どちらも人手で 1 行）。人手の `M_col` が `r + 1`。必要十分版は置かない）。`M` を一般に取る形が `VPlusData.traceFactor_pos`（人手の範囲外の `M = 0` は mathlib の `simp`） |
-| Step 7 の同値（(3)）: `⟹` の 2 行の鎖 `tr(εV^{(+)}) = 1_ℂϰ_ℂ = ϰ_ℂ`、`⟸` の 2 行の鎖 `r_ℂ = tr(εV^{(+)}) = (ȟϰ)_ℂ`、`ȟ = −1` の背理の 4 行（1 行目は `inclusion_rr_to_cc_is_injective`）と `real_less_than_is_asymmetric` による矛盾、`η_{(1,…,1)} = ȟ_ℂ = 1_ℂ` の 2 行 | `VPlusData.trace_pos_of_eta_univ_eq_one_step7`・`VPlusData.eta_univ_eq_one_of_trace_pos_step7`・`VPlusData.eta_univ_eq_one_iff_trace_pos_step7`（各鎖は同じ行の calc。人手の `M_col` が `r + 1`、人手の `r` が `s`。`⟸` の 2 行目が引く Step 5 の鎖の 1〜6 行目は `VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six`。必要十分版は置かない）。`M` を一般に取る形が `VPlusData.eta_univ_eq_one_iff_trace_pos`（人手の範囲外の `M = 0` は `Complex.ofReal_injective` と `linarith`）。下流が渡す `0 < Re tr(εV^{(+)})` の形で読む運ぶ段が `VPlusData.eta_univ_eq_one_of_trace_pos`（`VPlusData.trace_epsilon_mul_V_eq_ofReal` を通す） |
+| Step 7 の同値（(3)）: `⟹` の 2 行の鎖 `tr(εV^{(+)}) = 1_ℂϰ_ℂ = ϰ_ℂ`、`⟸` の 2 行の鎖 `r_ℂ = tr(εV^{(+)}) = (ȟϰ)_ℂ`、`ȟ = −1` の背理の 4 行（1 行目は `inclusion_rr_to_cc_is_injective`）と `real_less_than_is_asymmetric` による矛盾、`η_{(1,…,1)} = ȟ_ℂ = 1_ℂ` の 2 行 | `VPlusData.trace_pos_of_eta_univ_eq_one_step7`・`VPlusData.eta_univ_eq_one_of_trace_pos_step7`・`VPlusData.eta_univ_eq_one_iff_trace_pos_step7`（各鎖は同じ行の calc。人手の `M_col` が `r + 1`、人手の `r` が `s`。`⟸` の 2 行目が引く Step 5 の鎖の 1〜6 行目は `VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six`。必要十分版は置かない）。`M` を一般に取る形が `VPlusData.eta_univ_eq_one_iff_trace_pos`（人手の範囲外の `M = 0` は `Complex.ofReal_injective` と `linarith`） |
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
@@ -731,8 +731,7 @@ namespace VPlusData
 variable {F : CheckFermi M} (D : VPlusData M F)
 
 /-- (1) を `tr(εV^{(+)}) = (ȟϰ)_ℂ` の形で読んだもの（`M` を一般に取る形。運ぶ段で、人手の行は無い）。
-`M = r + 1` は Step 5 の鎖の 1〜6 行目 `trace_epsilon_mul_V_step5_rows_one_to_six` と同じ等式である。
-下の `eta_univ_eq_one_of_trace_pos` が、`0 < Re tr(εV^{(+)})` の形の仮定から人手の `tr(εV^{(+)}) > 0` を作るのに使う。 -/
+`M = r + 1` は Step 5 の鎖の 1〜6 行目 `trace_epsilon_mul_V_step5_rows_one_to_six` と同じ等式である。 -/
 theorem trace_epsilon_mul_V_eq_ofReal :
     (epsilon M * D.V).trace = ((F.checkH * D.traceFactor : ℝ) : ℂ) := by
   rw [D.trace_epsilon_mul_V, ← F.checkH_ofReal, real_inclusion_mul]
@@ -756,14 +755,6 @@ theorem eta_univ_eq_one_iff_trace_pos :
       · have := D.traceFactor_pos
         rw [hm1] at hcomp
         linarith
-
-/-- (3) の `⟸` を、下流（`TheoremMaxEigenvectorInEvenSector.lean` の任意の `VPlusData` についての形）が
-渡す `0 < Re tr(εV^{(+)})` の形の仮定で読んだもの。`tr(εV^{(+)}) = (ȟϰ)_ℂ`（`trace_epsilon_mul_V_eq_ofReal`）なので
-`r := ȟϰ` を取れば `r = Re tr(εV^{(+)}) > 0` で人手の `tr(εV^{(+)}) > 0` になり、(3) の `⟸` を当てる（運ぶ段）。 -/
-theorem eta_univ_eq_one_of_trace_pos (h : 0 < ((epsilon M * D.V).trace).re) :
-    F.eta (Finset.univ : Finset (Fin M)) = 1 := by
-  rw [D.trace_epsilon_mul_V_eq_ofReal, Complex.ofReal_re] at h
-  exact D.eta_univ_eq_one_iff_trace_pos.mpr ⟨F.checkH * D.traceFactor, h, D.trace_epsilon_mul_V_eq_ofReal⟩
 
 end VPlusData
 

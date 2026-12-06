@@ -20,8 +20,4 @@ open Matrix
 /-- **`def_matrix_anticommutator`**（`n → 2^M`。Lean の `TensorPow M`）: `[X, W]_+ := XW + WX`。 -/
 def matAnticomm {M : ℕ} (X W : TensorPow M) : TensorPow M := X * W + W * X
 
-theorem matAnticomm_def {M : ℕ} (X W : TensorPow M) :
-    matAnticomm X W = X * W + W * X :=
-  rfl
-
 end Ising2D

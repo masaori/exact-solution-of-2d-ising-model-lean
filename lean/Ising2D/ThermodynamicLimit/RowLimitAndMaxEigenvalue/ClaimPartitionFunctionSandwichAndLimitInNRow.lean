@@ -23,7 +23,9 @@ Lean でも `(2 : ℝ) ^ M` である。(2) の `M_col N_row`・`M_col` は人�
 - 主張の前提 `c(M_col) ∈ ℝ_{>0}`（人手 `def_rayleigh_sup`）: `rayleighSup_pos` に
   `W` の正定値性（人手 `W_is_real_symmetric_positive_definite`。`physicalSymTransferR_posDef`）を渡したもの
 - (1): 人手 `partition_function_sandwich`（`partition_function_sandwich_physical`）
-- (2): 人手 `limit_of_log_Z_in_N_row`（`Ising2D.limit_of_log_Z_in_N_row` に (1) を渡したもの）
+- (2): 人手 `limit_of_log_Z_in_N_row` を具体的な `Z` と `c(M)` に適用した `onsager_limit_in_N_row_physical`
+  （本ファイルに置く。一般形 `Ising2D.limit_of_log_Z_in_N_row`（`ClaimLimitInNRow.lean`）に、`c(M_col) > 0` と
+  `partition_function_sandwich_physical` の挟み撃ちを渡したもの）
 
 仮定 `K_1 > 0` は人手の主張どおりに受け取る（人手は `Z` の定義 `def_partition_function_2d_ising` の定義域
 `ℝ_{>0} × ℝ_{>0}` から `K_1, K_2 ∈ ℝ_{>0}` を置く）。証明は `K_1 > 0` を (1) の `partition_function_sandwich_physical`
@@ -42,6 +44,22 @@ open scoped Topology
 
 variable {M : ℕ}
 
+/-- **人手 `limit_of_log_Z_in_N_row` を具体的な `Z` と `c(M)` に適用したもの**:
+
+  `lim_{N_row→∞} (1/(M N_row)) log Z(K_1,K_2) = (1/M) log c(M)`
+
+人手 `limit_of_log_Z_in_N_row` の証明冒頭の「`def_rayleigh_sup` より `c > 0`」は、
+`W_ℝ = physicalSymTransferR M K_1 K_2` の正定値性（`physicalSymTransferR_posDef`）から `rayleighSup_pos` で出す。
+含意の鎖の 1 行目の挟み撃ち `c^{N_row} ≤ Z ≤ 2^M c^{N_row}` は `partition_function_sandwich_physical`
+（人手 `partition_function_sandwich`）が与える。残りの鎖は一般形 `limit_of_log_Z_in_N_row`（`ClaimLimitInNRow.lean`）。 -/
+theorem onsager_limit_in_N_row_physical {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2) {m : ℕ} (hm : 2 ≤ m) :
+    Tendsto (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (partitionFunction N m K1 K2))
+      atTop (𝓝 (1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m K1 K2)))) :=
+  limit_of_log_Z_in_N_row hm
+    (rayleighSup_pos (physicalSymTransferR_posDef K1 hK2))
+    (fun _ hN => (partition_function_sandwich_physical (M := m) hK1 hK2 hN).1)
+    (fun _ hN => (partition_function_sandwich_physical (M := m) hK1 hK2 hN).2)
+
 /-- **人手 `partition_function_sandwich_and_limit_in_N_row`**:
 `K_1, K_2 > 0`、`M_col ≥ 2` で、`c(M_col) > 0`、`N_row ≥ 1` で `c(M_col)^{N_row} ≤ Z ≤ 2^{M_col} c(M_col)^{N_row}`、
 `(1/(M_col N_row)) log Z → (1/M_col) log c(M_col)`。 -/
@@ -57,13 +75,13 @@ theorem partition_function_sandwich_and_limit_in_N_row {K1 K2 : ℝ} (hK1 : 0 < 
   -- 前提: c(M_col) > 0（人手 def_rayleigh_sup と W_is_real_symmetric_positive_definite）
   have hc : 0 < rayleighSup (physicalSymTransferR M K1 K2) :=
     rayleighSup_pos (physicalSymTransferR_posDef K1 hK2)
-  -- (1): 人手 partition_function_sandwich
+  -- (1): 人手の証明の「`partition_function_sandwich` そのもの」
   have h1 : ∀ Nrow : ℕ, 1 ≤ Nrow →
       rayleighSup (physicalSymTransferR M K1 K2) ^ Nrow ≤ partitionFunction Nrow M K1 K2
         ∧ partitionFunction Nrow M K1 K2
           ≤ 2 ^ M * rayleighSup (physicalSymTransferR M K1 K2) ^ Nrow :=
     fun _ hN => partition_function_sandwich_physical hK1 hK2 hN
-  -- (2): 人手 limit_of_log_Z_in_N_row に (1) を渡す
-  exact ⟨hc, h1, limit_of_log_Z_in_N_row hM hc (fun N hN => (h1 N hN).1) (fun N hN => (h1 N hN).2)⟩
+  -- (2): 人手の証明の「`limit_of_log_Z_in_N_row` そのもの」（`onsager_limit_in_N_row_physical`）
+  exact ⟨hc, h1, onsager_limit_in_N_row_physical hK1 hK2 hM⟩
 
 end Ising2D
