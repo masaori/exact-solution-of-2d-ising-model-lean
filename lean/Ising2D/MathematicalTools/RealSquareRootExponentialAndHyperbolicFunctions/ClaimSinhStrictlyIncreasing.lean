@@ -8,7 +8,7 @@
 3 本の含意、`sinh y − sinh x` の 4 行の鎖、最後の含意からなり、下の `have` と `calc` がその順に 1 対 1 で対応する。
 
 - `def_cosh_sinh` は Lean で定義し直しておらず、`Real.sinh_eq` が人手の定義の式の役を担う。
-- `real_exp_strictly_increasing` の Lean の具体版は無いので、mathlib の `Real.exp_lt_exp` で引く。
+- `real_exp_strictly_increasing` は具体版 `real_exp_strictly_increasing` で引く。
 - mathlib の `Real.sinh_lt_sinh`・`Real.sinh_le_sinh`・`Real.sinh_strictMono` は使わない。
 
 人手の本文は、この主張を「`a ≤ b` と `sinh_strictly_increasing`（等号のときは等しい）」の形でも引く
@@ -18,6 +18,7 @@
 同じフォルダの `ClaimSinhStrictlyIncreasingFromNecSuf.lean`。
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
 
 namespace Ising2D
 
@@ -30,11 +31,11 @@ theorem real_neg_lt_neg_of_lt {x y : ℝ} (h : x < y) : -y < -x := by
 /-- **人手 `sinh_strictly_increasing`**: `x < y` ならば `sinh x < sinh y`。 -/
 theorem sinh_strictly_increasing {x y : ℝ} (h : x < y) : Real.sinh x < Real.sinh y := by
   -- 準備の 1 本目の鎖
-  have hE : Real.exp x < Real.exp y := Real.exp_lt_exp.mpr h
+  have hE : Real.exp x < Real.exp y := real_exp_strictly_increasing _ _ h
                                                         -- `real_exp_strictly_increasing`
   -- 準備の 2 本目の鎖
   have hN : -y < -x := real_neg_lt_neg_of_lt h          -- 両辺に `−1 < 0` を掛ける
-  have hEN : Real.exp (-y) < Real.exp (-x) := Real.exp_lt_exp.mpr hN
+  have hEN : Real.exp (-y) < Real.exp (-x) := real_exp_strictly_increasing _ _ hN
                                                         -- `real_exp_strictly_increasing`
   -- 3 本の含意
   have h1 : Real.exp y - Real.exp x > 0 := by

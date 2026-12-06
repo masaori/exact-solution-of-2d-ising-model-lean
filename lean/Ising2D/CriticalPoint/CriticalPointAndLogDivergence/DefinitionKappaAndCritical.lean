@@ -24,6 +24,7 @@
 -/
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma1LowerBound
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimArccoshProperties
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSecondDualCouplingRelation
@@ -85,7 +86,8 @@ theorem Sparam_nonneg (P : IsingParam) (θ : ℝ) : 0 ≤ Sparam P θ :=
 `γ(θ) = 2 arcsinh(√(sinh²(κ/2) + A sin²(θ/2)))`。 -/
 theorem gammaFn_eq_two_arsinh (P : IsingParam) (θ : ℝ) :
     gammaFn P θ = 2 * Real.arsinh (Real.sqrt (Sparam P θ)) := by
-  have hnn : 0 ≤ gammaFn P θ := gammaFn_nonneg P θ
+  have hnn : 0 ≤ gammaFn P θ := (arccosh_properties (one_le_gamma1R P θ)).1
+    -- Step 3: `arccosh_properties` (1) より `γ(θ) = arccosh(γ_1(θ)) ≥ 0`（`def_gamma_theta`、`γ_1(θ) ≥ 1`）
   have hhalf : 0 ≤ gammaFn P θ / 2 := by linarith
   -- 人手 Step 3: `γ(θ)/2 > 0` なら `cosh_sinh_basic_properties` (3) で `sinh(γ(θ)/2) > 0`、
   -- `γ(θ)/2 = 0` なら `sinh_zero`（具体版の宣言が無いので mathlib の `Real.sinh_zero`）で `sinh(γ(θ)/2) = 0`。

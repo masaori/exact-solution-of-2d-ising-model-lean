@@ -25,7 +25,7 @@
 人手の `cosh`・`sinh`（`def_cosh_sinh`）は Lean で定義し直していない。mathlib の `Real.cosh`・`Real.sinh` の等式
 `Real.cosh_eq`・`Real.sinh_eq` が、人手の定義の式そのものとしてその役を担う。人手が引く `real_exp_positive` は具体版
 `Ising2D.real_exp_positive`、`scalar_exp_product`（`K → ℝ`）は具体版 `real_scalar_exp_product`、`scalar_exp_zero`（`K → ℝ`）は具体版 `real_scalar_exp_zero`、`real_exp_strictly_increasing` は
-Lean の具体版が無いので mathlib の `Real.exp_lt_exp` で受ける。
+具体版 `real_exp_strictly_increasing` で引く。
 
 人手の主張 (1) は `cosh x + sinh x = exp(x) > 0` も述べるが、人手の証明に `exp(x) > 0` の行は無い（`real_exp_positive` の
 `x → x` そのもの）。`cosh_sinh_basic_properties_1` はその欄を `real_exp_positive x` で埋める。
@@ -35,6 +35,7 @@ Lean の具体版が無いので mathlib の `Real.exp_lt_exp` で受ける。
 -/
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
 
 namespace Ising2D
 
@@ -132,7 +133,7 @@ theorem real_neg_lt_zero_of_pos {x : ℝ} (hx : x > 0) : -x < 0 := by
 /-- **人手 `cosh_sinh_basic_properties` (3) の 1 本目の鎖**: `exp(−x) < exp(0) = 1`。 -/
 theorem real_exp_neg_lt_one {x : ℝ} (hx : x > 0) : Real.exp (-x) < 1 :=
   calc Real.exp (-x)
-      < Real.exp 0 := Real.exp_lt_exp.mpr (real_neg_lt_zero_of_pos hx)
+      < Real.exp 0 := real_exp_strictly_increasing _ _ (real_neg_lt_zero_of_pos hx)
                                                         -- `−x < 0` と `real_exp_strictly_increasing`
     _ = 1 := real_scalar_exp_zero                        -- `scalar_exp_zero`
 
@@ -141,7 +142,7 @@ theorem real_one_lt_exp {x : ℝ} (hx : x > 0) : 1 < Real.exp x :=
   have h0x : 0 < x := hx                                -- 同じ不等式の左右を入れ替える
   calc (1 : ℝ)
       = Real.exp 0 := real_scalar_exp_zero.symm          -- `scalar_exp_zero`
-    _ < Real.exp x := Real.exp_lt_exp.mpr h0x           -- `0 < x` と `real_exp_strictly_increasing`
+    _ < Real.exp x := real_exp_strictly_increasing _ _ h0x          -- `0 < x` と `real_exp_strictly_increasing`
 
 /-- **人手 `cosh_sinh_basic_properties` (3) の含意の 2 行**:
 `exp(−x) < 1 < exp(x) ⟹ exp(−x) < exp(x) ⟹ exp(x) − exp(−x) > 0`。 -/

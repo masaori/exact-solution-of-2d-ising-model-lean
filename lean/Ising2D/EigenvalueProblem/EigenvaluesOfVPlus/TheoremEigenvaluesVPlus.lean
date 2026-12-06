@@ -18,6 +18,7 @@
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimConstantCEvenSector
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
@@ -217,10 +218,10 @@ theorem gval_empty_le_gval (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) (hgp
   exact sub_nonneg.1 hchain
 
 /-- **原文 `eigenvalues_of_V_plus` (2) の大小の比較の「`x ≤ y` なら `exp(x) ≤ exp(y)`」**: 人手と同じく `x < y` と `x = y` に分け、
-`x < y` は `real_exp_strictly_increasing`（Lean の具体版は無く、mathlib の `Real.exp_lt_exp`）、`x = y` は等号で出す。 -/
+`x < y` は `real_exp_strictly_increasing`（具体版 `real_exp_strictly_increasing`）、`x = y` は等号で出す。 -/
 theorem real_exp_le_exp_of_le {x y : ℝ} (hxy : x ≤ y) : Real.exp x ≤ Real.exp y := by
   rcases lt_or_eq_of_le hxy with h | h
-  · exact le_of_lt (Real.exp_lt_exp.2 h)                 -- `x < y`: `real_exp_strictly_increasing`
+  · exact le_of_lt (real_exp_strictly_increasing _ _ h)                 -- `x < y`: `real_exp_strictly_increasing`
   · rw [h]                                              -- `x = y`: `exp(x) = exp(y)`
 
 /-- **原文 `eigenvalues_of_V_plus` (2) の大小の比較の `Λ̌_ε ≤ Λ̌_{(1,…,1)}` の鎖**。人手の 9 行と 1 対 1 の calc。

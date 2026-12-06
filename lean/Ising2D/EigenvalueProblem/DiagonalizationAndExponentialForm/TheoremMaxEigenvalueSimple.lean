@@ -39,6 +39,8 @@
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimArccoshProperties
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlus
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimColVecEqQprojMulOfZero
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremOnsagerFreeEnergy
@@ -95,8 +97,8 @@ theorem one_lt_gamma1R_thetaTilde_checkIndex (P : IsingParam) (hM : M ≠ 0) {μ
 人手の準備（`g := γ_1(θ~_μ)`、`t := γ(θ~_μ)`、`g > 1`、`t = arccosh g`、`t ≥ 0`、`cosh t = g`）と、
 背理の鎖 `g = cosh t = cosh 0 = (exp 0 + exp(−0))/2 = (exp 0 + exp 0)/2 = (1 + 1)/2 = 1` の 6 行と、
 `1 > 1` の矛盾から `t ≠ 0`、`t ≥ 0` と合わせて `t > 0` とする結論に 1 対 1 に対応する。
-`arccosh_properties` (1)・(2)・`def_cosh_sinh` は本文に具体版の宣言が無く、mathlib の
-`Real.arcosh_nonneg`・`Real.cosh_arcosh`・`Real.cosh_eq` で受け取る。`scalar_exp_zero` は具体版 `real_scalar_exp_zero` で引く。
+`arccosh_properties` (1)・(2) は具体版 `arccosh_properties`、`def_cosh_sinh` は本文に具体版の宣言が無く、mathlib の
+`Real.cosh_eq` で受け取る。`scalar_exp_zero` は具体版 `real_scalar_exp_zero` で引く。
 必要十分版 `NecSuf.arcosh_pos_of_one_lt` は同じ手順で、その特殊化は
 `ClaimGammaThetaTildeMuPositiveFromNecSuf.lean` の `gammaFn_thetaTilde_pos_of_necSuf`。 -/
 theorem gammaFn_thetaTilde_pos (P : IsingParam) (hM : M ≠ 0) {μ : ℤ}
@@ -108,10 +110,10 @@ theorem gammaFn_thetaTilde_pos (P : IsingParam) (hM : M ≠ 0) {μ : ℤ}
     -- とくに `g ≥ 1`
   have ht : gammaFn P (thetaTilde M μ) = Real.arcosh (gamma1R P.const (thetaTilde M μ)) := rfl
     -- `def_gamma_theta`
-  have ht0 : 0 ≤ gammaFn P (thetaTilde M μ) := by rw [ht]; exact Real.arcosh_nonneg hg1
+  have ht0 : 0 ≤ gammaFn P (thetaTilde M μ) := by rw [ht]; exact (arccosh_properties hg1).1
     -- `arccosh_properties` (1)（`y = g`）
   have hcosh : Real.cosh (gammaFn P (thetaTilde M μ)) = gamma1R P.const (thetaTilde M μ) := by
-    rw [ht]; exact Real.cosh_arcosh hg1
+    rw [ht]; exact (arccosh_properties hg1).2.1
     -- `arccosh_properties` (2)（`y = g`）
   -- `t = 0` と仮定すると `g = 1`
   have hne : gammaFn P (thetaTilde M μ) ≠ 0 := by
@@ -280,15 +282,15 @@ theorem gval_lt_gval_univ (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) (hgpo
   exact sub_pos.1 hchain
 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (2) の `Λ̌_ε` の鎖**: `γ(θ~_μ) > 0` かつ `ε ≠ (1,…,1)` なら `Λ̌_ε < Λ̌_max`。
-人手の行と対応する calc。鎖の前の `exp(ǧ(ε)) < exp(ǧ(1,…,1))`（人手 `real_exp_strictly_increasing`）は mathlib の
-`Real.exp_lt_exp`（`real_exp_strictly_increasing` の Lean の具体版は無い）、`(2s_2)^{M_col/2} > 0` は `Real.rpow_pos_of_pos`
+人手の行と対応する calc。鎖の前の `exp(ǧ(ε)) < exp(ǧ(1,…,1))`（人手 `real_exp_strictly_increasing`）は具体版
+`real_exp_strictly_increasing`、`(2s_2)^{M_col/2} > 0` は `Real.rpow_pos_of_pos`
 （本文に実数冪を定めるブロックが無い）で出す。段にしない人手の行（`s_2` の略記の 2 行と最後の `Λ̌_{(1,…,1)} = Λ̌_max`）は calc の注記に書いた。 -/
 theorem checkBigLambda_lt_checkBigLambda_univ (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     (hgpos : ∀ i, 0 < g i) {s2 : ℝ} (hs2 : 0 < s2) {T : Finset (CheckIdx M)}
     (hT : T ≠ Finset.univ) :
     checkBigLambda F g s2 T < checkBigLambda F g s2 Finset.univ := by
   have hexp : Real.exp (F.gval g T) < Real.exp (F.gval g Finset.univ) :=
-    Real.exp_lt_exp.2 (gval_lt_gval_univ F g hgpos hT)
+    real_exp_strictly_increasing _ _ (gval_lt_gval_univ F g hgpos hT)
                                                         -- `real_exp_strictly_increasing`（`x → ǧ(ε)`、`y → ǧ(1,…,1)`）
   have hpow : 0 < (2 * s2) ^ ((M : ℝ) / 2) := Real.rpow_pos_of_pos (by linarith) _
                                                         -- `2s_2 > 0` の実数冪

@@ -15,6 +15,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 1 },
     title: { text: "非負実数の指数級数の収束" },
     labels: ["real_exp_series_converges"],
+    lean: ["Ising2D.real_exp_series_converges", "Ising2D.realExpPartialSum_monotone", "Ising2D.real_exp_term_succ_le_half", "Ising2D.real_exp_term_le_geometric", "Ising2D.real_exp_tail_sum_le", "Ising2D.realExpPartialSum_bddAbove", "Ising2D.real_exp_series_converges_1", "Ising2D.real_exp_series_converges_2", "Ising2D.real_exp_series_converges_3"],
     statement: [
       paragraph([
         math(String.raw`a \in \mathbb{R}_{\ge 0}`),
@@ -2273,7 +2274,7 @@ a
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 7 },
     title: { text: "数の exp は指数級数の部分和の極限" },
     labels: ["scalar_exp_is_limit_of_partial_sums"],
-    lean: ["Ising2D.CheckFermiSetup.complex_exp_partial_sum_tendsto"],
+    lean: ["Ising2D.CheckFermiSetup.complex_exp_partial_sum_tendsto", "Ising2D.real_exp_partial_sum_tendsto"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),
@@ -2832,6 +2833,7 @@ S_N([0]_K)
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 11 },
     title: { text: "実数の exp は狭義単調増加" },
     labels: ["real_exp_strictly_increasing"],
+    lean: ["Ising2D.real_exp_strictly_increasing", "Ising2D.real_exp_gt_one_of_pos"],
     statement: [
       paragraph([
         math(String.raw`x, y \in \mathbb{R}`),
