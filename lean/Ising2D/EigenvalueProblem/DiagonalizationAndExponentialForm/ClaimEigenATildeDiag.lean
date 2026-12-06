@@ -75,6 +75,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealTwo
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRelationGamma2Tilde
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGamma1Gamma2OfThetaTilde
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckFermi
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNonzeroKernelIffDetZeroTwoByTwo
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTwoSidedInverseOfTwoByTwo
@@ -401,7 +402,7 @@ theorem AMat_mulVec_eigen_pos (M : ℕ) (μ : ℤ) :
     calc (AMat K (thetaTilde M μ) *ᵥ ![-r, b]) 0
         = g₁ * (-r) + a * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
-          rw [AMat_eq]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
+          rw [AMat_thetaTilde_eq K M μ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
       _ = -(g₁ * r) + a * (-star a) := by rw [hb, mul_neg]           -- `b = -ā`
       _ = -(g₁ * r) - r ^ 2 := by rw [mul_neg, haa, ← sub_eq_add_neg]          -- `a ā = r^2`
       _ = (g₁ + r) * (-r) := by ring                                          -- 分配律
@@ -410,7 +411,7 @@ theorem AMat_mulVec_eigen_pos (M : ℕ) (μ : ℤ) :
     calc (AMat K (thetaTilde M μ) *ᵥ ![-r, b]) 1
         = (-b) * (-r) + g₁ * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
-          rw [AMat_eq]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
+          rw [AMat_thetaTilde_eq K M μ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
       _ = b * r + g₁ * b := by rw [neg_mul_neg]                   -- ℂ の四則 `(-b)(-r) = b r`
       _ = r * b + g₁ * b := by rw [mul_comm b r]                  -- ℂ の乗法の可換律
       _ = (r + g₁) * b := by rw [add_mul]                          -- 分配律で `b` を括り出す
@@ -434,7 +435,7 @@ theorem AMat_mulVec_eigen_neg (M : ℕ) (μ : ℤ) :
     calc (AMat K (thetaTilde M μ) *ᵥ ![r, b]) 0
         = g₁ * r + a * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
-          rw [AMat_eq]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
+          rw [AMat_thetaTilde_eq K M μ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
       _ = g₁ * r + a * (-star a) := by rw [hb]                      -- `b = -ā`
       _ = g₁ * r - r ^ 2 := by rw [mul_neg, haa, ← sub_eq_add_neg]             -- `a ā = r^2`
       _ = (g₁ - r) * r := by ring                                             -- 分配律
@@ -443,7 +444,7 @@ theorem AMat_mulVec_eigen_neg (M : ℕ) (μ : ℤ) :
     calc (AMat K (thetaTilde M μ) *ᵥ ![r, b]) 1
         = (-b) * r + g₁ * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
-          rw [AMat_eq]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
+          rw [AMat_thetaTilde_eq K M μ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
       _ = b * (-r) + g₁ * b := by rw [neg_mul_comm]               -- ℂ の四則 `(-b) r = b (-r)`
       _ = (-r) * b + g₁ * b := by rw [mul_comm b (-r)]            -- ℂ の乗法の可換律
       _ = (-r + g₁) * b := by rw [add_mul]                         -- 分配律で `b` を括り出す

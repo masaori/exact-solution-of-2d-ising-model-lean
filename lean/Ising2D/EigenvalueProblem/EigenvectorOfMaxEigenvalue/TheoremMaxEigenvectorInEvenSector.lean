@@ -212,16 +212,15 @@ theorem checkFermiOf_Qproj_univ_mul_self (P : IsingParam) {r : ℕ} :
 
 /-- **人手 `max_eigenvalue_of_V_plus_simple` (3)** を具体的な `V^{(+)}` について集合の等号で述べたもの:
 `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)}`（`CheckFermiSetup` の `Q̌`。`Λ̌_max` は `checkBigLambda … univ`）。
-一般の `CheckFermiSetup` についての `eigenspace_VPlus_max_eq_range_Qproj_univ` を具体的な `ψ̌` へ特殊化する。
+`im Q̌_{(1,…,1)}` は本文どおり `∃ z, x = Q̌_{(1,…,1)}z` で述べ、両包含を具体的な行列の作用で示す。
 `V^{(+)} = c V̌'` は `VPlus_eq_smul_checkVprime_of_dual`・`checkFermiSetupOf_Vprime` と `constant_c_value_even_sector`、`γ(θ~_μ) > 0` は `gammaFn_thetaTilde_pos`。 -/
 theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingParam) {r : ℕ} :
     {x : Conf (r + 1) → ℂ |
         (VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)) *ᵥ x
           = ((checkBigLambda (checkFermiSetupOf P (Nat.succ_ne_zero r)) (fun i => gammaTilde P (r + 1) i.1)
                 (Real.sinh (2 * P.K2)) Finset.univ : ℝ) : ℂ) • x}
-      = (LinearMap.range (Matrix.toLin'
-          ((checkFermiSetupOf P (Nat.succ_ne_zero r)).Qproj (Finset.univ : Finset (CheckIdx (r + 1)))))
-          : Set (Conf (r + 1) → ℂ)) := by
+      = {x : Conf (r + 1) → ℂ | ∃ z : Conf (r + 1) → ℂ,
+          x = (checkFermiSetupOf P (Nat.succ_ne_zero r)).Qproj Finset.univ *ᵥ z} := by
   set Fs := checkFermiSetupOf P (Nat.succ_ne_zero r)
   have hVeq : VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
       = ((((2 * Real.sinh (2 * P.K2)) ^ (((r + 1 : ℕ) : ℝ) / 2) : ℝ) : ℂ))
@@ -234,8 +233,14 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingPar
       (sinh_two_K2_pos P) hVeq0]
   have hgpos : ∀ i : CheckIdx (r + 1), 0 < gammaTilde P (r + 1) i.1 :=
     fun i => gammaFn_thetaTilde_pos P (Nat.succ_ne_zero r) (CheckIdx.prop' i)
-  exact eigenspace_VPlus_max_eq_range_Qproj_univ Fs _ hgpos (star_ofReal_self P.K1)
-    (star_ofReal_self P.K2star) (sinh_two_K2_pos P) hVeq
+  ext x
+  constructor
+  · intro hx
+    exact ⟨x, (eq_Qproj_univ_mulVec_of_eigen Fs _ hgpos (star_ofReal_self P.K1)
+      (star_ofReal_self P.K2star) (sinh_two_K2_pos P) hVeq hx)⟩
+  · rintro ⟨z, rfl⟩
+    exact VPlus_mulVec_of_mem_range_Qproj_univ Fs _ (star_ofReal_self P.K1)
+      (star_ofReal_self P.K2star) (sinh_two_K2_pos P) hVeq ⟨z, rfl⟩
 
 /-- **人手 (4) の言い換えの 2 行**（`M_col ≥ 2`）:
 `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`。
@@ -247,12 +252,10 @@ theorem eigenspace_VPlus_max_subset_evenSector (P : IsingParam) (hM2 : 2 ≤ M) 
         (VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)) *ᵥ x
           = ((checkBigLambda (checkFermiSetupOf P (by omega : M ≠ 0)) (fun i => gammaTilde P M i.1)
                 (Real.sinh (2 * P.K2)) Finset.univ : ℝ) : ℂ) • x}
-      = (LinearMap.range (Matrix.toLin'
-          ((checkFermiOf P (by omega : M ≠ 0)).Qproj (Finset.univ : Finset (Fin M))))
-          : Set (Conf M → ℂ))
-    ∧ (LinearMap.range (Matrix.toLin'
-          ((checkFermiOf P (by omega : M ≠ 0)).Qproj (Finset.univ : Finset (Fin M))))
-          : Set (Conf M → ℂ))
+      = {y : Conf M → ℂ | ∃ z : Conf M → ℂ,
+          y = (checkFermiOf P (by omega : M ≠ 0)).Qproj Finset.univ *ᵥ z}
+    ∧ {y : Conf M → ℂ | ∃ z : Conf M → ℂ,
+          y = (checkFermiOf P (by omega : M ≠ 0)).Qproj Finset.univ *ᵥ z}
         ⊆ {y : Conf M → ℂ | epsilon M *ᵥ y = y} := by
   obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
   refine ⟨?_, ?_⟩
@@ -260,7 +263,6 @@ theorem eigenspace_VPlus_max_subset_evenSector (P : IsingParam) (hM2 : 2 ≤ M) 
                                                         -- 人手 1: `max_eigenvalue_of_V_plus_simple` (3)（`Q̌` を運ぶ段を含む）
   · rintro y ⟨x, rfl⟩                                   -- 人手 2: 上で示した包含（`y = Q̌_{(1,…,1)}x`）
     have heta := vPlusDataOf_eta_univ_eq_one P hM2
-    rw [Matrix.toLin'_apply]
     exact (checkFermiOf P (Nat.succ_ne_zero r)).epsilon_mulVec_of_mem_range_univ heta
       (checkFermiOf_Qproj_univ_mul_self P) rfl
 
@@ -286,12 +288,10 @@ theorem max_eigenvector_in_even_sector (P : IsingParam) (hM2 : 2 ≤ M) :
         (VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)) *ᵥ x
           = ((checkBigLambda (checkFermiSetupOf P (by omega : M ≠ 0)) (fun i => gammaTilde P M i.1)
                 (Real.sinh (2 * P.K2)) Finset.univ : ℝ) : ℂ) • x}
-      = (LinearMap.range (Matrix.toLin'
-          ((checkFermiOf P (by omega : M ≠ 0)).Qproj (Finset.univ : Finset (Fin M))))
-          : Set (Conf M → ℂ))
-    ∧ (LinearMap.range (Matrix.toLin'
-          ((checkFermiOf P (by omega : M ≠ 0)).Qproj (Finset.univ : Finset (Fin M))))
-          : Set (Conf M → ℂ))
+      = {y : Conf M → ℂ | ∃ z : Conf M → ℂ,
+          y = (checkFermiOf P (by omega : M ≠ 0)).Qproj Finset.univ *ᵥ z}
+    ∧ {y : Conf M → ℂ | ∃ z : Conf M → ℂ,
+          y = (checkFermiOf P (by omega : M ≠ 0)).Qproj Finset.univ *ᵥ z}
         ⊆ {y : Conf M → ℂ | epsilon M *ᵥ y = y} := by
   have hsub := eigenspace_VPlus_max_subset_evenSector P hM2
   obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
