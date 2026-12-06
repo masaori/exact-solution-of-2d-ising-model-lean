@@ -14,6 +14,7 @@
 `sin` であることは効いておらず `c_0 (θ/2) ≤ w(θ) ≤ θ/2` と `θ/2 - w(θ) ≤ θ³/48` の 2 つの各点評価だけが効くことを示す。
 特殊化としての導出は `ClaimSineIntegralTwoSidedFromNecSuf.lean` の `sine_integral_two_sided_of_necSuf`。
 -/
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSineZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimElementarySineBounds
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimClosedFormLogIntegral
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
@@ -225,8 +226,8 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
               field_simp
               ring
       · -- `p = 0` のとき: `s = sin 0 = 0 = p` なので `D₂ = D₁`、`θ = 2p = 0`
-        -- （人手 `sine_zero` には具体版の宣言が無いので mathlib の `Real.sin_zero` で受ける）
-        have hsp' : s = p := by rw [hs, ← hpz, Real.sin_zero]
+        -- （人手 `sine_zero`）
+        have hsp' : s = p := by rw [hs, ← hpz, Ising2D.sine_zero]
         have hDe : D2 = D1 := by rw [hD2, hD1, hsp']
         have hθ0 : θ = 0 := by linarith [hp, hpz]
         rw [hDe, hθ0, sub_self, zero_div]
