@@ -1905,7 +1905,7 @@ t
       notes: [
         "2026-11-16（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p23)。cos(π/2)・sin(π/2) を主張にする件）: relation_of_gamma_2_theta_tilde の準備の第五にあった sin(π/2) = 1 の鎖を独立の主張にした。1 行目の根拠に「右辺から左辺へ」を添えた（式は不変）。(5) の主の鎖が引く。",
         "四層のうち記述と SageMath まで。Lean は置かない: 本文の sin は弧の長さで定めた arcsin の逆で、Lean の Real.sin・Real.pi とは定義が違い、本文の弧の長さの具体版も Lean に無いので、人手と 1 対 1 の具体版を置けない（arcsin_of_one_is_half_pi と同じ理由）。",
-        "2026-12-06: 直前の注の理由は、この日の扱いと食い違う。この日に sine_zero・cosine_zero・cosine_at_most_one・zero_in_closed_interval_from_minus_half_pi_to_half_pi などの具体版を、本文の sin・cos・π を Lean の Real.sin・Real.cos・Real.pi で、def_sin・def_arcsin・arcsin_is_bijection を mathlib の Real.arcsin の性質（Real.arcsin_sin・Real.arcsin_neg・Real.strictMonoOn_arcsin）で読んで置いた。同じ読み方なら、この主張の鎖も arcsin_of_one_is_half_pi を Real.arcsin_one で、def_sin を Real.sin_arcsin で読んで写せるので、「定義が違うので置けない」はこの主張だけを区別する理由にならない。この主張の具体版がまだ無いのは、2026-12-06 の作業の範囲に入れなかったからで、数学上の理由によるものではない。",
+        "2026-12-06: 直前の注の理由は、この日の扱いと食い違う。この日に sine_zero・cosine_zero・cosine_at_most_one・zero_in_closed_interval_from_minus_half_pi_to_half_pi などの具体版を、本文の sin・cos・π を Lean の Real.sin・Real.cos・Real.pi で、def_sin・def_arcsin・arcsin_is_bijection を mathlib の Real.arcsin の性質（Real.arcsin_sin・Real.arcsin_neg・Real.strictMonoOn_arcsin）で読んで置いた。同じ読み方なら、この主張の鎖も arcsin_of_one_is_half_pi を Real.arcsin_one で、def_sin を Real.sin_arcsin で読んで写せるので、「定義が違うので置けない」はこの主張だけを区別する理由にならない。この主張に具体版が無いことに、数学上の理由は無い。",
       ],
     },
   },
@@ -1955,7 +1955,7 @@ t
       notes: [
         "2026-11-16（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p23)。cos(π/2)・sin(π/2) を主張にする件）: relation_of_gamma_2_theta_tilde の準備の第五にあった cos(π/2) = 0 の鎖を独立の主張にした。1 行目の根拠に、def_cos の定義域に π/2 が入る理由（arcsin_of_one_is_half_pi と arcsin_is_bijection の値域）を足し、2 行目の「上の sin(π/2) = 1」を sine_of_half_pi_is_one の参照にした。値と鎖の式は不変。",
         "四層のうち記述と SageMath まで。Lean は置かない（sine_of_half_pi_is_one と同じ理由）。",
-        "2026-12-06: 直前の注の理由は、この日の扱いと食い違う（sine_of_half_pi_is_one の 2026-12-06 の注と同じ）。この主張の鎖も、def_cos を Real.cos_eq_sqrt_one_sub_sin_sq（cosine_at_most_one の具体版と同じ読み方）で読めば写せる。具体版がまだ無いのは 2026-12-06 の作業の範囲に入れなかったからで、数学上の理由によるものではない。",
+        "2026-12-06: 直前の注の理由は、この日の扱いと食い違う（sine_of_half_pi_is_one の 2026-12-06 の注と同じ）。この主張の鎖も、def_cos を Real.cos_eq_sqrt_one_sub_sin_sq（cosine_at_most_one の具体版と同じ読み方）で読めば写せる。この主張に具体版が無いことに、数学上の理由は無い。",
       ],
     },
   },

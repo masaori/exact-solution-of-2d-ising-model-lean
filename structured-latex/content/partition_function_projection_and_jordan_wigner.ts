@@ -2342,7 +2342,7 @@ V_2
         "2026-11-01: Step 0 の鎖で、2 つの事実を 1 段に束ねていた「行列のスカラー倍の定義」の段を、def_matrix_scalar_multiple を引く段と、ℂ の事実（0·z = 0、加法の単位元、z·0 = 0、積の単位元・可換律、multiply_by_minus_one）を 1 段に 1 つずつ使う段に割った。「ℂ の四則」で複数の事実を束ねていた段も同じく割り、「2×2 行列の積の成分計算」「Pauli 行列の定義」を mat_mult・pauli_matrix_products へのラベル参照に替えた。主張は変えていない。",
         "2026-11-13（Lean の通しの証明のゴールラインの確認）: 証明の冒頭で σ^x, σ^y, σ^z と I を置く段落の出典と、Step 0 の鎖の 1 行目（σ の成分）と最後の行（= -iσ^x）の根拠 2 行を、pauli_matrix_products（Pauli 行列の積の主張）から Pauli 行列の定義 def_pauli_matrices に替え、I := I_{Mat(2,C)} は def_identity_matrix（n = 2）から引く形にした（Pauli 行列の定義を主張から分けたため）。式は不変。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: Step 0 の鎖で、左から足す 0_C（第 2 行）と右から足す 0_C（第 1 行）を「0_C は加法の単位元」の 1 行でまとめて消していた行を、左から足す 0_C（complex_zero_plus_is_original を 2 か所へ）と右から足す 0_C（complex_numbers_form_a_field の加法の単位元を 2 か所へ）の 2 行に分けた。complex_numbers_form_a_field が示すのは z + 0_C = z だけであるため。式の両端は不変。",
-        "2026-12-06: Step 2 の第 3 行の根拠 σ^xσ^x = I に、出典の pauli_matrix_products の参照を足した（2026-11-13 に Pauli 行列の出典を定義へ替えたとき、この行の積の公式の参照が落ちていた）。式は不変。",
+        "2026-12-06: Step 2 の第 3 行は、本文で示した σ^xσ^x = I を参照なしで使っていたので、pauli_matrix_products の参照を足した。式は不変。",
       ],
     },
   },
@@ -2755,7 +2755,9 @@ Y_m = \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\overbr
 \end{aligned}`,
       ),
       paragraph([
-        "であり ",
+        "であり、",
+        ref("end_agrees_with_matrix_vector_product"),
+        " より ",
         math(String.raw`\hat{A}f \in \mathcal{F}^{(+)}`),
         "。",
       ]),
@@ -2804,7 +2806,7 @@ G-G^{(+)}
 &= i K_1\left(-\hat{\varepsilon}\!\left(\hat{W}f\right) + \hat{W}f\right)
 &&(\because\ \widehat{\varepsilon W} = \hat{\varepsilon}\circ\hat{W}\ \text{（}\mathbf{end}\ \text{が積を保つこと）と写像の値の書き下し})\\
 &= i K_1\left(-\hat{W}f + \hat{W}f\right)
-&&(\because\ \hat{W}f\in\mathcal{F}^{(+)}\ \text{より}\ \hat{\varepsilon}(\hat{W}f) = \hat{W}f\text{（Step 3）})\\
+&&(\because\ \hat{W}f\in\mathcal{F}^{(+)}\ \text{より}\ \hat{\varepsilon}(\hat{W}f) = \hat{W}f\text{（Step 3、}\blkref{end_agrees_with_matrix_vector_product}\text{）})\\
 &= i K_1\cdot 0
 &&(\because\ -x + x = 0)\\
 &= 0
@@ -2996,7 +2998,7 @@ S_N := \sum_{n=0}^{N}\frac{1}{n!}\hat{G}^{\,n}f
         "式変形の書き方の統一（2026-08-14）: 同一の点列の極限の一意性を散文中で圧縮していた箇所を、" +
           "三角不等式・二つの収束・ノルム零からの一致を一行ずつ根拠付きで示す鎖へ開いた。内容は変えていない。",
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。",
-        "2026-12-06: Step 3 の「f∈F^{(+)} すなわち \\hat{ε}f = f」の読み替えの根拠に end_agrees_with_matrix_vector_product の参照を足した（F^{(+)} は行列とベクトルの積で定めた集合で、end の値との一致はこの主張による）。式は不変。",
+        "2026-12-06: F^{(+)} に入ることと \\hat{ε}g = g を行き来する 3 か所（Step 3 の鎖の 2 行目と結論、Step 4 の Step 3 を引く行）に end_agrees_with_matrix_vector_product の参照を足した（F^{(+)} は行列とベクトルの積で定めた集合で、end の値との一致はこの主張による）。式は不変。",
       ],
     },
   },

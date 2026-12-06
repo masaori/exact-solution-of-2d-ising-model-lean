@@ -20,9 +20,7 @@ Lean でも `(2 : ℝ) ^ M` である。(2) の `M_col N_row`・`M_col` は人�
 
 ## 人手証明との対応
 
-- 主張の段落の「`W` の成分はすべて実数（`W_is_real_symmetric_positive_definite`）で、その成分を実数として並べた
-  `W_ℝ`（`def_W_real`）」: `W_ℝ = ϱ(W)`（`physicalSymTransferR_eq_realMatrixOfRealEntries`。`ϱ` に渡す成分の実性は
-  `physicalSymTransferC_hasRealEntries`）で、主張を `ϱ(W)` の形に読む
+- 主張の段落の `W_ℝ`（人手 `def_W_real`）: 欄の主の宣言 `physicalSymTransferR` で述べる
 - 主張の前提 `c(M_col) ∈ ℝ_{>0}`（人手 `def_rayleigh_sup`）: `rayleighSup_physicalSymTransferR_pos`
 - (1): 人手 `partition_function_sandwich`（`partition_function_sandwich_physical`）
 - (2): 人手 `limit_of_log_Z_in_N_row` を具体的な `Z` と `c(M)` に適用した `onsager_limit_in_N_row_physical`
@@ -74,32 +72,18 @@ theorem partition_function_sandwich_and_limit_in_N_row {K1 K2 : ℝ} (hK1 : 0 < 
               ≤ 2 ^ M * rayleighSup (physicalSymTransferR M K1 K2) ^ Nrow)
       ∧ Tendsto (fun Nrow : ℕ => 1 / ((M : ℝ) * Nrow) * Real.log (partitionFunction Nrow M K1 K2))
           atTop (𝓝 (1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K1 K2)))) := by
-  -- 主張の段落: `W` の成分はすべて実数（`W_is_real_symmetric_positive_definite`）なので、
-  -- その成分を実数として並べた `W_ℝ := ϱ(W)`（`def_W_real`）が定まる。主張をこの `ϱ(W)` の形で読む
-  have hWR : physicalSymTransferR M K1 K2
-      = realMatrixOfRealEntries (physicalSymTransferC M K1 K2) (physicalSymTransferC_hasRealEntries K1 hK2) :=
-    physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2
-  rw [hWR]
   -- 前提: c(M_col) > 0（人手 def_rayleigh_sup）
-  have hc : 0 < rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-      (physicalSymTransferC_hasRealEntries K1 hK2)) := by
-    rw [← hWR]
-    exact rayleighSup_physicalSymTransferR_pos K1 hK2
+  have hc : 0 < rayleighSup (physicalSymTransferR M K1 K2) :=
+    rayleighSup_physicalSymTransferR_pos K1 hK2
   -- (1): 人手の証明の「`partition_function_sandwich` そのもの」
   have h1 : ∀ Nrow : ℕ, 1 ≤ Nrow →
-      rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-          (physicalSymTransferC_hasRealEntries K1 hK2)) ^ Nrow ≤ partitionFunction Nrow M K1 K2
-        ∧ partitionFunction Nrow M K1 K2
-          ≤ 2 ^ M * rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-            (physicalSymTransferC_hasRealEntries K1 hK2)) ^ Nrow := by
-    rw [← hWR]
-    exact fun _ hN => partition_function_sandwich_physical hK1 hK2 hN
+      rayleighSup (physicalSymTransferR M K1 K2) ^ Nrow ≤ partitionFunction Nrow M K1 K2
+        ∧ partitionFunction Nrow M K1 K2 ≤ 2 ^ M * rayleighSup (physicalSymTransferR M K1 K2) ^ Nrow :=
+    fun _ hN => partition_function_sandwich_physical hK1 hK2 hN
   -- (2): 人手の証明の「`limit_of_log_Z_in_N_row` そのもの」（`onsager_limit_in_N_row_physical`）
   have h2 : Tendsto (fun Nrow : ℕ => 1 / ((M : ℝ) * Nrow) * Real.log (partitionFunction Nrow M K1 K2))
-      atTop (𝓝 (1 / (M : ℝ) * Real.log (rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-        (physicalSymTransferC_hasRealEntries K1 hK2))))) := by
-    rw [← hWR]
-    exact onsager_limit_in_N_row_physical hK1 hK2 hM
+      atTop (𝓝 (1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K1 K2)))) :=
+    onsager_limit_in_N_row_physical hK1 hK2 hM
   exact ⟨hc, h1, h2⟩
 
 end Ising2D

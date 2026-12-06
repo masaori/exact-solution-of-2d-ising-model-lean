@@ -55,7 +55,7 @@
 | 同じ主張の「`ξ^*Wξ = ρ_ℂ` を満たす `ρ ∈ ℝ_{>0}`」（`W_is_real_symmetric_positive_definite`、`def_hermitian_positive_definite`） | 同じ定理の `(physicalSymTransferC_posDef …).2`（正定値の述語 `IsPositiveDefiniteTensorPow` の第 2 成分） |
 | 同じ主張の 10 行の鎖 `ρ_ℂ = ξ^*Wξ = … = (x^⊤W_ℝx)_ℂ` | `conjugate_bilinear_value_of_real_vector_W` の `calc` の 9 段と、10 行目（`def_real_bilinear_value`）の `W_real_is_positive_definite` の `rw [dotProduct_mulVec_eq_real_bilinear_value]` |
 | 同じ主張の結び（`inclusion_rr_to_cc_is_injective`、`a → ρ`, `b → x^⊤W_ℝx`） | `W_real_is_positive_definite` |
-| 同じ主張を実成分で組んだ `W` で読む（`partition_function_sandwich_and_limit_in_N_row`・`onsager_limit_in_N_row_physical` の `c(M_col) > 0` と、章「M→∞ の極限と閉形式」の偶セクターの橋渡しが使う形） | `physicalSymTransferR_posDef` |
+| 同じ主張を実成分で組んだ `W` で読む（`def_rayleigh_sup` の `c(M_col) > 0` を本文の `W_ℝ` について述べた `rayleighSup_physicalSymTransferR_pos` と、章「M→∞ の極限と閉形式」の偶セクターの橋渡しが使う形） | `physicalSymTransferR_posDef` |
 | Step 2: `½K_1D` の成分は実（Step 1 の `K_1D` の成分の実性と `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（主張の行数・列数 `m, n → d`, `c → ½`, `B → K_1D`）） | `halfK1D_hasRealEntries` |
 | Step 2: `(½K_1D)^⊤ = ½K_1D` の 3 行（`transpose_of_matrix_scalar_multiple`、Step 1 の `(K_1D)^⊤ = K_1D`、`½K_1D` の略記） | `halfK1D_transpose` の `calc` の 3 段（`transpose_smul_tensorPow`・`K1D_transpose`・`rfl`） |
 | Step 2: `½K_1D` は実対称（上の 2 つ） | `halfK1D_isRealSymmetric` |
