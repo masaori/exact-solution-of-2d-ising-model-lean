@@ -26,12 +26,16 @@ Step 3〜6 の補題は、`ε` の固有値 `η` と境界項の係数 `ηsign` 
 人手の主張に対応する `V1_restriction_to_eigenspaces` は `η = 1` に特殊化した `(+)` だけの主張である。
 
 人手は「両辺は `𝓕^{(+)}` から `𝓕` への写像として一致する」を `end` の制限の等号で述べる。
-Lean では `def_end_iso` の `end`（`Ising2D.endMap`）の値の等号として、人手 Step 3 の「`f ∈ 𝓕^{(+)}`（すなわち `\hat{ε}f = f`）」の
-`\hat{ε}f = f` を仮定にして述べる。`end` の積・線型性は `end_is_algebra_isomorphism`（`Ising2D.end_is_algebra_isomorphism`）から読む。
+Lean では `def_end_iso` の `end`（`Ising2D.endMap`）の値の等号として、仮定 `f ∈ 𝓕^{(+)}`（`def_even_eigenvectors_of_epsilon` の
+`Ising2D.evenEigenvectors`。定義は `εf = f`）のもとで述べる。人手 Step 3 の「`f ∈ 𝓕^{(+)}` すなわち `\hat{ε}f = f`」は、
+`end_agrees_with_matrix_vector_product`（`Ising2D.endMap_eq_mulVec`）で `\hat{ε}f = εf` と読んで得る。
+`end` の積・線型性は `end_is_algebra_isomorphism`（`Ising2D.end_is_algebra_isomorphism`）から読む。
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonCommutes
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV1InZYEpsilon
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndIsAlgebraIsomorphism
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndAgreesWithMatrixVectorProduct
+import Ising2D.PartitionFunction.ProjectionAndJordanWigner.EvenEigenvectors
 
 namespace Ising2D
 
@@ -224,9 +228,20 @@ theorem V1_generator_partialSums_mulVec_eq {K1 ηsign η : ℂ} (hM : 2 ≤ M)
   intro n _
   rw [V1_generators_pow_mulVec_eq hM hηsign hf n]
 
-/-- 人手本文 Step 6: `X ↦ \hat{X}f` は和を保ち（`end_is_algebra_isomorphism` (1)）、`\hat{X}f = Σ_{I,J} X_{I,J}Θ_{I,J}(f)` は
-`X` の成分の有限和なので連続。指数級数（`def_exp`。Lean は `matExp_hasSum`）をこの写像で送り、同じ有限部分和列の極限は
-一意なので、二つの指数行列も固有ベクトルへの作用が一致する（`V_1 = exp(G)` は `V1_in_Z_Y_epsilon` による）。 -/
+/-- 人手本文 Step 6（`exp` への持ち上げ）に当たる段。**この証明は人手本文の Step 6 と一対一でない。**
+
+人手本文は `end_preserves_matrix_exponential` を `A = G` と `A = G^{(+)}` に当てて
+`(end(exp(G)))(f) = lim_N Σ_{n≤N} (1/n!)\hat{G}^n f` を得、Step 5 で部分和 `S_N = S_N^{(+)}` を示し、
+同じ点列の二つの極限 `α, β` が等しいことを `matrix_norm_triangle_inequality` のノルムの非負性・三角不等式・非退化性
+（`0 ≤ ‖α−β‖ ≤ ‖α−S_N‖ + ‖S_N−β‖ → 0`）で示す。
+Lean はこの二つを次のように置き換えている。
+- `end_preserves_matrix_exponential` の代わりに、行列の指数級数の収束（`def_exp`。Lean は `matExp_hasSum`）を、
+  和を保つ（`end_is_algebra_isomorphism` (1)）連続な写像 `X ↦ \hat{X}f`（`\hat{X}f = Σ_{I,J} X_{I,J}Θ_{I,J}(f)` は `X` の成分の有限和）で
+  送る（`HasSum.map`）。`end_preserves_matrix_exponential` には具体版の宣言が無く（本文のブロックに欄 `lean` が無い）、
+  Lean はこの主張を経由していない。
+- 極限の一意性は、三角不等式の鎖ではなく mathlib の `tendsto_nhds_unique`（ハウスドルフ空間での極限の一意性）で閉じる。
+
+`V_1 = exp(G)` は `V1_in_Z_Y_epsilon` による。 -/
 theorem V1_mulVec_eq_V1pm {K1 : ℝ} {ηsign η : ℂ} (hM : 2 ≤ M)
     (hηsign : ηsign = -η) {f : Conf M → ℂ}
     (hf : endMap (epsilon M) f = η • f) :
@@ -259,13 +274,18 @@ theorem V1_mulVec_eq_V1pm {K1 : ℝ} {ηsign η : ℂ} (hM : 2 ≤ M)
   rw [V1_in_Z_Y_epsilon hM, V1pm]
   exact hexp
 
-/-- **人手本文 `V1_restriction_to_eigenspaces`**: `M_col ≥ 2` のとき、`\hat{ε}f = f`（人手 Step 3 の
-「`f ∈ 𝓕^{(+)}`（すなわち `\hat{ε}f = f`）」）なら `(end(V_1))(f) = (end(V_1^{(+)}))(f)`。
+/-- **人手本文 `V1_restriction_to_eigenspaces`**: `M_col ≥ 2` のとき、`f ∈ 𝓕^{(+)}`（`def_even_eigenvectors_of_epsilon`）なら
+`(end(V_1))(f) = (end(V_1^{(+)}))(f)`（両辺は `𝓕^{(+)}` から `𝓕` への写像として一致する）。
 Step 3〜6 の一般形を `η = 1`, `ηsign = -1` で使う。 -/
 theorem V1_restriction_to_eigenspaces {K1 : ℝ} (hM : 2 ≤ M) {f : Conf M → ℂ}
-    (hf : endMap (epsilon M) f = f) :
+    (hf : f ∈ evenEigenvectors M (by omega)) :
     endMap (V1 M K1) f = endMap (V1plus M K1) f := by
+  -- 人手 Step 3 の「`f ∈ 𝓕^{(+)}` すなわち `\hat{ε}f = f`」: `𝓕^{(+)}` の定義の `εf = f` を
+  -- `end_agrees_with_matrix_vector_product`（`\hat{ε}f = εf`）で読む
+  have hε : endMap (epsilon M) f = (1 : ℂ) • f := by
+    rw [endMap_eq_mulVec, one_smul]
+    exact hf
   rw [V1plus_eq_V1pm]
-  exact V1_mulVec_eq_V1pm (η := 1) hM rfl (by rw [hf, one_smul])
+  exact V1_mulVec_eq_V1pm (η := 1) hM rfl hε
 
 end Ising2D

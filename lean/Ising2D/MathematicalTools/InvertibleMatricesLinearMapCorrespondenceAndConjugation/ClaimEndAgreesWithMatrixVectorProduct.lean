@@ -8,13 +8,24 @@
 
 | 人手 | Lean |
 | --- | --- |
-| 準備: 基底の成分 `(f_K)_{ν(L)} = δ_{K,L}`、`(E_{I,J})_{ν(K),ν(L)} = δ_{I,K}δ_{J,L}` | `endBasisVec_apply`・`endBasisMat_apply`（`DefinitionEndIsomorphism.lean`） |
-| 準備: 基底による展開 `A = Σ A_{ν(I),ν(J)}E_{I,J}`、`v = Σ v_{ν(K)}f_K` | `sum_smul_endBasisMat`・`sum_smul_endBasisVec`（同） |
-| 主張の式変形 | `end_agrees_with_matrix_vector_product` の `calc` |
+| 準備: `(f_K)_{ν(L)} = δ_{K,L}` | `endBasisVec_apply`（`DefinitionEndIsomorphism.lean`）。主張の式変形の `(f_I)_{ν(L)} = δ_{I,L}` の段で使う |
+| 準備: `(E_{I,J})_{ν(K),ν(L)} = δ_{I,K}δ_{J,L}` | `endBasisMat_apply`（同）。この証明では使わない（下の注） |
+| 準備: 基底による展開 `A = Σ A_{ν(I),ν(J)}E_{I,J}`、`v = Σ v_{ν(K)}f_K` | `sum_smul_endBasisMat`・`sum_smul_endBasisVec`（同）。この証明では使わない（下の注） |
+| 主張の式変形の 1〜6 行（`A` の基底による展開、`end` の定義、線型写像の和とスカラー倍の値、`v` の基底による展開、`Θ_{I,J}` の線型性、`Θ_{I,J}(f_K) = δ_{J,K}f_I`） | `end_agrees_with_matrix_vector_product` の `calc` の 1 段目（`endMap` の定義を開く）と 2 段目（`endTheta` の定義を開く。`rfl`） |
+| 7 行目（`δ_{J,K}` は `K = J` のときだけ `1`） | `calc` の 3 段目 |
+| 8〜9 行目（`finite_sum_of_matrices_entrywise`、`def_matrix_scalar_multiple`） | `calc` の 4 段目 |
+| 10 行目（`(f_I)_{ν(L)} = δ_{I,L}`） | `calc` の 5 段目（`endBasisVec_apply`） |
+| 11 行目（`δ_{I,L}` は `I = L` のときだけ `1`） | `calc` の 6 段目 |
+| 12 行目（和の添字を `l = ν(J)` と付け替える） | 段にならない（下の注） |
 | 「`Av := (end(A))(v)` と `mat_mult` の積 `Av` は同じ数ベクトル」 | `endMap_eq_mulVec`（Lean の `mat_mult` の行列と数ベクトルの積は `*ᵥ`） |
 
-人手の番号 `ν : 𝓘 → {1,…,2^M}` は、Lean ではベクトルと行列の添字が `I : Conf M` そのものなので現れない
-（`def_kronecker` の Lean と同じ）。最後の行の「和の添字を `l = ν(J)` と付け替える」は Lean では段にならない。
+**注（人手との違い）**: 人手は `end` を基底の値 `end(E_{I,J}) := Θ_{I,J}` から線型に拡張したものとして定義するので、
+準備の基底による展開と線型性の 5 行を経て `(end(A))(v) = Σ_{I,J} A_{I,J} Σ_K v_K Θ_{I,J}(f_K)` に着く。
+Lean の `def_end_iso`（`endMap`・`endTheta`）は、この到達点 `endMap A v := Σ_{I,J} A_{I,J} • Θ_{I,J}(v)`、
+`Θ_{I,J}(v) := Σ_K v_K • Θ_{I,J}(f_K)` をそのまま定義として置いている（`DefinitionEndIsomorphism.lean` の冒頭）。
+そのため Lean の証明は 1〜6 行目を定義を開くだけで済ませ、準備の基底による展開（`sum_smul_endBasisMat`・`sum_smul_endBasisVec`）と
+`(E_{I,J})` の成分（`endBasisMat_apply`）を使わない。人手の番号 `ν : 𝓘 → {1,…,2^M}` は、Lean ではベクトルと行列の添字が
+`I : Conf M` そのものなので現れない（`def_kronecker` の Lean と同じ）。
 -/
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionEndIsomorphism
 
@@ -29,11 +40,11 @@ theorem end_agrees_with_matrix_vector_product (A : TensorPow M) (v : Conf M → 
     endMap A v L = ∑ J : Conf M, A L J * v J := by
   calc endMap A v L
       = (∑ I : Conf M, ∑ J : Conf M, A I J • endTheta I J v) L := by
-        -- 上の基底による展開と、`end` は `end(E_{I,J}) = Θ_{I,J}` を線型に拡張したもの（`def_end_iso`）
+        -- 人手の 1〜3 行目の到達点 `Σ A_{I,J}Θ_{I,J}(v)`: Lean の `end` の定義（`def_end_iso`）を開く
         rw [endMap]
     _ = (∑ I : Conf M, ∑ J : Conf M,
           A I J • ∑ K : Conf M, v K • (if K = J then endBasisVec I else (0 : Conf M → ℂ))) L := by
-        -- `Θ_{I,J}(v) = Θ_{I,J}(Σ_K v_K f_K) = Σ_K v_K Θ_{I,J}(f_K)`、`Θ_{I,J}(f_K) = δ_{J,K} f_I`（`def_end_iso`）
+        -- 人手の 4〜6 行目の到達点 `Σ_K v_K δ_{J,K} f_I`: Lean の `Θ_{I,J}` の定義（`def_end_iso`）を開く
         rfl
     _ = (∑ I : Conf M, ∑ J : Conf M, (A I J * v J) • endBasisVec I) L := by
         -- `δ_{J,K}` は `K = J` のときだけ `1` で他は `0`

@@ -1905,6 +1905,7 @@ t
       notes: [
         "2026-11-16（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p23)。cos(π/2)・sin(π/2) を主張にする件）: relation_of_gamma_2_theta_tilde の準備の第五にあった sin(π/2) = 1 の鎖を独立の主張にした。1 行目の根拠に「右辺から左辺へ」を添えた（式は不変）。(5) の主の鎖が引く。",
         "四層のうち記述と SageMath まで。Lean は置かない: 本文の sin は弧の長さで定めた arcsin の逆で、Lean の Real.sin・Real.pi とは定義が違い、本文の弧の長さの具体版も Lean に無いので、人手と 1 対 1 の具体版を置けない（arcsin_of_one_is_half_pi と同じ理由）。",
+        "2026-12-06: 直前の注の理由は、この日の扱いと食い違う。この日に sine_zero・cosine_zero・cosine_at_most_one・zero_in_closed_interval_from_minus_half_pi_to_half_pi などの具体版を、本文の sin・cos・π を Lean の Real.sin・Real.cos・Real.pi で、def_sin・def_arcsin・arcsin_is_bijection を mathlib の Real.arcsin の性質（Real.arcsin_sin・Real.arcsin_neg・Real.strictMonoOn_arcsin）で読んで置いた。同じ読み方なら、この主張の鎖も arcsin_of_one_is_half_pi を Real.arcsin_one で、def_sin を Real.sin_arcsin で読んで写せるので、「定義が違うので置けない」はこの主張だけを区別する理由にならない。この主張の具体版がまだ無いのは、2026-12-06 の作業の範囲に入れなかったからで、数学上の理由によるものではない。",
       ],
     },
   },
@@ -1954,6 +1955,7 @@ t
       notes: [
         "2026-11-16（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p23)。cos(π/2)・sin(π/2) を主張にする件）: relation_of_gamma_2_theta_tilde の準備の第五にあった cos(π/2) = 0 の鎖を独立の主張にした。1 行目の根拠に、def_cos の定義域に π/2 が入る理由（arcsin_of_one_is_half_pi と arcsin_is_bijection の値域）を足し、2 行目の「上の sin(π/2) = 1」を sine_of_half_pi_is_one の参照にした。値と鎖の式は不変。",
         "四層のうち記述と SageMath まで。Lean は置かない（sine_of_half_pi_is_one と同じ理由）。",
+        "2026-12-06: 直前の注の理由は、この日の扱いと食い違う（sine_of_half_pi_is_one の 2026-12-06 の注と同じ）。この主張の鎖も、def_cos を Real.cos_eq_sqrt_one_sub_sin_sq（cosine_at_most_one の具体版と同じ読み方）で読めば写せる。具体版がまだ無いのは 2026-12-06 の作業の範囲に入れなかったからで、数学上の理由によるものではない。",
       ],
     },
   },
@@ -2435,6 +2437,7 @@ c_0
       notes: [
         "2026-11-02: 1 ブロック 1 主張にするため、一般の t の三つの評価（argument_minus_sine_nonnegative・cosine_quadratic_lower_bound・sine_cubic_lower_bound）、c_0 の定義と数値評価、c_0 θ/2 ≤ sin(θ/2) ≤ θ/2（sine_half_angle_linear_bounds）を別のブロックへ分け、このブロックには上側の θ³/48 の評価だけを残した（下側 0 ≤ θ/2 - sin(θ/2) は argument_minus_sine_nonnegative の当てはめなので主張から外した）。",
         "2026-11-16（Lean の通しの証明のゴールラインの確認）: 第 1 式の上からの評価の最後の行 (1/6)(θ/2)³ − 0 = θ³/48（a − 0 = a と (1/6)(θ/2)³ = θ³/48 の 2 つを「ℝ の四則」1 つで使っていた）を、real_minus_zero_is_self（a → (1/6)(θ/2)³）の行と「ℝ の四則」の行の 2 行に割った。鎖の両端は不変。Lean の具体版 elementary_sine_bounds_cube は鎖の行を一つずつ写していない（linarith で閉じる）ので変えていない。",
+        "2026-12-06: Lean の具体版 elementary_sine_bounds_cube を、第 1 式の上からの評価の鎖どおりに書き直した（sine_cubic_lower_bound を t = θ/2 に当てる行、real_minus_zero_is_self の行、ℝ の四則の行）。直前の注の「鎖の行を一つずつ写していない」はこの日までの扱いである。本文は変えていない。",
       ],
     },
   },

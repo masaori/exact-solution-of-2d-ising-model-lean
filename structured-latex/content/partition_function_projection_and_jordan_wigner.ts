@@ -2751,7 +2751,7 @@ Y_m = \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\overbr
 &= \hat{A}\left(\hat{\varepsilon}f\right)
 &&(\because\ \hat{\varepsilon}\circ\hat{A} = \hat{A}\circ\hat{\varepsilon})\\
 &= \hat{A}f
-&&(\because\ f\in\mathcal{F}^{(+)}\ \text{すなわち}\ \hat{\varepsilon}f = f)
+&&(\because\ f\in\mathcal{F}^{(+)}\ \text{すなわち}\ \hat{\varepsilon}f = f\ \text{（}\blkref{end_agrees_with_matrix_vector_product}\text{）})
 \end{aligned}`,
       ),
       paragraph([
@@ -2996,6 +2996,7 @@ S_N := \sum_{n=0}^{N}\frac{1}{n!}\hat{G}^{\,n}f
         "式変形の書き方の統一（2026-08-14）: 同一の点列の極限の一意性を散文中で圧縮していた箇所を、" +
           "三角不等式・二つの収束・ノルム零からの一致を一行ずつ根拠付きで示す鎖へ開いた。内容は変えていない。",
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。",
+        "2026-12-06: Step 3 の「f∈F^{(+)} すなわち \\hat{ε}f = f」の読み替えの根拠に end_agrees_with_matrix_vector_product の参照を足した（F^{(+)} は行列とベクトルの積で定めた集合で、end の値との一致はこの主張による）。式は不変。",
       ],
     },
   },

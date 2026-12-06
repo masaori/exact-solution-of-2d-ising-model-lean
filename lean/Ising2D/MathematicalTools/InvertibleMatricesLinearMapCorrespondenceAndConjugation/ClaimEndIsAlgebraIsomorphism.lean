@@ -8,14 +8,15 @@
 
 | 人手 | Lean |
 | --- | --- |
-| 冒頭の `δ_{I,J} = Π_m δ_{i_m,j_m}` | `endBasisVec_apply`・`endBasisMat_apply`（`DefinitionEndIsomorphism.lean`）の中の同じ段 |
+| 冒頭の `δ_{I,J} = Π_m δ_{i_m,j_m}` | `end_iso_delta_eq_prod`（`endBasisVec_apply`・`endBasisMat_apply`（`DefinitionEndIsomorphism.lean`）の中にも同じ段がある） |
 | Step 1 張ること（`T = Σ t_{I,J} Θ_{I,J}`） | `end_iso_step1_spans` |
 | Step 1 線型独立性 | `end_iso_step1_linearIndependent` |
 | 「基底上で一致する線型写像は等しい」 | `end_iso_eq_of_eq_on_basis` |
 | Step 2 (1) | `end_is_algebra_isomorphism` の (1)（`endMap_add`・`endMap_smul` と Step 1） |
-| Step 3 の `E_{I,J}E_{K,L} = δ_{J,K}E_{I,L}` | `end_iso_step3_basisMat_mul` |
+| Step 3 の `E_{I,J}E_{K,L} = δ_{J,K}E_{I,L}` の 5 行 | `end_iso_step3_basisMat_mul` の `calc`（クロネッカー積の積の規則は `siteProd_mul`、`E_{ij}E_{kl} = δ_{j,k}E_{il}` は `end_iso_single_mul_single`、各因子についての線型性は `end_iso_siteProd_smul_factors`（`kronecker_multilinear` の `siteProd_update_smul` を因子ごとに当てる）、最後の `δ` は `end_iso_delta_eq_prod`） |
 | Step 3 の `Θ_{I,J} ∘ Θ_{K,L} = δ_{J,K}Θ_{I,L}` | `end_iso_step3_theta_comp` |
 | Step 3 の最後の鎖と双線型性による帰着 | `end_iso_step3_mul` |
+| Step 4 の `I_{Mat(2^M,ℂ)} = Σ_I E_{I,I}` の 4 行 | `end_iso_step4_one_eq_sum` の `calc`（単位元の規則は `siteProd_one`、`I_{Mat(2,ℂ)} = E_{11}+E_{22}` は `end_iso_one_eq_single_add_single`、和の展開は `end_iso_siteProd_expand_factors`（`kronecker_multilinear` の `siteProd_update_sum_smul` を因子ごとに当てる）） |
 | Step 4 (3) | `end_iso_step4_one` |
 
 `End(𝓕)` の元は、Lean では写像 `(Conf M → ℂ) → (Conf M → ℂ)` で和とスカラー倍を保つものとして表す（`DefinitionEndIsomorphism.lean` の冒頭）。
@@ -23,6 +24,7 @@
 和とスカラー倍を保つ任意の写像 `T` が `end` の像であること（全射性）の二つで述べる。
 -/
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionEndIsomorphism
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 
 namespace Ising2D
 
@@ -134,31 +136,63 @@ theorem end_iso_step1_linearIndependent (c : Conf M → Conf M → ℂ)
 
 /-! ## Step 3: 積の保存 -/
 
+/-- 冒頭の `δ_{I,J} = Π_m δ_{i_m,j_m}`（`I = J ⟺ ∀m, i_m = j_m` と `δ` の定義）。 -/
+theorem end_iso_delta_eq_prod (J K : Conf M) :
+    (if J = K then (1 : ℂ) else 0) = ∏ m : Fin M, (if J m = K m then (1 : ℂ) else 0) := by
+  rw [Finset.prod_boole]
+  simp only [Finset.mem_univ, true_implies]
+  by_cases h : J = K
+  · subst h; simp
+  · rw [if_neg h, if_neg (fun hc => h (funext hc))]
+
 /-- `Mat(2,ℂ)` の行列単位の積 `E_{ij}E_{kl} = δ_{j,k}E_{il}`（成分計算）。 -/
 theorem end_iso_single_mul_single (i j k l : Fin 2) :
     Matrix.single i j (1 : ℂ) * Matrix.single k l (1 : ℂ)
-      = if j = k then Matrix.single i l (1 : ℂ) else 0 := by
+      = (if j = k then (1 : ℂ) else 0) • Matrix.single i l (1 : ℂ) := by
   by_cases h : j = k
-  · subst h; rw [if_pos rfl, Matrix.single_mul_single_same, mul_one]
-  · rw [if_neg h]; exact Matrix.single_mul_single_of_ne (1 : ℂ) i j k h 1
+  · subst h; rw [if_pos rfl, one_smul, Matrix.single_mul_single_same, mul_one]
+  · rw [if_neg h, zero_smul]; exact Matrix.single_mul_single_of_ne (1 : ℂ) i j k h 1
 
-/-- 人手 Step 3 の `E_{I,J}E_{K,L} = δ_{J,K}E_{I,L}`: クロネッカー積の積の規則（`kronecker_product_rule` (1)。Lean は `siteProd_mul`）、
-`E_{ij}E_{kl} = δ_{j,k}E_{il}` を各因子へ同時に適用、各因子の係数 `δ_{j_m,k_m}` の積を外へ出して
-`δ_{J,K} = Π_m δ_{j_m,k_m}`。 -/
+/-- 人手 Step 3 の 3 行目「各因子についての `ℂ`-線型性」: `kronecker_multilinear` の `r = 1` の場合（`siteProd_update_smul`）を
+因子 `m ∈ S` へ一つずつ当て、各因子のスカラー `c_m` をクロネッカー積の外へ出す
+（`m ∈ S` の因子を `c_mA_m` に置いたクロネッカー積 `= (Π_{m∈S} c_m)(A_1⊠⋯⊠A_M)`）。 -/
+theorem end_iso_siteProd_smul_factors (c : Fin M → ℂ) (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ)
+    (S : Finset (Fin M)) :
+    siteProd M (fun m => if m ∈ S then c m • x m else x m) = (∏ m ∈ S, c m) • siteProd M x := by
+  induction S using Finset.induction_on with
+  | empty => simp
+  | insert j S hj ih =>
+      have hupd : (fun m => if m ∈ insert j S then c m • x m else x m)
+          = Function.update (fun m => if m ∈ S then c m • x m else x m) j (c j • x j) := by
+        funext m
+        by_cases hm : m = j
+        · subst hm; simp
+        · simp [Finset.mem_insert, hm]
+      have hback : Function.update (fun m => if m ∈ S then c m • x m else x m) j (x j)
+          = (fun m => if m ∈ S then c m • x m else x m) := by
+        rw [Function.update_eq_self_iff]; simp [hj]
+      rw [hupd, siteProd_update_smul, hback, ih, smul_smul, Finset.prod_insert hj]
+
+/-- 人手 Step 3 の `E_{I,J}E_{K,L} = δ_{J,K}E_{I,L}`（本文の 5 行の鎖）。 -/
 theorem end_iso_step3_basisMat_mul (I J K L : Conf M) :
     endBasisMat I J * endBasisMat K L = if J = K then endBasisMat I L else 0 := by
-  rw [endBasisMat, endBasisMat, ← siteProd_mul]          -- クロネッカー積の積の規則
-  ext P Q
-  rw [siteProd_apply]
-  simp only [Pi.mul_apply, end_iso_single_mul_single]    -- `E_{ij}E_{kl} = δ_{j,k}E_{il}` を各因子へ
-  by_cases h : J = K
-  · subst h
-    simp only [if_true, endBasisMat, siteProd_apply]     -- 全ての因子で `δ_{j_m,j_m} = 1`
-  · rw [if_neg h, Matrix.zero_apply]                     -- ある因子で `δ_{j_m,k_m} = 0`
-    obtain ⟨m, hm⟩ : ∃ m, J m ≠ K m := by
-      by_contra hc
-      exact h (funext fun m => by_contra fun hm => hc ⟨m, hm⟩)
-    exact Finset.prod_eq_zero (Finset.mem_univ m) (by rw [if_neg hm, Matrix.zero_apply])
+  have hfac := end_iso_siteProd_smul_factors (fun m => if J m = K m then (1 : ℂ) else 0)
+    (fun m => Matrix.single (I m) (L m) (1 : ℂ)) Finset.univ
+  simp only [Finset.mem_univ, ↓reduceIte] at hfac
+  calc endBasisMat I J * endBasisMat K L
+      = siteProd M (fun m => Matrix.single (I m) (J m) (1 : ℂ) * Matrix.single (K m) (L m) (1 : ℂ)) := by
+        rw [endBasisMat, endBasisMat, ← siteProd_mul]; rfl  -- クロネッカー積の積の規則（`kronecker_product_rule` (1)）
+    _ = siteProd M (fun m => (if J m = K m then (1 : ℂ) else 0) • Matrix.single (I m) (L m) (1 : ℂ)) := by
+        simp only [end_iso_single_mul_single]                -- `E_{ij}E_{kl} = δ_{j,k}E_{il}` を各因子へ同時に適用
+    _ = (∏ m : Fin M, (if J m = K m then (1 : ℂ) else 0))
+          • siteProd M (fun m => Matrix.single (I m) (L m) (1 : ℂ)) :=
+        hfac                                                 -- 各因子についての `ℂ`-線型性（`kronecker_multilinear`）
+    _ = (∏ m : Fin M, (if J m = K m then (1 : ℂ) else 0)) • endBasisMat I L :=
+        rfl                                                  -- `E_{I,L}` の定義
+    _ = (if J = K then (1 : ℂ) else 0) • endBasisMat I L := by
+        rw [end_iso_delta_eq_prod]                           -- `δ_{J,K} = Π_m δ_{j_m,k_m}`
+    _ = if J = K then endBasisMat I L else 0 := by
+        split_ifs <;> simp
 
 /-- 人手 Step 3 の `Θ_{I,J} ∘ Θ_{K,L} = δ_{J,K}Θ_{I,L}`: `f_P` での値を、写像の合成の定義、`Θ_{K,L}(f_P) = δ_{L,P}f_K`、
 `Θ_{I,J}` の線型性、`Θ_{I,J}(f_K) = δ_{J,K}f_I`、`ℂ` の乗法の可換律、`Θ_{I,L}(f_P) = δ_{L,P}f_I` で比べ、
@@ -225,15 +259,95 @@ theorem end_iso_step3_mul (A B : TensorPow M) : endMap (A * B) = endMap A ∘ en
 
 /-! ## Step 4: 単位元の保存 -/
 
-/-- 人手 Step 4 の `I_{Mat(2^M,ℂ)} = Σ_I E_{I,I}`（成分で比べる。`(E_{I,I})_{P,Q} = δ_{I,P}δ_{I,Q}`）。 -/
+/-- 人手 Step 4 の `I_{Mat(2,ℂ)} = E_{11}+E_{22}`（成分計算。人手の添字 `1, 2` は Lean の `Fin 2` の `0, 1`）。 -/
+theorem end_iso_one_eq_single_add_single :
+    (1 : Matrix (Fin 2) (Fin 2) ℂ) = Matrix.single 0 0 (1 : ℂ) + Matrix.single 1 1 (1 : ℂ) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp
+
+/-- 人手 Step 4 の 3 行目「各因子についての `ℂ`-線型性で和を展開」: `kronecker_multilinear`（`siteProd_update_sum_smul`）を
+因子 `m ∈ S` へ一つずつ当て、各因子が和 `Σ_a y_m(a)` のクロネッカー積を展開する。`S` の因子を展開したものは、
+`S` の外の因子の添字を `0` に固定した多重添字 `I` についての和である。 -/
+theorem end_iso_siteProd_expand_factors (y : Fin M → Fin 2 → Matrix (Fin 2) (Fin 2) ℂ)
+    (S : Finset (Fin M)) (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
+    siteProd M (fun m => if m ∈ S then ∑ a : Fin 2, y m a else x m)
+      = ∑ I ∈ Finset.univ.filter (fun I : Conf M => ∀ m, m ∉ S → I m = 0),
+          siteProd M (fun m => if m ∈ S then y m (I m) else x m) := by
+  induction S using Finset.induction_on generalizing x with
+  | empty =>
+      rw [Finset.sum_eq_single (fun _ => 0)]
+      · simp
+      · intro I hI hne
+        exact absurd (funext fun m => (Finset.mem_filter.mp hI).2 m (Finset.notMem_empty m)) hne
+      · intro h
+        exact absurd (Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun _ _ => rfl⟩) h
+  | insert j S hj ih =>
+      -- 第 `j` 因子を `kronecker_multilinear` で展開する
+      have hlhs : (fun m => if m ∈ insert j S then ∑ a : Fin 2, y m a else x m)
+          = Function.update (fun m => if m ∈ S then ∑ a : Fin 2, y m a else x m) j
+              (∑ a ∈ Finset.univ, (1 : ℂ) • y j a) := by
+        funext m
+        by_cases hm : m = j
+        · subst hm; simp
+        · simp [Finset.mem_insert, hm]
+      have hupd : ∀ B : Matrix (Fin 2) (Fin 2) ℂ,
+          Function.update (fun m => if m ∈ S then ∑ a : Fin 2, y m a else x m) j B
+            = (fun m => if m ∈ S then ∑ a : Fin 2, y m a else Function.update x j B m) := by
+        intro B
+        funext m
+        by_cases hm : m = j
+        · subst hm; simp [hj]
+        · simp [Function.update_of_ne hm]
+      rw [hlhs, siteProd_update_sum_smul]
+      simp only [one_smul, hupd, ih]
+      -- 和の添字 `(a, I)` を `I` の第 `j` 成分を `a` に置いた多重添字へ付け替える
+      rw [← Finset.sum_product']
+      refine Finset.sum_nbij' (fun p => Function.update p.2 j p.1) (fun I => (I j, Function.update I j 0))
+        ?_ ?_ ?_ ?_ ?_
+      · rintro ⟨a, I⟩ hp
+        obtain ⟨-, hI⟩ := Finset.mem_product.mp hp
+        refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun m hm => ?_⟩
+        have hmj : m ≠ j := fun h => hm (h ▸ Finset.mem_insert_self j S)
+        rw [Function.update_of_ne hmj]
+        exact (Finset.mem_filter.mp hI).2 m (fun h => hm (Finset.mem_insert_of_mem h))
+      · intro I hI
+        refine Finset.mem_product.mpr ⟨Finset.mem_univ _, Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun m hm => ?_⟩⟩
+        by_cases hmj : m = j
+        · subst hmj; exact Function.update_self _ _ _
+        · show Function.update I j 0 m = 0
+          rw [Function.update_of_ne hmj]
+          exact (Finset.mem_filter.mp hI).2 m (by simp [hmj, hm])
+      · rintro ⟨a, I⟩ hp
+        obtain ⟨-, hI⟩ := Finset.mem_product.mp hp
+        have hIj : I j = 0 := (Finset.mem_filter.mp hI).2 j hj
+        simp only [Function.update_self, Function.update_idem, Prod.mk.injEq, true_and]
+        rw [Function.update_eq_self_iff, hIj]
+      · intro I _
+        simp only [Function.update_idem, Function.update_eq_self]
+      · rintro ⟨a, I⟩ _
+        congr 1
+        funext m
+        by_cases hm : m = j
+        · subst hm; simp [hj]
+        · simp [Finset.mem_insert, hm]
+
+/-- 人手 Step 4 の `I_{Mat(2^M,ℂ)} = Σ_I E_{I,I}`（本文の 4 行の鎖）。 -/
 theorem end_iso_step4_one_eq_sum (M : ℕ) : (1 : TensorPow M) = ∑ I : Conf M, endBasisMat I I := by
-  ext P Q
-  rw [Matrix.sum_apply, Matrix.one_apply, Finset.sum_eq_single P]
-  · rw [endBasisMat_apply]
-    by_cases h : P = Q <;> simp [h]
-  · intro R _ hR
-    rw [endBasisMat_apply, if_neg (fun hc => hR hc.1)]
-  · intro hP; exact absurd (Finset.mem_univ P) hP
+  have hexp := end_iso_siteProd_expand_factors (M := M) (fun _ a => Matrix.single a a (1 : ℂ))
+    Finset.univ (fun _ => (1 : Matrix (Fin 2) (Fin 2) ℂ))
+  simp only [Finset.mem_univ, not_true_eq_false, IsEmpty.forall_iff, implies_true,
+    Finset.filter_true, ↓reduceIte] at hexp
+  calc (1 : TensorPow M)
+      = siteProd M (fun _ => (1 : Matrix (Fin 2) (Fin 2) ℂ)) :=
+        (siteProd_one M).symm                                -- クロネッカー積の単位元の規則（`kronecker_product_rule` (2)）
+    _ = siteProd M (fun _ => Matrix.single 0 0 (1 : ℂ) + Matrix.single 1 1 (1 : ℂ)) := by
+        rw [end_iso_one_eq_single_add_single]                -- `I_{Mat(2,ℂ)} = E_{11}+E_{22}` を各因子へ同時に適用
+    _ = siteProd M (fun _ => ∑ a : Fin 2, Matrix.single a a (1 : ℂ)) := by
+        rw [Fin.sum_univ_two]
+    _ = ∑ I : Conf M, siteProd M (fun m => Matrix.single (I m) (I m) (1 : ℂ)) :=
+        hexp                                                 -- 各因子についての `ℂ`-線型性で和を展開（`kronecker_multilinear`）
+    _ = ∑ I : Conf M, endBasisMat I I :=
+        rfl                                                  -- `E_{I,I}` の定義
 
 /-- 人手 Step 4 (3): `end(I_{Mat(2^M,ℂ)}) = id_𝓕`。`I = Σ_I E_{I,I}`、`end` の線型性、`end(E_{I,I}) = Θ_{I,I}`、
 `Σ_I Θ_{I,I} = id_𝓕`（`f_K` で比べ、基底上で一致する線型写像は等しい）。 -/

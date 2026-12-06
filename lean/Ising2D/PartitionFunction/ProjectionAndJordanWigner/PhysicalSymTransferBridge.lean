@@ -140,12 +140,10 @@ theorem symmetrized_transfer_matrix_on_sectors {K2 : ℝ} (K1 : ℝ)
   -- 本文の第一の鎖: 任意の `f ∈ 𝓕^{(+)}`（`def_even_eigenvectors_of_epsilon` の `εf = f`）について `Bf = Cf`
   have hBf : ∀ f : Conf M → ℂ, epsilon M *ᵥ f = f → B *ᵥ f = C *ᵥ f := by
     intro f hf
-    -- `V1_restriction_to_eigenspaces` の仮定 `\hat{ε}f = f` は `εf = f` を `end_agrees_with_matrix_vector_product` で読んだもの
-    have hf' : endMap (epsilon M) f = f := by rw [endMap_eq_mulVec, hf]
     dsimp [B]
     rw [physicalV1halfC, ← first_transfer_matrix_pauli_form]   -- `def_transfer_matrix_square_root`、`first_transfer_matrix_pauli_form`
     rw [← endMap_eq_mulVec]                                       -- `end_agrees_with_matrix_vector_product`
-    rw [V1_restriction_to_eigenspaces hM hf']                     -- `V1_restriction_to_eigenspaces`（`K_1 → K_1/2`）
+    rw [V1_restriction_to_eigenspaces hM hf]                      -- `V1_restriction_to_eigenspaces`（`K_1 → K_1/2`）
     rw [endMap_eq_mulVec, hhalf]                                  -- `end_agrees_with_matrix_vector_product`、`def_H1_plus` 以下の読み
   -- 本文の第二の鎖: `(end(BP))(x) = (BP)x = B(Px) = C(Px) = (CP)x = (end(CP))(x)`、`end` の単射性で `BP = CP`
   have hBP : B * P = C * P := by

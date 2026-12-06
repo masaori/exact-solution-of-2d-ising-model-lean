@@ -34,12 +34,12 @@ theorem cosine_at_most_one {v : ℝ} (hl : -(Real.pi / 2) ≤ v) (hu : v ≤ Rea
   by_contra hcon
   have h1c : 1 < c := lt_of_not_ge hcon
   have hcpos : 0 < c := lt_trans one_pos h1c
-  have hgt : 1 < c ^ 2 :=
-    calc (1 : ℝ)
-        = 1 * 1 := (one_mul 1).symm
-      _ < 1 * c := mul_lt_mul_of_pos_left h1c one_pos                   -- `1 < c` の両辺に `1 > 0` を掛ける
-      _ < c * c := mul_lt_mul_of_pos_right h1c hcpos                    -- `1 < c` の両辺に `c > 0` を掛ける
-      _ = c ^ 2 := (sq c).symm
+  have hgt : c ^ 2 > 1 :=
+    calc c ^ 2
+        = c * c := sq c
+      _ > 1 * c := mul_lt_mul_of_pos_right h1c hcpos                    -- `1 < c` の両辺に `c > 0` を掛ける
+      _ > 1 * 1 := mul_lt_mul_of_pos_left h1c one_pos                   -- `1 < c` の両辺に `1 > 0` を掛ける
+      _ = 1 := one_mul 1
   exact absurd hc2 (not_le.mpr hgt)
 
 end Ising2D
