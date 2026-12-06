@@ -331,8 +331,6 @@ Ising2D.matrix_smul_add
 Ising2D.matrix_smul_sub
 Ising2D.matrix_sub_eq_add_real_neg_one_smul
 Ising2D.matrix_sub_hasRealEntries
-Ising2D.matrix_transpose_norm
-Ising2D.matrix_transpose_tendsto
 Ising2D.maxOfRealFamily
 Ising2D.maxOfRealFamily_eq
 Ising2D.max_eigenvector_in_even_sector
