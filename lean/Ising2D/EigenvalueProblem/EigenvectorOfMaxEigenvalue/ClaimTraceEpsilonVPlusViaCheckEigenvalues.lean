@@ -77,11 +77,6 @@ variable {M : ℕ}
 noncomputable def checkLambda (C : ℝ) (gam : Fin M → ℝ) (T : Finset (Fin M)) : ℝ :=
   C * Real.exp (∑ μ : Fin M, gam μ * ((if μ ∈ T then (1 : ℝ) else 0) - 1 / 2))
 
-theorem checkLambda_pos {C : ℝ} (hC : 0 < C) (gam : Fin M → ℝ) (T : Finset (Fin M)) :
-    0 < checkLambda C gam T := by
-  unfold checkLambda
-  positivity
-
 /-- `Λ̌_ε ≤ Λ̌_{(1,…,1)}`（原文 `eigenvalues_of_V_plus` (2)）。 -/
 theorem checkLambda_le_univ {C : ℝ} (hC : 0 < C) {gam : Fin M → ℝ} (hgam : ∀ μ, 0 < gam μ)
     (T : Finset (Fin M)) : checkLambda C gam T ≤ checkLambda C gam Finset.univ := by
@@ -92,24 +87,6 @@ theorem checkLambda_le_univ {C : ℝ} (hC : 0 < C) {gam : Fin M → ℝ} (hgam :
   · simp [h]
   · rw [if_neg h, if_pos (Finset.mem_univ μ)]
     nlinarith [hgam μ]
-
-/-- `T ≠ (1,…,1)` なら **狭義に** `Λ̌_ε < Λ̌_{(1,…,1)}`（最大固有値の単純性の根拠）。 -/
-theorem checkLambda_lt_univ {C : ℝ} (hC : 0 < C) {gam : Fin M → ℝ} (hgam : ∀ μ, 0 < gam μ)
-    {T : Finset (Fin M)} (hT : T ≠ Finset.univ) :
-    checkLambda C gam T < checkLambda C gam Finset.univ := by
-  obtain ⟨ν, hν⟩ : ∃ ν : Fin M, ν ∉ T := by
-    by_contra hc
-    push_neg at hc
-    exact hT (Finset.eq_univ_of_forall hc)
-  unfold checkLambda
-  refine mul_lt_mul_of_pos_left (Real.exp_lt_exp.2 ?_) hC
-  refine Finset.sum_lt_sum (fun μ _ => ?_) ⟨ν, Finset.mem_univ ν, ?_⟩
-  · by_cases h : μ ∈ T
-    · simp [h]
-    · rw [if_neg h, if_pos (Finset.mem_univ μ)]
-      nlinarith [hgam μ]
-  · rw [if_neg hν, if_pos (Finset.mem_univ ν)]
-    nlinarith [hgam ν]
 
 /-- **章「V^{(+)} の固有値」から受け取る入力**（`eigenvalues_of_V_plus` の結論）。 -/
 structure VPlusData (M : ℕ) (F : CheckFermi M) where

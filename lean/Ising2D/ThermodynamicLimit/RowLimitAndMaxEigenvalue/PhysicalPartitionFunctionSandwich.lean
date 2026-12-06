@@ -29,7 +29,6 @@
 | 人手 | Lean |
 | --- | --- |
 | `def_transfer_matrix_square_root`: `V_1^{1/2}V_1^{1/2} = exp(K_1D) = V_1`（`theorem_exp_product`、`½K_1D` は自分自身と可換） | `physicalV1halfC_mul_self` |
-| 同じ等式の実行列での表示 | `physicalV1halfR_mul_self_map` |
 | `Z_equals_trace_of_W` の「とくに」: 具体的な `(Z(K_1,K_2))_ℂ = tr(W^{N_row})`（`W = (V_1^{1/2}V_2)V_1^{1/2}`、係数は `ℂ`） | `partition_function_eq_trace_physicalSymTransferC` |
 | `trace_of_W_power_via_W_real`: `W^q` の成分の実性と `(W^q)_ℝ = (W_ℝ)^q`（`real_matrix_of_real_entry_matrix_preserves_power`、`n → d`, `A → W`）、4 行の鎖 `tr(W^q) = Σ_k (W^q)_kk = Σ_k (((W^q)_ℝ)_kk)_ℂ = Σ_k (((W_ℝ)^q)_kk)_ℂ = (Σ_k ((W_ℝ)^q)_kk)_ℂ` | `trace_of_W_power_via_W_real` の `calc` の 4 段 |
 | `partition_function_sandwich` の準備 `Z(K_1,K_2) = T`（`Z_equals_trace_of_W` の「とくに」、`trace_of_W_power_via_W_real` の `q → N_row`、`inclusion_rr_to_cc_is_injective`） | `partition_function_eq_sum_diag_W_real_pow` |
@@ -165,11 +164,6 @@ theorem physicalV1halfC_mul_self (K1 : ℝ) :
   congr 2
   push_cast
   ring
-
-/-- `V_1^{1/2}V_1^{1/2} = V_1` を実行列 `physicalV1halfR` で書いたもの（成分を `ℂ` へ埋め込むと `V_1`）。 -/
-theorem physicalV1halfR_mul_self_map (K1 : ℝ) :
-    (physicalV1halfR M K1 * physicalV1halfR M K1).map Complex.ofRealHom = V1 M K1 := by
-  rw [Matrix.map_mul, ← physicalV1halfC_eq_map, physicalV1halfC_mul_self]
 
 /-! ## `Z(K_1,K_2)` を `W` のトレースとして -/
 

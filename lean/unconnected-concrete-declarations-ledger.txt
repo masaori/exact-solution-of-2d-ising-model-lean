@@ -53,12 +53,10 @@ Ising2D.CheckFermiSetup.Qproj_sq_eq_mul_self_step1
 Ising2D.CheckFermiSetup.Qproj_sq_step1
 Ising2D.CheckFermiSetup.Vprime_mulVec_of_mem_range
 Ising2D.CheckFermiSetup.Vprime_mul_Vprime_neg
-Ising2D.CheckFermiSetup.Vprime_neg_mul_Vprime
 Ising2D.CheckFermiSetup.ann_def
 Ising2D.CheckFermiSetup.card_conf_eq_card_finset_checkIdx
 Ising2D.CheckFermiSetup.commute_nOp_Qproj
 Ising2D.CheckFermiSetup.finrank_range_Qproj
-Ising2D.CheckFermiSetup.gval_neg
 Ising2D.CheckFermiSetup.nOp_eq
 Ising2D.CheckFermiSetup.nOp_mul_Qproj
 Ising2D.CheckFermiSetup.nOp_mul_Qproj_step3
@@ -137,8 +135,6 @@ Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigen
 Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigenvalue
 Ising2D.checkFermiOf_nOp
 Ising2D.checkIndex_conj
-Ising2D.checkLambda_lt_univ
-Ising2D.checkLambda_pos
 Ising2D.checkPhase_mul_neg
 Ising2D.checkPhase_period_for_checkZY
 Ising2D.checkR_eq_absGamma2
@@ -215,7 +211,6 @@ Ising2D.finite_sum_of_real_numbers_with_single_nonzero_term_succ
 Ising2D.finite_sum_of_zero_matrices
 Ising2D.finite_sum_smul_of_matrices
 Ising2D.finrank_range_Qproj_univ
-Ising2D.gamma1R_periodic
 Ising2D.gamma1R_thetaTilde_add_int_mul
 Ising2D.gamma2_eq_zero_iff_of_s2star_ne_zero
 Ising2D.gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq
@@ -223,7 +218,6 @@ Ising2D.gamma2_neg_thetaTilde_add_int_mul
 Ising2D.gamma2_thetaMu_of_dvd
 Ising2D.gamma2_thetaTilde_add_int_mul
 Ising2D.gamma2_thetaTilde_ne_zero_of_checkIndex
-Ising2D.gammaFn_periodic
 Ising2D.gval_empty_eq_neg_half_sum
 Ising2D.gval_empty_le_gval
 Ising2D.gval_le_gval_univ
@@ -300,7 +294,6 @@ Ising2D.physicalSymTransferR_pos
 Ising2D.physicalV1halfC_isUnit
 Ising2D.physicalV1halfC_mul_V2_isUnit
 Ising2D.physicalV1halfC_mul_physicalV1halfInvC
-Ising2D.physicalV1halfR_mul_self_map
 Ising2D.product_of_two_finite_products_of_matrices
 Ising2D.rayleighSup_nonneg
 Ising2D.real_exp_le_exp_of_le

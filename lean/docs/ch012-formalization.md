@@ -30,10 +30,8 @@ Lean: `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/Th
 | `Ising2D.gammaFn_nonneg` | `γ(θ) ∈ ℝ_{≥0}` | `def_gamma_theta` |
 | `Ising2D.cosh_gammaFn` | `cosh γ(θ) = γ_1(θ)` | 同上（`arccosh` が逆写像であること） |
 | `Ising2D.continuous_gamma1R`（`ClaimGammaContinuous.lean`） | `γ_1` は連続 | `gamma_is_continuous` Step 1 |
-| `Ising2D.gamma1R_periodic` | `γ_1(θ+2π) = γ_1(θ)` | 参照用ノート claims_unused_by_chapter_goals_not_adopted.ts に移した、もとの `gamma_is_continuous` の後半（周期性） |
 | `Ising2D.gamma_is_continuous` | **`γ` は `ℝ` 上連続**（人手の Step 2（`def_arccosh` の `log(y + √(y²−1))` の (R0) による合成）と Step 3（合成）を証明の中の段で 1 対 1 に書く） | `gamma_is_continuous` |
 | `Ising2D.gamma_is_continuous_of_necSuf`（`ClaimGammaContinuousFromNecSuf.lean`） | `gamma_is_continuous` を `NecSuf.continuous_arcosh_comp`（`f := γ_1`）の特殊化として導出した版 | `gamma_is_continuous` |
-| `Ising2D.gammaFn_periodic` | `γ(θ+2π) = γ(θ)` | 同上のノート |
 | `Ising2D.abs_log_Z_sub_log_c_le`（`ClaimLimitInNRow.lean`） | `\|(1/(MN))log Z - (1/M)log c\| ≤ (log 2)/N` | `limit_of_log_Z_in_N_row` の含意の鎖（10 行） |
 | `Ising2D.log_two_pos` | `log 2 > 0` | `limit_of_log_Z_in_N_row` の準備 |
 | `Ising2D.limit_of_log_Z_in_N_row` | **`(1/(M N_row))log Z → (1/M)log c(M)`** | `limit_of_log_Z_in_N_row`（ε と N₀ の鎖） |

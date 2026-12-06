@@ -122,7 +122,7 @@
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
 | `Ising2D.checkLambda` / `CheckFermi.halfSign` | `Λ̌_ε = C·exp(∑_μ γ_μ h(ε(μ)))`（Lean の定義は値の等しい `(μ ∈ T なら 1、そうでなければ 0) − 1/2` の形。下流のファイルが展開して使うので変えず、`checkLambda_finsetOfWord` で `h` の形へ読む）、`def_half_sign_of_binary_value` の `h(1) := 1/2`・`h(0) := −(1/2)` | `eigenvalues_of_V_plus` |
-| `Ising2D.checkLambda_pos` / `checkLambda_le_univ` / `checkLambda_lt_univ` | `Λ̌_ε > 0`、`Λ̌_ε ≤ Λ̌_{(1,…,1)}`（`ε ≠ (1,…,1)` なら狭義） | 同 (2) |
+| `Ising2D.checkLambda_le_univ` | `Λ̌_ε ≤ Λ̌_{(1,…,1)}` | 同 (2) |
 | `Ising2D.VPlusData` | 章 015・017 から受け取る入力 | 同上 |
 | `VPlusData.lamMax` / `checkLambda_le_lamMax` | `Λ̌_max = Λ̌_{(1,…,1)}` とその最大性 | 同 (2) |
 | `VPlusData.trace_epsilon_mul_V_step1` | `tr(εV^{(+)}) = tr((εV^{(+)})I) = … = Σ_εη_ε(Λ̌_ε)_ℂ`（人手の 13 行と同じ行の calc。人手の `M_col` が `r + 1`、行列の和は `binaryWordMatrixSum_tensorPow r`、複素数の和は `binaryWordComplexSum r`） | Step 1 |

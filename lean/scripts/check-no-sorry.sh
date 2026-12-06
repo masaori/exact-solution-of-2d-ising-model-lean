@@ -951,7 +951,6 @@ targets=(
   Ising2D.gamma_is_continuous
   Ising2D.gamma_is_continuous_of_necSuf
   Ising2D.arsinh_log_bounds_of_necSuf
-  Ising2D.gammaFn_periodic
   Ising2D.abs_log_Z_sub_log_c_le
   Ising2D.log_two_pos
   Ising2D.nonnegative_real_sequence_tendsto_zero_iff
@@ -1115,7 +1114,6 @@ targets=(
   Ising2D.symTransfer_posDef
   Ising2D.symTransfer_entry_pos
   Ising2D.physicalV1halfC_mul_self
-  Ising2D.physicalV1halfR_mul_self_map
   Ising2D.sigmaZ_transpose
   Ising2D.sigmaZ_nextSite_mul_comm
   Ising2D.sigmaZ_mul_sigmaZ_nextSite_transpose
@@ -2660,6 +2658,7 @@ targets=(
   Ising2D.Gsecond_eq_Gsecond_neg
   Ising2D.Gsecond_neg
   Ising2D.second_derivative_log_divergence
+  Ising2D.second_derivative_log_divergence_abs
   Ising2D.checkR_eq_absGamma2
   Ising2D.checkPsiDag_eq_checkPmat_col
   Ising2D.checkPsi_eq_checkPmat_col
@@ -2788,9 +2787,7 @@ targets=(
   Ising2D.CheckFermi.eq_of_mul_Qproj_eq
   Ising2D.CheckFermi.epsilon_eq_parityProd
   Ising2D.checkLambda
-  Ising2D.checkLambda_pos
   Ising2D.checkLambda_le_univ
-  Ising2D.checkLambda_lt_univ
   Ising2D.VPlusData
   Ising2D.VPlusData.lamMax
   Ising2D.VPlusData.checkLambda_le_lamMax

@@ -214,18 +214,20 @@
 | `Ising2D.Sfun_neg` / `gammaK_neg` / `Gfun_neg` | `S(θ,−κ) = S(θ,κ)`、`γ(θ,−κ) = γ(θ,κ)` と **`G(−κ) = G(κ)`** | Step 0 の鎖（`gamma_kappa_identity`） |
 | `Ising2D.Gfirst_eq_neg_Gfirst_neg` / `abs_Gfirst_neg` / `Gsecond_eq_Gsecond_neg` / `Gsecond_neg` | 合成関数の微分で **`G'(κ) = −G'(−κ)`、`\|G'(−κ)\| = \|G'(κ)\|`、`G''(κ) = G''(−κ)`** | Step 0（主張の `\|κ\|` への一般化） |
 | `Ising2D.abs_Gfirst_le` | `\|G'(κ)\| ≤ 1/2`（`κ ≠ 0`。`κ < 0` は Step 0 の `\|G'(−κ)\| = \|G'(κ)\|` で `abs_Gfirst_le_pos` から） | 主張の一つ目（Step 0 と Step 1） |
-| `Ising2D.second_derivative_log_divergence` | **`\|G''(κ) - (1/2π)log(1/\|κ\|)\| ≤ 6/5`（`0 < \|κ\| ≤ 1/2`）** | **主張全体** |
+| `Ising2D.second_derivative_log_divergence_abs` | **`\|G''(κ) - (1/2π)log(1/\|κ\|)\| ≤ 6/5`（`0 < \|κ\| ≤ 1/2`）** | 主張の評価 |
+| `Ising2D.gammaFn_isoParam_eq_gammaK` | 等方な場合 `γ_P(θ) = γ(θ, κ(K))`（`gammaFn (isoParam K hK) θ = gammaK θ (kappaK K)`。`isotropic_gamma_in_kappa` と `gamma_derivatives_in_kappa` の記法） | 主張の括弧の中。`specific_heat_log_divergence` の Step 1 |
+| `Ising2D.integral_gammaFn_isoParam` | `(1/4π)∫_0^{2π} γ_P dθ = G(κ(K))` | 同上 |
+| `Ising2D.Gfun_kappaK_is_integral_term_of_free_energy` | `G(κ(K))` は `onsager_exact_solution` の自由エネルギーの積分項 | 主張の括弧の中 |
+| `Ising2D.second_derivative_log_divergence` | 主張の括弧の中と評価の組 | **主張全体** |
 | `Ising2D.Gsecond_ge`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSecondDerivativeOfGDivergesToInfinity.lean`） | `G''(κ) ≥ (1/2π)log(1/\|κ\|) - 6/5` | 参照用ノートへ退避した「とくに `G''(κ) → +∞`」の証明の 1 行目（本文の主張ではない） |
 
 ### 1.9 `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean`（ラベル `specific_heat_log_divergence`）
 
-**章 020 の到達点。** 自由エネルギーの閉形式の積分項が等方な場合に本章の `G ∘ κ` に一致するという
-橋渡しを含む。
+**章 020 の到達点。** Step 1（自由エネルギーの閉形式の積分項が等方な場合に本章の `G ∘ κ` に一致すること）は、
+`TheoremSecondDerivativeLogDivergence.lean` の `integral_gammaFn_isoParam` を引く。
 
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
-| `Ising2D.gammaFn_isoParam_eq_gammaK` | **橋渡しの核**: 等方な場合 `γ_P(θ) = γ(θ, κ(K))`（`gammaFn (isoParam K hK) θ = gammaK θ (kappaK K)`）。`gammaFn_isoParam` を展開すると両辺は**定義的に等しい**（`rfl`） | Step 1 |
-| `Ising2D.integral_gammaFn_isoParam` | **橋渡し**: `(1/4π)∫_0^{2π} γ_P dθ = G(κ(K))` | Step 1 |
 | `Ising2D.fFun` | **`f(K) := (1/2)log(2 sinh 2K) + G(κ(K))`** | 主張の設定 |
 | `Ising2D.fFirst` / `Ising2D.fSecond` | `f'`, `f''` の式 | Step 2, 3 |
 | `Ising2D.hasDerivAt_logTerm` / `hasDerivAt_logTermDeriv` | `((1/2)log(2 sinh 2K))' = cosh 2K/sinh 2K`、`(cosh 2K/sinh 2K)' = -2/sinh²2K` | Step 2 |

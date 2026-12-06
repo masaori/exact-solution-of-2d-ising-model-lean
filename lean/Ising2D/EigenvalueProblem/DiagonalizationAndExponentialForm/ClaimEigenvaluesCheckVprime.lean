@@ -107,12 +107,6 @@ theorem Xop_neg (g : CheckIdx M → ℝ) : F.Xop (fun i => -(g i)) = -F.Xop g :=
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Complex.ofReal_neg, neg_smul]
 
-theorem gval_neg (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
-    F.gval (fun i => -(g i)) T = -F.gval g T := by
-  simp only [gval, ← Finset.sum_neg_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  ring
-
 /-- 人手の Step 1 の前置き「`𝓜̌ = {1, …, M_col}` なので `X̌` の和は `Σ_{μ=1}^{M_col}`」: `Xop`（`CheckIdx M` の上の `Finset.sum`）を、
 人手の添字 `μ = finIndexToZZ M j`（`checkIdxOfFin`）で `Fin M` の上の和へ付け替える。添字を付け替える段で、人手の鎖の行ではない。 -/
 theorem Xop_eq_sum_fin (g : CheckIdx M → ℝ) :

@@ -18,7 +18,7 @@ namespace Ising2D
 根拠は本文 `second_derivative_log_divergence` の絶対値の評価。 -/
 theorem Gsecond_ge {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
     (1 / (2 * Real.pi)) * Real.log (1 / |κ|) - 6/5 ≤ Gsecond κ := by
-  have h := second_derivative_log_divergence h0 h1
+  have h := second_derivative_log_divergence.2 h0 h1
   have := abs_le.1 h
   linarith [this.1]
 

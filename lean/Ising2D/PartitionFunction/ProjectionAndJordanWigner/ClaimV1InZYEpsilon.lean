@@ -37,11 +37,12 @@ namespace Ising2D
 
 variable {M : ℕ}
 
-/-- `ε = σ^x⊠⋯⊠σ^x`（人手 `global_spin_flip_kronecker_form`。`M ≥ 1` はその具体版、人手に無い `M = 0` は帰納法の版）。 -/
+/-- 人手証明 Step 1 の `ε = σ_1^x⋯σ_{M_col}^x = σ^x⊠⋯⊠σ^x`。人手は Step 1 の中で、接頭積 `σ_1^{a_1}⋯σ_r^{a_r}` の
+クロネッカー積の表示を `r` に関する帰納法で示し、それを `ε`（`def_transfer_matrix_symbols`）に当てる。その帰納法を
+`a_1 = ⋯ = a_r = x` で行ったものが `sigmaXPrefixProduct_eq_xString`（`epsilon_eq_siteProd_pauliX_by_induction` の中）である。 -/
 private theorem epsilon_eq_siteProd_for_jordanWigner :
-    ∀ M : ℕ, epsilon M = siteProd M (fun _ => pauliX)
-  | 0 => epsilon_eq_siteProd_pauliX_by_induction
-  | n + 1 => global_spin_flip_kronecker_form n
+    ∀ M : ℕ, epsilon M = siteProd M (fun _ => pauliX) :=
+  fun _ => epsilon_eq_siteProd_pauliX_by_induction
 
 private theorem siteProd_smul_family_for_jordanWigner (c : Fin M → ℂ)
     (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :

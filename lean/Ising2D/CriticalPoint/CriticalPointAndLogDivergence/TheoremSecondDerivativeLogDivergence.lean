@@ -31,6 +31,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealStrictOrder
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerUnconditional
 
 namespace Ising2D
 
@@ -935,9 +936,8 @@ theorem Gsecond_neg (κ : ℝ) : Gsecond (-κ) = Gsecond κ := by
   · rw [h, neg_zero]
   · exact (Gsecond_eq_Gsecond_neg h).symm
 
-/-- **人手証明 `second_derivative_log_divergence` そのもの**:
-`0 < |κ| ≤ 1/2` で `|G''(κ) - (1/2π)log(1/|κ|)| ≤ 6/5`。 -/
-theorem second_derivative_log_divergence {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
+/-- 主張の評価 `0 < |κ| ≤ 1/2` で `|G''(κ) - (1/2π)log(1/|κ|)| ≤ 6/5`（`κ` の符号で `second_derivative_log_divergence_pos` に帰着）。 -/
+theorem second_derivative_log_divergence_abs {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
     |Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|)| ≤ 6/5 := by
   rcases lt_or_gt_of_ne h0 with hneg | hpos
   · have hpos' : 0 < -κ := by linarith
@@ -947,5 +947,53 @@ theorem second_derivative_log_divergence {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| �
   · have habs : |κ| = κ := abs_of_pos hpos
     rw [habs]
     exact second_derivative_log_divergence_pos hpos (by rw [← habs]; exact h1)
+
+/-! ## 主張の括弧の中: `G` は自由エネルギーの積分項そのもの -/
+
+section FreeEnergyIntegralTerm
+
+open Filter
+open scoped Topology
+
+/-- **人手証明 Step 1 の恒等式**: 等方な場合の `γ(θ)`（章 012 の `gammaFn`）は
+章 020 の `γ(θ, κ(K))`（`gammaK`）に一致する。`isotropic_gamma_in_kappa` そのもの。 -/
+theorem gammaFn_isoParam_eq_gammaK (K : ℝ) (hK : 0 < K) (θ : ℝ) :
+    gammaFn (isoParam K hK) θ = gammaK θ (kappaK K) := by
+  -- `isotropic_gamma_in_kappa` の右辺は、`gamma_derivatives_in_kappa` の記法の `γ(θ,κ(K))` を書き下した式
+  rw [gammaFn_isoParam K hK θ, gammaK_def]
+
+/-- **人手証明 Step 1**: 等方な場合、自由エネルギーの積分項は `G(κ(K))` に一致する。 -/
+theorem integral_gammaFn_isoParam (K : ℝ) (hK : 0 < K) :
+    1 / (4 * Real.pi) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaFn (isoParam K hK) θ
+      = Gfun (kappaK K) := by
+  -- `G` の定義（`second_derivative_log_divergence` の主張）と、被積分関数の一致
+  rw [Gfun_eq_integral_gammaK]
+  simp only [gammaFn_isoParam_eq_gammaK K hK]
+
+/-- **人手 `second_derivative_log_divergence` の主張の括弧の中**: `G` は `onsager_exact_solution` の自由エネルギーの
+積分項そのもので、等方な場合 `K_1 = K_2 = K` には `isotropic_gamma_in_kappa` により `κ(K)` だけの関数になる。
+すなわち `(1/M) log c(M)` の `M → ∞` の極限は `(1/2)log(2 sinh 2K) + G(κ(K))` である。 -/
+theorem Gfun_kappaK_is_integral_term_of_free_energy (K : ℝ) (hK : 0 < K) :
+    Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K K)))
+      atTop (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * K)) + Gfun (kappaK K))) := by
+  -- `onsager_exact_solution` の `M → ∞` の極限の側を `K_1 = K_2 = K` で取る
+  have h := (onsager_exact_solution_unconditional (isoParam K hK)).2
+  -- 積分項は `G(κ(K))`
+  rw [integral_gammaFn_isoParam K hK] at h
+  exact h
+
+/-- **人手証明 `second_derivative_log_divergence` そのもの**: 主張の括弧の中（`G` は `onsager_exact_solution` の自由エネルギーの
+積分項そのもので、等方な場合 `isotropic_gamma_in_kappa` により `κ` だけの関数になる。`Gfun_kappaK_is_integral_term_of_free_energy`）と、
+`0 < |κ| ≤ 1/2` で `|G''(κ) - (1/2π)log(1/|κ|)| ≤ 6/5`（`second_derivative_log_divergence_abs`）。
+`|G'(κ)| ≤ 1/2` は `abs_Gfirst_le`。 -/
+theorem second_derivative_log_divergence :
+    (∀ K : ℝ, 0 < K →
+        Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K K)))
+          atTop (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * K)) + Gfun (kappaK K))))
+      ∧ ∀ {κ : ℝ}, κ ≠ 0 → |κ| ≤ 1/2 →
+        |Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|)| ≤ 6/5 :=
+  ⟨Gfun_kappaK_is_integral_term_of_free_energy, fun h0 h1 => second_derivative_log_divergence_abs h0 h1⟩
+
+end FreeEnergyIntegralTerm
 
 end Ising2D

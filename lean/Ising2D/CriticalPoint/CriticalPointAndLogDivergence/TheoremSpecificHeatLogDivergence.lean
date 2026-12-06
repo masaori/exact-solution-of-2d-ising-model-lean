@@ -40,34 +40,7 @@ namespace Ising2D
 open Real Filter MeasureTheory
 open scoped Topology
 
-/-! ## 1. 橋渡し（人手証明 Step 1）: 章 012・018 の `f` と章 020 の `G ∘ κ` の同一視 -/
-
-/-- **人手証明 Step 1 の恒等式**: 等方な場合の `γ(θ)`（章 012 の `gammaFn`）は
-章 020 の `γ(θ, κ(K))`（`gammaK`）に一致する。`isotropic_gamma_in_kappa` そのもの。 -/
-theorem gammaFn_isoParam_eq_gammaK (K : ℝ) (hK : 0 < K) (θ : ℝ) :
-    gammaFn (isoParam K hK) θ = gammaK θ (kappaK K) := by
-  -- `isotropic_gamma_in_kappa` の右辺は、`gamma_derivatives_in_kappa` の記法の `γ(θ,κ(K))` を書き下した式
-  rw [gammaFn_isoParam K hK θ, gammaK_def]
-
-/-- **人手証明 Step 1**: 等方な場合、自由エネルギーの積分項は `G(κ(K))` に一致する。 -/
-theorem integral_gammaFn_isoParam (K : ℝ) (hK : 0 < K) :
-    1 / (4 * Real.pi) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaFn (isoParam K hK) θ
-      = Gfun (kappaK K) := by
-  -- `G` の定義（`second_derivative_log_divergence` の主張）と、被積分関数の一致
-  rw [Gfun_eq_integral_gammaK]
-  simp only [gammaFn_isoParam_eq_gammaK K hK]
-
-/-- **人手 `second_derivative_log_divergence` の主張の括弧の中**: `G` は `onsager_exact_solution` の自由エネルギーの
-積分項そのもので、等方な場合 `K_1 = K_2 = K` には `isotropic_gamma_in_kappa` により `κ(K)` だけの関数になる。
-すなわち `(1/M) log c(M)` の `M → ∞` の極限は `(1/2)log(2 sinh 2K) + G(κ(K))` である。 -/
-theorem Gfun_kappaK_is_integral_term_of_free_energy (K : ℝ) (hK : 0 < K) :
-    Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K K)))
-      atTop (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * K)) + Gfun (kappaK K))) := by
-  -- `onsager_exact_solution` の `M → ∞` の極限の側を `K_1 = K_2 = K` で取る
-  have h := (onsager_exact_solution_unconditional (isoParam K hK)).2
-  -- 積分項は `G(κ(K))`
-  rw [integral_gammaFn_isoParam K hK] at h
-  exact h
+/-! ## 1. `f` の定義（人手証明 Step 1 の橋渡しの等式 `integral_gammaFn_isoParam` は `TheoremSecondDerivativeLogDivergence.lean`） -/
 
 /-- 人手証明の `f(K) := (1/2)log(2 sinh 2K) + G(κ(K))`。 -/
 noncomputable def fFun (K : ℝ) : ℝ :=
@@ -187,7 +160,7 @@ theorem abs_Gfirst_mul_kappaSecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : kappaK
 /-- `|G''(κ)| ≤ (1/2π)log(1/|κ|) + 6/5`（`second_derivative_log_divergence` の系）。 -/
 theorem abs_Gsecond_le {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
     |Gsecond κ| ≤ (1 / (2 * Real.pi)) * Real.log (1 / |κ|) + 6/5 := by
-  have h := abs_le.1 (second_derivative_log_divergence h0 h1)
+  have h := abs_le.1 (second_derivative_log_divergence.2 h0 h1)
   have hkpos : 0 < |κ| := abs_pos.2 h0
   have hL0 : 0 ≤ Real.log (1 / |κ|) := by
     apply Real.log_nonneg
@@ -358,7 +331,7 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
 theorem abs_sixteen_Gsecond_sub_le {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
     |16 * (Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|))| ≤ 19.2 := by
   rw [abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 16)]
-  have h := second_derivative_log_divergence h0 h1
+  have h := second_derivative_log_divergence.2 h0 h1
   linarith [h]
 
 /-! ## 4. 総合（人手証明 Step 6） -/
@@ -419,9 +392,11 @@ theorem specific_heat_log_divergence {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ K
   have hKpos : 0 < K := pos_of_mem_Dnbhd hK
   refine ⟨?_, ?_, ?_, hasDerivAt_deriv_fFun hKpos hKc, deriv_deriv_fFun hKpos hKc, ?_⟩
   · -- 人手 Step 1: `onsager_exact_solution` の自由エネルギー（2 重極限）は、等方な場合 `f(K)` である
-    obtain ⟨hN, -⟩ := onsager_exact_solution_unconditional (isoParam K hKpos)
-    exact ⟨fun M => 1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K K)), hN,
-      Gfun_kappaK_is_integral_term_of_free_energy K hKpos⟩
+    obtain ⟨hN, hM⟩ := onsager_exact_solution_unconditional (isoParam K hKpos)
+    -- `onsager_exact_solution` の自由エネルギーの積分項は、`isotropic_gamma_in_kappa` より `γ(θ) = γ(θ,κ(K))`
+    -- （`gamma_derivatives_in_kappa` の記法）なので `G(κ(K))` に一致する（`integral_gammaFn_isoParam`）
+    rw [integral_gammaFn_isoParam K hKpos] at hM
+    exact ⟨fun M => 1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K K)), hN, hM⟩
   · -- 主張の「臨界点 `K → K_c`（`sinh 2K_1 sinh 2K_2 = 1`、`critical_point_iff_kappa_zero`）」:
     -- `κ(K_c) = 2K_c − 2K_c^* = 0`（`kappa_of_K_basic` (2)）から (3) ⟹ (2) ⟹ (1)
     have hcrit := critical_point_iff_kappa_zero Kc_pos Kc_pos
