@@ -16,7 +16,6 @@
 * 添字: Lean の `Fin 2` の `0, 1` が人手の添字 `1, 2` に当たる（`B 0 1` が人手の `B_{12}`）。
 * 人手の `n ∈ ℤ_{≥1}` に対し、`IsEigenvector`・`IsEigenvalue` は `n : ℕ` で `n = 0` も許す。
   `n = 0` では `v ≠ 0` となる `v` が無いので、どの `λ` も固有値にならないだけである。
-* `mulVec_two_zero`・`mulVec_two_one` は本文 `mat_mult` の欄 `lean` に載る、2×2 の行列とベクトルの積の成分である。
 * 本文から参照用ノートへ移した `nonzero_kernel_iff_det_zero_two_by_two` の形式化の記録は
   `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimNonzeroKernelIffDetZeroTwoByTwoUnused.lean` にある。
 -/
@@ -43,15 +42,5 @@ def IsEigenvalue {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (lam : ℂ) : Prop :
 theorem det_two_by_two_def (B : Matrix (Fin 2) (Fin 2) ℂ) :
     B.det = B 0 0 * B 1 1 - B 0 1 * B 1 0 :=
   Matrix.det_fin_two B
-
-/-- `mat_mult` の行列とベクトルの積の第 1 成分 `(Bv)_1 = B_{11}v_1 + B_{12}v_2`。 -/
-theorem mulVec_two_zero (B : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 → ℂ) :
-    (B *ᵥ v) 0 = B 0 0 * v 0 + B 0 1 * v 1 := by
-  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
-
-/-- `mat_mult` の行列とベクトルの積の第 2 成分 `(Bv)_2 = B_{21}v_1 + B_{22}v_2`。 -/
-theorem mulVec_two_one (B : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 → ℂ) :
-    (B *ᵥ v) 1 = B 1 0 * v 0 + B 1 1 * v 1 := by
-  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
 end Ising2D

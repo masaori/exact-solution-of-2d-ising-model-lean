@@ -33,6 +33,16 @@ namespace Ising2D
 
 open Matrix
 
+/-- `mat_mult` の行列とベクトルの積の第 1 成分 `(Bv)_1 = B_{11}v_1 + B_{12}v_2`。 -/
+theorem mulVec_two_zero (B : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 → ℂ) :
+    (B *ᵥ v) 0 = B 0 0 * v 0 + B 0 1 * v 1 := by
+  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+/-- `mat_mult` の行列とベクトルの積の第 2 成分 `(Bv)_2 = B_{21}v_1 + B_{22}v_2`。 -/
+theorem mulVec_two_one (B : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 → ℂ) :
+    (B *ᵥ v) 1 = B 1 0 * v 0 + B 1 1 * v 1 := by
+  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
 /-- 「⇒」の第 1 の鎖: `Bv = 0` なら `det B · v_1 = 0`。 -/
 theorem det_mul_v0_eq_zero (B : Matrix (Fin 2) (Fin 2) ℂ) (v : Fin 2 → ℂ) (hBv : B *ᵥ v = 0) :
     B.det * v 0 = 0 :=
