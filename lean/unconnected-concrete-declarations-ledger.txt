@@ -23,7 +23,6 @@ Ising2D.mulVec_row0_zero_row1_ne_zero
 Ising2D.mulVec_rows_zero
 Ising2D.mulVec_two_one
 Ising2D.mulVec_two_zero
-Ising2D.openChainEnergy_mem_int
 Ising2D.sq_I_absGamma2
 Ising2D.thetaTilde_ne
 Ising2D.thetaTilde_of_self_conj

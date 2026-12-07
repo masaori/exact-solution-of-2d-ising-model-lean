@@ -237,7 +237,8 @@
 
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
-| `Ising2D.openChainEnergy` / `openChainEnergy_mem_int` | `E(s) = ∑_{m=1}^{M_col-1}s(m)s(m+1) ∈ ℤ` | `def_open_chain_spin_energy` |
+| `Ising2D.openChainEnergy` | `E(s) = ∑_{m=1}^{M_col-1}s(m)s(m+1) ∈ ℝ` | `def_open_chain_spin_energy` |
+| `Ising2D.openChainEnergy_mem_int`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimOpenChainEnergyIsImageOfInteger.lean`、参照用ノート） | 参照用へ移した主張: `∃ n ∈ ℤ, ι_{ℤ→ℝ}(n) = E(s)`（どの証明も使わない） | `def_open_chain_spin_energy` の整数であること（参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
 | `Ising2D.bondSpin` / `openChainPhi` / `openChainPhiInv` / `openChainPhiInv_zero` / `openChainPhiInv_succ` / `openChainPhiEquiv` | `t_m(s) = s(m)s(m+1)`、`Φ(s) = (s(1); t_1(s),…,t_{M_col-1}(s))` は全単射（逆写像は `s(1) := u`、`s(m+1) := s(m)τ_m`。人手の `M_col` は `n + 2`、結合の添字は `Fin (n + 1)`） | `open_chain_partition_sum` の Step 1 |
 | `Ising2D.varsigma` / `coe_varsigma_one` / `coe_varsigma_zero` / `varsigmaEquiv` / `varsigmaWordEquiv` | `ς(e) = 2e - 1` と、成分ごとの `ς` による `{0,1}^{M_col-1} → {-1,1}^{M_col-1}` の全単射 | `open_chain_partition_sum` の Step 1 |
 | `Ising2D.openChainPhi_bijective` / `varsigmaWord_bijective` | Step 1 の「`Φ` は全単射」と「`ε ↦ (ς(ε_1),…,ς(ε_{M_col-1}))` は全単射」（二つの開鎖のスピン和の Step 2 の和の添字の付け替えが引く主張） | `open_chain_partition_sum` の Step 1 |

@@ -10463,4 +10463,70 @@ c_2s_2^*
       ]),
     ],
   },
+  {
+    id: "note_closing_005_definition_open_chain_spin_energy_integrality_unused_by_chapter_goals",
+    targets: ["def_open_chain_spin_energy", "inclusion_zz_to_rr"],
+    title: { text: "1 次元開鎖のエネルギーは整数の像である" },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと本文の定義 closing_005_definition_open_chain_spin_energy（labels: def_open_chain_spin_energy）の式に書いていた「E(s) ∈ ℤ」。E(s) は s(m) ∈ {-1,1} ⊂ ℝ の ℝ の積の有限和なので ℝ の元であり、「∈ ℤ」は ℤ と ℝ の元を写像なしに同一視していた。本文の定義を「∈ ℝ」に直し、整数であることを ι_{ℤ→ℝ} の像として述べ直してここに置く。）"]),
+      paragraph(["主張"]),
+      paragraph([
+        ref("def_open_chain_spin_energy"),
+        " の記号（",
+        math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\mathfrak{M}`),
+        "、",
+        math(String.raw`E`),
+        "）と ",
+        ref("inclusion_zz_to_rr"),
+        " の ",
+        math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}`),
+        " を用いる。各 ",
+        math(String.raw`s\in\mathfrak{M}`),
+        " について、",
+        math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}(n) = E(s)`),
+        " となる ",
+        math(String.raw`n\in\mathbb{Z}`),
+        " がある。",
+      ]),
+      paragraph(["証明"]),
+      paragraph([
+        "各 ",
+        math(String.raw`m\in\{1,\dots,M_{\mathrm{col}}\}`),
+        " について、",
+        math(String.raw`s(m)=1`),
+        " なら ",
+        math(String.raw`z_m := 1_{\mathbb{Z}}`),
+        "、",
+        math(String.raw`s(m)=-1`),
+        " なら ",
+        math(String.raw`z_m := -1_{\mathbb{Z}}`),
+        " と置く。",
+        ref("inclusion_zz_to_rr_of_one"),
+        " と ",
+        ref("inclusion_zz_to_rr"),
+        " の ",
+        math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}(-n) := -\iota_{\mathbb{Z}\to\mathbb{R}}(n)`),
+        " より ",
+        math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}(z_m) = s(m)`),
+        " である。",
+        math(String.raw`n := \sum_{m=1}^{M_{\mathrm{col}}-1} z_m z_{m+1} \in \mathbb{Z}`),
+        " と置くと",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+E(s)
+&= \sum_{m=1}^{M_{\mathrm{col}}-1}s(m)\,s(m+1)
+&&\bigl(\because\ \blkref{def_open_chain_spin_energy}\bigr)\\
+&= \sum_{m=1}^{M_{\mathrm{col}}-1}\iota_{\mathbb{Z}\to\mathbb{R}}(z_m)\,\iota_{\mathbb{Z}\to\mathbb{R}}(z_{m+1})
+&&\bigl(\because\ \iota_{\mathbb{Z}\to\mathbb{R}}(z_m) = s(m)\ \text{を各項へ}\bigr)\\
+&= \sum_{m=1}^{M_{\mathrm{col}}-1}\iota_{\mathbb{Z}\to\mathbb{R}}(z_m z_{m+1})
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_product}\ \text{を各項へ}\bigr)\\
+&= \iota_{\mathbb{Z}\to\mathbb{R}}(n)
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ \text{を項の数についての帰納法で}\bigr)
+\end{aligned}`),
+      paragraph(["である。"]),
+    ],
+  },
 ]);

@@ -2745,7 +2745,7 @@ D_0G
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 7 },
     title: { text: "1 次元開鎖のスピン配置とエネルギー" },
     labels: ["def_open_chain_spin_energy"],
-    lean: ["Ising2D.openChainEnergy", "Ising2D.openChainEnergy_mem_int"],
+    lean: ["Ising2D.openChainEnergy"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -2758,15 +2758,26 @@ D_0G
         " に対して、1次元開鎖のエネルギーを",
       ]),
       displayMath(
-        String.raw`E(s) := \sum_{m=1}^{M_{\mathrm{col}}-1}s(m)\,s(m+1) \in \mathbb{Z}
+        String.raw`E(s) := \sum_{m=1}^{M_{\mathrm{col}}-1}s(m)\,s(m+1) \in \mathbb{R}
 \qquad (s \in \mathfrak{M})`,
       ),
-      paragraph(["と定める。"])],
+      paragraph([
+        "と定める。ここで ",
+        math(String.raw`s(m)\in\{-1,1\}\subset\mathbb{R}`),
+        "、",
+        math(String.raw`s(m)\,s(m+1)`),
+        " は ",
+        math(String.raw`\mathbb{R}`),
+        " の積、和は ",
+        ref("def_finite_sum_of_real_numbers"),
+        " の有限和である。",
+      ])],
     conversion: {
       status: "added",
       notes: [
         "転送行列の行長 N を M と読み替えることと、開鎖エネルギーの共通記法を独立した定義にした。",
         "2026-09-26: V_1, V_2 の定義を分配関数の章の成分定義 1 つにし、パウリ行列表示を転送行列の章の主張にした（記号を M_col, N_row, K_1, K_2 に統一）。読み替えの断り書きを除き、𝔐 の参照先を <def_row_configurations> にした。",
+        "2026-12-07（Lean の点検で見つかった欠け）: E(s) は s(m) ∈ {-1,1} ⊂ ℝ（D0_G_diagonal_action）の ℝ の積の有限和なのに「∈ ℤ」と書き、ℤ と ℝ の元を写像なしに同一視していた。どの証明も整数であることを使わないので、定義を「∈ ℝ」にして積と和が ℝ のものであることを書き、「E(s) は整数である」は参照用ノート（claims_unused_by_chapter_goals_not_adopted）へ移した。E(s) を使う側は既に ℝ の元として使っているので変えていない。",
       ],
     },
   },
