@@ -176,11 +176,9 @@ const manualGranularityReviewById = new Map<string, string>([
 ]);
 const futureBlockSplitRecommendedById = new Set<string>();
 const presentationPredecessorEntryIdsById = new Map<string, string[]>([
-  ["transfer_matrix_000g_definition_positive_coupling_tanh", ["transfer_matrix_000f_claim_global_spin_flip_jordan_wigner_representation"]],
   ["transfer_matrix_000h_definition_real_logarithm_positive", ["transfer_matrix_000g_definition_positive_coupling_tanh"]],
   ["transfer_matrix_000i_definition_first_dual_coupling_constant", ["transfer_matrix_000h_definition_real_logarithm_positive"]],
-  ["transfer_matrix_000j_claim_first_dual_coupling_relation", ["transfer_matrix_000i_definition_first_dual_coupling_constant"]],
-  ["transfer_matrix_000k_definition_second_dual_coupling_constant", ["transfer_matrix_000j_claim_first_dual_coupling_relation"]],
+  ["transfer_matrix_000k_definition_second_dual_coupling_constant", ["transfer_matrix_000i_definition_first_dual_coupling_constant"]],
   ["transfer_matrix_000l_claim_second_dual_coupling_relation", ["transfer_matrix_000k_definition_second_dual_coupling_constant"]],
   ["transfer_matrix_000m_definition_indexed_hyperbolic_abbreviations", ["transfer_matrix_000l_claim_second_dual_coupling_relation"]],
   ["transfer_matrix_000n_claim_indexed_hyperbolic_abbreviations_positive", ["transfer_matrix_000m_definition_indexed_hyperbolic_abbreviations"]],

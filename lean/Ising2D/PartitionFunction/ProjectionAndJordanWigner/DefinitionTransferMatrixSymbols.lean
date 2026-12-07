@@ -54,8 +54,9 @@ Pauli 行列の積の 6 式（`pauliX_mul_pauliX`・`pauliY_mul_pauliY`・`pauli
 
 となり積なら正しいが、和の場合は `M = 2` で
 `(√-1)^2 (Z_1 Y_1 + Z_2 Y_2) = √-1 (σ^x_1 + σ^x_2) ≠ σ^x_1 σ^x_2` となって成り立たない。
-本ファイルでは `ε := σ^x_1 ⋯ σ^x_M`（左辺）を定義とし、積の形の等式を
-`epsilon_eq_i_pow_smul_zyPrefixProduct` で形式化する。
+本ファイルでは `ε := σ^x_1 ⋯ σ^x_M`（左辺）を定義とする。積の形の等式（人手 `global_spin_flip_jordan_wigner_representation`）は、
+本文のどの証明からも引かれないので参照用ノートへ退避し、その具体版は
+`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimGlobalSpinFlipJordanWignerRepresentation.lean` に置く。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.Representation
@@ -872,81 +873,6 @@ theorem epsilon_mul_self : epsilon M * epsilon M = 1 := by
     funext i
     simp [Pi.mul_apply]
   rw [h, siteProd_one]
-
-/-- `Z_0Y_0,\ldots,Z_{m-1}Y_{m-1}` を添字順に左から掛けた接頭積。
-本文の `Q_m` に対応する。 -/
-noncomputable def zyPrefixProduct (M : ℕ) : ℕ → TensorPow M
-  | 0 => 1
-  | m + 1 => zyPrefixProduct M m *
-      if h : m < M then Z (⟨m, h⟩ : Fin M) * Y ⟨m, h⟩ else 1
-
-/-- **`<global_spin_flip_jordan_wigner_representation>` の第二の有限帰納法に対応する具体版**:
-本文と同じ向きの `Q_m=(-√-1)^mP_m` を、局所積
-`Z_mY_m=-√-1 σ^x_m` から空積・帰納段の順に示す。 -/
-theorem zyPrefixProduct_eq_neg_i_pow_smul_xString (m : ℕ) (hm : m ≤ M) :
-    zyPrefixProduct M m = (-Complex.I) ^ m • xString M m := by
-  induction m with
-  | zero =>
-      calc
-        -- 本文第二帰納法の初項: `Q_0` は空積なので単位行列である。
-        zyPrefixProduct M 0 = 1 := rfl
-        -- 本文: `(-i)^0=1`。
-        _ = (-Complex.I) ^ 0 • (1 : TensorPow M) := by simp
-        -- 本文: `P_0` の定義を代入する。
-        _ = (-Complex.I) ^ 0 • xString M 0 := by rw [xString_zero]
-  | succ m ih =>
-      have hlt : m < M := Nat.lt_of_succ_le hm
-      calc
-        -- 本文第二帰納法: `Q_{m+1}=Q_m(Z_{m+1}Y_{m+1})`。
-        zyPrefixProduct M (m + 1) =
-            zyPrefixProduct M m * (Z ⟨m, hlt⟩ * Y ⟨m, hlt⟩) := by
-          rw [zyPrefixProduct, dif_pos hlt]
-        -- 本文: 帰納法の仮定を代入する。
-        _ = ((-Complex.I) ^ m • xString M m) *
-            (Z ⟨m, hlt⟩ * Y ⟨m, hlt⟩) := by
-          rw [ih (Nat.le_of_lt hlt)]
-        -- 本文: 局所積 `Z_{m+1}Y_{m+1}=-iσ_{m+1}^x` を代入する。
-        _ = ((-Complex.I) ^ m • xString M m) *
-            ((-Complex.I) • sigmaX ⟨m, hlt⟩) := by
-          rw [Z_mul_Y_same]
-        -- 本文: 左のスカラー作用を行列積の外へ出す。
-        _ = (-Complex.I) ^ m •
-            (xString M m * ((-Complex.I) • sigmaX ⟨m, hlt⟩)) := by
-          rw [Matrix.smul_mul]
-        -- 本文: 右因子のスカラー作用を内側の積の外へ出す。
-        _ = (-Complex.I) ^ m •
-            ((-Complex.I) • (xString M m * sigmaX ⟨m, hlt⟩)) := by
-          rw [Matrix.mul_smul]
-        -- 本文: 二つのスカラー作用を合成する。
-        _ = (((-Complex.I) ^ m * (-Complex.I)) •
-            (xString M m * sigmaX ⟨m, hlt⟩)) := by
-          rw [smul_smul]
-        -- 本文: `(-i)` の冪の再帰を適用する。
-        _ = (-Complex.I) ^ (m + 1) •
-            (xString M m * sigmaX ⟨m, hlt⟩) := by rw [pow_succ]
-        -- 本文: `P_{m+1}` の定義を代入する。
-        _ = (-Complex.I) ^ (m + 1) • xString M (m + 1) := by
-          rw [xString_succ m hlt]
-
-/-- 全スピン反転行列の Jordan--Wigner 表示（原文の右辺は和でなく積）。 -/
-theorem epsilon_eq_i_pow_smul_zyPrefixProduct :
-    epsilon M = Complex.I ^ M • zyPrefixProduct M M := by
-  calc
-    -- 本文終端: 全スピン反転行列の定義を接頭積 `P_M` へ直す。
-    epsilon M = sigmaXPrefixProduct M M := rfl
-    _ = xString M M := sigmaXPrefixProduct_eq_xString (M := M) M (Nat.le_refl M)
-    -- 本文: `P_M=1^MP_M`。
-    _ = (1 : ℂ) ^ M • xString M M := by simp
-    -- 本文: `i(-i)=1` を底へ代入する。
-    _ = (Complex.I * (-Complex.I)) ^ M • xString M M := by
-      rw [mul_neg, Complex.I_mul_I, neg_neg]
-    -- 本文: ℂ の積の可換律（`complex_numbers_form_a_field`）と冪の法則で、積の冪を二つの冪の積へ分ける。
-    _ = (Complex.I ^ M * (-Complex.I) ^ M) • xString M M := by rw [mul_pow]
-    -- 本文: スカラー作用の合成として `i^M` を外側へ出す。
-    _ = Complex.I ^ M • ((-Complex.I) ^ M • xString M M) := by rw [mul_smul]
-    -- 本文: 第二帰納法の終端 `Q_M=(-i)^MP_M` を代入する。
-    _ = Complex.I ^ M • zyPrefixProduct M M := by
-      rw [zyPrefixProduct_eq_neg_i_pow_smul_xString (M := M) M (Nat.le_refl M)]
 
 end JordanWigner
 

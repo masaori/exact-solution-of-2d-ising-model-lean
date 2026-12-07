@@ -7,6 +7,7 @@
 - ファイル: `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`
 - ブロック: `transfer_matrix_000j_claim_first_dual_coupling_relation`（第一の結合定数と双対結合定数の双対関係 `sinh(2K_1)sinh(2K_1^*) = 1`）
 - 範囲: 証明の全行と主張
+- 2026-12-07: 主張と証明は、代表の指示（Lean で最終定理に繋がらないものを参照用ノートへ移すのは承認を要しない）で本文 `structured-latex/content/partition_function_projection_and_jordan_wigner.ts` から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の `note_transfer_matrix_000j_claim_first_dual_coupling_relation_unused_by_chapter_goals` へ退避した。この検算は、退避したノートの証明の検算として残す。
 
 ## 証明の行との対応
 

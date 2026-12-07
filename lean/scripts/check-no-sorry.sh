@@ -3868,6 +3868,9 @@ targets=(
   Ising2D.specific_heat_ratio_tendsto
   Ising2D.VPlusInv_posDef
   Ising2D.trace_VPlusInv_pos
+  Ising2D.zyPrefixProduct_eq_neg_i_pow_smul_xString
+  Ising2D.epsilon_eq_i_pow_smul_zyPrefixProduct
+  Ising2D.zyPrefixProduct_eq_neg_i_pow_smul_xString_of_necSuf
   Ising2D.NecSuf.eigenvalue_eq_one_or_neg_one_of_involution
   Ising2D.epsilon_action_eigenvalues_are_signs
   Ising2D.epsilon_action_eigenvalues_are_signs_of_necSuf

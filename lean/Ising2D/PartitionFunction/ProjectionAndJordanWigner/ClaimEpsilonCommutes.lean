@@ -168,6 +168,8 @@ theorem commute_of_two_anticomm {a b c : TensorPow M}
 /-! ## Step 2, 3: `V_1`, `V_2` との可換性 -/
 
 /-- `ε` は `∑_m σ^z_m σ^z_{m+1}` と可換（`σ^z` が 2 個なので符号が戻る）。
+人手の `ε σ^z_{m+1} = -(σ^z_{m+1} ε)` は、`m < M_col` なら `epsilon_anticommutes_with_site_sigma_z` を `k → m+1`（Lean の `nextSite m`）で、
+`m = M_col` なら `def_site_pauli_periodic_extension` の `σ^z_{M_col+1} = σ^z_1`（`sigmaZ_nextSite_of_last`）と `k → 1` で引く。
 人手の最後の鎖の 2 行目 `commuting_with_finite_sum`（`G → ε`、`X_m → σ^z_mσ^z_{m+1}`、`r → M_col`）は具体版
 `commuting_with_finite_sum_tensorPow`（人手の `M_col` は Lean の `r + 1`）。Lean の主張は本文の範囲外の `M = 0`（項の無い和）も含み、
 そこでは和が零行列なので可換である。 -/
@@ -176,8 +178,15 @@ theorem epsilon_commute_sum_sigmaZ_sigmaZ (M : ℕ) :
   cases M with
   | zero => exact Commute.zero_right _                     -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
   | succ r =>
+    have hnext : ∀ m : Fin (r + 1),
+        epsilon (r + 1) * sigmaZ (nextSite m) = -(sigmaZ (nextSite m) * epsilon (r + 1)) := by
+      intro m
+      by_cases hlast : (m : ℕ) + 1 = r + 1
+      · rw [sigmaZ_nextSite_of_last hlast]                -- 人手 `m = M_col`: `σ^z_{M_col+1} = σ^z_1`（`def_site_pauli_periodic_extension`）
+        exact epsilon_anticomm_sigmaZ _                    -- `epsilon_anticommutes_with_site_sigma_z`（`k → 1`）
+      · exact epsilon_anticomm_sigmaZ (nextSite m)         -- 人手 `m < M_col`: `epsilon_anticommutes_with_site_sigma_z`（`k → m+1`）
     exact commuting_with_finite_sum_tensorPow r (epsilon (r + 1)) (fun m => sigmaZ m * sigmaZ (nextSite m))
-      (fun m => (commute_of_two_anticomm (epsilon_anticomm_sigmaZ m) (epsilon_anticomm_sigmaZ (nextSite m))).eq)
+      (fun m => (commute_of_two_anticomm (epsilon_anticomm_sigmaZ m) (hnext m)).eq)
                                                         -- `commuting_with_finite_sum`（仮定は `product_of_anticommuting_matrices_commutes` を各 `m` へ）
 
 /-- `ε` は `∑_m σ^x_m` と可換。人手の `commuting_with_finite_sum`（`G → ε`、`X_m → σ_m^x`、`r → M_col`）は具体版

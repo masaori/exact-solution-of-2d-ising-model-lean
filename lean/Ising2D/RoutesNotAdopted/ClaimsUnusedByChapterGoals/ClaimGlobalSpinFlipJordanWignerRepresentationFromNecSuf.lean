@@ -1,9 +1,10 @@
 /-
 # 全スピン反転行列の Jordan--Wigner 表示を必要十分版から導く
 
-対応する人手証明のラベル: `<global_spin_flip_jordan_wigner_representation>`。
+対応する人手証明のラベル: `<global_spin_flip_jordan_wigner_representation>`（2026-12-07 に本文から参照用ノート
+`structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した。形式化の記録として残す）。
 
-具体版は `DefinitionTransferMatrixSymbols.lean` に置き、本文の二つの有限帰納法、
+具体版は同じフォルダの `ClaimGlobalSpinFlipJordanWignerRepresentation.lean` に置き、本文の二つの有限帰納法、
 局所積、終端を各等号に対応する `calc` で追う。本ファイルは、第二帰納法の結論だけが
 `NecSuf.prefix_eq_pow_smul_of_local_smul` の特殊化でも得られることを記録する。
 
@@ -11,7 +12,7 @@
 およびスカラー作用と行列積の左右の両立だけである。
 -/
 import Ising2D.NecSuf.ScalarPrefixProduct
-import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimGlobalSpinFlipJordanWignerRepresentation
 
 namespace Ising2D
 

@@ -7,6 +7,7 @@
 - ファイル: `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`
 - 範囲: `ε=i^M(Z_1Y_1)⋯(Z_MY_M)` の二次行列計算、二つの有限帰納法、終端の係数計算
 - 帰属: 全成分を Gaussian 有理数体 `QQ(i)` 上で扱い、浮動小数点と `RR` / `CC` は使わない
+- 2026-12-07: 主張と証明は、代表の指示（Lean で最終定理に繋がらないものを参照用ノートへ移すのは承認を要しない）で本文 `structured-latex/content/partition_function_projection_and_jordan_wigner.ts` から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の `note_transfer_matrix_000f_claim_global_spin_flip_jordan_wigner_representation_unused_by_chapter_goals` へ退避した。この検算は、退避したノートの証明の検算として残す。
 
 ## チェック一覧
 
@@ -74,4 +75,4 @@
 bash sagemath/tools/run-all-checks.sh global_spin_flip_jordan_wigner_representation
 ```
 
-実行ログは `sagemath/check/global_spin_flip_jordan_wigner_representation/logs/` に保存する。
+実行ログは `sagemath/_old/claims-unused-by-chapter-goals/global_spin_flip_jordan_wigner_representation/logs/` に保存する。

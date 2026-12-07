@@ -18,7 +18,6 @@ Ising2D.det_eq_zero_of_ne_zero_mulVec_eq_zero
 Ising2D.det_mul_v0_eq_zero
 Ising2D.det_mul_v1_eq_zero
 Ising2D.eigenvalue_AMat_iff
-Ising2D.epsilon_eq_i_pow_smul_zyPrefixProduct
 Ising2D.evenOddPartialSum_apply_eq
 Ising2D.evenOddPartialSum_eq
 Ising2D.exists_ne_zero_mulVec_eq_zero_iff_det_fin_two
@@ -38,12 +37,9 @@ Ising2D.onsager_free_energy_expression_indep_delta
 Ising2D.openChainEnergy_mem_int
 Ising2D.partition_function_sandwich_and_limit_in_N_row
 Ising2D.riemann_sum_to_integral_indep_delta
-Ising2D.sigmaZ_nextSite_of_last
 Ising2D.sq_I_absGamma2
 Ising2D.thetaTilde_ne
 Ising2D.thetaTilde_of_self_conj
 Ising2D.thetaTilde_one_sub
 Ising2D.thetaTilde_period_for_checkZY
 Ising2D.thetaTilde_sub
-Ising2D.zyPrefixProduct
-Ising2D.zyPrefixProduct_eq_neg_i_pow_smul_xString

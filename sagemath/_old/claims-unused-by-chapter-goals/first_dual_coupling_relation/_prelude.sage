@@ -13,7 +13,7 @@
 # - 大小の行と主張は具体の点で確かめる。K_1 = log q（q ∈ QQ、q > 1）の点は exp(K_1) = q なので QQ で厳密に、
 #   K_1 ∈ QQ の点は RealBallField(512) へ脱出し、exp は本文の部分和に尾の評価を足したボール、log は有理数の端点で
 #   挟んだ区間（positive_coupling_and_real_log.sage の real_log_enclosure）で確かめる。
-load("../../_shared/positive_coupling_and_real_log.sage")
+load("../../../_shared/positive_coupling_and_real_log.sage")
 
 SYM = FractionField(PolynomialRing(QQ, ['Ep', 'Em', 'F', 'G', 'T', 'P', 'N', 'S2', 'S2s']))
 Ep, Em, F, G, T, P, N, S2, S2s = SYM.gens()
