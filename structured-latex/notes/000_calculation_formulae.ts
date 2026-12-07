@@ -5,10 +5,11 @@ import { defineNotes, paragraph, math, displayMath } from "../schema.ts";
 export default defineNotes([
   {
     id: "note_calc_formulae_018_real_scalar_multiple_is_not_scalar_action",
-    targets: ["angle_representation_of_rr"],
+    targets: ["angle_equivalence_class", "section_of_angle_representation"],
     title: { text: "積 ·_real がスカラー積にならない反例" },
     origin: { path: "_old/typst/parts/000_計算公式/018_definition_RRの角度表現.typ", ordinal: 1 },
     body: [
+      paragraph(["（積 ·_real を定めるもとの本文 〔angle_representation_of_rr〕 は、どの章のゴールの主張からも使われないので、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ移した。）"]),
       paragraph([
         "この積 ",
         math("\\cdot_{\\mathrm{real}}"),
@@ -59,10 +60,11 @@ export default defineNotes([
   },
   {
     id: "note_calculation_formulae_029_supplementary_computation",
-    targets: ["phi_cartesian_after_phi_polar_is_identity"],
+    targets: ["def_phi_polar", "def_phi_cartesian"],
     title: { text: "原文 note の補足計算（x<0 のときの sin(arctan(y/x)) と符号の根拠、具体例）" },
     origin: { path: "parts/000_計算公式/028_claim_phi_cartesianの同型性_モノイド準同型と全単射.typ", ordinal: 3 },
     body: [
+      paragraph(["（この補足計算が補うもとの本文 〔phi_cartesian_after_phi_polar_is_identity〕 は、どの章のゴールの主張からも使われないので、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ移した。）"]),
       paragraph([
         "（原文の note の補足計算）",
         math(String.raw`x<0`),
@@ -107,13 +109,14 @@ export default defineNotes([
   },
   {
     id: "note_calculation_formulae_037_arg_calculation_tip",
-    targets: ["arg_of_product_of_complex_numbers"],
+    targets: ["def_abs_arg"],
     title: { text: "arg 計算のコツ（原文の note）" },
     origin: {
       path: "_old/typst/parts/000_計算公式/036_note_arg計算のコツ_極座標表現を使った偏角の計算方法.typ",
       ordinal: 4,
     },
     body: [
+      paragraph(["（このコツが補うもとの本文 〔arg_of_product_of_complex_numbers〕 は、どの章のゴールの主張からも使われないので、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ移した。）"]),
       paragraph([math(String.raw`\arg`), " 計算のコツ："]),
       paragraph([
         math(String.raw`\phi_{\mathrm{polar}}(z_i)=[(r_i,\theta_i)]_{\sim}`),
@@ -137,10 +140,11 @@ export default defineNotes([
   },
   {
     id: "note_calculation_formulae_042_negative_real_case",
-    targets: ["square_of_sqrt"],
+    targets: ["def_sqrt_cc"],
     title: { text: "負の実数の場合（原文の remark）" },
     origin: { path: "_old/typst/parts/000_計算公式/041_claim_自乗のsqrtとremark_負の実数の場合.typ", ordinal: 5 },
     body: [
+      paragraph(["（この remark が補うもとの本文 〔square_of_sqrt〕 は、どの章のゴールの主張からも使われないので、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ移した。）"]),
       paragraph([
         math(String.raw`z \in \mathbb{R}_{<0}`),
         " のとき ",
@@ -153,10 +157,11 @@ export default defineNotes([
   },
   {
     id: "note_calculation_formulae_043_condition_for_naive_identity",
-    targets: ["inverse_of_sqrt_cc"],
+    targets: ["def_sqrt_cc"],
     title: { text: "素朴な等式が成り立つ必要十分条件（原文の remark）" },
     origin: { path: "_old/typst/parts/000_計算公式/042_claim_CCの逆数のsqrtとremark.typ", ordinal: 6 },
     body: [
+      paragraph(["（この remark が補うもとの本文 〔inverse_of_sqrt_cc〕 は、どの章のゴールの主張からも使われないので、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ移した。）"]),
       paragraph([
         math(String.raw`z \in \mathbb{C}^\times`),
         " について: ",
@@ -169,10 +174,11 @@ export default defineNotes([
   },
   {
     id: "note_calculation_formulae_044_condition_for_naive_identity",
-    targets: ["sqrt_cc_of_inverse"],
+    targets: ["def_sqrt_cc"],
     title: { text: "素朴な等式が成り立つ必要十分条件（原文の remark）" },
     origin: { path: "_old/typst/parts/000_計算公式/043_claim_CCのsqrtの逆数とremark.typ", ordinal: 7 },
     body: [
+      paragraph(["（この remark が補うもとの本文 〔sqrt_cc_of_inverse〕 は、どの章のゴールの主張からも使われないので、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ移した。）"]),
       paragraph([
         math(String.raw`z \in \mathbb{C}^\times`),
         " について: ",

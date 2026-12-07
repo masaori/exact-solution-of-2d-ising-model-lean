@@ -2490,7 +2490,7 @@ c_2 s_1 = c_1\cos\theta_\mu
 \pi + 2\pi & (\exists m \in \mathbb{Z}:\; 2\pi \leq \theta_+ + \theta_- - 2m\pi < 4\pi)
 \end{cases}`),
       paragraph(["証明."]),
-      paragraph(["〔arg_of_gamma_2_mu〕", " と ", ref("range_of_args_of_multiple_of_complex_numbers"), " より。"]),
+      paragraph(["〔arg_of_gamma_2_mu〕", " と ", "〔range_of_args_of_multiple_of_complex_numbers〕", " より。"]),
     ],
   },
   {
@@ -2515,7 +2515,7 @@ c_2 s_1 = c_1\cos\theta_\mu
 \end{cases}`),
       paragraph(["証明."]),
       paragraph(["以下 ", math(String.raw`z := \gamma_2(\theta_\mu) \in \mathbb{C}^\times`), "、", math(String.raw`r := |z| \in \mathbb{R}_{>0}`), "（", ref("abs_basic_properties"), " (3) より ", math(String.raw`z \neq 0 \Rightarrow r > 0`), "）、", math(String.raw`\varphi_\mu := \arg^{[0,2\pi)}(z) \in [0,2\pi)`), " と略記する。"]),
-      paragraph(["Step 0: ", math(String.raw`\phi_{\mathrm{polar}}`), " が ", math(String.raw`\phi_{\mathrm{cartesian}}`), " の逆写像であること。", ref("isomorphism_of_phi_cartesian"), " より ", math(String.raw`\phi_{\mathrm{cartesian}}`), " は全単射であり、その証明中で ", math(String.raw`\phi_{\mathrm{cartesian}} \circ \phi_{\mathrm{polar}} = \mathrm{id}_{\mathbb{C}}`), " が示されている。全単射に右逆写像が存在すればそれは逆写像に一致するから ", math(String.raw`\phi_{\mathrm{polar}} = \phi_{\mathrm{cartesian}}^{-1}`), "。したがって ", math(String.raw`\phi_{\mathrm{cartesian}}([(\rho,\vartheta)]_{\sim}) = w`), " を確かめれば ", math(String.raw`\phi_{\mathrm{polar}}(w) = [(\rho,\vartheta)]_{\sim}`), " が従う。また同 claim より ", math(String.raw`\phi_{\mathrm{cartesian}}`), " はモノイド準同型なので、その逆写像 ", math(String.raw`\phi_{\mathrm{polar}}`), " もモノイド準同型である：", math(String.raw`\phi_{\mathrm{polar}}(w_1 w_2) = \phi_{\mathrm{polar}}(w_1)\cdot\phi_{\mathrm{polar}}(w_2)`), "（右辺の積は ", ref("operations_on_polar_representation"), "）。"]),
+      paragraph(["Step 0: ", math(String.raw`\phi_{\mathrm{polar}}`), " が ", math(String.raw`\phi_{\mathrm{cartesian}}`), " の逆写像であること。", "〔isomorphism_of_phi_cartesian〕", " より ", math(String.raw`\phi_{\mathrm{cartesian}}`), " は全単射であり、その証明中で ", math(String.raw`\phi_{\mathrm{cartesian}} \circ \phi_{\mathrm{polar}} = \mathrm{id}_{\mathbb{C}}`), " が示されている。全単射に右逆写像が存在すればそれは逆写像に一致するから ", math(String.raw`\phi_{\mathrm{polar}} = \phi_{\mathrm{cartesian}}^{-1}`), "。したがって ", math(String.raw`\phi_{\mathrm{cartesian}}([(\rho,\vartheta)]_{\sim}) = w`), " を確かめれば ", math(String.raw`\phi_{\mathrm{polar}}(w) = [(\rho,\vartheta)]_{\sim}`), " が従う。また同 claim より ", math(String.raw`\phi_{\mathrm{cartesian}}`), " はモノイド準同型なので、その逆写像 ", math(String.raw`\phi_{\mathrm{polar}}`), " もモノイド準同型である：", math(String.raw`\phi_{\mathrm{polar}}(w_1 w_2) = \phi_{\mathrm{polar}}(w_1)\cdot\phi_{\mathrm{polar}}(w_2)`), "（右辺の積は ", "〔operations_on_polar_representation〕", "）。"]),
       paragraph(["Step 1: ", math(String.raw`\phi_{\mathrm{polar}}(z) = [(r, \varphi_\mu)]_{\sim}`), "。実際 ", math(String.raw`\phi_{\mathrm{polar}}(z) = [(\rho,\vartheta)]_{\sim}`), " とおくと、", ref("def_abs_arg"), " より ", math(String.raw`\rho = \mathrm{pr}_1(\phi_{\mathrm{polar}}(z)) = |z| = r > 0`), " であり、", math(String.raw`\rho \neq 0`), " ゆえ ", ref("first_and_second_projections"), " より ", math(String.raw`\mathrm{pr}_2(\phi_{\mathrm{polar}}(z)) = [\vartheta]_{\sim_{\mathrm{angle}}}`), "。よって ", math(String.raw`\varphi_\mu = s_{[0,2\pi)}([\vartheta]_{\sim_{\mathrm{angle}}}) = \vartheta - 2n\pi`), "（", ref("section_of_angle_representation"), " の ", math(String.raw`n \in \mathbb{Z}`), "）となり ", math(String.raw`[\vartheta]_{\sim_{\mathrm{angle}}} = [\varphi_\mu]_{\sim_{\mathrm{angle}}}`), "、", ref("polar_equivalence_class"), " より ", math(String.raw`[(\rho,\vartheta)]_{\sim} = [(r,\varphi_\mu)]_{\sim}`), "。"]),
       paragraph(["Step 2: 商の書き換え。", "〔relation_of_gamma_2〕", " より ", math(String.raw`\gamma_2(\theta_\mu)\,\gamma_2(-\theta_\mu) = -|\gamma_2(\theta_\mu)|^2 = -r^2`), " であり、", math(String.raw`r > 0`), " より ", math(String.raw`-r^2 \neq 0`), " ゆえ ", math(String.raw`\gamma_2(-\theta_\mu) \neq 0`), "。", math(String.raw`\mathbb{C}`), " は体（", ref("complex_numbers_form_a_field"), "）だから、分子・分母に ", math(String.raw`z \neq 0`), " を掛けて"]),
       displayMath(String.raw`\begin{aligned}
@@ -2695,7 +2695,7 @@ c_1 c_2^* - s_1 s_2^*\cos\theta_\mu & i \exp(i\theta_\mu) s_2^*(c_1\cos\theta_\m
 \end{aligned}`),
       paragraph(["より"]),
       displayMath(String.raw`\lambda^2 - 2\lambda\gamma_1(\theta_\mu) + \gamma_1(\theta_\mu)^2 + \gamma_2(\theta_\mu)\gamma_2(-\theta_\mu) = 0`),
-      paragraph(["である。以下の鎖の第 4 の等号では、根号の中の ", math(String.raw`4`), " が正の実数で偏角が ", math(String.raw`0`), " であることから ", ref("condition_of_commutativity_of_sqrt_and_product"), " を用いる。"]),
+      paragraph(["である。以下の鎖の第 4 の等号では、根号の中の ", math(String.raw`4`), " が正の実数で偏角が ", math(String.raw`0`), " であることから ", "〔condition_of_commutativity_of_sqrt_and_product〕", " を用いる。"]),
       displayMath(String.raw`\begin{aligned}
 \lambda
 &= \frac{2\gamma_1(\theta_\mu) \pm \sqrt{(-2\gamma_1(\theta_\mu))^2 - 4(\gamma_1(\theta_\mu)^2 + \gamma_2(\theta_\mu)\gamma_2(-\theta_\mu))}}{2}
@@ -2744,7 +2744,7 @@ c_1 c_2^* - s_1 s_2^*\cos\theta_\mu & i \exp(i\theta_\mu) s_2^*(c_1\cos\theta_\m
 \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = 0
 && (\because\ \sqrt{z}\,\sqrt{z}=z\ \text{と}\ -z=(-1_{\mathbb{C}})z)
 \end{aligned}`),
-      paragraph(["ここで ", math(String.raw`\arg^{[0,2\pi)}(-1_{\mathbb{C}}) + \arg^{[0,2\pi)}(\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)) = 2\pi`), "（負の実数 ", math(String.raw`\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)`), " の偏角は ", math(String.raw`\pi`), "、", "〔arg_of_gamma_2_mu〕", "）であるから、", ref("condition_of_commutativity_of_sqrt_and_product"), " より ", math(String.raw`\sqrt{-1_{\mathbb{C}}\cdot\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)} = -\sqrt{-1_{\mathbb{C}}}\,\sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)}`), "。これを代入して符号 ", math(String.raw`\mp(-\,\cdot\,) = \pm(\,\cdot\,)`), " を整理すると、"]),
+      paragraph(["ここで ", math(String.raw`\arg^{[0,2\pi)}(-1_{\mathbb{C}}) + \arg^{[0,2\pi)}(\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)) = 2\pi`), "（負の実数 ", math(String.raw`\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)`), " の偏角は ", math(String.raw`\pi`), "、", "〔arg_of_gamma_2_mu〕", "）であるから、", "〔condition_of_commutativity_of_sqrt_and_product〕", " より ", math(String.raw`\sqrt{-1_{\mathbb{C}}\cdot\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)} = -\sqrt{-1_{\mathbb{C}}}\,\sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)}`), "。これを代入して符号 ", math(String.raw`\mp(-\,\cdot\,) = \pm(\,\cdot\,)`), " を整理すると、"]),
       displayMath(String.raw`\begin{aligned}
 &\begin{pmatrix}
 \gamma_2(-\theta_\mu) & \dfrac{\sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)}\,\sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)}}{\mp(-\sqrt{-1_{\mathbb{C}}}\,\sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)})} \\
@@ -2765,7 +2765,7 @@ c_1 c_2^* - s_1 s_2^*\cos\theta_\mu & i \exp(i\theta_\mu) s_2^*(c_1\cos\theta_\m
 \begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = 0
 && (\because\ \sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)}\ne0\ \text{なので約分した})
 \end{aligned}`),
-      paragraph(["さらに ", math(String.raw`\dfrac{1}{\pm x} = \pm\dfrac{1}{x}`), " と、", ref("inverse_of_sqrt_cc"), " および ", math(String.raw`0 < \arg^{[0,2\pi)}(-1_{\mathbb{C}}) = \pi < 2\pi`), " による ", math(String.raw`\dfrac{1_{\mathbb{C}}}{\sqrt{-1_{\mathbb{C}}}} = -\sqrt{\dfrac{1_{\mathbb{C}}}{-1_{\mathbb{C}}}} = -\sqrt{-1_{\mathbb{C}}}`), " を用いると、"]),
+      paragraph(["さらに ", math(String.raw`\dfrac{1}{\pm x} = \pm\dfrac{1}{x}`), " と、", "〔inverse_of_sqrt_cc〕", " および ", math(String.raw`0 < \arg^{[0,2\pi)}(-1_{\mathbb{C}}) = \pi < 2\pi`), " による ", math(String.raw`\dfrac{1_{\mathbb{C}}}{\sqrt{-1_{\mathbb{C}}}} = -\sqrt{\dfrac{1_{\mathbb{C}}}{-1_{\mathbb{C}}}} = -\sqrt{-1_{\mathbb{C}}}`), " を用いると、"]),
       displayMath(String.raw`\begin{aligned}
 &\begin{pmatrix}
 \gamma_2(-\theta_\mu) & \pm\left(\sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)}\cdot\dfrac{1_{\mathbb{C}}}{\sqrt{-1_{\mathbb{C}}}}\right) \\
@@ -2869,7 +2869,7 @@ A(\theta_\mu)\,P_\mu = P_\mu D_\mu`),
       paragraph(["証明."]),
       paragraph([math(String.raw`\mu \in \mathcal{M}`), " について、以下 ", math(String.raw`\varphi := \arg^{[0,2\pi)}(\gamma_2(-\theta_\mu))`), " と略記する。"]),
       paragraph(["Part A: ", math(String.raw`\dfrac{\sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)}}{\gamma_2(-\theta_\mu)}`), " と ", math(String.raw`\sqrt{\dfrac{\gamma_2(\theta_\mu)}{\gamma_2(-\theta_\mu)}}`), " の関係。"]),
-      paragraph(["Step 1: ", ref("range_of_args_of_square_of_complex_numbers"), " より、"]),
+      paragraph(["Step 1: ", "〔range_of_args_of_square_of_complex_numbers〕", " より、"]),
       displayMath(String.raw`\arg^{[0,2\pi)}((\gamma_2(-\theta_\mu))^2)
 = \begin{cases}
 2\varphi & (0 \leq \varphi < \pi) \\
@@ -2879,7 +2879,7 @@ A(\theta_\mu)\,P_\mu = P_\mu D_\mu`),
       displayMath(String.raw`\arg^{[0,2\pi)}((\gamma_2(-\theta_\mu))^2) = 0 \iff \varphi \in \{0, \pi\}`),
       paragraph(["Step 2: ", "〔arg_of_gamma_2_mu〕", " より、"]),
       displayMath(String.raw`\arg^{[0,2\pi)}(\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)) = \pi`),
-      paragraph(["Step 3: ", ref("range_of_args_of_reciprocal_of_complex_numbers"), " より、"]),
+      paragraph(["Step 3: ", "〔range_of_args_of_reciprocal_of_complex_numbers〕", " より、"]),
       displayMath(String.raw`\arg^{[0,2\pi)}\!\left(\frac{1}{(\gamma_2(-\theta_\mu))^2}\right)
 = \begin{cases}
 0 & (\arg^{[0,2\pi)}((\gamma_2(-\theta_\mu))^2) = 0) \\
@@ -2935,7 +2935,7 @@ A(\theta_\mu)\,P_\mu = P_\mu D_\mu`),
 0 \leq \text{sum} < 2\pi & (\varphi = 0 \text{ or } \tfrac{\pi}{2} < \varphi \leq \pi \text{ or } \tfrac{3\pi}{2} < \varphi < 2\pi) \\
 2\pi \leq \text{sum} < 4\pi & (0 < \varphi \leq \tfrac{\pi}{2} \text{ or } \pi < \varphi \leq \tfrac{3\pi}{2})
 \end{cases}`),
-      paragraph(["Step 6: ", ref("condition_of_commutativity_of_sqrt_and_product"), " より、"]),
+      paragraph(["Step 6: ", "〔condition_of_commutativity_of_sqrt_and_product〕", " より、"]),
       displayMath(String.raw`\begin{aligned}
 \sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)}\,\sqrt{\frac{1}{(\gamma_2(-\theta_\mu))^2}}
 &= \begin{cases}
@@ -2954,7 +2954,7 @@ A(\theta_\mu)\,P_\mu = P_\mu D_\mu`),
 \end{cases}
 && (\because\ \gamma_2(-\theta_\mu)\ne0\ \text{なので、分子と分母の共通因子}\ \gamma_2(-\theta_\mu)\ \text{を各場合で約分})
 \end{aligned}`),
-      paragraph(["Step 7: ", ref("square_of_sqrt"), " より ", math(String.raw`\sqrt{(\gamma_2(-\theta_\mu))^2} = \begin{cases}\gamma_2(-\theta_\mu) & (0 \leq \varphi < \pi) \\ -\gamma_2(-\theta_\mu) & (\pi \leq \varphi < 2\pi)\end{cases}`), "、また ", ref("inverse_of_sqrt_cc"), " より"]),
+      paragraph(["Step 7: ", "〔square_of_sqrt〕", " より ", math(String.raw`\sqrt{(\gamma_2(-\theta_\mu))^2} = \begin{cases}\gamma_2(-\theta_\mu) & (0 \leq \varphi < \pi) \\ -\gamma_2(-\theta_\mu) & (\pi \leq \varphi < 2\pi)\end{cases}`), "、また ", "〔inverse_of_sqrt_cc〕", " より"]),
       displayMath(String.raw`\sqrt{\frac{1}{(\gamma_2(-\theta_\mu))^2}}
 = \begin{cases}
 \dfrac{1}{\sqrt{(\gamma_2(-\theta_\mu))^2}} & (\arg^{[0,2\pi)}((\gamma_2(-\theta_\mu))^2) = 0) \\
@@ -4225,7 +4225,7 @@ T_{(V')}(W)
 +i\sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)} & -i\sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)} \\
 \gamma_2(-\theta_\mu) & \gamma_2(-\theta_\mu)
 \end{pmatrix}`),
-      paragraph(["である。まず ", math(String.raw`P_\mu`), " が可逆であることを示す。準備として、", "〔relation_of_gamma_2〕", " より ", math(String.raw`\gamma_2(\theta_\mu) \neq 0 \iff \gamma_2(-\theta_\mu) \neq 0`), "、ゆえ ", math(String.raw`\gamma_2(-\theta_\mu) \neq 0`), " かつ ", math(String.raw`\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu) \neq 0`), " かつ ", math(String.raw`\sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)} \neq 0`), "（", ref("square_of_sqrt"), " より ", math(String.raw`(\sqrt{z})^2 = z \neq 0`), " ゆえ ", math(String.raw`\sqrt{z} \neq 0`), "）である。行列式は"]),
+      paragraph(["である。まず ", math(String.raw`P_\mu`), " が可逆であることを示す。準備として、", "〔relation_of_gamma_2〕", " より ", math(String.raw`\gamma_2(\theta_\mu) \neq 0 \iff \gamma_2(-\theta_\mu) \neq 0`), "、ゆえ ", math(String.raw`\gamma_2(-\theta_\mu) \neq 0`), " かつ ", math(String.raw`\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu) \neq 0`), " かつ ", math(String.raw`\sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)} \neq 0`), "（", "〔square_of_sqrt〕", " より ", math(String.raw`(\sqrt{z})^2 = z \neq 0`), " ゆえ ", math(String.raw`\sqrt{z} \neq 0`), "）である。行列式は"]),
       displayMath(String.raw`\begin{aligned}
 \det P_\mu
 &= \frac{1}{(2\sqrt{M}\,\gamma_2(-\theta_\mu))^2}\Bigl((+i\sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)})\gamma_2(-\theta_\mu) - (-i\sqrt{\gamma_2(\theta_\mu)\gamma_2(-\theta_\mu)})\gamma_2(-\theta_\mu)\Bigr)
