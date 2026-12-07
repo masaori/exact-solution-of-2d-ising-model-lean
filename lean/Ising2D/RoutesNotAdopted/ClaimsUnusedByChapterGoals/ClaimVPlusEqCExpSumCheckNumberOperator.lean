@@ -1,7 +1,7 @@
 /-
 # `V^{(+)} = c exp(Σ_{μ ∈ 𝓜̌} γ(θ~_μ)(ň_μ - ½ I))`
 
-対応する人手証明（正本は `structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts`）:
+対応する人手証明（参照用ノートは `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`）:
 
 * `diagonalization_and_exponential_form_claim_V_plus_eq_c_exp_check_number_operators`
   （ラベル **`V_plus_eq_c_exp_sum_gamma_check_number_operator`**）

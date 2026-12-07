@@ -3248,7 +3248,7 @@ d_\nu
   },
   {
     id: "note_diagonalization_and_exponential_form_claim_A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form_unused_by_chapter_goals",
-    targets: ["V_plus_eq_c_exp_sum_gamma_check_number_operator"],
+    targets: ["V_plus_eq_c_check_Vprime", "def_check_Vprime", "def_check_number_operator"],
     title: { tex: String.raw`A(\tilde\theta_\mu)\text{ の対角化、}\lambda_{\pm,\mu} = \exp(\pm\gamma(\tilde\theta_\mu))\text{ と }V^{(+)}\text{ の指数表示}` },
     body: [
       NOT_ADOPTED,
@@ -3408,7 +3408,7 @@ A(\tilde\theta_\mu)
       ]),
       paragraph([
         "(5) ",
-        ref("V_plus_eq_c_exp_sum_gamma_check_number_operator"),
+        "〔V_plus_eq_c_exp_sum_gamma_check_number_operator〕",
         " そのものである。",
       ]),
     ],
@@ -3473,7 +3473,7 @@ A(\tilde\theta_\mu)
         [
           math(String.raw`\text{(1)}\quad V^{(+)} = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)`),
           "。すなわち ",
-          ref("V_plus_eq_c_exp_sum_gamma_check_number_operator"),
+          "〔V_plus_eq_c_exp_sum_gamma_check_number_operator〕",
           " の式は ",
           math(String.raw`c = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}`),
           " で成り立つ。",
@@ -3606,7 +3606,7 @@ V^{(+)}
   },
   {
     id: "note_projection_and_jordan_wigner_claim_W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form_unused_by_chapter_goals",
-    targets: ["symmetrized_transfer_matrix_on_sectors", "epsilon_projector_properties", "V_plus_exponential_form"],
+    targets: ["symmetrized_transfer_matrix_on_sectors", "epsilon_projector_properties", "def_V_plus", "def_V1_plus_square_root", "V2_exponential_representation", "def_indexed_hyperbolic_abbreviations"],
     title: { tex: String.raw`W P^{(+)} = V^{(+)} P^{(+)}\text{、}\mathcal{F}^{(+)} = \mathrm{im}\,P^{(+)}\text{ と }V^{(+)}\text{ の指数表示}` },
     body: [
       NOT_ADOPTED,
@@ -3689,7 +3689,7 @@ V^{(+)}
       ]),
       paragraph([
         "(3) ",
-        ref("V_plus_exponential_form"),
+        "〔V_plus_exponential_form〕",
         " そのものである。",
       ]),
 
@@ -3789,4 +3789,232 @@ V^{(+)}
       ),
     ],
   },
+  {
+    id: "note_projection_and_jordan_wigner_claim_V_plus_exponential_form_unused_by_chapter_goals",
+    targets: ["def_V_plus", "def_V1_plus_square_root", "V2_exponential_representation", "def_indexed_hyperbolic_abbreviations"],
+    title: { tex: String.raw`V^{(+)} \text{ の } H_1^{(+)},\ H_2 \text{ による指数表示}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと本文の主張 V_plus_exponential_form。labels: V_plus_exponential_form。主張文と証明を保存する。式は既存の定義と指数表示の代入で従う。）"]),
+
+      paragraph([
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        " とし、",
+        ref("def_imaginary_unit"),
+        " の虚数単位 ",
+        math(String.raw`i\in\mathbb{C}`),
+        " を用いる。",
+        ref("def_V_plus"),
+        " の ",
+        math(String.raw`V^{(+)}`),
+        "、",
+        ref("def_H1_plus"),
+        " の ",
+        math(String.raw`H_1^{(+)}`),
+        "、",
+        ref("def_H2"),
+        " の ",
+        math(String.raw`H_2`),
+        "（いずれも ",
+        math(String.raw`\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " の元）と ",
+        ref("def_second_dual_coupling_constant"),
+        " の ",
+        math(String.raw`K_2^*\in\mathbb{R}_{>0}`),
+        " について、",
+      ]),
+      displayMath(
+        String.raw`V^{(+)}
+= \exp\!\left(\tfrac{i}{2} K_1 H_1^{(+)}\right)
+  (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(i K_2^* H_2\right)
+  \exp\!\left(\tfrac{i}{2} K_1 H_1^{(+)}\right)`,
+      ),
+      paragraph([
+        "が成り立つ。ここに現れる ",
+        math(String.raw`\exp`),
+        " は、",
+        ref("def_exp"),
+        " で成分級数として定めた行列の指数関数である。",
+      ]),
+      paragraph(["証明"]),
+
+      paragraph([
+        ref("def_indexed_hyperbolic_abbreviations"),
+        " の略記 ",
+        math(String.raw`s_2 := \sinh 2K_2`),
+        " を用いる。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+V^{(+)}
+&= \left(V_1^{(+)}\right)^{1/2} V_2 \left(V_1^{(+)}\right)^{1/2}
+&&(\because\ \blkref{def_V_plus}) \\
+&= \exp\!\left(\tfrac{i}{2} K_1 H_1^{(+)}\right) V_2 \exp\!\left(\tfrac{i}{2} K_1 H_1^{(+)}\right)
+&&(\because\ \blkref{def_V1_plus_square_root}) \\
+&= \exp\!\left(\tfrac{i}{2} K_1 H_1^{(+)}\right)
+  (2s_2)^{M_{\mathrm{col}}/2}\exp\!\left(i K_2^* H_2\right)
+  \exp\!\left(\tfrac{i}{2} K_1 H_1^{(+)}\right)
+&&(\because\ \blkref{V2_exponential_representation}) \\
+&= \exp\!\left(\tfrac{i}{2} K_1 H_1^{(+)}\right)
+  (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(i K_2^* H_2\right)
+  \exp\!\left(\tfrac{i}{2} K_1 H_1^{(+)}\right)
+&&(\because\ \blkref{def_indexed_hyperbolic_abbreviations})
+\end{aligned}`,
+      ),
+    ],
+  },
+  {
+    id: "note_transfer_matrix_representation_claim_partition_function_via_pauli_transfer_matrices_unused_by_chapter_goals",
+    targets: ["partition_function_via_transfer_matrix"],
+    title: { text: "Pauli 行列で書いた転送行列による分配関数の表式" },
+    origin: { path: "structured-latex/content/partition_function_transfer_matrix_representation.ts", ordinal: 1 },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと本文の主張ブロック transfer_matrix_representation_claim_partition_function_via_pauli_transfer_matrices。labels: partition_function_via_pauli_transfer_matrices。以下は本文にあったときの主張と証明。）"]),
+      paragraph(["主張"]),
+      paragraph([
+        ref("def_partition_function_2d_ising"),
+        " の ",
+        math(String.raw`Z`),
+        "、",
+        ref("def_site_pauli_matrices"),
+        " のサイトごとの Pauli 行列族 ",
+        math(String.raw`\sigma_m^x, \sigma_m^z \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " と ",
+        ref("def_site_pauli_periodic_extension"),
+        " の周期的な延長、",
+        ref("def_second_dual_coupling_constant"),
+        " の ",
+        math(String.raw`K_2^*\in\mathbb{R}_{>0}`),
+        "、",
+        ref("def_second_transfer_matrix_prefactor"),
+        " の前係数 ",
+        math(String.raw`(2\sinh 2K_2)^{M_{\mathrm{col}}/2}\in\mathbb{R}_{>0}`),
+        " について、",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        " のとき",
+      ]),
+      displayMath(
+        String.raw`\bigl(Z(K_1, K_2)\bigr)_{\mathbb{C}} = \mathrm{tr}\!\left(\left(
+  \exp\!\left(K_1 \sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^z\sigma_{m+1}^z\right)
+  (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(K_2^*\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x\right)
+\right)^{N_{\mathrm{row}}}\right)`,
+      ),
+      paragraph([
+        "が成り立つ。ここに現れる ",
+        math(String.raw`\exp`),
+        " は、",
+        ref("def_exp"),
+        " で成分級数として定めた行列の指数関数、",
+        math(String.raw`r_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記である。",
+      ]),
+      paragraph(["証明"]),
+      paragraph([
+        ref("def_transfer_matrix"),
+        " の ",
+        math(String.raw`V_1, V_2 \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " を用いる。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\bigl(Z(K_1, K_2)\bigr)_{\mathbb{C}}
+&= \mathrm{tr}\!\left((V_1 V_2)^{N_{\mathrm{row}}}\right)
+&&(\because\ \blkref{partition_function_via_transfer_matrix}) \\
+&= \mathrm{tr}\!\left(\left(
+  \exp\!\left(K_1 \sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^z\sigma_{m+1}^z\right)
+  V_2
+\right)^{N_{\mathrm{row}}}\right)
+&&(\because\ \blkref{first_transfer_matrix_pauli_form}) \\
+&= \mathrm{tr}\!\left(\left(
+  \exp\!\left(K_1 \sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^z\sigma_{m+1}^z\right)
+  (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(K_2^*\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x\right)
+\right)^{N_{\mathrm{row}}}\right)
+&&(\because\ \blkref{second_transfer_matrix_pauli_form})
+\end{aligned}`,
+      ),
+    ],
+  },
+  {
+    id: "note_diagonalization_and_exponential_form_claim_V_plus_eq_c_exp_check_number_operators_unused_by_chapter_goals",
+    targets: ["V_plus_eq_c_check_Vprime", "def_check_Vprime", "def_check_number_operator"],
+    title: { tex: String.raw`V^{(+)} = c\,\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと本文の主張 V_plus_eq_c_exp_sum_gamma_check_number_operator。labels: V_plus_eq_c_exp_sum_gamma_check_number_operator。主張文と証明を保存する。指数表示は比例定理と定義を順に展開すれば得られる。）"]),
+
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とする。",
+        ref("def_V_plus"),
+        " の ",
+        math(String.raw`V^{(+)} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "、",
+        ref("def_gamma_theta"),
+        " の ",
+        math(String.raw`\gamma(\tilde\theta_\mu) \in \mathbb{R}`),
+        "（",
+        math(String.raw`\mathbb{R}`),
+        " に住むのは、",
+        ref("def_arccosh"),
+        " が逆双曲線余弦を実対数で定めるため）、",
+        ref("def_check_number_operator"),
+        " の ",
+        math(String.raw`\check{n}_\mu \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "（",
+        math(String.raw`\mu \in \check{\mathcal{M}}`),
+        "、",
+        ref("def_check_index_set"),
+        "）と ",
+        math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        " について、ある ",
+        math(String.raw`c \in \mathbb{C}^\times`),
+        " が存在して",
+      ]),
+      displayMath(
+        String.raw`V^{(+)} = c\,\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)`,
+      ),
+      paragraph([
+        "が成り立つ。",
+        math(String.raw`c`),
+        " の値の決定はここでは行わない。",
+      ]),
+      paragraph(["証明"]),
+
+      paragraph([
+        ref("V_plus_eq_c_check_Vprime"),
+        " により、",
+        math(String.raw`V^{(+)} = c\,\check{V}'`),
+        " を満たす ",
+        math(String.raw`c \in \mathbb{C}^\times`),
+        " を取る（",
+        math(String.raw`\check{V}'`),
+        " は ",
+        ref("def_check_Vprime"),
+        "）。この ",
+        math(String.raw`c`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+V^{(+)}
+&= c\,\check{V}'
+&&(\because\ \blkref{V_plus_eq_c_check_Vprime}) \\
+&= c\,\exp\!\left(\check{X}\right)
+&&(\because\ \blkref{def_check_Vprime}\ \text{の}\ \check{V}' := \exp(\check{X})) \\
+&= c\,\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check\psi_\mu^\dagger\,\check\psi_{M_{\mathrm{col}}+1-\mu} - \tfrac12 I\right)\right)
+&&(\because\ \blkref{def_check_Vprime}\ \text{の}\ \check{X}\ \text{の定義}) \\
+&= c\,\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)
+&&(\because\ \blkref{def_check_number_operator}\ \text{の}\ \check{n}_\mu := \check\psi_\mu^\dagger\,\check\psi_{M_{\mathrm{col}}+1-\mu})
+\end{aligned}`,
+      ),
+    ],
+  },
+
 ]);

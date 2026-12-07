@@ -401,7 +401,7 @@ cd lean
 - **`W P^{(+)}` の `H_1^{(+)}`, `H_2` による指数表示の主張（`symmetrized_transfer_matrix_on_sector_exponential_form`）は
   本文から参照用ノートへ退避してある（2026-10-31）。** 射影の章のゴールは
   `symmetrized_transfer_matrix_on_sectors`・`epsilon_projector_properties`・
-  `V_plus_exponential_form` の三主張で表す。これらを合わせる章末の複合主張も参照用ノートにある。前者のノートは
+  `def_V_plus`・`def_V1_plus_square_root`・`V2_exponential_representation` の定義と主張で表す。これらを合わせる章末の複合主張も参照用ノートにある。前者のノートは
   `structured-latex/notes/symmetrized_transfer_matrix_on_sector_exponential_form_not_adopted.ts`、Lean は
   `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSymmetrizedTransferMatrixOnSectorExponentialForm.lean` に記録として残す。
 - 各 Lean ファイルの冒頭コメントに、対応する `.typ` ファイル名と Typst のラベル（`<...>`）を書く。
@@ -946,10 +946,10 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `epsilon_square_identity` | `Ising2D.epsilon_mul_self`（`εε = I`） | `PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean`（必要十分版は `NecSuf/EpsilonSquare.lean` の `Ising2D.NecSuf.prefix_terminal_mul_self`、そこからの導出は `PartitionFunction/ProjectionAndJordanWigner/ClaimEpsilonSquareFromNecSuf.lean` の `Ising2D.epsilon_mul_self_of_necSuf`） |
 | `global_spin_flip_jordan_wigner_representation` | `Ising2D.zyPrefixProduct_eq_neg_i_pow_smul_xString`（第二の有限帰納法）/ `Ising2D.epsilon_eq_i_pow_smul_zyPrefixProduct`（`ε = (√-1)^M Z_1Y_1⋯Z_MY_M`） | `PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean`（第二の有限帰納法の必要十分版は `NecSuf/ScalarPrefixProduct.lean` の `Ising2D.NecSuf.prefix_eq_pow_smul_of_local_smul`、そこからの導出は `PartitionFunction/ProjectionAndJordanWigner/ClaimGlobalSpinFlipJordanWignerRepresentationFromNecSuf.lean` の `Ising2D.zyPrefixProduct_eq_neg_i_pow_smul_xString_of_necSuf`） |
 | `def_second_transfer_matrix_prefactor` / `second_transfer_matrix_pauli_form` | `Ising2D.secondTransferPrefactor` / **`Ising2D.second_transfer_matrix_pauli_form`**（`V2 M K2 = V2PauliForm M (sinh 2K_2) K_2^*`、`K_2 > 0`） | `PartitionFunction/TransferMatrixRepresentation/ClaimSecondTransferMatrixPauliForm.lean` |
-| `partition_function_via_pauli_transfer_matrices` | `Ising2D.partition_function_via_pauli_transfer_matrices`（`((Z : ℝ) : ℂ) = tr((V1PauliForm · V2PauliForm)^{N_row})`、人手の `(Z(K_1,K_2))_ℂ`、`K_1, K_2 > 0`、`N_row ≥ 1`） | `PartitionFunction/TransferMatrixRepresentation/ClaimPartitionFunctionViaPauliTransferMatrices.lean` |
+| `partition_function_via_pauli_transfer_matrices`（参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） | `Ising2D.partition_function_via_pauli_transfer_matrices`（`((Z : ℝ) : ℂ) = tr((V1PauliForm · V2PauliForm)^{N_row})`、人手の `(Z(K_1,K_2))_ℂ`、`K_1, K_2 > 0`、`N_row ≥ 1`） | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimPartitionFunctionViaPauliTransferMatrices.lean` |
 | `V1_in_Z_Y_epsilon` | `Ising2D.V1_in_Z_Y_epsilon` | `PartitionFunction/ProjectionAndJordanWigner/ClaimV1InZYEpsilon.lean` |
 | `V2_in_Z_Y` / `V2_exponential_representation` | `Ising2D.V2_in_Z_Y` / `Ising2D.V2_exponential_representation` | `PartitionFunction/ProjectionAndJordanWigner/ClaimV2InZY.lean` |
-| `V_plus_exponential_form` | `Ising2D.V_plus_exponential_form`（`VPlusOfTransfer` の指数表示） | `PartitionFunction/ProjectionAndJordanWigner/ClaimVPlusExponentialForm.lean` |
+| `V_plus_exponential_form`（参照用） | `Ising2D.V_plus_exponential_form`（`VPlusOfTransfer` の指数表示） | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimVPlusExponentialForm.lean`（参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
 | `W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`（参照用の複合主張） | `Ising2D.W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimWPPlusEqVPlusPPlusImageAndVPlusExponentialForm.lean` （参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
 
 ### 下流で `V_2` をどう扱っているか

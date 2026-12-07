@@ -28,7 +28,7 @@
   - **章末の主張を置いた。** claim `W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form` は (1) $WP^{(+)}=V^{(+)}P^{(+)}$、(2) $\mathcal F^{(+)}=\{x\mid\varepsilon x=x\}=\mathrm{im}\,P^{(+)}$、(3) $V^{(+)}$ の $H_1^{(+)},H_2$ による指数表示を主張し、statement で $\varepsilon$・$P^{(+)}$・$H_1^{(+)}$・$H_2$ の式を定義の参照つきで書く。証明は `symmetrized_transfer_matrix_on_sectors`・`epsilon_projector_properties` (2)・`V_plus_exponential_form` を挙げるだけである。
   - **$V^{(+)}$ の指数表示を主張にした。** それまでの章末の主張 `symmetrized_transfer_matrix_on_sector_exponential_form`（$WP^{(+)}$ の指数表示）の証明の 2〜5 行目を、右の $P^{(+)}$ を除いて根拠を変えずに運び、claim `V_plus_exponential_form` とした。旧主張は本文のどこからも使われなくなったので、参照用ノート `notes/symmetrized_transfer_matrix_on_sector_exponential_form_not_adopted.ts` へ退避し、理由を書いた。
   - `tools/chapter-plan.ts` のこの章の `goalLabels` を新しい主張にし、説明ページのこの章のゴールの式を章立て案の式にした。章の項目数は 29（章立て案は 27。この回の前は 28 で、増えた 1 項は $V^{(+)}$ の指数表示を章末の主張から分けた `V_plus_exponential_form` である）。どの章にも割り当てていない項は 0 のまま。
-  - SageMath は `sagemath/check/V_plus_exponential_form/`（鎖の 4 行。$V_2$ は成分定義から作る）と `sagemath/check/W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form/`（(2) は QQ で厳密）を足し、旧主張の検査を `sagemath/_old/symmetrized-transfer-matrix-on-sector-exponential-form/` へ移した。Lean は `ClaimVPlusExponentialForm.lean` と `ClaimWPPlusEqVPlusPPlusImageAndVPlusExponentialForm.lean` を足して `check-no-sorry.sh` の対象にし、旧主張の Lean は形式化の記録として残した。
+  - SageMath は `sagemath/_old/claims-unused-by-chapter-goals/V_plus_exponential_form/`（鎖の 4 行。$V_2$ は成分定義から作る）と `sagemath/check/W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form/`（(2) は QQ で厳密）を足し、旧主張の検査を `sagemath/_old/symmetrized-transfer-matrix-on-sector-exponential-form/` へ移した。Lean は `ClaimVPlusExponentialForm.lean` と `ClaimWPPlusEqVPlusPPlusImageAndVPlusExponentialForm.lean` を足して `check-no-sorry.sh` の対象にし、旧主張の Lean は形式化の記録として残した。
 - 2026-10-31: runbook の「作業の順序」の七番目の項目（完了の確認）を行った。ゴールラインのうち、各章が章立て案の「ゴールの式」を主張するブロックで終わる、という項目が 3 章で成り立っていなかったので、ゴール台帳は未達のままにし、差を下の「次の一歩」に三つの単位として書いた。
   - **成り立っていた項目。** 文書順（`tools/content-modules.ts`）で、冒頭の章立ての説明ページのあと、部「数学的道具立て」（道具の章 11）・「分配関数」（2 章）・「固有値問題」（4 章）・「熱力学極限」（2 章）・「臨界点」（1 章）が並び、9 章の見出しは章立て案の題と一致する。
     全ブロックの `ref` と `\blkref` を文書順で調べ、後ろの章のブロックを指す参照は 0 だった。同じ章の後ろを指す参照は、章冒頭の案内文と、主張の本文で後ろの主張を名指しする案内（`check_joint_eigenspace_decomposition`・`max_eigenvalue_of_V_plus_simple`・`trace_of_epsilon_V_plus`・`max_eigenvector_in_even_sector`）だけで、証明の根拠には使っていない。
@@ -137,7 +137,7 @@
   ブロックの id・ラベルは変えていない。本文は旧版と機械比較で一致し、違うのは下に書いた言い回しの直しだけである。見出しだけになった 014・015・016 を消した。
   - **章末のゴールの主張を足した。** ある $c\in\mathbb C^\times$ について $V^{(+)}=c\exp(\sum_{\mu\in\check{\mathcal M}}\gamma(\tilde\theta_\mu)(\check n_\mu-\tfrac12I))$ を主張する claim
     `V_plus_eq_c_exp_sum_gamma_check_number_operator` を章の最後に置いた。証明は `V_plus_eq_c_check_Vprime` に $\check V'$・$\check X$・$\check n_\mu$ の定義を代入する 4 行である。
-    SageMath（`sagemath/check/V_plus_eq_c_exp_sum_gamma_check_number_operator/`、$M\in\{2,3,4,5\}$・臨界点上を含む 6 組で隣接行の相対残差 ≤ 6.8e-13。指数評価の ℝ 脱出のため倍精度。
+    SageMath（`sagemath/_old/claims-unused-by-chapter-goals/V_plus_eq_c_exp_sum_gamma_check_number_operator/`、$M\in\{2,3,4,5\}$・臨界点上を含む 6 組で隣接行の相対残差 ≤ 6.8e-13。指数評価の ℝ 脱出のため倍精度。
     否定コントロールは $\check n_\mu$ の対を $\mu$ にしたもの）と Lean（`lean/Ising2D/EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimVPlusEqCExpSumCheckNumberOperator.lean`。双対関係は定理で与え、仮定は $M\ne0$ だけ。
     `check-no-sorry.sh` の対象に足した）を足した。
   - `tools/chapter-plan.ts` のこの章の `goalLabels` を、この主張と `gamma1_lower_bound_all_theta`（ゴールの式の一般の $\theta$ での $\gamma(\theta)$ を定める）の二つにした。
@@ -188,7 +188,7 @@
   章の中の依存順で移した。ブロックの本文・id・ラベルは変えていない（旧版と機械比較で一致）。見出しだけが残った 001 のファイルは消した。
   - **章末のゴールの主張を足した。** 章立てのゴールの式（$Z=\mathrm{tr}((V_1V_2)^N)$ と $V_1,V_2$ のパウリ行列表示）を、代入した一本の等式として
     主張する claim `partition_function_via_pauli_transfer_matrices` を章の最後に置いた。証明は既存の三主張の代入だけである。
-    SageMath（`sagemath/check/partition_function_via_pauli_transfer_matrices/`、36 組を `AA` で厳密に一致）と Lean
+    SageMath（`sagemath/_old/claims-unused-by-chapter-goals/partition_function_via_pauli_transfer_matrices/`、36 組を `AA` で厳密に一致）と Lean
     （`lean/Ising2D/PartitionFunction/TransferMatrixRepresentation/ClaimPartitionFunctionViaPauliTransferMatrices.lean`、三つの書き換え）を足した。
     `tools/chapter-plan.ts` のこの章の `goalLabels` をこのラベル一つにし、冒頭の章立ての説明のこの章のゴールの式も同じ一本の式に揃えた。
     章の項目数は 22（割り当て 21 とゴールの主張 1。章立て案は 20）。

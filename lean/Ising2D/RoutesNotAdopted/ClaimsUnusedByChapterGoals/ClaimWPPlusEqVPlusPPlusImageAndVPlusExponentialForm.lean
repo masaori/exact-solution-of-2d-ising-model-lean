@@ -23,7 +23,7 @@
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.PhysicalSymTransferBridge
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonProjectors
-import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimVPlusExponentialForm
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimVPlusExponentialForm
 
 namespace Ising2D
 

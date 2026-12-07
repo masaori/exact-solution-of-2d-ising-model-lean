@@ -1,7 +1,7 @@
 /-
 # Pauli 行列で書いた転送行列による分配関数の表式
 
-対応する人手証明（正本は `structured-latex/content/partition_function_transfer_matrix_representation.ts`）:
+対応する人手証明（参照用ノートは `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`）:
 
 * `transfer_matrix_representation_claim_partition_function_via_pauli_transfer_matrices`
   （ラベル **`partition_function_via_pauli_transfer_matrices`**）

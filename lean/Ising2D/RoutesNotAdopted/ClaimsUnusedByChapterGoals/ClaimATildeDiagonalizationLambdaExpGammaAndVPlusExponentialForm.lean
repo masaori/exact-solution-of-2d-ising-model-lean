@@ -27,7 +27,7 @@
 
 人手の主張は既存の主張を並べるだけなので、必要十分版は置かない。
 -/
-import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimVPlusEqCExpSumCheckNumberOperator
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimVPlusEqCExpSumCheckNumberOperator
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCheckFermiResultsUnconditional
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenATildeDiag
 

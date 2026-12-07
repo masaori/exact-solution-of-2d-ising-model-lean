@@ -1,7 +1,7 @@
 /-
 # `V^{(+)}` の `H_1^{(+)}`, `H_2` による指数表示
 
-対応する人手証明（正本は `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`）:
+対応する人手証明（参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`）:
 
 * `projection_and_jordan_wigner_claim_V_plus_exponential_form`（ラベル **`V_plus_exponential_form`**）
 

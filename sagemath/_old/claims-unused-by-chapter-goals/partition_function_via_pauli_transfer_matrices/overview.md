@@ -2,9 +2,9 @@
 
 ## 対象
 
-**対象ラベル**: `partition_function_via_pauli_transfer_matrices` （structured-latex 側の安定識別子）
+**旧対象ラベル**: `partition_function_via_pauli_transfer_matrices` （structured-latex 側の安定識別子）
 
-- ファイル: `structured-latex/content/partition_function_transfer_matrix_representation.ts`
+- ファイル: `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`
   （ブロック `transfer_matrix_representation_claim_partition_function_via_pauli_transfer_matrices`）
 - 主張: `K_1, K_2 > 0` のとき
   `(Z(K_1,K_2))_ℂ = tr((exp(K_1 Σ_{m=1}^{M_col} σ^z_m σ^z_{m+1}) (2 sinh 2K_2)^{M_col/2} exp(K_2^* Σ_{m=1}^{M_col} σ^x_m))^{N_row})`（`(·)_ℂ` は `inclusion_rr_to_cc`）
@@ -31,7 +31,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/partition_function_via_pauli_transfer_matrices
+cd sagemath/_old/claims-unused-by-chapter-goals/partition_function_via_pauli_transfer_matrices
 sage check_substitution_chain_exact.sage
 ```
 

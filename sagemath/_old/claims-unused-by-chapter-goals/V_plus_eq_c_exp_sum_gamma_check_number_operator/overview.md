@@ -4,7 +4,7 @@
 
 **対象ラベル**: `V_plus_eq_c_exp_sum_gamma_check_number_operator` （structured-latex 側の安定識別子）
 
-- ファイル: `structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts`
+- ファイル: `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`
   （ブロック `diagonalization_and_exponential_form_claim_V_plus_eq_c_exp_check_number_operators`）
 - 主張: ある `c ∈ ℂ^×` について `V^{(+)} = c exp(Σ_{μ ∈ 𝓜̌} γ(θ̃_μ)(ň_μ − ½I))`
 - 範囲: proof の式変形 4 行（`V_plus_eq_c_check_Vprime`、`def_check_Vprime` の `V̌' := exp(X̌)`、
@@ -32,7 +32,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/V_plus_eq_c_exp_sum_gamma_check_number_operator
+cd sagemath/_old/claims-unused-by-chapter-goals/V_plus_eq_c_exp_sum_gamma_check_number_operator
 sage check_substitution_chain.sage
 ```
 

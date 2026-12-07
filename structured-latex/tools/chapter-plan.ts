@@ -35,13 +35,13 @@ export const plannedParts: readonly PlannedPart[] = [
       {
         title: { text: "転送行列による表示" },
         organizationGoalLabel: "chapter_organization_goal_transfer_matrix_representation",
-        goalLabels: ["partition_function_via_pauli_transfer_matrices"],
+        goalLabels: ["partition_function_via_transfer_matrix", "first_transfer_matrix_pauli_form", "second_transfer_matrix_pauli_form"],
         proposalEntryCount: 20,
       },
       {
         title: { tex: String.raw`\varepsilon \text{ の固有値 } +1 \text{ の固有空間への射影と Jordan–Wigner 表示}` },
         organizationGoalLabel: "chapter_organization_goal_projection_and_jordan_wigner",
-        goalLabels: ["symmetrized_transfer_matrix_on_sectors", "epsilon_projector_properties", "V_plus_exponential_form"],
+        goalLabels: ["symmetrized_transfer_matrix_on_sectors", "epsilon_projector_properties", "def_V_plus", "def_V1_plus_square_root", "V2_exponential_representation", "def_indexed_hyperbolic_abbreviations"],
         proposalEntryCount: 27,
       },
     ],
@@ -58,7 +58,7 @@ export const plannedParts: readonly PlannedPart[] = [
       {
         title: { tex: String.raw`A(\tilde\theta_\mu)\text{ の対角化と }V^{(+)}\text{ の指数表示}` },
         organizationGoalLabel: "chapter_organization_goal_diagonalization_and_exponential_form",
-        goalLabels: ["diagonalization_check_P_D", "lambda_eq_exp_gamma_theta_tilde", "def_gamma_theta", "def_check_fermi", "def_check_number_operator", "V_plus_eq_c_exp_sum_gamma_check_number_operator"],
+        goalLabels: ["diagonalization_check_P_D", "lambda_eq_exp_gamma_theta_tilde", "def_gamma_theta", "def_check_fermi", "def_check_number_operator", "V_plus_eq_c_check_Vprime", "def_check_Vprime"],
         proposalEntryCount: 27,
       },
       {

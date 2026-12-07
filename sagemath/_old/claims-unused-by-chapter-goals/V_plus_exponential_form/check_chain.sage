@@ -9,7 +9,7 @@
 #   V_2 は 1 行目では成分定義（<def_transfer_matrix>）から作り、パウリ行列表示とは独立に比べる。
 #   否定コントロール: 4 行目で K_2^* の代わりに K_2 を使った右辺は 0 行目と一致しない。
 # 対象ラベル: V_plus_exponential_form
-# 対象: structured-latex/content/partition_function_projection_and_jordan_wigner.ts
+# 対象: structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts
 #       ブロック projection_and_jordan_wigner_claim_V_plus_exponential_form
 # 帰属: exp((i/2)K_1H_1^{(+)}), exp(iK_2^*H_2) は成分が超越数になり厳密計算できない（ℝ 脱出: 指数評価）。
 #       倍精度複素数 CDF で計算し、相対残差（作用素ノルム）が 1e-9 以下なら一致とみなす。
@@ -17,7 +17,7 @@
 # ---------------------------------------------------------
 import os
 _dir = os.getcwd()   # このディレクトリで実行する（overview.md の「実行方法」）
-__file__ = os.path.join(_dir, "../044_claim_max_eigenvalue/_prelude.sage")
+__file__ = os.path.join(_dir, "../../../check/044_claim_max_eigenvalue/_prelude.sage")
 load(__file__)
 
 TOL = 1e-9

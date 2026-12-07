@@ -6,7 +6,7 @@
 #   3 行目: さらに V_2 を (2 sinh 2K_2)^{M_col/2} exp(K_2^* Σ_m σ^x_m) に置き換えたもの
 #   否定コントロール: 3 行目で K_2^* の代わりに K_2 を使った右辺は Z と一致しない。
 # 対象ラベル: partition_function_via_pauli_transfer_matrices
-# 対象: structured-latex/content/partition_function_transfer_matrix_representation.ts
+# 対象: structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts
 #       ブロック transfer_matrix_representation_claim_partition_function_via_pauli_transfer_matrices
 # 帰属: x_1 := exp(K_1), x_2 := exp(K_2) を 1 より大きい有理数に選ぶ（K_i = log x_i、ここだけが見かけの ℝ 脱出）。
 #       Z と成分の V_1, V_2 は QQ、exp(K_1 λ) = x_1^λ は QQ、
@@ -17,7 +17,7 @@
 import os
 import itertools
 _dir = os.getcwd()   # このディレクトリで実行する（overview.md の「実行方法」）
-load(os.path.join(_dir, "../../_shared/row_configurations.sage"))
+load(os.path.join(_dir, "../../../_shared/row_configurations.sage"))
 
 
 def Z_exact(N_row, M_col, x1, x2):

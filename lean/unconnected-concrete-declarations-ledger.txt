@@ -14,8 +14,6 @@ Ising2D.V1plusHalf_eq_V1pmHalf
 Ising2D.V1pmHalf
 Ising2D.V1pmHalfUnits
 Ising2D.V1pmHalf_sq
-Ising2D.V_plus_eq_c_exp_sum_gamma_check_number_operator
-Ising2D.V_plus_exponential_form
 Ising2D.absGamma2_thetaTilde_sq_pos
 Ising2D.acomm_Y_Y_clifford
 Ising2D.acomm_Z_Z_clifford
@@ -98,7 +96,6 @@ Ising2D.one_dimensional_subspace_is_multiples_of_nonzero_element
 Ising2D.onsager_free_energy_expression_indep_delta
 Ising2D.openChainEnergy_mem_int
 Ising2D.partition_function_sandwich_and_limit_in_N_row
-Ising2D.partition_function_via_pauli_transfer_matrices
 Ising2D.physicalSymTransferC_isUnit
 Ising2D.physicalV1halfC_isUnit
 Ising2D.physicalV1halfC_mul_V2_isUnit

@@ -4,7 +4,7 @@
 
 **対象ラベル**: `V_plus_exponential_form` （structured-latex 側の安定識別子）
 
-- ファイル: `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`
+- ファイル: `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`
   （ブロック `projection_and_jordan_wigner_claim_V_plus_exponential_form`）
 - 主張: `M_col ≥ 2`、`K_1, K_2 > 0` のとき
   `V^{(+)} = exp((i/2)K_1H_1^{(+)}) (2 sinh 2K_2)^{M_col/2} exp(iK_2^*H_2) exp((i/2)K_1H_1^{(+)})`
@@ -30,7 +30,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/V_plus_exponential_form
+cd sagemath/_old/claims-unused-by-chapter-goals/V_plus_exponential_form
 sage check_chain.sage
 ```
 
