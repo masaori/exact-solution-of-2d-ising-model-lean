@@ -18,11 +18,9 @@
 ## 形式化にあたっての読み替え
 
 原文は「集合 `{Z_1, …, Z_M, Y_1, …, Y_M}` が線型独立」と書くが、線型独立性は本来
-**族**（添字づけられた列）の性質である。ここでは添字型を `Fin M ⊕ Fin M` にとった族
-`ZY`（`inl m ↦ Z_m`, `inr m ↦ Y_m`）の線型独立性として述べる（`ZY_linearIndependent`）。
-族としての線型独立は「`2M` 個の元がすべて相異なり、かつ集合として線型独立」を含意するので、
-原文の主張より強い。集合としての形（`LinearIndepOn ℂ id (ZYSet M)`）も系として与える
-（`ZYSet_linearIndepOn`）。
+**族**（添字づけられた列）の性質である。添字型を `Fin M ⊕ Fin M` にとった族
+`ZY`（`inl m ↦ Z_m`, `inr m ↦ Y_m`）について、複素係数の有限和が零なら各係数が零と述べる
+（`ZY_coeffs_eq_zero`）。mathlib の線型独立性の型への読み替えと集合の形は導出のファイルに置く。
 
 ## 証明の方針（原文が省略した部分）
 
@@ -40,7 +38,7 @@
 
 ## 人手証明の Step と 1 対 1 に対応する部分
 
-いまの `ZY_linearIndependent` は上の Clifford 関係による別証明で、人手の Step 1〜6 とは対応しない。
+いまの `ZY_coeffs_eq_zero` は上の Clifford 関係による別証明で、人手の Step 1〜6 とは対応しない。
 人手の Step を 1 対 1 に辿る補題は、次の Step から順に足している。
 人手は多重添字の集合 `𝒫 = {1,2,3,4}^M` を全単射 `π : {1, …, N} → 𝒫` で並べて `F_q`（`q ∈ {1, …, N}`）と書くが、
 Lean は `kronecker_family_of_independent_family_is_independent` と同じく多重添字 `p : Fin M → Fin 4` を添字とする有限和で書く
@@ -150,7 +148,7 @@ variable {R : Type*} [Ring R] {S : Type*} [CommSemiring S] [Algebra S R]
 variable {ι : Type*} [Fintype ι]
 
 /-- 反交換子は左の引数について線型: `[∑ᵢ cᵢ xᵢ, y]₊ = ∑ᵢ cᵢ [xᵢ, y]₊`
-（下の `linearIndependent_of_clifford` だけが使う補助。必要十分版の側の同じ手順は `NecSuf.acomm'_sum_smul_left`）。 -/
+（下の `clifford_coeffs_eq_zero` だけが使う補助。必要十分版の側の同じ手順は `NecSuf.acomm'_sum_smul_left`）。 -/
 theorem acomm_sum_smul_left (c : ι → S) (x : ι → R) (y : R) :
     acomm (∑ i, c i • x i) y = ∑ i, c i • acomm (x i) y := by
   simp only [acomm, Finset.sum_mul, Finset.mul_sum, Algebra.smul_mul_assoc,
@@ -158,17 +156,15 @@ theorem acomm_sum_smul_left (c : ι → S) (x : ι → R) (y : R) :
 
 end AcommSumSmulLeft
 
-/-- Clifford 関係を満たす族は線型独立、という一般補題（原文が省略した論証そのもの）。
+/-- Clifford 関係を満たす族の有限和が零なら各係数が零（原文が省略した論証）。
 
 `∑_a g_a e_a = 0` に `e_b` との反交換子をとると `2 g_b · 1 = 0` が出る。
 `R` が非自明（`1 ≠ 0`）なら `g_b = 0`。 -/
-theorem linearIndependent_of_clifford {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem clifford_coeffs_eq_zero {ι : Type*} [Fintype ι] [DecidableEq ι]
     (e : ι → TensorPow M) (h : ∀ a b, acomm (e a) (e b) =
-      (if a = b then (2 : ℂ) else 0) • (1 : TensorPow M)) :
-    LinearIndependent ℂ e := by
+      (if a = b then (2 : ℂ) else 0) • (1 : TensorPow M))
+    (g : ι → ℂ) (hg : ∑ a, g a • e a = 0) (b : ι) : g b = 0 := by
   classical
-  rw [Fintype.linearIndependent_iff]
-  intro g hg b
   -- `[∑ₐ gₐ eₐ, e_b]₊ = ∑ₐ gₐ [eₐ, e_b]₊ = (g_b · 2) • 1`
   have hsum : acomm (∑ a, g a • e a) (e b) = (g b * 2) • (1 : TensorPow M) := by
     rw [acomm_sum_smul_left, Finset.sum_eq_single_of_mem b (Finset.mem_univ b)]
@@ -184,26 +180,17 @@ theorem linearIndependent_of_clifford {ι : Type*} [Fintype ι] [DecidableEq ι]
     Matrix.zero_apply] at hentry
   exact by linear_combination hentry / 2
 
-/-- **`<Z_m, Y_m は線型独立>` の形式化**（原文は「TODO: 証明略」）。
+/-- **`<Z_m, Y_m は線型独立>` の具体的な係数による形式化**。
 
-族 `(Z_1, …, Z_M, Y_1, …, Y_M)` は ℂ 上線型独立である。 -/
-theorem ZY_linearIndependent (M : ℕ) :
-    LinearIndependent ℂ (ZY : Fin M ⊕ Fin M → TensorPow M) :=
-  linearIndependent_of_clifford ZY acomm_ZY
-
-/-- 族としての線型独立から、`2M` 個の元がすべて相異なることが従う
-（原文が集合 `{Z_1, …, Z_M, Y_1, …, Y_M}` と書いていることの正当化）。 -/
-theorem ZY_injective (M : ℕ) : Function.Injective (ZY : Fin M ⊕ Fin M → TensorPow M) :=
-  (ZY_linearIndependent M).injective
+族 `(Z_1, …, Z_M, Y_1, …, Y_M)` の複素係数の有限和が零なら、各係数は零になる。 -/
+theorem ZY_coeffs_eq_zero (M : ℕ) (g : Fin M ⊕ Fin M → ℂ)
+    (hg : ∑ a, g a • (ZY a : TensorPow M) = 0) (b : Fin M ⊕ Fin M) :
+    g b = 0 :=
+  clifford_coeffs_eq_zero ZY acomm_ZY g hg b
 
 theorem ZYSet_eq_range (M : ℕ) : ZYSet M = Set.range (ZY : Fin M ⊕ Fin M → TensorPow M) := by
   ext v
   simp [ZYSet, Set.mem_range, Sum.exists, or_comm]
-
-/-- 原文の字面どおり、**集合** `S = {Z_1, …, Z_M, Y_1, …, Y_M}` が線型独立であること。 -/
-theorem ZYSet_linearIndepOn (M : ℕ) : LinearIndepOn ℂ id (ZYSet M) := by
-  rw [ZYSet_eq_range]
-  exact (ZY_linearIndependent M).linearIndepOn_id
 
 /-! ## 人手 Step 1: `I, σ^x, σ^y, σ^z` は線型独立
 

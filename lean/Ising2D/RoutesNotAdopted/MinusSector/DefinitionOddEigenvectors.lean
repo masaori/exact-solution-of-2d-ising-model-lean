@@ -12,7 +12,7 @@
 ノートの記述と同じく、抽象線型写像を経由せず、具体的な複素行列 `epsilon M` の
 数ベクトルへの作用だけで定義する。続いて参照用ノートのラベル
 `odd_eigenspace_is_complex_subspace` の零・和・複素スカラー倍に関する三つの計算を
-同じ順で形式化し、その集合を台集合とする複素部分加群を構成する。
+同じ順で形式化する。その集合を台集合とする複素部分加群は導出のファイルで構成する。
 必要十分版 `NecSuf/NegatedVectorsSubmodule.lean` の特殊化であることは
 `DefinitionOddEigenvectorsFromNecSuf.lean` が述べ、本ファイルはそれを import しない。
 -/
@@ -90,13 +90,5 @@ theorem smul_mem_oddEigenvectors (M : ℕ) (hM : 1 ≤ M)
       rfl
     _ = -(a * f r) := mul_neg a (f r)
     _ = (-(a • f)) r := rfl
-
-/-- **参照用ノートの `odd_eigenspace_is_complex_subspace`**:
-`oddEigenvectors M hM` を台集合とする `ℂ`-部分加群。 -/
-def oddEigenspace (M : ℕ) (hM : 1 ≤ M) : Submodule ℂ (Conf M → ℂ) where
-  carrier := oddEigenvectors M hM
-  zero_mem' := zero_mem_oddEigenvectors M hM
-  add_mem' := add_mem_oddEigenvectors M hM
-  smul_mem' := smul_mem_oddEigenvectors M hM
 
 end Ising2D

@@ -3520,11 +3520,8 @@ targets=(
   Ising2D.NecSuf.isInternal_range_matrix_proj
   Ising2D.NecSuf.exists_eigenBasis_of_matrix_proj
   Ising2D.NecSuf.exists_conj_diagonal_of_matrix_proj
-  Ising2D.CheckFermiSetup.isInternal_range_Qproj
   Ising2D.CheckFermiSetup.isInternal_range_Qproj_of_necSuf
-  Ising2D.CheckFermiSetup.iSup_range_Qproj_eq_top
   Ising2D.CheckFermiSetup.iSup_range_Qproj_eq_top_of_necSuf
-  Ising2D.CheckFermiSetup.iSupIndep_range_Qproj
   Ising2D.CheckFermiSetup.iSupIndep_range_Qproj_of_necSuf
   Ising2D.CheckFermiSetup.exists_eigenBasis_Vprime
   Ising2D.CheckFermiSetup.exists_conj_diagonal_Vprime
@@ -3773,6 +3770,8 @@ targets=(
   Ising2D.rayleighSup_mem_rayleighSet
   # --- 本文から参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した、どの章のゴールの主張からも使われない主張の形式化の記録（RoutesNotAdopted/ClaimsUnusedByChapterGoals/。必要十分版は NecSuf/InvolutionEigenvalue.lean・NecSuf/CliffordIndependence.lean）---
   Ising2D.acomm_ZY
+  Ising2D.clifford_coeffs_eq_zero
+  Ising2D.ZY_coeffs_eq_zero
   Ising2D.linearIndependent_of_clifford
   Ising2D.ZY_linearIndependent
   Ising2D.ZY_injective

@@ -54,7 +54,8 @@ theorem exists_eigenBasis_VPlus_of_joint_eigenspaces {r : ℕ} (F : CheckFermiSe
     fun T => FiniteDimensional.basisSingleton Unit (hfin T) (w T) (hw0 T)
   refine ⟨?_, fun T => ?_⟩
   · -- (5) の直和から、それらを合わせた `ℂ^{2^{M_col}}` の基底
-    refine ⟨(F.isInternal_range_Qproj.collectedBasis bT).reindex (Equiv.sigmaPUnit _), fun T => ?_⟩
+    refine ⟨((NecSuf.isInternal_range_matrix_proj
+      (fun _ _ h => F.Qproj_mul_Qproj_of_ne h) F.sum_Qproj).collectedBasis bT).reindex (Equiv.sigmaPUnit _), fun T => ?_⟩
     simp [Basis.reindex_apply, Equiv.sigmaPUnit, DirectSum.IsInternal.collectedBasis_coe, bT, w]
   · -- 段落の後の鎖: `y = Q̌_ε x` と書いて `VPlus_mulVec_of_mem_range`
     obtain ⟨x, hx⟩ := hvmem T
@@ -66,7 +67,7 @@ variable {M : ℕ} (F : CheckFermiSetup M)
 
 /-! ## 原文 (5) の `DirectSum.IsInternal` 形 -/
 
-/-- **原文 `check_joint_eigenspace_decomposition` (5)** を必要十分版 `NecSuf.isInternal_range_matrix_proj` の特殊化として得る（具体版は `isInternal_range_Qproj`）:
+/-- **原文 `check_joint_eigenspace_decomposition` (5)** を必要十分版 `NecSuf.isInternal_range_matrix_proj` の特殊化として得る（具体版は `sum_Qproj_mulVec` と `eq_zero_of_sum_eq_zero`）:
 `ℂ^{2^M} = ⊕_ε im Q̌_ε`（`Submodule` の族としての内部直和）。 -/
 theorem isInternal_range_Qproj_of_necSuf :
     DirectSum.IsInternal fun T : Finset (CheckIdx M) =>

@@ -15,6 +15,13 @@ import Ising2D.NecSuf.NegatedVectorsSubmodule
 
 namespace Ising2D
 
+/-- 零・和・複素スカラー倍についての成分計算から得る部分加群。 -/
+def oddEigenspace (M : ℕ) (hM : 1 ≤ M) : Submodule ℂ (Conf M → ℂ) where
+  carrier := oddEigenvectors M hM
+  zero_mem' := zero_mem_oddEigenvectors M hM
+  add_mem' := add_mem_oddEigenvectors M hM
+  smul_mem' := smul_mem_oddEigenvectors M hM
+
 /-- 具体版 `oddEigenspace` は必要十分版 `NecSuf.negatedSubmodule` を `R = ℂ`、`ι = Conf M`、
 `A = epsilon M` とした特殊化である（台集合がどちらも `{f | epsilon M *ᵥ f = -f}` で、定義から一致する）。 -/
 theorem oddEigenspace_eq_negatedSubmodule (M : ℕ) (hM : 1 ≤ M) :

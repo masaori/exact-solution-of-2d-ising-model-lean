@@ -10,7 +10,7 @@
 
 | | 定理 | 何を仮定しているか |
 | --- | --- | --- |
-| **具体版** | `Ising2D.ZY_linearIndependent`（`ClaimZYLinearlyIndependent.lean`） | `TensorPow M`（`2^M × 2^M` の複素行列）の `Z_m, Y_m` |
+| **具体版** | `Ising2D.ZY_coeffs_eq_zero`（`ClaimZYLinearlyIndependent.lean`） | `TensorPow M`（`2^M × 2^M` の複素行列）の `Z_m, Y_m` |
 | **必要十分版** | `NecSuf.linearIndependent_of_clifford_necSuf`（`NecSuf/CliffordIndependence.lean`） | 任意の可換環 `S` 上の任意の環 `A` の族が Clifford 関係を満たすこと＋スカラーの忠実性＋`2` の非零因子性 |
 
 本ファイルは、**具体版が必要十分版の特殊化にすぎないこと**を実際の導出として書く
@@ -36,6 +36,29 @@ theorem pauliFamily_linearIndependent : LinearIndependent ℂ pauliFamily := by
   exact pauliFamily_sum_eq_zero_coeffs
 
 variable {M : ℕ}
+
+/-- 係数の零性を表す具体版を線型独立性の型へ読み替える。 -/
+theorem linearIndependent_of_clifford {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (e : ι → TensorPow M) (h : ∀ a b, acomm (e a) (e b) =
+      (if a = b then (2 : ℂ) else 0) • (1 : TensorPow M)) :
+    LinearIndependent ℂ e := by
+  rw [Fintype.linearIndependent_iff]
+  exact clifford_coeffs_eq_zero e h
+
+/-- 複素係数の和が零なら係数が零という具体版を、mathlib の線型独立性の型へ読み替える。 -/
+theorem ZY_linearIndependent (M : ℕ) :
+    LinearIndependent ℂ (ZY : Fin M ⊕ Fin M → TensorPow M) := by
+  rw [Fintype.linearIndependent_iff]
+  exact ZY_coeffs_eq_zero M
+
+/-- 族の線型独立性から添字の単射性を得る。 -/
+theorem ZY_injective (M : ℕ) : Function.Injective (ZY : Fin M ⊕ Fin M → TensorPow M) :=
+  (ZY_linearIndependent M).injective
+
+/-- 族の線型独立性を、その値の集合について述べた形にする。 -/
+theorem ZYSet_linearIndepOn (M : ℕ) : LinearIndepOn ℂ id (ZYSet M) := by
+  rw [ZYSet_eq_range]
+  exact (ZY_linearIndependent M).linearIndepOn_id
 
 /-- `TensorPow M` ではスカラーが忠実に入る: `s I = 0` なら `s = 0`。
 （必要十分版の仮定 `hfaithful` を複素行列について埋める部分。） -/
