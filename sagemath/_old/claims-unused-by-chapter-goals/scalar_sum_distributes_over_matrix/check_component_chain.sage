@@ -2,7 +2,7 @@
 # 証明の (i,j) 成分の四行の鎖の五つの項を、各行に書かれた式どおりに組み、隣り合う項が等しいことを確かめる。
 # あわせて主張 (a + b)A = aA + bA を、Sage のスカラー倍と和（独立な経路）で組んだ右辺と行列全体で比べる。
 # 帰属: QQ 上の多項式環（a, b と A の成分は不定元）。不定元で成り立つ等号は、任意の複素数を代入しても成り立つ。
-load("../../_shared/matrix_operations_by_definition.sage")
+load("../../../_shared/matrix_operations_by_definition.sage")
 
 count = 0
 for m in [1, 2, 3]:

@@ -3,7 +3,7 @@
 # 有限和は def_finite_sum_of_matrices（行列）・def_finite_sum_of_complex_numbers（複素数）のとおり左から順に足して組む。
 # あわせて主張 Σ(X_j + Y_j) = ΣX_j + ΣY_j を、Sage の sum と行列の和（独立な経路）で組んだ右辺と行列全体で比べる。
 # 帰属: QQ 上の多項式環（X_j, Y_j の成分は不定元）。不定元で成り立つ等号は、任意の複素数を代入しても成り立つ。
-load("../../_shared/matrix_operations_by_definition.sage")
+load("../../../_shared/matrix_operations_by_definition.sage")
 
 
 def fsum(zs):

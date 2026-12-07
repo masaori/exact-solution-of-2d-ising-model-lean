@@ -3,7 +3,7 @@
 # 帰属: a, b を QQ[a, b] の不定元に置く。本文の実数の exp は 1 行 1 列の行列の exp の成分であり極限なので、
 # 形式冪級数として全次数 D 以下で比べる（exp([z]) の D 次の切り捨ては部分和 S_D([z]) の D 次の切り捨てに等しい）。
 # 部分和は本文の定め方（冪を右から 1 つずつ掛ける）で作る（共通の準備 one_by_one_matrix.sage）。
-load("../../_shared/one_by_one_matrix.sage")
+load("../../../_shared/one_by_one_matrix.sage")
 
 D = 14
 R = PolynomialRing(QQ, 'a,b')

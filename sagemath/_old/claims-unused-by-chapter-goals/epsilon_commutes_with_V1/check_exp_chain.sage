@@ -1,5 +1,5 @@
 # 対象ラベル: epsilon_commutes_with_V1
-load("../../_shared/row_configurations.sage")   # V1_by_components・V2_by_components（def_transfer_matrix の成分の式）
+load("../../../_shared/row_configurations.sage")   # V1_by_components・V2_by_components（def_transfer_matrix の成分の式）
 
 # 鎖 εV_1 = ε exp(K_1 D) = exp(K_1 D)ε = V_1ε を、K_1 ∈ {1/4, 1/2, 1}、M_col = 1..3 で、exp を本文の部分和と尾の上界の
 # ボール（Sage の ComplexBallField の exp とも重なることを確かめる）で囲んで確かめる（ℝ への脱出: exp）。

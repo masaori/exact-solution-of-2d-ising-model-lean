@@ -3,7 +3,7 @@
 # 帰属: a, b ∈ QQ の点。exp の値は QQ に収まらないので R へ脱出する（RealBallField(512)）。
 # ボールは本文の exp から作る（共通の準備 one_by_one_matrix.sage の body_real_exp_ball。Arb の exp は使わない）。
 # 半径が相対 2^{-150} 未満であることも確かめ、重なりの検査が値を十分に絞っていることを示す。
-load("../../_shared/one_by_one_matrix.sage")
+load("../../../_shared/one_by_one_matrix.sage")
 
 def cosh_ball(x): return (body_real_exp_ball(x) + body_real_exp_ball(-x)) / 2
 def sinh_ball(x): return (body_real_exp_ball(x) - body_real_exp_ball(-x)) / 2
