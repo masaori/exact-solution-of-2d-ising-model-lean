@@ -45,7 +45,7 @@
   具体版（`ClaimAddAndSubtractZeroMatrix.lean`）は添字が `Fin m` の行列についてのもので、`TensorPow M` の添字 `Conf M` に当てはまらない。
   加えて有限和の添字の付け方が本文でまだ定まっていない（状態台帳の「有限和の添字の付け方」の件）ので、`Finset.sum_eq_single` にまとめたままにしてある。
 * Step 3 の添字の付け替え `l = j - 1` と Step 4 の `l = j + 1` は、人手の `j_ℤ` に当たる像 `finIndexToZZ M j` のまま、位相の添字を
-  `finIndexToZZ M j - 1_ℤ`・`finIndexToZZ M j + 1_ℤ` と書き、`checkPhase_add_left`（`theorem_exp_product`）と同じ行で行う（像の定義を開かない）。
+  `finIndexToZZ M j - 1_ℤ`・`finIndexToZZ M j + 1_ℤ` と書き、`checkPhase_add_left`（`theorem_exp_product` の `n = 1`、`K = ℂ`）と同じ行で行う（像の定義を開かない）。
 * 人手の項を分ける準備（`hsumM`・`hsum0`・`hsumLast`・`hsumFirst`）は、人手の位相の添字 `l ∈ {1,…,M}` を像 `finIndexToZZ (n+1) k`、
   `l ∈ {0,…,M-1}` を `finIndexToZZ (n+1) k - 1_ℤ`、分けた残りの `l ∈ {1,…,M-1}` を像 `finIndexToZZ n i` で書く
   （`l = j + 1` の形は像に `1_ℤ` を足す）。`Fin (n+1)` の和を `Fin n` の和と端の元に分ける `Fin.sum_univ_castSucc`・`Fin.sum_univ_succ` の後に、

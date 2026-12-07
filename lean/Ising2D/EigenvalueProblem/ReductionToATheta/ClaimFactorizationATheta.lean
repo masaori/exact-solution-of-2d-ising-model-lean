@@ -64,8 +64,8 @@ Lean 側の `factorization_of_A_theta_general` は `K_2^*` を任意の実数と
 | `a^2 + b^2e_-e_-` の 7 行 | `factorization_aux_minus`（同上） |
 | `C` の 3 行 | `factorization_prep_C_eq_S_mul_c2`（1 行目 `C = (c_2^*)_ℂ` は定義の展開なので、`c_2^*` を `cosh 2K_2^*` のまま置く）。2 行目の `duality_c2_star_eq_s2_star_c2` を仮定 `hdual` に替えた形が `factorization_prep_C_eq_S_mul_c2_of_dual` で、主張の組み立てはこちらを使う（人手 2 行目の双対関係の引用は、`factorization_of_A_theta_general_of_coupling` が `hdual` を `duality_c2_star_eq_s2_star_c2` で埋めるところで起きる） |
 
-`scalar_exp_product`・`scalar_exp_zero`（`K = ℂ`）は、`def_scalar_exp` の具体版が Lean に無いので mathlib の
-`Complex.exp_add`・`Complex.exp_zero` で表す（`ClaimAnticommutatorCheckZY.lean` と同じ扱い）。
+`scalar_exp_product`・`scalar_exp_zero`（`K = ℂ`）は、具体版 `complex_scalar_exp_product`・`complex_scalar_exp_zero`
+（`ClaimScalarExpProductAndZero.lean`）で引く。
 `euler_formula_cos_sin` の第 1・2 式は、主張の読み（`-iθ` は `-(iθ)`、分母の `2` は `2_ℂ`）のまま
 `euler_cos_real_inclusion`・`euler_sin_real_inclusion`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimEulerFormulaCosSin.lean`）で引く。
 人手は `e_- := exp((-i)(θ)_ℂ)` と置くので、準備の 5〜7 本目は人手どおり `negative_i_times_complex_is_negation_of_i_times`
@@ -102,6 +102,7 @@ Step 4・5 の ℂ の元とした版も `S` のまま述べ、人手の 9 行�
 具体的な数の計算で、主張に固有の構造は実数の像の演算・双曲線関数の公式・複素数の指数法則と Euler の表示だけなので、必要十分版は置かない。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAntiperiodicExpSum
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimDualityC2StarEqS2StarC2
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionB1B2
@@ -182,16 +183,15 @@ theorem factorization_prep_sq_sub_sq (K1 : ℝ) :
 
 /-- **人手 `factorization_of_A_theta_general` の準備の 4 本目**:
 `e_+ e_- = 1_ℂ`（`e_+ := exp(i(θ)_ℂ)`、`e_- := exp((-i)(θ)_ℂ)`）。人手の 3 行と calc の 3 段が 1 対 1 である。
-`scalar_exp_product`・`scalar_exp_zero`（`K = ℂ`）は、`def_scalar_exp` の具体版が Lean に無いので mathlib の
-`Complex.exp_add`・`Complex.exp_zero` で表す。 -/
+`scalar_exp_product`・`scalar_exp_zero`（`K = ℂ`）は、具体版 `complex_scalar_exp_product`・`complex_scalar_exp_zero` で引く。 -/
 theorem factorization_prep_exp_mul_exp_neg (θ : ℝ) :
     Complex.exp (Complex.I * (θ : ℂ)) * Complex.exp ((-Complex.I) * (θ : ℂ)) = 1 :=
   calc Complex.exp (Complex.I * (θ : ℂ)) * Complex.exp ((-Complex.I) * (θ : ℂ))
       = Complex.exp (Complex.I * (θ : ℂ) + (-Complex.I) * (θ : ℂ)) :=
-        (Complex.exp_add _ _).symm                                 -- `e_±` の定義と `scalar_exp_product`（`K = ℂ`）
+        complex_scalar_exp_product _ _                             -- `e_±` の定義と `scalar_exp_product`（`K = ℂ`）
     _ = Complex.exp 0 := by
         rw [← add_mul, add_neg_cancel, zero_mul]                   -- ℂ の分配律と `i + (-i) = 0_ℂ`（と `0_ℂ(θ)_ℂ = 0_ℂ`）
-    _ = 1 := Complex.exp_zero                                      -- `scalar_exp_zero`（`K = ℂ`）
+    _ = 1 := complex_scalar_exp_zero                              -- `scalar_exp_zero`（`K = ℂ`）
 
 /-- **人手 `factorization_of_A_theta_general` の準備の 5 本目**:
 `e_+ + e_- = (2)_ℂ (cos θ)_ℂ`。人手の 4 行と calc の 4 段が対応する: 人手の 1・3・4 行目と

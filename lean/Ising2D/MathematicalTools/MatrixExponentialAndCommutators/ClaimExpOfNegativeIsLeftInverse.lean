@@ -24,15 +24,16 @@
 - 人手の `(-1, 0) + (1, 0) = (-1+1, 0+0)`（`definition_of_cc` の和）は、mathlib の `ℂ` の和の定義と同じ式なので `rfl`、
   `(-1_ℂ) = (-1, 0)`・`(0,0) = 0_ℂ`（`inclusion_rr_to_cc`）は構造体の欄ごとの等号（`Complex.ext`）、
   `ℝ` の四則 `-1+1 = 0`・`0+0 = 0` も欄ごとの等号で出す。
-- 指数の鎖の 1 行目 `theorem_exp_product`（`K = ℂ`）と 3 行目 `theorem_exp_zero` は Lean の具体版が無く、
-  mathlib の `Matrix.exp_add_of_commute`・`NormedSpace.exp_zero` を引く（`theorem_exp_product` の仮定 `AB = BA` には
-  準備の `neg_matrix_mul_self_comm` をそのまま渡す）。
+- 指数の鎖の 1 行目 `theorem_exp_product`（`K = ℂ`）はその具体版 `matrix_exp_product` を引く（仮定 `AB = BA` には
+  準備の `neg_matrix_mul_self_comm` をそのまま渡す）。3 行目 `theorem_exp_zero` はその具体版 `matrix_exp_zero` を引く。
 - 人手の `n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、主張はそのまま成り立つ）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 namespace Ising2D
@@ -93,9 +94,9 @@ theorem matrixExp_neg_mul_matrixExp {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) :
     NormedSpace.exp (-A) * NormedSpace.exp A = 1 :=
   calc NormedSpace.exp (-A) * NormedSpace.exp A
       = NormedSpace.exp ((-A) + A) :=                                          -- `theorem_exp_product`（`K = ℂ`）と準備の `(-A)A = A(-A)`
-        (Matrix.exp_add_of_commute (-A) A (neg_matrix_mul_self_comm A)).symm
+        matrix_exp_product (-A) A (neg_matrix_mul_self_comm A)
     _ = NormedSpace.exp (0 : Matrix (Fin n) (Fin n) ℂ) := by                   -- 準備の `(-A)+A = O`
         rw [neg_matrix_add_self]
-    _ = 1 := NormedSpace.exp_zero                                              -- `theorem_exp_zero`
+    _ = 1 := matrix_exp_zero                                                   -- `theorem_exp_zero`
 
 end Ising2D

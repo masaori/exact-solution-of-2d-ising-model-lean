@@ -34,8 +34,8 @@ Lean の主張は `K_2 > 0` を仮定しない。
 Step 2 の最初の鎖と最後の鎖の根拠は、`V1_plus_exponential_representation` が同名の定理、
 `mat_mult_distributes_over_sum_in_right_factor` が `mul_add_matrix_tensorPow`、`identity_matrix_is_right_unit_of_mat_mult` が
 `mul_identity_matrix_tensorPow`（どちらも `TensorPow M` での系）、`epsilon_square_and_eigenvalues` の `ε^2 = I` が `epsilon_sq`（積の形 `εε = I`）、
-`theorem_exp_product` は Lean の具体版が無いので既存の慣行どおり mathlib の `Matrix.exp_add_of_commute`、
-`commuting_matrix_commutes_with_exp` は同名の具体版（`ClaimCommutingMatrixCommutesWithExp.lean`）である。
+`theorem_exp_product` がその具体版 `matrix_exp_product`、`commuting_matrix_commutes_with_exp` は同名の具体版
+（`ClaimCommutingMatrixCommutesWithExp.lean`）である。
 
 Step 2 の真ん中の鎖は、人手どおり `exponential_series_of_even_odd_power_terms`（具体版は
 `EigenvalueProblem/ReductionToATheta/ClaimExponentialSeriesOfEvenOddPowerTerms.lean`）を当てる。その具体版は人手の `Mat(d,ℂ)` を
@@ -64,6 +64,7 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.SeriesSumUnderReindexToFin
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimCommutingMatrixCommutesWithExp
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 
 namespace Ising2D
 
@@ -163,8 +164,7 @@ theorem epsilon_mul_smul_openChainD0 (hM : 2 ≤ M) (κ : ℂ) :
 /-- **人手 `trace_of_epsilon_V_plus` Step 2 の最初の鎖**: `V_1^{(+)} = exp(κD_0)exp(κ(εG))`。
 
 人手の 3 行と calc の 3 段が 1 対 1 である。`κ := (K_1)_ℂ` は Lean では任意の `K1 : ℂ`
-（鎖は `κ` が実数の像であることを使わない）。3 段目の `theorem_exp_product` は Lean の具体版が無く、
-ほかのファイルと同じく mathlib の `Matrix.exp_add_of_commute` を引く（`DefinitionV1PlusSquareRoot.lean` と同じ扱い）。 -/
+（鎖は `κ` が実数の像であることを使わない）。3 段目の `theorem_exp_product` はその具体版 `matrix_exp_product` を引く。 -/
 theorem V1plus_eq_exp_openChainD0_mul_exp (hM : 2 ≤ M) (K1 : ℂ) :
     V1plus M K1
       = matExp (K1 • openChainD0 M) * matExp (K1 • (epsilon M * boundaryG M (by omega))) :=
@@ -174,8 +174,8 @@ theorem V1plus_eq_exp_openChainD0_mul_exp (hM : 2 ≤ M) (K1 : ℂ) :
     _ = matExp (K1 • openChainD0 M + K1 • (epsilon M * boundaryG M (by omega))) := by
         rw [I_mul_smul_H1plus hM]                         -- (P1)
     _ = matExp (K1 • openChainD0 M) * matExp (K1 • (epsilon M * boundaryG M (by omega))) :=
-        Matrix.exp_add_of_commute _ _
-          (smul_epsilon_mul_boundaryG_mul_smul_openChainD0 hM K1).symm
+        (matrix_exp_product (K1 • openChainD0 M) (K1 • (epsilon M * boundaryG M (by omega)))
+          (smul_epsilon_mul_boundaryG_mul_smul_openChainD0 hM K1).symm).symm
                                                           -- `theorem_exp_product` を `A = κD_0`, `B = κ(εG)` に。可換性は (P2)
 
 /-- 人手の準備 (P3) の奇数冪の 3 行 `(εG)^{2j+1} = (εG)^{2j}(εG) = I(εG) = εG`（帰納法の仮定 `(εG)^{2j} = I` から）。

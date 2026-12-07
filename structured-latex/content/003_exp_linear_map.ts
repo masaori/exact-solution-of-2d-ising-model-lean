@@ -1566,6 +1566,7 @@ A\exp(B)
     origin: { path: "_old/typst/parts/003_線型写像のexp/002_theorem_可換行列のexpの積公式.typ", ordinal: 3 },
     title: { text: "可換行列の exp 積公式" },
     labels: ["theorem_exp_product"],
+    lean: ["Ising2D.matrix_exp_product", "Ising2D.real_exp_add_of_exp_product", "Ising2D.complex_exp_add_of_exp_product"],
     statement: [
       paragraph(["行列積は ", ref("mat_mult"), "、成分の演算は ", ref("complex_numbers_form_a_field"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), "、非負平方根は ", ref("definition_of_sqrt_r_positive"), " による。二項係数とPascalの関係式は ", ref("ad_binomial"), " の定義と証明の準備で述べたものを使う。"]),
       paragraph([
@@ -1996,6 +1997,7 @@ S_NT_N
     origin: { path: "_old/typst/parts/003_線型写像のexp/003_theorem_零行列のexpはI.typ", ordinal: 4 },
     title: { tex: String.raw`\exp(O) = I` },
     labels: ["theorem_exp_zero"],
+    lean: ["Ising2D.matrix_exp_zero", "Ising2D.zero_matrix_pow_succ", "Ising2D.summable_inv_factorial_succ"],
     statement: [
       paragraph(["行列指数は ", ref("def_exp"), "、成分積は ", ref("mat_mult"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), " による。実数級数の収束は ", ref("real_exp_series_converges"), " を引数1に適用する。"]),
       paragraph([math(String.raw`d \in \mathbb{Z}_{\ge 1}`), " とし、", math(String.raw`O,I \in \mathrm{Mat}(d,\mathbb{C})`), " とする。"]),
@@ -2060,6 +2062,7 @@ O^k
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 5 },
     title: { text: "数を成分とする 1 行 1 列の行列" },
     labels: ["def_one_by_one_matrix"],
+    lean: ["Ising2D.oneByOneReal", "Ising2D.oneByOneComplex"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),
@@ -2225,6 +2228,7 @@ a
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 6 },
     title: { text: "実数と複素数の exp" },
     labels: ["def_scalar_exp"],
+    lean: ["Ising2D.real_exp_eq_oneByOne_exp_entry", "Ising2D.complex_exp_eq_oneByOne_exp_entry"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),
@@ -2409,6 +2413,7 @@ a
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 8 },
     title: { tex: String.raw`\exp(x)\exp(y) = \exp(x+y)` },
     labels: ["scalar_exp_product"],
+    lean: ["Ising2D.real_scalar_exp_product", "Ising2D.complex_scalar_exp_product"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),
@@ -2499,6 +2504,7 @@ a
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 9 },
     title: { tex: String.raw`\exp(0) = 1` },
     labels: ["scalar_exp_zero"],
+    lean: ["Ising2D.real_scalar_exp_zero", "Ising2D.complex_scalar_exp_zero"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),

@@ -11,7 +11,7 @@
 
 | 人手 | Lean |
 | --- | --- |
-| 冒頭の `I^* = I`（`identity_matrix_is_positive_definite` のエルミート性の成分の 5 行: `def_hermitian_positive_definite` → `def_identity_matrix` → `\overline{δ_{lk}} = δ_{lk}` → `δ_{lk} = δ_{kl}` → `def_identity_matrix`） | `identity_conjTranspose_tensorPow` の `calc` の 5 段（3 段目は `star_identity_entry_tensorPow`） |
+| 冒頭の `I^* = I`（`identity_matrix_is_positive_definite` より `I` は正定値なのでエルミート） | `identity_matrix_is_positive_definite_tensorPow` の第 1 成分（`ClaimIdentityMatrixIsPositiveDefinite.lean`） |
 | 準備 `SS^m = S^mS` の `m = 0` の 4 行と `m → m+1` の 4 行 | `tensorPow_mul_pow_comm`（`ClaimExpOfSymmetricIsSymmetric.lean`、同じ 8 行） |
 | 準備 `(S^m)^* = S^m` の `m = 0` の 3 行と `m → m+1` の 6 行（`star_preserves_norm_and_limits` (1) の第 1 式） | `tensorPow_pow_conjTranspose_of_conjTranspose_eq` の 2 つの `calc` |
 | 部分和 `E_N := Σ_{m=0}^{N}(1/m!)S^m` と成分の式 `(E_N)_{kl} = Σ_{m=0}^{N}(1/m!)_ℂ(S^m)_{kl}` | `expPartialSum`、`expPartialSum_apply`（`ClaimExpOfSymmetricIsSymmetric.lean`） |
@@ -23,13 +23,10 @@
   `star_preserves_norm_and_limits` (1) の第 1 式は `TensorPow M` の具体版 `conjTranspose_mul_tensorPow`
   （`ClaimTensorPowStarOfProductAndLinearCombination.lean`）を、(3) は `TensorPow M` の具体版
   `conjTranspose_tendsto_tensorPow`（`ClaimTensorPowStarPreservesNormAndLimits.lean`）を引く。
-* 冒頭の `I^* = I` は、人手が `identity_matrix_is_positive_definite` のエルミート性の段を引いている。その主張の Lean の具体版は無いので、
-  そのエルミート性の段の成分の 5 行を `TensorPow M` について `identity_conjTranspose_tensorPow` に置いた。
-  人手の `δ_{ij}` は `def_identity_matrix` の成分 `if i = j then 1 else 0`（mathlib の `Matrix.one_apply`）で書く
-  （添字が `Fin n` の `kroneckerDelta` は `Conf M` に当てはまらない）。
-  3 段目の「`δ_{lk}` は `1_ℂ` か `0_ℂ` なので `\overline{δ_{lk}} = δ_{lk}`（`complex_conjugate_of_real_inclusion`）」は、
-  `ClaimTraceOfPositiveDefiniteIsPositive.lean` の `star_kroneckerDelta` と同じ場合分けで `star_identity_entry_tensorPow` に置いた。
-  `identity_matrix_is_positive_definite` の具体版を置いたら、この 2 つはそちらへ移して引く形にできる。
+* 冒頭の `I^* = I` は、人手が `identity_matrix_is_positive_definite`（`I` は正定値なのでエルミート）を引いているので、その `TensorPow M` の
+  具体版 `identity_matrix_is_positive_definite_tensorPow`（`ClaimIdentityMatrixIsPositiveDefinite.lean`）の第 1 成分を引く。
+* このファイルの `identity_conjTranspose_tensorPow`（`I^* = I` の成分の 5 段）と `star_identity_entry_tensorPow` は、
+  `check_number_operator_is_hermitian` の `Z_j^*` の鎖の空の積 `I`（`ClaimPositiveDefinite.lean` の `xString_conjTranspose`）などが使う。
 * `def_matrix_power` の冪 `A^0 := I`・`A^{m+1} := A^mA` は、`TensorPow M` での一致の補題 `tensorPow_pow_zero_and_succ`
   （`DefinitionMatrixOperationsOverMultiIndices.lean`）の二つの式で引く。
 * 部分和の係数 `(1/m!)_ℂ` は Lean では `((m! : ℂ))⁻¹` と書いてある（`expPartialSum`）。8 行のうち 5 行目の
@@ -45,6 +42,7 @@
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifferenceStarForm
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimExpOfSymmetricIsSymmetric
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimIdentityMatrixIsPositiveDefinite
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowStarPreservesNormAndLimits
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowStarOfProductAndLinearCombination
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
@@ -92,7 +90,7 @@ theorem tensorPow_pow_conjTranspose_of_conjTranspose_eq (S : TensorPow M) (hS : 
   induction m with
   | zero =>
     calc (S ^ 0)ᴴ = (1 : TensorPow M)ᴴ := by rw [(tensorPow_pow_zero_and_succ S).1] -- `def_matrix_power` の `A^0 := I`
-      _ = 1 := identity_conjTranspose_tensorPow                                  -- `I^* = I`
+      _ = 1 := identity_matrix_is_positive_definite_tensorPow.1                 -- `I^* = I`（`identity_matrix_is_positive_definite` より `I` はエルミート）
       _ = S ^ 0 := (tensorPow_pow_zero_and_succ S).1.symm                        -- `def_matrix_power` の `A^0 := I`
   | succ m ih =>
     calc (S ^ (m + 1))ᴴ = (S ^ m * S)ᴴ := by rw [(tensorPow_pow_zero_and_succ S).2 m] -- `def_matrix_power` の `A^{m+1} := A^mA`

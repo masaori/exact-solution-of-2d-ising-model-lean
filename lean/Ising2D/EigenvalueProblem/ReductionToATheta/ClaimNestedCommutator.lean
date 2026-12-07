@@ -39,6 +39,7 @@
 （`EigenvalueProblem/ReductionToATheta/ClaimAntiperiodicExpSum.lean`）。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpConjugation
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimCommutatorHCheckZY
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
@@ -75,14 +76,14 @@ theorem checkPhase_mul_neg_chain (hM : M ≠ 0) (μ : ℤ) :
         congr 2 <;> push_cast <;> ring
     -- 人手 1 行目: `scalar_exp_product` を `K = ℂ` で
     _ = Complex.exp ((-Complex.I) * (thetaTilde M μ : ℂ) + Complex.I * (thetaTilde M μ : ℂ)) :=
-        (Complex.exp_add _ _).symm
+        complex_scalar_exp_product _ _
     -- 人手 2 行目: `negative_i_times_complex_is_negation_of_i_times`（`z → (θ~)_ℂ`）
     _ = Complex.exp (-(Complex.I * (thetaTilde M μ : ℂ)) + Complex.I * (thetaTilde M μ : ℂ)) := by
         rw [neg_I_mul_eq_neg_of_I_mul]
     -- 人手 3 行目: `negation_plus_self_is_zero_in_cc`（`x → i(θ~)_ℂ`）
     _ = Complex.exp 0 := by rw [neg_add_self_complex]
     -- 人手 4 行目: `scalar_exp_zero` を `K = ℂ` で
-    _ = 1 := Complex.exp_zero
+    _ = 1 := complex_scalar_exp_zero
 
 /-- 帰納段階の `[αX, βW] = (αβ)[X, W]` の段（人手の行の根拠 `commutator_of_scalar_multiples` を `Mat(2^M, ℂ)` で）。
 Lean の括弧 `⁅·,·⁆` を交換子の定義（`def_ad_X_matrix`）で `PQ − QP` に開き、`commutator_of_scalar_multiples_tensorPow` を当てる。 -/

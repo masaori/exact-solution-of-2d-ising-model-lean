@@ -17,6 +17,7 @@
 なる。狭義性は同じファイルの単純性の根拠である。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimConstantCEvenSector
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGammaThetaTildeMuPositive
@@ -381,11 +382,11 @@ theorem checkBigLambda_max_mul_min_eq_sq_prefactor (F : CheckFermiSetup M) (g : 
     _ = ((2 * s2) ^ ((M : ℝ) / 2) * (2 * s2) ^ ((M : ℝ) / 2))
           * Real.exp ((1 / 2) * ∑ j : Fin M, g (checkIdxOfFin j)
             + -((1 / 2) * ∑ j : Fin M, g (checkIdxOfFin j))) := by
-        rw [Real.exp_add]                               -- 11 行目: `scalar_exp_product`（`K → ℝ`。Lean は mathlib の `Real.exp_add`）
+        rw [real_scalar_exp_product]                   -- 11 行目: `scalar_exp_product`（`K → ℝ`）
     _ = ((2 * s2) ^ ((M : ℝ) / 2) * (2 * s2) ^ ((M : ℝ) / 2)) * Real.exp 0 := by
         rw [add_neg_cancel]                             -- 12 行目: ℝ で `b + (−b) = 0`
     _ = ((2 * s2) ^ ((M : ℝ) / 2) * (2 * s2) ^ ((M : ℝ) / 2)) * 1 := by
-        rw [Real.exp_zero]                              -- 13 行目: `scalar_exp_zero`（`K → ℝ`。Lean は mathlib の `Real.exp_zero`）
+        rw [real_scalar_exp_zero]                       -- 13 行目: `scalar_exp_zero`（`K → ℝ`）
     _ = (2 * s2) ^ ((M : ℝ) / 2) * (2 * s2) ^ ((M : ℝ) / 2) :=
         mul_one _                                       -- 14 行目: ℝ で `u · 1 = u`
 

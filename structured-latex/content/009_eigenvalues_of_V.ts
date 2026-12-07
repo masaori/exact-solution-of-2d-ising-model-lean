@@ -586,7 +586,7 @@ Qv_j
     kind: "definition",
     title: { tex: String.raw`\text{数ベクトルと行列から作る数 } x^*Ay` },
     labels: ["def_conjugate_bilinear_value"],
-    lean: ["Ising2D.conjugateBilinearValue", "Ising2D.dotProduct_mulVec_eq_conjugateBilinearValue"],
+    lean: ["Ising2D.conjugateBilinearValue"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
@@ -1946,6 +1946,7 @@ x^*\bigl(B^*(AB)\bigr)x
     kind: "claim",
     title: { text: "単位行列は正定値" },
     labels: ["identity_matrix_is_positive_definite"],
+    lean: ["Ising2D.identity_matrix_is_positive_definite", "Ising2D.identity_matrix_is_positive_definite_tensorPow"],
     statement: [
       paragraph(["共役転置・エルミート性・正定値性は ", ref("def_hermitian_positive_definite"), "、単位行列は ", ref("def_identity_matrix"), " による。"]),
       paragraph([

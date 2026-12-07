@@ -22,15 +22,17 @@
 | Step 1' | `lie_checkPsiDagPair_checkPsi`（1 段目は Step 1 と同じ） |
 | Step 2 | `lie_checkX_checkPsiDag` |
 | Step 2' | `lie_checkX_checkPsi` |
-| Step 3〜6（一般の `W`, `c`） | `matExp_conj_eigen` の移項・冪の帰納法・部分和の極限・指数の積公式 |
+| Step 3〜5（一般の `W`, `c`） | `matExp_mul_eq_mul_matExp_add_smul_one`（移項・冪の帰納法・部分和の極限） |
+| Step 6（一般の `W`, `c`） | `matExp_conj_eigen_of_scalar`（準備 8 は `add_smul_one_mul_neg_comm`・`add_smul_one_add_neg`、積公式は `theorem_exp_product` の具体版 `matrix_exp_product`） |
 | 結論（`W → ψ̌`, `c → ±γ` の当てはめ） | `TCheckVprime_checkPsiDag` / `TCheckVprime_checkPsi` |
 
 和 `Σ_{ν ∈ 𝓜̌}` は `Fin M` の上の和で、`ν = finIndexToZZ M j` と読む。`M+1-ν` は `Fin.rev j` にあたる
 （`checkIdx_rev`）。
 
-`matExp_conj_eigen` の極限は `matExp_hasSum`、積公式は
-`NormedSpace.exp_add_of_commute` で読む。指数関数の級数の収束と積公式の解析部分は
-本文の `def_exp` と `theorem_exp_product` に対応する。
+Step 3〜5 の極限は `matExp_hasSum` で読む。指数関数の級数の収束は本文の `def_exp` に対応する。
+`action_of_T_check_Vprime_on_check_psi` の主の宣言 `TCheckVprime_checkPsi_pair`（`ClaimCheckFermiResultsUnconditional.lean`）と、
+一般の `g` で述べた `TCheckVprime_checkPsiDag`・`TCheckVprime_checkPsi`（`TVPlus_eq_TCheckVprime_on_checkZY` が引く）は、
+どちらも `matExp_conj_eigen_of_scalar` を通る。
 
 ## 015 章への依存（**仮定として受け取る**）
 
@@ -59,6 +61,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutatorViaAnticommutators
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 
 namespace Ising2D
 
@@ -69,11 +72,10 @@ variable {M : ℕ}
 /-! ## Step 3〜6: `ad X` の固有ベクトルは `exp` 共役の固有ベクトル（具体版） -/
 
 set_option backward.isDefEq.respectTransparency false in
-/-- **人手証明の Step 3〜6（一般の `W`, `c`）の具体版**: `[X, a] = c a ⟹ exp(X) a exp(-X) = e^c a`。 -/
-theorem matExp_conj_eigen_of_scalar {X a : TensorPow M} {c : ℂ}
-    (h : X * a - a * X = c • a)
-    (hscalar : matExp (c • (1 : TensorPow M)) = Complex.exp c • 1) :
-    matExp X * a * matExp (-X) = Complex.exp c • a := by
+/-- 人手証明の Step 3〜5（一般の `W`, `c`）: `[X, a] = c a ⟹ exp(X) a = a exp(X + cI)`。 -/
+theorem matExp_mul_eq_mul_matExp_add_smul_one {X a : TensorPow M} {c : ℂ}
+    (h : X * a - a * X = c • a) :
+    matExp X * a = a * matExp (X + c • (1 : TensorPow M)) := by
   letI : NormedRing (TensorPow M) := Matrix.frobeniusNormedRing
   letI : NormedAlgebra ℂ (TensorPow M) := Matrix.frobeniusNormedAlgebra
   let Y : TensorPow M := X + c • 1
@@ -171,43 +173,53 @@ theorem matExp_conj_eigen_of_scalar {X a : TensorPow M} {c : ℂ}
       exact Matrix.frobenius_norm_mul _ _
     have hzero := hn.const_mul ‖a‖
     simpa using squeeze_zero (fun N => norm_nonneg _) hb (by simpa using hzero)
-  have hseries : matExp X * a = a * matExp Y := by
-    apply tendsto_nhds_unique hlimX
-    exact hlimY.congr' (Filter.Eventually.of_forall fun N => (hpartial N).symm)
-  -- Step 6: 可換な二つの指数を積にまとめ、スカラー行列の指数を読む。
+  apply tendsto_nhds_unique hlimX
+  exact hlimY.congr' (Filter.Eventually.of_forall fun N => (hpartial N).symm)
+
+/-- 人手証明の Step 6 の準備 8 の可換性: `(X + cI)(-X) = (-X)(X + cI)`。 -/
+theorem add_smul_one_mul_neg_comm (X : TensorPow M) (c : ℂ) :
+    (X + c • (1 : TensorPow M)) * (-X) = (-X) * (X + c • 1) := by
   have hscalarcomm : (c • (1 : TensorPow M)) * (-X) = (-X) * (c • 1) := by
     calc
       (c • (1 : TensorPow M)) * (-X) = c • ((1 : TensorPow M) * (-X)) := smul_mul_matrix_tensorPow _ _ _
       _ = c • (-X) := by rw [identity_matrix_mul_tensorPow]
       _ = c • ((-X) * (1 : TensorPow M)) := by rw [mul_identity_matrix_tensorPow]
       _ = (-X) * (c • (1 : TensorPow M)) := (mul_smul_matrix_tensorPow _ _ _).symm
-  have hcomm : Commute Y (-X) := by
-    change (X + c • 1) * (-X) = (-X) * (X + c • 1)
-    calc
-      (X + c • 1) * (-X) = X * (-X) + (c • 1) * (-X) := add_mul_matrix_tensorPow _ _ _
-      _ = -(X * X) + (c • 1) * (-X) := by rw [mul_neg_matrix_tensorPow]
-      _ = -(X * X) + (-X) * (c • 1) := by rw [hscalarcomm]
-      _ = (-X) * X + (-X) * (c • 1) := by rw [← neg_mul_matrix_tensorPow X X]
-      _ = (-X) * (X + c • 1) := (mul_add_matrix_tensorPow _ _ _).symm
-  have hsum : Y + -X = c • (1 : TensorPow M) := by
-    change (X + c • 1) + -X = c • (1 : TensorPow M)
-    calc
-      (X + c • 1) + -X = -X + (X + c • 1) := add_comm_tensorPow _ _
-      _ = -X + (c • 1 + X) := by rw [add_comm_tensorPow X (c • 1)]
-      _ = -X + (c • 1 + -(-X)) := by rw [neg_neg_tensorPow]
-      _ = -X + (c • 1 - (-X)) := by rw [sub_eq_add_neg_tensorPow]
-      _ = c • 1 := add_sub_cancel_tensorPow (-X) (c • 1)
   calc
-    matExp X * a * matExp (-X) = (a * matExp Y) * matExp (-X) := by rw [hseries]
-    _ = a * (matExp Y * matExp (-X)) := mat_mult_associative_tensorPow _ _ _
-    _ = a * matExp (Y + -X) := by
+    (X + c • 1) * (-X) = X * (-X) + (c • 1) * (-X) := add_mul_matrix_tensorPow _ _ _
+    _ = -(X * X) + (c • 1) * (-X) := by rw [mul_neg_matrix_tensorPow]
+    _ = -(X * X) + (-X) * (c • 1) := by rw [hscalarcomm]
+    _ = (-X) * X + (-X) * (c • 1) := by rw [← neg_mul_matrix_tensorPow X X]
+    _ = (-X) * (X + c • 1) := (mul_add_matrix_tensorPow _ _ _).symm
+
+/-- 人手証明の Step 6 の準備 8 の和: `(X + cI) + (-X) = cI`。 -/
+theorem add_smul_one_add_neg (X : TensorPow M) (c : ℂ) :
+    (X + c • (1 : TensorPow M)) + -X = c • (1 : TensorPow M) := by
+  calc
+    (X + c • 1) + -X = -X + (X + c • 1) := add_comm_tensorPow _ _
+    _ = -X + (c • 1 + X) := by rw [add_comm_tensorPow X (c • 1)]
+    _ = -X + (c • 1 + -(-X)) := by rw [neg_neg_tensorPow]
+    _ = -X + (c • 1 - (-X)) := by rw [sub_eq_add_neg_tensorPow]
+    _ = c • 1 := add_sub_cancel_tensorPow (-X) (c • 1)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- **人手証明の Step 3〜6（一般の `W`, `c`）の具体版**: `[X, a] = c a ⟹ exp(X) a exp(-X) = e^c a`。
+Step 6 の `exp(X + cI)exp(-X) = exp((X + cI) + (-X))` は `theorem_exp_product` の具体版 `matrix_exp_product`。 -/
+theorem matExp_conj_eigen_of_scalar {X a : TensorPow M} {c : ℂ}
+    (h : X * a - a * X = c • a)
+    (hscalar : matExp (c • (1 : TensorPow M)) = Complex.exp c • 1) :
+    matExp X * a * matExp (-X) = Complex.exp c • a := by
+  calc
+    matExp X * a * matExp (-X) = (a * matExp (X + c • 1)) * matExp (-X) := by rw [matExp_mul_eq_mul_matExp_add_smul_one h]
+    _ = a * (matExp (X + c • 1) * matExp (-X)) := mat_mult_associative_tensorPow _ _ _
+    _ = a * matExp ((X + c • 1) + -X) := by
       congr 1
-      exact (Matrix.exp_add_of_commute Y (-X) hcomm).symm
-    _ = a * matExp (c • (1 : TensorPow M)) := by rw [hsum]
+      -- `theorem_exp_product`（`A → X + cI`、`B → -X`）と準備 8 の可換性
+      exact matrix_exp_product (X + c • 1) (-X) (add_smul_one_mul_neg_comm X c)
+    _ = a * matExp (c • (1 : TensorPow M)) := by rw [add_smul_one_add_neg]
     _ = a * (Complex.exp c • (1 : TensorPow M)) := by rw [hscalar]
     _ = Complex.exp c • (a * (1 : TensorPow M)) := mul_smul_matrix_tensorPow _ _ _
     _ = Complex.exp c • a := by rw [mul_identity_matrix_tensorPow]
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- 汎用のスカラー行列指数を級数の冪・部分和・極限から得る版。 -/
@@ -501,7 +513,7 @@ theorem lie_checkX_checkPsi (hM : M ≠ 0)
 
 /-! ## 人手証明 `action_of_T_check_Vprime_on_check_psi` の結論 -/
 
-/-- **主張の第 1 式**: `T_{(V̌')}(ψ̌_μ^†) = e^{+γ(θ̃_μ)} ψ̌_μ^†`。 -/
+/-- **`action_of_T_check_Vprime_on_check_psi` の第 1 式**（一般の `g`）: `T_{(V̌')}(ψ̌_μ^†) = e^{+γ(θ̃_μ)} ψ̌_μ^†`。 -/
 theorem TCheckVprime_checkPsiDag (hM : M ≠ 0)
     (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0) (j₀ : Fin M) :
     TConj (checkVprimeUnits K M g) (checkPsiDag K M (finIndexToZZ M j₀))
@@ -509,7 +521,7 @@ theorem TCheckVprime_checkPsiDag (hM : M ≠ 0)
   rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
   exact matExp_conj_eigen (lie_checkX_checkPsiDag K g hM hga j₀)
 
-/-- **主張の第 2 式**: `T_{(V̌')}(ψ̌_μ) = e^{-γ(θ̃_μ)} ψ̌_μ`。 -/
+/-- **`action_of_T_check_Vprime_on_check_psi` の第 2 式**（一般の `g`）: `T_{(V̌')}(ψ̌_μ) = e^{-γ(θ̃_μ)} ψ̌_μ`。 -/
 theorem TCheckVprime_checkPsi (hM : M ≠ 0)
     (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0)
     (hgconj : ∀ μ : ℤ, CheckIndex M μ → g ((M : ℤ) + 1 - μ) = g μ) (j₀ : Fin M) :

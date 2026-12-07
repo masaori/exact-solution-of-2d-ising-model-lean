@@ -24,10 +24,11 @@
 
 ## 形式化の方針
 
-* 人手証明の Step 1（零点の必要条件）は既存の `Ising2D.gamma2_eq_zero_iff` そのものである
-  （原文 008 章の `gamma_2_theta_is_0` の修正版として既に形式化済み）。ただし同値の鎖の 5 行目の根拠
-  （`c_1cos θ − s_1c_2 = 0` と `c_1cos θ = s_1c_2` の同値を示す二つの鎖）は本ファイルの
-  `gamma2_step1_first_equation_iff` に置く。本ファイルで新たに必要なのは、これと Step 2〜Step 4 である。
+* 人手証明の Step 1（零点の必要条件）は、`a(θ)b(θ) = 1_ℂ` の鎖（`scalar_exp_product`・`scalar_exp_zero` の具体版
+  `complex_scalar_exp_product`・`complex_scalar_exp_zero` を引く）を `gamma2_step1_a_mul_b`、`a(θ) ≠ 0_ℂ` を
+  `gamma2_step1_a_ne_zero`、同値の鎖の左から右への向きを `gamma2_step1_zero` に置く。同値の鎖の 5 行目の根拠
+  （`c_1cos θ − s_1c_2 = 0` と `c_1cos θ = s_1c_2` の同値を示す二つの鎖）は `gamma2_step1_first_equation_iff` に置く。
+  `w(θ)` の成分の鎖は、Lean の `ℂ` の実部・虚部の計算（`Complex.sub_re`・`Complex.mul_re` など）で受ける。
 * 正値性の前提は `Ising2D.IsingParam`（`K_1, K_2, K_2^* > 0`、
   `EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimGamma1LowerBound.lean`）を使う。人手証明が Step 0 で
   `K_2^* = -½log(tanh K_2) > 0` を導いている部分に対応する。
@@ -38,6 +39,10 @@
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGamma1Gamma2OfThetaTilde
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 
 namespace Ising2D
 
@@ -156,20 +161,105 @@ theorem gamma2_step1_first_equation_iff (θ : ℝ) :
                                         -- 仮定 `c_1cos θ = s_1c_2`
       _ = 0 := add_neg_cancel _         -- ℝ の加法の逆元（`x → s_1c_2`）
 
+/-- **人手証明 `gamma_2_theta_tilde_nonzero` の Step 1**: `a(θ) := i exp(iθ)(s_2^*)_ℂ` と
+`b(θ) := (-i) exp(-iθ)((s_2^*)^{-1})_ℂ` について `a(θ)b(θ) = 1_ℂ`（人手の 13 行の鎖。`(s_2^*)^{-1}` は Step 0 の `s_2^* > 0` から定まる）。 -/
+theorem gamma2_step1_a_mul_b (θ : ℝ) :
+    (Complex.I * Complex.exp (Complex.I * (θ : ℂ)) * (P.const.s2star : ℂ)) *
+      ((-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * ((P.const.s2star⁻¹ : ℝ) : ℂ)) = 1 := by
+  have hs : P.const.s2star ≠ 0 := ne_of_gt P.s2star_pos   -- Step 0 の `s_2^* > 0`
+  set e₁ := Complex.exp (Complex.I * (θ : ℂ))
+  set e₂ := Complex.exp (-(Complex.I * (θ : ℂ)))
+  set r : ℂ := (P.const.s2star : ℂ) * ((P.const.s2star⁻¹ : ℝ) : ℂ)
+  calc (Complex.I * e₁ * (P.const.s2star : ℂ)) * ((-Complex.I) * e₂ * ((P.const.s2star⁻¹ : ℝ) : ℂ))
+      = (Complex.I * (-Complex.I)) * (e₁ * e₂) * r := by
+        simp only [r]; ring                              -- ℂ の積の結合律と可換律（`complex_numbers_form_a_field`）
+    _ = (Complex.I * ((-1) * Complex.I)) * (e₁ * e₂) * r := by
+        rw [neg_one_mul]                                 -- `multiply_by_minus_one` の `-i := (-1_ℂ)i`
+    _ = ((-1) * (Complex.I * Complex.I)) * (e₁ * e₂) * r := by
+        ring                                             -- ℂ の積の結合律と可換律（`complex_numbers_form_a_field`）
+    _ = ((-1) * (-1)) * (e₁ * e₂) * r := by
+        rw [Complex.I_mul_I]                             -- `definition_of_cc` の積で `(0,1)(0,1) = (-1,0)`
+    _ = 1 * (e₁ * e₂) * r := by
+        norm_num                                         -- `definition_of_cc` の積で `(-1,0)(-1,0) = (1,0)`
+    _ = 1 * Complex.exp (Complex.I * (θ : ℂ) + -(Complex.I * (θ : ℂ))) * r := by
+        rw [complex_scalar_exp_product]                  -- `scalar_exp_product` を `K = ℂ` で
+    _ = 1 * Complex.exp 0 * r := by
+        rw [add_neg_cancel]                              -- `iθ + (-iθ) = 0_ℂ`
+    _ = 1 * 1 * r := by
+        rw [complex_scalar_exp_zero]                     -- `scalar_exp_zero` を `K = ℂ` で
+    _ = 1 * 1 * ((P.const.s2star * P.const.s2star⁻¹ : ℝ) : ℂ) := by
+        rw [Complex.ofReal_mul]                          -- `real_inclusion_preserves_product`
+    _ = 1 * 1 * ((1 : ℝ) : ℂ) := by
+        rw [mul_inv_cancel₀ hs]                          -- `s_2^*(s_2^*)^{-1} = 1`
+    _ = 1 * 1 * 1 := by
+        rw [Complex.ofReal_one]                          -- `inclusion_rr_to_cc` の略記 `1_ℂ = (1)_ℂ`
+    _ = 1 := by
+        rw [mul_one, mul_one]                            -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
+
+/-- **人手証明 `gamma_2_theta_tilde_nonzero` の Step 1**: `a(θ) ≠ 0_ℂ`（`a(θ) = 0_ℂ` と仮定した 3 行の鎖が `1_ℂ ≠ 0_ℂ` に反する）。 -/
+theorem gamma2_step1_a_ne_zero (θ : ℝ) :
+    Complex.I * Complex.exp (Complex.I * (θ : ℂ)) * (P.const.s2star : ℂ) ≠ 0 := by
+  intro ha
+  have h10 : (1 : ℂ) = 0 :=
+    calc (1 : ℂ)
+        = (Complex.I * Complex.exp (Complex.I * (θ : ℂ)) * (P.const.s2star : ℂ)) *
+            ((-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * ((P.const.s2star⁻¹ : ℝ) : ℂ)) :=
+          (gamma2_step1_a_mul_b P θ).symm              -- 直前の鎖
+      _ = 0 * ((-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * ((P.const.s2star⁻¹ : ℝ) : ℂ)) := by
+          rw [ha]                                      -- 仮定 `a(θ) = 0_ℂ`
+      _ = 0 := complex_zero_times_is_zero _            -- `complex_zero_times_is_zero`
+  exact one_ne_zero h10                                -- `1_ℂ ≠ 0_ℂ`（`complex_numbers_form_a_field`）
+
+/-- **人手証明 `gamma_2_theta_tilde_nonzero` の Step 1**（零点の必要条件）: `γ_2(θ) = 0_ℂ` なら
+`c_1cos θ = s_1c_2` かつ `sin θ = 0`。人手の同値の鎖の左から右への向き（6 段）で、`w(θ)` の成分の鎖と、
+`a(θ)w(θ) = 0_ℂ` から `w(θ) = 0_ℂ` への鎖（6 行）と、`-sin θ = 0` から `sin θ = 0` への鎖（3 行）を踏む。 -/
+theorem gamma2_step1_zero (θ : ℝ) (h : gamma2 P.const θ = 0) :
+    P.const.c1 * Real.cos θ = P.const.s1 * P.const.c2 ∧ Real.sin θ = 0 := by
+  set a := Complex.I * Complex.exp (Complex.I * (θ : ℂ)) * (P.const.s2star : ℂ) with ha
+  set b := (-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * ((P.const.s2star⁻¹ : ℝ) : ℂ) with hb
+  set w := (P.const.c1 : ℂ) * (Real.cos θ : ℂ) - Complex.I * (Real.sin θ : ℂ) - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)
+    with hw
+  -- 人手の「したがって `a(θ) ≠ 0_ℂ` である」（`a(θ)b(θ) = 1_ℂ` の鎖の直後の段）
+  have _ha0 : a ≠ 0 := gamma2_step1_a_ne_zero P θ
+  -- 1 段目: `γ_2(θ) = a(θ)w(θ)`（`def_gamma1_gamma2_of_theta` の定義式を積の結合律で括り直す）
+  have haw : a * w = 0 := h
+  -- 2 段目: `a(θ)w(θ) = 0_ℂ` から `w(θ) = 0_ℂ`（人手の 6 行）
+  have hw0 : w = 0 :=
+    calc w
+        = 1 * w := (one_mul w).symm                    -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
+      _ = (b * a) * w := by rw [mul_comm b a, gamma2_step1_a_mul_b P θ]
+                                                       -- 逆元の鎖と積の可換律（`complex_numbers_form_a_field`）
+      _ = b * (a * w) := mul_assoc _ _ _               -- 積の結合律（`complex_numbers_form_a_field`）
+      _ = b * 0 := by rw [haw]                         -- 仮定 `a(θ)w(θ) = 0_ℂ`
+      _ = 0 * b := mul_comm _ _                        -- 積の可換律（`complex_numbers_form_a_field`）
+      _ = 0 := complex_zero_times_is_zero _            -- `complex_zero_times_is_zero`
+  -- 3 段目と 4 段目: `w(θ)` の成分 `(c_1cos θ − s_1c_2, −sin θ)` が `(0, 0)` に等しく、成分ごとに等しい
+  have hre : P.const.c1 * Real.cos θ - P.const.s1 * P.const.c2 = 0 := by
+    have := congrArg Complex.re hw0
+    simp only [hw, Complex.sub_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im, Complex.zero_re, mul_zero, zero_mul, sub_zero] at this
+    linarith
+  have him : -Real.sin θ = 0 := by
+    have := congrArg Complex.im hw0
+    simp only [hw, Complex.sub_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      Complex.I_im, Complex.zero_im, mul_zero, zero_mul, one_mul, add_zero, zero_add, sub_zero] at this
+    linarith
+  -- 5 段目: 第 1 式を `c_1cos θ = s_1c_2` へ（`gamma2_step1_first_equation_iff` の前者から後者への向き）
+  refine ⟨(gamma2_step1_first_equation_iff P θ).1 hre, ?_⟩
+  -- 6 段目: 第 2 式を `sin θ = 0` へ（人手の 3 行）
+  calc Real.sin θ
+      = -(-Real.sin θ) := (real_double_negation _).symm  -- `real_double_negation`（`a → sin θ`）を右辺から左辺へ
+    _ = -0 := by rw [him]                                -- 仮定 `-sin θ = 0`
+    _ = 0 := real_negation_of_zero_is_zero               -- `real_negation_of_zero_is_zero`
+
 /-- **人手証明 `gamma_2_theta_tilde_nonzero`**: `γ_2(θ~_μ) ≠ 0`（`μ ∈ ℤ` 全体で成り立つ）。 -/
 theorem gamma2_thetaTilde_ne_zero {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     gamma2 P.const (thetaTilde M μ) ≠ 0 := by
   intro h
-  rcases (gamma2_eq_zero_iff P.const (thetaTilde M μ)).1 h with hs | ⟨hsin, hcos⟩
-  · -- Step 0: `s_2^* = sinh 2K_2^* > 0` に反する
-    exact absurd hs (ne_of_gt P.s2star_pos)
+  -- Step 1: `γ_2(θ~_μ) = 0` なら `c_1 cos θ~_μ = s_1c_2` かつ `sin θ~_μ = 0`
+  obtain ⟨hstep1, hsin⟩ := gamma2_step1_zero P (thetaTilde M μ) h
   · -- Step 2 + Step 3: `cos θ~_μ = -1`
     have hcosval := cos_thetaTilde_eq_neg_one_of_sin_eq_zero hM μ hsin
-    -- Step 1 の連立条件の第 1 式 `c_1 cos θ = s_1c_2`（`gamma2_eq_zero_iff` は差が 0 の形で返すので、
-    -- 人手の同値の鎖の 5 行目 `c_1cos θ - s_1c_2 = 0 ⟺ c_1cos θ = s_1c_2` の段を、その根拠の二つの鎖
-    -- `gamma2_step1_first_equation_iff` の前者から後者への向きで踏む）
-    have hstep1 : P.const.c1 * Real.cos (thetaTilde M μ) = P.const.s1 * P.const.c2 :=
-      (gamma2_step1_first_equation_iff P (thetaTilde M μ)).1 hcos
     -- Step 4: `s_1c_2` の鎖
     have hchain : P.const.s1 * P.const.c2 = -P.const.c1 :=
       calc P.const.s1 * P.const.c2

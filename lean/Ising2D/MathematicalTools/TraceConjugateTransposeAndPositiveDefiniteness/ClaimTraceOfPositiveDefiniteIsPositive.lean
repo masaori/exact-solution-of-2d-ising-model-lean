@@ -50,17 +50,6 @@ open scoped ComplexOrder
 def conjugateBilinearValue {ι : Type*} [Fintype ι] (x : ι → ℂ) (A : Matrix ι ι ℂ) (y : ι → ℂ) : ℂ :=
   ∑ k, ∑ l, (star (x k) * A k l) * y l
 
-/-- mathlib の `star x ⬝ᵥ (A *ᵥ y)` は人手の `x^*Ay` と同じ値である（mathlib の `Matrix.PosDef` の結論を人手の正定値で読むため）。 -/
-theorem dotProduct_mulVec_eq_conjugateBilinearValue {ι : Type*} [Fintype ι] (x : ι → ℂ) (A : Matrix ι ι ℂ)
-    (y : ι → ℂ) : star x ⬝ᵥ (A *ᵥ y) = conjugateBilinearValue x A y :=
-  calc star x ⬝ᵥ (A *ᵥ y)
-      = ∑ k, star (x k) * ∑ l, A k l * y l := rfl                                 -- `⬝ᵥ`・`*ᵥ` の定義
-    _ = ∑ k, ∑ l, star (x k) * (A k l * y l) :=                                   -- 分配律を各項へ
-        Finset.sum_congr rfl fun _ _ => Finset.mul_sum _ _ _
-    _ = ∑ k, ∑ l, (star (x k) * A k l) * y l :=                                   -- 積の結合律を各項へ
-        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => (mul_assoc _ _ _).symm
-    _ = conjugateBilinearValue x A y := rfl                                       -- `def_conjugate_bilinear_value`
-
 /-- **`def_hermitian_positive_definite`** の正定値の `Mat(2^M,ℂ)` の場合（添字を `2^M` 個の行配位 `Conf M` で付けた行列 `A`）:
 `A^* = A`（エルミート）で、零でない全ての `x ∈ ℂ^{Conf M}` について `x^*Ax ∈ ℝ_{>0}`、すなわち `x^*Ax = r_ℂ` を満たす
 `r ∈ ℝ_{>0}` がある（`x^*Ax` は `def_conjugate_bilinear_value`、`r_ℂ` は `inclusion_rr_to_cc`、`0` は `def_zero_matrix` の零ベクトル）。

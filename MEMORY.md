@@ -1,3 +1,5 @@
+2026-12-07: 複素行列版イジングの Lean の点検の直し（一対一 −56・繋がり −1）。行列の指数の積 `theorem_exp_product`（本文の Step 1〜8 をたどる）・数の指数 `scalar_exp_product`/`scalar_exp_zero`・`exp(O) = I`・`ad_binomial` の Pascal の法則・単位行列の正定値性の具体版を立て、引く側に使わせた。未解決: 本文 `eigenvalues_of_check_Vprime` の Step 3 が級数のノルム収束の根拠に `exp_converges` を引くが、ノルム収束を述べるのは `matrix_exp_series_converges` (1) で、引用が行とずれている疑い（本文は変えていない）。`matrix_norm_submultiplicativity`・`matrix_norm_triangle_inequality` の具体版が無い。
+
 2026-12-06: 複素行列版イジングの Lean の点検の直し（一対一 −14）。双対関係 c₂s₂^* = c₂^* を本文が引く二つのブロックの具体版の中だけで使い、下流から仮定 hdual を外した。ε の実行列の 4 主張を成分の番号で読む形にし、c の挟み撃ちの Step 1・2 を本文の段にした。未解決: 本文の注の参照（主張の括弧書き・証明の後の注）を一対一の検査が根拠に数える行が 5 行ほど残る（検査の読み方の判断）。
 
 

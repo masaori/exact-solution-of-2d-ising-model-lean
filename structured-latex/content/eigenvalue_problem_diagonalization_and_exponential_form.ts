@@ -2907,7 +2907,7 @@ s_1s_2^* &> 0\cdot s_2^*
     origin: { path: "structured-latex/content/015_A_theta_tilde_diagonalization.ts", ordinal: 4 },
     title: { tex: String.raw`\gamma_2(\tilde\theta_\mu) \neq 0 \text{（例外なし）}` },
     labels: ["gamma_2_theta_tilde_nonzero"],
-    lean: ["Ising2D.gamma2_thetaTilde_ne_zero", "Ising2D.gamma2_step1_first_equation_iff", "Ising2D.cos_thetaTilde_eq_neg_one_of_sin_eq_zero"],
+    lean: ["Ising2D.gamma2_thetaTilde_ne_zero", "Ising2D.gamma2_step1_a_mul_b", "Ising2D.gamma2_step1_a_ne_zero", "Ising2D.gamma2_step1_zero", "Ising2D.gamma2_step1_first_equation_iff", "Ising2D.cos_thetaTilde_eq_neg_one_of_sin_eq_zero"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -8664,7 +8664,7 @@ T(\check\psi_\mu)
     origin: { path: "structured-latex/content/016_even_sector_fermions.ts", ordinal: 8 },
     title: { tex: String.raw`T_{(\check{V}')} \text{ の } \check\psi \text{ への作用}` },
     labels: ["action_of_T_check_Vprime_on_check_psi"],
-    lean: ["Ising2D.TCheckVprime_checkPsi_pair"],
+    lean: ["Ising2D.TCheckVprime_checkPsi_pair", "Ising2D.TCheckVprime_checkPsiDag", "Ising2D.TCheckVprime_checkPsi"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

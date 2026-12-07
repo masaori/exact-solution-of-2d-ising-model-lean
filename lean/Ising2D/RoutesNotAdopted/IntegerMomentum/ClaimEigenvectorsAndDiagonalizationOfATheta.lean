@@ -78,6 +78,39 @@ open Matrix
 
 variable (K : IsingConst) (θ : ℝ)
 
+/-! ## `γ_2(θ) = 0` となる条件
+
+人手は本文に無く、参照用ノート `integer_momentum_route_not_adopted.ts` の id の末尾が `TV1_hatZ_hatY_022_claim_gamma2_theta_is_0` の項目（本文にあったときのラベル `gamma_2_theta_is_0`）に退避してある。
+以下の「修正前の原文」は、このブロックが本文にあったときに直す前の版を指す。ノートの項目は直した後の形で、
+冒頭の「形式化の過程で見つかった原文の問題」の二件はどちらも解消している。 -/
+
+/-- 本文にブロックの無い補助（`γ_2(θ) = 0` となる条件を、修正前の原文の誤りを直して述べたもの）。修正前の原文は `s_2^* = 0` の場合を落としていた
+（冒頭の「原文の問題」の「`s_2^* ≠ 0` を暗黙に仮定していた」件）。 -/
+theorem gamma2_eq_zero_iff :
+    gamma2 K θ = 0 ↔
+      K.s2star = 0 ∨ (Real.sin θ = 0 ∧ K.c1 * Real.cos θ - K.s1 * K.c2 = 0) := by
+  have hIe : Complex.I * Complex.exp (Complex.I * (θ : ℂ)) ≠ 0 :=
+    mul_ne_zero Complex.I_ne_zero (Complex.exp_ne_zero _)
+  have hX : ((K.c1 : ℂ) * (Real.cos θ : ℂ) - Complex.I * (Real.sin θ : ℂ) -
+        (K.s1 : ℂ) * (K.c2 : ℂ) = 0) ↔
+      (Real.sin θ = 0 ∧ K.c1 * Real.cos θ - K.s1 * K.c2 = 0) := by
+    rw [Complex.ext_iff]
+    simp only [Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im, Complex.I_re,
+      Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, Complex.zero_re, Complex.zero_im]
+    constructor
+    · rintro ⟨h1, h2⟩
+      constructor <;> linarith
+    · rintro ⟨h1, h2⟩
+      constructor <;> linarith
+  rw [gamma2, mul_eq_zero, mul_eq_zero]
+  simp only [hIe, false_or, Complex.ofReal_eq_zero, hX]
+
+/-- `s_2^* ≠ 0` の下では修正前の原文の書き方どおりになる。 -/
+theorem gamma2_eq_zero_iff_of_s2star_ne_zero (hs : K.s2star ≠ 0) :
+    gamma2 K θ = 0 ↔ (Real.sin θ = 0 ∧ K.c1 * Real.cos θ - K.s1 * K.c2 = 0) := by
+  rw [gamma2_eq_zero_iff]
+  simp [hs]
+
 /-! ## 特性多項式と固有値（原文 `eigenvector_of_A_theta` 前半） -/
 
 /-- 原文の特性方程式 `λ^2 - 2γ_1 λ + (γ_1^2 + γ_2(θ)γ_2(-θ)) = 0`。 -/

@@ -8,7 +8,7 @@
 
 | 人手 | Lean |
 | --- | --- |
-| `S_N(A) := ∑_{m=0}^{N} (1/m!)A^m` | `matrixExpPartialSum`（係数 `(1/m!)_ℂ` は `((m! : ℂ))⁻¹`） |
+| `S_N(A) := ∑_{m=0}^{N} (1/m!)A^m` | `matrixExpPartialSum`（係数 `(1/m!)_K` は `((m! : 𝕂))⁻¹`） |
 | Step 1 `m ≥ 1` で `‖A^m‖ ≤ ‖A‖^m`（`m` についての帰納法の 4 行） | `norm_matrix_pow_le` |
 | Step 2 の項の等式 `‖(1/m!)A^m‖ = (1/m!)‖A^m‖`（`matrix_norm_triangle_inequality` (2)） | `norm_matrix_exp_term` |
 | Step 2 の 6 行の鎖 `∑_{m=0}^{N}‖(1/m!)A^m‖ ≤ ⋯ ≤ M_A` | `sum_norm_matrix_exp_term_le` の 6 段 |
@@ -16,15 +16,16 @@
 | Step 3 (1)（`matrix_completeness` (2) の絶対収束判定）と `def_exp` (1) の `exp(A)` | `matrix_exp_series_converges` の (1) |
 | Step 4 (2) の有限和と無限和の評価 | `matrix_exp_series_converges` の (2) |
 
-- 行列は添字の有限集合 `n` の上の複素行列 `Matrix n n ℂ` で述べ（人手の `Mat(n, K)` の `n` 個の添字）、`K` は `ℂ` に限る。
-  使う側は `Mat(2^M, ℂ)`（`TensorPow M`。`commuting_matrix_commutes_with_exp`・`conjugation_commutes_with_matrix_exp`・
+- 行列は添字の有限集合 `n` の上の行列 `Matrix n n 𝕂` で述べる（人手の `Mat(n, K)` の `n` 個の添字）。人手の `K = ℝ` または `ℂ` は、
+  Lean では `RCLike 𝕂`（`ℝ` と `ℂ` をまとめて受ける型クラス）の `𝕂` である。使う側は `Mat(2^M, ℂ)`（`TensorPow M`。`commuting_matrix_commutes_with_exp`・`conjugation_commutes_with_matrix_exp`・
   `eigenvalues_of_check_Vprime`）、`Mat(2, ℂ)`（`two_by_two_transfer_identity` の `exp(τσ^x)`）、
-  `Mat(1, ℂ)`（`scalar_exp_is_limit_of_partial_sums`）である。人手の `n ≥ 1` は証明に使わないので仮定に置かない。
+  `Mat(1, ℂ)`（`scalar_exp_is_limit_of_partial_sums`）、`Mat(1, ℝ)`・`Mat(1, ℂ)`（`scalar_exp_zero`）、
+  任意の `Mat(n, K)`（`theorem_exp_product`）である。人手の `n ≥ 1` は証明に使わないので仮定に置かない。
 - ノルムは `def_matrix_norm` の行列のノルムで、Lean の Frobenius ノルム（局所インスタンス `Matrix.frobeniusNormedAddCommGroup`）。
   収束は `def_matrix_norm` の収束で、Lean の `Tendsto … atTop (𝓝 …)` の行列の位相は Frobenius ノルムの与える位相と定義として同じ
   （`tensorPow_sequence_tendsto_iff`）。劣乗法性 `matrix_norm_submultiplicativity` は `Matrix.frobenius_norm_mul`、
   `matrix_norm_triangle_inequality` (2)(3) は `norm_smul`・`norm_sum_le`、`matrix_completeness` (2) は `Summable.of_norm` と
-  `norm_tsum_le_tsum_norm` である（`Mat(n, ℂ)` の完備性は成分ごとの位相の積の完備性で、有限次元の一般論を使わない）。
+  `norm_tsum_le_tsum_norm` である（`Mat(n, K)` の完備性は成分ごとの位相の積の完備性で、有限次元の一般論を使わない）。
 - 人手の (1) は「極限が存在する」で、`def_exp` (1) はその極限を `exp(A)` と定める。Lean の `exp(A)` は mathlib の
   `NormedSpace.exp A`（級数 `∑' (m!)⁻¹A^m` の和。`NormedSpace.exp_eq_tsum`。`TensorPow M` の `matExp A` はこれの名前）なので、
   (1) を「`S_N(A) → exp(A)`」の形で述べる。
@@ -32,30 +33,31 @@
 - `M_A := ‖I‖ + E(‖A‖)` の `E` は `real_exp_series_converges` の `realExpSeriesSum`、`E_N` は `realExpPartialSum`。
 
 必要十分版は置かない。主張は完備なノルム空間での絶対収束判定と劣乗法的なノルムの評価で、
-`Mat(n, ℂ)` から取り払ってよい構造（行列であること）を外しても、証明の手順は変わらず新しい情報を与えない。
+`Mat(n, K)` から取り払ってよい構造（行列であること）を外しても、証明の手順は変わらず新しい情報を与えない。
 -/
 import Ising2D.Representation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpSeriesConverges
 import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 namespace Ising2D
 
 open Filter Topology
 
-variable {n : Type*} [Fintype n] [DecidableEq n]
+variable {𝕂 : Type*} [RCLike 𝕂] {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- 人手 `matrix_exp_series_converges` の部分和 `S_N(A) := ∑_{m=0}^{N} (1/m!)A^m`（`A^0 := I`）。 -/
-noncomputable def matrixExpPartialSum (A : Matrix n n ℂ) (N : ℕ) : Matrix n n ℂ :=
-  ∑ m ∈ Finset.range (N + 1), ((Nat.factorial m : ℂ))⁻¹ • A ^ m
+noncomputable def matrixExpPartialSum (A : Matrix n n 𝕂) (N : ℕ) : Matrix n n 𝕂 :=
+  ∑ m ∈ Finset.range (N + 1), ((Nat.factorial m : 𝕂))⁻¹ • A ^ m
 
 section Frobenius
 
 attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNormedSpace
 
 /-- 人手 Step 1: `m ≥ 1` について `‖A^m‖ ≤ ‖A‖^m`（`m` についての帰納法）。 -/
-theorem norm_matrix_pow_le (A : Matrix n n ℂ) : ∀ m : ℕ, 1 ≤ m → ‖A ^ m‖ ≤ ‖A‖ ^ m
+theorem norm_matrix_pow_le (A : Matrix n n 𝕂) : ∀ m : ℕ, 1 ≤ m → ‖A ^ m‖ ≤ ‖A‖ ^ m
   | 0, h => absurd h (by norm_num)
   | 1, _ => by rw [pow_one, pow_one]                         -- `m = 1` のときは等号
   | m + 2, _ =>
@@ -67,73 +69,73 @@ theorem norm_matrix_pow_le (A : Matrix n n ℂ) : ∀ m : ℕ, 1 ≤ m → ‖A 
       _ = ‖A‖ ^ (m + 2) := (pow_succ _ _).symm               -- 冪の定義
 
 /-- 人手 Step 2 の項の等式: `‖(1/m!)A^m‖ = (1/m!)‖A^m‖`（`matrix_norm_triangle_inequality` (2)、`|1/m!| = 1/m!`）。 -/
-theorem norm_matrix_exp_term (A : Matrix n n ℂ) (m : ℕ) :
-    ‖((Nat.factorial m : ℂ))⁻¹ • A ^ m‖ = ‖A ^ m‖ / (Nat.factorial m : ℝ) := by
-  rw [norm_smul, norm_inv, Complex.norm_natCast, inv_mul_eq_div]
+theorem norm_matrix_exp_term (A : Matrix n n 𝕂) (m : ℕ) :
+    ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ = ‖A ^ m‖ / (Nat.factorial m : ℝ) := by
+  rw [norm_smul, norm_inv, RCLike.norm_natCast, inv_mul_eq_div]
 
 /-- 人手 Step 2 の 6 行の鎖: `∑_{m=0}^{N}‖(1/m!)A^m‖ ≤ ‖I‖ + E(‖A‖) = M_A`。 -/
-theorem sum_norm_matrix_exp_term_le (A : Matrix n n ℂ) (N : ℕ) :
-    ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : ℂ))⁻¹ • A ^ m‖
-      ≤ ‖(1 : Matrix n n ℂ)‖ + realExpSeriesSum ‖A‖ := by
+theorem sum_norm_matrix_exp_term_le (A : Matrix n n 𝕂) (N : ℕ) :
+    ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖
+      ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ := by
   have hE := (real_exp_series_converges (norm_nonneg A)).2.1 N  -- `real_exp_series_converges` (2)（`a → ‖A‖`）
   -- `E_N(‖A‖)` の `m = 0` の項は `‖A‖^0/0! = 1`
   have hEN : realExpPartialSum ‖A‖ N
       = ∑ m ∈ Finset.range N, ‖A‖ ^ (m + 1) / (Nat.factorial (m + 1) : ℝ) + 1 := by
     rw [realExpPartialSum, Finset.sum_range_succ']
     simp
-  calc ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : ℂ))⁻¹ • A ^ m‖
-      = ∑ m ∈ Finset.range N, ‖A ^ (m + 1)‖ / (Nat.factorial (m + 1) : ℝ) + ‖(1 : Matrix n n ℂ)‖ := by
+  calc ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖
+      = ∑ m ∈ Finset.range N, ‖A ^ (m + 1)‖ / (Nat.factorial (m + 1) : ℝ) + ‖(1 : Matrix n n 𝕂)‖ := by
         rw [Finset.sum_range_succ']                         -- `m = 0` の項は `‖A^0‖ = ‖I‖`、他の項は上の等式
         simp only [norm_matrix_exp_term]
         rw [pow_zero]
         simp
-    _ ≤ ∑ m ∈ Finset.range N, ‖A‖ ^ (m + 1) / (Nat.factorial (m + 1) : ℝ) + ‖(1 : Matrix n n ℂ)‖ := by
+    _ ≤ ∑ m ∈ Finset.range N, ‖A‖ ^ (m + 1) / (Nat.factorial (m + 1) : ℝ) + ‖(1 : Matrix n n 𝕂)‖ := by
         gcongr with m _                                     -- Step 1
         exact norm_matrix_pow_le A (m + 1) (by omega)
-    _ = ‖(1 : Matrix n n ℂ)‖ + (realExpPartialSum ‖A‖ N - 1) := by
+    _ = ‖(1 : Matrix n n 𝕂)‖ + (realExpPartialSum ‖A‖ N - 1) := by
         rw [hEN]; ring                                      -- `real_exp_series_converges` の `E_N(a)` の定義（`a → ‖A‖`）
-    _ ≤ ‖(1 : Matrix n n ℂ)‖ + realExpPartialSum ‖A‖ N := by linarith  -- `1 ≥ 0`
-    _ ≤ ‖(1 : Matrix n n ℂ)‖ + realExpSeriesSum ‖A‖ := by linarith  -- `real_exp_series_converges` (2)
+    _ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpPartialSum ‖A‖ N := by linarith  -- `1 ≥ 0`
+    _ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ := by linarith  -- `real_exp_series_converges` (2)
 
 /-- 人手 Step 2 の結論: 実数級数 `∑_m ‖(1/m!)A^m‖` は収束する（非負項の部分和は単調で、`M_A` で上に有界）。 -/
-theorem summable_norm_matrix_exp_term (A : Matrix n n ℂ) :
-    Summable fun m : ℕ => ‖((Nat.factorial m : ℂ))⁻¹ • A ^ m‖ := by
-  refine summable_of_sum_range_le (c := ‖(1 : Matrix n n ℂ)‖ + realExpSeriesSum ‖A‖)
+theorem summable_norm_matrix_exp_term (A : Matrix n n 𝕂) :
+    Summable fun m : ℕ => ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := by
+  refine summable_of_sum_range_le (c := ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖)
     (fun _ => norm_nonneg _) fun k => ?_
-  calc ∑ m ∈ Finset.range k, ‖((Nat.factorial m : ℂ))⁻¹ • A ^ m‖
-      ≤ ∑ m ∈ Finset.range (k + 1), ‖((Nat.factorial m : ℂ))⁻¹ • A ^ m‖ :=
+  calc ∑ m ∈ Finset.range k, ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖
+      ≤ ∑ m ∈ Finset.range (k + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ :=
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (Nat.le_succ k))
           fun _ _ _ => norm_nonneg _
-    _ ≤ ‖(1 : Matrix n n ℂ)‖ + realExpSeriesSum ‖A‖ := sum_norm_matrix_exp_term_le A k
+    _ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ := sum_norm_matrix_exp_term_le A k
 
-/-- **`matrix_exp_series_converges`**（`K = ℂ`、添字の有限集合 `n`）:
+/-- **`matrix_exp_series_converges`**（`K = ℝ` または `ℂ`、添字の有限集合 `n`）:
 (1) `S_N(A) → exp(A)`（`def_exp` (1) の `exp(A)` は、この極限）。
 (2) `M_A := ‖I‖ + E(‖A‖)` について、すべての `N` で `‖S_N(A)‖ ≤ M_A`、かつ `‖exp(A)‖ ≤ M_A`。 -/
-theorem matrix_exp_series_converges (A : Matrix n n ℂ) :
+theorem matrix_exp_series_converges (A : Matrix n n 𝕂) :
     Tendsto (matrixExpPartialSum A) atTop (𝓝 (NormedSpace.exp A)) ∧
-      (∀ N, ‖matrixExpPartialSum A N‖ ≤ ‖(1 : Matrix n n ℂ)‖ + realExpSeriesSum ‖A‖) ∧
-      ‖NormedSpace.exp A‖ ≤ ‖(1 : Matrix n n ℂ)‖ + realExpSeriesSum ‖A‖ := by
+      (∀ N, ‖matrixExpPartialSum A N‖ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖) ∧
+      ‖NormedSpace.exp A‖ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ := by
   have hnorm := summable_norm_matrix_exp_term A             -- Step 2
-  -- `Mat(n, ℂ)` の完備性は成分ごとの位相の積の完備性で取る（Frobenius ノルムの一様構造は積の一様構造と定義として同じ）。
+  -- `Mat(n, K)` の完備性は成分ごとの位相の積の完備性で取る（Frobenius ノルムの一様構造は積の一様構造と定義として同じ）。
   -- インスタンスの探索に任せると有限次元の一般論（`FiniteDimensional.complete`）を経るので、明示する。
   -- Step 3: `matrix_completeness` (2)（絶対収束判定）
-  have hsum : Summable fun m : ℕ => ((Nat.factorial m : ℂ))⁻¹ • A ^ m :=
-    @Summable.of_norm ℕ (Matrix n n ℂ) _ (Pi.complete fun _ : n => n → ℂ) _ hnorm
-  have hexp : NormedSpace.exp A = ∑' m : ℕ, ((Nat.factorial m : ℂ))⁻¹ • A ^ m := by
-    rw [NormedSpace.exp_eq_tsum ℂ]                          -- `def_exp` (1)
+  have hsum : Summable fun m : ℕ => ((Nat.factorial m : 𝕂))⁻¹ • A ^ m :=
+    @Summable.of_norm ℕ (Matrix n n 𝕂) _ (Pi.complete fun _ : n => n → 𝕂) _ hnorm
+  have hexp : NormedSpace.exp A = ∑' m : ℕ, ((Nat.factorial m : 𝕂))⁻¹ • A ^ m := by
+    rw [NormedSpace.exp_eq_tsum 𝕂]                          -- `def_exp` (1)
   refine ⟨?_, fun N => ?_, ?_⟩
   · -- (1): 和 `∑'` は部分和の極限
     rw [hexp]
     exact hsum.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
   · -- Step 4 の有限和: `matrix_norm_triangle_inequality` (3) を繰り返し用いる、と Step 2 の評価
     calc ‖matrixExpPartialSum A N‖
-        ≤ ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : ℂ))⁻¹ • A ^ m‖ := norm_sum_le _ _
-      _ ≤ ‖(1 : Matrix n n ℂ)‖ + realExpSeriesSum ‖A‖ := sum_norm_matrix_exp_term_le A N
+        ≤ ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := norm_sum_le _ _
+      _ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ := sum_norm_matrix_exp_term_le A N
   · -- Step 4 の無限和: `matrix_completeness` (2) の後半と Step 2 の評価
     calc ‖NormedSpace.exp A‖
-        = ‖∑' m : ℕ, ((Nat.factorial m : ℂ))⁻¹ • A ^ m‖ := by rw [hexp]
-      _ ≤ ∑' m : ℕ, ‖((Nat.factorial m : ℂ))⁻¹ • A ^ m‖ := norm_tsum_le_tsum_norm hnorm
-      _ ≤ ‖(1 : Matrix n n ℂ)‖ + realExpSeriesSum ‖A‖ :=
+        = ‖∑' m : ℕ, ((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := by rw [hexp]
+      _ ≤ ∑' m : ℕ, ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := norm_tsum_le_tsum_norm hnorm
+      _ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ :=
           Real.tsum_le_of_sum_range_le (fun _ => norm_nonneg _) fun k =>
             (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (Nat.le_succ k))
               fun _ _ _ => norm_nonneg _).trans (sum_norm_matrix_exp_term_le A k)

@@ -57,6 +57,7 @@ Step 1 の鎖 `trace_Vprime_step1` を右辺から左辺へ）は、`trace_Vprim
 （`tr(Q̌_ε) = 1` になったことの直接の帰結）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenvaluesCheckVprime
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimCheckJointEigenspace
@@ -112,8 +113,7 @@ theorem Vprime_mul_Vprime_neg (g : CheckIdx M → ℝ) :
 = (exp(−ǧ))_ℂ(IQ̌_ε) = (exp(−ǧ))_ℂQ̌_ε`。
 人手の `(V̌')^{-1}`（`def_check_Vprime` (2) の `V̌' ∈ R^×` の逆元）が Lean の `↑(F.VprimeUnits g)⁻¹`、人手の `Q̌_ε` が `F.Qproj T`
 （`ε` と `T` は `finsetOfBinWord` で対応する）、人手の `ǧ(ε)` が `F.gval g T` である。
-人手が引く `scalar_exp_product`・`scalar_exp_zero` は、`real_exp_positive` の具体版と同じく mathlib の `Real.exp_add`・`Real.exp_zero` で表す
-（`def_scalar_exp` の Lean の具体版は無い）。`scalar_multiple_is_associative` は `Mat(2^M, ℂ)` の場合の具体版 `scalar_multiple_is_associative_tensorPow` を 1 回使う。
+人手が引く `scalar_exp_product`・`scalar_exp_zero` は、具体版 `real_scalar_exp_product`・`real_scalar_exp_zero` で引く。`scalar_multiple_is_associative` は `Mat(2^M, ℂ)` の場合の具体版 `scalar_multiple_is_associative_tensorPow` を 1 回使う。
 `mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` を 1 回使う。 -/
 theorem Vprime_inv_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
     (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M) * F.Qproj T
@@ -123,14 +123,14 @@ theorem Vprime_inv_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) 
         rw [one_smul_tensorPow]                         -- `scalar_multiple_by_one`（`A → Q̌_ε`）を右辺から左辺へ
     _ = (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
           * (((Real.exp 0 : ℝ) : ℂ) • F.Qproj T) := by
-        rw [Real.exp_zero, Complex.ofReal_one]          -- `scalar_exp_zero`（`K → ℝ`）を右辺から左辺へ
+        rw [real_scalar_exp_zero, Complex.ofReal_one]   -- `scalar_exp_zero`（`K → ℝ`）を右辺から左辺へ
                                                         -- （`1_ℂ = (1)_ℂ` は `inclusion_rr_to_cc` の略記。Lean では `Complex.ofReal_one`）
     _ = (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
           * (((Real.exp (-(F.gval g T) + F.gval g T) : ℝ) : ℂ) • F.Qproj T) := by
         rw [neg_add_cancel]                             -- ℝ で `−a + a = 0`（`a → ǧ(ε)`）を右辺から左辺へ
     _ = (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
           * (((Real.exp (-(F.gval g T)) * Real.exp (F.gval g T) : ℝ) : ℂ) • F.Qproj T) := by
-        rw [Real.exp_add]                               -- `scalar_exp_product`（`K → ℝ`、`x → −ǧ(ε)`、`y → ǧ(ε)`）を右辺から左辺へ
+        rw [← real_scalar_exp_product]                 -- `scalar_exp_product`（`K → ℝ`、`x → −ǧ(ε)`、`y → ǧ(ε)`）を右辺から左辺へ
     _ = (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
           * ((((Real.exp (-(F.gval g T)) : ℝ) : ℂ) * ((Real.exp (F.gval g T) : ℝ) : ℂ)) • F.Qproj T) := by
         rw [real_inclusion_mul]                         -- `real_inclusion_preserves_product`

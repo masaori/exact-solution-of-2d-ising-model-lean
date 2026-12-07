@@ -32,8 +32,7 @@
 * `checkPhase M (-j) λ` を人手の `f_{j,λ} = exp(i(j_ℝ θ~_λ)_ℂ)` と読む段（`checkPhase_neg_eq_exp_I_mul`）、
   `checkPhase M k λ` を `e_{k,λ}` と読む段（`checkPhase_eq_exp_neg_I_mul`）、和 `∑ exp(i(n_ℝ θ~)_ℂ)` を
   `antiperiodic_exp_sum` の Lean の形 `∑ exp(i n_ℂ θ~_ℂ)` に直す段（`exp_I_mul_int_mul_real`）は人手の行ではなく読みである。
-* 指数法則 `scalar_exp_product` の行は、`def_scalar_exp` の具体版が Lean に無いので mathlib の `Complex.exp_add` で表す
-  （`ClaimConjugateIndex.lean`・`ClaimAnticommutatorCheckZY.lean` と同じ扱い）。
+* 指数法則 `scalar_exp_product` の行は、具体版 `complex_scalar_exp_product`（`ClaimScalarExpProductAndZero.lean`）で引く。
   `finite_sum_of_scalar_multiples`・`finite_sum_of_scalar_multiples_of_one_matrix` の行は `TensorPow M` に当てられる具体版が無く、
   mathlib の `Finset.smul_sum`・`Finset.sum_smul` で表す。`finite_sum_of_matrices_with_single_nonzero_term` の行は
   具体版 `finite_sum_of_matrices_with_single_nonzero_term` で表す。`scalar_multiple_is_associative`・
@@ -47,6 +46,7 @@
   1 段に吸収しているからである（具体版の calc の 3 段が必要十分版の 1 段に当たる。ほかの段は同じ順で対応する）。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimConjugateIndex
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimAnticommutatorCheckZY
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimZYGenerateAlgebra
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
@@ -166,13 +166,13 @@ theorem inverse_dft_check (hM : M ≠ 0) (x : Fin M → TensorPow M) (m : Fin M)
           * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ)
             * thetaTilde M (finIndexToZZ M μ) : ℝ) : ℂ))) • x j := by
         simp_rw [checkPhase_neg_eq_exp_I_mul hM, checkPhase_eq_exp_neg_I_mul hM]
-      -- (∵ scalar_exp_product を K = ℂ で N^2 個の項へ同時適用。Lean は mathlib の Complex.exp_add)
+      -- (∵ scalar_exp_product を K = ℂ で N^2 個の項へ同時適用)
     _ = ∑ j : Fin M, (∑ μ : Fin M,
           Complex.exp (Complex.I * ((((finIndexToZZ M m : ℤ) : ℝ)
             * thetaTilde M (finIndexToZZ M μ) : ℝ) : ℂ)
           + (-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ)
             * thetaTilde M (finIndexToZZ M μ) : ℝ) : ℂ))) • x j := by
-        simp_rw [← Complex.exp_add]
+        simp_rw [complex_scalar_exp_product]
       -- (∵ 準備 2 の複素数の鎖を全ての (k, μ) へ同時適用)
     _ = ∑ j : Fin M, (∑ μ : Fin M,
           Complex.exp (Complex.I * ((((finIndexToZZ M m - finIndexToZZ M j : ℤ) : ℝ)

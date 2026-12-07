@@ -77,6 +77,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 
 namespace Ising2D
 
@@ -199,11 +200,13 @@ theorem checkPhase_eq_exp (hM : M ≠ 0) (k μ : ℤ) :
 theorem checkPhase_zero_left (M : ℕ) (μ : ℤ) : checkPhase M 0 μ = 1 := by
   simp [checkPhase]
 
-/-- 位相因子は掛けると周波数が足される。 -/
+/-- 位相因子は掛けると周波数が足される: `e^{-i(k+l)θ~_μ} = e^{-ikθ~_μ}e^{-ilθ~_μ}`
+（`theorem_exp_product` の `n = 1`、`K = ℂ` の具体版 `complex_exp_add_of_exp_product`）。 -/
 theorem checkPhase_add_left (M : ℕ) (k l μ : ℤ) :
     checkPhase M (k + l) μ = checkPhase M k μ * checkPhase M l μ := by
-  rw [checkPhase, checkPhase, checkPhase, ← expPhase_add]
+  rw [checkPhase, checkPhase, checkPhase, expPhase, expPhase, expPhase, ← complex_exp_add_of_exp_product]
   congr 1
+  push_cast
   ring
 
 /-- **原文 `half_integer_phase_antiperiodicity`（反周期性）**: `e^{-iM θ~_μ} = -1`。

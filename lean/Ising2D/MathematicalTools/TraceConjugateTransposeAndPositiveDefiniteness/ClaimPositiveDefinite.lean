@@ -32,6 +32,9 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerTranspose
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowStarOfProductAndLinearCombination
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimExpOfHermitianIsHermitian
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimIdentityMatrixIsPositiveDefinite
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowPositiveDefiniteCongruenceRealMultipleAndTrace
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimTensorPowExpOfNegativeIsLeftInverse
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealMultipleOfHermitianIsHermitian
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimConjugateTransposeOfPauliMatrices
@@ -39,6 +42,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 
 namespace Ising2D
 
@@ -285,9 +289,11 @@ section PosDef
 
 原文は `T := exp(S/2)` について `exp(S) = T^*(IT)` と書き、`I` が正定値であること（`identity_matrix_is_positive_definite`）と
 `T' := exp(-S/2)` が `T'T = I` を満たすこと（`exp_of_negative_is_left_inverse`）から `congruence_preserves_positive_definite` で示す。
-ここでは `exp(S/2)` の可逆性 → `A^* A` が正定値（mathlib の `Matrix.PosDef.conjTranspose_mul_self`）で示しており、人手の段とは一対一でない。
+Lean も同じ段で示す: `I` の正定値は `identity_matrix_is_positive_definite_tensorPow`、`T'T = I` は `matExp_neg_mul_matExp_tensorPow`、
+合同は `congruence_preserves_positive_definite_tensorPow`（`A → I`, `B → T`, `B' → T'`）を引く。
 人手の `H := (1/2)_ℂ S` の `H^* = H`（`real_multiple_of_hermitian_is_hermitian` の `α = 1/2`）と、`T^* = T`（`exp_of_hermitian_is_hermitian` を
-`H` に当てはめる）は、それぞれの具体版 `real_multiple_isHermitian_tensorPow`・`matExp_conjTranspose_of_conjTranspose_eq` を引く。 -/
+`H` に当てはめる）は、それぞれの具体版 `real_multiple_isHermitian_tensorPow`・`matExp_conjTranspose_of_conjTranspose_eq` を引き、
+人手の `exp(H)exp(H) = exp(H+H)`（`theorem_exp_product` の `K = ℂ`）はその具体版 `matrix_exp_product` を引く。 -/
 theorem posDef_exp_of_isHermitian {M : ℕ} {S : TensorPow M} (hS : S.IsHermitian) :
     IsPositiveDefiniteTensorPow (NormedSpace.exp S) := by
   -- 人手の `H := (1/2)_ℂ S`（`inclusion_rr_to_cc`）
@@ -295,21 +301,25 @@ theorem posDef_exp_of_isHermitian {M : ℕ} {S : TensorPow M} (hS : S.IsHermitia
   -- 人手の `H^* = H`（`real_multiple_of_hermitian_is_hermitian` の `α = 1/2`）
   have hhalf : X.IsHermitian := real_multiple_isHermitian_tensorPow (1 / 2) hS
   have hsq : NormedSpace.exp X * NormedSpace.exp X = NormedSpace.exp S := by
-    rw [← Matrix.exp_add_of_commute _ _ (Commute.refl _), hX, ← two_smul ℂ, smul_smul]
+    -- 人手の `exp(H)exp(H) = exp(H+H)`（`theorem_exp_product` の `K = ℂ` と `HH = HH`）
+    rw [matrix_exp_product X X rfl, hX, ← two_smul ℂ, smul_smul]
     norm_num
-  have hinj : Function.Injective (NormedSpace.exp X).mulVec :=
-    Matrix.mulVec_injective_of_isUnit (Matrix.isUnit_exp _)
-  have h := Matrix.PosDef.conjTranspose_mul_self (NormedSpace.exp X) hinj
   -- 人手 `T^* = T`（`exp_of_hermitian_is_hermitian`、`S → H = S/2`）
   have hT : (NormedSpace.exp X)ᴴ = NormedSpace.exp X := matExp_conjTranspose_of_conjTranspose_eq X hhalf
-  rw [hT, hsq] at h
-  -- mathlib の `Matrix.PosDef` の結論を `def_hermitian_positive_definite` の正定値（`IsPositiveDefiniteTensorPow`）で読む:
-  -- `0 < x^*Ax`（`ℂ` の順序 `ComplexOrder`）は `0 < Re(x^*Ax)` かつ `Im(x^*Ax) = 0`（`Complex.pos_iff`）なので `x^*Ax = (Re(x^*Ax))_ℂ`
-  refine ⟨h.isHermitian.eq, fun x hx => ?_⟩
-  have hx' := Complex.pos_iff.mp (h.dotProduct_mulVec_pos hx)
-  rw [dotProduct_mulVec_eq_conjugateBilinearValue] at hx'
-  exact ⟨(conjugateBilinearValue x (NormedSpace.exp S) x).re, hx'.1,
-    Complex.ext rfl (by rw [Complex.ofReal_im, ← hx'.2])⟩
+  -- 人手 `T'T = I`（`exp_of_negative_is_left_inverse` を `H` に当てはめる。`T' := exp(-H)`）
+  have hT' : matExp (-X) * NormedSpace.exp X = 1 := matExp_neg_mul_matExp_tensorPow X
+  -- 人手の主の鎖 `exp(S) = exp(H+H) = exp(H)exp(H) = TT = T^*T = T^*(IT)`
+  have hchain : NormedSpace.exp S = (NormedSpace.exp X)ᴴ * (1 * NormedSpace.exp X) :=
+    calc NormedSpace.exp S
+        = NormedSpace.exp X * NormedSpace.exp X := hsq.symm
+                                  -- `H+H = S`、`theorem_exp_product`（`K = ℂ`、`HH = HH`）、`T` の定義
+      _ = (NormedSpace.exp X)ᴴ * NormedSpace.exp X := by rw [hT]               -- `T^* = T`
+      _ = (NormedSpace.exp X)ᴴ * (1 * NormedSpace.exp X) := by
+          rw [identity_matrix_mul_tensorPow]                                     -- `identity_matrix_is_left_unit_of_mat_mult`
+  -- 人手 `identity_matrix_is_positive_definite` より `I` は正定値、`T'T = I` なので
+  -- `congruence_preserves_positive_definite`（`A = I`, `B = T`, `B' = T'`）より `T^*(IT)` は正定値
+  rw [hchain]
+  exact congruence_preserves_positive_definite_tensorPow identity_matrix_is_positive_definite_tensorPow hT'
 
 end PosDef
 

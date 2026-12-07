@@ -622,6 +622,24 @@ targets=(
   Ising2D.matrixExp_diagonal
   Ising2D.matrixExp_diagonal_apply
   Ising2D.matExp_diagonal
+  Ising2D.oneByOneReal_eq_of_entry
+  Ising2D.oneByOneComplex_eq_of_entry
+  Ising2D.real_exp_eq_oneByOne_exp_entry
+  Ising2D.complex_exp_eq_oneByOne_exp_entry
+  Ising2D.real_scalar_exp_product
+  Ising2D.complex_scalar_exp_product
+  Ising2D.oneByOne_exp_zero_real
+  Ising2D.oneByOne_exp_zero_complex
+  Ising2D.real_scalar_exp_zero
+  Ising2D.complex_scalar_exp_zero
+  Ising2D.matrix_exp_product
+  Ising2D.real_exp_add_of_exp_product
+  Ising2D.complex_exp_add_of_exp_product
+  Ising2D.zero_matrix_pow_succ
+  Ising2D.summable_inv_factorial_succ
+  Ising2D.matrix_exp_zero
+  Ising2D.ad_binomial_pascal
+  Ising2D.ad_binomial_pascal_zero
   Ising2D.real_exp_mul_exp_neg
   Ising2D.real_exp_ne_zero
   Ising2D.real_exp_nonneg
@@ -734,7 +752,6 @@ targets=(
   Ising2D.trace_binWordSum_tensorPow
   Ising2D.trace_binaryWordMatrixSum_tensorPow
   Ising2D.conjugateBilinearValue
-  Ising2D.dotProduct_mulVec_eq_conjugateBilinearValue
   Ising2D.IsPositiveDefiniteTensorPow
   Ising2D.standardBasisVec_ne_zero
   Ising2D.star_kroneckerDelta
@@ -782,6 +799,8 @@ targets=(
   Ising2D.positive_real_multiple_preserves_positive_definite_tensorPow_of_necSuf
   Ising2D.isPositiveDefiniteTensorPow_iff_by_kronecker_numbering
   Ising2D.congruence_preserves_positive_definite_tensorPow
+  Ising2D.identity_matrix_is_positive_definite
+  Ising2D.identity_matrix_is_positive_definite_tensorPow
   Ising2D.positive_real_multiple_preserves_positive_definite_tensorPow
   Ising2D.trace_of_positive_definite_is_positive_tensorPow
   Ising2D.Z_transpose
@@ -1759,6 +1778,9 @@ targets=(
   Ising2D.thetaTilde_mul_M
   Ising2D.odd_two_mul_sub_one
   Ising2D.gamma2_thetaTilde_ne_zero
+  Ising2D.gamma2_step1_a_mul_b
+  Ising2D.gamma2_step1_a_ne_zero
+  Ising2D.gamma2_step1_zero
   Ising2D.cos_thetaTilde_eq_neg_one_of_sin_eq_zero
   Ising2D.gamma2_neg_thetaTilde_ne_zero
   Ising2D.gamma2_thetaTilde_ne_zero_checkIndex

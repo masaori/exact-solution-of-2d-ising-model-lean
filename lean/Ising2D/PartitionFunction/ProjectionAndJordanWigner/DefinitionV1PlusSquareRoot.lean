@@ -30,12 +30,12 @@
 - 人手の `κ := (K_1)_ℂ` は、Lean の `K1 : ℂ` がはじめから複素数なので `κ = K1` と置くだけである。
 - 人手の `c`・`X`・`c_1, c_2` は、`c = i·2_ℂ^{-1}κ`・`X = cH_1^{(+)}` の等式を持つ変数として置き、「`c` の定義」「`X` の定義」の行を
   その等式による書き換えの段にした。`c_1, c_2` は `![c, c] : Fin 2 → ℂ` の 2 つの成分で、`c_1 = c_2 = c` は定義から（`rfl`）出る。
-- 準備の `XX = XX`（等号の反射律）は `Commute.refl`。
+- 準備の `XX = XX`（等号の反射律）は `rfl`。
 - 主張の 2 行目の `def_V1_plus_square_root` は、Lean の定義の係数 `(1/2 : ℂ) * √-1 * K_1` を人手の読み
   `i/2 = i·2_ℂ^{-1}`（`def_complex_quotient`、`z→i, w→2_ℂ`）へ直す
   `V1plusHalf_coeff_eq` を通す（Lean の `(1 / 2 : ℂ)` を `((1/2 : ℝ) : ℂ)` と読み、`real_inclusion_of_one_half_is_inverse_of_two`
   と積の可換律で `i·2_ℂ^{-1}` にする）。定義の係数を人手の形に替えるのは状態台帳の別の件である。
-- `theorem_exp_product` は Lean の具体版が無く、ほかのファイルと同じく mathlib の `Matrix.exp_add_of_commute` を引く。
+- `theorem_exp_product` はその具体版 `matrix_exp_product` を引く。
 - `def_finite_sum_of_complex_numbers` の `m = 1` と `m + 1 = 2` の段は、Lean の `Fin 2` の上の和が本文の一項の式と帰納の式を満たす補題
   `finset_sum_fin_complex_eq_finite_sum_of_complex_numbers` で出す（人手の添字 `1, 2` は Lean の `0, 1`）。
   `def_finite_sum_of_matrices` の `r = 1` と `r + 1 = 2` の段は `Fin.sum_univ_castSucc`・`Fin.sum_univ_one` で出す。`finite_sum_of_scalar_multiples_of_one_matrix`（`r → 2`）は
@@ -44,8 +44,8 @@
   `2_ℂ ∈ ℂ^×` の逆元の性質 `2_ℂ^{-1}2_ℂ = 1_ℂ`（`multiplicative_group_of_cc`）は `def_complex_inverse` の具体版 `complex_inv_mul_cancel`、`2_ℂ ≠ 0_ℂ` は `real_inclusion_two_ne_zero`。
 - 人手の主張の前置き `M_col ≥ 2` は証明で使わないので、Lean の主張は `M` に条件を付けない。
 
-必要十分版は置かない。平方根性の核「可換な `X, X` について `exp X exp X = exp(X+X)`」は mathlib の
-`Matrix.exp_add_of_commute` そのものであり、残りは具体的な二つの数 `c + c` の計算と二項の有限和の展開で、ほどく構造が無い。
+必要十分版は置かない。平方根性の核「可換な `X, X` について `exp X exp X = exp(X+X)`」は
+`theorem_exp_product` の具体版 `matrix_exp_product` そのものであり、残りは具体的な二つの数 `c + c` の計算と二項の有限和の展開で、ほどく構造が無い。
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionTransferMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimOnePlusOneIsTwoInCC
@@ -54,6 +54,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 
 namespace Ising2D
 
@@ -116,13 +117,13 @@ theorem V1_plus_square_root_property (K1 : ℂ) :
   obtain ⟨c, hc⟩ : ∃ c : ℂ, c = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * K1 := ⟨_, rfl⟩
   obtain ⟨X, hX⟩ : ∃ X : TensorPow M, X = c • H1plus M := ⟨_, rfl⟩
   -- 準備の `XX = XX`（等号の反射律）
-  have hXX : Commute X X := Commute.refl X
+  have hXX : X * X = X * X := rfl
   calc V1plusHalf M K1 ^ 2
       = V1plusHalf M K1 * V1plusHalf M K1 := sq _       -- `A^2 := AA`
     _ = matExp X * matExp X := by
         rw [V1plusHalf, V1plusHalf_coeff_eq, ← hc, ← hX]
                                                         -- `def_V1_plus_square_root`（係数の読み `i/2 = i·2_ℂ^{-1}`（`def_complex_quotient`）は `V1plusHalf_coeff_eq`）と `c`・`X` の定義を 2 箇所へ
-    _ = matExp (X + X) := (Matrix.exp_add_of_commute X X hXX).symm
+    _ = matExp (X + X) := matrix_exp_product X X hXX
                                                         -- `theorem_exp_product`（`n → 2^{M_col}`、`K → ℂ`、`A, B → X`）と準備の `XX = XX`
     _ = matExp (c • H1plus M + c • H1plus M) := by
         rw [hX]                                         -- `X` の定義を 2 箇所へ
