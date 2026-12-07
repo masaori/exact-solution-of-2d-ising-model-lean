@@ -319,6 +319,14 @@ theorem linearity_of_T_V2 {K2 : ℝ} (hK2 : 0 < K2)
     TConj (V2Units M hK2) (a • checkZ M μ + b • checkY M μ)
       = a • TConj (V2Units M hK2) (checkZ M μ)
         + b • TConj (V2Units M hK2) (checkY M μ) :=
-  by simpa only [TConj_apply, TConjMatrix] using linearity_of_T_on_check (V2Units M hK2) a b (checkZ M μ) (checkY M μ)
+  by
+    let hunit := isUnit_V2 (M := M) hK2
+    have hunit_eq : hunit.unit = V2Units M hK2 := by
+      apply Units.ext
+      rw [hunit.unit_spec]
+      rfl
+    rw [← hunit_eq]
+    simpa only [TConj_apply, TConjMatrix] using
+      linearity_of_T_on_check hunit.unit a b (checkZ M μ) (checkY M μ)
 
 end Ising2D

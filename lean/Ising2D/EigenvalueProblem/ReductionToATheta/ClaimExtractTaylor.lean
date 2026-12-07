@@ -62,8 +62,7 @@ variable {M : ℕ}
 
 attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNormSMulClass
 
-/- `toFinPowAlgEquiv M` の underlying `Equiv` と定義上一致する。
-   `Matrix.toEquiv_reindexAlgEquiv` は両者が `Matrix.reindex` であることを述べる。 -/
+/- 配位添字と `Fin (2 ^ M)` の添字を付け替える。 -/
 private noncomputable def finReindex (M : ℕ) :
     TensorPow M ≃ Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ :=
   Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv

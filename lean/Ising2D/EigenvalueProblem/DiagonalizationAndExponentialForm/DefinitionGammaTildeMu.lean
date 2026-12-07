@@ -30,6 +30,7 @@ import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimDetATild
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimArccoshProperties
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 
 namespace Ising2D
@@ -211,7 +212,7 @@ theorem lambda_separation {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     calc lambdaPlusR P.const (thetaTilde M μ)
         = Real.exp (gammaTilde P M μ) := lambdaPlusR_eq_exp P hM μ
                                         -- Step 2
-      _ > Real.exp 0 := Real.exp_lt_exp.2 hγ
+      _ > Real.exp 0 := real_exp_strictly_increasing 0 _ hγ
                                         -- `real_exp_strictly_increasing` を `0 < t` に適用
       _ = 1 := real_scalar_exp_zero     -- `scalar_exp_zero`（`K = ℝ`）
   · -- Step 3 の 2 本目の鎖: `1 = exp(0) > exp(-t) = λ_{-,μ}`
@@ -219,7 +220,7 @@ theorem lambda_separation {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     calc (1 : ℝ)
         = Real.exp 0 := real_scalar_exp_zero.symm
                                         -- `scalar_exp_zero`（`K = ℝ`）
-      _ > Real.exp (-gammaTilde P M μ) := Real.exp_lt_exp.2 hneg
+      _ > Real.exp (-gammaTilde P M μ) := real_exp_strictly_increasing _ 0 hneg
                                         -- `real_exp_strictly_increasing` を `-t < 0` に適用
       _ = lambdaMinusR P.const (thetaTilde M μ) := (lambdaMinusR_eq_exp P hM μ).symm
                                         -- Step 2

@@ -817,7 +817,7 @@ cd lean
 3. **添字型がスピン配置そのもの。** `Fin M → Fin 2` は「各サイトの 2 準位の値」を表すので、
    サイト局所演算子（`σ^x_k` など）を Kronecker 積の再帰なしに直接書ける。
    なお `Fin (2^M)` を添字にした Kronecker 表現は
-   **`TensorPow M` の添字の付け替えにすぎない**（`Ising2D.toFinPowAlgEquiv` で ℂ-代数同型を証明済み）。
+   **`TensorPow M` の添字の付け替えにすぎない**（`finFunctionFinEquiv` と `Matrix.reindex` で対応する）。
    表現力は同じで、`Fin (2^M)` 側は `finFunctionFinEquiv` による添字変換が全体に散らばる分だけ不利。
 4. **行列式・跡・固有値・`Matrix.reindex` など行列固有の API が全部使える。**
    対角化（`parts/008_...` の `P_μ`, `D_μ`）で必要になる。
@@ -983,7 +983,6 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.tensorPowBasis` | 基底のテンソル冪はテンソル冪の基底（抽象テンソル冪。本文の `<tensor_basis>` の具体版ではない） | なし |
 | `Ising2D.matTensorPowBasis` | 上を `Mat(2,ℂ)` に適用したもの（本文の `<tensor_basis>` の具体版ではない） | なし |
 | `Ising2D.tensorPowAlgEquiv` | 抽象テンソル冪 ≃ₐ[ℂ] 行列表現 | 表現の選択（新規） |
-| `Ising2D.toFinPowAlgEquiv` | 行列表現 ≃ₐ[ℂ] `Matrix (Fin (2^M)) (Fin (2^M)) ℂ` | 表現の選択（新規） |
 | `Ising2D.E_mul_E` | 行列単位の積公式 `E_IJ E_KL = δ_JK E_IL` | `<centralizer_is_scalar>` Step 2 |
 | `Ising2D.one_eq_sum_E` | `I = Σ_P E_PP` | `<centralizer_is_scalar>` Step 2 |
 | `Ising2D.scalar_identity_commutes` | `[c·I, A] = O`（`Mat(n, ℂ)`、交換子は `matComm`） | `<scalar_identity_commutes>` |

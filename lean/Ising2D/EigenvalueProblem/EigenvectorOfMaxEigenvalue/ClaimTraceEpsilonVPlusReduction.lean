@@ -39,8 +39,9 @@ Step 2 の最初の鎖と最後の鎖の根拠は、`V1_plus_exponential_represe
 
 Step 2 の真ん中の鎖は、人手どおり `exponential_series_of_even_odd_power_terms`（具体版は
 `EigenvalueProblem/ReductionToATheta/ClaimExponentialSeriesOfEvenOddPowerTerms.lean`）を当てる。その具体版は人手の `Mat(d,ℂ)` を
-添字が `Fin d` の行列で述べ、`TensorPow M` は添字が `Conf M` なので、添字を付け替える写像 `Φ := toFinPowAlgEquiv M`
-（`Representation.lean`）で移して当て、逆写像で戻す。`Φ` で移す段・戻す段と、`def_exp` (1) の `Finset.range` の上の部分和と
+添字が `Fin d` の行列で述べ、`TensorPow M` は添字が `Conf M` なので、添字を付け替える写像
+`Φ := Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv` で移して当て、添字の全単射で元の等式を得る。
+`Φ` で移す段と、`def_exp` (1) の `Finset.range` の上の部分和と
 係数 `(n! : ℂ)⁻¹` を人手の添字 `{0, …, N}` と係数 `(1/n!)_ℂ` へ読み替える段（`toFinPow_matExp_eq_evenOddSeriesSum`）は人手の行ではない。
 真ん中の鎖と `T_n` の 2 つの場合には必要十分版を置かない。引いている `exponential_series_of_even_odd_power_terms` は
 中間目標「各項」「部分和」「差」を行列の成分の鎖で示すので、同じ手順のまま抽象度を上げられないからである（手順を替えると
@@ -235,10 +236,9 @@ theorem smul_pow_tensorPow (κ : ℂ) (X : TensorPow M) (n : ℕ) : (κ • X) ^
 人手は `exponential_series_of_even_odd_power_terms` を `d = 2^{M_col}`、`x = K_1`、`A = I`、`B = εG`、`c = 1_ℂ`、
 `T_n := (κ(εG))^n` で当てる。その主張の Lean の具体版は人手の `Mat(d,ℂ)` を添字が `Fin d` の行列で述べ、
 `TensorPow M` の行列は添字が `Conf M` である。そこで添字を付け替える写像
-`Φ := toFinPowAlgEquiv M : TensorPow M → Matrix (Fin (2^M)) (Fin (2^M)) ℂ`（`Representation.lean`。
-`finFunctionFinEquiv : Conf M ≃ Fin (2^M)` による付け替えで、和・積・スカラー倍を保つ全単射）に名前を付け、
-主張は `Φ` で移した列 `Φ(T_n)` と `A = Φ(I)`、`B = Φ(εG)` に当て、結果を逆写像 `Φ^{-1}` で戻す。
-`Φ` で移す段と戻す段は人手の行ではない（人手は `⊠` で作った行列をはじめから `Mat(2^{M_col},ℂ)` の元として書いている）。
+`Φ := Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv : TensorPow M ≃ Matrix (Fin (2^M)) (Fin (2^M)) ℂ`。
+主張は `Φ` で移した列 `Φ(T_n)` と `A = Φ(I)`、`B = Φ(εG)` に当て、全単射の単射性で元の等式を得る。
+`Φ` で移す段は人手の行ではない（人手は `⊠` で作った行列をはじめから `Mat(2^{M_col},ℂ)` の元として書いている）。
 `Φ` の番号の付け方（`finFunctionFinEquiv` の `Σ_i f(i)2^i`、0 から数え先頭の成分が最下位の桁）は人手 `def_kronecker` の
 `ν(I) = 1 + Σ_k(i_k−1)2^{M−k}` と別の全単射だが、移して当ててから戻すので、結論は付け替えの選び方によらない。
 級数の和と収束は `def_matrix_norm` の行列ノルムと値が一致する mathlib の Frobenius ノルムによる
@@ -256,7 +256,8 @@ Lean の `matExp` は mathlib の `NormedSpace.exp` で、`def_exp` (1) の級�
 それを `Φ` で移して部分和の添字と係数を読み替えるのは `toFinPow_eq_evenOddSeriesSum_of_hasSum`
 （`EigenvalueProblem/ReductionToATheta/SeriesSumUnderReindexToFin.lean`。人手の行ではない）。 -/
 theorem toFinPow_matExp_eq_evenOddSeriesSum (X : TensorPow M) :
-    toFinPowAlgEquiv M (matExp X) = evenOddSeriesSum (fun n => toFinPowAlgEquiv M (X ^ n)) :=
+    Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (matExp X) =
+      evenOddSeriesSum (fun n => Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (X ^ n)) :=
   toFinPow_eq_evenOddSeriesSum_of_hasSum (matExp_hasSum X)
 
 /-- 人手 Step 2 の `T_n := (κ(εG))^n` の `n` が偶数の場合 `T_n = κ^nI`。人手の「(P4)・(P3) より」の 2 段と calc の 2 段が 1 対 1 である。 -/
@@ -284,38 +285,44 @@ theorem smul_epsilon_mul_boundaryG_pow_of_odd (hM : 2 ≤ M) (κ : ℂ) {n : ℕ
 
 /-- **人手 `trace_of_epsilon_V_plus` Step 2 の真ん中の鎖**: `exp(κ(εG)) = (cosh K_1)_ℂI + (sinh K_1)_ℂ(εG)`。
 
-人手の 3 行が calc の印 `人手 1`〜`人手 3` の段に 1 対 1 で対応する。最初の段（`Φ` で移して戻す）と最後の段
-（`Φ^{-1}` が和とスカラー倍を保ち `Φ^{-1}(Φ(Y)) = Y`）は、添字の付け替え `Φ` のための段で人手の行ではない。
+人手の 3 行が calc の印 `人手 1`〜`人手 3` の段に 1 対 1 で対応する。冒頭の単射性の適用と最後の段
+（`Φ` が和とスカラー倍を成分ごとに保つ）は、添字の付け替えのための段で人手の行ではない。
 `人手 2` は `exponential_series_of_even_odd_power_terms`（級数の和の主張）を `d = 2^M`、`x = K_1`、`A = Φ(I)`、`B = Φ(εG)`、`c = 1_ℂ`、
 `T_n := Φ((κ(εG))^n)` で当てる（仮定は `smul_epsilon_mul_boundaryG_pow_of_even`・`smul_epsilon_mul_boundaryG_pow_of_odd` を `Φ` で移したもの。
 `Φ` はスカラー倍を保つ）。 -/
 theorem exp_epsilon_mul_boundaryG (hM : 2 ≤ M) (K1 : ℝ) :
     matExp ((K1 : ℂ) • (epsilon M * boundaryG M (by omega)))
       = ((Real.cosh K1 : ℝ) : ℂ) • (1 : TensorPow M)
-        + ((Real.sinh K1 : ℝ) : ℂ) • (epsilon M * boundaryG M (by omega)) :=
-  calc matExp ((K1 : ℂ) • (epsilon M * boundaryG M (by omega)))
-      = (toFinPowAlgEquiv M).symm (toFinPowAlgEquiv M (matExp ((K1 : ℂ) • (epsilon M * boundaryG M (by omega))))) :=
-        ((toFinPowAlgEquiv M).symm_apply_apply _).symm       -- `Φ` で移して戻す
-    _ = (toFinPowAlgEquiv M).symm (evenOddSeriesSum
-          (fun n => toFinPowAlgEquiv M (((K1 : ℂ) • (epsilon M * boundaryG M (by omega))) ^ n))) := by
-        rw [toFinPow_matExp_eq_evenOddSeriesSum]              -- 人手 1: `def_exp` (1)
-    _ = (toFinPowAlgEquiv M).symm (((Real.cosh K1 : ℝ) : ℂ) • toFinPowAlgEquiv M (1 : TensorPow M)
-          + (1 * ((Real.sinh K1 : ℝ) : ℂ)) • toFinPowAlgEquiv M (epsilon M * boundaryG M (by omega))) := by
-        rw [(exponential_series_of_even_odd_power_terms (toFinPowAlgEquiv M (1 : TensorPow M))
-          (toFinPowAlgEquiv M (epsilon M * boundaryG M (by omega))) K1 1
-          (fun n => toFinPowAlgEquiv M (((K1 : ℂ) • (epsilon M * boundaryG M (by omega))) ^ n))
+        + ((Real.sinh K1 : ℝ) : ℂ) • (epsilon M * boundaryG M (by omega)) := by
+  apply (Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv).injective
+  calc Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv
+        (matExp ((K1 : ℂ) • (epsilon M * boundaryG M (by omega))))
+      = evenOddSeriesSum (fun n => Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv
+          (((K1 : ℂ) • (epsilon M * boundaryG M (by omega))) ^ n)) :=
+        toFinPow_matExp_eq_evenOddSeriesSum _               -- 人手 1: `def_exp` (1)
+    _ = ((Real.cosh K1 : ℝ) : ℂ) • Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (1 : TensorPow M)
+          + (1 * ((Real.sinh K1 : ℝ) : ℂ)) • Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (epsilon M * boundaryG M (by omega)) := by
+        rw [(exponential_series_of_even_odd_power_terms (Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (1 : TensorPow M))
+          (Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (epsilon M * boundaryG M (by omega))) K1 1
+          (fun n => Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (((K1 : ℂ) • (epsilon M * boundaryG M (by omega))) ^ n))
           (fun _ hn => by
-            simp only [smul_epsilon_mul_boundaryG_pow_of_even hM (K1 : ℂ) hn, map_smul])
+            ext i j
+            simp only [smul_epsilon_mul_boundaryG_pow_of_even hM (K1 : ℂ) hn,
+              Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.smul_apply])
           (fun _ hn => by
-            simp only [smul_epsilon_mul_boundaryG_pow_of_odd hM (K1 : ℂ) hn, map_smul])).2]
+            ext i j
+            simp only [smul_epsilon_mul_boundaryG_pow_of_odd hM (K1 : ℂ) hn,
+              Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.smul_apply])).2]
                                                               -- 人手 2: `exponential_series_of_even_odd_power_terms`
-    _ = (toFinPowAlgEquiv M).symm (((Real.cosh K1 : ℝ) : ℂ) • toFinPowAlgEquiv M (1 : TensorPow M)
-          + ((Real.sinh K1 : ℝ) : ℂ) • toFinPowAlgEquiv M (epsilon M * boundaryG M (by omega))) := by
+    _ = ((Real.cosh K1 : ℝ) : ℂ) • Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (1 : TensorPow M)
+          + ((Real.sinh K1 : ℝ) : ℂ) • Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (epsilon M * boundaryG M (by omega)) := by
         rw [complex_numbers_form_a_field_one_mul]                                          -- 人手 3: `complex_numbers_form_a_field` の積の単位元
-    _ = ((Real.cosh K1 : ℝ) : ℂ) • (1 : TensorPow M)
-          + ((Real.sinh K1 : ℝ) : ℂ) • (epsilon M * boundaryG M (by omega)) := by
-        rw [map_add, map_smul, map_smul, AlgEquiv.symm_apply_apply, AlgEquiv.symm_apply_apply]
-                                                              -- `Φ^{-1}` で戻す
+    _ = Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv
+          (((Real.cosh K1 : ℝ) : ℂ) • (1 : TensorPow M)
+            + ((Real.sinh K1 : ℝ) : ℂ) • (epsilon M * boundaryG M (by omega))) := by
+        ext i j
+        simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.add_apply, Matrix.smul_apply]
+                                                              -- 添字を元へ戻す
 
 end MiddleChain
 

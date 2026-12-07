@@ -3,8 +3,8 @@
 
 人手証明で `Mat(2, CC)^(times.o M)` と書かれている対象は、具体的な行列
 `TensorPow M = Matrix (Conf M) (Conf M) ℂ`（スピン配置で添字づけた行列環 = Kronecker 表現。`Ising2D/Basic.lean`）で表す。
-本ファイルは、各サイトの行列の成分の有限積 `siteProd`（人手 `def_kronecker` (2)）、添字を `Fin (2^M)` に付け替える
-`toFinPowAlgEquiv`、行列単位 `E`、行列指数関数 `matExp` とその級数表示 `matExp_hasSum`（人手 `def_exp`）を置く。
+本ファイルは、各サイトの行列の成分の有限積 `siteProd`（人手 `def_kronecker` (2)）、
+行列単位 `E`、行列指数関数 `matExp` とその級数表示 `matExp_hasSum`（人手 `def_exp`）を置く。
 
 抽象テンソル冪 `⨂[ℂ] (_ : Fin M), Mat(2, ℂ)` は本文に出さない（README 2 節）。それとの ℂ-代数同型
 `tensorPowAlgEquiv` は mathlib の抽象テンソル積の一般論で述べるので、導出のファイル
@@ -56,15 +56,6 @@ theorem siteProd_mul (x y : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
   simp only [siteProd_apply, Pi.mul_apply, Matrix.mul_apply]
   rw [Finset.prod_univ_sum, Fintype.piFinset_univ]
   exact Finset.sum_congr rfl fun u _ => Finset.prod_mul_distrib
-
-/-- 添字を `Fin (2^M)` にした Kronecker 表現 `Matrix (Fin (2^M)) (Fin (2^M)) ℂ` は、
-`TensorPow M` の**添字の付け替えにすぎない**（`finFunctionFinEquiv : (Fin M → Fin 2) ≃ Fin (2^M)`）。
-
-したがって「`Fin (2^M)` 添字」と「スピン配置添字」は表現力として同じであり、
-サイト局所演算子を書くのに添字変換が要らない分だけ後者が扱いやすい、という差だけになる。 -/
-noncomputable def toFinPowAlgEquiv :
-    TensorPow M ≃ₐ[ℂ] Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ :=
-  Matrix.reindexAlgEquiv ℂ ℂ finFunctionFinEquiv
 
 end Bridge
 

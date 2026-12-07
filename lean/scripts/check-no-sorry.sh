@@ -262,7 +262,6 @@ targets=(
   Ising2D.one_eq_sum_E_of_necSuf
   # --- 全章の土台（Representation.lean。必要十分版の行列単位は NecSuf/MatrixUnits.lean）と、転送行列・射影の章の一部 ---
   Ising2D.tensorPowAlgEquiv
-  Ising2D.toFinPowAlgEquiv
   Ising2D.E_mul_E
   Ising2D.one_eq_sum_E
   Ising2D.NecSuf.single_mul_single_eq_ite

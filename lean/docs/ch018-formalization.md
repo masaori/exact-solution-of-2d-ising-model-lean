@@ -257,7 +257,7 @@
 | `Ising2D.commute_openChainD0_epsilon_mul_boundaryG` | `D_0(εG) = (εG)D_0`（5 段の calc） | 準備 (P2) の鎖 |
 | `Ising2D.openChainD0_mul_smul_epsilon_mul_boundaryG` / `smul_epsilon_mul_boundaryG_mul_smul_openChainD0` / `epsilon_mul_smul_openChainD0` | `D_0(κ(εG)) = (κ(εG))D_0`、`(κ(εG))(κD_0) = (κD_0)(κ(εG))`、`ε(κD_0) = (κD_0)ε` | 準備 (P2) の `commuting_with_scalar_multiple` の 3 回の適用 |
 | `Ising2D.V1plus_eq_exp_openChainD0_mul_exp` | `V_1^{(+)} = exp(K_1D_0)exp(K_1εG)` | Step 2（`theorem_exp_product`） |
-| `Ising2D.matExp_hasSum`（`Representation.lean`） / `toFinPow_matExp_eq_evenOddSeriesSum` | `Φ(exp(X)) = Σ_{n=0}^{∞}(1/n!)_ℂΦ(X^n)`（`def_exp` (1) を、添字を `Fin (2^M)` へ付け替える `Φ := toFinPowAlgEquiv M` で移し、部分和 `Σ_{n=0}^{N}` の極限で読む） | Step 2 の真ん中の鎖の 1 行目 |
+| `Ising2D.matExp_hasSum`（`Representation.lean`） / `toFinPow_matExp_eq_evenOddSeriesSum` | `Φ(exp(X)) = Σ_{n=0}^{∞}(1/n!)_ℂΦ(X^n)`（`def_exp` (1) を、添字を `Fin (2^M)` へ付け替える `Φ := Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv` で移し、部分和 `Σ_{n=0}^{N}` の極限で読む） | Step 2 の真ん中の鎖の 1 行目 |
 | `Ising2D.smul_epsilon_mul_boundaryG_pow_of_even` / `smul_epsilon_mul_boundaryG_pow_of_odd` | `(κ(εG))^n` は `n` 偶数で `κ^nI`、奇数で `(1_ℂκ^n)(εG)` | Step 2（`exponential_series_of_even_odd_power_terms` の仮定。(P4)・(P3)） |
 | `Ising2D.exp_epsilon_mul_boundaryG` | `exp(K_1εG) = cosh(K_1)I + sinh(K_1)εG`（人手の 3 行と印 `人手 1`〜`人手 3` の段。`exponential_series_of_even_odd_power_terms` は `Φ` で移した `Fin (2^M)` 添字の行列に当て、逆写像で戻す） | Step 2 の真ん中の鎖 |
 | **`Ising2D.epsilon_mul_V1plus`** | **`εV_1^{(+)} = exp(K_1D_0)(cosh(K_1)ε + sinh(K_1)G)`** | **Step 2** |
