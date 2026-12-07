@@ -3298,6 +3298,7 @@ C \Bigl(\sum_{\epsilon \in \{0,1\}^{r+1}} X_\epsilon\Bigr)
     kind: "claim",
     title: { tex: String.raw`\{0,1\}^{r}\ \text{の上の行列の和の成分は、成分の和に等しい}` },
     labels: ["sum_over_binary_words_entrywise"],
+    lean: ["Ising2D.binaryWordMatrixSum_apply"],
     statement: [
       paragraph([
         math(String.raw`m, n, r \in \mathbb{Z}_{\geq 1}`),

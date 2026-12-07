@@ -56,6 +56,8 @@ import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealFixed
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.TheoremMaxEigenvectorInEvenSector
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifference
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
+import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimColVecEqQprojMulOfZero
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimSumOverBinaryWordsEntrywise
 
 namespace Ising2D
 
@@ -131,6 +133,67 @@ theorem physicalSymTransferC_mulVec_eq_VPlus_mulVec (P : IsingParam) (hM2 : 2 �
   rw [W_mulVec_eq_VPlus_mulVec_of_even P.K1 hM2 P.K2_pos hu, VPlusOfTransfer_eq_VPlus P.K2_pos]
   rfl
 
+/-- 本文にブロックの無い補助: 数ベクトル `v ∈ ℂ^{2^N}`（Lean の `Conf N → ℂ`）を番号 `ν^{-1}`（`σ`）で読んだ `Fin n` 行 1 列の行列
+（`numberedColumn` の数ベクトルの版）。 -/
+def numberedVector {N n : ℕ} (σ : Fin n → Conf N) (v : Conf N → ℂ) : Matrix (Fin n) (Fin 1) ℂ :=
+  Matrix.of fun i _ => v (σ i)
+
+/-- 本文にブロックの無い補助（運ぶ段）: 語の上の和を番号で読むと、番号で読んだ 1 列の行列の語の上の和である。 -/
+theorem numberedVector_sum {N n r : ℕ} (σ : Fin n → Conf N) (v : (Fin (r + 1) → Fin 2) → Conf N → ℂ) :
+    numberedVector σ (∑ ε, v ε) = ∑ ε, numberedVector σ (v ε) :=
+  Matrix.ext fun i k => by
+    simp only [numberedVector, Matrix.of_apply, Matrix.sum_apply, Finset.sum_apply]
+
+/-- `{0,1}^{r+1}` の上の複素数の和 `binaryWordComplexSum` は、語の上の `Finset.sum` に等しい（Lean だけの読み替え。人手の証明の行ではない。
+`binaryWordMatrixSum_eq_sum` の複素数の版）。 -/
+theorem binaryWordComplexSum_eq_sum :
+    ∀ (r : ℕ) (z : (Fin (r + 1) → Fin 2) → ℂ), binaryWordComplexSum r z = ∑ ε, z ε
+  | 0, z => by
+    rw [binaryWordComplexSum_zero, add_comm, ← Fin.sum_univ_two (fun e => z (fun _ => e))]
+    exact Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin 2)).symm _ _ (fun _ => rfl)
+  | r + 1, z => by
+    rw [binaryWordComplexSum_succ, binaryWordComplexSum_eq_sum r]
+    calc ∑ ε' : Fin (r + 1) → Fin 2,
+          (z (Fin.snoc (α := fun _ => Fin 2) ε' 1) + z (Fin.snoc (α := fun _ => Fin 2) ε' 0))
+        = ∑ ε' : Fin (r + 1) → Fin 2, ∑ e : Fin 2, z (Fin.snoc (α := fun _ => Fin 2) ε' e) := by
+          refine Finset.sum_congr rfl (fun ε' _ => ?_)
+          rw [Fin.sum_univ_two, add_comm]
+      _ = ∑ p : (Fin (r + 1) → Fin 2) × Fin 2, z (Fin.snoc (α := fun _ => Fin 2) p.1 p.2) :=
+          (Fintype.sum_prod_type (fun p : (Fin (r + 1) → Fin 2) × Fin 2 =>
+            z (Fin.snoc (α := fun _ => Fin 2) p.1 p.2))).symm
+      _ = ∑ ε : Fin (r + 2) → Fin 2, z ε :=
+          Fintype.sum_equiv ((Equiv.prodComm _ _).trans (Fin.snocEquiv (fun _ => Fin 2))) _ _ (fun _ => rfl)
+
+/-- 人手 `c_plus_equals_Lambda_half_integer` Step 1 の「`sum_over_binary_words_entrywise` より `u_k = Σ_ε (w_ε)_k`、
+`(V^{(+)}u)_k = Σ_ε (Λ̌_ε)_ℂ (w_ε)_k`」の段: 語 `ε ∈ {0,1}^{M̌}` で添字付けた数ベクトルの和の第 `I` 成分は、成分の和である。
+数ベクトルを番号で読んだ `Fin n` 行 1 列の行列にし（`numberedVector`）、語の上の `Finset.sum` を `binaryWordMatrixSum` へ付け替えて
+（`numberedVector_sum`・`binaryWordMatrixSum_eq_sum`。運ぶ段）、具体版 `binaryWordMatrixSum_apply`（`m → 2^{M_col}`、`n → 1`、`k → 1`）を引く。 -/
+theorem sum_binaryWords_vector_apply {N r : ℕ} (v : (Fin (r + 1) → Fin 2) → Conf N → ℂ) (I : Conf N) :
+    (∑ ε, v ε) I = ∑ ε, v ε I := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering N
+  obtain ⟨i, hi⟩ := hord I
+  have hσI : σ i = I := kronecker_numbering_injective _ _ (by rw [hσ, hi])
+  rw [← hσI]
+  calc (∑ ε, v ε) (σ i)
+      = numberedVector σ (∑ ε, v ε) i 0 := rfl
+    _ = binaryWordMatrixSum r (fun ε => numberedVector σ (v ε)) i 0 := by
+        rw [numberedVector_sum, binaryWordMatrixSum_eq_sum]
+                                      -- 運ぶ段（人手の行は無い）: 番号で読み、同じ和の二つの表し方を付け替える
+    _ = binaryWordComplexSum r (fun ε => numberedVector σ (v ε) i 0) := binaryWordMatrixSum_apply r _ i 0
+                                      -- `sum_over_binary_words_entrywise`
+    _ = ∑ ε, v ε (σ i) := binaryWordComplexSum_eq_sum r _
+                                      -- 運ぶ段（人手の行は無い）: 同じ和の二つの表し方を付け替える
+
+/-- `sum_binaryWords_vector_apply` を、Lean の `Qproj` の添字（`𝓜̌` の部分集合 `T`）の上の和で述べたもの。
+語から部分集合への全単射 `CheckFermi.wordFinset` で添字を付け替える（運ぶ段。人手の行は無い）。 -/
+theorem sum_finsets_vector_apply {N r : ℕ} (v : Finset (Fin (r + 1)) → Conf N → ℂ) (I : Conf N) :
+    (∑ T, v T) I = ∑ T, v T I :=
+  calc (∑ T, v T) I
+      = (∑ ε : Fin (r + 1) → Fin 2, v (CheckFermi.wordFinset ε)) I := by
+        rw [Fintype.sum_bijective _ CheckFermi.wordFinset_bijective (fun ε => v (CheckFermi.wordFinset ε)) v (fun _ => rfl)]
+    _ = ∑ ε : Fin (r + 1) → Fin 2, v (CheckFermi.wordFinset ε) I := sum_binaryWords_vector_apply _ I
+    _ = ∑ T, v T I := Fintype.sum_bijective _ CheckFermi.wordFinset_bijective _ _ (fun _ => rfl)
+
 /-- **人手 `c_plus_equals_Lambda_half_integer` の Step 1**: `x ∈ ℝ^{2^{M_col}}`, `ε_ℝx = x`, `‖x‖ = 1` なら
 `x^⊤W_ℝx ≤ Λ̌_max`。 -/
 theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 ≤ r + 1)
@@ -150,6 +213,20 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
     conv_lhs => rw [show D.V = D.V * 1 from (mul_one _).symm, ← (checkFermiOf P (Nat.succ_ne_zero r)).sum_Qproj]
     rw [Finset.mul_sum, Matrix.sum_mulVec]
     exact Finset.sum_congr rfl fun T _ => by rw [D.V_mul_Qproj T, Matrix.smul_mulVec]
+  -- `u = Σ_ε Q̌_ε u`（`check_joint_eigenspace_decomposition` (2)）
+  have hu : cvec x = ∑ T : Finset (Fin (r + 1)), (checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x := by
+    rw [← Matrix.sum_mulVec, (checkFermiOf P (Nat.succ_ne_zero r)).sum_Qproj, Matrix.one_mulVec]
+  -- `sum_over_binary_words_entrywise` より `u_k = Σ_ε (w_ε)_k`、`(V^{(+)}u)_k = Σ_ε (Λ̌_ε)_ℂ (w_ε)_k`
+  -- （後者は `def_matrix_scalar_multiple` も使う。`((c) • w)_k = c w_k` は定義上の等号）
+  have huk : ∀ k, cvec x k = ∑ T : Finset (Fin (r + 1)), ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
+    fun k => by
+      conv_lhs => rw [hu]
+      exact sum_finsets_vector_apply _ k
+  have hVk : ∀ k, (D.V *ᵥ cvec x) k
+      = ∑ T : Finset (Fin (r + 1)), ((checkLambda D.C D.gam T : ℝ) : ℂ) * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
+    fun k => by
+      rw [hV]
+      exact sum_finsets_vector_apply _ k
   -- `u^*Q̌_εu = ‖Q̌_εu‖²`（`check_number_operator_is_hermitian`）と `∑_ε ‖Q̌_εu‖² = ‖u‖² = ‖x‖²`（準備 4）
   have hsum : ∑ T : Finset (Fin (r + 1)), (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k))
       = vecNormSq x := by
@@ -159,9 +236,16 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
       calc ∑ T : Finset (Fin (r + 1)), ((∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) : ℝ) : ℂ)
           = ∑ T : Finset (Fin (r + 1)), star (cvec x) ⬝ᵥ ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) :=
             Finset.sum_congr rfl fun T _ => ((checkFermiOf P (Nat.succ_ne_zero r)).star_dotProduct_Qproj_mulVec T (cvec x)).symm
-        _ = star (cvec x) ⬝ᵥ ((∑ T : Finset (Fin (r + 1)), (checkFermiOf P (Nat.succ_ne_zero r)).Qproj T) *ᵥ cvec x) := by
-            rw [Matrix.sum_mulVec, dotProduct_sum]
-        _ = star (cvec x) ⬝ᵥ cvec x := by rw [(checkFermiOf P (Nat.succ_ne_zero r)).sum_Qproj, Matrix.one_mulVec]
+        _ = ∑ T : Finset (Fin (r + 1)), ∑ k, star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k := rfl
+                                      -- 準備 3
+        _ = ∑ k, ∑ T : Finset (Fin (r + 1)), star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
+            Finset.sum_comm           -- 有限個の複素数の和の順序の入れ替え
+        _ = ∑ k, star (cvec x) k * ∑ T : Finset (Fin (r + 1)), ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
+            Finset.sum_congr rfl fun k _ => (Finset.mul_sum _ _ _).symm
+                                      -- `ℂ` の分配律
+        _ = ∑ k, star (cvec x) k * cvec x k := Finset.sum_congr rfl fun k _ => by rw [← huk k]
+                                      -- `u_k = Σ_ε (w_ε)_k`
+        _ = star (cvec x) ⬝ᵥ cvec x := rfl
         _ = ((∑ k, Complex.normSq (cvec x k) : ℝ) : ℂ) := star_dotProduct_self _
                                       -- 準備 4 の `∑_k \overline{u_k}u_k = (‖u‖²)_ℂ`
         _ = ((vecNormSq x : ℝ) : ℂ) := by
@@ -174,9 +258,43 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
     have hC : ((x ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ x : ℝ) : ℂ)
         = ((∑ T : Finset (Fin (r + 1)),
             checkLambda D.C D.gam T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) := by
-      rw [ofReal_quad_physicalSymTransferR P x, hWV, hV, dotProduct_sum, Complex.ofReal_sum]
-      refine Finset.sum_congr rfl fun T _ => ?_
-      rw [dotProduct_smul, smul_eq_mul, (checkFermiOf P (Nat.succ_ne_zero r)).star_dotProduct_Qproj_mulVec T (cvec x), Complex.ofReal_mul]
+      calc ((x ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ x : ℝ) : ℂ)
+          = star (cvec x) ⬝ᵥ (physicalSymTransferC (r + 1) P.K1 P.K2 *ᵥ cvec x) := ofReal_quad_physicalSymTransferR P x
+                                      -- 準備 2
+        _ = ∑ k, star (cvec x) k * (physicalSymTransferC (r + 1) P.K1 P.K2 *ᵥ cvec x) k := rfl
+                                      -- 準備 3
+        _ = ∑ k, star (cvec x) k * (D.V *ᵥ cvec x) k := by rw [hWV]
+                                      -- `u ∈ 𝓕^{(+)}` と Step 0
+        _ = ∑ k, star (cvec x) k * ∑ T : Finset (Fin (r + 1)),
+              ((checkLambda D.C D.gam T : ℝ) : ℂ) * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
+            Finset.sum_congr rfl fun k _ => by rw [hVk k]
+                                      -- 直前の成分の式
+        _ = ∑ k, ∑ T : Finset (Fin (r + 1)),
+              ((checkLambda D.C D.gam T : ℝ) : ℂ) * (star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) :=
+            Finset.sum_congr rfl fun k _ => by
+              rw [Finset.mul_sum]
+              exact Finset.sum_congr rfl fun T _ => by ring
+                                      -- `ℂ` の分配律・交換律・結合律
+        _ = ∑ T : Finset (Fin (r + 1)), ∑ k,
+              ((checkLambda D.C D.gam T : ℝ) : ℂ) * (star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) :=
+            Finset.sum_comm           -- 有限個の複素数の和の順序の入れ替え
+        _ = ∑ T : Finset (Fin (r + 1)),
+              ((checkLambda D.C D.gam T : ℝ) : ℂ) * ∑ k, star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
+            Finset.sum_congr rfl fun T _ => (Finset.mul_sum _ _ _).symm
+                                      -- `ℂ` の分配律
+        _ = ∑ T : Finset (Fin (r + 1)),
+              ((checkLambda D.C D.gam T : ℝ) : ℂ) * (star (cvec x) ⬝ᵥ ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x)) := rfl
+                                      -- 準備 3（`A → Q̌_ε`）
+        _ = ∑ T : Finset (Fin (r + 1)), ((checkLambda D.C D.gam T : ℝ) : ℂ) *
+              ((∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) : ℝ) : ℂ) :=
+            Finset.sum_congr rfl fun T _ => by
+              rw [(checkFermiOf P (Nat.succ_ne_zero r)).star_dotProduct_Qproj_mulVec T (cvec x)]
+                                      -- `check_number_operator_is_hermitian` の (4) に続く式
+        _ = ((∑ T : Finset (Fin (r + 1)),
+              checkLambda D.C D.gam T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) := by
+            rw [Complex.ofReal_sum]
+            exact Finset.sum_congr rfl fun T _ => (Complex.ofReal_mul _ _).symm
+                                      -- `real_inclusion_preserves_product`・`real_inclusion_preserves_sum_over_binary_words`
     exact_mod_cast hC
   rw [hquad]
   -- `Λ̌_ε ≤ Λ̌_max`（`eigenvalues_of_V_plus` (2)）
