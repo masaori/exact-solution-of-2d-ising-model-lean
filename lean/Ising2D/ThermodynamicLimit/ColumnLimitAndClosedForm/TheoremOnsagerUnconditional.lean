@@ -214,13 +214,19 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
     rw [Finset.mul_sum, Matrix.sum_mulVec]
     exact Finset.sum_congr rfl fun T _ => by rw [D.V_mul_Qproj T, Matrix.smul_mulVec]
   -- `u = Σ_ε Q̌_ε u`（`check_joint_eigenspace_decomposition` (2)）
-  have hu : cvec x = ∑ T : Finset (Fin (r + 1)), (checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x := by
-    rw [← Matrix.sum_mulVec, (checkFermiOf P (Nat.succ_ne_zero r)).sum_Qproj, Matrix.one_mulVec]
+  have hu_sum : cvec x = ∑ T : Finset (Fin (r + 1)), (checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x :=
+    calc cvec x
+        = (1 : Matrix (Conf (r + 1)) (Conf (r + 1)) ℂ) *ᵥ cvec x := (Matrix.one_mulVec _).symm
+                                      -- 単位行列を掛ける
+      _ = (∑ T : Finset (Fin (r + 1)), (checkFermiOf P (Nat.succ_ne_zero r)).Qproj T) *ᵥ cvec x := by rw [(checkFermiOf P (Nat.succ_ne_zero r)).sum_Qproj]
+                                      -- `check_joint_eigenspace_decomposition` (2)
+      _ = ∑ T : Finset (Fin (r + 1)), (checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x := by rw [Matrix.sum_mulVec]
+                                      -- 和の分配
   -- `sum_over_binary_words_entrywise` より `u_k = Σ_ε (w_ε)_k`、`(V^{(+)}u)_k = Σ_ε (Λ̌_ε)_ℂ (w_ε)_k`
   -- （後者は `def_matrix_scalar_multiple` も使う。`((c) • w)_k = c w_k` は定義上の等号）
   have huk : ∀ k, cvec x k = ∑ T : Finset (Fin (r + 1)), ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
     fun k => by
-      conv_lhs => rw [hu]
+      conv_lhs => rw [hu_sum]
       exact sum_finsets_vector_apply _ k
   have hVk : ∀ k, (D.V *ᵥ cvec x) k
       = ∑ T : Finset (Fin (r + 1)), ((checkLambda D.C D.gam T : ℝ) : ℂ) * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
@@ -290,11 +296,14 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
             Finset.sum_congr rfl fun T _ => by
               rw [(checkFermiOf P (Nat.succ_ne_zero r)).star_dotProduct_Qproj_mulVec T (cvec x)]
                                       -- `check_number_operator_is_hermitian` の (4) に続く式
+        _ = ∑ T : Finset (Fin (r + 1)),
+              ((checkLambda D.C D.gam T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) :=
+            Finset.sum_congr rfl fun T _ => (Complex.ofReal_mul _ _).symm
+                                      -- `real_inclusion_preserves_product`
         _ = ((∑ T : Finset (Fin (r + 1)),
-              checkLambda D.C D.gam T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) := by
-            rw [Complex.ofReal_sum]
-            exact Finset.sum_congr rfl fun T _ => (Complex.ofReal_mul _ _).symm
-                                      -- `real_inclusion_preserves_product`・`real_inclusion_preserves_sum_over_binary_words`
+              checkLambda D.C D.gam T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) :=
+            (Complex.ofReal_sum _ _).symm
+                                      -- `real_inclusion_preserves_sum_over_binary_words`
     exact_mod_cast hC
   rw [hquad]
   -- `Λ̌_ε ≤ Λ̌_max`（`eigenvalues_of_V_plus` (2)）

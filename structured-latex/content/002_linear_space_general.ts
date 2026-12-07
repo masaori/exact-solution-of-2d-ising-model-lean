@@ -3363,7 +3363,7 @@ C \Bigl(\sum_{\epsilon \in \{0,1\}^{r+1}} X_\epsilon\Bigr)
       status: "added",
       notes: [
         "2026-11-05: 原文（Typst）に対応ブロックは無い。c_plus_equals_Lambda_half_integer の証明の Step 1 が、u = Σ_ε w_ε と V^{(+)}u = Σ_ε (Λ̌_ε)_ℂ w_ε の第 k 成分を成分の和として読むところを、主張の無い帰納法の散文で済ませていたので足した。" +
-          "{1,…,r} の上の和の finite_sum_of_matrices_entrywise に当たる。sum_over_binary_words_distributes_in_right_factor と同じ帰納法。Lean は未形式化。",
+          "{1,…,r} の上の和の finite_sum_of_matrices_entrywise に当たる。sum_over_binary_words_distributes_in_right_factor と同じ帰納法。Lean は具体版 Ising2D.binaryWordMatrixSum_apply（ClaimSumOverBinaryWordsEntrywise.lean）。",
       ],
     },
   },
