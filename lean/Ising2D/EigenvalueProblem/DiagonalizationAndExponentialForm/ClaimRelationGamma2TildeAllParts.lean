@@ -114,20 +114,9 @@ theorem arg_gamma2_mul_gamma2_neg (hr : 0 < absGamma2 K θ ^ 2) :
 /-- **人手証明 (4)**: `√(-γ_2(θ)γ_2(-θ)) = |γ_2(θ)|`（`√` は `def_sqrt_cc`。`|γ_2(θ)|^2 > 0` のもとで）。 -/
 theorem sqrtCC_neg_gamma2_mul_gamma2_neg (hr : 0 < absGamma2 K θ ^ 2) :
     sqrtCC (-(gamma2 K θ * gamma2 K (-θ))) = ((absGamma2 K θ : ℝ) : ℂ) := by
-  have hneg : -(gamma2 K θ * gamma2 K (-θ)) = ((absGamma2 K θ ^ 2 : ℝ) : ℂ) :=
-    calc -(gamma2 K θ * gamma2 K (-θ))
-        = ((-1 : ℝ) : ℂ) * (gamma2 K θ * gamma2 K (-θ)) :=
-          complex_neg_eq_ofReal_neg_one_mul _                      -- `multiply_by_minus_one`
-      _ = ((-1 : ℝ) : ℂ) * ((-(absGamma2 K θ ^ 2) : ℝ) : ℂ) := by
-          rw [gamma2_mul_gamma2_neg_eq_neg_absSq K θ]             -- (2)
-      _ = (((-1) * (-(absGamma2 K θ ^ 2)) : ℝ) : ℂ) :=
-          real_inclusion_mul _ _                                   -- `real_inclusion_preserves_product`
-      _ = ((1 * absGamma2 K θ ^ 2 : ℝ) : ℂ) := by
-          rw [neg_mul_neg]                                         -- ℝ で `(-a)(-b) = ab`（`a → 1`, `b → r`）
-      _ = ((absGamma2 K θ ^ 2 : ℝ) : ℂ) := by
-          rw [one_mul]                                             -- ℝ で `1·x = x`（`x → r`）
   calc sqrtCC (-(gamma2 K θ * gamma2 K (-θ)))
-      = sqrtCC ((absGamma2 K θ ^ 2 : ℝ) : ℂ) := by rw [hneg]      -- 上の `-γ_2(θ)γ_2(-θ) = r_ℂ`
+      = sqrtCC ((absGamma2 K θ ^ 2 : ℝ) : ℂ) := by
+        rw [sq_absGamma2 K θ]                                      -- 上の `-γ_2(θ)γ_2(-θ) = r_ℂ`（(4) の最初の鎖 `sq_absGamma2`）
     _ = phiCartesian (polarClass (Real.sqrt (absGamma2 K θ ^ 2)) (0 / 2 - ((0 : ℤ) : ℝ) * π)
           (Real.sqrt_nonneg _)) :=
         sqrt_expansion_via_polar _ _ 0 hr.le (phiPolar_ofReal_of_pos _ hr) 0

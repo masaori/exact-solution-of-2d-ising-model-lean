@@ -41,7 +41,6 @@
 | `Ising2D.acomm_checkPsiDag_checkPsiDag` | `[ψ̌_μ^†, ψ̌_ν^†]₊ = 0` | 同 第 1 式 |
 | `Ising2D.acomm_checkPsiDag_checkPsi` | `[ψ̌_μ^†, ψ̌_ν]₊ = δ_{ν,M+1-μ} I` | 同 第 2 式 |
 | `Ising2D.acomm_checkPsi_checkPsi` | `[ψ̌_μ, ψ̌_ν]₊ = 0` | 同 第 3 式 |
-| `Ising2D.checkR_eq_absGamma2` | 本章の `r_μ` は 015 章の `\|γ_2(θ̃_μ)\|` そのもの（定義的に一致） | `def_check_fermi` の係数 |
 | `Ising2D.checkPsiDag_eq_checkPmat_col` / `checkPsi_eq_checkPmat_col` | 本章の `ψ̌^†, ψ̌` の定義が原文の行ベクトル記法 `(ψ̌_μ^†, ψ̌_μ) = (Ž_μ, Y̌_μ) P̌_μ` と一致する | `def_check_fermi`（015 章 `diagonalization_check_P_D` との突き合わせ） |
 | `Ising2D.rowMul_rowMul` | 行ベクトルと `2×2` 行列の積の結合律 `((A_0,B_0)G)H = (A_0,B_0)(GH)` | `commutation_V_plus_check_psi` の proof 冒頭 |
 | `Ising2D.rowApply_rowMul` | `T((A_0,B_0)G) = (T(A_0),T(B_0))G` | 同 Step 1 |

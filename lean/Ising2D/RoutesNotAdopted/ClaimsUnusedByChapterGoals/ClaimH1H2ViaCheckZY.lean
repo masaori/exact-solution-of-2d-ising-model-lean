@@ -36,6 +36,13 @@ namespace Ising2D
 
 variable {M : ℕ}
 
+/-- 共役添字での `check(Z)` の展開（参照用ノートへ退避した `H1_H2_via_check_Z_Y` の証明の 1 行目）:
+`check(Z)_{M+1-μ} = ∑_{k=1}^{M} Z_k e^{ik θ~_μ}`。この退避した経路の記録だけが使う。 -/
+theorem checkZ_conj_eq (hM : M ≠ 0) (μ : ℤ) :
+    checkZ M ((M : ℤ) + 1 - μ)
+      = ∑ k : Fin M, expPhase (2 * M) (-(finIndexToZZ M k * (2 * μ - 1))) • Z k :=
+  Finset.sum_congr rfl fun k _ => by rw [checkPhase_conj hM]
+
 /-- 本文から退避した経路の記録の中だけで使う読み替え: `dvd_sub_iff_eq` の人手の添字の差を、Lean の添字の値の差へ戻した形。 -/
 private theorem dvd_sub_iff_eq_valInH1H2ViaCheckZY {M : ℕ} (j m : Fin M) :
     ((M : ℤ) ∣ ((j : ℕ) : ℤ) - ((m : ℕ) : ℤ)) ↔ j = m := by

@@ -4,7 +4,7 @@
 具体版 `ClaimRelationGamma2Tilde.lean` の `absGamma2_pos_of_ne_zero` を `NecSuf.absOf_pos` の特殊化として、`absGamma2_thetaTilde_sq_pos`・`neg_absGamma2_thetaTilde_sq_neg` の主張を、
 必要十分版 `Ising2D/NecSuf/NegConjPair.lean` の `sq_pos_of_pos_chain`・`neg_neg_of_pos_chain` の
 `R := ℝ`（`a := |γ_2(θ~_μ)|`、`x := |γ_2(θ~_μ)|^2`）への特殊化として得る。
-(2) の等式・(4)・(5) の具体版 `gamma2_mul_gamma2_neg_eq_neg_absSq`・`sq_absGamma2`・`sq_I_absGamma2` の主張を、
+(2) の等式・(4) の最初の鎖・(5) の具体版 `gamma2_mul_gamma2_neg_eq_neg_absSq`・`sq_absGamma2`・`sq_I_absGamma2` の主張を、
 `NecSuf.mul_of_eq_neg_conj`・`sq_absOf_eq_neg_mul`・`sq_I_mul_absOf_eq_mul`（`z := γ_2(θ)`、`w := γ_2(-θ)`、仮定は (1) の `gamma2_neg_eq_neg_conj`）の特殊化として得る。
 第一の鎖の仮定 `0·a = 0` には、具体版の第 1 段と同じ `real_zero_times_is_zero`（`x → |γ_2(θ~_μ)|`）を渡す。人手のラベルは `relation_of_gamma_2_theta_tilde`。
 -/
@@ -20,10 +20,12 @@ theorem gamma2_mul_gamma2_neg_eq_neg_absSq_of_necSuf (K : IsingConst) (θ : ℝ)
   rw [Complex.ofReal_neg, absGamma2_sq]
   exact NecSuf.mul_of_eq_neg_conj (gamma2_neg_eq_neg_conj K θ)
 
-/-- (4) の具体版 `sq_absGamma2` を `NecSuf.sq_absOf_eq_neg_mul` の特殊化として得る。 -/
+/-- (4) の最初の鎖の具体版 `sq_absGamma2` を `NecSuf.sq_absOf_eq_neg_mul` の特殊化として得る。
+必要十分版は同じ等式を左右を入れ替え、像の冪 `(|z|_ℂ)^2` の形で述べるので、`Complex.ofReal_pow` で冪の像へ移して向きを戻す。 -/
 theorem sq_absGamma2_of_necSuf (K : IsingConst) (θ : ℝ) :
-    ((absGamma2 K θ : ℝ) : ℂ) ^ 2 = -(gamma2 K θ * gamma2 K (-θ)) :=
-  NecSuf.sq_absOf_eq_neg_mul (gamma2_neg_eq_neg_conj K θ)
+    -(gamma2 K θ * gamma2 K (-θ)) = ((absGamma2 K θ ^ 2 : ℝ) : ℂ) := by
+  rw [Complex.ofReal_pow]
+  exact (NecSuf.sq_absOf_eq_neg_mul (gamma2_neg_eq_neg_conj K θ)).symm
 
 /-- (5) の具体版 `sq_I_absGamma2` を `NecSuf.sq_I_mul_absOf_eq_mul` の特殊化として得る。 -/
 theorem sq_I_absGamma2_of_necSuf (K : IsingConst) (θ : ℝ) :

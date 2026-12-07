@@ -32,8 +32,8 @@
 | `Ising2D.absGamma2`（`ClaimRelationGamma2Tilde.lean`） | `|γ_2(θ)| := √(normSq γ_2(θ))` | `relation_of_gamma_2_theta_tilde` |
 | `Ising2D.gamma2_neg_thetaTilde_eq` | (1) `γ_2(-θ~) = -conj γ_2(θ~)` | 同 (1) |
 | `Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq` | (2) `γ_2(θ~)γ_2(-θ~) = (-|γ_2|^2)_ℂ`（右辺は実数 `-|γ_2|^2` の像） | 同 (2) |
-| `Ising2D.sq_absGamma2` | (4) `(|γ_2|)^2 = -γ_2(θ~)γ_2(-θ~)` | 同 (4) |
-| `Ising2D.sq_I_absGamma2` | (5) `(i|γ_2|)^2 = γ_2(θ~)γ_2(-θ~)` | 同 (5) |
+| `Ising2D.sq_absGamma2` | (4) の最初の鎖 `-γ_2(θ~)γ_2(-θ~) = (|γ_2|^2)_ℂ`（(4) の本体の鎖 `sqrtCC_neg_gamma2_mul_gamma2_neg` が引く） | 同 (4) |
+| `Ising2D.sq_I_absGamma2` | (5) を平方根を使わずに述べた別の形 `(i|γ_2|)^2 = γ_2(θ~)γ_2(-θ~)` | 同 (5) |
 | **`Ising2D.relation_of_gamma_2_theta_tilde`**（`ClaimRelationGamma2TildeAllParts.lean`） | **(1)〜(5) と `γ_2(-θ~) ≠ 0` を束ねた主の宣言** | **`relation_of_gamma_2_theta_tilde`** |
 | `Ising2D.arg_gamma2_mul_gamma2_neg`（同） | (3) `s_{[0,2π)}(pr_2(φ_polar(γ_2(θ)γ_2(-θ)))) = π`（`arg^{[0,2π)}` を `def_abs_arg` の定義で展開した形） | 同 (3) |
 | `Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg`（同） | (4) `√(-γ_2(θ)γ_2(-θ)) = |γ_2(θ)|`（`√` は `def_sqrt_cc` の `Ising2D.sqrtCC`） | 同 (4) |

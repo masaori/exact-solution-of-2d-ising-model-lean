@@ -5,11 +5,9 @@ Ising2D.IsEigenvalue
 Ising2D.charPoly_factor_thetaTilde
 Ising2D.checkIndex_conj
 Ising2D.checkPhase_period_for_checkZY
-Ising2D.checkR_eq_absGamma2
 Ising2D.checkY_conj
 Ising2D.checkY_period
 Ising2D.checkZ_conj
-Ising2D.checkZ_conj_eq
 Ising2D.checkZ_period
 Ising2D.conj_index_self_iff
 Ising2D.conj_index_sub
@@ -42,7 +40,6 @@ Ising2D.partition_function_sandwich_and_limit_in_N_row
 Ising2D.riemann_sum_to_integral_indep_delta
 Ising2D.sigmaZ_nextSite_of_last
 Ising2D.sq_I_absGamma2
-Ising2D.sq_absGamma2
 Ising2D.thetaTilde_ne
 Ising2D.thetaTilde_of_self_conj
 Ising2D.thetaTilde_one_sub

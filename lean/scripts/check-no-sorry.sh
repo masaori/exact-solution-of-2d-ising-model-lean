@@ -2731,7 +2731,6 @@ targets=(
   Ising2D.Gsecond_neg
   Ising2D.second_derivative_log_divergence
   Ising2D.second_derivative_log_divergence_abs
-  Ising2D.checkR_eq_absGamma2
   Ising2D.checkPsiDag_eq_checkPmat_col
   Ising2D.checkPsi_eq_checkPmat_col
   Ising2D.gammaTilde_conj

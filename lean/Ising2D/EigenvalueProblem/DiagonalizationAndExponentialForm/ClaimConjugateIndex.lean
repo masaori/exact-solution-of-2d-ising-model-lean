@@ -284,11 +284,4 @@ theorem checkY_conj (hM : M ≠ 0) (μ : ℤ) : checkY M ((M : ℤ) + 1 - μ) = 
       rw [show (M : ℤ) + 1 - μ = (1 - μ) + (M : ℤ) by ring]
     _ = checkY M (1 - μ) := checkY_period hM (1 - μ)
 
-/-- 共役添字での `check(Z)` の展開（`H1_H2_via_check_Z_Y` の証明の 1 行目）:
-`check(Z)_{M+1-μ} = ∑_{k=1}^{M} Z_k e^{ik θ~_μ}`。 -/
-theorem checkZ_conj_eq (hM : M ≠ 0) (μ : ℤ) :
-    checkZ M ((M : ℤ) + 1 - μ)
-      = ∑ k : Fin M, expPhase (2 * M) (-(finIndexToZZ M k * (2 * μ - 1))) • Z k :=
-  Finset.sum_congr rfl fun k _ => by rw [checkPhase_conj hM]
-
 end Ising2D
