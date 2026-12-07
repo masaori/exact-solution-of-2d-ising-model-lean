@@ -12,7 +12,6 @@ import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Matrix.Basic
 import Mathlib.RingTheory.PiTensorProduct
 
-open scoped TensorProduct
 
 namespace Ising2D
 
@@ -33,16 +32,9 @@ abbrev Conf (M : ℕ) : Type := Fin M → Fin 2
 - 行列単位 `Matrix.single I J 1` とその積公式 `Matrix.single_mul_single_same`
 をすべて mathlib から直接受け取れる。
 
-`AbstractTensorPow M` との ℂ-代数同型は
-`Ising2D.tensorPowAlgEquiv`（`Ising2D/Representation.lean`）で証明する。 -/
+抽象テンソル冪 `⨂[ℂ] (_ : Fin M), Mat(2, ℂ)` は本文に出さない（README 2 節）。それとの ℂ-代数同型
+`Ising2D.tensorPowAlgEquiv` は、mathlib の抽象テンソル積の一般論で述べるので、具体版ではなく導出のファイル
+`MathematicalTools/KroneckerProductAndMultiFactorBasis/TheoremTensorBasisFromNecSuf.lean` に置く。 -/
 abbrev TensorPow (M : ℕ) : Type := Matrix (Conf M) (Conf M) ℂ
-
-/-- 比較対象としての抽象テンソル冪表現 `⨂[ℂ] (i : Fin M), Mat(2, ℂ)`。
-
-人手証明の記法に見た目は最も近いが、
-- ノルム環の構造が入らない（`NormedSpace.exp` が使えない）
-- 行列式・跡・固有値など行列固有の API が一切使えない
-ため、本プロジェクトの主対象（`V_1, V_2` のパウリ行列表示 `exp(...)`、`V_1^{(±)} = exp(...)` など）を扱えない。 -/
-abbrev AbstractTensorPow (M : ℕ) : Type := ⨂[ℂ] (_ : Fin M), Matrix (Fin 2) (Fin 2) ℂ
 
 end Ising2D

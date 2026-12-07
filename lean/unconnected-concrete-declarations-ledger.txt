@@ -1,7 +1,6 @@
 # 最終定理 Ising2D.onsager_exact_solution_end_to_end の依存に入らない具体版の宣言の既知の一覧。scripts/connection-to-final-theorem/check.sh が読む。
 # 行は減らすだけにする。繋いだか消した宣言の行は同じ回に消す。
 Ising2D.A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form
-Ising2D.AbstractTensorPow
 Ising2D.CheckFermi.eta_unique
 Ising2D.CheckFermi.exists_eta
 Ising2D.CheckFermi.exists_generator_of_eta
@@ -86,7 +85,6 @@ Ising2D.commute_V1plus_epsProjPlus
 Ising2D.commute_V1pmHalf_epsProj
 Ising2D.commute_V1pm_epsProj
 Ising2D.commute_V2_epsProj
-Ising2D.confPairEquiv
 Ising2D.conj_index_self_iff
 Ising2D.conj_index_sub
 Ising2D.cosh_sinh_basic_properties_1
@@ -190,8 +188,6 @@ Ising2D.spinBit_eq
 Ising2D.sq_I_absGamma2
 Ising2D.sq_absGamma2
 Ising2D.sum_checkPhase
-Ising2D.tensorPowAlgEquiv
-Ising2D.tensorPowAlgEquiv_tprod
 Ising2D.thetaMu
 Ising2D.thetaMu_add_int_mul
 Ising2D.thetaMu_neg

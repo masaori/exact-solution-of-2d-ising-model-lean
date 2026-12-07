@@ -1,18 +1,14 @@
 /-
-# `Mat(2, ℂ)^{⊗M}` の 2 通りの表現とその一致
+# `Mat(2, ℂ)^{⊗M}` の Kronecker 表現の土台
 
-人手証明で `Mat(2, CC)^(times.o M)` と書かれている対象を Lean で表す方法として、
-本ファイルでは
+人手証明で `Mat(2, CC)^(times.o M)` と書かれている対象は、具体的な行列
+`TensorPow M = Matrix (Conf M) (Conf M) ℂ`（スピン配置で添字づけた行列環 = Kronecker 表現。`Ising2D/Basic.lean`）で表す。
+本ファイルは、各サイトの行列の成分の有限積 `siteProd`（人手 `def_kronecker` (2)）、添字を `Fin (2^M)` に付け替える
+`toFinPowAlgEquiv`、行列単位 `E`、行列指数関数 `matExp` とその級数表示 `matExp_hasSum`（人手 `def_exp`）を置く。
 
-* `AbstractTensorPow M = ⨂[ℂ] (_ : Fin M), Matrix (Fin 2) (Fin 2) ℂ`（抽象テンソル冪）
-* `TensorPow M = Matrix (Conf M) (Conf M) ℂ`（スピン配置で添字づけた行列環 = Kronecker 表現）
-
-の 2 つを実際に構成し、両者が **ℂ-代数として同型**であることを証明する
-（`Ising2D.tensorPowAlgEquiv`）。
-
-同型を作ってあるので、どちらの表現で述べた命題も他方へ移送できる。
-そのうえで、以降の証明の土台としては `TensorPow M` を推奨する。理由は
-`Ising2D/Basic.lean` の docstring および `lean/README.md` を参照。
+抽象テンソル冪 `⨂[ℂ] (_ : Fin M), Mat(2, ℂ)` は本文に出さない（README 2 節）。それとの ℂ-代数同型
+`tensorPowAlgEquiv` は mathlib の抽象テンソル積の一般論で述べるので、導出のファイル
+`MathematicalTools/KroneckerProductAndMultiFactorBasis/TheoremTensorBasisFromNecSuf.lean` に置く。
 -/
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Data.Matrix.Basis
@@ -60,107 +56,6 @@ theorem siteProd_mul (x y : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
   simp only [siteProd_apply, Pi.mul_apply, Matrix.mul_apply]
   rw [Finset.prod_univ_sum, Fintype.piFinset_univ]
   exact Finset.sum_congr rfl fun u _ => Finset.prod_mul_distrib
-
-/-- 多重添字 `p : Fin M → Fin 2 × Fin 2` と行列単位の添字対 `(I, J) : Conf M × Conf M` の対応。 -/
-def confPairEquiv : (Fin M → Fin 2 × Fin 2) ≃ Conf M × Conf M :=
-  Equiv.arrowProdEquivProdArrow _ _ _
-
-/-- **`Mat(2, ℂ)^{⊗M}` の 2 通りの表現は ℂ-代数として同型**。
-
-抽象テンソル冪 `⨂[ℂ] (_ : Fin M), Mat(2, ℂ)` と、スピン配置で添字づけた行列環
-`Matrix (Conf M) (Conf M) ℂ` は ℂ-代数同型である。
-同型写像は `⨂ₜ x ↦ [ (s,t) ↦ ∏_i (x_i)_{s(i)t(i)} ]`（= Kronecker 積）。
-
-`PiTensorProduct.liftAlgHom` は多重線型写像を要求するので、`siteProd M` の各因子についての
-加法性・スカラー倍を成分の有限積の計算（第 `j` 因子とそれ以外への分解）で示し、この定義の中でだけ
-多重線型写像に組む。全単射であることは、逆向きの対応
-`X ↦ Σ_{(s,t)} X_{st} • (⨂ᵢ E_{s(i) t(i)})` を成分の計算で両側の逆として確かめて示す
-（`siteProd` は各サイトに行列単位を載せた積を行列単位へ送る。逆向きは、各因子を `2 × 2` の行列単位で
-成分展開し、多重線型性で和を外へ出す）。基底の一般論は使わない。 -/
-noncomputable def tensorPowAlgEquiv : AbstractTensorPow M ≃ₐ[ℂ] TensorPow M := by
-  let f : AbstractTensorPow M →ₐ[ℂ] TensorPow M := PiTensorProduct.liftAlgHom
-      { toFun := siteProd M
-        map_update_add' := fun x j a b => by
-          ext s t
-          simp only [siteProd_apply, Matrix.add_apply]
-          rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ j),
-            ← Finset.prod_erase_mul _ _ (Finset.mem_univ j),
-            ← Finset.prod_erase_mul _ _ (Finset.mem_univ j)]
-          simp only [Function.update_self, Matrix.add_apply, mul_add]
-          congr 2 <;> exact Finset.prod_congr rfl fun k hk => by
-            rw [Function.update_of_ne (Finset.ne_of_mem_erase hk),
-              Function.update_of_ne (Finset.ne_of_mem_erase hk)]
-        map_update_smul' := fun x j c a => by
-          ext s t
-          simp only [siteProd_apply, Matrix.smul_apply, smul_eq_mul]
-          rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ j),
-            ← Finset.prod_erase_mul _ _ (Finset.mem_univ j)]
-          simp only [Function.update_self, Matrix.smul_apply, smul_eq_mul]
-          rw [mul_left_comm]
-          congr 2
-          exact Finset.prod_congr rfl fun k hk => by
-            rw [Function.update_of_ne (Finset.ne_of_mem_erase hk),
-              Function.update_of_ne (Finset.ne_of_mem_erase hk)] }
-      (siteProd_one M) (siteProd_mul M)
-  have htprod : ∀ x : Fin M → Matrix (Fin 2) (Fin 2) ℂ, f (⨂ₜ[ℂ] i, x i) = siteProd M x :=
-    fun x => by simp [f]
-  -- 正方行列の成分展開 `X = Σ_{(a,b)} X_{ab} • E_{ab}`（成分ごとの計算）。
-  have hexpand : ∀ {n : Type} [Fintype n] [DecidableEq n] (X : Matrix n n ℂ),
-      X = ∑ ab : n × n, X ab.1 ab.2 • Matrix.single ab.1 ab.2 (1 : ℂ) := by
-    intro n _ _ X
-    ext a b
-    rw [Matrix.sum_apply, Finset.sum_eq_single (a, b)]
-    · simp
-    · rintro ⟨c, d⟩ _ hcd
-      rw [Matrix.smul_apply, Matrix.single_apply, if_neg, smul_zero]
-      rintro ⟨rfl, rfl⟩
-      exact hcd rfl
-    · intro h; exact absurd (Finset.mem_univ _) h
-  -- 各サイトに行列単位を載せた積は行列単位（クロネッカー積の成分の計算）。
-  have hsingle : ∀ s t : Conf M,
-      siteProd M (fun i => Matrix.single (s i) (t i) (1 : ℂ)) = Matrix.single s t (1 : ℂ) := by
-    intro s t
-    ext a b
-    simp only [siteProd_apply, Matrix.single_apply]
-    rw [Finset.prod_boole]
-    simp [funext_iff, forall_and]
-  -- 逆向きの対応。
-  let g : TensorPow M → AbstractTensorPow M := fun X =>
-    ∑ st : Conf M × Conf M, X st.1 st.2 • ⨂ₜ[ℂ] i, Matrix.single (st.1 i) (st.2 i) (1 : ℂ)
-  have hg_add : ∀ X Y : TensorPow M, g (X + Y) = g X + g Y := by
-    intro X Y
-    simp only [g, Matrix.add_apply, add_smul, Finset.sum_add_distrib]
-  have hg_smul : ∀ (c : ℂ) (X : TensorPow M), g (c • X) = c • g X := by
-    intro c X
-    simp only [g, Matrix.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum]
-  have hright : Function.RightInverse g f := by
-    intro X
-    simp only [g, map_sum, map_smul, htprod, hsingle]
-    exact (hexpand X).symm
-  have hg_tprod : ∀ x : Fin M → Matrix (Fin 2) (Fin 2) ℂ,
-      g (siteProd M x) = ⨂ₜ[ℂ] i, x i := by
-    intro x
-    have hx : (⨂ₜ[ℂ] i, x i) = ⨂ₜ[ℂ] i,
-        ∑ ab : Fin 2 × Fin 2, x i ab.1 ab.2 • Matrix.single ab.1 ab.2 (1 : ℂ) :=
-      congrArg _ (funext fun i => hexpand (x i))
-    rw [hx, MultilinearMap.map_sum]
-    simp only [MultilinearMap.map_smul_univ, g]
-    refine Fintype.sum_equiv (confPairEquiv M).symm _ _ fun st => ?_
-    simp [confPairEquiv, Equiv.arrowProdEquivProdArrow, siteProd_apply]
-  have hleft : Function.LeftInverse g f := by
-    intro z
-    induction z using PiTensorProduct.induction_on with
-    | smul_tprod r x =>
-      rw [map_smul, htprod, hg_smul, hg_tprod]
-    | add z w hz hw =>
-      rw [map_add, hg_add, hz, hw]
-  exact AlgEquiv.ofBijective f ⟨hleft.injective, hright.surjective⟩
-
-@[simp]
-theorem tensorPowAlgEquiv_tprod (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
-    tensorPowAlgEquiv M (⨂ₜ[ℂ] i, x i) = siteProd M x := by
-  show PiTensorProduct.lift _ (⨂ₜ[ℂ] i, x i) = siteProd M x
-  exact PiTensorProduct.lift.tprod x
 
 /-- 添字を `Fin (2^M)` にした Kronecker 表現 `Matrix (Fin (2^M)) (Fin (2^M)) ℂ` は、
 `TensorPow M` の**添字の付け替えにすぎない**（`finFunctionFinEquiv : (Fin M → Fin 2) ≃ Fin (2^M)`）。
@@ -252,13 +147,50 @@ section Exponential
 noncomputable def matExp {M : ℕ} (A : TensorPow M) : TensorPow M := NormedSpace.exp A
 
 /-- 人手 `def_exp`: `exp(X) = ∑_k (k!)^{-1}X^k`（級数の和として）。
-収束は `def_matrix_norm` の行列ノルム（成分の絶対値の二乗和の平方根）で述べられているので、
-ここでも同じノルムを入れて引く。 -/
+
+収束は成分ごとに示す。`B = Σ_{P,Q} |X_{PQ}|` とおくと、行列の積の成分の和（`mat_mult`）と三角不等式から
+`|(X^k)_{PQ}| ≤ B^k` が `k` についての帰納法で従う。よって `(X^k)_{PQ}/k!` の級数は、実数の級数 `Σ_k B^k/k!` で
+上から抑えられて収束する。和が `matExp X` であることは、mathlib の `NormedSpace.exp` が同じ級数の和として
+定義されていること（`NormedSpace.exp_eq_tsum`）による。行列のノルムや有限次元の空間の一般論は使わない。 -/
 theorem matExp_hasSum {M : ℕ} (X : TensorPow M) :
     HasSum (fun k : ℕ => ((k.factorial : ℂ))⁻¹ • X ^ k) (matExp X) := by
-  letI : NormedRing (TensorPow M) := Matrix.frobeniusNormedRing
-  letI : NormedAlgebra ℂ (TensorPow M) := Matrix.frobeniusNormedAlgebra
-  exact NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) X
+  set B : ℝ := ∑ P : Conf M, ∑ Q : Conf M, ‖X P Q‖ with hB
+  have hB0 : 0 ≤ B := Finset.sum_nonneg fun P _ => Finset.sum_nonneg fun Q _ => norm_nonneg _
+  -- 成分の評価 `|(X^k)_{PQ}| ≤ B^k`。
+  have hbound : ∀ k : ℕ, ∀ P Q : Conf M, ‖(X ^ k) P Q‖ ≤ B ^ k := by
+    intro k
+    induction k with
+    | zero =>
+      intro P Q
+      rw [pow_zero, pow_zero, Matrix.one_apply]
+      split_ifs <;> simp
+    | succ k ih =>
+      intro P Q
+      rw [pow_succ, Matrix.mul_apply, pow_succ]
+      calc ‖∑ R, (X ^ k) P R * X R Q‖
+          ≤ ∑ R, ‖(X ^ k) P R * X R Q‖ := norm_sum_le _ _
+        _ = ∑ R, ‖(X ^ k) P R‖ * ‖X R Q‖ := by simp_rw [norm_mul]
+        _ ≤ ∑ R, B ^ k * ‖X R Q‖ :=
+          Finset.sum_le_sum fun R _ => mul_le_mul_of_nonneg_right (ih P R) (norm_nonneg _)
+        _ = B ^ k * ∑ R, ‖X R Q‖ := (Finset.mul_sum _ _ _).symm
+        _ ≤ B ^ k * B := by
+          refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hB0 k)
+          exact Finset.sum_le_sum fun R _ =>
+            Finset.single_le_sum (f := fun Q' => ‖X R Q'‖) (fun _ _ => norm_nonneg _)
+              (Finset.mem_univ Q)
+  -- 成分ごとの収束（実数の級数 `Σ_k B^k/k!` との比較）。
+  have hsum : Summable (fun k : ℕ => ((k.factorial : ℂ))⁻¹ • X ^ k) := by
+    refine Pi.summable.2 fun P => Pi.summable.2 fun Q => ?_
+    refine Summable.of_norm_bounded (Real.summable_pow_div_factorial B) fun k => ?_
+    have hk : ‖((k.factorial : ℂ))⁻¹‖ = ((k.factorial : ℝ))⁻¹ := by
+      rw [norm_inv, Complex.norm_natCast]
+    show ‖((k.factorial : ℂ))⁻¹ * (X ^ k) P Q‖ ≤ B ^ k / k.factorial
+    rw [norm_mul, hk, div_eq_inv_mul]
+    exact mul_le_mul_of_nonneg_left (hbound k P Q) (by positivity)
+  have hexp : matExp X = ∑' k : ℕ, ((k.factorial : ℂ))⁻¹ • X ^ k :=
+    congrFun (NormedSpace.exp_eq_tsum ℂ) X
+  rw [hexp]
+  exact hsum.hasSum
 
 end Exponential
 

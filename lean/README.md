@@ -780,6 +780,8 @@ cd lean
 
 **両者が ℂ-代数として同型であることは `Ising2D.tensorPowAlgEquiv` で証明済み**
 （同型写像は `⨂ₜ x ↦ [(s,t) ↦ ∏ᵢ (xᵢ)_{s(i)t(i)}]`、すなわち Kronecker 積）。
+抽象テンソル冪とこの同型は mathlib の抽象テンソル積の一般論で述べるので、具体版には置かず、導出のファイル
+`Ising2D/MathematicalTools/KroneckerProductAndMultiFactorBasis/TheoremTensorBasisFromNecSuf.lean` に置く。
 したがってどちらで述べた命題も他方へ移送できる。
 
 そのうえで、**以降の証明の土台には行列表現 `TensorPow M` を採用する**。根拠は以下。
@@ -967,7 +969,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.one_eq_sum_E` | `I = Σ_P E_PP` | `<centralizer_is_scalar>` Step 2 |
 | `Ising2D.scalar_identity_commutes` | `[c·I, A] = O`（`Mat(n, ℂ)`、交換子は `matComm`） | `<scalar_identity_commutes>` |
 | `Ising2D.centralizer_is_scalar` | 全元と可換な元はスカラー | `<centralizer_is_scalar>` |
-| `Ising2D.matExp_hasSum` | `exp(X) = ∑_k (k!)^{-1}X^k`（Frobenius ノルムでの級数の和） | `def_exp` |
+| `Ising2D.matExp_hasSum` | `exp(X) = ∑_k (k!)^{-1}X^k`（成分ごとに `|(X^k)_{PQ}| ≤ (Σ|X_{RS}|)^k` で抑えた級数の和） | `def_exp` |
 | `Ising2D.Conjugation.conj_mul_matrix` | 共役写像は乗法的（`(Matrix (Fin n) (Fin n) ℂ)ˣ` の単元 `B`、人手の乗法性の鎖の 9 行と 1 対 1 の `calc`。`Mat(2^M, ℂ)` の場合の具体版は `ClaimTensorPowConjugationIsRingHom.lean` の `conj_mul_tensorPow`（両側の等式 `B Binv = I`・`Binv B = I` を仮定に取り、番号で読んだ `Fin n` の行列の単元でこれを引く）） | `<conjugation_is_ring_homomorphism>` 乗法性 |
 | `Ising2D.Conjugation.conj_one_matrix` | 共役写像は単位的（人手の単位性の鎖の 3 行。`Mat(2^M, ℂ)` の場合の具体版は `conj_one_tensorPow`（両側の等式を仮定に取り、番号で読んだ `Fin n` の行列の単元でこれを引く）） | `<conjugation_is_ring_homomorphism>` 単位性 |
 | `Ising2D.Conjugation.mul_mul_inv_rev_matrix` / `inv_rev_mul_mul_matrix` / `mulUnitOfChains` / `units_mul_inv_rev_matrix` | `(GH)(H^{-1}G^{-1}) = I`・`(H^{-1}G^{-1})(GH) = I`（各 5 行）、2 本から組んだ単元（`GH` は正則）、`(GH)^{-1} = H^{-1}G^{-1}`（5 行。値が `GH` のどの単元についても） | `<conjugation_is_ring_homomorphism>` 合成則の準備 |

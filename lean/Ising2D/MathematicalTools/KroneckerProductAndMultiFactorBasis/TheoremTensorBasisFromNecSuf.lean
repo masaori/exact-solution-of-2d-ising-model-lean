@@ -12,7 +12,7 @@
 
 `tensorPowBasis`・`matTensorPowBasis`・`matrixUnitBasis` は mathlib の `Module.Basis`（と抽象テンソル冪
 `PiTensorProduct`）で述べた宣言で、本文に対応が無く、具体版のどこからも使われない
-（`tensorPowAlgEquiv` の全単射性は `Ising2D/Representation.lean` で逆向きの対応を成分の計算で確かめて示す）。
+（`tensorPowAlgEquiv` の全単射性は、このファイルで逆向きの対応を成分の計算で確かめて示す）。
 具体版は mathlib の線型代数の一般論を直接使わないので、これらは具体版のファイルに置かず、このファイルに置く。
 
 ## 何が具体で何が抽象か（判断の根拠）
@@ -39,6 +39,123 @@ open scoped TensorProduct
 open Module
 
 namespace Ising2D
+
+/-! ## 抽象テンソル冪と Kronecker 表現の ℂ-代数同型（本文には出さない） -/
+
+/-- 比較対象としての抽象テンソル冪表現 `⨂[ℂ] (i : Fin M), Mat(2, ℂ)`。本文には出さない（README 2 節）。
+
+人手証明の記法に見た目は最も近いが、
+- ノルム環の構造が入らない（`NormedSpace.exp` が使えない）
+- 行列式・跡・固有値など行列固有の API が一切使えない
+ため、本プロジェクトの主対象（`V_1, V_2` のパウリ行列表示 `exp(...)`、`V_1^{(±)} = exp(...)` など）を扱えない。 -/
+abbrev AbstractTensorPow (M : ℕ) : Type := ⨂[ℂ] (_ : Fin M), Matrix (Fin 2) (Fin 2) ℂ
+
+section Bridge
+
+variable (M : ℕ)
+
+/-- 多重添字 `p : Fin M → Fin 2 × Fin 2` と行列単位の添字対 `(I, J) : Conf M × Conf M` の対応。 -/
+def confPairEquiv : (Fin M → Fin 2 × Fin 2) ≃ Conf M × Conf M :=
+  Equiv.arrowProdEquivProdArrow _ _ _
+
+/-- **`Mat(2, ℂ)^{⊗M}` の 2 通りの表現は ℂ-代数として同型**。
+
+抽象テンソル冪 `⨂[ℂ] (_ : Fin M), Mat(2, ℂ)` と、スピン配置で添字づけた行列環
+`Matrix (Conf M) (Conf M) ℂ` は ℂ-代数同型である。
+同型写像は `⨂ₜ x ↦ [ (s,t) ↦ ∏_i (x_i)_{s(i)t(i)} ]`（= Kronecker 積）。
+
+`PiTensorProduct.liftAlgHom` は多重線型写像を要求するので、`siteProd M` の各因子についての
+加法性・スカラー倍を成分の有限積の計算（第 `j` 因子とそれ以外への分解）で示し、この定義の中でだけ
+多重線型写像に組む。全単射であることは、逆向きの対応
+`X ↦ Σ_{(s,t)} X_{st} • (⨂ᵢ E_{s(i) t(i)})` を成分の計算で両側の逆として確かめて示す
+（`siteProd` は各サイトに行列単位を載せた積を行列単位へ送る。逆向きは、各因子を `2 × 2` の行列単位で
+成分展開し、多重線型性で和を外へ出す）。基底の一般論は使わない。 -/
+noncomputable def tensorPowAlgEquiv : AbstractTensorPow M ≃ₐ[ℂ] TensorPow M := by
+  let f : AbstractTensorPow M →ₐ[ℂ] TensorPow M := PiTensorProduct.liftAlgHom
+      { toFun := siteProd M
+        map_update_add' := fun x j a b => by
+          ext s t
+          simp only [siteProd_apply, Matrix.add_apply]
+          rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ j),
+            ← Finset.prod_erase_mul _ _ (Finset.mem_univ j),
+            ← Finset.prod_erase_mul _ _ (Finset.mem_univ j)]
+          simp only [Function.update_self, Matrix.add_apply, mul_add]
+          congr 2 <;> exact Finset.prod_congr rfl fun k hk => by
+            rw [Function.update_of_ne (Finset.ne_of_mem_erase hk),
+              Function.update_of_ne (Finset.ne_of_mem_erase hk)]
+        map_update_smul' := fun x j c a => by
+          ext s t
+          simp only [siteProd_apply, Matrix.smul_apply, smul_eq_mul]
+          rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ j),
+            ← Finset.prod_erase_mul _ _ (Finset.mem_univ j)]
+          simp only [Function.update_self, Matrix.smul_apply, smul_eq_mul]
+          rw [mul_left_comm]
+          congr 2
+          exact Finset.prod_congr rfl fun k hk => by
+            rw [Function.update_of_ne (Finset.ne_of_mem_erase hk),
+              Function.update_of_ne (Finset.ne_of_mem_erase hk)] }
+      (siteProd_one M) (siteProd_mul M)
+  have htprod : ∀ x : Fin M → Matrix (Fin 2) (Fin 2) ℂ, f (⨂ₜ[ℂ] i, x i) = siteProd M x :=
+    fun x => by simp [f]
+  -- 正方行列の成分展開 `X = Σ_{(a,b)} X_{ab} • E_{ab}`（成分ごとの計算）。
+  have hexpand : ∀ {n : Type} [Fintype n] [DecidableEq n] (X : Matrix n n ℂ),
+      X = ∑ ab : n × n, X ab.1 ab.2 • Matrix.single ab.1 ab.2 (1 : ℂ) := by
+    intro n _ _ X
+    ext a b
+    rw [Matrix.sum_apply, Finset.sum_eq_single (a, b)]
+    · simp
+    · rintro ⟨c, d⟩ _ hcd
+      rw [Matrix.smul_apply, Matrix.single_apply, if_neg, smul_zero]
+      rintro ⟨rfl, rfl⟩
+      exact hcd rfl
+    · intro h; exact absurd (Finset.mem_univ _) h
+  -- 各サイトに行列単位を載せた積は行列単位（クロネッカー積の成分の計算）。
+  have hsingle : ∀ s t : Conf M,
+      siteProd M (fun i => Matrix.single (s i) (t i) (1 : ℂ)) = Matrix.single s t (1 : ℂ) := by
+    intro s t
+    ext a b
+    simp only [siteProd_apply, Matrix.single_apply]
+    rw [Finset.prod_boole]
+    simp [funext_iff, forall_and]
+  -- 逆向きの対応。
+  let g : TensorPow M → AbstractTensorPow M := fun X =>
+    ∑ st : Conf M × Conf M, X st.1 st.2 • ⨂ₜ[ℂ] i, Matrix.single (st.1 i) (st.2 i) (1 : ℂ)
+  have hg_add : ∀ X Y : TensorPow M, g (X + Y) = g X + g Y := by
+    intro X Y
+    simp only [g, Matrix.add_apply, add_smul, Finset.sum_add_distrib]
+  have hg_smul : ∀ (c : ℂ) (X : TensorPow M), g (c • X) = c • g X := by
+    intro c X
+    simp only [g, Matrix.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum]
+  have hright : Function.RightInverse g f := by
+    intro X
+    simp only [g, map_sum, map_smul, htprod, hsingle]
+    exact (hexpand X).symm
+  have hg_tprod : ∀ x : Fin M → Matrix (Fin 2) (Fin 2) ℂ,
+      g (siteProd M x) = ⨂ₜ[ℂ] i, x i := by
+    intro x
+    have hx : (⨂ₜ[ℂ] i, x i) = ⨂ₜ[ℂ] i,
+        ∑ ab : Fin 2 × Fin 2, x i ab.1 ab.2 • Matrix.single ab.1 ab.2 (1 : ℂ) :=
+      congrArg _ (funext fun i => hexpand (x i))
+    rw [hx, MultilinearMap.map_sum]
+    simp only [MultilinearMap.map_smul_univ, g]
+    refine Fintype.sum_equiv (confPairEquiv M).symm _ _ fun st => ?_
+    simp [confPairEquiv, Equiv.arrowProdEquivProdArrow, siteProd_apply]
+  have hleft : Function.LeftInverse g f := by
+    intro z
+    induction z using PiTensorProduct.induction_on with
+    | smul_tprod r x =>
+      rw [map_smul, htprod, hg_smul, hg_tprod]
+    | add z w hz hw =>
+      rw [map_add, hg_add, hz, hw]
+  exact AlgEquiv.ofBijective f ⟨hleft.injective, hright.surjective⟩
+
+@[simp]
+theorem tensorPowAlgEquiv_tprod (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
+    tensorPowAlgEquiv M (⨂ₜ[ℂ] i, x i) = siteProd M x := by
+  show PiTensorProduct.lift _ (⨂ₜ[ℂ] i, x i) = siteProd M x
+  exact PiTensorProduct.lift.tprod x
+
+end Bridge
 
 /-! ## mathlib の基底で述べた宣言（本文の `tensor_basis` の具体版ではない） -/
 
