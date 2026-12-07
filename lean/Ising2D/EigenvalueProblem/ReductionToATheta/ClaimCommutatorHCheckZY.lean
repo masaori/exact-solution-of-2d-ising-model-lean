@@ -25,8 +25,8 @@
 * Step 3（(A)）: 境界の二項の等式 `checkPhase_smul_Yflat_boundary` と `lie_H1Plus_checkZ`。
 * Step 4（(B)）: 境界の二項の等式 `checkPhase_smul_Zflat_boundary` と `lie_H1Plus_checkY`。
 
-人手 `anticommutator_of_Z_and_Y` は `anticomm_Z_Z`・`anticomm_Z_Y`・`anticomm_Y_Y`・`Z_mul_self`・`Y_mul_self`
-（`ClaimAnticommutatorZY.lean`）。
+人手 `anticommutator_of_Z_and_Y` は `anticomm_Z_Z`・`anticomm_Z_Y`・`anticomm_Y_Y`
+（`ClaimAnticommutatorZY.lean`）。同じ添字の二乗は、この三式から本文の準備どおりに導く。
 
 必要十分版は `NecSuf/CommutatorSiteSum.lean`（同じ手順を、`R`-代数の族 `z, y` の反交換関係 5 つと
 位相の加法性・`p(0) = 1`・境界の符号と位相の一周の関係だけで書いたもの）。この 4 式をその特殊化として導く系は
@@ -109,6 +109,24 @@ theorem Y_mul_Z_anticomm (j k : Fin M) : Y j * Z k = -(Z k * Y j) := by
   rw [acomm] at this
   exact eq_neg_of_add_eq_zero_left this
 
+/-- 人手の準備の `2Z_jZ_j = 2I` から得る `Z_jZ_j = I`。 -/
+private theorem Z_mul_self_from_anticomm (j : Fin M) : Z j * Z j = 1 := by
+  have h := anticomm_Z_Z j j
+  rw [acomm, deltaM_self, mul_one] at h
+  have h2 : (2 : ℂ) • (Z j * Z j) = (2 : ℂ) • (1 : TensorPow M) := by
+    simpa only [two_smul] using h
+  have hzero : (2 : ℂ) • ((Z j * Z j) - 1) = 0 := by rw [smul_sub, h2, sub_self]
+  exact sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_left (by norm_num))
+
+/-- 人手の準備の `2Y_jY_j = 2I` から得る `Y_jY_j = I`。 -/
+private theorem Y_mul_self_from_anticomm (j : Fin M) : Y j * Y j = 1 := by
+  have h := anticomm_Y_Y j j
+  rw [acomm, deltaM_self, mul_one] at h
+  have h2 : (2 : ℂ) • (Y j * Y j) = (2 : ℂ) • (1 : TensorPow M) := by
+    simpa only [two_smul] using h
+  have hzero : (2 : ℂ) • ((Y j * Y j) - 1) = 0 := by rw [smul_sub, h2, sub_self]
+  exact sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_left (by norm_num))
+
 /-! ## Step 1: 相異なる添字の項が消える -/
 
 /-- `a ≠ j` なら `[Z_a Y_a, Z_j] = 0`。 -/
@@ -168,7 +186,7 @@ theorem lie_ZY_Z_self (j : Fin M) : ⁅Z j * Y j, Z j⁆ = (-2 : ℂ) • Y j :=
     _ = Z j * (Y j * Z j) - (Z j * Z j) * Y j := by rw [mul_assoc, mul_assoc]
     _ = Z j * (-(Z j * Y j)) - (Z j * Z j) * Y j := by rw [Y_mul_Z_anticomm]
     _ = -((Z j * Z j) * Y j) - (Z j * Z j) * Y j := by rw [mul_neg, mul_assoc]
-    _ = -(1 * Y j) - 1 * Y j := by rw [Z_mul_self]
+    _ = -(1 * Y j) - 1 * Y j := by rw [Z_mul_self_from_anticomm]
     _ = -Y j - Y j := by rw [identity_matrix_mul_tensorPow]  -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = (-2 : ℂ) • Y j := by rw [neg_smul, two_smul, neg_add]; abel
 
@@ -177,11 +195,11 @@ theorem lie_ZY_Y_self (j : Fin M) : ⁅Z j * Y j, Y j⁆ = (2 : ℂ) • Z j := 
   calc ⁅Z j * Y j, Y j⁆
       = (Z j * Y j) * Y j - Y j * (Z j * Y j) := Ring.lie_def _ _
     _ = Z j * (Y j * Y j) - (Y j * Z j) * Y j := by rw [mul_assoc, mul_assoc]
-    _ = Z j * 1 - (Y j * Z j) * Y j := by rw [Y_mul_self]
+    _ = Z j * 1 - (Y j * Z j) * Y j := by rw [Y_mul_self_from_anticomm]
     _ = Z j - (Y j * Z j) * Y j := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = Z j - (-(Z j * Y j)) * Y j := by rw [Y_mul_Z_anticomm]
     _ = Z j + Z j * (Y j * Y j) := by rw [neg_mul, sub_neg_eq_add, mul_assoc]
-    _ = Z j + Z j * 1 := by rw [Y_mul_self]
+    _ = Z j + Z j * 1 := by rw [Y_mul_self_from_anticomm]
     _ = Z j + Z j := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = (2 : ℂ) • Z j := (two_smul ℂ _).symm
 
@@ -190,11 +208,11 @@ theorem lie_YZ_Z_right (a b : Fin M) : ⁅Y a * Z b, Z b⁆ = (2 : ℂ) • Y a 
   calc ⁅Y a * Z b, Z b⁆
       = (Y a * Z b) * Z b - Z b * (Y a * Z b) := Ring.lie_def _ _
     _ = Y a * (Z b * Z b) - (Z b * Y a) * Z b := by rw [mul_assoc, mul_assoc]
-    _ = Y a * 1 - (Z b * Y a) * Z b := by rw [Z_mul_self]
+    _ = Y a * 1 - (Z b * Y a) * Z b := by rw [Z_mul_self_from_anticomm]
     _ = Y a - (Z b * Y a) * Z b := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = Y a - (-(Y a * Z b)) * Z b := by rw [Z_mul_Y_anticomm]
     _ = Y a + Y a * (Z b * Z b) := by rw [neg_mul, sub_neg_eq_add, mul_assoc]
-    _ = Y a + Y a * 1 := by rw [Z_mul_self]
+    _ = Y a + Y a * 1 := by rw [Z_mul_self_from_anticomm]
     _ = Y a + Y a := by rw [mul_identity_matrix_tensorPow]  -- `identity_matrix_is_right_unit_of_mat_mult`
     _ = (2 : ℂ) • Y a := (two_smul ℂ _).symm
 
@@ -205,7 +223,7 @@ theorem lie_YZ_Y_left (a b : Fin M) : ⁅Y a * Z b, Y a⁆ = (-2 : ℂ) • Z b 
     _ = Y a * (Z b * Y a) - (Y a * Y a) * Z b := by rw [mul_assoc, mul_assoc]
     _ = Y a * (-(Y a * Z b)) - (Y a * Y a) * Z b := by rw [Z_mul_Y_anticomm]
     _ = -((Y a * Y a) * Z b) - (Y a * Y a) * Z b := by rw [mul_neg, mul_assoc]
-    _ = -(1 * Z b) - 1 * Z b := by rw [Y_mul_self]
+    _ = -(1 * Z b) - 1 * Z b := by rw [Y_mul_self_from_anticomm]
     _ = -Z b - Z b := by rw [identity_matrix_mul_tensorPow]  -- `identity_matrix_is_left_unit_of_mat_mult`
     _ = (-2 : ℂ) • Z b := by rw [neg_smul, two_smul, neg_add]; abel
 
