@@ -56,6 +56,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimTensorPowExpOfNegativeIsLeftInverse
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTensorPowInvertibleElementsProduct
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSecondTransferMatrixPauliForm
 
 namespace Ising2D
 
@@ -79,8 +80,17 @@ noncomputable def VPlusUnits (M : ℕ) {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : �
 theorem VPlusUnits_val {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) :
     ((VPlusUnits M hs2 K1 K2star : (TensorPow M)ˣ) : TensorPow M) = VPlus M s2 K1 K2star := rfl
 
-/-- **原文 `V1_plus_half_invertible`**: `(V_1^{(+)})^{1/2}` は可逆。 -/
-theorem isUnit_V1plusHalf (K1 : ℂ) : IsUnit (V1plusHalf M K1) := ⟨V1plusHalfUnits M K1, rfl⟩
+/-- **原文 `V1_plus_half_invertible`**: `(V_1^{(+)})^{1/2}` は可逆。
+`exp_of_negative_is_left_inverse` を指数の引数とその負に適用し、左右の逆の等式から単元を作る。 -/
+theorem isUnit_V1plusHalf (K1 : ℂ) : IsUnit (V1plusHalf M K1) := by
+  let X : TensorPow M := ((1 / 2 : ℂ) * Complex.I * K1) • H1plus M
+  have hright : matExp X * matExp (-X) = 1 := by
+    have h := matExp_neg_mul_matExp_tensorPow (-X)
+    rw [neg_neg_tensorPow] at h
+    exact h
+  have hleft : matExp (-X) * matExp X = 1 := matExp_neg_mul_matExp_tensorPow X
+  exact ⟨⟨V1plusHalf M K1, matExp (-X), by simpa only [V1plusHalf] using hright,
+    by simpa only [V1plusHalf] using hleft⟩, rfl⟩
 
 /-- 独立な `s2` と `K2star` で書いた `VPlus` の可逆性。 -/
 theorem isUnit_VPlus_general {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) :
@@ -105,7 +115,7 @@ theorem isUnit_VPlus_general {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) :
 準備の `a ∈ ℝ_{>0}` と同じ書き方。状態台帳の残りの件）。 -/
 theorem V2_prefactor_pos {K2 : ℝ} (hK2 : 0 < K2) (M : ℕ) :
     0 < (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) :=
-  Real.rpow_pos_of_pos (by linarith [sinh_two_mul_pos hK2]) _
+  Real.rpow_pos_of_pos (secondTransferPrefactor_base_pos hK2) _
 
 /-- **人手 `V2_invertible` の 1 本目の鎖**: `V_2h = I`（`h := (a^{-1})_ℂ exp(-Y)`）。人手の 13 行と 1 対 1
 （1 行目（`h` の置き方）は主張が `h` を展開した式なので段を持たず、2〜4 行目は 1 段）。 -/
