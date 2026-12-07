@@ -513,99 +513,6 @@ y_ix_i
     },
   },
   {
-    id: "projection_claim_epsilon_anticommutes_with_site_sigma_y",
-    kind: "claim",
-    title: { tex: String.raw`\varepsilon \text{ と } \sigma_k^y \text{ は反可換}` },
-    labels: ["epsilon_anticommutes_with_site_sigma_y"],
-    lean: ["Ising2D.epsilon_anticomm_sigmaY"],
-    statement: [
-      paragraph([
-        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
-        "、",
-        math(String.raw`k \in \{1,\dots,M_{\mathrm{col}}\}`),
-        " とし、",
-        ref("def_global_spin_flip_matrix"),
-        " の ",
-        math(String.raw`\varepsilon`),
-        " と ",
-        ref("def_site_pauli_matrices"),
-        " の ",
-        math(String.raw`\sigma_k^y`),
-        " について",
-      ]),
-      displayMath(String.raw`\varepsilon\,\sigma_k^{y} = -\bigl(\sigma_k^{y}\,\varepsilon\bigr)`),
-      paragraph(["が成り立つ。"]),
-    ],
-    proof: [
-      paragraph([
-        math(String.raw`I := I_{\mathrm{Mat}(2,\mathbb{C})}`),
-        " と書く。",
-        ref("global_spin_flip_kronecker_form"),
-        " より ",
-        math(String.raw`\varepsilon`),
-        " の第 ",
-        math(String.raw`i`),
-        " 因子は ",
-        math(String.raw`x_i := \sigma^x`),
-        "、",
-        ref("def_site_pauli_matrices"),
-        " より ",
-        math(String.raw`\sigma_k^{y}`),
-        " の第 ",
-        math(String.raw`i`),
-        " 因子は ",
-        math(String.raw`y_k := \sigma^{y}`),
-        "、",
-        math(String.raw`y_i := I`),
-        "（",
-        math(String.raw`i \neq k`),
-        "）である。",
-        math(String.raw`i \neq k`),
-        " について",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-y_ix_i
-&= I\sigma^x
-&&(\because\ x_i, y_i\ \text{の定義})\\
-&= \sigma^x
-&&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult})\\
-&= \sigma^xI
-&&(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult})\\
-&= x_iy_i
-&&(\because\ x_i, y_i\ \text{の定義})
-\end{aligned}`),
-      paragraph([
-        "であり、",
-        math(String.raw`y_kx_k = \sigma^{y}\sigma^x = -(\sigma^x\sigma^{y}) = -(x_ky_k)`),
-        "（",
-        ref("pauli_matrix_products"),
-        "）である。よって",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\varepsilon\,\sigma_k^{y} + \sigma_k^{y}\,\varepsilon
-&= (\sigma^x\boxtimes\cdots\boxtimes\sigma^x)(I\boxtimes\cdots\boxtimes\overbrace{\sigma^{y}}^{k\text{th}}\boxtimes\cdots\boxtimes I) + (I\boxtimes\cdots\boxtimes\overbrace{\sigma^{y}}^{k\text{th}}\boxtimes\cdots\boxtimes I)(\sigma^x\boxtimes\cdots\boxtimes\sigma^x)
-&&(\because\ \blkref{global_spin_flip_kronecker_form}\ \text{と}\ \blkref{def_site_pauli_matrices})\\
-&= O
-&&(\because\ \blkref{tensor_anticommutation_from_single_site}\ (X \to \varepsilon,\ Y \to \sigma_k^{y},\ j \to k))
-\end{aligned}`),
-      paragraph([
-        "であり、",
-        ref("matrix_equals_negation_if_sum_is_zero"),
-        " を ",
-        math(String.raw`X \to \varepsilon\,\sigma_k^{y}`),
-        "、",
-        math(String.raw`Y \to \sigma_k^{y}\,\varepsilon`),
-        " で引いて主張を得る。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-02（全証明の SageMath 検算 epsilon_commutes_with_transfer_matrices）: 原文（Typst）に対応ブロックは無い。ε と転送行列の可換性の証明 Step 1 の三つの関係を、1 ブロック 1 主張で切り出した。",
-      ],
-    },
-  },
-  {
     id: "projection_claim_epsilon_anticommutes_with_jordan_wigner_Z",
     kind: "claim",
     title: { tex: String.raw`\varepsilon \text{ と } Z_m \text{ は反可換}` },
@@ -3687,67 +3594,6 @@ P^{(+)} f
     },
   },
   {
-    id: "bridge_010_claim_epsilon_commutes_with_V1",
-    kind: "claim",
-    origin: { path: "structured-latex/content/010_transfer_matrix_bridge.ts", ordinal: 12 },
-    title: { tex: String.raw`\varepsilon \text{ は } V_1 \text{ と可換}` },
-    labels: ["epsilon_commutes_with_V1"],
-    lean: ["Ising2D.epsilon_commute_V1"],
-    statement: [
-      paragraph([
-        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
-        " とし、",
-        ref("def_global_spin_flip_matrix"),
-        " の ",
-        math(String.raw`\varepsilon`),
-        " と ",
-        ref("def_transfer_matrix"),
-        " の ",
-        math(String.raw`V_1`),
-        "（結合定数 ",
-        math(String.raw`K_1 \in \mathbb{R}_{>0}`),
-        "）について ",
-        math(String.raw`\varepsilon V_1 = V_1\varepsilon`),
-        " が成り立つ。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        math(String.raw`D := \sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^z\sigma_{m+1}^z`),
-        "、",
-        math(String.raw`(K_1)_{\mathbb{C}}`),
-        " は ",
-        ref("inclusion_rr_to_cc"),
-        " の略記とする。",
-        ref("epsilon_commutes_with_bond_sum"),
-        " より ",
-        math(String.raw`\varepsilon D = D\varepsilon`),
-        "、これと ",
-        ref("commuting_with_scalar_multiple"),
-        "（",
-        math(String.raw`G \to \varepsilon,\ c \to (K_1)_{\mathbb{C}},\ X \to D`),
-        "）より ",
-        math(String.raw`\varepsilon\bigl((K_1)_{\mathbb{C}}D\bigr) = \bigl((K_1)_{\mathbb{C}}D\bigr)\varepsilon`),
-        " である。よって",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\varepsilon V_1
-&= \varepsilon\exp\bigl((K_1)_{\mathbb{C}}D\bigr)
-&&(\because\ \blkref{first_transfer_matrix_pauli_form})\\
-&= \exp\bigl((K_1)_{\mathbb{C}}D\bigr)\varepsilon
-&&(\because\ \blkref{commuting_matrix_commutes_with_exp}\ (A \to \varepsilon,\ B \to (K_1)_{\mathbb{C}}D))\\
-&= V_1\varepsilon
-&&(\because\ \blkref{first_transfer_matrix_pauli_form})
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-02（全証明の SageMath 検算 epsilon_commutes_with_transfer_matrices）: 旧 epsilon_commutes_with_transfer_matrices（ε は V_1, V_2, V_1^{(+)}, (V_1^{(+)})^{1/2} と可換）を 1 ブロック 1 主張に分けた。旧 Step 3。冪・部分和・極限の散文を commuting_matrix_commutes_with_exp の引用にした。",
-      ],
-    },
-  },
-  {
     id: "bridge_010_claim_epsilon_commutes_with_V2",
     kind: "claim",
     origin: { path: "structured-latex/content/010_transfer_matrix_bridge.ts", ordinal: 12 },
@@ -4086,46 +3932,6 @@ P^{(+)}X
     },
   },
   {
-    id: "bridge_claim_epsilon_projector_commutes_with_V1",
-    kind: "claim",
-    origin: { path: "structured-latex/content/010_transfer_matrix_bridge.ts", ordinal: 12 },
-    title: { tex: String.raw`P^{(+)} \text{ は } V_1 \text{ と可換}` },
-    labels: ["epsilon_projector_commutes_with_V1"],
-    lean: ["Ising2D.commute_V1_epsProjPlus"],
-    statement: [
-      paragraph([
-        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
-        " とし、",
-        ref("def_epsilon_projectors"),
-        " の ",
-        math(String.raw`P^{(+)}`),
-        " と ",
-        ref("def_transfer_matrix"),
-        " の ",
-        math(String.raw`V_1`),
-        "（結合定数 ",
-        math(String.raw`K_1 \in \mathbb{R}_{>0}`),
-        "）",
-        "について ",
-        math(String.raw`P^{(+)}V_1 = V_1P^{(+)}`),
-        " が成り立つ。",
-      ]),
-    ],
-    proof: [
-      displayMath(String.raw`\begin{aligned}
-P^{(+)}V_1
-&= V_1P^{(+)}
-&&(\because\ \blkref{epsilon_projector_commutes_with_epsilon_commuting_matrix}\ (X \to V_1),\ \text{その仮定は}\ \blkref{epsilon_commutes_with_V1})
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-02（全証明の SageMath 検算 epsilon_projectors_commute_with_transfer_matrices）: 旧 epsilon_projectors_commute_with_transfer_matrices（P^{(+)} は V_1, V_2, V_1^{(+)}, (V_1^{(+)})^{1/2} と可換）を 1 ブロック 1 主張に分けた。旧ブロックの V1 の部分。",
-      ],
-    },
-  },
-  {
     id: "bridge_claim_epsilon_projector_commutes_with_V2",
     kind: "claim",
     origin: { path: "structured-latex/content/010_transfer_matrix_bridge.ts", ordinal: 12 },
@@ -4162,43 +3968,6 @@ P^{(+)}V_2
       status: "added",
       notes: [
         "2026-11-02（全証明の SageMath 検算 epsilon_projectors_commute_with_transfer_matrices）: 旧 epsilon_projectors_commute_with_transfer_matrices（P^{(+)} は V_1, V_2, V_1^{(+)}, (V_1^{(+)})^{1/2} と可換）を 1 ブロック 1 主張に分けた。旧ブロックの V2 の部分。",
-      ],
-    },
-  },
-  {
-    id: "bridge_claim_epsilon_projector_commutes_with_V1_plus",
-    kind: "claim",
-    origin: { path: "structured-latex/content/010_transfer_matrix_bridge.ts", ordinal: 12 },
-    title: { tex: String.raw`P^{(+)} \text{ は } V_1^{(+)} \text{ と可換}` },
-    labels: ["epsilon_projector_commutes_with_V1_plus"],
-    lean: ["Ising2D.commute_V1plus_epsProjPlus"],
-    statement: [
-      paragraph([
-        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
-        " とし、",
-        ref("def_epsilon_projectors"),
-        " の ",
-        math(String.raw`P^{(+)}`),
-        " と ",
-        ref("def_V1_plus"),
-        " の ",
-        math(String.raw`V_1^{(+)}`),
-        "について ",
-        math(String.raw`P^{(+)}V_1^{(+)} = V_1^{(+)}P^{(+)}`),
-        " が成り立つ。",
-      ]),
-    ],
-    proof: [
-      displayMath(String.raw`\begin{aligned}
-P^{(+)}V_1^{(+)}
-&= V_1^{(+)}P^{(+)}
-&&(\because\ \blkref{epsilon_projector_commutes_with_epsilon_commuting_matrix}\ (X \to V_1^{(+)}),\ \text{その仮定は}\ \blkref{epsilon_commutes_with_V1_plus})
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-02（全証明の SageMath 検算 epsilon_projectors_commute_with_transfer_matrices）: 旧 epsilon_projectors_commute_with_transfer_matrices（P^{(+)} は V_1, V_2, V_1^{(+)}, (V_1^{(+)})^{1/2} と可換）を 1 ブロック 1 主張に分けた。旧ブロックの V1_plus の部分。",
       ],
     },
   },

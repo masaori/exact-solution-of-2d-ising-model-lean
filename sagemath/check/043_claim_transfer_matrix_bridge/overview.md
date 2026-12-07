@@ -13,7 +13,7 @@
   - `structured-latex/content/004_transfer_matrix.ts`: `exp_of_diagonal_matrix`
   - `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`:
     `epsilon_projector_properties` / `epsilon_commutes_with_V1`・`epsilon_commutes_with_V2`・`epsilon_commutes_with_V1_plus`・`epsilon_commutes_with_V1_plus_square_root` /
-    `epsilon_projector_commutes_with_V1`・`epsilon_projector_commutes_with_V2`・`epsilon_projector_commutes_with_V1_plus`・`epsilon_projector_commutes_with_V1_plus_square_root`（いずれも (+) セクターだけの主張）
+    `epsilon_projector_commutes_with_V1`・`epsilon_projector_commutes_with_V2`・`epsilon_projector_commutes_with_V1_plus`・`epsilon_projector_commutes_with_V1_plus_square_root`（いずれも (+) セクターだけの主張）。うち `epsilon_commutes_with_V1`・`epsilon_projector_commutes_with_V1`・`epsilon_projector_commutes_with_V1_plus` は 2026-12-07 に参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した
 
 ### 何を確定させるための検証か
 

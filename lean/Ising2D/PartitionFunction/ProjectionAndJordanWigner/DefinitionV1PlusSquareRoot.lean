@@ -67,9 +67,6 @@ Lean は係数を `(1 / 2 : ℂ) * Complex.I * K1` と書き、`K1 : ℂ` なの
 noncomputable def V1plusHalf (M : ℕ) (K1 : ℂ) : TensorPow M :=
   matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)
 
-/-- `(V_1^{(+)})^{1/2}` は一般形 `V1pmHalf` の `η = -1`。 -/
-theorem V1plusHalf_eq_V1pmHalf (K1 : ℂ) : V1plusHalf M K1 = V1pmHalf M K1 (-1) := rfl
-
 /-- **人手 `V1_plus_square_root_property` の準備**: `c := (i·2_ℂ^{-1})κ` について `c + c = iκ` の 10 行。 -/
 theorem c_add_c_eq_I_mul (κ c : ℂ) (hc : c = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * κ) :
     c + c = Complex.I * κ :=

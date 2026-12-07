@@ -13,6 +13,9 @@
 * `epsProj_sq`: 一般形の冪等性（`ClaimSectorReplacementOfV1.lean` の `sector_replacement_pow` が使う）
 * `epsProj_add_epsProj_neg`: `P^{(+)} + P^{(-)} = I`
   （`ClaimPartitionFunctionSectorDecomposition.lean` の `trace_eq_sector_sum` が使う）
+* `epsilon_mul_epsProj`・`epsProj_mulVec_mem`: 一般形の像は `ε` の固有値 `η` の固有空間に入る
+  （`ClaimSectorReplacementOfV1.lean` が使う。本文の `P^{(+)}` の像の主張の具体版 `epsProjPlus_mulVec_mem` は、
+  本文どおり冪等性 `epsProjPlus_sq` から示すので、これらを使わない）
 
 必要十分版 `NecSuf/Projector.lean` の特殊化として導くのは
 `ClaimEpsilonProjectorsOfGeneralSignFromNecSuf.lean`。
@@ -24,6 +27,19 @@ namespace Ising2D
 open Matrix
 
 variable {M : ℕ}
+
+/-- `ε (I + ηε)/2 = η (I + ηε)/2`（`η² = 1`）。 -/
+theorem epsilon_mul_epsProj {η : ℂ} (hη : η * η = 1) :
+    epsilon M * epsProj M η = η • epsProj M η := by
+  rw [epsProj, mul_smul_comm, smul_comm η (1 / 2 : ℂ)]
+  congr 1
+  rw [mul_add, mul_one, mul_smul_comm, epsilon_sq, smul_add, smul_smul, hη, one_smul,
+    add_comm]
+
+/-- 一般形で `ε ((I + ηε)/2 x) = η ((I + ηε)/2 x)`（`η² = 1`）。 -/
+theorem epsProj_mulVec_mem {η : ℂ} (hη : η * η = 1) (x : Conf M → ℂ) :
+    epsilon M *ᵥ (epsProj M η *ᵥ x) = η • (epsProj M η *ᵥ x) := by
+  rw [← mat_mult_associative_mulVec_tensorPow, epsilon_mul_epsProj hη, Matrix.smul_mulVec]
 
 /-- `η² = 1` のとき `(η ε)² = I`。 -/
 theorem eta_smul_epsilon_sq {η : ℂ} (hη : η * η = 1) :

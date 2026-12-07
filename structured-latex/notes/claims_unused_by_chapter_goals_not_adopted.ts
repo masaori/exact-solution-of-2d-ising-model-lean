@@ -59,6 +59,12 @@ import type { Label } from "../schema.ts";
 // 引くのは三つどうしだけで、ほかに引くのはこのファイルの V_plus_eigenvalues_with_c_value_and_strict_maximum だけである。
 // そこでの参照は 〔ラベル〕 の文字列に置き換えた。
 
+// 2026-12-07 に、同じ指示で、epsilon_anticommutes_with_site_sigma_y・epsilon_commutes_with_V1・
+// epsilon_projector_commutes_with_V1・epsilon_projector_commutes_with_V1_plus・even_eigenspace_is_complex_subspace を
+// 主張と証明ごと足した。理由: 五つの具体版はどれも最終定理に繋がらず、本文のどのブロックの主張と証明からも引かれない
+// （epsilon_commutes_with_V1 を引くのは epsilon_projector_commutes_with_V1 と参照用ノート minus_sector_not_adopted.ts だけ、
+// even_eigenspace_is_complex_subspace を引くのはこのファイルと minus_sector_not_adopted.ts だけ）。そこでの参照は 〔ラベル〕 の文字列に置き換えた。
+
 const NOT_ADOPTED = paragraph<Label>([
   "【本文不採用。理由: 本文のどの章のゴールの主張の証明もこの主張を引かず、本文のどこからも使われないため。】",
 ]);
@@ -83,7 +89,7 @@ export default defineNotes([
         "-部分線型空間である（",
         math(String.raw`\because`),
         " ",
-        ref("even_eigenspace_is_complex_subspace"),
+        "〔even_eigenspace_is_complex_subspace〕",
         "）。",
       ]),
     ],
@@ -8385,6 +8391,342 @@ z
 &= -\sqrt{\frac{1}{z}}
 &&(\because\ \mathbb{C}\ \text{の逆数の}\ \sqrt{\cdot}\ \text{の第 2 の場合。}\text{〔inverse\_of\_sqrt\_cc〕})
 \end{aligned}`),
+    ],
+  },
+  {
+    id: "note_projection_claim_epsilon_anticommutes_with_site_sigma_y_unused_by_chapter_goals",
+    targets: ["global_spin_flip_kronecker_form"],
+    title: { tex: String.raw`\varepsilon \text{ と } \sigma_k^y \text{ は反可換}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/partition_function_projection_and_jordan_wigner.ts の主張ブロック projection_claim_epsilon_anticommutes_with_site_sigma_y。labels: epsilon_anticommutes_with_site_sigma_y。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`k \in \{1,\dots,M_{\mathrm{col}}\}`),
+        " とし、",
+        ref("def_global_spin_flip_matrix"),
+        " の ",
+        math(String.raw`\varepsilon`),
+        " と ",
+        ref("def_site_pauli_matrices"),
+        " の ",
+        math(String.raw`\sigma_k^y`),
+        " について",
+      ]),
+      displayMath(String.raw`\varepsilon\,\sigma_k^{y} = -\bigl(\sigma_k^{y}\,\varepsilon\bigr)`),
+      paragraph(["が成り立つ。"]),
+      paragraph(["証明"]),
+      paragraph([
+        math(String.raw`I := I_{\mathrm{Mat}(2,\mathbb{C})}`),
+        " と書く。",
+        ref("global_spin_flip_kronecker_form"),
+        " より ",
+        math(String.raw`\varepsilon`),
+        " の第 ",
+        math(String.raw`i`),
+        " 因子は ",
+        math(String.raw`x_i := \sigma^x`),
+        "、",
+        ref("def_site_pauli_matrices"),
+        " より ",
+        math(String.raw`\sigma_k^{y}`),
+        " の第 ",
+        math(String.raw`i`),
+        " 因子は ",
+        math(String.raw`y_k := \sigma^{y}`),
+        "、",
+        math(String.raw`y_i := I`),
+        "（",
+        math(String.raw`i \neq k`),
+        "）である。",
+        math(String.raw`i \neq k`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+y_ix_i
+&= I\sigma^x
+&&(\because\ x_i, y_i\ \text{の定義})\\
+&= \sigma^x
+&&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult})\\
+&= \sigma^xI
+&&(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult})\\
+&= x_iy_i
+&&(\because\ x_i, y_i\ \text{の定義})
+\end{aligned}`),
+      paragraph([
+        "であり、",
+        math(String.raw`y_kx_k = \sigma^{y}\sigma^x = -(\sigma^x\sigma^{y}) = -(x_ky_k)`),
+        "（",
+        ref("pauli_matrix_products"),
+        "）である。よって",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\varepsilon\,\sigma_k^{y} + \sigma_k^{y}\,\varepsilon
+&= (\sigma^x\boxtimes\cdots\boxtimes\sigma^x)(I\boxtimes\cdots\boxtimes\overbrace{\sigma^{y}}^{k\text{th}}\boxtimes\cdots\boxtimes I) + (I\boxtimes\cdots\boxtimes\overbrace{\sigma^{y}}^{k\text{th}}\boxtimes\cdots\boxtimes I)(\sigma^x\boxtimes\cdots\boxtimes\sigma^x)
+&&(\because\ \blkref{global_spin_flip_kronecker_form}\ \text{と}\ \blkref{def_site_pauli_matrices})\\
+&= O
+&&(\because\ \blkref{tensor_anticommutation_from_single_site}\ (X \to \varepsilon,\ Y \to \sigma_k^{y},\ j \to k))
+\end{aligned}`),
+      paragraph([
+        "であり、",
+        ref("matrix_equals_negation_if_sum_is_zero"),
+        " を ",
+        math(String.raw`X \to \varepsilon\,\sigma_k^{y}`),
+        "、",
+        math(String.raw`Y \to \sigma_k^{y}\,\varepsilon`),
+        " で引いて主張を得る。",
+      ]),
+    ],
+  },
+  {
+    id: "note_bridge_010_claim_epsilon_commutes_with_V1_unused_by_chapter_goals",
+    targets: ["epsilon_commutes_with_bond_sum"],
+    title: { tex: String.raw`\varepsilon \text{ は } V_1 \text{ と可換}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/partition_function_projection_and_jordan_wigner.ts の主張ブロック bridge_010_claim_epsilon_commutes_with_V1。labels: epsilon_commutes_with_V1。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
+        " とし、",
+        ref("def_global_spin_flip_matrix"),
+        " の ",
+        math(String.raw`\varepsilon`),
+        " と ",
+        ref("def_transfer_matrix"),
+        " の ",
+        math(String.raw`V_1`),
+        "（結合定数 ",
+        math(String.raw`K_1 \in \mathbb{R}_{>0}`),
+        "）について ",
+        math(String.raw`\varepsilon V_1 = V_1\varepsilon`),
+        " が成り立つ。",
+      ]),
+      paragraph(["証明"]),
+      paragraph([
+        math(String.raw`D := \sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^z\sigma_{m+1}^z`),
+        "、",
+        math(String.raw`(K_1)_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記とする。",
+        ref("epsilon_commutes_with_bond_sum"),
+        " より ",
+        math(String.raw`\varepsilon D = D\varepsilon`),
+        "、これと ",
+        ref("commuting_with_scalar_multiple"),
+        "（",
+        math(String.raw`G \to \varepsilon,\ c \to (K_1)_{\mathbb{C}},\ X \to D`),
+        "）より ",
+        math(String.raw`\varepsilon\bigl((K_1)_{\mathbb{C}}D\bigr) = \bigl((K_1)_{\mathbb{C}}D\bigr)\varepsilon`),
+        " である。よって",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\varepsilon V_1
+&= \varepsilon\exp\bigl((K_1)_{\mathbb{C}}D\bigr)
+&&(\because\ \blkref{first_transfer_matrix_pauli_form})\\
+&= \exp\bigl((K_1)_{\mathbb{C}}D\bigr)\varepsilon
+&&(\because\ \blkref{commuting_matrix_commutes_with_exp}\ (A \to \varepsilon,\ B \to (K_1)_{\mathbb{C}}D))\\
+&= V_1\varepsilon
+&&(\because\ \blkref{first_transfer_matrix_pauli_form})
+\end{aligned}`),
+    ],
+  },
+  {
+    id: "note_bridge_claim_epsilon_projector_commutes_with_V1_unused_by_chapter_goals",
+    targets: ["epsilon_projector_commutes_with_epsilon_commuting_matrix"],
+    title: { tex: String.raw`P^{(+)} \text{ は } V_1 \text{ と可換}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/partition_function_projection_and_jordan_wigner.ts の主張ブロック bridge_claim_epsilon_projector_commutes_with_V1。labels: epsilon_projector_commutes_with_V1。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
+        " とし、",
+        ref("def_epsilon_projectors"),
+        " の ",
+        math(String.raw`P^{(+)}`),
+        " と ",
+        ref("def_transfer_matrix"),
+        " の ",
+        math(String.raw`V_1`),
+        "（結合定数 ",
+        math(String.raw`K_1 \in \mathbb{R}_{>0}`),
+        "）",
+        "について ",
+        math(String.raw`P^{(+)}V_1 = V_1P^{(+)}`),
+        " が成り立つ。",
+      ]),
+      paragraph(["証明"]),
+      displayMath(String.raw`\begin{aligned}
+P^{(+)}V_1
+&= V_1P^{(+)}
+&&(\because\ \blkref{epsilon_projector_commutes_with_epsilon_commuting_matrix}\ (X \to V_1),\ \text{その仮定は}\ \text{〔epsilon\_commutes\_with\_V1〕})
+\end{aligned}`),
+    ],
+  },
+  {
+    id: "note_bridge_claim_epsilon_projector_commutes_with_V1_plus_unused_by_chapter_goals",
+    targets: ["epsilon_projector_commutes_with_epsilon_commuting_matrix"],
+    title: { tex: String.raw`P^{(+)} \text{ は } V_1^{(+)} \text{ と可換}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/partition_function_projection_and_jordan_wigner.ts の主張ブロック bridge_claim_epsilon_projector_commutes_with_V1_plus。labels: epsilon_projector_commutes_with_V1_plus。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とし、",
+        ref("def_epsilon_projectors"),
+        " の ",
+        math(String.raw`P^{(+)}`),
+        " と ",
+        ref("def_V1_plus"),
+        " の ",
+        math(String.raw`V_1^{(+)}`),
+        "について ",
+        math(String.raw`P^{(+)}V_1^{(+)} = V_1^{(+)}P^{(+)}`),
+        " が成り立つ。",
+      ]),
+      paragraph(["証明"]),
+      displayMath(String.raw`\begin{aligned}
+P^{(+)}V_1^{(+)}
+&= V_1^{(+)}P^{(+)}
+&&(\because\ \blkref{epsilon_projector_commutes_with_epsilon_commuting_matrix}\ (X \to V_1^{(+)}),\ \text{その仮定は}\ \blkref{epsilon_commutes_with_V1_plus})
+\end{aligned}`),
+    ],
+  },
+  {
+    id: "note_transfer_matrix_004_claim_even_eigenspace_is_complex_subspace_unused_by_chapter_goals",
+    targets: ["def_even_eigenvectors_of_epsilon"],
+    title: { tex: String.raw`\mathcal{F}^{(+)}\text{ の複素部分線型空間性}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/thermodynamic_limit_column_limit_and_closed_form.ts の主張ブロック transfer_matrix_004_claim_even_eigenspace_is_complex_subspace。labels: even_eigenspace_is_complex_subspace。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`),
+        " とし、",
+        ref("def_even_eigenvectors_of_epsilon"),
+        " の ",
+        math(String.raw`\mathcal{F}^{(+)}\subseteq\mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " を考える。この集合は零ベクトルを含み、複素数ベクトルの和と複素スカラー倍について閉じる。すなわち、",
+      ]),
+      displayMath(String.raw`0\in\mathcal{F}^{(+)}`),
+      paragraph(["であり、任意の ", math(String.raw`f,g\in\mathcal{F}^{(+)}`), " と ", math(String.raw`a\in\mathbb{C}`), " に対して、"]),
+      displayMath(String.raw`f+g\in\mathcal{F}^{(+)},\qquad af\in\mathcal{F}^{(+)}`),
+      paragraph(["が成り立つ。したがって ", math(String.raw`\mathcal{F}^{(+)}`), " は ", math(String.raw`\mathbb{C}^{2^{M_{\mathrm{col}}}}`), " の複素部分線型空間である。"]),
+      paragraph(["証明"]),
+      paragraph([
+        ref("mat_mult"),
+        " の行列と数ベクトルの積、および ",
+        ref("complex_numbers_form_a_field"),
+        " の複素数の演算法則を用いる。複素数ベクトルの演算は成分ごとに定め、任意の ",
+        math(String.raw`u,v\in\mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        "、",
+        math(String.raw`a\in\mathbb{C}`),
+        "、",
+        math(String.raw`r\in\{1,\dots,2^{M_{\mathrm{col}}}\}`),
+        " に対して ",
+        math(String.raw`[u+v]_r:=u_r+v_r`),
+        " および ",
+        math(String.raw`[au]_r:=au_r`),
+        " とする。まず零ベクトルを考える。任意の ",
+        math(String.raw`r\in\{1,\dots,2^{M_{\mathrm{col}}}\}`),
+        " について、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+[\varepsilon 0]_r
+&=\sum_{s=1}^{2^{M_{\mathrm{col}}}}\varepsilon_{rs}0
+&&\left(\because\ \blkref{mat_mult}\right)\\
+&=\sum_{s=1}^{2^{M_{\mathrm{col}}}}0
+&&\left(\because\ \blkref{complex_times_zero_is_zero}\ (z\to\varepsilon_{rs})\ \text{を各項へ}\right)\\
+&=0
+&&\left(\because\ \blkref{finite_sum_of_complex_zeros}\ (m\to 2^{M_{\mathrm{col}}})\right).
+\end{aligned}`),
+      paragraph([
+        "全ての成分が一致するので ",
+        math(String.raw`\varepsilon 0=0`),
+        " である。よって ",
+        ref("def_even_eigenvectors_of_epsilon"),
+        " から ",
+        math(String.raw`0\in\mathcal{F}^{(+)}`),
+        " である。",
+      ]),
+      paragraph([
+        "次に ",
+        math(String.raw`f,g\in\mathcal{F}^{(+)}`),
+        " とする。",
+        ref("def_even_eigenvectors_of_epsilon"),
+        " より ",
+        math(String.raw`\varepsilon f=f`),
+        " かつ ",
+        math(String.raw`\varepsilon g=g`),
+        " である。任意の ",
+        math(String.raw`r\in\{1,\dots,2^{M_{\mathrm{col}}}\}`),
+        " について、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+[\varepsilon(f+g)]_r
+&=\sum_{s=1}^{2^{M_{\mathrm{col}}}}\varepsilon_{rs}(f_s+g_s)
+&&\left(\because\ \blkref{mat_mult}\right)\\
+&=\sum_{s=1}^{2^{M_{\mathrm{col}}}}(\varepsilon_{rs}f_s+\varepsilon_{rs}g_s)
+&&\left(\because\ \blkref{complex_numbers_form_a_field}\text{ の分配律}\right)\\
+&=\sum_{s=1}^{2^{M_{\mathrm{col}}}}\varepsilon_{rs}f_s+\sum_{s=1}^{2^{M_{\mathrm{col}}}}\varepsilon_{rs}g_s
+&&\left(\because\ \text{有限和を項ごとに分ける}\right)\\
+&=[\varepsilon f]_r+[\varepsilon g]_r
+&&\left(\because\ \blkref{mat_mult}\right)\\
+&=f_r+g_r
+&&\left(\because\ \varepsilon f=f\ \text{かつ}\ \varepsilon g=g\right)\\
+&=[f+g]_r
+&&\left(\because\ \text{複素数ベクトルの和の定義}\right).
+\end{aligned}`),
+      paragraph([
+        "全ての成分が一致するので ",
+        math(String.raw`\varepsilon(f+g)=f+g`),
+        " である。よって ",
+        ref("def_even_eigenvectors_of_epsilon"),
+        " から ",
+        math(String.raw`f+g\in\mathcal{F}^{(+)}`),
+        " である。",
+      ]),
+      paragraph([
+        "最後に ",
+        math(String.raw`a\in\mathbb{C}`),
+        " と ",
+        math(String.raw`f\in\mathcal{F}^{(+)}`),
+        " を取る。",
+        ref("def_even_eigenvectors_of_epsilon"),
+        " より ",
+        math(String.raw`\varepsilon f=f`),
+        " である。任意の ",
+        math(String.raw`r\in\{1,\dots,2^{M_{\mathrm{col}}}\}`),
+        " について、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+[\varepsilon(af)]_r
+&=\sum_{s=1}^{2^{M_{\mathrm{col}}}}\varepsilon_{rs}(af_s)
+&&\left(\because\ \blkref{mat_mult}\right)\\
+&=\sum_{s=1}^{2^{M_{\mathrm{col}}}}(\varepsilon_{rs}a)f_s
+&&\left(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の結合律}\right)\\
+&=\sum_{s=1}^{2^{M_{\mathrm{col}}}}(a\varepsilon_{rs})f_s
+&&\left(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の可換律}\right)\\
+&=\sum_{s=1}^{2^{M_{\mathrm{col}}}}a(\varepsilon_{rs}f_s)
+&&\left(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の結合律}\right)\\
+&=a\sum_{s=1}^{2^{M_{\mathrm{col}}}}\varepsilon_{rs}f_s
+&&\left(\because\ \blkref{complex_numbers_form_a_field}\text{ の分配律を有限回適用}\right)\\
+&=a[\varepsilon f]_r
+&&\left(\because\ \blkref{mat_mult}\right)\\
+&=af_r
+&&\left(\because\ \varepsilon f=f\right)\\
+&=[af]_r
+&&\left(\because\ \text{複素数ベクトルのスカラー倍の定義}\right).
+\end{aligned}`),
+      paragraph([
+        "全ての成分が一致するので ",
+        math(String.raw`\varepsilon(af)=af`),
+        " である。よって ",
+        ref("def_even_eigenvectors_of_epsilon"),
+        " から ",
+        math(String.raw`af\in\mathcal{F}^{(+)}`),
+        " である。零ベクトル・和・複素スカラー倍についての三つの結果から、主張を得る。",
+      ]),
     ],
   },
 ]);

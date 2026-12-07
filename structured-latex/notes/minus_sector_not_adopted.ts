@@ -34,7 +34,7 @@ export default defineNotes([
   },
   {
     id: "note_transfer_matrix_004_claim_even_eigenspace_is_complex_subspace_minus_sector_transfer_matrix_004_claim_odd_eigenspace_is_complex_subspace",
-    targets: ["even_eigenspace_is_complex_subspace"],
+    targets: ["def_even_eigenvectors_of_epsilon"],
     title: { tex: String.raw`\mathcal{F}^{(-)}\text{ の複素部分線型空間性}` },
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 4 },
     body: [
@@ -150,7 +150,7 @@ export default defineNotes([
       paragraph(["（複号同順）"]),
       displayMath(String.raw`n \in \mathbb{Z}_{\geq 0} \text{ について } (V_1V_2)^{n}\,P^{(\pm)} = \left(V_1^{(\pm)}V_2\right)^{n}P^{(\pm)}`),
       paragraph(["証明."]),
-      paragraph([math(String.raw`P := P^{(\pm)}`), " と略記する。", math(String.raw`V_1, V_2, V_1^{(\pm)}`), " は ε と可換であり（", ref("epsilon_commutes_with_V1"), "・", ref("epsilon_commutes_with_V2"), "・", ref("epsilon_commutes_with_V1_plus"), " と、その ", math(String.raw`(-)`), " 版）、", ref("epsilon_projector_commutes_with_epsilon_commuting_matrix"), " の鎖（", math(String.raw`P^{(-)} = \tfrac12(I-\varepsilon)`), " には ", math(String.raw`I+\varepsilon`), " を ", math(String.raw`I-\varepsilon`), " に替えた同じ鎖）より ", math(String.raw`P`), " はそのすべてと可換であり、", ref("epsilon_projector_properties"), " (2) より ", math(String.raw`P^2 = P`), " である。", math(String.raw`n`), " についての帰納法で示す。"]),
+      paragraph([math(String.raw`P := P^{(\pm)}`), " と略記する。", math(String.raw`V_1, V_2, V_1^{(\pm)}`), " は ε と可換であり（", "〔epsilon_commutes_with_V1〕", "・", ref("epsilon_commutes_with_V2"), "・", ref("epsilon_commutes_with_V1_plus"), " と、その ", math(String.raw`(-)`), " 版）、", ref("epsilon_projector_commutes_with_epsilon_commuting_matrix"), " の鎖（", math(String.raw`P^{(-)} = \tfrac12(I-\varepsilon)`), " には ", math(String.raw`I+\varepsilon`), " を ", math(String.raw`I-\varepsilon`), " に替えた同じ鎖）より ", math(String.raw`P`), " はそのすべてと可換であり、", ref("epsilon_projector_properties"), " (2) より ", math(String.raw`P^2 = P`), " である。", math(String.raw`n`), " についての帰納法で示す。"]),
       paragraph([math(String.raw`n = 0`), " のときは両辺とも ", math(String.raw`P`), " で成立。", math(String.raw`(V_1V_2)^{n}P = (V_1^{(\pm)}V_2)^{n}P`), " を仮定する。", "〔sector_replacement_of_V1〕", " と合わせると、"]),
       displayMath(String.raw`\begin{aligned}
 (V_1V_2)^{n+1}P

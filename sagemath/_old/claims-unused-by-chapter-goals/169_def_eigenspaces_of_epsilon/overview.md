@@ -15,7 +15,7 @@
 
 乱数で作った F^{(+)} の元 f = x + εx、g について、零ベクトル・和 f+g・複素スカラー倍 af が εh = h を満たすことを確かめる。
 あわせて ε = σ^x_1…σ^x_M の積表示と、観測として dim F^{(+)} = 2^{M−1} を出力する（次元は本文の主張ではない）。
-部分空間性の一行ずつの厳密検証は `check/even_eigenspace_is_complex_subspace/` にある。
+部分空間性の一行ずつの厳密検証は `sagemath/_old/claims-unused-by-chapter-goals/even_eigenspace_is_complex_subspace/` にある（2026-12-07 に退避）。
 
 ## チェック一覧
 

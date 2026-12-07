@@ -3,11 +3,6 @@
 Ising2D.CheckFermiSetup.Vprime_mulVec_of_mem_range
 Ising2D.IsEigenvalue
 Ising2D.TVPlus_apply_eq_conj
-Ising2D.V1plusHalf_eq_V1pmHalf
-Ising2D.V1pmHalf
-Ising2D.V1pmHalfUnits
-Ising2D.V1pmHalf_sq
-Ising2D.add_mem_evenEigenvectors
 Ising2D.antiperiodic_complex_exp_sum
 Ising2D.antiperiodic_complex_exp_sum_dvd
 Ising2D.antiperiodic_complex_exp_sum_not_dvd
@@ -22,12 +17,6 @@ Ising2D.checkY_period
 Ising2D.checkZ_conj
 Ising2D.checkZ_conj_eq
 Ising2D.checkZ_period
-Ising2D.commute_V1_epsProj
-Ising2D.commute_V1_epsProjPlus
-Ising2D.commute_V1plus_epsProjPlus
-Ising2D.commute_V1pmHalf_epsProj
-Ising2D.commute_V1pm_epsProj
-Ising2D.commute_V2_epsProj
 Ising2D.conj_index_self_iff
 Ising2D.conj_index_sub
 Ising2D.det_AMat_eq_gamma1_sq_add
@@ -39,12 +28,6 @@ Ising2D.det_mul_v0_eq_zero
 Ising2D.det_mul_v1_eq_zero
 Ising2D.dvd_sub_iff_eq
 Ising2D.eigenvalue_AMat_iff
-Ising2D.epsProjPlus_sq
-Ising2D.epsilon_anticomm_sigmaY
-Ising2D.epsilon_commute_H1
-Ising2D.epsilon_commute_V1
-Ising2D.epsilon_commute_V1pm
-Ising2D.epsilon_commute_V1pmHalf
 Ising2D.epsilon_eq_i_pow_smul_zyPrefixProduct
 Ising2D.evenOddPartialSum_apply_eq
 Ising2D.evenOddPartialSum_eq
@@ -72,7 +55,6 @@ Ising2D.openChainEnergy_mem_int
 Ising2D.partition_function_sandwich_and_limit_in_N_row
 Ising2D.riemann_sum_to_integral_indep_delta
 Ising2D.sigmaZ_nextSite_of_last
-Ising2D.smul_mem_evenEigenvectors
 Ising2D.sq_I_absGamma2
 Ising2D.sq_absGamma2
 Ising2D.sum_checkPhase
@@ -83,7 +65,5 @@ Ising2D.thetaTilde_one_sub
 Ising2D.thetaTilde_period_for_checkZY
 Ising2D.thetaTilde_sub
 Ising2D.two_real_inclusion_sub_one
-Ising2D.zero_mem_evenEigenvectors
 Ising2D.zyPrefixProduct
 Ising2D.zyPrefixProduct_eq_neg_i_pow_smul_xString
-Ising2D.V1fixed_generator_mulVec_mem_sector

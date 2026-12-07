@@ -7,6 +7,7 @@
 - ファイル: `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`
 - ブロック: `projection_claim_epsilon_anticommutes_with_site_sigma_y`（ε と σ_k^y は反可換）
 - 範囲: 証明の全ての鎖の行と主張
+- 2026-12-07: 主張と証明は、代表の指示（Lean で最終定理に繋がらないものを参照用ノートへ移すのは承認を要しない）で本文 `structured-latex/content/partition_function_projection_and_jordan_wigner.ts` から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の `note_projection_claim_epsilon_anticommutes_with_site_sigma_y_unused_by_chapter_goals` へ退避した。この検算は、退避したノートの証明の検算として残す。
 
 ## 証明の行との対応
 
@@ -27,4 +28,4 @@
 bash sagemath/tools/run-all-checks.sh epsilon_anticommutes_with_site_sigma_y
 ```
 
-実行ログは `logs/` に保存する。
+実行ログは `sagemath/_old/claims-unused-by-chapter-goals/epsilon_anticommutes_with_site_sigma_y/logs/` に保存する。

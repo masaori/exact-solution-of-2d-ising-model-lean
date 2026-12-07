@@ -26,6 +26,7 @@
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV1RestrictionToEigenspaces
 import Ising2D.RoutesNotAdopted.MinusSector.ClaimEpsilonProjectorsOfGeneralSign
+import Ising2D.RoutesNotAdopted.MinusSector.ClaimEpsilonCommutesOfGeneralSign
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV2InZY
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndAgreesWithMatrixVectorProduct
 

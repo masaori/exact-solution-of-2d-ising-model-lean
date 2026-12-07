@@ -33,8 +33,9 @@
 
 人手の本文は `(+)` セクターの `H_1^{(+)}`, `V_1^{(+)}` だけを定義する（`(−)` セクターは参照用ノート
 `structured-latex/notes/minus_sector_not_adopted.ts` へ退避済み）。Lean では、境界項の係数を
-引数 `η` に持たせた一般形 `H1 M η` / `V1pm M K1 η` / `V1pmHalf M K1 η` /
-`V1pmHalfUnits` を**補助**として残す。`η = -1` が `(+)`、`η = +1` が `(−)` である。
+引数 `η` に持たせた一般形 `H1 M η` / `V1pm M K1 η` を**補助**として残す
+（半指数 `V1pmHalf M K1 η` とその単元 `V1pmHalfUnits` は、形式化の記録だけが使うので
+`RoutesNotAdopted/IntegerMomentum/DefinitionV1pmHalfOfGeneralSign.lean` に置く）。`η = -1` が `(+)`、`η = +1` が `(−)` である。
 一般形を使うのは、形式化の記録として残した整数運動量の経路（章 008・009）と `(−)` セクターの議論
 （章 010 の旧セクター分解・章 019）、および両符号に共通な計算（`H1_transpose` など）である。
 人手のラベルに対応する `(+)` の定義は `H1plus` / `V1plus` で、
@@ -322,7 +323,7 @@ theorem indexedHyperbolicAbbreviations_pos
   別の行列であり、`V_1` は `Ising2D.V1`（`PartitionFunction/TransferMatrixRepresentation/DefinitionTransferMatrix.lean`）である。
   平方根 `(V_1^{(+)})^{1/2}`（人手 `def_V1_plus_square_root`、章 010）は
   `Ising2D.V1plusHalf`（`PartitionFunction/ProjectionAndJordanWigner/DefinitionV1PlusSquareRoot.lean`）。
-* `V1pm M K1 η` / `V1pmHalf M K1 η` は符号引数つきの補助の一般形。
+* `V1pm M K1 η` は符号引数つきの補助の一般形（半指数 `V1pmHalf` は `RoutesNotAdopted/IntegerMomentum/DefinitionV1pmHalfOfGeneralSign.lean`）。
 * `V2FromJordanWigner M s2 K2star`, `V2H2Form M s2 K2star` は、人手 `V2_in_Z_Y`・
   `V2_exponential_representation` の**右辺の式**に名前を付けたもの。`s2`, `K2star` を
   独立な引数として持つ一般化であり、人手の `V_2`（`Ising2D.V2`）と一致するのは
@@ -349,11 +350,6 @@ noncomputable def V1pm (M : ℕ) (K1 η : ℂ) : TensorPow M :=
 /-- `V_1^{(+)}` は一般形 `V1pm` の `η = -1`。 -/
 theorem V1plus_eq_V1pm (K1 : ℂ) : V1plus M K1 = V1pm M K1 (-1) := rfl
 
-/-- 補助: 一般形の半指数 `exp((1/2)√-1 K_1 H1 M η)`。`(+)` の平方根は
-`Ising2D.V1plusHalf`（章 010 `def_V1_plus_square_root`）で、`η = -1` の値と一致する。 -/
-noncomputable def V1pmHalf (M : ℕ) (K1 η : ℂ) : TensorPow M :=
-  matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1 M η)
-
 /-- 人手 `V2_in_Z_Y` の右辺の式 `(2s_2)^{M/2} exp(√-1 K_2^* (Z_1Y_1 + ⋯ + Z_MY_M))`
 （有限和を省略しない表示。`s2`, `K2star` は独立な引数なので、主張 `V2_in_Z_Y` の具体版ではない）。 -/
 noncomputable def V2FromJordanWigner
@@ -373,19 +369,6 @@ noncomputable def V2H2Form (M : ℕ) (s2 : ℝ) (K2star : ℂ) : TensorPow M :=
 theorem V2FromJordanWigner_eq_V2H2Form (M : ℕ) (s2 : ℝ) (K2star : ℂ) :
     V2FromJordanWigner M s2 K2star = V2H2Form M s2 K2star := by
   rfl
-
-/-- 補助: 一般形で `(V1pmHalf)^2 = V1pm`（`(+)` の人手の主張 `V1_plus_square_root_property` は
-最大固有値に属する固有ベクトルの章のファイル `eigenvalue_problem_eigenvector_of_max_eigenvalue.ts` にあり、Lean は
-`Ising2D.V1_plus_square_root_property`）。 -/
-theorem V1pmHalf_sq (K1 η : ℂ) :
-    V1pmHalf M K1 η * V1pmHalf M K1 η = V1pm M K1 η := by
-  have h : Commute (((1 / 2 : ℂ) * Complex.I * K1) • H1 M η)
-      (((1 / 2 : ℂ) * Complex.I * K1) • H1 M η) := Commute.refl _
-  rw [V1pmHalf, V1pm, matExp, matExp, ← Matrix.exp_add_of_commute _ _ h, ← two_smul ℂ]
-  congr 1
-  rw [smul_smul]
-  congr 1
-  ring
 
 /-! ## 可逆性 -/
 
@@ -420,10 +403,6 @@ noncomputable def smulUnits (c : ℂ) (hc : c ≠ 0) (u : (TensorPow M)ˣ) : (Te
     rw [smul_mul_smul_comm, u.mul_inv, mul_inv_cancel₀ hc, one_smul]
   inv_val := by
     rw [smul_mul_smul_comm, u.inv_mul, inv_mul_cancel₀ hc, one_smul]
-
-/-- 補助: 一般形の `V1pmHalf` を単元として。 -/
-noncomputable def V1pmHalfUnits (M : ℕ) (K1 η : ℂ) : (TensorPow M)ˣ :=
-  matExpUnits (((1 / 2 : ℂ) * Complex.I * K1) • H1 M η)
 
 /-- `(2 s_2)^{M/2} ≠ 0`（`s_2 > 0` のとき）。原文 `def_transfer_matrix_symbols` 末尾の
 「`K_i > 0` より `s_i > 0`」に対応する仮定。 -/

@@ -14,7 +14,7 @@
 
 `epsProj M η := (1/2)(I + ηε)` は符号引数つきの補助の一般形で、`P^{(+)}` は `η = 1`
 （`epsProjPlus_eq_epsProj`）。`η = -1` の `P^{(-)}` についての性質（冪等性 `epsProj_sq`、
-`P^{(+)} + P^{(-)} = I` の `epsProj_add_epsProj_neg`）は、人手の本文から参照用ノート
+`P^{(+)} + P^{(-)} = I` の `epsProj_add_epsProj_neg`、一般形の像が `ε` の固有空間に入ること `epsilon_mul_epsProj`・`epsProj_mulVec_mem`）は、人手の本文から参照用ノート
 `structured-latex/notes/minus_sector_not_adopted.ts` へ退避した `(−)` セクターの議論
 （`partition_function_sector_decomposition` ほか）の形式化の記録で、
 `Ising2D/RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSign.lean` にある。
@@ -26,7 +26,7 @@
 `Ising2D/RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSignFromNecSuf.lean`）だけが述べる。
 
 (2)（`im P^{(+)} = 𝓕^{(+)}`）は「行列がベクトルに作用する」という具体的な文脈が要るので、
-ベクトルの言葉で直接述べる。
+ベクトルの言葉で直接述べる。`(⊆)` は本文どおり (1) の `epsProjPlus_sq` を使う。
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
@@ -49,21 +49,6 @@ noncomputable def epsProj (M : ℕ) (η : ℂ) : TensorPow M :=
 
 /-- `ε² = I`（人手 `epsilon_square_and_eigenvalues`。既存の `Ising2D.epsilon_mul_self` の言い換え）。 -/
 theorem epsilon_sq : epsilon M * epsilon M = 1 := epsilon_mul_self
-
-/-! ## 一般形の像は `ε` の固有空間（補助） -/
-
-/-- 補助: `ε (I + ηε)/2 = η (I + ηε)/2`。 -/
-theorem epsilon_mul_epsProj {η : ℂ} (hη : η * η = 1) :
-    epsilon M * epsProj M η = η • epsProj M η := by
-  rw [epsProj, mul_smul_comm, smul_comm η (1 / 2 : ℂ)]
-  congr 1
-  rw [mul_add, mul_one, mul_smul_comm, epsilon_sq, smul_add, smul_smul, hη, one_smul,
-    add_comm]
-
-/-- 補助: 一般形で `ε ((I + ηε)/2 x) = η ((I + ηε)/2 x)`。 -/
-theorem epsProj_mulVec_mem {η : ℂ} (hη : η * η = 1) (x : Conf M → ℂ) :
-    epsilon M *ᵥ (epsProj M η *ᵥ x) = η • (epsProj M η *ᵥ x) := by
-  rw [← mat_mult_associative_mulVec_tensorPow, epsilon_mul_epsProj hη, Matrix.smul_mulVec]
 
 /-! ## `P^{(+)}`（人手 `def_epsilon_projectors`, `epsilon_projector_properties`） -/
 
@@ -130,13 +115,45 @@ theorem epsProjPlus_sq : epsProjPlus M * epsProjPlus M = epsProjPlus M := by
     _ = epsProjPlus M := rfl                            -- `def_epsilon_projectors`
 
 /-- **人手本文 `epsilon_projector_properties` (2) の `(⊆)`**:
-`P^{(+)} x ∈ 𝓕^{(+)}`、すなわち `ε (P^{(+)} x) = P^{(+)} x`。
+`y := P^{(+)} x` について `ε y = y`、すなわち `y ∈ 𝓕^{(+)}`。
 
-人手の鎖（`ε y = ε P^{(+)} y = (1/2)(ε + ε²) y = (1/2)(I + ε) y = y`）は、行列の等式
-`ε P^{(+)} = P^{(+)}`（`epsilon_mul_epsProj` の `η = 1`）を `x` に作用させる形で辿る。 -/
+人手の二つの鎖と 1 対 1 である。先に (1) の `(P^{(+)})^2 = P^{(+)}`（`epsProjPlus_sq`）から `P^{(+)}y = y` を示し、
+それを使って `ε y = ε(P^{(+)}y) = ⋯ = P^{(+)}y = y` を一行ずつ辿る。 -/
 theorem epsProjPlus_mulVec_mem (x : Conf M → ℂ) :
     epsilon M *ᵥ (epsProjPlus M *ᵥ x) = epsProjPlus M *ᵥ x := by
-  rw [epsProjPlus_eq_epsProj, epsProj_mulVec_mem (by norm_num) x, one_smul]
+  set y := epsProjPlus M *ᵥ x with hy
+  -- 人手の第一の鎖: `P^{(+)}y = y`
+  have hPy : epsProjPlus M *ᵥ y = y :=
+    calc epsProjPlus M *ᵥ y
+        = epsProjPlus M *ᵥ (epsProjPlus M *ᵥ x) := by rw [hy]    -- `y = P^{(+)}x`
+      _ = (epsProjPlus M * epsProjPlus M) *ᵥ x :=
+            (mat_mult_associative_mulVec_tensorPow _ _ _).symm    -- `mat_mult_associative`
+      _ = epsProjPlus M *ᵥ x := by rw [epsProjPlus_sq]            -- (1)（`X^2 := XX`）
+      _ = y := by rw [hy]                                         -- `y = P^{(+)}x`
+  -- 人手の第二の鎖: `ε y = y`
+  calc epsilon M *ᵥ y
+      = epsilon M *ᵥ (epsProjPlus M *ᵥ y) := by rw [hPy]          -- 上の等式 `P^{(+)}y = y`
+    _ = epsilon M *ᵥ (((1 / 2 : ℂ) • (1 + epsilon M)) *ᵥ y) := rfl  -- `def_epsilon_projectors`
+    _ = epsilon M *ᵥ ((1 / 2 : ℂ) • ((1 + epsilon M) *ᵥ y)) := by
+          rw [Matrix.smul_mulVec]                                 -- `scalar_multiple_factors_out_of_left_factor`
+    _ = (1 / 2 : ℂ) • (epsilon M *ᵥ ((1 + epsilon M) *ᵥ y)) := by
+          rw [Matrix.mulVec_smul]                                 -- `scalar_multiple_factors_out_of_right_factor`
+    _ = (1 / 2 : ℂ) • ((epsilon M * (1 + epsilon M)) *ᵥ y) := by
+          rw [mat_mult_associative_mulVec_tensorPow]              -- `mat_mult_associative`
+    _ = (1 / 2 : ℂ) • ((epsilon M * 1 + epsilon M * epsilon M) *ᵥ y) := by
+          rw [mul_add_matrix_tensorPow]                           -- `mat_mult_distributes_over_sum_in_right_factor`
+    _ = (1 / 2 : ℂ) • ((epsilon M + epsilon M * epsilon M) *ᵥ y) := by
+          rw [mul_identity_matrix_tensorPow]                      -- `identity_matrix_is_right_unit_of_mat_mult`
+    _ = (1 / 2 : ℂ) • ((epsilon M + 1) *ᵥ y) := by
+          rw [epsilon_mul_self]                                   -- `εε = I`（`epsilon_square_and_eigenvalues`）
+    _ = (1 / 2 : ℂ) • ((1 + epsilon M) *ᵥ y) := by
+          rw [show epsilon M + 1 = 1 + epsilon M from
+            Matrix.ext fun I K => by rw [tensorPow_add_apply, tensorPow_add_apply, add_comm]]
+                                                                  -- `def_matrix_sum` による成分ごとの加法の可換性
+    _ = ((1 / 2 : ℂ) • (1 + epsilon M)) *ᵥ y := by
+          rw [Matrix.smul_mulVec]                                 -- `scalar_multiple_factors_out_of_left_factor`
+    _ = epsProjPlus M *ᵥ y := rfl                                 -- `def_epsilon_projectors`
+    _ = y := hPy                                                  -- 上の等式 `P^{(+)}y = y`
 
 /-- **人手本文 `epsilon_projector_properties` (2) の `(⊇)`**: `ε f = f` なら `P^{(+)} f = f`。 -/
 theorem epsProjPlus_mulVec_eq_self {f : Conf M → ℂ} (hf : epsilon M *ᵥ f = f) :

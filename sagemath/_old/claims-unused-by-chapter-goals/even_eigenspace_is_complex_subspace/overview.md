@@ -6,6 +6,7 @@
 
 - ファイル: `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts`（2026-10-31 に `004_transfer_matrix.ts` から、この主張を使う $M\to\infty$ の極限の章へ移した）
 - 範囲: `F^{(+)}` が零ベクトルを含み、複素数ベクトルの和と複素スカラー倍について閉じること
+- 2026-12-07: 主張と証明は、代表の指示（Lean で最終定理に繋がらないものを参照用ノートへ移すのは承認を要しない）で本文 `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts` から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の `note_transfer_matrix_004_claim_even_eigenspace_is_complex_subspace_unused_by_chapter_goals` へ退避した。この検算は、退避したノートの証明の検算として残す。
 
 ## チェック一覧
 
@@ -39,4 +40,4 @@
 bash sagemath/tools/run-all-checks.sh even_eigenspace_is_complex_subspace
 ```
 
-実行ログは `sagemath/check/even_eigenspace_is_complex_subspace/logs/` に保存する。
+実行ログは `sagemath/_old/claims-unused-by-chapter-goals/even_eigenspace_is_complex_subspace/logs/` に保存する。

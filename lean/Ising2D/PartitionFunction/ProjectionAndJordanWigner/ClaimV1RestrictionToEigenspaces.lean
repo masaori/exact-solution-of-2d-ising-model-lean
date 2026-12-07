@@ -17,7 +17,8 @@
   `Z_m`, `Y_m` のクロネッカー積の表示は Lean の `Z`, `Y` の定義そのものである。
 * Step 2（`ε` と `Y_aZ_b`, `εW`, `G`, `G^{(+)}` の可換性）→ `V1_restriction_epsilon_commute_H1JordanWigner` と、
   `V1fixed_generator_mulVec_mem_sector` の証明の中の `G^{(+)}` の段（`Y_aZ_b` との可換性は `commute_of_two_anticomm`）。
-* Step 3〜6 → 下の `mulVec_mem_sector_of_commute_epsilon` から `V1_mulVec_eq_V1pm` まで。
+* Step 3〜6 → 下の `mulVec_mem_sector_of_commute_epsilon` から `V1_mulVec_eq_V1pm` まで。Step 3 の主張（`W`, `G`, `G^{(+)}` の三つの不変性）は
+  `V1_restriction_sector_invariance` にまとめる。
   Step 6 の `exp` への持ち上げは `end_preserves_matrix_exponential`（`Ising2D.end_preserves_matrix_exponential`）を `A = G`, `A = G^{(+)}` に当てる。
 
 Step 3〜6 の補題は、`ε` の固有値 `η` と境界項の係数 `ηsign` を引数にもつ一般形で書いてある
@@ -169,6 +170,21 @@ theorem V1fixed_generator_mulVec_mem_sector {K1 ηsign η : ℂ}
       (V1_restriction_epsilon_anticomm_Z (nextSite m))).smul_right _
   exact mulVec_mem_sector_of_commute_epsilon (hH1.smul_right (Complex.I * K1)) hf
 
+/-- 人手本文 Step 3 の主張そのもの: `\hat{W}`, `\hat{G}`, `\hat{G}^{(+)}`（境界符号を一般の `ηsign` にした形）の三つが
+そろって `η`-固有空間を保つ。`W` の段は `W` の各項 `Y_mZ_{m+1}` について述べる（境界項 `W = Y_{M}Z_1` はその `m = M` の場合）。
+Step 5 は `G` の段をここから取り出して使う（Step 4 は `W` の段 `Y_mul_Z_next_mulVec_mem_sector` を直接引く）。 -/
+theorem V1_restriction_sector_invariance {K1 ηsign η : ℂ} (hM : 2 ≤ M)
+    {f : Conf M → ℂ} (hf : endMap (epsilon M) f = η • f) :
+    (∀ m : Fin M, endMap (epsilon M) (endMap (Y m * Z (nextSite m)) f)
+        = η • endMap (Y m * Z (nextSite m)) f) ∧
+      endMap (epsilon M) (endMap ((Complex.I * K1) • H1JordanWigner M) f)
+        = η • endMap ((Complex.I * K1) • H1JordanWigner M) f ∧
+      endMap (epsilon M) (endMap ((Complex.I * K1) • H1 M ηsign) f)
+        = η • endMap ((Complex.I * K1) • H1 M ηsign) f :=
+  ⟨fun m => Y_mul_Z_next_mulVec_mem_sector m hf,
+    V1JordanWigner_generator_mulVec_mem_sector hM hf,
+    V1fixed_generator_mulVec_mem_sector hf⟩
+
 /-- 人手本文 Step 4: 固有ベクトル上では Jordan--Wigner 生成子の境界行列 `ε` を
 固有値 `η` へ置き換えられる（`\widehat{εW} = \hat{ε}∘\hat{W}`、Step 3 の `\hat{W}f ∈ 𝓕^{(η)}`、`end` の線型性）。 -/
 theorem H1JordanWigner_mulVec_eq_H1 {ηsign η : ℂ} (hηsign : ηsign = -η)
@@ -213,7 +229,7 @@ theorem V1_generators_pow_mulVec_eq {K1 ηsign η : ℂ} (hM : 2 ≤ M)
   | zero => rfl
   | succ n ih =>
       have hAf : endMap (epsilon M) (endMap A f) = η • endMap A f :=
-        V1JordanWigner_generator_mulVec_mem_sector hM hf             -- Step 3: `g := \hat{G}f ∈ 𝓕^{(η)}`
+        (V1_restriction_sector_invariance (K1 := K1) (ηsign := ηsign) hM hf).2.1  -- Step 3: `g := \hat{G}f ∈ 𝓕^{(η)}`
       have hABf : endMap A f = endMap B f := V1_generators_mulVec_eq hηsign hf   -- Step 4
       calc (endMap A)^[n + 1] f
           = (endMap A)^[n] (endMap A f) := Function.iterate_succ_apply _ _ _  -- 写像の冪の定義

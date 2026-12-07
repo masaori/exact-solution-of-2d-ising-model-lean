@@ -12,9 +12,9 @@ import Mathlib.Algebra.Module.Submodule.Basic
 可換性だけである。減法、逆元、順序、ノルム、有限次元性は使わないため、係数は
 可換半環まで弱める。
 
-具体版 `Ising2D.evenEigenspace` がこの `fixedSubmodule` の特殊化であることは、導出
-`Ising2D/PartitionFunction/ProjectionAndJordanWigner/EvenEigenvectorsFromNecSuf.lean` の
-`evenEigenspace_eq_fixedSubmodule` が述べる。
+具体版 `Ising2D.evenEigenvectors` がこの `fixedSubmodule` の台集合の特殊化であることは、導出
+`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimEvenEigenspaceIsComplexSubspaceFromNecSuf.lean` の
+`evenEigenvectors_eq_fixedSubmodule_carrier` が述べる。
 -/
 
 namespace Ising2D.NecSuf

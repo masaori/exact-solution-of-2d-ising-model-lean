@@ -64,6 +64,7 @@ import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimCommutatorHAndHatZHatY
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpConjugation
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTgAndTV
 import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionFermiPsi
+import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionV1pmHalfOfGeneralSign
 
 namespace Ising2D
 
