@@ -8780,3 +8780,4 @@ Lean全3007ジョブ、`sorry`・`admit`非使用検査が成功した。
 2026-12-06: 共役作用の具体版を行列積から証明し、固有値の章で共有する射影の補題を対応する章へ移した。半整数角度の定義と指数和を一ブロックに含む件は、本文の分割について判断待ちである。
 
 2026-12-06: 半整数運動量の行列成分の具体版を固有ベクトルの四つの計算へ接続し、繋がりの台帳を一行減らした。最大固有ベクトルの固有空間と偶セクターへの包含は、射影行列の像を具体的な行列作用で示し、一般論の台帳を十二行減らした。
+2026-12-07: 一般論の台帳 20 行のうち、`EigenvectorOfMaxEigenvalue/ClaimTraceEpsilonVPlusReduction.lean` に 3 行が残る。`exp_epsilon_mul_boundaryG` の `AlgEquiv`・`AlgHom` と `toFinPow_matExp_eq_evenOddSeriesSum` の `AlgEquiv` である。
