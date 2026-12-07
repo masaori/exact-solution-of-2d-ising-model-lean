@@ -10529,4 +10529,237 @@ E(s)
       paragraph(["である。"]),
     ],
   },
+  {
+    id: "note_eigenvector_of_max_eigenvalue_trace_positive_implies_even_eigenvector_unused_by_chapter_goals",
+    targets: ["max_eigenvector_in_even_sector"],
+    title: { tex: String.raw`\mathrm{tr}(\varepsilon V^{(+)})>0\text{ から }\mathrm{im}\,\check Q_{(1,\dots,1)}\subseteq\mathcal F^{(+)}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと eigenvalue_problem_eigenvector_of_max_eigenvalue.ts の主張 max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus。以下は本文にあった主張と証明。）"]),
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とする。",
+        ref("def_V_plus"),
+        " の ",
+        math(String.raw`V^{(+)} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "、",
+        ref("def_transfer_matrix_symbols"),
+        " の ",
+        math(String.raw`\varepsilon = \sigma_1^x\cdots\sigma_{M_{\mathrm{col}}}^x \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "、",
+        ref("check_joint_eigenspace_decomposition"),
+        " の ",
+        math(String.raw`\check{Q}_{(1,\dots,1)} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "、",
+        ref("def_even_eigenvectors_of_epsilon"),
+        " の ",
+        math(String.raw`\mathcal{F}^{(+)} \subseteq \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " について、次が成り立つ。",
+      ]),
+      list([
+        [
+          math(String.raw`\text{(1)}\quad \mathrm{tr}\!\left(\varepsilon V^{(+)}\right)
+= \left(2\exp(-K_2)\cosh K_1\right)^{M_{\mathrm{col}}} + \left(2\exp(K_2)\sinh K_1\right)^{M_{\mathrm{col}}}
+\ \in\ \mathbb{R}_{>0}`),
+          "（右辺が ",
+          math(String.raw`\mathbb{R}`),
+          " に住むのは、",
+          ref("def_exp"),
+          " の ",
+          math(String.raw`\exp`),
+          " と ",
+          ref("def_cosh_sinh"),
+          " の ",
+          math(String.raw`\cosh, \sinh`),
+          " の値が ",
+          ref("real_exp_series_converges"),
+          " の級数の極限で定まるため。指数評価による脱出）",
+        ],
+        [
+          math(String.raw`\text{(2)}\quad \mathrm{im}\,\check{Q}_{(1,\dots,1)} \subseteq \mathcal{F}^{(+)}`),
+        ],
+      ]),
+      paragraph([
+        "(1) ",
+        ref("trace_of_epsilon_V_plus"),
+        " そのものである。",
+      ]),
+      paragraph([
+        "(2) ",
+        math(String.raw`\eta_{(1,\dots,1)} \in \{+1,-1\}`),
+        " は ",
+        ref("epsilon_eigenvalue_on_check_Q"),
+        " (1) の符号（",
+        math(String.raw`+1, -1`),
+        " は ",
+        math(String.raw`\mathbb{C}`),
+        " の元 ",
+        math(String.raw`1_{\mathbb{C}}`),
+        " と ",
+        math(String.raw`-1_{\mathbb{C}}`),
+        "。",
+        ref("max_eigenvector_in_even_sector"),
+        " の証明の準備と同じ読み方）とし、",
+        math(String.raw`r := \left(2\exp(-K_2)\cosh K_1\right)^{M_{\mathrm{col}}} + \left(2\exp(K_2)\sinh K_1\right)^{M_{\mathrm{col}}} \in \mathbb{R}`),
+        " とおく。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+& \mathrm{tr}\!\left(\varepsilon V^{(+)}\right) = r_{\mathbb{C}}\ \text{かつ}\ r \in \mathbb{R}_{>0}
+&&(\because\ \text{(1)（}\blkref{trace_of_epsilon_V_plus}\text{）とその等号と } \in \mathbb{R}_{>0} \text{ の読み方}) \\
+\Longrightarrow\ & \mathrm{tr}\!\left(\varepsilon V^{(+)}\right) > 0
+&&(\because\ \blkref{trace_of_epsilon_V_plus_via_check_eigenvalues}\text{ の } \mathbb{C} \text{ の元の } z > 0 \text{ の定め方}\ (z \to \mathrm{tr}(\varepsilon V^{(+)})\text{、存在する実数として } r \text{ を取る})) \\
+\Longrightarrow\ & \eta_{(1,\dots,1)} = +1
+&&(\because\ \blkref{trace_of_epsilon_V_plus_via_check_eigenvalues}\ \text{(3) の同値の}\ \Longleftarrow)
+\end{aligned}`,
+      ),
+      paragraph([
+        "次に ",
+        math(String.raw`\varepsilon\check{Q}_{(1,\dots,1)} = \check{Q}_{(1,\dots,1)}`),
+        " を示す。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\varepsilon\check{Q}_{(1,\dots,1)}
+&= \eta_{(1,\dots,1)}\check{Q}_{(1,\dots,1)}
+&&(\because\ \blkref{epsilon_eigenvalue_on_check_Q}\ \text{(1)}\ (\epsilon \to (1,\dots,1))) \\
+&= 1_{\mathbb{C}}\check{Q}_{(1,\dots,1)}
+&&(\because\ \text{上の含意の鎖の } \eta_{(1,\dots,1)} = +1) \\
+&= \check{Q}_{(1,\dots,1)}
+&&(\because\ \blkref{scalar_multiple_by_one})
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`y \in \mathrm{im}\,\check{Q}_{(1,\dots,1)}`),
+        " を取ると、",
+        math(String.raw`y = \check{Q}_{(1,\dots,1)}x`),
+        " なる ",
+        math(String.raw`x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " が取れる（数ベクトルは ",
+        ref("mat_mult"),
+        " の ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " 行 1 列の行列）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check{Q}_{(1,\dots,1)}y
+&= \check{Q}_{(1,\dots,1)}\left(\check{Q}_{(1,\dots,1)}x\right)
+&&(\because\ y = \check{Q}_{(1,\dots,1)}x \text{ の取り方}) \\
+&= \left(\check{Q}_{(1,\dots,1)}\check{Q}_{(1,\dots,1)}\right)x
+&&(\because\ \blkref{mat_mult_associative}) \\
+&= \check{Q}_{(1,\dots,1)}x
+&&(\because\ \blkref{check_joint_eigenspace_decomposition}\ \text{(1) の}\ \check{Q}_\epsilon^2 = \check{Q}_\epsilon\ (\epsilon \to (1,\dots,1))) \\
+&= y
+&&(\because\ y = \check{Q}_{(1,\dots,1)}x \text{ の取り方})
+\end{aligned}`,
+      ),
+      paragraph(["であり、"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\varepsilon y
+&= \varepsilon\left(\check{Q}_{(1,\dots,1)}y\right)
+&&(\because\ \text{直前の鎖の } \check{Q}_{(1,\dots,1)}y = y) \\
+&= \left(\varepsilon\check{Q}_{(1,\dots,1)}\right)y
+&&(\because\ \blkref{mat_mult_associative}) \\
+&= \check{Q}_{(1,\dots,1)}y
+&&(\because\ \text{上の鎖の } \varepsilon\check{Q}_{(1,\dots,1)} = \check{Q}_{(1,\dots,1)}) \\
+&= y
+&&(\because\ \text{直前の鎖の } \check{Q}_{(1,\dots,1)}y = y)
+\end{aligned}`,
+      ),
+      paragraph([
+        "なので、",
+        ref("def_even_eigenvectors_of_epsilon"),
+        " より ",
+        math(String.raw`y \in \mathcal{F}^{(+)}`),
+        "。",
+        math(String.raw`y`),
+        " は ",
+        math(String.raw`\mathrm{im}\,\check{Q}_{(1,\dots,1)}`),
+        " の任意の元なので ",
+        math(String.raw`\mathrm{im}\,\check{Q}_{(1,\dots,1)} \subseteq \mathcal{F}^{(+)}`),
+        " である。これは ",
+        ref("max_eigenvector_in_even_sector"),
+        " (4) と同じ結論である。",
+      ]),
+    ],
+  },
+  {
+    id: "note_lambda_separation_unused_by_chapter_goals",
+    targets: ["lambda_eq_exp_gamma_theta_tilde"],
+    title: { tex: String.raw`\lambda_{+,\mu} > 1 > \lambda_{-,\mu} > 0` },
+    origin: { path: "structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts", ordinal: 11 },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["半整数角度の固有値の分離。本文の指数表示の主張にあった後半と証明の Step 3 を移した。"]),
+      paragraph([
+        math(String.raw`K_1,K_2\in\mathbb R_{>0}`), "、",
+        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`), "、",
+        math(String.raw`\mu\in\check{\mathcal M}`), " とする。",
+        math(String.raw`t:=\gamma(\tilde\theta_\mu)>0`), " は ",
+        ref("gamma_theta_tilde_mu_positive"), " から従う。",
+        ref("lambda_eq_exp_gamma_theta_tilde"), " の指数表示より ",
+        math(String.raw`\lambda_{+,\mu}=\exp(t),\;\lambda_{-,\mu}=\exp(-t)`), " である。",
+      ]),
+      displayMath(String.raw`\lambda_{+,\mu} > 1 > \lambda_{-,\mu} > 0`),
+      paragraph([
+        "Step 3（分離）。まず ",
+        math(String.raw`-t < 0`),
+        " を示す。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+&0 < t
+&&(\because\ \blkref{gamma_theta_tilde_mu_positive})\\
+&\Longrightarrow\ 0 + (-t) < t + (-t)
+&&(\because\ \mathbb{R}\ \text{の順序は両辺に同じ数を足しても保たれる})\\
+&\Longrightarrow\ -t < 0
+&&(\because\ \mathbb{R}\ \text{の四則})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+\lambda_{+,\mu}
+&= \exp(t)
+&&(\because\ \blkref{lambda_eq_exp_gamma_theta_tilde})\\
+&> \exp(0)
+&&(\because\ \blkref{real_exp_strictly_increasing}\ \text{を}\ 0 < t\ \text{に適用})\\
+&= 1
+&&(\because\ \blkref{scalar_exp_zero}\ (K = \mathbb{R}))
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+1
+&= \exp(0)
+&&(\because\ \blkref{scalar_exp_zero}\ (K = \mathbb{R}))\\
+&> \exp(-t)
+&&(\because\ \blkref{real_exp_strictly_increasing}\ \text{を}\ -t < 0\ \text{に適用})\\
+&= \lambda_{-,\mu}
+&&(\because\ \blkref{lambda_eq_exp_gamma_theta_tilde})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+\lambda_{-,\mu}
+&= \exp(-t)
+&&(\because\ \blkref{lambda_eq_exp_gamma_theta_tilde})\\
+&> 0
+&&(\because\ \blkref{real_exp_positive}\ \text{を}\ x = -t\ \text{に適用})
+\end{aligned}`,
+      ),
+      paragraph([
+        "三つを合わせて ",
+        math(String.raw`\lambda_{+,\mu} > 1 > \lambda_{-,\mu} > 0`),
+        " であり、",
+        math(String.raw`\mathbb{R}`),
+        " の順序の推移律より ",
+        math(String.raw`\lambda_{+,\mu} > \lambda_{-,\mu}`),
+        "、すなわち 2 つの固有値は分離している。",
+      ]),
+    ],
+  },
 ]);

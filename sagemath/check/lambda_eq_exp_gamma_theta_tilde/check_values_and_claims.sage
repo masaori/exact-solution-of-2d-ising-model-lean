@@ -1,13 +1,13 @@
 # 対象ラベル: lambda_eq_exp_gamma_theta_tilde
-# 具体の結合定数と全ての μ で、準備 (a)〜(e)・Step 1〜3 の各行・主張を確かめる。
+# 具体の結合定数と全ての μ で、準備 (a)〜(e)・Step 1〜2 の各行・指数表示を確かめる。
 # g = γ_1(θ~_μ)、N = γ_2 conj(γ_2) は円分体 F = Q(ζ_{4M}) の元。r = |γ_2| = √N を F に x^2 = N で添えた体 L（N が F で平方なら L = F）
 # の元 rr として持ち、等号はすべて L の中で判定する。順序（>）は L の元 a + b·rr（a, b は F の実の元）を AA の a + b·√N へ移して判定する。
 # t = γ(θ~_μ) = arccosh(g) は def_arccosh より log(w)、w := g + √(g^2 - 1)。g^2 - 1 = N を F で確かめたうえで √(g^2 - 1) = √N = rr と置くので
 # w = g + rr ∈ L、exp(t) = w・exp(-t) = 1/w（exp ∘ log = id の当てはめ）。cosh t・sinh t は def_cosh_sinh の式 (w ± 1/w)/2 で作る。
 #  - 厳密（L・AA）: g > 1、r > 0、g^2 = 1 + r^2、λ_± の定義式、cosh t = g、(sinh t)^2 = r^2、sinh t > 0、sinh t = r、
-#    Step 2 の全行、Step 3 の exp(t) > 1 > exp(-t) > 0、主張。
+#    Step 2 の全行と指数表示。
 #  - L の中の鎖の各行は w = g + r と置いたことと準備 (d) から代数的に従う。行ごとの根拠の裏付けは check_generic_chains.sage のイデアルの判定が持つ。
-#  - ℝ への脱出: t = log w と、w を通らずに g だけから作る t = arccosh(g) を RealBallField(200) のボールで囲み、t > 0、-t < 0、
+#  - ℝ への脱出: t = log w と、w を通らずに g だけから作る t = arccosh(g) を RealBallField(200) のボールで囲み、t > 0、
 #    sinh t が +r の側にあること、exp(±t) が g ± r と重なることを確かめる。
 load("_prelude.sage")
 
@@ -83,12 +83,6 @@ for (Yq, Zq) in COUPLINGS:
             tick(tB.lower() > 0, "独立な照合: t = arccosh(g) のボールの下端 > 0")
             tick(tB.sinh().overlaps(rB) and not tB.sinh().overlaps(-rB), "独立な照合: sinh(arccosh g) は +r と重なり -r とは重ならない（Step 1 の符号）")
             tick(tB.exp().overlaps(gB + rB) and (-tB).exp().overlaps(gB - rB), "独立な照合: exp(±arccosh g) は g ± r と重なる（Step 2）")
-            # Step 3
-            tick((-tg).upper() < 0, "Step 3: -t < 0（ボールの上端）")
-            winvA = toA(1 / w)
-            tick(wA > 1 and 1 > winvA and winvA > 0, "Step 3: exp(t) > exp(0) = 1 > exp(-t) > 0")
-            # 主張
-            tick(lpA > 1 and 1 > lmA and lmA > 0 and lpA > lmA, "主張: λ_+ > 1 > λ_- > 0、λ_+ > λ_-")
 
 for key, nf in fail.items():
     rep.check(nf == 0, f"{key}（{n_cases} 組のうち不一致 {nf}）")
@@ -100,10 +94,4 @@ F, I_, Ep, Em, co, si = cyclotomic_angle(4, 1)
 g1, g2 = gamma1_gamma2(k, I_, Ep, co, si)
 r = to_AA(g2 * g2.conjugate()).sqrt()
 rep.check((-r)**2 == r**2 and -r != r and -r < 0, "対照: a = -r は a^2 = r^2 を満たすが負で r と異なる（正の条件が要る）")
-# 対照 2: 臨界点で θ = 0（半整数運動量ではない）では g = 1、r = 0、w = 1 となり λ_+ = λ_- = 1 で分離しない。主張が t > 0 に依ることを示す。
-K.<ii> = QuadraticField(-1)
-g1_0, g2_0 = gamma1_gamma2(k, ii, K(1), K(1), K(0))
-g0 = to_AA(g1_0)
-w0 = g0 + (g0**2 - 1).sqrt()
-rep.check(g2_0 == 0 and g0 == 1 and w0 == 1 and g0 + 0 == g0 - 0, "対照: θ = 0 では g = 1、r = 0、exp(t) = 1 で λ_+ = λ_- = 1（分離しない）")
 rep.finish()

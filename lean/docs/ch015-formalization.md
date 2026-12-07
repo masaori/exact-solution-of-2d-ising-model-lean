@@ -91,7 +91,7 @@
 | `Ising2D.gammaTilde_pos_of_necSuf` / `gammaFn_thetaTilde_pos_of_necSuf`（`ClaimGammaThetaTildeMuPositiveFromNecSuf.lean`） | `gammaTilde_pos`・`gammaFn_thetaTilde_pos` を必要十分版 `NecSuf.arcosh_pos_of_one_lt` の `g := γ_1(θ~_μ)` の特殊化として導出した版 | `gamma_theta_tilde_mu_positive` |
 | `Ising2D.sinh_gammaTilde` | `sinh γ(θ~_μ) = |γ_2(θ~_μ)|`（仮定 `M ≠ 0`） | `lambda_eq_exp_gamma_theta_tilde` Step 1 |
 | `Ising2D.lambdaPlusR_eq_exp` / `lambdaMinusR_eq_exp` | `λ_{±,μ} = e^{±γ(θ~_μ)}`（仮定 `M ≠ 0`） | 同 Step 2 |
-| `Ising2D.lambda_separation` | `λ_+ > 1 > λ_- > 0` | 同 Step 3 |
+| `Ising2D.lambda_separation`（参照用 `ClaimLambdaSeparation.lean`） | `λ_+ > 1 > λ_- > 0` | 参照用ノートの固有値の分離 |
 | `Ising2D.sinh_gammaTilde_of_necSuf` / `lambdaPlusR_eq_exp_of_necSuf` / `lambdaMinusR_eq_exp_of_necSuf`（`ClaimLambdaEqExpGammaThetaTildeFromNecSuf.lean`） | `sinh_gammaTilde`・`lambdaPlusR_eq_exp`・`lambdaMinusR_eq_exp` を必要十分版 `NecSuf.sinh_arcosh_of_sq`・`exp_arcosh_of_sq`・`exp_neg_arcosh_of_sq` の特殊化として導出した版 | `lambda_eq_exp_gamma_theta_tilde` |
 
 補助として `Ising2D.IsingParam.c1_pos` / `c2_pos` / `c1_sq_sub_s1_sq` / `c2star_sq_sub_s2star_sq`

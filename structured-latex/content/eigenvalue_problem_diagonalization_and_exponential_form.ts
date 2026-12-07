@@ -2478,13 +2478,6 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Y}_{\mu_{\mathbb Z}}
         " に確定する（",
         ref("relation_of_gamma_2_theta_tilde"),
         "）。このため複素平方根の分枝を論じる必要がなく、固有値・固有ベクトルは代入して確かめるだけで得られる。",
-        "また ",
-        math(String.raw`\gamma_2(\tilde\theta_\mu) \neq 0`),
-        " の帰結として ",
-        math(String.raw`\gamma(\tilde\theta_\mu) > 0`),
-        " が常に成り立ち、2 つの固有値は必ず分離する（",
-        ref("lambda_eq_exp_gamma_theta_tilde"),
-        "）。",
       ]),
     ],
     conversion: {
@@ -5810,7 +5803,7 @@ g
     origin: { path: "structured-latex/content/015_A_theta_tilde_diagonalization.ts", ordinal: 11 },
     title: { tex: String.raw`\lambda_{\pm,\mu} = \exp(\pm\gamma(\tilde\theta_\mu))` },
     labels: ["lambda_eq_exp_gamma_theta_tilde"],
-    lean: ["Ising2D.lambdaPlusR_eq_exp", "Ising2D.lambdaMinusR_eq_exp", "Ising2D.sinh_gammaTilde", "Ising2D.lambda_separation", "Ising2D.lambdaPlusR_eq_exp_gammaTildeC", "Ising2D.lambdaMinusR_eq_exp_gammaTildeC"],
+    lean: ["Ising2D.lambdaPlusR_eq_exp", "Ising2D.lambdaMinusR_eq_exp", "Ising2D.sinh_gammaTilde", "Ising2D.lambdaPlusR_eq_exp_gammaTildeC", "Ising2D.lambdaMinusR_eq_exp_gammaTildeC"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -5833,15 +5826,7 @@ g
         math(String.raw`\gamma`),
         " は ",
         ref("def_gamma_theta"),
-        " の関数で、exp は実数の exp である。とくに ",
-        math(String.raw`\gamma(\tilde\theta_\mu) > 0`),
-        "（",
-        ref("gamma_theta_tilde_mu_positive"),
-        "）なので",
-      ]),
-      displayMath(String.raw`\lambda_{+,\mu} > 1 > \lambda_{-,\mu} > 0`),
-      paragraph([
-        "であり、2 つの固有値は**必ず分離している**。",
+        " の関数で、exp は実数の exp である。",
       ]),
     ],
     proof: [
@@ -6007,62 +5992,7 @@ g
       ),
       paragraph([
         math(String.raw`t = \gamma(\tilde\theta_\mu)`),
-        " なので、これが主張の前半である。",
-      ]),
-      paragraph([
-        "Step 3（分離）。まず ",
-        math(String.raw`-t < 0`),
-        " を示す。",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-&0 < t
-&&(\because\ \text{準備 (b)})\\
-&\Longrightarrow\ 0 + (-t) < t + (-t)
-&&(\because\ \mathbb{R}\ \text{の順序は両辺に同じ数を足しても保たれる})\\
-&\Longrightarrow\ -t < 0
-&&(\because\ \mathbb{R}\ \text{の四則})
-\end{aligned}`,
-      ),
-      displayMath(
-        String.raw`\begin{aligned}
-\lambda_{+,\mu}
-&= \exp(t)
-&&(\because\ \text{Step 2})\\
-&> \exp(0)
-&&(\because\ \blkref{real_exp_strictly_increasing}\ \text{を}\ 0 < t\ \text{に適用})\\
-&= 1
-&&(\because\ \blkref{scalar_exp_zero}\ (K = \mathbb{R}))
-\end{aligned}`,
-      ),
-      displayMath(
-        String.raw`\begin{aligned}
-1
-&= \exp(0)
-&&(\because\ \blkref{scalar_exp_zero}\ (K = \mathbb{R}))\\
-&> \exp(-t)
-&&(\because\ \blkref{real_exp_strictly_increasing}\ \text{を}\ -t < 0\ \text{に適用})\\
-&= \lambda_{-,\mu}
-&&(\because\ \text{Step 2})
-\end{aligned}`,
-      ),
-      displayMath(
-        String.raw`\begin{aligned}
-\lambda_{-,\mu}
-&= \exp(-t)
-&&(\because\ \text{Step 2})\\
-&> 0
-&&(\because\ \blkref{real_exp_positive}\ \text{を}\ x = -t\ \text{に適用})
-\end{aligned}`,
-      ),
-      paragraph([
-        "三つを合わせて ",
-        math(String.raw`\lambda_{+,\mu} > 1 > \lambda_{-,\mu} > 0`),
-        " であり、",
-        math(String.raw`\mathbb{R}`),
-        " の順序の推移律より ",
-        math(String.raw`\lambda_{+,\mu} > \lambda_{-,\mu}`),
-        "、すなわち 2 つの固有値は分離している。",
+        " なので、これで主張の等式を得た。",
       ]),
     ],
     conversion: {
@@ -6070,7 +6000,7 @@ g
       notes: [
         "008 章の lambda_eq_exp_gamma は「λ_+λ_- = 1 かつ λ_+ + λ_- = 2γ_1 ≥ 2 > 0 なので両固有値は正」" +
           "という筋で書かれていたが、ここでは sinh γ = |γ_2| を経由して e^{±γ} = cosh γ ± sinh γ から直接出した" +
-          "（半整数運動量では γ > 0 が確定しているので分離まで一気に言える）。",
+          "（半整数運動量での分離は参照用ノートに置いた）。",
         "数値検証: sagemath/check/048_claim_A_theta_tilde/check_05（cosh γ = γ_1、sinh γ = |γ_2|、λ_± = e^{±γ}、" +
           "min γ(θ~_μ) ≥ 3.0e-1 > 0、残差 ≤ 1e-12）。",
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",

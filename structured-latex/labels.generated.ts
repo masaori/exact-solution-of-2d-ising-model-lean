@@ -463,7 +463,6 @@ export const ALL_LABELS = [
   "matrix_times_adjugate_two_by_two",
   "max_eigenvalue_of_V_plus_simple",
   "max_eigenvector_in_even_sector",
-  "max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus",
   "minus_one_times_minus_one_is_one_in_cc",
   "moment_log_convexity",
   "moving_one_factor_of_finite_product_to_the_end",

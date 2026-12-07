@@ -1,7 +1,7 @@
 /-
 # `tr(εV^{(+)}) > 0` から `im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`
 
-対応する人手証明（正本は `structured-latex/content/eigenvalue_problem_eigenvector_of_max_eigenvalue.ts`）:
+対応する人手証明（参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`）:
 
 * `eigenvector_of_max_eigenvalue_claim_trace_positive_implies_even_eigenvector`
   （ラベル **`max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus`**）

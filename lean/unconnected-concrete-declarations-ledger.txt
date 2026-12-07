@@ -16,8 +16,6 @@ Ising2D.evenOddPartialSum_apply_eq
 Ising2D.evenOddPartialSum_eq
 Ising2D.exists_ne_zero_mulVec_eq_zero_iff_det_fin_two
 Ising2D.isUnit_checkVprime
-Ising2D.lambda_separation
-Ising2D.max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus
 Ising2D.mulVec_row0_ne_zero
 Ising2D.mulVec_row0_zero_row1_ne_zero
 Ising2D.mulVec_rows_zero
