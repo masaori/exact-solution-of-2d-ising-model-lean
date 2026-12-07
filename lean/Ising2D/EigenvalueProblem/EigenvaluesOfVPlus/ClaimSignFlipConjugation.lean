@@ -24,8 +24,8 @@
 
 人手の本文は `(+)` セクターの `U H_1^{(+)} U^{-1} = -H_1^{(+)}`, `U S_1^{(+)} U^{-1} = -S_1^{(+)}` だけを述べる
 （`(−)` セクターは参照用ノート `structured-latex/notes/minus_sector_not_adopted.ts` へ退避済み）。
-Lean では境界項の係数を引数 `η` に持たせた一般形 `Uflip_conj_H1` / `Uflip_conj_S1` を補助として残し
-（整数運動量の経路の形式化の記録と章 017 が使う）。人手の主張に対応する `(+)` の定理 `Uflip_conj_H1plus` は、
+Lean では境界項の係数を引数 `η` に持たせた一般形 `Uflip_conj_H1` を補助として残す（`S_1` の一般形 `Uflip_conj_S1` は、
+それだけを使う整数運動量の経路の形式化の記録 `RoutesNotAdopted/IntegerMomentum/ClaimConstantCAndEigenvaluesOfV.lean` に置く）。人手の主張に対応する `(+)` の定理 `Uflip_conj_H1plus` は、
 人手の範囲 `M_col ≥ 2`（Lean の `M = r + 2`）では人手 Step 3 の `H_1^{(+)}` の鎖の行どおりに示し、人手の範囲の外の `M = 0, 1` だけを
 一般形の `η = -1` で閉じる。`Uflip_conj_S1plus` は人手 Step 4 の鎖の行どおりに `Uflip_conj_H1plus` から示す。
 -/
@@ -757,11 +757,6 @@ theorem Uflip_conj_H2 : Uflip M * H2 M * UflipInv M = -(H2 M) := by
       _ = -(∑ m : Fin (r + 1), Z m * Y m) :=
           neg_finite_sum_tensorPow r _                                       -- `finite_sum_of_negated_matrices`（`m, n → 2^{M_col}`, `r → M_col`, `(X_1, …, X_r) → (Z_1Y_1, …, Z_{M_col}Y_{M_col})`）
       _ = -(H2 (r + 1)) := rfl                                               -- `def_H2`
-
-/-- 補助: 一般形で `U (i K_1 H1 M η) U^{-1} = -(i K_1 H1 M η)`。 -/
-theorem Uflip_conj_S1 (K1 η : ℂ) :
-    Uflip M * ((Complex.I * K1) • H1 M η) * UflipInv M = -((Complex.I * K1) • H1 M η) := by
-  rw [Uflip_conj_smul, Uflip_conj_H1, smul_neg]
 
 /-- **人手本文 `sign_flip_conjugation`（Step 4）**: `U S_2 U^{-1} = -S_2`（`S_2 = i K_2^* H_2`）。人手の鎖の 6 行と 1 対 1。
 両端の行（`iH_is_real_symmetric` の置き方 `S_2 := i(K_2^*)_ℂH_2`）は、その置き方の具体版 `S2Mat` を開く段（`rfl`）である。

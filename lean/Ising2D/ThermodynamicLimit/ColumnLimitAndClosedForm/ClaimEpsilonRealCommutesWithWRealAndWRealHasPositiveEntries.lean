@@ -22,8 +22,6 @@
   人手の最後の段どおり、`config_numbering_equals_kronecker_numbering` と `row_configuration_numbering_bijective` から
   `k = ι(λ)`・`l = ι(λ')` と書き（`configBasisIso_surjective_via_numbering`）、それを `(λ, λ')` で引く。
 - 人手の `εW = Wε`（`epsilon_commutes_with_W`。複素行列の等式）は Lean の `epsilon_commute_physicalSymTransferC`。
-  Lean の `epsilon_commutes_with_W` は同じ内容を実成分で組んだ `epsilonR`・`physicalSymTransferR` について述べたもので、
-  人手の `ϱ` を経由する形と 1 対 1 なのは本ファイルの `epsilon_real_commutes_with_W_real` である。
 
 - 人手はどちらの主張も `M_col ∈ ℤ_{≥1}`・`K_1, K_2 ∈ ℝ_{>0}` を置き、Lean も同じ仮定を取る。`W_ℝ` を作るのに要るのは
   `K_2 > 0` だけ（`physicalSymTransferC_hasRealEntries`）で、`W_real_has_positive_entries` は `K_1, K_2 > 0` を

@@ -101,11 +101,6 @@ theorem VprimeUnits_inv (g : CheckIdx M → ℝ) :
       = F.Vprime (fun i => -(g i)) := by
   rw [VprimeUnits, matExpUnits_inv, Vprime, F.Xop_neg g]
 
-theorem Vprime_mul_Vprime_neg (g : CheckIdx M → ℝ) :
-    F.Vprime g * F.Vprime (fun i => -(g i)) = 1 := by
-  rw [← F.VprimeUnits_val g, ← F.VprimeUnits_inv g]
-  exact_mod_cast (F.VprimeUnits g).mul_inv
-
 /-- **原文 `eigenvalues_of_inverse_of_check_Vprime`** の 11 行の鎖:
 `(V̌')^{-1}Q̌_ε = (V̌')^{-1}(1_ℂQ̌_ε) = (V̌')^{-1}((exp 0)_ℂQ̌_ε) = (V̌')^{-1}((exp(−ǧ+ǧ))_ℂQ̌_ε)
 = (V̌')^{-1}((exp(−ǧ)exp(ǧ))_ℂQ̌_ε) = (V̌')^{-1}(((exp(−ǧ))_ℂ(exp ǧ)_ℂ)Q̌_ε) = (V̌')^{-1}((exp(−ǧ))_ℂ((exp ǧ)_ℂQ̌_ε))

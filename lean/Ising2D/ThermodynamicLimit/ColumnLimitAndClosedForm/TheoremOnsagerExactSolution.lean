@@ -5,18 +5,19 @@
 （`closing_010_theorem_onsager_exact_solution`、ラベル **`onsager_exact_solution`**。その証明の Step 2 が引く
 `column_limit_claim_c_between_Lambda_half_and_twice_Lambda_half`、ラベル **`c_between_Lambda_half_and_twice_Lambda_half`** も同じファイルにある）
 
-**本プロジェクトの結論である。**
+本プロジェクトの結論（具体的な分配関数についての主張 `onsager_exact_solution_unconditional`）は
+`TheoremOnsagerUnconditional.lean` にあり、本ファイルはその Step 2 の上からの評価と Step 3 を置く。
 
 ## 人手証明との対応
 
 | 人手証明 | 本ファイル |
 | --- | --- |
-| Step 1（`N_row → ∞`） | `onsager_limit_in_N_row`（章 012 の `Ising2D.limit_of_log_Z_in_N_row`） |
-| Step 2（`c_between_Lambda_half_and_twice_Lambda_half` を引く `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M`） | 通しの定理では `rayleighSup_sandwich_LambdaM_physical`（`TheoremOnsagerUnconditional.lean`。下の 2 行の組で、Step 2 は `c_le_twice_c_plus_physical`）。本ファイルの条件つきの `onsager_exact_solution` は仮定 `hc` で受け取る |
+| Step 1（`N_row → ∞`） | `onsager_limit_in_N_row_physical`（`ThermodynamicLimit/RowLimitAndMaxEigenvalue/ClaimPartitionFunctionSandwichAndLimitInNRow.lean`、人手 `limit_of_log_Z_in_N_row`） |
+| Step 2（`c_between_Lambda_half_and_twice_Lambda_half` を引く `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M`） | 通しの定理では `rayleighSup_sandwich_LambdaM_physical`（`TheoremOnsagerUnconditional.lean`。下の 2 行の組で、Step 2 は `c_le_twice_c_plus_physical`） |
 | `c_between_Lambda_half_and_twice_Lambda_half` Step 1（`c(M) ≥ c_+(M) = Λ^{(1/2)}_M`） | `rayleighSup_sandwich_LambdaM_physical` の前半の 2 段（`c_plus_equals_Lambda_half_integer`（`c_plus_eq_LambdaM_half_physical`）と `c_plus_le_c`） |
 | `c_between_Lambda_half_and_twice_Lambda_half` Step 2（`c(M) ≤ 2c_+(M) = 2Λ^{(1/2)}_M`） | `c_le_twice_c_plus_physical`（準備の各行と 3 つの鎖と 1 対 1。通しの定理はこれを `rayleighSup_sandwich_LambdaM_physical` から引く） |
 | Step 3（挟み撃ち、`M → ∞`） | `onsager_limit_in_M`（`log` の単調性、`(log 2)/M → 0`、章 012 の `Ising2D.onsager_free_energy_expression` を `δ = 1/2` で適用） |
-| 主張 | `onsager_exact_solution` |
+| 主張 | `onsager_exact_solution_unconditional`（`TheoremOnsagerUnconditional.lean`） |
 
 人手 `c_between_Lambda_half_and_twice_Lambda_half` の Step 2 は、`W_ℝ`・`ε_ℝ` について、`u_k := |x_k|`・
 `v_k := u_k + (ε_ℝu)_k`・`v̂_k := v_k/‖v‖` の性質を本文の主張（`real_bilinear_value_at_most_value_at_absolute_vector`・
@@ -169,18 +170,6 @@ theorem c_le_twice_c_plus_physical (n : ℕ) {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
 
 /-! ## 2 重極限（人手証明 `onsager_exact_solution`） -/
 
-/-- **仮定 `hc`・`hZ1`・`hZ2` を持つ任意の `Z, c` についての一般形**（人手証明 `onsager_exact_solution` Step 1。章 012 の再掲。本文の `Z`・`c(M)` の版は `onsager_limit_in_N_row_physical`）:
-`M` を固定したときの `N_row → ∞` の極限は `(1/M) log c(M)`。 -/
-theorem onsager_limit_in_N_row (P : IsingParam) {Z : ℕ → ℕ → ℝ} {cM : ℕ → ℝ}
-    (hc : ∀ m : ℕ, 2 ≤ m → LambdaM P (1 / 2) m ≤ cM m ∧ cM m ≤ 2 * LambdaM P (1 / 2) m)
-    (hZ1 : ∀ m : ℕ, 2 ≤ m → ∀ N, 1 ≤ N → cM m ^ N ≤ Z m N)
-    (hZ2 : ∀ m : ℕ, 2 ≤ m → ∀ N, 1 ≤ N → Z m N ≤ 2 ^ m * cM m ^ N)
-    {m : ℕ} (hm : 2 ≤ m) :
-    Tendsto (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (Z m N)) atTop
-      (𝓝 (1 / (m : ℝ) * Real.log (cM m))) := by
-  have hpos : 0 < cM m := lt_of_lt_of_le (LambdaM_pos P (1 / 2) m) (hc m hm).1
-  exact limit_of_log_Z_in_N_row hm hpos (hZ1 m hm) (hZ2 m hm)
-
 /-- **仮定 `hc` を持つ任意の `c` についての一般形**（人手証明 `onsager_exact_solution` Step 3。本文の `c(M)` に当てたものは `onsager_exact_solution_unconditional` の中）: `Λ ≤ c(M) ≤ 2Λ` と `log` の単調性から
 `(1/M)log Λ ≤ (1/M)log c(M) ≤ (1/M)log Λ + (log 2)/M`。`(log 2)/M → 0` と
 `onsager_free_energy_expression`（`δ = 1/2`）で挟み撃ちにして、`M → ∞` の極限が Onsager の表式になる。 -/
@@ -208,30 +197,5 @@ theorem onsager_limit_in_M (P : IsingParam) {cM : ℕ → ℝ}
         ≤ 1 / (m : ℝ) * (Real.log 2 + Real.log (LambdaM P (1 / 2) m)) :=
           mul_le_mul_of_nonneg_left hlog hm0
       _ = 1 / (m : ℝ) * Real.log (LambdaM P (1 / 2) m) + Real.log 2 / (m : ℝ) := by ring
-
-/-- **仮定 `hc`・`hZ1`・`hZ2` を持つ任意の `Z, c` についての一般形**（人手証明 `onsager_exact_solution`。本文の `Z` の版は `onsager_exact_solution_unconditional`・`onsager_exact_solution_end_to_end`）:
-
-  `lim_{M→∞} lim_{N_row→∞} (1/(M N_row)) log Z = (1/2)log(2 sinh 2K_2) + (1/4π)∫₀^{2π} γ(θ)dθ`
-
-**仮定は次の 3 つだけである。**
-
-* `hZ1`, `hZ2`: 章 011 の `partition_function_sandwich`
-  （`N_row ≥ 1` について `c(M)^{N_row} ≤ Z ≤ 2^M c(M)^{N_row}`）
-* `hc`: Step 2 の挟み撃ち（人手 `c_between_Lambda_half_and_twice_Lambda_half`） `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M`
-  （通しの定理では `Ising2D.rayleighSup_sandwich_LambdaM_physical` で与えられる）
-
-**実数解析（Riemann 積分）を使うのは `Ising2D.riemann_sum_to_integral` を経由する
-最後の等号だけである**（人手証明の最終段落と同じ）。 -/
-theorem onsager_exact_solution (P : IsingParam) {Z : ℕ → ℕ → ℝ} {cM : ℕ → ℝ}
-    (hc : ∀ m : ℕ, 2 ≤ m → LambdaM P (1 / 2) m ≤ cM m ∧ cM m ≤ 2 * LambdaM P (1 / 2) m)
-    (hZ1 : ∀ m : ℕ, 2 ≤ m → ∀ N, 1 ≤ N → cM m ^ N ≤ Z m N)
-    (hZ2 : ∀ m : ℕ, 2 ≤ m → ∀ N, 1 ≤ N → Z m N ≤ 2 ^ m * cM m ^ N) :
-    (∀ m : ℕ, 2 ≤ m →
-        Tendsto (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (Z m N)) atTop
-          (𝓝 (1 / (m : ℝ) * Real.log (cM m))))
-      ∧ Tendsto (fun m : ℕ => 1 / (m : ℝ) * Real.log (cM m)) atTop
-          (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
-            + 1 / (4 * Real.pi) * ∫ θ in (0 : ℝ)..(2 * Real.pi), gammaFn P θ)) :=
-  ⟨fun m hm => onsager_limit_in_N_row P hc hZ1 hZ2 hm, onsager_limit_in_M P hc⟩
 
 end Ising2D

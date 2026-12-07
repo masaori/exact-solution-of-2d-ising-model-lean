@@ -123,6 +123,11 @@ theorem trace_Vmat (K1 η : ℂ) (s2 : ℝ) (K2star : ℂ) :
     _ = (matExp ((Complex.I * K1) • H1 M η) * matExp ((Complex.I * K2star) • H2 M)).trace := by
         rw [V1pmHalf_sq, V1pm, matExp]
 
+/-- 補助: 一般形で `U (i K_1 H1 M η) U^{-1} = -(i K_1 H1 M η)`。 -/
+theorem Uflip_conj_S1 (K1 η : ℂ) :
+    Uflip M * ((Complex.I * K1) • H1 M η) * UflipInv M = -((Complex.I * K1) • H1 M η) := by
+  rw [Uflip_conj_smul, Uflip_conj_H1, smul_neg]
+
 /-- **原文 `constant_c_value` Step 2**: 符号反転共役より
 `tr(exp(-S_1) exp(-S_2)) = τ`。 -/
 theorem trace_exp_neg_eq_tau (K1 η K2star : ℂ) :

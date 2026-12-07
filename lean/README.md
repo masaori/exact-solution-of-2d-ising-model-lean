@@ -893,7 +893,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `def_config_basis_iso` | `Ising2D.configBasisIso` / `sgn` / `basisVec` | `PartitionFunction/TransferMatrixRepresentation/DefinitionConfigBasisIso.lean` |
 | `config_numbering_equals_kronecker_numbering` | `Ising2D.config_numbering_equals_kronecker_numbering`（`ν` は `kroneckerNumbering`） | `PartitionFunction/TransferMatrixRepresentation/ClaimConfigNumberingEqualsKroneckerNumbering.lean` |
 | `sigma_z_diagonal_action` | `Ising2D.sigmaZ_eq_diagonal` / `sigmaZ_mulVec_basisVec` ほか（`site_sigma_z_is_diagonal` の具体版 `sigmaZ_eq_diagonal` が使う `siteProd_diagonal` の非対角成分の必要十分版からの導出は `Ising2D.siteProd_diagonal_apply_of_ne_of_necSuf`） | `PartitionFunction/TransferMatrixRepresentation/ClaimSigmaZDiagonalAction.lean`・`ClaimSigmaZDiagonalActionFromNecSuf.lean` |
-| `site_sigma_z_product_is_diagonal` / `site_sigma_z_product_diagonal_entry` | `Ising2D.sigmaZ_mul_sigmaZ_eq_diagonal` / `sigmaZ_mul_sigmaZ_apply_of_ne`（非対角成分は `0_ℂ`） / `sigmaZ_mul_sigmaZ_apply_configBasisIso_self`（`(σ^z_mσ^z_{m'})_{kk} = μ(m)_ℂμ(m')_ℂ`、人手の 8 行と同じ順の `calc`） | `PartitionFunction/TransferMatrixRepresentation/ClaimSigmaZDiagonalAction.lean` |
+| `site_sigma_z_product_is_diagonal` / `site_sigma_z_product_diagonal_entry` | `Ising2D.sigmaZ_mul_sigmaZ_apply_of_ne`（非対角成分は `0_ℂ`） / `sigmaZ_mul_sigmaZ_apply_configBasisIso_self`（`(σ^z_mσ^z_{m'})_{kk} = μ(m)_ℂμ(m')_ℂ`、人手の 8 行と同じ順の `calc`） | `PartitionFunction/TransferMatrixRepresentation/ClaimSigmaZDiagonalAction.lean` |
 | `exp_of_diagonal_matrix` | `Ising2D.matrixExp_diagonal_apply` / `matrixExp_diagonal`（人手の対角行列の積・冪・部分和の成分・極限の中間目標を証明の中でたどる。必要十分版 `NecSuf/ExpDiagonal.lean` からの導出 `matrixExp_diagonal_of_necSuf`・`exp_pi_apply_of_necSuf` は `ClaimExpOfDiagonalMatrixFromNecSuf.lean`） | `MathematicalTools/MatrixExponentialAndCommutators/ClaimExpOfDiagonalMatrix.lean` |
 | `real_exp_series_converges` | `Ising2D.real_exp_series_converges`（`MathematicalTools/MatrixExponentialAndCommutators/ClaimRealExpSeriesConverges.lean`。部分和 `realExpPartialSum` の単調性と、項が等比数列で上から抑えられることによる有界性の本文の鎖。補助は `real_exp_term_nonneg`・`realExpPartialSum_succ_sub`・`realExpPartialSum_monotone`・`real_exp_term_succ_le_half`・`real_exp_term_le_geometric`・`geometric_sum_half`・`realExpPartialSum_bddAbove`） |
 | `real_exp_strictly_increasing` | `Ising2D.real_exp_strictly_increasing`（Step 1 の `a > 0` なら `exp(a) > 1` は `real_exp_gt_one_of_pos`。`real_exp_series_converges`・`scalar_exp_is_limit_of_partial_sums`（`K = ℝ`）・`scalar_exp_product`・`real_exp_positive` を具体版で引く。`MathematicalTools/MatrixExponentialAndCommutators/ClaimRealExpStrictlyIncreasing.lean`） | なし（まだ置いていない） |
@@ -1180,7 +1180,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 ## 章 009〜020 の形式化（2026-07-27）— 章ごとの正本は `lean/docs/`
 
 **分配関数の定義から Onsager の厳密解までの経路が、Lean 側で通った。**
-結論は `Ising2D.onsager_exact_solution`（`Ising2D/ThermodynamicLimit/ColumnLimitAndClosedForm/`）である。
+結論は `Ising2D.onsager_exact_solution_unconditional`（`Ising2D/ThermodynamicLimit/ColumnLimitAndClosedForm/`）である。
 
 章ごとの詳細——形式化した定理の一覧、具体版と必要十分版の対応表、必要十分版で判明した本質、
 形式化できなかった主張とその理由——は、**各章のドキュメントが正本**である。
@@ -1263,7 +1263,7 @@ Step 2。結論は正しい）、根拠の欠落（章 011 の `c_±(M)` の `su
 ## 今後の方針
 
 - **章 009〜020 は形式化済み（2026-07-27）**。本文の全 20 章のうち、機械証明が無い章は無くなった。
-  結論は `Ising2D.onsager_exact_solution`。残っている作業は各章のドキュメント
+  結論は `Ising2D.onsager_exact_solution_unconditional`。残っている作業は各章のドキュメント
   （`lean/docs/ch0NN-formalization.md`）の「形式化できなかった主張とその理由」節にまとまっている。
   主なものは、(a) 同時固有空間分解の `DirectSum.IsInternal` 形と「対角化可能」の主張
   （原文に無い `Submodule` 言語への翻訳が必要。後段が使う固有値と重複度は形式化済み）、

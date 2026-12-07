@@ -196,9 +196,9 @@
 | **`rayleighSup_sandwich_LambdaM_physical` の Step 1**（`TheoremOnsagerUnconditional.lean`） | **`Λ^{(1/2)}_M = c_+(M) ≤ c(M)`**（`c_plus_equals_Lambda_half_integer`（`c_plus_eq_LambdaM_half_physical`）と章 011 の `c_plus_le_c`） | `c_between_Lambda_half_and_twice_Lambda_half` Step 1 |
 | `Ising2D.NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup`（`NecSuf/EvenSectorUpperBound.lean`）/ `Ising2D.onsager_step3_c_le_two_c_plus`（導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`） | **`c(M) ≤ 2c_+(M)`**（Step 2 の前の形の形式化の記録とその `ε = epsilonR M` への特殊化。今の Step 2 の必要十分版ではない） | `c_between_Lambda_half_and_twice_Lambda_half` Step 2 |
 | **`Ising2D.c_le_twice_c_plus_physical`**（`TheoremOnsagerExactSolution.lean`） | 具体的な `W_ℝ`（`physicalSymTransferR`）と `ε_ℝ` について、`Λ = c_+(M)` なら **`c(M) ≤ 2Λ`**（人手の準備の各行・7 行の鎖・2 行・2 行と 1 対 1） | `c_between_Lambda_half_and_twice_Lambda_half` Step 2（通しの定理が引く） |
-| `Ising2D.onsager_limit_in_N_row` | `N_row → ∞` の極限は `(1/M) log c(M)` | Step 1（章 012 の `limit_of_log_Z_in_N_row`） |
+| `Ising2D.onsager_limit_in_N_row_physical`（`ThermodynamicLimit/RowLimitAndMaxEigenvalue/ClaimPartitionFunctionSandwichAndLimitInNRow.lean`） | 具体的な `Z` と `c(M)` について、`N_row → ∞` の極限は `(1/M) log c(M)` | Step 1（`limit_of_log_Z_in_N_row`） |
 | `Ising2D.onsager_limit_in_M` | 挟み撃ち `(1/M)log Λ ≤ (1/M)log c(M) ≤ (1/M)log Λ + (log 2)/M` から、`M → ∞` の極限が Onsager の表式になる | Step 3（`log` の単調性、`(log 2)/M → 0`、章 012 の `onsager_free_energy_expression` を `δ = 1/2` で適用） |
-| **`Ising2D.onsager_exact_solution`** | **`lim_{M→∞} lim_{N_row→∞} (1/(M N_row)) log Z = (1/2)log(2 sinh 2K_2) + (1/4π)∫₀^{2π} γ(θ)dθ`** | **定理本体** |
+| **`Ising2D.onsager_exact_solution_unconditional`**（`TheoremOnsagerUnconditional.lean`） | **`lim_{M→∞} lim_{N_row→∞} (1/(M N_row)) log Z = (1/2)log(2 sinh 2K_2) + (1/4π)∫₀^{2π} γ(θ)dθ`** | **定理本体** |
 
 #### `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimCPlusValueCSandwichAndDoubleLimitOfLogZ.lean`（ラベル `c_plus_value_c_sandwich_and_double_limit_of_log_Z`）
 
@@ -359,7 +359,7 @@
 | `open_chain_partition_sum`・`open_chain_endpoint_product_sum` | `Ising2D.open_chain_partition_sum` / `open_chain_endpoint_product_sum` / `prod_bondSpin_eq_first_mul_last` | `NecSuf.open_chain_weighted_sum_eq_sum_prod` / `NecSuf.sum_spinVal_const`（二つをまとめた形が `NecSuf.open_chain_weighted_sum`）/ `NecSuf.prod_mul_succ_eq_first_mul_last` | **系**（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimOpenChainSpinSumsFromNecSuf.lean` の `*_of_necSuf`。`endpoint_mul_exp_openChainEnergy_eq_prod_of_necSuf` は 2 段目だけを導出に替える） |
 | `trace_of_epsilon_V_plus` Step 2 の `exp(K_1εG) = cosh(K_1)I + sinh(K_1)εG` | `Ising2D.exp_epsilon_mul_boundaryG` | **置かない** | 引いている `exponential_series_of_even_odd_power_terms` が中間目標「各項」「部分和」「差」を行列の成分の鎖で示すので、同じ手順のまま抽象度を上げられない（ノルムの評価の必要十分版は `NecSuf/EvenOddSeriesNormEstimate.lean`）。偶数次と奇数次の二つの級数に分ける必要十分版 `NecSuf.exp_series_sum_of_sq_eq_one`（`NecSuf/ExpOfInvolution.lean`）は手順が違うので対応に数えない（`two_by_two_transfer_identity` の必要十分版である。`ch010-formalization.md`）。Step 1 と Step 2 の残りも具体的な `ε, B, V_1^{(+)}, D_0, G` の可換性とトレースの巡回性だけなので置かない |
 | `trace_of_epsilon_V_plus` Step 3 | `Ising2D.matExp_smul_openChainD0` ほか | **置かない** | 一般化できるのは行列の列の読み取り（任意の半環で成り立つ自明な事実）と `{±1}` の符号反転の組合せだけで、必要十分版にしても何が本質的かについて情報を与えない |
-| `onsager_exact_solution`（Step 1・2・4） | `Ising2D.onsager_exact_solution` | **置かない** | 既存の必要十分版（`NecSuf/LogSqueeze.lean`, `NecSuf/RiemannSum.lean`）を章 012 が既に系として使っており、本章はその具体版を章 011・018 の結果に接続するだけ |
+| `onsager_exact_solution`（Step 1・2・4） | `Ising2D.onsager_exact_solution_unconditional` | **置かない** | 既存の必要十分版（`NecSuf/LogSqueeze.lean`, `NecSuf/RiemannSum.lean`）を章 012 が既に系として使っており、本章はその具体版を章 011・018 の結果に接続するだけ |
 
 ### 必要十分版で判明した本質（本文には持ち込まない）
 
@@ -496,8 +496,8 @@ OK: 主要定理はいずれも sorryAx に依存していない
 | `VPlusData.C`, `hC`（`C = (2 sinh 2K_2)^{M/2} > 0`） | 017 | 欄 `hCdef` が `C` の値を持ち、`VPlusData.C_pos` が `def_second_transfer_matrix_prefactor` の底の正値性 `secondTransferPrefactor_base_pos` から正値性を出す |
 | `VPlusData.gam`, `hgam`（`γ(θ̃_μ) > 0`） | 015・017 | `hgam` は欄から外した。`VPlusData.hgamEq` が `γ_μ = γ(θ̃_μ)` を持ち、Step 6 の `gam_half_pos` はそこに `Ising2D.gammaFn_thetaTilde_pos`（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimGammaThetaTildeMuPositive.lean`。**無条件**）を当てる。`Λ̌_ε ≤ Λ̌_{(1,…,1)}` は `VPlusData.checkLambda_le_lamMax` が `eigenvalues_of_V_plus` (2) の具体版 `checkBigLambda_le_checkBigLambda_univ` から出す |
 | `c_plus_eq_LambdaM_half_physical` での章 012 の記法との一致 | 012・017 | `checkBigLambda_univ_eq_LambdaM`（`tagPoint_half_eq_thetaTilde` の系） |
-| `hWpos`（具体的な `W` の成分が正） | 011 | `Ising2D.physicalSymTransferR_pos`（人手 `W_has_positive_entries` の言い換えの形を実成分で組んだ `W` の側で述べたもの、`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimPhysicalWHasPositiveEntries.lean`）。いまの通しの経路では、Step 2 の `c_le_twice_c_plus_physical` が同じ内容を `W_real_has_positive_entries` で引く |
-| `hWcomm`（`ε` と具体的な `W` の可換性） | 011 | `Ising2D.epsilon_commutes_with_W`（`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonCommutesWithW.lean`）。いまの通しの経路では使わない（Step 2 の `c_le_twice_c_plus_physical` が引く `W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice` が、`epsilon_real_commutes_with_W_real` を通して可換性を使う） |
+| `hWpos`（具体的な `W` の成分が正） | 011 | Step 2 の `c_le_twice_c_plus_physical` が人手 `W_real_has_positive_entries`（`Ising2D.W_real_has_positive_entries`）を引く |
+| `hWcomm`（`ε` と具体的な `W` の可換性） | 011 | Step 2 の `c_le_twice_c_plus_physical` が引く `W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice` が、`epsilon_real_commutes_with_W_real` を通して可換性を使う |
 | `htr`（`tr(εV^{(+)}) > 0`）と `hM`（`M ≠ 0`） | 018 | `max_eigenvector_in_even_sector` (4) の具体版 `Ising2D.max_eigenvector_in_even_sector`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/TheoremMaxEigenvectorInEvenSector.lean`）を、本文の `c_plus_equals_Lambda_half_integer` Step 2 が引く形で橋渡しへ渡す。`M ≠ 0` は `2 ≤ M` から出す |
 
 ### 6.3 噛み合わせが必要だった箇所（一次情報）
@@ -517,8 +517,8 @@ OK: 主要定理はいずれも sorryAx に依存していない
 
 残った仮定は無い。もとの場 `htr`（`tr(εV^{(+)}) > 0`）は、橋渡しが `max_eigenvector_in_even_sector` (4) を受け取る形にして外し、
 その型のために置いていた `hM`（`M ≠ 0`）は `2 ≤ M` から出す。`hWpos`（具体的な `W` の成分が正）は
-`Ising2D.physicalSymTransferR_pos`（人手 `W_has_positive_entries` の言い換えの形を実成分で組んだ `W` の側で述べたもの、`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimPhysicalWHasPositiveEntries.lean`）、
-`hWcomm`（`ε` と具体的な `W` の可換性）は `Ising2D.epsilon_commutes_with_W`（`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonCommutesWithW.lean`）で埋め、
+Step 2 の `c_le_twice_c_plus_physical` が引く `Ising2D.W_real_has_positive_entries`、
+`hWcomm`（`ε` と具体的な `W` の可換性）は同じく `Ising2D.epsilon_real_commutes_with_W_real` で埋め、
 欄を束ねていた構造 `EvenSectorClosureInput` を消した。
 
 `onsager_exact_solution_unconditional` の `Z` は具体的な `partitionFunction N_row M K_1 K_2`、`c(M)` は

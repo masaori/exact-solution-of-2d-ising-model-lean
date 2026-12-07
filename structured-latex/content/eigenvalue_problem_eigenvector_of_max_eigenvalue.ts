@@ -4194,7 +4194,7 @@ V_1^{(+)}
 \mathrm{im}\,\check{Q}_{(1,\dots,1)} \subseteq \mathcal{F}^{(+)}`,
     },
     labels: ["max_eigenvector_in_even_sector"],
-    lean: ["Ising2D.max_eigenvector_in_even_sector", "Ising2D.vPlusDataOf_eta_univ_eq_one", "Ising2D.neg_one_pow_mul_neg_one_pow", "Ising2D.card_le_of_finset", "Ising2D.CheckFermi.eta_eq_neg_one_pow_sub_card", "Ising2D.CheckFermi.eta_eq_neg_one_pow_add_card", "Ising2D.CheckFermi.epsilon_mul_Qproj_eq_neg_one_pow_add_card", "Ising2D.CheckFermi.epsilon_eq_neg_one_pow_smul_parityProd", "Ising2D.eigenspace_VPlus_max_subset_evenSector"],
+    lean: ["Ising2D.max_eigenvector_in_even_sector", "Ising2D.vPlusDataOf_eta_univ_eq_one", "Ising2D.neg_one_pow_mul_neg_one_pow", "Ising2D.card_le_of_finset", "Ising2D.CheckFermi.eta_eq_neg_one_pow_sub_card", "Ising2D.CheckFermi.eta_eq_neg_one_pow_add_card", "Ising2D.CheckFermi.epsilon_mul_Qproj_eq_neg_one_pow_add_card", "Ising2D.CheckFermi.epsilon_eq_neg_one_pow_smul_parityProd", "Ising2D.eigenspace_VPlus_max_subset_evenSector", "Ising2D.CheckFermi.epsilon_mul_Qproj_univ_of_eta", "Ising2D.CheckFermi.Qproj_univ_mulVec_of_mem_range", "Ising2D.CheckFermi.epsilon_mulVec_of_mem_range_univ"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

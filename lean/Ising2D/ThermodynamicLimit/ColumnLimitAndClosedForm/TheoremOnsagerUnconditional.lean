@@ -4,8 +4,7 @@
 正本: `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts`
 （`closing_010_theorem_onsager_exact_solution`、ラベル **`onsager_exact_solution`**）
 
-`Ising2D.onsager_exact_solution`（`TheoremOnsagerExactSolution.lean`）は、
-挟み撃ち `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` を仮定 `hc` として受け取る。本ファイルは、`Ising2D.CheckFermi`（章 016）と
+挟み撃ち `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` を仮定に取らずに示すため、本ファイルは、`Ising2D.CheckFermi`（章 016）と
 `Ising2D.VPlusData`（章 015・017）を `Ising2D.checkFermiOf`（`ClaimCheckFermiFromDiagonalizationAndExponentialForm.lean`）と
 `Ising2D.vPlusDataOf`（`ClaimVPlusDataFromEigenvaluesOfVPlus.lean`）で構成し、具体的な `W` について
 `c_+(M) = Λ^{(1/2)}_M`（`c_plus_eq_LambdaM_half_physical`。人手 `c_plus_equals_Lambda_half_integer` の準備・Step 0〜3 を
@@ -23,8 +22,8 @@
 | `Λ̌_max = Λ^{(1/2)}_M` | `checkBigLambda_univ_eq_LambdaM` で、章 017 の最大固有値の表示を章 012 の代表点の和へ直す |
 | `hdual`（双対関係 `c_2 s_2^* = c_2^*`） | `IsingParam.K2star := Kstar K2`（人手 `def_second_dual_coupling_constant`）とし、`IsingParam.c2_mul_s2star_eq_c2star`（人手 `duality_c2_star_eq_s2_star_c2`、`EigenvalueProblem/ReductionToATheta/ClaimDualityC2StarEqS2StarC2.lean`）で証明 |
 | `htr`（`tr(εV^{(+)}) > 0`）と `hM`（`M ≠ 0`） | `max_eigenvector_in_even_sector` (4) の具体版 `Ising2D.max_eigenvector_in_even_sector`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/TheoremMaxEigenvectorInEvenSector.lean`）を、本文の `c_plus_equals_Lambda_half_integer` Step 2 が引く形で `exists_even_unit_real_max_eigenvector` が引く。`M ≠ 0` は `2 ≤ M` から出す |
-| `hWpos`（具体的な `W` の成分が正） | `Ising2D.physicalSymTransferR_pos`（人手 `W_has_positive_entries` の言い換えの形を実成分で組んだ `W` の側で述べたもの。人手 `W_real_has_positive_entries` と同じ手順で主張の形から導く。`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimPhysicalWHasPositiveEntries.lean`）。いまの通しの経路では、Step 2 の `c_le_twice_c_plus_physical` が同じ内容を `W_real_has_positive_entries` で引く |
-| `hWcomm`（`ε` と具体的な `W` の可換性） | `Ising2D.epsilon_commutes_with_W`（人手 `epsilon_commutes_with_W`、`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonCommutesWithW.lean`）。いまの通しの経路では使わない（Step 2 の `c_le_twice_c_plus_physical` が引く `W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice` が、`epsilon_real_commutes_with_W_real` を通して可換性を使う） |
+| `hWpos`（具体的な `W` の成分が正） | Step 2 の `c_le_twice_c_plus_physical` が人手 `W_real_has_positive_entries`（`Ising2D.W_real_has_positive_entries`）を引く |
+| `hWcomm`（`ε` と具体的な `W` の可換性） | Step 2 の `c_le_twice_c_plus_physical` が引く `W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice` が、`epsilon_real_commutes_with_W_real` を通して可換性を使う（複素行列の `εW = Wε` は人手 `epsilon_commutes_with_W` の具体版 `Ising2D.epsilon_commute_physicalSymTransferC`） |
 | `bridge`（章 011 の実行列 `W` と `V^{(+)}` の橋渡し）と `hW`（`bridge.W` が具体的な `W` であること） | 要らない。`c_plus_eq_LambdaM_half_physical` は具体的な `W`（`physicalSymTransferR`）と `vPlusDataOf` の `V^{(+)}` について Step 0〜3 を直接述べる |
 
 ## 残った仮定
@@ -380,7 +379,7 @@ theorem rayleighSup_sandwich_LambdaM_physical (P : IsingParam) (hM2 : 2 ≤ M) :
 
 /-! ## Onsager の厳密解 -/
 
-/-- **`Ising2D.onsager_exact_solution` から章 014–017 由来の仮定を落とし、分配関数を具体的なものにした版**。
+/-- **人手 `onsager_exact_solution`**（章 014–017 由来の仮定を持たず、分配関数を具体的なものにした形）。
 
   `lim_{M→∞} lim_{N_row→∞} (1/(M N_row)) log Z(K_1,K_2) = (1/2)log(2 sinh 2K_2) + (1/4π)∫₀^{2π} γ(θ)dθ`
 

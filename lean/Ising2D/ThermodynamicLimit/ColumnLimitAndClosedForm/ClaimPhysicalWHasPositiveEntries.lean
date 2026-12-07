@@ -24,7 +24,6 @@
 | Step 3 の主の鎖 9 行（`W_{kl} = ((BV_2)B)_{kl} = … = ((b(μ)v(μ,μ'))b(μ'))_ℂ`。外側の和 `t` を先に潰す） | `physicalSymTransferC_apply_configBasisIso` の calc の 9 段 |
 | Step 3 の `w := (b(μ)v(μ,μ'))b(μ') = ∏_{j=1}^{3} r_j > 0`（2 行） | `symTransferEntryProduct_pos` の calc の 2 段 |
 | 主張「`W_{ι(μ),ι(μ')} > 0`、すなわち `W_{ι(μ),ι(μ')} = w_ℂ` を満たす `w ∈ ℝ_{>0}` が在る」（`W` は複素行列） | `W_has_positive_entries`（上の 2 本で閉じる） |
-| 実成分で組んだ `W` の成分が正（人手に無い。人手 `W_real_has_positive_entries` と同じ手順で主張の形から導く） | `physicalSymTransferR_pos`・`W_has_positive_entries_physical` |
 
 人手の `W` は複素行列 `physicalSymTransferC` で、Step 1〜3 は複素行列のまま計算する（Lean も同じ）。
 実成分で組んだ `W`（`physicalSymTransferR`）は、Rayleigh 商が受け取る実行列で、
@@ -36,13 +35,9 @@
 `ClaimEpsilonRealCommutesWithWRealAndWRealHasPositiveEntries.lean` の `W_has_positive_entries_as_inclusion` で、
 人手の最後の段どおり `ι` の全射性で `W_has_positive_entries` から導く。
 
-実成分で組んだ `W` で述べた形 `∀ k l, 0 < W k l` は `physicalSymTransferR_pos` で、
-人手 `W_real_has_positive_entries` の証明と同じく、`ι` の全射性で `k = ι(μ)`・`l = ι(μ')` と書き、主張の形の `w` について
-`((W_ℝ)_{kl})_ℂ = W_{kl} = w_ℂ` から `ℝ → ℂ` の単射性で導く。
-
 人手は結合定数を `K_1, K_2 ∈ ℝ_{>0}` とする。Step 1〜3 はどれも `K_1, K_2` の正値性を使わない（`exp` は実数の指数関数で、
-値はどの実数でも正なので）が、主張を人手どおりにするため `W_has_positive_entries`・`W_has_positive_entries_physical`・`physicalSymTransferR_pos` は
-`K_1 > 0`・`K_2 > 0` を仮定に取る（`W_has_positive_entries` は仮定を使わず `_hK1`・`_hK2` で受ける。実成分の 2 つは主張の形へ渡すため受ける）。Step 1〜3 のほかの補題は人手の証明の中の段なので仮定を置かない。
+値はどの実数でも正なので）が、主張を人手どおりにするため `W_has_positive_entries` は
+`K_1 > 0`・`K_2 > 0` を仮定に取る（仮定は使わず `_hK1`・`_hK2` で受ける）。Step 1〜3 のほかの補題は人手の証明の中の段なので仮定を置かない。
 
 必要十分版は `NecSuf/SandwichByDiagonal.lean`（Step 3 の補助の鎖 2 本・主の鎖・`w > 0` の鎖と主張の形を、
 同じ並びのまま、有限の添字、加法の可換モノイドと乗法だけの係数 `R`（`x·0 = 0`・`0·x = 0` は明示の仮定）、
@@ -285,25 +280,5 @@ theorem W_has_positive_entries {K1 K2 : ℝ} (_hK1 : 0 < K1) (_hK2 : 0 < K2) (μ
       physicalSymTransferC M K1 K2 (configBasisIso M μ) (configBasisIso M μ') = (w : ℂ) :=
   ⟨(squareRootV1DiagonalEntry K1 μ * secondTransferEntry K2 μ μ') * squareRootV1DiagonalEntry K1 μ',
     symTransferEntryProduct_pos K1 K2 μ μ', physicalSymTransferC_apply_configBasisIso K1 K2 μ μ'⟩
-
-/-- 実成分で組んだ `W`（`physicalSymTransferR`）のすべての成分が正（人手に無い、実行列の側の言い換えの形）。
-人手 `W_real_has_positive_entries` の証明と同じ手順で、`ι` の全射性で `k = ι(μ)`・`l = ι(μ')` と書き、
-主張の形 `W_has_positive_entries` の `w` を取り、`((W_ℝ)_{kl})_ℂ = W_{kl} = w_ℂ`（`physicalSymTransferC_eq_map`）から
-`ℝ → ℂ` の単射性で `(W_ℝ)_{kl} = w > 0` とする。 -/
-theorem physicalSymTransferR_pos {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2) (k l : Conf M) :
-    0 < physicalSymTransferR M K1 K2 k l := by
-  obtain ⟨μ, rfl⟩ := (configBasisIso M).surjective k
-  obtain ⟨μ', rfl⟩ := (configBasisIso M).surjective l
-  obtain ⟨w, hw, hW⟩ := W_has_positive_entries (M := M) hK1 hK2 μ μ'
-  have hR : physicalSymTransferR M K1 K2 (configBasisIso M μ) (configBasisIso M μ') = w := by
-    apply Complex.ofReal_injective
-    rw [← hW, physicalSymTransferC_eq_map, Matrix.map_apply, Complex.ofRealHom_eq_coe]
-  rw [hR]
-  exact hw
-
-/-- 実成分で組んだ `W` の `ι(μ), ι(μ')` 成分が正（`physicalSymTransferR_pos` を `ι(μ), ι(μ')` で引いたもの）。 -/
-theorem W_has_positive_entries_physical {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2) (μ μ' : SpinConf M) :
-    0 < physicalSymTransferR M K1 K2 (configBasisIso M μ) (configBasisIso M μ') :=
-  physicalSymTransferR_pos hK1 hK2 _ _
 
 end Ising2D

@@ -16,7 +16,7 @@
   は `s = 1` でそれと一致する（`sectorRayleighSup_one_eq`）。
 * 最終定理が使う片側 `c_+(M) ≤ c(M)` → `Ising2D.c_plus_le_c`（`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimCPlusLeC.lean`）
 * `ε^⊤ = ε` → `Ising2D.epsilon_is_real_symmetric`（`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonIsRealSymmetric.lean`）
-* `εW = Wε` と `W` が `𝓕^{(+)}` を保つこと → `Ising2D.epsilon_commutes_with_W`
+* `εW = Wε` → `Ising2D.epsilon_commute_physicalSymTransferC`
   （`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonCommutesWithW.lean`）
 * `W P^{(+)} = V^{(+)} P^{(+)}` → `Ising2D.symmetrized_transfer_matrix_on_sectors`
   （`PartitionFunction/ProjectionAndJordanWigner/PhysicalSymTransferBridge.lean`）

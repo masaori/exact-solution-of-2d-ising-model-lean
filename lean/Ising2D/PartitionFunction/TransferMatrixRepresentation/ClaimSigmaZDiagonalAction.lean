@@ -19,18 +19,17 @@ Lean の定理との対応:
 * `sigmaZ_eq_diagonal` ↔ `site_sigma_z_is_diagonal`（対角成分が `sgn(I m)` であることも含む）
 * `sigmaZ_mulVec_basisVec` ↔ `sigma_z_diagonal_action`（人手の場合分けは `pauliZ_mulVec_single`、最後の 6 行の鎖は同じ順の `calc`）
 * `basisVec_apply_self` ↔ `config_basis_vector_own_component`（人手の 4 行と同じ順）
-* `sigmaZ_mul_sigmaZ_eq_diagonal`: `σ^z_m σ^z_{m'}` を対角成分 `sgn(I m) sgn(I m')` の対角行列として書いた形（人手の主張と 1 対 1 の具体版は、非対角成分が `sigmaZ_mul_sigmaZ_apply_of_ne`、対角成分が `sigmaZ_mul_sigmaZ_apply_configBasisIso_self`）
 * `sigmaZ_mul_sigmaZ_apply_of_ne` ↔ `site_sigma_z_product_is_diagonal`（成分で述べた形。人手の準備と 3 行と同じ順）
 * `sigmaZ_mul_sigmaZ_apply_configBasisIso_self` ↔ `site_sigma_z_product_diagonal_entry`（人手の 8 行と同じ順）
 * `sigmaZ_mul_sigmaZ_mulVec_basisVec` ↔ `sigma_z_product_action`（人手の 6 行と同じ順:
   `mat_mult_associative_mulVec_tensorPow`（`mat_mult_associative`）→ 作用 → `mulVec_smul` → 作用 →
   `scalar_multiple_is_associative_confVec`（`scalar_multiple_is_associative`）→ `mul_comm`）
 
-人手と 1 対 1 でないのは `sigmaZ_eq_diagonal` である（`sigmaZ_mul_sigmaZ_eq_diagonal` は人手の主張の具体版ではない。`site_sigma_z_product_is_diagonal`・`site_sigma_z_product_diagonal_entry` の具体版は `sigmaZ_mul_sigmaZ_apply_of_ne`・`sigmaZ_mul_sigmaZ_apply_configBasisIso_self` に置いた）。
+人手と 1 対 1 でないのは `sigmaZ_eq_diagonal` である（`site_sigma_z_product_is_diagonal`・`site_sigma_z_product_diagonal_entry` の具体版は `sigmaZ_mul_sigmaZ_apply_of_ne`・`sigmaZ_mul_sigmaZ_apply_configBasisIso_self` に置いた）。
 人手は、場合分け（`σ^z e_{i_m} = μ(m)_ℂ e_{i_m}`）から固有ベクトルの等式を示し、対角性はクロネッカー積の成分の 0 の因子
 （`σ_m^z`）と、行列の積の成分の和の各項が 0 であること（`σ_m^zσ_{m'}^z`）から別に示す。
 Lean も固有ベクトルの等式（`sigmaZ_mulVec_basisVec`）は人手の場合分けとクロネッカー積の積の規則で示し、対角性（`sigmaZ_eq_diagonal`）は
-`siteProd_diagonal` で別に示す（`sigmaZ_mul_sigmaZ_eq_diagonal` は積を `Matrix.diagonal_mul_diagonal` で閉じる）。
+`siteProd_diagonal` で別に示す。
 
 必要十分版: `Ising2D/NecSuf/SiteDiagonal.lean`（対角性の側、ラベル `site_sigma_z_is_diagonal`）。
 そこで確かめたとおり、効いているのは「サイトごとの積 `siteProd` の成分が因子の成分の積である」
@@ -162,11 +161,6 @@ theorem sigmaZ_mulVec_basisVec (m : Fin M) (I : Conf M) :
         vecKron_update_smul _ _ _ _                          -- `kronecker_multilinear` の数ベクトルの場合（`c = μ(m)_ℂ`）
     _ = sgnC (I m) • basisVec I := by
         rw [Function.update_eq_self, he, basisVec_eq_vecKron] -- `def_config_basis_iso`
-
-/-- 人手の `site_sigma_z_product_is_diagonal`（`σ^z_m σ^z_{m'}` は対角行列）に当たる。 -/
-theorem sigmaZ_mul_sigmaZ_eq_diagonal (m m' : Fin M) :
-    sigmaZ m * sigmaZ m' = Matrix.diagonal (fun I : Conf M => sgnC (I m) * sgnC (I m')) := by
-  rw [sigmaZ_eq_diagonal, sigmaZ_eq_diagonal, Matrix.diagonal_mul_diagonal]
 
 theorem sigmaZ_mul_sigmaZ_mulVec_basisVec (m m' : Fin M) (I : Conf M) :
     (sigmaZ m * sigmaZ m') *ᵥ basisVec I = (sgnC (I m) * sgnC (I m')) • basisVec I := by

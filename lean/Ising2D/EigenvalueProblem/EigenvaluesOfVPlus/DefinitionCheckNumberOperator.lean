@@ -172,15 +172,10 @@ noncomputable def annRaw (i : CheckIdx M) : TensorPow M := F.psi i.1
 /-- 共役添字で付け替えた消滅演算子 `ψ̌_{M+1-μ}`（`def_check_number_operator` の右の因子。`μ ↦ M+1-μ` は `conjIdx`）。 -/
 noncomputable def ann (i : CheckIdx M) : TensorPow M := F.annRaw (conjIdx M i)
 
-theorem ann_def (i : CheckIdx M) : F.ann i = F.psi ((M : ℤ) + 1 - i.1) := rfl
-
 /-- **原文 `def_check_number_operator` の形式化**: `ň_μ := ψ̌_μ^† ψ̌_{M+1-μ}`。 -/
 noncomputable def nOp (i : CheckIdx M) : TensorPow M := F.cre i * F.ann i
 
 theorem nOp_def (i : CheckIdx M) : F.nOp i = F.cre i * F.ann i := rfl
-
-/-- `ň_μ` を原文の記法のまま書いたもの。 -/
-theorem nOp_eq (i : CheckIdx M) : F.nOp i = F.psiDag i.1 * F.psi ((M : ℤ) + 1 - i.1) := rfl
 
 /-! ## 正準反交換関係（原文 `anticommutator_of_check_psi` の `𝓜̌` への制限） -/
 

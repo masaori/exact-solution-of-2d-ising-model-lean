@@ -1119,8 +1119,6 @@ targets=(
   Ising2D.evenSectorSet_epsilonR_nonempty
   Ising2D.c_plus_le_c
   Ising2D.epsilon_commute_physicalSymTransferC
-  Ising2D.epsilon_commutes_with_W
-  Ising2D.epsilonR_mulVec_physicalSymTransferR_of_mem
   Ising2D.NecSuf.vecNormSq_permMat_mulVec
   Ising2D.NecSuf.bilin_nonneg_of_nonneg
   Ising2D.NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup
@@ -2880,9 +2878,7 @@ targets=(
   Ising2D.quad_physicalSymTransferR_le_lamMax
   Ising2D.exists_even_unit_real_max_eigenvector
   Ising2D.c_le_twice_c_plus_physical
-  Ising2D.onsager_limit_in_N_row
   Ising2D.onsager_limit_in_M
-  Ising2D.onsager_exact_solution
   Ising2D.NecSuf.acomm_cre_ann_comp
   Ising2D.NecSuf.two_pow_smul_tau_noncommProd
   Ising2D.NecSuf.const_eq_of_trace_chains
@@ -2982,10 +2978,14 @@ targets=(
   Ising2D.NecSuf.binWordSum_eq_sum
   Ising2D.CheckFermiSetup.sum_Qproj_eq_binWordSum
   Ising2D.CheckFermiSetup.nOp_mul_projFactor_comm_step3
-  Ising2D.CheckFermiSetup.nOp_mul_projFactor_step3
-  Ising2D.CheckFermiSetup.nOp_mul_Qproj_step3
-  Ising2D.CheckFermiSetup.Qproj_mul_nOp_step3
-  Ising2D.CheckFermiSetup.nOp_mul_Qproj
+  Ising2D.CheckFermiSetup.nOp_mul_Qproj_common_step3
+  Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_mem_step3
+  Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_not_mem_step3
+  Ising2D.CheckFermiSetup.Qproj_mul_nOp_eq_nOp_mul_Qproj_step3
+  Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_mem
+  Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_not_mem
+  Ising2D.CheckFermiSetup.Qproj_mul_nOp_of_mem
+  Ising2D.CheckFermiSetup.Qproj_mul_nOp_of_not_mem
   Ising2D.CheckFermiSetup.commute_nOp_Qproj
   Ising2D.CheckFermiSetup.trace_Qproj
   Ising2D.CheckFermiSetup.finrank_range_Qproj
@@ -3001,7 +3001,6 @@ targets=(
   Ising2D.CheckFermiSetup.Xop_mul_Qproj_of_finset_sum
   Ising2D.CheckFermiSetup.Qproj_mul_Xop_step1
   Ising2D.CheckFermiSetup.Qproj_mul_Xop_of_commute
-  Ising2D.CheckFermiSetup.Qproj_mul_nOp
   Ising2D.CheckFermiSetup.Xop_mul_Qproj
   Ising2D.CheckFermiSetup.Qproj_mul_Xop
   Ising2D.CheckFermiSetup.Xop_pow_mul_Qproj
@@ -3458,9 +3457,7 @@ targets=(
   Ising2D.physicalV1halfC_apply_mul_V2_apply_of_ne
   Ising2D.physicalSymTransferC_apply_configBasisIso
   Ising2D.symTransferEntryProduct_pos
-  Ising2D.W_has_positive_entries_physical
   Ising2D.W_has_positive_entries
-  Ising2D.physicalSymTransferR_pos
   Ising2D.NecSuf.sandwich_outer_term_of_ne
   Ising2D.NecSuf.sandwich_inner_term_of_ne
   Ising2D.NecSuf.sandwich_apply_eq_map

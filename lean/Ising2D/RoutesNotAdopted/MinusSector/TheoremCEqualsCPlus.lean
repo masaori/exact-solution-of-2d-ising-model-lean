@@ -13,7 +13,7 @@
 以下の「形式化できなかった部分」「`ε W = W ε` について」の記述は本ファイルを書いた時点のもので、
 その後 `c_plus_equals_Lambda_half_integer` は `Ising2D.c_plus_eq_LambdaM_half_physical`
 （`ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean`）、具体的な `W` についての `εW = Wε` は
-`Ising2D.epsilon_commutes_with_W`（`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonCommutesWithW.lean`）として形式化された。
+`Ising2D.epsilon_commute_physicalSymTransferC`（`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonCommutesWithW.lean`）として形式化された。
 
 必要十分版は `Ising2D/NecSuf/PermSector.lean`（同じラベル）の
 `Ising2D.NecSuf.rayleighSup_eq_sectorRayleighSup_pos`。本ファイルはそれを import せず、ノートの Step 1 を

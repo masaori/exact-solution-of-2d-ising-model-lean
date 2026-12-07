@@ -29,8 +29,6 @@ Step 3 の鎖は `nOp_mul_projFactor_comm_step3`・`nOp_mul_Qproj_common_step3`�
 人手の主張は `M_col ≥ 2` で、(1)〜(4) の Lean の主張（`Qproj_mul_Qproj_of_ne`・`Qproj_mul_self`・`sum_Qproj`・`nOp_mul_Qproj_of_mem`・
 `nOp_mul_Qproj_of_not_mem`・`commute_nOp_Qproj`・`trace_Qproj`）は、下流が `M` を限らないので人手の範囲の外の `M = 0, 1` も含めて述べる。
 `M = 0` は `Q̌ = I`（空の積）で添字が無く、`M = 1` は `Q̌_ε = R_1^{(ε(1))}`（積が 1 因子）なので Step 0・Step 3 の 1 因子の計算そのものである。
-Lean の他の章は (3) を係数の形 `ň_νQ̌_ε = (if ν ∈ T then 1 else 0) • Q̌_ε`（`nOp_mul_Qproj`・`Qproj_mul_nOp`。`nOp_mul_projFactor_step3`・
-`nOp_mul_Qproj_step3`・`Qproj_mul_nOp_step3` も同じ形）で引くので、二つの場合をまとめたこの形も置く（人手の行ではない）。
 もとの (5)（`ℂ^{2^M}` の直和分解）と Step 5 は本文から参照用ノートへ退避したので、その具体版は
 `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimDirectSumAndDiagonalization.lean` に置く。
 
@@ -631,10 +629,11 @@ theorem sum_Qproj : ∑ T : Finset (CheckIdx M), F.Qproj T = 1 := by
 
 /-! ## 原文 Step 3（(3) の証明）
 
-人手の `ν ∈ 𝓜̌` を固定する。人手の `R_μ^{(ε(μ))}` は `F.projFactor T μ`、`ε(ν)` は `if ν ∈ T then (1 : ℂ) else 0` である。
+人手の `ν ∈ 𝓜̌` を固定する。人手の `R_μ^{(ε(μ))}` は `F.projFactor T μ`、`ε(ν) = 1`（`ε(ν) = 0`）は `ν ∈ T`（`ν ∉ T`）である。
 人手の「最初の三つの場合」（`ň_ν R_μ^{(ε(μ))} = R_μ^{(ε(μ))} ň_ν`）を `nOp_mul_projFactor_comm_step3`、「直前の二つの場合」
-（`ň_ν R_ν^{(ε(ν))} = ε(ν) R_ν^{(ε(ν))}`）を `nOp_mul_projFactor_step3`、主張の左辺から始める 9 行の鎖を `nOp_mul_Qproj_step3`、
-右から掛けた側の 4 行の鎖を `Qproj_mul_nOp_step3` に置く。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
+（`ň_ν R_ν^{(1)} = R_ν^{(1)}`・`ň_ν R_ν^{(0)} = 0`）を `nOp_mul_projFactor_of_mem`・`nOp_mul_projFactor_of_not_mem`、主張の左辺から始める鎖を
+`nOp_mul_Qproj_common_step3`・`nOp_mul_Qproj_of_mem_step3`・`nOp_mul_Qproj_of_not_mem_step3`、右から掛けた側の鎖を
+`Qproj_mul_nOp_eq_nOp_mul_Qproj_step3` に置く。各行の右のコメントは、人手の鎖の同じ行の根拠である。 -/
 
 /-- **原文 Step 3** の最初の三つの場合: `ň_ν R_μ^{(ε(μ))} = R_μ^{(ε(μ))} ň_ν`（`μ ∈ 𝓜̌`）。
 `μ ≠ ν` の場合の人手の `R_ν^{(1)}` は、Step 0 の可換性 `projFactor_mul_comm_step0` の `e'` を `ν ∈ T'` で表すので、
@@ -668,16 +667,6 @@ theorem nOp_mul_projFactor_comm_step3 (ν μ : CheckIdx M) (T : Finset (CheckIdx
       _ = F.projFactor T μ * F.nOp ν := by
           rw [F.projFactor_of_mem (Finset.mem_univ ν)]
                                                         -- `R_ν^{(1)}` の定義（冒頭）
-
-/-- `ň_ν R_ν^{(ε(ν))}` を Lean の他の章が使う係数の形 `(if ν ∈ T then 1 else 0) • R_ν^{(ε(ν))}` にまとめたもの。
-人手の行ではない（人手の Step 3 は `ň_ν R_ν^{(1)} = R_ν^{(1)}`（`nOp_mul_projFactor_of_mem`）と `ň_ν R_ν^{(0)} = 0`
-（`nOp_mul_projFactor_of_not_mem`）の二つの鎖を、`ε(ν)` の場合分けのまま使う）。 -/
-theorem nOp_mul_projFactor_step3 (ν : CheckIdx M) (T : Finset (CheckIdx M)) :
-    F.nOp ν * F.projFactor T ν
-      = (if ν ∈ T then (1 : ℂ) else 0) • F.projFactor T ν := by
-  by_cases hν : ν ∈ T
-  · rw [F.nOp_mul_projFactor_of_mem hν, if_pos hν, one_smul_tensorPow]
-  · rw [F.nOp_mul_projFactor_of_not_mem hν, if_neg hν, zero_smul_tensorPow]
 
 /-- **原文 Step 3** の主張の左辺から、`ε(ν)` の値によらない部分を進める鎖（5 行）:
 `ň_ν Q̌_ε = ⋯ = (∏_{μ≠ν} R_μ^{(ε(μ))})(ň_ν R_ν^{(ε(ν))})`。
@@ -754,16 +743,6 @@ theorem nOp_mul_Qproj_of_not_mem_step3 {r : ℕ} (F : CheckFermiSetup (r + 2)) (
         rw [F.nOp_mul_projFactor_of_not_mem hν]         -- 場合の仮定 `ε(ν) = 0`、上の `ň_ν R_ν^{(0)} = 0` の鎖
     _ = 0 := zero_matrix_is_right_zero_tensorPow _         -- `zero_matrix_is_right_zero_of_mat_mult`
 
-/-- `ň_ν Q̌_ε` を Lean の他の章が使う係数の形 `(if ν ∈ T then 1 else 0) • Q̌_ε` にまとめたもの（`M_col = r + 2`）。
-人手の行ではない（人手は `ε(ν) = 1` の鎖 `nOp_mul_Qproj_of_mem_step3` と `ε(ν) = 0` の鎖 `nOp_mul_Qproj_of_not_mem_step3` を場合分けのまま使う）。 -/
-theorem nOp_mul_Qproj_step3 {r : ℕ} (F : CheckFermiSetup (r + 2)) (ν : Fin (r + 2))
-    (T : Finset (CheckIdx (r + 2))) :
-    F.nOp (checkIdxOfFin ν) * F.Qproj T
-      = (if checkIdxOfFin ν ∈ T then (1 : ℂ) else 0) • F.Qproj T := by
-  by_cases hν : checkIdxOfFin ν ∈ T
-  · rw [nOp_mul_Qproj_of_mem_step3 F ν hν, if_pos hν, one_smul_tensorPow]
-  · rw [nOp_mul_Qproj_of_not_mem_step3 F ν hν, if_neg hν, zero_smul_tensorPow]
-
 /-- **原文 Step 3** の右から掛けた側の鎖（3 行）: `Q̌_ε ň_ν = ň_ν Q̌_ε`（`M_col = r + 2`）。 -/
 theorem Qproj_mul_nOp_eq_nOp_mul_Qproj_step3 {r : ℕ} (F : CheckFermiSetup (r + 2)) (ν : Fin (r + 2))
     (T : Finset (CheckIdx (r + 2))) :
@@ -781,14 +760,6 @@ theorem Qproj_mul_nOp_eq_nOp_mul_Qproj_step3 {r : ℕ} (F : CheckFermiSetup (r +
                                                         -- （`X → ň_ν`、`A_j → R_j^{(ε(j))}`）を右辺から左辺へ。前提は最初の三つの場合
     _ = F.nOp (checkIdxOfFin ν) * F.Qproj T := by
         rw [Qproj_eq_finProdLeft F T]                   -- `Q̌_ε` の定義（冒頭）
-
-/-- `Q̌_ε ň_ν` を係数の形 `(if ν ∈ T then 1 else 0) • Q̌_ε` にまとめたもの（`M_col = r + 2`）。人手の右から掛けた側の 3 行
-`Qproj_mul_nOp_eq_nOp_mul_Qproj_step3` に、係数の形の `nOp_mul_Qproj_step3` を続ける（人手の行ではない）。 -/
-theorem Qproj_mul_nOp_step3 {r : ℕ} (F : CheckFermiSetup (r + 2)) (ν : Fin (r + 2))
-    (T : Finset (CheckIdx (r + 2))) :
-    F.Qproj T * F.nOp (checkIdxOfFin ν)
-      = (if checkIdxOfFin ν ∈ T then (1 : ℂ) else 0) • F.Qproj T := by
-  rw [Qproj_mul_nOp_eq_nOp_mul_Qproj_step3 F ν T, nOp_mul_Qproj_step3 F ν T]
 
 /-- **原文 (3)** の `ε(ν) = 1` の場合の `ň_ν Q̌_ε = Q̌_ε`（人手の `ε(ν) = 1` は Lean の `ν ∈ T`）。
 人手の範囲 `M_col ≥ 2`（`M = r + 2`）では Step 3 の鎖 `nOp_mul_Qproj_of_mem_step3` で示す（人手の `ν` は `checkIdxOfFin` の像）。
@@ -822,14 +793,6 @@ theorem nOp_mul_Qproj_of_not_mem {ν : CheckIdx M} {T : Finset (CheckIdx M)} (h�
     obtain ⟨j, rfl⟩ := checkIdxOfFin_surjective ν       -- 人手の `ν = finIndexToZZ M j`
     exact nOp_mul_Qproj_of_not_mem_step3 F j hν
 
-/-- `ň_ν Q̌_ε` の係数の形 `(if ν ∈ T then 1 else 0) • Q̌_ε`（Lean の他の章が使う形）。人手の (3) の二つの場合
-`nOp_mul_Qproj_of_mem`・`nOp_mul_Qproj_of_not_mem` をまとめたもので、人手の行ではない。 -/
-theorem nOp_mul_Qproj (ν : CheckIdx M) (T : Finset (CheckIdx M)) :
-    F.nOp ν * F.Qproj T = (if ν ∈ T then (1 : ℂ) else 0) • F.Qproj T := by
-  by_cases hν : ν ∈ T
-  · rw [F.nOp_mul_Qproj_of_mem hν, if_pos hν, one_smul_tensorPow]
-  · rw [F.nOp_mul_Qproj_of_not_mem hν, if_neg hν, zero_smul_tensorPow]
-
 /-- **原文 (3)** の `ň_ν Q̌_ε = Q̌_ε ň_ν`。
 人手の範囲 `M_col ≥ 2`（`M = r + 2`）では Step 3 の右から掛けた側の鎖 `Qproj_mul_nOp_eq_nOp_mul_Qproj_step3` を右辺から左辺へ使う。
 人手の範囲の外の `M = 0` は添字が無く、`M = 1` は `Q̌_ε = R_1^{(ε(1))}` なので最初の三つの場合 `nOp_mul_projFactor_comm_step3` そのものである。 -/
@@ -855,11 +818,6 @@ theorem Qproj_mul_nOp_of_mem {ν : CheckIdx M} {T : Finset (CheckIdx M)} (hν : 
 theorem Qproj_mul_nOp_of_not_mem {ν : CheckIdx M} {T : Finset (CheckIdx M)} (hν : ν ∉ T) :
     F.Qproj T * F.nOp ν = 0 := by
   rw [← (F.commute_nOp_Qproj ν T).eq, F.nOp_mul_Qproj_of_not_mem hν]
-
-/-- `Q̌_ε ň_ν` の係数の形 `(if ν ∈ T then 1 else 0) • Q̌_ε`（Lean の他の章が使う形）。人手の行ではない。 -/
-theorem Qproj_mul_nOp (ν : CheckIdx M) (T : Finset (CheckIdx M)) :
-    F.Qproj T * F.nOp ν = (if ν ∈ T then (1 : ℂ) else 0) • F.Qproj T := by
-  rw [← (F.commute_nOp_Qproj ν T).eq, F.nOp_mul_Qproj ν T]
 
 /-! ## トレースと次元（原文 (4)） -/
 

@@ -1,5 +1,5 @@
 /-
-# `εW = Wε` と、`W` が `𝓕^{(+)}` を保つこと
+# `εW = Wε`
 
 正本: `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts`
 （`maxeig_010b_claim_epsilon_commutes_with_W`、ラベル **`epsilon_commutes_with_W`**）
@@ -11,13 +11,10 @@
 | `ε` は `V_1^{1/2} = exp(½K_1D)` と可換（`epsilon_commutes_with_bond_sum`・`commuting_with_scalar_multiple`・`commuting_matrix_commutes_with_exp`） | `Ising2D.epsilon_commute_V1PauliForm`（結合定数 `K_1/2`） |
 | `ε` は `V_2` と可換（同 Step 2） | `Ising2D.epsilon_commute_V2` |
 | `εW = ε((SV_2)S) = …= ((SV_2)S)ε = Wε` の 11 行（`mat_mult_associative` は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow`） | `epsilon_commute_physicalSymTransferC` |
-| `ε(Wf) = (εW)f = (Wε)f = W(εf) = Wf` | `epsilonR_mulVec_physicalSymTransferR_of_mem`（実ベクトル `Conf M → ℝ` の積なので `mat_mult_associative` の具体版が無く、`Matrix.mulVec_mulVec` を引く） |
 
-人手の `W` と `ε` は複素行列として議論されるが、章 011 の Rayleigh 商は実行列 `W`
-（`physicalSymTransferR`）と実行列 `ε`（`epsilonR`）で述べる。そこで複素行列としての等式
-`εW = Wε` を示してから、両辺が実行列の成分の埋め込みであること
-（`epsilon_eq_ofReal_epsilonR`、`physicalSymTransferC_eq_map`）と埋め込みの単射性で実行列の等式に移す
-（`epsilon_commutes_with_W`）。この最後の段は人手に無い（人手は `ℝ ⊂ ℂ` の包含を明示せずに使う）。
+人手の `W` と `ε` は複素行列で、本ファイルも複素行列の等式 `εW = Wε` を示す。実行列 `ε_ℝ`・`W_ℝ` どうしの可換性は
+人手 `epsilon_real_commutes_with_W_real`（`ClaimEpsilonRealCommutesWithWRealAndWRealHasPositiveEntries.lean`）が別に述べる。
+人手の後半「`W` は `𝓕^{(+)}` を保つ」の具体版は無い（最終定理の経路はこれを使わない）。
 
 必要十分版は置かない。可換性の鎖は結合律と準備の二つの可換性だけで、置き換えた構造は章 010 の
 `epsilon_anticommutes_with_site_sigma_z`・`epsilon_commutes_with_bond_sum`（Pauli 行列の具体的な反交換関係）が担う。
@@ -62,31 +59,5 @@ theorem epsilon_commute_physicalSymTransferC (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2
     _ = ((physicalV1halfC M K1 * V2 M K2) * physicalV1halfC M K1) * epsilon M :=
         (mat_mult_associative_tensorPow _ _ _).symm                             -- `mat_mult_associative`
     _ = physicalSymTransferC M K1 K2 * epsilon M := rfl                         -- `def_symmetrized_transfer_matrix`
-
-/-- **`εW = Wε` を実行列 `epsilonR`・`physicalSymTransferR` に移した形**（人手に無い言い換え。人手 `epsilon_commutes_with_W` の前半は
-`epsilon_commute_physicalSymTransferC`）。 -/
-theorem epsilon_commutes_with_W (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    epsilonR M * physicalSymTransferR M K1 K2 = physicalSymTransferR M K1 K2 * epsilonR M := by
-  apply Matrix.map_injective (f := Complex.ofRealHom) Complex.ofReal_injective
-  have hε : (epsilonR M).map Complex.ofRealHom = epsilon M :=
-    Matrix.ext fun l k => by rw [Matrix.map_apply, epsilon_eq_ofReal_epsilonR]; rfl
-  have hW : (physicalSymTransferR M K1 K2).map Complex.ofRealHom
-      = physicalSymTransferC M K1 K2 := (physicalSymTransferC_eq_map K1 K2).symm
-  show (epsilonR M * physicalSymTransferR M K1 K2).map Complex.ofRealHom
-      = (physicalSymTransferR M K1 K2 * epsilonR M).map Complex.ofRealHom
-  rw [Matrix.map_mul, Matrix.map_mul, hε, hW]
-  exact (epsilon_commute_physicalSymTransferC K1 hK2).eq
-
-/-- **実ベクトルに限った形**（人手 `epsilon_commutes_with_W` の後半「`W` は `𝓕^{(+)}` を保つ」を `f ∈ 𝓕^{(+)} ∩ ℝ^{2^M}` に限ったもの。
-複素ベクトルの版は無い）: `ε f = f` なら `ε(Wf) = Wf`。 -/
-theorem epsilonR_mulVec_physicalSymTransferR_of_mem (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2)
-    {f : Conf M → ℝ} (hf : epsilonR M *ᵥ f = f) :
-    epsilonR M *ᵥ (physicalSymTransferR M K1 K2 *ᵥ f) = physicalSymTransferR M K1 K2 *ᵥ f := by
-  calc epsilonR M *ᵥ (physicalSymTransferR M K1 K2 *ᵥ f)
-      = (epsilonR M * physicalSymTransferR M K1 K2) *ᵥ f := by rw [Matrix.mulVec_mulVec]
-    _ = (physicalSymTransferR M K1 K2 * epsilonR M) *ᵥ f := by
-        rw [epsilon_commutes_with_W K1 hK2]
-    _ = physicalSymTransferR M K1 K2 *ᵥ (epsilonR M *ᵥ f) := by rw [Matrix.mulVec_mulVec]
-    _ = physicalSymTransferR M K1 K2 *ᵥ f := by rw [hf]
 
 end Ising2D
