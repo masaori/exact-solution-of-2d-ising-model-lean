@@ -2788,6 +2788,7 @@ targets=(
   Ising2D.CheckFermi.eta
   Ising2D.CheckFermi.eta_mem
   Ising2D.CheckFermi.epsilon_mul_Qproj
+  Ising2D.CheckFermi.epsilon_eigenvalue_on_check_Q
   Ising2D.CheckFermi.eta_unique
   Ising2D.CheckFermi.eta_insert
   Ising2D.CheckFermi.eta_eq_neg_eta_insert
@@ -2954,6 +2955,7 @@ targets=(
   Ising2D.CheckFermiSetup.trace_nOpProd
   Ising2D.CheckFermiSetup.trace_nOp
   Ising2D.CheckFermiSetup.trace_nOpProd_univ
+  Ising2D.CheckFermiSetup.trace_of_check_number_operator_product
   Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft_of_necSuf
   Ising2D.CheckFermiSetup.projFactor_eq_of_necSuf
   Ising2D.CheckFermiSetup.trace_nOp_finProdLeft_of_necSuf
@@ -3286,6 +3288,7 @@ targets=(
   Ising2D.checkBigLambda_max_mul_min
   Ising2D.checkBigLambda_max_mul_min_eq_sq_prefactor
   Ising2D.checkBigLambda_max_mul_min_eq_c_sq
+  Ising2D.eigenvalues_of_V_plus
   Ising2D.cos_thetaTilde_lt_one
   Ising2D.one_lt_gamma1R_thetaTilde_checkIndex
   Ising2D.gammaFn_thetaTilde_pos
@@ -3295,6 +3298,7 @@ targets=(
   Ising2D.gval_lt_gval_univ
   Ising2D.checkBigLambda_lt_checkBigLambda_univ
   Ising2D.checkBigLambda_lt_max_of_gammaFn
+  Ising2D.max_eigenvalue_of_V_plus_simple
   Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigen
   Ising2D.eq_Qproj_univ_mulVec_of_eigen
   Ising2D.eq_Qproj_univ_mulVec_of_eigen_of_necSuf

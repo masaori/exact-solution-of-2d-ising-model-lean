@@ -2586,7 +2586,7 @@ X\,\check{n}_\nu
 \quad \left(R_\mu^{(1)} = \check{n}_\mu,\ R_\mu^{(0)} = I - \check{n}_\mu\right)`,
     },
     labels: ["trace_of_check_number_operator_product"],
-    lean: ["Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft", "Ising2D.CheckFermiSetup.trace_nOpProd", "Ising2D.CheckFermiSetup.trace_nOp", "Ising2D.CheckFermiSetup.trace_nOpProd_univ", "Ising2D.CheckFermiSetup.trace_identity_base_case", "Ising2D.CheckFermi.trace_rFactor_prod"],
+    lean: ["Ising2D.CheckFermiSetup.trace_of_check_number_operator_product", "Ising2D.CheckFermiSetup.trace_projFactor_finProdLeft", "Ising2D.CheckFermiSetup.trace_nOpProd", "Ising2D.CheckFermiSetup.trace_nOp", "Ising2D.CheckFermiSetup.trace_nOpProd_univ", "Ising2D.CheckFermiSetup.trace_identity_base_case", "Ising2D.CheckFermi.trace_rFactor_prod"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \check{\mathcal{M}}`),
@@ -6024,7 +6024,7 @@ V^{(+)}
     origin: { path: "structured-latex/content/017_even_sector_eigenvalues.ts", ordinal: 12 },
     title: { tex: String.raw`V^{(+)} \text{ の固有値}` },
     labels: ["eigenvalues_of_V_plus"],
-    lean: ["Ising2D.VPlus_mul_Qproj_checkFermiSetupOf", "Ising2D.VPlus_mul_Qproj", "Ising2D.Qproj_mul_VPlus", "Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.exists_checkBigLambda_eq_of_eigenvalue", "Ising2D.gval_empty_eq_neg_half_sum", "Ising2D.gval_univ_eq_half_sum", "Ising2D.gval_empty_le_gval", "Ising2D.gval_le_gval_univ", "Ising2D.real_exp_le_exp_of_le", "Ising2D.checkBigLambda_empty_le_checkBigLambda", "Ising2D.checkBigLambda_le_checkBigLambda_univ", "Ising2D.checkBigLambda_max_eq", "Ising2D.checkBigLambda_min_eq", "Ising2D.checkBigLambda_max_mul_min", "Ising2D.checkBigLambda_max_mul_min_eq_sq_prefactor", "Ising2D.checkBigLambda_max_mul_min_eq_c_sq"],
+    lean: ["Ising2D.eigenvalues_of_V_plus", "Ising2D.VPlus_mul_Qproj_checkFermiSetupOf", "Ising2D.VPlus_mul_Qproj", "Ising2D.Qproj_mul_VPlus", "Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.exists_checkBigLambda_eq_of_eigenvalue", "Ising2D.gval_empty_eq_neg_half_sum", "Ising2D.gval_univ_eq_half_sum", "Ising2D.gval_empty_le_gval", "Ising2D.gval_le_gval_univ", "Ising2D.real_exp_le_exp_of_le", "Ising2D.checkBigLambda_empty_le_checkBigLambda", "Ising2D.checkBigLambda_le_checkBigLambda_univ", "Ising2D.checkBigLambda_max_eq", "Ising2D.checkBigLambda_min_eq", "Ising2D.checkBigLambda_max_mul_min", "Ising2D.checkBigLambda_max_mul_min_eq_sq_prefactor", "Ising2D.checkBigLambda_max_mul_min_eq_c_sq"],
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
@@ -6676,7 +6676,7 @@ x &= Ix
       tex: String.raw`\check\Lambda_{\max} = \Lambda^{(1/2)}_{M_{\mathrm{col}}} \text{ であり単純固有値}`,
     },
     labels: ["max_eigenvalue_of_V_plus_simple"],
-    lean: ["Ising2D.isSimpleEigenvalue_VPlus_max", "Ising2D.checkBigLambda_univ_eq_LambdaM", "Ising2D.checkBigLambda_lt_max_of_gammaFn", "Ising2D.gval_lt_gval_univ", "Ising2D.checkBigLambda_lt_checkBigLambda_univ", "Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ", "Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf", "Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigen", "Ising2D.Qproj_mulVec_eq_zero_of_eigen", "Ising2D.eq_Qproj_univ_mulVec_of_eigen", "Ising2D.VPlus_mulVec_of_mem_range_Qproj_univ", "Ising2D.finrank_range_Qproj_univ"],
+    lean: ["Ising2D.max_eigenvalue_of_V_plus_simple", "Ising2D.isSimpleEigenvalue_VPlus_max", "Ising2D.checkBigLambda_univ_eq_LambdaM", "Ising2D.checkBigLambda_lt_max_of_gammaFn", "Ising2D.gval_lt_gval_univ", "Ising2D.checkBigLambda_lt_checkBigLambda_univ", "Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ", "Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf", "Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigen", "Ising2D.Qproj_mulVec_eq_zero_of_eigen", "Ising2D.eq_Qproj_univ_mulVec_of_eigen", "Ising2D.VPlus_mulVec_of_mem_range_Qproj_univ", "Ising2D.finrank_range_Qproj_univ"],
     statement: [
       paragraph([
         ref("def_Lambda_delta_M"),

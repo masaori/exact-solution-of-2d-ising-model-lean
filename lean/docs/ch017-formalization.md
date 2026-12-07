@@ -155,6 +155,7 @@
 | `c_ne_zero_of_VPlus_eq_smul` | `V^{(+)} = cV̌'` と `V^{(+)}` の可逆性から `c ≠ 0`（人手の行は無い。仮定に `c ∈ ℂ^×` を持たない使う側の橋渡し） | — |
 | `constant_c_value_even_sector` | **`c = (2 sinh 2K_2)^{M/2}`**（仮定 `c ≠ 0` は人手の `c ∈ ℂ^×`） | `constant_c_value_even_sector` |
 | `constant_c_value_even_sector_checkFermiSetupOf`（`ClaimConstantCEvenSectorForCheckFermiSetupOf.lean`） | 具体的な `V^{(+)}` について **`V^{(+)} = ((2 sinh 2K_2)^{M/2})_ℂ V̌'`**（`c` を `V_plus_eq_c_check_Vprime` の具体版 `VPlus_eq_smul_checkVprime_of_dual` から取り、上の `constant_c_value_even_sector` で `c = a` を得て、人手の最後の第二の鎖を書く） | `constant_c_value_even_sector` |
+| `eigenvalues_of_V_plus`（`TheoremEigenvaluesVPlusAllParts.lean`） | 主の宣言: (1) の `V^{(+)}Q̌_ε = Q̌_εV^{(+)} = (Λ̌_ε)_ℂQ̌_ε` と「固有値はどれも `(Λ̌_ε)_ℂ`」、(2) の大小・`Λ̌_max`・`Λ̌_min`・積・`c^2` を `∧` で束ねる | `eigenvalues_of_V_plus` |
 | `checkBigLambda` / `VPlus_mul_Qproj` / `Qproj_mul_VPlus`（`TheoremEigenvaluesVPlus.lean`） | `Λ̌_ε` と `V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε` | `eigenvalues_of_V_plus` (1) |
 | `VPlus_mul_Qproj_checkFermiSetupOf`（`TheoremEigenvaluesVPlusForCheckFermiSetupOf.lean`） | 具体的な `V^{(+)}` について `V^{(+)}Q̌_ε = Q̌_εV^{(+)} = (Λ̌_ε)_ℂ Q̌_ε`（二つの鎖の 1 行目の `V^{(+)} = aV̌'` は `constant_c_value_even_sector_checkFermiSetupOf`） | `eigenvalues_of_V_plus` (1) |
 | `VPlus_mulVec_of_mem_range`（人手の対角化可能性の段落の後の 5 行と 1 対 1 の calc。前の 8 行は `CheckFermiSetup.Qproj_mulVec_Qproj_mulVec`） | `im Q̌_ε` の元は `V^{(+)}` の固有ベクトル | 同 (1)（本文から参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避した。具体版は `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimDirectSumAndDiagonalizationFromNecSuf.lean`） |

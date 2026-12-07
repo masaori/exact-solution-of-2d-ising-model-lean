@@ -479,6 +479,40 @@ theorem isSimpleEigenvalue_VPlus_max {r : ℕ} (F : CheckFermiSetup (r + 1))
   unfold IsSimpleEigenvalue
   simpa only [hE] using finrank_range_Qproj_univ F
 
+/-- **原文 `max_eigenvalue_of_V_plus_simple` の主張の全部**（主の宣言。人手の `M_col` が Lean の `r + 1`）:
+(1) `Λ̌_max = Λ^{(1/2)}_{M_col}`、(2) `ε ≠ (1,…,1)` なら `Λ̌_ε < Λ̌_max`、
+(3) `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)}` で、`Λ̌_max` は `V^{(+)}` の単純固有値。
+(3) が引く `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε`・`Q̌_εV^{(+)} = Λ̌_εQ̌_ε` は仮定 `hR`・`hL` で受け取る。
+`γ(θ~_μ) > 0` は `gamma_theta_tilde_mu_positive` の `gammaFn_thetaTilde_pos`、`2 sinh 2K_2 > 0` は
+`def_second_transfer_matrix_prefactor` の底の正値性（`secondTransferPrefactor_base_pos`）。 -/
+theorem max_eigenvalue_of_V_plus_simple {r : ℕ} (F : CheckFermiSetup (r + 1)) (P : IsingParam)
+    (g : CheckIdx (r + 1) → ℝ) (hg : ∀ i : CheckIdx (r + 1), g i = gammaFn P (thetaTilde (r + 1) i.1))
+    {K1 K2star : ℂ}
+    (hR : ∀ T : Finset (CheckIdx (r + 1)), VPlus (r + 1) (Real.sinh (2 * P.K2)) K1 K2star * F.Qproj T
+      = ((checkBigLambda F g (Real.sinh (2 * P.K2)) T : ℝ) : ℂ) • F.Qproj T)
+    (hL : ∀ T : Finset (CheckIdx (r + 1)), F.Qproj T * VPlus (r + 1) (Real.sinh (2 * P.K2)) K1 K2star
+      = ((checkBigLambda F g (Real.sinh (2 * P.K2)) T : ℝ) : ℂ) • F.Qproj T) :
+    checkBigLambda F g (Real.sinh (2 * P.K2)) Finset.univ = LambdaM P (1 / 2) (r + 1) ∧
+    (∀ T : Finset (CheckIdx (r + 1)), T ≠ Finset.univ →
+      checkBigLambda F g (Real.sinh (2 * P.K2)) T < checkBigLambda F g (Real.sinh (2 * P.K2)) Finset.univ) ∧
+    {x : Conf (r + 1) → ℂ |
+        (VPlus (r + 1) (Real.sinh (2 * P.K2)) K1 K2star).mulVec x
+          = ((checkBigLambda F g (Real.sinh (2 * P.K2)) Finset.univ : ℝ) : ℂ) • x}
+      = {x : Conf (r + 1) → ℂ | ∃ z : Conf (r + 1) → ℂ,
+          x = (F.Qproj (Finset.univ : Finset (CheckIdx (r + 1)))).mulVec z} ∧
+    IsSimpleEigenvalue (VPlus (r + 1) (Real.sinh (2 * P.K2)) K1 K2star)
+      ((checkBigLambda F g (Real.sinh (2 * P.K2)) Finset.univ : ℝ) : ℂ) := by
+  have hgpos : ∀ i : CheckIdx (r + 1), 0 < g i := by
+    intro i
+    rw [hg i]
+    exact gammaFn_thetaTilde_pos P F.hM (CheckIdx.prop' i)
+  have hs2 : 0 < Real.sinh (2 * P.K2) := by
+    have h := secondTransferPrefactor_base_pos P.K2_pos
+    linarith
+  exact ⟨checkBigLambda_univ_eq_LambdaM F P g hg, fun T hT => checkBigLambda_lt_max_of_gammaFn F P g hg hT,
+    eigenspace_VPlus_max_eq_range_Qproj_univ F g hgpos hs2 hR hL,
+    isSimpleEigenvalue_VPlus_max F g hgpos hs2 hR hL⟩
+
 end MaxSimple
 
 end Ising2D

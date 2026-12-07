@@ -49,7 +49,7 @@ import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonEigenval
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGammaThetaTildeMuPositive
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckVprime
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGammaTildeMu
-import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlus
+import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlusAllParts
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSecondTransferMatrixPauliForm
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfSumOverBinaryWords
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
@@ -157,7 +157,7 @@ theorem checkBigLambda_eq_checkLambda (T : Finset (Fin M)) :
   · rw [binOfMem_of_not_mem (fun h => hT (by simpa using Finset.mem_map_equiv.1 h)), halfSign_zero, if_neg hT]
     norm_num
 
-/-- `eigenvalues_of_V_plus` (1) の `V^{(+)} Q̌_ε = (Λ̌_ε)_ℂ Q̌_ε` を `F` の `Q̌_ε` で述べたもの。2 段目が具体版 `VPlus_mul_Qproj` で、
+/-- `eigenvalues_of_V_plus` (1) の `V^{(+)} Q̌_ε = (Λ̌_ε)_ℂ Q̌_ε` を `F` の `Q̌_ε` で述べたもの。2 段目が主の宣言 `eigenvalues_of_V_plus` から取り出す `VPlus_mul_Qproj` の部分で、
 1 段目と 3 段目は二つの `Q̌_ε`（欄 `hQ`）と二つの `Λ̌_ε`（`checkBigLambda_eq_checkLambda`）の付け替え（運ぶ段）である。 -/
 theorem V_mul_Qproj (T : Finset (Fin M)) :
     D.V * F.Qproj T = ((checkLambda D.C D.gam T : ℝ) : ℂ) • F.Qproj T :=
@@ -168,7 +168,8 @@ theorem V_mul_Qproj (T : Finset (Fin M)) :
     _ = ((checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1) (Real.sinh (2 * D.P.K2))
             (T.map (finCheckIdxEquiv M).toEmbedding) : ℝ) : ℂ)
           • D.Fs.Qproj (T.map (finCheckIdxEquiv M).toEmbedding) :=
-        VPlus_mul_Qproj D.Fs _ (star_ofReal_self D.P.K1) (star_ofReal_self D.P.K2star) D.s2_pos D.hVc _
+        ((eigenvalues_of_V_plus D.Fs D.P (fun i => gammaTilde D.P M i.1) (fun _ => rfl) (star_ofReal_self D.P.K1)
+          (star_ofReal_self D.P.K2star) D.s2_pos D.hVc).1 _).1
                                                         -- `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = (Λ̌_ε)_ℂQ̌_ε`
     _ = ((checkLambda D.C D.gam T : ℝ) : ℂ) • F.Qproj T := by
         rw [D.checkBigLambda_eq_checkLambda T, ← D.hQ T] -- 運ぶ段（二つの `Λ̌_ε`・`Q̌_ε` を戻す）
@@ -176,14 +177,16 @@ theorem V_mul_Qproj (T : Finset (Fin M)) :
 /-- `Λ̌_{max} = Λ̌_{(1,…,1)}`。 -/
 noncomputable def lamMax : ℝ := checkLambda D.C D.gam (Finset.univ : Finset (Fin M))
 
-/-- `Λ̌_ε ≤ Λ̌_{(1,…,1)}`。2 段目が `eigenvalues_of_V_plus` (2) の大小の比較の具体版 `checkBigLambda_le_checkBigLambda_univ` で、
+/-- `Λ̌_ε ≤ Λ̌_{(1,…,1)}`。2 段目が主の宣言 `eigenvalues_of_V_plus` から取り出す (2) の大小の比較（`checkBigLambda_le_checkBigLambda_univ`）で、
 ほかの段は二つの `Λ̌_ε` の付け替え（`checkBigLambda_eq_checkLambda`）と `e((1,…,1)) = (1,…,1)`（運ぶ段）である。 -/
 theorem checkLambda_le_lamMax (T : Finset (Fin M)) : checkLambda D.C D.gam T ≤ D.lamMax :=
   calc checkLambda D.C D.gam T
       = checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1) (Real.sinh (2 * D.P.K2))
           (T.map (finCheckIdxEquiv M).toEmbedding) := (D.checkBigLambda_eq_checkLambda T).symm
     _ ≤ checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1) (Real.sinh (2 * D.P.K2)) Finset.univ :=
-        checkBigLambda_le_checkBigLambda_univ D.Fs D.P _ (fun _ => rfl) D.s2_pos _
+        ((eigenvalues_of_V_plus D.Fs D.P (fun i => gammaTilde D.P M i.1) (fun _ => rfl) (star_ofReal_self D.P.K1)
+          (star_ofReal_self D.P.K2star) D.s2_pos D.hVc).2.2.1 _).2
+                                                        -- `eigenvalues_of_V_plus` (2) の大小の比較
     _ = checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1) (Real.sinh (2 * D.P.K2))
           ((Finset.univ : Finset (Fin M)).map (finCheckIdxEquiv M).toEmbedding) := by
         rw [Finset.map_univ_equiv]
@@ -227,7 +230,7 @@ theorem trace_epsilon_mul_V_step1 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusD
     _ = binaryWordComplexSum r (fun ε =>
           (((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
             • (F.eta (CheckFermi.finsetOfWord ε) • F.Qproj (CheckFermi.finsetOfWord ε))).trace) := by
-        congr 1; funext ε; rw [F.epsilon_mul_Qproj]     -- `epsilon_eigenvalue_on_check_Q` (1) の `εQ̌_ε = η_εQ̌_ε` を各項へ同時に
+        congr 1; funext ε; rw [(F.epsilon_eigenvalue_on_check_Q.1 _).2.2]     -- `epsilon_eigenvalue_on_check_Q` (1) の `εQ̌_ε = η_εQ̌_ε` を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
           ((((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) * F.eta (CheckFermi.finsetOfWord ε))
             • F.Qproj (CheckFermi.finsetOfWord ε)).trace) := by
@@ -377,7 +380,7 @@ theorem checkH_mem (F : CheckFermi M) : F.checkH = 1 ∨ F.checkH = -1 := by
 `±1_ℂ` は `inclusion_rr_to_cc` の略記）。 -/
 theorem checkH_ofReal (F : CheckFermi M) : ((F.checkH : ℝ) : ℂ) = F.eta Finset.univ := by
   unfold checkH
-  rcases F.eta_mem Finset.univ with h | h
+  rcases (F.epsilon_eigenvalue_on_check_Q.1 Finset.univ).2.1 with h | h   -- `epsilon_eigenvalue_on_check_Q` (1) の `η_{(1,…,1)} ∈ {±1}`
   · rw [if_pos h, Complex.ofReal_one, h]
   · have hne : F.eta Finset.univ ≠ 1 := by rw [h]; norm_num
     rw [if_neg hne, Complex.ofReal_neg, Complex.ofReal_one, h]
@@ -402,7 +405,7 @@ theorem eta_mul_checkLambda_eq_checkT_mul_checkH {r : ℕ} {F : CheckFermi (r + 
   calc F.eta (CheckFermi.finsetOfWord ε) * ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
       = (F.eta Finset.univ * (-1 : ℂ) ^ ((r + 1) - (CheckFermi.finsetOfWord ε).card))
           * ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) := by
-        rw [F.eta_eq_eta_univ_mul]                      -- `epsilon_eigenvalue_on_check_Q` (3)
+        rw [F.epsilon_eigenvalue_on_check_Q.2.2.1]      -- `epsilon_eigenvalue_on_check_Q` (3)
     _ = (F.eta Finset.univ * ((∏ μ, checkU (ε μ) : ℝ) : ℂ))
           * ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) := by
         rw [checkU_prod_univ_eq_neg_one_pow r ε]        -- Step 2 の最後の鎖を右辺から左辺へ
@@ -637,7 +640,7 @@ theorem trace_epsilon_mul_V :
         rw [← Finset.mul_sum, F.sum_Qproj, mul_one]
       rw [hdecomp, Matrix.trace_sum]
       refine Finset.sum_congr rfl fun T _ => ?_
-      rw [mat_mult_associative_tensorPow, D.V_mul_Qproj T, Matrix.mul_smul, F.epsilon_mul_Qproj T, smul_smul, Matrix.trace_smul,
+      rw [mat_mult_associative_tensorPow, D.V_mul_Qproj T, Matrix.mul_smul, (F.epsilon_eigenvalue_on_check_Q.1 T).2.2, smul_smul, Matrix.trace_smul,
         F.trace_Qproj T, smul_eq_mul, mul_one, mul_comm]
     rw [hsum]
     simp [traceFactor, checkLambda, Finset.univ_eq_empty]

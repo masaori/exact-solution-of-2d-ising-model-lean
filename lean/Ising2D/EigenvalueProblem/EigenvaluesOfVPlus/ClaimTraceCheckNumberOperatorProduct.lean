@@ -333,6 +333,24 @@ theorem trace_nOpProd_univ {r : ℕ} (F : CheckFermiSetup (r + 1)) (μ : Fin (r 
     (hμ : Function.Injective μ) : (finiteMatrixProduct r (fun j => F.nOp (μ j))).trace = 1 := by
   rw [F.trace_nOpProd r μ hμ, Nat.sub_self, pow_zero]   -- `2^{M_col - M_col} = 2^0 = 1`（`def_power_of_complex_number`）
 
+/-- **原文 `trace_of_check_number_operator_product` の主張の全部**（主の宣言）: `T ⊆ 𝓜̌` で `e_j := [μ_j ∈ T]` と取った
+`tr(R_{μ_1}^{(e_1)}⋯R_{μ_k}^{(e_k)}) = 2^{M_col-k}` の `k ≥ 1`（`trace_projFactor_finProdLeft`、人手の `k` が Lean の `r + 1`）と
+`k = 0`（`tr(I) = 2^{M_col}`、`trace_identity_base_case`）、および「とくに」の `tr(ň_{μ_1}⋯ň_{μ_k}) = 2^{M_col-k}`・
+`tr(ň_μ) = 2^{M_col-1}`・`M_col ≥ 1` で `k = M_col` のときの `tr(ň_{μ_1}⋯ň_{μ_{M_col}}) = 1`（人手の `M_col` が Lean の `r + 1`）。 -/
+theorem trace_of_check_number_operator_product (T : Finset (CheckIdx M)) :
+    (∀ (r : ℕ) (μ : Fin (r + 1) → CheckIdx M), Function.Injective μ →
+      (finiteMatrixProduct r (fun j => F.projFactor T (μ j))).trace = (2 : ℂ) ^ (M - (r + 1))) ∧
+    (1 : TensorPow M).trace = (2 : ℂ) ^ (M - 0) ∧
+    (∀ (r : ℕ) (μ : Fin (r + 1) → CheckIdx M), Function.Injective μ →
+      (finiteMatrixProduct r (fun j => F.nOp (μ j))).trace = (2 : ℂ) ^ (M - (r + 1))) ∧
+    (∀ i : CheckIdx M, (F.nOp i).trace = (2 : ℂ) ^ (M - 1)) ∧
+    (∀ (r : ℕ) (hr : M = r + 1) (μ : Fin (r + 1) → CheckIdx M), Function.Injective μ →
+      (finiteMatrixProduct r (fun j => F.nOp (μ j))).trace = 1) := by
+  refine ⟨F.trace_projFactor_finProdLeft T, trace_identity_base_case, F.trace_nOpProd, F.trace_nOp, ?_⟩
+  intro r hr μ hμ
+  subst hr
+  exact F.trace_nOpProd_univ μ hμ
+
 end CheckFermiSetup
 
 end Ising2D

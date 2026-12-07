@@ -1053,6 +1053,24 @@ theorem epsilon_eq_parityProd :
     rw [F.epsilon_mul_Qproj_eq_smul_parityProd_mul T, smul_mul_matrix_tensorPow]
   | r + 1, F => exact epsilon_eq_parityProd_succ F
 
+/-- **原文 `epsilon_eigenvalue_on_check_Q` の主張の全部**（(1)〜(4) を `∧` で束ねた主の宣言）:
+(1) `εQ̌_ε = ηQ̌_ε` なる `η ∈ {±1}` はただ一つで、それを `η_ε` と書くと `η_ε ∈ {±1}`・`εQ̌_ε = η_εQ̌_ε`、
+(2) `ε(μ) = 0` なら `η_{ε[μ→1]} = −η_ε`、(3) `η_ε = η_{(1,…,1)}(−1)^{M_col−|ε|}`、
+(4) `ε = η_{(1,…,1)}(−1)^{M_col}∏_μ(I − 2ň_μ)`。
+(1) の一意性は `exists_eta`（存在）と `eta_unique`（`εQ̌_ε = η'Q̌_ε` なら `η' = η_ε`）を合わせる。 -/
+theorem epsilon_eigenvalue_on_check_Q :
+    (∀ T : Finset (Fin M),
+      (∃! η : ℂ, (η = 1 ∨ η = -1) ∧ epsilon M * F.Qproj T = η • F.Qproj T) ∧
+      (F.eta T = 1 ∨ F.eta T = -1) ∧ epsilon M * F.Qproj T = F.eta T • F.Qproj T) ∧
+    (∀ (T : Finset (Fin M)) (μ : Fin M), μ ∉ T → F.eta (insert μ T) = -F.eta T) ∧
+    (∀ T : Finset (Fin M), F.eta T = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card)) ∧
+    epsilon M = (F.eta Finset.univ * (-1 : ℂ) ^ M) • F.parityProd := by
+  refine ⟨fun T => ⟨?_, F.eta_mem T, F.epsilon_mul_Qproj T⟩, fun T μ hμ => F.eta_insert hμ,
+    F.eta_eq_eta_univ_mul, F.epsilon_eq_parityProd⟩
+  obtain ⟨η, hpm, hmat⟩ := F.exists_eta T
+  refine ⟨η, ⟨hpm, hmat⟩, fun η' h' => ?_⟩
+  rw [F.eta_unique h'.2, F.eta_unique hmat]   -- `η' = η_ε = η`
+
 end CheckFermi
 
 end Ising2D

@@ -92,7 +92,7 @@ variable (F : CheckFermi M)
 theorem eta_eq_neg_one_pow_sub_card (heta : F.eta Finset.univ = 1) (T : Finset (Fin M)) :
     F.eta T = (-1 : ℂ) ^ (M - T.card) :=
   calc F.eta T
-      = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) := F.eta_eq_eta_univ_mul T  -- 人手 1: `epsilon_eigenvalue_on_check_Q` (3)
+      = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) := F.epsilon_eigenvalue_on_check_Q.2.2.1 T  -- 人手 1: `epsilon_eigenvalue_on_check_Q` (3)
     _ = 1 * (-1 : ℂ) ^ (M - T.card) := by rw [heta]                            -- 人手 2: (1)
     _ = (-1 : ℂ) ^ (M - T.card) := complex_numbers_form_a_field_one_mul _      -- 人手 3: `1_ℂ` は乗法の単位元
 
@@ -114,7 +114,7 @@ theorem eta_eq_neg_one_pow_add_card (heta : F.eta Finset.univ = 1) (T : Finset (
 theorem epsilon_mul_Qproj_eq_neg_one_pow_add_card (heta : F.eta Finset.univ = 1) (T : Finset (Fin M)) :
     epsilon M * F.Qproj T = (-1 : ℂ) ^ (M + T.card) • F.Qproj T :=
   calc epsilon M * F.Qproj T
-      = F.eta T • F.Qproj T := F.epsilon_mul_Qproj T                           -- 人手 1: `epsilon_eigenvalue_on_check_Q` (1)
+      = F.eta T • F.Qproj T := (F.epsilon_eigenvalue_on_check_Q.1 T).2.2     -- 人手 1: `epsilon_eigenvalue_on_check_Q` (1)
     _ = (-1 : ℂ) ^ (M + T.card) • F.Qproj T := by
           rw [F.eta_eq_neg_one_pow_add_card heta T]                            -- 人手 2: 上の鎖の `η_ε = (-1)^{M_col+|ε|}`
 
@@ -122,7 +122,7 @@ theorem epsilon_mul_Qproj_eq_neg_one_pow_add_card (heta : F.eta Finset.univ = 1)
 theorem epsilon_eq_neg_one_pow_smul_parityProd (heta : F.eta Finset.univ = 1) :
     epsilon M = (-1 : ℂ) ^ M • F.parityProd :=
   calc epsilon M
-      = (F.eta Finset.univ * (-1 : ℂ) ^ M) • F.parityProd := F.epsilon_eq_parityProd  -- 人手 1: `epsilon_eigenvalue_on_check_Q` (4)
+      = (F.eta Finset.univ * (-1 : ℂ) ^ M) • F.parityProd := F.epsilon_eigenvalue_on_check_Q.2.2.2  -- 人手 1: `epsilon_eigenvalue_on_check_Q` (4)
     _ = (1 * (-1 : ℂ) ^ M) • F.parityProd := by rw [heta]                             -- 人手 2: (1)
     _ = (-1 : ℂ) ^ M • F.parityProd := by rw [complex_numbers_form_a_field_one_mul]   -- 人手 3: `1_ℂ` は乗法の単位元
 
@@ -130,7 +130,7 @@ theorem epsilon_eq_neg_one_pow_smul_parityProd (heta : F.eta Finset.univ = 1) :
 theorem epsilon_mul_Qproj_univ_of_eta (heta : F.eta Finset.univ = 1) :
     epsilon M * F.Qproj (Finset.univ : Finset (Fin M)) = F.Qproj Finset.univ :=
   calc epsilon M * F.Qproj Finset.univ
-      = F.eta Finset.univ • F.Qproj Finset.univ := F.epsilon_mul_Qproj Finset.univ  -- 人手 1: `epsilon_eigenvalue_on_check_Q` (1)
+      = F.eta Finset.univ • F.Qproj Finset.univ := (F.epsilon_eigenvalue_on_check_Q.1 Finset.univ).2.2  -- 人手 1: `epsilon_eigenvalue_on_check_Q` (1)
     _ = (1 : ℂ) • F.Qproj Finset.univ := by rw [heta]                               -- 人手 2: (1)
     _ = F.Qproj Finset.univ := one_smul_tensorPow _                                  -- 人手 3: `scalar_multiple_by_one`
 
@@ -211,7 +211,7 @@ theorem checkFermiOf_Qproj_univ_mul_self (P : IsingParam) {r : ℕ} :
 
 /-- **人手 `max_eigenvalue_of_V_plus_simple` (3)** を具体的な `V^{(+)}` について集合の等号で述べたもの:
 `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)}`（`CheckFermiSetup` の `Q̌`。`Λ̌_max` は `checkBigLambda … univ`）。
-`im Q̌_{(1,…,1)}` は本文どおり `∃ z, x = Q̌_{(1,…,1)}z` で述べ、両包含を具体的な行列の作用で示す。
+`im Q̌_{(1,…,1)}` は本文どおり `∃ z, x = Q̌_{(1,…,1)}z` で述べ、主の宣言 `max_eigenvalue_of_V_plus_simple` の (3) から取り出す。
 人手の (3) が引く `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε`・`Q̌_εV^{(+)} = Λ̌_εQ̌_ε` は、具体的な `V^{(+)}` について述べた
 `VPlus_mul_Qproj_checkFermiSetupOf`、`γ(θ~_μ) > 0` は `gamma_theta_tilde_mu_positive` の `gammaFn_thetaTilde_pos`、
 `2 sinh 2K_2 > 0` は `def_second_transfer_matrix_prefactor` の底の正値性（`secondTransferPrefactor_base_pos`）。 -/
@@ -222,22 +222,12 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingPar
                 (Real.sinh (2 * P.K2)) Finset.univ : ℝ) : ℂ) • x}
       = {x : Conf (r + 1) → ℂ | ∃ z : Conf (r + 1) → ℂ,
           x = (checkFermiSetupOf P (Nat.succ_ne_zero r)).Qproj Finset.univ *ᵥ z} := by
-  set Fs := checkFermiSetupOf P (Nat.succ_ne_zero r)
-  -- `2 sinh 2K_2 > 0`（`def_second_transfer_matrix_prefactor` の底の正値性）
-  have hs2 : 0 < Real.sinh (2 * P.K2) := by
-    have h := secondTransferPrefactor_base_pos P.K2_pos
-    linarith
   -- `eigenvalues_of_V_plus` (1) の右から・左から掛ける形
   have hR := fun T => (VPlus_mul_Qproj_checkFermiSetupOf P (Nat.succ_ne_zero r) T).1
   have hL := fun T => (VPlus_mul_Qproj_checkFermiSetupOf P (Nat.succ_ne_zero r) T).2
-  have hgpos : ∀ i : CheckIdx (r + 1), 0 < gammaTilde P (r + 1) i.1 :=
-    fun i => gammaFn_thetaTilde_pos P (Nat.succ_ne_zero r) (CheckIdx.prop' i)
-  ext x
-  constructor
-  · intro hx
-    exact ⟨x, (eq_Qproj_univ_mulVec_of_eigen Fs _ hgpos hs2 hL hx)⟩
-  · rintro ⟨z, rfl⟩
-    exact VPlus_mulVec_of_mem_range_Qproj_univ Fs _ hR ⟨z, rfl⟩
+  -- `max_eigenvalue_of_V_plus_simple` (3) の集合の等号
+  exact (max_eigenvalue_of_V_plus_simple (checkFermiSetupOf P (Nat.succ_ne_zero r)) P
+    (fun i => gammaTilde P (r + 1) i.1) (fun _ => rfl) hR hL).2.2.1
 
 /-- **人手 (4) の言い換えの 2 行**（`M_col ≥ 2`）:
 `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`。

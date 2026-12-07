@@ -833,14 +833,14 @@ theorem trace_Qproj_step4 (T : Finset (CheckIdx M)) : (F.Qproj T).trace = 1 := b
     calc (F.Qproj T).trace
         = (2 : ℂ) ^ (0 - 0) := by
           rw [Qproj_zero]
-          exact trace_identity_base_case               -- `trace_of_check_number_operator_product` の基底段階（`k = 0`）
+          exact (F.trace_of_check_number_operator_product T).2.1   -- `trace_of_check_number_operator_product` の基底段階（`k = 0`）
       _ = (2 : ℂ) ^ 0 := by rw [Nat.sub_self]           -- `M_col − M_col = 0`
       _ = 1 := (complex_pow_zero_and_succ (2 : ℂ)).1                         -- `def_power_of_complex_number` の `z^0 := 1_ℂ`（`z → 2`）
   | r + 1, F, T =>
     calc (F.Qproj T).trace
         = (2 : ℂ) ^ ((r + 1) - (r + 1)) := by
           rw [Qproj_eq_finProdLeft F T]
-          exact F.trace_projFactor_finProdLeft T r checkIdxOfFin checkIdxOfFin_injective
+          exact (F.trace_of_check_number_operator_product T).1 r checkIdxOfFin checkIdxOfFin_injective
                                                         -- `trace_of_check_number_operator_product`（上の適用）
       _ = (2 : ℂ) ^ 0 := by rw [Nat.sub_self]           -- `M_col − M_col = 0`
       _ = 1 := (complex_pow_zero_and_succ (2 : ℂ)).1                         -- `def_power_of_complex_number` の `z^0 := 1_ℂ`（`z → 2`）
