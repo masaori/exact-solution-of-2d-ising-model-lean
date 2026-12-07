@@ -1,0 +1,82 @@
+/-
+# 行列ノルムの劣乗法性（具体版）
+
+正本: `structured-latex/content/002_linear_space_general.ts`
+（`linear_space_general_003_claim_matrix_norm_submultiplicativity`、ラベル **`matrix_norm_submultiplicativity`**）
+
+## 人手証明との対応
+
+| 人手 | Lean |
+| --- | --- |
+| Step 1 有限和の三角不等式 `|Σ_k z_k| ≤ Σ_k |z_k|`（`m` についての帰納法） | `norm_finite_sum_le` |
+| Step 2 各成分の評価 `|(AB)_{ij}|² ≤ (Σ_k |a_{ik}|²)(Σ_l |b_{lj}|²)` | `matrix_mul_entry_norm_sq_le` |
+| Step 3・Step 4 `‖AB‖² ≤ (‖A‖‖B‖)²` と結論 | `matrix_norm_submultiplicativity` |
+
+- 行列・ノルムの置き方は `ClaimMatrixNormTriangleInequality.lean` と同じ（`Matrix n n 𝕂`、`RCLike 𝕂`、Frobenius ノルム）。
+- 人手の帰納法は `m` 個の数の有限和についてのもので、Lean では有限集合についての帰納法（`Finset.induction_on`）で書く。
+- 人手が引く `matrix_norm_triangle_inequality` の Step 0・Step 4 は、`nonneg_real_le_iff_sq_le`・`real_finite_sum_cauchy_schwarz` である。
+
+必要十分版は置かない。主張はこのノルムの式についての評価で、取り払える構造は無い。
+-/
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
+
+namespace Ising2D
+
+variable {𝕂 : Type*} [RCLike 𝕂]
+
+/-- 人手 `matrix_norm_submultiplicativity` の Step 1: 有限和の三角不等式 `|Σ_k z_k| ≤ Σ_k |z_k|`。 -/
+theorem norm_finite_sum_le {α : Type*} [DecidableEq α] (s : Finset α) (z : α → 𝕂) :
+    ‖∑ k ∈ s, z k‖ ≤ ∑ k ∈ s, ‖z k‖ := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+      calc ‖∑ k ∈ insert a s, z k‖
+          = ‖z a + ∑ k ∈ s, z k‖ := by rw [Finset.sum_insert ha]
+        _ ≤ ‖z a‖ + ‖∑ k ∈ s, z k‖ := norm_add_le _ _       -- `matrix_norm_triangle_inequality` の Step 1
+        _ ≤ ‖z a‖ + ∑ k ∈ s, ‖z k‖ := by linarith            -- 帰納法の仮定
+        _ = ∑ k ∈ insert a s, ‖z k‖ := by rw [Finset.sum_insert ha]  -- 有限和の項の吸収
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- 人手 Step 2: `|(AB)_{ij}|² ≤ (Σ_k |a_{ik}|²)(Σ_l |b_{lj}|²)`。 -/
+theorem matrix_mul_entry_norm_sq_le (A B : Matrix n n 𝕂) (i j : n) :
+    ‖(A * B) i j‖ ^ 2 ≤ (∑ k, ‖A i k‖ ^ 2) * (∑ l, ‖B l j‖ ^ 2) := by
+  have hle : ‖(A * B) i j‖ ≤ ∑ k, ‖A i k‖ * ‖B k j‖ :=
+    calc ‖(A * B) i j‖
+        = ‖∑ k, A i k * B k j‖ := by rw [Matrix.mul_apply]   -- 行列の積の定義
+      _ ≤ ∑ k, ‖A i k * B k j‖ := norm_finite_sum_le _ _       -- Step 1
+      _ = ∑ k, ‖A i k‖ * ‖B k j‖ := by simp only [norm_mul]   -- 絶対値の乗法性
+  calc ‖(A * B) i j‖ ^ 2
+      ≤ (∑ k, ‖A i k‖ * ‖B k j‖) ^ 2 :=
+        (nonneg_real_le_iff_sq_le (norm_nonneg _)
+          (Finset.sum_nonneg fun k _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))).1 hle
+                                                           -- 直前の評価と `matrix_norm_triangle_inequality` の Step 0
+    _ ≤ (∑ k, ‖A i k‖ ^ 2) * (∑ k, ‖B k j‖ ^ 2) :=
+        real_finite_sum_cauchy_schwarz _ _ _               -- `matrix_norm_triangle_inequality` の Step 4
+    _ = (∑ k, ‖A i k‖ ^ 2) * (∑ l, ‖B l j‖ ^ 2) := rfl      -- 第 2 因子の和の添字の付け替え
+
+section Frobenius
+
+attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNormedSpace
+
+/-- **`matrix_norm_submultiplicativity`**（`K = ℝ` または `ℂ`、添字の有限集合 `n`）: `‖AB‖ ≤ ‖A‖ ‖B‖`。 -/
+theorem matrix_norm_submultiplicativity (A B : Matrix n n 𝕂) : ‖A * B‖ ≤ ‖A‖ * ‖B‖ := by
+  -- Step 3
+  have hsq : ‖A * B‖ ^ 2 ≤ (‖A‖ * ‖B‖) ^ 2 :=
+    calc ‖A * B‖ ^ 2
+        = ∑ i, ∑ j, ‖(A * B) i j‖ ^ 2 := matrix_norm_sq_eq_sum_sq _   -- ノルムの定義と `(√a)² = a`
+      _ ≤ ∑ i, ∑ j, (∑ k, ‖A i k‖ ^ 2) * (∑ l, ‖B l j‖ ^ 2) :=
+          Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => matrix_mul_entry_norm_sq_le A B i j
+                                                           -- Step 2
+      _ = (∑ i, ∑ k, ‖A i k‖ ^ 2) * (∑ j, ∑ l, ‖B l j‖ ^ 2) := by   -- 有限和の分配律
+          rw [Finset.sum_mul_sum]
+      _ = ‖A‖ ^ 2 * ‖B‖ ^ 2 := by                          -- ノルムの定義と `(√a)² = a`
+          rw [matrix_norm_sq_eq_sum_sq A, matrix_norm_sq_eq_sum_sq B, Finset.sum_comm (f := fun j l => ‖B l j‖ ^ 2)]
+      _ = (‖A‖ * ‖B‖) ^ 2 := (mul_pow _ _ _).symm           -- 非負実数の積の平方
+  -- Step 4
+  exact (nonneg_real_le_iff_sq_le (matrix_norm_nonneg_and_eq_zero_iff _).1
+    (mul_nonneg (matrix_norm_nonneg_and_eq_zero_iff _).1 (matrix_norm_nonneg_and_eq_zero_iff _).1)).2 hsq
+
+end Frobenius
+
+end Ising2D

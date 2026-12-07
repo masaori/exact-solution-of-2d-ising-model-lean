@@ -44,6 +44,8 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionDerivativeOfRealFunction
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhCoshDerivative
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhStrictlyIncreasing
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhZero
 
 namespace Ising2D
 
@@ -114,7 +116,17 @@ theorem Kc_gt_tenth : (1:ℝ)/10 < Kc := by
   have h2 : (0.2 : ℝ) < 2 * Kc := lt_of_not_ge fun hle => absurd h1 (not_lt.mpr (sinh_le_sinh_of_le hle))
   linarith
 
-theorem Kc_pos : 0 < Kc := by linarith [Kc_gt_tenth]
+/-- 人手 `kappa_of_K_basic` の準備の `K_c > 0`: `2K_c ≤ 0` なら
+`sinh 2K_c ≤ sinh 0 = 0`（`sinh_strictly_increasing`、`sinh_zero`）となり `sinh 2K_c = 1` に反する。 -/
+theorem Kc_pos : 0 < Kc := by
+  by_contra hle
+  have h2 : 2 * Kc ≤ 0 := by linarith [not_lt.mp hle]
+  have h3 : Real.sinh (2 * Kc) ≤ Real.sinh 0 := by
+    rcases h2.lt_or_eq with hlt | heq
+    · exact (sinh_strictly_increasing hlt).le
+    · rw [heq]
+  rw [sinh_two_Kc, real_sinh_zero] at h3
+  norm_num at h3
 
 /-! ## `κ(K)` の微分 -/
 

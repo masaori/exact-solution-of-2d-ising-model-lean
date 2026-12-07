@@ -226,6 +226,7 @@ targets=(
   Ising2D.scalar_identity_commutes
   Ising2D.scalar_identity_commutes_of_necSuf
   Ising2D.scalar_identity_commutes_tensorPow
+  Ising2D.scalar_identity_commutes_tensorPow_of_necSuf
   Ising2D.matrix_mul_apply_sum
   Ising2D.identity_matrix_mul_apply
   Ising2D.identity_matrix_mul
@@ -570,6 +571,12 @@ targets=(
   Ising2D.hasSum_matExp_conj
   Ising2D.matExp_conj_eq_tsum
   Ising2D.matExpUnits_conj_eq_tsum
+  Ising2D.matrix_exp_conjugation
+  Ising2D.matExpUnits_inv_eq_matExp_neg
+  Ising2D.matExp_mul_matExp_neg
+  Ising2D.matExpUnitsOfExpProduct
+  Ising2D.matExpUnits_eq_matExpUnitsOfExpProduct
+  Ising2D.nestedComm_eq_adPow
   Ising2D.hasSum_matExp_conj_of_necSuf
   Ising2D.matExp_conj_two_dim_z_of_necSuf
   Ising2D.matExp_conj_two_dim_y_of_necSuf
@@ -692,6 +699,7 @@ targets=(
   Ising2D.Conjugation.conj_comp_matrix_of_necSuf
   Ising2D.Conjugation.conj_mul_tensorPow
   Ising2D.Conjugation.conj_one_tensorPow
+  Ising2D.Conjugation.conj_comp_tensorPow
   Ising2D.Conjugation.conj_mul_tensorPow_of_necSuf
   Ising2D.Conjugation.conj_one_tensorPow_of_necSuf
   Ising2D.NecSuf.Conj.sandwich_comp
@@ -977,6 +985,15 @@ targets=(
   Ising2D.complex_norm_mk_eq_first_component_of_phi_polar
   Ising2D.matrix_frobenius_norm_eq_sqrt_sum_sq
   Ising2D.matrix_frobenius_norm_nonneg
+  Ising2D.matrix_norm_add_le
+  Ising2D.vector_norm_nonneg_and_eq_zero_iff
+  Ising2D.vector_norm_smul
+  Ising2D.vector_norm_add_le
+  Ising2D.matrix_norm_smul
+  Ising2D.matrix_norm_nonneg_and_eq_zero_iff
+  Ising2D.matrix_limit_unique
+  Ising2D.matrix_norm_submultiplicativity
+  Ising2D.matrix_norm_vector_bound
   Ising2D.complex_sequence_tendsto_iff
   Ising2D.matrix_sequence_tendsto_iff
   Ising2D.tensorPow_sequence_tendsto_iff

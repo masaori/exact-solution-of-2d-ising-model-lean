@@ -15,12 +15,6 @@ Ising2D.CheckFermiSetup.projFactor_mul_projFactor_eq_zero_step1
 Ising2D.CheckFermiSetup.trace_nOp
 Ising2D.CheckFermiSetup.trace_nOpProd
 Ising2D.CheckFermiSetup.trace_nOpProd_univ
-Ising2D.Conjugation.conj_comp_matrix
-Ising2D.Conjugation.conj_comp_matrix_of_chains
-Ising2D.Conjugation.inv_rev_mul_mul_matrix
-Ising2D.Conjugation.mulUnitOfChains
-Ising2D.Conjugation.mul_mul_inv_rev_matrix
-Ising2D.Conjugation.units_mul_inv_rev_matrix
 Ising2D.IsEigenvalue
 Ising2D.IsMaxValueOfRealFamily
 Ising2D.IsSimpleEigenvalue
@@ -113,7 +107,6 @@ Ising2D.factorization_prep_C_eq_S_mul_c2
 Ising2D.finite_sum_of_matrix_sums
 Ising2D.finite_sum_of_matrix_sums_apply
 Ising2D.finite_sum_of_real_numbers_with_single_nonzero_term_succ
-Ising2D.finite_sum_of_zero_matrices
 Ising2D.finrank_range_Qproj_univ
 Ising2D.gamma1R_thetaTilde_add_int_mul
 Ising2D.gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq
@@ -132,7 +125,6 @@ Ising2D.lambdaPlusR_ne_lambdaMinusR
 Ising2D.lambda_mul_lambda_thetaTilde
 Ising2D.lambda_separation
 Ising2D.matExpUnits_conj_eq_tsum
-Ising2D.matExpUnits_val
 Ising2D.matrixExp_neg_mul_matrixExp
 Ising2D.matrix_add_smul
 Ising2D.matrix_add_smul_apply
@@ -161,7 +153,6 @@ Ising2D.physicalV1halfC_mul_physicalV1halfInvC
 Ising2D.rayleighSup_nonneg
 Ising2D.real_zero_divided_is_zero
 Ising2D.riemann_sum_to_integral_indep_delta
-Ising2D.scalar_identity_commutes
 Ising2D.sgnC_one
 Ising2D.sgnC_zero
 Ising2D.sigmaZ_nextSite_of_last

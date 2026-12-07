@@ -1252,7 +1252,7 @@ u+\overline{u}
     },
     title: { text: "ad 展開の二項定理的公式（Brian Hall exercise 14）" },
     labels: ["ad_binomial"],
-    lean: ["Ising2D.adPow_eq_sum_choose", "Ising2D.ad_binomial_pascal", "Ising2D.ad_binomial_pascal_zero"],
+    lean: ["Ising2D.adPow_eq_sum_choose", "Ising2D.ad_binomial_pascal", "Ising2D.ad_binomial_pascal_zero", "Ising2D.nestedComm_eq_adPow"],
     statement: [
       paragraph(["行列の積は ", ref("mat_mult"), " の成分計算による。"]),
       paragraph([
@@ -1726,6 +1726,7 @@ h
       tex: String.raw`\text{行列版: } \exp(X) Y \exp(-X) = \exp(\mathrm{ad}_X)(Y)`,
     },
     labels: ["matrix_exp_conjugation"],
+    lean: ["Ising2D.matrix_exp_conjugation", "Ising2D.matExp_mul_matExp_neg", "Ising2D.matExpUnitsOfExpProduct"],
     statement: [
       paragraph(["行列積は ", ref("mat_mult"), "、複素成分の演算は ", ref("complex_numbers_form_a_field"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), "、ノルムの積の評価は ", ref("matrix_norm_submultiplicativity"), " を用いる。"]),
       paragraph([

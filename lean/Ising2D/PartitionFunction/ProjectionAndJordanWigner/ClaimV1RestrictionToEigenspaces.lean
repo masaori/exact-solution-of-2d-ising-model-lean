@@ -260,17 +260,19 @@ theorem V1_mulVec_eq_V1pm {K1 : ℝ} {ηsign η : ℂ} (hM : 2 ≤ M)
   -- `0 ≤ ‖α−β‖ ≤ ‖α−S_N‖ + ‖S_N−β‖ → 0`
   have hle : ∀ N, ‖WithLp.toLp 2 (α - β)‖ ≤ ‖WithLp.toLp 2 (S N - α)‖ + ‖WithLp.toLp 2 (S N - β)‖ := fun N =>
     calc ‖WithLp.toLp 2 (α - β)‖
-        = ‖WithLp.toLp 2 (α - S N) + WithLp.toLp 2 (S N - β)‖ := by
-          rw [← WithLp.toLp_add, sub_add_sub_cancel]       -- `α − β = (α − S_N) + (S_N − β)`
-      _ ≤ ‖WithLp.toLp 2 (α - S N)‖ + ‖WithLp.toLp 2 (S N - β)‖ := norm_add_le _ _  -- 三角不等式
+        = ‖WithLp.toLp 2 ((α - S N) + (S N - β))‖ := by
+          rw [sub_add_sub_cancel]                          -- `α − β = (α − S_N) + (S_N − β)`
+      _ ≤ ‖WithLp.toLp 2 (α - S N)‖ + ‖WithLp.toLp 2 (S N - β)‖ := vector_norm_add_le _ _
+                                                           -- 三角不等式（`matrix_norm_triangle_inequality` の `K^d` の (3)）
       _ = ‖WithLp.toLp 2 (S N - α)‖ + ‖WithLp.toLp 2 (S N - β)‖ := by
-          rw [← norm_neg (WithLp.toLp 2 (α - S N)), ← WithLp.toLp_neg, neg_sub]
+          -- `matrix_norm_triangle_inequality` の `K^d` の (2) を `c = −1` に取り、`|−1| = 1`
+          rw [show α - S N = (-1 : ℂ) • (S N - α) by rw [neg_one_smul, neg_sub], vector_norm_smul,
+            norm_neg, norm_one, one_mul]
   have hzero : ‖WithLp.toLp 2 (α - β)‖ = 0 :=
-    le_antisymm (ge_of_tendsto' (by simpa using hα.add hβ) hle) (norm_nonneg _)  -- `S_N → α` かつ `S_N → β`
-  -- ノルムの非退化性: `α − β = 0`、すなわち `α = β`
-  have hαβ : α = β := by
-    rw [norm_eq_zero, WithLp.toLp_eq_zero] at hzero
-    exact sub_eq_zero.mp hzero
+    le_antisymm (ge_of_tendsto' (by simpa using hα.add hβ) hle)
+      (vector_norm_nonneg_and_eq_zero_iff _).1             -- `S_N → α` かつ `S_N → β`、ノルムの非負性
+  -- ノルムの非退化性（`matrix_norm_triangle_inequality` の `K^d` の (1)）: `α − β = 0`、すなわち `α = β`
+  have hαβ : α = β := sub_eq_zero.mp ((vector_norm_nonneg_and_eq_zero_iff _).2.1 hzero)
   rw [V1_in_Z_Y_epsilon hM, V1pm]
   exact hαβ
 

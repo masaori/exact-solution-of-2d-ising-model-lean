@@ -41,8 +41,8 @@
   （`matrix_norm_triangle_inequality` (4)）は mathlib の `tendsto_nhds_unique`。
 * 本文で `K = ℝ` の場合に根拠を挙げない演算（零行列のスカラー倍・零行列の和・零行列を足すこと）は mathlib の
   `smul_zero`・`Finset.sum_const_zero`・`add_zero` で受ける。`K = ℂ` の場合は本文が引く具体版
-  `matrix_smul_zero_matrix`・`matrix_add_zero_matrix` を引き、`finite_sum_of_zero_matrices` は和の添字が `Fin (r + 1)` に
-  限るので、`Finset.range` の上の和を mathlib の `Finset.sum_const_zero` で受ける。
+  `matrix_smul_zero_matrix`・`matrix_add_zero_matrix`・`finite_sum_of_zero_matrices` を引く。`finite_sum_of_zero_matrices` は
+  和の添字を `Fin (r + 1)` に取るので、`Finset.range` の上の和を `Finset.sum_range` で `Fin` の上の和に読んでから引く。
 -/
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
@@ -380,7 +380,11 @@ theorem oneByOne_zero_partial_exp_sum_complex (N : ℕ) :
                                                       -- 上の `[0]_ℂ^m = O`（`m ≥ 1`）
       _ = 1 + ∑ _m ∈ Finset.range (n + 1), (0 : Matrix (Fin 1) (Fin 1) ℂ) := by
           simp_rw [matrix_smul_zero_matrix]           -- `scalar_multiple_of_zero_matrix` を各項へ
-      _ = 1 + 0 := by rw [Finset.sum_const_zero]      -- 零行列どうしの和は零行列（`finite_sum_of_zero_matrices`）
+      _ = 1 + ∑ _j : Fin (n + 1), (0 : Matrix (Fin 1) (Fin 1) ℂ) := by
+          rw [Finset.sum_range (fun _ => (0 : Matrix (Fin 1) (Fin 1) ℂ))]
+                                                      -- 添字 `m ∈ {1, …, N}` を番号 `Fin N` で読む
+      _ = 1 + 0 := by rw [finite_sum_of_zero_matrices n]
+                                                      -- `finite_sum_of_zero_matrices`（`m, n → 1`, `r → N`）
       _ = 1 := matrix_add_zero_matrix _               -- `matrix_plus_zero_matrix`（`X → I`）
       _ = oneByOneComplex 1 := one_eq_oneByOneComplex_one
                                                       -- `I = [I_{11}]_ℂ = [1]_ℂ`

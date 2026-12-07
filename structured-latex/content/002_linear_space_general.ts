@@ -7465,7 +7465,7 @@ A_1\boxtimes\cdots\boxtimes A_M
     origin: { path: "_old/typst/parts/002_線型空間の一般論/001_lemma_スカラー倍の恒等行列は全行列と可換.typ", ordinal: 2 },
     title: { tex: String.raw`c \cdot I \text{ は全行列と可換}` },
     labels: ["scalar_identity_commutes"],
-    lean: ["Ising2D.scalar_identity_commutes"],
+    lean: ["Ising2D.scalar_identity_commutes", "Ising2D.scalar_identity_commutes_tensorPow"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
@@ -7917,6 +7917,7 @@ W
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
     title: { text: "ノルムの基本性質（非退化性・斉次性・三角不等式）" },
     labels: ["matrix_norm_triangle_inequality"],
+    lean: ["Ising2D.matrix_norm_add_le", "Ising2D.matrix_norm_nonneg_and_eq_zero_iff", "Ising2D.matrix_norm_smul", "Ising2D.matrix_limit_unique", "Ising2D.nonneg_real_le_iff_sq_le", "Ising2D.real_finite_sum_cauchy_schwarz", "Ising2D.vector_norm_nonneg_and_eq_zero_iff", "Ising2D.vector_norm_smul", "Ising2D.vector_norm_add_le"],
     statement: [
       paragraph([
         ref("def_matrix_norm"),
@@ -8357,6 +8358,7 @@ R^2
     origin: { path: "_old/typst/parts/002_線型空間の一般論/002_claim_行列ノルムの劣乗法性.typ", ordinal: 3 },
     title: { text: "行列ノルムの劣乗法性" },
     labels: ["matrix_norm_submultiplicativity"],
+    lean: ["Ising2D.matrix_norm_submultiplicativity", "Ising2D.norm_finite_sum_le", "Ising2D.matrix_mul_entry_norm_sq_le"],
     statement: [
       paragraph(["行列積の成分式は ", ref("mat_mult"), "、非負実数の平方根は ", ref("definition_of_sqrt_r_positive"), " を用いる。"]),
       paragraph([
@@ -8514,6 +8516,7 @@ R^2
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
     title: { text: "行列ノルムによる数ベクトルの評価" },
     labels: ["matrix_norm_vector_bound"],
+    lean: ["Ising2D.matrix_norm_vector_bound", "Ising2D.mul_vectorAsFirstColumn_apply", "Ising2D.norm_mul_vectorAsFirstColumn", "Ising2D.norm_vectorAsFirstColumn"],
     statement: [
       paragraph(["行列と数ベクトルの積は ", ref("mat_mult"), "、零成分の絶対値は ", ref("matrix_norm_triangle_inequality"), " の証明冒頭、0 の項を落とす実数の有限和は ", ref("finite_sum_of_real_numbers_with_single_nonzero_term"), "、積のノルムの評価は ", ref("matrix_norm_submultiplicativity"), " による。"]),
       paragraph([

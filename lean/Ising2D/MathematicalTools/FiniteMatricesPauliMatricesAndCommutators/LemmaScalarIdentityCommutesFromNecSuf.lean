@@ -16,8 +16,9 @@ theorem scalar_identity_commutes_of_necSuf {n : ℕ} (c : ℂ) (A : Matrix (Fin 
     matComm (c • (1 : Matrix (Fin n) (Fin n) ℂ)) A = 0 :=
   NecSuf.smul_one_sub_comm c A
 
-/-- `TensorPow M`（`Mat(2,ℂ)^{⊗M}` の推奨表現）での系。 -/
-theorem scalar_identity_commutes_tensorPow {M : ℕ} (c : ℂ) (A : TensorPow M) :
+/-- `TensorPow M`（`Mat(2,ℂ)^{⊗M}` の推奨表現）での系。具体版は `ClaimTensorPowScalarIdentityCommutes.lean` の
+`scalar_identity_commutes_tensorPow`。 -/
+theorem scalar_identity_commutes_tensorPow_of_necSuf {M : ℕ} (c : ℂ) (A : TensorPow M) :
     (c • (1 : TensorPow M)) * A - A * (c • (1 : TensorPow M)) = 0 :=
   NecSuf.smul_one_sub_comm c A
 

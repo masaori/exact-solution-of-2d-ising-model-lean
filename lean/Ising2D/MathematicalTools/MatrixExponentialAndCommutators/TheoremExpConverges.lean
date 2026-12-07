@@ -36,6 +36,7 @@
 -/
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpSeriesConverges
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormVectorBound
 
 namespace Ising2D
 
@@ -98,11 +99,9 @@ theorem exp_converges_mulVec_of_tendsto (A S : Matrix n n 𝕂)
     Tendsto (fun N => ‖WithLp.toLp 2 (matrixExpPartialSum A N *ᵥ v - S *ᵥ v)‖) atTop (𝓝 0) := by
   have hnorm : Tendsto (fun N => ‖matrixExpPartialSum A N - S‖) atTop (𝓝 0) :=
     tendsto_iff_norm_sub_tendsto_zero.1 hS                -- Step 2 の `‖S_N − S‖ → 0`
-  -- 行列のノルムによる数ベクトルの評価（`matrix_norm_vector_bound`）。数ベクトルは 1 列の行列として Frobenius ノルムで測る
-  have hbound : ∀ B : Matrix n n 𝕂, ‖WithLp.toLp 2 (B *ᵥ v)‖ ≤ ‖B‖ * ‖WithLp.toLp 2 v‖ := fun B => by
-    rw [← Matrix.frobenius_norm_replicateCol (ι := Unit), ← Matrix.frobenius_norm_replicateCol (ι := Unit),
-      Matrix.replicateCol_mulVec]
-    exact Matrix.frobenius_norm_mul _ _
+  -- 行列のノルムによる数ベクトルの評価（`matrix_norm_vector_bound`）
+  have hbound : ∀ B : Matrix n n 𝕂, ‖WithLp.toLp 2 (B *ᵥ v)‖ ≤ ‖B‖ * ‖WithLp.toLp 2 v‖ := fun B =>
+    matrix_norm_vector_bound B v
   have hlim : Tendsto (fun N => ‖matrixExpPartialSum A N - S‖ * ‖WithLp.toLp 2 v‖) atTop (𝓝 0) := by
     simpa using hnorm.mul_const ‖WithLp.toLp 2 v‖         -- `‖v‖` は `N` によらない非負定数
   refine squeeze_zero (fun N => norm_nonneg _) (fun N => ?_) hlim

@@ -46,6 +46,7 @@ Lean の `VPlus M s2 K1 K2star` / `VPlusUnits` / `TVPlus` は、この右辺の�
 既存の定義と同じである（原文もこの章では最初から `exp((i/2)K_1H_1^{(+)})` を定義に採っている）。
 -/
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTgAndTV
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimTensorPowConjugationIsRingHom
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionV1PlusSquareRoot
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV2InZY
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
@@ -180,10 +181,6 @@ theorem V2Units_inv_val {K2 : ℝ} (hK2 : 0 < K2) :
       = (((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2))⁻¹ : ℝ) : ℂ) •
           matExp (-((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M))) := rfl
 
-@[simp]
-theorem V2Units_val {K2 : ℝ} (hK2 : 0 < K2) :
-    ((V2Units M hK2 : (TensorPow M)ˣ) : TensorPow M) = V2 M K2 := rfl
-
 /-- `V2_exponential_representation` による単元の書き換え。 -/
 theorem V2Units_eq_V2H2FormUnits {K2 : ℝ} (hK2 : 0 < K2) :
     V2Units M hK2 = V2H2FormUnits M (sinh_two_mul_pos hK2) ((Kstar K2 : ℝ) : ℂ) :=
@@ -256,38 +253,48 @@ theorem TV_V1plusHalfUnits_V2Units {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
   rw [V2Units_eq_V2H2FormUnits, TVPlus]
 
 /-- **原文 `T_V_plus_is_conjugation`**: 実際の `V_2` による三つの共役の合成は
-`V^{(+)} = (V_1^{(+)})^{1/2} V_2 (V_1^{(+)})^{1/2}` による共役である。 -/
+`V^{(+)} = (V_1^{(+)})^{1/2} V_2 (V_1^{(+)})^{1/2}` による共役である。人手の準備の 4 行（可逆性）と 8 行の鎖と 1 対 1。
+人手の準備の `T_g = T'_g`（`def_T_g` の `T_g` と `mat_conj` の `T_B` が同じ式 `(gX)g^{-1}` であること）は、Lean では
+どちらも `TConj` の定義そのもので、段を持たない。合成則の 2 か所は `Mat(2^M, ℂ)` の具体版 `Conjugation.conj_comp_tensorPow`
+（`conjugation_is_ring_homomorphism` の合成則）で、準備で可逆と分かった行列の単元の値と逆元の値を `G`・`G^{-1}` に渡す。 -/
 theorem TVPlus_eq_TConj {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
     TV (V1plusHalfUnits M K1) (V2Units M hK2) =
       TConj (VPlusOfTransferUnits M hK2 K1) := by
-  have hB := isUnit_V1plusHalf (M := M) K1
-  have hV2 := isUnit_V2 (M := M) hK2
-  have hSV2 : IsUnit (V1plusHalf M K1 * V2 M K2) :=
-    isUnit_mul_tensorPow hB hV2
-  have hSV2_eq : hSV2.unit = V1plusHalfUnits M K1 * V2Units M hK2 := by
-    apply Units.ext
-    rw [hSV2.unit_spec, Units.val_mul, V1plusHalfUnits_val, V2Units_val]
-  have hunit : IsUnit (VPlusOfTransfer M K1 K2) := isUnit_VPlus hK2 K1
-  have hunit_eq : hunit.unit = VPlusOfTransferUnits M hK2 K1 := by
-    apply Units.ext
-    rw [hunit.unit_spec, VPlusOfTransferUnits_val]
   let uB := V1plusHalfUnits M K1
   let uV2 := V2Units M hK2
+  -- 準備: `S ∈ R^×`・`V_2 ∈ R^×`・`SV_2 ∈ R^×`・`V^{(+)} ∈ R^×`
+  have hB := isUnit_V1plusHalf (M := M) K1                       -- `V1_plus_half_invertible`
+  have hV2 := isUnit_V2 (M := M) hK2                             -- `V2_invertible`
+  have hSV2 : IsUnit (V1plusHalf M K1 * V2 M K2) :=
+    isUnit_mul_tensorPow hB hV2                                  -- `def_invertible_elements_of_R` (ii)（`g_1 → S`, `g_2 → V_2`）
+  have hunit : IsUnit (VPlusOfTransfer M K1 K2) := isUnit_VPlus hK2 K1  -- `V_plus_factors_invertible`
+  have hSV2_eq : hSV2.unit = uB * uV2 := Units.ext (by rw [hSV2.unit_spec]; rfl)
+  have hunit_eq : hunit.unit = hSV2.unit * uB :=
+    Units.ext (by rw [hunit.unit_spec, Units.val_mul, hSV2.unit_spec]; rfl)
   funext X
   calc
     TV uB uV2 X = TConj uB (TConj uV2 (TConj uB X)) := rfl
+                          -- `def_T_V_plus`、準備の `T_g = T'_g` を `g → S, V_2, S` の 3 か所へ
     _ = (TConj uB ∘ TConj uV2) (TConj uB X) := rfl
-    _ = TConj (uB * uV2) (TConj uB X) := by
-      have htrans : TConj uB ∘ TConj uV2 = TConj hSV2.unit := by
-        rw [hSV2_eq]
-        exact TConj_trans uB uV2
-      rw [← hSV2_eq]
-      exact congrFun htrans _
-    _ = (TConj (uB * uV2) ∘ TConj uB) X := rfl
-    _ = TConj ((uB * uV2) * uB) X :=
-      congrFun (TConj_trans (uB * uV2) uB) X
-    _ = TConj hunit.unit X := by rw [hunit_eq]; rfl
-    _ = TConj (VPlusOfTransferUnits M hK2 K1) X := by rw [hunit_eq]
+                          -- 写像の合成の定義
+    _ = TConj hSV2.unit (TConj uB X) := by
+      rw [hSV2_eq]
+      exact Conjugation.conj_comp_tensorPow (uB : TensorPow M) ((uB⁻¹ : (TensorPow M)ˣ) : TensorPow M)
+        (uV2 : TensorPow M) ((uV2⁻¹ : (TensorPow M)ˣ) : TensorPow M)
+        uB.mul_inv uB.inv_mul uV2.mul_inv uV2.inv_mul _
+                          -- `conjugation_is_ring_homomorphism` の合成則（`n → 2^{M_col}`, `G → S`, `H → V_2`）
+    _ = (TConj hSV2.unit ∘ TConj uB) X := rfl
+                          -- 写像の合成の定義
+    _ = TConj hunit.unit X := by
+      rw [hunit_eq]
+      exact Conjugation.conj_comp_tensorPow (hSV2.unit : TensorPow M) ((hSV2.unit⁻¹ : (TensorPow M)ˣ) : TensorPow M)
+        (uB : TensorPow M) ((uB⁻¹ : (TensorPow M)ˣ) : TensorPow M)
+        hSV2.unit.mul_inv hSV2.unit.inv_mul uB.mul_inv uB.inv_mul _
+                          -- `conjugation_is_ring_homomorphism` の合成則（`n → 2^{M_col}`, `G → SV_2`, `H → S`）
+    _ = TConj (VPlusOfTransferUnits M hK2 K1) X := by
+      rw [show hunit.unit = VPlusOfTransferUnits M hK2 K1 from
+        Units.ext (by rw [hunit.unit_spec]; rfl)]
+                          -- `def_V_plus` の `V^{(+)} := (SV_2)S`、準備の `T_g = T'_g` を `g → V^{(+)}` に
 
 /-- **原文 `T_V_plus_is_conjugation` を値で書いた版**。 -/
 theorem TVPlus_apply_eq_conj {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) (x : TensorPow M) :

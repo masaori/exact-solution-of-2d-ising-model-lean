@@ -1,0 +1,94 @@
+/-
+# 行列ノルムによる数ベクトルの評価（具体版）
+
+正本: `structured-latex/content/002_linear_space_general.ts`
+（`linear_space_general_003c_claim_matrix_norm_vector_bound`、ラベル **`matrix_norm_vector_bound`**）
+
+## 人手証明との対応
+
+| 人手 | Lean |
+| --- | --- |
+| 第 1 列が `w`、第 2 列以降が `0` の行列 `W` | `vectorAsFirstColumn` |
+| `(AW)_{i1} = (Aw)_i`、`(AW)_{ij} = 0`（`j ≠ 1`） | `mul_vectorAsFirstColumn_apply` |
+| `‖AW‖ = ‖Aw‖`、`‖W‖ = ‖w‖`（`j ≠ 1` の項を落とす有限和） | `norm_mul_vectorAsFirstColumn`・`norm_vectorAsFirstColumn` |
+| 結論 `‖Aw‖ = ‖AW‖ ≤ ‖A‖‖W‖ = ‖A‖‖w‖` | `matrix_norm_vector_bound` |
+
+- 行列・ノルムの置き方は `ClaimMatrixNormTriangleInequality.lean` と同じ（`Matrix n n 𝕂`、`RCLike 𝕂`、Frobenius ノルム）。
+  数ベクトル `w ∈ K^n` の `def_matrix_norm` のノルム `√(Σ_i |w_i|²)` は、Lean では `‖WithLp.toLp 2 w‖`（`vector_norm_eq_sqrt_sum_sq`）である。
+- 人手の「第 1 列」は、添字の有限集合 `n` から一つ選んだ添字 `j₀` の列である。人手の `n ≥ 1` に当たる、添字が一つも無い場合は、
+  `Aw` の成分が無く `‖Aw‖ = 0` なので、`W` を置かずに済ませる（Lean だけの場合分け）。
+
+必要十分版は置かない。主張はこのノルムの式についての評価で、取り払える構造は無い。
+-/
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormSubmultiplicativity
+
+namespace Ising2D
+
+open Matrix
+
+variable {𝕂 : Type*} [RCLike 𝕂] {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- 人手 `matrix_norm_vector_bound` の `W`: 列 `j₀` が `w`、ほかの列が `0` の行列。 -/
+def vectorAsFirstColumn (w : n → 𝕂) (j₀ : n) : Matrix n n 𝕂 :=
+  Matrix.of fun i j => if j = j₀ then w i else 0
+
+/-- 人手の `(AW)_{i1} = (Aw)_i` と `(AW)_{ij} = 0`（`j ≠ 1`）。 -/
+theorem mul_vectorAsFirstColumn_apply (A : Matrix n n 𝕂) (w : n → 𝕂) (j₀ i j : n) :
+    (A * vectorAsFirstColumn w j₀) i j = if j = j₀ then (A *ᵥ w) i else 0 := by
+  rw [Matrix.mul_apply]                                     -- 行列の積の定義
+  by_cases hj : j = j₀
+  · simp only [vectorAsFirstColumn, Matrix.of_apply, hj, if_true]   -- `W` の第 1 列の定め方
+    rfl                                                     -- 行列と数ベクトルの積の定義
+  · simp only [vectorAsFirstColumn, Matrix.of_apply, hj, if_false, mul_zero]  -- 第 2 列以降の定め方と `a·0 = 0`
+    exact Finset.sum_const_zero                             -- `0` の有限和
+
+section Frobenius
+
+attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNormedSpace
+
+/-- 人手の `‖AW‖ = ‖Aw‖`。 -/
+theorem norm_mul_vectorAsFirstColumn (A : Matrix n n 𝕂) (w : n → 𝕂) (j₀ : n) :
+    ‖A * vectorAsFirstColumn w j₀‖ = ‖WithLp.toLp 2 (A *ᵥ w)‖ := by
+  calc ‖A * vectorAsFirstColumn w j₀‖
+      = Real.sqrt (∑ i, ∑ j, ‖(A * vectorAsFirstColumn w j₀) i j‖ ^ 2) :=
+        matrix_norm_eq_sqrt_sum_sq _                        -- ノルムの定義（`def_matrix_norm`）
+    _ = Real.sqrt (∑ i, ‖(A * vectorAsFirstColumn w j₀) i j₀‖ ^ 2) := by
+        congr 1
+        refine Finset.sum_congr rfl fun i _ => Finset.sum_eq_single j₀ (fun j _ hj => ?_) (by simp)
+        rw [mul_vectorAsFirstColumn_apply, if_neg hj, norm_zero]   -- `j ≠ j₀` の項は `|0|² = 0`
+        norm_num
+    _ = Real.sqrt (∑ i, ‖(A *ᵥ w) i‖ ^ 2) := by
+        simp only [mul_vectorAsFirstColumn_apply, if_true]  -- 第 1 列の成分の等式
+    _ = ‖WithLp.toLp 2 (A *ᵥ w)‖ := (vector_norm_eq_sqrt_sum_sq _).symm  -- ノルムの定義
+
+/-- 人手の `‖W‖ = ‖w‖`。 -/
+theorem norm_vectorAsFirstColumn (w : n → 𝕂) (j₀ : n) :
+    ‖vectorAsFirstColumn w j₀‖ = ‖WithLp.toLp 2 w‖ := by
+  calc ‖vectorAsFirstColumn w j₀‖
+      = Real.sqrt (∑ i, ∑ j, ‖vectorAsFirstColumn w j₀ i j‖ ^ 2) :=
+        matrix_norm_eq_sqrt_sum_sq _                        -- ノルムの定義（`def_matrix_norm`）
+    _ = Real.sqrt (∑ i, ‖vectorAsFirstColumn w j₀ i j₀‖ ^ 2) := by
+        congr 1
+        refine Finset.sum_congr rfl fun i _ => Finset.sum_eq_single j₀ (fun j _ hj => ?_) (by simp)
+        simp only [vectorAsFirstColumn, Matrix.of_apply, if_neg hj, norm_zero]  -- `j ≠ j₀` の項は `|0|² = 0`
+        norm_num
+    _ = Real.sqrt (∑ i, ‖w i‖ ^ 2) := by
+        simp only [vectorAsFirstColumn, Matrix.of_apply, if_true]  -- `W` の第 1 列の定め方
+    _ = ‖WithLp.toLp 2 w‖ := (vector_norm_eq_sqrt_sum_sq _).symm   -- ノルムの定義
+
+/-- **`matrix_norm_vector_bound`**（`K = ℝ` または `ℂ`、添字の有限集合 `n`）: `‖Aw‖ ≤ ‖A‖ ‖w‖`。 -/
+theorem matrix_norm_vector_bound (A : Matrix n n 𝕂) (w : n → 𝕂) :
+    ‖WithLp.toLp 2 (A *ᵥ w)‖ ≤ ‖A‖ * ‖WithLp.toLp 2 w‖ := by
+  rcases isEmpty_or_nonempty n with hn | ⟨⟨j₀⟩⟩
+  · -- 添字が一つも無いときは `‖Aw‖ = 0`
+    rw [vector_norm_eq_sqrt_sum_sq, Finset.univ_eq_empty, Finset.sum_empty, Real.sqrt_zero]
+    exact mul_nonneg (norm_nonneg _) (norm_nonneg _)
+  calc ‖WithLp.toLp 2 (A *ᵥ w)‖
+      = ‖A * vectorAsFirstColumn w j₀‖ := (norm_mul_vectorAsFirstColumn A w j₀).symm  -- 第 1 の等式
+    _ ≤ ‖A‖ * ‖vectorAsFirstColumn w j₀‖ := matrix_norm_submultiplicativity _ _
+                                                           -- `matrix_norm_submultiplicativity`
+    _ = ‖A‖ * ‖WithLp.toLp 2 w‖ := by rw [norm_vectorAsFirstColumn]  -- 第 2 の等式
+
+end Frobenius
+
+end Ising2D

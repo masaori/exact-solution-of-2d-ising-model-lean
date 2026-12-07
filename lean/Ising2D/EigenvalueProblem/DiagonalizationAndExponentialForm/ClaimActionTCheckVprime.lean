@@ -17,7 +17,7 @@
 
 | 人手証明 | 本ファイル |
 | --- | --- |
-| 準備 1〜5（`[X̌, W] = Σ_ν g_ν [P_ν, W]`） | `lie_checkX_eq_sum` |
+| 準備 1〜5（`[X̌, W] = Σ_ν g_ν [P_ν, W]`） | `lie_checkX_eq_sum`（準備 1 は `ClaimTensorPowScalarIdentityCommutes.lean` の `scalar_identity_commutes_tensorPow` と `matrix_sub_eq_zero_iff_tensorPow`） |
 | Step 1 | `lie_checkPsiDagPair_checkPsiDag`（1 段目の `commutator_via_anticommutators` は `ClaimTensorPowCommutatorViaAnticommutators.lean` の `matComm_mul_eq_matAcomm_sub_matAcomm_tensorPow`） |
 | Step 1' | `lie_checkPsiDagPair_checkPsi`（1 段目は Step 1 と同じ） |
 | Step 2 | `lie_checkX_checkPsiDag` |
@@ -63,6 +63,8 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutatorViaAnticommutators
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarIdentityCommutes
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixDifferenceZeroIffEqual
 
 namespace Ising2D
 
@@ -245,12 +247,10 @@ theorem lie_checkX_eq_sum (W : TensorPow M) :
             - W * (checkPsiDag K M (finIndexToZZ M j)
                 * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))) := by
   set U : TensorPow M := (1 / 2 : ℂ) • (1 : TensorPow M) with hU
-  -- 準備 1: `U W = W U`
-  have hUW : U * W = W * U := by
-    calc U * W = (1 / 2 : ℂ) • ((1 : TensorPow M) * W) := smul_mul_matrix_tensorPow _ _ _
-      _ = (1 / 2 : ℂ) • W := by rw [identity_matrix_mul_tensorPow]
-      _ = (1 / 2 : ℂ) • (W * (1 : TensorPow M)) := by rw [mul_identity_matrix_tensorPow]
-      _ = W * U := (mul_smul_matrix_tensorPow _ _ _).symm
+  -- 準備 1: `U W = W U`（`c → 1/2`）。`(cI)W − W(cI) = [cI, W] = O` と `matrix_difference_zero_iff_equal` の `⟹`
+  have hUW : U * W = W * U :=
+    (matrix_sub_eq_zero_iff_tensorPow (U * W) (W * U)).mp
+      (scalar_identity_commutes_tensorPow (1 / 2 : ℂ) W)   -- `def_ad_X_matrix`、`scalar_identity_commutes`（`n → 2^{M_col}`, `A → W`）
   -- `[C_ν, W] = g_ν [P_ν, W]`（`C_ν = g_ν (P_ν - U)`）
   have hterm : ∀ (c : ℂ) (P : TensorPow M),
       (c • (P - U)) * W - W * (c • (P - U)) = c • (P * W - W * P) := by
