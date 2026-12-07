@@ -195,7 +195,7 @@ theorem TConj_V1pmHalf_hatZMinus (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
       -- exp 共役の級数展開（`exp_X_Y_exp_-X`）
     _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ •
           adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1 M 1) n (hatZ M 1 μ) :=
-        matExp_conj_eq_tsum _ _
+        (matExp_conj_eq_tsum _ _).2
       -- テイラー係数の抽出 (h1.z)（`±` は `-`）
     _ = Complex.cosh (K1 : ℂ) • hatZMinus M μ
           + (Complex.I * expPhase M μ * Complex.sinh (K1 : ℂ)) • hatY M μ :=
@@ -224,7 +224,7 @@ theorem TConj_V1pmHalf_hatY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
       -- exp 共役の級数展開（`exp_X_Y_exp_-X`）
     _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ •
           adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1 M 1) n (hatY M μ) :=
-        matExp_conj_eq_tsum _ _
+        (matExp_conj_eq_tsum _ _).2
       -- テイラー係数の抽出 (h1.y)（`±` は `-`）
     _ = (-Complex.I * expPhase M (-μ) * Complex.sinh (K1 : ℂ)) • hatZMinus M μ
           + Complex.cosh (K1 : ℂ) • hatY M μ :=
@@ -278,7 +278,7 @@ theorem TConj_V2H2Form_hatZMinus (hM : M ≠ 0) {s2 : ℝ} (hs2 : 0 < s2) (K2sta
     _ = (matExp Y * hatZ M 1 μ) * matExp (-Y) :=
         one_smul_tensorPow _                               -- `1` はスカラー倍の単位元
     _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow Y n (hatZ M 1 μ) :=
-        matExp_conj_eq_tsum _ _                            -- exp 共役の級数展開（`exp_X_Y_exp_-X`）
+        (matExp_conj_eq_tsum _ _).2                            -- exp 共役の級数展開（`exp_X_Y_exp_-X`）
     _ = ((Real.cosh (2 * K2star) : ℝ) : ℂ) • hatZMinus M μ
           + (-Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • hatY M μ :=
         (extract_taylor_H2_hatZMinus hM K2star μ).2        -- テイラー係数の抽出 (h2.z−)
@@ -315,7 +315,7 @@ theorem TConj_V2H2Form_hatY (hM : M ≠ 0) {s2 : ℝ} (hs2 : 0 < s2) (K2star : �
     _ = (matExp Y * hatY M μ) * matExp (-Y) :=
         one_smul_tensorPow _                               -- `1` はスカラー倍の単位元
     _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow Y n (hatY M μ) :=
-        matExp_conj_eq_tsum _ _                            -- exp 共役の級数展開（`exp_X_Y_exp_-X`）
+        (matExp_conj_eq_tsum _ _).2                            -- exp 共役の級数展開（`exp_X_Y_exp_-X`）
     _ = (Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • hatZMinus M μ
           + ((Real.cosh (2 * K2star) : ℝ) : ℂ) • hatY M μ :=
         (extract_taylor_H2_hatY hM K2star μ).2             -- テイラー係数の抽出 (h2.y)

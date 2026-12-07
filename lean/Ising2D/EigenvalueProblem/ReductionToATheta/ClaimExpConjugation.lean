@@ -538,7 +538,24 @@ end ExpConjugation
 
 /-! ## 本文 `<exp_X_Y_exp_-X>` -/
 
+open Filter Topology
 open scoped Matrix.Norms.Frobenius
+
+/-- **原文 `exp_X_Y_exp_-X` の級数の収束**: 入れ子交換子の部分和が行列指数関数による共役へ収束することと、
+その級数が無条件収束することから得る `HasSum`。 -/
+theorem hasSum_matExp_conj (X A : TensorPow M) :
+    HasSum (fun n : ℕ => ((n ! : ℂ))⁻¹ • adPow X n A) (matExp X * A * matExp (-X)) := by
+  have hsum := (summable_adPow_series X A).hasSum
+  have htsum : Tendsto (adPartialSum X A) atTop
+      (𝓝 (∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow X n A)) := by
+    convert ((tendsto_add_atTop_iff_nat 1).2 hsum.tendsto_sum_nat) using 1
+    funext n
+    rfl
+  have hconj : Tendsto (adPartialSum X A) atTop
+      (𝓝 (matExp X * A * matExp (-X))) :=
+    tendsto_iff_norm_sub_tendsto_zero.2 (adPartialSum_tendsto X A)
+  rw [tendsto_nhds_unique htsum hconj] at hsum
+  exact hsum
 
 /-- **原文 `exp_X_Y_exp_-X` の主張の全部**（主の宣言）: `Mat(2,ℂ)^{⊗M}` において
 `exp(X)` は正則であり（逆元 `exp(-X)` を持つ単元 `Ising2D.matExpUnitsOfExpProduct X`）、級数 `Σ_m (1/m!) ad_X^m(A)` の部分和
@@ -574,22 +591,17 @@ theorem exp_X_Y_exp_neg_X (X A : TensorPow M) :
     refine tsum_congr fun n => ?_
     rw [nestedComm_eq_adPow]                                 -- `ad_binomial` の再帰の反復
 
-/-- 人手証明 `<exp_X_Y_exp_-X>` の等式の両端
-`exp(X) A exp(-X) = Σ_n (1/n!) [X,[X,…,[X,A]…]]`（`Σ` は `∑'`）。主張の 3 つの等号（`exp_X_Y_exp_neg_X`）をつないだもの。 -/
+/-- 人手証明 `<exp_X_Y_exp_-X>` の級数の収束と等式の両端
+`exp(X) A exp(-X) = Σ_n (1/n!) [X,[X,…,[X,A]…]]`（`Σ` は `∑'`）。
+第 1 成分は部分和の収束から得た級数の和、第 2 成分は主定理の三つの等号をそのままつなぐ。 -/
 theorem matExp_conj_eq_tsum (X A : TensorPow M) :
-    matExp X * A * matExp (-X) = ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow X n A := by
+    HasSum (fun n : ℕ => ((n ! : ℂ))⁻¹ • adPow X n A) (matExp X * A * matExp (-X))
+      ∧ matExp X * A * matExp (-X) = ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow X n A := by
   obtain ⟨-, -, h1, h2, h3⟩ := exp_X_Y_exp_neg_X X A
+  refine ⟨hasSum_matExp_conj X A, ?_⟩
   calc matExp X * A * matExp (-X)
       = adConj (matExpUnitsOfExpProduct X) A := h1                       -- 主張の第 1 の等号
     _ = linMapExpSum (fun Z => X * Z - Z * X) A := h2        -- 主張の第 2 の等号
     _ = ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow X n A := h3          -- 主張の第 3 の等号
-
-/-- **具体版の本体**（人手証明 `<exp_X_Y_exp_-X>`）:
-`Mat(2,ℂ)^{⊗M}` において級数 `Σ_n (1/n!) ad_X^n(A)` は収束し、その和は
-`exp(X) A exp(-X)` に等しい。 -/
-theorem hasSum_matExp_conj (X A : TensorPow M) :
-    HasSum (fun n : ℕ => ((n ! : ℂ))⁻¹ • adPow X n A) (matExp X * A * matExp (-X)) := by
-  rw [matExp_conj_eq_tsum]
-  exact (summable_adPow_series X A).hasSum
 
 end Ising2D

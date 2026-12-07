@@ -110,7 +110,7 @@ theorem TConj_V1plusHalf_checkZ (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
       -- `exp_X_Y_exp_-X`
     _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ •
           adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) n (checkZ M μ) :=
-        matExp_conj_eq_tsum _ _
+        (matExp_conj_eq_tsum _ _).2
       -- `extract_taylor_coefficient_of_check_Z_Y` (h1.z)
     _ = Complex.cosh K1 • checkZ M μ
           + (Complex.I * checkPhase M 1 μ * Complex.sinh K1) • checkY M μ :=
@@ -138,7 +138,7 @@ theorem TConj_V1plusHalf_checkY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
       -- `exp_X_Y_exp_-X`
     _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ •
           adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) n (checkY M μ) :=
-        matExp_conj_eq_tsum _ _
+        (matExp_conj_eq_tsum _ _).2
       -- `extract_taylor_coefficient_of_check_Z_Y` (h1.y)
     _ = (-Complex.I * checkPhase M (-1) μ * Complex.sinh K1) • checkZ M μ
           + Complex.cosh K1 • checkY M μ :=
@@ -184,7 +184,7 @@ theorem TConj_V2_checkZ {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
         one_smul_tensorPow _                               -- `scalar_multiple_by_one`
         -- 人手の次の行「準備の `Y = G_2`」は、Lean の `extract_taylor_H2_*` の生成子が `Y` と同じ式なので段を持たない
     _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow Y n (checkZ M μ) :=
-        matExp_conj_eq_tsum _ _                            -- `exp_X_Y_exp_-X`（`X → G_2`, `Y → Ž_μ`）
+        (matExp_conj_eq_tsum _ _).2                            -- `exp_X_Y_exp_-X`（`X → G_2`, `Y → Ž_μ`）
         -- 人手の次の行（係数 `1/n!` を `(1/n!)_ℂ` と書く）は、Lean では係数が最初から `ℂ` の `(n! : ℂ)⁻¹` なので段を持たない
     _ = ((Real.cosh (2 * Kstar K2) : ℝ) : ℂ) • checkZ M μ
           + (-Complex.I * ((Real.sinh (2 * Kstar K2) : ℝ) : ℂ)) • checkY M μ :=
@@ -227,7 +227,7 @@ theorem TConj_V2_checkY {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
         one_smul_tensorPow _                               -- `scalar_multiple_by_one`
         -- 人手の次の行「準備の `Y = G_2`」は、Lean の `extract_taylor_H2_*` の生成子が `Y` と同じ式なので段を持たない
     _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow Y n (checkY M μ) :=
-        matExp_conj_eq_tsum _ _                            -- `exp_X_Y_exp_-X`（`X → G_2`, `Y → Y̌_μ`）
+        (matExp_conj_eq_tsum _ _).2                            -- `exp_X_Y_exp_-X`（`X → G_2`, `Y → Y̌_μ`）
         -- 人手の次の行（係数 `1/n!` を `(1/n!)_ℂ` と書く）は、Lean では係数が最初から `ℂ` の `(n! : ℂ)⁻¹` なので段を持たない
     _ = (Complex.I * ((Real.sinh (2 * Kstar K2) : ℝ) : ℂ)) • checkZ M μ
           + ((Real.cosh (2 * Kstar K2) : ℝ) : ℂ) • checkY M μ :=

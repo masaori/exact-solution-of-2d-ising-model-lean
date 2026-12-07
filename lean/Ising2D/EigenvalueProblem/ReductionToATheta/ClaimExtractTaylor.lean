@@ -41,8 +41,8 @@
 
 人手の級数の和は `def_matrix_norm` の部分和の極限である。各主張は、`Φ` で移した部分和
 `Σ_{n=0}^{N}(1/n!)_ℂΦ(ad^n_G(·))` がその値の像へ収束すること（人手の「収束し」）と、Lean の級数の和 `∑'` の値の 2 つを述べる。
-`∑'` と部分和の極限を結ぶ段（`finReindex_tsum`）が使う `HasSum` は `exp_X_Y_exp_-X` の具体版
-`hasSum_matExp_conj` から取る（`∑'` を値として使うのに級数の和の存在が要るため。人手の行ではない）。
+`∑'` と部分和の極限を結ぶ段（`finReindex_tsum`）が使う `HasSum` は、
+`summable_adPow_series` のノルム評価から取る（`∑'` を値として使うのに無条件収束が要るため。人手の行ではない）。
 
 必要十分版は置かない。このファイル固有の段は ℂ の積の結合律・可換律による並べ替えと、実数の積の像（準備）だけで、
 取り払える構造が無い。部品の係数変換（`ClaimCoefficientConversionFromNecSuf.lean`）と、引く主張のノルムの評価・`ε` の鎖
@@ -240,7 +240,7 @@ theorem extract_taylor_H1Plus_checkZ (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
       = Φ.symm (Φ (∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (checkZ M μ))) :=
         (Φ.symm_apply_apply _).symm                           -- `Φ` で移して戻す
     _ = Φ.symm (evenOddSeriesSum (fun n => Φ (adPow G n (checkZ M μ)))) := by
-        rw [hΦ, finReindex_tsum (hasSum_matExp_conj G (checkZ M μ)).summable.hasSum]
+        rw [hΦ, finReindex_tsum (summable_adPow_series G (checkZ M μ)).hasSum]
                                                               -- 級数の和を部分和の極限で読む
     _ = Φ.symm (((Real.cosh K1 : ℝ) : ℂ) • Φ (checkZ M μ)
           + ((Complex.I * checkPhase M 1 μ) * ((Real.sinh K1 : ℝ) : ℂ)) • Φ (checkY M μ)) := by
@@ -275,7 +275,7 @@ theorem extract_taylor_H1Plus_checkY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
       = Φ.symm (Φ (∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (checkY M μ))) :=
         (Φ.symm_apply_apply _).symm                           -- `Φ` で移して戻す
     _ = Φ.symm (evenOddSeriesSum (fun n => Φ (adPow G n (checkY M μ)))) := by
-        rw [hΦ, finReindex_tsum (hasSum_matExp_conj G (checkY M μ)).summable.hasSum]
+        rw [hΦ, finReindex_tsum (summable_adPow_series G (checkY M μ)).hasSum]
                                                               -- 級数の和を部分和の極限で読む
     _ = Φ.symm (((Real.cosh K1 : ℝ) : ℂ) • Φ (checkY M μ)
           + ((-Complex.I * checkPhase M (-1) μ) * ((Real.sinh K1 : ℝ) : ℂ)) • Φ (checkZ M μ)) := by
@@ -311,7 +311,7 @@ theorem extract_taylor_H2_checkZ (K2star : ℝ) (μ : ℤ) :
       = Φ.symm (Φ (∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (checkZ M μ))) :=
         (Φ.symm_apply_apply _).symm                           -- `Φ` で移して戻す
     _ = Φ.symm (evenOddSeriesSum (fun n => Φ (adPow G n (checkZ M μ)))) := by
-        rw [hΦ, finReindex_tsum (hasSum_matExp_conj G (checkZ M μ)).summable.hasSum]
+        rw [hΦ, finReindex_tsum (summable_adPow_series G (checkZ M μ)).hasSum]
                                                               -- 級数の和を部分和の極限で読む
     _ = Φ.symm (((Real.cosh (2 * K2star) : ℝ) : ℂ) • Φ (checkZ M μ)
           + (-Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • Φ (checkY M μ)) := by
@@ -345,7 +345,7 @@ theorem extract_taylor_H2_checkY (K2star : ℝ) (μ : ℤ) :
       = Φ.symm (Φ (∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow G n (checkY M μ))) :=
         (Φ.symm_apply_apply _).symm                           -- `Φ` で移して戻す
     _ = Φ.symm (evenOddSeriesSum (fun n => Φ (adPow G n (checkY M μ)))) := by
-        rw [hΦ, finReindex_tsum (hasSum_matExp_conj G (checkY M μ)).summable.hasSum]
+        rw [hΦ, finReindex_tsum (summable_adPow_series G (checkY M μ)).hasSum]
                                                               -- 級数の和を部分和の極限で読む
     _ = Φ.symm (((Real.cosh (2 * K2star) : ℝ) : ℂ) • Φ (checkY M μ)
           + (Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • Φ (checkZ M μ)) := by

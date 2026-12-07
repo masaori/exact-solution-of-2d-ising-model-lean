@@ -333,7 +333,8 @@ theorem evenOddPartialSum_sub_limit_apply (A B : Matrix (Fin d) (Fin d) ℂ) (x 
         matrix_sub_apply _ _ _ _                              -- 人手 1: `def_matrix_difference`
     _ = (((evenOddAlpha x N : ℝ) : ℂ) * A p q + (c * ((evenOddBeta x N : ℝ) : ℂ)) * B p q)
           - evenOddLimit A B x c p q := by
-        rw [evenOddPartialSum_apply A B x c T hTe hTo N p q] -- 人手 2: 部分和の中間目標の成分の鎖
+        rw [evenOddPartialSum_eq A B x c T hTe hTo N, matrix_sum_apply,
+          matrix_smul_apply, matrix_smul_apply]              -- 人手 2: 部分和の中間目標（成分の鎖と「行列は成分で定まる」）
     _ = (((evenOddAlpha x N : ℝ) : ℂ) * A p q + (c * ((evenOddBeta x N : ℝ) : ℂ)) * B p q)
           - (((Real.cosh x : ℝ) : ℂ) • A + (c * ((Real.sinh x : ℝ) : ℂ)) • B) p q := by
         rw [evenOddLimit]                                     -- 人手 3: `L` の定義

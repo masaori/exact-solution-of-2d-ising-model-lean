@@ -1195,7 +1195,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.NecSuf.hasSum_exp_conj` / `exp_conj_eq_tsum` | 級数 `Σ_n (1/n!) ad_X^n(A)` の収束と和 | 同上 |
 | `Ising2D.NecSuf.exp_conj_two_dim_z` / `..._y` | `ad X` が `span{z,y}` を保つときの閉じた形 `cosh(s) z + α sinhc(s) y` | `<extract_taylor_coefficient_of_Z_Y>` の cosh/sinh の根拠 |
 | `Ising2D.adPow` | `ad_X^n(A)`（`n` 重の入れ子交換子、人手証明の再帰そのまま） | `<ad_binomial>` の再帰定義 |
-| `Ising2D.hasSum_matExp_conj` / `matExp_conj_eq_tsum` | `exp(X) A exp(-X) = Σ_n (1/n!) ad_X^n(A)`（**具体版**、`Mat(2,ℂ)^{⊗M}`） | `<exp_X_Y_exp_-X>` |
+| `Ising2D.hasSum_matExp_conj` / `matExp_conj_eq_tsum` | 級数が `exp(X) A exp(-X)` へ収束する `HasSum` と、`exp(X) A exp(-X) = Σ_n (1/n!) ad_X^n(A)`。後者の第 2 成分は主定理の三つの等号をつなぐ（**具体版**、`Mat(2,ℂ)^{⊗M}`） | `<exp_X_Y_exp_-X>` |
 | `Ising2D.exp_X_Y_exp_neg_X` | 主張の全部 `exp(X) A exp(-X) = Ad_{exp X}(A) = exp(ad_X)(A) = Σ_n (1/n!) ad_X^n(A)` と部分和の収束（単元 `matExpUnits X` の共役。**具体版**の主の宣言） | `<exp_X_Y_exp_-X>` |
 | `Ising2D.matExp_conj_two_dim_z_of_necSuf` / `..._y_of_necSuf` | 2 次元不変部分空間での閉じた形（必要十分版からの導出） | `<extract_taylor_coefficient_of_Z_Y>` |
 | `Ising2D.NecSuf.conj_smul_eq` | `(c g) a (c⁻¹ g⁻¹) = g a g⁻¹`（スカラー因子は共役で打ち消える。**必要十分版**、任意の ℂ-代数） | `<ホロノミック量子場_p142下段_1>` の「`(2s_2)^{M/2}` は共役で打ち消し合う」 |
