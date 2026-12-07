@@ -67,14 +67,12 @@ const mathematicalToolEntryIdsOutsideToolFiles = new Set([
   "critical_010_claim_sine_integral_two_sided",
   "Z_Y_anticommutation_000a_claim_pauli_matrix_products",
   "Z_Y_anticommutation_000b_claim_tensor_anticommutation_single_site",
-  "TV1_hatZ_hatY_004_claim_sinh_cosh_taylor",
   "TV1_hatZ_hatY_009_definition_invertible_elements",
   "TV1_hatZ_hatY_011_definition_T_g",
   "TV1_hatZ_hatY_015_claim_linearity_of_T",
   "transfer_matrix_005_definition_end_isomorphism",
   "transfer_matrix_005b_claim_end_is_algebra_isomorphism",
   "transfer_matrix_005c_claim_end_preserves_matrix_exponential",
-  "transfer_matrix_claim_end_acts_on_kronecker_products",
 ]);
 const nonPrerequisiteReferenceLabelsById = new Map<string, Set<string>>([
   ["calc_formulae_006_definition_of_cc", new Set(["abs_basic_properties", "matrix_exp_series_converges"])],
@@ -111,14 +109,12 @@ const forwardNavigationReviewById = new Map<string, Map<string, string>>([
 ]);
 const forwardPrerequisiteLabelsById = new Map<string, Set<string>>([
   ["exp_linear_map_003_theorem_exp_product_formula_commuting_matrices", new Set(["ad_binomial"])],
-  ["exp_conjugation_proof_003b_claim_frobenius_inner_product_axioms", new Set(["def_hermitian_positive_definite", "def_trace"])],
   ["exp_conjugation_proof_003_definition_M_n_C_convergence", new Set(["def_hermitian_positive_definite", "def_trace"])],
   // 行列の積の定義は成分が複素数であることを前提にする。複素数の定義は本文では後ろに置かれているが、
   // 依存順では先行する（提示順と依存順が食い違う箇所であり、案内ではなく前提である）。
   ["calc_formulae_003_matrix_decomposition", new Set(["definition_of_cc"])],
 ]);
 const manualGranularityReviewById = new Map<string, string>([
-  ["TV1_hatZ_hatY_004_claim_sinh_cosh_taylor", "LLMによる検証: x の実数所属と双曲線正弦・余弦の定義への参照を補ったが、二つの級数等式には証明が全くない。添字 n の所属集合が明示されず、階乗と無限和の定義も入力に無いため、主張自体の定義可能性も未完である。実指数関数の級数表示と全実数での収束、正負の引数の級数を偶数次・奇数次へ分ける有限部分和と極限の議論、和と差を2で割る計算、二等式の主張分割と各行参照が未完である。対象にラベルがなく参照数も零だが、後続のテイラー係数抽出はこの展開を四回適用しても依存未接続であり、転送行列の橋渡しは展開を別の双曲線関数の主張へ誤帰属し、偶セクターの作用はラベル欠落のため式を再掲したと記録している。零の引数を含め、ラベル・下流依存・必要な定義と証明を補った後に依存と閉包を再判定する。"],
   ["TV1_hatZ_hatY_009_definition_invertible_elements", "LLMによる検証: M>=1 の所属と、行列積・複素係数の演算への参照を補った。可逆元・逆元・可逆元全体の定義、逆元一意性と四つの性質が同居する。行列積の結合律と単位元の具体的根拠、複素数の逆元の適用、有限行列の二箇所への同時代入、各行参照と主張分割が未解決である。逆元一意性の五段の計算と積の両側逆元、M>=1 を保持し、前提補完と分割後に依存と閉包を再判定する。"],
   ["linear_space_general_004_lemma_centralizer_is_scalar", "LLMによる検証: 行列積と複素係数の演算への参照を補った。行列単位の定義と積公式・単位行列の展開を経て、可換性から係数を比較する。生成族の元数と次元から基底を結論する前提は既存の基底入力でも未証明であり、本項の2次の場合にも適用根拠が必要である。多重添字の有限和への分配・各因子への反復適用、二箇所の同時代入と係数比較の各行参照の分割が未解決である。M=1を保持し、前提補完と分割後に依存と閉包を再判定する。"],
   ["maxeig_005_claim_psd_cauchy_schwarz", "LLMによる検証: 行列積と実数包含への参照を補った。一般のn次とn×1の数ベクトルの通常転置の定義および演算法則は未提示であり、既存の2の冪次の転置だけでは適用範囲を満たさない。実行列の演算を複素成分の式へ接続する根拠、二次式への展開での分配と転置の同時適用、対称性から交叉項が等しいことの成分計算、実数の四則演算の分割と各行参照が未解決である。a>0とa=0の双方の計算とb=0への背理法は実在し、半正定値性からa>=0を得て場合を尽くす説明を補い、前提補完と分割後に依存と閉包を再判定する。"],
@@ -143,7 +139,6 @@ const manualGranularityReviewById = new Map<string, string>([
   ["exp_conjugation_proof_005_definition_ad_X_Ad_g_matrix", "LLMによる検証: 行列積の欠落参照を補った。内積定義から使うのは行列空間の表記だけであり、内積の値や性質は使わない。交換子写像・反復の再帰・正則性・共役写像の定義と逆行列一意性の証明が同居する。行列の和・差・単位行列、積の結合律と単位元の法則を具体的成分計算へ接続する根拠、各行参照が未解決であり、前提補完と分割後に依存と閉包を再判定する。"],
   ["exp_conjugation_proof_003_definition_M_n_C_convergence", "LLMによる検証: 内積の式に使う行列積の参照と後続の性質への案内を訂正した。行列空間の表記、二変数関数の定義、その関数が内積の性質を満たすという後続主張、既出ノルムとの一致への接続を分ける必要がある。共役転置とノルムの入力に残る未整備の定義と説明は解消済みとは扱わず、前提補完と分割後に依存と閉包を再判定する。"],
   ["eigenvalues_of_V_012_claim_star_is_norm_preserving", "LLMによる検証: 複素共役の和・積保存を行列共役へ誤参照していた箇所を、既存のFrobenius内積の性質の証明冒頭へ訂正し、その後へ依存順を移した。スカラーと行列列の所属、共役転置・複素共役・行列積・複素演算・絶対値の参照を補った。積と共役線型性、ノルム保存と極限保存の分割、有限和への帰納、第二式の同様計算、絶対値の成分式へ共役を代入する計算、添字の範囲、二箇所同時適用と各行参照が未解決である。前提補完と分割後に依存と閉包を再判定する。"],
-  ["exp_conjugation_proof_003b_claim_frobenius_inner_product_axioms", "LLMによる検証: 証明冒頭には複素共役の和・積保存の成分計算が実在する。成分表示と五群の性質、その前提となる複素数の補題の分割、包含写像の和・積・逆元保存と単射性の根拠への接続、非負実数の像の平方根と実数ノルムの所属を区別する説明、同時代入・複数法則の同時適用と各行参照が未解決である。零の場合を保ち、前提補完と分割後に依存と閉包を再判定する。"],
 
   ["linear_space_general_002b_definition_matrix_norm", "LLMによる検証: 実数の包含写像の参照を補った。数ベクトルと行列のノルム、列の収束と極限、無限級数の記法の定義が同居する。実数列の収束・極限法則と成分の差・有限和の前提が未整備である。極限の一意性は後続のノルムの基本性質で証明しているが、定義時点ではその証明への接続が未提示であり、級数の値の一意性への接続も含め補完と分割後に依存と閉包を再判定する。絶対値の定義とその入力に残る未完も解消済みとは扱わない。"],
   ["linear_space_general_002_claim_scalar_identity_commutes", "LLMによる検証: 任意の体という記述を複素行列へ具体化し、行列積・交換子・成分の複素演算法則の参照を補った。成分ごとの和・スカラー倍・単位行列の定義と積の法則、二箇所への同時適用の分離、各行参照が未解決であり、前提補完と分割後に依存と閉包を再判定する。"],

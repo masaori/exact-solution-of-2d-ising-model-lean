@@ -22,8 +22,8 @@
 | (3) の 2 行の鎖 `sinh x = (exp(x) − exp(−x))/2 > 0` | `real_sinh_pos_of_pos`（同じ行の calc） |
 | (3) の結び `cosh x > sinh x ∧ sinh x > 0 ⟹ cosh x > sinh x > 0` | `cosh_sinh_basic_properties_3` |
 
-人手の `cosh`・`sinh`（`def_cosh_sinh`）は Lean で定義し直していない。mathlib の `Real.cosh`・`Real.sinh` の等式
-`Real.cosh_eq`・`Real.sinh_eq` が、人手の定義の式そのものとしてその役を担う。人手が引く `real_exp_positive` は具体版
+人手の `cosh`・`sinh`（`def_cosh_sinh`）は Lean で定義し直していない。mathlib の `Real.cosh`・`Real.sinh` が人手の定義の式を
+満たすことを `real_cosh_sinh_eq`（`def_cosh_sinh` の具体版。mathlib の `Real.cosh_eq`・`Real.sinh_eq`）で述べ、定義を引く段はこれで引く。人手が引く `real_exp_positive` は具体版
 `Ising2D.real_exp_positive`、`scalar_exp_product`（`K → ℝ`）は具体版 `real_scalar_exp_product`、`scalar_exp_zero`（`K → ℝ`）は具体版 `real_scalar_exp_zero`、`real_exp_strictly_increasing` は
 具体版 `real_exp_strictly_increasing` で引く。
 
@@ -39,11 +39,17 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStr
 
 namespace Ising2D
 
+/-- **`def_cosh_sinh`**: `x ∈ ℝ` について、mathlib の `Real.cosh`・`Real.sinh` は人手の定義の式
+`cosh x = (exp(x) + exp(−x))/2`・`sinh x = (exp(x) − exp(−x))/2` を満たす（`exp` は `def_scalar_exp` の実数の exp）。 -/
+theorem real_cosh_sinh_eq (x : ℝ) :
+    Real.cosh x = (Real.exp x + Real.exp (-x)) / 2 ∧ Real.sinh x = (Real.exp x - Real.exp (-x)) / 2 :=
+  ⟨Real.cosh_eq x, Real.sinh_eq x⟩
+
 /-- **人手 `cosh_sinh_basic_properties` (1) の 1 本目の鎖**: `cosh x − sinh x = exp(−x)`。 -/
 theorem cosh_sub_sinh_eq_exp_neg (x : ℝ) : Real.cosh x - Real.sinh x = Real.exp (-x) :=
   calc Real.cosh x - Real.sinh x
       = (Real.exp x + Real.exp (-x)) / 2 - (Real.exp x - Real.exp (-x)) / 2 := by
-        rw [Real.cosh_eq, Real.sinh_eq]                 -- `cosh`・`sinh` の定義
+        rw [(real_cosh_sinh_eq x).1, (real_cosh_sinh_eq x).2]  -- `cosh`・`sinh` の定義（`def_cosh_sinh`）
     _ = ((Real.exp x + Real.exp (-x)) - (Real.exp x - Real.exp (-x))) / 2 :=
         div_sub_div_same _ _ _                          -- 分母の等しい分数の差
     _ = (2 * Real.exp (-x)) / 2 := by
@@ -56,7 +62,7 @@ theorem cosh_sub_sinh_eq_exp_neg (x : ℝ) : Real.cosh x - Real.sinh x = Real.ex
 theorem cosh_add_sinh_eq_exp (x : ℝ) : Real.cosh x + Real.sinh x = Real.exp x :=
   calc Real.cosh x + Real.sinh x
       = (Real.exp x + Real.exp (-x)) / 2 + (Real.exp x - Real.exp (-x)) / 2 := by
-        rw [Real.cosh_eq, Real.sinh_eq]                 -- `cosh`・`sinh` の定義
+        rw [(real_cosh_sinh_eq x).1, (real_cosh_sinh_eq x).2]  -- `cosh`・`sinh` の定義（`def_cosh_sinh`）
     _ = ((Real.exp x + Real.exp (-x)) + (Real.exp x - Real.exp (-x))) / 2 :=
         (add_div _ _ _).symm                            -- 分母の等しい分数の和
     _ = (2 * Real.exp x) / 2 := by
@@ -156,8 +162,8 @@ theorem real_exp_sub_exp_neg_pos {x : ℝ} (hx : x > 0) : Real.exp x - Real.exp 
 /-- **人手 `cosh_sinh_basic_properties` (3) の鎖**: `sinh x = (exp(x) − exp(−x))/2 > 0`。 -/
 theorem real_sinh_pos_of_pos {x : ℝ} (hx : x > 0) : Real.sinh x > 0 :=
   calc Real.sinh x
-      = (Real.exp x - Real.exp (-x)) / 2 := Real.sinh_eq x
-                                                        -- `sinh` の定義
+      = (Real.exp x - Real.exp (-x)) / 2 := (real_cosh_sinh_eq x).2
+                                                        -- `sinh` の定義（`def_cosh_sinh`）
     _ > 0 := div_pos (real_exp_sub_exp_neg_pos hx) two_pos   -- 正の実数を `2 > 0` で割った値は正
 
 /-- **人手 `cosh_sinh_basic_properties` (3)**: `x > 0` ならば `cosh x > sinh x > 0`。 -/

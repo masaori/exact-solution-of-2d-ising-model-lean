@@ -17,11 +17,12 @@
 
 * `tanh_pos` / `positive_coupling_tanh_lt_one`: `def_positive_coupling_tanh` の証明の下側・上側の評価。
 * `Kstar_pos`: `def_second_dual_coupling_constant` の証明の
-  `log(tanh K_2) < 0`、`-1/2 < 0`、「負の実数二つの積は正」の三行。
+  `log(tanh K_2) < 0`（`real_log_negative_below_one`）、`-1/2 < 0`、「負の実数二つの積は正」の三行。
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRealLogNegativeBelowOne
 
 namespace Ising2D
 
@@ -48,8 +49,9 @@ theorem positive_coupling_tanh_lt_one (K : ℝ) : Real.tanh K < 1 := by
 /-- **人手 `def_second_dual_coupling_constant` の正値性** `K_2^* > 0`（`K_2 > 0`）。
 `Kstar_pos hK1` は人手 `def_first_dual_coupling_constant` の `K_1^* > 0` に当たる。 -/
 theorem Kstar_pos {K2 : ℝ} (h : 0 < K2) : 0 < Kstar K2 := by
-  -- `0 < tanh K_2 < 1 ⟹ log(tanh K_2) < 0`
-  have hlog : Real.log (Real.tanh K2) < 0 := Real.log_neg (tanh_pos h) (positive_coupling_tanh_lt_one K2)
+  -- `0 < tanh K_2 < 1 ⟹ log(tanh K_2) < 0`（`real_log_negative_below_one`）
+  have hlog : Real.log (Real.tanh K2) < 0 :=
+    real_log_negative_below_one (tanh_pos h) (positive_coupling_tanh_lt_one K2)
   -- `-1/2 < 0`
   have hhalf : -(1 / 2 : ℝ) < 0 := by norm_num
   -- 負の実数二つの積は正

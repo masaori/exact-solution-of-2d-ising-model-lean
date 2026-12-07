@@ -2066,6 +2066,7 @@ K\in\mathbb{R}
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 1 },
     title: { text: "正の実数上の実対数" },
     labels: ["def_real_logarithm_positive"],
+    lean: ["Ising2D.real_exp_log_and_log_exp"],
     statement: [
       paragraph([
         ref("def_scalar_exp"),
@@ -2191,6 +2192,7 @@ v
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 1 },
     title: { text: "1 より小さい正の実数の実対数は負" },
     labels: ["real_log_negative_below_one"],
+    lean: ["Ising2D.real_log_negative_below_one"],
     statement: [
       paragraph([
         ref("def_real_logarithm_positive"),

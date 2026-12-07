@@ -32,7 +32,7 @@
 - 有限列に対する Cauchy--Schwarz の不等式（`matrix_norm_triangle_inequality` の Step 4）は mathlib の
   `Finset.sum_mul_sq_le_sq_mul_sq`、二重和の 1 重の和への並べ替え（人手の全単射 `σ`）は添字の組 `n × n` の上の和
   （`Fintype.sum_prod_type'`）である。三角不等式・スカラー倍のノルム・極限の一意性（`matrix_norm_triangle_inequality` (2)(3)(4)）は
-  `norm_sum_le`・`norm_smul`・`tendsto_nhds_unique`、`matrix_completeness` (2) は `Summable.of_norm`（完備性は成分ごとの位相の積のもの）である。
+  `norm_sum_le`・`norm_smul`・`tendsto_nhds_unique`、`matrix_completeness` (2) は具体版 `matrix_completeness` である。
 -/
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpSeriesConverges
@@ -228,9 +228,9 @@ theorem exp_converges_linear_map_series_tendsto (Φ : Matrix n n 𝕂 → Matrix
     refine summable_of_sum_range_le (c := ‖Y‖ * realExpSeriesSum c) (fun _ => norm_nonneg _) fun k => ?_
     exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (Nat.le_succ k))
       fun _ _ _ => norm_nonneg _).trans (hpart k)
-  -- `matrix_completeness` (2)（絶対収束判定）。完備性は成分ごとの位相の積のもの
+  -- `matrix_completeness` (2)（絶対収束判定）
   have hsum : Summable fun m : ℕ => ((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y :=
-    @Summable.of_norm ℕ (Matrix n n 𝕂) _ (Pi.complete fun _ : n => n → 𝕂) _ hnorm
+    ((matrix_completeness (𝕂 := 𝕂) (n := n)).2 _ hnorm).1
   exact hsum.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
 
 /-- 人手 `exp_converges` Step 8 の (2d) の前半: `T(Y + Z) = T(Y) + T(Z)`。 -/

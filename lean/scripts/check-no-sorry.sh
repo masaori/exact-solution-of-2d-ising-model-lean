@@ -572,6 +572,7 @@ targets=(
   Ising2D.matExp_conj_eq_tsum
   Ising2D.matExpUnits_conj_eq_tsum
   Ising2D.matrix_exp_conjugation
+  Ising2D.adConj
   Ising2D.matExpUnits_inv_eq_matExp_neg
   Ising2D.matExp_mul_matExp_neg
   Ising2D.matExpUnitsOfExpProduct
@@ -670,6 +671,7 @@ targets=(
   Ising2D.matrix_power_exponent_law
   Ising2D.matrix_power_exponent_law_of_necSuf
   Ising2D.real_exp_series_converges
+  Ising2D.matrix_exp_eq_tsum
   Ising2D.matrix_exp_series_converges
   Ising2D.exp_converges
   Ising2D.exp_converges_entry_of_tendsto
@@ -983,9 +985,11 @@ targets=(
   Ising2D.nat_factorial_ne_zero
   Ising2D.finset_sum_range_complex_eq_finite_sum_of_complex_numbers_from_index_zero
   Ising2D.complex_norm_mk_eq_first_component_of_phi_polar
+  Ising2D.abs_basic_properties
   Ising2D.matrix_frobenius_norm_eq_sqrt_sum_sq
   Ising2D.matrix_frobenius_norm_nonneg
   Ising2D.matrix_norm_add_le
+  Ising2D.matrix_completeness
   Ising2D.vector_norm_nonneg_and_eq_zero_iff
   Ising2D.vector_norm_smul
   Ising2D.vector_norm_add_le
@@ -1001,7 +1005,9 @@ targets=(
   Ising2D.limit_of_log_Z_in_N_row
   Ising2D.abs_log_Z_sub_log_c_le_of_necSuf
   Ising2D.limit_of_log_Z_in_N_row_of_necSuf
+  Ising2D.real_exp_log_and_log_exp
   Ising2D.real_log_strictly_increasing
+  Ising2D.real_log_negative_below_one
   Ising2D.real_log_strictly_increasing_of_necSuf
   Ising2D.real_log_of_product
   Ising2D.real_log_of_product_of_necSuf
@@ -1203,6 +1209,7 @@ targets=(
   Ising2D.norm_of_normalized_real_vector_is_one
   Ising2D.real_matrix_fixed_vector_stays_fixed_after_normalization
   Ising2D.real_bilinear_value_of_normalized_vector
+  Ising2D.real_matrix_isSymm_iff
   Ising2D.real_bilinear_value_of_symmetric_matrix_is_symmetric
   Ising2D.real_bilinear_value_of_symmetric_matrix_is_symmetric_of_necSuf
   "Ising2D.NecSuf.bilinear_value_of_symmetric_matrix_is_symmetric'"
@@ -1338,6 +1345,8 @@ targets=(
   Ising2D.inclusion_zz_to_rr_of_one
   Ising2D.inclusion_zz_to_rr_preserves_sum_of_nonnegatives
   Ising2D.finite_sum_of_constant_real_number_succ
+  Ising2D.int_pow_zero_and_succ_and_two
+  Ising2D.nat_pow_zero_and_succ_and_two
   Ising2D.power_of_two_in_integers_is_at_least_one
   Ising2D.power_of_two_in_integers_is_at_least_one_of_necSuf
   "Ising2D.NecSuf.one_le_two_pow'"
@@ -2526,6 +2535,7 @@ targets=(
   Ising2D.gamma1_gt_1_prep_absGamma2_sq_pos
   Ising2D.gamma1_gt_1_prep_absGamma2_sq_pos_of_necSuf
   Ising2D.arccosh_properties
+  Ising2D.real_arcosh_eq
   Ising2D.arccosh_log_one_eq_zero
   Ising2D.arccosh_properties_1
   Ising2D.arccosh_properties_2
@@ -3087,6 +3097,7 @@ targets=(
   Ising2D.cosh_continuous_by_derivative_formulas
   Ising2D.sinh_at_least_argument
   Ising2D.sinh_at_most_argument_times_cosh
+  Ising2D.real_cosh_sinh_eq
   Ising2D.cosh_sub_sinh_eq_exp_neg
   Ising2D.cosh_add_sinh_eq_exp
   Ising2D.cosh_sub_sinh_pos

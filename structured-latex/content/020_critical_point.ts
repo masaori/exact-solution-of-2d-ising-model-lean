@@ -2652,6 +2652,7 @@ a^{m+1} := a^m\, a`),
     kind: "definition",
     title: { text: "整数の冪" },
     labels: ["def_power_of_integer"],
+    lean: ["Ising2D.int_pow_zero_and_succ_and_two", "Ising2D.nat_pow_zero_and_succ_and_two"],
     statement: [
       paragraph([
         math(String.raw`a \in \mathbb{Z}`),

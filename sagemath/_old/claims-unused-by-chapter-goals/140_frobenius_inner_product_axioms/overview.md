@@ -5,6 +5,7 @@
 **対象ラベル**: `frobenius_inner_product_axioms` （structured-latex 側の安定識別子）
 
 - ファイル: `structured-latex/content/005_exp_conjugation_proof.ts`
+- 2026-12-07: 主張と証明は、代表の指示（Lean で最終定理に繋がらないものを参照用ノートへ移すのは承認を要しない）で本文から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の `note_exp_conjugation_proof_003b_claim_frobenius_inner_product_axioms_unused_by_chapter_goals` へ退避した。この検算は、退避したノートの証明の検算として残す。
 
 - 範囲: (0) 成分表示、(1) 共役対称性、(2) 第2変数線型・第1変数共役線型、(3) 正定値性、(4) Cauchy–Schwarz、(5) 三角不等式
 
@@ -34,4 +35,4 @@
 bash sagemath/tools/run-all-checks.sh 140
 ```
 
-実行ログは `sagemath/check/140_frobenius_inner_product_axioms/logs/` に保存してある（この表の数値はそのログから取った）。
+実行ログは `sagemath/_old/claims-unused-by-chapter-goals/140_frobenius_inner_product_axioms/logs/` に保存してある（この表の数値はそのログから取った）。

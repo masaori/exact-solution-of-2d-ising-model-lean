@@ -8645,6 +8645,7 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
     title: { tex: String.raw`\mathrm{Mat}(n,K) \text{ の完備性と絶対収束判定}` },
     labels: ["matrix_completeness"],
+    lean: ["Ising2D.matrix_completeness", "Ising2D.matrix_completeness_entry_le", "Ising2D.matrix_completeness_abs_re_le_norm", "Ising2D.matrix_completeness_abs_im_le_norm", "Ising2D.matrix_completeness_scalar", "Ising2D.matrix_completeness_tendsto_zero_of_sq", "Ising2D.matrix_completeness_cauchy", "Ising2D.matrix_completeness_series"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),

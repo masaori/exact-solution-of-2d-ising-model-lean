@@ -62,8 +62,8 @@
 * `inclusion_zz_to_rr_is_monotone_on_nonnegatives` は人手と同じく `a, b ∈ ℤ` を `0 ≤ a`・`0 ≤ b` の仮定で取り、`k := b − a` を置き、`ι(k) ≥ 0` の 2 つの場合と、`ι(b) ≥ ι(a)` の 4 行の鎖
   （`calc` は `ι(a) ≤ …` の向きに書くので下から上へ）である。`ι` は `Int.cast` で、`a`・`k` を `ℕ` の元の像に書いて
   `inclusion_zz_to_rr_of_positive_is_at_least_one`・`inclusion_zz_to_rr_preserves_sum_of_nonnegatives_intCast` を当てる段は Lean だけの段である。
-* 人手の `ℤ` の冪 `def_power_of_integer` は、`ℤ_{≥0}` の元では Lean の `ℕ` の冪で、`a^0 := 1` は `Nat.pow_zero`、`a^{m+1} := a^ma` は `Nat.pow_succ` である。
-  人手の `2_ℤ := 1_ℤ + 1_ℤ` は `ℕ` の数字の `2` が `1 + 1` であること（`rfl`）である。
+* 人手の `ℤ` の冪 `def_power_of_integer` は、その定義の二つの式と `2_ℤ := 1_ℤ + 1_ℤ` を `int_pow_zero_and_succ_and_two`（底 `a : ℤ`）の一本で述べる。
+  `ℤ_{≥0}` の元の冪は Lean の `ℕ` の冪で、その三つの式 `nat_pow_zero_and_succ_and_two` は `int_pow_zero_and_succ_and_two` を `ℕ` へ読み替えて得る。
 * `power_of_two_in_integers_is_at_least_one` は人手と同じく `M` についての帰納法で、`M = 0` の 2 行と帰納法の段の 8 行が人手の行と 1 対 1 の `calc` である。
 * `inclusion_zz_to_rr_of_power_of_two` は人手と同じく `M` についての帰納法で、`M = 0` の 3 行と帰納法の段の 10 行が人手の行と 1 対 1 の `calc` である。
   人手の `2_ℝ := 1_ℝ + 1_ℝ` は `def_real_two` の具体版 `real_two_eq_one_add_one`（Lean の `(2 : ℝ)` は数字の `2`）で読む。
@@ -409,15 +409,31 @@ theorem finite_sum_of_constant_real_number (m : ℕ) (r : ℝ) :
         = ((m + 1 : ℕ) : ℝ) * r := finite_sum_of_constant_real_number_succ m r   -- `m ≥ 1` の帰納法
       _ = ((((m + 1 : ℕ) : ℤ)) : ℝ) * r := by rw [inclusion_zz_to_rr_of_natCast] -- `ι` の `Nat.cast` の形を `Int.cast` の形へ（Lean だけの段）
 
+/-- **`def_power_of_integer`**: `a ∈ ℤ`、`m ∈ ℤ_{≥0}`（Lean の `m : ℕ`）について、mathlib の `ℤ` の冪は本文の
+`a^0 := 1_ℤ`、`a^{m+1} := a^m ·_ℤ a` の二つの式を満たし、数字の `2` は本文の `2_ℤ := 1_ℤ +_ℤ 1_ℤ` である。 -/
+theorem int_pow_zero_and_succ_and_two (a : ℤ) :
+    a ^ 0 = 1 ∧ (∀ m : ℕ, a ^ (m + 1) = a ^ m * a) ∧ (2 : ℤ) = 1 + 1 :=
+  ⟨pow_zero a, pow_succ a, rfl⟩                              -- `ℤ` の冪の定義の式と、数字の `2` の定め方
+
+/-- `def_power_of_integer` の底を `ℤ_{≥0}`（Lean の `ℕ`）に限った読み替え: `int_pow_zero_and_succ_and_two` の三つの式を、
+`ℕ → ℤ` の埋め込みが冪・積・和・`0`・`1` を保ち単射であることで `ℕ` の式へ移す（Lean だけの読み替えの段）。 -/
+theorem nat_pow_zero_and_succ_and_two (a : ℕ) :
+    a ^ 0 = 1 ∧ (∀ m : ℕ, a ^ (m + 1) = a ^ m * a) ∧ (2 : ℕ) = 1 + 1 := by
+  obtain ⟨h0, hs, h2⟩ := int_pow_zero_and_succ_and_two (a : ℤ)  -- `def_power_of_integer`（`a → ι_{ℕ→ℤ}(a)`）
+  refine ⟨?_, fun m => ?_, ?_⟩
+  · exact_mod_cast h0
+  · exact_mod_cast hs m
+  · exact_mod_cast h2
+
 /-- **人手 `power_of_two_in_integers_is_at_least_one`**: `M ∈ ℤ_{≥0}` なら `2_ℤ^M ≥ 1`。`M` についての帰納法。 -/
 theorem power_of_two_in_integers_is_at_least_one (M : ℕ) : 1 ≤ 2 ^ M := by
   induction M with
   | zero =>
-    calc 2 ^ 0 = 1 := Nat.pow_zero 2                                       -- `def_power_of_integer` の `a^0 := 1`（`a → 2_ℤ`）
+    calc 2 ^ 0 = 1 := (nat_pow_zero_and_succ_and_two 2).1                 -- `def_power_of_integer` の `a^0 := 1`（`a → 2_ℤ`）
       _ ≥ 1 := Nat.le_refl 1                                               -- `≤_ℤ` の反射律
   | succ M ih =>
-    calc 2 ^ (M + 1) = 2 ^ M * 2 := Nat.pow_succ 2 M                         -- `def_power_of_integer` の `a^{m+1} := a^ma`
-      _ = 2 ^ M * (1 + 1) := rfl                                           -- `2_ℤ := 1_ℤ + 1_ℤ`
+    calc 2 ^ (M + 1) = 2 ^ M * 2 := (nat_pow_zero_and_succ_and_two 2).2.1 M  -- `def_power_of_integer` の `a^{m+1} := a^ma`
+      _ = 2 ^ M * (1 + 1) := by rw [← (nat_pow_zero_and_succ_and_two 2).2.2]  -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ`
       _ = 2 ^ M * 1 + 2 ^ M * 1 := Nat.mul_add _ _ _                       -- `ℤ` の分配律
       _ = 2 ^ M + 2 ^ M := by rw [Nat.mul_one]                             -- `1_ℤ` は乗法の単位元を二か所へ同時に
       _ ≥ 1 + 2 ^ M := Nat.add_le_add_right ih _                           -- 帰納法の仮定 `2^M ≥ 1` の両辺に `2^M` を足す

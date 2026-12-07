@@ -5,6 +5,7 @@
 **対象ラベル**: `brianhall_exc14` （structured-latex 側の安定識別子）
 
 - ファイル: `structured-latex/content/005_exp_conjugation_proof.ts`
+- 2026-12-07: 主張と証明は、代表の指示（Lean で最終定理に繋がらないものを参照用ノートへ移すのは承認を要しない）で本文から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の `note_exp_conjugation_proof_008_theorem_exp_ad_series_unused_by_chapter_goals` へ退避した。この検算は、退避したノートの証明の検算として残す。
 
 - 範囲: e^{ad_X}(Y) の級数表示
 
@@ -24,4 +25,4 @@
 bash sagemath/tools/run-all-checks.sh 143
 ```
 
-実行ログは `sagemath/check/143_brianhall_exc14/logs/` に保存してある（この表の数値はそのログから取った）。
+実行ログは `sagemath/_old/claims-unused-by-chapter-goals/143_brianhall_exc14/logs/` に保存してある（この表の数値はそのログから取った）。

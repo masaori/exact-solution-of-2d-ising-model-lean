@@ -22,6 +22,7 @@
 | `<ad_binomial>` の第 1 の等号 `[X,[X,…,[X,Y]…]] = ad_X^m(Y)` | `Ising2D.nestedComm_eq_adPow` |
 | `<ad_binomial>` の証明の準備 `(-X)^l X = -(-X)^{l+1}` | `Ising2D.neg_pow_mul_self` |
 | `<ad_binomial>` の `ad_X^m(Y) = Σ_k C(m,k) X^k Y (-X)^{m-k}`（帰納法とパスカルの公式。パスカルの公式は `Ising2D.ad_binomial_pascal`） | `Ising2D.adPow_eq_sum_choose` |
+| `def_ad_X_matrix` (1) の `ad_X` とその反復、(2) の `Ad_g` | `Ising2D.adPow`・`Ising2D.adConj` |
 | `<matrix_exp_conjugation>` の証明の冒頭 `S_N(X) → exp(X)`（`matrix_exp_series_converges` (1)） | `Ising2D.matExpPartialSum` / `matExpPartialSum_tendsto` |
 | 同 Step 1 の `ad_X` の線型性と `exp(ad_X)(Y) = lim P_N`（`exp_converges` (2c)） | `Ising2D.matrix_exp_conjugation` の証明の前半 |
 | 同 Step 1 の `P_N` | `Ising2D.adPartialSum` |
@@ -61,17 +62,24 @@ set_option backward.isDefEq.respectTransparency false
 
 variable {M : ℕ}
 
-/-- 人手証明 `<ad_binomial>` / `<def_ad_X_matrix>` の `ad_X^n(Y)`（`n` 重の入れ子交換子）。
+/-- 人手証明 `def_ad_X_matrix` (1) の `ad_X(Y) = [X, Y] = XY - YX`（`X, Y ∈ M(n, ℂ)`）と、その反復 `ad_X^k(Y)`
+（`<ad_binomial>` の再帰。`k` 重の入れ子交換子）。`adPow X 1 Y = XY - YX` が `ad_X(Y)` である。
+`Mat(2,ℂ)^{⊗M}` では `n := Conf M` として使う。
 
-`adPow X 0 A = A`、`adPow X (n+1) A = [X, adPow X n A] = X (adPow X n A) - (adPow X n A) X`。 -/
-noncomputable def adPow (X : TensorPow M) : ℕ → TensorPow M → TensorPow M
+`adPow X 0 A = A`、`adPow X (k+1) A = [X, adPow X k A] = X (adPow X k A) - (adPow X k A) X`。 -/
+noncomputable def adPow {n : Type*} [Fintype n] (X : Matrix n n ℂ) : ℕ → Matrix n n ℂ → Matrix n n ℂ
   | 0, A => A
-  | n + 1, A => X * adPow X n A - adPow X n A * X
+  | k + 1, A => X * adPow X k A - adPow X k A * X
 
 @[simp] theorem adPow_zero (X A : TensorPow M) : adPow X 0 A = A := rfl
 
 @[simp] theorem adPow_succ (X A : TensorPow M) (n : ℕ) :
     adPow X (n + 1) A = X * adPow X n A - adPow X n A * X := rfl
+
+/-- 人手証明 `def_ad_X_matrix` (2) の `Ad_g(Y) = g Y g^{-1}`（`g, Y ∈ M(n, ℂ)`）。正則な `g` は、`gh = hg = I` を満たす
+`h = g^{-1}` と組にした単元 `(Matrix n n ℂ)ˣ` で受ける。 -/
+def adConj {n : Type*} [Fintype n] [DecidableEq n] (g : (Matrix n n ℂ)ˣ) (Y : Matrix n n ℂ) : Matrix n n ℂ :=
+  (g : Matrix n n ℂ) * Y * ((g⁻¹ : (Matrix n n ℂ)ˣ) : Matrix n n ℂ)
 
 /-! ## 本文 `<ad_binomial>`: 入れ子交換子の二項展開 -/
 
@@ -439,6 +447,7 @@ noncomputable def matExpUnitsOfExpProduct (X : TensorPow M) : (TensorPow M)ˣ wh
   val_inv := (matExp_mul_matExp_neg X).1
   inv_val := (matExp_mul_matExp_neg X).2
 
+
 /-- **`matrix_exp_conjugation`**（`K = ℂ`、`n = 2^M`）:
 (1)(2) 部分和 `P_N = Σ_{m=0}^{N} (1/m!) ad_X^m(Y)` は `exp(X) Y exp(-X)` に収束し、`exp(X) Y exp(-X) = exp(ad_X)(Y)`。
 (3) `exp(X) exp(-X) = I = exp(-X) exp(X)` で、`exp(X)` は正則で `exp(X)^{-1} = exp(-X)`（単元 `matExpUnitsOfExpProduct X`）、
@@ -448,9 +457,7 @@ theorem matrix_exp_conjugation (X Y : TensorPow M) :
     Tendsto (adPartialSum X Y) atTop (𝓝 (matExp X * Y * matExp (-X))) ∧
       matExp X * Y * matExp (-X) = linMapExpSum (fun Z => X * Z - Z * X) Y ∧
       (matExp X * matExp (-X) = 1 ∧ matExp (-X) * matExp X = 1) ∧
-      ((matExpUnitsOfExpProduct X : (TensorPow M)ˣ) : TensorPow M) * Y *
-          (((matExpUnitsOfExpProduct X)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
-        = linMapExpSum (fun Z => X * Z - Z * X) Y := by
+      adConj (matExpUnitsOfExpProduct X) Y = linMapExpSum (fun Z => X * Z - Z * X) Y := by
   have h6 := adPartialSum_tendsto X Y                        -- Step 6
   -- Step 1: `ad_X` は和と定数倍を保つ
   have hadd : ∀ Z W : TensorPow M,
@@ -471,9 +478,10 @@ theorem matrix_exp_conjugation (X Y : TensorPow M) :
   refine ⟨tendsto_iff_norm_sub_tendsto_zero.2 h6, h2, matExp_mul_matExp_neg X, ?_⟩
   -- Step 7: `Ad_{exp(X)}(Y) = exp(X) Y exp(X)^{-1}`（`Ad` の定義）`= exp(X) Y exp(-X)`（`exp(X)^{-1} = exp(-X)`）
   -- `= exp(ad_X)(Y)`（(2)）
-  calc ((matExpUnitsOfExpProduct X : (TensorPow M)ˣ) : TensorPow M) * Y *
-          (((matExpUnitsOfExpProduct X)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
-      = matExp X * Y * matExp (-X) := rfl
+  calc adConj (matExpUnitsOfExpProduct X) Y
+      = ((matExpUnitsOfExpProduct X : (TensorPow M)ˣ) : TensorPow M) * Y *
+          (((matExpUnitsOfExpProduct X)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := rfl   -- `def_ad_X_matrix` (2)
+    _ = matExp X * Y * matExp (-X) := rfl
     _ = linMapExpSum (fun Z => X * Z - Z * X) Y := h2
 
 /-- `Ising2D.matExpUnits X` は Step 7 の単元 `matExpUnitsOfExpProduct X` に等しい（値がどちらも `exp(X)`）。 -/

@@ -13,6 +13,7 @@
 | Step 2 の項の等式 `‖(1/m!)A^m‖ = (1/m!)‖A^m‖`（`matrix_norm_triangle_inequality` (2)） | `norm_matrix_exp_term` |
 | Step 2 の 6 行の鎖 `∑_{m=0}^{N}‖(1/m!)A^m‖ ≤ ⋯ ≤ M_A` | `sum_norm_matrix_exp_term_le` の 6 段 |
 | Step 2 の「非負項の部分和は単調で上に有界なので収束する」 | `summable_norm_matrix_exp_term` |
+| `def_exp` (1) の `exp(A) := Σ_{m=0}^{∞} (1/m!)A^m` | `matrix_exp_eq_tsum` |
 | Step 3 (1)（`matrix_completeness` (2) の絶対収束判定）と `def_exp` (1) の `exp(A)` | `matrix_exp_series_converges` の (1) |
 | Step 4 (2) の有限和と無限和の評価 | `matrix_exp_series_converges` の (2) |
 
@@ -24,10 +25,9 @@
 - ノルムは `def_matrix_norm` の行列のノルムで、Lean の Frobenius ノルム（局所インスタンス `Matrix.frobeniusNormedAddCommGroup`）。
   収束は `def_matrix_norm` の収束で、Lean の `Tendsto … atTop (𝓝 …)` の行列の位相は Frobenius ノルムの与える位相と定義として同じ
   （`tensorPow_sequence_tendsto_iff`）。劣乗法性 `matrix_norm_submultiplicativity` は `Matrix.frobenius_norm_mul`、
-  `matrix_norm_triangle_inequality` (2)(3) は `norm_smul`・`norm_sum_le`、`matrix_completeness` (2) は `Summable.of_norm` と
-  `norm_tsum_le_tsum_norm` である（`Mat(n, K)` の完備性は成分ごとの位相の積の完備性で、有限次元の一般論を使わない）。
+  `matrix_norm_triangle_inequality` (2)(3) は `norm_smul`・`norm_sum_le`、`matrix_completeness` (2) は具体版 `matrix_completeness` である。
 - 人手の (1) は「極限が存在する」で、`def_exp` (1) はその極限を `exp(A)` と定める。Lean の `exp(A)` は mathlib の
-  `NormedSpace.exp A`（級数 `∑' (m!)⁻¹A^m` の和。`NormedSpace.exp_eq_tsum`。`TensorPow M` の `matExp A` はこれの名前）なので、
+  `NormedSpace.exp A`（級数 `∑' (m!)⁻¹A^m` の和。`def_exp` の具体版 `matrix_exp_eq_tsum`。`TensorPow M` の `matExp A` はこれの名前）なので、
   (1) を「`S_N(A) → exp(A)`」の形で述べる。
   人手の `lim` と Lean の和が同じ行列であることは、Step 3 の絶対収束から得る和 `∑'` が部分和の極限であること（`HasSum.tendsto_sum_nat`）で示す。
 - `M_A := ‖I‖ + E(‖A‖)` の `E` は `real_exp_series_converges` の `realExpSeriesSum`、`E_N` は `realExpPartialSum`。
@@ -38,6 +38,7 @@
 import Ising2D.Representation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpSeriesConverges
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixCompleteness
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
@@ -47,6 +48,13 @@ namespace Ising2D
 open Filter Topology
 
 variable {𝕂 : Type*} [RCLike 𝕂] {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- **`def_exp`** (1)（`K = ℝ` または `ℂ`、添字の有限集合 `n`）: mathlib の `NormedSpace.exp A` は、本文の定義の式
+`exp(A) := Σ_{m=0}^{∞} (1/m!)A^m`（`A^0 := I`、`A^{m+1} := A^mA`）の級数の和 `∑' (m!)⁻¹A^m` である。
+この和が部分和 `S_N(A)` の極限であることは `matrix_exp_series_converges` (1) である。 -/
+theorem matrix_exp_eq_tsum (A : Matrix n n 𝕂) :
+    NormedSpace.exp A = ∑' m : ℕ, ((Nat.factorial m : 𝕂))⁻¹ • A ^ m :=
+  congrFun (NormedSpace.exp_eq_tsum 𝕂) A                  -- mathlib の `NormedSpace.exp` の定義を開く
 
 /-- 人手 `matrix_exp_series_converges` の部分和 `S_N(A) := ∑_{m=0}^{N} (1/m!)A^m`（`A^0 := I`）。 -/
 noncomputable def matrixExpPartialSum (A : Matrix n n 𝕂) (N : ℕ) : Matrix n n 𝕂 :=
@@ -116,13 +124,11 @@ theorem matrix_exp_series_converges (A : Matrix n n 𝕂) :
       (∀ N, ‖matrixExpPartialSum A N‖ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖) ∧
       ‖NormedSpace.exp A‖ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ := by
   have hnorm := summable_norm_matrix_exp_term A             -- Step 2
-  -- `Mat(n, K)` の完備性は成分ごとの位相の積の完備性で取る（Frobenius ノルムの一様構造は積の一様構造と定義として同じ）。
-  -- インスタンスの探索に任せると有限次元の一般論（`FiniteDimensional.complete`）を経るので、明示する。
   -- Step 3: `matrix_completeness` (2)（絶対収束判定）
-  have hsum : Summable fun m : ℕ => ((Nat.factorial m : 𝕂))⁻¹ • A ^ m :=
-    @Summable.of_norm ℕ (Matrix n n 𝕂) _ (Pi.complete fun _ : n => n → 𝕂) _ hnorm
+  have hcompl := (matrix_completeness (𝕂 := 𝕂) (n := n)).2 _ hnorm
+  have hsum : Summable fun m : ℕ => ((Nat.factorial m : 𝕂))⁻¹ • A ^ m := hcompl.1
   have hexp : NormedSpace.exp A = ∑' m : ℕ, ((Nat.factorial m : 𝕂))⁻¹ • A ^ m := by
-    rw [NormedSpace.exp_eq_tsum 𝕂]                          -- `def_exp` (1)
+    rw [matrix_exp_eq_tsum]                                 -- `def_exp` (1)
   refine ⟨?_, fun N => ?_, ?_⟩
   · -- (1): 和 `∑'` は部分和の極限
     rw [hexp]
@@ -134,7 +140,7 @@ theorem matrix_exp_series_converges (A : Matrix n n 𝕂) :
   · -- Step 4 の無限和: `matrix_completeness` (2) の後半と Step 2 の評価
     calc ‖NormedSpace.exp A‖
         = ‖∑' m : ℕ, ((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := by rw [hexp]
-      _ ≤ ∑' m : ℕ, ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := norm_tsum_le_tsum_norm hnorm
+      _ ≤ ∑' m : ℕ, ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := hcompl.2.2   -- `matrix_completeness` (2) の後半
       _ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ :=
           Real.tsum_le_of_sum_range_le (fun _ => norm_nonneg _) fun k =>
             (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (Nat.le_succ k))

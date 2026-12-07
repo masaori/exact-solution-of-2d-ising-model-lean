@@ -19,6 +19,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 1 },
     title: { text: "逆双曲線余弦" },
     labels: ["def_arccosh"],
+    lean: ["Ising2D.real_arcosh_eq"],
     statement: [
       paragraph([
         math(String.raw`y \in \mathbb{R}`),

@@ -300,7 +300,7 @@ export default defineNotes([
         "、",
         math(String.raw`\exp(\mathrm{ad}_X)(Y)`),
         " は ",
-        ref("brianhall_exc14"),
+        "〔brianhall_exc14〕",
         " の級数 ",
         math(String.raw`\sum_{m=0}^{\infty}\frac{1}{m!}\mathrm{ad}_X^{m}(Y)`),
         " である。",

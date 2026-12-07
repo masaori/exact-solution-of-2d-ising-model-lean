@@ -5,6 +5,7 @@
 **対象ラベル**: `end_acts_on_kronecker_products` （structured-latex 側の安定識別子）
 
 - ファイル: `structured-latex/content/004_transfer_matrix.ts`（ブロック `transfer_matrix_claim_end_acts_on_kronecker_products`）
+- 2026-12-07: 主張と証明は、代表の指示（Lean で最終定理に繋がらないものを参照用ノートへ移すのは承認を要しない）で本文から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の `note_transfer_matrix_claim_end_acts_on_kronecker_products_unused_by_chapter_goals` へ退避した。この検算は、退避したノートの証明の検算として残す。
 - 範囲: クロネッカー積で作る行列がクロネッカー積で作る数ベクトルへ作用する等式
 
 ## チェック一覧
@@ -20,5 +21,5 @@
 ## 実行方法
 
 ```bash
-sage sagemath/check/end_acts_on_kronecker_products/check_tensor_action.sage
+sage sagemath/_old/claims-unused-by-chapter-goals/end_acts_on_kronecker_products/check_tensor_action.sage
 ```

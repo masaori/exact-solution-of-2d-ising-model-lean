@@ -13,29 +13,6 @@ export default defineBlocks([
     labels: [],
   },
   {
-    id: "TV1_hatZ_hatY_004_claim_sinh_cosh_taylor",
-    kind: "claim",
-    origin: {
-      path: "_old/typst/parts/008_T_V1_hatZとhatZ_hatYの関係/003_claim_sinh_coshのテイラー展開.typ",
-      ordinal: 4,
-    },
-    title: { tex: String.raw`\sinh, \cosh \text{ のテイラー展開}` },
-    labels: ["sinh_cosh_taylor_series"],
-    statement: [
-      paragraph([
-        math(String.raw`x \in \mathbb{R}`),
-        " とする。双曲線正弦と双曲線余弦は ",
-        ref("def_cosh_sinh"),
-        " の定義による。",
-      ]),
-      displayMath(
-        String.raw`\sinh x = \sum_{\substack{n \geq 1 \\ n \text{ 奇数}}} \frac{x^n}{n!}, \qquad
-\cosh x = \sum_{\substack{n \geq 0 \\ n \text{ 偶数}}} \frac{x^n}{n!}`,
-      ),
-    ],
-    conversion: { status: "converted" },
-  },
-  {
     id: "TV1_hatZ_hatY_009_definition_invertible_elements",
     kind: "definition",
     origin: {

@@ -13,8 +13,8 @@
 | `log v < log u` の場合: `v = exp(log v) < exp(log u) = u`。`u < v` と両立しない（非対称性） | 3 段の `calc` と `lt_asymm` |
 | `log v = log u` の場合: `v = exp(log v) = exp(log u) = u`。`u < v` と両立しない（非反射性） | 3 段の `calc` と `lt_irrefl` |
 
-人手の `log` は `def_real_logarithm_positive`（`exp : ℝ → ℝ_{>0}` の逆写像）で、Lean はこれを mathlib の `Real.log` で表す
-（`def_real_logarithm_positive` の Lean の具体版は無い）。その定義の `exp(log y) = y`（`y > 0`）は mathlib の `Real.exp_log`、
+人手の `log` は `def_real_logarithm_positive`（`exp : ℝ → ℝ_{>0}` の逆写像）で、Lean はこれを mathlib の `Real.log` で表す。
+その定義の `exp(log y) = y`（`y > 0`）は `def_real_logarithm_positive` の具体版 `real_exp_log_and_log_exp` の一つ目の成分、
 人手が引く `real_exp_strictly_increasing` は具体版 `real_exp_strictly_increasing` で引く。
 
 必要十分版は `Ising2D/NecSuf/InverseOfAdditiveToMultiplicativeMap.lean` の `NecSuf.inv_strictMono`、
@@ -22,6 +22,7 @@
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionRealLogarithmPositive
 
 namespace Ising2D
 
@@ -33,21 +34,21 @@ theorem real_log_strictly_increasing {u v : ℝ} (hu : 0 < u) (hv : 0 < v) (huv 
                                         -- ℝ の順序の三分律: `log v < log u` または `log v = log u`
   · -- `log v < log u` の場合
     have hvu : v < u :=
-      calc v = Real.exp (Real.log v) := (Real.exp_log hv).symm
+      calc v = Real.exp (Real.log v) := (real_exp_log_and_log_exp.1 v hv).symm
                                         -- `def_real_logarithm_positive` の `exp(log y) = y`
         _ < Real.exp (Real.log u) := real_exp_strictly_increasing _ _ h
                                         -- `log v < log u` と `real_exp_strictly_increasing`
-        _ = u := Real.exp_log hu
+        _ = u := real_exp_log_and_log_exp.1 u hu
                                         -- `def_real_logarithm_positive` の `exp(log y) = y`
     exact lt_asymm huv hvu
                                         -- `u < v` と両立しない（ℝ の順序の非対称性）
   · -- `log v = log u` の場合
     have hvu : v = u :=
-      calc v = Real.exp (Real.log v) := (Real.exp_log hv).symm
+      calc v = Real.exp (Real.log v) := (real_exp_log_and_log_exp.1 v hv).symm
                                         -- `def_real_logarithm_positive` の `exp(log y) = y`
         _ = Real.exp (Real.log u) := by rw [h]
                                         -- `log v = log u`
-        _ = u := Real.exp_log hu
+        _ = u := real_exp_log_and_log_exp.1 u hu
                                         -- `def_real_logarithm_positive` の `exp(log y) = y`
     exact lt_irrefl u (hvu ▸ huv)
                                         -- `u < v` と両立しない（ℝ の順序の非反射性）

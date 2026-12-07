@@ -10,7 +10,7 @@
 | --- | --- |
 | `z = (x, y)`（`definition_of_cc`） | `x := z.re`・`y := z.im`（`z = ⟨z.re, z.im⟩` は構造体の等式） |
 | 1 行目: `def_complex_conjugate` | `calc` の 1 段目（`complex_star_mk`） |
-| 2 行目: `abs_basic_properties` (1) の `|(x, y)| = √(x²+y²)` | 2 段目（mathlib の `Complex.norm_eq_sqrt_sq_add_sq`。`abs_basic_properties` には具体版の宣言が無い） |
+| 2 行目: `abs_basic_properties` (1) の `|(x, y)| = √(x²+y²)` | 2 段目（具体版 `abs_basic_properties` の (1)） |
 | 3 行目: `ℝ` で `(-y)² = y²` | 3 段目（`neg_sq`） |
 | 4 行目: `abs_basic_properties` (1) を右辺から左辺へ | 4 段目 |
 
@@ -20,6 +20,7 @@
 -/
 import Mathlib.Analysis.Complex.Basic
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexConjugate
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
 
 namespace Ising2D
 
@@ -28,8 +29,8 @@ theorem abs_of_complex_conjugate (z : ℂ) : ‖star z‖ = ‖z‖ :=
   calc ‖star z‖
       = ‖(⟨z.re, -z.im⟩ : ℂ)‖ := congrArg _ (complex_star_mk z.re z.im)     -- `def_complex_conjugate`
     _ = Real.sqrt (z.re ^ 2 + (-z.im) ^ 2) :=
-          Complex.norm_eq_sqrt_sq_add_sq ⟨z.re, -z.im⟩                      -- `abs_basic_properties` (1)
+          abs_basic_properties.1 z.re (-z.im)                              -- `abs_basic_properties` (1)
     _ = Real.sqrt (z.re ^ 2 + z.im ^ 2) := by rw [neg_sq]                   -- `ℝ` で `(-y)² = y²`
-    _ = ‖z‖ := (Complex.norm_eq_sqrt_sq_add_sq z).symm                      -- `abs_basic_properties` (1)
+    _ = ‖z‖ := (abs_basic_properties.1 z.re z.im).symm                      -- `abs_basic_properties` (1)
 
 end Ising2D

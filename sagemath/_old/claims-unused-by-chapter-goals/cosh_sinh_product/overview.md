@@ -6,6 +6,7 @@
 
 - ファイル: `structured-latex/content/003_exp_linear_map.ts`
 - ブロック: `calc_formulae_000_cosh_sinh_product`（cosh・sinh の掛け算。`cosh(a)sinh(b) = (sinh(a+b) - sinh(a-b))/2`、`cosh(a)cosh(b) = (cosh(a+b) + cosh(a-b))/2`）
+- 2026-12-07: 主張と証明は、代表の指示（Lean で最終定理に繋がらないものを参照用ノートへ移すのは承認を要しない）で本文から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の `note_calc_formulae_000_cosh_sinh_product_unused_by_chapter_goals` へ退避した。この検算は、退避したノートの証明の検算として残す。
 - 範囲: 二つの等式の鎖の九行ずつと、主張そのもの
 
 ## 証明の行との対応
