@@ -394,14 +394,6 @@ theorem onsager_exact_solution_unconditional (P : IsingParam) :
           atTop
           (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
             + 1 / (4 * Real.pi) * ∫ θ in (0 : ℝ)..(2 * Real.pi), gammaFn P θ)) :=
-  -- 主張の「`partition_function_via_transfer_matrix` と同じ設定のもと」: その設定で `(Z(K_1,K_2))_ℂ = tr((V_1V_2)^{N_row})`
-  have _hset : ∀ m Nrow : ℕ, 1 ≤ Nrow →
-      ((partitionFunction Nrow m P.K1 P.K2 : ℝ) : ℂ) = ((V1 m P.K1 * V2 m P.K2) ^ Nrow).trace :=
-    fun _ _ hN => partition_function_via_transfer_matrix P.K1_pos P.K2_pos hN
-  -- 主張の「`c_+(M_col) = Λ^{(1/2)}_{M_col}` は `c_plus_equals_Lambda_half_integer` で証明された」
-  have _hcplus : ∀ m : ℕ, 2 ≤ m →
-      evenSectorRayleighSup (physicalSymTransferR m P.K1 P.K2) (epsilonR m) = LambdaM P (1 / 2) m :=
-    fun _ hm => c_plus_eq_LambdaM_half_physical P hm
   ⟨fun _ hm => onsager_limit_in_N_row_physical P.K1_pos P.K2_pos hm,
     onsager_limit_in_M P (cM := fun m => rayleighSup (physicalSymTransferR m P.K1 P.K2))
       (fun _ hm => rayleighSup_sandwich_LambdaM_physical P hm)⟩

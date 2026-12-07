@@ -33,7 +33,6 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhZero
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhOfArcsinh
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.DefinitionKappaAndCritical
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
 namespace Ising2D
@@ -53,10 +52,6 @@ noncomputable def gammaK (θ κ : ℝ) : ℝ := 2 * Real.arsinh (Real.sqrt (Sfun
 `S(θ,κ) := sinh²(κ/2) + sin²(θ/2)` を書き下した式。 -/
 theorem gammaK_def (θ κ : ℝ) :
     gammaK θ κ = 2 * Real.arsinh (Real.sqrt (Real.sinh (κ / 2) ^ 2 + Real.sin (θ / 2) ^ 2)) :=
-  -- 主張の冒頭「`isotropic_gamma_in_kappa` の等方な場合について」: 等方な場合の `γ(θ)` は、`κ = κ(K)` でこの式の右辺である
-  have _hiso : ∀ (K : ℝ) (hK : 0 < K) (θ' : ℝ), gammaFn (isoParam K hK) θ'
-      = 2 * Real.arsinh (Real.sqrt (Real.sinh (kappaK K / 2) ^ 2 + Real.sin (θ' / 2) ^ 2)) :=
-    gammaFn_isoParam
   rfl
 
 /-- `∂γ/∂κ`（原文 (2) の第 1 式 `sinh κ / sinh γ`）。 -/
