@@ -19,16 +19,15 @@
 | 構造 | 場所 | 受け取る内容（すべて原文の主張そのまま） | 出典の章 |
 | --- | --- | --- | --- |
 | `Ising2D.CheckFermi` | `EigenvalueProblem/EigenvectorOfMaxEigenvalue/CheckFermiInput.lean` | `ψ̌` の正準反交換関係（`anticommutator_of_check_psi`）、`(ψ̌_μ^†)^* = ψ̌_{M+1-μ}`（`check_number_operator_is_hermitian` (3)） | 016 |
-| `Ising2D.VPlusData` | `EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimTraceEpsilonVPlusViaCheckEigenvalues.lean` | `V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`、`Λ̌_ε = C·exp(∑_{μ∈𝓜̌} γ(θ̃_μ)h(ε(μ)))`（Lean の `checkLambda` は値の等しい `(μ ∈ T なら 1、そうでなければ 0) − 1/2` の形）、`C > 0`、`γ(θ̃_μ) > 0`（`eigenvalues_of_V_plus`, `gamma_theta_tilde_mu_positive`） | 015・017 |
-| `Ising2D.EvenSectorBridge` | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremCPlusEqualsLambda.lean` | 章 011 の実行列 `W` と章 017 の複素行列 `V^{(+)}` の橋渡し（`W P^{(+)} = V^{(+)} P^{(+)}`、`V^{(+)}` が実行列であること） | 011・017 |
+| `Ising2D.VPlusData` | `EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimTraceEpsilonVPlusViaCheckEigenvalues.lean` | `V^{(+)}`・`C = (2 sinh 2K_2)^{M/2}`・`γ_μ = γ(θ̃_μ)` の値と、`eigenvalues_of_V_plus` の具体版を `CheckFermi` の `Q̌_ε` へ運ぶ組（章 017 の `ψ̌` の組、二つの `Q̌_ε` の一致、`V^{(+)} = cV̌'`）。`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`（`VPlusData.V_mul_Qproj`）と `Λ̌_ε ≤ Λ̌_{(1,…,1)}`（`VPlusData.checkLambda_le_lamMax`）は `eigenvalues_of_V_plus` (1)・(2) の具体版から出す（Lean の `checkLambda` は `Λ̌_ε` と値の等しい `(μ ∈ T なら 1、そうでなければ 0) − 1/2` の形） | 016・017 |
 
 **`ε` が `Ž, Y̌` と反可換であること（`epsilon_anticommutes_with_check_Z_Y` (1)(2)）は
 仮定していない。** 章 004・010・013 の形式化済みの定理から**無条件に**従う。
 
 演算の土台は、章 018 の主鎖では**複素行列 `TensorPow M = Matrix (Conf M) (Conf M) ℂ`**、
 章 011 と接続する部分では**実行列 `Matrix (Conf M) (Conf M) ℝ`** である。
-両者の橋渡しは `Ising2D.cvec`（実ベクトルの複素化）と `Ising2D.EvenSectorBridge.reVec`
-（複素ベクトルの実部）で行い、章 011 の `epsilon_eq_ofReal_epsilonR`（`ε` は実行列 `epsilonR` の成分の埋め込み）と
+両者の橋渡しは `Ising2D.cvec`（実ベクトルの複素化）と `Ising2D.exists_cvec_eq_of_star_eq_self`
+（共役で変わらない複素ベクトルは実ベクトルの複素化）で行い、章 011 の `epsilon_eq_ofReal_epsilonR`（`ε` は実行列 `epsilonR` の成分の埋め込み）と
 同じ性質のものである。
 
 **実数解析（極限・積分・連続性）へ移行するのは、章 012 の
@@ -44,9 +43,9 @@
 | --- | --- | --- |
 | `Ising2D.CheckFermi` | 章 016 から受け取る入力（`ψ̌_μ^†`, `ψ̌_{M+1-μ}` と CAR） | `def_check_fermi` / `anticommutator_of_check_psi` |
 | `Ising2D.CheckFermi.nOp` | `ň_μ = ψ̌_μ^† ψ̌_{M+1-μ}` | `def_check_number_operator` |
-| `CheckFermi.cre_sq` / `ann_sq` / `ann_mul_cre` / `acomm_cre_ann_self` | `(ψ̌^†)² = 0`, `ψ̌² = 0`, `ψ̌ψ̌^† = I − ň` | `anticommutator_of_check_psi` |
-| `CheckFermi.nOp_mul_self` | `ň_μ² = ň_μ`（射影） | `def_check_number_operator` |
-| `CheckFermi.commute_cre_nOp` / `commute_ann_nOp` / `commute_nOp_nOp` | `ň` どうし・`ň` と `ψ̌` の可換性（異なる添字） | 同上 |
+| `CheckFermi.toSetup` / `idx` / `toSetup_cre` / `toSetup_ann` / `toSetup_nOp` | `CheckFermi` から章 017 の `CheckFermiSetup` を作り、添字 `j : Fin M` を `finIndexToZZ M j ∈ 𝓜̌` へ送る（運ぶ段。人手の証明の行ではない） | `def_check_number_operator` |
+| `CheckFermi.cre_sq` / `ann_mul_cre` / `nOp_sq` | `(ψ̌^†)² = 0`, `ψ̌_{M+1−μ}ψ̌_μ^† = I − ň_μ`, `ň_μ² = ň_μ`（章 017 の `CheckFermiSetup` の同名の主張を `toSetup` で運ぶ） | `check_number_operator_idempotent` |
+| `CheckFermi.commute_cre_nOp` / `commute_ann_nOp` / `nOp_mul_nOp_of_ne` / `commute_nOp_nOp` | `ň` どうし・`ň` と `ψ̌` の可換性（異なる添字。章 017 の `CheckFermiSetup` の同名の主張を `toSetup` で運ぶ） | `check_number_operators_commute` |
 | `Ising2D.CheckFermi.Qproj` / `coefFactor_of_mem` / `coefFactor_of_notMem` / `Qproj_succ` | `Q̌_ε := ∏_{μ=1}^{M_col}(ε_μň_μ + (1−ε_μ)(I−ň_μ))`（本文の係数の形）と、証明の冒頭の 10 行の二つの鎖で `∏R_μ^{(ε_μ)}` へ移すこと（`M = 0` は `I`） | `check_joint_eigenspace_decomposition` |
 | `CheckFermi.nOp_mul_nOp_of_sq` / `nOp_mul_one_sub_nOp` / `one_sub_nOp_mul_nOp` / `one_sub_nOp_mul_self` / `rFactor_*_step0` / `rFactor_comm_of_ne` / `rFactor_mul_self` / `defFactor_comm_of_ne` | Step 0（本文の鎖と同じ行の `calc`） | 同上 |
 | `CheckFermi.Qproj_mul_Qproj`（(1) の両側をまとめた主張） / `Qproj_sq` / `Qproj_mul_self_step1` / `Qproj_mul_Qproj_of_ne_step1` | Step 1（`moving_one_factor_of_finite_product_to_the_end` の `Mat(2^M,ℂ)` の具体版を引く 10 行。`M = 0, 1` は本文の範囲外の場合分け） | 同上 |
@@ -87,7 +86,6 @@
 | --- | --- | --- |
 | `CheckFermi.Qproj_eq` / `finrank_range_Qproj` / `exists_Qproj_spanning_vector` | `im Q̌_ε` が 1 次元で、`im Q̌_ε = ℂq`・`q = Q̌_ε x` なる `q ≠ 0`・`x` がとれる | (1) の冒頭（1 次元性はここだけで使う） |
 | `CheckFermi.Qproj_mulVec_generator` | `Q̌_ε q = q`（人手の 4 行） | (1) |
-| `CheckFermi.exists_Qproj_generator` | 下流（`TheoremCPlusEqualsLambda.lean`）が使う形の `q` | (1) の帰結 |
 | `CheckFermi.Qproj_mulVec_epsilon_mulVec_generator` | `Q̌_ε(εq) = εq`（人手の 4 行） | (1) |
 | `CheckFermi.generator_eq_eta_mul_eta_smul` / `eta_mul_eta_sub_one_smul_generator` / `eta_mem_of_mul_self_sub_one` | `q = (ηη)q`（7 行）、`(ηη − 1)q = O`（4 行）、`(η − 1)(η + 1) = 0`（9 行）から `η ∈ {±1}` | (1) |
 | `CheckFermi.smul_generator_cancel` | `q ≠ 0`, `aq = bq ⇒ a = b`（成分 `q_k ≠ 0` で約す） | (1) の「一意に定まる」 |
@@ -122,9 +120,9 @@
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
 | `Ising2D.checkLambda` / `CheckFermi.halfSign` | `Λ̌_ε = C·exp(∑_μ γ_μ h(ε(μ)))`（Lean の定義は値の等しい `(μ ∈ T なら 1、そうでなければ 0) − 1/2` の形。下流のファイルが展開して使うので変えず、`checkLambda_finsetOfWord` で `h` の形へ読む）、`def_half_sign_of_binary_value` の `h(1) := 1/2`・`h(0) := −(1/2)` | `eigenvalues_of_V_plus` |
-| `Ising2D.checkLambda_le_univ` | `Λ̌_ε ≤ Λ̌_{(1,…,1)}` | 同 (2) |
-| `Ising2D.VPlusData` | 章 015・017 から受け取る入力 | 同上 |
-| `VPlusData.lamMax` / `checkLambda_le_lamMax` | `Λ̌_max = Λ̌_{(1,…,1)}` とその最大性 | 同 (2) |
+| `Ising2D.VPlusData` / `VPlusData.C_pos` | 章 016・017 から受け取る入力と、`(2 sinh 2K_2)^{M/2} > 0`（`def_second_transfer_matrix_prefactor`） | 同上 |
+| `VPlusData.V_mul_Qproj` / `VPlusData.checkBigLambda_eq_checkLambda` | `V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`（具体版 `VPlus_mul_Qproj` を `CheckFermi` の `Q̌_ε` と `checkLambda` へ運ぶ） | 同 (1) |
+| `VPlusData.lamMax` / `checkLambda_le_lamMax` | `Λ̌_max = Λ̌_{(1,…,1)}` とその最大性（具体版 `checkBigLambda_le_checkBigLambda_univ` を運ぶ） | 同 (2) |
 | `VPlusData.trace_epsilon_mul_V_step1` | `tr(εV^{(+)}) = tr((εV^{(+)})I) = … = Σ_εη_ε(Λ̌_ε)_ℂ`（人手の 13 行と同じ行の calc。人手の `M_col` が `r + 1`、行列の和は `binaryWordMatrixSum_tensorPow r`、複素数の和は `binaryWordComplexSum r`） | Step 1 |
 | `Ising2D.checkU` / `ite_eq_one_eq_val` / `card_finsetOfWord_one` / `card_finsetOfWord_castSucc` / `card_finsetOfWord_le` | `ǔ^{(1)} := 1`、`ǔ^{(0)} := −1`、`\|ε\|_1` は `ε(1) = 1` なら `1`、`0` なら `0`、`\|ε\|_{k+1}` は `ε(k+1) = 1` なら `\|ε\|_k + 1`、`0` なら `\|ε\|_k`（Lean では値 `ε(1)`・`ε(k+1)` の自然数としての値を足す 1 つの式）、`\|ε\|_k ≤ k`（数え上げの 4 つは `ClaimEpsilonEigenvalueOnCheckQ.lean`） | 準備 |
 | `Ising2D.checkU_prod_eq_neg_one_pow` / `checkU_prod_eq_neg_one_pow_of_necSuf`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimTraceEpsilonVPlusViaCheckEigenvaluesFromNecSuf.lean`） / `checkU_prod_univ_eq_neg_one_pow` | `(Π_{μ≤k}ǔ^{(ε(μ))})_ℂ = (−1_ℂ)^{k−\|ε\|_k}`（`k` の帰納法。人手の `k = 1` の 5 行・7 行、`k → k+1` の 6 行・6 行と同じ行の calc。人手の `k` が `n + 1`。2 つ目は必要十分版の特殊化）と、最後の 3 行の鎖 `(Π_{μ∈𝓜̌}ǔ^{(ε(μ))})_ℂ = (−1_ℂ)^{M_col−\|ε\|}` | Step 2 |
@@ -135,7 +133,7 @@
 | `VPlusData.sum_checkT_eq_traceFactor` | `Σ_εť_ε = … = ϰ`（人手の Step 4 の 2 本目の和の鎖と同じ行の calc。人手の `M_col` が `r + 1`、和は `binaryWordRealSum r`。`w̌_μ^{(e)}` の `e` を ℝ の `1`・`0` へ付け替える運ぶ段が 1 つある。`real_sum_over_binary_words_distributes_in_left_factor` は具体版 `binaryWordRealSum_mul`、`expansion_of_finite_product_of_two_term_sums_of_real_numbers` は具体版 `expansion_of_finite_product_of_two_term_sums_of_real`、`real_minus_one_times_is_negation` は具体版 `real_minus_one_times_is_negation`、`def_real_difference` を右辺から左辺へ当てる段は `sub_eq_add_neg` の逆向き、`def_cosh_sinh` の `sinh` は mathlib の `Real.sinh_eq`。必要十分版は置かない: 効くのは引いた 2 つの主張（それぞれ必要十分版あり）と ℝ の計算規則と `sinh` の式だけ） | Step 4 |
 | `VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six` / `trace_epsilon_mul_V_step5` | `tr(εV^{(+)}) = Σ_εη_ε(Λ̌_ε)_ℂ = … = (ȟϰ)_ℂ = ȟ_ℂϰ_ℂ = η_{(1,…,1)}ϰ_ℂ`（人手の Step 5 の 8 行と同じ行の calc。前者が 1〜6 行目（Step 7 の `⟸` が引く）、後者がそれに 7・8 行目を続けた全体。人手の `M_col` が `r + 1`。複素数の和は具体版 `binaryWordComplexSum r`。`real_inclusion_preserves_sum_over_binary_words` は具体版 `binaryWordComplexSum_ofReal`。必要十分版は置かない: 効くのは引いた Step 1・3・4 の鎖と 3 つの主張と ℝ の乗法の交換律だけで、この鎖はそれらをつなぐだけ） | Step 5 |
 | **`VPlusData.trace_epsilon_mul_V`** | **`tr(εV^{(+)}) = η_{(1,…,1)}ϰ_ℂ`**（`M` を一般に取る形。`M = r + 1` は `trace_epsilon_mul_V_step5`、人手の範囲外の `M = 0` は mathlib の `Matrix.trace_sum`・`simp`） | **(1)（定理本体）** |
-| `VPlusData.gam_half_pos` / `sinh_gam_half_pos` / `two_sinh_gam_half_pos` / `prod_two_sinh_gam_half_pos` / `traceFactor_pos_step6` | `γ(θ̃_μ)/2 = γ(θ̃_μ)·2^{-1} > 0`、`sinh(γ(θ̃_μ)/2) > 0`、`2sinh(γ(θ̃_μ)/2) > 0`、`Π_μ2sinh(γ(θ̃_μ)/2) > 0`、`ϰ = (2sinh 2K_2)^{M_col/2}Π_μ2sinh(γ(θ̃_μ)/2) > 0`（人手の Step 6 の 5 本の鎖と同じ行。1・3・5 本目は calc（3 本目は 1 段）、2 本目は `cosh_sinh_basic_properties` (3) の適用 1 つ、4 本目は `finite_product_of_positive_reals_is_positive` の適用 1 つ（どちらも人手で 1 行）。3 本目の行と 5 本目の 2 行目は ℝ の正の数どうしの積（人手は順序体 `set_and_algebra_notation` を引く）で、3 本目は `real_zero_less_than_two` の `0 < 2` と 2 本目を、5 本目は入力 `VPlusData.hC` と 4 本目を当てる（Lean はどちらも `mul_pos`）。人手の `M_col` が `r + 1`。`gamma_theta_tilde_mu_positive` は入力 `VPlusData.hgam`、`cosh_sinh_basic_properties` (3) は具体版 `cosh_sinh_basic_properties_3`、`finite_product_of_positive_reals_is_positive` は具体版 `Ising2D.finite_product_of_positive_reals_is_positive`、`def_second_transfer_matrix_prefactor` の正値性は入力 `VPlusData.hC`。1 本目の準備の `2 ≠ 0`・`0 < 2^{-1}` は `real_two_is_nonzero`・`real_inverse_of_positive_is_positive`（`a → 2`）と `real_zero_less_than_two`、1 行目は `def_real_quotient`（Lean は具体版 `real_div_eq_mul_inv` に `real_two_is_nonzero` を渡す）。必要十分版は置かない: 効くのは引いた主張（`def_real_quotient` は定義、ほかはそれぞれ必要十分版あり）と ℝ の順序と乗法の計算規則だけ） | Step 6 |
+| `VPlusData.gam_half_pos` / `sinh_gam_half_pos` / `two_sinh_gam_half_pos` / `prod_two_sinh_gam_half_pos` / `traceFactor_pos_step6` | `γ(θ̃_μ)/2 = γ(θ̃_μ)·2^{-1} > 0`、`sinh(γ(θ̃_μ)/2) > 0`、`2sinh(γ(θ̃_μ)/2) > 0`、`Π_μ2sinh(γ(θ̃_μ)/2) > 0`、`ϰ = (2sinh 2K_2)^{M_col/2}Π_μ2sinh(γ(θ̃_μ)/2) > 0`（人手の Step 6 の 5 本の鎖と同じ行。1・3・5 本目は calc（3 本目は 1 段）、2 本目は `cosh_sinh_basic_properties` (3) の適用 1 つ、4 本目は `finite_product_of_positive_reals_is_positive` の適用 1 つ（どちらも人手で 1 行）。3 本目の行と 5 本目の 2 行目は ℝ の正の数どうしの積（人手は順序体 `set_and_algebra_notation` を引く）で、3 本目は `real_zero_less_than_two` の `0 < 2` と 2 本目を、5 本目は `VPlusData.C_pos` と 4 本目を当てる（Lean はどちらも `mul_pos`）。人手の `M_col` が `r + 1`。`gamma_theta_tilde_mu_positive` は欄 `VPlusData.hgamEq` に当てた具体版 `gammaFn_thetaTilde_pos`、`cosh_sinh_basic_properties` (3) は具体版 `cosh_sinh_basic_properties_3`、`finite_product_of_positive_reals_is_positive` は具体版 `Ising2D.finite_product_of_positive_reals_is_positive`、`def_second_transfer_matrix_prefactor` の正値性は `VPlusData.C_pos`。1 本目の準備の `2 ≠ 0`・`0 < 2^{-1}` は `real_two_is_nonzero`・`real_inverse_of_positive_is_positive`（`a → 2`）と `real_zero_less_than_two`、1 行目は `def_real_quotient`（Lean は具体版 `real_div_eq_mul_inv` に `real_two_is_nonzero` を渡す）。必要十分版は置かない: 効くのは引いた主張（`def_real_quotient` は定義、ほかはそれぞれ必要十分版あり）と ℝ の順序と乗法の計算規則だけ） | Step 6 |
 | **`VPlusData.traceFactor_pos`** | **`ϰ > 0`**（`M` を一般に取る形。`M = r + 1` は `traceFactor_pos_step6`、人手の範囲外の `M = 0` は mathlib の `simp`） | **(2)** |
 | `VPlusData.trace_pos_of_eta_univ_eq_one_step7` / `eta_univ_eq_one_of_trace_pos_step7` / `eta_univ_eq_one_iff_trace_pos_step7` | `⟹`: `tr(εV^{(+)}) = 1_ℂϰ_ℂ = ϰ_ℂ` で `r := ϰ`。`⟸`: `r_ℂ = tr(εV^{(+)}) = (ȟϰ)_ℂ`、`ȟ = −1` なら `r = ȟϰ = (−1)ϰ = −ϰ < 0` で、`r > 0` に `real_less_than_is_asymmetric`（`a → 0`, `b → r`）を当てた「`r < 0` ではない」と矛盾（`r = ȟϰ` は直前の鎖に `inclusion_rr_to_cc_is_injective`（`a → r`, `b → ȟϰ`）を当てる、`(−1)ϰ = −ϰ` は `real_minus_one_times_is_negation`（`a → ϰ`）、`−ϰ < 0` は `real_negation_of_positive_is_negative`（`a → ϰ`）に (2) の `ϰ > 0` を当てる）、`η_{(1,…,1)} = ȟ_ℂ = 1_ℂ`（人手の Step 7 と同じ行の calc。人手の `M_col` が `r + 1`、人手の `r` が `s`。`z > 0` は `∃ s : ℝ, 0 < s ∧ z = (s : ℂ)`。必要十分版は置かない） | Step 7 |
 | **`VPlusData.eta_univ_eq_one_iff_trace_pos`** | **`η_{(1,…,1)} = +1 ⟺ tr(εV^{(+)}) > 0`**（`M` を一般に取る形。`M = r + 1` は `eta_univ_eq_one_iff_trace_pos_step7`、人手の範囲外の `M = 0` は `Complex.ofReal_injective` と `linarith`） | **(3)** |
@@ -149,7 +147,8 @@
 | **`Ising2D.checkZ_conjTranspose` / `checkY_conjTranspose`** | **`Ž_μ^* = Ž_{M+1−μ}`, `Y̌_μ^* = Y̌_{M+1−μ}`** | **(2)（無条件）** |
 | `Ising2D.Z_conjTranspose` / `Y_conjTranspose` | `Z_j^* = Z_j`, `Y_j^* = Y_j` | (1)（章 009 で証明済み。証明の中のクロネッカー積の共役転置の 5 行の鎖は `Ising2D.siteProd_conjTranspose_apply`、`(σ_k^a)^* = σ_k^a` の 5 行の鎖は `Ising2D.siteOp_conjTranspose_of_conjTranspose_eq`（`a = x, y, z` は `Ising2D.sigmaX_conjTranspose`・`Ising2D.sigmaY_conjTranspose`・`Ising2D.sigmaZ_conjTranspose`）。`Z_j^*` の 5 行の鎖は `Ising2D.jw_conjTranspose_of_siteOp_conjTranspose_eq`（`(XW)^* = W^*X^*` の反復適用は `Ising2D.xString_conjTranspose`、各因子の `(σ_i^x)^* = σ_i^x` は `Ising2D.revSiteProduct_sigmaXAt_conjTranspose`、`distinct_site_pauli_matrices_commute` の反復適用は `Ising2D.commute_xString_of_commute_sigmaX`・`Ising2D.siteOp_mul_xString`・`Ising2D.revSiteProduct_sigmaX_eq_xString`。Y_j は A → σ^y）） |
 | `CheckFermi.nOp_conjTranspose` / `Qproj_conjTranspose` | `ň_μ^* = ň_μ`, `Q̌_ε^* = Q̌_ε` | (4)（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/CheckFermiInput.lean`） |
-| `EvenSectorBridge.quad_Qproj` | `x^* Q̌_ε x = ‖Q̌_ε x‖² ≥ 0` | (4) の帰結（`TheoremCPlusEqualsLambda.lean`） |
+| `CheckFermi.defFactor_comm_of_commute_nOp` | `Q̌_ε` の因子の可換性（`check_number_operators_commute` (2) と分配律） | (4) の `Q̌_ε^*` の鎖の 4 行目 |
+| `CheckFermi.star_dotProduct_Qproj_mulVec` / `Ising2D.vecMul_conjTranspose_star` | `x^* Q̌_ε x = ‖Q̌_ε x‖²` / `\bar w^⊤A^* = \overline{Aw}` | (4) の結びの鎖（`TheoremCPlusEqualsLambda.lean`） |
 
 #### `EigenvalueProblem/EigenvectorOfMaxEigenvalue/TheoremMaxEigenvectorInEvenSector.lean`（ラベル `max_eigenvector_in_even_sector`）
 
@@ -166,7 +165,7 @@
 | `CheckFermi.epsilon_mulVec_of_mem_range_univ` | `y = Q̌_{(1,…,1)}x` なら `εy = y` | (4) の 3 つ目の鎖 4 行（冪等性は仮定 `hidem` で受け取る） |
 | `Ising2D.checkFermiOf_Qproj_univ_eq` | 具体的な `ψ̌` の `CheckFermi` の `Q̌_{(1,…,1)}` と `CheckFermiSetup` の `Q̌_{e((1,…,1))}`（`e = finCheckIdxEquiv`）は同じ行列（一般の `T` の `Ising2D.checkFermiOf_Qproj_eq` は `ClaimVPlusDataFromEigenvaluesOfVPlus.lean`） | 運ぶ段（人手の証明の行ではない） |
 | `Ising2D.checkFermiOf_Qproj_univ_mul_self` | `Q̌_{(1,…,1)}Q̌_{(1,…,1)} = Q̌_{(1,…,1)}`（人手と 1 対 1 の `CheckFermiSetup.Qproj_mul_self` から運んだもの） | (4) の 2 つ目の鎖の 3 行目が引く `check_joint_eigenspace_decomposition` (1) |
-| `Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf` | `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)}`（具体的な `V^{(+)}`、`CheckFermiSetup` の `Q̌`。一般の `Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ` の特殊化） | `max_eigenvalue_of_V_plus_simple` (3) の集合の等号 |
+| `Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf` | `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)}`（具体的な `V^{(+)}`、`CheckFermiSetup` の `Q̌`。一般の `Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ` の特殊化。その仮定 `hR`・`hL` は `eigenvalues_of_V_plus` (1) の具体版 `Ising2D.VPlus_mul_Qproj_checkFermiSetupOf` で埋める） | `max_eigenvalue_of_V_plus_simple` (3) の集合の等号 |
 | `Ising2D.eigenspace_VPlus_max_subset_evenSector` | `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}` | (4) の言い換えの 2 行 |
 | **`Ising2D.max_eigenvector_in_even_sector`** | **(1)〜(4)** と言い換え（具体的な `V^{(+)}`。仮定は `IsingParam` の `K_1, K_2 > 0` と `2 ≤ M`） | **主張** |
 
@@ -176,30 +175,27 @@
 | --- | --- | --- |
 | `Ising2D.max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus` | (1) `tr(εV^{(+)}) = (2e^{−K_2}cosh K_1)^M + (2e^{K_2}sinh K_1)^M` かつ実部が正（`V^{(+)}` は人手 `def_V_plus` の `VPlusOfTransfer`。`trace_of_epsilon_V_plus` そのもの）、(2) `Q̌_{(1,…,1)}` の像の元 `y` は `εy = y`（仮定は `IsingParam` の `K_1, K_2 > 0` と `2 ≤ M`） | 章末の主張の (1)・(2) |
 
-#### `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremCPlusEqualsLambda.lean`（ラベル `c_plus_equals_Lambda_half_integer`）
+#### `c_plus_equals_Lambda_half_integer`（`TheoremCPlusEqualsLambda.lean` の準備と `TheoremOnsagerUnconditional.lean` の本体）
 
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
-| `Ising2D.cvec` / `star_cvec` / `cvec_mulVec` / `cvec_dotProduct` | 実ベクトルの複素化とその基本性質 | `cvec` は `def_real_vector_inclusion`（準備 1 の `ι^n`）。ほかは実／複素の橋渡し |
-| `Ising2D.star_dotProduct_self` | `x^* x = ‖x‖²` | 同上 |
-| `Ising2D.EvenSectorBridge` | 章 011 の `W` と章 017 の `V^{(+)}` の橋渡し（上記 0 の表） | 011・017 からの入力 |
-| `EvenSectorBridge.quad_Qproj` | `x^* Q̌_ε x = ‖Q̌_ε x‖²` | `check_number_operator_is_hermitian` (4) |
-| `EvenSectorBridge.sum_quad_Qproj` | `∑_ε ‖Q̌_ε x‖² = ‖x‖²` | Step 1 |
-| `EvenSectorBridge.quad_Vr_eq_sum` | `x^T V^{(+)} x = ∑_ε Λ̌_ε ‖Q̌_ε x‖²` | Step 1 |
-| **`EvenSectorBridge.quad_le_lamMax`** | **`ε_ℝx = x, ‖x‖ = 1 ⇒ x^⊤W_ℝx ≤ Λ̌_max`**（`EvenSectorBridge.W` が人手 `def_W_real` の `W_ℝ`） | **Step 1** |
-| `EvenSectorBridge.reVec` / `reVec_eigen` | 複素固有ベクトルの実部も（実固有値なら）固有ベクトル | Step 2 |
-| **`EvenSectorBridge.exists_real_max_eigenvector`** | **`Λ̌_max` の実固有ベクトルが存在し、偶セクターに属する** | **Step 2** |
-| **`EvenSectorBridge.c_plus_equals_lamMax`** | **`c_+(M) = Λ̌_max`** | **定理本体（Step 3）** |
+| `Ising2D.cvec` / `star_cvec` / `cvec_mulVec` / `cvec_dotProduct` / `cvec_smul` | 実ベクトルの複素化とその基本性質 | `cvec` は `def_real_vector_inclusion`（準備 1 の `ι^n`）。ほかは実／複素の橋渡し |
+| `Ising2D.star_dotProduct_self` | `∑_k \overline{u_k}u_k = (‖u‖²)_ℂ` | 準備 4 |
+| `Ising2D.ofReal_quad_physicalSymTransferR` | `(x^⊤W_ℝx)_ℂ = u^*Wu`（`u = ι(x)`） | 準備 2 |
+| `Ising2D.physicalSymTransferC_mulVec_eq_VPlus_mulVec` | `u ∈ 𝓕^{(+)}` なら `Wu = V^{(+)}u` | Step 0 |
+| **`Ising2D.quad_physicalSymTransferR_le_lamMax`** | **`ε_ℝx = x, ‖x‖ = 1 ⇒ x^⊤W_ℝx ≤ Λ̌_max`** | **Step 1** |
+| `Ising2D.mulVec_star_of_real_entries` / `star_ofReal_smul` / `star_finset_sum_of_complex` | 成分が実数の行列は共役と交換する（`W\bar q = \overline{Wq}`、`ε\bar q = \overline{εq}`） | Step 2 の共役の鎖 |
+| `Ising2D.exists_cvec_eq_of_star_eq_self` | 共役で変わらない複素ベクトルは実ベクトルの `ι` | Step 2 の `p`・`p'` が実ベクトルであること |
+| **`Ising2D.exists_even_unit_real_max_eigenvector`** | **`ε_ℝx_0 = x_0`, `‖x_0‖ = 1`, `x_0^⊤W_ℝx_0 = Λ̌_max` の `x_0` がある** | **Step 2・Step 3** |
+| **`Ising2D.c_plus_eq_LambdaM_half_physical`** | **`c_+(M) = Λ^{(1/2)}_M`** | **定理本体** |
 
 #### `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerExactSolution.lean`（ラベル `onsager_exact_solution`、**本プロジェクトの結論**）
 
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
-| `EvenSectorBridge.lamMax_eq_LambdaM`（導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`） | `Λ̌_max = Λ^{(1/2)}_M`（任意の橋渡しでの章 012 の記法との突き合わせ） | 記法の同定 |
+| **`rayleighSup_sandwich_LambdaM_physical` の Step 1**（`TheoremOnsagerUnconditional.lean`） | **`Λ^{(1/2)}_M = c_+(M) ≤ c(M)`**（`c_plus_equals_Lambda_half_integer`（`c_plus_eq_LambdaM_half_physical`）と章 011 の `c_plus_le_c`） | `c_between_Lambda_half_and_twice_Lambda_half` Step 1 |
 | `Ising2D.NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup`（`NecSuf/EvenSectorUpperBound.lean`）/ `Ising2D.onsager_step3_c_le_two_c_plus`（導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`） | **`c(M) ≤ 2c_+(M)`**（Step 2 の前の形の形式化の記録とその `ε = epsilonR M` への特殊化。今の Step 2 の必要十分版ではない） | `c_between_Lambda_half_and_twice_Lambda_half` Step 2 |
-| **`EvenSectorBridge.rayleighSup_le_two_mul_LambdaM`**（導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`） | **`c(M) ≤ 2c_+(M) = 2Λ^{(1/2)}_M`**（任意の橋渡しの `W` について、記録の特殊化を通す。形式化の記録で、通しの定理は使わない） | `c_between_Lambda_half_and_twice_Lambda_half` Step 2 |
 | **`Ising2D.c_le_twice_c_plus_physical`**（`TheoremOnsagerExactSolution.lean`） | 具体的な `W_ℝ`（`physicalSymTransferR`）と `ε_ℝ` について、`Λ = c_+(M)` なら **`c(M) ≤ 2Λ`**（人手の準備の各行・7 行の鎖・2 行・2 行と 1 対 1） | `c_between_Lambda_half_and_twice_Lambda_half` Step 2（通しの定理が引く） |
-| `EvenSectorBridge.rayleighSup_sandwich_LambdaM`（導出 `TheoremOnsagerExactSolutionFromNecSuf.lean`） | `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M`（任意の橋渡しの `W` について。形式化の記録で、通しの定理は具体的な `W` の `rayleighSup_sandwich_LambdaM_physical` を使う） | `c_between_Lambda_half_and_twice_Lambda_half` |
 | `Ising2D.onsager_limit_in_N_row` | `N_row → ∞` の極限は `(1/M) log c(M)` | Step 1（章 012 の `limit_of_log_Z_in_N_row`） |
 | `Ising2D.onsager_limit_in_M` | 挟み撃ち `(1/M)log Λ ≤ (1/M)log c(M) ≤ (1/M)log Λ + (log 2)/M` から、`M → ∞` の極限が Onsager の表式になる | Step 3（`log` の単調性、`(log 2)/M → 0`、章 012 の `onsager_free_energy_expression` を `δ = 1/2` で適用） |
 | **`Ising2D.onsager_exact_solution`** | **`lim_{M→∞} lim_{N_row→∞} (1/(M N_row)) log Z = (1/2)log(2 sinh 2K_2) + (1/4π)∫₀^{2π} γ(θ)dθ`** | **定理本体** |
@@ -356,7 +352,7 @@
 | `trace_of_epsilon_V_plus_via_check_eigenvalues` Step 2・Step 3 | `checkU_prod_eq_neg_one_pow`・`VPlusData.eta_mul_checkLambda_eq_checkT_mul_checkH` | `NecSuf.map_prod_two_valued_eq_pow'`・`NecSuf.signed_term_eq_map_mul'` | **系としても得られる**（`*_of_necSuf`）。Step 1・Step 4・Step 5 の鎖には必要十分版を置かない（引いた主張と鎖をつなぐだけで、鎖に固有の取り払える構造が無い） |
 | `check_number_operator_is_hermitian` (4) | `CheckFermi.Qproj_conjTranspose` | `NecSuf.star_projOn` | **系** |
 | `max_eigenvector_in_even_sector` | `Ising2D.max_eigenvector_in_even_sector` ほか | **置かない** | `ClaimEpsilonEigenvalueOnCheckQ.lean`（反転則）と `ClaimTraceEpsilonVPlusViaCheckEigenvalues.lean`（トレースの符号）の組み合わせであり、新しい抽象構造が現れない |
-| `c_plus_equals_Lambda_half_integer` | `EvenSectorBridge.c_plus_equals_lamMax` | **置かない** | `sSup` は ℝ の完備性そのものでほどく余地がない（章 011 の `ThermodynamicLimit/RowLimitAndMaxEigenvalue/DefinitionRayleighSup.lean` と同じ理由）。新しく現れる道具は実／複素の橋渡しだけ |
+| `c_plus_equals_Lambda_half_integer` | `Ising2D.c_plus_eq_LambdaM_half_physical` | **置かない** | `sSup` は ℝ の完備性そのものでほどく余地がない（章 011 の `ThermodynamicLimit/RowLimitAndMaxEigenvalue/DefinitionRayleighSup.lean` と同じ理由）。新しく現れる道具は実／複素の橋渡しだけ |
 | `c_between_Lambda_half_and_twice_Lambda_half` Step 2 | `Ising2D.c_le_twice_c_plus_physical`（人手の鎖と 1 対 1） | **置かない** | 準備で本文の主張（`real_bilinear_value_at_most_value_at_absolute_vector`・`sum_of_nonnegative_vector_and_its_epsilon_real_image_is_nonzero`・`epsilon_real_fixes_sum_of_vector_and_its_image`・`norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four`・`W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice` ほか）を 1 つずつ引き、上限の性質と `ℝ` の四則演算・大小でつなぐだけで、引いた主張の外に取り払える構造を持たない（`ε_ℝ`・`W_ℝ` のどの性質が効くかは引いた各主張のファイルが書く）。`Ising2D.NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup`（`NecSuf/EvenSectorUpperBound.lean`）とその特殊化 `Ising2D.onsager_step3_c_le_two_c_plus` は、Step 2 の前の形（下の 4 節の表）の形式化の記録で、今の Step 2 の必要十分版ではない |
 | `H1_plus_in_sigma_z_form` | `Ising2D.H1_plus_in_sigma_z_form` | **置かない** | 具体的な複素行列 `Y_m, Z_m, ε, σ^z_m` の等式で、主張に固有なのは各サイトの Pauli 行列の積だけ。一般的な部分は `siteProd_mul`・`siteProd_ite_smul`・`siteProd_ite_ite_smul` に分離済み（`V1_in_Z_Y_epsilon` と同じ判断） |
 | `epsilon_D0_G_pairwise_commute`・`epsilon_G_is_involution`・`D0_G_diagonal_action` | `Ising2D.epsilon_mul_openChainD0` ほか | **置かない** | 具体的な `ε, σ^z_m` の反可換性（`epsilon_anticomm_sigmaZ`）・相異なるサイトの `σ^z` の可換性（`siteOp_mul_comm`）・`(σ^z)^2 = I`・対角作用という既存の関係を、環の公理と有限和の分配で組み合わせるだけで、主張に固有の構造が無い（`H1_plus_in_sigma_z_form` と同じ判断） |
@@ -484,10 +480,8 @@ OK: 主要定理はいずれも sorryAx に依存していない
 | --- | --- |
 | `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimCheckFermiFromDiagonalizationAndExponentialForm.lean` | `Ising2D.checkFermiOf`（`CheckFermi` のインスタンス）と、その `hstar` を埋める橋渡し補題 `Ising2D.checkPsiDag_conjTranspose` |
 | `EigenvalueProblem/EigenvaluesOfVPlus/ClaimVPlusDataFromEigenvaluesOfVPlus.lean` | `Ising2D.vPlusDataOf`（`VPlusData` のインスタンス）と、章 017 の `CheckFermiSetup`（添字型 `CheckIdx M`）と章 018 の `CheckFermi`（添字型 `Fin M`）を噛み合わせる `Ising2D.finCheckIdxEquiv` / `checkFermiSetupOf_Vprime`、二つの `Q̌_ε` が同じ行列であること `Ising2D.checkFermiOf_Qproj_eq` |
-| `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimVPlusRealEntries.lean` | 「`V^{(+)}` の成分は実である」（`Ising2D.VPlus_hasRealEntries`。人手 `c_plus_equals_Lambda_half_integer` は 2026-11-05 の書き直しでこの主張を使わなくなり、Lean の書き直し前の経路の入力として残る。各段は `iH_is_real_symmetric` の結論 `S1plus_isRealSymmetric`・`S2_isRealSymmetric`、`exp_of_real_symmetric_is_real_symmetric`、`real_scalar_multiple_of_real_entry_matrix_has_real_entries`、`product_of_real_entry_matrices_has_real_entries` の具体版を引き、成分の実性は `MatrixHasRealEntries`）と、`vPlusDataOf` の `V^{(+)}` の実行列表示 `Ising2D.VPlusR`・`Ising2D.vPlusDataOf_V_eq_map`（`EvenSectorBridge` の欄 `Vr`・`hVr`） |
-| `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimWEqVPlusOnEvenSector.lean` | 人手 `c_plus_equals_Lambda_half_integer` Step 0「`𝓕^{(+)}` の上で `W` と `V^{(+)}` が一致する」。`P^{(+)}x = x`（`Ising2D.epsProjPlus_mulVec_of_even`）、複素ベクトル上の `Wx = V^{(+)}x`（`Ising2D.W_mulVec_eq_VPlus_mulVec_of_even`）、具体的な `W` と `VPlusR` についての実ベクトル版 `Ising2D.hWV_physical`（`EvenSectorBridge` の欄 `hWV`）。必要十分版は `NecSuf/EvenSectorAgreement.lean` の `Ising2D.NecSuf.invProj_smul_of_fixed`（加群・`2` の可逆性だけ）と `Ising2D.NecSuf.smul_eq_of_mul_proj_eq`（半群の作用だけ）で、具体版はその特殊化（`*_of_necSuf`。導出 `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimWEqVPlusOnEvenSectorFromNecSuf.lean`） |
-| `ThermodynamicLimit/ColumnLimitAndClosedForm/PhysicalEvenSectorBridge.lean` | 具体的な `W = physicalSymTransferR M K_1 K_2` と `vPlusDataOf` の `V^{(+)}` についての `Ising2D.EvenSectorBridge`（`Ising2D.physicalEvenSectorBridge`）。欄 `hWsymm`・`hWpsd` は章 011 `W_is_real_symmetric_positive_definite` の具体版 `physicalSymTransferR_isSymm`・`physicalSymTransferR_posDef`（`x = 0` を足した `Ising2D.physicalSymTransferR_nonneg`）、`Vr`・`hVr` は人手の書き直し前の Step 2（いまの人手は使わない。`ClaimVPlusRealEntries.lean` の冒頭）、`hWV` は Step 0 |
-| `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerExactSolutionFromNecSuf.lean` | 導出（形式化の記録）。必要十分版の記録 `Ising2D.NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup` を `ε = epsilonR M` で特殊化した `Ising2D.onsager_step3_c_le_two_c_plus` と、それを通す任意の橋渡しの `W` についての `Ising2D.EvenSectorBridge.rayleighSup_le_two_mul_LambdaM`・`Ising2D.EvenSectorBridge.rayleighSup_sandwich_LambdaM`。人手の鎖と 1 対 1 ではなく、通しの定理は使わない |
+| `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimWEqVPlusOnEvenSector.lean` | 人手 `c_plus_equals_Lambda_half_integer` Step 0「`𝓕^{(+)}` の上で `W` と `V^{(+)}` が一致する」。`P^{(+)}x = x`（`Ising2D.epsProjPlus_mulVec_of_even`）、複素ベクトル上の `Wx = V^{(+)}x`（`Ising2D.W_mulVec_eq_VPlus_mulVec_of_even`）（人手 `c_plus_equals_Lambda_half_integer` の具体版 `c_plus_eq_LambdaM_half_physical` は Step 0 を、これを使う `Ising2D.physicalSymTransferC_mulVec_eq_VPlus_mulVec` で引く）。必要十分版は `NecSuf/EvenSectorAgreement.lean` の `Ising2D.NecSuf.invProj_smul_of_fixed`（加群・`2` の可逆性だけ）と `Ising2D.NecSuf.smul_eq_of_mul_proj_eq`（半群の作用だけ）で、具体版はその特殊化（`*_of_necSuf`。導出 `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimWEqVPlusOnEvenSectorFromNecSuf.lean`） |
+| `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerExactSolutionFromNecSuf.lean` | 導出（形式化の記録）。必要十分版の記録 `Ising2D.NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup` を `ε = epsilonR M` で特殊化した `Ising2D.onsager_step3_c_le_two_c_plus`。人手の鎖と 1 対 1 ではなく、通しの定理は使わない |
 | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean` | 仮定を取らない挟み撃ち `Ising2D.rayleighSup_sandwich_LambdaM_physical`、Step 1 に使う `Ising2D.onsager_limit_in_N_row_physical`（`ThermodynamicLimit/RowLimitAndMaxEigenvalue/ClaimPartitionFunctionSandwichAndLimitInNRow.lean` にある。`c(M) > 0` は人手 `limit_of_log_Z_in_N_row` と同じく `def_rayleigh_sup` から `rayleighSup_pos` で出す）と、`Ising2D.onsager_exact_solution_unconditional`（入力は結合定数の組だけ） |
 | （通しの定理 `Ising2D.onsager_exact_solution_end_to_end` は臨界点の主張まで述べ、`CriticalPoint/CriticalPointAndLogDivergence/TheoremOnsagerExactSolutionEndToEnd.lean` にある。対応表は `ch020-formalization.md`） | |
 
@@ -497,10 +491,10 @@ OK: 主要定理はいずれも sorryAx に依存していない
 | --- | --- | --- |
 | `CheckFermi.hcre` / `hann`（`ψ̌^†, ψ̌` が `Ž, Y̌` の 1 次結合） | 016 | `Ising2D.checkPsiDag` / `checkPsi` の定義そのもの（`EigenvalueProblem/DiagonalizationAndExponentialForm/DefinitionCheckFermi.lean`） |
 | `CheckFermi.acomm_cre_cre` / `acomm_ann_ann` / `acomm_cre_ann`（CAR） | 016 | `Ising2D.checkPsi_car'`（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimCheckFermiResultsUnconditional.lean`。仮定は `M ≠ 0` だけ） |
-| `CheckFermi.hstar`（`(ψ̌_μ^†)^* = ψ̌_{M+1-μ}`） | 016 | `Ising2D.checkPsiDag_conjTranspose`（人手の (3) の鎖 7 行と 1 段ずつの `calc`。2 行目は `conjTranspose_add_smul_tensorPow`、4 行目（準備 (f) の `\overline{β} = β`。`β = 1_ℂ/u` は `checkQ`）は `star_checkQ`（準備 (f) の 8 行と 1 段ずつの `calc`）、6 行目は準備 (e) の `checkPPlus_eq_neg_checkP`。章 018 の `checkZ_conjTranspose` / `checkY_conjTranspose` と、係数の `star_checkP`。`star_checkP` は人手 `check_number_operator_is_hermitian` (3) の主鎖 13 行と準備 (a)〜(d) に 1 段ずつ対応し、`gamma2_neg_thetaTilde_eq`・`gamma2_thetaTilde_conj`・`gamma2_neg_thetaTilde_conj`・`complex_conjugate_of_inverse`・`checkD_ne_zero` を使う） |
-| `VPlusData.hV`（`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`） | 016・017 | `Ising2D.vPlusDataOf` の欄 `hV` の証明（017 の `eigenvalues_of_V_plus` (1) の具体版 `VPlus_mul_Qproj` に、016 の `VPlus_eq_smul_checkVprime_of_dual` を渡し、`checkFermiOf_Qproj_eq` と証明の中の `Λ̌_ε` の付け替えで章 018 の `Q̌_ε`・`Λ̌_ε` へ運ぶ） |
-| `VPlusData.C`, `hC`（`C = (2 sinh 2K_2)^{M/2} > 0`） | 017 | `VPlus_mul_Qproj` の中で `constant_c_value_even_sector` が `c` の値を確定させる |
-| `VPlusData.gam`, `hgam`（`γ(θ̃_μ) > 0`） | 015・017 | `Ising2D.gammaFn_thetaTilde_pos`（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimGammaThetaTildeMuPositive.lean`。**無条件**。`VPlusData.hgamEq` が `γ_μ = γ(θ̃_μ)` を持ち、Step 6 の `gam_half_pos` はそこから引く） |
+| `CheckFermi.hstar`（`(ψ̌_μ^†)^* = ψ̌_{M+1-μ}`） | 016 | `Ising2D.checkPsiDag_conjTranspose`（人手の (3) の鎖 7 行と 1 段ずつの `calc`。2 行目は `conjTranspose_add_smul_tensorPow`、4 行目（準備 (f) の `\overline{β} = β`。`β = 1_ℂ/u` は `checkQ`）は `star_checkQ`（準備 (f) の 8 行と 1 段ずつの `calc`）、6 行目は準備 (e) の `checkPPlus_eq_neg_checkP`。章 018 の `checkZ_conjTranspose` / `checkY_conjTranspose` と、係数の `star_checkP`。`star_checkP` は人手 `check_number_operator_is_hermitian` (3) の主鎖 13 行と準備 (a)〜(d) に 1 段ずつ対応し、`gamma2_neg_thetaTilde_eq`・`gamma2_thetaTilde_conj`・`gamma2_neg_thetaTilde_conj`・`complex_conjugate_of_inverse`・`checkU_ne_zero`・`gamma2_thetaTilde_ne_zero` を使う） |
+| `VPlusData.hV`（`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`） | 016・017 | 欄から外した。`VPlusData.V_mul_Qproj` が 017 の `eigenvalues_of_V_plus` (1) の具体版 `VPlus_mul_Qproj` を当て、欄 `hQ`（`vPlusDataOf` では `checkFermiOf_Qproj_eq`）と `VPlusData.checkBigLambda_eq_checkLambda` で章 018 の `Q̌_ε`・`Λ̌_ε` へ運ぶ。`VPlus_mul_Qproj` の仮定 `V^{(+)} = cV̌'` は欄 `c`・`hVc`（`vPlusDataOf` では 016 の `VPlus_eq_smul_checkVprime_of_dual` と `checkFermiSetupOf_Vprime`） |
+| `VPlusData.C`, `hC`（`C = (2 sinh 2K_2)^{M/2} > 0`） | 017 | 欄 `hCdef` が `C` の値を持ち、`VPlusData.C_pos` が `def_second_transfer_matrix_prefactor` の底の正値性 `secondTransferPrefactor_base_pos` から正値性を出す |
+| `VPlusData.gam`, `hgam`（`γ(θ̃_μ) > 0`） | 015・017 | `hgam` は欄から外した。`VPlusData.hgamEq` が `γ_μ = γ(θ̃_μ)` を持ち、Step 6 の `gam_half_pos` はそこに `Ising2D.gammaFn_thetaTilde_pos`（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimGammaThetaTildeMuPositive.lean`。**無条件**）を当てる。`Λ̌_ε ≤ Λ̌_{(1,…,1)}` は `VPlusData.checkLambda_le_lamMax` が `eigenvalues_of_V_plus` (2) の具体版 `checkBigLambda_le_checkBigLambda_univ` から出す |
 | `c_plus_eq_LambdaM_half_physical` での章 012 の記法との一致 | 012・017 | `checkBigLambda_univ_eq_LambdaM`（`tagPoint_half_eq_thetaTilde` の系） |
 | `hWpos`（具体的な `W` の成分が正） | 011 | `Ising2D.physicalSymTransferR_pos`（人手 `W_has_positive_entries` の言い換えの形を実成分で組んだ `W` の側で述べたもの、`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimPhysicalWHasPositiveEntries.lean`）。いまの通しの経路では、Step 2 の `c_le_twice_c_plus_physical` が同じ内容を `W_real_has_positive_entries` で引く |
 | `hWcomm`（`ε` と具体的な `W` の可換性） | 011 | `Ising2D.epsilon_commutes_with_W`（`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonCommutesWithW.lean`）。いまの通しの経路では使わない（Step 2 の `c_le_twice_c_plus_physical` が引く `W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice` が、`epsilon_real_commutes_with_W_real` を通して可換性を使う） |
@@ -509,12 +503,12 @@ OK: 主要定理はいずれも sorryAx に依存していない
 ### 6.3 噛み合わせが必要だった箇所（一次情報）
 
 1. **添字型のずれ。** 章 017 の `CheckFermiSetup` は `CheckIdx M = {μ ∈ ℤ | 1 ≤ μ ≤ M}`、
-   章 018 の `CheckFermi` は `Fin M` で添字づけている。`Ising2D.finCheckIdxEquiv`
+   章 018 の `CheckFermi` は `Fin M` で添字づけている。`Ising2D.finCheckIdxEquiv`（`ClaimTraceEpsilonVPlusViaCheckEigenvalues.lean`）
    （`j` を写像の像 `finIndexToZZ M j` へ送る `CheckFermiSetup.checkIdxOfFin`。単射・全射は `checkIdxOfFin_injective`・`checkIdxOfFin_surjective` で、どちらも `finIndexToZZ_bijective_onto_index_set` から示す）を置き、
    `X̌` が両側で同じ行列であること（`checkFermiSetupOf_Xop`）を示した。
    これにより章 017 の `constant_c_value_even_sector` を章 016 の `checkVprime` に適用できる。
    `V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε` は章 017 の `VPlus_mul_Qproj`（`CheckFermiSetup` の `Q̌_ε`）から受け取り、
-   章 018 の `Q̌_ε`・`Λ̌_ε` へは `checkFermiOf_Qproj_eq` と `vPlusDataOf` の欄 `hV` の証明の中の付け替えで運ぶ。
+   章 018 の `Q̌_ε`・`Λ̌_ε` へは `VPlusData.V_mul_Qproj` が欄 `hQ`（`checkFermiOf_Qproj_eq`）と `VPlusData.checkBigLambda_eq_checkLambda` で運ぶ。
 2. **`(ψ̌_μ^†)^* = ψ̌_{M+1-μ}` が章 016 に無かった。** 章 016 は CAR と `V^{(+)} = cV̌'` までで、
    `ψ̌` の共役転置は扱っていない（`grep -rn "conjTranspose" Ising2D/Part016/` が空）。
    係数側の等式 `conj(p_μ) = -p_{M+1-μ}`（`Ising2D.star_checkP`）を新たに証明して埋めた。
@@ -530,8 +524,8 @@ OK: 主要定理はいずれも sorryAx に依存していない
 `onsager_exact_solution_unconditional` の `Z` は具体的な `partitionFunction N_row M K_1 K_2`、`c(M)` は
 `rayleighSup (physicalSymTransferR M K_1 K_2)` で、挟み撃ち `c(M)^{N_row} ≤ Z ≤ 2^M c(M)^{N_row}`（`N_row ≥ 1`）は
 章 011 の `partition_function_sandwich_physical`（`ThermodynamicLimit/RowLimitAndMaxEigenvalue/PhysicalPartitionFunctionSandwich.lean`）が与える。
-`W` と `V^{(+)}` の橋渡し（もとの場 `bridge` と、`bridge.W` が具体的な `W` であるという仮定 `hW`）は、
-`Ising2D.physicalEvenSectorBridge`（`PhysicalEvenSectorBridge.lean`）で具体的な `W` について構成し、仮定から外した。
+`W` と `V^{(+)}` の橋渡し（もとの場 `bridge` と、`bridge.W` が具体的な `W` であるという仮定 `hW`）は要らない。
+`c_plus_eq_LambdaM_half_physical` が具体的な `W` と `vPlusDataOf` の `V^{(+)}` について Step 0〜3 を直接述べる。
 
 双対関係 `c_2 s_2^* = c_2^*`（もとの場 `hdual`）は、`IsingParam.K2star` を `Kstar K2`
 （人手 `def_second_dual_coupling_constant`）で定義し、人手 `duality_c2_star_eq_s2_star_c2` を

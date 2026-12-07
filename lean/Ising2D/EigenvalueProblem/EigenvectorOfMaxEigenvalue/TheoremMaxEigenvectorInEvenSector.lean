@@ -36,9 +36,7 @@
 人手の「ℂ の積の結合律・単位元」（`complex_numbers_form_a_field`）は具体版の取り出し補題（`complex_numbers_form_a_field_mul_assoc` など）で当てる。
 「可換な二数の冪の積」「`1_ℂ^k = 1_ℂ`」「非負の指数の指数法則」（`def_power_of_complex_number` からの帰納法）は mathlib の
 `mul_pow`・`one_pow`・`pow_add` を引き、(2) の 7 行目の指数
-`(M_col − |ε|) + |ε| = M_col` は (P2) と `Nat.sub_add_cancel` で閉じる。(4) の 2 つ目と 3 つ目の鎖の `mat_mult_associative` は、mathlib の `Matrix.mulVec_mulVec` を引く
-（この 2 つの補題は `TheoremCPlusEqualsLambda.lean` の `EvenSectorBridge` からも使われ、その本文 `c_between_Lambda_half_and_twice_Lambda_half` が
-`mat_mult_associative` を引かないので、数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow` を当てると本文と食い違う）。
+`(M_col − |ε|) + |ε| = M_col` は (P2) と `Nat.sub_add_cancel` で閉じる。(4) の 2 つ目と 3 つ目の鎖の `mat_mult_associative` は、mathlib の `Matrix.mulVec_mulVec` を引く。
 
 `max_eigenvalue_of_V_plus_simple`・`check_joint_eigenspace_decomposition` と 1 対 1 の Lean は `CheckFermiSetup`（添字 `CheckIdx M`）の
 上にあり、この章の鎖は `CheckFermi`（添字 `Fin M`）の上にある。具体的な `ψ̌` から作った二つの `Q̌_ε` が同じ行列であることを
@@ -49,6 +47,7 @@
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPlusViaCheckEigenvalues
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPlusClosedForm
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimVPlusDataFromEigenvaluesOfVPlus
+import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlusForCheckFermiSetupOf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonIsRealSymmetric
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
@@ -213,7 +212,8 @@ theorem checkFermiOf_Qproj_univ_mul_self (P : IsingParam) {r : ℕ} :
 /-- **人手 `max_eigenvalue_of_V_plus_simple` (3)** を具体的な `V^{(+)}` について集合の等号で述べたもの:
 `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)}`（`CheckFermiSetup` の `Q̌`。`Λ̌_max` は `checkBigLambda … univ`）。
 `im Q̌_{(1,…,1)}` は本文どおり `∃ z, x = Q̌_{(1,…,1)}z` で述べ、両包含を具体的な行列の作用で示す。
-`V^{(+)} = c V̌'` は `VPlus_eq_smul_checkVprime_of_dual`・`checkFermiSetupOf_Vprime` と `constant_c_value_even_sector`、`γ(θ~_μ) > 0` は `gammaFn_thetaTilde_pos`、
+人手の (3) が引く `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε`・`Q̌_εV^{(+)} = Λ̌_εQ̌_ε` は、具体的な `V^{(+)}` について述べた
+`VPlus_mul_Qproj_checkFermiSetupOf`、`γ(θ~_μ) > 0` は `gamma_theta_tilde_mu_positive` の `gammaFn_thetaTilde_pos`、
 `2 sinh 2K_2 > 0` は `def_second_transfer_matrix_prefactor` の底の正値性（`secondTransferPrefactor_base_pos`）。 -/
 theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingParam) {r : ℕ} :
     {x : Conf (r + 1) → ℂ |
@@ -227,25 +227,17 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf (P : IsingPar
   have hs2 : 0 < Real.sinh (2 * P.K2) := by
     have h := secondTransferPrefactor_base_pos P.K2_pos
     linarith
-  have hVeq : VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
-      = ((((2 * Real.sinh (2 * P.K2)) ^ (((r + 1 : ℕ) : ℝ) / 2) : ℝ) : ℂ))
-          • Fs.Vprime (fun i => gammaTilde P (r + 1) i.1) := by
-    obtain ⟨c, -, hc0⟩ := VPlus_eq_smul_checkVprime_of_dual P (Nat.succ_ne_zero r)
-    have hVeq0 : VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
-        = c • Fs.Vprime (fun i => gammaTilde P (r + 1) i.1) := by
-      rw [hc0, checkFermiSetupOf_Vprime]
-    rw [hVeq0, constant_c_value_even_sector Fs _ (star_ofReal_self P.K1) (star_ofReal_self P.K2star)
-      hs2 hVeq0]
+  -- `eigenvalues_of_V_plus` (1) の右から・左から掛ける形
+  have hR := fun T => (VPlus_mul_Qproj_checkFermiSetupOf P (Nat.succ_ne_zero r) T).1
+  have hL := fun T => (VPlus_mul_Qproj_checkFermiSetupOf P (Nat.succ_ne_zero r) T).2
   have hgpos : ∀ i : CheckIdx (r + 1), 0 < gammaTilde P (r + 1) i.1 :=
     fun i => gammaFn_thetaTilde_pos P (Nat.succ_ne_zero r) (CheckIdx.prop' i)
   ext x
   constructor
   · intro hx
-    exact ⟨x, (eq_Qproj_univ_mulVec_of_eigen Fs _ hgpos (star_ofReal_self P.K1)
-      (star_ofReal_self P.K2star) hs2 hVeq hx)⟩
+    exact ⟨x, (eq_Qproj_univ_mulVec_of_eigen Fs _ hgpos hs2 hL hx)⟩
   · rintro ⟨z, rfl⟩
-    exact VPlus_mulVec_of_mem_range_Qproj_univ Fs _ (star_ofReal_self P.K1)
-      (star_ofReal_self P.K2star) hs2 hVeq ⟨z, rfl⟩
+    exact VPlus_mulVec_of_mem_range_Qproj_univ Fs _ hR ⟨z, rfl⟩
 
 /-- **人手 (4) の言い換えの 2 行**（`M_col ≥ 2`）:
 `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`。

@@ -111,13 +111,13 @@ theorem VPlus_posDef {K1 K2star : ℂ} {s2 : ℝ}
   -- したがってエルミート（`real_symmetric_matrix_is_hermitian`、`n → 2^{M_col}`、`A → S_1^{(+)}`）
   have hS1sym : MatrixIsRealSymmetric ((Complex.I * K1) • H1plus M) := by
     rw [← real_coefficient_of_star_eq hK1]
-    exact S1plus_isRealSymmetric K1.re                      -- `iH_is_real_symmetric`
+    exact (S1plus_isRealSymmetric_and_isHermitian K1.re).1  -- `iH_is_real_symmetric`
   have hS1herm : ((Complex.I * K1) • H1plus M).IsHermitian :=
     real_symmetric_isHermitian_tensorPow _ hS1sym           -- `real_symmetric_matrix_is_hermitian`
   -- Step 2: `S_2` は実対称（`iH_is_real_symmetric`）、したがってエルミート（`real_symmetric_matrix_is_hermitian`、`A → S_2`）
   have hS2sym : MatrixIsRealSymmetric ((Complex.I * K2star) • H2 M) := by
     rw [← real_coefficient_of_star_eq hK2]
-    exact S2_isRealSymmetric K2star.re                      -- `iH_is_real_symmetric`
+    exact (S2_isRealSymmetric_and_isHermitian K2star.re).1  -- `iH_is_real_symmetric`
   have hS2herm : ((Complex.I * K2star) • H2 M).IsHermitian :=
     real_symmetric_isHermitian_tensorPow _ hS2sym           -- `real_symmetric_matrix_is_hermitian`
   -- Step 2: `\tfrac12 S_1^{(+)}` もエルミート（`real_multiple_of_hermitian_is_hermitian`、`α → 1/2`、`A → S_1^{(+)}`）。

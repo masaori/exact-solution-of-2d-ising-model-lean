@@ -25,7 +25,8 @@
 
 ## 記号
 
-`S_1 := S_1^{(+)} = i(K_1)_ℂH_1^{(+)}` は `(Complex.I * K1) • H1plus M`、`S_2 = i(K_2^*)_ℂH_2` は `(Complex.I * K2star) • H2 M`、
+`S_1 := S_1^{(+)} = i(K_1)_ℂH_1^{(+)}`・`S_2 = i(K_2^*)_ℂH_2` は、人手の準備が引く `iH_is_real_symmetric` の置き方 `S1plusMat M K1`・`S2Mat M K2star`
+（`DefinitionS1PlusAndS2.lean`）で、`τ`・`τ'` と Step 1・Step 2 はこの二つで書く。
 `H := (1/2)_ℂS_1` は `(1 / 2 : ℂ) • S_1` と書く（`ClaimVPlusPositiveDefinite.lean` の `VPlus_eq_smul` と同じ書き方。Lean の `(1 / 2 : ℂ)` は
 ℂ の数値リテラルの割り算で、準備の成分の鎖の 4 段目でこれを人手の `(1/2)_ℂ = (1/2, 0)` に読み替える）。
 `a := (2s_2)^{M/2}` は `(2 * s2) ^ ((M : ℝ) / 2)`、`(V^{(+)})^{-1}` は `V_plus_is_invertible` の `R^{(+)}` の Lean の `VPlusInv`、
@@ -33,10 +34,15 @@
 人手の `t`（`trace_of_check_Vprime` の右辺の正の実数）と `r`（`trace_V_plus_is_positive` の `tr(V^{(+)}) = r_ℂ`）は、
 Lean ではそれぞれ `F.trace_Vprime_pos g`・`trace_VPlus_pos` の存在の主張から取り出す。
 
-## Lean の仮定 `hVeq` について
+## 具体的な `V^{(+)}` と、仮定 `hVeq` を取る形
 
-人手は `V_plus_eq_c_check_Vprime` の `c ∈ ℂ^×` を引いて `c ≠ 0` を得る。Lean の `constant_c_value_even_sector` は
-`V^{(+)} = cV̌'` だけを仮定 `hVeq` に取り、`c ≠ 0` は証明の中で `V^{(+)}` の可逆性（`V_plus_is_invertible`。人手の証明も Step 1 で引く）から
+人手の主張は具体的な `V^{(+)}` と `V_plus_eq_c_check_Vprime` の `c ∈ ℂ^×` について述べる。その形の具体版は
+`ClaimConstantCEvenSectorForCheckFermiSetupOf.lean` の `constant_c_value_even_sector_checkFermiSetupOf` で、`c` を
+`V_plus_eq_c_check_Vprime` の具体版 `VPlus_eq_smul_checkVprime_of_dual` から取り、このファイルの `constant_c_value_even_sector` を当てて
+`V^{(+)} = ((2s_2)^{M/2})_ℂ V̌'` を導く。
+
+このファイルの `constant_c_value_even_sector` は、準備・Step 1〜5 を `CheckFermiSetup` の一般の `V̌'` について書いたもので、
+`V^{(+)} = cV̌'` を仮定 `hVeq` に取る。`c ≠ 0` は証明の中で `V^{(+)}` の可逆性（`V_plus_is_invertible`。人手の証明も Step 1 で引く）から
 `c_ne_zero_of_VPlus_eq_smul` で出す（人手の行は無い。仮定が人手の `c ∈ ℂ^×` を持たないことの橋渡しである）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
@@ -106,13 +112,13 @@ theorem matExp_neg_half_mul_matExp_neg_half (S : TensorPow M) :
         rw [neg_add_tensorPow]
     _ = matExp (-S) := by rw [half_smul_add_half_smul]                -- `H + H = S_1`
 
-/-- **人手の準備の `τ`**: `τ := tr(exp(S_1) exp(S_2))`。 -/
+/-- **人手の準備の `τ`**: `τ := tr(exp(S_1) exp(S_2))`（`S_1 := S_1^{(+)}`・`S_2` は `iH_is_real_symmetric` の置き方 `S1plusMat`・`S2Mat`）。 -/
 noncomputable def tauPlus (M : ℕ) (K1 K2star : ℂ) : ℂ :=
-  (matExp ((Complex.I * K1) • H1plus M) * matExp ((Complex.I * K2star) • H2 M)).trace
+  (matExp (S1plusMat M K1) * matExp (S2Mat M K2star)).trace
 
 /-- **人手の準備の `τ'`**: `τ' := tr(exp(-S_1) exp(-S_2))`。 -/
 noncomputable def tauPlusPrime (M : ℕ) (K1 K2star : ℂ) : ℂ :=
-  (matExp (-((Complex.I * K1) • H1plus M)) * matExp (-((Complex.I * K2star) • H2 M))).trace
+  (matExp (-(S1plusMat M K1)) * matExp (-(S2Mat M K2star))).trace
 
 /-! ### Step 1 -/
 
@@ -121,10 +127,12 @@ theorem trace_VPlus_eq_tauPlus (K1 : ℂ) (s2 : ℝ) (K2star : ℂ) :
     (VPlus M s2 K1 K2star).trace
       = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) * tauPlus M K1 K2star := by
   set a : ℂ := (((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) with ha
-  set E := matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) with hE
-  set B := matExp ((Complex.I * K2star) • H2 M) with hB
+  -- 準備の `S_1 := S_1^{(+)}`・`S_2`（`iH_is_real_symmetric` の置き方）と `H := (1/2)_ℂ S_1`
+  set E := matExp ((1 / 2 : ℂ) • S1plusMat M K1) with hE
+  set B := matExp (S2Mat M K2star) with hB
   calc (VPlus M s2 K1 K2star).trace
-      = (a • ((E * B) * E)).trace := by rw [VPlus_eq_smul]             -- `V_plus_is_positive_definite` の表示
+      = (a • ((E * B) * E)).trace := by
+        rw [VPlus_eq_smul]; rfl                                       -- `V_plus_is_positive_definite` の表示
     _ = a * ((E * B) * E).trace := trace_smul_tensorPow _ _            -- `trace_of_scalar_multiple`（`α → a_ℂ`）
     _ = a * (E * (E * B)).trace := by
         -- `trace_basic_properties` (2)（`A → exp(H)exp(S_2)`、`B → exp(H)`）
@@ -132,7 +140,7 @@ theorem trace_VPlus_eq_tauPlus (K1 : ℂ) (s2 : ℝ) (K2star : ℂ) :
     _ = a * ((E * E) * B).trace := by
         -- `mat_mult_associative`
         rw [mat_mult_associative_tensorPow E E B]
-    _ = a * (matExp ((Complex.I * K1) • H1plus M) * B).trace := by
+    _ = a * (matExp (S1plusMat M K1) * B).trace := by
         -- 準備の `exp(H)exp(H) = exp(S_1)`
         rw [hE, matExp_half_mul_matExp_half]
     _ = a * tauPlus M K1 K2star := rfl                                -- `τ` の定義
@@ -142,10 +150,12 @@ theorem trace_VPlusInv_eq_tauPlusPrime (K1 : ℂ) (s2 : ℝ) (K2star : ℂ) :
     (VPlusInv M K1 s2 K2star).trace
       = (((((2 * s2) ^ ((M : ℝ) / 2))⁻¹ : ℝ) : ℂ)) * tauPlusPrime M K1 K2star := by
   set b : ℂ := ((((2 * s2) ^ ((M : ℝ) / 2))⁻¹ : ℝ) : ℂ) with hb
-  set E := matExp (-((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))) with hE
-  set B := matExp (-((Complex.I * K2star) • H2 M)) with hB
+  -- 準備の `S_1 := S_1^{(+)}`・`S_2`（`iH_is_real_symmetric` の置き方）と `-H`
+  set E := matExp (-((1 / 2 : ℂ) • S1plusMat M K1)) with hE
+  set B := matExp (-(S2Mat M K2star)) with hB
   calc (VPlusInv M K1 s2 K2star).trace
-      = (b • ((E * B) * E)).trace := by rw [VPlusInv]                  -- `V_plus_is_invertible` の `(V^{(+)})^{-1} = R^{(+)}`
+      = (b • ((E * B) * E)).trace := by
+        rw [VPlusInv]; rfl                                            -- `V_plus_is_invertible` の `(V^{(+)})^{-1} = R^{(+)}`
     _ = b * ((E * B) * E).trace := trace_smul_tensorPow _ _            -- `trace_of_scalar_multiple`（`α → (a^{-1})_ℂ`）
     _ = b * (E * (E * B)).trace := by
         -- `trace_basic_properties` (2)（`A → exp(-H)exp(-S_2)`、`B → exp(-H)`）
@@ -153,7 +163,7 @@ theorem trace_VPlusInv_eq_tauPlusPrime (K1 : ℂ) (s2 : ℝ) (K2star : ℂ) :
     _ = b * ((E * E) * B).trace := by
         -- `mat_mult_associative`
         rw [mat_mult_associative_tensorPow E E B]
-    _ = b * (matExp (-((Complex.I * K1) • H1plus M)) * B).trace := by
+    _ = b * (matExp (-(S1plusMat M K1)) * B).trace := by
         -- 準備の `exp(-H)exp(-H) = exp(-S_1)`
         rw [hE, matExp_neg_half_mul_matExp_neg_half]
     _ = b * tauPlusPrime M K1 K2star := rfl                           -- `τ'` の定義
@@ -166,13 +176,16 @@ theorem tauPlusPrime_eq_tauPlus (K1 K2star : ℂ) :
     tauPlusPrime M K1 K2star = tauPlus M K1 K2star := by
   -- `sign_flip_conjugation` の可逆な `U`（`UU^{-1} = I`・`U^{-1}U = I`）と `US_1^{(+)}U^{-1} = -S_1^{(+)}`
   obtain ⟨⟨hU, hU'⟩, hUS1⟩ := Uflip_conj_S1plus (M := M) K1
-  set S1 := (Complex.I * K1) • H1plus M with hS1
-  set S2 := (Complex.I * K2star) • H2 M with hS2
+  -- `S_1 := S_1^{(+)}`・`S_2` は `iH_is_real_symmetric` の置き方
+  have hUS1' : Uflip M * S1plusMat M K1 * UflipInv M = -(S1plusMat M K1) := hUS1
+  have hUS2' : Uflip M * S2Mat M K2star * UflipInv M = -(S2Mat M K2star) := Uflip_conj_S2 K2star
+  set S1 := S1plusMat M K1 with hS1
+  set S2 := S2Mat M K2star with hS2
   calc tauPlusPrime M K1 K2star
       = (matExp (-S1) * matExp (-S2)).trace := rfl                     -- `τ'` の定義
     _ = (matExp (Uflip M * S1 * UflipInv M) * matExp (Uflip M * S2 * UflipInv M)).trace := by
         -- `sign_flip_conjugation` の `US_1^{(+)}U^{-1} = -S_1^{(+)}`、`US_2U^{-1} = -S_2` を右辺から左辺へ
-        rw [hUS1, Uflip_conj_S2]
+        rw [hUS1', hUS2']
     _ = ((Uflip M * matExp S1 * UflipInv M) * (Uflip M * matExp S2 * UflipInv M)).trace := by
         -- `conjugation_commutes_with_matrix_exp`（`B → U`、`X → S_1, S_2`）を右辺から左辺へ（`Uflip_conj_matExp`）
         rw [Uflip_conj_matExp _ _ hU hU' S1, Uflip_conj_matExp _ _ hU hU' S2]

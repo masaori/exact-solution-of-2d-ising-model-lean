@@ -27,7 +27,7 @@
 | 実成分で組んだ `W` の成分が正（人手に無い。人手 `W_real_has_positive_entries` と同じ手順で主張の形から導く） | `physicalSymTransferR_pos`・`W_has_positive_entries_physical` |
 
 人手の `W` は複素行列 `physicalSymTransferC` で、Step 1〜3 は複素行列のまま計算する（Lean も同じ）。
-実成分で組んだ `W`（`physicalSymTransferR`）は、`EvenSectorBridge` や Rayleigh 商が受け取る実行列で、
+実成分で組んだ `W`（`physicalSymTransferR`）は、Rayleigh 商が受け取る実行列で、
 `physicalSymTransferC_eq_map`（`W` は実成分の行列の `ℂ` への埋め込み）でつながる。
 
 人手の主張の形 `W_has_positive_entries` は、人手の Step 3 の結びどおり `w := (b(μ)v(μ,μ'))b(μ')` と取り、
@@ -36,7 +36,7 @@
 `ClaimEpsilonRealCommutesWithWRealAndWRealHasPositiveEntries.lean` の `W_has_positive_entries_as_inclusion` で、
 人手の最後の段どおり `ι` の全射性で `W_has_positive_entries` から導く。
 
-`EvenSectorBridge` が受け取る形 `∀ k l, 0 < W k l`（実成分で組んだ `W`）は `physicalSymTransferR_pos` で、
+実成分で組んだ `W` で述べた形 `∀ k l, 0 < W k l` は `physicalSymTransferR_pos` で、
 人手 `W_real_has_positive_entries` の証明と同じく、`ι` の全射性で `k = ι(μ)`・`l = ι(μ')` と書き、主張の形の `w` について
 `((W_ℝ)_{kl})_ℂ = W_{kl} = w_ℂ` から `ℝ → ℂ` の単射性で導く。
 

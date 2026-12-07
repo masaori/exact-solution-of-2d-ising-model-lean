@@ -19,7 +19,7 @@
 `Ising2D.checkZ_conjTranspose` / `checkY_conjTranspose`
 （`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimCheckQHermitian.lean`）と、係数の共役 `star_checkP` から
 本ファイルで証明する（`checkPsiDag_conjTranspose`）。`star_checkP` は人手 `check_number_operator_is_hermitian` (3) の
-`\overline{α_μ} = -α_ν` の主鎖 13 行と準備 (a)〜(d) に 1 段ずつ対応し、`complex_conjugate_of_inverse`・`checkD_ne_zero`・
+`\overline{α_μ} = -α_ν` の主鎖 13 行と準備 (a)〜(d) に 1 段ずつ対応し、`complex_conjugate_of_inverse`・`checkU_ne_zero`・`gamma2_thetaTilde_ne_zero`・
 `gamma2_neg_thetaTilde_eq`・`gamma2_thetaTilde_conj`・`gamma2_neg_thetaTilde_conj` を使う。これが**噛み合わせのための橋渡し補題**である。
 `star_checkQ` は同じ (3) の準備 (f)（`\overline{β} = β`、`β = 1_ℂ/u`）の 8 行に 1 段ずつ対応し（`1_ℂ` を略記 `r_ℂ` の `r = 1` と読み替える 2 段を挟む）、`complex_conjugate_of_inverse`・`checkU_ne_zero`・準備 (b) の `star_two_mul_sqrtM` を使う。
 -/
@@ -213,17 +213,24 @@ theorem check_hermitian_prep_inv_neg_one_mul {d : ℂ} (hd : d ≠ 0) :
 /-- **人手 `check_number_operator_is_hermitian` (3) の `\overline{α_μ} = -α_ν`**（人手の主鎖 13 行）。
 `α_μ` は Lean の `checkP K M μ = -(r_ℂ)/(2 √M γ_2(-θ̃_μ))`（`def_check_fermi` の読みの `(-(r_ℂ))/d_μ`）、
 `-α_ν` の `α_ν` は `checkP K M ν`（`ν := M+1-μ`）で、分子の `r_ν` は `checkR_conj` で `r_μ` に等しい。
-引数が `IsingParam`（結合定数が正）なのは、`d_μ, d_ν ∈ ℂ^×`（`checkD_ne_zero`、人手の `diagonalization_check_P_D` Step 1）に
-`γ_2(-θ̃) ≠ 0` が要り、それが結合定数の正値性を使うからである。 -/
+引数が `IsingParam`（結合定数が正）なのは、`d_μ, d_ν ∈ ℂ^×`（人手の `diagonalization_check_P_D` Step 1。`u ≠ 0` は `checkU_ne_zero`、
+`γ_2(-θ̃) = -\overline{γ_2(θ̃)} ≠ 0` は `gamma2_neg_thetaTilde_eq` と `gamma2_thetaTilde_ne_zero`）に `γ_2(θ̃) ≠ 0` が要り、
+それが結合定数の正値性を使うからである。 -/
 theorem star_checkP (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
     star (checkP P.const M μ) = -checkP P.const M ((M : ℤ) + 1 - μ) := by
   set r : ℂ := ((checkR P.const M μ : ℝ) : ℂ) with hr
   set dμ : ℂ := 2 * sqrtM M * gamma2 P.const (-thetaTilde M μ) with hdμ
   set dν : ℂ := 2 * sqrtM M * gamma2 P.const (-thetaTilde M ((M : ℤ) + 1 - μ)) with hdν
-  have hdμ0 : dμ ≠ 0 := checkD_ne_zero P hM μ
-                                      -- `d_μ ∈ ℂ^×`（`diagonalization_check_P_D` の Step 1 を `μ` に）
-  have hdν0 : dν ≠ 0 := checkD_ne_zero P hM ((M : ℤ) + 1 - μ)
-                                      -- `d_ν ∈ ℂ^×`（同じ Step 1 を `ν` に）
+  -- `d = u b ∈ ℂ^×`（`diagonalization_check_P_D` の Step 1。`u ≠ 0` と、`b = γ_2(-θ̃) = -\overline{γ_2(θ̃)}`
+  -- （`relation_of_gamma_2_theta_tilde` (1)）が `γ_2(θ̃) ≠ 0`（`gamma_2_theta_tilde_nonzero`）から `0` でないこと）
+  have hd0 : ∀ ν : ℤ, (2 : ℂ) * sqrtM M * gamma2 P.const (-thetaTilde M ν) ≠ 0 := fun ν =>
+    mul_ne_zero (checkU_ne_zero hM) (by
+      rw [gamma2_neg_thetaTilde_eq]
+      exact neg_ne_zero.mpr (star_ne_zero.mpr (gamma2_thetaTilde_ne_zero P hM ν)))
+  have hdμ0 : dμ ≠ 0 := hd0 μ
+                                      -- `d_μ ∈ ℂ^×`（`μ` に）
+  have hdν0 : dν ≠ 0 := hd0 ((M : ℤ) + 1 - μ)
+                                      -- `d_ν ∈ ℂ^×`（`ν` に）
   calc star (checkP P.const M μ)
       = star ((-r) / dμ) := rfl
                                       -- 1 行目: 前置きの `α_μ = (-(r_ℂ))/d_μ`（`def_check_fermi` の読み。Lean の `checkP` の定義）

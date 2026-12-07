@@ -2702,9 +2702,7 @@ targets=(
   Ising2D.CheckFermi.nOp
   Ising2D.CheckFermi.nOp_def
   Ising2D.CheckFermi.cre_sq
-  Ising2D.CheckFermi.ann_sq
   Ising2D.CheckFermi.ann_mul_cre
-  Ising2D.CheckFermi.nOp_mul_self
   Ising2D.CheckFermi.commute_cre_nOp
   Ising2D.CheckFermi.commute_ann_nOp
   Ising2D.CheckFermi.commute_nOp_nOp
@@ -2736,6 +2734,7 @@ targets=(
   Ising2D.CheckFermi.commute_epsilon_Qproj_succ_of_necSuf
   Ising2D.CheckFermi.ann_conjTranspose
   Ising2D.CheckFermi.nOp_conjTranspose
+  Ising2D.CheckFermi.defFactor_comm_of_commute_nOp
   Ising2D.CheckFermi.Qproj_conjTranspose
   Ising2D.epsilon_anticomm_checkZ
   Ising2D.epsilon_anticomm_checkY
@@ -2749,7 +2748,6 @@ targets=(
   Ising2D.CheckFermi.finrank_range_Qproj
   Ising2D.CheckFermi.exists_Qproj_spanning_vector
   Ising2D.CheckFermi.Qproj_mulVec_generator
-  Ising2D.CheckFermi.exists_Qproj_generator
   Ising2D.CheckFermi.Qproj_mulVec_epsilon_mulVec_generator
   Ising2D.CheckFermi.generator_eq_eta_mul_eta_smul
   Ising2D.CheckFermi.eta_mul_eta_sub_one_smul_generator
@@ -2797,7 +2795,6 @@ targets=(
   Ising2D.CheckFermi.eq_of_mul_Qproj_eq
   Ising2D.CheckFermi.epsilon_eq_parityProd
   Ising2D.checkLambda
-  Ising2D.checkLambda_le_univ
   Ising2D.VPlusData
   Ising2D.VPlusData.lamMax
   Ising2D.VPlusData.checkLambda_le_lamMax
@@ -2868,20 +2865,17 @@ targets=(
   Ising2D.cvec_mulVec
   Ising2D.cvec_dotProduct
   Ising2D.star_dotProduct_self
-  Ising2D.EvenSectorBridge
-  Ising2D.EvenSectorBridge.quad_Qproj
-  Ising2D.EvenSectorBridge.sum_quad_Qproj
-  Ising2D.EvenSectorBridge.quad_Vr_eq_sum
-  Ising2D.EvenSectorBridge.quad_le_lamMax
-  Ising2D.EvenSectorBridge.reVec
-  Ising2D.EvenSectorBridge.reVec_eigen
-  Ising2D.EvenSectorBridge.exists_real_max_eigenvector
-  Ising2D.EvenSectorBridge.c_plus_equals_lamMax
-  Ising2D.EvenSectorBridge.exists_maximizer
-  Ising2D.EvenSectorBridge.lamMax_eq_LambdaM
-  Ising2D.EvenSectorBridge.rayleighSup_le_two_mul_LambdaM
+  Ising2D.star_finset_sum_of_complex
+  Ising2D.vecMul_conjTranspose_star
+  Ising2D.mulVec_star_of_real_entries
+  Ising2D.star_ofReal_smul
+  Ising2D.cvec_smul
+  Ising2D.exists_cvec_eq_of_star_eq_self
+  Ising2D.ofReal_quad_physicalSymTransferR
+  Ising2D.physicalSymTransferC_mulVec_eq_VPlus_mulVec
+  Ising2D.quad_physicalSymTransferR_le_lamMax
+  Ising2D.exists_even_unit_real_max_eigenvector
   Ising2D.c_le_twice_c_plus_physical
-  Ising2D.EvenSectorBridge.rayleighSup_sandwich_LambdaM
   Ising2D.onsager_limit_in_N_row
   Ising2D.onsager_limit_in_M
   Ising2D.onsager_exact_solution
@@ -2895,7 +2889,6 @@ targets=(
   Ising2D.NecSuf.mul_exp_eq_of_mul_eq_smul
   Ising2D.CheckIdx.card
   Ising2D.conjIdx_involutive
-  Ising2D.tensorPow_two_torsion_free
   Ising2D.CheckFermiSetup.acomm_cre_ann
   Ising2D.CheckFermiSetup.cre_sq
   Ising2D.CheckFermiSetup.ann_sq
@@ -3248,6 +3241,8 @@ targets=(
   Ising2D.constant_c_steps_four_five_of_necSuf
   Ising2D.c_ne_zero_of_VPlus_eq_smul
   Ising2D.constant_c_value_even_sector
+  Ising2D.constant_c_value_even_sector_checkFermiSetupOf
+  Ising2D.VPlus_mul_Qproj_checkFermiSetupOf
   Ising2D.VPlus_mul_Qproj
   Ising2D.Qproj_mul_VPlus
   Ising2D.VPlus_mulVec_of_mem_range
@@ -3289,28 +3284,17 @@ targets=(
   Ising2D.checkFermiSetupOf_Vprime
   Ising2D.star_ofReal_self
   Ising2D.checkGam
-  Ising2D.checkGam_pos
   Ising2D.vPlusDataOf
   Ising2D.vPlusDataOf_V
   Ising2D.vPlusDataOf_C
   Ising2D.vPlusDataOf_gam
-  Ising2D.halfS1plus_isRealSymmetric
-  Ising2D.V1plusHalf_isRealSymmetric
-  Ising2D.V2H2Form_hasRealEntries
-  Ising2D.VPlus_hasRealEntries
-  Ising2D.eq_map_reMat
-  Ising2D.vPlusDataOf_V_eq_map
   Ising2D.epsProjPlus_mulVec_of_even
   Ising2D.W_mulVec_eq_VPlus_mulVec_of_even
-  Ising2D.hWV_physical
   Ising2D.epsProjPlus_mulVec_of_even_of_necSuf
   Ising2D.W_mulVec_eq_VPlus_mulVec_of_even_of_necSuf
   Ising2D.NecSuf.invProj_smul_of_fixed
   Ising2D.NecSuf.smul_eq_of_mul_proj_eq
-  Ising2D.physicalSymTransferR_isSymm
   Ising2D.physicalSymTransferR_posDef
-  Ising2D.physicalSymTransferR_nonneg
-  Ising2D.physicalEvenSectorBridge
   Ising2D.openChainD0
   Ising2D.boundaryG
   Ising2D.nextSite_lastSite

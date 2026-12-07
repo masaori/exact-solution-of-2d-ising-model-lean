@@ -5438,7 +5438,7 @@ T_B\bigl(\exp(X)\bigr)
     origin: { path: "structured-latex/content/017_even_sector_eigenvalues.ts", ordinal: 11 },
     title: { tex: String.raw`c = \bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}` },
     labels: ["constant_c_value_even_sector"],
-    lean: ["Ising2D.constant_c_value_even_sector"],
+    lean: ["Ising2D.constant_c_value_even_sector_checkFermiSetupOf", "Ising2D.constant_c_value_even_sector"],
     statement: [
       paragraph([
         ref("V_plus_eq_c_check_Vprime"),
@@ -6024,7 +6024,7 @@ V^{(+)}
     origin: { path: "structured-latex/content/017_even_sector_eigenvalues.ts", ordinal: 12 },
     title: { tex: String.raw`V^{(+)} \text{ の固有値}` },
     labels: ["eigenvalues_of_V_plus"],
-    lean: ["Ising2D.VPlus_mul_Qproj", "Ising2D.Qproj_mul_VPlus", "Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.exists_checkBigLambda_eq_of_eigenvalue", "Ising2D.gval_empty_eq_neg_half_sum", "Ising2D.gval_univ_eq_half_sum", "Ising2D.gval_empty_le_gval", "Ising2D.gval_le_gval_univ", "Ising2D.real_exp_le_exp_of_le", "Ising2D.checkBigLambda_empty_le_checkBigLambda", "Ising2D.checkBigLambda_le_checkBigLambda_univ", "Ising2D.checkBigLambda_max_eq", "Ising2D.checkBigLambda_min_eq", "Ising2D.checkBigLambda_max_mul_min", "Ising2D.checkBigLambda_max_mul_min_eq_sq_prefactor", "Ising2D.checkBigLambda_max_mul_min_eq_c_sq"],
+    lean: ["Ising2D.VPlus_mul_Qproj_checkFermiSetupOf", "Ising2D.VPlus_mul_Qproj", "Ising2D.Qproj_mul_VPlus", "Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.exists_checkBigLambda_eq_of_eigenvalue", "Ising2D.gval_empty_eq_neg_half_sum", "Ising2D.gval_univ_eq_half_sum", "Ising2D.gval_empty_le_gval", "Ising2D.gval_le_gval_univ", "Ising2D.real_exp_le_exp_of_le", "Ising2D.checkBigLambda_empty_le_checkBigLambda", "Ising2D.checkBigLambda_le_checkBigLambda_univ", "Ising2D.checkBigLambda_max_eq", "Ising2D.checkBigLambda_min_eq", "Ising2D.checkBigLambda_max_mul_min", "Ising2D.checkBigLambda_max_mul_min_eq_sq_prefactor", "Ising2D.checkBigLambda_max_mul_min_eq_c_sq"],
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),

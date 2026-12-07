@@ -16,9 +16,10 @@
   `V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`,
   `Λ̌_ε = (2 sinh 2K_2)^{M/2} exp(∑_{μ∈𝓜̌} γ(θ̃_μ)h(ε(μ)))`（`h` は `def_half_sign_of_binary_value`）
 
-を主張する（章 017、Lean 未形式化）。これを構造 `Ising2D.VPlusData` として受け取る。
-`C = (2 sinh 2K_2)^{M/2} > 0` と `γ(θ̃_μ) > 0`（原文 `gamma_theta_tilde_mu_positive`、
-章 015 の `gamma1_gt_1_theta_tilde` の帰結）も仮定に含める。
+を主張する（章 017）。構造 `Ising2D.VPlusData` は `V^{(+)}`・`(2 sinh 2K_2)^{M/2}`・`γ(θ̃_μ)` の値と、その具体版を
+`F` の `Q̌_ε` へ運ぶのに要る組（章 017 の `ψ̌` の組と二つの `Q̌_ε` の一致、`V^{(+)} = cV̌'`）を持つ。
+Step 1 の `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε` は `VPlusData.V_mul_Qproj` で、`eigenvalues_of_V_plus` (1) の具体版 `VPlus_mul_Qproj` を当てたものである。
+Step 6 の `γ(θ̃_μ) > 0`（原文 `gamma_theta_tilde_mu_positive`）は、欄 `hgamEq` の `γ_μ = γ(θ̃_μ)` に具体版 `gammaFn_thetaTilde_pos` を当てて出す。
 **`γ(θ̃_μ) > 0` が半整数運動量に固有の要点であり、これがあるので `sinh` の積が `0` にならない。**
 
 ## 人手の ℂ の公理と略記の読み方
@@ -47,6 +48,9 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonEigenvalueOnCheckQ
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGammaThetaTildeMuPositive
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckVprime
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGammaTildeMu
+import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlus
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSecondTransferMatrixPauliForm
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfSumOverBinaryWords
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfRealProducts
@@ -79,24 +83,24 @@ variable {M : ℕ}
 noncomputable def checkLambda (C : ℝ) (gam : Fin M → ℝ) (T : Finset (Fin M)) : ℝ :=
   C * Real.exp (∑ μ : Fin M, gam μ * ((if μ ∈ T then (1 : ℝ) else 0) - 1 / 2))
 
-/-- `Λ̌_ε ≤ Λ̌_{(1,…,1)}`（原文 `eigenvalues_of_V_plus` (2)）。 -/
-theorem checkLambda_le_univ {C : ℝ} (hC : 0 < C) {gam : Fin M → ℝ} (hgam : ∀ μ, 0 < gam μ)
-    (T : Finset (Fin M)) : checkLambda C gam T ≤ checkLambda C gam Finset.univ := by
-  unfold checkLambda
-  refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hC.le
-  refine Finset.sum_le_sum fun μ _ => ?_
-  by_cases h : μ ∈ T
-  · simp [h]
-  · rw [if_neg h, if_pos (Finset.mem_univ μ)]
-    nlinarith [hgam μ]
+/-- `Fin M` と章「`V^{(+)}` の固有値」の添字型 `CheckIdx M = 𝓜̌` の間の全単射（`j` を写像の像 `finIndexToZZ M j` へ送る
+`CheckFermiSetup.checkIdxOfFin`。`def_index_set_from_one_to_n`）。 -/
+noncomputable def finCheckIdxEquiv (M : ℕ) : Fin M ≃ CheckIdx M :=
+  Equiv.ofBijective CheckFermiSetup.checkIdxOfFin
+    ⟨CheckFermiSetup.checkIdxOfFin_injective, CheckFermiSetup.checkIdxOfFin_surjective⟩
 
-/-- **章「V^{(+)} の固有値」から受け取る入力**（`eigenvalues_of_V_plus` の結論）。 -/
+theorem star_ofReal_self (r : ℝ) : star ((r : ℝ) : ℂ) = ((r : ℝ) : ℂ) := by
+  rw [Complex.star_def, Complex.conj_ofReal]
+
+/-- **章「V^{(+)} の固有値」から受け取る入力**。`V^{(+)}`・`(2 sinh 2K_2)^{M/2}`・`γ(θ̃_μ)` を結合定数 `P` で定め、
+`eigenvalues_of_V_plus` の具体版を当てるのに要る `ψ̌` の組 `Fs`（添字 `𝓜̌ = CheckIdx M`）と `V^{(+)} = cV̌'` を持つ。
+`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε` と `Λ̌_ε ≤ Λ̌_{(1,…,1)}` は欄ではなく、`eigenvalues_of_V_plus` (1)・(2) の具体版から
+`VPlusData.V_mul_Qproj`・`VPlusData.checkLambda_le_lamMax` で出す。 -/
 structure VPlusData (M : ℕ) (F : CheckFermi M) where
   /-- `V^{(+)}` -/
   V : TensorPow M
   /-- `(2 sinh 2K_2)^{M/2}` -/
   C : ℝ
-  hC : 0 < C
   /-- `γ(θ̃_μ)` を定める `K_1, K_2` -/
   P : IsingParam
   /-- `γ(θ̃_μ)` -/
@@ -104,20 +108,86 @@ structure VPlusData (M : ℕ) (F : CheckFermi M) where
   /-- `γ_μ` は `def_gamma_theta` の `γ(θ̃_μ)`（人手の `μ` は写像の像 `finIndexToZZ M μ`。`def_index_set_from_one_to_n`）。
   Step 6 はこの値から `gamma_theta_tilde_mu_positive` で `γ(θ̃_μ) > 0` を出す。 -/
   hgamEq : ∀ μ, gam μ = gammaFn P (thetaTilde M (finIndexToZZ M μ))
-  /-- `γ(θ̃_μ) > 0`（`Λ̌_ε ≤ Λ̌_max` の比較 `checkLambda_le_lamMax` が使う） -/
-  hgam : ∀ μ, 0 < gam μ
-  hV : ∀ T : Finset (Fin M),
-    V * F.Qproj T = ((checkLambda C gam T : ℝ) : ℂ) • F.Qproj T
+  /-- `V^{(+)}` は `def_V_plus` の `V^{(+)}`（`V_2` を `V2_exponential_representation` の右辺で書いた `VPlus`） -/
+  hVdef : V = VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
+  /-- `C` は `def_second_transfer_matrix_prefactor` の `(2 sinh 2K_2)^{M/2}` -/
+  hCdef : C = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2)
+  /-- 章「V^{(+)} の固有値」の `ψ̌` の組（添字 `𝓜̌ = CheckIdx M`） -/
+  Fs : CheckFermiSetup M
+  /-- 運ぶ段: `F` の `Q̌_T` と `Fs` の `Q̌_{e(T)}`（`e = finCheckIdxEquiv M`）は同じ行列 -/
+  hQ : ∀ T : Finset (Fin M), F.Qproj T = Fs.Qproj (T.map (finCheckIdxEquiv M).toEmbedding)
+  /-- `V_plus_eq_c_check_Vprime` の `c` -/
+  c : ℂ
+  /-- `V_plus_eq_c_check_Vprime` の `V^{(+)} = cV̌'` -/
+  hVc : VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
+    = c • Fs.Vprime (fun i => gammaTilde P M i.1)
 
 namespace VPlusData
 
 variable {F : CheckFermi M} (D : VPlusData M F)
 
+/-- `(2 sinh 2K_2)^{M/2} > 0`。底の `2 sinh 2K_2 > 0` は `def_second_transfer_matrix_prefactor` の底の正値性。 -/
+theorem C_pos : 0 < D.C := by
+  rw [D.hCdef]
+  exact Real.rpow_pos_of_pos (secondTransferPrefactor_base_pos D.P.K2_pos) _
+
+/-- `s_2 = sinh 2K_2 > 0`（`def_second_transfer_matrix_prefactor` の底の正値性 `2 sinh 2K_2 > 0` から）。 -/
+theorem s2_pos : 0 < Real.sinh (2 * D.P.K2) := by
+  have h := secondTransferPrefactor_base_pos D.P.K2_pos
+  linarith
+
+/-- 運ぶ段: `eigenvalues_of_V_plus` の `Λ̌_{e(T)}`（`checkBigLambda`。`ǧ(ε) = Σ_{μ∈𝓜̌} γ(θ~_μ) h(ε(μ))`）と
+`checkLambda`（`h(ε(μ))` を `χ_T(μ) − ½` と書く）は同じ実数。`ǧ` を `gval_eq_sum_fin_real` で `Fin M` の和に開き、
+各項の `h(ε(μ))` を `def_half_sign_of_binary_value` の `h(1) = ½`・`h(0) = −(½)` で読む。人手の証明の行ではない。 -/
+theorem checkBigLambda_eq_checkLambda (T : Finset (Fin M)) :
+    checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1) (Real.sinh (2 * D.P.K2))
+        (T.map (finCheckIdxEquiv M).toEmbedding)
+      = checkLambda D.C D.gam T := by
+  rw [D.hCdef]
+  unfold checkBigLambda checkLambda
+  rw [gval_eq_sum_fin_real]
+  congr 2
+  refine Finset.sum_congr rfl fun j _ => ?_
+  have hj : CheckFermiSetup.checkIdxOfFin j = finCheckIdxEquiv M j := rfl
+  rw [hj, D.hgamEq j]
+  congr 1
+  by_cases hT : j ∈ T
+  · rw [binOfMem_of_mem (Finset.mem_map_equiv.2 (by simpa using hT)), halfSign_one, if_pos hT]
+    norm_num
+  · rw [binOfMem_of_not_mem (fun h => hT (by simpa using Finset.mem_map_equiv.1 h)), halfSign_zero, if_neg hT]
+    norm_num
+
+/-- `eigenvalues_of_V_plus` (1) の `V^{(+)} Q̌_ε = (Λ̌_ε)_ℂ Q̌_ε` を `F` の `Q̌_ε` で述べたもの。2 段目が具体版 `VPlus_mul_Qproj` で、
+1 段目と 3 段目は二つの `Q̌_ε`（欄 `hQ`）と二つの `Λ̌_ε`（`checkBigLambda_eq_checkLambda`）の付け替え（運ぶ段）である。 -/
+theorem V_mul_Qproj (T : Finset (Fin M)) :
+    D.V * F.Qproj T = ((checkLambda D.C D.gam T : ℝ) : ℂ) • F.Qproj T :=
+  calc D.V * F.Qproj T
+      = VPlus M (Real.sinh (2 * D.P.K2)) (D.P.K1 : ℂ) (D.P.K2star : ℂ)
+          * D.Fs.Qproj (T.map (finCheckIdxEquiv M).toEmbedding) := by
+        rw [D.hVdef, D.hQ T]                            -- 運ぶ段（`V^{(+)}` の形と、二つの `Q̌_ε` は同じ行列）
+    _ = ((checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1) (Real.sinh (2 * D.P.K2))
+            (T.map (finCheckIdxEquiv M).toEmbedding) : ℝ) : ℂ)
+          • D.Fs.Qproj (T.map (finCheckIdxEquiv M).toEmbedding) :=
+        VPlus_mul_Qproj D.Fs _ (star_ofReal_self D.P.K1) (star_ofReal_self D.P.K2star) D.s2_pos D.hVc _
+                                                        -- `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = (Λ̌_ε)_ℂQ̌_ε`
+    _ = ((checkLambda D.C D.gam T : ℝ) : ℂ) • F.Qproj T := by
+        rw [D.checkBigLambda_eq_checkLambda T, ← D.hQ T] -- 運ぶ段（二つの `Λ̌_ε`・`Q̌_ε` を戻す）
+
 /-- `Λ̌_{max} = Λ̌_{(1,…,1)}`。 -/
 noncomputable def lamMax : ℝ := checkLambda D.C D.gam (Finset.univ : Finset (Fin M))
 
+/-- `Λ̌_ε ≤ Λ̌_{(1,…,1)}`。2 段目が `eigenvalues_of_V_plus` (2) の大小の比較の具体版 `checkBigLambda_le_checkBigLambda_univ` で、
+ほかの段は二つの `Λ̌_ε` の付け替え（`checkBigLambda_eq_checkLambda`）と `e((1,…,1)) = (1,…,1)`（運ぶ段）である。 -/
 theorem checkLambda_le_lamMax (T : Finset (Fin M)) : checkLambda D.C D.gam T ≤ D.lamMax :=
-  checkLambda_le_univ D.hC D.hgam T
+  calc checkLambda D.C D.gam T
+      = checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1) (Real.sinh (2 * D.P.K2))
+          (T.map (finCheckIdxEquiv M).toEmbedding) := (D.checkBigLambda_eq_checkLambda T).symm
+    _ ≤ checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1) (Real.sinh (2 * D.P.K2)) Finset.univ :=
+        checkBigLambda_le_checkBigLambda_univ D.Fs D.P _ (fun _ => rfl) D.s2_pos _
+    _ = checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1) (Real.sinh (2 * D.P.K2))
+          ((Finset.univ : Finset (Fin M)).map (finCheckIdxEquiv M).toEmbedding) := by
+        rw [Finset.map_univ_equiv]
+    _ = D.lamMax := D.checkBigLambda_eq_checkLambda Finset.univ
 
 /-! ## Step 1: トレースの分解 -/
 
@@ -148,7 +218,7 @@ theorem trace_epsilon_mul_V_step1 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusD
         congr 1; funext ε; rw [mat_mult_associative_tensorPow] -- `mat_mult_associative` を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
           (epsilon (r + 1) * (((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) • F.Qproj (CheckFermi.finsetOfWord ε))).trace) := by
-        congr 1; funext ε; rw [D.hV]                    -- `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε` を各項へ同時に
+        congr 1; funext ε; rw [D.V_mul_Qproj]           -- `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε` を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
           (((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) • (epsilon (r + 1) * F.Qproj (CheckFermi.finsetOfWord ε))).trace) := by
         congr 1; funext ε; rw [mul_smul_matrix_tensorPow]
@@ -567,7 +637,7 @@ theorem trace_epsilon_mul_V :
         rw [← Finset.mul_sum, F.sum_Qproj, mul_one]
       rw [hdecomp, Matrix.trace_sum]
       refine Finset.sum_congr rfl fun T _ => ?_
-      rw [mat_mult_associative_tensorPow, D.hV T, Matrix.mul_smul, F.epsilon_mul_Qproj T, smul_smul, Matrix.trace_smul,
+      rw [mat_mult_associative_tensorPow, D.V_mul_Qproj T, Matrix.mul_smul, F.epsilon_mul_Qproj T, smul_smul, Matrix.trace_smul,
         F.trace_Qproj T, smul_eq_mul, mul_one, mul_comm]
     rw [hsum]
     simp [traceFactor, checkLambda, Finset.univ_eq_empty]
@@ -621,7 +691,7 @@ theorem prod_two_sinh_gam_half_pos {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlus
 /-- **原文 Step 6** の 5 本目の鎖（(2) の不等号）:
 `ϰ = (2sinh 2K_2)^{M_col/2}Π_{μ=1}^{M_col}2sinh(γ(θ̃_μ)/2) > 0`（人手の `M_col` が Lean の `r + 1`、
 `(2sinh 2K_2)^{M_col/2}` が `D.C`。`def_second_transfer_matrix_prefactor` の `(2sinh 2K_2)^{M_col/2} ∈ ℝ_{>0}` は
-`VPlusData` の入力 `D.hC`）。必要十分版は置かない（Step 6 の 5 本の鎖が効かせるのは、引いた
+`VPlusData.C_pos`）。必要十分版は置かない（Step 6 の 5 本の鎖が効かせるのは、引いた
 `cosh_sinh_basic_properties` (3)・`finite_product_of_positive_reals_is_positive`・`def_real_quotient`・
 `real_two_is_nonzero`・`real_inverse_of_positive_is_positive`・`real_zero_less_than_two`
 （それぞれ必要十分版あり。`def_real_quotient` は定義）と `real_product_of_positives_is_positive`（必要十分版なし）だけで、
@@ -630,9 +700,9 @@ theorem traceFactor_pos_step6 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusData 
     D.traceFactor > 0 :=
   calc D.traceFactor
       = D.C * ∏ μ, 2 * Real.sinh (D.gam μ / 2) := rfl  -- `ϰ` の置き方
-    _ > 0 := real_product_of_positives_is_positive _ _ D.hC D.prod_two_sinh_gam_half_pos
+    _ > 0 := real_product_of_positives_is_positive _ _ D.C_pos D.prod_two_sinh_gam_half_pos
                                                         -- `real_product_of_positives_is_positive`（`a → (2sinh 2K_2)^{M_col/2}, b → Π…`）に、
-                                                        -- `D.hC` の `(2sinh 2K_2)^{M_col/2} > 0` と直前の鎖を当てる
+                                                        -- `D.C_pos` の `(2sinh 2K_2)^{M_col/2} > 0` と直前の鎖を当てる
 
 end VPlusData
 
@@ -645,7 +715,7 @@ variable {F : CheckFermi M} (D : VPlusData M F)
 mathlib の `simp` で閉じる。 -/
 theorem traceFactor_pos : 0 < D.traceFactor := by
   match M, F, D with
-  | 0, F, D => simpa [traceFactor] using D.hC
+  | 0, F, D => simpa [traceFactor] using D.C_pos
   | r + 1, F, D => exact traceFactor_pos_step6 D
 
 /-! ## Step 7: (3) の同値

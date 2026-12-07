@@ -3636,7 +3636,7 @@ v^\top W_{\mathbb{R}}v
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 10 },
     title: { tex: String.raw`\check{n}_\mu, \check{Q}_\epsilon \text{ はエルミート}` },
     labels: ["check_number_operator_is_hermitian"],
-    lean: ["Ising2D.Z_conjTranspose", "Ising2D.Y_conjTranspose", "Ising2D.checkZ_conjTranspose", "Ising2D.checkY_conjTranspose", "Ising2D.checkPsiDag_conjTranspose", "Ising2D.star_checkP", "Ising2D.siteProd_conjTranspose", "Ising2D.siteProd_conjTranspose_apply", "Ising2D.siteOp_conjTranspose_of_conjTranspose_eq", "Ising2D.jw_conjTranspose_of_siteOp_conjTranspose_eq", "Ising2D.CheckFermi.nOp_conjTranspose", "Ising2D.CheckFermi.Qproj_conjTranspose", "Ising2D.CheckFermi.ann_conjTranspose", "Ising2D.CheckFermi.star_dotProduct_Qproj_mulVec"],
+    lean: ["Ising2D.Z_conjTranspose", "Ising2D.Y_conjTranspose", "Ising2D.checkZ_conjTranspose", "Ising2D.checkY_conjTranspose", "Ising2D.checkPsiDag_conjTranspose", "Ising2D.star_checkP", "Ising2D.siteProd_conjTranspose", "Ising2D.siteProd_conjTranspose_apply", "Ising2D.siteOp_conjTranspose_of_conjTranspose_eq", "Ising2D.jw_conjTranspose_of_siteOp_conjTranspose_eq", "Ising2D.CheckFermi.nOp_conjTranspose", "Ising2D.CheckFermi.Qproj_conjTranspose", "Ising2D.CheckFermi.defFactor_comm_of_commute_nOp", "Ising2D.CheckFermi.ann_conjTranspose", "Ising2D.CheckFermi.star_dotProduct_Qproj_mulVec", "Ising2D.vecMul_conjTranspose_star"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -4324,7 +4324,7 @@ x^*\check{Q}_\epsilon x
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 11 },
     title: { tex: String.raw`c_+(M_{\mathrm{col}}) = \Lambda^{(1/2)}_{M_{\mathrm{col}}}` },
     labels: ["c_plus_equals_Lambda_half_integer"],
-    lean: ["Ising2D.c_plus_eq_LambdaM_half_physical", "Ising2D.epsProjPlus_mulVec_of_even", "Ising2D.W_mulVec_eq_VPlus_mulVec_of_even", "Ising2D.hWV_physical"],
+    lean: ["Ising2D.c_plus_eq_LambdaM_half_physical", "Ising2D.ofReal_quad_physicalSymTransferR", "Ising2D.epsProjPlus_mulVec_of_even", "Ising2D.W_mulVec_eq_VPlus_mulVec_of_even", "Ising2D.physicalSymTransferC_mulVec_eq_VPlus_mulVec", "Ising2D.quad_physicalSymTransferR_le_lamMax", "Ising2D.exists_even_unit_real_max_eigenvector", "Ising2D.mulVec_star_of_real_entries", "Ising2D.star_ofReal_smul", "Ising2D.cvec_smul", "Ising2D.exists_cvec_eq_of_star_eq_self"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

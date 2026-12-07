@@ -142,14 +142,6 @@ theorem conjIdx_involutive (M : ℕ) : Function.Involutive (conjIdx M) := by
 theorem conjIdx_injective (M : ℕ) : Function.Injective (conjIdx M) :=
   (conjIdx_involutive M).injective
 
-/-! ## `Mat(2^M, ℂ)` に 2-捩れが無いこと（原文 `check_number_operator_idempotent` (1) で使う） -/
-
-/-- `Mat(2^M, ℂ)` の `x` について `x + x = 0` なら `x = 0`（人手 `matrix_sum_with_itself_zero_implies_zero` の `Mat(2^M, ℂ)` の場合）。
-必要十分版 `NecSuf.sq_eq_zero_of_acomm_self`・`NecSuf.num_mul_num` が、環の公理と反交換関係のほかに仮定する唯一の性質で、
-導出の `*_of_necSuf`（`DefinitionCheckNumberOperatorFromNecSuf.lean`）はこれを渡す。 -/
-theorem tensorPow_two_torsion_free {M : ℕ} (x : TensorPow M) (h : x + x = 0) : x = 0 :=
-  eq_zero_of_add_self_eq_zero_tensorPow x h
-
 /-! ## 原文 `def_check_fermi` / `anticommutator_of_check_psi` の受け取り -/
 
 /-- 章 015 の `ψ̌_μ^†`, `ψ̌_μ` とその反交換関係（`μ, ν ∈ 𝓜̌`）をまとめたもの。

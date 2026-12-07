@@ -4,7 +4,7 @@
 具体版 `DefinitionCheckNumberOperator.lean` の `ň_μ` と、`check_number_operator_idempotent`・`check_number_operators_commute` の
 具体版の主張を、必要十分版 `Ising2D/NecSuf/NumberOperator.lean`（`NecSuf.num`）と `Ising2D/NecSuf/PairedFermion.lean`
 （対合 `σ(μ) = M+1-μ` で対をなす `NecSuf.numPaired`）の、係数 `TensorPow M`・添字 `𝓜̌`（`CheckIdx M`）の特殊化として得る。
-`Mat(2^M, ℂ)` に 2-捩れが無いことは具体版の `tensorPow_two_torsion_free` を渡す。
+`Mat(2^M, ℂ)` に 2-捩れが無いことは数学的道具の `eq_zero_of_add_self_eq_zero_tensorPow` を渡す。
 -/
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckNumberOperator
 import Ising2D.NecSuf.PairedFermion
@@ -33,11 +33,11 @@ theorem nOp_eq_numPaired_of_necSuf (i : CheckIdx M) :
 
 /-- `cre_sq` を必要十分版 `NecSuf.sq_eq_zero_of_acomm_self` の特殊化として得る。 -/
 theorem cre_sq_of_necSuf (i : CheckIdx M) : F.cre i * F.cre i = 0 :=
-  NecSuf.sq_eq_zero_of_acomm_self tensorPow_two_torsion_free (F.acomm_cre_cre i i)
+  NecSuf.sq_eq_zero_of_acomm_self eq_zero_of_add_self_eq_zero_tensorPow (F.acomm_cre_cre i i)
 
 /-- `ann_sq` を必要十分版 `NecSuf.sq_eq_zero_of_acomm_self` の特殊化として得る。 -/
 theorem ann_sq_of_necSuf (i : CheckIdx M) : F.ann i * F.ann i = 0 :=
-  NecSuf.sq_eq_zero_of_acomm_self tensorPow_two_torsion_free (F.acomm_ann_ann i i)
+  NecSuf.sq_eq_zero_of_acomm_self eq_zero_of_add_self_eq_zero_tensorPow (F.acomm_ann_ann i i)
 
 /-- `ann_mul_cre` を必要十分版 `NecSuf.ann_mul_cre` の特殊化として得る。 -/
 theorem ann_mul_cre_of_necSuf (i : CheckIdx M) : F.ann i * F.cre i = 1 - F.nOp i :=
@@ -45,7 +45,7 @@ theorem ann_mul_cre_of_necSuf (i : CheckIdx M) : F.ann i * F.cre i = 1 - F.nOp i
 
 /-- `nOp_mul_self` を必要十分版 `NecSuf.num_mul_num` の特殊化として得る。 -/
 theorem nOp_mul_self_of_necSuf (i : CheckIdx M) : F.nOp i * F.nOp i = F.nOp i :=
-  NecSuf.num_mul_num F.cre F.ann i tensorPow_two_torsion_free
+  NecSuf.num_mul_num F.cre F.ann i eq_zero_of_add_self_eq_zero_tensorPow
     (F.acomm_cre_cre i i) (F.acomm_ann_ann i i) (F.acomm_cre_ann_self i)
 
 /-- `commute_cre_nOp` を必要十分版 `NecSuf.commute_cre_num` の特殊化として得る。 -/

@@ -7,29 +7,22 @@
 
 ## 何を構成するか
 
-`Ising2D.VPlusData`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimTraceEpsilonVPlusViaCheckEigenvalues.lean`）の
+`Ising2D.VPlusData`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimTraceEpsilonVPlusViaCheckEigenvalues.lean`）を、
+具体的な `V^{(+)}` について構成する（`Ising2D.vPlusDataOf`）。欄に入れるのは `V^{(+)}`・`C = (2 sinh 2K_2)^{M/2}`・`γ_μ = γ(θ̃_μ)` の値と、
+`eigenvalues_of_V_plus` の具体版を当てるのに要る次の二つである。`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε` と `Λ̌_ε ≤ Λ̌_{(1,…,1)}` は、
+`VPlusData.V_mul_Qproj`・`VPlusData.checkLambda_le_lamMax` が `eigenvalues_of_V_plus` (1)・(2) の具体版から出す。
 
-  `V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`,  `Λ̌_ε = C exp(∑_μ γ_μ(ε_μ - 1/2))`,  `C > 0`,  `γ_μ > 0`
-
-を、具体的な `V^{(+)}` について構成する（`Ising2D.vPlusDataOf`）。使うものは次のとおりである。
-
-| 使うもの | 何を与えるか | 出典 |
+| 欄 | 何を与えるか | 使うもの |
 | --- | --- | --- |
-| `Ising2D.VPlus_mul_Qproj` | `eigenvalues_of_V_plus` (1) の `V^{(+)} Q̌_ε = (Λ̌_ε)_ℂ Q̌_ε`（中で `constant_c_value_even_sector` が `c` を定める） | 017 |
-| `Ising2D.VPlus_eq_smul_checkVprime_of_dual` | `∃ c ≠ 0, V^{(+)} = c V̌'`（仮定は双対関係だけ） | 016 |
-| `Ising2D.gammaFn_thetaTilde_pos` | `γ(θ̃_μ) > 0`（無条件） | 017（章 015 の内容） |
+| `Fs`・`hQ` | 章 017 の `ψ̌` の組と、二つの `Q̌_ε` が同じ行列であること | `Ising2D.checkFermiSetupOf`・`Ising2D.checkFermiOf_Qproj_eq` |
+| `c`・`hVc` | `V^{(+)} = c V̌'` | `Ising2D.VPlus_eq_smul_checkVprime_of_dual`・`Ising2D.checkFermiSetupOf_Vprime` |
 
 ## 噛み合わせ（本ファイルの橋渡し部分）
 
 章 017 の `Ising2D.CheckFermiSetup` は添字型が `CheckIdx M`、章 018 の
-`Ising2D.CheckFermi` は `Fin M` である。両者は名前を付けた写像 `Ising2D.finIndexToZZ`（`def_index_set_from_one_to_n`）の像で
-1 対 1 に対応するので、`Ising2D.finCheckIdxEquiv` を置き、
-`X̌` が両側で同じ行列であること（`Ising2D.checkFermiSetupOf_Vprime`）を示して
-章 017 の `VPlus_mul_Qproj` を使えるようにする。
-
-`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε` は、人手 `eigenvalues_of_V_plus` (1) の具体版 `Ising2D.VPlus_mul_Qproj`（章 017 の `CheckFermiSetup` の上）から
-`Ising2D.vPlusDataOf` の欄 `hV` で受け取る。章 018 の `CheckFermi` の `Q̌_ε`・`Λ̌_ε` への付け替えは、二つが同じ行列・同じ実数であることを述べる
-`Ising2D.checkFermiOf_Qproj_eq` と、同じ欄の証明の中の `Λ̌_ε` の付け替え（運ぶ段。人手の証明の行ではない）が受け持つ。
+`Ising2D.CheckFermi` は `Fin M` である。両者は名前を付けた写像 `Ising2D.finIndexToZZ`（`def_index_set_from_one_to_n`）の像
+`Ising2D.finCheckIdxEquiv`（`ClaimTraceEpsilonVPlusViaCheckEigenvalues.lean`）で 1 対 1 に対応する。本ファイルは、
+`X̌` が両側で同じ行列であること（`Ising2D.checkFermiSetupOf_Vprime`）と、二つの `Q̌_ε` が同じ行列であること（`Ising2D.checkFermiOf_Qproj_eq`）を示す。
 -/
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimCheckFermiFromDiagonalizationAndExponentialForm
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPlusViaCheckEigenvalues
@@ -40,13 +33,6 @@ namespace Ising2D
 open Matrix
 
 variable {M : ℕ}
-
-/-! ## `Fin M ≃ 𝓜̌` -/
-
-/-- `Fin M` と章 017 の添字型 `CheckIdx M = 𝓜̌` の間の全単射（`j` を写像の像 `finIndexToZZ M j` へ送る `CheckFermiSetup.checkIdxOfFin`）。 -/
-noncomputable def finCheckIdxEquiv (M : ℕ) : Fin M ≃ CheckIdx M :=
-  Equiv.ofBijective CheckFermiSetup.checkIdxOfFin
-    ⟨CheckFermiSetup.checkIdxOfFin_injective, CheckFermiSetup.checkIdxOfFin_surjective⟩
 
 /-! ## 章 016 の `ψ̌` から章 017 の `CheckFermiSetup` を作る -/
 
@@ -82,17 +68,9 @@ theorem checkFermiSetupOf_Vprime (P : IsingParam) (hM : M ≠ 0) :
       = checkVprime P.const M (gammaTildeC P M) := by
   rw [CheckFermiSetup.Vprime, checkVprime, checkFermiSetupOf_Xop]
 
-theorem star_ofReal_self (r : ℝ) : star ((r : ℝ) : ℂ) = ((r : ℝ) : ℂ) := by
-  rw [Complex.star_def, Complex.conj_ofReal]
-
-/-! ## `V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε` -/
-
 /-- 章 018 の `Ising2D.checkLambda` に渡す重み `γ_μ := γ(θ̃_{μ})`（人手の `μ` は写像の像 `finIndexToZZ M j`。`def_index_set_from_one_to_n`）。 -/
 noncomputable def checkGam (P : IsingParam) (M : ℕ) (j : Fin M) : ℝ :=
   gammaTilde P M (finIndexToZZ M j)
-
-theorem checkGam_pos (P : IsingParam) (hM : M ≠ 0) (j : Fin M) : 0 < checkGam P M j :=
-  gammaFn_thetaTilde_pos P hM (checkIndex_checkIdx M j)
 
 /-! ## 二つの `Q̌_ε` をつなぐ（運ぶ段）
 
@@ -131,60 +109,26 @@ theorem checkFermiOf_Qproj_eq (P : IsingParam) {r : ℕ} (T : Finset (Fin (r + 1
 
 /-! ## `VPlusData` のインスタンス -/
 
-/-- **章 016・017 から `Ising2D.VPlusData` を構成する**（仮定は `M ≠ 0` と双対関係だけ）。
+/-- **章 016・017 から `Ising2D.VPlusData` を構成する**（仮定は `M ≠ 0` だけ）。
 
-`C = (2 sinh 2K_2)^{M/2}`、`γ_μ = γ(θ̃_μ)`。
-
-欄 `hV`（`V^{(+)} Q̌_ε = (Λ̌_ε)_ℂ Q̌_ε`）は 3 段の `calc` である。2 段目が人手 `eigenvalues_of_V_plus` (1) の具体版 `VPlus_mul_Qproj` で、
-その仮定 `V^{(+)} = c V̌'` は `V_plus_eq_c_check_Vprime` の具体版 `VPlus_eq_smul_checkVprime_of_dual` と、二つの `V̌'` が同じ行列であること
-（`checkFermiSetupOf_Vprime`）で作る。1 段目と 3 段目は二つの `Q̌_ε`（`checkFermiOf_Qproj_eq`）と二つの `Λ̌_ε` の付け替えで、人手の証明の行ではない。
-`Λ̌_ε` の付け替え `hLam` は、`eigenvalues_of_V_plus` の `Λ̌_{e(T)}`（`checkBigLambda`。`ǧ(ε) = Σ_{μ∈𝓜̌} γ(θ~_μ) h(ε(μ))`）を
-`gval_eq_sum_fin_real` で `Fin M` の和に開き、各項の `h(ε(μ))` を `def_half_sign_of_binary_value` の `h(1) = ½`・`h(0) = −(½)` で読んで、
-章「`V^{(+)}` の最大固有値の固有ベクトル」の `checkLambda`（`h(ε(μ))` を `χ_T(μ) − ½` と書く）と同じ実数であることを示す。 -/
+`C = (2 sinh 2K_2)^{M/2}`、`γ_μ = γ(θ̃_μ)`、`ψ̌` の組は `checkFermiSetupOf`。欄 `hQ` は二つの `Q̌_ε` が同じ行列であること
+（`checkFermiOf_Qproj_eq`）、欄 `c`・`hVc` は `V_plus_eq_c_check_Vprime` の具体版 `VPlus_eq_smul_checkVprime_of_dual` の `c` と、
+二つの `V̌'` が同じ行列であること（`checkFermiSetupOf_Vprime`）で作る。 -/
 noncomputable def vPlusDataOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) :
     VPlusData M (checkFermiOf P hM) where
   V := VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
   C := ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ)
-  hC := Real.rpow_pos_of_pos (by linarith [sinh_two_K2_pos P]) _
   P := P
   gam := checkGam P M
   hgamEq _ := rfl
-  hgam := checkGam_pos P hM
-  hV T := by
+  hVdef := rfl
+  hCdef := rfl
+  Fs := checkFermiSetupOf P hM
+  hQ T := by
     obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
-    obtain ⟨c, -, hc⟩ := VPlus_eq_smul_checkVprime_of_dual P hM
-    have hVeq : VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
-        = c • (checkFermiSetupOf P (Nat.succ_ne_zero r)).Vprime (fun i => gammaTilde P (r + 1) i.1) := by
-      rw [hc, checkFermiSetupOf_Vprime]
-    have hLam : checkBigLambda (checkFermiSetupOf P (Nat.succ_ne_zero r)) (fun i => gammaTilde P (r + 1) i.1)
-          (Real.sinh (2 * P.K2)) (T.map (finCheckIdxEquiv (r + 1)).toEmbedding)
-        = checkLambda (((2 * Real.sinh (2 * P.K2)) ^ (((r + 1 : ℕ) : ℝ) / 2) : ℝ)) (checkGam P (r + 1)) T := by
-      unfold checkBigLambda checkLambda
-      rw [gval_eq_sum_fin_real]
-      congr 2
-      refine Finset.sum_congr rfl fun j _ => ?_
-      have hj : CheckFermiSetup.checkIdxOfFin j = finCheckIdxEquiv (r + 1) j := rfl
-      rw [hj]
-      congr 1
-      by_cases hT : j ∈ T
-      · rw [binOfMem_of_mem (Finset.mem_map_equiv.2 (by simpa using hT)),
-          halfSign_one, if_pos hT]
-        norm_num
-      · rw [binOfMem_of_not_mem (fun h => hT (by simpa using Finset.mem_map_equiv.1 h)),
-          halfSign_zero, if_neg hT]
-        norm_num
-    calc VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) * (checkFermiOf P hM).Qproj T
-        = VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
-            * (checkFermiSetupOf P (Nat.succ_ne_zero r)).Qproj (T.map (finCheckIdxEquiv (r + 1)).toEmbedding) := by
-          rw [checkFermiOf_Qproj_eq P T]                -- 運ぶ段（二つの `Q̌_ε` は同じ行列）
-      _ = ((checkBigLambda (checkFermiSetupOf P (Nat.succ_ne_zero r)) (fun i => gammaTilde P (r + 1) i.1)
-              (Real.sinh (2 * P.K2)) (T.map (finCheckIdxEquiv (r + 1)).toEmbedding) : ℝ) : ℂ)
-            • (checkFermiSetupOf P (Nat.succ_ne_zero r)).Qproj (T.map (finCheckIdxEquiv (r + 1)).toEmbedding) :=
-          VPlus_mul_Qproj _ _ (star_ofReal_self P.K1) (star_ofReal_self P.K2star) (sinh_two_K2_pos P) hVeq _
-                                                        -- `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = (Λ̌_ε)_ℂQ̌_ε`
-      _ = ((checkLambda (((2 * Real.sinh (2 * P.K2)) ^ (((r + 1 : ℕ) : ℝ) / 2) : ℝ)) (checkGam P (r + 1)) T : ℝ) : ℂ)
-            • (checkFermiOf P hM).Qproj T := by
-          rw [hLam, ← checkFermiOf_Qproj_eq P T]        -- 運ぶ段（二つの `Λ̌_ε`・`Q̌_ε` を戻す）
+    exact checkFermiOf_Qproj_eq P T
+  c := (VPlus_eq_smul_checkVprime_of_dual P hM).choose
+  hVc := (VPlus_eq_smul_checkVprime_of_dual P hM).choose_spec.2.trans (by rw [checkFermiSetupOf_Vprime])
 
 @[simp]
 theorem vPlusDataOf_V (P : IsingParam) (hM : M ≠ 0) :

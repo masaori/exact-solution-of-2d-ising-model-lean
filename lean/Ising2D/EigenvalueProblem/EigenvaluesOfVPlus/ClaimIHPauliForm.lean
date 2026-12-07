@@ -843,7 +843,7 @@ theorem S1plus_hasRealEntries (K1 : ℝ) (r : ℕ) :
 
 /-! ## 主張: `S_1^{(+)}`・`S_2` は実対称（使う側が引く形）
 
-使う側（`ClaimVPlusPositiveDefinite.lean`・`ClaimVPlusRealEntries.lean`・`PhysicalPartitionFunctionSandwich.lean` は下の実対称性 `S1plus_isRealSymmetric`・`S2_isRealSymmetric` を引く）は、
+使う側（`ClaimVPlusPositiveDefinite.lean`・`PhysicalPartitionFunctionSandwich.lean` は下の主張 `S1plus_isRealSymmetric_and_isHermitian`・`S2_isRealSymmetric_and_isHermitian` の実対称の成分を引く）は、
 添字の個数を一般の `M` に、係数を人手どおり `K : ℝ` に取って引く（`star K = K` を満たす `K : ℂ` で持つ使う側は `real_coefficient_of_star_eq` で読み替える）。次の 2 点で人手の主張と読み替える。
 
 - 係数: `star K = K` を満たす `K : ℂ` は `((K.re : ℝ) : ℂ) = K`（`Complex.conj_eq_iff_re`）なので、人手の `K ∈ ℝ` の `K_ℂ` として

@@ -965,7 +965,7 @@ W
     kind: "claim",
     title: { tex: String.raw`W_{\mathbb{R}} \text{ は対称}` },
     labels: ["W_real_is_symmetric"],
-    lean: ["Ising2D.W_real_is_symmetric", "Ising2D.W_real_entry_symm", "Ising2D.physicalSymTransferR_isSymm"],
+    lean: ["Ising2D.W_real_is_symmetric", "Ising2D.W_real_entry_symm"],
     statement: [
       paragraph([
         math(String.raw`d := 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),

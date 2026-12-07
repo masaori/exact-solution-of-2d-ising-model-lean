@@ -68,7 +68,6 @@
 | Step 3 の結論「`W` は実対称」（`def_real_symmetric_complex_matrix`） | `physicalSymTransferC_isRealSymmetric` |
 | `W_real_is_symmetric`: 4 行の鎖 `((W_ℝ)_kl)_ℂ = W_kl = (W^⊤)_kl = W_lk = ((W_ℝ)_lk)_ℂ` と `inclusion_rr_to_cc_is_injective`（`a → (W_ℝ)_kl`, `b → (W_ℝ)_lk`） | `W_real_entry_symm` の `calc` の 4 段 |
 | 同じ主張の結び（`def_real_symmetric_matrix` の意味で対称。Lean の `Matrix.IsSymm`） | `W_real_is_symmetric` |
-| 同じ主張を実成分で組んだ `W` で読む（章「M→∞ の極限と閉形式」の偶セクターの橋渡しが使う形） | `physicalSymTransferR_isSymm` |
 | 可逆性: `BB' = I` の 3 行の鎖（`B`・`B'` の置き方、`matrix_double_negation`（`m, n → d`, `A → ½K_1D`）、`exp_of_negative_is_left_inverse`（`n → d`, `A → -½K_1D`）） | `physicalV1halfC_mul_physicalV1halfInvC` の `calc` の 3 段 |
 | 可逆性: `B ∈ R^×`（`def_invertible_elements_of_R` の `g → B`, `h → B'`。`B'B = I` は Step 2） | `physicalV1halfC_isUnit` |
 | 可逆性: `BV_2 ∈ R^×`（`B ∈ R^×`、`V2_invertible`、`def_invertible_elements_of_R` (ii)（`g_1 → B`, `g_2 → V_2`）） | `physicalV1halfC_mul_V2_isUnit`（`V2_invertible` は `isUnit_V2`） |
@@ -390,11 +389,11 @@ theorem physicalV1halfInvC_mul_physicalV1halfC (K1 : ℝ) :
   exact matExp_neg_mul_matExp_tensorPow _
 
 /-- 人手 Step 1 の「`S_2` も実対称」（`iH_is_real_symmetric` の結論を引く。実対称性を示すのはその Step 3 である）。
-`iH_is_real_symmetric` の結論の Lean `S2_isRealSymmetric`（`ClaimIHPauliForm.lean`。`M = r + 1` は Step 3 の成分の実性と転置の鎖、
+`iH_is_real_symmetric` の結論の Lean `S2_isRealSymmetric_and_isHermitian` の実対称の成分（`ClaimIHPauliForm.lean`。`M = r + 1` は Step 3 の成分の実性と転置の鎖、
 `M = 0` は人手の範囲外の補助）を `K_2^* = Kstar K_2` で引く。 -/
 theorem S2C_isRealSymmetric (K2 : ℝ) :
     MatrixIsRealSymmetric ((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M) :=
-  S2_isRealSymmetric (Kstar K2)                                                   -- `iH_is_real_symmetric` の結論（`K_2^* → K_2^*`）
+  (S2_isRealSymmetric_and_isHermitian (Kstar K2)).1                               -- `iH_is_real_symmetric` の結論（`K_2^* → K_2^*`）
 
 /-- 人手 Step 2 の `A := exp(S_2)`（`S_2 = iK_2^*H_2`）。 -/
 noncomputable def expS2C (M : ℕ) (K2 : ℝ) : TensorPow M :=
@@ -518,11 +517,6 @@ theorem W_real_is_symmetric (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
   have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
   Matrix.IsSymm.ext fun k l => W_real_entry_symm K1 hK2 l k
 
-/-- 人手 `W_real_is_symmetric`（`PhysicalEvenSectorBridge.lean` が使う名前）。 -/
-theorem physicalSymTransferR_isSymm (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    (physicalSymTransferR M K1 K2).IsSymm :=
-  W_real_is_symmetric K1 hK2
-
 /-! ## Step 3: 具体的な `W` は正定値 -/
 
 /-- **人手 `W_is_real_symmetric_positive_definite` Step 3 の 5 行の鎖**（`c := (2s_2)^{M_col/2}` を `ℂ` の元として）:
@@ -612,7 +606,7 @@ theorem W_real_is_positive_definite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Co
   exact hρ
 
 /-- 人手 `W_real_is_positive_definite` を、実成分で組んだ `physicalSymTransferR` で読む
-（`physicalSymTransferR_eq_realMatrixOfRealEntries`。`ClaimPartitionFunctionSandwichAndLimitInNRow.lean`・`TheoremOnsagerUnconditional.lean`・`PhysicalEvenSectorBridge.lean` が使う形）。 -/
+（`physicalSymTransferR_eq_realMatrixOfRealEntries`。`ClaimPartitionFunctionSandwichAndLimitInNRow.lean`・`TheoremOnsagerUnconditional.lean` が使う形）。 -/
 theorem physicalSymTransferR_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ) (hx : x ≠ 0) :
     0 < x ⬝ᵥ physicalSymTransferR M K1 K2 *ᵥ x := by
   rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]

@@ -26,10 +26,9 @@
 具体版 `c_le_twice_c_plus_physical` は、具体的な `W_ℝ`（`def_W_real` の Lean `physicalSymTransferR`。`M_col = n + 1`）と `ε_ℝ = epsilonReal n` について、
 その準備の各行と鎖の各行を同じ順に引く。
 
-任意の橋渡し `EvenSectorBridge` の `W` について Step 2 を必要十分版の記録 `NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup`
-の特殊化として述べた形式化の記録 `onsager_step3_c_le_two_c_plus`・`EvenSectorBridge.rayleighSup_le_two_mul_LambdaM`・
-`EvenSectorBridge.rayleighSup_sandwich_LambdaM` は、導出 `TheoremOnsagerExactSolutionFromNecSuf.lean` にある。
-人手の鎖と 1 対 1 ではなく、通しの定理はこれらを使わない。
+成分が正で `ε` と可換な実対称行列 `W` 一般について Step 2 を必要十分版の記録 `NecSuf.rayleighSup_le_two_mul_evenSectorRayleighSup`
+の特殊化として述べた形式化の記録 `onsager_step3_c_le_two_c_plus` は、導出 `TheoremOnsagerExactSolutionFromNecSuf.lean` にある。
+人手の鎖と 1 対 1 ではなく、通しの定理はこれを使わない。
 
 以前の形式化は、本文から参照用ノート `structured-latex/notes/minus_sector_not_adopted.ts` へ退避した
 章 019 の `c_equals_c_plus`（`c(M) = max(c_+, c_-) = c_+(M)`）を使って挟み撃ちなしに

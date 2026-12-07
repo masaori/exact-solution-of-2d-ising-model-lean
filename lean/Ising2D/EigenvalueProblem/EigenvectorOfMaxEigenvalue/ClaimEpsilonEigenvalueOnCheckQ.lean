@@ -134,18 +134,9 @@ theorem Qproj_mulVec_generator {T : Finset (Fin M)} {q x : Conf M → ℂ} (hx :
   calc F.Qproj T *ᵥ q
       = F.Qproj T *ᵥ (F.Qproj T *ᵥ x) := by rw [hx]    -- `q = Q̌_ε x` の置き方
     _ = (F.Qproj T * F.Qproj T) *ᵥ x := Matrix.mulVec_mulVec _ _ _
-                                                        -- `mat_mult_associative`。この補題は下流の `TheoremCPlusEqualsLambda.lean` の
-                                                        -- `exists_Qproj_generator` からも使われ、その本文 `c_between_Lambda_half_and_twice_Lambda_half` が
-                                                        -- `mat_mult_associative` を引かないので、mathlib の `Matrix.mulVec_mulVec`
+                                                        -- `mat_mult_associative`（mathlib の `Matrix.mulVec_mulVec`）
     _ = F.Qproj T *ᵥ x := by rw [F.Qproj_mul_self T]   -- `check_joint_eigenspace_decomposition` (1) の `Q̌_ε^2 = Q̌_ε`
     _ = q := hx                                         -- `q = Q̌_ε x` の置き方
-
-/-- 下流（`TheoremCPlusEqualsLambda.lean`）が使う形: `q ≠ 0`、`Q̌_ε q = q`、`im Q̌_ε ⊆ ℂq`。 -/
-theorem exists_Qproj_generator (T : Finset (Fin M)) :
-    ∃ q : Conf M → ℂ, q ≠ 0 ∧ F.Qproj T *ᵥ q = q ∧
-      ∀ x : Conf M → ℂ, ∃ z : ℂ, F.Qproj T *ᵥ x = z • q := by
-  obtain ⟨q, hq0, ⟨x, hx⟩, hspan⟩ := F.exists_Qproj_spanning_vector T
-  exact ⟨q, hq0, F.Qproj_mulVec_generator hx, hspan⟩
 
 /-! ## 原文 (1): `η_ε` の存在と一意性 -/
 

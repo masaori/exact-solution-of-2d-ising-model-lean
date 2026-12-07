@@ -14,6 +14,11 @@
   （(3) の集合の等号 `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)}` そのものは、二つの包含の具体版を合わせた
   `eigenspace_VPlus_max_eq_range_Qproj_univ`）
 
+(3) が引く `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε`・`Q̌_εV^{(+)} = Λ̌_εQ̌_ε` は、(3) の具体版が `CheckFermiSetup` の一般の
+`Q̌_ε` について述べるので仮定 `hR`・`hL` で受け取る。具体的な `V^{(+)}` について述べた
+`eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf`（`TheoremMaxEigenvectorInEvenSector.lean`）は、二つを
+`eigenvalues_of_V_plus` (1) の具体版 `VPlus_mul_Qproj_checkFermiSetupOf` で埋める。
+
 人手 `def_simple_eigenvalue`（`structured-latex/content/000_calculation_formulae_45_46.ts` の
 `finite_matrix_definition_simple_eigenvalue`）の `E_λ(A)` は `eigenSubspace`、単純固有値は `IsSimpleEigenvalue` である。
 人手の `ℂ^n` の添字 `1, …, n` に対し、`A` の行と列の添字の有限集合 `ι` をそのまま使う（`V^{(+)}` は `Conf M` で添字付ける）。
@@ -242,9 +247,9 @@ Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので
 mathlib の `Matrix.smul_mulVec`・`Matrix.mulVec_smul` で書き、`mat_mult_associative`（`q → 1`）は具体版 `mat_mult_associative_mulVec_tensorPow` を引く。
 必要十分版 `NecSuf.eq_proj_of_eigen` の中の `hchain` が同じ 5 段の calc である。 -/
 theorem checkBigLambda_smul_Qproj_mulVec_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
-    {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g)
+    {K1 K2star : ℂ} {s2 : ℝ}
+    (hL : ∀ T : Finset (CheckIdx M), F.Qproj T * VPlus M s2 K1 K2star
+      = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T)
     {x : Conf M → ℂ}
     (hx : (VPlus M s2 K1 K2star).mulVec x
             = ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • x)
@@ -256,7 +261,7 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigen (F : CheckFermiSetup M) (g : C
         (Matrix.smul_mulVec _ _ _).symm
                                                         -- `scalar_multiple_factors_out_of_left_factor`（`p → 1`）を右辺から左辺へ
     _ = (F.Qproj T * VPlus M s2 K1 K2star).mulVec x := by
-        rw [Qproj_mul_VPlus F g hK1 hK2 hs2 hVeq T]
+        rw [hL T]
                                                         -- `eigenvalues_of_V_plus` (1) の `Q̌_ε V^{(+)} = Λ̌_ε Q̌_ε` を右辺から左辺へ
     _ = (F.Qproj T).mulVec ((VPlus M s2 K1 K2star).mulVec x) :=
         mat_mult_associative_mulVec_tensorPow _ _ _
@@ -276,15 +281,15 @@ Lean の数ベクトルは `Conf M → ℂ` で、零ベクトルは `0`。`scal
 この型の具体版 `scalar_multiple_is_associative_confVec` を使う。`difference_of_scalar_multiples_of_one_matrix`・
 `scalar_multiple_by_one`・`scalar_multiple_of_zero_matrix`（いずれも `n → 1`）は mathlib の `sub_smul`・`one_smul`・`smul_zero` で受ける。 -/
 theorem Qproj_mulVec_eq_zero_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
-    (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g)
+    (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2)
+    (hL : ∀ T : Finset (CheckIdx M), F.Qproj T * VPlus M s2 K1 K2star
+      = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T)
     {x : Conf M → ℂ}
     (hx : (VPlus M s2 K1 K2star).mulVec x
             = ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • x)
     {T : Finset (CheckIdx M)} (hT : T ≠ Finset.univ) :
     (F.Qproj T).mulVec x = 0 := by
-  have hchain := checkBigLambda_smul_Qproj_mulVec_of_eigen F g hK1 hK2 hs2 hVeq hx T
+  have hchain := checkBigLambda_smul_Qproj_mulVec_of_eigen F g hL hx T
                                                         -- 上の鎖の両端の等式 `Λ̌_{ε'}(Q̌_{ε'}x) = Λ̌_max(Q̌_{ε'}x)`
   set a : ℂ := ((checkBigLambda F g s2 T : ℝ) : ℂ)
   set b : ℂ := ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ)
@@ -326,16 +331,16 @@ theorem Qproj_mulVec_eq_zero_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M �
 `Finset.sum_eq_single` で閉じる。
 必要十分版 `NecSuf.eq_proj_of_eigen` の特殊化は `TheoremMaxEigenvalueSimpleFromNecSuf.lean` の `eq_Qproj_univ_mulVec_of_eigen_of_necSuf`。 -/
 theorem eq_Qproj_univ_mulVec_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
-    (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g)
+    (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2)
+    (hL : ∀ T : Finset (CheckIdx M), F.Qproj T * VPlus M s2 K1 K2star
+      = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T)
     {x : Conf M → ℂ}
     (hx : (VPlus M s2 K1 K2star).mulVec x
             = ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • x) :
     x = (F.Qproj Finset.univ).mulVec x := by
   classical
   have hz : ∀ T : Finset (CheckIdx M), T ≠ Finset.univ → (F.Qproj T).mulVec x = 0 :=
-    fun T hT => Qproj_mulVec_eq_zero_of_eigen F g hgpos hK1 hK2 hs2 hVeq hx hT
+    fun T hT => Qproj_mulVec_eq_zero_of_eigen F g hgpos hs2 hL hx hT
   cases M with
   | zero =>
     calc x = (1 : TensorPow 0).mulVec x := (Matrix.one_mulVec x).symm
@@ -368,9 +373,9 @@ Lean の `Λ̌_max` は `checkBigLambda F g s2 univ` そのもの（`Λ̌_{(1,�
 `eigenvalues_of_V_plus` (2) の行は `rfl` である。`mat_mult_associative`（`q → 1`）は具体版 `mat_mult_associative_mulVec_tensorPow` で受ける。
 必要十分版 `NecSuf.act_eq_smul_of_proj_fixed` の特殊化は `TheoremMaxEigenvalueSimpleFromNecSuf.lean` の `VPlus_mulVec_of_mem_range_Qproj_univ_of_necSuf`。 -/
 theorem VPlus_mulVec_of_mem_range_Qproj_univ {r : ℕ} (F : CheckFermiSetup (r + 1))
-    (g : CheckIdx (r + 1) → ℝ) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g)
+    (g : CheckIdx (r + 1) → ℝ) {K1 K2star : ℂ} {s2 : ℝ}
+    (hR : ∀ T : Finset (CheckIdx (r + 1)), VPlus (r + 1) s2 K1 K2star * F.Qproj T
+      = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T)
     {y : Conf (r + 1) → ℂ}
     (hy : ∃ z, y = (F.Qproj (Finset.univ : Finset (CheckIdx (r + 1)))).mulVec z) :
     (VPlus (r + 1) s2 K1 K2star).mulVec y
@@ -385,7 +390,7 @@ theorem VPlus_mulVec_of_mem_range_Qproj_univ {r : ℕ} (F : CheckFermiSetup (r +
     _ = (VPlus (r + 1) s2 K1 K2star * F.Qproj Finset.univ).mulVec y := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative`（`q → 1`）を右辺から左辺へ
     _ = (((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • F.Qproj Finset.univ).mulVec y := by
-        rw [VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq Finset.univ]
+        rw [hR Finset.univ]
                                                         -- `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε`（`ε → (1,…,1)`）
     _ = (((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • F.Qproj Finset.univ).mulVec y := rfl
                                                         -- `eigenvalues_of_V_plus` (2) の `Λ̌_max = Λ̌_{(1,…,1)}`
@@ -396,9 +401,11 @@ theorem VPlus_mulVec_of_mem_range_Qproj_univ {r : ℕ} (F : CheckFermiSetup (r +
 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の集合の等号**を数ベクトルで読んだ形。 -/
 theorem eigenspace_VPlus_max_eq_range_Qproj_univ {r : ℕ} (F : CheckFermiSetup (r + 1))
-    (g : CheckIdx (r + 1) → ℝ) (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g) :
+    (g : CheckIdx (r + 1) → ℝ) (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2)
+    (hR : ∀ T : Finset (CheckIdx (r + 1)), VPlus (r + 1) s2 K1 K2star * F.Qproj T
+      = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T)
+    (hL : ∀ T : Finset (CheckIdx (r + 1)), F.Qproj T * VPlus (r + 1) s2 K1 K2star
+      = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T) :
     {x : Conf (r + 1) → ℂ |
         (VPlus (r + 1) s2 K1 K2star).mulVec x = ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • x}
       = {x : Conf (r + 1) → ℂ | ∃ z : Conf (r + 1) → ℂ,
@@ -406,10 +413,10 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ {r : ℕ} (F : CheckFermiSetup 
   ext x
   constructor
   · intro hx                                            -- `⊆`
-    exact ⟨x, eq_Qproj_univ_mulVec_of_eigen F g hgpos hK1 hK2 hs2 hVeq hx⟩
+    exact ⟨x, eq_Qproj_univ_mulVec_of_eigen F g hgpos hs2 hL hx⟩
   · intro hx                                            -- `⊇`
     obtain ⟨z, hz⟩ := hx
-    exact VPlus_mulVec_of_mem_range_Qproj_univ F g hK1 hK2 hs2 hVeq ⟨z, hz⟩
+    exact VPlus_mulVec_of_mem_range_Qproj_univ F g hR ⟨z, hz⟩
 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の最後**: 固有空間 `im Q̌_{(1,…,1)}` の次元は `1`
 （`check_joint_eigenspace_decomposition` (4)）。 -/
@@ -424,9 +431,11 @@ theorem finrank_range_Qproj_univ (F : CheckFermiSetup M) :
 人手の最後の文と同じく、固有空間が `im Q̌_{(1,…,1)}` に一致すること（行列成分で示す固有空間の一致）と、
 その次元が `1` であること（`finrank_range_Qproj_univ`）から従う。 -/
 theorem isSimpleEigenvalue_VPlus_max {r : ℕ} (F : CheckFermiSetup (r + 1))
-    (g : CheckIdx (r + 1) → ℝ) (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g) :
+    (g : CheckIdx (r + 1) → ℝ) (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2)
+    (hR : ∀ T : Finset (CheckIdx (r + 1)), VPlus (r + 1) s2 K1 K2star * F.Qproj T
+      = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T)
+    (hL : ∀ T : Finset (CheckIdx (r + 1)), F.Qproj T * VPlus (r + 1) s2 K1 K2star
+      = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T) :
     IsSimpleEigenvalue (VPlus (r + 1) s2 K1 K2star) ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) := by
   have hE : eigenSubspace (VPlus (r + 1) s2 K1 K2star)
       ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) =
@@ -441,7 +450,7 @@ theorem isSimpleEigenvalue_VPlus_max {r : ℕ} (F : CheckFermiSetup (r + 1))
         funext i
         have hi := congrArg (fun y : Matrix (Conf (r + 1)) (Fin 1) ℂ => y i 0) hx
         simpa [eigenSubspace, Matrix.mul_apply, Matrix.mulVec, dotProduct, Matrix.smul_apply] using hi
-      have hfixed := eq_Qproj_univ_mulVec_of_eigen F g hgpos hK1 hK2 hs2 hVeq hvec
+      have hfixed := eq_Qproj_univ_mulVec_of_eigen F g hgpos hs2 hL hvec
       refine ⟨x, ?_⟩
       apply Matrix.ext
       intro i j
@@ -453,7 +462,7 @@ theorem isSimpleEigenvalue_VPlus_max {r : ℕ} (F : CheckFermiSetup (r + 1))
       obtain ⟨z, hz⟩ := hx
       have hvec : (VPlus (r + 1) s2 K1 K2star).mulVec (fun i => x i 0) =
           ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • (fun i => x i 0) := by
-        apply VPlus_mulVec_of_mem_range_Qproj_univ F g hK1 hK2 hs2 hVeq
+        apply VPlus_mulVec_of_mem_range_Qproj_univ F g hR
         refine ⟨fun i => z i 0, ?_⟩
         funext i
         have hi := congrArg (fun y : Matrix (Conf (r + 1)) (Fin 1) ℂ => y i 0) hz

@@ -6,7 +6,7 @@
 `number_operators_commute` の形式化の記録）の主張が、必要十分版 `Ising2D/NecSuf/NumberOperator.lean`
 （任意の環と CAR と 2-捩れが無いことだけを仮定する）の特殊化として得られることを述べる。
 具体版の証明はノートの人手の鎖をたどり、本ファイルを使わない。
-2-捩れが無いことは本文の `EigenvalueProblem/EigenvaluesOfVPlus/DefinitionCheckNumberOperator.lean` の `tensorPow_two_torsion_free` で受ける。
+2-捩れが無いことは数学的道具の `MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimTensorPowZeroMatrixProductAndSumEquations.lean` の `eq_zero_of_add_self_eq_zero_tensorPow` で受ける。
 -/
 import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionNumberOperator
 import Ising2D.NecSuf.NumberOperator
@@ -22,11 +22,11 @@ theorem nOp_eq_num_of_necSuf (i : F.Idx) : F.nOp i = NecSuf.num F.cre F.ann i :=
 
 /-- `cre_sq` を必要十分版 `NecSuf.sq_eq_zero_of_acomm_self` の特殊化として得る。 -/
 theorem cre_sq_of_necSuf (i : F.Idx) : F.cre i * F.cre i = 0 :=
-  NecSuf.sq_eq_zero_of_acomm_self tensorPow_two_torsion_free (F.acomm_cre_cre i i)
+  NecSuf.sq_eq_zero_of_acomm_self eq_zero_of_add_self_eq_zero_tensorPow (F.acomm_cre_cre i i)
 
 /-- `ann_sq` を必要十分版 `NecSuf.sq_eq_zero_of_acomm_self` の特殊化として得る。 -/
 theorem ann_sq_of_necSuf (i : F.Idx) : F.ann i * F.ann i = 0 :=
-  NecSuf.sq_eq_zero_of_acomm_self tensorPow_two_torsion_free (F.acomm_ann_ann i i)
+  NecSuf.sq_eq_zero_of_acomm_self eq_zero_of_add_self_eq_zero_tensorPow (F.acomm_ann_ann i i)
 
 /-- `ann_mul_cre` を必要十分版 `NecSuf.ann_mul_cre` の特殊化として得る。 -/
 theorem ann_mul_cre_of_necSuf (i : F.Idx) : F.ann i * F.cre i = 1 - F.nOp i :=
@@ -34,7 +34,7 @@ theorem ann_mul_cre_of_necSuf (i : F.Idx) : F.ann i * F.cre i = 1 - F.nOp i :=
 
 /-- `nOp_mul_self` を必要十分版 `NecSuf.num_mul_num` の特殊化として得る。 -/
 theorem nOp_mul_self_of_necSuf (i : F.Idx) : F.nOp i * F.nOp i = F.nOp i :=
-  NecSuf.num_mul_num F.cre F.ann i tensorPow_two_torsion_free
+  NecSuf.num_mul_num F.cre F.ann i eq_zero_of_add_self_eq_zero_tensorPow
     (F.acomm_cre_cre i i) (F.acomm_ann_ann i i) (F.acomm_cre_ann_self i)
 
 /-- `commute_cre_nOp` を必要十分版 `NecSuf.commute_cre_num` の特殊化として得る。 -/

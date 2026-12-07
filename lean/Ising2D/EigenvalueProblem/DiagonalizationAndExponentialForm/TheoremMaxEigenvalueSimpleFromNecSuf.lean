@@ -28,9 +28,9 @@ theorem checkBigLambda_lt_checkBigLambda_univ_of_necSuf (F : CheckFermiSetup M) 
 /-- `eq_Qproj_univ_mulVec_of_eigen` を必要十分版 `NecSuf.eq_proj_of_eigen` の特殊化として得る
 （作用は `Matrix.mulVec`）。 -/
 theorem eq_Qproj_univ_mulVec_of_eigen_of_necSuf (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
-    (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g)
+    (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2)
+    (hL : ∀ T : Finset (CheckIdx M), F.Qproj T * VPlus M s2 K1 K2star
+      = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T)
     {x : Conf M → ℂ}
     (hx : (VPlus M s2 K1 K2star).mulVec x
             = ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • x) :
@@ -46,7 +46,7 @@ theorem eq_Qproj_univ_mulVec_of_eigen_of_necSuf (F : CheckFermiSetup M) (g : Che
     (Q := F.Qproj) (V := VPlus M s2 K1 K2star)
     (lam := fun T => ((checkBigLambda F g s2 T : ℝ) : ℂ))
     (i₀ := Finset.univ) F.sum_Qproj
-    (fun T => Qproj_mul_VPlus F g hK1 hK2 hs2 hVeq T) ?_ hx
+    hL ?_ hx
   intro T hT
   have hlt : checkBigLambda F g s2 T < checkBigLambda F g s2 Finset.univ :=
     checkBigLambda_lt_checkBigLambda_univ_of_necSuf F g hgpos hs2 hT
@@ -55,9 +55,9 @@ theorem eq_Qproj_univ_mulVec_of_eigen_of_necSuf (F : CheckFermiSetup M) (g : Che
 /-- `VPlus_mulVec_of_mem_range_Qproj_univ` を必要十分版 `NecSuf.act_eq_smul_of_proj_fixed` の特殊化として得る
 （作用は `Matrix.mulVec`）。 -/
 theorem VPlus_mulVec_of_mem_range_Qproj_univ_of_necSuf {r : ℕ} (F : CheckFermiSetup (r + 1))
-    (g : CheckIdx (r + 1) → ℝ) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g)
+    (g : CheckIdx (r + 1) → ℝ) {K1 K2star : ℂ} {s2 : ℝ}
+    (hR : ∀ T : Finset (CheckIdx (r + 1)), VPlus (r + 1) s2 K1 K2star * F.Qproj T
+      = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T)
     {y : Conf (r + 1) → ℂ}
     (hy : y ∈ LinearMap.range (Matrix.toLin' (F.Qproj (Finset.univ : Finset (CheckIdx (r + 1)))))) :
     (VPlus (r + 1) s2 K1 K2star).mulVec y
@@ -69,7 +69,7 @@ theorem VPlus_mulVec_of_mem_range_Qproj_univ_of_necSuf {r : ℕ} (F : CheckFermi
     (fun A B v => (Matrix.mulVec_mulVec v A B).symm)
     (fun r A v => Matrix.smul_mulVec r A v)
     (CheckFermiSetup.Qproj_mulVec_Qproj_mulVec F Finset.univ z)
-    (VPlus_mul_Qproj F g hK1 hK2 hs2 hVeq Finset.univ)
+    (hR Finset.univ)
 
 end MaxSimpleFromNecSuf
 

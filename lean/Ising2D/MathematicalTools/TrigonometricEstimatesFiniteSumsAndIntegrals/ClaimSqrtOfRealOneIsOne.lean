@@ -17,7 +17,7 @@
 - 人手の二乗は `def_power_of_real_number` の冪で、Lean の `^ 2`（`Monoid.npow`）である。
 
 必要十分版は置かない。主張は `ℝ_{≥0}` の上の特定の写像 `√·`（`definition_of_sqrt_r_positive`）の具体値についての主張であり、
-抽象度を上げる対象の構造を持たない（`ClaimVPlusRealEntries.lean` と同じ扱い）。使うのは `√1` が定義の条件
+抽象度を上げる対象の構造を持たない。使うのは `√1` が定義の条件
 `y ≥ 0 ∧ y^2 = 1` を満たすことと、その条件を満たす `y` の一意性で、`sqrt_nonnegative_existence_uniqueness` の存在の構成
 （上限性質）の中身には立ち入らない。`1^2 = 1` の必要十分版は `Ising2D/NecSuf/PowerOfOneIsOne.lean` にある。
 -/
