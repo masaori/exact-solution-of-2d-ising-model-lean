@@ -64,7 +64,7 @@ theorem VPlus_mul_Qproj (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     _ = (((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) • (F.Vprime g * F.Qproj T) :=
         smul_mul_matrix_tensorPow _ _ _                               -- `scalar_multiple_factors_out_of_left_factor`
     _ = (((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) • (((Real.exp (F.gval g T) : ℝ) : ℂ) • F.Qproj T) := by
-        rw [F.Vprime_mul_Qproj g T]                                   -- `eigenvalues_of_check_Vprime` の `V̌'Q̌_ε = (exp ǧ(ε))_ℂ Q̌_ε`
+        rw [((F.eigenvalues_of_check_Vprime g).1 T).1]               -- `eigenvalues_of_check_Vprime` の `V̌'Q̌_ε = (exp ǧ(ε))_ℂ Q̌_ε`
     _ = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) * ((Real.exp (F.gval g T) : ℝ) : ℂ)) • F.Qproj T :=
         scalar_multiple_is_associative_tensorPow _ _ _                -- `scalar_multiple_is_associative`
     _ = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) * Real.exp (F.gval g T) : ℝ) : ℂ) • F.Qproj T := by
@@ -88,7 +88,7 @@ theorem Qproj_mul_VPlus (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     _ = (((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) • (F.Qproj T * F.Vprime g) :=
         mul_smul_matrix_tensorPow _ _ _                               -- `scalar_multiple_factors_out_of_right_factor`
     _ = (((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) • (((Real.exp (F.gval g T) : ℝ) : ℂ) • F.Qproj T) := by
-        rw [F.Qproj_mul_Vprime g T]                                   -- `eigenvalues_of_check_Vprime` の `Q̌_εV̌' = (exp ǧ(ε))_ℂ Q̌_ε`
+        rw [((F.eigenvalues_of_check_Vprime g).1 T).2]               -- `eigenvalues_of_check_Vprime` の `Q̌_εV̌' = (exp ǧ(ε))_ℂ Q̌_ε`
     _ = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) * ((Real.exp (F.gval g T) : ℝ) : ℂ)) • F.Qproj T :=
         scalar_multiple_is_associative_tensorPow _ _ _                -- `scalar_multiple_is_associative`
     _ = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) * Real.exp (F.gval g T) : ℝ) : ℂ) • F.Qproj T := by

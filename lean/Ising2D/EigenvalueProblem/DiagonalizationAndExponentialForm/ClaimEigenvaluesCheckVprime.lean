@@ -692,6 +692,23 @@ theorem Vprime_mulVec_of_mem_range {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : 
     _ = ((Real.exp (F.gval g T) : ℝ) : ℂ) • y := by rw [hQy]
                                                         -- 上の等式 `Q̌_εy = y`
 
+/-- **原文 `eigenvalues_of_check_Vprime` の主張の全部**（主の宣言）:
+`V̌'Q̌_ε = Q̌_εV̌' = (exp(ǧ(ε)))_ℂ Q̌_ε`（Step 3・Step 3'）、すなわち `im Q̌_ε` の 0 でない各元 `y` は `V̌'` の固有値
+`(exp(ǧ(ε)))_ℂ` に属する固有ベクトル（`def_eigenvector` の `y ≠ O` かつ `V̌'y = (exp(ǧ(ε)))_ℂ y`。Step 4）。
+Step 4 は人手の範囲 `M_col ≥ 2` を含む `M ≠ 0` で述べる（`Vprime_mulVec_of_mem_range` が `M = r + 1` の形）。
+本文で `eigenvalues_of_check_Vprime` を引く証明の具体版は、この宣言から要る部分を取り出す。 -/
+theorem eigenvalues_of_check_Vprime (g : CheckIdx M → ℝ) :
+    (∀ T : Finset (CheckIdx M),
+      F.Vprime g * F.Qproj T = ((Real.exp (F.gval g T) : ℝ) : ℂ) • F.Qproj T ∧
+      F.Qproj T * F.Vprime g = ((Real.exp (F.gval g T) : ℝ) : ℂ) • F.Qproj T) ∧
+    (∀ (T : Finset (CheckIdx M)) (y : Conf M → ℂ), M ≠ 0 → (∃ x, y = (F.Qproj T).mulVec x) → y ≠ 0 →
+      y ≠ 0 ∧ (F.Vprime g).mulVec y = ((Real.exp (F.gval g T) : ℝ) : ℂ) • y) := by
+  refine ⟨fun T => ⟨F.Vprime_mul_Qproj g T, F.Qproj_mul_Vprime g T⟩, ?_⟩
+  intro T y hM hy hy0
+  obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
+  obtain ⟨x, rfl⟩ := hy                                -- `y = Q̌_ε x` と書く
+  exact ⟨hy0, Vprime_mulVec_of_mem_range F g T x⟩      -- Step 4 の鎖
+
 end CheckFermiSetup
 
 end Ising2D

@@ -3781,7 +3781,7 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
     origin: { path: "structured-latex/content/017_even_sector_eigenvalues.ts", ordinal: 8 },
     title: { tex: String.raw`\check{V}' \text{ の固有値}` },
     labels: ["eigenvalues_of_check_Vprime"],
-    lean: ["Ising2D.CheckFermiSetup.Vprime_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_Vprime", "Ising2D.CheckFermiSetup.Vprime_mulVec_of_mem_range", "Ising2D.CheckFermiSetup.Xop_mul_Qproj", "Ising2D.CheckFermiSetup.Xop_mul_Qproj_step1", "Ising2D.CheckFermiSetup.Qproj_mul_Xop", "Ising2D.CheckFermiSetup.Qproj_mul_Xop_step1", "Ising2D.CheckFermiSetup.Xop_pow_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_Xop_pow", "Ising2D.CheckFermiSetup.partialExpSum_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_partialExpSum", "Ising2D.CheckFermiSetup.partialExpSum_tendsto", "Ising2D.CheckFermiSetup.Qproj_mulVec_Qproj_mulVec"],
+    lean: ["Ising2D.CheckFermiSetup.eigenvalues_of_check_Vprime", "Ising2D.CheckFermiSetup.Vprime_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_Vprime", "Ising2D.CheckFermiSetup.Vprime_mulVec_of_mem_range", "Ising2D.CheckFermiSetup.Xop_mul_Qproj", "Ising2D.CheckFermiSetup.Xop_mul_Qproj_step1", "Ising2D.CheckFermiSetup.Qproj_mul_Xop", "Ising2D.CheckFermiSetup.Qproj_mul_Xop_step1", "Ising2D.CheckFermiSetup.Xop_pow_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_Xop_pow", "Ising2D.CheckFermiSetup.partialExpSum_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_partialExpSum", "Ising2D.CheckFermiSetup.partialExpSum_tendsto", "Ising2D.CheckFermiSetup.Qproj_mulVec_Qproj_mulVec"],
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
