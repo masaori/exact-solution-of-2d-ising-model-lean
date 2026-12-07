@@ -59,26 +59,6 @@ theorem thetaTilde_ne (hM : M ≠ 0) {μ ν : ℤ} (h : μ ≠ ν) :
     · exact Real.pi_ne_zero h2
   · exact hne h1
 
-/-- **(1) 後半**: `μ ∈ 𝓜̌` なら `0 < θ~_μ < 2π`。 -/
-theorem thetaTilde_pos (hM : M ≠ 0) {μ : ℤ} (hμ : CheckIndex M μ) : 0 < thetaTilde M μ := by
-  have hMR : (0 : ℝ) < (M : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hM
-  have h1 : (1 : ℝ) ≤ (μ : ℝ) := by exact_mod_cast hμ.1
-  have hpi : 0 < Real.pi := Real.pi_pos
-  -- Lean だけの段: `θ~` の分母の像 `ι_{ℕ→ℤ}(M)` を Lean の `Nat.cast` へ移す
-  rw [thetaTilde, inclusionNNtoZZ_eq_natCast, Int.cast_natCast]
-  apply div_pos _ hMR
-  nlinarith
-
-/-- **(1) 後半**: `μ ∈ 𝓜̌` なら `θ~_μ < 2π`。 -/
-theorem thetaTilde_lt_two_pi (hM : M ≠ 0) {μ : ℤ} (hμ : CheckIndex M μ) :
-    thetaTilde M μ < 2 * Real.pi := by
-  have hMR : (0 : ℝ) < (M : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hM
-  have h2 : (μ : ℝ) ≤ (M : ℝ) := by exact_mod_cast hμ.2
-  have hpi : 0 < Real.pi := Real.pi_pos
-  -- Lean だけの段: `θ~` の分母の像 `ι_{ℕ→ℤ}(M)` を Lean の `Nat.cast` へ移す
-  rw [thetaTilde, inclusionNNtoZZ_eq_natCast, Int.cast_natCast, div_lt_iff₀ hMR]
-  nlinarith
-
 /-! ## (2) 共役添字の閉性 -/
 
 /-- **(2)**: `μ ∈ 𝓜̌ ⟹ M+1-μ ∈ 𝓜̌`。 -/

@@ -13,19 +13,19 @@
 
 章 009 は `γ(θ_μ) ≥ 0` しか持てず（臨界点で `γ(θ_M) = 0` になりうる）、
 最大固有値の単純性を言えなかった。半整数運動量では
-
-  `cos θ~_μ < 1`（`0 < θ~_μ < 2π` による）  かつ  `sinh 2K_1 · sinh 2K_2^* > 0`
-
-から `γ_1(θ~_μ) > cosh(2K_1 - 2K_2^*) ≥ 1` が**すべての `μ ∈ 𝓜̌`、
-すべての `K_1, K_2 > 0`（臨界点を含む）で**成り立ち、人手 `gamma_theta_tilde_mu_positive` の背理法の鎖
-（`gammaFn_thetaTilde_pos`）により `γ(θ~_μ) > 0` が従う。
+`gamma1_lower_bound_all_theta` から `g := γ_1(θ~_μ) ≥ 1`、
+`gamma_2_theta_tilde_nonzero` と `det_A_theta_tilde` から `g² > 1` を得る。
+`g ≤ 1` を仮定した背理法により、すべての `μ ∈ 𝓜̌`、
+すべての `K_1, K_2 > 0`（臨界点を含む）で `g > 1` となる。
+人手 `gamma_theta_tilde_mu_positive` の背理法の鎖（`gammaFn_thetaTilde_pos`）により
+`γ(θ~_μ) > 0` が従う。
 必要十分版 `NecSuf.arcosh_pos_of_one_lt` も同じ手順で、その特殊化は `ClaimGammaThetaTildeMuPositiveFromNecSuf.lean`。
 
 `Ising2D.gammaFn`（`ClaimGamma1LowerBound.lean`）が `def_gamma_theta` の `γ(θ) = arccosh(γ_1(θ))` である。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma1LowerBound
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimDetATilde
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionCheckIndexSet
-import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAtLeastOne
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimArccoshProperties
@@ -36,35 +36,23 @@ section GammaPos
 
 variable {M : ℕ}
 
-/-- `μ ∈ 𝓜̌` なら `cos θ~_μ < 1`（`0 < θ~_μ < 2π` による）。 -/
-theorem cos_thetaTilde_lt_one (hM : M ≠ 0) {μ : ℤ} (hμ : CheckIndex M μ) :
-    Real.cos (thetaTilde M μ) < 1 := by
-  have h1 := thetaTilde_pos hM hμ
-  have h2 := thetaTilde_lt_two_pi hM hμ
-  have hpi := Real.pi_pos
-  rcases lt_or_eq_of_le (Real.cos_le_one (thetaTilde M μ)) with h | h
-  · exact h
-  · exfalso
-    have hz := (Real.cos_eq_one_iff_of_lt_of_lt (by linarith) h2).1 h
-    linarith
-
 /-- **章 015 `gamma1_gt_1_theta_tilde`**: `γ_1(θ~_μ) > 1`（`μ ∈ 𝓜̌`）。 -/
 theorem one_lt_gamma1R_thetaTilde_checkIndex (P : IsingParam) (hM : M ≠ 0) {μ : ℤ}
-    (hμ : CheckIndex M μ) : 1 < gamma1R P.const (thetaTilde M μ) := by
-  have hcos := cos_thetaTilde_lt_one hM hμ
-  have hsinh1 : 0 < Real.sinh (2 * P.K1) := by
-    have := P.s1_pos; simpa [IsingParam.const] using this
-  have hsinh2 : 0 < Real.sinh (2 * P.K2star) := by
-    have := P.s2star_pos; simpa [IsingParam.const] using this
-  have hcs : Real.cosh (2 * P.K1 - 2 * P.K2star)
-      = Real.cosh (2 * P.K1) * Real.cosh (2 * P.K2star)
-        - Real.sinh (2 * P.K1) * Real.sinh (2 * P.K2star) := Real.cosh_sub _ _
-  have hone : (1 : ℝ) ≤ Real.cosh (2 * P.K1 - 2 * P.K2star) := cosh_at_least_one _
-  have hpos : 0 < Real.sinh (2 * P.K1) * Real.sinh (2 * P.K2star)
-      * (1 - Real.cos (thetaTilde M μ)) :=
-    mul_pos (mul_pos hsinh1 hsinh2) (by linarith)
-  simp only [gamma1R, IsingParam.const]
-  nlinarith [hcs, hone, hpos]
+    (_hμ : CheckIndex M μ) : 1 < gamma1R P.const (thetaTilde M μ) := by
+  -- 準備: `gamma1_lower_bound_all_theta` から `g ≥ 1`、さらに `g > 0`。
+  have hg_ge : 1 ≤ gamma1R P.const (thetaTilde M μ) :=
+    (gamma1_lower_bound_all_theta P (thetaTilde M μ)).2
+  have hg_pos : 0 < gamma1R P.const (thetaTilde M μ) :=
+    lt_of_lt_of_le one_pos hg_ge
+  -- `gamma_2_theta_tilde_nonzero`、`det_A_theta_tilde` から `g² > 1`。
+  have hsq_gt : 1 < gamma1R P.const (thetaTilde M μ) ^ 2 :=
+    one_lt_gamma1R_sq_thetaTilde P hM μ
+  -- 背理: `g ≤ 1` なら人手の乗法の鎖から `g² ≤ 1`。
+  by_contra hnot
+  have hg_le : gamma1R P.const (thetaTilde M μ) ≤ 1 := le_of_not_gt hnot
+  have hsq_le : gamma1R P.const (thetaTilde M μ) ^ 2 ≤ 1 :=
+    gamma1R_thetaTilde_sq_le_one_of_le_one P M μ hg_pos hg_le
+  exact (not_lt_of_ge hsq_le) hsq_gt
 
 /-- **章「A(θ~_μ) の対角化と V^{(+)} の指数表示」の `gamma_theta_tilde_mu_positive`**: `γ(θ~_μ) > 0`（`μ ∈ 𝓜̌`）。
 

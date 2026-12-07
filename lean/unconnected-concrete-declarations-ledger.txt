@@ -64,7 +64,6 @@ Ising2D.factor_identity_thetaTilde
 Ising2D.gamma1R_thetaTilde_add_int_mul
 Ising2D.gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq
 Ising2D.gamma2_neg_thetaTilde_add_int_mul
-Ising2D.gamma2_thetaMu_of_dvd
 Ising2D.gamma2_thetaTilde_add_int_mul
 Ising2D.isUnit_checkVprime
 Ising2D.lambdaPlusR_ne_lambdaMinusR
@@ -90,15 +89,11 @@ Ising2D.riemann_sum_to_integral_indep_delta
 Ising2D.sgnC_one
 Ising2D.sgnC_zero
 Ising2D.sigmaZ_nextSite_of_last
-Ising2D.sin_thetaMu_eq_zero_iff
 Ising2D.smul_mem_evenEigenvectors
 Ising2D.spinBit_eq
 Ising2D.sq_I_absGamma2
 Ising2D.sq_absGamma2
 Ising2D.sum_checkPhase
-Ising2D.thetaMu
-Ising2D.thetaMu_add_int_mul
-Ising2D.thetaMu_neg
 Ising2D.thetaTilde_add_int_mul
 Ising2D.thetaTilde_ne
 Ising2D.thetaTilde_of_self_conj

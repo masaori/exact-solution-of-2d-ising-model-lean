@@ -809,7 +809,8 @@ theorem lambda_mul_lambda_thetaTilde (M : ℕ) (μ : ℤ) :
         = ((lambdaPlusR P.const θ : ℝ) : ℂ) * ((lambdaMinusR P.const θ : ℝ) : ℂ) :=
           (real_inclusion_mul _ _).symm
                           -- 2 行目: `real_inclusion_preserves_product` を右辺から左辺へ
-      _ = ((gamma1R P.const θ + A : ℝ) : ℂ) * ((gamma1R P.const θ - A : ℝ) : ℂ) := rfl
+      _ = ((gamma1R P.const θ + A : ℝ) : ℂ) * ((gamma1R P.const θ - A : ℝ) : ℂ) := by
+          rw [lambdaPlusR_eq_gamma1R_add_absGamma2, lambdaMinusR_eq_gamma1R_sub_absGamma2]
                           -- 3 行目: `eigenvector_of_A_theta_tilde`
       _ = ((gamma1R P.const θ : ℂ) + (A : ℂ)) * ((gamma1R P.const θ - A : ℝ) : ℂ) := by
           rw [← real_inclusion_add]

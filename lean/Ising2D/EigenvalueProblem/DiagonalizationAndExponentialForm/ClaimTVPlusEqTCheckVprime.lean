@@ -66,9 +66,12 @@ theorem TConj_eq_of_eq_on_checkZY (hM : M ≠ 0) (u v : (TensorPow M)ˣ)
       intro a b ha hb
       change TConj u (a * b) = TConj v (a * b)
       rw [hmul u, hmul v, ha, hb] }
-  have hAll := checkZ_checkY_generate_algebra hM E hE hZ hY
+  have hAll : E = ZYGenerated M :=
+    (checkZ_checkY_generate_algebra hM E hE hZ hY).trans (Z_Y_generate_algebra M).symm
   intro x
-  have hx : x ∈ E := by rw [hAll]; trivial
+  have hx : x ∈ ZYGenerated M := by rw [Z_Y_generate_algebra]; trivial
+  change x ∈ E
+  rw [hAll]
   exact hx
 
 /-- **原文 `T_V_plus_eq_T_check_Vprime` の生成元から全行列への段**。

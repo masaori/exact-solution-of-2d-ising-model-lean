@@ -4007,7 +4007,7 @@ s_1c_2
     origin: { path: "structured-latex/content/015_A_theta_tilde_diagonalization.ts", ordinal: 6 },
     title: { tex: String.raw`A(\tilde\theta_\mu) \text{ の固有値と固有ベクトル}` },
     labels: ["eigenvector_of_A_theta_tilde"],
-    lean: ["Ising2D.eigenvalue_AMat_iff", "Ising2D.isEigenvector_smul_eigen_pos", "Ising2D.isEigenvector_smul_eigen_neg", "Ising2D.lambdaPlusR_ne_lambdaMinusR", "Ising2D.charPoly_factor_thetaTilde", "Ising2D.factor_identity_thetaTilde", "Ising2D.det_AMat_sub_smul_eq_zero_iff", "Ising2D.AMat_mulVec_eigen_pos", "Ising2D.AMat_mulVec_eigen_neg", "Ising2D.eigenvector_pos_ne_zero", "Ising2D.eigenvector_neg_ne_zero", "Ising2D.AMat_mulVec_smul_eigen_pos", "Ising2D.AMat_mulVec_smul_eigen_neg"],
+    lean: ["Ising2D.eigenvalue_AMat_iff", "Ising2D.isEigenvector_smul_eigen_pos", "Ising2D.isEigenvector_smul_eigen_neg", "Ising2D.lambdaPlusR_ne_lambdaMinusR", "Ising2D.lambdaPlusR_eq_gamma1R_add_absGamma2", "Ising2D.lambdaMinusR_eq_gamma1R_sub_absGamma2", "Ising2D.charPoly_factor_thetaTilde", "Ising2D.factor_identity_thetaTilde", "Ising2D.det_AMat_sub_smul_eq_zero_iff", "Ising2D.AMat_mulVec_eigen_pos", "Ising2D.AMat_mulVec_eigen_neg", "Ising2D.eigenvector_pos_ne_zero", "Ising2D.eigenvector_neg_ne_zero", "Ising2D.AMat_mulVec_smul_eigen_pos", "Ising2D.AMat_mulVec_smul_eigen_neg"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

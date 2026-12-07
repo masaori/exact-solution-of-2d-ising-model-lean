@@ -2858,7 +2858,7 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 6 },
     title: { tex: String.raw`\text{添字集合 } \check{\mathcal{M}} := \{1, \dots, M_{\mathrm{col}}\}` },
     labels: ["def_check_index_set"],
-    lean: ["Ising2D.CheckIndex", "Ising2D.thetaTilde_ne", "Ising2D.thetaTilde_pos", "Ising2D.thetaTilde_lt_two_pi", "Ising2D.checkIndex_conj", "Ising2D.conj_index_sub", "Ising2D.conj_index_self_iff", "Ising2D.thetaTilde_of_self_conj", "Ising2D.dvd_add_sub_one_iff", "Ising2D.deltaMod_add_one_eq", "Ising2D.CheckIdx"],
+    lean: ["Ising2D.CheckIndex", "Ising2D.thetaTilde_ne", "Ising2D.checkIndex_conj", "Ising2D.conj_index_sub", "Ising2D.conj_index_self_iff", "Ising2D.thetaTilde_of_self_conj", "Ising2D.dvd_add_sub_one_iff", "Ising2D.deltaMod_add_one_eq", "Ising2D.CheckIdx"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -2916,8 +2916,7 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
         [
           math(
             String.raw`\text{(1) 相異なる } M_{\mathrm{col}} \text{ 個の運動量：}\quad
-\mu, \nu \in \check{\mathcal{M}},\ \mu \neq \nu \implies \tilde\theta_\mu \neq \tilde\theta_\nu,
-\qquad 0 < \tilde\theta_\mu < 2\pi`,
+\mu, \nu \in \check{\mathcal{M}},\ \mu \neq \nu \implies \tilde\theta_\mu \neq \tilde\theta_\nu`,
           ),
         ],
         [
@@ -3014,40 +3013,6 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
         math(String.raw`\mu \neq \nu`),
         " なら ",
         math(String.raw`\tilde\theta_\mu \neq \tilde\theta_\nu`),
-        "。また同じ式は ",
-        math(String.raw`\mu \mapsto \tilde\theta_\mu`),
-        " が狭義単調増加であることを与えるので、",
-        math(String.raw`1 \leq \mu \leq M_{\mathrm{col}}`),
-        " では",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\tilde\theta_1
-&=\frac{2\pi\left(1-\frac12\right)}{M_{\mathrm{col}}}
-&&\left(\because\ \blkref{def_theta_tilde}\text{ の }\tilde\theta\text{ の定義}\right)\\
-&=\frac{\pi}{M_{\mathrm{col}}}
-&&\left(\because\ \mathbb R\text{ の四則}\right)\\
-&\leq\tilde\theta_\mu
-&&\left(\because\ 1\leq\mu\text{ と }\mu\mapsto\tilde\theta_\mu\text{ の単調増加}\right)\\
-&\leq\tilde\theta_{M_{\mathrm{col}}}
-&&\left(\because\ \mu\leq M_{\mathrm{col}}\text{ と }\mu\mapsto\tilde\theta_\mu\text{ の単調増加}\right)\\
-&=\frac{2\pi\left(M_{\mathrm{col}}-\frac12\right)}{M_{\mathrm{col}}}
-&&\left(\because\ \blkref{def_theta_tilde}\text{ の }\tilde\theta\text{ の定義}\right)\\
-&=2\pi-\frac{\pi}{M_{\mathrm{col}}}
-&&\left(\because\ \mathbb R\text{ の四則}\right)
-\end{aligned}`,
-      ),
-      paragraph([
-        "であり、",
-        math(String.raw`0 < \pi`),
-        " と上の ",
-        math(String.raw`0 < \frac{1}{M_{\mathrm{col}}}`),
-        " の積で ",
-        math(String.raw`0 < \frac{\pi}{M_{\mathrm{col}}}`),
-        " かつ ",
-        math(String.raw`2\pi - \frac{\pi}{M_{\mathrm{col}}} < 2\pi`),
-        " なので ",
-        math(String.raw`0 < \tilde\theta_\mu < 2\pi`),
         "。",
       ]),
       paragraph([

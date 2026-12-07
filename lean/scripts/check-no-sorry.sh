@@ -3319,7 +3319,6 @@ targets=(
   Ising2D.checkBigLambda_max_mul_min_eq_sq_prefactor
   Ising2D.checkBigLambda_max_mul_min_eq_c_sq
   Ising2D.eigenvalues_of_V_plus
-  Ising2D.cos_thetaTilde_lt_one
   Ising2D.one_lt_gamma1R_thetaTilde_checkIndex
   Ising2D.gammaFn_thetaTilde_pos
   Ising2D.tagPoint_half_eq_thetaTilde

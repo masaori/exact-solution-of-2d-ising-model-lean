@@ -5233,4 +5233,68 @@ m'
       ]),
     ],
   },
+  {
+    id: "note_evensector_003a_definition_check_index_set_theta_tilde_range_unused_by_chapter_goals",
+    targets: ["def_check_index_set"],
+    title: { tex: String.raw`\mu \in \check{\mathcal{M}} \implies 0 < \tilde\theta_\mu < 2\pi` },
+    body: [
+      NOT_ADOPTED,
+      paragraph([
+        "（もと content/eigenvalue_problem_reduction_to_A_theta.ts の定義ブロック evensector_003a_definition_check_index_set（labels: def_check_index_set）の (1) の後半「",
+        math(String.raw`0 < \tilde\theta_\mu < 2\pi`),
+        "」と、証明の (1) の最後の 2 段落を退避した。下の「同じ式」と「上の ",
+        math(String.raw`0 < \frac{1}{M_{\mathrm{col}}}`),
+        "」は、本文の ",
+        ref("def_check_index_set"),
+        " の証明の (1) の ",
+        math(String.raw`\tilde\theta_\nu - \tilde\theta_\mu = \frac{2\pi}{M_{\mathrm{col}}}(\nu-\mu)`),
+        " と ",
+        math(String.raw`0 < \frac{1}{M_{\mathrm{col}}}`),
+        " を指す。）",
+      ]),
+      paragraph([
+        "（もとの (1) の後半）",
+        math(String.raw`\mu \in \check{\mathcal{M}} \implies 0 < \tilde\theta_\mu < 2\pi`),
+        "。",
+      ]),
+      paragraph(["証明"]),
+      paragraph([
+        "同じ式は ",
+        math(String.raw`\mu \mapsto \tilde\theta_\mu`),
+        " が狭義単調増加であることを与えるので、",
+        math(String.raw`1 \leq \mu \leq M_{\mathrm{col}}`),
+        " では",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\tilde\theta_1
+&=\frac{2\pi\left(1-\frac12\right)}{M_{\mathrm{col}}}
+&&\left(\because\ \blkref{def_theta_tilde}\text{ の }\tilde\theta\text{ の定義}\right)\\
+&=\frac{\pi}{M_{\mathrm{col}}}
+&&\left(\because\ \mathbb R\text{ の四則}\right)\\
+&\leq\tilde\theta_\mu
+&&\left(\because\ 1\leq\mu\text{ と }\mu\mapsto\tilde\theta_\mu\text{ の単調増加}\right)\\
+&\leq\tilde\theta_{M_{\mathrm{col}}}
+&&\left(\because\ \mu\leq M_{\mathrm{col}}\text{ と }\mu\mapsto\tilde\theta_\mu\text{ の単調増加}\right)\\
+&=\frac{2\pi\left(M_{\mathrm{col}}-\frac12\right)}{M_{\mathrm{col}}}
+&&\left(\because\ \blkref{def_theta_tilde}\text{ の }\tilde\theta\text{ の定義}\right)\\
+&=2\pi-\frac{\pi}{M_{\mathrm{col}}}
+&&\left(\because\ \mathbb R\text{ の四則}\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "であり、",
+        math(String.raw`0 < \pi`),
+        " と上の ",
+        math(String.raw`0 < \frac{1}{M_{\mathrm{col}}}`),
+        " の積で ",
+        math(String.raw`0 < \frac{\pi}{M_{\mathrm{col}}}`),
+        " かつ ",
+        math(String.raw`2\pi - \frac{\pi}{M_{\mathrm{col}}} < 2\pi`),
+        " なので ",
+        math(String.raw`0 < \tilde\theta_\mu < 2\pi`),
+        "。",
+      ]),
+    ],
+  },
 ]);

@@ -160,7 +160,8 @@ theorem sinh_gammaTilde {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
 theorem lambdaPlusR_eq_exp {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     lambdaPlusR P.const (thetaTilde M μ) = Real.exp (gammaTilde P M μ) :=
   calc lambdaPlusR P.const (thetaTilde M μ)
-      = gamma1R P.const (thetaTilde M μ) + absGamma2 P.const (thetaTilde M μ) := rfl
+      = gamma1R P.const (thetaTilde M μ) + absGamma2 P.const (thetaTilde M μ) :=
+        lambdaPlusR_eq_gamma1R_add_absGamma2 P.const _
         -- 準備 (e)（`eigenvector_of_A_theta_tilde` の `λ_{+,μ} = g + r`）
     _ = Real.cosh (gammaTilde P M μ) + absGamma2 P.const (thetaTilde M μ) := by
         rw [show gammaTilde P M μ = Real.arcosh (gamma1R P.const (thetaTilde M μ)) from rfl,
@@ -178,7 +179,8 @@ theorem lambdaPlusR_eq_exp {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
 theorem lambdaMinusR_eq_exp {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     lambdaMinusR P.const (thetaTilde M μ) = Real.exp (-gammaTilde P M μ) :=
   calc lambdaMinusR P.const (thetaTilde M μ)
-      = gamma1R P.const (thetaTilde M μ) - absGamma2 P.const (thetaTilde M μ) := rfl
+      = gamma1R P.const (thetaTilde M μ) - absGamma2 P.const (thetaTilde M μ) :=
+        lambdaMinusR_eq_gamma1R_sub_absGamma2 P.const _
         -- 準備 (e)（`eigenvector_of_A_theta_tilde` の `λ_{-,μ} = g − r`）
     _ = Real.cosh (gammaTilde P M μ) - absGamma2 P.const (thetaTilde M μ) := by
         rw [show gammaTilde P M μ = Real.arcosh (gamma1R P.const (thetaTilde M μ)) from rfl,
