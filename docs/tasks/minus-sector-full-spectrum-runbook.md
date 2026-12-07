@@ -12,9 +12,10 @@
 
 論文の公開は、Lean の点検の直しとこの段の二つが済み、その後の本文の英訳（[english-translation-runbook.md](english-translation-runbook.md)）が済んでから行う（同じ日の代表の指示）。
 
-**始める時点:** Lean の点検の直し（[lean-end-to-end-runbook.md](lean-end-to-end-runbook.md) のゴールライン）が全て満たされてから始める。
+**始める時点:** 本文と Lean の行は、Lean の点検の直し（[lean-end-to-end-runbook.md](lean-end-to-end-runbook.md) のゴールライン）が全て満たされてから始める。
 本文にブロックを足すと、点検の一対一の台帳に具体版の無いブロックの行が増え、「台帳の行は減らすだけ」と食い違うためである。
-最初の行は状態台帳の「道具1」（論文の道具をこのリポジトリだけで動かす）である。本文の行は `npm run check` を要し、論文の道具は
+最初の行は状態台帳の「道具1」（論文の道具をこのリポジトリだけで動かす）である。道具1 は本文のブロックも Lean も変えず、点検の台帳を増やさないので、
+点検の直しの完了を待たずに進める（2026-12-08 に改めた。点検の残りが代表の判断待ちだけになり、道具1 がこの段の最も長い依存の鎖の先頭にあるため）。本文の行は `npm run check` を要し、論文の道具は
 masaori/structured-latex を読む形に変わるまでこのリポジトリ単体の作業ツリーでは動かない（CLAUDE.md「共通ツール」）。道具1 は masaori/structured-latex の切り出しを待つ。
 
 **材料:** [docs/research/schultz-mattis-lieb-1964.md](../research/schultz-mattis-lieb-1964.md)（SML の全文で確かめた対応表）と
