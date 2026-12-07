@@ -7,8 +7,7 @@ import { defineNotes, paragraph, math, displayMath, ref } from "../schema.ts";
 //
 // **本文には採用しなかった。** 理由: 承認された章立て案のこの章のゴールの式は、W P^{(+)} = V^{(+)} P^{(+)} と
 // V^{(+)} そのものの指数表示を別々に主張する。本文はその二つを symmetrized_transfer_matrix_on_sectors と
-// V_plus_exponential_form として持ち、章末の主張 W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form が
-// それらを挙げる。二つを代入して合わせたこの主張は、本文のどこからも使われない。
+// V_plus_exponential_form として持つ。二つを代入して合わせたこの主張は、本文のどこからも使われない。
 
 export default defineNotes([
   {

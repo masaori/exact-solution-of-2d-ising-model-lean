@@ -19,7 +19,7 @@
 import os
 _dir = os.getcwd()   # このディレクトリで実行する（overview.md の「実行方法」）
 # 047 の共通定義は __file__ のディレクトリを基準に _shared を読み込むので、__file__ をその位置にして読み込む。
-__file__ = os.path.join(_dir, "../047_claim_even_sector_T_action/_prelude.sage")
+__file__ = os.path.join(_dir, "../../../check/047_claim_even_sector_T_action/_prelude.sage")
 load(__file__)
 
 NEG_MIN = 1e-3

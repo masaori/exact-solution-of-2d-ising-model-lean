@@ -2,11 +2,11 @@
 
 ## 対象
 
-**対象ラベル**: `W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form` （structured-latex 側の安定識別子）
+**旧対象ラベル**: `W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`
 
-- ファイル: `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`
+- ファイル: `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`
   （ブロック `projection_and_jordan_wigner_claim_W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`）
-- 主張（`ε` の固有値 `+1` の固有空間への射影と Jordan–Wigner 表示の章の章末の主張）: `M_col ≥ 2`、`K_1, K_2 > 0` のとき
+- 主張（射影の章の三主張を合わせた参照用の主張）: `M_col ≥ 2`、`K_1, K_2 > 0` のとき
   (1) `W P^{(+)} = V^{(+)} P^{(+)}`、(2) `F^{(+)} = {x | εx = x} = im P^{(+)}`、
   (3) `V^{(+)} = exp((i/2)K_1H_1^{(+)}) (2 sinh 2K_2)^{M_col/2} exp(iK_2^*H_2) exp((i/2)K_1H_1^{(+)})`
 - 範囲: 主張の (1)(2)(3)。証明は既存の三つの主張（`symmetrized_transfer_matrix_on_sectors`、
@@ -29,7 +29,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form
+cd sagemath/_old/claims-unused-by-chapter-goals/W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form
 sage check_goal.sage
 ```
 

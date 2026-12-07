@@ -18,7 +18,7 @@
 # ---------------------------------------------------------
 import os
 _dir = os.getcwd()   # このディレクトリで実行する（overview.md の「実行方法」）
-__file__ = os.path.join(_dir, "../047_claim_even_sector_T_action/_prelude.sage")
+__file__ = os.path.join(_dir, "../../../check/047_claim_even_sector_T_action/_prelude.sage")
 load(__file__)
 
 NEG_MIN = 1e-3

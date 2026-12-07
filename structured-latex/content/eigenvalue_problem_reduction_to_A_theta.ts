@@ -3962,7 +3962,9 @@ A\!\left(\tilde\theta_\mu\right) = B_1\!\left(\tilde\theta_\mu\right) B_2 B_1\!\
         "）を使って、",
         math(String.raw`V^{(+)}\check{Z}_\mu\left(V^{(+)}\right)^{-1}, V^{(+)}\check{Y}_\mu\left(V^{(+)}\right)^{-1}`),
         " の表示として述べる（",
-        ref("T_V_plus_check_Z_Y_via_B1_B2_B1"),
+        ref("T_V_plus_check_Z_Y"),
+        "、",
+        ref("factorization_of_A_theta_general"),
         "）。",
         "この最後の段で用いるのは、",
         math(String.raw`\left(V_1^{(+)}\right)^{1/2}`),
@@ -7759,105 +7761,5 @@ T_{(V^{(+)})}(\check{Y}_\mu)
       ],
     },
   },
-  {
-    id: "reduction_to_A_theta_claim_T_V_plus_check_Z_Y_via_B1_B2_B1",
-    kind: "claim",
-    standing: "mainTheorem",
-    title: { tex: String.raw`V^{(+)} \text{ による } \check{Z}_\mu, \check{Y}_\mu \text{ の共役の、} 2\times2 \text{ 行列 } A(\tilde\theta_\mu) \text{ による表示}` },
-    labels: ["T_V_plus_check_Z_Y_via_B1_B2_B1"],
-    lean: ["Ising2D.T_V_plus_check_Z_Y_via_B1_B2_B1"],
-    statement: [
-      paragraph([
-        math(String.raw`\mu \in \check{\mathcal{M}}`),
-        "（",
-        ref("def_check_index_set"),
-        "）とする。",
-        ref("def_V_plus"),
-        " の ",
-        math(String.raw`V^{(+)}`),
-        "（",
-        ref("V_plus_factors_invertible"),
-        " により ",
-        ref("def_invertible_elements_of_R"),
-        " の ",
-        math(String.raw`R^\times`),
-        " の元。",
-        math(String.raw`R=\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        "）、",
-        ref("def_T_V_plus"),
-        " の ",
-        math(String.raw`T_{(V^{(+)})}`),
-        "、",
-        ref("def_theta_tilde"),
-        " の ",
-        math(String.raw`\tilde\theta_\mu = \frac{2\pi\left(\mu - \tfrac12\right)}{M_{\mathrm{col}}} \in \mathbb{R}`),
-        "、",
-        ref("def_half_integer_checkZ"),
-        " の ",
-        math(String.raw`\check{Z}_\mu`),
-        "、",
-        ref("def_half_integer_checkY"),
-        " の ",
-        math(String.raw`\check{Y}_\mu`),
-        "（いずれも ",
-        math(String.raw`R`),
-        " の元）、",
-        ref("def_A_theta"),
-        " の ",
-        math(String.raw`A(\theta)`),
-        "、",
-        ref("def_B1_theta_B2"),
-        " の ",
-        math(String.raw`B_1(\theta), B_2`),
-        "（いずれも ",
-        math(String.raw`\mathrm{Mat}(2,\mathbb{C})`),
-        " の元）について、",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\left(V^{(+)}\check{Z}_\mu\left(V^{(+)}\right)^{-1},\; V^{(+)}\check{Y}_\mu\left(V^{(+)}\right)^{-1}\right)
-&= \left(T_{(V^{(+)})}(\check{Z}_\mu),\; T_{(V^{(+)})}(\check{Y}_\mu)\right) \\
-&= \left(\check{Z}_\mu,\; \check{Y}_\mu\right) A\!\left(\tilde\theta_\mu\right) \\
-&= \left(\check{Z}_\mu,\; \check{Y}_\mu\right) B_1\!\left(\tilde\theta_\mu\right) B_2\, B_1\!\left(\tilde\theta_\mu\right)
-\end{aligned}`,
-      ),
-      paragraph([
-        "が成り立つ。行ベクトルと ",
-        math(String.raw`2\times 2`),
-        " 行列の積は ",
-        ref("def_pair_of_matrices_times_two_by_two_matrix"),
-        "・",
-        ref("def_pair_of_matrices_times_column_of_numbers"),
-        " を続けて展開した ",
-        math(String.raw`\begin{pmatrix}A, & B\end{pmatrix}\begin{pmatrix}p & q \\ r & s\end{pmatrix} = (pA + rB,\ qA + sB)`),
-        " である。最後の等号の根拠である行列の等式 ",
-        math(String.raw`A(\theta) = B_1(\theta) B_2 B_1(\theta)\ (\theta \in \mathbb{R})`),
-        " は ",
-        ref("factorization_of_A_theta_general"),
-        " である。",
-      ]),
-    ],
-    proof: [
-      displayMath(
-        String.raw`\begin{aligned}
-\left(V^{(+)}\check{Z}_\mu\left(V^{(+)}\right)^{-1},\; V^{(+)}\check{Y}_\mu\left(V^{(+)}\right)^{-1}\right)
-&= \left(T_{V^{(+)}}(\check{Z}_\mu),\; T_{V^{(+)}}(\check{Y}_\mu)\right)
-&&(\because\ \blkref{def_T_g}\ \text{を}\ g = V^{(+)}\ \text{として。}\ V^{(+)} \in R^\times\ \text{は}\ \blkref{V_plus_factors_invertible}) \\
-&= \left(T_{(V^{(+)})}(\check{Z}_\mu),\; T_{(V^{(+)})}(\check{Y}_\mu)\right)
-&&(\because\ \blkref{T_V_plus_is_conjugation}) \\
-&= \left(\check{Z}_\mu,\; \check{Y}_\mu\right) A\!\left(\tilde\theta_\mu\right)
-&&(\because\ \blkref{T_V_plus_check_Z_Y}) \\
-&= \left(\check{Z}_\mu,\; \check{Y}_\mu\right) B_1\!\left(\tilde\theta_\mu\right) B_2\, B_1\!\left(\tilde\theta_\mu\right)
-&&(\because\ \blkref{factorization_of_A_theta_general}\ \text{を}\ \theta = \tilde\theta_\mu \in \mathbb{R}\ \text{として})
-\end{aligned}`,
-      ),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-10-31: 章立ての組み直しで、離散 Fourier 変換による 2×2 行列 A(θ̃_μ) への帰着の章のゴールの式を一つの主張として立てた。既存の主張を順に当てるだけで、新しい証明は無い。",
-        "2026-10-31: 章立て案の約束 T_{(V)}(X)=VXV^{-1} と合わせるため、V^{(+)} による共役から始まる式変形にした（T_V_plus_is_conjugation と V_plus_factors_invertible を対角化の章からこの章へ移して引く）。",
-      ],
-    },
-  },
+
 ]);

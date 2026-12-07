@@ -1,7 +1,7 @@
 /-
 # `A(θ̃_μ)` の対角化と `V^{(+)}` の指数表示の章の章末の主張
 
-対応する人手証明（正本は `structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts`）:
+対応する人手証明（参照用ノートは `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`）:
 
 * `diagonalization_and_exponential_form_claim_A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form`
   （ラベル **`A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form`**）

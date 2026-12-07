@@ -1,6 +1,5 @@
 # 最終定理 Ising2D.onsager_exact_solution_end_to_end の依存に入らない具体版の宣言の既知の一覧。scripts/connection-to-final-theorem/check.sh が読む。
 # 行は減らすだけにする。繋いだか消した宣言の行は同じ回に消す。
-Ising2D.A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form
 Ising2D.CheckFermiSetup.Qproj'
 Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne
 Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne_step1
@@ -11,15 +10,12 @@ Ising2D.IsEigenvalue
 Ising2D.IsMaxValueOfRealFamily
 Ising2D.TVPlus_apply_eq_conj
 Ising2D.TVPlus_checkZ_checkY_components
-Ising2D.T_V_plus_check_Z_Y_via_B1_B2_B1
 Ising2D.V1plusHalf_eq_V1pmHalf
 Ising2D.V1pmHalf
 Ising2D.V1pmHalfUnits
 Ising2D.V1pmHalf_sq
-Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum
 Ising2D.V_plus_eq_c_exp_sum_gamma_check_number_operator
 Ising2D.V_plus_exponential_form
-Ising2D.W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form
 Ising2D.absGamma2_thetaTilde_sq_pos
 Ising2D.acomm_Y_Y_clifford
 Ising2D.acomm_Z_Z_clifford

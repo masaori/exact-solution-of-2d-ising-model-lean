@@ -17,14 +17,14 @@
 #   否定コントロール: (1) diag の並びを入れ替える、(2) 符号を入れ替える、(3) 第 2 項の符号を + にする（cos θ ≠ 0 の θ で一致しないので、θ についての最大値を見る）、
 #   (5) n^_mu の対の添字を mu にする。いずれも一致しないことを要求する。
 # 対象ラベル: A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form
-# 対象: structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts
+# 対象: structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts
 #       ブロック diagonalization_and_exponential_form_claim_A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form
 # 帰属: K_2^* と cosh, sinh, cos, arccosh, exp の値は超越数を含み厳密計算できない（ℝ 脱出: 数値評価）。
 #       倍精度 RDF/CDF で計算し、相対残差が 049 と同じ TOL = 1e-8 以下なら一致とみなす。否定コントロールは 1e-3 超を要求する。
 # ---------------------------------------------------------
 import os
 _dir = os.getcwd()   # このディレクトリで実行する（overview.md の「実行方法」）
-__file__ = os.path.join(_dir, "../049_claim_even_sector_fermions/_prelude.sage")
+__file__ = os.path.join(_dir, "../../../check/049_claim_even_sector_fermions/_prelude.sage")
 load(__file__)
 
 NEG_MIN = 1e-3

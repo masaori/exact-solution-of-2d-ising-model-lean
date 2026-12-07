@@ -2,10 +2,10 @@
 
 ## 対象
 
-**対象ラベル**: `V_plus_eigenvalues_with_c_value_and_strict_maximum` （structured-latex 側の安定識別子）
+**対象ラベル**: `V_plus_eigenvalues_with_c_value_and_strict_maximum` （参照用ノートに保存した識別子）
 
-- ファイル: `structured-latex/content/eigenvalue_problem_eigenvalues_of_V_plus.ts`
-  （ブロック `eigenvalues_of_V_plus_claim_c_value_eigenvalues_and_strict_maximum`）
+- ファイル: `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`
+  （元ブロック `eigenvalues_of_V_plus_claim_c_value_eigenvalues_and_strict_maximum`）
 - 主張: (1) `V^{(+)} = (2 sinh 2K_2)^{M/2} exp(Σ_{μ ∈ 𝓜̌} γ(θ̃_μ)(ň_μ − ½I))`、(2) `V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`、
   (3) `Λ^{(1/2)}_M = Λ̌_{(1,…,1)} = (2 sinh 2K_2)^{M/2} exp(½ Σ_μ γ(θ̃_μ))`、
   (4) `ε ≠ (1,…,1) ⇒ Λ̌_ε < Λ̌_{(1,…,1)}`、`max_ε Λ̌_ε = Λ̌_{(1,…,1)}`
@@ -36,7 +36,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/V_plus_eigenvalues_with_c_value_and_strict_maximum
+cd sagemath/_old/claims-unused-by-chapter-goals/V_plus_eigenvalues_with_c_value_and_strict_maximum
 sage check_goal_chain.sage
 ```
 

@@ -1,7 +1,7 @@
 /-
 # `V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε` と `max_ε Λ̌_ε = Λ̌_{(1,…,1)} = Λ^{(1/2)}_M`
 
-対応する人手証明（正本は `structured-latex/content/eigenvalue_problem_eigenvalues_of_V_plus.ts`）:
+対応する人手証明（参照用ノートは `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`）:
 
 * `eigenvalues_of_V_plus_claim_c_value_eigenvalues_and_strict_maximum`
   （ラベル **`V_plus_eigenvalues_with_c_value_and_strict_maximum`**）

@@ -3246,4 +3246,547 @@ d_\nu
       paragraph(["よって全ての成分が一致し、主張を得る。"]),
     ],
   },
+  {
+    id: "note_diagonalization_and_exponential_form_claim_A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form_unused_by_chapter_goals",
+    targets: ["V_plus_eq_c_exp_sum_gamma_check_number_operator"],
+    title: { tex: String.raw`A(\tilde\theta_\mu)\text{ の対角化、}\lambda_{\pm,\mu} = \exp(\pm\gamma(\tilde\theta_\mu))\text{ と }V^{(+)}\text{ の指数表示}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと本文の章末の主張 A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form。labels: A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form。既存の主張を並べたもので、後続の本文は構成要素を直接引くため参照用へ移した。）"]),
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とする。",
+        ref("def_A_theta"),
+        " の ",
+        math(String.raw`A(\theta) \in \mathrm{Mat}(2,\mathbb{C})`),
+        "（",
+        math(String.raw`\theta \in \mathbb{R}`),
+        "）、",
+        ref("eigenvector_of_A_theta_tilde"),
+        " の ",
+        math(String.raw`\lambda_{\pm,\mu} \in \mathbb{R}`),
+        "（",
+        math(String.raw`\mathbb{R}`),
+        " に住むのは、",
+        ref("eigenvector_of_A_theta_tilde"),
+        " が ",
+        math(String.raw`\lambda_{\pm,\mu}`),
+        " を実数の ",
+        math(String.raw`\gamma_1(\tilde\theta_\mu)`),
+        " と絶対値 ",
+        math(String.raw`\left|\gamma_2(\tilde\theta_\mu)\right|`),
+        " の和・差で与えるため）、",
+        ref("diagonalization_check_P_D"),
+        " の ",
+        math(String.raw`\check{P}_\mu \in \mathrm{Mat}(2,\mathbb{C})`),
+        "、",
+        ref("def_gamma_theta"),
+        " の ",
+        math(String.raw`\gamma(\theta) \in \mathbb{R}_{\geq 0}`),
+        "（",
+        math(String.raw`\mathbb{R}`),
+        " に住むのは、",
+        ref("def_arccosh"),
+        " が逆双曲線余弦を実対数で定めるため）、",
+        ref("def_second_dual_coupling_constant"),
+        " の ",
+        math(String.raw`K_2^* \in \mathbb{R}_{>0}`),
+        "（",
+        math(String.raw`\mathbb{R}`),
+        " に住むのは、",
+        ref("def_second_dual_coupling_constant"),
+        " が ",
+        math(String.raw`K_2^*`),
+        " を実対数で定めるため）、",
+        ref("def_half_integer_checkZ"),
+        "・",
+        ref("def_half_integer_checkY"),
+        " の ",
+        math(String.raw`\check{Z}_\mu, \check{Y}_\mu`),
+        "、",
+        ref("def_check_fermi"),
+        " の ",
+        math(String.raw`\check\psi_\mu^\dagger, \check\psi_\mu`),
+        "、",
+        ref("def_check_number_operator"),
+        " の ",
+        math(String.raw`\check{n}_\mu`),
+        "、",
+        ref("def_V_plus"),
+        " の ",
+        math(String.raw`V^{(+)}`),
+        "（",
+        math(String.raw`\check{Z}_\mu`),
+        " 以下はいずれも ",
+        math(String.raw`\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " の元）と ",
+        math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        " について、次の五つが成り立つ。(1)(2)(4) は任意の ",
+        math(String.raw`\mu \in \check{\mathcal{M}}`),
+        "（",
+        ref("def_check_index_set"),
+        "）について、(3) は任意の ",
+        math(String.raw`\theta \in \mathbb{R}`),
+        " について述べる。(4) は二つの定義の再掲である。",
+      ]),
+      list([
+        [
+          math(String.raw`\text{(1)}\quad A(\tilde\theta_\mu) = \check{P}_\mu \begin{pmatrix} \lambda_{+,\mu} & 0 \\ 0 & \lambda_{-,\mu} \end{pmatrix} \check{P}_\mu^{-1}`),
+          "（",
+          math(String.raw`\check{P}_\mu`),
+          " は可逆）",
+        ],
+        [math(String.raw`\text{(2)}\quad \lambda_{\pm,\mu} = \exp\left(\pm\gamma(\tilde\theta_\mu)\right)`)],
+        [
+          math(String.raw`\text{(3)}\quad \gamma(\theta) = \mathrm{arccosh}\left(\cosh 2K_1 \cosh 2K_2^* - \sinh 2K_1 \sinh 2K_2^* \cos\theta\right)`),
+        ],
+        [
+          math(String.raw`\text{(4)}\quad \begin{pmatrix}\check\psi_\mu^\dagger, & \check\psi_\mu\end{pmatrix} = \begin{pmatrix}\check{Z}_\mu, & \check{Y}_\mu\end{pmatrix}\check{P}_\mu,\qquad \check{n}_\mu = \check\psi_\mu^\dagger\,\check\psi_{M_{\mathrm{col}}+1-\mu}`),
+        ],
+        [
+          math(String.raw`\text{(5)}\quad`),
+          " ある ",
+          math(String.raw`c \in \mathbb{C}^\times`),
+          " が存在して ",
+          math(String.raw`V^{(+)} = c\,\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)`),
+        ],
+      ]),
+      paragraph([
+        math(String.raw`c`),
+        " の値の決定はここでは行わない。",
+      ]),
+      paragraph(["証明"]),
+      paragraph([
+        "(1) ",
+        ref("diagonalization_check_P_D"),
+        " により ",
+        math(String.raw`\det\check{P}_\mu \neq 0_{\mathbb{C}}`),
+        " であり、",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+A(\tilde\theta_\mu)
+&= \check{P}_\mu\,\check{D}_\mu\,\check{P}_\mu^{-1}
+&&(\because\ \blkref{diagonalization_check_P_D}) \\
+&= \check{P}_\mu \begin{pmatrix} \lambda_{+,\mu} & 0 \\ 0 & \lambda_{-,\mu} \end{pmatrix} \check{P}_\mu^{-1}
+&&(\because\ \blkref{diagonalization_check_P_D}\ \text{の}\ \check{D}_\mu\ \text{の定義})
+\end{aligned}`,
+      ),
+      paragraph([
+        "(2) ",
+        ref("lambda_eq_exp_gamma_theta_tilde"),
+        " の ",
+        math(String.raw`\lambda_{+,\mu} = \exp(+\gamma(\tilde\theta_\mu))`),
+        " と ",
+        math(String.raw`\lambda_{-,\mu} = \exp(-\gamma(\tilde\theta_\mu))`),
+        " そのものである。",
+      ]),
+      paragraph(["(3) ", math(String.raw`\theta \in \mathbb{R}`), " について"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\gamma(\theta)
+&= \mathrm{arccosh}\left(\gamma_1(\theta)\right)
+&&(\because\ \blkref{def_gamma_theta}) \\
+&= \mathrm{arccosh}\left(c_1 c_2^* - s_1 s_2^* \cos\theta\right)
+&&(\because\ \blkref{def_gamma1_gamma2_of_theta}\ \text{の}\ \gamma_1(\theta)\ \text{の定義}) \\
+&= \mathrm{arccosh}\left(\cosh 2K_1 \cosh 2K_2^* - \sinh 2K_1 \sinh 2K_2^* \cos\theta\right)
+&&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ \text{の}\ c_i, s_i, c_i^*, s_i^*\ \text{の定義})
+\end{aligned}`,
+      ),
+      paragraph([
+        "(4) 一つ目の式は ",
+        ref("def_check_fermi"),
+        " の ",
+        math(String.raw`\check\psi_\mu^\dagger, \check\psi_\mu`),
+        " の定義、二つ目の式は ",
+        ref("def_check_number_operator"),
+        " の ",
+        math(String.raw`\check{n}_\mu`),
+        " の定義そのものである。",
+      ]),
+      paragraph([
+        "(5) ",
+        ref("V_plus_eq_c_exp_sum_gamma_check_number_operator"),
+        " そのものである。",
+      ]),
+    ],
+  },
+  {
+    id: "note_eigenvalues_of_V_plus_claim_c_value_eigenvalues_and_strict_maximum_unused_by_chapter_goals",
+    targets: ["eigenvalues_of_V_plus", "max_eigenvalue_of_V_plus_simple"],
+    title: { tex: String.raw`V^{(+)}\check{Q}_\epsilon = \check\Lambda_\epsilon\check{Q}_\epsilon \text{ と } \max_\epsilon \check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)} = \Lambda^{(1/2)}_{M_{\mathrm{col}}}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと本文の主張 V_plus_eigenvalues_with_c_value_and_strict_maximum。labels: V_plus_eigenvalues_with_c_value_and_strict_maximum。主張文と証明を保存する。各式は本文の個別主張が担う。）"]),
+
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とする。",
+        ref("def_V_plus"),
+        " の ",
+        math(String.raw`V^{(+)} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "、",
+        ref("def_check_number_operator"),
+        " の ",
+        math(String.raw`\check{n}_\mu \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "（",
+        math(String.raw`\mu \in \check{\mathcal{M}}`),
+        "、",
+        ref("def_check_index_set"),
+        "）、",
+        ref("def_gamma_theta"),
+        " の ",
+        math(String.raw`\gamma(\tilde\theta_\mu) \in \mathbb{R}`),
+        "（",
+        math(String.raw`\mathbb{R}`),
+        " に住むのは、",
+        ref("def_arccosh"),
+        " が逆双曲線余弦を実対数で定めるため）、",
+        math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        "、",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " に対する ",
+        ref("check_joint_eigenspace_decomposition"),
+        " の ",
+        math(String.raw`\check{Q}_\epsilon \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " と ",
+        ref("eigenvalues_of_V_plus"),
+        " の ",
+        math(String.raw`\check\Lambda_\epsilon \in \mathbb{R}`),
+        "、",
+        ref("def_Lambda_delta_M"),
+        " の ",
+        math(String.raw`\Lambda^{(1/2)}_{M_{\mathrm{col}}} \in \mathbb{R}`),
+        "（この二つが ",
+        math(String.raw`\mathbb{R}`),
+        " に住むのは、実数 ",
+        math(String.raw`\gamma(\tilde\theta_\mu)`),
+        " の和を実数の指数関数に入れ、",
+        math(String.raw`2\sinh 2K_2 > 0`),
+        " の実数冪を掛けた値だから）について、次が成り立つ。",
+      ]),
+      list([
+        [
+          math(String.raw`\text{(1)}\quad V^{(+)} = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)`),
+          "。すなわち ",
+          ref("V_plus_eq_c_exp_sum_gamma_check_number_operator"),
+          " の式は ",
+          math(String.raw`c = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}`),
+          " で成り立つ。",
+        ],
+        [
+          math(String.raw`\text{(2)}\quad V^{(+)}\check{Q}_\epsilon = \check\Lambda_\epsilon\check{Q}_\epsilon
+\quad \left(\epsilon \in \{0,1\}^{\check{\mathcal{M}}}\right)`),
+        ],
+        [
+          math(String.raw`\text{(3)}\quad \Lambda^{(1/2)}_{M_{\mathrm{col}}} = \check\Lambda_{(1,\dots,1)}
+= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\right)`),
+        ],
+        [
+          math(String.raw`\text{(4)}\quad \epsilon \neq (1,\dots,1) \ \Longrightarrow\ \check\Lambda_\epsilon < \check\Lambda_{(1,\dots,1)}`),
+          "。とくに ",
+          math(String.raw`\check\Lambda_{(1,\dots,1)}`),
+          " は族 ",
+          math(String.raw`(\check\Lambda_\epsilon)_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}}`),
+          " の ",
+          ref("def_maximum_value_of_real_family"),
+          " の意味の最大値であり、",
+          ref("def_max_of_real_family"),
+          " の記号で ",
+          math(String.raw`\max_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)}`),
+          " である。",
+        ],
+      ]),
+      paragraph(["証明"]),
+
+      paragraph(["(1)"]),
+      displayMath(
+        String.raw`\begin{aligned}
+V^{(+)}
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\,\check{V}'
+&&(\because\ \blkref{constant_c_value_even_sector}) \\
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\check{X}\right)
+&&(\because\ \blkref{def_check_Vprime}\ \text{の}\ \check{V}' := \exp(\check{X})) \\
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check\psi_\mu^\dagger\,\check\psi_{M_{\mathrm{col}}+1-\mu} - \tfrac12 I\right)\right)
+&&(\because\ \blkref{def_check_Vprime}\ \text{の}\ \check{X}\ \text{の定義}) \\
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)
+&&(\because\ \blkref{def_check_number_operator}\ \text{の}\ \check{n}_\mu := \check\psi_\mu^\dagger\,\check\psi_{M_{\mathrm{col}}+1-\mu})
+\end{aligned}`,
+      ),
+      paragraph(["(2)"]),
+      displayMath(
+        String.raw`V^{(+)}\check{Q}_\epsilon = \check\Lambda_\epsilon\check{Q}_\epsilon
+\qquad (\because\ \blkref{eigenvalues_of_V_plus}\ \text{(1)})`,
+      ),
+      paragraph(["(3)"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\Lambda^{(1/2)}_{M_{\mathrm{col}}}
+&= \check\Lambda_{\max}
+&&(\because\ \blkref{max_eigenvalue_of_V_plus_simple}\ \text{(1) を右辺から左辺へ}) \\
+&= \check\Lambda_{(1,\dots,1)}
+&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{(2) の}\ \check\Lambda_{\max} := \check\Lambda_{(1,\dots,1)})
+\end{aligned}`,
+      ),
+      paragraph(["であり、"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check\Lambda_{(1,\dots,1)}
+&= \check\Lambda_{\max}
+&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{(2) の}\ \check\Lambda_{\max} := \check\Lambda_{(1,\dots,1)}\ \text{を右辺から左辺へ}) \\
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\right)
+&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{(2) の}\ \check\Lambda_{\max}\ \text{の値})
+\end{aligned}`,
+      ),
+      paragraph(["である。"]),
+      paragraph([
+        "(4) ",
+        math(String.raw`\epsilon \neq (1,\dots,1)`),
+        " とする。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check\Lambda_\epsilon
+&< \check\Lambda_{\max}
+&&(\because\ \blkref{max_eigenvalue_of_V_plus_simple}\ \text{(2)}) \\
+&= \check\Lambda_{(1,\dots,1)}
+&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{(2) の}\ \check\Lambda_{\max} := \check\Lambda_{(1,\dots,1)})
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`\check\Lambda_{(1,\dots,1)}`),
+        " が族 ",
+        math(String.raw`(\check\Lambda_\epsilon)_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}}`),
+        " の最大値であることを、",
+        ref("def_maximum_value_of_real_family"),
+        " の (1)(2) で示す。(1) ",
+        math(String.raw`(1,\dots,1) \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " について ",
+        math(String.raw`\check\Lambda_{(1,\dots,1)} = \check\Lambda_{(1,\dots,1)}`),
+        " である。(2) ",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " を取る。",
+        math(String.raw`\epsilon = (1,\dots,1)`),
+        " のとき",
+      ]),
+      displayMath(
+        String.raw`\check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)}
+\qquad (\because\ \epsilon = (1,\dots,1))`,
+      ),
+      paragraph([
+        "なので ",
+        math(String.raw`\check\Lambda_\epsilon \leq \check\Lambda_{(1,\dots,1)}`),
+        " である。",
+        math(String.raw`\epsilon \neq (1,\dots,1)`),
+        " のとき",
+      ]),
+      displayMath(
+        String.raw`\check\Lambda_\epsilon < \check\Lambda_{(1,\dots,1)}
+\qquad (\because\ \text{(4) の前半の鎖})`,
+      ),
+      paragraph([
+        "なので ",
+        math(String.raw`\check\Lambda_\epsilon \leq \check\Lambda_{(1,\dots,1)}`),
+        " である。よって ",
+        math(String.raw`\check\Lambda_{(1,\dots,1)}`),
+        " は族 ",
+        math(String.raw`(\check\Lambda_\epsilon)_{\epsilon}`),
+        " の最大値であり、",
+      ]),
+      displayMath(
+        String.raw`\max_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)}
+\qquad (\because\ \blkref{def_max_of_real_family}\ \text{と}\ \blkref{maximum_value_of_real_family_is_unique})`,
+      ),
+      paragraph(["である。"]),
+    ],
+  },
+  {
+    id: "note_projection_and_jordan_wigner_claim_W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form_unused_by_chapter_goals",
+    targets: ["symmetrized_transfer_matrix_on_sectors", "epsilon_projector_properties", "V_plus_exponential_form"],
+    title: { tex: String.raw`W P^{(+)} = V^{(+)} P^{(+)}\text{、}\mathcal{F}^{(+)} = \mathrm{im}\,P^{(+)}\text{ と }V^{(+)}\text{ の指数表示}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/partition_function_projection_and_jordan_wigner.ts の主張ブロック projection_and_jordan_wigner_claim_W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form。labels: W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        " とし、",
+        ref("def_imaginary_unit"),
+        " の虚数単位 ",
+        math(String.raw`i\in\mathbb{C}`),
+        " を用いる。",
+        ref("def_global_spin_flip_matrix"),
+        " の ",
+        math(String.raw`\varepsilon=\sigma_1^x\sigma_2^x\cdots\sigma_{M_{\mathrm{col}}}^x`),
+        "、",
+        ref("def_epsilon_projectors"),
+        " の ",
+        math(String.raw`P^{(+)}=\tfrac12\left(I+\varepsilon\right)`),
+        "（",
+        math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        "）、",
+        ref("def_symmetrized_transfer_matrix"),
+        " の ",
+        math(String.raw`W`),
+        "、",
+        ref("def_V_plus"),
+        " の ",
+        math(String.raw`V^{(+)}`),
+        "、",
+        ref("def_H1_plus"),
+        " の ",
+        math(String.raw`H_1^{(+)}=\sum_{m=1}^{M_{\mathrm{col}}-1}Y_mZ_{m+1}-Y_{M_{\mathrm{col}}}Z_1`),
+        "、",
+        ref("def_H2"),
+        " の ",
+        math(String.raw`H_2=\sum_{m=1}^{M_{\mathrm{col}}}Z_mY_m`),
+        "（いずれも ",
+        math(String.raw`\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " の元）、",
+        ref("def_even_eigenvectors_of_epsilon"),
+        " の ",
+        math(String.raw`\mathcal{F}^{(+)}=\left\{x\in\mathbb{C}^{2^{M_{\mathrm{col}}}}\;\middle|\;\varepsilon x=x\right\}`),
+        " と ",
+        ref("def_second_dual_coupling_constant"),
+        " の ",
+        math(String.raw`K_2^*\in\mathbb{R}_{>0}`),
+        " について、次の三つが成り立つ。",
+      ]),
+      list([
+        [math(String.raw`\text{(1)}\quad W P^{(+)} = V^{(+)} P^{(+)}`)],
+        [
+          math(String.raw`\text{(2)}\quad \mathcal{F}^{(+)} = \mathrm{im}\,P^{(+)} := \left\{P^{(+)}x \;\middle|\; x\in\mathbb{C}^{2^{M_{\mathrm{col}}}}\right\}`),
+        ],
+        [
+          math(String.raw`\text{(3)}\quad V^{(+)} = \exp\!\left(\tfrac{i}{2} K_1 H_1^{(+)}\right)(2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(i K_2^* H_2\right)\exp\!\left(\tfrac{i}{2} K_1 H_1^{(+)}\right)`),
+        ],
+      ]),
+      paragraph([
+        "(3) に現れる ",
+        math(String.raw`\exp`),
+        " は、",
+        ref("def_exp"),
+        " で成分級数として定めた行列の指数関数である。",
+      ]),
+
+      paragraph(["証明"]),
+      paragraph([
+        "(1) ",
+        ref("symmetrized_transfer_matrix_on_sectors"),
+        " そのものである。",
+      ]),
+      paragraph([
+        "(2) ",
+        ref("epsilon_projector_properties"),
+        " の (2) の ",
+        math(String.raw`\mathrm{im}\,P^{(+)}=\mathcal{F}^{(+)}`),
+        " の両辺を入れ替えたものである。",
+      ]),
+      paragraph([
+        "(3) ",
+        ref("V_plus_exponential_form"),
+        " そのものである。",
+      ]),
+
+    ],
+  },
+  {
+    id: "note_reduction_to_A_theta_claim_T_V_plus_check_Z_Y_via_B1_B2_B1_unused_by_chapter_goals",
+    targets: ["T_V_plus_is_conjugation", "T_V_plus_check_Z_Y", "factorization_of_A_theta_general"],
+    title: { tex: String.raw`V^{(+)} \text{ による } \check{Z}_\mu, \check{Y}_\mu \text{ の共役の、} 2\times2 \text{ 行列 } A(\tilde\theta_\mu) \text{ による表示}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと本文の主張 T_V_plus_check_Z_Y_via_B1_B2_B1。labels: T_V_plus_check_Z_Y_via_B1_B2_B1。主張文と証明を保存する。各等号は本文の個別主張が担う。）"]),
+
+      paragraph([
+        math(String.raw`\mu \in \check{\mathcal{M}}`),
+        "（",
+        ref("def_check_index_set"),
+        "）とする。",
+        ref("def_V_plus"),
+        " の ",
+        math(String.raw`V^{(+)}`),
+        "（",
+        ref("V_plus_factors_invertible"),
+        " により ",
+        ref("def_invertible_elements_of_R"),
+        " の ",
+        math(String.raw`R^\times`),
+        " の元。",
+        math(String.raw`R=\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "）、",
+        ref("def_T_V_plus"),
+        " の ",
+        math(String.raw`T_{(V^{(+)})}`),
+        "、",
+        ref("def_theta_tilde"),
+        " の ",
+        math(String.raw`\tilde\theta_\mu = \frac{2\pi\left(\mu - \tfrac12\right)}{M_{\mathrm{col}}} \in \mathbb{R}`),
+        "、",
+        ref("def_half_integer_checkZ"),
+        " の ",
+        math(String.raw`\check{Z}_\mu`),
+        "、",
+        ref("def_half_integer_checkY"),
+        " の ",
+        math(String.raw`\check{Y}_\mu`),
+        "（いずれも ",
+        math(String.raw`R`),
+        " の元）、",
+        ref("def_A_theta"),
+        " の ",
+        math(String.raw`A(\theta)`),
+        "、",
+        ref("def_B1_theta_B2"),
+        " の ",
+        math(String.raw`B_1(\theta), B_2`),
+        "（いずれも ",
+        math(String.raw`\mathrm{Mat}(2,\mathbb{C})`),
+        " の元）について、",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\left(V^{(+)}\check{Z}_\mu\left(V^{(+)}\right)^{-1},\; V^{(+)}\check{Y}_\mu\left(V^{(+)}\right)^{-1}\right)
+&= \left(T_{(V^{(+)})}(\check{Z}_\mu),\; T_{(V^{(+)})}(\check{Y}_\mu)\right) \\
+&= \left(\check{Z}_\mu,\; \check{Y}_\mu\right) A\!\left(\tilde\theta_\mu\right) \\
+&= \left(\check{Z}_\mu,\; \check{Y}_\mu\right) B_1\!\left(\tilde\theta_\mu\right) B_2\, B_1\!\left(\tilde\theta_\mu\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "が成り立つ。行ベクトルと ",
+        math(String.raw`2\times 2`),
+        " 行列の積は ",
+        ref("def_pair_of_matrices_times_two_by_two_matrix"),
+        "・",
+        ref("def_pair_of_matrices_times_column_of_numbers"),
+        " を続けて展開した ",
+        math(String.raw`\begin{pmatrix}A, & B\end{pmatrix}\begin{pmatrix}p & q \\ r & s\end{pmatrix} = (pA + rB,\ qA + sB)`),
+        " である。最後の等号の根拠である行列の等式 ",
+        math(String.raw`A(\theta) = B_1(\theta) B_2 B_1(\theta)\ (\theta \in \mathbb{R})`),
+        " は ",
+        ref("factorization_of_A_theta_general"),
+        " である。",
+      ]),
+      paragraph(["証明"]),
+
+      displayMath(
+        String.raw`\begin{aligned}
+\left(V^{(+)}\check{Z}_\mu\left(V^{(+)}\right)^{-1},\; V^{(+)}\check{Y}_\mu\left(V^{(+)}\right)^{-1}\right)
+&= \left(T_{V^{(+)}}(\check{Z}_\mu),\; T_{V^{(+)}}(\check{Y}_\mu)\right)
+&&(\because\ \blkref{def_T_g}\ \text{を}\ g = V^{(+)}\ \text{として。}\ V^{(+)} \in R^\times\ \text{は}\ \blkref{V_plus_factors_invertible}) \\
+&= \left(T_{(V^{(+)})}(\check{Z}_\mu),\; T_{(V^{(+)})}(\check{Y}_\mu)\right)
+&&(\because\ \blkref{T_V_plus_is_conjugation}) \\
+&= \left(\check{Z}_\mu,\; \check{Y}_\mu\right) A\!\left(\tilde\theta_\mu\right)
+&&(\because\ \blkref{T_V_plus_check_Z_Y}) \\
+&= \left(\check{Z}_\mu,\; \check{Y}_\mu\right) B_1\!\left(\tilde\theta_\mu\right) B_2\, B_1\!\left(\tilde\theta_\mu\right)
+&&(\because\ \blkref{factorization_of_A_theta_general}\ \text{を}\ \theta = \tilde\theta_\mu \in \mathbb{R}\ \text{として})
+\end{aligned}`,
+      ),
+    ],
+  },
 ]);

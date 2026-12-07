@@ -1,7 +1,7 @@
 /-
 # `ε` の固有値 `+1` の固有空間への射影と Jordan–Wigner 表示の章の章末の主張
 
-対応する人手証明（正本は `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`）:
+対応する人手証明（正本は `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`）:
 
 * `projection_and_jordan_wigner_claim_W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`
   （ラベル **`W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`**）

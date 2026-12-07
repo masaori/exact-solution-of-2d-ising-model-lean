@@ -2,9 +2,9 @@
 
 ## 対象
 
-**対象ラベル**: `T_V_plus_check_Z_Y_via_B1_B2_B1` （structured-latex 側の安定識別子）
+**対象ラベル**: `T_V_plus_check_Z_Y_via_B1_B2_B1` （参照用ノートに保存した識別子）
 
-- ファイル: `structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts`
+- ファイル: `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`
   （ブロック `reduction_to_A_theta_claim_T_V_plus_check_Z_Y_via_B1_B2_B1`）
 - 主張: `μ ∈ M̌` について
   `(V^{(+)} Ž_μ (V^{(+)})^{-1}, V^{(+)} Y̌_μ (V^{(+)})^{-1}) = (T_{(V^{(+)})}(Ž_μ), T_{(V^{(+)})}(Y̌_μ)) = (Ž_μ, Y̌_μ) A(θ̃_μ) = (Ž_μ, Y̌_μ) B_1(θ̃_μ) B_2 B_1(θ̃_μ)`
@@ -36,7 +36,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/T_V_plus_check_Z_Y_via_B1_B2_B1
+cd sagemath/_old/claims-unused-by-chapter-goals/T_V_plus_check_Z_Y_via_B1_B2_B1
 sage check_conjugation_chain.sage
 sage check_substitution_chain.sage
 ```

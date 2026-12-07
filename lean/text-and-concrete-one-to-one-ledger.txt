@@ -4,7 +4,6 @@
 # CITED_ONLY_IN_TEXT <ブロック> <主張>: 本文の証明か主張が引くのに具体版の証明が使わない。
 # USED_ONLY_IN_LEAN <ブロック> <主張>: 具体版の証明が使うのに本文の証明も主張も引かない。
 # 行は減らすだけにする。直した行は同じ回に消す。
-CITED_ONLY_IN_TEXT	A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form	eigenvector_of_A_theta_tilde
 CITED_ONLY_IN_TEXT	T_V_plus_eq_T_check_Vprime	Z_Y_generate_algebra
 CITED_ONLY_IN_TEXT	T_V_plus_is_conjugation	linearity_of_T
 CITED_ONLY_IN_TEXT	V1_in_Z_Y_epsilon	theorem_exp_product

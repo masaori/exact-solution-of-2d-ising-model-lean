@@ -1,7 +1,7 @@
 /-
 # `V^{(+)}` による `check(Z)_μ, check(Y)_μ` の共役の、`2×2` 行列 `A(θ~_μ)` による表示
 
-対応する人手証明（正本は `structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts`）:
+対応する人手証明（参照用ノートは `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`）:
 
 * `reduction_to_A_theta_claim_T_V_plus_check_Z_Y_via_B1_B2_B1`
   （ラベル **`T_V_plus_check_Z_Y_via_B1_B2_B1`**）

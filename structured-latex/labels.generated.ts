@@ -6,11 +6,9 @@
 // これ以外を受け付けない。存在しないラベルへの参照はコンパイル時に落ちる。
 
 export const ALL_LABELS = [
-  "A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form",
   "D0_G_diagonal_action",
   "H1_plus_in_sigma_z_form",
   "T_V_plus_check_Z_Y",
-  "T_V_plus_check_Z_Y_via_B1_B2_B1",
   "T_V_plus_eq_T_check_Vprime",
   "T_V_plus_eq_T_check_Vprime_on_check_Z_Y",
   "T_V_plus_is_conjugation",
@@ -23,14 +21,12 @@ export const ALL_LABELS = [
   "V2_exponential_representation",
   "V2_in_Z_Y",
   "V2_invertible",
-  "V_plus_eigenvalues_with_c_value_and_strict_maximum",
   "V_plus_eq_c_check_Vprime",
   "V_plus_eq_c_exp_sum_gamma_check_number_operator",
   "V_plus_exponential_form",
   "V_plus_factors_invertible",
   "V_plus_is_invertible",
   "V_plus_is_positive_definite",
-  "W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form",
   "W_has_positive_entries",
   "W_is_real_symmetric_positive_definite",
   "W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice",

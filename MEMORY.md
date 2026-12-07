@@ -8799,3 +8799,5 @@ Lean全3007ジョブ、`sorry`・`admit`非使用検査が成功した。
 
 2026-12-06: 半整数運動量の行列成分の具体版を固有ベクトルの四つの計算へ接続し、繋がりの台帳を一行減らした。最大固有ベクトルの固有空間と偶セクターへの包含は、射影行列の像を具体的な行列作用で示し、一般論の台帳を十二行減らした。
 2026-12-07: 一般論の台帳 20 行のうち、`EigenvectorOfMaxEigenvalue/ClaimTraceEpsilonVPlusReduction.lean` に 3 行が残る。`exp_epsilon_mul_boundaryG` の `AlgEquiv`・`AlgHom` と `toFinPow_matExp_eq_evenOddSeriesSum` の `AlgEquiv` である。
+
+2026-12-07: 後続の本文が根拠に用いない章末の複合主張四つを、主張と証明ごと参照用ノートへ移し、対応する Lean の具体版と SageMath の検算も参照用へ移した。章のゴールは既存の個別主張に置き換え、最終定理に繋がらない宣言を四つ減らした。

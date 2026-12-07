@@ -399,9 +399,9 @@ cd lean
   `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean` に置く。`LinearIndependent` の型への読み替えと必要十分版からの導出は
   同じフォルダの `ClaimZYLinearlyIndependentFromNecSuf.lean` に残す（Step 3〜5 の Lean は無いまま）。
 - **`W P^{(+)}` の `H_1^{(+)}`, `H_2` による指数表示の主張（`symmetrized_transfer_matrix_on_sector_exponential_form`）は
-  本文から参照用ノートへ退避してある（2026-10-31）。** 射影の章の章末の主張
-  （`W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`）が `W P^{(+)} = V^{(+)} P^{(+)}` と
-  `V^{(+)}` の指数表示（`V_plus_exponential_form`）を別々に挙げるようになり、使われなくなったためである。ノートは
+  本文から参照用ノートへ退避してある（2026-10-31）。** 射影の章のゴールは
+  `symmetrized_transfer_matrix_on_sectors`・`epsilon_projector_properties`・
+  `V_plus_exponential_form` の三主張で表す。これらを合わせる章末の複合主張も参照用ノートにある。前者のノートは
   `structured-latex/notes/symmetrized_transfer_matrix_on_sector_exponential_form_not_adopted.ts`、Lean は
   `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSymmetrizedTransferMatrixOnSectorExponentialForm.lean` に記録として残す。
 - 各 Lean ファイルの冒頭コメントに、対応する `.typ` ファイル名と Typst のラベル（`<...>`）を書く。
@@ -950,7 +950,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `V1_in_Z_Y_epsilon` | `Ising2D.V1_in_Z_Y_epsilon` | `PartitionFunction/ProjectionAndJordanWigner/ClaimV1InZYEpsilon.lean` |
 | `V2_in_Z_Y` / `V2_exponential_representation` | `Ising2D.V2_in_Z_Y` / `Ising2D.V2_exponential_representation` | `PartitionFunction/ProjectionAndJordanWigner/ClaimV2InZY.lean` |
 | `V_plus_exponential_form` | `Ising2D.V_plus_exponential_form`（`VPlusOfTransfer` の指数表示） | `PartitionFunction/ProjectionAndJordanWigner/ClaimVPlusExponentialForm.lean` |
-| `W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`（射影の章の章末の主張） | `Ising2D.W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form` | `PartitionFunction/ProjectionAndJordanWigner/ClaimWPPlusEqVPlusPPlusImageAndVPlusExponentialForm.lean` |
+| `W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`（参照用の複合主張） | `Ising2D.W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimWPPlusEqVPlusPPlusImageAndVPlusExponentialForm.lean` （参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
 
 ### 下流で `V_2` をどう扱っているか
 
