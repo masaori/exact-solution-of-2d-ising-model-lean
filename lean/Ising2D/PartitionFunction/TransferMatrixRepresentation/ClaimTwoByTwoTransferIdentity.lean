@@ -18,6 +18,13 @@
 
 人手と 1 対 1 の段:
 
+* 「`B_τ` の冪」→ `real_smul_pauliX_pow`（`p` の帰納法。`σ^xσ^x = I` は `pauliX_sq`）。
+* 「指数級数の各項の成分」→ `real_smul_pauliX_exp_term_apply`（`β^{(m)}_{ij}` は `pauliXPowerCoefficient`）。
+* 「部分和の成分」→ `real_smul_pauliX_partial_sum_apply`（`(-τ)^m = (-1)^m τ^m` で `E_N(τ) ± E_N(-τ)` にまとめる）。
+* 「部分和の成分の極限」とその結論 → `exp_real_smul_pauliX`。部分和の成分の極限は `scalar_exp_is_limit_of_partial_sums` の具体版
+  `real_exp_partial_sum_tendsto` を `x = τ`、`x = -τ` へ当て、`exp(B_τ)` の側は `exp_converges` (1b)、四つの成分へ
+  `scalar_limit_is_unique`（`complex_scalar_limit_is_unique`）を当てる。人手の `ε` の議論（三角不等式で `(u_N + v_N)/2` を抑える）は、
+  Lean では実数列の極限の和と定数倍（mathlib の `Tendsto.add`・`Tendsto.const_mul`・`Tendsto.div_const`）と包含の連続性で書く。
 * 「`τ = K_2^*` として」の鎖の 2〜4 行（`q_ℂ exp(B_{K_2^*})` の成分を `(q cosh K_2^*)_ℂ` などにする）→
   `sqrt_two_s2_smul_exp_Kstar_pauliX` の `calc` の 3 段。1 行目（`q` の定義と主張の記法の約束）は Lean では書き方そのもので段は無い。
   `q_ℂ(cosh K_2^*)_ℂ = (q cosh K_2^*)_ℂ` は `real_inclusion_preserves_product` の具体版 `real_inclusion_mul`。
@@ -32,12 +39,6 @@
 
 人手と 1 対 1 でない段（Lean 独自の手順。状態台帳の残りの件）:
 
-* `exp(τσ^x)` の成分の形（人手の「`B_τ` の冪」から「部分和の成分の極限」まで）→ `exp_real_smul_pauliX`。
-  Lean は `t ∈ ℂ` について、`(σ^x)^2 = I` から `(σ^x)^{2p} = I`・`(σ^x)^{2p+1} = σ^x`（`pauliX_sq`・`pauliX_pow_two_mul`・
-  `pauliX_pow_two_mul_add_one`）、級数を偶数項と奇数項に分けて
-  `cosh`・`sinh` の級数（`Complex.hasSum_cosh`・`Complex.hasSum_sinh`）と比べ `HasSum.even_add_odd` で足し直し、
-  部分和の四つの成分の極限（`exp(tσ^x)` の側は `exp_converges` (1b)）へ `scalar_limit_is_unique`（`complex_scalar_limit_is_unique`）を当てる段（`exp_smul_pauliX_eq_cosh_add_sinh`）、成分の書き下し（`exp_smul_pauliX`）を経て、`t = τ_ℂ` を代入し
-  `Complex.ofReal_cosh`・`Complex.ofReal_sinh` で読み替える。
 * 「`exp(±K_2^*)` を `r` で書く」→ `exp_neg_Kstar`（`e^{-K_2^*} = r`）・`exp_Kstar`（`e^{K_2^*} = 1/r`）。
   `exp_neg_Kstar` は人手の `exp(-2K_2^*) = t` と平方根の一意性の段ではなく、`Real.rpow_def_of_pos` と `ring_nf` で閉じる。
   `exp_Kstar` は人手の鎖 `exp(K_2^*) r = exp(K_2^*)exp(-K_2^*) = exp(0) = 1` を `scalar_exp_product`・`scalar_exp_zero` の
@@ -50,9 +51,8 @@
 その式をそのまま置いており、`exp_neg_Kstar : e^{-K_2^*} = √(tanh K_2)` が
 双対関係を使う唯一の場所である。
 
-`exp(tσ^x)` の偶奇分解が使うのは `(σ^x)^2 = I` と、スカラー倍・和と極限の交換だけなので、
-必要十分版 `NecSuf/ExpOfInvolution.lean` の `NecSuf.exp_series_sum_of_sq_eq_one` を使い、
-`exp_smul_pauliX_eq_cosh_add_sinh` をその系として `ClaimTwoByTwoTransferIdentityFromNecSuf.lean` で導く。
+`exp(tσ^x) = cosh(t)I + sinh(t)σ^x` が使うのは `(σ^x)^2 = I` と、スカラー倍・和と極限の交換だけなので、
+必要十分版 `NecSuf/ExpOfInvolution.lean` の `NecSuf.exp_series_sum_of_sq_eq_one` から `ClaimTwoByTwoTransferIdentityFromNecSuf.lean` で導く。
 残りの段（「`exp(±K_2^*)` を `r` で書く」・前因子・示すべき 2 つの等式・「`τ = K_2^*` として」・結論）は `Real.tanh`, `Real.sinh` の
 具体的な恒等式そのものであり、取り払える構造が無いので必要十分版を置かない。
 -/
@@ -70,66 +70,102 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimScalarLimitIsUnique
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConverges
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpIsLimitOfPartialSums
 
 namespace Ising2D
 
-open NormedSpace
+open NormedSpace Filter Topology
 
-/-! ## `exp(t σ^x)` の閉じた形 -/
+/-! ## `exp(τ σ^x)` の成分（人手の「`B_τ` の冪」から「部分和の成分の極限」まで） -/
 
-/-- 人手の `(σ^x)^2 = I`（`pauli_matrix_products`）。 -/
+/-- 人手の `(σ^x)^2 = σ^xσ^x = I`（`pauli_matrix_products`）。 -/
 theorem pauliX_sq : pauliX ^ 2 = 1 := by
   rw [sq, pauliX_mul_pauliX]
 
-/-- `(σ^x)^{2p} = ((σ^x)^2)^p = I^p = I`（Lean 独自の手順の段。必要十分版の `NecSuf.pow_two_mul_of_sq_eq_one` に当たる）。 -/
-theorem pauliX_pow_two_mul (p : ℕ) : pauliX ^ (2 * p) = 1 := by
-  rw [pow_mul, pauliX_sq, one_pow]
+/-- 人手の中間目標「`B_τ` の冪」: `B_τ := τ_ℂ σ^x` について `B_τ^{2p} = (τ^{2p})_ℂ I` かつ `B_τ^{2p+1} = (τ^{2p+1})_ℂ σ^x`
+（`p` の帰納法）。奇数の冪は偶数の冪に `B_τ` を右から掛け、偶数の冪は奇数の冪に `B_τ` を右から掛けて `σ^xσ^x = I` を使う。 -/
+theorem real_smul_pauliX_pow (τ : ℝ) (p : ℕ) :
+    ((τ : ℂ) • pauliX) ^ (2 * p) = ((τ ^ (2 * p) : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) ∧
+      ((τ : ℂ) • pauliX) ^ (2 * p + 1) = ((τ ^ (2 * p + 1) : ℝ) : ℂ) • pauliX := by
+  -- 偶数の冪から次の奇数の冪: `B^{2p+1} = B^{2p}B = ((τ^{2p})_ℂ I)(τ_ℂ σ^x) = (τ^{2p}τ)_ℂ (Iσ^x) = (τ^{2p+1})_ℂ σ^x`
+  have hodd : ∀ p : ℕ, ((τ : ℂ) • pauliX) ^ (2 * p) = ((τ ^ (2 * p) : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) →
+      ((τ : ℂ) • pauliX) ^ (2 * p + 1) = ((τ ^ (2 * p + 1) : ℝ) : ℂ) • pauliX := by
+    intro p hp
+    rw [pow_succ, hp,                                 -- `def_exp` (1) の `A^{m+1} := A^m A`
+      smul_mul_smul_comm,                             -- `scalar_multiple_factors_out_of_left_factor`・`scalar_multiple_is_associative`
+      one_mul,                                        -- `identity_matrix_is_left_unit_of_mat_mult`
+      real_inclusion_mul, ← pow_succ]                 -- `real_inclusion_preserves_product`
+  induction p with
+  | zero =>
+    have h0 : ((τ : ℂ) • pauliX) ^ (2 * 0) = ((τ ^ (2 * 0) : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+      rw [Nat.mul_zero, pow_zero, pow_zero, Complex.ofReal_one, one_smul]
+                                                      -- `def_exp` (1) の `A^0 := I` と `scalar_multiple_by_one`
+    exact ⟨h0, hodd 0 h0⟩
+  | succ p ih =>
+    -- 奇数の冪から次の偶数の冪: `B^{2p+2} = B^{2p+1}B = ((τ^{2p+1})_ℂ σ^x)(τ_ℂ σ^x) = (τ^{2p+1}τ)_ℂ (σ^xσ^x) = (τ^{2p+2})_ℂ I`
+    have heven : ((τ : ℂ) • pauliX) ^ (2 * (p + 1))
+        = ((τ ^ (2 * (p + 1)) : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+      rw [show 2 * (p + 1) = 2 * p + 1 + 1 by ring, pow_succ, ih.2, -- `def_exp` (1) の `A^{m+1} := A^m A`
+        smul_mul_smul_comm,                           -- `scalar_multiple_factors_out_of_left_factor`・`…_right_factor`
+        ← sq, pauliX_sq,                              -- `pauli_matrix_products` の `σ^xσ^x = I`
+        real_inclusion_mul, ← pow_succ]               -- `scalar_multiple_is_associative`・`real_inclusion_preserves_product`
+    exact ⟨heven, hodd (p + 1) heven⟩
 
-/-- `(σ^x)^{2p+1} = (σ^x)^{2p}σ^x = Iσ^x = σ^x`（Lean 独自の手順の段。必要十分版の `NecSuf.pow_two_mul_add_one_of_sq_eq_one` に当たる）。 -/
-theorem pauliX_pow_two_mul_add_one (p : ℕ) : pauliX ^ (2 * p + 1) = pauliX := by
-  rw [pow_succ, pauliX_pow_two_mul p, one_mul]
+/-- 人手の `β^{(m)}_{ij}`: `β^{(m)}_{11} = β^{(m)}_{22} = (1 + (-1)^m)/2`、`β^{(m)}_{12} = β^{(m)}_{21} = (1 - (-1)^m)/2`。 -/
+noncomputable def pauliXPowerCoefficient (m : ℕ) (i j : Fin 2) : ℝ :=
+  if i = j then (1 + (-1) ^ m) / 2 else (1 - (-1) ^ m) / 2
 
-/-- **`exp(t σ^x) = cosh(t) I + sinh(t) σ^x`（Lean 独自の手順。人手の「`B_τ` の冪」〜「部分和の成分の極限」と 1 対 1 でない）。**
+/-- 人手の中間目標「指数級数の各項の成分」: `((m!)^{-1} B_τ^m)_{ij} = (τ^m/m! · β^{(m)}_{ij})_ℂ`
+（`B_τ^m = (τ^m)_ℂ b^{(m)}` と `(b^{(m)})_{ij} = (β^{(m)}_{ij})_ℂ`）。 -/
+theorem real_smul_pauliX_exp_term_apply (τ : ℝ) (m : ℕ) (i j : Fin 2) :
+    (((m.factorial : ℂ))⁻¹ • ((τ : ℂ) • pauliX) ^ m) i j
+      = ((τ ^ m / (m.factorial : ℝ) * pauliXPowerCoefficient m i j : ℝ) : ℂ) := by
+  obtain ⟨p, rfl | rfl⟩ := Nat.even_or_odd' m
+  · rw [(real_smul_pauliX_pow τ p).1]                -- 冪の中間目標（偶数）
+    fin_cases i <;> fin_cases j <;>
+      simp [pauliXPowerCoefficient, pow_mul, div_eq_inv_mul] <;> ring
+  · rw [(real_smul_pauliX_pow τ p).2]                -- 冪の中間目標（奇数）
+    fin_cases i <;> fin_cases j <;>
+      simp [pauliXPowerCoefficient, pauliX, pow_succ, pow_mul, div_eq_inv_mul] <;> ring
 
-指数級数を偶数次の項 `t^{2p}/(2p)! · I` と奇数次の項 `t^{2p+1}/(2p+1)! · σ^x` に分け、
-それぞれの和が `cosh t`・`sinh t` であることを代入する。偶数次の項・奇数次の項・足し直しと極限の一意性の 3 段は、
-必要十分版 `NecSuf.exp_series_sum_of_sq_eq_one` の手順 1・手順 2・手順 3 に当たる。最後の極限の一意性は、人手の
-「部分和の成分の極限」の結論の行どおり、四つの成分へ `scalar_limit_is_unique` の `K = ℂ` の具体版
-`complex_scalar_limit_is_unique` を当てて読む（必要十分版は行列の列の極限の一意性で読む）。 -/
-theorem exp_smul_pauliX_eq_cosh_add_sinh (t : ℂ) :
-    exp (t • pauliX) = Complex.cosh t • (1 : Matrix (Fin 2) (Fin 2) ℂ)
-      + Complex.sinh t • pauliX := by
-  -- 偶数次の項: `((2p)!)^{-1}(tσ^x)^{2p} = (t^{2p}/(2p)!) I`
-  have heven : HasSum (fun p : ℕ => (((2 * p).factorial : ℂ))⁻¹ • (t • pauliX) ^ (2 * p))
-      (Complex.cosh t • (1 : Matrix (Fin 2) (Fin 2) ℂ)) := by
-    refine ((Complex.hasSum_cosh t).smul_const (1 : Matrix (Fin 2) (Fin 2) ℂ)).congr_fun
-      fun p => ?_
-    rw [smul_pow, pauliX_pow_two_mul p, smul_smul, div_eq_inv_mul]
-  -- 奇数次の項: `((2p+1)!)^{-1}(tσ^x)^{2p+1} = (t^{2p+1}/(2p+1)!) σ^x`
-  have hodd : HasSum (fun p : ℕ => (((2 * p + 1).factorial : ℂ))⁻¹ • (t • pauliX) ^ (2 * p + 1))
-      (Complex.sinh t • pauliX) := by
-    refine ((Complex.hasSum_sinh t).smul_const pauliX).congr_fun fun p => ?_
-    rw [smul_pow, pauliX_pow_two_mul_add_one p, smul_smul, div_eq_inv_mul]
-  -- 偶数次と奇数次を足し直す
-  have hall := HasSum.even_add_odd
-    (f := fun k : ℕ => ((k.factorial : ℂ))⁻¹ • (t • pauliX) ^ k) heven hodd
-  -- 人手の「部分和の成分の極限」の結論の行: 部分和 `S_N` の `(i,j)` 成分は、`exp_converges` (1b) より `exp(tσ^x)_{ij}` へ、
-  -- 上の足し直しより右辺の `(i,j)` 成分へ収束するので、四つの成分へ `scalar_limit_is_unique`（`K = ℂ`）を同時に適用する。
-  -- 行列は成分で定まる
-  ext i j
-  exact complex_scalar_limit_is_unique
-    ((exp_converges (t • pauliX)).2.1 i j)
-    (((Pi.hasSum.mp (Pi.hasSum.mp hall i) j).tendsto_sum_nat.comp (Filter.tendsto_add_atTop_nat 1)).congr fun N => by
-      simp only [Function.comp_apply, matrixExpPartialSum, Matrix.sum_apply])
+/-- 人手の中間目標「部分和の成分」: `S_N := Σ_{m=0}^{N} (m!)^{-1} B_τ^m` の成分は、`E_N(x) := Σ_{m=0}^{N} x^m/m!` について
+`(S_N)_{11} = (S_N)_{22} = ((E_N(τ) + E_N(-τ))/2)_ℂ`、`(S_N)_{12} = (S_N)_{21} = ((E_N(τ) - E_N(-τ))/2)_ℂ`
+（`(-τ)^m = (-1)^m τ^m`）。 -/
+theorem real_smul_pauliX_partial_sum_apply (τ : ℝ) (N : ℕ) (i j : Fin 2) :
+    matrixExpPartialSum ((τ : ℂ) • pauliX) N i j
+      = ((((∑ m ∈ Finset.range (N + 1), τ ^ m / (m.factorial : ℝ))
+          + (if i = j then 1 else -1) * (∑ m ∈ Finset.range (N + 1), (-τ) ^ m / (m.factorial : ℝ))) / 2 : ℝ) : ℂ) := by
+  rw [matrixExpPartialSum, Matrix.sum_apply]         -- `finite_sum_of_matrices_entrywise`
+  simp_rw [real_smul_pauliX_exp_term_apply]          -- 各項の成分の中間目標
+  rw [← Complex.ofReal_sum]                          -- `real_inclusion_preserves_finite_sum`
+  congr 1
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib, Finset.sum_div]
+  refine Finset.sum_congr rfl fun m _ => ?_
+  rw [neg_pow]
+  by_cases h : i = j <;> simp [pauliXPowerCoefficient, h] <;> ring
 
-/-- `exp(t σ^x) = !![cosh t, sinh t; sinh t, cosh t]`（`I, σ^x` の成分を書き下す。Lean 独自の手順の段）。 -/
-theorem exp_smul_pauliX (t : ℂ) :
-    exp (t • pauliX) =
-      !![Complex.cosh t, Complex.sinh t; Complex.sinh t, Complex.cosh t] := by
-  rw [exp_smul_pauliX_eq_cosh_add_sinh]
-  ext i j
+/-- 人手の中間目標「部分和の成分の極限」の結論: `exp(τσ^x) = !![(cosh τ)_ℂ, (sinh τ)_ℂ; (sinh τ)_ℂ, (cosh τ)_ℂ]`（`τ ∈ ℝ`）。
+部分和の成分は `scalar_exp_is_limit_of_partial_sums`（`K = ℝ`、`x = τ` と `x = -τ`）により
+`((exp τ ± exp(-τ))/2)_ℂ = (cosh τ)_ℂ`・`(sinh τ)_ℂ` へ収束し（`def_cosh_sinh`）、一方 `exp_converges` (1b) により
+`exp(B_τ)` の成分へ収束するので、四つの成分へ `scalar_limit_is_unique`（`K = ℂ`）を同時に適用する。 -/
+theorem exp_real_smul_pauliX (τ : ℝ) :
+    exp ((τ : ℂ) • pauliX)
+      = !![((Real.cosh τ : ℝ) : ℂ), ((Real.sinh τ : ℝ) : ℂ);
+           ((Real.sinh τ : ℝ) : ℂ), ((Real.cosh τ : ℝ) : ℂ)] := by
+  ext i j                                            -- 行列は成分で定まる
+  -- 部分和の成分の極限: `(E_N(τ) ± E_N(-τ))/2 → (exp τ ± exp(-τ))/2`
+  have hlim : Tendsto (fun N => matrixExpPartialSum ((τ : ℂ) • pauliX) N i j) atTop
+      (𝓝 (((Real.exp τ + (if i = j then 1 else -1) * Real.exp (-τ)) / 2 : ℝ) : ℂ)) := by
+    simp_rw [real_smul_pauliX_partial_sum_apply]
+    exact (Complex.continuous_ofReal.tendsto _).comp
+      (((real_exp_partial_sum_tendsto τ).add
+        ((real_exp_partial_sum_tendsto (-τ)).const_mul _)).div_const 2)
+                                                     -- `scalar_exp_is_limit_of_partial_sums`（`x = τ`、`x = -τ`）
+  have h := complex_scalar_limit_is_unique ((exp_converges ((τ : ℂ) • pauliX)).2.1 i j) hlim
+                                                     -- `exp_converges` (1b) と `scalar_limit_is_unique`
+  rw [h]
   fin_cases i <;> fin_cases j <;>
-    simp [pauliX]
+    simp [Real.cosh_eq, Real.sinh_eq, sub_eq_add_neg]  -- `def_cosh_sinh`
 
 /-! ## `cosh K_2^*, sinh K_2^*` を `K_2` で書く -/
 
@@ -348,17 +384,6 @@ theorem twoByTwo_eq_real_inclusion (K2 : ℝ) :
   ext i j
   rw [twoByTwo_apply_eq_real_inclusion]
   fin_cases i <;> fin_cases j <;> simp [sgn]
-
-/-- 人手の「部分和の成分の極限」の後の式（`exp(τσ^x)` の成分の形）:
-`exp(τσ^x) = !![(cosh τ)_ℂ, (sinh τ)_ℂ; (sinh τ)_ℂ, (cosh τ)_ℂ]`（`τ ∈ ℝ`）。
-人手は部分和の成分の極限としてこの形を直接得る。Lean は `t ∈ ℂ` の `exp_smul_pauliX` に `t = τ_ℂ` を代入し、
-`cosh(τ_ℂ) = (cosh τ)_ℂ`・`sinh(τ_ℂ) = (sinh τ)_ℂ`（`Complex.ofReal_cosh`・`Complex.ofReal_sinh`）で読み替える
-（人手の手順と 1 対 1 でない）。 -/
-theorem exp_real_smul_pauliX (τ : ℝ) :
-    exp ((τ : ℂ) • pauliX)
-      = !![((Real.cosh τ : ℝ) : ℂ), ((Real.sinh τ : ℝ) : ℂ);
-           ((Real.sinh τ : ℝ) : ℂ), ((Real.cosh τ : ℝ) : ℂ)] := by
-  rw [exp_smul_pauliX, Complex.ofReal_cosh, Complex.ofReal_sinh]
 
 /-- 人手の「`τ = K_2^*` として」の 4 行の鎖:
 `(2s_2)^{1/2} exp(K_2^*σ^x) = q_ℂ exp(B_{K_2^*}) = q_ℂ !![(cosh K_2^*)_ℂ, …] = !![q_ℂ(cosh K_2^*)_ℂ, …]

@@ -25,6 +25,8 @@ Lean の `TensorPow M = Matrix (Conf M) (Conf M) ℂ` は `Mat(2^{M_col}, ℂ)` 
 定義そのものは添字 `I` を `ι` の逆写像でスピン配置 `ι⁻¹(I) ∈ 𝔐` へ戻して書く
 （人手が `ord` の全単射性 `row_configuration_numbering_bijective` により
 すべての成分が定まるとしているのと同じく、`ι` が全単射なのですべての成分が定まる）。
+本文どおり「番号 `ord(μ)` の行・列」の添字 `ordIndex μ` で定義式を述べたものは
+`DefinitionTransferMatrixByRowNumbering.lean` の `V1_apply_ordIndex`・`V2_apply_ordIndex`。
 
 ## 記号
 
@@ -84,16 +86,6 @@ theorem V1_apply (K1 : ℝ) (I J : Conf M) :
   by_cases h : I = J
   · rw [if_pos h, if_pos h, one_mul]
   · rw [if_neg h, if_neg h, zero_mul, Complex.ofReal_zero]
-
-/-- `V_1` は対角行列（`δ_{μ=μ'}` による）。 -/
-theorem V1_eq_diagonal (K1 : ℝ) :
-    V1 M K1 = Matrix.diagonal (fun I : Conf M =>
-      ((Real.exp (K1 * ∑ m : Fin M, sgn (I m) * sgn (I (nextSite m))) : ℝ) : ℂ)) := by
-  ext I J
-  rw [V1_apply]
-  by_cases h : I = J
-  · subst h; rw [if_pos rfl, Matrix.diagonal_apply_eq]
-  · rw [if_neg h, Matrix.diagonal_apply_ne _ h]
 
 /-- `V_2` の成分を添字 `I, J : Conf M` のまま書いた形（以降の章で使う）。 -/
 theorem V2_apply (K2 : ℝ) (I J : Conf M) :

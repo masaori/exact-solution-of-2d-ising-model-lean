@@ -379,7 +379,7 @@ export default defineBlocks([
     origin: { path: "_old/typst/parts/001_2次元ising模型の分配関数/002_definition_転送行列.typ", ordinal: 3 },
     title: { text: "転送行列" },
     labels: ["def_transfer_matrix"],
-    lean: ["Ising2D.V1", "Ising2D.V2", "Ising2D.V1_apply_configBasisIso", "Ising2D.V2_apply_configBasisIso"],
+    lean: ["Ising2D.V1", "Ising2D.V2", "Ising2D.V1_apply_configBasisIso", "Ising2D.V2_apply_configBasisIso", "Ising2D.V1_apply_ordIndex", "Ising2D.V2_apply_ordIndex"],
     statement: [
       paragraph([
         ref("def_partition_function_2d_ising"),

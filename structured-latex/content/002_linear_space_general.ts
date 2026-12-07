@@ -6863,6 +6863,7 @@ I_{st}
     origin: { path: "_old/typst/parts/002_線型空間の一般論/000_theorem_テンソル積の基底は基底のテンソル積.typ", ordinal: 1 },
     title: { text: "クロネッカー積がつくる基底" },
     labels: ["tensor_basis"],
+    lean: ["Ising2D.tensor_basis", "Ising2D.vecKron_single_apply", "Ising2D.E_eq_siteProd_single"],
     statement: [
       paragraph([
         math(String.raw`M \in \mathbb{Z}_{\geq 1}`),

@@ -30,11 +30,21 @@ theorem spinBit_eq (s : SpinVal) : (spinBit s : ℝ) = (1 - (s : ℝ)) / 2 := by
   · rw [spinBit, if_pos h, h]; norm_num
   · rw [spinBit, if_neg (by rw [h]; norm_num), h]; norm_num
 
+/-- 人手 `row_configuration_numbering_bijective` の証明の `b_m(μ) = (1-μ(m))/2 ≥ 0`: `μ(m) ≤ 1` より `(1-μ(m))/2 ≥ 0`
+（桁は `spinBit_eq` で人手の `(1-μ(m))/2` に読み替える）。 -/
 theorem spinBit_nonneg (s : SpinVal) : 0 ≤ spinBit s := by
-  unfold spinBit; split <;> norm_num
+  have h : (0 : ℝ) ≤ (spinBit s : ℝ) := by
+    rw [spinBit_eq]                                           -- `b_m(μ) = (1-μ(m))/2`
+    rcases s.2 with h | h <;> rw [h] <;> norm_num            -- `μ(m) ∈ {-1,1}`
+  exact_mod_cast h
 
+/-- 人手 `row_configuration_numbering_bijective` の証明の `b_m(μ) = (1-μ(m))/2 ≤ 1`: `μ(m) ≥ -1` より `(1-μ(m))/2 ≤ 1`
+（桁は `spinBit_eq` で人手の `(1-μ(m))/2` に読み替える）。 -/
 theorem spinBit_le_one (s : SpinVal) : spinBit s ≤ 1 := by
-  unfold spinBit; split <;> norm_num
+  have h : (spinBit s : ℝ) ≤ 1 := by
+    rw [spinBit_eq]                                           -- `b_m(μ) = (1-μ(m))/2`
+    rcases s.2 with h | h <;> rw [h] <;> norm_num            -- `μ(m) ∈ {-1,1}`
+  exact_mod_cast h
 
 /-- **人手 `def_row_configuration_numbering` の `ord`。** -/
 noncomputable def rowConfigOrd {M : ℕ} (μ : SpinConf M) : ℤ :=

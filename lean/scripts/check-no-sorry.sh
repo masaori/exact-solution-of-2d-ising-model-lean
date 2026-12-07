@@ -67,8 +67,13 @@ targets=(
   Ising2D.V1
   Ising2D.V2
   Ising2D.V1_apply_configBasisIso
+  Ising2D.exists_index_with_row_configuration_number
+  Ising2D.ordIndex
+  Ising2D.kroneckerNumbering_ordIndex
+  Ising2D.ordIndex_eq_configBasisIso
+  Ising2D.V1_apply_ordIndex
+  Ising2D.V2_apply_ordIndex
   Ising2D.V2_apply_configBasisIso
-  Ising2D.V1_eq_diagonal
   Ising2D.V2_apply
   Ising2D.partitionFunction
   Ising2D.Kstar
@@ -116,7 +121,9 @@ targets=(
   Ising2D.linComb_mem_kroneckerFamilyCombinations
   Ising2D.siteProd_update_sum_smul
   Ising2D.siteProd_mem_kroneckerFamilyCombinations
+  Ising2D.vecKron_single_apply
   Ising2D.E_eq_siteProd_single
+  Ising2D.tensor_basis
   Ising2D.kronecker_family_of_spanning_family_spans
   Ising2D.NecSuf.linComb_mem_familyCombinations
   Ising2D.NecSuf.map_mem_familyCombinations
@@ -885,11 +892,11 @@ targets=(
   Ising2D.first_transfer_matrix_pauli_form
   Ising2D.sigmaZ_nextSite_of_last
   Ising2D.pauliX_sq
-  Ising2D.pauliX_pow_two_mul
-  Ising2D.pauliX_pow_two_mul_add_one
+  Ising2D.real_smul_pauliX_pow
+  Ising2D.pauliXPowerCoefficient
+  Ising2D.real_smul_pauliX_exp_term_apply
+  Ising2D.real_smul_pauliX_partial_sum_apply
   Ising2D.exp_smul_pauliX_hasSum
-  Ising2D.exp_smul_pauliX
-  Ising2D.exp_smul_pauliX_eq_cosh_add_sinh
   Ising2D.exp_smul_pauliX_eq_cosh_add_sinh_of_necSuf
   Ising2D.exp_neg_Kstar
   Ising2D.exp_Kstar
@@ -914,6 +921,7 @@ targets=(
   Ising2D.NecSuf.trace_pow_succ
   Ising2D.rowsToLattice_apply
   Ising2D.V1_mul_V2_apply
+  Ising2D.sum_index_eq_sum_ordIndex
   Ising2D.partition_function_via_transfer_matrix
   Ising2D.NecSuf.invProj_sq
   Ising2D.NecSuf.invProj_mul_invProj_neg
@@ -1166,7 +1174,6 @@ targets=(
   Ising2D.halfK1D_isRealSymmetric
   Ising2D.physicalV1halfC_isRealSymmetric
   Ising2D.physicalV1halfC_transpose
-  Ising2D.card_conf
   Ising2D.S2C_isRealSymmetric
   Ising2D.expS2C_isRealSymmetric
   Ising2D.V2_eq_twoS2Pow_smul_expS2C

@@ -43,9 +43,6 @@ theorem sgn_mem (i : Fin 2) : sgn i = 1 ∨ sgn i = -1 := by
 /-- `sgn` を ℂ の値として見たもの（行列の成分に使う）。 -/
 noncomputable def sgnC (i : Fin 2) : ℂ := (sgn i : ℝ)
 
-@[simp] theorem sgnC_zero : sgnC 0 = 1 := by simp [sgnC]
-@[simp] theorem sgnC_one : sgnC 1 = -1 := by simp [sgnC]
-
 /-! ## 成分ごとの全単射 `SpinVal ≃ Fin 2` -/
 
 /-- 人手の `+1 ↦ 1`, `-1 ↦ 2`（Lean では `+1 ↦ 0`, `-1 ↦ 1`）。 -/
@@ -109,10 +106,6 @@ noncomputable def basisVec {M : ℕ} (I : Conf M) : Conf M → ℂ := Pi.single 
 
 /-- 行の配置の数（行列の行数）は `2^{M_col}`（`ℕ` の等式。人手の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`）。 -/
 theorem card_conf_nat (M : ℕ) : Fintype.card (Conf M) = 2 ^ M := by
-  simp [Conf]
-
-/-- 行の配置の数（行列の行数）は `2^{M_col}`。 -/
-theorem card_conf (M : ℕ) : (Fintype.card (Conf M) : ℝ) = 2 ^ M := by
   simp [Conf]
 
 end Ising2D

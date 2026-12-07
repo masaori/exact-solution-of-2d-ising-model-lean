@@ -63,7 +63,7 @@ theorem trace_power_upper_bound_of_necSuf (W : TensorPow M) (hW : MatrixIsRealSy
       ≤ 2 ^ M * rayleighSup (realMatrixOfRealEntries W hW.1) ^ n := by
   haveI : Nonempty (Conf M) := ⟨fun _ => 0⟩
   have h := trace_pow_le hWRsymm (psd_of_pd hpd) n
-  rw [card_conf] at h
+  rw [card_conf_nat, Nat.cast_pow, Nat.cast_ofNat] at h
   exact h
 
 end Ising2D

@@ -3,19 +3,18 @@
 
 対応する人手証明のラベル: **`two_by_two_transfer_identity`** の中間目標「`exp(tσ^x)` の閉じた形」
 `exp(tσ^x) = cosh(t)I + sinh(t)σ^x`
-（具体版は `Ising2D/PartitionFunction/TransferMatrixRepresentation/ClaimTwoByTwoTransferIdentity.lean` の `exp_smul_pauliX_eq_cosh_add_sinh`、
-系としての導出は `Ising2D/PartitionFunction/TransferMatrixRepresentation/ClaimTwoByTwoTransferIdentityFromNecSuf.lean`）
+（具体版は `Ising2D/PartitionFunction/TransferMatrixRepresentation/ClaimTwoByTwoTransferIdentity.lean` の `exp_real_smul_pauliX`
+（人手どおり冪・各項・部分和の成分を計算して極限をとる）、系としての導出は `Ising2D/PartitionFunction/TransferMatrixRepresentation/ClaimTwoByTwoTransferIdentityFromNecSuf.lean`）
 
 `trace_of_epsilon_V_plus` の Step 2 の `exp(K_1εG) = cosh(K_1)I + sinh(K_1)εG` は、人手が
 `exponential_series_of_even_odd_power_terms` を当てる鎖で、具体版
 （`Ising2D/EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimTraceEpsilonVPlusReduction.lean` の `exp_epsilon_mul_boundaryG`）もその主張を引く。
 偶数次と奇数次の二つの級数に分けて足し直すこの手順とは別なので、この必要十分版の対応には数えない。
 
-## 証明手順（具体版と同じ）
+## 証明手順
 
-具体版 `exp_smul_pauliX_eq_cosh_add_sinh` の偶数次の項・奇数次の項・足し直しの 3 段が、
-それぞれ下の手順 1・手順 2・手順 3 に当たる。手順 1・2 の冪の補題（`pow_mul`）と `smul_pow` は具体版の
-`(σ^x)^{2p} = ((σ^x)^2)^p` と `(tσ^x)^k = t^k(σ^x)^k` に当たる。
+具体版の「`B_τ` の冪」（`A^{2n} = 1`・`A^{2n+1} = A`）に当たるのが下の手順 1・2 の冪の補題である。
+具体版は部分和の成分を `E_N(τ) ± E_N(-τ)` へまとめて極限をとるが、ここでは成分を使わず、偶数次と奇数次の二つの級数に分けて足し直す。
 
 1. 偶数次の項: `A^{2n} = 1` なので `((2n)!)^{-1}(tA)^{2n} = (t^{2n}/(2n)!)·1`。その和は `cosh(t)·1`。
 2. 奇数次の項: `A^{2n+1} = A` なので `((2n+1)!)^{-1}(tA)^{2n+1} = (t^{2n+1}/(2n+1)!)·A`。その和は `sinh(t)·A`。

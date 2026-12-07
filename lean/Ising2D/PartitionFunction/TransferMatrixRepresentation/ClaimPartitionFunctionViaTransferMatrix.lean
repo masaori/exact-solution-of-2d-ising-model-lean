@@ -10,13 +10,14 @@
 
 ## 人手証明との対応
 
-* 準備 (R)（行列の添字の和を `ord` の全単射で `𝔐` 上の和へ付け替える）
-  → Lean の行列の添字型は `Conf M` で、人手の行番号 `ord(μ)` は添字 `ι(μ)` にあたる
-  （`config_numbering_equals_kronecker_numbering`）。行列の積・トレースの和は `Conf M` 上の和であり、
-  `𝔐` 上の和への付け替えは最後の全単射 `Φ` にまとめて行う（下記）。
-* 中間目標「転送行列の積の成分」→ `V1_mul_V2_apply`。
+* Lean の行列の添字型は `Conf M` で、添字 `I` の番号は `ν(I)`（`def_kronecker`）である。人手の「番号 `ord(μ)` の行・列」は、
+  番号が `ord(μ)` に等しい添字 `ordIndex μ`（`DefinitionTransferMatrixByRowNumbering.lean`）である。
+  人手の `def_transfer_matrix` の成分 `(V_1)_{ord(μ),ord(μ')}`・`(V_2)_{ord(μ),ord(μ')}` は `V1_apply_ordIndex`・`V2_apply_ordIndex`。
+* 準備 (R)（行列の添字の和を `ord` の全単射で `𝔐` 上の和へ付け替える）→ 証明の中の `hR`。`ordIndex` が全単射であることを
+  `row_configuration_numbering_bijective`（`ord` の単射性と全射性）と `ν` の単射性で示し、有限和の添字を付け替える。
+* 中間目標「転送行列の積の成分」→ `V1_mul_V2_apply`（`mat_mult`・(R)・`def_transfer_matrix`・`δ` の和・`theorem_exp_product`・分配律の 6 行）。
 * 中間目標「行列の冪の成分」(*) → 証明の中の `hpow`（`r` についての帰納法。人手の `r ∈ ℤ_{≥1}` は Lean の `r + 1`、
-  中間の組 `(μ^{(2)},…,μ^{(r)}) ∈ 𝔐^{r-1}` は `p : Fin r → Conf M`、道 `(μ^{(1)},…,μ^{(r+1)})` は `Fin.snoc (Fin.cons i p) j`）。
+  中間の組 `(μ^{(2)},…,μ^{(r)}) ∈ 𝔐^{r-1}` は `p : Fin r → SpinConf M`、道 `(μ^{(1)},…,μ^{(r+1)})` は `Fin.snoc (Fin.cons μ p) μ'`）。
 * 中間目標「トレースの展開」→ 証明の中の `htrace`。人手の行方向の周期規約 `μ^{(N_row+1)} := μ^{(1)}` は、
   行の添字 `Fin N_row` の上の `nextSite`（`def_transfer_matrix` の周期規約と同じ巡回後者）で書く。
   「トレースの展開」と同じ等式を必要十分版 `Ising2D.NecSuf.trace_pow_succ`（任意の可換半環上の行列）の特殊化として得ることは
@@ -27,8 +28,7 @@
   `(exp(…))_ℂ(exp(…))_ℂ = (exp(…)exp(…))_ℂ` は `real_inclusion_mul`（人手 `real_inclusion_preserves_product`）、
   「指数の積を指数の和へ」の鎖の 2 行目の `Π_{k=1}^{N_row}(exp(…))_ℂ = (Π_{k=1}^{N_row} exp(…))_ℂ` は
   `real_inclusion_preserves_finite_product`（`m → N_row`）である。mathlib の `Complex.ofReal_mul`・`Complex.ofReal_prod` は使わない。
-* 中間目標「`𝔐^{N_row}` と `𝔖` の全単射」→ `rowsToLattice`（添字 `Conf M` からスピン配置への `ι⁻¹` と、
-  行ごとの配置の組 `(μ^{(1)},…,μ^{(N_row)})` から `s(i,j) := μ^{(i)}(j)` への `Φ` の合成）。
+* 中間目標「`𝔐^{N_row}` と `𝔖` の全単射」→ `rowsToLattice`（行ごとの配置の組 `(μ^{(1)},…,μ^{(N_row)})` から `s(i,j) := μ^{(i)}(j)` への `Φ`）。
   周期規約の整合 (P) は、両方向とも同じ `nextSite` で書いていることから定義どおりに成り立つ。
 * 中間目標「分配関数との一致」→ `partition_function_via_transfer_matrix`。
   有限集合 `{1,…,N_row}×{1,…,M_col}` 上の和と二重和の書き直しは `Fintype.sum_prod_type`。
@@ -41,7 +41,7 @@
 `ℝ × ℝ` の上で定義され、証明は `K_1, K_2 > 0` を使わないが、主張を人手どおりにするため `_hK1`・`_hK2` で受ける
 （先例 `partition_function_sandwich_and_limit_in_N_row` の `_hK1`）。
 -/
-import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionTransferMatrix
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionTransferMatrixByRowNumbering
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteProduct
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionPartitionFunction
@@ -51,34 +51,62 @@ namespace Ising2D
 
 variable {M : ℕ}
 
+/-- 人手の準備 (R): 行列の添字 `{1,…,2^{M_col}}` 上の有限和は、`ord` の全単射（`row_configuration_numbering_bijective`）で
+`𝔐` 上の和へ付け替えられる。Lean の行列の添字 `I` は番号 `ν(I)` を表すので、番号 `ord(μ)` の添字 `ordIndex μ` で付け替える。 -/
+theorem sum_index_eq_sum_ordIndex (g : Conf M → ℂ) : ∑ I : Conf M, g I = ∑ μ : SpinConf M, g (ordIndex μ) := by
+  have hbij : Function.Bijective (ordIndex (M := M)) := by
+    refine ⟨fun μ μ' h => ?_, fun I => ?_⟩
+    · -- `ord(μ) = ν(ordIndex μ) = ν(ordIndex μ') = ord(μ')` と `ord` の単射性
+      refine (row_configuration_numbering_bijective (M := M)).injOn (Set.mem_univ _) (Set.mem_univ _) ?_
+      rw [← kroneckerNumbering_ordIndex, h, kroneckerNumbering_ordIndex]
+    · -- 添字 `I` の番号 `ν(I) ∈ {1,…,2^{M_col}}` は `ord` の全射性で `ord(μ)` と書け、`ν` の単射性で `ordIndex μ = I`
+      obtain ⟨μ, -, hμ⟩ := (row_configuration_numbering_bijective (M := M)).surjOn (kroneckerNumbering_mem_Icc I)
+      exact ⟨μ, kronecker_numbering_injective _ _ (by rw [kroneckerNumbering_ordIndex, hμ])⟩
+  exact (Fintype.sum_bijective _ hbij (fun μ => g (ordIndex μ)) g fun _ => rfl).symm
+
 /-- **人手の中間目標「転送行列の積の成分」**:
-`(V_1V_2)_{ord(μ),ord(μ')} = exp(∑_m (K_1 μ(m)μ(m+1) + K_2 μ(m)μ'(m)))`
-（Lean の添字 `I, J` のスピン値は `sgn`）。 -/
-theorem V1_mul_V2_apply (K1 K2 : ℝ) (I J : Conf M) :
-    (V1 M K1 * V2 M K2) I J
+`(V_1V_2)_{ord(μ),ord(μ')} = exp(∑_m (K_1 μ(m)μ(m+1) + K_2 μ(m)μ'(m)))`。 -/
+theorem V1_mul_V2_apply (K1 K2 : ℝ) (μ μ' : SpinConf M) :
+    (V1 M K1 * V2 M K2) (ordIndex μ) (ordIndex μ')
       = ((Real.exp (∑ m : Fin M,
-          (K1 * sgn (I m) * sgn (I (nextSite m)) + K2 * sgn (I m) * sgn (J m))) : ℝ) : ℂ) := by
-  rw [V1_eq_diagonal, Matrix.diagonal_mul, V2_apply,
-    real_inclusion_mul,                                     -- 5 行目: `real_inclusion_preserves_product`
-    ← real_exp_add_of_exp_product,                          -- `theorem_exp_product`（`n = 1`、`K = ℝ`）
-    Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-  congr 2
-  exact Finset.sum_congr rfl fun m _ => by ring
+          (K1 * (μ m : ℝ) * (μ (nextSite m) : ℝ) + K2 * (μ m : ℝ) * (μ' m : ℝ))) : ℝ) : ℂ) := by
+  classical
+  calc (V1 M K1 * V2 M K2) (ordIndex μ) (ordIndex μ')
+      = ∑ I : Conf M, V1 M K1 (ordIndex μ) I * V2 M K2 I (ordIndex μ') :=
+        Matrix.mul_apply                                                    -- `mat_mult`
+    _ = ∑ ν : SpinConf M, V1 M K1 (ordIndex μ) (ordIndex ν) * V2 M K2 (ordIndex ν) (ordIndex μ') :=
+        sum_index_eq_sum_ordIndex _                                         -- (R)
+    _ = ∑ ν : SpinConf M, (((if μ = ν then 1 else 0 : ℝ) *
+            Real.exp (K1 * ∑ m : Fin M, (μ m : ℝ) * (μ (nextSite m) : ℝ)) : ℝ) : ℂ)
+          * ((Real.exp (K2 * ∑ m : Fin M, (ν m : ℝ) * (μ' m : ℝ)) : ℝ) : ℂ) := by
+        simp only [V1_apply_ordIndex, V2_apply_ordIndex]                    -- `def_transfer_matrix`
+    _ = ((Real.exp (K1 * ∑ m : Fin M, (μ m : ℝ) * (μ (nextSite m) : ℝ)) : ℝ) : ℂ)
+          * ((Real.exp (K2 * ∑ m : Fin M, (μ m : ℝ) * (μ' m : ℝ)) : ℝ) : ℂ) := by
+        -- `δ_{μ=ν}` は `ν = μ` のときだけ `1` で他は `0`
+        rw [Finset.sum_eq_single μ (fun ν _ hν => by
+            rw [if_neg (Ne.symm hν), zero_mul, Complex.ofReal_zero, zero_mul])
+          (fun h => absurd (Finset.mem_univ μ) h), if_pos rfl, one_mul]
+    _ = ((Real.exp (K1 * ∑ m : Fin M, (μ m : ℝ) * (μ (nextSite m) : ℝ)
+          + K2 * ∑ m : Fin M, (μ m : ℝ) * (μ' m : ℝ)) : ℝ) : ℂ) := by
+        rw [real_inclusion_mul,                                             -- `real_inclusion_preserves_product`
+          ← real_exp_add_of_exp_product]                                    -- `theorem_exp_product`（`n = 1`、`K = ℝ`）
+    _ = ((Real.exp (∑ m : Fin M,
+          (K1 * (μ m : ℝ) * (μ (nextSite m) : ℝ) + K2 * (μ m : ℝ) * (μ' m : ℝ))) : ℝ) : ℂ) := by
+        -- `ℝ` の分配律と有限和の項別加法
+        rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+        congr 2
+        exact Finset.sum_congr rfl fun m _ => by ring
 
-/-- **人手の全単射 `Φ : 𝔐^{N_row} → 𝔖`**（添字 `Conf M` を `ι⁻¹` でスピン配置へ戻したうえで
-`s(i,j) := μ^{(i)}(j)` とする）。 -/
-noncomputable def rowsToLattice (Nrow M : ℕ) : (Fin Nrow → Conf M) ≃ (Fin Nrow × Fin M → SpinVal) :=
-  (Equiv.piCongrRight fun _ : Fin Nrow => (configBasisIso M).symm).trans
-    (Equiv.curry (Fin Nrow) (Fin M) SpinVal).symm
+/-- **人手の全単射 `Φ : 𝔐^{N_row} → 𝔖`**: `s(i,j) := μ^{(i)}(j)`。 -/
+def rowsToLattice (Nrow M : ℕ) : (Fin Nrow → SpinConf M) ≃ (Fin Nrow × Fin M → SpinVal) :=
+  (Equiv.curry (Fin Nrow) (Fin M) SpinVal).symm
 
-theorem rowsToLattice_apply {Nrow : ℕ} (w : Fin Nrow → Conf M) (p : Fin Nrow × Fin M) :
-    ((rowsToLattice Nrow M w p : SpinVal) : ℝ) = sgn (w p.1 p.2) := by
-  simp only [rowsToLattice, Equiv.trans_apply, Equiv.curry_symm_apply]
-  exact coe_configBasisIso_symm_apply _ _
+theorem rowsToLattice_apply {Nrow : ℕ} (w : Fin Nrow → SpinConf M) (p : Fin Nrow × Fin M) :
+    rowsToLattice Nrow M w p = w p.1 p.2 := rfl
 
 /-- **人手 `partition_function_via_transfer_matrix`: `(Z(K_1,K_2))_ℂ = tr((V_1V_2)^{N_row})`。**
-人手の `r_ℂ`（`inclusion_rr_to_cc`）は Lean の `((· : ℝ) : ℂ)`。人手の分配関数との一致の鎖の最後の行
-（包含を和の外へ出す `real_inclusion_preserves_finite_sum`）は、下の `real_inclusion_of_finite_sum_fintype`（添字の格子の配位の集合は空でない）の書き換えに当たる。 -/
+人手の `r_ℂ`（`inclusion_rr_to_cc`）は Lean の `((· : ℝ) : ℂ)`。人手の分配関数との一致の鎖の 3 行目
+（包含を和の外へ出す `real_inclusion_preserves_finite_sum`）は、`real_inclusion_of_finite_sum_fintype`（添字の格子の配位の集合は空でない）。 -/
 theorem partition_function_via_transfer_matrix {K1 K2 : ℝ} (_hK1 : 0 < K1) (_hK2 : 0 < K2)
     {Nrow : ℕ} (hN : 1 ≤ Nrow) :
     ((partitionFunction Nrow M K1 K2 : ℝ) : ℂ) = ((V1 M K1 * V2 M K2) ^ Nrow).trace := by
@@ -86,54 +114,56 @@ theorem partition_function_via_transfer_matrix {K1 K2 : ℝ} (_hK1 : 0 < K1) (_h
   -- 人手の `A := V_1 V_2`
   set A : Matrix (Conf M) (Conf M) ℂ := V1 M K1 * V2 M K2 with hA
   -- 中間目標「行列の冪の成分」(*)（`r` についての帰納法）
-  have hpow : ∀ (r : ℕ) (i j : Conf M), (A ^ (r + 1)) i j
-      = ∑ p : Fin r → Conf M, ∏ k : Fin (r + 1),
-          A ((Fin.snoc (Fin.cons i p : Fin (r + 1) → Conf M) j : Fin (r + 2) → Conf M) k.castSucc)
-            ((Fin.snoc (Fin.cons i p : Fin (r + 1) → Conf M) j : Fin (r + 2) → Conf M) k.succ) := by
+  have hpow : ∀ (r : ℕ) (μ μ' : SpinConf M), (A ^ (r + 1)) (ordIndex μ) (ordIndex μ')
+      = ∑ p : Fin r → SpinConf M, ∏ k : Fin (r + 1),
+          A (ordIndex ((Fin.snoc (Fin.cons μ p : Fin (r + 1) → SpinConf M) μ' : Fin (r + 2) → SpinConf M) k.castSucc))
+            (ordIndex ((Fin.snoc (Fin.cons μ p : Fin (r + 1) → SpinConf M) μ' : Fin (r + 2) → SpinConf M) k.succ)) := by
     intro r
     induction r with
     | zero =>
-      intro i j
-      calc (A ^ (0 + 1)) i j
-          = A i j := by rw [zero_add, pow_one]                -- 行列の 1 乗はその行列自身である
+      intro μ μ'
+      calc (A ^ (0 + 1)) (ordIndex μ) (ordIndex μ')
+          = A (ordIndex μ) (ordIndex μ') := by rw [zero_add, pow_one]   -- 行列の 1 乗はその行列自身である
         _ = ∏ k : Fin (0 + 1),
-              A ((Fin.snoc (Fin.cons i Fin.elim0 : Fin (0 + 1) → Conf M) j : Fin (0 + 2) → Conf M) k.castSucc)
-                ((Fin.snoc (Fin.cons i Fin.elim0 : Fin (0 + 1) → Conf M) j : Fin (0 + 2) → Conf M) k.succ) := by
+              A (ordIndex ((Fin.snoc (Fin.cons μ Fin.elim0 : Fin (0 + 1) → SpinConf M) μ' : Fin (0 + 2) → SpinConf M) k.castSucc))
+                (ordIndex ((Fin.snoc (Fin.cons μ Fin.elim0 : Fin (0 + 1) → SpinConf M) μ' : Fin (0 + 2) → SpinConf M) k.succ)) := by
               -- 因子が 1 つの有限積はその因子である
               rw [Fin.prod_univ_one]
               rfl
-        _ = ∑ p : Fin 0 → Conf M, ∏ k : Fin (0 + 1),
-              A ((Fin.snoc (Fin.cons i p : Fin (0 + 1) → Conf M) j : Fin (0 + 2) → Conf M) k.castSucc)
-                ((Fin.snoc (Fin.cons i p : Fin (0 + 1) → Conf M) j : Fin (0 + 2) → Conf M) k.succ) := by
+        _ = ∑ p : Fin 0 → SpinConf M, ∏ k : Fin (0 + 1),
+              A (ordIndex ((Fin.snoc (Fin.cons μ p : Fin (0 + 1) → SpinConf M) μ' : Fin (0 + 2) → SpinConf M) k.castSucc))
+                (ordIndex ((Fin.snoc (Fin.cons μ p : Fin (0 + 1) → SpinConf M) μ' : Fin (0 + 2) → SpinConf M) k.succ)) := by
               -- `𝔐^0` は空列のみからなる 1 点集合である
               rw [Fintype.sum_unique]
               congr 3
     | succ r ih =>
-      intro i j
-      calc (A ^ (r + 1 + 1)) i j
-          = ∑ l : Conf M, (A ^ (r + 1)) i l * A l j := by
-              rw [pow_succ, Matrix.mul_apply]                 -- `A^{r+1} = A^r A` と `mat_mult`
-        _ = ∑ l : Conf M, (∑ p : Fin r → Conf M, ∏ k : Fin (r + 1),
-              A ((Fin.snoc (Fin.cons i p : Fin (r + 1) → Conf M) l : Fin (r + 2) → Conf M) k.castSucc)
-                ((Fin.snoc (Fin.cons i p : Fin (r + 1) → Conf M) l : Fin (r + 2) → Conf M) k.succ))
-              * A l j := by
-              exact Finset.sum_congr rfl fun l _ => by rw [ih i l]   -- 帰納法の仮定 (*)
-        _ = ∑ l : Conf M, ∑ p : Fin r → Conf M, (∏ k : Fin (r + 1),
-              A ((Fin.snoc (Fin.cons i p : Fin (r + 1) → Conf M) l : Fin (r + 2) → Conf M) k.castSucc)
-                ((Fin.snoc (Fin.cons i p : Fin (r + 1) → Conf M) l : Fin (r + 2) → Conf M) k.succ))
-              * A l j := by
-              exact Finset.sum_congr rfl fun l _ => Finset.sum_mul _ _ _   -- 有限和に対する分配律
-        _ = ∑ q : Fin (r + 1) → Conf M, ∏ k : Fin (r + 1 + 1),
-              A ((Fin.snoc (Fin.cons i q : Fin (r + 2) → Conf M) j : Fin (r + 3) → Conf M) k.castSucc)
-                ((Fin.snoc (Fin.cons i q : Fin (r + 2) → Conf M) j : Fin (r + 3) → Conf M) k.succ) := by
+      intro μ μ'
+      calc (A ^ (r + 1 + 1)) (ordIndex μ) (ordIndex μ')
+          = ∑ l : Conf M, (A ^ (r + 1)) (ordIndex μ) l * A l (ordIndex μ') := by
+              rw [pow_succ, Matrix.mul_apply]                           -- `A^{r+1} = A^r A` と `mat_mult`
+        _ = ∑ ν : SpinConf M, (A ^ (r + 1)) (ordIndex μ) (ordIndex ν) * A (ordIndex ν) (ordIndex μ') :=
+              sum_index_eq_sum_ordIndex _                                -- (R)
+        _ = ∑ ν : SpinConf M, (∑ p : Fin r → SpinConf M, ∏ k : Fin (r + 1),
+              A (ordIndex ((Fin.snoc (Fin.cons μ p : Fin (r + 1) → SpinConf M) ν : Fin (r + 2) → SpinConf M) k.castSucc))
+                (ordIndex ((Fin.snoc (Fin.cons μ p : Fin (r + 1) → SpinConf M) ν : Fin (r + 2) → SpinConf M) k.succ)))
+              * A (ordIndex ν) (ordIndex μ') :=
+              Finset.sum_congr rfl fun ν _ => by rw [ih μ ν]             -- 帰納法の仮定 (*)
+        _ = ∑ ν : SpinConf M, ∑ p : Fin r → SpinConf M, (∏ k : Fin (r + 1),
+              A (ordIndex ((Fin.snoc (Fin.cons μ p : Fin (r + 1) → SpinConf M) ν : Fin (r + 2) → SpinConf M) k.castSucc))
+                (ordIndex ((Fin.snoc (Fin.cons μ p : Fin (r + 1) → SpinConf M) ν : Fin (r + 2) → SpinConf M) k.succ)))
+              * A (ordIndex ν) (ordIndex μ') :=
+              Finset.sum_congr rfl fun ν _ => Finset.sum_mul _ _ _       -- 有限和に対する分配律
+        _ = ∑ q : Fin (r + 1) → SpinConf M, ∏ k : Fin (r + 1 + 1),
+              A (ordIndex ((Fin.snoc (Fin.cons μ q : Fin (r + 2) → SpinConf M) μ' : Fin (r + 3) → SpinConf M) k.castSucc))
+                (ordIndex ((Fin.snoc (Fin.cons μ q : Fin (r + 2) → SpinConf M) μ' : Fin (r + 3) → SpinConf M) k.succ)) := by
               -- `𝔐 × 𝔐^{r-1} → 𝔐^r` の全単射（`(μ^{(r+1)}, p) ↦ Fin.snoc p μ^{(r+1)}`）による添字の付け替えと、
               -- 末尾の因子を有限積へ入れること
               rw [← Fintype.sum_prod_type']
-              refine Fintype.sum_equiv (Fin.snocEquiv (fun _ : Fin (r + 1) => Conf M)) _ _ fun lp => ?_
-              obtain ⟨l, p⟩ := lp
+              refine Fintype.sum_equiv (Fin.snocEquiv (fun _ : Fin (r + 1) => SpinConf M)) _ _ fun νp => ?_
+              obtain ⟨ν, p⟩ := νp
               show _ = ∏ k : Fin (r + 1 + 1),
-                A ((Fin.snoc (Fin.cons i (Fin.snoc p l) : Fin (r + 2) → Conf M) j : Fin (r + 3) → Conf M) k.castSucc)
-                  ((Fin.snoc (Fin.cons i (Fin.snoc p l) : Fin (r + 2) → Conf M) j : Fin (r + 3) → Conf M) k.succ)
+                A (ordIndex ((Fin.snoc (Fin.cons μ (Fin.snoc p ν) : Fin (r + 2) → SpinConf M) μ' : Fin (r + 3) → SpinConf M) k.castSucc))
+                  (ordIndex ((Fin.snoc (Fin.cons μ (Fin.snoc p ν) : Fin (r + 2) → SpinConf M) μ' : Fin (r + 3) → SpinConf M) k.succ))
               conv_rhs => rw [Fin.prod_univ_castSucc]
               rw [Fin.cons_snoc_eq_snoc_cons]
               congr 1
@@ -141,8 +171,8 @@ theorem partition_function_via_transfer_matrix {K1 K2 : ℝ} (_hK1 : 0 < K1) (_h
                 simp only [Fin.snoc_castSucc, ← Fin.castSucc_succ]
               · rw [Fin.snoc_castSucc, Fin.succ_last, Fin.snoc_last, Fin.snoc_last]
   -- 人手の行方向の周期規約 `μ^{(N_row+1)} := μ^{(1)}` を、行の添字の上の `nextSite` で書く段
-  have hnext : ∀ (s : Fin (n + 1) → Conf M) (k : Fin (n + 1)),
-      (Fin.snoc s (s 0) : Fin (n + 2) → Conf M) k.succ = s (nextSite k) := by
+  have hnext : ∀ (s : Fin (n + 1) → SpinConf M) (k : Fin (n + 1)),
+      (Fin.snoc s (s 0) : Fin (n + 2) → SpinConf M) k.succ = s (nextSite k) := by
     intro s k
     refine Fin.lastCases ?_ (fun k' => ?_) k
     · rw [Fin.succ_last, Fin.snoc_last]
@@ -153,35 +183,52 @@ theorem partition_function_via_transfer_matrix {K1 K2 : ℝ} (_hK1 : 0 < K1) (_h
       exact (Fin.ext (nextSite_val_of_lt (by simp))).symm
   -- 中間目標「トレースの展開」
   have htrace : (A ^ (n + 1)).trace
-      = ∑ s : Fin (n + 1) → Conf M, ∏ k : Fin (n + 1), A (s k) (s (nextSite k)) := by
+      = ∑ s : Fin (n + 1) → SpinConf M, ∏ k : Fin (n + 1), A (ordIndex (s k)) (ordIndex (s (nextSite k))) := by
     calc (A ^ (n + 1)).trace
-        = ∑ i : Conf M, (A ^ (n + 1)) i i := rfl              -- `def_trace`
-      _ = ∑ i : Conf M, ∑ p : Fin n → Conf M, ∏ k : Fin (n + 1),
-            A ((Fin.snoc (Fin.cons i p : Fin (n + 1) → Conf M) i : Fin (n + 2) → Conf M) k.castSucc)
-              ((Fin.snoc (Fin.cons i p : Fin (n + 1) → Conf M) i : Fin (n + 2) → Conf M) k.succ) :=
-            Finset.sum_congr rfl fun i _ => hpow n i i        -- (*) を `r = N_row`、`μ^{(N_row+1)} = μ^{(1)}` として
-      _ = ∑ s : Fin (n + 1) → Conf M, ∏ k : Fin (n + 1), A (s k) (s (nextSite k)) := by
+        = ∑ I : Conf M, (A ^ (n + 1)) I I := rfl                        -- `def_trace`
+      _ = ∑ μ : SpinConf M, (A ^ (n + 1)) (ordIndex μ) (ordIndex μ) :=
+            sum_index_eq_sum_ordIndex _                                  -- (R)
+      _ = ∑ μ : SpinConf M, ∑ p : Fin n → SpinConf M, ∏ k : Fin (n + 1),
+            A (ordIndex ((Fin.snoc (Fin.cons μ p : Fin (n + 1) → SpinConf M) μ : Fin (n + 2) → SpinConf M) k.castSucc))
+              (ordIndex ((Fin.snoc (Fin.cons μ p : Fin (n + 1) → SpinConf M) μ : Fin (n + 2) → SpinConf M) k.succ)) :=
+            Finset.sum_congr rfl fun μ _ => hpow n μ μ                   -- (*) を `r = N_row`、`μ^{(N_row+1)} = μ^{(1)}` として
+      _ = ∑ s : Fin (n + 1) → SpinConf M, ∏ k : Fin (n + 1), A (ordIndex (s k)) (ordIndex (s (nextSite k))) := by
             -- `𝔐 × 𝔐^{N_row-1} → 𝔐^{N_row}` の全単射（`(μ^{(1)}, p) ↦ Fin.cons μ^{(1)} p`）による添字の付け替え。
             -- 3 行目で置いた `μ^{(N_row+1)} = μ^{(1)}` を、行方向の周期規約 `hnext` で `nextSite` の形にする
             rw [← Fintype.sum_prod_type']
-            refine Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (n + 1) => Conf M)) _ _ fun ip => ?_
-            obtain ⟨i, p⟩ := ip
-            show _ = ∏ k : Fin (n + 1), A ((Fin.cons i p : Fin (n + 1) → Conf M) k)
-              ((Fin.cons i p : Fin (n + 1) → Conf M) (nextSite k))
+            refine Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (n + 1) => SpinConf M)) _ _ fun μp => ?_
+            obtain ⟨μ, p⟩ := μp
+            show _ = ∏ k : Fin (n + 1), A (ordIndex ((Fin.cons μ p : Fin (n + 1) → SpinConf M) k))
+              (ordIndex ((Fin.cons μ p : Fin (n + 1) → SpinConf M) (nextSite k)))
             refine Finset.prod_congr rfl fun k _ => ?_
-            rw [Fin.snoc_castSucc, ← hnext (Fin.cons i p) k, Fin.cons_zero]
-  rw [htrace, hA, partitionFunction, ← real_inclusion_of_finite_sum_fintype]
+            rw [Fin.snoc_castSucc, ← hnext (Fin.cons μ p) k, Fin.cons_zero]
+  -- 中間目標「指数の積を指数の和へ」: 各 `(μ^{(1)},…,μ^{(N_row)})` で
+  have hprod : ∀ w : Fin (n + 1) → SpinConf M,
+      ∏ k : Fin (n + 1), A (ordIndex (w k)) (ordIndex (w (nextSite k)))
+        = ((Real.exp (∑ p : Fin (n + 1) × Fin M,
+            (K1 * (w p.1 p.2 : ℝ) * (w p.1 (nextSite p.2) : ℝ)
+              + K2 * (w p.1 p.2 : ℝ) * (w (nextSite p.1) p.2 : ℝ))) : ℝ) : ℂ) := by
+    intro w
+    rw [Finset.prod_congr rfl fun k _ => V1_mul_V2_apply K1 K2 (w k) (w (nextSite k)),
+                                                                        -- 上で示した転送行列の積の成分
+      real_inclusion_preserves_finite_product n,                        -- `real_inclusion_preserves_finite_product`（`m → N_row`）
+      ← real_exp_finset_sum_of_exp_product,                             -- 直前に示した指数の積の法則（`theorem_exp_product`）
+      Fintype.sum_prod_type]                                            -- `{1,…,N_row}×{1,…,M_col}` 上の和を二重和として書き直す
+  -- 中間目標「分配関数との一致」
   symm
-  -- `Φ` による添字の付け替え
-  refine Fintype.sum_equiv (rowsToLattice (n + 1) M) _ _ fun w => ?_
-  -- 転送行列の積の成分を各因子へ代入し、指数の積を指数の和へ
-  rw [Finset.prod_congr rfl fun k _ => V1_mul_V2_apply K1 K2 (w k) (w (nextSite k)),
-    real_inclusion_preserves_finite_product n,              -- 「指数の積を指数の和へ」2 行目: `real_inclusion_preserves_finite_product`（`m → N_row`）
-    ← real_exp_finset_sum_of_exp_product]                   -- `theorem_exp_product`（`n = 1`、`K = ℝ`）を有限和へ繰り返し
-  congr 2
-  -- 有限集合 `{1,…,N_row}×{1,…,M_col}` 上の和を二重和として書き直す
-  rw [Fintype.sum_prod_type]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun m _ => ?_
-  simp only [rowsToLattice_apply]
+  calc (A ^ (n + 1)).trace
+      = ∑ w : Fin (n + 1) → SpinConf M, ((Real.exp (∑ p : Fin (n + 1) × Fin M,
+            (K1 * (w p.1 p.2 : ℝ) * (w p.1 (nextSite p.2) : ℝ)
+              + K2 * (w p.1 p.2 : ℝ) * (w (nextSite p.1) p.2 : ℝ))) : ℝ) : ℂ) := by
+        rw [htrace]                                                     -- トレースの展開と、直前に示した積の表式
+        exact Finset.sum_congr rfl fun w _ => hprod w
+    _ = ∑ s : Fin (n + 1) × Fin M → SpinVal, ((Real.exp (∑ p : Fin (n + 1) × Fin M,
+          (K1 * (s p : ℝ) * (s (p.1, nextSite p.2) : ℝ)
+            + K2 * (s p : ℝ) * (s (nextSite p.1, p.2) : ℝ))) : ℝ) : ℂ) :=
+        -- `Φ` が全単射であることによる添字の付け替えと (P)（両方向の周期規約はともに `nextSite` で、`rowsToLattice_apply` で定義どおり）
+        Fintype.sum_equiv (rowsToLattice (n + 1) M) _ _ fun w => by simp only [rowsToLattice_apply]
+    _ = ((partitionFunction (n + 1) M K1 K2 : ℝ) : ℂ) := by
+        rw [real_inclusion_of_finite_sum_fintype]                       -- `real_inclusion_preserves_finite_sum`
+        rfl                                                             -- `def_partition_function_2d_ising`
 
 end Ising2D

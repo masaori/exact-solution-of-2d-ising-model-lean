@@ -8,7 +8,7 @@
 | 行列単位の族（mathlib の `Matrix.stdBasis`。本文の `tensor_basis` の具体版ではない） | `Ising2D/MathematicalTools/KroneckerProductAndMultiFactorBasis/TheoremTensorBasisFromNecSuf.lean` | `Ising2D.matrixUnitBasis`（`E_{IJ}` の族） |
 | 抽象テンソル積での表現（本文の `tensor_basis` の具体版ではない） | `Ising2D/MathematicalTools/KroneckerProductAndMultiFactorBasis/TheoremTensorBasisFromNecSuf.lean` | `Ising2D.tensorPowBasis` / `Ising2D.matTensorPowBasis` |
 | **必要十分版** | `Ising2D/NecSuf/TensorPowerBasis.lean` | `NecSuf.matrix_eq_sum_smul_single` / `NecSuf.sum_smul_single_apply` / `NecSuf.linearIndependent_single` / `NecSuf.matrixUnitBasis` / `NecSuf.basisOfLinearEquiv` |
-| 宣言を持たない置き場（参照用ノート `002_linear_space_general.ts` が抽象版の置き場として指すパス） | `Ising2D/MathematicalTools/KroneckerProductAndMultiFactorBasis/TheoremTensorBasis.lean` | なし |
+| **具体版**（人手証明と 1 対 1。mathlib の基底の一般論を使わない） | `Ising2D/MathematicalTools/KroneckerProductAndMultiFactorBasis/TheoremTensorBasis.lean` | `Ising2D.tensor_basis` / `Ising2D.vecKron_single_apply` / `Ising2D.E_eq_siteProd_single` |
 | 対応づけ（導出） | `Ising2D/MathematicalTools/KroneckerProductAndMultiFactorBasis/TheoremTensorBasisFromNecSuf.lean` | `Ising2D.EBasis` / `EBasis_apply` / `coe_EBasis_eq_matrixUnitBasis` / `matrix_eq_sum_E` / `kroneckerTensorPowBasis` |
 
 ## この主張が本文で使われる形（一次情報）

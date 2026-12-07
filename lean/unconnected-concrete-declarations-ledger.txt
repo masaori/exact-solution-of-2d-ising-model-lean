@@ -13,7 +13,6 @@ Ising2D.antiperiodic_complex_exp_sum_dvd
 Ising2D.antiperiodic_complex_exp_sum_not_dvd
 Ising2D.antiperiodic_exp_sum
 Ising2D.antiperiodic_exp_sum_dvd
-Ising2D.card_conf
 Ising2D.charPoly_factor_thetaTilde
 Ising2D.checkIndex_conj
 Ising2D.checkPhase_period_for_checkZY
@@ -72,11 +71,8 @@ Ising2D.onsager_free_energy_expression_indep_delta
 Ising2D.openChainEnergy_mem_int
 Ising2D.partition_function_sandwich_and_limit_in_N_row
 Ising2D.riemann_sum_to_integral_indep_delta
-Ising2D.sgnC_one
-Ising2D.sgnC_zero
 Ising2D.sigmaZ_nextSite_of_last
 Ising2D.smul_mem_evenEigenvectors
-Ising2D.spinBit_eq
 Ising2D.sq_I_absGamma2
 Ising2D.sq_absGamma2
 Ising2D.sum_checkPhase
