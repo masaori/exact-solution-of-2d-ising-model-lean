@@ -64,39 +64,20 @@ theorem lambdaMinusR_eq_exp_gammaTildeC (hM : M ≠ 0) (μ : ℤ) :
   rfl
 
 
-/-- `s_2 = sinh 2K_2 > 0`（`K_2 > 0` から）。 -/
-theorem sinh_two_K2_pos (P : IsingParam) : 0 < Real.sinh (2 * P.K2) :=
-  real_sinh_pos_of_pos (by linarith [P.K2_pos])
-
-/-- 014 章 `T_V_plus_check_Z_Y`: 本章の仮定 `hT` は無条件に成り立つ。 -/
+/-- 014 章 `T_V_plus_check_Z_Y`: 本章の仮定 `hT` は無条件に成り立つ。本文 `commutation_V_plus_check_psi` の証明と同じく、
+`T_{(V^{(+)})}` の作用（`T_V_plus_check_Z_Y`）を `T_{(V^{(+)})} = T_{V^{(+)}}`（`T_V_plus_is_conjugation`）で共役の作用に読み替える。 -/
 theorem TVPlus_actsBy_checkZY (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     ActsBy (TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)))
       (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ)) := by
-  have h : ActsBy (TV (V1plusHalfUnits M P.K1) (V2Units M P.K2_pos))
+  have h : ActsBy (TVPlus M P.K2_pos (P.K1 : ℂ))
       (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ)) :=
     TVPlus_checkZ_checkY_components (M := M) hM P.const μ P.K1 P.K2_pos
     (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_cosh])
     (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_sinh])
     (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_cosh])
     (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_sinh])
-    (by simp [IsingParam.const, Complex.ofReal_cosh])
-  have hgeneral : ActsBy
-      (TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ)))
-      (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ)) := by
-    rw [TV_V1plusHalfUnits_V2Units P.K2_pos (P.K1 : ℂ)] at h
-    rwa [TVPlus_eq_TConj_general] at h
-  have hmaps :
-      TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ)) =
-        TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) := by
-    calc
-      TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ))
-          = TVPlus M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ) :=
-            (TVPlus_eq_TConj_general (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ)).symm
-      _ = TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos) := by
-            exact (TV_V1plusHalfUnits_V2Units P.K2_pos (P.K1 : ℂ)).symm
-      _ = TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) :=
-            TVPlus_eq_TConj P.K2_pos (P.K1 : ℂ)
-  rwa [hmaps] at hgeneral
+    (by simp [IsingParam.const, Complex.ofReal_cosh])          -- `T_V_plus_check_Z_Y`
+  rwa [TVPlus_eq_TConj P.K2_pos (P.K1 : ℂ)] at h               -- `T_V_plus_is_conjugation`
 
 
 /-- **人手 `commutation_V_plus_check_psi`（仮定なし）**:

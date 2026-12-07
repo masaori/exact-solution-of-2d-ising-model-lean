@@ -22,14 +22,14 @@
 人手の証明は式変形 4 行で、各行が次の定理の適用に当たる。
 
 1. `(V^{(+)} X (V^{(+)})^{-1}) = T_{V^{(+)}}(X)`: `def_T_g` を `g = V^{(+)}` として（`TConj_apply`。
-   `g` を単元 `VPlusUnits` として渡すことが `V_plus_factors_invertible` に当たり、`VPlusUnits_val` でその値を `VPlus` に戻す）
+   `g` を単元 `VPlusOfTransferUnits` として渡すことが `V_plus_factors_invertible` に当たり、`VPlusOfTransferUnits_val` でその値を `VPlusOfTransfer` に戻す）
 2. `T_{V^{(+)}}(X) = T_{(V^{(+)})}(X)`: `T_V_plus_is_conjugation`（`TVPlus_eq_TConj`）
 3. `(T(check(Z)_μ), T(check(Y)_μ)) = (check(Z)_μ, check(Y)_μ) A(θ~_μ)`: `T_V_plus_check_Z_Y`（`TVPlus_checkZ_checkY`）
 4. `A(θ~_μ) = B_1(θ~_μ) B_2 B_1(θ~_μ)`: `factorization_of_A_theta_general` を `θ = θ~_μ` として
    （`factorization_of_A_thetaTilde`）
 
 人手の主張は既存の主張を続けるだけなので、必要十分版は置かない（2 行目は、任意の ℂ 代数の単元についての
-合成則 `Ising2D.TV_eq_TConj` の特殊化である。3 行目の必要十分版は `Ising2D.NecSuf.actsBy_TV_sandwich` が持つ）。
+合成則 `Ising2D.TConj_trans` を二度使った形である。3 行目の必要十分版は `Ising2D.NecSuf.actsBy_TV_sandwich` が持つ）。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTVPlusAction
 
@@ -68,7 +68,7 @@ theorem T_V_plus_check_Z_Y_via_B1_B2_B1 (hM : M ≠ 0) (K : IsingConst) (μ : �
               rw [hunit_eq, TConj_apply, VPlusOfTransferUnits_val]
               rfl
       _ = TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkZ M μ) := by
-            rw [hunit_eq, TVPlus_eq_TConj hK2 K1]
+            rw [hunit_eq, ← TVPlus_eq_TConj hK2 K1]; rfl
   · -- 右辺を人手の 2 行目、1 行目の順に逆向きに書き換えて、左辺に揃える
     calc
       VPlusOfTransfer M K1 K2 * checkY M μ *
@@ -77,7 +77,7 @@ theorem T_V_plus_check_Z_Y_via_B1_B2_B1 (hM : M ≠ 0) (K : IsingConst) (μ : �
               rw [hunit_eq, TConj_apply, VPlusOfTransferUnits_val]
               rfl
       _ = TV (V1plusHalfUnits M K1) (V2Units M hK2) (checkY M μ) := by
-            rw [hunit_eq, TVPlus_eq_TConj hK2 K1]
+            rw [hunit_eq, ← TVPlus_eq_TConj hK2 K1]; rfl
   have h1 := TVPlus_checkZ_checkY hM K μ K1 hK2 hc1 hs1 hc2star hs2star hc2  -- 人手の 3 行目
   refine ⟨h1, ?_⟩
   rwa [factorization_of_A_thetaTilde (M := M) K K1 hK2 μ hc1 hs1 hc2star hs2star hc2]  -- 人手の 4 行目

@@ -36,10 +36,10 @@
 
 人手の `V_2` は `def_transfer_matrix` の成分定義 `Ising2D.V2` であり、人手 `def_V_plus` は
 `V2_exponential_representation` を引いて `V_2 = (2s_2)^{M/2}exp(iK_2^*H_2)` と書いてから `V^{(+)}` を定める。
-Lean の `VPlus M s2 K1 K2star` / `VPlusUnits` / `TVPlus` は、この右辺の式 `V2H2Form`
-（`s2`, `K2star` は独立な引数）で定義した一般化であり、章 014〜018 の定理はこの一般形のまま述べてある。
-人手の `V_2` から作った `V^{(+)}`, `T_{(V^{(+)})}` と一致するのは `s2 = sinh 2K_2`, `K2star = K_2^*` のとき
-（`VPlusOfTransfer_eq_VPlus` / `TV_V1plusHalfUnits_V2Units`）。人手の `V_2` の可逆性
+Lean の `VPlus M s2 K1 K2star` は、この右辺の式 `V2H2Form`
+（`s2`, `K2star` は独立な引数）で定義した一般化であり、章 015〜018 の一部の定理はこの一般形のまま述べてある。
+人手の `V_2` から作った `V^{(+)}` と一致するのは `s2 = sinh 2K_2`, `K2star = K_2^*` のとき
+（`VPlusOfTransfer_eq_VPlus`）。`T_{(V^{(+)})}`（`TVPlus`）は人手の `V_2` の単元 `V2Units` で定義する。人手の `V_2` の可逆性
 （`V2_invertible`）は `isUnit_V2`、その単元は `V2Units`（人手の二つの鎖 `V2_mul_V2Inv`・`V2Inv_mul_V2` から作り、
 逆元は人手の `(a^{-1})_ℂ exp(-Y)`（`V2Units_inv_val`））。
 原文が「`exp(X)` の `1/2` 乗」と書いているものを Lean では最初から `exp(X/2)` としている点も
@@ -70,16 +70,6 @@ variable {M : ℕ}
 noncomputable def VPlus (M : ℕ) (s2 : ℝ) (K1 K2star : ℂ) : TensorPow M :=
   V1plusHalf M K1 * V2H2Form M s2 K2star * V1plusHalf M K1
 
-/-- `V^{(+)}` を単元として。`(2s_2)^{M/2} ≠ 0` のために `s_2 > 0` を要する
-（原文 (1) の「`K_2 > 0` より `s_2 = sinh 2K_2 > 0`」）。 -/
-noncomputable def VPlusUnits (M : ℕ) {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) :
-    (TensorPow M)ˣ :=
-  V1plusHalfUnits M K1 * V2H2FormUnits M hs2 K2star * V1plusHalfUnits M K1
-
-@[simp]
-theorem VPlusUnits_val {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) :
-    ((VPlusUnits M hs2 K1 K2star : (TensorPow M)ˣ) : TensorPow M) = VPlus M s2 K1 K2star := rfl
-
 /-- **原文 `V1_plus_half_invertible`**: `(V_1^{(+)})^{1/2}` は可逆。
 `exp_of_negative_is_left_inverse` を指数の引数とその負に適用し、左右の逆の等式から単元を作る。 -/
 theorem isUnit_V1plusHalf (K1 : ℂ) : IsUnit (V1plusHalf M K1) := by
@@ -91,11 +81,6 @@ theorem isUnit_V1plusHalf (K1 : ℂ) : IsUnit (V1plusHalf M K1) := by
   have hleft : matExp (-X) * matExp X = 1 := matExp_neg_mul_matExp_tensorPow X
   exact ⟨⟨V1plusHalf M K1, matExp (-X), by simpa only [V1plusHalf] using hright,
     by simpa only [V1plusHalf] using hleft⟩, rfl⟩
-
-/-- 独立な `s2` と `K2star` で書いた `VPlus` の可逆性。 -/
-theorem isUnit_VPlus_general {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) :
-    IsUnit (VPlus M s2 K1 K2star) :=
-  ⟨VPlusUnits M hs2 K1 K2star, rfl⟩
 
 /-! ## 人手の `V_2`（`def_transfer_matrix`）で書いた形 -/
 
@@ -175,8 +160,7 @@ theorem V2Inv_mul_V2 {K2 : ℝ} (hK2 : 0 < K2) :
 
 /-- 人手の `V_2`（`def_transfer_matrix`、`K_2 > 0`）を単元として。人手 `V2_invertible` の最後の 2 行のとおり、
 上の二つの積から `def_invertible_elements_of_R` の可逆の定義（`g → V_2`, `h → (a^{-1})_ℂ exp(-Y)`）で作る。
-`V2_exponential_representation` により、`V2H2FormUnits` を `s_2 = sinh 2K_2`, `K_2^*` で評価した単元と
-同じ単元である（`V2Units_eq_V2H2FormUnits`）。 -/
+-/
 noncomputable def V2Units (M : ℕ) {K2 : ℝ} (hK2 : 0 < K2) : (TensorPow M)ˣ where
   val := V2 M K2
   inv := (((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2))⁻¹ : ℝ) : ℂ) •
@@ -190,11 +174,6 @@ theorem V2Units_inv_val {K2 : ℝ} (hK2 : 0 < K2) :
     (((V2Units M hK2)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
       = (((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2))⁻¹ : ℝ) : ℂ) •
           matExp (-((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M))) := rfl
-
-/-- `V2_exponential_representation` による単元の書き換え。 -/
-theorem V2Units_eq_V2H2FormUnits {K2 : ℝ} (hK2 : 0 < K2) :
-    V2Units M hK2 = V2H2FormUnits M (sinh_two_mul_pos hK2) ((Kstar K2 : ℝ) : ℂ) :=
-  Units.ext (V2_exponential_representation hK2)
 
 /-- **原文 `V2_invertible`**: `V_2`（`def_transfer_matrix` の `V_2`、`K_2 > 0`）は可逆。 -/
 theorem isUnit_V2 {K2 : ℝ} (hK2 : 0 < K2) : IsUnit (V2 M K2) := ⟨V2Units M hK2, rfl⟩
@@ -237,30 +216,11 @@ theorem isUnit_VPlus {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
 
 /-! ## `T_{(V^{(+)})}` -/
 
-/-- **原文の `T_{(V^{(+)})}(X) := T_{(V_1^{(+)})^{1/2}}(T_{V_2}(T_{(V_1^{(+)})^{1/2}}(X)))`**。 -/
-noncomputable def TVPlus (M : ℕ) {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) :
+/-- **原文 `def_T_V_plus`**: `T_{(V^{(+)})} := T_{(V_1^{(+)})^{1/2}} ∘ T_{V_2} ∘ T_{(V_1^{(+)})^{1/2}}`
+（`V_2` は `def_transfer_matrix` の `V_2`。`TV g_1 g_2` は `T_{g_1} ∘ T_{g_2} ∘ T_{g_1}`）。 -/
+noncomputable def TVPlus (M : ℕ) {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
     TensorPow M → TensorPow M :=
-  TV (V1plusHalfUnits M K1) (V2H2FormUnits M hs2 K2star)
-
-/-- 独立な `s2` と `K2star` で書いた共役の補助形。 -/
-theorem TVPlus_eq_TConj_general {s2 : ℝ} (hs2 : 0 < s2) (K1 K2star : ℂ) :
-    TVPlus M hs2 K1 K2star = TConj (VPlusUnits M hs2 K1 K2star) := by
-  let hunit : IsUnit (VPlus M s2 K1 K2star) := isUnit_VPlus_general hs2 K1 K2star
-  have hunit_eq : hunit.unit = VPlusUnits M hs2 K1 K2star := by
-    apply Units.ext
-    rw [hunit.unit_spec, VPlusUnits_val]
-  calc
-    TVPlus M hs2 K1 K2star = TConj hunit.unit := by
-      rw [hunit_eq]
-      exact TV_eq_TConj _ _
-    _ = TConj (VPlusUnits M hs2 K1 K2star) := by rw [hunit_eq]
-
-/-- **原文 `def_T_V_plus` を人手の `V_2` で書いた形**:
-`T_{(V_1^{(+)})^{1/2}} ∘ T_{V_2} ∘ T_{(V_1^{(+)})^{1/2}}` は `TVPlus` の `s_2 = sinh 2K_2`, `K_2^*` での値。 -/
-theorem TV_V1plusHalfUnits_V2Units {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
-    TV (V1plusHalfUnits M K1) (V2Units M hK2)
-      = TVPlus M (sinh_two_mul_pos hK2) K1 ((Kstar K2 : ℝ) : ℂ) := by
-  rw [V2Units_eq_V2H2FormUnits, TVPlus]
+  TV (V1plusHalfUnits M K1) (V2Units M hK2)
 
 /-- **原文 `T_V_plus_is_conjugation`**: 実際の `V_2` による三つの共役の合成は
 `V^{(+)} = (V_1^{(+)})^{1/2} V_2 (V_1^{(+)})^{1/2}` による共役である。人手の準備の 4 行（可逆性）と 8 行の鎖と 1 対 1。
@@ -268,8 +228,7 @@ theorem TV_V1plusHalfUnits_V2Units {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
 どちらも `TConj` の定義そのもので、段を持たない。合成則の 2 か所は `Mat(2^M, ℂ)` の具体版 `Conjugation.conj_comp_tensorPow`
 （`conjugation_is_ring_homomorphism` の合成則）で、準備で可逆と分かった行列の単元の値と逆元の値を `G`・`G^{-1}` に渡す。 -/
 theorem TVPlus_eq_TConj {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
-    TV (V1plusHalfUnits M K1) (V2Units M hK2) =
-      TConj (VPlusOfTransferUnits M hK2 K1) := by
+    TVPlus M hK2 K1 = TConj (VPlusOfTransferUnits M hK2 K1) := by
   let uB := V1plusHalfUnits M K1
   let uV2 := V2Units M hK2
   -- 準備: `S ∈ R^×`・`V_2 ∈ R^×`・`SV_2 ∈ R^×`・`V^{(+)} ∈ R^×`
@@ -283,7 +242,7 @@ theorem TVPlus_eq_TConj {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
     Units.ext (by rw [hunit.unit_spec, Units.val_mul, hSV2.unit_spec]; rfl)
   funext X
   calc
-    TV uB uV2 X = TConj uB (TConj uV2 (TConj uB X)) := rfl
+    TVPlus M hK2 K1 X = TConj uB (TConj uV2 (TConj uB X)) := rfl
                           -- `def_T_V_plus`、準備の `T_g = T'_g` を `g → S, V_2, S` の 3 か所へ
     _ = (TConj uB ∘ TConj uV2) (TConj uB X) := rfl
                           -- 写像の合成の定義

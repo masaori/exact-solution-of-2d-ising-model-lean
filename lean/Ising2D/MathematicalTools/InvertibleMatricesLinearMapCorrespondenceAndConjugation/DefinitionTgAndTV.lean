@@ -96,11 +96,6 @@ theorem TConj_trans (g h : Aˣ) : TConj g ∘ TConj h = TConj (g * h) := by
 （`g_1 = (V_1^{(±)})^{1/2}`, `g_2 = V_2`）。 -/
 def TV (g1 g2 : Aˣ) : A → A := fun X => TConj g1 (TConj g2 (TConj g1 X))
 
-/-- `T_{(V)}` は単一の共役 `T_{g_1 g_2 g_1}` に等しい（合成則の帰結）。 -/
-theorem TV_eq_TConj (g1 g2 : Aˣ) : TV g1 g2 = TConj (g1 * g2 * g1) := by
-  rw [← TConj_trans, ← TConj_trans]
-  rfl
-
 end Conj
 
 /-! ## 行ベクトル記法 `(T z, T y) = (z, y) B` -/

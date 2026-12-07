@@ -3885,7 +3885,7 @@ hV_2
     origin: { path: "structured-latex/content/014_even_sector_T_action.ts", ordinal: 3 },
     title: { tex: String.raw`T_{(V^{(+)})} := T_{\left(V_1^{(+)}\right)^{1/2}} \circ T_{V_2} \circ T_{\left(V_1^{(+)}\right)^{1/2}}` },
     labels: ["def_T_V_plus"],
-    lean: ["Ising2D.TVPlus", "Ising2D.TV_V1plusHalfUnits_V2Units"],
+    lean: ["Ising2D.TVPlus"],
     statement: [
       paragraph([
         ref("def_V_plus"),

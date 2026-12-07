@@ -94,7 +94,6 @@
 
 | Lean の名前 | 内容 | 対応する人手証明のラベル |
 | --- | --- | --- |
-| `Ising2D.sinh_two_K2_pos` | `s_2 = sinh 2K_2 > 0`（`K_2 > 0` から） | 補助 |
 | `Ising2D.TVPlus_actsBy_checkZY` | 仮定 `hT` が無条件に成り立つこと | 014 章 `T_V_plus_check_Z_Y` |
 | `Ising2D.TVPlus_checkPsiDag_checkPsi` | `T_{(V^{(+)})}(ψ̌_μ^†) = e^{+γ(θ̃_μ)}ψ̌_μ^†`、`T_{(V^{(+)})}(ψ̌_μ) = e^{-γ(θ̃_μ)}ψ̌_μ`（仮定なし） | `commutation_V_plus_check_psi` |
 | `Ising2D.VPlus_eq_smul_checkVprime_of_dual` | `∃ c ≠ 0, V^{(+)} = c V̌'`（**本章の結論の完全な無条件版**。仮定なし） | `V_plus_eq_c_check_Vprime` |

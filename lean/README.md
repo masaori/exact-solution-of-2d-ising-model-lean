@@ -907,7 +907,7 @@ Lean も同じ構成にしてある。
 | `Ising2D.V1plusHalf M K1` / `V1plusHalfUnits` | `(V_1^{(+)})^{1/2}`（`def_V1_plus_square_root`、`PartitionFunction/ProjectionAndJordanWigner/DefinitionV1PlusSquareRoot.lean`）とその単元 |
 | `Ising2D.VPlusOfTransfer M K1 K2` | `V^{(+)} = (V_1^{(+)})^{1/2}V_2(V_1^{(+)})^{1/2}`（`def_V_plus`。`V_2` は `def_transfer_matrix` の `V_2`） |
 | `Ising2D.V1pm M K1 η` / `V1pmHalf` / `V1pmHalfUnits` | 境界項の係数を `η` にした補助の一般形（`η = -1` が `(+)`。`V1pmHalf` の一式は `RoutesNotAdopted/IntegerMomentum/DefinitionV1pmHalfOfGeneralSign.lean`）。整数運動量の経路と退避した `(−)` セクターの形式化の記録が使う |
-| `Ising2D.V2H2FormUnits` | `V2H2Form` の単元 |
+| `Ising2D.V2H2FormUnits` | `V2H2Form` の単元（`RoutesNotAdopted/IntegerMomentum/DefinitionV2H2FormUnits.lean`。整数運動量の経路の記録と必要十分版からの導出が使う） |
 | `Ising2D.V2Units` | `def_transfer_matrix` の `V_2` の単元（`K_2 > 0`） |
 
 旧名との対応（2026-09-26 の改名）: `V1comp → V1`, `V2comp → V2`, `V1pauli → V1PauliForm`,
@@ -995,11 +995,11 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
   `first_transfer_matrix_pauli_form` / `second_transfer_matrix_pauli_form` / `V1_in_Z_Y_epsilon` を
   人手が引く位置で使う（参照用ノートへ退避した `sector_replacement_of_V1`, `sector_replacement_pow`,
   `partition_function_sector_decomposition` の形式化の記録も同じ）。
-* 014〜018 章の `VPlus M s2 K1 K2star` / `VPlusUnits` / `TVPlus` と、その上の定理は、
+* 014〜018 章の `VPlus M s2 K1 K2star` と、その上の定理は、
   `V_2` を `V2_exponential_representation` の右辺の式 `V2H2Form`（`s2`, `K2star` を独立な引数とする一般化）で
   書いたまま残してある（補助的な一般形）。人手の `V_2` についての主張は `V2Units` / `isUnit_V2`
-  （`V2_invertible`）、`VPlusOfTransfer_eq_VPlus`（`def_V_plus` の `VPlusOfTransfer` との一致）、`TV_V1plusHalfUnits_V2Units`
-  （`def_T_V_plus`）、`TConj_V2_checkZ` / `TConj_V2_checkY`（`T_actions_on_check_Z_Y` の第 3・第 4 式）、
+  （`V2_invertible`）、`VPlusOfTransfer_eq_VPlus`（`def_V_plus` の `VPlusOfTransfer` との一致）、`TVPlus`
+  （`def_T_V_plus`。人手の `V_2` の単元 `V2Units` で定義する）、`TConj_V2_checkZ` / `TConj_V2_checkY`（`T_actions_on_check_Z_Y` の第 3・第 4 式）、
   `linearity_of_T_V2` として別に立て、`s2 = sinh 2K_2`, `K2star = K_2^*` で一般形と一致させている。
   014〜018 章の残りの定理を人手の `V_2` の言葉に書き直す作業は行っていない（`lean/docs/ch014-formalization.md`）。
 * 008・009 章（整数運動量の経路。本文から参照用ノートへ退避済み）の `Vmat`、`actsBy_TConj_V2H2Form` などは
@@ -1105,7 +1105,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.V2_in_Z_Y` / `Ising2D.V2_exponential_representation` | **`def_transfer_matrix` の `V_2` について** `V_2 = (2s_2)^{M/2}\exp(iK_2^*\sum_m Z_mY_m) = (2s_2)^{M/2}\exp(iK_2^*H_2)`（`s_2 = \sinh 2K_2`, `K_2^*`、`K_2 > 0`） | `V2_in_Z_Y` / `V2_exponential_representation` |
 | `Ising2D.V1_plus_square_root_property` | `((V_1^{(+)})^{1/2})^2 = V_1^{(+)}` | `V1_plus_square_root_property` |
 | `Ising2D.V1pmHalf_sq` | 上の補助の一般形 | （補助） |
-| `Ising2D.matExpUnits` / `smulUnits` | `exp X` と 0 でないスカラー倍の可逆性 | 補助（原文は暗黙に可逆性を使用） |
+| `Ising2D.matExpUnits` / `smulUnits` | `exp X` と 0 でないスカラー倍の可逆性（`smulUnits` は `RoutesNotAdopted/IntegerMomentum/DefinitionV2H2FormUnits.lean`） | 補助（原文は暗黙に可逆性を使用） |
 | `Ising2D.V1plusHalfUnits` / `V2H2FormUnits` | `(V_1^{(+)})^{1/2}`, `V2H2Form` を単元 `(TensorPow M)ˣ` として（`V1pmHalfUnits` は補助の一般形） | 同上（`V2H2Form` には `s_2 > 0` が要る） |
 | `Ising2D.isUnit_V1plusHalf` | `V1plusHalfUnits` の `IsUnit` 版 | `V1_plus_half_invertible` |
 | `Ising2D.V2Units` / `Ising2D.isUnit_V2` / `Ising2D.V2Units_inv_val` | **`def_transfer_matrix` の `V_2`** の単元と可逆性と逆元 `(a^{-1})_ℂ exp(-Y)`（`K_2 > 0`。人手の二つの鎖 `V2_mul_V2Inv`・`V2Inv_mul_V2` から作る。`EigenvalueProblem/ReductionToATheta/DefinitionVPlus.lean`） | `V2_invertible` |
@@ -1114,7 +1114,6 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.linearity_of_T_on_check` | `T_g` の ℂ-線型性（`Mat(2^M, ℂ)` の単元 `g`、人手の 6 行の鎖と 1 対 1） | `linearity_of_T` |
 | `Ising2D.TConj_trans` | `T_g ∘ T_h = T_{gh}` | `conjugation_is_ring_homomorphism` (3) |
 | `Ising2D.TV` | `T_{(V)}(X) = T_{g_1}(T_{g_2}(T_{g_1}(X)))` | `def_T_V` |
-| `Ising2D.TV_eq_TConj` | `T_{(V)} = T_{g_1 g_2 g_1}`（合成則の帰結） | `def_T_V` の系（新規） |
 | `Ising2D.ActsBy` | 行ベクトル記法 `(T z, T y) = (z, y) B` | `T_V_hatZ_hatY` の記法 |
 | `Ising2D.ActsBy.comp`（`RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean`） | 合成則 `Q P`（原文の `B_1 B_2 B_1` の根拠） | `T_V_hatZ_hatY` の証明 |
 | `Ising2D.ActsBy.eigen`（`RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean`） | **固有ベクトルの移送**（`B v = λ v ⇒ T(v_0 z + v_1 y) = λ(⋯)`） | 整数運動量の経路（`RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean`）が使う一般補題 |

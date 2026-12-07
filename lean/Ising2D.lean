@@ -324,6 +324,7 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionExpPhase
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSum
 import Ising2D.NecSuf.RootOfUnitySum
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSumFromNecSuf
+import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionV2H2FormUnits
 import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionHatZHatY
 import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimHatZHatYPeriodicity
 import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimRecoverZYFromHatZHatY

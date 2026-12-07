@@ -18,14 +18,13 @@
 | Lean の名前 | 内容 | 人手証明のラベル |
 | --- | --- | --- |
 | `Ising2D.H1plus`（章 004）/ `V1plusHalf`（章 010） | `H_1^{(+)}` と `(V_1^{(+)})^{1/2}`（人手の本文は定義を章 004・010 の 1 か所にまとめ、章 014 の重複定義を削除した） | `def_H1_plus` / `def_V1_plus_square_root` |
-| `Ising2D.VPlus` / `VPlusUnits` | `V^{(+)} := (V_1^{(+)})^{1/2} V_2 (V_1^{(+)})^{1/2}` とその単元版（`V_2` を `V2H2Form M s2 K2star` で書いた一般形） | `def_V_plus` |
+| `Ising2D.VPlus` | `V^{(+)} := (V_1^{(+)})^{1/2} V_2 (V_1^{(+)})^{1/2}`（`V_2` を `V2H2Form M s2 K2star` で書いた一般形） | `def_V_plus` |
 | `Ising2D.VPlusOfTransfer_eq_VPlus` | 人手の `V_2`（`def_transfer_matrix`）で作った `V^{(+)}`（章 010 の `VPlusOfTransfer`）は `VPlus M (sinh 2K_2) K_1 K_2^*` に等しい（`V2_exponential_representation` による） | `def_V_plus` |
-| `Ising2D.V2_prefactor_pos` / `V2_mul_V2Inv` / `V2Inv_mul_V2` / `V2Units` / `V2Units_inv_val` / `V2Units_eq_V2H2FormUnits` / `isUnit_V2` | 人手の `V_2` の単元と可逆性（`a > 0`、人手の二つの鎖 `V_2h = I`・`hV_2 = I`、逆元 `(a^{-1})_ℂ exp(-Y)`） | `V2_invertible` |
+| `Ising2D.V2_prefactor_pos` / `V2_mul_V2Inv` / `V2Inv_mul_V2` / `V2Units` / `V2Units_inv_val` / `isUnit_V2` | 人手の `V_2` の単元と可逆性（`a > 0`、人手の二つの鎖 `V_2h = I`・`hV_2 = I`、逆元 `(a^{-1})_ℂ exp(-Y)`） | `V2_invertible` |
 | `Ising2D.isUnit_V1plusHalf` | `(V_1^{(+)})^{1/2}` の可逆性 | `V1_plus_half_invertible` |
 | `Ising2D.isUnit_VPlus` | `V^{(+)}` の可逆性 | `V_plus_factors_invertible` |
 | `Ising2D.V1_plus_square_root_property`（章 010） | `((V_1^{(+)})^{1/2})^2 = V_1^{(+)}` | `V1_plus_square_root_property` |
-| `Ising2D.TVPlus` | `T_{(V^{(+)})}`（写像 `TensorPow M → TensorPow M`） | `def_T_V_plus` |
-| `Ising2D.TV_V1plusHalfUnits_V2Units` | 人手の `V_2` で作った `T_{(V^{(+)})}` は `TVPlus` の `s_2 = sinh 2K_2`, `K_2^*` での値 | `def_T_V_plus` |
+| `Ising2D.TVPlus` | `T_{(V^{(+)})} := T_{(V_1^{(+)})^{1/2}} ∘ T_{V_2} ∘ T_{(V_1^{(+)})^{1/2}}`（人手の `V_2` の単元 `V2Units` で。写像 `TensorPow M → TensorPow M`） | `def_T_V_plus` |
 | `Ising2D.TVPlus_eq_TConj` | `T_{(V^{(+)})} = T_{V^{(+)}}` | `T_V_plus_is_conjugation` |
 | `Ising2D.checkPhase_mul_neg_chain`（`ClaimNestedCommutator.lean`） | `e^{-iθ~_μ} e^{iθ~_μ} = 1`（帰納段階で使う唯一の位相の性質。準備（位相の積）の 4 行と 1 対 1 の `calc`。`M_col ≠ 0` を取らない `checkPhase_mul_neg` は `ClaimNestedCommutatorFromNecSuf.lean` の導出が使う） | `nesting_of_commutator_of_H_and_check_Z` の proof |
 | `Ising2D.comm_smul_smul` | `[αX, βW] = αβ[X, W]`（帰納段階の行が引く `commutator_of_scalar_multiples` の `Mat(2^M, ℂ)` の具体版 `Ising2D.commutator_of_scalar_multiples_tensorPow` を、括弧 `⁅·,·⁆` で書いたもの） | `nesting_of_commutator_of_H_and_check_Z` の proof |
@@ -90,11 +89,12 @@
 
 ### `V_2` の一般形について
 
-本章の `VPlus M s2 K1 K2star` / `VPlusUnits` / `TVPlus` とその上の定理（章 015〜018 も同じ）は、`V_2` を
+本章の `VPlus M s2 K1 K2star` とその上の定理（章 015〜018 も同じ）は、`V_2` を
 `V2_exponential_representation` の右辺の式 `V2H2Form M s2 K2star`（`s2`, `K2star` を独立な引数とする一般化）
 で書いたまま残してある。人手の `V_2` は `def_transfer_matrix` の成分定義 `Ising2D.V2` であり、両者は
 `s2 = sinh 2K_2`, `K2star = K_2^*`（`K_2 > 0`）のとき一致する（`V2_exponential_representation`）。
-人手が `V_2` そのものについて述べる `V2_invertible`, `def_V_plus`, `def_T_V_plus`, `T_actions_on_check_Z_Y` の
+`T_{(V^{(+)})}`（`TVPlus`）は人手の `V_2` の単元 `V2Units` で定義する。
+人手が `V_2` そのものについて述べる `V2_invertible`, `def_V_plus`, `T_actions_on_check_Z_Y` の
 第 3・第 4 式, `linearity_of_T_V2` には、人手の `V_2` についての Lean の主張（上表）を別に立てた。
 一般形の定理をすべて人手の `V_2` の言葉に書き直すことはしていない。
 
@@ -110,7 +110,7 @@
 
 | 人手証明のラベル（章 014） | 具体版 | 必要十分版 |
 | --- | --- | --- |
-| `def_H1_plus` / `def_V1_plus_square_root` / `V1_plus_square_root_property` / `def_V_plus` / `V_plus_factors_invertible` / `def_T_V_plus` / `T_V_plus_is_conjugation` | `Ising2D.H1plus` / `V1plusHalf` / `V1_plus_square_root_property` / `VPlus` / `TVPlus` / `TVPlus_eq_TConj` / `VPlusOfTransfer_eq_VPlus` / `TV_V1plusHalfUnits_V2Units` / `isUnit_V2` | `def_T_V_plus` の `T_g`・`T_{(V)}` の定義の側だけ `NecSuf.TConj'` / `TV'`（`TVActionSandwich.lean`。任意の ℂ 上の半環の上の ℂ 線型写像。具体版 `Ising2D.TConj` / `TV`（`DefinitionTgAndTV.lean`）との一致は導出 `DefinitionTgAndTVFromNecSuf.lean`）。ほかのラベルには必要十分版を置かない |
+| `def_H1_plus` / `def_V1_plus_square_root` / `V1_plus_square_root_property` / `def_V_plus` / `V_plus_factors_invertible` / `def_T_V_plus` / `T_V_plus_is_conjugation` | `Ising2D.H1plus` / `V1plusHalf` / `V1_plus_square_root_property` / `VPlus` / `TVPlus` / `TVPlus_eq_TConj` / `VPlusOfTransfer_eq_VPlus` / `isUnit_V2` | `def_T_V_plus` の `T_g`・`T_{(V)}` の定義の側だけ `NecSuf.TConj'` / `TV'`（`TVActionSandwich.lean`。任意の ℂ 上の半環の上の ℂ 線型写像。具体版 `Ising2D.TConj` / `TV`（`DefinitionTgAndTV.lean`）との一致は導出 `DefinitionTgAndTVFromNecSuf.lean`）。ほかのラベルには必要十分版を置かない |
 | `nesting_of_commutator_of_H_and_check_Z` | `Ising2D.nesting_H1Plus_checkZ_even` ほか 8 本（人手の帰納法どおり） | `NecSuf.nested_z_even` / `nested_z_odd` / `nested_y_even` / `nested_y_odd`（同じ帰納段階 1・2。スカラーは可換環、台は引き算と積があればよい。導出は `Ising2D.nesting_*_of_necSuf`） |
 | `cosh_sinh_coefficient_conversion_for_check` | `Ising2D.conversion_H1Plus_checkZ_even` ほか 8 本（人手の準備（生成子のスカラー倍）・補題 2 と代入の鎖どおり） | 生成子のスカラー倍は `NecSuf.iterComm_smul_left`（台は引き算と積があればよく、スカラーは任意のモノイド）。8 本は生成子のスカラー倍と `NecSuf.nested_*` の特殊化から具体版と同じ手順で得る（導出は `Ising2D.adPow_smul_left_of_necSuf`・`conversion_*_of_necSuf`） |
 | `extract_taylor_coefficient_of_check_Z_Y` | `Ising2D.extract_taylor_H1Plus_checkZ` ほか 4 本（各項の鎖と `exponential_series_of_even_odd_power_terms` の適用が人手どおり） | 置かない（このファイル固有の段は ℂ の積の並べ替えと実数の積の像だけで、部品の係数変換とノルムの評価はそれぞれ既存の必要十分版を持つ） |

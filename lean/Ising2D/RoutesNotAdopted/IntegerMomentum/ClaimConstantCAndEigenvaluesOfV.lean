@@ -27,6 +27,7 @@ import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimEigenvaluesAndTraceOfVprime
 import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimVIsPositiveDefinite
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimSignFlipConjugation
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceSimilarityInvariant
+import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionV2H2FormUnits
 
 namespace Ising2D
 
