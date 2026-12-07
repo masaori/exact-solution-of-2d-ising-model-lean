@@ -23,9 +23,16 @@
 係数は `r_μ = |γ_2(θ̃_μ)|`（非負実数）で、`checkR_sq`（`(r:ℂ)^2 = -(γ_2(θ̃_μ)γ_2(-θ̃_μ))`）と
 `checkR_conj`（`r_{M+1-μ} = r_μ`）は無条件に成り立つので、平方根の分枝についての仮定は現れない。
 
-## 残っている仮定
+## 仮定として受け取るもの（人手の前置きが `def_check_fermi` から引くもの）
 
-`hga : gamma2 K (thetaTilde M μ) ≠ 0` — `gamma_2_theta_tilde_nonzero`。
+人手の前置きは「`r_λ > 0` は `def_check_fermi` の前置き」「`def_check_fermi` の後段により `t ≠ 0_ℂ`、`d_λ ≠ 0_ℂ`」と書く。
+本ファイルはこの二つを仮定で受け取る。
+* `hr : 0 < checkR K M μ`（`r_μ > 0`）。準備 5 の「`r ≠ 0_ℝ` より `ρ ≠ 0_ℂ`」に使う。
+* `ht : (2 : ℂ) * sqrtM M ≠ 0`（`t = 2_ℂ σ ≠ 0_ℂ`）。準備 5 の「`t ≠ 0_ℂ`」に使う。
+`d_λ ≠ 0_ℂ` は人手では商 `u^∓_λ = (∓ρ_λ) d_λ^{-1}` が定まるために要るが、Lean の割り算は分母 `0` でも値を返すので、
+仮定として受け取らない（準備 5 の `d_μ d_ν ≠ 0_ℂ` は人手と同じく `ρ ≠ 0_ℂ` と `t ≠ 0_ℂ` から出る）。
+無条件の形（`checkPsi_car'`、`ClaimCheckFermiActionsUnconditional.lean`）は、`def_check_fermi` の具体版
+`checkFermi_r_pos`・`checkFermi_u_d_ne_zero`（`ClaimCommutationVPlusCheckPsi.lean`）でこの二つを埋める。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckFermi
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimAnticommutatorCheckZY
@@ -50,24 +57,26 @@ theorem checkQ_mul_checkQ (hM : M ≠ 0) : checkQ M * checkQ M = 1 / (4 * (M : �
 /-- **人手証明の準備 5 の係数**: `u^-_μ u^-_{M+1-μ} = -1/(4M)`。
 
 `b_{M+1-μ} = a_μ`（`gamma2_neg_thetaTilde_conj`）、`r_{M+1-μ} = r_μ`（`checkR_conj`）、
-`a_μ b_μ = -r_μ^2`（`checkR_sq`）の 3 つだけを使う。 -/
+`a_μ b_μ = -r_μ^2`（`checkR_sq`）の 3 つと、前置きの `r_μ > 0`（仮定 `hr`）・`t ≠ 0_ℂ`（仮定 `ht`）を使う。
+人手の「`r ≠ 0_ℝ` より `ρ = (r, 0_ℝ) ≠ 0_ℂ`」が `hρ`、「`t ≠ 0_ℂ`」から `σ ≠ 0_ℂ` を取り出すのが `hs` である。
+`a_μ, b_μ ≠ 0_ℂ`（`hga`・`hgb`）は、人手の `d_μ d_ν = -((tt)(ρρ)) ≠ 0_ℂ` の `b_μ b_ν = -(ρρ)` と同じく、`a_μ b_μ = -(ρ_μ)^2 ≠ 0_ℂ` から出す。 -/
 theorem checkP_mul_checkP_conj (K : IsingConst) (hM : M ≠ 0) {μ : ℤ}
-    (hga : gamma2 K (thetaTilde M μ) ≠ 0) :
+    (hr : 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0) :
     checkP K M μ * checkP K M ((M : ℤ) + 1 - μ) = -(1 / (4 * (M : ℂ))) := by
   have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM
-  have hs : sqrtM M ≠ 0 := sqrtM_ne_zero hM
+  have hs : sqrtM M ≠ 0 := right_ne_zero_of_mul ht          -- 前置きの `t = 2_ℂ σ ≠ 0_ℂ` から `σ ≠ 0_ℂ`
   have hs2 : sqrtM M ^ 2 = (M : ℂ) := sqrtM_sq M
-  have hr : ((checkR K M μ : ℝ) : ℂ) ≠ 0 := checkR_ne_zero K M hga
+  have hρ : ((checkR K M μ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hr.ne'
+                                                            -- 準備 5: `r ≠ 0_ℝ` より `ρ ≠ 0_ℂ`（`inclusion_rr_to_cc`）
   have hr2 : ((checkR K M μ : ℝ) : ℂ) ^ 2
       = -(gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ)) := checkR_sq K M μ
   have hab : gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ)
       = -(((checkR K M μ : ℝ) : ℂ) ^ 2) := by rw [hr2, neg_neg]
-  have hgb : gamma2 K (-thetaTilde M μ) ≠ 0 := by
-    intro hz
-    have hprod : gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ) ≠ 0 := by
-      rw [hab]
-      exact neg_ne_zero.mpr (pow_ne_zero 2 hr)
-    exact hprod (by rw [hz, mul_zero])
+  have hprod : gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ) ≠ 0 := by
+    rw [hab]
+    exact neg_ne_zero.mpr (pow_ne_zero 2 hρ)        -- `a_μ b_μ = -(ρρ)` と `ρ ≠ 0_ℂ`（準備 4 (vii)(viii)）
+  have hga : gamma2 K (thetaTilde M μ) ≠ 0 := left_ne_zero_of_mul hprod
+  have hgb : gamma2 K (-thetaTilde M μ) ≠ 0 := right_ne_zero_of_mul hprod
   rw [checkP, checkP, gamma2_neg_thetaTilde_conj K hM μ, checkR_conj K hM μ]
   rw [div_mul_div_comm]
   rw [show (-((checkR K M μ : ℝ) : ℂ)) * (-((checkR K M μ : ℝ) : ℂ))
@@ -123,10 +132,11 @@ theorem acomm_checkZY_lincomb (hM : M ≠ 0) {μ ν : ℤ}
 
 /-! ## CAR（原文 `anticommutator_of_check_psi`） -/
 
-/-- **原文 `anticommutator_of_check_psi` の 3 式**。 -/
+/-- **原文 `anticommutator_of_check_psi` の 3 式**。
+仮定 `hr`（`r_μ > 0`）と `ht`（`t ≠ 0_ℂ`）は、人手の前置きが `def_check_fermi` の前置きと後段から引くものである。 -/
 theorem checkPsi_car (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
     (hμ : CheckIndex M μ) (hν : CheckIndex M ν)
-    (hga : gamma2 K (thetaTilde M μ) ≠ 0) :
+    (hr : 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0) :
     acomm (checkPsiDag K M μ) (checkPsiDag K M ν) = 0
       ∧ acomm (checkPsiDag K M μ) (checkPsi K M ν)
           = (if ν = (M : ℤ) + 1 - μ then (1 : ℂ) else 0) • (1 : TensorPow M)
@@ -136,7 +146,7 @@ theorem checkPsi_car (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
   have hdd : (checkP K M μ * checkP K M ν + checkQ M * checkQ M) * (2 * (M : ℂ) * δ) = 0 := by
     by_cases h : ν = (M : ℤ) + 1 - μ
     · subst h
-      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hga, checkQ_mul_checkQ hM]
+      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hr ht, checkQ_mul_checkQ hM]
       ring
     · rw [hδ, if_neg h]; ring
   -- 準備 3 と準備 5: `(u^-_μ u^+_ν + h h) ω = δ`
@@ -145,7 +155,7 @@ theorem checkPsi_car (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
     by_cases h : ν = (M : ℤ) + 1 - μ
     · subst h
       have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM
-      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hga, checkQ_mul_checkQ hM]
+      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hr ht, checkQ_mul_checkQ hM]
       field_simp
       norm_num
     · rw [hδ, if_neg h]; ring
@@ -184,23 +194,23 @@ theorem checkPsi_car (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
 /-- **原文第 1 式**: `[ψ̌_μ^†, ψ̌_ν^†]₊ = 0`。 -/
 theorem acomm_checkPsiDag_checkPsiDag (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
     (hμ : CheckIndex M μ) (hν : CheckIndex M ν)
-    (hga : gamma2 K (thetaTilde M μ) ≠ 0) :
+    (hr : 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0) :
     acomm (checkPsiDag K M μ) (checkPsiDag K M ν) = 0 :=
-  (checkPsi_car K hM hμ hν hga).1
+  (checkPsi_car K hM hμ hν hr ht).1
 
 /-- **原文第 2 式**: `[ψ̌_μ^†, ψ̌_ν]₊ = δ_{ν, M+1-μ} I`。 -/
 theorem acomm_checkPsiDag_checkPsi (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
     (hμ : CheckIndex M μ) (hν : CheckIndex M ν)
-    (hga : gamma2 K (thetaTilde M μ) ≠ 0) :
+    (hr : 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0) :
     acomm (checkPsiDag K M μ) (checkPsi K M ν)
       = (if ν = (M : ℤ) + 1 - μ then (1 : ℂ) else 0) • (1 : TensorPow M) :=
-  (checkPsi_car K hM hμ hν hga).2.1
+  (checkPsi_car K hM hμ hν hr ht).2.1
 
 /-- **原文第 3 式**: `[ψ̌_μ, ψ̌_ν]₊ = 0`。 -/
 theorem acomm_checkPsi_checkPsi (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
     (hμ : CheckIndex M μ) (hν : CheckIndex M ν)
-    (hga : gamma2 K (thetaTilde M μ) ≠ 0) :
+    (hr : 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0) :
     acomm (checkPsi K M μ) (checkPsi K M ν) = 0 :=
-  (checkPsi_car K hM hμ hν hga).2.2
+  (checkPsi_car K hM hμ hν hr ht).2.2
 
 end Ising2D

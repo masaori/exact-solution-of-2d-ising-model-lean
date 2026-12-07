@@ -22,10 +22,10 @@ theorem checkPsi_eq_neg_checkP_of_necSuf (K : IsingConst) (M : ℕ) (μ : ℤ) :
 
 variable {M : ℕ}
 
-/-- `checkPsi_car` の 3 式を、必要十分版 `NecSuf.car_of_coeffs` の特殊化として得る。 -/
+/-- `checkPsi_car` の 3 式を、必要十分版 `NecSuf.car_of_coeffs` の特殊化として得る（仮定 `hr`・`ht` は `checkPsi_car` と同じ）。 -/
 theorem checkPsi_car_of_necSuf (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
     (hμ : CheckIndex M μ) (hν : CheckIndex M ν)
-    (hga : gamma2 K (thetaTilde M μ) ≠ 0) :
+    (hr : 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0) :
     acomm (checkPsiDag K M μ) (checkPsiDag K M ν) = 0
       ∧ acomm (checkPsiDag K M μ) (checkPsi K M ν)
           = (if ν = (M : ℤ) + 1 - μ then (1 : ℂ) else 0) • (1 : TensorPow M)
@@ -34,14 +34,14 @@ theorem checkPsi_car_of_necSuf (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
   have hzero : (checkP K M μ * checkP K M ν + checkQ M * checkQ M) * (2 * (M : ℂ) * δ) = 0 := by
     by_cases h : ν = (M : ℤ) + 1 - μ
     · subst h
-      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hga, checkQ_mul_checkQ hM]
+      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hr ht, checkQ_mul_checkQ hM]
       ring
     · rw [hδ, if_neg h]; ring
   have hone : (-(checkP K M μ * checkP K M ν) + checkQ M * checkQ M) * (2 * (M : ℂ) * δ) = δ := by
     by_cases h : ν = (M : ℤ) + 1 - μ
     · subst h
       have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM
-      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hga, checkQ_mul_checkQ hM]
+      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hr ht, checkQ_mul_checkQ hM]
       field_simp
       norm_num
     · rw [hδ, if_neg h]; ring

@@ -12,7 +12,7 @@
 本章（016）の形式化を進めている間に、並行セッションの 015 章
 （`Ising2D/Part015/`）が `origin/main` に入った。そこで用意された
 
-* `Ising2D.gamma2_thetaTilde_ne_zero_checkIndex`（`γ_2(θ̃_μ) ≠ 0`、無条件）
+* `Ising2D.gamma2_thetaTilde_ne_zero`（`γ_2(θ̃_μ) ≠ 0`、無条件）
 * `Ising2D.gammaTilde` と `Ising2D.lambdaPlusR_eq_exp` / `lambdaMinusR_eq_exp`
   （`λ_{±,μ} = e^{±γ(θ̃_μ)}`）
 * `Ising2D.checkPmat`（原文の `P̌_μ`）

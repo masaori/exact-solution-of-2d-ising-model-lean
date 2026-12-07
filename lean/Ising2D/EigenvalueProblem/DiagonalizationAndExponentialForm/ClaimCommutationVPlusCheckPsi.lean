@@ -131,6 +131,22 @@ theorem checkPsi_row_eq_rowMul_checkPmat (K : IsingConst) (M : ℕ) (μ : ℤ) :
   rw [checkPsiDag_eq_checkPmat_col, checkPsi_eq_checkPmat_col]
   rfl
 
+/-! ## `def_check_fermi` の前置き（`r > 0`）と後段（分母 `u, d ∈ ℂ^×`） -/
+
+/-- **`def_check_fermi` の前置き**: `r := |γ_2(θ̃_μ)| > 0`。
+人手は `relation_of_gamma_2_theta_tilde` (4) の `|γ_2(θ̃_μ)| > 0` を引く。その具体版が `absGamma2_thetaTilde_pos` である。
+Lean の `r`（`checkR`）と `|γ_2(θ̃_μ)|`（`absGamma2`）は同じ式 `√(normSq γ_2(θ̃_μ))` なので、そのまま当てる。 -/
+theorem checkFermi_r_pos (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) : 0 < checkR P.const M μ :=
+  absGamma2_thetaTilde_pos P hM μ           -- `relation_of_gamma_2_theta_tilde` (4)
+
+/-- **`def_check_fermi` の後段**: 係数の分母 `u := 2_ℂ s`（`s := (√M_col)_ℂ`）と `d := u b`（`b := γ_2(-θ̃_μ)`）は
+`ℂ^×` に属する（`0_ℂ` でない）。人手は `diagonalization_check_P_D` の証明の Step 1 の `u, d ∈ ℂ^×` を引く。
+その具体版が `checkU_ne_zero`・`checkD_ne_zero`（`ClaimEigenATildeDiag.lean`）である。 -/
+theorem checkFermi_u_d_ne_zero (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
+    (2 : ℂ) * sqrtM M ≠ 0 ∧ 2 * sqrtM M * gamma2 P.const (-thetaTilde M μ) ≠ 0 :=
+  ⟨checkU_ne_zero hM,                       -- `diagonalization_check_P_D` Step 1 の `u ∈ ℂ^×`
+    checkD_ne_zero P hM μ⟩                  -- `diagonalization_check_P_D` Step 1 の `d ∈ ℂ^×`
+
 /-! ## 人手 proof の本体の鎖 -/
 
 /-- **人手 proof の本体の鎖**: `(T(ψ̌_μ^†), T(ψ̌_μ)) = (λ_{+,μ} ψ̌_μ^†, λ_{-,μ} ψ̌_μ)`。

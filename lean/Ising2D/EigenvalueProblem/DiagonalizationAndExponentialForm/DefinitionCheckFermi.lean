@@ -26,9 +26,8 @@
 * 人手の「定義が意味をもつ」段落は、係数の分母 `u := 2_ℂ s`・`d := u b` が `ℂ^×` に属することを
   `diagonalization_check_P_D` Step 1 から引く（Lean では `checkU_ne_zero`・`checkD_ne_zero`、`ClaimEigenATildeDiag.lean`。
   Lean の割り算は分母 `0` でも値を返すので、定義そのものに仮定は要らない）。`r > 0`（人手は `relation_of_gamma_2_theta_tilde` (4)。Lean は `absGamma2_pos_of_ne_zero`）を
-  使う定理は、`γ_2(θ̃_μ) ≠ 0`（`gamma_2_theta_tilde_nonzero`）を仮定
-  `hga : gamma2 K (thetaTilde M μ) ≠ 0` として受け取る（`checkR_pos`・`checkR_ne_zero`）。
-  `gamma_2_theta_tilde_nonzero` の無条件版 `gamma2_thetaTilde_ne_zero` で `hga` を落とした版は `ClaimCheckFermiResultsUnconditional.lean` に置く。
+  使う反交換関係の具体版は、`r > 0` と `t ≠ 0` を仮定に取り、人手どおり `def_check_fermi` の前置き・後段の具体版
+  `checkFermi_r_pos`・`checkFermi_u_d_ne_zero`（`ClaimCommutationVPlusCheckPsi.lean`）から受け取る。
   （`γ_2(-θ̃_μ) ≠ 0` は反交換関係の証明で `(r_μ)_ℂ ≠ 0` と `checkR_sq` から示すので、別に仮定しない。）
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
@@ -195,17 +194,6 @@ theorem checkR_sq (K : IsingConst) (M : ℕ) (μ : ℤ) :
   change ((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ) ^ 2
     = ((absGamma2 K (thetaTilde M μ) ^ 2 : ℝ) : ℂ)
   exact (Complex.ofReal_pow _ 2).symm
-
-/-- 人手 `def_check_fermi` の `r > 0`（人手は `relation_of_gamma_2_theta_tilde` (4) の `|γ_2(θ̃_μ)| > 0`）。
-`r` は `|γ_2(θ̃_μ)|` と定義から一致する（`checkR` と `absGamma2` は同じ `√(normSq ·)`）ので、
-(4) の `|γ_2(θ)| > 0` の具体版 `absGamma2_pos_of_ne_zero`（`ClaimRelationGamma2Tilde.lean`）をそのまま引く。 -/
-theorem checkR_pos (K : IsingConst) (M : ℕ) {μ : ℤ}
-    (hga : gamma2 K (thetaTilde M μ) ≠ 0) : 0 < checkR K M μ :=
-  absGamma2_pos_of_ne_zero K (thetaTilde M μ) hga
-
-theorem checkR_ne_zero (K : IsingConst) (M : ℕ) {μ : ℤ}
-    (hga : gamma2 K (thetaTilde M μ) ≠ 0) : ((checkR K M μ : ℝ) : ℂ) ≠ 0 := by
-  simpa using (checkR_pos K M hga).ne'
 
 /-- 人手 `abs_basic_properties` (1) の `|(x, y)| = √(x^2 + y^2)` を、`checkR` の表し方 `√(normSq ·)` で読んだもの。
 二乗は `def_power_of_real_number` の冪（mathlib の `^ 2`）である。mathlib の `Complex.normSq ⟨x, y⟩` は積 `x x + y y` なので、

@@ -83,7 +83,7 @@
 | Lean の名前 | 内容 | 対応する人手証明のラベル |
 | --- | --- | --- |
 | `Ising2D.gammaTilde_conj` / `gammaTildeC_conj` | `γ(θ̃_{M+1-μ}) = γ(θ̃_μ)` | 同 (3) の `γ` 版 |
-| `Ising2D.gamma2_thetaTilde_ne_zero_checkIndex` | 仮定 `hga` が無条件に成り立つこと | 015 章 `gamma_2_theta_tilde_nonzero` |
+| `Ising2D.gamma2_thetaTilde_ne_zero` | 仮定 `hga` が無条件に成り立つこと | 015 章 `gamma_2_theta_tilde_nonzero` |
 | `Ising2D.lambdaPlusR_eq_exp_gammaTildeC` / `lambdaMinusR_eq_exp_gammaTildeC` | 仮定 `hlamPlus` / `hlamMinus`（`λ_{±,μ} = e^{±γ(θ̃_μ)}`）が（双対関係の下で）無条件に成り立つこと | 015 章 `lambda_eq_exp_gamma_theta_tilde` |
 | `Ising2D.checkPsi_car'` | CAR 3 式（015 章由来の仮定なし） | `anticommutator_of_check_psi` |
 | `Ising2D.TCheckVprime_checkPsi_pair` | `T_{(V̌')}(ψ̌^†) = e^{+γ}ψ̌^†`, `T_{(V̌')}(ψ̌) = e^{-γ}ψ̌`（同上） | `action_of_T_check_Vprime_on_check_psi` |
@@ -170,7 +170,8 @@
 
 | 当初の仮定 | 出所 | 解消した定理 |
 | --- | --- | --- |
-| `hga : ∀ μ ∈ 𝓜̌, γ_2(θ̃_μ) ≠ 0`（`checkPsi_car`・`TCheckVprime_checkPsiDag`・`TCheckVprime_checkPsi` が取る） | 015 章 `gamma_2_theta_tilde_nonzero` | `gamma2_thetaTilde_ne_zero_of_checkIndex` |
+| `hga : ∀ μ ∈ 𝓜̌, γ_2(θ̃_μ) ≠ 0`（`TCheckVprime_checkPsiDag`・`TCheckVprime_checkPsi` が取る） | 015 章 `gamma_2_theta_tilde_nonzero` | `gamma2_thetaTilde_ne_zero` |
+| `hr : r_μ > 0`・`ht : t = 2_ℂ σ ≠ 0_ℂ`（`checkPsi_car` が取る。人手の前置きが `def_check_fermi` から引くもの） | `def_check_fermi` の前置き・後段 | `checkFermi_r_pos` / `checkFermi_u_d_ne_zero` |
 | `hlamPlus` / `hlamMinus : λ_{±,μ} = e^{±γ(θ̃_μ)}` | 015 章 `lambda_eq_exp_gamma_theta_tilde` | `lambdaPlusR_eq_exp_gammaTildeC` / `lambdaMinusR_eq_exp_gammaTildeC` |
 | `g : ℤ → ℂ`（重み `γ(θ̃_μ)`）と `hgconj : γ(θ̃_{M+1-μ}) = γ(θ̃_μ)` | `def_gamma_theta` の `θ = θ̃_μ` での値 | `gammaTildeC` / `gammaTildeC_conj` |
 | `hT : ∀ j, ActsBy T_{V^{(+)}} (Ž_μ) (Y̌_μ) (A(θ̃_μ))` | 014 章 `T_V_plus_check_Z_Y` | `TVPlus_actsBy_checkZY` |

@@ -28,7 +28,6 @@
 | `Ising2D.cos_thetaTilde_eq_neg_one_of_sin_eq_zero_of_necSuf`（`ClaimGamma2TildeNonzeroFromNecSuf.lean`） | `cos_thetaTilde_eq_neg_one_of_sin_eq_zero` を必要十分版 `NecSuf.cos_eq_neg_one_of_sin_eq_zero_of_odd` の `N := M`, `m := 2μ-1` の特殊化として導出した版 | `gamma_2_theta_tilde_nonzero` Step 2+3 |
 | **`Ising2D.gamma2_thetaTilde_ne_zero`** | **`γ_2(θ~_μ) ≠ 0`（無条件・全 `μ ∈ ℤ`）** | **`gamma_2_theta_tilde_nonzero`** |
 | `Ising2D.gamma2_neg_thetaTilde_ne_zero` | `γ_2(-θ~_μ) ≠ 0` | 同上（statement 末尾） |
-| `Ising2D.gamma2_thetaTilde_ne_zero_checkIndex` | 同上の `μ ∈ 𝓜̌` 版（人手証明と 1 対 1） | 同上 |
 | `Ising2D.absGamma2`（`ClaimRelationGamma2Tilde.lean`） | `|γ_2(θ)| := √(normSq γ_2(θ))` | `relation_of_gamma_2_theta_tilde` |
 | `Ising2D.gamma2_neg_thetaTilde_eq` | (1) `γ_2(-θ~) = -conj γ_2(θ~)` | 同 (1) |
 | `Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq` | (2) `γ_2(θ~)γ_2(-θ~) = (-|γ_2|^2)_ℂ`（右辺は実数 `-|γ_2|^2` の像） | 同 (2) |

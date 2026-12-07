@@ -31,14 +31,14 @@ variable {M : ℕ} (K : IsingConst) (g : ℤ → ℂ)
 /-- 第 2 式の左右を入れ替えた形（反交換子の対称性）。`NecSuf.lie_carHam_cre` の仮定へ渡す。 -/
 theorem acomm_checkPsi_checkPsiDag_of_necSuf (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
     (hμ : CheckIndex M μ) (hν : CheckIndex M ν)
-    (hga : gamma2 K (thetaTilde M μ) ≠ 0) :
+    (hr : 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0) :
     acomm (checkPsi K M ν) (checkPsiDag K M μ)
       = (if ν = (M : ℤ) + 1 - μ then (1 : ℂ) else 0) • (1 : TensorPow M) := by
-  rw [acomm_comm]; exact acomm_checkPsiDag_checkPsi K hM hμ hν hga
+  rw [acomm_comm]; exact acomm_checkPsiDag_checkPsi K hM hμ hν hr ht
 
 /-- 必要十分版 `NecSuf.lie_carHam_cre` の特殊化としての `[X̌, ψ̌_μ^†] = γ(θ̃_μ) ψ̌_μ^†`（`μ = finIndexToZZ M j₀ ∈ 𝓜̌`）。 -/
 theorem lie_checkX_checkPsiDag_of_necSuf (hM : M ≠ 0)
-    (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0) (j₀ : Fin M) :
+    (hr : ∀ μ : ℤ, CheckIndex M μ → 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0) (j₀ : Fin M) :
     checkX K M g * checkPsiDag K M (finIndexToZZ M j₀)
         - checkPsiDag K M (finIndexToZZ M j₀) * checkX K M g
       = g (finIndexToZZ M j₀) • checkPsiDag K M (finIndexToZZ M j₀) := by
@@ -46,20 +46,20 @@ theorem lie_checkX_checkPsiDag_of_necSuf (hM : M ≠ 0)
   refine NecSuf.lie_carHam_cre (S := ℂ) _ _ _ _ _ j₀ ?_ ?_
   · intro ν
     have h := acomm_checkPsi_checkPsiDag_of_necSuf K hM (checkIndex_checkIdx M j₀)
-      (checkIndex_checkIdx M (Fin.rev ν)) (hga _ (checkIndex_checkIdx M j₀))
+      (checkIndex_checkIdx M (Fin.rev ν)) (hr _ (checkIndex_checkIdx M j₀)) ht
     have hiff : (finIndexToZZ M (Fin.rev ν) = (M : ℤ) + 1 - finIndexToZZ M j₀) ↔ (ν = j₀) := by
       rw [checkIdx_eq_rev_iff]
       exact ⟨fun hh => Fin.rev_injective hh, fun hh => by rw [hh]⟩
     exact h.trans (by rw [if_congr hiff rfl rfl])
   · intro ν
     exact acomm_checkPsiDag_checkPsiDag K hM (checkIndex_checkIdx M ν)
-      (checkIndex_checkIdx M j₀) (hga _ (checkIndex_checkIdx M ν))
+      (checkIndex_checkIdx M j₀) (hr _ (checkIndex_checkIdx M ν)) ht
 
 /-- 必要十分版 `NecSuf.lie_carHam_ann` の特殊化としての `[X̌, ψ̌_μ] = -γ(θ̃_μ) ψ̌_μ`（`μ = finIndexToZZ M j₀ ∈ 𝓜̌`）。
 
 `γ(θ̃_{M+1-μ}) = γ(θ̃_μ)`（人手証明の `periodicity_of_check_fermi` (3)）を仮定 `hgconj` として使う。 -/
 theorem lie_checkX_checkPsi_of_necSuf (hM : M ≠ 0)
-    (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0)
+    (hr : ∀ μ : ℤ, CheckIndex M μ → 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0)
     (hgconj : ∀ μ : ℤ, CheckIndex M μ → g ((M : ℤ) + 1 - μ) = g μ) (j₀ : Fin M) :
     checkX K M g * checkPsi K M (finIndexToZZ M j₀)
         - checkPsi K M (finIndexToZZ M j₀) * checkX K M g
@@ -70,10 +70,10 @@ theorem lie_checkX_checkPsi_of_necSuf (hM : M ≠ 0)
     exact hgconj _ (checkIndex_checkIdx M j₀)
   · intro ν
     exact acomm_checkPsi_checkPsi K hM (checkIndex_checkIdx M (Fin.rev ν))
-      (checkIndex_checkIdx M j₀) (hga _ (checkIndex_checkIdx M (Fin.rev ν)))
+      (checkIndex_checkIdx M j₀) (hr _ (checkIndex_checkIdx M (Fin.rev ν))) ht
   · intro ν
     have h := acomm_checkPsiDag_checkPsi K hM (checkIndex_checkIdx M ν)
-      (checkIndex_checkIdx M j₀) (hga _ (checkIndex_checkIdx M ν))
+      (checkIndex_checkIdx M j₀) (hr _ (checkIndex_checkIdx M ν)) ht
     have hiff : (finIndexToZZ M j₀ = (M : ℤ) + 1 - finIndexToZZ M ν) ↔ (ν = Fin.rev j₀) := by
       rw [checkIdx_eq_rev_iff]
       constructor

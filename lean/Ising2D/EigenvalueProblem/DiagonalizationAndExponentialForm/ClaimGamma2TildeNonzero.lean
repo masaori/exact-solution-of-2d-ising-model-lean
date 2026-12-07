@@ -33,8 +33,7 @@
   `EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimGamma1LowerBound.lean`）を使う。人手証明が Step 0 で
   `K_2^* = -½log(tanh K_2) > 0` を導いている部分に対応する。
 * **人手証明は `μ ∈ 𝓜̌ = {1,…,M}` に限って述べているが、Lean の証明は `μ ∈ ℤ` 全体で通る**
-  （`μ` の範囲はどこにも効かない）。人手証明と 1 対 1 に対応する `𝓜̌` 版も別に立てる
-  （`gamma2_thetaTilde_ne_zero_checkIndex`）。
+  （`μ` の範囲はどこにも効かない）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGamma1Gamma2OfThetaTilde
@@ -303,11 +302,5 @@ theorem gamma2_neg_thetaTilde_ne_zero {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
       _ = 0 := by simpa only [Complex.ofReal_zero] using
           (complex_conjugate_of_real_inclusion (0 : ℝ))
   exact gamma2_thetaTilde_ne_zero P hM μ hchain
-
-/-- 人手証明と 1 対 1 に対応する形（`μ ∈ 𝓜̌`）。
-**`μ` の範囲は証明に効いていない**ことが上の一般形から分かる。 -/
-theorem gamma2_thetaTilde_ne_zero_checkIndex {M : ℕ} (hM : M ≠ 0) {μ : ℤ}
-    (_hμ : CheckIndex M μ) : gamma2 P.const (thetaTilde M μ) ≠ 0 :=
-  gamma2_thetaTilde_ne_zero P hM μ
 
 end Ising2D

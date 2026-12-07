@@ -1816,7 +1816,6 @@ targets=(
   Ising2D.gamma2_step1_zero
   Ising2D.cos_thetaTilde_eq_neg_one_of_sin_eq_zero
   Ising2D.gamma2_neg_thetaTilde_ne_zero
-  Ising2D.gamma2_thetaTilde_ne_zero_checkIndex
   Ising2D.gamma2_neg_thetaTilde_eq
   Ising2D.relation_of_gamma_2_theta_tilde
   Ising2D.arg_gamma2_mul_gamma2_neg

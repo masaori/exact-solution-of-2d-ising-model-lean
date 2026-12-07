@@ -5984,7 +5984,7 @@ g
     origin: { path: "structured-latex/content/016_even_sector_fermions.ts", ordinal: 3 },
     title: { tex: String.raw`\check\psi_\mu, \check\psi_\mu^\dagger \text{（}\check{Z}_\mu, \check{Y}_\mu\text{ の一次結合）}` },
     labels: ["def_check_fermi"],
-    lean: ["Ising2D.checkPsiDag", "Ising2D.checkPsi", "Ising2D.checkPsiDag_eq_checkPmat_col", "Ising2D.checkPsi_eq_checkPmat_col", "Ising2D.checkPsi_row_eq_rowMul_checkPmat"],
+    lean: ["Ising2D.checkPsiDag", "Ising2D.checkPsi", "Ising2D.checkPsiDag_eq_checkPmat_col", "Ising2D.checkPsi_eq_checkPmat_col", "Ising2D.checkPsi_row_eq_rowMul_checkPmat", "Ising2D.checkFermi_r_pos", "Ising2D.checkFermi_u_d_ne_zero"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

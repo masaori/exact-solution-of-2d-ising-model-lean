@@ -1,6 +1,5 @@
 /- 無条件の転送行列のフェルミ作用と、その重みの具体版。 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGammaTildeMu
-import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma2TildeNonzero
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCommutationVPlusCheckPsi
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimActionTCheckVprime
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
@@ -37,19 +36,21 @@ theorem gammaTildeC_conj (hM : M ≠ 0) (μ : ℤ) :
 
 /-! ## 015 章由来の仮定の解消 -/
 
-/-- 本文 `anticommutator_of_check_psi` の無条件の三式。 -/
+/-- 本文 `anticommutator_of_check_psi` の無条件の三式。
+人手の前置きどおり、`r_μ > 0` を `def_check_fermi` の前置き（`checkFermi_r_pos`）から、
+`t ≠ 0_ℂ` を `def_check_fermi` の後段（`checkFermi_u_d_ne_zero` の `u ∈ ℂ^×`。`t` は `u` と同じ `2_ℂ σ`）から受け取り、
+反交換関係の三式（`acomm_checkPsiDag_checkPsiDag`・`acomm_checkPsiDag_checkPsi`・`acomm_checkPsi_checkPsi`）へ渡す。 -/
 theorem checkPsi_car' (hM : M ≠ 0) {μ ν : ℤ}
     (hμ : CheckIndex M μ) (hν : CheckIndex M ν) :
     acomm (checkPsiDag P.const M μ) (checkPsiDag P.const M ν) = 0
       ∧ acomm (checkPsiDag P.const M μ) (checkPsi P.const M ν)
           = (if ν = (M : ℤ) + 1 - μ then (1 : ℂ) else 0) • (1 : TensorPow M)
       ∧ acomm (checkPsi P.const M μ) (checkPsi P.const M ν) = 0 :=
-  ⟨acomm_checkPsiDag_checkPsiDag P.const hM hμ hν
-      (gamma2_thetaTilde_ne_zero_checkIndex P hM hμ),
-    acomm_checkPsiDag_checkPsi P.const hM hμ hν
-      (gamma2_thetaTilde_ne_zero_checkIndex P hM hμ),
-    acomm_checkPsi_checkPsi P.const hM hμ hν
-      (gamma2_thetaTilde_ne_zero_checkIndex P hM hμ)⟩
+  have hr := checkFermi_r_pos P hM μ           -- 前置き「`r_λ > 0` は `def_check_fermi` の前置き」
+  have ht := (checkFermi_u_d_ne_zero P hM μ).1 -- 前置き「`def_check_fermi` の後段により `t ≠ 0_ℂ`」
+  ⟨acomm_checkPsiDag_checkPsiDag P.const hM hμ hν hr ht,
+    acomm_checkPsiDag_checkPsi P.const hM hμ hν hr ht,
+    acomm_checkPsi_checkPsi P.const hM hμ hν hr ht⟩
 
 /-- 015 章 `lambda_eq_exp_gamma_theta_tilde`: 本章の仮定 `hlamPlus`（`λ_{+,μ} = e^{+γ(θ̃_μ)}`）は無条件に成り立つ。 -/
 theorem lambdaPlusR_eq_exp_gammaTildeC (hM : M ≠ 0) (μ : ℤ) :
