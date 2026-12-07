@@ -608,10 +608,10 @@ theorem lie_H2_hatZPlus (hM : M ≠ 0) (μ : ℤ) :
 `Y_m` は `Y_m^2 = I` を満たすので `0` でない。したがって原文の主張との差
 （`4 e^{-iθ_μ} Y_M`、`6 e^{-iθ_μ} Y_1`）は `0` にならない。 -/
 
-/-- `Y_m ≠ 0`（`Y_m^2 = I`（`Ising2D.Y_mul_self`）より）。 -/
+/-- `Y_m ≠ 0`（`Y_m^2 = I` より）。 -/
 theorem Y_ne_zero (m : Fin M) : Y m ≠ (0 : TensorPow M) := by
   intro h
-  have h1 := Y_mul_self m
+  have h1 : Y m * Y m = 1 := jw_sq m pauliY pauliY_mul_pauliY
   rw [h, zero_mul] at h1
   exact zero_ne_one h1
 

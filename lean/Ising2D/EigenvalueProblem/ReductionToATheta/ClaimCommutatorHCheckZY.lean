@@ -110,7 +110,7 @@ theorem Y_mul_Z_anticomm (j k : Fin M) : Y j * Z k = -(Z k * Y j) := by
   exact eq_neg_of_add_eq_zero_left this
 
 /-- 人手の準備の `2Z_jZ_j = 2I` から得る `Z_jZ_j = I`。 -/
-private theorem Z_mul_self_from_anticomm (j : Fin M) : Z j * Z j = 1 := by
+theorem Z_mul_self_from_anticomm (j : Fin M) : Z j * Z j = 1 := by
   have h := anticomm_Z_Z j j
   rw [acomm, deltaM_self, mul_one] at h
   have h2 : (2 : ℂ) • (Z j * Z j) = (2 : ℂ) • (1 : TensorPow M) := by
@@ -119,7 +119,7 @@ private theorem Z_mul_self_from_anticomm (j : Fin M) : Z j * Z j = 1 := by
   exact sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_left (by norm_num))
 
 /-- 人手の準備の `2Y_jY_j = 2I` から得る `Y_jY_j = I`。 -/
-private theorem Y_mul_self_from_anticomm (j : Fin M) : Y j * Y j = 1 := by
+theorem Y_mul_self_from_anticomm (j : Fin M) : Y j * Y j = 1 := by
   have h := anticomm_Y_Y j j
   rw [acomm, deltaM_self, mul_one] at h
   have h2 : (2 : ℂ) • (Y j * Y j) = (2 : ℂ) • (1 : TensorPow M) := by

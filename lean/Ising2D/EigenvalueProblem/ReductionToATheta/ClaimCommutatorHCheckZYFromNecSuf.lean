@@ -13,7 +13,7 @@
 特殊化で埋めるのは次の 3 点だけである。
 
 * `Z, Y` が `SiteZY` の 5 つの欄を満たすこと（`zySiteZY`。欄はすべて `ClaimCommutatorHCheckZY.lean` の
-  準備の補題と `anticommutator_of_Z_and_Y` の `Z_mul_self`・`Y_mul_self`）。
+  準備の補題）。
 * `H_2`・`H_1^{(+)}`・`check(Z)`・`check(Y)` が必要十分版の `h2`・`h1 (-1)`・`checkZ`・`checkY` と一致すること
   （`lastSign` と `bdSign`、`nextSite` と `nextIdx` は同じ定義。`check(Z)`・`check(Y)` は位相の添字の像 `finIndexToZZ M j` を値 `j.val + 1` へ戻して一致する）。
 * 位相 `p k := checkPhase M k ν` について、`checkPhase_add_left`・`checkPhase_zero_left` と、
@@ -35,8 +35,8 @@ noncomputable def zySiteZY (M : ℕ) : NecSuf.SiteZY (TensorPow M) M where
   z_mul_z_of_ne := Z_mul_Z_of_ne
   y_mul_y_of_ne := Y_mul_Y_of_ne
   z_mul_y := Z_mul_Y_anticomm
-  z_mul_self := Z_mul_self
-  y_mul_self := Y_mul_self
+  z_mul_self := Z_mul_self_from_anticomm
+  y_mul_self := Y_mul_self_from_anticomm
 
 theorem H2_eq_zySiteZY_h2 : H2 M = (zySiteZY M).h2 := rfl
 

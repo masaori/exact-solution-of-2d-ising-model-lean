@@ -245,12 +245,4 @@ theorem anticomm_Y_Z (μ ν : Fin M) : acomm (Y μ) (Z ν) = 0 := by
   rw [acomm_comm]
   exact anticomm_Z_Y ν μ
 
-/-- `Z_μ Z_μ = I`（原文の `μ = ν` の計算そのもの）。 -/
-@[simp]
-theorem Z_mul_self (μ : Fin M) : Z μ * Z μ = 1 := jw_sq μ pauliZ pauliZ_mul_pauliZ
-
-/-- `Y_μ Y_μ = I`。 -/
-@[simp]
-theorem Y_mul_self (μ : Fin M) : Y μ * Y μ = 1 := jw_sq μ pauliY pauliY_mul_pauliY
-
 end Ising2D
