@@ -38,11 +38,14 @@ theorem TConj_eq_of_eq_on_checkZY (hM : M ≠ 0) (u v : (TensorPow M)ˣ)
     exact Conjugation.conj_one_tensorPow (w : TensorPow M)
       (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) (Units.mul_inv w) (Units.inv_mul w)
   have hadd (w : (TensorPow M)ˣ) (a b : TensorPow M) :
-      TConj w (a + b) = TConj w a + TConj w b :=
-    conj_add_tensorPow (w : TensorPow M) (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) (Units.mul_inv w) (Units.inv_mul w) a b
+      TConj w (a + b) = TConj w a + TConj w b := by
+    simpa only [TConj_apply] using
+      (conj_add_tensorPow (w : TensorPow M) (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M))
+        (Units.mul_inv w) (Units.inv_mul w) a b)
   have hsmul (w : (TensorPow M)ˣ) (c : ℂ) (a : TensorPow M) :
-      TConj w (c • a) = c • TConj w a :=
-    conj_smul_tensorPow (w : TensorPow M) (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) (Units.mul_inv w) (Units.inv_mul w) c a
+      TConj w (c • a) = c • TConj w a := by
+    simpa only [TConj_apply, TConjMatrix, zero_smul, add_zero] using
+      (linearity_of_T_on_check w c 0 a 0)
   have hmul (w : (TensorPow M)ˣ) (a b : TensorPow M) :
       TConj w (a * b) = TConj w a * TConj w b := by
     exact Conjugation.conj_mul_tensorPow (w : TensorPow M)
@@ -68,25 +71,18 @@ theorem TConj_eq_of_eq_on_checkZY (hM : M ≠ 0) (u v : (TensorPow M)ˣ)
   have hx : x ∈ E := by rw [hAll]; trivial
   exact hx
 
-/-- **原文 `T_V_plus_eq_T_check_Vprime` そのもの**。
+/-- **原文 `T_V_plus_eq_T_check_Vprime` の生成元から全行列への段**。
 
-`T_{(V^{(+)})}` を可逆元 `uPlus` による共役として与え、014 章・015 章の内容を
-`hT` / `hlamPlus` / `hlamMinus` として受け取る。 -/
+二つの共役写像が `Ž_μ, Y̌_μ` 上で一致することを仮定する。 -/
 theorem TVPlus_eq_TCheckVprime (P : IsingParam) (g : ℤ → ℂ) (hM : M ≠ 0)
-    (hgconj : ∀ μ : ℤ, CheckIndex M μ → g ((M : ℤ) + 1 - μ) = g μ)
     (uPlus : (TensorPow M)ˣ)
-    (hT : ∀ j : Fin M, ActsBy (TConj uPlus)
-      (checkZ M (finIndexToZZ M j)) (checkY M (finIndexToZZ M j))
-      (AMat P.const (thetaTilde M (finIndexToZZ M j))))
-    (hlamPlus : ∀ j : Fin M,
-      ((lambdaPlusR P.const (thetaTilde M (finIndexToZZ M j)) : ℝ) : ℂ) = Complex.exp (g (finIndexToZZ M j)))
-    (hlamMinus : ∀ j : Fin M,
-      ((lambdaMinusR P.const (thetaTilde M (finIndexToZZ M j)) : ℝ) : ℂ) = Complex.exp (-g (finIndexToZZ M j))) :
+    (hZY : ∀ j : Fin M,
+      TConj uPlus (checkZ M (finIndexToZZ M j)) =
+        TConj (checkVprimeUnits P.const M g) (checkZ M (finIndexToZZ M j))
+      ∧ TConj uPlus (checkY M (finIndexToZZ M j)) =
+        TConj (checkVprimeUnits P.const M g) (checkY M (finIndexToZZ M j))) :
     ∀ x : TensorPow M, TConj uPlus x = TConj (checkVprimeUnits P.const M g) x :=
   TConj_eq_of_eq_on_checkZY hM uPlus (checkVprimeUnits P.const M g)
-    (fun j => (TVPlus_eq_TCheckVprime_on_checkZY P g hM hgconj (TConj_preservesLinComb uPlus)
-      hT hlamPlus hlamMinus j).1)
-    (fun j => (TVPlus_eq_TCheckVprime_on_checkZY P g hM hgconj (TConj_preservesLinComb uPlus)
-      hT hlamPlus hlamMinus j).2)
+    (fun j => (hZY j).1) (fun j => (hZY j).2)
 
 end Ising2D

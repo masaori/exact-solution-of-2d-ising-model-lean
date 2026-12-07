@@ -24,10 +24,10 @@ Lean の `checkZY_row_eq_rowMul_checkPmat_inv` は旧い Step 1（`rowMul_one`�
 本文の準備 2 が引く `scalar_multiple_is_associative`・`finite_double_sum_of_matrices_interchange` は、Lean では `rowMul_rowMul` の中で使われるだけで、本文の行とは対応しない。
 本体は人手が一本の鎖（`T_{(V^{(+)})}(X_l)` から `T_{(V̌')}(X_l)` まで）で書き、Lean は Step 2 と Step 3 の `calc` に分けている。
 
-人手の proof 冒頭の段落（`V_plus_factors_invertible`・`T_V_plus_is_conjugation`・`def_check_Vprime` (2)・`mat_conj` から
-`T_{(V^{(+)})}`・`T_{(V̌')}` が ℂ 線型であることを得る）は、このファイルでは引かない。Step 3 の `T₁`・`T₂` を任意の
-ℂ 線型写像として受け取り、`TVPlus_eq_TCheckVprime_on_checkZY` は `T_{(V̌')}` の側に可逆元 `V̌'` による共役 `TConj` の
-線型写像を渡す。`T_{(V^{(+)})}` の側は呼び出し元（`ClaimTVPlusEqTCheckVprime.lean`）が同じく `TConj` の線型写像を渡す。
+`eq_on_checkZY_of_eq_on_checkPsi` は任意の ℂ 線型写像で述べる。
+`TVPlus_eq_TCheckVprime_on_checkZY_generic` は `T_{(V̌')}` の側に可逆元 `V̌'` による共役を渡し、
+`T_{(V^{(+)})}` の側を引数として受け取る。本文に対応する `TVPlus_eq_TCheckVprime_on_checkZY` は
+`T_V_plus_is_conjugation` を引いて実際の転送行列の作用をこの一般形へ運ぶ。
 
 必要十分版は `Ising2D/NecSuf/RowVectorRightInverse.lean`、そこからの導出は `ClaimTVPlusEqTCheckVprimeOnCheckZYFromNecSuf.lean`。
 
@@ -37,6 +37,7 @@ Lean の `checkZY_row_eq_rowMul_checkPmat_inv` は旧い Step 1（`rowMul_one`�
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimActionTCheckVprime
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCommutationVPlusCheckPsi
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCheckFermiActionsUnconditional
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheck
 
 namespace Ising2D
@@ -110,30 +111,29 @@ theorem eq_on_checkZY_of_eq_on_checkPsi (P : IsingParam) (hM : M ≠ 0) (μ : �
       _ = T₂ (checkY M μ) := by
           rw [← checkY_eq_checkPmat_inv_col P hM μ]                     -- Step 1
 
-/-- **人手 `T_V_plus_eq_T_check_Vprime_on_check_Z_Y` そのもの**（Step 2 の 2 つの鎖を `calc` で書き、Step 3 へ渡す）。
+/-- `T_V_plus_eq_T_check_Vprime_on_check_Z_Y` の作用写像を引数に取る補助形（Step 2 の 2 つの鎖を `calc` で書き、Step 3 へ渡す）。
 
-`T_{(V^{(+)})}` の側は `T_V_plus_check_Z_Y` の作用（`hT`）と `lambda_eq_exp_gamma_theta_tilde`（`hlamPlus`・`hlamMinus`）を
-仮定として受け取り、`commutation_V_plus_check_psi`（`TVPlus_checkPsiDag_psi_of_action`）へ渡す。
-`T_{(V̌')}` の側は `action_of_T_check_Vprime_on_check_psi`（`TCheckVprime_checkPsiDag`・`TCheckVprime_checkPsi`）である。 -/
-theorem TVPlus_eq_TCheckVprime_on_checkZY (P : IsingParam) (g : ℤ → ℂ) (hM : M ≠ 0)
-    (hgconj : ∀ μ : ℤ, CheckIndex M μ → g ((M : ℤ) + 1 - μ) = g μ)
+`T_{(V^{(+)})}` の側は `commutation_V_plus_check_psi` の二つの作用を仮定として受け取る。
+`T_{(V̌')}` の側は `action_of_T_check_Vprime_on_check_psi` の作用を受け取る。 -/
+theorem TVPlus_eq_TCheckVprime_on_checkZY_generic (P : IsingParam) (g : ℤ → ℂ) (hM : M ≠ 0)
     {TPlus : TensorPow M → TensorPow M} (hTPluslin : PreservesLinComb TPlus)
-    (hT : ∀ j : Fin M, ActsBy TPlus (checkZ M (finIndexToZZ M j)) (checkY M (finIndexToZZ M j))
-      (AMat P.const (thetaTilde M (finIndexToZZ M j))))
-    (hlamPlus : ∀ j : Fin M,
-      ((lambdaPlusR P.const (thetaTilde M (finIndexToZZ M j)) : ℝ) : ℂ) = Complex.exp (g (finIndexToZZ M j)))
-    (hlamMinus : ∀ j : Fin M,
-      ((lambdaMinusR P.const (thetaTilde M (finIndexToZZ M j)) : ℝ) : ℂ) = Complex.exp (-g (finIndexToZZ M j)))
+    (hcomm : ∀ j : Fin M,
+      TPlus (checkPsiDag P.const M (finIndexToZZ M j)) =
+        Complex.exp (g (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j)
+      ∧ TPlus (checkPsi P.const M (finIndexToZZ M j)) =
+        Complex.exp (-g (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j))
+    (hcheck : ∀ j : Fin M,
+      TConj (checkVprimeUnits P.const M g) (checkPsiDag P.const M (finIndexToZZ M j)) =
+        Complex.exp (g (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j)
+      ∧ TConj (checkVprimeUnits P.const M g) (checkPsi P.const M (finIndexToZZ M j)) =
+        Complex.exp (-g (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j))
     (j : Fin M) :
     TPlus (checkZ M (finIndexToZZ M j))
         = TConj (checkVprimeUnits P.const M g) (checkZ M (finIndexToZZ M j))
       ∧ TPlus (checkY M (finIndexToZZ M j))
         = TConj (checkVprimeUnits P.const M g) (checkY M (finIndexToZZ M j)) := by
-  -- `gamma_2_theta_tilde_nonzero`（`action_of_T_check_Vprime_on_check_psi` の仮定）
-  have hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 P.const (thetaTilde M μ) ≠ 0 :=
-    fun μ _ => gamma2_thetaTilde_ne_zero P hM μ
-  have hcomm := TVPlus_checkPsiDag_psi_of_action P M hM (finIndexToZZ M j)
-    (hlamPlus j) (hlamMinus j) hTPluslin (hT j)
+  have hcomm := hcomm j
+  have hcheck := hcheck j
   refine eq_on_checkZY_of_eq_on_checkPsi (T₁ := TPlus)
     (T₂ := (TConj (checkVprimeUnits P.const M g))) P hM (finIndexToZZ M j)
     hTPluslin (TConj_preservesLinComb _) ?_ ?_
@@ -141,11 +141,59 @@ theorem TVPlus_eq_TCheckVprime_on_checkZY (P : IsingParam) (g : ℤ → ℂ) (hM
         = Complex.exp (g (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j) :=
           hcomm.1                                                       -- `V^{(+)}` と `ψ̌` の交換関係
       _ = TConj (checkVprimeUnits P.const M g) (checkPsiDag P.const M (finIndexToZZ M j)) :=
-          (TCheckVprime_checkPsiDag P.const g hM hga j).symm            -- `T_{(V̌')}` の `ψ̌` への作用
+          hcheck.1.symm                                                 -- `T_{(V̌')}` の `ψ̌` への作用
   · calc TPlus (checkPsi P.const M (finIndexToZZ M j))
         = Complex.exp (-g (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j) :=
           hcomm.2                                                       -- `V^{(+)}` と `ψ̌` の交換関係
       _ = TConj (checkVprimeUnits P.const M g) (checkPsi P.const M (finIndexToZZ M j)) :=
-          (TCheckVprime_checkPsi P.const g hM hga hgconj j).symm        -- `T_{(V̌')}` の `ψ̌` への作用
+          hcheck.2.symm                                                 -- `T_{(V̌')}` の `ψ̌` への作用
+
+
+/-- `T_V_plus_eq_T_check_Vprime_on_check_Z_Y` の実際の転送行列に対する形。
+本文の `T_{(V^{(+)})} = T_{V^{(+)}}` を `TVPlus_eq_TConj` で読む。 -/
+theorem TVPlus_eq_TCheckVprime_on_checkZY (P : IsingParam) (hM : M ≠ 0) (j : Fin M) :
+    TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos)
+        (checkZ M (finIndexToZZ M j)) =
+      TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkZ M (finIndexToZZ M j))
+    ∧ TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos)
+        (checkY M (finIndexToZZ M j)) =
+      TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkY M (finIndexToZZ M j)) := by
+  let hunit : IsUnit (VPlusOfTransfer M (P.K1 : ℂ) P.K2) :=
+    isUnit_VPlus P.K2_pos (P.K1 : ℂ)
+  have hunit_eq : hunit.unit = VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ) := by
+    apply Units.ext
+    rw [hunit.unit_spec, VPlusOfTransferUnits_val]
+  have hconj :
+      TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos) =
+        TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) := by
+    calc
+      TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos) =
+          TConj hunit.unit := by
+            rw [hunit_eq]
+            exact TVPlus_eq_TConj P.K2_pos (P.K1 : ℂ)
+      _ = TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) := by rw [hunit_eq]
+  have h := TVPlus_eq_TCheckVprime_on_checkZY_generic P (gammaTildeC P M) hM
+    (TConj_preservesLinComb _)
+    (fun k => TVPlus_checkPsiDag_checkPsi P hM (finIndexToZZ M k))
+    (fun k => by
+      obtain ⟨hd, hp⟩ := TCheckVprime_checkPsi_pair P hM k
+      constructor
+      · simpa [gammaTildeC, Complex.ofReal_exp] using hd
+      · simpa [gammaTildeC, Complex.ofReal_exp, Complex.ofReal_neg] using hp) j
+  constructor
+  · calc
+      TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos)
+          (checkZ M (finIndexToZZ M j)) =
+          TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ))
+            (checkZ M (finIndexToZZ M j)) := congrFun hconj _
+      _ = TConj (checkVprimeUnits P.const M (gammaTildeC P M))
+            (checkZ M (finIndexToZZ M j)) := h.1
+  · calc
+      TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos)
+          (checkY M (finIndexToZZ M j)) =
+          TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ))
+            (checkY M (finIndexToZZ M j)) := congrFun hconj _
+      _ = TConj (checkVprimeUnits P.const M (gammaTildeC P M))
+            (checkY M (finIndexToZZ M j)) := h.2
 
 end Ising2D

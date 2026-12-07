@@ -2686,7 +2686,6 @@ targets=(
   "Ising2D.checkPsi_car'"
   Ising2D.TCheckVprime_checkPsi_pair
   "Ising2D.TVPlus_eq_TCheckVprime'"
-  "Ising2D.VPlus_eq_smul_checkVprime'"
   Ising2D.sinh_two_K2_pos
   Ising2D.TVPlus_actsBy_checkZY
   Ising2D.VPlus_eq_smul_checkVprime_of_dual

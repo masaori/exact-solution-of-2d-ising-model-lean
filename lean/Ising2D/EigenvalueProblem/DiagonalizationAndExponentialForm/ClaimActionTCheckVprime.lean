@@ -42,6 +42,7 @@ Step 3〜5 の極限は `matExp_hasSum` で読む。指数関数の級数の収�
 * `gamma_2_theta_tilde_nonzero`（015 章）は仮定 `hga` として明示する。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckVprime
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesWithSingleNonzeroTerm
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
@@ -225,54 +226,11 @@ set_option backward.isDefEq.respectTransparency false in
 /-- 汎用のスカラー行列指数を級数の冪・部分和・極限から得る版。 -/
 theorem matExp_conj_eigen {X a : TensorPow M} {c : ℂ} (h : X * a - a * X = c • a) :
     matExp X * a * matExp (-X) = Complex.exp c • a := by
-  letI : NormedRing (TensorPow M) := Matrix.frobeniusNormedRing
-  letI : NormedAlgebra ℂ (TensorPow M) := Matrix.frobeniusNormedAlgebra
   have hscalar : matExp (c • (1 : TensorPow M)) = Complex.exp c • (1 : TensorPow M) := by
-    have hpowScalar (n : ℕ) : (c • (1 : TensorPow M)) ^ n = c ^ n • (1 : TensorPow M) := by
-      induction n with
-      | zero =>
-          calc
-            (c • (1 : TensorPow M)) ^ 0 = (1 : TensorPow M) := pow_zero _
-            _ = (1 : ℂ) • (1 : TensorPow M) := (one_smul_tensorPow _).symm
-            _ = c ^ 0 • (1 : TensorPow M) := by rw [pow_zero]
-      | succ n ih =>
-          calc
-            (c • (1 : TensorPow M)) ^ (n + 1)
-                = (c • (1 : TensorPow M)) ^ n * (c • 1) := pow_succ _ _
-            _ = (c ^ n • (1 : TensorPow M)) * (c • 1) := by rw [ih]
-            _ = c ^ n • ((1 : TensorPow M) * (c • 1)) := smul_mul_matrix_tensorPow _ _ _
-            _ = c ^ n • (c • (1 : TensorPow M)) := by rw [identity_matrix_mul_tensorPow]
-            _ = (c ^ n * c) • (1 : TensorPow M) := scalar_multiple_is_associative_tensorPow _ _ _
-            _ = c ^ (n + 1) • (1 : TensorPow M) := by rw [pow_succ]
-    have hpartialScalar (N : ℕ) :
-        (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • (c • (1 : TensorPow M)) ^ n) =
-          (∑ n ∈ Finset.range N, c ^ n / (n.factorial : ℂ)) • (1 : TensorPow M) := by
-      calc
-        (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • (c • (1 : TensorPow M)) ^ n)
-            = ∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • (c ^ n • (1 : TensorPow M)) := by
-                apply Finset.sum_congr rfl
-                intro n _
-                rw [hpowScalar]
-        _ = ∑ n ∈ Finset.range N, (((n.factorial : ℂ))⁻¹ * c ^ n) • (1 : TensorPow M) := by
-              apply Finset.sum_congr rfl
-              intro n _
-              exact scalar_multiple_is_associative_tensorPow _ _ _
-        _ = ∑ n ∈ Finset.range N, (c ^ n / (n.factorial : ℂ)) • (1 : TensorPow M) := by
-              apply Finset.sum_congr rfl
-              intro n _
-              rw [inv_mul_eq_div]
-        _ = (∑ n ∈ Finset.range N, c ^ n / (n.factorial : ℂ)) • (1 : TensorPow M) := by
-              rw [Finset.sum_smul]
-    have hmatrix := (matExp_hasSum (c • (1 : TensorPow M))).tendsto_sum_nat
-    have hcomplex : Filter.Tendsto
-        (fun N => ∑ n ∈ Finset.range N, c ^ n / (n.factorial : ℂ))
-        Filter.atTop (nhds (Complex.exp c)) := by
-      have h := NormedSpace.expSeries_div_hasSum_exp c
-      rw [← Complex.exp_eq_exp_ℂ] at h
-      exact h.tendsto_sum_nat
-    exact tendsto_nhds_unique
-      (hmatrix.congr' (Filter.Eventually.of_forall hpartialScalar))
-      (hcomplex.smul_const (1 : TensorPow M))
+    rw [show c • (1 : TensorPow M) = Matrix.diagonal (fun _ => c) by
+      simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) c)]
+    rw [matExp_diagonal]
+    simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) (Complex.exp c)).symm
   exact matExp_conj_eigen_of_scalar h hscalar
 
 /-! ## 準備 5: `X̌` との交換子の展開 -/

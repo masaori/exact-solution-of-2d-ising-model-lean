@@ -34,9 +34,7 @@ Ising2D.IsEigenvalue
 Ising2D.IsMaxValueOfRealFamily
 Ising2D.IsSimpleEigenvalue
 Ising2D.Qproj_mulVec_eq_zero_of_ne_eigenvalue
-Ising2D.TCheckVprime_checkPsi_pair
 Ising2D.TVPlus_apply_eq_conj
-Ising2D.TVPlus_checkPsiDag_checkPsi
 Ising2D.TVPlus_checkZ_checkY_components
 Ising2D.T_V_plus_check_Z_Y_via_B1_B2_B1
 Ising2D.Uflip_conj_S1
@@ -137,7 +135,6 @@ Ising2D.gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq
 Ising2D.gamma2_neg_thetaTilde_add_int_mul
 Ising2D.gamma2_thetaMu_of_dvd
 Ising2D.gamma2_thetaTilde_add_int_mul
-Ising2D.gamma2_thetaTilde_ne_zero_of_checkIndex
 Ising2D.gval_empty_eq_neg_half_sum
 Ising2D.gval_empty_le_gval
 Ising2D.halfSign_sub_zero_nonneg

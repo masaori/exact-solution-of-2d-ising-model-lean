@@ -28,8 +28,9 @@
 **その定義が原文の行ベクトル記法 `(ψ̌_μ^†, ψ̌_μ) = (Ž_μ, Y̌_μ) P̌_μ` と一致すること**を示す。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimVPlusEqCCheckVprime
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCheckFermiActionsUnconditional
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGammaTildeMu
-import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTVPlusAction
+import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTVPlusCheckZYViaB1B2B1
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfRealArgument
@@ -39,45 +40,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 namespace Ising2D
 
 variable {M : ℕ}
-
-/-! ## 重み `γ(θ̃_μ)`（`def_gamma_theta` の `θ = θ̃_μ` での値）を `ℤ → ℂ` の形で -/
-
 variable (P : IsingParam)
-
-/-- 原文 `def_check_Vprime` の重み `γ(θ̃_μ)` を `Ising2D.checkX` へ渡す形にしたもの。 -/
-noncomputable def gammaTildeC (P : IsingParam) (M : ℕ) : ℤ → ℂ :=
-  fun μ => ((gammaTilde P M μ : ℝ) : ℂ)
-
-/-- **原文 `periodicity_of_check_fermi` (3) の `γ` 版**: `γ(θ̃_{M+1-μ}) = γ(θ̃_μ)`。
-
-`γ = arcosh ∘ γ_1` は `γ_1` の値だけで決まるので、`γ_1` の共役添字不変性から従う。 -/
-theorem gammaTilde_conj (hM : M ≠ 0) (μ : ℤ) :
-    gammaTilde P M ((M : ℤ) + 1 - μ) = gammaTilde P M μ := by
-  rw [gammaTilde, gammaTilde, gammaFn, gammaFn, gamma1R_thetaTilde_conj P.const hM]
-
-theorem gammaTildeC_conj (hM : M ≠ 0) (μ : ℤ) :
-    gammaTildeC P M ((M : ℤ) + 1 - μ) = gammaTildeC P M μ := by
-  show ((gammaTilde P M ((M : ℤ) + 1 - μ) : ℝ) : ℂ) = ((gammaTilde P M μ : ℝ) : ℂ)
-  rw [gammaTilde_conj P hM]
-
-/-! ## 015 章由来の仮定の解消 -/
-
-/-- 015 章 `gamma_2_theta_tilde_nonzero`: 本章の仮定 `hga` は無条件に成り立つ。 -/
-theorem gamma2_thetaTilde_ne_zero_of_checkIndex (hM : M ≠ 0) :
-    ∀ μ : ℤ, CheckIndex M μ → gamma2 P.const (thetaTilde M μ) ≠ 0 :=
-  fun _ hμ => gamma2_thetaTilde_ne_zero_checkIndex P hM hμ
-
-/-- 015 章 `lambda_eq_exp_gamma_theta_tilde`: 本章の仮定 `hlamPlus`（`λ_{+,μ} = e^{+γ(θ̃_μ)}`）は無条件に成り立つ。 -/
-theorem lambdaPlusR_eq_exp_gammaTildeC (hM : M ≠ 0) (μ : ℤ) :
-    ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) = Complex.exp (gammaTildeC P M μ) := by
-  rw [lambdaPlusR_eq_exp P hM μ, Complex.ofReal_exp]
-  rfl
-
-/-- 015 章 `lambda_eq_exp_gamma_theta_tilde`: 本章の仮定 `hlamMinus`（`λ_{-,μ} = e^{-γ(θ̃_μ)}`）は無条件に成り立つ。 -/
-theorem lambdaMinusR_eq_exp_gammaTildeC (hM : M ≠ 0) (μ : ℤ) :
-    ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) = Complex.exp (-gammaTildeC P M μ) := by
-  rw [lambdaMinusR_eq_exp P hM μ, Complex.ofReal_exp, Complex.ofReal_neg]
-  rfl
 
 /-! ## 015 章の仮定を落とした版の主張 -/
 
@@ -90,97 +53,6 @@ theorem checkPsi_car' (hM : M ≠ 0) {μ ν : ℤ}
       ∧ acomm (checkPsi P.const M μ) (checkPsi P.const M ν) = 0 :=
   checkPsi_car P.const hM hμ hν (gamma2_thetaTilde_ne_zero_checkIndex P hM hμ)
 
-/-- **`action_of_T_check_Vprime_on_check_psi`（015 章の仮定なし）**:
-`T_{(V̌')}(ψ̌_μ^†) = (exp(+γ(θ̃_μ)))_ℂ ψ̌_μ^†`、`T_{(V̌')}(ψ̌_μ) = (exp(-γ(θ̃_μ)))_ℂ ψ̌_μ`。
-Step 6 の一般形は `matExp_conj_eigen_of_scalar`（`W → ψ̌_μ^†, c → g_μ` と `W → ψ̌_μ, c → -g_μ`）で、
-結論の鎖の最後の行は `complex_exp_of_real_argument`（`x → ±γ(θ̃_μ)`）である。 -/
-theorem TCheckVprime_checkPsi_pair (hM : M ≠ 0) (j : Fin M) :
-    TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
-        = ((Real.exp (gammaTilde P M (finIndexToZZ M j)) : ℝ) : ℂ)
-          • checkPsiDag P.const M (finIndexToZZ M j)
-      ∧ TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsi P.const M (finIndexToZZ M j))
-        = ((Real.exp (-gammaTilde P M (finIndexToZZ M j)) : ℝ) : ℂ)
-          • checkPsi P.const M (finIndexToZZ M j) := by
-  have hscalar (z : ℂ) : matExp (z • (1 : TensorPow M)) = Complex.exp z • (1 : TensorPow M) := by
-    rw [show z • (1 : TensorPow M) = Matrix.diagonal (fun _ => z) by
-      simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) z)]
-    rw [matExp_diagonal]
-    simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) (Complex.exp z)).symm
-  -- Step 6（`W → ψ̌_μ^†`、`c → g_μ`）
-  have hDag : TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
-      = Complex.exp (gammaTildeC P M (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j) := by
-    rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
-    exact matExp_conj_eigen_of_scalar
-      (lie_checkX_checkPsiDag P.const (gammaTildeC P M) hM
-        (gamma2_thetaTilde_ne_zero_of_checkIndex P hM) j)
-      (hscalar (gammaTildeC P M (finIndexToZZ M j)))
-  -- Step 6（`W → ψ̌_μ`、`c → -g_μ`）
-  have hPsi : TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsi P.const M (finIndexToZZ M j))
-      = Complex.exp (-gammaTildeC P M (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j) := by
-    rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
-    exact matExp_conj_eigen_of_scalar
-      (lie_checkX_checkPsi P.const (gammaTildeC P M) hM
-        (gamma2_thetaTilde_ne_zero_of_checkIndex P hM)
-        (fun μ _ => gammaTildeC_conj P hM μ) j)
-      (hscalar (-gammaTildeC P M (finIndexToZZ M j)))
-  -- `-g_μ = (-γ(θ̃_μ))_ℂ` の鎖
-  have hneg : -gammaTildeC P M (finIndexToZZ M j) = ((-gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) :=
-    calc -gammaTildeC P M (finIndexToZZ M j)
-        = -((gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) := rfl
-                                        -- `g_μ` の定め方
-      _ = ((-1 : ℝ) : ℂ) * ((gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) :=
-          complex_neg_eq_ofReal_neg_one_mul _
-                                        -- `multiply_by_minus_one`（`-1_ℂ = (-1)_ℂ` は `inclusion_rr_to_cc`）
-      _ = (((-1) * gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) := real_inclusion_mul _ _
-                                        -- `real_inclusion_preserves_product`
-      _ = ((-gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) := by rw [neg_one_mul]
-                                        -- `ℝ` の `(-1)x = -x`
-  refine ⟨?_, ?_⟩
-  · calc TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
-        = Complex.exp (gammaTildeC P M (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j) := hDag
-                                        -- Step 6（`W → ψ̌_μ^†`、`c → g_μ`）
-      _ = Complex.exp ((gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ)
-            • checkPsiDag P.const M (finIndexToZZ M j) := rfl
-                                        -- `g_μ` の定め方
-      _ = ((Real.exp (gammaTilde P M (finIndexToZZ M j)) : ℝ) : ℂ)
-            • checkPsiDag P.const M (finIndexToZZ M j) := by rw [complex_exp_of_real_argument]
-                                        -- `complex_exp_of_real_argument`（`x → γ(θ̃_μ)`）
-  · calc TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsi P.const M (finIndexToZZ M j))
-        = Complex.exp (-gammaTildeC P M (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j) := hPsi
-                                        -- Step 6（`W → ψ̌_μ`、`c → -g_μ`）
-      _ = Complex.exp ((-gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ)
-            • checkPsi P.const M (finIndexToZZ M j) := by rw [hneg]
-                                        -- 直前の等式
-      _ = ((Real.exp (-gammaTilde P M (finIndexToZZ M j)) : ℝ) : ℂ)
-            • checkPsi P.const M (finIndexToZZ M j) := by rw [complex_exp_of_real_argument]
-                                        -- `complex_exp_of_real_argument`（`x → -γ(θ̃_μ)`）
-
-/-- **`T_V_plus_eq_T_check_Vprime`（015 章の仮定なし。残るのは 014 章の `hT` だけ）**。 -/
-theorem TVPlus_eq_TCheckVprime' (hM : M ≠ 0)
-    (uPlus : (TensorPow M)ˣ)
-    (hT : ∀ j : Fin M, ActsBy (TConj uPlus)
-      (checkZ M (finIndexToZZ M j)) (checkY M (finIndexToZZ M j))
-      (AMat P.const (thetaTilde M (finIndexToZZ M j)))) :
-    ∀ x : TensorPow M,
-      TConj uPlus x = TConj (checkVprimeUnits P.const M (gammaTildeC P M)) x :=
-  TVPlus_eq_TCheckVprime P (gammaTildeC P M) hM
-    (fun μ _ => gammaTildeC_conj P hM μ) uPlus hT
-    (fun j => lambdaPlusR_eq_exp_gammaTildeC P hM (finIndexToZZ M j))
-    (fun j => lambdaMinusR_eq_exp_gammaTildeC P hM (finIndexToZZ M j))
-
-/-- **仮定 `hT` を取る一般形**: `V_plus_eq_c_check_Vprime`（015 章の仮定なし。残るのは 014 章の `hT` だけ。本文どおりの版は `VPlus_eq_smul_checkVprime_of_dual`）。
-
-主張: ある `c ∈ ℂ^×` について `V^{(+)} = c V̌'`。 -/
-theorem VPlus_eq_smul_checkVprime' (hM : M ≠ 0)
-    (uPlus : (TensorPow M)ˣ)
-    (hT : ∀ j : Fin M, ActsBy (TConj uPlus)
-      (checkZ M (finIndexToZZ M j)) (checkY M (finIndexToZZ M j))
-      (AMat P.const (thetaTilde M (finIndexToZZ M j)))) :
-    ∃ c : ℂ, c ≠ 0 ∧
-      (uPlus : TensorPow M) = c • checkVprime P.const M (gammaTildeC P M) :=
-  exists_smul_of_TConj_eq uPlus (checkVprimeUnits P.const M (gammaTildeC P M))
-    (TVPlus_eq_TCheckVprime' P hM uPlus hT)
-
 /-! ## 014 章の成果を入れて `hT` も落とす
 
 014 章（`Ising2D/EigenvalueProblem/ReductionToATheta/`）の形式化があるので、本章に残っていた最後の仮定
@@ -188,57 +60,36 @@ theorem VPlus_eq_smul_checkVprime' (hM : M ≠ 0)
 `Ising2D.TVPlus_checkZ_checkY` で埋まる。双対関係は `TVPlus_checkZ_checkY` の中の `factorization_of_A_thetaTilde` が埋めるので、仮定は残らない。
 -/
 
-/-- `s_2 = sinh 2K_2 > 0`（`K_2 > 0` から）。 -/
-theorem sinh_two_K2_pos (P : IsingParam) : 0 < Real.sinh (2 * P.K2) :=
-  real_sinh_pos_of_pos (by linarith [P.K2_pos])
-
-/-- 014 章 `T_V_plus_check_Z_Y`: 本章の仮定 `hT` は無条件に成り立つ。 -/
-theorem TVPlus_actsBy_checkZY (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
-    ActsBy (TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)))
-      (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ)) := by
-  have h := TVPlus_checkZ_checkY (M := M) hM P.const μ P.K1 P.K2_pos
-    (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_cosh])
-    (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_sinh])
-    (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_cosh])
-    (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_sinh])
-    (by simp [IsingParam.const, Complex.ofReal_cosh])
-  have hgeneral : ActsBy
-      (TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ)))
-      (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ)) := by
-    rw [TV_V1plusHalfUnits_V2Units P.K2_pos (P.K1 : ℂ)] at h
-    rwa [TVPlus_eq_TConj_general] at h
-  have hmaps :
-      TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ)) =
-        TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) := by
-    calc
-      TConj (VPlusUnits M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ))
-          = TVPlus M (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ) :=
-            (TVPlus_eq_TConj_general (sinh_two_K2_pos P) (P.K1 : ℂ) (P.K2star : ℂ)).symm
-      _ = TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos) := by
-            exact (TV_V1plusHalfUnits_V2Units P.K2_pos (P.K1 : ℂ)).symm
-      _ = TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) :=
-            TVPlus_eq_TConj P.K2_pos (P.K1 : ℂ)
-  rwa [hmaps] at hgeneral
-
-/-- **人手 `commutation_V_plus_check_psi`（仮定なし）**:
-`T_{(V^{(+)})}(ψ̌_μ^†) = e^{+γ(θ̃_μ)} ψ̌_μ^†`、`T_{(V^{(+)})}(ψ̌_μ) = e^{-γ(θ̃_μ)} ψ̌_μ`。
-`hT` を `TVPlus_actsBy_checkZY`、`λ_{±,μ}` の指数表示を `lambdaPlusR_eq_exp_gammaTildeC`・`lambdaMinusR_eq_exp_gammaTildeC` で埋める。 -/
-theorem TVPlus_checkPsiDag_checkPsi (hM : M ≠ 0) (μ : ℤ) :
-    TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) (checkPsiDag P.const M μ)
-        = Complex.exp (gammaTildeC P M μ) • checkPsiDag P.const M μ
-      ∧ TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) (checkPsi P.const M μ)
-        = Complex.exp (-gammaTildeC P M μ) • checkPsi P.const M μ := by
+/-- 本文の `T_{(V^{(+)})} = T_{(V̌')}` を実際の転送行列で述べた形。
+`T_V_plus_is_conjugation` で二つの共役写像を同じ作用へ運ぶ。 -/
+theorem TVPlus_eq_TCheckVprime' (hM : M ≠ 0) :
+    ∀ x : TensorPow M,
+      TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos) x =
+        TConj (checkVprimeUnits P.const M (gammaTildeC P M)) x := by
   let hunit : IsUnit (VPlusOfTransfer M (P.K1 : ℂ) P.K2) :=
     isUnit_VPlus P.K2_pos (P.K1 : ℂ)
   have hunit_eq : hunit.unit = VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ) := by
     apply Units.ext
     rw [hunit.unit_spec, VPlusOfTransferUnits_val]
-  rw [← hunit_eq]
-  exact TVPlus_checkPsiDag_psi_of_action P M hM μ
-    (lambdaPlusR_eq_exp_gammaTildeC P hM μ)
-    (lambdaMinusR_eq_exp_gammaTildeC P hM μ)
-    (TConj_preservesLinComb hunit.unit)
-    (by simpa [hunit_eq] using TVPlus_actsBy_checkZY P hM μ)
+  have hconj :
+      TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos) =
+        TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) := by
+    calc
+      TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos) =
+          TConj hunit.unit := by
+            rw [hunit_eq]
+            exact TVPlus_eq_TConj P.K2_pos (P.K1 : ℂ)
+      _ = TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) := by rw [hunit_eq]
+  have hZY (j : Fin M) := TVPlus_eq_TCheckVprime_on_checkZY P hM j
+  have heq := TVPlus_eq_TCheckVprime P (gammaTildeC P M) hM
+    (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) (fun j => by
+      rw [← hconj]
+      exact hZY j)
+  intro x
+  calc
+    TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos) x =
+        TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) x := congrFun hconj x
+    _ = TConj (checkVprimeUnits P.const M (gammaTildeC P M)) x := heq x
 
 /-- **本章の結論の完全な無条件版**: `∃ c ≠ 0, V^{(+)} = c V̌'`。 -/
 theorem VPlus_eq_smul_checkVprime_of_dual (hM : M ≠ 0) :
@@ -250,9 +101,14 @@ theorem VPlus_eq_smul_checkVprime_of_dual (hM : M ≠ 0) :
   have hunit_eq : hunit.unit = VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ) := by
     apply Units.ext
     rw [hunit.unit_spec, VPlusOfTransferUnits_val]
-  obtain ⟨c, hc, h⟩ := VPlus_eq_smul_checkVprime' P hM
-    hunit.unit
-    (fun j => by simpa [hunit_eq] using TVPlus_actsBy_checkZY P hM (finIndexToZZ M j))
+  have heq : ∀ x : TensorPow M,
+      TConj hunit.unit x =
+        TConj (checkVprimeUnits P.const M (gammaTildeC P M)) x := by
+    intro x
+    rw [hunit_eq, ← TVPlus_eq_TConj P.K2_pos (P.K1 : ℂ)]
+    exact TVPlus_eq_TCheckVprime' P hM x
+  obtain ⟨c, hc, h⟩ := exists_smul_of_TConj_eq hunit.unit
+    (checkVprimeUnits P.const M (gammaTildeC P M)) heq
   refine ⟨c, hc, ?_⟩
   rw [hunit.unit_spec, VPlusOfTransfer_eq_VPlus P.K2_pos] at h
   exact h

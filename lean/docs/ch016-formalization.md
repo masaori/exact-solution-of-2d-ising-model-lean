@@ -5,6 +5,7 @@
 新規ファイル:
 
 - 具体版 `lean/Ising2D/EigenvalueProblem/DiagonalizationAndExponentialForm/`（016 章の分。うち
+  `ClaimCheckFermiActionsUnconditional.lean` は転送行列のフェルミ作用を無条件に示し、
   `ClaimCheckFermiResultsUnconditional.lean` は 015 章の成果を入れて仮定を落とす後段、
   `ClaimTVPlusEqTCheckVprimeOnCheckZYFromNecSuf.lean` は必要十分版からの導出）
 - 必要十分版 `lean/Ising2D/NecSuf/FermionLadder.lean`, `lean/Ising2D/NecSuf/ExpEigenvector.lean`, `lean/Ising2D/NecSuf/RowVectorRightInverse.lean`
@@ -74,7 +75,7 @@
 | `Ising2D.NecSuf.cosh_add_sinh_eq_exp` | `cosh c + sinh c = e^c` | 補助 |
 | `Ising2D.NecSuf.exp_conj_of_ad_eigen` / `exp_conj_of_lie_eigen` | `ad x` の固有ベクトルは `exp` 共役の固有ベクトル（**必要十分版**） | 同 Step 3〜6 |
 
-### 1-2. 015 章の成果で仮定を落とした版（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimCheckFermiResultsUnconditional.lean`）
+### 1-2. 015 章の成果で仮定を落とした版（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimCheckFermiActionsUnconditional.lean`・`ClaimCheckFermiResultsUnconditional.lean`）
 
 本章の形式化中に 015 章（`Ising2D/Part015/`）が `origin/main` に入ったため、
 そこで無条件に証明された `γ_2(θ̃_μ) ≠ 0`・`λ_{±,μ} = e^{±γ(θ̃_μ)}`・重み `γ(θ̃_μ)` を代入して、
@@ -87,8 +88,7 @@
 | `Ising2D.lambdaPlusR_eq_exp_gammaTildeC` / `lambdaMinusR_eq_exp_gammaTildeC` | 仮定 `hlamPlus` / `hlamMinus`（`λ_{±,μ} = e^{±γ(θ̃_μ)}`）が（双対関係の下で）無条件に成り立つこと | 015 章 `lambda_eq_exp_gamma_theta_tilde` |
 | `Ising2D.checkPsi_car'` | CAR 3 式（015 章由来の仮定なし） | `anticommutator_of_check_psi` |
 | `Ising2D.TCheckVprime_checkPsi_pair` | `T_{(V̌')}(ψ̌^†) = e^{+γ}ψ̌^†`, `T_{(V̌')}(ψ̌) = e^{-γ}ψ̌`（同上） | `action_of_T_check_Vprime_on_check_psi` |
-| `Ising2D.TVPlus_eq_TCheckVprime'` | `T_{V^{(+)}} = T_{V̌'}`（残る仮定は 014 章の `hT` だけ） | `T_V_plus_eq_T_check_Vprime` |
-| `Ising2D.VPlus_eq_smul_checkVprime'` | `∃ c ≠ 0, V^{(+)} = c V̌'`（**本章の結論**。同上） | `V_plus_eq_c_check_Vprime` |
+| `Ising2D.TVPlus_eq_TCheckVprime'` | `T_{V^{(+)}} = T_{V̌'}`（仮定なし） | `T_V_plus_eq_T_check_Vprime` |
 
 さらに 014 章（`Ising2D/EigenvalueProblem/ReductionToATheta/`）も `origin/main` に入ったため、最後に残っていた仮定
 `hT` も `Ising2D.TVPlus_checkZ_checkY` で埋めた。
