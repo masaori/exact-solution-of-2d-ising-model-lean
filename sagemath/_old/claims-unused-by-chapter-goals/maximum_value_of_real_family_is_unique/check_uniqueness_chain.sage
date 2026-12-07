@@ -1,7 +1,7 @@
 # ---------------------------------------------------------
 # 対象ラベル: maximum_value_of_real_family_is_unique
-# 対象: structured-latex/content/000_calculation_formulae_00_09.ts
-#       ブロック calc_formulae_claim_maximum_value_of_real_family_is_unique
+# 対象: structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts
+#       ブロック note_calc_formulae_claim_maximum_value_of_real_family_is_unique_unused_by_chapter_goals
 # 検査: def_maximum_value_of_real_family の (1)(2) を満たす値 m, m' を、有限の族 (x_i)_{i in S}（S = {0,...,n-1}、
 #       x_i in QQ、同じ値が何度も現れる族を含む）の値の中から全部取り、証明の 2 本の鎖
 #       m = x_{i0} <= m'、m' = x_{i0'} <= m の各行と、結論 m = m' を厳密に確かめる。

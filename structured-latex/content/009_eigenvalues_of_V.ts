@@ -2262,7 +2262,7 @@ b^{(k)*}Ab^{(k)}
     kind: "claim",
     title: { tex: String.raw`\exp(-A)\exp(A) = I` },
     labels: ["exp_of_negative_is_left_inverse"],
-    lean: ["Ising2D.matrixExp_neg_mul_matrixExp", "Ising2D.neg_matrix_add_self_apply", "Ising2D.neg_matrix_mul_self_apply", "Ising2D.neg_matrix_add_self", "Ising2D.neg_matrix_mul_self_comm", "Ising2D.matExp_neg_mul_matExp_tensorPow", "Ising2D.neg_tensorPow_mul_self_comm", "Ising2D.neg_tensorPow_add_self"],
+    lean: ["Ising2D.matrixExp_neg_mul_matrixExp", "Ising2D.neg_matrix_add_self_apply", "Ising2D.neg_matrix_mul_self_apply", "Ising2D.neg_matrix_add_self", "Ising2D.neg_matrix_mul_self_comm", "Ising2D.matExp_neg_mul_matExp_tensorPow"],
     statement: [
       paragraph(["指数は ", ref("def_exp"), "、符号反転は ", ref("def_matrix_negation"), "、行列の積は ", ref("mat_mult"), "、単位行列 ", math(String.raw`I := I_{\mathrm{Mat}(n,\mathbb{C})}`), " は ", ref("def_identity_matrix"), " による。"]),
       paragraph([

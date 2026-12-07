@@ -2,7 +2,7 @@
 # 部分空間・線型結合・張る・線型独立・基底・次元・直和（具体版）
 
 対応する人手証明: `structured-latex/content/002_linear_space_general.ts` の、`def_subspace` から
-`one_dimensional_subspace_is_multiples_of_nonzero_element` までのブロック。
+`matrix_of_basis_columns_has_inverse` までのブロック。
 
 記号の読み替え:
 - 人手の `Mat(m,n,ℂ)` は Lean の `Matrix ι κ ℂ`（`ι, κ` は有限型）。本文の行列の添字は `Fin m` か
@@ -499,26 +499,5 @@ theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [DecidableEq
     rw [h]
     simp [e', Matrix.one_apply, eq_comm]                      -- `e'_l` の定め方・`def_identity_matrix`
   exact ⟨C, hCP, hPC⟩
-
-section OneDimensional
-
-variable {ι κ : Type*} [Fintype ι] [Fintype κ]
-
-/-- 本文にブロックの無い補助（1 次元の部分空間が零でない元の倍数の全体であること）。 -/
-theorem one_dimensional_subspace_is_multiples_of_nonzero_element {U : Set (Matrix ι κ ℂ)} (hU : IsSubspaceMat U)
-    (hdim : matDim U hU = 1) :
-    ∃ q ∈ U, q ≠ 0 ∧ U = {A | ∃ c : ℂ, A = c • q} := by
-  obtain ⟨u, hu⟩ := matDim_spec U hU                          -- `def_dimension`・`subspace_has_basis`
-  revert u
-  rw [hdim]
-  intro u hu
-  refine ⟨u 0, hu.1.1 0, linearly_independent_family_has_no_zero_element hu.2 0,  -- `linearly_independent_family_has_no_zero_element`
-    Set.ext fun A => ⟨fun hA => ?_, ?_⟩⟩
-  · obtain ⟨c, hc⟩ := hu.1.2 A hA                             -- `def_spanning_family`
-    exact ⟨c 0, by rw [hc]; simp [matLinComb]⟩                -- `def_linear_combination`・`def_finite_sum_of_matrices`
-  · rintro ⟨c, rfl⟩
-    exact hU.smul_mem c (hu.1.1 0)                            -- `def_subspace` (iii)
-
-end OneDimensional
 
 end Ising2D

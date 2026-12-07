@@ -4,85 +4,68 @@
 対応する人手の主張は、本文から参照用ノート `structured-latex/notes/integer_momentum_route_not_adopted.ts` へ
 退避した次のものである（整数運動量の経路を本文から外したため）。本ファイルはその形式化の記録として残す。
 
-* もと `TV1_hatZ_hatY_002_claim_nesting_commutator`（ラベル `nesting_of_commutator_of_H_and_Z`）
-  — `n` 重の入れ子交換子の偶奇による閉じた形
-* もと `TV1_hatZ_hatY_005_claim_extract_taylor_coefficient`（ラベル `extract_taylor_coefficient_of_Z_Y`）
-  — 上の級数和が `cosh K_1`, `i e^{-iθ_μ} sinh K_1` 等になること
 * もと `TV1_hatZ_hatY_012_claim_TV1_TV2_actions`（ラベル `ホロノミック量子場_p142下段_1`）
-  — `T_{(V_1^{(±)})^{1/2}}`, `T_{V_2}` の作用行列が `B_1(θ_μ)`, `B_2` であること
+  — `T_{(V_1^{(±)})^{1/2}}`, `T_{V_2}` の `hat(Z)_μ^{(-)}, hat(Y)_μ` への作用の 4 式
 * もと `TV1_hatZ_hatY_018_claim_T_V_action`（ラベル `T_V_hatZ_hatY`）
   — `(T_{(V)}(hat(Z)_μ^{(-)}), T_{(V)}(hat(Y)_μ)) = (hat(Z)_μ^{(-)}, hat(Y)_μ) A(2πμ/M)`
 
-**必要十分版は `Ising2D/NecSuf/TVAction.lean`**（名前空間 `Ising2D.NecSuf`）。
-本ファイルの主要定理はそこからの特殊化として導出する。何が本質的かは必要十分版の冒頭に書いた。
-`TV_hatZ_hatY` が必要十分版 `NecSuf.actsBy_TV_sandwich`（`Ising2D/NecSuf/TVActionSandwich.lean`）の特殊化でもあることは、
-導出 `RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatYFromNecSuf.lean` の `TV_hatZ_hatY_via_sandwich` が述べる。
+## ノート `ホロノミック量子場_p142下段_1` との対応
 
-## 仮定つき版と無条件版
+4 式は、ノートの各式の鎖の行を `calc` の段に対応させて示す（`TConj_V1pmHalf_hatZMinus` ほか）。
 
-本ファイルの `TV_hatZ_hatY_of_action` / `TV_hatZ_hatY_of_action'` と
-`RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean` の `TV_psiDag_of_action` / `TV_psi_of_action` は、
-`ActsBy`（原文の行ベクトル記法）を**明示的な仮定**に取る。本ファイルはその仮定を
-`actsBy_TConj_V1pmHalf`・`actsBy_TConj_V2H2Form` で証明し、
-`TV_hatZ_hatY`（原文 `<T_V_hatZ_hatY>`）と
-`TV_psiDag` / `TV_psi`（原文 `<commutation_V_psi>`）を**無条件の定理**として与える。
+| ノートの行の根拠 | Lean |
+| --- | --- |
+| 共役写像 `T` の定義 | `TConj_apply` |
+| `V_1^{(±)}` の指数表示と、指数行列の平方根 `exp((1/2)iK_1H_1^{(±)})` | `V1pmHalfUnits`（`matExpUnits` の値）の展開 |
+| 指数行列の逆元 `exp(X)^{-1} = exp(-X)` | `matExpUnits_inv_eq_matExp_neg` |
+| `V_2` の指数表示 `(2s_2)^{M/2}exp(iK_2^*H_2)` | `V2H2FormUnits`（`smulUnits` の値）の展開 |
+| スカラー倍の行列の逆元 `(cA)^{-1} = c^{-1}A^{-1}` | `smulUnits` の逆元の展開と `matExpUnits_inv_eq_matExp_neg` |
+| スカラーは任意の元と可換（準備の第一） | `smul_mul_matrix_tensorPow` を 2 回・`mul_smul_matrix_tensorPow`・`scalar_multiple_is_associative_tensorPow` |
+| スカラーとその逆元の積は `1`（準備の第二） | `mul_inv_cancel₀`（ℂ）・`one_smul_tensorPow` |
+| exp 共役の級数展開（`exp_X_Y_exp_-X`） | `matExp_conj_eq_tsum` |
+| テイラー係数の抽出（`extract_taylor_coefficient_of_Z_Y`） | `ClaimExtractTaylorHatZHatY.lean` の `extract_taylor_*` |
+| 行ベクトルと列ベクトルの積の定義 | `ActsBy` の定義（`actsBy_TConj_V1pmHalf`・`actsBy_TConj_V2H2Form`） |
 
-## 証明の骨格（原文との対応）
+ノートは `extract_taylor_coefficient_of_Z_Y` の (h1.z)(h1.y) の `±` に `-` を選ぶ（`H_1^{(-)}` と `hat(Z)_μ^{(-)}` の組）。
+Lean の記法では `hat(Z)^{(-)} = hatZ M 1 μ`（`hatZMinus M μ`）、`H_1^{(-)} = H1 M 1` なので、一貫して `η = 1` を使う。
+ノートは `K_1, K_2^* ∈ ℝ` と置くので、4 式とそれを使う定理は `K1 K2star : ℝ` で立て、`B_1`, `B_2` の成分には像 `(K1 : ℂ)` を渡す。
+Lean の `B1mat`・`B2mat` の成分は複素数の `cosh`・`sinh` で、ノートの実数の `cosh(K_1)` の像と定義が違う。
+その読み替えは `Complex.ofReal_cosh`・`Complex.ofReal_sinh` の段で行う（ノートの行ではない）。
 
-原文が「入れ子交換子の偶奇の場合分け（`002`）→ テイラー係数の抽出（`005`）」の 2 段で
-やっていることを、Lean では **`ad X` が `span{hat(Z)_μ^{(-)}, hat(Y)_μ}` を保つ**という
-1 つの事実に集約し、2 次元不変部分空間での閉じた形 `NecSuf.exp_conj_two_dim_z` / `..._y`
-（`NecSuf/ExpConjugation.lean`。`actsBy_TConj_matExpUnits` を通して）へ渡す。
+複素数の `K_1, K_2^*` についての同じ主張と、必要十分版 `Ising2D/NecSuf/TVAction.lean`・`Ising2D/NecSuf/TVActionSandwich.lean` の
+特殊化としての導出は、導出 `RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatYFromNecSuf.lean` にある。
 
-1. `X_1 := (1/2) i K_1 H_1^{(-)}` について、`<commutator_of_H_and_Z_Y>` の (1) と (3)
-   （`lie_H1_hatZ_same`, `lie_H1_hatY`）から
+## `T_V_hatZ_hatY` の鎖
 
-     `ad X_1 (Ẑ_μ^{(-)}) = (i K_1 e^{-iθ_μ}) Ŷ_μ`,  `ad X_1 (Ŷ_μ) = (-i K_1 e^{iθ_μ}) Ẑ_μ^{(-)}`
-
-   したがって `α β = K_1^2`、すなわち `s = K_1` が取れる。
-2. `X_2 := i K_2^* H_2` について、同 (4) と (6)（`lie_H2_hatZMinus`, `lie_H2_hatY`）から
-
-     `ad X_2 (Ẑ_μ^{(-)}) = (-2 i K_2^*) Ŷ_μ`,  `ad X_2 (Ŷ_μ) = (2 i K_2^*) Ẑ_μ^{(-)}`
-
-   したがって `α β = (2K_2^*)^2`、すなわち `s = 2 K_2^*` が取れる。
-3. `exp(X) z exp(-X) = cosh(s) z + α sinhc(s) y` に代入して係数を突き合わせると、
-   `α sinhc(K_1) = i e^{-iθ_μ} sinh(K_1)` 等となり、**原文 `005` / `012` の
-   `cosh K_1`, `±i e^{∓iθ_μ} sinh K_1`, `cosh 2K_2^*`, `±i sinh 2K_2^*` と完全に一致する**
-   （`B1mat_eq_twoDimConjMat`, `B2mat_eq_twoDimConjMat` が突き合わせそのもの。この 2 本と
-   `actsBy_TConj_matExpUnits`・`actsBy_TConj_smulUnits` は経路に依らないので
-   `EigenvalueProblem/ReductionToATheta/ClaimTActionsOnCheckFromNecSuf.lean` に置き、本ファイルはそれを使う。
-   原文の誤りは見つからなかった）。
-4. `V_2` のスカラー因子 `(2s_2)^{M/2}` は共役で打ち消える（`NecSuf.conj_smul_eq`）。
-   原文が「スカラーは共役で打ち消し合う」と書いている一行がこれである。
-5. 1〜4 を `ActsBy.comp` でつないで `B_1(θ_μ) B_2 B_1(θ_μ) = A(θ_μ)`
-   （`B1_mul_B2_mul_B1_eq_AMat`）へ帰着させる。
+`T_{(V)} = T_{g_1} ∘ T_{g_2} ∘ T_{g_1}` の作用を、作用行列の合成則 `ActsBy.comp` で `B_1(θ_μ) B_2 B_1(θ_μ)` とし、
+`B_1(θ_μ) B_2 B_1(θ_μ) = A(θ_μ)`（`B1_mul_B2_mul_B1_eq_AMat`）へ帰着させる。
+仮定つき版 `TV_hatZ_hatY_of_action` / `TV_hatZ_hatY_of_action'` と
+`RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean` の `TV_psiDag_of_action` / `TV_psi_of_action` は
+`ActsBy`（ノートの行ベクトル記法）を明示的な仮定に取り、本ファイルはその仮定を
+`actsBy_TConj_V1pmHalf`・`actsBy_TConj_V2H2Form` で埋めて、`TV_hatZ_hatY`（`T_V_hatZ_hatY`）と
+`TV_psiDag` / `TV_psi`（`commutation_V_psi`）を無条件の定理として与える。
 
 ## 原文の符号の選択について
 
-原文 `012` の証明は「本主張では `hat(Z)_μ^{(-)}` に作用させるので、`±` はいずれも `-`
-（すなわち `H_1^{(-)}` と `hat(Z)_μ^{(-)}` の組）を選んで適用する」と明記している。
-Lean の記法では `hat(Z)^{(-)} = hatZ M 1 μ`、`H_1^{(-)} = H1 M 1`（引数 `η` が原文の `∓1`）
-なので、本ファイルでは一貫して `η = 1` を使う。`<commutator_of_H_and_Z_Y>` のうち
-**偽であることが判明している (2)(5)**（`RoutesNotAdopted/IntegerMomentum/ClaimCommutatorHAndHatZHatY.lean` 冒頭参照）は
-`hat(Z)^{(∓)}` すなわち逆符号の組についての式なので、**本ファイルの経路では一切使わない**。
+`commutator_of_H_and_Z_Y` のうち偽であることが判明している (2)(5)
+（`RoutesNotAdopted/IntegerMomentum/ClaimCommutatorHAndHatZHatY.lean` 冒頭参照）は
+`hat(Z)^{(∓)}` すなわち逆符号の組についての式なので、本ファイルの経路では使わない。
 
 ## 残っている仮定について
 
 `B_1 B_2 B_1 = A(θ)` には双対関係の帰結 `s_2^* c_2 = c_2^*` が要る（原文はこれを
 明示していない。`Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionTgAndTV.lean` 冒頭「原文の問題」参照）。これは
-**未形式化に由来する穴ではなく数学的に必要な仮定**なので、`hdual` として残す。
+数学的に必要な仮定なので、`hdual` として残す。
 同様に `c_1 = cosh 2K_1` 等の `IsingConst` の成分と `K_1, K_2^*` の関係も仮定として持つ。
 -/
-import Ising2D.NecSuf.TVAction
-import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheckFromNecSuf
+import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimExtractTaylorHatZHatY
+import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheck
 import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimCommutatorHAndHatZHatY
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpConjugation
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionTgAndTV
 import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionFermiPsi
 
 namespace Ising2D
-
-open Ising2D.NecSuf (sinhc twoDimConjMat)
 
 variable {M : ℕ}
 
@@ -188,91 +171,175 @@ theorem expPhase_neg_eq_exp_thetaMu (M : ℕ) (μ : ℤ) :
   push_cast
   ring
 
-/-! ## `T_{(V_1^{(-)})^{1/2}}` の作用（原文 `012` の第 1・第 2 式） -/
+/-! ## `T_{(V_1^{(-)})^{1/2}}` の作用（ノート `ホロノミック量子場_p142下段_1` の第 1・第 2 式） -/
 
-/-- `ad ((1/2) i K_1 H_1^{(-)})` は `span{hat(Z)_μ^{(-)}, hat(Y)_μ}` を保つ（`z` 側）。
-`<commutator_of_H_and_Z_Y>` (1)（`lie_H1_hatZ_same`）の帰結。 -/
-theorem ad_V1pmHalf_hatZMinus (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) :
-    (((1 / 2 : ℂ) * Complex.I * K1) • H1 M 1) * hatZMinus M μ -
-        hatZMinus M μ * (((1 / 2 : ℂ) * Complex.I * K1) • H1 M 1)
-      = (Complex.I * K1 * Complex.exp (-((thetaMu M μ : ℝ) : ℂ) * Complex.I)) • hatY M μ := by
-  rw [smul_mul_assoc, mul_smul_comm, ← smul_sub, hatZMinus_def, ← Ring.lie_def,
-    lie_H1_hatZ_same hM (by norm_num) μ, smul_smul, ← expPhase_eq_exp_neg_thetaMu]
-  congr 1
-  ring
+/-- **ノートの第 1 式**: `T_{(V_1^{(±)})^{1/2}}(hat(Z)_μ^{(-)})
+= cosh(K_1) hat(Z)_μ^{(-)} + i exp(-i2πμ/M) sinh(K_1) hat(Y)_μ`。 -/
+theorem TConj_V1pmHalf_hatZMinus (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
+    TConj (V1pmHalfUnits M (K1 : ℂ) 1) (hatZMinus M μ)
+      = Complex.cosh (K1 : ℂ) • hatZMinus M μ
+        + (Complex.I * expPhase M μ * Complex.sinh (K1 : ℂ)) • hatY M μ :=
+  calc TConj (V1pmHalfUnits M (K1 : ℂ) 1) (hatZMinus M μ)
+      -- 共役写像 `T` の定義
+      = ((V1pmHalfUnits M (K1 : ℂ) 1 : (TensorPow M)ˣ) : TensorPow M) * hatZMinus M μ *
+          (((V1pmHalfUnits M (K1 : ℂ) 1)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := TConj_apply _ _
+      -- `V_1^{(±)}` の指数表示と指数行列の平方根（`hat(Z)_μ^{(-)}` は `hatZ M 1 μ`）
+    _ = matExp (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1 M 1) * hatZ M 1 μ *
+          (((matExpUnits (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1 M 1))⁻¹ : (TensorPow M)ˣ) :
+            TensorPow M) := rfl
+      -- 指数行列の逆元 `exp(X)^{-1} = exp(-X)`
+    _ = matExp (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1 M 1) * hatZ M 1 μ *
+          matExp (-(((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1 M 1)) := by
+        rw [matExpUnits_inv_eq_matExp_neg]
+      -- exp 共役の級数展開（`exp_X_Y_exp_-X`）
+    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ •
+          adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1 M 1) n (hatZ M 1 μ) :=
+        matExp_conj_eq_tsum _ _
+      -- テイラー係数の抽出 (h1.z)（`±` は `-`）
+    _ = Complex.cosh (K1 : ℂ) • hatZMinus M μ
+          + (Complex.I * expPhase M μ * Complex.sinh (K1 : ℂ)) • hatY M μ :=
+        (extract_taylor_H1_hatZ hM (by norm_num) K1 μ).2.trans (by
+          rw [Complex.ofReal_cosh, Complex.ofReal_sinh])
+          -- 右の `rw` は値の像 `(cosh K_1)_ℂ` を複素数の `cosh` で書き直す段（ノートの行ではない）
 
-/-- 同上（`y` 側）。`<commutator_of_H_and_Z_Y>` (3)（`lie_H1_hatY`）の帰結。 -/
-theorem ad_V1pmHalf_hatY (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) :
-    (((1 / 2 : ℂ) * Complex.I * K1) • H1 M 1) * hatY M μ -
-        hatY M μ * (((1 / 2 : ℂ) * Complex.I * K1) • H1 M 1)
-      = (-Complex.I * K1 * Complex.exp (((thetaMu M μ : ℝ) : ℂ) * Complex.I)) •
-          hatZMinus M μ := by
-  rw [smul_mul_assoc, mul_smul_comm, ← smul_sub, ← Ring.lie_def,
-    lie_H1_hatY hM (by norm_num) μ, smul_smul, ← expPhase_neg_eq_exp_thetaMu, hatZMinus_def]
-  congr 1
-  ring
+/-- **ノートの第 2 式**: `T_{(V_1^{(±)})^{1/2}}(hat(Y)_μ)
+= -i exp(i2πμ/M) sinh(K_1) hat(Z)_μ^{(-)} + cosh(K_1) hat(Y)_μ`。 -/
+theorem TConj_V1pmHalf_hatY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
+    TConj (V1pmHalfUnits M (K1 : ℂ) 1) (hatY M μ)
+      = (-Complex.I * expPhase M (-μ) * Complex.sinh (K1 : ℂ)) • hatZMinus M μ
+        + Complex.cosh (K1 : ℂ) • hatY M μ :=
+  calc TConj (V1pmHalfUnits M (K1 : ℂ) 1) (hatY M μ)
+      -- 共役写像 `T` の定義
+      = ((V1pmHalfUnits M (K1 : ℂ) 1 : (TensorPow M)ˣ) : TensorPow M) * hatY M μ *
+          (((V1pmHalfUnits M (K1 : ℂ) 1)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := TConj_apply _ _
+      -- `V_1^{(±)}` の指数表示と指数行列の平方根
+    _ = matExp (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1 M 1) * hatY M μ *
+          (((matExpUnits (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1 M 1))⁻¹ : (TensorPow M)ˣ) :
+            TensorPow M) := rfl
+      -- 指数行列の逆元 `exp(X)^{-1} = exp(-X)`
+    _ = matExp (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1 M 1) * hatY M μ *
+          matExp (-(((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1 M 1)) := by
+        rw [matExpUnits_inv_eq_matExp_neg]
+      -- exp 共役の級数展開（`exp_X_Y_exp_-X`）
+    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ •
+          adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1 M 1) n (hatY M μ) :=
+        matExp_conj_eq_tsum _ _
+      -- テイラー係数の抽出 (h1.y)（`±` は `-`）
+    _ = (-Complex.I * expPhase M (-μ) * Complex.sinh (K1 : ℂ)) • hatZMinus M μ
+          + Complex.cosh (K1 : ℂ) • hatY M μ :=
+        (extract_taylor_H1_hatY hM (by norm_num) K1 μ).2.trans (by
+          rw [Complex.ofReal_cosh, Complex.ofReal_sinh])
+          -- 右の `rw` は値の像 `(cosh K_1)_ℂ` を複素数の `cosh` で書き直す段（ノートの行ではない）
 
-/-- `e^{-iθ} e^{iθ} = 1`。 -/
-private theorem exp_neg_mul_exp (θ : ℂ) :
-    Complex.exp (-θ * Complex.I) * Complex.exp (θ * Complex.I) = 1 := by
-  rw [← Complex.exp_add]
-  simp
+/-- **ノート `ホロノミック量子場_p142下段_1` の第 1・第 2 式を 2 列に並べたもの**:
+`(T_{(V_1^{(±)})^{1/2}}(hat(Z)_μ^{(-)}), T_{(V_1^{(±)})^{1/2}}(hat(Y)_μ)) = (hat(Z)_μ^{(-)}, hat(Y)_μ) B_1(θ_μ)`。
+最後の行（行ベクトルと列ベクトルの積の定義）は `ActsBy` の定義で、`B_1(θ_μ)` の成分と突き合わせる。 -/
+theorem actsBy_TConj_V1pmHalf (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
+    ActsBy (TConj (V1pmHalfUnits M (K1 : ℂ) 1)) (hatZMinus M μ) (hatY M μ)
+      (B1mat (K1 : ℂ) ((thetaMu M μ : ℝ) : ℂ)) := by
+  constructor
+  · rw [TConj_V1pmHalf_hatZMinus hM K1 μ, B1mat_zero_zero, B1mat_one_zero,
+      expPhase_eq_exp_neg_thetaMu]
+  · rw [TConj_V1pmHalf_hatY hM K1 μ, B1mat_zero_one, B1mat_one_one,
+      expPhase_neg_eq_exp_thetaMu]
 
-/-- **原文 `012` の第 1・第 2 式**（`T_{(V_1^{(±)})^{1/2}}` の作用行列は `B_1(θ_μ)`）。
-原文が明示的な仮定として置いていたものを、ここで**証明する**。 -/
-theorem actsBy_TConj_V1pmHalf (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) :
-    ActsBy (TConj (V1pmHalfUnits M K1 1)) (hatZMinus M μ) (hatY M μ)
-      (B1mat K1 ((thetaMu M μ : ℝ) : ℂ)) := by
-  rw [B1mat_eq_twoDimConjMat]
-  refine actsBy_TConj_matExpUnits (ad_V1pmHalf_hatZMinus hM K1 μ) (ad_V1pmHalf_hatY hM K1 μ) ?_
-  -- `αβ = (i K_1 e^{-iθ})(-i K_1 e^{iθ}) = K_1^2`（`i^2 = -1` と `e^{-iθ}e^{iθ} = 1`）
-  have h := exp_neg_mul_exp ((thetaMu M μ : ℝ) : ℂ)
-  have hI : Complex.I * Complex.I = -1 := Complex.I_mul_I
-  linear_combination (-(K1 ^ 2)) * h +
-    (K1 ^ 2 * Complex.exp (-((thetaMu M μ : ℝ) : ℂ) * Complex.I) *
-      Complex.exp (((thetaMu M μ : ℝ) : ℂ) * Complex.I)) * hI
+/-! ## `T_{V_2}` の作用（ノート `ホロノミック量子場_p142下段_1` の第 3・第 4 式） -/
 
-/-! ## `T_{V_2}` の作用（原文 `012` の第 3・第 4 式） -/
+/-- **ノートの第 3 式**: `T_{V_2}(hat(Z)_μ^{(-)}) = cosh(2K_2^*) hat(Z)_μ^{(-)} - i sinh(2K_2^*) hat(Y)_μ`。
+`V_2` は指数表示 `(2s_2)^{M/2} exp(iK_2^*H_2)`（`V2H2FormUnits`）。 -/
+theorem TConj_V2H2Form_hatZMinus (hM : M ≠ 0) {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℝ) (μ : ℤ) :
+    TConj (V2H2FormUnits M hs2 (K2star : ℂ)) (hatZMinus M μ)
+      = ((Real.cosh (2 * K2star) : ℝ) : ℂ) • hatZMinus M μ
+          + (-Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • hatY M μ := by
+  set c : ℂ := (((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) with hc
+  set Y : TensorPow M := (Complex.I * (K2star : ℂ)) • H2 M with hY
+  have hcne : c ≠ 0 := rpow_two_s2_ne_zero hs2 M
+  calc TConj (V2H2FormUnits M hs2 (K2star : ℂ)) (hatZMinus M μ)
+      = ((V2H2FormUnits M hs2 (K2star : ℂ) : (TensorPow M)ˣ) : TensorPow M) * hatZMinus M μ *
+          (((V2H2FormUnits M hs2 (K2star : ℂ))⁻¹ : (TensorPow M)ˣ) : TensorPow M) :=
+        TConj_apply _ _                                    -- 共役写像 `T` の定義
+    _ = (c • matExp Y) * hatZ M 1 μ * (((smulUnits c hcne (matExpUnits Y))⁻¹ : (TensorPow M)ˣ) :
+          TensorPow M) := rfl                              -- `V_2` の指数表示
+    _ = (c • matExp Y) * hatZ M 1 μ * (c⁻¹ • (((matExpUnits Y)⁻¹ : (TensorPow M)ˣ) : TensorPow M)) :=
+        rfl                                                -- スカラー倍の行列の逆元 `(cA)^{-1} = c^{-1}A^{-1}`
+    _ = (c • matExp Y) * hatZ M 1 μ * (c⁻¹ • matExp (-Y)) := by
+        rw [matExpUnits_inv_eq_matExp_neg]                 -- 指数行列の逆元 `exp(Y)^{-1} = exp(-Y)`
+    _ = (c • (matExp Y * hatZ M 1 μ)) * (c⁻¹ • matExp (-Y)) := by
+        rw [smul_mul_matrix_tensorPow]                     -- スカラーは任意の元と可換（準備の第一）
+    _ = c • ((matExp Y * hatZ M 1 μ) * (c⁻¹ • matExp (-Y))) :=
+        smul_mul_matrix_tensorPow _ _ _                    -- スカラーは任意の元と可換（準備の第一）
+    _ = c • (c⁻¹ • ((matExp Y * hatZ M 1 μ) * matExp (-Y))) := by
+        rw [mul_smul_matrix_tensorPow]                     -- スカラーは任意の元と可換（準備の第一）
+    _ = (c * c⁻¹) • ((matExp Y * hatZ M 1 μ) * matExp (-Y)) :=
+        scalar_multiple_is_associative_tensorPow _ _ _     -- スカラー倍の結合律
+    _ = (1 : ℂ) • ((matExp Y * hatZ M 1 μ) * matExp (-Y)) := by
+        rw [mul_inv_cancel₀ hcne]                          -- スカラーとその逆元の積は `1`（準備の第二）
+    _ = (matExp Y * hatZ M 1 μ) * matExp (-Y) :=
+        one_smul_tensorPow _                               -- `1` はスカラー倍の単位元
+    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow Y n (hatZ M 1 μ) :=
+        matExp_conj_eq_tsum _ _                            -- exp 共役の級数展開（`exp_X_Y_exp_-X`）
+    _ = ((Real.cosh (2 * K2star) : ℝ) : ℂ) • hatZMinus M μ
+          + (-Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • hatY M μ :=
+        (extract_taylor_H2_hatZMinus hM K2star μ).2        -- テイラー係数の抽出 (h2.z−)
 
-/-- `ad (i K_2^* H_2)` は `span{hat(Z)_μ^{(-)}, hat(Y)_μ}` を保つ（`z` 側）。
-`<commutator_of_H_and_Z_Y>` (4)（`lie_H2_hatZMinus`）の帰結。 -/
-theorem ad_V2H2Form_hatZMinus (hM : M ≠ 0) (K2star : ℂ) (μ : ℤ) :
-    ((Complex.I * K2star) • H2 M) * hatZMinus M μ -
-        hatZMinus M μ * ((Complex.I * K2star) • H2 M)
-      = (-(2 * Complex.I * K2star)) • hatY M μ := by
-  rw [smul_mul_assoc, mul_smul_comm, ← smul_sub, hatZMinus_def, ← Ring.lie_def,
-    lie_H2_hatZMinus hM μ, smul_smul]
-  congr 1
-  ring
+/-- **ノートの第 4 式**: `T_{V_2}(hat(Y)_μ) = i sinh(2K_2^*) hat(Z)_μ^{(-)} + cosh(2K_2^*) hat(Y)_μ`。
+`TConj_V2H2Form_hatZMinus` と同じ段の分け方。 -/
+theorem TConj_V2H2Form_hatY (hM : M ≠ 0) {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℝ) (μ : ℤ) :
+    TConj (V2H2FormUnits M hs2 (K2star : ℂ)) (hatY M μ)
+      = (Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • hatZMinus M μ
+          + ((Real.cosh (2 * K2star) : ℝ) : ℂ) • hatY M μ := by
+  set c : ℂ := (((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) with hc
+  set Y : TensorPow M := (Complex.I * (K2star : ℂ)) • H2 M with hY
+  have hcne : c ≠ 0 := rpow_two_s2_ne_zero hs2 M
+  calc TConj (V2H2FormUnits M hs2 (K2star : ℂ)) (hatY M μ)
+      = ((V2H2FormUnits M hs2 (K2star : ℂ) : (TensorPow M)ˣ) : TensorPow M) * hatY M μ *
+          (((V2H2FormUnits M hs2 (K2star : ℂ))⁻¹ : (TensorPow M)ˣ) : TensorPow M) :=
+        TConj_apply _ _                                    -- 共役写像 `T` の定義
+    _ = (c • matExp Y) * hatY M μ * (((smulUnits c hcne (matExpUnits Y))⁻¹ : (TensorPow M)ˣ) :
+          TensorPow M) := rfl                              -- `V_2` の指数表示
+    _ = (c • matExp Y) * hatY M μ * (c⁻¹ • (((matExpUnits Y)⁻¹ : (TensorPow M)ˣ) : TensorPow M)) :=
+        rfl                                                -- スカラー倍の行列の逆元 `(cA)^{-1} = c^{-1}A^{-1}`
+    _ = (c • matExp Y) * hatY M μ * (c⁻¹ • matExp (-Y)) := by
+        rw [matExpUnits_inv_eq_matExp_neg]                 -- 指数行列の逆元 `exp(Y)^{-1} = exp(-Y)`
+    _ = (c • (matExp Y * hatY M μ)) * (c⁻¹ • matExp (-Y)) := by
+        rw [smul_mul_matrix_tensorPow]                     -- スカラーは任意の元と可換（準備の第一）
+    _ = c • ((matExp Y * hatY M μ) * (c⁻¹ • matExp (-Y))) :=
+        smul_mul_matrix_tensorPow _ _ _                    -- スカラーは任意の元と可換（準備の第一）
+    _ = c • (c⁻¹ • ((matExp Y * hatY M μ) * matExp (-Y))) := by
+        rw [mul_smul_matrix_tensorPow]                     -- スカラーは任意の元と可換（準備の第一）
+    _ = (c * c⁻¹) • ((matExp Y * hatY M μ) * matExp (-Y)) :=
+        scalar_multiple_is_associative_tensorPow _ _ _     -- スカラー倍の結合律
+    _ = (1 : ℂ) • ((matExp Y * hatY M μ) * matExp (-Y)) := by
+        rw [mul_inv_cancel₀ hcne]                          -- スカラーとその逆元の積は `1`（準備の第二）
+    _ = (matExp Y * hatY M μ) * matExp (-Y) :=
+        one_smul_tensorPow _                               -- `1` はスカラー倍の単位元
+    _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ • adPow Y n (hatY M μ) :=
+        matExp_conj_eq_tsum _ _                            -- exp 共役の級数展開（`exp_X_Y_exp_-X`）
+    _ = (Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • hatZMinus M μ
+          + ((Real.cosh (2 * K2star) : ℝ) : ℂ) • hatY M μ :=
+        (extract_taylor_H2_hatY hM K2star μ).2             -- テイラー係数の抽出 (h2.y)
 
-/-- 同上（`y` 側）。`<commutator_of_H_and_Z_Y>` (6)（`lie_H2_hatY`）の帰結。 -/
-theorem ad_V2H2Form_hatY (hM : M ≠ 0) (K2star : ℂ) (μ : ℤ) :
-    ((Complex.I * K2star) • H2 M) * hatY M μ - hatY M μ * ((Complex.I * K2star) • H2 M)
-      = (2 * Complex.I * K2star) • hatZMinus M μ := by
-  rw [smul_mul_assoc, mul_smul_comm, ← smul_sub, ← Ring.lie_def, lie_H2_hatY hM μ, smul_smul,
-    hatZMinus_def]
-  congr 1
-  ring
-
-/-- **原文 `012` の第 3・第 4 式**（`T_{V_2}` の作用行列は `B_2`）。
-`V_2` のスカラー因子 `(2s_2)^{M/2}` は共役で打ち消える。 -/
-theorem actsBy_TConj_V2H2Form (hM : M ≠ 0) {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℂ) (μ : ℤ) :
-    ActsBy (TConj (V2H2FormUnits M hs2 K2star)) (hatZMinus M μ) (hatY M μ)
-      (B2mat K2star) := by
-  rw [B2mat_eq_twoDimConjMat]
-  refine actsBy_TConj_smulUnits _ ?_
-  refine actsBy_TConj_matExpUnits (ad_V2H2Form_hatZMinus hM K2star μ) (ad_V2H2Form_hatY hM K2star μ) ?_
-  ring_nf
-  rw [Complex.I_sq]
-  ring
+/-- **ノート `ホロノミック量子場_p142下段_1` の第 3・第 4 式を 2 列に並べたもの**:
+`(T_{V_2}(hat(Z)_μ^{(-)}), T_{V_2}(hat(Y)_μ)) = (hat(Z)_μ^{(-)}, hat(Y)_μ) B_2`。 -/
+theorem actsBy_TConj_V2H2Form (hM : M ≠ 0) {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℝ) (μ : ℤ) :
+    ActsBy (TConj (V2H2FormUnits M hs2 (K2star : ℂ))) (hatZMinus M μ) (hatY M μ)
+      (B2mat (K2star : ℂ)) := by
+  constructor
+  · rw [TConj_V2H2Form_hatZMinus hM hs2 K2star μ, B2mat_zero_zero, B2mat_one_zero]
+    -- `B2mat` の成分は複素数の `cosh`・`sinh` で、ノートの実数の `cosh(2K_2^*)` の像と定義が違う。
+    -- その読み替えの段（ノートの行ではない）
+    simp only [Complex.ofReal_cosh, Complex.ofReal_sinh, Complex.ofReal_mul, ← complex_two_eq_ofReal_two]
+  · rw [TConj_V2H2Form_hatY hM hs2 K2star μ, B2mat_zero_one, B2mat_one_one]
+    -- `B2mat` の成分の読み替えの段（上と同じ。ノートの行ではない）
+    simp only [Complex.ofReal_cosh, Complex.ofReal_sinh, Complex.ofReal_mul, ← complex_two_eq_ofReal_two]
 
 /-! ## `T_{(V)}` の `hat(Z)^{(-)}, hat(Y)` への作用（仮定つき） -/
 
 /-- **原文 `T_V_hatZ_hatY`（仮定つきの形）**。
 
-`hT1`, `hT2` は原文 `ホロノミック量子場_p142下段_1` の内容で、ここでは仮定として受け取る。
+`hT1`, `hT2` はノート `ホロノミック量子場_p142下段_1` の内容で、ここでは仮定として受け取る。
 仮定から先（合成則による `B_1 B_2 B_1` の計算と `B_1 B_2 B_1 = A(θ)`）をここで証明する。
-仮定は下の `actsBy_TConj_V1pmHalf`・`actsBy_TConj_V2H2Form` で埋まり、無条件版が `TV_hatZ_hatY` である。 -/
+仮定は上の `actsBy_TConj_V1pmHalf`・`actsBy_TConj_V2H2Form` で埋まり、無条件版が `TV_hatZ_hatY` である。 -/
 theorem TV_hatZ_hatY_of_action (K : IsingConst) (μ : ℤ) (K1 K2star : ℂ) (θ : ℝ)
     (T1 T2 : TensorPow M → TensorPow M)
     (hT1lin : PreservesLinComb T1) (hT2lin : PreservesLinComb T2)
@@ -316,16 +383,16 @@ theorem TV_hatZ_hatY_of_action' (K : IsingConst) (μ : ℤ) (K1 K2star : ℂ) (�
 残る仮定は「`IsingConst` の成分が `K_1, K_2^*` の双曲線関数であること」と
 双対関係の帰結 `hdual : s_2^* c_2 = c_2^*` だけで、いずれも**数学的に必要**な仮定である
 （未形式化に由来する仮定は残っていない）。 -/
-theorem TV_hatZ_hatY (hM : M ≠ 0) (K : IsingConst) (μ : ℤ) (K1 K2star : ℂ)
+theorem TV_hatZ_hatY (hM : M ≠ 0) (K : IsingConst) (μ : ℤ) (K1 K2star : ℝ)
     {s2 : ℝ} (hs2 : 0 < s2)
-    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
-    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
-    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
-    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
+    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * (K1 : ℂ)))
+    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * (K1 : ℂ)))
+    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (K2star : ℂ)))
+    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (K2star : ℂ)))
     (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    ActsBy (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star))
+    ActsBy (TV (V1pmHalfUnits M (K1 : ℂ) 1) (V2H2FormUnits M hs2 (K2star : ℂ)))
       (hatZMinus M μ) (hatY M μ) (AMat K (thetaMu M μ)) :=
-  TV_hatZ_hatY_of_action' K μ K1 K2star (thetaMu M μ) _ _
+  TV_hatZ_hatY_of_action' K μ (K1 : ℂ) (K2star : ℂ) (thetaMu M μ) _ _
     (actsBy_TConj_V1pmHalf hM K1 μ) (actsBy_TConj_V2H2Form hM hs2 K2star μ)
     hc1 hs1 hc2star hs2star hdual
 
@@ -337,45 +404,45 @@ variable (K : IsingConst)
 
 `RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean` の `TV_psiDag_of_action` が持っていた
 `ActsBy` の仮定 `hT` を `TV_hatZ_hatY` で埋めた形。 -/
-theorem TV_psiDag (hM : M ≠ 0) (μ : ℤ) (t : ℂ) (K1 K2star : ℂ) {s2 : ℝ} (hs2 : 0 < s2)
+theorem TV_psiDag (hM : M ≠ 0) (μ : ℤ) (t : ℂ) (K1 K2star : ℝ) {s2 : ℝ} (hs2 : 0 < s2)
     (ht : t ^ 2 = gamma2 K (thetaMu M μ) * gamma2 K (-thetaMu M μ))
     (hg : gamma2 K (thetaMu M μ) ≠ 0)
-    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
-    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
-    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
-    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
+    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * (K1 : ℂ)))
+    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * (K1 : ℂ)))
+    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (K2star : ℂ)))
+    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (K2star : ℂ)))
     (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)) (psiDag K M μ t)
+    (TV (V1pmHalfUnits M (K1 : ℂ) 1) (V2H2FormUnits M hs2 (K2star : ℂ))) (psiDag K M μ t)
       = Dmat K (thetaMu M μ) t 0 0 • psiDag K M μ t :=
   TV_psiDag_of_action K hM μ t ht hg _ (TV_preservesLinComb _ _)
     (TV_hatZ_hatY hM K μ K1 K2star hs2 hc1 hs1 hc2star hs2star hdual)
 
 /-- **原文 `<commutation_V_psi>` 第 2 式（無条件版）**: `T_{(V)}(ψ_μ) = λ_{-,μ} ψ_μ`。 -/
-theorem TV_psi (hM : M ≠ 0) (μ : ℤ) (t : ℂ) (K1 K2star : ℂ) {s2 : ℝ} (hs2 : 0 < s2)
+theorem TV_psi (hM : M ≠ 0) (μ : ℤ) (t : ℂ) (K1 K2star : ℝ) {s2 : ℝ} (hs2 : 0 < s2)
     (ht : t ^ 2 = gamma2 K (thetaMu M μ) * gamma2 K (-thetaMu M μ))
     (hg : gamma2 K (thetaMu M μ) ≠ 0)
-    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
-    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
-    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
-    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
+    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * (K1 : ℂ)))
+    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * (K1 : ℂ)))
+    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (K2star : ℂ)))
+    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (K2star : ℂ)))
     (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)) (psi K M μ t)
+    (TV (V1pmHalfUnits M (K1 : ℂ) 1) (V2H2FormUnits M hs2 (K2star : ℂ))) (psi K M μ t)
       = Dmat K (thetaMu M μ) t 1 1 • psi K M μ t :=
   TV_psi_of_action K hM μ t ht hg _ (TV_preservesLinComb _ _)
     (TV_hatZ_hatY hM K μ K1 K2star hs2 hc1 hs1 hc2star hs2star hdual)
 
 /-- 上の 2 式を原文の `λ_{±,μ} = γ_1(θ_μ) ∓ i t` の明示形で書いた無条件版。 -/
-theorem TV_psiDag_psi (hM : M ≠ 0) (μ : ℤ) (t : ℂ) (K1 K2star : ℂ) {s2 : ℝ} (hs2 : 0 < s2)
+theorem TV_psiDag_psi (hM : M ≠ 0) (μ : ℤ) (t : ℂ) (K1 K2star : ℝ) {s2 : ℝ} (hs2 : 0 < s2)
     (ht : t ^ 2 = gamma2 K (thetaMu M μ) * gamma2 K (-thetaMu M μ))
     (hg : gamma2 K (thetaMu M μ) ≠ 0)
-    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
-    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))
-    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * K2star))
-    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * K2star))
+    (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * (K1 : ℂ)))
+    (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * (K1 : ℂ)))
+    (hc2star : (K.c2star : ℂ) = Complex.cosh (2 * (K2star : ℂ)))
+    (hs2star : (K.s2star : ℂ) = Complex.sinh (2 * (K2star : ℂ)))
     (hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ)) :
-    (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)) (psiDag K M μ t)
+    (TV (V1pmHalfUnits M (K1 : ℂ) 1) (V2H2FormUnits M hs2 (K2star : ℂ))) (psiDag K M μ t)
         = (gamma1 K (thetaMu M μ) - Complex.I * t) • psiDag K M μ t
-      ∧ (TV (V1pmHalfUnits M K1 1) (V2H2FormUnits M hs2 K2star)) (psi K M μ t)
+      ∧ (TV (V1pmHalfUnits M (K1 : ℂ) 1) (V2H2FormUnits M hs2 (K2star : ℂ))) (psi K M μ t)
         = (gamma1 K (thetaMu M μ) + Complex.I * t) • psi K M μ t :=
   TV_psiDag_psi_of_action K hM μ t ht hg _ (TV_preservesLinComb _ _)
     (TV_hatZ_hatY hM K μ K1 K2star hs2 hc1 hs1 hc2star hs2star hdual)

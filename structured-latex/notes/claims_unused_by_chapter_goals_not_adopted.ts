@@ -54,6 +54,11 @@ import type { Label } from "../schema.ts";
 // 本文のどのブロックの主張と証明からも引かれない。brianhall_exc14 を引くのは参照用ノート 005_exp_conjugation_lie_route.ts だけで、
 // そこでの参照は 〔ラベル〕 の文字列に置き換えた。
 
+// 2026-12-07 に、同じ指示で、def_maximum_value_of_real_family・maximum_value_of_real_family_is_unique・
+// def_max_of_real_family を定義文・主張文と証明ごと足した。理由: 三つの具体版は Lean の最終定理に繋がらず、本文で三つを
+// 引くのは三つどうしだけで、ほかに引くのはこのファイルの V_plus_eigenvalues_with_c_value_and_strict_maximum だけである。
+// そこでの参照は 〔ラベル〕 の文字列に置き換えた。
+
 const NOT_ADOPTED = paragraph<Label>([
   "【本文不採用。理由: 本文のどの章のゴールの主張の証明もこの主張を引かず、本文のどこからも使われないため。】",
 ]);
@@ -3498,9 +3503,9 @@ A(\tilde\theta_\mu)
           " は族 ",
           math(String.raw`(\check\Lambda_\epsilon)_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}}`),
           " の ",
-          ref("def_maximum_value_of_real_family"),
+          "〔def_maximum_value_of_real_family〕",
           " の意味の最大値であり、",
-          ref("def_max_of_real_family"),
+          "〔def_max_of_real_family〕",
           " の記号で ",
           math(String.raw`\max_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)}`),
           " である。",
@@ -3567,7 +3572,7 @@ V^{(+)}
         " が族 ",
         math(String.raw`(\check\Lambda_\epsilon)_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}}`),
         " の最大値であることを、",
-        ref("def_maximum_value_of_real_family"),
+        "〔def_maximum_value_of_real_family〕",
         " の (1)(2) で示す。(1) ",
         math(String.raw`(1,\dots,1) \in \{0,1\}^{\check{\mathcal{M}}}`),
         " について ",
@@ -3604,7 +3609,7 @@ V^{(+)}
       ]),
       displayMath(
         String.raw`\max_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)}
-\qquad (\because\ \blkref{def_max_of_real_family}\ \text{と}\ \blkref{maximum_value_of_real_family_is_unique})`,
+\qquad (\because\ \text{〔def\_max\_of\_real\_family〕}\ \text{と}\ \text{〔maximum\_value\_of\_real\_family\_is\_unique〕})`,
       ),
       paragraph(["である。"]),
     ],
@@ -5105,6 +5110,126 @@ u+\overline{u}
         " の完備性）である。Step 1 は ",
         math(String.raw`\mathrm{M}(n,\mathbb{C})`),
         " の環構造だけを使う純代数的な議論である。",
+      ]),
+    ],
+  },
+  {
+    id: "note_calc_formulae_definition_maximum_value_of_real_family_unused_by_chapter_goals",
+    targets: ["eigenvalues_of_V_plus", "max_eigenvalue_of_V_plus_simple"],
+    title: { text: "実数の族の最大値" },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/000_calculation_formulae_00_09.ts の定義ブロック calc_formulae_definition_maximum_value_of_real_family。labels: def_maximum_value_of_real_family。定義文を保存する。）"]),
+      paragraph([
+        "集合 ",
+        math(String.raw`S`),
+        " と、",
+        math(String.raw`S`),
+        " の元 ",
+        math(String.raw`i`),
+        " ごとに一つの実数 ",
+        math(String.raw`x_i \in \mathbb{R}`),
+        " を与える族 ",
+        math(String.raw`(x_i)_{i \in S}`),
+        " について、実数 ",
+        math(String.raw`m \in \mathbb{R}`),
+        " が族 ",
+        math(String.raw`(x_i)_{i \in S}`),
+        " の最大値であるとは、次の二つが成り立つことをいう。",
+      ]),
+      displayMath(String.raw`\text{(1)}\quad \text{ある}\ i_0 \in S\ \text{について}\ x_{i_0} = m,
+\qquad
+\text{(2)}\quad \text{すべての}\ i \in S\ \text{について}\ x_i \leq m`),
+      paragraph([
+        "順序 ",
+        math(String.raw`\leq`),
+        " は ",
+        math(String.raw`\mathbb{R}`),
+        " の順序である。",
+      ]),
+    ],
+  },
+  {
+    id: "note_calc_formulae_claim_maximum_value_of_real_family_is_unique_unused_by_chapter_goals",
+    targets: ["eigenvalues_of_V_plus", "max_eigenvalue_of_V_plus_simple"],
+    title: { text: "実数の族の最大値は一つしかない" },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/000_calculation_formulae_00_09.ts の主張ブロック calc_formulae_claim_maximum_value_of_real_family_is_unique。labels: maximum_value_of_real_family_is_unique。主張文と証明を保存する。）"]),
+      paragraph([
+        "集合 ",
+        math(String.raw`S`),
+        " 上の実数の族 ",
+        math(String.raw`(x_i)_{i \in S}`),
+        " について、",
+        math(String.raw`m, m' \in \mathbb{R}`),
+        " がどちらも ",
+        "〔def_maximum_value_of_real_family〕",
+        " の意味で族 ",
+        math(String.raw`(x_i)_{i \in S}`),
+        " の最大値ならば、",
+        math(String.raw`m = m'`),
+        " である。",
+      ]),
+      paragraph(["証明"]),
+      paragraph([
+        math(String.raw`x_{i_0} = m`),
+        " となる ",
+        math(String.raw`i_0 \in S`),
+        " と、",
+        math(String.raw`x_{i_0'} = m'`),
+        " となる ",
+        math(String.raw`i_0' \in S`),
+        " を取る。",
+      ]),
+      displayMath(String.raw`i_0,\ i_0' \in S\ \text{が取れる}
+\qquad \bigl(\because\ m, m'\ \text{それぞれについて}\ \text{〔def\_maximum\_value\_of\_real\_family〕}\ \text{の (1)}\bigr)`),
+      displayMath(String.raw`\begin{aligned}
+m
+&= x_{i_0}
+&&\bigl(\because\ i_0\ \text{の取り方}\bigr)\\
+&\leq m'
+&&\bigl(\because\ m'\ \text{について}\ \text{〔def\_maximum\_value\_of\_real\_family〕}\ \text{(2) を}\ i = i_0\ \text{で使う}\bigr)
+\end{aligned}`),
+      paragraph(["であり、"]),
+      displayMath(String.raw`\begin{aligned}
+m'
+&= x_{i_0'}
+&&\bigl(\because\ i_0'\ \text{の取り方}\bigr)\\
+&\leq m
+&&\bigl(\because\ m\ \text{について}\ \text{〔def\_maximum\_value\_of\_real\_family〕}\ \text{(2) を}\ i = i_0'\ \text{で使う}\bigr)
+\end{aligned}`),
+      paragraph(["である。よって"]),
+      displayMath(String.raw`m = m'
+\qquad \bigl(\because\ \text{上の二本の鎖の}\ m \leq m'\ \text{と}\ m' \leq m\ \text{に}\ \mathbb{R}\ \text{の順序の反対称律を使う}\bigr)`),
+      paragraph(["である。"]),
+    ],
+  },
+  {
+    id: "note_calc_formulae_definition_max_of_real_family_unused_by_chapter_goals",
+    targets: ["eigenvalues_of_V_plus", "max_eigenvalue_of_V_plus_simple"],
+    title: { text: "実数の族の最大値の記号 max" },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/000_calculation_formulae_00_09.ts の定義ブロック calc_formulae_definition_max_of_real_family。labels: def_max_of_real_family。定義文を保存する。）"]),
+      paragraph([
+        "集合 ",
+        math(String.raw`S`),
+        " 上の実数の族 ",
+        math(String.raw`(x_i)_{i \in S}`),
+        " が ",
+        "〔def_maximum_value_of_real_family〕",
+        " の意味の最大値をもつとき、その最大値を",
+      ]),
+      displayMath(String.raw`\max_{i \in S} x_i \in \mathbb{R}`),
+      paragraph([
+        "と書く。最大値は ",
+        "〔maximum_value_of_real_family_is_unique〕",
+        " により一つしかないので、この記号は一つの実数を指す。",
+        math(String.raw`S`),
+        " が文脈から分かるときは ",
+        math(String.raw`\max_{i} x_i`),
+        " とも書く。",
       ]),
     ],
   },

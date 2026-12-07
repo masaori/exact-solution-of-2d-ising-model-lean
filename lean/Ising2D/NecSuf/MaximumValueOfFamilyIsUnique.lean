@@ -1,8 +1,8 @@
 /-
 # 族の最大値は一つしかない（**必要十分版**）
 
-対応する人手証明のラベル: `maximum_value_of_real_family_is_unique`（`structured-latex/content/000_calculation_formulae_00_09.ts`）。
-具体版は `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionMaximumValueOfRealFamily.lean` の
+対応する人手証明のラベル: `maximum_value_of_real_family_is_unique`（参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`）。
+具体版は `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/DefinitionMaximumValueOfRealFamily.lean` の
 `maximum_value_of_real_family_is_unique`、特殊化は同じフォルダの `DefinitionMaximumValueOfRealFamilyFromNecSuf.lean`。
 
 ## 効いているもの / 効いていないもの

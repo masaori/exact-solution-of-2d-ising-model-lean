@@ -4,8 +4,8 @@
 
 **対象ラベル**: `maximum_value_of_real_family_is_unique` （structured-latex 側の安定識別子）
 
-- ファイル: `structured-latex/content/000_calculation_formulae_00_09.ts`
-- ブロック: `calc_formulae_claim_maximum_value_of_real_family_is_unique`（実数の族の最大値は一つしかない）
+- ファイル: `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`
+- ブロック: `note_calc_formulae_claim_maximum_value_of_real_family_is_unique_unused_by_chapter_goals`（実数の族の最大値は一つしかない。もと本文の `calc_formulae_claim_maximum_value_of_real_family_is_unique`）
 - 範囲: 主張と、証明の 2 本の 2 行の鎖（`m = x_{i_0} ≤ m'`・`m' = x_{i_0'} ≤ m`）と反対称律の結論
 
 ## 証明の行との対応
@@ -23,7 +23,8 @@
 ## 実行方法
 
 ```bash
-bash sagemath/tools/run-all-checks.sh maximum_value_of_real_family_is_unique
+cd sagemath/_old/claims-unused-by-chapter-goals/maximum_value_of_real_family_is_unique
+sage check_uniqueness_chain.sage
 ```
 
 実行ログは `logs/` に保存してある（2026-11-04）。

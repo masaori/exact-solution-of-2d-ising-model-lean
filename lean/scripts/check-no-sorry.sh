@@ -171,7 +171,6 @@ targets=(
   Ising2D.eigenvalue_equation_solution_set_is_subspace
   Ising2D.concatenated_bases_of_direct_sum_form_basis
   Ising2D.matrix_of_basis_columns_has_inverse
-  Ising2D.one_dimensional_subspace_is_multiples_of_nonzero_element
   Ising2D.subspace_has_basis_of_necSuf
   Ising2D.one_dimensional_subspace_is_multiples_of_nonzero_element_of_necSuf
   Ising2D.matrix_of_basis_columns_has_inverse_of_necSuf
@@ -2115,8 +2114,6 @@ targets=(
   Ising2D.matrix_sub_eq_zero_iff_tensorPow
   Ising2D.matrix_sub_eq_zero_iff_tensorPow_of_necSuf
   Ising2D.matExp_neg_mul_matExp_tensorPow_of_necSuf
-  Ising2D.neg_tensorPow_mul_self_comm
-  Ising2D.neg_tensorPow_add_self
   Ising2D.vec_sub_eq_zero_iff_tensorPow
   Ising2D.identity_matrix_mulVec_tensorPow
   Ising2D.vec_sub_eq_zero_iff_tensorPow_of_necSuf
