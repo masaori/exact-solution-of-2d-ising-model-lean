@@ -193,7 +193,6 @@ export const ALL_LABELS = [
   "def_finite_sum_of_matrices_from_index_zero",
   "def_finite_sum_of_real_numbers",
   "def_first_dual_coupling_constant",
-  "def_frobenius_inner_product",
   "def_gamma1_gamma2_of_theta",
   "def_gamma_theta",
   "def_global_spin_flip_matrix",

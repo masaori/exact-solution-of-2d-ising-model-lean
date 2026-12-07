@@ -69,6 +69,13 @@ import type { Label } from "../schema.ts";
 // 主張と証明ごと足した。理由: 二つを引くのは本文の記号の一覧 def_transfer_matrix_symbols だけで、本文のどのブロックの証明も
 // 根拠として引かない。前者の具体版は最終定理に繋がらず、後者は具体版を持たなかった。
 
+// 2026-12-07 に、同じ指示で、def_frobenius_inner_product を定義文ごと足した。理由: 具体版が無く、本文で引くのは
+// def_ad_X_matrix の「M(n,C) は def_frobenius_inner_product のもの」だけで、内積そのものは本文のどの主張と証明も使わない。
+// def_ad_X_matrix には M(n,C) が成分が C に属する n×n 行列全体であることを直接書き、このファイルと
+// 005_exp_conjugation_lie_route.ts での参照は 〔ラベル〕 の文字列に置き換えた。もとの定義は M(n;C) を C^{n×n} と「同一視する」と
+// 書いており（証明の書き方の「同一視をしない」に反する）、def_ad_X_matrix が使わない内積の定義から集合を借りていたので、
+// 集合は def_ad_X_matrix に直接書くのが正しい形である。
+
 const NOT_ADOPTED = paragraph<Label>([
   "【本文不採用。理由: 本文のどの章のゴールの主張の証明もこの主張を引かず、本文のどこからも使われないため。】",
 
@@ -4424,8 +4431,46 @@ V^{(+)}
     ],
   },
   {
+    id: "note_exp_conjugation_proof_003_definition_frobenius_inner_product_unused_by_chapter_goals",
+    targets: ["def_ad_X_matrix"],
+    title: { tex: String.raw`M(n;\mathbb{C}) \text{ の Frobenius 内積}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/005_exp_conjugation_proof.ts の定義ブロック exp_conjugation_proof_003_definition_M_n_C_convergence。labels: def_frobenius_inner_product。定義文を保存する。）"]),
+      paragraph([
+        math(String.raw`n \in \mathbb{Z}_{\ge 1}`),
+        " とし、",
+        math(String.raw`M(n;\mathbb{C}) := \mathrm{Mat}(n,\mathbb{C})`),
+        " を ",
+        math(String.raw`\mathbb{C}^{n\times n}`),
+        "（成分が ",
+        ref("definition_of_cc"),
+        " の ",
+        math(String.raw`\mathbb{C}`),
+        " に属する ",
+        math(String.raw`n\times n`),
+        " 配列全体）と同一視する。以下、",
+        math(String.raw`A=(a_{ij})_{1\le i,j\le n},\ B=(b_{ij})_{1\le i,j\le n}\in M(n;\mathbb{C})`),
+        " とする。",
+      ]),
+      paragraph([
+        ref("def_hermitian_positive_definite"), " の共役転置、", ref("mat_mult"), " の行列積と ", ref("def_trace"), " のトレースを使い、Frobenius 内積 ",
+        math(String.raw`\langle\cdot,\cdot\rangle : M(n;\mathbb{C})\times M(n;\mathbb{C})\to\mathbb{C}`),
+        " を",
+      ]),
+      displayMath(String.raw`\langle A, B\rangle := \mathrm{tr}\!\left(A^{*}B\right)`),
+      paragraph([
+        "と定める。成分表示と内積の基本性質は後続の内積の性質の主張で成分計算から示す。この ",
+        math(String.raw`\langle\cdot,\cdot\rangle`),
+        " のノルムは既出の成分公式 ",
+        ref("def_matrix_norm"),
+        " を使う。後続の内積の性質の主張で、この内積から得る長さと同じ値になることを示す。",
+      ]),
+    ],
+  },
+  {
     id: "note_exp_conjugation_proof_003b_claim_frobenius_inner_product_axioms_unused_by_chapter_goals",
-    targets: ["def_frobenius_inner_product"],
+    targets: ["def_ad_X_matrix"],
     title: { text: "Frobenius 内積の性質（Hermite 内積の公理と Cauchy--Schwarz の不等式）" },
     body: [
       NOT_ADOPTED,
@@ -4444,7 +4489,7 @@ V^{(+)}
         "、",
         math(String.raw`\mathrm{Re}`),
         " は ",
-        ref("def_frobenius_inner_product"), "、複素共役は ", ref("def_complex_conjugate"), "、実部は ", ref("def_real_imag_parts"), " のものとする。次が成り立つ。",
+        "〔def_frobenius_inner_product〕", "、複素共役は ", ref("def_complex_conjugate"), "、実部は ", ref("def_real_imag_parts"), " のものとする。次が成り立つ。",
       ]),
       list([
         [
