@@ -7,7 +7,7 @@
  * 「型検査は通っているが、実は何も検出していない」状態を否定する
  * （実際、集約モジュールを tsconfig の include に入れ忘れて検査が無効化されていた事故がある）。
  *
- * **入力言語そのものの検査は、システム側の `structured-latex/tools/negative-type-test.ts`
+ * **入力言語そのものの検査は、システム側の `structured-latex-system/tools/negative-type-test.ts`
  * が同じ形で持っている**（見出しに本文、level の範囲、タイトルの空、`proof` の打ち間違い、
  * ファイル跨ぎの id・ラベル重複、ノートの targets ほか）。ここに残すのは、
  * **このプロジェクトの生成物とメタデータ宣言でしか確かめられないもの**だけである:
