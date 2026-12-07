@@ -1,3 +1,4 @@
+2026-12-08: Kaufman・SML の段の道具1 を済ませた。論文の道具は submodule `structured-latex-system/`（masaori/structured-latex を 16e9bc283 に固定）を読み、このリポジトリだけで `npm run check` と `npm run build:pdf` が通る（初回は `git submodule update --init structured-latex-system` と、その中と `structured-latex/` での `pnpm install`）。PDF の組めない文字 22 件と版面からはみ出す 3 行は生成器の側で直した（本文は不変）。
 2026-12-08: Lean の点検の件数を記録した（分離 0・繋がり 0・一般論 0・一対一 18）。一対一の 18 行は全て、本文が注・断り・出典で別の主張を引く行で、代表の判断待ちである（`gamma1_lower_bound_all_theta`→`cosine_at_most_one` も同じ種類と確かめた）。Kaufman・SML の段の行「道具1」は本文のブロックも Lean も変えないので、点検の完了を待たずに始めてよいことにした（runbook「始める時点」）。
 2026-12-07: 係数変換と入れ子交換子の帰納法で、本文が用いる実数係数と複素指数級数の収束を具体版で同じ順序に引いた。一対一の台帳は二行減った。本文と SageMath は不変。
 2026-12-07: 交換子計算の具体版で、同じ添字の Z・Y の二乗を反交換関係の三式から導いた。本文の準備と同じく、2 倍した等式を得て 2≠0 で割る。従来の二乗補題は主の証明から使われなくなったため消し、参照用の経路だけに要る計算はその経路で示した。本文と SageMath は不変。一対一の台帳は一行減った。

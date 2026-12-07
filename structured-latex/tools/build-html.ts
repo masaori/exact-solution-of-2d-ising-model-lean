@@ -30,19 +30,19 @@ import {
   CHAPTER_NAVIGATION_CSS,
   CHAPTER_NAVIGATION_SCRIPT,
   renderChapterNavigation,
-} from "../../../structured-latex/renderers/html/chapter-navigation.ts";
-import { DIAGRAM_CSS, renderDiagramHtml } from "../../../structured-latex/renderers/html/diagram.ts";
+} from "../../structured-latex-system/renderers/html/chapter-navigation.ts";
+import { DIAGRAM_CSS, renderDiagramHtml } from "../../structured-latex-system/renderers/html/diagram.ts";
 import {
   describeDiagramLayoutError,
   layoutDiagram,
-} from "../../../structured-latex/renderers/diagram/layout.ts";
+} from "../../structured-latex-system/renderers/diagram/layout.ts";
 import {
   THEOREM_STANDING_CSS,
   renderMainTheoremLead,
   renderStandingAwareBlock,
-} from "../../../structured-latex/renderers/html/theorem-standing.ts";
-import { standingOf } from "../../../structured-latex/domain-model/index.ts";
-import { chapterNumberAt } from "../../../structured-latex/renderers/chapter-numbering.ts";
+} from "../../structured-latex-system/renderers/html/theorem-standing.ts";
+import { standingOf } from "../../structured-latex-system/domain-model/index.ts";
+import { chapterNumberAt } from "../../structured-latex-system/renderers/chapter-numbering.ts";
 import type {
   FigureBlock,
   HeadingBlock,

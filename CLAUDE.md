@@ -97,16 +97,16 @@
 
 - **構造化テキストのシステム**（入力言語の正本。ブロック・ノード・ラベル・ノートの定義、検査、解決（採番・参照解決）、
   生成器、LaTeX / PDF / HTML のレンダラー）は、**このリポジトリに置かない**。`masaori/math` の 8 つの研究が使う部品と
-  別々に変わらないためである。いまは、論文側の `structured-latex/` が `masaori/math` のリポジトリ直下の `structured-latex/` を
-  相対パス（`../../structured-latex/`）で読む。このため論文の道具（`npm run check`・`npm run gen`・`build:html`・`build:pdf`）は、
-  このリポジトリが `masaori/math` の `exact-solution-of-2d-ising-model/` に submodule として置かれた所でだけ動く。
-  システムは単体のリポジトリ `masaori/structured-latex` へ切り出され、このリポジトリは版を固定してそれを読む形に変わる
-  （2026-12-05 の代表の指示。[docs/tasks/english-translation-state.md](docs/tasks/english-translation-state.md) の行「英道具1」）。
-  **入力言語の定義を論文側へ複製しない**
+  別々に変わらないためである。システムは単体のリポジトリ `masaori/structured-latex` にあり（2026-12-05 の代表の指示で
+  `masaori/math` から切り出した）、このリポジトリはそれを submodule `structured-latex-system/` として版を固定して読む。
+  論文側の `structured-latex/` は `../structured-latex-system/`（`tools/` からは `../../structured-latex-system/`）を相対パスで読む。
+  このため論文の道具（`npm run check`・`npm run gen`・`build:html`・`build:pdf`）は、このリポジトリだけを clone した所で、
+  `git submodule update --init` の後に動く。版を進めるときは、`structured-latex-system/` の固定先を進め、論文の `npm run check` と
+  `npm run build:pdf` が通ることを確かめてからコミットする。**入力言語の定義を論文側へ複製しない**
 - `scripts/lean-concrete-necsuf-separation/`・`scripts/lean-concrete-general-theory/` — Lean の具体版と必要十分版の分離、
   具体版が mathlib の一般論を使っていないことの検査（下の「検証」）。`masaori/math` のリポジトリ直下の `scripts/` から写したもの
 
-> 紛らわしいので注意: `masaori/math` のリポジトリ直下の `structured-latex/` は**システム**、
+> 紛らわしいので注意: このリポジトリ直下の `structured-latex-system/` は**システム**（submodule）、
 > このリポジトリ直下の `structured-latex/` は**この論文の中身**（`content/` 等）である。
 
 ## 全体構成
@@ -121,7 +121,7 @@
 │   ├── ゴール台帳.md      # このリポジトリのゴールの正本
 │   └── tasks/             # タスク管理・作業指示書（runbook と状態台帳）
 ├── structured-latex/      # 証明本体の正本（構造化テキスト）
-│   ├── schema.ts          # システム（../../structured-latex/）の入口。
+│   ├── schema.ts          # システム（../structured-latex-system/）の入口。
 │   │                      # **入力言語の定義はここに複製しない**。生成された Label を受け取り、
 │   │                      # プロジェクト固有メタデータを宣言し、ファクトリを具体化するだけ
 │   ├── labels.generated.ts # 自動生成: 実在ラベルのユニオン型（参照はこの型しか指せない）
@@ -146,7 +146,8 @@
 閲覧用HTMLは `structured-latex/content/` から直接生成する。
 
 ```sh
-(cd ../structured-latex && pnpm install)       # masaori/math のシステム（初回のみ。submodule の置き場で）
+git submodule update --init structured-latex-system  # システム（初回のみ）
+(cd structured-latex-system && pnpm install)   # システムの依存（初回のみ）
 (cd structured-latex && pnpm install)          # 論文側（初回のみ）
 (cd structured-latex && npm run build:html)    # build/document.html
 ```
@@ -173,15 +174,15 @@
 
 - `(cd structured-latex && npm run check)` — 生成ラベルの鮮度 → **型検査** → 実行時検証 →
   移行漏れ検出 → 負テスト → 実行時検証テスト を一括で回す
-  （初回のみ `(cd ../structured-latex && pnpm install)` と `(cd structured-latex && pnpm install)`。Node 22.18 以降が必要。
-  上の「共通ツール」のとおり、`masaori/math` の submodule の置き場でだけ動く）
+  （初回のみ `git submodule update --init structured-latex-system`・`(cd structured-latex-system && pnpm install)`・
+  `(cd structured-latex && pnpm install)`。Node 22.18 以降が必要。PDF には tectonic が要る）
   - 型検査で落ちるもの: 存在しないラベルへの `ref` / ノートの `targets`、未登録ラベルの宣言、
     **id・ラベル・ノート id の重複（ファイル跨ぎも）**、見出しへの本文混入、本文ブロックの `notes`、
     見出し `level` の範囲、タイトルの空、`conversion.status` の綴り、フィールド名の打ち間違い
   - 何が型で落ち、何が型では無理か（根拠つき）は
-    `masaori/math` の `structured-latex/docs/type-coverage.md`（システム側が正本）
-  - ラベル・ブロックを増減したら `npm run gen`（実体は `masaori/math` のリポジトリ直下のシステムの生成器
-    `node ../../structured-latex/codegen/structured-text-index/cli.ts --project .`）で
+    `structured-latex-system/docs/type-coverage.md`（システム側が正本）
+  - ラベル・ブロックを増減したら `npm run gen`（実体はシステムの生成器
+    `node ../structured-latex-system/codegen/structured-text-index/cli.ts --project .`）で
     生成物を作り直す（忘れると型検査が落ちる）
   - **ソース形式は TypeScript に統一する**（`.mjs` は使わない。混在させない）
 - `node structured-latex/tools/validate-content.ts` — スキーマ・ラベル重複・**未解決参照**・

@@ -25,9 +25,9 @@
 
 次が全て成り立てば完了である。
 
-1. **論文の道具がこのリポジトリ単独で動く。** いまは `structured-latex/schema.ts` が `../../structured-latex/domain-model/`、
+1. **論文の道具がこのリポジトリ単独で動く。** 以前は `structured-latex/schema.ts` が `../../structured-latex/domain-model/`、
    `tools/build-latex.ts` が `../../../structured-latex/renderers/`、`npm run gen` が `../../structured-latex/codegen/` を読み、
-   元のリポジトリ masaori/math の部品が無いと動かない。部品は単体のリポジトリ masaori/structured-latex へ切り出す
+   元のリポジトリ masaori/math の部品が無いと動かなかった（2026-12-08 に Kaufman・SML の段の行「道具1」で直した）。部品は単体のリポジトリ masaori/structured-latex へ切り出す
    （2026-12-05 の代表の指示で、masaori/math から切り出す）。このリポジトリは、版を固定して masaori/structured-latex を読む形に変え、
    このリポジトリだけを clone した場所で `npm run check` と `npm run build:pdf` が通る。部品をこのリポジトリへ写さない。
    写すと masaori/math の 8 つの研究が使う部品と別々に変わるためである。

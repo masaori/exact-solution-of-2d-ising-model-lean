@@ -1,0 +1,3 @@
+[submodule "structured-latex-system"]
+	path = structured-latex-system
+	url = ../structured-latex.git

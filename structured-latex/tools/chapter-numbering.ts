@@ -4,6 +4,6 @@
  * 第 0 章から振る。文書の最初の章（章立て）が第 0 章になる。
  */
 
-import type { ChapterNumbering } from "../../../structured-latex/renderers/chapter-numbering.ts";
+import type { ChapterNumbering } from "../../structured-latex-system/renderers/chapter-numbering.ts";
 
 export const CHAPTER_NUMBERING: ChapterNumbering = { firstChapterNumber: 0 };

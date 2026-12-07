@@ -1,7 +1,7 @@
 # 構造化テキストの検査: このプロジェクト固有の事情
 
 **入力言語（ブロック・ノード・ラベル・ノートの語彙）の検査については、
-リポジトリ直下の [`structured-latex/docs/type-coverage.md`](../../structured-latex/docs/type-coverage.md)
+システム（リポジトリ直下の submodule `structured-latex-system/`）の [`docs/type-coverage.md`](../structured-latex-system/docs/type-coverage.md)
 が正本である。** 何が型で落ち、何が実行時に残るか、その根拠（`const` 型引数と余剰プロパティ検査、
 末尾再帰と TS2589、集約モジュールの include 漏れ）はすべてそちらに集約した。
 
@@ -133,5 +133,5 @@ npm run check     # 生成物の鮮度 → 型検査 → 実行時検証 → 移
 ```
 
 ラベル・ブロックを増減したら `npm run gen`（＝システムの生成器
-`node ../../structured-latex/codegen/structured-text-index/cli.ts --project .`）で
+`node ../structured-latex-system/codegen/structured-text-index/cli.ts --project .`）で
 生成物を作り直す（忘れると型検査が落ちるので、取りこぼしにはならない）。

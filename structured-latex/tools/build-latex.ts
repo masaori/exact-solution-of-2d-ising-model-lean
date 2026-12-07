@@ -34,11 +34,11 @@ import { join } from "node:path";
 import {
   describeDiagramLayoutError,
   layoutDiagram,
-} from "../../../structured-latex/renderers/diagram/layout.ts";
+} from "../../structured-latex-system/renderers/diagram/layout.ts";
 import {
   DIAGRAM_TIKZ_PREAMBLE,
   renderDiagramTikz,
-} from "../../../structured-latex/renderers/latex/diagram.ts";
+} from "../../structured-latex-system/renderers/latex/diagram.ts";
 import type {
   FigureBlock,
   HeadingBlock,
@@ -46,10 +46,10 @@ import type {
   TheoremLikeBlock,
   TheoremLikeKind,
 } from "../schema.ts";
-import { latexChapterCounterSetup } from "../../../structured-latex/renderers/chapter-numbering.ts";
+import { latexChapterCounterSetup } from "../../structured-latex-system/renderers/chapter-numbering.ts";
 import { CHAPTER_NUMBERING } from "./chapter-numbering.ts";
 import { loadContentFiles, structuredLatexDir } from "./content-modules.ts";
-import { escapeText } from "./latex-escape.ts";
+import { escapeText, inlineMathForLatex, mathForLatex } from "./latex-escape.ts";
 
 /**
  * 和文フォント。既定は macOS のヒラギノ（手元の作業環境）。
@@ -373,7 +373,7 @@ function renderTitle(
   blockId = "(title)",
 ): string {
   if (title === null || title === undefined) return "";
-  if (title.tex !== undefined) return `$${title.tex}$`;
+  if (title.tex !== undefined) return `$${mathForLatex(title.tex)}$`;
   const text = title.text ?? "";
   // 地の文と同じく、数式記法らしき文字は素の文字として組まれてしまう
   // （実測: タイトルの "2^M" が上付きにならない）。
@@ -404,7 +404,7 @@ function renderNode(node: Node, blockId: string): string {
       }
       return escapeText(node.value);
     case "math":
-      return `$${node.tex}$`;
+      return `$${inlineMathForLatex(node.tex)}$`;
     case "displayMath":
       return renderDisplayMath(node.tex);
     case "paragraph":
@@ -451,7 +451,7 @@ function renderNode(node: Node, blockId: string): string {
       return renderDiagramTikz(
         layout.data,
         (title) =>
-          title.map((part) => (part.type === "text" ? escapeText(part.value) : `$${part.tex}$`)).join(""),
+          title.map((part) => (part.type === "text" ? escapeText(part.value) : `$${mathForLatex(part.tex)}$`)).join(""),
         { maxWidthPt: DIAGRAM_MAX_WIDTH_PT, maxHeightPt: DIAGRAM_MAX_HEIGHT_PT },
       );
     }
@@ -463,7 +463,8 @@ function renderNode(node: Node, blockId: string): string {
  * ただし `\tag` は箱の中では使えない（amsmath: "\tag not allowed here"）ので、
  * その 1 件だけは素の `equation*` で組む。
  */
-function renderDisplayMath(tex: string): string {
+function renderDisplayMath(rawTex: string): string {
+  const tex = mathForLatex(rawTex);
   if (tex.includes("\\tag")) {
     return `\\begin{equation*}\n${tex}\n\\end{equation*}`;
   }

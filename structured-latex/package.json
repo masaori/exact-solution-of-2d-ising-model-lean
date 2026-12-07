@@ -7,8 +7,8 @@
   "scripts": {
     "inventory:organization": "node tools/build-flat-inventory.ts",
     "build:organization-artifact": "node tools/build-organization-artifact.ts",
-    "gen": "node ../../structured-latex/codegen/structured-text-index/cli.ts --project .",
-    "check:generated": "node ../../structured-latex/codegen/structured-text-index/cli.ts --project . --check",
+    "gen": "node ../structured-latex-system/codegen/structured-text-index/cli.ts --project .",
+    "check:generated": "node ../structured-latex-system/codegen/structured-text-index/cli.ts --project . --check",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "validate": "node tools/validate-content.ts",
     "check:exp-notation": "node tools/codemod-e-power-to-exp.ts --check",

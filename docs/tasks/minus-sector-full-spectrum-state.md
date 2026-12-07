@@ -10,7 +10,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 
 | 行 | 中身 | 依存 | 主に触るファイル | 状態 |
 | --- | --- | --- | --- | --- |
-| 道具1 | 英訳の段の状態台帳から移した行。`schema.ts`・`tools/`・`npm run gen` が相対パスで読む部品（`domain-model/`・`renderers/`・`codegen/`）を、版を固定した masaori/structured-latex から読む形に変え、このリポジトリだけで `npm run check` と `npm run build:pdf` を通す（英訳の runbook のゴールラインの 1。`build:pdf` が組めない文字 22 件もここで直す） | なし（Lean の点検の完了を待たない。masaori/structured-latex の切り出しは済んだ） | `structured-latex/schema.ts`、`structured-latex/tools/`、`structured-latex/package.json` | 未着手 |
+| 道具1 | 英訳の段の状態台帳から移した行。`schema.ts`・`tools/`・`npm run gen` が相対パスで読む部品（`domain-model/`・`renderers/`・`codegen/`）を、版を固定した masaori/structured-latex から読む形に変え、このリポジトリだけで `npm run check` と `npm run build:pdf` を通す（英訳の runbook のゴールラインの 1。`build:pdf` が組めない文字 22 件もここで直す） | なし（Lean の点検の完了を待たない。masaori/structured-latex の切り出しは済んだ） | `structured-latex/schema.ts`、`structured-latex/tools/`、`structured-latex/package.json` | 済み |
 | 本文1 | `𝓕^{(−)}`・`P^{(−)}`・`H_1^{(−)}`・`V_1^{(−)}`・`V^{(−)}`・`WP^{(−)} = V^{(−)}P^{(−)}`・`Z` のセクター分解を、ノート `minus_sector_not_adopted.ts` からいまの記法で移す。検算を付ける | 道具1 | `eigenvalue_problem_minus_sector_diagonalization.ts`（新）、`minus_sector_not_adopted.ts` | 未着手 |
 | 本文2 | 整数運動量の Fourier 変換（`μ = 1,…,M`、対 `μ ↔ M − μ`、零モード `μ = M`、`M` 偶数の `μ = M/2`）と `A(θ_μ)` の分解・対角化を、ノート `integer_momentum_route_not_adopted.ts` から移す。零モードの値を符号つきの `e(0) = 2(K_2^* − K_1)` で定め、`γ(0) = |e(0)|` を示す | 本文1 | 同上の章、`integer_momentum_route_not_adopted.ts` | 未着手 |
 | 本文3 | `V^{(−)} = cV'^{(−)}`、`c = (2 sinh 2K_2)^{M/2}`、数演算子と同時固有空間、全空間の `2^M` 個の固有値 | 本文2 | 同上の章、同上のノート | 未着手 |
@@ -58,3 +58,10 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
   `../../structured-latex/` と `../../../structured-latex/` を指す参照（domain-model・renderers・codegen・tsconfig）を新しい置き場へ直し、版を 16e9bc283 以降に固定する。
   Actions で読むなら、masaori/structured-latex を読むだけの鍵をこのリポジトリの secret に置く。
 - 2026-12-08: 道具1 の依存から Lean の点検の完了を外した。道具1 は本文のブロックも Lean も変えず、点検の台帳を増やさない。点検の残りは代表の判断待ちだけになっている。
+- 2026-12-08: 道具1 を済ませた。masaori/structured-latex をリポジトリ直下の submodule `structured-latex-system/` として 16e9bc283 に固定し、
+  `schema.ts`・`tsconfig.json`・`package.json` の `gen`・`tools/` の参照をそこへ向けた。このリポジトリだけの作業ツリーで
+  `npm run check` と `npm run build:pdf`（620 ページ、未解決参照・組めない文字・版面からはみ出す行が 0 件）が通る。
+  組めない文字 22 件は、題の平文の `⊤`・`ℝ`（欧文・和文のどちらのフォントにも無い）と、数式の中に直に書いた「。」「、」（XeLaTeX の数式は和文フォントへ切り替えない）だった。
+  生成器が前者を数式の記号として、後者を `\text{}` で包んで組むようにした（本文は変えていない）。
+  あわせて、行内数式のカンマの後と地の文の「/」の後で改行できるようにし、版面からはみ出していた 3 行を直した。
+  masaori/math の submodule の置き場で道具を使うときは、入れ子の submodule `structured-latex-system/` も初期化する。

@@ -10,7 +10,7 @@ The original `.typ` files remain untouched.
 ## 入力言語の正本はここではない（重要）
 
 **構造化テキストという入力言語（ブロック・ノード・ラベル・ノートの語彙と検査）の正本は、
-リポジトリ直下の [`structured-latex/`](../../structured-latex/README.md)（システム）が 1 つだけ持つ。**
+リポジトリ直下の submodule [`structured-latex-system/`](../structured-latex-system/README.md)（システム。masaori/structured-latex を版を固定して読む）が 1 つだけ持つ。**
 このディレクトリはその**使う側**であり、言語の定義を複製しない。
 
 `schema.ts` がやることは 3 つだけである。
@@ -59,7 +59,7 @@ The original `.typ` files remain untouched.
 それを指す `ref` が一斉に型エラーになることで改名漏れが分かる、という守り方になる。
 
 **何が型で落ち、何が型では落とせないのか（およびその根拠）は
-システムの [docs/type-coverage.md](../../structured-latex/docs/type-coverage.md) が正本である。**
+システムの [docs/type-coverage.md](../structured-latex-system/docs/type-coverage.md) が正本である。**
 このプロジェクト固有の事情（未変換 Typst 記法・`\otimes` の混入検査、`conversion` の扱い）は
 [docs/type-coverage.md](../docs/type-coverage.md) に残してある。
 
@@ -194,7 +194,7 @@ npm run check
 
 ```sh
 # 生成物（ラベル型・集約モジュール）を再生成する。生成器はシステム側にある。
-node ../structured-latex/codegen/structured-text-index/cli.ts --project structured-latex
+node structured-latex-system/codegen/structured-text-index/cli.ts --project structured-latex
 node structured-latex/tools/build-latex.ts --pdf      # 最終成果物（PDF）を生成
 node structured-latex/tools/validate-content.ts       # 実行時検証
 node structured-latex/tools/verify-no-lost-proofs.ts  # 移行漏れ検出

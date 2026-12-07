@@ -16,7 +16,7 @@ import type {
   LabelsOf,
   Note,
   NoteIdsOf,
-} from '../../structured-latex/domain-model/index.ts'
+} from '../structured-latex-system/domain-model/index.ts'
 import type { AnyLocaleLabel, Label, TranslationOnlyLabel } from './labels.generated.ts'
 import blocks_000_calculation_formulae_00_09 from './content/000_calculation_formulae_00_09.ts'
 import blocks_000_calculation_formulae_10_19 from './content/000_calculation_formulae_10_19.ts'

@@ -4,8 +4,8 @@
  *
  * 型検査（`tsc -p tsconfig.json --noEmit`）と役割を分ける:
  *   - **コンパイル時**に落ちるもの（存在しないラベルへの ref / targets、id・ラベルの重複、
- *     kind ごとのフィールド、targets の空配列 ほか）は、システム（リポジトリ直下
- *     `structured-latex/`）が持つ入力言語の型と `document.generated.ts` が担当する。
+ *     kind ごとのフィールド、targets の空配列 ほか）は、システム（リポジトリ直下の
+ *     submodule `structured-latex-system/`）が持つ入力言語の型と `document.generated.ts` が担当する。
  *     ここでの再検査は、型を経由せずに値が作られる経路（動的生成・`as` による回避）への保険であり、
  *     システムの `createRuntimeSchema`（**throw せず Result を返す**）を使う。
  *   - **型では表現できないもの**（未変換 Typst 記法の混入、抽象テンソル積 `\otimes` の混入、

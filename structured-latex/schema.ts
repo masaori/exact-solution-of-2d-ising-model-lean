@@ -2,7 +2,7 @@
  * このプロジェクトの構造化テキストの**入口**。
  *
  * **入力言語（ブロック・ノード・ラベル・ノートの語彙と検査）の正本は、
- * リポジトリ直下の `structured-latex/`（システム）にある。ここには複製しない。**
+ * リポジトリ直下の submodule `structured-latex-system/`（システム）にある。ここには複製しない。**
  * このファイルがやることは 3 つだけである（システムの docs/domain-model.md §5.4）。
  *
  *   1. 生成された `Label`（content に実在するラベルのユニオン型）を受け取る
@@ -22,7 +22,7 @@ import { z } from "zod";
 import {
   createRuntimeSchema,
   createStructuredTextSchema,
-} from "../../structured-latex/domain-model/index.ts";
+} from "../structured-latex-system/domain-model/index.ts";
 import type {
   Block,
   FigureBlock as SystemFigureBlock,
@@ -30,7 +30,7 @@ import type {
   Node as SystemNode,
   Note as SystemNote,
   TheoremLikeBlock as SystemTheoremLikeBlock,
-} from "../../structured-latex/domain-model/index.ts";
+} from "../structured-latex-system/domain-model/index.ts";
 import type { Label } from "./labels.generated.ts";
 
 export type { Label };
@@ -108,7 +108,7 @@ export {
   paragraph,
   text,
   todo,
-} from "../../structured-latex/domain-model/index.ts";
+} from "../structured-latex-system/domain-model/index.ts";
 
 // --- 型（システムから再エクスポート。ラベル束縛だけこのプロジェクトで固定する） ---
 
@@ -126,7 +126,7 @@ export type {
   Title,
   TitleContent,
   TodoNode,
-} from "../../structured-latex/domain-model/index.ts";
+} from "../structured-latex-system/domain-model/index.ts";
 
 export type {
   Assert,
@@ -135,9 +135,9 @@ export type {
   FindDuplicate,
   LabelsOf,
   NoteIdsOf,
-} from "../../structured-latex/domain-model/index.ts";
+} from "../structured-latex-system/domain-model/index.ts";
 
-export type { Result, ValidationIssue } from "../../structured-latex/domain-model/index.ts";
+export type { Result, ValidationIssue } from "../structured-latex-system/domain-model/index.ts";
 
 /** 本文中のノード。参照の宛先は content に実在するラベルだけ。 */
 export type Node = SystemNode<Label>;

@@ -50,9 +50,8 @@ Zenodo は `.zenodo.json` があるとそちらだけを読み、`CITATION.cff` 
 - `lean/*ledger*.txt`、`lean/mathlib-symbols-*.txt` と、それを読む検査のスクリプト: 改修の管理の台帳である。
   主定理の正しさは `check-end-to-end.sh` と `check-no-sorry.sh` で確かめられる。
 - `lean/README.md`、`lean/docs/`: 元のリポジトリ（masaori/math）の道筋を指していて、このリポジトリ単独では辿れない。
-- `structured-latex/`（人手証明の正本）: PDF を組む `tools/build-latex.ts` が元のリポジトリの
-  `structured-latex/renderers/` を読み込むので、このリポジトリ単独では組めない。英訳の段で単独で組めるようにし、
-  英語版の PDF を公開に足す（arXiv の段階でも要る）。
+- `structured-latex/`（人手証明の正本）: PDF を組む道具は submodule `structured-latex-system/`（masaori/structured-latex。非公開）を
+  読むので、公開用リポジトリでは組めない。PDF は組んだものを公開に足す。英訳の段で英語版の PDF も足す（arXiv の段階でも要る）。
 - `Ising(自著).typst`、`_old/`、`sage/`、`sagemath/` ほか直下のメモ: 元の原稿と途中の検討である。
   `Ising(自著).typst` には共著者の連絡先が書いてある。
 

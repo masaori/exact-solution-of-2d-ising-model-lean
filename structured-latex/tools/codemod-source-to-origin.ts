@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 由来の書き方を、システム（リポジトリ直下 `structured-latex/`）の入力言語へ合わせるコードモッド。
+ * 由来の書き方を、システム（リポジトリ直下の submodule `structured-latex-system/`）の入力言語へ合わせるコードモッド。
  *
  * 先行実装（このプロジェクトの旧 `schema.ts`）はブロックへ `sourcePath` / `sourceOrdinal` を
  * **必須**で持たせていた。システムはこれを `origin?: { path, ordinal }` へ一般化し、
