@@ -226,7 +226,7 @@ theorem Vprime_mul_Qproj (g : F.Idx → ℝ) (T : Finset F.Idx) :
       (𝓝 (Complex.exp G • Q)) :=
     tendsto_iff_norm_sub_tendsto_zero.2
       (smul_matrix_tendsto_of_tensorPow _ _ Q
-        ((complex_sequence_tendsto_iff _ _).1 (CheckFermiSetup.complex_exp_partial_sum_tendsto G)))
+        ((complex_sequence_tendsto_iff _ _).1 ((CheckFermiSetup.complex_exp_partial_sum_tendsto G).1)))
   calc F.Vprime g * Q
       = limUnder atTop (fun K => F.partialExpSum g K * Q) := hEQ.limUnder_eq.symm
                                                         -- 左辺 `E_K Q_ε` は `V' Q_ε` に収束する（極限の一意性）

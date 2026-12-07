@@ -4,14 +4,14 @@
 対応する人手証明のラベル: **`cosh_sinh_coefficient_conversion_for_check`**。
 人手証明と 1 対 1 の具体版は `EigenvalueProblem/ReductionToATheta/ClaimCoefficientConversion.lean` にある。
 
-具体版の手順は「生成子のスカラー倍 → `nesting_of_commutator_of_H_and_check_Z` の代入 → スカラーの整理と補題 2」である。
+具体版の手順は「生成子のスカラー倍 → `nesting_of_commutator_of_H_and_check_Z` の代入 → 係数の冪の帰納法」である。
 ここでは同じ手順のまま、前の 2 段を必要十分版の特殊化に差し替えて 8 本を得る。
 
 - **生成子のスカラー倍**（人手の準備 `(⋆)`）は必要十分版 `Ising2D.NecSuf.iterComm_smul_left`（`Ising2D/NecSuf/IteratedCommutatorSmul.lean`）の特殊化
   `adPow_smul_left_of_necSuf` で当てる。
 - **代入する入れ子交換子**は必要十分版 `Ising2D.NecSuf.nested_*`（`Ising2D/NecSuf/NestedCommutatorTwoDim.lean`）の特殊化
   `nesting_*_of_necSuf`（`ClaimNestedCommutatorFromNecSuf.lean`）で当てる。
-- 最後のスカラーの等式は、具体版と同じ `(i/2)^n = i^n 2^{-n}`（`half_I_pow`）・`(2K_1)^n = 2^nK_1^n`・補題 2（`I_pow_even`・`I_pow_odd`）で
+- 最後のスカラーの等式は、この導出でだけ使う `(i/2)^n = i^n 2^{-n}`（`half_I_pow`）・`(2K_1)^n = 2^nK_1^n`・`I_pow_even`・`I_pow_odd` で
   開き、`2^{-n}2^n = 1`（`two_pow_inv_mul`）と `(-1)^k(-1)^k = 1`・`(-1)^k(-1)^{k+1} = -1` を一次結合で当てる。
 
 このファイルには、スカラー倍した生成子 `(i/2)K_1H_1^{(+)}`・`iK_2^*H_2` が `span{check(Z)_μ, check(Y)_μ}` を保つこと
@@ -33,6 +33,34 @@ variable {M : ℕ}
 theorem adPow_smul_left_of_necSuf (α : ℂ) (X W : TensorPow M) (n : ℕ) :
     adPow (α • X) n W = α ^ n • adPow X n W := by
   rw [adPow_eq_iterComm, adPow_eq_iterComm, NecSuf.iterComm_smul_left]
+
+/-! ## 導出と参照用経路が使う冪の補助 -/
+
+/-- `i^{2k} = (-1)^k`。 -/
+theorem I_pow_even (k : ℕ) : Complex.I ^ (2 * k) = (-1 : ℂ) ^ k := by
+  calc Complex.I ^ (2 * k)
+      -- `n = 2(n/2)`
+      = (Complex.I ^ 2) ^ k := pow_mul _ _ _
+    -- `i^2 = -1`
+    _ = (-1 : ℂ) ^ k := by rw [Complex.I_sq]
+
+/-- `i^{2k+1} = i (-1)^k`。 -/
+theorem I_pow_odd (k : ℕ) : Complex.I ^ (2 * k + 1) = Complex.I * (-1 : ℂ) ^ k := by
+  calc Complex.I ^ (2 * k + 1)
+      -- `n = 1 + 2((n-1)/2)`
+      = Complex.I * (Complex.I ^ 2) ^ k := by rw [pow_succ', pow_mul]
+    -- `i^2 = -1`
+    _ = Complex.I * (-1 : ℂ) ^ k := by rw [Complex.I_sq]
+
+/-- `(i/2)^n = i^n 2^{-n}`。 -/
+theorem half_I_pow (n : ℕ) :
+    ((1 / 2 : ℂ) * Complex.I) ^ n = Complex.I ^ n * ((2 : ℂ) ^ n)⁻¹ := by
+  rw [mul_pow, one_div, inv_pow, mul_comm]
+
+/-- `2^{-n} 2^n = 1`。 -/
+theorem two_pow_inv_mul (n : ℕ) : ((2 : ℂ) ^ n)⁻¹ * (2 : ℂ) ^ n = 1 :=
+  inv_mul_cancel₀ (pow_ne_zero n two_ne_zero)
+
 
 /-! ## 符号の整理に使う 2 つの等式 -/
 

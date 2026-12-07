@@ -174,7 +174,7 @@ theorem complex_exp_of_real_argument_tendsto_real (x : ℝ) :
 theorem complex_exp_of_real_argument_tendsto_complex (x : ℝ) :
     Tendsto (fun N => ((∑ m ∈ Finset.range (N + 1), x ^ m / (m.factorial : ℝ) : ℝ) : ℂ)) atTop
       (𝓝 (Complex.exp (x : ℂ))) :=
-  (CheckFermiSetup.complex_exp_partial_sum_tendsto (x : ℂ)).congr fun N =>
+  ((CheckFermiSetup.complex_exp_partial_sum_tendsto (x : ℂ)).1).congr fun N =>
     complex_exp_of_real_argument_partial_sum x N
                                         -- `scalar_exp_is_limit_of_partial_sums` を `K = ℂ` で、上の部分和の鎖
 

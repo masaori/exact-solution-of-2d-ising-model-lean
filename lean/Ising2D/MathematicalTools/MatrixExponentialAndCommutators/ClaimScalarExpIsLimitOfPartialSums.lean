@@ -64,7 +64,8 @@ open Filter Topology
   `exp([z]) = lim S_N([z])`（`matrix_exp_series_converges` (1)、`A → [z]`）に当てる。
 添字は `Finset.range (K + 1)` の上の和である。 -/
 theorem CheckFermiSetup.complex_exp_partial_sum_tendsto (z : ℂ) :
-    Tendsto (fun K => ∑ k ∈ Finset.range (K + 1), z ^ k / (k.factorial : ℂ)) atTop (𝓝 (Complex.exp z)) := by
+    Tendsto (fun K => ∑ k ∈ Finset.range (K + 1), z ^ k / (k.factorial : ℂ)) atTop (𝓝 (Complex.exp z)) ∧
+      z ^ 0 = 1 ∧ (∀ m : ℕ, z ^ (m + 1) = z ^ m * z) := by
   -- `[z]_ℂ ∈ Mat(1, ℂ)`（`def_one_by_one_matrix`）
   set Z : Matrix (Fin 1) (Fin 1) ℂ := Matrix.of fun _ _ => z with hZ
   -- Step 1: `[z]^m = [z^m]`
@@ -97,6 +98,7 @@ theorem CheckFermiSetup.complex_exp_partial_sum_tendsto (z : ℂ) :
   -- 部分和の極限としての `exp([z])`（`matrix_exp_series_converges` (1)）
   have h00 : Tendsto (fun N => matrixExpPartialSum Z N 0 0) atTop (𝓝 (NormedSpace.exp Z 0 0)) :=
     exp_converges_entry_of_tendsto Z _ (matrix_exp_series_converges Z).1 0 0
+  refine ⟨?_, pow_zero z, fun m => pow_succ z m⟩
   rw [← hexp]
   exact h00.congr hentry
 

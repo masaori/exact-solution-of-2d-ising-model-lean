@@ -40,6 +40,7 @@
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpConjugation
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpIsLimitOfPartialSums
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimCommutatorHCheckZY
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
@@ -51,6 +52,15 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 namespace Ising2D
 
 variable {M : ℕ}
+
+/-- 本文が `scalar_exp_is_limit_of_partial_sums` で定める複素数の冪の基底。 -/
+private theorem complex_power_zero_from_scalar_exp (z : ℂ) : z ^ 0 = 1 :=
+  (CheckFermiSetup.complex_exp_partial_sum_tendsto z).2.1
+
+/-- 本文が `scalar_exp_is_limit_of_partial_sums` で定める複素数の冪の再帰。 -/
+private theorem complex_power_succ_from_scalar_exp (z : ℂ) (m : ℕ) :
+    z ^ (m + 1) = z ^ m * z :=
+  (CheckFermiSetup.complex_exp_partial_sum_tendsto z).2.2 m
 
 /-! ## 証明の冒頭で使う 2 つの事実 -/
 
@@ -124,7 +134,7 @@ theorem nesting_H1Plus_checkZ_step_even_to_odd (hM : M ≠ 0) (K1 : ℂ) (μ : �
     -- 冪の約束 `x^{m+1} := x^m x`（`scalar_exp_is_limit_of_partial_sums`）。
     -- 続く人手の行 `n/2 = ((n+1)-1)/2` は、`n = 2k` と書くと両辺とも `k` なので Lean に段は無い
     _ = ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1) * checkPhase M 1 μ) • checkY M μ := by
-        rw [← pow_succ]
+        rw [← complex_power_succ_from_scalar_exp]
 
 /-- 人手 (h1.z) の帰納段階 2（`n = 2k+1` 奇数 → `n+1` 偶数）。 -/
 theorem nesting_H1Plus_checkZ_step_odd_to_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ)
@@ -187,7 +197,7 @@ theorem nesting_H1Plus_checkZ_step_odd_to_even (hM : M ≠ 0) (K1 : ℂ) (μ : �
         rw [complex_numbers_form_a_field_mul_comm (-1 : ℂ) ((-1 : ℂ) ^ k)]
     -- 冪の約束 `x^{m+1} := x^m x` を `-1` と `2(K_1)_ℂ` の二か所へ（`scalar_exp_is_limit_of_partial_sums`）。`(2K_1)^{n+1}` の指数 `n+1` は `n = 2k+1` で `2(k+1)`
     _ = (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * (k + 1))) * (checkPhase M 1 μ * checkPhase M (-1) μ)) • checkZ M μ := by
-        rw [← pow_succ, ← pow_succ, show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
+        rw [← complex_power_succ_from_scalar_exp, ← complex_power_succ_from_scalar_exp, show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
     -- 準備の `e^{-iθ~}e^{iθ~} = 1_ℂ`（`checkPhase_mul_neg_chain`）
     _ = (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * (k + 1))) * 1) • checkZ M μ := by
         rw [checkPhase_mul_neg_chain hM]
@@ -207,7 +217,7 @@ theorem nesting_H1Plus_checkZ_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ
         = checkZ M μ := by rw [Nat.mul_zero, adPow_zero]
       -- `(-1)^0 = 1` かつ `(2K_1)^0 = 1`
       _ = ((-1 : ℂ) ^ 0 * (2 * K1) ^ (2 * 0)) • checkZ M μ := by
-          rw [pow_zero, Nat.mul_zero, pow_zero, mul_one, one_smul]
+          rw [complex_power_zero_from_scalar_exp, Nat.mul_zero, complex_power_zero_from_scalar_exp, mul_one, one_smul]
   | succ k ih =>
     exact nesting_H1Plus_checkZ_step_odd_to_even hM K1 μ k
       (nesting_H1Plus_checkZ_step_even_to_odd hM K1 μ k ih)
@@ -272,7 +282,7 @@ theorem nesting_H1Plus_checkY_step_even_to_odd (hM : M ≠ 0) (K1 : ℂ) (μ : �
     -- 冪の約束 `x^{m+1} := x^m x` を `-1` と `2(K_1)_ℂ` の二か所へ（`scalar_exp_is_limit_of_partial_sums`）。
     -- 続く人手の行 `n/2+1 = ((n+1)+1)/2` は、`n = 2k` と書くと両辺とも `k+1` なので Lean に段は無い
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1) * checkPhase M (-1) μ) • checkZ M μ := by
-        rw [← pow_succ, ← pow_succ]
+        rw [← complex_power_succ_from_scalar_exp, ← complex_power_succ_from_scalar_exp]
 
 /-- 人手 (h1.y) の帰納段階 2（`n = 2k+1` 奇数 → `n+1` 偶数）。 -/
 theorem nesting_H1Plus_checkY_step_odd_to_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ)
@@ -323,7 +333,7 @@ theorem nesting_H1Plus_checkY_step_odd_to_even (hM : M ≠ 0) (K1 : ℂ) (μ : �
         rw [complex_numbers_form_a_field_mul_comm (checkPhase M (-1) μ) (checkPhase M 1 μ)]
     -- 冪の約束 `x^{m+1} := x^m x`（`scalar_exp_is_limit_of_partial_sums`）。`(2K_1)^{n+1}` の指数 `n+1` は `n = 2k+1` で `2(k+1)`
     _ = (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * (k + 1))) * (checkPhase M 1 μ * checkPhase M (-1) μ)) • checkY M μ := by
-        rw [← pow_succ, show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
+        rw [← complex_power_succ_from_scalar_exp, show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
     -- 準備の `e^{-iθ~}e^{iθ~} = 1_ℂ`（`checkPhase_mul_neg_chain`）
     _ = (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * (k + 1))) * 1) • checkY M μ := by
         rw [checkPhase_mul_neg_chain hM]
@@ -343,7 +353,7 @@ theorem nesting_H1Plus_checkY_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ
         = checkY M μ := by rw [Nat.mul_zero, adPow_zero]
       -- `(-1)^0 = 1` かつ `(2K_1)^0 = 1`
       _ = ((-1 : ℂ) ^ 0 * (2 * K1) ^ (2 * 0)) • checkY M μ := by
-          rw [pow_zero, Nat.mul_zero, pow_zero, mul_one, one_smul]
+          rw [complex_power_zero_from_scalar_exp, Nat.mul_zero, complex_power_zero_from_scalar_exp, mul_one, one_smul]
   | succ k ih =>
     exact nesting_H1Plus_checkY_step_odd_to_even hM K1 μ k
       (nesting_H1Plus_checkY_step_even_to_odd hM K1 μ k ih)
@@ -404,7 +414,7 @@ theorem nesting_H2_checkZ_step_even_to_odd (K2star : ℂ) (μ : ℤ) (k : ℕ)
     -- 冪の約束 `x^{m+1} := x^m x` を `-1` と `2(K_2^*)_ℂ` の二か所へ（`scalar_exp_is_limit_of_partial_sums`）。
     -- 続く人手の行 `n/2+1 = ((n+1)+1)/2` は、`n = 2k` と書くと両辺とも `k+1` なので Lean に段は無い
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1)) • checkY M μ := by
-        rw [← pow_succ, ← pow_succ]
+        rw [← complex_power_succ_from_scalar_exp, ← complex_power_succ_from_scalar_exp]
 
 /-- 人手 (h2.z) の帰納段階 2（`n = 2k+1` 奇数 → `n+1` 偶数）。 -/
 theorem nesting_H2_checkZ_step_odd_to_even (K2star : ℂ) (μ : ℤ) (k : ℕ)
@@ -441,7 +451,7 @@ theorem nesting_H2_checkZ_step_odd_to_even (K2star : ℂ) (μ : ℤ) (k : ℕ)
         rw [complex_numbers_form_a_field_mul_assoc ((-1 : ℂ) ^ (k + 1)) ((2 * K2star) ^ (2 * k + 1)) (2 * K2star)]
     -- 冪の約束 `x^{m+1} := x^m x`（`scalar_exp_is_limit_of_partial_sums`）。`(2K_2^*)^{n+1}` の指数 `n+1` は `n = 2k+1` で `2(k+1)`
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * (k + 1))) • checkZ M μ := by
-        rw [← pow_succ, show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
+        rw [← complex_power_succ_from_scalar_exp, show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
 
 /-- **人手 (h2.z) の偶数側**: `n = 2k` のとき `(-1)^k (2K_2^*)^{2k} check(Z)_μ`。 -/
 theorem nesting_H2_checkZ_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
@@ -455,7 +465,7 @@ theorem nesting_H2_checkZ_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
         = checkZ M μ := by rw [Nat.mul_zero, adPow_zero]
       -- `(-1)^0 = 1` かつ `(2K_2^*)^0 = 1`
       _ = ((-1 : ℂ) ^ 0 * (2 * K2star) ^ (2 * 0)) • checkZ M μ := by
-          rw [pow_zero, Nat.mul_zero, pow_zero, mul_one, one_smul]
+          rw [complex_power_zero_from_scalar_exp, Nat.mul_zero, complex_power_zero_from_scalar_exp, mul_one, one_smul]
   | succ k ih =>
     exact nesting_H2_checkZ_step_odd_to_even K2star μ k
       (nesting_H2_checkZ_step_even_to_odd K2star μ k ih)
@@ -504,7 +514,7 @@ theorem nesting_H2_checkY_step_even_to_odd (K2star : ℂ) (μ : ℤ) (k : ℕ)
     -- 冪の約束 `x^{m+1} := x^m x`（`scalar_exp_is_limit_of_partial_sums`）。
     -- 続く人手の行 `n/2 = ((n+1)-1)/2` は、`n = 2k` と書くと両辺とも `k` なので Lean に段は無い
     _ = ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)) • checkZ M μ := by
-        rw [← pow_succ]
+        rw [← complex_power_succ_from_scalar_exp]
 
 /-- 人手 (h2.y) の帰納段階 2（`n = 2k+1` 奇数 → `n+1` 偶数）。 -/
 theorem nesting_H2_checkY_step_odd_to_even (K2star : ℂ) (μ : ℤ) (k : ℕ)
@@ -554,7 +564,7 @@ theorem nesting_H2_checkY_step_odd_to_even (K2star : ℂ) (μ : ℤ) (k : ℕ)
     -- 冪の約束 `x^{m+1} := x^m x` を `-1` と `2(K_2^*)_ℂ` の二か所へ（`scalar_exp_is_limit_of_partial_sums`）。
     -- 続く人手の行 `(n-1)/2+1 = (n+1)/2` は、`n = 2k+1` と書くと両辺とも `k+1` なので Lean に段は無い。`(2K_2^*)^{n+1}` の指数 `n+1` は `2(k+1)`
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * (k + 1))) • checkY M μ := by
-        rw [← pow_succ, ← pow_succ, show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
+        rw [← complex_power_succ_from_scalar_exp, ← complex_power_succ_from_scalar_exp, show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
 
 /-- **人手 (h2.y) の偶数側**: `n = 2k` のとき `(-1)^k (2K_2^*)^{2k} check(Y)_μ`。 -/
 theorem nesting_H2_checkY_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
@@ -568,7 +578,7 @@ theorem nesting_H2_checkY_even (K2star : ℂ) (μ : ℤ) (k : ℕ) :
         = checkY M μ := by rw [Nat.mul_zero, adPow_zero]
       -- `(-1)^0 = 1` かつ `(2K_2^*)^0 = 1`
       _ = ((-1 : ℂ) ^ 0 * (2 * K2star) ^ (2 * 0)) • checkY M μ := by
-          rw [pow_zero, Nat.mul_zero, pow_zero, mul_one, one_smul]
+          rw [complex_power_zero_from_scalar_exp, Nat.mul_zero, complex_power_zero_from_scalar_exp, mul_one, one_smul]
   | succ k ih =>
     exact nesting_H2_checkY_step_odd_to_even K2star μ k
       (nesting_H2_checkY_step_even_to_odd K2star μ k ih)

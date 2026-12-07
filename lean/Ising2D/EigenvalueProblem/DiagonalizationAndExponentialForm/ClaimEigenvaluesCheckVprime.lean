@@ -587,7 +587,7 @@ theorem Vprime_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
   have hcQ : Tendsto (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) atTop
       (𝓝 (Complex.exp G • Q)) :=
     tendsto_iff_norm_sub_tendsto_zero.2
-      (smul_tendsto_tensorPow _ _ Q ((complex_sequence_tendsto_iff _ _).1 (complex_exp_partial_sum_tendsto G)))
+      (smul_tendsto_tensorPow _ _ Q ((complex_sequence_tendsto_iff _ _).1 ((complex_exp_partial_sum_tendsto G).1)))
   calc F.Vprime g * Q
       = (limUnder atTop (fun K => F.partialExpSum g K)) * Q := by rw [hE.limUnder_eq]
                                                         -- `V̌' = exp(X̌)` は部分和 `E_K` の極限（`def_exp`、`matrix_exp_series_converges` (1)）
@@ -646,7 +646,7 @@ theorem Qproj_mul_Vprime (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
   have hcQ : Tendsto (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) atTop
       (𝓝 (Complex.exp G • Q)) :=
     tendsto_iff_norm_sub_tendsto_zero.2
-      (smul_tendsto_tensorPow _ _ Q ((complex_sequence_tendsto_iff _ _).1 (complex_exp_partial_sum_tendsto G)))
+      (smul_tendsto_tensorPow _ _ Q ((complex_sequence_tendsto_iff _ _).1 ((complex_exp_partial_sum_tendsto G).1)))
   calc Q * F.Vprime g
       = Q * (limUnder atTop (fun K => F.partialExpSum g K)) := by rw [hE.limUnder_eq]
                                                         -- `V̌' = exp(X̌)` は部分和 `E_K` の極限（Step 3 の級数表示）

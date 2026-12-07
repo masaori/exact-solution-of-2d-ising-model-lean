@@ -163,7 +163,7 @@ theorem matrixExp_diagonal_apply (d : ι → ℂ) (k l : ι) :
     have hs_eq : Tendsto (fun N => S N k k) atTop (𝓝 (Complex.exp (d k))) := by
       rw [tendsto_iff_norm_sub_tendsto_zero]
       simp only [hdiag]
-      exact tendsto_iff_norm_sub_tendsto_zero.1 (CheckFermiSetup.complex_exp_partial_sum_tendsto (d k))
+      exact tendsto_iff_norm_sub_tendsto_zero.1 ((CheckFermiSetup.complex_exp_partial_sum_tendsto (d k)).1)
     exact complex_scalar_limit_is_unique hE_kl hs_eq     -- `scalar_limit_is_unique`（体 `ℂ`、列 `((S_N)_{kk})_N`、`a := exp(D)_{kk}`、`a' := exp(d_k)`）
   · rw [if_neg hkl]
     -- `k ≠ l`: 各項が 0 の列なので `(S_N)_{kl} → 0`
