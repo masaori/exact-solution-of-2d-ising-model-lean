@@ -72,11 +72,11 @@
 | `Ising2D.epsilon_anticomm_checkZ_succ` / `epsilon_anticomm_checkY_succ` | `M_col = r + 1` での `ε Ž_μ = −Ž_μ ε`, `ε Y̌_μ = −Y̌_μ ε` | (2) |
 | **`Ising2D.epsilon_anticomm_checkZ` / `epsilon_anticomm_checkY`** | **`ε Ž_μ = −Ž_μ ε`, `ε Y̌_μ = −Y̌_μ ε`**（`M = 0` は人手の主張の外で、空の和） | **(2)** |
 | `Ising2D.epsilon_anticomm_checkZ_of_necSuf` / `epsilon_anticomm_checkY_of_necSuf`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimEpsilonAnticommutesWithCheckZYFromNecSuf.lean`） | 同じ主張を必要十分版 `NecSuf.anticomm_sum_smul` の特殊化として | (2) |
-| `Ising2D.IsCheckMode` | 「`ψ̌_μ^†`・`ψ̌_μ` は `Ž_μ, Y̌_μ` の ℂ 係数 1 次結合」（章 016 の入力を述語化） | `def_check_fermi` |
+| `Ising2D.IsCheckMode` | 「ある `K`・`ν` について `ψ̌_ν^†` か `ψ̌_ν` である」（章 016 の入力を述語化） | `def_check_fermi` |
 | `Ising2D.epsilon_anticomm_two_term` | `ε(pX + qY) = −((pX + qY) ε)`（`X`・`Y` は `Ž_μ`・`Y̌_μ`、人手の鎖の 2〜8 行目と同じ行の calc） | (3) の鎖 |
 | **`Ising2D.epsilon_anticomm_checkPsiDag` / `epsilon_anticomm_checkPsi`** | **`ε ψ̌_μ^† = −ψ̌_μ^† ε`, `ε ψ̌_μ = −ψ̌_μ ε`**（`ψ̌` は `def_check_fermi` の `checkPsiDag`・`checkPsi`） | **(3)** |
 | `Ising2D.epsilon_anticomm_checkPsiDag_of_necSuf` / `epsilon_anticomm_checkPsi_of_necSuf`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimEpsilonAnticommutesWithCheckZYFromNecSuf.lean`） | 同じ主張を必要十分版 `NecSuf.anticomm_add_smul` の特殊化として | (3) |
-| `Ising2D.epsilon_anticomm_of_isCheckMode` | `IsCheckMode` の元 `x` について `ε x = −x ε`（`epsilon_anticomm_two_term` を使う。`CheckFermi` へ渡す形） | (3) |
+| `Ising2D.epsilon_anticomm_of_isCheckMode` | `IsCheckMode` の元 `x` について `ε x = −x ε`（`epsilon_anticomm_checkPsiDag`・`epsilon_anticomm_checkPsi` を当てる。`CheckFermi` へ渡す形） | (3) |
 
 **(1)(2)(3) は無条件**（章 004・010・013 の形式化済みの定理と `def_check_fermi` の定義だけを使う）。
 

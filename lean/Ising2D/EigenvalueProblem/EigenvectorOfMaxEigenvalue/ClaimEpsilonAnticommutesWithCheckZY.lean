@@ -20,13 +20,13 @@
 | (2) の 9 行の鎖（`(W̌_μ, W)` を `(Ž_μ, Z)`・`(Y̌_μ, Y)` のどちらかとする） | `Ising2D.epsilon_anticomm_phase_sum`（`M_col = r + 1`） |
 | (2) `ε Ž_μ = -Ž_μ ε`, `ε Y̌_μ = -Y̌_μ ε` | `Ising2D.epsilon_anticomm_checkZ` / `epsilon_anticomm_checkY` |
 | (3) の 9 行の鎖（`(Ψ, p, q)` を `def_check_fermi` の二つの組のどちらかとする） | `Ising2D.epsilon_anticomm_two_term` |
-| (3) `ε ψ̌_μ^† = -ψ̌_μ^† ε`, `ε ψ̌_μ = -ψ̌_μ ε` | `Ising2D.epsilon_anticomm_checkPsiDag` / `epsilon_anticomm_checkPsi`（`IsCheckMode` の元へは `epsilon_anticomm_of_isCheckMode`） |
+| (3) `ε ψ̌_μ^† = -ψ̌_μ^† ε`, `ε ψ̌_μ = -ψ̌_μ ε` | `Ising2D.epsilon_anticomm_checkPsiDag` / `epsilon_anticomm_checkPsi`（`IsCheckMode` の元へは、この二つを当てる `epsilon_anticomm_of_isCheckMode`） |
 | (4) `ε ň_μ = ň_μ ε`, `ε Q̌_ε = Q̌_ε ε` | `Ising2D.CheckFermi.commute_epsilon_nOp`（3 行）/ `commute_epsilon_defFactor`（`εI = Iε`・`ε(I − ň_ν) = (I − ň_ν)ε`・`εR_ν^{(ε(ν))} = R_ν^{(ε(ν))}ε` の `ε(ν) = 1`・`ε(ν) = 0` の 5 行ずつ。`R_ν^{(e)}` は `rFactor`、`ε(ν)` は `epsVal`）/ `commute_epsilon_Qproj_succ`（`Q̌_ε` の 5 行）/ `commute_epsilon_Qproj`（`CheckFermiInput.lean`。人手の鎖と同じ行の calc） |
 
 **(1)(2)(3) は無条件である**（章 004・010・013 の形式化済みの定理と、`ψ̌_μ^†`・`ψ̌_μ` の定義
 `checkPsiDag`・`checkPsi`（`DefinitionCheckFermi.lean`）だけを使う）。
-`CheckFermi` が受け取る生成・消滅演算子へは、「`Ž, Y̌` の 1 次結合であること」を述語 `Ising2D.IsCheckMode`
-として受け取る `epsilon_anticomm_of_isCheckMode` で渡す。
+`CheckFermi` が受け取る生成・消滅演算子へは、「ある `K` と `ν` について `ψ̌_ν^†` か `ψ̌_ν` であること」を述語 `Ising2D.IsCheckMode`
+として受け取り、`epsilon_anticomm_of_isCheckMode` が (3) の `epsilon_anticomm_checkPsiDag`・`epsilon_anticomm_checkPsi` をそのまま当てる。
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonCommutes
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
@@ -173,17 +173,18 @@ theorem epsilon_anticomm_checkPsi (K : IsingConst) (M : ℕ) (μ : ℤ) :
     _ = -(checkPsi K M μ * epsilon M) := rfl
                                                         -- `def_check_fermi`
 
-/-- 原文 `def_check_fermi` の「`ψ̌_μ^†`・`ψ̌_μ` は `Ž_μ, Y̌_μ` の ℂ 係数 1 次結合」。
+/-- 「`x` はある `K` と `ν` について `def_check_fermi` の `ψ̌_ν^†` か `ψ̌_ν` である」。
 `CheckFermi`（`CheckFermiInput.lean`）が生成・消滅演算子を受け取る形で、具体的な `checkPsiDag`・`checkPsi` は
 これを満たす（`ClaimCheckFermiFromDiagonalizationAndExponentialForm.lean`）。 -/
 def IsCheckMode (x : TensorPow M) : Prop :=
-  ∃ (ν : ℤ) (p q : ℂ), x = p • checkZ M ν + q • checkY M ν
+  ∃ (K : IsingConst) (ν : ℤ), x = checkPsiDag K M ν ∨ x = checkPsi K M ν
 
-/-- **人手証明 (3)** を `IsCheckMode` の元へ: `Ž, Y̌` の 1 次結合はすべて `ε` と反交換する
-（人手の鎖の 2〜8 行目 `epsilon_anticomm_two_term` をそのまま使う）。 -/
+/-- **人手証明 (3)** を `IsCheckMode` の元へ: `x` が `ψ̌_ν^†` なら `epsilon_anticomm_checkPsiDag`、`ψ̌_ν` なら
+`epsilon_anticomm_checkPsi` をそのまま当てる。 -/
 theorem epsilon_anticomm_of_isCheckMode {x : TensorPow M} (h : IsCheckMode x) :
     epsilon M * x = -(x * epsilon M) := by
-  obtain ⟨ν, p, q, rfl⟩ := h
-  exact epsilon_anticomm_two_term p q _ _ (epsilon_anticomm_checkZ M ν) (epsilon_anticomm_checkY M ν)
+  obtain ⟨K, ν, rfl | rfl⟩ := h
+  · exact epsilon_anticomm_checkPsiDag K M ν             -- (3) の `ε ψ̌_ν^† = −ψ̌_ν^† ε`
+  · exact epsilon_anticomm_checkPsi K M ν                -- (3) の `ε ψ̌_ν = −ψ̌_ν ε`
 
 end Ising2D

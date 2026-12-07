@@ -300,9 +300,8 @@ theorem checkPsiDag_conjTranspose (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
 noncomputable def checkFermiOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) : CheckFermi M where
   cre j := checkPsiDag P.const M (finIndexToZZ M j)
   ann j := checkPsi P.const M ((M : ℤ) + 1 - finIndexToZZ M j)
-  hcre j := ⟨finIndexToZZ M j, checkP P.const M (finIndexToZZ M j), checkQ M, rfl⟩
-  hann j := ⟨(M : ℤ) + 1 - finIndexToZZ M j, checkPPlus P.const M ((M : ℤ) + 1 - finIndexToZZ M j),
-    checkQ M, rfl⟩
+  hcre j := ⟨P.const, finIndexToZZ M j, Or.inl rfl⟩
+  hann j := ⟨P.const, (M : ℤ) + 1 - finIndexToZZ M j, Or.inr rfl⟩
   acomm_cre_cre i j := by
     have h := (checkPsi_car' P hM (checkIndex_checkIdx M i) (checkIndex_checkIdx M j)).1
     simpa [acomm] using h

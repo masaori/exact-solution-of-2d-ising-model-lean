@@ -3020,6 +3020,7 @@ targets=(
   Ising2D.CheckFermiSetup.Qproj_mul_self_step1
   Ising2D.CheckFermiSetup.Qproj_sq_step1
   Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne
+  Ising2D.CheckFermiSetup.Qproj_mul_Qproj
   Ising2D.CheckFermiSetup.projFactor_mul_projFactor_eq_zero_step1
   Ising2D.CheckFermiSetup.projFactor_comm_factor_step1
   Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne_step1

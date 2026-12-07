@@ -324,19 +324,20 @@ theorem matExp_smul_openChainD0_apply_of_ne (hM : 2 ≤ M) (K1 : ℝ) (s : SpinC
 
 open Classical in
 /-- 人手 Step 4 が「(a) の `G` の対角性」として使う非対角成分: `t ≠ s` なら `G_{ord(s),ord(t)} = 0_ℂ`
-（(a) の 4 行 `boundaryG_apply_configBasisIso` の `δ_{t=s} = 0_ℂ` と `complex_times_zero_is_zero`）。 -/
+（(a) の `G` は対角行列 `boundaryG_eq_diagonal` の非対角成分。`matExp_smul_openChainD0_apply_of_ne` と同じ読み方）。 -/
 theorem boundaryG_apply_configBasisIso_of_ne (hM : M ≠ 0) (s : SpinConf M) :
     ∀ t : SpinConf M, t ≠ s → boundaryG M hM (configBasisIso M s) (configBasisIso M t) = 0 := by
   intro t hts
-  rw [boundaryG_apply_configBasisIso, if_neg hts, complex_times_zero_is_zero]
+  rw [boundaryG_eq_diagonal hM, Matrix.diagonal_apply_ne _
+    (fun hc => hts ((configBasisIso M).injective hc).symm)]   -- (a) の `G` の対角性
 
 open Classical in
 /-- 人手 Step 4 が (a) として使う `G` の対角成分: `G_{ord(s),ord(s)} = (s(M_col)s(1))_ℂ`
-（(a) の 4 行 `boundaryG_apply_configBasisIso` の `δ_{s=s} = 1_ℂ` と積の単位元）。 -/
+（(a) の `G` は対角行列 `boundaryG_eq_diagonal` の対角成分）。 -/
 theorem boundaryG_apply_configBasisIso_self (hM : M ≠ 0) (s : SpinConf M) :
     boundaryG M hM (configBasisIso M s) (configBasisIso M s)
       = (((s (lastSite M hM) : ℝ) * (s (firstSite M hM) : ℝ) : ℝ) : ℂ) := by
-  rw [boundaryG_apply_configBasisIso, if_pos rfl, mul_one]
+  rw [boundaryG_eq_diagonal hM, Matrix.diagonal_apply_eq, Equiv.symm_apply_apply]  -- (a) の `G` の対角性
 
 /-! ## Step 3 (b) -/
 

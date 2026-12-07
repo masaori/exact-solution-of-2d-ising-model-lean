@@ -21,7 +21,8 @@ Step 0 の冒頭の `ň_μň_μ = ň_μ` と 4 本の鎖（`R_μ^{(1)}R_μ^{(0)}
 異なる添字の因子の可換性は `mul_identity_eq_identity_mul_step0`・`nOp_mul_nOp_comm_step0`・`nOp_mul_one_sub_nOp_comm_step0`・
 `one_sub_nOp_mul_nOp_comm_step0`・`one_sub_nOp_mul_one_sub_nOp_comm_step0` と、まとめた `projFactor_mul_comm_step0` に置く。
 Step 1 の `ε = ε'` の鎖は `Qproj_sq_eq_mul_self_step1`・`Qproj_mul_self_step1`（各因子の冪等性は `projFactor_mul_self_step0`）と
-`Qproj_sq_step1`、`ε ≠ ε'` の鎖は `projFactor_mul_projFactor_eq_zero_step1`・`projFactor_comm_factor_step1`・`Qproj_mul_Qproj_of_ne_step1` に置く。
+`Qproj_sq_step1`、`ε ≠ ε'` の鎖は `projFactor_mul_projFactor_eq_zero_step1`・`projFactor_comm_factor_step1`・`Qproj_mul_Qproj_of_ne_step1` に置き、
+(1) の二つを合わせた主張は `Qproj_mul_Qproj`（(4) の「Step 1 より冪等」が引く）である。
 Step 2 の 4 行の鎖は `sum_Qproj_step2`（和は `def_sum_over_binary_words` の `binaryWordMatrixSum_tensorPow`）、
 Step 3 の鎖は `nOp_mul_projFactor_comm_step3`・`nOp_mul_Qproj_common_step3`・`nOp_mul_Qproj_of_mem_step3`・
 `nOp_mul_Qproj_of_not_mem_step3`・`Qproj_mul_nOp_eq_nOp_mul_Qproj_step3`（`ň_ν R_ν^{(1)} = R_ν^{(1)}`・`ň_ν R_ν^{(0)} = 0` は
@@ -267,10 +268,6 @@ noncomputable def Qproj : {M : ℕ} → CheckFermiSetup M → Finset (CheckIdx M
 
 theorem Qproj_zero (F : CheckFermiSetup 0) (T : Finset (CheckIdx 0)) : F.Qproj T = 1 := rfl
 
-/-- `ε : 𝓜̌ → Bool` の形（人手証明の記法に合わせた版）。 -/
-noncomputable def Qproj' (ε : CheckIdx M → Bool) : TensorPow M :=
-  F.Qproj (Finset.univ.filter fun i => ε i)
-
 /-- 証明の冒頭の `ε(μ) = 1` の場合の 10 行: `ε(μ)ň_μ + (1 − ε(μ))(I − ň_μ) = R_μ^{(ε(μ))}`。 -/
 theorem coefFactor_of_mem {T : Finset (CheckIdx M)} {μ : CheckIdx M} (h : μ ∈ T) :
     F.coefFactor T μ = F.projFactor T μ :=
@@ -511,6 +508,13 @@ theorem Qproj_mul_Qproj_of_ne {T T' : Finset (CheckIdx M)} (h : T ≠ T') :
   | r + 2, F, T, T', μ, hμ =>
     obtain ⟨ν, rfl⟩ := checkIdxOfFin_surjective μ      -- 人手の `ν = finIndexToZZ M j`
     exact Qproj_mul_Qproj_of_ne_step1 F ν hμ
+
+/-- **原文 `check_joint_eigenspace_decomposition` (1)**: `ε ≠ ε'` なら `Q̌_εQ̌_{ε'} = O`、`Q̌_εQ̌_ε = Q̌_ε`（Step 1 の二つの鎖
+`Qproj_mul_Qproj_of_ne`・`Qproj_mul_self`。`Q̌_ε^2 = Q̌_ε` の形は `Qproj_sq_step1`）。(4) の「`Q̌_ε` は Step 1 より冪等」はこれを引く。 -/
+theorem Qproj_mul_Qproj :
+    (∀ {T T' : Finset (CheckIdx M)}, T ≠ T' → F.Qproj T * F.Qproj T' = 0) ∧
+      (∀ T : Finset (CheckIdx M), F.Qproj T * F.Qproj T = F.Qproj T) :=
+  ⟨fun h => F.Qproj_mul_Qproj_of_ne h, F.Qproj_mul_self⟩
 
 /-! ## 原文 Step 2（(2) の証明）
 
@@ -856,7 +860,7 @@ theorem finrank_range_Qproj (T : Finset (CheckIdx M)) :
     matDim {y : Matrix (Conf M) (Fin 1) ℂ | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
       (image_of_matrix_is_subspace (F.Qproj T)) = 1 := by
   have h := trace_of_idempotent (F.Qproj T)
-    ((idempotent_sq_eq_mul_self _).trans (F.Qproj_mul_self T))
+    ((idempotent_sq_eq_mul_self _).trans ((F.Qproj_mul_Qproj).2 T))  -- `Q̌_ε` は Step 1 の (1) より冪等
   rw [F.trace_Qproj T] at h
   exact_mod_cast h.symm
 
