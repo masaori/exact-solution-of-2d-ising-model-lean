@@ -984,6 +984,7 @@ z\cdot 1_{\mathbb{C}}
       tex: "2\\text{ つの平方和の積の恒等式}",
     },
     labels: ["product_of_sums_of_two_squares_identity"],
+    lean: ["Ising2D.product_of_sums_of_two_squares_identity"],
     statement: [
       paragraph([
         "任意の ",
@@ -1090,6 +1091,7 @@ z\cdot 1_{\mathbb{C}}
       tex: "\\mathbb{C}\\text{の乗法群}",
     },
     labels: ["multiplicative_group_of_cc"],
+    lean: ["Ising2D.multiplicative_group_of_cc", "Ising2D.multiplicative_group_of_cc_chain_ne_zero_iff", "Ising2D.multiplicative_group_of_cc_chain_mul_ne_zero", "Ising2D.multiplicative_group_of_cc_chain_one_ne_zero", "Ising2D.multiplicative_group_of_cc_chain_inverse", "Ising2D.multiplicative_group_of_cc_chain_inverse_unique", "Ising2D.multiplicative_group_of_cc_chain_inv_eq", "Ising2D.multiplicative_group_of_cc_chain_one_div"],
     statement: [
       displayMath(String.raw`\mathbb{C}^{\times}:=\mathbb{C}\setminus\{(0,0)\}`),
       paragraph(["は群をなす。"]),
@@ -4890,6 +4892,7 @@ z^2
       text: "複素数から極座標同値類への写像",
     },
     labels: ["def_phi_polar"],
+    lean: ["Ising2D.phiPolar", "Ising2D.phiPolar_mk_of_pos", "Ising2D.phiPolar_mk_of_neg_of_nonneg"],
     statement: [
       paragraph([ref("polar_equivalence_class"), " の同値類と、", ref("definition_of_sqrt_r_positive"), "、", ref("def_arctan"), " を用いる。"]),
       paragraph([
@@ -4923,6 +4926,7 @@ z^2
       text: "極座標同値類から複素数への写像",
     },
     labels: ["def_phi_cartesian"],
+    lean: ["Ising2D.phiCartesian", "Ising2D.phiCartesian_wd", "Ising2D.phiCartesian_mk"],
     statement: [
       paragraph([ref("polar_equivalence_class"), " の商集合と ", ref("angle_equivalence_class"), " の関係を使う。以下の式に必要な正弦・余弦は、現在の ", ref("def_sin"), " と ", ref("def_cos"), " では主値区間に限られている。全実数上への拡張と周期性が未整備のため、以下の写像定義と代表元独立性の説明は未完である。"]),
       paragraph([
@@ -5261,6 +5265,7 @@ z^2
       text: "第1座標, 第2座標",
     },
     labels: ["first_and_second_projections"],
+    lean: ["Ising2D.polarPr1", "Ising2D.polarPr2", "Ising2D.polarPr1_wd", "Ising2D.polarPr2_wd", "Ising2D.polarPr1_mk", "Ising2D.polarPr2_mk_of_eq_zero", "Ising2D.polarPr2_mk_of_ne_zero"],
     statement: [
       paragraph([ref("polar_equivalence_class"), " の同値類から、半径と ", ref("angle_equivalence_class"), " による角度の同値類を取り出す。"]),
       paragraph([math(String.raw`[(r,\theta)]_{\sim}\in(\text{極座標表現})`), " について、"]),
@@ -5286,6 +5291,7 @@ z^2
     kind: "claim",
     title: { text: "角度 0 に対する切断の整数は 0" },
     labels: ["angle_section_integer_of_zero_is_zero"],
+    lean: ["Ising2D.angle_section_integer_of_zero_is_zero"],
     statement: [
       paragraph([
         ref("angle_section_existence_uniqueness"),
@@ -5371,6 +5377,7 @@ z^2
     kind: "claim",
     title: { text: "角度表現の切断は 0 の同値類を 0 へ送る" },
     labels: ["angle_section_of_zero_is_zero"],
+    lean: ["Ising2D.angle_section_of_zero_is_zero"],
     statement: [
       paragraph([
         ref("section_of_angle_representation"),
@@ -5433,6 +5440,7 @@ s_{[0,2\pi)}\!\left([0]_{\sim_{\mathrm{angle}}}\right)
     kind: "claim",
     title: { text: "角度 π に対する切断の整数は 0" },
     labels: ["angle_section_integer_of_pi_is_zero"],
+    lean: ["Ising2D.angle_section_integer_of_pi_is_zero"],
     statement: [
       paragraph([
         ref("angle_section_existence_uniqueness"),

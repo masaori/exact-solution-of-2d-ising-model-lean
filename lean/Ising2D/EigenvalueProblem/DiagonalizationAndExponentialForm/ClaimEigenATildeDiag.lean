@@ -74,7 +74,7 @@
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealTwo
-import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRelationGamma2Tilde
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRelationGamma2TildeAllParts
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGamma1Gamma2OfThetaTilde
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckFermi
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNonzeroKernelIffDetZeroTwoByTwo
@@ -851,7 +851,7 @@ theorem det_checkPmat (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
 `multiplicative_group_of_cc` の群の積・逆元）。 -/
 theorem det_checkPmat_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     (checkPmat P.const M μ).det ≠ 0 := by
-  have hr : 0 < absGamma2 P.const (thetaTilde M μ) := absGamma2_thetaTilde_pos P hM μ
+  have hr : 0 < absGamma2 P.const (thetaTilde M μ) := (relation_of_gamma_2_theta_tilde P hM μ).2.2.2.2.2.1
                                         -- `relation_of_gamma_2_theta_tilde` (4) の `r > 0`
   have hρ : ((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ) ≠ 0 := by
     intro h

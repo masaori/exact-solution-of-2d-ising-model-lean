@@ -30,6 +30,11 @@
 | `Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq` | (2) `γ_2(θ~)γ_2(-θ~) = (-|γ_2|^2)_ℂ`（右辺は実数 `-|γ_2|^2` の像） | 同 (2) |
 | `Ising2D.sq_absGamma2` | (4) `(|γ_2|)^2 = -γ_2(θ~)γ_2(-θ~)` | 同 (4) |
 | `Ising2D.sq_I_absGamma2` | (5) `(i|γ_2|)^2 = γ_2(θ~)γ_2(-θ~)` | 同 (5) |
+| **`Ising2D.relation_of_gamma_2_theta_tilde`**（`ClaimRelationGamma2TildeAllParts.lean`） | **(1)〜(5) と `γ_2(-θ~) ≠ 0` を束ねた主の宣言** | **`relation_of_gamma_2_theta_tilde`** |
+| `Ising2D.arg_gamma2_mul_gamma2_neg`（同） | (3) `s_{[0,2π)}(pr_2(φ_polar(γ_2(θ)γ_2(-θ)))) = π`（`arg^{[0,2π)}` を `def_abs_arg` の定義で展開した形） | 同 (3) |
+| `Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg`（同） | (4) `√(-γ_2(θ)γ_2(-θ)) = |γ_2(θ)|`（`√` は `def_sqrt_cc` の `Ising2D.sqrtCC`） | 同 (4) |
+| `Ising2D.sqrtCC_gamma2_mul_gamma2_neg`（同） | (5) `√(γ_2(θ)γ_2(-θ)) = i|γ_2(θ)|` | 同 (5) |
+| `Ising2D.phiPolar_ofReal_neg_of_pos` / `phiPolar_ofReal_of_pos`（同） | `φ_polar((-r)_ℂ) = [(r,π)]_∼`・`φ_polar(r_ℂ) = [(r,0)]_∼`（`r > 0`） | 同 (3)(4) の準備の鎖 |
 | `Ising2D.absGamma2_pos_of_ne_zero` | `γ_2(θ) ≠ 0` なら `|γ_2(θ)| > 0`（人手の (2) の狭義部分の前置きの 3 段: `def_abs_arg`、`abs_basic_properties` (3)、ℝ の順序。導出は `Ising2D.absGamma2_pos_of_ne_zero_of_necSuf`（`NecSuf.absOf_pos` から）） | 同 (4) の `|γ_2| > 0` |
 | `Ising2D.absGamma2_thetaTilde_pos` | `|γ_2(θ~_μ)| > 0`（`absGamma2_pos_of_ne_zero` を `gamma_2_theta_tilde_nonzero` に当てたもの） | 同 (4) |
 | `Ising2D.absGamma2_thetaTilde_sq_pos` | `0 < |γ_2(θ~_μ)|^2`（人手の 3 行の鎖と 1 対 1 の `calc`） | 同 (2) の狭義部分 |

@@ -618,6 +618,7 @@ s^2
     origin: { path: "structured-latex/content/000_calculation_formulae_10_19.ts", ordinal: 15 },
     title: { text: "arctan の定義" },
     labels: ["def_arctan"],
+    lean: ["Ising2D.real_arctan_eq_arcsin_div_sqrt"],
     statement: [paragraph([ref("def_arcsin"), "、", ref("definition_of_sqrt_r_positive"), "、", ref("arctan_argument_in_unit_interval"), " を使い、", math(String.raw`x\in\mathbb R`), " に対して"]), displayMath(String.raw`\arctan(x):=\arcsin\!\left(\frac{x}{\sqrt{1+x^2}^{(\mathbb R_{\ge0})}}\right)`), paragraph(["と定める。"])],
     conversion: { status: "added" },
   },
@@ -717,6 +718,7 @@ x/\sqrt{1+x^2}^{(\mathbb{R}_{\ge 0})}
     origin: { path: "_old/typst/parts/000_計算公式/016_definition_角度表現の同値類.typ", ordinal: 17 },
     title: { text: "角度表現の同値類" },
     labels: ["angle_equivalence_class"],
+    lean: ["Ising2D.angleRel", "Ising2D.angleRel_equivalence", "Ising2D.angleSetoid", "Ising2D.AngleRep", "Ising2D.angleClass"],
     statement: [
       paragraph([
         math("\\mathbb{R}"),
@@ -744,6 +746,7 @@ x/\sqrt{1+x^2}^{(\mathbb{R}_{\ge 0})}
     origin: { path: "structured-latex/content/000_calculation_formulae_10_19.ts", ordinal: 17 },
     title: { tex: String.raw`0\le\theta-2n\pi<2\pi \text{ なる } n\in\mathbb{Z} \text{ の存在と一意性}` },
     labels: ["angle_section_existence_uniqueness"],
+    lean: ["Ising2D.angle_section_existence_uniqueness"],
     statement: [
       paragraph([
         math(String.raw`\theta\in\mathbb{R}`),
@@ -964,6 +967,7 @@ x/\sqrt{1+x^2}^{(\mathbb{R}_{\ge 0})}
     origin: { path: "_old/typst/parts/000_計算公式/017_definition_角度表現の切断.typ", ordinal: 18 },
     title: { text: "角度表現の切断" },
     labels: ["section_of_angle_representation"],
+    lean: ["Ising2D.angleSection", "Ising2D.angleSectionInt", "Ising2D.angleSectionInt_spec", "Ising2D.angleSectionInt_eq", "Ising2D.angleSection_wd", "Ising2D.angleSection_mk"],
     statement: [
       paragraph([math("s_{[0,2\\pi)}:\\mathbb{R}/\\sim_{\\mathrm{angle}}\\to[0,2\\pi)"), " を以下のように定める。"]),
       paragraph([math("[\\theta]_{\\sim_{\\mathrm{angle}}}\\in\\mathbb{R}/\\sim_{\\mathrm{angle}}"), " に対して、"]),
@@ -1032,6 +1036,7 @@ x/\sqrt{1+x^2}^{(\mathbb{R}_{\ge 0})}
     origin: { path: "_old/typst/parts/000_計算公式/019_definition_極座標表現の同値類.typ", ordinal: 20 },
     title: { text: "極座標表現の同値類" },
     labels: ["polar_equivalence_class"],
+    lean: ["Ising2D.polarRel", "Ising2D.PolarPair", "Ising2D.polarRel_equivalence", "Ising2D.polarSetoid", "Ising2D.PolarRep", "Ising2D.polarClass"],
     statement: [
       paragraph(["角度の同値関係は ", ref("angle_equivalence_class"), " で定めたものを使う。半径が零の対は角度によらず同じ同値類に属するとし、正の半径の対は半径が等しく角度が同値な場合に同じ同値類に属するとする。"]),
       paragraph([

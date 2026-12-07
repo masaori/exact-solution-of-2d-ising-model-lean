@@ -14,7 +14,6 @@ Ising2D.V1plusHalf_eq_V1pmHalf
 Ising2D.V1pmHalf
 Ising2D.V1pmHalfUnits
 Ising2D.V1pmHalf_sq
-Ising2D.absGamma2_thetaTilde_sq_pos
 Ising2D.acomm_Y_Y_clifford
 Ising2D.acomm_Z_Z_clifford
 Ising2D.add_mem_evenEigenvectors
@@ -90,7 +89,6 @@ Ising2D.mulVec_row0_zero_row1_ne_zero
 Ising2D.mulVec_rows_zero
 Ising2D.mulVec_two_one
 Ising2D.mulVec_two_zero
-Ising2D.neg_absGamma2_thetaTilde_sq_neg
 Ising2D.neg_thetaTilde_add_int_mul
 Ising2D.one_dimensional_subspace_is_multiples_of_nonzero_element
 Ising2D.onsager_free_energy_expression_indep_delta
@@ -101,7 +99,6 @@ Ising2D.physicalV1halfC_isUnit
 Ising2D.physicalV1halfC_mul_V2_isUnit
 Ising2D.physicalV1halfC_mul_physicalV1halfInvC
 Ising2D.rayleighSup_nonneg
-Ising2D.real_zero_divided_is_zero
 Ising2D.riemann_sum_to_integral_indep_delta
 Ising2D.sgnC_one
 Ising2D.sgnC_zero

@@ -1811,6 +1811,23 @@ targets=(
   Ising2D.gamma2_neg_thetaTilde_ne_zero
   Ising2D.gamma2_thetaTilde_ne_zero_checkIndex
   Ising2D.gamma2_neg_thetaTilde_eq
+  Ising2D.relation_of_gamma_2_theta_tilde
+  Ising2D.arg_gamma2_mul_gamma2_neg
+  Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg
+  Ising2D.sqrtCC_gamma2_mul_gamma2_neg
+  Ising2D.sqrtCC
+  Ising2D.sqrt_expansion_via_polar
+  Ising2D.phiPolar
+  Ising2D.phiCartesian
+  Ising2D.polarPr1
+  Ising2D.polarPr2
+  Ising2D.angleSection
+  Ising2D.angle_section_existence_uniqueness
+  Ising2D.angle_section_integer_of_zero_is_zero
+  Ising2D.angle_section_integer_of_pi_is_zero
+  Ising2D.angle_section_of_zero_is_zero
+  Ising2D.arctan_zero
+  Ising2D.real_arctan_eq_arcsin_div_sqrt
   Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq
   Ising2D.sq_absGamma2
   Ising2D.sq_I_absGamma2
@@ -2067,6 +2084,8 @@ targets=(
   Ising2D.NecSuf.cols_mul_diagonal_eq_cols_smul
   Ising2D.finite_sum_with_single_nonzero_term_succ
   Ising2D.finite_sum_of_complex_zeros
+  Ising2D.product_of_sums_of_two_squares_identity
+  Ising2D.multiplicative_group_of_cc
   Ising2D.finite_sum_with_single_nonzero_term_fintype
   Ising2D.finite_sum_with_single_nonzero_term_succ_of_necSuf
   "Ising2D.NecSuf.finSumLeft_zeros'"

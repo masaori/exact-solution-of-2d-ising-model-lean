@@ -3315,7 +3315,7 @@ s_1c_2
       tex: String.raw`\gamma_2(-\tilde\theta_\mu) = -\overline{\gamma_2(\tilde\theta_\mu)} \text{ とその帰結}`,
     },
     labels: ["relation_of_gamma_2_theta_tilde"],
-    lean: ["Ising2D.gamma2_neg_thetaTilde_eq", "Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq", "Ising2D.sq_absGamma2", "Ising2D.sq_I_absGamma2", "Ising2D.absGamma2_thetaTilde_pos", "Ising2D.gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq"],
+    lean: ["Ising2D.relation_of_gamma_2_theta_tilde", "Ising2D.gamma2_neg_thetaTilde_eq", "Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq", "Ising2D.sq_absGamma2", "Ising2D.sq_I_absGamma2", "Ising2D.absGamma2_thetaTilde_pos", "Ising2D.gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq", "Ising2D.arg_gamma2_mul_gamma2_neg", "Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg", "Ising2D.sqrtCC_gamma2_mul_gamma2_neg"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

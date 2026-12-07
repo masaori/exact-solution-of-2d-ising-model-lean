@@ -1743,6 +1743,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
     },
     title: { tex: String.raw`\mathbb{C}\text{の}\sqrt{\cdot}` },
     labels: ["def_sqrt_cc"],
+    lean: ["Ising2D.sqrtCC"],
     statement: [
       paragraph([ref("definition_of_sqrt_r_positive"), "、", ref("def_phi_polar"), "、", ref("def_phi_cartesian"), "、", ref("first_and_second_projections"), "、", ref("section_of_angle_representation"), "、", ref("polar_equivalence_class"), " を用いる。半角の値域は ", math(String.raw`[0,\pi)`), " であり、現行の正弦・余弦の定義域を超える。逆方向写像が未完のため、以下の平方根写像の定義も未完である。"]),
       paragraph([
@@ -1762,6 +1763,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
     origin: { path: "_old/typst/parts/000_計算公式/038_claim_CCのsqrtの極座標表現による展開.typ", ordinal: 39 },
     title: null,
     labels: ["sqrt_expansion_via_polar"],
+    lean: ["Ising2D.sqrt_expansion_via_polar"],
     statement: [
       paragraph([ref("first_and_second_projections"), " の射影を用いる。"]),
       paragraph([

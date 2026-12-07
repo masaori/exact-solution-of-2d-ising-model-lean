@@ -23,23 +23,20 @@ Lean では鎖ごとに定理を一つ置き（名前に `chain` を含む）、
 | 左からの分配律の 6 行の鎖 | `complex_numbers_form_a_field_chain_left_distrib` |
 | 右からの分配律の 3 行の鎖 | `complex_numbers_form_a_field_chain_right_distrib` |
 | 単位元と零元の相違の 3 行の鎖 | `complex_numbers_form_a_field_chain_one_ne_zero` |
-| 逆元の存在（`multiplicative_group_of_cc` の逆元 `z^{-1}`） | `complex_numbers_form_a_field_chain_exists_inv`（`def_complex_inverse` の具体版 `complex_mul_inv_cancel`・`complex_inv_mul_cancel`） |
+| 逆元の存在（`multiplicative_group_of_cc` の逆元 `z^{-1}`） | `complex_numbers_form_a_field_chain_exists_inv`（`multiplicative_group_of_cc` の具体版の逆元の存在の成分） |
 | 結論: 5 つがすべて成り立つ | `complex_numbers_form_a_field` |
 
 - 本文の証明の外で本文がこの主張の性質を引くときは、主張から取り出した `complex_numbers_form_a_field_mul_assoc` などを使う
   （名前に `chain` を含まない。どれも主張 `complex_numbers_form_a_field` の成分を取り出すだけである。引く側が使う性質の分だけ置く）。
 - 加法・積・分配律・単位元と零元の相違の鎖では、mathlib の ℂ の `add_assoc`・`mul_comm`・`mul_add` などは使わない（人手の成分の鎖をそのまま書くため）。
   ℝ の和と積の演算律は本文が `set_and_algebra_notation` の ℝ の演算律として引くもので、ℝ の `add_assoc`・`add_comm`・`add_zero`・`add_neg_cancel`・`mul_add` で当てる。
-- **仮置き（逆元の存在）**: 本文は `multiplicative_group_of_cc` の群の逆元を引くが、その主張には具体版がまだ無い。この段は `def_complex_inverse` の
-  具体版 `complex_mul_inv_cancel`・`complex_inv_mul_cancel` で閉じており、その中身は mathlib が ℂ に与えた体の構造（`mul_inv_cancel₀`・`inv_mul_cancel₀`）である。
-  `multiplicative_group_of_cc` の具体版を逆元の成分の鎖で立てたら、この段をそれに替える（状態台帳の行「具体版の宣言が無いのに本文が根拠に引く主張の残り」）。
 - **仮置き（左からの分配律の 4 行目）**: 本文のこの行は ℝ の和の可換律・結合律・差の定義・和の逆元の分配を 1 行で当てており、一ステップ一定理になっていない。
   Lean も ℝ の `ring` 1 段で当てているので、どの法則を使ったかを検査していない。本文の行を一法則一行に割ったら、Lean の段もそれに合わせる
   （状態台帳の行「ℂ が体をなすこと」）。
 
 必要十分版はまだ置かない。加法・分配律の鎖は変数についての組の計算なので、可換律・結合律と同じく置くべきものだが、
-同じ手順の必要十分版は、左からの分配律の 4 行目が `ring` である限り可換環を仮定するしかなく、逆元の段も mathlib の体の構造に依っている。
-上の二つの仮置きが済んだら置く（状態台帳の行「ℂ が体をなすこと」）。
+同じ手順の必要十分版は、左からの分配律の 4 行目が `ring` である限り可換環を仮定するしかない。
+上の仮置きが済んだら置く（状態台帳の行「ℂ が体をなすこと」）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
@@ -50,6 +47,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMultiplicationIsCommutative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMultiplicationIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Mathlib.Tactic.Ring
 
 namespace Ising2D
@@ -156,8 +154,10 @@ theorem complex_numbers_form_a_field_chain_one_ne_zero : (1 : ℂ) ≠ 0 := by
 
 /-- `complex_numbers_form_a_field` の証明の逆元の存在: `z ≠ 0_ℂ` なら `z·z^{-1} = 1_ℂ` かつ `z^{-1}·z = 1_ℂ` となる元がある。 -/
 theorem complex_numbers_form_a_field_chain_exists_inv (z : ℂ) (hz : z ≠ 0) :
-    ∃ y : ℂ, z * y = 1 ∧ y * z = 1 :=
-  ⟨z⁻¹, complex_mul_inv_cancel z hz, complex_inv_mul_cancel z hz⟩
+    ∃ y : ℂ, z * y = 1 ∧ y * z = 1 := by
+  -- `multiplicative_group_of_cc` より `z ∈ ℂ^×` は積に関する逆元をもつ
+  obtain ⟨y, hy, _⟩ := multiplicative_group_of_cc.2.2.2.1 z hz
+  exact ⟨y, hy.2.1, hy.2.2⟩
 
 /-- **人手 `complex_numbers_form_a_field`**: ℂ は体をなす。5 つの組は順に、加法の群構造（結合律・可換律・単位元・逆元）、
 積のモノイド構造（可換律・結合律・単位元）、分配律（左・右）、単位元と零元の相違、`0_ℂ` 以外の元の逆元の存在。 -/

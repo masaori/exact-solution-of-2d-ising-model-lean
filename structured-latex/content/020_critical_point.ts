@@ -1778,6 +1778,7 @@ t
     kind: "claim",
     title: { tex: String.raw`\arctan 0 = 0` },
     labels: ["arctan_zero"],
+    lean: ["Ising2D.arctan_zero"],
     statement: [
       paragraph([
         ref("def_arctan"),

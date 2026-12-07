@@ -17,7 +17,8 @@
   `θ` が実数でありさえすれば成り立つ」と書いている）。
 * 人手証明の `|γ_2(θ~_μ)|` は `Ising2D.absGamma2 K θ := √(normSq(γ_2(θ)))` として置く
   （`Complex.normSq` は既存ファイルで使われている API）。
-* **(3)(4)(5) の複素平方根 `√` は形式化しない。** 人手証明は `arg^{[0,2π)}` 分岐の
+* (3)(4)(5) の偏角と複素平方根 `√`（`def_sqrt_cc`）の本文どおりの形と、(1)〜(5) を束ねた主の宣言 `relation_of_gamma_2_theta_tilde` は
+  `ClaimRelationGamma2TildeAllParts.lean` にある。このファイルの `sq_absGamma2`・`sq_I_absGamma2` は平方根を使わない別の形である。人手証明は `arg^{[0,2π)}` 分岐の
   一価写像 `def_sqrt_cc` を導入して `√(-γ_2γ_2(-θ)) = |γ_2|`、`√(γ_2γ_2(-θ)) = i|γ_2|` と
   書くが、後段（固有値・固有ベクトル・対角化）が使うのはこの 2 つの値の**2 乗が何か**だけである。
   そこで `RoutesNotAdopted/IntegerMomentum/ClaimEigenvectorsAndDiagonalizationOfATheta.lean` と同じ方針で
@@ -41,6 +42,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateTimesSelf
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
 
 namespace Ising2D
 
@@ -140,8 +142,8 @@ theorem sq_I_absGamma2 :
 /-- **人手証明 (4) の `|γ_2(θ)| > 0`**（人手はこれを (2) の狭義部分の前置きで示す）: `γ_2(θ) ≠ 0_ℂ` なら `|γ_2(θ)| > 0`。
 人手の 3 段に 1 段ずつ対応させる。
 1. `|γ_2(θ)| ∈ ℝ_{≥0}`（`def_abs_arg`）: `absGamma2_nonneg`。
-2. `γ_2(θ) ≠ 0_ℂ` と `abs_basic_properties` (3)（`|z| = 0 ⟺ z = 0_ℂ`）より `|γ_2(θ)| ≠ 0`。Lean の `|·|` は `√(normSq ·)` なので、
-   (3) の「`|z| = 0` なら `z = 0_ℂ`」は `Real.sqrt_eq_zero'`（`√t = 0 ⟺ t ≤ 0`）・`Complex.normSq_nonneg`・`Complex.normSq_eq_zero` で読む。
+2. `γ_2(θ) ≠ 0_ℂ` と `abs_basic_properties` (3)（`|z| = 0 ⟺ z = 0_ℂ`）より `|γ_2(θ)| ≠ 0`。Lean の `|γ_2(θ)|` は `√(normSq γ_2(θ))` で、
+   これは `‖γ_2(θ)‖` そのもの（`Complex.norm_def`）なので、(3) を `abs_basic_properties` の三つ目の成分で受ける。
 3. `≥ 0` かつ `≠ 0` なので `> 0`（ℝ の順序）。
 必要十分版 `NecSuf.absOf_pos`（`NecSuf/NegConjPair.lean`）も同じ 3 段である。 -/
 theorem absGamma2_pos_of_ne_zero (hga : gamma2 K θ ≠ 0) : 0 < absGamma2 K θ := by
@@ -149,8 +151,8 @@ theorem absGamma2_pos_of_ne_zero (hga : gamma2 K θ ≠ 0) : 0 < absGamma2 K θ 
   have hne : absGamma2 K θ ≠ 0 := by                          -- 段 2: `abs_basic_properties` (3)
     intro h
     apply hga
-    have hle : Complex.normSq (gamma2 K θ) ≤ 0 := Real.sqrt_eq_zero'.1 h
-    exact Complex.normSq_eq_zero.1 (le_antisymm hle (Complex.normSq_nonneg _))
+    have hn : ‖gamma2 K θ‖ = 0 := by rw [Complex.norm_def]; exact h   -- `|γ_2(θ)|` は `‖γ_2(θ)‖`
+    exact (abs_basic_properties.2.2.1 (gamma2 K θ)).1 hn
   exact lt_of_le_of_ne h0 (Ne.symm hne)                       -- 段 3: ℝ の順序
 
 /-- **人手証明 (4) の `|γ_2(θ~_μ)| > 0`**: `gamma_2_theta_tilde_nonzero` の `γ_2(θ~_μ) ≠ 0` に `absGamma2_pos_of_ne_zero` を当てる。 -/
