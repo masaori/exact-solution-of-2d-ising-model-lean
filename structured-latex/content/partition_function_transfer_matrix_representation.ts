@@ -31,6 +31,7 @@ export default defineBlocks([
     origin: { path: "_old/typst/parts/001_2次元ising模型の分配関数/000_definition_格子サイズ.typ", ordinal: 1 },
     title: { text: "格子サイズ" },
     labels: ["def_lattice_size"],
+    lean: ["Ising2D.LatticeSites"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}, N_{\mathrm{row}} \in \mathbb{Z}_{\geq 1}`),
