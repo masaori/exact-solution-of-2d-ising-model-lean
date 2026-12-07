@@ -2,8 +2,9 @@
 # 係数の和によるスカラー倍と、行列の和の有限和（**具体版**）
 
 対応する人手証明のラベル: `scalar_sum_distributes_over_matrix`, `finite_sum_of_matrix_sums`
-（`structured-latex/content/002_linear_space_general.ts` の `linear_space_general_claim_scalar_sum_distributes_over_matrix`,
-`linear_space_general_claim_finite_sum_of_matrix_sums`）。
+（もと `structured-latex/content/002_linear_space_general.ts` の `linear_space_general_claim_scalar_sum_distributes_over_matrix`,
+`linear_space_general_claim_finite_sum_of_matrix_sums`。2026-12-07 に、本文のどこからも引かれないので、主張と証明ごと参照用ノート
+`structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した。使うのは参照用の `ClaimZYLinearlyIndependent.lean` だけである）。
 
 **必要十分版**: `Ising2D/NecSuf/ScalarSumAndFiniteSumOfMatrixSums.lean`。具体版をその系として導くのは
 `ClaimScalarSumAndFiniteSumOfMatrixSumsFromNecSuf.lean`。

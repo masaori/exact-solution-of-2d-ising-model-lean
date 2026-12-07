@@ -7,6 +7,7 @@
 - ファイル: `structured-latex/content/002_linear_space_general.ts`
 - ブロック: `linear_space_general_claim_scalar_sum_distributes_over_matrix`（係数の和によるスカラー倍は各係数のスカラー倍の和に等しい）
 - 範囲: 主張 `(a + b)A = aA + bA` と、証明の `(i,j)` 成分の四行の鎖
+- 2026-12-07: 主張と証明は、代表の指示（Lean で最終定理に繋がらないものを参照用ノートへ移すのは承認を要しない）で本文から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の `note_linear_space_general_claim_scalar_sum_distributes_over_matrix_unused_by_chapter_goals` へ退避した。この検算は、退避したノートの証明の検算として残す。
 
 ## 証明の行との対応
 
@@ -31,4 +32,4 @@
 bash sagemath/tools/run-all-checks.sh scalar_sum_distributes_over_matrix
 ```
 
-実行ログは `sagemath/check/scalar_sum_distributes_over_matrix/logs/` に保存する（2026-11-13）。
+実行ログは `sagemath/_old/claims-unused-by-chapter-goals/scalar_sum_distributes_over_matrix/logs/` に保存する（2026-11-13）。

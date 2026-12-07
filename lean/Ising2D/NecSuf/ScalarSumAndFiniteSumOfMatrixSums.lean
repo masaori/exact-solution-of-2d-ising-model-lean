@@ -1,10 +1,10 @@
 /-
 # 係数の和によるスカラー倍と、行列の和の有限和（必要十分版）
 
-具体版: `Ising2D/MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimScalarSumAndFiniteSumOfMatrixSums.lean`
+具体版: `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimScalarSumAndFiniteSumOfMatrixSums.lean`
 （人手 `scalar_sum_distributes_over_matrix`・`finite_sum_of_matrix_sums`）。
 具体版をこのファイルの系として導くのは
-`Ising2D/MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimScalarSumAndFiniteSumOfMatrixSumsFromNecSuf.lean`。
+`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimScalarSumAndFiniteSumOfMatrixSumsFromNecSuf.lean`。
 
 | 具体版の段 | 必要十分版 |
 | --- | --- |

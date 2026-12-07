@@ -83,8 +83,6 @@ Ising2D.factor_identity_thetaTilde
 Ising2D.factorizationConst
 Ising2D.factorization_of_A_theta_general_of_coupling
 Ising2D.factorization_prep_C_eq_S_mul_c2
-Ising2D.finite_sum_of_matrix_sums
-Ising2D.finite_sum_of_matrix_sums_apply
 Ising2D.finite_sum_of_real_numbers_with_single_nonzero_term_succ
 Ising2D.gamma1R_thetaTilde_add_int_mul
 Ising2D.gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq
@@ -100,8 +98,6 @@ Ising2D.lambda_mul_lambda_thetaTilde
 Ising2D.lambda_separation
 Ising2D.matExpUnits_conj_eq_tsum
 Ising2D.matrixExp_neg_mul_matrixExp
-Ising2D.matrix_add_smul
-Ising2D.matrix_add_smul_apply
 Ising2D.maxOfRealFamily
 Ising2D.maxOfRealFamily_eq
 Ising2D.max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus

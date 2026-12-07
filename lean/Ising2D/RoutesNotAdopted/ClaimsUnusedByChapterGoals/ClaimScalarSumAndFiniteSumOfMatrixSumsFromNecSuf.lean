@@ -8,7 +8,7 @@
 `Conf M` の行列には当てはまらないためである。人手 `Z_Y_linearly_independent` の Step 6 の鎖を `TensorPow M` の上で組むときに使う予定で、
 和の添字は `Fin n`（項の個数を問わない）で述べる。
 -/
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarSumAndFiniteSumOfMatrixSums
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimScalarSumAndFiniteSumOfMatrixSums
 import Ising2D.NecSuf.ScalarSumAndFiniteSumOfMatrixSums
 import Ising2D.Basic
 

@@ -7,6 +7,7 @@
 - ファイル: `structured-latex/content/002_linear_space_general.ts`
 - ブロック: `linear_space_general_claim_finite_sum_of_matrix_sums`（行列の和の有限和は有限和の和に等しい）
 - 範囲: 主張 `Σ_{j=1}^{r}(X_j + Y_j) = (Σ X_j) + (Σ Y_j)` と、証明の `(i,k)` 成分の五行の鎖
+- 2026-12-07: 主張と証明は、代表の指示（Lean で最終定理に繋がらないものを参照用ノートへ移すのは承認を要しない）で本文から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の `note_linear_space_general_claim_finite_sum_of_matrix_sums_unused_by_chapter_goals` へ退避した。この検算は、退避したノートの証明の検算として残す。
 
 ## 証明の行との対応
 
@@ -30,4 +31,4 @@
 bash sagemath/tools/run-all-checks.sh finite_sum_of_matrix_sums
 ```
 
-実行ログは `sagemath/check/finite_sum_of_matrix_sums/logs/` に保存する（2026-11-13）。
+実行ログは `sagemath/_old/claims-unused-by-chapter-goals/finite_sum_of_matrix_sums/logs/` に保存する（2026-11-13）。

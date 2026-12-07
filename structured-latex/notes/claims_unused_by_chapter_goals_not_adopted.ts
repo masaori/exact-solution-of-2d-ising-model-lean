@@ -45,6 +45,10 @@ import type { Label } from "../schema.ts";
 // γ_2(θ̃_{M_col+1−μ}) = γ_2(−θ̃_μ)・γ_2(−θ̃_{M_col+1−μ}) = γ_2(θ̃_μ)・γ(θ̃_{M_col+1−μ}) = γ(θ̃_μ) だけを使い、
 // P̌_{M_col+1−μ} の式はどこからも使われない。
 
+// 2026-12-07 に、代表の指示（Lean で最終定理に繋がらないものを参照用ノートへ移すのは承認を要しない）で、
+// finite_sum_of_matrix_sums と scalar_sum_distributes_over_matrix を主張と証明ごと足した。理由: 二つを引くのは
+// このファイルの Z_Y_linearly_independent の証明だけで、本文のどこからも使われない。そこでの参照は 〔ラベル〕 の文字列に置き換えた。
+
 const NOT_ADOPTED = paragraph<Label>([
   "【本文不採用。理由: 本文のどの章のゴールの主張の証明もこの主張を引かず、本文のどこからも使われないため。】",
 ]);
@@ -2438,13 +2442,13 @@ p
 &= \sum_{q=1}^{N}\Bigl(\Bigl(\sum_{m=1}^{M_{\mathrm{col}}}\alpha_m\delta_{q\,q_Z(m)}\Bigr) + \Bigl(\sum_{m=1}^{M_{\mathrm{col}}}\beta_m\delta_{q\,q_Y(m)}\Bigr)\Bigr)F_q
 &&(\because\ d_q\ \text{の定義を}\ N\ \text{か所へ})\\
 &= \sum_{q=1}^{N}\Bigl(\Bigl(\sum_{m=1}^{M_{\mathrm{col}}}\alpha_m\delta_{q\,q_Z(m)}\Bigr)F_q + \Bigl(\sum_{m=1}^{M_{\mathrm{col}}}\beta_m\delta_{q\,q_Y(m)}\Bigr)F_q\Bigr)
-&&\bigl(\because\ \blkref{scalar_sum_distributes_over_matrix}\ (a \to \textstyle\sum_{m}\alpha_m\delta_{q\,q_Z(m)},\ b \to \sum_{m}\beta_m\delta_{q\,q_Y(m)},\ A \to F_q)\ \text{を}\ N\ \text{か所へ}\bigr)\\
+&&\bigl(\because\ \text{〔scalar\_sum\_distributes\_over\_matrix〕}\ (a \to \textstyle\sum_{m}\alpha_m\delta_{q\,q_Z(m)},\ b \to \sum_{m}\beta_m\delta_{q\,q_Y(m)},\ A \to F_q)\ \text{を}\ N\ \text{か所へ}\bigr)\\
 &= \sum_{q=1}^{N}\Bigl(\sum_{m=1}^{M_{\mathrm{col}}}\bigl((\alpha_m\delta_{q\,q_Z(m)})F_q\bigr) + \sum_{m=1}^{M_{\mathrm{col}}}\bigl((\beta_m\delta_{q\,q_Y(m)})F_q\bigr)\Bigr)
 &&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (r \to M_{\mathrm{col}},\ c_j \to \alpha_j\delta_{q\,q_Z(j)}\ \text{または}\ \beta_j\delta_{q\,q_Y(j)},\ A \to F_q)\ \text{を右辺から左辺へ}\ 2N\ \text{か所へ}\bigr)\\
 &= \sum_{q=1}^{N}\Bigl(\sum_{m=1}^{M_{\mathrm{col}}}\alpha_m(\delta_{q\,q_Z(m)}F_q) + \sum_{m=1}^{M_{\mathrm{col}}}\beta_m(\delta_{q\,q_Y(m)}F_q)\Bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_is_associative}\ (a \to \alpha_m\ \text{または}\ \beta_m,\ b \to \delta_{q\,q_Z(m)}\ \text{または}\ \delta_{q\,q_Y(m)},\ A \to F_q)\ \text{を右辺から左辺へ}\ 2NM_{\mathrm{col}}\ \text{か所へ}\bigr)\\
 &= \sum_{q=1}^{N}\sum_{m=1}^{M_{\mathrm{col}}}\alpha_m(\delta_{q\,q_Z(m)}F_q) + \sum_{q=1}^{N}\sum_{m=1}^{M_{\mathrm{col}}}\beta_m(\delta_{q\,q_Y(m)}F_q)
-&&\bigl(\because\ \blkref{finite_sum_of_matrix_sums}\ (r \to N,\ X_j \to \textstyle\sum_{m}\alpha_m(\delta_{j\,q_Z(m)}F_j),\ \text{主張の}\ Y_j \to \sum_{m}\beta_m(\delta_{j\,q_Y(m)}F_j))\bigr)\\
+&&\bigl(\because\ \text{〔finite\_sum\_of\_matrix\_sums〕}\ (r \to N,\ X_j \to \textstyle\sum_{m}\alpha_m(\delta_{j\,q_Z(m)}F_j),\ \text{主張の}\ Y_j \to \sum_{m}\beta_m(\delta_{j\,q_Y(m)}F_j))\bigr)\\
 &= \sum_{m=1}^{M_{\mathrm{col}}}\sum_{q=1}^{N}\alpha_m(\delta_{q\,q_Z(m)}F_q) + \sum_{m=1}^{M_{\mathrm{col}}}\sum_{q=1}^{N}\beta_m(\delta_{q\,q_Y(m)}F_q)
 &&\bigl(\because\ \blkref{finite_double_sum_of_matrices_interchange}\ (r \to N,\ s \to M_{\mathrm{col}},\ X_{a,b} \to \alpha_b(\delta_{a\,q_Z(b)}F_a)\ \text{または}\ \beta_b(\delta_{a\,q_Y(b)}F_a))\ \text{を}\ 2\ \text{か所へ}\bigr)\\
 &= \sum_{m=1}^{M_{\mathrm{col}}}\alpha_m(\delta_{q_Z(m)\,q_Z(m)}F_{q_Z(m)}) + \sum_{m=1}^{M_{\mathrm{col}}}\beta_m(\delta_{q_Y(m)\,q_Y(m)}F_{q_Y(m)})
@@ -3150,6 +3154,96 @@ d_\nu
 &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (3)\ \text{の}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\ \text{を 2 箇所へ同時代入}\bigr)
 \end{aligned}`),
       paragraph(["となる。"]),
+    ],
+  },
+  {
+    id: "note_linear_space_general_claim_finite_sum_of_matrix_sums_unused_by_chapter_goals",
+    targets: ["finite_sum_of_complex_sums"],
+    title: { text: "行列の和の有限和は有限和の和に等しい" },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/002_linear_space_general.ts の主張ブロック linear_space_general_claim_finite_sum_of_matrix_sums。labels: finite_sum_of_matrix_sums。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`m, n, r \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`X_1,\dots,X_r, Y_1,\dots,Y_r \in \mathrm{Mat}(m,n,\mathbb{C})`),
+        " とする。行列の有限和は ",
+        ref("def_finite_sum_of_matrices"),
+        "、行列の和は ",
+        ref("def_matrix_sum"),
+        " による。このとき",
+      ]),
+      displayMath(String.raw`\sum_{j=1}^{r} (X_j + Y_j) = \Bigl(\sum_{j=1}^{r} X_j\Bigr) + \Bigl(\sum_{j=1}^{r} Y_j\Bigr)`),
+      paragraph(["が成り立つ。"]),
+      paragraph(["証明"]),
+      paragraph([
+        "両辺はともに ",
+        math(String.raw`\mathrm{Mat}(m,n,\mathbb{C})`),
+        " の元なので、各成分が一致することを示せばよい。",
+        math(String.raw`i \in \{1,\dots,m\}`),
+        "、",
+        math(String.raw`k \in \{1,\dots,n\}`),
+        " を取る。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\Bigl(\sum_{j=1}^{r} (X_j + Y_j)\Bigr)_{ik}
+&= \sum_{j=1}^{r} (X_j + Y_j)_{ik}
+&&\bigl(\because\ \blkref{finite_sum_of_matrices_entrywise}\bigr)\\
+&= \sum_{j=1}^{r} \bigl((X_j)_{ik} + (Y_j)_{ik}\bigr)
+&&\bigl(\because\ \blkref{def_matrix_sum}\text{ を }r\text{ 個の項へ同時適用}\bigr)\\
+&= \Bigl(\sum_{j=1}^{r} (X_j)_{ik}\Bigr) + \Bigl(\sum_{j=1}^{r} (Y_j)_{ik}\Bigr)
+&&\bigl(\because\ \blkref{finite_sum_of_complex_sums}\ (\text{項の個数を }r\text{、}a_j \to (X_j)_{ik},\ b_j \to (Y_j)_{ik})\bigr)\\
+&= \Bigl(\sum_{j=1}^{r} X_j\Bigr)_{ik} + \Bigl(\sum_{j=1}^{r} Y_j\Bigr)_{ik}
+&&\bigl(\because\ \blkref{finite_sum_of_matrices_entrywise}\text{ を右辺から左辺へ、2 箇所へ同時適用}\bigr)\\
+&= \Bigl(\Bigl(\sum_{j=1}^{r} X_j\Bigr) + \Bigl(\sum_{j=1}^{r} Y_j\Bigr)\Bigr)_{ik}
+&&\bigl(\because\ \blkref{def_matrix_sum}\bigr)
+\end{aligned}`),
+      paragraph(["よって全ての成分が一致し、主張を得る。"]),
+    ],
+  },
+  {
+    id: "note_linear_space_general_claim_scalar_sum_distributes_over_matrix_unused_by_chapter_goals",
+    targets: ["def_matrix_scalar_multiple"],
+    title: { text: "係数の和によるスカラー倍は各係数のスカラー倍の和に等しい" },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/002_linear_space_general.ts の主張ブロック linear_space_general_claim_scalar_sum_distributes_over_matrix。labels: scalar_sum_distributes_over_matrix。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`a, b \in \mathbb{C}`),
+        "、",
+        math(String.raw`A \in \mathrm{Mat}(m,n,\mathbb{C})`),
+        " とする。スカラー倍は ",
+        ref("def_matrix_scalar_multiple"),
+        "、和は ",
+        ref("def_matrix_sum"),
+        " による。このとき",
+      ]),
+      displayMath(String.raw`(a + b)A = aA + bA`),
+      paragraph(["が成り立つ。"]),
+      paragraph(["証明"]),
+      paragraph([
+        "両辺はともに ",
+        math(String.raw`\mathrm{Mat}(m,n,\mathbb{C})`),
+        " の元なので、各成分が一致することを示せばよい。",
+        math(String.raw`i \in \{1,\dots,m\}`),
+        "、",
+        math(String.raw`j \in \{1,\dots,n\}`),
+        " を取る。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\bigl((a + b)A\bigr)_{ij}
+&= (a + b)\,A_{ij}
+&&\bigl(\because\ \text{スカラー倍の定義 }\blkref{def_matrix_scalar_multiple}\bigr)\\
+&= a\,A_{ij} + b\,A_{ij}
+&&\bigl(\because\ \mathbb{C}\ \text{の分配律 }(a+b)c=ac+bc\ (c \to A_{ij})\text{。}\blkref{complex_numbers_form_a_field}\bigr)\\
+&= (aA)_{ij} + (bA)_{ij}
+&&\bigl(\because\ \text{スカラー倍の定義 }\blkref{def_matrix_scalar_multiple}\ \text{を 2 箇所へ適用}\bigr)\\
+&= (aA + bA)_{ij}
+&&\bigl(\because\ \text{和の定義 }\blkref{def_matrix_sum}\bigr)
+\end{aligned}`),
+      paragraph(["よって全ての成分が一致し、主張を得る。"]),
     ],
   },
 ]);
