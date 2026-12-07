@@ -9,7 +9,7 @@
 
 上に有界であることは、人手証明と同じく、成分の有限和 `x^⊤Wx ≤ |x^⊤Wx| ≤ Σ_iΣ_j|W_ij|` で示す（`rayleighSet_bddAbove`）。
 この評価は `W` の対称性も半正定値性も使わないので、`rayleighSet_bddAbove`・`le_rayleighSup`・`quad_le_rayleighSup_mul` は `W` に仮定を置かない。
-このファイルで半正定値性・正定値性を使うのは `c(M) ≥ 0`（`rayleighSup_nonneg`）・`c(M) > 0`（`rayleighSup_pos`）だけである。
+このファイルで正定値性を使うのは `c(M) > 0`（`rayleighSup_pos`）だけである。
 
 人手の主張の冒頭の `d := 2_ℤ^{M_col}`（行列の大きさ・ベクトルの次元・添字の範囲 `{1,…,d}`）は、ここでは任意の有限型の添字 `n` で受ける。
 具体的な `W`（`physicalSymTransferR M K_1 K_2`）に当てるときの添字は `Conf M` で、`d = 2_ℤ^M` に当たるのは `ℕ` の等式 `card_conf_nat`、`d ∈ ℤ_{≥1}` は人手 `power_of_two_in_integers_is_at_least_one` である。
@@ -187,12 +187,6 @@ variable [Nonempty n]
 theorem rayleighSet_nonempty (W : Matrix n n ℝ) : (rayleighSet W).Nonempty := by
   obtain ⟨i⟩ := (inferInstance : Nonempty n)
   exact ⟨_, ⟨Pi.single i 1, vecNorm_single i, rfl⟩⟩
-
-/-- `c(M) ≥ 0`（`W` の半正定値性だけを使う）。 -/
-theorem rayleighSup_nonneg {W : Matrix n n ℝ}
-    (hpsd : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) : 0 ≤ rayleighSup W := by
-  obtain ⟨i⟩ := (inferInstance : Nonempty n)
-  exact le_trans (hpsd (Pi.single i 1)) (le_rayleighSup (W := W) (vecNorm_single i))
 
 /-- **人手 `def_rayleigh_sup` の `c(M_col) > 0` の 3 行の鎖**（`W` の正定値性だけを使う）:
 `c(M_col) = sup 𝓡 ≥ e_1^⊤We_1 > 0`。`e_1` は Lean の `Pi.single i 1`（添字 `i` は `Nonempty n` から取る）、

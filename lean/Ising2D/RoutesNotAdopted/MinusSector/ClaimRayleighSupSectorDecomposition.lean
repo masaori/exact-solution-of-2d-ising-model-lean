@@ -100,7 +100,8 @@ theorem sectorRayleighSup_le {W : Matrix n n ℝ}
     sectorRayleighSup W ε s ≤ rayleighSup W := by
   rcases Set.eq_empty_or_nonempty (sectorSet W ε s) with hemp | hne
   · rw [sectorRayleighSup, hemp, Real.sSup_empty]
-    exact rayleighSup_nonneg hpsd
+    obtain ⟨i⟩ := (inferInstance : Nonempty n)
+    exact le_trans (hpsd (Pi.single i 1)) (le_rayleighSup (W := W) (vecNorm_single i))
   · refine csSup_le hne ?_
     intro r hr
     exact le_csSup (rayleighSet_bddAbove W) (sectorSet_subset W ε s hr)

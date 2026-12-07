@@ -361,7 +361,7 @@ W^{k+2}
     origin: { path: "structured-latex/content/011_max_eigenvalue.ts", ordinal: 5 },
     title: { tex: String.raw`W \text{ は実対称正定値}` },
     labels: ["W_is_real_symmetric_positive_definite"],
-    lean: ["Ising2D.physicalSymTransferC_isRealSymmetric", "Ising2D.physicalSymTransferC_posDef", "Ising2D.physicalSymTransferC_isUnit", "Ising2D.physicalSymTransferC_hasRealEntries", "Ising2D.physicalSymTransferC_transpose", "Ising2D.physicalSymTransferC_eq_smul_congruence"],
+    lean: ["Ising2D.physicalSymTransferC_isRealSymmetric_posDef_isUnit", "Ising2D.physicalSymTransferC_isRealSymmetric", "Ising2D.physicalSymTransferC_posDef", "Ising2D.physicalSymTransferC_isUnit", "Ising2D.physicalSymTransferC_hasRealEntries", "Ising2D.physicalSymTransferC_transpose", "Ising2D.physicalSymTransferC_eq_smul_congruence"],
     statement: [
       paragraph([
         math(String.raw`W`),

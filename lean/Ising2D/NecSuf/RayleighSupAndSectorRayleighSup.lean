@@ -198,7 +198,7 @@ theorem le_rayleighSup' {W : Matrix n n ℝ} {x : n → ℝ} (hx : vecNorm' x = 
     x ⬝ᵥ W *ᵥ x ≤ rayleighSup' W :=
   le_csSup (rayleighSet'_bddAbove W) ⟨x, hx, rfl⟩
 
-/-- `c(M) ≥ 0`（具体版 `Ising2D.rayleighSup_nonneg` と同じ手順: `0 ≤ e_1ᵀWe_1 ≤ c(M)`。`W` の半正定値性だけを使う）。 -/
+/-- `c(M) ≥ 0`（導出の `Ising2D.rayleighSup_nonneg`（`ClaimOperatorBoundFromNecSuf.lean`）と同じ手順: `0 ≤ e_1ᵀWe_1 ≤ c(M)`。`W` の半正定値性だけを使う）。 -/
 theorem rayleighSup'_nonneg [DecidableEq n] [Nonempty n] {W : Matrix n n ℝ}
     (hpsd : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) : 0 ≤ rayleighSup' W := by
   obtain ⟨i⟩ := (inferInstance : Nonempty n)

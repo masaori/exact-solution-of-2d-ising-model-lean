@@ -72,6 +72,7 @@
 | 可逆性: `B ∈ R^×`（`def_invertible_elements_of_R` の `g → B`, `h → B'`。`B'B = I` は Step 2） | `physicalV1halfC_isUnit` |
 | 可逆性: `BV_2 ∈ R^×`（`B ∈ R^×`、`V2_invertible`、`def_invertible_elements_of_R` (ii)（`g_1 → B`, `g_2 → V_2`）） | `physicalV1halfC_mul_V2_isUnit`（`V2_invertible` は `isUnit_V2`） |
 | 可逆性: `W = (BV_2)B ∈ R^×` の 2 行（`def_symmetrized_transfer_matrix`、`def_invertible_elements_of_R` (ii)（`g_1 → BV_2`, `g_2 → B`）） | `physicalSymTransferC_isUnit` |
+| `W_is_real_symmetric_positive_definite` の主張の全体（実対称・正定値・可逆。`W_real_is_positive_definite` が正定値性を取り出す） | `physicalSymTransferC_isRealSymmetric_posDef_isUnit` |
 | `trace_power_upper_bound` を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの（`W` の実対称性は `W_is_real_symmetric_positive_definite`、`rayleigh_bounds_operator_norm` が要る `W_ℝ` の対称性・正定値性は `W_real_is_symmetric`・`W_real_is_positive_definite`） | `trace_power_upper_bound_physical`（一般の `W` の具体版は `ClaimTracePowerUpperBound.lean` の `trace_power_upper_bound`） |
 | `moment_log_convexity` を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの（`W` の実対称性は `W_is_real_symmetric_positive_definite`、`W_ℝ` の対称性・正定値性は `W_real_is_symmetric`・`W_real_is_positive_definite`） | `moment_log_convexity_physical`（一般の `W` の具体版は `ClaimMomentLogConvexity.lean` の `moment_log_convexity`） |
 | `trace_power_sandwich` を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの（下側は【上限への移行】、上側は `trace_power_upper_bound`） | `trace_power_sandwich_physical` |
@@ -551,99 +552,6 @@ theorem physicalSymTransferC_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
   rw [physicalSymTransferC_eq_smul_congruence K1 hK2, hassoc]
   exact positive_real_multiple_preserves_positive_definite_tensorPow hcong (twoS2Pow_pos hK2) -- `positive_real_multiple_preserves_positive_definite`
 
-/-- **人手 `W_real_is_positive_definite` の 10 行の鎖のうち 9 行**（`ξ_k := (x_k)_ℂ`）:
-`ρ_ℂ = ξ^*Wξ = ΣΣ \overline{ξ_k}W_klξ_l = ΣΣ \overline{(x_k)_ℂ}W_kl(x_l)_ℂ = ΣΣ (x_k)_ℂW_kl(x_l)_ℂ = ΣΣ (x_k)_ℂ((W_ℝ)_kl)_ℂ(x_l)_ℂ
-= ΣΣ (x_k(W_ℝ)_kl)_ℂ(x_l)_ℂ = ΣΣ (x_k(W_ℝ)_klx_l)_ℂ = Σ_k(Σ_l x_k(W_ℝ)_klx_l)_ℂ = (ΣΣ x_k(W_ℝ)_klx_l)_ℂ`。
-人手の 10 行目 `= (x^⊤W_ℝx)_ℂ`（`def_real_bilinear_value`）は `W_real_is_positive_definite` の `rw [dotProduct_mulVec_eq_real_bilinear_value]` が受け持つ。 -/
-theorem conjugate_bilinear_value_of_real_vector_W (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ)
-    {ρ : ℝ} (hρ : conjugateBilinearValue (fun k => (x k : ℂ)) (physicalSymTransferC M K1 K2)
-      (fun k => (x k : ℂ)) = (ρ : ℂ)) :
-    (ρ : ℂ) = ((∑ k, ∑ l, x k * realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-      (physicalSymTransferC_hasRealEntries K1 hK2) k l * x l : ℝ) : ℂ) := by
-  set WR := realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-    (physicalSymTransferC_hasRealEntries K1 hK2) with hWR
-  set ξ : Conf M → ℂ := fun k => (x k : ℂ) with hξ
-  calc (ρ : ℂ)
-      = conjugateBilinearValue ξ (physicalSymTransferC M K1 K2) ξ := hρ.symm     -- `ρ` の取り方
-    _ = ∑ k, ∑ l, (star (ξ k) * physicalSymTransferC M K1 K2 k l) * ξ l := rfl   -- `def_conjugate_bilinear_value`
-    _ = ∑ k, ∑ l, (star (x k : ℂ) * physicalSymTransferC M K1 K2 k l) * (x l : ℂ) := rfl -- `ξ` の置き方
-    _ = ∑ k, ∑ l, ((x k : ℂ) * physicalSymTransferC M K1 K2 k l) * (x l : ℂ) :=
-        Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by
-          rw [complex_conjugate_of_real_inclusion (x k)]                          -- `complex_conjugate_of_real_inclusion`（`r → x_k`）を各項へ
-    _ = ∑ k, ∑ l, ((x k : ℂ) * ((WR k l : ℝ) : ℂ)) * (x l : ℂ) :=
-        Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by
-          rw [ofReal_realMatrixOfRealEntries_apply]                               -- `def_W_real` の `((W_ℝ)_kl)_ℂ = W_kl` を各項へ
-    _ = ∑ k, ∑ l, ((x k * WR k l : ℝ) : ℂ) * (x l : ℂ) :=
-        Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by
-          rw [real_inclusion_mul (x k) (WR k l)]                                  -- `real_inclusion_preserves_product`（`a → x_k`, `b → (W_ℝ)_kl`）を各項へ
-    _ = ∑ k, ∑ l, ((x k * WR k l * x l : ℝ) : ℂ) :=
-        Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ =>
-          real_inclusion_mul (x k * WR k l) (x l)                                 -- `real_inclusion_preserves_product`（`a → x_k(W_ℝ)_kl`, `b → x_l`）を各項へ
-    _ = ∑ k, ((∑ l, x k * WR k l * x l : ℝ) : ℂ) :=
-        Finset.sum_congr rfl fun k _ => real_inclusion_of_finite_sum_over_multi_indices _    -- `real_inclusion_preserves_finite_sum`（`r_l → x_k(W_ℝ)_klx_l`）を各 `k` へ
-    _ = ((∑ k, ∑ l, x k * WR k l * x l : ℝ) : ℂ) := real_inclusion_of_finite_sum_over_multi_indices _ -- `real_inclusion_preserves_finite_sum`（`r_k → Σ_l x_k(W_ℝ)_klx_l`）
-
-/-- **人手 `W_real_is_positive_definite`**: `d := 2_ℤ^{M_col}` について `x ∈ ℝ^d` が `x ≠ 0` なら `x^⊤W_ℝx > 0`
-（人手の `M_col` は Lean の `M`、`x` は Lean の `x : Conf M → ℝ`。`d = 2_ℤ^M` は `ℕ` の等式 `card_conf_nat`、`d ∈ ℤ_{≥1}` は `power_of_two_in_integers_is_at_least_one`）。
-`ξ_k := (x_k)_ℂ` は `ξ ≠ 0`（`x_k ≠ 0` の `k` で `ξ_k = 0_ℂ = (0)_ℂ` なら単射性で `x_k = 0`）、`W` は正定値なので
-`ξ^*Wξ = ρ_ℂ` を満たす `ρ ∈ ℝ_{>0}` があり、10 行の鎖と単射性（`a → ρ`, `b → x^⊤W_ℝx`）で `x^⊤W_ℝx = ρ > 0`。 -/
-theorem W_real_is_positive_definite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ) (hx : x ≠ 0) :
-    0 < x ⬝ᵥ realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-      (physicalSymTransferC_hasRealEntries K1 hK2) *ᵥ x := by
-  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`x ∈ ℝ^d` は `x : Conf M → ℝ`
-  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
-  have hξ : (fun k => (x k : ℂ)) ≠ 0 := by
-    obtain ⟨k, hk⟩ := Function.ne_iff.mp hx                                     -- `x_k ≠ 0` となる `k`
-    intro h
-    apply hk
-    exact inclusion_rr_to_cc_is_injective
-      ((congrFun h k).trans Complex.ofReal_zero.symm)                             -- `ξ_k = 0_ℂ = (0)_ℂ` なら `x_k = 0`（`a → x_k`, `b → 0`）
-  obtain ⟨ρ, hρ, hρW⟩ :=
-    (physicalSymTransferC_posDef K1 hK2).2 _ hξ     -- `W` は正定値（`W_is_real_symmetric_positive_definite`）
-  have hxWx := inclusion_rr_to_cc_is_injective
-    (conjugate_bilinear_value_of_real_vector_W K1 hK2 x hρW)                      -- 単射性（`a → ρ`, `b → x^⊤W_ℝx`）
-  rw [dotProduct_mulVec_eq_real_bilinear_value, ← hxWx]                           -- `def_real_bilinear_value`（人手の鎖の 10 行目）
-  exact hρ
-
-/-- 人手 `W_real_is_positive_definite` を、実成分で組んだ `physicalSymTransferR` で読む
-（`physicalSymTransferR_eq_realMatrixOfRealEntries`。`ClaimPartitionFunctionSandwichAndLimitInNRow.lean`・`TheoremOnsagerUnconditional.lean` が使う形）。 -/
-theorem physicalSymTransferR_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ) (hx : x ≠ 0) :
-    0 < x ⬝ᵥ physicalSymTransferR M K1 K2 *ᵥ x := by
-  rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
-  exact W_real_is_positive_definite K1 hK2 x hx
-
-/-- **人手 `W_real_is_positive_semidefinite`**: すべての `u` で `u^⊤W_ℝu ≥ 0`（`W_ℝ := ϱ(W)`）。
-人手の `u ≠ 0` の側（`W_real_is_positive_definite`）と `u = 0` の 5 行の鎖は `psd_of_pd`（`ClaimOperatorBound.lean`）の 2 つの場合である。 -/
-theorem W_real_is_positive_semidefinite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (u : Conf M → ℝ) :
-    0 ≤ u ⬝ᵥ physicalSymTransferR M K1 K2 *ᵥ u :=
-  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`u ∈ ℝ^d` は `u : Conf M → ℝ`
-  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
-  psd_of_pd (physicalSymTransferR_posDef K1 hK2) u
-
-/-- **人手 `def_rayleigh_sup` の `c(M_col) ∈ ℝ_{>0}` を本文の `W_ℝ` について**: `rayleighSup_pos` に
-`W_real_is_positive_definite`（`physicalSymTransferR_posDef`）を渡したもの。 -/
-theorem rayleighSup_physicalSymTransferR_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    0 < rayleighSup (physicalSymTransferR M K1 K2) :=
-  rayleighSup_pos (physicalSymTransferR_posDef K1 hK2)
-
-/-- **人手 `def_rayleigh_sup` の `𝓡 ⊆ ℝ_{>0}` を本文の `W_ℝ` について**: `‖x‖ = 1` なら `x ≠ 0`（`unit_norm_vector_is_nonzero`）、
-よって `x^⊤W_ℝx > 0`（`W_real_is_positive_definite`）。 -/
-theorem rayleighSet_physicalSymTransferR_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ)
-    (hx : vecNorm x = 1) : 0 < x ⬝ᵥ physicalSymTransferR M K1 K2 *ᵥ x :=
-  physicalSymTransferR_posDef K1 hK2 x (ne_zero_of_unit_norm hx)
-
-/-- **人手 `rayleigh_bounds_operator_norm` を本文の `W_ℝ` について**（冪の主張 `‖(W_ℝ)^kx‖ ≤ c(M_col)^k‖x‖`）:
-一般形 `rayleigh_bounds_operator_norm_pow` に、人手が引く `W_real_is_symmetric`・`W_real_is_positive_semidefinite` と
-`c ∈ ℝ_{>0}`（`def_rayleigh_sup`、`rayleighSup_physicalSymTransferR_pos`）を渡す。 -/
-theorem rayleigh_bounds_operator_norm_pow_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (k : ℕ)
-    (x : Conf M → ℝ) :
-    vecNorm (physicalSymTransferR M K1 K2 ^ k *ᵥ x)
-      ≤ rayleighSup (physicalSymTransferR M K1 K2) ^ k * vecNorm x :=
-  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W_ℝ ∈ Mat(d,ℝ)`・`x ∈ ℝ^d` は添字 `Conf M`
-  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
-  rayleigh_bounds_operator_norm_pow (W_real_is_symmetric K1 hK2) (W_real_is_positive_semidefinite K1 hK2)
-    (rayleighSup_physicalSymTransferR_pos K1 hK2) k x
-
 /-! ## 可逆性: `B ∈ R^×`、`BV_2 ∈ R^×`、`W ∈ R^×`
 
 人手の可逆性の段と 1 対 1 に対応する。`R = Mat(d,ℂ)`（`def_invertible_elements_of_R`、`M → M_col`）は Lean の `TensorPow M`、
@@ -695,6 +603,111 @@ theorem physicalSymTransferC_isUnit (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
   exact (tensorPow_units_correspond_to_invertible_elements.2.2.2 _).2
     ⟨h2 * h1, invertible_product_right_inverse_tensorPow hg1 hg2,     -- (ii) の 1 本目の鎖 `(g_1g_2)h = I`
       invertible_product_left_inverse_tensorPow hh1 hh2⟩               -- (ii) の 2 本目の鎖 `h(g_1g_2) = I`
+
+/-- **人手 `W_is_real_symmetric_positive_definite`**: 具体的な `W` は実対称（成分がすべて実数で `W^⊤ = W`）、
+`def_hermitian_positive_definite` の意味で正定値、`def_invertible_elements_of_R`（`M → M_col`）の意味で可逆。
+三つの部分は Step 3 の結論 `physicalSymTransferC_isRealSymmetric`、Step 3 の正定値性 `physicalSymTransferC_posDef`、
+可逆性の段 `physicalSymTransferC_isUnit` である。 -/
+theorem physicalSymTransferC_isRealSymmetric_posDef_isUnit (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
+    MatrixIsRealSymmetric (physicalSymTransferC M K1 K2)
+      ∧ IsPositiveDefiniteTensorPow (physicalSymTransferC M K1 K2)
+      ∧ IsUnit (physicalSymTransferC M K1 K2) :=
+  ⟨physicalSymTransferC_isRealSymmetric K1 hK2, physicalSymTransferC_posDef K1 hK2,
+    physicalSymTransferC_isUnit K1 hK2⟩
+
+/-- **人手 `W_real_is_positive_definite` の 10 行の鎖のうち 9 行**（`ξ_k := (x_k)_ℂ`）:
+`ρ_ℂ = ξ^*Wξ = ΣΣ \overline{ξ_k}W_klξ_l = ΣΣ \overline{(x_k)_ℂ}W_kl(x_l)_ℂ = ΣΣ (x_k)_ℂW_kl(x_l)_ℂ = ΣΣ (x_k)_ℂ((W_ℝ)_kl)_ℂ(x_l)_ℂ
+= ΣΣ (x_k(W_ℝ)_kl)_ℂ(x_l)_ℂ = ΣΣ (x_k(W_ℝ)_klx_l)_ℂ = Σ_k(Σ_l x_k(W_ℝ)_klx_l)_ℂ = (ΣΣ x_k(W_ℝ)_klx_l)_ℂ`。
+人手の 10 行目 `= (x^⊤W_ℝx)_ℂ`（`def_real_bilinear_value`）は `W_real_is_positive_definite` の `rw [dotProduct_mulVec_eq_real_bilinear_value]` が受け持つ。 -/
+theorem conjugate_bilinear_value_of_real_vector_W (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ)
+    {ρ : ℝ} (hρ : conjugateBilinearValue (fun k => (x k : ℂ)) (physicalSymTransferC M K1 K2)
+      (fun k => (x k : ℂ)) = (ρ : ℂ)) :
+    (ρ : ℂ) = ((∑ k, ∑ l, x k * realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+      (physicalSymTransferC_hasRealEntries K1 hK2) k l * x l : ℝ) : ℂ) := by
+  set WR := realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+    (physicalSymTransferC_hasRealEntries K1 hK2) with hWR
+  set ξ : Conf M → ℂ := fun k => (x k : ℂ) with hξ
+  calc (ρ : ℂ)
+      = conjugateBilinearValue ξ (physicalSymTransferC M K1 K2) ξ := hρ.symm     -- `ρ` の取り方
+    _ = ∑ k, ∑ l, (star (ξ k) * physicalSymTransferC M K1 K2 k l) * ξ l := rfl   -- `def_conjugate_bilinear_value`
+    _ = ∑ k, ∑ l, (star (x k : ℂ) * physicalSymTransferC M K1 K2 k l) * (x l : ℂ) := rfl -- `ξ` の置き方
+    _ = ∑ k, ∑ l, ((x k : ℂ) * physicalSymTransferC M K1 K2 k l) * (x l : ℂ) :=
+        Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by
+          rw [complex_conjugate_of_real_inclusion (x k)]                          -- `complex_conjugate_of_real_inclusion`（`r → x_k`）を各項へ
+    _ = ∑ k, ∑ l, ((x k : ℂ) * ((WR k l : ℝ) : ℂ)) * (x l : ℂ) :=
+        Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by
+          rw [ofReal_realMatrixOfRealEntries_apply]                               -- `def_W_real` の `((W_ℝ)_kl)_ℂ = W_kl` を各項へ
+    _ = ∑ k, ∑ l, ((x k * WR k l : ℝ) : ℂ) * (x l : ℂ) :=
+        Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by
+          rw [real_inclusion_mul (x k) (WR k l)]                                  -- `real_inclusion_preserves_product`（`a → x_k`, `b → (W_ℝ)_kl`）を各項へ
+    _ = ∑ k, ∑ l, ((x k * WR k l * x l : ℝ) : ℂ) :=
+        Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ =>
+          real_inclusion_mul (x k * WR k l) (x l)                                 -- `real_inclusion_preserves_product`（`a → x_k(W_ℝ)_kl`, `b → x_l`）を各項へ
+    _ = ∑ k, ((∑ l, x k * WR k l * x l : ℝ) : ℂ) :=
+        Finset.sum_congr rfl fun k _ => real_inclusion_of_finite_sum_over_multi_indices _    -- `real_inclusion_preserves_finite_sum`（`r_l → x_k(W_ℝ)_klx_l`）を各 `k` へ
+    _ = ((∑ k, ∑ l, x k * WR k l * x l : ℝ) : ℂ) := real_inclusion_of_finite_sum_over_multi_indices _ -- `real_inclusion_preserves_finite_sum`（`r_k → Σ_l x_k(W_ℝ)_klx_l`）
+
+/-- **人手 `W_real_is_positive_definite`**: `d := 2_ℤ^{M_col}` について `x ∈ ℝ^d` が `x ≠ 0` なら `x^⊤W_ℝx > 0`
+（人手の `M_col` は Lean の `M`、`x` は Lean の `x : Conf M → ℝ`。`d = 2_ℤ^M` は `ℕ` の等式 `card_conf_nat`、`d ∈ ℤ_{≥1}` は `power_of_two_in_integers_is_at_least_one`）。
+`ξ_k := (x_k)_ℂ` は `ξ ≠ 0`（`x_k ≠ 0` の `k` で `ξ_k = 0_ℂ = (0)_ℂ` なら単射性で `x_k = 0`）、`W` は正定値なので
+`ξ^*Wξ = ρ_ℂ` を満たす `ρ ∈ ℝ_{>0}` があり、10 行の鎖と単射性（`a → ρ`, `b → x^⊤W_ℝx`）で `x^⊤W_ℝx = ρ > 0`。 -/
+theorem W_real_is_positive_definite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ) (hx : x ≠ 0) :
+    0 < x ⬝ᵥ realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+      (physicalSymTransferC_hasRealEntries K1 hK2) *ᵥ x := by
+  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`x ∈ ℝ^d` は `x : Conf M → ℝ`
+  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
+  have hξ : (fun k => (x k : ℂ)) ≠ 0 := by
+    obtain ⟨k, hk⟩ := Function.ne_iff.mp hx                                     -- `x_k ≠ 0` となる `k`
+    intro h
+    apply hk
+    exact inclusion_rr_to_cc_is_injective
+      ((congrFun h k).trans Complex.ofReal_zero.symm)                             -- `ξ_k = 0_ℂ = (0)_ℂ` なら `x_k = 0`（`a → x_k`, `b → 0`）
+  obtain ⟨ρ, hρ, hρW⟩ :=
+    (physicalSymTransferC_isRealSymmetric_posDef_isUnit K1 hK2).2.1.2 _ hξ
+                                                  -- `W` は正定値（`W_is_real_symmetric_positive_definite`）
+  have hxWx := inclusion_rr_to_cc_is_injective
+    (conjugate_bilinear_value_of_real_vector_W K1 hK2 x hρW)                      -- 単射性（`a → ρ`, `b → x^⊤W_ℝx`）
+  rw [dotProduct_mulVec_eq_real_bilinear_value, ← hxWx]                           -- `def_real_bilinear_value`（人手の鎖の 10 行目）
+  exact hρ
+
+/-- 人手 `W_real_is_positive_definite` を、実成分で組んだ `physicalSymTransferR` で読む
+（`physicalSymTransferR_eq_realMatrixOfRealEntries`。`ClaimPartitionFunctionSandwichAndLimitInNRow.lean`・`TheoremOnsagerUnconditional.lean` が使う形）。 -/
+theorem physicalSymTransferR_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ) (hx : x ≠ 0) :
+    0 < x ⬝ᵥ physicalSymTransferR M K1 K2 *ᵥ x := by
+  rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
+  exact W_real_is_positive_definite K1 hK2 x hx
+
+/-- **人手 `W_real_is_positive_semidefinite`**: すべての `u` で `u^⊤W_ℝu ≥ 0`（`W_ℝ := ϱ(W)`）。
+人手の `u ≠ 0` の側（`W_real_is_positive_definite`）と `u = 0` の 5 行の鎖は `psd_of_pd`（`ClaimOperatorBound.lean`）の 2 つの場合である。 -/
+theorem W_real_is_positive_semidefinite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (u : Conf M → ℝ) :
+    0 ≤ u ⬝ᵥ physicalSymTransferR M K1 K2 *ᵥ u :=
+  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`u ∈ ℝ^d` は `u : Conf M → ℝ`
+  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
+  psd_of_pd (physicalSymTransferR_posDef K1 hK2) u
+
+/-- **人手 `def_rayleigh_sup` の `c(M_col) ∈ ℝ_{>0}` を本文の `W_ℝ` について**: `rayleighSup_pos` に
+`W_real_is_positive_definite`（`physicalSymTransferR_posDef`）を渡したもの。 -/
+theorem rayleighSup_physicalSymTransferR_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
+    0 < rayleighSup (physicalSymTransferR M K1 K2) :=
+  rayleighSup_pos (physicalSymTransferR_posDef K1 hK2)
+
+/-- **人手 `def_rayleigh_sup` の `𝓡 ⊆ ℝ_{>0}` を本文の `W_ℝ` について**: `‖x‖ = 1` なら `x ≠ 0`（`unit_norm_vector_is_nonzero`）、
+よって `x^⊤W_ℝx > 0`（`W_real_is_positive_definite`）。 -/
+theorem rayleighSet_physicalSymTransferR_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ)
+    (hx : vecNorm x = 1) : 0 < x ⬝ᵥ physicalSymTransferR M K1 K2 *ᵥ x :=
+  physicalSymTransferR_posDef K1 hK2 x (ne_zero_of_unit_norm hx)
+
+/-- **人手 `rayleigh_bounds_operator_norm` を本文の `W_ℝ` について**（冪の主張 `‖(W_ℝ)^kx‖ ≤ c(M_col)^k‖x‖`）:
+一般形 `rayleigh_bounds_operator_norm_pow` に、人手が引く `W_real_is_symmetric`・`W_real_is_positive_semidefinite` と
+`c ∈ ℝ_{>0}`（`def_rayleigh_sup`、`rayleighSup_physicalSymTransferR_pos`）を渡す。 -/
+theorem rayleigh_bounds_operator_norm_pow_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (k : ℕ)
+    (x : Conf M → ℝ) :
+    vecNorm (physicalSymTransferR M K1 K2 ^ k *ᵥ x)
+      ≤ rayleighSup (physicalSymTransferR M K1 K2) ^ k * vecNorm x :=
+  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W_ℝ ∈ Mat(d,ℝ)`・`x ∈ ℝ^d` は添字 `Conf M`
+  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
+  rayleigh_bounds_operator_norm_pow (W_real_is_symmetric K1 hK2) (W_real_is_positive_semidefinite K1 hK2)
+    (rayleighSup_physicalSymTransferR_pos K1 hK2) k x
 
 /-! ## 挟み撃ち -/
 

@@ -30,6 +30,12 @@ namespace Ising2D
 
 variable {M : ℕ}
 
+/-- `ň_μ = ψ̌_μ^† ψ̌_{M+1-μ}`（章 016 の `checkX` の被加数と同じ形）。本文の章の具体版はこれを使わず、参照用ノートへ退避した主張の具体版だけが使うので、ここに置く。 -/
+theorem checkFermiOf_nOp (P : IsingParam) (hM : M ≠ 0) (j : Fin M) :
+    (checkFermiOf P hM).nOp j
+      = checkPsiDag P.const M (finIndexToZZ M j) * checkPsi P.const M ((M : ℤ) + 1 - finIndexToZZ M j) :=
+  rfl
+
 /-- **人手 `V_plus_eq_c_exp_sum_gamma_check_number_operator`**。 -/
 theorem V_plus_eq_c_exp_sum_gamma_check_number_operator (P : IsingParam) (hM : M ≠ 0) :
     ∃ c : ℂ, c ≠ 0 ∧

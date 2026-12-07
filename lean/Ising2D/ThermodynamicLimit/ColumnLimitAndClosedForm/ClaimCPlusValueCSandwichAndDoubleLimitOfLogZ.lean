@@ -60,6 +60,12 @@ theorem c_plus_value_c_sandwich_and_double_limit_of_log_Z (P : IsingParam) :
   -- (2): 人手 c_between_Lambda_half_and_twice_Lambda_half
    fun _ hm => rayleighSup_sandwich_LambdaM_physical P hm,
   -- (3): 人手 onsager_exact_solution
-   (onsager_exact_solution_unconditional P).1, (onsager_exact_solution_unconditional P).2⟩
+   (onsager_exact_solution_unconditional P).1,
+   -- (3) の括弧書き「その証明は (2) の挟み込みを `onsager_free_energy_expression` と合わせて使う」: `δ = 1/2` の `(1/M) log Λ^{(1/2)}_M` の極限
+   have _hfree : Tendsto (fun m : ℕ => 1 / (m : ℝ) * Real.log (LambdaM P (1 / 2) m)) atTop
+       (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
+         + 1 / (4 * Real.pi) * ∫ θ in (0 : ℝ)..(2 * Real.pi), gammaFn P θ)) :=
+     onsager_free_energy_expression P (by norm_num) (by norm_num)
+   (onsager_exact_solution_unconditional P).2⟩
 
 end Ising2D

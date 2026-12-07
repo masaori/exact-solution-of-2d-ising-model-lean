@@ -870,6 +870,7 @@ targets=(
   Ising2D.log_one_plus_at_most_argument
   Ising2D.arsinh_log_bounds
   Ising2D.integral_inv_sqrt_pi_bounds
+  Ising2D.threeHalvesPower
   Ising2D.integral_inv_pow_three_half_pi
   Ising2D.Bconst
   Ising2D.Bconst_le
@@ -1192,6 +1193,7 @@ targets=(
   Ising2D.physicalV1halfC_isUnit
   Ising2D.physicalV1halfC_mul_V2_isUnit
   Ising2D.physicalSymTransferC_isUnit
+  Ising2D.physicalSymTransferC_isRealSymmetric_posDef_isUnit
   Ising2D.invertible_product_right_inverse_tensorPow_of_necSuf
   Ising2D.invertible_product_left_inverse_tensorPow_of_necSuf
   Ising2D.invertible_product_isUnit_tensorPow

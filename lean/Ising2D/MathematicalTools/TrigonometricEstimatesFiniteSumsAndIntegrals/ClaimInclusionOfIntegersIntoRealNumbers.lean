@@ -449,6 +449,9 @@ theorem inclusion_zz_to_rr_of_power_of_two (M : ℕ) : ((2 ^ M : ℕ) : ℝ) = (
       _ = 1 := inclusion_zz_to_rr_of_one                                   -- `inclusion_zz_to_rr_of_one`
       _ = (2 : ℝ) ^ 0 := ((real_pow_zero_and_succ 2).1).symm                                 -- `def_power_of_real_number` の `a^0 := 1`（`a → 2_ℝ`）を右辺から左辺へ
   | succ M ih =>
+    -- `power_of_two_in_integers_is_at_least_one` より `2_ℤ^M ∈ ℤ_{≥1} ⊂ ℤ_{≥0}`（下の `inclusion_zz_to_rr_preserves_sum_of_nonnegatives` の仮定。
+    -- Lean の `2 ^ M : ℕ` は型が `ℤ_{≥0}` を表すので、`ℤ_{≥1}` の元であることは仮定に渡す形では現れない）
+    have _hM : 1 ≤ 2 ^ M := power_of_two_in_integers_is_at_least_one M
     calc ((2 ^ (M + 1) : ℕ) : ℝ) = ((2 ^ M * 2 : ℕ) : ℝ) := by rw [Nat.pow_succ]  -- `def_power_of_integer` の `a^{m+1} := a^ma`
       _ = ((2 ^ M * (1 + 1) : ℕ) : ℝ) := rfl                               -- `2_ℤ := 1_ℤ + 1_ℤ`
       _ = ((2 ^ M * 1 + 2 ^ M * 1 : ℕ) : ℝ) := by rw [Nat.mul_add]         -- `ℤ` の分配律

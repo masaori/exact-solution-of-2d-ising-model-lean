@@ -32,6 +32,12 @@ theorem necSuf_rayleigh_hyp {W : Matrix n n ℝ} (u : n → ℝ) :
       ≤ rayleighSup W * matBilin (1 : Matrix n n ℝ) u u := by
   simpa [vecNormSq] using quad_le_rayleighSup_mul (W := W) u
 
+/-- `c(M) ≥ 0`（`W` の半正定値性だけを使う）。必要十分版の `0 ≤ c` の仮定へ渡すためのもので、本文の章の具体版は使わない。 -/
+theorem rayleighSup_nonneg {W : Matrix n n ℝ}
+    (hpsd : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) : 0 ≤ rayleighSup W := by
+  obtain ⟨i⟩ := (inferInstance : Nonempty n)
+  exact le_trans (hpsd (Pi.single i 1)) (le_rayleighSup (W := W) (vecNorm_single i))
+
 /-- **`‖Wx‖² ≤ c(M)²‖x‖²`**（必要十分版の特殊化）。 -/
 theorem rayleigh_bounds_operator_normSq {W : Matrix n n ℝ} (hW : W.IsSymm)
     (hpsd : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (x : n → ℝ) :
