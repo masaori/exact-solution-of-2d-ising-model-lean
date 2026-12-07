@@ -377,6 +377,7 @@ f(0)
     origin: { path: "structured-latex/content/000_calculation_formulae_10_19.ts", ordinal: 15 },
     title: { text: "arctan の引数は arcsin の定義域に入る" },
     labels: ["arctan_argument_in_unit_interval"],
+    lean: ["Ising2D.arctan_argument_in_unit_interval"],
     statement: [
       paragraph([
         ref("definition_of_sqrt_r_positive"), " を用いる。任意の ", math(String.raw`x\in\mathbb R`),

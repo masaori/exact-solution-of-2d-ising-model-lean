@@ -1838,6 +1838,7 @@ targets=(
   Ising2D.angle_section_integer_of_pi_is_zero
   Ising2D.angle_section_of_zero_is_zero
   Ising2D.arctan_zero
+  Ising2D.arctan_argument_in_unit_interval
   Ising2D.real_arctan_eq_arcsin_div_sqrt
   Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq
   Ising2D.sq_absGamma2
