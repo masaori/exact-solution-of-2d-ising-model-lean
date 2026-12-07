@@ -43,6 +43,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionFirstDualCouplingConstant
 
 namespace Ising2D
 
@@ -51,12 +52,12 @@ variable (P : IsingParam)
 /-- `c_1 = cosh 2K_1 > 0`。 -/
 theorem IsingParam.c1_pos : 0 < P.const.c1 :=
   -- 人手: `indexed_hyperbolic_abbreviations_positive` の `c_1 > 0`（`Kstar K1` が人手の `K_1^*`（`def_first_dual_coupling_constant`）に当たる）
-  (indexedHyperbolicAbbreviations_pos P.K1_pos P.K2_pos (Kstar_pos P.K1_pos) P.K2star_pos).1
+  (indexedHyperbolicAbbreviations_pos P.K1_pos P.K2_pos (first_dual_coupling_constant_pos P.K1_pos) P.K2star_pos).1
 
 /-- `c_2 = cosh 2K_2 > 0`。 -/
 theorem IsingParam.c2_pos : 0 < P.const.c2 :=
   -- 人手: `indexed_hyperbolic_abbreviations_positive` の `c_2 > 0`
-  (indexedHyperbolicAbbreviations_pos P.K1_pos P.K2_pos (Kstar_pos P.K1_pos) P.K2star_pos).2.2.2.2.1
+  (indexedHyperbolicAbbreviations_pos P.K1_pos P.K2_pos (first_dual_coupling_constant_pos P.K1_pos) P.K2star_pos).2.2.2.2.1
 
 /-- **人手証明 `gamma_2_theta_tilde_nonzero` の Step 2 + Step 3**:
 `sin θ~_μ = 0` なら `cos θ~_μ = -1`。人手の Step 2 の鎖（`sin θ~_μ = 0` から `2μ − 1 = kM_col` までの 5 行）と、

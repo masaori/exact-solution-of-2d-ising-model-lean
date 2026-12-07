@@ -468,6 +468,7 @@ T_B(I)
     kind: "claim",
     title: { text: "行列と数ベクトルの差の積の分配律" },
     labels: ["mat_mult_vector_difference"],
+    lean: ["Ising2D.mat_mult_vector_difference"],
     statement: [
       paragraph([
         math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),

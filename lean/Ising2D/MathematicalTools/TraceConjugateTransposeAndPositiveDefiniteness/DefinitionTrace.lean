@@ -33,6 +33,7 @@ import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Data.Complex.Basic
 import Ising2D.Basic
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimMatMultVectorDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 
@@ -143,12 +144,12 @@ theorem idempotent_decomposition (Q : Matrix n n ℂ) (x : Matrix n (Fin 1) ℂ)
 
 omit [DecidableEq n] in
 /-- **人手 Step 1 の 2 本目の鎖**: `QQ = Q` なら `Q(x − Qx) = 0`（`x − Qx ∈ ker Q`）。人手の 4 行と 1 対 1 の `calc`。
-`mat_mult_vector_difference`・`mat_mult_associative` の Lean の具体版は添字が `Fin m` に限るので、
-mathlib の `Matrix.mul_sub`・`Matrix.mul_assoc` を 1 回ずつ使う。`matrix_difference_zero_iff_equal` の `⇐` は `sub_self`。 -/
+`mat_mult_vector_difference` は具体版 `mat_mult_vector_difference` を引く。`mat_mult_associative` の Lean の具体版は添字が
+`Fin m` に限るので、mathlib の `Matrix.mul_assoc` を使う。`matrix_difference_zero_iff_equal` の `⇐` は `sub_self`。 -/
 theorem idempotent_sub_mem_ker (Q : Matrix n n ℂ) (hQQ : Q * Q = Q) (x : Matrix n (Fin 1) ℂ) :
     Q * (x - Q * x) = 0 :=
   calc Q * (x - Q * x)
-      = Q * x - Q * (Q * x) := Matrix.mul_sub _ _ _                     -- `mat_mult_vector_difference`
+      = Q * x - Q * (Q * x) := mat_mult_vector_difference _ _ _         -- `mat_mult_vector_difference`
     _ = Q * x - (Q * Q) * x := by rw [Matrix.mul_assoc]                 -- `mat_mult_associative`
     _ = Q * x - Q * x := by rw [hQQ]                                     -- 準備の `QQ = Q`
     _ = 0 := sub_self _                                                  -- `matrix_difference_zero_iff_equal` の `⇐` を `A = B = Qx` に

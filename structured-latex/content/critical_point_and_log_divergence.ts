@@ -788,6 +788,7 @@ c_1 = s_1c_2
     kind: "definition",
     title: { tex: String.raw`\text{等方な場合の双対結合定数 } K^*` },
     labels: ["def_isotropic_dual_coupling"],
+    lean: ["Ising2D.isoParam_K2star"],
     statement: [
       paragraph([
         math(String.raw`K \in \mathbb{R}_{>0}`),

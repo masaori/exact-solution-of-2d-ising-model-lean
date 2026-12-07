@@ -42,6 +42,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealDifference
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAtLeastOne
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionFirstDualCouplingConstant
 
 namespace Ising2D
 
@@ -84,12 +85,12 @@ theorem gamma1_eq_ofReal (K : IsingConst) (θ : ℝ) : gamma1 K θ = ((gamma1R K
 /-- `s_1 = sinh 2K_1 > 0`（原文 `K_1 > 0` から）。 -/
 theorem IsingParam.s1_pos (P : IsingParam) : 0 < P.const.s1 :=
   -- 人手: `indexed_hyperbolic_abbreviations_positive` の `s_1 > 0`（`Kstar K1` が人手の `K_1^*`（`def_first_dual_coupling_constant`）に当たる）
-  (indexedHyperbolicAbbreviations_pos P.K1_pos P.K2_pos (Kstar_pos P.K1_pos) P.K2star_pos).2.1
+  (indexedHyperbolicAbbreviations_pos P.K1_pos P.K2_pos (first_dual_coupling_constant_pos P.K1_pos) P.K2star_pos).2.1
 
 /-- `s_2^* = sinh 2K_2^* > 0`（原文 `K_2^* > 0` から）。 -/
 theorem IsingParam.s2star_pos (P : IsingParam) : 0 < P.const.s2star :=
   -- 人手: `indexed_hyperbolic_abbreviations_positive` の `s_2^* > 0`
-  (indexedHyperbolicAbbreviations_pos P.K1_pos P.K2_pos (Kstar_pos P.K1_pos) P.K2star_pos).2.2.2.2.2.2.2
+  (indexedHyperbolicAbbreviations_pos P.K1_pos P.K2_pos (first_dual_coupling_constant_pos P.K1_pos) P.K2star_pos).2.2.2.2.2.2.2
 
 /-- **人手証明 `gamma1_lower_bound_all_theta` の第 1 の不等式**（`∀θ ∈ ℝ`）:
 `γ_1(θ) ≥ cosh(2K_1 - 2K_2^*)`。人手の準備（`s_1s_2^* > 0` の 2 行と、`cos θ ≤ 1` からの 2 つの含意）と、

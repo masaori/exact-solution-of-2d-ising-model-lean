@@ -3538,6 +3538,7 @@ F(0)
     kind: "definition",
     title: { tex: String.raw`w^{3/2} := w\sqrt{w}` },
     labels: ["def_three_halves_power"],
+    lean: ["Ising2D.threeHalvesPower"],
     statement: [
       paragraph([
         math(String.raw`w \in \mathbb{R}_{>0}`),

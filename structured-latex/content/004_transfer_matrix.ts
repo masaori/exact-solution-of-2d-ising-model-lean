@@ -153,6 +153,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
     kind: "definition",
     title: { text: "対角行列" },
     labels: ["def_diagonal_matrix"],
+    lean: ["Ising2D.eq_diagonal_of_offDiag_eq_zero"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),

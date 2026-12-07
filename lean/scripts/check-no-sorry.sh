@@ -989,6 +989,10 @@ targets=(
   Ising2D.matrix_frobenius_norm_nonneg
   Ising2D.matrix_norm_add_le
   Ising2D.matrix_completeness
+  Ising2D.eq_diagonal_of_offDiag_eq_zero
+  Ising2D.finset_sum_fin_matrix_eq_finite_sum_of_matrices
+  Ising2D.mat_mult_vector_difference
+  Ising2D.first_dual_coupling_constant_pos
   Ising2D.vector_norm_nonneg_and_eq_zero_iff
   Ising2D.vector_norm_smul
   Ising2D.vector_norm_add_le

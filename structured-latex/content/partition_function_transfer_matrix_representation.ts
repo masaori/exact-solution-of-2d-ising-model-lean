@@ -2248,6 +2248,7 @@ v
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 1 },
     title: { text: "第一の双対結合定数" },
     labels: ["def_first_dual_coupling_constant"],
+    lean: ["Ising2D.first_dual_coupling_constant_pos"],
     statement: [
       paragraph([
         ref("def_partition_function_2d_ising"),

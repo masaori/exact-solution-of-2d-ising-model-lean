@@ -156,6 +156,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 1 },
     title: { text: "行列の有限和" },
     labels: ["def_finite_sum_of_matrices"],
+    lean: ["Ising2D.finset_sum_fin_matrix_eq_finite_sum_of_matrices"],
     statement: [
       paragraph([
         math(String.raw`m, n, r \in \mathbb{Z}_{\geq 1}`),

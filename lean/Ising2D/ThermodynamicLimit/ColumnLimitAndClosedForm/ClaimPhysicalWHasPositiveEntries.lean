@@ -51,6 +51,7 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.PhysicalSymTransferBr
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimFirstTransferMatrixPauliForm
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionDiagonalMatrix
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfPositiveRealsIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
@@ -101,15 +102,11 @@ theorem halfK1SmulD_apply_of_ne (K1 : ℝ) {p q : Conf M} (hpq : p ≠ q) :
     _ = 0 := complex_times_zero_is_zero _                     -- `complex_times_zero_is_zero`
 
 /-- 人手 Step 1 の「`X` は対角行列（`def_diagonal_matrix`）」: 非対角成分が `0_ℂ` なので、`X` は対角成分 `X_{kk}` の
-Lean の対角行列 `Matrix.diagonal` に等しい（成分ごとの比較 `Matrix.diagonal_apply` による読み替え。
+Lean の対角行列 `Matrix.diagonal` に等しい（`def_diagonal_matrix` の具体版 `eq_diagonal_of_offDiag_eq_zero`。
 `exp_of_diagonal_matrix` の具体版 `matExp_diagonal` が `Matrix.diagonal` の形を受け取るため）。 -/
 theorem halfK1SmulD_eq_diagonal (K1 : ℝ) :
-    halfK1SmulD M K1 = Matrix.diagonal (fun I => halfK1SmulD M K1 I I) := by
-  ext p q
-  by_cases h : p = q
-  · subst h
-    rw [Matrix.diagonal_apply_eq]
-  · rw [Matrix.diagonal_apply_ne _ h, halfK1SmulD_apply_of_ne K1 h]
+    halfK1SmulD M K1 = Matrix.diagonal (fun I => halfK1SmulD M K1 I I) :=
+  eq_diagonal_of_offDiag_eq_zero _ fun _ _ h => halfK1SmulD_apply_of_ne K1 h  -- `def_diagonal_matrix`
 
 /-- 人手 `def_transfer_matrix_square_root` の `B = V_1^{1/2} = exp(X)`（Lean の定義の展開）。 -/
 theorem physicalV1halfC_eq_matExp_halfK1SmulD (K1 : ℝ) :

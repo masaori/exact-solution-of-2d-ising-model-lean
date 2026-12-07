@@ -289,11 +289,15 @@ theorem integral_inv_sqrt_pi_bounds {δ : ℝ} (hδ : 0 < δ) :
   rw [hsplit]
   constructor <;> linarith
 
+/-- **`def_three_halves_power`**: `w ∈ ℝ_{>0}` について `w^{3/2} := w√w`（`√` は `definition_of_sqrt_r_positive` の平方根、
+Lean の `Real.sqrt`）。人手の定義域 `w > 0` は、値を使う段の仮定として置く（`Real.sqrt` は全域で定義されている）。 -/
+noncomputable def threeHalvesPower (w : ℝ) : ℝ := w * Real.sqrt w
+
 /-- **人手証明 `three_halves_power_integral_bound`**:
 `∫_0^π dθ/(δ² + a²θ²/4)^{3/2} ≤ 2/(a δ²)`。
 
 人手の準備・`w'`・`r'`・`G'` の鎖・`G'` の連続性・正値性の段・背理法の鎖・`1/r(π)` の鎖・積分の鎖と 1 対 1 に書く。
-3/2 乗は `def_three_halves_power` どおり `w·√w` と書く。人手が引く主張のうち `pi_is_positive`・
+3/2 乗は `def_three_halves_power` の具体版 `threeHalvesPower`（`w·√w`）で、主張の被積分関数はそれを展開した `w·√w` で書く。人手が引く主張のうち `pi_is_positive`・
 `remark_real_analysis_facts_R3_R4`・`set_and_algebra_notation` には具体版の宣言が
 無いので、証明の中の段で受ける。`π > 0` は mathlib の `Real.pi_pos`、`r(θ)² = w(θ)` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq` の二つ目の成分、
 微分の公式は mathlib の `hasDerivAt_id'`・`HasDerivAt.mul`・`HasDerivAt.const_mul`・`HasDerivAt.div_const`・
@@ -428,7 +432,7 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
       (hasDerivAt_id' θ).div ((hr' θ).const_mul (δ ^ 2)) hdne
     have hr0 := hrne θ
     have hval : (1 * (δ ^ 2 * r θ) - θ * (δ ^ 2 * (a ^ 2 * θ / (4 * r θ)))) / (δ ^ 2 * r θ) ^ 2
-        = (w θ * Real.sqrt (w θ))⁻¹ :=
+        = (threeHalvesPower (w θ))⁻¹ :=
       calc (1 * (δ ^ 2 * r θ) - θ * (δ ^ 2 * (a ^ 2 * θ / (4 * r θ)))) / (δ ^ 2 * r θ) ^ 2
           = (δ ^ 2 * r θ - δ ^ 2 * (a ^ 2 * θ ^ 2 / (4 * r θ))) / (δ ^ 4 * r θ ^ 2) := by
             ring                        -- ℝ の四則
@@ -442,8 +446,10 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
             field_simp                  -- 約分
         _ = 1 / (w θ * Real.sqrt (w θ)) := by
             rw [hrsq θ]                 -- `r(θ)² = w(θ)` と `r` の置き方
-        _ = (w θ * Real.sqrt (w θ))⁻¹ := one_div _
+        _ = 1 / threeHalvesPower (w θ) := rfl
                                         -- `def_three_halves_power`
+        _ = (threeHalvesPower (w θ))⁻¹ := one_div _
+                                        -- 商 `1/x` を逆数で書く
     rw [hval] at h
     exact h
   -- `G'(θ) = 1/(w(θ) r(θ))` の分母は微分可能な関数の積なので微分可能（微分の公式の積）で、上の

@@ -8,7 +8,7 @@
 - `TV1_hatZ_hatY_044_claim_critical_condition`（ラベル `critical_condition_c1_eq_s1_c2`）
 - `critical_004_claim_critical_point_iff_kappa_zero`（ラベル `critical_point_iff_kappa_zero`）
 - `critical_005_claim_isotropic_setting`（ラベル `isotropic_A_equals_one`）
-- `critical_point_definition_isotropic_dual_coupling`（ラベル `def_isotropic_dual_coupling`。`Kstar`。`def_second_dual_coupling_constant` と同じ関数で、このファイルでは定義しない）
+- `critical_point_definition_isotropic_dual_coupling`（ラベル `def_isotropic_dual_coupling`。`Kstar`。`def_second_dual_coupling_constant` と同じ関数で、このファイルでは定義しない。等方な場合の `K_2^*` が `Kstar K` であることを `isoParam_K2star` で述べる）
 - `critical_point_definition_isotropic_kappa_of_K`（ラベル `def_isotropic_kappa_of_K`。`kappaK`）
 - `critical_point_claim_isotropic_kappa_equals_kappa_of_K`（ラベル `isotropic_kappa_equals_kappa_of_K`。`kappaP_isoParam`）
 - `critical_point_claim_isotropic_gamma_in_kappa`（ラベル `isotropic_gamma_in_kappa`。`gammaFn_isoParam`）
@@ -30,6 +30,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhZero
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhEquationSolvedByArcsinh
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSecondDualCouplingRelation
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionFirstDualCouplingConstant
 
 namespace Ising2D
 
@@ -180,7 +181,7 @@ theorem critical_point_iff_kappa_zero {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2
     (Real.cosh (2 * K1) = Real.sinh (2 * K1) * Real.cosh (2 * K2) ↔ 2 * K1 - 2 * Kstar K2 = 0) := by
   -- 人手: `indexed_hyperbolic_abbreviations_positive` の `i = 2` の `s_2 > 0`（`Kstar K1` が人手の `K_1^*`（`def_first_dual_coupling_constant`）に当たる）
   have hs2 : 0 < Real.sinh (2 * K2) :=
-    (indexedHyperbolicAbbreviations_pos hK1 hK2 (Kstar_pos hK1) (Kstar_pos hK2)).2.2.2.2.2.1
+    (indexedHyperbolicAbbreviations_pos hK1 hK2 (first_dual_coupling_constant_pos hK1) (Kstar_pos hK2)).2.2.2.2.2.1
   -- 準備の鎖: `s_2^* = (s_2 s_2^*)/s_2`（`s_2 ≠ 0`）`= 1/s_2`（`second_dual_coupling_relation`）
   have hs2star : Real.sinh (2 * Kstar K2) = 1 / Real.sinh (2 * K2) := by
     have hrel := second_dual_coupling_relation hK2
@@ -221,7 +222,9 @@ noncomputable def isoParam (K : ℝ) (hK : 0 < K) : IsingParam where
   K1_pos := hK
   K2_pos := hK
 
-/-- 等方な場合の `K_2^*` は `K^*`（人手 `isotropic_kappa_equals_kappa_of_K` の準備の `K_2^* = K^*`）。 -/
+/-- **`def_isotropic_dual_coupling`**: 等方な場合 `K_1 = K_2 = K`（`K ∈ ℝ_{>0}`）の `K^* := -(1/2) log(tanh K)` は、
+`def_second_dual_coupling_constant` の右辺の `K_2` を `K` に置いたもの `Kstar K` であり、等方な場合の `K_2^*` に等しい
+（`isotropic_kappa_equals_kappa_of_K` の準備の `K_2^* = K^*`）。`K^* ∈ ℝ_{>0}` は同じブロックの確認（`Kstar_pos`）による。 -/
 theorem isoParam_K2star (K : ℝ) (hK : 0 < K) : (isoParam K hK).K2star = Kstar K :=
   rfl
 
