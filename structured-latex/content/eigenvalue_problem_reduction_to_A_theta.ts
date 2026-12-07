@@ -1474,7 +1474,11 @@ Y_\nu Y_\mu
 \end{aligned}`),
       paragraph([
         math(String.raw`\sinh K_2 > 0,\ \cosh K_2 > 0`),
-        " であるから、以下の分母はいずれも ",
+        "（",
+        ref("cosh_sinh_basic_properties"),
+        " の (3) と (1)。",
+        math(String.raw`K_2 > 0`),
+        "）であるから、以下の分母はいずれも ",
         math(String.raw`0`),
         " ではない。",
       ]),
@@ -1492,7 +1496,7 @@ s_2^*
 &= \frac{\cosh^2 K_2 - \sinh^2 K_2}{2\sinh K_2\cosh K_2}
 &&(\because \text{通分。分母 } \sinh K_2\cosh K_2 \neq 0\ \text{は準備で確認済み}) \\
 &= \frac{1}{\sinh 2K_2}
-&&(\because \cosh^2 x - \sinh^2 x = 1,\ 2\sinh x\cosh x = \sinh 2x) \\
+&&(\because \cosh^2 x - \sinh^2 x = 1\ (\blkref{cosh_sinh_basic_properties}\ \text{(2)}),\ 2\sinh x\cosh x = \sinh 2x) \\
 &= \frac{1}{s_2}
 &&(\because s_2 = \sinh 2K_2\ \text{の定義})
 \end{aligned}`,
@@ -1530,6 +1534,7 @@ c_2^*
       notes: [
         "原文には独立したブロックが無いが、同じ計算（e^{-2K_2^*}=tanh K_2 から s_2^*=1/s_2, c_2^*=c_2/s_2 を出す）が part2 の equation_of_a_theta_mu の証明の Step 16 内に埋め込まれていた。B_1 B_2 B_1 = A(θ) の計算（T_V_hatZ_hatY）で c_2^* = s_2^* c_2 をラベル参照する必要があるため、独立した claim として切り出した。",
         "2026-09-01 の式変形統一で、指数表示の準備を行末根拠つきの鎖へ移し、s_2^* と c_2^* の各鎖の先頭に定義の等号を独立した行として置き、全根拠を行末列へ揃えた。内容・参照は変えていない。",
+        "2026-12-07（Lean の点検の直し）: 準備の「sinh K_2 > 0, cosh K_2 > 0」と s_2^* の鎖の「cosh^2 x − sinh^2 x = 1」が、本文で証明済みの cosh_sinh_basic_properties の (3)・(1)・(2) を引かずに使っていたので、ラベル参照を足した。式と主張は不変。",
       ],
     },
   },
