@@ -17,7 +17,7 @@ open Matrix
 variable {M : ℕ}
 
 /-- **原文 `eigenvalues_of_V_plus` の主張の全部**（主の宣言）:
-(1) `V^{(+)}Q̌_ε = Q̌_εV^{(+)} = (Λ̌_ε)_ℂQ̌_ε`、`V^{(+)}` の固有値はどれもある `ε` の `(Λ̌_ε)_ℂ` に等しい（人手の範囲の `M_col ≥ 1`）、
+(1) `V^{(+)}Q̌_ε = Q̌_εV^{(+)} = (Λ̌_ε)_ℂQ̌_ε`、`V^{(+)}` の固有値（`def_eigenvalue` の `IsEigenvalue`）はどれもある `ε` の `(Λ̌_ε)_ℂ` に等しい（人手の範囲の `M_col ≥ 1`）、
 (2) `Λ̌_{(0,…,0)} ≤ Λ̌_ε ≤ Λ̌_{(1,…,1)}`、`Λ̌_max`・`Λ̌_min` の式、`Λ̌_maxΛ̌_min = (2 sinh 2K_2)^{M_col}`、`(Λ̌_maxΛ̌_min)_ℂ = c^2`。 -/
 theorem eigenvalues_of_V_plus (F : CheckFermiSetup M) (P : IsingParam) (g : CheckIdx M → ℝ)
     (hg : ∀ i : CheckIdx M, g i = gammaFn P (thetaTilde M i.1))
@@ -27,7 +27,7 @@ theorem eigenvalues_of_V_plus (F : CheckFermiSetup M) (P : IsingParam) (g : Chec
     (∀ T : Finset (CheckIdx M),
       VPlus M s2 K1 K2star * F.Qproj T = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T ∧
       F.Qproj T * VPlus M s2 K1 K2star = ((checkBigLambda F g s2 T : ℝ) : ℂ) • F.Qproj T) ∧
-    (∀ (lam : ℂ) (x : Conf M → ℂ), M ≠ 0 → x ≠ 0 → (VPlus M s2 K1 K2star).mulVec x = lam • x →
+    (∀ lam : ℂ, M ≠ 0 → IsEigenvalue (VPlus M s2 K1 K2star) lam →
       ∃ T : Finset (CheckIdx M), ((checkBigLambda F g s2 T : ℝ) : ℂ) = lam) ∧
     (∀ T : Finset (CheckIdx M),
       checkBigLambda F g s2 (∅ : Finset (CheckIdx M)) ≤ checkBigLambda F g s2 T ∧
@@ -43,8 +43,8 @@ theorem eigenvalues_of_V_plus (F : CheckFermiSetup M) (P : IsingParam) (g : Chec
       checkBigLambda_le_checkBigLambda_univ F P g hg hs2 T⟩,
     checkBigLambda_max_eq F g s2, checkBigLambda_min_eq F g s2, checkBigLambda_max_mul_min F g hs2,
     checkBigLambda_max_mul_min_eq_c_sq F g hK1 hK2 hs2 hVeq⟩
-  intro lam x hM hx0 hx
+  intro lam hM hlam
   obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
-  exact exists_checkBigLambda_eq_of_eigenvalue F g hK1 hK2 hs2 hVeq hx0 hx
+  exact exists_checkBigLambda_eq_of_eigenvalue F g hK1 hK2 hs2 hVeq hlam
 
 end Ising2D

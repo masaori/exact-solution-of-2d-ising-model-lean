@@ -15,6 +15,7 @@ import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlus
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimColVecEqQprojMulOfZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNonzeroKernelIffDetZeroTwoByTwo
 
 namespace Ising2D
 
@@ -94,8 +95,8 @@ theorem Qproj_mulVec_eq_zero_of_ne_eigenvalue (F : CheckFermiSetup M) (g : Check
     _ = 0 := smul_zero _                                -- `scalar_multiple_of_zero_matrix`
 
 /-- **原文 `eigenvalues_of_V_plus` (1) の「`V^{(+)}` の固有値はどれも、ある `ε` の `(Λ̌_ε)_ℂ` に等しい」**:
-`x ≠ 0`、`V^{(+)}x = λx`（`def_eigenvector`・`def_eigenvalue`）なら、`(Λ̌_ε)_ℂ = λ` を満たす `ε` がある。
-人手と同じく、全ての `ε` で `(Λ̌_ε)_ℂ ≠ λ` と仮定し、`Qproj_mulVec_eq_zero_of_ne_eigenvalue` で全ての `Q̌_εx = O` を出し、
+`λ` が `V^{(+)}` の固有値（`def_eigenvalue` の `IsEigenvalue`）なら、`(Λ̌_ε)_ℂ = λ` を満たす `ε` がある。
+人手と同じく、`λ` に属する固有ベクトル `x`（`def_eigenvector` の `IsEigenvector`。`x ≠ O` かつ `V^{(+)}x = λx`）を取り、全ての `ε` で `(Λ̌_ε)_ℂ ≠ λ` と仮定し、`Qproj_mulVec_eq_zero_of_ne_eigenvalue` で全ての `Q̌_εx = O` を出し、
 `x = Ix = (Σ_ε Q̌_ε)x = Σ_ε Q̌_εx = Q̌_{(1,…,1)}x` の 4 行（`max_eigenvalue_of_V_plus_simple` (3) と同じ calc
 `colVec_eq_Qproj_mul_of_zero`）と最後の `= O` で `x = O` を導いて矛盾させる。
 4 行の calc へは、`eq_Qproj_univ_mulVec_of_eigen` と同じく、数ベクトルを 1 列の行列へ送る単射 `Matrix.replicateCol (Fin 1)` と
@@ -104,9 +105,9 @@ theorem exists_checkBigLambda_eq_of_eigenvalue {r : ℕ} (F : CheckFermiSetup (r
     (g : CheckIdx (r + 1) → ℝ) {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
     (hVeq : VPlus (r + 1) s2 K1 K2star = c • F.Vprime g)
-    {lam : ℂ} {x : Conf (r + 1) → ℂ} (hx0 : x ≠ 0)
-    (hx : (VPlus (r + 1) s2 K1 K2star).mulVec x = lam • x) :
+    {lam : ℂ} (hlam : IsEigenvalue (VPlus (r + 1) s2 K1 K2star) lam) :
     ∃ T : Finset (CheckIdx (r + 1)), ((checkBigLambda F g s2 T : ℝ) : ℂ) = lam := by
+  obtain ⟨x, hx0, hx⟩ := hlam                            -- `λ` に属する固有ベクトル `x`（`def_eigenvalue`・`def_eigenvector`）
   by_contra hall
   push Not at hall                                      -- 全ての `ε` について `(Λ̌_ε)_ℂ ≠ λ` と仮定する
   have hz : ∀ T : Finset (CheckIdx (r + 1)), (F.Qproj T).mulVec x = 0 :=

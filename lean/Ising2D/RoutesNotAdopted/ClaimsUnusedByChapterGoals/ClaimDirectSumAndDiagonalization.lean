@@ -275,7 +275,7 @@ theorem eigenvalue_VPlus_eq_positive_real {r : ℕ} (F : CheckFermiSetup (r + 1)
     (hx : (VPlus (r + 1) s2 K1 K2star).mulVec x = lam • x) :
     ∃ T : Finset (CheckIdx (r + 1)),
       0 < checkBigLambda F g s2 T ∧ ((checkBigLambda F g s2 T : ℝ) : ℂ) = lam := by
-  obtain ⟨T, hT⟩ := exists_checkBigLambda_eq_of_eigenvalue F g hK1 hK2 hs2 hVeq hx0 hx
+  obtain ⟨T, hT⟩ := exists_checkBigLambda_eq_of_eigenvalue F g hK1 hK2 hs2 hVeq ⟨x, hx0, hx⟩
                                                         -- (1): 固有値はどれもある `(Λ̌_ε)_ℂ` に等しい
   exact ⟨T, checkBigLambda_pos F g hs2 T, hT⟩          -- 上の正値性（`ε → T`）
 
