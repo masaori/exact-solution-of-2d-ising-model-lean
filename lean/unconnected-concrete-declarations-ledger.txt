@@ -22,7 +22,6 @@ Ising2D.conj_index_sub
 Ising2D.det_AMat_eq_gamma1_sq_add
 Ising2D.det_AMat_sub_smul_eq_zero_iff
 Ising2D.det_AMat_thetaTilde_eq_one
-Ising2D.det_checkPmat
 Ising2D.det_eq_zero_of_ne_zero_mulVec_eq_zero
 Ising2D.det_mul_v0_eq_zero
 Ising2D.det_mul_v1_eq_zero
@@ -34,10 +33,7 @@ Ising2D.evenOddPartialSum_eq
 Ising2D.exists_ne_zero_mulVec_eq_zero_iff_det_fin_two
 Ising2D.expPhase_sum_zero_based
 Ising2D.factor_identity_thetaTilde
-Ising2D.gamma1R_thetaTilde_add_int_mul
 Ising2D.gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq
-Ising2D.gamma2_neg_thetaTilde_add_int_mul
-Ising2D.gamma2_thetaTilde_add_int_mul
 Ising2D.isUnit_checkVprime
 Ising2D.lambdaPlusR_ne_lambdaMinusR
 Ising2D.lambda_mul_lambda_thetaTilde
@@ -49,7 +45,6 @@ Ising2D.mulVec_row0_zero_row1_ne_zero
 Ising2D.mulVec_rows_zero
 Ising2D.mulVec_two_one
 Ising2D.mulVec_two_zero
-Ising2D.neg_thetaTilde_add_int_mul
 Ising2D.onsager_free_energy_expression_indep_delta
 Ising2D.openChainEnergy_mem_int
 Ising2D.partition_function_sandwich_and_limit_in_N_row
@@ -58,7 +53,6 @@ Ising2D.sigmaZ_nextSite_of_last
 Ising2D.sq_I_absGamma2
 Ising2D.sq_absGamma2
 Ising2D.sum_checkPhase
-Ising2D.thetaTilde_add_int_mul
 Ising2D.thetaTilde_ne
 Ising2D.thetaTilde_of_self_conj
 Ising2D.thetaTilde_one_sub

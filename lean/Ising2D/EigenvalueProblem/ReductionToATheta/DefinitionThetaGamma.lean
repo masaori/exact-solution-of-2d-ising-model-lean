@@ -10,7 +10,6 @@
   - `TV1_hatZ_hatY_020_definition_gamma1_gamma2`（本文にあったときもラベル無し）
   - `TV1_hatZ_hatY_022_claim_gamma2_theta_is_0`（本文にあったときのラベル `gamma_2_theta_is_0`）
   - `TV1_hatZ_hatY_023_claim_relation_of_gamma2`（本文にあったときのラベル `relation_of_gamma_2`）
-  - `TV1_hatZ_hatY_027_claim_eigenvector_A_theta`（本文にあったときのラベル `eigenvector_of_A_theta`。`gamma2_neg_eq_zero_iff` の docstring が名指しする）
   - `TV1_hatZ_hatY_041_claim_gamma2_periodicity`（本文にあったときのラベル `gamma2_theta_M_periodicity`）
 - `eigenvalue_problem_diagonalization_and_exponential_form.ts`
   - `def_gamma1_gamma2_of_theta` の主張と `(2,1)` 成分の 2 本の鎖（`AMat_eq`・`AMat_two_one_eq_neg_gamma2_neg`・`gamma2_neg`）
@@ -408,13 +407,6 @@ theorem gamma2_neg_eq_neg_conj :
       = -(-gamma2 K (-θ)) := (neg_neg _).symm     -- 1 行目: ℂ で `-(-z) = z`（`z → γ_2(-θ)`）を右辺から左辺へ
     _ = -star (gamma2 K θ) := by
         rw [conj_gamma2_eq_neg_gamma2_neg]        -- 2 行目: 上の `\overline{γ_2(θ)} = -γ_2(-θ)`
-
-/-- `γ_2(θ) = 0 ⟺ γ_2(-θ) = 0`。人手に対応するラベルは無い補助の系。参照用ノート `integer_momentum_route_not_adopted.ts` の id の末尾が `TV1_hatZ_hatY_027_claim_eigenvector_A_theta` の項目
-（本文にあったときのラベル `eigenvector_of_A_theta`）の場合分け 1) で使われていた。
-本文の経路では、`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimGamma2TildeNonzero.lean` の `gamma2_neg_thetaTilde_ne_zero`
-（人手 `gamma_2_theta_tilde_nonzero` の主張の末尾が「後で共役関係から導く」とした `γ_2(-θ~_μ) ≠ 0`。人手はそれを `relation_of_gamma_2_theta_tilde` の主張の末尾で示す）と `ClaimAnticommutatorCheckPsi.lean`・`DefinitionCheckFermi.lean` が使う。 -/
-theorem gamma2_neg_eq_zero_iff : gamma2 K (-θ) = 0 ↔ gamma2 K θ = 0 := by
-  rw [gamma2_neg_eq_neg_conj, neg_eq_zero, star_eq_zero]
 
 /-! ## `γ_2` の周期性
 

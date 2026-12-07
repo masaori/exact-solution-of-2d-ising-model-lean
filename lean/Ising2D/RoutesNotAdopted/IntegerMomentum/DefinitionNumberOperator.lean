@@ -31,6 +31,7 @@
 （本章が `γ` について使うのは `γ(θ_μ) ≥ 0` だけである）。
 -/
 import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionFermiPsi
+import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimGamma2NegEqZeroIff
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionTrace
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckNumberOperator
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixProductAndSumEquations

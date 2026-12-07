@@ -42,6 +42,8 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionFirstDualCouplingConstant
 
@@ -279,10 +281,28 @@ theorem gamma2_thetaTilde_ne_zero {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
         _ < 0 := neg_neg_of_pos P.c1_pos          -- Step 0 の `c_1 > 0`
     exact lt_irrefl 0 hlt
 
-/-- `γ_2(-θ~_μ) ≠ 0`（人手証明の statement 末尾）。 -/
+/-- `γ_2(-θ~_μ) ≠ 0`（人手 `relation_of_gamma_2_theta_tilde` の負角の非零性）。
+仮定 `γ_2(-θ~_μ)=0` の下で、成分表示から `γ_2(θ~_μ)=0` へ至る人手の鎖を辿る。 -/
 theorem gamma2_neg_thetaTilde_ne_zero {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
-    gamma2 P.const (-thetaTilde M μ) ≠ 0 := fun h =>
-  gamma2_thetaTilde_ne_zero P hM μ ((gamma2_neg_eq_zero_iff _ _).1 h)
+    gamma2 P.const (-thetaTilde M μ) ≠ 0 := by
+  intro hzero
+  let z : ℂ := gamma2 P.const (thetaTilde M μ)
+  have hz : z = (⟨z.re, z.im⟩ : ℂ) := rfl
+  have hchain : z = 0 :=
+    calc z
+        = (⟨z.re, z.im⟩ : ℂ) := hz
+      _ = (⟨z.re, -(-z.im)⟩ : ℂ) := by rw [neg_neg]
+      _ = star (⟨z.re, -z.im⟩ : ℂ) := rfl
+      _ = star (star (⟨z.re, z.im⟩ : ℂ)) := rfl
+      _ = star (star z) := by rw [hz]
+      _ = star (-gamma2 P.const (-thetaTilde M μ)) := by
+          rw [conj_gamma2_eq_neg_gamma2_neg]
+      _ = star (-(0 : ℂ)) := by rw [hzero]
+      _ = star ((-1 : ℂ) * 0) := by rw [neg_one_mul]
+      _ = star (0 : ℂ) := by rw [complex_times_zero_is_zero]
+      _ = 0 := by simpa only [Complex.ofReal_zero] using
+          (complex_conjugate_of_real_inclusion (0 : ℝ))
+  exact gamma2_thetaTilde_ne_zero P hM μ hchain
 
 /-- 人手証明と 1 対 1 に対応する形（`μ ∈ 𝓜̌`）。
 **`μ` の範囲は証明に効いていない**ことが上の一般形から分かる。 -/

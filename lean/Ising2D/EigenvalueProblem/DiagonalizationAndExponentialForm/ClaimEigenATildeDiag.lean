@@ -459,17 +459,31 @@ theorem AMat_mulVec_eigen_neg (M : ℕ) (μ : ℤ) :
       _ = (g₁ - r) * b := by rw [add_comm, ← sub_eq_add_neg]       -- ℂ の加法の交換律（`g_1 + (-r) = g_1 - r`）
       _ = ((g₁ - r) • ![r, b]) 1 := by simp                        -- `λ_- = g_1 - r`、`(v_-)_2 = b`
 
+/- `a = γ₂(θ̃) ≠ 0` と `b = γ₂(-θ̃) = -conj(a)` から `b ≠ 0` を得る。 -/
+private theorem gamma2_neg_ne_zero_of_gamma2_ne_zero (P : IsingParam) (M : ℕ) (μ : ℤ)
+    (ha : gamma2 P.const (thetaTilde M μ) ≠ 0) :
+    gamma2 P.const (-thetaTilde M μ) ≠ 0 := by
+  intro hb
+  have hrel := gamma2_neg_thetaTilde_eq P.const M μ
+  rw [hb] at hrel
+  have hstar : star (gamma2 P.const (thetaTilde M μ)) = 0 := by
+    simpa using hrel.symm
+  apply ha
+  simpa using congrArg star hstar
+
 /-- **人手証明 Step 2**: `b ≠ 0` より `v_{+,μ} = (-r, b) ≠ 0`。 -/
 theorem eigenvector_pos_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     ![-((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ), gamma2 P.const (-thetaTilde M μ)] ≠ 0 := by
   intro h
-  exact gamma2_neg_thetaTilde_ne_zero P hM μ (by simpa using congrFun h 1)
+  exact gamma2_neg_ne_zero_of_gamma2_ne_zero P M μ
+    (gamma2_thetaTilde_ne_zero P hM μ) (by simpa using congrFun h 1)
 
 /-- **人手証明 Step 2**: `b ≠ 0` より `v_{-,μ} = (+r, b) ≠ 0`。 -/
 theorem eigenvector_neg_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     ![((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ), gamma2 P.const (-thetaTilde M μ)] ≠ 0 := by
   intro h
-  exact gamma2_neg_thetaTilde_ne_zero P hM μ (by simpa using congrFun h 1)
+  exact gamma2_neg_ne_zero_of_gamma2_ne_zero P M μ
+    (gamma2_thetaTilde_ne_zero P hM μ) (by simpa using congrFun h 1)
 
 /-- **人手証明 Step 2**: `c` 倍しても固有ベクトルである（`v_{+,μ}` の側）。 -/
 theorem AMat_mulVec_smul_eigen_pos (M : ℕ) (μ : ℤ) (c : ℂ) :
@@ -544,7 +558,8 @@ theorem checkU_ne_zero {M : ℕ} (hM : M ≠ 0) : (2 : ℂ) * sqrtM M ≠ 0 :=
 /-- **人手証明 Step 1**: `d = u b ∈ ℂ^×`（`b ≠ 0_ℂ` と `multiplicative_group_of_cc` の群の積）。 -/
 theorem checkD_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     (2 : ℂ) * sqrtM M * gamma2 P.const (-thetaTilde M μ) ≠ 0 :=
-  mul_ne_zero (checkU_ne_zero hM) (gamma2_neg_thetaTilde_ne_zero P hM μ)
+  mul_ne_zero (checkU_ne_zero hM)
+    (gamma2_neg_ne_zero_of_gamma2_ne_zero P M μ (gamma2_thetaTilde_ne_zero P hM μ))
 
 /-- **人手証明 Step 1**: `c = 1_ℂ/d = 1_ℂ d^{-1} = d^{-1}`（3 行）。仮定 `hdne` は同じ Step 1 の `d ∈ ℂ^×`（`checkD_ne_zero`）である。 -/
 theorem checkC_eq_inv (K : IsingConst) (M : ℕ) (μ : ℤ)
@@ -729,7 +744,7 @@ theorem checkM_ne_zero {M : ℕ} (hM : M ≠ 0) : (M : ℂ) ≠ 0 := by
 theorem checkW_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     2 * (M : ℂ) * gamma2 P.const (-thetaTilde M μ) ≠ 0 :=
   mul_ne_zero (mul_ne_zero complex_two_ne_zero_by_re (checkM_ne_zero hM))
-    (gamma2_neg_thetaTilde_ne_zero P hM μ)
+    (gamma2_neg_ne_zero_of_gamma2_ne_zero P M μ (gamma2_thetaTilde_ne_zero P hM μ))
 
 /-- **人手証明 Step 3 の前置き (c)**: `1_ℂ + 1_ℂ = 2_ℂ`（4 行）。 -/
 theorem one_add_one_eq_two_complex : (1 : ℂ) + 1 = 2 := by
@@ -772,12 +787,12 @@ theorem checkD_mul_checkU (K : IsingConst) (M : ℕ) (μ : ℤ) :
                                                 -- 11 行目: `complex_numbers_form_a_field` の積の結合律
     _ = 2 * q := by rw [hq]                     -- 12 行目: `q` の定義を右辺から左辺へ
 
-/-- **人手証明 Step 3 の鎖の 1〜28 行目**: `det P̌_μ = (-ρ) q^{-1}`（`ρ := r_ℂ`、`q := (2_ℂ ℓ) b`）。
-人手の det ≠ 0 の段落が「鎖の最後から 2 行目」として引く形。 -/
-theorem det_checkPmat_eq_mul_inv (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
+/-- **人手証明 Step 3**: `det P̌_μ = (-ρ)/q = -|γ_2(θ~_μ)|/(2M γ_2(-θ~_μ))`。
+人手の 29 行を順に辿る。 -/
+theorem det_checkPmat (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     (checkPmat P.const M μ).det
-      = -((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ) *
-          (2 * (M : ℂ) * gamma2 P.const (-thetaTilde M μ))⁻¹ := by
+      = -((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ) /
+          (2 * (M : ℂ) * gamma2 P.const (-thetaTilde M μ)) := by
   have hdu := checkD_mul_checkU P.const M μ
   have hu0 : (2 : ℂ) * sqrtM M ≠ 0 := checkU_ne_zero hM
   have hd0 := checkD_ne_zero P hM μ
@@ -846,14 +861,17 @@ theorem det_checkPmat_eq_mul_inv (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ :
         rw [complex_mul_inv_cancel d hd0]        -- 27 行目: `multiplicative_group_of_cc` の逆元（`d ∈ ℂ^×`）
     _ = (-ρ) * q⁻¹ := by
         rw [complex_numbers_form_a_field_mul_one]                    -- 28 行目: 積の単位元
+    _ = (-ρ) / q := (complex_div_eq_mul_inv _ _ hq0).symm
+                                                -- 29 行目: `def_complex_quotient` を右辺から左辺へ
 
-/-- **人手証明 Step 3**: `det P̌_μ = (-ρ)/q = -|γ_2(θ~_μ)|/(2M γ_2(-θ~_μ))`（29 行。28 行目までは `det_checkPmat_eq_mul_inv`）。 -/
-theorem det_checkPmat (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
+/-- **人手証明 Step 3 の鎖の最後から 2 行目**: `det P̌_μ = (-ρ) q^{-1}`。
+最後の商をその定義で読んで、本文が非零性に使う形を取り出す。 -/
+theorem det_checkPmat_eq_mul_inv (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     (checkPmat P.const M μ).det
-      = -((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ) /
-          (2 * (M : ℂ) * gamma2 P.const (-thetaTilde M μ)) := by
-  rw [det_checkPmat_eq_mul_inv P hM μ]  -- 1〜28 行目
-  exact (complex_div_eq_mul_inv _ _ (checkW_ne_zero P hM μ)).symm -- 29 行目: `def_complex_quotient`（`z → -ρ`, `w → q`）を右辺から左辺へ
+      = -((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ) *
+          (2 * (M : ℂ) * gamma2 P.const (-thetaTilde M μ))⁻¹ := by
+  rw [det_checkPmat P hM μ]
+  exact complex_div_eq_mul_inv _ _ (checkW_ne_zero P hM μ)
 
 /-- **人手証明 Step 3 の結論**: `det P̌_μ ≠ 0_ℂ`（`ρ = (r,0)`・`-1_ℂ = (-1,0)` の第 1 成分が 0 でないことと、
 `multiplicative_group_of_cc` の群の積・逆元）。 -/
@@ -878,7 +896,8 @@ theorem det_checkPmat_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : �
   have hnegρ : -((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ) ≠ 0 := by
     rw [← neg_one_mul]                  -- `multiply_by_minus_one`: `-ρ = (-1_ℂ) ρ`
     exact mul_ne_zero hm1 hρ            -- 群の積
-  rw [det_checkPmat_eq_mul_inv P hM μ]  -- 鎖の最後から 2 行目 `(-ρ) q^{-1}`
+  rw [det_checkPmat_eq_mul_inv P hM μ]
+                                        -- Step 3 の鎖の最後から 2 行目 `(-ρ) q⁻¹`
   exact mul_ne_zero hnegρ (inv_ne_zero (checkW_ne_zero P hM μ))
                                         -- `q^{-1} ∈ ℂ^×`（逆元）と群の積
 

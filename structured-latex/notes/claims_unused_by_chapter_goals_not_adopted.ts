@@ -3026,6 +3026,130 @@ V^{(+)} y
     ],
   },
   {
+    id: "note_evenfermi_002_claim_index_periodicity_unused_by_chapter_goals",
+    targets: ["periodicity_of_check_fermi"],
+    title: { tex: String.raw`\gamma_1,\gamma_2 \text{ の添字の周期性}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph([
+        "（もと本文の periodicity_of_check_fermi の (2)。本文では (3) の共役添字だけを後続が引用する。",
+        "以下は添字の周期性とその証明である。準備の第二と (1) は本文の同じブロックを参照する。）",
+      ]),
+      list([
+        [
+          "**添字の ",
+          math(String.raw`M_{\mathrm{col}}`),
+          " 周期性**（",
+          math(String.raw`\mu, k \in \mathbb{Z}`),
+          "）：",
+          math(String.raw`\tilde\theta_{\mu+kM_{\mathrm{col}}} = \tilde\theta_\mu + 2\pi k_{\mathbb R}`),
+          "、したがって ",
+          math(String.raw`\gamma_1(\tilde\theta_{\mu+kM_{\mathrm{col}}}) = \gamma_1(\tilde\theta_\mu)`),
+          "、",
+          math(String.raw`\gamma_2(\pm\tilde\theta_{\mu+kM_{\mathrm{col}}}) = \gamma_2(\pm\tilde\theta_\mu)`),
+          "（複号同順）。",
+        ],
+      ]),
+      paragraph([
+        "**添字の周期性は ",
+        math(String.raw`\mu \in \mathbb{Z}`),
+        " で量化する。** ",
+        math(String.raw`\check{\mathcal{M}}`),
+        " の外の添字を扱う主張には、この周期性のほかに ",
+        ref("half_integer_checkZ_periodicity"),
+        " と ",
+        ref("half_integer_checkY_periodicity"),
+        " がある。この周期性は ",
+        math(String.raw`\gamma_1, \gamma_2`),
+        " が ",
+        math(String.raw`\theta \in \mathbb{R}`),
+        " の関数（",
+        ref("def_gamma1_gamma2_of_theta"),
+        "）であることによって意味をもつ主張であり、",
+        math(String.raw`\check{P}_\mu`),
+        " や ",
+        math(String.raw`\check\psi_\mu`),
+        "（これらは ",
+        math(String.raw`\check{\mathcal{M}}`),
+        " 上でしか定義していない）には言及していない。",
+      ]),
+      paragraph([
+        "添字の周期性: ",
+        math(String.raw`\mu, k \in \mathbb{Z}`),
+        " とする。",
+        math(String.raw`\mu + kM_{\mathrm{col}} \in \mathbb{Z}`),
+        " なので ",
+        math(String.raw`\tilde\theta`),
+        " の定義をこの添字に適用できる。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\tilde\theta_{\mu+kM_{\mathrm{col}}}
+&= \frac{2\pi\left((\mu+kM_{\mathrm{col}})_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&(\because\ \tilde\theta\ \text{の定義を}\ \mu+kM_{\mathrm{col}}\ \text{で。}\blkref{def_theta_tilde})\\
+&= \frac{2\pi\left(\left(\mu_{\mathbb R}+(kM_{\mathrm{col}})_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a \to \mu,\ b \to kM_{\mathrm{col}})\bigr)\\
+&= \frac{2\pi\left(\left(\mu_{\mathbb R}+k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_product}\ (a \to k,\ b \to M_{\mathrm{col}})\bigr)\\
+&= \frac{2\pi\left(\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ p + q = q + p\ (p \to \mu_{\mathbb R},\ q \to k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R})\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= \frac{2\pi\left(\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R}\right)+\left(-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{def_real_difference}\ (y \to k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R},\ z \to \tfrac12)\bigr)\\
+&= \frac{2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}+\left(\mu_{\mathbb R}+\left(-\tfrac12\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb{R}\ \text{の加法の結合律}\ (p + q) + s = p + (q + s)\ (p \to k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R},\ q \to \mu_{\mathbb R},\ s \to -\tfrac12)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= \frac{2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}+\left(\mu_{\mathbb R}-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{def_real_difference}\ (y \to \mu_{\mathbb R},\ z \to \tfrac12)\ \text{を右辺から左辺へ}\bigr)\\
+&= \frac{2\pi\left(\left(\mu_{\mathbb R}-\tfrac12\right)+k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ p + q = q + p\ (p \to k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R},\ q \to \mu_{\mathbb R}-\tfrac12)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= \frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)+2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&(\because\ \mathbb{R}\ \text{の分配法則})\\
+&= \Bigl(2\pi\left(\mu_{\mathbb R}-\tfrac12\right)+2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
+&&\bigl(\because\ \blkref{def_real_quotient}\bigr)\\
+&= \Bigl(2\pi\left(\mu_{\mathbb R}-\tfrac12\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}+\Bigl(2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
+&&(\because\ \mathbb{R}\ \text{の右からの分配律})\\
+&= \frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}+\Bigl(2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
+&&\bigl(\because\ \blkref{def_real_quotient}\ \text{を右辺から左辺へ}\bigr)\\
+&= \tilde\theta_\mu+\Bigl(2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
+&&(\because\ \tilde\theta_\mu\ \text{の定義。}\blkref{def_theta_tilde})\\
+&= \tilde\theta_\mu+\Bigl(\left(2\pi k_{\mathbb R}\right)(M_{\mathrm{col}})_{\mathbb R}\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
+&&(\because\ \mathbb{R}\ \text{の乗法の結合律を右辺から左辺へ})\\
+&= \tilde\theta_\mu+\left(2\pi k_{\mathbb R}\right)\Bigl((M_{\mathrm{col}})_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}^{-1}\Bigr)
+&&(\because\ \mathbb{R}\ \text{の乗法の結合律})\\
+&= \tilde\theta_\mu+\left(2\pi k_{\mathbb R}\right)1_{\mathbb R}
+&&\bigl(\because\ \blkref{def_real_quotient}\ \text{の乗法の逆元}\ ((M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R})\bigr)\\
+&= \tilde\theta_\mu+2\pi k_{\mathbb R}
+&&(\because\ \mathbb{R}\ \text{の乗法の単位元})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+-\tilde\theta_{\mu+kM_{\mathrm{col}}}
+&= -\left(\tilde\theta_\mu+2\pi k_{\mathbb R}\right)
+&&(\because\ \text{上の鎖})\\
+&= \left(-\tilde\theta_\mu\right)+\left(-\left(2\pi k_{\mathbb R}\right)\right)
+&&\bigl(\because\ \blkref{real_negation_of_sum_is_sum_of_negations}\ (x \to \tilde\theta_\mu,\ y \to 2\pi k_{\mathbb R})\bigr)\\
+&= \left(-\tilde\theta_\mu\right)+2\pi\left(-k_{\mathbb R}\right)
+&&\bigl(\because\ \blkref{real_times_negation_is_negation_of_product}\ (x \to 2\pi,\ t \to k_{\mathbb R})\ \text{を右辺から左辺へ}\bigr)\\
+&= \left(-\tilde\theta_\mu\right)+2\pi(-k)_{\mathbb R}
+&&(\because\ \text{準備の第二})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\gamma_1(\tilde\theta_{\mu+kM_{\mathrm{col}}})
+&= \gamma_1(\tilde\theta_\mu+2\pi k_{\mathbb R})
+&&(\because\ \text{上の第一の鎖})\\
+&= \gamma_1(\tilde\theta_\mu)
+&&(\because\ \text{本文の周期性 (1) を}\ \theta = \tilde\theta_\mu\ \text{で}),\\[4pt]
+\gamma_2(\tilde\theta_{\mu+kM_{\mathrm{col}}})
+&= \gamma_2(\tilde\theta_\mu+2\pi k_{\mathbb R})
+&&(\because\ \text{上の第一の鎖})\\
+&= \gamma_2(\tilde\theta_\mu)
+&&(\because\ \text{本文の周期性 (1) を}\ \theta = \tilde\theta_\mu\ \text{で}),\\[4pt]
+\gamma_2(-\tilde\theta_{\mu+kM_{\mathrm{col}}})
+&= \gamma_2\bigl(\left(-\tilde\theta_\mu\right)+2\pi(-k)_{\mathbb R}\bigr)
+&&(\because\ \text{上の第二の鎖})\\
+&= \gamma_2(-\tilde\theta_\mu)
+&&(\because\ \text{本文の周期性 (1) を}\ \theta = -\tilde\theta_\mu,\ -k \in \mathbb{Z}\ \text{で})
+\end{aligned}`),
+    ],
+  },
+  {
     id: "note_evenfermi_002_claim_check_P_conjugate_index_unused_by_chapter_goals",
     targets: ["periodicity_of_check_fermi"],
     title: { tex: String.raw`\check{P}_{M_{\mathrm{col}}+1-\mu}` },

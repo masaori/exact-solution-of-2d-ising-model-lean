@@ -7,6 +7,10 @@
 整数運動量の経路の記録（`RoutesNotAdopted/IntegerMomentum/ClaimEigenvectorsAndDiagonalizationOfATheta.lean`）にも同じ形の定理があるが、
 本章の固有ベクトル・対角化・行列式はそれを使わず、人手証明の Step どおりに証明している。
 
+| 参照用 Lean | 内容 |
+| --- | --- |
+| `RoutesNotAdopted/IntegerMomentum/ClaimGamma2NegEqZeroIff.lean` | 整数運動量の固有ベクトルの場合分けで使う `γ_2(-θ)=0 ↔ γ_2(θ)=0` |
+
 **本章に固有で、かつ本章の最大の価値は `γ_2(θ~_μ) ≠ 0` を無条件に閉じたこと**である
 （`Ising2D.gamma2_thetaTilde_ne_zero`）。これにより整数運動量にあった臨界点の例外処理
 （`μ = ±M` の除外）が偶セクターでは不要になることが機械的に確定した。
