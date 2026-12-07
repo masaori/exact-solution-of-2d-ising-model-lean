@@ -1182,12 +1182,8 @@ targets=(
   Ising2D.physicalV1halfC_isUnit
   Ising2D.physicalV1halfC_mul_V2_isUnit
   Ising2D.physicalSymTransferC_isUnit
-  Ising2D.invertible_product_right_inverse
-  Ising2D.invertible_product_left_inverse
-  Ising2D.invertible_product_isUnit
-  Ising2D.invertible_product_right_inverse_of_necSuf
-  Ising2D.invertible_product_left_inverse_of_necSuf
-  Ising2D.invertible_product_isUnit_of_necSuf
+  Ising2D.invertible_product_right_inverse_tensorPow_of_necSuf
+  Ising2D.invertible_product_left_inverse_tensorPow_of_necSuf
   Ising2D.invertible_product_isUnit_tensorPow
   "Ising2D.NecSuf.invertible_product_right_inverse'"
   "Ising2D.NecSuf.invertible_product_left_inverse'"

@@ -51,6 +51,7 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZY
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimTensorCommutationFromAllSites
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimCommutingMatrixCommutesWithExp
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithFiniteSum
 
 namespace Ising2D
 
@@ -173,16 +174,28 @@ theorem commute_of_two_anticomm {a b c : TensorPow M}
 
 /-! ## Step 2, 3: `V_1`, `V_2` との可換性 -/
 
-/-- `ε` は `∑_m σ^z_m σ^z_{m+1}` と可換（`σ^z` が 2 個なので符号が戻る）。 -/
+/-- `ε` は `∑_m σ^z_m σ^z_{m+1}` と可換（`σ^z` が 2 個なので符号が戻る）。
+人手の最後の鎖の 2 行目 `commuting_with_finite_sum`（`G → ε`、`X_m → σ^z_mσ^z_{m+1}`、`r → M_col`）は具体版
+`commuting_with_finite_sum_tensorPow`（人手の `M_col` は Lean の `r + 1`）。Lean の主張は本文の範囲外の `M = 0`（項の無い和）も含み、
+そこでは和が零行列なので可換である。 -/
 theorem epsilon_commute_sum_sigmaZ_sigmaZ (M : ℕ) :
-    Commute (epsilon M) (∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) :=
-  Commute.sum_right _ _ _ fun m _ =>
-    commute_of_two_anticomm (epsilon_anticomm_sigmaZ m) (epsilon_anticomm_sigmaZ (nextSite m))
+    Commute (epsilon M) (∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) := by
+  cases M with
+  | zero => exact Commute.zero_right _                     -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
+  | succ r =>
+    exact commuting_with_finite_sum_tensorPow r (epsilon (r + 1)) (fun m => sigmaZ m * sigmaZ (nextSite m))
+      (fun m => (commute_of_two_anticomm (epsilon_anticomm_sigmaZ m) (epsilon_anticomm_sigmaZ (nextSite m))).eq)
+                                                        -- `commuting_with_finite_sum`（仮定は `product_of_anticommuting_matrices_commutes` を各 `m` へ）
 
-/-- `ε` は `∑_m σ^x_m` と可換。 -/
+/-- `ε` は `∑_m σ^x_m` と可換。人手の `commuting_with_finite_sum`（`G → ε`、`X_m → σ_m^x`、`r → M_col`）は具体版
+`commuting_with_finite_sum_tensorPow`（人手の `M_col` は Lean の `r + 1`）。Lean の主張は本文の範囲外の `M = 0`（項の無い和）も含む。 -/
 theorem epsilon_commute_sum_sigmaX (M : ℕ) :
-    Commute (epsilon M) (∑ m : Fin M, sigmaX m) :=
-  Commute.sum_right _ _ _ fun m _ => epsilon_commute_sigmaX m
+    Commute (epsilon M) (∑ m : Fin M, sigmaX m) := by
+  cases M with
+  | zero => exact Commute.zero_right _                     -- 本文の範囲外の `M = 0`: `Fin 0` の上の和は零行列
+  | succ r =>
+    exact commuting_with_finite_sum_tensorPow r (epsilon (r + 1)) (fun m => sigmaX m)
+      (fun m => (epsilon_commute_sigmaX m).eq)             -- `commuting_with_finite_sum`（仮定は `epsilon_commutes_with_site_sigma_x` を各 `m` へ）
 
 /-- 人手 Step 3 の `ε exp(K_1 D) = exp(K_1 D) ε`（右辺の式 `V1PauliForm` について）。 -/
 theorem epsilon_commute_V1PauliForm (K1 : ℂ) : Commute (epsilon M) (V1PauliForm M K1) :=

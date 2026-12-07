@@ -5,10 +5,55 @@
 両方で使う `x = Q̌_{ε₀}x` の計算を共有する。
 -/
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimCheckJointEigenspace
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.TensorPowReadAsNumberedMatrix
 
 namespace Ising2D
 
 open Matrix
+
+/-- 本文にブロックの無い補助: `2^M` 行 1 列の行列 `x`（Lean の `Matrix (Conf M) (Fin 1) ℂ`）を番号 `ν^{-1}`（`σ`）で読んだ行列
+`(x_{ik})_{i,k} := (x (σ i) k)_{i,k}`（`numberedMatrix` の 1 列の行列の版）。 -/
+def numberedColumn {M n : ℕ} (σ : Fin n → Conf M) (x : Matrix (Conf M) (Fin 1) ℂ) : Matrix (Fin n) (Fin 1) ℂ :=
+  Matrix.of fun i k => x (σ i) k
+
+/-- 本文にブロックの無い補助: 番号で読んだ 1 列の行列が等しければ、もとの行列も等しい。
+`σ` の全射は `ν` の単射から（`kronecker_numbering_injective`）。 -/
+theorem numberedColumn_injective {M n : ℕ} {σ : Fin n → Conf M}
+    (hord : ∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k)
+    (hσ : ∀ k, kroneckerNumbering (σ k) = finIndexToZZ n k) {x y : Matrix (Conf M) (Fin 1) ℂ}
+    (h : numberedColumn σ x = numberedColumn σ y) : x = y :=
+  Matrix.ext fun I k => by
+    obtain ⟨i, hi⟩ := hord I
+    have hσI : σ i = I := kronecker_numbering_injective _ _ (by rw [hσ, hi])
+    rw [← hσI]
+    exact congrArg (fun X => X i k) h
+
+/-- 本文にブロックの無い補助: 語の上の和を番号で読むと、番号で読んだ 1 列の行列の語の上の和である。 -/
+theorem numberedColumn_sum {M n r : ℕ} (σ : Fin n → Conf M) (B : (Fin (r + 1) → Fin 2) → Matrix (Conf M) (Fin 1) ℂ) :
+    numberedColumn σ (∑ ε, B ε) = ∑ ε, numberedColumn σ (B ε) :=
+  Matrix.ext fun i k => by
+    simp only [numberedColumn, Matrix.of_apply, Matrix.sum_apply]
+
+/-- `{0,1}^{r+1}` の上の和 `binaryWordMatrixSum` は、語の上の `Finset.sum` に等しい（Lean だけの読み替え。人手の証明の行ではない。
+`binaryWordMatrixSum_tensorPow_eq_sum` の `Mat(m,n,ℂ)` の版）。語の長さについての帰納法で、末尾の文字を分ける付け替えは mathlib の `Fin.snocEquiv`。 -/
+theorem binaryWordMatrixSum_eq_sum {m n : ℕ} :
+    ∀ (r : ℕ) (B : (Fin (r + 1) → Fin 2) → Matrix (Fin m) (Fin n) ℂ), binaryWordMatrixSum r B = ∑ ε, B ε
+  | 0, B => by
+    rw [binaryWordMatrixSum_zero, add_comm,
+      ← Fin.sum_univ_two (fun e => B (fun _ => e))]
+    exact Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin 2)).symm _ _ (fun _ => rfl)
+  | r + 1, B => by
+    rw [binaryWordMatrixSum_succ, binaryWordMatrixSum_eq_sum r]
+    calc ∑ ε' : Fin (r + 1) → Fin 2,
+          (B (Fin.snoc (α := fun _ => Fin 2) ε' 1) + B (Fin.snoc (α := fun _ => Fin 2) ε' 0))
+        = ∑ ε' : Fin (r + 1) → Fin 2, ∑ e : Fin 2, B (Fin.snoc (α := fun _ => Fin 2) ε' e) := by
+          refine Finset.sum_congr rfl (fun ε' _ => ?_)
+          rw [Fin.sum_univ_two, add_comm]
+      _ = ∑ p : (Fin (r + 1) → Fin 2) × Fin 2, B (Fin.snoc (α := fun _ => Fin 2) p.1 p.2) :=
+          (Fintype.sum_prod_type (fun p : (Fin (r + 1) → Fin 2) × Fin 2 =>
+            B (Fin.snoc (α := fun _ => Fin 2) p.1 p.2))).symm
+      _ = ∑ ε : Fin (r + 2) → Fin 2, B ε :=
+          Fintype.sum_equiv ((Equiv.prodComm _ _).trans (Fin.snocEquiv (fun _ => Fin 2))) _ _ (fun _ => rfl)
 
 /-- **`x = Q̌_{ε₀}x` の鎖**（原文 `max_eigenvalue_of_V_plus_simple` (3) と `eigenvalues_of_V_plus` が共有する一般形）（4 行）を、人手と同じく
 数ベクトルを 1 列の行列 `x : Matrix (Conf (r + 1)) (Fin 1) ℂ` にして書いた calc。人手の `M_col` が Lean の `r + 1`、
@@ -17,8 +62,10 @@ open Matrix
 `ε ∈ {0,1}^𝓜̌` の上の和（`def_sum_over_binary_words`）は、`Q̌_ε` の和では具体版 `binaryWordMatrixSum_tensorPow r`（`sum_Qproj_step2`）で、
 1 列の行列の和では語の上の `Finset.sum` で書く（`def_sum_over_binary_words` の 1 列の行列 `Matrix (Conf M) (Fin 1) ℂ` の場合の具体版が無い）。
 二つは `binaryWordMatrixSum_tensorPow_eq_sum` でつなぐ（運ぶ段。人手の行は無い）。同じ理由で、1 列の行列についての
-`identity_matrix_is_left_unit_of_mat_mult`・`sum_over_binary_words_distributes_in_left_factor`・`sum_over_binary_words_with_one_nonzero_term` の行は、
-mathlib の `Matrix.one_mul`・`Matrix.sum_mul`・`Finset.sum_eq_single` で受ける。 -/
+`identity_matrix_is_left_unit_of_mat_mult`・`sum_over_binary_words_distributes_in_left_factor` の行は、
+mathlib の `Matrix.one_mul`・`Matrix.sum_mul` で受ける。`sum_over_binary_words_with_one_nonzero_term` の行は、両辺を番号で読んだ
+`Fin n` 行 1 列の行列（`numberedColumn`）にし、語の上の `Finset.sum` を `binaryWordMatrixSum` へ付け替えて（`numberedColumn_sum`・
+`binaryWordMatrixSum_eq_sum`。運ぶ段）、具体版 `binaryWordMatrixSum_eq_of_eq_zero`（`m → 2^{M_col}`、`n → 1`）を引く。 -/
 theorem colVec_eq_Qproj_mul_of_zero {r : ℕ} (F : CheckFermiSetup (r + 1)) (ε₀ : Fin (r + 1) → Fin 2)
     (x : Matrix (Conf (r + 1)) (Fin 1) ℂ)
     (hzero : ∀ ε, ε ≠ ε₀ → F.Qproj (CheckFermiSetup.finsetOfBinWord ε) * x = 0) :
@@ -36,8 +83,15 @@ theorem colVec_eq_Qproj_mul_of_zero {r : ℕ} (F : CheckFermiSetup (r + 1)) (ε�
     _ = ∑ ε : Fin (r + 1) → Fin 2, F.Qproj (CheckFermiSetup.finsetOfBinWord ε) * x := Matrix.sum_mul _ _ x
                                                         -- `sum_over_binary_words_distributes_in_left_factor`
                                                         -- （`m,n → 2^{M_col}`、`p → 1`、`r → M_col`、`X_ε → Q̌_ε`、`C → x`）
-    _ = F.Qproj (CheckFermiSetup.finsetOfBinWord ε₀) * x :=
-        Finset.sum_eq_single ε₀ (fun ε _ h => hzero ε h) (fun h => absurd (Finset.mem_univ ε₀) h)
+    _ = F.Qproj (CheckFermiSetup.finsetOfBinWord ε₀) * x := by
+        obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering (r + 1)
+        apply numberedColumn_injective hord hσ          -- `def_complex_matrices`
+        calc numberedColumn σ (∑ ε : Fin (r + 1) → Fin 2, F.Qproj (CheckFermiSetup.finsetOfBinWord ε) * x)
+            = binaryWordMatrixSum r (fun ε => numberedColumn σ (F.Qproj (CheckFermiSetup.finsetOfBinWord ε) * x)) := by
+              rw [numberedColumn_sum, binaryWordMatrixSum_eq_sum]
+                                                        -- 運ぶ段（人手の行は無い）: 番号で読み、同じ和の二つの表し方を付け替える
+          _ = numberedColumn σ (F.Qproj (CheckFermiSetup.finsetOfBinWord ε₀) * x) :=
+              binaryWordMatrixSum_eq_of_eq_zero r ε₀ _ (fun ε h => by rw [hzero ε h]; rfl)
                                                         -- `sum_over_binary_words_with_one_nonzero_term`
                                                         -- （`m → 2^{M_col}`、`n → 1`、`r → M_col`、`ε' → (1,…,1)`、`B_ε → Q̌_εx`）。
                                                         -- 前提は上で示した `Q̌_εx = O`

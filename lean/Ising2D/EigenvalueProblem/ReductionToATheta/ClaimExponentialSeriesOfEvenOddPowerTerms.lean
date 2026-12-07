@@ -56,7 +56,7 @@
 - `def_matrix_sum`・`def_matrix_scalar_multiple`・`def_matrix_difference` は `matrix_sum_apply`・`matrix_smul_apply`・`matrix_sub_apply`、
   `finite_sum_of_complex_sums` は `finite_sum_of_complex_sums`、人手 8 行目の「実数の有限和の分配律」のうち
   共通の因子 `1/2` を外へ出すことと差を分けることは `finite_sum_of_real_scalar_multiples`・`finite_sum_of_real_differences`（いずれも具体版）。
-- `finite_sum_of_matrices_entrywise` は Lean の具体版が無いので、既存の慣行どおり mathlib の `Matrix.sum_apply`。
+- `finite_sum_of_matrices_entrywise` は具体版 `finite_sum_of_matrices_entrywise`（添字 `Fin (N + 1)`）。
   多項の `real_inclusion_preserves_finite_sum` は具体版 `real_inclusion_of_finite_sum_fintype`（添字 `Fin (N + 1)`）。名前だけの根拠「ℂ の有限和の分配律」は `Finset.sum_mul`・`Finset.mul_sum`、
   「実数の有限和の分配律」のうち ℝ の和の有限和を分けることは `Finset.sum_add_distrib`（人手のラベルが無い）。
   `def_cosh_sinh` は Lean で定義し直していないので mathlib の `Real.cosh`・`Real.sinh`。
@@ -81,6 +81,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroScalarMultipleAndMatrixSumCommutative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
@@ -257,7 +258,7 @@ theorem evenOddPartialSum_apply (A B : Matrix (Fin d) (Fin d) ℂ) (x : ℝ) (c 
       = ((evenOddAlpha x N : ℝ) : ℂ) * A p q + (c * ((evenOddBeta x N : ℝ) : ℂ)) * B p q :=
   calc evenOddPartialSum T N p q
       = ∑ n : Fin (N + 1), (((1 / ((n : ℕ) ! : ℝ) : ℝ) : ℂ) • T n) p q :=
-        Matrix.sum_apply _ _ _ _                              -- 人手 1: `finite_sum_of_matrices_entrywise`（mathlib の `Matrix.sum_apply`）
+        finite_sum_of_matrices_entrywise N _ p q              -- 人手 1: `finite_sum_of_matrices_entrywise`
     _ = ∑ n : Fin (N + 1), (((evenOddCoeffA x n : ℝ) : ℂ) • A
           + (c * ((evenOddCoeffB x n : ℝ) : ℂ)) • B) p q := by
         simp only [evenOddTerm A B x c T hTe hTo]             -- 人手 2: 各項の中間目標

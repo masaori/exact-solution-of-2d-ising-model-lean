@@ -10,7 +10,7 @@
 | --- | --- |
 | 第 1 列が `w`、第 2 列以降が `0` の行列 `W` | `vectorAsFirstColumn` |
 | `(AW)_{i1} = (Aw)_i`、`(AW)_{ij} = 0`（`j ≠ 1`） | `mul_vectorAsFirstColumn_apply` |
-| `‖AW‖ = ‖Aw‖`、`‖W‖ = ‖w‖`（`j ≠ 1` の項を落とす有限和） | `norm_mul_vectorAsFirstColumn`・`norm_vectorAsFirstColumn` |
+| `‖AW‖ = ‖Aw‖`、`‖W‖ = ‖w‖`（`j ≠ 1` の項を落とす有限和。`finite_sum_of_real_numbers_with_single_nonzero_term`） | `norm_mul_vectorAsFirstColumn`・`norm_vectorAsFirstColumn`（有限和の段は `sum_over_index_with_single_nonzero_term`） |
 | 結論 `‖Aw‖ = ‖AW‖ ≤ ‖A‖‖W‖ = ‖A‖‖w‖` | `matrix_norm_vector_bound` |
 
 - 行列・ノルムの置き方は `ClaimMatrixNormTriangleInequality.lean` と同じ（`Matrix n n 𝕂`、`RCLike 𝕂`、Frobenius ノルム）。
@@ -21,6 +21,7 @@
 必要十分版は置かない。主張はこのノルムの式についての評価で、取り払える構造は無い。
 -/
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormSubmultiplicativity
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 
 namespace Ising2D
 
@@ -42,6 +43,22 @@ theorem mul_vectorAsFirstColumn_apply (A : Matrix n n 𝕂) (w : n → 𝕂) (j�
   · simp only [vectorAsFirstColumn, Matrix.of_apply, hj, if_false, mul_zero]  -- 第 2 列以降の定め方と `a·0 = 0`
     exact Finset.sum_const_zero                             -- `0` の有限和
 
+omit [DecidableEq n] in
+/-- 人手の `Σ_{j=1}^{n}|(AW)_{ij}|^2 = |(AW)_{i1}|^2`・`Σ_{j=1}^{n}|W_{ij}|^2 = |W_{i1}|^2` の根拠
+`finite_sum_of_real_numbers_with_single_nonzero_term`（`m → n`、`k → 1`）を、添字の有限集合 `n` の上の実数の和に当てたもの。
+`n` の元に番号 `e : n ≃ Fin (m+1)` を振り、番号の上の和で本文の主張（具体版 `finite_sum_of_real_numbers_with_single_nonzero_term_succ`）を引く。 -/
+theorem sum_over_index_with_single_nonzero_term (r : n → ℝ) (j₀ : n) (hr : ∀ j, j ≠ j₀ → r j = 0) :
+    ∑ j, r j = r j₀ := by
+  haveI : Nonempty n := ⟨j₀⟩
+  obtain ⟨m, hm⟩ : ∃ m, Fintype.card n = m + 1 := Nat.exists_eq_succ_of_ne_zero Fintype.card_pos.ne'
+  let e : n ≃ Fin (m + 1) := (Fintype.equivFin n).trans (finCongr hm)
+  calc ∑ j, r j
+      = ∑ k : Fin (m + 1), r (e.symm k) := (Equiv.sum_comp e.symm r).symm  -- 添字を番号 `1, …, n` で読む
+    _ = r (e.symm (e j₀)) :=                                                 -- `finite_sum_of_real_numbers_with_single_nonzero_term`
+        finite_sum_of_real_numbers_with_single_nonzero_term_succ m (fun k => r (e.symm k)) (e j₀)
+          (fun k hk => hr _ (fun h => hk (by rw [← h, Equiv.apply_symm_apply])))
+    _ = r j₀ := by rw [Equiv.symm_apply_apply]                               -- 番号を添字へ戻す
+
 section Frobenius
 
 attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNormedSpace
@@ -54,7 +71,7 @@ theorem norm_mul_vectorAsFirstColumn (A : Matrix n n 𝕂) (w : n → 𝕂) (j�
         matrix_norm_eq_sqrt_sum_sq _                        -- ノルムの定義（`def_matrix_norm`）
     _ = Real.sqrt (∑ i, ‖(A * vectorAsFirstColumn w j₀) i j₀‖ ^ 2) := by
         congr 1
-        refine Finset.sum_congr rfl fun i _ => Finset.sum_eq_single j₀ (fun j _ hj => ?_) (by simp)
+        refine Finset.sum_congr rfl fun i _ => sum_over_index_with_single_nonzero_term _ j₀ (fun j hj => ?_)
         rw [mul_vectorAsFirstColumn_apply, if_neg hj, norm_zero]   -- `j ≠ j₀` の項は `|0|² = 0`
         norm_num
     _ = Real.sqrt (∑ i, ‖(A *ᵥ w) i‖ ^ 2) := by
@@ -69,7 +86,7 @@ theorem norm_vectorAsFirstColumn (w : n → 𝕂) (j₀ : n) :
         matrix_norm_eq_sqrt_sum_sq _                        -- ノルムの定義（`def_matrix_norm`）
     _ = Real.sqrt (∑ i, ‖vectorAsFirstColumn w j₀ i j₀‖ ^ 2) := by
         congr 1
-        refine Finset.sum_congr rfl fun i _ => Finset.sum_eq_single j₀ (fun j _ hj => ?_) (by simp)
+        refine Finset.sum_congr rfl fun i _ => sum_over_index_with_single_nonzero_term _ j₀ (fun j hj => ?_)
         simp only [vectorAsFirstColumn, Matrix.of_apply, if_neg hj, norm_zero]  -- `j ≠ j₀` の項は `|0|² = 0`
         norm_num
     _ = Real.sqrt (∑ i, ‖w i‖ ^ 2) := by

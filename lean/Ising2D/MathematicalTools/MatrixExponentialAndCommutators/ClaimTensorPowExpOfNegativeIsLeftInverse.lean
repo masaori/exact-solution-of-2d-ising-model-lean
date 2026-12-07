@@ -24,7 +24,8 @@
 * 準備の二つの鎖は、成分を番号で読んだ行列 `Aν`（`Fin n` の添字の行列、`(Aν)_{jl} = A (σ j) (σ l)`）の成分の鎖そのものである。
   積・符号反転・和・零行列の成分を番号の上の本文の式へ移し（`tensorPow_mul_apply_eq_mat_mult`（`mat_mult`）・`tensorPow_neg_apply`
   （`def_matrix_negation`）・`tensorPow_add_apply`（`def_matrix_sum`）・`tensorPow_zero_apply`（`def_zero_matrix`））、
-  `Aν` の鎖（`ClaimExpOfNegativeIsLeftInverse.lean` の `neg_matrix_mul_self_apply`・`neg_matrix_add_self_apply`）を引く。
+  `Aν` についての準備の結論（`ClaimExpOfNegativeIsLeftInverse.lean` の `neg_matrix_mul_self_comm`・`neg_matrix_add_self`。
+  それぞれ成分の鎖 `neg_matrix_mul_self_apply`・`neg_matrix_add_self_apply` から「なので」で行列の等号にしたもの）を引く。
   行列の等号は、番号で読んだ全ての成分の等号にする（`tensorPow_entries_by_kronecker_numbering`、`def_complex_matrices`）。
 * 指数の鎖の 1 行目 `theorem_exp_product`（`K = ℂ`）はその具体版 `matrix_exp_product` を引く。3 行目 `theorem_exp_zero` は、
   `Fin n` の場合と同じくその具体版 `matrix_exp_zero` を引く。
@@ -50,7 +51,7 @@ theorem neg_tensorPow_mul_self_comm {M : ℕ} (A : TensorPow M) : (-A) * A = A *
     _ = ∑ j : Fin n, (-Aν) k j * Aν j l := by
         simp only [tensorPow_neg_apply, matrix_neg_apply, hAν, Matrix.of_apply]  -- `def_matrix_negation`、`Aν` の定義
     _ = ((-Aν) * Aν) k l := (matrix_mul_apply_sum _ _ _ _).symm               -- `mat_mult`
-    _ = (Aν * (-Aν)) k l := neg_matrix_mul_self_apply Aν k l                  -- 準備の第一の鎖（`Aν` の成分）
+    _ = (Aν * (-Aν)) k l := by rw [neg_matrix_mul_self_comm Aν]               -- 準備の「なので `(-A)A = A(-A)`」（`A → Aν`）
     _ = ∑ j : Fin n, Aν k j * (-Aν) j l := matrix_mul_apply_sum _ _ _ _        -- `mat_mult`
     _ = ∑ j : Fin n, A (σ k) (σ j) * (-A) (σ j) (σ l) := by
         simp only [tensorPow_neg_apply, matrix_neg_apply, hAν, Matrix.of_apply]  -- `def_matrix_negation`、`Aν` の定義
@@ -68,7 +69,7 @@ theorem neg_tensorPow_add_self {M : ℕ} (A : TensorPow M) : (-A) + A = 0 := by
       = ((-Aν) + Aν) k l := by
         simp only [tensorPow_add_apply, tensorPow_neg_apply, matrix_sum_apply, matrix_neg_apply,
           hAν, Matrix.of_apply]                                                -- `def_matrix_sum`・`def_matrix_negation`、`Aν` の定義
-    _ = (0 : Matrix (Fin n) (Fin n) ℂ) k l := neg_matrix_add_self_apply Aν k l  -- 準備の第二の鎖（`Aν` の成分）
+    _ = (0 : Matrix (Fin n) (Fin n) ℂ) k l := by rw [neg_matrix_add_self Aν]   -- 準備の「なので `(-A)+A = O`」（`A → Aν`）
     _ = (0 : TensorPow M) (σ k) (σ l) := by
         rw [matrix_zero_apply, tensorPow_zero_apply]                           -- `def_zero_matrix`
 

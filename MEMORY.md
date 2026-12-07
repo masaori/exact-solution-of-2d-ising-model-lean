@@ -1,3 +1,7 @@
+2026-12-07: 複素行列版イジングの Lean の点検の直し（繋がり −10・一対一 −3）。部「数学的道具立て」の負の行列の交換・有限和の一項・二進語の和の一項の具体版を、最終定理へ繋がる引く側の本文の段で使わせた。本文 `finite_sum_of_matrices_entrywise`・`def_finite_sum_of_matrices_from_index_zero`・`commuting_with_finite_sum` の具体版を `Mat(n,ℂ)` の一般の版で立てて欄 `lean` の先頭に置き、`Mat(2^M,ℂ)` の版はそれを番号で読み替えて導いた。可逆元の積の `Fin n` の版 3 宣言は、本文が `Mat(2^M,ℂ)` について述べ引く側が全て `TensorPow` の版を使うので消した。分離の行のうち台帳の行が無くなった三行を状態台帳から消した。
+
+2026-12-07（承認不要になった参照用ノートへの退避と、行列の和の二主張の退避）: 代表の指示「Leanで最終定理につながらないものをノートに移すのは承認不要」を、runbook の節「本文を参照用ノートへ移してよいとき」と三本の連続実行の指示文に入れた。本文のどこからも引かれない主張は、承認を待たずに参照用ノートへ移す。同じ回に `finite_sum_of_matrix_sums` と `scalar_sum_distributes_over_matrix` を参照用ノートへ、具体版と導出を `RoutesNotAdopted/ClaimsUnusedByChapterGoals/` へ、検算を `sagemath/_old/` へ移した（繋がり −4）。
+
 2026-12-07: 複素行列版イジングの Lean の点検の直し（一対一 −3）。V₁⁽⁺⁾ の平方根の可逆性を指数行列の左右の逆元から構成した。V₂ の前係数の正値性を本文 `def_second_transfer_matrix_prefactor` の具体版から得た。転送行列の作用でも同じ正値性の参照が一致した。本文の数学は変えていない。
 
 2026-12-07（承認不要になった参照用ノートへの退避と、行列の和の二主張の退避）: 代表の指示「Leanで最終定理につながらないものをノートに移すのは承認不要」を、runbook の節「本文を参照用ノートへ移してよいとき」に入れた。本文のどこからも引かれない主張は、承認を待たずに参照用ノートへ移す。同じ回に `finite_sum_of_matrix_sums` と `scalar_sum_distributes_over_matrix` を参照用ノートへ、具体版と導出を `RoutesNotAdopted/ClaimsUnusedByChapterGoals/` へ、検算を `sagemath/_old/` へ移した（繋がり −4）。

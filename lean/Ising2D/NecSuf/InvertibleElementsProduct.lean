@@ -1,14 +1,14 @@
 /-
 # 可逆元の積は可逆（必要十分版）
 
-具体版: `Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionInvertibleElementsProduct.lean`
-（人手 `def_invertible_elements_of_R` (ii)）。具体版をこのファイルの系として導くのと `TensorPow M` の系は
+具体版: `Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionTensorPowInvertibleElementsProduct.lean`
+（人手 `def_invertible_elements_of_R` (ii)、`R = Mat(2^M, ℂ)`）。具体版をこのファイルの系として導くのは
 `Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionInvertibleElementsProductFromNecSuf.lean`。
 
 | 具体版の段 | 必要十分版 |
 | --- | --- |
-| `invertible_product_right_inverse`（代入・結合律 2 回・`g_2h_2 = 1`・右単位元・`g_1h_1 = 1`） | `invertible_product_right_inverse'`（同じ並び） |
-| `invertible_product_left_inverse`（代入・結合律 2 回・`h_1g_1 = 1`・右単位元・`h_2g_2 = 1`） | `invertible_product_left_inverse'`（同じ並び） |
+| `invertible_product_right_inverse_tensorPow`（代入・結合律 2 回・`g_2h_2 = 1`・右単位元・`g_1h_1 = 1`） | `invertible_product_right_inverse'`（同じ並び） |
+| `invertible_product_left_inverse_tensorPow`（代入・結合律 2 回・`h_1g_1 = 1`・右単位元・`h_2g_2 = 1`） | `invertible_product_left_inverse'`（同じ並び） |
 
 ## 何が効いているか / 効いていないか
 
@@ -24,7 +24,7 @@ namespace Ising2D.NecSuf
 
 variable {α : Type*} [Semigroup α] [One α]
 
-/-- **`(g_1g_2)(h_2h_1) = 1`**（具体版 `invertible_product_right_inverse`）。 -/
+/-- **`(g_1g_2)(h_2h_1) = 1`**（具体版 `invertible_product_right_inverse_tensorPow`）。 -/
 theorem invertible_product_right_inverse' (hright : ∀ a : α, a * 1 = a) {g1 g2 h1 h2 : α}
     (hg1 : g1 * h1 = 1) (hg2 : g2 * h2 = 1) :
     (g1 * g2) * (h2 * h1) = 1 :=
@@ -36,7 +36,7 @@ theorem invertible_product_right_inverse' (hright : ∀ a : α, a * 1 = a) {g1 g
     _ = g1 * h1 := by rw [hright g1]                                -- 右単位元
     _ = 1 := hg1                                                    -- `g_1h_1 = 1`
 
-/-- **`(h_2h_1)(g_1g_2) = 1`**（具体版 `invertible_product_left_inverse`）。 -/
+/-- **`(h_2h_1)(g_1g_2) = 1`**（具体版 `invertible_product_left_inverse_tensorPow`）。 -/
 theorem invertible_product_left_inverse' (hright : ∀ a : α, a * 1 = a) {g1 g2 h1 h2 : α}
     (hh1 : h1 * g1 = 1) (hh2 : h2 * g2 = 1) :
     (h2 * h1) * (g1 * g2) = 1 :=

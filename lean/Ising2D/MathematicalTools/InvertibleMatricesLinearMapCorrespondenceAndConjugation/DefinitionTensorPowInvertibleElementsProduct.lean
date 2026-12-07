@@ -6,7 +6,6 @@
 * `TV1_hatZ_hatY_009_definition_invertible_elements`（ラベル **`def_invertible_elements_of_R`**）の (ii) の証明の
   2 本の 6 行の鎖を、人手の `R = Mat(2^M, ℂ)` のとおり `TensorPow M`（添字 `Conf M`）について書いたもの
 
-`DefinitionInvertibleElementsProduct.lean` の具体版は添字 `Fin n` の行列について述べてあり、`Conf M` の行列には当てはまらない。
 右単位元の段は `identity_matrix_is_right_unit_of_mat_mult` の `Mat(2^M, ℂ)` の具体版 `mul_identity_matrix_tensorPow` を引く。
 
 ## 人手証明との対応
@@ -16,7 +15,7 @@
 | (ii) の 1 本目の鎖 `(g_1g_2)h = I`（`h := g_2^{-1}g_1^{-1}`。代入・`mat_mult_associative` 2 回・`g_2g_2^{-1} = I`・`identity_matrix_is_right_unit_of_mat_mult`・`g_1g_1^{-1} = I`） | `invertible_product_right_inverse_tensorPow` の `calc` の 6 段 |
 | (ii) の 2 本目の鎖 `h(g_1g_2) = I`（代入・`mat_mult_associative` 2 回・`g_1^{-1}g_1 = I`・`identity_matrix_is_right_unit_of_mat_mult`・`g_2^{-1}g_2 = I`） | `invertible_product_left_inverse_tensorPow` の `calc` の 6 段 |
 
-- 上の 2 本の鎖の `mat_mult_associative` は mathlib の `Matrix.mul_assoc` を引く（`DefinitionInvertibleElementsProduct.lean` と同じ）。
+- 上の 2 本の鎖の `mat_mult_associative` は mathlib の `Matrix.mul_assoc` を引く。
   下の一致の補題の鎖は `TensorPow M` での具体版 `mat_mult_associative_tensorPow` を引く。
 
 ## 本文の `R^×` と Lean の単元の一致（`tensorPow_units_correspond_to_invertible_elements`）
