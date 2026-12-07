@@ -4669,7 +4669,7 @@ E_K \check{Q}_\epsilon
       tex: String.raw`V^{(+)} \text{ は正定値}`,
     },
     labels: ["V_plus_is_positive_definite"],
-    lean: ["Ising2D.VPlus_posDef", "Ising2D.VPlus_eq_smul"],
+    lean: ["Ising2D.VPlusOfTransfer_posDef", "Ising2D.VPlusOfTransfer_eq_smul", "Ising2D.VPlus_posDef", "Ising2D.VPlus_eq_smul"],
     statement: [
       paragraph([
         ref("iH_is_real_symmetric"),
@@ -5172,7 +5172,7 @@ R^{(+)}V^{(+)}
       tex: String.raw`\mathrm{tr}\!\left(V^{(+)}\right)\text{ は正}`,
     },
     labels: ["trace_V_plus_is_positive"],
-    lean: ["Ising2D.trace_VPlus_pos"],
+    lean: ["Ising2D.trace_VPlusOfTransfer_pos", "Ising2D.trace_VPlus_pos"],
     statement: [
       paragraph([
         ref("def_V_plus"),

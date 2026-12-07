@@ -38,11 +38,13 @@ Lean ではそれぞれ `F.trace_Vprime_pos g`・`trace_VPlus_pos` の存在の�
 
 人手の主張は具体的な `V^{(+)}` と `V_plus_eq_c_check_Vprime` の `c ∈ ℂ^×` について述べる。その形の具体版は
 `ClaimConstantCEvenSectorForCheckFermiSetupOf.lean` の `constant_c_value_even_sector_checkFermiSetupOf` で、`c` を
-`V_plus_eq_c_check_Vprime` の具体版 `VPlus_eq_smul_checkVprime_of_dual` から取り、このファイルの `constant_c_value_even_sector` を当てて
+`V_plus_eq_c_check_Vprime` の具体版 `VPlus_eq_smul_checkVprime_of_dual` から、準備の `r` を人手 `def_V_plus` の `V^{(+)}` についての
+`trace_VPlusOfTransfer_pos` から取り、このファイルの `constant_c_value_even_sector_of_trace_pos` を当てて
 `V^{(+)} = ((2s_2)^{M/2})_ℂ V̌'` を導く。
 
-このファイルの `constant_c_value_even_sector` は、準備・Step 1〜5 を `CheckFermiSetup` の一般の `V̌'` について書いたもので、
-`V^{(+)} = cV̌'` を仮定 `hVeq` に取る。`c ≠ 0` は証明の中で `V^{(+)}` の可逆性（`V_plus_is_invertible`。人手の証明も Step 1 で引く）から
+このファイルの `constant_c_value_even_sector_of_trace_pos` は、準備・Step 1〜5 を `CheckFermiSetup` の一般の `V̌'` について書いたもので、
+`V^{(+)} = cV̌'` を仮定 `hVeq` に、準備の `r` を仮定 `hr` に取る。`constant_c_value_even_sector` は、補助の一般形 `VPlus`（`s2`, `K2star` は
+独立な引数）について `hr` を `trace_VPlus_pos` から渡したもので、章の一般の `V̌'` の定理（`TheoremEigenvaluesVPlus.lean`）が使う。`c ≠ 0` は証明の中で `V^{(+)}` の可逆性（`V_plus_is_invertible`。人手の証明も Step 1 で引く）から
 `c_ne_zero_of_VPlus_eq_smul` で出す（人手の行は無い。仮定が人手の `c ∈ ℂ^×` を持たないことの橋渡しである）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
@@ -411,22 +413,22 @@ theorem c_ne_zero_of_VPlus_eq_smul (F : CheckFermiSetup M) (g : CheckIdx M → �
   rw [hVeq, h0, zero_smul, zero_mul] at h1
   exact zero_ne_one h1
 
-/-- **人手 `constant_c_value_even_sector`**: `V^{(+)} = cV̌'`（`c ∈ ℂ^×`）の `c` は `((2s_2)^{M/2})_ℂ`。
+/-- 人手 `constant_c_value_even_sector` の準備・Step 1〜5 を、準備の `r`（`trace_V_plus_is_positive` の `tr(V^{(+)}) = r_ℂ`）を
+仮定 `hr` に取って書いたもの。`hr` は、人手 `def_V_plus` の `V^{(+)}` について述べた `constant_c_value_even_sector_checkFermiSetupOf` が
+`trace_VPlusOfTransfer_pos` から、補助の一般形 `VPlus` について述べた `constant_c_value_even_sector` が `trace_VPlus_pos` から渡す。
 
-人手の準備の `t`・`r` を取り出し、Step 1〜3 の 5 つの等式を作って Step 4・Step 5 の `constant_c_steps_four_five` に渡す。
-人手の最後の第一の鎖の 3・4 行（`a` の定義、`s_2 = sinh 2K_2`）と第二の鎖（`V^{(+)} = cV̌'` への代入）は、Lean では主張の型の `s2` と、
-使う側（`TheoremEigenvaluesVPlus.lean` の `VPlus_mul_Qproj` の 1 段目など）の書き換えが受け持つ。 -/
-theorem constant_c_value_even_sector (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
-    {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) :
+人手の準備の `t` を取り出し、Step 1〜3 の 5 つの等式を作って Step 4・Step 5 の `constant_c_steps_four_five` に渡す。 -/
+theorem constant_c_value_even_sector_of_trace_pos (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
+    {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ} (hs2 : 0 < s2)
+    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g)
+    (hr : ∃ r : ℝ, 0 < r ∧ (VPlus M s2 K1 K2star).trace = (r : ℂ)) :
     c = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) := by
   -- 準備: 人手の `c ∈ ℂ^×` の `c ≠ 0`。Lean は `V^{(+)} = cV̌'` と `V_plus_is_invertible` から出す（`c_ne_zero_of_VPlus_eq_smul`）
   have hcne : c ≠ 0 := c_ne_zero_of_VPlus_eq_smul F g hs2 hVeq
   -- 準備: `a ∈ ℝ_{>0}`（`def_second_transfer_matrix_prefactor`）、`t`（`trace_of_check_Vprime`）、`r`（`trace_V_plus_is_positive`）
   have hapos : 0 < (2 * s2) ^ ((M : ℝ) / 2) := Real.rpow_pos_of_pos (by linarith) _
   obtain ⟨t, htpos, ht⟩ := F.trace_Vprime_pos g
-  obtain ⟨r, hrpos, hr⟩ := trace_VPlus_pos hK1 hK2 hs2
+  obtain ⟨r, hrpos, hr⟩ := hr
   exact constant_c_steps_four_five hcne
     (trace_VPlus_eq_tauPlus K1 s2 K2star)                             -- Step 1 の第一の鎖
     (trace_VPlusInv_eq_tauPlusPrime K1 s2 K2star)                     -- Step 1 の第二の鎖
@@ -434,6 +436,19 @@ theorem constant_c_value_even_sector (F : CheckFermiSetup M) (g : CheckIdx M →
     (trace_VPlus_eq_c_mul F g hVeq ht)                                -- Step 3 の第一のトレースの鎖
     (trace_VPlusInv_eq_cinv_mul F g hs2 hcne hVeq ht)                 -- Step 3 の第二のトレースの鎖
     hr hapos hrpos htpos
+
+/-- **人手 `constant_c_value_even_sector`**（補助の一般形 `VPlus` について）: `V^{(+)} = cV̌'`（`c ∈ ℂ^×`）の `c` は `((2s_2)^{M/2})_ℂ`。
+
+準備の `r` を `trace_VPlus_pos` から取り、`constant_c_value_even_sector_of_trace_pos` に渡す。
+人手の最後の第一の鎖の 3・4 行（`a` の定義、`s_2 = sinh 2K_2`）と第二の鎖（`V^{(+)} = cV̌'` への代入）は、Lean では主張の型の `s2` と、
+使う側（`TheoremEigenvaluesVPlus.lean` の `VPlus_mul_Qproj` の 1 段目など）の書き換えが受け持つ。 -/
+theorem constant_c_value_even_sector (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
+    {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
+    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
+    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) :
+    c = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) :=
+  constant_c_value_even_sector_of_trace_pos F g hs2 hVeq
+    (trace_VPlus_pos hK1 hK2 hs2)                                     -- 準備の `r`（`trace_V_plus_is_positive`）
 
 end ConstantCEven
 

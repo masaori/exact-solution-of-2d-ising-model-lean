@@ -3289,6 +3289,9 @@ targets=(
   Ising2D.CheckFermiSetup.trace_Vprime_pos
   Ising2D.VPlus_eq_smul
   Ising2D.VPlus_posDef
+  Ising2D.VPlusOfTransfer_eq_smul
+  Ising2D.posDef_smul_expHalfS1plus_expS2_expHalfS1plus
+  Ising2D.VPlusOfTransfer_posDef
   Ising2D.matExp_mul_matExp_neg_eq_one
   Ising2D.expHalfS1plus_mul_expNegHalfS1plus
   Ising2D.expNegHalfS1plus_mul_expHalfS1plus
@@ -3299,6 +3302,7 @@ targets=(
   Ising2D.real_rpow_two_s2_ne_zero
   Ising2D.VPlus_isUnit_and_inv_eq
   Ising2D.trace_VPlus_pos
+  Ising2D.trace_VPlusOfTransfer_pos
   Ising2D.half_smul_add_half_smul
   Ising2D.matExp_half_mul_matExp_half
   Ising2D.matExp_neg_half_mul_matExp_neg_half
@@ -3313,6 +3317,7 @@ targets=(
   Ising2D.constant_c_steps_four_five
   Ising2D.constant_c_steps_four_five_of_necSuf
   Ising2D.c_ne_zero_of_VPlus_eq_smul
+  Ising2D.constant_c_value_even_sector_of_trace_pos
   Ising2D.constant_c_value_even_sector
   Ising2D.constant_c_value_even_sector_checkFermiSetupOf
   Ising2D.VPlus_mul_Qproj_checkFermiSetupOf

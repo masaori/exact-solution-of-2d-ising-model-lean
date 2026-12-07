@@ -19,8 +19,12 @@
 `S_1^{(+)} := i(K_1)_ℂH_1^{(+)}` は `(Complex.I * K1) • H1plus M`、`S_2 := i(K_2^*)_ℂH_2` は `(Complex.I * K2star) • H2 M`、
 `\tfrac12 S_1^{(+)} = (\tfrac12)_ℂ S_1^{(+)}` は `(1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)` と書く（Lean の `K1`・`K2star` は
 はじめから `ℂ` の元で、包含 `(·)_ℂ` は書かない。`(1 / 2 : ℂ)` が人手の `(\tfrac12)_ℂ` に当たる）。
-`V^{(+)}` は `V_2` を `V2H2Form` で書いた `Ising2D.VPlus`（`EigenvalueProblem/ReductionToATheta/DefinitionVPlus.lean`。
-人手の `V_2` の値では `VPlusOfTransfer_eq_VPlus`）である。
+人手の `V^{(+)}`（`def_V_plus`。`V_2` は `def_transfer_matrix` の `V_2`）は `Ising2D.VPlusOfTransfer` で、主張は
+`VPlusOfTransfer_eq_smul`（Step 1。`V_2` の鎖が `V2_exponential_representation` を引く）・`VPlusOfTransfer_posDef`・`trace_VPlusOfTransfer_pos` である。
+`V_2` を `V2H2Form`（`s2`, `K2star` は独立な引数）で書いた補助の一般形 `Ising2D.VPlus`（`EigenvalueProblem/ReductionToATheta/DefinitionVPlus.lean`。
+人手の `V_2` の値では `VPlusOfTransfer_eq_VPlus`）についての同じ主張が `VPlus_eq_smul`・`VPlus_posDef`・`trace_VPlus_pos` で、
+一般の `s2`, `K2star` で述べた章の定理（`V_plus_is_invertible`・`constant_c_value_even_sector` の Step 1 など）が使う。
+Step 2〜3 は両者に共通の `posDef_smul_expHalfS1plus_expS2_expHalfS1plus` である。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimPositiveDefinite
@@ -101,10 +105,62 @@ theorem VPlus_eq_smul (s2 : ℝ) (K1 K2star : ℂ) :
         -- `scalar_multiple_factors_out_of_left_factor`（`(c(BA))B = c((BA)B)`）
         rw [smul_mul_matrix_tensorPow]
 
-/-- **原文 `V_plus_is_positive_definite` Step 2〜3**: `V^{(+)}` は正定値。 -/
-theorem VPlus_posDef {K1 K2star : ℂ} {s2 : ℝ}
-    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2) :
-    IsPositiveDefiniteTensorPow (VPlus M s2 K1 K2star) := by
+/-- 人手 `V_2` の鎖と最後の鎖（`V_plus_is_positive_definite` の Step 1）を、人手 `def_V_plus` の `V^{(+)}`（`VPlusOfTransfer`、
+`V_2` は `def_transfer_matrix` の `V_2`、`K_2 > 0`）について書いたもの:
+`V^{(+)} = ((2s_2)^{M/2})_ℂ exp(½S_1^{(+)}) exp(S_2) exp(½S_1^{(+)})`（`s_2 = sinh 2K_2`、`S_2 = i(K_2^*)_ℂH_2`）。
+`calc` の 1 段目が人手の最後の鎖の 1 行目（`def_V_plus`）、2〜4 段目が `(V_1^{(+)})^{1/2}` の鎖（`VPlus_eq_smul` の 2〜4 段目と同じ）、
+5 段目が `V_2` の鎖（1 行目の `V2_exponential_representation` と、2〜4 行目の包含と `S_2` の置き方。Lean の `V2H2Form` の展開が受け持つ）、
+6・7 段目が最後の鎖の 3・4 行目である。 -/
+theorem VPlusOfTransfer_eq_smul {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
+    VPlusOfTransfer M K1 K2
+      = ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ))
+        • (matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))
+            * matExp ((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M)
+            * matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))) := by
+  calc VPlusOfTransfer M K1 K2
+      = V1plusHalf M K1 * V2 M K2 * V1plusHalf M K1 := by
+        -- `def_V_plus`
+        rw [VPlusOfTransfer]
+    _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * V2 M K2
+          * matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) := by
+        -- `(V_1^{(+)})^{1/2}` の鎖の 1 行目（`def_V1_plus_square_root`）
+        rw [V1plusHalf]
+    _ = matExp (((1 / 2 : ℂ) * (Complex.I * K1)) • H1plus M) * V2 M K2
+          * matExp (((1 / 2 : ℂ) * (Complex.I * K1)) • H1plus M) := by
+        -- `(V_1^{(+)})^{1/2}` の鎖の 6 行目（ℂ の積の結合律 `((1/2)_ℂ i)K_1 = (1/2)_ℂ(iK_1)`）
+        rw [complex_numbers_form_a_field_mul_assoc (1 / 2 : ℂ) Complex.I K1]
+    _ = matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) * V2 M K2
+          * matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) := by
+        -- `(V_1^{(+)})^{1/2}` の鎖の 7 行目 `scalar_multiple_is_associative`（右辺から左辺へ）
+        rw [← scalar_multiple_is_associative_tensorPow]
+    _ = matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))
+          * (((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ))
+              • matExp ((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M))
+          * matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) := by
+        -- `V_2` の鎖の 1 行目 `V2_exponential_representation`。2〜4 行目（係数と `K_2^*` の包含、`S_2 = i(K_2^*)_ℂH_2`）は
+        -- `V2H2Form` の展開
+        rw [V2_exponential_representation hK2, V2H2Form]
+    _ = (((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ))
+          • (matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))
+              * matExp ((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M)))
+          * matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) := by
+        -- `scalar_multiple_factors_out_of_right_factor`（`B(cA) = c(BA)`）
+        rw [mul_smul_matrix_tensorPow]
+    _ = ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ))
+          • (matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))
+              * matExp ((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M)
+              * matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))) := by
+        -- `scalar_multiple_factors_out_of_left_factor`（`(c(BA))B = c((BA)B)`）
+        rw [smul_mul_matrix_tensorPow]
+
+/-- 人手 `V_plus_is_positive_definite` の Step 2〜3 を、Step 1 の表示の右辺 `a_ℂ((BA)B)`（`B := exp(½S_1^{(+)})`、`A := exp(S_2)`、
+`a ∈ ℝ_{>0}`）について述べたもの。`VPlusOfTransfer_posDef` と `VPlus_posDef` が、それぞれの Step 1 の表示を書き換えてから当てる。 -/
+theorem posDef_smul_expHalfS1plus_expS2_expHalfS1plus {K1 K2star : ℂ} {a : ℝ}
+    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (ha : 0 < a) :
+    IsPositiveDefiniteTensorPow ((a : ℂ)
+      • (matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))
+          * matExp ((Complex.I * K2star) • H2 M)
+          * matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)))) := by
   set B := matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) with hB
   set A := matExp ((Complex.I * K2star) • H2 M) with hA
   -- Step 2: `S_1^{(+)}` は実対称（`iH_is_real_symmetric`。Lean の `K1 : ℂ` を `star K1 = K1` から `((K_1).re)_ℂ` と読む）、
@@ -146,11 +202,30 @@ theorem VPlus_posDef {K1 K2star : ℂ} {s2 : ℝ}
     rw [mat_mult_associative_tensorPow]                                                         -- `mat_mult_associative`
     exact congruence_preserves_positive_definite_tensorPow hApos hBinv            -- `congruence_preserves_positive_definite`
   rw [(matrix_conf_isHermitian_iff B).1 hBherm] at hBAB
-  -- Step 3: `(2s_2)^{M/2} > 0` 倍も正定値（`positive_real_multiple_preserves_positive_definite`）
-  rw [VPlus_eq_smul]
+  -- Step 3: `a > 0` 倍も正定値（`positive_real_multiple_preserves_positive_definite`）
   refine positive_real_multiple_preserves_positive_definite_tensorPow hBAB ?_
+  exact ha
+
+/-- **原文 `V_plus_is_positive_definite`**: 人手 `def_V_plus` の `V^{(+)}`（`V_2` は `def_transfer_matrix` の `V_2`、`K_1 ∈ ℝ`、`K_2 > 0`）は正定値。
+Step 1 は `VPlusOfTransfer_eq_smul`、Step 2〜3 は `posDef_smul_expHalfS1plus_expS2_expHalfS1plus`。Step 3 の
+`(2s_2)^{M/2} = (2 sinh 2K_2)^{M/2} ∈ ℝ_{>0}`（`def_second_transfer_matrix_prefactor`）は `V2_prefactor_pos`。 -/
+theorem VPlusOfTransfer_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
+    IsPositiveDefiniteTensorPow (VPlusOfTransfer M (K1 : ℂ) K2) := by
+  -- Step 1（`V_plus_is_positive_definite` の表示）
+  rw [VPlusOfTransfer_eq_smul hK2]
+  -- Step 2〜3。`K_1`・`K_2^*` は ℝ の元の包含なので共役で変わらない（`complex_conjugate_of_real_inclusion`）
+  exact posDef_smul_expHalfS1plus_expS2_expHalfS1plus
+    (by rw [Complex.star_def, Complex.conj_ofReal]) (by rw [Complex.star_def, Complex.conj_ofReal])
+    (V2_prefactor_pos hK2 M)
+
+/-- `V_2` を `V2H2Form`（`s2`, `K2star` は独立な引数）で書いた補助の一般形 `VPlus` が正定値であること
+（`V_plus_is_positive_definite` の Step 1 を `VPlus_eq_smul` で、Step 2〜3 を同じ補題で）。 -/
+theorem VPlus_posDef {K1 K2star : ℂ} {s2 : ℝ}
+    (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2) :
+    IsPositiveDefiniteTensorPow (VPlus M s2 K1 K2star) := by
+  rw [VPlus_eq_smul]
   have : (0 : ℝ) < 2 * s2 := by linarith
-  exact Real.rpow_pos_of_pos this _
+  exact posDef_smul_expHalfS1plus_expS2_expHalfS1plus hK1 hK2 (Real.rpow_pos_of_pos this _)
 
 /-- **原文の `R^{(+)}`**（`V_plus_is_invertible` の主張で定める）:
 `R^{(+)} := ((2s_2)^{-M/2})_ℂ exp(-½S_1^{(+)}) exp(-S_2) exp(-½S_1^{(+)})`。
@@ -334,11 +409,20 @@ theorem VPlus_isUnit_and_inv_eq {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2) :
   ⟨⟨VPlus M s2 K1 K2star, VPlusInv M K1 s2 K2star, VPlus_mul_VPlusInv hs2, VPlusInv_mul_VPlus hs2⟩,
     rfl, rfl⟩
 
-/-- **原文 `trace_V_plus_is_positive`**: `tr(V^{(+)}) ∈ ℝ_{>0}`（`tr(V^{(+)}) = r_ℂ` を満たす `r ∈ ℝ_{>0}` がある）。
+/-- **原文 `trace_V_plus_is_positive`**: 人手 `def_V_plus` の `V^{(+)}`（`V_2` は `def_transfer_matrix` の `V_2`、`K_1 ∈ ℝ`、`K_2 > 0`）について
+`tr(V^{(+)}) ∈ ℝ_{>0}`（`tr(V^{(+)}) = r_ℂ` を満たす `r ∈ ℝ_{>0}` がある）。
 
 人手の 2 行と 1 対 1: `V^{(+)}` は正定値（`V_plus_is_positive_definite`）、
 `trace_of_positive_definite_is_positive` を `A = V^{(+)}` へ（添字が `Conf M` なので `Mat(2^M, ℂ)` の場合の具体版
 `trace_of_positive_definite_is_positive_tensorPow` を引く。人手の `n = 2^{M_col} ≥ 1` は、Lean では `Conf M` が空でないことで受け取り、`Conf 0` も空でないので `M_col ≥ 1` は使わない）。 -/
+theorem trace_VPlusOfTransfer_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
+    ∃ r : ℝ, 0 < r ∧ (VPlusOfTransfer M (K1 : ℂ) K2).trace = (r : ℂ) :=
+  have hpos : IsPositiveDefiniteTensorPow (VPlusOfTransfer M (K1 : ℂ) K2) :=
+    VPlusOfTransfer_posDef K1 hK2                                          -- `V_plus_is_positive_definite`
+  trace_of_positive_definite_is_positive_tensorPow _ hpos                  -- `trace_of_positive_definite_is_positive`（`A = V^{(+)}`）
+
+/-- 補助の一般形 `VPlus`（`s2`, `K2star` は独立な引数）について `tr(V^{(+)}) ∈ ℝ_{>0}`（`trace_V_plus_is_positive` の 2 行を
+`VPlus_posDef` で）。 -/
 theorem trace_VPlus_pos {K1 K2star : ℂ} {s2 : ℝ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2) :
     ∃ r : ℝ, 0 < r ∧ (VPlus M s2 K1 K2star).trace = (r : ℂ) :=
