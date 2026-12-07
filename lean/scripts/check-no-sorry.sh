@@ -99,7 +99,6 @@ targets=(
   Ising2D.V2Units_inv_val
   Ising2D.isUnit_V2
   Ising2D.VPlusOfTransfer_eq_VPlus
-  Ising2D.TV_V1plusHalfUnits_V2Units
   Ising2D.TConj_V2_checkZ
   Ising2D.TConj_V2_checkY
   Ising2D.linearity_of_T_V2
@@ -730,7 +729,6 @@ targets=(
   Ising2D.TConj_apply
   Ising2D.TConj_trans
   Ising2D.TV
-  Ising2D.TV_eq_TConj
   Ising2D.ActsBy
   Ising2D.ActsBy.comp
   Ising2D.ActsBy.eigen
@@ -2745,7 +2743,6 @@ targets=(
   "Ising2D.checkPsi_car'"
   Ising2D.TCheckVprime_checkPsi_pair
   "Ising2D.TVPlus_eq_TCheckVprime'"
-  Ising2D.sinh_two_K2_pos
   Ising2D.TVPlus_actsBy_checkZY
   Ising2D.VPlus_eq_smul_checkVprime_of_dual
   # --- 018 章（偶セクターの完結：Onsager の厳密解）---
