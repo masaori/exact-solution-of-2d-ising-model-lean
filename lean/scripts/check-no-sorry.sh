@@ -919,7 +919,6 @@ targets=(
   Ising2D.NecSuf.openW_snoc
   Ising2D.NecSuf.pow_succ_apply_eq_sum
   Ising2D.NecSuf.trace_pow_succ
-  Ising2D.rowsToLattice_apply
   Ising2D.V1_mul_V2_apply
   Ising2D.sum_index_eq_sum_ordIndex
   Ising2D.partition_function_via_transfer_matrix

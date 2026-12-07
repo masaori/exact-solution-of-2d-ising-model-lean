@@ -101,9 +101,6 @@ theorem V1_mul_V2_apply (K1 K2 : ℝ) (μ μ' : SpinConf M) :
 def rowsToLattice (Nrow M : ℕ) : (Fin Nrow → SpinConf M) ≃ (Fin Nrow × Fin M → SpinVal) :=
   (Equiv.curry (Fin Nrow) (Fin M) SpinVal).symm
 
-theorem rowsToLattice_apply {Nrow : ℕ} (w : Fin Nrow → SpinConf M) (p : Fin Nrow × Fin M) :
-    rowsToLattice Nrow M w p = w p.1 p.2 := rfl
-
 /-- **人手 `partition_function_via_transfer_matrix`: `(Z(K_1,K_2))_ℂ = tr((V_1V_2)^{N_row})`。**
 人手の `r_ℂ`（`inclusion_rr_to_cc`）は Lean の `((· : ℝ) : ℂ)`。人手の分配関数との一致の鎖の 3 行目
 （包含を和の外へ出す `real_inclusion_preserves_finite_sum`）は、`real_inclusion_of_finite_sum_fintype`（添字の格子の配位の集合は空でない）。 -/
@@ -225,8 +222,8 @@ theorem partition_function_via_transfer_matrix {K1 K2 : ℝ} (_hK1 : 0 < K1) (_h
     _ = ∑ s : Fin (n + 1) × Fin M → SpinVal, ((Real.exp (∑ p : Fin (n + 1) × Fin M,
           (K1 * (s p : ℝ) * (s (p.1, nextSite p.2) : ℝ)
             + K2 * (s p : ℝ) * (s (nextSite p.1, p.2) : ℝ))) : ℝ) : ℂ) :=
-        -- `Φ` が全単射であることによる添字の付け替えと (P)（両方向の周期規約はともに `nextSite` で、`rowsToLattice_apply` で定義どおり）
-        Fintype.sum_equiv (rowsToLattice (n + 1) M) _ _ fun w => by simp only [rowsToLattice_apply]
+        -- `Φ` が全単射であることによる添字の付け替えと (P)（両方向の周期規約はともに `nextSite` で、`Φ` の定義 `s(i,j) := μ^{(i)}(j)` どおり）
+        Fintype.sum_equiv (rowsToLattice (n + 1) M) _ _ fun _ => rfl
     _ = ((partitionFunction (n + 1) M K1 K2 : ℝ) : ℂ) := by
         rw [real_inclusion_of_finite_sum_fintype]                       -- `real_inclusion_preserves_finite_sum`
         rfl                                                             -- `def_partition_function_2d_ising`
