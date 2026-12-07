@@ -858,6 +858,7 @@ targets=(
   Ising2D.elementary_sine_bounds_cube
   Ising2D.elementary_sine_bounds_linear
   Ising2D.integral_inv_sqrt_pi
+  Ising2D.log_one_plus_at_most_argument
   Ising2D.arsinh_log_bounds
   Ising2D.integral_inv_sqrt_pi_bounds
   Ising2D.integral_inv_pow_three_half_pi
@@ -2510,6 +2511,12 @@ targets=(
   Ising2D.NecSuf.sq_pos_of_pos_implication_chain
   Ising2D.gamma1_gt_1_prep_absGamma2_sq_pos
   Ising2D.gamma1_gt_1_prep_absGamma2_sq_pos_of_necSuf
+  Ising2D.arccosh_properties
+  Ising2D.arccosh_log_one_eq_zero
+  Ising2D.arccosh_properties_1
+  Ising2D.arccosh_properties_2
+  Ising2D.arccosh_properties_3
+  Ising2D.arccosh_properties_4
   Ising2D.gammaTilde_pos
   Ising2D.sinh_gammaTilde
   Ising2D.lambdaPlusR_eq_exp
@@ -3057,6 +3064,12 @@ targets=(
   Ising2D.cosh_at_least_one
   "Ising2D.NecSuf.one_add_two_mul_sq_ge_one'"
   Ising2D.cosh_at_least_one_of_necSuf
+  Ising2D.real_sinh_zero
+  Ising2D.sinh_of_arcsinh_real
+  Ising2D.cosh_monotone_on_nonnegative
+  Ising2D.cosh_continuous_by_derivative_formulas
+  Ising2D.sinh_at_least_argument
+  Ising2D.sinh_at_most_argument_times_cosh
   Ising2D.cosh_sub_sinh_eq_exp_neg
   Ising2D.cosh_add_sinh_eq_exp
   Ising2D.cosh_sub_sinh_pos

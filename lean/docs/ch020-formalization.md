@@ -50,11 +50,15 @@
 | `Ising2D.sinh_eq_mul_one_half` / `sinh_strictly_increasing_of_necSuf` | 同じ主張を `NecSuf.oddPart_strictly_increasing'` の特殊化として得る（`ClaimSinhStrictlyIncreasingFromNecSuf.lean`） | `sinh_strictly_increasing` |
 | `Ising2D.sinh_injective_real` | `sinh` は単射（人手の対偶の 3 行と 1 対 1） | `sinh_is_injective` |
 | `Ising2D.arsinh_eq_log_form` | 原文の `arcsinh y = log(y+√(y²+1))` が mathlib の `Real.arsinh` と一致 | (4) |
-| `Ising2D.sinh_eq_iff_eq_arsinh` | `arsinh` の逆関数性 | (4) |
+| `Ising2D.real_sinh_zero` | **`sinh 0 = 0`**（人手の 4 行の鎖と 1 対 1 の `calc`。`ClaimSinhZero.lean`） | `sinh_zero` |
+| `Ising2D.sinh_of_arcsinh_real` | **`sinh(arcsinh(y)) = y`**（人手の `exp(u)`・`exp(−u)`・`sinh(arcsinh(y))` の三つの鎖と 1 対 1。`ClaimSinhOfArcsinh.lean`） | `sinh_of_arcsinh` |
+| `Ising2D.sinh_eq_iff_eq_arsinh` | **`sinh u = y ⟺ u = arcsinh(y)`**（人手の両方向の含意と 1 対 1。`ClaimSinhEquationSolvedByArcsinh.lean`） | `sinh_equation_solved_by_arcsinh` |
 | `Ising2D.sqrt_of_square_plus_one_is_positive` / `arcsinh_argument_times_conjugate_is_one` / `arcsinh_argument_is_positive` | **`√(y²+1) > 0`**・**`(y+√(y²+1))(√(y²+1)−y) = 1`**・**`y+√(y²+1) > 0`**（本文の鎖と 1 対 1） | `sqrt_of_square_plus_one_is_positive`・`arcsinh_argument_times_conjugate_is_one`・`arcsinh_argument_is_positive` |
 | `Ising2D.hasDerivAt_arsinh_form` | **`arcsinh'(y) = 1/√(y²+1)`**（本文の `r'`・`s'`・`arcsinh'` の三つの鎖と 1 対 1。mathlib の `Real.hasDerivAt_arsinh` は使わない） | (4)・`arcsinh_derivative` |
-| `Ising2D.self_le_sinh_of_nonneg` | **`t ≤ sinh t`**（`t ≥ 0`） | (5) 前半 |
-| `Ising2D.sinh_le_mul_cosh_of_nonneg` | **`sinh t ≤ t cosh t`**（`t ≥ 0`。`t = 0` の場合と、`t > 0` の 7 行の鎖と 1 対 1） | `sinh_at_most_argument_times_cosh` |
+| `Ising2D.self_le_sinh_of_nonneg` / `sinh_le_mul_cosh_of_nonneg` | `t ≤ sinh t`・`sinh t ≤ t cosh t`（`t ≥ 0`）。`kappa_of_K_basic` の数値の評価 `cosh_02_bounds`・`sinh_02_bounds` だけが使う（本文の主張の具体版は下の `ClaimSinhAtLeastArgument.lean`・`ClaimSinhAtMostArgumentTimesCosh.lean`） | なし |
+| `Ising2D.cosh_monotone_on_nonnegative` | **`0 ≤ u ≤ t ⟹ cosh u ≤ cosh t`**（人手の準備・含意の 3 行・差の 4 行・最後の含意と 1 対 1。`ClaimCoshMonotoneOnNonnegative.lean`。mathlib の `Real.cosh_le_cosh` は使わない） | `cosh_monotone_on_nonnegative` |
+| `Ising2D.sinh_at_least_argument` / `cosh_continuous_by_derivative_formulas` | **`t ≤ sinh t`**（`t ≥ 0`。人手の `t = 0` の場合・準備の「`cosh` は連続」・6 行の鎖と 1 対 1。`ClaimSinhAtLeastArgument.lean`。mathlib の `Real.self_le_sinh_iff`・`Real.continuous_cosh` は使わない） | `sinh_at_least_argument` |
+| `Ising2D.sinh_at_most_argument_times_cosh` | **`sinh t ≤ t cosh t`**（`t ≥ 0`。人手の `t = 0` の場合と 7 行の鎖と 1 対 1。`ClaimSinhAtMostArgumentTimesCosh.lean`） | `sinh_at_most_argument_times_cosh` |
 | `Ising2D.sinh_le_mul_cosh_of_nonneg_of_necSuf` | 同じ主張を `NecSuf.sinh_le_mul_cosh` の特殊化として得る（`ClaimCoshAdditionAndHalfAngleFromNecSuf.lean`） | `sinh_at_most_argument_times_cosh` |
 
 ### `MathematicalTools/RealSquareRootExponentialAndHyperbolicFunctions/ClaimCoshIsEven.lean`（ラベル `cosh_is_even`）
@@ -177,6 +181,7 @@
 | `Ising2D.integral_inv_sqrt_pi` | **`∫_0^π dθ/√(δ²+θ²/4) = 2 arcsinh(π/(2δ))`**（人手の準備・`F'` の鎖・`F(0)` の鎖・積分の鎖を証明の中の段で 1 対 1 に書き、必要十分版を使わない） | `closed_form_log_integral` |
 | `Ising2D.integral_inv_sqrt_pi_of_necSuf`（`ClaimClosedFormLogIntegralFromNecSuf.lean`） | `integral_inv_sqrt_pi` を `NecSuf.integral_inv_sqrt_quad` の `a = 1/2`, `b = π` への特殊化として導出した版 | `closed_form_log_integral` |
 | `Ising2D.arsinh_log_bounds` | **`log(2y) ≤ arcsinh y ≤ log(2y)+1/(4y²)`**（人手の準備・下からの評価・上からの評価の鎖を証明の中の段で 1 対 1 に書き、必要十分版を使わない） | `arcsinh_two_sided_log_bounds` |
+| `Ising2D.log_one_plus_at_most_argument` | **`log(1+x) ≤ x`**（`x ≥ 0`。人手の準備・`H'` の 3 行・符号の 3 行・積分の 5 行・最後の 3 行と 1 対 1。`ClaimLogOnePlusAtMostArgument.lean`。mathlib の `Real.log_le_sub_one_of_pos` は使わない） | `log_one_plus_at_most_argument` |
 | `Ising2D.arsinh_log_bounds_of_necSuf`（`ClaimClosedFormLogIntegralFromNecSuf.lean`） | `arsinh_log_bounds` を `NecSuf.log_two_mul_le_arsinh`・`NecSuf.arsinh_le_log_two_mul_add` の組として導出した版 | `arcsinh_two_sided_log_bounds` |
 | `Ising2D.integral_inv_sqrt_pi_bounds` | **`2log(π/δ) ≤ ∫ ≤ 2log(π/δ)+2δ²/π²`** | `log_integral_two_sided_bounds` |
 | `Ising2D.integral_inv_pow_three_half_pi` | **`∫_0^π dθ/(δ²+a²θ²/4)^{3/2} ≤ 2/(aδ²)`**（人手の準備・`w'`・`r'`・`G'` の鎖・背理法・`1/r(π)` の鎖・積分の鎖を証明の中の段で 1 対 1 に書き、必要十分版を使わない） | `three_halves_power_integral_bound` |

@@ -27,6 +27,8 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma1LowerBound
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhZero
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhEquationSolvedByArcsinh
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSecondDualCouplingRelation
 
 namespace Ising2D
@@ -86,13 +88,14 @@ theorem Sparam_nonneg (P : IsingParam) (θ : ℝ) : 0 ≤ Sparam P θ :=
 `γ(θ) = 2 arcsinh(√(sinh²(κ/2) + A sin²(θ/2)))`。 -/
 theorem gammaFn_eq_two_arsinh (P : IsingParam) (θ : ℝ) :
     gammaFn P θ = 2 * Real.arsinh (Real.sqrt (Sparam P θ)) := by
+  -- 人手 Step 3: `γ(θ) = arccosh(γ_1(θ)) ≥ 0`（`def_gamma_theta`、`arccosh_properties` (1)、`γ_1(θ) ≥ 1`）
   have hnn : 0 ≤ gammaFn P θ := gammaFn_nonneg P θ
   have hhalf : 0 ≤ gammaFn P θ / 2 := by linarith
   -- 人手 Step 3: `γ(θ)/2 > 0` なら `cosh_sinh_basic_properties` (3) で `sinh(γ(θ)/2) > 0`、
-  -- `γ(θ)/2 = 0` なら `sinh_zero`（具体版の宣言が無いので mathlib の `Real.sinh_zero`）で `sinh(γ(θ)/2) = 0`。
+  -- `γ(θ)/2 = 0` なら `sinh_zero` で `sinh(γ(θ)/2) = 0`。
   have hsnn : 0 ≤ Real.sinh (gammaFn P θ / 2) := by
     rcases hhalf.eq_or_lt with h0 | hpos
-    · rw [← h0, Real.sinh_zero]
+    · rw [← h0, real_sinh_zero]
     · exact (real_sinh_pos_of_pos hpos).le
   have hsq := sinh_half_gammaFn_sq P θ
   -- `sqrt_nonnegative_existence_uniqueness` の一意性: `√S`（`S ≥ 0` は `Sparam_nonneg`）も `sinh(γ(θ)/2) ≥ 0` も、
@@ -100,8 +103,13 @@ theorem gammaFn_eq_two_arsinh (P : IsingParam) (θ : ℝ) :
   have hs := real_sqrt_nonneg_and_sq (Sparam P θ) (Sparam_nonneg P θ)
   have hval : Real.sinh (gammaFn P θ / 2) = Real.sqrt (Sparam P θ) :=
     (pow_left_inj₀ hsnn hs.1 two_ne_zero).mp (hsq.trans hs.2.symm)
-  have := (sinh_eq_iff_eq_arsinh (gammaFn P θ / 2) (Real.sqrt (Sparam P θ))).1 hval
-  linarith [this]
+  -- 人手 Step 3 の鎖: `γ(θ) = 2·(γ(θ)/2)`（ℝ の四則）`= 2 arcsinh(sinh(γ(θ)/2))`（`sinh_equation_solved_by_arcsinh` を
+  -- `u = γ(θ)/2`, `y = sinh(γ(θ)/2)` に適用）`= 2 arcsinh(√S)`（上の一意性の `sinh(γ(θ)/2) = √S`）
+  calc gammaFn P θ
+      = 2 * (gammaFn P θ / 2) := by ring
+    _ = 2 * Real.arsinh (Real.sinh (gammaFn P θ / 2)) := by
+          rw [← (sinh_eq_iff_eq_arsinh (gammaFn P θ / 2) (Real.sinh (gammaFn P θ / 2))).1 rfl]
+    _ = 2 * Real.arsinh (Real.sqrt (Sparam P θ)) := by rw [hval]
 
 /-- `κ` についての偶関数性（原文の「`κ` を `-κ` に置き換えても値が変わらない」）。
 `Sparam` が `sinh²(κ/2)` を通してしか `κ` に依存しないことの明示。

@@ -69,6 +69,7 @@ y \ge 1 \ \land\ \sqrt{y^2-1}^{(\mathbb{R}_{\ge 0})} \ge 0
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 1 },
     title: { text: "逆双曲線余弦は非負側の双曲線余弦の逆" },
     labels: ["arccosh_properties"],
+    lean: ["Ising2D.arccosh_properties", "Ising2D.arccosh_log_one_eq_zero", "Ising2D.arccosh_properties_1", "Ising2D.arccosh_properties_2", "Ising2D.arccosh_properties_3", "Ising2D.arccosh_properties_4"],
     statement: [
       paragraph([
         math(String.raw`y \in \mathbb{R}`),

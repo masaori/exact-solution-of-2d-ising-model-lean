@@ -586,6 +586,7 @@ export default defineBlocks([
     kind: "claim",
     title: { tex: String.raw`\sinh 0 = 0` },
     labels: ["sinh_zero"],
+    lean: ["Ising2D.real_sinh_zero"],
     statement: [
       paragraph([ref("def_cosh_sinh"), " の ", math(String.raw`\sinh`), " について"]),
       displayMath(String.raw`\sinh 0 = 0`),
@@ -1086,6 +1087,7 @@ p < 0\ \land\ q < 0
     kind: "claim",
     title: { tex: String.raw`\sinh(\mathrm{arcsinh}(y)) = y` },
     labels: ["sinh_of_arcsinh"],
+    lean: ["Ising2D.sinh_of_arcsinh_real"],
     statement: [
       paragraph([
         ref("def_arcsinh"),
@@ -1168,6 +1170,7 @@ p < 0\ \land\ q < 0
     kind: "claim",
     title: { tex: String.raw`\sinh u = y \iff u = \mathrm{arcsinh}(y)` },
     labels: ["sinh_equation_solved_by_arcsinh"],
+    lean: ["Ising2D.sinh_eq_iff_eq_arsinh"],
     statement: [
       paragraph([
         ref("def_arcsinh"),
@@ -1346,6 +1349,7 @@ s'(y)
     kind: "claim",
     title: { tex: String.raw`\cosh \text{ は } \mathbb{R}_{\geq 0} \text{ 上で単調増加}` },
     labels: ["cosh_monotone_on_nonnegative"],
+    lean: ["Ising2D.cosh_monotone_on_nonnegative"],
     statement: [
       paragraph([
         ref("def_cosh_sinh"),
@@ -1440,6 +1444,7 @@ a \geq 0\ \land\ b \geq 0
     kind: "claim",
     title: { tex: String.raw`t \leq \sinh t \quad (t \geq 0)` },
     labels: ["sinh_at_least_argument"],
+    lean: ["Ising2D.sinh_at_least_argument", "Ising2D.cosh_continuous_by_derivative_formulas"],
     statement: [
       paragraph([
         ref("def_cosh_sinh"),
@@ -1507,6 +1512,7 @@ t
     kind: "claim",
     title: { tex: String.raw`\sinh t \leq t\cosh t \quad (t \geq 0)` },
     labels: ["sinh_at_most_argument_times_cosh"],
+    lean: ["Ising2D.sinh_at_most_argument_times_cosh"],
     statement: [
       paragraph([
         ref("def_cosh_sinh"),
@@ -3035,6 +3041,7 @@ a^1
     kind: "claim",
     title: { tex: String.raw`\log(1+x) \leq x \quad (x \geq 0)` },
     labels: ["log_one_plus_at_most_argument"],
+    lean: ["Ising2D.log_one_plus_at_most_argument"],
     statement: [
       paragraph([
         ref("def_real_logarithm_positive"),

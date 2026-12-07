@@ -93,8 +93,10 @@ theorem sinh_02_bounds : (0.2 : ℝ) ≤ Real.sinh 0.2 ∧ Real.sinh 0.2 ≤ 0.2
 /-- 原文の臨界点 `K_c`（`sinh 2K_c = 1` で定まる）。 -/
 noncomputable def Kc : ℝ := Real.arsinh 1 / 2
 
-theorem sinh_two_Kc : Real.sinh (2 * Kc) = 1 := by
-  rw [Kc, show 2 * (Real.arsinh 1 / 2) = Real.arsinh 1 by ring, Real.sinh_arsinh]
+/-- 人手 `kappa_of_K_basic` の主張の「`sinh 2K_c = 1` で定める（`sinh_equation_solved_by_arcsinh` より `2K_c = arcsinh(1)`）」。
+`Kc` は `arcsinh(1)/2` と置いてあるので、`2K_c = arcsinh(1)` に `sinh_equation_solved_by_arcsinh` の `⟸` を当てる。 -/
+theorem sinh_two_Kc : Real.sinh (2 * Kc) = 1 :=
+  (sinh_eq_iff_eq_arsinh (2 * Kc) 1).2 (by rw [Kc]; ring)
 
 theorem cosh_two_Kc : Real.cosh (2 * Kc) = Real.sqrt 2 := by
   have hsq : Real.cosh (2 * Kc) ^ 2 = 2 := by
@@ -268,12 +270,12 @@ theorem sinh_two_Kc_sub_fifth_ge : (0.7313 : ℝ) ≤ Real.sinh (2 * Kc - 0.2) :
 
 /-- 人手 `kappa_of_K_basic` (4) の「同じ理由で `2K_c − 1/5 > 0`」。
 `2K_c − 1/5 ≤ 0` なら `sinh_strictly_increasing`（等号のときは等しい。`sinh_le_sinh_of_le`）と
-`sinh_zero`（Lean では mathlib の `Real.sinh_zero`）で `sinh(2K_c − 1/5) ≤ 0 < 0.7313` となり、
+`sinh_zero`（具体版 `real_sinh_zero`）で `sinh(2K_c − 1/5) ≤ 0 < 0.7313` となり、
 `sinh_two_Kc_sub_fifth_ge` に反する。 -/
 theorem two_Kc_sub_fifth_pos : (0 : ℝ) < 2 * Kc - 0.2 := by
   refine lt_of_not_ge fun hle => ?_
   have h1 : Real.sinh (2 * Kc - 0.2) ≤ Real.sinh 0 := sinh_le_sinh_of_le hle
-  rw [Real.sinh_zero] at h1
+  rw [real_sinh_zero] at h1                            -- `sinh_zero`
   linarith [sinh_two_Kc_sub_fifth_ge]
 
 /-- **人手証明 `kappa_of_K_basic` (4)**: `0.7313 ≤ sinh 2K ≤ 1.3091`。 -/

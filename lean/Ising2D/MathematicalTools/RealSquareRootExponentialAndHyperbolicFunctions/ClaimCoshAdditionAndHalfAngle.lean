@@ -12,8 +12,10 @@
 
 **具体版**（人手証明と同じ抽象度＝実数の `cosh, sinh, arsinh`）。
 必要十分版は `Ising2D/NecSuf/HyperbolicBounds.lean`
-（`Ising2D.NecSuf.sinh_le_mul_cosh` ほか）。(5) の後半 `sinh_le_mul_cosh_of_nonneg` は本文 `sinh_at_most_argument_times_cosh` の
-証明どおりに書き、必要十分版の特殊化として得ることは導出 `ClaimCoshAdditionAndHalfAngleFromNecSuf.lean` が述べる。
+（`Ising2D.NecSuf.sinh_le_mul_cosh` ほか）。本文 `sinh_at_least_argument`・`sinh_at_most_argument_times_cosh` の具体版は
+`ClaimSinhAtLeastArgument.lean`・`ClaimSinhAtMostArgumentTimesCosh.lean` にあり、このファイルの `self_le_sinh_of_nonneg`・
+`sinh_le_mul_cosh_of_nonneg` は `kappa_of_K_basic` の数値の評価だけが使う同じ主張である。
+`sinh u = y ⟺ u = arcsinh(y)` の具体版は `ClaimSinhEquationSolvedByArcsinh.lean` にある。
 (1) の加法定理 4 本の必要十分版は `Ising2D/NecSuf/SymmetrizedAdditionFormulas.lean`、
 具体版をその特殊化として得る導出は `ClaimCoshAdditionAndHalfAngleFromNecSuf.lean`。
 倍角公式 `sinh_double_angle_formula`（具体版 `sinh_eq_two_sinh_half_mul_cosh_half`。人手の 4 行と 1 対 1 の `calc`）の必要十分版は
@@ -23,11 +25,10 @@
 
 原文 `arcsinh(y) := log(y + √(y²+1))` は mathlib の `Real.arsinh`（綴りは `arcsinh` ではない）と
 **定義が一致する**（`Real.arsinh x = log (x + √(1 + x^2))`）。
-逆関数性 `Real.sinh_arsinh` / `Real.arsinh_sinh`、微分 `Real.hasDerivAt_arsinh` が揃っているので自前定義は不要。
+定義は自前で置かない。逆関数性（mathlib の `Real.sinh_arsinh`）は使わず、本文 `sinh_of_arcsinh` の具体版
+（`ClaimSinhOfArcsinh.lean`）で引く。微分は mathlib の `Real.hasDerivAt_arsinh` を使わず、下の `hasDerivAt_arsinh_form` で引く。
 単調性は mathlib の `Real.sinh_lt_sinh` / `Real.sinh_le_sinh` を使わず、人手 `sinh_strictly_increasing` の具体版
 （`ClaimSinhStrictlyIncreasing.lean`）で引く。
-`t ≤ sinh t` も `Real.self_le_sinh_iff` にある。
-mathlib に**無かった**のは `sinh t ≤ t cosh t` だけで、これは本文の積分の鎖で証明した。
 -/
 import Mathlib.Analysis.SpecialFunctions.Arsinh
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -208,12 +209,6 @@ theorem arsinh_eq_log_form (y : ℝ) : Real.arsinh y = Real.log (y + Real.sqrt (
   rw [Real.arsinh]
   ring_nf
 
-/-- 人手証明 (4): `sinh u = y ⟺ u = arcsinh y`。 -/
-theorem sinh_eq_iff_eq_arsinh (u y : ℝ) : Real.sinh u = y ↔ u = Real.arsinh y := by
-  constructor
-  · intro h; rw [← h, Real.arsinh_sinh]
-  · intro h; rw [h, Real.sinh_arsinh]
-
 /-- **人手 `sqrt_of_square_plus_one_is_positive`**: `y ∈ ℝ` について `y²+1 ∈ ℝ_{≥0}` であり `√(y²+1) > 0`。
 前半は本文の 1 本目の鎖（`y²+1 ≥ 0+1 = 1 > 0`）、後半は本文の 2 本目の鎖（`s = 0 ⇒ s² = 0 ⇒ y²+1 = 0` が
 `y²+1 ≥ 1` に反する）と 1 対 1。`s ≥ 0`・`s² = y²+1` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq`。 -/
@@ -320,18 +315,17 @@ theorem hasDerivAt_arsinh_form (y : ℝ) :
   rw [e, ← hval]
   exact hl
 
-/-- 人手証明 (5) の前半: `t ≤ sinh t`（`t ≥ 0`）。 -/
+/-- `t ≤ sinh t`（`t ≥ 0`）。本文 `kappa_of_K_basic` が証明せずに持ち込む `sinh 0.1`・`sinh 0.2` の数値の評価
+（`ClaimKappaOfKBasic.lean` の `cosh_02_bounds`・`sinh_02_bounds`）だけが使う。本文の主張 `sinh_at_least_argument` の具体版は
+`ClaimSinhAtLeastArgument.lean` にあり、`kappa_of_K_basic` はそれを引かないので、ここでは使わない。 -/
 theorem self_le_sinh_of_nonneg {t : ℝ} (ht : 0 ≤ t) : t ≤ Real.sinh t :=
   Real.self_le_sinh_iff.2 ht
 
-/-- 人手証明 `sinh_at_most_argument_times_cosh`: `sinh t ≤ t cosh t`（`t ≥ 0`）。
-本文の証明どおり、`t = 0` と `t > 0` に分け、`t > 0` は本文の 7 行の鎖と 1 段ずつ対応させる。
-本文が引く `sinh_zero`・`sinh_derivative`・`cosh_monotone_on_nonnegative` には具体版の宣言が無いので、
-それぞれ mathlib の `Real.sinh_zero`・`Real.hasDerivAt_sinh`・`Real.cosh_le_cosh` で受ける（証明の中の段）。
-(R4) は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、(R3) の単調性は `intervalIntegral.integral_mono_on`、
-本文の「`cosh` は連続」は `Real.continuous_cosh` である。
-本文が引く `real_minus_zero_is_self`・`real_zero_times_is_zero` の段は、同じ等式の mathlib の `sub_zero`・`zero_mul` で受ける
-（本文のこのブロックに欄 `lean` が無いため。理由は状態台帳の 2026-11-25 の記録）。 -/
+/-- `sinh t ≤ t cosh t`（`t ≥ 0`）。本文 `kappa_of_K_basic` が証明せずに持ち込む `sinh 0.1`・`sinh 0.2` の数値の評価
+（`ClaimKappaOfKBasic.lean` の `cosh_02_bounds`・`sinh_02_bounds`）だけが使う。本文の主張 `sinh_at_most_argument_times_cosh` の
+具体版は `ClaimSinhAtMostArgumentTimesCosh.lean` にあり、`kappa_of_K_basic` は本文の `sinh_zero` 以外のその根拠を引かないので、
+ここでは `sinh_zero`・`sinh_derivative`・`cosh_monotone_on_nonnegative` を mathlib の `Real.sinh_zero`・`Real.hasDerivAt_sinh`・
+`Real.cosh_le_cosh` で受ける。 -/
 theorem sinh_le_mul_cosh_of_nonneg {t : ℝ} (ht : 0 ≤ t) : Real.sinh t ≤ t * Real.cosh t := by
   rcases ht.eq_or_lt with h0 | hpos
   · -- `t = 0`: `sinh_zero` より `sinh t = 0 = t cosh t`（`0 · cosh 0 = 0` は本文が書いていない段）

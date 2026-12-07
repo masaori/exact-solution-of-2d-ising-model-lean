@@ -30,6 +30,8 @@ Leibniz 則（`Ising2D/NecSuf/DiffUnderIntegral.lean`）を必要十分版とし
 -/
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhCoshDerivative
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhZero
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhOfArcsinh
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
@@ -63,9 +65,14 @@ noncomputable def d2gammaK (θ κ : ℝ) : ℝ :=
 theorem Sfun_nonneg (θ κ : ℝ) : 0 ≤ Sfun θ κ := by
   simp only [Sfun]; positivity
 
+/-- 人手 `gamma_derivatives_in_kappa` の (2) の準備の鎖 `κ ≠ 0 ⟹ … ⟹ sinh²(κ/2) > 0` と、続く `S ≥ sinh²(κ/2) > 0`。 -/
 theorem Sfun_pos_of_ne_zero {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) : 0 < Sfun θ κ := by
-  have h : Real.sinh (κ / 2) ≠ 0 := Real.sinh_ne_zero.2 (by simpa using hκ)
-  have : 0 < Real.sinh (κ / 2) ^ 2 := by positivity
+  have h1 : κ / 2 ≠ 0 := div_ne_zero hκ two_ne_zero      -- ℝ の四則
+  have h2 : Real.sinh (κ / 2) ≠ Real.sinh 0 :=
+    fun h => h1 (sinh_injective_real h)                  -- `sinh_is_injective` の対偶
+  have h : Real.sinh (κ / 2) ≠ 0 := by
+    rw [real_sinh_zero] at h2; exact h2                  -- `sinh_zero`
+  have : 0 < Real.sinh (κ / 2) ^ 2 := by positivity      -- 0 でない実数の 2 乗は正
   simp only [Sfun]
   nlinarith [sq_nonneg (Real.sin (θ / 2))]
 
@@ -78,12 +85,17 @@ theorem sqrt_Qfun_pos {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) : 0 < Real.sqrt (Qf
 
 /-! ## 原文 (1): `sinh(γ/2) = √S` などの明示式 -/
 
-/-- 人手証明 (1): `sinh(γ/2) = √S`。 -/
+/-- 人手証明 (1): `sinh(γ/2) = √S`。人手の 3 行の鎖（`r := √S`）と 1 対 1。 -/
 theorem sinh_half_gammaK (θ κ : ℝ) :
-    Real.sinh (gammaK θ κ / 2) = Real.sqrt (Sfun θ κ) := by
-  simp only [gammaK]
-  rw [show 2 * Real.arsinh (Real.sqrt (Sfun θ κ)) / 2
-      = Real.arsinh (Real.sqrt (Sfun θ κ)) by ring, Real.sinh_arsinh]
+    Real.sinh (gammaK θ κ / 2) = Real.sqrt (Sfun θ κ) :=
+  calc Real.sinh (gammaK θ κ / 2)
+      = Real.sinh (2 * Real.arsinh (Real.sqrt (Sfun θ κ)) / 2) := rfl
+                                                        -- `γ` と `r` の定義
+    _ = Real.sinh (Real.arsinh (Real.sqrt (Sfun θ κ))) := by
+          rw [show 2 * Real.arsinh (Real.sqrt (Sfun θ κ)) / 2
+            = Real.arsinh (Real.sqrt (Sfun θ κ)) by ring]
+                                                        -- ℝ の四則
+    _ = Real.sqrt (Sfun θ κ) := sinh_of_arcsinh_real _  -- `sinh_of_arcsinh`
 
 /-- 人手証明 (1): `cosh(γ/2) = √(1+S)`。 -/
 theorem cosh_half_gammaK (θ κ : ℝ) :

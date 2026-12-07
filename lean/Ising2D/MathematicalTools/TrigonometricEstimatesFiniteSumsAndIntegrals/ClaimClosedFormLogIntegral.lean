@@ -31,6 +31,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfPositiveRealIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimLogOnePlusAtMostArgument
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
@@ -227,7 +228,7 @@ theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
 
 人手の準備・下からの評価・上からの評価の鎖と 1 対 1 に書く。準備の `y + s > 0` は `arcsinh_argument_is_positive`、
 両側の評価の `2y ≤ y+s`・`y+s ≤ 2y + 1/(2y)` は `arcsinh_argument_two_sided_bounds` の具体版を引く。
-人手が引く `log_one_plus_at_most_argument` には具体版の宣言が無いので、mathlib の `Real.log_le_sub_one_of_pos` で受ける。 -/
+人手が引く `log_one_plus_at_most_argument` は具体版 `log_one_plus_at_most_argument` で引く。 -/
 theorem arsinh_log_bounds {y : ℝ} (hy : 0 < y) :
     Real.log (2 * y) ≤ Real.arsinh y ∧ Real.arsinh y ≤ Real.log (2 * y) + 1 / (4 * y ^ 2) := by
   -- 準備: `s := √(y²+1)`、`2y > 0`、`y + s > 0`、`1 + 1/(4y²) > 0`
@@ -265,7 +266,7 @@ theorem arsinh_log_bounds {y : ℝ} (hy : 0 < y) :
             (real_log_of_product h2y h4).2
                                         -- `real_log_of_product`
       _ ≤ Real.log (2 * y) + 1 / (4 * y ^ 2) := by
-            have := Real.log_le_sub_one_of_pos h4
+            have := (log_one_plus_at_most_argument (x := 1 / (4 * y ^ 2)) (by positivity)).2
             linarith                    -- `log_one_plus_at_most_argument` を `x = 1/(4y²) ≥ 0` に
 
 /-- **人手証明 `log_integral_two_sided_bounds`**:

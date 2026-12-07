@@ -17,8 +17,8 @@
 
 ## 人手証明との対応
 
-- (1): 人手 `kappa_of_K_basic` の `K_c` の定義（`sinh_two_Kc`）と、`cosh_addition_and_half_angle` (3)(4) の
-  `arcsinh(y) = log(y + √(y²+1))`（`arsinh_eq_log_form`）と `sinh` の単射性（`sinh_injective_real`）。
+- (1): 人手 `kappa_of_K_basic` の `K_c` の定義（`sinh_two_Kc`）と、`sinh_equation_solved_by_arcsinh`（`sinh_eq_iff_eq_arsinh`）と
+  `def_arcsinh` の `arcsinh(y) = log(y + √(y²+1))`（`arsinh_eq_log_form`）による同値の鎖。
   正であることは `Kc_pos`。
 - (2) の式変形 `f(K) = (1/2)log(2 sinh 2K) + G(κ(K))`: 人手 `isotropic_gamma_in_kappa` と `gamma_derivatives_in_kappa` の記法
   （`gammaFn_isoParam_eq_gammaK`）、`second_derivative_log_divergence` の `G` の定義（`Gfun_eq_integral_gammaK`）。`f` が 2 重極限の値であることは人手の主張に含まれない
@@ -44,15 +44,22 @@ namespace Ising2D
 theorem Kc_eq_half_log_and_unique :
     Kc = Real.log (1 + Real.sqrt 2) / 2 ∧ 0 < Kc ∧ Real.sinh (2 * Kc) = 1
       ∧ ∀ K : ℝ, 0 < K → Real.sinh (2 * K) = 1 → K = Kc := by
-  refine ⟨?_, Kc_pos, sinh_two_Kc, ?_⟩
-  · -- 人手 cosh_addition_and_half_angle (4): arcsinh(1) = log(1 + √(1² + 1))
-    rw [Kc, arsinh_eq_log_form]
-    norm_num
-  · intro K _ hK
-    -- sinh は単射（人手 cosh_addition_and_half_angle (3)）
-    have h : Real.sinh (2 * K) = Real.sinh (2 * Kc) := by rw [hK, sinh_two_Kc]
-    have := sinh_injective_real h
+  -- 人手 (1) の同値の鎖: `sinh u = 1 ⟺ u = arcsinh(1)`（`sinh_equation_solved_by_arcsinh`）
+  -- `⟺ u = log(1+√(1²+1))`（`def_arcsinh`）`⟺ u = log(1+√2)`（ℝ の四則）
+  have hiff : ∀ u : ℝ, Real.sinh u = 1 ↔ u = Real.log (1 + Real.sqrt 2) := fun u =>
+    calc Real.sinh u = 1
+        ↔ u = Real.arsinh 1 := sinh_eq_iff_eq_arsinh u 1
+      _ ↔ u = Real.log (1 + Real.sqrt (1 ^ 2 + 1)) := by rw [arsinh_eq_log_form]
+      _ ↔ u = Real.log (1 + Real.sqrt 2) := by norm_num
+  -- `K_c = (1/2)log(1+√2)`: `sinh 2K_c = 1`（`kappa_of_K_basic` の `K_c`）と直前の同値を `u = 2K_c` に
+  have hKc : Kc = Real.log (1 + Real.sqrt 2) / 2 := by
+    have h := (hiff (2 * Kc)).1 sinh_two_Kc
     linarith
+  refine ⟨hKc, Kc_pos, sinh_two_Kc, ?_⟩
+  -- `sinh 2K = 1 ⟺ 2K = log(1+√2)`（直前の同値を `u = 2K` に）`⟺ K = K_c`（`K_c = (1/2)log(1+√2)`）
+  intro K _ hK
+  have h := (hiff (2 * K)).1 hK
+  linarith
 
 /-- **人手 `critical_point_sinh_K_c_and_second_derivative_log_divergence`**:
 (1) `K_c = (1/2)log(1+√2)`、`K_c > 0`、`sinh 2K_c = 1`、`sinh 2K = 1` を満たす正の `K` は `K_c` だけ。

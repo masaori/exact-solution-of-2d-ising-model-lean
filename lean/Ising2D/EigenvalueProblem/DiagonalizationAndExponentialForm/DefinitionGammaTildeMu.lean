@@ -28,6 +28,7 @@
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimDetATilde
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimArccoshProperties
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 
@@ -44,8 +45,8 @@ noncomputable def gammaTilde (M : ℕ) (μ : ℤ) : ℝ := gammaFn P (thetaTilde
 `1 > 1` の矛盾から `t ≠ 0`、`t ≥ 0` と合わせて `t > 0` とする結論に 1 対 1 に対応する。
 人手は `μ ∈ 𝓜̌` で述べるが、ここは `g > 1` を `μ ∈ ℤ` 全体で与える `one_lt_gamma1R_thetaTilde` から取る。
 `μ ∈ 𝓜̌` で述べた版は `TheoremMaxEigenvalueSimple.lean` の `gammaFn_thetaTilde_pos`（同じ鎖）。
-`arccosh_properties` (1)・(2)・`def_cosh_sinh` は本文に具体版の宣言が無く、mathlib の
-`Real.arcosh_nonneg`・`Real.cosh_arcosh`・`Real.cosh_eq` で受け取る。`scalar_exp_zero` は具体版 `real_scalar_exp_zero` で引く。
+`arccosh_properties` (1)・(2) は具体版 `arccosh_properties_1`・`arccosh_properties_2` で引く。`def_cosh_sinh` は本文に具体版の宣言が無く、
+mathlib の `Real.cosh_eq` で受け取る。`scalar_exp_zero` は具体版 `real_scalar_exp_zero` で引く。
 必要十分版 `NecSuf.arcosh_pos_of_one_lt` は同じ手順で、その特殊化は
 `ClaimGammaThetaTildeMuPositiveFromNecSuf.lean` の `gammaTilde_pos_of_necSuf`。 -/
 theorem gammaTilde_pos {M : ℕ} (hM : M ≠ 0) (μ : ℤ) : 0 < gammaTilde P M μ := by
@@ -56,10 +57,10 @@ theorem gammaTilde_pos {M : ℕ} (hM : M ≠ 0) (μ : ℤ) : 0 < gammaTilde P M 
     -- とくに `g ≥ 1`
   have ht : gammaTilde P M μ = Real.arcosh (gamma1R P.const (thetaTilde M μ)) := rfl
     -- `def_gamma_theta`
-  have ht0 : 0 ≤ gammaTilde P M μ := by rw [ht]; exact Real.arcosh_nonneg hg1
+  have ht0 : 0 ≤ gammaTilde P M μ := by rw [ht]; exact arccosh_properties_1 hg1
     -- `arccosh_properties` (1)（`y = g`）
   have hcosh : Real.cosh (gammaTilde P M μ) = gamma1R P.const (thetaTilde M μ) := by
-    rw [ht]; exact Real.cosh_arcosh hg1
+    rw [ht]; exact arccosh_properties_2 hg1
     -- `arccosh_properties` (2)（`y = g`）
   -- `t = 0` と仮定すると `g = 1`
   have hne : gammaTilde P M μ ≠ 0 := by
@@ -100,8 +101,8 @@ theorem sinh_gammaTilde {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
   have ht : gammaTilde P M μ = Real.arcosh (gamma1R P.const (thetaTilde M μ)) := rfl
     -- `def_gamma_theta`
   have hcosh : Real.cosh (gammaTilde P M μ) = gamma1R P.const (thetaTilde M μ) := by
-    rw [ht]; exact Real.cosh_arcosh hg.le
-    -- `arccosh_properties` (2)（`y = g`。具体版の宣言が無いので mathlib の `Real.cosh_arcosh` で受ける）
+    rw [ht]; exact arccosh_properties_2 hg.le
+    -- `arccosh_properties` (2)（`y = g`）
   -- 準備 (b): `t > 0`
   have htpos : gammaTilde P M μ > 0 := gammaTilde_pos P hM μ
     -- `gamma_theta_tilde_mu_positive`
@@ -162,7 +163,7 @@ theorem lambdaPlusR_eq_exp {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
         -- 準備 (e)（`eigenvector_of_A_theta_tilde` の `λ_{+,μ} = g + r`）
     _ = Real.cosh (gammaTilde P M μ) + absGamma2 P.const (thetaTilde M μ) := by
         rw [show gammaTilde P M μ = Real.arcosh (gamma1R P.const (thetaTilde M μ)) from rfl,
-          Real.cosh_arcosh (one_lt_gamma1R_thetaTilde P hM μ).le]
+          arccosh_properties_2 (one_lt_gamma1R_thetaTilde P hM μ).le]
         -- 準備 (a) の `cosh t = g`（`def_gamma_theta`、`gamma1_gt_1_theta_tilde` の `g ≥ 1` で `arccosh_properties` (2)）
     _ = Real.cosh (gammaTilde P M μ) + Real.sinh (gammaTilde P M μ) := by
         rw [sinh_gammaTilde P hM μ]
@@ -180,7 +181,7 @@ theorem lambdaMinusR_eq_exp {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
         -- 準備 (e)（`eigenvector_of_A_theta_tilde` の `λ_{-,μ} = g − r`）
     _ = Real.cosh (gammaTilde P M μ) - absGamma2 P.const (thetaTilde M μ) := by
         rw [show gammaTilde P M μ = Real.arcosh (gamma1R P.const (thetaTilde M μ)) from rfl,
-          Real.cosh_arcosh (one_lt_gamma1R_thetaTilde P hM μ).le]
+          arccosh_properties_2 (one_lt_gamma1R_thetaTilde P hM μ).le]
         -- 準備 (a) の `cosh t = g`（`def_gamma_theta`、`gamma1_gt_1_theta_tilde` の `g ≥ 1` で `arccosh_properties` (2)）
     _ = Real.cosh (gammaTilde P M μ) - Real.sinh (gammaTilde P M μ) := by
         rw [sinh_gammaTilde P hM μ]

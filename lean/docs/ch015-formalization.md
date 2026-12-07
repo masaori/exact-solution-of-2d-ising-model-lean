@@ -76,6 +76,7 @@
 | `Ising2D.one_lt_gamma1R_sq_thetaTilde` | `γ_1(θ~_μ)^2 > 1`（人手の 3 行と 1 対 1） | `gamma1_gt_1_theta_tilde` の `g^2` の鎖 |
 | `Ising2D.gamma1R_thetaTilde_sq_le_one_of_le_one` | `0 < γ_1`・`γ_1 ≤ 1` なら `γ_1^2 ≤ 1`（人手の 4 行と 1 対 1） | 同 背理の鎖 |
 | **`Ising2D.one_lt_gamma1R_thetaTilde`** | **`γ_1(θ~_μ) > 1`（狭義）** | **`gamma1_gt_1_theta_tilde`** |
+| `Ising2D.arccosh_properties` / `arccosh_log_one_eq_zero` / `arccosh_properties_1` / `arccosh_properties_2` / `arccosh_properties_3` / `arccosh_properties_4`（`ClaimArccoshProperties.lean`） | `y ≥ 1` で `arccosh(y) ≥ 0`・`cosh(arccosh(y)) = y`・`t ≥ 0` かつ `cosh t = y` なら `t = arccosh(y)`・`arccosh(1) = 0`（準備の `log 1 = 0` と (1)〜(4) の鎖と 1 対 1。`gammaTilde_pos`・`gammaFn_thetaTilde_pos`・`sinh_gammaTilde`・`lambdaPlusR_eq_exp`・`lambdaMinusR_eq_exp` が (1)・(2) を引く） | `arccosh_properties` |
 | `Ising2D.gammaTilde`（`DefinitionGammaTildeMu.lean`） | `γ(θ~_μ) = arccosh(γ_1(θ~_μ))` | `def_gamma_theta` の `θ = θ~_μ` での値 |
 | **`Ising2D.gammaTilde_pos`** | **`γ(θ~_μ) > 0`（狭義）** | **`gamma_theta_tilde_mu_positive`** |
 | `Ising2D.gammaTilde_pos_of_necSuf` / `gammaFn_thetaTilde_pos_of_necSuf`（`ClaimGammaThetaTildeMuPositiveFromNecSuf.lean`） | `gammaTilde_pos`・`gammaFn_thetaTilde_pos` を必要十分版 `NecSuf.arcosh_pos_of_one_lt` の `g := γ_1(θ~_μ)` の特殊化として導出した版 | `gamma_theta_tilde_mu_positive` |
@@ -111,6 +112,7 @@
 | `nonzero_kernel_iff_det_zero_two_by_two`（`eigenvector_of_A_theta_tilde` Step 1 の同値の鎖の最後の段） | `exists_ne_zero_mulVec_eq_zero_iff_det_fin_two` | `NecSuf.exists_ne_zero_mulVec_eq_zero_iff_det` | `exists_ne_zero_mulVec_eq_zero_iff_det_fin_two_of_necSuf`（係数 `R := ℂ`） |
 | `det_A_theta_tilde` | `det_AMat_thetaTilde_eq_one` | `NecSuf.gamma_det_identity` | `det_AMat_thetaTilde_eq_one_of_necSuf`（同じ主張を必要十分版の系として再証明） |
 | `gamma1_gt_1_theta_tilde` | `gamma1_gt_1_prep_absGamma2_sq_pos`, `one_lt_gamma1R_sq_thetaTilde`, `gamma1R_thetaTilde_sq_le_one_of_le_one`, `one_lt_gamma1R_thetaTilde` | `NecSuf.sq_pos_of_pos_implication_chain`, `sq_le_one_of_le_one_chain`, `one_lt_of_sq_gt_one` | `gamma1_gt_1_prep_absGamma2_sq_pos_of_necSuf`, `gamma1R_thetaTilde_sq_le_one_of_le_one_of_necSuf`, `one_lt_gamma1R_thetaTilde_of_necSuf`（`ClaimDetATildeFromNecSuf.lean`。`R := ℝ` への特殊化） |
+| `arccosh_properties` | `arccosh_properties`, `arccosh_log_one_eq_zero`, `arccosh_properties_1`〜`arccosh_properties_4`（`ClaimArccoshProperties.lean`） | なし（まだ置いていない） | なし |
 | `gamma_theta_tilde_mu_positive` | `gammaTilde_pos`, `gammaFn_thetaTilde_pos`（`ClaimGammaThetaTildeMuPositive.lean`） | `NecSuf.arcosh_pos_of_one_lt` | `ClaimGammaThetaTildeMuPositiveFromNecSuf.lean` の `gammaTilde_pos_of_necSuf`, `gammaFn_thetaTilde_pos_of_necSuf`（必要十分版へ `g := γ_1(θ~_μ)` を代入。具体版は人手の背理の鎖と 1 対 1 で、必要十分版を使わない） |
 | `lambda_eq_exp_gamma_theta_tilde` | `sinh_gammaTilde`, `lambdaPlusR_eq_exp`, `lambdaMinusR_eq_exp` | `NecSuf.sinh_arcosh_of_sq`, `NecSuf.exp_arcosh_of_sq`, `NecSuf.exp_neg_arcosh_of_sq` | `ClaimLambdaEqExpGammaThetaTildeFromNecSuf.lean` の `sinh_gammaTilde_of_necSuf`, `lambdaPlusR_eq_exp_of_necSuf`, `lambdaMinusR_eq_exp_of_necSuf`（必要十分版へ `g := γ_1(θ~_μ)`、`r := |γ_2(θ~_μ)|` を代入。具体版は人手の Step 1・Step 2 の鎖と 1 対 1 で、必要十分版を使わない） |
 

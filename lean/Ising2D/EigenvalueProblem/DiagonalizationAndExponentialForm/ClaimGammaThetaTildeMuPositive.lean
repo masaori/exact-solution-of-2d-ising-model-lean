@@ -28,6 +28,7 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionCheckIndexSet
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAtLeastOne
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimArccoshProperties
 
 namespace Ising2D
 
@@ -71,8 +72,8 @@ theorem one_lt_gamma1R_thetaTilde_checkIndex (P : IsingParam) (hM : M ≠ 0) {μ
 人手の準備（`g := γ_1(θ~_μ)`、`t := γ(θ~_μ)`、`g > 1`、`t = arccosh g`、`t ≥ 0`、`cosh t = g`）と、
 背理の鎖 `g = cosh t = cosh 0 = (exp 0 + exp(−0))/2 = (exp 0 + exp 0)/2 = (1 + 1)/2 = 1` の 6 行と、
 `1 > 1` の矛盾から `t ≠ 0`、`t ≥ 0` と合わせて `t > 0` とする結論に 1 対 1 に対応する。
-`arccosh_properties` (1)・(2)・`def_cosh_sinh` は本文に具体版の宣言が無く、mathlib の
-`Real.arcosh_nonneg`・`Real.cosh_arcosh`・`Real.cosh_eq` で受け取る。`scalar_exp_zero` は具体版 `real_scalar_exp_zero` で引く。
+`arccosh_properties` (1)・(2) は具体版 `arccosh_properties_1`・`arccosh_properties_2` で引く。`def_cosh_sinh` は本文に具体版の宣言が無く、
+mathlib の `Real.cosh_eq` で受け取る。`scalar_exp_zero` は具体版 `real_scalar_exp_zero` で引く。
 必要十分版 `NecSuf.arcosh_pos_of_one_lt` は同じ手順で、その特殊化は
 `ClaimGammaThetaTildeMuPositiveFromNecSuf.lean` の `gammaFn_thetaTilde_pos_of_necSuf`。 -/
 theorem gammaFn_thetaTilde_pos (P : IsingParam) (hM : M ≠ 0) {μ : ℤ}
@@ -84,10 +85,10 @@ theorem gammaFn_thetaTilde_pos (P : IsingParam) (hM : M ≠ 0) {μ : ℤ}
     -- とくに `g ≥ 1`
   have ht : gammaFn P (thetaTilde M μ) = Real.arcosh (gamma1R P.const (thetaTilde M μ)) := rfl
     -- `def_gamma_theta`
-  have ht0 : 0 ≤ gammaFn P (thetaTilde M μ) := by rw [ht]; exact Real.arcosh_nonneg hg1
+  have ht0 : 0 ≤ gammaFn P (thetaTilde M μ) := by rw [ht]; exact arccosh_properties_1 hg1
     -- `arccosh_properties` (1)（`y = g`）
   have hcosh : Real.cosh (gammaFn P (thetaTilde M μ)) = gamma1R P.const (thetaTilde M μ) := by
-    rw [ht]; exact Real.cosh_arcosh hg1
+    rw [ht]; exact arccosh_properties_2 hg1
     -- `arccosh_properties` (2)（`y = g`）
   -- `t = 0` と仮定すると `g = 1`
   have hne : gammaFn P (thetaTilde M μ) ≠ 0 := by

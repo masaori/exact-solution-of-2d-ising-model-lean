@@ -37,6 +37,7 @@
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimDualityC2StarEqS2StarC2
 import Mathlib.Analysis.SpecialFunctions.Arcosh
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimArccoshProperties
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealDifference
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
@@ -150,13 +151,14 @@ theorem gammaFn_eq (P : IsingParam) (θ : ℝ) :
     gammaFn P θ = Real.arcosh (Real.cosh (2 * P.K1) * Real.cosh (2 * P.K2star)
       - Real.sinh (2 * P.K1) * Real.sinh (2 * P.K2star) * Real.cos θ) := rfl
 
-/-- `γ(θ) ∈ ℝ_{≥0}`（人手 `def_gamma_theta`。well-defined 性は `gamma1_lower_bound_all_theta` の `γ_1(θ) ≥ 1`）。 -/
+/-- `γ(θ) ∈ ℝ_{≥0}`（人手 `def_gamma_theta` の `γ(θ) = arccosh(γ_1(θ))` に `arccosh_properties` (1) を当てる。
+`γ_1(θ) ≥ 1` は `gamma1_lower_bound_all_theta`）。 -/
 theorem gammaFn_nonneg (P : IsingParam) (θ : ℝ) : 0 ≤ gammaFn P θ :=
-  Real.arcosh_nonneg (one_le_gamma1R P θ)
+  (arccosh_properties (one_le_gamma1R P θ)).1
 
 /-- `cosh γ(θ) = γ_1(θ)`（人手 `def_gamma_theta` の末尾。`arccosh_properties` (2)）。 -/
 theorem cosh_gammaFn (P : IsingParam) (θ : ℝ) :
     Real.cosh (gammaFn P θ) = gamma1R P.const θ :=
-  Real.cosh_arcosh (one_le_gamma1R P θ)
+  (arccosh_properties (one_le_gamma1R P θ)).2.1
 
 end Ising2D
