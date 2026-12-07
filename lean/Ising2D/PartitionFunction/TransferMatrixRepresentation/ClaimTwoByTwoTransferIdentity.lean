@@ -28,9 +28,9 @@
 
 * `exp(τσ^x)` の成分の形（人手の「`B_τ` の冪」から「部分和の成分の極限」まで）→ `exp_real_smul_pauliX`。
   Lean は `t ∈ ℂ` について、`(σ^x)^2 = I` から `(σ^x)^{2p} = I`・`(σ^x)^{2p+1} = σ^x`（`pauliX_sq`・`pauliX_pow_two_mul`・
-  `pauliX_pow_two_mul_add_one`）、`def_exp` の級数（`exp_smul_pauliX_hasSum`）、級数を偶数項と奇数項に分けて
+  `pauliX_pow_two_mul_add_one`）、級数を偶数項と奇数項に分けて
   `cosh`・`sinh` の級数（`Complex.hasSum_cosh`・`Complex.hasSum_sinh`）と比べ `HasSum.even_add_odd` で足し直し、
-  部分和の四つの成分の極限へ `scalar_limit_is_unique`（`complex_scalar_limit_is_unique`）を当てる段（`exp_smul_pauliX_eq_cosh_add_sinh`）、成分の書き下し（`exp_smul_pauliX`）を経て、`t = τ_ℂ` を代入し
+  部分和の四つの成分の極限（`exp(tσ^x)` の側は `exp_converges` (1b)）へ `scalar_limit_is_unique`（`complex_scalar_limit_is_unique`）を当てる段（`exp_smul_pauliX_eq_cosh_add_sinh`）、成分の書き下し（`exp_smul_pauliX`）を経て、`t = τ_ℂ` を代入し
   `Complex.ofReal_cosh`・`Complex.ofReal_sinh` で読み替える。
 * 「`exp(±K_2^*)` を `r` で書く」→ `exp_neg_Kstar`（`e^{-K_2^*} = r`）・`exp_Kstar`（`e^{K_2^*} = 1/r`）。
   `exp_neg_Kstar` は人手の `exp(-2K_2^*) = t` と平方根の一意性の段ではなく、`Real.rpow_def_of_pos` と `ring_nf` で閉じる。
@@ -66,6 +66,7 @@ import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimScalarLimitIsUnique
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConverges
 
 namespace Ising2D
 
@@ -84,17 +85,6 @@ theorem pauliX_pow_two_mul (p : ℕ) : pauliX ^ (2 * p) = 1 := by
 /-- `(σ^x)^{2p+1} = (σ^x)^{2p}σ^x = Iσ^x = σ^x`（Lean 独自の手順の段。必要十分版の `NecSuf.pow_two_mul_add_one_of_sq_eq_one` に当たる）。 -/
 theorem pauliX_pow_two_mul_add_one (p : ℕ) : pauliX ^ (2 * p + 1) = pauliX := by
   rw [pow_succ, pauliX_pow_two_mul p, one_mul]
-
-/-- 人手 `def_exp`: `exp(tσ^x) = ∑_k (k!)^{-1}(tσ^x)^k`（級数の和として。Lean 独自の手順の段）。
-収束は `def_matrix_norm` の行列ノルムで述べられているので、`matExp_hasSum` と同じノルムを入れて引く。
-`Mat(2, ℂ)` の完備性は成分ごとの位相の積の完備性（`Pi.complete`）で渡す（インスタンスの探索に任せると
-有限次元の一般論 `FiniteDimensional.complete` を経る）。 -/
-theorem exp_smul_pauliX_hasSum (t : ℂ) :
-    HasSum (fun k : ℕ => ((k.factorial : ℂ))⁻¹ • (t • pauliX) ^ k) (exp (t • pauliX)) := by
-  letI : NormedRing (Matrix (Fin 2) (Fin 2) ℂ) := Matrix.frobeniusNormedRing
-  letI : NormedAlgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ) := Matrix.frobeniusNormedAlgebra
-  exact @exp_series_hasSum_exp' ℂ (Matrix (Fin 2) (Fin 2) ℂ) _ _ _ _ _
-    (Pi.complete fun _ : Fin 2 => Fin 2 → ℂ) (t • pauliX)
 
 /-- **`exp(t σ^x) = cosh(t) I + sinh(t) σ^x`（Lean 独自の手順。人手の「`B_τ` の冪」〜「部分和の成分の極限」と 1 対 1 でない）。**
 
@@ -120,12 +110,14 @@ theorem exp_smul_pauliX_eq_cosh_add_sinh (t : ℂ) :
   -- 偶数次と奇数次を足し直す
   have hall := HasSum.even_add_odd
     (f := fun k : ℕ => ((k.factorial : ℂ))⁻¹ • (t • pauliX) ^ k) heven hodd
-  -- 人手の「部分和の成分の極限」の結論の行: 部分和 `S_N` の `(i,j)` 成分は `exp(tσ^x)_{ij}` と右辺の `(i,j)` 成分の両方へ収束するので、
-  -- 四つの成分へ `scalar_limit_is_unique`（`K = ℂ`）を同時に適用する。行列は成分で定まる
+  -- 人手の「部分和の成分の極限」の結論の行: 部分和 `S_N` の `(i,j)` 成分は、`exp_converges` (1b) より `exp(tσ^x)_{ij}` へ、
+  -- 上の足し直しより右辺の `(i,j)` 成分へ収束するので、四つの成分へ `scalar_limit_is_unique`（`K = ℂ`）を同時に適用する。
+  -- 行列は成分で定まる
   ext i j
   exact complex_scalar_limit_is_unique
-    (Pi.hasSum.mp (Pi.hasSum.mp (exp_smul_pauliX_hasSum t) i) j).tendsto_sum_nat
-    (Pi.hasSum.mp (Pi.hasSum.mp hall i) j).tendsto_sum_nat
+    ((exp_converges (t • pauliX)).2.1 i j)
+    (((Pi.hasSum.mp (Pi.hasSum.mp hall i) j).tendsto_sum_nat.comp (Filter.tendsto_add_atTop_nat 1)).congr fun N => by
+      simp only [Function.comp_apply, matrixExpPartialSum, Matrix.sum_apply])
 
 /-- `exp(t σ^x) = !![cosh t, sinh t; sinh t, cosh t]`（`I, σ^x` の成分を書き下す。Lean 独自の手順の段）。 -/
 theorem exp_smul_pauliX (t : ℂ) :

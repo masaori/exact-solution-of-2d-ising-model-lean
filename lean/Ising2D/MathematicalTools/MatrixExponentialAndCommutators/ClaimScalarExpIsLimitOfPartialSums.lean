@@ -23,7 +23,7 @@
 | Step 1 の `m = 0` の 4 行 | `hpow` の `zero` の枝の `calc` の 4 段 |
 | Step 1 の `m + 1` の成分の 6 行と、行列へ戻す 2 行 | `hpow` の `succ` の枝の `h11` の `calc` の 6 段と、続く `calc` の 2 段 |
 | Step 2 の 3 行 | `hS` の `calc` の 3 段（最後の段の後に、本文が四則として省いた `(1/m!) x^m = x^m/m!` の書き換えを 1 段置く） |
-| Step 3 の `(S_N([x]_K))_{11} → (exp([x]_K))_{11}`（`exp_converges` (1b)、`def_exp` (1)） | `hE`・`hE11` |
+| Step 3 の `(S_N([x]_K))_{11} → (exp([x]_K))_{11}`（`exp_converges` (1b)、`def_exp` (1)） | `hE11`（`exp_converges_entry_of_tendsto` と `matrix_exp_series_converges` (1)） |
 | Step 3 の `(exp([x]_K))_{11} = exp(x)`（`def_scalar_exp`） | `hdef` |
 | Step 3 の `Σ_{m=0}^{N} x^m/m! = (S_N([x]_K))_{11}`（Step 2）と、それが `def_matrix_norm` の `K` の列の収束であること | 最後の `Tendsto.congr` |
 
@@ -35,9 +35,8 @@
   （`Representation.lean` の `matExp_hasSum` の係数と同じ形）。
 * 1 行 1 列の行列が成分だけで決まること（`def_one_by_one_matrix`）は、`Fin 1` の添字が `0` だけであることによる成分の等号
   （`Matrix.ext` と `Subsingleton.elim`）である。
-* `K = ℝ` の Step 3 の `exp_converges` (1b) と `def_exp` (1) は Lean の具体版が無い（`matrix_exp_series_converges` の具体版は
-  `ℂ` の行列に限る）。部分和の極限は `Representation.lean` の `matExp_hasSum` と同じく Frobenius ノルムを入れた mathlib の
-  `NormedSpace.exp_series_hasSum_exp'` から（完備性は直積 `Fin 1 → Fin 1 → ℝ` のもの）、成分ごとの収束は `Pi.hasSum` から得る。
+* Step 3 の `exp_converges` (1b) は、両方の `K` で具体版 `exp_converges_entry_of_tendsto`（`RCLike 𝕂`）を引く。
+  `def_exp` (1) の `exp([x]_K) = lim S_N([x]_K)` は `matrix_exp_series_converges` (1) である。
 * `def_scalar_exp` は数の exp を `exp(x) := (exp([x]_K))_{11}` と定める。Lean の数の exp は mathlib の `Complex.exp`・`Real.exp` なので、
   この定義の段は、1 行 1 列の行列 `[x]_K` が対角行列 `diagonal (fun _ => x)` であることと、mathlib の `Matrix.exp_diagonal`・
   `Pi.coe_exp`・`Complex.exp_eq_exp_ℂ`・`Real.exp_eq_exp_ℝ` で受ける（定義の読み替えであり、人手の行ではない）。
@@ -46,6 +45,7 @@
 * `K = ℂ` の宣言の名前は、これを最初に使った章「V̌' の固有値」の置き場の名前空間 `CheckFermiSetup` のまま持つ。
 -/
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConverges
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Topology.Instances.Matrix
@@ -60,8 +60,8 @@ open Filter Topology
 - Step 2 `(S_N([z]))_{11} = Σ_{m=0}^{N} z^m/m!`: `hentry`（`matrix_exp_series_converges` の部分和 `matrixExpPartialSum`）。
 - Step 3 の 2 行目 `exp(z) = (exp([z]))_{11}`（`def_scalar_exp`）: Lean の `exp(z)` は mathlib の `Complex.exp` なので、
   `def_scalar_exp` の具体版は無く、対角行列の指数関数の mathlib の `Matrix.exp_diagonal` と `Complex.exp_eq_exp_ℂ` で読み替える（`hexp`）。
-- Step 3 の 3 行目: `matrix_exp_series_converges` (1)（`A → [z]`）の行列の収束から、`exp_converges` (1b)（`i = j = 1`）の
-  成分の収束を取る。`exp_converges` の具体版は無く、行列の位相が成分ごとの位相の積であること（`tendsto_pi_nhds`）で取る。
+- Step 3 の 3 行目: `exp_converges` (1b)（`i = j = 1`）の具体版 `exp_converges_entry_of_tendsto` を、`def_exp` (1) の
+  `exp([z]) = lim S_N([z])`（`matrix_exp_series_converges` (1)、`A → [z]`）に当てる。
 添字は `Finset.range (K + 1)` の上の和である。 -/
 theorem CheckFermiSetup.complex_exp_partial_sum_tendsto (z : ℂ) :
     Tendsto (fun K => ∑ k ∈ Finset.range (K + 1), z ^ k / (k.factorial : ℂ)) atTop (𝓝 (Complex.exp z)) := by
@@ -93,9 +93,10 @@ theorem CheckFermiSetup.complex_exp_partial_sum_tendsto (z : ℂ) :
       fin_cases i; fin_cases j
       simp [hZ]
     rw [hdiag, Matrix.exp_diagonal, Matrix.diagonal_apply_eq, Complex.exp_eq_exp_ℂ, Pi.coe_exp]
-  -- Step 3 の 3 行目: `matrix_exp_series_converges` (1) の行列の収束から成分の収束（`exp_converges` (1b)）
+  -- Step 3 の 3 行目: `exp_converges` (1b)（`n = 1`、`A = [z]`、`i = j = 1`）。`Σ_{m=0}^{∞}(1/m!)[z]^m = exp([z])`（`def_exp` (1)）は
+  -- 部分和の極限としての `exp([z])`（`matrix_exp_series_converges` (1)）
   have h00 : Tendsto (fun N => matrixExpPartialSum Z N 0 0) atTop (𝓝 (NormedSpace.exp Z 0 0)) :=
-    tendsto_pi_nhds.1 (tendsto_pi_nhds.1 (matrix_exp_series_converges Z).1 0) 0
+    exp_converges_entry_of_tendsto Z _ (matrix_exp_series_converges Z).1 0 0
   rw [← hexp]
   exact h00.congr hentry
 
@@ -146,16 +147,10 @@ theorem real_exp_partial_sum_tendsto (x : ℝ) :
       _ = ∑ m ∈ Finset.range (N + 1), ((m.factorial : ℝ))⁻¹ * x ^ m := rfl    -- `def_one_by_one_matrix`
       _ = ∑ m ∈ Finset.range (N + 1), x ^ m / (m.factorial : ℝ) := by
           simp only [inv_mul_eq_div]                                           -- `(1/m!) x^m = x^m/m!` を各項へ（本文は四則として省く）
-  -- Step 3: `S_N([x]) → exp([x])`（`exp_converges` (1b)、`def_exp` (1)。具体版が無いので mathlib で受ける）
-  have hE : HasSum (fun m : ℕ => ((m.factorial : ℝ))⁻¹ • X ^ m) (NormedSpace.exp X) := by
-    letI : NormedRing (Matrix (Fin 1) (Fin 1) ℝ) := Matrix.frobeniusNormedRing
-    letI : NormedAlgebra ℝ (Matrix (Fin 1) (Fin 1) ℝ) := Matrix.frobeniusNormedAlgebra
-    have hc : CompleteSpace (Matrix (Fin 1) (Fin 1) ℝ) := inferInstanceAs (CompleteSpace (Fin 1 → Fin 1 → ℝ))
-    exact @NormedSpace.exp_series_hasSum_exp' ℝ (Matrix (Fin 1) (Fin 1) ℝ) _ _ _ _ _ hc X
-  -- 成分 `i = j = 1` の収束 `(S_N([x]))_{11} → (exp([x]))_{11}`
-  have hE11 : Tendsto (fun N => S N 0 0) atTop (𝓝 (NormedSpace.exp X 0 0)) := by
-    refine (((Pi.hasSum.mp (Pi.hasSum.mp hE 0) 0).tendsto_sum_nat).comp (tendsto_add_atTop_nat 1)).congr fun N => ?_
-    simp only [Function.comp_apply, hSdef, Matrix.sum_apply]
+  -- Step 3: `(S_N([x]))_{11} → (exp([x]))_{11}`（`exp_converges` (1b) を `n = 1`、`A = [x]`、`i = j = 1` に適用。
+  -- `Σ_{m=0}^{∞}(1/m!)[x]^m = exp([x])`（`def_exp` (1)）は部分和の極限としての `exp([x])`（`matrix_exp_series_converges` (1)））
+  have hE11 : Tendsto (fun N => S N 0 0) atTop (𝓝 (NormedSpace.exp X 0 0)) :=
+    exp_converges_entry_of_tendsto X _ (matrix_exp_series_converges X).1 0 0
   -- `(exp([x]))_{11} = exp(x)`（`def_scalar_exp`。Lean の数の exp は `Real.exp` なので定義の読み替え）
   have hdef : NormedSpace.exp X 0 0 = Real.exp x := by
     have hdiag : X = Matrix.diagonal fun _ => x := by

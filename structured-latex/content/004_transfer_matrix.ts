@@ -1174,6 +1174,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 5 },
     title: { text: "行列表示と線型写像表示は指数関数を保つ" },
     labels: ["end_preserves_matrix_exponential"],
+    lean: ["Ising2D.end_preserves_matrix_exponential"],
     statement: [
       paragraph([
         math(String.raw`M \in \mathbb{Z}_{\geq 1}`),

@@ -1,0 +1,303 @@
+/-
+# exp 級数の各点収束（数ベクトルへの作用・成分・行列への線型写像）（具体版）
+
+正本: `structured-latex/content/003_exp_linear_map.ts`
+（`exp_linear_map_001_theorem_exp_series_pointwise_converges`、ラベル **`exp_converges`**）
+
+## 人手証明との対応
+
+| 人手 | Lean |
+| --- | --- |
+| 主張 (1) の `S := Σ_{m=0}^{∞}(1/m!)A^m`（存在は `matrix_exp_series_converges` (1)） | 主張の結論には置かない（`S = exp(A)` と `S_N → exp(A)` は証明の中で `matrix_exp_series_converges` (1) から取る） |
+| Step 1 `|b_{ij}| ≤ ‖B‖`（平方和の評価と、`matrix_norm_triangle_inequality` の Step 0） | `exp_converges_entry_norm_le` |
+| Step 2 (1b) | `exp_converges_entry_of_tendsto`（`S_N → S` を仮定に置いた形）と `exp_converges` の 3 つ目 |
+| Step 3 (1a)（`matrix_norm_vector_bound`） | `exp_converges_mulVec_of_tendsto` と `exp_converges` の 2 つ目 |
+| Step 4 行列単位による展開 `Y = Σ_k Σ_l y_{kl}E^{(k,l)}` | `exp_converges_matrix_unit_expansion` |
+| Step 5 (2a)（三角不等式・スカラー倍のノルム・Cauchy--Schwarz・Step 0） | `exp_converges_linear_map_bound` |
+| Step 6 (2b)（`m` についての帰納法） | `exp_converges_linear_map_iterate` |
+| Step 7 (2c)（`real_exp_series_converges` (2) と `matrix_completeness` (2)） | `exp_converges_linear_map_series_tendsto` |
+| Step 8 (2d)（`T_N` の線型性と極限の一意性） | `exp_converges_linear_map_series_add`・`exp_converges_linear_map_series_smul` |
+
+- 行列は添字の有限集合 `n` の上の行列 `Matrix n n 𝕂`、人手の `K = ℝ` または `ℂ` は `RCLike 𝕂` である
+  （`matrix_exp_series_converges` と同じ）。人手の `n ≥ 1` は証明に使わないので仮定に置かない。
+- 行列のノルムは `def_matrix_norm` の行列のノルムで、Lean の Frobenius ノルム（局所インスタンス）。数ベクトル `v ∈ K^n` の
+  `def_matrix_norm` のノルム `√(Σ_i |v_i|²)` は、Lean では `‖WithLp.toLp 2 v‖`（成分の平方和の平方根。`PiLp.norm_eq_of_L2`）である。
+  人手の「`K^n` において `S_N v → S v`」は、そのノルムで `‖S_N v − S v‖ → 0` と述べる。
+- 人手の `Φ` の `K`-線型性は、和を保つことと定数倍を保つことの 2 つの仮定で置く（線型写像の一般論の型を使わない）。
+  `Φ^0 := id`、`Φ^{m+1} := Φ ∘ Φ^m` は Lean の `Φ^[m]`（`Function.iterate_succ'`）である。
+- 行列単位 `E^{(k,l)}` は Lean の `Matrix.single k l 1`（成分は `(i,j) = (k,l)` なら `1`、それ以外 `0`。`Matrix.single_apply`）。
+- 人手の Step 4 の後半の `‖E^{(k,l)}‖ = 1` は、Step 5〜8 のどこも使わないので Lean には置かない。
+- 人手の `T(Y) := Σ_{m=0}^{∞}(1/m!)Φ^m(Y)` は、Step 7 の絶対収束から得る和 `∑'`（`linMapExpSum`）で、部分和の極限であることを
+  Step 7 で示す。`E(c_Φ)` は `real_exp_series_converges` の `realExpSeriesSum`。
+- 有限列に対する Cauchy--Schwarz の不等式（`matrix_norm_triangle_inequality` の Step 4）は mathlib の
+  `Finset.sum_mul_sq_le_sq_mul_sq`、二重和の 1 重の和への並べ替え（人手の全単射 `σ`）は添字の組 `n × n` の上の和
+  （`Fintype.sum_prod_type'`）である。三角不等式・スカラー倍のノルム・極限の一意性（`matrix_norm_triangle_inequality` (2)(3)(4)）は
+  `norm_sum_le`・`norm_smul`・`tendsto_nhds_unique`、`matrix_completeness` (2) は `Summable.of_norm`（完備性は成分ごとの位相の積のもの）である。
+-/
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpSeriesConverges
+
+namespace Ising2D
+
+open Filter Topology Matrix
+
+variable {𝕂 : Type*} [RCLike 𝕂] {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- 人手 `exp_converges` (2) の `c_Φ := √(Σ_k Σ_l ‖Φ(E^{(k,l)})‖²)`（`E^{(k,l)}` は行列単位 `Matrix.single k l 1`）。
+ノルムは Frobenius ノルム（`def_matrix_norm`）で、定義の中で局所的に入れる。 -/
+noncomputable def expConvergesConstant (Φ : Matrix n n 𝕂 → Matrix n n 𝕂) : ℝ :=
+  letI : NormedAddCommGroup (Matrix n n 𝕂) := Matrix.frobeniusNormedAddCommGroup
+  Real.sqrt (∑ k : n, ∑ l : n, ‖Φ (Matrix.single k l (1 : 𝕂))‖ ^ 2)
+
+/-- 人手 `exp_converges` (2c) の部分和 `T_N(Y) := Σ_{m=0}^{N} (1/m!)Φ^m(Y)`（係数 `(1/m!)_K` は `((m! : 𝕂))⁻¹`）。 -/
+noncomputable def linMapExpPartialSum (Φ : Matrix n n 𝕂 → Matrix n n 𝕂) (Y : Matrix n n 𝕂) (N : ℕ) :
+    Matrix n n 𝕂 :=
+  ∑ m ∈ Finset.range (N + 1), ((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y
+
+/-- 人手 `exp_converges` (2c) の極限 `T(Y) := Σ_{m=0}^{∞} (1/m!)Φ^m(Y)`（級数の和）。 -/
+noncomputable def linMapExpSum (Φ : Matrix n n 𝕂 → Matrix n n 𝕂) (Y : Matrix n n 𝕂) : Matrix n n 𝕂 :=
+  ∑' m : ℕ, ((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y
+
+section Frobenius
+
+attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNormedSpace
+
+/-- 人手 `exp_converges` Step 1: `B ∈ Mat(n,K)` の成分の絶対値はノルム以下 `|b_{ij}| ≤ ‖B‖`。 -/
+theorem exp_converges_entry_norm_le (B : Matrix n n 𝕂) (i j : n) : ‖B i j‖ ≤ ‖B‖ := by
+  have hdef : ‖B‖ ^ 2 = ∑ k, ∑ l, ‖B k l‖ ^ 2 := by
+    rw [Matrix.frobenius_norm_def, ← Real.sqrt_eq_rpow]
+    simp only [Real.rpow_two]
+    exact Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
+  have hsq : ‖B i j‖ ^ 2 ≤ ‖B‖ ^ 2 :=
+    calc ‖B i j‖ ^ 2
+        ≤ ∑ l, ‖B i l‖ ^ 2 :=
+          Finset.single_le_sum (f := fun l => ‖B i l‖ ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ j)
+      _ ≤ ∑ k, ∑ l, ‖B k l‖ ^ 2 :=                    -- 非負項の有限和は各項以上である
+          Finset.single_le_sum (f := fun k => ∑ l, ‖B k l‖ ^ 2)
+            (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ i)
+      _ = ‖B‖ ^ 2 := hdef.symm                        -- ノルムの定義と `(√a)² = a`
+  -- `matrix_norm_triangle_inequality` の Step 0（非負実数の平方の単調性）
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 hsq
+
+/-- 人手 `exp_converges` Step 2 の (1b)。`S` は部分和 `S_N` の極限（`matrix_exp_series_converges` (1) が与える `S`）として仮定に置く:
+`(S_N)_{ij} → S_{ij}`（すなわち `|(S_N)_{ij} − S_{ij}| → 0`）。 -/
+theorem exp_converges_entry_of_tendsto (A S : Matrix n n 𝕂)
+    (hS : Tendsto (matrixExpPartialSum A) atTop (𝓝 S)) (i j : n) :
+    Tendsto (fun N => matrixExpPartialSum A N i j) atTop (𝓝 (S i j)) := by
+  -- `matrix_exp_series_converges` (1) と `def_matrix_norm` の収束の定義より `‖S_N − S‖ → 0`
+  have hnorm : Tendsto (fun N => ‖matrixExpPartialSum A N - S‖) atTop (𝓝 0) :=
+    tendsto_iff_norm_sub_tendsto_zero.1 hS
+  refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun N => norm_nonneg _) (fun N => ?_) hnorm)
+  calc ‖matrixExpPartialSum A N i j - S i j‖
+      = ‖(matrixExpPartialSum A N - S) i j‖ := by rw [Matrix.sub_apply]  -- 行列の差は成分ごとの差である
+    _ ≤ ‖matrixExpPartialSum A N - S‖ := exp_converges_entry_norm_le _ i j  -- Step 1 を `B = S_N − S` に適用する
+
+/-- 人手 `exp_converges` Step 3 の (1a)（`S` は Step 2 と同じく部分和の極限）: `v ∈ K^n` について `‖S_N v − S v‖ → 0`。 -/
+theorem exp_converges_mulVec_of_tendsto (A S : Matrix n n 𝕂)
+    (hS : Tendsto (matrixExpPartialSum A) atTop (𝓝 S)) (v : n → 𝕂) :
+    Tendsto (fun N => ‖WithLp.toLp 2 (matrixExpPartialSum A N *ᵥ v - S *ᵥ v)‖) atTop (𝓝 0) := by
+  have hnorm : Tendsto (fun N => ‖matrixExpPartialSum A N - S‖) atTop (𝓝 0) :=
+    tendsto_iff_norm_sub_tendsto_zero.1 hS                -- Step 2 の `‖S_N − S‖ → 0`
+  -- 行列のノルムによる数ベクトルの評価（`matrix_norm_vector_bound`）。数ベクトルは 1 列の行列として Frobenius ノルムで測る
+  have hbound : ∀ B : Matrix n n 𝕂, ‖WithLp.toLp 2 (B *ᵥ v)‖ ≤ ‖B‖ * ‖WithLp.toLp 2 v‖ := fun B => by
+    rw [← Matrix.frobenius_norm_replicateCol (ι := Unit), ← Matrix.frobenius_norm_replicateCol (ι := Unit),
+      Matrix.replicateCol_mulVec]
+    exact Matrix.frobenius_norm_mul _ _
+  have hlim : Tendsto (fun N => ‖matrixExpPartialSum A N - S‖ * ‖WithLp.toLp 2 v‖) atTop (𝓝 0) := by
+    simpa using hnorm.mul_const ‖WithLp.toLp 2 v‖         -- `‖v‖` は `N` によらない非負定数
+  refine squeeze_zero (fun N => norm_nonneg _) (fun N => ?_) hlim
+  calc ‖WithLp.toLp 2 (matrixExpPartialSum A N *ᵥ v - S *ᵥ v)‖
+      = ‖WithLp.toLp 2 ((matrixExpPartialSum A N - S) *ᵥ v)‖ := by
+        rw [Matrix.sub_mulVec]                            -- 行列と数ベクトルの積の分配律
+    _ ≤ ‖matrixExpPartialSum A N - S‖ * ‖WithLp.toLp 2 v‖ := hbound _  -- 行列のノルムによる数ベクトルの評価
+
+/-- 人手 `exp_converges` Step 4: 行列単位による展開 `Y = Σ_k Σ_l y_{kl}E^{(k,l)}`（両辺の `(i,j)` 成分が一致する）。 -/
+theorem exp_converges_matrix_unit_expansion (Y : Matrix n n 𝕂) :
+    Y = ∑ k : n, ∑ l : n, Y k l • Matrix.single k l (1 : 𝕂) := by
+  ext i j
+  calc Y i j
+      = ∑ k : n, ∑ l : n, Y k l * (if k = i ∧ l = j then 1 else 0) := by
+        rw [Finset.sum_eq_single i]                       -- `k ≠ i` なら `s_k = 0`
+        · rw [Finset.sum_eq_single j]                     -- `l ≠ j` なら `t_{il} = 0`
+          · rw [if_pos ⟨rfl, rfl⟩, mul_one]               -- `t_{ij} = y_{ij}·1 = y_{ij}`
+          · intro l _ hl; rw [if_neg (fun h => hl h.2), mul_zero]
+          · intro h; exact absurd (Finset.mem_univ j) h
+        · intro k _ hk
+          exact Finset.sum_eq_zero fun l _ => by rw [if_neg (fun h => hk h.1), mul_zero]  -- `t_{kl} = y_{kl}·0 = 0`
+        · intro h; exact absurd (Finset.mem_univ i) h
+    _ = (∑ k : n, ∑ l : n, Y k l • Matrix.single k l (1 : 𝕂)) i j := by
+        simp only [Matrix.sum_apply, Matrix.smul_apply, Matrix.single_apply, smul_eq_mul]
+                                                          -- 行列の有限和の成分は成分の有限和、スカラー倍は成分ごと
+
+/-- 人手 `exp_converges` Step 5 の (2a): `‖Φ(Y)‖ ≤ c_Φ ‖Y‖`。 -/
+theorem exp_converges_linear_map_bound (Φ : Matrix n n 𝕂 → Matrix n n 𝕂)
+    (hadd : ∀ Y Z, Φ (Y + Z) = Φ Y + Φ Z) (hsmul : ∀ (c : 𝕂) Y, Φ (c • Y) = c • Φ Y) (Y : Matrix n n 𝕂) :
+    ‖Φ Y‖ ≤ expConvergesConstant Φ * ‖Y‖ := by
+  let Φh : Matrix n n 𝕂 →+ Matrix n n 𝕂 := AddMonoidHom.mk' Φ hadd
+  -- `Φ` の線型性を Step 4 の有限和に繰り返し適用する
+  have hexpand : Φ Y = ∑ k : n, ∑ l : n, Y k l • Φ (Matrix.single k l (1 : 𝕂)) := by
+    conv_lhs => rw [exp_converges_matrix_unit_expansion Y]
+    change Φh _ = _
+    simp only [map_sum]
+    exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => hsmul _ _
+  set u : n × n → ℝ := fun p => ‖Y p.1 p.2‖
+  set w : n × n → ℝ := fun p => ‖Φ (Matrix.single p.1 p.2 (1 : 𝕂))‖
+  have hYsq : ∑ p : n × n, u p ^ 2 = ‖Y‖ ^ 2 := by
+    rw [Fintype.sum_prod_type, Matrix.frobenius_norm_def, ← Real.sqrt_eq_rpow]
+    simp only [Real.rpow_two, u]
+    exact (Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).symm
+  have hcsq : ∑ p : n × n, w p ^ 2 = expConvergesConstant Φ ^ 2 := by
+    rw [Fintype.sum_prod_type, expConvergesConstant]
+    exact (Real.sq_sqrt (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).symm
+  have hc0 : 0 ≤ expConvergesConstant Φ := Real.sqrt_nonneg _
+  -- Cauchy--Schwarz の鎖
+  have hCS : (∑ p : n × n, u p * w p) ^ 2 ≤ (expConvergesConstant Φ * ‖Y‖) ^ 2 :=
+    calc (∑ p : n × n, u p * w p) ^ 2
+        ≤ (∑ p : n × n, u p ^ 2) * (∑ p : n × n, w p ^ 2) :=
+          Finset.sum_mul_sq_le_sq_mul_sq _ _ _          -- 有限列に対する Cauchy--Schwarz の不等式
+      _ = ‖Y‖ ^ 2 * expConvergesConstant Φ ^ 2 := by rw [hYsq, hcsq]  -- `(√a)² = a` を両方の和に用いる
+      _ = (expConvergesConstant Φ * ‖Y‖) ^ 2 := by ring  -- 非負実数の積の平方
+  -- `matrix_norm_triangle_inequality` の Step 0
+  have hle : ∑ p : n × n, u p * w p ≤ expConvergesConstant Φ * ‖Y‖ :=
+    (pow_le_pow_iff_left₀ (Finset.sum_nonneg fun p _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
+      (mul_nonneg hc0 (norm_nonneg _)) two_ne_zero).1 hCS
+  calc ‖Φ Y‖
+      = ‖∑ k : n, ∑ l : n, Y k l • Φ (Matrix.single k l (1 : 𝕂))‖ := by rw [← hexpand]  -- 直前の等式
+    _ ≤ ∑ k : n, ∑ l : n, ‖Y k l • Φ (Matrix.single k l (1 : 𝕂))‖ :=
+        (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => norm_sum_le _ _)  -- 三角不等式を有限個の項に繰り返し用いる
+    _ = ∑ k : n, ∑ l : n, ‖Y k l‖ * ‖Φ (Matrix.single k l (1 : 𝕂))‖ := by
+        simp only [norm_smul]                             -- スカラー倍のノルム
+    _ = ∑ p : n × n, u p * w p := (Fintype.sum_prod_type' _).symm  -- 二重和を添字の組の上の 1 重の和へ並べ替える
+    _ ≤ expConvergesConstant Φ * ‖Y‖ := hle
+
+/-- 人手 `exp_converges` Step 6 の (2b): `Φ^m` は和と定数倍を保ち、`‖Φ^m(Y)‖ ≤ c_Φ^m ‖Y‖`。 -/
+theorem exp_converges_linear_map_iterate (Φ : Matrix n n 𝕂 → Matrix n n 𝕂)
+    (hadd : ∀ Y Z, Φ (Y + Z) = Φ Y + Φ Z) (hsmul : ∀ (c : 𝕂) Y, Φ (c • Y) = c • Φ Y) (m : ℕ) :
+    (∀ Y Z, Φ^[m] (Y + Z) = Φ^[m] Y + Φ^[m] Z) ∧ (∀ (c : 𝕂) Y, Φ^[m] (c • Y) = c • Φ^[m] Y) ∧
+      ∀ Y, ‖Φ^[m] Y‖ ≤ expConvergesConstant Φ ^ m * ‖Y‖ := by
+  induction m with
+  | zero =>
+    refine ⟨fun Y Z => rfl, fun c Y => rfl, fun Y => le_of_eq ?_⟩
+    calc ‖Φ^[0] Y‖
+        = ‖Y‖ := rfl                                      -- `Φ^0 = id`
+      _ = expConvergesConstant Φ ^ 0 * ‖Y‖ := by rw [pow_zero, one_mul]  -- 非負実数の零乗は `1`
+  | succ m ih =>
+    obtain ⟨ihadd, ihsmul, ihnorm⟩ := ih
+    refine ⟨fun Y Z => ?_, fun c Y => ?_, fun Y => ?_⟩
+    · calc Φ^[m + 1] (Y + Z)
+          = Φ (Φ^[m] (Y + Z)) := Function.iterate_succ_apply' _ _ _  -- `Φ^{m+1} = Φ ∘ Φ^m`
+        _ = Φ (Φ^[m] Y + Φ^[m] Z) := by rw [ihadd]      -- `Φ^m` の線型性
+        _ = Φ (Φ^[m] Y) + Φ (Φ^[m] Z) := hadd _ _         -- `Φ` の線型性
+        _ = Φ^[m + 1] Y + Φ^[m + 1] Z := by
+            rw [Function.iterate_succ_apply', Function.iterate_succ_apply']  -- `Φ^{m+1} = Φ ∘ Φ^m`
+    · calc Φ^[m + 1] (c • Y)
+          = Φ (Φ^[m] (c • Y)) := Function.iterate_succ_apply' _ _ _  -- `Φ^{m+1} = Φ ∘ Φ^m`
+        _ = Φ (c • Φ^[m] Y) := by rw [ihsmul]             -- `Φ^m` の線型性
+        _ = c • Φ (Φ^[m] Y) := hsmul _ _                  -- `Φ` の線型性
+        _ = c • Φ^[m + 1] Y := by rw [Function.iterate_succ_apply']  -- `Φ^{m+1} = Φ ∘ Φ^m`
+    · calc ‖Φ^[m + 1] Y‖
+          = ‖Φ (Φ^[m] Y)‖ := by rw [Function.iterate_succ_apply']  -- `Φ^{m+1} = Φ ∘ Φ^m`
+        _ ≤ expConvergesConstant Φ * ‖Φ^[m] Y‖ :=
+            exp_converges_linear_map_bound Φ hadd hsmul _  -- Step 5 を `Y = Φ^m(Y)` に適用する
+        _ ≤ expConvergesConstant Φ * (expConvergesConstant Φ ^ m * ‖Y‖) :=
+            mul_le_mul_of_nonneg_left (ihnorm Y) (Real.sqrt_nonneg _)  -- 帰納法の仮定と `c_Φ ≥ 0`
+        _ = expConvergesConstant Φ ^ (m + 1) * ‖Y‖ := by ring  -- 非負実数の冪の指数法則
+
+/-- 人手 `exp_converges` Step 7 の (2c): 部分和 `T_N(Y)` は `T(Y)` へ収束する。 -/
+theorem exp_converges_linear_map_series_tendsto (Φ : Matrix n n 𝕂 → Matrix n n 𝕂)
+    (hadd : ∀ Y Z, Φ (Y + Z) = Φ Y + Φ Z) (hsmul : ∀ (c : 𝕂) Y, Φ (c • Y) = c • Φ Y) (Y : Matrix n n 𝕂) :
+    Tendsto (linMapExpPartialSum Φ Y) atTop (𝓝 (linMapExpSum Φ Y)) := by
+  set c := expConvergesConstant Φ
+  have hc0 : 0 ≤ c := Real.sqrt_nonneg _
+  have hpart : ∀ N, ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y‖
+      ≤ ‖Y‖ * realExpSeriesSum c := fun N =>
+    calc ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y‖
+        = ∑ m ∈ Finset.range (N + 1), ‖Φ^[m] Y‖ / (Nat.factorial m : ℝ) := by
+          refine Finset.sum_congr rfl fun m _ => ?_
+          rw [norm_smul, norm_inv, RCLike.norm_natCast, inv_mul_eq_div]  -- スカラー倍のノルムと `|1/m!| = 1/m!`
+      _ ≤ ∑ m ∈ Finset.range (N + 1), ‖Y‖ * (c ^ m / (Nat.factorial m : ℝ)) := by
+          refine Finset.sum_le_sum fun m _ => ?_
+          rw [mul_div_assoc', mul_comm ‖Y‖]
+          exact div_le_div_of_nonneg_right
+            ((exp_converges_linear_map_iterate Φ hadd hsmul m).2.2 Y) (Nat.cast_nonneg _)  -- (2b) を各項に適用する
+      _ = ‖Y‖ * realExpPartialSum c N := by rw [realExpPartialSum, Finset.mul_sum]
+      _ ≤ ‖Y‖ * realExpSeriesSum c :=
+          mul_le_mul_of_nonneg_left ((real_exp_series_converges hc0).2.1 N) (norm_nonneg _)
+                                                          -- `real_exp_series_converges` (2) を `a = c_Φ` に適用し、`‖Y‖ ≥ 0`
+  -- 非負項の実数級数の部分和は単調非減少で上に有界なので収束する
+  have hnorm : Summable fun m : ℕ => ‖((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y‖ := by
+    refine summable_of_sum_range_le (c := ‖Y‖ * realExpSeriesSum c) (fun _ => norm_nonneg _) fun k => ?_
+    exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (Nat.le_succ k))
+      fun _ _ _ => norm_nonneg _).trans (hpart k)
+  -- `matrix_completeness` (2)（絶対収束判定）。完備性は成分ごとの位相の積のもの
+  have hsum : Summable fun m : ℕ => ((Nat.factorial m : 𝕂))⁻¹ • Φ^[m] Y :=
+    @Summable.of_norm ℕ (Matrix n n 𝕂) _ (Pi.complete fun _ : n => n → 𝕂) _ hnorm
+  exact hsum.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
+
+/-- 人手 `exp_converges` Step 8 の (2d) の前半: `T(Y + Z) = T(Y) + T(Z)`。 -/
+theorem exp_converges_linear_map_series_add (Φ : Matrix n n 𝕂 → Matrix n n 𝕂)
+    (hadd : ∀ Y Z, Φ (Y + Z) = Φ Y + Φ Z) (hsmul : ∀ (c : 𝕂) Y, Φ (c • Y) = c • Φ Y) (Y Z : Matrix n n 𝕂) :
+    linMapExpSum Φ (Y + Z) = linMapExpSum Φ Y + linMapExpSum Φ Z := by
+  have hY := exp_converges_linear_map_series_tendsto Φ hadd hsmul Y
+  have hZ := exp_converges_linear_map_series_tendsto Φ hadd hsmul Z
+  -- `T_N` の線型性（(2b) より各 `Φ^m` は線型で、有限和なので項ごとに確かめる）
+  have hTN : ∀ N, linMapExpPartialSum Φ (Y + Z) N = linMapExpPartialSum Φ Y N + linMapExpPartialSum Φ Z N := by
+    intro N
+    simp only [linMapExpPartialSum, (exp_converges_linear_map_iterate Φ hadd hsmul _).1, smul_add,
+      Finset.sum_add_distrib]
+  have hlim : Tendsto (linMapExpPartialSum Φ (Y + Z)) atTop (𝓝 (linMapExpSum Φ Y + linMapExpSum Φ Z)) := by
+    refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun N => norm_nonneg _) (fun N => ?_)
+      (by simpa using (tendsto_iff_norm_sub_tendsto_zero.1 hY).add (tendsto_iff_norm_sub_tendsto_zero.1 hZ)))
+    calc ‖linMapExpPartialSum Φ (Y + Z) N - (linMapExpSum Φ Y + linMapExpSum Φ Z)‖
+        = ‖(linMapExpPartialSum Φ Y N - linMapExpSum Φ Y) + (linMapExpPartialSum Φ Z N - linMapExpSum Φ Z)‖ := by
+          rw [hTN]; congr 1; abel                         -- `T_N` の線型性
+      _ ≤ ‖linMapExpPartialSum Φ Y N - linMapExpSum Φ Y‖ + ‖linMapExpPartialSum Φ Z N - linMapExpSum Φ Z‖ :=
+          norm_add_le _ _                                 -- 三角不等式
+  -- 極限の一意性（`matrix_norm_triangle_inequality` (4)）
+  exact tendsto_nhds_unique (exp_converges_linear_map_series_tendsto Φ hadd hsmul (Y + Z)) hlim
+
+/-- 人手 `exp_converges` Step 8 の (2d) の後半: `T(cY) = c T(Y)`。 -/
+theorem exp_converges_linear_map_series_smul (Φ : Matrix n n 𝕂 → Matrix n n 𝕂)
+    (hadd : ∀ Y Z, Φ (Y + Z) = Φ Y + Φ Z) (hsmul : ∀ (c : 𝕂) Y, Φ (c • Y) = c • Φ Y) (c : 𝕂) (Y : Matrix n n 𝕂) :
+    linMapExpSum Φ (c • Y) = c • linMapExpSum Φ Y := by
+  have hY := exp_converges_linear_map_series_tendsto Φ hadd hsmul Y
+  -- `T_N` の線型性
+  have hTN : ∀ N, linMapExpPartialSum Φ (c • Y) N = c • linMapExpPartialSum Φ Y N := by
+    intro N
+    simp only [linMapExpPartialSum, (exp_converges_linear_map_iterate Φ hadd hsmul _).2.1, Finset.smul_sum,
+      smul_comm c]
+  have hlim : Tendsto (linMapExpPartialSum Φ (c • Y)) atTop (𝓝 (c • linMapExpSum Φ Y)) := by
+    refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun N => norm_nonneg _) (fun N => le_of_eq ?_)
+      (by simpa using (tendsto_iff_norm_sub_tendsto_zero.1 hY).const_mul ‖c‖))
+    calc ‖linMapExpPartialSum Φ (c • Y) N - c • linMapExpSum Φ Y‖
+        = ‖c • (linMapExpPartialSum Φ Y N - linMapExpSum Φ Y)‖ := by rw [hTN, smul_sub]  -- `T_N` の線型性
+      _ = ‖c‖ * ‖linMapExpPartialSum Φ Y N - linMapExpSum Φ Y‖ := norm_smul _ _  -- スカラー倍のノルム
+  -- 極限の一意性
+  exact tendsto_nhds_unique (exp_converges_linear_map_series_tendsto Φ hadd hsmul (c • Y)) hlim
+
+/-- **`exp_converges`**（`K = ℝ` または `ℂ`、添字の有限集合 `n`）。`S_N := Σ_{m=0}^{N}(1/m!)A^m`、`S := exp(A)` とする。
+- `S_N → S`（主張の `S` の存在。`matrix_exp_series_converges` (1)）。
+- (1a) すべての `v ∈ K^n` について `‖S_N v − S v‖ → 0`。
+- (1b) すべての `i, j` について `(S_N)_{ij} → S_{ij}`。
+- (2) 和と定数倍を保つ `Φ : Mat(n,K) → Mat(n,K)` について、(2a) `‖Φ(Y)‖ ≤ c_Φ‖Y‖`、(2b) `Φ^m` は和と定数倍を保ち
+  `‖Φ^m(Y)‖ ≤ c_Φ^m‖Y‖`、(2c) `T_N(Y) → T(Y)`、(2d) `T` は和と定数倍を保つ。 -/
+theorem exp_converges (A : Matrix n n 𝕂) :
+    (∀ v : n → 𝕂, Tendsto (fun N => ‖WithLp.toLp 2 (matrixExpPartialSum A N *ᵥ v - NormedSpace.exp A *ᵥ v)‖)
+      atTop (𝓝 0)) ∧
+    (∀ i j : n, Tendsto (fun N => matrixExpPartialSum A N i j) atTop (𝓝 (NormedSpace.exp A i j))) ∧
+    ∀ Φ : Matrix n n 𝕂 → Matrix n n 𝕂, (∀ Y Z, Φ (Y + Z) = Φ Y + Φ Z) → (∀ (c : 𝕂) Y, Φ (c • Y) = c • Φ Y) →
+      (∀ Y, ‖Φ Y‖ ≤ expConvergesConstant Φ * ‖Y‖) ∧
+      (∀ m : ℕ, (∀ Y Z, Φ^[m] (Y + Z) = Φ^[m] Y + Φ^[m] Z) ∧ (∀ (c : 𝕂) Y, Φ^[m] (c • Y) = c • Φ^[m] Y) ∧
+        ∀ Y, ‖Φ^[m] Y‖ ≤ expConvergesConstant Φ ^ m * ‖Y‖) ∧
+      (∀ Y, Tendsto (linMapExpPartialSum Φ Y) atTop (𝓝 (linMapExpSum Φ Y))) ∧
+      (∀ Y Z, linMapExpSum Φ (Y + Z) = linMapExpSum Φ Y + linMapExpSum Φ Z) ∧
+      (∀ (c : 𝕂) Y, linMapExpSum Φ (c • Y) = c • linMapExpSum Φ Y) := by
+  have hS := (matrix_exp_series_converges A).1             -- `matrix_exp_series_converges` (1)
+  refine ⟨exp_converges_mulVec_of_tendsto A _ hS, exp_converges_entry_of_tendsto A _ hS,
+    fun Φ hadd hsmul => ⟨exp_converges_linear_map_bound Φ hadd hsmul,
+      exp_converges_linear_map_iterate Φ hadd hsmul, exp_converges_linear_map_series_tendsto Φ hadd hsmul,
+      exp_converges_linear_map_series_add Φ hadd hsmul, exp_converges_linear_map_series_smul Φ hadd hsmul⟩⟩
+
+end Frobenius
+
+end Ising2D

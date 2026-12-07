@@ -358,6 +358,7 @@ export default defineBlocks([
     },
     title: { text: "exp 級数の各点収束（数ベクトルへの作用・成分・行列への線型写像）" },
     labels: ["exp_converges"],
+    lean: ["Ising2D.exp_converges", "Ising2D.exp_converges_entry_of_tendsto"],
     statement: [
       paragraph(["行列と数ベクトルの積は ", ref("mat_mult"), "、非負実数の平方根は ", ref("definition_of_sqrt_r_positive"), "、実数係数の複素数への包含は ", ref("inclusion_rr_to_cc"), " による。"]),
       paragraph([
@@ -2837,6 +2838,7 @@ S_N([0]_K)
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 11 },
     title: { text: "実数の exp は狭義単調増加" },
     labels: ["real_exp_strictly_increasing"],
+    lean: ["Ising2D.real_exp_strictly_increasing", "Ising2D.real_exp_gt_one_of_pos"],
     statement: [
       paragraph([
         math(String.raw`x, y \in \mathbb{R}`),

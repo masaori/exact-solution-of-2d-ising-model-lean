@@ -644,6 +644,8 @@ targets=(
   Ising2D.real_exp_ne_zero
   Ising2D.real_exp_nonneg
   Ising2D.real_exp_positive
+  Ising2D.real_exp_gt_one_of_pos
+  Ising2D.real_exp_strictly_increasing
   Ising2D.NecSuf.mul_map_neg_eq_one
   Ising2D.NecSuf.map_ne_zero
   Ising2D.NecSuf.map_nonneg
@@ -662,6 +664,9 @@ targets=(
   Ising2D.matrix_power_exponent_law_of_necSuf
   Ising2D.real_exp_series_converges
   Ising2D.matrix_exp_series_converges
+  Ising2D.exp_converges
+  Ising2D.exp_converges_entry_of_tendsto
+  Ising2D.end_preserves_matrix_exponential
   Ising2D.commuting_matrix_commutes_with_exp
   "Ising2D.NecSuf.power_exponent_law'"
   "Ising2D.NecSuf.matrixExp_neg_mul_matrixExp'"

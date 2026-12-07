@@ -46,7 +46,7 @@
 | `Ising2D.H1JordanWigner_mulVec_eq_H1` / `V1_generators_mulVec_eq` | **`ηsign=-η` のときの固有ベクトル上の生成子一致**（一般形） | 同 Step 4 |
 | `Ising2D.V1_restriction_epsilon_anticomm_Z` / `V1_restriction_epsilon_anticomm_Y` / `V1_restriction_epsilon_commute_H1JordanWigner` | **`εZ_m = −Z_mε`・`εY_m = −Y_mε`（`tensor_anticommutation_from_single_site` を `X = ε` に）と、`ε` と `G` の括弧の中の可換性**（`G^{(+)}` の段は `V1fixed_generator_mulVec_mem_sector` の証明の中） | `V1_restriction_to_eigenspaces` Step 1, 2 |
 | `Ising2D.V1_restriction_endMap_mul_apply` / `V1_restriction_endMap_smul_apply` / `V1_restriction_endMap_sum_apply` | 記号の固定の「`\widehat{AB} = \hat{A}∘\hat{B}` かつ `A ↦ \hat{A}` は `ℂ`-線型」を値で読んだもの（積、スカラー倍、有限和。`end_is_algebra_isomorphism` の (2)・(1) から） | `V1_restriction_to_eigenspaces` の記号の固定 |
-| `Ising2D.V1_generators_pow_mulVec_eq` / `V1_generator_partialSums_mulVec_eq` / `V1_mulVec_eq_V1pm` | **ベクトル作用の冪を直接帰納し、有限部分和と指数級数の極限を一致させる**（`M>=2`、一般形。Step 6 は本文と一対一でない: 本文は `end_preserves_matrix_exponential` を当て、極限の一意性を三角不等式で示すが、Lean は指数級数の収束を連続な写像 `X ↦ \hat{X}f` で送り、`tendsto_nhds_unique` で閉じる。`end_preserves_matrix_exponential` には具体版が無い） | 同 Step 5, 6 |
+| `Ising2D.V1_generators_pow_mulVec_eq` / `V1_generator_partialSums_mulVec_eq` / `V1_mulVec_eq_V1pm` | **写像の冪 `\hat{G}^n f = (\hat{G}^{(+)})^n f` を帰納し、有限部分和と指数級数の極限を一致させる**（`M>=2`、一般形。Step 6 は本文どおり `end_preserves_matrix_exponential`（`Ising2D.end_preserves_matrix_exponential`）を当て、極限の一意性をノルムの三角不等式の鎖で示す） | 同 Step 5, 6 |
 | `Ising2D.V1_restriction_to_eigenspaces` | **`f ∈ 𝓕^{(+)}`（`evenEigenvectors`）なら `(end(V_1))(f) = (end(V_1^{(+)}))(f)`**（`end` は `def_end_iso` の `Ising2D.endMap`。積と線型性は `Ising2D.end_is_algebra_isomorphism` から読む。Step 3 の `\hat{ε}f = f` は `end_agrees_with_matrix_vector_product` の `Ising2D.endMap_eq_mulVec` で `εf = f` から得る。一般形の `η = 1`。`PartitionFunction/ProjectionAndJordanWigner/ClaimV1RestrictionToEigenspaces.lean`） | `V1_restriction_to_eigenspaces` |
 | `Ising2D.instInvertibleTwoTensorPow` | `Mat(2^M,ℂ)` で `2` が可逆 | `def_epsilon_projectors`（`/2` の意味づけ） |
 | `Ising2D.epsProjPlus` / `epsProjPlus_eq_epsProj` | **`P^{(+)} = (I + ε)/2`**（一般形 `epsProj M η` の `η = 1`） | `def_epsilon_projectors` |
@@ -139,11 +139,10 @@
   導出は `diagonal` と `exp` の可換性を `Matrix.exp_diagonal` で受ける。この事情は導出のファイル `Ising2D/MathematicalTools/MatrixExponentialAndCommutators/ClaimExpOfDiagonalMatrixFromNecSuf.lean` の冒頭に記録した。
   具体版 `matrixExp_diagonal_apply`（同じフォルダの `ClaimExpOfDiagonalMatrix.lean`）は
   `Matrix.exp_diagonal` も必要十分版も使わず、人手の中間目標（対角行列の積・冪・部分和の成分・極限）を証明の中で順にたどる。
-  部分和の極限は Frobenius ノルムを入れた `NormedSpace.exp_series_hasSum_exp'` で得る（このノルムの位相は既定の位相と一致する）。
+  部分和の成分の極限は `exp_converges` (1b) の具体版 `Ising2D.exp_converges` で得る。
   なお `second_transfer_matrix_pauli_form` の「1 因子の `exp` をサイト演算子の `exp` にする」段
   （`Ising2D.exp_smul_sigmaX`）は、`Matrix.Norms.Operator` を証明の中だけで有効にし、
-  級数 `NormedSpace.exp_series_hasSum_exp'` を連続線型写像で移して極限の一意性で閉じている
-  （`PartitionFunction/ProjectionAndJordanWigner/ClaimV1RestrictionToEigenspaces.lean` の `V1_mulVec_eq_V1pm` と同じ手法）。
+  級数 `NormedSpace.exp_series_hasSum_exp'` を連続線型写像で移して極限の一意性（`HasSum.unique`）で閉じている。
 * `Commute.exp_left` / `Commute.exp_right`（同 228, 235 行目）は位相環の設定で使えるので、
   「`ε` が指数の肩と可換なら `exp` とも可換」はノルムを経由せずに済む。
 * 行列の冪のトレースを「道の総和」へ展開する補題は mathlib に**無い**

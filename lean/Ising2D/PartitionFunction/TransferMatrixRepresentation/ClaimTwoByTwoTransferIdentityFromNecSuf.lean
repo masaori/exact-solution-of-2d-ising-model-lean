@@ -17,6 +17,17 @@ namespace Ising2D
 
 open NormedSpace
 
+/-- 必要十分版の仮定 `hE` に渡す、`def_exp` の級数 `exp(tσ^x) = ∑_k (k!)^{-1}(tσ^x)^k`（級数の和として）。
+収束は `def_matrix_norm` の行列ノルムで述べられているので、`matExp_hasSum` と同じノルムを入れて引く。
+`Mat(2, ℂ)` の完備性は成分ごとの位相の積の完備性（`Pi.complete`）で渡す（インスタンスの探索に任せると
+有限次元の一般論 `FiniteDimensional.complete` を経る）。 -/
+theorem exp_smul_pauliX_hasSum (t : ℂ) :
+    HasSum (fun k : ℕ => ((k.factorial : ℂ))⁻¹ • (t • pauliX) ^ k) (exp (t • pauliX)) := by
+  letI : NormedRing (Matrix (Fin 2) (Fin 2) ℂ) := Matrix.frobeniusNormedRing
+  letI : NormedAlgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ) := Matrix.frobeniusNormedAlgebra
+  exact @exp_series_hasSum_exp' ℂ (Matrix (Fin 2) (Fin 2) ℂ) _ _ _ _ _
+    (Pi.complete fun _ : Fin 2 => Fin 2 → ℂ) (t • pauliX)
+
 /-- `exp_smul_pauliX_eq_cosh_add_sinh` を必要十分版の特殊化として導いたもの。 -/
 theorem exp_smul_pauliX_eq_cosh_add_sinh_of_necSuf (t : ℂ) :
     exp (t • pauliX) = Complex.cosh t • (1 : Matrix (Fin 2) (Fin 2) ℂ)

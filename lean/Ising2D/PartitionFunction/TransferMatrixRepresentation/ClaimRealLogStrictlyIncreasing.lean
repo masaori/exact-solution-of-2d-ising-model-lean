@@ -15,12 +15,13 @@
 
 人手の `log` は `def_real_logarithm_positive`（`exp : ℝ → ℝ_{>0}` の逆写像）で、Lean はこれを mathlib の `Real.log` で表す
 （`def_real_logarithm_positive` の Lean の具体版は無い）。その定義の `exp(log y) = y`（`y > 0`）は mathlib の `Real.exp_log`、
-人手が引く `real_exp_strictly_increasing` は mathlib の `Real.exp_lt_exp`（Lean の具体版は無い）で表す。
+人手が引く `real_exp_strictly_increasing` は具体版 `real_exp_strictly_increasing` で引く。
 
 必要十分版は `Ising2D/NecSuf/InverseOfAdditiveToMultiplicativeMap.lean` の `NecSuf.inv_strictMono`、
 具体版をその系として導くのは `ClaimRealLogStrictlyIncreasingFromNecSuf.lean`。
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
 
 namespace Ising2D
 
@@ -34,7 +35,7 @@ theorem real_log_strictly_increasing {u v : ℝ} (hu : 0 < u) (hv : 0 < v) (huv 
     have hvu : v < u :=
       calc v = Real.exp (Real.log v) := (Real.exp_log hv).symm
                                         -- `def_real_logarithm_positive` の `exp(log y) = y`
-        _ < Real.exp (Real.log u) := Real.exp_lt_exp.2 h
+        _ < Real.exp (Real.log u) := real_exp_strictly_increasing _ _ h
                                         -- `log v < log u` と `real_exp_strictly_increasing`
         _ = u := Real.exp_log hu
                                         -- `def_real_logarithm_positive` の `exp(log y) = y`

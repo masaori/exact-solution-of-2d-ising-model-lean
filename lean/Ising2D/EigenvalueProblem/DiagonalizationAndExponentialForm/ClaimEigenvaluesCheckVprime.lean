@@ -46,6 +46,7 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpI
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConverges
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
@@ -566,7 +567,10 @@ theorem Vprime_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
   set Q := F.Qproj T
   set G : ℂ := ((F.gval g T : ℝ) : ℂ)
   have hE := F.partialExpSum_tendsto g
-  -- `E_K → V̌'` を `def_matrix_norm` の `‖E_K − V̌'‖ → 0` で読み、ノルムの式を Frobenius ノルムへ読み替える（人手の行ではない）
+  -- Step 3 の「級数 `Σ_k (1/k!)X̌^k` は `def_matrix_norm` のノルムについて収束する」: 部分和 `E_K → V̌'`（`hE`。
+  -- `matrix_exp_series_converges` (1)）を `‖E_K − V̌'‖ → 0` で読み、ノルムの式を Frobenius ノルムへ読み替える
+  -- （読み替えは人手の行ではない。本文はこの行の根拠に `exp_converges` を引くが、ノルム収束を述べるのは
+  -- `matrix_exp_series_converges` (1) である）
   have hE0 : Tendsto (fun K => ‖F.partialExpSum g K - F.Vprime g‖) atTop (𝓝 0) :=
     ((tensorPow_sequence_tendsto_iff _ _).1 hE).congr fun K => by
       rw [Matrix.frobenius_norm_def, Real.sqrt_eq_rpow]
@@ -615,7 +619,10 @@ theorem Qproj_mul_Vprime (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
   set Q := F.Qproj T
   set G : ℂ := ((F.gval g T : ℝ) : ℂ)
   have hE := F.partialExpSum_tendsto g
-  -- `E_K → V̌'` を `def_matrix_norm` の `‖E_K − V̌'‖ → 0` で読み、ノルムの式を Frobenius ノルムへ読み替える（人手の行ではない）
+  -- Step 3 の「級数 `Σ_k (1/k!)X̌^k` は `def_matrix_norm` のノルムについて収束する」: 部分和 `E_K → V̌'`（`hE`。
+  -- `matrix_exp_series_converges` (1)）を `‖E_K − V̌'‖ → 0` で読み、ノルムの式を Frobenius ノルムへ読み替える
+  -- （読み替えは人手の行ではない。本文はこの行の根拠に `exp_converges` を引くが、ノルム収束を述べるのは
+  -- `matrix_exp_series_converges` (1) である）
   have hE0 : Tendsto (fun K => ‖F.partialExpSum g K - F.Vprime g‖) atTop (𝓝 0) :=
     ((tensorPow_sequence_tendsto_iff _ _).1 hE).congr fun K => by
       rw [Matrix.frobenius_norm_def, Real.sqrt_eq_rpow]

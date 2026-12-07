@@ -18,6 +18,7 @@
 * Step 2（`ε` と `Y_aZ_b`, `εW`, `G`, `G^{(+)}` の可換性）→ `V1_restriction_epsilon_commute_H1JordanWigner` と、
   `V1fixed_generator_mulVec_mem_sector` の証明の中の `G^{(+)}` の段（`Y_aZ_b` との可換性は `commute_of_two_anticomm`）。
 * Step 3〜6 → 下の `mulVec_mem_sector_of_commute_epsilon` から `V1_mulVec_eq_V1pm` まで。
+  Step 6 の `exp` への持ち上げは `end_preserves_matrix_exponential`（`Ising2D.end_preserves_matrix_exponential`）を `A = G`, `A = G^{(+)}` に当てる。
 
 Step 3〜6 の補題は、`ε` の固有値 `η` と境界項の係数 `ηsign` を引数にもつ一般形で書いてある
 （`η = 1`, `ηsign = -1` が人手の `𝓕^{(+)}` と `H_1^{(+)}`）。一般形のまま残すのは、人手の本文から
@@ -35,11 +36,12 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonCommutes
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV1InZYEpsilon
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndIsAlgebraIsomorphism
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndAgreesWithMatrixVectorProduct
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndPreservesMatrixExponential
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.EvenEigenvectors
 
 namespace Ising2D
 
-open Matrix
+open Matrix Filter Topology
 
 variable {M : ℕ}
 
@@ -197,82 +199,80 @@ theorem V1_generators_mulVec_eq {K1 ηsign η : ℂ} (hηsign : ηsign = -η)
   rw [V1_restriction_endMap_smul_apply, V1_restriction_endMap_smul_apply,
     H1JordanWigner_mulVec_eq_H1 hηsign hf]
 
-/-- 人手本文 Step 5: 固有空間の不変性（Step 3）と Step 4 を使い、作用する冪の一致を
-`n` の帰納法で直接示す（`\widehat{G^{n+1}}f = \widehat{G^n}(\hat{G}f)` は `end` が積を保つこと）。 -/
+/-- 人手本文 Step 5: 固有空間の不変性（Step 3）と Step 4 を使い、`\hat{G}^n f = (\hat{G}^{(+)})^n f` を `n` の帰納法で示す。
+写像の冪は `\hat{G}^0 := id`、`\hat{G}^{n+1} := \hat{G}^n ∘ \hat{G}`（Lean の `(endMap A)^[n]`、`Function.iterate_succ_apply`）。 -/
 theorem V1_generators_pow_mulVec_eq {K1 ηsign η : ℂ} (hM : 2 ≤ M)
     (hηsign : ηsign = -η) {f : Conf M → ℂ}
     (hf : endMap (epsilon M) f = η • f) (n : ℕ) :
-    endMap (((Complex.I * K1) • H1JordanWigner M) ^ n) f
-      = endMap (((Complex.I * K1) • H1 M ηsign) ^ n) f := by
+    (endMap ((Complex.I * K1) • H1JordanWigner M))^[n] f
+      = (endMap ((Complex.I * K1) • H1 M ηsign))^[n] f := by
   let A : TensorPow M := (Complex.I * K1) • H1JordanWigner M
   let B : TensorPow M := (Complex.I * K1) • H1 M ηsign
-  change endMap (A ^ n) f = endMap (B ^ n) f
+  change (endMap A)^[n] f = (endMap B)^[n] f
   induction n generalizing f with
-  | zero => rw [pow_zero, pow_zero]
+  | zero => rfl
   | succ n ih =>
       have hAf : endMap (epsilon M) (endMap A f) = η • endMap A f :=
         V1JordanWigner_generator_mulVec_mem_sector hM hf             -- Step 3: `g := \hat{G}f ∈ 𝓕^{(η)}`
       have hABf : endMap A f = endMap B f := V1_generators_mulVec_eq hηsign hf   -- Step 4
-      rw [pow_succ, pow_succ, V1_restriction_endMap_mul_apply, V1_restriction_endMap_mul_apply,
-        ih hAf, hABf]
+      calc (endMap A)^[n + 1] f
+          = (endMap A)^[n] (endMap A f) := Function.iterate_succ_apply _ _ _  -- 写像の冪の定義
+        _ = (endMap B)^[n] (endMap A f) := ih hAf                    -- 帰納法の仮定を `g ∈ 𝓕^{(η)}` に適用
+        _ = (endMap B)^[n] (endMap B f) := by rw [hABf]              -- Step 4 の `g = \hat{G}^{(+)}f`
+        _ = (endMap B)^[n + 1] f := (Function.iterate_succ_apply _ _ _).symm  -- 写像の冪の定義
 
-/-- 人手本文 Step 6: Step 5 を各項へ適用すると、指数級数の有限部分和は一致する。 -/
+/-- 人手本文 Step 6: Step 5 を各 `n ∈ {0,…,N}` に適用すると、部分和 `S_N := Σ_{n=0}^{N} (1/n!)\hat{G}^n f` と
+`S_N^{(+)}` は一致する。 -/
 theorem V1_generator_partialSums_mulVec_eq {K1 ηsign η : ℂ} (hM : 2 ≤ M)
     (hηsign : ηsign = -η) {f : Conf M → ℂ}
     (hf : endMap (epsilon M) f = η • f) (N : ℕ) :
-    (∑ n ∈ Finset.range N, ((Nat.factorial n : ℂ))⁻¹ •
-        endMap (((Complex.I * K1) • H1JordanWigner M) ^ n) f)
-      = ∑ n ∈ Finset.range N, ((Nat.factorial n : ℂ))⁻¹ •
-        endMap (((Complex.I * K1) • H1 M ηsign) ^ n) f := by
+    (∑ n ∈ Finset.range (N + 1), ((Nat.factorial n : ℂ))⁻¹ •
+        (endMap ((Complex.I * K1) • H1JordanWigner M))^[n] f)
+      = ∑ n ∈ Finset.range (N + 1), ((Nat.factorial n : ℂ))⁻¹ •
+        (endMap ((Complex.I * K1) • H1 M ηsign))^[n] f := by
   apply Finset.sum_congr rfl
   intro n _
   rw [V1_generators_pow_mulVec_eq hM hηsign hf n]
 
-/-- 人手本文 Step 6（`exp` への持ち上げ）に当たる段。**この証明は人手本文の Step 6 と一対一でない。**
-
-人手本文は `end_preserves_matrix_exponential` を `A = G` と `A = G^{(+)}` に当てて
-`(end(exp(G)))(f) = lim_N Σ_{n≤N} (1/n!)\hat{G}^n f` を得、Step 5 で部分和 `S_N = S_N^{(+)}` を示し、
+/-- 人手本文 Step 6（`exp` への持ち上げ）。`end_preserves_matrix_exponential` を `A = G` と `A = G^{(+)}` に当てて
+`(end(exp(G)))(f) = lim_N S_N`、`(end(exp(G^{(+)})))(f) = lim_N S_N^{(+)}` を得、Step 5 の `S_N = S_N^{(+)}` から、
 同じ点列の二つの極限 `α, β` が等しいことを `matrix_norm_triangle_inequality` のノルムの非負性・三角不等式・非退化性
-（`0 ≤ ‖α−β‖ ≤ ‖α−S_N‖ + ‖S_N−β‖ → 0`）で示す。
-Lean はこの二つを次のように置き換えている。
-- `end_preserves_matrix_exponential` の代わりに、行列の指数級数の収束（`def_exp`。Lean は `matExp_hasSum`）を、
-  和を保つ（`end_is_algebra_isomorphism` (1)）連続な写像 `X ↦ \hat{X}f`（`\hat{X}f = Σ_{I,J} X_{I,J}Θ_{I,J}(f)` は `X` の成分の有限和）で
-  送る（`HasSum.map`）。`end_preserves_matrix_exponential` には具体版の宣言が無く（本文のブロックに欄 `lean` が無い）、
-  Lean はこの主張を経由していない。
-- 極限の一意性は、三角不等式の鎖ではなく mathlib の `tendsto_nhds_unique`（ハウスドルフ空間での極限の一意性）で閉じる。
-
-`V_1 = exp(G)` は `V1_in_Z_Y_epsilon` による。 -/
+（`0 ≤ ‖α−β‖ ≤ ‖α−S_N‖ + ‖S_N−β‖ → 0`）で示す。ノルムは `def_matrix_norm` の `𝓕 = ℂ^{2^M}` のノルム
+（Lean の `‖WithLp.toLp 2 ·‖`）である。`V_1 = exp(G)` は `V1_in_Z_Y_epsilon` による。 -/
 theorem V1_mulVec_eq_V1pm {K1 : ℝ} {ηsign η : ℂ} (hM : 2 ≤ M)
     (hηsign : ηsign = -η) {f : Conf M → ℂ}
     (hf : endMap (epsilon M) f = η • f) :
     endMap (V1 M K1) f = endMap (V1pm M K1 ηsign) f := by
   let A : TensorPow M := (Complex.I * K1) • H1JordanWigner M
   let B : TensorPow M := (Complex.I * K1) • H1 M ηsign
-  let applyTo : TensorPow M →+ (Conf M → ℂ) :=
-    AddMonoidHom.mk' (fun X => endMap X f)
-      (fun X Y => congrFun ((end_is_algebra_isomorphism M).1.1 X Y) f)
-  have hcont : Continuous applyTo := by
-    show Continuous fun X : TensorPow M => ∑ I : Conf M, ∑ J : Conf M, X I J • endTheta I J f
-    exact continuous_finsetSum _ fun I _ => continuous_finsetSum _ fun J _ =>
-      (continuous_id.matrix_elem I J).smul continuous_const
-  have hAseries := (matExp_hasSum A).map applyTo hcont
-  have hBseries := (matExp_hasSum B).map applyTo hcont
-  have hterm : ∀ X : TensorPow M, ∀ k : ℕ,
-      applyTo (((k.factorial : ℂ))⁻¹ • X ^ k) = ((k.factorial : ℂ))⁻¹ • endMap (X ^ k) f :=
-    fun X k => V1_restriction_endMap_smul_apply _ _ _
-  have hexp : endMap (matExp A) f = endMap (matExp B) f := by
-    have hpartial :
-        (fun N : ℕ => ∑ n ∈ Finset.range N, (applyTo ∘ fun k : ℕ => ((k.factorial : ℂ))⁻¹ • A ^ k) n)
-          = (fun N : ℕ => ∑ n ∈ Finset.range N,
-              (applyTo ∘ fun k : ℕ => ((k.factorial : ℂ))⁻¹ • B ^ k) n) := by
-      funext N
-      simp only [Function.comp_apply, hterm]
-      exact V1_generator_partialSums_mulVec_eq hM hηsign hf N
-    apply tendsto_nhds_unique hAseries.tendsto_sum_nat
-    rw [hpartial]
-    exact hBseries.tendsto_sum_nat
+  set α := endMap (NormedSpace.exp A) f
+  set β := endMap (NormedSpace.exp B) f
+  set S : ℕ → (Conf M → ℂ) := fun N =>
+    ∑ n ∈ Finset.range (N + 1), ((Nat.factorial n : ℂ))⁻¹ • (endMap A)^[n] f
+  -- `end_preserves_matrix_exponential`（`A = G`）: `‖S_N − α‖ → 0`
+  have hα : Tendsto (fun N => ‖WithLp.toLp 2 (S N - α)‖) atTop (𝓝 0) :=
+    end_preserves_matrix_exponential A f
+  -- `end_preserves_matrix_exponential`（`A = G^{(+)}`）と Step 5 の `S_N^{(+)} = S_N`: `‖S_N − β‖ → 0`
+  have hβ : Tendsto (fun N => ‖WithLp.toLp 2 (S N - β)‖) atTop (𝓝 0) :=
+    (end_preserves_matrix_exponential B f).congr fun N => by
+      simp only [S]
+      rw [V1_generator_partialSums_mulVec_eq hM hηsign hf N]
+  -- `0 ≤ ‖α−β‖ ≤ ‖α−S_N‖ + ‖S_N−β‖ → 0`
+  have hle : ∀ N, ‖WithLp.toLp 2 (α - β)‖ ≤ ‖WithLp.toLp 2 (S N - α)‖ + ‖WithLp.toLp 2 (S N - β)‖ := fun N =>
+    calc ‖WithLp.toLp 2 (α - β)‖
+        = ‖WithLp.toLp 2 (α - S N) + WithLp.toLp 2 (S N - β)‖ := by
+          rw [← WithLp.toLp_add, sub_add_sub_cancel]       -- `α − β = (α − S_N) + (S_N − β)`
+      _ ≤ ‖WithLp.toLp 2 (α - S N)‖ + ‖WithLp.toLp 2 (S N - β)‖ := norm_add_le _ _  -- 三角不等式
+      _ = ‖WithLp.toLp 2 (S N - α)‖ + ‖WithLp.toLp 2 (S N - β)‖ := by
+          rw [← norm_neg (WithLp.toLp 2 (α - S N)), ← WithLp.toLp_neg, neg_sub]
+  have hzero : ‖WithLp.toLp 2 (α - β)‖ = 0 :=
+    le_antisymm (ge_of_tendsto' (by simpa using hα.add hβ) hle) (norm_nonneg _)  -- `S_N → α` かつ `S_N → β`
+  -- ノルムの非退化性: `α − β = 0`、すなわち `α = β`
+  have hαβ : α = β := by
+    rw [norm_eq_zero, WithLp.toLp_eq_zero] at hzero
+    exact sub_eq_zero.mp hzero
   rw [V1_in_Z_Y_epsilon hM, V1pm]
-  exact hexp
+  exact hαβ
 
 /-- **人手本文 `V1_restriction_to_eigenspaces`**: `M_col ≥ 2` のとき、`f ∈ 𝓕^{(+)}`（`def_even_eigenvectors_of_epsilon`）なら
 `(end(V_1))(f) = (end(V_1^{(+)}))(f)`（両辺は `𝓕^{(+)}` から `𝓕` への写像として一致する）。
