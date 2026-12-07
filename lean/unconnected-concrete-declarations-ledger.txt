@@ -2,12 +2,6 @@
 # 行は減らすだけにする。繋いだか消した宣言の行は同じ回に消す。
 Ising2D.CheckFermiSetup.Vprime_mulVec_of_mem_range
 Ising2D.IsEigenvalue
-Ising2D.TVPlus_apply_eq_conj
-Ising2D.antiperiodic_complex_exp_sum
-Ising2D.antiperiodic_complex_exp_sum_dvd
-Ising2D.antiperiodic_complex_exp_sum_not_dvd
-Ising2D.antiperiodic_exp_sum
-Ising2D.antiperiodic_exp_sum_dvd
 Ising2D.charPoly_factor_thetaTilde
 Ising2D.checkIndex_conj
 Ising2D.checkPhase_period_for_checkZY
@@ -25,20 +19,17 @@ Ising2D.det_AMat_thetaTilde_eq_one
 Ising2D.det_eq_zero_of_ne_zero_mulVec_eq_zero
 Ising2D.det_mul_v0_eq_zero
 Ising2D.det_mul_v1_eq_zero
-Ising2D.dvd_sub_iff_eq
 Ising2D.eigenvalue_AMat_iff
 Ising2D.epsilon_eq_i_pow_smul_zyPrefixProduct
 Ising2D.evenOddPartialSum_apply_eq
 Ising2D.evenOddPartialSum_eq
 Ising2D.exists_ne_zero_mulVec_eq_zero_iff_det_fin_two
-Ising2D.expPhase_sum_zero_based
 Ising2D.factor_identity_thetaTilde
 Ising2D.gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq
 Ising2D.isUnit_checkVprime
 Ising2D.lambdaPlusR_ne_lambdaMinusR
 Ising2D.lambda_mul_lambda_thetaTilde
 Ising2D.lambda_separation
-Ising2D.matExpUnits_conj_eq_tsum
 Ising2D.max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus
 Ising2D.mulVec_row0_ne_zero
 Ising2D.mulVec_row0_zero_row1_ne_zero
@@ -52,12 +43,10 @@ Ising2D.riemann_sum_to_integral_indep_delta
 Ising2D.sigmaZ_nextSite_of_last
 Ising2D.sq_I_absGamma2
 Ising2D.sq_absGamma2
-Ising2D.sum_checkPhase
 Ising2D.thetaTilde_ne
 Ising2D.thetaTilde_of_self_conj
 Ising2D.thetaTilde_one_sub
 Ising2D.thetaTilde_period_for_checkZY
 Ising2D.thetaTilde_sub
-Ising2D.two_real_inclusion_sub_one
 Ising2D.zyPrefixProduct
 Ising2D.zyPrefixProduct_eq_neg_i_pow_smul_xString

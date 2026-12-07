@@ -26,7 +26,7 @@
 | `Ising2D.V1_plus_square_root_property`（章 010） | `((V_1^{(+)})^{1/2})^2 = V_1^{(+)}` | `V1_plus_square_root_property` |
 | `Ising2D.TVPlus` | `T_{(V^{(+)})}`（写像 `TensorPow M → TensorPow M`） | `def_T_V_plus` |
 | `Ising2D.TV_V1plusHalfUnits_V2Units` | 人手の `V_2` で作った `T_{(V^{(+)})}` は `TVPlus` の `s_2 = sinh 2K_2`, `K_2^*` での値 | `def_T_V_plus` |
-| `Ising2D.TVPlus_eq_TConj` / `TVPlus_apply_eq_conj` | `T_{(V^{(+)})} = T_{V^{(+)}}` | `T_V_plus_is_conjugation` |
+| `Ising2D.TVPlus_eq_TConj` | `T_{(V^{(+)})} = T_{V^{(+)}}` | `T_V_plus_is_conjugation` |
 | `Ising2D.checkPhase_mul_neg_chain`（`ClaimNestedCommutator.lean`） | `e^{-iθ~_μ} e^{iθ~_μ} = 1`（帰納段階で使う唯一の位相の性質。準備（位相の積）の 4 行と 1 対 1 の `calc`。`M_col ≠ 0` を取らない `checkPhase_mul_neg` は `ClaimNestedCommutatorFromNecSuf.lean` の導出が使う） | `nesting_of_commutator_of_H_and_check_Z` の proof |
 | `Ising2D.comm_smul_smul` | `[αX, βW] = αβ[X, W]`（帰納段階の行が引く `commutator_of_scalar_multiples` の `Mat(2^M, ℂ)` の具体版 `Ising2D.commutator_of_scalar_multiples_tensorPow` を、括弧 `⁅·,·⁆` で書いたもの） | `nesting_of_commutator_of_H_and_check_Z` の proof |
 | `Ising2D.nesting_H1Plus_checkZ_step_even_to_odd` / `..._step_odd_to_even` ほか 8 本 | 4 式それぞれの帰納段階 1（`n` 偶数 → `n+1` 奇数）・帰納段階 2（`n` 奇数 → `n+1` 偶数）の鎖（`C_{n+1} = [K_1H_1^{(+)}, C_n]` と帰納法の仮定 → 双線型性 → (A)〜(D) → スカラーの整理） | 同上 |

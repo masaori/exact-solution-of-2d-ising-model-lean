@@ -85,22 +85,4 @@ theorem expPhase_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
       exact Finset.sum_congr rfl fun j _ => by rw [pow_succ, mul_comm]
     rw [hsplit, geom_sum_eq hr1, hrM, sub_self, zero_div, mul_zero]
 
-/-- `Fin M` の 2 元 `j, m` について、人手の添字 `finIndexToZZ M j, finIndexToZZ M m ∈ {1, …, M}` の差が `M` で割り切れることと `j = m` は同値である
-（原文の「`|m - j| < M` だから `m ≡ j (mod M)` と `m = j` は同値」）。
-`|m - j| < M` は全単射の補題 `finIndexToZZ_bijective_onto_index_set` の値の範囲 `1 ≤ finIndexToZZ M j ≤ ι_{ℕ→ℤ}(M)` から、
-像が等しければサイトが等しいことは同じ補題の単射から出す。 -/
-theorem dvd_sub_iff_eq {M : ℕ} (j m : Fin M) :
-    ((M : ℤ) ∣ finIndexToZZ M j - finIndexToZZ M m) ↔ j = m := by
-  constructor
-  · intro h
-    have hj := ((finIndexToZZ_bijective_onto_index_set M).2.1 j)
-    have hm := ((finIndexToZZ_bijective_onto_index_set M).2.1 m)
-    rw [inclusionNNtoZZ_eq_natCast] at hj hm
-    have habs : |finIndexToZZ M j - finIndexToZZ M m| < (M : ℤ) := by
-      rw [abs_lt]; constructor <;> omega
-    have := Int.eq_zero_of_abs_lt_dvd h habs
-    exact (finIndexToZZ_bijective_onto_index_set M).1 j m (by omega)
-  · rintro rfl
-    simp
-
 end Ising2D

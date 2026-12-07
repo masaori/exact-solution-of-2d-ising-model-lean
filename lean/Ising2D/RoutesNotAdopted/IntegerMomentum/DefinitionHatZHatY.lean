@@ -29,6 +29,7 @@
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionExpPhase
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZY
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionIndexSetFromOneToN
 
 namespace Ising2D
 
@@ -144,5 +145,28 @@ theorem hatZPlus_eq_hatZMinus_sub (hM : M ≠ 0) (μ : ℤ) :
       rw [firstSign_of_val_ne_zero hjv, one_mul, sub_self]
   rw [eq_sub_iff_add_eq, ← hsub]
   abel
+
+/-! ## 本文から退避した経路の記録の中だけで使う、サイトの添字の差の整除
+
+本文の章の具体版は使わない。この記録（整数運動量の経路と、`ClaimsUnusedByChapterGoals/ClaimH1H2ViaCheckZY.lean`）の
+`δ^M` で添字を一つに決める段だけが使うので、ここに置く。 -/
+
+/-- `Fin M` の 2 元 `j, m` について、人手の添字 `finIndexToZZ M j, finIndexToZZ M m ∈ {1, …, M}` の差が `M` で割り切れることと `j = m` は同値である
+（原文の「`|m - j| < M` だから `m ≡ j (mod M)` と `m = j` は同値」）。
+`|m - j| < M` は全単射の補題 `finIndexToZZ_bijective_onto_index_set` の値の範囲 `1 ≤ finIndexToZZ M j ≤ ι_{ℕ→ℤ}(M)` から、
+像が等しければサイトが等しいことは同じ補題の単射から出す。 -/
+theorem dvd_sub_iff_eq {M : ℕ} (j m : Fin M) :
+    ((M : ℤ) ∣ finIndexToZZ M j - finIndexToZZ M m) ↔ j = m := by
+  constructor
+  · intro h
+    have hj := ((finIndexToZZ_bijective_onto_index_set M).2.1 j)
+    have hm := ((finIndexToZZ_bijective_onto_index_set M).2.1 m)
+    rw [inclusionNNtoZZ_eq_natCast] at hj hm
+    have habs : |finIndexToZZ M j - finIndexToZZ M m| < (M : ℤ) := by
+      rw [abs_lt]; constructor <;> omega
+    have := Int.eq_zero_of_abs_lt_dvd h habs
+    exact (finIndexToZZ_bijective_onto_index_set M).1 j m (by omega)
+  · rintro rfl
+    simp
 
 end Ising2D

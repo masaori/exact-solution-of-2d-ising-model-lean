@@ -1267,7 +1267,7 @@ Y_\nu Y_\mu
     },
     title: null,
     labels: ["exp_X_Y_exp_-X"],
-    lean: ["Ising2D.matExp_conj_eq_tsum", "Ising2D.hasSum_matExp_conj", "Ising2D.matExpUnits_conj_eq_tsum"],
+    lean: ["Ising2D.exp_X_Y_exp_neg_X", "Ising2D.matExp_conj_eq_tsum", "Ising2D.hasSum_matExp_conj"],
     statement: [
       paragraph([
         math(String.raw`d\in\mathbb{Z}_{\ge 1}`),
@@ -1850,7 +1850,7 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 4 },
     title: { tex: String.raw`\tilde\theta_\mu \text{ と指数和 } \sum_{\mu=1}^{M_{\mathrm{col}}}\exp(ik\tilde\theta_\mu)` },
     labels: ["antiperiodic_exp_sum"],
-    lean: ["Ising2D.antiperiodic_exp_sum", "Ising2D.antiperiodic_complex_exp_sum", "Ising2D.antiperiodic_exp_sum_dvd", "Ising2D.antiperiodic_exp_sum_not_dvd", "Ising2D.antiperiodic_complex_exp_sum_dvd", "Ising2D.antiperiodic_complex_exp_sum_not_dvd", "Ising2D.antiperiodic_exp_sum_zero", "Ising2D.antiperiodic_complex_exp_sum_zero", "Ising2D.antiperiodic_exp_sum_nonzero_of_abs_lt", "Ising2D.antiperiodic_complex_exp_sum_nonzero_of_abs_lt"],
+    lean: ["Ising2D.antiperiodic_complex_exp_sum_dvd", "Ising2D.antiperiodic_complex_exp_sum_not_dvd", "Ising2D.antiperiodic_exp_sum_dvd", "Ising2D.antiperiodic_exp_sum_not_dvd", "Ising2D.antiperiodic_complex_exp_sum_zero", "Ising2D.antiperiodic_complex_exp_sum_nonzero_of_abs_lt"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -4347,7 +4347,7 @@ V^{(+)}
     origin: { path: "structured-latex/content/014_even_sector_T_action.ts", ordinal: 3 },
     title: { tex: String.raw`T_{(V^{(+)})} = T_{V^{(+)}}` },
     labels: ["T_V_plus_is_conjugation"],
-    lean: ["Ising2D.TVPlus_eq_TConj", "Ising2D.TVPlus_apply_eq_conj"],
+    lean: ["Ising2D.TVPlus_eq_TConj"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),

@@ -576,7 +576,7 @@ targets=(
   Ising2D.pauli_y_times_pauli_x
   Ising2D.hasSum_matExp_conj
   Ising2D.matExp_conj_eq_tsum
-  Ising2D.matExpUnits_conj_eq_tsum
+  Ising2D.exp_X_Y_exp_neg_X
   Ising2D.matrix_exp_conjugation
   Ising2D.adConj
   Ising2D.matExpUnits_inv_eq_matExp_neg
@@ -1478,7 +1478,7 @@ targets=(
   Ising2D.checkPhase_eq_exp
   Ising2D.checkPhase_M
   Ising2D.expPhase_sum_zero_based
-  Ising2D.antiperiodic_exp_sum
+  Ising2D.antiperiodic_exp_sum_closed_form
   Ising2D.sum_checkPhase
   Ising2D.antiperiodic_exp_sum_dvd
   Ising2D.antiperiodic_exp_sum_not_dvd

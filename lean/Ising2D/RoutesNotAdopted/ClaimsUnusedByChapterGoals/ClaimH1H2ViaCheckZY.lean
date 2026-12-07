@@ -43,6 +43,66 @@ private theorem dvd_sub_iff_eq_valInH1H2ViaCheckZY {M : ℕ} (j m : Fin M) :
   simp only [finIndexToZZ, inclusionNNtoZZ_eq_natCast, add_sub_add_right_eq_sub] at h
   exact h
 
+/-! ## 本文から退避した経路の記録の中だけで使う、反周期的指数和の閉形式
+
+本文 `antiperiodic_exp_sum` は和を「`k = lM_col` なら `(M_col)_ℂ(-1_ℂ)^l`、`M_col ∤ k` なら `0_ℂ`」と場合分けで述べ、
+本文の章の具体版はその二つの場合と「とくに」（`ClaimAntiperiodicExpSum.lean`）だけを使う。下の三つは、場合分けをせずに
+定数位相を括り出した閉形式 `∑_{μ=1}^{M} e^{ikθ~_μ} = e^{-iπk/M} M δ^M_{(k,0)}` とその補助で、本文に対応する主張が無く、
+この記録の `μ` の和を潰す段だけが使うので、ここに置く。 -/
+
+/-- `∑_{μ=0}^{M-1} exp(-2π√-1 μ k/M) = M δ^M_{(k,0)}`。
+
+`expPhase_sum`（`∑_{μ=1}^{M}`）と値が等しいこと（`μ=0` の項と `μ=M` の項が
+どちらも `1`）を、位相因子を 1 つずらして示す。 -/
+theorem expPhase_sum_zero_based (hM : M ≠ 0) (k : ℤ) :
+    ∑ μ : Fin M, expPhase M (((μ : ℕ) : ℤ) * k) = (M : ℂ) * deltaMod M k 0 := by
+  have hterm : ∀ μ : Fin M,
+      expPhase M (((μ : ℕ) : ℤ) * k)
+        = expPhase M (finIndexToZZ M μ * k) * expPhase M (-k) := by
+    intro μ
+    rw [← expPhase_add]
+    congr 1
+    simp only [finIndexToZZ, inclusionNNtoZZ_eq_natCast]
+    ring
+  rw [Finset.sum_congr rfl fun μ _ => hterm μ, ← Finset.sum_mul, expPhase_sum hM]
+  by_cases hd : (M : ℤ) ∣ k
+  · rw [deltaMod, sub_zero, if_pos hd, mul_one,
+      (expPhase_eq_one_iff hM (-k)).2 ((dvd_neg).2 hd), mul_one]
+  · rw [deltaMod, sub_zero, if_neg hd, mul_zero, zero_mul]
+
+/-- 反周期的指数和の、定数位相を括り出した閉形式:
+
+  `∑_{μ=1}^{M} e^{i k θ~_μ} = e^{-iπk/M} · M δ^M_{(k,0)}`
+
+（左辺の `e^{ikθ~_μ}` は `checkPhase M (-k) (finIndexToZZ M μ)`。） -/
+theorem antiperiodic_exp_sum_closed_form (hM : M ≠ 0) (k : ℤ) :
+    ∑ μ : Fin M, checkPhase M (-k) (finIndexToZZ M μ)
+      = expPhase (2 * M) (-k) * ((M : ℂ) * deltaMod M k 0) := by
+  have hterm : ∀ μ : Fin M,
+      checkPhase M (-k) (finIndexToZZ M μ)
+        = expPhase (2 * M) (-k) * expPhase M (((μ : ℕ) : ℤ) * (-k)) := by
+    intro μ
+    rw [checkPhase, ← expPhase_two_mul hM (((μ : ℕ) : ℤ) * (-k)), ← expPhase_add]
+    congr 1
+    rw [finIndexToZZ, inclusionNNtoZZ_eq_natCast]
+    ring
+  rw [Finset.sum_congr rfl fun μ _ => hterm μ, ← Finset.mul_sum,
+    expPhase_sum_zero_based hM (-k)]
+  congr 2
+  rw [deltaMod, deltaMod, sub_zero, sub_zero]
+  simp only [dvd_neg]
+
+/-- `antiperiodic_exp_sum_closed_form` を、周波数をそのまま（符号を反転せずに）書いた形。 -/
+theorem sum_checkPhase (hM : M ≠ 0) (n : ℤ) :
+    ∑ μ : Fin M, checkPhase M n (finIndexToZZ M μ)
+      = expPhase (2 * M) n * ((M : ℂ) * deltaMod M n 0) := by
+  have h := antiperiodic_exp_sum_closed_form hM (-n)
+  rw [neg_neg] at h
+  rw [h]
+  congr 2
+  rw [deltaMod, deltaMod, sub_zero, sub_zero]
+  simp only [dvd_neg]
+
 /-- 本文から退避した経路の記録の中だけで使う読み替え: `sum_checkPhase` の和の添字の人手の像 `finIndexToZZ M μ` を、Lean の添字の値に 1 を足した形へ戻した形。 -/
 private theorem sum_checkPhase_valInH1H2ViaCheckZY (hM : M ≠ 0) (n : ℤ) :
     ∑ μ : Fin M, checkPhase M n (((μ : ℕ) : ℤ) + 1)

@@ -33,6 +33,11 @@
 * 和の添字は `Fin M`（`0,…,M-1`）で、原文の `μ` の整数像 `μ_ℤ` は名前を付けた写像の像 `finIndexToZZ M μ`（`ι_{ℕ→ℤ}(μ.val) + 1_ℤ`、
   `def_index_set_from_one_to_n`）と書く。
 * 原文は `M ≥ 2` を仮定しているが、本ファイルの主張に必要なのは `M ≠ 0` だけである。
+* 主張の二つの場合は、本文と同じ `Complex.exp` の形 `antiperiodic_complex_exp_sum_dvd`・`antiperiodic_complex_exp_sum_not_dvd` で、
+  どちらも `antiperiodic_complex_exp_sum_eq_checkPhase` で `checkPhase` の和に直し、`checkPhase` の形の
+  `antiperiodic_exp_sum_dvd`・`antiperiodic_exp_sum_not_dvd`（人手の奇偶分割 `antiperiodic_exp_sum_delta_difference` からの鎖）で示す。
+  「とくに」の二つ `antiperiodic_complex_exp_sum_nonzero_of_abs_lt`・`antiperiodic_complex_exp_sum_zero` は、人手どおり
+  同じ主張の非整除の場合と、`l = 0` とした整除の場合から導く。
 * `antiperiodic_exp_sum_not_dvd`（`M ∤ k`）の `calc` と `antiperiodic_exp_sum_dvd` の `l` が偶数・奇数の 2 本の `calc` は、
   人手の鎖（7 行・10 行・8 行）と 1 段ずつ対応する（段のコメントに人手の行を書いた）。ただし偶数の 10 行目・奇数の 8 行目の
   根拠 `(-1_ℂ)^l = ±1_ℂ`（人手は `(-1)^{l+2} = (-1)^l` と `(-1)^0`・`(-1)^1` の値から導く）は、mathlib の `Even.neg_one_zpow`・
@@ -226,28 +231,6 @@ theorem checkPhase_M (hM : M ≠ 0) (μ : ℤ) : checkPhase M (inclusionNNtoZZ M
     rw [this, one_zpow]
   rw [checkPhase, hsplit, expPhase_add, hfull, one_mul, expPhase_two_mul_neg_half hM]
 
-/-! ## `0` 始まりの指数和（`exp_sum` の言い換え） -/
-
-/-- `∑_{μ=0}^{M-1} exp(-2π√-1 μ k/M) = M δ^M_{(k,0)}`。
-
-既存の `expPhase_sum`（`∑_{μ=1}^{M}`）と値が等しいこと（`μ=0` の項と `μ=M` の項が
-どちらも `1`）を、位相因子を 1 つずらして示す。 -/
-theorem expPhase_sum_zero_based (hM : M ≠ 0) (k : ℤ) :
-    ∑ μ : Fin M, expPhase M (((μ : ℕ) : ℤ) * k) = (M : ℂ) * deltaMod M k 0 := by
-  have hterm : ∀ μ : Fin M,
-      expPhase M (((μ : ℕ) : ℤ) * k)
-        = expPhase M (finIndexToZZ M μ * k) * expPhase M (-k) := by
-    intro μ
-    rw [← expPhase_add]
-    congr 1
-    simp only [finIndexToZZ, inclusionNNtoZZ_eq_natCast]
-    ring
-  rw [Finset.sum_congr rfl fun μ _ => hterm μ, ← Finset.sum_mul, expPhase_sum hM]
-  by_cases hd : (M : ℤ) ∣ k
-  · rw [deltaMod, sub_zero, if_pos hd, mul_one,
-      (expPhase_eq_one_iff hM (-k)).2 ((dvd_neg).2 hd), mul_one]
-  · rw [deltaMod, sub_zero, if_neg hd, mul_zero, zero_mul]
-
 /-- 長さ `2M` の有限和を、偶数番目と奇数番目へ分ける。人手証明の有限和の奇偶分割に対応する。 -/
 private theorem sum_range_even_odd {A : Type*} [AddCommMonoid A] (f : ℕ → A) (M : ℕ) :
     ∑ r ∈ Finset.range (2 * M), f r =
@@ -367,36 +350,6 @@ theorem antiperiodic_exp_sum_delta_difference (hM : M ≠ 0) (k : ℤ) :
 
 /-! ## `antiperiodic_exp_sum` 本体 -/
 
-/-- **`antiperiodic_exp_sum` の形式化**:
-
-  `∑_{μ=1}^{M} e^{i k θ~_μ} = e^{-iπk/M} · M δ^M_{(k,0)}`
-
-（左辺の `e^{ikθ~_μ}` は `checkPhase M (-k) (finIndexToZZ M μ)`。）
-
-原文は右辺を「`k = lM` なら `M(-1)^l`、そうでなければ `0`」と場合分けして書いているが、
-`M ∤ k` のときは `δ^M_{(k,0)} = 0` で両者は一致し、`k = lM` のときの前因子
-`expPhase (2M) (-k) = (-1)^l` は下の `antiperiodic_exp_sum_dvd` で評価する。
-
-これは定数位相を括り出す補助的な閉形式であり、人手証明の奇偶分割は
-`antiperiodic_exp_sum_delta_difference` が直接形式化する。 -/
-theorem antiperiodic_exp_sum (hM : M ≠ 0) (k : ℤ) :
-    ∑ μ : Fin M, checkPhase M (-k) (finIndexToZZ M μ)
-      = expPhase (2 * M) (-k) * ((M : ℂ) * deltaMod M k 0) := by
-  have hterm : ∀ μ : Fin M,
-      checkPhase M (-k) (finIndexToZZ M μ)
-        = expPhase (2 * M) (-k) * expPhase M (((μ : ℕ) : ℤ) * (-k)) := by
-    intro μ
-    rw [checkPhase, ← expPhase_two_mul hM (((μ : ℕ) : ℤ) * (-k)), ← expPhase_add]
-    congr 1
-    -- 人手の添字の像 `finIndexToZZ M μ` を Lean の添字の値へ戻して `0` 始まりの和に揃える（この補助的な閉形式だけの Lean の段）
-    rw [finIndexToZZ, inclusionNNtoZZ_eq_natCast]
-    ring
-  rw [Finset.sum_congr rfl fun μ _ => hterm μ, ← Finset.mul_sum,
-    expPhase_sum_zero_based hM (-k)]
-  congr 2
-  rw [deltaMod, deltaMod, sub_zero, sub_zero]
-  simp only [dvd_neg]
-
 /-- 原文の `Complex.exp` の有限和と、計算に使う `checkPhase` の有限和は同じである。 -/
 theorem antiperiodic_complex_exp_sum_eq_checkPhase (hM : M ≠ 0) (k : ℤ) :
     ∑ μ : Fin M, Complex.exp (Complex.I * (k : ℂ) *
@@ -455,25 +408,6 @@ theorem antiperiodic_complex_exp_sum_eq_checkPhase (hM : M ≠ 0) (k : ℤ) :
     hoddR, ← Complex.ofReal_natCast (2 * M), h2MR]
   push_cast
   field_simp
-
-/-- **原文と同じ `Complex.exp` で書いた `antiperiodic_exp_sum`**。 -/
-theorem antiperiodic_complex_exp_sum (hM : M ≠ 0) (k : ℤ) :
-    ∑ μ : Fin M, Complex.exp (Complex.I * (k : ℂ) *
-        (thetaTilde M (finIndexToZZ M μ) : ℂ))
-      = expPhase (2 * M) (-k) * ((M : ℂ) * deltaMod M k 0) := by
-  rw [antiperiodic_complex_exp_sum_eq_checkPhase hM k, antiperiodic_exp_sum hM k]
-
-/-- `antiperiodic_exp_sum` を、周波数をそのまま（符号を反転せずに）書いた形。
-以降の計算ではこちらの形で使う。 -/
-theorem sum_checkPhase (hM : M ≠ 0) (n : ℤ) :
-    ∑ μ : Fin M, checkPhase M n (finIndexToZZ M μ)
-      = expPhase (2 * M) n * ((M : ℂ) * deltaMod M n 0) := by
-  have h := antiperiodic_exp_sum hM (-n)
-  rw [neg_neg] at h
-  rw [h]
-  congr 2
-  rw [deltaMod, deltaMod, sub_zero, sub_zero]
-  simp only [dvd_neg]
 
 /-- 人手 `antiperiodic_exp_sum` の `l` が偶数の鎖の 8 行目の根拠
 `2_ℂ - 1_ℂ = (2_ℝ - 1_ℝ, 0_ℝ) = (1_ℝ, 0_ℝ) = 1_ℂ`（`inclusion_rr_to_cc`・`definition_of_cc`・
@@ -635,11 +569,15 @@ theorem antiperiodic_complex_exp_sum_not_dvd (hM : M ≠ 0) {k : ℤ}
   rw [antiperiodic_complex_exp_sum_eq_checkPhase hM k,
     antiperiodic_exp_sum_not_dvd hM hk]
 
-/-- **原文の「とくに」の非零の場合**: `|k| < M` かつ `k ≠ 0` なら和は `0`。 -/
-theorem antiperiodic_exp_sum_nonzero_of_abs_lt (hM : M ≠ 0) {k : ℤ}
+/-- **原文と同じ `Complex.exp` で書いた「とくに」の非零の場合**: `|k| < M` かつ `k ≠ 0` なら和は `0`。
+
+人手の「とくに」の前半のとおり、`M_col ∣ k` を仮定すると `k = 0` となって矛盾することから `M_col ∤ k` を出し、
+同じ主張の非整除の場合 `antiperiodic_complex_exp_sum_not_dvd` を当てる。 -/
+theorem antiperiodic_complex_exp_sum_nonzero_of_abs_lt (hM : M ≠ 0) {k : ℤ}
     (hklt : |k| < (M : ℤ)) (hk0 : k ≠ 0) :
-    ∑ μ : Fin M, checkPhase M (-k) (finIndexToZZ M μ) = 0 := by
-  apply antiperiodic_exp_sum_not_dvd hM
+    ∑ μ : Fin M, Complex.exp (Complex.I * (k : ℂ) *
+        (thetaTilde M (finIndexToZZ M μ) : ℂ)) = 0 := by
+  apply antiperiodic_complex_exp_sum_not_dvd hM                       -- 人手「上の非整除の場合から和は 0_ℂ」
   intro hd
   rcases hd with ⟨l, hl⟩
   -- 人手証明の `k = lM_col`。Lean の整除 `M ∣ k` は `k = M·l` を与えるので、ℤ の乗法の交換律で並べ替える。
@@ -681,34 +619,21 @@ theorem antiperiodic_exp_sum_nonzero_of_abs_lt (hM : M ≠ 0) {k : ℤ}
       _ = 0 := int_zero_times_is_zero (M : ℤ)                             -- `int_zero_times_is_zero`（`x → M_col`）
   exact hk0 hk_zero
 
-/-- **原文と同じ `Complex.exp` で書いた「とくに」の非零の場合**。 -/
-theorem antiperiodic_complex_exp_sum_nonzero_of_abs_lt (hM : M ≠ 0) {k : ℤ}
-    (hklt : |k| < (M : ℤ)) (hk0 : k ≠ 0) :
-    ∑ μ : Fin M, Complex.exp (Complex.I * (k : ℂ) *
-        (thetaTilde M (finIndexToZZ M μ) : ℂ)) = 0 := by
-  rw [antiperiodic_complex_exp_sum_eq_checkPhase hM k,
-    antiperiodic_exp_sum_nonzero_of_abs_lt hM hklt hk0]
+/-- **原文と同じ `Complex.exp` で書いた「とくに」の零の場合**: `k = 0` なら和は `M`。
 
-/-- **原文の「とくに」の零の場合**: `k = 0` なら和は `M`。 -/
-theorem antiperiodic_exp_sum_zero (_hM : M ≠ 0) :
-    ∑ μ : Fin M, checkPhase M 0 (finIndexToZZ M μ) = (M : ℂ) := by
-  calc
-    ∑ μ : Fin M, checkPhase M 0 (finIndexToZZ M μ)
-        = (M : ℂ) * (-1 : ℂ) ^ (0 : ℤ) := by
-            simpa using antiperiodic_exp_sum_dvd _hM 0
-    _ = (M : ℂ) * 1 := by rw [zpow_zero]
-    _ = (M : ℂ) := by rw [complex_numbers_form_a_field_mul_one]
-
-/-- **原文と同じ `Complex.exp` で書いた「とくに」の零の場合**。 -/
+人手の「とくに」の後半のとおり、同じ主張の整除の場合 `antiperiodic_complex_exp_sum_dvd` を `l = 0` で当て、
+`(M_col)_ℂ(-1_ℂ)^0 = (M_col)_ℂ·1_ℂ = (M_col)_ℂ` の 2 行で閉じる。 -/
 theorem antiperiodic_complex_exp_sum_zero (hM : M ≠ 0) :
     ∑ μ : Fin M, Complex.exp (Complex.I * (0 : ℂ) *
         (thetaTilde M (finIndexToZZ M μ) : ℂ)) = (M : ℂ) := by
   calc
     ∑ μ : Fin M, Complex.exp (Complex.I * (0 : ℂ) *
         (thetaTilde M (finIndexToZZ M μ) : ℂ))
-        = ∑ μ : Fin M, checkPhase M 0 (finIndexToZZ M μ) := by
-            simpa only [Int.cast_zero, neg_zero] using
-              antiperiodic_complex_exp_sum_eq_checkPhase hM 0
-    _ = (M : ℂ) := antiperiodic_exp_sum_zero hM
+        = ∑ μ : Fin M, Complex.exp (Complex.I * (((0 : ℤ) * (M : ℤ) : ℤ) : ℂ) *
+            (thetaTilde M (finIndexToZZ M μ) : ℂ)) := by
+            rw [zero_mul, Int.cast_zero]                                -- 人手「`k = 0` では `l = 0`」（`k = 0·M_col`）
+    _ = (M : ℂ) * (-1 : ℂ) ^ (0 : ℤ) := antiperiodic_complex_exp_sum_dvd hM 0  -- 人手「`l = 0` とした整除の場合」
+    _ = (M : ℂ) * 1 := by rw [zpow_zero]                                -- `(-1_ℂ)^0 = 1_ℂ`
+    _ = (M : ℂ) := by rw [complex_numbers_form_a_field_mul_one]         -- `complex_numbers_form_a_field`
 
 end Ising2D

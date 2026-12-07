@@ -306,11 +306,4 @@ theorem TVPlus_eq_TConj {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
         Units.ext (by rw [hunit.unit_spec]; rfl)]
                           -- `def_V_plus` の `V^{(+)} := (SV_2)S`、準備の `T_g = T'_g` を `g → V^{(+)}` に
 
-/-- **原文 `T_V_plus_is_conjugation` を値で書いた版**。 -/
-theorem TVPlus_apply_eq_conj {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) (x : TensorPow M) :
-    TV (V1plusHalfUnits M K1) (V2Units M hK2) x =
-      VPlusOfTransfer M K1 K2 * x *
-        (((VPlusOfTransferUnits M hK2 K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := by
-  rw [TVPlus_eq_TConj hK2, TConj_apply, VPlusOfTransferUnits_val]
-
 end Ising2D

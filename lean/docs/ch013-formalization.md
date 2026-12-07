@@ -28,16 +28,15 @@
 | `Ising2D.checkPhase_eq_exp` | `checkPhase` が原文の `e^{-ikθ~_μ}` そのものであること | 同上 |
 | `Ising2D.expPhase_two_mul` | `expPhase (2M) (2n) = expPhase M n`（偶数周波数は `M` 乗根） | 同上 |
 | `Ising2D.expPhase_two_mul_half` | `expPhase (2M) M = -1`（**反周期性の正体**） | `half_integer_phase_antiperiodicity` |
-| `Ising2D.expPhase_sum_zero_based` | `∑_{μ=0}^{M-1} e^{-2π√-1 μk/M} = M δ^M_{k,0}` | 同上（補助） |
+| `Ising2D.expPhase_sum_zero_based`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimH1H2ViaCheckZY.lean`） | `∑_{μ=0}^{M-1} e^{-2π√-1 μk/M} = M δ^M_{k,0}`（退避した経路の記録だけが使う） | 同上（補助） |
 | `Ising2D.antiperiodic_exp_sum_delta_difference` | 直前のデルタ差を内部表現 `checkPhase` で書いたもの | 同上（補助） |
-| `Ising2D.antiperiodic_complex_exp_sum` | 定数位相を括り出した補助的な閉形式 `∑_{μ=1}^{M} e^{ikθ~_μ} = e^{-iπk/M} M δ^M_{k,0}` | `antiperiodic_exp_sum`（補助） |
-| `Ising2D.antiperiodic_exp_sum` | 直前の補助的な閉形式を内部表現 `checkPhase` で書いたもの | 同上（補助） |
+| `Ising2D.antiperiodic_exp_sum_closed_form`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimH1H2ViaCheckZY.lean`） | 定数位相を括り出した補助的な閉形式 `∑_{μ=1}^{M} e^{ikθ~_μ} = e^{-iπk/M} M δ^M_{k,0}` を内部表現 `checkPhase` で書いたもの（本文に対応する主張は無く、退避した経路の記録だけが使う） | `antiperiodic_exp_sum`（補助） |
 | `Ising2D.antiperiodic_complex_exp_sum_dvd` | 本文と同じ `Complex.exp` で、`k = lM` のとき和は `M(-1)^l` | 同上 |
 | `Ising2D.antiperiodic_complex_exp_sum_not_dvd` | 本文と同じ `Complex.exp` で、`M ∤ k` のとき和は `0` | 同上 |
-| `Ising2D.antiperiodic_complex_exp_sum_nonzero_of_abs_lt` | 本文と同じ `Complex.exp` で、`|k|<M, k\ne0` のとき和は `0` | 同上（「とくに」） |
-| `Ising2D.antiperiodic_complex_exp_sum_zero` | 本文と同じ `Complex.exp` で、`k=0` のとき和は `M` | 同上（「とくに」） |
-| `Ising2D.antiperiodic_exp_sum_dvd` / `antiperiodic_exp_sum_not_dvd` / `antiperiodic_exp_sum_nonzero_of_abs_lt` / `antiperiodic_exp_sum_zero`（`ClaimAntiperiodicExpSum.lean`） | 直前四主張を内部表現 `checkPhase` で書いたもの | 同上（補助） |
-| `Ising2D.sum_checkPhase` | 上を周波数そのままで書いた形（以降の計算で使う） | 同上 |
+| `Ising2D.antiperiodic_complex_exp_sum_nonzero_of_abs_lt` | 本文と同じ `Complex.exp` で、`|k|<M, k\ne0` のとき和は `0`（`antiperiodic_complex_exp_sum_not_dvd` から） | 同上（「とくに」） |
+| `Ising2D.antiperiodic_complex_exp_sum_zero` | 本文と同じ `Complex.exp` で、`k=0` のとき和は `M`（`antiperiodic_complex_exp_sum_dvd` の `l = 0` から） | 同上（「とくに」） |
+| `Ising2D.antiperiodic_exp_sum_dvd` / `antiperiodic_exp_sum_not_dvd`（`ClaimAntiperiodicExpSum.lean`） | `dvd`・`not_dvd` の二主張を内部表現 `checkPhase` で書いたもの | 同上（補助） |
+| `Ising2D.sum_checkPhase`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimH1H2ViaCheckZY.lean`） | 閉形式を周波数そのままで書いた形（退避した経路の記録だけが使う） | 同上 |
 | `Ising2D.checkZ`（`DefinitionHalfIntegerModes.lean`） | `check(Z)_μ` | `def_half_integer_checkZ` |
 | `Ising2D.checkY` | `check(Y)_μ` | `def_half_integer_checkY` |
 | `Ising2D.checkPhase_antiperiodic` | `e^{-iMθ~_μ} = -1` | `half_integer_phase_antiperiodicity` |

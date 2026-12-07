@@ -368,7 +368,7 @@ theorem inverse_dft_antiperiodic {M : ℕ} (hM : M ≠ 0) {ξ : K} (hξ : IsPrim
     _ = (∑ μ : Fin M, ξ ^ ((2 * ((μ : ℕ) : ℤ) + 1) * (0 : ℤ))) • x m := by
         rw [sub_self]
       -- 具体版の `antiperiodic_exp_sum` の「とくに」を整数 0 で当てる段。具体版の
-      -- `antiperiodic_exp_sum_zero` と同じく、`k = lM` の場合（`l = 0`。偶数）を当てて `(-1)^0 = 1` で閉じる
+      -- `antiperiodic_complex_exp_sum_zero` と同じく、`k = lM` の場合（`l = 0`。偶数）を当てて `(-1)^0 = 1` で閉じる
     _ = (M : K) • x m := by
         rw [show (0 : ℤ) = 0 * (M : ℤ) from (zero_mul _).symm,
           sum_zpow_antiperiodic_dvd_even hM hξ 0 Even.zero, zpow_zero, mul_one]
