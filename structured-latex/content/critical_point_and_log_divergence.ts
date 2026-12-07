@@ -2244,7 +2244,7 @@ S
     origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 13 },
     title: { tex: String.raw`\left|G''(\kappa) - \frac{1}{2\pi}\log\frac{1}{|\kappa|}\right| \leq \frac{6}{5} \quad \left(0 < |\kappa| \leq \tfrac12\right)` },
     labels: ["second_derivative_log_divergence"],
-    lean: ["Ising2D.second_derivative_log_divergence", "Ising2D.second_derivative_log_divergence_pos", "Ising2D.abs_Gfirst_le", "Ising2D.Gfun_eq_integral_gammaK", "Ising2D.Gfun_kappaK_is_integral_term_of_free_energy"],
+    lean: ["Ising2D.second_derivative_log_divergence", "Ising2D.second_derivative_log_divergence_pos", "Ising2D.abs_Gfirst_le", "Ising2D.Gfun_eq_integral_gammaK", "Ising2D.Gfun_kappaK_is_integral_term_of_free_energy", "Ising2D.hasDerivAt_Gfun", "Ising2D.hasDerivAt_Gfirst"],
     statement: [
       paragraph([
         ref("gamma_derivatives_in_kappa"),
@@ -3291,7 +3291,11 @@ G''(\kappa)
         math(String.raw`\tfrac1e`),
         " をとる（導関数 ",
         math(String.raw`\log\frac1x - 1`),
-        " の符号）。",
+        " の符号。符号は ",
+        ref("real_exp_positive"),
+        " と ",
+        ref("real_log_strictly_increasing"),
+        " で決まる）。",
       ]),
       paragraph([
         "Step 5（主要項）。",
@@ -3402,6 +3406,7 @@ G''(\kappa)
     conversion: {
       status: "added",
       notes: [
+        "2026-12-07（Lean の点検の直し）: Step 4 の x log(1/x) ≤ 1/e の「導関数 log(1/x) − 1 の符号」が実指数関数の正値性と実対数の狭義単調増加を使うのに根拠を書いていなかったので、real_exp_positive と real_log_strictly_increasing を引いた。式と主張は不変。",
         "定数 45 / 49 は最適化していない（証明の各段の評価をそのまま足した結果 42.94 以下）。数値では実際の |f'' − (8/π)log(1/|κ|)| の上限は 1.6 程度である（sagemath/check/055_claim_critical_point/check_05）。",
       ],
     },

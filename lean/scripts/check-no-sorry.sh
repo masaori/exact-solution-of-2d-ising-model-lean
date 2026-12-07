@@ -2687,6 +2687,7 @@ targets=(
   Ising2D.abs_dgammaK_le_one
   Ising2D.continuous_Sfun
   Ising2D.continuous_gammaK
+  Ising2D.Sfun_pos_of_mem_rect
   Ising2D.continuousOn_dgammaK
   Ising2D.continuousOn_d2gammaK
   Ising2D.continuous_Sfun_fixed
@@ -2698,9 +2699,8 @@ targets=(
   Ising2D.Gfun
   Ising2D.Gfirst
   Ising2D.Gsecond
-  Ising2D.isOpen_ne_zero
-  Ising2D.hasDerivAt_Gfun
-  Ising2D.hasDerivAt_Gfirst
+  Ising2D.hasDerivAt_Gfun_pos
+  Ising2D.hasDerivAt_Gfirst_pos
   Ising2D.abs_Gfirst_le_pos
   Ising2D.abs_Gfirst_le
   Ising2D.Sfun_two_pi_sub
@@ -2725,9 +2725,13 @@ targets=(
   Ising2D.Sfun_neg
   Ising2D.gammaK_neg
   Ising2D.Gfun_neg
+  Ising2D.dgammaK_neg
+  Ising2D.d2gammaK_neg
   Ising2D.Gfirst_eq_neg_Gfirst_neg
   Ising2D.abs_Gfirst_neg
   Ising2D.Gsecond_eq_Gsecond_neg
+  Ising2D.hasDerivAt_Gfun
+  Ising2D.hasDerivAt_Gfirst
   Ising2D.Gsecond_neg
   Ising2D.second_derivative_log_divergence
   Ising2D.second_derivative_log_divergence_abs

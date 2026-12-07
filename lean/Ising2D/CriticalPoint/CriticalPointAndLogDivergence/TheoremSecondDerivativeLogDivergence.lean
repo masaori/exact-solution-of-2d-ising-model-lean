@@ -7,7 +7,7 @@
 
 **具体版**（人手証明と同じ抽象度）。必要十分版は
 - `Ising2D/NecSuf/DiffUnderIntegral.lean`（積分記号下の微分 = 原文の (R5)。本ファイルは import せず、
-  Step 1 の `hasDerivAt_Gfun`・`hasDerivAt_Gfirst` の証明の中で (R5) を mathlib の優関数の形で受ける。
+  Step 1 の `hasDerivAt_Gfun_pos`・`hasDerivAt_Gfirst_pos` の証明の中で (R5) を mathlib の優関数の形で受ける。
   特殊化としての導出は `TheoremSecondDerivativeLogDivergenceFromNecSuf.lean`）
 - `Ising2D/NecSuf/LogDivergentIntegral.lean`（対数発散の本体）
 
@@ -55,33 +55,33 @@ noncomputable def Gfirst (κ : ℝ) : ℝ :=
 noncomputable def Gsecond (κ : ℝ) : ℝ :=
   (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), d2gammaK θ κ
 
-theorem isOpen_ne_zero : IsOpen {x : ℝ | x ≠ 0} := isOpen_ne
-
 set_option maxHeartbeats 1000000 in
-/-- **人手証明 Step 1**（(R5) の 1 回目）: `G' = (1/4π)∫ ∂γ/∂κ`。
+/-- **人手証明 Step 1**（(R5) の 1 回目）: `0 < κ` で `G' = (1/4π)∫ ∂γ/∂κ`。
 
-人手の段: `gamma_derivatives_in_kappa` (4) より `γ` と `∂γ/∂κ` は長方形 `[0,2π]×[κ₁,κ₂]` 上連続なので、
+人手の段: `gamma_derivatives_in_kappa` (4) より `γ` と `∂γ/∂κ` は長方形 `[0,2π]×[κ₁,κ₂]`（`0 < κ₁ ≤ κ ≤ κ₂`）上連続なので、
 (R5) を適用する。(R5) は本文が章の冒頭（`remark_real_analysis_escape_chapter_E`）で外から持ち込むと
 宣言した事実で、mathlib には連続性だけを仮定した形が無い。証明の中で、長方形がコンパクトであることから
 `∂γ/∂κ` の上界 `C` を取り、mathlib の優関数の形
-`intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le` に定数 `C` を優関数として渡して受ける。 -/
-theorem hasDerivAt_Gfun {κ : ℝ} (hκ : κ ≠ 0) : HasDerivAt Gfun (Gfirst κ) κ := by
-  have hr : 0 < |κ| / 2 := by
-    have := abs_pos.2 hκ
-    linarith
-  -- 人手 Step 1 の長方形の `κ` の側 `[κ₁,κ₂]`。人手は `0 < κ₁ ≤ κ ≤ κ₂` とだけ書き（`κ > 0` の場合）、
-  -- 値を定めない。Lean は `κ₁ := κ − |κ|/2`、`κ₂ := κ + |κ|/2` に取り、`κ < 0` も同じ形で扱う。この区間は 0 を含まない
-  have hrect : Metric.closedBall κ (|κ| / 2) ⊆ {x : ℝ | x ≠ 0} := by
-    intro x hx hx0
-    rw [Metric.mem_closedBall, hx0, Real.dist_eq, zero_sub, abs_neg] at hx
-    linarith [abs_pos.2 hκ]
+`intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le` に定数 `C` を優関数として渡して受ける。
+`κ < 0` は人手の Step 0 のとおり `hasDerivAt_Gfun` で偶関数性から帰着する。 -/
+theorem hasDerivAt_Gfun_pos {κ : ℝ} (hκ : 0 < κ) : HasDerivAt Gfun (Gfirst κ) κ := by
+  have hr : 0 < κ / 2 := by linarith
+  -- 人手 Step 1 の長方形の `κ` の側 `[κ₁,κ₂]`。人手は `0 < κ₁ ≤ κ ≤ κ₂` とだけ書き、値を定めない。
+  -- Lean は `κ₁ := κ/2`、`κ₂ := 3κ/2` に取る（`κ` を中心とする半径 `κ/2` の閉区間）
+  have hrect : Metric.closedBall κ (κ / 2) = Set.Icc (κ / 2) (3 * κ / 2) := by
+    rw [Real.closedBall_eq_Icc]; congr 1 <;> ring
+  have hne : ∀ x ∈ Metric.closedBall κ (κ / 2), x ≠ 0 := by
+    intro x hx
+    rw [hrect] at hx
+    exact ne_of_gt (lt_of_lt_of_le hr hx.1)
   -- `gamma_derivatives_in_kappa` (4): `∂γ/∂κ` は長方形 `[0,2π]×[κ₁,κ₂]` 上連続
   have hcont : ContinuousOn (fun p : ℝ × ℝ => dgammaK p.1 p.2)
-      (Set.uIcc 0 (2 * Real.pi) ×ˢ Metric.closedBall κ (|κ| / 2)) :=
-    continuousOn_dgammaK.mono (Set.prod_mono (Set.subset_univ _) hrect)
+      (Set.uIcc 0 (2 * Real.pi) ×ˢ Metric.closedBall κ (κ / 2)) := by
+    rw [Set.uIcc_of_le (by positivity), hrect]
+    exact continuousOn_dgammaK hr
   -- (R5) を mathlib の優関数の形で受けるための段: コンパクトな長方形上の連続関数は有界
   obtain ⟨C, hC⟩ :=
-    (isCompact_uIcc.prod (isCompact_closedBall κ (|κ| / 2))).exists_bound_of_continuousOn hcont
+    (isCompact_uIcc.prod (isCompact_closedBall κ (κ / 2))).exists_bound_of_continuousOn hcont
   -- (R5)（外から持ち込む積分記号下の微分。mathlib の優関数の形）
   have h := (intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
     (μ := volume) (a := 0) (b := 2 * Real.pi)
@@ -90,37 +90,37 @@ theorem hasDerivAt_Gfun {κ : ℝ} (hκ : κ ≠ 0) : HasDerivAt Gfun (Gfirst κ
     -- 次の 3 つは mathlib の優関数の形が求める θ についての可測性・可積分性（Lean だけの段）
     (Filter.Eventually.of_forall fun x => (continuous_gammaK_fixed x).aestronglyMeasurable)
     ((continuous_gammaK_fixed κ).intervalIntegrable _ _)
-    (continuous_dgammaK_fixed hκ).aestronglyMeasurable
+    (continuous_dgammaK_fixed (ne_of_gt hκ)).aestronglyMeasurable
     (Filter.Eventually.of_forall fun θ hθ x hx =>
       hC (θ, x) (Set.mk_mem_prod (Set.uIoc_subset_uIcc hθ) (Metric.ball_subset_closedBall hx)))
     intervalIntegrable_const
     -- `gamma_derivatives_in_kappa` (2): `∂γ/∂κ` は `γ` の `κ` についての導関数（人手 Step 1 は (4) だけを引く）
     (Filter.Eventually.of_forall fun θ _ x hx =>
-      hasDerivAt_gammaK θ (hrect (Metric.ball_subset_closedBall hx)))).2
+      hasDerivAt_gammaK θ (hne x (Metric.ball_subset_closedBall hx)))).2
   exact h.const_mul (1 / (4 * Real.pi))
 
 set_option maxHeartbeats 1000000 in
-/-- **人手証明 Step 1**（(R5) の 2 回目）: `G'' = (1/4π)∫ ∂²γ/∂κ²`。
+/-- **人手証明 Step 1**（(R5) の 2 回目）: `0 < κ` で `G'' = (1/4π)∫ ∂²γ/∂κ²`。
 
 人手の段は 1 回目と同じで、`gamma_derivatives_in_kappa` (4) の `∂γ/∂κ` と `∂²γ/∂κ²` の長方形上の連続性に
-(R5) を適用する。(R5) の受け方も 1 回目と同じ。 -/
-theorem hasDerivAt_Gfirst {κ : ℝ} (hκ : κ ≠ 0) : HasDerivAt Gfirst (Gsecond κ) κ := by
-  have hr : 0 < |κ| / 2 := by
-    have := abs_pos.2 hκ
-    linarith
-  -- 人手 Step 1 の長方形の `κ` の側 `[κ₁,κ₂]`。人手は `0 < κ₁ ≤ κ ≤ κ₂` とだけ書き（`κ > 0` の場合）、
-  -- 値を定めない。Lean は `κ₁ := κ − |κ|/2`、`κ₂ := κ + |κ|/2` に取り、`κ < 0` も同じ形で扱う。この区間は 0 を含まない
-  have hrect : Metric.closedBall κ (|κ| / 2) ⊆ {x : ℝ | x ≠ 0} := by
-    intro x hx hx0
-    rw [Metric.mem_closedBall, hx0, Real.dist_eq, zero_sub, abs_neg] at hx
-    linarith [abs_pos.2 hκ]
+(R5) を適用する。(R5) の受け方と長方形の取り方も 1 回目と同じ。 -/
+theorem hasDerivAt_Gfirst_pos {κ : ℝ} (hκ : 0 < κ) : HasDerivAt Gfirst (Gsecond κ) κ := by
+  have hr : 0 < κ / 2 := by linarith
+  -- 人手 Step 1 の長方形の `κ` の側 `[κ₁,κ₂]`。Lean は 1 回目と同じく `κ₁ := κ/2`、`κ₂ := 3κ/2` に取る
+  have hrect : Metric.closedBall κ (κ / 2) = Set.Icc (κ / 2) (3 * κ / 2) := by
+    rw [Real.closedBall_eq_Icc]; congr 1 <;> ring
+  have hne : ∀ x ∈ Metric.closedBall κ (κ / 2), x ≠ 0 := by
+    intro x hx
+    rw [hrect] at hx
+    exact ne_of_gt (lt_of_lt_of_le hr hx.1)
   -- `gamma_derivatives_in_kappa` (4): `∂²γ/∂κ²` は長方形 `[0,2π]×[κ₁,κ₂]` 上連続
   have hcont : ContinuousOn (fun p : ℝ × ℝ => d2gammaK p.1 p.2)
-      (Set.uIcc 0 (2 * Real.pi) ×ˢ Metric.closedBall κ (|κ| / 2)) :=
-    continuousOn_d2gammaK.mono (Set.prod_mono (Set.subset_univ _) hrect)
+      (Set.uIcc 0 (2 * Real.pi) ×ˢ Metric.closedBall κ (κ / 2)) := by
+    rw [Set.uIcc_of_le (by positivity), hrect]
+    exact continuousOn_d2gammaK hr
   -- (R5) を mathlib の優関数の形で受けるための段: コンパクトな長方形上の連続関数は有界
   obtain ⟨C, hC⟩ :=
-    (isCompact_uIcc.prod (isCompact_closedBall κ (|κ| / 2))).exists_bound_of_continuousOn hcont
+    (isCompact_uIcc.prod (isCompact_closedBall κ (κ / 2))).exists_bound_of_continuousOn hcont
   -- (R5)（外から持ち込む積分記号下の微分。mathlib の優関数の形）
   have h := (intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
     (μ := volume) (a := 0) (b := 2 * Real.pi)
@@ -128,15 +128,15 @@ theorem hasDerivAt_Gfirst {κ : ℝ} (hκ : κ ≠ 0) : HasDerivAt Gfirst (Gseco
     (Metric.ball_mem_nhds κ hr)
     -- 次の 3 つは mathlib の優関数の形が求める θ についての可測性・可積分性（Lean だけの段）
     (Filter.eventually_of_mem (Metric.ball_mem_nhds κ hr) fun x hx =>
-      (continuous_dgammaK_fixed (hrect (Metric.ball_subset_closedBall hx))).aestronglyMeasurable)
-    ((continuous_dgammaK_fixed hκ).intervalIntegrable _ _)
-    (continuous_d2gammaK_fixed hκ).aestronglyMeasurable
+      (continuous_dgammaK_fixed (hne x (Metric.ball_subset_closedBall hx))).aestronglyMeasurable)
+    ((continuous_dgammaK_fixed (ne_of_gt hκ)).intervalIntegrable _ _)
+    (continuous_d2gammaK_fixed (ne_of_gt hκ)).aestronglyMeasurable
     (Filter.Eventually.of_forall fun θ hθ x hx =>
       hC (θ, x) (Set.mk_mem_prod (Set.uIoc_subset_uIcc hθ) (Metric.ball_subset_closedBall hx)))
     intervalIntegrable_const
     -- `gamma_derivatives_in_kappa` (2): `∂²γ/∂κ²` は `∂γ/∂κ` の `κ` についての導関数（人手 Step 1 は (4) だけを引く）
     (Filter.Eventually.of_forall fun θ _ x hx =>
-      hasDerivAt_dgammaK θ (hrect (Metric.ball_subset_closedBall hx)))).2
+      hasDerivAt_dgammaK θ (hne x (Metric.ball_subset_closedBall hx)))).2
   exact h.const_mul (1 / (4 * Real.pi))
 
 /-- **人手証明 Step 1 の帰結**: `|G'(κ)| ≤ 1/2`（`0 < κ`。人手の Step 1 は Step 0 で `κ > 0` に帰着した後の段）。
@@ -874,28 +874,67 @@ theorem Gfun_neg (κ : ℝ) : Gfun (-κ) = Gfun κ :=
         simp only [gammaK_neg]  -- gamma_kappa_identity
     _ = Gfun κ := rfl  -- G の定義
 
-/-- **人手証明 Step 0**: `G(κ) = G(−κ)` の右辺は `κ ↦ −κ` と `G` の合成なので、合成関数の微分より
-`G'(κ) = −G'(−κ)`（`−κ` での微分可能性は Step 1 の `hasDerivAt_Gfun`）。
-人手はこの等式を `κ < 0` の場合だけ述べるが、ここは `κ ≠ 0` で示す（`κ > 0` では `−κ < 0` に、Lean が `κ ≠ 0` へ広げた Step 1 の `hasDerivAt_Gfun` を当てる。人手の Step 1 は `κ > 0` だけを扱う）。
-Lean の `Gfirst` は導関数ではなく積分の式なので、左辺の `Gfirst κ` が `κ` での `G` の微分であることを
-Step 1 の `hasDerivAt_Gfun`（Lean は `κ ≠ 0` で示す）と微分の一意性で結ぶ。この段は人手 Step 0 には無い。 -/
-theorem Gfirst_eq_neg_Gfirst_neg {κ : ℝ} (hκ : κ ≠ 0) : Gfirst κ = -Gfirst (-κ) := by
-  -- 合成関数の微分（`HasDerivAt.comp`）: (κ ↦ G(−κ))' = G'(−κ)·(−1)。
-  -- `(−κ)' = −1`（`hasDerivAt_neg`）は、人手が根拠として書いていない段である。
-  have hcomp : HasDerivAt (Gfun ∘ Neg.neg) (Gfirst (-κ) * (-1)) κ :=
-    (hasDerivAt_Gfun (neg_ne_zero.mpr hκ)).comp κ (hasDerivAt_neg κ)
-  -- G(κ) = G(−κ)（上の鎖）なので、同じ関数 G の κ での微分
-  have hfun : Gfun ∘ Neg.neg = Gfun := funext Gfun_neg
-  rw [hfun] at hcomp
-  -- 微分の一意性（`HasDerivAt.unique`）: 左は Step 1 の `hasDerivAt_Gfun` を κ に当てたもの
-  calc Gfirst κ = Gfirst (-κ) * (-1) := (hasDerivAt_Gfun hκ).unique hcomp
-    _ = -Gfirst (-κ) := mul_neg_one _
+/-- `∂γ/∂κ` の式は `κ` について奇関数（`sinh` の奇関数性と `gammaK_neg`）。`Gfirst_eq_neg_Gfirst_neg` のための Lean だけの段。 -/
+theorem dgammaK_neg (θ κ : ℝ) : dgammaK θ (-κ) = -dgammaK θ κ := by
+  simp only [dgammaK, gammaK_neg, Real.sinh_neg, neg_div]
 
-/-- **人手証明 Step 0 の結論の片方**: `|G'(−κ)| = |G'(κ)|`（`κ ≠ 0`）。
+/-- `∂²γ/∂κ²` の式は `κ` について偶関数（`sinh` の奇関数性・`cosh` の偶関数性と `gammaK_neg`）。
+`Gsecond_eq_Gsecond_neg` のための Lean だけの段。 -/
+theorem d2gammaK_neg (θ κ : ℝ) : d2gammaK θ (-κ) = d2gammaK θ κ := by
+  simp only [d2gammaK, gammaK_neg, Real.sinh_neg, Real.cosh_neg, neg_sq]
+
+/-- Lean の `G'` の積分の式は奇関数: `Gfirst κ = −Gfirst (−κ)`。
+人手の `G'` は `G` の微分で、`κ < 0` での値は Step 0 の合成関数の微分が `−G'(−κ)` と定める。Lean の `Gfirst` は
+すべての `κ` で積分の式として定めるので、`κ < 0` でもそれが `G` の微分に一致することを、被積分関数の奇関数性
+（`dgammaK_neg`）と積分の線型性で示す。この段は人手 Step 0 には無い。 -/
+theorem Gfirst_eq_neg_Gfirst_neg (κ : ℝ) : Gfirst κ = -Gfirst (-κ) := by
+  simp only [Gfirst, dgammaK_neg, intervalIntegral.integral_neg]
+  ring
+
+/-- Lean の `G''` の積分の式は偶関数: `Gsecond κ = Gsecond (−κ)`。`Gfirst_eq_neg_Gfirst_neg` と同じく、
+`κ < 0` で人手 Step 0 の `G''(κ) = G''(−κ)` が Lean の積分の式に一致することを、被積分関数の偶関数性
+（`d2gammaK_neg`）で示す。この段は人手 Step 0 には無い。 -/
+theorem Gsecond_eq_Gsecond_neg (κ : ℝ) : Gsecond κ = Gsecond (-κ) := by
+  simp only [Gsecond, d2gammaK_neg]
+
+/-- **人手 `second_derivative_log_divergence` の主張の「`G` は 2 回微分可能」の 1 回目**（`κ ≠ 0`）: `G' = (1/4π)∫ ∂γ/∂κ`。
+`κ > 0` は Step 1 の `hasDerivAt_Gfun_pos`。`κ < 0` は人手 Step 0 のとおり、`G(κ) = G(−κ)`（`Gfun_neg`）の右辺は
+`κ ↦ −κ` と `G` の合成なので、合成関数の微分より `G` は `κ` でも微分可能で `G'(κ) = −G'(−κ)`
+（`−κ > 0` での微分可能性は Step 1）。右辺 `−G'(−κ)` が Lean の積分の式 `Gfirst κ` に一致することは
+`Gfirst_eq_neg_Gfirst_neg`。 -/
+theorem hasDerivAt_Gfun {κ : ℝ} (hκ : κ ≠ 0) : HasDerivAt Gfun (Gfirst κ) κ := by
+  rcases lt_or_gt_of_ne hκ with hneg | hpos
+  · -- 合成関数の微分（`HasDerivAt.comp`）: (κ ↦ G(−κ))' = G'(−κ)·(−1)。
+    -- `(−κ)' = −1`（`hasDerivAt_neg`）は、人手が根拠として書いていない段である。
+    have hcomp : HasDerivAt (Gfun ∘ Neg.neg) (Gfirst (-κ) * (-1)) κ :=
+      (hasDerivAt_Gfun_pos (neg_pos.mpr hneg)).comp κ (hasDerivAt_neg κ)
+    -- G(κ) = G(−κ)（Step 0 の鎖）なので、同じ関数 G の κ での微分
+    have hfun : Gfun ∘ Neg.neg = Gfun := funext Gfun_neg
+    rw [hfun, mul_neg_one, ← Gfirst_eq_neg_Gfirst_neg] at hcomp
+    exact hcomp
+  · exact hasDerivAt_Gfun_pos hpos
+
+/-- **人手 `second_derivative_log_divergence` の主張の「`G` は 2 回微分可能」の 2 回目**（`κ ≠ 0`）: `G'' = (1/4π)∫ ∂²γ/∂κ²`。
+`κ > 0` は Step 1 の `hasDerivAt_Gfirst_pos`。`κ < 0` は人手 Step 0 のとおり、`G'(κ) = −G'(−κ)` の右辺をもう一度 `κ` で
+微分すると、合成関数の微分より `−(−1)G''(−κ) = G''(−κ)`。左辺の `G'` が Lean の `Gfirst` に一致することは
+`Gfirst_eq_neg_Gfirst_neg`、`G''(−κ)` が `Gsecond κ` に一致することは `Gsecond_eq_Gsecond_neg`。 -/
+theorem hasDerivAt_Gfirst {κ : ℝ} (hκ : κ ≠ 0) : HasDerivAt Gfirst (Gsecond κ) κ := by
+  rcases lt_or_gt_of_ne hκ with hneg | hpos
+  · -- 合成関数の微分（`HasDerivAt.comp`）と符号を反転した関数の微分（`HasDerivAt.neg`、人手が根拠として書いていない段）:
+    -- (κ ↦ −G'(−κ))' = −(G''(−κ)·(−1))。人手の `−(−1)G''(−κ)` は、積の順序を入れ替えたこの形で現れる
+    have hcomp : HasDerivAt (fun x => -(Gfirst ∘ Neg.neg) x) (-(Gsecond (-κ) * (-1))) κ :=
+      ((hasDerivAt_Gfirst_pos (neg_pos.mpr hneg)).comp κ (hasDerivAt_neg κ)).neg
+    have hfun : (fun x => -(Gfirst ∘ Neg.neg) x) = Gfirst :=
+      funext fun x => (Gfirst_eq_neg_Gfirst_neg x).symm
+    rw [hfun, mul_neg_one, neg_neg, ← Gsecond_eq_Gsecond_neg] at hcomp
+    exact hcomp
+  · exact hasDerivAt_Gfirst_pos hpos
+
+/-- **人手証明 Step 0 の結論の片方**: `|G'(−κ)| = |G'(κ)|`。
 人手はこれで `|G'(κ)| ≤ 1/2` を `κ < 0` へ広げる（`abs_Gfirst_le`）。 -/
-theorem abs_Gfirst_neg {κ : ℝ} (hκ : κ ≠ 0) : |Gfirst (-κ)| = |Gfirst κ| :=
+theorem abs_Gfirst_neg (κ : ℝ) : |Gfirst (-κ)| = |Gfirst κ| :=
   calc |Gfirst (-κ)| = |-Gfirst (-κ)| := (abs_neg _).symm
-    _ = |Gfirst κ| := by rw [← Gfirst_eq_neg_Gfirst_neg hκ]
+    _ = |Gfirst κ| := by rw [← Gfirst_eq_neg_Gfirst_neg κ]
 
 /-- **人手 `second_derivative_log_divergence` の主張の一つ目**: `|G'(κ)| ≤ 1/2`（`κ ≠ 0`）。
 人手の Step 0 のとおり、`κ > 0` は Step 1 の `abs_Gfirst_le_pos`、`κ < 0` は `−κ > 0` に Step 1 を当て、
@@ -903,37 +942,13 @@ Step 0 の `|G'(−κ)| = |G'(κ)|`（`abs_Gfirst_neg`）で結ぶ。 -/
 theorem abs_Gfirst_le {κ : ℝ} (hκ : κ ≠ 0) : |Gfirst κ| ≤ 1 / 2 := by
   rcases lt_or_gt_of_ne hκ with hneg | hpos
   · have hpos' : 0 < -κ := neg_pos.mpr hneg
-    calc |Gfirst κ| = |Gfirst (-κ)| := (abs_Gfirst_neg hκ).symm  -- Step 0（`κ < 0` で）
+    calc |Gfirst κ| = |Gfirst (-κ)| := (abs_Gfirst_neg κ).symm  -- Step 0（`κ < 0` で）
       _ ≤ 1 / 2 := abs_Gfirst_le_pos hpos'                     -- Step 1（`κ → −κ`）
   · exact abs_Gfirst_le_pos hpos
 
-/-- **人手証明 Step 0**: `G'(κ) = −G'(−κ)` の右辺をもう一度 `κ` で微分すると、合成関数の微分より
-`−(−1)G''(−κ) = G''(−κ)` なので `G''(κ) = G''(−κ)`（`κ ≠ 0`）。
-Lean は `G'(x) = −G'(−x)` を `x ≠ 0` で示すので、それは `κ` の近く（`0` を含まない開集合 `{x ≠ 0}`。人手の範囲なら `{x < 0}`）のすべての点で成り立ち、両辺の微分が一致する
-（人手はこの「近くで成り立つ」ことを書いていない）。
-`Gfirst_eq_neg_Gfirst_neg` と同じく、左辺の `Gsecond κ` が `κ` での `G'` の微分であることは Step 1 の
-`hasDerivAt_Gfirst`（Lean は `κ ≠ 0` で示す）と微分の一意性で結ぶ。この段は人手 Step 0 には無い。 -/
-theorem Gsecond_eq_Gsecond_neg {κ : ℝ} (hκ : κ ≠ 0) : Gsecond κ = Gsecond (-κ) := by
-  -- 合成関数の微分（`HasDerivAt.comp`）と符号を反転した関数の微分（`HasDerivAt.neg`、人手が根拠として書いていない段）:
-  -- (κ ↦ −G'(−κ))' = −(G''(−κ)·(−1))
-  have hcomp : HasDerivAt (fun x => -(Gfirst ∘ Neg.neg) x) (-(Gsecond (-κ) * (-1))) κ :=
-    ((hasDerivAt_Gfirst (neg_ne_zero.mpr hκ)).comp κ (hasDerivAt_neg κ)).neg
-  -- κ の近くで G' と κ ↦ −G'(−κ) は一致する（上の Gfirst_eq_neg_Gfirst_neg）
-  have hev : Gfirst =ᶠ[nhds κ] fun x => -(Gfirst ∘ Neg.neg) x :=
-    (isOpen_ne_zero.eventually_mem hκ).mono fun x hx => Gfirst_eq_neg_Gfirst_neg hx
-  -- 近くで一致する関数は同じ微分をもつ（`HasDerivAt.congr_of_eventuallyEq`）と微分の一意性（`HasDerivAt.unique`）
-  -- 人手の `−(−1)G''(−κ)` は、ここでは積の順序を入れ替えた `−(G''(−κ)·(−1))` の形で現れる
-  calc Gsecond κ = -(Gsecond (-κ) * (-1)) :=
-        (hasDerivAt_Gfirst hκ).unique (hcomp.congr_of_eventuallyEq hev)
-    _ = -(-Gsecond (-κ)) := by rw [mul_neg_one]
-    _ = Gsecond (-κ) := neg_neg _
-
-/-- `G''(−κ) = G''(κ)`（人手 Step 0 の結論「`G''(−κ) = G''(κ)`」）。`κ ≠ 0` は `Gsecond_eq_Gsecond_neg`、
-`κ = 0` は `−0 = 0`。 -/
-theorem Gsecond_neg (κ : ℝ) : Gsecond (-κ) = Gsecond κ := by
-  rcases eq_or_ne κ 0 with h | h
-  · rw [h, neg_zero]
-  · exact (Gsecond_eq_Gsecond_neg h).symm
+/-- `G''(−κ) = G''(κ)`（人手 Step 0 の結論「`G''(−κ) = G''(κ)`」を、Lean の積分の式について `Gsecond_eq_Gsecond_neg` で）。 -/
+theorem Gsecond_neg (κ : ℝ) : Gsecond (-κ) = Gsecond κ :=
+  (Gsecond_eq_Gsecond_neg κ).symm
 
 /-- 主張の評価 `0 < |κ| ≤ 1/2` で `|G''(κ) - (1/2π)log(1/|κ|)| ≤ 6/5`（`κ` の符号で `second_derivative_log_divergence_pos` に帰着）。 -/
 theorem second_derivative_log_divergence_abs {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
