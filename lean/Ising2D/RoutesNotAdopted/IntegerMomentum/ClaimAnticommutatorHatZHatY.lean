@@ -23,8 +23,7 @@ Lean では 4 つとも証明する。
 1. 反交換子の中の 2 つの線型結合を二重和へ展開する
    → `Ising2D.acomm_sum_smul`（`Ising2D/MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimCommutatorViaAnticommutators.lean`）
 2. `[Z_j, Z_k]₊ = 2 I δ^M_{(j,k)}`（`<anticommutator_of_Z_and_Y>`）で `j = k` の項だけ残す
-   → `acomm_sum_smul_clifford`（本ファイル）。渡す Clifford 形 `Ising2D.acomm_Z_Z_clifford`・`acomm_Y_Y_clifford` は
-   `Ising2D/EigenvalueProblem/ReductionToATheta/ClaimAnticommutatorZY.lean` にある
+   → `acomm_sum_smul_clifford`（本ファイル）。渡す Clifford 形は、本文の δ 形の反交換関係から本ファイルで得る
 3. 残った `∑_{j=1}^M exp(-√-1·2π j(μ+ν)/M) = M δ^M_{μ+ν,0}` を使う
    → `Ising2D.expPhase_sum`（`<exp_sum>`、`Ising2D/EigenvalueProblem/ReductionToATheta/ClaimExpSum.lean`）
 
@@ -38,6 +37,22 @@ import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimHatZHatYPeriodicity
 namespace Ising2D
 
 variable {M : ℕ}
+
+/-- 参照用の整数運動量の計算に渡す、本文の `Z` の δ 形の言い換え。 -/
+private theorem acomm_Z_Z_clifford_for_integer_momentum (μ ν : Fin M) :
+    acomm (Z μ) (Z ν) = (if μ = ν then (2 : ℂ) else 0) • (1 : TensorPow M) := by
+  rw [anticomm_Z_Z]
+  by_cases h : μ = ν
+  · rw [h, deltaM_self, if_pos rfl, mul_one]
+  · rw [deltaM_of_ne h, if_neg h, mul_zero]
+
+/-- 参照用の整数運動量の計算に渡す、本文の `Y` の δ 形の言い換え。 -/
+private theorem acomm_Y_Y_clifford_for_integer_momentum (μ ν : Fin M) :
+    acomm (Y μ) (Y ν) = (if μ = ν then (2 : ℂ) else 0) • (1 : TensorPow M) := by
+  rw [anticomm_Y_Y]
+  by_cases h : μ = ν
+  · rw [h, deltaM_self, if_pos rfl, mul_one]
+  · rw [deltaM_of_ne h, if_neg h, mul_zero]
 
 /-- 本文から退避した経路の記録の中だけで使う読み替え: `exp_sum` の具体版 `expPhase_sum` の和の添字（人手の添字 `finIndexToZZ M j`）を、
 この経路の記録が書く Lean の添字の値 `j.val + 1` へ戻した形。 -/
@@ -97,7 +112,7 @@ theorem expPhase_site_mul (j : Fin M) (μ ν : ℤ) :
 theorem acomm_hatZ_hatZ_same (hM : M ≠ 0) {η : ℂ} (hη : η * η = 1) (μ ν : ℤ) :
     acomm (hatZ M η μ) (hatZ M η ν)
       = (2 * (M : ℂ) * deltaMod M (μ + ν) 0) • (1 : TensorPow M) := by
-  rw [hatZ, hatZ, acomm_sum_smul_clifford _ _ _ _ acomm_Z_Z_clifford]
+  rw [hatZ, hatZ, acomm_sum_smul_clifford _ _ _ _ acomm_Z_Z_clifford_for_integer_momentum]
   congr 1
   have hterm : ∀ j : Fin M,
       (firstSign η j * expPhase M ((((j : ℕ) : ℤ) + 1) * μ)) *
@@ -131,7 +146,7 @@ theorem acomm_hatZ_hatZ_opp (hM : M ≠ 0) {η : ℂ} (hη : η * η = 1) (μ ν
       = (2 * (M : ℂ) * deltaMod M (μ + ν) 0 - 4 * expPhase M (μ + ν)) • (1 : TensorPow M) := by
   set z : Fin M := ⟨0, Nat.pos_of_ne_zero hM⟩ with hz
   have hzval : (z : ℕ) = 0 := rfl
-  rw [hatZ, hatZ, acomm_sum_smul_clifford _ _ _ _ acomm_Z_Z_clifford]
+  rw [hatZ, hatZ, acomm_sum_smul_clifford _ _ _ _ acomm_Z_Z_clifford_for_integer_momentum]
   congr 1
   have hterm : ∀ j : Fin M,
       (firstSign η j * expPhase M ((((j : ℕ) : ℤ) + 1) * μ)) *
@@ -184,7 +199,7 @@ theorem acomm_hatY_hatZ (η : ℂ) (μ ν : ℤ) : acomm (hatY M μ) (hatZ M η 
 theorem acomm_hatY_hatY (hM : M ≠ 0) (μ ν : ℤ) :
     acomm (hatY M μ) (hatY M ν)
       = (2 * (M : ℂ) * deltaMod M (μ + ν) 0) • (1 : TensorPow M) := by
-  rw [hatY, hatY, acomm_sum_smul_clifford _ _ _ _ acomm_Y_Y_clifford]
+  rw [hatY, hatY, acomm_sum_smul_clifford _ _ _ _ acomm_Y_Y_clifford_for_integer_momentum]
   congr 1
   have hterm : ∀ j : Fin M,
       expPhase M ((((j : ℕ) : ℤ) + 1) * μ) * expPhase M ((((j : ℕ) : ℤ) + 1) * ν) * 2

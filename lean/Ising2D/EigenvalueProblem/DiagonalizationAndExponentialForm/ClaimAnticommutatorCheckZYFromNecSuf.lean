@@ -16,6 +16,7 @@
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimAnticommutatorCheckZY
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAntiperiodicExpSumFromNecSuf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimCommutatorViaAnticommutatorsFromNecSuf
+import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZYFromNecSuf
 
 namespace Ising2D
 

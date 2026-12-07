@@ -97,7 +97,8 @@ Step 2・3 の ℂ の元とした版は `C, S` のまま述べる。人手の 1
 Step 4・5 の ℂ の元とした版も `S` のまま述べ、人手の 9 行目「`S` の定義」の段を同じ理由で置かない（`_real` 版で `S` に `(sinh 2K_2^*)_ℂ` を入れる）。
 利用箇所（`TVPlus_checkZ_checkY` など）は仮定を ℂ の等式の形 `(c_1)_ℂ = cosh(2(K_1)_ℂ)` で持つので、
 `factorization_real_cosh_of_complex`・`factorization_real_sinh_of_complex` で実数の等式へ移した形
-`factorization_of_A_theta_general_of_complex_hyps` を置き、「とくに」の `factorization_of_A_thetaTilde` はそれを当てる。
+`factorization_of_A_theta_general_of_complex_hyps` を置く。人手の `K_1, K_2` に戻した主張はこの橋と準備の `C = S(c_2)_ℂ` を当て、
+「とくに」の `factorization_of_A_thetaTilde` は定数の 5 成分を読み替えてその主張を当てる。
 
 具体的な数の計算で、主張に固有の構造は実数の像の演算・双曲線関数の公式・複素数の指数法則と Euler の表示だけなので、必要十分版は置かない。
 -/
@@ -789,17 +790,25 @@ noncomputable def factorizationConst (K1 K2 : ℝ) : IsingConst where
 
 /-- **原文 `factorization_of_A_theta_general` を人手の記号のまま述べたもの**:
 `K_1, θ ∈ ℝ`、`K_2 ∈ ℝ_{>0}`、`K_2^* := Kstar K_2` について `B_1(θ) B_2 B_1(θ) = A(θ)`。
-双対関係 `s_2^* c_2 = c_2^*` は、人手の準備の `C = S(c_2)_ℂ` と同じく `duality_c2_star_eq_s2_star_c2` で埋める。 -/
+双対関係は、人手の準備の `C = S(c_2)_ℂ`（`factorization_prep_C_eq_S_mul_c2`）で埋める。 -/
 theorem factorization_of_A_theta_general_of_coupling (K1 θ : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
     B1mat (K1 : ℂ) (θ : ℂ) * B2mat ((Kstar K2 : ℝ) : ℂ) * B1mat (K1 : ℂ) (θ : ℂ)
-      = AMat (factorizationConst K1 K2) θ :=
-  factorization_of_A_theta_general (factorizationConst K1 K2) K1 (Kstar K2) θ rfl rfl rfl rfl
-    (duality_c2_star_eq_s2_star_c2 hK2).symm
+      = AMat (factorizationConst K1 K2) θ := by
+  have hC := factorization_prep_C_eq_S_mul_c2 hK2
+  have hc1 : ((factorizationConst K1 K2).c1 : ℂ) = Complex.cosh (2 * (K1 : ℂ)) := by
+    simp [factorizationConst]
+  have hs1 : ((factorizationConst K1 K2).s1 : ℂ) = Complex.sinh (2 * (K1 : ℂ)) := by
+    simp [factorizationConst]
+  have hc2star : ((factorizationConst K1 K2).c2star : ℂ) = Complex.cosh (2 * ((Kstar K2 : ℝ) : ℂ)) := by
+    simp [factorizationConst]
+  have hs2star : ((factorizationConst K1 K2).s2star : ℂ) = Complex.sinh (2 * ((Kstar K2 : ℝ) : ℂ)) := by
+    simp [factorizationConst]
+  exact factorization_of_A_theta_general_of_complex_hyps (factorizationConst K1 K2) K1 (Kstar K2) θ
+    hc1 hs1 hc2star hs2star (by simpa [factorizationConst] using hC.symm)
 
 /-- **原文の「とくに」の部分**: `θ = θ~_μ` としたもの（`antiperiodic_exp_sum` の `θ~_μ ∈ ℝ`）。
-仮定は利用箇所の持つ ℂ の等式の形で取り、`factorization_of_A_theta_general_of_complex_hyps` を当てる。
-`K_2^* := Kstar K_2`（`def_second_dual_coupling_constant`、`K_2 ∈ ℝ_{>0}`）と `c_2 = cosh 2K_2`（仮定 `hc2`）の下で、
-双対関係 `s_2^* c_2 = c_2^*` は人手の準備の `C = S(c_2)_ℂ` と同じく `duality_c2_star_eq_s2_star_c2` で埋める。 -/
+利用箇所の ℂ の等式を実数の等式へ移し、`K` の 5 成分が人手の `factorizationConst K1 K2` と一致することを示して、
+`factorization_of_A_theta_general_of_coupling` を `θ = θ~_μ` で当てる。 -/
 theorem factorization_of_A_thetaTilde (K : IsingConst) (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ)
     (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * (K1 : ℂ)))
     (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * (K1 : ℂ)))
@@ -809,12 +818,17 @@ theorem factorization_of_A_thetaTilde (K : IsingConst) (K1 : ℝ) {K2 : ℝ} (hK
     B1mat (K1 : ℂ) ((thetaTilde M μ : ℝ) : ℂ) * B2mat ((Kstar K2 : ℝ) : ℂ)
         * B1mat (K1 : ℂ) ((thetaTilde M μ : ℝ) : ℂ)
       = AMat K (thetaTilde M μ) := by
-  have hdual : (K.s2star : ℂ) * (K.c2 : ℂ) = (K.c2star : ℂ) := by
-    rw [factorization_real_sinh_of_complex hs2star, factorization_real_cosh_of_complex hc2,
-      factorization_real_cosh_of_complex hc2star]                  -- `s_2^*, c_2, c_2^*` の定義（仮定 `hs2star`・`hc2`・`hc2star`）
-    rw [duality_c2_star_eq_s2_star_c2 hK2]                         -- `duality_c2_star_eq_s2_star_c2`（`c_2^* = s_2^* c_2`）
-    exact real_inclusion_mul _ _                                   -- `real_inclusion_preserves_product`
-  exact factorization_of_A_theta_general_of_complex_hyps K K1 (Kstar K2) (thetaTilde M μ)
-    hc1 hs1 hc2star hs2star hdual
+  have hK : K = factorizationConst K1 K2 := by
+    have h1 := factorization_real_cosh_of_complex hc1
+    have h2 := factorization_real_sinh_of_complex hs1
+    have h3 := factorization_real_cosh_of_complex hc2
+    have h4 := factorization_real_cosh_of_complex hc2star
+    have h5 := factorization_real_sinh_of_complex hs2star
+    cases K with
+    | mk c1 s1 c2 c2star s2star =>
+      simp only [factorizationConst, IsingConst.mk.injEq]
+      exact ⟨h1, h2, h3, h4, h5⟩
+  rw [hK]
+  exact factorization_of_A_theta_general_of_coupling K1 (thetaTilde M μ) hK2
 
 end Ising2D

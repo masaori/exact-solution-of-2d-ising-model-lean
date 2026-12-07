@@ -9,13 +9,10 @@ Ising2D.CheckFermiSetup.projFactor_mul_projFactor_eq_zero_step1
 Ising2D.IsEigenvalue
 Ising2D.IsMaxValueOfRealFamily
 Ising2D.TVPlus_apply_eq_conj
-Ising2D.TVPlus_checkZ_checkY_components
 Ising2D.V1plusHalf_eq_V1pmHalf
 Ising2D.V1pmHalf
 Ising2D.V1pmHalfUnits
 Ising2D.V1pmHalf_sq
-Ising2D.acomm_Y_Y_clifford
-Ising2D.acomm_Z_Z_clifford
 Ising2D.add_mem_evenEigenvectors
 Ising2D.antiperiodic_complex_exp_sum
 Ising2D.antiperiodic_complex_exp_sum_dvd
@@ -27,7 +24,6 @@ Ising2D.card_conf
 Ising2D.charPoly_factor_thetaTilde
 Ising2D.checkFermiOf_nOp
 Ising2D.checkIndex_conj
-Ising2D.checkPhase_mul_neg
 Ising2D.checkPhase_period_for_checkZY
 Ising2D.checkR_eq_absGamma2
 Ising2D.checkY_conj
@@ -66,9 +62,6 @@ Ising2D.evenOddPartialSum_eq
 Ising2D.exists_ne_zero_mulVec_eq_zero_iff_det_fin_two
 Ising2D.expPhase_sum_zero_based
 Ising2D.factor_identity_thetaTilde
-Ising2D.factorizationConst
-Ising2D.factorization_of_A_theta_general_of_coupling
-Ising2D.factorization_prep_C_eq_S_mul_c2
 Ising2D.gamma1R_thetaTilde_add_int_mul
 Ising2D.gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq
 Ising2D.gamma2_neg_thetaTilde_add_int_mul

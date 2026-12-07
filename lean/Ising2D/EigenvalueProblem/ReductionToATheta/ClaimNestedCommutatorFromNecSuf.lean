@@ -28,6 +28,15 @@ theorem adPow_eq_iterComm (X : TensorPow M) :
   | 0, W => rfl
   | n + 1, W => by rw [adPow_succ, adPow_eq_iterComm X n W, NecSuf.iterComm_succ]
 
+/-- `e^{-iθ~_μ} e^{iθ~_μ} = 1`（人手が帰納段階で使う唯一の位相の性質）。`M_col ≠ 0` を取らない形で、
+必要十分版の特殊化と係数変換の導出が使う。
+指数の和 `checkPhase_add_left` から出し、人手の準備（位相の積）の鎖とは 1 対 1 でない。
+具体版で人手の鎖と 1 対 1 に対応する形は `checkPhase_mul_neg_chain`。 -/
+theorem checkPhase_mul_neg (M : ℕ) (μ : ℤ) :
+    checkPhase M 1 μ * checkPhase M (-1) μ = 1 := by
+  rw [← checkPhase_add_left]
+  norm_num
+
 /-! ## `[h, z] = 2p y`・`[h, y] = -2q z` を (A)〜(D) から読む -/
 
 /-- (A) を `[h, z] = 2p y` の形で（`p = e^{-iθ~_μ}`）。 -/

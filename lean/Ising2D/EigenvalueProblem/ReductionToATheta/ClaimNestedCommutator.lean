@@ -54,15 +54,6 @@ variable {M : ℕ}
 
 /-! ## 証明の冒頭で使う 2 つの事実 -/
 
-/-- `e^{-iθ~_μ} e^{iθ~_μ} = 1`（人手が帰納段階で使う唯一の位相の性質）。`M_col ≠ 0` を取らない形で、
-必要十分版の特殊化（`ClaimNestedCommutatorFromNecSuf.lean`・`ClaimCoefficientConversionFromNecSuf.lean`）が使う。
-指数の和 `checkPhase_add_left` から出し、人手の準備（位相の積）の鎖とは 1 対 1 でない。
-人手の鎖と 1 対 1 の形は `checkPhase_mul_neg_chain`。 -/
-theorem checkPhase_mul_neg (M : ℕ) (μ : ℤ) :
-    checkPhase M 1 μ * checkPhase M (-1) μ = 1 := by
-  rw [← checkPhase_add_left]
-  norm_num
-
 /-- **人手の準備（位相の積）**: `exp(-i(θ~)_ℂ) exp(i(θ~)_ℂ) = 1_ℂ`。calc の 2〜5 段目が人手の 4 行と 1 段ずつ対応する。
 1 段目は `checkPhase M 1 μ`・`checkPhase M (-1) μ` を人手の `exp((-i)(θ~)_ℂ)`・`exp(i(θ~)_ℂ)` と読む段
 （`checkPhase_eq_exp_neg_I_mul` と、`1_ℝθ~ = θ~`・`(-i)((-1)_ℝθ~)_ℂ = i(θ~)_ℂ` の書き換え）で、人手に行は無い。 -/

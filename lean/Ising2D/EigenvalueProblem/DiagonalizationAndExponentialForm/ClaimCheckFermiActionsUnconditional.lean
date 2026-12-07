@@ -63,7 +63,9 @@ theorem sinh_two_K2_pos (P : IsingParam) : 0 < Real.sinh (2 * P.K2) :=
 theorem TVPlus_actsBy_checkZY (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     ActsBy (TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)))
       (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ)) := by
-  have h := TVPlus_checkZ_checkY (M := M) hM P.const μ P.K1 P.K2_pos
+  have h : ActsBy (TV (V1plusHalfUnits M P.K1) (V2Units M P.K2_pos))
+      (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ)) :=
+    TVPlus_checkZ_checkY_components (M := M) hM P.const μ P.K1 P.K2_pos
     (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_cosh])
     (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_sinh])
     (by simp [IsingParam.const, IsingParam.K2star, Complex.ofReal_cosh])

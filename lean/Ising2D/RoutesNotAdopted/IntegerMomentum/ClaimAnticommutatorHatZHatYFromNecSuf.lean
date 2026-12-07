@@ -30,6 +30,7 @@ import Ising2D.NecSuf.FourierClifford
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimCommutatorViaAnticommutatorsFromNecSuf
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSumFromNecSuf
 import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimAnticommutatorHatZHatY
+import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZYFromNecSuf
 
 namespace Ising2D
 
