@@ -5,6 +5,7 @@
 ここには固有値がその二つに限ることと、二つが相異なることの計算を保つ。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenATildeDiag
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimNonzeroKernelIffDetZeroTwoByTwoUnused
 
 namespace Ising2D
 

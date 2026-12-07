@@ -481,7 +481,6 @@ export const ALL_LABELS = [
   "negative_i_times_i_is_one_in_cc",
   "nesting_of_commutator_of_H_and_check_Z",
   "nonnegative_real_order_from_squares",
-  "nonzero_kernel_iff_det_zero_two_by_two",
   "norm_of_normalized_real_vector_is_one",
   "norm_of_vector_of_absolute_values_equals_norm",
   "norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four",

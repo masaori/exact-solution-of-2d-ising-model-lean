@@ -4,7 +4,7 @@
 
 **対象ラベル**: `nonzero_kernel_iff_det_zero_two_by_two` （structured-latex 側の安定識別子）
 
-- ファイル: `structured-latex/content/000_calculation_formulae_45_46.ts`
+- ファイル: `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`（2026-12-07 に本文 `structured-latex/content/000_calculation_formulae_45_46.ts` から参照用ノートへ移した）
   （ブロック `finite_matrix_claim_nonzero_kernel_iff_determinant_zero_two_by_two`）
 - 主張（2×2 行列が 0 でないベクトルを 0 へ送ることと行列式が 0 であることの同値）: `B ∈ Mat(2,ℂ)` について
   `(∃ v ∈ ℂ², v ≠ 0 かつ Bv = 0) ⟺ det B = 0`（`det B := B_{11}B_{22} − B_{12}B_{21}`、`def_det_two_by_two`）
@@ -24,7 +24,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/nonzero_kernel_iff_det_zero_two_by_two
+cd sagemath/_old/claims-unused-by-chapter-goals/nonzero_kernel_iff_det_zero_two_by_two
 sage check_steps.sage
 ```
 
