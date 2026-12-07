@@ -525,4 +525,22 @@ theorem onsager_exact_solution_unconditional (P : IsingParam) :
     onsager_limit_in_M P (cM := fun m => rayleighSup (physicalSymTransferR m P.K1 P.K2))
       (fun _ hm => rayleighSup_sandwich_LambdaM_physical P hm)⟩
 
+/-- **人手 `onsager_exact_solution`**（主張の全部）: 2 重極限が Onsager の表式に等しいこと
+（`onsager_exact_solution_unconditional`）と、主張の最後の文「`c_+(M_col) = Λ^{(1/2)}_{M_col}` は
+`c_plus_equals_Lambda_half_integer` で証明された」（`c_plus_eq_LambdaM_half_physical`）。 -/
+theorem onsager_exact_solution_with_c_plus_value (P : IsingParam) :
+    (∀ m : ℕ, 2 ≤ m →
+        evenSectorRayleighSup (physicalSymTransferR m P.K1 P.K2) (epsilonR m) = LambdaM P (1 / 2) m)
+      ∧ (∀ m : ℕ, 2 ≤ m →
+          Tendsto (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (partitionFunction N m P.K1 P.K2))
+            atTop (𝓝 (1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m P.K1 P.K2)))))
+      ∧ Tendsto (fun m : ℕ => 1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m P.K1 P.K2)))
+          atTop
+          (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
+            + 1 / (4 * Real.pi) * ∫ θ in (0 : ℝ)..(2 * Real.pi), gammaFn P θ)) :=
+  -- 主張の最後の文: `c_+(M_col) = Λ^{(1/2)}_{M_col}`（`c_plus_equals_Lambda_half_integer`）
+  ⟨fun _ hm => c_plus_eq_LambdaM_half_physical P hm,
+  -- 主張の 2 重極限
+    onsager_exact_solution_unconditional P⟩
+
 end Ising2D

@@ -22,7 +22,7 @@
 - (1): 人手 `c_plus_equals_Lambda_half_integer`（具体的な `W` についての `c_plus_eq_LambdaM_half_physical`。
   章 017 の最大固有値の表示を `checkBigLambda_univ_eq_LambdaM` で `Λ^{(1/2)}_M` に読み替える）
 - (2): 人手 `c_between_Lambda_half_and_twice_Lambda_half`（`rayleighSup_sandwich_LambdaM_physical`）
-- (3): 人手 `onsager_exact_solution`（`onsager_exact_solution_unconditional`）
+- (3): 人手 `onsager_exact_solution`（主張の全部を述べる `onsager_exact_solution_with_c_plus_value` の 2 重極限の部分）
 
 ## 仮定
 
@@ -60,6 +60,6 @@ theorem c_plus_value_c_sandwich_and_double_limit_of_log_Z (P : IsingParam) :
   -- (2): 人手 c_between_Lambda_half_and_twice_Lambda_half
    fun _ hm => rayleighSup_sandwich_LambdaM_physical P hm,
   -- (3): 人手 onsager_exact_solution
-   (onsager_exact_solution_unconditional P).1, (onsager_exact_solution_unconditional P).2⟩
+   (onsager_exact_solution_with_c_plus_value P).2.1, (onsager_exact_solution_with_c_plus_value P).2.2⟩
 
 end Ising2D

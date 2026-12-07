@@ -54,7 +54,8 @@ Lean: `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/Th
 | `Ising2D.onsager_free_energy_expression` | **`(1/M)log Λ^{(δ)}_M → (1/2)log(2 sinh 2K_2) + (1/4π)∫₀^{2π}γ`**（極限の鎖（定数倍・定数の和の極限と `riemann_sum_to_integral`）と 1 対 1） | `onsager_free_energy_expression` |
 | `Ising2D.onsager_free_energy_affine_limit_of_necSuf` | 極限の鎖の第 2・3 行を `NecSuf.tendsto_affine` の特殊化として得る（`TheoremOnsagerFreeEnergyFromNecSuf.lean`） | 同 proof の極限の鎖 |
 | `Ising2D.onsager_free_energy_expression_of_necSuf` | 具体版 `onsager_free_energy_expression` と同じ主張を、上の特殊化に第 5 行の四則と第 1 行の代入を続けて得る（`TheoremOnsagerFreeEnergyFromNecSuf.lean`） | `onsager_free_energy_expression` |
-| `Ising2D.onsager_free_energy_expression_indep_delta` | 右辺が `δ` に依らないこと | 同 statement の「右辺は `δ` に依らない」 |
+| `Ising2D.onsager_free_energy_expression_indep_delta` | 右辺が `δ` に依らないこと（`(1/M)log Λ^{(δ)}_M` の極限から第 2 項の Riemann 和の極限を読み、`riemann_sum_to_integral_indep_delta` で比べる） | 同 statement の「右辺は `δ` に依らない」と proof の最後の文 |
+| `Ising2D.onsager_free_energy_expression_with_indep_delta` | 主張の全部（`δ ∈ [0,1)` ごとの極限と、右辺が `δ` に依らないこと）。使う側（`onsager_limit_in_M`）はこの主の宣言から必要な部分を取り出す | `onsager_free_energy_expression` |
 
 ### 必要十分版（`Ising2D.NecSuf`）
 

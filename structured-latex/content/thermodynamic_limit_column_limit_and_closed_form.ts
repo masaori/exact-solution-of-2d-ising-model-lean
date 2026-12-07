@@ -3312,7 +3312,7 @@ v^\top W_{\mathbb{R}}v
     origin: { path: "structured-latex/content/012_free_energy.ts", ordinal: 7 },
     title: { text: "Onsager の自由エネルギーの表式" },
     labels: ["onsager_free_energy_expression"],
-    lean: ["Ising2D.onsager_free_energy_expression", "Ising2D.onsager_free_energy_expression_indep_delta"],
+    lean: ["Ising2D.onsager_free_energy_expression_with_indep_delta", "Ising2D.onsager_free_energy_expression", "Ising2D.onsager_free_energy_expression_indep_delta"],
     statement: [
       paragraph([
         math(String.raw`\delta \in [0,1)`),
@@ -5421,7 +5421,7 @@ c(M_{\mathrm{col}})
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 12 },
     title: { text: "2 次元 Ising 模型の厳密解（Onsager の自由エネルギー）" },
     labels: ["onsager_exact_solution"],
-    lean: ["Ising2D.onsager_exact_solution_unconditional"],
+    lean: ["Ising2D.onsager_exact_solution_with_c_plus_value", "Ising2D.onsager_exact_solution_unconditional"],
     statement: [
       paragraph([
         ref("partition_function_via_transfer_matrix"),

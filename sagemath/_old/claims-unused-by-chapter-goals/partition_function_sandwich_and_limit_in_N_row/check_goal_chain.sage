@@ -22,7 +22,7 @@
 # ---------------------------------------------------------
 import os
 _dir = os.getcwd()   # このディレクトリで実行する（overview.md の「実行方法」）
-__file__ = os.path.join(_dir, "../044_claim_max_eigenvalue/_prelude.sage")
+__file__ = os.path.join(_dir, "../../../check/044_claim_max_eigenvalue/_prelude.sage")
 load(__file__)
 
 set_random_seed(20261031)

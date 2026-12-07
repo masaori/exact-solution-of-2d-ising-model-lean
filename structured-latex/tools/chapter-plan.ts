@@ -81,7 +81,7 @@ export const plannedParts: readonly PlannedPart[] = [
       {
         title: { tex: String.raw`N\to\infty\text{ の極限と最大固有値 }c(M)` },
         organizationGoalLabel: "chapter_organization_goal_row_limit_and_max_eigenvalue",
-        goalLabels: ["partition_function_sandwich_and_limit_in_N_row"],
+        goalLabels: ["partition_function_sandwich", "limit_of_log_Z_in_N_row", "def_rayleigh_sup"],
         proposalEntryCount: 9,
       },
       {

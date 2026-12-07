@@ -494,7 +494,6 @@ export const ALL_LABELS = [
   "open_chain_spin_sums_positive",
   "pair_of_matrices_times_matrix_times_column_associative",
   "partition_function_sandwich",
-  "partition_function_sandwich_and_limit_in_N_row",
   "partition_function_via_transfer_matrix",
   "pauli_matrix_products",
   "pauli_x_has_real_entries",

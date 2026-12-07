@@ -199,6 +199,7 @@
 | `Ising2D.onsager_limit_in_N_row_physical`（`ThermodynamicLimit/RowLimitAndMaxEigenvalue/ClaimPartitionFunctionSandwichAndLimitInNRow.lean`） | 具体的な `Z` と `c(M)` について、`N_row → ∞` の極限は `(1/M) log c(M)` | Step 1（`limit_of_log_Z_in_N_row`） |
 | `Ising2D.onsager_limit_in_M` | 挟み撃ち `(1/M)log Λ ≤ (1/M)log c(M) ≤ (1/M)log Λ + (log 2)/M` から、`M → ∞` の極限が Onsager の表式になる | Step 3（`log` の単調性、`(log 2)/M → 0`、章 012 の `onsager_free_energy_expression` を `δ = 1/2` で適用） |
 | **`Ising2D.onsager_exact_solution_unconditional`**（`TheoremOnsagerUnconditional.lean`） | **`lim_{M→∞} lim_{N_row→∞} (1/(M N_row)) log Z = (1/2)log(2 sinh 2K_2) + (1/4π)∫₀^{2π} γ(θ)dθ`** | **定理本体** |
+| `Ising2D.onsager_exact_solution_with_c_plus_value`（`TheoremOnsagerUnconditional.lean`） | 主張の全部: 上の 2 重極限と、主張の最後の文「`c_+(M_col) = Λ^{(1/2)}_{M_col}` は `c_plus_equals_Lambda_half_integer` で証明された」（`c_plus_eq_LambdaM_half_physical`）。`c_plus_value_c_sandwich_and_double_limit_of_log_Z` の (3) はこの主の宣言から 2 重極限の部分を取り出す | `onsager_exact_solution` の主張 |
 
 #### `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimCPlusValueCSandwichAndDoubleLimitOfLogZ.lean`（ラベル `c_plus_value_c_sandwich_and_double_limit_of_log_Z`）
 

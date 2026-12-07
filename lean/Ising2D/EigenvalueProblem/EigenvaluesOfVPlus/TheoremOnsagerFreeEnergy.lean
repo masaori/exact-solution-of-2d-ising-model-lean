@@ -114,14 +114,45 @@ theorem onsager_free_energy_expression (P : IsingParam) {δ : ℝ} (hδ0 : 0 ≤
   filter_upwards [Filter.eventually_gt_atTop 0] with M hM
   exact (inv_M_log_LambdaM P δ hM.ne').symm
 
-/-- 人手証明の「**右辺は `δ` に依らない**」を、2 つの `δ` の極限が一致する形で述べたもの。 -/
+/-- 人手証明の「**右辺は `δ` に依らない**」を、2 つの `δ` の極限が一致する形で述べたもの。
+人手証明の最後の文「`riemann_sum_to_integral` の極限が `δ` に依らないので、右辺も `δ` に依らない」どおりに、
+`(1/M) log Λ^{(δ)}_M` の極限から第 2 項の Riemann 和の極限を読み、`riemann_sum_to_integral_indep_delta` で比べる。 -/
 theorem onsager_free_energy_expression_indep_delta (P : IsingParam)
     {δ₁ δ₂ : ℝ} (h1 : 0 ≤ δ₁) (h1' : δ₁ < 1) (h2 : 0 ≤ δ₂) (h2' : δ₂ < 1) {L₁ L₂ : ℝ}
     (hL₁ : Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (LambdaM P δ₁ M)) atTop (𝓝 L₁))
     (hL₂ : Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (LambdaM P δ₂ M)) atTop (𝓝 L₂)) :
     L₁ = L₂ := by
-  have e1 := tendsto_nhds_unique hL₁ (onsager_free_energy_expression P h1 h1')
-  have e2 := tendsto_nhds_unique hL₂ (onsager_free_energy_expression P h2 h2')
-  rw [e1, e2]
+  -- 人手の第 2 式 `(1/M) log Λ^{(δ)}_M = (1/2) log(2 sinh 2K_2) + (1/2)·(1/M)Σ γ(θ^{(δ)}_{M,μ})` から、
+  -- 左辺の極限 `L` は第 2 項の Riemann 和の極限 `2(L - (1/2) log(2 sinh 2K_2))` を与える
+  have hsum : ∀ {δ L : ℝ},
+      Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (LambdaM P δ M)) atTop (𝓝 L) →
+        Tendsto (fun M : ℕ => 1 / (M : ℝ) * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ)) atTop
+          (𝓝 (2 * (L - 1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))))) := by
+    intro δ L hL
+    have h := (hL.sub_const (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2)))).const_mul 2
+    refine Filter.Tendsto.congr' ?_ h
+    filter_upwards [Filter.eventually_gt_atTop 0] with M hM
+    rw [inv_M_log_LambdaM P δ hM.ne']
+    ring
+  -- 「`riemann_sum_to_integral` の極限が `δ` に依らない」（`riemann_sum_to_integral_indep_delta`。`g → γ`）
+  have e := riemann_sum_to_integral_indep_delta (gamma_is_continuous P) h1 h1'.le h2 h2'.le
+    (hsum hL₁) (hsum hL₂)
+  -- 「右辺も `δ` に依らない」
+  linarith
+
+/-- **人手 `onsager_free_energy_expression`**（主張の全部）: `δ ∈ [0,1)` ごとの
+`(1/M) log Λ^{(δ)}_M → (1/2) log(2 sinh 2K_2) + (1/4π) ∫_0^{2π} γ(θ) dθ`（`onsager_free_energy_expression`）と、
+「右辺は `δ` に依らない」（`onsager_free_energy_expression_indep_delta`）。 -/
+theorem onsager_free_energy_expression_with_indep_delta (P : IsingParam) :
+    (∀ δ : ℝ, 0 ≤ δ → δ < 1 →
+        Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (LambdaM P δ M)) atTop
+          (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
+            + 1 / (4 * Real.pi) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaFn P θ)))
+      ∧ (∀ δ₁ δ₂ : ℝ, 0 ≤ δ₁ → δ₁ < 1 → 0 ≤ δ₂ → δ₂ < 1 → ∀ L₁ L₂ : ℝ,
+          Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (LambdaM P δ₁ M)) atTop (𝓝 L₁) →
+          Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (LambdaM P δ₂ M)) atTop (𝓝 L₂) →
+          L₁ = L₂) :=
+  ⟨fun _ h0 h1 => onsager_free_energy_expression P h0 h1,
+    fun _ _ h1 h1' h2 h2' _ _ hL₁ hL₂ => onsager_free_energy_expression_indep_delta P h1 h1' h2 h2' hL₁ hL₂⟩
 
 end Ising2D

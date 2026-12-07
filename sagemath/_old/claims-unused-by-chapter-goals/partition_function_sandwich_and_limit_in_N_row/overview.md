@@ -6,6 +6,7 @@
 
 - ファイル: `structured-latex/content/thermodynamic_limit_row_limit_and_max_eigenvalue.ts`
   （ブロック `row_limit_and_max_eigenvalue_claim_sandwich_and_limit_in_N_row`）
+- 2026-12-07: 主張と証明は、代表の指示（Lean で最終定理に繋がらないものを参照用ノートへ移すのは承認を要しない）で本文 `structured-latex/content/thermodynamic_limit_row_limit_and_max_eigenvalue.ts` から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` の `note_row_limit_and_max_eigenvalue_claim_sandwich_and_limit_in_N_row_unused_by_chapter_goals` へ退避した。この検算は、退避したノートの証明の検算として残す。
 - 主張: `W = V_1^{1/2}V_2V_1^{1/2}`、`c(M) = sup{x^⊤Wx | ‖x‖ = 1} > 0` のもとで
   (1) `c(M)^N ≤ Z(K_1,K_2) ≤ 2^M c(M)^N`（`N ≥ 1`）、(2) `lim_{N→∞} (1/(MN)) log Z = (1/M) log c(M)`
 - 範囲: 主張の前提（`W` の実対称性、`c(M) > 0`）、proof の (1)（`partition_function_sandwich`）と
@@ -26,13 +27,13 @@
   `log Z = N log c + log tr((W/c)^N)` と作った（`(Z)_ℂ = tr(W^N)` は `Z_equals_trace_of_W` で、(1) で直接和と照合済み）。
   `(W/c)^N` は行列の積で直接計算し、`W` の固有値分解は使わない（固有値で `Σ_k (w_k/c)^N` と書くと
   `1 ≤ Σ ≤ 2^M` が作り方から自動的に従い、検算にならないため）。
-- 共通定義（`SpinOps`・`W_matrix`・`to_real`・`Z_direct`）は `044_claim_max_eigenvalue/_prelude.sage` とその土台の
+- 共通定義（`SpinOps`・`W_matrix`・`to_real`・`Z_direct`）は `sagemath/check/044_claim_max_eigenvalue/_prelude.sage` とその土台の
   `043_claim_transfer_matrix_bridge/_prelude.sage` を使う。
 
 ## 実行方法
 
 ```bash
-cd sagemath/check/partition_function_sandwich_and_limit_in_N_row
+cd sagemath/_old/claims-unused-by-chapter-goals/partition_function_sandwich_and_limit_in_N_row
 sage check_goal_chain.sage
 ```
 

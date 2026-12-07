@@ -178,7 +178,8 @@ theorem onsager_limit_in_M (P : IsingParam) {cM : ℕ → ℝ}
     Tendsto (fun m : ℕ => 1 / (m : ℝ) * Real.log (cM m)) atTop
       (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
         + 1 / (4 * Real.pi) * ∫ θ in (0 : ℝ)..(2 * Real.pi), gammaFn P θ)) := by
-  have hbase := onsager_free_energy_expression P (δ := 1 / 2) (by norm_num) (by norm_num)
+  -- `onsager_free_energy_expression` を `δ = 1/2` で使う
+  have hbase := (onsager_free_energy_expression_with_indep_delta P).1 (1 / 2) (by norm_num) (by norm_num)
   have hupper := hbase.add (tendsto_const_div_atTop_nhds_zero_nat (Real.log 2))
   rw [add_zero] at hupper
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hbase hupper ?_ ?_
