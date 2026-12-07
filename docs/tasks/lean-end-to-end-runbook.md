@@ -112,7 +112,7 @@
   共有の置き場に置かれ、入力が同じモジュールはコンパイルせずにそこからハードリンクで取り出される
   （2026-12-05 に、別の作業ツリーでビルドした `Ising2D.Basic` が、コンパイルなしで取り出されることを確かめた）。新しい作業ツリーでも、ほかの作業ツリーで
   main の版を一度ビルドしたモジュールは取り出すだけになる。`.lake/build` の出力は読み取り専用のハードリンクなので、手で書き換えない。
-- 作業ツリーに `lean/.lake` が無ければ、`lean/` で `bash scripts/prepare-lake-packages-from-main-worktree.sh` を実行し、続けて `timeout 600 lake exe cache get` を実行してからビルドする（mathlib のビルド済みキャッシュ。時間切れなら一度だけ打ち直す）。前者は、メインの作業ツリーが manifest と同じ版のパッケージを持っていれば、それを `git clone --local` で用意する（ネットワークからの mathlib の clone は約 23 分、手元からは約 15 秒だった。2026-11-29）。同じ版が無いパッケージは用意せず、`lake exe cache get` が取る。
+- 作業ツリーに `lean/.lake` が無ければ、`lean/` で `bash scripts/prepare-lake-packages-from-main-worktree.sh` を実行し、続けて `timeout 600 lake exe cache get` を実行してからビルドする（mathlib のビルド済みキャッシュ。時間切れなら一度だけ打ち直す）。前者は、メインの作業ツリーが manifest と同じ版のパッケージを持っていれば、それを `git clone --local` で用意する（ネットワークからの mathlib の clone は約 23 分、手元からは約 15 秒だった。2026-11-29）。同じ版が無いパッケージは用意せず、`lake exe cache get` が取る。続けて、同じ版のパッケージのビルド出力（`.lake/build`。mathlib は約 7G）を持つ別の作業ツリーがあれば、それをハードリンクで写す。`lake exe cache get` は写した出力を展開し直さない（作業ツリーごとに展開すると、作業ツリーの数だけディスクを使う。2026-12-07 に、作業ツリー 33 個で約 230G を使いディスクが満杯になった）。写した出力は手で書き換えない。
 - 状態台帳の「次の一歩」だけを行い、別のエージェントにレビューさせる。レビューは、人手証明との 1 対 1 対応、
   mathlib の一般論への丸投げが無いこと（README 4 節）、主張を弱めていないことを見る。
 - `lake build`、`bash scripts/check-no-sorry.sh`、`bash scripts/check-end-to-end.sh`（項目 6 より前は失敗してよい。失敗の理由が
