@@ -32,6 +32,7 @@ export default defineBlocks([
     origin: { path: "_old/typst/parts/000_計算公式/011_definition_単位円.typ", ordinal: 12 },
     title: { text: "単位円" },
     labels: ["def_unit_circle"],
+    lean: ["Ising2D.unitCircleSet"],
     statement: [
       paragraph([ref("definition_of_cc"), " の台集合上で"]),
       displayMath("C_{\\mathrm{unit}}:=\\{(x,y)\\in\\mathbb{C}\\mid x^2+y^2=1\\}"),
@@ -47,6 +48,7 @@ export default defineBlocks([
     origin: { path: "_old/typst/parts/000_計算公式/012_definition_円弧の定義.typ", ordinal: 13 },
     title: { text: "円弧の定義" },
     labels: ["def_arc_length"],
+    lean: ["Ising2D.arcLength"],
     statement: [
       paragraph([ref("def_unit_circle"), " の点について、"]),
       displayMath("P:=(x,y),\\ Q:=(x',y')\\in C_{\\mathrm{unit}}"),
@@ -68,7 +70,7 @@ export default defineBlocks([
     origin: { path: "_old/typst/parts/000_計算公式/014_definition_CCの逆三角関数の定義.typ", ordinal: 15 },
     title: { tex: "\\arcsin\\text{ の定義}" },
     labels: ["def_arcsin", "def_inverse_trig_functions"],
-    lean: ["Ising2D.real_arcsin_of_negative"],
+    lean: ["Ising2D.arcsinPoint", "Ising2D.real_arcsin_eq_arcLength", "Ising2D.real_arcsin_of_negative"],
     statement: [
       paragraph([ref("definition_of_cc"), "、", ref("def_unit_circle"), "、", ref("def_arc_length"), "、", ref("definition_of_sqrt_r_positive"), " の記号を用いる。"]),
       displayMath("A:=(1,0)\\in\\mathbb{C}"),

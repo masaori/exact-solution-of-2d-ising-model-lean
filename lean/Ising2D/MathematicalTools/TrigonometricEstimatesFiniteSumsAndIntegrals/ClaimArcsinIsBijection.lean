@@ -6,9 +6,11 @@
 
 - 人手の `arcsin`（`def_arcsin`）は Lean の `Real.arcsin` で、人手の `π` は `Real.pi` で読む（`DefinitionArcsin.lean`）。
 - 人手の証明の準備は、`f : [0,1] → ℝ`（`def_arcsin` の第一の式 `f(y) := l(AP)`）に齋藤微積分 命題 2.1.5 を当てて、
-  `f` が狭義単調増加であることと `f([0,1]) = [0,π/2]` の二点だけを外部の書物に委ねる。Lean では `f` を `[0,1]` 上の `Real.arcsin` で読み、
-  この二点を補題 `arcsin_on_unit_interval_saito_facts` が mathlib の `Real.strictMonoOn_arcsin`・`Real.arcsin_nonneg`・
+  `f` が狭義単調増加であることと `f([0,1]) = [0,π/2]` の二点だけを外部の書物に委ねる。Lean では `f` を
+  `y ↦ arcLength ⟨1, 0⟩ (arcsinPoint y)` とし、この二点を補題 `arcsin_on_unit_interval_saito_facts` が、`[0,1]` 上で `f` が
+  `Real.arcsin` と一致すること（`real_arcsin_eq_arcLength`）と mathlib の `Real.strictMonoOn_arcsin`・`Real.arcsin_nonneg`・
   `Real.arcsin_le_pi_div_two`・`Real.arcsin_sin` で受ける（外部に委ねる二点だけをこの補題に閉じ込め、ほかの段は人手の段落どおりに写す）。
+- 人手の証明が `def_arcsin` の第一の式（`0 ≤ y ≤ 1` で `arcsin(y) = f(y)`）を引く行は `real_arcsin_eq_arcLength` を引く。
 - 人手の `def_arcsin` の第二の式を引く行は `real_arcsin_of_negative` を引く。
 - 主の宣言 `arcsin_is_bijection` は人手の四つの項（値域・狭義単調増加・全単射・連続）を束ねる。使う側は必要な成分を取り出す。
 
@@ -20,11 +22,14 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.De
 namespace Ising2D
 
 /-- 人手 `arcsin_is_bijection`・`arcsin_of_one_is_half_pi` の証明の準備で齋藤微積分 命題 2.1.5 に委ねる二点:
-`f := arcsin|_{[0,1]}` は狭義単調増加で、`f([0,1]) = [0,π/2]`。 -/
+`f(y) := l(AP)`（`def_arcsin` の第一の式）は `[0,1]` 上で狭義単調増加で、`f([0,1]) = [0,π/2]`。 -/
 theorem arcsin_on_unit_interval_saito_facts :
-    StrictMonoOn Real.arcsin (Set.Icc (0 : ℝ) 1) ∧
-      Real.arcsin '' Set.Icc (0 : ℝ) 1 = Set.Icc 0 (Real.pi / 2) := by
-  refine ⟨Real.strictMonoOn_arcsin.mono (Set.Icc_subset_Icc (by norm_num) le_rfl), ?_⟩
+    StrictMonoOn (fun y => arcLength ⟨1, 0⟩ (arcsinPoint y)) (Set.Icc (0 : ℝ) 1) ∧
+      (fun y => arcLength ⟨1, 0⟩ (arcsinPoint y)) '' Set.Icc (0 : ℝ) 1 = Set.Icc 0 (Real.pi / 2) := by
+  have heq : Set.EqOn (fun y => arcLength ⟨1, 0⟩ (arcsinPoint y)) Real.arcsin (Set.Icc (0 : ℝ) 1) :=
+    fun y hy => (real_arcsin_eq_arcLength y hy.1 hy.2).2.symm
+  refine ⟨(Real.strictMonoOn_arcsin.mono (Set.Icc_subset_Icc (by norm_num) le_rfl)).congr heq.symm, ?_⟩
+  rw [heq.image_eq]
   ext θ
   constructor
   · rintro ⟨y, ⟨hy0, _⟩, rfl⟩
@@ -41,37 +46,43 @@ theorem arcsin_is_bijection :
     (∀ θ ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2), ∃! y, y ∈ Set.Icc (-1 : ℝ) 1 ∧ Real.arcsin y = θ) ∧
     (∀ y₀ ∈ Set.Icc (-1 : ℝ) 1, ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
       ∀ y ∈ Set.Icc (-1 : ℝ) 1, |y - y₀| < δ → |Real.arcsin y - Real.arcsin y₀| < ε) := by
-  -- 準備: 齋藤微積分 命題 2.1.5 を `f := arcsin|_{[0,1]}` に当てる
+  -- 準備: `f(y) := l(AP)`（`def_arcsin` の第一の式）とおき、齋藤微積分 命題 2.1.5 を `f` に当てる
+  set f : ℝ → ℝ := fun y => arcLength ⟨1, 0⟩ (arcsinPoint y) with hf_def
   obtain ⟨hmono, himage⟩ := arcsin_on_unit_interval_saito_facts
-  have hf_mem : ∀ y ∈ Set.Icc (0 : ℝ) 1, Real.arcsin y ∈ Set.Icc 0 (Real.pi / 2) := fun y hy =>
+  -- `def_arcsin` の第一の式: `0 ≤ y ≤ 1` で `arcsin(y) = f(y)`
+  have hfirst : ∀ y ∈ Set.Icc (0 : ℝ) 1, Real.arcsin y = f y :=
+    fun y hy => (real_arcsin_eq_arcLength y hy.1 hy.2).2
+  have hf_mem : ∀ y ∈ Set.Icc (0 : ℝ) 1, f y ∈ Set.Icc 0 (Real.pi / 2) := fun y hy =>
     himage ▸ Set.mem_image_of_mem _ hy
   have h00 : (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
   -- 像が `[0,π/2]` なので `f(0) ≥ 0` であり、`f(y_*) = 0` を満たす `y_* ∈ [0,1]` がある
-  have hf0_nonneg : 0 ≤ Real.arcsin 0 := (hf_mem 0 h00).1
+  have hf0_nonneg : 0 ≤ f 0 := (hf_mem 0 h00).1
   have hhalfpi_nonneg : 0 ≤ Real.pi / 2 := le_trans hf0_nonneg (hf_mem 0 h00).2
-  obtain ⟨yst, hyst, hfyst⟩ : (0 : ℝ) ∈ Real.arcsin '' Set.Icc (0 : ℝ) 1 := by
+  obtain ⟨yst, hyst, hfyst⟩ : (0 : ℝ) ∈ f '' Set.Icc (0 : ℝ) 1 := by
     rw [himage]; exact ⟨le_rfl, hhalfpi_nonneg⟩
-  have hf0_le : Real.arcsin 0 ≤ 0 :=
-    calc Real.arcsin 0
-        ≤ Real.arcsin yst := hmono.monotoneOn h00 hyst hyst.1   -- `0 ≤ y_*` と `f` の単調増加
-      _ = 0 := hfyst                                             -- `y_*` の取り方
-  have hf0 : Real.arcsin 0 = 0 := le_antisymm hf0_le hf0_nonneg
+  have hf0_le : f 0 ≤ 0 :=
+    calc f 0
+        ≤ f yst := hmono.monotoneOn h00 hyst hyst.1   -- `0 ≤ y_*` と `f` の単調増加
+      _ = 0 := hfyst                                 -- `y_*` の取り方
+  have hf0 : f 0 = 0 := le_antisymm hf0_le hf0_nonneg
   -- 値域
   have hrange : ∀ y ∈ Set.Icc (-1 : ℝ) 1, -(Real.pi / 2) ≤ Real.arcsin y ∧ Real.arcsin y ≤ Real.pi / 2 := by
     intro y hy
     rcases le_or_gt 0 y with h0 | hneg
     · -- `0 ≤ y ≤ 1` なら `arcsin(y) = f(y) ∈ [0,π/2]`（`def_arcsin` の第一の式）
+      rw [hfirst y ⟨h0, hy.2⟩]
       have := hf_mem y ⟨h0, hy.2⟩
       exact ⟨by linarith [this.1], this.2⟩
     · -- `-1 ≤ y' < 0` なら `0 < -y' ≤ 1`
       have hmy : -y ∈ Set.Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [hy.1]⟩
       have hlt : Real.arcsin y < 0 :=
         calc Real.arcsin y
-            = -Real.arcsin (-y) := real_arcsin_of_negative y hy.1 hneg   -- `def_arcsin` の第二の式と第一の式
-          _ < -Real.arcsin 0 := neg_lt_neg (hmono h00 hmy (by linarith))   -- `0 < -y'` と `f` の狭義単調増加
-          _ = 0 := by rw [hf0, neg_zero]                                    -- `f(0) = 0`
+            = -f (-y) := by                                              -- `def_arcsin` の第二の式と第一の式
+              rw [real_arcsin_of_negative y hy.1 hneg, hfirst (-y) hmy]
+          _ < -f 0 := neg_lt_neg (hmono h00 hmy (by linarith))            -- `0 < -y'` と `f` の狭義単調増加
+          _ = 0 := by rw [hf0, neg_zero]                                  -- `f(0) = 0`
       have hge : -(Real.pi / 2) ≤ Real.arcsin y := by
-        rw [real_arcsin_of_negative y hy.1 hneg]                          -- `arcsin(y') = -f(-y')`
+        rw [real_arcsin_of_negative y hy.1 hneg, hfirst (-y) hmy]         -- `arcsin(y') = -f(-y')`
         exact neg_le_neg (hf_mem (-y) hmy).2                              -- `f(-y') ≤ π/2`
       exact ⟨hge, by linarith⟩
   -- 狭義単調増加
@@ -80,23 +91,28 @@ theorem arcsin_is_bijection :
     intro y₁ hy₁ y₂ hy₂ h12
     rcases le_or_gt 0 y₁ with h1 | h1
     · -- `0 ≤ y_1` なら `arcsin(y_1) = f(y_1) < f(y_2) = arcsin(y_2)`
+      rw [hfirst y₁ ⟨h1, hy₁.2⟩, hfirst y₂ ⟨by linarith, hy₂.2⟩]
       exact hmono ⟨h1, hy₁.2⟩ ⟨by linarith, hy₂.2⟩ h12
     · rcases le_or_gt 0 y₂ with h2 | h2
       · -- `y_1 < 0 ≤ y_2` なら値域の段落より `arcsin(y_1) < 0 ≤ arcsin(y_2)`
         have hlt : Real.arcsin y₁ < 0 :=
           calc Real.arcsin y₁
-              = -Real.arcsin (-y₁) := real_arcsin_of_negative y₁ hy₁.1 h1
-            _ < -Real.arcsin 0 := neg_lt_neg (hmono h00 ⟨by linarith, by linarith [hy₁.1]⟩ (by linarith))
+              = -f (-y₁) := by
+                rw [real_arcsin_of_negative y₁ hy₁.1 h1, hfirst (-y₁) ⟨by linarith, by linarith [hy₁.1]⟩]
+            _ < -f 0 := neg_lt_neg (hmono h00 ⟨by linarith, by linarith [hy₁.1]⟩ (by linarith))
             _ = 0 := by rw [hf0, neg_zero]
-        have hge : 0 ≤ Real.arcsin y₂ := (hf_mem y₂ ⟨h2, hy₂.2⟩).1
+        have hge : 0 ≤ Real.arcsin y₂ := by
+          rw [hfirst y₂ ⟨h2, hy₂.2⟩]; exact (hf_mem y₂ ⟨h2, hy₂.2⟩).1
         linarith
       · -- `y_1 < y_2 < 0` なら `0 < -y_2 < -y_1 ≤ 1`
+        have hm1 : -y₁ ∈ Set.Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [hy₁.1]⟩
+        have hm2 : -y₂ ∈ Set.Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [hy₂.1]⟩
         calc Real.arcsin y₁
-            = -Real.arcsin (-y₁) := real_arcsin_of_negative y₁ hy₁.1 h1     -- `def_arcsin` の第二の式と第一の式
-          _ < -Real.arcsin (-y₂) :=                                        -- `-y_2 < -y_1` と `f` の狭義単調増加
-              neg_lt_neg (hmono ⟨by linarith, by linarith [hy₂.1]⟩ ⟨by linarith, by linarith [hy₁.1]⟩
-                (by linarith))
-          _ = Real.arcsin y₂ := (real_arcsin_of_negative y₂ hy₂.1 h2).symm  -- `def_arcsin` の第二の式と第一の式
+            = -f (-y₁) := by                                               -- `def_arcsin` の第二の式と第一の式
+              rw [real_arcsin_of_negative y₁ hy₁.1 h1, hfirst (-y₁) hm1]
+          _ < -f (-y₂) := neg_lt_neg (hmono hm2 hm1 (by linarith))          -- `-y_2 < -y_1` と `f` の狭義単調増加
+          _ = Real.arcsin y₂ := by                                         -- `def_arcsin` の第二の式と第一の式
+              rw [real_arcsin_of_negative y₂ hy₂.1 h2, hfirst (-y₂) hm2]
   -- 全単射
   have hbij : ∀ θ ∈ Set.Icc (-(Real.pi / 2)) (Real.pi / 2),
       ∃! y, y ∈ Set.Icc (-1 : ℝ) 1 ∧ Real.arcsin y = θ := by
@@ -104,12 +120,12 @@ theorem arcsin_is_bijection :
     -- 存在
     have hex : ∃ y, y ∈ Set.Icc (-1 : ℝ) 1 ∧ Real.arcsin y = θ := by
       rcases le_or_gt 0 θ with h0 | hneg
-      · -- `θ ∈ [0,π/2]` なら `f([0,1]) = [0,π/2]` より `f(y) = θ` となる `y ∈ [0,1]` がある
-        obtain ⟨y, hy, hfy⟩ : θ ∈ Real.arcsin '' Set.Icc (0 : ℝ) 1 := by
+      · -- `θ ∈ [0,π/2]` なら `f([0,1]) = [0,π/2]` より `f(y) = θ` となる `y ∈ [0,1]` があり、`arcsin(y) = f(y) = θ`
+        obtain ⟨y, hy, hfy⟩ : θ ∈ f '' Set.Icc (0 : ℝ) 1 := by
           rw [himage]; exact ⟨h0, hθ.2⟩
-        exact ⟨y, ⟨by linarith [hy.1], hy.2⟩, hfy⟩
+        exact ⟨y, ⟨by linarith [hy.1], hy.2⟩, (hfirst y hy).trans hfy⟩
       · -- `θ ∈ [-π/2,0)` なら `-θ ∈ (0,π/2]` なので `f(y_θ) = -θ` となる `y_θ ∈ [0,1]` がある
-        obtain ⟨yθ, hyθ, hfyθ⟩ : -θ ∈ Real.arcsin '' Set.Icc (0 : ℝ) 1 := by
+        obtain ⟨yθ, hyθ, hfyθ⟩ : -θ ∈ f '' Set.Icc (0 : ℝ) 1 := by
           rw [himage]; exact ⟨by linarith, by linarith [hθ.1]⟩
         -- `f(0) = 0 ≠ -θ` より `y_θ ∈ (0,1]`
         have hyθ_pos : 0 < yθ := by
@@ -118,9 +134,10 @@ theorem arcsin_is_bijection :
           · exfalso; rw [← h, hf0] at hfyθ; linarith
         refine ⟨-yθ, ⟨by linarith [hyθ.2], by linarith⟩, ?_⟩
         calc Real.arcsin (-yθ)
-            = -Real.arcsin (-(-yθ)) :=                                    -- `def_arcsin` の第二の式と第一の式
-              real_arcsin_of_negative (-yθ) (by linarith [hyθ.2]) (by linarith)
-          _ = -Real.arcsin yθ := by rw [neg_neg]                           -- `-y' = y_θ`
+            = -f (-(-yθ)) := by                                            -- `def_arcsin` の第二の式と第一の式
+              rw [real_arcsin_of_negative (-yθ) (by linarith [hyθ.2]) (by linarith),
+                hfirst (-(-yθ)) (by rw [neg_neg]; exact hyθ)]
+          _ = -f yθ := by rw [neg_neg]                                     -- `-y' = y_θ`
           _ = θ := by rw [hfyθ, neg_neg]                                   -- `y_θ` の取り方
     -- 一意性: `y_1 ≠ y_2` なら狭義単調増加の段落より値は異なる
     obtain ⟨y, hy, hay⟩ := hex
