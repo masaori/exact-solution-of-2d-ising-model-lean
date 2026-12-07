@@ -30,16 +30,16 @@
 （`checkIdx_rev`）。
 
 Step 3〜5 の極限は `matExp_hasSum` で読む。指数関数の級数の収束は本文の `def_exp` に対応する。
-`action_of_T_check_Vprime_on_check_psi` の主の宣言 `TCheckVprime_checkPsi_pair`（`ClaimCheckFermiResultsUnconditional.lean`）と、
+`action_of_T_check_Vprime_on_check_psi` の主の宣言 `TCheckVprime_checkPsi_pair`（`ClaimCheckFermiActionsUnconditional.lean`）と、
 一般の `g` で述べた `TCheckVprime_checkPsiDag`・`TCheckVprime_checkPsi`（`TVPlus_eq_TCheckVprime_on_checkZY` が引く）は、
 どちらも `matExp_conj_eigen_of_scalar` を通る。
 
-## 015 章への依存（**仮定として受け取る**）
+## 反交換関係の受け渡し
 
 * 重み `γ(θ̃_μ)` は任意の `g : ℤ → ℂ` として持つ（`Ising2D.checkX` の引数）。
 * 人手証明が使う `γ` の性質は `periodicity_of_check_fermi` (3) の
   `γ(θ̃_{M+1-μ}) = γ(θ̃_μ)` ただ 1 つで、仮定 `hgconj` として明示する。
-* `gamma_2_theta_tilde_nonzero`（015 章）は仮定 `hga` として明示する。
+* `anticommutator_of_check_psi` の三式を仮定 `hcar` として受け取り、Step 1・1′ で直接使う。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckVprime
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
@@ -239,6 +239,14 @@ theorem matExp_conj_eigen {X a : TensorPow M} {c : ℂ} (h : X * a - a * X = c �
 
 variable (K : IsingConst) (g : ℤ → ℂ)
 
+/-- 本文 `anticommutator_of_check_psi` の三式を、Step 1・1′ へ渡す形。 -/
+def CheckPsiCAR (K : IsingConst) (M : ℕ) : Prop :=
+  ∀ μ ν : ℤ, CheckIndex M μ → CheckIndex M ν →
+    acomm (checkPsiDag K M μ) (checkPsiDag K M ν) = 0
+      ∧ acomm (checkPsiDag K M μ) (checkPsi K M ν)
+          = (if ν = (M : ℤ) + 1 - μ then (1 : ℂ) else 0) • (1 : TensorPow M)
+      ∧ acomm (checkPsi K M μ) (checkPsi K M ν) = 0
+
 /-- **人手証明の準備 5**: `[X̌, W] = Σ_ν g_ν [P_ν, W]`（`P_ν = ψ̌_ν^† ψ̌_{M+1-ν}`、和は `ν ∈ 𝓜̌`）。 -/
 theorem lie_checkX_eq_sum (W : TensorPow M) :
     checkX K M g * W - W * checkX K M g
@@ -296,8 +304,8 @@ theorem lie_checkX_eq_sum (W : TensorPow M) :
 /-! ## Step 1 / Step 1': 1 項ぶんの交換子 -/
 
 /-- **人手証明の Step 1**: `[P_ν, ψ̌_μ^†] = δ_{μ,ν} ψ̌_ν^†`（`μ = finIndexToZZ M j₀`、`ν = finIndexToZZ M j`）。 -/
-theorem lie_checkPsiDagPair_checkPsiDag (hM : M ≠ 0)
-    (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0) (j j₀ : Fin M) :
+theorem lie_checkPsiDagPair_checkPsiDag
+    (hcar : CheckPsiCAR K M) (j j₀ : Fin M) :
     (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))
           * checkPsiDag K M (finIndexToZZ M j₀)
         - checkPsiDag K M (finIndexToZZ M j₀)
@@ -311,14 +319,12 @@ theorem lie_checkPsiDagPair_checkPsiDag (hM : M ≠ 0)
     rw [checkIdx_rev, checkIdx_eq_rev_iff]
     exact ⟨fun hh => Fin.rev_injective hh, fun hh => by rw [hh]⟩
   have hcb : acomm c b = (if j = j₀ then (1 : ℂ) else 0) • (1 : TensorPow M) := by
-    have h := acomm_checkPsiDag_checkPsi K hM (checkIndex_checkIdx M j₀)
+    have h := (hcar _ _ (checkIndex_checkIdx M j₀)
       (show CheckIndex M ((M : ℤ) + 1 - finIndexToZZ M j) by
-        rw [checkIdx_rev]; exact checkIndex_checkIdx M (Fin.rev j))
-      (hga _ (checkIndex_checkIdx M j₀))
+        rw [checkIdx_rev]; exact checkIndex_checkIdx M (Fin.rev j))).2.1
     exact h.trans (by rw [if_congr hiff rfl rfl])
   have hac : acomm a c = 0 :=
-    acomm_checkPsiDag_checkPsiDag K hM (checkIndex_checkIdx M j) (checkIndex_checkIdx M j₀)
-      (hga _ (checkIndex_checkIdx M j))
+    (hcar _ _ (checkIndex_checkIdx M j) (checkIndex_checkIdx M j₀)).1
   calc (a * b) * c - c * (a * b)
       = a * acomm b c - acomm a c * b :=
         matComm_mul_eq_matAcomm_sub_matAcomm_tensorPow a b c
@@ -340,8 +346,8 @@ theorem lie_checkPsiDagPair_checkPsiDag (hM : M ≠ 0)
 
 /-- **人手証明の Step 1'**: `[P_ν, ψ̌_μ] = -(δ_{μ,M+1-ν} ψ̌_{M+1-ν})`
 （`μ = finIndexToZZ M j₀`、`ν = finIndexToZZ M j`。`μ = M+1-ν` は `j = Fin.rev j₀` と同値）。 -/
-theorem lie_checkPsiDagPair_checkPsi (hM : M ≠ 0)
-    (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0) (j j₀ : Fin M) :
+theorem lie_checkPsiDagPair_checkPsi
+    (hcar : CheckPsiCAR K M) (j j₀ : Fin M) :
     (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))
           * checkPsi K M (finIndexToZZ M j₀)
         - checkPsi K M (finIndexToZZ M j₀)
@@ -359,10 +365,10 @@ theorem lie_checkPsiDagPair_checkPsi (hM : M ≠ 0)
     · intro hh; rw [hh, Fin.rev_rev]
     · intro hh; rw [hh, Fin.rev_rev]
   have hbc : acomm b c = 0 :=
-    acomm_checkPsi_checkPsi K hM hmem (checkIndex_checkIdx M j₀) (hga _ hmem)
+    (hcar _ _ hmem (checkIndex_checkIdx M j₀)).2.2
   have hac : acomm a c = (if j = Fin.rev j₀ then (1 : ℂ) else 0) • (1 : TensorPow M) := by
-    have h := acomm_checkPsiDag_checkPsi K hM (checkIndex_checkIdx M j)
-      (checkIndex_checkIdx M j₀) (hga _ (checkIndex_checkIdx M j))
+    have h := (hcar _ _ (checkIndex_checkIdx M j)
+      (checkIndex_checkIdx M j₀)).2.1
     exact h.trans (by rw [if_congr hiff rfl rfl])
   calc (a * b) * c - c * (a * b)
       = a * acomm b c - acomm a c * b :=
@@ -385,8 +391,8 @@ theorem lie_checkPsiDagPair_checkPsi (hM : M ≠ 0)
 /-! ## Step 2 / Step 2': `X̌` との交換子 -/
 
 /-- **人手証明の準備 5 と Step 2**: `[X̌, ψ̌_μ^†] = γ(θ̃_μ) ψ̌_μ^†`（`μ = finIndexToZZ M j₀ ∈ 𝓜̌`）。 -/
-theorem lie_checkX_checkPsiDag (hM : M ≠ 0)
-    (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0) (j₀ : Fin M) :
+theorem lie_checkX_checkPsiDag
+    (hcar : CheckPsiCAR K M) (j₀ : Fin M) :
     checkX K M g * checkPsiDag K M (finIndexToZZ M j₀)
         - checkPsiDag K M (finIndexToZZ M j₀) * checkX K M g
       = g (finIndexToZZ M j₀) • checkPsiDag K M (finIndexToZZ M j₀) := by
@@ -402,7 +408,7 @@ theorem lie_checkX_checkPsiDag (hM : M ≠ 0)
     _ = ∑ j : Fin M, g (finIndexToZZ M j) •
           ((if j = j₀ then (1 : ℂ) else 0) • checkPsiDag K M (finIndexToZZ M j)) :=
         Finset.sum_congr rfl fun j _ => by
-          rw [lie_checkPsiDagPair_checkPsiDag K hM hga j j₀]   -- Step 1 を各項へ同時適用
+          rw [lie_checkPsiDagPair_checkPsiDag K hcar j j₀]   -- Step 1 を各項へ同時適用
     _ = g (finIndexToZZ M j₀) •
           ((if j₀ = j₀ then (1 : ℂ) else 0) • checkPsiDag K M (finIndexToZZ M j₀)) := by
         refine finite_sum_of_matrices_with_single_nonzero_term
@@ -418,8 +424,8 @@ theorem lie_checkX_checkPsiDag (hM : M ≠ 0)
 /-- **人手証明の準備 5 と Step 2'**: `[X̌, ψ̌_μ] = -γ(θ̃_μ) ψ̌_μ`（`μ = finIndexToZZ M j₀ ∈ 𝓜̌`）。
 
 `γ(θ̃_{M+1-μ}) = γ(θ̃_μ)`（人手証明の `periodicity_of_check_fermi` (3)）を仮定 `hgconj` として使う。 -/
-theorem lie_checkX_checkPsi (hM : M ≠ 0)
-    (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0)
+theorem lie_checkX_checkPsi
+    (hcar : CheckPsiCAR K M)
     (hgconj : ∀ μ : ℤ, CheckIndex M μ → g ((M : ℤ) + 1 - μ) = g μ) (j₀ : Fin M) :
     checkX K M g * checkPsi K M (finIndexToZZ M j₀)
         - checkPsi K M (finIndexToZZ M j₀) * checkX K M g
@@ -441,7 +447,7 @@ theorem lie_checkX_checkPsi (hM : M ≠ 0)
           (-((if j = Fin.rev j₀ then (1 : ℂ) else 0)
             • checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j))) :=
         Finset.sum_congr rfl fun j _ => by
-          rw [lie_checkPsiDagPair_checkPsi K hM hga j j₀]      -- Step 1' を各項へ同時適用
+          rw [lie_checkPsiDagPair_checkPsi K hcar j j₀]      -- Step 1' を各項へ同時適用
     _ = g (finIndexToZZ M (Fin.rev j₀)) •
           (-((if Fin.rev j₀ = Fin.rev j₀ then (1 : ℂ) else 0)
             • checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M (Fin.rev j₀)))) := by
@@ -472,20 +478,20 @@ theorem lie_checkX_checkPsi (hM : M ≠ 0)
 /-! ## 人手証明 `action_of_T_check_Vprime_on_check_psi` の結論 -/
 
 /-- **`action_of_T_check_Vprime_on_check_psi` の第 1 式**（一般の `g`）: `T_{(V̌')}(ψ̌_μ^†) = e^{+γ(θ̃_μ)} ψ̌_μ^†`。 -/
-theorem TCheckVprime_checkPsiDag (hM : M ≠ 0)
-    (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0) (j₀ : Fin M) :
+theorem TCheckVprime_checkPsiDag
+    (hcar : CheckPsiCAR K M) (j₀ : Fin M) :
     TConj (checkVprimeUnits K M g) (checkPsiDag K M (finIndexToZZ M j₀))
       = Complex.exp (g (finIndexToZZ M j₀)) • checkPsiDag K M (finIndexToZZ M j₀) := by
   rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
-  exact matExp_conj_eigen (lie_checkX_checkPsiDag K g hM hga j₀)
+  exact matExp_conj_eigen (lie_checkX_checkPsiDag K g hcar j₀)
 
 /-- **`action_of_T_check_Vprime_on_check_psi` の第 2 式**（一般の `g`）: `T_{(V̌')}(ψ̌_μ) = e^{-γ(θ̃_μ)} ψ̌_μ`。 -/
-theorem TCheckVprime_checkPsi (hM : M ≠ 0)
-    (hga : ∀ μ : ℤ, CheckIndex M μ → gamma2 K (thetaTilde M μ) ≠ 0)
+theorem TCheckVprime_checkPsi
+    (hcar : CheckPsiCAR K M)
     (hgconj : ∀ μ : ℤ, CheckIndex M μ → g ((M : ℤ) + 1 - μ) = g μ) (j₀ : Fin M) :
     TConj (checkVprimeUnits K M g) (checkPsi K M (finIndexToZZ M j₀))
       = Complex.exp (-g (finIndexToZZ M j₀)) • checkPsi K M (finIndexToZZ M j₀) := by
   rw [TConj_apply, checkVprimeUnits_val, checkVprimeUnits_inv, checkVprime]
-  exact matExp_conj_eigen (lie_checkX_checkPsi K g hM hga hgconj j₀)
+  exact matExp_conj_eigen (lie_checkX_checkPsi K g hcar hgconj j₀)
 
 end Ising2D

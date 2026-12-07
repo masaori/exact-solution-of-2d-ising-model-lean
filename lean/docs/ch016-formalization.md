@@ -83,7 +83,7 @@
 | Lean の名前 | 内容 | 対応する人手証明のラベル |
 | --- | --- | --- |
 | `Ising2D.gammaTilde_conj` / `gammaTildeC_conj` | `γ(θ̃_{M+1-μ}) = γ(θ̃_μ)` | 同 (3) の `γ` 版 |
-| `Ising2D.gamma2_thetaTilde_ne_zero_of_checkIndex` | 仮定 `hga` が無条件に成り立つこと | 015 章 `gamma_2_theta_tilde_nonzero` |
+| `Ising2D.gamma2_thetaTilde_ne_zero_checkIndex` | 仮定 `hga` が無条件に成り立つこと | 015 章 `gamma_2_theta_tilde_nonzero` |
 | `Ising2D.lambdaPlusR_eq_exp_gammaTildeC` / `lambdaMinusR_eq_exp_gammaTildeC` | 仮定 `hlamPlus` / `hlamMinus`（`λ_{±,μ} = e^{±γ(θ̃_μ)}`）が（双対関係の下で）無条件に成り立つこと | 015 章 `lambda_eq_exp_gamma_theta_tilde` |
 | `Ising2D.checkPsi_car'` | CAR 3 式（015 章由来の仮定なし） | `anticommutator_of_check_psi` |
 | `Ising2D.TCheckVprime_checkPsi_pair` | `T_{(V̌')}(ψ̌^†) = e^{+γ}ψ̌^†`, `T_{(V̌')}(ψ̌) = e^{-γ}ψ̌`（同上） | `action_of_T_check_Vprime_on_check_psi` |
@@ -104,6 +104,7 @@
 | Lean の名前 | 内容 | 対応する人手証明のラベル |
 | --- | --- | --- |
 | `Ising2D.V_plus_eq_c_exp_sum_gamma_check_number_operator`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimVPlusEqCExpSumCheckNumberOperator.lean`、参照用ノート） | ある `c ≠ 0` で `V^{(+)} = c exp(Σ_μ γ(θ~_μ)(ň_μ - ½I))`（`VPlus_eq_smul_checkVprime_of_dual` に `V̌'`・`X̌`・`ň_μ` の定義を代入したもの） | `V_plus_eq_c_exp_sum_gamma_check_number_operator` （参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
+| 固有値の排他性と相違（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimEigenATildeSpectrumUnused.lean`。参照用） | `Ã` の固有値が二つに限ることと相異なることの計算 | 参照用ノート「固有値が二つに限ること」（`claims_unused_by_chapter_goals_not_adopted.ts`） |
 | `Ising2D.A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimATildeDiagonalizationLambdaExpGammaAndVPlusExponentialForm.lean`。参照用） | 参照用の章末主張の (1)〜(5): `A(θ~_μ) = P̌_μ diag(λ_{+,μ}, λ_{-,μ}) P̌_μ^{-1}`、`λ_{±,μ} = e^{±γ(θ~_μ)}`、`γ(θ)` の arccosh 表示、`(ψ̌_μ^†, ψ̌_μ) = (Ž_μ, Y̌_μ)P̌_μ` と `ň_μ`、`V^{(+)}` の指数表示（既存の主張を並べたもの） | `A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form` （参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
 
 ## 2. 2 本立ての対応表と「必要十分版で判明した本質」

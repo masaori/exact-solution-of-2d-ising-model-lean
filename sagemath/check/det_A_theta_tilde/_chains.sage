@@ -27,7 +27,7 @@ REL = {
     'hyp_iii':   [C2 * S2S - C2S],                             # 上の c_2 s_2^* = c_2^*
     'rel2':      [G2 * G2M + RR_**2],                          # relation_of_gamma_2_theta_tilde (2)
     'lam':       [LP - (G1 + RR_), LM - (G1 - RR_)],           # eigenvector_of_A_theta_tilde
-    'second':    [G1**2 + G2 * G2M - 1],                       # 上の第 2 の等式の鎖
+    'second':    [G1**2 + G2 * G2M - 1],                       # 上の第 1 の等式の鎖
 }
 
 def L(e, *rels):
@@ -139,7 +139,7 @@ CH_prod = [
     L(-(S2S**2 * (A0**2 + V**2))),
 ]
 
-# ---- 第 2 の等式 ----
+# ---- 第 1 の等式 ----
 T_ = C1 * C2S * S1 * S2S * U
 P1 = C1**2 * C2S**2 - 2 * C1 * C2S * S1 * S2S * U + S1**2 * S2S**2 * U**2
 CH_second = [
@@ -224,54 +224,7 @@ CH_second = [
     L(1, 'hyp_ii'),
 ]
 
-# ---- 第 1 の等式。第 1 行の行列は def_gamma1_gamma2_of_theta の A(θ) の形 ----
-Agam = matrix(Fg, [[G1, G2], [-G2M, G1]])
-def det_by_definition(B):
-    """def_det_two_by_two の det B := B_11 B_22 - B_12 B_21。"""
-    return B[0, 0] * B[1, 1] - B[0, 1] * B[1, 0]
-Atheta = matrix(Fg, [[G1, G2], [A21, G1]])   # A(θ)。(2,1) 成分だけを別の記号に置く（(1,1)・(2,2)・(1,2) は γ の定義そのもの）
-CH_det = [
-    L(det_by_definition(Atheta)),
-    L(det_by_definition(Agam), 'A21gamma'),
-    L(G1 * G1 - G2 * (-G2M)),
-    L(G1 * G1 + (-(G2 * (-G2M)))),
-    L(G1 * G1 + (-1) * (G2 * ((-1) * G2M))),
-    L(G1 * G1 + ((-1) * (-1)) * (G2 * G2M)),
-    L(G1 * G1 + 1 * (G2 * G2M)),
-    L(G1 * G1 + G2 * G2M),
-    L(G1**2 + G2 * G2M),
-    L(1, 'second'),
-]
-
-# ---- 第 3 の等式（ℂ の中） ----
-CH_lam = [
-    L(LP * LM),
-    L(LP * LM),
-    L((G1 + RR_) * (G1 - RR_), 'lam'),
-    L((G1 + RR_) * (G1 - RR_)),                # (γ_1(θ)_C + r_C)(γ_1(θ) - r)_C: 像は一般の点では同じ式（和の像は check_generic_chains.sage で）
-    L((G1 + RR_) * (G1 - RR_)),                # 差の像（同上）
-    L((G1 + RR_) * (G1 + (-RR_))),
-    L((G1 + RR_) * G1 + (G1 + RR_) * (-RR_)),
-    L((G1 * G1 + RR_ * G1) + (G1 * (-RR_) + RR_ * (-RR_))),
-    L(G1 * G1 + (RR_ * G1 + (G1 * (-RR_) + RR_ * (-RR_)))),
-    L(G1 * G1 + ((RR_ * G1 + G1 * (-RR_)) + RR_ * (-RR_))),
-    L(G1 * G1 + ((RR_ * G1 + G1 * (m1 * RR_)) + RR_ * (m1 * RR_))),
-    L(G1 * G1 + ((RR_ * G1 + m1 * (RR_ * G1)) + m1 * (RR_ * RR_))),
-    L(G1 * G1 + ((RR_ * G1 + (-(RR_ * G1))) + (-(RR_ * RR_)))),
-    L(G1 * G1 + (0 + (-(RR_ * RR_)))),
-    L((G1 * G1 + 0) + (-(RR_ * RR_))),
-    L(G1 * G1 + (-(RR_ * RR_))),
-    L(G1 * G1 + (-(RR_ * RR_))),               # (rr)_C: 像は一般の点では同じ式
-    L(G1 * G1 + (-(RR_**2))),                  # (r^2)_C
-    L(G1 * G1 + m1 * RR_**2),
-    L(G1 * G1 + QQ(-1) * RR_**2),              # ((-1)r^2)_C
-    L(G1 * G1 + (-RR_**2)),                    # (-r^2)_C
-    L(G1**2 + (-RR_**2)),
-    L(G1**2 + G2 * G2M, 'rel2'),
-    L(1, 'second'),
-]
-
-# ---- 最後の等式（ℂ の中） ----
+# ---- 第 2 の等式（ℂ の中） ----
 CH_last = [
     L(G1**2),
     L(G1 * G1),
@@ -295,8 +248,6 @@ CHAINS = [
     ("γ_2(θ) の表示の鎖", CH_g2),
     ("γ_2(-θ) の表示の鎖", CH_g2m),
     ("γ_2(θ)γ_2(-θ) の鎖", CH_prod),
-    ("第 2 の等式の鎖", CH_second),
-    ("第 1 の等式（det）の鎖", CH_det),
-    ("第 3 の等式（λ_+λ_-）の ℂ の中の鎖", CH_lam),
-    ("最後の等式の ℂ の中の鎖", CH_last),
+    ("第 1 の等式の鎖", CH_second),
+    ("第 2 の等式の ℂ の中の鎖", CH_last),
 ]

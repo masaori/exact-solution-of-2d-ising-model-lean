@@ -42,17 +42,6 @@ namespace Ising2D
 variable {M : ℕ}
 variable (P : IsingParam)
 
-/-! ## 015 章の仮定を落とした版の主張 -/
-
-/-- **`anticommutator_of_check_psi`（015 章の仮定なし）**。 -/
-theorem checkPsi_car' (hM : M ≠ 0) {μ ν : ℤ}
-    (hμ : CheckIndex M μ) (hν : CheckIndex M ν) :
-    acomm (checkPsiDag P.const M μ) (checkPsiDag P.const M ν) = 0
-      ∧ acomm (checkPsiDag P.const M μ) (checkPsi P.const M ν)
-          = (if ν = (M : ℤ) + 1 - μ then (1 : ℂ) else 0) • (1 : TensorPow M)
-      ∧ acomm (checkPsi P.const M μ) (checkPsi P.const M ν) = 0 :=
-  checkPsi_car P.const hM hμ hν (gamma2_thetaTilde_ne_zero_checkIndex P hM hμ)
-
 /-! ## 014 章の成果を入れて `hT` も落とす
 
 014 章（`Ising2D/EigenvalueProblem/ReductionToATheta/`）の形式化があるので、本章に残っていた最後の仮定

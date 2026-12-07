@@ -8,10 +8,10 @@
 `sq_pos_of_pos_implication_chain` の仮定 `0·a = 0` には `real_zero_times_is_zero`（`x → |γ_2(θ~_μ)|`）を渡す。
 `g^2` の鎖（`one_lt_gamma1R_sq_thetaTilde`）には必要十分版を置いていないので、結論の段の導出はそれを具体版から受け取る。人手のラベルは `gamma1_gt_1_theta_tilde`。
 
-具体版 `det_AMat_thetaTilde_eq_one`（人手 `det_A_theta_tilde`）は、必要十分版 `Ising2D/NecSuf/GammaDetIdentity.lean` の
+参照用の具体版 `det_AMat_thetaTilde_eq_one`（人手の `det A(θ~_μ) = 1`）は、必要十分版 `Ising2D/NecSuf/GammaDetIdentity.lean` の
 多項式恒等式 `NecSuf.gamma_det_identity` を ℂ に特殊化して `det_AMat_thetaTilde_eq_one_of_necSuf` としても得る。
 -/
-import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimDetATilde
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimDetATildeUnused
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.NecSuf.GammaDetIdentity
 import Ising2D.NecSuf.ArcoshExp

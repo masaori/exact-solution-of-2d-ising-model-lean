@@ -2742,7 +2742,6 @@ targets=(
   Ising2D.checkPsi_eq_checkPmat_col
   Ising2D.gammaTilde_conj
   Ising2D.gammaTildeC_conj
-  Ising2D.gamma2_thetaTilde_ne_zero_of_checkIndex
   Ising2D.lambdaPlusR_eq_exp_gammaTildeC
   Ising2D.lambdaMinusR_eq_exp_gammaTildeC
   Ising2D.TVPlus_checkPsiDag_checkPsi

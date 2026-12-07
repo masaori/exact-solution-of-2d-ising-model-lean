@@ -6,7 +6,7 @@
 `Athetatilde_004_claim_eigenvector`, `Athetatilde_005_claim_diagonalization`）
 
 具体版（人手と 1 対 1）は `ClaimEigenATildeDiag.lean`、必要十分版は `Ising2D/NecSuf/TwoByTwoSkew.lean`。
-各定理は、具体版の同名の定理（末尾の `_of_necSuf` を除いた名前）と同じ主張を、必要十分版の特殊化として示す。
+`*_of_necSuf` の各定理は、具体版または参照用の同名の定理（末尾の `_of_necSuf` を除いた名前）と同じ主張を、必要十分版の特殊化として示す。
 
 特殊化の中身は、係数を `ℂ`、`g := γ_1(θ)`、`a := γ_2(θ)`、`b := γ_2(-θ)`、`s := |γ_2(θ)|` とし、
 `A(θ) = !![g, a; -b, g]`（`AMat_eq`、人手 `def_gamma1_gamma2_of_theta`）、
@@ -29,6 +29,11 @@ namespace Ising2D
 open Matrix
 
 variable (K : IsingConst) (θ : ℝ)
+
+/-- `relation_of_gamma_2_theta_tilde` (2) を `ab = -r^2` の形で書いたもの。 -/
+theorem gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq :
+    gamma2 K θ * gamma2 K (-θ) = -((absGamma2 K θ : ℝ) : ℂ) ^ 2 := by
+  rw [gamma2_mul_gamma2_neg_eq_neg_absSq, Complex.ofReal_neg, Complex.ofReal_pow]
 
 /-- **`charPoly_factor_thetaTilde`（Step 1）を `NecSuf.skew2_charPoly`・`NecSuf.skew2_charPoly_factor_of_monoidHom` の特殊化として導いたもの**。
 乗法の準同型は `ι_{ℝ→ℂ}`（`Complex.ofRealHom` を乗法の準同型として見たもの。`f(-1) = -1` は `ι` が環準同型であることから出す）、`t := |γ_2(θ)|`、仮定は (2) の形式化 `gamma2_mul_gamma2_neg_eq_neg_absSq`（`ab = (-|a|^2)_ℂ`）である。 -/

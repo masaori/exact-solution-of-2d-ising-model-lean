@@ -37,10 +37,19 @@ theorem gammaTildeC_conj (hM : M ≠ 0) (μ : ℤ) :
 
 /-! ## 015 章由来の仮定の解消 -/
 
-/-- 015 章 `gamma_2_theta_tilde_nonzero`: 本章の仮定 `hga` は無条件に成り立つ。 -/
-theorem gamma2_thetaTilde_ne_zero_of_checkIndex (hM : M ≠ 0) :
-    ∀ μ : ℤ, CheckIndex M μ → gamma2 P.const (thetaTilde M μ) ≠ 0 :=
-  fun _ hμ => gamma2_thetaTilde_ne_zero_checkIndex P hM hμ
+/-- 本文 `anticommutator_of_check_psi` の無条件の三式。 -/
+theorem checkPsi_car' (hM : M ≠ 0) {μ ν : ℤ}
+    (hμ : CheckIndex M μ) (hν : CheckIndex M ν) :
+    acomm (checkPsiDag P.const M μ) (checkPsiDag P.const M ν) = 0
+      ∧ acomm (checkPsiDag P.const M μ) (checkPsi P.const M ν)
+          = (if ν = (M : ℤ) + 1 - μ then (1 : ℂ) else 0) • (1 : TensorPow M)
+      ∧ acomm (checkPsi P.const M μ) (checkPsi P.const M ν) = 0 :=
+  ⟨acomm_checkPsiDag_checkPsiDag P.const hM hμ hν
+      (gamma2_thetaTilde_ne_zero_checkIndex P hM hμ),
+    acomm_checkPsiDag_checkPsi P.const hM hμ hν
+      (gamma2_thetaTilde_ne_zero_checkIndex P hM hμ),
+    acomm_checkPsi_checkPsi P.const hM hμ hν
+      (gamma2_thetaTilde_ne_zero_checkIndex P hM hμ)⟩
 
 /-- 015 章 `lambda_eq_exp_gamma_theta_tilde`: 本章の仮定 `hlamPlus`（`λ_{+,μ} = e^{+γ(θ̃_μ)}`）は無条件に成り立つ。 -/
 theorem lambdaPlusR_eq_exp_gammaTildeC (hM : M ≠ 0) (μ : ℤ) :
@@ -122,16 +131,17 @@ theorem TCheckVprime_checkPsi_pair (hM : M ≠ 0) (j : Fin M) :
       ∧ TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsi P.const M (finIndexToZZ M j))
         = ((Real.exp (-gammaTilde P M (finIndexToZZ M j)) : ℝ) : ℂ)
           • checkPsi P.const M (finIndexToZZ M j) := by
+  have hcar : CheckPsiCAR P.const M := fun μ ν hμ hν => checkPsi_car' P hM hμ hν
   -- Step 6（`W → ψ̌_μ^†`、`c → g_μ`）
   have hDag : TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
       = Complex.exp (gammaTildeC P M (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j) := by
-    exact TCheckVprime_checkPsiDag P.const (gammaTildeC P M) hM
-      (gamma2_thetaTilde_ne_zero_of_checkIndex P hM) j
+    exact TCheckVprime_checkPsiDag P.const (gammaTildeC P M)
+      hcar j
   -- Step 6（`W → ψ̌_μ`、`c → -g_μ`）
   have hPsi : TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsi P.const M (finIndexToZZ M j))
       = Complex.exp (-gammaTildeC P M (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j) := by
-    exact TCheckVprime_checkPsi P.const (gammaTildeC P M) hM
-      (gamma2_thetaTilde_ne_zero_of_checkIndex P hM)
+    exact TCheckVprime_checkPsi P.const (gammaTildeC P M)
+      hcar
       (fun μ _ => gammaTildeC_conj P hM μ) j
   -- `-g_μ = (-γ(θ̃_μ))_ℂ` の鎖
   have hneg : -gammaTildeC P M (finIndexToZZ M j) = ((-gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) :=

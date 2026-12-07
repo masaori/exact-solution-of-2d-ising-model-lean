@@ -4,8 +4,8 @@
 
 **対象ラベル**: `eigenvector_of_A_theta_tilde` （structured-latex 側の安定識別子）
 
-- ファイル: `structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts`
-  （ブロック `Athetatilde_004_claim_eigenvector`）
+- ファイル: `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`
+  （ブロック `note_eigenvalue_exclusivity_unused_by_chapter_goals`）
 - 範囲: Step 1 の `det(A(θ) − λI)` の鎖の先頭から `det [[g_1 − λ, a], [−b, g_1 − λ]]` までの行
   （`def_matrix_difference`・`def_matrix_scalar_multiple`・`def_identity_matrix`・`def_kronecker_delta` の成分、`x·1 = x`・`x·0 = 0`、`y − 0 = y` を割った差の定義・`−z = (−1)z`・`(−1)·0 = 0`・`z + 0 = z` の 4 行、
   `def_gamma1_gamma2_of_theta` の代入）。`x·1 = x`・`x·0 = 0` の本文の根拠は `complex_numbers_form_a_field` の乗法の単位元と `complex_times_zero_is_zero`（2026-11-14）。`y − 0 = y` は本文で `def_complex_difference`（`w → 0_ℂ`）・`multiply_by_minus_one`（`z → 0_ℂ`）・`complex_times_zero_is_zero`（`z → −1_ℂ`）・`complex_numbers_form_a_field` の加法の単位元の 4 行に割った（2026-11-14）。行列式の定義の行から後の展開は下の範囲（`check_det_expansion.sage`）、鎖の残りの行は `048_claim_A_theta_tilde` と `nonzero_kernel_iff_det_zero_two_by_two` が扱う。
@@ -29,7 +29,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/eigenvector_of_A_theta_tilde_determinant_entries
+cd sagemath/_old/claims-unused-by-chapter-goals/eigenvector_of_A_theta_tilde_exclusivity
 sage check_steps.sage
 sage check_factorization_identity.sage
 sage check_det_expansion.sage
@@ -37,3 +37,5 @@ sage check_ab_substitution.sage
 ```
 
 実行ログは `logs/` に保存してある（2026-11-01。因数分解の鎖と `check_steps.sage` の再実行、`check_det_expansion.sage`・`check_ab_substitution.sage` は 2026-11-14）。
+
+数値の固有値集合と特性方程式の検算は `check_03_eigen_and_diagonalization.sage` の旧版に残す。
