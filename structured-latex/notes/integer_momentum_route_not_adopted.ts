@@ -167,7 +167,7 @@ M(Y_{k_1}Z_{k_2}) &&(\because\ \delta^M\ \text{が } 0 \text{ を与える項が
   },
   {
     id: "note_evensector_003_claim_half_integer_checkZ_periodicity_integer_route_transfer_matrix_013_claim_hatZ_hatY_M_periodicity",
-    targets: ["half_integer_checkZ_periodicity"],
+    targets: ["def_half_integer_checkZ"],
     title: { tex: String.raw`\hat{Z}_M^{(-)} = \hat{Z}_{-M}^{(-)},\; \hat{Y}_M = \hat{Y}_{-M}` },
     origin: { path: "_old/typst/parts/004_転送行列/012_claim_hatZ_hatYのM周期性.typ", ordinal: 13 },
     body: [

@@ -86,9 +86,4 @@ theorem checkVprimeUnits_inv (K : IsingConst) (M : ℕ) (g : ℤ → ℂ) :
     (((checkVprimeUnits K M g)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
       = matExp (-checkX K M g) := rfl
 
-/-- **原文 `def_check_Vprime` (2)** の `IsUnit` 版。 -/
-theorem isUnit_checkVprime (K : IsingConst) (M : ℕ) (g : ℤ → ℂ) :
-    IsUnit (checkVprime K M g) :=
-  ⟨checkVprimeUnits K M g, rfl⟩
-
 end Ising2D

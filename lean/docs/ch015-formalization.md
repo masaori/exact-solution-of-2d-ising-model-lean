@@ -33,7 +33,6 @@
 | `Ising2D.gamma2_neg_thetaTilde_eq` | (1) `γ_2(-θ~) = -conj γ_2(θ~)` | 同 (1) |
 | `Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq` | (2) `γ_2(θ~)γ_2(-θ~) = (-|γ_2|^2)_ℂ`（右辺は実数 `-|γ_2|^2` の像） | 同 (2) |
 | `Ising2D.sq_absGamma2` | (4) の最初の鎖 `-γ_2(θ~)γ_2(-θ~) = (|γ_2|^2)_ℂ`（(4) の本体の鎖 `sqrtCC_neg_gamma2_mul_gamma2_neg` が引く） | 同 (4) |
-| `Ising2D.sq_I_absGamma2` | (5) を平方根を使わずに述べた別の形 `(i|γ_2|)^2 = γ_2(θ~)γ_2(-θ~)` | 同 (5) |
 | **`Ising2D.relation_of_gamma_2_theta_tilde`**（`ClaimRelationGamma2TildeAllParts.lean`） | **(1)〜(5) と `γ_2(-θ~) ≠ 0` を束ねた主の宣言** | **`relation_of_gamma_2_theta_tilde`** |
 | `Ising2D.arg_gamma2_mul_gamma2_neg`（同） | (3) `s_{[0,2π)}(pr_2(φ_polar(γ_2(θ)γ_2(-θ)))) = π`（`arg^{[0,2π)}` を `def_abs_arg` の定義で展開した形） | 同 (3) |
 | `Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg`（同） | (4) `√(-γ_2(θ)γ_2(-θ)) = |γ_2(θ)|`（`√` は `def_sqrt_cc` の `Ising2D.sqrtCC`） | 同 (4) |
@@ -102,7 +101,7 @@
 | ファイル | Lean の名前 | 内容 |
 | --- | --- | --- |
 | `OddModePhase.lean` | `NecSuf.cos_eq_neg_one_of_sin_eq_zero_of_odd` | `N·θ = mπ`（`m` 奇数）かつ `sin θ = 0` なら `cos θ = -1` |
-| `NegConjPair.lean` | `NecSuf.mul_of_eq_neg_conj` / `ne_zero_of_eq_neg_conj` / `sq_absOf_eq_neg_mul` / `sq_I_mul_absOf_eq_mul` / `absOf_pos` | 前の 4 つは `w = -conj z` だけから出る帰結。`absOf_pos`（`z ≠ 0` なら `|z| > 0`）は `w = -conj z` を使わない |
+| `NegConjPair.lean` | `NecSuf.mul_of_eq_neg_conj` / `ne_zero_of_eq_neg_conj` / `sq_absOf_eq_neg_mul` / `absOf_pos` | 前の 3 つは `w = -conj z` だけから出る帰結。`absOf_pos`（`z ≠ 0` なら `|z| > 0`）は `w = -conj z` を使わない |
 | `TwoByTwoSkew.lean` | `NecSuf.skew2_factor_identity` / `skew2_charPoly` / `skew2_charPoly_factor_of_monoidHom` / `skew2_charPoly_factor` / `skew2_det_eq_zero_iff` / `skew2_eigenvalue_iff` / `skew2_eigenvalues_ne` / `skew2_mulVec_pos` / `skew2_mulVec_neg` / `mulVec_smul_of_mulVec_eq` / `skew2_diag_offdiag` / `skew2_mul_of_cols` / `det_of_quotient_entries_eq_mul_inv` / `det_of_quotient_entries` / `det_of_quotient_entries_ne_zero` / `eq_conj_of_mul_eq` | `!![g,a;-b,g]` の固有値・固有ベクトル・対角化（**任意の可換環**。固有値が `g ± s` に限る段は零因子が無いこと、`λ_+ ≠ λ_-` は `2s ≠ 0`。`det P̌` の 29 行の鎖は成分の分数を `/` のまま計算するので**体**で、`u, d ≠ 0`・`d u = 2 q`・（`det P ≠ 0` には）`ρ ≠ 0` だけ。Step 4 の `eq_conj_of_mul_eq` はモノイドと右逆元 `P Q = I` だけ）。具体版の Step と 1 つずつ対応する |
 | `TwoByTwoKernelAndDeterminant.lean` | `NecSuf.det_mul_vec_zero_of_mulVec` / `det_mul_vec_one_of_mulVec` / `det_eq_zero_of_mulVec_eq_zero` / `exists_ne_zero_mulVec_eq_zero_of_det_eq_zero` / `exists_ne_zero_mulVec_eq_zero_iff_det` | 2×2 行列が 0 でないベクトルを 0 へ送る ⟺ `det = 0`（「⇒」は**零因子の無い可換環**、「⇐」は 0 でない可換環） |
 | `TwoByTwoAdjugateInverse.lean` | `NecSuf.adjTwo'` / `mul_adjTwo'` / `adjTwo_mul'` / `mul_smul_adjTwo_of_mul_det'` / `smul_adjTwo_mul_of_mul_det'` | 2×2 の余因子行列と両側逆元（**可換環**。両側逆元には `det` の左逆元 `u`（`u det = 1`）が在ることだけが効き、体であることは効かない） |
@@ -115,7 +114,7 @@
 | 人手証明のラベル | 具体版 | 必要十分版 | 必要十分版から具体版の導出 |
 | --- | --- | --- | --- |
 | `gamma_2_theta_tilde_nonzero` | `gamma2_thetaTilde_ne_zero` | `NecSuf.cos_eq_neg_one_of_sin_eq_zero_of_odd` | `ClaimGamma2TildeNonzeroFromNecSuf.lean` の `cos_thetaTilde_eq_neg_one_of_sin_eq_zero_of_necSuf`（必要十分版へ `N := M`, `m := 2μ-1` を代入。具体版 `cos_thetaTilde_eq_neg_one_of_sin_eq_zero` は人手の Step 2・Step 3 の鎖と 1 対 1 で、必要十分版を使わない） |
-| `relation_of_gamma_2_theta_tilde` | `gamma2_mul_gamma2_neg_eq_neg_absSq`, `sq_absGamma2`, `sq_I_absGamma2` | `NecSuf.mul_of_eq_neg_conj`, `sq_absOf_eq_neg_mul`, `sq_I_mul_absOf_eq_mul` | 具体版はいずれも必要十分版に `gamma2_neg_eq_neg_conj` を渡しただけ |
+| `relation_of_gamma_2_theta_tilde` | `gamma2_mul_gamma2_neg_eq_neg_absSq`, `sq_absGamma2` | `NecSuf.mul_of_eq_neg_conj`, `sq_absOf_eq_neg_mul` | 具体版はいずれも必要十分版に `gamma2_neg_eq_neg_conj` を渡しただけ |
 | `relation_of_gamma_2_theta_tilde` (2) の狭義の負の鎖 | `absGamma2_thetaTilde_sq_pos`, `neg_absGamma2_thetaTilde_sq_neg` | `NecSuf.sq_pos_of_pos_chain`（`Monoid`・`Zero`・`Preorder`・`MulPosStrictMono` と `a` での `0·a = 0` だけ）, `neg_neg_of_pos_chain`（`AddGroup`・`LT`・`AddLeftStrictMono`・`AddRightStrictMono` だけ。第一の鎖の結論を入力に取る） | `*_of_necSuf`（`ClaimRelationGamma2TildeFromNecSuf.lean`。`R := ℝ`） |
 | `eigenvector_of_A_theta_tilde`, `diagonalization_check_P_D` | `charPoly_factor_thetaTilde`, `det_AMat_sub_smul_eq_zero_iff`, `eigenvalue_AMat_iff`, `lambdaPlusR_ne_lambdaMinusR`, `AMat_mulVec_eigen_pos/neg`, `AMat_mulVec_smul_eigen_pos/neg`, `AMat_mul_checkPmat`, `det_checkPmat_eq_mul_inv`, `det_checkPmat(_ne_zero)`, `AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv` | `NecSuf.skew2_charPoly`, `skew2_charPoly_factor`, `skew2_det_eq_zero_iff`, `skew2_eigenvalue_iff`, `skew2_eigenvalues_ne`, `skew2_mulVec_pos/neg`, `mulVec_smul_of_mulVec_eq`, `skew2_diag_offdiag`, `skew2_mul_of_cols`, `det_of_quotient_entries_eq_mul_inv`, `det_of_quotient_entries(_ne_zero)`, `eq_conj_of_mul_eq` | 各具体版の `*_of_necSuf`（`ClaimEigenATildeDiagFromNecSuf.lean`。`γ_2` の関係は `a b = -|γ_2|^2` だけを仮定として渡し、`b = -ā` と `a ā = r^2` は渡さない） |
 | `nonzero_kernel_iff_det_zero_two_by_two`（参照用。2026-12-07 に参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避した。引いていた `eigenvector_of_A_theta_tilde` Step 1 も参照用ノートにある） | `exists_ne_zero_mulVec_eq_zero_iff_det_fin_two` | `NecSuf.exists_ne_zero_mulVec_eq_zero_iff_det` | `exists_ne_zero_mulVec_eq_zero_iff_det_fin_two_of_necSuf`（係数 `R := ℂ`） |
@@ -162,7 +161,7 @@
 1. **`relation_of_gamma_2_theta_tilde` (3)（`arg^{[0,2π)}(γ_2γ_2(-θ~)) = π`）に直接の対応物を置いていない。**
    これは人手証明が (4)(5) を `def_sqrt_cc`（偏角 `[0,2π)` の一価な複素平方根）から導くための
    中間段階である。本形式化は複素平方根関数を導入せず、(4)(5) を 2 乗の等式
-   （`sq_absGamma2` / `sq_I_absGamma2`）として述べるので、偏角の計算が不要になる。
+   （`sq_absGamma2`）として述べるので、偏角の計算が不要になる。
    「積が負の実数である」という (3) の内容自体は (2)（`gamma2_mul_gamma2_neg_eq_neg_absSq` と
    `absGamma2_thetaTilde_pos`）で述べてある。この方針は 008 章
    （`RoutesNotAdopted/IntegerMomentum/ClaimEigenvectorsAndDiagonalizationOfATheta.lean`）と同じである。

@@ -50,7 +50,7 @@
 | `Ising2D.TVPlus_checkPsiDag_psi_of_action` | 上を `e^{±γ(θ̃_μ)}` の形で述べた版 | 同 |
 | `checkIndex_checkIdx` / `checkIdx_rev` / `checkIdx_eq_rev_iff`（`DefinitionCheckVprime.lean`） | `𝓜̌ = {1,…,M}` を `Fin M` で走らせる（人手の添字は名前を付けた写像の像 `Ising2D.finIndexToZZ M j`）。対の添字は `Fin.rev`（対合） | `def_check_Vprime` (1) |
 | `Ising2D.checkX` / `Ising2D.checkVprime` | `X̌`, `V̌' = exp(X̌)` | **`def_check_Vprime`** |
-| `Ising2D.checkVprimeUnits` / `isUnit_checkVprime` | `V̌'` の可逆性と `(V̌')^{-1} = exp(-X̌)` | 同 (2) |
+| `Ising2D.checkVprimeUnits` | `V̌'` の可逆性と `(V̌')^{-1} = exp(-X̌)` | 同 (2) |
 | `Ising2D.lie_checkX_eq_sum` | `[X̌, W] = Σ g_ν [P_ν, W]` | `action_of_T_check_Vprime_on_check_psi` 準備 1〜5 |
 | `Ising2D.lie_checkPsiDagPair_checkPsiDag` / `lie_checkPsiDagPair_checkPsi` | 対の交換子 `[ψ̌_ν^†ψ̌_{M+1-ν}, ·]` を反交換子で表す | 同 Step 1・Step 1' |
 | `Ising2D.matExp_conj_eigen` | `[X,a] = c a ⟹ exp(X) a exp(-X) = e^c a` | `action_of_T_check_Vprime_on_check_psi` Step 3〜6 |

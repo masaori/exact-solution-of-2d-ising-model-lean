@@ -4,7 +4,7 @@
 
 **対象ラベル**: `half_integer_checkY_periodicity`
 
-- ファイル: `structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts`
+- ファイル: `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`（2026-12-07 に本文 `structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts` から参照用ノートへ移した）
 - ブロック: `evensector_003_claim_half_integer_checkY_periodicity`（`Y̌_{μ+M_col} = Y̌_μ`）
 - 範囲: 証明の 2 等号の鎖（定義、`half_integer_phase_periodicity` の全項への適用、定義）と主張
 
@@ -30,7 +30,7 @@
 ## 実行方法
 
 ```bash
-bash sagemath/tools/run-all-checks.sh half_integer_checkY_periodicity
+(cd sagemath/_old/claims-unused-by-chapter-goals/half_integer_checkY_periodicity && for f in check_*.sage; do sage "$f"; done)
 ```
 
 実行ログは `logs/` に保存する。

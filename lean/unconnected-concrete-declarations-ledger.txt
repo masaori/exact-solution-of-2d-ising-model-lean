@@ -1,20 +1,5 @@
 # 最終定理 Ising2D.onsager_exact_solution_end_to_end の依存に入らない具体版の宣言の既知の一覧。scripts/connection-to-final-theorem/check.sh が読む。
 # 行は減らすだけにする。繋いだか消した宣言の行は同じ回に消す。
 Ising2D.IsEigenvalue
-Ising2D.checkIndex_conj
-Ising2D.checkPhase_period_for_checkZY
-Ising2D.checkY_conj
-Ising2D.checkY_period
-Ising2D.checkZ_conj
-Ising2D.checkZ_period
-Ising2D.conj_index_self_iff
-Ising2D.conj_index_sub
 Ising2D.evenOddPartialSum_apply_eq
 Ising2D.evenOddPartialSum_eq
-Ising2D.isUnit_checkVprime
-Ising2D.sq_I_absGamma2
-Ising2D.thetaTilde_ne
-Ising2D.thetaTilde_of_self_conj
-Ising2D.thetaTilde_one_sub
-Ising2D.thetaTilde_period_for_checkZY
-Ising2D.thetaTilde_sub

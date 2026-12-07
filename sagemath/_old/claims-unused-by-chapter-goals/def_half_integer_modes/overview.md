@@ -4,7 +4,7 @@
 
 **対象ラベル**: `def_half_integer_modes`
 
-- ファイル: `structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts`
+- ファイル: `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`（2026-12-07 に本文 `structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts` から参照用ノートへ移した）
 - ブロック: `evensector_003_definition_half_integer_modes`（θ̃ の共役添字の恒等式 `θ̃_{1-μ} = -θ̃_μ`）
 - 範囲: 証明の 14 等号の鎖と主張
 
@@ -23,7 +23,7 @@
 ## 実行方法
 
 ```bash
-bash sagemath/tools/run-all-checks.sh def_half_integer_modes
+(cd sagemath/_old/claims-unused-by-chapter-goals/def_half_integer_modes && for f in check_*.sage; do sage "$f"; done)
 ```
 
 実行ログは `logs/` に保存する。

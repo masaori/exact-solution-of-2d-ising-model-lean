@@ -306,15 +306,15 @@ noncomputable def checkFermiOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) : Check
     have h := (checkPsi_car' P hM (checkIndex_checkIdx M i) (checkIndex_checkIdx M j)).1
     simpa [acomm] using h
   acomm_ann_ann i j := by
-    have hi : CheckIndex M ((M : ℤ) + 1 - finIndexToZZ M i) := by
-      rw [checkIdx_rev]; exact checkIndex_checkIdx M (Fin.rev i)
-    have hj : CheckIndex M ((M : ℤ) + 1 - finIndexToZZ M j) := by
-      rw [checkIdx_rev]; exact checkIndex_checkIdx M (Fin.rev j)
+    have hi : CheckIndex M ((M : ℤ) + 1 - finIndexToZZ M i) :=
+      checkIndex_conj (checkIndex_checkIdx M i)   -- `def_check_index_set` (2)
+    have hj : CheckIndex M ((M : ℤ) + 1 - finIndexToZZ M j) :=
+      checkIndex_conj (checkIndex_checkIdx M j)   -- `def_check_index_set` (2)
     have h := (checkPsi_car' P hM hi hj).2.2
     simpa [acomm] using h
   acomm_cre_ann i j := by
-    have hj : CheckIndex M ((M : ℤ) + 1 - finIndexToZZ M j) := by
-      rw [checkIdx_rev]; exact checkIndex_checkIdx M (Fin.rev j)
+    have hj : CheckIndex M ((M : ℤ) + 1 - finIndexToZZ M j) :=
+      checkIndex_conj (checkIndex_checkIdx M j)   -- `def_check_index_set` (2)
     have h := (checkPsi_car' P hM (checkIndex_checkIdx M i) hj).2.1
     rw [acomm] at h
     rw [h]

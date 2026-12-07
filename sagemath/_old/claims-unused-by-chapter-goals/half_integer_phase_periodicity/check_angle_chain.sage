@@ -5,7 +5,7 @@
 # 対照: θ̃ の定義の 1/2 を外して整数運動量にしても (1) は成り立つ（周期性は 1/2 に依らない）が、
 #   添字を M+1 ずらすと最後の等号が崩れる。
 # 具体の点: M = 2..8、μ = -2M..2M、j = -2M..2M で、各行の 角度/2π が一致することも見る。
-load("../../_shared/half_integer_phase_exact.sage")
+load("../../../_shared/half_integer_phase_exact.sage")
 h = QQ(1) / 2
 chain1 = [
     ("θ̃_{μ+M}", theta_tilde_formula(mu_ + M_, M_)),

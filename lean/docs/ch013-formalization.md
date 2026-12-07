@@ -40,18 +40,18 @@
 | `Ising2D.checkZ`（`DefinitionHalfIntegerModes.lean`） | `check(Z)_μ` | `def_half_integer_checkZ` |
 | `Ising2D.checkY` | `check(Y)_μ` | `def_half_integer_checkY` |
 | `Ising2D.checkPhase_antiperiodic` | `e^{-iMθ~_μ} = -1` | `half_integer_phase_antiperiodicity` |
-| `Ising2D.thetaTilde_period_for_checkZY` | 準備の鎖 `θ~_{μ+M} = θ~_μ + 2π`（人手の 11 行と 1 段ずつ） | `half_integer_phase_periodicity` |
+| `Ising2D.thetaTilde_period_for_checkZY`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimCheckZYIndexPeriodicityAndConjugateIndexUnused.lean`） | 準備の鎖 `θ~_{μ+M} = θ~_μ + 2π`（人手の 11 行と 1 段ずつ） | `half_integer_phase_periodicity`（参照用。2026-12-07 に参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避） |
 | `Ising2D.checkPhase_eq_exp_neg_I_mul` | 定義の係数の読み `exp((-i)(k_ℝθ~_l)_ℂ)`（`checkPhase` を人手の形に直す。`anticommutator_of_check_Z_Y` の準備でも使う） | `def_half_integer_checkZ`・`def_half_integer_checkY` |
-| `Ising2D.checkPhase_period_for_checkZY` | `e^{-ijθ~_{μ+M}} = e^{-ijθ~_μ}`（主張の鎖の 7 行。3 行目だけ 2 段） | `half_integer_phase_periodicity` |
-| `Ising2D.checkZ_period` | `check(Z)_{μ+M} = check(Z)_μ` | `half_integer_checkZ_periodicity` |
-| `Ising2D.checkY_period` | `check(Y)_{μ+M} = check(Y)_μ` | `half_integer_checkY_periodicity` |
-| `Ising2D.thetaTilde_one_sub` | (3) `θ~_{1-μ} = -θ~_μ`（人手の 14 行と 1 段ずつ） | `def_half_integer_modes` (3) |
+| `Ising2D.checkPhase_period_for_checkZY`（同上） | `e^{-ijθ~_{μ+M}} = e^{-ijθ~_μ}`（主張の鎖の 7 行。3 行目だけ 2 段） | `half_integer_phase_periodicity`（参照用。2026-12-07 に参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避） |
+| `Ising2D.checkZ_period`（同上） | `check(Z)_{μ+M} = check(Z)_μ` | `half_integer_checkZ_periodicity`（参照用。2026-12-07 に参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避） |
+| `Ising2D.checkY_period`（同上） | `check(Y)_{μ+M} = check(Y)_μ` | `half_integer_checkY_periodicity`（参照用。2026-12-07 に参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避） |
+| `Ising2D.thetaTilde_one_sub`（同上） | (3) `θ~_{1-μ} = -θ~_μ`（人手の 14 行と 1 段ずつ） | `def_half_integer_modes` (3)（参照用。2026-12-07 に参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避） |
 | `Ising2D.CheckIndex`（`DefinitionCheckIndexSet.lean`） | `μ ∈ 𝓜̌ = {1,…,M}` | `def_check_index_set` |
-| `Ising2D.thetaTilde_ne` | (1) `μ ≠ ν ⟹ θ~_μ ≠ θ~_ν` | 同上 (1) |
+| `Ising2D.thetaTilde_ne`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimCheckIndexDistinctAnglesAndSelfConjugateUnused.lean`） | (1) `μ ≠ ν ⟹ θ~_μ ≠ θ~_ν` | 同上 (1) の前半（参照用。2026-12-07 に参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避） |
 | `Ising2D.thetaTilde_pos` / `thetaTilde_lt_two_pi`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimThetaTildeRangeOfCheckIndex.lean`） | (1) の後半 `0 < θ~_μ < 2π`（参照用ノートへ退避） | 同上 (1) |
-| `Ising2D.checkIndex_conj` | (2) `μ ∈ 𝓜̌ ⟹ M+1-μ ∈ 𝓜̌` | 同上 (2) |
-| `Ising2D.conj_index_sub` | (3) `(M+1-μ)-(1-μ) = M` | 同上 (3) |
-| `Ising2D.conj_index_self_iff` / `thetaTilde_of_self_conj` | (4) 自己共役点と `θ~_μ = π` | 同上 (4) |
+| `Ising2D.checkIndex_conj`（`DefinitionCheckIndexSet.lean`） | (2) `μ ∈ 𝓜̌ ⟹ M+1-μ ∈ 𝓜̌`（`ClaimCheckFermiFromDiagonalizationAndExponentialForm.lean` の `checkFermiOf` が引く） | 同上 (2) |
+| `Ising2D.conj_index_sub`（同上） | (3) `(M+1-μ)-(1-μ) = M` | 同上 (3)（参照用。2026-12-07 に参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避） |
+| `Ising2D.conj_index_self_iff` / `thetaTilde_of_self_conj`（同上） | (4) 自己共役点と `θ~_μ = π` | 同上 (4)（参照用。2026-12-07 に参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避） |
 | `Ising2D.dvd_add_sub_one_iff` | (5) `μ+ν ≡ 1 (mod M) ⟺ ν = M+1-μ` | 同上 (5) |
 | `Ising2D.deltaMod_add_one_eq` | (5) のデルタ版 | 同上 (5) |
 | `Ising2D.thetaTilde_conj` | (1) `θ~_{M+1-μ} = 2π - θ~_μ`（人手の 26 行と 1 対 1 の `calc`。商は `def_real_quotient` の `y z^{-1}` で開く） | `conjugate_index_of_check_Z_Y` |
@@ -59,7 +59,7 @@
 | `Ising2D.neg_I_mul_real_inclusion_neg` | (2) の準備の第二の鎖 `(-i)(-x)_ℂ = i x_ℂ`（人手の 7 行。積の像は `real_inclusion_mul`） | 同上 (2) |
 | `Ising2D.checkPhase_conj'` | (2) `e^{-ijθ~_{M+1-μ}} = e^{ijθ~_μ}`（主張の左辺からの鎖の 15 行。二項の和の像は `real_inclusion_add`） | 同上 (2) |
 | `Ising2D.checkPhase_conj` | (2) の右辺を `2M` 乗根の位相因子で書いた形 | 同上 (2) |
-| `Ising2D.checkZ_conj` / `checkY_conj`（`ClaimConjugateIndex.lean`） | (3) `check(Z)_{M+1-μ} = check(Z)_{1-μ}` | 同上 (3) |
+| `Ising2D.checkZ_conj` / `checkY_conj`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimCheckZYIndexPeriodicityAndConjugateIndexUnused.lean`） | (3) `check(Z)_{M+1-μ} = check(Z)_{1-μ}` | 同上 (3)（参照用。2026-12-07 に参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避） |
 | `Ising2D.checkZ_conj_eq`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimH1H2ViaCheckZY.lean`） | (2) を使った `check(Z)_{M+1-μ}` の展開形（参照用ノートへ退避した `H_1, H_2` の証明だけが使う） | 同上 |
 | `Ising2D.sum_sum_smul_two_deltaM_smul_one` | 証明中の行「`1 ≤ j,k ≤ M` では `δ^M_{(j,k)} = 1 ⟺ j = k`」（二重和の `j = k` の項だけが残る） | `anticommutator_of_check_Z_Y` |
 | `Ising2D.deltaMod_neg_sub_one` | 証明中の行 `δ^M_{(κ,0)} = δ^M_{(μ+ν,1)}`（`κ = -(μ+ν-1)`。`def_delta_M`） | `anticommutator_of_check_Z_Y` |
@@ -133,8 +133,8 @@
 | 対応する `Ising2D.antiperiodic_exp_sum_*_of_necSuf` | 直前三行を内部表現 `checkPhase` で書いたもの | 同上 |
 | `Ising2D.antiperiodic_exp_sum_of_necSuf` | `NecSuf.sum_zpow_antiperiodic` | `EigenvalueProblem/ReductionToATheta/ClaimAntiperiodicExpSumFromNecSuf.lean` |
 | `Ising2D.checkPhase_M_of_necSuf` | `NecSuf.pow_half_eq_neg_one` | 同上 |
-| `Ising2D.checkZ_period_of_necSuf` | **既存の** `NecSuf.transform_periodic` | `half_integer_checkZ_periodicity` |
-| `Ising2D.checkY_period_of_necSuf` | **既存の** `NecSuf.transform_periodic` | `half_integer_checkY_periodicity` |
+| `Ising2D.checkZ_period_of_necSuf` | **既存の** `NecSuf.transform_periodic` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimCheckZYIndexPeriodicityUnusedFromNecSuf.lean`（参照用。`half_integer_checkZ_periodicity`） |
+| `Ising2D.checkY_period_of_necSuf` | **既存の** `NecSuf.transform_periodic` | 同上（`half_integer_checkY_periodicity`） |
 | `Ising2D.acomm_checkZ_checkZ_of_necSuf` / `acomm_checkY_checkY_of_necSuf` | `NecSuf.acomm_antiperiodic_fourier_clifford`（それ自体が既存の `NecSuf.acomm_fourier_clifford_weights` の特殊化） | `EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimAnticommutatorCheckZYFromNecSuf.lean` |
 | `Ising2D.inverse_dft_check_of_necSuf` / `recover_checkZ_of_necSuf` / `recover_checkY_of_necSuf` | `NecSuf.inverse_dft_antiperiodic` | `EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimRecoverZYFromCheckZYFromNecSuf.lean` |
 | `Ising2D.lie_H1Plus_checkZ_of_necSuf` / `lie_H1Plus_checkY_of_necSuf` / `lie_H2_checkZ_of_necSuf` / `lie_H2_checkY_of_necSuf`（(A)〜(D)） | `NecSuf.SiteZY.lie_h1_checkZ` / `lie_h1_checkY` / `lie_h2_checkZ` / `lie_h2_checkY`（`NecSuf/CommutatorSiteSum.lean`。具体版と同じ手順で、サイトごとの交換関係 `SiteZY.lie_zy_z_of_ne` ほか 8 式から和へまとめる。仮定は `R`-代数の族 `z, y` の反交換関係 5 つ、位相の加法性と `p(0) = 1`、境界の符号 `η` について (A) は `η = p(M)`、(B) は `p(M)η = 1`） | `EigenvalueProblem/ReductionToATheta/ClaimCommutatorHCheckZYFromNecSuf.lean` |

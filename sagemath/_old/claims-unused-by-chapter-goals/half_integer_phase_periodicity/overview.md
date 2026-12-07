@@ -4,7 +4,7 @@
 
 **対象ラベル**: `half_integer_phase_periodicity`
 
-- ファイル: `structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts`
+- ファイル: `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts`（2026-12-07 に本文 `structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts` から参照用ノートへ移した）
 - ブロック: `evensector_claim_half_integer_phase_periodicity`（j ∈ ℤ で `exp(-i(j_R θ̃_{μ+M_col})_C) = exp(-i(j_R θ̃_μ)_C)`）
 - 範囲: 証明の三つの鎖（θ̃_{μ+M} の 11 等号、j_R θ̃_{μ+M} の 3 等号、主張の左辺から右辺までの 7 等号）と主張
 
@@ -32,7 +32,7 @@
 ## 実行方法
 
 ```bash
-bash sagemath/tools/run-all-checks.sh half_integer_phase_periodicity
+(cd sagemath/_old/claims-unused-by-chapter-goals/half_integer_phase_periodicity && for f in check_*.sage; do sage "$f"; done)
 ```
 
 実行ログは `logs/` に保存する。

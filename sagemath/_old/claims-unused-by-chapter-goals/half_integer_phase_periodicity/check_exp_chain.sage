@@ -9,8 +9,8 @@
 #   両辺の exp の中の (-i)x_C と -(i x_C) を、π・μ・M・j を不定元にした有理関数体の上の実数の対として組み、一致を見る
 #   （E の値の比較は同じ 1 の冪根なので自明）。対照: 符号を落とすと崩れる。
 # 対照: 周期性の行で、足す角度を 2πj_R から πj_R に替えると、j が奇数のとき崩れる。
-load("../../_shared/complex_as_real_pairs.sage")
-load("../../_shared/half_integer_phase_exact.sage")
+load("../../../_shared/complex_as_real_pairs.sage")
+load("../../../_shared/half_integer_phase_exact.sage")
 F = ANGLE_FIELD
 pi_, mu_, M_, j_ = F.gens()
 iF = (F(0), F(1))

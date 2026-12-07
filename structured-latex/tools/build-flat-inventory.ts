@@ -188,9 +188,6 @@ const presentationPredecessorEntryIdsById = new Map<string, string[]>([
   ["bridge_009_claim_epsilon_projector_properties", ["transfer_matrix_004b_claim_epsilon_square_and_eigenvalues"]],
   ["evensector_003_definition_half_integer_checkY", ["evensector_003_definition_half_integer_checkZ"]],
   ["evensector_003_claim_half_integer_phase_antiperiodicity", ["evensector_003_definition_half_integer_checkY"]],
-  ["evensector_003_claim_half_integer_checkZ_periodicity", ["evensector_003_claim_half_integer_phase_antiperiodicity"]],
-  ["evensector_003_claim_half_integer_checkY_periodicity", ["evensector_003_claim_half_integer_checkZ_periodicity"]],
-  ["evensector_003_definition_half_integer_modes", ["evensector_003_claim_half_integer_checkY_periodicity"]],
   // 旧複合ブロックから切り出した二定義と二つの指数表示は、分割前の本文位置に連続して置く。
   ["transfer_matrix_011a_definition_H1_pm", ["transfer_matrix_009_claim_exp_sum"]],
   ["transfer_matrix_011b_definition_H2", ["transfer_matrix_011a_definition_H1_pm"]],

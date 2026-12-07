@@ -7,8 +7,8 @@
 # - 第 1 等号は添字の整数の等号 (1-μ)+M = M+1-μ（ZZ）、第 2 等号は half_integer_checkZ_periodicity・
 #   half_integer_checkY_periodicity を添字 1-μ に当てたもの（係数の一致も項ごとに確かめる）。
 # 対照: Ž_{M+1-μ} は整数運動量の共役添字 -μ の Ž_{-μ} と一致しない。
-load("../../_shared/pauli_sites_exact.sage")
-load("../../_shared/half_integer_phase_exact.sage")
+load("../../../_shared/pauli_sites_exact.sage")
+load("../../../_shared/half_integer_phase_exact.sage")
 
 
 def to_cf(A, CF, L):

@@ -3,7 +3,7 @@
 # θ̃ は定義の式 2π(μ_R - 1/2)/(M)_R のまま、π を Arb のボールにして組む。M = 2..6、μ = -M..2M、j = -M..2M。
 # あわせて、check_exp_chain.sage の両端の E（1 の冪根）が本文の exp のボールに入ることを確かめる。
 # 対照: 添字を M+1 ずらすと、M ∤ j の組で交わらない。
-load("../../_shared/half_integer_phase_exact.sage")
+load("../../../_shared/half_integer_phase_exact.sage")
 
 
 def th(M, mu):

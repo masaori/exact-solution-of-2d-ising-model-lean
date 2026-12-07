@@ -9,8 +9,8 @@
 #   （係数だけを θ̃_μ のものに替えたもの）。係数の一致（half_integer_phase_periodicity）を項ごとにも確かめる。
 # 係数が本文の exp の値であることは half_integer_phase_periodicity の検算（本文の exp のボール）で確かめている。
 # 対照: 添字を 1 だけずらした Y̌_{μ+1} は Y̌_μ と一致しない（行列の比較が係数の違いを捉えることの確認）。
-load("../../_shared/pauli_sites_exact.sage")
-load("../../_shared/half_integer_phase_exact.sage")
+load("../../../_shared/pauli_sites_exact.sage")
+load("../../../_shared/half_integer_phase_exact.sage")
 
 
 def to_cf(A, CF, L):

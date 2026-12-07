@@ -9,6 +9,7 @@
   - `antiperiodic_exp_sum` / `def_half_integer_checkZ` / `def_half_integer_checkY` /
     `half_integer_phase_antiperiodicity` / `half_integer_checkZ_periodicity` /
     `def_half_integer_modes`
+    （2026-12-07 に、`half_integer_checkZ_periodicity`・`def_half_integer_modes` は本文から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した。この検査のその段の検算は記録として残す）
   - `commutator_of_H_and_check_Z_Y`（(A)〜(D)）
   - `anticommutator_of_check_Z_Y` / `recover_Z_Y_from_check_Z_Y`
 - 以前の対象ラベル `H1_H2_via_check_Z_Y`（`H_1^{(+)}, H_2` を `checkZ, checkY` で表す主張）は、どの章のゴールの主張からも

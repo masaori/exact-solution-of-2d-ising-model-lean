@@ -83,6 +83,14 @@ import type { Label } from "../schema.ts";
 // 本文でこれを引いていた eigenvector_of_A_theta_tilde の Step 1 はこのファイルへ移してあり、本文のどのブロックからも引かれない。
 // このファイルでの参照は 〔ラベル〕 の文字列に置き換えた。
 
+// 2026-12-07 に、同じ指示で、half_integer_phase_periodicity・half_integer_checkZ_periodicity・half_integer_checkY_periodicity・
+// def_half_integer_modes を主張と証明ごと、conjugate_index_of_check_Z_Y の (3)（Ž_{M_col+1−μ} = Ž_{1−μ}・Y̌_{M_col+1−μ} = Y̌_{1−μ}）と
+// それに続く 2 段落と証明の (3)、def_check_index_set の (1) の前半（θ̃_μ が相異なること）・(3)（共役添字の言い換え）・(4)（自己共役点）と
+// その証明、添字の周期性の主張に触れた文を足した。理由: これらの具体版は最終定理に繋がらず、本文のどのブロックの証明も根拠として引かない。
+// 添字の周期性の三つを引くのは conjugate_index_of_check_Z_Y の (3) の証明だけ、def_half_integer_modes を引くのは同じブロックの (3) に続く 2 段落だけで、
+// 本文で conjugate_index_of_check_Z_Y を引く箇所は (1)(2) を、def_check_index_set を引く箇所は (2)(5) を使う。
+// このファイルと notes/integer_momentum_route_not_adopted.ts での参照は 〔ラベル〕 の文字列に置き換えるか、紐づけ先を残る定義に替えた。
+
 const NOT_ADOPTED = paragraph<Label>([
   "【本文不採用。理由: 本文のどの章のゴールの主張の証明もこの主張を引かず、本文のどこからも使われないため。】",
 
@@ -3075,9 +3083,9 @@ V^{(+)} y
         " で量化する。** ",
         math(String.raw`\check{\mathcal{M}}`),
         " の外の添字を扱う主張には、この周期性のほかに ",
-        ref("half_integer_checkZ_periodicity"),
+        "〔half_integer_checkZ_periodicity〕",
         " と ",
-        ref("half_integer_checkY_periodicity"),
+        "〔half_integer_checkY_periodicity〕",
         " がある。この周期性は ",
         math(String.raw`\gamma_1, \gamma_2`),
         " が ",
@@ -5421,6 +5429,155 @@ m'
     ],
   },
   {
+    id: "note_evensector_003a_definition_check_index_set_distinct_angles_congruence_and_self_conjugate_unused_by_chapter_goals",
+    targets: ["def_check_index_set"],
+    title: { tex: String.raw`\check{\mathcal{M}} \text{ の相異なる運動量・共役添字の言い換え・自己共役点}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph([
+        "（もと content/eigenvalue_problem_reduction_to_A_theta.ts の定義ブロック evensector_003a_definition_check_index_set（labels: def_check_index_set）の statement の (1) の前半・(3)・(4) と、",
+        "添字の周期性を述べる主張に触れた文、証明の (1)（その後半の証明は次の項目に退避してある）・(3)・(4) を退避した。",
+        "本文で ",
+        ref("def_check_index_set"),
+        " を引く箇所は (2) と (5) だけを使う。番号はもとの (1)〜(5) のものを保つ。）",
+      ]),
+      paragraph([
+        "（もとの statement の文）この章で添字の周期性を述べる主張は ",
+        "〔half_integer_checkZ_periodicity〕",
+        " と ",
+        "〔half_integer_checkY_periodicity〕",
+        " である。これらは、計算の途中で ",
+        math(String.raw`\check{\mathcal{M}}`),
+        " の外に現れた添字を ",
+        math(String.raw`\check{\mathcal{M}}`),
+        " の中へ引き戻すための橋渡しなので、",
+        math(String.raw`\mathbb{Z}`),
+        " で述べる必要がある。",
+      ]),
+      list([
+        [
+          math(
+            String.raw`\text{(1) 相異なる } M_{\mathrm{col}} \text{ 個の運動量：}\quad
+\mu, \nu \in \check{\mathcal{M}},\ \mu \neq \nu \implies \tilde\theta_\mu \neq \tilde\theta_\nu`,
+          ),
+        ],
+        [
+          math(
+            String.raw`\text{(3) 共役添字の言い換え：}\quad \left(M_{\mathrm{col}}+1-\mu\right) - \left(1-\mu\right) = M_{\mathrm{col}},
+\quad \text{すなわち } 1-\mu \equiv M_{\mathrm{col}}+1-\mu \pmod M_{\mathrm{col}}`,
+          ),
+        ],
+        [
+          math(
+            String.raw`\text{(4) 自己共役点：}\quad
+\mu \in \check{\mathcal{M}},\ M_{\mathrm{col}}+1-\mu = \mu
+\iff M_{\mathrm{col}} \text{ が奇数かつ } \mu = \tfrac{M_{\mathrm{col}}+1}{2}`,
+          ),
+          "。このとき ",
+          math(String.raw`\tilde\theta_\mu = \pi`),
+          "。",
+        ],
+      ]),
+      paragraph(["証明。"]),
+      paragraph([
+        "(1) ",
+        ref("def_theta_tilde"),
+        " より ",
+        math(String.raw`\tilde\theta_\mu = \dfrac{2\pi\left(\mu-\frac12\right)}{M_{\mathrm{col}}}`),
+        " である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\tilde\theta_\nu - \tilde\theta_\mu
+&= \frac{2\pi\left(\nu-\frac12\right)}{M_{\mathrm{col}}} - \frac{2\pi\left(\mu-\frac12\right)}{M_{\mathrm{col}}}
+&&\bigl(\because \blkref{def_theta_tilde}\text{ の } \tilde\theta \text{ の定義}\bigr) \\
+&= \frac{2\pi}{M_{\mathrm{col}}}\left(\nu - \mu\right)
+&&\bigl(\because \text{通分と分配法則}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。",
+        ref("pi_is_positive"),
+        " の ",
+        math(String.raw`0 < \pi`),
+        " と ",
+        math(String.raw`0 < 2`),
+        " から、",
+        math(String.raw`\mathbb{R}`),
+        " で正の数どうしの積は正（",
+        math(String.raw`\mathbb{R}`),
+        " は順序体 ",
+        ref("set_and_algebra_notation"),
+        "）なので ",
+        math(String.raw`0 < 2\pi`),
+        " である。",
+        math(String.raw`M_{\mathrm{col}} \geq 2 > 0`),
+        " と、",
+        math(String.raw`\mathbb{R}`),
+        " で正の数の逆数は正（同じく順序体）であることから ",
+        math(String.raw`0 < \frac{1}{M_{\mathrm{col}}}`),
+        "、これと ",
+        math(String.raw`0 < 2\pi`),
+        " の積で ",
+        math(String.raw`\frac{2\pi}{M_{\mathrm{col}}} > 0`),
+        " なので、",
+        math(String.raw`\mu \neq \nu`),
+        " なら ",
+        math(String.raw`\tilde\theta_\mu \neq \tilde\theta_\nu`),
+        "。",
+      ]),
+      paragraph([
+        "(3) ",
+        math(String.raw`(M_{\mathrm{col}}+1-\mu) - (1-\mu) = M_{\mathrm{col}}`),
+        " は展開するだけである。",
+        ref("def_delta_M"),
+        " の合同の意味により、差が ",
+        math(String.raw`M_{\mathrm{col}}`),
+        " の倍数であることが ",
+        math(String.raw`1-\mu \equiv M_{\mathrm{col}}+1-\mu \pmod M_{\mathrm{col}}`),
+        " である。",
+      ]),
+      paragraph([
+        "(4) ",
+        math(String.raw`M_{\mathrm{col}}+1-\mu = \mu`),
+        " は ",
+        math(String.raw`M_{\mathrm{col}}+1 = 2\mu`),
+        " と同値であり、これは ",
+        math(String.raw`\mu = \frac{M_{\mathrm{col}}+1}{2}`),
+        " と同値である。",
+        math(String.raw`\mu \in \mathbb{Z}`),
+        " なので ",
+        math(String.raw`M_{\mathrm{col}}+1`),
+        " は偶数、すなわち ",
+        math(String.raw`M_{\mathrm{col}}`),
+        " は奇数でなければならない。逆に ",
+        math(String.raw`M_{\mathrm{col}}`),
+        " が奇数なら ",
+        math(String.raw`\frac{M_{\mathrm{col}}+1}{2} \in \mathbb{Z}`),
+        " であり、",
+        math(String.raw`M_{\mathrm{col}} \geq 2`),
+        " と併せて ",
+        math(String.raw`1 \leq \frac{M_{\mathrm{col}}+1}{2} \leq M_{\mathrm{col}}`),
+        "（右の不等式は ",
+        math(String.raw`M_{\mathrm{col}}+1 \leq 2M_{\mathrm{col}} \iff 1 \leq M_{\mathrm{col}}`),
+        "）なので ",
+        math(String.raw`\frac{M_{\mathrm{col}}+1}{2} \in \check{\mathcal{M}}`),
+        "。このとき",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\tilde\theta_{\frac{M_{\mathrm{col}}+1}{2}}
+&= \frac{2\pi\left(\frac{M_{\mathrm{col}}+1}{2}-\frac12\right)}{M_{\mathrm{col}}}
+&&\bigl(\because \blkref{def_theta_tilde}\text{ の } \tilde\theta \text{ の定義}\bigr) \\
+&= \frac{2\pi\cdot\frac{M_{\mathrm{col}}}{2}}{M_{\mathrm{col}}}
+&&\bigl(\because \tfrac{M_{\mathrm{col}}+1}{2}-\tfrac12 = \tfrac{M_{\mathrm{col}}}{2}\bigr) \\
+&= \pi
+&&\bigl(\because \text{約分}\bigr)
+\end{aligned}`,
+      ),
+    ],
+  },
+  {
     id: "note_evensector_003a_definition_check_index_set_theta_tilde_range_unused_by_chapter_goals",
     targets: ["def_check_index_set"],
     title: { tex: String.raw`\mu \in \check{\mathcal{M}} \implies 0 < \tilde\theta_\mu < 2\pi` },
@@ -5431,9 +5588,9 @@ m'
         math(String.raw`0 < \tilde\theta_\mu < 2\pi`),
         "」と、証明の (1) の最後の 2 段落を退避した。下の「同じ式」と「上の ",
         math(String.raw`0 < \frac{1}{M_{\mathrm{col}}}`),
-        "」は、本文の ",
+        "」は、もと本文の ",
         ref("def_check_index_set"),
-        " の証明の (1) の ",
+        " の証明の (1) で、いまは直前の項目に退避した ",
         math(String.raw`\tilde\theta_\nu - \tilde\theta_\mu = \frac{2\pi}{M_{\mathrm{col}}}(\nu-\mu)`),
         " と ",
         math(String.raw`0 < \frac{1}{M_{\mathrm{col}}}`),
@@ -11018,6 +11175,379 @@ E(s)
         " となる ",
         math(String.raw`v \in \mathbb{C}^2`),
         " がある。",
+      ]),
+    ],
+  },
+  {
+    id: "note_evensector_claim_half_integer_phase_periodicity_unused_by_chapter_goals",
+    targets: ["def_theta_tilde"],
+    title: { tex: String.raw`\tilde\theta_\mu \text{ の添字をずらした位相 } \exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C}) = \exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/eigenvalue_problem_reduction_to_A_theta.ts の主張ブロック evensector_claim_half_integer_phase_periodicity。labels: half_integer_phase_periodicity。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
+        "、",
+        math(String.raw`\mu\in\mathbb Z`),
+        "、",
+        math(String.raw`j\in\mathbb Z`),
+        " とする。",
+        ref("def_theta_tilde"),
+        " の ",
+        math(String.raw`\tilde\theta_\mu\in\mathbb R`),
+        " と像の記号 ",
+        math(String.raw`a_{\mathbb R}`),
+        "（",
+        math(String.raw`a\in\mathbb Z`),
+        "）、",
+        ref("inclusion_rr_to_cc"),
+        " の ",
+        math(String.raw`r_{\mathbb C}`),
+        "（",
+        math(String.raw`r\in\mathbb R`),
+        "）を用いる。主張の ",
+        math(String.raw`-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C},\ -i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}`),
+        " は、",
+        math(String.raw`-i := (-1_{\mathbb C})\,i`),
+        "（",
+        ref("multiply_by_minus_one"),
+        "）を掛けた ",
+        math(String.raw`(-i)\,(\cdot)_{\mathbb C}`),
+        " の意味である（",
+        ref("def_half_integer_checkZ"),
+        "・",
+        ref("def_half_integer_checkY"),
+        " の係数と同じ読み）。このとき",
+      ]),
+      displayMath(String.raw`\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C}) = \exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})`),
+      paragraph([
+        "が成り立つ。証明は全実数上の ",
+        math(String.raw`\cos,\sin`),
+        " の ",
+        math(String.raw`2\pi`),
+        " 周期性（",
+        math(String.raw`x\in\mathbb R`),
+        "、",
+        math(String.raw`n\in\mathbb Z`),
+        " について ",
+        math(String.raw`\cos(x+2\pi n_{\mathbb R})=\cos x`),
+        "、",
+        math(String.raw`\sin(x+2\pi n_{\mathbb R})=\sin x`),
+        "）を使う。全実数への拡張は ",
+        ref("euler_formula_cos_sin"),
+        " の前置きのとおり未整備なので、この主張はその拡張を前提とする。",
+      ]),
+      paragraph(["証明。"]),
+      paragraph([
+        "添字をずらした角度を求める。",
+        ref("def_theta_tilde"),
+        " より ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}`),
+        " である。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\tilde\theta_{\mu+M_{\mathrm{col}}}
+&=\frac{2\pi\left((\mu+M_{\mathrm{col}})_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \tilde\theta\text{ の定義を }\mu+M_{\mathrm{col}}\in\mathbb Z\text{ で。}\blkref{def_theta_tilde}\bigr)\\
+&=\frac{2\pi\left((\mu_{\mathbb R}+(M_{\mathrm{col}})_{\mathbb R})-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a \to \mu,\ b \to M_{\mathrm{col}})\bigr)\\
+&=\frac{2\pi\left(\left((M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ の加法の交換律}\bigr)\\
+&=\frac{2\pi\left(\left((M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R}\right)+\left(-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{def_real_difference}\bigr)\\
+&=\frac{2\pi\left((M_{\mathrm{col}})_{\mathbb R}+\left(\mu_{\mathbb R}+\left(-\tfrac12\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ の加法の結合律}\bigr)\\
+&=\frac{2\pi\left((M_{\mathrm{col}})_{\mathbb R}+\left(\mu_{\mathbb R}-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{def_real_difference}\text{ を右辺から左辺へ}\bigr)\\
+&=\frac{2\pi\left(\left(\mu_{\mathbb R}-\tfrac12\right)+(M_{\mathrm{col}})_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ の加法の交換律}\bigr)\\
+&=\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)+2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ の分配法則}\bigr)\\
+&=\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}+\frac{2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ を分母とする分数の和}\bigr)\\
+&=\tilde\theta_\mu+\frac{2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \tilde\theta_\mu\text{ の定義。}\blkref{def_theta_tilde}\bigr)\\
+&=\tilde\theta_\mu+2\pi
+&&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ による約分}\bigr)
+\end{aligned}`),
+      paragraph(["これに ", math(String.raw`j_{\mathbb R}`), " を掛けると"]),
+      displayMath(String.raw`\begin{aligned}
+j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
+&=j_{\mathbb R}\left(\tilde\theta_\mu+2\pi\right)
+&&\bigl(\because\ \text{上の鎖}\bigr)\\
+&=j_{\mathbb R}\tilde\theta_\mu+j_{\mathbb R}\cdot2\pi
+&&\bigl(\because\ \mathbb R\text{ の分配法則}\bigr)\\
+&=j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}
+&&\bigl(\because\ \mathbb R\text{ の積の交換律}\bigr)
+\end{aligned}`),
+      paragraph(["となる。これを使って、主張の左辺から"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})
+&=\exp\bigl(-\bigl(i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C}\bigr)\bigr)
+&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z\to(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})\bigr) \\
+&=(\cos(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}))_{\mathbb C}
+&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\text{ を }\theta=j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}\text{ で}\bigr) \\
+&=(\cos(j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}))_{\mathbb C}
+&&\bigl(\because\ \text{上の鎖を 2 箇所へ同時代入}\bigr) \\
+&=(\cos(j_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}))_{\mathbb C}
+&&\bigl(\because\ j\in\mathbb Z\text{ と }\cos\text{ の }2\pi\text{ 周期性}\ (x\to j_{\mathbb R}\tilde\theta_\mu,\ n\to j)\bigr) \\
+&=(\cos(j_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}
+&&\bigl(\because\ j\in\mathbb Z\text{ と }\sin\text{ の }2\pi\text{ 周期性}\ (x\to j_{\mathbb R}\tilde\theta_\mu,\ n\to j)\bigr) \\
+&=\exp\bigl(-\bigl(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\bigr)\bigr)
+&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\text{ を }\theta=j_{\mathbb R}\tilde\theta_\mu\text{ で（右辺から左辺へ）}\bigr) \\
+&=\exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
+&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z\to(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})\text{ を右辺から左辺へ}\bigr)
+\end{aligned}`,
+      ),
+      paragraph(["となる。"]),
+    ],
+  },
+  {
+    id: "note_evensector_003_claim_half_integer_checkZ_periodicity_unused_by_chapter_goals",
+    targets: ["def_half_integer_checkZ"],
+    title: { tex: String.raw`\check{Z}_\mu \text{ の添字周期性 } \check{Z}_{\mu+M_{\mathrm{col}}} = \check{Z}_\mu` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/eigenvalue_problem_reduction_to_A_theta.ts の主張ブロック evensector_003_claim_half_integer_checkZ_periodicity。labels: half_integer_checkZ_periodicity。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
+        "、",
+        math(String.raw`\mu\in\mathbb Z`),
+        " とする。",
+        ref("def_theta_tilde"),
+        " の ",
+        math(String.raw`\tilde\theta_\mu`),
+        " と、",
+        ref("def_half_integer_checkZ"),
+        " の Fourier 行列について、",
+        math(String.raw`\check{Z}_{\mu+M_{\mathrm{col}}} = \check{Z}_\mu`),
+        " が成り立つ。この主張は ",
+        "〔half_integer_phase_periodicity〕",
+        " を通じて、全実数上の ",
+        math(String.raw`\cos,\sin`),
+        " の ",
+        math(String.raw`2\pi`),
+        " 周期性（未整備）を前提とする。",
+      ]),
+      paragraph(["証明。"]),
+      paragraph([
+        math(String.raw`j\in\{1,\dots,(M_{\mathrm{col}})_{\mathbb N}\}`),
+        " について ",
+        math(String.raw`j_{\mathbb Z}\in\mathbb Z`),
+        " であり、",
+        ref("def_theta_tilde"),
+        " の記号で ",
+        math(String.raw`(j_{\mathbb Z})_{\mathbb R}=j_{\mathbb R}`),
+        " である。主張の左辺から",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check{Z}_{\mu+M_{\mathrm{col}}}
+&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})Z_{j_{\mathbb Z}}
+&&\left(\because\ \blkref{def_half_integer_checkZ}\text{ を }\mu+M_{\mathrm{col}}\in\mathbb Z\text{ で}\right)\\
+&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu})_{\mathbb C})Z_{j_{\mathbb Z}}
+&&\left(\because\ \text{〔half\_integer\_phase\_periodicity〕}\text{ を整数 }j_{\mathbb Z}\text{ で全項へ同時適用}\right)\\
+&=\check{Z}_{\mu}
+&&\left(\because\ \blkref{def_half_integer_checkZ}\text{ を }\mu\text{ で}\right)
+\end{aligned}`,
+      ),
+      paragraph(["となる。"]),
+    ],
+  },
+  {
+    id: "note_evensector_003_claim_half_integer_checkY_periodicity_unused_by_chapter_goals",
+    targets: ["def_half_integer_checkY"],
+    title: { tex: String.raw`\check{Y}_\mu \text{ の添字周期性 } \check{Y}_{\mu+M_{\mathrm{col}}} = \check{Y}_\mu` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/eigenvalue_problem_reduction_to_A_theta.ts の主張ブロック evensector_003_claim_half_integer_checkY_periodicity。labels: half_integer_checkY_periodicity。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
+        "、",
+        math(String.raw`\mu\in\mathbb Z`),
+        " とする。",
+        ref("def_theta_tilde"),
+        " の ",
+        math(String.raw`\tilde\theta_\mu`),
+        " と、",
+        ref("def_half_integer_checkY"),
+        " の Fourier 行列について、",
+        math(String.raw`\check{Y}_{\mu+M_{\mathrm{col}}} = \check{Y}_\mu`),
+        " が成り立つ。この主張は ",
+        "〔half_integer_phase_periodicity〕",
+        " を通じて、全実数上の ",
+        math(String.raw`\cos,\sin`),
+        " の ",
+        math(String.raw`2\pi`),
+        " 周期性（未整備）を前提とする。",
+      ]),
+      paragraph(["証明。"]),
+      paragraph([
+        math(String.raw`j\in\{1,\dots,(M_{\mathrm{col}})_{\mathbb N}\}`),
+        " について ",
+        math(String.raw`j_{\mathbb Z}\in\mathbb Z`),
+        " であり、",
+        ref("def_theta_tilde"),
+        " の記号で ",
+        math(String.raw`(j_{\mathbb Z})_{\mathbb R}=j_{\mathbb R}`),
+        " である。主張の左辺から",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check{Y}_{\mu+M_{\mathrm{col}}}
+&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})Y_{j_{\mathbb Z}}
+&&\left(\because\ \blkref{def_half_integer_checkY}\text{ を }\mu+M_{\mathrm{col}}\in\mathbb Z\text{ で}\right)\\
+&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu})_{\mathbb C})Y_{j_{\mathbb Z}}
+&&\left(\because\ \text{〔half\_integer\_phase\_periodicity〕}\text{ を整数 }j_{\mathbb Z}\text{ で全項へ同時適用}\right)\\
+&=\check{Y}_{\mu}
+&&\left(\because\ \blkref{def_half_integer_checkY}\text{ を }\mu\text{ で}\right)
+\end{aligned}`,
+      ),
+      paragraph(["となる。"]),
+    ],
+  },
+  {
+    id: "note_evensector_003_definition_half_integer_modes_unused_by_chapter_goals",
+    targets: ["def_theta_tilde"],
+    title: { tex: String.raw`\tilde\theta_\mu \text{ の共役添字恒等式 } \tilde\theta_{1-\mu} = -\tilde\theta_\mu` },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["（もと content/eigenvalue_problem_diagonalization_and_exponential_form.ts の主張ブロック evensector_003_definition_half_integer_modes。labels: def_half_integer_modes。主張文と証明を保存する。）"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
+        "、",
+        math(String.raw`\mu\in\mathbb Z`),
+        " とする。",
+        ref("def_theta_tilde"),
+        " の ",
+        math(String.raw`\tilde\theta_\mu`),
+        " について、旧複合主張の番号を保った次の恒等式が成り立つ。",
+      ]),
+      displayMath(String.raw`\text{(3) 共役添字：}\quad \tilde\theta_{1-\mu} = -\tilde\theta_\mu`),
+      paragraph(["証明。"]),
+      paragraph([
+        "(3) 共役添字について示す。",
+        ref("def_theta_tilde"),
+        " より ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}`),
+        " である。主張の左辺から",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\tilde\theta_{1-\mu}
+&=\frac{2\pi\left((1-\mu)_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \tilde\theta\text{ の定義を }1-\mu\in\mathbb Z\text{ で。}\blkref{def_theta_tilde}\bigr)\\
+&=\frac{2\pi\left((\iota_{\mathbb Z\to\mathbb R}(1)-\mu_{\mathbb R})-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a \to 1_{\mathbb Z},\ b \to \mu)\text{。}\blkref{def_theta_tilde}\bigr)\\
+&=\frac{2\pi\left((1_{\mathbb R}-\mu_{\mathbb R})-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\ \text{の}\ \iota_{\mathbb Z\to\mathbb R}(1_{\mathbb Z}) = 1_{\mathbb R}\bigr)\\
+&=\frac{2\pi\left(\left(1_{\mathbb R}+(-\mu_{\mathbb R})\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 1_{\mathbb R},\ z \to \mu_{\mathbb R})\bigr)\\
+&=\frac{2\pi\left(\left(1_{\mathbb R}+(-\mu_{\mathbb R})\right)+\left(-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 1_{\mathbb R}+(-\mu_{\mathbb R}),\ z \to \tfrac12)\bigr)\\
+&=\frac{2\pi\left(1_{\mathbb R}+\left((-\mu_{\mathbb R})+\left(-\tfrac12\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ の加法の結合律}\bigr)\\
+&=\frac{2\pi\left(1_{\mathbb R}+\left(\left(-\tfrac12\right)+(-\mu_{\mathbb R})\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ の加法の交換律}\bigr)\\
+&=\frac{2\pi\left(\left(1_{\mathbb R}+\left(-\tfrac12\right)\right)+(-\mu_{\mathbb R})\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ の加法の結合律を右辺から左辺へ}\bigr)\\
+&=\frac{2\pi\left(\left(1_{\mathbb R}-\tfrac12\right)+(-\mu_{\mathbb R})\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 1_{\mathbb R},\ z \to \tfrac12)\text{ を右辺から左辺へ}\bigr)\\
+&=\frac{2\pi\left((1_{\mathbb R}-\tfrac12)-\mu_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 1_{\mathbb R}-\tfrac12,\ z \to \mu_{\mathbb R})\text{ を右辺から左辺へ}\bigr)\\
+&=\frac{2\pi\left(\tfrac12-\mu_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ 1_{\mathbb R}-\tfrac12=\tfrac12\bigr)\\
+&=\frac{2\pi\left(-\left(\mu_{\mathbb R}-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ で }\tfrac12-\mu_{\mathbb R}=-\left(\mu_{\mathbb R}-\tfrac12\right)\bigr)\\
+&=-\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ の積と }(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ を分母とする分数から }-1\text{ をくくり出す}\bigr)\\
+&=-\tilde\theta_\mu
+&&\bigl(\because\ \tilde\theta_\mu\text{ の定義。}\blkref{def_theta_tilde}\bigr)
+\end{aligned}`,
+      ),
+      paragraph(["となる。"]),
+    ],
+  },
+  {
+    id: "note_evensector_003b_claim_conjugate_index_of_check_Z_Y_part3_unused_by_chapter_goals",
+    targets: ["conjugate_index_of_check_Z_Y"],
+    title: { tex: String.raw`\check{Z}_{M_{\mathrm{col}}+1-\mu} = \check{Z}_{1-\mu},\ \check{Y}_{M_{\mathrm{col}}+1-\mu} = \check{Y}_{1-\mu}` },
+    body: [
+      NOT_ADOPTED,
+      paragraph([
+        "（もと content/eigenvalue_problem_diagonalization_and_exponential_form.ts の主張ブロック evensector_003b_claim_conjugate_index_of_check_Z_Y（labels: conjugate_index_of_check_Z_Y）の statement の (3) と、",
+        "それに続けて (3) と〔def_half_integer_modes〕による書き換えを述べた段落、(2) と〔def_half_integer_modes〕の関係を述べた段落、証明の (3) を退避した。",
+        "本文の ",
+        ref("conjugate_index_of_check_Z_Y"),
+        " を引く箇所は (1)(2) だけを使う。）",
+      ]),
+      paragraph([
+        "（もとの (3)）",
+        math(String.raw`\mu \in \check{\mathcal{M}}`),
+        " について ",
+        math(String.raw`\check{Z}_{M_{\mathrm{col}}+1-\mu} = \check{Z}_{1-\mu},\qquad \check{Y}_{M_{\mathrm{col}}+1-\mu} = \check{Y}_{1-\mu}`),
+        "。",
+      ]),
+      paragraph([
+        "とくに (3) により、",
+        "〔def_half_integer_modes〕",
+        " (3) の共役添字 ",
+        math(String.raw`1-\mu`),
+        "（これは ",
+        math(String.raw`\mu \geq 2`),
+        " では ",
+        math(String.raw`\check{\mathcal{M}}`),
+        " の外に出る）を、つねに ",
+        math(String.raw`\check{\mathcal{M}}`),
+        " の元である ",
+        math(String.raw`M_{\mathrm{col}}+1-\mu`),
+        " で置き換えてよい。**以降つねにそうする。**",
+      ]),
+      paragraph([
+        "(2) は ",
+        "〔def_half_integer_modes〕",
+        " (3) の ",
+        math(String.raw`\tilde\theta_{1-\mu} = -\tilde\theta_\mu`),
+        " が果たしていた役割を、",
+        math(String.raw`\check{\mathcal{M}}`),
+        " の内側で果たす（位相としては ",
+        math(String.raw`\tilde\theta_{M_{\mathrm{col}}+1-\mu}`),
+        " は ",
+        math(String.raw`-\tilde\theta_\mu`),
+        " と ",
+        math(String.raw`2\pi`),
+        " しか違わない）。",
+      ]),
+      paragraph(["証明。"]),
+      paragraph([
+        "(3) ",
+        "〔half_integer_checkZ_periodicity〕",
+        " と ",
+        "〔half_integer_checkY_periodicity〕",
+        "（添字の周期性）を添字 ",
+        math(String.raw`1-\mu \in \mathbb{Z}`),
+        " に適用すると",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check{Z}_{M_{\mathrm{col}}+1-\mu}
+&=\check{Z}_{(1-\mu)+M_{\mathrm{col}}}
+&&\bigl(\because (1-\mu)+M_{\mathrm{col}}=M_{\mathrm{col}}+1-\mu\bigr)\\
+&=\check{Z}_{1-\mu}
+&&\bigl(\because \text{〔half\_integer\_checkZ\_periodicity〕}\bigr),\\[2pt]
+\check{Y}_{M_{\mathrm{col}}+1-\mu}
+&=\check{Y}_{(1-\mu)+M_{\mathrm{col}}}
+&&\bigl(\because (1-\mu)+M_{\mathrm{col}}=M_{\mathrm{col}}+1-\mu\bigr)\\
+&=\check{Y}_{1-\mu}
+&&\bigl(\because \text{〔half\_integer\_checkY\_periodicity〕}\bigr).
+\end{aligned}`,
+      ),
+      paragraph([
+        "この適用では、添字の周期性を ", math(String.raw`\check{\mathcal{M}}`),
+        " の外の添字 ", math(String.raw`1-\mu`),
+        " に用いている。添字の周期性を ", math(String.raw`\mu\in\mathbb Z`),
+        " で述べたことが、この橋渡しを可能にする。",
       ]),
     ],
   },

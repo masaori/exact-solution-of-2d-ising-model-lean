@@ -1346,88 +1346,12 @@ Q_{s+1}
     },
   },
   {
-    id: "evensector_003_definition_half_integer_modes",
-    kind: "claim",
-    origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 5 },
-    title: { tex: String.raw`\tilde\theta_\mu \text{ の共役添字恒等式 } \tilde\theta_{1-\mu} = -\tilde\theta_\mu` },
-    labels: ["def_half_integer_modes"],
-    lean: ["Ising2D.thetaTilde_one_sub"],
-    statement: [
-      paragraph([
-        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
-        "、",
-        math(String.raw`\mu\in\mathbb Z`),
-        " とする。",
-        ref("def_theta_tilde"),
-        " の ",
-        math(String.raw`\tilde\theta_\mu`),
-        " について、旧複合主張の番号を保った次の恒等式が成り立つ。",
-      ]),
-      displayMath(String.raw`\text{(3) 共役添字：}\quad \tilde\theta_{1-\mu} = -\tilde\theta_\mu`),
-    ],
-    proof: [
-      paragraph([
-        "(3) 共役添字について示す。",
-        ref("def_theta_tilde"),
-        " より ",
-        math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}`),
-        " である。主張の左辺から",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\tilde\theta_{1-\mu}
-&=\frac{2\pi\left((1-\mu)_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \tilde\theta\text{ の定義を }1-\mu\in\mathbb Z\text{ で。}\blkref{def_theta_tilde}\bigr)\\
-&=\frac{2\pi\left((\iota_{\mathbb Z\to\mathbb R}(1)-\mu_{\mathbb R})-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a \to 1_{\mathbb Z},\ b \to \mu)\text{。}\blkref{def_theta_tilde}\bigr)\\
-&=\frac{2\pi\left((1_{\mathbb R}-\mu_{\mathbb R})-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\ \text{の}\ \iota_{\mathbb Z\to\mathbb R}(1_{\mathbb Z}) = 1_{\mathbb R}\bigr)\\
-&=\frac{2\pi\left(\left(1_{\mathbb R}+(-\mu_{\mathbb R})\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 1_{\mathbb R},\ z \to \mu_{\mathbb R})\bigr)\\
-&=\frac{2\pi\left(\left(1_{\mathbb R}+(-\mu_{\mathbb R})\right)+\left(-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 1_{\mathbb R}+(-\mu_{\mathbb R}),\ z \to \tfrac12)\bigr)\\
-&=\frac{2\pi\left(1_{\mathbb R}+\left((-\mu_{\mathbb R})+\left(-\tfrac12\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の加法の結合律}\bigr)\\
-&=\frac{2\pi\left(1_{\mathbb R}+\left(\left(-\tfrac12\right)+(-\mu_{\mathbb R})\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の加法の交換律}\bigr)\\
-&=\frac{2\pi\left(\left(1_{\mathbb R}+\left(-\tfrac12\right)\right)+(-\mu_{\mathbb R})\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の加法の結合律を右辺から左辺へ}\bigr)\\
-&=\frac{2\pi\left(\left(1_{\mathbb R}-\tfrac12\right)+(-\mu_{\mathbb R})\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 1_{\mathbb R},\ z \to \tfrac12)\text{ を右辺から左辺へ}\bigr)\\
-&=\frac{2\pi\left((1_{\mathbb R}-\tfrac12)-\mu_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 1_{\mathbb R}-\tfrac12,\ z \to \mu_{\mathbb R})\text{ を右辺から左辺へ}\bigr)\\
-&=\frac{2\pi\left(\tfrac12-\mu_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ 1_{\mathbb R}-\tfrac12=\tfrac12\bigr)\\
-&=\frac{2\pi\left(-\left(\mu_{\mathbb R}-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ で }\tfrac12-\mu_{\mathbb R}=-\left(\mu_{\mathbb R}-\tfrac12\right)\bigr)\\
-&=-\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の積と }(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ を分母とする分数から }-1\text{ をくくり出す}\bigr)\\
-&=-\tilde\theta_\mu
-&&\bigl(\because\ \tilde\theta_\mu\text{ の定義。}\blkref{def_theta_tilde}\bigr)
-\end{aligned}`,
-      ),
-      paragraph(["となる。"]),
-    ],
-    conversion: {
-      status: "converted",
-      notes: [
-        "旧複合ラベルは、後続参照の意味を保つため、共役添字恒等式だけを述べる残余主張に残した。",
-        "2026-11-03（全証明の SageMath 検算）: 鎖を antiperiodic_exp_sum の像の記号 μ_R・(M_col)_R で書き直し、整数から実数への包含が差と単位元を保つ行を分けた（主張は不変）。",
-        "2026-11-10（Lean の通しの証明）: 1 行に 2 つの事実を当てていた「ℝ の加法の結合律と交換律」の行を、差の定義（def_real_difference）2 行・結合律・交換律・結合律（右辺から左辺へ）・差の定義（右辺から左辺へ）2 行の 7 行に割った（8 等号 → 14 等号）。主張の中身は不変。",
-        "(3) により、整数運動量の場合に -μ が果たしていた「共役添字」の役割を、半整数運動量では 1-μ が果たす。反交換関係の対が μ+ν ≡ 1 (mod M) になるのはこのためである。",
-        "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w44)。差の定義の代入の件）: (3) の鎖で def_real_difference を引く 4 行（左辺から右辺へ 2 行、右辺から左辺へ 2 行）に代入 (y → …, z → …) を書いた。鎖の式・段数・主張は変えていない。",
-        "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49a)。整数 1 の実数の像についての名前だけの根拠の件）: (3) の鎖の 3 行目の名前だけの根拠「ι_{ℤ→ℝ} は単位元を保つ」を、inclusion_zz_to_rr_of_one（ι_{ℤ→ℝ}(1_ℤ) = 1_ℝ）を左辺から右辺へ当てる参照にした。主張・鎖・段数は不変。",
-        "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49b4)。ℤ 全体で差を保つ主張の件）: (3) の鎖の 2 行目の名前だけの根拠「ι_{ℤ→ℝ} は和と零を保つので差を保つ」を、新しく足した inclusion_zz_to_rr_preserves_difference（a → 1_ℤ、b → μ。μ は符号が決まっていない）の参照にした。主張・鎖・段数は不変。Lean の thetaTilde_one_sub の対応する段の Int.cast_sub を Ising2D.inclusion_zz_to_rr_preserves_difference に替えた。",
-      ],
-    },
-  },
-  {
     id: "evensector_003b_claim_conjugate_index_of_check_Z_Y",
     kind: "claim",
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 7 },
     title: { tex: String.raw`\check{\mathcal{M}} \text{ の内側で共役添字を取る}` },
     labels: ["conjugate_index_of_check_Z_Y"],
-    lean: ["Ising2D.thetaTilde_conj", "Ising2D.checkPhase_conj'", "Ising2D.checkZ_conj", "Ising2D.checkY_conj", "Ising2D.checkPhase_conj"],
+    lean: ["Ising2D.thetaTilde_conj", "Ising2D.checkPhase_conj'", "Ising2D.checkPhase_conj"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \check{\mathcal{M}}`),
@@ -1443,28 +1367,8 @@ Q_{s+1}
 \qquad (j \in \mathbb{Z})`,
           ),
         ],
-        [
-          math(
-            String.raw`\text{(3)}\quad \check{Z}_{M_{\mathrm{col}}+1-\mu} = \check{Z}_{1-\mu},
-\qquad \check{Y}_{M_{\mathrm{col}}+1-\mu} = \check{Y}_{1-\mu}`,
-          ),
-        ],
       ]),
-      paragraph([
-        "が成り立つ。とくに (3) により、",
-        ref("def_half_integer_modes"),
-        " (3) の共役添字 ",
-        math(String.raw`1-\mu`),
-        "（これは ",
-        math(String.raw`\mu \geq 2`),
-        " では ",
-        math(String.raw`\check{\mathcal{M}}`),
-        " の外に出る）を、つねに ",
-        math(String.raw`\check{\mathcal{M}}`),
-        " の元である ",
-        math(String.raw`M_{\mathrm{col}}+1-\mu`),
-        " で置き換えてよい。**以降つねにそうする。**",
-      ]),
+      paragraph(["が成り立つ。"]),
       paragraph([
         "ここで ",
         math(String.raw`j_{\mathbb R}`),
@@ -1495,21 +1399,6 @@ Q_{s+1}
         "）を使う。全実数への拡張は ",
         ref("euler_formula_cos_sin"),
         " の前置きのとおり未整備なので、(2) はその拡張を前提とする。",
-      ]),
-      paragraph([
-        "(2) は ",
-        ref("def_half_integer_modes"),
-        " (3) の ",
-        math(String.raw`\tilde\theta_{1-\mu} = -\tilde\theta_\mu`),
-        " が果たしていた役割を、",
-        math(String.raw`\check{\mathcal{M}}`),
-        " の内側で果たす（位相としては ",
-        math(String.raw`\tilde\theta_{M_{\mathrm{col}}+1-\mu}`),
-        " は ",
-        math(String.raw`-\tilde\theta_\mu`),
-        " と ",
-        math(String.raw`2\pi`),
-        " しか違わない）。",
       ]),
     ],
     proof: [
@@ -1676,35 +1565,6 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
 \end{aligned}`,
       ),
       paragraph(["となる。"]),
-      paragraph([
-        "(3) ",
-        ref("half_integer_checkZ_periodicity"),
-        " と ",
-        ref("half_integer_checkY_periodicity"),
-        "（添字の周期性）を添字 ",
-        math(String.raw`1-\mu \in \mathbb{Z}`),
-        " に適用すると",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\check{Z}_{M_{\mathrm{col}}+1-\mu}
-&=\check{Z}_{(1-\mu)+M_{\mathrm{col}}}
-&&\bigl(\because (1-\mu)+M_{\mathrm{col}}=M_{\mathrm{col}}+1-\mu\bigr)\\
-&=\check{Z}_{1-\mu}
-&&\bigl(\because \blkref{half_integer_checkZ_periodicity}\bigr),\\[2pt]
-\check{Y}_{M_{\mathrm{col}}+1-\mu}
-&=\check{Y}_{(1-\mu)+M_{\mathrm{col}}}
-&&\bigl(\because (1-\mu)+M_{\mathrm{col}}=M_{\mathrm{col}}+1-\mu\bigr)\\
-&=\check{Y}_{1-\mu}
-&&\bigl(\because \blkref{half_integer_checkY_periodicity}\bigr).
-\end{aligned}`,
-      ),
-      paragraph([
-        "この適用では、添字の周期性を ", math(String.raw`\check{\mathcal{M}}`),
-        " の外の添字 ", math(String.raw`1-\mu`),
-        " に用いている。添字の周期性を ", math(String.raw`\mu\in\mathbb Z`),
-        " で述べたことが、この橋渡しを可能にする。",
-      ]),
     ],
     conversion: {
       status: "added",
@@ -3308,7 +3168,7 @@ s_1c_2
       tex: String.raw`\gamma_2(-\tilde\theta_\mu) = -\overline{\gamma_2(\tilde\theta_\mu)} \text{ とその帰結}`,
     },
     labels: ["relation_of_gamma_2_theta_tilde"],
-    lean: ["Ising2D.relation_of_gamma_2_theta_tilde", "Ising2D.gamma2_neg_thetaTilde_eq", "Ising2D.gamma2_neg_thetaTilde_ne_zero", "Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq", "Ising2D.sq_absGamma2", "Ising2D.sq_I_absGamma2", "Ising2D.absGamma2_thetaTilde_pos", "Ising2D.arg_gamma2_mul_gamma2_neg", "Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg", "Ising2D.sqrtCC_gamma2_mul_gamma2_neg"],
+    lean: ["Ising2D.relation_of_gamma_2_theta_tilde", "Ising2D.gamma2_neg_thetaTilde_eq", "Ising2D.gamma2_neg_thetaTilde_ne_zero", "Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq", "Ising2D.sq_absGamma2", "Ising2D.absGamma2_thetaTilde_pos", "Ising2D.arg_gamma2_mul_gamma2_neg", "Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg", "Ising2D.sqrtCC_gamma2_mul_gamma2_neg"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -7803,7 +7663,7 @@ T(\check\psi_\mu)
     origin: { path: "structured-latex/content/016_even_sector_fermions.ts", ordinal: 7 },
     title: { tex: String.raw`\check{V}' \text{ の定義}` },
     labels: ["def_check_Vprime"],
-    lean: ["Ising2D.checkVprime", "Ising2D.checkX", "Ising2D.checkVprimeUnits", "Ising2D.isUnit_checkVprime", "Ising2D.CheckFermiSetup.Vprime"],
+    lean: ["Ising2D.checkVprime", "Ising2D.checkX", "Ising2D.checkVprimeUnits", "Ising2D.CheckFermiSetup.Vprime"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

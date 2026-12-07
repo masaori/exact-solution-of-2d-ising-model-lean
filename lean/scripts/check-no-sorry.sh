@@ -1606,7 +1606,6 @@ targets=(
   Ising2D.TVPlus_checkPsi_of_action
   Ising2D.TVPlus_checkPsiDag_psi_of_action
   Ising2D.checkIdx_rev
-  Ising2D.isUnit_checkVprime
   Ising2D.matExp_conj_eigen
   Ising2D.lie_checkX_checkPsiDag
   Ising2D.lie_checkX_checkPsi
@@ -1790,7 +1789,6 @@ targets=(
   Ising2D.NecSuf.sq_pos_of_pos_chain
   Ising2D.NecSuf.neg_neg_of_pos_chain
   Ising2D.NecSuf.sq_absOf_eq_neg_mul
-  Ising2D.NecSuf.sq_I_mul_absOf_eq_mul
   Ising2D.NecSuf.skew2_factor_identity
   Ising2D.NecSuf.skew2_charPoly
   Ising2D.NecSuf.skew2_charPoly_factor
@@ -1844,7 +1842,6 @@ targets=(
   Ising2D.real_arctan_eq_arcsin_div_sqrt
   Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq
   Ising2D.sq_absGamma2
-  Ising2D.sq_I_absGamma2
   Ising2D.absGamma2_thetaTilde_pos
   Ising2D.absGamma2_thetaTilde_sq_pos
   Ising2D.neg_absGamma2_thetaTilde_sq_neg

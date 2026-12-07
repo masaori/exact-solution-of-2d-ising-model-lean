@@ -6,7 +6,7 @@
 `Athetatilde_003_claim_relation_of_gamma2`）
 
 **必要十分版**: `Ising2D/NecSuf/NegConjPair.lean`
-（`Ising2D.NecSuf.mul_of_eq_neg_conj` / `sq_absOf_eq_neg_mul` / `sq_I_mul_absOf_eq_mul`）。
+（`Ising2D.NecSuf.mul_of_eq_neg_conj` / `sq_absOf_eq_neg_mul`）。
 具体版は人手の鎖どおりに示し、必要十分版の特殊化としての導出は `ClaimRelationGamma2TildeFromNecSuf.lean` に置く
 （このファイルは必要十分版を import しない）。
 
@@ -19,13 +19,7 @@
   （`Complex.normSq` は既存ファイルで使われている API）。
 * (3)(4)(5) の偏角と複素平方根 `√`（`def_sqrt_cc`）の本文どおりの形と、(1)〜(5) を束ねた主の宣言 `relation_of_gamma_2_theta_tilde` は
   `ClaimRelationGamma2TildeAllParts.lean` にある。このファイルの `sq_absGamma2` は (4) の最初の鎖 `-γ_2γ_2(-θ) = (|γ_2|^2)_ℂ` で、
-  (4) の本体の鎖 `sqrtCC_neg_gamma2_mul_gamma2_neg` がこれを引く。`sq_I_absGamma2` は平方根を使わない別の形である。人手証明は `arg^{[0,2π)}` 分岐の
-  一価写像 `def_sqrt_cc` を導入して `√(-γ_2γ_2(-θ)) = |γ_2|`、`√(γ_2γ_2(-θ)) = i|γ_2|` と
-  書く。`sq_I_absGamma2` は、`RoutesNotAdopted/IntegerMomentum/ClaimEigenvectorsAndDiagonalizationOfATheta.lean` と同じ方針で
-  `(i|γ_2|)^2 = γ_2γ_2(-θ)` と述べたもの。分岐の選択は「`|γ_2|` と `-|γ_2|` のどちらを取るか」に還元され、
-  人手証明が `arg^{[0,2π)}` で固定しているのは非負の方である。
-  (3)（偏角が `π`）は `def_sqrt_cc` を経由するための中間段階なので、
-  この方針では対応物が不要になる。積が負の実数であることは (2) で述べている。
+  (4) の本体の鎖 `sqrtCC_neg_gamma2_mul_gamma2_neg` がこれを引く。
 * (2) の狭義の負は、人手の `0 < |γ_2(θ)|^2` の 3 行の鎖と `-|γ_2(θ)|^2 < 0` の 2 行の鎖を
   `absGamma2_thetaTilde_sq_pos`・`neg_absGamma2_thetaTilde_sq_neg` の `calc` と 1 対 1 に置く。
   人手の二乗は `def_power_of_real_number` の冪（`m = 2`）で、Lean の `r ^ 2`（`Monoid.npow`）である。
@@ -108,30 +102,6 @@ theorem sq_absGamma2 :
         rw [neg_mul_neg]                                                     -- ℝ で `(-a)(-b) = ab`（`a → 1`, `b → r`）
     _ = ((absGamma2 K θ ^ 2 : ℝ) : ℂ) := by
         rw [one_mul]                                                         -- ℝ で `1·x = x`（`x → r`）
-
-/-- **人手証明 (5)**: `(i|γ_2(θ)|)^2 = γ_2(θ)γ_2(-θ)`（複素平方根を使わない形）。
-本文の (5) は (2) で `γ_2(θ)γ_2(-θ)` を `(-r)_ℂ` に書き換え、その複素平方根を `i|γ_2(θ)|_ℂ` と求める鎖である。
-平方根を形式化しないこの形は別の経路で、左辺を `i^2 (|γ_2(θ)|_ℂ)^2` に開き、`i^2 = (-1)_ℂ` と (4) の最初の鎖
-`sq_absGamma2` で `(-1)_ℂ(-(γ_2(θ)γ_2(-θ)))` にし、`multiply_by_minus_one` と ℂ で `-(-z) = z` で右辺へ着く。本文の鎖とは段が対応しない
-（冒頭の「形式化の方針」）。`i^2 = -1` は本文に主張のブロックが無く（`def_imaginary_unit` の `i := (0,1)` と
-`definition_of_cc` の積から従う）、mathlib の `Complex.I_sq` で受ける。 -/
-theorem sq_I_absGamma2 :
-    (Complex.I * ((absGamma2 K θ : ℝ) : ℂ)) ^ 2 = gamma2 K θ * gamma2 K (-θ) :=
-  calc (Complex.I * ((absGamma2 K θ : ℝ) : ℂ)) ^ 2
-      = Complex.I ^ 2 * ((absGamma2 K θ : ℝ) : ℂ) ^ 2 :=
-        mul_pow _ _ 2                                                        -- ℂ の積の冪は冪の積（積の可換律）
-    _ = ((-1 : ℝ) : ℂ) * ((absGamma2 K θ : ℝ) : ℂ) ^ 2 := by
-        rw [Complex.I_sq, Complex.ofReal_neg, Complex.ofReal_one]
-          -- `i^2 = -1`（mathlib の `Complex.I_sq`）と `(-1)_ℂ = -(1_ℂ)`（mathlib の `Complex.ofReal_neg`・`Complex.ofReal_one`。
-          -- `1_ℂ = (1)_ℂ` は `inclusion_rr_to_cc` の具体版 `complex_one_eq_ofReal_one` と同じ事実）
-    _ = ((-1 : ℝ) : ℂ) * ((absGamma2 K θ ^ 2 : ℝ) : ℂ) := by
-        rw [Complex.ofReal_pow]                                              -- 実数の冪の像は像の冪（mathlib の `Complex.ofReal_pow`）
-    _ = ((-1 : ℝ) : ℂ) * (-(gamma2 K θ * gamma2 K (-θ))) := by
-        rw [sq_absGamma2 K θ]                                                -- (4) の最初の鎖を右辺から左辺へ
-    _ = -(-(gamma2 K θ * gamma2 K (-θ))) :=
-        (complex_neg_eq_ofReal_neg_one_mul _).symm                           -- `multiply_by_minus_one` を右辺から左辺へ
-    _ = gamma2 K θ * gamma2 K (-θ) :=
-        neg_neg _                                                            -- 本文の (5) には無い段。ℂ の体の性質 `-(-z) = z`（`complex_numbers_form_a_field`）を mathlib の `neg_neg` で受ける
 
 /-- **人手証明 (4) の `|γ_2(θ)| > 0`**（人手はこれを (2) の狭義部分の前置きで示す）: `γ_2(θ) ≠ 0_ℂ` なら `|γ_2(θ)| > 0`。
 人手の 3 段に 1 段ずつ対応させる。

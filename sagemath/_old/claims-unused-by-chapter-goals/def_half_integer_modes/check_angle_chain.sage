@@ -6,7 +6,7 @@
 # 有理関数体の上では両辺が同じ式になり、検算は中身を持たない。
 # 具体の点: M = 2..8、μ = -2M..2M で、各行の 角度/2π が一致し、θ̃_{1-μ}/2π = -θ̃_μ/2π であることも見る。
 # 対照: 共役添字を -μ に替える（整数運動量のときの共役添字）と、θ̃_{-μ} ≠ -θ̃_μ。
-load("../../_shared/half_integer_phase_exact.sage")
+load("../../../_shared/half_integer_phase_exact.sage")
 h = QQ(1) / 2
 lines = [
     ("θ̃_{1-μ}", theta_tilde_formula(1 - mu_, M_)),
