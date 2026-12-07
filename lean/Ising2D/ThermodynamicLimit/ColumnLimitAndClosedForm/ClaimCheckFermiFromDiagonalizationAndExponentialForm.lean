@@ -326,5 +326,8 @@ noncomputable def checkFermiOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) : Check
         exact hij ((finIndexToZZ_bijective_onto_index_set M).1 _ _ (by omega)).symm
       rw [if_neg hne, if_neg hij, zero_smul]
   hstar j := checkPsiDag_conjTranspose P hM (finIndexToZZ M j)
+  P := P
+  cre_eq _ := rfl
+  ann_eq _ := rfl
 
 end Ising2D

@@ -29,18 +29,19 @@
 仮定として受け取る余地は無い。この 1 点が、章 009 で言えなかった
 `tr(Q̌_ε) = 1`（同時固有空間が 1 次元）と最大固有値の単純性を可能にする。
 
-## 他章への依存（仮定として受け取るもの）
+## 章「`A(θ~_μ)` の対角化と `V^{(+)}` の指数表示」の `ψ̌` を使う
 
-`ψ̌_μ^†`, `ψ̌_μ` の定義（章 015 `def_check_fermi`）とその反交換関係
-（章 015 `anticommutator_of_check_psi`）は**並行して形式化中**なので、
-本章では `CheckFermiSetup` の場（フィールド）として受け取る。
-受け取るのは次の 3 本だけである（`μ, ν ∈ 𝓜̌`）:
+`ψ̌_μ^†`, `ψ̌_μ` は本文 `def_check_fermi` の具体版 `Ising2D.checkPsiDag`・`Ising2D.checkPsi` そのものである。
+`CheckFermiSetup` は結合定数 `P` と `M ≠ 0` だけを持ち、`ψ̌` の反交換関係（`μ, ν ∈ 𝓜̌`）
 
   `[ψ̌_μ^†, ψ̌_ν^†]_+ = 0`,
   `[ψ̌_μ^†, ψ̌_ν]_+ = δ_{ν, M+1-μ} I`,
-  `[ψ̌_μ, ψ̌_ν]_+ = 0`.
+  `[ψ̌_μ, ψ̌_ν]_+ = 0`
+
+は、本文 `anticommutator_of_check_psi` の具体版 `Ising2D.checkPsi_car'` から得る（`CheckFermiSetup.hcc`・`hca`・`haa`）。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionCheckIndexSet
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCheckFermiActionsUnconditional
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionIntegerDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimIntegerNegationOfSumIsSumOfNegations
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
@@ -142,26 +143,48 @@ theorem conjIdx_involutive (M : ℕ) : Function.Involutive (conjIdx M) := by
 theorem conjIdx_injective (M : ℕ) : Function.Injective (conjIdx M) :=
   (conjIdx_involutive M).injective
 
-/-! ## 原文 `def_check_fermi` / `anticommutator_of_check_psi` の受け取り -/
+/-! ## 本文 `def_check_fermi` の `ψ̌` と `anticommutator_of_check_psi` -/
 
-/-- 章 015 の `ψ̌_μ^†`, `ψ̌_μ` とその反交換関係（`μ, ν ∈ 𝓜̌`）をまとめたもの。
+/-- 本文 `def_check_fermi` の `ψ̌_μ^†`, `ψ̌_μ` を決める結合定数 `P` と、`M ≠ 0`。
 
 **章 009 の `FermiSetup` と違い、添字集合を仮定として受け取っていない**
 （半整数運動量では `γ_2(θ~_μ) ≠ 0` が例外なく成り立つので `𝓜̌ = {1,…,M}` に確定する）。 -/
 structure CheckFermiSetup (M : ℕ) where
+  P : IsingParam
   hM : M ≠ 0
-  psiDag : ℤ → TensorPow M
-  psi : ℤ → TensorPow M
-  hcc : ∀ μ ν : ℤ, CheckIndex M μ → CheckIndex M ν →
-    psiDag μ * psiDag ν + psiDag ν * psiDag μ = 0
-  haa : ∀ μ ν : ℤ, CheckIndex M μ → CheckIndex M ν →
-    psi μ * psi ν + psi ν * psi μ = 0
-  hca : ∀ μ ν : ℤ, CheckIndex M μ → CheckIndex M ν →
-    psiDag μ * psi ν + psi ν * psiDag μ = if ν = (M : ℤ) + 1 - μ then (1 : TensorPow M) else 0
 
 namespace CheckFermiSetup
 
 variable {M : ℕ} (F : CheckFermiSetup M)
+
+/-- 本文 `def_check_fermi` の `ψ̌_μ^†`（具体版 `Ising2D.checkPsiDag`）。 -/
+noncomputable def psiDag (μ : ℤ) : TensorPow M := checkPsiDag F.P.const M μ
+
+/-- 本文 `def_check_fermi` の `ψ̌_μ`（具体版 `Ising2D.checkPsi`）。 -/
+noncomputable def psi (μ : ℤ) : TensorPow M := checkPsi F.P.const M μ
+
+/-- `[ψ̌_μ^†, ψ̌_ν^†]_+ = O`（`μ, ν ∈ 𝓜̌`）。本文 `anticommutator_of_check_psi` の第 1 式（具体版 `checkPsi_car'`）。 -/
+theorem hcc (μ ν : ℤ) (hμ : CheckIndex M μ) (hν : CheckIndex M ν) :
+    F.psiDag μ * F.psiDag ν + F.psiDag ν * F.psiDag μ = 0 :=
+  (checkPsi_car' F.P F.hM hμ hν).1                     -- `anticommutator_of_check_psi` の第 1 式
+
+/-- `[ψ̌_μ, ψ̌_ν]_+ = O`（`μ, ν ∈ 𝓜̌`）。本文 `anticommutator_of_check_psi` の第 3 式（具体版 `checkPsi_car'`）。 -/
+theorem haa (μ ν : ℤ) (hμ : CheckIndex M μ) (hν : CheckIndex M ν) :
+    F.psi μ * F.psi ν + F.psi ν * F.psi μ = 0 :=
+  (checkPsi_car' F.P F.hM hμ hν).2.2                   -- `anticommutator_of_check_psi` の第 3 式
+
+/-- `[ψ̌_μ^†, ψ̌_ν]_+ = δ_{ν, M+1-μ} I`（`μ, ν ∈ 𝓜̌`）。本文 `anticommutator_of_check_psi` の第 2 式（具体版 `checkPsi_car'`）。
+右辺の `δ I`（係数 `δ ∈ ℂ` のスカラー倍）を、下流が使う `if … then I else O` の形で書く。 -/
+theorem hca (μ ν : ℤ) (hμ : CheckIndex M μ) (hν : CheckIndex M ν) :
+    F.psiDag μ * F.psi ν + F.psi ν * F.psiDag μ
+      = if ν = (M : ℤ) + 1 - μ then (1 : TensorPow M) else 0 := by
+  have h : F.psiDag μ * F.psi ν + F.psi ν * F.psiDag μ
+      = (if ν = (M : ℤ) + 1 - μ then (1 : ℂ) else 0) • (1 : TensorPow M) :=
+    (checkPsi_car' F.P F.hM hμ hν).2.1                 -- `anticommutator_of_check_psi` の第 2 式
+  rw [h]
+  by_cases hc : ν = (M : ℤ) + 1 - μ
+  · rw [if_pos hc, if_pos hc, one_smul_tensorPow]      -- `scalar_multiple_by_one`
+  · rw [if_neg hc, if_neg hc, zero_smul_tensorPow]     -- `zero_scalar_multiple_is_zero_matrix`
 
 /-- `𝓜̌` へ制限した生成演算子。 -/
 noncomputable def cre (i : CheckIdx M) : TensorPow M := F.psiDag i.1
@@ -232,7 +255,7 @@ theorem ann_sq (i : CheckIdx M) : F.ann i * F.ann i = 0 :=
 
 /-- **原文 `check_number_operator_idempotent` (2)** の第 1 の鎖:
 `ψ̌_μ^†ψ̌_{M+1-μ} + ψ̌_{M+1-μ}ψ̌_μ^† = [ψ̌_μ^†, ψ̌_{M+1-μ}]_+ = δ I = 1_ℂ I = I`。
-`CheckFermiSetup` は反交換関係の右辺 `δ I` を `if … then I else O` の形で受け取っている（`acomm_cre_ann` は対の添字を
+`CheckFermiSetup.hca` は反交換関係の右辺 `δ I` を `if … then I else O` の形で書いている（`acomm_cre_ann` は対の添字を
 付け替えた後の形）。このため人手の `δ_{M+1-μ, M+1-μ} = 1_ℂ`（`def_kronecker_delta`）と `1_ℂ I = I`（`scalar_multiple_by_one`）の
 2 行は、`if` の条件が成り立つことによる 1 段（`if_pos rfl`）になる。 -/
 theorem cre_ann_add_ann_cre_eq_one (i : CheckIdx M) : F.cre i * F.ann i + F.ann i * F.cre i = 1 :=
@@ -334,7 +357,7 @@ theorem mul_nOp_of_anticommute (X : TensorPow M) (j : CheckIdx M)
 theorem anticomm_cre_cre_eq_zero (i j : CheckIdx M) : matAnticomm (F.cre i) (F.cre j) = 0 :=
   F.acomm_cre_cre i j                                   -- `anticommutator_of_check_psi` の第 1 式
 
-/-- `CheckFermiSetup` が反交換関係の右辺 `δ I` を受け取る形 `if c then I else O` を、人手の `δ I`（係数 `δ ∈ ℂ` のスカラー倍）へ読み替える。
+/-- `CheckFermiSetup.hca` が反交換関係の右辺 `δ I` を書く形 `if c then I else O` を、人手の `δ I`（係数 `δ ∈ ℂ` のスカラー倍）へ読み替える。
 人手の式には現れない、場の形と人手の記法をつなぐ段である。 -/
 theorem ite_one_zero_eq_delta_smul (c : Prop) [Decidable c] :
     (if c then (1 : TensorPow M) else 0) = (if c then (1 : ℂ) else 0) • (1 : TensorPow M) := by
@@ -345,7 +368,7 @@ theorem ite_one_zero_eq_delta_smul (c : Prop) [Decidable c] :
                                               -- `zero_scalar_multiple_is_zero_matrix`
 
 /-- **原文 `check_number_operators_commute` Step 1** の第 2 式（`μ ≠ ν`）: `[ψ̌_μ^†, ψ̌_{M+1-ν}]_+ = δ I = 0_ℂ I = O`。
-`CheckFermiSetup` は右辺の `δ_{M+1-ν, M+1-μ}` を付け替え後の `δ_{μ,ν}`（`if μ = ν`）で受け取る（`acomm_cre_ann`）。
+`acomm_cre_ann` は右辺の `δ_{M+1-ν, M+1-μ}` を付け替え後の `δ_{μ,ν}`（`if μ = ν`）で書く。
 付け替え `δ_{M+1-ν, M+1-μ} = δ_{μ,ν}` は人手の直前の `δ` の計算の 1 行目で、`acomm_cre_ann` の中で済んでいる。 -/
 theorem anticomm_cre_ann_eq_zero {i j : CheckIdx M} (hij : i ≠ j) :
     matAnticomm (F.cre i) (F.ann j) = 0 :=

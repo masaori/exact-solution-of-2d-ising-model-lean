@@ -39,20 +39,8 @@ variable {M : ℕ}
 /-- **章 016 から `Ising2D.CheckFermiSetup` を構成する**（仮定は `M ≠ 0` だけ）。 -/
 noncomputable def checkFermiSetupOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) :
     CheckFermiSetup M where
+  P := P
   hM := hM
-  psiDag := checkPsiDag P.const M
-  psi := checkPsi P.const M
-  hcc _ _ hμ hν := by
-    have h := (checkPsi_car' P hM hμ hν).1
-    simpa [acomm] using h
-  haa _ _ hμ hν := by
-    have h := (checkPsi_car' P hM hμ hν).2.2
-    simpa [acomm] using h
-  hca _ _ hμ hν := by
-    have h := (checkPsi_car' P hM hμ hν).2.1
-    rw [acomm] at h
-    rw [h]
-    split <;> simp
 
 /-- 章 017 の `X̌` は章 016 の `checkX`（`EigenvalueProblem/DiagonalizationAndExponentialForm/DefinitionCheckVprime.lean`）と同じ行列。 -/
 theorem checkFermiSetupOf_Xop (P : IsingParam) (hM : M ≠ 0) :

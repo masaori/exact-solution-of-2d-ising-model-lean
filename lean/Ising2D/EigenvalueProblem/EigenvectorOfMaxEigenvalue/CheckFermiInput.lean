@@ -22,6 +22,7 @@
 | `hcre` / `hann` | `ψ̌_μ^†, ψ̌_μ` は `Ž_μ, Y̌_μ` の ℂ 係数 1 次結合（`def_check_fermi`） | 016 |
 | `acomm_cre_cre` ほか 3 本 | `ψ̌` の正準反交換関係（`anticommutator_of_check_psi`） | 016 |
 | `hstar` | `(ψ̌_μ^†)^* = ψ̌_{M+1-μ}`（`check_number_operator_is_hermitian` (3)） | 016 |
+| `P`・`cre_eq`・`ann_eq` | `cre`・`ann` が結合定数 `P` の `ψ̌`（`def_check_fermi` の具体版 `checkPsiDag`・`checkPsi`）であること | 016 |
 
 **`ε` が `Ž, Y̌` と反可換であること（原文 (1)(2)）は仮定していない。**
 それは章 004・010・013 の形式化済みの定理から**無条件に**従う
@@ -75,6 +76,12 @@ structure CheckFermi (M : ℕ) where
   acomm_ann_ann : ∀ i j, ann i * ann j + ann j * ann i = 0
   acomm_cre_ann : ∀ i j, cre i * ann j + ann j * cre i = if i = j then 1 else 0
   hstar : ∀ i, (cre i)ᴴ = ann i
+  /-- `ψ̌` を決める結合定数 -/
+  P : IsingParam
+  /-- `cre j` は本文 `def_check_fermi` の `ψ̌_μ^†`（`μ = finIndexToZZ M j`） -/
+  cre_eq : ∀ j, cre j = checkPsiDag P.const M (finIndexToZZ M j)
+  /-- `ann j` は本文 `def_check_fermi` の `ψ̌_{M+1-μ}`（`μ = finIndexToZZ M j`） -/
+  ann_eq : ∀ j, ann j = checkPsi P.const M ((M : ℤ) + 1 - finIndexToZZ M j)
 
 namespace CheckFermi
 
@@ -88,84 +95,27 @@ theorem nOp_def (i : Fin M) : F.nOp i = F.cre i * F.ann i := rfl
 /-! ## `ψ̌` の 2 乗・`ň_μ` の冪等性と可換性（原文 `check_number_operator_idempotent`・`check_number_operators_commute`）を章 017 の具体版から運ぶ
 
 人手の `check_number_operator_idempotent`・`check_number_operators_commute` の鎖の具体版は、章 017 の `CheckFermiSetup`（添字 `𝓜̌ = CheckIdx M`）の
-上にある（`DefinitionCheckNumberOperator.lean`）。本章の `CheckFermi`（添字 `Fin M`）の場は同じ反交換関係なので、
-`CheckFermi` から `CheckFermiSetup` を作り（`toSetup`）、添字 `j : Fin M` を写像の像 `finIndexToZZ M j ∈ 𝓜̌`（`idx`。`def_index_set_from_one_to_n`）へ送って、
+上にある（`DefinitionCheckNumberOperator.lean`）。本章の `CheckFermi`（添字 `Fin M`）の `cre`・`ann` は同じ `ψ̌`（場 `cre_eq`・`ann_eq`）なので、
+`CheckFermi` の結合定数 `P` から `CheckFermiSetup` を作り（`toSetup`）、添字 `j : Fin M` を写像の像 `finIndexToZZ M j ∈ 𝓜̌`（`idx`。`def_index_set_from_one_to_n`）へ送って、
 章 017 の主張をそのまま運ぶ。運ぶ段は添字の付け替えだけで、人手の証明の行ではない。 -/
 
 /-- 添字 `j : Fin M` を、写像の像 `finIndexToZZ M j ∈ 𝓜̌ = {1, …, M_col}`（`def_index_set_from_one_to_n`・`def_check_index_set`）へ送る。 -/
 def idx (j : Fin M) : CheckIdx M :=
   ⟨finIndexToZZ M j, Finset.mem_image.2 ⟨j, Finset.mem_range.2 j.2, rfl⟩⟩
 
-theorem idx_val (j : Fin M) : ((idx j).1 : ℤ) = (j : ℤ) + 1 := by
-  show finIndexToZZ M j = (j : ℤ) + 1
-  rw [finIndexToZZ, inclusionNNtoZZ_eq_natCast]
-
 theorem idx_injective : Function.Injective (idx (M := M)) :=
   fun j k h => (finIndexToZZ_bijective_onto_index_set M).1 j k (congrArg Subtype.val h)
 
-/-- 人手の添字 `μ ∈ 𝓜̌` の `Fin M` の添字 `μ − 1`（`𝓜̌` の外では使わない）。 -/
-def finOfInt (μ : ℤ) (h : CheckIndex M μ) : Fin M :=
-  ⟨(μ - 1).toNat, by obtain ⟨h1, h2⟩ := h; omega⟩
-
-theorem finOfInt_val (μ : ℤ) (h : CheckIndex M μ) : (((finOfInt μ h : Fin M) : ℕ) : ℤ) = μ - 1 := by
-  obtain ⟨h1, _⟩ := h
-  simp only [finOfInt]
-  omega
-
-/-- 人手の添字 `ν ∈ 𝓜̌` について、`ν = M+1−μ_j` となる `Fin M` の添字 `j = M − ν`（`𝓜̌` の外では使わない）。 -/
-def annIdx (ν : ℤ) (h : CheckIndex M ν) : Fin M :=
-  ⟨((M : ℤ) - ν).toNat, by obtain ⟨h1, h2⟩ := h; omega⟩
-
-theorem annIdx_val (ν : ℤ) (h : CheckIndex M ν) : (((annIdx ν h : Fin M) : ℕ) : ℤ) = (M : ℤ) - ν := by
-  obtain ⟨_, h2⟩ := h
-  simp only [annIdx]
-  omega
-
-/-- 運ぶ段: `CheckFermi` の場から章 017 の `CheckFermiSetup` を作る。`ψ̌_μ^†`（`μ ∈ 𝓜̌`）は `cre (μ − 1)`、
-`ψ̌_ν`（`ν ∈ 𝓜̌`）は `ν = M+1−μ_j` となる `ann j`（`j = M − ν`）である。`𝓜̌` の外の値は使われないので `O` と置く。 -/
+/-- 運ぶ段: `CheckFermi` の `ψ̌` を決める結合定数から章 017 の `CheckFermiSetup` を作る。 -/
 noncomputable def toSetup (hM : M ≠ 0) : CheckFermiSetup M where
+  P := F.P
   hM := hM
-  psiDag μ := if h : 1 ≤ μ ∧ μ ≤ (M : ℤ) then F.cre (finOfInt μ h) else 0
-  psi ν := if h : 1 ≤ ν ∧ ν ≤ (M : ℤ) then F.ann (annIdx ν h) else 0
-  hcc μ ν hμ hν := by
-    unfold CheckIndex at hμ hν
-    simp only [dif_pos hμ, dif_pos hν]
-    exact F.acomm_cre_cre _ _
-  haa μ ν hμ hν := by
-    unfold CheckIndex at hμ hν
-    simp only [dif_pos hμ, dif_pos hν]
-    exact F.acomm_ann_ann _ _
-  hca μ ν hμ hν := by
-    unfold CheckIndex at hμ hν
-    simp only [dif_pos hμ, dif_pos hν]
-    rw [F.acomm_cre_ann]
-    have hv := finOfInt_val μ hμ
-    have hw := annIdx_val ν hν
-    by_cases h : ν = (M : ℤ) + 1 - μ
-    · rw [if_pos h, if_pos (Fin.ext (by omega))]
-    · rw [if_neg h, if_neg (fun he => h (by have := congrArg (fun x : Fin M => ((x : ℕ) : ℤ)) he; omega))]
 
-theorem toSetup_cre (hM : M ≠ 0) (j : Fin M) : (F.toSetup hM).cre (idx j) = F.cre j := by
-  have hj : 1 ≤ (idx j).1 ∧ (idx j).1 ≤ (M : ℤ) := CheckIdx.prop' (idx j)
-  show (if h : 1 ≤ (idx j).1 ∧ (idx j).1 ≤ (M : ℤ) then F.cre (finOfInt _ h) else 0) = F.cre j
-  rw [dif_pos hj]
-  congr 1
-  apply Fin.ext
-  have h1 := finOfInt_val _ hj
-  have h2 := idx_val j
-  omega
+theorem toSetup_cre (hM : M ≠ 0) (j : Fin M) : (F.toSetup hM).cre (idx j) = F.cre j :=
+  (F.cre_eq j).symm
 
-theorem toSetup_ann (hM : M ≠ 0) (j : Fin M) : (F.toSetup hM).ann (idx j) = F.ann j := by
-  have hj : 1 ≤ (M : ℤ) + 1 - (idx j).1 ∧ (M : ℤ) + 1 - (idx j).1 ≤ (M : ℤ) :=
-    CheckIdx.prop' (conjIdx M (idx j))
-  show (if h : 1 ≤ (M : ℤ) + 1 - (idx j).1 ∧ (M : ℤ) + 1 - (idx j).1 ≤ (M : ℤ) then
-      F.ann (annIdx _ h) else 0) = F.ann j
-  rw [dif_pos hj]
-  congr 1
-  apply Fin.ext
-  have h1 := annIdx_val _ hj
-  have h2 := idx_val j
-  omega
+theorem toSetup_ann (hM : M ≠ 0) (j : Fin M) : (F.toSetup hM).ann (idx j) = F.ann j :=
+  (F.ann_eq j).symm
 
 theorem toSetup_nOp (hM : M ≠ 0) (j : Fin M) : (F.toSetup hM).nOp (idx j) = F.nOp j := by
   rw [CheckFermiSetup.nOp_def, toSetup_cre, toSetup_ann, nOp_def]
