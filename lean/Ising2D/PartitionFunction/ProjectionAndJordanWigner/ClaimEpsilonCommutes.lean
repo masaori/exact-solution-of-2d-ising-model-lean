@@ -21,7 +21,6 @@
   `second_transfer_matrix_pauli_form` / `first_transfer_matrix_pauli_form` を引く段が、
   後者の証明の書き換えにあたる。「可換なら `exp` とも可換」は本文 `commuting_matrix_commutes_with_exp` の具体版
   （`MathematicalTools/MatrixExponentialAndCommutators/ClaimCommutingMatrixCommutesWithExp.lean`）を引く。
-  `epsilon_commute_V2H2Form` は `V2H2Form`（`V2_exponential_representation` の右辺の式）についての版。
 * Step 4（`V_1^{(+)}` と `(V_1^{(+)})^{1/2}`）→ `epsilon_commute_H1plus` から
   `epsilon_commute_V1plus` / `epsilon_commute_V1plusHalf`。
 * `epsilon_projector_commutes_with_epsilon_commuting_matrix`（`P^{(+)}`）→
@@ -208,12 +207,6 @@ theorem epsilon_commute_V2PauliForm (s2 : ℝ) (K2star : ℂ) :
   rw [V2PauliForm]
   exact (commuting_matrix_commutes_with_exp                 -- `commuting_matrix_commutes_with_exp`（`A → ε`、`B → K_2^*∑σ^x`）
     ((epsilon_commute_sum_sigmaX M).smul_right K2star)).smul_right _
-
-/-- 同上を `V2H2Form`（`V2_exponential_representation` の右辺の式）について述べた版。 -/
-theorem epsilon_commute_V2H2Form (s2 : ℝ) (K2star : ℂ) :
-    Commute (epsilon M) (V2H2Form M s2 K2star) := by
-  rw [← V2PauliForm_eq_V2H2Form]
-  exact epsilon_commute_V2PauliForm s2 K2star
 
 /-- **人手 Step 3: `ε V_1 = V_1 ε`**（`V_1` は `def_transfer_matrix` の `V_1`）。 -/
 theorem epsilon_commute_V1 (K1 : ℝ) : Commute (epsilon M) (V1 M K1) := by

@@ -3654,6 +3654,7 @@ z - 0_{\mathbb{C}}
     kind: "definition",
     title: { text: "実数の有限積" },
     labels: ["def_finite_product_of_real_numbers"],
+    lean: ["Ising2D.finset_prod_fin_real_eq_finite_product_of_real_numbers"],
     statement: [
       paragraph([
         math(String.raw`m \in \mathbb{Z}_{\geq 1}`),

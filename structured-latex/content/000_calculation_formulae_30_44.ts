@@ -3484,6 +3484,7 @@ i(-\theta)_{\mathbb C}
     origin: { path: "_old/typst/parts/000_計算公式/044_theorem_cos_sinのEuler表示.typ", ordinal: 45 },
     title: { tex: String.raw`\cos,\sin\text{のEuler表示}` },
     labels: ["euler_formula_cos_sin"],
+    lean: ["Ising2D.euler_formula_cos_sin", "Ising2D.euler_cos_real_inclusion", "Ising2D.euler_sin_real_inclusion"],
     statement: [
       paragraph(["現行の正弦・余弦は ", ref("def_sin"), "、", ref("def_cos"), "、複素数は ", ref("definition_of_cc"), " で定めている。複素数の exp は行列の exp の章で 1 行 1 列の行列の exp として定める。全実数上への拡張と、以下で使うEuler公式の導出は未整備である。"]),
       paragraph([math(String.raw`\forall \theta \in \mathbb{R}`)]),

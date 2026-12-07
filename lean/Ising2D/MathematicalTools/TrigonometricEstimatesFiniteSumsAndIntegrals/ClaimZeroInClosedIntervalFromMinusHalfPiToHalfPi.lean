@@ -6,12 +6,13 @@
 
 - 人手の `π`（`arcsin_is_bijection` の `π`。`arcsin_of_one_is_half_pi` により `arcsin(1) = π/2`）は Lean の `Real.pi` で読む
   （`pi_squared_numerical_bounds` の具体版と同じ読み方）。
-- `pi_is_positive` の `0 < π` は具体版の宣言が無いので mathlib の `Real.pi_pos` で受ける。
+- `pi_is_positive` の `0 < π` は具体版 `pi_is_positive`（`ClaimPiIsPositive.lean`）を引く。
 - 人手の 2 本の鎖（右側の不等号と左側の不等号）を `calc` で 1 行ずつ写す。
 
 必要十分版は置かない。主張は特定の実数 `π` についての大小で、抽象度を上げる対象の構造を持たない。
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
@@ -29,7 +30,7 @@ theorem zero_in_closed_interval_from_minus_half_pi_to_half_pi :
   have hhalf : 0 < Real.pi / 2 :=
     calc (0 : ℝ)
         < Real.pi * (2 : ℝ)⁻¹ :=
-          real_product_of_positives_is_positive _ _ Real.pi_pos hinv2
+          real_product_of_positives_is_positive _ _ pi_is_positive hinv2
                                   -- `pi_is_positive` の `0 < π` と準備の `0 < 2^{-1}`、正の数どうしの積は正
       _ = Real.pi / 2 := (real_div_eq_mul_inv Real.pi 2 real_two_is_nonzero).symm
                                   -- `def_real_quotient`（`y → π, z → 2`）を右辺から左辺へ

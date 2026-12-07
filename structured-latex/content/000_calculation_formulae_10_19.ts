@@ -193,6 +193,7 @@ y_c'
     origin: { path: "_old/typst/parts/000_計算公式/014_definition_CCの逆三角関数の定義.typ", ordinal: 15 },
     title: { tex: "\\arcsin\\text{ の定義}" },
     labels: ["def_arcsin", "def_inverse_trig_functions"],
+    lean: ["Ising2D.real_arcsin_of_negative"],
     statement: [
       paragraph([ref("definition_of_cc"), "、", ref("def_unit_circle"), "、", ref("def_arc_length"), "、", ref("definition_of_sqrt_r_positive"), " の記号を用いる。"]),
       displayMath("A:=(1,0)\\in\\mathbb{C}"),
@@ -227,6 +228,7 @@ y_c'
     origin: { path: "structured-latex/content/000_calculation_formulae_10_19.ts", ordinal: 15 },
     title: { text: "arcsin の値域・狭義単調増加・全単射・連続" },
     labels: ["arcsin_is_bijection"],
+    lean: ["Ising2D.arcsin_is_bijection"],
     statement: [
       paragraph([ref("def_arcsin"), " の ", math(String.raw`\arcsin:[-1,1]\to\mathbb R`), " について次が成り立つ（", math(String.raw`\mathbb R`), " を使うのは、弧の長さ ", math(String.raw`l(AP)`), " と ", math(String.raw`\pi`), " が実数だからである）。"]),
       list([
@@ -325,6 +327,7 @@ f(0)
     kind: "claim",
     title: { tex: String.raw`\arcsin(1) = \pi/2` },
     labels: ["arcsin_of_one_is_half_pi"],
+    lean: ["Ising2D.arcsin_of_one_is_half_pi"],
     statement: [
       paragraph([
         ref("def_arcsin"),
@@ -414,6 +417,7 @@ f(0)
     kind: "claim",
     title: { tex: String.raw`0 < \pi` },
     labels: ["pi_is_positive"],
+    lean: ["Ising2D.pi_is_positive"],
     statement: [
       paragraph([
         ref("arcsin_is_bijection"),
@@ -488,6 +492,7 @@ f(0)
     origin: { path: "structured-latex/content/000_calculation_formulae_10_19.ts", ordinal: 15 },
     title: { text: "sin の定義" },
     labels: ["def_sin"],
+    lean: ["Ising2D.real_sin_mem_and_arcsin_sin"],
     statement: [paragraph([ref("arcsin_is_bijection"), " の全単射の項により、各 ", math(String.raw`\theta\in[-\pi/2,\pi/2]`), " について ", math(String.raw`\arcsin(y)=\theta`), " を満たす ", math(String.raw`y\in[-1,1]`), " がただ一つ存在する。その ", math("y"), " を ", math(String.raw`\sin(\theta)`), " と書き、", math(String.raw`\sin:[-\pi/2,\pi/2]\to[-1,1]`), " を ", ref("def_arcsin"), " の逆関数と呼ぶ。"])],
     conversion: { status: "added" },
   },
@@ -622,6 +627,7 @@ s^2
     origin: { path: "structured-latex/content/000_calculation_formulae_10_19.ts", ordinal: 15 },
     title: { text: "cos の定義" },
     labels: ["def_cos"],
+    lean: ["Ising2D.real_cos_eq_sqrt_one_sub_sin_sq"],
     statement: [paragraph([ref("def_sin"), " と ", ref("definition_of_sqrt_r_positive"), " を使い、", math(String.raw`-\pi/2\le\theta\le\pi/2`), " に対して"]), displayMath(String.raw`\cos(\theta):=\sqrt{1-(\sin\theta)^2}^{(\mathbb R_{\ge0})}`), paragraph(["と定める。"])],
     conversion: { status: "added" },
   },

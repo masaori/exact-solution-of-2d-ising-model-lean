@@ -151,7 +151,10 @@ theorem symmetrized_transfer_matrix_on_sectors {K2 : ℝ} (K1 : ℝ)
     funext x
     rw [endMap_eq_mulVec, endMap_eq_mulVec]                       -- `end_agrees_with_matrix_vector_product`
     rw [mat_mult_associative_mulVec_tensorPow, mat_mult_associative_mulVec_tensorPow]  -- `mat_mult_associative`
-    exact hBf _ (epsProjPlus_mulVec_mem _)                        -- `epsilon_projector_properties` (2) の `Px ∈ 𝓕^{(+)}`
+    have hPx : P *ᵥ x ∈ {f : Conf M → ℂ | epsilon M *ᵥ f = f} := by
+      rw [← epsilon_projector_properties_image]                   -- `epsilon_projector_properties` (2) の `im P^{(+)} = 𝓕^{(+)}`
+      exact ⟨x, rfl⟩                                              -- `Px ∈ im P^{(+)}`
+    exact hBf _ hPx                                               -- `Px ∈ 𝓕^{(+)}`
   have hCP : C * P = P * C := (commute_V1plusHalf_epsProjPlus (M := M) (K1 : ℂ)).eq
   have hVP : V * P = P * V := (commute_V2_epsProjPlus (M := M) hK2).eq
   change B * V * B * P = C * V * C * P

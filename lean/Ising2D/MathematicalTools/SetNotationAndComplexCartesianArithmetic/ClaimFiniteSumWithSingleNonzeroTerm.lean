@@ -20,7 +20,7 @@
   `j ∈ {1, …, m}` の項は `z (Fin.castSucc j)` である。
 - `def_finite_sum_of_complex_numbers` の 2 つの式は `Fin.sum_univ_one`・`Fin.sum_univ_castSucc`
   （`ClaimRealInclusionPreservesFiniteSum.lean` と同じ読み替え）。
-- `finite_sum_of_complex_zeros` は具体版が無く `Finset.sum_const_zero`（`ClaimSigmaZDiagonalAction.lean` と同じ扱い）。
+- `finite_sum_of_complex_zeros` は具体版 `finite_sum_of_complex_zeros`（`m → m + 1` の段では人手の `m` を当てる）。
   `0_ℂ + z = z`（`complex_zero_plus_is_original`）は具体版 `complex_zero_plus_is_original`、
   `complex_numbers_form_a_field` の加法の単位元（`z + 0_ℂ = z`）は取り出し補題 `complex_numbers_form_a_field_add_zero`。
 - 人手の場合分け「`n = m+1` のとき」「`n ∈ {1, …, m}` のとき」は、Lean では `n = Fin.last (m + 1)` か、
@@ -36,6 +36,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Complex.Basic
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
 
 namespace Ising2D
 
@@ -55,7 +56,7 @@ theorem finite_sum_with_single_nonzero_term_succ :
             Fin.sum_univ_castSucc z                                                -- `def_finite_sum_of_complex_numbers`
         _ = (∑ _j : Fin (m + 1), (0 : ℂ)) + z (Fin.last (m + 1)) := by
             rw [Finset.sum_congr rfl fun j _ => hz _ (hn ▸ (Fin.castSucc_lt_last j).ne)] -- `j ≤ m` のとき `z_j = 0_ℂ` を各項へ同時に適用
-        _ = 0 + z (Fin.last (m + 1)) := by rw [Finset.sum_const_zero]              -- `finite_sum_of_complex_zeros`
+        _ = 0 + z (Fin.last (m + 1)) := by rw [finite_sum_of_complex_zeros m]     -- `finite_sum_of_complex_zeros`（`m → m`）
         _ = z (Fin.last (m + 1)) := complex_zero_plus_is_original _                                 -- `complex_zero_plus_is_original`（`z → z_{m+1}`）
         _ = z n := by rw [hn]                                                      -- `n = m + 1`
     · -- 人手の `n ∈ {1, …, m}` の場合: `m + 1 ≠ n` なので `z_{m+1} = 0_ℂ`

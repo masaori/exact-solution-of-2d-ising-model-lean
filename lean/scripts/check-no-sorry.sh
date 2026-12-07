@@ -460,6 +460,7 @@ targets=(
   Ising2D.int_negation_of_sum_is_sum_of_negations_of_necSuf
   Ising2D.NecSuf.neg_add_of_addCommGroup
   Ising2D.complex_mk_add_mk
+  Ising2D.real_field_axioms
   Ising2D.complex_mk_eq_mk_iff
   Ising2D.complex_mk_mul_mk
   Ising2D.complex_ofReal_eq_mk
@@ -2056,6 +2057,7 @@ targets=(
   Ising2D.NecSuf.col_entry_mul_offdiag_eq_zero
   Ising2D.NecSuf.cols_mul_diagonal_eq_cols_smul
   Ising2D.finite_sum_with_single_nonzero_term_succ
+  Ising2D.finite_sum_of_complex_zeros
   Ising2D.finite_sum_with_single_nonzero_term_fintype
   Ising2D.finite_sum_with_single_nonzero_term_succ_of_necSuf
   "Ising2D.NecSuf.finSumLeft_zeros'"
@@ -3070,6 +3072,7 @@ targets=(
   Ising2D.sinh_eq_mul_one_half
   Ising2D.sinh_strictly_increasing_of_necSuf
   Ising2D.positive_real_square_injective
+  Ising2D.sqrt_nonnegative_existence_uniqueness
   Ising2D.factor_difference_of_squares_eq_zero
   "Ising2D.NecSuf.positive_square_injective'"
   "Ising2D.NecSuf.factor_difference_of_squares_eq_zero'"
@@ -3121,6 +3124,7 @@ targets=(
   Ising2D.cosh_sinh_basic_properties_2_of_necSuf
   Ising2D.cosh_sinh_basic_properties_3_of_necSuf
   Ising2D.finite_product_of_positive_reals_is_positive
+  Ising2D.finset_prod_fin_real_eq_finite_product_of_real_numbers
   "Ising2D.NecSuf.finProdLeft_pos'"
   Ising2D.finite_product_of_positive_reals_is_positive_of_necSuf
   Ising2D.finite_product_of_constant_real_is_power

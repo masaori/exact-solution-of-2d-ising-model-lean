@@ -59,7 +59,6 @@ Ising2D.det_mul_v0_eq_zero
 Ising2D.det_mul_v1_eq_zero
 Ising2D.dvd_sub_iff_eq
 Ising2D.eigenvalue_AMat_iff
-Ising2D.epsProjPlus_mulVec_eq_self
 Ising2D.epsProjPlus_sq
 Ising2D.epsilon_anticomm_checkPsi
 Ising2D.epsilon_anticomm_checkPsiDag
@@ -68,9 +67,7 @@ Ising2D.epsilon_commute_H1
 Ising2D.epsilon_commute_V1
 Ising2D.epsilon_commute_V1pm
 Ising2D.epsilon_commute_V1pmHalf
-Ising2D.epsilon_commute_V2H2Form
 Ising2D.epsilon_eq_i_pow_smul_zyPrefixProduct
-Ising2D.epsilon_projector_properties_image
 Ising2D.evenOddPartialSum_apply_eq
 Ising2D.evenOddPartialSum_eq
 Ising2D.exists_ne_zero_mulVec_eq_zero_iff_det_fin_two

@@ -22,6 +22,7 @@ export default defineBlocks([
     origin: { path: "exact-solution-of-2d-ising-model/main.md", ordinal: 1 },
     title: { text: "集合と代数構造の記号" },
     labels: ["set_and_algebra_notation"],
+    lean: ["Ising2D.real_field_axioms"],
     statement: [
       paragraph([
         "自然数・整数・実数の集合そのものはこの論文では構成せず、既知の集合としてそれぞれ ",
@@ -339,6 +340,7 @@ a>0\ \land\ b>0
     origin: { path: "structured-latex/content/000_calculation_formulae_00_09.ts", ordinal: 1 },
     title: { tex: String.raw`\text{非負実数の平方根の存在と一意性}` },
     labels: ["sqrt_nonnegative_existence_uniqueness"],
+    lean: ["Ising2D.sqrt_nonnegative_existence_uniqueness"],
     statement: [
       paragraph([
         math(String.raw`x\in\mathbb{R}_{\ge 0}`),
@@ -2206,6 +2208,7 @@ T_B(X - W)
     kind: "claim",
     title: { text: "複素数の零の有限和は零" },
     labels: ["finite_sum_of_complex_zeros"],
+    lean: ["Ising2D.finite_sum_of_complex_zeros"],
     statement: [
       paragraph([
         math(String.raw`m \in \mathbb{Z}_{\geq 1}`),
