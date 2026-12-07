@@ -1878,6 +1878,7 @@ t
     kind: "claim",
     title: { tex: String.raw`\sin(\pi/2) = 1` },
     labels: ["sine_of_half_pi_is_one"],
+    lean: ["Ising2D.sine_of_half_pi_is_one"],
     statement: [
       paragraph([
         ref("def_sin"),
@@ -1922,6 +1923,7 @@ t
     kind: "claim",
     title: { tex: String.raw`\cos(\pi/2) = 0` },
     labels: ["cosine_of_half_pi_is_zero"],
+    lean: ["Ising2D.cosine_of_half_pi_is_zero"],
     statement: [
       paragraph([
         ref("def_cos"),

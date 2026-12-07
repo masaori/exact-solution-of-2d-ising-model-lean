@@ -13,8 +13,7 @@
 - 人手の `r := |γ_2(θ)|^2` は Lean の `absGamma2 K θ ^ 2`、`r > 0` は (2) で示した `absGamma2_thetaTilde_sq_pos`。
 - (3) の `arg^{[0,2π)}(z)` は `def_abs_arg` の定義 `s_{[0,2π)}(pr_2(φ_polar(z)))` を展開した形 `angleSection (polarPr2 (phiPolar z))` で述べる
   （`def_abs_arg` の具体版 `complex_norm_mk_eq_first_component_of_phi_polar` は絶対値の側だけを述べている）。
-- 人手の `cos(π/2) = 0`・`sin(π/2) = 1`（`cosine_of_half_pi_is_zero`・`sine_of_half_pi_is_one`）は、別の単位が受け持つので
-  mathlib の `Real.cos_pi_div_two`・`Real.sin_pi_div_two` で受ける。
+- 人手の `cos(π/2) = 0`・`sin(π/2) = 1` は、具体版 `cosine_of_half_pi_is_zero`・`sine_of_half_pi_is_one` で受ける。
 - 人手の「`r ≥ 0` かつ `r^2 = r^2` なので、`definition_of_sqrt_r_positive` のただ一つの元は `r`」は、
   `sqrt_nonnegative_existence_uniqueness` の一意性と `real_sqrt_nonneg_and_sq` で受ける（`sqrt_sq_eq_self_of_nonneg_for_relation_of_gamma2`）。
 
@@ -25,6 +24,7 @@ import Ising2D.MathematicalTools.AbsoluteValueArgumentAndComplexSquareRoot.Claim
 import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.ClaimAngleSectionIntegerOfPiIsZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimArctanZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimCosineZero
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimCosineOfHalfPiIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroDividedIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
@@ -162,9 +162,9 @@ theorem sqrtCC_gamma2_mul_gamma2_neg (hr : 0 < absGamma2 K θ ^ 2) :
     _ = ⟨absGamma2 K θ * Real.cos (π / 2), absGamma2 K θ * Real.sin (π / 2)⟩ :=
         phiCartesian_mk _ _ _                                      -- `def_phi_cartesian`
     _ = ⟨absGamma2 K θ * 0, absGamma2 K θ * Real.sin (π / 2)⟩ := by
-        rw [Real.cos_pi_div_two]                                   -- `cosine_of_half_pi_is_zero`
+        rw [cosine_of_half_pi_is_zero]                             -- `cosine_of_half_pi_is_zero`
     _ = ⟨absGamma2 K θ * 0, absGamma2 K θ * 1⟩ := by
-        rw [Real.sin_pi_div_two]                                   -- `sine_of_half_pi_is_one`
+        rw [sine_of_half_pi_is_one]                                -- `sine_of_half_pi_is_one`
     _ = ⟨0 * absGamma2 K θ, 1 * absGamma2 K θ⟩ := by
         rw [mul_comm (absGamma2 K θ) 0, mul_comm (absGamma2 K θ) 1]
                                                                    -- ℝ で `xy = yx` を 2 成分へ
