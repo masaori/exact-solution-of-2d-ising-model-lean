@@ -26,10 +26,10 @@
 | `<matrix_exp_conjugation>` の証明の冒頭 `S_N(X) → exp(X)`（`matrix_exp_series_converges` (1)） | `Ising2D.matExpPartialSum` / `matExpPartialSum_tendsto` |
 | 同 Step 1 の `ad_X` の線型性と `exp(ad_X)(Y) = lim P_N`（`exp_converges` (2c)） | `Ising2D.matrix_exp_conjugation` の証明の前半 |
 | 同 Step 1 の `P_N` | `Ising2D.adPartialSum` |
-| 同 Step 2（積の同時収束。三角不等式と劣乗法性による評価を 2 回） | `Ising2D.tendsto_norm_mul_sub_of_tendsto` / `matExpPartialSum_conj_tendsto` |
+| 同 Step 2（積の同時収束。三角不等式と劣乗法性による評価を 2 回） | `Ising2D.tendsto_norm_mul_sub_of_tendsto` / `matExpPartialSum_conj_tendsto_of_series` |
 | 同 Step 3（`Q_N` と `P_N` の有限和表示、`Q_N - P_N` を `D_N` 上の和へ） | `Ising2D.matExpPartialSum_conj_eq` / `adPartialSum_eq` / `matExpPartialSum_conj_sub_adPartialSum` |
 | 同 Step 4（項ごとのノルム評価 `‖X^p Y (-X)^q‖ ≤ a^{p+q} ‖Y‖`） | `Ising2D.norm_pow_le_of_pos` / `norm_neg_pow` / `norm_pow_mul_le` / `norm_mul_neg_pow_le` / `norm_pow_mul_mul_neg_pow_le` |
-| 同 Step 5（`D_N ⊂ A_N ∪ B_N` と `‖Q_N - P_N‖ ≤ 2‖Y‖E(a)R_L(a) → 0`。`real_exp_series_converges` (2)(3)） | `Ising2D.matrix_norm_finset_sum_le` / `sum_corner_le` / `matExpPartialSum_conj_sub_adPartialSum_tendsto_zero` |
+| 同 Step 5（`D_N ⊂ A_N ∪ B_N` と `‖Q_N - P_N‖ ≤ 2‖Y‖E(a)R_L(a) → 0`。`real_exp_series_converges` (2)(3)） | `Ising2D.matrix_norm_finset_sum_le` / `sum_corner_le` / `matExpPartialSum_conj_sub_adPartialSum_tendsto_zero_of_tail` |
 | 同 Step 6（`P_N → exp(X) Y exp(-X)`、極限の一意性で `= exp(ad_X)(Y)`） | `Ising2D.adPartialSum_tendsto` と `matrix_exp_conjugation` |
 | 同 Step 7（`exp(X) exp(-X) = I = exp(-X) exp(X)`。`theorem_exp_product` と `theorem_exp_zero`） | `Ising2D.matExp_mul_matExp_neg` |
 | 同 Step 7 の「逆行列の定義により `exp(X)` は正則で `exp(X)^{-1} = exp(-X)`」 | `Ising2D.matExpUnitsOfExpProduct` |
@@ -179,17 +179,22 @@ theorem tendsto_norm_mul_sub_of_tendsto (C D : TensorPow M) (CN DN : ℕ → Ten
   exact squeeze_zero (fun N => norm_nonneg _) hbound hlim
 
 /-- 本文 Step 2: `Q_N := S_N(X) Y S_N(-X) → exp(X) Y exp(-X)`（積の同時収束を 2 回）。 -/
-theorem matExpPartialSum_conj_tendsto (X Y : TensorPow M) :
+theorem matExpPartialSum_conj_tendsto_of_series (X Y : TensorPow M)
+    (hSX : Tendsto (matExpPartialSum X) atTop (𝓝 (NormedSpace.exp X)))
+    (hSnegX : Tendsto (matExpPartialSum (-X)) atTop (𝓝 (NormedSpace.exp (-X)))) :
     Tendsto (fun N => ‖matExpPartialSum X N * Y * matExpPartialSum (-X) N
       - NormedSpace.exp X * Y * NormedSpace.exp (-X)‖) atTop (𝓝 0) := by
-  have hS : ∀ A : TensorPow M,
-      Tendsto (fun N => ‖matExpPartialSum A N - NormedSpace.exp A‖) atTop (𝓝 0) := fun A =>
-    tendsto_iff_norm_sub_tendsto_zero.1 (matExpPartialSum_tendsto A)   -- `def_matrix_norm` の収束
+  have hS : ∀ A : TensorPow M, A = X ∨ A = -X →
+      Tendsto (fun N => ‖matExpPartialSum A N - NormedSpace.exp A‖) atTop (𝓝 0) := by
+    intro A hA
+    rcases hA with rfl | rfl
+    · exact tendsto_iff_norm_sub_tendsto_zero.1 hSX
+    · exact tendsto_iff_norm_sub_tendsto_zero.1 hSnegX
   -- 1 回目: `C_N = S_N(X)`、`D_N = Y`（定数列）
   have h1 := tendsto_norm_mul_sub_of_tendsto (NormedSpace.exp X) Y (matExpPartialSum X) (fun _ => Y)
-    (hS X) (by simp)
+    (hS X (Or.inl rfl)) (by simp)
   -- 2 回目: `C_N = S_N(X) Y`、`D_N = S_N(-X)`
-  exact tendsto_norm_mul_sub_of_tendsto _ _ _ _ h1 (hS (-X))
+  exact tendsto_norm_mul_sub_of_tendsto _ _ _ _ h1 (hS (-X) (Or.inr rfl))
 
 /-- 本文 Step 3 の `Q_N` の有限和表示:
 `Q_N = Σ_{p=0}^{N} Σ_{q=0}^{N} (1/(p! q!)) X^p Y (-X)^q`（有限和の分配律を 2 度）。 -/
@@ -364,17 +369,17 @@ theorem sum_corner_le (a : ℝ) (ha : 0 ≤ a) (N : ℕ) :
     _ = 2 * E * (E - realExpPartialSum a L) := by ring
 
 /-- 本文 Step 5: `‖Q_N - P_N‖ → 0`。 -/
-theorem matExpPartialSum_conj_sub_adPartialSum_tendsto_zero (X Y : TensorPow M) :
+theorem matExpPartialSum_conj_sub_adPartialSum_tendsto_zero_of_tail (X Y : TensorPow M)
+    (htail : Tendsto (fun N => realExpSeriesSum ‖X‖ - realExpPartialSum ‖X‖ N) atTop (𝓝 0)) :
     Tendsto (fun N => ‖matExpPartialSum X N * Y * matExpPartialSum (-X) N - adPartialSum X Y N‖)
       atTop (𝓝 0) := by
-  have hconv := real_exp_series_converges (norm_nonneg X)
   -- `R_L(a) → 0`（`real_exp_series_converges` (3)）と `⌊N/2⌋ → ∞`
   have hhalf : Tendsto (fun N : ℕ => N / 2) atTop atTop :=
     Filter.tendsto_atTop_atTop.2 fun b => ⟨2 * b, fun N hN => by omega⟩
   have hbound : Tendsto (fun N : ℕ =>
       ‖Y‖ * (2 * realExpSeriesSum ‖X‖ *
         (realExpSeriesSum ‖X‖ - realExpPartialSum ‖X‖ (N / 2)))) atTop (𝓝 0) := by
-    simpa using (((hconv.2.2.2.1.comp hhalf).const_mul (2 * realExpSeriesSum ‖X‖)).const_mul ‖Y‖)
+    simpa using (((htail.comp hhalf).const_mul (2 * realExpSeriesSum ‖X‖)).const_mul ‖Y‖)
   refine squeeze_zero (fun N => norm_nonneg _) (fun N => ?_) hbound
   rw [matExpPartialSum_conj_sub_adPartialSum]
   calc _ ≤ ∑ pq ∈ (Finset.range (N + 1) ×ˢ Finset.range (N + 1)).filter (fun pq => ¬ pq.1 + pq.2 ≤ N),
@@ -397,11 +402,14 @@ theorem matExpPartialSum_conj_sub_adPartialSum_tendsto_zero (X Y : TensorPow M) 
     _ ≤ _ := mul_le_mul_of_nonneg_left (sum_corner_le ‖X‖ (norm_nonneg X) N) (norm_nonneg Y)
 
 /-- 本文 Step 6: `P_N → exp(X) Y exp(-X)`（`‖P_N − e‖ ≤ ‖Q_N − P_N‖ + ‖Q_N − e‖`、Step 5 と Step 2）。 -/
-theorem adPartialSum_tendsto (X Y : TensorPow M) :
+theorem adPartialSum_tendsto_of_series (X Y : TensorPow M)
+    (hSX : Tendsto (matExpPartialSum X) atTop (𝓝 (NormedSpace.exp X)))
+    (hSnegX : Tendsto (matExpPartialSum (-X)) atTop (𝓝 (NormedSpace.exp (-X))))
+    (htail : Tendsto (fun N => realExpSeriesSum ‖X‖ - realExpPartialSum ‖X‖ N) atTop (𝓝 0)) :
     Tendsto (fun N => ‖adPartialSum X Y N - NormedSpace.exp X * Y * NormedSpace.exp (-X)‖)
       atTop (𝓝 0) := by
-  have h5 := matExpPartialSum_conj_sub_adPartialSum_tendsto_zero X Y
-  have h2 := matExpPartialSum_conj_tendsto X Y
+  have h5 := matExpPartialSum_conj_sub_adPartialSum_tendsto_zero_of_tail X Y htail
+  have h2 := matExpPartialSum_conj_tendsto_of_series X Y hSX hSnegX
   have hbound : ∀ N, ‖adPartialSum X Y N - NormedSpace.exp X * Y * NormedSpace.exp (-X)‖
       ≤ ‖matExpPartialSum X N * Y * matExpPartialSum (-X) N - adPartialSum X Y N‖
         + ‖matExpPartialSum X N * Y * matExpPartialSum (-X) N
@@ -423,6 +431,13 @@ theorem adPartialSum_tendsto (X Y : TensorPow M) :
   have hsum := h5.add h2
   rw [add_zero] at hsum
   exact squeeze_zero (fun N => norm_nonneg _) hbound hsum    -- 左辺は非負
+
+theorem adPartialSum_tendsto (X Y : TensorPow M) :
+    Tendsto (fun N => ‖adPartialSum X Y N - NormedSpace.exp X * Y * NormedSpace.exp (-X)‖)
+      atTop (𝓝 0) :=
+  adPartialSum_tendsto_of_series X Y
+    (matExpPartialSum_tendsto X) (matExpPartialSum_tendsto (-X))
+    (real_exp_series_converges (norm_nonneg X)).2.2.2.1
 
 /-- 本文 Step 7: `X` と `-X` は交換し、`exp(X) exp(-X) = I`、`exp(-X) exp(X) = I`
 （`theorem_exp_product` と `theorem_exp_zero`）。 -/
@@ -523,6 +538,8 @@ end ExpConjugation
 
 /-! ## 本文 `<exp_X_Y_exp_-X>` -/
 
+open scoped Matrix.Norms.Frobenius
+
 /-- **原文 `exp_X_Y_exp_-X` の主張の全部**（主の宣言）: `Mat(2,ℂ)^{⊗M}` において
 `exp(X)` は正則であり（逆元 `exp(-X)` を持つ単元 `Ising2D.matExpUnitsOfExpProduct X`）、級数 `Σ_m (1/m!) ad_X^m(A)` の部分和
 `P_N` は収束し、`exp(X) A exp(-X) = Ad_{exp(X)}(A) = exp(ad_X)(A) = Σ_n (1/n!) [X,[X,…,[X,A]…]]`（`Σ` は `∑'`）。
@@ -534,6 +551,12 @@ theorem exp_X_Y_exp_neg_X (X A : TensorPow M) :
       matExp X * A * matExp (-X) = adConj (matExpUnitsOfExpProduct X) A ∧
       adConj (matExpUnitsOfExpProduct X) A = linMapExpSum (fun Z => X * Z - Z * X) A ∧
       linMapExpSum (fun Z => X * Z - Z * X) A = ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow X n A := by
+  have hseries : Filter.Tendsto (adPartialSum X A) Filter.atTop
+      (nhds (matExp X * A * matExp (-X))) :=
+    tendsto_iff_norm_sub_tendsto_zero.2 <|
+      adPartialSum_tendsto_of_series X A
+        (matrix_exp_series_converges X).1 (matrix_exp_series_converges (-X)).1
+        (real_exp_series_converges (norm_nonneg X)).2.2.2.1
   -- Step 3: `Ad_{exp(X)}(A) = exp(X) A exp(X)^{-1} = exp(X) A exp(-X)`
   have h3 : adConj (matExpUnitsOfExpProduct X) A = matExp X * A * matExp (-X) :=
     calc adConj (matExpUnitsOfExpProduct X) A
@@ -541,7 +564,7 @@ theorem exp_X_Y_exp_neg_X (X A : TensorPow M) :
             (((matExpUnitsOfExpProduct X)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := rfl   -- `Ad_g(Y) = gYg^{-1}` の定義
       _ = matExp X * A * matExp (-X) := rfl   -- `matrix_exp_conjugation` (3): `exp(X)^{-1} = exp(-X)`
   -- 正則性: `matrix_exp_conjugation` (3)（Step 7 の単元 `matExpUnitsOfExpProduct X` の値が `exp(X)`）
-  refine ⟨⟨matExpUnitsOfExpProduct X, rfl⟩, (matrix_exp_conjugation X A).1, h3.symm, ?_, ?_⟩
+  refine ⟨⟨matExpUnitsOfExpProduct X, rfl⟩, hseries, h3.symm, ?_, ?_⟩
   · -- Step 3 の鎖に続けて Step 1 の鎖
     calc adConj (matExpUnitsOfExpProduct X) A
         = matExp X * A * matExp (-X) := h3                                  -- Step 3
