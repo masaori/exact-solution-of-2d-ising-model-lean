@@ -86,3 +86,5 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 - 2026-12-08: 本文2 のレビューで残した直し（数学の誤りではない。次に同じ章を触る行で直す）: `gamma_2_at_zero_mode_nonzero_iff` の主張の「非対角成分が消えるのは `K_1 = K_2^*` のときに限る」に証明が無い（(2,1) 成分には `relation_of_gamma_2_general_theta` (1) が要る。証明を付けるか参照用ノートへ移す）。
   同じ主張の (⇐)(⇒) と場合分け、`A_theta_zero_mode_identity_when_zero_mode_energy_vanishes` の `cosh 0 = 1` の行と鎖の後の説明、`gamma_at_zero_is_abs_zero_mode_energy` の「明らか」と `cosh_addition_formula` の向きの注記が、式変形の書き方から外れる。
   `gamma_2_theta_integer_momentum_nonzero` の Step 2・3 は全実数上の `sin t = 0 ⟺ t = kπ`・`cos(kπ) = (−1)^k` を前提の宣言なしに使う（(+) の側の `gamma_2_theta_tilde_nonzero` と同じ書き方）。
+- 2026-12-08: 本文2 で、`V1_restriction_to_odd_eigenspace` の Step 1 が `epsilon_commutes_with_H1_minus` の証明の途中（εR = Rε・εS = Sε）を引いていたのを、主張 `epsilon_commutes_with_jordan_wigner_Y_Z_product`・`epsilon_commutes_with_open_chain_Y_Z_bond_sum` に切り出し、`epsilon_commutes_with_H1_minus` の証明もそれを引く形にした。
+  Lean1 の具体版 `epsilon_commutes_with_H1_minus` は反交換の主張を直接使うので、一対一の台帳に 4 行（引く側 `epsilon_commutes_with_H1_minus`）が出る。Lean1 で具体版を本文の経路に直して消す。
