@@ -1,31 +1,11 @@
 /-
-# 全スピン反転行列の固有値 -1 の固有ベクトル全体（形式化の記録。人手の本文からは退避済み）
-
-対応する人手の主張は、本文から参照用ノート `structured-latex/notes/minus_sector_not_adopted.ts` へ
-退避した次の二つである（`(−)` セクターを本文から外したため）。
-
-* もと `transfer_matrix_004_definition_eigenspace_odd_of_epsilon`（ラベル `def_odd_eigenvectors_of_epsilon`）
-* もと `transfer_matrix_004_claim_odd_eigenspace_is_complex_subspace`（ラベル `odd_eigenspace_is_complex_subspace`）
-
-本ファイルはその形式化の記録として残し、ビルドは通し続ける。本文の主張の Lean は本ファイルに依存しない。
-
-ノートの記述と同じく、抽象線型写像を経由せず、具体的な複素行列 `epsilon M` の
-数ベクトルへの作用だけで定義する。続いて参照用ノートのラベル
-`odd_eigenspace_is_complex_subspace` の零・和・複素スカラー倍に関する三つの計算を
-同じ順で形式化する。その集合を台集合とする複素部分加群は導出のファイルで構成する。
-必要十分版 `NecSuf/NegatedVectorsSubmodule.lean` の特殊化であることは
-`DefinitionOddEigenvectorsFromNecSuf.lean` が述べ、本ファイルはそれを import しない。
+参照用ノート `odd_eigenspace_is_complex_subspace` の零・和・複素スカラー倍。
 -/
-import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols
+import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionOddEigenvectors
 
 namespace Ising2D
 
 open Matrix
-
-/-- **参照用ノートの `def_odd_eigenvectors_of_epsilon`**:
-全スピン反転行列を左から掛けると符号が反転する複素数ベクトルの集合 `𝓕⁽⁻⁾`。 -/
-def oddEigenvectors (M : ℕ) (_hM : 1 ≤ M) : Set (Conf M → ℂ) :=
-  {f | epsilon M *ᵥ f = -f}
 
 /-- **参照用ノートの `odd_eigenspace_is_complex_subspace` の零ベクトルの場合**。 -/
 theorem zero_mem_oddEigenvectors (M : ℕ) (hM : 1 ≤ M) :

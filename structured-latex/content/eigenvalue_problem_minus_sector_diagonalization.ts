@@ -23,6 +23,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/notes/minus_sector_not_adopted.ts", ordinal: 1 },
     title: { tex: String.raw`\varepsilon\text{ の固有値 }-1\text{ の固有ベクトル全体}` },
     labels: ["def_odd_eigenvectors_of_epsilon"],
+    lean: ["Ising2D.oddEigenvectors"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`),
@@ -69,6 +70,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/notes/minus_sector_not_adopted.ts", ordinal: 3 },
     title: { tex: String.raw`\text{一般生成子 } H_1^{(-)}` },
     labels: ["def_H1_minus"],
+    lean: ["Ising2D.H1minus", "Ising2D.H1minus_eq_add"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
@@ -116,6 +118,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/notes/minus_sector_not_adopted.ts", ordinal: 3 },
     title: { tex: String.raw`V_1^{(-)} \text{ の定義}` },
     labels: ["def_V1_minus"],
+    lean: ["Ising2D.V1minus"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -175,6 +178,7 @@ export default defineBlocks([
     kind: "claim",
     title: { tex: String.raw`\varepsilon \text{ は } H_1^{(-)} \text{ と可換}` },
     labels: ["epsilon_commutes_with_H1_minus"],
+    lean: ["Ising2D.epsilon_commute_H1minus"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -585,6 +589,7 @@ V_1f
   {
     id: "minus_sector_definition_epsilon_minus_projector",
     kind: "definition",
+    lean: ["Ising2D.epsProjMinus"],
     origin: { path: "structured-latex/notes/minus_sector_not_adopted.ts", ordinal: 5 },
     title: { tex: String.raw`\mathcal{F}^{(-)} \text{ への射影子 } P^{(-)}` },
     labels: ["def_epsilon_minus_projector"],
@@ -625,6 +630,7 @@ V_1f
   {
     id: "minus_sector_claim_epsilon_minus_projector_properties",
     kind: "claim",
+    lean: ["Ising2D.epsProjMinus_sq", "Ising2D.epsProjMinus_mulVec_mem", "Ising2D.epsProjMinus_mulVec_eq_self", "Ising2D.epsProjMinus_image"],
     title: { tex: String.raw`P^{(-)} \text{ の性質}` },
     labels: ["epsilon_minus_projector_properties"],
     statement: [
@@ -863,6 +869,7 @@ P^{(-)} f
   {
     id: "minus_sector_claim_epsilon_projectors_sum_to_identity",
     kind: "claim",
+    lean: ["Ising2D.epsilon_projectors_sum_to_identity"],
     origin: { path: "structured-latex/notes/minus_sector_not_adopted.ts", ordinal: 5 },
     title: { tex: String.raw`P^{(+)} + P^{(-)} = I` },
     labels: ["epsilon_projectors_sum_to_identity"],
@@ -930,6 +937,7 @@ P^{(-)} f
   {
     id: "minus_sector_claim_epsilon_minus_projector_commutes_with_epsilon_commuting_matrix",
     kind: "claim",
+    lean: ["Ising2D.commute_epsProjMinus_of_commute_epsilon"],
     title: { tex: String.raw`\varepsilon \text{ と可換な行列は } P^{(-)} \text{ とも可換}` },
     labels: ["epsilon_minus_projector_commutes_with_epsilon_commuting_matrix"],
     statement: [
@@ -1155,6 +1163,7 @@ P^{(-)}X
   {
     id: "minus_sector_claim_epsilon_minus_projector_commutes_with_V2",
     kind: "claim",
+    lean: ["Ising2D.epsProjMinus_commute_V2"],
     title: { tex: String.raw`P^{(-)} \text{ は } V_2 \text{ と可換}` },
     labels: ["epsilon_minus_projector_commutes_with_V2"],
     statement: [
@@ -1341,6 +1350,7 @@ WP
   {
     id: "minus_sector_claim_epsilon_projector_commutes_with_V_plus",
     kind: "claim",
+    lean: ["Ising2D.epsProjPlus_commute_VPlusOfTransfer"],
     title: { tex: String.raw`P^{(+)} \text{ は } V^{(+)} \text{ と可換}` },
     labels: ["epsilon_projector_commutes_with_V_plus"],
     statement: [
@@ -1449,6 +1459,7 @@ PV^{(-)}
   {
     id: "minus_sector_claim_matrix_power_agrees_on_image_of_commuting_idempotent",
     kind: "claim",
+    lean: ["Ising2D.matrix_power_agrees_on_image_of_commuting_idempotent"],
     origin: { path: "structured-latex/notes/minus_sector_not_adopted.ts", ordinal: 4 },
     title: { text: "射影の像の上で一致する行列の冪" },
     labels: ["matrix_power_agrees_on_image_of_commuting_idempotent"],

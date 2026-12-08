@@ -384,14 +384,15 @@ cd lean
   `Ising2D/RoutesNotAdopted/IntegerMomentum/` にまとめてあり、対応先は本文ではなくそのノートである。
   同じファイルに置かれた一般の定義・補題（共役写像 `T_g`、`A(θ)`、交換子の計算など）は、
   半整数運動量の章の Lean からも引き続き import している。
-- **(−) セクター（全スピン反転 `ε` の固有値 −1 の側）の議論は本文から参照用ノートへ退避してある。**
-  人手証明の本文は (+) セクターだけで述べられており、`𝓕^{(-)}`、`P^{(-)}`、`V_1^{(-)}`、`c_-(M)` を
-  使う主張（`def_odd_eigenvectors_of_epsilon`, `odd_eigenspace_is_complex_subspace`,
+- **(−) セクターの議論のうち、奇固有空間・生成子・射影子は本文にある。**
+  `𝓕^{(-)}`、`H_1^{(-)}`、`V_1^{(-)}`、`P^{(-)}` とその性質は
+  `structured-latex/content/eigenvalue_problem_minus_sector_diagonalization.ts` にある。
+  複素部分空間性と、まだ本文に移していない主張（`odd_eigenspace_is_complex_subspace`,
   `sector_replacement_of_V1`, `sector_replacement_pow`, `partition_function_sector_decomposition`,
   `sector_decomposition_of_rayleigh_sup` と章 019 全体（`epsilon_is_sign_flip_permutation`,
   `abs_vector_moves_to_even_sector`, `c_minus_le_c_plus`, `c_equals_c_plus`））は
   `structured-latex/notes/minus_sector_not_adopted.ts` にある。
-  これらに対応する Lean ファイル（`RoutesNotAdopted/MinusSector/DefinitionOddEigenvectors.lean`, `NecSuf/NegatedVectorsSubmodule.lean`, `RoutesNotAdopted/MinusSector/DefinitionOddEigenvectorsFromNecSuf.lean`,
+  これらに対応する Lean ファイル（`RoutesNotAdopted/MinusSector/ClaimOddEigenspaceIsComplexSubspace.lean`, `NecSuf/NegatedVectorsSubmodule.lean`, `RoutesNotAdopted/MinusSector/DefinitionOddEigenvectorsFromNecSuf.lean`,
   `RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSign.lean`, `RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSignFromNecSuf.lean`,
   `RoutesNotAdopted/MinusSector/ClaimSectorReplacementOfV1.lean`, `RoutesNotAdopted/MinusSector/ClaimPartitionFunctionSectorDecomposition.lean`,
   `RoutesNotAdopted/MinusSector/ClaimRayleighSupSectorDecomposition.lean`, `NecSuf/PermSector.lean`, `RoutesNotAdopted/MinusSector/` の章 019 の 4 本と導出 `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean`）は形式化の記録として
@@ -410,6 +411,17 @@ cd lean
   本文のラベルに対応する (+) の定義・主張（`H1plus`, `V1plus`, `V1plusHalf`, `epsProjPlus` ほか）は
   その `η` を固定した場合と定義から一致する（`V1plus_eq_V1pm`, `V1plusHalf_eq_V1pmHalf`,
   `epsProjPlus_eq_epsProj`）。
+
+### (−) セクターの本文と具体版
+
+| 本文の内容 | Lean のファイル |
+| --- | --- |
+| 奇固有空間の定義 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionOddEigenvectors.lean` |
+| 境界項を含む生成子と転送行列の定義 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionH1Minus.lean`・`Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionV1Minus.lean` |
+| 生成子と全スピン反転行列の可換性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimEpsilonCommutesWithH1Minus.lean` |
+| 負の射影子の定義・性質・可換性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutes.lean` |
+| 正負の射影子の和 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimEpsilonProjectorsSumToIdentity.lean` |
+| 射影の像で一致する行列の冪 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimMatrixPowerAgreesOnImage.lean` |
 - **どの章のゴールの主張からも使われない 5 主張は本文から参照用ノートへ退避してある（2026-10-31）。**
   `def_eigenspaces_of_epsilon`, `epsilon_action_eigenvalues_are_signs`,
   `H1_H2_via_check_Z_Y`, `V_plus_inverse_is_positive_definite`, `V_plus_inverse_positive_and_trace_positivity` は

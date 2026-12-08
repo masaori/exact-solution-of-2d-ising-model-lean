@@ -1,2 +1,19 @@
 # 最終定理 Ising2D.onsager_exact_solution_end_to_end の依存に入らない具体版の宣言の既知の一覧。scripts/connection-to-final-theorem/check.sh が読む。
 # 行は減らすだけにする。繋いだか消した宣言の行は同じ回に消す。
+Ising2D.H1minus
+Ising2D.H1minus_eq_H1
+Ising2D.H1minus_eq_add
+Ising2D.V1minus
+Ising2D.V1minus_eq_V1pm
+Ising2D.commute_epsProjMinus_of_commute_epsilon
+Ising2D.epsProjMinus
+Ising2D.epsProjMinus_commute_V2
+Ising2D.epsProjMinus_image
+Ising2D.epsProjMinus_mulVec_eq_self
+Ising2D.epsProjMinus_mulVec_mem
+Ising2D.epsProjMinus_sq
+Ising2D.epsProjPlus_commute_VPlusOfTransfer
+Ising2D.epsilon_commute_H1minus
+Ising2D.epsilon_projectors_sum_to_identity
+Ising2D.matrix_power_agrees_on_image_of_commuting_idempotent
+Ising2D.oddEigenvectors

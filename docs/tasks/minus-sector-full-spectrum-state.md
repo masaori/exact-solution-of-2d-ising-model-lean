@@ -23,9 +23,12 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 本文7b1 | 同じ節の段ごとの対応の箇条へ、段 5（`ε` の保存と二つのセクター）・6（Fourier 変換）・9（零モードを符号つきで持つ）・12（`V^{(±)}` の全固有値）を足し、記号の対応の零モードの項を符号つきの `e(0)` で書き直し、周期側の波数の項を足す | 本文3・本文7a | `chapter_organization.ts` | 未着手 |
 | 本文7b2 | 同じ節の段 13（(−) 側）・15〜17、「部と章の並び」と論文のゴールへの三つの章の追加、ゴールの段落に閉形式の導出の筋が SML・Kaufman に沿うことの一文 | 本文6・本文7b1 | `chapter_organization.ts` | 未着手 |
 | 本文8 | README 6 節、使い終えたノートの片付け、`docs/research/` の対応表の書き換え | 本文7b2 | `README.md`、`structured-latex/notes/`、`docs/research/` | 未着手 |
-| Lean1 | 本文1 の具体版（`RoutesNotAdopted/MinusSector/` から移して直す） | 本文1 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/MinusSector/` | 未着手 |
-| Lean2 | 本文2・本文3 の具体版（`RoutesNotAdopted/IntegerMomentum/` から移して直す）。本文2 が入ったら本文2 の分から始めてよい | 本文2（本文3 の分は本文3）・Lean1 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
-| Lean3 | 本文4 の具体版 | 本文4・Lean1 | `MinusSectorSelectionRule/` | 未着手 |
+| 奇固有空間と射影の基礎 | 本文1 の奇固有空間・生成子・射影の定義と性質・射影の和・射影の像で一致する冪の具体版（11ブロック） | 本文1 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/MinusSector/` | 済み |
+| 奇空間での転送行列の制限 | 本文1 の `V_1` が奇固有空間上で `V_1^{(-)}` と一致する具体版（1ブロック） | 奇固有空間と射影の基礎 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/MinusSector/` | 未着手 |
+| 半指数と負セクターの転送行列 | 本文1 の `(V_1^{(-)})^{1/2}`・`V^{(-)}`・可換性・`WP^{(-)}=V^{(-)}P^{(-)}` の具体版（6ブロック） | 奇空間での転送行列の制限 | `MinusSectorDiagonalization/` | 未着手 |
+| 転送行列の冪のトレース分解 | 本文1 の `tr(W^n)` のセクター分解の具体版（1ブロック） | 半指数と負セクターの転送行列 | `MinusSectorDiagonalization/` | 未着手 |
+| Lean2 | 本文2・本文3 の具体版（`RoutesNotAdopted/IntegerMomentum/` から移して直す）。本文2 が入ったら本文2 の分から始めてよい | 本文2（本文3 の分は本文3）・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
+| Lean3 | 本文4 の具体版 | 本文4・転送行列の冪のトレース分解 | `MinusSectorSelectionRule/` | 未着手 |
 | Lean4 | 本文5 の具体版 | 本文5・Lean2・Lean3 | `MinusSectorSelectionRule/` | 未着手 |
 | Lean5 | 本文6 の具体版（`Z` の 4 項の式を含む）、`Ising2D.transfer_matrix_full_spectrum_end_to_end`、`lean/scripts/check-full-spectrum.sh`、繋がりの検査の最終定理への追加 | 本文6・Lean4 | `FullSpectrumOfTransferMatrix/`、`lean/scripts/` | 未着手 |
 | Lean6 | `RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の残りの片付けと、点検の検査の台帳を空に保つこと | Lean5 | `RoutesNotAdopted/` | 未着手 |
@@ -36,12 +39,13 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 道具1 → 本文1 → 本文2 → 本文3 → 本文5 → 本文6 → 本文7b2 → 本文8   （最も長い鎖）
 本文1 → 本文4 → 本文5
 道具1 → 本文7a → 本文7b1（本文3 も待つ）→ 本文7b2
-本文1 → Lean1 → Lean2（本文2・本文3 を追う）─┐
-本文4 + Lean1 → Lean3 ───────────────────────┴─ Lean4（本文5 を待つ）→ Lean5（本文6 を待つ）→ Lean6
+本文1 → 奇固有空間と射影の基礎 → 奇空間での転送行列の制限 → 半指数と負セクターの転送行列 → 転送行列の冪のトレース分解 → Lean2 ─┐
+本文4 + 転送行列の冪のトレース分解 → Lean3 ────────────────────────────────────────────────────────────────────┴─ Lean4 → Lean5 → Lean6
 ```
 
 ## 記録
 
+- 2026-12-08: 本文1 の Lean 具体版を依存に沿って四つの行へ分けた。奇固有空間・`H_1^{(-)}`・`V_1^{(-)}`・`ε` との可換性、`P^{(-)}` の定義と性質・可換性、`P^{(+)}+P^{(-)}=I`、射影の像で一致する冪の計11ブロックを本文の計算順に示した。本文1に由来する一対一の行は19行から8行となり、本文4の3行を含む台帳全体は11行になった。残りは `V_1` の奇空間への制限、半指数と負セクターの転送行列、冪のトレース分解である。
 - 2026-12-05: 代表の指示で段を計画した。材料は `docs/research/`（SML 1964 を正本、Kaufman 1949 を参考）。
 - 2026-12-05: 代表の指示（「基本はSMLの方法との対応が説明できれば良い。論文の冒頭の証明の流れの後にセクションを作成し説明する」
   「依存関係を整理し、並列で最高効率で作業行えるよう段取り工夫して」）で組み直した。Kaufman にだけある `Z` の 4 項の式を外し、

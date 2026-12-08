@@ -10,7 +10,7 @@
 両版の零・和・スカラー倍の段は同じ順に対応する（`zero_mem_oddEigenvectors` ↔ `NecSuf.zero_mem_negatedVectors`、
 `add_mem_oddEigenvectors` ↔ `NecSuf.add_mem_negatedVectors`、`smul_mem_oddEigenvectors` ↔ `NecSuf.smul_mem_negatedVectors`）。
 -/
-import Ising2D.RoutesNotAdopted.MinusSector.DefinitionOddEigenvectors
+import Ising2D.RoutesNotAdopted.MinusSector.ClaimOddEigenspaceIsComplexSubspace
 import Ising2D.NecSuf.NegatedVectorsSubmodule
 
 namespace Ising2D
