@@ -2656,21 +2656,6 @@ X\,\check{n}_\nu
         math(String.raw`\mathrm{tr}(\check{n}_1\cdots\check{n}_{M_{\mathrm{col}}}) = 1`),
         "。",
       ]),
-      paragraph([
-        "**因子として ",
-        math(String.raw`\check{n}_\mu`),
-        " と ",
-        math(String.raw`I - \check{n}_\mu`),
-        " の混在を許しているのが要点である。** これにより ",
-        ref("check_joint_eigenspace_decomposition"),
-        " の ",
-        math(String.raw`\mathrm{tr}\!\left(\check{Q}_\epsilon\right) = 1`),
-        " が、",
-        math(String.raw`\prod_{\mu \notin T}\left(I - \check{n}_\mu\right)`),
-        " を部分集合の和へ展開して二項定理で足し上げる、という手順を経ずに直接得られる（",
-        math(String.raw`k = M_{\mathrm{col}}`),
-        " の場合）。",
-      ]),
     ],
     proof: [
       paragraph([
@@ -3100,6 +3085,7 @@ w
     conversion: {
       status: "added",
       notes: [
+        "2026-12-08: 主張の末尾の注「因子として ň_μ と I − ň_μ の混在を許しているのが要点である。これにより check_joint_eigenspace_decomposition の tr(Q̌_ε) = 1 が…直接得られる」を、主張の正しさに要らない補足として参照用ノート structured-latex/notes/eigenvalue_problem_eigenvalues_of_V_plus_remarks.ts へ言い換えずに移した。主張の式は変えていない。",
         "009 章の trace_of_number_operator_product の半整数運動量版。添字集合が I ではなく {1,…,M} 全部になるので、k は M まで走れて tr(ň_1⋯ň_M) = 2^0 = 1 になる（009 章では臨界点で |I| = M−1 までしか走れなかった）。",
         "009 章と違い、因子として ň_μ と I − ň_μ の混在を許す形で述べてある。どちらの因子でも tr(R_μ P) = tr(P)/2 が成り立つので帰納法は 1 段で済み、check_joint_eigenspace_decomposition の tr(Q̌_ε) = 1 を、∏(I − ň) の部分集合展開と二項定理を経ずに k = M の場合として直接得られる（docs/tasks/2026-07_lean-ch009-013/004_ch017_冗長な手順と暗黙の前提.md の指摘 1 に対応。Lean 側の Ising2D.Abstract.two_pow_smul_tau_projOn が同じ構造である）。",
         "数値検証: sagemath/check/050_claim_even_sector_eigenvalues/check_01（ň のみの積について {1,…,M} の全部分集合、残差 ≤ 7.1e-15）。因子が混在する場合は check_02 の tr(Q̌_ε) = 1（k = M、残差 ≤ 1.1e-15）が該当する。",
@@ -4143,13 +4129,7 @@ E_K \check{Q}_\epsilon
    \quad (\because \text{Step 3 の極限の鎖})
 \end{aligned}`,
       ),
-      paragraph([
-        "を得る。**この左からの形（",
-        math(String.raw`\check{Q}_\epsilon`),
-        " を固有方程式の両辺に左から掛ける使い方）が ",
-        ref("max_eigenvalue_of_V_plus_simple"),
-        " (3) で必要になる。**",
-      ]),
+      paragraph(["を得る。"]),
       paragraph([
         "Step 4（固有値の言い換え）。",
         math(String.raw`y \in \mathrm{im}\,\check{Q}_\epsilon`),
@@ -4221,6 +4201,7 @@ E_K \check{Q}_\epsilon
     conversion: {
       status: "added",
       notes: [
+        "2026-12-08: Step 3' の後の先読みの注「この左からの形（Q̌_ε を固有方程式の両辺に左から掛ける使い方）が max_eigenvalue_of_V_plus_simple (3) で必要になる。」を、証明の正しさに要らない補足として参照用ノート structured-latex/notes/eigenvalue_problem_eigenvalues_of_V_plus_remarks.ts へ言い換えずに移した。式・式変形・根拠の行は変えていない。",
         "2026-12-05: 代表の承認で、主張の「(5) より V̌' は対角化可能で、固有値は重複度を込めて exp(ǧ(ε)) で尽くされる。とくに固有値はすべて正の実数」と「固有値がすべて相異なることは主張しない」の段落、証明の直和の段落と exp(ǧ(ε)) > 0 の段落を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した。本文でこの主張を引く箇所は射影の等式と ǧ の定義だけを使うため。Step 4 の鎖の後に、im Q̌_ε の 0 でない元が固有ベクトルであることを def_eigenvector で結ぶ一文を足した（もとは退避した直和の段落の中で述べていた）。",
         "009 章の eigenvalues_of_Vprime の半整数運動量版。重複度 2^{M-m} が m = M により 1 になる。",
         "V̌' Q̌_ε = Q̌_ε V̌' = e^{ǧ(ε)} Q̌_ε の「左から掛ける形」（Step 3'）を明示してある。max_eigenvalue_of_V_plus_simple (3) がこの形を使うため（Lean 側は Ising2D.CheckFermiSetup.Qproj_mul_Vprime / Ising2D.Qproj_mul_VPlus）。根拠は X̌ と Q̌_ε の可換性で、これは check_joint_eigenspace_decomposition (3) の両側版から従う。",
