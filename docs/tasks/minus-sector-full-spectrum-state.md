@@ -15,13 +15,17 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 道具1 | 英訳の段の状態台帳から移した行。`schema.ts`・`tools/`・`npm run gen` が相対パスで読む部品（`domain-model/`・`renderers/`・`codegen/`）を、版を固定した masaori/structured-latex から読む形に変え、このリポジトリだけで `npm run check` と `npm run build:pdf` を通す（英訳の runbook のゴールラインの 1。`build:pdf` が組めない文字 22 件もここで直す） | なし（Lean の点検の完了を待たない。masaori/structured-latex の切り出しは済んだ） | `structured-latex/schema.ts`、`structured-latex/tools/`、`structured-latex/package.json` | 済み |
 | 本文1 | `𝓕^{(−)}`・`P^{(−)}`・`H_1^{(−)}`・`V_1^{(−)}`・`V^{(−)}`・`WP^{(−)} = V^{(−)}P^{(−)}`・`Z` のセクター分解を、ノート `minus_sector_not_adopted.ts` からいまの記法で移す。検算を付ける | 道具1 | `eigenvalue_problem_minus_sector_diagonalization.ts`（新）、`minus_sector_not_adopted.ts` | 済み |
 | 本文2 | 整数運動量の Fourier 変換（`μ = 1,…,M`、対 `μ ↔ M − μ`、零モード `μ = M`、`M` 偶数の `μ = M/2`）と `A(θ_μ)` の分解・対角化を、ノート `integer_momentum_route_not_adopted.ts` から移す。零モードの値を符号つきの `e(0) = 2(K_2^* − K_1)` で定め、`γ(0) = |e(0)|` を示す | 本文1 | 同上の章、`integer_momentum_route_not_adopted.ts` | 済み |
-| 本文3 | `V^{(−)} = cV'^{(−)}`、`c = (2 sinh 2K_2)^{M/2}`、数演算子と同時固有空間、全空間の `2^M` 個の固有値 | 本文2 | 同上の章、同上のノート | 未着手 |
+| 本文3a | `Ẑ_μ, Ŷ_μ` の反交換関係と、`Ẑ, Ŷ` から `Z_j, Y_j` を復元する式（(+) 側の `anticommutator_of_check_Z_Y`・`recover_Z_Y_from_check_Z_Y` の整数運動量版） | 本文2 | `eigenvalue_problem_minus_sector_diagonalization.ts`、`integer_momentum_route_not_adopted.ts` | 済み |
+| 本文3b | (−) 側のフェルミオン `ψ_μ, ψ_μ^†`（`μ ∈ 𝓜̂`。零モード `μ = M` は `e(0)` の符号に依らない `Ẑ_M, Ŷ_M` の一次結合で、`T_{(V^{(−)})}(ψ_M^†) = e^{e(0)}ψ_M^†`）、係数の共役添字での関係、`ψ` の反交換関係、`V^{(−)}` と `ψ` の交換関係 | 本文3a | 同上 | 済み |
+| 本文3c | `V'^{(−)}`（零モードの項は符号つきの `e(0)`）、`T_{(V'^{(−)})}` の `ψ` への作用、`T_{(V^{(−)})} = T_{(V'^{(−)})}`、`V^{(−)} = cV'^{(−)}` | 本文3b | 同上 | 済み |
+| 本文3d | 数演算子 `n_μ := ψ_μ^†ψ_{μ̄}`、冪等・可換・積のトレース・同時固有空間分解（各空間は 1 次元） | 本文3b | 同上 | 未着手 |
+| 本文3e | `V'^{(−)}` の固有値とトレース、`V^{(−)}` の正定値性、`c = (2 sinh 2K_2)^{M/2}`、全空間の `2^M` 個の `V^{(−)}` の固有値 | 本文3c・本文3d | 同上 | 未着手 |
 | 本文4 | `tr(εV^{(−)}) = (2e^{−K_2}cosh K_1)^M − (2e^{K_2}sinh K_1)^M` を開鎖のスピン和で示す | 本文1 | `eigenvalue_problem_minus_sector_selection_rule.ts`（新） | 済み |
-| 本文5 | 同時固有空間の `ε` の固有値、`𝓕^{(−)}` に入る固有ベクトル（臨界点を含む）、`c_−(M)` の値。ノートの誤った注意を消す | 本文3・本文4 | 本文4 と同じ章、`minus_sector_not_adopted.ts` | 未着手 |
+| 本文5 | 同時固有空間の `ε` の固有値、`𝓕^{(−)}` に入る固有ベクトル（臨界点を含む）、`c_−(M)` の値。ノートの誤った注意を消す | 本文3e・本文4 | 本文4 と同じ章、`minus_sector_not_adopted.ts` | 未着手 |
 | 本文6 | `W` の全固有値の主張と、系として有限の `Z` の 4 項の式（Kaufman）。`c_between_Lambda_half_and_twice_Lambda_half` の注記を直す | 本文5 | `eigenvalue_problem_full_spectrum_of_transfer_matrix.ts`（新）、`thermodynamic_limit_column_limit_and_closed_form.ts` | 未着手 |
 | 本文7a | 冒頭の節「Schultz–Mattis–Lieb と Kaufman の方法との対応」のうち、記号の対応と、runbook の 19 段の表の段 1〜4・7・8・10・11・13（(+) 側）・14・18・19、道具が違う 2 段の理由、入れなかった内容 | 道具1 | `chapter_organization.ts` | 済み |
 | 本文7b1a | 同じ節の段ごとの対応の箇条へ、段 5（`ε` の保存と二つのセクター）・6（Fourier 変換）・9（零モードを符号つきで持つ）を足し、記号の対応の零モードの項を符号つきの `e(0)` で書き直し、周期側の波数の項を足す | 本文2・本文7a | `chapter_organization.ts` | 済み |
-| 本文7b1 | 同じ節の段ごとの対応の箇条へ、段 12（`V^{(±)}` の全固有値）を足す | 本文3・本文7b1a | `chapter_organization.ts` | 未着手 |
+| 本文7b1 | 同じ節の段ごとの対応の箇条へ、段 12（`V^{(±)}` の全固有値）を足す | 本文3e・本文7b1a | `chapter_organization.ts` | 未着手 |
 | 本文7b2 | 同じ節の段 13（(−) 側）・15〜17、「部と章の並び」と論文のゴールへの三つの章の追加、ゴールの段落に閉形式の導出の筋が SML・Kaufman に沿うことの一文 | 本文6・本文7b1 | `chapter_organization.ts` | 未着手 |
 | 本文8 | README 6 節、使い終えたノートの片付け、`docs/research/` の対応表の書き換え | 本文7b2 | `README.md`、`structured-latex/notes/`、`docs/research/` | 未着手 |
 | 奇固有空間と射影の基礎 | 本文1 の奇固有空間・生成子・射影の定義と性質・射影の和・射影の像で一致する冪の具体版（11ブロック） | 本文1 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/MinusSector/` | 済み |
@@ -32,7 +36,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 一般角度の固有値関係 | 本文2 の一般の角度での γ₂ の関係式と非零性の具体版 | 本文2・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/` | 済み |
 | 零モードの符号と固有値 | 本文2 の e(0) の符号つきの値と γ(0)=|e(0)| の具体版 | 本文2・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/` | 済み |
 | 整数運動量の転送作用と対角化 | 本文2 の転送作用・交換子・A(θ_μ) の対角化の残る具体版 | 本文2・整数運動量の Fourier 定義と添字・一般角度の固有値関係 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
-| 負セクターの全固有値 | 本文3 の固有値とトレースの具体版 | 本文3・整数運動量の転送作用と対角化・零モードの符号と固有値 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
+| 負セクターの全固有値 | 本文3a〜本文3e の具体版 | 本文3e・整数運動量の転送作用と対角化・零モードの符号と固有値 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
 | 生成子の σ^z の積による表示 | 本文4 の `iH_1^{(−)} = D_0 − εG`（`H1_minus_in_sigma_z_form`）の具体版（1ブロック） | 本文4・奇固有空間と射影の基礎 | `MinusSectorSelectionRule/` | 済み |
 | Lean3 | 本文4 の残りの具体版（`V1_minus_square_root_property`・`trace_of_epsilon_V_minus`） | 本文4・転送行列の冪のトレース分解 | `MinusSectorSelectionRule/` | 済み |
 | Lean4 | 本文5 の具体版 | 本文5・負セクターの全固有値・Lean3 | `MinusSectorSelectionRule/` | 未着手 |
@@ -42,9 +46,9 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 ## 依存の図
 
 ```
-道具1 → 本文1 → 本文2 → 本文3 → 本文5 → 本文6 → 本文7b2 → 本文8   （最も長い鎖）
+道具1 → 本文1 → 本文2 → 本文3a → 本文3b → 本文3c・本文3d → 本文3e → 本文5 → 本文6 → 本文7b2 → 本文8   （最も長い鎖）
 本文1 → 本文4 → 本文5
-道具1 → 本文7a → 本文7b1a（本文2 も待つ）→ 本文7b1（本文3 も待つ）→ 本文7b2
+道具1 → 本文7a → 本文7b1a（本文2 も待つ）→ 本文7b1（本文3e も待つ）→ 本文7b2
 本文1 → 奇固有空間と射影の基礎 → 奇空間での転送行列の制限 → 半指数と負セクターの転送行列 → 転送行列の冪のトレース分解 → 整数運動量の Fourier 定義と添字 → 整数運動量の転送作用と対角化 → 負セクターの全固有値 ─┐
 本文4 + 転送行列の冪のトレース分解 → Lean3 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴─ Lean4 → Lean5 → Lean6
 ```
@@ -100,3 +104,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
   `gamma_2_theta_integer_momentum_nonzero` の Step 2・3 は全実数上の `sin t = 0 ⟺ t = kπ`・`cos(kπ) = (−1)^k` を前提の宣言なしに使う（(+) の側の `gamma_2_theta_tilde_nonzero` と同じ書き方）。
 - 2026-12-08: 本文2 で、`V1_restriction_to_odd_eigenspace` の Step 1 が `epsilon_commutes_with_H1_minus` の証明の途中（εR = Rε・εS = Sε）を引いていたのを、主張 `epsilon_commutes_with_jordan_wigner_Y_Z_product`・`epsilon_commutes_with_open_chain_Y_Z_bond_sum` に切り出し、`epsilon_commutes_with_H1_minus` の証明もそれを引く形にした。
   Lean1 の具体版 `epsilon_commutes_with_H1_minus` は反交換の主張を直接使うので、一対一の台帳に 4 行（引く側 `epsilon_commutes_with_H1_minus`）が出る。Lean1 で具体版を本文の経路に直して消す。
+- 2026-12-08: 本文3 を、`Ẑ, Ŷ` の反交換と復元（本文3a）、フェルミオン（本文3b）、`V'^{(−)}` と `V^{(−)} = cV'^{(−)}`（本文3c）、数演算子の代数（本文3d）、`V'^{(−)}` の固有値から `V^{(−)}` の全固有値まで（本文3e）に割った。
+- 2026-12-08: 本文3a・本文3b・本文3c を済ませた。同じ章に、`[Ẑ_μ, Ẑ_ν]_+ = [Ŷ_μ, Ŷ_ν]_+ = 2Mδ_{ν,μ̄}I`・`[Ẑ_μ, Ŷ_ν]_+ = 0`（`anticommutator_of_hat_Z_Y`）、`Z_j, Y_j` の復元（`recover_Z_Y_from_hat_Z_Y`。(+) の側の反周期の和の代わりに `exp_sum` を引く）、`γ_2(±θ_M) = i sinh e(0)`、零モードの `A(θ_M)` の符号つきの対角化（`P_0 = [[i, −i], [1, 1]]/(2√M)`、`D_0 = diag(e^{e(0)}, e^{−e(0)})`）、フェルミオン `ψ̂_μ`（`μ ∈ 𝓜̂°` は `P_A(θ_μ)`、零モードは `P_0` で、e(0) の符号にも e(0) = 0 かどうかにも依らない）、係数の共役添字での値、`ψ̂` の反交換関係（自己共役の添字 μ = M・M/2 を場合に分けた）、`T_{(V^{(−)})}(ψ̂^†_μ) = e^{ε̂_μ}ψ̂^†_μ`（`ε̂_μ` は `μ ∈ 𝓜̂°` で `γ(θ_μ)`、零モードで `e(0)`）、`X̂ = Σ_{μ∈𝓜̂} ε̂_μ(ψ̂^†_μψ̂_{μ̄} − ½I)`・`V̂' = exp(X̂)`、`T_{(V̂')}` の作用、`T_{(V^{(−)})} = T_{(V̂')}`、`V^{(−)} = cV̂'`（`c ∈ ℂ^×`。値は本文3e）を、(+) の側と同じ筋で置いた。全てに検算を付けた（未検算 0 件のまま）。零モードの係数を `|e(0)|` にすると `e(0) < 0` で `V^{(−)} = cV̂'` が成り立たないことも検算で確かめた。ノート `integer_momentum_route_not_adopted.ts` から本文へ移した 11 件を外した。
+- 2026-12-08: 本文3a・本文3b のレビューで残した書式の直し（数学の誤りではない。次に同じ章を触る行で直す）: `gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy` (2) の鎖の 2 行目が `negative_i_times_complex_is_negation_of_i_times` を 2 回使う。`periodicity_of_hat_fermi` の `μ ∈ 𝓜̂°` の鎖の 1 行目が `ν := μ̄` の置き換えと角度の鎖を一行で使い、置き方を鎖の後の段落で補う。`def_hat_fermi` が `P̂_μ` の定義と `ψ̂` の定義の二つを持つ（`P̂_μ` を独立の定義ブロックにする）。`periodicity_of_hat_fermi` などの主張にある (+) の側との比較の文はノートへ移す。
+- 2026-12-08: 本文3c のレビューで残した直し（数学の誤りではない。次に同じ章を触る行で直す）: `ε̂_μ` を `commutation_V_minus_hat_psi` と `def_hat_Vprime` の二か所で置いている（独立の定義ブロックにして両方から引く）。`def_hat_Vprime` の `X̂` の分解式の根拠が散文だけ。`action_of_T_hat_Vprime_on_hat_psi` の冒頭の `μ̄̄ = μ` を散文で導く（`def_hat_index_set` に対合を足す）。`V_minus_eq_c_hat_Vprime` に (+) の側と同じ `standing: "mainTheorem"` が無い。`T_V_minus_eq_T_hat_Vprime` の検算の overview に仮置きの記述が残る。両側共通: `V_minus_eq_c_hat_Vprime`（と (+) の側）の Step 2 が `conjugation_is_ring_homomorphism` の主張に無い `(AB)^{-1} = B^{-1}A^{-1}` を引き、Step 1・2・4 に参照の無い行と一行に複数の操作の行がある。

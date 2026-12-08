@@ -1,0 +1,3 @@
+  M = 2: span closure of I, hat Z, hat Y has dimension 16 = 4^2; hat Z alone gives 4
+  M = 3: span closure of I, hat Z, hat Y has dimension 64 = 4^3; hat Z alone gives 8
+RESULT: PASS

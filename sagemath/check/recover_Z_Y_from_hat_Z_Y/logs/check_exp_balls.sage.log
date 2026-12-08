@@ -1,0 +1,2 @@
+checked phases, scalar_exp_product, preparations 1 and 3 and the exp_sum rows for M = 2..8 (203 pairs (j, k)); control broke 48 times
+RESULT: PASS

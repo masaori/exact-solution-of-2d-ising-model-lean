@@ -1,0 +1,2 @@
+checked the diagonal of delta^(M), the delta rows and the conjugate index for M = 2..12 (649 pairs (mu, nu)); control broke 154 times
+RESULT: PASS

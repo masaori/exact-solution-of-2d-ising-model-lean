@@ -1,0 +1,4 @@
+  preparation-1 chain: 3 equalities hold in QQ(pi, mu, l, M)
+  real chain: 4 equalities hold in QQ(x, j, k)
+  complex chain: 5 equalities hold on real pairs over QQ(x, j, k)
+RESULT: PASS
