@@ -3249,7 +3249,7 @@ s(M_{\mathrm{col}})s(1)\exp(KE(s))
     origin: { path: "structured-latex/content/010_transfer_matrix_bridge.ts", ordinal: 12 },
     title: { tex: String.raw`\left(V_1^{(+)}\right)^{1/2} \text{ の平方根性}` },
     labels: ["V1_plus_square_root_property"],
-    lean: ["Ising2D.V1_plus_square_root_property", "Ising2D.c_add_c_eq_I_mul"],
+    lean: ["Ising2D.V1_plus_square_root_property"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),

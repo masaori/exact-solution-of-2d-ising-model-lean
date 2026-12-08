@@ -359,6 +359,7 @@ i\,H_1^{(-)}
     kind: "claim",
     title: { tex: String.raw`\left(V_1^{(-)}\right)^{1/2} \text{ の平方根性}` },
     labels: ["V1_minus_square_root_property"],
+    lean: ["Ising2D.V1_minus_square_root_property"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),

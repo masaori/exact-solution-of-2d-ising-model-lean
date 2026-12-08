@@ -67,7 +67,8 @@ Lean は係数を `(1 / 2 : ℂ) * Complex.I * K1` と書き、`K1 : ℂ` なの
 noncomputable def V1plusHalf (M : ℕ) (K1 : ℂ) : TensorPow M :=
   matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)
 
-/-- **人手 `V1_plus_square_root_property` の準備**: `c := (i·2_ℂ^{-1})κ` について `c + c = iκ` の 10 行。 -/
+/-- **`c := (i·2_ℂ^{-1})κ` について `c + c = iκ` の 10 行**: 人手 `V1_plus_square_root_property` と `V1_minus_square_root_property` の準備（両者で同じ鎖）。
+どのブロックの欄 `lean` にも書かず、両者の主の宣言の証明の中の補題としてたどられる。 -/
 theorem c_add_c_eq_I_mul (κ c : ℂ) (hc : c = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * κ) :
     c + c = Complex.I * κ :=
   calc c + c
