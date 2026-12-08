@@ -2072,6 +2072,7 @@ X^{k+1}P
     kind: "claim",
     title: { tex: String.raw`\theta_{M_{\mathrm{col}}} = 2\pi\text{、}\theta_{M_{\mathrm{col}}/2} = \pi\text{ と零モードの位相}` },
     labels: ["integer_momentum_special_values"],
+    lean: ["Ising2D.integerMomentum_theta_zero_mode", "Ising2D.integerMomentum_theta_pi_mode", "Ising2D.integerMomentum_zero_mode_negative_phase", "Ising2D.integerMomentum_zero_mode_positive_phase"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
@@ -2460,6 +2461,7 @@ X^{k+1}P
     kind: "claim",
     title: { tex: String.raw`\hat{\mathcal{M}} \text{ の共役添字と位相の複素共役}` },
     labels: ["conjugate_index_of_hat_Z_Y"],
+    lean: ["Ising2D.thetaInteger_conjugate", "Ising2D.integer_conjugate_exponent_real", "Ising2D.integer_conjugate_neg_I_neg", "Ising2D.integer_conjugate_phase"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
@@ -2634,6 +2636,7 @@ j_{\mathbb R}\theta_{\bar\mu}
     kind: "claim",
     title: { tex: String.raw`H_1^{(-)}, H_2 \text{ と } \hat{Z}, \hat{Y} \text{ の交換関係}` },
     labels: ["commutator_of_H_minus_and_hat_Z_Y"],
+    lean: ["Ising2D.previousSite", "Ising2D.nextSite_previousSite", "Ising2D.nextSite_injective", "Ising2D.nextSiteEquiv", "Ising2D.commutator_H1minus_Z_site", "Ising2D.commutator_H2_integer_Z_site", "Ising2D.commutator_H2_integer_Y_site", "Ising2D.commutator_H1minus_Y_site", "Ising2D.commutator_H2_integerHatZ", "Ising2D.commutator_H2_integerHatY", "Ising2D.commutator_H1minus_integerHatZ", "Ising2D.commutator_H1minus_integerHatY"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \hat{\mathcal{M}}`),
@@ -6166,6 +6169,7 @@ T_{(V^{(-)})}(\hat{Y}_\mu)
     kind: "claim",
     title: { tex: String.raw`\gamma_1(\theta)^2 + \gamma_2(\theta)\gamma_2(-\theta) = 1` },
     labels: ["det_A_general_theta"],
+    lean: ["Ising2D.det_A_general_theta", "Ising2D.DetAGeneralTheta.complex_I_mul_I_chain", "Ising2D.DetAGeneralTheta.complex_cos_add_I_mul_sin_chain", "Ising2D.DetAGeneralTheta.complex_neg_neg_chain", "Ising2D.DetAGeneralTheta.complex_sub_I_mul_mul_add_I_mul", "Ising2D.DetAGeneralTheta.complex_sub_sq_chain", "Ising2D.DetAGeneralTheta.cos_sq_add_sin_sq_complex_chain", "Ising2D.DetAGeneralTheta.exp_I_mul_exp_neg_I_mul", "Ising2D.DetAGeneralTheta.gamma2_a0_form", "Ising2D.DetAGeneralTheta.gamma2_mul_gamma2_neg_sin_form", "Ising2D.DetAGeneralTheta.gamma2_neg_a0_form"],
     statement: [
       paragraph([ref("def_transfer_matrix_symbols"), " の記号のもと ", math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`), "、", math(String.raw`\theta \in \mathbb{R}`), " について（", math(String.raw`\gamma_2(\theta) = 0_{\mathbb{C}}`), " の場合も含む）、"]),
       displayMath(String.raw`\gamma_1(\theta)^2 + \gamma_2(\theta)\gamma_2(-\theta) = 1`),
@@ -6775,6 +6779,7 @@ c_2s_2^*
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\theta) \neq 0 \text{ のときの } A(\theta) \text{ の固有値と固有ベクトル}` },
     labels: ["eigenvector_of_A_general_theta"],
+    lean: ["Ising2D.eigenvector_of_A_general_theta"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -6984,6 +6989,7 @@ A(\theta)(cv)
     kind: "claim",
     title: { tex: String.raw`A(\theta) \text{ の対角化 } (P_A(\theta),\, D_A(\theta))` },
     labels: ["diagonalization_P_D_general_theta"],
+    lean: ["Ising2D.diagonalization_P_D_general_theta"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -8084,6 +8090,7 @@ g
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\theta_\mu) \neq 0\ (\mu \in \hat{\mathcal{M}}^{\circ})` },
     labels: ["gamma_2_theta_integer_momentum_nonzero"],
+    lean: ["Ising2D.cos_thetaInteger_eq_neg_one_of_sin_eq_zero", "Ising2D.gamma2_thetaInteger_ne_zero", "Ising2D.gamma2_integer_step1_a_mul_b", "Ising2D.gamma2_integer_step1_a_ne_zero", "Ising2D.gamma2_integer_step1_first_equation_iff", "Ising2D.gamma2_integer_step1_zero"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -8105,17 +8112,7 @@ g
       ]),
       displayMath(String.raw`\gamma_2(\theta_\mu) \neq 0_{\mathbb{C}}`),
       paragraph([
-        "が成り立つ。零モード ",
-        math(String.raw`\mu = M_{\mathrm{col}}`),
-        " では ",
-        math(String.raw`\theta_{M_{\mathrm{col}}} = 2\pi`),
-        "（",
-        ref("integer_momentum_special_values"),
-        "）で ",
-        math(String.raw`\sin\theta_{M_{\mathrm{col}}} = 0`),
-        "、",
-        math(String.raw`\cos\theta_{M_{\mathrm{col}}} = 1`),
-        " となり、この主張は成り立たないことがある（零モードは後の主張で別に扱う）。",
+        "が成り立つ。",
       ]),
     ],
     proof: [
@@ -8708,6 +8705,7 @@ s_1c_2
     kind: "claim",
     title: { tex: String.raw`\gamma_1(\theta_{M_{\mathrm{col}}}) = \gamma_1(0) \text{ と } \gamma(\theta_{M_{\mathrm{col}}}) = |e(0)|` },
     labels: ["gamma_at_zero_mode"],
+    lean: ["Ising2D.gamma1R_integer_zero_mode", "Ising2D.gamma_integer_zero_mode"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -8773,6 +8771,7 @@ s_1c_2
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\theta_{M_{\mathrm{col}}}) \neq 0 \iff e(0) \neq 0` },
     labels: ["gamma_2_at_zero_mode_nonzero_iff"],
+    lean: ["Ising2D.gamma2_integer_zero_mode_ne_zero_iff"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -8794,11 +8793,7 @@ s_1c_2
       paragraph([
         "が成り立つ（",
         ref("def_gamma1_gamma2_of_theta"),
-        "）。すなわち零モードの ",
-        math(String.raw`A(\theta_{M_{\mathrm{col}}})`),
-        " の非対角成分が消えるのは ",
-        math(String.raw`K_1 = K_2^*`),
-        " のときに限る。",
+        "）。",
       ]),
     ],
     proof: [
@@ -8923,6 +8918,7 @@ s_1c_2
     kind: "claim",
     title: { tex: String.raw`e(0) = 0 \text{ のとき } A(\theta_{M_{\mathrm{col}}}) = I_2` },
     labels: ["A_theta_zero_mode_identity_when_zero_mode_energy_vanishes"],
+    lean: ["Ising2D.AMat_integer_zero_mode_eq_identity_of_energy_zero"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),

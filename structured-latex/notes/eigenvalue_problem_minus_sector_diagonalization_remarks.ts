@@ -5,6 +5,35 @@ import { defineNotes, paragraph, math, displayMath, ref } from "../schema.ts";
 
 export default defineNotes([
   {
+    id: "note_minus_sector_gamma2_integer_momentum_zero_mode_exception",
+    targets: ["gamma_2_theta_integer_momentum_nonzero"],
+    title: { text: "非零性の主張から除く零モード" },
+    body: [paragraph([
+      "零モード ",
+      math(String.raw`\mu = M_{\mathrm{col}}`),
+      " では ",
+      math(String.raw`\theta_{M_{\mathrm{col}}} = 2\pi`),
+      "（", ref("integer_momentum_special_values"), "）で ",
+      math(String.raw`\sin\theta_{M_{\mathrm{col}}} = 0`),
+      "、", math(String.raw`\cos\theta_{M_{\mathrm{col}}} = 1`),
+      " となり、この主張は成り立たないことがある（零モードは後の主張で別に扱う）。",
+    ])],
+  },
+  {
+    id: "note_minus_sector_gamma_2_zero_mode_off_diagonal_critical_coupling",
+    targets: ["gamma_2_at_zero_mode_nonzero_iff"],
+    title: { tex: String.raw`A(\theta_{M_{\mathrm{col}}}) \text{ の非対角成分}` },
+    body: [
+      paragraph([
+        "すなわち零モードの ",
+        math(String.raw`A(\theta_{M_{\mathrm{col}}})`),
+        " の非対角成分が消えるのは ",
+        math(String.raw`K_1 = K_2^*`),
+        " のときに限る。",
+      ]),
+    ],
+  },
+  {
     id: "note_integer_momentum_phase_periodicity_comparison",
     targets: ["integer_momentum_phase_periodicity"],
     title: { text: "整数運動量の位相と半整数運動量の位相" },

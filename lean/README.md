@@ -433,6 +433,11 @@ cd lean
 | 整数運動量の Fourier 定義・周期性・添字集合 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionIntegerMomentumFourier.lean`・`ClaimIntegerMomentumPhasePeriodicity.lean`・`DefinitionIntegerMomentumIndexSet.lean` |
 | 零モードの符号つき値と固有値 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeEnergy.lean` |
 | 一般の角度での固有値関係 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimRelationGamma2GeneralTheta.lean` |
+| 一般の角度での行列式・固有ベクトル・対角化 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimDetAGeneralThetaPreparations.lean`・`ClaimDetAGeneralTheta.lean`・`ClaimEigenvectorAGeneralTheta.lean`・`ClaimDiagonalizationPDGeneralTheta.lean` |
+| 整数運動量の特殊値と位相 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimIntegerMomentumSpecialValues.lean` |
+| 整数運動量の共役添字と交換子 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimConjugateIndexOfHatZY.lean`・`ClaimCommutatorOfHMinusAndHatZY.lean` |
+| 零モードの非零性と行列 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeConsequences.lean` |
+| 整数運動量での固有値係数の非零性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGamma2IntegerMomentumNonzero.lean` |
 - **どの章のゴールの主張からも使われない 5 主張は本文から参照用ノートへ退避してある（2026-10-31）。**
   `def_eigenspaces_of_epsilon`, `epsilon_action_eigenvalues_are_signs`,
   `H1_H2_via_check_Z_Y`, `V_plus_inverse_is_positive_definite`, `V_plus_inverse_positive_and_trace_positivity` は

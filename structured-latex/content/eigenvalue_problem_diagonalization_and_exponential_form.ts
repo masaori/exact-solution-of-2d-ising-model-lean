@@ -2685,7 +2685,7 @@ s_1s_2^* &> 0\cdot s_2^*
     origin: { path: "structured-latex/content/012_free_energy.ts", ordinal: 3 },
     title: { tex: String.raw`\gamma(\theta)\ (\theta \in \mathbb{R}) \text{ の定義}` },
     labels: ["def_gamma_theta"],
-    lean: ["Ising2D.gammaFn", "Ising2D.gammaTilde"],
+    lean: ["Ising2D.gammaFn", "Ising2D.gammaTilde", "Ising2D.cosh_gammaFn"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),

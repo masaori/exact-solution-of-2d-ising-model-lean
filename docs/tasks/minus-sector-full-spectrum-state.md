@@ -35,7 +35,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 整数運動量の Fourier 定義と添字 | 本文2 の整数運動量・Fourier 行列の定義、位相の周期性、添字集合の具体版 | 本文2・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/` | 済み |
 | 一般角度の固有値関係 | 本文2 の一般の角度での γ₂ の関係式と非零性の具体版 | 本文2・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/` | 済み |
 | 零モードの符号と固有値 | 本文2 の e(0) の符号つきの値と γ(0)=|e(0)| の具体版 | 本文2・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/` | 済み |
-| 整数運動量の転送作用と対角化 | 本文2 の転送作用・交換子・A(θ_μ) の対角化の残る具体版 | 本文2・整数運動量の Fourier 定義と添字・一般角度の固有値関係 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
+| 整数運動量の転送作用と対角化 | 本文2 の転送作用・交換子・A(θ_μ) の対角化の残る具体版 | 本文2・整数運動量の Fourier 定義と添字・一般角度の固有値関係 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 進行中 |
 | 負セクターの全固有値 | 本文3a〜本文3e の具体版 | 本文3e・整数運動量の転送作用と対角化・零モードの符号と固有値 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
 | 生成子の σ^z の積による表示 | 本文4 の `iH_1^{(−)} = D_0 − εG`（`H1_minus_in_sigma_z_form`）の具体版（1ブロック） | 本文4・奇固有空間と射影の基礎 | `MinusSectorSelectionRule/` | 済み |
 | Lean3 | 本文4 の残りの具体版（`V1_minus_square_root_property`・`trace_of_epsilon_V_minus`） | 本文4・転送行列の冪のトレース分解 | `MinusSectorSelectionRule/` | 済み |
@@ -56,6 +56,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 ## 記録
 
 - 2026-12-08: Lean3 を済ませた。`((V_1^{(−)})^{1/2})^2 = V_1^{(−)}` と `tr(εV^{(−)})` の具体版を `MinusSectorSelectionRule/` に置いた。本文の (−) の証明が (+) の側と同じ鎖を書く準備・Step（`c + c = iκ`、(P2) の一つ目の鎖、(P4)、成分とトレースの鎖）は (+) の側の補題を使い、(+) のブロックの欄 `lean` からそれらを外して両側の証明の中の補題にした（(+) の主の宣言から依存でたどれるものだけ）。主張の型の中の `by omega` は、Lean が作る補助の証明を (+) の主張の名前で共有して一対一の検査が (+) の主張の使用と数えるので、名前つきの補題 `ne_zero_of_two_le_col` に替えた。本文の証明の (P2)・(P3) に残っていた記号 `Y` を `Ξ` に直した。一対一の台帳は 2 行減った。
+- 2026-12-08: 本文2 の整数運動量の特殊値・共役添字・交換関係、一般角度の行列式・固有ベクトル・対角化、零モードの同値・単位行列、整数運動量の γ₂ 非零性の計10ブロックに具体版を置いた。一対一の台帳は10行減った。証明の根拠ではない零モードの補足二文は同章の参照用ノートへ移した。
 - 2026-12-08: 本文7b1 を二つに割り、本文3 を待たない本文7b1a を済ませた。節「Schultz–Mattis–Lieb と Kaufman の方法との対応」の段ごとの対応に、`ε` の保存と二つのセクター（SML (3.11)〜(3.13)、Kaufman の `U`・`P_±`・`V^±`）、Fourier 変換（SML (3.16)(3.17)、Kaufman の `z^n = ∓1`）、零モードを符号つきで持つ段（SML (3.36) の `ε_0`、Kaufman の `γ_0`）の箇条を、(+) と (−) の両側の主張への参照で足した。記号の対応の零モードの項を `e(0) = 2(K_2^* − K_1)`（`def_zero_mode_energy`）で書き直し（Kaufman の `γ_0` は `−e(0) = κ`）、周期側の波数（整数運動量 `θ_μ`）の項を足し、射影の項に `P^{(−)}` の定義を足した。残りの本文7b1 は段 12 だけである。
 - 2026-12-08: 本文2 の整数運動量の Fourier 定義・位相・添字、一般角度の γ₂ の関係式、零モードの符号つきの値の計10ブロックに具体版を置いた。一対一の台帳は10行減った。
 - 2026-12-08: 本文2・本文3 の具体版の行を、Fourier 定義と添字、一般角度の固有値関係、零モード、転送作用と対角化、全固有値の五つに分けた。本文2 のうち依存しない三つを並行に進めるためである。
