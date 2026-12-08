@@ -61,6 +61,7 @@ import notes_critical_point_physical_specific_heat_not_adopted from './notes/cri
 import notes_eigenvalue_problem_diagonalization_and_exponential_form_remarks from './notes/eigenvalue_problem_diagonalization_and_exponential_form_remarks.ts'
 import notes_eigenvalue_problem_eigenvalues_of_V_plus_remarks from './notes/eigenvalue_problem_eigenvalues_of_V_plus_remarks.ts'
 import notes_eigenvalue_problem_eigenvector_of_max_eigenvalue_remarks from './notes/eigenvalue_problem_eigenvector_of_max_eigenvalue_remarks.ts'
+import notes_eigenvalue_problem_minus_sector_diagonalization_remarks from './notes/eigenvalue_problem_minus_sector_diagonalization_remarks.ts'
 import notes_eigenvalue_problem_reduction_to_A_theta_remarks from './notes/eigenvalue_problem_reduction_to_A_theta_remarks.ts'
 import notes_integer_momentum_route_not_adopted from './notes/integer_momentum_route_not_adopted.ts'
 import notes_minus_sector_not_adopted from './notes/minus_sector_not_adopted.ts'
@@ -120,6 +121,7 @@ export type AllNotes = [
   ...typeof notes_eigenvalue_problem_diagonalization_and_exponential_form_remarks,
   ...typeof notes_eigenvalue_problem_eigenvalues_of_V_plus_remarks,
   ...typeof notes_eigenvalue_problem_eigenvector_of_max_eigenvalue_remarks,
+  ...typeof notes_eigenvalue_problem_minus_sector_diagonalization_remarks,
   ...typeof notes_eigenvalue_problem_reduction_to_A_theta_remarks,
   ...typeof notes_integer_momentum_route_not_adopted,
   ...typeof notes_minus_sector_not_adopted,

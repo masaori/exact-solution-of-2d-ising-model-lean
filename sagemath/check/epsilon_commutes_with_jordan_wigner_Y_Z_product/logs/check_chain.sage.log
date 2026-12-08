@@ -1,0 +1,7 @@
+  M_col=1: 全ての a, b で εY_a = -(Y_aε)、εZ_b = -(Z_bε)、ε(Y_aZ_b) = (Y_aZ_b)ε
+  M_col=2: 全ての a, b で εY_a = -(Y_aε)、εZ_b = -(Z_bε)、ε(Y_aZ_b) = (Y_aZ_b)ε
+  M_col=3: 全ての a, b で εY_a = -(Y_aε)、εZ_b = -(Z_bε)、ε(Y_aZ_b) = (Y_aZ_b)ε
+  M_col=4: 全ての a, b で εY_a = -(Y_aε)、εZ_b = -(Z_bε)、ε(Y_aZ_b) = (Y_aZ_b)ε
+  M_col=5: 全ての a, b で εY_a = -(Y_aε)、εZ_b = -(Z_bε)、ε(Y_aZ_b) = (Y_aZ_b)ε
+  55 組の (M_col, a, b) で成り立つ。対照: Y_aσ_b^x は ε と可換でない（ε(Y_aσ_b^x) = -(Y_aσ_b^x)ε）
+RESULT: PASS

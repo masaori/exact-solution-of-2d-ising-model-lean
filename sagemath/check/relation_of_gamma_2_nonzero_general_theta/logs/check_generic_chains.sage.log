@@ -1,0 +1,29 @@
+== relation_of_gamma_2_nonzero_general_theta: 一般の点での鎖
+PASS 準備: (1) の両辺に -1 倍: -γ_2(-θ) = -(-conj(γ_2(θ)))
+PASS 準備: -(-z) = z（z → conj(γ_2(θ))）
+PASS 準備 対照: (1) を使わなければ conj(γ_2(θ)) = -γ_2(-θ) は従わない
+PASS 背理の鎖 第 1 行 = 第 2 行
+PASS 背理の鎖 第 2 行 = 第 3 行
+PASS 背理の鎖 第 3 行 = 第 4 行
+PASS 背理の鎖 第 4 行 = 第 5 行
+PASS 背理の鎖 第 5 行 = 第 6 行（法: 準備の conj(γ_2(θ)) = -γ_2(-θ)）
+PASS   対照: 同じ行は準備の関係なしでは一致しない
+PASS 背理の鎖 第 6 行 = 第 7 行（法: 仮定 γ_2(-θ) = 0_C）
+PASS 背理の鎖 第 7 行 = 第 8 行: conj(-0_C) = conj((-1_C)0_C)（multiply_by_minus_one）
+PASS 背理の鎖 第 8 行 = 第 9 行: conj((-1_C)0_C) = conj(0_C)（complex_times_zero_is_zero）
+PASS 背理の鎖 第 9 行 = 第 10 行: conj(0_C) = 0_C（complex_conjugate_of_real_inclusion を r = 0 で）
+PASS 背理の結論: 準備の関係と γ_2(-θ) = 0_C から γ_2(θ) = 0_C が従う
+PASS (4) の準備 第 1 行 = 第 2 行: -z = (-1_C) z
+PASS (4) の準備 第 3 行 = 第 4 行: (-1_C)(-r)_C = ((-1)(-r))_C（real_inclusion_preserves_product）
+PASS (4) の準備 第 4〜6 行: ((-1)(-r))_C = (1·r)_C = r_C
+PASS (5) の鎖 (|γ|·0, |γ|·1) から (0,1)(|γ|,0) までの第 1 段
+PASS (5) の鎖 (|γ|·0, |γ|·1) から (0,1)(|γ|,0) までの第 2 段
+PASS (5) の鎖 (|γ|·0, |γ|·1) から (0,1)(|γ|,0) までの第 3 段
+PASS (5) の鎖 (|γ|·0, |γ|·1) から (0,1)(|γ|,0) までの第 4 段
+PASS (5) の鎖 (|γ|·0, |γ|·1) から (0,1)(|γ|,0) までの第 5 段
+PASS (5) の鎖 (|γ|·0, |γ|·1) から (0,1)(|γ|,0) までの第 6 段
+PASS (5) 否定の対照: (1,0)(|γ|,0) は (0,|γ|) にならない
+PASS (5) の鎖 最後の行: i(|γ|, 0) = i|γ|_C（inclusion_rr_to_cc）
+PASS (4) の主の鎖 末尾: (|γ|·1, |γ|·0) = (|γ|, |γ|·0) = (|γ|, 0) = |γ|_C
+-- relation_of_gamma_2_nonzero_general_theta: 一般の点での鎖: 26/26 PASS
+RESULT: PASS

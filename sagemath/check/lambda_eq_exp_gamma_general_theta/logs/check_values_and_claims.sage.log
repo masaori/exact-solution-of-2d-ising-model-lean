@@ -1,0 +1,27 @@
+== lambda_eq_exp_gamma_general_theta: 具体の値と主張
+PASS 仮定 γ_2(θ) ≠ 0 を満たさず外した 4 組は、臨界点（X = Y）で θ ∈ 2πℤ の組とちょうど一致する
+PASS 準備 (a): g は実数で g > 1（g ≥ 1。gamma1_gt_1_general_theta の当てはめ）（48 組のうち不一致 0）
+PASS 準備: g^2 - 1 = N（F の中。√(g^2 - 1) = √N = r と置ける）（48 組のうち不一致 0）
+PASS 準備 (a): cosh t = g（arccosh_properties (2) の当てはめ）（48 組のうち不一致 0）
+PASS 準備 (b): t > 0（gamma_positive_general_theta の当てはめ。ボールの下端）（48 組のうち不一致 0）
+PASS 準備 (c) の鎖 第 1 行: 仮定 γ_2(θ) ≠ 0（48 組のうち不一致 0）
+PASS 準備 (c) の鎖: r ≥ 0、r ≠ 0、r > 0（48 組のうち不一致 0）
+PASS 準備 (d): g^2 = 1 + r^2（det_A_general_theta の当てはめ）（48 組のうち不一致 0）
+PASS 準備 (e): -γ_2(θ)γ_2(-θ) = r^2（根号の非負の根は r）（48 組のうち不一致 0）
+PASS Step 1 の平方の鎖の全行（48 組のうち不一致 0）
+PASS Step 1: cosh t > sinh t かつ sinh t > 0（cosh_sinh_basic_properties (3)）（48 組のうち不一致 0）
+PASS Step 1: sinh t = r（48 組のうち不一致 0）
+PASS Step 2: λ_+ の鎖の全行（exp(t) = exp(+t) = w）（48 組のうち不一致 0）
+PASS Step 2: λ_- の鎖の全行（exp(-t) = 1/w）（48 組のうち不一致 0）
+PASS 独立な照合: t = arccosh(g) のボールの下端 > 0（48 組のうち不一致 0）
+PASS 独立な照合: sinh(arccosh g) は +r と重なり -r とは重ならない（Step 1 の符号）（48 組のうち不一致 0）
+PASS 独立な照合: exp(±arccosh g) は g ± r と重なる（Step 2）（48 組のうち不一致 0）
+PASS 独立な照合の対照: exp(+arccosh g) は g - r と重ならない（λ_+ と λ_- を取り違えると崩れる）（48 組のうち不一致 0）
+PASS 組の数 48（外した組 4）
+PASS 対照: a = -r は a^2 = r^2 を満たすが負で r と異なる（正の条件が要る）
+PASS 対照: (Y, Z) = (2, 3)、θ = 2π·0 では γ_2(θ) = 0、g = 1、t = 0（仮定が外れると準備 (b)(c) が成り立たない）
+PASS 対照: (Y, Z) = (2, 3)、θ = 2π·1 では γ_2(θ) = 0、g = 1、t = 0（仮定が外れると準備 (b)(c) が成り立たない）
+PASS 対照: (Y, Z) = (3, 2)、θ = 2π·0 では γ_2(θ) = 0、g = 1、t = 0（仮定が外れると準備 (b)(c) が成り立たない）
+PASS 対照: (Y, Z) = (3, 2)、θ = 2π·1 では γ_2(θ) = 0、g = 1、t = 0（仮定が外れると準備 (b)(c) が成り立たない）
+-- lambda_eq_exp_gamma_general_theta: 具体の値と主張: 24/24 PASS
+RESULT: PASS

@@ -1,0 +1,6 @@
+== relation_of_gamma_2_general_theta: 具体の値と主張
+PASS 具体の組の数: 結合定数 4 組 × 角度 10 個 = 40 組
+PASS γ_2(θ) = 0_C の組（臨界点 (2,3)・(3,2) の θ = 0）を 2 組含む
+PASS 全ての組で全ての行が一致
+-- relation_of_gamma_2_general_theta: 具体の値と主張: 3/3 PASS
+RESULT: PASS

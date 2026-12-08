@@ -1,0 +1,18 @@
+== gamma_2_at_zero_mode_nonzero_iff: 一般の点の鎖
+PASS (⇐) 第 1 行 = 第 2 行（det_A_general_theta を右辺から左辺へ の関係のイデアルで一致し、関係なしでは異なる）
+PASS (⇐) 第 2 行 = 第 3 行（gamma_at_zero_mode の関係のイデアルで一致し、関係なしでは異なる）
+PASS (⇐) 第 3 行 = 第 4 行（仮定 e(0) = 0 の関係のイデアルで一致し、関係なしでは異なる）
+PASS (⇐) 第 4 行 = 第 5 行（sinh_zero と 0^2 = 0 の関係のイデアルで一致し、関係なしでは異なる）
+PASS (⇐) 第 5 行 = 第 6 行（cosh_sinh_basic_properties (2)（x → 0） の関係のイデアルで一致し、関係なしでは異なる）
+PASS cosh^2 u - sinh^2 u = 1（exp u = E の QQ(E)。cosh_sinh_basic_properties (2) の中身）
+PASS cosh 0 = 1、sinh 0 = 0（exp 0 = 1。sinh_zero）
+PASS 1 + r^2 = 1 から r^2 = 0、r^2 = 0 の解は r = 0 だけ（根基 (r)）
+PASS (⇒) g^2 = 1 + 0^2 = 1、g^2 - 1^2 = (g - 1)(g + 1)（cosh_sinh_basic_properties (4) の中身）
+PASS (⇒) g^2 = 1 の正の根は g = 1 だけ
+PASS (⇒) arccosh(1) = log(1 + √(1 - 1)) = log 1（def_arccosh の w = 1。arccosh_properties (4)）
+PASS (⇒) e(0) < 0 の場合: -e(0) = 0 なら e(0) = -0 = 0 で e(0) < 0 に反する
+PASS 零モードの c_1 - s_1 c_2 = -(Y(Z-1) - (Z+1))(Y(Z-1) + (Z+1))/(4YZ)（QQ(Y, Z)）
+PASS Y(Z-1) - (Z+1) = (Z - 1)(Y - X)。Y, Z > 1 で第 2 因子 Y(Z-1) + (Z+1) > 0 なので、c_1 - s_1 c_2 = 0 ⟺ Y = X ⟺ e(0) = 0
+PASS s_2^* = 2Z/(Z^2 - 1) は Z > 1 で 0 でない。よって γ_2(θ_M) = i s_2^*(c_1 - s_1c_2) = 0 ⟺ e(0) = 0
+-- gamma_2_at_zero_mode_nonzero_iff: 一般の点の鎖: 15/15 PASS
+RESULT: PASS

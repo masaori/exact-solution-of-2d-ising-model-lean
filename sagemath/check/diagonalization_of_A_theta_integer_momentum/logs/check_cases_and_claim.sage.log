@@ -1,0 +1,21 @@
+== diagonalization_of_A_theta_integer_momentum
+PASS (a) γ_2 = 0 の鎖 第 1 行 = 第 2 行（Q_μ = Q_μ^{-1} = I_2、γ(θ_μ) = 0 の関係で一致し、関係なしでは異なる）
+PASS (a) γ_2 = 0 の鎖 第 2 行 = 第 3 行（real_negation_of_zero_is_zero の関係で一致し、関係なしでは異なる）
+PASS (a) γ_2 = 0 の鎖 第 3 行 = 第 4 行（scalar_exp_zero の関係で一致し、関係なしでは異なる）
+PASS (a) γ_2 = 0 の鎖 第 4 行 = 第 5 行（単位行列の定義。関係なしで一致）
+PASS (a) γ_2 = 0 の鎖 第 5 行 = 第 6 行（右単位元を 2 回。関係なしで一致）
+PASS (a) γ_2 = 0 の鎖 第 6 行 = 第 7 行（A_theta_zero_mode_identity_when_zero_mode_energy_vanishes。関係なしで一致）
+PASS (a) Q_μ = I_2 は I_2 I_2 = I_2 により自分自身を逆元とする可逆元
+PASS 最後の文: γ_2(θ_μ) = 0 ⟺ μ = M_col かつ e(0) = 0（不一致 0）
+PASS γ_2 ≠ 0: det P_A(θ_μ) = -|γ_2|/(2M_col γ_2(-θ_μ)) ≠ 0（Q_μ は可逆）（不一致 0）
+PASS γ_2 ≠ 0: P_A(θ_μ) P_A(θ_μ)^{-1} = I_2（不一致 0）
+PASS γ_2 ≠ 0: 鎖の第 1 行 A(θ_μ) = P_A D_A P_A^{-1}（D_A = diag(λ_+, λ_-)、λ_± = γ_1 ± |γ_2|）（不一致 0）
+PASS γ_2 ≠ 0: 鎖の第 3 行 λ_+ = exp γ(θ_μ) = w、λ_- = exp(-γ(θ_μ)) = 1/w（AA）（不一致 0）
+PASS γ_2 ≠ 0: 主張の等式 A = Q_μ diag(exp γ, exp(-γ)) Q_μ^{-1}（不一致 0）
+PASS 対照: D_A の対角成分を入れ替えると A と一致しない（不一致 0）
+PASS 対照: γ_2(θ_μ) = 0 では γ_2(-θ_μ) = 0 で P_A(θ_μ) の分母 2√M_col γ_2(-θ_μ) が 0（作れない）（不一致 0）
+PASS γ_2 = 0: γ(θ_μ) = 0（exp γ = w = 1。A_theta_zero_mode_identity_when_zero_mode_energy_vanishes）（不一致 0）
+PASS γ_2 = 0: Q_μ = I_2 は自分自身の逆元で、Q_μ diag(exp 0, exp(-0)) Q_μ^{-1} = I_2 = A(θ_μ)（不一致 0）
+PASS 組の数 120（γ_2 = 0 の場合の組は 10 個）
+-- diagonalization_of_A_theta_integer_momentum: 18/18 PASS
+RESULT: PASS

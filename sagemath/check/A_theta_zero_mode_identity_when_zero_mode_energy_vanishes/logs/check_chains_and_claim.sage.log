@@ -1,0 +1,24 @@
+== A_theta_zero_mode_identity_when_zero_mode_energy_vanishes
+PASS (a) γ_2(-θ) の鎖 第 1 行 = 第 2 行（relation_of_gamma_2_general_theta (1) の関係で一致し、関係なしでは異なる）
+PASS (a) γ_2(-θ) の鎖 第 2 行 = 第 3 行（γ_2(θ) = 0 の関係で一致し、関係なしでは異なる）
+PASS (a) γ_2(-θ) の鎖 第 3 行 = 第 4 行（complex_conjugate_of_real_inclusion (r = 0) の関係で一致し、関係なしでは異なる）
+PASS (a) γ_2(-θ) の鎖 第 4 行 = 第 5 行（multiply_by_minus_one と complex_times_zero_is_zero。関係なしで一致）
+PASS (a) γ_1(θ) の鎖 第 1 行 = 第 2 行（def_gamma_theta の関係で一致し、関係なしでは異なる）
+PASS (a) γ_1(θ) の鎖 第 2 行 = 第 3 行（γ(θ) = 0 の関係で一致し、関係なしでは異なる）
+PASS (a) γ_1(θ) の鎖 第 3 行 = 第 4 行（cosh 0 = 1 の関係で一致し、関係なしでは異なる）
+PASS cosh 0 = (1 + 1)/2 = 1、sinh 0 = 0、(cosh 0)^2 = 1 + (sinh 0)^2
+PASS (a) A(θ) の鎖: γ_1 = 1、γ_2(θ) = 0、γ_2(-θ) = 0 を法として [[γ_1, γ_2], [-γ_2(-θ), γ_1]] = I_2（法なしでは異なる）
+PASS (a) A(θ) の鎖 第 3 行: -0_C = 0_C、(1)_C = 1_C
+PASS e(0) = 0 の結合定数 4 組（[(2, 3), (3, 2), (3/2, 5), (8, 9/7)]）
+PASS (Y,Z)=(2,3) M_col = 2..12: 準備（γ_2(θ_M) = 0、exp γ(θ_M) = 1）、二つの鎖、A(θ_M) の表示の三行がすべて一致し A(θ_M) = I_2
+PASS (Y,Z)=(2,3) _shared/defs.sage の記号式 A_theta(2π) も QQbar で I_2
+PASS (Y,Z)=(3,2) M_col = 2..12: 準備（γ_2(θ_M) = 0、exp γ(θ_M) = 1）、二つの鎖、A(θ_M) の表示の三行がすべて一致し A(θ_M) = I_2
+PASS (Y,Z)=(3,2) _shared/defs.sage の記号式 A_theta(2π) も QQbar で I_2
+PASS (Y,Z)=(3/2,5) M_col = 2..12: 準備（γ_2(θ_M) = 0、exp γ(θ_M) = 1）、二つの鎖、A(θ_M) の表示の三行がすべて一致し A(θ_M) = I_2
+PASS (Y,Z)=(3/2,5) _shared/defs.sage の記号式 A_theta(2π) も QQbar で I_2
+PASS (Y,Z)=(8,9/7) M_col = 2..12: 準備（γ_2(θ_M) = 0、exp γ(θ_M) = 1）、二つの鎖、A(θ_M) の表示の三行がすべて一致し A(θ_M) = I_2
+PASS (Y,Z)=(8,9/7) _shared/defs.sage の記号式 A_theta(2π) も QQbar で I_2
+PASS 対照: e(0) ≠ 0 の (Y,Z)=(4,3) では A(θ_M) ≠ I_2（(1,2) 成分 γ_2(θ_M) ≠ 0）
+PASS 対照: e(0) ≠ 0 の (Y,Z)=(3/2,3) では A(θ_M) ≠ I_2（(1,2) 成分 γ_2(θ_M) ≠ 0）
+-- A_theta_zero_mode_identity_when_zero_mode_energy_vanishes: 21/21 PASS
+RESULT: PASS

@@ -1,0 +1,811 @@
+PASS: M=2: 位相 exp(s·i(θ_μ)_C) の円分体の値が E(sμ/M) に等しく、本文の exp のボールに含まれる（全 μ、s = ±1, -1..-M）。対照: 半整数運動量の位相とは異なる
+PASS: M=2 x=2 y=2: S・V_2 は R^× の元（左右の逆元。linearity_of_T の仮定 g ∈ R^×）
+PASS: M=2 x=2 y=2 mu=1: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=2 x=2 y=2 mu=1: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=2 x=2 y=2 mu=1: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=2 x=2 y=2 mu=1: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=2 x=2 y=2 mu=2: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=2 x=2 y=2 mu=2: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=2 x=2 y=2 mu=2: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=2 x=2 y=2 mu=2: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=2 x=2 y=2 mu=1: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=2 x=2 y=2 mu=1: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=2 x=2 y=2 mu=1 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=2 x=2 y=2 mu=1 (z): 1 行目 = 2 行目
+PASS: M=2 x=2 y=2 mu=1 (z): 2 行目 = 3 行目
+PASS: M=2 x=2 y=2 mu=1 (z): 3 行目 = 4 行目
+PASS: M=2 x=2 y=2 mu=1 (z): 4 行目 = 5 行目
+PASS: M=2 x=2 y=2 mu=1 (z): 5 行目 = 6 行目
+PASS: M=2 x=2 y=2 mu=1 (z): 6 行目 = 7 行目
+PASS: M=2 x=2 y=2 mu=1 (z): 7 行目 = 8 行目
+PASS: M=2 x=2 y=2 mu=1 (z): 8 行目 = 9 行目
+PASS: M=2 x=2 y=2 mu=1 (z): 9 行目 = 10 行目
+PASS: M=2 x=2 y=2 mu=1 (z): 10 行目 = 11 行目
+PASS: M=2 x=2 y=2 mu=1 (z): 11 行目 = 12 行目
+PASS: M=2 x=2 y=2 mu=1 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=2 x=2 y=2 mu=1 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=2 x=2 y=2 mu=1 (y): 1 行目 = 2 行目
+PASS: M=2 x=2 y=2 mu=1 (y): 2 行目 = 3 行目
+PASS: M=2 x=2 y=2 mu=1 (y): 3 行目 = 4 行目
+PASS: M=2 x=2 y=2 mu=1 (y): 4 行目 = 5 行目
+PASS: M=2 x=2 y=2 mu=1 (y): 5 行目 = 6 行目
+PASS: M=2 x=2 y=2 mu=1 (y): 6 行目 = 7 行目
+PASS: M=2 x=2 y=2 mu=1 (y): 7 行目 = 8 行目
+PASS: M=2 x=2 y=2 mu=1 (y): 8 行目 = 9 行目
+PASS: M=2 x=2 y=2 mu=1 (y): 9 行目 = 10 行目
+PASS: M=2 x=2 y=2 mu=1 (y): 10 行目 = 11 行目
+PASS: M=2 x=2 y=2 mu=1 (y): 11 行目 = 12 行目
+PASS: M=2 x=2 y=2 mu=1 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=2 x=2 y=2 mu=1: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=2 x=2 y=2 mu=1: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=2 x=2 y=2 mu=1: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=2 x=2 y=2 mu=1: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=2 x=2 y=2 mu=1: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=2 x=2 y=2 mu=1: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=2 x=2 y=2 mu=1: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=2 x=2 y=2 mu=1: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=2 x=2 y=2 mu=1: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=2 x=2 y=2 mu=1: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=2 x=2 y=2 mu=1: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=2 x=2 y=2 mu=1: 対照 G の転置では一致しない
+PASS: M=2 x=2 y=2 mu=2: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=2 x=2 y=2 mu=2: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=2 x=2 y=2 mu=2 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=2 x=2 y=2 mu=2 (z): 1 行目 = 2 行目
+PASS: M=2 x=2 y=2 mu=2 (z): 2 行目 = 3 行目
+PASS: M=2 x=2 y=2 mu=2 (z): 3 行目 = 4 行目
+PASS: M=2 x=2 y=2 mu=2 (z): 4 行目 = 5 行目
+PASS: M=2 x=2 y=2 mu=2 (z): 5 行目 = 6 行目
+PASS: M=2 x=2 y=2 mu=2 (z): 6 行目 = 7 行目
+PASS: M=2 x=2 y=2 mu=2 (z): 7 行目 = 8 行目
+PASS: M=2 x=2 y=2 mu=2 (z): 8 行目 = 9 行目
+PASS: M=2 x=2 y=2 mu=2 (z): 9 行目 = 10 行目
+PASS: M=2 x=2 y=2 mu=2 (z): 10 行目 = 11 行目
+PASS: M=2 x=2 y=2 mu=2 (z): 11 行目 = 12 行目
+PASS: M=2 x=2 y=2 mu=2 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=2 x=2 y=2 mu=2 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=2 x=2 y=2 mu=2 (y): 1 行目 = 2 行目
+PASS: M=2 x=2 y=2 mu=2 (y): 2 行目 = 3 行目
+PASS: M=2 x=2 y=2 mu=2 (y): 3 行目 = 4 行目
+PASS: M=2 x=2 y=2 mu=2 (y): 4 行目 = 5 行目
+PASS: M=2 x=2 y=2 mu=2 (y): 5 行目 = 6 行目
+PASS: M=2 x=2 y=2 mu=2 (y): 6 行目 = 7 行目
+PASS: M=2 x=2 y=2 mu=2 (y): 7 行目 = 8 行目
+PASS: M=2 x=2 y=2 mu=2 (y): 8 行目 = 9 行目
+PASS: M=2 x=2 y=2 mu=2 (y): 9 行目 = 10 行目
+PASS: M=2 x=2 y=2 mu=2 (y): 10 行目 = 11 行目
+PASS: M=2 x=2 y=2 mu=2 (y): 11 行目 = 12 行目
+PASS: M=2 x=2 y=2 mu=2 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=2 x=2 y=2 mu=2: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=2 x=2 y=2 mu=2: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=2 x=2 y=2 mu=2: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=2 x=2 y=2 mu=2: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=2 x=2 y=2 mu=2: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=2 x=2 y=2 mu=2: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=2 x=2 y=2 mu=2: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=2 x=2 y=2 mu=2: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=2 x=2 y=2 mu=2: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=2 x=2 y=2 mu=2: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=2 x=2 y=2 mu=2: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=2 x=2 y=2 mu=2: 対照 G の転置では一致しない
+M=2 x=2 y=2: done
+PASS: M=2: 位相 exp(s·i(θ_μ)_C) の円分体の値が E(sμ/M) に等しく、本文の exp のボールに含まれる（全 μ、s = ±1, -1..-M）。対照: 半整数運動量の位相とは異なる
+PASS: M=2 x=3 y=3/2: S・V_2 は R^× の元（左右の逆元。linearity_of_T の仮定 g ∈ R^×）
+PASS: M=2 x=3 y=3/2 mu=1: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=2 x=3 y=3/2 mu=1: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=2 x=3 y=3/2 mu=1: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=2 x=3 y=3/2 mu=1: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=2 x=3 y=3/2 mu=2: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=2 x=3 y=3/2 mu=2: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=2 x=3 y=3/2 mu=2: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=2 x=3 y=3/2 mu=2: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=2 x=3 y=3/2 mu=1: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=2 x=3 y=3/2 mu=1: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=2 x=3 y=3/2 mu=1 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=2 x=3 y=3/2 mu=1 (z): 1 行目 = 2 行目
+PASS: M=2 x=3 y=3/2 mu=1 (z): 2 行目 = 3 行目
+PASS: M=2 x=3 y=3/2 mu=1 (z): 3 行目 = 4 行目
+PASS: M=2 x=3 y=3/2 mu=1 (z): 4 行目 = 5 行目
+PASS: M=2 x=3 y=3/2 mu=1 (z): 5 行目 = 6 行目
+PASS: M=2 x=3 y=3/2 mu=1 (z): 6 行目 = 7 行目
+PASS: M=2 x=3 y=3/2 mu=1 (z): 7 行目 = 8 行目
+PASS: M=2 x=3 y=3/2 mu=1 (z): 8 行目 = 9 行目
+PASS: M=2 x=3 y=3/2 mu=1 (z): 9 行目 = 10 行目
+PASS: M=2 x=3 y=3/2 mu=1 (z): 10 行目 = 11 行目
+PASS: M=2 x=3 y=3/2 mu=1 (z): 11 行目 = 12 行目
+PASS: M=2 x=3 y=3/2 mu=1 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=2 x=3 y=3/2 mu=1 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=2 x=3 y=3/2 mu=1 (y): 1 行目 = 2 行目
+PASS: M=2 x=3 y=3/2 mu=1 (y): 2 行目 = 3 行目
+PASS: M=2 x=3 y=3/2 mu=1 (y): 3 行目 = 4 行目
+PASS: M=2 x=3 y=3/2 mu=1 (y): 4 行目 = 5 行目
+PASS: M=2 x=3 y=3/2 mu=1 (y): 5 行目 = 6 行目
+PASS: M=2 x=3 y=3/2 mu=1 (y): 6 行目 = 7 行目
+PASS: M=2 x=3 y=3/2 mu=1 (y): 7 行目 = 8 行目
+PASS: M=2 x=3 y=3/2 mu=1 (y): 8 行目 = 9 行目
+PASS: M=2 x=3 y=3/2 mu=1 (y): 9 行目 = 10 行目
+PASS: M=2 x=3 y=3/2 mu=1 (y): 10 行目 = 11 行目
+PASS: M=2 x=3 y=3/2 mu=1 (y): 11 行目 = 12 行目
+PASS: M=2 x=3 y=3/2 mu=1 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=2 x=3 y=3/2 mu=1: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=2 x=3 y=3/2 mu=1: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=2 x=3 y=3/2 mu=1: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=2 x=3 y=3/2 mu=1: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=2 x=3 y=3/2 mu=1: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=2 x=3 y=3/2 mu=1: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=2 x=3 y=3/2 mu=1: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=2 x=3 y=3/2 mu=1: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=2 x=3 y=3/2 mu=1: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=2 x=3 y=3/2 mu=1: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=2 x=3 y=3/2 mu=1: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=2 x=3 y=3/2 mu=1: 対照 G の転置では一致しない
+PASS: M=2 x=3 y=3/2 mu=2: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=2 x=3 y=3/2 mu=2: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=2 x=3 y=3/2 mu=2 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=2 x=3 y=3/2 mu=2 (z): 1 行目 = 2 行目
+PASS: M=2 x=3 y=3/2 mu=2 (z): 2 行目 = 3 行目
+PASS: M=2 x=3 y=3/2 mu=2 (z): 3 行目 = 4 行目
+PASS: M=2 x=3 y=3/2 mu=2 (z): 4 行目 = 5 行目
+PASS: M=2 x=3 y=3/2 mu=2 (z): 5 行目 = 6 行目
+PASS: M=2 x=3 y=3/2 mu=2 (z): 6 行目 = 7 行目
+PASS: M=2 x=3 y=3/2 mu=2 (z): 7 行目 = 8 行目
+PASS: M=2 x=3 y=3/2 mu=2 (z): 8 行目 = 9 行目
+PASS: M=2 x=3 y=3/2 mu=2 (z): 9 行目 = 10 行目
+PASS: M=2 x=3 y=3/2 mu=2 (z): 10 行目 = 11 行目
+PASS: M=2 x=3 y=3/2 mu=2 (z): 11 行目 = 12 行目
+PASS: M=2 x=3 y=3/2 mu=2 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=2 x=3 y=3/2 mu=2 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=2 x=3 y=3/2 mu=2 (y): 1 行目 = 2 行目
+PASS: M=2 x=3 y=3/2 mu=2 (y): 2 行目 = 3 行目
+PASS: M=2 x=3 y=3/2 mu=2 (y): 3 行目 = 4 行目
+PASS: M=2 x=3 y=3/2 mu=2 (y): 4 行目 = 5 行目
+PASS: M=2 x=3 y=3/2 mu=2 (y): 5 行目 = 6 行目
+PASS: M=2 x=3 y=3/2 mu=2 (y): 6 行目 = 7 行目
+PASS: M=2 x=3 y=3/2 mu=2 (y): 7 行目 = 8 行目
+PASS: M=2 x=3 y=3/2 mu=2 (y): 8 行目 = 9 行目
+PASS: M=2 x=3 y=3/2 mu=2 (y): 9 行目 = 10 行目
+PASS: M=2 x=3 y=3/2 mu=2 (y): 10 行目 = 11 行目
+PASS: M=2 x=3 y=3/2 mu=2 (y): 11 行目 = 12 行目
+PASS: M=2 x=3 y=3/2 mu=2 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=2 x=3 y=3/2 mu=2: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=2 x=3 y=3/2 mu=2: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=2 x=3 y=3/2 mu=2: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=2 x=3 y=3/2 mu=2: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=2 x=3 y=3/2 mu=2: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=2 x=3 y=3/2 mu=2: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=2 x=3 y=3/2 mu=2: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=2 x=3 y=3/2 mu=2: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=2 x=3 y=3/2 mu=2: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=2 x=3 y=3/2 mu=2: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=2 x=3 y=3/2 mu=2: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=2 x=3 y=3/2 mu=2: 対照 G の転置では一致しない
+M=2 x=3 y=3/2: done
+PASS: M=3: 位相 exp(s·i(θ_μ)_C) の円分体の値が E(sμ/M) に等しく、本文の exp のボールに含まれる（全 μ、s = ±1, -1..-M）。対照: 半整数運動量の位相とは異なる
+PASS: M=3 x=2 y=2: S・V_2 は R^× の元（左右の逆元。linearity_of_T の仮定 g ∈ R^×）
+PASS: M=3 x=2 y=2 mu=1: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=3 x=2 y=2 mu=1: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=3 x=2 y=2 mu=1: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=3 x=2 y=2 mu=1: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=3 x=2 y=2 mu=2: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=3 x=2 y=2 mu=2: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=3 x=2 y=2 mu=2: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=3 x=2 y=2 mu=2: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=3 x=2 y=2 mu=3: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=3 x=2 y=2 mu=3: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=3 x=2 y=2 mu=3: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=3 x=2 y=2 mu=3: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=3 x=2 y=2 mu=1: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=3 x=2 y=2 mu=1: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=3 x=2 y=2 mu=1 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=3 x=2 y=2 mu=1 (z): 1 行目 = 2 行目
+PASS: M=3 x=2 y=2 mu=1 (z): 2 行目 = 3 行目
+PASS: M=3 x=2 y=2 mu=1 (z): 3 行目 = 4 行目
+PASS: M=3 x=2 y=2 mu=1 (z): 4 行目 = 5 行目
+PASS: M=3 x=2 y=2 mu=1 (z): 5 行目 = 6 行目
+PASS: M=3 x=2 y=2 mu=1 (z): 6 行目 = 7 行目
+PASS: M=3 x=2 y=2 mu=1 (z): 7 行目 = 8 行目
+PASS: M=3 x=2 y=2 mu=1 (z): 8 行目 = 9 行目
+PASS: M=3 x=2 y=2 mu=1 (z): 9 行目 = 10 行目
+PASS: M=3 x=2 y=2 mu=1 (z): 10 行目 = 11 行目
+PASS: M=3 x=2 y=2 mu=1 (z): 11 行目 = 12 行目
+PASS: M=3 x=2 y=2 mu=1 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=3 x=2 y=2 mu=1 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=3 x=2 y=2 mu=1 (y): 1 行目 = 2 行目
+PASS: M=3 x=2 y=2 mu=1 (y): 2 行目 = 3 行目
+PASS: M=3 x=2 y=2 mu=1 (y): 3 行目 = 4 行目
+PASS: M=3 x=2 y=2 mu=1 (y): 4 行目 = 5 行目
+PASS: M=3 x=2 y=2 mu=1 (y): 5 行目 = 6 行目
+PASS: M=3 x=2 y=2 mu=1 (y): 6 行目 = 7 行目
+PASS: M=3 x=2 y=2 mu=1 (y): 7 行目 = 8 行目
+PASS: M=3 x=2 y=2 mu=1 (y): 8 行目 = 9 行目
+PASS: M=3 x=2 y=2 mu=1 (y): 9 行目 = 10 行目
+PASS: M=3 x=2 y=2 mu=1 (y): 10 行目 = 11 行目
+PASS: M=3 x=2 y=2 mu=1 (y): 11 行目 = 12 行目
+PASS: M=3 x=2 y=2 mu=1 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=3 x=2 y=2 mu=1: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=3 x=2 y=2 mu=1: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=3 x=2 y=2 mu=1: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=3 x=2 y=2 mu=1: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=3 x=2 y=2 mu=1: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=3 x=2 y=2 mu=1: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=3 x=2 y=2 mu=1: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=3 x=2 y=2 mu=1: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=3 x=2 y=2 mu=1: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=3 x=2 y=2 mu=1: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=3 x=2 y=2 mu=1: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=3 x=2 y=2 mu=1: 対照 G の転置では一致しない
+PASS: M=3 x=2 y=2 mu=2: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=3 x=2 y=2 mu=2: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=3 x=2 y=2 mu=2 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=3 x=2 y=2 mu=2 (z): 1 行目 = 2 行目
+PASS: M=3 x=2 y=2 mu=2 (z): 2 行目 = 3 行目
+PASS: M=3 x=2 y=2 mu=2 (z): 3 行目 = 4 行目
+PASS: M=3 x=2 y=2 mu=2 (z): 4 行目 = 5 行目
+PASS: M=3 x=2 y=2 mu=2 (z): 5 行目 = 6 行目
+PASS: M=3 x=2 y=2 mu=2 (z): 6 行目 = 7 行目
+PASS: M=3 x=2 y=2 mu=2 (z): 7 行目 = 8 行目
+PASS: M=3 x=2 y=2 mu=2 (z): 8 行目 = 9 行目
+PASS: M=3 x=2 y=2 mu=2 (z): 9 行目 = 10 行目
+PASS: M=3 x=2 y=2 mu=2 (z): 10 行目 = 11 行目
+PASS: M=3 x=2 y=2 mu=2 (z): 11 行目 = 12 行目
+PASS: M=3 x=2 y=2 mu=2 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=3 x=2 y=2 mu=2 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=3 x=2 y=2 mu=2 (y): 1 行目 = 2 行目
+PASS: M=3 x=2 y=2 mu=2 (y): 2 行目 = 3 行目
+PASS: M=3 x=2 y=2 mu=2 (y): 3 行目 = 4 行目
+PASS: M=3 x=2 y=2 mu=2 (y): 4 行目 = 5 行目
+PASS: M=3 x=2 y=2 mu=2 (y): 5 行目 = 6 行目
+PASS: M=3 x=2 y=2 mu=2 (y): 6 行目 = 7 行目
+PASS: M=3 x=2 y=2 mu=2 (y): 7 行目 = 8 行目
+PASS: M=3 x=2 y=2 mu=2 (y): 8 行目 = 9 行目
+PASS: M=3 x=2 y=2 mu=2 (y): 9 行目 = 10 行目
+PASS: M=3 x=2 y=2 mu=2 (y): 10 行目 = 11 行目
+PASS: M=3 x=2 y=2 mu=2 (y): 11 行目 = 12 行目
+PASS: M=3 x=2 y=2 mu=2 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=3 x=2 y=2 mu=2: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=3 x=2 y=2 mu=2: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=3 x=2 y=2 mu=2: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=3 x=2 y=2 mu=2: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=3 x=2 y=2 mu=2: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=3 x=2 y=2 mu=2: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=3 x=2 y=2 mu=2: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=3 x=2 y=2 mu=2: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=3 x=2 y=2 mu=2: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=3 x=2 y=2 mu=2: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=3 x=2 y=2 mu=2: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=3 x=2 y=2 mu=2: 対照 G の転置では一致しない
+PASS: M=3 x=2 y=2 mu=3: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=3 x=2 y=2 mu=3: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=3 x=2 y=2 mu=3 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=3 x=2 y=2 mu=3 (z): 1 行目 = 2 行目
+PASS: M=3 x=2 y=2 mu=3 (z): 2 行目 = 3 行目
+PASS: M=3 x=2 y=2 mu=3 (z): 3 行目 = 4 行目
+PASS: M=3 x=2 y=2 mu=3 (z): 4 行目 = 5 行目
+PASS: M=3 x=2 y=2 mu=3 (z): 5 行目 = 6 行目
+PASS: M=3 x=2 y=2 mu=3 (z): 6 行目 = 7 行目
+PASS: M=3 x=2 y=2 mu=3 (z): 7 行目 = 8 行目
+PASS: M=3 x=2 y=2 mu=3 (z): 8 行目 = 9 行目
+PASS: M=3 x=2 y=2 mu=3 (z): 9 行目 = 10 行目
+PASS: M=3 x=2 y=2 mu=3 (z): 10 行目 = 11 行目
+PASS: M=3 x=2 y=2 mu=3 (z): 11 行目 = 12 行目
+PASS: M=3 x=2 y=2 mu=3 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=3 x=2 y=2 mu=3 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=3 x=2 y=2 mu=3 (y): 1 行目 = 2 行目
+PASS: M=3 x=2 y=2 mu=3 (y): 2 行目 = 3 行目
+PASS: M=3 x=2 y=2 mu=3 (y): 3 行目 = 4 行目
+PASS: M=3 x=2 y=2 mu=3 (y): 4 行目 = 5 行目
+PASS: M=3 x=2 y=2 mu=3 (y): 5 行目 = 6 行目
+PASS: M=3 x=2 y=2 mu=3 (y): 6 行目 = 7 行目
+PASS: M=3 x=2 y=2 mu=3 (y): 7 行目 = 8 行目
+PASS: M=3 x=2 y=2 mu=3 (y): 8 行目 = 9 行目
+PASS: M=3 x=2 y=2 mu=3 (y): 9 行目 = 10 行目
+PASS: M=3 x=2 y=2 mu=3 (y): 10 行目 = 11 行目
+PASS: M=3 x=2 y=2 mu=3 (y): 11 行目 = 12 行目
+PASS: M=3 x=2 y=2 mu=3 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=3 x=2 y=2 mu=3: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=3 x=2 y=2 mu=3: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=3 x=2 y=2 mu=3: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=3 x=2 y=2 mu=3: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=3 x=2 y=2 mu=3: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=3 x=2 y=2 mu=3: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=3 x=2 y=2 mu=3: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=3 x=2 y=2 mu=3: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=3 x=2 y=2 mu=3: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=3 x=2 y=2 mu=3: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=3 x=2 y=2 mu=3: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=3 x=2 y=2 mu=3: 対照 G の転置では一致しない
+M=3 x=2 y=2: done
+PASS: M=3: 位相 exp(s·i(θ_μ)_C) の円分体の値が E(sμ/M) に等しく、本文の exp のボールに含まれる（全 μ、s = ±1, -1..-M）。対照: 半整数運動量の位相とは異なる
+PASS: M=3 x=3 y=3/2: S・V_2 は R^× の元（左右の逆元。linearity_of_T の仮定 g ∈ R^×）
+PASS: M=3 x=3 y=3/2 mu=1: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=3 x=3 y=3/2 mu=1: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=3 x=3 y=3/2 mu=1: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=3 x=3 y=3/2 mu=1: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=3 x=3 y=3/2 mu=2: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=3 x=3 y=3/2 mu=2: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=3 x=3 y=3/2 mu=2: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=3 x=3 y=3/2 mu=2: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=3 x=3 y=3/2 mu=3: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=3 x=3 y=3/2 mu=3: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=3 x=3 y=3/2 mu=3: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=3 x=3 y=3/2 mu=3: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=3 x=3 y=3/2 mu=1: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=3 x=3 y=3/2 mu=1: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=3 x=3 y=3/2 mu=1 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=3 x=3 y=3/2 mu=1 (z): 1 行目 = 2 行目
+PASS: M=3 x=3 y=3/2 mu=1 (z): 2 行目 = 3 行目
+PASS: M=3 x=3 y=3/2 mu=1 (z): 3 行目 = 4 行目
+PASS: M=3 x=3 y=3/2 mu=1 (z): 4 行目 = 5 行目
+PASS: M=3 x=3 y=3/2 mu=1 (z): 5 行目 = 6 行目
+PASS: M=3 x=3 y=3/2 mu=1 (z): 6 行目 = 7 行目
+PASS: M=3 x=3 y=3/2 mu=1 (z): 7 行目 = 8 行目
+PASS: M=3 x=3 y=3/2 mu=1 (z): 8 行目 = 9 行目
+PASS: M=3 x=3 y=3/2 mu=1 (z): 9 行目 = 10 行目
+PASS: M=3 x=3 y=3/2 mu=1 (z): 10 行目 = 11 行目
+PASS: M=3 x=3 y=3/2 mu=1 (z): 11 行目 = 12 行目
+PASS: M=3 x=3 y=3/2 mu=1 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=3 x=3 y=3/2 mu=1 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=3 x=3 y=3/2 mu=1 (y): 1 行目 = 2 行目
+PASS: M=3 x=3 y=3/2 mu=1 (y): 2 行目 = 3 行目
+PASS: M=3 x=3 y=3/2 mu=1 (y): 3 行目 = 4 行目
+PASS: M=3 x=3 y=3/2 mu=1 (y): 4 行目 = 5 行目
+PASS: M=3 x=3 y=3/2 mu=1 (y): 5 行目 = 6 行目
+PASS: M=3 x=3 y=3/2 mu=1 (y): 6 行目 = 7 行目
+PASS: M=3 x=3 y=3/2 mu=1 (y): 7 行目 = 8 行目
+PASS: M=3 x=3 y=3/2 mu=1 (y): 8 行目 = 9 行目
+PASS: M=3 x=3 y=3/2 mu=1 (y): 9 行目 = 10 行目
+PASS: M=3 x=3 y=3/2 mu=1 (y): 10 行目 = 11 行目
+PASS: M=3 x=3 y=3/2 mu=1 (y): 11 行目 = 12 行目
+PASS: M=3 x=3 y=3/2 mu=1 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=3 x=3 y=3/2 mu=1: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=3 x=3 y=3/2 mu=1: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=3 x=3 y=3/2 mu=1: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=3 x=3 y=3/2 mu=1: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=3 x=3 y=3/2 mu=1: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=3 x=3 y=3/2 mu=1: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=3 x=3 y=3/2 mu=1: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=3 x=3 y=3/2 mu=1: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=3 x=3 y=3/2 mu=1: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=3 x=3 y=3/2 mu=1: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=3 x=3 y=3/2 mu=1: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=3 x=3 y=3/2 mu=1: 対照 G の転置では一致しない
+PASS: M=3 x=3 y=3/2 mu=2: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=3 x=3 y=3/2 mu=2: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=3 x=3 y=3/2 mu=2 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=3 x=3 y=3/2 mu=2 (z): 1 行目 = 2 行目
+PASS: M=3 x=3 y=3/2 mu=2 (z): 2 行目 = 3 行目
+PASS: M=3 x=3 y=3/2 mu=2 (z): 3 行目 = 4 行目
+PASS: M=3 x=3 y=3/2 mu=2 (z): 4 行目 = 5 行目
+PASS: M=3 x=3 y=3/2 mu=2 (z): 5 行目 = 6 行目
+PASS: M=3 x=3 y=3/2 mu=2 (z): 6 行目 = 7 行目
+PASS: M=3 x=3 y=3/2 mu=2 (z): 7 行目 = 8 行目
+PASS: M=3 x=3 y=3/2 mu=2 (z): 8 行目 = 9 行目
+PASS: M=3 x=3 y=3/2 mu=2 (z): 9 行目 = 10 行目
+PASS: M=3 x=3 y=3/2 mu=2 (z): 10 行目 = 11 行目
+PASS: M=3 x=3 y=3/2 mu=2 (z): 11 行目 = 12 行目
+PASS: M=3 x=3 y=3/2 mu=2 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=3 x=3 y=3/2 mu=2 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=3 x=3 y=3/2 mu=2 (y): 1 行目 = 2 行目
+PASS: M=3 x=3 y=3/2 mu=2 (y): 2 行目 = 3 行目
+PASS: M=3 x=3 y=3/2 mu=2 (y): 3 行目 = 4 行目
+PASS: M=3 x=3 y=3/2 mu=2 (y): 4 行目 = 5 行目
+PASS: M=3 x=3 y=3/2 mu=2 (y): 5 行目 = 6 行目
+PASS: M=3 x=3 y=3/2 mu=2 (y): 6 行目 = 7 行目
+PASS: M=3 x=3 y=3/2 mu=2 (y): 7 行目 = 8 行目
+PASS: M=3 x=3 y=3/2 mu=2 (y): 8 行目 = 9 行目
+PASS: M=3 x=3 y=3/2 mu=2 (y): 9 行目 = 10 行目
+PASS: M=3 x=3 y=3/2 mu=2 (y): 10 行目 = 11 行目
+PASS: M=3 x=3 y=3/2 mu=2 (y): 11 行目 = 12 行目
+PASS: M=3 x=3 y=3/2 mu=2 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=3 x=3 y=3/2 mu=2: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=3 x=3 y=3/2 mu=2: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=3 x=3 y=3/2 mu=2: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=3 x=3 y=3/2 mu=2: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=3 x=3 y=3/2 mu=2: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=3 x=3 y=3/2 mu=2: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=3 x=3 y=3/2 mu=2: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=3 x=3 y=3/2 mu=2: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=3 x=3 y=3/2 mu=2: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=3 x=3 y=3/2 mu=2: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=3 x=3 y=3/2 mu=2: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=3 x=3 y=3/2 mu=2: 対照 G の転置では一致しない
+PASS: M=3 x=3 y=3/2 mu=3: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=3 x=3 y=3/2 mu=3: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=3 x=3 y=3/2 mu=3 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=3 x=3 y=3/2 mu=3 (z): 1 行目 = 2 行目
+PASS: M=3 x=3 y=3/2 mu=3 (z): 2 行目 = 3 行目
+PASS: M=3 x=3 y=3/2 mu=3 (z): 3 行目 = 4 行目
+PASS: M=3 x=3 y=3/2 mu=3 (z): 4 行目 = 5 行目
+PASS: M=3 x=3 y=3/2 mu=3 (z): 5 行目 = 6 行目
+PASS: M=3 x=3 y=3/2 mu=3 (z): 6 行目 = 7 行目
+PASS: M=3 x=3 y=3/2 mu=3 (z): 7 行目 = 8 行目
+PASS: M=3 x=3 y=3/2 mu=3 (z): 8 行目 = 9 行目
+PASS: M=3 x=3 y=3/2 mu=3 (z): 9 行目 = 10 行目
+PASS: M=3 x=3 y=3/2 mu=3 (z): 10 行目 = 11 行目
+PASS: M=3 x=3 y=3/2 mu=3 (z): 11 行目 = 12 行目
+PASS: M=3 x=3 y=3/2 mu=3 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=3 x=3 y=3/2 mu=3 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=3 x=3 y=3/2 mu=3 (y): 1 行目 = 2 行目
+PASS: M=3 x=3 y=3/2 mu=3 (y): 2 行目 = 3 行目
+PASS: M=3 x=3 y=3/2 mu=3 (y): 3 行目 = 4 行目
+PASS: M=3 x=3 y=3/2 mu=3 (y): 4 行目 = 5 行目
+PASS: M=3 x=3 y=3/2 mu=3 (y): 5 行目 = 6 行目
+PASS: M=3 x=3 y=3/2 mu=3 (y): 6 行目 = 7 行目
+PASS: M=3 x=3 y=3/2 mu=3 (y): 7 行目 = 8 行目
+PASS: M=3 x=3 y=3/2 mu=3 (y): 8 行目 = 9 行目
+PASS: M=3 x=3 y=3/2 mu=3 (y): 9 行目 = 10 行目
+PASS: M=3 x=3 y=3/2 mu=3 (y): 10 行目 = 11 行目
+PASS: M=3 x=3 y=3/2 mu=3 (y): 11 行目 = 12 行目
+PASS: M=3 x=3 y=3/2 mu=3 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=3 x=3 y=3/2 mu=3: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=3 x=3 y=3/2 mu=3: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=3 x=3 y=3/2 mu=3: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=3 x=3 y=3/2 mu=3: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=3 x=3 y=3/2 mu=3: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=3 x=3 y=3/2 mu=3: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=3 x=3 y=3/2 mu=3: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=3 x=3 y=3/2 mu=3: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=3 x=3 y=3/2 mu=3: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=3 x=3 y=3/2 mu=3: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=3 x=3 y=3/2 mu=3: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=3 x=3 y=3/2 mu=3: 対照 G の転置では一致しない
+M=3 x=3 y=3/2: done
+PASS: M=4: 位相 exp(s·i(θ_μ)_C) の円分体の値が E(sμ/M) に等しく、本文の exp のボールに含まれる（全 μ、s = ±1, -1..-M）。対照: 半整数運動量の位相とは異なる
+PASS: M=4 x=2 y=2: S・V_2 は R^× の元（左右の逆元。linearity_of_T の仮定 g ∈ R^×）
+PASS: M=4 x=2 y=2 mu=1: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=4 x=2 y=2 mu=1: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=2 y=2 mu=1: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=4 x=2 y=2 mu=1: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=2 y=2 mu=2: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=4 x=2 y=2 mu=2: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=2 y=2 mu=2: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=4 x=2 y=2 mu=2: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=2 y=2 mu=3: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=4 x=2 y=2 mu=3: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=2 y=2 mu=3: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=4 x=2 y=2 mu=3: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=2 y=2 mu=4: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=4 x=2 y=2 mu=4: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=2 y=2 mu=4: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=4 x=2 y=2 mu=4: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=2 y=2 mu=1: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=4 x=2 y=2 mu=1: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=4 x=2 y=2 mu=1 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=2 y=2 mu=1 (z): 1 行目 = 2 行目
+PASS: M=4 x=2 y=2 mu=1 (z): 2 行目 = 3 行目
+PASS: M=4 x=2 y=2 mu=1 (z): 3 行目 = 4 行目
+PASS: M=4 x=2 y=2 mu=1 (z): 4 行目 = 5 行目
+PASS: M=4 x=2 y=2 mu=1 (z): 5 行目 = 6 行目
+PASS: M=4 x=2 y=2 mu=1 (z): 6 行目 = 7 行目
+PASS: M=4 x=2 y=2 mu=1 (z): 7 行目 = 8 行目
+PASS: M=4 x=2 y=2 mu=1 (z): 8 行目 = 9 行目
+PASS: M=4 x=2 y=2 mu=1 (z): 9 行目 = 10 行目
+PASS: M=4 x=2 y=2 mu=1 (z): 10 行目 = 11 行目
+PASS: M=4 x=2 y=2 mu=1 (z): 11 行目 = 12 行目
+PASS: M=4 x=2 y=2 mu=1 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=2 y=2 mu=1 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=2 y=2 mu=1 (y): 1 行目 = 2 行目
+PASS: M=4 x=2 y=2 mu=1 (y): 2 行目 = 3 行目
+PASS: M=4 x=2 y=2 mu=1 (y): 3 行目 = 4 行目
+PASS: M=4 x=2 y=2 mu=1 (y): 4 行目 = 5 行目
+PASS: M=4 x=2 y=2 mu=1 (y): 5 行目 = 6 行目
+PASS: M=4 x=2 y=2 mu=1 (y): 6 行目 = 7 行目
+PASS: M=4 x=2 y=2 mu=1 (y): 7 行目 = 8 行目
+PASS: M=4 x=2 y=2 mu=1 (y): 8 行目 = 9 行目
+PASS: M=4 x=2 y=2 mu=1 (y): 9 行目 = 10 行目
+PASS: M=4 x=2 y=2 mu=1 (y): 10 行目 = 11 行目
+PASS: M=4 x=2 y=2 mu=1 (y): 11 行目 = 12 行目
+PASS: M=4 x=2 y=2 mu=1 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=2 y=2 mu=1: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=4 x=2 y=2 mu=1: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=4 x=2 y=2 mu=1: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=4 x=2 y=2 mu=1: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=4 x=2 y=2 mu=1: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=4 x=2 y=2 mu=1: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=4 x=2 y=2 mu=1: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=4 x=2 y=2 mu=1: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=4 x=2 y=2 mu=1: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=4 x=2 y=2 mu=1: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=4 x=2 y=2 mu=1: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=4 x=2 y=2 mu=1: 対照 G の転置では一致しない
+PASS: M=4 x=2 y=2 mu=2: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=4 x=2 y=2 mu=2: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=4 x=2 y=2 mu=2 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=2 y=2 mu=2 (z): 1 行目 = 2 行目
+PASS: M=4 x=2 y=2 mu=2 (z): 2 行目 = 3 行目
+PASS: M=4 x=2 y=2 mu=2 (z): 3 行目 = 4 行目
+PASS: M=4 x=2 y=2 mu=2 (z): 4 行目 = 5 行目
+PASS: M=4 x=2 y=2 mu=2 (z): 5 行目 = 6 行目
+PASS: M=4 x=2 y=2 mu=2 (z): 6 行目 = 7 行目
+PASS: M=4 x=2 y=2 mu=2 (z): 7 行目 = 8 行目
+PASS: M=4 x=2 y=2 mu=2 (z): 8 行目 = 9 行目
+PASS: M=4 x=2 y=2 mu=2 (z): 9 行目 = 10 行目
+PASS: M=4 x=2 y=2 mu=2 (z): 10 行目 = 11 行目
+PASS: M=4 x=2 y=2 mu=2 (z): 11 行目 = 12 行目
+PASS: M=4 x=2 y=2 mu=2 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=2 y=2 mu=2 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=2 y=2 mu=2 (y): 1 行目 = 2 行目
+PASS: M=4 x=2 y=2 mu=2 (y): 2 行目 = 3 行目
+PASS: M=4 x=2 y=2 mu=2 (y): 3 行目 = 4 行目
+PASS: M=4 x=2 y=2 mu=2 (y): 4 行目 = 5 行目
+PASS: M=4 x=2 y=2 mu=2 (y): 5 行目 = 6 行目
+PASS: M=4 x=2 y=2 mu=2 (y): 6 行目 = 7 行目
+PASS: M=4 x=2 y=2 mu=2 (y): 7 行目 = 8 行目
+PASS: M=4 x=2 y=2 mu=2 (y): 8 行目 = 9 行目
+PASS: M=4 x=2 y=2 mu=2 (y): 9 行目 = 10 行目
+PASS: M=4 x=2 y=2 mu=2 (y): 10 行目 = 11 行目
+PASS: M=4 x=2 y=2 mu=2 (y): 11 行目 = 12 行目
+PASS: M=4 x=2 y=2 mu=2 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=2 y=2 mu=2: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=4 x=2 y=2 mu=2: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=4 x=2 y=2 mu=2: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=4 x=2 y=2 mu=2: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=4 x=2 y=2 mu=2: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=4 x=2 y=2 mu=2: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=4 x=2 y=2 mu=2: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=4 x=2 y=2 mu=2: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=4 x=2 y=2 mu=2: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=4 x=2 y=2 mu=2: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=4 x=2 y=2 mu=2: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=4 x=2 y=2 mu=2: 対照 G の転置では一致しない
+PASS: M=4 x=2 y=2 mu=3: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=4 x=2 y=2 mu=3: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=4 x=2 y=2 mu=3 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=2 y=2 mu=3 (z): 1 行目 = 2 行目
+PASS: M=4 x=2 y=2 mu=3 (z): 2 行目 = 3 行目
+PASS: M=4 x=2 y=2 mu=3 (z): 3 行目 = 4 行目
+PASS: M=4 x=2 y=2 mu=3 (z): 4 行目 = 5 行目
+PASS: M=4 x=2 y=2 mu=3 (z): 5 行目 = 6 行目
+PASS: M=4 x=2 y=2 mu=3 (z): 6 行目 = 7 行目
+PASS: M=4 x=2 y=2 mu=3 (z): 7 行目 = 8 行目
+PASS: M=4 x=2 y=2 mu=3 (z): 8 行目 = 9 行目
+PASS: M=4 x=2 y=2 mu=3 (z): 9 行目 = 10 行目
+PASS: M=4 x=2 y=2 mu=3 (z): 10 行目 = 11 行目
+PASS: M=4 x=2 y=2 mu=3 (z): 11 行目 = 12 行目
+PASS: M=4 x=2 y=2 mu=3 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=2 y=2 mu=3 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=2 y=2 mu=3 (y): 1 行目 = 2 行目
+PASS: M=4 x=2 y=2 mu=3 (y): 2 行目 = 3 行目
+PASS: M=4 x=2 y=2 mu=3 (y): 3 行目 = 4 行目
+PASS: M=4 x=2 y=2 mu=3 (y): 4 行目 = 5 行目
+PASS: M=4 x=2 y=2 mu=3 (y): 5 行目 = 6 行目
+PASS: M=4 x=2 y=2 mu=3 (y): 6 行目 = 7 行目
+PASS: M=4 x=2 y=2 mu=3 (y): 7 行目 = 8 行目
+PASS: M=4 x=2 y=2 mu=3 (y): 8 行目 = 9 行目
+PASS: M=4 x=2 y=2 mu=3 (y): 9 行目 = 10 行目
+PASS: M=4 x=2 y=2 mu=3 (y): 10 行目 = 11 行目
+PASS: M=4 x=2 y=2 mu=3 (y): 11 行目 = 12 行目
+PASS: M=4 x=2 y=2 mu=3 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=2 y=2 mu=3: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=4 x=2 y=2 mu=3: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=4 x=2 y=2 mu=3: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=4 x=2 y=2 mu=3: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=4 x=2 y=2 mu=3: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=4 x=2 y=2 mu=3: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=4 x=2 y=2 mu=3: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=4 x=2 y=2 mu=3: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=4 x=2 y=2 mu=3: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=4 x=2 y=2 mu=3: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=4 x=2 y=2 mu=3: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=4 x=2 y=2 mu=3: 対照 G の転置では一致しない
+PASS: M=4 x=2 y=2 mu=4: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=4 x=2 y=2 mu=4: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=4 x=2 y=2 mu=4 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=2 y=2 mu=4 (z): 1 行目 = 2 行目
+PASS: M=4 x=2 y=2 mu=4 (z): 2 行目 = 3 行目
+PASS: M=4 x=2 y=2 mu=4 (z): 3 行目 = 4 行目
+PASS: M=4 x=2 y=2 mu=4 (z): 4 行目 = 5 行目
+PASS: M=4 x=2 y=2 mu=4 (z): 5 行目 = 6 行目
+PASS: M=4 x=2 y=2 mu=4 (z): 6 行目 = 7 行目
+PASS: M=4 x=2 y=2 mu=4 (z): 7 行目 = 8 行目
+PASS: M=4 x=2 y=2 mu=4 (z): 8 行目 = 9 行目
+PASS: M=4 x=2 y=2 mu=4 (z): 9 行目 = 10 行目
+PASS: M=4 x=2 y=2 mu=4 (z): 10 行目 = 11 行目
+PASS: M=4 x=2 y=2 mu=4 (z): 11 行目 = 12 行目
+PASS: M=4 x=2 y=2 mu=4 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=2 y=2 mu=4 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=2 y=2 mu=4 (y): 1 行目 = 2 行目
+PASS: M=4 x=2 y=2 mu=4 (y): 2 行目 = 3 行目
+PASS: M=4 x=2 y=2 mu=4 (y): 3 行目 = 4 行目
+PASS: M=4 x=2 y=2 mu=4 (y): 4 行目 = 5 行目
+PASS: M=4 x=2 y=2 mu=4 (y): 5 行目 = 6 行目
+PASS: M=4 x=2 y=2 mu=4 (y): 6 行目 = 7 行目
+PASS: M=4 x=2 y=2 mu=4 (y): 7 行目 = 8 行目
+PASS: M=4 x=2 y=2 mu=4 (y): 8 行目 = 9 行目
+PASS: M=4 x=2 y=2 mu=4 (y): 9 行目 = 10 行目
+PASS: M=4 x=2 y=2 mu=4 (y): 10 行目 = 11 行目
+PASS: M=4 x=2 y=2 mu=4 (y): 11 行目 = 12 行目
+PASS: M=4 x=2 y=2 mu=4 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=2 y=2 mu=4: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=4 x=2 y=2 mu=4: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=4 x=2 y=2 mu=4: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=4 x=2 y=2 mu=4: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=4 x=2 y=2 mu=4: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=4 x=2 y=2 mu=4: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=4 x=2 y=2 mu=4: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=4 x=2 y=2 mu=4: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=4 x=2 y=2 mu=4: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=4 x=2 y=2 mu=4: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=4 x=2 y=2 mu=4: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=4 x=2 y=2 mu=4: 対照 G の転置では一致しない
+M=4 x=2 y=2: done
+PASS: M=4: 位相 exp(s·i(θ_μ)_C) の円分体の値が E(sμ/M) に等しく、本文の exp のボールに含まれる（全 μ、s = ±1, -1..-M）。対照: 半整数運動量の位相とは異なる
+PASS: M=4 x=3 y=3/2: S・V_2 は R^× の元（左右の逆元。linearity_of_T の仮定 g ∈ R^×）
+PASS: M=4 x=3 y=3/2 mu=1: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=4 x=3 y=3/2 mu=1: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=3 y=3/2 mu=1: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=4 x=3 y=3/2 mu=1: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=3 y=3/2 mu=2: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=4 x=3 y=3/2 mu=2: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=3 y=3/2 mu=2: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=4 x=3 y=3/2 mu=2: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=3 y=3/2 mu=3: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=4 x=3 y=3/2 mu=3: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=3 y=3/2 mu=3: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=4 x=3 y=3/2 mu=3: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=3 y=3/2 mu=4: linearity_of_T の当てはめ T_V_2(aẐ + bŶ) = aT_V_2(Ẑ) + bT_V_2(Ŷ)（a, b は不定元）
+PASS: M=4 x=3 y=3/2 mu=4: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=3 y=3/2 mu=4: linearity_of_T の当てはめ T_S(aẐ + bŶ) = aT_S(Ẑ) + bT_S(Ŷ)（a, b は不定元）
+PASS: M=4 x=3 y=3/2 mu=4: 対照 a と b を入れ替えた右辺とは一致しない
+PASS: M=4 x=3 y=3/2 mu=1: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=4 x=3 y=3/2 mu=1: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=4 x=3 y=3/2 mu=1 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=3 y=3/2 mu=1 (z): 1 行目 = 2 行目
+PASS: M=4 x=3 y=3/2 mu=1 (z): 2 行目 = 3 行目
+PASS: M=4 x=3 y=3/2 mu=1 (z): 3 行目 = 4 行目
+PASS: M=4 x=3 y=3/2 mu=1 (z): 4 行目 = 5 行目
+PASS: M=4 x=3 y=3/2 mu=1 (z): 5 行目 = 6 行目
+PASS: M=4 x=3 y=3/2 mu=1 (z): 6 行目 = 7 行目
+PASS: M=4 x=3 y=3/2 mu=1 (z): 7 行目 = 8 行目
+PASS: M=4 x=3 y=3/2 mu=1 (z): 8 行目 = 9 行目
+PASS: M=4 x=3 y=3/2 mu=1 (z): 9 行目 = 10 行目
+PASS: M=4 x=3 y=3/2 mu=1 (z): 10 行目 = 11 行目
+PASS: M=4 x=3 y=3/2 mu=1 (z): 11 行目 = 12 行目
+PASS: M=4 x=3 y=3/2 mu=1 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=3 y=3/2 mu=1 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=3 y=3/2 mu=1 (y): 1 行目 = 2 行目
+PASS: M=4 x=3 y=3/2 mu=1 (y): 2 行目 = 3 行目
+PASS: M=4 x=3 y=3/2 mu=1 (y): 3 行目 = 4 行目
+PASS: M=4 x=3 y=3/2 mu=1 (y): 4 行目 = 5 行目
+PASS: M=4 x=3 y=3/2 mu=1 (y): 5 行目 = 6 行目
+PASS: M=4 x=3 y=3/2 mu=1 (y): 6 行目 = 7 行目
+PASS: M=4 x=3 y=3/2 mu=1 (y): 7 行目 = 8 行目
+PASS: M=4 x=3 y=3/2 mu=1 (y): 8 行目 = 9 行目
+PASS: M=4 x=3 y=3/2 mu=1 (y): 9 行目 = 10 行目
+PASS: M=4 x=3 y=3/2 mu=1 (y): 10 行目 = 11 行目
+PASS: M=4 x=3 y=3/2 mu=1 (y): 11 行目 = 12 行目
+PASS: M=4 x=3 y=3/2 mu=1 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=3 y=3/2 mu=1: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=4 x=3 y=3/2 mu=1: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=4 x=3 y=3/2 mu=1: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=4 x=3 y=3/2 mu=1: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=4 x=3 y=3/2 mu=1: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=4 x=3 y=3/2 mu=1: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=4 x=3 y=3/2 mu=1: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=4 x=3 y=3/2 mu=1: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=4 x=3 y=3/2 mu=1: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=4 x=3 y=3/2 mu=1: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=4 x=3 y=3/2 mu=1: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=4 x=3 y=3/2 mu=1: 対照 G の転置では一致しない
+PASS: M=4 x=3 y=3/2 mu=2: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=4 x=3 y=3/2 mu=2: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=4 x=3 y=3/2 mu=2 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=3 y=3/2 mu=2 (z): 1 行目 = 2 行目
+PASS: M=4 x=3 y=3/2 mu=2 (z): 2 行目 = 3 行目
+PASS: M=4 x=3 y=3/2 mu=2 (z): 3 行目 = 4 行目
+PASS: M=4 x=3 y=3/2 mu=2 (z): 4 行目 = 5 行目
+PASS: M=4 x=3 y=3/2 mu=2 (z): 5 行目 = 6 行目
+PASS: M=4 x=3 y=3/2 mu=2 (z): 6 行目 = 7 行目
+PASS: M=4 x=3 y=3/2 mu=2 (z): 7 行目 = 8 行目
+PASS: M=4 x=3 y=3/2 mu=2 (z): 8 行目 = 9 行目
+PASS: M=4 x=3 y=3/2 mu=2 (z): 9 行目 = 10 行目
+PASS: M=4 x=3 y=3/2 mu=2 (z): 10 行目 = 11 行目
+PASS: M=4 x=3 y=3/2 mu=2 (z): 11 行目 = 12 行目
+PASS: M=4 x=3 y=3/2 mu=2 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=3 y=3/2 mu=2 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=3 y=3/2 mu=2 (y): 1 行目 = 2 行目
+PASS: M=4 x=3 y=3/2 mu=2 (y): 2 行目 = 3 行目
+PASS: M=4 x=3 y=3/2 mu=2 (y): 3 行目 = 4 行目
+PASS: M=4 x=3 y=3/2 mu=2 (y): 4 行目 = 5 行目
+PASS: M=4 x=3 y=3/2 mu=2 (y): 5 行目 = 6 行目
+PASS: M=4 x=3 y=3/2 mu=2 (y): 6 行目 = 7 行目
+PASS: M=4 x=3 y=3/2 mu=2 (y): 7 行目 = 8 行目
+PASS: M=4 x=3 y=3/2 mu=2 (y): 8 行目 = 9 行目
+PASS: M=4 x=3 y=3/2 mu=2 (y): 9 行目 = 10 行目
+PASS: M=4 x=3 y=3/2 mu=2 (y): 10 行目 = 11 行目
+PASS: M=4 x=3 y=3/2 mu=2 (y): 11 行目 = 12 行目
+PASS: M=4 x=3 y=3/2 mu=2 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=3 y=3/2 mu=2: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=4 x=3 y=3/2 mu=2: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=4 x=3 y=3/2 mu=2: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=4 x=3 y=3/2 mu=2: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=4 x=3 y=3/2 mu=2: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=4 x=3 y=3/2 mu=2: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=4 x=3 y=3/2 mu=2: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=4 x=3 y=3/2 mu=2: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=4 x=3 y=3/2 mu=2: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=4 x=3 y=3/2 mu=2: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=4 x=3 y=3/2 mu=2: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=4 x=3 y=3/2 mu=2: 対照 G の転置では一致しない
+PASS: M=4 x=3 y=3/2 mu=3: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=4 x=3 y=3/2 mu=3: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=4 x=3 y=3/2 mu=3 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=3 y=3/2 mu=3 (z): 1 行目 = 2 行目
+PASS: M=4 x=3 y=3/2 mu=3 (z): 2 行目 = 3 行目
+PASS: M=4 x=3 y=3/2 mu=3 (z): 3 行目 = 4 行目
+PASS: M=4 x=3 y=3/2 mu=3 (z): 4 行目 = 5 行目
+PASS: M=4 x=3 y=3/2 mu=3 (z): 5 行目 = 6 行目
+PASS: M=4 x=3 y=3/2 mu=3 (z): 6 行目 = 7 行目
+PASS: M=4 x=3 y=3/2 mu=3 (z): 7 行目 = 8 行目
+PASS: M=4 x=3 y=3/2 mu=3 (z): 8 行目 = 9 行目
+PASS: M=4 x=3 y=3/2 mu=3 (z): 9 行目 = 10 行目
+PASS: M=4 x=3 y=3/2 mu=3 (z): 10 行目 = 11 行目
+PASS: M=4 x=3 y=3/2 mu=3 (z): 11 行目 = 12 行目
+PASS: M=4 x=3 y=3/2 mu=3 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=3 y=3/2 mu=3 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=3 y=3/2 mu=3 (y): 1 行目 = 2 行目
+PASS: M=4 x=3 y=3/2 mu=3 (y): 2 行目 = 3 行目
+PASS: M=4 x=3 y=3/2 mu=3 (y): 3 行目 = 4 行目
+PASS: M=4 x=3 y=3/2 mu=3 (y): 4 行目 = 5 行目
+PASS: M=4 x=3 y=3/2 mu=3 (y): 5 行目 = 6 行目
+PASS: M=4 x=3 y=3/2 mu=3 (y): 6 行目 = 7 行目
+PASS: M=4 x=3 y=3/2 mu=3 (y): 7 行目 = 8 行目
+PASS: M=4 x=3 y=3/2 mu=3 (y): 8 行目 = 9 行目
+PASS: M=4 x=3 y=3/2 mu=3 (y): 9 行目 = 10 行目
+PASS: M=4 x=3 y=3/2 mu=3 (y): 10 行目 = 11 行目
+PASS: M=4 x=3 y=3/2 mu=3 (y): 11 行目 = 12 行目
+PASS: M=4 x=3 y=3/2 mu=3 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=3 y=3/2 mu=3: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=4 x=3 y=3/2 mu=3: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=4 x=3 y=3/2 mu=3: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=4 x=3 y=3/2 mu=3: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=4 x=3 y=3/2 mu=3: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=4 x=3 y=3/2 mu=3: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=4 x=3 y=3/2 mu=3: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=4 x=3 y=3/2 mu=3: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=4 x=3 y=3/2 mu=3: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=4 x=3 y=3/2 mu=3: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=4 x=3 y=3/2 mu=3: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=4 x=3 y=3/2 mu=3: 対照 G の転置では一致しない
+PASS: M=4 x=3 y=3/2 mu=4: 準備 (β_1)_{l1} = (B_1(θ))_{l1}
+PASS: M=4 x=3 y=3/2 mu=4: 準備 (β_2)_{l1} = (B_1(θ))_{l2}
+PASS: M=4 x=3 y=3/2 mu=4 (z): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=3 y=3/2 mu=4 (z): 1 行目 = 2 行目
+PASS: M=4 x=3 y=3/2 mu=4 (z): 2 行目 = 3 行目
+PASS: M=4 x=3 y=3/2 mu=4 (z): 3 行目 = 4 行目
+PASS: M=4 x=3 y=3/2 mu=4 (z): 4 行目 = 5 行目
+PASS: M=4 x=3 y=3/2 mu=4 (z): 5 行目 = 6 行目
+PASS: M=4 x=3 y=3/2 mu=4 (z): 6 行目 = 7 行目
+PASS: M=4 x=3 y=3/2 mu=4 (z): 7 行目 = 8 行目
+PASS: M=4 x=3 y=3/2 mu=4 (z): 8 行目 = 9 行目
+PASS: M=4 x=3 y=3/2 mu=4 (z): 9 行目 = 10 行目
+PASS: M=4 x=3 y=3/2 mu=4 (z): 10 行目 = 11 行目
+PASS: M=4 x=3 y=3/2 mu=4 (z): 11 行目 = 12 行目
+PASS: M=4 x=3 y=3/2 mu=4 (z): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=3 y=3/2 mu=4 (y): T_(V-)(X)（V^(-) の Sage の積と inverse）= 1 行目
+PASS: M=4 x=3 y=3/2 mu=4 (y): 1 行目 = 2 行目
+PASS: M=4 x=3 y=3/2 mu=4 (y): 2 行目 = 3 行目
+PASS: M=4 x=3 y=3/2 mu=4 (y): 3 行目 = 4 行目
+PASS: M=4 x=3 y=3/2 mu=4 (y): 4 行目 = 5 行目
+PASS: M=4 x=3 y=3/2 mu=4 (y): 5 行目 = 6 行目
+PASS: M=4 x=3 y=3/2 mu=4 (y): 6 行目 = 7 行目
+PASS: M=4 x=3 y=3/2 mu=4 (y): 7 行目 = 8 行目
+PASS: M=4 x=3 y=3/2 mu=4 (y): 8 行目 = 9 行目
+PASS: M=4 x=3 y=3/2 mu=4 (y): 9 行目 = 10 行目
+PASS: M=4 x=3 y=3/2 mu=4 (y): 10 行目 = 11 行目
+PASS: M=4 x=3 y=3/2 mu=4 (y): 11 行目 = 12 行目
+PASS: M=4 x=3 y=3/2 mu=4 (y): 対照 6 行目の B_2 を転置すると 5 行目と一致しない
+PASS: M=4 x=3 y=3/2 mu=4: 2 列を並べる鎖の始点（Sage の共役）= 1 行目
+PASS: M=4 x=3 y=3/2 mu=4: 2 列を並べる鎖 1 行目 = 2 行目
+PASS: M=4 x=3 y=3/2 mu=4: 2 列を並べる鎖 2 行目 = 3 行目
+PASS: M=4 x=3 y=3/2 mu=4: 2 列を並べる鎖 3 行目 = 4 行目
+PASS: M=4 x=3 y=3/2 mu=4: 2 列を並べる鎖 4 行目 = 5 行目
+PASS: M=4 x=3 y=3/2 mu=4: 2 列を並べる鎖 5 行目 = 6 行目
+PASS: M=4 x=3 y=3/2 mu=4: 2 列を並べる鎖 6 行目 = 7 行目
+PASS: M=4 x=3 y=3/2 mu=4: (B_1 B_2) B_1 を mat_mult の成分で組んだものが Sage の積と一致
+PASS: M=4 x=3 y=3/2 mu=4: 位相から作った cos θ_μ・sin θ_μ が cos(2πμ/M)・sin(2πμ/M) に等しい
+PASS: M=4 x=3 y=3/2 mu=4: 8 行目 (B_1(θ_μ)B_2)B_1(θ_μ) = A(θ_μ)（def_A_theta の成分の式）
+PASS: M=4 x=3 y=3/2 mu=4: 主張 (T_(V-)(Ẑ), T_(V-)(Ŷ)) = (Ẑ, Ŷ)A(θ_μ)（始点は Sage の共役）
+PASS: M=4 x=3 y=3/2 mu=4: 対照 G の転置では一致しない
+M=4 x=3 y=3/2: done
+RESULT: PASS

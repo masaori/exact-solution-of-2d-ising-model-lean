@@ -1,0 +1,16 @@
+== 第一の等式 γ_1(0) = cosh e(0) の鎖（一般の結合定数）
+PASS 第 1 行 = 第 2 行（cosine_zero。cos 0 - 1 を法として一致し、法なしでは異なる）
+PASS 第 2 行 = 第 3 行（1 は積の単位元）
+PASS 第 3 行 = 第 4 行（def_indexed_hyperbolic_abbreviations の c_1 = cosh 2K_1 などの代入）
+PASS 第 4 行 = 第 5 行（cosh_addition_formula の複号 -、x = 2K_1, y = 2K_2^*。QQ(y, x) の等式）
+PASS 対照: cosh 2K_1 cosh 2K_2^* - sinh 2K_1 sinh 2K_2^* ≠ cosh(2K_1 + 2K_2^*)
+PASS 第 5 行 = 第 6 行（cosh_is_even。exp(-L) = 1/exp(L) で値が一致）
+PASS 第 6 行 = 第 7 行（-(a - b) = b - a。QQ[k1, k2s] の一次式として一致）
+PASS 第 7 行 = 第 8 行（分配律。一次式として一致）
+PASS 第 8 行 = 第 9 行（def_zero_mode_energy）
+PASS 鎖の両端: γ_1(0) = cosh e(0)（cos 0 = 1 として QQ(y, x) で）
+PASS e(0) < 0 の鎖: cosh(-e(0)) = cosh e(0)（cosh_is_even (x → e(0))）
+PASS g = (r + 1/r)/2 なら g^2 - 1 = ((r - 1/r)/2)^2（QQ(r)）
+PASS g ± (r - 1/r)/2 = r, 1/r（√ の符号で r と 1/r の大きい方が w になる）
+-- 第一の等式 γ_1(0) = cosh e(0) の鎖（一般の結合定数）: 13/13 PASS
+RESULT: PASS

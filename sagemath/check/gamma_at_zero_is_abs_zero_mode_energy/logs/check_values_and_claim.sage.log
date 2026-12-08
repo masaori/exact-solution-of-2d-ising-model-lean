@@ -1,0 +1,86 @@
+== gamma_at_zero_is_abs_zero_mode_energy: 具体値
+PASS (Y,Z)=(2,3) 第一の等式の鎖 9 行が隣どうし一致（QQ）。γ_1(0) = 1
+PASS (Y,Z)=(2,3) 略記 c_1, c_2^*, s_2^* が def_cosh_sinh の値と一致
+PASS (Y,Z)=(2,3) 組み込みの cosh(log r)（exp で書き直して簡約）とも一致
+PASS (Y,Z)=(2,3) gamma1_lower_bound_all_theta の当てはめ: γ_1(0) = 1 ≥ 1
+PASS (Y,Z)=(2,3) e(0) ≥ 0: t = e(0)（exp t = r）
+PASS (Y,Z)=(2,3) 含意の前件: t ≥ 0（exp t = 1 ≥ 1）かつ cosh t = γ_1(0)
+PASS (Y,Z)=(2,3) arccosh_properties (3): arccosh(γ_1(0)) = log w の w = γ_1(0) + √(γ_1(0)^2 - 1) が exp t と一致（AA）
+PASS (Y,Z)=(2,3) 主張: γ(0) = |e(0)|（ボールで照合。厳密な根拠は上の AA の一致）
+PASS (Y,Z)=(3,2) 第一の等式の鎖 9 行が隣どうし一致（QQ）。γ_1(0) = 1
+PASS (Y,Z)=(3,2) 略記 c_1, c_2^*, s_2^* が def_cosh_sinh の値と一致
+PASS (Y,Z)=(3,2) 組み込みの cosh(log r)（exp で書き直して簡約）とも一致
+PASS (Y,Z)=(3,2) gamma1_lower_bound_all_theta の当てはめ: γ_1(0) = 1 ≥ 1
+PASS (Y,Z)=(3,2) e(0) ≥ 0: t = e(0)（exp t = r）
+PASS (Y,Z)=(3,2) 含意の前件: t ≥ 0（exp t = 1 ≥ 1）かつ cosh t = γ_1(0)
+PASS (Y,Z)=(3,2) arccosh_properties (3): arccosh(γ_1(0)) = log w の w = γ_1(0) + √(γ_1(0)^2 - 1) が exp t と一致（AA）
+PASS (Y,Z)=(3,2) 主張: γ(0) = |e(0)|（ボールで照合。厳密な根拠は上の AA の一致）
+PASS (Y,Z)=(3/2,5) 第一の等式の鎖 9 行が隣どうし一致（QQ）。γ_1(0) = 1
+PASS (Y,Z)=(3/2,5) 略記 c_1, c_2^*, s_2^* が def_cosh_sinh の値と一致
+PASS (Y,Z)=(3/2,5) 組み込みの cosh(log r)（exp で書き直して簡約）とも一致
+PASS (Y,Z)=(3/2,5) gamma1_lower_bound_all_theta の当てはめ: γ_1(0) = 1 ≥ 1
+PASS (Y,Z)=(3/2,5) e(0) ≥ 0: t = e(0)（exp t = r）
+PASS (Y,Z)=(3/2,5) 含意の前件: t ≥ 0（exp t = 1 ≥ 1）かつ cosh t = γ_1(0)
+PASS (Y,Z)=(3/2,5) arccosh_properties (3): arccosh(γ_1(0)) = log w の w = γ_1(0) + √(γ_1(0)^2 - 1) が exp t と一致（AA）
+PASS (Y,Z)=(3/2,5) 主張: γ(0) = |e(0)|（ボールで照合。厳密な根拠は上の AA の一致）
+PASS (Y,Z)=(8,9/7) 第一の等式の鎖 9 行が隣どうし一致（QQ）。γ_1(0) = 1
+PASS (Y,Z)=(8,9/7) 略記 c_1, c_2^*, s_2^* が def_cosh_sinh の値と一致
+PASS (Y,Z)=(8,9/7) 組み込みの cosh(log r)（exp で書き直して簡約）とも一致
+PASS (Y,Z)=(8,9/7) gamma1_lower_bound_all_theta の当てはめ: γ_1(0) = 1 ≥ 1
+PASS (Y,Z)=(8,9/7) e(0) ≥ 0: t = e(0)（exp t = r）
+PASS (Y,Z)=(8,9/7) 含意の前件: t ≥ 0（exp t = 1 ≥ 1）かつ cosh t = γ_1(0)
+PASS (Y,Z)=(8,9/7) arccosh_properties (3): arccosh(γ_1(0)) = log w の w = γ_1(0) + √(γ_1(0)^2 - 1) が exp t と一致（AA）
+PASS (Y,Z)=(8,9/7) 主張: γ(0) = |e(0)|（ボールで照合。厳密な根拠は上の AA の一致）
+PASS (Y,Z)=(3/2,3) 第一の等式の鎖 9 行が隣どうし一致（QQ）。γ_1(0) = 25/24
+PASS (Y,Z)=(3/2,3) 略記 c_1, c_2^*, s_2^* が def_cosh_sinh の値と一致
+PASS (Y,Z)=(3/2,3) 組み込みの cosh(log r)（exp で書き直して簡約）とも一致
+PASS (Y,Z)=(3/2,3) gamma1_lower_bound_all_theta の当てはめ: γ_1(0) = 25/24 ≥ 1
+PASS (Y,Z)=(3/2,3) e(0) ≥ 0: t = e(0)（exp t = r）
+PASS (Y,Z)=(3/2,3) 含意の前件: t ≥ 0（exp t = 4/3 ≥ 1）かつ cosh t = γ_1(0)
+PASS (Y,Z)=(3/2,3) arccosh_properties (3): arccosh(γ_1(0)) = log w の w = γ_1(0) + √(γ_1(0)^2 - 1) が exp t と一致（AA）
+PASS (Y,Z)=(3/2,3) 主張: γ(0) = |e(0)|（ボールで照合。厳密な根拠は上の AA の一致）
+PASS (Y,Z)=(5/4,2) 第一の等式の鎖 9 行が隣どうし一致（QQ）。γ_1(0) = 169/120
+PASS (Y,Z)=(5/4,2) 略記 c_1, c_2^*, s_2^* が def_cosh_sinh の値と一致
+PASS (Y,Z)=(5/4,2) 組み込みの cosh(log r)（exp で書き直して簡約）とも一致
+PASS (Y,Z)=(5/4,2) gamma1_lower_bound_all_theta の当てはめ: γ_1(0) = 169/120 ≥ 1
+PASS (Y,Z)=(5/4,2) e(0) ≥ 0: t = e(0)（exp t = r）
+PASS (Y,Z)=(5/4,2) 含意の前件: t ≥ 0（exp t = 12/5 ≥ 1）かつ cosh t = γ_1(0)
+PASS (Y,Z)=(5/4,2) arccosh_properties (3): arccosh(γ_1(0)) = log w の w = γ_1(0) + √(γ_1(0)^2 - 1) が exp t と一致（AA）
+PASS (Y,Z)=(5/4,2) 主張: γ(0) = |e(0)|（ボールで照合。厳密な根拠は上の AA の一致）
+PASS (Y,Z)=(101/100,7) 第一の等式の鎖 9 行が隣どうし一致（QQ）。γ_1(0) = 251809/242400
+PASS (Y,Z)=(101/100,7) 略記 c_1, c_2^*, s_2^* が def_cosh_sinh の値と一致
+PASS (Y,Z)=(101/100,7) 組み込みの cosh(log r)（exp で書き直して簡約）とも一致
+PASS (Y,Z)=(101/100,7) gamma1_lower_bound_all_theta の当てはめ: γ_1(0) = 251809/242400 ≥ 1
+PASS (Y,Z)=(101/100,7) e(0) ≥ 0: t = e(0)（exp t = r）
+PASS (Y,Z)=(101/100,7) 含意の前件: t ≥ 0（exp t = 400/303 ≥ 1）かつ cosh t = γ_1(0)
+PASS (Y,Z)=(101/100,7) arccosh_properties (3): arccosh(γ_1(0)) = log w の w = γ_1(0) + √(γ_1(0)^2 - 1) が exp t と一致（AA）
+PASS (Y,Z)=(101/100,7) 主張: γ(0) = |e(0)|（ボールで照合。厳密な根拠は上の AA の一致）
+PASS (Y,Z)=(4,3) 第一の等式の鎖 9 行が隣どうし一致（QQ）。γ_1(0) = 5/4
+PASS (Y,Z)=(4,3) 略記 c_1, c_2^*, s_2^* が def_cosh_sinh の値と一致
+PASS (Y,Z)=(4,3) 組み込みの cosh(log r)（exp で書き直して簡約）とも一致
+PASS (Y,Z)=(4,3) gamma1_lower_bound_all_theta の当てはめ: γ_1(0) = 5/4 ≥ 1
+PASS (Y,Z)=(4,3) e(0) < 0: cosh t = cosh(-e(0)) = cosh e(0)（exp(-e(0)) = 1/r）
+PASS (Y,Z)=(4,3) 含意の前件: t ≥ 0（exp t = 2 ≥ 1）かつ cosh t = γ_1(0)
+PASS (Y,Z)=(4,3) arccosh_properties (3): arccosh(γ_1(0)) = log w の w = γ_1(0) + √(γ_1(0)^2 - 1) が exp t と一致（AA）
+PASS (Y,Z)=(4,3) 主張: γ(0) = |e(0)|（ボールで照合。厳密な根拠は上の AA の一致）
+PASS (Y,Z)=(4,3) 対照: e(0) < 0 では cosh e(0) = γ_1(0) でも e(0) ≠ γ(0)（絶対値が要る）
+PASS (Y,Z)=(9,9/8) 第一の等式の鎖 9 行が隣どうし一致（QQ）。γ_1(0) = 185/153
+PASS (Y,Z)=(9,9/8) 略記 c_1, c_2^*, s_2^* が def_cosh_sinh の値と一致
+PASS (Y,Z)=(9,9/8) 組み込みの cosh(log r)（exp で書き直して簡約）とも一致
+PASS (Y,Z)=(9,9/8) gamma1_lower_bound_all_theta の当てはめ: γ_1(0) = 185/153 ≥ 1
+PASS (Y,Z)=(9,9/8) e(0) ≥ 0: t = e(0)（exp t = r）
+PASS (Y,Z)=(9,9/8) 含意の前件: t ≥ 0（exp t = 17/9 ≥ 1）かつ cosh t = γ_1(0)
+PASS (Y,Z)=(9,9/8) arccosh_properties (3): arccosh(γ_1(0)) = log w の w = γ_1(0) + √(γ_1(0)^2 - 1) が exp t と一致（AA）
+PASS (Y,Z)=(9,9/8) 主張: γ(0) = |e(0)|（ボールで照合。厳密な根拠は上の AA の一致）
+PASS (Y,Z)=(50,21/20) 第一の等式の鎖 9 行が隣どうし一致（QQ）。γ_1(0) = 4181/4100
+PASS (Y,Z)=(50,21/20) 略記 c_1, c_2^*, s_2^* が def_cosh_sinh の値と一致
+PASS (Y,Z)=(50,21/20) 組み込みの cosh(log r)（exp で書き直して簡約）とも一致
+PASS (Y,Z)=(50,21/20) gamma1_lower_bound_all_theta の当てはめ: γ_1(0) = 4181/4100 ≥ 1
+PASS (Y,Z)=(50,21/20) e(0) < 0: cosh t = cosh(-e(0)) = cosh e(0)（exp(-e(0)) = 1/r）
+PASS (Y,Z)=(50,21/20) 含意の前件: t ≥ 0（exp t = 50/41 ≥ 1）かつ cosh t = γ_1(0)
+PASS (Y,Z)=(50,21/20) arccosh_properties (3): arccosh(γ_1(0)) = log w の w = γ_1(0) + √(γ_1(0)^2 - 1) が exp t と一致（AA）
+PASS (Y,Z)=(50,21/20) 主張: γ(0) = |e(0)|（ボールで照合。厳密な根拠は上の AA の一致）
+PASS (Y,Z)=(50,21/20) 対照: e(0) < 0 では cosh e(0) = γ_1(0) でも e(0) ≠ γ(0)（絶対値が要る）
+PASS 結合定数の組は e(0) < 0、= 0、> 0 の三通りを全て含む
+-- gamma_at_zero_is_abs_zero_mode_energy: 具体値: 83/83 PASS
+RESULT: PASS

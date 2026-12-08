@@ -180,7 +180,7 @@
 4. **添字の周期性は文字どおり同じ定理である。**
    既存の `NecSuf.transform_periodic`（重み `w_j`・周波数 `a_j` が任意、仮定は `ζ^M = 1` だけ）に
    `w_j = ξ^{-j}`, `a_j = j`, `ζ = ξ^2` を入れると `check(Z)_{μ+M} = check(Z)_μ` になる。
-   整数運動量版 `hatZ_hatY_M_periodicity` は同じ定理に `w_j = ±1` を入れたものである。
+   整数運動量版 `integer_momentum_phase_periodicity` は同じ定理に `w_j = ±1` を入れたものである。
 
 5. **交換関係 (A)〜(D) の具体版は、人手証明どおりサイトごとの交換関係から和へまとめて出す。**
    `H` を `check(Z), check(Y)` の和で表してから `NecSuf.CliffordTriple`（3 族 `z, z', y` と反交換子の値 `Dz, Dz', Dy`）に

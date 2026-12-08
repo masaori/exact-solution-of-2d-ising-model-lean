@@ -1,0 +1,88 @@
+== Step 2・Step 3（sin θ_μ = 0 が要求すること）
+PASS M=2 μ=1: 2μ = kM の k = 1 は奇数
+PASS M=2 μ=1: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=2 μ=1: cos(kπ) = (-1)^k
+PASS M=2 μ=1: (-1)^k = -1（k は奇数）
+PASS M=4 μ=2: 2μ = kM の k = 1 は奇数
+PASS M=4 μ=2: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=4 μ=2: cos(kπ) = (-1)^k
+PASS M=4 μ=2: (-1)^k = -1（k は奇数）
+PASS M=6 μ=3: 2μ = kM の k = 1 は奇数
+PASS M=6 μ=3: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=6 μ=3: cos(kπ) = (-1)^k
+PASS M=6 μ=3: (-1)^k = -1（k は奇数）
+PASS M=8 μ=4: 2μ = kM の k = 1 は奇数
+PASS M=8 μ=4: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=8 μ=4: cos(kπ) = (-1)^k
+PASS M=8 μ=4: (-1)^k = -1（k は奇数）
+PASS M=10 μ=5: 2μ = kM の k = 1 は奇数
+PASS M=10 μ=5: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=10 μ=5: cos(kπ) = (-1)^k
+PASS M=10 μ=5: (-1)^k = -1（k は奇数）
+PASS M=12 μ=6: 2μ = kM の k = 1 は奇数
+PASS M=12 μ=6: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=12 μ=6: cos(kπ) = (-1)^k
+PASS M=12 μ=6: (-1)^k = -1（k は奇数）
+PASS M=14 μ=7: 2μ = kM の k = 1 は奇数
+PASS M=14 μ=7: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=14 μ=7: cos(kπ) = (-1)^k
+PASS M=14 μ=7: (-1)^k = -1（k は奇数）
+PASS M=16 μ=8: 2μ = kM の k = 1 は奇数
+PASS M=16 μ=8: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=16 μ=8: cos(kπ) = (-1)^k
+PASS M=16 μ=8: (-1)^k = -1（k は奇数）
+PASS M=18 μ=9: 2μ = kM の k = 1 は奇数
+PASS M=18 μ=9: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=18 μ=9: cos(kπ) = (-1)^k
+PASS M=18 μ=9: (-1)^k = -1（k は奇数）
+PASS M=20 μ=10: 2μ = kM の k = 1 は奇数
+PASS M=20 μ=10: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=20 μ=10: cos(kπ) = (-1)^k
+PASS M=20 μ=10: (-1)^k = -1（k は奇数）
+PASS M=22 μ=11: 2μ = kM の k = 1 は奇数
+PASS M=22 μ=11: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=22 μ=11: cos(kπ) = (-1)^k
+PASS M=22 μ=11: (-1)^k = -1（k は奇数）
+PASS M=24 μ=12: 2μ = kM の k = 1 は奇数
+PASS M=24 μ=12: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=24 μ=12: cos(kπ) = (-1)^k
+PASS M=24 μ=12: (-1)^k = -1（k は奇数）
+PASS M=26 μ=13: 2μ = kM の k = 1 は奇数
+PASS M=26 μ=13: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=26 μ=13: cos(kπ) = (-1)^k
+PASS M=26 μ=13: (-1)^k = -1（k は奇数）
+PASS M=28 μ=14: 2μ = kM の k = 1 は奇数
+PASS M=28 μ=14: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=28 μ=14: cos(kπ) = (-1)^k
+PASS M=28 μ=14: (-1)^k = -1（k は奇数）
+PASS M=30 μ=15: 2μ = kM の k = 1 は奇数
+PASS M=30 μ=15: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=30 μ=15: cos(kπ) = (-1)^k
+PASS M=30 μ=15: (-1)^k = -1（k は奇数）
+PASS M=32 μ=16: 2μ = kM の k = 1 は奇数
+PASS M=32 μ=16: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=32 μ=16: cos(kπ) = (-1)^k
+PASS M=32 μ=16: (-1)^k = -1（k は奇数）
+PASS M=34 μ=17: 2μ = kM の k = 1 は奇数
+PASS M=34 μ=17: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=34 μ=17: cos(kπ) = (-1)^k
+PASS M=34 μ=17: (-1)^k = -1（k は奇数）
+PASS M=36 μ=18: 2μ = kM の k = 1 は奇数
+PASS M=36 μ=18: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=36 μ=18: cos(kπ) = (-1)^k
+PASS M=36 μ=18: (-1)^k = -1（k は奇数）
+PASS M=38 μ=19: 2μ = kM の k = 1 は奇数
+PASS M=38 μ=19: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=38 μ=19: cos(kπ) = (-1)^k
+PASS M=38 μ=19: (-1)^k = -1（k は奇数）
+PASS M=40 μ=20: 2μ = kM の k = 1 は奇数
+PASS M=40 μ=20: cos θ_μ = cos(kπ)（θ_μ = kπ）
+PASS M=40 μ=20: cos(kπ) = (-1)^k
+PASS M=40 μ=20: (-1)^k = -1（k は奇数）
+PASS M_col = 2..40 の全 μ ∈ M̂° で Step 2 の五行の真偽が一致（不一致 0 件）
+PASS k = 2l（l = -20..20）の含意の鎖 4 行がすべて成り立ち、M̂° の μ で 2μ = 2lM となる組は無い（不成立 0 件）
+PASS sin θ_μ = 0 となる組は M_col が偶数で μ = M_col/2 のときだけで 20 個あり、Step 2・Step 3 の鎖は空でない
+PASS cos(kπ) = (-1)^k（k = -9..9）
+PASS 対照: 零モード μ = M_col（M_col = 2..10）では sin θ_M = 0、k = 2 は偶数、cos θ_M = 1、μ = 1·M_col ∉ M̂°
+-- Step 2・Step 3（sin θ_μ = 0 が要求すること）: 85/85 PASS
+RESULT: PASS
