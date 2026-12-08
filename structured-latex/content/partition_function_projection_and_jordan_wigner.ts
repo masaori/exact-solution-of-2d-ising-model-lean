@@ -1199,11 +1199,7 @@ c_i^*&>0
         math(String.raw`\exp`),
         " は写像であるから、これが示されれば ",
         math(String.raw`\exp`),
-        " の値も等しく、主張が従う（したがって ",
-        ref("theorem_exp_product"),
-        " のような ",
-        math(String.raw`\exp`),
-        " の分解は用いない）。",
+        " の値も等しく、主張が従う。",
       ]),
       paragraph([
         "以下、",
