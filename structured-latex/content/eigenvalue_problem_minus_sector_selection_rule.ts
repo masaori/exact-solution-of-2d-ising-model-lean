@@ -499,6 +499,7 @@ c+c
 = \left(2\exp(-K_2)\cosh K_1\right)^{M_{\mathrm{col}}} - \left(2\exp(K_2)\sinh K_1\right)^{M_{\mathrm{col}}}`,
     },
     labels: ["trace_of_epsilon_V_minus"],
+    lean: ["Ising2D.trace_of_epsilon_V_minus", "Ising2D.trace_epsilon_VMinusOfTransfer_eq_spin_sums", "Ising2D.spin_sums_difference_eq_closed_form", "Ising2D.trace_epsilon_VMinusOfTransfer", "Ising2D.epsilon_mul_V1minus_eq", "Ising2D.V1minus_eq_exp_openChainD0_mul_exp", "Ising2D.exp_neg_epsilon_mul_boundaryG", "Ising2D.smul_neg_epsilon_mul_boundaryG_pow_of_even", "Ising2D.smul_neg_epsilon_mul_boundaryG_pow_of_odd", "Ising2D.epsilon_mul_neg_epsilon_mul_boundaryG", "Ising2D.I_mul_smul_H1minus", "Ising2D.commute_openChainD0_neg_epsilon_mul_boundaryG", "Ising2D.openChainD0_mul_smul_neg_epsilon_mul_boundaryG", "Ising2D.smul_neg_epsilon_mul_boundaryG_mul_smul_openChainD0", "Ising2D.neg_epsilon_mul_boundaryG_mul_self", "Ising2D.pow_two_mul_of_mul_self_eq_one", "Ising2D.pow_two_mul_add_one_of_mul_self_eq_one", "Ising2D.epsilon_mul_smul_H1minus", "Ising2D.epsilon_mul_V1minus"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
