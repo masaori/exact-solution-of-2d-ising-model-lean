@@ -16325,4 +16325,3899 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
     conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE +
           " ノートの note_evenEigen_005_…_008_claim_joint_eigenspace_decomposition を、(+) の側の check_joint_eigenspace_decomposition の (1)〜(4) と同じ証明で書いた。ノートの (5)（直和性）は、(+) の側と同じく本文の後の段が使わないので置かなかった。ノートの tr(Q_ε) = 2^{M−m}（臨界点で 2）は、零モードを含めた 𝓜̂ 全体の積なので 1 になり、2^{M_col} 個の同時固有空間はどれも 1 次元である。"] },
   },
+  {
+    id: "minus_sector_claim_hat_X_in_number_operators",
+    kind: "claim",
+    title: { tex: String.raw`\hat{X} \text{ と } \hat{V}' \text{ の } \hat{n}_\mu \text{ による表示}` },
+    labels: ["hat_X_in_number_operators"],
+    statement: [
+      paragraph([
+        ref("def_hat_Vprime"),
+        " の ",
+        math(String.raw`\hat\varepsilon_\mu \in \mathbb{R}`),
+        "・",
+        math(String.raw`\hat{X}`),
+        "・",
+        math(String.raw`\hat{V}'`),
+        " と ",
+        ref("def_hat_number_operator"),
+        " の ",
+        math(String.raw`\hat{n}_\mu`),
+        "（",
+        math(String.raw`\mu \in \hat{\mathcal{M}}`),
+        "。",
+        ref("def_hat_index_set"),
+        "）について、",
+        math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        " と書くと",
+      ]),
+      displayMath(
+        String.raw`\hat{X} = \sum_{\mu \in \hat{\mathcal{M}}} \left(\hat\varepsilon_\mu\right)_{\mathbb{C}}
+\left(\hat{n}_\mu - \left(\tfrac12\right)_{\mathbb{C}} I\right),
+\qquad
+\hat{V}' = \exp\!\left(\hat{X}\right)`,
+      ),
+      paragraph([
+        "が成り立つ（",
+        math(String.raw`(\cdot)_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の像。",
+        ref("def_hat_Vprime"),
+        " と同じく、以降の本文はこの式を ",
+        math(String.raw`\hat{X} = \sum_{\mu \in \hat{\mathcal{M}}} \hat\varepsilon_\mu\left(\hat{n}_\mu - \tfrac12 I\right)`),
+        " とも書く）。",
+        math(String.raw`\mu`),
+        " は零モード ",
+        math(String.raw`\mu = M_{\mathrm{col}}`),
+        " を含めて ",
+        math(String.raw`\hat{\mathcal{M}}`),
+        " を例外なく走り、零モードの項の係数は符号つきの ",
+        math(String.raw`\hat\varepsilon_{M_{\mathrm{col}}} = e(0)`),
+        " である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`\mu \in \hat{\mathcal{M}}`),
+        " のすべてについて ",
+        math(String.raw`\hat{n}_\mu`),
+        " は定義されている（",
+        ref("def_hat_number_operator"),
+        "）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{X}
+&= \sum_{\mu \in \hat{\mathcal{M}}} \left(\hat\varepsilon_\mu\right)_{\mathbb{C}}
+\left(\hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu} - \left(\tfrac12\right)_{\mathbb{C}} I\right)
+&&(\because\ \blkref{def_hat_Vprime}\ \text{の}\ \hat{X}\ \text{の定義}) \\
+&= \sum_{\mu \in \hat{\mathcal{M}}} \left(\hat\varepsilon_\mu\right)_{\mathbb{C}}
+\left(\hat{n}_\mu - \left(\tfrac12\right)_{\mathbb{C}} I\right)
+&&(\because\ \text{各項へ}\ \blkref{def_hat_number_operator}\ \text{の}\ \hat{n}_\mu := \hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\hat{V}' = \exp\!\left(\hat{X}\right)
+\qquad (\because\ \blkref{def_hat_Vprime}\ \text{の}\ \hat{V}'\ \text{の定義})`,
+      ),
+    ],
+    conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " (+) の側の def_check_number_operator の (2)（X̌・V̌' の ň_μ による表示）に当たる主張を、def_hat_Vprime と def_hat_number_operator から独立させた。和は零モード μ = M_col を含めて 𝓜̂ 全体を走り、零モードの係数は符号つきの e(0) である。"] },
+  },
+  {
+    id: "minus_sector_claim_eigenvalues_of_hat_Vprime",
+    kind: "claim",
+    title: { tex: String.raw`\hat{V}' \text{ の固有値}` },
+    labels: ["eigenvalues_of_hat_Vprime"],
+    statement: [
+      paragraph([
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " に対して",
+      ]),
+      displayMath(
+        String.raw`\hat{g}(\epsilon) := \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu
+\left(\epsilon_\mu - \tfrac{1}{2}\right) \in \mathbb{R}`,
+      ),
+      paragraph([
+        "とおく（",
+        math(String.raw`\hat\varepsilon_\mu \in \mathbb{R}`),
+        " は ",
+        ref("def_hat_Vprime"),
+        " の符号つきの値で、零モード ",
+        math(String.raw`\mu = M_{\mathrm{col}}`),
+        " では ",
+        math(String.raw`e(0)`),
+        " である。和は ",
+        ref("def_finite_sum_of_real_numbers"),
+        " の ",
+        math(String.raw`\mathbb{R}`),
+        " の有限和である）。このとき",
+      ]),
+      displayMath(
+        String.raw`\hat{V}'\,\hat{Q}_\epsilon = \hat{Q}_\epsilon\,\hat{V}'
+= \exp(\hat{g}(\epsilon))\,\hat{Q}_\epsilon`,
+      ),
+      paragraph([
+        "が成り立つ。右辺は、実数 ",
+        math(String.raw`\exp(\hat{g}(\epsilon))`),
+        " を ",
+        ref("inclusion_rr_to_cc"),
+        " で ",
+        math(String.raw`\mathbb{C}`),
+        " の元 ",
+        math(String.raw`(\exp(\hat{g}(\epsilon)))_{\mathbb{C}}`),
+        " にして掛けた行列である。すなわち ",
+        math(String.raw`\mathrm{im}\,\hat{Q}_\epsilon`),
+        " の 0 でない各元は ",
+        math(String.raw`\hat{V}'`),
+        " の固有値 ",
+        math(String.raw`(\exp(\hat{g}(\epsilon)))_{\mathbb{C}}`),
+        " の固有ベクトルである。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "Step 1（",
+        math(String.raw`\hat{X}\hat{Q}_\epsilon = \hat{g}(\epsilon)\hat{Q}_\epsilon`),
+        "）。",
+        math(String.raw`\hat{\mathcal{M}} = \{1,\dots,M_{\mathrm{col}}\}`),
+        "（",
+        ref("def_hat_index_set"),
+        "）なので、",
+        ref("hat_X_in_number_operators"),
+        " の ",
+        math(String.raw`\hat{X}`),
+        " の和は ",
+        ref("def_finite_sum_of_matrices"),
+        " の ",
+        math(String.raw`\sum_{\mu=1}^{M_{\mathrm{col}}}`),
+        " である。以下の鎖で、和の各項へ同じ主張を同時に適用する行は「各項へ」と書く。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{X}\hat{Q}_\epsilon
+&= \left(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{n}_\mu - \tfrac12 I\right)\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{hat_X_in_number_operators}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \left(\left(\hat\varepsilon_\mu\left(\hat{n}_\mu - \tfrac12 I\right)\right)\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{finite_sum_of_matrices_distributes_in_left_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ (X_1,\dots,X_r) \to (\hat\varepsilon_1(\hat{n}_1 - \tfrac12 I),\dots,\hat\varepsilon_{M_{\mathrm{col}}}(\hat{n}_{M_{\mathrm{col}}} - \tfrac12 I)),\ C \to \hat{Q}_\epsilon)\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\left(\hat{n}_\mu - \tfrac12 I\right)\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ a \to \hat\varepsilon_\mu,\ A \to \hat{n}_\mu - \tfrac12 I,\ B \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\left(\hat{n}_\mu + \left(-\left(\tfrac12 I\right)\right)\right)\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{matrix_difference_is_sum_with_negation}\ (m,n \to 2^{M_{\mathrm{col}}},\ A \to \hat{n}_\mu,\ B \to \tfrac12 I)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{n}_\mu\hat{Q}_\epsilon + \left(-\left(\tfrac12 I\right)\right)\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{mat_mult_distributes_over_sum_in_left_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ A \to \hat{n}_\mu,\ B \to -\left(\tfrac12 I\right),\ C \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{n}_\mu\hat{Q}_\epsilon + \left(-\left(\left(\tfrac12 I\right)\hat{Q}_\epsilon\right)\right)\right)
+   \quad \left(\because\ \blkref{negation_factors_out_of_left_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ A \to \tfrac12 I,\ B \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{n}_\mu\hat{Q}_\epsilon - \left(\tfrac12 I\right)\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{matrix_difference_is_sum_with_negation}\ (m,n \to 2^{M_{\mathrm{col}}},\ A \to \hat{n}_\mu\hat{Q}_\epsilon,\ B \to \left(\tfrac12 I\right)\hat{Q}_\epsilon)\ \text{を右辺から左辺へ、各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{n}_\mu\hat{Q}_\epsilon - \tfrac12\left(I\hat{Q}_\epsilon\right)\right)
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ a \to \tfrac12,\ A \to I,\ B \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{n}_\mu\hat{Q}_\epsilon - \tfrac12\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (m,n \to 2^{M_{\mathrm{col}}},\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu\hat{Q}_\epsilon - \tfrac12\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{hat_joint_eigenspace_decomposition}\ (3)\ \text{の}\ \hat{n}_\nu\hat{Q}_\epsilon = \epsilon_\nu\hat{Q}_\epsilon\ (\nu \to \mu)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\left(\epsilon_\mu - \tfrac12\right)\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{difference_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to \epsilon_\mu,\ b \to \tfrac12,\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to \hat\varepsilon_\mu,\ b \to \epsilon_\mu - \tfrac12,\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \left(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ (c_1,\dots,c_r) \to (\hat\varepsilon_1(\epsilon_1 - \tfrac12),\dots,\hat\varepsilon_{M_{\mathrm{col}}}(\epsilon_{M_{\mathrm{col}}} - \tfrac12)),\ A \to \hat{Q}_\epsilon)\right) \\
+&= \hat{g}(\epsilon)\,\hat{Q}_\epsilon
+   \quad (\because \hat{g} \text{ の定義})
+\end{aligned}`,
+      ),
+      paragraph([
+        "右から掛ける形 ",
+        math(String.raw`\hat{Q}_\epsilon\hat{X} = \hat{g}(\epsilon)\hat{Q}_\epsilon`),
+        " も、",
+        ref("hat_joint_eigenspace_decomposition"),
+        " (3) の ",
+        math(String.raw`\hat{Q}_\epsilon\hat{n}_\nu = \epsilon_\nu\hat{Q}_\epsilon`),
+        " を使って同じ形の鎖で示す。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{Q}_\epsilon\hat{X}
+&= \hat{Q}_\epsilon\left(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{n}_\mu - \tfrac12 I\right)\right)
+   \quad \left(\because\ \blkref{hat_X_in_number_operators}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \left(\hat{Q}_\epsilon\left(\hat\varepsilon_\mu\left(\hat{n}_\mu - \tfrac12 I\right)\right)\right)
+   \quad \left(\because\ \blkref{finite_sum_of_matrices_distributes_in_right_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ C \to \hat{Q}_\epsilon,\ (X_1,\dots,X_r) \to (\hat\varepsilon_1(\hat{n}_1 - \tfrac12 I),\dots,\hat\varepsilon_{M_{\mathrm{col}}}(\hat{n}_{M_{\mathrm{col}}} - \tfrac12 I)))\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{Q}_\epsilon\left(\hat{n}_\mu - \tfrac12 I\right)\right)
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ a \to \hat\varepsilon_\mu,\ A \to \hat{Q}_\epsilon,\ B \to \hat{n}_\mu - \tfrac12 I)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{Q}_\epsilon\left(\hat{n}_\mu + \left(-\left(\tfrac12 I\right)\right)\right)\right)
+   \quad \left(\because\ \blkref{matrix_difference_is_sum_with_negation}\ (m,n \to 2^{M_{\mathrm{col}}},\ A \to \hat{n}_\mu,\ B \to \tfrac12 I)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{Q}_\epsilon\hat{n}_\mu + \hat{Q}_\epsilon\left(-\left(\tfrac12 I\right)\right)\right)
+   \quad \left(\because\ \blkref{mat_mult_distributes_over_sum_in_right_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ A \to \hat{Q}_\epsilon,\ B \to \hat{n}_\mu,\ C \to -\left(\tfrac12 I\right))\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{Q}_\epsilon\hat{n}_\mu + \left(-\left(\hat{Q}_\epsilon\left(\tfrac12 I\right)\right)\right)\right)
+   \quad \left(\because\ \blkref{negation_factors_out_of_right_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ A \to \hat{Q}_\epsilon,\ B \to \tfrac12 I)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{Q}_\epsilon\hat{n}_\mu - \hat{Q}_\epsilon\left(\tfrac12 I\right)\right)
+   \quad \left(\because\ \blkref{matrix_difference_is_sum_with_negation}\ (m,n \to 2^{M_{\mathrm{col}}},\ A \to \hat{Q}_\epsilon\hat{n}_\mu,\ B \to \hat{Q}_\epsilon\left(\tfrac12 I\right))\ \text{を右辺から左辺へ、各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{Q}_\epsilon\hat{n}_\mu - \tfrac12\left(\hat{Q}_\epsilon I\right)\right)
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ a \to \tfrac12,\ A \to \hat{Q}_\epsilon,\ B \to I)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\hat{Q}_\epsilon\hat{n}_\mu - \tfrac12\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\ (m,n \to 2^{M_{\mathrm{col}}},\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu\hat{Q}_\epsilon - \tfrac12\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{hat_joint_eigenspace_decomposition}\ (3)\ \text{の}\ \hat{Q}_\epsilon\hat{n}_\nu = \epsilon_\nu\hat{Q}_\epsilon\ (\nu \to \mu)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\left(\epsilon_\mu - \tfrac12\right)\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{difference_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to \epsilon_\mu,\ b \to \tfrac12,\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to \hat\varepsilon_\mu,\ b \to \epsilon_\mu - \tfrac12,\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \left(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ (c_1,\dots,c_r) \to (\hat\varepsilon_1(\epsilon_1 - \tfrac12),\dots,\hat\varepsilon_{M_{\mathrm{col}}}(\epsilon_{M_{\mathrm{col}}} - \tfrac12)),\ A \to \hat{Q}_\epsilon)\right) \\
+&= \hat{g}(\epsilon)\,\hat{Q}_\epsilon
+   \quad (\because \hat{g} \text{ の定義})
+\end{aligned}`,
+      ),
+      paragraph([
+        "とくに ",
+        math(String.raw`\hat{X}\hat{Q}_\epsilon = \hat{Q}_\epsilon\hat{X}`),
+        "（両者が同じ ",
+        math(String.raw`\hat{g}(\epsilon)\hat{Q}_\epsilon`),
+        " に等しい）である。",
+      ]),
+      paragraph([
+        "Step 2（",
+        math(String.raw`\hat{X}^k\hat{Q}_\epsilon = \hat{g}(\epsilon)^k\hat{Q}_\epsilon`),
+        "）。行列の冪は ",
+        ref("def_exp"),
+        " (1) の ",
+        math(String.raw`A^0 := I`),
+        "、",
+        math(String.raw`A^{m+1} := A^m A`),
+        " による。数の冪は本証明で ",
+        math(String.raw`\hat{g}(\epsilon)^0 := 1`),
+        "、",
+        math(String.raw`\hat{g}(\epsilon)^{k+1} := \hat{g}(\epsilon)^k\,\hat{g}(\epsilon)`),
+        "（",
+        math(String.raw`k \in \mathbb{Z}_{\geq 0}`),
+        "）と定める。",
+        math(String.raw`k`),
+        " に関する帰納法。",
+        math(String.raw`k = 0`),
+        " では",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{X}^0\hat{Q}_\epsilon
+&= I\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\ (A \to \hat{X})\right) \\
+&= \hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (m,n \to 2^{M_{\mathrm{col}}},\ A \to \hat{Q}_\epsilon)\right) \\
+&= 1\,\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{scalar_multiple_by_one}\ (m,n \to 2^{M_{\mathrm{col}}},\ A \to \hat{Q}_\epsilon)\ \text{を右辺から左辺へ}\right) \\
+&= \hat{g}(\epsilon)^0\hat{Q}_\epsilon
+   \quad (\because \hat{g}(\epsilon)^0 := 1)
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`\hat{X}^k\hat{Q}_\epsilon = \hat{g}(\epsilon)^k\hat{Q}_\epsilon`),
+        " を仮定すると",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{X}^{k+1}\hat{Q}_\epsilon
+&= \left(\hat{X}^k\hat{X}\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^m A\ (m \to k,\ A \to \hat{X})\right) \\
+&= \hat{X}^k\left(\hat{X}\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{mat_mult_associative}\ (m,n,p,q \to 2^{M_{\mathrm{col}}},\ A \to \hat{X}^k,\ B \to \hat{X},\ C \to \hat{Q}_\epsilon)\right) \\
+&= \hat{X}^k\left(\hat{g}(\epsilon)\,\hat{Q}_\epsilon\right)
+   \quad (\because \text{Step 1}) \\
+&= \hat{g}(\epsilon)\left(\hat{X}^k\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ a \to \hat{g}(\epsilon),\ A \to \hat{X}^k,\ B \to \hat{Q}_\epsilon)\right) \\
+&= \hat{g}(\epsilon)\left(\hat{g}(\epsilon)^k\hat{Q}_\epsilon\right)
+   \quad (\because \text{帰納法の仮定}) \\
+&= \left(\hat{g}(\epsilon)\,\hat{g}(\epsilon)^k\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to \hat{g}(\epsilon),\ b \to \hat{g}(\epsilon)^k,\ A \to \hat{Q}_\epsilon)\right) \\
+&= \left(\hat{g}(\epsilon)^k\,\hat{g}(\epsilon)\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \mathbb{C}\ \text{の積の交換律 }\blkref{complex_numbers_form_a_field}\right) \\
+&= \hat{g}(\epsilon)^{k+1}\hat{Q}_\epsilon
+   \quad (\because \hat{g}(\epsilon)^{k+1} := \hat{g}(\epsilon)^k\,\hat{g}(\epsilon))
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 3（指数関数へ）。",
+        ref("def_exp"),
+        " より ",
+        math(String.raw`\hat{V}' = \exp(\hat{X}) = \sum_{k=0}^{\infty}\frac{1}{k!}\hat{X}^k`),
+        " であり、この級数は ",
+        ref("matrix_exp_series_converges"),
+        " (1) により ",
+        ref("def_matrix_norm"),
+        " のノルムについて収束する。部分和を ",
+        math(String.raw`E_K := \sum_{k=0}^{K}\frac{1}{k!}\hat{X}^k`),
+        " と書く（",
+        math(String.raw`K \in \mathbb{Z}_{\geq 0}`),
+        "。和は ",
+        ref("def_finite_sum_of_matrices_from_index_zero"),
+        " による）。以下の鎖で、和の各項へ同じ主張を同時に適用する行は「各項へ」と書く。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+E_K \hat{Q}_\epsilon
+&= \left(\sum_{k=0}^{K}\frac{1}{k!}\hat{X}^k\right)\hat{Q}_\epsilon
+   \quad (\because E_K \text{ の定義}) \\
+&= \left(\sum_{j=1}^{K+1}\frac{1}{(j-1)!}\hat{X}^{j-1}\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{def_finite_sum_of_matrices_from_index_zero}\ (m,n \to 2^{M_{\mathrm{col}}},\ X_k \to \tfrac{1}{k!}\hat{X}^k)\right) \\
+&= \sum_{j=1}^{K+1}\left(\left(\frac{1}{(j-1)!}\hat{X}^{j-1}\right)\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{finite_sum_of_matrices_distributes_in_left_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ r \to K+1,\ (X_1,\dots,X_r) \to (\tfrac{1}{0!}\hat{X}^{0},\dots,\tfrac{1}{K!}\hat{X}^{K}),\ C \to \hat{Q}_\epsilon)\right) \\
+&= \sum_{j=1}^{K+1}\frac{1}{(j-1)!}\left(\hat{X}^{j-1}\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ a \to \tfrac{1}{(j-1)!},\ A \to \hat{X}^{j-1},\ B \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \sum_{j=1}^{K+1}\frac{1}{(j-1)!}\left(\hat{g}(\epsilon)^{j-1}\hat{Q}_\epsilon\right)
+   \quad (\because \text{Step 2}\ (k \to j-1)\ \text{を各項へ}) \\
+&= \sum_{j=1}^{K+1}\left(\frac{1}{(j-1)!}\hat{g}(\epsilon)^{j-1}\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to \tfrac{1}{(j-1)!},\ b \to \hat{g}(\epsilon)^{j-1},\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \left(\sum_{j=1}^{K+1}\frac{1}{(j-1)!}\hat{g}(\epsilon)^{j-1}\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ r \to K+1,\ (c_1,\dots,c_r) \to (\tfrac{1}{0!}\hat{g}(\epsilon)^{0},\dots,\tfrac{1}{K!}\hat{g}(\epsilon)^{K}),\ A \to \hat{Q}_\epsilon)\right) \\
+&= \left(\sum_{k=0}^{K}\frac{1}{k!}\hat{g}(\epsilon)^k\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{def_finite_sum_of_complex_numbers_from_index_zero}\ (z_k \to \tfrac{1}{k!}\hat{g}(\epsilon)^k)\ \text{を右辺から左辺へ}\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`K \to \infty`),
+        " の極限を取る。極限は ",
+        ref("def_matrix_norm"),
+        " の意味であり、行列の列の ",
+        math(String.raw`\lim`),
+        " は ",
+        ref("matrix_norm_triangle_inequality"),
+        " (4) により一意に定まる極限を表す。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{V}'\,\hat{Q}_\epsilon
+&= \left(\lim_{K\to\infty} E_K\right)\hat{Q}_\epsilon
+   \quad (\because \hat{V}' = \exp(\hat{X}) \text{ は部分和 } E_K \text{ の極限。}\blkref{def_exp}\text{ と }\blkref{matrix_exp_series_converges}\ (1)\ (N \to K,\ A \to \hat{X})) \\
+&= \lim_{K\to\infty}\left(E_K\,\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \blkref{matrix_multiplication_continuity}\ (\text{係数の集合 } K \to \mathbb{C},\ n \to 2^{M_{\mathrm{col}}},\ (A_N)_N \to (E_N)_N,\ A \to \hat{V}',\ B \to \hat{Q}_\epsilon)\right) \\
+&= \lim_{K\to\infty}\left(\left(\sum_{k=0}^{K}\frac{1}{k!}\hat{g}(\epsilon)^k\right)
+   \hat{Q}_\epsilon\right)
+   \quad (\because \text{上の部分和の鎖を各 } K \text{ へ}) \\
+&= \lim_{K\to\infty}\left(\left(\sum_{k=0}^{K}\frac{1}{k!}\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)^k\right)
+   \hat{Q}_\epsilon\right)
+   \quad \left(\because\ \text{鎖の係数 } \hat{g}(\epsilon) \in \mathbb{R} \text{ は }\blkref{inclusion_rr_to_cc}\text{ の } \hat{g}(\epsilon)_{\mathbb{C}} \text{ として掛けている}\right) \\
+&= \lim_{K\to\infty}\left(\left(\sum_{k=0}^{K}\frac{\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)^k}{k!}\right)
+   \hat{Q}_\epsilon\right)
+   \quad \left(\because\ \tfrac{1}{k!}\,z = z \cdot \tfrac{1}{k!} =: \tfrac{z}{k!}\ (z \in \mathbb{C}\text{。乗法の可換律と、}\blkref{scalar_exp_is_limit_of_partial_sums}\text{ の部分和の項の書き方})\ \text{を各項へ}\right) \\
+&= \exp\!\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{scalar_exp_is_limit_of_partial_sums}\ (\text{係数の集合 } K \to \mathbb{C},\ x \to \hat{g}(\epsilon)_{\mathbb{C}})\ \text{の極限 } c_N \to c \text{ を仮定に置いた}\ \blkref{scalar_sequence_times_matrix_converges}\ (n \to 2^{M_{\mathrm{col}}},\ c_N \to \textstyle\sum_{k=0}^{N}\frac{(\hat{g}(\epsilon)_{\mathbb{C}})^k}{k!},\ c \to \exp(\hat{g}(\epsilon)_{\mathbb{C}}),\ A \to \hat{Q}_\epsilon)\ \text{と、}\blkref{matrix_norm_triangle_inequality}\ (4)\right) \\
+&= \left(\exp(\hat{g}(\epsilon))\right)_{\mathbb{C}}\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{complex_exp_of_real_argument}\ (x \to \hat{g}(\epsilon))\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 3'（右から掛ける形）。Step 1 の ",
+        math(String.raw`\hat{Q}_\epsilon\hat{X} = \hat{g}(\epsilon)\hat{Q}_\epsilon`),
+        " から、", math(String.raw`k`), " に関する帰納法を行う（冪は Step 2 と同じ）。",
+        math(String.raw`k=0`), " では",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{Q}_\epsilon\hat{X}^0
+&= \hat{Q}_\epsilon I
+   \quad \left(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\ (A \to \hat{X})\right) \\
+&= \hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\ (m,n \to 2^{M_{\mathrm{col}}},\ A \to \hat{Q}_\epsilon)\right) \\
+&= 1\,\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{scalar_multiple_by_one}\ (m,n \to 2^{M_{\mathrm{col}}},\ A \to \hat{Q}_\epsilon)\ \text{を右辺から左辺へ}\right) \\
+&= \hat{g}(\epsilon)^0\hat{Q}_\epsilon
+   \quad (\because \hat{g}(\epsilon)^0 := 1)
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`\hat{Q}_\epsilon\hat{X}^k=\hat{g}(\epsilon)^k\hat{Q}_\epsilon`),
+        " を仮定すると",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{Q}_\epsilon\hat{X}^{k+1}
+&= \hat{Q}_\epsilon\left(\hat{X}^k\hat{X}\right)
+   \quad \left(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^m A\ (m \to k,\ A \to \hat{X})\right) \\
+&= \left(\hat{Q}_\epsilon\hat{X}^k\right)\hat{X}
+   \quad \left(\because\ \blkref{mat_mult_associative}\ (m,n,p,q \to 2^{M_{\mathrm{col}}},\ A \to \hat{Q}_\epsilon,\ B \to \hat{X}^k,\ C \to \hat{X})\ \text{を右辺から左辺へ}\right) \\
+&= \left(\hat{g}(\epsilon)^k\hat{Q}_\epsilon\right)\hat{X}
+   \quad (\because \text{帰納法の仮定}) \\
+&= \hat{g}(\epsilon)^k\left(\hat{Q}_\epsilon\hat{X}\right)
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ a \to \hat{g}(\epsilon)^k,\ A \to \hat{Q}_\epsilon,\ B \to \hat{X})\right) \\
+&= \hat{g}(\epsilon)^k\left(\hat{g}(\epsilon)\hat{Q}_\epsilon\right)
+   \quad (\because \text{Step 1 の右から掛ける形}) \\
+&= \left(\hat{g}(\epsilon)^k\,\hat{g}(\epsilon)\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to \hat{g}(\epsilon)^k,\ b \to \hat{g}(\epsilon),\ A \to \hat{Q}_\epsilon)\right) \\
+&= \hat{g}(\epsilon)^{k+1}\hat{Q}_\epsilon
+   \quad (\because \hat{g}(\epsilon)^{k+1} := \hat{g}(\epsilon)^k\,\hat{g}(\epsilon))
+\end{aligned}`,
+      ),
+      paragraph([
+        "したがって全ての ", math(String.raw`k\in\mathbb{Z}_{\geq 0}`), " でこの等式が成り立つ。",
+        "Step 3 と同じ部分和 ", math(String.raw`E_K`), " について（「各項へ」は Step 3 と同じ意味）",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{Q}_\epsilon E_K
+&= \hat{Q}_\epsilon\left(\sum_{k=0}^{K}\frac{1}{k!}\hat{X}^k\right)
+   \quad (\because E_K \text{ の定義}) \\
+&= \hat{Q}_\epsilon\left(\sum_{j=1}^{K+1}\frac{1}{(j-1)!}\hat{X}^{j-1}\right)
+   \quad \left(\because\ \blkref{def_finite_sum_of_matrices_from_index_zero}\ (m,n \to 2^{M_{\mathrm{col}}},\ X_k \to \tfrac{1}{k!}\hat{X}^k)\right) \\
+&= \sum_{j=1}^{K+1}\left(\hat{Q}_\epsilon\left(\frac{1}{(j-1)!}\hat{X}^{j-1}\right)\right)
+   \quad \left(\because\ \blkref{finite_sum_of_matrices_distributes_in_right_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ r \to K+1,\ C \to \hat{Q}_\epsilon,\ (X_1,\dots,X_r) \to (\tfrac{1}{0!}\hat{X}^{0},\dots,\tfrac{1}{K!}\hat{X}^{K}))\right) \\
+&= \sum_{j=1}^{K+1}\frac{1}{(j-1)!}\left(\hat{Q}_\epsilon\hat{X}^{j-1}\right)
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ a \to \tfrac{1}{(j-1)!},\ A \to \hat{Q}_\epsilon,\ B \to \hat{X}^{j-1})\ \text{を各項へ}\right) \\
+&= \sum_{j=1}^{K+1}\frac{1}{(j-1)!}\left(\hat{g}(\epsilon)^{j-1}\hat{Q}_\epsilon\right)
+   \quad (\because \text{上の帰納法}\ (k \to j-1)\ \text{を各項へ}) \\
+&= \sum_{j=1}^{K+1}\left(\frac{1}{(j-1)!}\hat{g}(\epsilon)^{j-1}\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m,n \to 2^{M_{\mathrm{col}}},\ a \to \tfrac{1}{(j-1)!},\ b \to \hat{g}(\epsilon)^{j-1},\ A \to \hat{Q}_\epsilon)\ \text{を各項へ}\right) \\
+&= \left(\sum_{j=1}^{K+1}\frac{1}{(j-1)!}\hat{g}(\epsilon)^{j-1}\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ r \to K+1,\ (c_1,\dots,c_r) \to (\tfrac{1}{0!}\hat{g}(\epsilon)^{0},\dots,\tfrac{1}{K!}\hat{g}(\epsilon)^{K}),\ A \to \hat{Q}_\epsilon)\right) \\
+&= \left(\sum_{k=0}^{K}\frac{1}{k!}\hat{g}(\epsilon)^k\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{def_finite_sum_of_complex_numbers_from_index_zero}\ (z_k \to \tfrac{1}{k!}\hat{g}(\epsilon)^k)\ \text{を右辺から左辺へ}\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`K\to\infty`), " の極限を取る（", math(String.raw`\lim`), " の扱いは Step 3 の極限の鎖と同じ）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{Q}_\epsilon\hat{V}'
+&= \hat{Q}_\epsilon\left(\lim_{K\to\infty}E_K\right)
+   \quad (\because \hat{V}'=\exp(\hat{X}) \text{ は部分和 }E_K\text{ の極限。Step 3 の級数表示}) \\
+&= \lim_{K\to\infty}\left(\hat{Q}_\epsilon E_K\right)
+   \quad \left(\because\ \blkref{matrix_multiplication_continuity_in_right_factor}\ (n \to 2^{M_{\mathrm{col}}},\ (A_N)_N \to (E_N)_N,\ A \to \hat{V}',\ B \to \hat{Q}_\epsilon)\right) \\
+&= \lim_{K\to\infty}\left(\left(\sum_{k=0}^{K}\frac{1}{k!}\hat{g}(\epsilon)^k\right)\hat{Q}_\epsilon\right)
+   \quad (\because \text{上の部分和の鎖を各 } K \text{ へ}) \\
+&= \lim_{K\to\infty}\left(\left(\sum_{k=0}^{K}\frac{1}{k!}\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)^k\right)
+   \hat{Q}_\epsilon\right)
+   \quad \left(\because\ \text{鎖の係数 } \hat{g}(\epsilon) \in \mathbb{R} \text{ は }\blkref{inclusion_rr_to_cc}\text{ の } \hat{g}(\epsilon)_{\mathbb{C}} \text{ として掛けている}\right) \\
+&= \lim_{K\to\infty}\left(\left(\sum_{k=0}^{K}\frac{\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)^k}{k!}\right)\hat{Q}_\epsilon\right)
+   \quad \left(\because\ \tfrac{1}{k!}\,z = z \cdot \tfrac{1}{k!} =: \tfrac{z}{k!}\ (z \in \mathbb{C}\text{。乗法の可換律と、}\blkref{scalar_exp_is_limit_of_partial_sums}\text{ の部分和の項の書き方})\ \text{を各項へ}\right) \\
+&= \exp\!\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{scalar_exp_is_limit_of_partial_sums}\ (\text{係数の集合 } K \to \mathbb{C},\ x \to \hat{g}(\epsilon)_{\mathbb{C}})\ \text{の極限 } c_N \to c \text{ を仮定に置いた}\ \blkref{scalar_sequence_times_matrix_converges}\ (n \to 2^{M_{\mathrm{col}}},\ c_N \to \textstyle\sum_{k=0}^{N}\frac{(\hat{g}(\epsilon)_{\mathbb{C}})^k}{k!},\ c \to \exp(\hat{g}(\epsilon)_{\mathbb{C}}),\ A \to \hat{Q}_\epsilon)\ \text{と、}\blkref{matrix_norm_triangle_inequality}\ (4)\right) \\
+&= \left(\exp(\hat{g}(\epsilon))\right)_{\mathbb{C}}\hat{Q}_\epsilon
+   \quad \left(\because\ \blkref{complex_exp_of_real_argument}\ (x \to \hat{g}(\epsilon))\right) \\
+&= \hat{V}'\hat{Q}_\epsilon
+   \quad (\because \text{Step 3 の極限の鎖})
+\end{aligned}`,
+      ),
+      paragraph(["を得る。"]),
+      paragraph([
+        "Step 4（固有値の言い換え）。",
+        math(String.raw`y \in \mathrm{im}\,\hat{Q}_\epsilon`),
+        " なら ",
+        math(String.raw`y = \hat{Q}_\epsilon x`),
+        " と書けて",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{Q}_\epsilon y
+&= \hat{Q}_\epsilon\left(\hat{Q}_\epsilon x\right)
+   \quad (\because y = \hat{Q}_\epsilon x \text{ と書いた}) \\
+&= \left(\hat{Q}_\epsilon\hat{Q}_\epsilon\right)x
+   \quad \left(\because\ \blkref{mat_mult_associative}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ q \to 1,\ A \to \hat{Q}_\epsilon,\ B \to \hat{Q}_\epsilon,\ C \to x)\ \text{を右辺から左辺へ}\right) \\
+&= \left(\left(I\hat{Q}_\epsilon\right)\hat{Q}_\epsilon\right)x
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (m,n \to 2^{M_{\mathrm{col}}},\ A \to \hat{Q}_\epsilon)\ \text{を右辺から左辺へ}\right) \\
+&= \left(\left(\hat{Q}_\epsilon^0\hat{Q}_\epsilon\right)\hat{Q}_\epsilon\right)x
+   \quad \left(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^0 := I\ (A \to \hat{Q}_\epsilon)\ \text{を右辺から左辺へ}\right) \\
+&= \left(\hat{Q}_\epsilon^1\hat{Q}_\epsilon\right)x
+   \quad \left(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^m A\ (m \to 0,\ A \to \hat{Q}_\epsilon)\ \text{を右辺から左辺へ}\right) \\
+&= \hat{Q}_\epsilon^2 x
+   \quad \left(\because\ \blkref{def_exp}\ (1)\ \text{の}\ A^{m+1} := A^m A\ (m \to 1,\ A \to \hat{Q}_\epsilon)\ \text{を右辺から左辺へ}\right) \\
+&= \hat{Q}_\epsilon x
+   \quad \left(\because\ \blkref{hat_joint_eigenspace_decomposition}\ (1)\ \text{の}\ \hat{Q}_\epsilon^2 = \hat{Q}_\epsilon\right) \\
+&= y
+   \quad (\because y = \hat{Q}_\epsilon x \text{ と書いた})
+\end{aligned}`,
+      ),
+      paragraph([
+        "である（冪等性は ",
+        ref("hat_joint_eigenspace_decomposition"),
+        " (1)）。だから",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{V}' y
+&= \hat{V}'\left(\hat{Q}_\epsilon y\right)
+   \quad (\because \text{上の等式 }\hat{Q}_\epsilon y = y\ \text{を右辺から左辺へ}) \\
+&= \left(\hat{V}'\hat{Q}_\epsilon\right)y
+   \quad \left(\because\ \blkref{mat_mult_associative}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ q \to 1,\ A \to \hat{V}',\ B \to \hat{Q}_\epsilon,\ C \to y)\ \text{を右辺から左辺へ}\right) \\
+&= \left(\left(\exp(\hat{g}(\epsilon))\right)_{\mathbb{C}}\hat{Q}_\epsilon\right)y
+   \quad (\because \text{Step 3 の極限の鎖}) \\
+&= \left(\exp(\hat{g}(\epsilon))\right)_{\mathbb{C}}\left(\hat{Q}_\epsilon y\right)
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (m,n \to 2^{M_{\mathrm{col}}},\ p \to 1,\ a \to (\exp(\hat{g}(\epsilon)))_{\mathbb{C}},\ A \to \hat{Q}_\epsilon,\ B \to y)\right) \\
+&= \left(\exp(\hat{g}(\epsilon))\right)_{\mathbb{C}}y
+   \quad (\because \text{上の等式 }\hat{Q}_\epsilon y = y)
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。したがって ",
+        math(String.raw`y \in \mathrm{im}\,\hat{Q}_\epsilon`),
+        " が ",
+        math(String.raw`y \neq O`),
+        "（",
+        math(String.raw`O \in \mathrm{Mat}(2^{M_{\mathrm{col}}},1,\mathbb{C})`),
+        " は ",
+        ref("def_zero_matrix"),
+        " の零行列）なら、",
+        math(String.raw`y`),
+        " は ",
+        math(String.raw`\hat{V}'`),
+        " の固有値 ",
+        math(String.raw`(\exp(\hat{g}(\epsilon)))_{\mathbb{C}}`),
+        " に属する固有ベクトル（",
+        ref("def_eigenvector"),
+        "）である。",
+      ]),
+    ],
+    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの note_evenEigen_006_…_009_claim_eigenvalues_of_Vprime を、(+) の側の eigenvalues_of_check_Vprime と同じ証明（γ(θ̃_μ) → ε̂_μ、def_check_number_operator (2) → hat_X_in_number_operators、check_joint_eigenspace_decomposition → hat_joint_eigenspace_decomposition）で書いた。証明は ε̂_μ ∈ ℝ しか使わないので、零モードの ε̂_{M_col} = e(0) が負でも 0 でもそのまま通る。ノートの対角化可能性と重複度 2^{M−m} は、hat_joint_eigenspace_decomposition (4) で各 im Q̂_ε が 1 次元なので述べなかった（(+) の側と同じ）。"] },
+  },
+  {
+    id: "minus_sector_claim_eigenvalues_of_inverse_of_hat_Vprime",
+    kind: "claim",
+    title: { tex: String.raw`\left(\hat{V}'\right)^{-1} \text{ と } \hat{Q}_\epsilon \text{ の積}` },
+    labels: ["eigenvalues_of_inverse_of_hat_Vprime"],
+    statement: [
+      paragraph([
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " とし、",
+        math(String.raw`\hat{g}(\epsilon) \in \mathbb{R}`),
+        " を ",
+        ref("eigenvalues_of_hat_Vprime"),
+        " のもの、",
+        math(String.raw`\hat{Q}_\epsilon`),
+        " を ",
+        ref("hat_joint_eigenspace_decomposition"),
+        " のもの、",
+        math(String.raw`\left(\hat{V}'\right)^{-1}`),
+        " を ",
+        ref("def_hat_Vprime"),
+        " (2) の ",
+        math(String.raw`\hat{V}' \in R^\times`),
+        " の逆元（",
+        ref("def_invertible_elements_of_R"),
+        "、",
+        math(String.raw`M \to M_{\mathrm{col}}`),
+        "）とする。このとき",
+      ]),
+      displayMath(
+        String.raw`\left(\hat{V}'\right)^{-1}\hat{Q}_\epsilon
+= \bigl(\exp(-\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\,\hat{Q}_\epsilon`,
+      ),
+      paragraph([
+        "が成り立つ。",
+        math(String.raw`\exp`),
+        " は ",
+        ref("def_scalar_exp"),
+        " の ",
+        math(String.raw`\exp : \mathbb{R} \to \mathbb{R}`),
+        "（級数の極限なので、ここで ",
+        math(String.raw`\mathbb{R}`),
+        " へ脱出する）、",
+        math(String.raw`(\cdot)_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記、スカラー倍は ",
+        ref("def_matrix_scalar_multiple"),
+        " である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        "（",
+        ref("def_identity_matrix"),
+        "）と書く。",
+        math(String.raw`1_{\mathbb{C}} = (1)_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\left(\hat{V}'\right)^{-1}\hat{Q}_\epsilon
+&= \left(\hat{V}'\right)^{-1}\bigl(1_{\mathbb{C}}\,\hat{Q}_\epsilon\bigr)
+&&\bigl(\because\ \blkref{scalar_multiple_by_one}\ (m, n \to 2^{M_{\mathrm{col}}},\ A \to \hat{Q}_\epsilon)\ \text{を右辺から左辺へ}\bigr)\\
+&= \left(\hat{V}'\right)^{-1}\Bigl(\bigl(\exp(0)\bigr)_{\mathbb{C}}\,\hat{Q}_\epsilon\Bigr)
+&&\bigl(\because\ \blkref{scalar_exp_zero}\ (K \to \mathbb{R})\ \text{を右辺から左辺へ}\bigr)\\
+&= \left(\hat{V}'\right)^{-1}\Bigl(\bigl(\exp(-\hat{g}(\epsilon) + \hat{g}(\epsilon))\bigr)_{\mathbb{C}}\,\hat{Q}_\epsilon\Bigr)
+&&\bigl(\because\ \mathbb{R}\ \text{で}\ -a + a = 0\ (a \to \hat{g}(\epsilon))\ \text{を右辺から左辺へ}\bigr)\\
+&= \left(\hat{V}'\right)^{-1}\Bigl(\bigl(\exp(-\hat{g}(\epsilon))\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\,\hat{Q}_\epsilon\Bigr)
+&&\bigl(\because\ \blkref{scalar_exp_product}\ (K \to \mathbb{R},\ x \to -\hat{g}(\epsilon),\ y \to \hat{g}(\epsilon))\ \text{を右辺から左辺へ}\bigr)\\
+&= \left(\hat{V}'\right)^{-1}\Bigl(\Bigl(\bigl(\exp(-\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\bigl(\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\Bigr)\hat{Q}_\epsilon\Bigr)
+&&\bigl(\because\ \blkref{real_inclusion_preserves_product}\ (a \to \exp(-\hat{g}(\epsilon)),\ b \to \exp(\hat{g}(\epsilon)))\ \text{を右辺から左辺へ}\bigr)\\
+&= \left(\hat{V}'\right)^{-1}\Bigl(\bigl(\exp(-\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\Bigl(\bigl(\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\,\hat{Q}_\epsilon\Bigr)\Bigr)
+&&\bigl(\because\ \blkref{scalar_multiple_is_associative}\ (m, n \to 2^{M_{\mathrm{col}}},\ a \to (\exp(-\hat{g}(\epsilon)))_{\mathbb{C}},\ b \to (\exp(\hat{g}(\epsilon)))_{\mathbb{C}},\ A \to \hat{Q}_\epsilon)\ \text{を右辺から左辺へ}\bigr)\\
+&= \bigl(\exp(-\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\Bigl(\left(\hat{V}'\right)^{-1}\Bigl(\bigl(\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\,\hat{Q}_\epsilon\Bigr)\Bigr)
+&&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\ (m, n, p \to 2^{M_{\mathrm{col}}},\ a \to (\exp(-\hat{g}(\epsilon)))_{\mathbb{C}},\ A \to (\hat{V}')^{-1},\ B \to (\exp(\hat{g}(\epsilon)))_{\mathbb{C}}\hat{Q}_\epsilon)\bigr)\\
+&= \bigl(\exp(-\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\Bigl(\left(\hat{V}'\right)^{-1}\bigl(\hat{V}'\,\hat{Q}_\epsilon\bigr)\Bigr)
+&&\bigl(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{の}\ \hat{V}'\hat{Q}_\epsilon = (\exp(\hat{g}(\epsilon)))_{\mathbb{C}}\hat{Q}_\epsilon\ \text{を右辺から左辺へ}\bigr)\\
+&= \bigl(\exp(-\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\Bigl(\Bigl(\left(\hat{V}'\right)^{-1}\hat{V}'\Bigr)\hat{Q}_\epsilon\Bigr)
+&&\bigl(\because\ \blkref{mat_mult_associative}\ (m, n, p, q \to 2^{M_{\mathrm{col}}},\ A \to (\hat{V}')^{-1},\ B \to \hat{V}',\ C \to \hat{Q}_\epsilon)\ \text{を右辺から左辺へ}\bigr)\\
+&= \bigl(\exp(-\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\bigl(I\,\hat{Q}_\epsilon\bigr)
+&&\bigl(\because\ \blkref{def_invertible_elements_of_R}\ (M \to M_{\mathrm{col}},\ g \to \hat{V}')\ \text{の}\ g^{-1}g = I\bigr)\\
+&= \bigl(\exp(-\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\,\hat{Q}_\epsilon
+&&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (m, n \to 2^{M_{\mathrm{col}}},\ A \to \hat{Q}_\epsilon)\bigr)
+\end{aligned}`,
+      ),
+    ],
+    conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " (+) の側の eigenvalues_of_inverse_of_check_Vprime と同じ証明（def_check_Vprime (2) → def_hat_Vprime (2)）で書いた。"] },
+  },
+  {
+    id: "minus_sector_claim_trace_of_hat_Vprime",
+    kind: "claim",
+    title: {
+      tex: String.raw`\mathrm{tr}\!\left(\hat{V}'\right)
+= \mathrm{tr}\!\left(\left(\hat{V}'\right)^{-1}\right)
+= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{\hat\varepsilon_\mu}{2}\right)\Bigr)_{\mathbb{C}},
+\quad \prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{\hat\varepsilon_\mu}{2}\right) > 0`,
+    },
+    labels: ["trace_of_hat_Vprime"],
+    statement: [
+      paragraph([
+        math(String.raw`\hat{V}'`),
+        " は可逆で ",
+        math(String.raw`\left(\hat{V}'\right)^{-1} = \exp(-\hat{X})`),
+        " であり（",
+        ref("def_hat_Vprime"),
+        " (2)）、",
+      ]),
+      displayMath(
+        String.raw`\mathrm{tr}\!\left(\hat{V}'\right)
+= \mathrm{tr}\!\left(\left(\hat{V}'\right)^{-1}\right)
+= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{\hat\varepsilon_\mu}{2}\right)\Bigr)_{\mathbb{C}},
+\qquad
+\prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{\hat\varepsilon_\mu}{2}\right) \in \mathbb{R}_{>0}`,
+      ),
+      paragraph([
+        "が成り立つ。積は ",
+        ref("def_finite_product_of_real_numbers"),
+        "（",
+        math(String.raw`m \to M_{\mathrm{col}}`),
+        "）の実数の有限積、",
+        math(String.raw`(\cdot)_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の包含である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "Step 1（トレースの計算）。",
+        math(String.raw`\{0,1\}^{\hat{\mathcal{M}}}`),
+        " の上の行列の和は ",
+        ref("def_sum_over_binary_words"),
+        "（",
+        math(String.raw`m, n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}}`),
+        "）、複素数の和は ",
+        ref("def_sum_over_binary_words_of_complex_numbers"),
+        "（",
+        math(String.raw`r \to M_{\mathrm{col}}`),
+        "）による（",
+        ref("def_hat_index_set"),
+        " により ",
+        math(String.raw`\{0,1\}^{\hat{\mathcal{M}}} = \{0,1\}^{M_{\mathrm{col}}}`),
+        "）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\mathrm{tr}\!\left(\hat{V}'\right)
+&= \mathrm{tr}\!\left(\hat{V}'\,I\right)
+&&\bigl(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\ (m, n \to 2^{M_{\mathrm{col}}},\ A \to \hat{V}')\ \text{を右辺から左辺へ}\bigr)\\
+&= \mathrm{tr}\!\left(\hat{V}'\sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}}\hat{Q}_\epsilon\right)
+&&\bigl(\because\ \blkref{hat_joint_eigenspace_decomposition}\ \text{(2) を右辺から左辺へ}\bigr)\\
+&= \mathrm{tr}\!\left(\sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}}\hat{V}'\hat{Q}_\epsilon\right)
+&&\bigl(\because\ \blkref{sum_over_binary_words_distributes_in_right_factor}\ (m, n, p \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ C \to \hat{V}',\ X_\epsilon \to \hat{Q}_\epsilon)\bigr)\\
+&= \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \mathrm{tr}\!\left(\hat{V}'\hat{Q}_\epsilon\right)
+&&\bigl(\because\ \blkref{trace_of_sum_over_binary_words}\ (n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ B_\epsilon \to \hat{V}'\hat{Q}_\epsilon)\bigr)\\
+&= \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \mathrm{tr}\!\left(\bigl(\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\,\hat{Q}_\epsilon\right)
+&&\bigl(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{を各項へ同時に}\bigr)\\
+&= \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \bigl(\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\,\mathrm{tr}\!\left(\hat{Q}_\epsilon\right)
+&&\bigl(\because\ \blkref{trace_of_scalar_multiple}\ (n \to 2^{M_{\mathrm{col}}},\ \alpha \to (\exp(\hat{g}(\epsilon)))_{\mathbb{C}},\ A \to \hat{Q}_\epsilon)\ \text{を各項へ同時に}\bigr)\\
+&= \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \bigl(\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\,1_{\mathbb{C}}
+&&\bigl(\because\ \blkref{hat_joint_eigenspace_decomposition}\ \text{(4) の}\ \mathrm{tr}(\hat{Q}_\epsilon) = 1\ \text{を各項へ同時に}\bigr)\\
+&= \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \bigl(\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}
+&&\bigl(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}\ \text{を各項へ同時に}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 2（積への分解）。",
+        math(String.raw`\{0,1\}^{\hat{\mathcal{M}}}`),
+        " の上の実数の和は ",
+        ref("def_sum_over_binary_words_of_real_numbers"),
+        "（",
+        math(String.raw`r \to M_{\mathrm{col}}`),
+        "）による（",
+        ref("def_hat_index_set"),
+        " により ",
+        math(String.raw`\{0,1\}^{\hat{\mathcal{M}}} = \{0,1\}^{M_{\mathrm{col}}}`),
+        "）。Step 1 の右辺の複素数の和を、実数の和の包含へ移す。",
+      ]),
+      displayMath(
+        String.raw`\sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \bigl(\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}
+= \Bigl(\sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \exp(\hat{g}(\epsilon))\Bigr)_{\mathbb{C}}
+\qquad \bigl(\because\ \blkref{real_inclusion_preserves_sum_over_binary_words}\ (r \to M_{\mathrm{col}},\ x_\epsilon \to \exp(\hat{g}(\epsilon)))\bigr)`,
+      ),
+      paragraph([
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " について、",
+        math(String.raw`\{1,\dots,M_{\mathrm{col}}\}`),
+        " の上の実数の有限積は ",
+        ref("def_finite_product_of_real_numbers"),
+        "（",
+        math(String.raw`m \to M_{\mathrm{col}}`),
+        "）による。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\exp(\hat{g}(\epsilon))
+&= \exp\!\left(\sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)
+&&\bigl(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{の}\ \hat{g}\ \text{の定義}\bigr)\\
+&= \prod_{\mu=1}^{M_{\mathrm{col}}}
+\exp\!\left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)
+&&\bigl(\because\ \blkref{real_exp_of_finite_sum}\ (m \to M_{\mathrm{col}},\ j \to \mu,\ x_j \to \hat\varepsilon_\mu(\epsilon_\mu - \tfrac12))\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "この積表示を和の各項へ入れ、実数の二項の和の有限積の展開を右辺から左辺へ使う。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \exp(\hat{g}(\epsilon))
+&= \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \prod_{\mu=1}^{M_{\mathrm{col}}}
+   \exp\!\left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)
+&&\bigl(\because\ \text{直前の鎖を各項へ同時に}\bigr)\\
+&= \prod_{\mu=1}^{M_{\mathrm{col}}}
+   \left(\exp\!\left(\hat\varepsilon_\mu\left(1 - \tfrac12\right)\right)
+   + \exp\!\left(\hat\varepsilon_\mu\left(0 - \tfrac12\right)\right)\right)
+&&\bigl(\because\ \blkref{expansion_of_finite_product_of_two_term_sums_of_real_numbers}\ (r \to M_{\mathrm{col}},\ j \to \mu,\ a_j^{(e)} \to \exp(\hat\varepsilon_\mu(e - \tfrac12)))\ \text{を右辺から左辺へ}\bigr)\\
+&= \prod_{\mu=1}^{M_{\mathrm{col}}}
+   \left(\exp\!\left(\hat\varepsilon_\mu\cdot\tfrac12\right)
+   + \exp\!\left(\hat\varepsilon_\mu\left(0 - \tfrac12\right)\right)\right)
+&&\bigl(\because\ \blkref{real_one_minus_half_is_half}\ \text{を各因子へ同時に}\bigr)\\
+&= \prod_{\mu=1}^{M_{\mathrm{col}}}
+   \left(\exp\!\left(\hat\varepsilon_\mu\cdot\tfrac12\right)
+   + \exp\!\left(\hat\varepsilon_\mu\left(-\tfrac12\right)\right)\right)
+&&\bigl(\because\ \mathbb{R}\ \text{で}\ 0 - a = -a\ (a \to \tfrac12)\ \text{を各因子へ同時に}\bigr)\\
+&= \prod_{\mu=1}^{M_{\mathrm{col}}}
+   \left(\exp\!\left(\hat\varepsilon_\mu\cdot\tfrac12\right)
+   + \exp\!\left(-\left(\hat\varepsilon_\mu\cdot\tfrac12\right)\right)\right)
+&&\bigl(\because\ \blkref{real_times_negation_is_negation_of_product}\ (x \to \hat\varepsilon_\mu,\ t \to \tfrac12)\ \text{を各因子へ同時に}\bigr)\\
+&= \prod_{\mu=1}^{M_{\mathrm{col}}}
+   \left(\exp\!\left(\frac{\hat\varepsilon_\mu}{2}\right)
+   + \exp\!\left(-\frac{\hat\varepsilon_\mu}{2}\right)\right)
+&&\bigl(\because\ \blkref{real_times_half_is_quotient_by_two}\ (a \to \hat\varepsilon_\mu)\ \text{を各因子の 2 箇所へ同時に}\bigr)\\
+&= \prod_{\mu=1}^{M_{\mathrm{col}}}
+   2\cdot\frac{\exp\!\left(\frac{\hat\varepsilon_\mu}{2}\right) + \exp\!\left(-\frac{\hat\varepsilon_\mu}{2}\right)}{2}
+&&\bigl(\because\ \blkref{real_twice_quotient_by_two_is_original}\ \bigl(b \to \exp(\tfrac{\hat\varepsilon_\mu}{2}) + \exp(-\tfrac{\hat\varepsilon_\mu}{2})\bigr)\ \text{を右辺から左辺へ、各因子へ同時に}\bigr)\\
+&= \prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{\hat\varepsilon_\mu}{2}\right)
+&&\bigl(\because\ \blkref{def_cosh_sinh}\ \text{の}\ \cosh\ (x \to \tfrac{\hat\varepsilon_\mu}{2})\ \text{を各因子へ同時に、右辺から左辺へ}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 3（",
+        math(String.raw`\left(\hat{V}'\right)^{-1}`),
+        " についても同じ値）。和の定義は Step 1・Step 2 と同じである。",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " について、",
+        math(String.raw`\{1,\dots,M_{\mathrm{col}}\}`),
+        " の上の実数の有限和は ",
+        ref("def_finite_sum_of_real_numbers"),
+        "、有限積は ",
+        ref("def_finite_product_of_real_numbers"),
+        "（どちらも ",
+        math(String.raw`m \to M_{\mathrm{col}}`),
+        "）による。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\exp(-\hat{g}(\epsilon))
+&= \exp\!\left(-\sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)
+&&\bigl(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{の}\ \hat{g}\ \text{の定義}\bigr)\\
+&= \exp\!\left(\sum_{\mu=1}^{M_{\mathrm{col}}}\left(-\left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\right)\right)
+&&\bigl(\because\ \blkref{finite_sum_of_negated_real_numbers}\ (m \to M_{\mathrm{col}},\ j \to \mu,\ x_j \to \hat\varepsilon_\mu(\epsilon_\mu - \tfrac12))\ \text{を右辺から左辺へ}\bigr)\\
+&= \exp\!\left(\sum_{\mu=1}^{M_{\mathrm{col}}}\left(-\hat\varepsilon_\mu\right)\left(\epsilon_\mu - \tfrac12\right)\right)
+&&\bigl(\because\ \blkref{real_negation_times_is_negation_of_product}\ (x \to \hat\varepsilon_\mu,\ t \to \epsilon_\mu - \tfrac12)\ \text{を右辺から左辺へ各項へ同時に}\bigr)\\
+&= \prod_{\mu=1}^{M_{\mathrm{col}}}
+\exp\!\left(\left(-\hat\varepsilon_\mu\right)\left(\epsilon_\mu - \tfrac12\right)\right)
+&&\bigl(\because\ \blkref{real_exp_of_finite_sum}\ (m \to M_{\mathrm{col}},\ j \to \mu,\ x_j \to (-\hat\varepsilon_\mu)(\epsilon_\mu - \tfrac12))\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "これを使って、",
+        math(String.raw`\left(\hat{V}'\right)^{-1}`),
+        " のトレースを計算する。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\mathrm{tr}\!\left(\left(\hat{V}'\right)^{-1}\right)
+&= \mathrm{tr}\!\left(\left(\hat{V}'\right)^{-1}I\right)
+&&\bigl(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\ (m, n \to 2^{M_{\mathrm{col}}},\ A \to (\hat{V}')^{-1})\ \text{を右辺から左辺へ}\bigr)\\
+&= \mathrm{tr}\!\left(\left(\hat{V}'\right)^{-1}\sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}}\hat{Q}_\epsilon\right)
+&&\bigl(\because\ \blkref{hat_joint_eigenspace_decomposition}\ \text{(2) を右辺から左辺へ}\bigr)\\
+&= \mathrm{tr}\!\left(\sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}}\left(\hat{V}'\right)^{-1}\hat{Q}_\epsilon\right)
+&&\bigl(\because\ \blkref{sum_over_binary_words_distributes_in_right_factor}\ (m, n, p \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ C \to (\hat{V}')^{-1},\ X_\epsilon \to \hat{Q}_\epsilon)\bigr)\\
+&= \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \mathrm{tr}\!\left(\left(\hat{V}'\right)^{-1}\hat{Q}_\epsilon\right)
+&&\bigl(\because\ \blkref{trace_of_sum_over_binary_words}\ (n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ B_\epsilon \to (\hat{V}')^{-1}\hat{Q}_\epsilon)\bigr)\\
+&= \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \mathrm{tr}\!\left(\bigl(\exp(-\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\,\hat{Q}_\epsilon\right)
+&&\bigl(\because\ \blkref{eigenvalues_of_inverse_of_hat_Vprime}\ \text{を各項へ同時に}\bigr)\\
+&= \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \bigl(\exp(-\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\,\mathrm{tr}\!\left(\hat{Q}_\epsilon\right)
+&&\bigl(\because\ \blkref{trace_of_scalar_multiple}\ (n \to 2^{M_{\mathrm{col}}},\ \alpha \to (\exp(-\hat{g}(\epsilon)))_{\mathbb{C}},\ A \to \hat{Q}_\epsilon)\ \text{を各項へ同時に}\bigr)\\
+&= \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \bigl(\exp(-\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\,1_{\mathbb{C}}
+&&\bigl(\because\ \blkref{hat_joint_eigenspace_decomposition}\ \text{(4) の}\ \mathrm{tr}(\hat{Q}_\epsilon) = 1\ \text{を各項へ同時に}\bigr)\\
+&= \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \bigl(\exp(-\hat{g}(\epsilon))\bigr)_{\mathbb{C}}
+&&\bigl(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}\ \text{を各項へ同時に}\bigr)\\
+&= \Bigl(\sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \exp(-\hat{g}(\epsilon))\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \blkref{real_inclusion_preserves_sum_over_binary_words}\ (r \to M_{\mathrm{col}},\ x_\epsilon \to \exp(-\hat{g}(\epsilon)))\bigr)\\
+&= \Bigl(\sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \prod_{\mu=1}^{M_{\mathrm{col}}}
+   \exp\!\left(\left(-\hat\varepsilon_\mu\right)\left(\epsilon_\mu - \tfrac12\right)\right)\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \text{冒頭の}\ \exp(-\hat{g}(\epsilon))\ \text{の鎖を各項へ同時に}\bigr)\\
+&= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}}
+   \left(\exp\!\left(\left(-\hat\varepsilon_\mu\right)\left(1 - \tfrac12\right)\right)
+   + \exp\!\left(\left(-\hat\varepsilon_\mu\right)\left(0 - \tfrac12\right)\right)\right)\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \blkref{expansion_of_finite_product_of_two_term_sums_of_real_numbers}\ (r \to M_{\mathrm{col}},\ j \to \mu,\ a_j^{(e)} \to \exp((-\hat\varepsilon_\mu)(e - \tfrac12)))\ \text{を右辺から左辺へ}\bigr)\\
+&= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}}
+   \left(\exp\!\left(\left(-\hat\varepsilon_\mu\right)\cdot\tfrac12\right)
+   + \exp\!\left(\left(-\hat\varepsilon_\mu\right)\left(0 - \tfrac12\right)\right)\right)\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \blkref{real_one_minus_half_is_half}\ \text{を各因子へ同時に}\bigr)\\
+&= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}}
+   \left(\exp\!\left(\left(-\hat\varepsilon_\mu\right)\cdot\tfrac12\right)
+   + \exp\!\left(\left(-\hat\varepsilon_\mu\right)\left(-\tfrac12\right)\right)\right)\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \mathbb{R}\ \text{で}\ 0 - a = -a\ (a \to \tfrac12)\ \text{を各因子へ同時に}\bigr)\\
+&= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}}
+   \left(\exp\!\left(\left(-\hat\varepsilon_\mu\right)\cdot\tfrac12\right)
+   + \exp\!\left(-\left(\left(-\hat\varepsilon_\mu\right)\cdot\tfrac12\right)\right)\right)\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \blkref{real_times_negation_is_negation_of_product}\ (x \to -\hat\varepsilon_\mu,\ t \to \tfrac12)\ \text{を各因子へ同時に}\bigr)\\
+&= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}}
+   \left(\exp\!\left(\frac{-\hat\varepsilon_\mu}{2}\right)
+   + \exp\!\left(-\frac{-\hat\varepsilon_\mu}{2}\right)\right)\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \blkref{real_times_half_is_quotient_by_two}\ (a \to -\hat\varepsilon_\mu)\ \text{を各因子の 2 箇所へ同時に}\bigr)\\
+&= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}}
+   2\cdot\frac{\exp\!\left(\frac{-\hat\varepsilon_\mu}{2}\right) + \exp\!\left(-\frac{-\hat\varepsilon_\mu}{2}\right)}{2}\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \blkref{real_twice_quotient_by_two_is_original}\ \bigl(b \to \exp(\tfrac{-\hat\varepsilon_\mu}{2}) + \exp(-\tfrac{-\hat\varepsilon_\mu}{2})\bigr)\ \text{を右辺から左辺へ、各因子へ同時に}\bigr)\\
+&= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{-\hat\varepsilon_\mu}{2}\right)\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \blkref{def_cosh_sinh}\ \text{の}\ \cosh\ (x \to \tfrac{-\hat\varepsilon_\mu}{2})\ \text{を各因子へ同時に、右辺から左辺へ}\bigr)\\
+&= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(-\frac{\hat\varepsilon_\mu}{2}\right)\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \mathbb{R}\ \text{で}\ \tfrac{-a}{2} = -\tfrac{a}{2}\ (a \to \hat\varepsilon_\mu)\ \text{を各因子へ同時に}\bigr)\\
+&= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{\hat\varepsilon_\mu}{2}\right)\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \blkref{cosh_is_even}\ (x \to \tfrac{\hat\varepsilon_\mu}{2})\ \text{を各因子へ同時に}\bigr)\\
+&= \Bigl(\sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \exp(\hat{g}(\epsilon))\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \text{Step 2 の}\ \textstyle\sum_{\epsilon} \exp(\hat{g}(\epsilon)) = \prod_{\mu} 2\cosh(\tfrac{\hat\varepsilon_\mu}{2})\ \text{の鎖を右辺から左辺へ}\bigr)\\
+&= \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \bigl(\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}
+&&\bigl(\because\ \blkref{real_inclusion_preserves_sum_over_binary_words}\ (r \to M_{\mathrm{col}},\ x_\epsilon \to \exp(\hat{g}(\epsilon)))\ \text{を右辺から左辺へ}\bigr)\\
+&= \mathrm{tr}\!\left(\hat{V}'\right)
+&&\bigl(\because\ \text{Step 1 の}\ \mathrm{tr}(\hat{V}') = \textstyle\sum_{\epsilon} (\exp(\hat{g}(\epsilon)))_{\mathbb{C}}\ \text{の鎖を右辺から左辺へ}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 4（正値性）。",
+        "各 ", math(String.raw`\mu`), " について次の鎖を得る。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+2\cosh\!\left(\frac{\hat\varepsilon_\mu}{2}\right)
+&\ge 2\cdot 1
+   \quad \bigl(\because\ \blkref{cosh_at_least_one}\ (x \to \tfrac{\hat\varepsilon_\mu}{2})\ \text{の両辺に}\ 2 > 0\ \text{を掛ける}\bigr) \\
+&= 2
+   \quad (\because\ 2\cdot 1 = 2) \\
+&>0
+   \quad (\because 2>0)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\prod_{\mu=1}^{M_{\mathrm{col}}}2\cosh\!\left(\frac{\hat\varepsilon_\mu}{2}\right) > 0
+\qquad \bigl(\because\ \blkref{finite_product_of_positive_reals_is_positive}\ \bigl(m \to M_{\mathrm{col}},\ j \to \mu,\ r_\mu \to 2\cosh(\tfrac{\hat\varepsilon_\mu}{2})\bigr)\ \text{に、上の各}\ \mu\ \text{の鎖}\ r_\mu > 0\ \text{を当てる}\bigr)`,
+      ),
+      paragraph([
+        "Step 5（",
+        math(String.raw`\mathrm{tr}(\hat{V}')`),
+        " を積の包含で表す）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\mathrm{tr}\!\left(\hat{V}'\right)
+&= \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \bigl(\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}
+&&\bigl(\because\ \text{Step 1 の}\ \mathrm{tr}(\hat{V}') = \textstyle\sum_{\epsilon} (\exp(\hat{g}(\epsilon)))_{\mathbb{C}}\ \text{の鎖}\bigr)\\
+&= \Bigl(\sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \exp(\hat{g}(\epsilon))\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \blkref{real_inclusion_preserves_sum_over_binary_words}\ (r \to M_{\mathrm{col}},\ x_\epsilon \to \exp(\hat{g}(\epsilon)))\bigr)\\
+&= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{\hat\varepsilon_\mu}{2}\right)\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \text{Step 2 の}\ \textstyle\sum_{\epsilon} \exp(\hat{g}(\epsilon)) = \prod_{\mu} 2\cosh(\tfrac{\hat\varepsilon_\mu}{2})\ \text{の鎖}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "主張の等号の鎖は次のとおりで、",
+        math(String.raw`\prod_{\mu} 2\cosh(\tfrac{\hat\varepsilon_\mu}{2}) \in \mathbb{R}_{>0}`),
+        " は Step 4 の最後の不等号である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\mathrm{tr}\!\left(\hat{V}'\right)
+&= \mathrm{tr}\!\left(\left(\hat{V}'\right)^{-1}\right)
+&&\bigl(\because\ \text{Step 3 の}\ \mathrm{tr}((\hat{V}')^{-1}) = \mathrm{tr}(\hat{V}')\ \text{の鎖を右辺から左辺へ}\bigr)\\
+&= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{\hat\varepsilon_\mu}{2}\right)\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \text{Step 3 の鎖と Step 5 の鎖}\bigr)
+\end{aligned}`,
+      ),
+    ],
+    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの note_evenEigen_007_…_010_claim_trace_of_Vprime を、(+) の側の trace_of_check_Vprime と同じ証明で書いた。cosh_is_even と cosh_at_least_one は ε̂_μ ∈ ℝ だけを使うので、e(0) < 0 でも e(0) = 0 でも通る（ノートが使っていた γ(θ_μ) ≥ 0 は使わない）。積は零モードを含む M_col 個の因子で、零モードの因子は 2cosh(e(0)/2) = 2cosh(|e(0)|/2) である。"] },
+  },
+  {
+    id: "minus_sector_claim_iH_minus_is_real_symmetric",
+    kind: "claim",
+    title: { tex: String.raw`i (K_1)_{\mathbb{C}} H_1^{(-)} \text{ は実対称}` },
+    labels: ["iH_minus_is_real_symmetric"],
+    statement: [
+      paragraph([
+        ref("def_transfer_matrix_symbols"),
+        " の記号のもとで、",
+        math(String.raw`i \in \mathbb{C}`),
+        " を ",
+        ref("def_imaginary_unit"),
+        " の虚数単位とする。",
+        math(String.raw`K_1 \in \mathbb{R}`),
+        "（",
+        ref("def_transfer_matrix_symbols"),
+        " の記号）は、",
+        math(String.raw`\mathbb{C}`),
+        " の積と行列のスカラー倍の係数としては ",
+        math(String.raw`(K_1)_{\mathbb{C}} \in \mathbb{C}`),
+        "（",
+        ref("inclusion_rr_to_cc"),
+        " の略記）として使い、式でもそう書く。",
+        ref("def_H1_minus"),
+        " の ",
+        math(String.raw`H_1^{(-)}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`S_1^{(-)} := i (K_1)_{\mathbb{C}} H_1^{(-)}`,
+      ),
+      paragraph(["とおくと、"]),
+      displayMath(
+        String.raw`S_1^{(-)} = (K_1)_{\mathbb{C}}\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z\right)
+  + (K_1)_{\mathbb{C}}\, G, \qquad
+G := \prod_{j=1}^{M_{\mathrm{col}}} F_j^{(G)}`,
+      ),
+      paragraph([
+        "である。ここで ",
+        math(String.raw`M_{\mathrm{col}} \geq 2`),
+        "（",
+        ref("def_H1_minus"),
+        " の ",
+        math(String.raw`M_{\mathrm{col}}`),
+        " の範囲）であり、",
+        math(String.raw`G`),
+        " は ",
+        ref("iH_is_real_symmetric"),
+        " と同じく、",
+        math(String.raw`F_1^{(G)}:=\sigma_1^y`),
+        "、",
+        math(String.raw`F_j^{(G)}:=\sigma_j^x\ (j\in\{2,\dots,M_{\mathrm{col}}-1\})`),
+        "、",
+        math(String.raw`F_{M_{\mathrm{col}}}^{(G)}:=\sigma_{M_{\mathrm{col}}}^y`),
+        "（いずれも ",
+        math(String.raw`\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " の元）と置いたときの ",
+        ref("def_finite_product_of_matrices"),
+        " の有限積（",
+        math(String.raw`n\to 2^{M_{\mathrm{col}}},\ r\to M_{\mathrm{col}},\ A_j\to F_j^{(G)}`),
+        "）、すなわち ",
+        math(String.raw`\sigma_1^y\sigma_2^x\cdots\sigma_{M_{\mathrm{col}}-1}^x\sigma_{M_{\mathrm{col}}}^y`),
+        " である（",
+        math(String.raw`M_{\mathrm{col}} = 2`),
+        " のとき ",
+        math(String.raw`\sigma^x`),
+        " の因子は無く、",
+        math(String.raw`G = \sigma_1^y\sigma_2^y`),
+        "）。",
+        ref("iH_is_real_symmetric"),
+        " の ",
+        math(String.raw`S_1^{(+)}`),
+        " との違いは ",
+        math(String.raw`(K_1)_{\mathbb{C}}G`),
+        " の項の符号だけである。このとき、",
+        math(String.raw`S_1^{(-)}`),
+        " は成分がすべて実数で、転置について対称である。とくに ",
+        ref("def_hermitian_positive_definite"),
+        " の意味でエルミートである。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "Step 0（用いる ",
+        math(String.raw`2\times 2`),
+        " の積）。準備として、主張の ",
+        math(String.raw`i`),
+        " について ",
+        math(String.raw`\mathbb{C}`),
+        " の中で次の 2 つを計算しておく。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(-i)\cdot i
+&= \bigl((-1)\cdot i\bigr)\cdot i
+   \quad (\because \blkref{multiply_by_minus_one}) \\
+&= (-1)\cdot(i\cdot i)
+   \quad (\because \text{積の結合律。}\blkref{complex_numbers_form_a_field}) \\
+&= (-1)\cdot(-1)
+   \quad (\because \mathbb{C}\ \text{で}\ i\cdot i=-1\text{。}\blkref{def_imaginary_unit}\ \text{の}\ i=(0,1)\ \text{と}\ \blkref{definition_of_cc}\ \text{の積}) \\
+&= 1
+   \quad (\because \mathbb{C}\ \text{で}\ (-1)\cdot(-1)=1\text{。}\blkref{definition_of_cc}\ \text{の積})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+(-i)\cdot(-i)
+&= (-i)\cdot\bigl((-1)\cdot i\bigr)
+   \quad (\because \blkref{multiply_by_minus_one}) \\
+&= \bigl((-i)\cdot(-1)\bigr)\cdot i
+   \quad (\because \text{積の結合律。}\blkref{complex_numbers_form_a_field}) \\
+&= \bigl((-1)\cdot(-i)\bigr)\cdot i
+   \quad (\because \text{積の可換律。}\blkref{complex_numbers_form_a_field}) \\
+&= (-1)\cdot\bigl((-i)\cdot i\bigr)
+   \quad (\because \text{積の結合律。}\blkref{complex_numbers_form_a_field}) \\
+&= (-1)\cdot 1
+   \quad (\because \text{直前の鎖}) \\
+&= -1
+   \quad (\because 1_{\mathbb{C}}\ \text{は積の単位元。}\blkref{complex_numbers_form_a_field})
+\end{aligned}`,
+      ),
+      paragraph([
+        ref("def_pauli_matrices"),
+        " の ",
+        math(String.raw`\sigma^x, \sigma^y, \sigma^z`),
+        " の積を ",
+        ref("mat_mult"),
+        " で成分ごとに計算する。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\sigma^y\sigma^x
+&= \begin{pmatrix}0&-i\\i&0\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}
+   \quad (\because \blkref{def_pauli_matrices}) \\
+&= \begin{pmatrix}0\cdot0+(-i)\cdot1 & 0\cdot1+(-i)\cdot0 \\ i\cdot0+0\cdot1 & i\cdot1+0\cdot0\end{pmatrix}
+   \quad (\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+(-i)\cdot1 & 0+(-i)\cdot0 \\ i\cdot0+0 & i\cdot1+0\end{pmatrix}
+   \quad (\because \blkref{complex_zero_times_is_zero}) \\
+&= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ i\cdot0+0 & i\cdot1+0\end{pmatrix}
+   \quad \bigl(\because\ \blkref{complex_zero_plus_is_original}\ (z \to (-i)\cdot1,\ (-i)\cdot0)\ \text{を 2 か所へ}\bigr) \\
+&= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ i\cdot0 & i\cdot1\end{pmatrix}
+   \quad (\because 0_{\mathbb{C}}\ \text{は加法の単位元（右から足す 0 を 2 か所へ）。}\blkref{complex_numbers_form_a_field}) \\
+&= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ 0 & i\cdot1\end{pmatrix}
+   \quad (\because \blkref{complex_times_zero_is_zero}) \\
+&= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ (-i)\cdot0 & i\cdot1\end{pmatrix}
+   \quad (\because \blkref{complex_times_zero_is_zero}) \\
+&= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ (-i)\cdot0 & i\cdot\bigl((-1)\cdot(-1)\bigr)\end{pmatrix}
+   \quad (\because \mathbb{C}\ \text{で}\ (-1)\cdot(-1)=1\text{。}\blkref{definition_of_cc}\ \text{の積}) \\
+&= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ (-i)\cdot0 & \bigl(i\cdot(-1)\bigr)\cdot(-1)\end{pmatrix}
+   \quad (\because \text{積の結合律。}\blkref{complex_numbers_form_a_field}) \\
+&= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ (-i)\cdot0 & \bigl((-1)\cdot i\bigr)\cdot(-1)\end{pmatrix}
+   \quad (\because \text{積の可換律。}\blkref{complex_numbers_form_a_field}) \\
+&= \begin{pmatrix}(-i)\cdot1 & (-i)\cdot0 \\ (-i)\cdot0 & (-i)\cdot(-1)\end{pmatrix}
+   \quad (\because \blkref{multiply_by_minus_one}) \\
+&= (-i)\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+   \quad (\because \blkref{def_matrix_scalar_multiple}) \\
+&= (-i)\sigma^z
+   \quad (\because \blkref{def_pauli_matrices})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+\sigma^x\sigma^z
+&= \begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+   \quad (\because \blkref{def_pauli_matrices}) \\
+&= \begin{pmatrix}0\cdot1+1\cdot0 & 0\cdot0+1\cdot(-1) \\ 1\cdot1+0\cdot0 & 1\cdot0+0\cdot(-1)\end{pmatrix}
+   \quad (\because \blkref{mat_mult}) \\
+&= \begin{pmatrix}0+1\cdot0 & 0+1\cdot(-1) \\ 1\cdot1+0 & 1\cdot0+0\end{pmatrix}
+   \quad (\because \blkref{complex_zero_times_is_zero}) \\
+&= \begin{pmatrix}1\cdot0 & 1\cdot(-1) \\ 1\cdot1+0 & 1\cdot0+0\end{pmatrix}
+   \quad \bigl(\because\ \blkref{complex_zero_plus_is_original}\ (z \to 1\cdot0,\ 1\cdot(-1))\ \text{を 2 か所へ}\bigr) \\
+&= \begin{pmatrix}1\cdot0 & 1\cdot(-1) \\ 1\cdot1 & 1\cdot0\end{pmatrix}
+   \quad (\because 0_{\mathbb{C}}\ \text{は加法の単位元（右から足す 0 を 2 か所へ）。}\blkref{complex_numbers_form_a_field}) \\
+&= \begin{pmatrix}0 & 1\cdot(-1) \\ 1\cdot1 & 0\end{pmatrix}
+   \quad (\because \blkref{complex_times_zero_is_zero}) \\
+&= \begin{pmatrix}0 & -1 \\ 1 & 0\end{pmatrix}
+   \quad (\because 1_{\mathbb{C}}\ \text{は積の単位元。}\blkref{complex_numbers_form_a_field}) \\
+&= \begin{pmatrix}(-i)\cdot0 & -1 \\ 1 & (-i)\cdot0\end{pmatrix}
+   \quad (\because \blkref{complex_times_zero_is_zero}) \\
+&= \begin{pmatrix}(-i)\cdot0 & -1 \\ (-i)\cdot i & (-i)\cdot0\end{pmatrix}
+   \quad (\because \text{準備の}\ (-i)\cdot i = 1) \\
+&= \begin{pmatrix}(-i)\cdot0 & (-i)\cdot(-i) \\ (-i)\cdot i & (-i)\cdot0\end{pmatrix}
+   \quad (\because \text{準備の}\ (-i)\cdot(-i) = -1) \\
+&= (-i)\begin{pmatrix}0&-i\\i&0\end{pmatrix}
+   \quad (\because \blkref{def_matrix_scalar_multiple}) \\
+&= (-i)\sigma^y
+   \quad (\because \blkref{def_pauli_matrices})
+\end{aligned}`,
+      ),
+      paragraph([
+        "また ",
+        ref("pauli_matrix_products"),
+        " より ",
+        math(String.raw`\sigma^x\sigma^x = I`),
+        " である（Step 2 の鎖で引く）。",
+      ]),
+      paragraph([
+        "Step 1（",
+        math(String.raw`Z_m`),
+        " と ",
+        math(String.raw`Y_m`),
+        " のクロネッカー積の表示）。",
+        math(String.raw`m \in \{1,\dots,M_{\mathrm{col}}\}`),
+        " とし、",
+        math(String.raw`I := I_{\mathrm{Mat}(2,\mathbb{C})}`),
+        " と書く。準備として、",
+        ref("def_jordan_wigner_Z_matrices"),
+        " の ",
+        math(String.raw`Z_m`),
+        " と ",
+        ref("def_jordan_wigner_Y_matrices"),
+        " の ",
+        math(String.raw`Y_m`),
+        " をクロネッカー積で表す。",
+        math(String.raw`j \in \{1,\dots,m\}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`a_j^{(z)}:=\begin{cases}x & (j<m)\\ z & (j=m)\end{cases}
+\qquad
+a_j^{(y)}:=\begin{cases}x & (j<m)\\ y & (j=m)\end{cases}`,
+      ),
+      paragraph([
+        "と置く（",
+        math(String.raw`a_j^{(z)},a_j^{(y)}\in\{x,y,z\}`),
+        "）。",
+        ref("def_jordan_wigner_Z_matrices"),
+        "・",
+        ref("def_jordan_wigner_Y_matrices"),
+        " の因子 ",
+        math(String.raw`F_j^{(z)},F_j^{(y)}`),
+        "（それぞれの定義で ",
+        math(String.raw`m`),
+        " をこの Step の ",
+        math(String.raw`m`),
+        " として置いた記号）について、",
+        math(String.raw`j<m`),
+        " のとき",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+F_j^{(z)}
+&= \sigma_j^x
+&&(\because\ \blkref{def_jordan_wigner_Z_matrices}\ \text{の}\ F_j^{(z)}\ (j<m))\\
+&= \sigma_j^{a_j^{(z)}}
+&&(\because\ a_j^{(z)}\ \text{の定義}\ (j<m)\ \text{を右辺から左辺へ})
+\end{aligned}
+\qquad
+\begin{aligned}
+F_j^{(y)}
+&= \sigma_j^x
+&&(\because\ \blkref{def_jordan_wigner_Y_matrices}\ \text{の}\ F_j^{(y)}\ (j<m))\\
+&= \sigma_j^{a_j^{(y)}}
+&&(\because\ a_j^{(y)}\ \text{の定義}\ (j<m)\ \text{を右辺から左辺へ})
+\end{aligned}`),
+      paragraph([math(String.raw`j=m`), " のとき"]),
+      displayMath(String.raw`\begin{aligned}
+F_m^{(z)}
+&= \sigma_m^z
+&&(\because\ \blkref{def_jordan_wigner_Z_matrices}\ \text{の}\ F_m^{(z)})\\
+&= \sigma_m^{a_m^{(z)}}
+&&(\because\ a_m^{(z)}\ \text{の定義を右辺から左辺へ})
+\end{aligned}
+\qquad
+\begin{aligned}
+F_m^{(y)}
+&= \sigma_m^y
+&&(\because\ \blkref{def_jordan_wigner_Y_matrices}\ \text{の}\ F_m^{(y)})\\
+&= \sigma_m^{a_m^{(y)}}
+&&(\because\ a_m^{(y)}\ \text{の定義を右辺から左辺へ})
+\end{aligned}`),
+      paragraph([
+        "である。これらを (k) と呼ぶ。このとき（",
+        math(String.raw`m = 1`),
+        " のとき ",
+        math(String.raw`\sigma^x`),
+        " の因子は無く、",
+        math(String.raw`m = M_{\mathrm{col}}`),
+        " のとき ",
+        math(String.raw`I`),
+        " の因子は無い）",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+Z_m
+&= \prod_{j=1}^{m}F_j^{(z)}
+&&(\because\ \blkref{def_jordan_wigner_Z_matrices})\\
+&= \prod_{j=1}^{m}\sigma_j^{a_j^{(z)}}
+&&(\because\ \text{(k) を}\ m\ \text{個の因子へ})\\
+&= \sigma^{a_1^{(z)}}\boxtimes\cdots\boxtimes\sigma^{a_m^{(z)}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ \blkref{site_pauli_prefix_product_kronecker_form}\ (r \to m,\ a_j \to a_j^{(z)}))\\
+&= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\overbrace{\sigma^{z}}^{m\text{th}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ a_j^{(z)}\ \text{の定義を}\ m\ \text{か所へ})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+Y_m
+&= \prod_{j=1}^{m}F_j^{(y)}
+&&(\because\ \blkref{def_jordan_wigner_Y_matrices})\\
+&= \prod_{j=1}^{m}\sigma_j^{a_j^{(y)}}
+&&(\because\ \text{(k) を}\ m\ \text{個の因子へ})\\
+&= \sigma^{a_1^{(y)}}\boxtimes\cdots\boxtimes\sigma^{a_m^{(y)}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ \blkref{site_pauli_prefix_product_kronecker_form}\ (r \to m,\ a_j \to a_j^{(y)}))\\
+&= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\overbrace{\sigma^{y}}^{m\text{th}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ a_j^{(y)}\ \text{の定義を}\ m\ \text{か所へ})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`m \in \{1,\dots,M_{\mathrm{col}}\}`),
+        " は任意に取ったので、この 2 つの表示（以下、Step 1 の準備の ",
+        math(String.raw`Z_m`),
+        "・",
+        math(String.raw`Y_m`),
+        " の表示）は全ての ",
+        math(String.raw`m \in \{1,\dots,M_{\mathrm{col}}\}`),
+        " で成り立つ。",
+      ]),
+      paragraph([
+        "Step 2（",
+        math(String.raw`S_1^{(-)}`),
+        " の形）。",
+        math(String.raw`m \in \{1,\dots,M_{\mathrm{col}}-1\}`),
+        " とし、Step 1 と同じく ",
+        math(String.raw`I := I_{\mathrm{Mat}(2,\mathbb{C})}`),
+        " と書く。準備として、",
+        ref("def_jordan_wigner_Y_matrices"),
+        " の ",
+        math(String.raw`Y_m`),
+        " と ",
+        ref("def_jordan_wigner_Z_matrices"),
+        " の ",
+        math(String.raw`Z_{m+1}`),
+        " と、",
+        math(String.raw`\sigma_m^z\sigma_{m+1}^z`),
+        " をクロネッカー積で表す（",
+        math(String.raw`m = 1`),
+        " のとき第 ",
+        math(String.raw`m`),
+        " 因子より前の因子は無く、",
+        math(String.raw`m = M_{\mathrm{col}}-1`),
+        " のとき第 ",
+        math(String.raw`m+1`),
+        " 因子より後の因子は無い）。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+Y_m
+&= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\overbrace{\sigma^{y}}^{m\text{th}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ \text{Step 1 の準備の}\ Y_m\ \text{の表示}\ (m \leq M_{\mathrm{col}}-1\ \text{なので当てはまる}))
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+Z_{m+1}
+&= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m}\boxtimes\overbrace{\sigma^{z}}^{(m+1)\text{th}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}
+&&(\because\ \text{Step 1 の準備の}\ Z_m\ \text{の表示}\ (m \to m+1\text{。}m+1 \leq M_{\mathrm{col}}))
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\sigma_m^z\sigma_{m+1}^z
+&= \Bigl(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes\overbrace{\sigma^{z}}^{m\text{th}}\boxtimes I\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}\Bigr)\sigma_{m+1}^z
+&&(\because\ \blkref{def_site_pauli_matrices}\ (k \to m,\ a \to z))\\
+&= \Bigl(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes\overbrace{\sigma^{z}}^{m\text{th}}\boxtimes I\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}\Bigr)
+   \Bigl(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes I\boxtimes\overbrace{\sigma^{z}}^{(m+1)\text{th}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}\Bigr)
+&&(\because\ \blkref{def_site_pauli_matrices}\ (k \to m+1,\ a \to z))\\
+&= \overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{m-1}\boxtimes(\sigma^{z}I)\boxtimes(I\sigma^{z})\boxtimes\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m-1}
+&&(\because\ \blkref{kronecker_product_rule}\ (1)\ (M \to M_{\mathrm{col}},\ A_k \to \sigma_m^z\ \text{の第 } k \text{ 因子},\ B_k \to \sigma_{m+1}^z\ \text{の第 } k \text{ 因子}))\\
+&= \overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{m-1}\boxtimes\sigma^{z}\boxtimes(I\sigma^{z})\boxtimes\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m-1}
+&&(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\ (m, n \to 2,\ A \to \sigma^z)\ \text{を第}\ m\ \text{因子へ})\\
+&= \overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{m-1}\boxtimes\sigma^{z}\boxtimes\sigma^{z}\boxtimes\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m-1}
+&&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (m, n \to 2,\ A \to \sigma^z)\ \text{を第}\ m+1\ \text{因子へ})\\
+&= \overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes\sigma^{z}\boxtimes\sigma^{z}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}
+&&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (m, n \to 2,\ A \to I)\ \text{を第}\ m\ \text{因子と第}\ m+1\ \text{因子以外の因子へ同時に適用})
+\end{aligned}`),
+      paragraph(["このとき"]),
+      displayMath(
+        String.raw`\begin{aligned}
+Y_m Z_{m+1}
+&= \Bigl(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\sigma^{y}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\Bigr)Z_{m+1}
+   \quad (\because \text{準備の } Y_m \text{ の表示}) \\
+&= \Bigl(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\sigma^{y}\boxtimes I\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}\Bigr)
+   \Bigl(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\sigma^{x}\boxtimes\sigma^{z}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}\Bigr)
+   \quad (\because \text{準備の } Z_{m+1} \text{ の表示}) \\
+&= \overbrace{(\sigma^x\sigma^x)\boxtimes\cdots\boxtimes(\sigma^x\sigma^x)}^{m-1}\boxtimes(\sigma^{y}\sigma^{x})\boxtimes(I\sigma^{z})\boxtimes\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m-1}
+   \quad (\because \blkref{kronecker_product_rule}\ (1)\ (M \to M_{\mathrm{col}},\ A_k \to \text{準備の } Y_m \text{ の第 } k \text{ 因子},\ B_k \to \text{準備の } Z_{m+1} \text{ の第 } k \text{ 因子})) \\
+&= \overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes(\sigma^{y}\sigma^{x})\boxtimes(I\sigma^{z})\boxtimes\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m-1}
+   \quad (\because \blkref{pauli_matrix_products}\ \text{の}\ \sigma^x\sigma^x = I\ \text{を第}\ 1\ \text{から第}\ m-1\ \text{因子へ同時に適用}) \\
+&= \overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes(\sigma^{y}\sigma^{x})\boxtimes\sigma^{z}\boxtimes\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m-1}
+   \quad (\because \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (m, n \to 2,\ A \to \sigma^z)\ \text{を第}\ m+1\ \text{因子へ}) \\
+&= \overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes(\sigma^{y}\sigma^{x})\boxtimes\sigma^{z}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}
+   \quad (\because \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (m, n \to 2,\ A \to I)\ \text{を第}\ m+2\ \text{以降の因子へ同時に適用}) \\
+&= \overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes\bigl((-i)\sigma^{z}\bigr)\boxtimes\sigma^{z}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}
+   \quad (\because \text{Step 0 の } \sigma^y\sigma^x = (-i)\sigma^z) \\
+&= (-i)\Bigl(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes\sigma^{z}\boxtimes\sigma^{z}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}\Bigr)
+   \quad (\because \blkref{kronecker_multilinear}\ \text{の}\ r = 1\ \text{の場合}\ (M \to M_{\mathrm{col}},\ j \to m,\ c \to -i,\ A_m \to \sigma^z,\ A_{m+1} \to \sigma^z,\ A_k \to I\ (k \neq m, m+1))) \\
+&= (-i)\sigma_m^z\sigma_{m+1}^z
+   \quad (\because \text{準備の } \sigma_m^z\sigma_{m+1}^z \text{ の表示})
+\end{aligned}`,
+      ),
+      paragraph([
+        "また境界項について、準備として、",
+        ref("def_jordan_wigner_Y_matrices"),
+        " の ",
+        math(String.raw`Y_{M_{\mathrm{col}}}`),
+        " と ",
+        ref("def_jordan_wigner_Z_matrices"),
+        " の ",
+        math(String.raw`Z_1`),
+        " と、主張の ",
+        math(String.raw`G`),
+        " をクロネッカー積で表す（",
+        math(String.raw`M_{\mathrm{col}} = 2`),
+        " のとき第 ",
+        math(String.raw`2`),
+        " から第 ",
+        math(String.raw`M_{\mathrm{col}}-1`),
+        " までの因子は無い）。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+Y_{M_{\mathrm{col}}}
+&= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-1}\boxtimes\overbrace{\sigma^{y}}^{M_{\mathrm{col}}\text{th}}
+&&(\because\ \text{Step 1 の準備の}\ Y_m\ \text{の表示}\ (m \to M_{\mathrm{col}})\text{。}M_{\mathrm{col}}-m = 0\ \text{なので}\ I\ \text{の因子は無い})\\
+&= \sigma^x\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\overbrace{\sigma^{y}}^{M_{\mathrm{col}}\text{th}}
+&&(\because\ \text{同じ因子の並びで、}M_{\mathrm{col}}-1\ \text{個の}\ \sigma^x\ \text{の因子のうち第}\ 1\ \text{因子を分けて書いた})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+Z_1
+&= \overbrace{\sigma^{z}}^{1\text{st}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-1}
+&&(\because\ \text{Step 1 の準備の}\ Z_m\ \text{の表示}\ (m \to 1)\text{。}m-1 = 0\ \text{なので}\ \sigma^x\ \text{の因子は無い})\\
+&= \overbrace{\sigma^{z}}^{1\text{st}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-2}\boxtimes I
+&&(\because\ \text{同じ因子の並びで、}M_{\mathrm{col}}-1\ \text{個の}\ I\ \text{の因子のうち第}\ M_{\mathrm{col}}\ \text{因子を分けて書いた})
+\end{aligned}`),
+      paragraph([
+        math(String.raw`G`),
+        " については、",
+        math(String.raw`j \in \{1,\dots,M_{\mathrm{col}}\}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`a_j^{(G)}:=\begin{cases}y & (j=1)\\ x & (2\leq j\leq M_{\mathrm{col}}-1)\\ y & (j=M_{\mathrm{col}})\end{cases}`,
+      ),
+      paragraph([
+        "と置く（",
+        math(String.raw`a_j^{(G)}\in\{x,y,z\}`),
+        "。",
+        math(String.raw`M_{\mathrm{col}} \geq 2`),
+        " より ",
+        math(String.raw`1 \neq M_{\mathrm{col}}`),
+        " なので場合は重ならない）。主張の ",
+        math(String.raw`G`),
+        " の定義の因子 ",
+        math(String.raw`F_j^{(G)}`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+F_1^{(G)}
+&= \sigma_1^y
+&&(\because\ \text{主張の}\ F_1^{(G)}\ \text{の定義})\\
+&= \sigma_1^{a_1^{(G)}}
+&&(\because\ a_1^{(G)}\ \text{の定義を右辺から左辺へ})
+\end{aligned}
+\qquad
+\begin{aligned}
+F_{M_{\mathrm{col}}}^{(G)}
+&= \sigma_{M_{\mathrm{col}}}^y
+&&(\because\ \text{主張の}\ F_{M_{\mathrm{col}}}^{(G)}\ \text{の定義})\\
+&= \sigma_{M_{\mathrm{col}}}^{a_{M_{\mathrm{col}}}^{(G)}}
+&&(\because\ a_{M_{\mathrm{col}}}^{(G)}\ \text{の定義を右辺から左辺へ})
+\end{aligned}`),
+      paragraph([math(String.raw`2 \leq j \leq M_{\mathrm{col}}-1`), " のとき"]),
+      displayMath(String.raw`\begin{aligned}
+F_j^{(G)}
+&= \sigma_j^x
+&&(\because\ \text{主張の}\ F_j^{(G)}\ \text{の定義}\ (2 \leq j \leq M_{\mathrm{col}}-1))\\
+&= \sigma_j^{a_j^{(G)}}
+&&(\because\ a_j^{(G)}\ \text{の定義}\ (2 \leq j \leq M_{\mathrm{col}}-1)\ \text{を右辺から左辺へ})
+\end{aligned}`),
+      paragraph([
+        "である。これらを (kG) と呼ぶ。このとき（",
+        math(String.raw`M_{\mathrm{col}} = 2`),
+        " のとき ",
+        math(String.raw`\sigma^x`),
+        " の因子は無い）",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+G
+&= \prod_{j=1}^{M_{\mathrm{col}}}F_j^{(G)}
+&&(\because\ \text{主張の}\ G\ \text{の定義})\\
+&= \prod_{j=1}^{M_{\mathrm{col}}}\sigma_j^{a_j^{(G)}}
+&&(\because\ \text{(kG) を}\ M_{\mathrm{col}}\ \text{個の因子へ})\\
+&= \sigma^{a_1^{(G)}}\boxtimes\cdots\boxtimes\sigma^{a_{M_{\mathrm{col}}}^{(G)}}
+&&(\because\ \blkref{site_pauli_prefix_product_kronecker_form}\ (r \to M_{\mathrm{col}},\ a_j \to a_j^{(G)})\text{。}r = M_{\mathrm{col}}\ \text{なので}\ I\ \text{の因子は無い})\\
+&= \overbrace{\sigma^{y}}^{1\text{st}}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\overbrace{\sigma^{y}}^{M_{\mathrm{col}}\text{th}}
+&&(\because\ a_j^{(G)}\ \text{の定義を}\ M_{\mathrm{col}}\ \text{か所へ})
+\end{aligned}`),
+      paragraph(["このとき"]),
+      displayMath(
+        String.raw`\begin{aligned}
+Y_{M_{\mathrm{col}}} Z_1
+&= \Bigl(\sigma^x\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}\Bigr)Z_1
+   \quad (\because \text{準備の } Y_{M_{\mathrm{col}}} \text{ の表示}) \\
+&= \Bigl(\sigma^x\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}\Bigr)
+   \Bigl(\sigma^{z}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-2}\boxtimes I\Bigr)
+   \quad (\because \text{準備の } Z_1 \text{ の表示}) \\
+&= (\sigma^x\sigma^{z})\boxtimes\overbrace{(\sigma^xI)\boxtimes\cdots\boxtimes(\sigma^xI)}^{M_{\mathrm{col}}-2}\boxtimes(\sigma^{y}I)
+   \quad (\because \blkref{kronecker_product_rule}\ (1)\ (M \to M_{\mathrm{col}},\ A_k \to \text{準備の } Y_{M_{\mathrm{col}}} \text{ の第 } k \text{ 因子},\ B_k \to \text{準備の } Z_1 \text{ の第 } k \text{ 因子})) \\
+&= (\sigma^x\sigma^{z})\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes(\sigma^{y}I)
+   \quad (\because \blkref{identity_matrix_is_right_unit_of_mat_mult}\ (m, n \to 2,\ A \to \sigma^x)\ \text{を第}\ 2\ \text{から第}\ M_{\mathrm{col}}-1\ \text{因子へ同時に適用}) \\
+&= (\sigma^x\sigma^{z})\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}
+   \quad (\because \blkref{identity_matrix_is_right_unit_of_mat_mult}\ (m, n \to 2,\ A \to \sigma^y)\ \text{を第}\ M_{\mathrm{col}}\ \text{因子へ}) \\
+&= \bigl((-i)\sigma^{y}\bigr)\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}
+   \quad (\because \text{Step 0 の } \sigma^x\sigma^z = (-i)\sigma^y) \\
+&= (-i)\Bigl(\sigma^{y}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}\Bigr)
+   \quad (\because \blkref{kronecker_multilinear}\ \text{の}\ r = 1\ \text{の場合}\ (M \to M_{\mathrm{col}},\ j \to 1,\ c \to -i,\ A_1 \to \sigma^y,\ A_k \to \sigma^x\ (2 \leq k \leq M_{\mathrm{col}}-1),\ A_{M_{\mathrm{col}}} \to \sigma^y)) \\
+&= (-i)G
+   \quad (\because \text{準備の } G \text{ の表示})
+\end{aligned}`,
+      ),
+      paragraph([
+        "これらと ",
+        ref("def_H1_minus"),
+        " の ",
+        math(String.raw`H_1^{(-)}`),
+        " の定義を使うと",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+S_1^{(-)}
+&= (i(K_1)_{\mathbb{C}})H_1^{(-)}
+   \quad (\because S_1^{(-)} \text{ の定義（係数 } i(K_1)_{\mathbb{C}} \in \mathbb{C} \text{ のスカラー倍）}) \\
+&= (i(K_1)_{\mathbb{C}})\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1} + Y_{M_{\mathrm{col}}}Z_1\right)
+   \quad (\because\ \blkref{def_H1_minus}) \\
+&= (i(K_1)_{\mathbb{C}})\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\left((-i)\sigma_m^z\sigma_{m+1}^z\right) + Y_{M_{\mathrm{col}}}Z_1\right)
+   \quad (\because \text{上で得た } Y_mZ_{m+1} = (-i)\sigma_m^z\sigma_{m+1}^z \text{ を各項へ}) \\
+&= (i(K_1)_{\mathbb{C}})\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\left((-i)\sigma_m^z\sigma_{m+1}^z\right) + (-i)G\right)
+   \quad (\because \text{上で得た } Y_{M_{\mathrm{col}}}Z_1 = (-i)G) \\
+&= (i(K_1)_{\mathbb{C}})\left((-i)\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + (-i)G\right)
+   \quad \left(\because\ \blkref{finite_sum_of_scalar_multiples}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}}-1,\ c \to -i,\ (X_1,\dots,X_r) \to (\sigma_1^z\sigma_2^z,\dots,\sigma_{M_{\mathrm{col}}-1}^z\sigma_{M_{\mathrm{col}}}^z))\right) \\
+&= (i(K_1)_{\mathbb{C}})\left((-i)\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + G\right)\right)
+   \quad \left(\because\ \blkref{scalar_multiple_distributes_over_matrix_sum}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ c \to -i,\ A \to \textstyle\sum_{\ell=1}^{M_{\mathrm{col}}-1}\sigma_\ell^z\sigma_{\ell+1}^z,\ B \to G)\ \text{を右辺から左辺へ}\right) \\
+&= \bigl((i(K_1)_{\mathbb{C}})(-i)\bigr)\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + G\right)
+   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ a \to i(K_1)_{\mathbb{C}},\ b \to -i,\ A \to \textstyle\sum_{\ell=1}^{M_{\mathrm{col}}-1}\sigma_\ell^z\sigma_{\ell+1}^z + G)\right) \\
+&= \bigl(i((K_1)_{\mathbb{C}}(-i))\bigr)\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + G\right)
+   \quad \left(\because\ \mathbb{C}\ \text{の積の結合律 }\blkref{complex_numbers_form_a_field}\right) \\
+&= \bigl(i((-i)(K_1)_{\mathbb{C}})\bigr)\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + G\right)
+   \quad \left(\because\ \mathbb{C}\ \text{の積の交換律 }\blkref{complex_numbers_form_a_field}\right) \\
+&= \bigl((i(-i))(K_1)_{\mathbb{C}}\bigr)\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + G\right)
+   \quad \left(\because\ \mathbb{C}\ \text{の積の結合律 }\blkref{complex_numbers_form_a_field}\right) \\
+&= (1_{\mathbb{C}}(K_1)_{\mathbb{C}})\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + G\right)
+   \quad (\because i\cdot(-i) = 1_{\mathbb{C}}) \\
+&= (K_1)_{\mathbb{C}}\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + G\right)
+   \quad \left(\because\ \mathbb{C}\ \text{の乗法の単位元 }\blkref{complex_numbers_form_a_field}\right) \\
+&= (K_1)_{\mathbb{C}}\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + (K_1)_{\mathbb{C}}G
+   \quad \left(\because\ \blkref{scalar_multiple_distributes_over_matrix_sum}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ c \to (K_1)_{\mathbb{C}},\ A \to \textstyle\sum_{\ell=1}^{M_{\mathrm{col}}-1}\sigma_\ell^z\sigma_{\ell+1}^z,\ B \to G)\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 3（実対称性）。Step 1 と同じく ",
+        math(String.raw`I := I_{\mathrm{Mat}(2,\mathbb{C})}`),
+        " と書く。まず転置（",
+        ref("def_matrix_transpose"),
+        "）を計算する。",
+        math(String.raw`m \in \{1,\dots,M_{\mathrm{col}}-1\}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\left(\sigma_m^z\sigma_{m+1}^z\right)^\top
+&= \Bigl(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes\sigma^{z}\boxtimes\sigma^{z}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}\Bigr)^\top
+   \quad (\because \text{Step 2 の準備の } \sigma_m^z\sigma_{m+1}^z \text{ の表示}) \\
+&= \overbrace{I^\top\boxtimes\cdots\boxtimes I^\top}^{m-1}\boxtimes\left(\sigma^{z}\right)^\top\boxtimes\left(\sigma^{z}\right)^\top\boxtimes\overbrace{I^\top\boxtimes\cdots\boxtimes I^\top}^{M_{\mathrm{col}}-m-1}
+   \quad (\because \blkref{kronecker_transpose}\ (M \to M_{\mathrm{col}},\ A_m \to \sigma^z,\ A_{m+1} \to \sigma^z,\ A_k \to I\ (k \neq m, m+1))) \\
+&= \overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes\left(\sigma^{z}\right)^\top\boxtimes\left(\sigma^{z}\right)^\top\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}
+   \quad (\because \blkref{transpose_of_identity_matrix_of_order_two}\ \text{を第}\ m\ \text{因子と第}\ m+1\ \text{因子以外の因子へ同時に適用}) \\
+&= \overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes\sigma^{z}\boxtimes\sigma^{z}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}
+   \quad (\because \blkref{transpose_of_pauli_z}\ \text{を第}\ m\ \text{因子と第}\ m+1\ \text{因子へ同時に適用}) \\
+&= \sigma_m^z\sigma_{m+1}^z
+   \quad (\because \text{Step 2 の準備の } \sigma_m^z\sigma_{m+1}^z \text{ の表示})
+\end{aligned}`,
+      ),
+      paragraph([
+        "であり、",
+        math(String.raw`G`),
+        " について（",
+        math(String.raw`M_{\mathrm{col}} = 2`),
+        " のとき第 ",
+        math(String.raw`2`),
+        " から第 ",
+        math(String.raw`M_{\mathrm{col}}-1`),
+        " までの因子は無い）",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+G^\top
+&= \Bigl(\sigma^{y}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}\Bigr)^\top
+   \quad (\because \text{Step 2 の準備の } G \text{ の表示}) \\
+&= \left(\sigma^{y}\right)^\top\boxtimes\overbrace{\left(\sigma^x\right)^\top\boxtimes\cdots\boxtimes\left(\sigma^x\right)^\top}^{M_{\mathrm{col}}-2}\boxtimes\left(\sigma^{y}\right)^\top
+   \quad (\because \blkref{kronecker_transpose}\ (M \to M_{\mathrm{col}},\ A_1 \to \sigma^y,\ A_k \to \sigma^x\ (2 \leq k \leq M_{\mathrm{col}}-1),\ A_{M_{\mathrm{col}}} \to \sigma^y)) \\
+&= \left(\sigma^{y}\right)^\top\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\left(\sigma^{y}\right)^\top
+   \quad (\because \blkref{transpose_of_pauli_x}\ \text{を第}\ 2\ \text{から第}\ M_{\mathrm{col}}-1\ \text{因子へ同時に適用}) \\
+&= \left(-\sigma^{y}\right)\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\left(-\sigma^{y}\right)
+   \quad (\because \blkref{transpose_of_pauli_y}\ \text{を第}\ 1\ \text{因子と第}\ M_{\mathrm{col}}\ \text{因子へ同時に適用}) \\
+&= \bigl((-1_{\mathbb{C}})\sigma^{y}\bigr)\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\bigl((-1_{\mathbb{C}})\sigma^{y}\bigr)
+   \quad (\because \blkref{negation_is_scalar_multiple_by_minus_one}\ (m, n \to 2,\ A \to \sigma^y)\ \text{を第}\ 1\ \text{因子と第}\ M_{\mathrm{col}}\ \text{因子へ同時に適用}) \\
+&= (-1_{\mathbb{C}})\Bigl(\sigma^{y}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\bigl((-1_{\mathbb{C}})\sigma^{y}\bigr)\Bigr)
+   \quad (\because \blkref{kronecker_multilinear}\ \text{の}\ r = 1\ \text{の場合}\ (M \to M_{\mathrm{col}},\ j \to 1,\ c \to -1_{\mathbb{C}},\ A_1 \to \sigma^y,\ A_k \to \sigma^x\ (2 \leq k \leq M_{\mathrm{col}}-1),\ A_{M_{\mathrm{col}}} \to (-1_{\mathbb{C}})\sigma^y)) \\
+&= (-1_{\mathbb{C}})\Bigl((-1_{\mathbb{C}})\Bigl(\sigma^{y}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}\Bigr)\Bigr)
+   \quad (\because \blkref{kronecker_multilinear}\ \text{の}\ r = 1\ \text{の場合}\ (M \to M_{\mathrm{col}},\ j \to M_{\mathrm{col}},\ c \to -1_{\mathbb{C}},\ A_1 \to \sigma^y,\ A_k \to \sigma^x\ (2 \leq k \leq M_{\mathrm{col}}-1),\ A_{M_{\mathrm{col}}} \to \sigma^y)) \\
+&= \bigl((-1_{\mathbb{C}})\cdot(-1_{\mathbb{C}})\bigr)\Bigl(\sigma^{y}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}\Bigr)
+   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ a \to -1_{\mathbb{C}},\ b \to -1_{\mathbb{C}},\ A \to \sigma^{y}\boxtimes\sigma^x\boxtimes\cdots\boxtimes\sigma^x\boxtimes\sigma^{y})\right) \\
+&= 1_{\mathbb{C}}\Bigl(\sigma^{y}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}\Bigr)
+   \quad (\because \mathbb{C}\ \text{で}\ (-1)\cdot(-1)=1\text{。}\blkref{definition_of_cc}\ \text{の積}) \\
+&= \sigma^{y}\boxtimes\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}
+   \quad \left(\because\ \blkref{scalar_multiple_by_one}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ A \to \sigma^{y}\boxtimes\sigma^x\boxtimes\cdots\boxtimes\sigma^x\boxtimes\sigma^{y})\right) \\
+&= G
+   \quad (\because \text{Step 2 の準備の } G \text{ の表示})
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。これらを用いて ",
+        math(String.raw`S_1^{(-)}`),
+        " の転置を計算する。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\left(S_1^{(-)}\right)^\top
+&= \Bigl((K_1)_{\mathbb{C}}\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + (K_1)_{\mathbb{C}}G\Bigr)^\top
+   \quad (\because \text{Step 2 の } S_1^{(-)} \text{ の表示}) \\
+&= \Bigl((K_1)_{\mathbb{C}}\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z\Bigr)^\top + \left((K_1)_{\mathbb{C}}G\right)^\top
+   \quad \left(\because\ \blkref{transpose_of_matrix_sum}\ (m, n \to 2^{M_{\mathrm{col}}},\ A \to (K_1)_{\mathbb{C}}\textstyle\sum_{\ell=1}^{M_{\mathrm{col}}-1}\sigma_\ell^z\sigma_{\ell+1}^z,\ B \to (K_1)_{\mathbb{C}}G)\right) \\
+&= (K_1)_{\mathbb{C}}\Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z\Bigr)^\top + (K_1)_{\mathbb{C}}G^\top
+   \quad \left(\because\ \blkref{transpose_of_matrix_scalar_multiple}\ (m, n \to 2^{M_{\mathrm{col}}},\ c \to (K_1)_{\mathbb{C}},\ A \to \textstyle\sum_{\ell=1}^{M_{\mathrm{col}}-1}\sigma_\ell^z\sigma_{\ell+1}^z \text{ と } A \to G)\ \text{を 2 箇所へ同時に適用}\right) \\
+&= (K_1)_{\mathbb{C}}\sum_{m=1}^{M_{\mathrm{col}}-1}\left(\sigma_m^z\sigma_{m+1}^z\right)^\top + (K_1)_{\mathbb{C}}G^\top
+   \quad \left(\because\ \blkref{transpose_of_finite_sum_of_matrices}\ (m, n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}}-1,\ (X_1,\dots,X_r) \to (\sigma_1^z\sigma_2^z,\dots,\sigma_{M_{\mathrm{col}}-1}^z\sigma_{M_{\mathrm{col}}}^z))\right) \\
+&= (K_1)_{\mathbb{C}}\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + (K_1)_{\mathbb{C}}G^\top
+   \quad (\because \text{上で得た } \left(\sigma_m^z\sigma_{m+1}^z\right)^\top = \sigma_m^z\sigma_{m+1}^z \text{ を各項へ}) \\
+&= (K_1)_{\mathbb{C}}\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + (K_1)_{\mathbb{C}}G
+   \quad (\because \text{上で得た } G^\top = G) \\
+&= S_1^{(-)}
+   \quad (\because \text{Step 2 の } S_1^{(-)} \text{ の表示})
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。次に成分が実数であること（",
+        ref("def_matrix_with_real_entries"),
+        "）を見る。",
+        math(String.raw`m \in \{1,\dots,M_{\mathrm{col}}-1\}`),
+        " について、Step 2 の準備の ",
+        math(String.raw`\sigma_m^z\sigma_{m+1}^z`),
+        " の表示より ",
+        math(String.raw`\sigma_m^z\sigma_{m+1}^z = \overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes\sigma^{z}\boxtimes\sigma^{z}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m-1}`),
+        " である。因子 ",
+        math(String.raw`I`),
+        " の成分はすべて実数（",
+        ref("identity_matrix_of_order_two_has_real_entries"),
+        "）、因子 ",
+        math(String.raw`\sigma^z`),
+        " の成分もすべて実数（",
+        ref("pauli_z_has_real_entries"),
+        "）なので、",
+        ref("kronecker_of_real_entry_matrices_has_real_entries"),
+        "（",
+        math(String.raw`M \to M_{\mathrm{col}},\ A_m \to \sigma^z,\ A_{m+1} \to \sigma^z,\ A_k \to I\ (k \neq m, m+1)`),
+        "）より ",
+        math(String.raw`\sigma_m^z\sigma_{m+1}^z`),
+        " の成分はすべて実数である。",
+      ]),
+      paragraph([
+        math(String.raw`G`),
+        " について（",
+        math(String.raw`M_{\mathrm{col}} = 2`),
+        " のとき第 ",
+        math(String.raw`2`),
+        " から第 ",
+        math(String.raw`M_{\mathrm{col}}-1`),
+        " までの因子は無い）、",
+        ref("def_real_factor_of_pauli_y"),
+        " の ",
+        math(String.raw`R^y`),
+        " を用いて",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+G
+&= \sigma^{y}\boxtimes \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\sigma^{y}
+   \quad (\because \text{Step 2 の準備の } G \text{ の表示}) \\
+&= \left(iR^{y}\right)\boxtimes \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\left(iR^{y}\right)
+   \quad (\because \blkref{pauli_y_is_i_times_real_factor}\ \text{を第}\ 1\ \text{因子と第}\ M_{\mathrm{col}}\ \text{因子へ同時に適用}) \\
+&= i\Bigl(R^{y}\boxtimes \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes\left(iR^{y}\right)\Bigr)
+   \quad (\because \blkref{kronecker_multilinear}\ \text{の}\ r = 1\ \text{の場合}\ (M \to M_{\mathrm{col}},\ j \to 1,\ c \to i,\ A_1 \to R^y,\ A_k \to \sigma^x\ (2 \leq k \leq M_{\mathrm{col}}-1),\ A_{M_{\mathrm{col}}} \to iR^y)) \\
+&= i\Bigl(i\Bigl(R^{y}\boxtimes \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes R^{y}\Bigr)\Bigr)
+   \quad (\because \blkref{kronecker_multilinear}\ \text{の}\ r = 1\ \text{の場合}\ (M \to M_{\mathrm{col}},\ j \to M_{\mathrm{col}},\ c \to i,\ A_1 \to R^y,\ A_k \to \sigma^x\ (2 \leq k \leq M_{\mathrm{col}}-1),\ A_{M_{\mathrm{col}}} \to R^y)) \\
+&= (i\cdot i)\Bigl(R^{y}\boxtimes \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes R^{y}\Bigr)
+   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ a \to i,\ b \to i,\ A \to R^{y}\boxtimes\sigma^x\boxtimes\cdots\boxtimes\sigma^x\boxtimes R^{y})\right) \\
+&= (-1_{\mathbb{C}})\Bigl(R^{y}\boxtimes \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes R^{y}\Bigr)
+   \quad (\because \mathbb{C}\ \text{で}\ i\cdot i=-1\text{。}\blkref{def_imaginary_unit}\ \text{の}\ i=(0,1)\ \text{と}\ \blkref{definition_of_cc}\ \text{の積}) \\
+&= (-1)_{\mathbb{C}}\Bigl(R^{y}\boxtimes \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}-2}\boxtimes R^{y}\Bigr)
+   \quad (\because \blkref{inclusion_rr_to_cc} \text{ の略記 } -1_{\mathbb{C}} = \iota_{\mathbb{R}\to\mathbb{C}}(-1))
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。因子 ",
+        math(String.raw`R^y`),
+        " の成分はすべて実数（",
+        ref("real_factor_of_pauli_y_has_real_entries"),
+        "）、因子 ",
+        math(String.raw`\sigma^x`),
+        " の成分もすべて実数（",
+        ref("pauli_x_has_real_entries"),
+        "）なので、",
+        ref("kronecker_of_real_entry_matrices_has_real_entries"),
+        "（",
+        math(String.raw`M \to M_{\mathrm{col}},\ A_1 \to R^y,\ A_k \to \sigma^x\ (2 \leq k \leq M_{\mathrm{col}}-1),\ A_{M_{\mathrm{col}}} \to R^y`),
+        "）より ",
+        math(String.raw`R^{y}\boxtimes\sigma^x\boxtimes\cdots\boxtimes\sigma^x\boxtimes R^{y}`),
+        " の成分はすべて実数である。",
+        ref("real_scalar_multiple_of_real_entry_matrix_has_real_entries"),
+        "（",
+        math(String.raw`m, n \to 2^{M_{\mathrm{col}}},\ c \to -1,\ B \to R^{y}\boxtimes\sigma^x\boxtimes\cdots\boxtimes\sigma^x\boxtimes R^{y}`),
+        "）と上の鎖より、",
+        math(String.raw`G`),
+        " の成分はすべて実数である。",
+      ]),
+      paragraph([
+        "最後に ",
+        math(String.raw`m \in \{1,\dots,M_{\mathrm{col}}-1\}`),
+        " について ",
+        math(String.raw`\sigma_m^z\sigma_{m+1}^z`),
+        " の成分はすべて実数なので、",
+        ref("finite_sum_of_real_entry_matrices_has_real_entries"),
+        "（",
+        math(String.raw`m, n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}}-1,\ (X_1,\dots,X_r) \to (\sigma_1^z\sigma_2^z,\dots,\sigma_{M_{\mathrm{col}}-1}^z\sigma_{M_{\mathrm{col}}}^z)`),
+        "。",
+        math(String.raw`M_{\mathrm{col}} \geq 2`),
+        " より ",
+        math(String.raw`r \geq 1`),
+        "）より ",
+        math(String.raw`\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z`),
+        " の成分はすべて実数である。これと上で見た ",
+        math(String.raw`G`),
+        " の成分の実性に ",
+        ref("real_scalar_multiple_of_real_entry_matrix_has_real_entries"),
+        "（",
+        math(String.raw`m, n \to 2^{M_{\mathrm{col}}},\ c \to K_1,\ B \to \textstyle\sum_{\ell=1}^{M_{\mathrm{col}}-1}\sigma_\ell^z\sigma_{\ell+1}^z`),
+        " と ",
+        math(String.raw`B \to G`),
+        "）を 2 箇所へ同時に当てはめて、",
+        math(String.raw`(K_1)_{\mathbb{C}}\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z`),
+        " と ",
+        math(String.raw`(K_1)_{\mathbb{C}}G`),
+        " の成分はすべて実数である。Step 2 の表示 ",
+        math(String.raw`S_1^{(-)} = (K_1)_{\mathbb{C}}\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z + (K_1)_{\mathbb{C}}G`),
+        " と ",
+        ref("sum_of_real_entry_matrices_has_real_entries"),
+        "（",
+        math(String.raw`m, n \to 2^{M_{\mathrm{col}}},\ A \to (K_1)_{\mathbb{C}}\textstyle\sum_{\ell=1}^{M_{\mathrm{col}}-1}\sigma_\ell^z\sigma_{\ell+1}^z,\ B \to (K_1)_{\mathbb{C}}G`),
+        "）より、",
+        math(String.raw`S_1^{(-)}`),
+        " の成分はすべて実数である。",
+      ]),
+      paragraph([
+        "上で示した ",
+        math(String.raw`\left(S_1^{(-)}\right)^\top = S_1^{(-)}`),
+        " と合わせて、",
+        math(String.raw`S_1^{(-)}`),
+        " は実対称である（",
+        ref("def_real_symmetric_complex_matrix"),
+        "）。",
+        ref("real_symmetric_matrix_is_hermitian"),
+        "（",
+        math(String.raw`n \to 2^{M_{\mathrm{col}}},\ A \to S_1^{(-)}`),
+        "）より、",
+        math(String.raw`S_1^{(-)}`),
+        " はエルミートである。",
+      ]),
+    ],
+    conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " (+) の側の iH_is_real_symmetric の S_1^{(+)} の部分を、H_1^{(-)} の境界項 +Y_M Z_1（def_H1_minus）に合わせて写した。Step 0 の σ^zσ^y と Step 1 の Z_mY_m・H_2・S_2 の鎖は S_2 のためのものなので外し、S_2 は iH_is_real_symmetric をそのまま引く。Step 2・Step 3 の差の主張（scalar_multiple_distributes_over_matrix_difference・transpose_of_matrix_difference・difference_of_real_entry_matrices_has_real_entries）を和の主張（scalar_multiple_distributes_over_matrix_sum・transpose_of_matrix_sum・sum_of_real_entry_matrices_has_real_entries）に替えた。S_1^{(+)} との違いは G の項の符号だけである。"] },
+  },
+  {
+    id: "minus_sector_claim_sign_flip_conjugation_minus",
+    kind: "claim",
+    title: { tex: String.raw`\text{符号反転共役 } U \text{ による } S_1^{(-)} \text{ の符号反転}` },
+    labels: ["sign_flip_conjugation_minus"],
+    statement: [
+      paragraph([
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とし、",
+        ref("def_pauli_matrices"),
+        " の二次の Pauli 行列 ",
+        math(String.raw`\sigma^x, \sigma^z`),
+        " を用いて、",
+        math(String.raw`1 \leq m \leq M_{\mathrm{col}}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`E_m := \begin{cases}
+  \sigma^x & (m\ \text{奇数}) \\
+  I_{\mathrm{Mat}(2,\mathbb{C})} & (m\ \text{偶数})
+\end{cases}
+\in \mathrm{Mat}(2,\mathbb{C})`,
+      ),
+      paragraph([
+        "とおき、",
+        ref("def_kronecker"),
+        " のクロネッカー積で",
+      ]),
+      displayMath(
+        String.raw`E := E_1 \boxtimes \cdots \boxtimes E_{M_{\mathrm{col}}}, \qquad
+F := \underbrace{\sigma^z \boxtimes \cdots \boxtimes \sigma^z}_{M_{\mathrm{col}}\ \text{個}}, \qquad
+U := E F
+\qquad \left(E, F, U \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})\right)`,
+      ),
+      paragraph([
+        "とおく。このとき ",
+        math(String.raw`U`),
+        " は可逆で、",
+      ]),
+      displayMath(
+        String.raw`U\,S_1^{(-)}\,U^{-1} = -\,S_1^{(-)}`,
+      ),
+      paragraph([
+        "が成り立つ（",
+        math(String.raw`S_1^{(-)} := i(K_1)_{\mathbb{C}}H_1^{(-)}`),
+        " は ",
+        ref("iH_minus_is_real_symmetric"),
+        "）。すなわち ",
+        math(String.raw`U H_1^{(-)} U^{-1} = -H_1^{(-)}`),
+        "（",
+        math(String.raw`H_1^{(-)}`),
+        " は ",
+        ref("def_H1_minus"),
+        "）。",
+        math(String.raw`U`),
+        " は ",
+        ref("sign_flip_conjugation"),
+        " の ",
+        math(String.raw`U`),
+        " と同じ行列である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "Step 0（可逆性）。次の鎖の中に限り ",
+        math(String.raw`I := I_{\mathrm{Mat}(2,\mathbb{C})}`),
+        " と書く。",
+        math(String.raw`1 \leq m \leq M_{\mathrm{col}}`),
+        " と ",
+        math(String.raw`a \in \{x, z\}`),
+        " について、",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\sigma_m^a\sigma_m^a
+&= \left(I\boxtimes\cdots\boxtimes\overbrace{\sigma^a}^{m\text{th}}\boxtimes\cdots\boxtimes I\right)
+   \left(I\boxtimes\cdots\boxtimes\overbrace{\sigma^a}^{m\text{th}}\boxtimes\cdots\boxtimes I\right)
+   \quad \left(\because\ \blkref{def_site_pauli_matrices}\right) \\
+&= (II)\boxtimes\cdots\boxtimes\overbrace{(\sigma^a\sigma^a)}^{m\text{th}}\boxtimes\cdots\boxtimes(II)
+   \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (1)}\right) \\
+&= (II)\boxtimes\cdots\boxtimes\overbrace{I}^{m\text{th}}\boxtimes\cdots\boxtimes(II)
+   \quad \left(\because\ \blkref{pauli_matrix_products}\text{ の }\sigma^a\sigma^a = I\right) \\
+&= I\boxtimes\cdots\boxtimes\overbrace{I}^{m\text{th}}\boxtimes\cdots\boxtimes I
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\text{ を }m\text{ 番目以外の因子へ同時適用}\right) \\
+&= I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+   \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (2)}\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "が成り立つ（Step 1 で使う）。",
+      ]),
+      paragraph([
+        math(String.raw`E, F, U`),
+        " の可逆性を示す。",
+        math(String.raw`1 \leq m \leq M_{\mathrm{col}}`),
+        " について、",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+E_mE_m
+&= \sigma^x\sigma^x
+   \quad (\because\ E_m\ \text{の定義、}m\ \text{奇数}) \\
+&= I_{\mathrm{Mat}(2,\mathbb{C})}
+   \quad \left(\because\ \blkref{pauli_matrix_products}\text{ の }\sigma^x\sigma^x = I\right)
+   \qquad (m\ \text{奇数}), \\
+E_mE_m
+&= I_{\mathrm{Mat}(2,\mathbb{C})}\,I_{\mathrm{Mat}(2,\mathbb{C})}
+   \quad (\because\ E_m\ \text{の定義、}m\ \text{偶数}) \\
+&= I_{\mathrm{Mat}(2,\mathbb{C})}
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\right)
+   \qquad (m\ \text{偶数})
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。次の鎖の中に限り ",
+        math(String.raw`I := I_{\mathrm{Mat}(2,\mathbb{C})}`),
+        " と書く。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+FF
+&= \left(\sigma^z\boxtimes\cdots\boxtimes\sigma^z\right)\left(\sigma^z\boxtimes\cdots\boxtimes\sigma^z\right)
+   \quad (\because\ F\ \text{の定義}) \\
+&= (\sigma^z\sigma^z)\boxtimes\cdots\boxtimes(\sigma^z\sigma^z)
+   \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (1)}\right) \\
+&= I\boxtimes\cdots\boxtimes I
+   \quad \left(\because\ \blkref{pauli_matrix_products}\text{ の }\sigma^z\sigma^z = I\text{ を全ての因子へ同時適用}\right) \\
+&= I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+   \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (2)}\right), \\
+EE
+&= \left(E_1\boxtimes\cdots\boxtimes E_{M_{\mathrm{col}}}\right)\left(E_1\boxtimes\cdots\boxtimes E_{M_{\mathrm{col}}}\right)
+   \quad (\because\ E\ \text{の定義}) \\
+&= (E_1E_1)\boxtimes\cdots\boxtimes(E_{M_{\mathrm{col}}}E_{M_{\mathrm{col}}})
+   \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (1)}\right) \\
+&= I\boxtimes\cdots\boxtimes I
+   \quad (\because\ \text{上の }E_mE_m = I\text{ を全ての因子へ同時適用}) \\
+&= I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+   \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (2)}\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        ref("def_invertible_elements_of_R"),
+        " を ",
+        math(String.raw`M = M_{\mathrm{col}}`),
+        " で使う。上の 2 本の鎖より、",
+        math(String.raw`g = F`),
+        " には ",
+        math(String.raw`h = F`),
+        " が、",
+        math(String.raw`g = E`),
+        " には ",
+        math(String.raw`h = E`),
+        " が可逆の条件 ",
+        math(String.raw`gh = hg = I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        " を満たす。よって ",
+        math(String.raw`E, F`),
+        " は可逆であり、逆元の一意性より ",
+        math(String.raw`F^{-1} = F`),
+        "、",
+        math(String.raw`E^{-1} = E`),
+        " である。同じ定義の (ii) を ",
+        math(String.raw`g_1 = E`),
+        "、",
+        math(String.raw`g_2 = F`),
+        " で使うと、",
+        math(String.raw`U = EF`),
+        " は可逆であり、",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+U^{-1}
+&= (EF)^{-1}
+   \quad (\because\ U\ \text{の定義}) \\
+&= F^{-1}E^{-1}
+   \quad \left(\because\ \blkref{def_invertible_elements_of_R}\text{ (ii)}\right) \\
+&= FE^{-1}
+   \quad (\because\ \text{上の }F^{-1} = F) \\
+&= FE
+   \quad (\because\ \text{上の }E^{-1} = E)
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 1（1 因子ごとの共役）。以下、",
+        math(String.raw`WXW^{-1}`),
+        " は ",
+        math(String.raw`(WX)W^{-1}`),
+        " と読む。まず ",
+        math(String.raw`E`),
+        " と ",
+        math(String.raw`F`),
+        " による共役をまとめて計算する。次の鎖の中に限り、",
+        math(String.raw`(W, W_1, \dots, W_{M_{\mathrm{col}}})`),
+        " は ",
+        math(String.raw`(F, \sigma^z, \dots, \sigma^z)`),
+        " または ",
+        math(String.raw`(E, E_1, \dots, E_{M_{\mathrm{col}}})`),
+        " のどちらかとし、",
+        math(String.raw`1 \leq k \leq M_{\mathrm{col}}`),
+        "、",
+        math(String.raw`a \in \{x, y, z\}`),
+        "、",
+        math(String.raw`I := I_{\mathrm{Mat}(2,\mathbb{C})}`),
+        " と書く。Step 0 より ",
+        math(String.raw`W^{-1} = W`),
+        " である。また ",
+        math(String.raw`1 \leq m \leq M_{\mathrm{col}}`),
+        " について ",
+        math(String.raw`W_mW_m = I`),
+        " である（",
+        math(String.raw`W = F`),
+        " なら ",
+        ref("pauli_matrix_products"),
+        " の ",
+        math(String.raw`\sigma^z\sigma^z = I`),
+        "、",
+        math(String.raw`W = E`),
+        " なら Step 0 の ",
+        math(String.raw`E_mE_m = I`),
+        "）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+W\sigma_k^aW^{-1}
+&= \left(W\sigma_k^a\right)W
+   \quad (\because\ \text{Step 0 の }W^{-1} = W) \\
+&= \left(\left(W_1\boxtimes\cdots\boxtimes W_{M_{\mathrm{col}}}\right)\sigma_k^a\right)
+   \left(W_1\boxtimes\cdots\boxtimes W_{M_{\mathrm{col}}}\right)
+   \quad (\because\ W\ \text{の定義}) \\
+&= \left(\left(W_1\boxtimes\cdots\boxtimes W_{M_{\mathrm{col}}}\right)
+   \left(I\boxtimes\cdots\boxtimes\overbrace{\sigma^a}^{k\text{th}}\boxtimes\cdots\boxtimes I\right)\right)
+   \left(W_1\boxtimes\cdots\boxtimes W_{M_{\mathrm{col}}}\right)
+   \quad \left(\because\ \blkref{def_site_pauli_matrices}\right) \\
+&= \left((W_1I)\boxtimes\cdots\boxtimes\overbrace{(W_k\sigma^a)}^{k\text{th}}\boxtimes\cdots\boxtimes(W_{M_{\mathrm{col}}}I)\right)
+   \left(W_1\boxtimes\cdots\boxtimes W_{M_{\mathrm{col}}}\right)
+   \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (1)}\right) \\
+&= \left((W_1I)W_1\right)\boxtimes\cdots\boxtimes\overbrace{\left((W_k\sigma^a)W_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes\left((W_{M_{\mathrm{col}}}I)W_{M_{\mathrm{col}}}\right)
+   \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (1)}\right) \\
+&= (W_1W_1)\boxtimes\cdots\boxtimes\overbrace{\left((W_k\sigma^a)W_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes(W_{M_{\mathrm{col}}}W_{M_{\mathrm{col}}})
+   \quad \left(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\text{ を }k\text{ 番目以外の因子へ同時適用}\right) \\
+&= I\boxtimes\cdots\boxtimes\overbrace{\left((W_k\sigma^a)W_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad (\because\ \text{上の }W_mW_m = I\text{ を }k\text{ 番目以外の因子へ同時適用})
+\end{aligned}`,
+      ),
+      paragraph([
+        "右辺を、サイト ",
+        math(String.raw`k`),
+        " のパウリ行列の積に戻す。次の鎖の中に限り ",
+        math(String.raw`p \in \{x, z\}`),
+        " とする。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^p\sigma^a)\sigma^p\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+&= (II)\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^p\sigma^a)\sigma^p\right)}^{k\text{th}}\boxtimes\cdots\boxtimes(II)
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\text{ を }k\text{ 番目以外の因子へ同時適用}\right) \\
+&= \left((II)I\right)\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^p\sigma^a)\sigma^p\right)}^{k\text{th}}\boxtimes\cdots\boxtimes\left((II)I\right)
+   \quad \left(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\text{ を }k\text{ 番目以外の因子へ同時適用}\right) \\
+&= \left((II)\boxtimes\cdots\boxtimes\overbrace{(\sigma^p\sigma^a)}^{k\text{th}}\boxtimes\cdots\boxtimes(II)\right)
+   \left(I\boxtimes\cdots\boxtimes\overbrace{\sigma^p}^{k\text{th}}\boxtimes\cdots\boxtimes I\right)
+   \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (1)}\right) \\
+&= \left(\left(I\boxtimes\cdots\boxtimes\overbrace{\sigma^p}^{k\text{th}}\boxtimes\cdots\boxtimes I\right)
+   \left(I\boxtimes\cdots\boxtimes\overbrace{\sigma^a}^{k\text{th}}\boxtimes\cdots\boxtimes I\right)\right)
+   \left(I\boxtimes\cdots\boxtimes\overbrace{\sigma^p}^{k\text{th}}\boxtimes\cdots\boxtimes I\right)
+   \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (1)}\right) \\
+&= \left(\sigma_k^p\sigma_k^a\right)\sigma_k^p
+   \quad \left(\because\ \blkref{def_site_pauli_matrices}\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`k`),
+        " が偶数なら ",
+        math(String.raw`E_k = I`),
+        " なので、上の ",
+        math(String.raw`W = E`),
+        " の鎖の右辺は",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+I\boxtimes\cdots\boxtimes\overbrace{\left((E_k\sigma^a)E_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+&= I\boxtimes\cdots\boxtimes\overbrace{\left((I\sigma^a)I\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad (\because\ E_k\ \text{の定義、}k\ \text{偶数}) \\
+&= I\boxtimes\cdots\boxtimes\overbrace{\left(\sigma^aI\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\right) \\
+&= I\boxtimes\cdots\boxtimes\overbrace{\sigma^a}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad \left(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\right) \\
+&= \sigma_k^a
+   \quad \left(\because\ \blkref{def_site_pauli_matrices}\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。",
+      ]),
+      paragraph([
+        "次に、同じサイト ",
+        math(String.raw`k`),
+        " の二つのパウリ行列の積の順序を入れ替える。次の鎖の中に限り ",
+        math(String.raw`(p, q) \in \{(z, x),\ (y, z),\ (y, x)\}`),
+        " とし、",
+        math(String.raw`I := I_{\mathrm{Mat}(2,\mathbb{C})}`),
+        " と書く。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\sigma_k^p\sigma_k^q
+&= \left(I\boxtimes\cdots\boxtimes\overbrace{\sigma^p}^{k\text{th}}\boxtimes\cdots\boxtimes I\right)
+   \left(I\boxtimes\cdots\boxtimes\overbrace{\sigma^q}^{k\text{th}}\boxtimes\cdots\boxtimes I\right)
+   \quad \left(\because\ \blkref{def_site_pauli_matrices}\right) \\
+&= (II)\boxtimes\cdots\boxtimes\overbrace{(\sigma^p\sigma^q)}^{k\text{th}}\boxtimes\cdots\boxtimes(II)
+   \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (1)}\right) \\
+&= I\boxtimes\cdots\boxtimes\overbrace{(\sigma^p\sigma^q)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\text{ を }k\text{ 番目以外の因子へ同時適用}\right) \\
+&= I\boxtimes\cdots\boxtimes\overbrace{\left(-(\sigma^q\sigma^p)\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad \left(\because\ \blkref{pauli_matrix_products}\text{ の }\sigma^p\sigma^q = -\,\sigma^q\sigma^p\right) \\
+&= I\boxtimes\cdots\boxtimes\overbrace{\left((-1_{\mathbb{C}})(\sigma^q\sigma^p)\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad \left(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}\right) \\
+&= (-1_{\mathbb{C}})\left(I\boxtimes\cdots\boxtimes\overbrace{(\sigma^q\sigma^p)}^{k\text{th}}\boxtimes\cdots\boxtimes I\right)
+   \quad \left(\because\ \blkref{kronecker_multilinear}\text{ の第 }k\text{ 因子についての線型性}\right) \\
+&= (-1_{\mathbb{C}})\left((II)\boxtimes\cdots\boxtimes\overbrace{(\sigma^q\sigma^p)}^{k\text{th}}\boxtimes\cdots\boxtimes(II)\right)
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\text{ を }k\text{ 番目以外の因子へ同時適用}\right) \\
+&= (-1_{\mathbb{C}})\left(\left(I\boxtimes\cdots\boxtimes\overbrace{\sigma^q}^{k\text{th}}\boxtimes\cdots\boxtimes I\right)
+   \left(I\boxtimes\cdots\boxtimes\overbrace{\sigma^p}^{k\text{th}}\boxtimes\cdots\boxtimes I\right)\right)
+   \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (1)}\right) \\
+&= (-1_{\mathbb{C}})\left(\sigma_k^q\sigma_k^p\right)
+   \quad \left(\because\ \blkref{def_site_pauli_matrices}\right) \\
+&= -\left(\sigma_k^q\sigma_k^p\right)
+   \quad \left(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`W\sigma_k^aW^{-1}`),
+        " の鎖（",
+        math(String.raw`W = F`),
+        "）、",
+        math(String.raw`(\sigma_k^p\sigma_k^a)\sigma_k^p`),
+        " の鎖（",
+        math(String.raw`p = z`),
+        "）、",
+        math(String.raw`\sigma_k^p\sigma_k^q`),
+        " の鎖（",
+        math(String.raw`(p, q) = (z, x)`),
+        " と ",
+        math(String.raw`(y, z)`),
+        "）および Step 0 の ",
+        math(String.raw`\sigma_m^z\sigma_m^z = I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        " より",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+F\sigma_k^x F^{-1}
+&= I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^z\sigma^x)\sigma^z\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad (\because\ \text{上の }W\sigma_k^aW^{-1}\text{ の鎖を }W = F\text{、}a = x\text{ で}) \\
+&= \left(\sigma_k^z\sigma_k^x\right)\sigma_k^z
+   \quad (\because\ \text{上の }(\sigma_k^p\sigma_k^a)\sigma_k^p\text{ の鎖を }p = z\text{、}a = x\text{ で}) \\
+&= \left(-\left(\sigma_k^x\sigma_k^z\right)\right)\sigma_k^z
+   \quad (\because\ \text{上の }\sigma_k^p\sigma_k^q\text{ の鎖を }(p, q) = (z, x)\text{ で}) \\
+&= -\left(\left(\sigma_k^x\sigma_k^z\right)\sigma_k^z\right)
+   \quad \left(\because\ \blkref{negation_factors_out_of_left_factor}\right) \\
+&= -\left(\sigma_k^x\left(\sigma_k^z\sigma_k^z\right)\right)
+   \quad \left(\because\ \blkref{mat_mult_associative}\right) \\
+&= -\left(\sigma_k^x\, I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\right)
+   \quad (\because\ \text{Step 0 の }\sigma_m^z\sigma_m^z = I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\text{ を }m = k\text{ で}) \\
+&= -\sigma_k^x
+   \quad \left(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\right), \\
+F\sigma_k^y F^{-1}
+&= I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^z\sigma^y)\sigma^z\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad (\because\ \text{上の }W\sigma_k^aW^{-1}\text{ の鎖を }W = F\text{、}a = y\text{ で}) \\
+&= \left(\sigma_k^z\sigma_k^y\right)\sigma_k^z
+   \quad (\because\ \text{上の }(\sigma_k^p\sigma_k^a)\sigma_k^p\text{ の鎖を }p = z\text{、}a = y\text{ で}) \\
+&= \sigma_k^z\left(\sigma_k^y\sigma_k^z\right)
+   \quad \left(\because\ \blkref{mat_mult_associative}\right) \\
+&= \sigma_k^z\left(-\left(\sigma_k^z\sigma_k^y\right)\right)
+   \quad (\because\ \text{上の }\sigma_k^p\sigma_k^q\text{ の鎖を }(p, q) = (y, z)\text{ で}) \\
+&= -\left(\sigma_k^z\left(\sigma_k^z\sigma_k^y\right)\right)
+   \quad \left(\because\ \blkref{negation_factors_out_of_right_factor}\right) \\
+&= -\left(\left(\sigma_k^z\sigma_k^z\right)\sigma_k^y\right)
+   \quad \left(\because\ \blkref{mat_mult_associative}\right) \\
+&= -\left(I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\sigma_k^y\right)
+   \quad (\because\ \text{Step 0 の }\sigma_m^z\sigma_m^z = I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\text{ を }m = k\text{ で}) \\
+&= -\sigma_k^y
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\right), \\
+F\sigma_k^z F^{-1}
+&= I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^z\sigma^z)\sigma^z\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad (\because\ \text{上の }W\sigma_k^aW^{-1}\text{ の鎖を }W = F\text{、}a = z\text{ で}) \\
+&= \left(\sigma_k^z\sigma_k^z\right)\sigma_k^z
+   \quad (\because\ \text{上の }(\sigma_k^p\sigma_k^a)\sigma_k^p\text{ の鎖を }p = z\text{、}a = z\text{ で}) \\
+&= I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\sigma_k^z
+   \quad (\because\ \text{Step 0 の }\sigma_m^z\sigma_m^z = I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\text{ を }m = k\text{ で}) \\
+&= \sigma_k^z
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`W\sigma_k^aW^{-1}`),
+        " の鎖（",
+        math(String.raw`W = E`),
+        "）、",
+        math(String.raw`k`),
+        " が偶数のときの鎖、",
+        math(String.raw`(\sigma_k^p\sigma_k^a)\sigma_k^p`),
+        " の鎖（",
+        math(String.raw`p = x`),
+        "）、",
+        math(String.raw`\sigma_k^p\sigma_k^q`),
+        " の鎖（",
+        math(String.raw`(p, q) = (y, x)`),
+        " と ",
+        math(String.raw`(z, x)`),
+        "）および Step 0 の ",
+        math(String.raw`\sigma_m^x\sigma_m^x = I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        " より、",
+        math(String.raw`k`),
+        " が偶数なら第 1 式が、",
+        math(String.raw`k`),
+        " が奇数なら第 2〜4 式が成り立つ。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+E\sigma_k^aE^{-1}
+&= I\boxtimes\cdots\boxtimes\overbrace{\left((E_k\sigma^a)E_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad (\because\ \text{上の }W\sigma_k^aW^{-1}\text{ の鎖を }W = E\text{ で})\\
+&= \sigma_k^a
+   \quad (\because\ \text{上の }k\text{ が偶数のときの鎖})
+   \qquad (k\ \text{偶数}),\\
+E\sigma_k^xE^{-1}
+&= I\boxtimes\cdots\boxtimes\overbrace{\left((E_k\sigma^x)E_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad (\because\ \text{上の }W\sigma_k^aW^{-1}\text{ の鎖を }W = E\text{、}a = x\text{ で})\\
+&= I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^x\sigma^x)\sigma^x\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad (\because\ E_k\ \text{の定義、}k\ \text{奇数})\\
+&= \left(\sigma_k^x\sigma_k^x\right)\sigma_k^x
+   \quad (\because\ \text{上の }(\sigma_k^p\sigma_k^a)\sigma_k^p\text{ の鎖を }p = x\text{、}a = x\text{ で})\\
+&= I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\sigma_k^x
+   \quad (\because\ \text{Step 0 の }\sigma_m^x\sigma_m^x = I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\text{ を }m = k\text{ で})\\
+&= \sigma_k^x
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\right),\\
+E\sigma_k^yE^{-1}
+&= I\boxtimes\cdots\boxtimes\overbrace{\left((E_k\sigma^y)E_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad (\because\ \text{上の }W\sigma_k^aW^{-1}\text{ の鎖を }W = E\text{、}a = y\text{ で})\\
+&= I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^x\sigma^y)\sigma^x\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad (\because\ E_k\ \text{の定義、}k\ \text{奇数})\\
+&= \left(\sigma_k^x\sigma_k^y\right)\sigma_k^x
+   \quad (\because\ \text{上の }(\sigma_k^p\sigma_k^a)\sigma_k^p\text{ の鎖を }p = x\text{、}a = y\text{ で})\\
+&= \sigma_k^x\left(\sigma_k^y\sigma_k^x\right)
+   \quad \left(\because\ \blkref{mat_mult_associative}\right)\\
+&= \sigma_k^x\left(-\left(\sigma_k^x\sigma_k^y\right)\right)
+   \quad (\because\ \text{上の }\sigma_k^p\sigma_k^q\text{ の鎖を }(p, q) = (y, x)\text{ で})\\
+&= -\left(\sigma_k^x\left(\sigma_k^x\sigma_k^y\right)\right)
+   \quad \left(\because\ \blkref{negation_factors_out_of_right_factor}\right)\\
+&= -\left(\left(\sigma_k^x\sigma_k^x\right)\sigma_k^y\right)
+   \quad \left(\because\ \blkref{mat_mult_associative}\right)\\
+&= -\left(I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\sigma_k^y\right)
+   \quad (\because\ \text{Step 0 の }\sigma_m^x\sigma_m^x = I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\text{ を }m = k\text{ で})\\
+&= -\sigma_k^y
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\right),\\
+E\sigma_k^zE^{-1}
+&= I\boxtimes\cdots\boxtimes\overbrace{\left((E_k\sigma^z)E_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad (\because\ \text{上の }W\sigma_k^aW^{-1}\text{ の鎖を }W = E\text{、}a = z\text{ で})\\
+&= I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^x\sigma^z)\sigma^x\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
+   \quad (\because\ E_k\ \text{の定義、}k\ \text{奇数})\\
+&= \left(\sigma_k^x\sigma_k^z\right)\sigma_k^x
+   \quad (\because\ \text{上の }(\sigma_k^p\sigma_k^a)\sigma_k^p\text{ の鎖を }p = x\text{、}a = z\text{ で})\\
+&= \sigma_k^x\left(\sigma_k^z\sigma_k^x\right)
+   \quad \left(\because\ \blkref{mat_mult_associative}\right)\\
+&= \sigma_k^x\left(-\left(\sigma_k^x\sigma_k^z\right)\right)
+   \quad (\because\ \text{上の }\sigma_k^p\sigma_k^q\text{ の鎖を }(p, q) = (z, x)\text{ で})\\
+&= -\left(\sigma_k^x\left(\sigma_k^x\sigma_k^z\right)\right)
+   \quad \left(\because\ \blkref{negation_factors_out_of_right_factor}\right)\\
+&= -\left(\left(\sigma_k^x\sigma_k^x\right)\sigma_k^z\right)
+   \quad \left(\because\ \blkref{mat_mult_associative}\right)\\
+&= -\left(I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\sigma_k^z\right)
+   \quad (\because\ \text{Step 0 の }\sigma_m^x\sigma_m^x = I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\text{ を }m = k\text{ で})\\
+&= -\sigma_k^z
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "この 2 つを合成する。",
+        math(String.raw`X \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+UXU^{-1}
+&= \left((EF)X\right)U^{-1}
+   \quad (\because\ U\ \text{の定義}) \\
+&= \left((EF)X\right)(FE)
+   \quad (\because\ \text{Step 0 の }U^{-1} = FE) \\
+&= \left(E(FX)\right)(FE)
+   \quad \left(\because\ \blkref{mat_mult_associative}\right) \\
+&= \left(\left(E(FX)\right)F\right)E
+   \quad \left(\because\ \blkref{mat_mult_associative}\right) \\
+&= \left(E\left((FX)F\right)\right)E
+   \quad \left(\because\ \blkref{mat_mult_associative}\right) \\
+&= \left(E\left((FX)F^{-1}\right)\right)E
+   \quad (\because\ \text{Step 0 の }F^{-1} = F) \\
+&= \left(E\left((FX)F^{-1}\right)\right)E^{-1}
+   \quad (\because\ \text{Step 0 の }E^{-1} = E) \\
+&= E\left(FXF^{-1}\right)E^{-1}
+   \quad (\because\ \text{Step 1 の冒頭の読み }WXW^{-1} = (WX)W^{-1})
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。この合成の鎖に、上の ",
+        math(String.raw`F\sigma_k^aF^{-1}`),
+        " の 3 式と ",
+        math(String.raw`E\sigma_k^aE^{-1}`),
+        " の 4 式を代入する。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+U\sigma_k^x U^{-1}
+&= E\left(F\sigma_k^xF^{-1}\right)E^{-1}
+   \quad (\because\ \text{上の合成の鎖を }X = \sigma_k^x\text{ で}) \\
+&= E\left(-\sigma_k^x\right)E^{-1}
+   \quad (\because\ \text{上の }F\sigma_k^xF^{-1} = -\sigma_k^x) \\
+&= \left(-\left(E\sigma_k^x\right)\right)E^{-1}
+   \quad \left(\because\ \blkref{negation_factors_out_of_right_factor}\right) \\
+&= -\left(\left(E\sigma_k^x\right)E^{-1}\right)
+   \quad \left(\because\ \blkref{negation_factors_out_of_left_factor}\right) \\
+&= -\sigma_k^x
+   \quad (\because\ \text{上の }E\sigma_k^aE^{-1}\text{ の第 1 式（}k\text{ 偶数、}a = x\text{）と第 2 式（}k\text{ 奇数）}), \\
+U\sigma_k^y U^{-1}
+&= E\left(F\sigma_k^yF^{-1}\right)E^{-1}
+   \quad (\because\ \text{上の合成の鎖を }X = \sigma_k^y\text{ で}) \\
+&= E\left(-\sigma_k^y\right)E^{-1}
+   \quad (\because\ \text{上の }F\sigma_k^yF^{-1} = -\sigma_k^y) \\
+&= \left(-\left(E\sigma_k^y\right)\right)E^{-1}
+   \quad \left(\because\ \blkref{negation_factors_out_of_right_factor}\right) \\
+&= -\left(\left(E\sigma_k^y\right)E^{-1}\right)
+   \quad \left(\because\ \blkref{negation_factors_out_of_left_factor}\right) \\
+&= \begin{cases}-\left(-\sigma_k^y\right) & (k\ \text{奇数}) \\ -\sigma_k^y & (k\ \text{偶数})\end{cases}
+   \quad (\because\ \text{上の }E\sigma_k^aE^{-1}\text{ の第 3 式（}k\text{ 奇数）と第 1 式（}k\text{ 偶数、}a = y\text{）}) \\
+&= \begin{cases}\sigma_k^y & (k\ \text{奇数}) \\ -\sigma_k^y & (k\ \text{偶数})\end{cases}
+   \quad \left(\because\ k\ \text{奇数の場合に }\blkref{matrix_double_negation}\right), \\
+U\sigma_k^z U^{-1}
+&= E\left(F\sigma_k^zF^{-1}\right)E^{-1}
+   \quad (\because\ \text{上の合成の鎖を }X = \sigma_k^z\text{ で}) \\
+&= E\sigma_k^zE^{-1}
+   \quad (\because\ \text{上の }F\sigma_k^zF^{-1} = \sigma_k^z) \\
+&= \begin{cases}-\sigma_k^z & (k\ \text{奇数}) \\ \sigma_k^z & (k\ \text{偶数})\end{cases}
+   \quad (\because\ \text{上の }E\sigma_k^aE^{-1}\text{ の第 4 式（}k\text{ 奇数）と第 1 式（}k\text{ 偶数、}a = z\text{）})
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 2（",
+        math(String.raw`Z_m`),
+        " と ",
+        math(String.raw`Y_m`),
+        " への作用）。",
+        math(String.raw`U`),
+        " は Step 0 より可逆なので、",
+        ref("conjugation_is_ring_homomorphism"),
+        " を ",
+        math(String.raw`n = 2^{M_{\mathrm{col}}}`),
+        "、",
+        math(String.raw`B = U`),
+        " として使う（",
+        math(String.raw`UXU^{-1}`),
+        " は ",
+        math(String.raw`(UX)U^{-1}`),
+        " と読む）。",
+        math(String.raw`r \in \mathbb{Z}_{\geq 0}`),
+        "、",
+        math(String.raw`0 \leq r \leq M_{\mathrm{col}}`),
+        " について ",
+        math(String.raw`P_r \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " を",
+      ]),
+      displayMath(
+        String.raw`P_0 := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}, \qquad
+P_{r+1} := P_r\,\sigma_{r+1}^x \quad (0 \leq r < M_{\mathrm{col}})`,
+      ),
+      paragraph([
+        "で定める（",
+        math(String.raw`P_r`),
+        " は積 ",
+        math(String.raw`\sigma_1^x\cdots\sigma_r^x`),
+        " を左から読んだもの）。",
+        ref("def_jordan_wigner_Z_matrices"),
+        " と ",
+        ref("def_jordan_wigner_Y_matrices"),
+        " の ",
+        math(String.raw`Z_m = \sigma_1^x\cdots\sigma_{m-1}^x\,\sigma_m^z`),
+        "、",
+        math(String.raw`Y_m = \sigma_1^x\cdots\sigma_{m-1}^x\,\sigma_m^y`),
+        " は、積を同じく左から読むので ",
+        math(String.raw`Z_m = P_{m-1}\sigma_m^z`),
+        "、",
+        math(String.raw`Y_m = P_{m-1}\sigma_m^y`),
+        " である（",
+        math(String.raw`m = 1`),
+        " では、",
+        ref("def_jordan_wigner_Z_matrices"),
+        " の ",
+        math(String.raw`m=1`),
+        " の場合の ",
+        math(String.raw`Z_1=\sigma_1^z`),
+        "、",
+        ref("identity_matrix_is_left_unit_of_mat_mult"),
+        "（",
+        math(String.raw`A\to\sigma_1^z`),
+        "）を右辺から左辺へ当てた ",
+        math(String.raw`\sigma_1^z=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\sigma_1^z`),
+        "、",
+        math(String.raw`P_0`),
+        " の定義の ",
+        math(String.raw`I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}=P_0`),
+        " により ",
+        math(String.raw`Z_1=P_0\sigma_1^z`),
+        "。",
+        math(String.raw`Y_1=P_0\sigma_1^y`),
+        " も同じ）。まず ",
+        math(String.raw`r \in \mathbb{Z}_{\geq 0}`),
+        "、",
+        math(String.raw`0 \leq r \leq M_{\mathrm{col}}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`UP_rU^{-1} = \begin{cases}P_r & (r\ \text{偶数}) \\ -P_r & (r\ \text{奇数})\end{cases}`,
+      ),
+      paragraph([
+        "を ",
+        math(String.raw`r`),
+        " についての帰納法で示す。",
+        math(String.raw`r = 0`),
+        " では",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+UP_0U^{-1}
+&= U\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,U^{-1}
+   \quad (\because\ P_0\ \text{の定義}) \\
+&= T_U\left(I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\right)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+&= I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の単位性}\right) \\
+&= P_0
+   \quad (\because\ P_0\ \text{の定義})
+\end{aligned}`,
+      ),
+      paragraph([
+        "である（",
+        math(String.raw`0`),
+        " は偶数）。",
+        math(String.raw`0 \leq r < M_{\mathrm{col}}`),
+        " で ",
+        math(String.raw`r`),
+        " について成り立つとすると、",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+UP_{r+1}U^{-1}
+&= U\left(P_r\sigma_{r+1}^x\right)U^{-1}
+   \quad (\because\ P_{r+1}\ \text{の定義}) \\
+&= T_U\left(P_r\sigma_{r+1}^x\right)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+&= T_U(P_r)\,T_U\left(\sigma_{r+1}^x\right)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の乗法性}\right) \\
+&= \left(UP_rU^{-1}\right)\left(U\sigma_{r+1}^xU^{-1}\right)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+&= \left(UP_rU^{-1}\right)\left(-\sigma_{r+1}^x\right)
+   \quad (\because\ \text{Step 1 の }U\sigma_k^xU^{-1} = -\sigma_k^x\text{ を }k = r+1\text{ で}) \\
+&= -\left(\left(UP_rU^{-1}\right)\sigma_{r+1}^x\right)
+   \quad \left(\because\ \blkref{negation_factors_out_of_right_factor}\right) \\
+&= \begin{cases}-\left(P_r\sigma_{r+1}^x\right) & (r\ \text{偶数}) \\ -\left(\left(-P_r\right)\sigma_{r+1}^x\right) & (r\ \text{奇数})\end{cases}
+   \quad (\because\ \text{帰納法の仮定}) \\
+&= \begin{cases}-\left(P_r\sigma_{r+1}^x\right) & (r\ \text{偶数}) \\ -\left(-\left(P_r\sigma_{r+1}^x\right)\right) & (r\ \text{奇数})\end{cases}
+   \quad \left(\because\ r\ \text{奇数の場合に }\blkref{negation_factors_out_of_left_factor}\right) \\
+&= \begin{cases}-\left(P_r\sigma_{r+1}^x\right) & (r\ \text{偶数}) \\ P_r\sigma_{r+1}^x & (r\ \text{奇数})\end{cases}
+   \quad \left(\because\ r\ \text{奇数の場合に }\blkref{matrix_double_negation}\right) \\
+&= \begin{cases}-P_{r+1} & (r\ \text{偶数}) \\ P_{r+1} & (r\ \text{奇数})\end{cases}
+   \quad (\because\ P_{r+1}\ \text{の定義})
+\end{aligned}`,
+      ),
+      paragraph([
+        "であり、",
+        math(String.raw`r`),
+        " が偶数なら ",
+        math(String.raw`r+1`),
+        " は奇数、",
+        math(String.raw`r`),
+        " が奇数なら ",
+        math(String.raw`r+1`),
+        " は偶数なので、",
+        math(String.raw`r+1`),
+        " についても成り立つ。これを ",
+        math(String.raw`r = m-1`),
+        "（",
+        math(String.raw`1 \leq m \leq M_{\mathrm{col}}`),
+        "。",
+        math(String.raw`m`),
+        " が奇数なら ",
+        math(String.raw`m-1`),
+        " は偶数、",
+        math(String.raw`m`),
+        " が偶数なら ",
+        math(String.raw`m-1`),
+        " は奇数）で使うと、",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+U Z_m U^{-1}
+&= U\left(P_{m-1}\sigma_m^z\right)U^{-1}
+   \quad \left(\because\ \blkref{def_jordan_wigner_Z_matrices}\text{ と }P_{m-1}\ \text{の定義}\right) \\
+&= T_U\left(P_{m-1}\sigma_m^z\right)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+&= T_U(P_{m-1})\,T_U\left(\sigma_m^z\right)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の乗法性}\right) \\
+&= \left(UP_{m-1}U^{-1}\right)\left(U\sigma_m^zU^{-1}\right)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+&= \begin{cases}P_{m-1}\left(U\sigma_m^zU^{-1}\right) & (m\ \text{奇数}) \\ \left(-P_{m-1}\right)\left(U\sigma_m^zU^{-1}\right) & (m\ \text{偶数})\end{cases}
+   \quad (\because\ \text{上の }UP_rU^{-1}\text{ を }r = m-1\text{ で}) \\
+&= \begin{cases}P_{m-1}\left(-\sigma_m^z\right) & (m\ \text{奇数}) \\ \left(-P_{m-1}\right)\sigma_m^z & (m\ \text{偶数})\end{cases}
+   \quad (\because\ \text{Step 1 の }U\sigma_k^zU^{-1}\text{ を }k = m\text{ で}) \\
+&= \begin{cases}-\left(P_{m-1}\sigma_m^z\right) & (m\ \text{奇数}) \\ \left(-P_{m-1}\right)\sigma_m^z & (m\ \text{偶数})\end{cases}
+   \quad \left(\because\ m\ \text{奇数の場合に }\blkref{negation_factors_out_of_right_factor}\right) \\
+&= -\left(P_{m-1}\sigma_m^z\right)
+   \quad \left(\because\ m\ \text{偶数の場合に }\blkref{negation_factors_out_of_left_factor}\right) \\
+&= -\,Z_m
+   \quad \left(\because\ \blkref{def_jordan_wigner_Z_matrices}\text{ と }P_{m-1}\ \text{の定義}\right), \\
+U Y_m U^{-1}
+&= U\left(P_{m-1}\sigma_m^y\right)U^{-1}
+   \quad \left(\because\ \blkref{def_jordan_wigner_Y_matrices}\text{ と }P_{m-1}\ \text{の定義}\right) \\
+&= T_U\left(P_{m-1}\sigma_m^y\right)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+&= T_U(P_{m-1})\,T_U\left(\sigma_m^y\right)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の乗法性}\right) \\
+&= \left(UP_{m-1}U^{-1}\right)\left(U\sigma_m^yU^{-1}\right)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+&= \begin{cases}P_{m-1}\left(U\sigma_m^yU^{-1}\right) & (m\ \text{奇数}) \\ \left(-P_{m-1}\right)\left(U\sigma_m^yU^{-1}\right) & (m\ \text{偶数})\end{cases}
+   \quad (\because\ \text{上の }UP_rU^{-1}\text{ を }r = m-1\text{ で}) \\
+&= \begin{cases}P_{m-1}\sigma_m^y & (m\ \text{奇数}) \\ \left(-P_{m-1}\right)\left(-\sigma_m^y\right) & (m\ \text{偶数})\end{cases}
+   \quad (\because\ \text{Step 1 の }U\sigma_k^yU^{-1}\text{ を }k = m\text{ で}) \\
+&= \begin{cases}P_{m-1}\sigma_m^y & (m\ \text{奇数}) \\ -\left(P_{m-1}\left(-\sigma_m^y\right)\right) & (m\ \text{偶数})\end{cases}
+   \quad \left(\because\ m\ \text{偶数の場合に }\blkref{negation_factors_out_of_left_factor}\right) \\
+&= \begin{cases}P_{m-1}\sigma_m^y & (m\ \text{奇数}) \\ -\left(-\left(P_{m-1}\sigma_m^y\right)\right) & (m\ \text{偶数})\end{cases}
+   \quad \left(\because\ m\ \text{偶数の場合に }\blkref{negation_factors_out_of_right_factor}\right) \\
+&= P_{m-1}\sigma_m^y
+   \quad \left(\because\ m\ \text{偶数の場合に }\blkref{matrix_double_negation}\right) \\
+&= Y_m
+   \quad \left(\because\ \blkref{def_jordan_wigner_Y_matrices}\text{ と }P_{m-1}\ \text{の定義}\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 3（",
+        math(String.raw`H_1^{(-)}`),
+        " への作用）。",
+        ref("def_H1_minus"),
+        " の ",
+        math(String.raw`H_1^{(-)} = \Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\Bigr) + Y_{M_{\mathrm{col}}}Z_1`),
+        " は、",
+        math(String.raw`Y`),
+        " と ",
+        math(String.raw`Z`),
+        " を 1 個ずつ掛けた項の有限和である。Step 2 と同じく ",
+        math(String.raw`UXU^{-1}`),
+        " は ",
+        math(String.raw`(UX)U^{-1}`),
+        " と読む。",
+        math(String.raw`j, k \in \{1, \dots, M_{\mathrm{col}}\}`),
+        " について、Step 2 より",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+U\left(Y_j Z_k\right)U^{-1}
+&= T_U\left(Y_j Z_k\right)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
+&= T_U(Y_j)\,T_U(Z_k)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の乗法性}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
+&= \left(U Y_j U^{-1}\right)\left(U Z_k U^{-1}\right)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
+&= Y_j(-Z_k)
+   \quad (\because\ \text{Step 2 の }UY_mU^{-1}=Y_m\text{ を }m = j\text{ で、}UZ_mU^{-1}=-\,Z_m\text{ を }m = k\text{ で}) \\
+&= -\,(Y_j Z_k)
+   \quad \left(\because\ \blkref{negation_factors_out_of_right_factor}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ p \to 2^{M_{\mathrm{col}}},\ A \to Y_j,\ B \to Z_k)\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。主張の仮定 ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " より ",
+        math(String.raw`M_{\mathrm{col}}-1 \in \mathbb{Z}_{\geq 1}`),
+        " であり、",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+U H_1^{(-)} U^{-1}
+&= U\Bigl(\Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\Bigr) + Y_{M_{\mathrm{col}}}Z_1\Bigr)U^{-1}
+   \quad \left(\because\ \blkref{def_H1_minus}\right) \\
+&= T_U\Bigl(\Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\Bigr) + Y_{M_{\mathrm{col}}}Z_1\Bigr)
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
+&= T_U\Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\Bigr) + T_U\left(Y_{M_{\mathrm{col}}}Z_1\right)
+   \quad \left(\because\ \blkref{mat_conj}\ \text{の和を保つこと}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U,\ A \to \textstyle\sum_{\ell=1}^{M_{\mathrm{col}}-1} Y_\ell Z_{\ell+1},\ C \to Y_{M_{\mathrm{col}}}Z_1)\right) \\
+&= \Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} T_U\left(Y_mZ_{m+1}\right)\Bigr) + T_U\left(Y_{M_{\mathrm{col}}}Z_1\right)
+   \quad \left(\because\ \blkref{matrix_conjugation_preserves_finite_sum}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U,\ r \to M_{\mathrm{col}}-1,\ (X_1,\dots,X_r) \to (Y_1Z_2,\dots,Y_{M_{\mathrm{col}}-1}Z_{M_{\mathrm{col}}}))\right) \\
+&= \Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} U\left(Y_mZ_{m+1}\right)U^{-1}\Bigr) + U\left(Y_{M_{\mathrm{col}}}Z_1\right)U^{-1}
+   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\text{ を各項と足す項に}\right) \\
+&= \Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} \left(-\,(Y_mZ_{m+1})\right)\Bigr) + \left(-\,(Y_{M_{\mathrm{col}}}Z_1)\right)
+   \quad (\because\ \text{上の }U(Y_jZ_k)U^{-1} = -\,(Y_jZ_k)\text{ を各項に }j = m\text{、}k = m+1\text{ で、足す項に }j = M_{\mathrm{col}}\text{、}k = 1\text{ で}) \\
+&= \Bigl(-\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\Bigr) + \left(-\,(Y_{M_{\mathrm{col}}}Z_1)\right)
+   \quad \left(\because\ \blkref{finite_sum_of_negated_matrices}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}}-1,\ (X_1,\dots,X_r) \to (Y_1Z_2,\dots,Y_{M_{\mathrm{col}}-1}Z_{M_{\mathrm{col}}}))\right) \\
+&= -\Bigl(\Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\Bigr) + Y_{M_{\mathrm{col}}}Z_1\Bigr)
+   \quad \left(\because\ \blkref{negation_distributes_over_matrix_sum}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ A \to \textstyle\sum_{\ell=1}^{M_{\mathrm{col}}-1} Y_\ell Z_{\ell+1},\ B \to Y_{M_{\mathrm{col}}}Z_1)\ \text{を右辺から左辺へ}\right) \\
+&= -\,H_1^{(-)}
+   \quad \left(\because\ \blkref{def_H1_minus}\right)
+\end{aligned}`,
+      ),
+      paragraph(["が成り立つ。"]),
+      paragraph([
+        "Step 4（",
+        math(String.raw`S_1^{(-)}`),
+        " への言い換え）。",
+        math(String.raw`S_1^{(-)} = i(K_1)_{\mathbb{C}}H_1^{(-)}`),
+        "（",
+        ref("iH_minus_is_real_symmetric"),
+        "）である。",
+        math(String.raw`i(K_1)_{\mathbb{C}} \in \mathbb{C}`),
+        " はスカラーである。Step 3 から",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+U S_1^{(-)} U^{-1}
+&= \bigl(U\,(i(K_1)_{\mathbb{C}}H_1^{(-)})\bigr)U^{-1}
+   \quad \left(\because\ \blkref{iH_minus_is_real_symmetric}\text{ の }S_1^{(-)}:=i(K_1)_{\mathbb{C}}H_1^{(-)}\right) \\
+&= \bigl((i(K_1)_{\mathbb{C}})(UH_1^{(-)})\bigr)U^{-1}
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\right) \\
+&= (i(K_1)_{\mathbb{C}})\bigl((UH_1^{(-)})U^{-1}\bigr)
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\right) \\
+&= (i(K_1)_{\mathbb{C}})\bigl(-H_1^{(-)}\bigr)
+   \quad (\because\ \text{Step 3 の }UH_1^{(-)}U^{-1}=-H_1^{(-)}) \\
+&= -\bigl((i(K_1)_{\mathbb{C}})H_1^{(-)}\bigr)
+   \quad \left(\because\ \blkref{scalar_multiple_of_negated_matrix}\right) \\
+&= -\,S_1^{(-)}
+   \quad \left(\because\ \blkref{iH_minus_is_real_symmetric}\text{ の }S_1^{(-)}:=i(K_1)_{\mathbb{C}}H_1^{(-)}\right)
+\end{aligned}`,
+      ),
+    ],
+    conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " (+) の側の sign_flip_conjugation の Step 0〜Step 2（U の可逆性、1 因子ごとの共役、UY_mU^{-1} = Y_m・UZ_mU^{-1} = −Z_m）をそのまま写し、Step 3・Step 4 を H_1^{(-)}・S_1^{(-)} だけについて書いた。境界項が +Y_MZ_1 なので、差の主張（matrix_conjugation_preserves_difference・difference_of_negated_matrices）を和の主張（mat_conj の和を保つこと・negation_distributes_over_matrix_sum）に替えた。U(Y_jZ_k)U^{-1} = −Y_jZ_k は j, k によらないので、境界項も M_col の偶奇によらず符号を反転する。"] },
+  },
+  {
+    id: "minus_sector_claim_V_minus_is_positive_definite",
+    kind: "claim",
+    title: {
+      tex: String.raw`V^{(-)} \text{ は正定値}`,
+    },
+    labels: ["V_minus_is_positive_definite"],
+    statement: [
+      paragraph([
+        ref("iH_minus_is_real_symmetric"),
+        " の ",
+        math(String.raw`S_1^{(-)} := i(K_1)_{\mathbb{C}}H_1^{(-)}`),
+        "、",
+        ref("iH_is_real_symmetric"),
+        " の ",
+        math(String.raw`S_2 := i(K_2^*)_{\mathbb{C}}H_2`),
+        " について、",
+        ref("def_V_minus"),
+        " の ",
+        math(String.raw`V^{(-)} = \left(V_1^{(-)}\right)^{1/2}V_2\left(V_1^{(-)}\right)^{1/2}`),
+        " は",
+      ]),
+      displayMath(
+        String.raw`V^{(-)} = \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\,
+\exp\!\left(\tfrac12 S_1^{(-)}\right)\exp\!\left(S_2\right)
+\exp\!\left(\tfrac12 S_1^{(-)}\right)`,
+      ),
+      paragraph([
+        "と書ける（",
+        math(String.raw`s_2 = \sinh 2K_2 \in \mathbb{R}_{>0}`),
+        " は ",
+        ref("def_transfer_matrix_symbols"),
+        "、",
+        math(String.raw`r_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記、",
+        math(String.raw`\tfrac12 S_1^{(-)}`),
+        " は ",
+        math(String.raw`\bigl(\tfrac12\bigr)_{\mathbb{C}}S_1^{(-)}`),
+        " の略記）。このとき ",
+        math(String.raw`V^{(-)}`),
+        " は正定値（",
+        ref("def_hermitian_positive_definite"),
+        " の意味）である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "Step 1（表示）。二つの因子を順に書き直す（",
+        ref("def_V_minus"),
+        "、",
+        ref("def_V1_minus_square_root"),
+        "、",
+        ref("V2_exponential_representation"),
+        "、",
+        ref("def_transfer_matrix_symbols"),
+        "、",
+        ref("iH_minus_is_real_symmetric"),
+        "、",
+        ref("iH_is_real_symmetric"),
+        "）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\left(V_1^{(-)}\right)^{1/2}
+&= \exp\!\left(\tfrac{i}{2}K_1H_1^{(-)}\right)
+   \quad (\because \blkref{def_V1_minus_square_root}) \\
+&= \exp\!\left(\Bigl(\tfrac{i}{2}(K_1)_{\mathbb{C}}\Bigr)H_1^{(-)}\right)
+   \quad (\because \blkref{def_V1_minus_square_root}\text{ の読み（}\mathbb{C}\text{ の元 }\tfrac{i}{2}(K_1)_{\mathbb{C}}\text{ によるスカラー倍）}) \\
+&= \exp\!\left(\Bigl(\bigl(i\,2_{\mathbb{C}}^{-1}\bigr)(K_1)_{\mathbb{C}}\Bigr)H_1^{(-)}\right)
+   \quad (\because \blkref{def_V1_minus_square_root}\text{ の }\tfrac{i}{2} = i\,2_{\mathbb{C}}^{-1}) \\
+&= \exp\!\left(\Bigl(\bigl(i\bigl(\tfrac12\bigr)_{\mathbb{C}}\bigr)(K_1)_{\mathbb{C}}\Bigr)H_1^{(-)}\right)
+   \quad (\because \blkref{real_inclusion_of_one_half_is_inverse_of_two}\text{（右辺から左辺へ）}) \\
+&= \exp\!\left(\Bigl(\bigl(\bigl(\tfrac12\bigr)_{\mathbb{C}}i\bigr)(K_1)_{\mathbb{C}}\Bigr)H_1^{(-)}\right)
+   \quad (\because \mathbb{C}\text{ の積の交換律 }\blkref{complex_numbers_form_a_field}) \\
+&= \exp\!\left(\Bigl(\bigl(\tfrac12\bigr)_{\mathbb{C}}\bigl(i(K_1)_{\mathbb{C}}\bigr)\Bigr)H_1^{(-)}\right)
+   \quad (\because \mathbb{C}\text{ の積の結合律 }\blkref{complex_numbers_form_a_field}) \\
+&= \exp\!\left(\bigl(\tfrac12\bigr)_{\mathbb{C}}\Bigl(\bigl(i(K_1)_{\mathbb{C}}\bigr)H_1^{(-)}\Bigr)\right)
+   \quad (\because \blkref{scalar_multiple_is_associative}\text{（}m,n \to 2^{M_{\mathrm{col}}},\ a \to \bigl(\tfrac12\bigr)_{\mathbb{C}},\ b \to i(K_1)_{\mathbb{C}},\ A \to H_1^{(-)}\text{。右辺から左辺へ）}) \\
+&= \exp\!\left(\bigl(\tfrac12\bigr)_{\mathbb{C}}S_1^{(-)}\right)
+   \quad (\because S_1^{(-)} = i(K_1)_{\mathbb{C}}H_1^{(-)}) \\
+&= \exp\!\left(\tfrac12 S_1^{(-)}\right)
+   \quad (\because \text{主張の略記 }\tfrac12 S_1^{(-)} = \bigl(\tfrac12\bigr)_{\mathbb{C}}S_1^{(-)})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+V_2
+&= (2s_2)^{M_{\mathrm{col}}/2}\exp\!\left(iK_2^*H_2\right)
+   \quad (\because \blkref{V2_exponential_representation}) \\
+&= \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\exp\!\left(iK_2^*H_2\right)
+   \quad (\because \text{係数の }(2s_2)^{M_{\mathrm{col}}/2}\in\mathbb{R}_{>0}\subset\mathbb{C}\text{ は }\blkref{inclusion_rr_to_cc}\text{ の包含}) \\
+&= \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\exp\!\left(i(K_2^*)_{\mathbb{C}}H_2\right)
+   \quad (\because \blkref{V2_exponential_representation}\text{ の }K_2^*\in\mathbb{R}_{>0}\subset\mathbb{C}\text{ は }\blkref{inclusion_rr_to_cc}\text{ の包含}) \\
+&= \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\exp(S_2)
+   \quad (\because S_2 = i(K_2^*)_{\mathbb{C}}H_2)
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`B := \exp\!\left(\tfrac12 S_1^{(-)}\right)`),
+        "、",
+        math(String.raw`A := \exp(S_2)`),
+        "、",
+        math(String.raw`c := \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}`),
+        " と置くと、",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+V^{(-)}
+&= \left(\left(V_1^{(-)}\right)^{1/2} V_2\right)\left(V_1^{(-)}\right)^{1/2}
+   \quad (\because \blkref{def_V_minus}) \\
+&= \bigl(B(cA)\bigr)B
+   \quad (\because \text{上の二つの鎖}) \\
+&= \bigl(c(BA)\bigr)B
+   \quad (\because \blkref{scalar_multiple_factors_out_of_right_factor}) \\
+&= c\bigl((BA)B\bigr)
+   \quad (\because \blkref{scalar_multiple_factors_out_of_left_factor})
+\end{aligned}`,
+      ),
+      paragraph([
+        "であり、",
+        ref("mat_mult_associative"),
+        " より括弧を省くと statement の表示を得る。",
+      ]),
+      paragraph([
+        "Step 2（各因子の性質）。",
+        ref("iH_minus_is_real_symmetric"),
+        " より ",
+        math(String.raw`S_1^{(-)}`),
+        " は実対称（",
+        ref("def_real_symmetric_complex_matrix"),
+        "）、したがって ",
+        ref("real_symmetric_matrix_is_hermitian"),
+        "（",
+        math(String.raw`n \to 2^{M_{\mathrm{col}}},\ A \to S_1^{(-)}`),
+        "）よりエルミートである。同じく ",
+        ref("iH_is_real_symmetric"),
+        " より ",
+        math(String.raw`S_2`),
+        " は実対称なので、",
+        ref("real_symmetric_matrix_is_hermitian"),
+        "（",
+        math(String.raw`n \to 2^{M_{\mathrm{col}}},\ A \to S_2`),
+        "）よりエルミートである。",
+        math(String.raw`\tfrac12 S_1^{(-)}`),
+        " もエルミート（実係数倍、",
+        ref("real_multiple_of_hermitian_is_hermitian"),
+        "（",
+        math(String.raw`n \to 2^{M_{\mathrm{col}}},\ \alpha \to \tfrac12,\ A \to S_1^{(-)}`),
+        "））であり、",
+        ref("exp_hermitian_is_positive_definite"),
+        "（",
+        math(String.raw`n \to 2^{M_{\mathrm{col}}}`),
+        "、",
+        math(String.raw`S \to \tfrac12 S_1^{(-)}`),
+        " と ",
+        math(String.raw`S \to S_2`),
+        "）と ",
+        ref("exp_of_negative_is_left_inverse"),
+        "（",
+        math(String.raw`n \to 2^{M_{\mathrm{col}}},\ A \to \tfrac12 S_1^{(-)}`),
+        "）より",
+      ]),
+      list([
+        [
+          math(String.raw`B`),
+          " は正定値（",
+          ref("def_hermitian_positive_definite"),
+          " の正定値はエルミートな行列について定めるので、とくにエルミート）で、",
+          math(String.raw`B' := \exp\!\left(-\tfrac12 S_1^{(-)}\right)`),
+          " は ",
+          math(String.raw`B'B = I`),
+          " を満たす",
+        ],
+        [math(String.raw`A`), " は正定値"],
+      ]),
+      paragraph(["Step 3（正定値性）。Step 1 の記号のもとで"]),
+      displayMath(
+        String.raw`\begin{aligned}
+V^{(-)}
+&= c\bigl((BA)B\bigr)
+   \quad (\because \text{Step 1 の最後の鎖}) \\
+&= c\bigl(B(AB)\bigr)
+   \quad (\because \blkref{mat_mult_associative}) \\
+&= c\bigl(B^*(AB)\bigr)
+   \quad (\because B \text{ はエルミート（Step 2）なので }B^* = B\text{。}\blkref{def_hermitian_positive_definite}\text{ のエルミートの定義})
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。",
+        ref("congruence_preserves_positive_definite"),
+        "（",
+        math(String.raw`n \to 2^{M_{\mathrm{col}}},\ A \to A,\ B \to B,\ B' \to B'`),
+        "。",
+        math(String.raw`A`),
+        " は正定値、",
+        math(String.raw`B'B = I`),
+        " は Step 2）より ",
+        math(String.raw`B^*(AB)`),
+        " は正定値である。また",
+      ]),
+      displayMath(
+        String.raw`(2s_2)^{M_{\mathrm{col}}/2} = (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}
+   \quad (\because \text{等号は }\blkref{def_indexed_hyperbolic_abbreviations}\text{（添字 }i \to 2\text{）の }s_2 = \sinh 2K_2\text{、所属は }\blkref{def_second_transfer_matrix_prefactor})`,
+      ),
+      paragraph([
+        "なので、",
+        ref("positive_real_multiple_preserves_positive_definite"),
+        "（",
+        math(String.raw`n \to 2^{M_{\mathrm{col}}},\ \alpha \to (2s_2)^{M_{\mathrm{col}}/2},\ A \to B^*(AB)`),
+        "）より ",
+        math(String.raw`V^{(-)} = c\bigl(B^*(AB)\bigr)`),
+        " は正定値である。",
+      ]),
+    ],
+    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの note_evenEigen_008_…_015_claim_V_is_positive_definite を、(+) の側の V_plus_is_positive_definite と同じ証明（def_V_plus → def_V_minus、def_V1_plus_square_root → def_V1_minus_square_root、S_1^{(+)} の実対称性 → iH_minus_is_real_symmetric）で書いた。S_2 と V_2 は (+) の側と共通である。"] },
+  },
+  {
+    id: "minus_sector_claim_V_minus_is_invertible",
+    kind: "claim",
+    title: {
+      tex: String.raw`V^{(-)} \text{ は可逆であり、左右逆は明示できる}`,
+    },
+    labels: ["V_minus_is_invertible"],
+    statement: [
+      paragraph([
+        ref("def_invertible_elements_of_R"),
+        " の ",
+        math(String.raw`M`),
+        " を ",
+        math(String.raw`M_{\mathrm{col}}`),
+        " に取った ",
+        math(String.raw`R=\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " と、その可逆元の集合 ",
+        math(String.raw`R^\times`),
+        "・逆元 ",
+        math(String.raw`g^{-1}`),
+        " を用いる（下の ",
+        math(String.raw`R^{(-)}`),
+        " はこの ",
+        math(String.raw`R`),
+        " とは別の記号である）。",
+        ref("V_minus_is_positive_definite"),
+        " の表示に対して、次の行列を",
+      ]),
+      displayMath(
+        String.raw`R^{(-)} := \bigl((2s_2)^{-M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\,
+\exp\!\left(-\tfrac12 S_1^{(-)}\right)\exp(-S_2)
+\exp\!\left(-\tfrac12 S_1^{(-)}\right)
+\in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`,
+      ),
+      paragraph([
+        "と置く（",
+        math(String.raw`(2s_2)^{-M_{\mathrm{col}}/2} := \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)^{-1} \in \mathbb{R}`),
+        " は ",
+        ref("def_second_transfer_matrix_prefactor"),
+        " の正の実数 ",
+        math(String.raw`(2s_2)^{M_{\mathrm{col}}/2}`),
+        " の ",
+        math(String.raw`\mathbb{R}`),
+        " の逆数、",
+        math(String.raw`r_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記、",
+        math(String.raw`-\tfrac12 S_1^{(-)} := -\bigl(\tfrac12 S_1^{(-)}\bigr)`),
+        "・",
+        math(String.raw`-S_2`),
+        " は ",
+        ref("def_matrix_negation"),
+        " の符号反転）。このとき左右の積はそれぞれ",
+      ]),
+      displayMath(
+        String.raw`V^{(-)}R^{(-)}=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})},
+\qquad
+R^{(-)}V^{(-)}=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`,
+      ),
+      paragraph(["である。したがって ", math(String.raw`V^{(-)}\in R^\times`), " であり、"]),
+      displayMath(
+        String.raw`\left(V^{(-)}\right)^{-1}=R^{(-)}
+=\bigl((2s_2)^{-M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\,
+\exp\!\left(-\tfrac12 S_1^{(-)}\right)\exp(-S_2)
+\exp\!\left(-\tfrac12 S_1^{(-)}\right).`,
+      ),
+    ],
+    proof: [
+      paragraph([
+        "Step 1（指数行列どうしの左右逆）。",
+        math(String.raw`X_1:=\tfrac12S_1^{(-)}\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "（スカラー倍は ",
+        ref("def_matrix_scalar_multiple"),
+        "）、",
+        math(String.raw`E_+:=\exp(X_1)`),
+        "、",
+        math(String.raw`E_-:=\exp(-X_1)`),
+        "、",
+        math(String.raw`A_+:=\exp(S_2)`),
+        "、",
+        math(String.raw`A_-:=\exp(-S_2)`),
+        " と置く（",
+        math(String.raw`-X_1`),
+        "・",
+        math(String.raw`-S_2`),
+        " は ",
+        ref("def_matrix_negation"),
+        "、",
+        math(String.raw`\exp`),
+        " は ",
+        ref("def_exp"),
+        "。",
+        math(String.raw`E_-`),
+        " は主張の ",
+        math(String.raw`\exp(-\tfrac12S_1^{(-)})`),
+        " である）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+E_+E_-
+&=\exp(X_1)\exp(-X_1)
+&&(\because\ E_\pm\ \text{の置き方})\\
+&=\exp(-(-X_1))\exp(-X_1)
+&&\bigl(\because\ \blkref{matrix_double_negation}\ (m\to 2^{M_{\mathrm{col}}},\ n\to 2^{M_{\mathrm{col}}},\ A\to X_1)\bigr)\\
+&=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&\bigl(\because\ \blkref{exp_of_negative_is_left_inverse}\ (n\to 2^{M_{\mathrm{col}}},\ A\to -X_1)\bigr),\\[2mm]
+E_-E_+
+&=\exp(-X_1)\exp(X_1)
+&&(\because\ E_\pm\ \text{の置き方})\\
+&=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&\bigl(\because\ \blkref{exp_of_negative_is_left_inverse}\ (n\to 2^{M_{\mathrm{col}}},\ A\to X_1)\bigr),\\[2mm]
+A_+A_-
+&=\exp(S_2)\exp(-S_2)
+&&(\because\ A_\pm\ \text{の置き方})\\
+&=\exp(-(-S_2))\exp(-S_2)
+&&\bigl(\because\ \blkref{matrix_double_negation}\ (m\to 2^{M_{\mathrm{col}}},\ n\to 2^{M_{\mathrm{col}}},\ A\to S_2)\bigr)\\
+&=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&\bigl(\because\ \blkref{exp_of_negative_is_left_inverse}\ (n\to 2^{M_{\mathrm{col}}},\ A\to -S_2)\bigr),\\[2mm]
+A_-A_+
+&=\exp(-S_2)\exp(S_2)
+&&(\because\ A_\pm\ \text{の置き方})\\
+&=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&\bigl(\because\ \blkref{exp_of_negative_is_left_inverse}\ (n\to 2^{M_{\mathrm{col}}},\ A\to S_2)\bigr).
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 2（右側の候補を掛ける）。",
+        math(String.raw`a:=(2s_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}`),
+        " と置く。",
+        math(String.raw`a \in \mathbb{R}_{>0}`),
+        "（",
+        ref("def_second_transfer_matrix_prefactor"),
+        "。",
+        math(String.raw`s_2=\sinh 2K_2`),
+        " は ",
+        ref("def_indexed_hyperbolic_abbreviations"),
+        "）なので ",
+        math(String.raw`a \neq 0`),
+        " であり、",
+        math(String.raw`\mathbb{R}`),
+        " の逆数 ",
+        math(String.raw`a^{-1}=(2s_2)^{-M_{\mathrm{col}}/2} \in \mathbb{R}`),
+        " がある（等号は主張の ",
+        math(String.raw`(2s_2)^{-M_{\mathrm{col}}/2}`),
+        " の置き方）。",
+        ref("def_matrix_scalar_multiple"),
+        " のスカラー倍は係数を ",
+        math(String.raw`\mathbb{C}`),
+        " に取るので、実数 ",
+        math(String.raw`a`),
+        "・",
+        math(String.raw`a^{-1}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の ",
+        math(String.raw`a_{\mathbb{C}}`),
+        "・",
+        math(String.raw`(a^{-1})_{\mathbb{C}}`),
+        " として掛ける（",
+        ref("V_minus_is_positive_definite"),
+        " の表示の係数 ",
+        math(String.raw`\bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}`),
+        " は ",
+        math(String.raw`a_{\mathbb{C}}`),
+        " である）。",
+        math(String.raw`V^{(-)}`),
+        " と ",
+        math(String.raw`R^{(-)}`),
+        " の 3 つの因子の積は、左の 2 つを先に掛けたもの ",
+        math(String.raw`V^{(-)}=a_{\mathbb{C}}\bigl((E_+A_+)E_+\bigr)`),
+        "、",
+        math(String.raw`R^{(-)}=(a^{-1})_{\mathbb{C}}\bigl((E_-A_-)E_-\bigr)`),
+        " と読む。Step 1 を使って",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+V^{(-)}R^{(-)}
+&=(a_{\mathbb{C}}((E_+A_+)E_+))((a^{-1})_{\mathbb{C}}((E_-A_-)E_-))
+&&(\because\ V^{(-)}\text{ と }R^{(-)}\text{ の表示})\\
+&=a_{\mathbb{C}}\bigl(((E_+A_+)E_+)((a^{-1})_{\mathbb{C}}((E_-A_-)E_-))\bigr)
+&&\left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\right)\\
+&=a_{\mathbb{C}}\bigl((a^{-1})_{\mathbb{C}}\bigl(((E_+A_+)E_+)((E_-A_-)E_-)\bigr)\bigr)
+&&\left(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\right)\\
+&=\bigl(a_{\mathbb{C}}(a^{-1})_{\mathbb{C}}\bigr)\bigl(((E_+A_+)E_+)((E_-A_-)E_-)\bigr)
+&&\left(\because\ \blkref{scalar_multiple_is_associative}\right)\\
+&=(aa^{-1})_{\mathbb{C}}\bigl(((E_+A_+)E_+)((E_-A_-)E_-)\bigr)
+&&\left(\because\ \blkref{real_inclusion_preserves_product}\ (a \to a,\ b \to a^{-1})\right)\\
+&=(1)_{\mathbb{C}}\bigl(((E_+A_+)E_+)((E_-A_-)E_-)\bigr)
+&&(\because\ \mathbb{R}\ \text{で}\ aa^{-1}=1)\\
+&=1_{\mathbb{C}}\bigl(((E_+A_+)E_+)((E_-A_-)E_-)\bigr)
+&&\left(\because\ 1_{\mathbb{C}}\ \text{は}\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\ r_{\mathbb{C}}\ \text{の}\ r=1\right)\\
+&=((E_+A_+)E_+)((E_-A_-)E_-)
+&&\left(\because\ \blkref{scalar_multiple_by_one}\right)\\
+&=\bigl(((E_+A_+)E_+)(E_-A_-)\bigr)E_-
+&&\left(\because\ \blkref{mat_mult_associative}\right)\\
+&=\bigl((E_+A_+)(E_+(E_-A_-))\bigr)E_-
+&&\left(\because\ \blkref{mat_mult_associative}\right)\\
+&=\bigl((E_+A_+)((E_+E_-)A_-)\bigr)E_-
+&&\left(\because\ \blkref{mat_mult_associative}\right)\\
+&=\bigl((E_+A_+)(I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}A_-)\bigr)E_-
+&&(\because\ \text{Step 1 の第一の左右逆})\\
+&=\bigl((E_+A_+)A_-\bigr)E_-
+&&\left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ \text{を }A_-\text{ へ適用}\right)\\
+&=\bigl(E_+(A_+A_-)\bigr)E_-
+&&\left(\because\ \blkref{mat_mult_associative}\right)\\
+&=(E_+I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})})E_-
+&&(\because\ \text{Step 1 の第三の左右逆})\\
+&=E_+E_-
+&&\left(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\ \text{を }E_+\text{ へ適用}\right)\\
+&=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \text{Step 1 の第一の左右逆}).
+\end{aligned}`,
+      ),
+      paragraph(["Step 3（左側の候補を掛ける）。Step 1 の残る二つの左右逆を使うと"]),
+      displayMath(
+        String.raw`\begin{aligned}
+R^{(-)}V^{(-)}
+&=((a^{-1})_{\mathbb{C}}((E_-A_-)E_-))(a_{\mathbb{C}}((E_+A_+)E_+))
+&&(\because\ R^{(-)}\text{ と }V^{(-)}\text{ の表示})\\
+&=(a^{-1})_{\mathbb{C}}\bigl(((E_-A_-)E_-)(a_{\mathbb{C}}((E_+A_+)E_+))\bigr)
+&&\left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\right)\\
+&=(a^{-1})_{\mathbb{C}}\bigl(a_{\mathbb{C}}\bigl(((E_-A_-)E_-)((E_+A_+)E_+)\bigr)\bigr)
+&&\left(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\right)\\
+&=\bigl((a^{-1})_{\mathbb{C}}a_{\mathbb{C}}\bigr)\bigl(((E_-A_-)E_-)((E_+A_+)E_+)\bigr)
+&&\left(\because\ \blkref{scalar_multiple_is_associative}\right)\\
+&=(a^{-1}a)_{\mathbb{C}}\bigl(((E_-A_-)E_-)((E_+A_+)E_+)\bigr)
+&&\left(\because\ \blkref{real_inclusion_preserves_product}\ (a \to a^{-1},\ b \to a)\right)\\
+&=(1)_{\mathbb{C}}\bigl(((E_-A_-)E_-)((E_+A_+)E_+)\bigr)
+&&(\because\ \mathbb{R}\ \text{で}\ a^{-1}a=1)\\
+&=1_{\mathbb{C}}\bigl(((E_-A_-)E_-)((E_+A_+)E_+)\bigr)
+&&\left(\because\ 1_{\mathbb{C}}\ \text{は}\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\ r_{\mathbb{C}}\ \text{の}\ r=1\right)\\
+&=((E_-A_-)E_-)((E_+A_+)E_+)
+&&\left(\because\ \blkref{scalar_multiple_by_one}\right)\\
+&=\bigl(((E_-A_-)E_-)(E_+A_+)\bigr)E_+
+&&\left(\because\ \blkref{mat_mult_associative}\right)\\
+&=\bigl((E_-A_-)(E_-(E_+A_+))\bigr)E_+
+&&\left(\because\ \blkref{mat_mult_associative}\right)\\
+&=\bigl((E_-A_-)((E_-E_+)A_+)\bigr)E_+
+&&\left(\because\ \blkref{mat_mult_associative}\right)\\
+&=\bigl((E_-A_-)(I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}A_+)\bigr)E_+
+&&(\because\ \text{Step 1 の第二の左右逆})\\
+&=\bigl((E_-A_-)A_+\bigr)E_+
+&&\left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ \text{を }A_+\text{ へ適用}\right)\\
+&=\bigl(E_-(A_-A_+)\bigr)E_+
+&&\left(\because\ \blkref{mat_mult_associative}\right)\\
+&=(E_-I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})})E_+
+&&(\because\ \text{Step 1 の第四の左右逆})\\
+&=E_-E_+
+&&\left(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\ \text{を }E_-\text{ へ適用}\right)\\
+&=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
+&&(\because\ \text{Step 1 の第二の左右逆}).
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+&V^{(-)}\in R^\times
+&&\bigl(\because\ \text{Step 2・Step 3 の二つの積},\ \blkref{def_invertible_elements_of_R}\ \text{の可逆の定義}\ (M\to M_{\mathrm{col}},\ g\to V^{(-)},\ h\to R^{(-)})\bigr)\\
+&\left(V^{(-)}\right)^{-1}=R^{(-)}
+&&\bigl(\because\ \text{Step 2・Step 3 の二つの積},\ \blkref{def_invertible_elements_of_R}\ \text{の逆元の一意性と記号}\ g^{-1}\bigr)
+\end{aligned}`,
+      ),
+    ],
+    conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " (+) の側の V_plus_is_invertible と同じ証明で、逆行列 R^{(-)} を明示した。V_minus_factors_invertible は V^{(-)} ∈ R^× だけを述べて逆行列の形を述べないが、constant_c_value_odd_sector の証明は tr((V^{(-)})^{-1}) を R^{(-)} の形で計算するので、この主張を置いた。"] },
+  },
+  {
+    id: "minus_sector_claim_trace_V_minus_is_positive",
+    kind: "claim",
+    title: {
+      tex: String.raw`\mathrm{tr}\!\left(V^{(-)}\right)\text{ は正}`,
+    },
+    labels: ["trace_V_minus_is_positive"],
+    statement: [
+      paragraph([
+        ref("def_V_minus"),
+        " の ",
+        math(String.raw`V^{(-)} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " について",
+      ]),
+      displayMath(String.raw`\mathrm{tr}\!\left(V^{(-)}\right) \in \mathbb{R}_{>0}`),
+      paragraph([
+        "である。トレースは ",
+        ref("def_trace"),
+        "、",
+        math(String.raw`z \in \mathbb{C}`),
+        " について「",
+        math(String.raw`z \in \mathbb{R}_{>0}`),
+        "」は ",
+        ref("def_hermitian_positive_definite"),
+        " の略記（",
+        math(String.raw`z = r_{\mathbb{C}}`),
+        "（",
+        ref("inclusion_rr_to_cc"),
+        "）を満たす ",
+        math(String.raw`r \in \mathbb{R}_{>0}`),
+        " がある）による。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`n := 2^{M_{\mathrm{col}}}`),
+        " と置く。",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
+        "（",
+        ref("def_jordan_wigner_Z_matrices"),
+        "）なので ",
+        math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
+        " であり、",
+        math(String.raw`V^{(-)} \in \mathrm{Mat}(n,\mathbb{C})`),
+        "（",
+        ref("def_V_minus"),
+        "）である。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+&V^{(-)}\ \text{は正定値}
+&&(\because\ \blkref{V_minus_is_positive_definite})\\
+\Longrightarrow\ &\mathrm{tr}\!\left(V^{(-)}\right) \in \mathbb{R}_{>0}
+&&\bigl(\because\ \blkref{trace_of_positive_definite_is_positive}\ \text{を}\ n = 2^{M_{\mathrm{col}}},\ A = V^{(-)}\ \text{へ}\bigr)
+\end{aligned}`),
+    ],
+    conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " (+) の側の trace_V_plus_is_positive と同じ証明で書いた。"] },
+  },
+  {
+    id: "minus_sector_claim_constant_c_value_odd_sector",
+    kind: "claim",
+    standing: "mainTheorem",
+    title: { tex: String.raw`V^{(-)} = c\,\hat{V}' \text{ の } c = \bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}` },
+    labels: ["constant_c_value_odd_sector"],
+    statement: [
+      paragraph([
+        ref("V_minus_eq_c_hat_Vprime"),
+        " の ",
+        math(String.raw`V^{(-)} = c\,\hat{V}'`),
+        " を満たす ",
+        math(String.raw`c \in \mathbb{C}^\times`),
+        " は",
+      ]),
+      displayMath(
+        String.raw`c = \bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}} = \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}`,
+      ),
+      paragraph([
+        "である（",
+        math(String.raw`(2s_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}`),
+        " は ",
+        ref("def_second_transfer_matrix_prefactor"),
+        "、",
+        math(String.raw`s_2 = \sinh 2K_2`),
+        " は ",
+        ref("def_indexed_hyperbolic_abbreviations"),
+        "（添字 ",
+        math(String.raw`i \to 2`),
+        "）",
+        "、",
+        math(String.raw`r_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記）。すなわち",
+      ]),
+      displayMath(String.raw`V^{(-)} = \bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\,\hat{V}'`),
+    ],
+    proof: [
+      paragraph([
+        "準備。",
+        math(String.raw`n := 2^{M_{\mathrm{col}}}`),
+        "、",
+        math(String.raw`I := I_{\mathrm{Mat}(n,\mathbb{C})}`),
+        " と書く。",
+        ref("iH_minus_is_real_symmetric"),
+        " の ",
+        math(String.raw`S_1 := S_1^{(-)}`),
+        "、",
+        ref("iH_is_real_symmetric"),
+        " の ",
+        math(String.raw`S_2`),
+        " を用い、",
+        ref("V_minus_is_positive_definite"),
+        " の表示の ",
+        math(String.raw`\tfrac12 S_1^{(-)}`),
+        " を ",
+        math(String.raw`H := \left(\tfrac12\right)_{\mathbb{C}}S_1`),
+        "（",
+        ref("def_matrix_scalar_multiple"),
+        "）と書く。",
+        ref("V_minus_is_invertible"),
+        " の ",
+        math(String.raw`-\tfrac12 S_1^{(-)} := -\bigl(\tfrac12 S_1^{(-)}\bigr)`),
+        " はこの ",
+        math(String.raw`H`),
+        " の符号反転 ",
+        math(String.raw`-H`),
+        "（",
+        ref("def_matrix_negation"),
+        "）である。",
+        math(String.raw`a := (2s_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}`),
+        "（",
+        ref("def_second_transfer_matrix_prefactor"),
+        "）、",
+        math(String.raw`a^{-1} \in \mathbb{R}_{>0}`),
+        " をその ",
+        math(String.raw`\mathbb{R}`),
+        " の逆数（",
+        ref("V_minus_is_invertible"),
+        " の ",
+        math(String.raw`(2s_2)^{-M_{\mathrm{col}}/2}`),
+        "）と書く。二乗 ",
+        math(String.raw`a^2 \in \mathbb{R}`),
+        " は ",
+        ref("def_power_of_real_number"),
+        " の冪（",
+        math(String.raw`m = 2`),
+        "）である。",
+      ]),
+      displayMath(String.raw`\tau := \mathrm{tr}\bigl(\exp(S_1)\exp(S_2)\bigr) \in \mathbb{C},
+\qquad
+\tau' := \mathrm{tr}\bigl(\exp(-S_1)\exp(-S_2)\bigr) \in \mathbb{C}`),
+      paragraph([
+        "と置く（",
+        math(String.raw`\mathrm{tr}`),
+        " は ",
+        ref("def_trace"),
+        "）。",
+        math(String.raw`k, l \in \{1,\dots,n\}`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+(H+H)_{kl}
+&= H_{kl} + H_{kl}
+&&(\because\ \blkref{def_matrix_sum})\\
+&= \left(\tfrac12\right)_{\mathbb{C}}(S_1)_{kl} + \left(\tfrac12\right)_{\mathbb{C}}(S_1)_{kl}
+&&(\because\ \blkref{def_matrix_scalar_multiple})\\
+&= \left(\left(\tfrac12\right)_{\mathbb{C}} + \left(\tfrac12\right)_{\mathbb{C}}\right)(S_1)_{kl}
+&&(\because\ \text{分配律。}\blkref{complex_numbers_form_a_field})\\
+&= \left(\left(\tfrac12, 0\right) + \left(\tfrac12, 0\right)\right)(S_1)_{kl}
+&&(\because\ \blkref{inclusion_rr_to_cc})\\
+&= \left(\tfrac12 + \tfrac12,\ 0 + 0\right)(S_1)_{kl}
+&&(\because\ \blkref{definition_of_cc}\ \text{の和})\\
+&= (1, 0)\,(S_1)_{kl}
+&&(\because\ \mathbb{R}\ \text{の四則})\\
+&= 1_{\mathbb{C}}(S_1)_{kl}
+&&(\because\ \blkref{inclusion_rr_to_cc})\\
+&= (S_1)_{kl}
+&&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field})
+\end{aligned}`),
+      paragraph(["なので ", math(String.raw`H + H = S_1`), " であり、"]),
+      displayMath(String.raw`\begin{aligned}
+\exp(H)\exp(H)
+&= \exp(H + H)
+&&(\because\ \blkref{theorem_exp_product}\ (K \to \mathbb{C},\ A \to H,\ B \to H)\ \text{と}\ HH = HH)\\
+&= \exp(S_1)
+&&(\because\ H + H = S_1)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\exp(-H)\exp(-H)
+&= \exp\bigl((-H) + (-H)\bigr)
+&&(\because\ \blkref{theorem_exp_product}\ (K \to \mathbb{C},\ A \to -H,\ B \to -H)\ \text{と}\ (-H)(-H) = (-H)(-H))\\
+&= \exp\bigl(-(H + H)\bigr)
+&&(\because\ \blkref{negation_distributes_over_matrix_sum}\ (A \to H,\ B \to H)\ \text{を右辺から左辺へ})\\
+&= \exp(-S_1)
+&&(\because\ H + H = S_1)
+\end{aligned}`),
+      paragraph([
+        "である。",
+        ref("V_minus_eq_c_hat_Vprime"),
+        " の ",
+        math(String.raw`c \in \mathbb{C}^\times`),
+        " は ",
+        math(String.raw`c \neq 0`),
+        " なので、",
+        ref("complex_numbers_form_a_field"),
+        " の逆元 ",
+        math(String.raw`c^{-1} \in \mathbb{C}`),
+        " を持つ。二乗 ",
+        math(String.raw`c^2 \in \mathbb{C}`),
+        " は ",
+        ref("def_power_of_complex_number"),
+        " の冪（",
+        math(String.raw`m = 2`),
+        "）である。",
+        ref("def_hat_Vprime"),
+        " (2) より ",
+        math(String.raw`\hat{V}' \in R^\times`),
+        "（",
+        math(String.raw`R := \mathrm{Mat}(n,\mathbb{C})`),
+        "、",
+        ref("def_invertible_elements_of_R"),
+        " の ",
+        math(String.raw`M \to M_{\mathrm{col}}`),
+        "）であり、",
+        ref("V_minus_is_invertible"),
+        " より ",
+        math(String.raw`V^{(-)} \in R^\times`),
+        " である。",
+        ref("trace_of_hat_Vprime"),
+        " の右辺の正の実数を ",
+        math(String.raw`t := \prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\hat\varepsilon_\mu/2\right) \in \mathbb{R}_{>0}`),
+        "、",
+        ref("trace_V_minus_is_positive"),
+        " の ",
+        math(String.raw`\mathrm{tr}\bigl(V^{(-)}\bigr)`),
+        " を ",
+        math(String.raw`\mathrm{tr}\bigl(V^{(-)}\bigr) = r_{\mathbb{C}}`),
+        "（",
+        math(String.raw`r \in \mathbb{R}_{>0}`),
+        "）と書く。",
+      ]),
+      paragraph([
+        "Step 1（",
+        math(String.raw`\mathrm{tr}\bigl(V^{(-)}\bigr)`),
+        " と ",
+        math(String.raw`\mathrm{tr}\bigl((V^{(-)})^{-1}\bigr)`),
+        " を ",
+        math(String.raw`\tau`),
+        "・",
+        math(String.raw`\tau'`),
+        " で表す）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\mathrm{tr}\bigl(V^{(-)}\bigr)
+&= \mathrm{tr}\Bigl(a_{\mathbb{C}}\bigl((\exp(H)\exp(S_2))\exp(H)\bigr)\Bigr)
+   &&(\because\ \blkref{V_minus_is_positive_definite}\ \text{の表示}) \\
+&= a_{\mathbb{C}}\,\mathrm{tr}\bigl((\exp(H)\exp(S_2))\exp(H)\bigr)
+   &&(\because\ \blkref{trace_of_scalar_multiple}\ (\alpha \to a_{\mathbb{C}})) \\
+&= a_{\mathbb{C}}\,\mathrm{tr}\bigl(\exp(H)(\exp(H)\exp(S_2))\bigr)
+   &&(\because\ \blkref{trace_basic_properties}\ (2)\ (A \to \exp(H)\exp(S_2),\ B \to \exp(H))) \\
+&= a_{\mathbb{C}}\,\mathrm{tr}\bigl((\exp(H)\exp(H))\exp(S_2)\bigr)
+   &&(\because\ \blkref{mat_mult_associative}) \\
+&= a_{\mathbb{C}}\,\mathrm{tr}\bigl(\exp(S_1)\exp(S_2)\bigr)
+   &&(\because\ \text{準備の}\ \exp(H)\exp(H) = \exp(S_1)) \\
+&= a_{\mathbb{C}}\,\tau
+   &&(\because\ \tau\ \text{の定義})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+\mathrm{tr}\bigl((V^{(-)})^{-1}\bigr)
+&= \mathrm{tr}\Bigl((a^{-1})_{\mathbb{C}}\bigl((\exp(-H)\exp(-S_2))\exp(-H)\bigr)\Bigr)
+   &&(\because\ \blkref{V_minus_is_invertible}\ \text{の}\ (V^{(-)})^{-1} = R^{(-)}) \\
+&= (a^{-1})_{\mathbb{C}}\,\mathrm{tr}\bigl((\exp(-H)\exp(-S_2))\exp(-H)\bigr)
+   &&(\because\ \blkref{trace_of_scalar_multiple}\ (\alpha \to (a^{-1})_{\mathbb{C}})) \\
+&= (a^{-1})_{\mathbb{C}}\,\mathrm{tr}\bigl(\exp(-H)(\exp(-H)\exp(-S_2))\bigr)
+   &&(\because\ \blkref{trace_basic_properties}\ (2)\ (A \to \exp(-H)\exp(-S_2),\ B \to \exp(-H))) \\
+&= (a^{-1})_{\mathbb{C}}\,\mathrm{tr}\bigl((\exp(-H)\exp(-H))\exp(-S_2)\bigr)
+   &&(\because\ \blkref{mat_mult_associative}) \\
+&= (a^{-1})_{\mathbb{C}}\,\mathrm{tr}\bigl(\exp(-S_1)\exp(-S_2)\bigr)
+   &&(\because\ \text{準備の}\ \exp(-H)\exp(-H) = \exp(-S_1)) \\
+&= (a^{-1})_{\mathbb{C}}\,\tau'
+   &&(\because\ \tau'\ \text{の定義})
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 2（",
+        math(String.raw`\tau' = \tau`),
+        "）。",
+        ref("sign_flip_conjugation"),
+        "・",
+        ref("sign_flip_conjugation_minus"),
+        " に共通の可逆な ",
+        math(String.raw`U \in \mathrm{Mat}(n,\mathbb{C})`),
+        " と、",
+        ref("mat_conj"),
+        " の共役写像 ",
+        math(String.raw`T_U(A) := (UA)U^{-1}`),
+        " を用いる。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\tau'
+&= \mathrm{tr}\bigl(\exp(-S_1)\exp(-S_2)\bigr)
+   &&(\because\ \tau'\ \text{の定義}) \\
+&= \mathrm{tr}\Bigl(\exp\bigl(T_U(S_1)\bigr)\exp\bigl(T_U(S_2)\bigr)\Bigr)
+   &&(\because\ \blkref{sign_flip_conjugation_minus}\ \text{の}\ US_1^{(-)}U^{-1} = -S_1^{(-)}\ \text{と}\ \blkref{sign_flip_conjugation}\ \text{の}\ US_2U^{-1} = -S_2\ \text{を右辺から左辺へ}) \\
+&= \mathrm{tr}\Bigl(T_U\bigl(\exp(S_1)\bigr)\,T_U\bigl(\exp(S_2)\bigr)\Bigr)
+   &&(\because\ \blkref{conjugation_commutes_with_matrix_exp}\ (B \to U,\ X \to S_1,\ S_2)\ \text{を右辺から左辺へ}) \\
+&= \mathrm{tr}\Bigl(T_U\bigl(\exp(S_1)\exp(S_2)\bigr)\Bigr)
+   &&(\because\ \blkref{conjugation_is_ring_homomorphism}\ \text{の乗法的}\ (B \to U,\ A \to \exp(S_1),\ C \to \exp(S_2))\ \text{を右辺から左辺へ}) \\
+&= \mathrm{tr}\Bigl(\bigl(U(\exp(S_1)\exp(S_2))\bigr)U^{-1}\Bigr)
+   &&(\because\ \blkref{mat_conj}\ \text{の}\ T_U\ \text{の定義}) \\
+&= \mathrm{tr}\Bigl(U\bigl((\exp(S_1)\exp(S_2))U^{-1}\bigr)\Bigr)
+   &&(\because\ \blkref{mat_mult_associative}) \\
+&= \mathrm{tr}\bigl(\exp(S_1)\exp(S_2)\bigr)
+   &&(\because\ \blkref{trace_basic_properties}\ (4)\ (P \to U,\ P' \to U^{-1},\ A \to \exp(S_1)\exp(S_2))\ \text{と}\ U^{-1}U = I) \\
+&= \tau
+   &&(\because\ \tau\ \text{の定義})
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 3（",
+        math(String.raw`\mathrm{tr}\bigl(V^{(-)}\bigr)`),
+        " と ",
+        math(String.raw`\mathrm{tr}\bigl((V^{(-)})^{-1}\bigr)`),
+        " を ",
+        math(String.raw`c`),
+        " と ",
+        math(String.raw`t`),
+        " で表す）。",
+        math(String.raw`W := c^{-1}(\hat{V}')^{-1} \in R`),
+        " と置くと、",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+V^{(-)}W
+&= (c\hat{V}')\bigl(c^{-1}(\hat{V}')^{-1}\bigr)
+   &&(\because\ \blkref{V_minus_eq_c_hat_Vprime}\ \text{と}\ W\ \text{の定義}) \\
+&= c\Bigl(\hat{V}'\bigl(c^{-1}(\hat{V}')^{-1}\bigr)\Bigr)
+   &&(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}) \\
+&= c\Bigl(c^{-1}\bigl(\hat{V}'(\hat{V}')^{-1}\bigr)\Bigr)
+   &&(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}) \\
+&= (cc^{-1})\bigl(\hat{V}'(\hat{V}')^{-1}\bigr)
+   &&(\because\ \blkref{scalar_multiple_is_associative}) \\
+&= 1_{\mathbb{C}}\bigl(\hat{V}'(\hat{V}')^{-1}\bigr)
+   &&(\because\ c^{-1}\ \text{は}\ c\ \text{の逆元。}\blkref{complex_numbers_form_a_field}) \\
+&= 1_{\mathbb{C}}I
+   &&(\because\ \blkref{def_invertible_elements_of_R}\ \text{の}\ (\hat{V}')^{-1}) \\
+&= I
+   &&(\because\ \blkref{scalar_multiple_by_one})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+WV^{(-)}
+&= \bigl(c^{-1}(\hat{V}')^{-1}\bigr)(c\hat{V}')
+   &&(\because\ W\ \text{の定義と}\ \blkref{V_minus_eq_c_hat_Vprime}) \\
+&= c^{-1}\Bigl((\hat{V}')^{-1}(c\hat{V}')\Bigr)
+   &&(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}) \\
+&= c^{-1}\Bigl(c\bigl((\hat{V}')^{-1}\hat{V}'\bigr)\Bigr)
+   &&(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}) \\
+&= (c^{-1}c)\bigl((\hat{V}')^{-1}\hat{V}'\bigr)
+   &&(\because\ \blkref{scalar_multiple_is_associative}) \\
+&= 1_{\mathbb{C}}\bigl((\hat{V}')^{-1}\hat{V}'\bigr)
+   &&(\because\ c^{-1}\ \text{は}\ c\ \text{の逆元。}\blkref{complex_numbers_form_a_field}) \\
+&= 1_{\mathbb{C}}I
+   &&(\because\ \blkref{def_invertible_elements_of_R}\ \text{の}\ (\hat{V}')^{-1}) \\
+&= I
+   &&(\because\ \blkref{scalar_multiple_by_one})
+\end{aligned}`,
+      ),
+      paragraph([
+        "なので、",
+        ref("def_invertible_elements_of_R"),
+        " の逆元の一意性より ",
+        math(String.raw`(V^{(-)})^{-1} = W`),
+        " である。よって",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\mathrm{tr}\bigl(V^{(-)}\bigr)
+&= \mathrm{tr}\bigl(c\hat{V}'\bigr)
+   &&(\because\ \blkref{V_minus_eq_c_hat_Vprime}) \\
+&= c\,\mathrm{tr}\bigl(\hat{V}'\bigr)
+   &&(\because\ \blkref{trace_of_scalar_multiple}\ (\alpha \to c)) \\
+&= c\,t_{\mathbb{C}}
+   &&(\because\ \blkref{trace_of_hat_Vprime}\ \text{と}\ t\ \text{の置き方})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+\mathrm{tr}\bigl((V^{(-)})^{-1}\bigr)
+&= \mathrm{tr}\bigl(c^{-1}(\hat{V}')^{-1}\bigr)
+   &&(\because\ (V^{(-)})^{-1} = W\ \text{と}\ W\ \text{の定義}) \\
+&= c^{-1}\,\mathrm{tr}\bigl((\hat{V}')^{-1}\bigr)
+   &&(\because\ \blkref{trace_of_scalar_multiple}\ (\alpha \to c^{-1})) \\
+&= c^{-1}\,t_{\mathbb{C}}
+   &&(\because\ \blkref{trace_of_hat_Vprime}\ \text{と}\ t\ \text{の置き方})
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 4（",
+        math(String.raw`c^2 = (a^2)_{\mathbb{C}}`),
+        "）。",
+        math(String.raw`w := \mathrm{tr}\bigl((V^{(-)})^{-1}\bigr) \in \mathbb{C}`),
+        " と置く。まず ",
+        math(String.raw`w`),
+        " を実数の像で表す。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+w
+&= (a^{-1})_{\mathbb{C}}\,\tau'
+   &&(\because\ \text{Step 1 の第二の鎖}) \\
+&= (a^{-1})_{\mathbb{C}}\,\tau
+   &&(\because\ \text{Step 2}) \\
+&= (a^{-1})_{\mathbb{C}}\bigl(1_{\mathbb{C}}\tau\bigr)
+   &&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}) \\
+&= (a^{-1})_{\mathbb{C}}\bigl((a^{-1}a)_{\mathbb{C}}\tau\bigr)
+   &&(\because\ \mathbb{R}\ \text{で}\ a^{-1}a = 1) \\
+&= (a^{-1})_{\mathbb{C}}\bigl(((a^{-1})_{\mathbb{C}}a_{\mathbb{C}})\tau\bigr)
+   &&(\because\ \blkref{real_inclusion_preserves_product}\ (a \to a^{-1},\ b \to a)\ \text{を右辺から左辺へ}) \\
+&= (a^{-1})_{\mathbb{C}}\bigl((a^{-1})_{\mathbb{C}}(a_{\mathbb{C}}\tau)\bigr)
+   &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律}) \\
+&= (a^{-1})_{\mathbb{C}}\bigl((a^{-1})_{\mathbb{C}}\,\mathrm{tr}(V^{(-)})\bigr)
+   &&(\because\ \text{Step 1 の第一の鎖を右辺から左辺へ}) \\
+&= (a^{-1})_{\mathbb{C}}\bigl((a^{-1})_{\mathbb{C}}r_{\mathbb{C}}\bigr)
+   &&(\because\ \text{準備の}\ \mathrm{tr}(V^{(-)}) = r_{\mathbb{C}}) \\
+&= (a^{-1})_{\mathbb{C}}(a^{-1}r)_{\mathbb{C}}
+   &&(\because\ \blkref{real_inclusion_preserves_product}\ (a \to a^{-1},\ b \to r)) \\
+&= \bigl(a^{-1}(a^{-1}r)\bigr)_{\mathbb{C}}
+   &&(\because\ \blkref{real_inclusion_preserves_product}\ (a \to a^{-1},\ b \to a^{-1}r))
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`q := a^{-1}(a^{-1}r)`),
+        " は正の実数 ",
+        math(String.raw`a^{-1}, r`),
+        " の積なので ",
+        math(String.raw`q \in \mathbb{R}_{>0}`),
+        "（",
+        math(String.raw`\mathbb{R}`),
+        " の順序）であり、",
+        math(String.raw`w = q_{\mathbb{C}} = (q, 0) \neq (0, 0)`),
+        "（",
+        ref("inclusion_rr_to_cc"),
+        "、",
+        ref("definition_of_cc"),
+        " の元の等号は成分ごと）である。よって ",
+        ref("complex_numbers_form_a_field"),
+        " の逆元 ",
+        math(String.raw`w^{-1} \in \mathbb{C}`),
+        " がある。次に",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+c^2w
+&= (c^{1}c)\,w
+   &&(\because\ \blkref{def_power_of_complex_number}\ \text{の}\ z^{m+1} := z^{m}z\ (z \to c,\ m \to 1)) \\
+&= \bigl((c^{0}c)\,c\bigr)\,w
+   &&(\because\ \blkref{def_power_of_complex_number}\ \text{の}\ z^{m+1} := z^{m}z\ (z \to c,\ m \to 0)) \\
+&= \bigl((1_{\mathbb{C}}\,c)\,c\bigr)\,w
+   &&(\because\ \blkref{def_power_of_complex_number}\ \text{の}\ z^{0} := 1_{\mathbb{C}}\ (z \to c)) \\
+&= (cc)\,w
+   &&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}) \\
+&= (cc)\bigl(c^{-1}t_{\mathbb{C}}\bigr)
+   &&(\because\ \text{Step 3 の第二の鎖}) \\
+&= c\bigl(c(c^{-1}t_{\mathbb{C}})\bigr)
+   &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律}) \\
+&= c\bigl((cc^{-1})t_{\mathbb{C}}\bigr)
+   &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律}) \\
+&= c\bigl(1_{\mathbb{C}}t_{\mathbb{C}}\bigr)
+   &&(\because\ c^{-1}\ \text{は}\ c\ \text{の逆元。}\blkref{complex_numbers_form_a_field}) \\
+&= c\,t_{\mathbb{C}}
+   &&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}) \\
+&= \mathrm{tr}\bigl(V^{(-)}\bigr)
+   &&(\because\ \text{Step 3 の第一の鎖を右辺から左辺へ}) \\
+&= a_{\mathbb{C}}\,\tau
+   &&(\because\ \text{Step 1 の第一の鎖}) \\
+&= a_{\mathbb{C}}\bigl(1_{\mathbb{C}}\tau\bigr)
+   &&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}) \\
+&= a_{\mathbb{C}}\bigl((aa^{-1})_{\mathbb{C}}\tau\bigr)
+   &&(\because\ \mathbb{R}\ \text{で}\ aa^{-1} = 1) \\
+&= a_{\mathbb{C}}\bigl((a_{\mathbb{C}}(a^{-1})_{\mathbb{C}})\tau\bigr)
+   &&(\because\ \blkref{real_inclusion_preserves_product}\ (a \to a,\ b \to a^{-1})\ \text{を右辺から左辺へ}) \\
+&= a_{\mathbb{C}}\bigl(a_{\mathbb{C}}((a^{-1})_{\mathbb{C}}\tau)\bigr)
+   &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律}) \\
+&= a_{\mathbb{C}}\bigl(a_{\mathbb{C}}((a^{-1})_{\mathbb{C}}\tau')\bigr)
+   &&(\because\ \text{Step 2 を右辺から左辺へ}) \\
+&= a_{\mathbb{C}}\bigl(a_{\mathbb{C}}w\bigr)
+   &&(\because\ \text{Step 1 の第二の鎖を右辺から左辺へ}) \\
+&= (a_{\mathbb{C}}a_{\mathbb{C}})w
+   &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律}) \\
+&= (aa)_{\mathbb{C}}\,w
+   &&(\because\ \blkref{real_inclusion_preserves_product}\ (a \to a,\ b \to a)) \\
+&= (a^2)_{\mathbb{C}}\,w
+   &&(\because\ \blkref{square_of_real_number_is_product}\ (r \to a)\ \text{を右辺から左辺へ})
+\end{aligned}`,
+      ),
+      paragraph(["であるから、"]),
+      displayMath(
+        String.raw`\begin{aligned}
+c^2
+&= c^2\,1_{\mathbb{C}}
+   &&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}) \\
+&= c^2\bigl(ww^{-1}\bigr)
+   &&(\because\ w^{-1}\ \text{は}\ w\ \text{の逆元。}\blkref{complex_numbers_form_a_field}) \\
+&= (c^2w)\,w^{-1}
+   &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律}) \\
+&= \bigl((a^2)_{\mathbb{C}}w\bigr)w^{-1}
+   &&(\because\ \text{上の鎖}) \\
+&= (a^2)_{\mathbb{C}}\bigl(ww^{-1}\bigr)
+   &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律}) \\
+&= (a^2)_{\mathbb{C}}\,1_{\mathbb{C}}
+   &&(\because\ w^{-1}\ \text{は}\ w\ \text{の逆元。}\blkref{complex_numbers_form_a_field}) \\
+&= (a^2)_{\mathbb{C}}
+   &&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field})
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 5（符号の確定）。",
+        math(String.raw`t \in \mathbb{R}_{>0}`),
+        " の ",
+        math(String.raw`\mathbb{R}`),
+        " の逆数を ",
+        math(String.raw`t^{-1} \in \mathbb{R}_{>0}`),
+        " と書き、",
+        math(String.raw`\rho := rt^{-1} \in \mathbb{R}_{>0}`),
+        "（正の実数の積。",
+        math(String.raw`\mathbb{R}`),
+        " の順序）と置く。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+c
+&= c\,1_{\mathbb{C}}
+   &&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}) \\
+&= c\,(tt^{-1})_{\mathbb{C}}
+   &&(\because\ \mathbb{R}\ \text{で}\ tt^{-1} = 1) \\
+&= c\bigl(t_{\mathbb{C}}(t^{-1})_{\mathbb{C}}\bigr)
+   &&(\because\ \blkref{real_inclusion_preserves_product}\ (a \to t,\ b \to t^{-1})\ \text{を右辺から左辺へ}) \\
+&= \bigl(c\,t_{\mathbb{C}}\bigr)(t^{-1})_{\mathbb{C}}
+   &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律}) \\
+&= \mathrm{tr}\bigl(V^{(-)}\bigr)(t^{-1})_{\mathbb{C}}
+   &&(\because\ \text{Step 3 の第一の鎖を右辺から左辺へ}) \\
+&= r_{\mathbb{C}}(t^{-1})_{\mathbb{C}}
+   &&(\because\ \text{準備の}\ \mathrm{tr}(V^{(-)}) = r_{\mathbb{C}}) \\
+&= (rt^{-1})_{\mathbb{C}}
+   &&(\because\ \blkref{real_inclusion_preserves_product}\ (a \to r,\ b \to t^{-1})) \\
+&= \rho_{\mathbb{C}}
+   &&(\because\ \rho\ \text{の定義})
+\end{aligned}`,
+      ),
+      paragraph(["であり、"]),
+      displayMath(
+        String.raw`\begin{aligned}
+(\rho\rho, 0)
+&= (\rho\rho)_{\mathbb{C}}
+   &&(\because\ \blkref{inclusion_rr_to_cc}) \\
+&= \rho_{\mathbb{C}}\,\rho_{\mathbb{C}}
+   &&(\because\ \blkref{real_inclusion_preserves_product}\ (a \to \rho,\ b \to \rho)\ \text{を右辺から左辺へ}) \\
+&= cc
+   &&(\because\ \text{上の鎖の}\ c = \rho_{\mathbb{C}}) \\
+&= (1_{\mathbb{C}}\,c)\,c
+   &&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}\ \text{を右辺から左辺へ}) \\
+&= (c^{0}c)\,c
+   &&(\because\ \blkref{def_power_of_complex_number}\ \text{の}\ z^{0} := 1_{\mathbb{C}}\ (z \to c)\ \text{を右辺から左辺へ}) \\
+&= c^{1}c
+   &&(\because\ \blkref{def_power_of_complex_number}\ \text{の}\ z^{m+1} := z^{m}z\ (z \to c,\ m \to 0)\ \text{を右辺から左辺へ}) \\
+&= c^2
+   &&(\because\ \blkref{def_power_of_complex_number}\ \text{の}\ z^{m+1} := z^{m}z\ (z \to c,\ m \to 1)\ \text{を右辺から左辺へ}) \\
+&= (a^2)_{\mathbb{C}}
+   &&(\because\ \text{Step 4}) \\
+&= (aa)_{\mathbb{C}}
+   &&(\because\ \blkref{square_of_real_number_is_product}\ (r \to a)) \\
+&= (aa, 0)
+   &&(\because\ \blkref{inclusion_rr_to_cc})
+\end{aligned}`,
+      ),
+      paragraph([
+        "なので、",
+        ref("definition_of_cc"),
+        " の元の等号は成分ごとであることから ",
+        math(String.raw`\rho\rho = aa`),
+        " であり、",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\rho^2
+&= \rho\rho
+   &&(\because\ \blkref{square_of_real_number_is_product}\ (r \to \rho)) \\
+&= aa
+   &&(\because\ \text{上の}\ \rho\rho = aa) \\
+&= a^2
+   &&(\because\ \blkref{square_of_real_number_is_product}\ (r \to a)\ \text{を右辺から左辺へ})
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。",
+        math(String.raw`\rho, a \in \mathbb{R}_{>0}`),
+        " なので ",
+        ref("positive_real_square_injective"),
+        "（",
+        math(String.raw`a \to \rho,\ b \to a`),
+        "）より ",
+        math(String.raw`\rho = a`),
+        " である。よって",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+c
+&= \rho_{\mathbb{C}}
+   &&(\because\ \text{上の鎖}) \\
+&= a_{\mathbb{C}}
+   &&(\because\ \rho = a) \\
+&= \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}
+   &&(\because\ a\ \text{の定義}) \\
+&= \bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}
+   &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ (i \to 2)\ \text{の}\ s_2 = \sinh 2K_2)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+V^{(-)}
+&= c\,\hat{V}'
+   &&(\because\ \blkref{V_minus_eq_c_hat_Vprime}) \\
+&= \bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\,\hat{V}'
+   &&(\because\ \text{上の鎖})
+\end{aligned}`,
+      ),
+    ],
+    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの note_evenEigen_009_…_017_claim_constant_c_value を、(+) の側の constant_c_value_even_sector と同じ証明（tr(V)・tr(V^{-1}) を τ・τ′ で表し、符号反転共役 U で τ′ = τ を示して c^2 = (a^2)_C を出し、tr(V^{(-)}) > 0 と tr(V̂') > 0 から符号を決める）で書いた。U による S_1^{(-)} の符号反転は sign_flip_conjugation_minus、S_2 の符号反転は sign_flip_conjugation を引く。証明は θ̃_μ・θ_μ の個別の値も ε̂_μ の符号も使わず、trace_of_hat_Vprime の t = Π_μ 2cosh(ε̂_μ/2) > 0 だけを使うので、e(0) の符号によらず、臨界点 e(0) = 0 でも通る。"] },
+  },
+  {
+    id: "minus_sector_theorem_eigenvalues_of_V_minus",
+    kind: "theorem",
+    standing: "mainTheorem",
+    title: { tex: String.raw`V^{(-)} \text{ の固有値}` },
+    labels: ["eigenvalues_of_V_minus"],
+    statement: [
+      paragraph([
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " に対して",
+      ]),
+      displayMath(
+        String.raw`\hat\Lambda_\epsilon := (2\sinh 2K_2)^{M_{\mathrm{col}}/2}
+\exp\!\left(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu
+\left(\epsilon_\mu - \tfrac{1}{2}\right)\right) \in \mathbb{R}`,
+      ),
+      paragraph([
+        "とおく（",
+        math(String.raw`\hat\varepsilon_\mu \in \mathbb{R}`),
+        " は ",
+        ref("def_hat_Vprime"),
+        " の符号つきの値で、零モード ",
+        math(String.raw`\mu = M_{\mathrm{col}}`),
+        " では ",
+        math(String.raw`e(0)`),
+        " である。",
+        math(String.raw`\hat{Q}_\epsilon`),
+        " は ",
+        ref("hat_joint_eigenspace_decomposition"),
+        "）。このとき",
+      ]),
+      displayMath(
+        String.raw`V^{(-)}\hat{Q}_\epsilon
+= \hat{Q}_\epsilon V^{(-)}
+= \hat\Lambda_\epsilon \hat{Q}_\epsilon`,
+      ),
+      paragraph([
+        "が成り立つ（左右どちらから掛けても同じ。右辺は、実数 ",
+        math(String.raw`\hat\Lambda_\epsilon`),
+        " を ",
+        ref("inclusion_rr_to_cc"),
+        " で ",
+        math(String.raw`\mathbb{C}`),
+        " の元 ",
+        math(String.raw`(\hat\Lambda_\epsilon)_{\mathbb{C}}`),
+        " にして掛けた行列である）。",
+        math(String.raw`V^{(-)}`),
+        " の固有値（",
+        ref("def_eigenvalue"),
+        "）はどれも、ある ",
+        math(String.raw`\epsilon`),
+        " の ",
+        math(String.raw`(\hat\Lambda_\epsilon)_{\mathbb{C}}`),
+        " に等しい。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`a := (2s_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}`),
+        "（等号は ",
+        ref("def_indexed_hyperbolic_abbreviations"),
+        "（添字 ",
+        math(String.raw`i \to 2`),
+        "）の ",
+        math(String.raw`s_2 = \sinh 2K_2`),
+        " による ",
+        math(String.raw`(2s_2)^{M_{\mathrm{col}}/2} = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}`),
+        "、所属は ",
+        ref("def_second_transfer_matrix_prefactor"),
+        "）と書く。",
+        ref("constant_c_value_odd_sector"),
+        " より ",
+        math(String.raw`V^{(-)} = a_{\mathbb{C}}\hat{V}'`),
+        " である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+V^{(-)}\hat{Q}_\epsilon
+&= (a_{\mathbb{C}}\hat{V}')\hat{Q}_\epsilon
+   &&(\because\ \blkref{constant_c_value_odd_sector}) \\
+&= a_{\mathbb{C}}(\hat{V}'\hat{Q}_\epsilon)
+   &&(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (a \to a_{\mathbb{C}},\ A \to \hat{V}',\ B \to \hat{Q}_\epsilon)) \\
+&= a_{\mathbb{C}}\bigl((\exp(\hat{g}(\epsilon)))_{\mathbb{C}}\hat{Q}_\epsilon\bigr)
+   &&(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{の}\ \hat{V}'\hat{Q}_\epsilon = (\exp(\hat{g}(\epsilon)))_{\mathbb{C}}\hat{Q}_\epsilon) \\
+&= \bigl(a_{\mathbb{C}}(\exp(\hat{g}(\epsilon)))_{\mathbb{C}}\bigr)\hat{Q}_\epsilon
+   &&(\because\ \blkref{scalar_multiple_is_associative}\ (a \to a_{\mathbb{C}},\ b \to (\exp(\hat{g}(\epsilon)))_{\mathbb{C}},\ A \to \hat{Q}_\epsilon)) \\
+&= \bigl(a\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\hat{Q}_\epsilon
+   &&(\because\ \blkref{real_inclusion_preserves_product}\ (a \to a,\ b \to \exp(\hat{g}(\epsilon)))) \\
+&= \bigl((2s_2)^{M_{\mathrm{col}}/2}\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\hat{Q}_\epsilon
+   &&(\because\ a\ \text{の置き方}) \\
+&= \Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)\Bigr)_{\mathbb{C}}\hat{Q}_\epsilon
+   &&(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{の}\ \hat{g}(\epsilon)\ \text{の定義}) \\
+&= \Bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)\Bigr)_{\mathbb{C}}\hat{Q}_\epsilon
+   &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ (i \to 2)\ \text{の}\ s_2 = \sinh 2K_2) \\
+&= (\hat\Lambda_\epsilon)_{\mathbb{C}}\hat{Q}_\epsilon
+   &&(\because\ \hat\Lambda_\epsilon\ \text{の定義})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{Q}_\epsilon V^{(-)}
+&= \hat{Q}_\epsilon(a_{\mathbb{C}}\hat{V}')
+   &&(\because\ \blkref{constant_c_value_odd_sector}) \\
+&= a_{\mathbb{C}}(\hat{Q}_\epsilon\hat{V}')
+   &&(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\ (a \to a_{\mathbb{C}},\ A \to \hat{Q}_\epsilon,\ B \to \hat{V}')) \\
+&= a_{\mathbb{C}}\bigl((\exp(\hat{g}(\epsilon)))_{\mathbb{C}}\hat{Q}_\epsilon\bigr)
+   &&(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{の}\ \hat{Q}_\epsilon\hat{V}' = (\exp(\hat{g}(\epsilon)))_{\mathbb{C}}\hat{Q}_\epsilon) \\
+&= \bigl(a_{\mathbb{C}}(\exp(\hat{g}(\epsilon)))_{\mathbb{C}}\bigr)\hat{Q}_\epsilon
+   &&(\because\ \blkref{scalar_multiple_is_associative}\ (a \to a_{\mathbb{C}},\ b \to (\exp(\hat{g}(\epsilon)))_{\mathbb{C}},\ A \to \hat{Q}_\epsilon)) \\
+&= \bigl(a\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\hat{Q}_\epsilon
+   &&(\because\ \blkref{real_inclusion_preserves_product}\ (a \to a,\ b \to \exp(\hat{g}(\epsilon)))) \\
+&= \bigl((2s_2)^{M_{\mathrm{col}}/2}\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\hat{Q}_\epsilon
+   &&(\because\ a\ \text{の置き方}) \\
+&= \Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)\Bigr)_{\mathbb{C}}\hat{Q}_\epsilon
+   &&(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{の}\ \hat{g}(\epsilon)\ \text{の定義}) \\
+&= \Bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)\Bigr)_{\mathbb{C}}\hat{Q}_\epsilon
+   &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ (i \to 2)\ \text{の}\ s_2 = \sinh 2K_2) \\
+&= (\hat\Lambda_\epsilon)_{\mathbb{C}}\hat{Q}_\epsilon
+   &&(\because\ \hat\Lambda_\epsilon\ \text{の定義})
+\end{aligned}`,
+      ),
+      paragraph([
+        "固有値がどれもある ",
+        math(String.raw`(\hat\Lambda_\epsilon)_{\mathbb{C}}`),
+        " に等しいこと。",
+        math(String.raw`\lambda \in \mathbb{C}`),
+        " を ",
+        math(String.raw`V^{(-)}`),
+        " の固有値（",
+        ref("def_eigenvalue"),
+        "）とし、",
+        math(String.raw`x`),
+        " を ",
+        math(String.raw`\lambda`),
+        " に属する固有ベクトル（",
+        ref("def_eigenvector"),
+        "。",
+        math(String.raw`x \neq O`),
+        " かつ ",
+        math(String.raw`V^{(-)}x = \lambda x`),
+        "）とする。",
+        math(String.raw`O \in \mathrm{Mat}(2^{M_{\mathrm{col}}},1,\mathbb{C})`),
+        " は ",
+        ref("def_zero_matrix"),
+        " の零行列（零ベクトル）である。各 ",
+        math(String.raw`\epsilon`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(\hat\Lambda_\epsilon)_{\mathbb{C}}\left(\hat{Q}_\epsilon x\right)
+&= \left((\hat\Lambda_\epsilon)_{\mathbb{C}}\hat{Q}_\epsilon\right)x
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (m,n \to 2^{M_{\mathrm{col}}},\ p \to 1,\ a \to (\hat\Lambda_\epsilon)_{\mathbb{C}},\ A \to \hat{Q}_\epsilon,\ B \to x)\ \text{を右辺から左辺へ}\right) \\
+&= \left(\hat{Q}_\epsilon V^{(-)}\right)x
+   \quad (\because \text{上の第二の鎖を右辺から左辺へ}) \\
+&= \hat{Q}_\epsilon\left(V^{(-)}x\right)
+   \quad \left(\because\ \blkref{mat_mult_associative}\ (m,n,p \to 2^{M_{\mathrm{col}}},\ q \to 1,\ A \to \hat{Q}_\epsilon,\ B \to V^{(-)},\ C \to x)\right) \\
+&= \hat{Q}_\epsilon\left(\lambda x\right)
+   \quad (\because V^{(-)}x = \lambda x) \\
+&= \lambda\left(\hat{Q}_\epsilon x\right)
+   \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\ (m,n \to 2^{M_{\mathrm{col}}},\ p \to 1,\ a \to \lambda,\ A \to \hat{Q}_\epsilon,\ B \to x)\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。全ての ",
+        math(String.raw`\epsilon`),
+        " について ",
+        math(String.raw`(\hat\Lambda_\epsilon)_{\mathbb{C}} \neq \lambda`),
+        " と仮定して矛盾を導く。",
+        math(String.raw`\epsilon`),
+        " を任意に取り、",
+        math(String.raw`d_\epsilon := (\hat\Lambda_\epsilon)_{\mathbb{C}} - \lambda \in \mathbb{C}`),
+        "（",
+        ref("def_complex_difference"),
+        "）とおく。",
+        ref("complex_numbers_form_a_field"),
+        " の加法の群構造より ",
+        math(String.raw`d_\epsilon = 0`),
+        " なら ",
+        math(String.raw`(\hat\Lambda_\epsilon)_{\mathbb{C}} = d_\epsilon + \lambda = \lambda`),
+        " となるので ",
+        math(String.raw`d_\epsilon \neq 0`),
+        " であり、同じ主張の逆元の存在より ",
+        math(String.raw`d_\epsilon^{-1}d_\epsilon = 1_{\mathbb{C}}`),
+        " を満たす ",
+        math(String.raw`d_\epsilon^{-1} \in \mathbb{C}`),
+        " がある。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+d_\epsilon\left(\hat{Q}_\epsilon x\right)
+&= \left((\hat\Lambda_\epsilon)_{\mathbb{C}} - \lambda\right)\left(\hat{Q}_\epsilon x\right)
+   \quad (\because d_\epsilon\text{ の置き方}) \\
+&= (\hat\Lambda_\epsilon)_{\mathbb{C}}\left(\hat{Q}_\epsilon x\right) - \lambda\left(\hat{Q}_\epsilon x\right)
+   \quad \left(\because\ \blkref{difference_of_scalar_multiples_of_one_matrix}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 1,\ a \to (\hat\Lambda_\epsilon)_{\mathbb{C}},\ b \to \lambda,\ A \to \hat{Q}_\epsilon x)\ \text{を右辺から左辺へ}\right) \\
+&= \lambda\left(\hat{Q}_\epsilon x\right) - \lambda\left(\hat{Q}_\epsilon x\right)
+   \quad (\because \text{上の鎖の両端の等式}\ (\hat\Lambda_\epsilon)_{\mathbb{C}}(\hat{Q}_\epsilon x) = \lambda(\hat{Q}_\epsilon x)) \\
+&= O
+   \quad \left(\because\ \blkref{matrix_difference_zero_iff_equal}\ \text{の}\ \Leftarrow\ (m \to 2^{M_{\mathrm{col}}},\ p \to 1,\ A, B \to \lambda(\hat{Q}_\epsilon x))\right)
+\end{aligned}`,
+      ),
+      paragraph(["である。だから"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{Q}_\epsilon x
+&= 1_{\mathbb{C}}\left(\hat{Q}_\epsilon x\right)
+   \quad \left(\because\ \blkref{scalar_multiple_by_one}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 1,\ A \to \hat{Q}_\epsilon x)\ \text{を右辺から左辺へ}\right) \\
+&= \left(d_\epsilon^{-1}d_\epsilon\right)\left(\hat{Q}_\epsilon x\right)
+   \quad (\because d_\epsilon^{-1}d_\epsilon = 1_{\mathbb{C}}\ \text{を右辺から左辺へ}) \\
+&= d_\epsilon^{-1}\left(d_\epsilon\left(\hat{Q}_\epsilon x\right)\right)
+   \quad \left(\because\ \blkref{scalar_multiple_is_associative}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 1,\ a \to d_\epsilon^{-1},\ b \to d_\epsilon,\ A \to \hat{Q}_\epsilon x)\ \text{を右辺から左辺へ}\right) \\
+&= d_\epsilon^{-1}O
+   \quad (\because \text{上の鎖}\ d_\epsilon(\hat{Q}_\epsilon x) = O) \\
+&= O
+   \quad \left(\because\ \blkref{scalar_multiple_of_zero_matrix}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 1,\ a \to d_\epsilon^{-1})\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "である。",
+        math(String.raw`\epsilon`),
+        " は任意だったので、全ての ",
+        math(String.raw`\epsilon`),
+        " について ",
+        math(String.raw`\hat{Q}_\epsilon x = O`),
+        " である。",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " で添字付けられた和は ",
+        ref("def_sum_over_binary_words"),
+        "（",
+        math(String.raw`m \to 2^{M_{\mathrm{col}}},\ n \to 1,\ r \to M_{\mathrm{col}}`),
+        "）による。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+x &= Ix
+   \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 1,\ A \to x)\ \text{を右辺から左辺へ}\right) \\
+&= \left(\sum_{\epsilon}\hat{Q}_\epsilon\right)x
+   \quad (\because \blkref{hat_joint_eigenspace_decomposition}\text{ (2) を右辺から左辺へ}) \\
+&= \sum_{\epsilon}\hat{Q}_\epsilon x
+   \quad \left(\because\ \blkref{sum_over_binary_words_distributes_in_left_factor}\ (m,n \to 2^{M_{\mathrm{col}}},\ p \to 1,\ r \to M_{\mathrm{col}},\ X_\epsilon \to \hat{Q}_\epsilon,\ C \to x)\right) \\
+&= \hat{Q}_{(1,\dots,1)}x
+   \quad \left(\because\ \blkref{sum_over_binary_words_with_one_nonzero_term}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 1,\ r \to M_{\mathrm{col}},\ \epsilon' \to (1,\dots,1),\ B_\epsilon \to \hat{Q}_\epsilon x)\text{。前提は上で示した }\hat{Q}_\epsilon x = O\right) \\
+&= O
+   \quad (\because \text{上で示した}\ \hat{Q}_\epsilon x = O\ (\epsilon \to (1,\dots,1)))
+\end{aligned}`,
+      ),
+      paragraph([
+        "となり、",
+        math(String.raw`x \neq O`),
+        " に反する。よって ",
+        math(String.raw`(\hat\Lambda_\epsilon)_{\mathbb{C}} = \lambda`),
+        " を満たす ",
+        math(String.raw`\epsilon`),
+        " がある。",
+      ]),
+    ],
+    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの note_evenEigen_010_…_018_claim_eigenvalues_of_V（と、この経路の章の目的を述べた注意 note_evenEigen_010_…_000_remark_overview）を、(+) の側の eigenvalues_of_V_plus の (1) と同じ証明で書いた。(+) の側の (2)（最大・最小の固有値）は γ(θ̃_μ) > 0 を使うが、(−) の側の零モードの ε̂_{M_col} = e(0) は負にもなるので、ここには置かなかった。最大固有値と ε の固有値（選択則）は、後の章で扱う。"] },
+  },
 ]);

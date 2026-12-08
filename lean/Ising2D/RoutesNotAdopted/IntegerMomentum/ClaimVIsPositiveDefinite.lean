@@ -2,9 +2,8 @@
 # `V` の正定値性と `tr(V) > 0`（**具体版**。整数運動量の経路の形式化の記録）
 
 対応する人手証明のラベル: `V_is_positive_definite`
-（`structured-latex/notes/integer_momentum_route_not_adopted.ts` の
-`note_evenEigen_008_claim_V_plus_is_positive_definite_integer_route_eigenvalues_of_V_015_claim_V_is_positive_definite`。
-本文から参照用ノートへ退避した整数運動量の経路の主張で、この Lean は形式化の記録として残す）。
+（`structured-latex/notes/integer_momentum_route_not_adopted.ts` の冒頭の記録「本文へ移したノートの、もとの本文にあったときの labels」にあるラベル。
+整数運動量の経路の主張で、いまは本文の `V_minus_is_positive_definite` が (−) の側の V^{(−)} について述べる。この Lean は形式化の記録として残す）。
 
 `Vmat` は `V := (V_1^{(±)})^{1/2} V_2 (V_1^{(±)})^{1/2}`、`Vmat_posDef` は Step 3、`trace_Vmat_pos` は Step 5 である。
 使う補題のうち、エルミート行列の `exp` が正定値 `posDef_exp_of_isHermitian` は `MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimPositiveDefinite.lean` にあり、

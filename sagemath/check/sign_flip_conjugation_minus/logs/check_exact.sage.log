@@ -1,0 +1,31 @@
+== sign_flip_conjugation_minus
+PASS M=2: Step 0: FF = I、EE = I
+PASS M=2: Step 0: U^(−1) = FE
+PASS M=2: Step 2: UY_mU^(−1) = Y_m、UZ_mU^(−1) = −Z_m（全 m）
+PASS M=2: Step 3: U(Y_jZ_k)U^(−1) = −(Y_jZ_k)（全 j, k）
+PASS M=2（偶数）: Step 3: 境界項 U(Y_MZ_1)U^(−1) = −Y_MZ_1
+PASS M=2: Step 3: UH_1^(−)U^(−1) の鎖の各行が等しい
+PASS M=2: 対照: UH_1^(−)U^(−1) ≠ H_1^(−)（H_1^(−) ≠ O）
+PASS M=3: Step 0: FF = I、EE = I
+PASS M=3: Step 0: U^(−1) = FE
+PASS M=3: Step 2: UY_mU^(−1) = Y_m、UZ_mU^(−1) = −Z_m（全 m）
+PASS M=3: Step 3: U(Y_jZ_k)U^(−1) = −(Y_jZ_k)（全 j, k）
+PASS M=3（奇数）: Step 3: 境界項 U(Y_MZ_1)U^(−1) = −Y_MZ_1
+PASS M=3: Step 3: UH_1^(−)U^(−1) の鎖の各行が等しい
+PASS M=3: 対照: UH_1^(−)U^(−1) ≠ H_1^(−)（H_1^(−) ≠ O）
+PASS M=4: Step 0: FF = I、EE = I
+PASS M=4: Step 0: U^(−1) = FE
+PASS M=4: Step 2: UY_mU^(−1) = Y_m、UZ_mU^(−1) = −Z_m（全 m）
+PASS M=4: Step 3: U(Y_jZ_k)U^(−1) = −(Y_jZ_k)（全 j, k）
+PASS M=4（偶数）: Step 3: 境界項 U(Y_MZ_1)U^(−1) = −Y_MZ_1
+PASS M=4: Step 3: UH_1^(−)U^(−1) の鎖の各行が等しい
+PASS M=4: 対照: UH_1^(−)U^(−1) ≠ H_1^(−)（H_1^(−) ≠ O）
+PASS M=5: Step 0: FF = I、EE = I
+PASS M=5: Step 0: U^(−1) = FE
+PASS M=5: Step 2: UY_mU^(−1) = Y_m、UZ_mU^(−1) = −Z_m（全 m）
+PASS M=5: Step 3: U(Y_jZ_k)U^(−1) = −(Y_jZ_k)（全 j, k）
+PASS M=5（奇数）: Step 3: 境界項 U(Y_MZ_1)U^(−1) = −Y_MZ_1
+PASS M=5: Step 3: UH_1^(−)U^(−1) の鎖の各行が等しい
+PASS M=5: 対照: UH_1^(−)U^(−1) ≠ H_1^(−)（H_1^(−) ≠ O）
+-- sign_flip_conjugation_minus: 54/54 PASS
+RESULT: PASS

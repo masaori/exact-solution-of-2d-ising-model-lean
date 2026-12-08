@@ -1,0 +1,43 @@
+== iH_minus_is_real_symmetric
+PASS Step 0: (−i)·i = 1、(−i)·(−i) = −1
+PASS Step 0: σ^yσ^x = (−i)σ^z
+PASS Step 0: σ^xσ^z = (−i)σ^y
+PASS Step 0: σ^xσ^x = I
+PASS M=2: Step 2: G = σ^y⊠σ^x⊠…⊠σ^x⊠σ^y
+PASS M=2: Step 2: Y_MZ_1 = (−i)G
+PASS M=2: Step 2: iH_1^(−) = Σσ^zσ^z + G（S_1^(−) = (K_1)_C(Σσ^zσ^z) + (K_1)_C G の K_1 = 1 の形）
+PASS M=2: 対照: iH_1^(+) = Σσ^zσ^z − G で、iH_1^(−) とは G の項の符号だけが違う
+PASS M=2: Step 3: (σ_m^zσ_{m+1}^z)^⊤ = σ_m^zσ_{m+1}^z
+PASS M=2: Step 3: G^⊤ = G
+PASS M=2: Step 3: G = (−1)(R^y⊠σ^x⊠…⊠σ^x⊠R^y)
+PASS M=2: Step 3: G・Σσ^zσ^z・iH_1^(−) の成分は実数
+PASS M=2: Step 3: iH_1^(−) は転置で不変でエルミート
+PASS M=3: Step 2: G = σ^y⊠σ^x⊠…⊠σ^x⊠σ^y
+PASS M=3: Step 2: Y_MZ_1 = (−i)G
+PASS M=3: Step 2: iH_1^(−) = Σσ^zσ^z + G（S_1^(−) = (K_1)_C(Σσ^zσ^z) + (K_1)_C G の K_1 = 1 の形）
+PASS M=3: 対照: iH_1^(+) = Σσ^zσ^z − G で、iH_1^(−) とは G の項の符号だけが違う
+PASS M=3: Step 3: (σ_m^zσ_{m+1}^z)^⊤ = σ_m^zσ_{m+1}^z
+PASS M=3: Step 3: G^⊤ = G
+PASS M=3: Step 3: G = (−1)(R^y⊠σ^x⊠…⊠σ^x⊠R^y)
+PASS M=3: Step 3: G・Σσ^zσ^z・iH_1^(−) の成分は実数
+PASS M=3: Step 3: iH_1^(−) は転置で不変でエルミート
+PASS M=4: Step 2: G = σ^y⊠σ^x⊠…⊠σ^x⊠σ^y
+PASS M=4: Step 2: Y_MZ_1 = (−i)G
+PASS M=4: Step 2: iH_1^(−) = Σσ^zσ^z + G（S_1^(−) = (K_1)_C(Σσ^zσ^z) + (K_1)_C G の K_1 = 1 の形）
+PASS M=4: 対照: iH_1^(+) = Σσ^zσ^z − G で、iH_1^(−) とは G の項の符号だけが違う
+PASS M=4: Step 3: (σ_m^zσ_{m+1}^z)^⊤ = σ_m^zσ_{m+1}^z
+PASS M=4: Step 3: G^⊤ = G
+PASS M=4: Step 3: G = (−1)(R^y⊠σ^x⊠…⊠σ^x⊠R^y)
+PASS M=4: Step 3: G・Σσ^zσ^z・iH_1^(−) の成分は実数
+PASS M=4: Step 3: iH_1^(−) は転置で不変でエルミート
+PASS M=5: Step 2: G = σ^y⊠σ^x⊠…⊠σ^x⊠σ^y
+PASS M=5: Step 2: Y_MZ_1 = (−i)G
+PASS M=5: Step 2: iH_1^(−) = Σσ^zσ^z + G（S_1^(−) = (K_1)_C(Σσ^zσ^z) + (K_1)_C G の K_1 = 1 の形）
+PASS M=5: 対照: iH_1^(+) = Σσ^zσ^z − G で、iH_1^(−) とは G の項の符号だけが違う
+PASS M=5: Step 3: (σ_m^zσ_{m+1}^z)^⊤ = σ_m^zσ_{m+1}^z
+PASS M=5: Step 3: G^⊤ = G
+PASS M=5: Step 3: G = (−1)(R^y⊠σ^x⊠…⊠σ^x⊠R^y)
+PASS M=5: Step 3: G・Σσ^zσ^z・iH_1^(−) の成分は実数
+PASS M=5: Step 3: iH_1^(−) は転置で不変でエルミート
+-- iH_minus_is_real_symmetric: 78/78 PASS
+RESULT: PASS
