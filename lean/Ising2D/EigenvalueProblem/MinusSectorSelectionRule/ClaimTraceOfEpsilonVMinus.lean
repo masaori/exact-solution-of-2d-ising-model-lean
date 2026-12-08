@@ -43,7 +43,7 @@ theorem trace_epsilon_VMinusOfTransfer_eq_spin_sums (hM : 2 ≤ M) (K1 K2 : ℝ)
     (epsilon M * VMinusOfTransfer M K1 K2).trace
       = ((Real.cosh K1 * (Real.exp (-(K2 * M)) * ∑ s : SpinConf M, Real.exp (K1 * openChainEnergy s))
           - Real.sinh K1 * (Real.exp (K2 * M) * ∑ s : SpinConf M,
-              (s (lastSite M (by omega)) : ℝ) * (s (firstSite M (by omega)) : ℝ)
+              (s (lastSite M (ne_zero_of_two_le_col hM)) : ℝ) * (s (firstSite M (ne_zero_of_two_le_col hM)) : ℝ)
                 * Real.exp (K1 * openChainEnergy s)) : ℝ) : ℂ) := by
   have hM0 : M ≠ 0 := by omega
   calc (epsilon M * VMinusOfTransfer M K1 K2).trace
@@ -122,15 +122,15 @@ theorem spin_sums_difference_eq_closed_form (n : ℕ) (hn : 1 ≤ n) (K1 K2 : �
     Real.cosh K1 * (Real.exp (-(K2 * ((n + 1 : ℕ) : ℝ)))
           * ∑ s : SpinConf (n + 1), Real.exp (K1 * openChainEnergy s))
         - Real.sinh K1 * (Real.exp (K2 * ((n + 1 : ℕ) : ℝ))
-          * ∑ s : SpinConf (n + 1), (s (lastSite (n + 1) (by omega)) : ℝ)
-              * (s (firstSite (n + 1) (by omega)) : ℝ) * Real.exp (K1 * openChainEnergy s))
+          * ∑ s : SpinConf (n + 1), (s (lastSite (n + 1) (Nat.succ_ne_zero n)) : ℝ)
+              * (s (firstSite (n + 1) (Nat.succ_ne_zero n)) : ℝ) * Real.exp (K1 * openChainEnergy s))
       = (2 * Real.exp (-K2) * Real.cosh K1) ^ (n + 1) - (2 * Real.exp K2 * Real.sinh K1) ^ (n + 1) := by
   have hM : 2 ≤ n + 1 := by omega
   calc Real.cosh K1 * (Real.exp (-(K2 * ((n + 1 : ℕ) : ℝ)))
             * ∑ s : SpinConf (n + 1), Real.exp (K1 * openChainEnergy s))
         - Real.sinh K1 * (Real.exp (K2 * ((n + 1 : ℕ) : ℝ))
-          * ∑ s : SpinConf (n + 1), (s (lastSite (n + 1) (by omega)) : ℝ)
-              * (s (firstSite (n + 1) (by omega)) : ℝ) * Real.exp (K1 * openChainEnergy s))
+          * ∑ s : SpinConf (n + 1), (s (lastSite (n + 1) (Nat.succ_ne_zero n)) : ℝ)
+              * (s (firstSite (n + 1) (Nat.succ_ne_zero n)) : ℝ) * Real.exp (K1 * openChainEnergy s))
       = Real.cosh K1 * (Real.exp (-(K2 * ((n + 1 : ℕ) : ℝ))) * (2 * (2 * Real.cosh K1) ^ (n + 1 - 1)))
         - Real.sinh K1 * (Real.exp (K2 * ((n + 1 : ℕ) : ℝ)) * (2 * (2 * Real.sinh K1) ^ (n + 1 - 1))) := by
         -- 人手 1: `open_chain_partition_sum` と `open_chain_endpoint_product_sum` を `K = K_1` に

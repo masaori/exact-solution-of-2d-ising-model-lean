@@ -5,8 +5,7 @@
 （`minus_sector_selection_rule_theorem_trace_of_epsilon_V_minus`、ラベル **`trace_of_epsilon_V_minus`** の準備 (P1)〜(P4)・(P6)・Step 1・Step 2）
 
 本文の `Ξ := -(εG)` は、Lean では名前を付けずに `-(epsilon M * boundaryG M _)` と書く（本文の「準備の `Ξ` の定義」の段は、Lean では
-同じ式をそのまま書くので段が無い）。本文 (P2)・(P3) の式の中の `Y`（`YD_0`・`YY`・`IY`）は `Ξ` の書き残しと読む（同じ鎖の左辺と
-「準備の `Ξ` の定義」の根拠から `Ξ` 以外に読めない）。
+同じ式をそのまま書くので段が無い）。
 
 | 人手 | Lean |
 | --- | --- |
@@ -65,19 +64,19 @@ variable {M : ℕ}
 `-(εG)` のまま書くので段が無い）。`κ := (K_1)_ℂ` は Lean では任意の `κ : ℂ`（鎖は `κ` が実数の像であることを使わない）。 -/
 theorem I_mul_smul_H1minus (hM : 2 ≤ M) (κ : ℂ) :
     (Complex.I * κ) • H1minus M
-      = κ • openChainD0 M + κ • (-(epsilon M * boundaryG M (by omega))) :=
+      = κ • openChainD0 M + κ • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) :=
   calc (Complex.I * κ) • H1minus M
       = (κ * Complex.I) • H1minus M := by
         rw [complex_numbers_form_a_field_mul_comm Complex.I κ]  -- 人手 1: `complex_numbers_form_a_field` の積の可換律
     _ = κ • (Complex.I • H1minus M) := by
         rw [scalar_multiple_is_associative_tensorPow]     -- 人手 2: `scalar_multiple_is_associative`
-    _ = κ • (openChainD0 M - epsilon M * boundaryG M (by omega)) := by
+    _ = κ • (openChainD0 M - epsilon M * boundaryG M (ne_zero_of_two_le_col hM)) := by
         rw [H1_minus_in_sigma_z_form hM]                  -- 人手 3: `H1_minus_in_sigma_z_form`
-    _ = κ • openChainD0 M - κ • (epsilon M * boundaryG M (by omega)) :=
+    _ = κ • openChainD0 M - κ • (epsilon M * boundaryG M (ne_zero_of_two_le_col hM)) :=
         smul_sub_tensorPow κ _ _                          -- 人手 4: `scalar_multiple_distributes_over_matrix_difference`
-    _ = κ • openChainD0 M + -(κ • (epsilon M * boundaryG M (by omega))) :=
+    _ = κ • openChainD0 M + -(κ • (epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) :=
         sub_eq_add_neg_tensorPow _ _                      -- 人手 5: `matrix_difference_is_sum_with_negation`
-    _ = κ • openChainD0 M + κ • (-(epsilon M * boundaryG M (by omega))) := by
+    _ = κ • openChainD0 M + κ • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) := by
         rw [smul_neg_matrix_tensorPow]                    -- 人手 6: `scalar_multiple_of_negated_matrix` を右辺から左辺へ
 
 /-- **人手の準備 (P2) の 2 つ目の鎖**: `D_0Ξ = ΞD_0`（`Ξ := -(εG)`）。
@@ -85,27 +84,27 @@ theorem I_mul_smul_H1minus (hM : 2 ≤ M) (κ : ℂ) :
 人手の 5 行のうち 2〜4 行目と calc の 3 段が 1 対 1 である（1・5 行目の「準備の `Ξ` の定義」は段が無い）。
 3 段目の「直前の `D_0(εG) = (εG)D_0`」は (P2) の 1 つ目の鎖で、(+) の側と同じ鎖の `commute_openChainD0_epsilon_mul_boundaryG` である。 -/
 theorem commute_openChainD0_neg_epsilon_mul_boundaryG (hM : 2 ≤ M) :
-    openChainD0 M * (-(epsilon M * boundaryG M (by omega)))
-      = (-(epsilon M * boundaryG M (by omega))) * openChainD0 M :=
-  calc openChainD0 M * (-(epsilon M * boundaryG M (by omega)))
-      = -(openChainD0 M * (epsilon M * boundaryG M (by omega))) :=
+    openChainD0 M * (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))
+      = (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) * openChainD0 M :=
+  calc openChainD0 M * (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))
+      = -(openChainD0 M * (epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) :=
         mul_neg_matrix_tensorPow _ _                      -- 人手 2: `negation_factors_out_of_right_factor`
-    _ = -((epsilon M * boundaryG M (by omega)) * openChainD0 M) := by
+    _ = -((epsilon M * boundaryG M (ne_zero_of_two_le_col hM)) * openChainD0 M) := by
         rw [(commute_openChainD0_epsilon_mul_boundaryG hM).eq]  -- 人手 3: 直前の `D_0(εG) = (εG)D_0`
-    _ = (-(epsilon M * boundaryG M (by omega))) * openChainD0 M :=
+    _ = (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) * openChainD0 M :=
         (neg_mul_matrix_tensorPow _ _).symm               -- 人手 4: `negation_factors_out_of_left_factor`
 
 /-- 人手の準備 (P2) の `D_0(κΞ) = (κΞ)D_0`（`commuting_with_scalar_multiple` を `(G, X, c) = (D_0, Ξ, κ)` で）。 -/
 theorem openChainD0_mul_smul_neg_epsilon_mul_boundaryG (hM : 2 ≤ M) (κ : ℂ) :
-    openChainD0 M * (κ • (-(epsilon M * boundaryG M (by omega))))
-      = (κ • (-(epsilon M * boundaryG M (by omega)))) * openChainD0 M :=
+    openChainD0 M * (κ • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))))
+      = (κ • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) * openChainD0 M :=
   mul_smul_comm_of_commute_tensorPow κ _ _ (commute_openChainD0_neg_epsilon_mul_boundaryG hM)
 
 /-- 人手の準備 (P2) の `(κΞ)(κD_0) = (κD_0)(κΞ)`
 （`commuting_with_scalar_multiple` を `(G, X, c) = (κΞ, D_0, κ)` で。仮定は直前の主張の両辺を入れ替えたもの）。 -/
 theorem smul_neg_epsilon_mul_boundaryG_mul_smul_openChainD0 (hM : 2 ≤ M) (κ : ℂ) :
-    (κ • (-(epsilon M * boundaryG M (by omega)))) * (κ • openChainD0 M)
-      = (κ • openChainD0 M) * (κ • (-(epsilon M * boundaryG M (by omega)))) :=
+    (κ • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) * (κ • openChainD0 M)
+      = (κ • openChainD0 M) * (κ • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) :=
   mul_smul_comm_of_commute_tensorPow κ _ _ (openChainD0_mul_smul_neg_epsilon_mul_boundaryG hM κ).symm
 
 /-! ## 準備 (P3) -/
@@ -114,15 +113,15 @@ theorem smul_neg_epsilon_mul_boundaryG_mul_smul_openChainD0 (hM : 2 ≤ M) (κ :
 
 人手の 6 行のうち 2〜6 行目と calc の 5 段が 1 対 1 である（1 行目の「準備の `Ξ` の定義」は段が無い）。 -/
 theorem neg_epsilon_mul_boundaryG_mul_self (hM : 2 ≤ M) :
-    (-(epsilon M * boundaryG M (by omega))) * (-(epsilon M * boundaryG M (by omega))) = 1 :=
-  calc (-(epsilon M * boundaryG M (by omega))) * (-(epsilon M * boundaryG M (by omega)))
-      = -((epsilon M * boundaryG M (by omega)) * (-(epsilon M * boundaryG M (by omega)))) :=
+    (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) * (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) = 1 :=
+  calc (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) * (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))
+      = -((epsilon M * boundaryG M (ne_zero_of_two_le_col hM)) * (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) :=
         neg_mul_matrix_tensorPow _ _                      -- 人手 2: `negation_factors_out_of_left_factor`
-    _ = -(-((epsilon M * boundaryG M (by omega)) * (epsilon M * boundaryG M (by omega)))) := by
+    _ = -(-((epsilon M * boundaryG M (ne_zero_of_two_le_col hM)) * (epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) := by
         rw [mul_neg_matrix_tensorPow]                     -- 人手 3: `negation_factors_out_of_right_factor`
-    _ = (epsilon M * boundaryG M (by omega)) * (epsilon M * boundaryG M (by omega)) :=
+    _ = (epsilon M * boundaryG M (ne_zero_of_two_le_col hM)) * (epsilon M * boundaryG M (ne_zero_of_two_le_col hM)) :=
         neg_neg_tensorPow _                               -- 人手 4: `matrix_double_negation`
-    _ = (epsilon M * boundaryG M (by omega)) ^ 2 :=
+    _ = (epsilon M * boundaryG M (ne_zero_of_two_le_col hM)) ^ 2 :=
         (pow_two _).symm                                  -- 人手 5: `epsilon_G_is_involution` の `X^2 := XX`
     _ = 1 := epsilon_mul_boundaryG_sq hM                  -- 人手 6: `epsilon_G_is_involution`
 
@@ -206,13 +205,13 @@ theorem trace_epsilon_VMinusOfTransfer (hM : 2 ≤ M) (K1 K2 : ℝ) :
 人手の 3 行と calc の 3 段が 1 対 1 である。3 段目の `theorem_exp_product` はその具体版 `matrix_exp_product` を引く。 -/
 theorem V1minus_eq_exp_openChainD0_mul_exp (hM : 2 ≤ M) (K1 : ℝ) :
     V1minus M K1
-      = matExp ((K1 : ℂ) • openChainD0 M) * matExp ((K1 : ℂ) • (-(epsilon M * boundaryG M (by omega)))) :=
+      = matExp ((K1 : ℂ) • openChainD0 M) * matExp ((K1 : ℂ) • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) :=
   calc V1minus M K1
       = matExp ((Complex.I * (K1 : ℂ)) • H1minus M) := rfl  -- 人手 1: `def_V1_minus`
-    _ = matExp ((K1 : ℂ) • openChainD0 M + (K1 : ℂ) • (-(epsilon M * boundaryG M (by omega)))) := by
+    _ = matExp ((K1 : ℂ) • openChainD0 M + (K1 : ℂ) • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) := by
         rw [I_mul_smul_H1minus hM]                        -- 人手 2: (P1)
-    _ = matExp ((K1 : ℂ) • openChainD0 M) * matExp ((K1 : ℂ) • (-(epsilon M * boundaryG M (by omega)))) :=
-        (matrix_exp_product ((K1 : ℂ) • openChainD0 M) ((K1 : ℂ) • (-(epsilon M * boundaryG M (by omega))))
+    _ = matExp ((K1 : ℂ) • openChainD0 M) * matExp ((K1 : ℂ) • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) :=
+        (matrix_exp_product ((K1 : ℂ) • openChainD0 M) ((K1 : ℂ) • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))))
           (smul_neg_epsilon_mul_boundaryG_mul_smul_openChainD0 hM (K1 : ℂ)).symm).symm
                                                           -- 人手 3: `theorem_exp_product` を `A = κD_0`, `B = κΞ` に。可換性は (P2)
 
@@ -224,9 +223,9 @@ attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNo
 
 /-- 人手 Step 2 の `T_n := (κΞ)^n` の `n` が偶数の場合 `T_n = κ^nI`。人手の「(P4)・(P3) より」の 2 段と calc の 2 段が 1 対 1 である。 -/
 theorem smul_neg_epsilon_mul_boundaryG_pow_of_even (hM : 2 ≤ M) (κ : ℂ) {n : ℕ} (hn : Even n) :
-    (κ • (-(epsilon M * boundaryG M (by omega)))) ^ n = κ ^ n • (1 : TensorPow M) :=
-  calc (κ • (-(epsilon M * boundaryG M (by omega)))) ^ n
-      = κ ^ n • (-(epsilon M * boundaryG M (by omega))) ^ n :=
+    (κ • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) ^ n = κ ^ n • (1 : TensorPow M) :=
+  calc (κ • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) ^ n
+      = κ ^ n • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) ^ n :=
         smul_pow_tensorPow κ _ n                              -- (P4)
     _ = κ ^ n • (1 : TensorPow M) := by                       -- (P3) の `Ξ^{2j} = I`（`n = 2j`）
         obtain ⟨j, rfl⟩ := hn
@@ -235,15 +234,15 @@ theorem smul_neg_epsilon_mul_boundaryG_pow_of_even (hM : 2 ≤ M) (κ : ℂ) {n 
 /-- 人手 Step 2 の `T_n := (κΞ)^n` の `n` が奇数の場合 `T_n = κ^nΞ = (1_ℂκ^n)Ξ`。
 人手の「(P4)・(P3) より」の 2 段と `complex_numbers_form_a_field` の積の単位元の 1 段が、calc の 3 段に 1 対 1 で対応する。 -/
 theorem smul_neg_epsilon_mul_boundaryG_pow_of_odd (hM : 2 ≤ M) (κ : ℂ) {n : ℕ} (hn : Odd n) :
-    (κ • (-(epsilon M * boundaryG M (by omega)))) ^ n
-      = (1 * κ ^ n) • (-(epsilon M * boundaryG M (by omega))) :=
-  calc (κ • (-(epsilon M * boundaryG M (by omega)))) ^ n
-      = κ ^ n • (-(epsilon M * boundaryG M (by omega))) ^ n :=
+    (κ • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) ^ n
+      = (1 * κ ^ n) • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) :=
+  calc (κ • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) ^ n
+      = κ ^ n • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) ^ n :=
         smul_pow_tensorPow κ _ n                              -- (P4)
-    _ = κ ^ n • (-(epsilon M * boundaryG M (by omega))) := by -- (P3) の `Ξ^{2j+1} = Ξ`（`n = 2j+1`）
+    _ = κ ^ n • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) := by -- (P3) の `Ξ^{2j+1} = Ξ`（`n = 2j+1`）
         obtain ⟨j, rfl⟩ := hn
         rw [pow_two_mul_add_one_of_mul_self_eq_one (neg_epsilon_mul_boundaryG_mul_self hM) j]
-    _ = (1 * κ ^ n) • (-(epsilon M * boundaryG M (by omega))) := by
+    _ = (1 * κ ^ n) • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) := by
         rw [complex_numbers_form_a_field_one_mul]             -- `complex_numbers_form_a_field` の積の単位元
 
 /-- **人手 `trace_of_epsilon_V_minus` Step 2 の真ん中の鎖**: `exp(κΞ) = (cosh K_1)_ℂI + (sinh K_1)_ℂΞ`。
@@ -254,22 +253,22 @@ theorem smul_neg_epsilon_mul_boundaryG_pow_of_odd (hM : 2 ≤ M) (κ : ℂ) {n :
 `人手 2` は `exponential_series_of_even_odd_power_terms` を `d = 2^M`、`x = K_1`、`A = Φ(I)`、`B = Φ(Ξ)`、`c = 1_ℂ`、
 `T_n := Φ((κΞ)^n)` で当てる（仮定は `smul_neg_epsilon_mul_boundaryG_pow_of_even`・`smul_neg_epsilon_mul_boundaryG_pow_of_odd` を `Φ` で移したもの）。 -/
 theorem exp_neg_epsilon_mul_boundaryG (hM : 2 ≤ M) (K1 : ℝ) :
-    matExp ((K1 : ℂ) • (-(epsilon M * boundaryG M (by omega))))
+    matExp ((K1 : ℂ) • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))))
       = ((Real.cosh K1 : ℝ) : ℂ) • (1 : TensorPow M)
-        + ((Real.sinh K1 : ℝ) : ℂ) • (-(epsilon M * boundaryG M (by omega))) := by
+        + ((Real.sinh K1 : ℝ) : ℂ) • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) := by
   apply (Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv).injective
   calc Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv
-        (matExp ((K1 : ℂ) • (-(epsilon M * boundaryG M (by omega)))))
+        (matExp ((K1 : ℂ) • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))))
       = evenOddSeriesSum (fun n => Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv
-          (((K1 : ℂ) • (-(epsilon M * boundaryG M (by omega)))) ^ n)) :=
+          (((K1 : ℂ) • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) ^ n)) :=
         toFinPow_matExp_eq_evenOddSeriesSum _               -- 人手 1: `def_exp` (1)
     _ = ((Real.cosh K1 : ℝ) : ℂ) • Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (1 : TensorPow M)
           + (1 * ((Real.sinh K1 : ℝ) : ℂ)) • Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv
-              (-(epsilon M * boundaryG M (by omega))) := by
+              (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) := by
         rw [(exponential_series_of_even_odd_power_terms (Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (1 : TensorPow M))
-          (Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (-(epsilon M * boundaryG M (by omega)))) K1 1
+          (Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) K1 1
           (fun n => Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv
-            (((K1 : ℂ) • (-(epsilon M * boundaryG M (by omega)))) ^ n))
+            (((K1 : ℂ) • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) ^ n))
           (fun _ hn => by
             ext i j
             simp only [smul_neg_epsilon_mul_boundaryG_pow_of_even hM (K1 : ℂ) hn,
@@ -281,11 +280,11 @@ theorem exp_neg_epsilon_mul_boundaryG (hM : 2 ≤ M) (K1 : ℝ) :
                                                               -- 人手 2: `exponential_series_of_even_odd_power_terms`
     _ = ((Real.cosh K1 : ℝ) : ℂ) • Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv (1 : TensorPow M)
           + ((Real.sinh K1 : ℝ) : ℂ) • Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv
-              (-(epsilon M * boundaryG M (by omega))) := by
+              (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) := by
         rw [complex_numbers_form_a_field_one_mul]             -- 人手 3: `complex_numbers_form_a_field` の積の単位元
     _ = Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv
           (((Real.cosh K1 : ℝ) : ℂ) • (1 : TensorPow M)
-            + ((Real.sinh K1 : ℝ) : ℂ) • (-(epsilon M * boundaryG M (by omega)))) := by
+            + ((Real.sinh K1 : ℝ) : ℂ) • (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))) := by
         ext i j
         simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.add_apply, Matrix.smul_apply]
                                                               -- 添字を元へ戻す
@@ -296,15 +295,15 @@ end MiddleChain
 （1 行目の「準備の `Ξ` の定義」は段が無い）。4 行目の `epsilon_square_and_eigenvalues` の `ε^2 = I` は、Lean の `epsilon_sq` が
 積の形 `εε = I` で述べている。 -/
 theorem epsilon_mul_neg_epsilon_mul_boundaryG (hM : 2 ≤ M) :
-    epsilon M * (-(epsilon M * boundaryG M (by omega))) = -boundaryG M (by omega) :=
-  calc epsilon M * (-(epsilon M * boundaryG M (by omega)))
-      = -(epsilon M * (epsilon M * boundaryG M (by omega))) :=
+    epsilon M * (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) = -boundaryG M (ne_zero_of_two_le_col hM) :=
+  calc epsilon M * (-(epsilon M * boundaryG M (ne_zero_of_two_le_col hM)))
+      = -(epsilon M * (epsilon M * boundaryG M (ne_zero_of_two_le_col hM))) :=
         mul_neg_matrix_tensorPow _ _                      -- 人手 2: `negation_factors_out_of_right_factor`
-    _ = -((epsilon M * epsilon M) * boundaryG M (by omega)) := by
+    _ = -((epsilon M * epsilon M) * boundaryG M (ne_zero_of_two_le_col hM)) := by
         rw [← mat_mult_associative_tensorPow (epsilon M) (epsilon M)]  -- 人手 3: `mat_mult_associative`
-    _ = -((1 : TensorPow M) * boundaryG M (by omega)) := by
+    _ = -((1 : TensorPow M) * boundaryG M (ne_zero_of_two_le_col hM)) := by
         rw [epsilon_sq]                                   -- 人手 4: `epsilon_square_and_eigenvalues` の `ε^2 = I`
-    _ = -boundaryG M (by omega) := by
+    _ = -boundaryG M (ne_zero_of_two_le_col hM) := by
         rw [identity_matrix_mul_tensorPow]                -- 人手 5: `identity_matrix_is_left_unit_of_mat_mult`
 
 /-- **人手 `trace_of_epsilon_V_minus` Step 2 の最後の鎖**: `εV_1^{(-)} = exp(κD_0)((cosh K_1)_ℂε + (-(sinh K_1)_ℂ)G)`。
@@ -318,7 +317,7 @@ theorem epsilon_mul_neg_epsilon_mul_boundaryG (hM : 2 ≤ M) :
 theorem epsilon_mul_V1minus_eq (hM : 2 ≤ M) (K1 : ℝ) :
     epsilon M * V1minus M K1
       = matExp ((K1 : ℂ) • openChainD0 M)
-          * (((Real.cosh K1 : ℝ) : ℂ) • epsilon M + (-((Real.sinh K1 : ℝ) : ℂ)) • boundaryG M (by omega)) := by
+          * (((Real.cosh K1 : ℝ) : ℂ) • epsilon M + (-((Real.sinh K1 : ℝ) : ℂ)) • boundaryG M (ne_zero_of_two_le_col hM)) := by
   have hM0 : M ≠ 0 := by omega
   calc epsilon M * V1minus M K1
       = epsilon M * (matExp ((K1 : ℂ) • openChainD0 M)
