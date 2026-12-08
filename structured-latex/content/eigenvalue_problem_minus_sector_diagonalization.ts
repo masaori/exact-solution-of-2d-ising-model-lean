@@ -7067,7 +7067,7 @@ D_A(\theta) := \begin{pmatrix} \lambda_{+}(\theta) & 0 \\ 0 & \lambda_{-}(\theta
         " に属することは証明の Step 1 で示す。このとき",
       ]),
       displayMath(
-        String.raw`\detP_A(\theta)
+        String.raw`\det P_A(\theta)
 = \frac{-\left|\gamma_2(\theta)\right|}{2M_{\mathrm{col}}\,\gamma_2(-\theta)} \neq 0_{\mathbb{C}},
 \qquad
 A(\theta) = P_A(\theta)\,D_A(\theta)\,P_A(\theta)^{-1}`,
@@ -7355,7 +7355,7 @@ A(\theta)\,P_A(\theta)
       ),
       paragraph([
         "Step 3（",
-        math(String.raw`\detP_A(\theta)`),
+        math(String.raw`\det P_A(\theta)`),
         "）。記号 ",
         math(String.raw`\rho := r_{\mathbb{C}} \in \mathbb{C}`),
         "、",
@@ -7471,7 +7471,7 @@ d\,u
       ]),
       displayMath(
         String.raw`\begin{aligned}
-\detP_A(\theta)
+\det P_A(\theta)
 &= \frac{-\rho}{d}\,\frac{1_{\mathbb{C}}}{u} - \frac{\rho}{d}\,\frac{1_{\mathbb{C}}}{u}
    &&\bigl(\because\ \blkref{def_det_two_by_two}\ (B \to P_A(\theta))\bigr)\\
 &= \bigl((-\rho)\,d^{-1}\bigr)\bigl(1_{\mathbb{C}}\,u^{-1}\bigr) - \bigl(\rho\,d^{-1}\bigr)\bigl(1_{\mathbb{C}}\,u^{-1}\bigr)
@@ -7555,20 +7555,20 @@ d\,u
         "）、同じ群の逆元で ",
         math(String.raw`q^{-1} \in \mathbb{C}^{\times}`),
         "（(b)）、群の積で ",
-        math(String.raw`\detP_A(\theta) = (-\rho)\,q^{-1} \in \mathbb{C}^{\times}`),
+        math(String.raw`\det P_A(\theta) = (-\rho)\,q^{-1} \in \mathbb{C}^{\times}`),
         "（上の鎖の最後から 2 行目）。すなわち ",
-        math(String.raw`\detP_A(\theta) \neq 0_{\mathbb{C}}`),
+        math(String.raw`\det P_A(\theta) \neq 0_{\mathbb{C}}`),
         " である。",
       ]),
       paragraph([
         "Step 4（対角化）。Step 3 の ",
-        math(String.raw`\detP_A(\theta) \neq 0_{\mathbb{C}}`),
+        math(String.raw`\det P_A(\theta) \neq 0_{\mathbb{C}}`),
         " と ",
         ref("two_sided_inverse_of_two_by_two_with_nonzero_det"),
         "（",
         math(String.raw`B \to P_A(\theta)`),
         "）より、",
-        math(String.raw`h := (\detP_A(\theta))^{-1}\,(\operatorname{adj}P_A(\theta))`),
+        math(String.raw`h := (\det P_A(\theta))^{-1}\,(\operatorname{adj}P_A(\theta))`),
         "（",
         ref("def_adjugate_two_by_two"),
         "）は ",

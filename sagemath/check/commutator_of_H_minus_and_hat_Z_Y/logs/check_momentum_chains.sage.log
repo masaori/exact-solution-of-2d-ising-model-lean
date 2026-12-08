@@ -1,0 +1,755 @@
+PASS: M=2 mu=1: exp(-1iθ) の円分体の値が E と一致
+PASS: M=2 mu=1: exp(1iθ) の円分体の値が E と一致
+PASS: M=2 mu=1: exp(-2iθ) の円分体の値が E と一致
+PASS: M=2 mu=1: exp(-3iθ) の円分体の値が E と一致
+PASS: M=2 mu=1: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=2 mu=1: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=2 mu=1: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=2 mu=1 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=2 mu=1 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=2 mu=1 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=2 mu=1 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=2 mu=1 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=2 mu=1 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=2 mu=1 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=2 mu=1 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=2 mu=1 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=2 mu=1 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=2 mu=1 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=2 mu=1 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=2 mu=1 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=2 mu=1 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=2 mu=1: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=2 mu=1 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=2 mu=1 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=2 mu=1 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=2 mu=1 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=2 mu=1 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=2 mu=1 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=2 mu=1 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=2 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=2 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=2 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=2 mu=1: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=2 mu=1 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=2 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=2 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=2 mu=1 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=2 mu=1 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=2 mu=1 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=2 mu=1 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=2 mu=1 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=2 mu=1 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=2 mu=1 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=2 mu=1 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=2 mu=1 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=2 mu=1 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=2 mu=1 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=2 mu=1 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=2 mu=1: (A)
+PASS: M=2 mu=1: (B)
+PASS: M=2 mu=1: (C)
+PASS: M=2 mu=1: (D)
+PASS: M=2 mu=1: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+PASS: M=2 mu=2: exp(-1iθ) の円分体の値が E と一致
+PASS: M=2 mu=2: exp(1iθ) の円分体の値が E と一致
+PASS: M=2 mu=2: exp(-2iθ) の円分体の値が E と一致
+PASS: M=2 mu=2: exp(-3iθ) の円分体の値が E と一致
+PASS: M=2 mu=2: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=2 mu=2: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=2 mu=2: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=2 mu=2 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=2 mu=2 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=2 mu=2 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=2 mu=2 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=2 mu=2 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=2 mu=2 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=2 mu=2 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=2 mu=2 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=2 mu=2 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=2 mu=2 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=2 mu=2 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=2 mu=2 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=2 mu=2 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=2 mu=2 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=2 mu=2: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=2 mu=2 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=2 mu=2 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=2 mu=2 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=2 mu=2 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=2 mu=2 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=2 mu=2 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=2 mu=2 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=2 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=2 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=2 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=2 mu=2: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=2 mu=2 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=2 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=2 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=2 mu=2 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=2 mu=2 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=2 mu=2 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=2 mu=2 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=2 mu=2 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=2 mu=2 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=2 mu=2 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=2 mu=2 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=2 mu=2 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=2 mu=2 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=2 mu=2 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=2 mu=2 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=2 mu=2: (A)
+PASS: M=2 mu=2: (B)
+PASS: M=2 mu=2: (C)
+PASS: M=2 mu=2: (D)
+PASS: M=2 mu=2: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+M=2: Step 2〜4 の全ての鎖と (A)〜(D) を確かめた
+PASS: M=3 mu=1: exp(-1iθ) の円分体の値が E と一致
+PASS: M=3 mu=1: exp(1iθ) の円分体の値が E と一致
+PASS: M=3 mu=1: exp(-3iθ) の円分体の値が E と一致
+PASS: M=3 mu=1: exp(-4iθ) の円分体の値が E と一致
+PASS: M=3 mu=1: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=3 mu=1: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=3 mu=1: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=3 mu=1 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=3 mu=1 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=3 mu=1 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=3 mu=1 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=3 mu=1 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=3 mu=1 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=3 mu=1 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=3 mu=1 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=3 mu=1 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=3 mu=1 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=3 mu=1 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=3 mu=1 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=3 mu=1 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=3 mu=1 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=3 mu=1: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=3 mu=1 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=3 mu=1 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=3 mu=1 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=3 mu=1 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=3 mu=1 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=3 mu=1 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=3 mu=1 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=3 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=3 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=3 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=3 mu=1: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=3 mu=1 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=3 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=3 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=3 mu=1 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=3 mu=1 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=3 mu=1 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=3 mu=1 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=3 mu=1 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=3 mu=1 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=3 mu=1 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=3 mu=1 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=3 mu=1 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=3 mu=1 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=3 mu=1 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=3 mu=1 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=3 mu=1: (A)
+PASS: M=3 mu=1: (B)
+PASS: M=3 mu=1: (C)
+PASS: M=3 mu=1: (D)
+PASS: M=3 mu=1: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+PASS: M=3 mu=1: 対照 (A) の位相を exp(+iθ) にすると成り立たない
+PASS: M=3 mu=2: exp(-1iθ) の円分体の値が E と一致
+PASS: M=3 mu=2: exp(1iθ) の円分体の値が E と一致
+PASS: M=3 mu=2: exp(-3iθ) の円分体の値が E と一致
+PASS: M=3 mu=2: exp(-4iθ) の円分体の値が E と一致
+PASS: M=3 mu=2: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=3 mu=2: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=3 mu=2: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=3 mu=2 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=3 mu=2 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=3 mu=2 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=3 mu=2 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=3 mu=2 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=3 mu=2 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=3 mu=2 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=3 mu=2 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=3 mu=2 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=3 mu=2 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=3 mu=2 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=3 mu=2 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=3 mu=2 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=3 mu=2 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=3 mu=2: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=3 mu=2 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=3 mu=2 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=3 mu=2 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=3 mu=2 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=3 mu=2 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=3 mu=2 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=3 mu=2 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=3 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=3 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=3 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=3 mu=2: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=3 mu=2 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=3 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=3 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=3 mu=2 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=3 mu=2 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=3 mu=2 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=3 mu=2 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=3 mu=2 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=3 mu=2 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=3 mu=2 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=3 mu=2 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=3 mu=2 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=3 mu=2 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=3 mu=2 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=3 mu=2 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=3 mu=2: (A)
+PASS: M=3 mu=2: (B)
+PASS: M=3 mu=2: (C)
+PASS: M=3 mu=2: (D)
+PASS: M=3 mu=2: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+PASS: M=3 mu=2: 対照 (A) の位相を exp(+iθ) にすると成り立たない
+PASS: M=3 mu=3: exp(-1iθ) の円分体の値が E と一致
+PASS: M=3 mu=3: exp(1iθ) の円分体の値が E と一致
+PASS: M=3 mu=3: exp(-3iθ) の円分体の値が E と一致
+PASS: M=3 mu=3: exp(-4iθ) の円分体の値が E と一致
+PASS: M=3 mu=3: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=3 mu=3: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=3 mu=3: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=3 mu=3 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=3 mu=3 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=3 mu=3 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=3 mu=3 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=3 mu=3 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=3 mu=3 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=3 mu=3 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=3 mu=3 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=3 mu=3 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=3 mu=3 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=3 mu=3 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=3 mu=3 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=3 mu=3 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=3 mu=3 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=3 mu=3: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=3 mu=3 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=3 mu=3 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=3 mu=3 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=3 mu=3 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=3 mu=3 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=3 mu=3 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=3 mu=3 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=3 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=3 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=3 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=3 mu=3: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=3 mu=3 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=3 mu=3 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=3 mu=3 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=3 mu=3 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=3 mu=3 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=3 mu=3 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=3 mu=3 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=3 mu=3 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=3 mu=3 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=3 mu=3 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=3 mu=3 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=3 mu=3 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=3 mu=3 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=3 mu=3 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=3 mu=3 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=3 mu=3: (A)
+PASS: M=3 mu=3: (B)
+PASS: M=3 mu=3: (C)
+PASS: M=3 mu=3: (D)
+PASS: M=3 mu=3: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+M=3: Step 2〜4 の全ての鎖と (A)〜(D) を確かめた
+PASS: M=4 mu=1: exp(-1iθ) の円分体の値が E と一致
+PASS: M=4 mu=1: exp(1iθ) の円分体の値が E と一致
+PASS: M=4 mu=1: exp(-4iθ) の円分体の値が E と一致
+PASS: M=4 mu=1: exp(-5iθ) の円分体の値が E と一致
+PASS: M=4 mu=1: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=4 mu=1: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=4 mu=1: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=4 mu=1 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=4 mu=1 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=4 mu=1 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=4 mu=1 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=4 mu=1 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=4 mu=1 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=4 mu=1 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=4 mu=1 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=4 mu=1 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=4 mu=1 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=4 mu=1 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=4 mu=1 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=4 mu=1 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=4 mu=1 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=4 mu=1: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=4 mu=1 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=4 mu=1 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=4 mu=1 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=4 mu=1 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=4 mu=1 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=4 mu=1 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=4 mu=1 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=4 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=4 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=4 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=4 mu=1: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=4 mu=1 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=4 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=4 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=4 mu=1 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=4 mu=1 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=4 mu=1 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=4 mu=1 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=4 mu=1 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=4 mu=1 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=4 mu=1 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=4 mu=1 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=4 mu=1 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=4 mu=1 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=4 mu=1 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=4 mu=1 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=4 mu=1: (A)
+PASS: M=4 mu=1: (B)
+PASS: M=4 mu=1: (C)
+PASS: M=4 mu=1: (D)
+PASS: M=4 mu=1: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+PASS: M=4 mu=1: 対照 (A) の位相を exp(+iθ) にすると成り立たない
+PASS: M=4 mu=2: exp(-1iθ) の円分体の値が E と一致
+PASS: M=4 mu=2: exp(1iθ) の円分体の値が E と一致
+PASS: M=4 mu=2: exp(-4iθ) の円分体の値が E と一致
+PASS: M=4 mu=2: exp(-5iθ) の円分体の値が E と一致
+PASS: M=4 mu=2: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=4 mu=2: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=4 mu=2: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=4 mu=2 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=4 mu=2 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=4 mu=2 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=4 mu=2 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=4 mu=2 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=4 mu=2 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=4 mu=2 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=4 mu=2 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=4 mu=2 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=4 mu=2 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=4 mu=2 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=4 mu=2 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=4 mu=2 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=4 mu=2 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=4 mu=2: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=4 mu=2 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=4 mu=2 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=4 mu=2 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=4 mu=2 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=4 mu=2 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=4 mu=2 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=4 mu=2 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=4 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=4 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=4 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=4 mu=2: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=4 mu=2 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=4 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=4 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=4 mu=2 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=4 mu=2 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=4 mu=2 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=4 mu=2 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=4 mu=2 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=4 mu=2 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=4 mu=2 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=4 mu=2 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=4 mu=2 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=4 mu=2 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=4 mu=2 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=4 mu=2 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=4 mu=2: (A)
+PASS: M=4 mu=2: (B)
+PASS: M=4 mu=2: (C)
+PASS: M=4 mu=2: (D)
+PASS: M=4 mu=2: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+PASS: M=4 mu=3: exp(-1iθ) の円分体の値が E と一致
+PASS: M=4 mu=3: exp(1iθ) の円分体の値が E と一致
+PASS: M=4 mu=3: exp(-4iθ) の円分体の値が E と一致
+PASS: M=4 mu=3: exp(-5iθ) の円分体の値が E と一致
+PASS: M=4 mu=3: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=4 mu=3: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=4 mu=3: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=4 mu=3 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=4 mu=3 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=4 mu=3 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=4 mu=3 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=4 mu=3 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=4 mu=3 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=4 mu=3 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=4 mu=3 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=4 mu=3 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=4 mu=3 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=4 mu=3 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=4 mu=3 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=4 mu=3 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=4 mu=3 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=4 mu=3: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=4 mu=3 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=4 mu=3 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=4 mu=3 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=4 mu=3 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=4 mu=3 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=4 mu=3 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=4 mu=3 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=4 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=4 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=4 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=4 mu=3: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=4 mu=3 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=4 mu=3 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=4 mu=3 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=4 mu=3 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=4 mu=3 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=4 mu=3 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=4 mu=3 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=4 mu=3 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=4 mu=3 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=4 mu=3 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=4 mu=3 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=4 mu=3 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=4 mu=3 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=4 mu=3 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=4 mu=3 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=4 mu=3: (A)
+PASS: M=4 mu=3: (B)
+PASS: M=4 mu=3: (C)
+PASS: M=4 mu=3: (D)
+PASS: M=4 mu=3: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+PASS: M=4 mu=3: 対照 (A) の位相を exp(+iθ) にすると成り立たない
+PASS: M=4 mu=4: exp(-1iθ) の円分体の値が E と一致
+PASS: M=4 mu=4: exp(1iθ) の円分体の値が E と一致
+PASS: M=4 mu=4: exp(-4iθ) の円分体の値が E と一致
+PASS: M=4 mu=4: exp(-5iθ) の円分体の値が E と一致
+PASS: M=4 mu=4: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=4 mu=4: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=4 mu=4: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=4 mu=4 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=4 mu=4 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=4 mu=4 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=4 mu=4 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=4 mu=4 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=4 mu=4 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=4 mu=4 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=4 mu=4 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=4 mu=4 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=4 mu=4 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=4 mu=4 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=4 mu=4 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=4 mu=4 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=4 mu=4 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=4 mu=4: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=4 mu=4 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=4 mu=4 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=4 mu=4 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=4 mu=4 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=4 mu=4 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=4 mu=4 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=4 mu=4 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=4 mu=4 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=4 mu=4 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=4 mu=4 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=4 mu=4: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=4 mu=4 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=4 mu=4 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=4 mu=4 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=4 mu=4 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=4 mu=4 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=4 mu=4 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=4 mu=4 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=4 mu=4 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=4 mu=4 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=4 mu=4 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=4 mu=4 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=4 mu=4 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=4 mu=4 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=4 mu=4 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=4 mu=4 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=4 mu=4: (A)
+PASS: M=4 mu=4: (B)
+PASS: M=4 mu=4: (C)
+PASS: M=4 mu=4: (D)
+PASS: M=4 mu=4: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+M=4: Step 2〜4 の全ての鎖と (A)〜(D) を確かめた
+PASS: M=5 mu=1: exp(-1iθ) の円分体の値が E と一致
+PASS: M=5 mu=1: exp(1iθ) の円分体の値が E と一致
+PASS: M=5 mu=1: exp(-5iθ) の円分体の値が E と一致
+PASS: M=5 mu=1: exp(-6iθ) の円分体の値が E と一致
+PASS: M=5 mu=1: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=5 mu=1: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=5 mu=1: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=5 mu=1 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=5 mu=1 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=5 mu=1 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=5 mu=1 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=5 mu=1 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=5 mu=1 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=5 mu=1 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=5 mu=1 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=5 mu=1 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=5 mu=1 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=5 mu=1 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=5 mu=1 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=5 mu=1 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=5 mu=1 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=5 mu=1: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=5 mu=1 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=5 mu=1 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=5 mu=1 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=5 mu=1 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=5 mu=1 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=5 mu=1 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=5 mu=1 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=5 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=5 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=5 mu=1 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=5 mu=1: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=5 mu=1 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=5 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=5 mu=1 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=5 mu=1 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=5 mu=1 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=5 mu=1 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=5 mu=1 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=5 mu=1 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=5 mu=1 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=5 mu=1 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=5 mu=1 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=5 mu=1 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=5 mu=1 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=5 mu=1 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=5 mu=1 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=5 mu=1: (A)
+PASS: M=5 mu=1: (B)
+PASS: M=5 mu=1: (C)
+PASS: M=5 mu=1: (D)
+PASS: M=5 mu=1: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+PASS: M=5 mu=1: 対照 (A) の位相を exp(+iθ) にすると成り立たない
+PASS: M=5 mu=2: exp(-1iθ) の円分体の値が E と一致
+PASS: M=5 mu=2: exp(1iθ) の円分体の値が E と一致
+PASS: M=5 mu=2: exp(-5iθ) の円分体の値が E と一致
+PASS: M=5 mu=2: exp(-6iθ) の円分体の値が E と一致
+PASS: M=5 mu=2: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=5 mu=2: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=5 mu=2: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=5 mu=2 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=5 mu=2 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=5 mu=2 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=5 mu=2 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=5 mu=2 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=5 mu=2 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=5 mu=2 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=5 mu=2 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=5 mu=2 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=5 mu=2 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=5 mu=2 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=5 mu=2 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=5 mu=2 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=5 mu=2 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=5 mu=2: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=5 mu=2 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=5 mu=2 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=5 mu=2 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=5 mu=2 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=5 mu=2 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=5 mu=2 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=5 mu=2 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=5 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=5 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=5 mu=2 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=5 mu=2: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=5 mu=2 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=5 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=5 mu=2 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=5 mu=2 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=5 mu=2 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=5 mu=2 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=5 mu=2 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=5 mu=2 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=5 mu=2 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=5 mu=2 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=5 mu=2 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=5 mu=2 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=5 mu=2 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=5 mu=2 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=5 mu=2 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=5 mu=2: (A)
+PASS: M=5 mu=2: (B)
+PASS: M=5 mu=2: (C)
+PASS: M=5 mu=2: (D)
+PASS: M=5 mu=2: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+PASS: M=5 mu=2: 対照 (A) の位相を exp(+iθ) にすると成り立たない
+PASS: M=5 mu=3: exp(-1iθ) の円分体の値が E と一致
+PASS: M=5 mu=3: exp(1iθ) の円分体の値が E と一致
+PASS: M=5 mu=3: exp(-5iθ) の円分体の値が E と一致
+PASS: M=5 mu=3: exp(-6iθ) の円分体の値が E と一致
+PASS: M=5 mu=3: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=5 mu=3: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=5 mu=3: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=5 mu=3 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=5 mu=3 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=5 mu=3 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=5 mu=3 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=5 mu=3 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=5 mu=3 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=5 mu=3 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=5 mu=3 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=5 mu=3 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=5 mu=3 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=5 mu=3 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=5 mu=3 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=5 mu=3 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=5 mu=3 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=5 mu=3: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=5 mu=3 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=5 mu=3 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=5 mu=3 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=5 mu=3 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=5 mu=3 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=5 mu=3 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=5 mu=3 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=5 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=5 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=5 mu=3 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=5 mu=3: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=5 mu=3 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=5 mu=3 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=5 mu=3 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=5 mu=3 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=5 mu=3 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=5 mu=3 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=5 mu=3 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=5 mu=3 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=5 mu=3 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=5 mu=3 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=5 mu=3 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=5 mu=3 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=5 mu=3 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=5 mu=3 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=5 mu=3 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=5 mu=3: (A)
+PASS: M=5 mu=3: (B)
+PASS: M=5 mu=3: (C)
+PASS: M=5 mu=3: (D)
+PASS: M=5 mu=3: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+PASS: M=5 mu=3: 対照 (A) の位相を exp(+iθ) にすると成り立たない
+PASS: M=5 mu=4: exp(-1iθ) の円分体の値が E と一致
+PASS: M=5 mu=4: exp(1iθ) の円分体の値が E と一致
+PASS: M=5 mu=4: exp(-5iθ) の円分体の値が E と一致
+PASS: M=5 mu=4: exp(-6iθ) の円分体の値が E と一致
+PASS: M=5 mu=4: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=5 mu=4: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=5 mu=4: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=5 mu=4 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=5 mu=4 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=5 mu=4 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=5 mu=4 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=5 mu=4 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=5 mu=4 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=5 mu=4 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=5 mu=4 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=5 mu=4 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=5 mu=4 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=5 mu=4 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=5 mu=4 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=5 mu=4 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=5 mu=4 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=5 mu=4: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=5 mu=4 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=5 mu=4 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=5 mu=4 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=5 mu=4 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=5 mu=4 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=5 mu=4 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=5 mu=4 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=5 mu=4 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=5 mu=4 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=5 mu=4 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=5 mu=4: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=5 mu=4 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=5 mu=4 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=5 mu=4 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=5 mu=4 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=5 mu=4 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=5 mu=4 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=5 mu=4 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=5 mu=4 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=5 mu=4 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=5 mu=4 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=5 mu=4 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=5 mu=4 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=5 mu=4 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=5 mu=4 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=5 mu=4 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=5 mu=4: (A)
+PASS: M=5 mu=4: (B)
+PASS: M=5 mu=4: (C)
+PASS: M=5 mu=4: (D)
+PASS: M=5 mu=4: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+PASS: M=5 mu=4: 対照 (A) の位相を exp(+iθ) にすると成り立たない
+PASS: M=5 mu=5: exp(-1iθ) の円分体の値が E と一致
+PASS: M=5 mu=5: exp(1iθ) の円分体の値が E と一致
+PASS: M=5 mu=5: exp(-5iθ) の円分体の値が E と一致
+PASS: M=5 mu=5: exp(-6iθ) の円分体の値が E と一致
+PASS: M=5 mu=5: integer_momentum_phase_periodicity exp(-iMθ_μ) = 1_C（円分体）
+PASS: M=5 mu=5: 本文の exp のボールで exp(-iMθ_μ) ∋ 1、∌ -1
+PASS: M=5 mu=5: 本文の exp(-iθ_μ) のボールが 1 の冪根の値と重なる
+PASS: M=5 mu=5 Step 2 (C): 「[H_2, Ẑ]」=「[H_2, Σ e_j Z_j]」
+PASS: M=5 mu=5 Step 2 (C): 「[H_2, Σ e_j Z_j]」=「Σ e_j [H_2, Z_j]」
+PASS: M=5 mu=5 Step 2 (C): 「Σ e_j [H_2, Z_j]」=「Σ e_j (-2Y_j)」
+PASS: M=5 mu=5 Step 2 (C): 「Σ e_j (-2Y_j)」=「-2 Σ e_j Y_j」
+PASS: M=5 mu=5 Step 2 (C): 「-2 Σ e_j Y_j」=「-2Ŷ」
+PASS: M=5 mu=5 Step 2 (D): 「[H_2, Ŷ]」=「[H_2, Σ e_j Y_j]」
+PASS: M=5 mu=5 Step 2 (D): 「[H_2, Σ e_j Y_j]」=「Σ e_j [H_2, Y_j]」
+PASS: M=5 mu=5 Step 2 (D): 「Σ e_j [H_2, Y_j]」=「Σ e_j 2Z_j」
+PASS: M=5 mu=5 Step 2 (D): 「Σ e_j 2Z_j」=「2 Σ e_j Z_j」
+PASS: M=5 mu=5 Step 2 (D): 「2 Σ e_j Z_j」=「2Ẑ」
+PASS: M=5 mu=5 Step 3 境界の二項: 「exp(-i·0·θ)Y♯_0」=「1·Y♯_0」
+PASS: M=5 mu=5 Step 3 境界の二項: 「1·Y♯_0」=「1·Y_M」
+PASS: M=5 mu=5 Step 3 境界の二項: 「1·Y_M」=「exp(-iMθ)Y_M」
+PASS: M=5 mu=5 Step 3 境界の二項: 「exp(-iMθ)Y_M」=「exp(-iMθ)Y♯_M」
+PASS: M=5 mu=5: 対照 反周期的な延長では境界の二項が一致しない
+PASS: M=5 mu=5 Step 3 (A): 「[H_1^(-), Ẑ]」=「[H_1^(-), Σ e_j Z_j]」
+PASS: M=5 mu=5 Step 3 (A): 「[H_1^(-), Σ e_j Z_j]」=「Σ e_j [H_1^(-), Z_j]」
+PASS: M=5 mu=5 Step 3 (A): 「Σ e_j [H_1^(-), Z_j]」=「Σ e_j 2Y♯_{j-1}」
+PASS: M=5 mu=5 Step 3 (A): 「Σ e_j 2Y♯_{j-1}」=「2 Σ e_j Y♯_{j-1}」
+PASS: M=5 mu=5 Step 3 (A): 「2 Σ e_j Y♯_{j-1}」=「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」
+PASS: M=5 mu=5 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-i(l+1)θ) Y♯_l」=「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」
+PASS: M=5 mu=5 Step 3 (A): 「2 Σ_{l=0}^{M-1} exp(-iθ)exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」
+PASS: M=5 mu=5 Step 3 (A): 「2exp(-iθ) Σ_{l=0}^{M-1} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」
+PASS: M=5 mu=5 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y♯_l」=「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」
+PASS: M=5 mu=5 Step 3 (A): 「2exp(-iθ) Σ_{l=1}^{M} exp(-ilθ) Y_l」=「2exp(-iθ)Ŷ」
+PASS: M=5 mu=5: 対照 反周期的な延長では l=0 と l=M の項の入れ替えが成り立たない
+PASS: M=5 mu=5 Step 4 境界の二項: 「exp(-i(M+1)θ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z♯_{M+1}」
+PASS: M=5 mu=5 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z♯_{M+1}」=「exp(-iMθ)exp(-iθ)Z_1」
+PASS: M=5 mu=5 Step 4 境界の二項: 「exp(-iMθ)exp(-iθ)Z_1」=「1·exp(-iθ)Z_1」
+PASS: M=5 mu=5 Step 4 境界の二項: 「1·exp(-iθ)Z_1」=「exp(-iθ)Z_1」
+PASS: M=5 mu=5 Step 4 境界の二項: 「exp(-iθ)Z_1」=「exp(-i·1·θ)Z♯_1」
+PASS: M=5 mu=5 Step 4 (B): 「[H_1^(-), Ŷ]」=「[H_1^(-), Σ e_j Y_j]」
+PASS: M=5 mu=5 Step 4 (B): 「[H_1^(-), Σ e_j Y_j]」=「Σ e_j [H_1^(-), Y_j]」
+PASS: M=5 mu=5 Step 4 (B): 「Σ e_j [H_1^(-), Y_j]」=「Σ e_j (-2Z♯_{j+1})」
+PASS: M=5 mu=5 Step 4 (B): 「Σ e_j (-2Z♯_{j+1})」=「-2 Σ e_j Z♯_{j+1}」
+PASS: M=5 mu=5 Step 4 (B): 「-2 Σ e_j Z♯_{j+1}」=「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」
+PASS: M=5 mu=5 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(-i(l-1)θ) Z♯_l」=「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」
+PASS: M=5 mu=5 Step 4 (B): 「-2 Σ_{l=2}^{M+1} exp(iθ)exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」
+PASS: M=5 mu=5 Step 4 (B): 「-2exp(iθ) Σ_{l=2}^{M+1} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」
+PASS: M=5 mu=5 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z♯_l」=「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」
+PASS: M=5 mu=5 Step 4 (B): 「-2exp(iθ) Σ_{l=1}^{M} exp(-ilθ) Z_l」=「-2exp(iθ)Ẑ」
+PASS: M=5 mu=5: (A)
+PASS: M=5 mu=5: (B)
+PASS: M=5 mu=5: (C)
+PASS: M=5 mu=5: (D)
+PASS: M=5 mu=5: 対照 H_1^(+)（境界の項 -Y_M Z_1）では (A)・(B) が成り立たない
+M=5: Step 2〜4 の全ての鎖と (A)〜(D) を確かめた
+RESULT: PASS
