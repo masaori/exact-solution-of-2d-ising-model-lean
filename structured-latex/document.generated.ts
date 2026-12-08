@@ -39,6 +39,7 @@ import blocks_eigenvalue_problem_diagonalization_and_exponential_form from './co
 import blocks_eigenvalue_problem_eigenvalues_of_V_plus from './content/eigenvalue_problem_eigenvalues_of_V_plus.ts'
 import blocks_eigenvalue_problem_eigenvector_of_max_eigenvalue from './content/eigenvalue_problem_eigenvector_of_max_eigenvalue.ts'
 import blocks_eigenvalue_problem_minus_sector_diagonalization from './content/eigenvalue_problem_minus_sector_diagonalization.ts'
+import blocks_eigenvalue_problem_minus_sector_selection_rule from './content/eigenvalue_problem_minus_sector_selection_rule.ts'
 import blocks_eigenvalue_problem_reduction_to_A_theta from './content/eigenvalue_problem_reduction_to_A_theta.ts'
 import blocks_partition_function_projection_and_jordan_wigner from './content/partition_function_projection_and_jordan_wigner.ts'
 import blocks_partition_function_transfer_matrix_representation from './content/partition_function_transfer_matrix_representation.ts'
@@ -93,6 +94,7 @@ export type AllBlocks = [
   ...typeof blocks_eigenvalue_problem_eigenvalues_of_V_plus,
   ...typeof blocks_eigenvalue_problem_eigenvector_of_max_eigenvalue,
   ...typeof blocks_eigenvalue_problem_minus_sector_diagonalization,
+  ...typeof blocks_eigenvalue_problem_minus_sector_selection_rule,
   ...typeof blocks_eigenvalue_problem_reduction_to_A_theta,
   ...typeof blocks_partition_function_projection_and_jordan_wigner,
   ...typeof blocks_partition_function_transfer_matrix_representation,

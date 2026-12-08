@@ -7,6 +7,7 @@
 
 export const ALL_LABELS = [
   "D0_G_diagonal_action",
+  "H1_minus_in_sigma_z_form",
   "H1_plus_in_sigma_z_form",
   "T_V_plus_check_Z_Y",
   "T_V_plus_eq_T_check_Vprime",
@@ -14,6 +15,7 @@ export const ALL_LABELS = [
   "T_V_plus_is_conjugation",
   "T_actions_on_check_Z_Y",
   "V1_in_Z_Y_epsilon",
+  "V1_minus_square_root_property",
   "V1_plus_exponential_representation",
   "V1_plus_half_invertible",
   "V1_plus_square_root_property",
@@ -687,6 +689,7 @@ export const ALL_LABELS = [
   "trace_of_W_power_via_W_real",
   "trace_of_check_Vprime",
   "trace_of_check_number_operator_product",
+  "trace_of_epsilon_V_minus",
   "trace_of_epsilon_V_plus",
   "trace_of_epsilon_V_plus_via_check_eigenvalues",
   "trace_of_idempotent",
