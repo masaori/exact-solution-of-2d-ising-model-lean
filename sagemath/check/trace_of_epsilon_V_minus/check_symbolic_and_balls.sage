@@ -1,5 +1,5 @@
 # 対象ラベル: trace_of_epsilon_V_minus
-# (1) 準備 (P1)〜(P4) と、exp(κY)（Y := −(εG)）の級数の偶奇の分け方を、κ := (K_1)_ℂ を不定元に置いた QQ(i)[κ] で厳密に確かめる
+# (1) 準備 (P1)〜(P4) と、exp(κΞ)（Ξ := −(εG)）の級数の偶奇の分け方を、κ := (K_1)_ℂ を不定元に置いた QQ(i)[κ] で厳密に確かめる
 #     （K_1 の値によらない）。M_col = 2, 3, 4。
 # (2) 主張を、K_1 = log p の形に選ばない結合定数で、Sage の tensor_product・`*`・ComplexBallField の行列の exp だけで
 #     組んだ V^{(−)} から独立に確かめる（ボール。exp は ℝ への脱出なので浮動小数点の区間演算を使う）。M_col = 2..5。
@@ -25,7 +25,7 @@ for M in [2, 3, 4]:
     H1 = over_Rk(H1_minus(M))
     I = body_identity(Rk, 2**M)
     epsG = P_(eps, G)
-    Y = body_negation(epsG)
+    Ξ = body_negation(epsG)
     iK = Rk(i_K)
     # (P1)
     rep.chain([
@@ -36,7 +36,7 @@ for M in [2, 3, 4]:
         ("κD_0 − κ(εG)", body_difference(S_(kap, D0), S_(kap, epsG))),
         ("κD_0 + (−(κ(εG)))", A_(S_(kap, D0), body_negation(S_(kap, epsG)))),
         ("κD_0 + κ(−(εG))", A_(S_(kap, D0), S_(kap, body_negation(epsG)))),
-        ("κD_0 + κY", A_(S_(kap, D0), S_(kap, Y))),
+        ("κD_0 + κΞ", A_(S_(kap, D0), S_(kap, Ξ))),
     ], f"{tag}: (P1)")
     # (P2)
     rep.chain([
@@ -48,16 +48,16 @@ for M in [2, 3, 4]:
         ("(εG)D_0", P_(epsG, D0)),
     ], f"{tag}: (P2) D_0(εG) の鎖")
     rep.chain([
-        ("D_0Y", P_(D0, Y)),
+        ("D_0Ξ", P_(D0, Ξ)),
         ("D_0(−(εG))", P_(D0, body_negation(epsG))),
         ("−(D_0(εG))", body_negation(P_(D0, epsG))),
         ("−((εG)D_0)", body_negation(P_(epsG, D0))),
         ("(−(εG))D_0", P_(body_negation(epsG), D0)),
-        ("YD_0", P_(Y, D0)),
-    ], f"{tag}: (P2) D_0Y の鎖")
-    kD0, kY = S_(kap, D0), S_(kap, Y)
-    rep.check(P_(D0, kY) == P_(kY, D0), f"{tag}: (P2) D_0(κY) = (κY)D_0")
-    rep.check(P_(kY, kD0) == P_(kD0, kY), f"{tag}: (P2) (κY)(κD_0) = (κD_0)(κY)")
+        ("YD_0", P_(Ξ, D0)),
+    ], f"{tag}: (P2) D_0Ξ の鎖")
+    kD0, kY = S_(kap, D0), S_(kap, Ξ)
+    rep.check(P_(D0, kY) == P_(kY, D0), f"{tag}: (P2) D_0(κΞ) = (κΞ)D_0")
+    rep.check(P_(kY, kD0) == P_(kD0, kY), f"{tag}: (P2) (κΞ)(κD_0) = (κD_0)(κΞ)")
     rep.check(P_(eps, kD0) == P_(kD0, eps), f"{tag}: (P2) ε(κD_0) = (κD_0)ε")
     # (P6) の根拠: ε((iκ)H) = ((iκ)H)ε
     rep.check(P_(eps, S_(iK * kap, H1)) == P_(S_(iK * kap, H1), eps), f"{tag}: (P6) ε((iκ)H_1^{{(−)}}) = ((iκ)H_1^{{(−)}})ε")
@@ -71,7 +71,7 @@ for M in [2, 3, 4]:
               f"{tag}: Step 3 (a) κ(E(s))_ℂ = (K_1E(s))_ℂ（K_1 = 7/4）")
     # (P3) YY = I の鎖
     rep.chain([
-        ("YY", P_(Y, Y)),
+        ("YY", P_(Ξ, Ξ)),
         ("(−(εG))(−(εG))", P_(body_negation(epsG), body_negation(epsG))),
         ("−((εG)(−(εG)))", body_negation(P_(epsG, body_negation(epsG)))),
         ("−(−((εG)(εG)))", body_negation(body_negation(P_(epsG, epsG)))),
@@ -82,45 +82,45 @@ for M in [2, 3, 4]:
     pw = {0: I}
     pk = {0: I}
     for n in range(1, 11):
-        pw[n] = P_(pw[n - 1], Y)
+        pw[n] = P_(pw[n - 1], Ξ)
         pk[n] = P_(pk[n - 1], kY)
     for j in range(0, 5):
         rep.chain([
-            ("Y^{2j+1}", pw[2 * j + 1]),
-            ("Y^{2j}Y", P_(pw[2 * j], Y)),
-            ("IY", P_(I, Y)),
-            ("Y", Y),
+            ("Ξ^{2j+1}", pw[2 * j + 1]),
+            ("Ξ^{2j}Ξ", P_(pw[2 * j], Ξ)),
+            ("IY", P_(I, Ξ)),
+            ("Ξ", Ξ),
         ], f"{tag}, j={j}: (P3) 奇数の冪")
         rep.chain([
-            ("Y^{2j+2}", pw[2 * j + 2]),
-            ("Y^{2j+1}Y", P_(pw[2 * j + 1], Y)),
-            ("YY", P_(Y, Y)),
+            ("Ξ^{2j+2}", pw[2 * j + 2]),
+            ("Ξ^{2j+1}Ξ", P_(pw[2 * j + 1], Ξ)),
+            ("YY", P_(Ξ, Ξ)),
             ("I", I),
         ], f"{tag}, j={j}: (P3) 偶数の冪")
     for n in range(0, 10):
         rep.chain([
-            ("(κY)^{n+1}", pk[n + 1]),
-            ("(κY)^n(κY)", P_(pk[n], kY)),
-            ("(κ^nY^n)(κY)", P_(S_(kap**n, pw[n]), kY)),
-            ("κ^n(Y^n(κY))", S_(kap**n, P_(pw[n], kY))),
-            ("κ^n(κ(Y^nY))", S_(kap**n, S_(kap, P_(pw[n], Y)))),
-            ("(κ^nκ)(Y^nY)", S_(kap**n * kap, P_(pw[n], Y))),
-            ("κ^{n+1}Y^{n+1}", S_(kap**(n + 1), pw[n + 1])),
+            ("(κΞ)^{n+1}", pk[n + 1]),
+            ("(κΞ)^n(κΞ)", P_(pk[n], kY)),
+            ("(κ^nY^n)(κΞ)", P_(S_(kap**n, pw[n]), kY)),
+            ("κ^n(Ξ^n(κΞ))", S_(kap**n, P_(pw[n], kY))),
+            ("κ^n(κ(Ξ^nY))", S_(kap**n, S_(kap, P_(pw[n], Ξ)))),
+            ("(κ^nκ)(Ξ^nY)", S_(kap**n * kap, P_(pw[n], Ξ))),
+            ("κ^{n+1}Ξ^{n+1}", S_(kap**(n + 1), pw[n + 1])),
         ], f"{tag}, n={n}: (P4)")
-    # exponential_series_of_even_odd_power_terms の仮定（A = I、B = Y、c = 1_ℂ）と部分和の分け方
+    # exponential_series_of_even_odd_power_terms の仮定（A = I、B = Ξ、c = 1_ℂ）と部分和の分け方
     for n in range(0, 11):
         Tn = pk[n]
         if n % 2 == 0:
             rep.check(Tn == S_(kap**n, I), f"{tag}, n={n}: T_n = κ^nI")
         else:
-            rep.check(Tn == S_(Rk(1) * kap**n, Y), f"{tag}, n={n}: T_n = (1_ℂκ^n)Y")
+            rep.check(Tn == S_(Rk(1) * kap**n, Ξ), f"{tag}, n={n}: T_n = (1_ℂκ^n)Ξ")
     N = 10
     partial = body_finite_sum([S_(Rk(1 / factorial(n)), pk[n]) for n in range(N + 1)])
     even = sum(kap**n / factorial(n) for n in range(0, N + 1, 2))
     odd = sum(kap**n / factorial(n) for n in range(1, N + 1, 2))
-    rep.check(partial == A_(S_(even, I), S_(odd, Y)), f"{tag}: 部分和 Σ_{{n≤{N}}} (1/n!)T_n = (偶数次)I + (奇数次)Y")
+    rep.check(partial == A_(S_(even, I), S_(odd, Ξ)), f"{tag}: 部分和 Σ_{{n≤{N}}} (1/n!)T_n = (偶数次)I + (奇数次)Ξ")
     # 否定コントロール
-    rep.negative(pk[1] != S_(kap, epsG), f"{tag}: κY と κ(εG) は違う")
+    rep.negative(pk[1] != S_(kap, epsG), f"{tag}: κΞ と κ(εG) は違う")
     rep.negative(S_(iK * kap, H1) != A_(kD0, S_(kap, epsG)), f"{tag}: (iκ)H_1^{{(−)}} は (+) の側の κD_0 + κ(εG) と違う")
 
 # (2) ボールによる主張の独立の確かめ
@@ -157,11 +157,11 @@ for M in [2, 3]:
         T = Setting(M, p, q)
         K1 = 2 * RB(p).log()
         for name, S, exact in [("V_1^{(−)} = exp(K_1(iH_1))", T.iH1, T.V1), ("B = exp((K_1/2)(iH_1))", T.iH1, T.B),
-                               ("exp(κD_0)", T.D0, T.expD0), ("exp(κY)", T.Y, T.expY)]:
+                               ("exp(κD_0)", T.D0, T.expD0), ("exp(κΞ)", T.Ξ, T.expY)]:
             c = K1 / 2 if name.startswith("B") else K1
             ball = (S.change_ring(CB) * CB(c)).exp()
             rep.check(balls_overlap(ball, exact.change_ring(CB)), f"M={M}, p={p}: スペクトル射影の {name} と行列の exp のボールが重なる")
         rep.negative(balls_disjoint_somewhere((T.epsG.change_ring(CB) * CB(K1)).exp(), T.expY.change_ring(CB)),
-                     f"M={M}, p={p}: exp(κ(εG)) のボールと exp(κY) は離れる")
+                     f"M={M}, p={p}: exp(κ(εG)) のボールと exp(κΞ) は離れる")
 
 rep.finish()

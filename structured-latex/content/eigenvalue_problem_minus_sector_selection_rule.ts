@@ -542,11 +542,9 @@ c+c
         " である。",
       ]),
       paragraph([
-        "**この計算には ",
-        math(String.raw`\check{Z},\check{Y},\check\psi`),
-        " も ",
-        math(String.raw`\tilde\theta_\mu`),
-        " も現れない。** 転送行列を配置の基底（",
+        "**この計算には、",
+        math(String.raw`Y_m, Z_m`),
+        " の Fourier 変換も波数も現れない。** 転送行列を配置の基底（",
         ref("def_config_basis_iso"),
         "）で見て、1 次元開鎖のスピン和（",
         ref("open_chain_partition_sum"),
@@ -576,7 +574,7 @@ c+c
         " の ",
         math(String.raw`G`),
         " を用いる。",
-        math(String.raw`Y := -(\varepsilon G) \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        math(String.raw`\Xi := -(\varepsilon G) \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
         "（",
         ref("def_matrix_negation"),
         "）とおく。",
@@ -626,9 +624,9 @@ c+c
 &= \kappa D_0 + \bigl(-\bigl(\kappa(\varepsilon G)\bigr)\bigr)
 &&(\because \blkref{matrix_difference_is_sum_with_negation}) \\
 &= \kappa D_0 + \kappa\bigl(-(\varepsilon G)\bigr)
-&&(\because \blkref{scalar_multiple_of_negated_matrix}\ \text{を}\ a = \kappa,\ A = \varepsilon G \text{ に}) \\
-&= \kappa D_0 + \kappa Y
-&&(\because \text{準備の}\ Y \text{ の定義})
+&&(\because \blkref{scalar_multiple_of_negated_matrix}\ \text{を}\ a = \kappa,\ A = \varepsilon G \text{ に右辺から左辺へ}) \\
+&= \kappa D_0 + \kappa \Xi
+&&(\because \text{準備の}\ \Xi \text{ の定義})
 \end{aligned}`,
       ),
       paragraph(["(P2) 二つの可換性。"]),
@@ -645,9 +643,9 @@ D_0(\varepsilon G)
 &&(\because \blkref{epsilon_D0_G_pairwise_commute}\ \text{の}\ D_0G = GD_0) \\
 &= (\varepsilon G)D_0
 &&(\because \blkref{mat_mult_associative}) \\[4pt]
-D_0Y
+D_0\Xi
 &= D_0\bigl(-(\varepsilon G)\bigr)
-&&(\because \text{準備の}\ Y \text{ の定義}) \\
+&&(\because \text{準備の}\ \Xi \text{ の定義}) \\
 &= -\bigl(D_0(\varepsilon G)\bigr)
 &&(\because \blkref{negation_factors_out_of_right_factor}) \\
 &= -\bigl((\varepsilon G)D_0\bigr)
@@ -655,20 +653,20 @@ D_0Y
 &= \bigl(-(\varepsilon G)\bigr)D_0
 &&(\because \blkref{negation_factors_out_of_left_factor}) \\
 &= YD_0
-&&(\because \text{準備の}\ Y \text{ の定義})
+&&(\because \text{準備の}\ \Xi \text{ の定義})
 \end{aligned}`,
       ),
       paragraph([
         "これに ",
         ref("commuting_with_scalar_multiple"),
         " を ",
-        math(String.raw`(G, X, c) = (D_0, Y, \kappa)`),
+        math(String.raw`(G, X, c) = (D_0, \Xi, \kappa)`),
         " で当てて ",
-        math(String.raw`D_0(\kappa Y) = (\kappa Y)D_0`),
+        math(String.raw`D_0(\kappa \Xi) = (\kappa \Xi)D_0`),
         "、さらに ",
-        math(String.raw`(G, X, c) = (\kappa Y, D_0, \kappa)`),
+        math(String.raw`(G, X, c) = (\kappa \Xi, D_0, \kappa)`),
         " で当てて ",
-        math(String.raw`(\kappa Y)(\kappa D_0) = (\kappa D_0)(\kappa Y)`),
+        math(String.raw`(\kappa \Xi)(\kappa D_0) = (\kappa D_0)(\kappa \Xi)`),
         " を得る。また ",
         ref("epsilon_D0_G_pairwise_commute"),
         " の ",
@@ -683,7 +681,7 @@ D_0Y
       ]),
       paragraph([
         "(P3) ",
-        math(String.raw`Y`),
+        math(String.raw`\Xi`),
         " の冪。まず ",
         math(String.raw`YY = I`),
         " である。",
@@ -692,7 +690,7 @@ D_0Y
         String.raw`\begin{aligned}
 YY
 &= \bigl(-(\varepsilon G)\bigr)\bigl(-(\varepsilon G)\bigr)
-&&(\because \text{準備の}\ Y \text{ の定義}) \\
+&&(\because \text{準備の}\ \Xi \text{ の定義}) \\
 &= -\Bigl((\varepsilon G)\bigl(-(\varepsilon G)\bigr)\Bigr)
 &&(\because \blkref{negation_factors_out_of_left_factor}) \\
 &= -\Bigl(-\bigl((\varepsilon G)(\varepsilon G)\bigr)\Bigr)
@@ -714,29 +712,29 @@ YY
         " について、",
         math(String.raw`j \in \mathbb{Z}_{\geq 0}`),
         " に関する帰納法で ",
-        math(String.raw`Y^{2j} = I`),
+        math(String.raw`\Xi^{2j} = I`),
         " かつ ",
-        math(String.raw`Y^{2j+1} = Y`),
+        math(String.raw`\Xi^{2j+1} = \Xi`),
         " を示す。",
         math(String.raw`j = 0`),
         " では ",
-        math(String.raw`Y^{0} = I`),
+        math(String.raw`\Xi^{0} = I`),
         "（冪の定義）であり、",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-Y^{2j+1}
-&= Y^{2j}Y
+\Xi^{2j+1}
+&= \Xi^{2j}\Xi
 &&(\because \text{冪の定義}) \\
 &= IY
-&&(\because \text{帰納法の仮定}\ Y^{2j} = I) \\
-&= Y
+&&(\because \text{帰納法の仮定}\ \Xi^{2j} = I) \\
+&= \Xi
 &&(\because \blkref{identity_matrix_is_left_unit_of_mat_mult}) \\[4pt]
-Y^{2j+2}
-&= Y^{2j+1}Y
+\Xi^{2j+2}
+&= \Xi^{2j+1}\Xi
 &&(\because \text{冪の定義}) \\
 &= YY
-&&(\because \text{直前の}\ Y^{2j+1} = Y) \\
+&&(\because \text{直前の}\ \Xi^{2j+1} = \Xi) \\
 &= I
 &&(\because \text{上の}\ YY = I \text{ の鎖})
 \end{aligned}`,
@@ -745,7 +743,7 @@ Y^{2j+2}
         "(P4) スカラー倍の冪。",
         math(String.raw`n \in \mathbb{Z}_{\geq 0}`),
         " に関する帰納法で ",
-        math(String.raw`(\kappa Y)^{n} = \kappa^{n}Y^{n}`),
+        math(String.raw`(\kappa \Xi)^{n} = \kappa^{n}\Xi^{n}`),
         "（",
         math(String.raw`\kappa^n`),
         " は ",
@@ -762,18 +760,18 @@ Y^{2j+2}
       ]),
       displayMath(
         String.raw`\begin{aligned}
-(\kappa Y)^{n+1}
-&= (\kappa Y)^{n}(\kappa Y)
+(\kappa \Xi)^{n+1}
+&= (\kappa \Xi)^{n}(\kappa \Xi)
 &&(\because \text{冪の定義}) \\
-&= \bigl(\kappa^{n}Y^{n}\bigr)(\kappa Y)
+&= \bigl(\kappa^{n}\Xi^{n}\bigr)(\kappa \Xi)
 &&(\because \text{帰納法の仮定}) \\
-&= \kappa^{n}\bigl(Y^{n}(\kappa Y)\bigr)
+&= \kappa^{n}\bigl(\Xi^{n}(\kappa \Xi)\bigr)
 &&(\because \blkref{scalar_multiple_factors_out_of_left_factor}) \\
-&= \kappa^{n}\bigl(\kappa(Y^{n}Y)\bigr)
+&= \kappa^{n}\bigl(\kappa(\Xi^{n}\Xi)\bigr)
 &&(\because \blkref{scalar_multiple_factors_out_of_right_factor}) \\
-&= (\kappa^{n}\kappa)(Y^{n}Y)
+&= (\kappa^{n}\kappa)(\Xi^{n}\Xi)
 &&(\because \blkref{scalar_multiple_is_associative}) \\
-&= \kappa^{n+1}Y^{n+1}
+&= \kappa^{n+1}\Xi^{n+1}
 &&(\because \blkref{def_power_of_complex_number}\ \text{と冪の定義})
 \end{aligned}`,
       ),
@@ -937,14 +935,14 @@ Y^{2j+2}
 V_1^{(-)}
 &= \exp\!\left((i\kappa)H_1^{(-)}\right)
 &&(\because \blkref{def_V1_minus}) \\
-&= \exp\!\left(\kappa D_0 + \kappa Y\right)
+&= \exp\!\left(\kappa D_0 + \kappa \Xi\right)
 &&(\because \text{(P1)}) \\
-&= \exp\!\left(\kappa D_0\right)\exp\!\left(\kappa Y\right)
-&&(\because \blkref{theorem_exp_product}\ \text{を}\ A = \kappa D_0,\ B = \kappa Y \text{ に。可換性は (P2)})
+&= \exp\!\left(\kappa D_0\right)\exp\!\left(\kappa \Xi\right)
+&&(\because \blkref{theorem_exp_product}\ \text{を}\ A = \kappa D_0,\ B = \kappa \Xi \text{ に。可換性は (P2)})
 \end{aligned}`,
       ),
       paragraph([
-        math(String.raw`T_n := (\kappa Y)^{n}`),
+        math(String.raw`T_n := (\kappa \Xi)^{n}`),
         "（",
         math(String.raw`n \in \mathbb{Z}_{\geq 0}`),
         "）は、(P4)・(P3) より ",
@@ -952,7 +950,7 @@ V_1^{(-)}
         " が偶数のとき ",
         math(String.raw`\kappa^{n}I`),
         "、奇数のとき ",
-        math(String.raw`\kappa^{n}Y = (1_{\mathbb{C}}\kappa^{n})Y`),
+        math(String.raw`\kappa^{n}\Xi = (1_{\mathbb{C}}\kappa^{n})\Xi`),
         "（",
         ref("complex_numbers_form_a_field"),
         " の積の単位元）である。ゆえに ",
@@ -964,32 +962,32 @@ V_1^{(-)}
         "、",
         math(String.raw`A = I`),
         "、",
-        math(String.raw`B = Y`),
+        math(String.raw`B = \Xi`),
         "、",
         math(String.raw`c = 1_{\mathbb{C}}`),
         " で満たし、",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-\exp\!\left(\kappa Y\right)
-&= \sum_{n=0}^{\infty}\Bigl(\frac{1}{n!}\Bigr)_{\mathbb{C}}(\kappa Y)^{n}
+\exp\!\left(\kappa \Xi\right)
+&= \sum_{n=0}^{\infty}\Bigl(\frac{1}{n!}\Bigr)_{\mathbb{C}}(\kappa \Xi)^{n}
 &&(\because \blkref{def_exp}\ \text{(1)}) \\
-&= (\cosh K_1)_{\mathbb{C}}\,I + \bigl(1_{\mathbb{C}}(\sinh K_1)_{\mathbb{C}}\bigr)Y
+&= (\cosh K_1)_{\mathbb{C}}\,I + \bigl(1_{\mathbb{C}}(\sinh K_1)_{\mathbb{C}}\bigr)\Xi
 &&(\because \blkref{exponential_series_of_even_odd_power_terms}) \\
-&= (\cosh K_1)_{\mathbb{C}}\,I + (\sinh K_1)_{\mathbb{C}}\,Y
+&= (\cosh K_1)_{\mathbb{C}}\,I + (\sinh K_1)_{\mathbb{C}}\,\Xi
 &&(\because \blkref{complex_numbers_form_a_field}\ \text{の積の単位元})
 \end{aligned}`,
       ),
       paragraph([
         "である。また ",
-        math(String.raw`\varepsilon Y = -G`),
+        math(String.raw`\varepsilon \Xi = -G`),
         " である。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-\varepsilon Y
+\varepsilon \Xi
 &= \varepsilon\bigl(-(\varepsilon G)\bigr)
-&&(\because \text{準備の}\ Y \text{ の定義}) \\
+&&(\because \text{準備の}\ \Xi \text{ の定義}) \\
 &= -\bigl(\varepsilon(\varepsilon G)\bigr)
 &&(\because \blkref{negation_factors_out_of_right_factor}) \\
 &= -\bigl((\varepsilon\varepsilon)G\bigr)
@@ -1004,24 +1002,24 @@ V_1^{(-)}
       displayMath(
         String.raw`\begin{aligned}
 \varepsilon V_1^{(-)}
-&= \varepsilon\Bigl(\exp(\kappa D_0)\exp(\kappa Y)\Bigr)
+&= \varepsilon\Bigl(\exp(\kappa D_0)\exp(\kappa \Xi)\Bigr)
 &&(\because \text{この Step の最初の鎖}) \\
-&= \bigl(\varepsilon\exp(\kappa D_0)\bigr)\exp(\kappa Y)
+&= \bigl(\varepsilon\exp(\kappa D_0)\bigr)\exp(\kappa \Xi)
 &&(\because \blkref{mat_mult_associative}) \\
-&= \bigl(\exp(\kappa D_0)\varepsilon\bigr)\exp(\kappa Y)
+&= \bigl(\exp(\kappa D_0)\varepsilon\bigr)\exp(\kappa \Xi)
 &&(\because \blkref{commuting_matrix_commutes_with_exp}\ \text{を}\ A = \varepsilon,\ B = \kappa D_0 \text{ に。可換性は (P2)}) \\
-&= \exp(\kappa D_0)\bigl(\varepsilon\exp(\kappa Y)\bigr)
+&= \exp(\kappa D_0)\bigl(\varepsilon\exp(\kappa \Xi)\bigr)
 &&(\because \blkref{mat_mult_associative}) \\
-&= \exp(\kappa D_0)\Bigl(\varepsilon\bigl((\cosh K_1)_{\mathbb{C}}I + (\sinh K_1)_{\mathbb{C}}\,Y\bigr)\Bigr)
-&&(\because \text{直前の}\ \exp(\kappa Y) \text{ の鎖}) \\
-&= \exp(\kappa D_0)\Bigl(\varepsilon\bigl((\cosh K_1)_{\mathbb{C}}I\bigr) + \varepsilon\bigl((\sinh K_1)_{\mathbb{C}}\,Y\bigr)\Bigr)
+&= \exp(\kappa D_0)\Bigl(\varepsilon\bigl((\cosh K_1)_{\mathbb{C}}I + (\sinh K_1)_{\mathbb{C}}\,\Xi\bigr)\Bigr)
+&&(\because \text{直前の}\ \exp(\kappa \Xi) \text{ の鎖}) \\
+&= \exp(\kappa D_0)\Bigl(\varepsilon\bigl((\cosh K_1)_{\mathbb{C}}I\bigr) + \varepsilon\bigl((\sinh K_1)_{\mathbb{C}}\,\Xi\bigr)\Bigr)
 &&(\because \blkref{mat_mult_distributes_over_sum_in_right_factor}) \\
-&= \exp(\kappa D_0)\Bigl((\cosh K_1)_{\mathbb{C}}(\varepsilon I) + (\sinh K_1)_{\mathbb{C}}(\varepsilon Y)\Bigr)
+&= \exp(\kappa D_0)\Bigl((\cosh K_1)_{\mathbb{C}}(\varepsilon I) + (\sinh K_1)_{\mathbb{C}}(\varepsilon \Xi)\Bigr)
 &&(\because \blkref{scalar_multiple_factors_out_of_right_factor}) \\
-&= \exp(\kappa D_0)\Bigl((\cosh K_1)_{\mathbb{C}}\,\varepsilon + (\sinh K_1)_{\mathbb{C}}(\varepsilon Y)\Bigr)
+&= \exp(\kappa D_0)\Bigl((\cosh K_1)_{\mathbb{C}}\,\varepsilon + (\sinh K_1)_{\mathbb{C}}(\varepsilon \Xi)\Bigr)
 &&(\because \blkref{identity_matrix_is_right_unit_of_mat_mult}) \\
 &= \exp(\kappa D_0)\Bigl((\cosh K_1)_{\mathbb{C}}\,\varepsilon + (\sinh K_1)_{\mathbb{C}}(-G)\Bigr)
-&&(\because \text{上の}\ \varepsilon Y = -G \text{ の鎖}) \\
+&&(\because \text{上の}\ \varepsilon \Xi = -G \text{ の鎖}) \\
 &= \exp(\kappa D_0)\Bigl((\cosh K_1)_{\mathbb{C}}\,\varepsilon + \bigl(-\bigl((\sinh K_1)_{\mathbb{C}}\,G\bigr)\bigr)\Bigr)
 &&(\because \blkref{scalar_multiple_of_negated_matrix}) \\
 &= \exp(\kappa D_0)\Bigl((\cosh K_1)_{\mathbb{C}}\,\varepsilon + (-1_{\mathbb{C}})\bigl((\sinh K_1)_{\mathbb{C}}\,G\bigr)\Bigr)
@@ -1029,7 +1027,7 @@ V_1^{(-)}
 &= \exp(\kappa D_0)\Bigl((\cosh K_1)_{\mathbb{C}}\,\varepsilon + \bigl((-1_{\mathbb{C}})(\sinh K_1)_{\mathbb{C}}\bigr)G\Bigr)
 &&(\because \blkref{scalar_multiple_is_associative}) \\
 &= \exp(\kappa D_0)\Bigl((\cosh K_1)_{\mathbb{C}}\,\varepsilon + \bigl(-(\sinh K_1)_{\mathbb{C}}\bigr)G\Bigr)
-&&(\because \blkref{multiply_by_minus_one})
+&&(\because \blkref{multiply_by_minus_one}\ \text{を右辺から左辺へ})
 \end{aligned}`,
       ),
       paragraph([
@@ -1297,7 +1295,7 @@ V_1^{(-)}
 &= \bigl(\cosh K_1\,(\exp(-K_2M_{\mathrm{col}})\,S_{\cosh})\bigr)_{\mathbb{C}} + \Bigl(-\bigl(\sinh K_1\,(\exp(K_2M_{\mathrm{col}})\,S_{\sinh})\bigr)_{\mathbb{C}}\Bigr)
 &&(\because \blkref{real_inclusion_preserves_product}) \\
 &= \bigl(\cosh K_1\,(\exp(-K_2M_{\mathrm{col}})\,S_{\cosh})\bigr)_{\mathbb{C}} - \bigl(\sinh K_1\,(\exp(K_2M_{\mathrm{col}})\,S_{\sinh})\bigr)_{\mathbb{C}}
-&&(\because \blkref{def_complex_difference}) \\
+&&(\because \blkref{def_complex_difference}\ \text{を右辺から左辺へ}) \\
 &= \bigl(\cosh K_1\,(\exp(-K_2M_{\mathrm{col}})\,S_{\cosh}) - \sinh K_1\,(\exp(K_2M_{\mathrm{col}})\,S_{\sinh})\bigr)_{\mathbb{C}}
 &&(\because \blkref{real_inclusion_preserves_difference})
 \end{aligned}`,
@@ -1348,7 +1346,7 @@ V_1^{(-)}
     conversion: {
       status: "added",
       notes: [
-        "2026-12-08: (+) の側の trace_of_epsilon_V_plus と同じ 1 次元開鎖のスピン和で、(−) の側の tr(εV^{(−)}) を足した。違う段は、iH_1^{(−)} = D_0 − εG（H1_minus_in_sigma_z_form）から exp の中身を κD_0 + κY（Y := −(εG)、Y^2 = I）に分けたことと、εY = −G から sinh の項の符号が反転して右辺が差になることだけである。ε と V_1^{(−)} の可換性は証明の準備 (P6) で epsilon_commutes_with_H1_minus から導いた。(+) の側の正値の段（Step 6）は、右辺が差なので落とした（正値は主張しない）。",
+        "2026-12-08: (+) の側の trace_of_epsilon_V_plus と同じ 1 次元開鎖のスピン和で、(−) の側の tr(εV^{(−)}) を足した。違う段は、iH_1^{(−)} = D_0 − εG（H1_minus_in_sigma_z_form）から exp の中身を κD_0 + κΞ（Ξ := −(εG)、Ξ^2 = I）に分けたことと、εΞ = −G から sinh の項の符号が反転して右辺が差になることだけである。ε と V_1^{(−)} の可換性は証明の準備 (P6) で epsilon_commutes_with_H1_minus から導いた。(+) の側の正値の段（Step 6）は、右辺が差なので落とした（正値は主張しない）。",
         "数値検証: sagemath/check/trace_of_epsilon_V_minus/。",
       ],
     },

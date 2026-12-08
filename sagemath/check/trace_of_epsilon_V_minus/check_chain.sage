@@ -8,7 +8,7 @@ rep = Report("trace_of_epsilon_V_minus: 準備と Step 1〜5 の鎖（厳密）"
 for M in M_RANGE:
     for (p, q) in COUPLINGS:
         T = Setting(M, p, q)
-        eps, B, V1, V2, D0, G, I, epsG, Y = T.eps, T.B, T.V1, T.V2, T.D0, T.G, T.I, T.epsG, T.Y
+        eps, B, V1, V2, D0, G, I, epsG, Ξ = T.eps, T.B, T.V1, T.V2, T.D0, T.G, T.I, T.epsG, T.Ξ
         tag = f"M={M}, p={p}, q={q}"
         # κ は実数 K_1 の像。行列 κX は exp の中身として現れるだけなので、exp(κX) はスペクトル射影で組む（T.expD0 など）。
         # 行列の等号のうち κ を不定元にしてよいものは check_symbolic_and_balls.sage で見る。
@@ -46,40 +46,40 @@ for M in M_RANGE:
         X = P_(eps, V2)
         rep.check(tr(P_(X, V1)) == tr(P_(V1, X)), f"{tag}: trace_basic_properties (2) を A = εV_2, B' = V_1 に")
 
-        # ---- Step 2: V_1^{(−)} = exp(κD_0 + κY) = exp(κD_0)exp(κY) ----
-        expSum = spectral_exp(A_(D0, Y), lambda lam: p**(2 * lam))   # exp(κD_0 + κY) = exp(K_1(D_0 + Y))
+        # ---- Step 2: V_1^{(−)} = exp(κD_0 + κΞ) = exp(κD_0)exp(κΞ) ----
+        expSum = spectral_exp(A_(D0, Ξ), lambda lam: p**(2 * lam))   # exp(κD_0 + κΞ) = exp(K_1(D_0 + Ξ))
         rep.chain([
             ("V_1^{(−)}", V1),
-            ("exp(κD_0 + κY)", expSum),
-            ("exp(κD_0)exp(κY)", P_(T.expD0, T.expY)),
+            ("exp(κD_0 + κΞ)", expSum),
+            ("exp(κD_0)exp(κΞ)", P_(T.expD0, T.expY)),
         ], f"{tag}: Step 2 の V_1^{{(−)}} の鎖")
         ch, sh = incl(T.ch), incl(T.sh)
         rep.chain([
-            ("exp(κY)", T.expY),
-            ("(cosh K_1)_ℂI + (1_ℂ(sinh K_1)_ℂ)Y", A_(S_(ch, I), S_(KG(1) * sh, Y))),
-            ("(cosh K_1)_ℂI + (sinh K_1)_ℂY", A_(S_(ch, I), S_(sh, Y))),
-        ], f"{tag}: Step 2 の exp(κY) の鎖")
+            ("exp(κΞ)", T.expY),
+            ("(cosh K_1)_ℂI + (1_ℂ(sinh K_1)_ℂ)Ξ", A_(S_(ch, I), S_(KG(1) * sh, Ξ))),
+            ("(cosh K_1)_ℂI + (sinh K_1)_ℂΞ", A_(S_(ch, I), S_(sh, Ξ))),
+        ], f"{tag}: Step 2 の exp(κΞ) の鎖")
         rep.chain([
-            ("εY", P_(eps, Y)),
+            ("εΞ", P_(eps, Ξ)),
             ("ε(−(εG))", P_(eps, body_negation(epsG))),
             ("−(ε(εG))", body_negation(P_(eps, epsG))),
             ("−((εε)G)", body_negation(P_(P_(eps, eps), G))),
             ("−(IG)", body_negation(P_(I, G))),
             ("−G", body_negation(G)),
-        ], f"{tag}: Step 2 の εY = −G の鎖")
+        ], f"{tag}: Step 2 の εΞ = −G の鎖")
         E2 = T.expY
         msh = body_neg_scalar(sh)                                # −(sinh K_1)_ℂ
         rep.check(msh == KG(-1) * sh, f"{tag}: multiply_by_minus_one の −z = (−1_ℂ)z（z = (sinh K_1)_ℂ）")
         lines = [
             ("εV_1^{(−)}", P_(eps, V1)),
-            ("ε(exp(κD_0)exp(κY))", P_(eps, P_(T.expD0, E2))),
-            ("(ε exp(κD_0))exp(κY)", P_(P_(eps, T.expD0), E2)),
-            ("(exp(κD_0)ε)exp(κY)", P_(P_(T.expD0, eps), E2)),
-            ("exp(κD_0)(ε exp(κY))", P_(T.expD0, P_(eps, E2))),
-            ("exp(κD_0)(ε(chI + shY))", P_(T.expD0, P_(eps, A_(S_(ch, I), S_(sh, Y))))),
-            ("exp(κD_0)(ε(chI) + ε(shY))", P_(T.expD0, A_(P_(eps, S_(ch, I)), P_(eps, S_(sh, Y))))),
-            ("exp(κD_0)(ch(εI) + sh(εY))", P_(T.expD0, A_(S_(ch, P_(eps, I)), S_(sh, P_(eps, Y))))),
-            ("exp(κD_0)(chε + sh(εY))", P_(T.expD0, A_(S_(ch, eps), S_(sh, P_(eps, Y))))),
+            ("ε(exp(κD_0)exp(κΞ))", P_(eps, P_(T.expD0, E2))),
+            ("(ε exp(κD_0))exp(κΞ)", P_(P_(eps, T.expD0), E2)),
+            ("(exp(κD_0)ε)exp(κΞ)", P_(P_(T.expD0, eps), E2)),
+            ("exp(κD_0)(ε exp(κΞ))", P_(T.expD0, P_(eps, E2))),
+            ("exp(κD_0)(ε(chI + shY))", P_(T.expD0, P_(eps, A_(S_(ch, I), S_(sh, Ξ))))),
+            ("exp(κD_0)(ε(chI) + ε(shY))", P_(T.expD0, A_(P_(eps, S_(ch, I)), P_(eps, S_(sh, Ξ))))),
+            ("exp(κD_0)(ch(εI) + sh(εΞ))", P_(T.expD0, A_(S_(ch, P_(eps, I)), S_(sh, P_(eps, Ξ))))),
+            ("exp(κD_0)(chε + sh(εΞ))", P_(T.expD0, A_(S_(ch, eps), S_(sh, P_(eps, Ξ))))),
             ("exp(κD_0)(chε + sh(−G))", P_(T.expD0, A_(S_(ch, eps), S_(sh, body_negation(G))))),
             ("exp(κD_0)(chε + (−(shG)))", P_(T.expD0, A_(S_(ch, eps), body_negation(S_(sh, G))))),
             ("exp(κD_0)(chε + (−1_ℂ)(shG))", P_(T.expD0, A_(S_(ch, eps), S_(KG(-1), S_(sh, G))))),
@@ -240,10 +240,10 @@ for M in M_RANGE:
         # ---- 否定コントロール ----
         rep.negative(tr(P_(eps, T.V)) != incl(T.closed_form_plus()), f"{tag}: (+) の側の和の形とは一致しない")
         rep.negative(tr(T.V) != tr(P_(eps, T.V)), f"{tag}: ε を除いた tr(V^{{(−)}}) は値が違う")
-        rep.negative(T.expY != A_(S_(sh, I), S_(ch, Y)), f"{tag}: exp(κY) で cosh と sinh を入れ替えると違う")
+        rep.negative(T.expY != A_(S_(sh, I), S_(ch, Ξ)), f"{tag}: exp(κΞ) で cosh と sinh を入れ替えると違う")
         rep.negative(T.expY != spectral_exp(epsG, lambda lam: p**(2 * lam)),
-                     f"{tag}: exp(κY) は (+) の側の exp(κ(εG)) と違う")
-        rep.negative(P_(eps, Y) != G, f"{tag}: εY は G ではない（符号が反転する）")
+                     f"{tag}: exp(κΞ) は (+) の側の exp(κ(εG)) と違う")
+        rep.negative(P_(eps, Ξ) != G, f"{tag}: εΞ は G ではない（符号が反転する）")
         rep.negative(all(V2[ord_(s) - 1, ord_(s) - 1] != V2[ord_(neg(s)) - 1, ord_(s) - 1] for s in configs(M)),
                      f"{tag}: Step 4 で (V_2)_{{−s,s}} を (V_2)_{{s,s}} に替えると違う")
         rep.negative(T.closed_form() != rpow(2 * q * T.ch, M) - rpow(2 * q**-1 * T.sh, M), f"{tag}: K_2 の符号を入れ替えた式とは違う")

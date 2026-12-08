@@ -149,10 +149,10 @@ class Setting:
                 self.V2[ord_(s) - 1, ord_(sp) - 1] = incl(q**sum(s[m] * sp[m] for m in range(M)))
         self.V = P_(P_(self.B, self.V2), self.B)              # def_V_minus
         self.epsG = P_(self.eps, self.G)
-        self.Y = body_negation(self.epsG)                      # 準備の Y := −(εG)（def_matrix_negation）
-        # exp(κD_0)・exp(κY) はそれぞれ D_0・Y のスペクトル射影で（exp(K_1λ) = p^{2λ}）
+        self.Ξ = body_negation(self.epsG)                      # 準備の Ξ := −(εG)（def_matrix_negation）
+        # exp(κD_0)・exp(κΞ) はそれぞれ D_0・Ξ のスペクトル射影で（exp(K_1λ) = p^{2λ}）
         self.expD0 = spectral_exp(self.D0, lambda lam: p**(2 * lam))
-        self.expY = spectral_exp(self.Y, lambda lam: p**(2 * lam))
+        self.expY = spectral_exp(self.Ξ, lambda lam: p**(2 * lam))
 
     def closed_form(self):
         """主張の右辺 (2exp(−K_2)cosh K_1)^M − (2exp(K_2)sinh K_1)^M ∈ QQ。"""
