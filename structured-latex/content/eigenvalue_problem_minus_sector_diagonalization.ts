@@ -1738,6 +1738,7 @@ X^{k+1}P
     kind: "definition",
     title: { tex: String.raw`\text{整数運動量 }\theta_\mu\ (\mu\in\mathbb{Z})\ \text{の定義}` },
     labels: ["def_theta_integer_momentum"],
+    lean: ["Ising2D.thetaInteger"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -1799,6 +1800,7 @@ X^{k+1}P
     kind: "definition",
     title: { tex: String.raw`\hat{Z}_\mu \text{（整数運動量 }\theta_\mu\text{ による }Z_j\text{ の離散 Fourier 変換）}` },
     labels: ["def_integer_momentum_hatZ"],
+    lean: ["Ising2D.integerHatZ"],
     statement: [
       paragraph([
         ref("set_and_algebra_notation"),
@@ -1863,6 +1865,7 @@ X^{k+1}P
     kind: "definition",
     title: { tex: String.raw`\hat{Y}_\mu \text{（整数運動量 }\theta_\mu\text{ による }Y_j\text{ の離散 Fourier 変換）}` },
     labels: ["def_integer_momentum_hatY"],
+    lean: ["Ising2D.integerHatY"],
     statement: [
       paragraph([
         ref("set_and_algebra_notation"),
@@ -1921,6 +1924,7 @@ X^{k+1}P
     kind: "claim",
     title: { tex: String.raw`n\in\mathbb Z\text{ について }\exp(-i(2\pi n_{\mathbb R})_{\mathbb C}) = 1_{\mathbb C}` },
     labels: ["exp_of_negative_i_two_pi_integer_is_one"],
+    lean: ["Ising2D.exp_neg_I_two_pi_integer_eq_one"],
     statement: [
       paragraph([
         math(String.raw`n\in\mathbb Z`),
@@ -1995,6 +1999,7 @@ X^{k+1}P
     kind: "claim",
     title: { tex: String.raw`\theta_\mu \text{ の周期性 } \exp(-i((M_{\mathrm{col}})_{\mathbb R}\theta_\mu)_{\mathbb C}) = 1_{\mathbb C}` },
     labels: ["integer_momentum_phase_periodicity"],
+    lean: ["Ising2D.integerMomentum_phase_periodicity"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
@@ -2024,13 +2029,7 @@ X^{k+1}P
       ]),
       displayMath(String.raw`\exp(-i((M_{\mathrm{col}})_{\mathbb R}\theta_\mu)_{\mathbb C}) = 1_{\mathbb C}`),
       paragraph([
-        "が成り立つ。(+) の側の ",
-        ref("half_integer_phase_antiperiodicity"),
-        " の右辺が ",
-        math(String.raw`-1_{\mathbb C}`),
-        " であるのに対し、整数運動量では ",
-        math(String.raw`1_{\mathbb C}`),
-        " になる。",
+        "が成り立つ。",
       ]),
     ],
     proof: [
@@ -2237,6 +2236,7 @@ X^{k+1}P
     kind: "definition",
     title: { tex: String.raw`\text{整数運動量の添字集合 } \hat{\mathcal{M}} := \{1, \dots, M_{\mathrm{col}}\} \text{ と共役添字 } \bar\mu` },
     labels: ["def_hat_index_set"],
+    lean: ["Ising2D.IntegerMomentumIndex", "Ising2D.IntegerMomentumNonzeroIndex", "Ising2D.integerMomentumConjugateIndex", "Ising2D.integerMomentumNonzeroIndex_subset", "Ising2D.integerMomentumConjugateIndex_zero", "Ising2D.integerMomentumConjugateIndex_nonzero", "Ising2D.integerMomentumConjugateIndex_closed", "Ising2D.integerMomentum_pair_iff", "Ising2D.integerMomentum_delta_pair", "Ising2D.integerMomentum_self_conjugate_iff"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -5480,6 +5480,7 @@ T_{(V^{(-)})}(\hat{Y}_\mu)
       tex: String.raw`\gamma_2(-\theta) = -\overline{\gamma_2(\theta)} \text{ と } \gamma_2(\theta)\gamma_2(-\theta) = (-|\gamma_2(\theta)|^2)_{\mathbb{C}}\ (\theta \in \mathbb{R})`,
     },
     labels: ["relation_of_gamma_2_general_theta"],
+    lean: ["Ising2D.relation_of_gamma_2_general_theta"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -5516,13 +5517,7 @@ T_{(V^{(-)})}(\hat{Y}_\mu)
         ref("inclusion_rr_to_cc"),
         " の像である）。この主張は ",
         math(String.raw`\gamma_2(\theta) = 0_{\mathbb{C}}`),
-        " の場合も含む。(+) の側の ",
-        ref("relation_of_gamma_2_theta_tilde"),
-        " の (1)・(2) の等式を、",
-        math(String.raw`\tilde\theta_\mu`),
-        " に限らない一般の実数 ",
-        math(String.raw`\theta`),
-        " について述べたものである。",
+        " の場合も含む。",
       ]),
     ],
     proof: [
@@ -5830,6 +5825,7 @@ T_{(V^{(-)})}(\hat{Y}_\mu)
       tex: String.raw`\gamma_2(\theta) \neq 0 \text{ のときの } \gamma_2(\theta)\gamma_2(-\theta) \text{ の偏角と平方根}`,
     },
     labels: ["relation_of_gamma_2_nonzero_general_theta"],
+    lean: ["Ising2D.relation_of_gamma_2_nonzero_general_theta"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -5870,9 +5866,7 @@ T_{(V^{(-)})}(\hat{Y}_\mu)
         math(String.raw`[0,2\pi)`),
         " で取る一価の写像）。また ",
         math(String.raw`\gamma_2(-\theta) \neq 0_{\mathbb{C}}`),
-        "。(3)〜(5) の番号は ",
-        ref("relation_of_gamma_2_theta_tilde"),
-        " の番号に合わせた。",
+        "。",
       ]),
     ],
     proof: [
@@ -8540,6 +8534,7 @@ s_1c_2
     kind: "definition",
     title: { tex: String.raw`\text{零モードの符号つきエネルギー } e(0) := 2(K_2^* - K_1)` },
     labels: ["def_zero_mode_energy"],
+    lean: ["Ising2D.zeroModeEnergy"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -8577,6 +8572,7 @@ s_1c_2
     kind: "claim",
     title: { tex: String.raw`\gamma_1(0) = \cosh e(0) \text{ と } \gamma(0) = |e(0)|` },
     labels: ["gamma_at_zero_is_abs_zero_mode_energy"],
+    lean: ["Ising2D.gamma1R_zero_eq_cosh_zeroModeEnergy", "Ising2D.gammaFn_zero_eq_abs_zeroModeEnergy"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),

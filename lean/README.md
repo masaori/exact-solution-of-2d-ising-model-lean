@@ -428,6 +428,9 @@ cd lean
 | 負射影と半指数・転送行列の可換性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutesWithVMinus.lean` |
 | 対称化した転送行列の奇セクターへの制限 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimSymmetrizedTransferMatrixOnMinusSector.lean` |
 | 転送行列の冪のトレース分解 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimTraceOfWPowerSectorDecomposition.lean` |
+| 整数運動量の Fourier 定義・周期性・添字集合 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionIntegerMomentumFourier.lean`・`ClaimIntegerMomentumPhasePeriodicity.lean`・`DefinitionIntegerMomentumIndexSet.lean` |
+| 零モードの符号つき値と固有値 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeEnergy.lean` |
+| 一般の角度での固有値関係 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimRelationGamma2GeneralTheta.lean` |
 - **どの章のゴールの主張からも使われない 5 主張は本文から参照用ノートへ退避してある（2026-10-31）。**
   `def_eigenspaces_of_epsilon`, `epsilon_action_eigenvalues_are_signs`,
   `H1_H2_via_check_Z_Y`, `V_plus_inverse_is_positive_definite`, `V_plus_inverse_positive_and_trace_positivity` は

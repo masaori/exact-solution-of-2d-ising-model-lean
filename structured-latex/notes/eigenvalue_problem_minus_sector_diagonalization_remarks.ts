@@ -5,6 +5,36 @@ import { defineNotes, paragraph, math, displayMath, ref } from "../schema.ts";
 
 export default defineNotes([
   {
+    id: "note_integer_momentum_phase_periodicity_comparison",
+    targets: ["integer_momentum_phase_periodicity"],
+    title: { text: "整数運動量の位相と半整数運動量の位相" },
+    body: [paragraph([
+      "(+) の側の ", ref("half_integer_phase_antiperiodicity"), " の右辺が ",
+      math(String.raw`-1_{\mathbb C}`), " であるのに対し、整数運動量では ",
+      math(String.raw`1_{\mathbb C}`), " になる。",
+    ])],
+  },
+  {
+    id: "note_relation_of_gamma_2_general_theta_comparison",
+    targets: ["relation_of_gamma_2_general_theta"],
+    title: { text: "一般角度の関係式と半整数運動量の関係式" },
+    body: [paragraph([
+      "(+) の側の ", ref("relation_of_gamma_2_theta_tilde"),
+      " の (1)・(2) の等式を、", math(String.raw`\tilde\theta_\mu`),
+      " に限らない一般の実数 ", math(String.raw`\theta`),
+      " について述べたものである。",
+    ])],
+  },
+  {
+    id: "note_relation_of_gamma_2_nonzero_general_theta_numbering",
+    targets: ["relation_of_gamma_2_nonzero_general_theta"],
+    title: { text: "一般角度の式の番号" },
+    body: [paragraph([
+      "(3)〜(5) の番号は ", ref("relation_of_gamma_2_theta_tilde"),
+      " の番号に合わせた。",
+    ])],
+  },
+  {
     id: "note_minus_sector_definition_zero_mode_energy_relation_to_kappa",
     targets: ["def_zero_mode_energy", "def_kappa"],
     title: { tex: String.raw`e(0) = -\kappa` },
