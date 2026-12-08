@@ -120,15 +120,7 @@ export default defineBlocks([
         " の値である。このとき",
       ]),
       displayMath(String.raw`u^\top P v = v^\top P u`),
-      paragraph([
-        "が成り立つ。",
-        math(String.raw`\mathbb{R}`),
-        " を使うのは、",
-        ref("psd_cauchy_schwarz"),
-        " と熱力学極限の章で、成分が実数の値をとる行列にこの主張を使うためである。証明は ",
-        math(String.raw`\mathbb{R}`),
-        " の乗法の可換律・結合律と有限和だけを使い、極限・完備性を使わない。",
-      ]),
+      paragraph(["が成り立つ。"]),
     ],
     proof: [
       displayMath(String.raw`\begin{aligned}
