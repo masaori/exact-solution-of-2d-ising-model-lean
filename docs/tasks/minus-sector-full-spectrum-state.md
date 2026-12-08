@@ -11,7 +11,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 行 | 中身 | 依存 | 主に触るファイル | 状態 |
 | --- | --- | --- | --- | --- |
 | 道具1 | 英訳の段の状態台帳から移した行。`schema.ts`・`tools/`・`npm run gen` が相対パスで読む部品（`domain-model/`・`renderers/`・`codegen/`）を、版を固定した masaori/structured-latex から読む形に変え、このリポジトリだけで `npm run check` と `npm run build:pdf` を通す（英訳の runbook のゴールラインの 1。`build:pdf` が組めない文字 22 件もここで直す） | なし（Lean の点検の完了を待たない。masaori/structured-latex の切り出しは済んだ） | `structured-latex/schema.ts`、`structured-latex/tools/`、`structured-latex/package.json` | 済み |
-| 本文1 | `𝓕^{(−)}`・`P^{(−)}`・`H_1^{(−)}`・`V_1^{(−)}`・`V^{(−)}`・`WP^{(−)} = V^{(−)}P^{(−)}`・`Z` のセクター分解を、ノート `minus_sector_not_adopted.ts` からいまの記法で移す。検算を付ける | 道具1 | `eigenvalue_problem_minus_sector_diagonalization.ts`（新）、`minus_sector_not_adopted.ts` | 未着手 |
+| 本文1 | `𝓕^{(−)}`・`P^{(−)}`・`H_1^{(−)}`・`V_1^{(−)}`・`V^{(−)}`・`WP^{(−)} = V^{(−)}P^{(−)}`・`Z` のセクター分解を、ノート `minus_sector_not_adopted.ts` からいまの記法で移す。検算を付ける | 道具1 | `eigenvalue_problem_minus_sector_diagonalization.ts`（新）、`minus_sector_not_adopted.ts` | 済み |
 | 本文2 | 整数運動量の Fourier 変換（`μ = 1,…,M`、対 `μ ↔ M − μ`、零モード `μ = M`、`M` 偶数の `μ = M/2`）と `A(θ_μ)` の分解・対角化を、ノート `integer_momentum_route_not_adopted.ts` から移す。零モードの値を符号つきの `e(0) = 2(K_2^* − K_1)` で定め、`γ(0) = |e(0)|` を示す | 本文1 | 同上の章、`integer_momentum_route_not_adopted.ts` | 未着手 |
 | 本文3 | `V^{(−)} = cV'^{(−)}`、`c = (2 sinh 2K_2)^{M/2}`、数演算子と同時固有空間、全空間の `2^M` 個の固有値 | 本文2 | 同上の章、同上のノート | 未着手 |
 | 本文4 | `tr(εV^{(−)}) = (2e^{−K_2}cosh K_1)^M − (2e^{K_2}sinh K_1)^M` を開鎖のスピン和で示す | 本文1 | `eigenvalue_problem_minus_sector_selection_rule.ts`（新） | 未着手 |
@@ -65,3 +65,9 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
   生成器が前者を数式の記号として、後者を `\text{}` で包んで組むようにした（本文は変えていない）。
   あわせて、行内数式のカンマの後と地の文の「/」の後で改行できるようにし、版面からはみ出していた 3 行を直した。
   masaori/math の submodule の置き場で道具を使うときは、入れ子の submodule `structured-latex-system/` も初期化する。
+- 2026-12-08: 本文1 を済ませた。章「ε の固有値 −1 の側の V^{(−)} とその対角化」を、章「最大固有値の固有ベクトル」の後ろに足し、
+  `𝓕^{(−)}`・`H_1^{(−)}`・`V_1^{(−)}`・`V_1` の `𝓕^{(−)}` への制限・`P^{(−)}`（冪等・像が `𝓕^{(−)}`・`P^{(+)} + P^{(−)} = I`）・
+  `(V_1^{(−)})^{1/2}`・`V^{(−)}`・`WP^{(−)} = V^{(−)}P^{(−)}`・`P^{(±)}` と `V^{(±)}` の可換を、主張と証明の鎖で書いた（主張 13 件、定義 6 件）。
+  `Z` のセクター分解は、`Z = tr(W^{N_row})` を述べる主張が文書順で後ろの章にあるので、`tr(W^n) = tr((V^{(+)})^nP^{(+)}) + tr((V^{(−)})^nP^{(−)})` の形で述べた。
+  冪の一致は、`PP = P`・`PY = YP`・`XP = YP` だけを仮定にした複素行列の主張に分けた。
+  ノート `minus_sector_not_adopted.ts` から、本文へ移した 4 件（`𝓕^{(−)}` の定義、`V_1` のセクターでの置き換えとその冪、分配関数のセクター分解）を外した。

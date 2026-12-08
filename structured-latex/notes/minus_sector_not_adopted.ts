@@ -1,46 +1,35 @@
 import { defineNotes, paragraph, math, displayMath, list, ref } from "../schema.ts";
 import type { Label } from "../schema.ts";
 
-// (−) セクター（全スピン反転 ε の固有値 −1 の側）の議論（本文不採用）。文書本体ではない。
+// (−) セクター（全スピン反転 ε の固有値 −1 の側）の議論のうち、本文に採らなかったもの。文書本体ではない。
 //
-// 奇セクターの固有ベクトル集合 F^{(−)}、分配関数の偶奇セクター分解、c(M) = max(c_+(M), c_-(M))、
-// および「最大固有値はどちらのセクターから来るか」（c_-(M) ≤ c_+(M)）の章である。もとは content/ の
-// 004・010・011・019 章にあった本文ブロックで、内容はそのまま運んだ。退避したラベルへの参照は
+// もとは content/ の 004・010・011・019 章にあった本文ブロックで、内容はそのまま運んだ。退避したラベルへの参照は
 // 〔ラベル〕という文字列に置き換えてある。
 //
-// **本文には採用しなかった。** 理由: 自由エネルギー（Onsager の厳密解）の証明が使うのは
-// c(M) ≥ c_+(M) と、W の成分の正値性と ε による上からの評価だけであり、(−) セクターの情報は要らない。
-// 奇セクターが要るのは相関長・有限サイズ補正・自発磁化など W の全スペクトルを扱う問題で、本文の到達点に含まれない。
+// 2026-12-08: F^{(−)} の定義、V_1 の F^{(−)} への置き換え、その冪への反復、分配関数のセクター分解を、本文の章
+// 「ε の固有値 −1 の側の V^{(−)} とその対角化」（content/eigenvalue_problem_minus_sector_diagonalization.ts）へ
+// いまの記法で書き直して移し、このノートから消した。残るのは F^{(−)} の部分空間性と、c(M) = max(c_+(M), c_-(M))・
+// 「最大固有値はどちらのセクターから来るか」（c_-(M) ≤ c_+(M)）の章である。
+//
+// **残りは本文に採らない。** 理由: 自由エネルギー（Onsager の厳密解）の証明が使うのは c(M) ≥ c_+(M) と、
+// W の成分の正値性と ε による上からの評価だけであり、ここに残る比較の議論は要らない。F^{(−)} の部分空間性は、
+// (+) の側でも F^{(+)} について主張しておらず、本文のどの証明も使わない。
 
 const NOT_ADOPTED = paragraph<Label>([
   "【本文不採用の (−) セクターの議論。理由: 自由エネルギーの証明は c(M) ≥ c_+(M) と偶セクター側の評価だけで閉じ、",
-  "(−) セクターの情報を使わないため。】",
+  "ここに残る議論を使わないため。(−) セクターの定義・射影・V^{(−)}・トレースのセクター分解は本文へ移した。】",
 ]);
 
 export default defineNotes([
   {
-    id: "note_transfer_matrix_004_definition_eigenspace_even_of_epsilon_minus_sector_transfer_matrix_004_definition_eigenspace_odd_of_epsilon",
-    targets: ["def_even_eigenvectors_of_epsilon"],
-    title: { tex: String.raw`\varepsilon\text{ の固有値 }-1\text{ の固有ベクトル全体}` },
-    origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 4 },
-    body: [
-      NOT_ADOPTED,
-      paragraph(["（もと content/004_transfer_matrix.ts の定義ブロック transfer_matrix_004_definition_eigenspace_odd_of_epsilon。labels: def_odd_eigenvectors_of_epsilon。以下は本文にあったときの内容のまま。）"]),
-      paragraph([math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`), " とし、", ref("def_transfer_matrix_symbols"), " の ", math(String.raw`\varepsilon\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`), " を考える。", math(String.raw`\varepsilon`), " を ", math(String.raw`2^{M_{\mathrm{col}}}`), " 成分の複素数ベクトルへ ", ref("mat_mult"), " の通常の行列と数ベクトルの積として作用させ、"]),
-      displayMath(String.raw`\mathcal{F}^{(-)}
-:=\left\{f\in\mathbb{C}^{2^{M_{\mathrm{col}}}}\;\middle|\;\varepsilon f=-f\right\}`),
-      paragraph(["と定める。すなわち ", math(String.raw`\mathcal{F}^{(-)}`), " は、全スピン反転行列を左から掛けると符号が反転する複素数ベクトルの全体である。"]),
-    ],
-  },
-  {
     id: "note_transfer_matrix_004_claim_even_eigenspace_is_complex_subspace_minus_sector_transfer_matrix_004_claim_odd_eigenspace_is_complex_subspace",
-    targets: ["def_even_eigenvectors_of_epsilon"],
+    targets: ["def_odd_eigenvectors_of_epsilon"],
     title: { tex: String.raw`\mathcal{F}^{(-)}\text{ の複素部分線型空間性}` },
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 4 },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/004_transfer_matrix.ts の主張ブロック transfer_matrix_004_claim_odd_eigenspace_is_complex_subspace。labels: odd_eigenspace_is_complex_subspace。以下は本文にあったときの内容のまま。）"]),
-      paragraph([math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`), " とし、", "〔def_odd_eigenvectors_of_epsilon〕", " の ", math(String.raw`\mathcal{F}^{(-)}\subseteq\mathbb{C}^{2^{M_{\mathrm{col}}}}`), " を考える。この集合は零ベクトルを含み、複素数ベクトルの和と複素スカラー倍について閉じる。すなわち、"]),
+      paragraph([math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`), " とし、", ref("def_odd_eigenvectors_of_epsilon"), " の ", math(String.raw`\mathcal{F}^{(-)}\subseteq\mathbb{C}^{2^{M_{\mathrm{col}}}}`), " を考える。この集合は零ベクトルを含み、複素数ベクトルの和と複素スカラー倍について閉じる。すなわち、"]),
       displayMath(String.raw`0\in\mathcal{F}^{(-)}`),
       paragraph(["であり、任意の ", math(String.raw`f,g\in\mathcal{F}^{(-)}`), " と ", math(String.raw`a\in\mathbb{C}`), " に対して、"]),
       displayMath(String.raw`f+g\in\mathcal{F}^{(-)},\qquad af\in\mathcal{F}^{(-)}`),
@@ -58,8 +47,8 @@ export default defineNotes([
 &=-0
 &&\left(\because\ \blkref{complex_numbers_form_a_field}\text{ の零の加法逆元}\right).
 \end{aligned}`),
-      paragraph(["全ての成分が一致するので ", math(String.raw`\varepsilon 0=-0`), " である。よって ", "〔def_odd_eigenvectors_of_epsilon〕", " から ", math(String.raw`0\in\mathcal{F}^{(-)}`), " である。"]),
-      paragraph(["次に ", math(String.raw`f,g\in\mathcal{F}^{(-)}`), " とする。", "〔def_odd_eigenvectors_of_epsilon〕", " より ", math(String.raw`\varepsilon f=-f`), " かつ ", math(String.raw`\varepsilon g=-g`), " である。任意の ", math(String.raw`r\in\{1,\dots,2^{M_{\mathrm{col}}}\}`), " について、"]),
+      paragraph(["全ての成分が一致するので ", math(String.raw`\varepsilon 0=-0`), " である。よって ", ref("def_odd_eigenvectors_of_epsilon"), " から ", math(String.raw`0\in\mathcal{F}^{(-)}`), " である。"]),
+      paragraph(["次に ", math(String.raw`f,g\in\mathcal{F}^{(-)}`), " とする。", ref("def_odd_eigenvectors_of_epsilon"), " より ", math(String.raw`\varepsilon f=-f`), " かつ ", math(String.raw`\varepsilon g=-g`), " である。任意の ", math(String.raw`r\in\{1,\dots,2^{M_{\mathrm{col}}}\}`), " について、"]),
       displayMath(String.raw`\begin{aligned}
 [\varepsilon(f+g)]_r
 &=\sum_{s=1}^{2^{M_{\mathrm{col}}}}\varepsilon_{rs}(f_s+g_s)
@@ -77,8 +66,8 @@ export default defineNotes([
 &=[-(f+g)]_r
 &&\left(\because\ \text{複素数ベクトルの加法逆元の定義}\right).
 \end{aligned}`),
-      paragraph(["全ての成分が一致するので ", math(String.raw`\varepsilon(f+g)=-(f+g)`), " である。よって ", "〔def_odd_eigenvectors_of_epsilon〕", " から ", math(String.raw`f+g\in\mathcal{F}^{(-)}`), " である。"]),
-      paragraph(["最後に ", math(String.raw`a\in\mathbb{C}`), " と ", math(String.raw`f\in\mathcal{F}^{(-)}`), " を取る。", "〔def_odd_eigenvectors_of_epsilon〕", " より ", math(String.raw`\varepsilon f=-f`), " である。任意の ", math(String.raw`r\in\{1,\dots,2^{M_{\mathrm{col}}}\}`), " について、"]),
+      paragraph(["全ての成分が一致するので ", math(String.raw`\varepsilon(f+g)=-(f+g)`), " である。よって ", ref("def_odd_eigenvectors_of_epsilon"), " から ", math(String.raw`f+g\in\mathcal{F}^{(-)}`), " である。"]),
+      paragraph(["最後に ", math(String.raw`a\in\mathbb{C}`), " と ", math(String.raw`f\in\mathcal{F}^{(-)}`), " を取る。", ref("def_odd_eigenvectors_of_epsilon"), " より ", math(String.raw`\varepsilon f=-f`), " である。任意の ", math(String.raw`r\in\{1,\dots,2^{M_{\mathrm{col}}}\}`), " について、"]),
       displayMath(String.raw`\begin{aligned}
 [\varepsilon(af)]_r
 &=\sum_{s=1}^{2^{M_{\mathrm{col}}}}\varepsilon_{rs}(af_s)
@@ -100,181 +89,7 @@ export default defineNotes([
 &=[-(af)]_r
 &&\left(\because\ \text{複素数ベクトルの加法逆元とスカラー倍の定義}\right).
 \end{aligned}`),
-      paragraph(["全ての成分が一致するので ", math(String.raw`\varepsilon(af)=-(af)`), " である。よって ", "〔def_odd_eigenvectors_of_epsilon〕", " から ", math(String.raw`af\in\mathcal{F}^{(-)}`), " である。零ベクトル・和・複素スカラー倍についての三つの結果から、主張を得る。"]),
-    ],
-  },
-  {
-    id: "note_maxeig_claim_symmetrized_transfer_matrix_on_sectors_minus_sector_bridge_011_claim_sector_replacement",
-    targets: ["symmetrized_transfer_matrix_on_sectors"],
-    title: { tex: String.raw`\text{セクター上での } V_1 \text{ の置き換え}` },
-    origin: { path: "structured-latex/content/010_transfer_matrix_bridge.ts", ordinal: 13 },
-    body: [
-      NOT_ADOPTED,
-      paragraph(["（もと content/010_transfer_matrix_bridge.ts の主張ブロック bridge_011_claim_sector_replacement。本文にあったときは V_1^{(±)} の両符号を含む旧定義を参照していた。labels: sector_replacement_of_V1。以下は本文にあったときの内容のまま。）"]),
-      paragraph([ref("def_V1_plus"), " の記号のもとで（複号同順）"]),
-      displayMath(String.raw`V_1\,P^{(\pm)} = V_1^{(\pm)}\,P^{(\pm)}`),
-      paragraph(["証明."]),
-      paragraph(["固有空間上では、"]),
-      displayMath(String.raw`\left(V_1\right)\big|_{\mathcal{F}^{(\pm)}}
-= \left(V_1^{(\pm)}\right)\big|_{\mathcal{F}^{(\pm)}}
-\quad (\because \blkref{V1_restriction_to_eigenspaces}\ \text{と }\blkref{def_end_iso}\ \text{の同一視})`),
-      paragraph(["すなわち任意の ", math(String.raw`f \in \mathcal{F}^{(\pm)}`), " について次を主張している。"]),
-      displayMath(String.raw`V_1 f
-= V_1^{(\pm)} f
-\quad (\because \left.V_1\right|_{\mathcal{F}^{(\pm)}}=\left.V_1^{(\pm)}\right|_{\mathcal{F}^{(\pm)}})`),
-      paragraph(["任意の ", math(String.raw`x \in \mathcal{F}`), " について ", math(String.raw`P^{(\pm)}x \in \mathrm{im}\,P^{(\pm)} = \mathcal{F}^{(\pm)}`), " なので、次の鎖を得る。"]),
-      displayMath(String.raw`\begin{aligned}
-\left(V_1P^{(\pm)}\right)x
-&=V_1\left(P^{(\pm)}x\right)
-  \quad (\because \text{行列積の作用})\\
-&=V_1^{(\pm)}\left(P^{(\pm)}x\right)
-  \quad (\because \blkref{epsilon_projector_properties}\ \text{と上の制限の等式})\\
-&=\left(V_1^{(\pm)}P^{(\pm)}\right)x
-  \quad (\because \text{行列積の作用})
-\end{aligned}`),
-      paragraph(["この等式が任意の ", math(String.raw`x`), " について成り立つ。行列は ", math(String.raw`\mathcal{F} = \mathbb{C}^{2^{M_{\mathrm{col}}}}`), " のすべてのベクトルへの作用で決まるので、"]),
-      displayMath(String.raw`V_1P^{(\pm)}
-=V_1^{(\pm)}P^{(\pm)}
-\quad (\because \text{すべての }x\in\mathcal{F}\text{ への作用が等しい})`),
-      paragraph(["である。"]),
-    ],
-  },
-  {
-    id: "note_maxeig_claim_symmetrized_transfer_matrix_on_sectors_minus_sector_bridge_011a_claim_sector_replacement_pow",
-    targets: ["symmetrized_transfer_matrix_on_sectors"],
-    title: { text: "セクター上での置き換えを転送行列の積の冪へ反復" },
-    origin: { path: "structured-latex/content/010_transfer_matrix_bridge.ts", ordinal: 13 },
-    body: [
-      NOT_ADOPTED,
-      paragraph(["（もと content/010_transfer_matrix_bridge.ts の主張ブロック bridge_011a_claim_sector_replacement_pow。labels: sector_replacement_pow。以下は本文にあったときの内容のまま。）"]),
-      paragraph(["（複号同順）"]),
-      displayMath(String.raw`n \in \mathbb{Z}_{\geq 0} \text{ について } (V_1V_2)^{n}\,P^{(\pm)} = \left(V_1^{(\pm)}V_2\right)^{n}P^{(\pm)}`),
-      paragraph(["証明."]),
-      paragraph([math(String.raw`P := P^{(\pm)}`), " と略記する。", math(String.raw`V_1, V_2, V_1^{(\pm)}`), " は ε と可換であり（", "〔epsilon_commutes_with_V1〕", "・", ref("epsilon_commutes_with_V2"), "・", ref("epsilon_commutes_with_V1_plus"), " と、その ", math(String.raw`(-)`), " 版）、", ref("epsilon_projector_commutes_with_epsilon_commuting_matrix"), " の鎖（", math(String.raw`P^{(-)} = \tfrac12(I-\varepsilon)`), " には ", math(String.raw`I+\varepsilon`), " を ", math(String.raw`I-\varepsilon`), " に替えた同じ鎖）より ", math(String.raw`P`), " はそのすべてと可換であり、", ref("epsilon_projector_properties"), " (2) より ", math(String.raw`P^2 = P`), " である。", math(String.raw`n`), " についての帰納法で示す。"]),
-      paragraph([math(String.raw`n = 0`), " のときは両辺とも ", math(String.raw`P`), " で成立。", math(String.raw`(V_1V_2)^{n}P = (V_1^{(\pm)}V_2)^{n}P`), " を仮定する。", "〔sector_replacement_of_V1〕", " と合わせると、"]),
-      displayMath(String.raw`\begin{aligned}
-(V_1V_2)^{n+1}P
-&= V_1V_2\,(V_1V_2)^{n}P
-   \quad (\because \text{冪の定義}) \\
-&= V_1V_2\,(V_1V_2)^{n}P\,P
-   \quad (\because P^2 = P) \\
-&= V_1V_2\,P\,(V_1V_2)^{n}P
-   \quad (\because P \text{ は } V_1, V_2 \text{ と可換なので } (V_1V_2)^{n} \text{ とも可換}) \\
-&= V_1\,P\,V_2\,(V_1V_2)^{n}P
-   \quad (\because P \text{ は } V_2 \text{ と可換}) \\
-&= V_1^{(\pm)}\,P\,V_2\,(V_1V_2)^{n}P
-   \quad (\because \text{セクター上での } V_1 \text{ の置き換え}) \\
-&= V_1^{(\pm)}\,V_2\,P\,(V_1V_2)^{n}P
-   \quad (\because P \text{ は } V_2 \text{ と可換}) \\
-&= V_1^{(\pm)}\,V_2\,(V_1V_2)^{n}P\,P
-   \quad (\because P \text{ は } V_1, V_2 \text{ と可換なので } (V_1V_2)^{n} \text{ とも可換}) \\
-&= V_1^{(\pm)}\,V_2\,(V_1V_2)^{n}P
-   \quad (\because P^2 = P) \\
-&= V_1^{(\pm)}\,V_2\,\left(V_1^{(\pm)}V_2\right)^{n}P
-   \quad (\because \text{帰納法の仮定}) \\
-&= \left(V_1^{(\pm)}V_2\right)^{n+1}P
-   \quad (\because \text{冪の定義})
-\end{aligned}`),
-    ],
-  },
-  {
-    id: "note_partition_function_2d_ising_004_claim_partition_function_via_transfer_matrix_minus_sector_bridge_012_claim_partition_function_sector_decomposition",
-    targets: ["partition_function_via_transfer_matrix"],
-    title: { text: "分配関数の偶奇セクター分解" },
-    origin: { path: "structured-latex/content/010_transfer_matrix_bridge.ts", ordinal: 14 },
-    body: [
-      NOT_ADOPTED,
-      paragraph(["（もと content/010_transfer_matrix_bridge.ts の主張ブロック bridge_012_claim_partition_function_sector_decomposition。labels: partition_function_sector_decomposition。以下は本文にあったときの内容のまま。ただし左辺の分配関数は、", ref("partition_function_via_transfer_matrix"), " の今の主張に合わせて ", ref("inclusion_rr_to_cc"), " の略記 ", math(String.raw`r_{\mathbb{C}}`), " で ", math(String.raw`\mathbb{C}`), " へ送った ", math(String.raw`\bigl(Z(K_1,K_2)\bigr)_{\mathbb{C}}`), " と書いた。", math(String.raw`Z(K_1,K_2) \in \mathbb{R}_{>0}`), " で右辺は ", math(String.raw`\mathbb{C}`), " の元だからである。）"]),
-      paragraph([ref("partition_function_via_transfer_matrix"), " と同じ設定のもと、"]),
-      displayMath(String.raw`V^{(\pm)} := \left(V_1^{(\pm)}\right)^{1/2} V_2 \left(V_1^{(\pm)}\right)^{1/2},
-\qquad \left(V_1^{(\pm)}\right)^{1/2} := \exp\!\left(\tfrac{1}{2}iK_1H_1^{(\pm)}\right)`),
-      paragraph(["について"]),
-      displayMath(String.raw`\bigl(Z(K_1, K_2)\bigr)_{\mathbb{C}}
-= \mathrm{tr}\!\left(P^{(+)}\left(V^{(+)}\right)^{N_{\mathrm{row}}}\right)
-+ \mathrm{tr}\!\left(P^{(-)}\left(V^{(-)}\right)^{N_{\mathrm{row}}}\right)`),
-      paragraph(["が成り立つ。", ref("def_epsilon_projectors"), " の ", math(String.raw`P^{(\pm)} = \tfrac12(I\pm\varepsilon)`), " を代入すれば"]),
-      displayMath(String.raw`\bigl(Z(K_1,K_2)\bigr)_{\mathbb{C}} = \tfrac{1}{2}\Bigl(
-  \mathrm{tr}\bigl((V^{(+)})^{N_{\mathrm{row}}}\bigr)
-+ \mathrm{tr}\bigl(\varepsilon\,(V^{(+)})^{N_{\mathrm{row}}}\bigr)
-+ \mathrm{tr}\bigl((V^{(-)})^{N_{\mathrm{row}}}\bigr)
-- \mathrm{tr}\bigl(\varepsilon\,(V^{(-)})^{N_{\mathrm{row}}}\bigr)
-\Bigr)`),
-      paragraph(["とも書ける。"]),
-      paragraph(["証明."]),
-      paragraph(["Step 1（トレースをセクターに分ける）。", ref("epsilon_projector_properties"), " (3) の ", math(String.raw`P^{(+)} + P^{(-)} = I`), " と ", ref("trace_basic_properties"), " (1) の線型性より、任意の ", math(String.raw`X \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`), " について"]),
-      displayMath(String.raw`\begin{aligned}
-\mathrm{tr}(X)
-&= \mathrm{tr}\!\left(IX\right)
-   \quad (\because \text{単位行列の作用}) \\
-&= \mathrm{tr}\!\left(\left(P^{(+)}+P^{(-)}\right)X\right)
-   \quad (\because P^{(+)}+P^{(-)}=I) \\
-&= \mathrm{tr}\!\left(P^{(+)}X\right) + \mathrm{tr}\!\left(P^{(-)}X\right)
-   \quad (\because \text{トレースの線型性})
-\end{aligned}`),
-      paragraph(["これを ", ref("partition_function_via_transfer_matrix"), " の ", math(String.raw`X = (V_1V_2)^{N_{\mathrm{row}}}`), " に適用して"]),
-      displayMath(String.raw`\bigl(Z(K_1,K_2)\bigr)_{\mathbb{C}}
-= \mathrm{tr}\!\left(P^{(+)}(V_1V_2)^{N_{\mathrm{row}}}\right)
-+ \mathrm{tr}\!\left(P^{(-)}(V_1V_2)^{N_{\mathrm{row}}}\right)
-\quad (\because \blkref{partition_function_via_transfer_matrix}\text{ と上のトレース分解})`),
-      paragraph(["Step 2（各セクターで ", math(String.raw`V_1`), " を ", math(String.raw`V_1^{(\pm)}`), " に置き換える）。", "〔sector_replacement_pow〕", " より（複号同順）"]),
-      displayMath(String.raw`\mathrm{tr}\!\left(P^{(\pm)}(V_1V_2)^{N_{\mathrm{row}}}\right)
-= \mathrm{tr}\!\left(P^{(\pm)}\left(V_1^{(\pm)}V_2\right)^{N_{\mathrm{row}}}\right)
-\quad (\because \text{セクター内での }V_1\text{ の置換})`),
-      paragraph(["（", math(String.raw`P^{(\pm)}`), " は ", math(String.raw`V_1, V_2`), " と可換なので ", math(String.raw`P^{(\pm)}(V_1V_2)^n = (V_1V_2)^nP^{(\pm)}`), " であり、", "〔sector_replacement_pow〕", " をそのまま使える。）"]),
-      paragraph(["Step 3（対称化）。", math(String.raw`B := \left(V_1^{(\pm)}\right)^{1/2}`), " と略記する。", ref("theorem_exp_product"), " と同じ行列どうしの可換性より次の鎖を得る。"]),
-      displayMath(String.raw`\begin{aligned}
-BB
-&= \exp\!\left(\tfrac12 iK_1H_1^{(\pm)}\right)
-   \exp\!\left(\tfrac12 iK_1H_1^{(\pm)}\right)
-   \quad (\because B\text{ の定義}) \\
-&= \exp\!\left(iK_1H_1^{(\pm)}\right)
-   \quad (\because \text{可換する行列の指数関数の積}) \\
-&= V_1^{(\pm)}
-   \quad (\because V_1^{(\pm)}\text{ の定義})
-\end{aligned}`),
-      paragraph([math(String.raw`n := N_{\mathrm{row}} \geq 1`), " として"]),
-      displayMath(String.raw`\begin{aligned}
-\left(V^{(\pm)}\right)^{n}
-&= \left(B V_2 B\right)^{n}
-   \quad (\because V^{(\pm)}\text{ の定義}) \\
-&= B\,\underbrace{(V_2 B B)(V_2 BB)\cdots(V_2BB)}_{n-1 \text{ 個}}\,V_2\,B
-   \quad (\because \text{行列積の結合法則}) \\
-&= B\,\left(V_2 V_1^{(\pm)}\right)^{n-1}V_2\,B
-   \quad (\because BB=V_1^{(\pm)})
-\end{aligned}`),
-      paragraph(["（結合法則で括り直し、隣接する ", math(String.raw`B\,B = V_1^{(\pm)}`), " をまとめた。）よって ", ref("trace_basic_properties"), " (2) の巡回性と、", ref("epsilon_projector_commutes_with_epsilon_commuting_matrix"), " の鎖（", math(String.raw`P^{(-)}`), " には ", math(String.raw`I+\varepsilon`), " を ", math(String.raw`I-\varepsilon`), " に替えた同じ鎖）による ", math(String.raw`P^{(\pm)}`), " と ", math(String.raw`B`), " の可換性から"]),
-      displayMath(String.raw`\begin{aligned}
-\mathrm{tr}\!\left(P^{(\pm)}\left(V^{(\pm)}\right)^{n}\right)
-&= \mathrm{tr}\!\left(P^{(\pm)}B\left(V_2V_1^{(\pm)}\right)^{n-1}V_2B\right)
-   \quad (\because \text{直前の鎖で得た }\left(V^{(\pm)}\right)^{n}\text{ の表示を代入}) \\
-&= \mathrm{tr}\!\left(B\,P^{(\pm)}B\left(V_2V_1^{(\pm)}\right)^{n-1}V_2\right)
-   \quad (\because \text{巡回性で右端の } B \text{ を左へ}) \\
-&= \mathrm{tr}\!\left(P^{(\pm)}BB\left(V_2V_1^{(\pm)}\right)^{n-1}V_2\right)
-   \quad (\because P^{(\pm)} \text{ と } B \text{ は可換}) \\
-&= \mathrm{tr}\!\left(P^{(\pm)}V_1^{(\pm)}\left(V_2V_1^{(\pm)}\right)^{n-1}V_2\right)
-   \quad (\because BB = V_1^{(\pm)}) \\
-&= \mathrm{tr}\!\left(P^{(\pm)}\left(V_1^{(\pm)}V_2\right)^{n}\right)
-   \quad (\because \text{行列積の結合法則})
-\end{aligned}`),
-      paragraph(["Step 4（結論）。Step 1〜3 を合わせて"]),
-      displayMath(String.raw`\bigl(Z(K_1,K_2)\bigr)_{\mathbb{C}}
-= \mathrm{tr}\!\left(P^{(+)}\left(V^{(+)}\right)^{N_{\mathrm{row}}}\right)
-+ \mathrm{tr}\!\left(P^{(-)}\left(V^{(-)}\right)^{N_{\mathrm{row}}}\right)
-\quad (\because \text{Step 1--3})`),
-      paragraph(["さらに ", ref("def_epsilon_projectors"), " の射影子の定義と ", ref("trace_basic_properties"), " (1) の線型性により、次の鎖で statement の 4 項の形を得る。"]),
-      displayMath(String.raw`\begin{aligned}
-\bigl(Z(K_1,K_2)\bigr)_{\mathbb{C}}
-&= \mathrm{tr}\!\left(\tfrac12(I+\varepsilon)\left(V^{(+)}\right)^{N_{\mathrm{row}}}\right)
- + \mathrm{tr}\!\left(\tfrac12(I-\varepsilon)\left(V^{(-)}\right)^{N_{\mathrm{row}}}\right)
-   \quad (\because P^{(\pm)}=\tfrac12(I\pm\varepsilon)) \\
-&= \tfrac12\Bigl(
-  \mathrm{tr}\bigl((V^{(+)})^{N_{\mathrm{row}}}\bigr)
- + \mathrm{tr}\bigl(\varepsilon\,(V^{(+)})^{N_{\mathrm{row}}}\bigr)
- + \mathrm{tr}\bigl((V^{(-)})^{N_{\mathrm{row}}}\bigr)
- - \mathrm{tr}\bigl(\varepsilon\,(V^{(-)})^{N_{\mathrm{row}}}\bigr)
-\Bigr)
-   \quad (\because \text{トレースの線型性})
-\end{aligned}`),
+      paragraph(["全ての成分が一致するので ", math(String.raw`\varepsilon(af)=-(af)`), " である。よって ", ref("def_odd_eigenvectors_of_epsilon"), " から ", math(String.raw`af\in\mathcal{F}^{(-)}`), " である。零ベクトル・和・複素スカラー倍についての三つの結果から、主張を得る。"]),
     ],
   },
   {
