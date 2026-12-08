@@ -26,11 +26,28 @@ elan が自動的に該当バージョン（`leanprover/lean4:v4.32.1`）を取�
 
 ```bash
 cd lean
-lake exe cache get     # mathlib のビルド済み .olean を取得（初回は数 GB のダウンロード）
+bash scripts/use-shared-dependencies.sh   # 依存を用意する。**lake build の前に毎回打つ**
 lake build
 ```
 
-`lake exe cache get` を省略すると mathlib 全体をローカルでビルドすることになるので必ず実行する。
+依存（mathlib を含む `.lake/packages`、mathlib のビルド済みの出力を含めて約 7.4G）は作業ツリーごとに取らず、
+マシンに 1 つだけ置いた共有のディレクトリを使う。`scripts/use-shared-dependencies.sh` が `.lake/packages` を
+そこへの symlink にする。共有のディレクトリの置き場はスクリプトの冒頭に書いてある。
+
+- **共有のディレクトリは `lean-toolchain` と `lake-manifest.json` の中身のハッシュを鍵にして分ける。** どちらかが変われば別の鍵になり、
+  そのマシンで最初に打った作業ツリーが依存を取得して mathlib のビルド済み olean を展開する
+  （`lake exe cache get`。手元に同じ版の git のクローンがあれば、ネットワークから clone せずにそれを使う）。
+  同じ鍵を同時に作ろうとした作業ツリーは、作り終わるまで待つ。
+- **共有のディレクトリは書き込み禁止である。** `lake build` は依存へ書き込まないので、同時に動く作業ツリーどうしが
+  壊し合わない。**`lake update` を打たない**（共有のディレクトリを書き換えようとして権限で失敗する）。
+  `lake exe cache get` も要らない（揃っている依存に対しては何も書かずに終わる）。
+- **mathlib の版を上げるときは**、`.lake/packages` の symlink を消してから `lakefile.toml` の `rev` と
+  `lean-toolchain` を変えて `lake update` し、`lake-manifest.json` をコミットしたあとでスクリプトを打ち直す。
+- 24 時間使われていない鍵の共有のディレクトリは、スクリプトが消す。
+- 作業ツリーを消すと、消えるのは symlink だけで、共有のディレクトリは残る。
+
+`.lake/packages` の無い作業ツリーで、スクリプトを打たずに `lake build` すると、Lake が依存を作業ツリーの中へ clone し、
+mathlib 全体をローカルでビルドし始める。必ず先にスクリプトを打つ。
 
 ### 3. バージョン固定
 
