@@ -2584,11 +2584,7 @@ A(\theta)_{2,1}
         math(String.raw`\cos`),
         " の性質 ",
         math(String.raw`\cos\theta \leq 1\ (\theta \in \mathbb{R})`),
-        " を前提とする（本文の ",
-        ref("cosine_at_most_one"),
-        " は ",
-        math(String.raw`\theta \in [-\pi/2, \pi/2]`),
-        " に限る）。",
+        " を前提とする。",
       ]),
     ],
     proof: [
