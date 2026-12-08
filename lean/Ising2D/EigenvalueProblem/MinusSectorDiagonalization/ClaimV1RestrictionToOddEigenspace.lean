@@ -1,0 +1,202 @@
+/-
+本文 `V1_restriction_to_odd_eigenspace` の具体版。
+境界項の固有値による置換、生成子の一致、冪、指数級数の部分和と極限を順に示す。
+-/
+import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionOddEigenvectors
+import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1Minus
+import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimEpsilonCommutesWithH1Minus
+import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV1RestrictionToEigenspaces
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithDifference
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithScalarMultiple
+
+namespace Ising2D
+
+open Matrix Filter Topology
+
+/-- 本文の `S - εR` と巡回和による表示の一致。 -/
+theorem H1JordanWigner_eq_sub (r : ℕ) :
+    H1JordanWigner (r + 2) =
+      (∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m)) -
+        epsilon (r + 2) * (Y (Fin.last (r + 1)) * Z 0) := by
+  rw [H1JordanWigner, Fin.sum_univ_castSucc, sub_eq_add_neg]
+  congr 1
+  · refine Finset.sum_congr rfl fun m _ => ?_
+    have hlt : ((Fin.castSucc m : Fin (r + 2)) : ℕ) + 1 < r + 2 := by
+      simp only [Fin.val_castSucc]
+      omega
+    have hnext : nextSite (Fin.castSucc m) = Fin.succ m :=
+      Fin.ext (by rw [nextSite_val_of_lt hlt]; simp)
+    rw [if_neg (Nat.ne_of_lt hlt), hnext]
+  · have hlast : ((Fin.last (r + 1) : Fin (r + 2)) : ℕ) + 1 = r + 2 := by simp
+    have hnext : nextSite (Fin.last (r + 1)) = 0 :=
+      Fin.ext (by rw [nextSite_val_of_last hlast]; rfl)
+    rw [if_pos hlast, hnext, mul_assoc]
+
+private noncomputable def minusGenerator (r : ℕ) (K1 : ℝ) : TensorPow (r + 2) :=
+  (Complex.I * (K1 : ℂ)) • H1JordanWigner (r + 2)
+
+private noncomputable def minusFixedGenerator (r : ℕ) (K1 : ℝ) : TensorPow (r + 2) :=
+  (Complex.I * (K1 : ℂ)) • H1minus (r + 2)
+
+/-- 本文 Step 1: `ε` と `R`, `G`, `G⁽⁻⁾` は可換。 -/
+theorem minus_generators_commute_epsilon (r : ℕ) (K1 : ℝ) :
+    Commute (epsilon (r + 2)) (Y (Fin.last (r + 1)) * Z 0) ∧
+      Commute (epsilon (r + 2)) (minusGenerator r K1) ∧
+      Commute (epsilon (r + 2)) (minusFixedGenerator r K1) := by
+  let S : TensorPow (r + 2) :=
+    ∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m)
+  let R : TensorPow (r + 2) := Y (Fin.last (r + 1)) * Z 0
+  have hR : Commute (epsilon (r + 2)) R :=
+    epsilon_commute_jordanWigner_YZ (r + 2) (Fin.last (r + 1)) 0
+  have hS : epsilon (r + 2) * S = S * epsilon (r + 2) :=
+    (epsilon_commute_open_chain_YZ_sum r).eq
+  have hER : epsilon (r + 2) * (epsilon (r + 2) * R) =
+      (epsilon (r + 2) * R) * epsilon (r + 2) := by
+    calc
+      epsilon (r + 2) * (epsilon (r + 2) * R)
+          = epsilon (r + 2) * (R * epsilon (r + 2)) :=
+            congrArg (fun X : TensorPow (r + 2) => epsilon (r + 2) * X) hR.eq
+      _ = (epsilon (r + 2) * R) * epsilon (r + 2) :=
+        (mul_assoc _ _ _).symm
+  have hG : Commute (epsilon (r + 2)) (minusGenerator r K1) := by
+    unfold minusGenerator
+    rw [H1JordanWigner_eq_sub]
+    exact mul_smul_comm_of_commute_tensorPow _ _ _
+      (mul_sub_eq_sub_mul_of_commute_tensorPow _ _ _ hS hER)
+  have hB : Commute (epsilon (r + 2)) (minusFixedGenerator r K1) := by
+    unfold minusFixedGenerator
+    exact mul_smul_comm_of_commute_tensorPow _ _ _ (epsilon_commute_H1minus r)
+  exact ⟨hR, hG, hB⟩
+
+/-- 本文 Step 2: `ε` と可換な行列は奇固有空間を保つ。 -/
+theorem odd_eigenspace_invariant_of_commute (r : ℕ) {A : TensorPow (r + 2)}
+    (hA : Commute (epsilon (r + 2)) A) {f : Conf (r + 2) → ℂ}
+    (hf : f ∈ oddEigenvectors (r + 2) (by omega)) :
+    A *ᵥ f ∈ oddEigenvectors (r + 2) (by omega) := by
+  have hfε : endMap (epsilon (r + 2)) f = (-1 : ℂ) • f := by
+    rw [endMap_eq_mulVec, neg_one_smul]
+    exact hf
+  change epsilon (r + 2) *ᵥ (A *ᵥ f) = -(A *ᵥ f)
+  calc
+    epsilon (r + 2) *ᵥ (A *ᵥ f)
+        = endMap (epsilon (r + 2)) (endMap A f) := by
+          rw [endMap_eq_mulVec, endMap_eq_mulVec]
+    _ = endMap (epsilon (r + 2) * A) f :=
+          (by simp only [endMap_eq_mulVec, mat_mult_associative_mulVec_tensorPow])
+    _ = endMap (A * epsilon (r + 2)) f := by rw [hA.eq]
+    _ = endMap A (endMap (epsilon (r + 2)) f) :=
+      (by simp only [endMap_eq_mulVec, mat_mult_associative_mulVec_tensorPow])
+    _ = endMap A ((-1 : ℂ) • f) := by rw [hfε]
+    _ = (-1 : ℂ) • endMap A f := endMap_apply_smul _ _ _
+    _ = -(endMap A f) := neg_one_smul ℂ _
+    _ = -(A *ᵥ f) := by rw [endMap_eq_mulVec]
+
+/-- 本文 Step 3: 奇固有ベクトル上で二つの指数生成子の作用は一致する。 -/
+theorem minus_generators_agree_on_odd (r : ℕ) (K1 : ℝ)
+    {f : Conf (r + 2) → ℂ} (hf : f ∈ oddEigenvectors (r + 2) (by omega)) :
+    endMap (minusGenerator r K1) f = endMap (minusFixedGenerator r K1) f := by
+  let S : TensorPow (r + 2) :=
+    ∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m)
+  let R : TensorPow (r + 2) := Y (Fin.last (r + 1)) * Z 0
+  let c : ℂ := Complex.I * (K1 : ℂ)
+  have hR : Commute (epsilon (r + 2)) R := (minus_generators_commute_epsilon r K1).1
+  have hRf : endMap (epsilon (r + 2)) (endMap R f) = -(endMap R f) := by
+    have hmem := odd_eigenspace_invariant_of_commute r hR hf
+    change epsilon (r + 2) *ᵥ (R *ᵥ f) = -(R *ᵥ f) at hmem
+    simpa only [endMap_eq_mulVec] using hmem
+  calc
+    endMap (minusGenerator r K1) f
+        = endMap (c • (S - epsilon (r + 2) * R)) f := by
+          rw [minusGenerator, H1JordanWigner_eq_sub]
+    _ = c • endMap (S - epsilon (r + 2) * R) f :=
+      (by simp only [endMap_eq_mulVec, Matrix.smul_mulVec])
+    _ = c • (endMap S f - endMap (epsilon (r + 2) * R) f) := by
+      rw [endMap_eq_mulVec, endMap_eq_mulVec, endMap_eq_mulVec]
+      rw [← sub_mulVec_tensorPow]
+    _ = c • (endMap S f - endMap (epsilon (r + 2)) (endMap R f)) := by
+      simp only [endMap_eq_mulVec, mat_mult_associative_mulVec_tensorPow]
+    _ = c • (endMap S f - -(endMap R f)) := by rw [hRf]
+    _ = c • (endMap S f + -(-(endMap R f))) := by rw [sub_eq_add_neg]
+    _ = c • (endMap S f + endMap R f) := by rw [neg_neg]
+    _ = c • endMap (S + R) f := by
+      simp only [endMap_eq_mulVec, Matrix.add_mulVec]
+    _ = c • endMap (H1minus (r + 2)) f := by rw [H1minus_eq_add]
+    _ = endMap (minusFixedGenerator r K1) f := by
+      rw [minusFixedGenerator]
+      simp only [endMap_eq_mulVec, Matrix.smul_mulVec, c]
+
+/-- 本文 Step 4: 生成子の一致と奇固有空間の不変性から、全ての冪の作用が一致する。 -/
+theorem minus_generator_powers_agree_on_odd (r : ℕ) (K1 : ℝ)
+    {f : Conf (r + 2) → ℂ} (hf : f ∈ oddEigenvectors (r + 2) (by omega)) (k : ℕ) :
+    (endMap (minusGenerator r K1))^[k] f =
+      (endMap (minusFixedGenerator r K1))^[k] f := by
+  induction k generalizing f with
+  | zero => rfl
+  | succ k ih =>
+      have hG : Commute (epsilon (r + 2)) (minusGenerator r K1) :=
+        (minus_generators_commute_epsilon r K1).2.1
+      have hg : endMap (minusGenerator r K1) f ∈ oddEigenvectors (r + 2) (by omega) := by
+        rw [endMap_eq_mulVec]
+        exact odd_eigenspace_invariant_of_commute r hG hf
+      have heq := minus_generators_agree_on_odd r K1 hf
+      calc
+        (endMap (minusGenerator r K1))^[k + 1] f
+            = (endMap (minusGenerator r K1))^[k] (endMap (minusGenerator r K1) f) :=
+              Function.iterate_succ_apply _ _ _
+        _ = (endMap (minusFixedGenerator r K1))^[k] (endMap (minusGenerator r K1) f) := ih hg
+        _ = (endMap (minusFixedGenerator r K1))^[k] (endMap (minusFixedGenerator r K1) f) := by rw [heq]
+        _ = (endMap (minusFixedGenerator r K1))^[k + 1] f :=
+              (Function.iterate_succ_apply _ _ _).symm
+
+/-- 本文 Step 5: 各有限部分和は項ごとに一致する。 -/
+theorem minus_generator_partial_sums_agree_on_odd (r : ℕ) (K1 : ℝ)
+    {f : Conf (r + 2) → ℂ} (hf : f ∈ oddEigenvectors (r + 2) (by omega)) (N : ℕ) :
+    (∑ k ∈ Finset.range (N + 1), ((Nat.factorial k : ℂ))⁻¹ •
+      (endMap (minusGenerator r K1))^[k] f) =
+    (∑ k ∈ Finset.range (N + 1), ((Nat.factorial k : ℂ))⁻¹ •
+      (endMap (minusFixedGenerator r K1))^[k] f) := by
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [minus_generator_powers_agree_on_odd r K1 hf k]
+
+/-- 本文 `V1_restriction_to_odd_eigenspace`。同じ部分和の極限の一意性を使う。 -/
+theorem V1_restriction_to_odd_eigenspace (r : ℕ) (K1 : ℝ)
+    {f : Conf (r + 2) → ℂ} (hf : f ∈ oddEigenvectors (r + 2) (by omega)) :
+    V1 (r + 2) K1 *ᵥ f = V1minus (r + 2) K1 *ᵥ f := by
+  let A : TensorPow (r + 2) := minusGenerator r K1
+  let B : TensorPow (r + 2) := minusFixedGenerator r K1
+  set α := endMap (NormedSpace.exp A) f
+  set β := endMap (NormedSpace.exp B) f
+  set T : ℕ → (Conf (r + 2) → ℂ) := fun N =>
+    ∑ k ∈ Finset.range (N + 1), ((Nat.factorial k : ℂ))⁻¹ • (endMap A)^[k] f
+  have hα : Tendsto (fun N => ‖WithLp.toLp 2 (T N - α)‖) atTop (𝓝 0) :=
+    end_preserves_matrix_exponential A f
+  have hβ : Tendsto (fun N => ‖WithLp.toLp 2 (T N - β)‖) atTop (𝓝 0) :=
+    (end_preserves_matrix_exponential B f).congr fun N => by
+      simp only [T, A, B]
+      rw [minus_generator_partial_sums_agree_on_odd r K1 hf N]
+  have hle : ∀ N, ‖WithLp.toLp 2 (α - β)‖ ≤
+      ‖WithLp.toLp 2 (T N - α)‖ + ‖WithLp.toLp 2 (T N - β)‖ := fun N =>
+    calc
+      ‖WithLp.toLp 2 (α - β)‖
+          = ‖WithLp.toLp 2 ((α - T N) + (T N - β))‖ := by rw [sub_add_sub_cancel]
+      _ ≤ ‖WithLp.toLp 2 (α - T N)‖ + ‖WithLp.toLp 2 (T N - β)‖ :=
+        vector_norm_add_le _ _
+      _ = ‖WithLp.toLp 2 (T N - α)‖ + ‖WithLp.toLp 2 (T N - β)‖ := by
+        rw [show α - T N = (-1 : ℂ) • (T N - α) by rw [neg_one_smul, neg_sub],
+          vector_norm_smul, norm_neg, norm_one, one_mul]
+  have hzero : ‖WithLp.toLp 2 (α - β)‖ = 0 :=
+    le_antisymm (ge_of_tendsto' (by simpa using hα.add hβ) hle)
+      (vector_norm_nonneg_and_eq_zero_iff _).1
+  have hαβ : α = β := sub_eq_zero.mp ((vector_norm_nonneg_and_eq_zero_iff _).2.1 hzero)
+  calc
+    V1 (r + 2) K1 *ᵥ f = endMap (V1 (r + 2) K1) f :=
+      (endMap_eq_mulVec _ _).symm
+    _ = endMap (NormedSpace.exp A) f := by
+      rw [V1_in_Z_Y_epsilon (by omega : 2 ≤ r + 2)]
+      rfl
+    _ = endMap (NormedSpace.exp B) f := hαβ
+    _ = endMap (V1minus (r + 2) K1) f := by rw [V1minus]; rfl
+    _ = V1minus (r + 2) K1 *ᵥ f := endMap_eq_mulVec _ _
+
+end Ising2D

@@ -8,6 +8,19 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 
 namespace Ising2D
 
+/-- 本文 `epsilon_commutes_with_jordan_wigner_Y_Z_product`。 -/
+theorem epsilon_commute_jordanWigner_YZ (M : ℕ) (a b : Fin M) :
+    Commute (epsilon M) (Y a * Z b) :=
+  commute_of_two_anticomm (epsilon_anticomm_Y a) (epsilon_anticomm_Z b)
+
+/-- 本文 `epsilon_commutes_with_open_chain_Y_Z_bond_sum`。 -/
+theorem epsilon_commute_open_chain_YZ_sum (r : ℕ) :
+    Commute (epsilon (r + 2))
+      (∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m)) := by
+  exact commuting_with_finite_sum_tensorPow r (epsilon (r + 2))
+      (fun m => Y (Fin.castSucc m) * Z (Fin.succ m))
+      (fun m => (epsilon_commute_jordanWigner_YZ (r + 2) (Fin.castSucc m) (Fin.succ m)).eq)
+
 /-- 本文 `epsilon_commutes_with_H1_minus`: `ε H₁⁽⁻⁾ = H₁⁽⁻⁾ ε`。 -/
 theorem epsilon_commute_H1minus (r : ℕ) :
     epsilon (r + 2) * H1minus (r + 2) = H1minus (r + 2) * epsilon (r + 2) := by
@@ -15,15 +28,9 @@ theorem epsilon_commute_H1minus (r : ℕ) :
     ∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m)
   let R : TensorPow (r + 2) := Y (Fin.last (r + 1)) * Z 0
   have hR : epsilon (r + 2) * R = R * epsilon (r + 2) :=
-    (commute_of_two_anticomm
-      (epsilon_anticomm_Y (Fin.last (r + 1)))
-      (epsilon_anticomm_Z (0 : Fin (r + 2)))).eq
+    (epsilon_commute_jordanWigner_YZ (r + 2) (Fin.last (r + 1)) 0).eq
   have hS : epsilon (r + 2) * S = S * epsilon (r + 2) :=
-    commuting_with_finite_sum_tensorPow r (epsilon (r + 2))
-      (fun m => Y (Fin.castSucc m) * Z (Fin.succ m))
-      (fun m => (commute_of_two_anticomm
-        (epsilon_anticomm_Y (Fin.castSucc m))
-        (epsilon_anticomm_Z (Fin.succ m))).eq)
+    (epsilon_commute_open_chain_YZ_sum r).eq
   calc
     epsilon (r + 2) * H1minus (r + 2)
         = epsilon (r + 2) * (S + R) := by rw [H1minus_eq_add]

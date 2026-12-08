@@ -24,9 +24,9 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 本文7b2 | 同じ節の段 13（(−) 側）・15〜17、「部と章の並び」と論文のゴールへの三つの章の追加、ゴールの段落に閉形式の導出の筋が SML・Kaufman に沿うことの一文 | 本文6・本文7b1 | `chapter_organization.ts` | 未着手 |
 | 本文8 | README 6 節、使い終えたノートの片付け、`docs/research/` の対応表の書き換え | 本文7b2 | `README.md`、`structured-latex/notes/`、`docs/research/` | 未着手 |
 | 奇固有空間と射影の基礎 | 本文1 の奇固有空間・生成子・射影の定義と性質・射影の和・射影の像で一致する冪の具体版（11ブロック） | 本文1 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/MinusSector/` | 済み |
-| 奇空間での転送行列の制限 | 本文1 の `V_1` が奇固有空間上で `V_1^{(-)}` と一致する具体版（1ブロック） | 奇固有空間と射影の基礎 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/MinusSector/` | 未着手 |
-| 半指数と負セクターの転送行列 | 本文1 の `(V_1^{(-)})^{1/2}`・`V^{(-)}`・可換性・`WP^{(-)}=V^{(-)}P^{(-)}` の具体版（6ブロック） | 奇空間での転送行列の制限 | `MinusSectorDiagonalization/` | 未着手 |
-| 転送行列の冪のトレース分解 | 本文1 の `tr(W^n)` のセクター分解の具体版（1ブロック） | 半指数と負セクターの転送行列 | `MinusSectorDiagonalization/` | 未着手 |
+| 奇空間での転送行列の制限 | 本文1 の `V_1` が奇固有空間上で `V_1^{(-)}` と一致する具体版（1ブロック） | 奇固有空間と射影の基礎 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/MinusSector/` | 済み |
+| 半指数と負セクターの転送行列 | 本文1 の `(V_1^{(-)})^{1/2}`・`V^{(-)}`・可換性・`WP^{(-)}=V^{(-)}P^{(-)}` の具体版（6ブロック） | 奇空間での転送行列の制限 | `MinusSectorDiagonalization/` | 済み |
+| 転送行列の冪のトレース分解 | 本文1 の `tr(W^n)` のセクター分解の具体版（1ブロック） | 半指数と負セクターの転送行列 | `MinusSectorDiagonalization/` | 済み |
 | Lean2 | 本文2・本文3 の具体版（`RoutesNotAdopted/IntegerMomentum/` から移して直す）。本文2 が入ったら本文2 の分から始めてよい | 本文2（本文3 の分は本文3）・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
 | 生成子の σ^z の積による表示 | 本文4 の `iH_1^{(−)} = D_0 − εG`（`H1_minus_in_sigma_z_form`）の具体版（1ブロック） | 本文4・奇固有空間と射影の基礎 | `MinusSectorSelectionRule/` | 済み |
 | Lean3 | 本文4 の残りの具体版（`V1_minus_square_root_property`・`trace_of_epsilon_V_minus`） | 本文4・転送行列の冪のトレース分解 | `MinusSectorSelectionRule/` | 未着手 |
@@ -47,6 +47,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 ## 記録
 
 - 2026-12-08: Lean3 から、`H_1^{(−)}` の定義だけで書ける `iH_1^{(−)} = D_0 − εG` の具体版を行「生成子の σ^z の積による表示」に分けて済ませた。本文の準備 1〜4 は (+) の側の証明を写したものなので、具体版も (+) の側の準備 3・4 の補題を使い、最後の 8 行の鎖だけを新しく書いた。そのため (+) の側のブロックの欄 `lean` を主の宣言だけにし、準備の補題を両側の証明の中の補題にした。一対一の台帳は 1 行減った。
+- 2026-12-08: 本文1 の残る8ブロックについて、`V_1` の奇固有空間への制限を生成子の一致・冪の帰納法・部分和の一致・極限の一意性で示し、半指数・`V^{(-)}`・射影との可換性・`WP^{(-)}=V^{(-)}P^{(-)}`・`tr(W^n)` のセクター分解を本文の等号順に示した。本文1 に由来する一対一の行は無くなり、本文2 が切り出した可換性の二つの主張も具体化した。
 - 2026-12-08: 本文1 の Lean 具体版を依存に沿って四つの行へ分けた。奇固有空間・`H_1^{(-)}`・`V_1^{(-)}`・`ε` との可換性、`P^{(-)}` の定義と性質・可換性、`P^{(+)}+P^{(-)}=I`、射影の像で一致する冪の計11ブロックを本文の計算順に示した。本文1に由来する一対一の行は19行から8行となり、本文4の3行を含む台帳全体は11行になった。残りは `V_1` の奇空間への制限、半指数と負セクターの転送行列、冪のトレース分解である。
 - 2026-12-05: 代表の指示で段を計画した。材料は `docs/research/`（SML 1964 を正本、Kaufman 1949 を参考）。
 - 2026-12-05: 代表の指示（「基本はSMLの方法との対応が説明できれば良い。論文の冒頭の証明の流れの後にセクションを作成し説明する」

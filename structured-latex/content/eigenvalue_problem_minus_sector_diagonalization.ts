@@ -185,6 +185,7 @@ export default defineBlocks([
     kind: "claim",
     title: { tex: String.raw`\varepsilon \text{ は } Y_aZ_b \text{ と可換}` },
     labels: ["epsilon_commutes_with_jordan_wigner_Y_Z_product"],
+    lean: ["Ising2D.epsilon_commute_jordanWigner_YZ"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
@@ -233,6 +234,7 @@ export default defineBlocks([
     kind: "claim",
     title: { tex: String.raw`\varepsilon \text{ は } \sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1} \text{ と可換}` },
     labels: ["epsilon_commutes_with_open_chain_Y_Z_bond_sum"],
+    lean: ["Ising2D.epsilon_commute_open_chain_YZ_sum"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -355,6 +357,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/notes/minus_sector_not_adopted.ts", ordinal: 3 },
     title: { tex: String.raw`V_1 \text{ の }\mathcal{F}^{(-)}\text{ への制限}` },
     labels: ["V1_restriction_to_odd_eigenspace"],
+    lean: ["Ising2D.V1_restriction_to_odd_eigenspace"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -1110,6 +1113,7 @@ P^{(-)}X
   {
     id: "minus_sector_definition_V1_minus_square_root",
     kind: "definition",
+    lean: ["Ising2D.V1minusHalf"],
     origin: { path: "structured-latex/notes/minus_sector_not_adopted.ts", ordinal: 5 },
     title: { tex: String.raw`V_1^{(-)} \text{ の平方根として用いる行列}` },
     labels: ["def_V1_minus_square_root"],
@@ -1167,6 +1171,7 @@ P^{(-)}X
   {
     id: "minus_sector_definition_V_minus",
     kind: "definition",
+    lean: ["Ising2D.VMinusOfTransfer"],
     origin: { path: "structured-latex/notes/minus_sector_not_adopted.ts", ordinal: 5 },
     title: { tex: String.raw`V^{(-)} := \left(V_1^{(-)}\right)^{1/2} V_2 \left(V_1^{(-)}\right)^{1/2}` },
     labels: ["def_V_minus"],
@@ -1205,6 +1210,7 @@ P^{(-)}X
   {
     id: "minus_sector_claim_epsilon_commutes_with_V1_minus_square_root",
     kind: "claim",
+    lean: ["Ising2D.epsilon_commute_V1minusHalf"],
     title: { tex: String.raw`\varepsilon \text{ は } \left(V_1^{(-)}\right)^{1/2} \text{ と可換}` },
     labels: ["epsilon_commutes_with_V1_minus_square_root"],
     statement: [
@@ -1296,6 +1302,7 @@ P^{(-)}V_2
   {
     id: "minus_sector_claim_epsilon_minus_projector_commutes_with_V1_minus_square_root",
     kind: "claim",
+    lean: ["Ising2D.epsProjMinus_commute_V1minusHalf"],
     title: { tex: String.raw`P^{(-)} \text{ は } \left(V_1^{(-)}\right)^{1/2} \text{ と可換}` },
     labels: ["epsilon_minus_projector_commutes_with_V1_minus_square_root"],
     statement: [
@@ -1329,6 +1336,7 @@ P^{(-)}\left(V_1^{(-)}\right)^{1/2}
   {
     id: "minus_sector_claim_symmetrized_transfer_matrix_on_minus_sector",
     kind: "claim",
+    lean: ["Ising2D.symmetrized_transfer_matrix_on_minus_sector"],
     origin: { path: "structured-latex/notes/minus_sector_not_adopted.ts", ordinal: 3 },
     title: { tex: String.raw`W P^{(-)} = V^{(-)}P^{(-)}` },
     labels: ["symmetrized_transfer_matrix_on_minus_sector"],
@@ -1502,6 +1510,7 @@ PV^{(+)}
   {
     id: "minus_sector_claim_epsilon_minus_projector_commutes_with_V_minus",
     kind: "claim",
+    lean: ["Ising2D.epsProjMinus_commute_VMinusOfTransfer"],
     title: { tex: String.raw`P^{(-)} \text{ は } V^{(-)} \text{ と可換}` },
     labels: ["epsilon_minus_projector_commutes_with_V_minus"],
     statement: [
@@ -1640,6 +1649,7 @@ X^{k+1}P
   {
     id: "minus_sector_claim_trace_of_W_power_sector_decomposition",
     kind: "claim",
+    lean: ["Ising2D.trace_of_W_power_sector_decomposition"],
     origin: { path: "structured-latex/notes/minus_sector_not_adopted.ts", ordinal: 5 },
     title: { tex: String.raw`\mathrm{tr}(W^{n}) \text{ の二つのセクターへの分解}` },
     labels: ["trace_of_W_power_sector_decomposition"],

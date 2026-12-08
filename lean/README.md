@@ -423,6 +423,11 @@ cd lean
 | 正負の射影子の和 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimEpsilonProjectorsSumToIdentity.lean` |
 | 射影の像で一致する行列の冪 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimMatrixPowerAgreesOnImage.lean` |
 | 境界項を含む生成子の σ^z の積による表示 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimH1MinusInSigmaZForm.lean` |
+| 転送行列の奇固有空間への制限 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimV1RestrictionToOddEigenspace.lean` |
+| 半指数と負セクターの転送行列 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionV1MinusSquareRoot.lean` |
+| 負射影と半指数・転送行列の可換性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutesWithVMinus.lean` |
+| 対称化した転送行列の奇セクターへの制限 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimSymmetrizedTransferMatrixOnMinusSector.lean` |
+| 転送行列の冪のトレース分解 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimTraceOfWPowerSectorDecomposition.lean` |
 - **どの章のゴールの主張からも使われない 5 主張は本文から参照用ノートへ退避してある（2026-10-31）。**
   `def_eigenspaces_of_epsilon`, `epsilon_action_eigenvalues_are_signs`,
   `H1_H2_via_check_Z_Y`, `V_plus_inverse_is_positive_definite`, `V_plus_inverse_positive_and_trace_positivity` は
