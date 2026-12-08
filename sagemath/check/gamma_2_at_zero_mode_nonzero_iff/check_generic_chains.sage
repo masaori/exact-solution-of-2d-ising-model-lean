@@ -1,5 +1,5 @@
 # 対象ラベル: gamma_2_at_zero_mode_nonzero_iff
-# (⇐) の鎖 5 行と、(⇒) の各段を、値を不定元に置いた多項式で写し、各行の根拠の関係だけが生成するイデアルを法として
+# (⇐) の鎖 8 行と含意の鎖、(⇒) の含意の鎖と e(0) の場合分けの鎖を、値を不定元に置いた多項式で写し、各行の根拠の関係だけが生成するイデアルを法として
 # 隣の行と一致し、関係なしでは異なること（対照）を確かめる。浮動小数点なし。
 #   不定元: g = γ_1(θ_M)、rr = r = |γ_2(θ_M)|、ce = cosh e(0)、c0 = cosh 0、s0 = sinh 0。
 # 関係の中身（cosh 0 = 1、sinh 0 = 0、cosh^2 - sinh^2 = 1）は、def_cosh_sinh の式で exp を不定元 E に置いた QQ(E) で別に確かめる。
@@ -10,35 +10,55 @@ rep = Report("gamma_2_at_zero_mode_nonzero_iff: 一般の点の鎖")
 
 P = PolynomialRing(QQ, 'g,rr,ce,c0,s0')
 g, rr, ce, c0, s0 = P.gens()
+# (⇐) の鎖 8 行。関係が None の行は環の恒等式（a - 0 = a、0^2 = 0）で、多項式として等しいことを確かめる。
 rows = [
     (1 + rr**2, None),
     (g**2, g**2 - (1 + rr**2)),        # det_A_general_theta を右辺から左辺へ（g^2 = 1 + r^2）
     (ce**2, g - ce),                    # gamma_at_zero_mode（g = cosh e(0)）
     (c0**2, ce - c0),                   # 仮定 e(0) = 0
-    (c0**2 - s0**2, s0),                # sinh_zero（sinh 0 = 0、0^2 = 0）
+    (c0**2 - 0, None),                  # ℝ で a - 0 = a を右辺から左辺へ
+    (c0**2 - P(0)**2, None),            # real_zero_times_is_zero（0·0 = 0）を右辺から左辺へ
+    (c0**2 - s0**2, s0),                # sinh_zero を右辺から左辺へ
     (P(1), c0**2 - s0**2 - 1),          # cosh_sinh_basic_properties (2)（x → 0）
 ]
-names = ["det_A_general_theta を右辺から左辺へ", "gamma_at_zero_mode", "仮定 e(0) = 0", "sinh_zero と 0^2 = 0",
-         "cosh_sinh_basic_properties (2)（x → 0）"]
+names = ["det_A_general_theta を右辺から左辺へ", "gamma_at_zero_mode", "仮定 e(0) = 0", "a - 0 = a を右辺から左辺へ",
+         "real_zero_times_is_zero を右辺から左辺へ", "sinh_zero を右辺から左辺へ", "cosh_sinh_basic_properties (2)（x → 0）"]
 for j in range(1, len(rows)):
     prev, cur = rows[j-1][0], rows[j][0]
     rel = rows[j][1]
-    rep.check((prev - cur) in P.ideal([rel]) and prev != cur,
-              f"(⇐) 第 {j} 行 = 第 {j+1} 行（{names[j-1]} の関係のイデアルで一致し、関係なしでは異なる）")
+    if rel is None:
+        rep.check(prev == cur, f"(⇐) 第 {j} 行 = 第 {j+1} 行（{names[j-1]}。多項式として等しい）")
+    else:
+        rep.check((prev - cur) in P.ideal([rel]) and prev != cur,
+                  f"(⇐) 第 {j} 行 = 第 {j+1} 行（{names[j-1]} の関係のイデアルで一致し、関係なしでは異なる）")
 # 関係の中身
 E = FractionField(PolynomialRing(QQ, 'E')).gen()
 coshE = (E + 1/E) / 2; sinhE = (E - 1/E) / 2
 rep.check(coshE**2 - sinhE**2 == 1, "cosh^2 u - sinh^2 u = 1（exp u = E の QQ(E)。cosh_sinh_basic_properties (2) の中身）")
 rep.check(coshE.subs(E=1) == 1 and sinhE.subs(E=1) == 0, "cosh 0 = 1、sinh 0 = 0（exp 0 = 1。sinh_zero）")
-# (⇐) の後半: r^2 = 0（両辺から 1 を引く）、r ≥ 0 と零因子が無いことから r = 0
+# (⇐) の含意の鎖: 1 + r^2 = 1 ⇒ r^2 = 0（両辺から 1 を引く）⇒ r = 0（零因子が無い）⇒ γ_2(θ_M) = 0（abs_basic_properties (3)）
 Q = PolynomialRing(QQ, 'rr'); rq = Q.gen()
-rep.check((1 + rq**2) - 1 == rq**2 and Q.ideal([rq**2]).radical() == Q.ideal([rq]), "1 + r^2 = 1 から r^2 = 0、r^2 = 0 の解は r = 0 だけ（根基 (r)）")
-# (⇒): r = 0 から g^2 = 1 + 0^2 = 1、g > 0 と g^2 = 1^2 から g = 1（(g - 1)(g + 1) = 0 で g + 1 > 0）
+rep.check((1 + rq**2) - 1 == rq**2, "(⇐) 含意 第 2 行: 1 + r^2 = 1 の両辺から 1 を引くと r^2 = 0")
+rep.check(Q.ideal([rq**2]).radical() == Q.ideal([rq]), "(⇐) 含意 第 3 行: r·r = 0 の解は r = 0 だけ（根基 (r)。零因子が無い）")
+# (⇒) の含意の鎖: r = 0 ⇒ g^2 = 1 + 0^2 ⇒ g^2 = 1 + 0 ⇒ g^2 = 1 ⇒ g^2 = 1^2 ⇒ g = 1
 G = PolynomialRing(QQ, 'gg'); gg = G.gen()
-rep.check(1 + QQ(0)**2 == 1 and gg**2 - 1 == (gg - 1)*(gg + 1), "(⇒) g^2 = 1 + 0^2 = 1、g^2 - 1^2 = (g - 1)(g + 1)（cosh_sinh_basic_properties (4) の中身）")
-rep.check([rt for rt, _ in (gg**2 - 1).roots(QQ) if rt > 0] == [1], "(⇒) g^2 = 1 の正の根は g = 1 だけ")
-rep.check(arccosh_w(1) == 1, "(⇒) arccosh(1) = log(1 + √(1 - 1)) = log 1（def_arccosh の w = 1。arccosh_properties (4)）")
-rep.check(-QQ(0) == 0, "(⇒) e(0) < 0 の場合: -e(0) = 0 なら e(0) = -0 = 0 で e(0) < 0 に反する")
+rep.check(QQ(0)**2 == QQ(0)*QQ(0) == 0, "(⇒) 含意 第 4 行: 0^2 = 0·0 = 0（real_zero_times_is_zero）")
+rep.check(1 + QQ(0) == 1 and QQ(1)**2 == 1, "(⇒) 含意 第 5・6 行: 1 + 0 = 1（加法の単位元）、1 = 1·1 = 1^2（乗法の単位元）")
+rep.check(gg**2 - 1 == (gg - 1)*(gg + 1), "(⇒) 含意 第 7 行: g^2 - 1^2 = (g - 1)(g + 1)（cosh_sinh_basic_properties (4) の中身）")
+rep.check([rt for rt, _ in (gg**2 - 1).roots(QQ) if rt > 0] == [1], "(⇒) 含意 第 7 行: g^2 = 1^2 の正の根は g = 1 だけ")
+rep.check(arccosh_w(1) == 1, "(⇒) |e(0)| の鎖の第 4 行: arccosh(1) = log(1 + √(1 - 1)) = log 1（def_arccosh の w = 1。arccosh_properties (4)）")
+# e(0) の符号の場合分けの鎖（|e(0)| = 0 のとき）。def_real_absolute_value を QQ の標本で書き下して確かめる。
+def real_abs(q):
+    return q if q >= 0 else -q
+ok_case = True
+for e0 in [QQ(0), QQ(3)/7, QQ(-2)/5, QQ(5), QQ(-11)]:
+    if e0 >= 0:
+        ok_case = ok_case and e0 == real_abs(e0)
+    else:
+        ok_case = ok_case and e0 == -(-e0) and -(-e0) == -real_abs(e0)
+    ok_case = ok_case and ((real_abs(e0) == 0) == (e0 == 0))
+rep.check(ok_case, "場合分けの鎖: e(0) ≥ 0 で e(0) = |e(0)|、e(0) < 0 で e(0) = -(-e(0)) = -|e(0)|。|e(0)| = 0 となるのは e(0) = 0 だけ（標本 5 個）")
+rep.check(-QQ(0) == 0, "e(0) < 0 の場合の鎖の第 4 行: -0 = 0（real_negation_of_zero_is_zero）")
 
 # 主張の一般の点での裏取り: 零モードでは exp(iθ_M) = 1、cos θ_M = 1、sin θ_M = 0 なので γ_2(θ_M) = i s_2^*(c_1 - s_1 c_2)
 R = FractionField(PolynomialRing(QQ, 'Y,Z'))

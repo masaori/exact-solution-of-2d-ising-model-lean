@@ -1,25 +1,31 @@
 == gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy
+PASS (2) の鎖の第 2・3 行: i(-θ) = -(iθ) = (-i)θ（QQ(i)[θ]。対照: iθ とは異なる）
 PASS (Y,Z)=(2,3): c_2^* = s_2^* c_2
 PASS (Y,Z)=(2,3): 準備の実数の鎖の各行が等しく sinh e(0) に着く（e(0) の符号 0）
 PASS M=2: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(2,3), M=2: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(2,3), M=2: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=2: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(2,3), M=2: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=3: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(2,3), M=3: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(2,3), M=3: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=3: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(2,3), M=3: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=4: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(2,3), M=4: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(2,3), M=4: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=4: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(2,3), M=4: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=5: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(2,3), M=5: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(2,3), M=5: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=5: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(2,3), M=5: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=6: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(2,3), M=6: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(2,3), M=6: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=6: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(2,3), M=6: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(2,3): μ = 1（M=4）では γ_2(θ_1) ≠ i sinh e(0)
 PASS (Y,Z)=(3,2): c_2^* = s_2^* c_2
@@ -27,22 +33,27 @@ PASS (Y,Z)=(3,2): 準備の実数の鎖の各行が等しく sinh e(0) に着く
 PASS M=2: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3,2), M=2: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3,2), M=2: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=2: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3,2), M=2: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=3: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3,2), M=3: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3,2), M=3: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=3: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3,2), M=3: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=4: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3,2), M=4: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3,2), M=4: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=4: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3,2), M=4: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=5: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3,2), M=5: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3,2), M=5: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=5: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3,2), M=5: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=6: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3,2), M=6: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3,2), M=6: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=6: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3,2), M=6: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(3,2): μ = 1（M=4）では γ_2(θ_1) ≠ i sinh e(0)
 PASS (Y,Z)=(3/2,5): c_2^* = s_2^* c_2
@@ -50,22 +61,27 @@ PASS (Y,Z)=(3/2,5): 準備の実数の鎖の各行が等しく sinh e(0) に着�
 PASS M=2: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3/2,5), M=2: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3/2,5), M=2: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=2: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3/2,5), M=2: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=3: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3/2,5), M=3: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3/2,5), M=3: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=3: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3/2,5), M=3: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=4: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3/2,5), M=4: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3/2,5), M=4: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=4: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3/2,5), M=4: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=5: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3/2,5), M=5: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3/2,5), M=5: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=5: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3/2,5), M=5: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=6: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3/2,5), M=6: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3/2,5), M=6: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=6: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3/2,5), M=6: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(3/2,5): μ = 1（M=4）では γ_2(θ_1) ≠ i sinh e(0)
 PASS (Y,Z)=(8,9/7): c_2^* = s_2^* c_2
@@ -73,22 +89,27 @@ PASS (Y,Z)=(8,9/7): 準備の実数の鎖の各行が等しく sinh e(0) に着�
 PASS M=2: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(8,9/7), M=2: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(8,9/7), M=2: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=2: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(8,9/7), M=2: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=3: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(8,9/7), M=3: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(8,9/7), M=3: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=3: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(8,9/7), M=3: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=4: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(8,9/7), M=4: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(8,9/7), M=4: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=4: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(8,9/7), M=4: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=5: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(8,9/7), M=5: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(8,9/7), M=5: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=5: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(8,9/7), M=5: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS M=6: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(8,9/7), M=6: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(8,9/7), M=6: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=6: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(8,9/7), M=6: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(8,9/7): μ = 1（M=4）では γ_2(θ_1) ≠ i sinh e(0)
 PASS (Y,Z)=(3/2,3): c_2^* = s_2^* c_2
@@ -96,26 +117,31 @@ PASS (Y,Z)=(3/2,3): 準備の実数の鎖の各行が等しく sinh e(0) に着�
 PASS M=2: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3/2,3), M=2: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3/2,3), M=2: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=2: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3/2,3), M=2: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(3/2,3), M=2: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=3: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3/2,3), M=3: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3/2,3), M=3: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=3: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3/2,3), M=3: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(3/2,3), M=3: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=4: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3/2,3), M=4: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3/2,3), M=4: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=4: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3/2,3), M=4: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(3/2,3), M=4: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=5: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3/2,3), M=5: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3/2,3), M=5: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=5: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3/2,3), M=5: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(3/2,3), M=5: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=6: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(3/2,3), M=6: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(3/2,3), M=6: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=6: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(3/2,3), M=6: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(3/2,3), M=6: γ_2(θ_M) ≠ -i sinh e(0)
 PASS 対照 (Y,Z)=(3/2,3): μ = 1（M=4）では γ_2(θ_1) ≠ i sinh e(0)
@@ -124,26 +150,31 @@ PASS (Y,Z)=(5/4,2): 準備の実数の鎖の各行が等しく sinh e(0) に着�
 PASS M=2: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(5/4,2), M=2: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(5/4,2), M=2: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=2: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(5/4,2), M=2: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(5/4,2), M=2: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=3: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(5/4,2), M=3: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(5/4,2), M=3: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=3: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(5/4,2), M=3: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(5/4,2), M=3: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=4: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(5/4,2), M=4: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(5/4,2), M=4: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=4: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(5/4,2), M=4: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(5/4,2), M=4: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=5: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(5/4,2), M=5: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(5/4,2), M=5: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=5: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(5/4,2), M=5: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(5/4,2), M=5: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=6: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(5/4,2), M=6: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(5/4,2), M=6: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=6: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(5/4,2), M=6: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(5/4,2), M=6: γ_2(θ_M) ≠ -i sinh e(0)
 PASS 対照 (Y,Z)=(5/4,2): μ = 1（M=4）では γ_2(θ_1) ≠ i sinh e(0)
@@ -152,26 +183,31 @@ PASS (Y,Z)=(101/100,7): 準備の実数の鎖の各行が等しく sinh e(0) に
 PASS M=2: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(101/100,7), M=2: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(101/100,7), M=2: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=2: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(101/100,7), M=2: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(101/100,7), M=2: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=3: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(101/100,7), M=3: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(101/100,7), M=3: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=3: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(101/100,7), M=3: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(101/100,7), M=3: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=4: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(101/100,7), M=4: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(101/100,7), M=4: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=4: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(101/100,7), M=4: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(101/100,7), M=4: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=5: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(101/100,7), M=5: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(101/100,7), M=5: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=5: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(101/100,7), M=5: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(101/100,7), M=5: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=6: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(101/100,7), M=6: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(101/100,7), M=6: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=6: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(101/100,7), M=6: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(101/100,7), M=6: γ_2(θ_M) ≠ -i sinh e(0)
 PASS 対照 (Y,Z)=(101/100,7): μ = 1（M=4）では γ_2(θ_1) ≠ i sinh e(0)
@@ -180,26 +216,31 @@ PASS (Y,Z)=(4,3): 準備の実数の鎖の各行が等しく sinh e(0) に着く
 PASS M=2: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(4,3), M=2: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(4,3), M=2: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=2: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(4,3), M=2: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(4,3), M=2: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=3: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(4,3), M=3: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(4,3), M=3: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=3: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(4,3), M=3: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(4,3), M=3: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=4: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(4,3), M=4: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(4,3), M=4: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=4: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(4,3), M=4: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(4,3), M=4: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=5: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(4,3), M=5: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(4,3), M=5: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=5: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(4,3), M=5: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(4,3), M=5: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=6: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(4,3), M=6: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(4,3), M=6: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=6: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(4,3), M=6: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(4,3), M=6: γ_2(θ_M) ≠ -i sinh e(0)
 PASS 対照 (Y,Z)=(4,3): μ = 1（M=4）では γ_2(θ_1) ≠ i sinh e(0)
@@ -208,26 +249,31 @@ PASS (Y,Z)=(9,9/8): 準備の実数の鎖の各行が等しく sinh e(0) に着�
 PASS M=2: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(9,9/8), M=2: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(9,9/8), M=2: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=2: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(9,9/8), M=2: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(9,9/8), M=2: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=3: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(9,9/8), M=3: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(9,9/8), M=3: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=3: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(9,9/8), M=3: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(9,9/8), M=3: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=4: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(9,9/8), M=4: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(9,9/8), M=4: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=4: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(9,9/8), M=4: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(9,9/8), M=4: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=5: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(9,9/8), M=5: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(9,9/8), M=5: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=5: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(9,9/8), M=5: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(9,9/8), M=5: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=6: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(9,9/8), M=6: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(9,9/8), M=6: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=6: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(9,9/8), M=6: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(9,9/8), M=6: γ_2(θ_M) ≠ -i sinh e(0)
 PASS 対照 (Y,Z)=(9,9/8): μ = 1（M=4）では γ_2(θ_1) ≠ i sinh e(0)
@@ -236,28 +282,33 @@ PASS (Y,Z)=(50,21/20): 準備の実数の鎖の各行が等しく sinh e(0) に�
 PASS M=2: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(50,21/20), M=2: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(50,21/20), M=2: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=2: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(50,21/20), M=2: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(50,21/20), M=2: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=3: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(50,21/20), M=3: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(50,21/20), M=3: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=3: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(50,21/20), M=3: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(50,21/20), M=3: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=4: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(50,21/20), M=4: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(50,21/20), M=4: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=4: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(50,21/20), M=4: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(50,21/20), M=4: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=5: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(50,21/20), M=5: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(50,21/20), M=5: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=5: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(50,21/20), M=5: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(50,21/20), M=5: γ_2(θ_M) ≠ -i sinh e(0)
 PASS M=6: cos θ_M = 1, sin θ_M = 0, exp(±iθ_M) = 1
 PASS (Y,Z)=(50,21/20), M=6: (1) γ_2(θ_M) = i sinh e(0)
 PASS (Y,Z)=(50,21/20), M=6: (2) γ_2(-θ_M) = i sinh e(0)
+PASS M=6: (2) の鎖の第 2・3 行: exp(i(-θ_M)) と exp((-i)θ_M) の値が一致
 PASS (Y,Z)=(50,21/20), M=6: (1) の鎖の要所（位相と cos・sin の値の代入 → 実数の鎖）
 PASS 対照 (Y,Z)=(50,21/20), M=6: γ_2(θ_M) ≠ -i sinh e(0)
 PASS 対照 (Y,Z)=(50,21/20): μ = 1（M=4）では γ_2(θ_1) ≠ i sinh e(0)
--- gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy: 260/260 PASS
+-- gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy: 311/311 PASS
 RESULT: PASS

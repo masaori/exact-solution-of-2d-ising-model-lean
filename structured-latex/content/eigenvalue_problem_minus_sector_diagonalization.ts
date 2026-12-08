@@ -2328,6 +2328,12 @@ X^{k+1}P
           math(String.raw`\mu \neq \bar\mu`),
           "）の対に分かれる。",
         ],
+        [
+          math(String.raw`\text{共役添字の対合：}\quad \mu \in \hat{\mathcal{M}} \implies \bar{\bar\mu} = \mu`),
+          "（左辺は、共役添字の閉性による ",
+          math(String.raw`\bar\mu \in \hat{\mathcal{M}}`),
+          " の共役添字）。",
+        ],
       ]),
     ],
     proof: [
@@ -2453,8 +2459,43 @@ X^{k+1}P
         math(String.raw`\bar\mu = \mu`),
         "。",
       ]),
+      paragraph([
+        "共役添字の対合。",
+        math(String.raw`\mu = M_{\mathrm{col}}`),
+        " の場合。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\bar{\bar\mu}
+&= \overline{M_{\mathrm{col}}}
+&&(\because\ \text{共役添字の定め方の}\ \mu = M_{\mathrm{col}}\ \text{の場合}\ \bar\mu = M_{\mathrm{col}})\\
+&= M_{\mathrm{col}}
+&&(\because\ \text{共役添字の定め方の}\ \mu = M_{\mathrm{col}}\ \text{の場合})\\
+&= \mu
+&&(\because\ \mu = M_{\mathrm{col}})
+\end{aligned}`),
+      paragraph([
+        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
+        " の場合。共役添字の閉性より ",
+        math(String.raw`\bar\mu \in \hat{\mathcal{M}}^{\circ}`),
+        " である。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\bar{\bar\mu}
+&= M_{\mathrm{col}} - \bar\mu
+&&(\because\ \text{共役添字の定め方の}\ \hat{\mathcal{M}}^{\circ}\ \text{の場合を}\ \bar\mu \in \hat{\mathcal{M}}^{\circ}\ \text{に})\\
+&= M_{\mathrm{col}} - \left(M_{\mathrm{col}} - \mu\right)
+&&(\because\ \text{共役添字の定め方の}\ \hat{\mathcal{M}}^{\circ}\ \text{の場合を}\ \mu \in \hat{\mathcal{M}}^{\circ}\ \text{に})\\
+&= M_{\mathrm{col}} + \left(-M_{\mathrm{col}} + \mu\right)
+&&(\because\ \mathbb{Z}\ \text{で}\ -(a - b) = -a + b\ (a \to M_{\mathrm{col}},\ b \to \mu))\\
+&= \left(M_{\mathrm{col}} + \left(-M_{\mathrm{col}}\right)\right) + \mu
+&&(\because\ \mathbb{Z}\ \text{の加法の結合律})\\
+&= 0 + \mu
+&&(\because\ -M_{\mathrm{col}}\ \text{は}\ \mathbb{Z}\ \text{における}\ M_{\mathrm{col}}\ \text{の加法の逆元})\\
+&= \mu
+&&(\because\ 0\ \text{は}\ \mathbb{Z}\ \text{の加法の単位元})
+\end{aligned}`),
     ],
-    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの添字の対 μ ↔ M − μ と零モード μ = M（θ = 0 と同じ位相）、M が偶数のときの μ = M/2 を、(+) の側の def_check_index_set と同じ形で書いた。(+) の側の共役添字 M + 1 − μ は 𝓜̌ の全体で閉じるが、(−) の側の M − μ は μ = M で 0 になって 𝓜̂ から出るので、零モードだけ自分自身を共役添字にした。"] },
+    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの添字の対 μ ↔ M − μ と零モード μ = M（θ = 0 と同じ位相）、M が偶数のときの μ = M/2 を、(+) の側の def_check_index_set と同じ形で書いた。(+) の側の共役添字 M + 1 − μ は 𝓜̌ の全体で閉じるが、(−) の側の M − μ は μ = M で 0 になって 𝓜̂ から出るので、零モードだけ自分自身を共役添字にした。", "2026-12-08（本文3c のレビューの直し）: action_of_T_hat_Vprime_on_hat_psi の証明の冒頭で対の判定から導いていた対合 μ̄̄ = μ を、この定義の性質の一つとして置き、その証明を場合ごとの鎖で書いた。"] },
   },
   {
     id: "minus_sector_claim_conjugate_index_of_hat_Z_Y",
@@ -8625,9 +8666,12 @@ s_1c_2
         "（",
         ref("cosine_zero"),
         "）である。",
-        math(String.raw`\gamma_1(0)`),
-        " から始める。",
+        math(String.raw`t := |e(0)| \in \mathbb{R}_{\geq 0}`),
+        "（",
+        ref("def_real_absolute_value"),
+        "）と置く。",
       ]),
+      paragraph(["第一の等式。"]),
       displayMath(String.raw`\begin{aligned}
 \gamma_1(0)
 &= c_1c_2^* - s_1s_2^*\cos 0
@@ -8639,7 +8683,7 @@ s_1c_2
 &= \cosh 2K_1\cosh 2K_2^* - \sinh 2K_1\sinh 2K_2^*
 &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations})\\
 &= \cosh\left(2K_1-2K_2^*\right)
-&&(\because\ \blkref{cosh_addition_formula}\ \text{の複号}\ -\ \text{を}\ x=2K_1,\ y=2K_2^*\ \text{に適用})\\
+&&(\because\ \blkref{cosh_addition_formula}\ \text{の複号}\ -\ (x \to 2K_1,\ y \to 2K_2^*)\ \text{を右辺から左辺へ})\\
 &= \cosh\left(-\left(2K_1-2K_2^*\right)\right)
 &&\bigl(\because\ \blkref{cosh_is_even}\ (x \to 2K_1-2K_2^*)\ \text{を右辺から左辺へ}\bigr)\\
 &= \cosh\left(2K_2^*-2K_1\right)
@@ -8650,31 +8694,31 @@ s_1c_2
 &&(\because\ \blkref{def_zero_mode_energy})
 \end{aligned}`),
       paragraph([
-        "これが第一の等式である。次に ",
-        math(String.raw`t := |e(0)| \in \mathbb{R}_{\geq 0}`),
-        "（",
-        ref("def_real_absolute_value"),
-        "）と置き、",
+        "第二の等式。まず ",
         math(String.raw`\cosh t = \cosh e(0)`),
-        " を示す。",
-        math(String.raw`e(0) \geq 0`),
-        " なら ",
+        " を ",
         ref("def_real_absolute_value"),
-        " より ",
-        math(String.raw`t = e(0)`),
-        " なので明らかである。",
+        " の二つの場合に分けて示す。",
+        math(String.raw`e(0) \geq 0`),
+        " の場合。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\cosh t
+&= \cosh e(0)
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{の}\ q \geq 0\ \text{の場合}\ (q \to e(0))\ \text{の}\ t = e(0)\bigr)
+\end{aligned}`),
+      paragraph([
         math(String.raw`e(0) < 0`),
-        " なら",
+        " の場合。",
       ]),
       displayMath(String.raw`\begin{aligned}
 \cosh t
 &= \cosh\left(-e(0)\right)
-&&(\because\ \blkref{def_real_absolute_value}\ \text{の}\ q < 0\ \text{の場合}\ (q \to e(0)))\\
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{の}\ q < 0\ \text{の場合}\ (q \to e(0))\bigr)\\
 &= \cosh e(0)
 &&\bigl(\because\ \blkref{cosh_is_even}\ (x \to e(0))\bigr)
 \end{aligned}`),
       paragraph([
-        "である。",
         ref("gamma1_lower_bound_all_theta"),
         " より ",
         math(String.raw`\gamma_1(0) \geq 1`),
@@ -8690,15 +8734,12 @@ s_1c_2
 &\Longrightarrow\ t = \mathrm{arccosh}\left(\gamma_1(0)\right)
 &&\bigl(\because\ \blkref{arccosh_properties}\ (3)\ (y \to \gamma_1(0))\bigr)\\
 &\Longrightarrow\ t = \gamma(0)
-&&\bigl(\because\ \blkref{def_gamma_theta}\ (\theta \to 0)\bigr)
+&&\bigl(\because\ \blkref{def_gamma_theta}\ (\theta \to 0)\ \text{を右辺から左辺へ}\bigr)\\
+&\Longrightarrow\ \gamma(0) = |e(0)|
+&&(\because\ t := |e(0)|)
 \end{aligned}`),
-      paragraph([
-        "よって ",
-        math(String.raw`\gamma(0) = t = |e(0)|`),
-        " である。",
-      ]),
     ],
-    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートで零モードのエネルギーを |2K_1 − 2K_2^*| と書いていたところを、gamma1_lower_bound_all_theta の鎖（θ = 0 で等号）と cosh の偶性から γ(0) = |e(0)| として示した。"] },
+    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートで零モードのエネルギーを |2K_1 − 2K_2^*| と書いていたところを、gamma1_lower_bound_all_theta の鎖（θ = 0 で等号）と cosh の偶性から γ(0) = |e(0)| として示した。", "2026-12-08（本文2 のレビューの直し）: cosh_addition_formula の行に、主張の右辺から左辺へ使う向きを書いた。e(0) ≥ 0 の場合を「明らか」で済ませていたのを鎖の行にし、二つの場合と含意の鎖を「第二の等式」の下にまとめ、t の置き方を準備に移した。鎖の最後に γ(0) = |e(0)| の行を足した。主張は変えていない。"] },
   },
   {
     id: "minus_sector_claim_gamma_at_zero_mode",
@@ -8814,6 +8855,10 @@ s_1c_2
         ref("gamma_at_zero_mode"),
         " より ",
         math(String.raw`g = \cosh e(0)`),
+        "、",
+        ref("gamma1_lower_bound_all_theta"),
+        " より ",
+        math(String.raw`g \geq 1 > 0`),
         " である。示すのは同値な対偶 ",
         math(String.raw`\gamma_2(\theta_{M_{\mathrm{col}}}) = 0_{\mathbb{C}} \iff e(0) = 0`),
         " である。",
@@ -8832,54 +8877,47 @@ s_1c_2
 &&(\because\ \blkref{gamma_at_zero_mode})\\
 &= \left(\cosh 0\right)^2
 &&(\because\ \text{仮定}\ e(0) = 0)\\
+&= \left(\cosh 0\right)^2 - 0
+&&(\because\ \mathbb{R}\ \text{で}\ a - 0 = a\ (a \to (\cosh 0)^2)\ \text{を右辺から左辺へ。}\blkref{set_and_algebra_notation})\\
+&= \left(\cosh 0\right)^2 - 0^2
+&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0)\ \text{を右辺から左辺へ}\bigr)\\
 &= \left(\cosh 0\right)^2 - \left(\sinh 0\right)^2
-&&\bigl(\because\ \blkref{sinh_zero}\ \text{の}\ \sinh 0 = 0\ \text{と}\ 0^2 = 0\bigr)\\
+&&\bigl(\because\ \blkref{sinh_zero}\ \text{を右辺から左辺へ}\bigr)\\
 &= 1
 &&\bigl(\because\ \blkref{cosh_sinh_basic_properties}\ (2)\ (x \to 0)\bigr)
 \end{aligned}`),
-      paragraph([
-        "よって ",
-        math(String.raw`r^2 = 0`),
-        "（両辺から ",
-        math(String.raw`1`),
-        " を引く）であり、",
-        math(String.raw`r \geq 0`),
-        " と ",
-        math(String.raw`\mathbb{R}`),
-        " に零因子が無いことから ",
-        math(String.raw`r = 0`),
-        "、",
-        ref("abs_basic_properties"),
-        " (3) から ",
-        math(String.raw`\gamma_2(\theta_{M_{\mathrm{col}}}) = 0_{\mathbb{C}}`),
-        " である。",
-      ]),
+      displayMath(String.raw`\begin{aligned}
+&1 + r^2 = 1
+&&(\because\ \text{直前の鎖})\\
+&\Longrightarrow\ r^2 = 0
+&&(\because\ \mathbb{R}\ \text{で両辺から}\ 1\ \text{を引く})\\
+&\Longrightarrow\ r = 0
+&&(\because\ \mathbb{R}\ \text{は体で零因子を持たない。}r\,r = 0\ \text{から}\ r = 0\text{。}\blkref{set_and_algebra_notation})\\
+&\Longrightarrow\ \gamma_2(\theta_{M_{\mathrm{col}}}) = 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{abs_basic_properties}\ (3)\ (z \to \gamma_2(\theta_{M_{\mathrm{col}}}))\bigr)
+\end{aligned}`),
       paragraph([
         math(String.raw`(\Rightarrow)`),
         " ",
         math(String.raw`\gamma_2(\theta_{M_{\mathrm{col}}}) = 0_{\mathbb{C}}`),
-        " とすると ",
-        ref("abs_basic_properties"),
-        " (3) から ",
-        math(String.raw`r = 0`),
-        " で、",
-        math(String.raw`g^2 = 1 + 0^2 = 1`),
-        " である。",
-        ref("gamma1_lower_bound_all_theta"),
-        " より ",
-        math(String.raw`g \geq 1 > 0`),
-        " であり、",
-        math(String.raw`1 > 0`),
-        " と ",
-        math(String.raw`g^2 = 1^2`),
-        " に ",
-        ref("cosh_sinh_basic_properties"),
-        " (4)（",
-        math(String.raw`a \to g,\ b \to 1`),
-        "）を使って ",
-        math(String.raw`g = 1`),
-        " を得る。したがって",
+        " とする。",
       ]),
+      displayMath(String.raw`\begin{aligned}
+&\gamma_2(\theta_{M_{\mathrm{col}}}) = 0_{\mathbb{C}}
+&&(\because\ \text{仮定})\\
+&\Longrightarrow\ r = 0
+&&\bigl(\because\ \blkref{abs_basic_properties}\ (3)\ (z \to \gamma_2(\theta_{M_{\mathrm{col}}}))\bigr)\\
+&\Longrightarrow\ g^2 = 1 + 0^2
+&&\bigl(\because\ \text{準備の}\ g^2 = 1 + r^2\ (\blkref{det_A_general_theta})\bigr)\\
+&\Longrightarrow\ g^2 = 1 + 0
+&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0)\bigr)\\
+&\Longrightarrow\ g^2 = 1
+&&(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元。}\blkref{set_and_algebra_notation})\\
+&\Longrightarrow\ g^2 = 1^2
+&&(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元}\ 1\cdot 1 = 1\ \text{を右辺から左辺へ。}\blkref{set_and_algebra_notation})\\
+&\Longrightarrow\ g = 1
+&&\bigl(\because\ \blkref{cosh_sinh_basic_properties}\ (4)\ (a \to g,\ b \to 1)\text{。準備の}\ g > 0\ \text{と}\ 1 > 0\bigr)
+\end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 |e(0)|
 &= \gamma(\theta_{M_{\mathrm{col}}})
@@ -8887,31 +8925,47 @@ s_1c_2
 &= \mathrm{arccosh}(g)
 &&(\because\ \blkref{def_gamma_theta})\\
 &= \mathrm{arccosh}(1)
-&&(\because\ g = 1)\\
+&&(\because\ \text{直前の含意の}\ g = 1)\\
 &= 0
 &&\bigl(\because\ \blkref{arccosh_properties}\ (4)\bigr)
 \end{aligned}`),
       paragraph([
-        "である。",
         ref("def_real_absolute_value"),
-        " より、",
+        " の二つの場合に分ける。",
         math(String.raw`e(0) \geq 0`),
-        " なら ",
-        math(String.raw`e(0) = |e(0)| = 0`),
-        "、",
+        " の場合。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+e(0)
+&= |e(0)|
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{の}\ q \geq 0\ \text{の場合}\ (q \to e(0))\ \text{を右辺から左辺へ}\bigr)\\
+&= 0
+&&(\because\ \text{直前の鎖})
+\end{aligned}`),
+      paragraph([
         math(String.raw`e(0) < 0`),
-        " なら ",
-        math(String.raw`-e(0) = |e(0)| = 0`),
-        " で ",
-        math(String.raw`e(0) = -0 = 0`),
-        " となり、後者は ",
-        math(String.raw`e(0) < 0`),
-        " に反する。よって ",
+        " の場合。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+e(0)
+&= -\left(-e(0)\right)
+&&\bigl(\because\ \blkref{real_double_negation}\ (a \to e(0))\ \text{を右辺から左辺へ}\bigr)\\
+&= -|e(0)|
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{の}\ q < 0\ \text{の場合}\ (q \to e(0))\ \text{を右辺から左辺へ}\bigr)\\
+&= -0
+&&(\because\ |e(0)| = 0\ \text{の鎖})\\
+&= 0
+&&\bigl(\because\ \blkref{real_negation_of_zero_is_zero}\bigr)
+\end{aligned}`),
+      paragraph([
+        "どちらの場合も ",
         math(String.raw`e(0) = 0`),
-        " である。",
+        " である（後者の場合は ",
+        math(String.raw`e(0) < 0`),
+        " と両立しないので、実際には起こらない）。",
       ]),
     ],
-    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの「臨界条件」（γ_2(θ_M) = 0 となるのは臨界点に限る）を、det_A_general_theta と gamma_at_zero_mode から e(0) = 0 との同値として示した。"] },
+    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの「臨界条件」（γ_2(θ_M) = 0 となるのは臨界点に限る）を、det_A_general_theta と gamma_at_zero_mode から e(0) = 0 との同値として示した。", "2026-12-08（本文2 のレビューの直し）: 主張の末尾の「すなわち零モードの A(θ_M) の非対角成分が消えるのは K_1 = K_2^* のときに限る」は証明が無く、後の証明も使わないので、参照用ノート note_gamma_2_at_zero_mode_nonzero_iff_off_diagonal へ証明を付けて移した。(⇐)(⇒) の文で書いていた導出（r^2 = 0 ⇒ r = 0、g^2 = 1 ⇒ g = 1）を含意の鎖にし、(cosh 0)^2 = (cosh 0)^2 − (sinh 0)^2 の行を 3 行に割り、e(0) の符号の場合分けを場合ごとの鎖にした。主張と証明の筋は変えていない。"] },
   },
   {
     id: "minus_sector_claim_A_theta_zero_mode_identity_when_zero_mode_energy_vanishes",
@@ -8956,19 +9010,43 @@ s_1c_2
         "準備。",
         math(String.raw`\theta := \theta_{M_{\mathrm{col}}} \in \mathbb{R}`),
         " と略記する。",
-        ref("gamma_2_at_zero_mode_nonzero_iff"),
-        " の対偶から ",
-        math(String.raw`\gamma_2(\theta) = 0_{\mathbb{C}}`),
-        "、",
-        ref("gamma_at_zero_mode"),
-        " から ",
-        math(String.raw`\gamma(\theta) = |e(0)| = |0| = 0`),
-        "（",
-        ref("def_real_absolute_value"),
-        " の ",
-        math(String.raw`q = 0 \geq 0`),
-        " の場合）である。",
       ]),
+      displayMath(String.raw`\begin{aligned}
+&e(0) = 0
+&&(\because\ \text{仮定})\\
+&\Longrightarrow\ \gamma_2(\theta) = 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{gamma_2_at_zero_mode_nonzero_iff}\ \text{の対偶}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\gamma(\theta)
+&= |e(0)|
+&&\bigl(\because\ \blkref{gamma_at_zero_mode}\bigr)\\
+&= |0|
+&&(\because\ \text{仮定}\ e(0) = 0)\\
+&= 0
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{の}\ q \geq 0\ \text{の場合}\ (q \to 0)\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\left(\cosh 0\right)^2
+&= \left(\left(\cosh 0\right)^2 - \left(\sinh 0\right)^2\right) + \left(\sinh 0\right)^2
+&&(\because\ \mathbb{R}\ \text{で}\ a = (a - b) + b\ (a \to (\cosh 0)^2,\ b \to (\sinh 0)^2)\text{。}\blkref{set_and_algebra_notation})\\
+&= 1 + \left(\sinh 0\right)^2
+&&\bigl(\because\ \blkref{cosh_sinh_basic_properties}\ (2)\ (x \to 0)\bigr)\\
+&= 1 + 0^2
+&&\bigl(\because\ \blkref{sinh_zero}\bigr)\\
+&= 1 + 0
+&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0)\bigr)\\
+&= 1
+&&(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元。}\blkref{set_and_algebra_notation})\\
+&= 1^2
+&&(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元}\ 1\cdot 1 = 1\ \text{を右辺から左辺へ。}\blkref{set_and_algebra_notation})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+&\left(\cosh 0\right)^2 = 1^2\ \land\ \cosh 0 > 0\ \land\ 1 > 0
+&&\bigl(\because\ \text{直前の鎖と}\ \blkref{cosh_sinh_basic_properties}\ (1)\ (x \to 0)\bigr)\\
+&\Longrightarrow\ \cosh 0 = 1
+&&\bigl(\because\ \blkref{cosh_sinh_basic_properties}\ (4)\ (a \to \cosh 0,\ b \to 1)\bigr)
+\end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \gamma_2(-\theta)
 &= -\overline{\gamma_2(\theta)}
@@ -8977,8 +9055,10 @@ s_1c_2
 &&(\because\ \gamma_2(\theta) = 0_{\mathbb{C}})\\
 &= -0_{\mathbb{C}}
 &&(\because\ \blkref{complex_conjugate_of_real_inclusion}\ \text{を}\ r = 0\ \text{で})\\
+&= (-1_{\mathbb{C}})\,0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{multiply_by_minus_one}\ (z \to 0_{\mathbb{C}})\bigr)\\
 &= 0_{\mathbb{C}}
-&&\bigl(\because\ \blkref{multiply_by_minus_one}\ \text{と}\ \blkref{complex_times_zero_is_zero}\bigr)
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z \to -1_{\mathbb{C}})\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \gamma_1(\theta)
@@ -8987,34 +9067,26 @@ s_1c_2
 &= \cosh 0
 &&(\because\ \gamma(\theta) = 0)\\
 &= 1
-&&\bigl(\because\ \blkref{cosh_sinh_basic_properties}\ (2)\ (x \to 0)\ \text{と}\ \blkref{sinh_zero}\bigr)
+&&(\because\ \text{上の含意の}\ \cosh 0 = 1)
 \end{aligned}`),
-      paragraph([
-        "最後の行は、",
-        math(String.raw`(\cosh 0)^2 = 1 + (\sinh 0)^2 = 1`),
-        " と ",
-        math(String.raw`\cosh 0 > 0`),
-        "（",
-        ref("cosh_sinh_basic_properties"),
-        " (1)）に ",
-        ref("cosh_sinh_basic_properties"),
-        " (4) を使ったものである。これらを ",
-        ref("def_gamma1_gamma2_of_theta"),
-        " の ",
-        math(String.raw`A(\theta)`),
-        " の表示に入れる。",
-      ]),
+      paragraph(["主張の左辺から"]),
       displayMath(String.raw`\begin{aligned}
 A(\theta)
 &= \begin{pmatrix} \gamma_1(\theta) & \gamma_2(\theta) \\ -\gamma_2(-\theta) & \gamma_1(\theta) \end{pmatrix}
 &&(\because\ \blkref{def_gamma1_gamma2_of_theta})\\
+&= \begin{pmatrix} (1)_{\mathbb{C}} & \gamma_2(\theta) \\ -\gamma_2(-\theta) & (1)_{\mathbb{C}} \end{pmatrix}
+&&(\because\ \gamma_1(\theta) = 1\ \text{を対角の 2 か所へ同時適用})\\
+&= \begin{pmatrix} (1)_{\mathbb{C}} & 0_{\mathbb{C}} \\ -\gamma_2(-\theta) & (1)_{\mathbb{C}} \end{pmatrix}
+&&(\because\ \gamma_2(\theta) = 0_{\mathbb{C}})\\
 &= \begin{pmatrix} (1)_{\mathbb{C}} & 0_{\mathbb{C}} \\ -0_{\mathbb{C}} & (1)_{\mathbb{C}} \end{pmatrix}
-&&(\because\ \text{上の三つの値})\\
+&&(\because\ \gamma_2(-\theta) = 0_{\mathbb{C}})\\
+&= \begin{pmatrix} (1)_{\mathbb{C}} & 0_{\mathbb{C}} \\ 0_{\mathbb{C}} & (1)_{\mathbb{C}} \end{pmatrix}
+&&\bigl(\because\ \gamma_2(-\theta)\ \text{の鎖の第 3 式から最後の式まで}\ -0_{\mathbb{C}} = 0_{\mathbb{C}}\bigr)\\
 &= \begin{pmatrix} 1_{\mathbb{C}} & 0_{\mathbb{C}} \\ 0_{\mathbb{C}} & 1_{\mathbb{C}} \end{pmatrix}
-&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\ 1_{\mathbb{C}} = (1)_{\mathbb{C}}\ \text{と}\ -0_{\mathbb{C}} = 0_{\mathbb{C}}\bigr)
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\ 1_{\mathbb{C}} = (1)_{\mathbb{C}}\ \text{を 2 か所へ同時適用}\bigr)
 \end{aligned}`),
     ],
-    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの A_theta_is_identity_when_gamma2_zero（記録）を、零モードで e(0) = 0 のときの主張として書き直した。"] },
+    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの A_theta_is_identity_when_gamma2_zero（記録）を、零モードで e(0) = 0 のときの主張として書き直した。", "2026-12-08（本文2 のレビューの直し）: γ_1(θ) の鎖の cosh 0 = 1 の行が二つの根拠を一行で引き、その導出を鎖の後の文で補っていたので、cosh 0 = 1 を準備の鎖と含意の鎖で示して引く形にした。準備の γ_2(θ) = 0 と γ(θ) = 0 も文から鎖にし、A(θ) の鎖の「上の三つの値」の行を値ごとの行に割り、−0_ℂ = 0_ℂ と 1_ℂ = (1)_ℂ の行を分けた。γ_2(−θ) の鎖の最後の行（multiply_by_minus_one と complex_times_zero_is_zero）を 2 行に割った。主張は変えていない。"] },
   },
   {
     id: "minus_sector_claim_diagonalization_of_A_theta_integer_momentum",
@@ -10115,8 +10187,10 @@ s_2^*\left(c_1 - s_1c_2\right)
 \gamma_2(-\theta_{M_{\mathrm{col}}})
 &= i\,\exp\bigl(i(-\theta_{M_{\mathrm{col}}})\bigr)\,s_2^*\bigl(c_1\cos(-\theta_{M_{\mathrm{col}}}) - i\sin(-\theta_{M_{\mathrm{col}}}) - s_1c_2\bigr)
 &&\bigl(\because\ \blkref{def_gamma1_gamma2_of_theta}\ (\theta \to -\theta_{M_{\mathrm{col}}})\bigr)\\
-&= i\,\exp(-i\theta_{M_{\mathrm{col}}})\,s_2^*\bigl(c_1\cos(-\theta_{M_{\mathrm{col}}}) - i\sin(-\theta_{M_{\mathrm{col}}}) - s_1c_2\bigr)
+&= i\,\exp\bigl(-\bigl(i(\theta_{M_{\mathrm{col}}})_{\mathbb C}\bigr)\bigr)\,s_2^*\bigl(c_1\cos(-\theta_{M_{\mathrm{col}}}) - i\sin(-\theta_{M_{\mathrm{col}}}) - s_1c_2\bigr)
 &&\bigl(\because\ \blkref{i_times_negated_real_is_negation_of_i_times}\ (\theta \to \theta_{M_{\mathrm{col}}})\bigr)\\
+&= i\,\exp\bigl((-i)(\theta_{M_{\mathrm{col}}})_{\mathbb C}\bigr)\,s_2^*\bigl(c_1\cos(-\theta_{M_{\mathrm{col}}}) - i\sin(-\theta_{M_{\mathrm{col}}}) - s_1c_2\bigr)
+&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to (\theta_{M_{\mathrm{col}}})_{\mathbb C})\ \text{を右辺から左辺へ}\bigr)\\
 &= i\,1_{\mathbb C}\,s_2^*\bigl(c_1\cos(-\theta_{M_{\mathrm{col}}}) - i\sin(-\theta_{M_{\mathrm{col}}}) - s_1c_2\bigr)
 &&(\because\ \text{準備の}\ \exp(-i(\theta_{M_{\mathrm{col}}})_{\mathbb C}) = 1_{\mathbb C})\\
 &= i\,1_{\mathbb C}\,s_2^*\bigl(c_1\cos\theta_{M_{\mathrm{col}}} - i\sin(-\theta_{M_{\mathrm{col}}}) - s_1c_2\bigr)
@@ -10135,7 +10209,7 @@ s_2^*\left(c_1 - s_1c_2\right)
 &&(\because\ \text{(1) の鎖の第 4 式から最後の式までの等号})
 \end{aligned}`),
     ],
-    conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " 零モードのフェルミオンを e(0) の符号に依らない Ẑ_M, Ŷ_M の一次結合で定めるために、A(θ_M) の非対角成分を符号つきの e(0) で書いた。gamma_2_at_zero_mode_nonzero_iff は γ_2(θ_M) が 0 かどうかだけを述べる。"] },
+    conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " 零モードのフェルミオンを e(0) の符号に依らない Ẑ_M, Ŷ_M の一次結合で定めるために、A(θ_M) の非対角成分を符号つきの e(0) で書いた。gamma_2_at_zero_mode_nonzero_iff は γ_2(θ_M) が 0 かどうかだけを述べる。", "2026-12-08（本文3a・本文3b のレビューの直し）: (2) の鎖の 2 行目が exp(i(−θ_M)) を exp(−iθ_M) に一行で書き換え、i(−θ)_ℂ = −(iθ_ℂ) と (−i)z = −(iz) の二つを使っていたので、i_times_negated_real_is_negation_of_i_times の行と negative_i_times_complex_is_negation_of_i_times を右辺から左辺へ使う行の 2 行に割った。"] },
   },
   {
     id: "minus_sector_claim_diagonalization_of_A_theta_zero_mode_signed",
@@ -10628,10 +10702,10 @@ A(\theta_{M_{\mathrm{col}}})
     conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " 零モードのフェルミオンを、e(0) の符号に依らない Ẑ_M, Ŷ_M の一次結合（列 (i, 1)/(2√M_col) と (−i, 1)/(2√M_col)）で定め、T_{(V^{(−)})} の固有値を e^{±e(0)} と符号つきで持つ（SML (3.36) の ε_0）ために置いた。diagonalization_of_A_theta_integer_momentum の零モードの Q_M = P_A(θ_M) は固有値を e^{±|e(0)|} の順に並べるので、e(0) < 0 では列が入れ替わり、e(0) = 0 では I_2 に替わる。P_0 はどの場合も同じ行列である。"] },
   },
   {
-    id: "minus_sector_definition_hat_fermi",
+    id: "minus_sector_definition_hat_P",
     kind: "definition",
-    title: { tex: String.raw`\hat\psi_\mu, \hat\psi_\mu^\dagger \text{（}\hat{Z}_\mu, \hat{Y}_\mu\text{ の一次結合）}` },
-    labels: ["def_hat_fermi"],
+    title: { tex: String.raw`\hat{P}_\mu \text{（}A(\theta_\mu)\text{ を対角化する } 2\times 2 \text{ 行列）}` },
+    labels: ["def_hat_P"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -10665,6 +10739,58 @@ P_0 & (\mu = M_{\mathrm{col}})
         " は ",
         ref("diagonalization_of_A_theta_zero_mode_signed"),
         " のもの）。",
+        "**この定義は ",
+        math(String.raw`\mu \in \hat{\mathcal{M}}`),
+        " のすべてについて意味をもつ。** ",
+        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
+        " では ",
+        ref("gamma_2_theta_integer_momentum_nonzero"),
+        " により ",
+        math(String.raw`\gamma_2(\theta_\mu) \neq 0_{\mathbb{C}}`),
+        " なので ",
+        ref("diagonalization_P_D_general_theta"),
+        " の仮定が満たされる。",
+        math(String.raw`\mu = M_{\mathrm{col}}`),
+        " の ",
+        math(String.raw`P_0`),
+        " には仮定が無く、",
+        math(String.raw`e(0)`),
+        "（",
+        ref("def_zero_mode_energy"),
+        "）の符号にも ",
+        math(String.raw`e(0) = 0`),
+        " かどうかにも依らない。",
+      ]),
+    ],
+    proof: [],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-08（本文3a・本文3b のレビューの直し）: def_hat_fermi が P̂_μ の定義と ψ̂ の定義の二つを持っていたので、P̂_μ を独立の定義にした。P̂_μ だけを引いていた箇所（commutation_V_minus_hat_psi の準備 4、T_V_minus_eq_T_hat_Vprime_on_hat_Z_Y の準備）はこの定義を引く。",
+      ],
+    },
+  },
+  {
+    id: "minus_sector_definition_hat_fermi",
+    kind: "definition",
+    title: { tex: String.raw`\hat\psi_\mu, \hat\psi_\mu^\dagger \text{（}\hat{Z}_\mu, \hat{Y}_\mu\text{ の一次結合）}` },
+    labels: ["def_hat_fermi"],
+    statement: [
+      paragraph([
+        ref("def_transfer_matrix_symbols"),
+        " の記号のもと ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\mu \in \hat{\mathcal{M}}`),
+        "（",
+        ref("def_hat_index_set"),
+        "）とし、",
+        ref("def_hat_P"),
+        " の ",
+        math(String.raw`\hat{P}_\mu \in \mathrm{Mat}(2,\mathbb{C})`),
+        " を用いる。",
         ref("def_integer_momentum_hatZ"),
         "・",
         ref("def_integer_momentum_hatY"),
@@ -10721,14 +10847,14 @@ P_0 & (\mu = M_{\mathrm{col}})
         "**この定義は ",
         math(String.raw`\mu \in \hat{\mathcal{M}}`),
         " のすべてについて意味をもつ。** ",
+        ref("def_hat_P"),
+        " により ",
+        math(String.raw`\hat{P}_\mu`),
+        " はすべての ",
+        math(String.raw`\mu \in \hat{\mathcal{M}}`),
+        " で定まっている。",
         math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
         " では ",
-        ref("gamma_2_theta_integer_momentum_nonzero"),
-        " により ",
-        math(String.raw`\gamma_2(\theta_\mu) \neq 0_{\mathbb{C}}`),
-        " なので ",
-        ref("diagonalization_P_D_general_theta"),
-        " の仮定が満たされ、",
         math(String.raw`r > 0`),
         " は ",
         ref("relation_of_gamma_2_nonzero_general_theta"),
@@ -10795,6 +10921,7 @@ P_0 & (\mu = M_{\mathrm{col}})
       notes: [
         MOVED_FROM_INTEGER_NOTE +
           " ノートの ψ_μ := (Ẑ_μ, Ŷ_μ) P_μ は零モードを除いていた。μ ∈ 𝓜̂° では (+) の側の def_check_fermi と同じ形で P_A(θ_μ) を使い、零モード μ = M_col では diagonalization_of_A_theta_zero_mode_signed の P_0 を使って、e(0) の符号に依らない一つの式にした。",
+        "2026-12-08（本文3a・本文3b のレビューの直し）: P̂_μ の定義を独立の定義 def_hat_P に分け、この定義はそれを引く形にした。ψ̂ の式は変えていない。",
       ],
     },
   },
@@ -10837,16 +10964,38 @@ P_0 & (\mu = M_{\mathrm{col}})
         math(String.raw`\gamma`),
         " は ",
         ref("def_gamma_theta"),
-        "）。(+) の側の ",
+        "）。証明は ",
         ref("periodicity_of_check_fermi"),
-        " (3) の整数運動量版である。この主張は、",
-        ref("periodicity_of_check_fermi"),
-        " (1) と同じく全実数上の ",
+        " (1) を引くので、それと同じく全実数上の ",
         math(String.raw`\cos, \sin`),
         " を前提とする。",
       ]),
     ],
     proof: [
+      paragraph([
+        "準備。",
+        math(String.raw`c_1, c_2^*, s_1, s_2^* \in \mathbb{R}`),
+        " は ",
+        ref("def_transfer_matrix_symbols"),
+        " の値である。",
+        math(String.raw`\lambda, \kappa \in \hat{\mathcal{M}}^{\circ}`),
+        "、",
+        math(String.raw`\kappa = M_{\mathrm{col}} - \lambda`),
+        " について、角度を書く。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\theta_\kappa
+&= 2\pi - \theta_\lambda
+&&\bigl(\because\ \blkref{conjugate_index_of_hat_Z_Y}\ (1)\ (\mu \to \lambda)\bigr)\\
+&= 2\pi + \left(-\theta_\lambda\right)
+&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 2\pi,\ z \to \theta_\lambda)\bigr)\\
+&= \left(-\theta_\lambda\right) + 2\pi
+&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ p + q = q + p\ (p \to 2\pi,\ q \to -\theta_\lambda)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= \left(-\theta_\lambda\right) + 2\pi\cdot1_{\mathbb R}
+&&\bigl(\because\ 1_{\mathbb R}\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元}\ p\cdot 1 = p\ (p \to 2\pi)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
+&= \left(-\theta_\lambda\right) + 2\pi\,(1)_{\mathbb R}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\ \text{の}\ \iota_{\mathbb Z\to\mathbb R}(1_{\mathbb Z}) = 1_{\mathbb R}\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`),
       paragraph([
         "零モード ",
         math(String.raw`\mu = M_{\mathrm{col}}`),
@@ -10874,16 +11023,14 @@ P_0 & (\mu = M_{\mathrm{col}})
 &= \gamma_2(\theta_{M_{\mathrm{col}}})
 &&\bigl(\because\ \blkref{gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy}\ (1)\ \text{を右辺から左辺へ}\bigr)\\
 &= \gamma_2(\theta_\mu)
-&&(\because\ \mu = M_{\mathrm{col}})
+&&(\because\ \mu = M_{\mathrm{col}}),\\[4pt]
+\gamma_1(\theta_{\bar\mu})
+&= \gamma_1(\theta_\mu)
+&&(\because\ \bar\mu = \mu),\\[4pt]
+\gamma(\theta_{\bar\mu})
+&= \gamma(\theta_\mu)
+&&(\because\ \bar\mu = \mu)
 \end{aligned}`),
-      paragraph([
-        math(String.raw`\gamma_1(\theta_{\bar\mu}) = \gamma_1(\theta_\mu)`),
-        " と ",
-        math(String.raw`\gamma(\theta_{\bar\mu}) = \gamma(\theta_\mu)`),
-        " は ",
-        math(String.raw`\bar\mu = \mu`),
-        " から直ちに従う。",
-      ]),
       paragraph([
         math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
         " の場合。",
@@ -10892,48 +11039,34 @@ P_0 & (\mu = M_{\mathrm{col}})
         ref("def_hat_index_set"),
         " の共役添字の閉性より ",
         math(String.raw`\nu \in \hat{\mathcal{M}}^{\circ}`),
-        " で、",
-        math(String.raw`M_{\mathrm{col}} - \nu = \mu`),
-        " である。",
-        math(String.raw`\lambda, \kappa \in \hat{\mathcal{M}}^{\circ}`),
-        "、",
-        math(String.raw`\kappa = M_{\mathrm{col}} - \lambda`),
-        " について、角度を書く。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\theta_\kappa
-&= 2\pi - \theta_\lambda
-&&\bigl(\because\ \blkref{conjugate_index_of_hat_Z_Y}\ (1)\ (\mu \to \lambda)\bigr)\\
-&= 2\pi + \left(-\theta_\lambda\right)
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 2\pi,\ z \to \theta_\lambda)\bigr)\\
-&= \left(-\theta_\lambda\right) + 2\pi
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ p + q = q + p\ (p \to 2\pi,\ q \to -\theta_\lambda)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \left(-\theta_\lambda\right) + 2\pi\cdot1_{\mathbb R}
-&&\bigl(\because\ 1_{\mathbb R}\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元}\ p\cdot 1 = p\ (p \to 2\pi)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&= \left(-\theta_\lambda\right) + 2\pi\,(1)_{\mathbb R}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\ \text{の}\ \iota_{\mathbb Z\to\mathbb R}(1_{\mathbb Z}) = 1_{\mathbb R}\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph([
-        "この鎖を ",
+        " で、同じ定義の共役添字の対合より ",
+        math(String.raw`M_{\mathrm{col}} - \nu = \bar\nu = \bar{\bar\mu} = \mu`),
+        " である。したがって準備の鎖を ",
         math(String.raw`(\lambda, \kappa) \to (\mu, \nu)`),
         " と ",
         math(String.raw`(\lambda, \kappa) \to (\nu, \mu)`),
-        " で使う。主張の左辺から",
+        " で使える。主張の左辺から",
       ]),
       displayMath(String.raw`\begin{aligned}
 \gamma_2(\theta_{\bar\mu})
+&= \gamma_2(\theta_\nu)
+&&(\because\ \nu := \bar\mu)\\
 &= \gamma_2\bigl(\left(-\theta_\mu\right) + 2\pi\,(1)_{\mathbb R}\bigr)
-&&\bigl(\because\ \text{上の鎖を}\ (\lambda, \kappa) \to (\mu, \nu)\ \text{で}\bigr)\\
+&&\bigl(\because\ \text{準備の鎖を}\ (\lambda, \kappa) \to (\mu, \nu)\ \text{で}\bigr)\\
 &= \gamma_2(-\theta_\mu)
 &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (1)\ (\theta \to -\theta_\mu,\ k \to 1)\bigr),\\[4pt]
 \gamma_2(-\theta_{\bar\mu})
+&= \gamma_2(-\theta_\nu)
+&&(\because\ \nu := \bar\mu)\\
 &= \gamma_2\bigl(\left(-\theta_\nu\right) + 2\pi\,(1)_{\mathbb R}\bigr)
 &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (1)\ (\theta \to -\theta_\nu,\ k \to 1)\ \text{を右辺から左辺へ}\bigr)\\
 &= \gamma_2(\theta_\mu)
-&&\bigl(\because\ \text{上の鎖を}\ (\lambda, \kappa) \to (\nu, \mu)\ \text{で、右辺から左辺へ}\bigr),\\[4pt]
+&&\bigl(\because\ \text{準備の鎖を}\ (\lambda, \kappa) \to (\nu, \mu)\ \text{で、右辺から左辺へ}\bigr),\\[4pt]
 \gamma_1(\theta_{\bar\mu})
+&= \gamma_1(\theta_\nu)
+&&(\because\ \nu := \bar\mu)\\
 &= \gamma_1\bigl(\left(-\theta_\mu\right) + 2\pi\,(1)_{\mathbb R}\bigr)
-&&\bigl(\because\ \text{上の鎖を}\ (\lambda, \kappa) \to (\mu, \nu)\ \text{で}\bigr)\\
+&&\bigl(\because\ \text{準備の鎖を}\ (\lambda, \kappa) \to (\mu, \nu)\ \text{で}\bigr)\\
 &= \gamma_1(-\theta_\mu)
 &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (1)\ (\theta \to -\theta_\mu,\ k \to 1)\bigr)\\
 &= c_1c_2^* - s_1s_2^*\cos(-\theta_\mu)
@@ -10950,25 +11083,13 @@ P_0 & (\mu = M_{\mathrm{col}})
 &= \gamma(\theta_\mu)
 &&(\because\ \blkref{def_gamma_theta})
 \end{aligned}`),
-      paragraph([
-        "（",
-        math(String.raw`c_1, c_2^*, s_1, s_2^* \in \mathbb{R}`),
-        " は ",
-        ref("def_transfer_matrix_symbols"),
-        "。）",
-        math(String.raw`\gamma_2(-\theta_{\bar\mu})`),
-        " の鎖の 1 行目の左辺 ",
-        math(String.raw`\gamma_2(-\theta_{\bar\mu}) = \gamma_2(-\theta_\nu)`),
-        " は ",
-        math(String.raw`\nu = \bar\mu`),
-        " の置き方による。",
-      ]),
     ],
     conversion: {
       status: "added",
       notes: [
         ADDED_FOR_MINUS_SECTOR +
           " (+) の側の periodicity_of_check_fermi (3) と同じ筋で、共役添字を M_col+1−μ から 𝓜̂ の μ̄ に替えた。μ ∈ 𝓜̂° では θ_{μ̄} = 2π − θ_μ（conjugate_index_of_hat_Z_Y (1)）と periodicity_of_check_fermi (1) の 2π 周期性（一般の実数 θ について述べている）を使い、(+) の側が −θ̃_ν を θ̃_μ + 2π(−1)_ℝ と書いた箇所は、同じ鎖を (ν, μ) で使って k = 1 だけで済ませた。零モード μ = M_col では μ̄ = μ で、γ_2(θ_M) = γ_2(−θ_M) = i (sinh e(0))_ℂ による。",
+        "2026-12-08（本文3a・本文3b のレビューの直し）: μ ∈ 𝓜̂° の鎖の 1 行目が ν := μ̄ の置き換えと角度の鎖を一行で使い、置き方を鎖の後の段落で補っていたので、置き換えを独立の行にし、角度の鎖と記号の所属を準備に移した。零モードの γ_1・γ の等式を文で済ませていたのを鎖の行にした。主張にあった (+) の側との比較の文（periodicity_of_check_fermi (3) の整数運動量版であること）を参照用ノートへ移した。",
       ],
     },
   },
@@ -11878,6 +11999,74 @@ u^{+}_\mu u^{+}_\nu + h\,h
     },
   },
   {
+    id: "minus_sector_definition_hat_epsilon",
+    kind: "definition",
+    title: { tex: String.raw`\hat\varepsilon_\mu \text{（零モードを符号つきの } e(0) \text{ にした } \gamma(\theta_\mu)\text{）}` },
+    labels: ["def_hat_epsilon"],
+    statement: [
+      paragraph([
+        ref("def_transfer_matrix_symbols"),
+        " の記号のもと ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とし、",
+        ref("def_hat_index_set"),
+        " の ",
+        math(String.raw`\hat{\mathcal{M}}`),
+        "・",
+        math(String.raw`\hat{\mathcal{M}}^{\circ}`),
+        " を用いる。",
+        math(String.raw`\mu \in \hat{\mathcal{M}}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`\hat\varepsilon_\mu := \begin{cases}
+\gamma(\theta_\mu) & (\mu \in \hat{\mathcal{M}}^{\circ}) \\
+e(0) & (\mu = M_{\mathrm{col}})
+\end{cases} \quad \in \mathbb{R}`,
+      ),
+      paragraph([
+        "と定める（",
+        math(String.raw`\gamma(\theta_\mu)`),
+        " は ",
+        ref("def_gamma_theta"),
+        " を ",
+        math(String.raw`\theta \to \theta_\mu`),
+        "（",
+        ref("def_theta_integer_momentum"),
+        "）で読んだもの、",
+        math(String.raw`e(0)`),
+        " は ",
+        ref("def_zero_mode_energy"),
+        " の符号つきの値）。",
+        math(String.raw`\hat{\mathcal{M}} = \hat{\mathcal{M}}^{\circ} \cup \{M_{\mathrm{col}}\}`),
+        " で二つの場合は重ならないので、",
+        math(String.raw`\hat\varepsilon_\mu`),
+        " はすべての ",
+        math(String.raw`\mu \in \hat{\mathcal{M}}`),
+        " でただ一つに定まる。",
+        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
+        " では実対数による arccosh（",
+        ref("def_gamma_theta"),
+        "）で、",
+        math(String.raw`\mu = M_{\mathrm{col}}`),
+        " では実対数を含む ",
+        ref("def_zero_mode_energy"),
+        " で定まるので、ここで ",
+        math(String.raw`\mathbb{R}`),
+        " へ脱出する。",
+      ]),
+    ],
+    proof: [],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-08（本文3c のレビューの直し）: commutation_V_minus_hat_psi と def_hat_Vprime がそれぞれの主張の中で同じ ε̂_μ を置いていたので、独立の定義にして両方から引くようにした。零モードの値を γ(θ_M) = |e(0)|（gamma_at_zero_mode）ではなく符号つきの e(0) にするのは、V^{(−)} = cV̂' が e(0) < 0 でも成り立つようにするためである。",
+      ],
+    },
+  },
+  {
     id: "minus_sector_claim_commutation_V_minus_hat_psi",
     kind: "claim",
     title: { tex: String.raw`V^{(-)} \text{ と } \hat\psi \text{ の交換関係}` },
@@ -11894,23 +12083,10 @@ u^{+}_\mu u^{+}_\nu + h\,h
         "（",
         ref("def_hat_index_set"),
         "）とし、",
-      ]),
-      displayMath(
-        String.raw`\hat\varepsilon_\mu := \begin{cases}
-\gamma(\theta_\mu) & (\mu \in \hat{\mathcal{M}}^{\circ}) \\
-e(0) & (\mu = M_{\mathrm{col}})
-\end{cases} \quad \in \mathbb{R}`,
-      ),
-      paragraph([
-        "と置く（",
-        math(String.raw`\gamma(\theta_\mu)`),
-        " は ",
-        ref("def_gamma_theta"),
-        "、",
-        math(String.raw`e(0)`),
-        " は ",
-        ref("def_zero_mode_energy"),
-        "）。このとき",
+        ref("def_hat_epsilon"),
+        " の ",
+        math(String.raw`\hat\varepsilon_\mu \in \mathbb{R}`),
+        " を用いる。このとき",
       ]),
       displayMath(
         String.raw`T_{(V^{(-)})}\!\left(\hat\psi_\mu^\dagger\right) = \left(\exp\hat\varepsilon_\mu\right)_{\mathbb{C}}\hat\psi_\mu^\dagger,
@@ -12105,7 +12281,7 @@ T\!\left(\mathrm{pr}_2\!\left(\begin{pmatrix}X_1, & X_2\end{pmatrix}G\right)\rig
         "準備 4（",
         math(String.raw`A(\theta_\mu)`),
         " の対角化）。",
-        ref("def_hat_fermi"),
+        ref("def_hat_P"),
         " の ",
         math(String.raw`\hat{P}_\mu`),
         " と",
@@ -12146,7 +12322,9 @@ T\!\left(\mathrm{pr}_2\!\left(\begin{pmatrix}X_1, & X_2\end{pmatrix}G\right)\rig
         math(String.raw`P_A(\theta_\mu) = \hat{P}_\mu`),
         " であり、その対角行列は ",
         math(String.raw`\hat\varepsilon_\mu = \gamma(\theta_\mu)`),
-        " の ",
+        "（",
+        ref("def_hat_epsilon"),
+        "）の ",
         math(String.raw`\hat{D}_\mu`),
         " である（",
         ref("diagonalization_of_A_theta_integer_momentum"),
@@ -12168,7 +12346,9 @@ T\!\left(\mathrm{pr}_2\!\left(\begin{pmatrix}X_1, & X_2\end{pmatrix}G\right)\rig
         math(String.raw`D_0`),
         " が ",
         math(String.raw`\hat\varepsilon_{M_{\mathrm{col}}} = e(0)`),
-        " の ",
+        "（",
+        ref("def_hat_epsilon"),
+        "）の ",
         math(String.raw`\hat{D}_{M_{\mathrm{col}}}`),
         " で、同じ主張が ",
         math(String.raw`P_0^{-1} = R_0`),
@@ -12308,32 +12488,13 @@ T(\hat\psi_\mu)
         math(String.raw`\hat{\mathcal{M}}^{\circ}`),
         "・共役添字 ",
         math(String.raw`\bar\mu`),
-        " を用い、",
-        math(String.raw`\mu \in \hat{\mathcal{M}}`),
-        " について ",
-        ref("commutation_V_minus_hat_psi"),
-        " と同じく",
-      ]),
-      displayMath(
-        String.raw`\hat\varepsilon_\mu := \begin{cases}
-\gamma(\theta_\mu) & (\mu \in \hat{\mathcal{M}}^{\circ}) \\
-e(0) & (\mu = M_{\mathrm{col}})
-\end{cases} \quad \in \mathbb{R}`,
-      ),
-      paragraph([
-        "と置く（",
-        math(String.raw`\gamma(\theta_\mu)`),
-        " は ",
-        ref("def_gamma_theta"),
-        " を ",
-        math(String.raw`\theta \to \theta_\mu`),
+        " と、",
+        ref("def_hat_epsilon"),
+        " の ",
+        math(String.raw`\hat\varepsilon_\mu \in \mathbb{R}`),
         "（",
-        ref("def_theta_integer_momentum"),
-        "）で読んだもの、",
-        math(String.raw`e(0)`),
-        " は ",
-        ref("def_zero_mode_energy"),
-        " の符号つきの値）。",
+        math(String.raw`\mu \in \hat{\mathcal{M}}`),
+        "）を用いる。",
       ]),
       displayMath(
         String.raw`\hat{X} := \sum_{\mu \in \hat{\mathcal{M}}} \left(\hat\varepsilon_\mu\right)_{\mathbb{C}}
@@ -12343,43 +12504,13 @@ e(0) & (\mu = M_{\mathrm{col}})
 \hat{V}' := \exp\!\left(\hat{X}\right)`,
       ),
       paragraph([
-        "と定める。零モードの共役添字は ",
-        math(String.raw`\overline{M_{\mathrm{col}}} = M_{\mathrm{col}}`),
-        "（",
-        ref("def_hat_index_set"),
-        "）なので、",
-        ref("def_finite_sum_of_matrices"),
-        " の ",
-        math(String.raw`r+1`),
-        " の式（",
-        math(String.raw`r \to M_{\mathrm{col}}-1`),
-        "）により",
-      ]),
-      displayMath(
-        String.raw`\hat{X} = \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}}
-\left(\hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu} - \left(\tfrac12\right)_{\mathbb{C}} I\right)
-+ \left(e(0)\right)_{\mathbb{C}}\left(\hat\psi_{M_{\mathrm{col}}}^\dagger\,\hat\psi_{M_{\mathrm{col}}} - \left(\tfrac12\right)_{\mathbb{C}} I\right)`,
-      ),
-      paragraph([
-        "である。零モードの項の係数は符号つきの ",
-        math(String.raw`e(0)`),
-        " で、",
-        math(String.raw`\gamma(\theta_{M_{\mathrm{col}}}) = |e(0)|`),
-        "（",
-        ref("gamma_at_zero_mode"),
-        "）ではない。",
+        "と定める。",
         math(String.raw`\hat\varepsilon_\mu`),
-        " は、",
-        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
-        " では実対数による arccosh（",
-        ref("def_gamma_theta"),
-        "）で、",
-        math(String.raw`\mu = M_{\mathrm{col}}`),
-        " では実対数を含む ",
-        ref("def_zero_mode_energy"),
-        " で定まるので、ここで ",
+        " は ",
+        ref("def_hat_epsilon"),
+        " で ",
         math(String.raw`\mathbb{R}`),
-        " へ脱出する。",
+        " へ脱出して定めた実数である。",
         math(String.raw`(\cdot)_{\mathbb{C}}`),
         " は ",
         ref("inclusion_rr_to_cc"),
@@ -12456,6 +12587,21 @@ e(0) & (\mu = M_{\mathrm{col}})
           math(String.raw`T_{(\hat{V}')}(W) := \hat{V}'\,W\,\left(\hat{V}'\right)^{-1}`),
           " が定義される。",
         ],
+        [
+          "(3) ",
+          math(String.raw`\hat{\mathcal{M}}^{\circ}`),
+          " の項と零モードの項に分けると",
+          math(String.raw`\displaystyle \hat{X} = \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}}
+\left(\hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu} - \left(\tfrac12\right)_{\mathbb{C}} I\right)
++ \left(e(0)\right)_{\mathbb{C}}\left(\hat\psi_{M_{\mathrm{col}}}^\dagger\,\hat\psi_{M_{\mathrm{col}}} - \left(\tfrac12\right)_{\mathbb{C}} I\right)`),
+          " である。零モードの項の係数は符号つきの ",
+          math(String.raw`e(0)`),
+          " で、",
+          math(String.raw`\gamma(\theta_{M_{\mathrm{col}}}) = |e(0)|`),
+          "（",
+          ref("gamma_at_zero_mode"),
+          "）ではない。",
+        ],
       ]),
     ],
     proof: [
@@ -12485,7 +12631,7 @@ e(0) & (\mu = M_{\mathrm{col}})
 &\hat\psi_\mu^\dagger\,\hat\psi_\nu - \left(\tfrac12\right)_{\mathbb{C}} I \in R
    &&\bigl(\because\ \blkref{def_matrix_difference}\bigr) \\
 &\hat\varepsilon_\mu \in \mathbb{R}
-   &&\bigl(\because\ \mu \in \hat{\mathcal{M}}^{\circ}\ \text{なら}\ \blkref{def_gamma_theta}\ (\theta \to \theta_\mu),\ \mu = M_{\mathrm{col}}\ \text{なら}\ \blkref{def_zero_mode_energy}.\ \text{実対数で}\ \mathbb{R}\ \text{へ脱出}\bigr) \\
+   &&\bigl(\because\ \blkref{def_hat_epsilon}\bigr) \\
 &\left(\hat\varepsilon_\mu\right)_{\mathbb{C}} \in \mathbb{C}
    &&\bigl(\because\ \blkref{inclusion_rr_to_cc}\bigr) \\
 &\left(\hat\varepsilon_\mu\right)_{\mathbb{C}}
@@ -12540,6 +12686,48 @@ e(0) & (\mu = M_{\mathrm{col}})
 &T_{(\hat{V}')}:R\to R,\ W\mapsto \hat{V}'\,W\,\left(\hat{V}'\right)^{-1}\ \text{が定義される}
    &&\bigl(\because\ \blkref{def_T_g}\ (M\to M_{\mathrm{col}},\ g\to \hat{V}')\bigr)
 \end{aligned}`),
+      paragraph([
+        "(3) ",
+        math(String.raw`M_{\mathrm{col}} - 1 \in \mathbb{Z}_{\geq 1}`),
+        " なので ",
+        ref("def_finite_sum_of_matrices"),
+        " の ",
+        math(String.raw`r+1`),
+        " の式を ",
+        math(String.raw`r \to M_{\mathrm{col}}-1`),
+        " で使える。",
+        math(String.raw`\mu \in \hat{\mathcal{M}}`),
+        " について ",
+        math(String.raw`B_\mu := \hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu} - \left(\tfrac12\right)_{\mathbb{C}} I \in R`),
+        "（(1)）と書く。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\hat{X}
+&= \sum_{\mu=1}^{M_{\mathrm{col}}} \left(\hat\varepsilon_\mu\right)_{\mathbb{C}} B_\mu
+&&\bigl(\because\ \hat{X}\ \text{の定義と}\ \blkref{def_hat_index_set}\ \text{の}\ \hat{\mathcal{M}} = \{1,\dots,M_{\mathrm{col}}\}\bigr)\\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}-1} \left(\hat\varepsilon_\mu\right)_{\mathbb{C}} B_\mu
+ + \left(\hat\varepsilon_{M_{\mathrm{col}}}\right)_{\mathbb{C}} B_{M_{\mathrm{col}}}
+&&\bigl(\because\ \blkref{def_finite_sum_of_matrices}\ \text{の}\ r+1\ \text{の式}\ (r \to M_{\mathrm{col}}-1)\bigr)\\
+&= \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\hat\varepsilon_\mu\right)_{\mathbb{C}} B_\mu
+ + \left(\hat\varepsilon_{M_{\mathrm{col}}}\right)_{\mathbb{C}} B_{M_{\mathrm{col}}}
+&&\bigl(\because\ \blkref{def_hat_index_set}\ \text{の}\ \hat{\mathcal{M}}^{\circ} = \{1,\dots,M_{\mathrm{col}}-1\}\bigr)\\
+&= \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}} B_\mu
+ + \left(\hat\varepsilon_{M_{\mathrm{col}}}\right)_{\mathbb{C}} B_{M_{\mathrm{col}}}
+&&\bigl(\because\ \blkref{def_hat_epsilon}\ \text{の}\ \mu \in \hat{\mathcal{M}}^{\circ}\ \text{の場合を和の各項へ同時適用}\bigr)\\
+&= \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}} B_\mu
+ + \left(e(0)\right)_{\mathbb{C}} B_{M_{\mathrm{col}}}
+&&\bigl(\because\ \blkref{def_hat_epsilon}\ \text{の}\ \mu = M_{\mathrm{col}}\ \text{の場合}\bigr)\\
+&= \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}} B_\mu
+ + \left(e(0)\right)_{\mathbb{C}}\left(\hat\psi_{M_{\mathrm{col}}}^\dagger\,\hat\psi_{\overline{M_{\mathrm{col}}}} - \left(\tfrac12\right)_{\mathbb{C}} I\right)
+&&\bigl(\because\ B_\mu\ \text{の定め方}\ (\mu \to M_{\mathrm{col}})\bigr)\\
+&= \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}} B_\mu
+ + \left(e(0)\right)_{\mathbb{C}}\left(\hat\psi_{M_{\mathrm{col}}}^\dagger\,\hat\psi_{M_{\mathrm{col}}} - \left(\tfrac12\right)_{\mathbb{C}} I\right)
+&&\bigl(\because\ \blkref{def_hat_index_set}\ \text{の共役添字の定め方の}\ \mu = M_{\mathrm{col}}\ \text{の場合}\ \overline{M_{\mathrm{col}}} = M_{\mathrm{col}}\bigr)\\
+&= \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}}
+\left(\hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu} - \left(\tfrac12\right)_{\mathbb{C}} I\right)
+ + \left(e(0)\right)_{\mathbb{C}}\left(\hat\psi_{M_{\mathrm{col}}}^\dagger\,\hat\psi_{M_{\mathrm{col}}} - \left(\tfrac12\right)_{\mathbb{C}} I\right)
+&&\bigl(\because\ B_\mu\ \text{の定め方を和の各項へ同時適用}\bigr)
+\end{aligned}`),
     ],
     conversion: {
       status: "added",
@@ -12582,8 +12770,8 @@ T_{(\hat{V}')}\!\left(\hat\psi_\mu\right) = \left(\exp(-\hat\varepsilon_\mu)\rig
         "、",
         math(String.raw`\hat\varepsilon_\mu \in \mathbb{R}`),
         " は ",
-        ref("def_hat_Vprime"),
-        " で置いたもの（",
+        ref("def_hat_epsilon"),
+        "（",
         math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
         " では ",
         math(String.raw`\gamma(\theta_\mu)`),
@@ -12666,22 +12854,10 @@ T_{(\hat{V}')}\!\left(\hat\psi_\mu\right) = \left(\exp(-\hat\varepsilon_\mu)\rig
         " の共役添字の閉性より ",
         math(String.raw`\bar\nu \in \hat{\mathcal{M}}`),
         " である。さらに ",
-        math(String.raw`\bar{\bar\nu} = \nu`),
-        " である。実際、",
         ref("def_hat_index_set"),
-        " の対の判定を ",
-        math(String.raw`(\mu, \nu) \to (\nu, \bar\nu)`),
-        " で使うと、右側の ",
-        math(String.raw`\bar\nu = \bar\nu`),
-        " が成り立つので ",
-        math(String.raw`\nu + \bar\nu \equiv 0 \pmod{M_{\mathrm{col}}}`),
-        "、すなわち ",
-        math(String.raw`\bar\nu + \nu \equiv 0 \pmod{M_{\mathrm{col}}}`),
-        " であり、同じ判定を ",
-        math(String.raw`(\mu, \nu) \to (\bar\nu, \nu)`),
-        " で使うと ",
-        math(String.raw`\nu = \bar{\bar\nu}`),
-        " を得る。したがって ",
+        " の共役添字の対合より ",
+        math(String.raw`\bar{\bar\nu} = \nu`),
+        " である。したがって（対合を両辺の添字に使って）",
         math(String.raw`\mu, \nu \in \hat{\mathcal{M}}`),
         " について ",
         math(String.raw`\bar\nu = \bar\mu \implies \nu = \bar{\bar\nu} = \bar{\bar\mu} = \mu`),
@@ -13165,11 +13341,11 @@ g_{\bar\mu}
 &= \left(\hat\varepsilon_{\bar\mu}\right)_{\mathbb{C}}
 &&\bigl(\because\ g_\nu\ \text{の定め方}\bigr)\\
 &= \left(\gamma(\theta_{\bar\mu})\right)_{\mathbb{C}}
-&&\bigl(\because\ \blkref{def_hat_Vprime}\ \text{の}\ \hat\varepsilon\ (\bar\mu \in \hat{\mathcal{M}}^{\circ})\bigr)\\
+&&\bigl(\because\ \blkref{def_hat_epsilon}\ (\bar\mu \in \hat{\mathcal{M}}^{\circ})\bigr)\\
 &= \left(\gamma(\theta_\mu)\right)_{\mathbb{C}}
 &&\bigl(\because\ \blkref{periodicity_of_hat_fermi}\ \text{の第 4 式}\ \gamma(\theta_{\bar\mu}) = \gamma(\theta_\mu)\bigr)\\
 &= \left(\hat\varepsilon_\mu\right)_{\mathbb{C}}
-&&\bigl(\because\ \blkref{def_hat_Vprime}\ \text{の}\ \hat\varepsilon\ (\mu \in \hat{\mathcal{M}}^{\circ})\bigr)\\
+&&\bigl(\because\ \blkref{def_hat_epsilon}\ (\mu \in \hat{\mathcal{M}}^{\circ})\bigr)\\
 &= g_\mu
 &&\bigl(\because\ g_\nu\ \text{の定め方}\bigr)
 \end{aligned}`),
@@ -13210,7 +13386,7 @@ g_\nu\left(-\left(\delta_{\mu,\,\bar\nu}\,\hat\psi_{\bar\nu}\right)\right)
 &= g_{\bar\mu}\left(-\left(\delta_{\mu,\,\bar{\bar\mu}}\,\hat\psi_{\bar{\bar\mu}}\right)\right)
 &&\bigl(\because\ \blkref{finite_sum_of_matrices_with_single_nonzero_term}\ (r \to M_{\mathrm{col}},\ q \to \bar\mu)\bigr)\\
 &= g_{\bar\mu}\left(-\left(\delta_{\mu,\mu}\,\hat\psi_\mu\right)\right)
-&&\bigl(\because\ \text{冒頭で示した}\ \bar{\bar\mu} = \mu\bigr)\\
+&&\bigl(\because\ \blkref{def_hat_index_set}\ \text{の共役添字の対合}\bigr)\\
 &= g_{\bar\mu}\left(-\left(1_{\mathbb{C}}\,\hat\psi_\mu\right)\right)
 &&\bigl(\because\ \blkref{def_kronecker_delta}\bigr)\\
 &= g_{\bar\mu}\left(-\hat\psi_\mu\right)
@@ -13523,6 +13699,9 @@ T_{(V^{(-)})}\!\left(\hat{Y}_\mu\right) = T_{(\hat{V}')}\!\left(\hat{Y}_\mu\righ
         math(String.raw`k, l \in \{1,2\}`),
         " について ",
         math(String.raw`p_{kl} := (\hat{P}_\mu)_{kl} \in \mathbb{C}`),
+        "（",
+        ref("def_hat_P"),
+        "）",
         "、",
         math(String.raw`q_{kl} := (\hat{P}_\mu^{-1})_{kl} \in \mathbb{C}`),
         " と書く。",
@@ -13745,7 +13924,7 @@ T_{(V^{(-)})}\!\left(X_l\right)
         "・",
         ref("diagonalization_of_A_theta_zero_mode_signed"),
         "・",
-        ref("def_hat_fermi"),
+        ref("def_hat_P"),
         " から、本体の第 5 式の ",
         math(String.raw`\exp(\pm\hat\varepsilon_\mu)`),
         " は実対数（arccosh の ",
@@ -14148,6 +14327,7 @@ T_{(V^{(-)})}(I)
   {
     id: "minus_sector_claim_V_minus_eq_c_hat_Vprime",
     kind: "claim",
+    standing: "mainTheorem",
     title: { tex: String.raw`V^{(-)} = c\,\hat{V}' \text{（定数倍を除いて一致）}` },
     labels: ["V_minus_eq_c_hat_Vprime"],
     statement: [

@@ -5,7 +5,7 @@
 **対象ラベル**: `def_hat_Vprime`
 
 - ファイル: `structured-latex/content/eigenvalue_problem_minus_sector_diagonalization.ts`
-- ブロック: `minus_sector_definition_hat_Vprime`（X̂ := Σ_{μ∈𝓜̂} (ε̂_μ)_C(ψ̂†_μψ̂_μ̄ − ½I)、V̂' := exp(X̂)。零モードの係数は符号つきの e(0)）
+- ブロック: `minus_sector_definition_hat_Vprime`（X̂ := Σ_{μ∈𝓜̂} (ε̂_μ)_C(ψ̂†_μψ̂_μ̄ − ½I)、V̂' := exp(X̂)。ε̂_μ は `def_hat_epsilon` で、零モードの係数は符号つきの e(0)）
 
 ## 証明の行との対応
 
@@ -13,7 +13,7 @@
 
 | 証明の行 | 検査内容 | ステータス | 結果 |
 |---|---|---|---|
-| 定義の後の分解（`def_finite_sum_of_matrices` の r+1 の式、零モードの共役添字が M_col） | (a) 𝓜̂ 全体の和の X̂ と、𝓜̂° の和に零モードの項 (e(0))_C(ψ̂†_Mψ̂_M − ½I) を足したものが重なる。γ(θ_M) = \|e(0)\| も確かめる | **PASS** | ボール |
+| (3) の鎖 9 行（`def_hat_index_set` の 𝓜̂・𝓜̂°、`def_finite_sum_of_matrices` の r+1 の式、`def_hat_epsilon` の二つの場合、B_μ の定め方、零モードの共役添字が M_col） | (a) 鎖の隣り合う行のボールが重なり、根拠の ε̂_μ = γ(θ_μ)（μ ∈ 𝓜̂°）・ε̂_M = e(0)・M̄ = M が成り立つ。 𝓜̂ 全体の和の X̂ と、𝓜̂° の和に零モードの項 (e(0))_C(ψ̂†_Mψ̂_M − ½I) を足したものが重なる。γ(θ_M) = \|e(0)\| も確かめる | **PASS** | ボール |
 | (1) の鎖（共役添字の閉性、各項が R の元、ε̂_μ ∈ ℝ） | (b) μ̄ ∈ 𝓜̂、各項が 2^M 次の正方行列 | **PASS** | 厳密 |
 | (2) の鎖（`matrix_double_negation`、`exp_of_negative_is_left_inverse`、`def_invertible_elements_of_R`） | (c) V̂' exp(−X̂) = exp(−(−X̂)) exp(−X̂) = I、exp(−X̂) V̂' = I。Sage の行列の exp とも重なる | **PASS** | ボール |
 | 対照 | e(0) < 0 で零モードの係数を \|e(0)\| にした X̂ は主張の X̂ と重ならない | **PASS** | ボール |

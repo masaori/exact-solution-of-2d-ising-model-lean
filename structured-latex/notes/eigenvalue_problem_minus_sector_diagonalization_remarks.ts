@@ -64,6 +64,88 @@ export default defineNotes([
     ])],
   },
   {
+    id: "note_gamma_2_at_zero_mode_nonzero_iff_off_diagonal",
+    targets: ["gamma_2_at_zero_mode_nonzero_iff"],
+    title: { tex: String.raw`A(\theta_{M_{\mathrm{col}}}) \text{ の非対角成分が消えるのは } K_1 = K_2^* \text{ のときに限る}` },
+    body: [
+      paragraph([
+        ref("def_gamma1_gamma2_of_theta"),
+        " より、零モードの ",
+        math(String.raw`A(\theta_{M_{\mathrm{col}}})`),
+        " の非対角成分は ",
+        math(String.raw`\gamma_2(\theta_{M_{\mathrm{col}}})`),
+        " と ",
+        math(String.raw`-\gamma_2(-\theta_{M_{\mathrm{col}}})`),
+        " である。二つは同時に消えるか、同時に消えない。",
+        math(String.raw`\theta := \theta_{M_{\mathrm{col}}}`),
+        " と略記する。",
+        math(String.raw`\gamma_2(\theta) = 0_{\mathbb C}`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\gamma_2(-\theta)
+&= -\overline{\gamma_2(\theta)}
+&&\bigl(\because\ \blkref{relation_of_gamma_2_general_theta}\ (1)\bigr)\\
+&= -\overline{0_{\mathbb{C}}}
+&&(\because\ \gamma_2(\theta) = 0_{\mathbb{C}})\\
+&= -0_{\mathbb{C}}
+&&(\because\ \blkref{complex_conjugate_of_real_inclusion}\ \text{を}\ r = 0\ \text{で})\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{multiply_by_minus_one}\ \text{と}\ \blkref{complex_times_zero_is_zero}\bigr)
+\end{aligned}`),
+      paragraph([
+        "であり、",
+        math(String.raw`\gamma_2(\theta) \neq 0_{\mathbb C}`),
+        " なら ",
+        ref("abs_basic_properties"),
+        " (3) より ",
+        math(String.raw`|\gamma_2(\theta)| > 0`),
+        " なので、",
+        ref("relation_of_gamma_2_general_theta"),
+        " (2) の ",
+        math(String.raw`\gamma_2(\theta)\gamma_2(-\theta) = \left(-|\gamma_2(\theta)|^2\right)_{\mathbb C} \neq 0_{\mathbb C}`),
+        " から ",
+        math(String.raw`\gamma_2(-\theta) \neq 0_{\mathbb C}`),
+        " である。したがって非対角成分が消えることは ",
+        math(String.raw`\gamma_2(\theta) = 0_{\mathbb C}`),
+        " と同値で、",
+        ref("gamma_2_at_zero_mode_nonzero_iff"),
+        " によりそれは ",
+        math(String.raw`e(0) = 0`),
+        " と同値である。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+&e(0) = 0\\
+&\iff 2\left(K_2^* - K_1\right) = 0
+&&(\because\ \blkref{def_zero_mode_energy})\\
+&\iff K_2^* - K_1 = 0
+&&(\because\ \mathbb{R}\ \text{で}\ 2 \neq 0\ \text{の逆数を両辺に掛ける})\\
+&\iff K_1 = K_2^*
+&&(\because\ \mathbb{R}\ \text{で両辺に}\ K_1\ \text{を足す・引く})
+\end{aligned}`),
+      paragraph([
+        "よって零モードの ",
+        math(String.raw`A(\theta_{M_{\mathrm{col}}})`),
+        " の非対角成分が消えるのは ",
+        math(String.raw`K_1 = K_2^*`),
+        " のときに限る。本文の証明はこの言い換えを使わないので、ここに置いた。",
+      ]),
+    ],
+  },
+  {
+    id: "note_periodicity_of_hat_fermi_comparison",
+    targets: ["periodicity_of_hat_fermi"],
+    title: { text: "整数運動量の共役添字での値と半整数運動量の側の主張" },
+    body: [paragraph([
+      "(+) の側の ", ref("periodicity_of_check_fermi"),
+      " (3) の整数運動量版である。共役添字が ",
+      math(String.raw`M_{\mathrm{col}} + 1 - \mu`), " から ",
+      ref("def_hat_index_set"), " の ", math(String.raw`\bar\mu`),
+      " に替わり、零モード ", math(String.raw`\mu = M_{\mathrm{col}}`),
+      " では ", math(String.raw`\bar\mu = \mu`), " になる。",
+    ])],
+  },
+  {
     id: "note_minus_sector_definition_zero_mode_energy_relation_to_kappa",
     targets: ["def_zero_mode_energy", "def_kappa"],
     title: { tex: String.raw`e(0) = -\kappa` },

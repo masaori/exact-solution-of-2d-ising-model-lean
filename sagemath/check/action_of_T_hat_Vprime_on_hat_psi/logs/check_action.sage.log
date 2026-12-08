@@ -104,7 +104,3 @@ PASS (e) M=4, Y=5/3（e(0) の符号 0）: Step 6 T(W) = exp(c) W
 PASS (f) M=4, Y=5/3（e(0) の符号 0）: 主張 T_(V̂')(ψ̂†_μ) = exp(ε̂_μ) ψ̂†_μ、T_(V̂')(ψ̂_μ) = exp(-ε̂_μ) ψ̂_μ（全 μ ∈ 𝓜̂）
 -- action_of_T_hat_Vprime_on_hat_psi: 94/94 PASS
 RESULT: PASS
-
-real	8m20.167s
-user	3m58.556s
-sys	0m1.749s

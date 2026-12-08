@@ -7,6 +7,7 @@
 #   デルタ: def_delta_M の δ^(M)_{(μ+ν,0)}（a ≡ b (mod M) なら 1、そうでなければ 0）と通常のクロネッカーのデルタ δ_{ν,μ̄} が全て等しい。
 # - 自己共役な添字: μ̄ = μ ⟺ μ = M または 2μ = M。μ ∈ M̂° なら μ̄ = μ ⟺ M = 2μ、2μ = M なら μ ≤ M-1。
 #   自己共役でない添字は {μ, μ̄}（μ ≠ μ̄）の対に分かれる（μ̄ の μ̄ が μ に戻る）ことも見る。
+# - 共役添字の対合 μ̄̄ = μ: μ = M の場合の鎖 3 行と、μ ∈ M̂° の場合の鎖 6 行（M - (M - μ) = M + (-M + μ) = (M + (-M)) + μ = 0 + μ = μ）を各行ごとに。
 # 対照: 半整数運動量の側の共役 μ ↦ M+1-μ を使うと、対の判定の「≡ 0 (mod M)」が崩れる組がある。
 #   零モードの共役を M でなく M-M = 0 と定めると閉性が崩れる。
 def bar(mu, M):
@@ -62,6 +63,14 @@ for M in range(2, 41):
         if 2 * mu == M:
             assert mu <= M - 1 and mu in Mo and bar(mu, M) == mu
         assert bar(bar(mu, M), M) == mu
+        # 共役添字の対合の証明の鎖
+        if mu == M:
+            assert bar(mu, M) == M and bar(M, M) == M and M == mu                      # μ = M の場合の 3 行
+        else:
+            mb = bar(mu, M)
+            assert mb in Mo                                                              # 閉性
+            rows = [bar(mb, M), M - mb, M - (M - mu), M + (-M + mu), (M + (-M)) + mu, 0 + mu, mu]
+            assert all(rows[j] == rows[j + 1] for j in range(len(rows) - 1))             # μ ∈ M̂° の場合の 6 行
         if bar(mu, M) == mu:
             n_self += 1
     # 対照
@@ -73,6 +82,7 @@ expected_self = sum(2 if M % 2 == 0 else 1 for M in range(2, 41))
 assert n_self == expected_self
 assert broke_plus == 39 and broke_zero == 39
 print(f"  M_col = 2..40 の {n_pairs} 組 (M, μ, ν) で、閉性・対の判定（両向きと l ∈ {{1, 2}} の場合分け）・δ^(M)_(μ+ν,0) = δ_(ν,μ̄) が成り立つ")
-print(f"  自己共役な添字は合計 {n_self} 個（M が偶数なら M と M/2 の 2 個、奇数なら M の 1 個）で、μ̄̄ = μ")
+print(f"  自己共役な添字は合計 {n_self} 個（M が偶数なら M と M/2 の 2 個、奇数なら M の 1 個）")
+print("  共役添字の対合 μ̄̄ = μ の証明の鎖（μ = M の 3 行、μ ∈ M̂° の 6 行）が全ての M, μ で各行ごとに成り立つ")
 print("  対照: 共役を M+1-μ にすると全ての M で ≡ 0 (mod M) が崩れ、零モードの共役を 0 にすると全ての M で閉性が崩れる")
 print("RESULT: PASS")
