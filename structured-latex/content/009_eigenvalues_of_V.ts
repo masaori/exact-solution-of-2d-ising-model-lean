@@ -298,7 +298,7 @@ export default defineBlocks([
     origin: { path: SRC, ordinal: 5 },
     title: { text: "冪等行列のトレースは像の次元" },
     labels: ["trace_of_idempotent"],
-    lean: ["Ising2D.trace_of_idempotent", "Ising2D.isCompl_range_ker_of_idempotent", "Ising2D.idempotent_sq_eq_mul_self", "Ising2D.idempotent_decomposition_apply", "Ising2D.idempotent_mulVec_of_eq_mulVec", "Ising2D.idempotent_mul_columns_eq", "Ising2D.idempotent_mul_self_of_sq", "Ising2D.idempotent_decomposition", "Ising2D.idempotent_sub_mem_ker", "Ising2D.idempotent_range_inter_ker_eq_zero", "Ising2D.idempotentAdaptedBasis_mem_range", "Ising2D.idempotentAdaptedBasis_mem_ker"],
+    lean: ["Ising2D.trace_of_idempotent", "Ising2D.matImage", "Ising2D.isCompl_range_ker_of_idempotent", "Ising2D.idempotent_sq_eq_mul_self", "Ising2D.idempotent_decomposition_apply", "Ising2D.idempotent_mulVec_of_eq_mulVec", "Ising2D.idempotent_mul_columns_eq", "Ising2D.idempotent_mul_self_of_sq", "Ising2D.idempotent_decomposition", "Ising2D.idempotent_sub_mem_ker", "Ising2D.idempotent_range_inter_ker_eq_zero", "Ising2D.idempotentAdaptedBasis_mem_range", "Ising2D.idempotentAdaptedBasis_mem_ker"],
     statement: [
       paragraph([
         "トレースは ", ref("def_trace"), "、行列の積は ", ref("mat_mult"), "、行列の冪 ",

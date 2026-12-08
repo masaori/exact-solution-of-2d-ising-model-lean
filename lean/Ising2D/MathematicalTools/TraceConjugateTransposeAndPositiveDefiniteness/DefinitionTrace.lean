@@ -299,15 +299,21 @@ theorem trace_similarity_invariant_of_columns {ι : Type*} [Fintype ι]
     _ = ((1 : Matrix n n ℂ) * A).trace := by rw [h]        -- `P'P = I`
     _ = A.trace := by rw [Matrix.one_mul]                  -- `identity_matrix_is_left_unit_of_mat_mult`
 
+/-- **人手 `trace_of_idempotent` の主張の中の定義** `im Q := {Qx | x ∈ ℂ^n}`（数ベクトルは `n` 行 1 列の行列）。
+本文はこの定義を `trace_of_idempotent` の主張で置き、ほかのブロック（`max_eigenvalue_of_V_plus_simple` (3) など）は
+記号 `im` をここから引く。 -/
+abbrev matImage {n : Type*} [Fintype n] (Q : Matrix n n ℂ) : Set (Matrix n (Fin 1) ℂ) :=
+  {y : Matrix n (Fin 1) ℂ | ∃ x, y = Q * x}
+
 /-- **人手 `trace_of_idempotent`**: `Q^2 = Q` なら `tr(Q) = dim_ℂ (im Q)`（直和分解は `isCompl_range_ker_of_idempotent`）。
-人手の `im Q = {Qx}` は `image_of_matrix_is_subspace` の集合、`dim_ℂ` は `def_dimension` の `matDim` で、右辺の自然数は `ℂ` への像
+人手の `im Q = {Qx}` は `matImage`（部分空間であることは `image_of_matrix_is_subspace`）、`dim_ℂ` は `def_dimension` の `matDim` で、右辺の自然数は `ℂ` への像
 （`1_ℂ` をその個数だけ足した元）。
 Step 3 の鎖を人手の 9 行と 1 対 1 の `calc` で書く（Step 2 は `idempotent_mul_columns_eq`。人手の「`v_1, …, v_n` は基底なので
 `P'P = PP' = I` を満たす `P'` が取れる」は `SubspacesBasesAndDimension.lean` の `matrix_of_basis_columns_has_inverse`）。
 `Σ_{k=1}^{n} D_{kk}` を `Σ_{k=1}^{r}` と `Σ_{k=r+1}^{n}` に分ける段は `Fin.sum_univ_add`（人手の「`D` の定め方」の行に含まれる）。 -/
 theorem trace_of_idempotent (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
-    Q.trace = (matDim {y : Matrix n (Fin 1) ℂ | ∃ x, y = Q * x} (image_of_matrix_is_subspace Q) : ℂ) := by
-  set r := matDim {y : Matrix n (Fin 1) ℂ | ∃ x, y = Q * x} (image_of_matrix_is_subspace Q)
+    Q.trace = (matDim (matImage Q) (image_of_matrix_is_subspace Q) : ℂ) := by
+  set r := matDim (matImage Q) (image_of_matrix_is_subspace Q)
   set s := matDim {x : Matrix n (Fin 1) ℂ | Q * x = 0} (kernel_of_matrix_is_subspace Q)
   set P : Matrix n (Fin (r + s)) ℂ := Matrix.of (fun j l => idempotentAdaptedBasis Q l j 0)
   set D := idempotentDiag r s

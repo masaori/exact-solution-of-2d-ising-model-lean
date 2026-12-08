@@ -422,9 +422,7 @@ theorem eigenspace_VPlus_max_eq_range_Qproj_univ {r : ℕ} (F : CheckFermiSetup 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の最後**: 固有空間 `im Q̌_{(1,…,1)}` の次元は `1`
 （`check_joint_eigenspace_decomposition` (4)）。 -/
 theorem finrank_range_Qproj_univ (F : CheckFermiSetup M) :
-    matDim {x : Matrix (Conf M) (Fin 1) ℂ |
-        ∃ z : Matrix (Conf M) (Fin 1) ℂ,
-          x = F.Qproj (Finset.univ : Finset (CheckIdx M)) * z}
+    matDim (matImage (F.Qproj (Finset.univ : Finset (CheckIdx M))))
       (image_of_matrix_is_subspace (F.Qproj Finset.univ)) = 1 :=
   F.finrank_range_Qproj _
 
@@ -440,9 +438,8 @@ theorem isSimpleEigenvalue_VPlus_max {r : ℕ} (F : CheckFermiSetup (r + 1))
     IsSimpleEigenvalue (VPlus (r + 1) s2 K1 K2star) ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) := by
   have hE : eigenSubspace (VPlus (r + 1) s2 K1 K2star)
       ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) =
-      {x : Matrix (Conf (r + 1)) (Fin 1) ℂ |
-        ∃ z : Matrix (Conf (r + 1)) (Fin 1) ℂ,
-          x = F.Qproj (Finset.univ : Finset (CheckIdx (r + 1))) * z} := by
+      matImage (F.Qproj (Finset.univ : Finset (CheckIdx (r + 1)))) := by
+                                                        -- 右辺は `trace_of_idempotent` の `im Q̌_{(1,…,1)}`
     ext x
     constructor
     · intro hx                                            -- `⊆`
