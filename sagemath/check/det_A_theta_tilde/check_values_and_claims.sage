@@ -67,7 +67,7 @@ for (Yq, Zq) in COUPLINGS:
             vals_F = [I_, Ep, Em, k['c1'], k['s1'], k['c2'], k['c2s'], k['s2s'], co, si, a0, g1, g2, g2m, A[1, 0], F(0), F(0), F(0), a0, si]
             vals_Q = [Q(w) for w in vals_F[:15]] + [rq, Q(g1) + rq, Q(g1) - rq, Q(a0), Q(si)]
             for (name, ch) in CHAINS:
-                use_r = name.startswith("第 3") or name.startswith("最後")
+                use_r = "ℂ の中" in name   # r = |γ_2| を含む鎖（CH_last）だけを商環で評価する
                 vals = vals_Q if use_r else vals_F
                 ev = []
                 for (e, _) in ch:
