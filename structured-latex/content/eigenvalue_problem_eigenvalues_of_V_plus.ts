@@ -4566,10 +4566,7 @@ E_K \check{Q}_\epsilon
       ),
       paragraph([
         "Step 4（正値性）。",
-        ref("gamma_theta_tilde_mu_positive"),
-        " より ",
-        math(String.raw`\gamma(\tilde\theta_\mu) \in \mathbb{R}_{>0}`),
-        " であり、各 ", math(String.raw`\mu`), " について次の鎖を得る。",
+        "各 ", math(String.raw`\mu`), " について次の鎖を得る。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -4620,6 +4617,7 @@ E_K \check{Q}_\epsilon
     conversion: {
       status: "added",
       notes: [
+        "2026-12-08: Step 4 の冒頭の「gamma_theta_tilde_mu_positive より γ(θ̃_μ) ∈ ℝ_{>0} であり、」を、証明の正しさに要らない補足として参照用ノート structured-latex/notes/eigenvalue_problem_eigenvalues_of_V_plus_remarks.ts へ言い換えずに移した。続く鎖が cosh_at_least_one（x → γ(θ̃_μ)/2）に要るのは γ(θ̃_μ) ∈ ℝ だけで、それは Step 2・Step 3 が γ(θ̃_μ) を実数として計算するのと同じ前提であり、正値性は使わない。式・式変形・根拠の行は変えていない。",
         "009 章の trace_of_Vprime の半整数運動量版。可逆性は def_check_Vprime (2) で既に示してあるので、009 章の Step 1（可逆性）は繰り返さない。",
         "数値検証: sagemath/check/050_claim_even_sector_eigenvalues/check_04（tr(V̌') = Π 2cosh(γ/2) の相対差 ≤ 3.8e-15、tr((V̌')^{-1}) = tr(V̌') の相対差 ≤ 2.5e-15）。",
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",
