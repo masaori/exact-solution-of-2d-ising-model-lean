@@ -2032,7 +2032,7 @@ r
 + \varepsilon\,\sigma_{M_{\mathrm{col}}}^z\sigma_1^z`,
     },
     labels: ["H1_plus_in_sigma_z_form"],
-    lean: ["Ising2D.H1_plus_in_sigma_z_form", "Ising2D.Y_kronecker_form", "Ising2D.Z_nextSite_kronecker_form", "Ising2D.sigmaZ_mul_sigmaZ_nextSite_kronecker", "Ising2D.Y_lastSite_kronecker_form", "Ising2D.Z_firstSite_kronecker_form", "Ising2D.sigmaZ_lastSite_mul_sigmaZ_firstSite_kronecker", "Ising2D.I_smul_Y_mul_Z_next_of_not_last", "Ising2D.neg_I_smul_Y_lastSite_mul_Z_firstSite"],
+    lean: ["Ising2D.H1_plus_in_sigma_z_form"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),

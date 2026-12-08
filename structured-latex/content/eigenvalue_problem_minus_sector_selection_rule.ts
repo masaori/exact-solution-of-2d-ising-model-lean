@@ -21,6 +21,7 @@ export default defineBlocks([
 - \varepsilon\,\sigma_{M_{\mathrm{col}}}^z\sigma_1^z`,
     },
     labels: ["H1_minus_in_sigma_z_form"],
+    lean: ["Ising2D.H1_minus_in_sigma_z_form"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),

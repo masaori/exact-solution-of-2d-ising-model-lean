@@ -28,7 +28,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 半指数と負セクターの転送行列 | 本文1 の `(V_1^{(-)})^{1/2}`・`V^{(-)}`・可換性・`WP^{(-)}=V^{(-)}P^{(-)}` の具体版（6ブロック） | 奇空間での転送行列の制限 | `MinusSectorDiagonalization/` | 未着手 |
 | 転送行列の冪のトレース分解 | 本文1 の `tr(W^n)` のセクター分解の具体版（1ブロック） | 半指数と負セクターの転送行列 | `MinusSectorDiagonalization/` | 未着手 |
 | Lean2 | 本文2・本文3 の具体版（`RoutesNotAdopted/IntegerMomentum/` から移して直す）。本文2 が入ったら本文2 の分から始めてよい | 本文2（本文3 の分は本文3）・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
-| Lean3 | 本文4 の具体版 | 本文4・転送行列の冪のトレース分解 | `MinusSectorSelectionRule/` | 未着手 |
+| 生成子の σ^z の積による表示 | 本文4 の `iH_1^{(−)} = D_0 − εG`（`H1_minus_in_sigma_z_form`）の具体版（1ブロック） | 本文4・奇固有空間と射影の基礎 | `MinusSectorSelectionRule/` | 済み |
+| Lean3 | 本文4 の残りの具体版（`V1_minus_square_root_property`・`trace_of_epsilon_V_minus`） | 本文4・転送行列の冪のトレース分解 | `MinusSectorSelectionRule/` | 未着手 |
 | Lean4 | 本文5 の具体版 | 本文5・Lean2・Lean3 | `MinusSectorSelectionRule/` | 未着手 |
 | Lean5 | 本文6 の具体版（`Z` の 4 項の式を含む）、`Ising2D.transfer_matrix_full_spectrum_end_to_end`、`lean/scripts/check-full-spectrum.sh`、繋がりの検査の最終定理への追加 | 本文6・Lean4 | `FullSpectrumOfTransferMatrix/`、`lean/scripts/` | 未着手 |
 | Lean6 | `RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の残りの片付けと、点検の検査の台帳を空に保つこと | Lean5 | `RoutesNotAdopted/` | 未着手 |
@@ -45,6 +46,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 
 ## 記録
 
+- 2026-12-08: Lean3 から、`H_1^{(−)}` の定義だけで書ける `iH_1^{(−)} = D_0 − εG` の具体版を行「生成子の σ^z の積による表示」に分けて済ませた。本文の準備 1〜4 は (+) の側の証明を写したものなので、具体版も (+) の側の準備 3・4 の補題を使い、最後の 8 行の鎖だけを新しく書いた。そのため (+) の側のブロックの欄 `lean` を主の宣言だけにし、準備の補題を両側の証明の中の補題にした。一対一の台帳は 1 行減った。
 - 2026-12-08: 本文1 の Lean 具体版を依存に沿って四つの行へ分けた。奇固有空間・`H_1^{(-)}`・`V_1^{(-)}`・`ε` との可換性、`P^{(-)}` の定義と性質・可換性、`P^{(+)}+P^{(-)}=I`、射影の像で一致する冪の計11ブロックを本文の計算順に示した。本文1に由来する一対一の行は19行から8行となり、本文4の3行を含む台帳全体は11行になった。残りは `V_1` の奇空間への制限、半指数と負セクターの転送行列、冪のトレース分解である。
 - 2026-12-05: 代表の指示で段を計画した。材料は `docs/research/`（SML 1964 を正本、Kaufman 1949 を参考）。
 - 2026-12-05: 代表の指示（「基本はSMLの方法との対応が説明できれば良い。論文の冒頭の証明の流れの後にセクションを作成し説明する」
