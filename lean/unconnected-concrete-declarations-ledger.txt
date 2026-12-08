@@ -215,3 +215,4 @@ Ising2D.acomm_integerHatY_integerHatY
 Ising2D.acomm_integerHatZ_integerHatY
 Ising2D.acomm_integerHatZ_integerHatZ_of_mem
 Ising2D.acomm_integerHatY_integerHatY_of_mem
+Ising2D.integer_exp_sum_real_chain

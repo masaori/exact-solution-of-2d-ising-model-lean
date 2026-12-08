@@ -59,6 +59,21 @@ namespace Ising2D
 
 variable {M : ℕ}
 
+/-- 準備 1 の実数の側の鎖 `l_ℝ θ_{μ_ℤ} = (2π μ_ℝ) l_ℝ / (M_col)_ℝ`。人手の 3 行に 1 段ずつ対応する。 -/
+theorem integer_exp_sum_real_chain (l μ : ℤ) :
+    ((l : ℤ) : ℝ) * thetaInteger M μ
+      = (2 * Real.pi * (μ : ℝ)) * (l : ℝ) / (((inclusionNNtoZZ M : ℤ) : ℝ)) :=
+  calc ((l : ℤ) : ℝ) * thetaInteger M μ
+      -- (∵ def_theta_integer_momentum を μ_ℤ で)
+      = (l : ℝ) * (2 * Real.pi * (μ : ℝ) / (((inclusionNNtoZZ M : ℤ) : ℝ))) := by
+        rw [thetaInteger]
+    -- (∵ ℝ で a·(b/c) = ab/c)
+    _ = (l : ℝ) * (2 * Real.pi * (μ : ℝ)) / (((inclusionNNtoZZ M : ℤ) : ℝ)) :=
+        (mul_div_assoc _ _ _).symm
+    -- (∵ ℝ の積の交換律)
+    _ = (2 * Real.pi * (μ : ℝ)) * (l : ℝ) / (((inclusionNNtoZZ M : ℤ) : ℝ)) := by
+        rw [mul_comm (l : ℝ)]
+
 /-- **準備 1 の読み**: `∑_{μ=1}^{N} exp(i(l_ℝ θ_{μ_ℤ})_ℂ) = (M_col)_ℂ δ^{(M_col)}_{(l,0)}`。
 各項を `expPhase M (μ_ℤ · (-l))` と読み、`expPhase_sum` を `-l` で当て、`δ^{(M)}_{(-l,0)} = δ^{(M)}_{(l,0)}` と読む。 -/
 theorem integer_exp_sum_reading (hM : M ≠ 0) (l : ℤ) :
@@ -69,7 +84,7 @@ theorem integer_exp_sum_reading (hM : M ≠ 0) (l : ℤ) :
       Complex.exp (Complex.I * ((((l : ℤ) : ℝ) * thetaInteger M (finIndexToZZ M μ) : ℝ) : ℂ))
         = expPhase M (finIndexToZZ M μ * (-l)) := by
     intro μ
-    rw [expPhase, thetaInteger, inclusionNNtoZZ_eq_natCast]
+    rw [integer_exp_sum_real_chain, expPhase, inclusionNNtoZZ_eq_natCast]
     congr 1
     push_cast
     ring
