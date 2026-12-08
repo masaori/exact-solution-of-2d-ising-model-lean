@@ -18,6 +18,27 @@
 点検の直しの完了を待たずに進める（2026-12-08 に改めた。点検の残りが代表の判断待ちだけになり、道具1 がこの段の最も長い依存の鎖の先頭にあるため）。本文の行は `npm run check` を要し、論文の道具は
 masaori/structured-latex を読む形に変わるまでこのリポジトリ単体の作業ツリーでは動かない（CLAUDE.md「共通ツール」）。道具1 は masaori/structured-latex の切り出しを待つ。
 
+**段の行を積むブランチ:** この段の本文と Lean の行は、`origin/main` ではなく統合ブランチ `stage/kaufman-sml` に積み、
+段を終えてから一度に `origin/main` へ入れる（2026-12-08 に決めた）。理由は次のとおりである。
+
+- 本文に新しいブロックを足すと、具体版が揃うまで一対一の台帳に行が増える。新しい具体版は、Lean5 が最終定理
+  `Ising2D.transfer_matrix_full_spectrum_end_to_end` を立てるまで、繋がりの台帳にも行が増える。
+- `origin/main` の台帳は「行は減らすだけ」で、[ゴール台帳](../ゴール台帳.md) は 2026-12-12 に `origin/main` の四つの台帳が空であることを宣言している。
+  段の途中の単位を `origin/main` へ入れると、どちらも破れる。
+
+統合ブランチでの決まり:
+
+1. 段の行の作業ツリーは `origin/stage/kaufman-sml` から切る。入れる前に `git fetch origin && git rebase origin/stage/kaufman-sml` を行い、
+   `stage/kaufman-sml` へ push し、`git merge-base --is-ancestor <成果コミット> origin/stage/kaufman-sml` で包含を確かめる。
+   状態台帳の行の「状態」は、統合ブランチへ入れた時点で「済み」にする（統合ブランチの上の状態台帳を直す）。
+2. 統合ブランチの上でだけ、段の新しい三章（`eigenvalue_problem_minus_sector_diagonalization`・`eigenvalue_problem_minus_sector_selection_rule`・
+   `eigenvalue_problem_full_spectrum_of_transfer_matrix`）のブロックと、`EigenvalueProblem/` の下の新しい三つのフォルダの宣言に限って、
+   一対一と繋がりの台帳へ行を足してよい。ほかの章・フォルダの行は、統合ブランチでも足さない。分離と一般論の台帳には足さない。
+   Lean の行は、自分が具体版を置いたブロックの一対一の行と、繋いだ宣言の繋がりの行を、同じ単位で消す。
+3. `origin/main` が進んだら、`origin/main` を統合ブランチへ merge で取り込む（統合ブランチの履歴は書き換えない。上に積む作業があるため）。
+4. 統合ブランチを `origin/main` へ入れるのは、統合ブランチの上で四つの台帳が全て空で、下のゴールラインの 10 の検査が全て通ったときだけである
+   （Lean5 か Lean6 が済んだとき）。入れたら統合ブランチを消す。
+
 **材料:** [docs/research/schultz-mattis-lieb-1964.md](../research/schultz-mattis-lieb-1964.md)（SML の全文で確かめた対応表）と
 [kaufman-1949.md](../research/kaufman-1949.md)（原著は第1節だけ。第2節以降は解説 arXiv:2504.09661 による）。
 何を入れて何を入れないかの判定と理由の正本は、下の「入れるもの・入れないもの」である。
@@ -130,10 +151,10 @@ README 2 節（複素数と複素行列だけ）・3 節（先へ進むのに要
 - 最も長い依存の鎖（クリティカルパス）は 道具1 → 本文1 → 本文2 → 本文3 → 本文5 → 本文6 → 本文7b である。この鎖の行を最優先で進める。
 - 本文4（`tr(εV^{(−)})` のスピン和）は 本文1 の定義だけを使うので、本文2・本文3 と並行して進める。
 - 本文7a（SML との対応の節のうち (+) 側と共通の部分）は既存の本文だけを使うので、段の始めから並行して進める。
-- Lean の行は、対応する本文の行が main に入ったらすぐ始める。本文の鎖を待たずに、本文の後を一行ずつ追う。
+- Lean の行は、対応する本文の行が統合ブランチ `stage/kaufman-sml` に入ったらすぐ始める。本文の鎖を待たずに、本文の後を一行ずつ追う。
 
 ## 毎回の手順
 
 lean-end-to-end-runbook の「一回の作業の大きさ」「毎回の手順」に従う。本文の行は、同じ回にその行の SageMath の検算を足す。
 別のエージェントのレビューは、本文の行では証明の飛躍・README 2〜4 節の道具の制限・式変形の書き方・SML との対応の書き方の正しさを、
-Lean の行では本文との一対一と主張を弱めていないことを見る。状態台帳を更新してコミットし、`git fetch origin && git rebase origin/main` の後に main へ入れる。
+Lean の行では本文との一対一と主張を弱めていないことを見る。状態台帳を更新してコミットし、`git fetch origin && git rebase origin/stage/kaufman-sml` の後に統合ブランチ `stage/kaufman-sml` へ入れる（上の「段の行を積むブランチ」）。
