@@ -423,6 +423,8 @@ cd lean
 | 正負の射影子の和 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimEpsilonProjectorsSumToIdentity.lean` |
 | 射影の像で一致する行列の冪 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimMatrixPowerAgreesOnImage.lean` |
 | 境界項を含む生成子の σ^z の積による表示 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimH1MinusInSigmaZForm.lean` |
+| 境界項を含む生成子の半分の指数の平方 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimV1MinusSquareRootProperty.lean` |
+| 全スピン反転行列と負セクターの転送行列の積のトレース | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimTraceOfEpsilonVMinusReduction.lean`・`Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimTraceOfEpsilonVMinus.lean` |
 | 転送行列の奇固有空間への制限 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimV1RestrictionToOddEigenspace.lean` |
 | 半指数と負セクターの転送行列 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionV1MinusSquareRoot.lean` |
 | 負射影と半指数・転送行列の可換性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutesWithVMinus.lean` |

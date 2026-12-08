@@ -27,7 +27,7 @@
 
 `B := (V_1^{(-)})^{1/2}` は `V1minusHalf M K_1`、`V^{(-)} = BV_2B` は `VMinusOfTransfer M K_1 K_2`（`def_V_minus`）、
 `εB = Bε` は `epsilon_commute_V1minusHalf`（`epsilon_commutes_with_V1_minus_square_root`）、`BB = V_1^{(-)}` は
-`ClaimTraceOfEpsilonVMinusSquareRootStandIn.lean` の仮置き（`V1_minus_square_root_property`）である。
+同名の具体版 `V1_minus_square_root_property`（`ClaimV1MinusSquareRootProperty.lean`）である。
 `ε` と `H_1^{(-)}` の可換性 `epsilon_commutes_with_H1_minus` は `epsilon_commute_H1minus`、`H1_minus_in_sigma_z_form` は同名の具体版である。
 演算律（`mat_mult_associative` など）の根拠は (+) の側の `ClaimTraceEpsilonVPlusReduction.lean` の冒頭と同じ具体版を引き、
 (−) の側で新しく引く符号の演算律は、`scalar_multiple_distributes_over_matrix_difference` が `smul_sub_tensorPow`、
@@ -40,7 +40,7 @@
 -/
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPlusReduction
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimH1MinusInSigmaZForm
-import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimTraceOfEpsilonVMinusSquareRootStandIn
+import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimV1MinusSquareRootProperty
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1Minus
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1MinusSquareRoot
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixDifference
@@ -191,7 +191,7 @@ theorem trace_epsilon_VMinusOfTransfer (hM : 2 ≤ M) (K1 K2 : ℝ) :
     _ = (epsilon (r + 2) * V2 (r + 2) K2 * V1minusHalf (r + 2) K1 ^ 2).trace := by
         rw [← pow_two]                                    -- 人手 4 の前半: `V1_minus_square_root_property` の `A^2 := AA`
     _ = (epsilon (r + 2) * V2 (r + 2) K2 * V1minus (r + 2) K1).trace := by
-        rw [TraceOfEpsilonVMinusStandIn.V1_minus_square_root_property]  -- 人手 4: `V1_minus_square_root_property` の `BB = V_1^{(-)}`
+        rw [V1_minus_square_root_property]  -- 人手 4: `V1_minus_square_root_property` の `BB = V_1^{(-)}`
     _ = (V1minus (r + 2) K1 * (epsilon (r + 2) * V2 (r + 2) K2)).trace :=
         tensorPow_trace_cyclic _ _                        -- 人手 5: `trace_basic_properties` (2) を `A = εV_2`, `B' = V_1^{(-)}` に
     _ = (V1minus (r + 2) K1 * epsilon (r + 2) * V2 (r + 2) K2).trace := by

@@ -655,7 +655,7 @@ D_0\Xi
 &&(\because \text{直前の}\ D_0(\varepsilon G) = (\varepsilon G)D_0) \\
 &= \bigl(-(\varepsilon G)\bigr)D_0
 &&(\because \blkref{negation_factors_out_of_left_factor}) \\
-&= YD_0
+&= \Xi D_0
 &&(\because \text{準備の}\ \Xi \text{ の定義})
 \end{aligned}`,
       ),
@@ -686,12 +686,12 @@ D_0\Xi
         "(P3) ",
         math(String.raw`\Xi`),
         " の冪。まず ",
-        math(String.raw`YY = I`),
+        math(String.raw`\Xi\Xi = I`),
         " である。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-YY
+\Xi\Xi
 &= \bigl(-(\varepsilon G)\bigr)\bigl(-(\varepsilon G)\bigr)
 &&(\because \text{準備の}\ \Xi \text{ の定義}) \\
 &= -\Bigl((\varepsilon G)\bigl(-(\varepsilon G)\bigr)\Bigr)
@@ -729,17 +729,17 @@ YY
 \Xi^{2j+1}
 &= \Xi^{2j}\Xi
 &&(\because \text{冪の定義}) \\
-&= IY
+&= I\Xi
 &&(\because \text{帰納法の仮定}\ \Xi^{2j} = I) \\
 &= \Xi
 &&(\because \blkref{identity_matrix_is_left_unit_of_mat_mult}) \\[4pt]
 \Xi^{2j+2}
 &= \Xi^{2j+1}\Xi
 &&(\because \text{冪の定義}) \\
-&= YY
+&= \Xi\Xi
 &&(\because \text{直前の}\ \Xi^{2j+1} = \Xi) \\
 &= I
-&&(\because \text{上の}\ YY = I \text{ の鎖})
+&&(\because \text{上の}\ \Xi\Xi = I \text{ の鎖})
 \end{aligned}`,
       ),
       paragraph([
