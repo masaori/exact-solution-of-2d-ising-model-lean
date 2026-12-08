@@ -17,7 +17,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 本文4 | `tr(εV^{(−)}) = (2e^{−K_2}cosh K_1)^M − (2e^{K_2}sinh K_1)^M` を開鎖のスピン和で示す | 本文1 | `eigenvalue_problem_minus_sector_selection_rule.ts`（新） | 未着手 |
 | 本文5 | 同時固有空間の `ε` の固有値、`𝓕^{(−)}` に入る固有ベクトル（臨界点を含む）、`c_−(M)` の値。ノートの誤った注意を消す | 本文3・本文4 | 本文4 と同じ章、`minus_sector_not_adopted.ts` | 未着手 |
 | 本文6 | `W` の全固有値の主張と、系として有限の `Z` の 4 項の式（Kaufman）。`c_between_Lambda_half_and_twice_Lambda_half` の注記を直す | 本文5 | `eigenvalue_problem_full_spectrum_of_transfer_matrix.ts`（新）、`thermodynamic_limit_column_limit_and_closed_form.ts` | 未着手 |
-| 本文7a | 冒頭の節「Schultz–Mattis–Lieb と Kaufman の方法との対応」のうち、記号の対応と、runbook の 19 段の表の段 1〜4・7・8・10・11・13（(+) 側）・14・18・19、道具が違う 2 段の理由、入れなかった内容 | 道具1 | `chapter_organization.ts` | 未着手 |
+| 本文7a | 冒頭の節「Schultz–Mattis–Lieb と Kaufman の方法との対応」のうち、記号の対応と、runbook の 19 段の表の段 1〜4・7・8・10・11・13（(+) 側）・14・18・19、道具が違う 2 段の理由、入れなかった内容 | 道具1 | `chapter_organization.ts` | 済み |
 | 本文7b | 同じ節の段 5・6・9・12・13（(−) 側）・15〜17、「部と章の並び」と論文のゴールへの三つの章の追加、ゴールの段落に閉形式の導出の筋が SML・Kaufman に沿うことの一文 | 本文6・本文7a | `chapter_organization.ts` | 未着手 |
 | 本文8 | README 6 節、使い終えたノートの片付け、`docs/research/` の対応表の書き換え | 本文7b | `README.md`、`structured-latex/notes/`、`docs/research/` | 未着手 |
 | Lean1 | 本文1 の具体版（`RoutesNotAdopted/MinusSector/` から移して直す） | 本文1 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/MinusSector/` | 未着手 |
@@ -71,3 +71,4 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
   `Z` のセクター分解は、`Z = tr(W^{N_row})` を述べる主張が文書順で後ろの章にあるので、`tr(W^n) = tr((V^{(+)})^nP^{(+)}) + tr((V^{(−)})^nP^{(−)})` の形で述べた。
   冪の一致は、`PP = P`・`PY = YP`・`XP = YP` だけを仮定にした複素行列の主張に分けた。
   ノート `minus_sector_not_adopted.ts` から、本文へ移した 4 件（`𝓕^{(−)}` の定義、`V_1` のセクターでの置き換えとその冪、分配関数のセクター分解）を外した。
+- 2026-12-08: Lean の点検の直しが済んだ（四つの台帳が空）ので、本文の行に入った。本文7a を済ませた。冒頭の章「この論文について」の末尾に節「Schultz–Mattis–Lieb と Kaufman の方法との対応」（見出しと四つの概要）を置いた。概要は、対応を示す二つの論文と記号の読み替え、段ごとの対応（模型と分配関数・転送行列の Pauli 表示と双対結合・対称化と `Z = tr W^N`・Jordan–Wigner 表示・`V` の作用を波数ごとの 2×2 に分ける段・2×2 の対角化と `γ(θ)`・フェルミオンと数演算子・`V^{(+)}` が定数倍を除いて決まる段・選択則の (+) 側・`V^{(+)}` の最大固有値・最大固有値から閉形式へ・臨界点）、道具が違う二つの段とその筋を取る理由、入れなかった内容である。Kaufman の第2節以降は段の名前と結果で書き、解説 arXiv:2504.09661 の整理によると明記した。本文7b は、段ごとの対応の箇条へ (−) セクターの段を足し、記号の対応の零モードの項を符号つきの `e(0)` で書き直し、周期側の波数の項を足す。
