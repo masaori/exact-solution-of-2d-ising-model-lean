@@ -7,4 +7,4 @@
 - 検算: `sagemath/check/048_claim_A_theta_tilde/check_03_eigen_and_diagonalization.sage` が半整数運動量の全指定例で、平方根の値と二つの固有ベクトルの各成分の残差を調べる。
 - 固有値がこの二つに限ることの行列式の鎖は参照用に分けた。
 
-実行は `sage sagemath/check/048_claim_A_theta_tilde/check_03_eigen_and_diagonalization.sage`。
+実行は `bash sagemath/tools/run-all-checks.sh 048_claim_A_theta_tilde`（`048_claim_A_theta_tilde` の検算を全て走らせる。`check_03_eigen_and_diagonalization.sage` のログは `048_claim_A_theta_tilde/logs/` に出る）。

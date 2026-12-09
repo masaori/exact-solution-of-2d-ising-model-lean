@@ -1,0 +1,8 @@
+=== check_01: ε と Ž, Y̌, ψ̌, ň, Q̌ の交換・反交換関係 ===
+  (0) ε σ^x_k = σ^x_k ε / ε σ^{y,z}_k = −σ^{y,z}_k ε: max residual = 0.000e+00  ->  PASS
+  (1) ε Z_j = −Z_j ε, ε Y_j = −Y_j ε: max residual = 0.000e+00  ->  PASS
+  (2) ε Ž_μ = −Ž_μ ε, ε Y̌_μ = −Y̌_μ ε: max residual = 0.000e+00  ->  PASS
+  (3) ε ψ̌_μ^† = −ψ̌_μ^† ε, ε ψ̌_μ = −ψ̌_μ ε: max residual = 0.000e+00  ->  PASS
+  (4a) ε ň_μ = ň_μ ε: max residual = 3.813e-16  ->  PASS
+  (4b) ε Q̌_ε = Q̌_ε ε: max residual = 1.119e-15  ->  PASS
+=== check_01: ALL PASS ===

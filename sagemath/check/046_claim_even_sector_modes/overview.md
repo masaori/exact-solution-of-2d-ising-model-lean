@@ -76,7 +76,7 @@ checkZ_μ = Σ_{j=1}^{M} Z_j e^{−i j θ~_μ},   checkY_μ = Σ_{j=1}^{M} Y_j e
 ## 実行方法
 
 ```bash
-for f in sagemath/check/046_claim_even_sector_modes/check_*.sage; do sage "$f"; done
+bash sagemath/tools/run-all-checks.sh 046_claim_even_sector_modes
 ```
 
 ## 実行ログ

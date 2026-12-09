@@ -78,8 +78,8 @@ rep.finish()                    # PASS/FAIL を出力。FAIL なら exit 1
 ## 実行
 
 ```bash
-# 単体
-sage sagemath/check/<dir>/check_01_....sage
+# 名前に <文字列> を含む check ディレクトリだけ（ログも更新する。複数並べてよい）
+bash sagemath/tools/run-all-checks.sh <文字列>
 
 # 全部（ログも更新する）
 bash sagemath/tools/run-all-checks.sh
@@ -87,6 +87,12 @@ bash sagemath/tools/run-all-checks.sh
 # 検証 ↔ 証明 の対応
 node sagemath/tools/verify-check-linkage.ts
 ```
+
+検算は `run-all-checks.sh` で走らせる。`sage <file>.sage` を直に打たない。
+SageMath 10.9 の `sage <file>.sage` は検算の `__file__` を sage のパッケージの `sage/all.py` にするので、
+`os.path.dirname(os.path.abspath(__file__))` から準備のパスを作る検算は準備を見つけられずに落ちる。
+`run-all-checks.sh` は検算のディレクトリへ移り、`__file__` を検算のパスに置いてから走らせるので、
+`__file__` から読む検算も、`load("_prelude.sage")` のように作業ディレクトリから読む検算も走る。
 
 ## 不一致が出たときの扱い
 

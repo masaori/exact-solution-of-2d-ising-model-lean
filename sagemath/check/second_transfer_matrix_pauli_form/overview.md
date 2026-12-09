@@ -41,8 +41,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/second_transfer_matrix_pauli_form
-for f in check_*.sage; do sage "$f"; done
+bash sagemath/tools/run-all-checks.sh second_transfer_matrix_pauli_form
 ```
 
 実行ログは `logs/` に保存してある（2026-09-26、SageMath 10.9。`check_V2_as_kronecker_power_exact.sage`・`check_conclusion_exact.sage` は 2026-11-09 に取り直した。この環境の sage は `__file__` を sage のパッケージに向けるので、`sage -c "import os; __file__=os.path.abspath('<名前>'); exec(preparse(open('<名前>').read()))"` で実行した）。

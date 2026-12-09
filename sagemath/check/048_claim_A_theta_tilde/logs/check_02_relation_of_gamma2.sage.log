@@ -1,0 +1,18 @@
+=== gamma_2 の共役関係と根号 ===
+  K1=0.4, K2=0.4838591726 (s1*s2=1): conj 0.0e-14, 積 1.8e-15, arg 0.0e-14, sqrt(-prod) 4.4e-16, sqrt(prod) 4.7e-16 -> PASS
+  K1=0.4406867935, K2=0.4406867935 (s1*s2=1): conj 0.0e-14, 積 8.9e-16, arg 0.0e-14, sqrt(-prod) 2.2e-16, sqrt(prod) 2.4e-16 -> PASS
+  K1=0.2, K2=0.811324092 (s1*s2=1): conj 0.0e-14, 積 2.2e-16, arg 0.0e-14, sqrt(-prod) 1.1e-16, sqrt(prod) 1.2e-16 -> PASS
+  K1=1.2, K2=0.09096805134 (s1*s2=1): conj 0.0e-14, 積 4.5e-13, arg 0.0e-14, sqrt(-prod) 7.1e-15, sqrt(prod) 7.9e-15 -> PASS
+  K1=0.4, K2=0.4838591731 (s1*s2=1.000000001): conj 0.0e-14, 積 8.9e-16, arg 0.0e-14, sqrt(-prod) 2.2e-16, sqrt(prod) 2.5e-16 -> PASS
+  K1=0.4, K2=0.4838591721 (s1*s2=0.9999999987): conj 0.0e-14, 積 8.9e-16, arg 0.0e-14, sqrt(-prod) 4.4e-16, sqrt(prod) 4.6e-16 -> PASS
+  K1=0.4, K2=0.4839075585 (s1*s2=1.000129431): conj 0.0e-14, 積 8.9e-16, arg 0.0e-14, sqrt(-prod) 4.4e-16, sqrt(prod) 4.7e-16 -> PASS
+  K1=0.4, K2=0.4838107867 (s1*s2=0.9998705786): conj 0.0e-14, 積 8.9e-16, arg 0.0e-14, sqrt(-prod) 2.2e-16, sqrt(prod) 2.5e-16 -> PASS
+  K1=0.4406867935, K2=0.4406872342 (s1*s2=1.000001246): conj 0.0e-14, 積 1.8e-15, arg 0.0e-14, sqrt(-prod) 4.4e-16, sqrt(prod) 4.7e-16 -> PASS
+  K1=0.4406867935, K2=0.4406863528 (s1*s2=0.9999987535): conj 0.0e-14, 積 1.8e-15, arg 0.0e-14, sqrt(-prod) 4.4e-16, sqrt(prod) 4.7e-16 -> PASS
+  K1=0.4, K2=0.8 (s1*s2=2.10975611): conj 0.0e-14, 積 4.4e-16, arg 0.0e-14, sqrt(-prod) 2.2e-16, sqrt(prod) 2.4e-16 -> PASS
+  K1=0.7, K2=0.3 (s1*s2=1.212380372): conj 0.0e-14, 積 7.1e-15, arg 0.0e-14, sqrt(-prod) 2.2e-16, sqrt(prod) 4.2e-16 -> PASS
+  K1=0.25, K2=1.1 (s1*s2=2.32257658): conj 0.0e-14, 積 1.1e-16, arg 0.0e-14, sqrt(-prod) 1.1e-16, sqrt(prod) 1.2e-16 -> PASS
+  K1=1.2, K2=0.3 (s1*s2=3.48009441): conj 0.0e-14, 積 5.7e-14, arg 0.0e-14, sqrt(-prod) 8.9e-16, sqrt(prod) 1.2e-15 -> PASS
+  K1=0.05, K2=0.1 (s1*s2=0.02016717304): conj 0.0e-14, 積 7.1e-15, arg 0.0e-14, sqrt(-prod) 8.9e-16, sqrt(prod) 9.5e-16 -> PASS
+  K1=0.3, K2=5 (s1*s2=7011.614161): conj 0.0e-14, 積 1.1e-16, arg 0.0e-14, sqrt(-prod) 1.1e-16, sqrt(prod) 1.2e-16 -> PASS
+RESULT: PASS

@@ -96,8 +96,7 @@ check_01 / check_04 を更新し、**再実行した**（`run-log.txt` はその
 ## 実行
 
 ```bash
-cd sagemath/check/049_claim_even_sector_fermions
-for f in check_0*.sage; do /usr/local/bin/sage "$f"; done
+bash sagemath/tools/run-all-checks.sh 049_claim_even_sector_fermions
 ```
 
-実行出力は `run-log.txt`。
+ログは `logs/` に出る（`run-log.txt` は、この形にする前に手で回した出力）。

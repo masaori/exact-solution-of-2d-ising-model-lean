@@ -29,8 +29,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/row_configuration_numbering_bijective
-for f in check_*.sage; do sage "$f"; done
+bash sagemath/tools/run-all-checks.sh row_configuration_numbering_bijective
 ```
 
 実行ログは `logs/` に保存してある（2026-09-26、SageMath 10.9。表の結果はそのログから取った）。

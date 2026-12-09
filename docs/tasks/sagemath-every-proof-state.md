@@ -413,8 +413,6 @@
 ## 次の一歩
 ゴールラインを満たした（2026-11-09。2026-11-16 にも満たしていることを確かめた）。証明を持つブロックを足す作業は、同じ回で検算を付ける（Lean の作業の runbook）。それでも確認コマンドが落ちたら、検算の無いブロックに検算を付けて再びゴールラインを満たす。下の「検算で見つかった本文の誤り」の残りは、検算の付いたブロックの見直しで扱う。
 
-番号付きの古い検算のディレクトリ（`043_…`・`044_…` など 90 余り）は、`_prelude.sage` を `__file__` から作ったパスで読み込んでおり、SageMath 10.9 で `run-all-checks.sh` から走らせると `__file__` が Sage 本体のファイルを指して読み込みに失敗する（2026-11-02 に `043_claim_transfer_matrix_bridge`・`044_claim_max_eigenvalue` で確かめた）。新しい検算は相対パスの `load("_prelude.sage")` を使っているので影響を受けない。直すには、各ディレクトリの読み込みを相対パスにする。これはゴールラインの判定（足した検算が通ること）の外なので、この作業では扱わない。
-
 ## 検算で見つかった本文の誤り
 
 - 2026-11-05、`second_derivative_log_divergence` のレビューで見つかった（残したもの）: Step 0 は γ(θ, −κ) = γ(θ, κ) の根拠に K から作った γ(θ) の主張 `gamma_kappa_identity` を引いているが、G の γ は `gamma_derivatives_in_kappa` の 2 arcsinh(√S) なので、sinh の奇関数性から S(θ, −κ) = S(θ, κ) を言うほうが引く対象と合う。最後の log(1/|κ|) → +∞ は極限の事実で、注記の持ち込むものに入っていない。Step 2 の u(s) と Step 6 の F(s) は別の意味で同じ文字 s を使う（どちらも束縛変数）。主張の正しさには影響しない。検算の付いたブロックの見直しで扱う。
@@ -614,6 +612,7 @@
   `eigenvalue_problem_eigenvector_of_max_eigenvalue.ts` の `D0_G_diagonal_action` は、積の等式（`sigma_z_product_action`）を引かずに単サイトの作用を二回使って導き直しており、`mat_mult_associative` の行が無く、根拠の一つが `\blkref` でなく文字列、スカラーが `μ(m)`（`μ(m)_C` でない）。それぞれのブロックの検算を足すときに扱う。
 - 2026-11-02、同じレビューで見つかった（定義の書き分けの欠け）: `def_transfer_matrix` の `V_1`・`V_2` の成分の `exp(K_1 Σ μμ)` が実数の exp の値なのか、その ℂ への包含なのかを書いていない（`V_1` は `Mat(2^{M_col},ℂ)` の元）。`first_transfer_matrix_pauli_form` の鎖は `(exp(K_1 d(μ)))_C` まで書いたが、最後の `δ_{μ=μ'} exp(K_1 Σ μμ)` の行は定義の書き方に従ったままである。`def_transfer_matrix` の検算を足すときに扱う。
 - 2026-11-02、同じ作業で見つかった（検算の実行の方法）: 既存の検算のうち 94 ディレクトリ（`043_claim_transfer_matrix_bridge` ほか、番号付きのものの大半）は `_dir = os.path.dirname(os.path.abspath(__file__))` で準備を読み込んでおり、`bash sagemath/tools/run-all-checks.sh` から走らせると準備が見つからずに落ちる（SageMath は `__file__` を自分のパッケージの位置にする）。`first_transfer_matrix_pauli_form` だけは相対パスの `load("_prelude.sage")` に直した。ほかは手で `cd` して走らせた当時のログが残っている。ゴールラインの「足した検算が `run-all-checks.sh` で全部通る」は足した検算だけが対象なので妨げないが、まとめて相対パスに直すかを決める。
+  2026-12-09 に、検算を相対パスに直さず、`run-all-checks.sh` が検算のディレクトリへ移って `__file__` を検算のパスに置いてから走らせる形にして解消した（`__file__` から読む検算も一括実行で走る）。
 - 2026-11-02、同じレビューで見つかった（重複）: `complex_exp_of_real_argument` の証明の準備は、`real_inclusion_preserves_product`（この単位で足した）と同じ計算をラベル無しで書いている。そのブロックを直すときに引く形にする。
 - 2026-11-02、`def_real_logarithm_positive` のレビューで見つかった（根拠の欠け）: `exp: ℝ → ℝ_{>0}` の全射性を「実解析の標準的な事実（連続性と中間値の定理）」として参照なしで使っており、log の定義の成立がこれに依る。
   外部の事実として注記（`remark_real_analysis_facts_R3_R4` と同じ形）に宣言するか、本文で示す。また `thermodynamic_limit_row_limit_and_max_eigenvalue.ts`（1047 行付近）・`thermodynamic_limit_column_limit_and_closed_form.ts`（855 行付近）・

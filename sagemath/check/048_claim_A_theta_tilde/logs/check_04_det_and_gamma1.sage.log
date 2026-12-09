@@ -1,0 +1,18 @@
+=== gamma_1(theta~) の二乗の式と狭義評価 ===
+  K1=0.4, K2=0.4838591726 (s1*s2=1): gamma_1^2+gamma_2gamma_2(-) 3.6e-15, gamma_1^2-1-|gamma_2|^2 4.4e-15, min(gamma_1 - 1) = 6.004e-02 -> PASS
+  K1=0.4406867935, K2=0.4406867935 (s1*s2=1): gamma_1^2+gamma_2gamma_2(-) 2.7e-15, gamma_1^2-1-|gamma_2|^2 3.6e-15, min(gamma_1 - 1) = 7.612e-02 -> PASS
+  K1=0.2, K2=0.811324092 (s1*s2=1): gamma_1^2+gamma_2gamma_2(-) 4.4e-16, gamma_1^2-1-|gamma_2|^2 5.6e-16, min(gamma_1 - 1) = 1.284e-02 -> PASS
+  K1=1.2, K2=0.09096805134 (s1*s2=1): gamma_1^2+gamma_2gamma_2(-) 1.4e-12, gamma_1^2-1-|gamma_2|^2 1.1e-12, min(gamma_1 - 1) = 2.274e+00 -> PASS
+  K1=0.4, K2=0.4838591731 (s1*s2=1.000000001): gamma_1^2+gamma_2gamma_2(-) 2.7e-15, gamma_1^2-1-|gamma_2|^2 2.7e-15, min(gamma_1 - 1) = 6.004e-02 -> PASS
+  K1=0.4, K2=0.4838591721 (s1*s2=0.9999999987): gamma_1^2+gamma_2gamma_2(-) 2.7e-15, gamma_1^2-1-|gamma_2|^2 2.7e-15, min(gamma_1 - 1) = 6.004e-02 -> PASS
+  K1=0.4, K2=0.4839075585 (s1*s2=1.000129431): gamma_1^2+gamma_2gamma_2(-) 1.8e-15, gamma_1^2-1-|gamma_2|^2 1.8e-15, min(gamma_1 - 1) = 6.003e-02 -> PASS
+  K1=0.4, K2=0.4838107867 (s1*s2=0.9998705786): gamma_1^2+gamma_2gamma_2(-) 4.4e-15, gamma_1^2-1-|gamma_2|^2 4.4e-15, min(gamma_1 - 1) = 6.005e-02 -> PASS
+  K1=0.4406867935, K2=0.4406872342 (s1*s2=1.000001246): gamma_1^2+gamma_2gamma_2(-) 3.6e-15, gamma_1^2-1-|gamma_2|^2 2.7e-15, min(gamma_1 - 1) = 7.612e-02 -> PASS
+  K1=0.4406867935, K2=0.4406863528 (s1*s2=0.9999987535): gamma_1^2+gamma_2gamma_2(-) 2.7e-15, gamma_1^2-1-|gamma_2|^2 3.6e-15, min(gamma_1 - 1) = 7.612e-02 -> PASS
+  K1=0.4, K2=0.8 (s1*s2=2.10975611): gamma_1^2+gamma_2gamma_2(-) 4.4e-16, gamma_1^2-1-|gamma_2|^2 4.4e-16, min(gamma_1 - 1) = 1.057e-01 -> PASS
+  K1=0.7, K2=0.3 (s1*s2=1.212380372): gamma_1^2+gamma_2gamma_2(-) 2.8e-14, gamma_1^2-1-|gamma_2|^2 2.8e-14, min(gamma_1 - 1) = 2.416e-01 -> PASS
+  K1=0.25, K2=1.1 (s1*s2=2.32257658): gamma_1^2+gamma_2gamma_2(-) 8.9e-16, gamma_1^2-1-|gamma_2|^2 8.9e-16, min(gamma_1 - 1) = 4.764e-02 -> PASS
+  K1=1.2, K2=0.3 (s1*s2=3.48009441): gamma_1^2+gamma_2gamma_2(-) 1.1e-13, gamma_1^2-1-|gamma_2|^2 1.1e-13, min(gamma_1 - 1) = 1.415e+00 -> PASS
+  K1=0.05, K2=0.1 (s1*s2=0.02016717304): gamma_1^2+gamma_2gamma_2(-) 1.1e-14, gamma_1^2-1-|gamma_2|^2 1.4e-14, min(gamma_1 - 1) = 3.632e+00 -> PASS
+  K1=0.3, K2=5 (s1*s2=7011.614161): gamma_1^2+gamma_2gamma_2(-) 1.2e-12, gamma_1^2-1-|gamma_2|^2 1.2e-12, min(gamma_1 - 1) = 1.854e-01 -> PASS
+RESULT: PASS

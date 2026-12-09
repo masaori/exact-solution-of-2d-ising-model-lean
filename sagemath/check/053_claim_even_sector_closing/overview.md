@@ -133,8 +133,7 @@ Step 3 は `epsilon_is_real_symmetric`（`ε^⊤ = ε`）・`epsilon_commutes_wi
 ## 実行
 
 ```bash
-cd sagemath/check/053_claim_even_sector_closing
-for f in check_0*.sage; do /usr/local/bin/sage "$f"; done
+bash sagemath/tools/run-all-checks.sh 053_claim_even_sector_closing
 ```
 
-実行出力は `run-log.txt`。
+ログは `logs/` に出る（`run-log.txt` は、この形にする前に手で回した出力）。

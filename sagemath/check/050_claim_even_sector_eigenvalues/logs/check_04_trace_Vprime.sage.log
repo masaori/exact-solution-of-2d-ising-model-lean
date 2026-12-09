@@ -1,0 +1,7 @@
+=== check_04: tr(V^') = prod 2 cosh(gamma/2) ===
+  V^' (V^')^{-1} = I: max residual = 8.106e-12  ->  PASS
+  tr(V^') = prod_mu 2 cosh(gamma(theta~_mu)/2)（相対差）: max residual = 8.817e-15  ->  PASS
+  tr((V^')^{-1}) = tr(V^')（相対差）: max residual = 9.668e-15  ->  PASS
+  tr(V^') の全体最小 = 4.902e+00  ->  PASS（正）
+  前因子 2^{M-m} は m = M なので 1（009 章の 2^{M-m} が消えることに対応）
+check_04: PASS

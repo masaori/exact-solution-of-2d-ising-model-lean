@@ -77,7 +77,7 @@ A(θ)   = [[γ_1(θ), γ_2(θ)], [−γ_2(−θ), γ_1(θ)]]
 ## 実行方法
 
 ```bash
-for f in sagemath/check/048_claim_A_theta_tilde/check_*.sage; do sage "$f"; done
+bash sagemath/tools/run-all-checks.sh 048_claim_A_theta_tilde
 ```
 
 ## 実行ログ

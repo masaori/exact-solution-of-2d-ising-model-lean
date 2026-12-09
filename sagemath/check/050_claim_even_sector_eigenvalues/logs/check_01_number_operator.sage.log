@@ -1,0 +1,11 @@
+=== check_01: 数演算子 n^_mu の冪等性・可換性・トレース ===
+  (psi^dagger_mu)^2 = 0: max residual = 5.466e-16  ->  PASS
+  (psi_{M+1-mu})^2 = 0: max residual = 5.366e-16  ->  PASS
+  psi_{M+1-mu} psi^dagger_mu = I - n^_mu: max residual = 2.037e-15  ->  PASS
+  (n^_mu)^2 = n^_mu: max residual = 3.377e-15  ->  PASS
+  [psi^dagger_mu, n^_nu] = [psi_{M+1-mu}, n^_nu] = 0 (mu != nu): max residual = 1.588e-15  ->  PASS
+  psi_{M+1-mu} = psi_{1-mu}（周期性による書き換え）: max residual = 2.955e-15  ->  PASS
+  n^_mu n^_nu = n^_nu n^_mu: max residual = 1.461e-15  ->  PASS
+  tr(prod_{mu in T} n^_mu) = 2^{M-|T|}: max residual = 1.180e-14  ->  PASS
+  対照（対を -mu にした n = psi^dagger_mu psi_{-mu} の冪等性の破れ）= 2.587e+00  ->  PASS（大きく破れる＝対は M+1-mu）
+check_01: PASS

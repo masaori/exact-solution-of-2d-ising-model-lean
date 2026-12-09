@@ -1,0 +1,7 @@
+=== check_01: def_check_fermi / periodicity_of_check_fermi ===
+  (a) 定義式 = (checkZ, checkY) P^_mu の列: max residual = 0.000e+00  ->  PASS
+  (b) 分母 |2 sqrt(M) gamma_2(-t~_mu)| の全体最小 = 2.527e+00  ->  PASS（全 mu で定義可能。例外なし）
+  (c) gamma_1, gamma_2(±), gamma の M 周期性: max residual = 2.809e-14  ->  PASS
+  (d) psi^dagger, psi の M 周期性: max residual = 1.971e-14  ->  PASS
+  (e) 共役添字 M+1-mu の関係: max residual = 1.750e-14  ->  PASS
+check_01: PASS

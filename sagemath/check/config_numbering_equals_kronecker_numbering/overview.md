@@ -29,8 +29,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/config_numbering_equals_kronecker_numbering
-for f in check_*.sage; do sage "$f"; done
+bash sagemath/tools/run-all-checks.sh config_numbering_equals_kronecker_numbering
 ```
 
 実行ログは `logs/` に保存してある（2026-09-26、SageMath 10.9）。

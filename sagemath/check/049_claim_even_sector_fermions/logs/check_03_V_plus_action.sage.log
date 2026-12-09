@@ -1,0 +1,6 @@
+=== check_03: commutation_V_plus_check_psi ===
+  (a) (T(checkZ), T(checkY)) = (checkZ, checkY) A(t~_mu): max residual = 8.509e-11  ->  PASS
+  (b) A(t~_mu) P^_mu = P^_mu D^_mu: max residual = 3.776e-15  ->  PASS
+  T_{(V^{(+)})}(psi^dagger_mu) = e^{+gamma} psi^dagger_mu: max residual = 3.831e-11  ->  PASS
+  T_{(V^{(+)})}(psi_mu)        = e^{-gamma} psi_mu: max residual = 3.447e-12  ->  PASS
+check_03: PASS

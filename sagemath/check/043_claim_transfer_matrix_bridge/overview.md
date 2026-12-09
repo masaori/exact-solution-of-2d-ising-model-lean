@@ -144,7 +144,7 @@ Z(K_1,K_2) = Σ_s exp( Σ_{i,j} ( K_1 s(i,j)s(i,j+1) + K_2 s(i,j)s(i+1,j) ) )   
 ## 実行方法
 
 ```bash
-for f in sagemath/check/043_claim_transfer_matrix_bridge/check_*.sage; do sage "$f"; done
+bash sagemath/tools/run-all-checks.sh 043_claim_transfer_matrix_bridge
 ```
 
 ## 実行ログ

@@ -1,0 +1,6 @@
+=== check_05: T_{(V^{(+)})} = T_{(V^')} ===
+  復元公式 Z_m, Y_m = (1/M) sum_mu checkZ/checkY e^{i m t~_mu}: max residual = 1.045e-15  ->  PASS
+  (a) checkZ_mu, checkY_mu 上での一致: max residual = 1.034e-10  ->  PASS
+  (b) Z_m, Y_m 上での一致: max residual = 2.886e-11  ->  PASS
+  (c) 行列単位 e_{ij} すべての上での一致（= 全体での一致）: max residual = 3.797e-09  ->  PASS
+check_05: PASS
