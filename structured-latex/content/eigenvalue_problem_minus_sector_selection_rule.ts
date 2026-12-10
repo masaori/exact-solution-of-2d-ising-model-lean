@@ -4488,25 +4488,55 @@ g(\epsilon^\sharp)
 &&\bigl(\because\ \text{両辺に}\ (2\pi)^{-1}\ \text{を掛ける。}2\pi > 0\ \text{は}\ \blkref{pi_is_positive}\ \text{と}\ \blkref{real_zero_less_than_two}\bigr)\\
 \Longrightarrow\ &\mu_{\mathbb R} = k_{\mathbb R}\,(M_{\mathrm{col}})_{\mathbb R}
 &&\bigl(\because\ \text{両辺に}\ (M_{\mathrm{col}})_{\mathbb R} \neq 0_{\mathbb R}\ \text{（}\blkref{def_theta_tilde}\ \text{の前置き）を掛ける}\bigr)\\
-\Longrightarrow\ &\mu = k\,M_{\mathrm{col}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr}\ \text{の}\ \iota_{\mathbb{Z}\to\mathbb{R}}\ \text{は積を保ち単射}\bigr)
+\Longrightarrow\ &\mu_{\mathbb R} = (k\,M_{\mathrm{col}})_{\mathbb R}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_product}\bigr)
 \end{aligned}`),
       paragraph([
         "となる。",
-        math(String.raw`k \leq 0`),
-        " なら ",
-        math(String.raw`M_{\mathrm{col}} > 0`),
-        " より ",
-        math(String.raw`\mu = kM_{\mathrm{col}} \leq 0`),
-        "、",
-        math(String.raw`k \geq 1`),
-        " なら ",
-        math(String.raw`\mu = kM_{\mathrm{col}} \geq M_{\mathrm{col}}`),
-        " であり、どちらも ",
         math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ} = \{1,\dots,M_{\mathrm{col}}-1\}`),
         "（",
         ref("def_hat_index_set"),
-        "）に反する。よって ",
+        "）なので ",
+        math(String.raw`1 \leq \mu \leq M_{\mathrm{col}} - 1`),
+        " である。",
+        math(String.raw`k \leq 0`),
+        " なら、",
+        math(String.raw`M_{\mathrm{col}} > 0`),
+        " より ",
+        math(String.raw`kM_{\mathrm{col}} \leq 0`),
+        " なので",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+1_{\mathbb R} &\leq \mu_{\mathbb R} &&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_positive_is_at_least_one}\ (n \to \mu)\bigr)\\
+&= (k\,M_{\mathrm{col}})_{\mathbb R} &&\bigl(\because\ \text{上の式}\bigr)\\
+&\leq 0_{\mathbb R} &&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_nonpositive_is_nonpositive}\ (n \to kM_{\mathrm{col}})\bigr)
+\end{aligned}`),
+      paragraph([
+        "となり、",
+        math(String.raw`0_{\mathbb R} < 1_{\mathbb R}`),
+        " に反する。",
+        math(String.raw`k \geq 1`),
+        " なら、",
+        math(String.raw`0 \leq M_{\mathrm{col}} \leq kM_{\mathrm{col}}`),
+        " と ",
+        math(String.raw`0 \leq \mu \leq M_{\mathrm{col}} - 1`),
+        " より",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+(M_{\mathrm{col}})_{\mathbb R} &\leq (k\,M_{\mathrm{col}})_{\mathbb R} &&\bigl(\because\ \blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives}\ (a \to M_{\mathrm{col}},\ b \to kM_{\mathrm{col}})\bigr)\\
+&= \mu_{\mathbb R} &&\bigl(\because\ \text{上の式}\bigr)\\
+&\leq (M_{\mathrm{col}} - 1)_{\mathbb R} &&\bigl(\because\ \blkref{inclusion_zz_to_rr_is_monotone_on_nonnegatives}\ (a \to \mu,\ b \to M_{\mathrm{col}} - 1)\bigr)\\
+&= (M_{\mathrm{col}})_{\mathbb R} - (1_{\mathbb Z})_{\mathbb R} &&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\bigr)\\
+&= (M_{\mathrm{col}})_{\mathbb R} - 1_{\mathbb R} &&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\bigr)
+\end{aligned}`),
+      paragraph([
+        "となり、両辺から ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb R}`),
+        " を引くと ",
+        math(String.raw`0_{\mathbb R} \leq -1_{\mathbb R}`),
+        " となって ",
+        math(String.raw`0_{\mathbb R} < 1_{\mathbb R}`),
+        " に反する。よって ",
         math(String.raw`\cos\theta_\mu \neq 1`),
         " であり、",
         math(String.raw`\cos\theta_\mu \leq 1`),
