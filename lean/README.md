@@ -477,6 +477,16 @@ cd lean
 | 整数運動量のテイラー係数 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimExtractTaylorInteger.lean` |
 | 整数運動量の転送作用 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimTActionsOnIntegerFourier.lean` |
 | 整数運動量の行列の対角化 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimDiagonalizationIntegerMomentum.lean` |
+
+### 転送行列の全固有値の本文と具体版
+
+| 本文の内容 | Lean のファイル |
+| --- | --- |
+| 二進語の符号と有限和 | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimBinaryWordFiniteSums.lean` |
+| 二進語の有限列挙 | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimBinaryWordsFormAFiniteList.lean` |
+| 正負の射影とセクター重み | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimEpsilonProjectorsOnEigenmatrix.lean` |
+| セクター重み付きの射影の和 | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimWeightedProjectorSums.lean` |
+
 - **どの章のゴールの主張からも使われない 5 主張は本文から参照用ノートへ退避してある（2026-10-31）。**
   `def_eigenspaces_of_epsilon`, `epsilon_action_eigenvalues_are_signs`,
   `H1_H2_via_check_Z_Y`, `V_plus_inverse_is_positive_definite`, `V_plus_inverse_positive_and_trace_positivity` は

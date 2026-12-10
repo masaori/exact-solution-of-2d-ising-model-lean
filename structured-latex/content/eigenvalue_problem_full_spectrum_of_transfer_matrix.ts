@@ -218,6 +218,7 @@ export default defineBlocks([
     kind: "claim",
     title: { tex: String.raw`\prod_{j=1}^{r} u^{(\epsilon_j)} = (-1)^{r-|\epsilon|}` },
     labels: ["sign_product_over_binary_word_is_parity"],
+    lean: ["Ising2D.sign_product_over_binary_word_is_parity"],
     statement: [
       paragraph([
         math(String.raw`r \in \mathbb{Z}_{\geq 1}`),
@@ -374,6 +375,7 @@ export default defineBlocks([
     kind: "claim",
     title: { tex: String.raw`\sum_{\epsilon \in \{0,1\}^{r}} 1 = 2^{r}` },
     labels: ["sum_over_binary_words_of_real_ones"],
+    lean: ["Ising2D.sum_over_binary_words_of_real_ones"],
     statement: [
       paragraph([
         math(String.raw`r \in \mathbb{Z}_{\geq 1}`),
@@ -446,6 +448,7 @@ export default defineBlocks([
     kind: "claim",
     title: { tex: String.raw`\sum_\epsilon (a z_\epsilon + b w_\epsilon) = a\sum_\epsilon z_\epsilon + b\sum_\epsilon w_\epsilon` },
     labels: ["linearity_of_sum_over_binary_words_of_complex_numbers"],
+    lean: ["Ising2D.linearity_of_sum_over_binary_words_of_complex_numbers"],
     statement: [
       paragraph([
         math(String.raw`r \in \mathbb{Z}_{\geq 1}`),
@@ -541,6 +544,7 @@ export default defineBlocks([
     kind: "claim",
     title: { tex: String.raw`\sum_{\epsilon} \exp\!\Bigl(\sum_j a_j\left(\epsilon_j - \tfrac12\right)\Bigr) = \prod_j 2\cosh\frac{a_j}{2}` },
     labels: ["sum_over_binary_words_of_exponentials_is_product_of_cosh"],
+    lean: ["Ising2D.sum_over_binary_words_of_exponentials_is_product_of_cosh"],
     statement: [
       paragraph([
         math(String.raw`r \in \mathbb{Z}_{\geq 1}`),
@@ -626,6 +630,7 @@ export default defineBlocks([
     kind: "claim",
     title: { tex: String.raw`\sum_{\epsilon} (-1)^{r-|\epsilon|}\exp\!\Bigl(\sum_j a_j\left(\epsilon_j - \tfrac12\right)\Bigr) = \prod_j 2\sinh\frac{a_j}{2}` },
     labels: ["signed_sum_over_binary_words_of_exponentials_is_product_of_sinh"],
+    lean: ["Ising2D.signed_sum_over_binary_words_of_exponentials_is_product_of_sinh"],
     statement: [
       paragraph([
         math(String.raw`r \in \mathbb{Z}_{\geq 1}`),
@@ -640,15 +645,23 @@ export default defineBlocks([
       displayMath(String.raw`\sum_{\epsilon \in \{0,1\}^{r}} (-1)^{r-|\epsilon|}\exp\!\Bigl(\sum_{j=1}^{r} a_j\left(\epsilon_j - \tfrac12\right)\Bigr)
 = \prod_{j=1}^{r} 2\sinh\!\left(\frac{a_j}{2}\right)`),
       paragraph([
-        "が成り立つ。冪は ",
+        "が成り立つ。左辺の外側の和は ",
+        ref("def_sum_over_binary_words_of_real_numbers"),
+        "、内側の和は ",
+        ref("def_finite_sum_of_real_numbers"),
+        "、積は ",
+        ref("def_finite_product_of_real_numbers"),
+        "、",
+        math(String.raw`\exp`),
+        " は ",
+        ref("def_scalar_exp"),
+        " の実数の exp、冪は ",
         ref("def_power_of_real_number"),
         "、",
         math(String.raw`\sinh`),
         " は ",
         ref("def_cosh_sinh"),
-        "、ほかの記号は ",
-        ref("sum_over_binary_words_of_exponentials_is_product_of_cosh"),
-        " と同じである。",
+        " である。",
       ]),
     ],
     proof: [
@@ -721,6 +734,7 @@ export default defineBlocks([
     kind: "claim",
     title: { tex: String.raw`\varepsilon Q = Q\varepsilon = \eta Q \ \Longrightarrow\ P^{(+)}Q = QP^{(+)} = \tfrac12(1 + \eta)Q` },
     labels: ["epsilon_projectors_on_epsilon_eigen_matrix"],
+    lean: ["Ising2D.epsilon_projectors_on_epsilon_eigen_matrix"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
@@ -830,6 +844,7 @@ QP^{(+)}
     kind: "claim",
     title: { tex: String.raw`\varepsilon Q = Q\varepsilon = \eta Q \ \Longrightarrow\ P^{(-)}Q = QP^{(-)} = \tfrac12(1 - \eta)Q` },
     labels: ["epsilon_minus_projector_on_epsilon_eigen_matrix"],
+    lean: ["Ising2D.epsilon_minus_projector_on_epsilon_eigen_matrix"],
     statement: [
       paragraph([
         ref("epsilon_projectors_on_epsilon_eigen_matrix"),
@@ -950,6 +965,7 @@ QP^{(-)}
     kind: "definition",
     title: { tex: String.raw`\mathrm{im}\,\check{Q}_\epsilon \text{ の } \mathcal{F}^{(+)} \text{ の側の重み } \chi^{(+)}_\epsilon` },
     labels: ["def_plus_sector_weight_of_check_Q"],
+    lean: ["Ising2D.plusSectorWeight"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -985,6 +1001,7 @@ QP^{(-)}
     kind: "claim",
     title: { tex: String.raw`\chi^{(+)}_\epsilon \text{ の値は } \eta_\epsilon = 1_{\mathbb{C}} \text{ なら } 1_{\mathbb{C}}\text{、} \eta_\epsilon = -1_{\mathbb{C}} \text{ なら } 0_{\mathbb{C}}` },
     labels: ["plus_sector_weight_by_value_of_eta"],
+    lean: ["Ising2D.plus_sector_weight_by_value_of_eta"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -1061,6 +1078,7 @@ QP^{(-)}
     kind: "definition",
     title: { tex: String.raw`\mathrm{im}\,\hat{Q}_\epsilon \text{ の } \mathcal{F}^{(-)} \text{ の側の重み } \chi^{(-)}_\epsilon` },
     labels: ["def_minus_sector_weight_of_hat_Q"],
+    lean: ["Ising2D.minusSectorWeight"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -1096,6 +1114,7 @@ QP^{(-)}
     kind: "claim",
     title: { tex: String.raw`\chi^{(-)}_\epsilon \text{ の値は } \hat\eta_\epsilon = -1_{\mathbb{C}} \text{ なら } 1_{\mathbb{C}}\text{、} \hat\eta_\epsilon = 1_{\mathbb{C}} \text{ なら } 0_{\mathbb{C}}` },
     labels: ["minus_sector_weight_by_value_of_hat_eta"],
+    lean: ["Ising2D.minus_sector_weight_by_value_of_hat_eta"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -1107,7 +1126,9 @@ QP^{(-)}
         ref("def_minus_sector_weight_of_hat_Q"),
         " の ",
         math(String.raw`\chi^{(-)}_\epsilon \in \mathbb{C}`),
-        " と ",
+        " と、",
+        ref("epsilon_eigenvalue_on_hat_Q"),
+        " (1) の ",
         math(String.raw`\hat\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
         " を用いる。このとき",
       ]),
@@ -1178,6 +1199,7 @@ QP^{(-)}
     kind: "claim",
     title: { tex: String.raw`P^{(+)} = \sum_\epsilon \chi^{(+)}_\epsilon\check{Q}_\epsilon` },
     labels: ["plus_projector_as_weighted_sum_of_check_Q"],
+    lean: ["Ising2D.plus_projector_on_check_Q", "Ising2D.plus_projector_as_weighted_sum_of_check_Q"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -1265,6 +1287,7 @@ P^{(+)}
     kind: "claim",
     title: { tex: String.raw`P^{(-)} = \sum_\epsilon \chi^{(-)}_\epsilon\hat{Q}_\epsilon` },
     labels: ["minus_projector_as_weighted_sum_of_hat_Q"],
+    lean: ["Ising2D.minus_projector_on_hat_Q", "Ising2D.minus_projector_as_weighted_sum_of_hat_Q"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -1352,6 +1375,7 @@ P^{(-)}
     kind: "claim",
     title: { tex: String.raw`I = \sum_\epsilon \chi^{(+)}_\epsilon\check{Q}_\epsilon + \sum_\epsilon \chi^{(-)}_\epsilon\hat{Q}_\epsilon` },
     labels: ["identity_as_weighted_sum_of_joint_eigenprojectors"],
+    lean: ["Ising2D.identity_as_weighted_sum_of_joint_eigenprojectors"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -1363,7 +1387,11 @@ P^{(-)}
         ref("plus_projector_as_weighted_sum_of_check_Q"),
         "・",
         ref("minus_projector_as_weighted_sum_of_hat_Q"),
-        " の記号で",
+        " の記号で、",
+        ref("check_joint_eigenspace_decomposition"),
+        "・",
+        ref("hat_joint_eigenspace_decomposition"),
+        " の同時固有空間の射影を用いると、",
       ]),
       displayMath(String.raw`I = \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \chi^{(+)}_\epsilon\check{Q}_\epsilon + \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \chi^{(-)}_\epsilon\hat{Q}_\epsilon`),
       paragraph(["が成り立つ。"]),
@@ -3430,6 +3458,7 @@ v
     kind: "claim",
     title: { tex: String.raw`\{0,1\}^{r} \text{ の元は有限個の列 } \epsilon^{(1)},\dots,\epsilon^{(N_r)} \text{ で尽くされる}` },
     labels: ["binary_words_form_a_finite_list"],
+    lean: ["Ising2D.binary_words_form_a_finite_list"],
     statement: [
       paragraph([
         math(String.raw`r \in \mathbb{Z}_{\geq 1}`),
