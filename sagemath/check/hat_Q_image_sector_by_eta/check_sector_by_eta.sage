@@ -3,7 +3,7 @@
 #  準備の鎖: y = Q̂_ϵ x（x は標準基底の全て）について Q̂_ϵ y = Q̂_ϵ(Q̂_ϵ x) = (Q̂_ϵQ̂_ϵ)x = Q̂_ϵ x = y、
 #            εy = ε(Q̂_ϵ y) = (εQ̂_ϵ)y = (η̂_ϵQ̂_ϵ)y = η̂_ϵ(Q̂_ϵ y) = η̂_ϵ y。
 #  (1)(2) の ⟸: η̂_ϵ = −1 なら im Q̂_ϵ の全ての元が εy = −y、η̂_ϵ = +1 なら εy = y。
-#  (1)(2) の ⟹: rank Q̂_ϵ = 1 で零でない q が取れ、η̂_ϵ = +1 なら εq ≠ −q、η̂_ϵ = −1 なら εq ≠ q（2q ≠ 0）。
+#  (1)(2) の ⟹: q を Q̂_ϵ の零でない列に取ると q ≠ O、Q̂_ϵq = q（hat_Q_has_nonzero_fixed_column）、η̂_ϵ = +1 なら εq ≠ −q、η̂_ϵ = −1 なら εq ≠ q（2q ≠ 0）。
 #  否定コントロール: εQ̂_ϵ = −η̂_ϵQ̂_ϵ は成り立たない。
 load("../../_shared/minus_sector_selection_rule.sage")
 
@@ -25,13 +25,13 @@ for S in all_sel():
                 ok_back = ok_back and chain_ok([S.eps * y, (-1) * y, -y])
             else:
                 ok_back = ok_back and chain_ok([S.eps * y, 1 * y, y])
-        ok_fwd = ok_fwd and Q.rank() == 1
-        q = S.col_space_basis(e)[0].column()
-        ok_fwd = ok_fwd and q != 0 and S.eps * q == h * q and S.eps * q != (-h) * q and 2 * q != 0
+        q = Q.column([k for k in range(S.n) if Q.column(k) != 0][0]).column()
+        ok_fwd = ok_fwd and q != 0 and Q * q == q
+        ok_fwd = ok_fwd and S.eps * q == h * q and S.eps * q != (-h) * q and 2 * q != 0
         ok_neg = ok_neg and S.eps * Q != (-h) * Q
     rep.check(ok_prep, f"{S.tag()}: 準備の二つの鎖（全 ϵ、全ての標準基底 x）")
     rep.check(ok_back, f"{S.tag()}: (1)(2) の ⟸: im Q̂_ϵ の元は εy = η̂_ϵ y（η̂ = −1 なら F^(−)、+1 なら F^(+)）")
-    rep.check(ok_fwd, f"{S.tag()}: (1)(2) の ⟹: rank Q̂_ϵ = 1、零でない q は εq = η̂_ϵq で εq ≠ −η̂_ϵq")
+    rep.check(ok_fwd, f"{S.tag()}: (1)(2) の ⟹: Q̂_ϵ の零でない列 q は Q̂_ϵq = q で、 εq = η̂_ϵq で εq ≠ −η̂_ϵq")
     rep.check(ok_neg, f"{S.tag()}: 否定コントロール: εQ̂_ϵ ≠ −η̂_ϵQ̂_ϵ")
 # F^(+) ∩ F^(−) = {0} の鎖。成分の鎖 y_i = (εy)_i = (−y)_i = −y_i、2_C = 1_C + 1_C = (1 + 1)_C = (2)_C、
 # y_i = 1·y_i = (2^{−1}2)y_i = 2^{−1}(2y_i) = 2^{−1}((1 + 1)y_i) = 2^{−1}(y_i + y_i) までは任意の y_i で恒等式、

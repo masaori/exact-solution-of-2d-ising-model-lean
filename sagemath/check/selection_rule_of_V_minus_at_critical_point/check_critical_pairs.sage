@@ -42,4 +42,10 @@ for S in all_sel():
     rep.check(all(in_minus(a) != in_minus(b) for (a, b) in pairs), f"{S.tag()}: (3) ちょうど一方が F^(−) に入る")
     ok4 = all(any(in_minus(x) and S.Lam(x) == S.Lam(e) for x in (e, flip_last(e, 1 - e[-1]))) for e in S.words)
     rep.check(ok4, f"{S.tag()}: (4) 全 ϵ' で同じ固有値を持ち F^(−) に入る ϵ'' がある")
+# 1_C ≠ −1_C の鎖。2_C = 1_C + 1_C（one_plus_one_is_two_in_cc）、(−1_C) + 1_C = 0_C（negation_plus_self_is_zero_in_cc）、
+# 2_C ≠ 0_C（ι の単射性と 2 ≠ 0）。仮定 1_C = −1_C を第 1 項へ当てる行は仮定のもとでだけ成り立ち、実際には外れる（否定コントロール）。
+one_c = QQbar(1); two_c = QQbar(2)
+ok_one = two_c == one_c + one_c and (-one_c) + one_c == 0 and two_c != 0 and QQ(2) != QQ(0)
+ok_one = ok_one and one_c + one_c != (-one_c) + one_c and one_c != -one_c
+rep.check(ok_one, "(3) の 1_C ≠ −1_C の鎖 2_C = 1_C + 1_C、(−1_C) + 1_C = 0_C、2_C ≠ 0_C（否定コントロール: 仮定 1_C = −1_C の行は外れる）")
 rep.finish()

@@ -485,6 +485,7 @@ export const ALL_LABELS = [
   "gamma_theta_tilde_mu_positive",
   "global_spin_flip_kronecker_form",
   "half_integer_phase_antiperiodicity",
+  "hat_Q_has_nonzero_fixed_column",
   "hat_Q_image_sector_by_eta",
   "hat_X_in_number_operators",
   "hat_joint_eigenspace_decomposition",

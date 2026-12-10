@@ -1718,6 +1718,130 @@ V_1^{(-)}
     },
   },
   {
+    id: "minus_sector_selection_rule_claim_hat_Q_has_nonzero_fixed_column",
+    kind: "claim",
+    title: { tex: String.raw`\hat{Q}_\epsilon \text{ の零でない列 } q \text{ は } \hat{Q}_\epsilon q = q \text{ を満たす}` },
+    labels: ["hat_Q_has_nonzero_fixed_column"],
+    statement: [
+      paragraph([
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " とし、",
+        ref("hat_joint_eigenspace_decomposition"),
+        " の ",
+        math(String.raw`\hat{Q}_\epsilon \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " を取る。このとき",
+      ]),
+      displayMath(String.raw`q \neq O, \qquad \hat{Q}_\epsilon q = q`),
+      paragraph([
+        "を満たす ",
+        math(String.raw`q \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " がある（",
+        math(String.raw`O`),
+        " は ",
+        ref("def_zero_matrix"),
+        " の零ベクトル。数ベクトルは ",
+        ref("mat_mult"),
+        " の ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " 行 1 列の行列）。",
+        math(String.raw`q`),
+        " は ",
+        math(String.raw`\hat{Q}_\epsilon`),
+        " の列の一つに取れる。とくに ",
+        math(String.raw`q = \hat{Q}_\epsilon q`),
+        " なので ",
+        math(String.raw`q \in \mathrm{im}\,\hat{Q}_\epsilon`),
+        " である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`N := 2^{M_{\mathrm{col}}}`),
+        " とおく。",
+        math(String.raw`k \in \{1,\dots,N\}`),
+        " について ",
+        math(String.raw`q_k \in \mathbb{C}^{N}`),
+        " を ",
+        math(String.raw`(q_k)_i := (\hat{Q}_\epsilon)_{ik}`),
+        "（",
+        math(String.raw`i \in \{1,\dots,N\}`),
+        "）とおく（",
+        math(String.raw`\hat{Q}_\epsilon`),
+        " の第 ",
+        math(String.raw`k`),
+        " 列）。両辺の各成分が等しいので、",
+        ref("mat_columnwise"),
+        " の列に並べた行列について ",
+        math(String.raw`\hat{Q}_\epsilon = \left[\,q_1\ \cdots\ q_{N}\,\right]`),
+        " である。全ての ",
+        math(String.raw`k`),
+        " で ",
+        math(String.raw`q_k = O`),
+        " と仮定すると、各 ",
+        math(String.raw`i`),
+        " で ",
+        math(String.raw`(\hat{Q}_\epsilon)_{ii} = (q_i)_i = 0_{\mathbb{C}}`),
+        "（",
+        ref("def_zero_matrix"),
+        "）なので",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\mathrm{tr}\left(\hat{Q}_\epsilon\right)
+&= \sum_{i=1}^{N}\left(\hat{Q}_\epsilon\right)_{ii}
+&&(\because\ \blkref{def_trace}) \\
+&= \sum_{i=1}^{N}0_{\mathbb{C}}
+&&(\because\ \left(\hat{Q}_\epsilon\right)_{ii} = 0_{\mathbb{C}}\ \text{を各項へ同時に}) \\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{finite_sum_of_complex_zeros})
+\end{aligned}`),
+      paragraph([
+        "となり、",
+        ref("hat_joint_eigenspace_decomposition"),
+        " (4) の ",
+        math(String.raw`\mathrm{tr}\left(\hat{Q}_\epsilon\right) = 1_{\mathbb{C}}`),
+        " と ",
+        math(String.raw`1_{\mathbb{C}} \neq 0_{\mathbb{C}}`),
+        "（",
+        ref("complex_numbers_form_a_field"),
+        "）に反する。よって ",
+        math(String.raw`q_k \neq O`),
+        " を満たす ",
+        math(String.raw`k`),
+        " があり、",
+        math(String.raw`q := q_k`),
+        " とおく。各 ",
+        math(String.raw`i`),
+        " で",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\left(\hat{Q}_\epsilon q\right)_i
+&= \left(\left[\,\hat{Q}_\epsilon q_1\ \cdots\ \hat{Q}_\epsilon q_{N}\,\right]\right)_{ik}
+&&(\because\ \text{列に並べた行列の成分の定め方}\ (q = q_k)) \\
+&= \left(\hat{Q}_\epsilon\left[\,q_1\ \cdots\ q_{N}\,\right]\right)_{ik}
+&&(\because\ \blkref{mat_columnwise}\ (A \to \hat{Q}_\epsilon)\ \text{を右辺から左辺へ}) \\
+&= \left(\hat{Q}_\epsilon\hat{Q}_\epsilon\right)_{ik}
+&&(\because\ \hat{Q}_\epsilon = \left[\,q_1\ \cdots\ q_{N}\,\right]) \\
+&= \left(\hat{Q}_\epsilon\right)_{ik}
+&&(\because\ \blkref{hat_joint_eigenspace_decomposition}\ \text{(1) の}\ \hat{Q}_\epsilon\hat{Q}_\epsilon = \hat{Q}_\epsilon) \\
+&= \left(q\right)_i
+&&(\because\ q_k\ \text{の置き方}\ (q = q_k))
+\end{aligned}`),
+      paragraph([
+        "なので ",
+        math(String.raw`\hat{Q}_\epsilon q = q`),
+        " である。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10: epsilon_eigenvalue_on_hat_Q (2)・hat_Q_image_sector_by_eta・each_hat_Lambda_is_eigenvalue_of_V_minus が im Q̂_ϵ の零でない元を取るところを、hat_joint_eigenspace_decomposition (4) の dim im Q̂_ϵ = 1（次元の一般論）ではなく、同 (4) の tr Q̂_ϵ = 1 ≠ 0 から Q̂_ϵ の零でない列を取り、Q̂_ϵQ̂_ϵ = Q̂_ϵ を列ごとに読んで出す補題として置いた。full_spectrum_of_symmetrized_transfer_matrix (3) の ⊇ の議論と同じ形である。数値検証: sagemath/check/hat_Q_has_nonzero_fixed_column/。",
+      ],
+    },
+  },
+  {
     id: "minus_sector_selection_rule_claim_epsilon_eigenvalue_on_hat_Q",
     kind: "claim",
     title: { tex: String.raw`\varepsilon\hat{Q}_\epsilon = \hat\eta_\epsilon\hat{Q}_\epsilon
@@ -2036,16 +2160,14 @@ q
         "(2) ",
         math(String.raw`\epsilon_\mu = 0`),
         " とし、",
-        math(String.raw`\mathrm{im}\,\hat{Q}_\epsilon`),
-        " の ",
-        math(String.raw`0`),
-        " でない元を 1 つ取って ",
-        math(String.raw`q`),
-        " とする。",
-        ref("hat_joint_eigenspace_decomposition"),
-        " (1) の冪等性より ",
+        ref("hat_Q_has_nonzero_fixed_column"),
+        " より ",
+        math(String.raw`q \neq 0`),
+        " と ",
         math(String.raw`\hat{Q}_\epsilon q = q`),
-        " である。(1) より",
+        " を満たす ",
+        math(String.raw`q \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " を取る。(1) より",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -2687,6 +2809,7 @@ P_{k+1}\hat{Q}_\epsilon
       status: "added",
       notes: [
         "2026-12-10: (+) の側の epsilon_eigenvalue_on_check_Q と同じ鎖を (−) の側の Q̂_ε・n̂_μ・ψ̂_μ について置いた。使う性質（hat_joint_eigenspace_decomposition (1)〜(4)、hat_number_operator_idempotent (1)(2)、hat_number_operators_commute (1)(2)、epsilon_anticommutes_with_hat_Z_Y (3)(4)）は (+) の側と同じ形なので、鎖は記号を替えただけである。自己共役の添字（零モード μ = M_col と、M_col が偶数のときの μ = M_col/2）も場合に分けずに通る。この段階では η̂_{(1,…,1)} の値は決まっていない。それを決めるのが selection_rule_of_V_minus_off_critical_point である。数値検証: sagemath/check/epsilon_eigenvalue_on_hat_Q/。",
+        "2026-12-10（レビューの直し）: (2) の q（零でなく Q̂_ϵq = q を満たす元）を、im Q̂_ϵ の零でない元を取って冪等性を当てる形から、hat_Q_has_nonzero_fixed_column（tr Q̂_ϵ = 1 ≠ 0 から零でない列を取る）を引く形に替えた。(1) は im Q̂_ϵ = ℂq（像が 1 次元であること）を εq ∈ ℂq を出すのに使うので、hat_joint_eigenspace_decomposition (4) の dim im Q̂_ϵ = 1 を引くまま残した。(+) の側の epsilon_eigenvalue_on_check_Q (1) も check_joint_eigenspace_decomposition (4) の次元を同じ形で使っており、(−) の側だけを別の筋にしないためである。",
       ],
     },
   },
@@ -2933,12 +3056,16 @@ y_i
       ]),
       paragraph([
         "次に、",
-        ref("hat_joint_eigenspace_decomposition"),
-        " (4) の ",
-        math(String.raw`\dim_{\mathbb{C}}\mathrm{im}\,\hat{Q}_\epsilon = 1`),
-        " より、零ベクトルでない ",
+        ref("hat_Q_has_nonzero_fixed_column"),
+        " より、零ベクトルでなく ",
+        math(String.raw`\hat{Q}_\epsilon q = q`),
+        " を満たす ",
+        math(String.raw`q`),
+        " が取れ、",
+        math(String.raw`q = \hat{Q}_\epsilon q`),
+        " なので ",
         math(String.raw`q \in \mathrm{im}\,\hat{Q}_\epsilon`),
-        " が取れる。(1) の ",
+        " である。(1) の ",
         math(String.raw`\Rightarrow`),
         "：",
         math(String.raw`\mathrm{im}\,\hat{Q}_\epsilon \subseteq \mathcal{F}^{(-)}`),
@@ -2977,6 +3104,7 @@ y_i
       status: "added",
       notes: [
         "2026-12-10: (+) の側の max_eigenvector_in_even_sector (4) の「εQ̌ = Q̌ から im Q̌ ⊆ F^{(+)}」の鎖を、符号 η̂_ϵ が ±1 のどちらでも使える形にして (−) の側に置いた。逆向きは dim im Q̂_ϵ = 1（hat_joint_eigenspace_decomposition (4)）で零でない元を取り、F^{(+)} ∩ F^{(−)} = {0} から出す。数値検証: sagemath/check/hat_Q_image_sector_by_eta/。",
+        "2026-12-10（レビューの直し）: 逆向きで零でない q ∈ im Q̂_ϵ を取るところを、dim im Q̂_ϵ = 1（次元の一般論）ではなく hat_Q_has_nonzero_fixed_column（tr Q̂_ϵ = 1 ≠ 0 から Q̂_ϵ の零でない列を取り、Q̂_ϵq = q）から取る形に替えた。主張は変えていない。",
       ],
     },
   },
@@ -4384,15 +4512,55 @@ g(\epsilon^\sharp)
       ),
       paragraph([
         math(String.raw`1_{\mathbb{C}} \neq -1_{\mathbb{C}}`),
-        "（実部の ",
-        math(String.raw`1 \neq -1`),
-        " による）なので、",
+        " を示す。",
+        math(String.raw`1_{\mathbb{C}} = -1_{\mathbb{C}}`),
+        " と仮定すると",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+2_{\mathbb{C}}
+&= 1_{\mathbb{C}} + 1_{\mathbb{C}}
+&&\bigl(\because\ \blkref{one_plus_one_is_two_in_cc}\ \text{を右辺から左辺へ}\bigr)\\
+&= \left(-1_{\mathbb{C}}\right) + 1_{\mathbb{C}}
+&&\bigl(\because\ \text{仮定}\ 1_{\mathbb{C}} = -1_{\mathbb{C}}\ \text{を第 1 項へ}\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{negation_plus_self_is_zero_in_cc}\ (x \to 1_{\mathbb{C}})\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "となる。",
+        math(String.raw`2_{\mathbb{C}}`),
+        "・",
+        math(String.raw`0_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記 ",
+        math(String.raw`r_{\mathbb{C}}`),
+        " の ",
+        math(String.raw`r = 2`),
+        "・",
+        math(String.raw`r = 0`),
+        " なので、",
+        ref("inclusion_rr_to_cc_is_injective"),
+        "（",
+        math(String.raw`a \to 2,\ b \to 0`),
+        "）より ",
+        math(String.raw`2 = 0`),
+        " となり、",
+        ref("real_two_is_nonzero"),
+        " に反する。よって ",
+        math(String.raw`1_{\mathbb{C}} \neq -1_{\mathbb{C}}`),
+        " であり、",
+        math(String.raw`\hat\eta_{\epsilon^\sharp} = 1_{\mathbb{C}} \neq -1_{\mathbb{C}}`),
+        " なので、",
         ref("hat_Q_image_sector_by_eta"),
         " (1) より ",
         math(String.raw`\mathrm{im}\,\hat{Q}_{\epsilon^\sharp} \subseteq \mathcal{F}^{(-)}`),
         " は成り立たない。",
         math(String.raw`\hat\eta_\epsilon = +1`),
-        " なら、",
+        " なら、上で示した ",
+        math(String.raw`1_{\mathbb{C}} \neq -1_{\mathbb{C}}`),
+        " より ",
         math(String.raw`\hat\eta_\epsilon \neq -1`),
         " なので ",
         ref("hat_Q_image_sector_by_eta"),
@@ -4452,6 +4620,7 @@ g(\epsilon^\sharp)
       status: "added",
       notes: [
         "2026-12-10: 臨界点 e(0) = 0 では tr(εV^{(−)}) = 0 = η̂_{(1,…,1)}·0 となり、トレースからは η̂_{(1,…,1)} が決まらない（selection_rule_of_V_minus_off_critical_point の Step 3 で s = 0 になる）。代わりに、零モードの成分だけが違う二つの ϵ の固有値が等しく（ε̂_{M_col} = e(0) = 0 なので零モードの項が消える）、ε の符号が逆である（epsilon_eigenvalue_on_hat_Q (2)）ことから、そのちょうど一方が F^{(−)} に入ることを示した。こうして、η̂_{(1,…,1)} を決めなくても、V^{(−)} のどの固有値 Λ̂_ϵ も F^{(−)} の固有ベクトルで実現される。数値検証: sagemath/check/selection_rule_of_V_minus_at_critical_point/。",
+        "2026-12-10（レビューの直し）: 1_ℂ ≠ −1_ℂ を「実部の 1 ≠ −1 による」の一言で済ませていたのを、1_ℂ = −1_ℂ なら 2_ℂ = 1_ℂ + 1_ℂ = (−1_ℂ) + 1_ℂ = 0_ℂ（one_plus_one_is_two_in_cc・negation_plus_self_is_zero_in_cc）となり、inclusion_rr_to_cc_is_injective で 2 = 0 となって real_two_is_nonzero に反する、という鎖に替えた。主張は変えていない。",
       ],
     },
   },
@@ -4854,43 +5023,24 @@ g(\epsilon^\sharp)
     ],
     proof: [
       paragraph([
-        ref("hat_joint_eigenspace_decomposition"),
-        " (4) より ",
-        math(String.raw`\dim_{\mathbb{C}}\mathrm{im}\,\hat{Q}_\epsilon = 1`),
-        " なので、",
+        ref("hat_Q_has_nonzero_fixed_column"),
+        " より、",
         math(String.raw`q \neq O`),
+        " と ",
+        math(String.raw`\hat{Q}_\epsilon q = q`),
         " を満たす ",
-        math(String.raw`q \in \mathrm{im}\,\hat{Q}_\epsilon`),
-        " が取れる。",
-        math(String.raw`q \in \mathrm{im}\,\hat{Q}_\epsilon`),
+        math(String.raw`q \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " が取れる（",
+        math(String.raw`q = \hat{Q}_\epsilon q`),
         " なので ",
-        math(String.raw`q = \hat{Q}_\epsilon x`),
-        " を満たす ",
-        math(String.raw`x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
-        " が取れる（数ベクトルは ",
-        ref("mat_mult"),
-        " の ",
-        math(String.raw`2^{M_{\mathrm{col}}}`),
-        " 行 1 列の行列）。",
+        math(String.raw`q \in \mathrm{im}\,\hat{Q}_\epsilon`),
+        "）。",
       ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\hat{Q}_\epsilon q
-&= \hat{Q}_\epsilon\left(\hat{Q}_\epsilon x\right)
-   &&(\because\ q = \hat{Q}_\epsilon x\ \text{の取り方}) \\
-&= \left(\hat{Q}_\epsilon\hat{Q}_\epsilon\right)x
-   &&(\because\ \blkref{mat_mult_associative}) \\
-&= \hat{Q}_\epsilon x
-   &&(\because\ \blkref{hat_joint_eigenspace_decomposition}\ \text{(1) の}\ \hat{Q}_\epsilon^2 = \hat{Q}_\epsilon) \\
-&= q
-   &&(\because\ q = \hat{Q}_\epsilon x\ \text{の取り方})
-\end{aligned}`,
-      ),
       displayMath(
         String.raw`\begin{aligned}
 V^{(-)}q
 &= V^{(-)}\left(\hat{Q}_\epsilon q\right)
-   &&(\because\ \text{直前の鎖の}\ \hat{Q}_\epsilon q = q\ \text{を右辺から左辺へ}) \\
+   &&(\because\ \hat{Q}_\epsilon q = q\ \text{を右辺から左辺へ}) \\
 &= \left(V^{(-)}\hat{Q}_\epsilon\right)q
    &&(\because\ \blkref{mat_mult_associative}) \\
 &= \left((\hat\Lambda_\epsilon)_{\mathbb{C}}\hat{Q}_\epsilon\right)q
@@ -4898,7 +5048,7 @@ V^{(-)}q
 &= (\hat\Lambda_\epsilon)_{\mathbb{C}}\left(\hat{Q}_\epsilon q\right)
    &&(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (a \to (\hat\Lambda_\epsilon)_{\mathbb{C}},\ A \to \hat{Q}_\epsilon,\ B \to q)) \\
 &= (\hat\Lambda_\epsilon)_{\mathbb{C}}\,q
-   &&(\because\ \text{直前の鎖の}\ \hat{Q}_\epsilon q = q)
+   &&(\because\ \hat{Q}_\epsilon q = q)
 \end{aligned}`,
       ),
       paragraph([
@@ -4923,6 +5073,7 @@ V^{(-)}q
       status: "added",
       notes: [
         "2026-12-10: eigenvalues_of_V_minus は V^{(−)}Q̂_ϵ = Λ̂_ϵQ̂_ϵ と「固有値はどれもある Λ̂_ϵ」を述べるが、逆に各 Λ̂_ϵ が固有値であること（im Q̂_ϵ に零でない元があること）を述べていない（本文3e のレビューで残した直し）。F^{(−)} の側の固有値の集合（odd_sector_eigenvalues_of_V_minus）に要る範囲で、(−) の側の主張として足した。固有値の重複を込めて 2^{M_col} 個であることは、ここでは述べていない。数値検証: sagemath/check/each_hat_Lambda_is_eigenvalue_of_V_minus/。",
+        "2026-12-10（レビューの直し）: q を、dim im Q̂_ϵ = 1（次元の一般論）から取った im Q̂_ϵ の零でない元に冪等性を当てる形から、hat_Q_has_nonzero_fixed_column（tr Q̂_ϵ = 1 ≠ 0 から Q̂_ϵ の零でない列を取り、Q̂_ϵq = q）を引く形に替えた。冪等性の鎖は補題の中へ移った。主張は変えていない。",
       ],
     },
   },
@@ -5582,12 +5733,50 @@ D
         " (1) より ",
         math(String.raw`\hat\eta_{(1,\dots,1)} = +1`),
         " である。",
+        math(String.raw`1_{\mathbb{C}} \neq -1_{\mathbb{C}}`),
+        " を示す。",
+        math(String.raw`1_{\mathbb{C}} = -1_{\mathbb{C}}`),
+        " と仮定すると",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+2_{\mathbb{C}}
+&= 1_{\mathbb{C}} + 1_{\mathbb{C}}
+   &&(\because\ \blkref{one_plus_one_is_two_in_cc}\ \text{を右辺から左辺へ}) \\
+&= \left(-1_{\mathbb{C}}\right) + 1_{\mathbb{C}}
+   &&(\because\ \text{仮定}\ 1_{\mathbb{C}} = -1_{\mathbb{C}}\ \text{を第 1 項へ}) \\
+&= 0_{\mathbb{C}}
+   &&(\because\ \blkref{negation_plus_self_is_zero_in_cc}\ (x \to 1_{\mathbb{C}}))
+\end{aligned}`,
+      ),
+      paragraph([
+        "となる。",
+        math(String.raw`2_{\mathbb{C}}`),
+        "・",
+        math(String.raw`0_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記 ",
+        math(String.raw`r_{\mathbb{C}}`),
+        " の ",
+        math(String.raw`r = 2`),
+        "・",
+        math(String.raw`r = 0`),
+        " なので、",
+        ref("inclusion_rr_to_cc_is_injective"),
+        "（",
+        math(String.raw`a \to 2,\ b \to 0`),
+        "）より ",
+        math(String.raw`2 = 0`),
+        " となり、",
+        ref("real_two_is_nonzero"),
+        " に反する。よって ",
+        math(String.raw`1_{\mathbb{C}} \neq -1_{\mathbb{C}}`),
+        " である。",
         math(String.raw`\hat\eta_\epsilon = -1`),
         " と ",
-        math(String.raw`+1 \neq -1`),
-        "（実部の ",
-        math(String.raw`1 \neq -1`),
-        " による）より ",
+        math(String.raw`\hat\eta_{(1,\dots,1)} = +1 \neq -1`),
+        " より ",
         math(String.raw`\epsilon \neq (1,\dots,1)`),
         " なので、",
         math(String.raw`\epsilon_{\mu_0} = 0`),
@@ -5674,6 +5863,7 @@ D
       status: "added",
       notes: [
         "2026-12-10: (+) の側の max_eigenvalue_of_V_plus_simple (1)(2) に当たる主張を、(−) の側で F^{(−)} に固有ベクトルを持つ固有値に限って置いた。比べる ϵ は odd_sector_eigenvalues_of_V_minus の η̂_ϵ = −1 のものだけで、ĝ(ϵ°) − ĝ(ϵ) = S° − e(0)ϵ_M を ϵ_M と e(0) の符号で三つに分けた。ϵ_M = 0 なら零モードの項が消え、ϵ_M = 1 かつ e(0) ≤ 0（臨界点を含む）なら −e(0) ≥ 0 で足り、ϵ_M = 1 かつ e(0) > 0 では選択則で ϵ ≠ (1,…,1) なので零モード以外のどこかが 0 で、そこで γ(θ_{μ_0}) > |e(0)| = e(0) を使う。最大元が単純かどうかはここでは述べていない。数値検証: sagemath/check/max_odd_sector_eigenvalue_of_V_minus/。",
+        "2026-12-10（レビューの直し）: 1_ℂ ≠ −1_ℂ を「実部の 1 ≠ −1 による」の一言で済ませていたのを、1_ℂ = −1_ℂ なら 2_ℂ = 1_ℂ + 1_ℂ = (−1_ℂ) + 1_ℂ = 0_ℂ（one_plus_one_is_two_in_cc・negation_plus_self_is_zero_in_cc）となり、inclusion_rr_to_cc_is_injective で 2 = 0 となって real_two_is_nonzero に反する、という鎖に替えた。主張は変えていない。",
       ],
     },
   },

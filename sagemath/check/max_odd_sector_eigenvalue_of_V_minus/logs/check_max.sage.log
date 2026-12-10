@@ -47,5 +47,6 @@ PASS M=4, Y=5/3（e(0) = 0）: (1) η̂_(ϵ°) = −1
 PASS M=4, Y=5/3（e(0) = 0）: (2) Step 1 exp(ĝ(ϵ°) − ĝ(ϵ)) = exp(S°)·exp(−e(0)ϵ_M)（η̂ = −1 の全 ϵ）
 PASS M=4, Y=5/3（e(0) = 0）: (2) Step 2 の三つの場合の鎖の各行（exp の形。現れた場合: ϵ_M = 0, ϵ_M = 1, e(0) ≤ 0）で D ≥ 0
 PASS M=4, Y=5/3（e(0) = 0）: (2) Step 3 Λ̂_ϵ ≤ Λ̂_(ϵ°)、最大は Λ̂_(ϵ°)
--- max_odd_sector_eigenvalue_of_V_minus: 39/39 PASS
+PASS (2) Step 2 の ϵ_M = 1 かつ e(0) > 0 の場合 の 1_C ≠ −1_C の鎖 2_C = 1_C + 1_C、(−1_C) + 1_C = 0_C、2_C ≠ 0_C（否定コントロール: 仮定 1_C = −1_C の行は外れる）
+-- max_odd_sector_eigenvalue_of_V_minus: 40/40 PASS
 RESULT: PASS

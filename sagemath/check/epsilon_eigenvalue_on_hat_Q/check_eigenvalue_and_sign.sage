@@ -1,7 +1,8 @@
 # 対象ラベル: epsilon_eigenvalue_on_hat_Q。
 # 厳密な ε・n̂_μ・Q̂_ϵ（数体 K の上の行列）で、主張 (1)〜(4) と証明の鎖の要所を確かめる。M_col = 2, 3, 4、e(0) > 0・< 0・= 0。
 #  (1) 全 ϵ で εQ̂_ϵ = cQ̂_ϵ を満たす c ∈ {1, −1} がただ一つある（Q̂_ϵ ≠ O なので c は一意）。証明の q（im Q̂_ϵ の零でない元）で εq = cq。
-#  (2) ϵ_μ = 0 なら η̂_{ϵ[μ→1]} = −η̂_ϵ（全 ϵ、全 μ。自己共役の添字も含む）。
+#  (2) ϵ_μ = 0 なら η̂_{ϵ[μ→1]} = −η̂_ϵ（全 ϵ、全 μ。自己共役の添字も含む）。冒頭の q は Q̂_ϵ の零でない列で、q ≠ O、Q̂_ϵq = q、
+#      εq = ε(Q̂_ϵq) = (εQ̂_ϵ)q = (η̂_ϵQ̂_ϵ)q = η̂_ϵ(Q̂_ϵq) = η̂_ϵq。
 #  (3) η̂_ϵ = η̂_{(1,…,1)}(−1)^{M−|ϵ|}。
 #  (4) ε = η̂_{(1,…,1)}(−1)^M Π_μ(I − 2n̂_μ)（積は μ = 1 から左から順に）と、鎖の行 Σ_ϵ Q̂_ϵ = I、εQ̂_ϵ = (cP)Q̂_ϵ（c = η̂_{(1,…,1)}(−1)^M、
 #      P = Π_μ(I − 2n̂_μ)）、Σ_ϵ (cP)Q̂_ϵ = cP。
@@ -23,6 +24,13 @@ for S in all_sel():
                 e1 = tuple(e[:m]) + (1,) + tuple(e[m + 1:])
                 ok2 = ok2 and S.eta[e1] == -S.eta[e]
     rep.check(ok2, f"{S.tag()}: (2) ϵ_μ = 0 なら η̂_(ϵ[μ→1]) = −η̂_ϵ（全 ϵ、全 μ）")
+    ok2q = True
+    for e in S.words:
+        Q = S.Qs[e]; h = S.eta[e]
+        q = Q.column([k for k in range(S.n) if Q.column(k) != 0][0]).column()
+        ok2q = ok2q and q != 0 and Q * q == q
+        ok2q = ok2q and chain_ok([S.eps * q, S.eps * (Q * q), (S.eps * Q) * q, (h * Q) * q, h * (Q * q), h * q])
+    rep.check(ok2q, f"{S.tag()}: (2) の q（hat_Q_has_nonzero_fixed_column の零でない列。q ≠ O、Q̂_ϵq = q）で εq = η̂_ϵq の鎖の 6 項（全 ϵ）")
     h1 = S.eta[ones]
     ok3 = all(S.eta[e] == h1 * (-1)**(M - sum(e)) for e in S.words)
     rep.check(ok3, f"{S.tag()}: (3) η̂_ϵ = η̂_(1,…,1)(−1)^(M−|ϵ|)")
