@@ -7,6 +7,8 @@ import type { Label } from "../schema.ts";
 // (−) セクターの対角化として本文に採った（章 eigenvalue_problem_minus_sector_diagonalization。μ = 1,…,M の記法で、
 // def_theta_integer_momentum・def_integer_momentum_hatZ・def_integer_momentum_hatY から eigenvalues_of_V_minus まで）。
 // (+) セクターは半整数運動量 θ̃_μ = 2π(μ−1/2)/M（e^{-iMθ̃_μ} = −1）の経路で本文に閉じている。
+// 本文へ移したノートの、もとの本文にあったときの labels: anticommutator_of_hat_Z_and_hat_Y, recover_Z_Y_from_hatZ_hatY, def_fermi, anticommutator_of_psi, commutation_V_psi, def_Vprime, action_of_T_Vprime_on_psi, T_Vprime_fixes_hatZ_hatY_when_gamma2_zero, T_V_eq_T_Vprime_on_hatZ_hatY, T_V_eq_T_Vprime, V_eq_Vprime, def_number_operator, number_operator_idempotent, number_operators_commute, trace_of_number_operator_product, joint_eigenspace_decomposition, eigenvalues_of_Vprime, trace_of_Vprime, V_is_positive_definite, constant_c_value, eigenvalues_of_V
+// 残りのノートの〔ラベル〕は、もとの本文にあったときのラベルの記録のままにしてある。
 //
 // このノートに残すのは、その章にも (+) の側の章にも同じ中身が無いブロックだけで、各ブロックの冒頭に残す理由を書いた。
 // もとは content/ の 004・008・013 章にあった本文ブロックで、内容はそのまま運んだ。退避したラベルへの参照は〔ラベル〕

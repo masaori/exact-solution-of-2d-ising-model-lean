@@ -352,7 +352,7 @@ export default defineBlocks([
         math(String.raw`\varepsilon`),
         " の固有値 ",
         math(String.raw`-1`),
-        " の側の三章は、熱力学極限と臨界点の部のどの章も使わない（三章の結論と Schultz–Mattis–Lieb・Kaufman の方法との対応は、節「Schultz–Mattis–Lieb と Kaufman の方法との対応」の段ごとの対応で挙げる）。記号の定義はそれぞれの章で与える。ここでは ",
+        " の側の三章は、熱力学極限と臨界点の部のどの章からも使われない（三章の結論と Schultz–Mattis–Lieb・Kaufman の方法との対応は、節「Schultz–Mattis–Lieb と Kaufman の方法との対応」の段ごとの対応で挙げる）。記号の定義はそれぞれの章で与える。ここでは ",
         math(String.raw`M:=M_{\mathrm{col}}`),
         "、",
         math(String.raw`N:=N_{\mathrm{row}}`),
