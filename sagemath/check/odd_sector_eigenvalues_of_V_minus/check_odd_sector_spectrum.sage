@@ -5,7 +5,7 @@
 #      η̂_ϵ は数体 K の上の厳密な εQ̂_ϵ = η̂_ϵQ̂_ϵ から取る。
 #  (2) e(0) ≠ 0: {Λ̂_ϵ | η̂_ϵ = −1} = {Λ̂_ϵ | (−1)^{M−|ϵ|} = −1}（集合として）。
 #  (3) e(0) = 0: {Λ̂_ϵ | η̂_ϵ = −1} = {Λ̂_ϵ | ϵ 全て}（集合として）。
-#  証明の行: 準備（ay = by, y ≠ O ⇒ a = b）は Sage の体の演算そのもの。Step 2 の Σ_ϵ Q̂_ϵ = I、Step 4 の εQ̂_ϵ = Q̂_ϵε を数体 K で確かめる。
+#  証明の行: 準備（ay = by, y ≠ O ⇒ a = b）の鎖の 7 行は代数的数の例で確かめる。Step 2 の Σ_ϵ Q̂_ϵ = I、Step 4 の εQ̂_ϵ = Q̂_ϵε を数体 K で確かめる。
 #  否定コントロール: e(0) ≠ 0 では Π_{η̂_ϵ = +1}(x − Λ̂_ϵ) は C の固有多項式と違う（F^(+) の側の値）。
 load("../../_shared/minus_sector_selection_rule.sage")
 
@@ -33,4 +33,11 @@ for S in all_sel():
         rep.check(cp != P_even, f"{S.tag()}: 否定コントロール: η̂ = +1 の側の値の積は制限の固有多項式と違う")
     else:
         rep.check(set_odd == set(S.Lam(e) for e in S.words), f"{S.tag()}: (3) e(0) = 0 で {{Λ̂ | η̂ = −1}} = 全ての Λ̂_ϵ")
+# 準備の鎖の 7 行: a = a·1 = a(y_i y_i^{−1}) = (a y_i) y_i^{−1} = (b y_i) y_i^{−1} = b(y_i y_i^{−1}) = b·1 = b（a y_i = b y_i、y_i ≠ 0）。
+okp = True
+for (av, yv) in [(QQbar(3) - QQbar.zeta(8), QQbar(2) + QQbar.zeta(3)), (QQbar(-5) / 7, QQbar(1) / 3)]:
+    bv = (av * yv) / yv
+    rows = [av, av * 1, av * (yv * yv**-1), (av * yv) * yv**-1, (bv * yv) * yv**-1, bv * (yv * yv**-1), bv * 1, bv]
+    okp = okp and av * yv == bv * yv and yv != 0 and chain_ok(rows)
+rep.check(okp, "準備の鎖の 7 行（a y_i = b y_i、y_i ≠ 0 なら a = b）")
 rep.finish()

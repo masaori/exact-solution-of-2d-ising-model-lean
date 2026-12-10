@@ -41,5 +41,6 @@ PASS M=4, Y=16（e(0) < 0）: 否定コントロール: η̂ = +1 の側の値�
 PASS M=4, Y=5/3（e(0) = 0）: (1) V^(−)|_(F^(−)) の固有多項式 = Π_(η̂_ϵ = −1)(x − Λ̂_ϵ)
 PASS M=4, Y=5/3（e(0) = 0）: 証明の Step 2・Step 4 の Σ Q̂_ϵ = I、εQ̂_ϵ = Q̂_ϵε
 PASS M=4, Y=5/3（e(0) = 0）: (3) e(0) = 0 で {Λ̂ | η̂ = −1} = 全ての Λ̂_ϵ
--- odd_sector_eigenvalues_of_V_minus: 33/33 PASS
+PASS 準備の鎖の 7 行（a y_i = b y_i、y_i ≠ 0 なら a = b）
+-- odd_sector_eigenvalues_of_V_minus: 34/34 PASS
 RESULT: PASS

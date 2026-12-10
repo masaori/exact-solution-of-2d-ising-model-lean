@@ -21,6 +21,10 @@ for S in all_sel():
             rows2 = [S.eps * y, S.eps * (Q * y), (S.eps * Q) * y, (h * Q) * y, h * (Q * y), h * y]
             ok_prep = ok_prep and chain_ok(rows2)
             ok_back = ok_back and (S.eps * y == h * y)
+            if h == -1:
+                ok_back = ok_back and chain_ok([S.eps * y, (-1) * y, -y])
+            else:
+                ok_back = ok_back and chain_ok([S.eps * y, 1 * y, y])
         ok_fwd = ok_fwd and Q.rank() == 1
         q = S.col_space_basis(e)[0].column()
         ok_fwd = ok_fwd and q != 0 and S.eps * q == h * q and S.eps * q != (-h) * q and 2 * q != 0
@@ -29,4 +33,17 @@ for S in all_sel():
     rep.check(ok_back, f"{S.tag()}: (1)(2) の ⟸: im Q̂_ϵ の元は εy = η̂_ϵ y（η̂ = −1 なら F^(−)、+1 なら F^(+)）")
     rep.check(ok_fwd, f"{S.tag()}: (1)(2) の ⟹: rank Q̂_ϵ = 1、零でない q は εq = η̂_ϵq で εq ≠ −η̂_ϵq")
     rep.check(ok_neg, f"{S.tag()}: 否定コントロール: εQ̂_ϵ ≠ −η̂_ϵQ̂_ϵ")
+# F^(+) ∩ F^(−) = {0} の鎖。成分の鎖 y_i = (εy)_i = (−y)_i = −y_i、2_C = 1_C + 1_C = (1 + 1)_C = (2)_C、
+# y_i = 1·y_i = (2^{−1}2)y_i = 2^{−1}(2y_i) = 2^{−1}((1 + 1)y_i) = 2^{−1}(y_i + y_i) までは任意の y_i で恒等式、
+# そこから先は y_i = −y_i を使うので y_i = 0 だけで成り立つ。y_i ≠ 0 では y_i + y_i ≠ (−y_i) + y_i（否定コントロール）。
+two = QQbar(1) + QQbar(1)
+ok_c = two == QQbar(2) and two != 0
+for z in [QQbar(0), QQbar(3) - QQbar.zeta(8), QQbar(-5) / 7]:
+    rows = [z, 1 * z, (two**-1 * two) * z, two**-1 * (two * z), two**-1 * ((1 + 1) * z), two**-1 * (z + z)]
+    ok_c = ok_c and chain_ok(rows)
+    if z == 0:
+        ok_c = ok_c and chain_ok([z, -z]) and chain_ok([two**-1 * (z + z), two**-1 * ((-z) + z), two**-1 * 0, QQbar(0)])
+    else:
+        ok_c = ok_c and two**-1 * (z + z) != two**-1 * ((-z) + z)
+rep.check(ok_c, "(1)(2) の ⟹ の F^(+) ∩ F^(−) = {0} の鎖（2_C = (2)_C ≠ 0、y_i の 9 行。否定コントロール: y_i ≠ 0 では y_i = −y_i を使う行が外れる）")
 rep.finish()

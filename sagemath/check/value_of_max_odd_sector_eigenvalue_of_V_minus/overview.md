@@ -5,7 +5,7 @@
 **対象ラベル**: `value_of_max_odd_sector_eigenvalue_of_V_minus`
 
 - ファイル: `structured-latex/content/eigenvalue_problem_minus_sector_selection_rule.ts`
-- ブロック: `minus_sector_selection_rule_theorem_value_of_max_odd_sector_eigenvalue_of_V_minus`（Λ̂_{(1,…,1,0)} = Λ^{(0)}_{M_col} exp(−(e(0) + |e(0)|)/2)）
+- ブロック: `minus_sector_selection_rule_theorem_value_of_max_odd_sector_eigenvalue_of_V_minus`（Λ̂_{(1,…,1,0)} = Λ^{(0)}_{M_col} exp(−(e(0) + |e(0)|)/2)。Λ^{(0)} を γ(θ_μ) と |e(0)| で書く式は Lambda_zero_via_integer_momentum_energies に切り出した）
 
 ## 証明の行との対応
 
@@ -13,12 +13,9 @@
 
 | 証明の行 | 検査内容 | ステータス |
 |---|---|---|
-| Step 1 | θ^{(0)}_{M,μ} = θ_μ（円分体で exp(iθ) を比べる） | **PASS** |
-| Step 2 | Π_μ exp(γ(θ^{(0)}_μ)) = Π_{μ<M} exp(γ(θ_μ))·exp(\|e(0)\|) | **PASS** |
-| (1) の鎖 | Λ^{(0)} = (2 sinh 2K_2)^{M/2} exp((S° + \|e(0)\|)/2) | **PASS** |
-| Step 3 | exp(ĝ(ϵ°)) = exp(S°/2)·exp(−e(0)/2) | **PASS** |
-| (2) の鎖 | Λ̂_{ϵ°} = Λ^{(0)} exp(−(e(0) + \|e(0)\|)/2)（Sel の Λ̂ とも一致） | **PASS** |
-| (3) | e(0) ≤ 0 なら Λ^{(0)}、e(0) ≥ 0 なら Λ^{(0)}e^{−e(0)} | **PASS** |
+| Step 1 の 13 行 | ĝ(ϵ°) の各行の係数の組（零モード以外の γ の係数、e(0) の係数）が全て (1/2, −1/2)、exp(ĝ(ϵ°)) = exp(S°/2)·exp(−e(0)/2) | **PASS** |
+| (1) の 8 行 | Λ̂_{ϵ°} = P exp(ĝ(ϵ°)) = … = Λ^{(0)} exp(−(e(0) + \|e(0)\|)/2)（Λ^{(0)} は Lambda_zero_via_integer_momentum_energies の右辺。Sel の Λ̂ とも一致） | **PASS** |
+| (2) | e(0) + \|e(0)\| = 0 の二つの鎖（e(0) < 0・= 0）、e(0) ≤ 0 の 6 行で Λ^{(0)}、e(0) ≥ 0 の 7 行で Λ^{(0)}e^{−e(0)} | **PASS** |
 | 否定コントロール | e(0) > 0 では Λ̂_{ϵ°} ≠ Λ^{(0)} | **PASS** |
 
 ## 計算の帰属と範囲

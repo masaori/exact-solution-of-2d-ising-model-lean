@@ -20,17 +20,29 @@ for S in all_sel():
         expS = prod(S.w[m]**(1 - e[m - 1]) for m in range(1, M))
         D = expg(ec) / expg(e)
         ok1 = ok1 and D == expS * S.w[M]**(-e[M - 1])
+        # Step 2 の各行を exp を取った形で（exp(S°) = expS、exp(e(0)) = r0、exp(a_μ) = w_μ^{1−ϵ_μ}、exp(|e(0)|) = max(r0, 1/r0)）
+        r0 = AA(S.r0)
         if e[M - 1] == 0:
-            cases.add("ϵ_M = 0"); ok2 = ok2 and D == expS and expS >= 1
+            cases.add("ϵ_M = 0")
+            rows = [D, expS * r0**(-e[M - 1]), expS * r0**(-0), expS * r0**0, expS]
+            ok2 = ok2 and chain_ok(rows) and expS >= 1
         elif S.r0 <= 1:
-            cases.add("ϵ_M = 1, e(0) ≤ 0"); ok2 = ok2 and D >= 1 / S.r0 and 1 / S.r0 >= 1
+            cases.add("ϵ_M = 1, e(0) ≤ 0")
+            rows = [D, expS * r0**(-e[M - 1]), expS * r0**(-1), expS / r0]
+            ok2 = ok2 and chain_ok(rows) and rows[-1] >= 1 / r0 and chain_ok([1 / r0, 1 * (1 / r0), 1 / r0]) and 1 / r0 >= 1
         else:
             cases.add("ϵ_M = 1, e(0) > 0")
             mus = [m for m in range(1, M) if e[m - 1] == 0]
-            ok2 = ok2 and e != e1 and len(mus) > 0 and all(D >= S.w[m0] / S.r0 and S.w[m0] / S.r0 > 1 for m0 in mus)
+            rows = [D, expS * r0**(-e[M - 1]), expS * r0**(-1), expS / r0]
+            ok2 = ok2 and chain_ok(rows) and e != e1 and len(mus) > 0
+            for m0 in mus:
+                rows2 = [S.w[m0]**(1 - e[m0 - 1]) / r0, S.w[m0]**(1 - 0) / r0, S.w[m0]**1 / r0, S.w[m0] / r0]
+                Rm = max(r0, 1 / r0)
+                rows3 = [Rm / r0, r0 / r0, r0 * (1 / r0), AA(1)]
+                ok2 = ok2 and expS / r0 >= rows2[0] and chain_ok(rows2) and rows2[-1] > Rm / r0 and chain_ok(rows3)
         ok3 = ok3 and D >= 1 and S.Lam(e) <= S.Lam(ec)
     rep.check(ok1, f"{S.tag()}: (2) Step 1 exp(ĝ(ϵ°) − ĝ(ϵ)) = exp(S°)·exp(−e(0)ϵ_M)（η̂ = −1 の全 ϵ）")
-    rep.check(ok2, f"{S.tag()}: (2) Step 2 の場合分け（現れた場合: {', '.join(sorted(cases))}）で D ≥ 0")
+    rep.check(ok2, f"{S.tag()}: (2) Step 2 の三つの場合の鎖の各行（exp の形。現れた場合: {', '.join(sorted(cases))}）で D ≥ 0")
     rep.check(ok3 and max(S.Lam(e) for e in odd) == S.Lam(ec), f"{S.tag()}: (2) Step 3 Λ̂_ϵ ≤ Λ̂_(ϵ°)、最大は Λ̂_(ϵ°)")
     if S.r0 > 1:
         rep.check(S.eta[e1] == 1 and S.Lam(e1) > S.Lam(ec), f"{S.tag()}: 否定コントロール: e(0) > 0 では F^(−) の外の Λ̂_(1,…,1) が Λ̂_(ϵ°) より大きい")

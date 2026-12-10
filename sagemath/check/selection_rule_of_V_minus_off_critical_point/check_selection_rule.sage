@@ -24,16 +24,20 @@ for S in all_sel():
     q = 4 * hv['coshK2'] * (1 / hv['eK2s']) * Sm
     rep.check(A > 0 and B > 0 and Sm > 0 and A**M - B**M == (A - B) * Sm and q > 0 and S.kappa_circ() > 0, f"{S.tag()}: 準備 A, B, S, q, ϰ̂° > 0")
     rep.check(s != 0 and sign(s) == sign(S.r0 - 1), f"{S.tag()}: Step 1 s = sinh(e(0)/2) ≠ 0")
-    rows2 = [A**M - B**M, (A - B) * Sm, (4 * hv['coshK2'] * (1 / hv['eK2s']) * s) * Sm, (4 * hv['coshK2'] * (1 / hv['eK2s']) * Sm) * s, q * s]
-    rep.check(chain_ok(rows2), f"{S.tag()}: Step 2 の 5 行")
+    rows2 = [A**M - B**M, (A - B) * Sm, (2 * (1 / hv['eK2']) * hv['coshK1'] - 2 * hv['eK2'] * hv['sinhK1']) * Sm, (4 * hv['coshK2'] * (1 / hv['eK2s']) * s) * Sm, (4 * hv['coshK2'] * (1 / hv['eK2s']) * Sm) * s, q * s]
+    rep.check(chain_ok(rows2), f"{S.tag()}: Step 2 の 6 行")
     E = ExactV(M, S.Yq); Eg = epsilon(M)
     epsF = matrix(E.F, S.n, S.n, lambda r_, c_: E.F(QQ(Eg[r_, c_])))
     tr = QQbar(E.embF((epsF * E.V).trace()))
     h = S.eta[ones]; kc = S.kappa_circ()
-    rows3 = [QQbar(q * s), QQbar(A**M - B**M), tr, QQbar(h * S.kappa()), QQbar(h * (kc * (2 * s))), QQbar((2 * h * kc) * s)]
-    rep.check(chain_ok(rows3), f"{S.tag()}: Step 3 の鎖（tr(εV^(−)) は F の上で厳密）")
-    rep.check(q == 2 * h * kc, f"{S.tag()}: Step 3 の結論 q = 2ĥϰ̂°")
-    rep.check(h == 1 and -2 * kc < 0, f"{S.tag()}: Step 4 (1) η̂_(1,…,1) = +1（ĥ = −1 なら q = −2ϰ̂° < 0）")
+    Ab = 2 * (1 / hv['eK2']) * hv['coshK1']; Bb = 2 * hv['eK2'] * hv['sinhK1']
+    rows3 = [QQbar(q * s), QQbar(A**M - B**M), QQbar(A**M - B**M), QQbar(Ab**M - Bb**M), tr, QQbar(h * S.kappa()), QQbar(h * S.kappa()),
+             QQbar(h * (kc * (2 * s))), QQbar(h * (kc * (2 * s))), QQbar((2 * h * kc) * s)]
+    rep.check(chain_ok(rows3), f"{S.tag()}: Step 3 の鎖の 9 行（tr(εV^(−)) は F の上で厳密）")
+    rows3b = [q, q * 1, q * (s * s**-1), (q * s) * s**-1, ((2 * h * kc) * s) * s**-1, (2 * h * kc) * (s * s**-1), (2 * h * kc) * 1, 2 * h * kc]
+    rep.check(q * s == (2 * h * kc) * s and chain_ok(rows3b), f"{S.tag()}: Step 3 の qs = (2ĥϰ̂°)s と、q = 2ĥϰ̂° の鎖の 7 行")
+    hm = -1; rows4 = [2 * hm * kc, 2 * (-1) * kc, (-1) * (2 * kc), -(2 * kc)]
+    rep.check(h == 1 and chain_ok(rows4) and rows4[-1] < 0 and 0 < 2 and 2 * kc > 0, f"{S.tag()}: Step 4 (1) η̂_(1,…,1) = +1（ĥ = −1 なら q = 2(−1)ϰ̂° = (−1)(2ϰ̂°) = −(2ϰ̂°) < 0、2ϰ̂° > 0）")
     rep.check(all(S.eta[e] == (-1)**(M - sum(e)) for e in S.words), f"{S.tag()}: Step 5 (2) η̂_ϵ = (−1)^(M−|ϵ|)")
     ok6 = True
     for e in S.words:

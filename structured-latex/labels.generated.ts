@@ -10,6 +10,7 @@ export const ALL_LABELS = [
   "D0_G_diagonal_action",
   "H1_minus_in_sigma_z_form",
   "H1_plus_in_sigma_z_form",
+  "Lambda_zero_via_integer_momentum_energies",
   "T_V_minus_eq_T_hat_Vprime",
   "T_V_minus_eq_T_hat_Vprime_on_hat_Z_Y",
   "T_V_minus_hat_Z_Y",

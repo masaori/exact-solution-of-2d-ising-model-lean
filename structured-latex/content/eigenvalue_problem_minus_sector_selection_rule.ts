@@ -2784,36 +2784,55 @@ P_{k+1}\hat{Q}_\epsilon
         math(String.raw`\Leftarrow`),
         "。",
         math(String.raw`\hat\eta_\epsilon = -1_{\mathbb{C}}`),
-        " とする。準備の ",
-        math(String.raw`\sigma \to -1`),
-        " より、",
+        " とし、",
         math(String.raw`y \in \mathrm{im}\,\hat{Q}_\epsilon`),
-        " について ",
-        math(String.raw`\varepsilon y = (-1_{\mathbb{C}})y = -y`),
-        "（後の等号は ",
-        ref("negation_is_scalar_multiple_by_minus_one"),
-        " を右辺から左辺へ）なので、",
+        " を取る。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\varepsilon y
+&= (-1_{\mathbb{C}})\,y
+&&(\because\ \text{準備}\ (\sigma \to -1)) \\
+&= -y
+&&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}\ (A \to y)\ \text{を右辺から左辺へ})
+\end{aligned}`,
+      ),
+      paragraph([
         ref("def_odd_eigenvectors_of_epsilon"),
         " より ",
         math(String.raw`y \in \mathcal{F}^{(-)}`),
-        "。",
+        " である。",
         math(String.raw`y`),
         " は任意なので ",
         math(String.raw`\mathrm{im}\,\hat{Q}_\epsilon \subseteq \mathcal{F}^{(-)}`),
-        "。(2) の ",
+        " である。",
+      ]),
+      paragraph([
+        "(2) の ",
         math(String.raw`\Leftarrow`),
-        " も同じで、",
+        "。",
         math(String.raw`\hat\eta_\epsilon = 1_{\mathbb{C}}`),
-        " から準備の ",
-        math(String.raw`\sigma \to 1`),
-        " で ",
-        math(String.raw`\varepsilon y = 1_{\mathbb{C}}y = y`),
-        "（後の等号は ",
-        ref("scalar_multiple_by_one"),
-        "）、",
+        " とし、",
+        math(String.raw`y \in \mathrm{im}\,\hat{Q}_\epsilon`),
+        " を取る。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\varepsilon y
+&= 1_{\mathbb{C}}\,y
+&&(\because\ \text{準備}\ (\sigma \to 1)) \\
+&= y
+&&(\because\ \blkref{scalar_multiple_by_one}\ (A \to y))
+\end{aligned}`,
+      ),
+      paragraph([
         ref("def_even_eigenvectors_of_epsilon"),
         " より ",
         math(String.raw`y \in \mathcal{F}^{(+)}`),
+        " である。",
+        math(String.raw`y`),
+        " は任意なので ",
+        math(String.raw`\mathrm{im}\,\hat{Q}_\epsilon \subseteq \mathcal{F}^{(+)}`),
         " である。",
       ]),
       paragraph([
@@ -2824,51 +2843,88 @@ P_{k+1}\hat{Q}_\epsilon
         " の元 ",
         math(String.raw`y`),
         " は零ベクトルであることを示す。",
-        math(String.raw`\varepsilon y = y`),
-        " かつ ",
-        math(String.raw`\varepsilon y = -y`),
-        " なので ",
-        math(String.raw`y = -y`),
-        " であり、",
+        math(String.raw`2_{\mathbb{C}} := 1_{\mathbb{C}} + 1_{\mathbb{C}}`),
+        " とおく。",
         math(String.raw`y`),
-        " の各成分 ",
+        " の各成分を ",
         math(String.raw`y_i \in \mathbb{C}`),
         "（",
         math(String.raw`i \in \{1,\dots,2^{M_{\mathrm{col}}}\}`),
-        "）は ",
-        ref("def_matrix_negation"),
+        "）と書く。",
+        ref("def_even_eigenvectors_of_epsilon"),
         " より ",
-        math(String.raw`y_i = -y_i`),
-        " を満たす。",
-        math(String.raw`2_{\mathbb{C}} := 1_{\mathbb{C}} + 1_{\mathbb{C}}`),
-        " とおく。",
+        math(String.raw`\varepsilon y = y`),
+        "、",
+        ref("def_odd_eigenvectors_of_epsilon"),
+        " より ",
+        math(String.raw`\varepsilon y = -y`),
+        " である。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-2_{\mathbb{C}}\,y_i
-&= y_i + y_i
-&&(\because\ \mathbb{C}\ \text{の分配律と}\ 1_{\mathbb{C}}\ \text{が乗法の単位元であること。}\blkref{complex_numbers_form_a_field}) \\
-&= (-y_i) + y_i
-&&(\because\ y_i = -y_i\ \text{を第 1 項へ}) \\
-&= 0_{\mathbb{C}}
-&&(\because\ \blkref{negation_plus_self_is_zero_in_cc}\ (x \to y_i))
+y_i
+&= (\varepsilon y)_i
+&&(\because\ \varepsilon y = y\ \text{を右辺から左辺へ}) \\
+&= (-y)_i
+&&(\because\ \varepsilon y = -y) \\
+&= -y_i
+&&(\because\ \blkref{def_matrix_negation})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+2_{\mathbb{C}}
+&= 1_{\mathbb{C}} + 1_{\mathbb{C}}
+&&(\because\ 2_{\mathbb{C}}\ \text{の置き方}) \\
+&= (1 + 1)_{\mathbb{C}}
+&&(\because\ \blkref{real_inclusion_preserves_sum}\ (a \to 1,\ b \to 1)) \\
+&= (2)_{\mathbb{C}}
+&&(\because\ \blkref{def_real_two}\ \text{を右辺から左辺へ})
 \end{aligned}`,
       ),
       paragraph([
-        math(String.raw`2_{\mathbb{C}} = (2)_{\mathbb{C}} \neq 0_{\mathbb{C}}`),
-        "（",
-        ref("real_two_is_nonzero"),
-        " と ",
+        math(String.raw`(2)_{\mathbb{C}} = 0_{\mathbb{C}} = (0)_{\mathbb{C}}`),
+        " と仮定すると、",
         ref("inclusion_rr_to_cc_is_injective"),
-        "）で ",
-        math(String.raw`\mathbb{C}`),
-        " は体（",
+        " より ",
+        math(String.raw`2 = 0`),
+        " となり、",
+        ref("real_two_is_nonzero"),
+        " に反する。よって ",
+        math(String.raw`2_{\mathbb{C}} \neq 0_{\mathbb{C}}`),
+        " であり、",
         ref("complex_numbers_form_a_field"),
-        "）なので、両辺に ",
+        " より ",
         math(String.raw`2_{\mathbb{C}}`),
-        " の逆元を掛けて ",
-        math(String.raw`y_i = 0_{\mathbb{C}}`),
-        " である。よって ",
+        " は乗法の逆元 ",
+        math(String.raw`2_{\mathbb{C}}^{-1}`),
+        " を持つ。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+y_i
+&= 1_{\mathbb{C}}\,y_i
+&&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}\ \text{を右辺から左辺へ}) \\
+&= \left(2_{\mathbb{C}}^{-1}\,2_{\mathbb{C}}\right)y_i
+&&(\because\ 2_{\mathbb{C}}\ \text{の乗法の逆元。}\blkref{complex_numbers_form_a_field}\ \text{を右辺から左辺へ}) \\
+&= 2_{\mathbb{C}}^{-1}\left(2_{\mathbb{C}}\,y_i\right)
+&&(\because\ \mathbb{C}\ \text{の乗法の結合律。}\blkref{complex_numbers_form_a_field}) \\
+&= 2_{\mathbb{C}}^{-1}\left(\left(1_{\mathbb{C}} + 1_{\mathbb{C}}\right)y_i\right)
+&&(\because\ 2_{\mathbb{C}}\ \text{の置き方}) \\
+&= 2_{\mathbb{C}}^{-1}\left(1_{\mathbb{C}}\,y_i + 1_{\mathbb{C}}\,y_i\right)
+&&(\because\ \mathbb{C}\ \text{の分配律。}\blkref{complex_numbers_form_a_field}) \\
+&= 2_{\mathbb{C}}^{-1}\left(y_i + y_i\right)
+&&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}\ \text{を 2 か所へ同時に}) \\
+&= 2_{\mathbb{C}}^{-1}\left((-y_i) + y_i\right)
+&&(\because\ \text{直前の鎖の}\ y_i = -y_i\ \text{を第 1 項へ}) \\
+&= 2_{\mathbb{C}}^{-1}\,0_{\mathbb{C}}
+&&(\because\ \blkref{negation_plus_self_is_zero_in_cc}\ (x \to y_i)) \\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_times_zero_is_zero}\ (z \to 2_{\mathbb{C}}^{-1}))
+\end{aligned}`,
+      ),
+      paragraph([
+        "よって ",
         math(String.raw`y`),
         " は零ベクトルである。",
       ]),
@@ -3101,8 +3157,10 @@ P_{k+1}\hat{Q}_\epsilon
 &&\bigl(\because\ \blkref{def_finite_product_of_real_numbers}\bigr)\\
 &= \left(\hat{u}^{(1)}\right)_{\mathbb{C}}
 &&\bigl(\because\ \epsilon_1 = 1\bigr)\\
+&= (1)_{\mathbb{C}}
+&&\bigl(\because\ \hat{u}^{(1)} := 1\bigr)\\
 &= 1_{\mathbb{C}}
-&&\bigl(\because\ \hat{u}^{(1)} := 1\ \text{と}\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\bigr)\\
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\bigr)\\
 &= \left(-1_{\mathbb{C}}\right)^{0}
 &&\bigl(\because\ \blkref{def_power_of_complex_number}\ \text{の}\ z^0 := 1_{\mathbb{C}}\ \text{を右辺から左辺へ}\bigr)\\
 &= \left(-1_{\mathbb{C}}\right)^{1-|\epsilon|_1}
@@ -3122,8 +3180,10 @@ P_{k+1}\hat{Q}_\epsilon
 &&\bigl(\because\ \blkref{def_finite_product_of_real_numbers}\bigr)\\
 &= \left(\hat{u}^{(0)}\right)_{\mathbb{C}}
 &&\bigl(\because\ \epsilon_1 = 0\bigr)\\
+&= (-1)_{\mathbb{C}}
+&&\bigl(\because\ \hat{u}^{(0)} := -1\bigr)\\
 &= -1_{\mathbb{C}}
-&&\bigl(\because\ \hat{u}^{(0)} := -1\ \text{と}\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\bigr)\\
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\bigr)\\
 &= 1_{\mathbb{C}}\left(-1_{\mathbb{C}}\right)
 &&\bigl(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \left(-1_{\mathbb{C}}\right)^{0}\left(-1_{\mathbb{C}}\right)
@@ -3151,8 +3211,12 @@ P_{k+1}\hat{Q}_\epsilon
 &&\bigl(\because\ \blkref{real_inclusion_preserves_product}\ \text{を右辺から左辺へ}\bigr)\\
 &= \left(-1_{\mathbb{C}}\right)^{k-|\epsilon|_k}\left(\hat{u}^{(\epsilon_{k+1})}\right)_{\mathbb{C}}
 &&\bigl(\because\ \text{帰納法の仮定}\bigr)\\
+&= \left(-1_{\mathbb{C}}\right)^{k-|\epsilon|_k}\left(\hat{u}^{(1)}\right)_{\mathbb{C}}
+&&\bigl(\because\ \epsilon_{k+1} = 1\bigr)\\
+&= \left(-1_{\mathbb{C}}\right)^{k-|\epsilon|_k}(1)_{\mathbb{C}}
+&&\bigl(\because\ \hat{u}^{(1)} := 1\bigr)\\
 &= \left(-1_{\mathbb{C}}\right)^{k-|\epsilon|_k}1_{\mathbb{C}}
-&&\bigl(\because\ \epsilon_{k+1} = 1,\ \hat{u}^{(1)} := 1\ \text{と}\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\bigr)\\
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\bigr)\\
 &= \left(-1_{\mathbb{C}}\right)^{k-|\epsilon|_k}
 &&\bigl(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \left(-1_{\mathbb{C}}\right)^{(k+1)-|\epsilon|_{k+1}}
@@ -3174,8 +3238,12 @@ P_{k+1}\hat{Q}_\epsilon
 &&\bigl(\because\ \blkref{real_inclusion_preserves_product}\ \text{を右辺から左辺へ}\bigr)\\
 &= \left(-1_{\mathbb{C}}\right)^{k-|\epsilon|_k}\left(\hat{u}^{(\epsilon_{k+1})}\right)_{\mathbb{C}}
 &&\bigl(\because\ \text{帰納法の仮定}\bigr)\\
+&= \left(-1_{\mathbb{C}}\right)^{k-|\epsilon|_k}\left(\hat{u}^{(0)}\right)_{\mathbb{C}}
+&&\bigl(\because\ \epsilon_{k+1} = 0\bigr)\\
+&= \left(-1_{\mathbb{C}}\right)^{k-|\epsilon|_k}(-1)_{\mathbb{C}}
+&&\bigl(\because\ \hat{u}^{(0)} := -1\bigr)\\
 &= \left(-1_{\mathbb{C}}\right)^{k-|\epsilon|_k}\left(-1_{\mathbb{C}}\right)
-&&\bigl(\because\ \epsilon_{k+1} = 0,\ \hat{u}^{(0)} := -1\ \text{と}\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\bigr)\\
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\bigr)\\
 &= \left(-1_{\mathbb{C}}\right)^{(k-|\epsilon|_k)+1}
 &&\bigl(\because\ \blkref{def_power_of_complex_number}\ \text{の}\ z^{m+1} := z^m z\ (m \to k - |\epsilon|_k)\ \text{を右辺から左辺へ}\bigr)\\
 &= \left(-1_{\mathbb{C}}\right)^{(k+1)-|\epsilon|_{k+1}}
@@ -3556,12 +3624,16 @@ P_{k+1}\hat{Q}_\epsilon
       displayMath(
         String.raw`\begin{aligned}
 \exp(-2K_2^*)
+&= \exp\!\left((-2)\left(-\tfrac{1}{2}\log(\tanh K_2)\right)\right)
+&&\bigl(\because\ \blkref{def_second_dual_coupling_constant}\ \text{の}\ K_2^* = -\tfrac{1}{2}\log(\tanh K_2)\bigr)\\
 &= \exp\!\left((-2)\left(-\tfrac{1}{2}\log t\right)\right)
-&&\bigl(\because\ \blkref{def_second_dual_coupling_constant}\ \text{の}\ K_2^* = -\tfrac{1}{2}\log(\tanh K_2)\ \text{と}\ t\ \text{の置き方}\bigr)\\
+&&\bigl(\because\ t\ \text{の置き方}\bigr)\\
 &= \exp\!\left(\left((-2)\left(-\tfrac{1}{2}\right)\right)\log t\right)
 &&\bigl(\because\ \mathbb{R}\ \text{の乗法の結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= \exp\!\left(\left(2\cdot\tfrac{1}{2}\right)\log t\right)
+&&\bigl(\because\ \blkref{real_negation_times_negation_is_product}\ (a \to 2,\ b \to \tfrac{1}{2})\bigr)\\
 &= \exp(1\cdot\log t)
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ (-2)(-\tfrac{1}{2}) = 2\cdot\tfrac{1}{2} = 1\ \text{（}\blkref{real_negation_times_negation_is_product}\ (a \to 2,\ b \to \tfrac{1}{2})\text{ と }\blkref{real_twice_quotient_by_two_is_original}\ (b \to 1)\text{）}\bigr)\\
+&&\bigl(\because\ \blkref{real_twice_quotient_by_two_is_original}\ (b \to 1)\bigr)\\
 &= \exp(\log t)
 &&\bigl(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
 &= t
@@ -3578,51 +3650,86 @@ ct
 &&\bigl(\because\ \blkref{def_real_quotient}\ (y \to s,\ z \to c)\bigr)\\
 &= s\left(c\,c^{-1}\right)
 &&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律・結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= s\cdot 1
+&&\bigl(\because\ c \neq 0\ \text{の乗法の逆元}\ c\,c^{-1} = 1\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
 &= s
-&&\bigl(\because\ c \neq 0\ \text{の逆元の定義}\ c\,c^{-1} = 1\ \text{と乗法の単位元（}\blkref{set_and_algebra_notation}\text{）}\bigr)
+&&\bigl(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元（}\blkref{set_and_algebra_notation}\text{）}\bigr)
 \end{aligned}`,
       ),
-      paragraph(["Step 3（左辺）。"]),
+      paragraph([
+        "Step 3（",
+        math(String.raw`x \in \mathbb{R}`),
+        " について ",
+        math(String.raw`\tfrac{2x}{2} = x`),
+        "）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\frac{2x}{2}
+&= (2x)\cdot\tfrac{1}{2}
+&&\bigl(\because\ \blkref{real_times_half_is_quotient_by_two}\ (a \to 2x)\ \text{を右辺から左辺へ}\bigr)\\
+&= x\left(2\cdot\tfrac{1}{2}\right)
+&&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律・結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= x\cdot 1
+&&\bigl(\because\ \blkref{real_twice_quotient_by_two_is_original}\ (b \to 1)\bigr)\\
+&= x
+&&\bigl(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元（}\blkref{set_and_algebra_notation}\text{）}\bigr)
+\end{aligned}`,
+      ),
+      paragraph(["Step 4（主張の等式）。"]),
       displayMath(
         String.raw`\begin{aligned}
 &2\exp(-K_2)\cosh K_1 - 2\exp(K_2)\sinh K_1\\
+&= 2(c - s)\cosh K_1 - 2\exp(K_2)\sinh K_1
+&&\bigl(\because\ \blkref{cosh_sinh_basic_properties}\ \text{(1) の}\ \cosh x - \sinh x = \exp(-x)\ (x \to K_2)\ \text{を右辺から左辺へ}\bigr)\\
 &= 2(c - s)\cosh K_1 - 2(c + s)\sinh K_1
-&&\bigl(\because\ \blkref{cosh_sinh_basic_properties}\ \text{(1)}\ (x \to K_2)\ \text{の}\ \cosh x - \sinh x = \exp(-x),\ \cosh x + \sinh x = \exp(x)\bigr)\\
-&= 2(c - s)\frac{p + n}{2} - 2(c + s)\frac{p - n}{2}
-&&\bigl(\because\ \blkref{def_cosh_sinh}\ (x \to K_1)\ \text{と}\ p, n\ \text{の置き方}\bigr)\\
+&&\bigl(\because\ \blkref{cosh_sinh_basic_properties}\ \text{(1) の}\ \cosh x + \sinh x = \exp(x)\ (x \to K_2)\ \text{を右辺から左辺へ}\bigr)\\
+&= 2(c - s)\,\frac{\exp(K_1) + \exp(-K_1)}{2} - 2(c + s)\,\frac{\exp(K_1) - \exp(-K_1)}{2}
+&&\bigl(\because\ \blkref{def_cosh_sinh}\ (x \to K_1)\ \text{を 2 か所へ同時に}\bigr)\\
+&= 2(c - s)\,\frac{p + n}{2} - 2(c + s)\,\frac{p - n}{2}
+&&\bigl(\because\ p, n\ \text{の置き方}\bigr)\\
+&= (c - s)\left(2\cdot\frac{p + n}{2}\right) - (c + s)\left(2\cdot\frac{p - n}{2}\right)
+&&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律・結合律（}\blkref{set_and_algebra_notation}\text{）を両項へ同時に}\bigr)\\
 &= (c - s)(p + n) - (c + s)(p - n)
-&&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律・結合律と}\ \blkref{real_twice_quotient_by_two_is_original}\ \text{を各項へ}\bigr)\\
+&&\bigl(\because\ \blkref{real_twice_quotient_by_two_is_original}\ (b \to p + n,\ b \to p - n)\ \text{を両項へ同時に}\bigr)\\
 &= (cp + cn - sp - sn) - (cp - cn + sp - sn)
-&&\bigl(\because\ \mathbb{R}\ \text{の分配律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律（}\blkref{set_and_algebra_notation}\text{）を両項へ同時に}\bigr)\\
+&= (cn + cn) - (sp + sp)
+&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律・結合律と}\ x + (-x) = 0\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
 &= 2cn - 2sp
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律・結合律と}\ x - x = 0\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)
-\end{aligned}`,
-      ),
-      paragraph(["Step 4（右辺）。"]),
-      displayMath(
-        String.raw`\begin{aligned}
-&4c\exp(-K_2^*)\sinh\!\left(\frac{e(0)}{2}\right)\\
-&= 4c\exp(-K_2^*)\sinh\!\left(K_2^* - K_1\right)
-&&\bigl(\because\ \blkref{def_zero_mode_energy}\ \text{の}\ e(0) = 2(K_2^* - K_1)\ \text{と}\ \blkref{real_twice_quotient_by_two_is_original}\bigr)\\
-&= 4c\exp(-K_2^*)\,\frac{\exp(K_2^* - K_1) - \exp(-(K_2^* - K_1))}{2}
-&&\bigl(\because\ \blkref{def_cosh_sinh}\ (x \to K_2^* - K_1)\bigr)\\
-&= 2c\left(\exp(-K_2^*)\exp(K_2^* - K_1) - \exp(-K_2^*)\exp(-(K_2^* - K_1))\right)
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ 4 = 2\cdot 2\ \text{と}\ \blkref{real_twice_quotient_by_two_is_original}\ \text{、分配律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= 2c\left(\exp\!\left(-K_2^* + (K_2^* - K_1)\right) - \exp\!\left(-K_2^* - (K_2^* - K_1)\right)\right)
-&&\bigl(\because\ \blkref{scalar_exp_product}\ (K \to \mathbb{R})\ \text{を 2 つの項へ}\bigr)\\
-&= 2c\left(\exp(-K_1) - \exp(-2K_2^* + K_1)\right)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律・結合律と}\ x - x = 0\ \text{（}\blkref{set_and_algebra_notation}\text{）を指数へ}\bigr)\\
-&= 2c\left(\exp(-K_1) - \exp(-2K_2^*)\exp(K_1)\right)
-&&\bigl(\because\ \blkref{scalar_exp_product}\ (K \to \mathbb{R},\ x \to -2K_2^*,\ y \to K_1)\ \text{を右辺から左辺へ}\bigr)\\
-&= 2c\left(n - t\,p\right)
-&&\bigl(\because\ \text{Step 1 と}\ p, n\ \text{の置き方}\bigr)\\
+&&\bigl(\because\ \blkref{real_sum_of_two_equal_terms_is_twice}\ (a \to cn,\ a \to sp)\ \text{を両項へ同時に}\bigr)\\
 &= 2cn - 2(ct)p
-&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= 2cn - 2sp
-&&\bigl(\because\ \text{Step 2}\bigr)
+&&\bigl(\because\ \text{Step 2 の}\ ct = s\ \text{を右辺から左辺へ}\bigr)\\
+&= 2c\,n - 2c\,(tp)
+&&\bigl(\because\ \mathbb{R}\ \text{の乗法の結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= 2c\,(n - tp)
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= 2c\left(n - \exp(-2K_2^*)\,p\right)
+&&\bigl(\because\ \text{Step 1 の}\ \exp(-2K_2^*) = t\ \text{を右辺から左辺へ}\bigr)\\
+&= 2c\left(\exp(-K_1) - \exp(-2K_2^*)\exp(K_1)\right)
+&&\bigl(\because\ p, n\ \text{の置き方}\bigr)\\
+&= 2c\left(\exp(-K_1) - \exp(-2K_2^* + K_1)\right)
+&&\bigl(\because\ \blkref{scalar_exp_product}\ (K \to \mathbb{R},\ x \to -2K_2^*,\ y \to K_1)\bigr)\\
+&= 2c\left(\exp\!\left(-K_2^* + (K_2^* - K_1)\right) - \exp\!\left(-K_2^* + \left(-(K_2^* - K_1)\right)\right)\right)
+&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律・結合律と}\ x + (-x) = 0\ \text{（}\blkref{set_and_algebra_notation}\text{）を二つの指数へ}\bigr)\\
+&= 2c\left(\exp(-K_2^*)\exp(K_2^* - K_1) - \exp(-K_2^*)\exp(-(K_2^* - K_1))\right)
+&&\bigl(\because\ \blkref{scalar_exp_product}\ (K \to \mathbb{R})\ \text{を右辺から左辺へ、2 つの項へ同時に}\bigr)\\
+&= 2c\exp(-K_2^*)\left(\exp(K_2^* - K_1) - \exp(-(K_2^* - K_1))\right)
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= 2c\exp(-K_2^*)\left(2\cdot\frac{\exp(K_2^* - K_1) - \exp(-(K_2^* - K_1))}{2}\right)
+&&\bigl(\because\ \blkref{real_twice_quotient_by_two_is_original}\ (b \to \exp(K_2^* - K_1) - \exp(-(K_2^* - K_1)))\ \text{を右辺から左辺へ}\bigr)\\
+&= 2c\exp(-K_2^*)\left(2\sinh\!\left(K_2^* - K_1\right)\right)
+&&\bigl(\because\ \blkref{def_cosh_sinh}\ (x \to K_2^* - K_1)\ \text{を右辺から左辺へ}\bigr)\\
+&= 4c\exp(-K_2^*)\sinh\!\left(K_2^* - K_1\right)
+&&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律・結合律と}\ 2\cdot 2 = 4\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= 4c\exp(-K_2^*)\sinh\!\left(\frac{2(K_2^* - K_1)}{2}\right)
+&&\bigl(\because\ \text{Step 3}\ (x \to K_2^* - K_1)\ \text{を右辺から左辺へ}\bigr)\\
+&= 4c\exp(-K_2^*)\sinh\!\left(\frac{e(0)}{2}\right)
+&&\bigl(\because\ \blkref{def_zero_mode_energy}\ \text{の}\ e(0) = 2(K_2^* - K_1)\ \text{を右辺から左辺へ}\bigr)\\
+&= 4\cosh K_2\,\exp(-K_2^*)\,\sinh\!\left(\frac{e(0)}{2}\right)
+&&\bigl(\because\ c\ \text{の置き方}\bigr)
 \end{aligned}`,
       ),
-      paragraph(["Step 3 と Step 4 の右端が等しいので主張を得る。"]),
     ],
     conversion: {
       status: "added",
@@ -3666,25 +3773,26 @@ ct
         " についての帰納法による。",
         math(String.raw`m = 1`),
         " のとき、",
-        ref("def_finite_product_of_real_numbers"),
-        " の帰納の始まりより ",
-        math(String.raw`\prod_{j=1}^{1} a = a`),
-        "、",
-        math(String.raw`\prod_{j=1}^{1} b = b`),
-        " なので、",
-        math(String.raw`S := 1 > 0`),
-        "（",
-        ref("set_and_algebra_notation"),
-        " の順序体 ",
+        math(String.raw`S := 1 \in \mathbb{R}`),
+        " とおく。",
         math(String.raw`\mathbb{R}`),
-        " で ",
-        math(String.raw`0 < 1`),
-        "）が ",
-        math(String.raw`a - b = (a - b)\cdot 1`),
-        " を満たす（",
-        math(String.raw`1`),
-        " は乗法の単位元）。",
+        " は順序体（",
+        ref("set_and_algebra_notation"),
+        "）なので ",
+        math(String.raw`S = 1 > 0`),
+        " である。",
       ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\prod_{j=1}^{1} a - \prod_{j=1}^{1} b
+&= a - b
+&&\bigl(\because\ \blkref{def_finite_product_of_real_numbers}\ \text{の帰納の始まりを 2 か所へ同時に}\bigr)\\
+&= (a - b)\cdot 1
+&&\bigl(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
+&= (a - b)\,S
+&&\bigl(\because\ S\ \text{の置き方}\bigr)
+\end{aligned}`,
+      ),
       paragraph([
         math(String.raw`m`),
         " で ",
@@ -3695,47 +3803,44 @@ ct
         math(String.raw`A := \prod_{j=1}^{m} a`),
         "、",
         math(String.raw`B := \prod_{j=1}^{m} b`),
+        "、",
+        math(String.raw`S_{m+1} := a S_m + B \in \mathbb{R}`),
         " とおく。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \prod_{j=1}^{m+1} a - \prod_{j=1}^{m+1} b
+&= \Bigl(\prod_{j=1}^{m} a\Bigr)a - \Bigl(\prod_{j=1}^{m} b\Bigr)b
+&&\bigl(\because\ \blkref{def_finite_product_of_real_numbers}\ \text{の帰納の段を 2 か所へ同時に}\bigr)\\
 &= A\,a - B\,b
-&&\bigl(\because\ \blkref{def_finite_product_of_real_numbers}\ \text{の帰納の段と}\ A, B\ \text{の置き方}\bigr)\\
-&= a(A - B) + B(a - b)
-&&\bigl(\because\ \mathbb{R}\ \text{の分配律・交換律と}\ aB - aB = 0\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= a\bigl((a - b)S_m\bigr) + B(a - b)
+&&\bigl(\because\ A, B\ \text{の置き方}\bigr)\\
+&= (aA - aB) + (aB - bB)
+&&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律と}\ aB + (-(aB)) = 0\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= a(A - B) + (a - b)B
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律（}\blkref{set_and_algebra_notation}\text{）を両項へ同時に}\bigr)\\
+&= a\bigl((a - b)S_m\bigr) + (a - b)B
 &&\bigl(\because\ \text{帰納法の仮定}\bigr)\\
+&= (a - b)(a S_m) + (a - b)B
+&&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律・結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
 &= (a - b)\left(a S_m + B\right)
-&&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律・結合律と分配律（}\blkref{set_and_algebra_notation}\text{）}\bigr)
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= (a - b)\,S_{m+1}
+&&\bigl(\because\ S_{m+1}\ \text{の置き方}\bigr)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+&a S_m > 0
+&&\bigl(\because\ a > 0\ \text{と}\ S_m > 0\ \text{に、順序体}\ \mathbb{R}\ \text{で正の数どうしの積は正であること（}\blkref{set_and_algebra_notation}\text{）を当てる}\bigr)\\
+&B > 0
+&&\bigl(\because\ \blkref{finite_product_of_positive_reals_is_positive}\ (r_j \to b)\ \text{に}\ b > 0\ \text{を当てる}\bigr)\\
+&S_{m+1} = a S_m + B > 0
+&&\bigl(\because\ \text{上の 2 行に、順序体}\ \mathbb{R}\ \text{で正の数どうしの和は正であること（}\blkref{set_and_algebra_notation}\text{）を当てる}\bigr)
 \end{aligned}`,
       ),
       paragraph([
-        math(String.raw`S_{m+1} := a S_m + B`),
-        " とおく。",
-        math(String.raw`a > 0`),
-        " と ",
-        math(String.raw`S_m > 0`),
-        " から ",
-        math(String.raw`a S_m > 0`),
-        "（",
-        math(String.raw`\mathbb{R}`),
-        " で正の数どうしの積は正。",
-        math(String.raw`\mathbb{R}`),
-        " は順序体 ",
-        ref("set_and_algebra_notation"),
-        "）、",
-        ref("finite_product_of_positive_reals_is_positive"),
-        "（",
-        math(String.raw`r_j \to b`),
-        "）に ",
-        math(String.raw`b > 0`),
-        " を当てて ",
-        math(String.raw`B > 0`),
-        " であり、正の数どうしの和は正（同じく順序体の性質）なので ",
-        math(String.raw`S_{m+1} > 0`),
-        " である。上の鎖より ",
-        math(String.raw`S_{m+1}`),
+        "よって ",
+        math(String.raw`S_{m+1} \in \mathbb{R}_{>0}`),
         " が ",
         math(String.raw`m+1`),
         " の場合の主張を満たす。",
@@ -3942,8 +4047,10 @@ e(0)
 \prod_{j=1}^{M_{\mathrm{col}}} A - \prod_{j=1}^{M_{\mathrm{col}}} B
 &= (A - B)\,S
 &&\bigl(\because\ S\ \text{の取り方}\bigr)\\
+&= \bigl(2\exp(-K_2)\cosh K_1 - 2\exp(K_2)\sinh K_1\bigr)S
+&&\bigl(\because\ A, B\ \text{の置き方}\bigr)\\
 &= \Bigl(4\cosh K_2\,\exp(-K_2^*)\,\sinh\!\left(\frac{e(0)}{2}\right)\Bigr)S
-&&\bigl(\because\ \blkref{difference_of_trace_bases_via_zero_mode_energy}\ \text{と}\ A, B\ \text{の置き方}\bigr)\\
+&&\bigl(\because\ \blkref{difference_of_trace_bases_via_zero_mode_energy}\bigr)\\
 &= \bigl(4\cosh K_2\,\exp(-K_2^*)\,S\bigr)\sinh\!\left(\frac{e(0)}{2}\right)
 &&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律・結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
 &= q\,s
@@ -3956,29 +4063,36 @@ e(0)
 (q\,s)_{\mathbb{C}}
 &= \Bigl(\prod_{j=1}^{M_{\mathrm{col}}} A - \prod_{j=1}^{M_{\mathrm{col}}} B\Bigr)_{\mathbb{C}}
 &&\bigl(\because\ \text{Step 2 を右辺から左辺へ}\bigr)\\
+&= \bigl(A^{M_{\mathrm{col}}} - B^{M_{\mathrm{col}}}\bigr)_{\mathbb{C}}
+&&\bigl(\because\ \blkref{trace_of_epsilon_V_minus}\ \text{の記法}\ x^{n} = \textstyle\prod_{j=1}^{n}x\ \text{を右辺から左辺へ、2 か所へ同時に}\bigr)\\
+&= \bigl(\left(2\exp(-K_2)\cosh K_1\right)^{M_{\mathrm{col}}} - \left(2\exp(K_2)\sinh K_1\right)^{M_{\mathrm{col}}}\bigr)_{\mathbb{C}}
+&&\bigl(\because\ A, B\ \text{の置き方}\bigr)\\
 &= \mathrm{tr}\!\left(\varepsilon V^{(-)}\right)
-&&\bigl(\because\ \blkref{trace_of_epsilon_V_minus}\ \text{と}\ A, B\ \text{の置き方}\bigr)\\
+&&\bigl(\because\ \blkref{trace_of_epsilon_V_minus}\ \text{を右辺から左辺へ}\bigr)\\
 &= \hat\eta_{(1,\dots,1)}\,\hat\varkappa_{\mathbb{C}}
 &&\bigl(\because\ \blkref{trace_of_epsilon_V_minus_via_hat_eigenvalues}\bigr)\\
 &= \hat{h}_{\mathbb{C}}\,\hat\varkappa_{\mathbb{C}}
 &&\bigl(\because\ \hat{h}\ \text{の取り方}\bigr)\\
 &= \bigl(\hat{h}\,\hat\varkappa\bigr)_{\mathbb{C}}
 &&\bigl(\because\ \blkref{real_inclusion_preserves_product}\ (a \to \hat{h},\ b \to \hat\varkappa)\bigr)\\
+&= \Bigl(\hat{h}\,\Bigl(\hat\varkappa^{\circ}\cdot 2\sinh\!\left(\frac{e(0)}{2}\right)\Bigr)\Bigr)_{\mathbb{C}}
+&&\bigl(\because\ \blkref{hat_varkappa_factorizes_through_zero_mode}\ \text{(1)}\bigr)\\
 &= \Bigl(\hat{h}\,\bigl(\hat\varkappa^{\circ}\cdot 2s\bigr)\Bigr)_{\mathbb{C}}
-&&\bigl(\because\ \blkref{hat_varkappa_factorizes_through_zero_mode}\ \text{(1) と}\ s\ \text{の置き方}\bigr)\\
+&&\bigl(\because\ s\ \text{の置き方}\bigr)\\
 &= \bigl(\bigl(2\hat{h}\,\hat\varkappa^{\circ}\bigr)s\bigr)_{\mathbb{C}}
 &&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律・結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)
 \end{aligned}`,
       ),
       paragraph([
+        "この鎖の両端に ",
         ref("inclusion_rr_to_cc_is_injective"),
         "（",
         math(String.raw`a \to qs,\ b \to (2\hat{h}\hat\varkappa^{\circ})s`),
-        "）より ",
+        "）を当てて ",
         math(String.raw`q\,s = (2\hat{h}\hat\varkappa^{\circ})s`),
         " である。Step 1 の ",
         math(String.raw`s \neq 0`),
-        " より ",
+        " より、",
         math(String.raw`s`),
         " は ",
         math(String.raw`\mathbb{R}`),
@@ -3986,14 +4100,27 @@ e(0)
         math(String.raw`s^{-1}`),
         " を持つ（",
         ref("set_and_algebra_notation"),
-        "）ので、両辺に右から ",
-        math(String.raw`s^{-1}`),
-        " を掛けて、乗法の結合律と ",
-        math(String.raw`s\,s^{-1} = 1`),
-        " より ",
-        math(String.raw`q = 2\hat{h}\hat\varkappa^{\circ}`),
-        " を得る。",
+        "）。",
       ]),
+      displayMath(
+        String.raw`\begin{aligned}
+q
+&= q\cdot 1
+&&\bigl(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
+&= q\left(s\,s^{-1}\right)
+&&\bigl(\because\ s\ \text{の乗法の逆元}\ s\,s^{-1} = 1\ \text{を右辺から左辺へ}\bigr)\\
+&= (q\,s)\,s^{-1}
+&&\bigl(\because\ \mathbb{R}\ \text{の乗法の結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= \bigl((2\hat{h}\hat\varkappa^{\circ})s\bigr)s^{-1}
+&&\bigl(\because\ \text{直前の}\ q\,s = (2\hat{h}\hat\varkappa^{\circ})s\bigr)\\
+&= (2\hat{h}\hat\varkappa^{\circ})\left(s\,s^{-1}\right)
+&&\bigl(\because\ \mathbb{R}\ \text{の乗法の結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&= (2\hat{h}\hat\varkappa^{\circ})\cdot 1
+&&\bigl(\because\ s\ \text{の乗法の逆元}\ s\,s^{-1} = 1\bigr)\\
+&= 2\hat{h}\hat\varkappa^{\circ}
+&&\bigl(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元（}\blkref{set_and_algebra_notation}\text{）}\bigr)
+\end{aligned}`,
+      ),
       paragraph([
         "Step 4（(1)）。",
         math(String.raw`\hat{h} = -1`),
@@ -4004,12 +4131,22 @@ e(0)
 q
 &= 2\hat{h}\hat\varkappa^{\circ}
 &&\bigl(\because\ \text{Step 3}\bigr)\\
+&= 2(-1)\hat\varkappa^{\circ}
+&&\bigl(\because\ \text{仮定}\ \hat{h} = -1\bigr)\\
 &= (-1)\bigl(2\hat\varkappa^{\circ}\bigr)
-&&\bigl(\because\ \text{仮定}\ \hat{h} = -1\ \text{と}\ \mathbb{R}\ \text{の乗法の交換律・結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律・結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
 &= -\bigl(2\hat\varkappa^{\circ}\bigr)
 &&\bigl(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to 2\hat\varkappa^{\circ})\bigr)\\
 &< 0
-&&\bigl(\because\ \blkref{real_negation_of_positive_is_negative}\ (a \to 2\hat\varkappa^{\circ})\ \text{に、}0 < 2\ \text{（}\blkref{real_zero_less_than_two}\text{）と}\ \hat\varkappa^{\circ} > 0\ \text{の積が正であることを当てる}\bigr)
+&&\bigl(\because\ \blkref{real_negation_of_positive_is_negative}\ (a \to 2\hat\varkappa^{\circ})\ \text{に、下の}\ 2\hat\varkappa^{\circ} > 0\ \text{を当てる}\bigr)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+&0 < 2
+&&\bigl(\because\ \blkref{real_zero_less_than_two}\bigr)\\
+&2\hat\varkappa^{\circ} > 0
+&&\bigl(\because\ 0 < 2\ \text{と}\ \hat\varkappa^{\circ} > 0\ \text{に、順序体}\ \mathbb{R}\ \text{で正の数どうしの積は正であること（}\blkref{set_and_algebra_notation}\text{）を当てる}\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -4115,23 +4252,24 @@ q
           math(String.raw`\mathcal{F}^{(-)}`),
           "）。",
         ],
-      ]),
-      paragraph([
-        "したがって、どの ",
-        math(String.raw`\epsilon' \in \{0,1\}^{\hat{\mathcal{M}}}`),
-        " についても、",
-        math(String.raw`\epsilon'`),
-        " と第 ",
-        math(String.raw`M_{\mathrm{col}}`),
-        " 成分だけが違うか ",
-        math(String.raw`\epsilon'`),
-        " 自身である ",
-        math(String.raw`\epsilon''`),
-        " で、",
-        math(String.raw`\hat\Lambda_{\epsilon''} = \hat\Lambda_{\epsilon'}`),
-        " かつ ",
-        math(String.raw`\mathrm{im}\,\hat{Q}_{\epsilon''} \subseteq \mathcal{F}^{(-)}`),
-        " を満たすものがある。",
+        [
+          math(String.raw`\text{(4)}`),
+          " どの ",
+          math(String.raw`\epsilon' \in \{0,1\}^{\hat{\mathcal{M}}}`),
+          " についても、",
+          math(String.raw`\epsilon'`),
+          " と第 ",
+          math(String.raw`M_{\mathrm{col}}`),
+          " 成分だけが違うか ",
+          math(String.raw`\epsilon'`),
+          " 自身である ",
+          math(String.raw`\epsilon''`),
+          " で、",
+          math(String.raw`\hat\Lambda_{\epsilon''} = \hat\Lambda_{\epsilon'}`),
+          " かつ ",
+          math(String.raw`\mathrm{im}\,\hat{Q}_{\epsilon''} \subseteq \mathcal{F}^{(-)}`),
+          " を満たすものがある。",
+        ],
       ]),
     ],
     proof: [
@@ -4150,9 +4288,13 @@ q
         math(String.raw`\hat\Lambda_\delta = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp(g(\delta))`),
         " である。",
         ref("def_hat_epsilon"),
-        " と仮定より ",
-        math(String.raw`\hat\varepsilon_{M_{\mathrm{col}}} = e(0) = 0`),
-        "、",
+        " より ",
+        math(String.raw`\hat\varepsilon_{M_{\mathrm{col}}} = e(0)`),
+        "、仮定より ",
+        math(String.raw`e(0) = 0`),
+        " なので ",
+        math(String.raw`\hat\varepsilon_{M_{\mathrm{col}}} = 0`),
+        " である。",
         math(String.raw`\epsilon^\sharp`),
         " の置き方より ",
         math(String.raw`\mu \in \{1,\dots,M_{\mathrm{col}}-1\}`),
@@ -4171,23 +4313,39 @@ q
 g(\epsilon^\sharp)
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\hat\varepsilon_\mu\left(\epsilon^\sharp_\mu - \tfrac{1}{2}\right) + \hat\varepsilon_{M_{\mathrm{col}}}\left(\epsilon^\sharp_{M_{\mathrm{col}}} - \tfrac{1}{2}\right)
 &&\bigl(\because\ \blkref{def_finite_sum_of_real_numbers}\ \text{の帰納の段}\ (m \to M_{\mathrm{col}}-1)\bigr)\\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac{1}{2}\right) + \hat\varepsilon_{M_{\mathrm{col}}}\left(\epsilon^\sharp_{M_{\mathrm{col}}} - \tfrac{1}{2}\right)
+&&\bigl(\because\ \mu < M_{\mathrm{col}}\ \text{で}\ \epsilon^\sharp_\mu = \epsilon_\mu\ \text{を各項へ同時に}\bigr)\\
+&= R + \hat\varepsilon_{M_{\mathrm{col}}}\left(\epsilon^\sharp_{M_{\mathrm{col}}} - \tfrac{1}{2}\right)
+&&\bigl(\because\ R\ \text{の置き方}\bigr)\\
+&= R + \hat\varepsilon_{M_{\mathrm{col}}}\left(1 - \tfrac{1}{2}\right)
+&&\bigl(\because\ \epsilon^\sharp_{M_{\mathrm{col}}} = 1\bigr)\\
 &= R + 0\cdot\left(1 - \tfrac{1}{2}\right)
-&&\bigl(\because\ \mu < M_{\mathrm{col}}\ \text{で}\ \epsilon^\sharp_\mu = \epsilon_\mu,\ \epsilon^\sharp_{M_{\mathrm{col}}} = 1,\ \hat\varepsilon_{M_{\mathrm{col}}} = 0\ \text{と}\ R\ \text{の置き方}\bigr)\\
+&&\bigl(\because\ \hat\varepsilon_{M_{\mathrm{col}}} = 0\bigr)\\
 &= R + 0
 &&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 1 - \tfrac{1}{2})\bigr)\\
 &= R + 0\cdot\left(0 - \tfrac{1}{2}\right)
 &&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0 - \tfrac{1}{2})\ \text{を右辺から左辺へ}\bigr)\\
+&= R + \hat\varepsilon_{M_{\mathrm{col}}}\left(0 - \tfrac{1}{2}\right)
+&&\bigl(\because\ \hat\varepsilon_{M_{\mathrm{col}}} = 0\ \text{を右辺から左辺へ}\bigr)\\
+&= R + \hat\varepsilon_{M_{\mathrm{col}}}\left(\epsilon_{M_{\mathrm{col}}} - \tfrac{1}{2}\right)
+&&\bigl(\because\ \text{仮定}\ \epsilon_{M_{\mathrm{col}}} = 0\ \text{を右辺から左辺へ}\bigr)\\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac{1}{2}\right) + \hat\varepsilon_{M_{\mathrm{col}}}\left(\epsilon_{M_{\mathrm{col}}} - \tfrac{1}{2}\right)
-&&\bigl(\because\ R\ \text{の置き方と}\ \epsilon_{M_{\mathrm{col}}} = 0,\ \hat\varepsilon_{M_{\mathrm{col}}} = 0\bigr)\\
+&&\bigl(\because\ R\ \text{の置き方}\bigr)\\
 &= g(\epsilon)
 &&\bigl(\because\ \blkref{def_finite_sum_of_real_numbers}\ \text{の帰納の段}\ (m \to M_{\mathrm{col}}-1)\bigr)
 \end{aligned}`,
       ),
-      paragraph([
-        "なので ",
-        math(String.raw`\hat\Lambda_{\epsilon^\sharp} = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp(g(\epsilon^\sharp)) = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp(g(\epsilon)) = \hat\Lambda_\epsilon`),
-        " である。",
-      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat\Lambda_{\epsilon^\sharp}
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp(g(\epsilon^\sharp))
+&&\bigl(\because\ \blkref{eigenvalues_of_V_minus}\ \text{の}\ \hat\Lambda_\delta\ \text{と}\ g\ \text{の置き方}\ (\delta \to \epsilon^\sharp)\bigr)\\
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp(g(\epsilon))
+&&\bigl(\because\ \text{直前の鎖}\bigr)\\
+&= \hat\Lambda_\epsilon
+&&\bigl(\because\ \blkref{eigenvalues_of_V_minus}\ \text{の}\ \hat\Lambda_\delta\ \text{と}\ g\ \text{の置き方}\ (\delta \to \epsilon)\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`,
+      ),
       paragraph([
         "(2)。",
         ref("epsilon_eigenvalue_on_hat_Q"),
@@ -4206,13 +4364,24 @@ g(\epsilon^\sharp)
         ref("hat_Q_image_sector_by_eta"),
         " (1) より ",
         math(String.raw`\mathrm{im}\,\hat{Q}_\epsilon \subseteq \mathcal{F}^{(-)}`),
-        " である。(2) より ",
-        math(String.raw`\hat\eta_{\epsilon^\sharp} = -(-1_{\mathbb{C}}) = 1_{\mathbb{C}}`),
-        "（",
-        ref("double_negation_in_cc"),
-        "）は ",
-        math(String.raw`-1_{\mathbb{C}}`),
-        " と異なるので、",
+        " である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat\eta_{\epsilon^\sharp}
+&= -\hat\eta_\epsilon
+&&\bigl(\because\ \text{(2)}\bigr)\\
+&= -\left(-1_{\mathbb{C}}\right)
+&&\bigl(\because\ \hat\eta_\epsilon = -1_{\mathbb{C}}\bigr)\\
+&= 1_{\mathbb{C}}
+&&\bigl(\because\ \blkref{double_negation_in_cc}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`1_{\mathbb{C}} \neq -1_{\mathbb{C}}`),
+        "（実部の ",
+        math(String.raw`1 \neq -1`),
+        " による）なので、",
         ref("hat_Q_image_sector_by_eta"),
         " (1) より ",
         math(String.raw`\mathrm{im}\,\hat{Q}_{\epsilon^\sharp} \subseteq \mathcal{F}^{(-)}`),
@@ -4224,20 +4393,26 @@ g(\epsilon^\sharp)
         ref("hat_Q_image_sector_by_eta"),
         " (1) より ",
         math(String.raw`\mathrm{im}\,\hat{Q}_\epsilon \subseteq \mathcal{F}^{(-)}`),
-        " は成り立たず、(2) より ",
-        math(String.raw`\hat\eta_{\epsilon^\sharp} = -1_{\mathbb{C}}`),
-        " なので ",
+        " は成り立たない。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat\eta_{\epsilon^\sharp}
+&= -\hat\eta_\epsilon
+&&\bigl(\because\ \text{(2)}\bigr)\\
+&= -1_{\mathbb{C}}
+&&\bigl(\because\ \hat\eta_\epsilon = 1_{\mathbb{C}}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "なので ",
         ref("hat_Q_image_sector_by_eta"),
         " (1) より ",
         math(String.raw`\mathrm{im}\,\hat{Q}_{\epsilon^\sharp} \subseteq \mathcal{F}^{(-)}`),
-        " である。（",
-        math(String.raw`1_{\mathbb{C}} \neq -1_{\mathbb{C}}`),
-        " は、実部の ",
-        math(String.raw`1 \neq -1`),
-        " による。）",
+        " である。",
       ]),
       paragraph([
-        "最後の主張。",
+        "(4)。",
         math(String.raw`\epsilon'_{M_{\mathrm{col}}} = 0`),
         " なら ",
         math(String.raw`\epsilon \to \epsilon'`),
@@ -4782,12 +4957,6 @@ V^{(-)}q
         " は ",
         ref("def_matrix_scalar_multiple"),
         " のスカラー倍）。",
-        ref("def_eigenvalue"),
-        " より、",
-        math(String.raw`\mathcal{E}^{(-)}`),
-        " の元はどれも ",
-        math(String.raw`V^{(-)}`),
-        " の固有値である。",
       ]),
     ],
     proof: [],
@@ -4894,16 +5063,20 @@ V^{(-)}q
       displayMath(
         String.raw`\begin{aligned}
 a
+&= a\,1_{\mathbb{C}}
+   &&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}\ \text{を右辺から左辺へ}) \\
 &= a\left(y_iy_i^{-1}\right)
-   &&(\because\ y_iy_i^{-1} = 1_{\mathbb{C}}\ \text{と}\ 1_{\mathbb{C}}\ \text{が乗法の単位元。}\blkref{complex_numbers_form_a_field}) \\
+   &&(\because\ y_i\ \text{の乗法の逆元}\ y_iy_i^{-1} = 1_{\mathbb{C}}\ \text{を右辺から左辺へ}) \\
 &= \left(ay_i\right)y_i^{-1}
    &&(\because\ \mathbb{C}\ \text{の乗法の結合律。}\blkref{complex_numbers_form_a_field}) \\
 &= \left(by_i\right)y_i^{-1}
    &&(\because\ ay_i = by_i) \\
 &= b\left(y_iy_i^{-1}\right)
    &&(\because\ \mathbb{C}\ \text{の乗法の結合律。}\blkref{complex_numbers_form_a_field}) \\
+&= b\,1_{\mathbb{C}}
+   &&(\because\ y_i\ \text{の乗法の逆元}\ y_iy_i^{-1} = 1_{\mathbb{C}}) \\
 &= b
-   &&(\because\ y_iy_i^{-1} = 1_{\mathbb{C}}\ \text{と}\ 1_{\mathbb{C}}\ \text{が乗法の単位元。}\blkref{complex_numbers_form_a_field})
+   &&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field})
 \end{aligned}`,
       ),
       paragraph([
@@ -5116,7 +5289,7 @@ x &= Ix
         math(String.raw`e(0) = 0`),
         " なので、",
         ref("selection_rule_of_V_minus_at_critical_point"),
-        " の最後の主張より、",
+        " (4) より、",
         math(String.raw`\hat\Lambda_{\epsilon''} = \hat\Lambda_{\epsilon'}`),
         " かつ ",
         math(String.raw`\mathrm{im}\,\hat{Q}_{\epsilon''} \subseteq \mathcal{F}^{(-)}`),
@@ -5199,7 +5372,7 @@ x &= Ix
     proof: [
       paragraph([
         "準備。",
-        math(String.raw`a := (2\sinh 2K_2)^{M_{\mathrm{col}}/2}`),
+        math(String.raw`P := (2\sinh 2K_2)^{M_{\mathrm{col}}/2}`),
         " とおく。",
         ref("def_indexed_hyperbolic_abbreviations"),
         "（",
@@ -5209,7 +5382,7 @@ x &= Ix
         " と ",
         ref("def_second_transfer_matrix_prefactor"),
         " より ",
-        math(String.raw`a \in \mathbb{R}_{>0}`),
+        math(String.raw`P \in \mathbb{R}_{>0}`),
         " である。",
         ref("eigenvalues_of_hat_Vprime"),
         " の ",
@@ -5221,7 +5394,7 @@ x &= Ix
         " の定義より、全ての ",
         math(String.raw`\delta \in \{0,1\}^{\hat{\mathcal{M}}}`),
         " で ",
-        math(String.raw`\hat\Lambda_\delta = a\exp(\hat{g}(\delta))`),
+        math(String.raw`\hat\Lambda_\delta = P\exp(\hat{g}(\delta))`),
         " である。",
         math(String.raw`\epsilon^{\circ}`),
         " の成分のうち ",
@@ -5328,12 +5501,16 @@ x &= Ix
    &&(\because\ \mathbb{R}\ \text{で}\ (p - \tfrac12) - (r - \tfrac12) = p - r\ \text{を各項へ同時適用。}\blkref{set_and_algebra_notation}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\hat\varepsilon_\mu\left(\epsilon^{\circ}_\mu - \epsilon_\mu\right) + \hat\varepsilon_{M_{\mathrm{col}}}\left(\epsilon^{\circ}_{M_{\mathrm{col}}} - \epsilon_{M_{\mathrm{col}}}\right)
    &&\bigl(\because\ \blkref{def_finite_sum_of_real_numbers}\ \text{の帰納の段}\ (m \to M_{\mathrm{col}}-1)\bigr) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu)\left(\epsilon^{\circ}_\mu - \epsilon_\mu\right) + e(0)\left(\epsilon^{\circ}_{M_{\mathrm{col}}} - \epsilon_{M_{\mathrm{col}}}\right)
+   &&(\because\ \blkref{def_hat_epsilon}\ \text{を各項へ同時適用}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu)\left(1 - \epsilon_\mu\right) + e(0)\left(0 - \epsilon_{M_{\mathrm{col}}}\right)
-   &&(\because\ \blkref{def_hat_epsilon}\ \text{と}\ \epsilon^{\circ}\ \text{の定義を各項へ同時適用}) \\
+   &&(\because\ \epsilon^{\circ}\ \text{の定義を各項へ同時適用}) \\
 &= S^{\circ} + e(0)\left(0 - \epsilon_{M_{\mathrm{col}}}\right)
    &&(\because\ a_\mu,\ S^{\circ}\ \text{の置き方}) \\
+&= S^{\circ} + \left(-\left(e(0)\,\epsilon_{M_{\mathrm{col}}}\right)\right)
+   &&(\because\ \mathbb{R}\ \text{で}\ e(0)(0 - p) = -(e(0)p)\ (p \to \epsilon_{M_{\mathrm{col}}})\text{。}\blkref{set_and_algebra_notation}) \\
 &= S^{\circ} - e(0)\,\epsilon_{M_{\mathrm{col}}}
-   &&(\because\ \mathbb{R}\ \text{で}\ e(0)(0 - p) = -(e(0)p)\ \text{と}\ \blkref{def_real_difference}\ \text{を右辺から左辺へ。}\blkref{set_and_algebra_notation})
+   &&(\because\ \blkref{def_real_difference}\ (y \to S^{\circ},\ z \to e(0)\epsilon_{M_{\mathrm{col}}})\ \text{を右辺から左辺へ})
 \end{aligned}`,
       ),
       paragraph([
@@ -5350,8 +5527,10 @@ x &= Ix
       displayMath(
         String.raw`\begin{aligned}
 D
+&= S^{\circ} - e(0)\,\epsilon_{M_{\mathrm{col}}}
+   &&(\because\ \text{Step 1}) \\
 &= S^{\circ} - e(0)\cdot 0
-   &&(\because\ \text{Step 1 と}\ \epsilon_{M_{\mathrm{col}}} = 0) \\
+   &&(\because\ \epsilon_{M_{\mathrm{col}}} = 0) \\
 &= S^{\circ} - 0
    &&\bigl(\because\ \blkref{real_times_zero_is_zero}\ (x \to e(0))\bigr) \\
 &= S^{\circ}
@@ -5369,14 +5548,18 @@ D
       displayMath(
         String.raw`\begin{aligned}
 D
+&= S^{\circ} - e(0)\,\epsilon_{M_{\mathrm{col}}}
+   &&(\because\ \text{Step 1}) \\
 &= S^{\circ} - e(0)\cdot 1
-   &&(\because\ \text{Step 1 と}\ \epsilon_{M_{\mathrm{col}}} = 1) \\
+   &&(\because\ \epsilon_{M_{\mathrm{col}}} = 1) \\
 &= S^{\circ} - e(0)
    &&(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元。}\blkref{set_and_algebra_notation}) \\
 &\geq 0 - e(0)
    &&(\because\ \text{準備の}\ S^{\circ} \geq 0\ \text{の両辺から}\ e(0)\ \text{を引く}) \\
+&= 0 + (-e(0))
+   &&(\because\ \blkref{def_real_difference}\ (y \to 0,\ z \to e(0))) \\
 &= -e(0)
-   &&(\because\ \blkref{def_real_difference}\ \text{と}\ 0\ \text{が加法の単位元。}\blkref{set_and_algebra_notation}) \\
+   &&(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元。}\blkref{set_and_algebra_notation}) \\
 &\geq 0
    &&(\because\ e(0) \leq 0\ \text{の両辺に}\ -1 < 0\ \text{を掛ける。向きが変わる})
 \end{aligned}`,
@@ -5414,22 +5597,30 @@ D
       displayMath(
         String.raw`\begin{aligned}
 D
+&= S^{\circ} - e(0)\,\epsilon_{M_{\mathrm{col}}}
+   &&(\because\ \text{Step 1}) \\
 &= S^{\circ} - e(0)\cdot 1
-   &&(\because\ \text{Step 1 と}\ \epsilon_{M_{\mathrm{col}}} = 1) \\
+   &&(\because\ \epsilon_{M_{\mathrm{col}}} = 1) \\
 &= S^{\circ} - e(0)
    &&(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元。}\blkref{set_and_algebra_notation}) \\
 &\geq a_{\mu_0} - e(0)
    &&(\because\ \text{準備の}\ S^{\circ} \geq a_{\mu_0}\ \text{の両辺から}\ e(0)\ \text{を引く}) \\
+&= \gamma(\theta_{\mu_0})\left(1 - \epsilon_{\mu_0}\right) - e(0)
+   &&(\because\ a_{\mu_0}\ \text{の置き方}) \\
 &= \gamma(\theta_{\mu_0})\left(1 - 0\right) - e(0)
-   &&(\because\ a_{\mu_0}\ \text{の置き方と}\ \epsilon_{\mu_0} = 0) \\
+   &&(\because\ \epsilon_{\mu_0} = 0) \\
+&= \gamma(\theta_{\mu_0})\cdot 1 - e(0)
+   &&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to 1)\bigr) \\
 &= \gamma(\theta_{\mu_0}) - e(0)
-   &&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to 1)\ \text{と}\ 1\ \text{が乗法の単位元}\bigr) \\
+   &&(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元。}\blkref{set_and_algebra_notation}) \\
 &> |e(0)| - e(0)
    &&\bigl(\because\ \blkref{gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy}\ (\mu \to \mu_0)\ \text{の両辺から}\ e(0)\ \text{を引く}\bigr) \\
 &= e(0) - e(0)
    &&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{の}\ q \geq 0\ \text{の場合}\ (q \to e(0))\bigr) \\
+&= e(0) + (-e(0))
+   &&(\because\ \blkref{def_real_difference}\ (y \to e(0),\ z \to e(0))) \\
 &= 0
-   &&(\because\ \blkref{def_real_difference}\ \text{と加法の逆元。}\blkref{set_and_algebra_notation})
+   &&(\because\ \mathbb{R}\ \text{の加法の逆元。}\blkref{set_and_algebra_notation})
 \end{aligned}`,
       ),
       paragraph([
@@ -5463,12 +5654,12 @@ D
       displayMath(
         String.raw`\begin{aligned}
 \hat\Lambda_\epsilon
-&= a\exp(\hat{g}(\epsilon))
-   &&(\because\ \text{準備の}\ \hat\Lambda_\delta = a\exp(\hat{g}(\delta))\ (\delta \to \epsilon)) \\
-&\leq a\exp(\hat{g}(\epsilon^{\circ}))
-   &&(\because\ \exp(\hat{g}(\epsilon)) \leq \exp(\hat{g}(\epsilon^{\circ}))\ \text{の両辺に}\ a > 0\ \text{を掛ける}) \\
+&= P\exp(\hat{g}(\epsilon))
+   &&(\because\ \text{準備の}\ \hat\Lambda_\delta = P\exp(\hat{g}(\delta))\ (\delta \to \epsilon)) \\
+&\leq P\exp(\hat{g}(\epsilon^{\circ}))
+   &&(\because\ \exp(\hat{g}(\epsilon)) \leq \exp(\hat{g}(\epsilon^{\circ}))\ \text{の両辺に}\ P > 0\ \text{を掛ける}) \\
 &= \hat\Lambda_{\epsilon^{\circ}}
-   &&(\because\ \text{準備の}\ \hat\Lambda_\delta = a\exp(\hat{g}(\delta))\ (\delta \to \epsilon^{\circ})\ \text{を右辺から左辺へ})
+   &&(\because\ \text{準備の}\ \hat\Lambda_\delta = P\exp(\hat{g}(\delta))\ (\delta \to \epsilon^{\circ})\ \text{を右辺から左辺へ})
 \end{aligned}`,
       ),
     ],
@@ -5476,6 +5667,115 @@ D
       status: "added",
       notes: [
         "2026-12-10: (+) の側の max_eigenvalue_of_V_plus_simple (1)(2) に当たる主張を、(−) の側で F^{(−)} に固有ベクトルを持つ固有値に限って置いた。比べる ϵ は odd_sector_eigenvalues_of_V_minus の η̂_ϵ = −1 のものだけで、ĝ(ϵ°) − ĝ(ϵ) = S° − e(0)ϵ_M を ϵ_M と e(0) の符号で三つに分けた。ϵ_M = 0 なら零モードの項が消え、ϵ_M = 1 かつ e(0) ≤ 0（臨界点を含む）なら −e(0) ≥ 0 で足り、ϵ_M = 1 かつ e(0) > 0 では選択則で ϵ ≠ (1,…,1) なので零モード以外のどこかが 0 で、そこで γ(θ_{μ_0}) > |e(0)| = e(0) を使う。最大元が単純かどうかはここでは述べていない。数値検証: sagemath/check/max_odd_sector_eigenvalue_of_V_minus/。",
+      ],
+    },
+  },
+  {
+    id: "minus_sector_selection_rule_claim_Lambda_zero_via_integer_momentum_energies",
+    kind: "claim",
+    title: { tex: String.raw`\Lambda^{(0)}_{M_{\mathrm{col}}} \text{ を整数運動量の } \gamma(\theta_\mu) \text{ と } |e(0)| \text{ で書く}` },
+    labels: ["Lambda_zero_via_integer_momentum_energies"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とする。",
+        ref("def_Lambda_delta_M"),
+        " の ",
+        math(String.raw`\Lambda^{(\delta)}_{M_{\mathrm{col}}}`),
+        " の ",
+        math(String.raw`\delta = 0`),
+        " の値 ",
+        math(String.raw`\Lambda^{(0)}_{M_{\mathrm{col}}} \in \mathbb{R}`),
+        "、",
+        ref("def_zero_mode_energy"),
+        " の ",
+        math(String.raw`e(0)`),
+        " と ",
+        ref("def_real_absolute_value"),
+        " の ",
+        math(String.raw`|e(0)|`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`\Lambda^{(0)}_{M_{\mathrm{col}}} = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) + |e(0)|\Bigr)\right)`,
+      ),
+      paragraph([
+        "が成り立つ。",
+        math(String.raw`\theta_\mu`),
+        " は ",
+        ref("def_theta_integer_momentum"),
+        " の整数運動量、",
+        math(String.raw`\gamma`),
+        " は ",
+        ref("def_gamma_theta"),
+        " で、零モード ",
+        math(String.raw`\mu = M_{\mathrm{col}}`),
+        " の項は ",
+        math(String.raw`\gamma(\theta_{M_{\mathrm{col}}}) = |e(0)|`),
+        "（",
+        ref("gamma_at_zero_mode"),
+        "）として入っている。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "準備。",
+        math(String.raw`0 \in [0,1)`),
+        " なので ",
+        ref("def_Theta_delta_M"),
+        "・",
+        ref("def_Lambda_delta_M"),
+        " を ",
+        math(String.raw`\delta \to 0`),
+        " で使える。",
+        math(String.raw`P := (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`S^{\circ} := \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) \in \mathbb{R}`),
+        "（",
+        ref("def_finite_sum_of_real_numbers"),
+        "、",
+        math(String.raw`m \to M_{\mathrm{col}}-1 \geq 1`),
+        "）とおく。",
+      ]),
+      paragraph([
+        "Step 1（",
+        math(String.raw`\theta^{(0)}_{M_{\mathrm{col}},\mu} = \theta_\mu`),
+        "、",
+        math(String.raw`\mu \in \{1,\dots,M_{\mathrm{col}}\}`),
+        "）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\theta^{(0)}_{M_{\mathrm{col}},\mu}
+&= \frac{2\pi\left(\mu_{\mathbb R} - 0\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+   &&\bigl(\because\ \blkref{def_Theta_delta_M}\ (\delta \to 0)\bigr) \\
+&= \frac{2\pi\,\mu_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
+   &&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to \mu_{\mathbb R})\bigr) \\
+&= \theta_\mu
+   &&\bigl(\because\ \blkref{def_theta_integer_momentum}\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`,
+      ),
+      paragraph(["Step 2（主張の等式）。"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\Lambda^{(0)}_{M_{\mathrm{col}}}
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(0)}_{M_{\mathrm{col}},\mu}\bigr)\right)
+   &&\bigl(\because\ \blkref{def_Lambda_delta_M}\ (\delta \to 0)\bigr) \\
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\theta_\mu)\right)
+   &&(\because\ \text{Step 1 を各項へ同時に}) \\
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) + \gamma(\theta_{M_{\mathrm{col}}})\Bigr)\right)
+   &&\bigl(\because\ \blkref{def_finite_sum_of_real_numbers}\ \text{の帰納の段}\ (m \to M_{\mathrm{col}}-1)\bigr) \\
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) + |e(0)|\Bigr)\right)
+   &&(\because\ \blkref{gamma_at_zero_mode})
+\end{aligned}`,
+      ),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10: value_of_max_odd_sector_eigenvalue_of_V_minus の (1) を独立のブロックに切り出した（主張と証明の数学は変えていない）。def_Lambda_delta_M の δ = 0 の和を、零モードを除く整数運動量の γ(θ_μ) と、零モードの γ(θ_{M_col}) = |e(0)|（gamma_at_zero_mode）に分けた。数値検証: sagemath/check/Lambda_zero_via_integer_momentum_energies/。",
       ],
     },
   },
@@ -5502,7 +5802,13 @@ D
         math(String.raw`\delta = 0`),
         " の値 ",
         math(String.raw`\Lambda^{(0)}_{M_{\mathrm{col}}} \in \mathbb{R}`),
-        "、",
+        "（",
+        ref("Lambda_zero_via_integer_momentum_energies"),
+        " で整数運動量の ",
+        math(String.raw`\gamma(\theta_\mu)`),
+        " と ",
+        math(String.raw`|e(0)|`),
+        " で書いたもの）、",
         ref("eigenvalues_of_V_minus"),
         " の ",
         math(String.raw`\hat\Lambda_{\epsilon^{\circ}}`),
@@ -5518,34 +5824,16 @@ D
       ]),
       list([
         [
-          math(String.raw`\text{(1)}\quad \Lambda^{(0)}_{M_{\mathrm{col}}} = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) + |e(0)|\Bigr)\right)`),
+          math(String.raw`\text{(1)}\quad \hat\Lambda_{\epsilon^{\circ}} = \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)`),
         ],
         [
-          math(String.raw`\text{(2)}\quad \hat\Lambda_{\epsilon^{\circ}} = \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)`),
-        ],
-        [
-          math(String.raw`\text{(3)}\quad e(0) \leq 0 \ \Longrightarrow\ \hat\Lambda_{\epsilon^{\circ}} = \Lambda^{(0)}_{M_{\mathrm{col}}},
+          math(String.raw`\text{(2)}\quad e(0) \leq 0 \ \Longrightarrow\ \hat\Lambda_{\epsilon^{\circ}} = \Lambda^{(0)}_{M_{\mathrm{col}}},
 \qquad e(0) \geq 0 \ \Longrightarrow\ \hat\Lambda_{\epsilon^{\circ}} = \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\bigl(-e(0)\bigr)`),
         ],
       ]),
       paragraph([
-        "(1) の ",
-        math(String.raw`\theta_\mu`),
-        " は ",
-        ref("def_theta_integer_momentum"),
-        " の整数運動量、",
-        math(String.raw`\gamma`),
-        " は ",
-        ref("def_gamma_theta"),
-        " で、零モード ",
-        math(String.raw`\mu = M_{\mathrm{col}}`),
-        " の項は ",
-        math(String.raw`\gamma(\theta_{M_{\mathrm{col}}}) = |e(0)|`),
-        "（",
-        ref("gamma_at_zero_mode"),
-        "）として入っている。",
         ref("max_odd_sector_eigenvalue_of_V_minus"),
-        " より、(2) の値が ",
+        " より、(1) の値が ",
         math(String.raw`\mathcal{F}^{(-)}`),
         " に固有ベクトルを持つ ",
         math(String.raw`V^{(-)}`),
@@ -5555,15 +5843,7 @@ D
     proof: [
       paragraph([
         "準備。",
-        math(String.raw`0 \in [0,1)`),
-        " なので ",
-        ref("def_Theta_delta_M"),
-        "・",
-        ref("def_Lambda_delta_M"),
-        " を ",
-        math(String.raw`\delta \to 0`),
-        " で使える。",
-        math(String.raw`a := (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}`),
+        math(String.raw`P := (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}`),
         "、",
         math(String.raw`S^{\circ} := \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) \in \mathbb{R}`),
         "（",
@@ -5579,59 +5859,11 @@ D
         " と ",
         ref("eigenvalues_of_V_minus"),
         " の定義より ",
-        math(String.raw`\hat\Lambda_{\epsilon^{\circ}} = a\exp(\hat{g}(\epsilon^{\circ}))`),
+        math(String.raw`\hat\Lambda_{\epsilon^{\circ}} = P\exp(\hat{g}(\epsilon^{\circ}))`),
         " である。",
       ]),
       paragraph([
         "Step 1（",
-        math(String.raw`\theta^{(0)}_{M_{\mathrm{col}},\mu} = \theta_\mu`),
-        "、",
-        math(String.raw`\mu \in \{1,\dots,M_{\mathrm{col}}\}`),
-        "）。",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\theta^{(0)}_{M_{\mathrm{col}},\mu}
-&= \frac{2\pi\left(\mu_{\mathbb R} - 0\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-   &&\bigl(\because\ \blkref{def_Theta_delta_M}\ (\delta \to 0)\bigr) \\
-&= \frac{2\pi\,\mu_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
-   &&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to \mu_{\mathbb R})\bigr) \\
-&= \theta_\mu
-   &&\bigl(\because\ \blkref{def_theta_integer_momentum}\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "Step 2（",
-        math(String.raw`\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(0)}_{M_{\mathrm{col}},\mu}\bigr) = S^{\circ} + |e(0)|`),
-        "）。",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(0)}_{M_{\mathrm{col}},\mu}\bigr)
-&= \sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\theta_\mu)
-   &&(\because\ \text{Step 1 を各項へ同時適用}) \\
-&= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) + \gamma(\theta_{M_{\mathrm{col}}})
-   &&\bigl(\because\ \blkref{def_finite_sum_of_real_numbers}\ \text{の帰納の段}\ (m \to M_{\mathrm{col}}-1)\bigr) \\
-&= S^{\circ} + \gamma(\theta_{M_{\mathrm{col}}})
-   &&(\because\ S^{\circ}\ \text{の置き方}) \\
-&= S^{\circ} + |e(0)|
-   &&(\because\ \blkref{gamma_at_zero_mode})
-\end{aligned}`,
-      ),
-      paragraph(["(1)。"]),
-      displayMath(
-        String.raw`\begin{aligned}
-\Lambda^{(0)}_{M_{\mathrm{col}}}
-&= a\exp\!\left(\frac12\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(0)}_{M_{\mathrm{col}},\mu}\bigr)\right)
-   &&\bigl(\because\ \blkref{def_Lambda_delta_M}\ (\delta \to 0)\ \text{と}\ a\ \text{の置き方}\bigr) \\
-&= a\exp\!\left(\frac12\left(S^{\circ} + |e(0)|\right)\right)
-   &&(\because\ \text{Step 2}) \\
-&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) + |e(0)|\Bigr)\right)
-   &&(\because\ a,\ S^{\circ}\ \text{の置き方})
-\end{aligned}`,
-      ),
-      paragraph([
-        "Step 3（",
         math(String.raw`\hat{g}(\epsilon^{\circ}) = \tfrac12S^{\circ} - \tfrac12e(0)`),
         "）。",
       ]),
@@ -5642,72 +5874,92 @@ D
    &&(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{の}\ \hat{g}\ \text{の定義}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\hat\varepsilon_\mu\left(\epsilon^{\circ}_\mu - \tfrac12\right) + \hat\varepsilon_{M_{\mathrm{col}}}\left(\epsilon^{\circ}_{M_{\mathrm{col}}} - \tfrac12\right)
    &&\bigl(\because\ \blkref{def_finite_sum_of_real_numbers}\ \text{の帰納の段}\ (m \to M_{\mathrm{col}}-1)\bigr) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu)\left(\epsilon^{\circ}_\mu - \tfrac12\right) + e(0)\left(\epsilon^{\circ}_{M_{\mathrm{col}}} - \tfrac12\right)
+   &&(\because\ \blkref{def_hat_epsilon}\ \text{を各項へ同時に}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu)\left(1 - \tfrac12\right) + e(0)\left(0 - \tfrac12\right)
-   &&(\because\ \blkref{def_hat_epsilon}\ \text{と}\ \epsilon^{\circ}\ \text{の定義を各項へ同時適用}) \\
+   &&(\because\ \epsilon^{\circ}\ \text{の定義を各項へ同時に}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu)\cdot\tfrac12 + e(0)\left(0 - \tfrac12\right)
-   &&(\because\ \blkref{real_one_minus_half_is_half}\ \text{を各項へ同時適用}) \\
+   &&(\because\ \blkref{real_one_minus_half_is_half}\ \text{を各項へ同時に}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\tfrac12\,\gamma(\theta_\mu) + e(0)\left(0 - \tfrac12\right)
-   &&(\because\ \mathbb{R}\ \text{の乗法の交換律を各項へ同時適用。}\blkref{set_and_algebra_notation}) \\
+   &&(\because\ \mathbb{R}\ \text{の乗法の交換律を各項へ同時に。}\blkref{set_and_algebra_notation}) \\
 &= \tfrac12\sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) + e(0)\left(0 - \tfrac12\right)
    &&\bigl(\because\ \blkref{finite_sum_of_real_scalar_multiples}\ (m \to M_{\mathrm{col}}-1,\ c \to \tfrac12)\bigr) \\
 &= \tfrac12S^{\circ} + e(0)\left(0 - \tfrac12\right)
    &&(\because\ S^{\circ}\ \text{の置き方}) \\
+&= \tfrac12S^{\circ} + e(0)\left(0 + \left(-\tfrac12\right)\right)
+   &&(\because\ \blkref{def_real_difference}\ (y \to 0,\ z \to \tfrac12)) \\
 &= \tfrac12S^{\circ} + e(0)\left(-\tfrac12\right)
-   &&(\because\ \blkref{def_real_difference}\ \text{と}\ 0\ \text{が加法の単位元。}\blkref{set_and_algebra_notation}) \\
+   &&(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元。}\blkref{set_and_algebra_notation}) \\
 &= \tfrac12S^{\circ} + \left(-\left(e(0)\cdot\tfrac12\right)\right)
    &&\bigl(\because\ \blkref{real_times_negation_is_negation_of_product}\ (x \to e(0),\ t \to \tfrac12)\bigr) \\
+&= \tfrac12S^{\circ} + \left(-\left(\tfrac12e(0)\right)\right)
+   &&(\because\ \mathbb{R}\ \text{の乗法の交換律。}\blkref{set_and_algebra_notation}) \\
 &= \tfrac12S^{\circ} - \tfrac12e(0)
-   &&(\because\ \mathbb{R}\ \text{の乗法の交換律と}\ \blkref{def_real_difference}\ \text{を右辺から左辺へ})
+   &&(\because\ \blkref{def_real_difference}\ (y \to \tfrac12S^{\circ},\ z \to \tfrac12e(0))\ \text{を右辺から左辺へ})
 \end{aligned}`,
       ),
-      paragraph(["(2)。"]),
+      paragraph(["(1)。"]),
       displayMath(
         String.raw`\begin{aligned}
 \hat\Lambda_{\epsilon^{\circ}}
-&= a\exp(\hat{g}(\epsilon^{\circ}))
+&= P\exp(\hat{g}(\epsilon^{\circ}))
    &&(\because\ \text{準備}) \\
-&= a\exp\!\left(\tfrac12S^{\circ} - \tfrac12e(0)\right)
-   &&(\because\ \text{Step 3}) \\
-&= a\exp\!\left(\tfrac12\left(S^{\circ} + |e(0)|\right) + \left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)\right)
+&= P\exp\!\left(\tfrac12S^{\circ} - \tfrac12e(0)\right)
+   &&(\because\ \text{Step 1}) \\
+&= P\exp\!\left(\tfrac12\left(S^{\circ} + |e(0)|\right) + \left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)\right)
    &&(\because\ \mathbb{R}\ \text{の分配律・加法の結合律・交換律と}\ \tfrac12|e(0)| + \bigl(-\tfrac12|e(0)|\bigr) = 0\text{。}\blkref{set_and_algebra_notation}) \\
-&= a\left(\exp\!\left(\tfrac12\left(S^{\circ} + |e(0)|\right)\right)\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)\right)
+&= P\left(\exp\!\left(\tfrac12\left(S^{\circ} + |e(0)|\right)\right)\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)\right)
    &&\bigl(\because\ \blkref{scalar_exp_product}\ (K \to \mathbb{R})\ \text{を右辺から左辺へ}\bigr) \\
-&= \left(a\exp\!\left(\tfrac12\left(S^{\circ} + |e(0)|\right)\right)\right)\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)
+&= \left(P\exp\!\left(\tfrac12\left(S^{\circ} + |e(0)|\right)\right)\right)\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)
    &&(\because\ \mathbb{R}\ \text{の乗法の結合律。}\blkref{set_and_algebra_notation}) \\
+&= \left((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\tfrac12\left(S^{\circ} + |e(0)|\right)\right)\right)\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)
+   &&(\because\ P\ \text{の置き方}) \\
+&= \left((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) + |e(0)|\Bigr)\right)\right)\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)
+   &&(\because\ S^{\circ}\ \text{の置き方}) \\
 &= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)
-   &&(\because\ \text{(1) の鎖の 2 行目までを右辺から左辺へ})
+   &&(\because\ \blkref{Lambda_zero_via_integer_momentum_energies}\ \text{を右辺から左辺へ})
 \end{aligned}`,
       ),
       paragraph([
-        "(3)。",
+        "(2)。",
         math(String.raw`e(0) \leq 0`),
-        " のとき ",
+        " のとき、まず ",
         math(String.raw`e(0) + |e(0)| = 0`),
-        " である。実際、",
+        " を示す。",
         math(String.raw`e(0) < 0`),
-        " なら ",
-        ref("def_real_absolute_value"),
-        " の ",
-        math(String.raw`q < 0`),
-        " の場合（",
-        math(String.raw`q \to e(0)`),
-        "）より ",
-        math(String.raw`e(0) + |e(0)| = e(0) + (-e(0)) = 0`),
-        "（加法の逆元）、",
-        math(String.raw`e(0) = 0`),
-        " なら同じ定義の ",
-        math(String.raw`q \geq 0`),
-        " の場合より ",
-        math(String.raw`|e(0)| = 0`),
-        " で ",
-        math(String.raw`e(0) + |e(0)| = 0 + 0 = 0`),
-        " である。",
+        " なら",
       ]),
+      displayMath(
+        String.raw`\begin{aligned}
+e(0) + |e(0)|
+&= e(0) + \bigl(-e(0)\bigr)
+   &&\bigl(\because\ \blkref{def_real_absolute_value}\ (q < 0)\ (q \to e(0))\bigr) \\
+&= 0
+   &&(\because\ \mathbb{R}\ \text{の加法の逆元。}\blkref{set_and_algebra_notation})
+\end{aligned}`,
+      ),
+      paragraph([
+        "であり、",
+        math(String.raw`e(0) = 0`),
+        " なら",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+e(0) + |e(0)|
+&= e(0) + e(0)
+   &&\bigl(\because\ \blkref{def_real_absolute_value}\ (q \geq 0)\ (q \to e(0))\bigr) \\
+&= 0 + 0
+   &&(\because\ e(0) = 0) \\
+&= 0
+   &&(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元。}\blkref{set_and_algebra_notation})
+\end{aligned}`,
+      ),
+      paragraph(["である。よって"]),
       displayMath(
         String.raw`\begin{aligned}
 \hat\Lambda_{\epsilon^{\circ}}
 &= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)
-   &&(\because\ \text{(2)}) \\
+   &&(\because\ \text{(1)}) \\
 &= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\left(\tfrac12\cdot 0\right)\right)
    &&(\because\ e(0) + |e(0)| = 0) \\
 &= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp(-0)
@@ -5728,15 +5980,17 @@ D
         String.raw`\begin{aligned}
 \hat\Lambda_{\epsilon^{\circ}}
 &= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)
-   &&(\because\ \text{(2)}) \\
+   &&(\because\ \text{(1)}) \\
 &= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(e(0) + e(0)\bigr)\right)
-   &&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{の}\ q \geq 0\ \text{の場合}\ (q \to e(0))\bigr) \\
-&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(2\,e(0)\bigr)\right)
-   &&\bigl(\because\ \mathbb{R}\ \text{の分配律と}\ \blkref{def_real_two}\ \text{の}\ 2 = 1 + 1\bigr) \\
-&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\left(\tfrac12\cdot 2\right)e(0)\right)
+   &&\bigl(\because\ \blkref{def_real_absolute_value}\ (q \geq 0)\ (q \to e(0))\bigr) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(2\cdot e(0)\bigr)\right)
+   &&\bigl(\because\ \blkref{real_sum_of_two_equal_terms_is_twice}\ (a \to e(0))\bigr) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\left(\left(\tfrac12\cdot 2\right)e(0)\right)\right)
    &&(\because\ \mathbb{R}\ \text{の乗法の結合律。}\blkref{set_and_algebra_notation}) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\left(\left(2\cdot\tfrac12\right)e(0)\right)\right)
+   &&(\because\ \mathbb{R}\ \text{の乗法の交換律。}\blkref{set_and_algebra_notation}) \\
 &= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\bigl(-\left(1\cdot e(0)\right)\bigr)
-   &&\bigl(\because\ \blkref{def_real_quotient}\ \text{の}\ \tfrac12 = 1\cdot 2^{-1}\ \text{と}\ 2^{-1}\cdot 2 = 1\bigr) \\
+   &&\bigl(\because\ \blkref{real_twice_quotient_by_two_is_original}\ (b \to 1)\bigr) \\
 &= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\bigl(-e(0)\bigr)
    &&(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元。}\blkref{set_and_algebra_notation})
 \end{aligned}`,
@@ -5746,6 +6000,7 @@ D
       status: "added",
       notes: [
         "2026-12-10: F^{(−)} に固有ベクトルを持つ V^{(−)} の固有値の最大（max_odd_sector_eigenvalue_of_V_minus の Λ̂_{(1,…,1,0)}）の値を、(+) の側の max_eigenvalue_of_V_plus_simple (1) の Λ^{(1/2)}_{M_col} と対になる def_Lambda_delta_M の Λ^{(0)}_{M_col} で書いた。SML (3.42) に当たる。零モードの γ(θ_{M_col}) = |e(0)|（gamma_at_zero_mode）を Λ^{(0)} に入れたので、符号つきの e(0) との差が係数 exp(−(e(0) + |e(0)|)/2) に出る。e(0) ≤ 0（K_1 ≥ K_2^*。低温側と臨界点）では Λ^{(0)}_{M_col}、e(0) ≥ 0（K_1 ≤ K_2^*。高温側と臨界点）では Λ^{(0)}_{M_col}e^{−e(0)} で、臨界点では両者が一致する。c_−(M_col) を Rayleigh 商の上限（参照用ノート minus_sector_not_adopted.ts の 𝓡_− の上限）として定めたときにそれがこの値に等しいことは、ここでは示していない。数値検証: sagemath/check/value_of_max_odd_sector_eigenvalue_of_V_minus/。",
+        "2026-12-10: Λ^{(0)}_{M_col} を整数運動量の γ(θ_μ) と |e(0)| で書く (1) を Lambda_zero_via_integer_momentum_energies に切り出し、元の (2)(3) を (1)(2) とした（主張と証明の数学は変えていない）。",
       ],
     },
   },
