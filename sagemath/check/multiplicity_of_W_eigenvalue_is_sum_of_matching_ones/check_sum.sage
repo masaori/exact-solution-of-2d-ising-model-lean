@@ -1,6 +1,6 @@
 # 対象ラベル: multiplicity_of_W_eigenvalue_is_sum_of_matching_ones。
 # 証明の行:
-#  準備 (R1): χ ∈ {0, 1}、μ ∈ C、c = 1（χ = 1 かつ μ = λ）・0（それ以外）について
+#  準備（重みと固有値の一致の判定）: χ ∈ {0, 1}、μ ∈ C、c = 1（χ = 1 かつ μ = λ）・0（それ以外）について
 #    χ = 1 かつ μ = λ: χδ_λ(μ) = 1·δ_λ(μ) = 1·1 = 1 = c、
 #    χ = 0: χδ_λ(μ) = 0·δ_λ(μ) = 0 = c、
 #    χ = 1 かつ μ ≠ λ: χδ_λ(μ) = χ·0 = 0 = c。
@@ -33,9 +33,9 @@ for D in spectrum_settings((2, 3)):
             ok_r1[1] = ok_r1[1] and chain([z * dl, z * dl, z, cval(z, mu, lam)])
             if mu != lam:
                 ok_r1[2] = ok_r1[2] and chain([o * dl, o * z, z, cval(o, mu, lam)])
-    rep.check(ok_r1[0], f"{D.tag}: (R1) χ = 1 かつ μ = λ の鎖 χδ_λ(μ) = 1·δ_λ(μ) = 1·1 = 1 = c")
-    rep.check(ok_r1[1], f"{D.tag}: (R1) χ = 0 の鎖 χδ_λ(μ) = 0·δ_λ(μ) = 0 = c")
-    rep.check(ok_r1[2], f"{D.tag}: (R1) χ = 1 かつ μ ≠ λ の鎖 χδ_λ(μ) = χ·0 = 0 = c")
+    rep.check(ok_r1[0], f"{D.tag}: 準備の χ = 1 かつ μ = λ の鎖 χδ_λ(μ) = 1·δ_λ(μ) = 1·1 = 1 = c")
+    rep.check(ok_r1[1], f"{D.tag}: 準備の χ = 0 の鎖 χδ_λ(μ) = 0·δ_λ(μ) = 0 = c")
+    rep.check(ok_r1[2], f"{D.tag}: 準備の χ = 1 かつ μ ≠ λ の鎖 χδ_λ(μ) = χ·0 = 0 = c")
     ok_app = True; ok_main = True; ok_neg = False
     for lam in D.test_lams():
         cc = {w: cval(D.chic[w], D.lc[w], lam) for w in D.wc}

@@ -2240,7 +2240,7 @@ W
 1_{\mathbb{C}}\,0_{\mathbb{C}} &= 0_{\mathbb{C}}
 &&(\because\ \blkref{complex_times_zero_is_zero}\ (z \to 1_{\mathbb{C}})) \\
 1_{\mathbb{C}}\,1_{\mathbb{C}} &= 1_{\mathbb{C}}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元}\ (z \cdot 1_{\mathbb{C}} = z,\ z \to 1_{\mathbb{C}}))
+&&(\because\ \blkref{complex_one_is_multiplicative_identity}\ (z \to 1_{\mathbb{C}}))
 \end{aligned}`),
       paragraph([
         "となり、どれも ",
@@ -2257,6 +2257,7 @@ W
       notes: [
         "2026-12-10: def_multiplicity_of_W_eigenvalue_by_sector_weights の定義の中に置いていた「各項は 0_ℂ か 1_ℂ なので個数である」を、explicit_values_of_sector_weights と def_indicator_of_complex_value を引く主張として独立させた。数値検証: sagemath/check/terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one/。",
         "2026-12-10（1 ブロック 1 主張）: 主張にあった三つの主張を割り、このブロックには F^{(+)} の側の項が 0_ℂ か 1_ℂ であることだけを残した。F^{(−)} の側の項は minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one、m_λ が重み 1 で固有値が λ に等しい項の数だけ 1_ℂ を足した和であることは multiplicity_of_W_eigenvalue_is_sum_of_matching_ones へ移した。χ^{(+)}_ϵ ∈ {0_ℂ, 1_ℂ} の根拠を explicit_values_of_sector_weights (1) から plus_sector_weight_by_value_of_eta に替えた。",
+        "2026-12-10（根拠の揃え）: 積の表の 1_ℂ1_ℂ = 1_ℂ の根拠を、complex_numbers_form_a_field の積の単位元から、同じ章のほかの行と同じ complex_one_is_multiplicative_identity に替えた。",
       ],
     },
   },
@@ -2309,7 +2310,7 @@ W
 1_{\mathbb{C}}\,0_{\mathbb{C}} &= 0_{\mathbb{C}}
 &&(\because\ \blkref{complex_times_zero_is_zero}\ (z \to 1_{\mathbb{C}})) \\
 1_{\mathbb{C}}\,1_{\mathbb{C}} &= 1_{\mathbb{C}}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元}\ (z \cdot 1_{\mathbb{C}} = z,\ z \to 1_{\mathbb{C}}))
+&&(\because\ \blkref{complex_one_is_multiplicative_identity}\ (z \to 1_{\mathbb{C}}))
 \end{aligned}`),
       paragraph([
         "となり、どれも ",
@@ -2325,6 +2326,49 @@ W
       status: "added",
       notes: [
         "2026-12-10（1 ブロック 1 主張）: terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one にあった F^{(−)} の側の項の主張を独立させた。χ^{(−)}_ϵ ∈ {0_ℂ, 1_ℂ} の根拠を、explicit_values_of_sector_weights (2)・(3) の e(0) による場合分けから、η̂_ϵ ∈ {1_ℂ, −1_ℂ} だけを使う minus_sector_weight_by_value_of_hat_eta に替えた。数値検証: sagemath/check/minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one/。",
+        "2026-12-10（根拠の揃え）: 積の表の 1_ℂ1_ℂ = 1_ℂ の根拠を、complex_numbers_form_a_field の積の単位元から、同じ章のほかの行と同じ complex_one_is_multiplicative_identity に替えた。",
+      ],
+    },
+  },
+  {
+    id: "full_spectrum_definition_matching_indicators_of_W_eigenvalue",
+    kind: "definition",
+    title: { tex: String.raw`\check{c}^{\lambda}_\epsilon,\ \hat{c}^{\lambda}_\epsilon` },
+    labels: ["def_matching_indicators_of_W_eigenvalue"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\lambda \in \mathbb{C}`),
+        " とし、",
+        ref("def_multiplicity_of_W_eigenvalue_by_sector_weights"),
+        " の記号を用いる。",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " と ",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " について、",
+        math(String.raw`\check{c}^{\lambda}_\epsilon, \hat{c}^{\lambda}_\epsilon \in \mathbb{C}`),
+        " を",
+      ]),
+      displayMath(String.raw`\check{c}^{\lambda}_\epsilon :=
+\begin{cases}
+  1_{\mathbb{C}} & \bigl(\chi^{(+)}_\epsilon = 1_{\mathbb{C}}\ \text{かつ}\ (\check\Lambda_\epsilon)_{\mathbb{C}} = \lambda\bigr) \\
+  0_{\mathbb{C}} & (\text{それ以外})
+\end{cases},
+\qquad
+\hat{c}^{\lambda}_\epsilon :=
+\begin{cases}
+  1_{\mathbb{C}} & \bigl(\chi^{(-)}_\epsilon = 1_{\mathbb{C}}\ \text{かつ}\ (\hat\Lambda_\epsilon)_{\mathbb{C}} = \lambda\bigr) \\
+  0_{\mathbb{C}} & (\text{それ以外})
+\end{cases}`),
+      paragraph(["で定める。"]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10（1 ブロック 1 主張）: multiplicity_of_W_eigenvalue_is_sum_of_matching_ones の主張文で「とおく」形で定めていた č^λ_ϵ・ĉ^λ_ϵ を、定義のブロックとして分けた。",
       ],
     },
   },
@@ -2343,27 +2387,9 @@ W
         math(String.raw`\lambda \in \mathbb{C}`),
         " とし、",
         ref("def_multiplicity_of_W_eigenvalue_by_sector_weights"),
-        " の記号を用いる。",
-        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
-        " と ",
-        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
-        " について",
-      ]),
-      displayMath(String.raw`\check{c}^{\lambda}_\epsilon :=
-\begin{cases}
-  1_{\mathbb{C}} & \bigl(\chi^{(+)}_\epsilon = 1_{\mathbb{C}}\ \text{かつ}\ (\check\Lambda_\epsilon)_{\mathbb{C}} = \lambda\bigr) \\
-  0_{\mathbb{C}} & (\text{それ以外})
-\end{cases},
-\qquad
-\hat{c}^{\lambda}_\epsilon :=
-\begin{cases}
-  1_{\mathbb{C}} & \bigl(\chi^{(-)}_\epsilon = 1_{\mathbb{C}}\ \text{かつ}\ (\hat\Lambda_\epsilon)_{\mathbb{C}} = \lambda\bigr) \\
-  0_{\mathbb{C}} & (\text{それ以外})
-\end{cases}`),
-      paragraph([
-        "とおく（",
-        math(String.raw`\check{c}^{\lambda}_\epsilon, \hat{c}^{\lambda}_\epsilon \in \mathbb{C}`),
-        "）。このとき",
+        "、",
+        ref("def_matching_indicators_of_W_eigenvalue"),
+        " の記号を用いる。このとき",
       ]),
       displayMath(String.raw`m_\lambda = \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check{c}^{\lambda}_\epsilon + \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \hat{c}^{\lambda}_\epsilon`),
       paragraph([
@@ -2386,7 +2412,7 @@ W
     ],
     proof: [
       paragraph([
-        "準備 (R1)。",
+        "準備（重みと固有値の一致の判定）。",
         math(String.raw`\chi \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
         "、",
         math(String.raw`\mu \in \mathbb{C}`),
@@ -2462,7 +2488,7 @@ W
         math(String.raw`\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
         " より ",
         math(String.raw`\chi^{(+)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
-        " なので、(R1)（",
+        " なので、準備（重みと固有値の一致の判定）（",
         math(String.raw`\chi \to \chi^{(+)}_\epsilon,\ \mu \to (\check\Lambda_\epsilon)_{\mathbb{C}}`),
         "。このとき ",
         math(String.raw`c = \check{c}^{\lambda}_\epsilon`),
@@ -2478,7 +2504,7 @@ W
         math(String.raw`\hat\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
         " より ",
         math(String.raw`\chi^{(-)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
-        " なので、(R1)（",
+        " なので、準備（重みと固有値の一致の判定）（",
         math(String.raw`\chi \to \chi^{(-)}_\epsilon,\ \mu \to (\hat\Lambda_\epsilon)_{\mathbb{C}}`),
         "。このとき ",
         math(String.raw`c = \hat{c}^{\lambda}_\epsilon`),
@@ -2503,6 +2529,7 @@ m_\lambda
       status: "added",
       notes: [
         "2026-12-10（1 ブロック 1 主張）: terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one の主張の末尾にあった「m_λ は重みが 1 で固有値が λ に等しい項の個数（の ℂ への像）」を独立させた。本文に「個数」の定義が無いので、各項が 1_ℂ か 0_ℂ になる条件を c^λ_ϵ として書き、m_λ をその ℂ の元の和として述べた。数値検証: sagemath/check/multiplicity_of_W_eigenvalue_is_sum_of_matching_ones/。",
+        "2026-12-10（書式の直し）: 主張文で定めていた č^λ_ϵ・ĉ^λ_ϵ を定義 def_matching_indicators_of_W_eigenvalue へ分け、証明の局所見出し「準備 (R1)」を「準備（重みと固有値の一致の判定）」と名前で呼ぶ形にした。",
       ],
     },
   },

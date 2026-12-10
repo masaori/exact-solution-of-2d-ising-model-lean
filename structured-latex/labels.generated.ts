@@ -268,6 +268,7 @@ export const ALL_LABELS = [
   "def_kronecker",
   "def_kronecker_delta",
   "def_lattice_size",
+  "def_matching_indicators_of_W_eigenvalue",
   "def_matrix_anticommutator",
   "def_matrix_difference",
   "def_matrix_negation",
