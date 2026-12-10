@@ -35,7 +35,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 整数運動量の Fourier 定義と添字 | 本文2 の整数運動量・Fourier 行列の定義、位相の周期性、添字集合の具体版 | 本文2・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/` | 済み |
 | 一般角度の固有値関係 | 本文2 の一般の角度での γ₂ の関係式と非零性の具体版 | 本文2・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/` | 済み |
 | 零モードの符号と固有値 | 本文2 の e(0) の符号つきの値と γ(0)=|e(0)| の具体版 | 本文2・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/` | 済み |
-| 整数運動量の転送作用と対角化 | 本文2 の転送作用・交換子・A(θ_μ) の対角化の残る具体版 | 本文2・整数運動量の Fourier 定義と添字・一般角度の固有値関係 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 進行中 |
+| 整数運動量の転送作用と対角化 | 本文2 の転送作用・交換子・A(θ_μ) の対角化の残る具体版 | 本文2・整数運動量の Fourier 定義と添字・一般角度の固有値関係 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 進行中。半指数と転送行列の可逆性、一般角度の固有値係数まで具体化し、一対一の未対応を8行減らした。転送作用と対角化は残る |
 | (−) 側の Ẑ・Ŷ の反交換と復元の具体版 | 本文3a の具体版（`anticommutator_of_hat_Z_Y`・`recover_Z_Y_from_hat_Z_Y`） | 本文3a・整数運動量の Fourier 定義と添字 | `MinusSectorDiagonalization/` の新しいファイル、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
 | (−) 側のフェルミオンと数演算子の具体版 | 本文3b のうち `V^{(−)}` との交換関係を除く部分（`def_hat_P`・`def_hat_epsilon`・`def_hat_fermi`・`periodicity_of_hat_fermi`・`anticommutator_of_hat_psi`）と本文3d の具体版（`def_hat_number_operator`・`hat_number_operator_idempotent`・`hat_number_operators_commute`・`trace_of_hat_number_operator_product`・`hat_joint_eigenspace_decomposition`） | 本文3d・(−) 側の Ẑ・Ŷ の反交換と復元の具体版・整数運動量の転送作用と対角化 | `MinusSectorDiagonalization/` の新しいファイル、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
 | 負セクターの全固有値 | 本文3b の `V^{(−)}` と `ψ` の交換関係（`commutation_V_minus_hat_psi`）、本文3c・本文3e の具体版 | 本文3e・整数運動量の転送作用と対角化・(−) 側のフェルミオンと数演算子の具体版 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
@@ -57,6 +57,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 ```
 
 ## 記録
+
+- 2026-12-10: 一般角度の固有値を固有ベクトルの主張と結び、半指数と負セクターの転送行列の可逆性を具体化した。一対一の未対応は8行減った。転送作用・交換子・係数抽出・対角化は残る。
 
 - 2026-12-08: 行「負セクターの全固有値」から、本文3e と `V^{(−)}` の転送作用を待たない本文3a の具体版と、本文3b の定義・反交換と本文3d の具体版を、二つの行に分けた。本文3a〜3d は済んでいて、これらの具体版は本文3e を待たずに始められるためである。分けた後の「負セクターの全固有値」は、`V^{(−)}` と `ψ` の交換関係と本文3c・本文3e の具体版である。
 - 2026-12-08: Lean3 を済ませた。`((V_1^{(−)})^{1/2})^2 = V_1^{(−)}` と `tr(εV^{(−)})` の具体版を `MinusSectorSelectionRule/` に置いた。本文の (−) の証明が (+) の側と同じ鎖を書く準備・Step（`c + c = iκ`、(P2) の一つ目の鎖、(P4)、成分とトレースの鎖）は (+) の側の補題を使い、(+) のブロックの欄 `lean` からそれらを外して両側の証明の中の補題にした（(+) の主の宣言から依存でたどれるものだけ）。主張の型の中の `by omega` は、Lean が作る補助の証明を (+) の主張の名前で共有して一対一の検査が (+) の主張の使用と数えるので、名前つきの補題 `ne_zero_of_two_le_col` に替えた。本文の証明の (P2)・(P3) に残っていた記号 `Y` を `Ξ` に直した。一対一の台帳は 2 行減った。

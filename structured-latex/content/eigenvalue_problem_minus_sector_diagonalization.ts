@@ -3339,6 +3339,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
     kind: "claim",
     title: { tex: String.raw`\left(V_1^{(-)}\right)^{1/2} \text{ の可逆性}` },
     labels: ["V1_minus_half_invertible"],
+    lean: ["Ising2D.isUnit_V1minusHalf", "Ising2D.V1minusHalfUnits"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
@@ -3424,6 +3425,7 @@ h\left(V_1^{(-)}\right)^{1/2}
     kind: "definition",
     title: { tex: String.raw`T_{(V^{(-)})} := T_{\left(V_1^{(-)}\right)^{1/2}} \circ T_{V_2} \circ T_{\left(V_1^{(-)}\right)^{1/2}}` },
     labels: ["def_T_V_minus"],
+    lean: ["Ising2D.TVMinus"],
     statement: [
       paragraph([
         ref("def_V_minus"),
@@ -3454,6 +3456,7 @@ T_{V_2}\!\left(T_{\left(V_1^{(-)}\right)^{1/2}}(X)\right)\right)
     kind: "claim",
     title: { tex: String.raw`V^{(-)} \text{ の可逆性}` },
     labels: ["V_minus_factors_invertible"],
+    lean: ["Ising2D.isUnit_VMinus", "Ising2D.VMinusOfTransferUnits"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
@@ -3500,6 +3503,7 @@ V^{(-)}
     kind: "claim",
     title: { tex: String.raw`T_{(V^{(-)})} = T_{V^{(-)}}` },
     labels: ["T_V_minus_is_conjugation"],
+    lean: ["Ising2D.TVMinus_eq_TConj"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
@@ -7672,6 +7676,7 @@ A(\theta)
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\theta) \neq 0 \text{ のとき } \gamma_1(\theta) > 1` },
     labels: ["gamma1_gt_1_general_theta"],
+    lean: ["Ising2D.gamma1_gt_1_general_theta"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -7743,8 +7748,10 @@ A(\theta)
       ]),
       displayMath(
         String.raw`\begin{aligned}
-&g \geq \cosh\left(2K_1 - 2K_2^*\right)\ \text{かつ}\ \cosh\left(2K_1 - 2K_2^*\right) \geq 1
-&&(\because\ \blkref{gamma1_lower_bound_all_theta}\ \text{を}\ \theta\ \text{に適用})\\
+&g \geq \cosh\left(2K_1 - 2K_2^*\right)
+&&(\because\ \blkref{gamma1_lower_bound_all_theta}\ \text{の第一の不等式を}\ \theta\ \text{に適用})\\
+&\cosh\left(2K_1 - 2K_2^*\right) \geq 1
+&&(\because\ \blkref{cosh_at_least_one})\\
 &\Longrightarrow\ g \geq 1
 &&(\because\ \mathbb{R}\ \text{の順序の推移律})\\
 &\Longrightarrow\ g > 0
@@ -7831,6 +7838,7 @@ g^2
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\theta) \neq 0 \text{ のとき } \gamma(\theta) > 0` },
     labels: ["gamma_positive_general_theta"],
+    lean: ["Ising2D.gamma_positive_general_theta"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -7929,6 +7937,7 @@ g
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\theta) \neq 0 \text{ のとき } \lambda_{\pm}(\theta) = \exp(\pm\gamma(\theta))` },
     labels: ["lambda_eq_exp_gamma_general_theta"],
+    lean: ["Ising2D.lambda_eq_exp_gamma_general_theta"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -8533,6 +8542,7 @@ s_1c_2
     kind: "claim",
     title: { tex: String.raw`\gamma(\theta_\mu) > 0\ (\mu \in \hat{\mathcal{M}}^{\circ})` },
     labels: ["gamma_theta_integer_momentum_positive"],
+    lean: ["Ising2D.gammaFn_thetaInteger_pos"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
