@@ -12075,6 +12075,7 @@ e(0) & (\mu = M_{\mathrm{col}})
     kind: "claim",
     title: { tex: String.raw`V^{(-)} \text{ と } \hat\psi \text{ の交換関係}` },
     labels: ["commutation_V_minus_hat_psi"],
+    lean: ["Ising2D.TVMinus_hatPsi_pair", "Ising2D.AMat_hatPmat_eq_hatPmat_hatDmat", "Ising2D.AMat_eq_hatPmat_hatDmat_mul_inv", "Ising2D.hatPmat_inv_mul_hatPmat", "Ising2D.hatDmat"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -12473,6 +12474,7 @@ T(\hat\psi_\mu)
     kind: "definition",
     title: { tex: String.raw`\hat{V}' \text{ の定義}` },
     labels: ["def_hat_Vprime"],
+    lean: ["Ising2D.HatFermiSetup.Vprime", "Ising2D.HatFermiSetup.Xop", "Ising2D.HatFermiSetup.VprimeUnits", "Ising2D.HatFermiSetup.Vprime_mul_exp_neg_Xop", "Ising2D.HatFermiSetup.exp_neg_Xop_mul_Vprime", "Ising2D.HatFermiSetup.Xop_nonzero_and_zero_mode"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -12746,6 +12748,7 @@ T(\hat\psi_\mu)
     kind: "claim",
     title: { tex: String.raw`T_{(\hat{V}')} \text{ の } \hat\psi \text{ への作用}` },
     labels: ["action_of_T_hat_Vprime_on_hat_psi"],
+    lean: ["Ising2D.HatFermiSetup.TVprime_psi_pair", "Ising2D.HatFermiSetup.lie_Xop_psiDag", "Ising2D.HatFermiSetup.lie_Xop_psi", "Ising2D.HatFermiSetup.lie_nOp_psiDag", "Ising2D.HatFermiSetup.lie_nOp_psi", "Ising2D.HatFermiSetup.hatEpsilon_conj"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -16339,6 +16342,7 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
     kind: "claim",
     title: { tex: String.raw`\hat{X} \text{ と } \hat{V}' \text{ の } \hat{n}_\mu \text{ による表示}` },
     labels: ["hat_X_in_number_operators"],
+    lean: ["Ising2D.HatFermiSetup.Xop_eq_sum_nOp"],
     statement: [
       paragraph([
         ref("def_hat_Vprime"),
@@ -16418,6 +16422,7 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
     kind: "claim",
     title: { tex: String.raw`\hat{V}' \text{ の固有値}` },
     labels: ["eigenvalues_of_hat_Vprime"],
+    lean: ["Ising2D.HatFermiSetup.eigenvalues_of_hat_Vprime", "Ising2D.HatFermiSetup.Vprime_mulVec_of_mem_range", "Ising2D.HatFermiSetup.Vprime_mul_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Vprime"],
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
@@ -16861,6 +16866,7 @@ E_K \hat{Q}_\epsilon
     kind: "claim",
     title: { tex: String.raw`\left(\hat{V}'\right)^{-1} \text{ と } \hat{Q}_\epsilon \text{ の積}` },
     labels: ["eigenvalues_of_inverse_of_hat_Vprime"],
+    lean: ["Ising2D.HatFermiSetup.eigenvalues_of_inverse_of_hat_Vprime", "Ising2D.HatFermiSetup.Vprime_inv_mul_Qproj"],
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
@@ -16957,6 +16963,7 @@ E_K \hat{Q}_\epsilon
 \quad \prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{\hat\varepsilon_\mu}{2}\right) > 0`,
     },
     labels: ["trace_of_hat_Vprime"],
+    lean: ["Ising2D.HatFermiSetup.trace_of_hat_Vprime", "Ising2D.HatFermiSetup.trace_Vprime_step5", "Ising2D.HatFermiSetup.trace_Vprime_inv", "Ising2D.HatFermiSetup.prod_two_cosh_half_pos_step4"],
     statement: [
       paragraph([
         math(String.raw`\hat{V}'`),
@@ -17250,6 +17257,7 @@ E_K \hat{Q}_\epsilon
     kind: "claim",
     title: { tex: String.raw`i (K_1)_{\mathbb{C}} H_1^{(-)} \text{ は実対称}` },
     labels: ["iH_minus_is_real_symmetric"],
+    lean: ["Ising2D.S1minus_isRealSymmetric", "Ising2D.S1minus_isRealSymmetric_and_isHermitian", "Ising2D.S1minus_eq_K1_smul_add", "Ising2D.S1minus_transpose_by_pauli_form", "Ising2D.S1minus_hasRealEntries"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -18861,6 +18869,7 @@ U S_1^{(-)} U^{-1}
       tex: String.raw`V^{(-)} \text{ は正定値}`,
     },
     labels: ["V_minus_is_positive_definite"],
+    lean: ["Ising2D.VMinus_posDef", "Ising2D.VMinus_eq_smul"],
     statement: [
       paragraph([
         ref("iH_minus_is_real_symmetric"),
@@ -19079,6 +19088,7 @@ V^{(-)}
       tex: String.raw`V^{(-)} \text{ は可逆であり、左右逆は明示できる}`,
     },
     labels: ["V_minus_is_invertible"],
+    lean: ["Ising2D.VMinus_isUnit_and_inv_eq", "Ising2D.VMinusExplicitInv", "Ising2D.VMinusExplicitInv_eq_smul", "Ising2D.VMinus_mul_explicitInv", "Ising2D.explicitInv_mul_VMinus"],
     statement: [
       paragraph([
         ref("def_invertible_elements_of_R"),
@@ -19344,6 +19354,7 @@ R^{(-)}V^{(-)}
       tex: String.raw`\mathrm{tr}\!\left(V^{(-)}\right)\text{ は正}`,
     },
     labels: ["trace_V_minus_is_positive"],
+    lean: ["Ising2D.trace_VMinus_pos"],
     statement: [
       paragraph([
         ref("def_V_minus"),

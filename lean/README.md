@@ -1289,6 +1289,13 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.lie_H2_hatZPlus` | `[H_2, hat(Z)_μ^{(+)}] = -2 hat(Y)_μ + 4e^{-iθ_μ}Y_1`（**原文 (5) の訂正版**） | 同 (5) |
 | `Ising2D.Y_ne_zero` | `Y_m ≠ 0`（`Y_m^2 = I` より） | 上 2 件の反証に使用 |
 | `Ising2D.lie_H1_hatZ_opp_ne_orig` / `lie_H2_hatZPlus_ne_orig` | **原文 (2), (5) が偽であることの証明** | 同上 |
+| `ClaimCommutationVMinusHatPsi.lean` | 整数運動量の非零モードと符号つき零モードでのフェルミオンへの転送作用 | `commutation_V_minus_hat_psi` |
+| `DefinitionHatVprime.lean` | 符号つきエネルギーで定める指数行列とその逆元 | `def_hat_Vprime`・`hat_X_in_number_operators` |
+| `ClaimActionTHatVprime.lean` | 数演算子との交換子から得る指数行列の共役作用 | `action_of_T_hat_Vprime_on_hat_psi` |
+| `ClaimEigenvaluesHatVprime.lean` | 同時固有射影上の指数行列の固有値 | `eigenvalues_of_hat_Vprime` |
+| `ClaimTraceHatVprime.lean` | 逆元の固有値と両トレースの有限積表示 | `eigenvalues_of_inverse_of_hat_Vprime`・`trace_of_hat_Vprime` |
+| `ClaimVMinusExplicitInverse.lean` | 負セクターの転送行列の明示的な左右逆元 | `V_minus_is_invertible` |
+| `ClaimVMinusPositiveDefinite.lean` | 負セクターの実対称性・正定値性・トレースの正値性 | `iH_minus_is_real_symmetric`・`V_minus_is_positive_definite`・`trace_V_minus_is_positive` |
 
 > **`A(θ)` の二重定義（解消済み・2026-07-26）**: 以前は `A(θ)` が `Ising2D.Amat`
 > （`Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionTgAndTV.lean`、5 個の複素パラメータ版）と `Ising2D.AMat`
