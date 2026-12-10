@@ -12,7 +12,8 @@
  *   今回までの減りを、その間の日数（時間を 24 で割った値）で割る。記録は数時間ごとに足されるので、
  *   前々回を基準にすると一単位の出入りで大きく振れる。
  * - 観点の見込みの日: 今回の記録の時刻に「残り ÷ 一日の減り」の日数を足した日（日本時間）。
- *   残りが零ならその日。一日の減りが零以下なら見込みを出さない。
+ *   残りが零なら、今回まで零が続いている記録のうち最も古いものの日（零になった日。後の記録の日にすると、
+ *   済んだ観点の見込みが記録のたびに遅れて見える）。一日の減りが零以下なら見込みを出さない。
  * - 全体の見込みの日: 四つの観点の見込みの日のうち最も遅い日。ゴールラインは四つが全て零になることなので、
  *   最も遅い観点が全体を決める。一つでも見込みを出せない観点があれば、全体の見込みも出さない。
  * - 前回の見込みからの変化: 一つ前の記録で同じ計算をした全体の見込みの日との差。
@@ -113,6 +114,13 @@ function baseIndex(records: MeasurementRecord[], index: number): number | null {
   return index > 0 ? 0 : null;
 }
 
+/** 記録 index まで観点 aspect の件数が零で続いている記録のうち、最も古いものの位置。 */
+function firstZeroIndex(records: MeasurementRecord[], index: number, aspect: Aspect): number {
+  let i = index;
+  while (i > 0 && records[i - 1]!.counts[aspect] === 0) i--;
+  return i;
+}
+
 function estimateAt(records: MeasurementRecord[], index: number): Estimate | null {
   if (index < 0 || index >= records.length) return null;
   const now = records[index]!;
@@ -126,7 +134,7 @@ function estimateAt(records: MeasurementRecord[], index: number): Estimate | nul
     const remaining = now.counts[aspect];
     const perDay = (before.counts[aspect] - remaining) / span;
     const completion =
-      remaining === 0 ? jstDate(now.at) : perDay > 0 ? jstDate(now.at + (remaining / perDay) * DAY_MS) : null;
+      remaining === 0 ? jstDate(records[firstZeroIndex(records, index, aspect)]!.at) : perDay > 0 ? jstDate(now.at + (remaining / perDay) * DAY_MS) : null;
     aspects[aspect] = { remaining, perDay, completion };
   }
   const completions = ASPECTS.map((aspect) => aspects[aspect].completion);
