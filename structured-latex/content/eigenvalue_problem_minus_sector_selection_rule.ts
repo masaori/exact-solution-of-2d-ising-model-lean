@@ -4275,4 +4275,1448 @@ g(\epsilon^\sharp)
       ],
     },
   },
+  {
+    id: "minus_sector_selection_rule_remark_max_odd_sector_eigenvalue_overview",
+    kind: "remark",
+    title: { tex: String.raw`\mathcal{F}^{(-)} \text{ に固有ベクトルを持つ最大の固有値を求める道筋}` },
+    labels: [],
+    statement: [
+      paragraph([
+        "選択則（",
+        ref("selection_rule_of_V_minus_off_critical_point"),
+        "、",
+        ref("selection_rule_of_V_minus_at_critical_point"),
+        "）で、どの ",
+        math(String.raw`\epsilon`),
+        " の ",
+        math(String.raw`\mathrm{im}\,\hat{Q}_\epsilon`),
+        " が ",
+        math(String.raw`\mathcal{F}^{(-)}`),
+        " に入るかが決まった。ここから、",
+        math(String.raw`\mathcal{F}^{(-)}`),
+        " に固有ベクトルを持つ ",
+        math(String.raw`V^{(-)}`),
+        " の固有値の集合 ",
+        math(String.raw`\mathcal{E}^{(-)}`),
+        " を ",
+        math(String.raw`\hat\Lambda_\epsilon`),
+        " で書き（",
+        ref("odd_sector_eigenvalues_of_V_minus"),
+        "）、その中で最大のものが ",
+        math(String.raw`\epsilon^{\circ} = (1,\dots,1,0)`),
+        "（零モードの成分だけが ",
+        math(String.raw`0`),
+        "）の ",
+        math(String.raw`\hat\Lambda_{\epsilon^{\circ}}`),
+        " であることを示し（",
+        ref("max_odd_sector_eigenvalue_of_V_minus"),
+        "）、その値を ",
+        ref("def_Lambda_delta_M"),
+        " の ",
+        math(String.raw`\Lambda^{(0)}_{M_{\mathrm{col}}}`),
+        " で書く（",
+        ref("value_of_max_odd_sector_eigenvalue_of_V_minus"),
+        "）。",
+      ]),
+      paragraph([
+        "(+) の側の最大固有値（",
+        ref("max_eigenvalue_of_V_plus_simple"),
+        "）は、全ての ",
+        math(String.raw`\mu`),
+        " で ",
+        math(String.raw`\gamma(\tilde\theta_\mu) > 0`),
+        " なので、全ての成分を ",
+        math(String.raw`1`),
+        " にした ",
+        math(String.raw`\check\Lambda_{(1,\dots,1)}`),
+        " であった。(−) の側では、零モードの ",
+        math(String.raw`\hat\varepsilon_{M_{\mathrm{col}}} = e(0)`),
+        " が負にもなり、しかも比べるのは ",
+        math(String.raw`\mathcal{F}^{(-)}`),
+        " に入る ",
+        math(String.raw`\epsilon`),
+        " だけである。",
+        math(String.raw`e(0) \neq 0`),
+        " では ",
+        math(String.raw`\epsilon_\mu = 0`),
+        " の個数が奇数の ",
+        math(String.raw`\epsilon`),
+        " だけが入り、",
+        math(String.raw`(1,\dots,1)`),
+        " は入らない。零モード以外の ",
+        math(String.raw`\gamma(\theta_\mu)`),
+        " はどれも ",
+        math(String.raw`|e(0)|`),
+        " より大きい（",
+        ref("gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy"),
+        "）ので、成分を一つだけ ",
+        math(String.raw`0`),
+        " にするなら零モードの成分を ",
+        math(String.raw`0`),
+        " にするのが最も大きい。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10: V^{(−)} の F^{(−)} の側の最大固有値（SML (3.42)）を求める一連のブロックの道筋として置いた。数値検証は個々のブロックに付ける。",
+      ],
+    },
+  },
+  {
+    id: "minus_sector_selection_rule_claim_gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy",
+    kind: "claim",
+    title: { tex: String.raw`\gamma(\theta_\mu) > |e(0)| \geq e(0)\ (\mu \in \hat{\mathcal{M}}^{\circ})` },
+    labels: ["gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy"],
+    statement: [
+      paragraph([
+        ref("def_transfer_matrix_symbols"),
+        " の記号のもと ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とする。零モードを除く ",
+        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
+        "（",
+        ref("def_hat_index_set"),
+        "）について、",
+        ref("def_gamma_theta"),
+        " の ",
+        math(String.raw`\gamma`),
+        " の ",
+        math(String.raw`\theta_\mu`),
+        "（",
+        ref("def_theta_integer_momentum"),
+        "）での値と、",
+        ref("def_zero_mode_energy"),
+        " の ",
+        math(String.raw`e(0) \in \mathbb{R}`),
+        " は",
+      ]),
+      displayMath(String.raw`\gamma(\theta_\mu) > |e(0)| \geq e(0)`),
+      paragraph([
+        "を満たす（",
+        math(String.raw`|\cdot|`),
+        " は ",
+        ref("def_real_absolute_value"),
+        " の実数の絶対値）。証明は全実数上の ",
+        math(String.raw`\cos`),
+        " の性質「",
+        math(String.raw`t \in \mathbb{R}`),
+        " について ",
+        math(String.raw`\cos t \leq 1`),
+        " であり、",
+        math(String.raw`\cos t = 1`),
+        " となるのは、ある ",
+        math(String.raw`k \in \mathbb{Z}`),
+        " で ",
+        math(String.raw`t = 2\pi k_{\mathbb{R}}`),
+        " のときに限る」を前提とする（",
+        math(String.raw`k_{\mathbb{R}}`),
+        " は ",
+        ref("def_theta_integer_momentum"),
+        " の包含の記号。",
+        ref("euler_formula_cos_sin"),
+        " の前置きのとおり全実数への拡張は未整備）。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "準備。",
+        ref("def_second_dual_coupling_constant"),
+        " と ",
+        math(String.raw`K_2 > 0`),
+        " より ",
+        math(String.raw`K_2^* \in \mathbb{R}_{>0}`),
+        " である。",
+        ref("indexed_hyperbolic_abbreviations_positive"),
+        "（",
+        math(String.raw`i \to 1`),
+        "、",
+        math(String.raw`i \to 2`),
+        "）より ",
+        math(String.raw`s_1 > 0`),
+        "、",
+        math(String.raw`s_2^* > 0`),
+        " であり（",
+        math(String.raw`c_1, s_1, c_2^*, s_2^* \in \mathbb{R}`),
+        " は ",
+        ref("def_indexed_hyperbolic_abbreviations"),
+        " の略記）、",
+        math(String.raw`\mathbb{R}`),
+        " で正の数どうしの積は正（",
+        math(String.raw`\mathbb{R}`),
+        " は順序体 ",
+        ref("set_and_algebra_notation"),
+        "）なので ",
+        math(String.raw`s_1s_2^* > 0`),
+        " である。",
+        ref("gamma1_lower_bound_all_theta"),
+        "（",
+        math(String.raw`\theta \to 0`),
+        "、",
+        math(String.raw`\theta \to \theta_\mu`),
+        "）より ",
+        math(String.raw`\gamma_1(0) \geq 1`),
+        "、",
+        math(String.raw`\gamma_1(\theta_\mu) \geq 1`),
+        " なので、",
+        ref("arccosh_properties"),
+        " (2) を ",
+        math(String.raw`y \to \gamma_1(0)`),
+        " と ",
+        math(String.raw`y \to \gamma_1(\theta_\mu)`),
+        " で使える。",
+      ]),
+      paragraph([
+        "Step 1（",
+        math(String.raw`\cos\theta_\mu < 1`),
+        "）。前提より ",
+        math(String.raw`\cos\theta_\mu \leq 1`),
+        " である。",
+        math(String.raw`\cos\theta_\mu = 1`),
+        " と仮定すると、前提より ",
+        math(String.raw`\theta_\mu = 2\pi k_{\mathbb{R}}`),
+        " を満たす ",
+        math(String.raw`k \in \mathbb{Z}`),
+        " があり、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+&\frac{2\pi\,\mu_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}} = 2\pi\,k_{\mathbb R}
+&&\bigl(\because\ \blkref{def_theta_integer_momentum}\ \text{と}\ \theta_\mu = 2\pi k_{\mathbb R}\bigr)\\
+\Longrightarrow\ &\frac{\mu_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}} = k_{\mathbb R}
+&&\bigl(\because\ \text{両辺に}\ (2\pi)^{-1}\ \text{を掛ける。}2\pi > 0\ \text{は}\ \blkref{pi_is_positive}\ \text{と}\ \blkref{real_zero_less_than_two}\bigr)\\
+\Longrightarrow\ &\mu_{\mathbb R} = k_{\mathbb R}\,(M_{\mathrm{col}})_{\mathbb R}
+&&\bigl(\because\ \text{両辺に}\ (M_{\mathrm{col}})_{\mathbb R} \neq 0_{\mathbb R}\ \text{（}\blkref{def_theta_tilde}\ \text{の前置き）を掛ける}\bigr)\\
+\Longrightarrow\ &\mu = k\,M_{\mathrm{col}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr}\ \text{の}\ \iota_{\mathbb{Z}\to\mathbb{R}}\ \text{は積を保ち単射}\bigr)
+\end{aligned}`),
+      paragraph([
+        "となる。",
+        math(String.raw`k \leq 0`),
+        " なら ",
+        math(String.raw`M_{\mathrm{col}} > 0`),
+        " より ",
+        math(String.raw`\mu = kM_{\mathrm{col}} \leq 0`),
+        "、",
+        math(String.raw`k \geq 1`),
+        " なら ",
+        math(String.raw`\mu = kM_{\mathrm{col}} \geq M_{\mathrm{col}}`),
+        " であり、どちらも ",
+        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ} = \{1,\dots,M_{\mathrm{col}}-1\}`),
+        "（",
+        ref("def_hat_index_set"),
+        "）に反する。よって ",
+        math(String.raw`\cos\theta_\mu \neq 1`),
+        " であり、",
+        math(String.raw`\cos\theta_\mu \leq 1`),
+        " と合わせて ",
+        math(String.raw`\cos\theta_\mu < 1`),
+        " である。",
+      ]),
+      paragraph([
+        "Step 2（",
+        math(String.raw`\cosh|e(0)| < \cosh\gamma(\theta_\mu)`),
+        "）。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\cos\theta_\mu < 1
+&\Longrightarrow s_1s_2^*\cos\theta_\mu < s_1s_2^*\cdot 1
+&&\bigl(\because\ \text{両辺に準備の}\ s_1s_2^* > 0\ \text{を掛ける。}\mathbb{R}\ \text{は順序体}\ \blkref{set_and_algebra_notation}\bigr)\\
+&\Longrightarrow -\left(s_1s_2^*\cdot 1\right) < -\left(s_1s_2^*\cos\theta_\mu\right)
+&&\bigl(\because\ \text{両辺に}\ -1 < 0\ \text{を掛ける。向きが変わる}\bigr)\\
+&\Longrightarrow c_1c_2^* - s_1s_2^*\cdot 1 < c_1c_2^* - s_1s_2^*\cos\theta_\mu
+&&\bigl(\because\ \text{両辺に}\ c_1c_2^*\ \text{を加える。}\blkref{def_real_difference}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\cosh|e(0)|
+&= \cosh\gamma(0)
+&&\bigl(\because\ \blkref{gamma_at_zero_is_abs_zero_mode_energy}\ \text{の}\ \gamma(0) = |e(0)|\ \text{を右辺から左辺へ}\bigr)\\
+&= \cosh\left(\mathrm{arccosh}\left(\gamma_1(0)\right)\right)
+&&\bigl(\because\ \blkref{def_gamma_theta}\ (\theta \to 0)\bigr)\\
+&= \gamma_1(0)
+&&\bigl(\because\ \blkref{arccosh_properties}\ (2)\ (y \to \gamma_1(0))\bigr)\\
+&= c_1c_2^* - s_1s_2^*\cos 0
+&&\bigl(\because\ \blkref{def_gamma1_gamma2_of_theta}\ (\theta \to 0)\bigr)\\
+&= c_1c_2^* - s_1s_2^*\cdot 1
+&&\bigl(\because\ \blkref{cosine_zero}\bigr)\\
+&< c_1c_2^* - s_1s_2^*\cos\theta_\mu
+&&\bigl(\because\ \text{上の含意の鎖}\bigr)\\
+&= \gamma_1(\theta_\mu)
+&&\bigl(\because\ \blkref{def_gamma1_gamma2_of_theta}\ (\theta \to \theta_\mu)\ \text{を右辺から左辺へ}\bigr)\\
+&= \cosh\left(\mathrm{arccosh}\left(\gamma_1(\theta_\mu)\right)\right)
+&&\bigl(\because\ \blkref{arccosh_properties}\ (2)\ (y \to \gamma_1(\theta_\mu))\ \text{を右辺から左辺へ}\bigr)\\
+&= \cosh\gamma(\theta_\mu)
+&&\bigl(\because\ \blkref{def_gamma_theta}\ (\theta \to \theta_\mu)\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`),
+      paragraph([
+        "Step 3（",
+        math(String.raw`\gamma(\theta_\mu) > |e(0)| \geq e(0)`),
+        "）。",
+        ref("def_gamma_theta"),
+        " より ",
+        math(String.raw`\gamma(\theta_\mu) \in \mathbb{R}_{\geq 0}`),
+        "、",
+        ref("def_real_absolute_value"),
+        " より ",
+        math(String.raw`|e(0)| \in \mathbb{R}_{\geq 0}`),
+        " である。",
+        math(String.raw`\gamma(\theta_\mu) \leq |e(0)|`),
+        " と仮定すると、",
+        ref("cosh_monotone_on_nonnegative"),
+        "（",
+        math(String.raw`u \to \gamma(\theta_\mu),\ t \to |e(0)|`),
+        "）より ",
+        math(String.raw`\cosh\gamma(\theta_\mu) \leq \cosh|e(0)|`),
+        " であり、Step 2 の ",
+        math(String.raw`\cosh|e(0)| < \cosh\gamma(\theta_\mu)`),
+        " と合わせて、順序体 ",
+        math(String.raw`\mathbb{R}`),
+        "（",
+        ref("set_and_algebra_notation"),
+        "）の推移律から ",
+        math(String.raw`\cosh|e(0)| < \cosh|e(0)|`),
+        " となり、矛盾する。三分律より ",
+        math(String.raw`\gamma(\theta_\mu) > |e(0)|`),
+        " である。",
+        ref("real_number_is_at_most_its_absolute_value"),
+        "（",
+        math(String.raw`q \to e(0)`),
+        "）より ",
+        math(String.raw`|e(0)| \geq e(0)`),
+        " である。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10: F^{(−)} の側の最大固有値（max_odd_sector_eigenvalue_of_V_minus）で、零モード以外の成分を 0 にすると零モードの成分を 0 にするより固有値が小さくなることを示すために置いた。γ_1(θ) − γ_1(0) = s_1s_2^*(1 − cos θ) と cosh γ(0) = γ_1(0)、cosh の [0,∞) 上の単調性（cosh_monotone_on_nonnegative）による。等号が外れるのは cos θ_μ < 1 のためで、零モード θ_{M_col} = 2π では γ(θ_{M_col}) = |e(0)|（gamma_at_zero_mode）になる。数値検証: sagemath/check/gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy/。",
+      ],
+    },
+  },
+  {
+    id: "minus_sector_selection_rule_claim_each_hat_Lambda_is_eigenvalue_of_V_minus",
+    kind: "claim",
+    title: { tex: String.raw`\hat\Lambda_\epsilon \text{ は } \mathrm{im}\,\hat{Q}_\epsilon \text{ に固有ベクトルを持つ } V^{(-)} \text{ の固有値}` },
+    labels: ["each_hat_Lambda_is_eigenvalue_of_V_minus"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " とする。",
+        ref("hat_joint_eigenspace_decomposition"),
+        " の ",
+        math(String.raw`\hat{Q}_\epsilon`),
+        "、",
+        ref("def_V_minus"),
+        " の ",
+        math(String.raw`V^{(-)}`),
+        "、",
+        ref("eigenvalues_of_V_minus"),
+        " の ",
+        math(String.raw`\hat\Lambda_\epsilon \in \mathbb{R}`),
+        " について、",
+      ]),
+      displayMath(String.raw`q \neq O, \qquad \hat{Q}_\epsilon q = q, \qquad V^{(-)}q = (\hat\Lambda_\epsilon)_{\mathbb{C}}\,q`),
+      paragraph([
+        "を満たす ",
+        math(String.raw`q \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " がある（",
+        math(String.raw`O`),
+        " は ",
+        ref("def_zero_matrix"),
+        " の零ベクトル）。とくに ",
+        math(String.raw`(\hat\Lambda_\epsilon)_{\mathbb{C}}`),
+        " は ",
+        math(String.raw`V^{(-)}`),
+        " の固有値（",
+        ref("def_eigenvalue"),
+        "）であり、",
+        math(String.raw`q \in \mathrm{im}\,\hat{Q}_\epsilon`),
+        " はそれに属する固有ベクトル（",
+        ref("def_eigenvector"),
+        "）である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        ref("hat_joint_eigenspace_decomposition"),
+        " (4) より ",
+        math(String.raw`\dim_{\mathbb{C}}\mathrm{im}\,\hat{Q}_\epsilon = 1`),
+        " なので、",
+        math(String.raw`q \neq O`),
+        " を満たす ",
+        math(String.raw`q \in \mathrm{im}\,\hat{Q}_\epsilon`),
+        " が取れる。",
+        math(String.raw`q \in \mathrm{im}\,\hat{Q}_\epsilon`),
+        " なので ",
+        math(String.raw`q = \hat{Q}_\epsilon x`),
+        " を満たす ",
+        math(String.raw`x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " が取れる（数ベクトルは ",
+        ref("mat_mult"),
+        " の ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " 行 1 列の行列）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{Q}_\epsilon q
+&= \hat{Q}_\epsilon\left(\hat{Q}_\epsilon x\right)
+   &&(\because\ q = \hat{Q}_\epsilon x\ \text{の取り方}) \\
+&= \left(\hat{Q}_\epsilon\hat{Q}_\epsilon\right)x
+   &&(\because\ \blkref{mat_mult_associative}) \\
+&= \hat{Q}_\epsilon x
+   &&(\because\ \blkref{hat_joint_eigenspace_decomposition}\ \text{(1) の}\ \hat{Q}_\epsilon^2 = \hat{Q}_\epsilon) \\
+&= q
+   &&(\because\ q = \hat{Q}_\epsilon x\ \text{の取り方})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+V^{(-)}q
+&= V^{(-)}\left(\hat{Q}_\epsilon q\right)
+   &&(\because\ \text{直前の鎖の}\ \hat{Q}_\epsilon q = q\ \text{を右辺から左辺へ}) \\
+&= \left(V^{(-)}\hat{Q}_\epsilon\right)q
+   &&(\because\ \blkref{mat_mult_associative}) \\
+&= \left((\hat\Lambda_\epsilon)_{\mathbb{C}}\hat{Q}_\epsilon\right)q
+   &&(\because\ \blkref{eigenvalues_of_V_minus}\ \text{の}\ V^{(-)}\hat{Q}_\epsilon = (\hat\Lambda_\epsilon)_{\mathbb{C}}\hat{Q}_\epsilon) \\
+&= (\hat\Lambda_\epsilon)_{\mathbb{C}}\left(\hat{Q}_\epsilon q\right)
+   &&(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (a \to (\hat\Lambda_\epsilon)_{\mathbb{C}},\ A \to \hat{Q}_\epsilon,\ B \to q)) \\
+&= (\hat\Lambda_\epsilon)_{\mathbb{C}}\,q
+   &&(\because\ \text{直前の鎖の}\ \hat{Q}_\epsilon q = q)
+\end{aligned}`,
+      ),
+      paragraph([
+        "したがって ",
+        math(String.raw`q`),
+        " は ",
+        ref("def_eigenvector"),
+        " の条件 ",
+        math(String.raw`q \neq O`),
+        "、",
+        math(String.raw`V^{(-)}q = (\hat\Lambda_\epsilon)_{\mathbb{C}}q`),
+        " を満たし、",
+        ref("def_eigenvalue"),
+        " より ",
+        math(String.raw`(\hat\Lambda_\epsilon)_{\mathbb{C}}`),
+        " は ",
+        math(String.raw`V^{(-)}`),
+        " の固有値である。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10: eigenvalues_of_V_minus は V^{(−)}Q̂_ϵ = Λ̂_ϵQ̂_ϵ と「固有値はどれもある Λ̂_ϵ」を述べるが、逆に各 Λ̂_ϵ が固有値であること（im Q̂_ϵ に零でない元があること）を述べていない（本文3e のレビューで残した直し）。F^{(−)} の側の固有値の集合（odd_sector_eigenvalues_of_V_minus）に要る範囲で、(−) の側の主張として足した。固有値の重複を込めて 2^{M_col} 個であることは、ここでは述べていない。数値検証: sagemath/check/each_hat_Lambda_is_eigenvalue_of_V_minus/。",
+      ],
+    },
+  },
+  {
+    id: "minus_sector_selection_rule_definition_odd_sector_eigenvalues_of_V_minus",
+    kind: "definition",
+    title: { tex: String.raw`\mathcal{F}^{(-)} \text{ に固有ベクトルを持つ } V^{(-)} \text{ の固有値の集合 } \mathcal{E}^{(-)}` },
+    labels: ["def_odd_sector_eigenvalues_of_V_minus"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とし、",
+        ref("def_V_minus"),
+        " の ",
+        math(String.raw`V^{(-)} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " と ",
+        ref("def_odd_eigenvectors_of_epsilon"),
+        " の ",
+        math(String.raw`\mathcal{F}^{(-)}`),
+        " を用いる。",
+      ]),
+      displayMath(
+        String.raw`\mathcal{E}^{(-)} := \left\{\, \lambda \in \mathbb{C} \ \middle|\ \exists\, x \in \mathcal{F}^{(-)}:\ x \neq O\ \text{かつ}\ V^{(-)}x = \lambda x \,\right\} \subseteq \mathbb{C}`,
+      ),
+      paragraph([
+        "と定め、",
+        math(String.raw`\mathcal{F}^{(-)}`),
+        " に固有ベクトルを持つ ",
+        math(String.raw`V^{(-)}`),
+        " の固有値の集合と呼ぶ（",
+        math(String.raw`O`),
+        " は ",
+        ref("def_zero_matrix"),
+        " の零ベクトル、",
+        math(String.raw`\lambda x`),
+        " は ",
+        ref("def_matrix_scalar_multiple"),
+        " のスカラー倍）。",
+        ref("def_eigenvalue"),
+        " より、",
+        math(String.raw`\mathcal{E}^{(-)}`),
+        " の元はどれも ",
+        math(String.raw`V^{(-)}`),
+        " の固有値である。",
+      ]),
+    ],
+    proof: [],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10: 転送行列 W は F^{(−)} の上で V^{(−)} と一致する（symmetrized_transfer_matrix_on_minus_sector）ので、W の (−) の側で使う V^{(−)} の固有値はこの集合の元だけである。最大元とその値は max_odd_sector_eigenvalue_of_V_minus と value_of_max_odd_sector_eigenvalue_of_V_minus で示す。",
+      ],
+    },
+  },
+  {
+    id: "minus_sector_selection_rule_claim_odd_sector_eigenvalues_of_V_minus",
+    kind: "claim",
+    title: { tex: String.raw`\mathcal{E}^{(-)} = \left\{(\hat\Lambda_\epsilon)_{\mathbb{C}} \mid \hat\eta_\epsilon = -1\right\}` },
+    labels: ["odd_sector_eigenvalues_of_V_minus"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とする。",
+        ref("def_odd_sector_eigenvalues_of_V_minus"),
+        " の ",
+        math(String.raw`\mathcal{E}^{(-)}`),
+        "、",
+        ref("eigenvalues_of_V_minus"),
+        " の ",
+        math(String.raw`\hat\Lambda_\epsilon`),
+        "、",
+        ref("epsilon_eigenvalue_on_hat_Q"),
+        " の ",
+        math(String.raw`\hat\eta_\epsilon`),
+        " と ",
+        math(String.raw`|\epsilon|`),
+        "、",
+        ref("def_zero_mode_energy"),
+        " の ",
+        math(String.raw`e(0)`),
+        " について次が成り立つ。",
+      ]),
+      list([
+        [
+          math(String.raw`\text{(1)}\quad \mathcal{E}^{(-)} = \left\{\, (\hat\Lambda_\epsilon)_{\mathbb{C}} \ \middle|\ \epsilon \in \{0,1\}^{\hat{\mathcal{M}}},\ \hat\eta_\epsilon = -1 \,\right\}`),
+        ],
+        [
+          math(String.raw`\text{(2)}\quad e(0) \neq 0 \ \Longrightarrow\ \mathcal{E}^{(-)} = \left\{\, (\hat\Lambda_\epsilon)_{\mathbb{C}} \ \middle|\ \epsilon \in \{0,1\}^{\hat{\mathcal{M}}},\ (-1)^{M_{\mathrm{col}}-|\epsilon|} = -1 \,\right\}`),
+        ],
+        [
+          math(String.raw`\text{(3)}\quad e(0) = 0 \ \Longrightarrow\ \mathcal{E}^{(-)} = \left\{\, (\hat\Lambda_\epsilon)_{\mathbb{C}} \ \middle|\ \epsilon \in \{0,1\}^{\hat{\mathcal{M}}} \,\right\}`),
+        ],
+      ]),
+      paragraph([
+        "(2) の冪は ",
+        ref("selection_rule_of_V_minus_off_critical_point"),
+        " と同じく ",
+        ref("def_power_of_complex_number"),
+        " の ",
+        math(String.raw`\mathbb{C}`),
+        " の冪である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "準備。",
+        math(String.raw`y \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        "、",
+        math(String.raw`y \neq O`),
+        "、",
+        math(String.raw`a, b \in \mathbb{C}`),
+        " が ",
+        math(String.raw`ay = by`),
+        " を満たすなら ",
+        math(String.raw`a = b`),
+        " であることを示す。",
+        ref("def_zero_matrix"),
+        " より、",
+        math(String.raw`y \neq O`),
+        " なので ",
+        math(String.raw`y_i \neq 0_{\mathbb{C}}`),
+        " を満たす ",
+        math(String.raw`i \in \{1,\dots,2^{M_{\mathrm{col}}}\}`),
+        " がある。",
+        ref("complex_numbers_form_a_field"),
+        " より ",
+        math(String.raw`y_i`),
+        " は乗法の逆元 ",
+        math(String.raw`y_i^{-1}`),
+        " を持つ。",
+        ref("def_matrix_scalar_multiple"),
+        " より ",
+        math(String.raw`ay`),
+        " と ",
+        math(String.raw`by`),
+        " の第 ",
+        math(String.raw`i`),
+        " 成分は ",
+        math(String.raw`ay_i`),
+        " と ",
+        math(String.raw`by_i`),
+        " なので、",
+        math(String.raw`ay_i = by_i`),
+        " である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+a
+&= a\left(y_iy_i^{-1}\right)
+   &&(\because\ y_iy_i^{-1} = 1_{\mathbb{C}}\ \text{と}\ 1_{\mathbb{C}}\ \text{が乗法の単位元。}\blkref{complex_numbers_form_a_field}) \\
+&= \left(ay_i\right)y_i^{-1}
+   &&(\because\ \mathbb{C}\ \text{の乗法の結合律。}\blkref{complex_numbers_form_a_field}) \\
+&= \left(by_i\right)y_i^{-1}
+   &&(\because\ ay_i = by_i) \\
+&= b\left(y_iy_i^{-1}\right)
+   &&(\because\ \mathbb{C}\ \text{の乗法の結合律。}\blkref{complex_numbers_form_a_field}) \\
+&= b
+   &&(\because\ y_iy_i^{-1} = 1_{\mathbb{C}}\ \text{と}\ 1_{\mathbb{C}}\ \text{が乗法の単位元。}\blkref{complex_numbers_form_a_field})
+\end{aligned}`,
+      ),
+      paragraph([
+        "(1) の ",
+        math(String.raw`\supseteq`),
+        "。",
+        math(String.raw`\hat\eta_\epsilon = -1`),
+        " とする。",
+        ref("each_hat_Lambda_is_eigenvalue_of_V_minus"),
+        " より、",
+        math(String.raw`q \neq O`),
+        "、",
+        math(String.raw`\hat{Q}_\epsilon q = q`),
+        "、",
+        math(String.raw`V^{(-)}q = (\hat\Lambda_\epsilon)_{\mathbb{C}}q`),
+        " を満たす ",
+        math(String.raw`q`),
+        " がある。",
+        math(String.raw`q = \hat{Q}_\epsilon q \in \mathrm{im}\,\hat{Q}_\epsilon`),
+        " であり、",
+        ref("hat_Q_image_sector_by_eta"),
+        " (1) と ",
+        math(String.raw`\hat\eta_\epsilon = -1`),
+        " より ",
+        math(String.raw`\mathrm{im}\,\hat{Q}_\epsilon \subseteq \mathcal{F}^{(-)}`),
+        " なので ",
+        math(String.raw`q \in \mathcal{F}^{(-)}`),
+        " である。",
+        ref("def_odd_sector_eigenvalues_of_V_minus"),
+        "（",
+        math(String.raw`x \to q`),
+        "）より ",
+        math(String.raw`(\hat\Lambda_\epsilon)_{\mathbb{C}} \in \mathcal{E}^{(-)}`),
+        " である。",
+      ]),
+      paragraph([
+        "(1) の ",
+        math(String.raw`\subseteq`),
+        "。",
+        math(String.raw`\lambda \in \mathcal{E}^{(-)}`),
+        " とし、",
+        ref("def_odd_sector_eigenvalues_of_V_minus"),
+        " より ",
+        math(String.raw`x \in \mathcal{F}^{(-)}`),
+        "、",
+        math(String.raw`x \neq O`),
+        "、",
+        math(String.raw`V^{(-)}x = \lambda x`),
+        " を満たす ",
+        math(String.raw`x`),
+        " を取る。Step 1（各 ",
+        math(String.raw`\epsilon`),
+        " で ",
+        math(String.raw`(\hat\Lambda_\epsilon)_{\mathbb{C}}(\hat{Q}_\epsilon x) = \lambda(\hat{Q}_\epsilon x)`),
+        "）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(\hat\Lambda_\epsilon)_{\mathbb{C}}\left(\hat{Q}_\epsilon x\right)
+&= \left((\hat\Lambda_\epsilon)_{\mathbb{C}}\hat{Q}_\epsilon\right)x
+   &&\left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (a \to (\hat\Lambda_\epsilon)_{\mathbb{C}},\ A \to \hat{Q}_\epsilon,\ B \to x)\ \text{を右辺から左辺へ}\right) \\
+&= \left(\hat{Q}_\epsilon V^{(-)}\right)x
+   &&\left(\because\ \blkref{eigenvalues_of_V_minus}\ \text{の}\ \hat{Q}_\epsilon V^{(-)} = (\hat\Lambda_\epsilon)_{\mathbb{C}}\hat{Q}_\epsilon\ \text{を右辺から左辺へ}\right) \\
+&= \hat{Q}_\epsilon\left(V^{(-)}x\right)
+   &&\left(\because\ \blkref{mat_mult_associative}\right) \\
+&= \hat{Q}_\epsilon\left(\lambda x\right)
+   &&(\because\ V^{(-)}x = \lambda x) \\
+&= \lambda\left(\hat{Q}_\epsilon x\right)
+   &&\left(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\ (a \to \lambda,\ A \to \hat{Q}_\epsilon,\ B \to x)\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 2（",
+        math(String.raw`\hat{Q}_{\epsilon_0}x \neq O`),
+        " を満たす ",
+        math(String.raw`\epsilon_0`),
+        " がある）。全ての ",
+        math(String.raw`\epsilon`),
+        " で ",
+        math(String.raw`\hat{Q}_\epsilon x = O`),
+        " と仮定する。",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " で添字付けた和は ",
+        ref("def_sum_over_binary_words"),
+        "（",
+        math(String.raw`m \to 2^{M_{\mathrm{col}}},\ n \to 1,\ r \to M_{\mathrm{col}}`),
+        "）による。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+x &= Ix
+   &&\left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 1,\ A \to x)\ \text{を右辺から左辺へ}\right) \\
+&= \left(\sum_{\epsilon}\hat{Q}_\epsilon\right)x
+   &&\left(\because\ \blkref{hat_joint_eigenspace_decomposition}\ \text{(2) を右辺から左辺へ}\right) \\
+&= \sum_{\epsilon}\hat{Q}_\epsilon x
+   &&\left(\because\ \blkref{sum_over_binary_words_distributes_in_left_factor}\ (m,n \to 2^{M_{\mathrm{col}}},\ p \to 1,\ r \to M_{\mathrm{col}},\ X_\epsilon \to \hat{Q}_\epsilon,\ C \to x)\right) \\
+&= \hat{Q}_{(1,\dots,1)}x
+   &&\left(\because\ \blkref{sum_over_binary_words_with_one_nonzero_term}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 1,\ r \to M_{\mathrm{col}},\ \epsilon' \to (1,\dots,1),\ B_\epsilon \to \hat{Q}_\epsilon x)\text{。前提は仮定の}\ \hat{Q}_\epsilon x = O\right) \\
+&= O
+   &&(\because\ \text{仮定の}\ \hat{Q}_\epsilon x = O\ (\epsilon \to (1,\dots,1)))
+\end{aligned}`,
+      ),
+      paragraph([
+        "となり、",
+        math(String.raw`x \neq O`),
+        " に反する。よって ",
+        math(String.raw`\hat{Q}_{\epsilon_0}x \neq O`),
+        " を満たす ",
+        math(String.raw`\epsilon_0`),
+        " がある。",
+        math(String.raw`y := \hat{Q}_{\epsilon_0}x`),
+        " とおく。",
+      ]),
+      paragraph([
+        "Step 3（",
+        math(String.raw`\lambda = (\hat\Lambda_{\epsilon_0})_{\mathbb{C}}`),
+        "）。Step 1（",
+        math(String.raw`\epsilon \to \epsilon_0`),
+        "）より ",
+        math(String.raw`(\hat\Lambda_{\epsilon_0})_{\mathbb{C}}y = \lambda y`),
+        " であり、",
+        math(String.raw`y \neq O`),
+        " なので、準備（",
+        math(String.raw`a \to (\hat\Lambda_{\epsilon_0})_{\mathbb{C}},\ b \to \lambda`),
+        "）より ",
+        math(String.raw`(\hat\Lambda_{\epsilon_0})_{\mathbb{C}} = \lambda`),
+        " である。",
+      ]),
+      paragraph([
+        "Step 4（",
+        math(String.raw`\hat\eta_{\epsilon_0} = -1`),
+        "）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\varepsilon y
+&= \varepsilon\left(\hat{Q}_{\epsilon_0}x\right)
+   &&(\because\ y\ \text{の置き方}) \\
+&= \left(\varepsilon\hat{Q}_{\epsilon_0}\right)x
+   &&(\because\ \blkref{mat_mult_associative}) \\
+&= \left(\hat{Q}_{\epsilon_0}\varepsilon\right)x
+   &&(\because\ \blkref{epsilon_anticommutes_with_hat_Z_Y}\ \text{(4) の}\ \varepsilon\hat{Q}_\epsilon = \hat{Q}_\epsilon\varepsilon\ (\epsilon \to \epsilon_0)) \\
+&= \hat{Q}_{\epsilon_0}\left(\varepsilon x\right)
+   &&(\because\ \blkref{mat_mult_associative}) \\
+&= \hat{Q}_{\epsilon_0}\left(-x\right)
+   &&(\because\ x \in \mathcal{F}^{(-)}\ \text{と}\ \blkref{def_odd_eigenvectors_of_epsilon}) \\
+&= \hat{Q}_{\epsilon_0}\left((-1_{\mathbb{C}})x\right)
+   &&(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}\ (A \to x)) \\
+&= (-1_{\mathbb{C}})\left(\hat{Q}_{\epsilon_0}x\right)
+   &&(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\ (a \to -1_{\mathbb{C}},\ A \to \hat{Q}_{\epsilon_0},\ B \to x)) \\
+&= (-1_{\mathbb{C}})\,y
+   &&(\because\ y\ \text{の置き方})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+\varepsilon y
+&= \varepsilon\left(\hat{Q}_{\epsilon_0}x\right)
+   &&(\because\ y\ \text{の置き方}) \\
+&= \left(\varepsilon\hat{Q}_{\epsilon_0}\right)x
+   &&(\because\ \blkref{mat_mult_associative}) \\
+&= \left(\hat\eta_{\epsilon_0}\hat{Q}_{\epsilon_0}\right)x
+   &&(\because\ \blkref{epsilon_eigenvalue_on_hat_Q}\ \text{(1)}\ (\epsilon \to \epsilon_0)) \\
+&= \hat\eta_{\epsilon_0}\left(\hat{Q}_{\epsilon_0}x\right)
+   &&(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (a \to \hat\eta_{\epsilon_0},\ A \to \hat{Q}_{\epsilon_0},\ B \to x)) \\
+&= \hat\eta_{\epsilon_0}\,y
+   &&(\because\ y\ \text{の置き方})
+\end{aligned}`,
+      ),
+      paragraph([
+        "二つの鎖より ",
+        math(String.raw`\hat\eta_{\epsilon_0}y = (-1_{\mathbb{C}})y`),
+        " であり、",
+        math(String.raw`y \neq O`),
+        " なので、準備（",
+        math(String.raw`a \to \hat\eta_{\epsilon_0},\ b \to -1_{\mathbb{C}}`),
+        "）より ",
+        math(String.raw`\hat\eta_{\epsilon_0} = -1`),
+        " である。Step 3 と合わせて、",
+        math(String.raw`\lambda = (\hat\Lambda_{\epsilon_0})_{\mathbb{C}}`),
+        " かつ ",
+        math(String.raw`\hat\eta_{\epsilon_0} = -1`),
+        " なので、",
+        math(String.raw`\lambda`),
+        " は (1) の右辺の集合の元である。",
+      ]),
+      paragraph([
+        "(2)。",
+        math(String.raw`e(0) \neq 0`),
+        " なので、",
+        ref("selection_rule_of_V_minus_off_critical_point"),
+        " (2) より全ての ",
+        math(String.raw`\epsilon`),
+        " で ",
+        math(String.raw`\hat\eta_\epsilon = (-1)^{M_{\mathrm{col}}-|\epsilon|}`),
+        " であり、条件 ",
+        math(String.raw`\hat\eta_\epsilon = -1`),
+        " は ",
+        math(String.raw`(-1)^{M_{\mathrm{col}}-|\epsilon|} = -1`),
+        " と同じである。これを (1) の右辺の条件に入れる。",
+      ]),
+      paragraph([
+        "(3)。",
+        math(String.raw`\subseteq`),
+        " は (1) から従う。",
+        math(String.raw`\supseteq`),
+        "。",
+        math(String.raw`\epsilon' \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " を任意に取る。",
+        math(String.raw`e(0) = 0`),
+        " なので、",
+        ref("selection_rule_of_V_minus_at_critical_point"),
+        " の最後の主張より、",
+        math(String.raw`\hat\Lambda_{\epsilon''} = \hat\Lambda_{\epsilon'}`),
+        " かつ ",
+        math(String.raw`\mathrm{im}\,\hat{Q}_{\epsilon''} \subseteq \mathcal{F}^{(-)}`),
+        " を満たす ",
+        math(String.raw`\epsilon''`),
+        " がある。",
+        ref("hat_Q_image_sector_by_eta"),
+        " (1) より ",
+        math(String.raw`\hat\eta_{\epsilon''} = -1`),
+        " なので、(1) より ",
+        math(String.raw`(\hat\Lambda_{\epsilon'})_{\mathbb{C}} = (\hat\Lambda_{\epsilon''})_{\mathbb{C}} \in \mathcal{E}^{(-)}`),
+        " である。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10: F^{(−)} に固有ベクトルを持つ V^{(−)} の固有値を、選択則の符号 η̂_ϵ で決めた。⊇ は each_hat_Lambda_is_eigenvalue_of_V_minus の固有ベクトルが hat_Q_image_sector_by_eta で F^{(−)} に入ることから、⊆ は固有ベクトル x の成分 Q̂_ϵx の零でないものを取り、その ϵ の Λ̂_ϵ と η̂_ϵ を ε と Q̂_ϵ の可換性から決める。e(0) ≠ 0 では ε_μ = 0 の個数が奇数の ϵ の値だけが現れ、臨界点 e(0) = 0 では全ての Λ̂_ϵ が現れる。数値検証: sagemath/check/odd_sector_eigenvalues_of_V_minus/。",
+      ],
+    },
+  },
+  {
+    id: "minus_sector_selection_rule_theorem_max_odd_sector_eigenvalue_of_V_minus",
+    kind: "theorem",
+    title: { tex: String.raw`\mathcal{E}^{(-)} \text{ の最大元は } (\hat\Lambda_{(1,\dots,1,0)})_{\mathbb{C}}` },
+    labels: ["max_odd_sector_eigenvalue_of_V_minus"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とする。",
+        math(String.raw`\epsilon^{\circ} \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " を ",
+        math(String.raw`\epsilon^{\circ}_\mu := 1\ (\mu \in \hat{\mathcal{M}}^{\circ})`),
+        "、",
+        math(String.raw`\epsilon^{\circ}_{M_{\mathrm{col}}} := 0`),
+        " で定める（",
+        math(String.raw`\epsilon^{\circ} = (1,\dots,1,0)`),
+        "。",
+        math(String.raw`\hat{\mathcal{M}}^{\circ}`),
+        " は ",
+        ref("def_hat_index_set"),
+        "）。",
+        ref("def_odd_sector_eigenvalues_of_V_minus"),
+        " の ",
+        math(String.raw`\mathcal{E}^{(-)}`),
+        "、",
+        ref("eigenvalues_of_V_minus"),
+        " の ",
+        math(String.raw`\hat\Lambda_\epsilon`),
+        "、",
+        ref("epsilon_eigenvalue_on_hat_Q"),
+        " の ",
+        math(String.raw`\hat\eta_\epsilon`),
+        " について次が成り立つ。",
+      ]),
+      list([
+        [math(String.raw`\text{(1)}\quad (\hat\Lambda_{\epsilon^{\circ}})_{\mathbb{C}} \in \mathcal{E}^{(-)}`)],
+        [
+          math(String.raw`\text{(2)}\quad \lambda \in \mathcal{E}^{(-)} \ \Longrightarrow\ \exists\,\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}:\ \hat\eta_\epsilon = -1,\ \lambda = (\hat\Lambda_\epsilon)_{\mathbb{C}},\ \hat\Lambda_\epsilon \leq \hat\Lambda_{\epsilon^{\circ}}`),
+        ],
+      ]),
+      paragraph([
+        "すなわち、",
+        math(String.raw`\mathcal{E}^{(-)}`),
+        " の元はどれも実数の ",
+        ref("inclusion_rr_to_cc"),
+        " による像であり、その実数の中で最大のものは ",
+        math(String.raw`\hat\Lambda_{\epsilon^{\circ}}`),
+        " である。これは臨界点 ",
+        math(String.raw`e(0) = 0`),
+        "（",
+        ref("def_zero_mode_energy"),
+        "）を含む全ての ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        " で成り立つ。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "準備。",
+        math(String.raw`a := (2\sinh 2K_2)^{M_{\mathrm{col}}/2}`),
+        " とおく。",
+        ref("def_indexed_hyperbolic_abbreviations"),
+        "（",
+        math(String.raw`i \to 2`),
+        "）の ",
+        math(String.raw`s_2 = \sinh 2K_2`),
+        " と ",
+        ref("def_second_transfer_matrix_prefactor"),
+        " より ",
+        math(String.raw`a \in \mathbb{R}_{>0}`),
+        " である。",
+        ref("eigenvalues_of_hat_Vprime"),
+        " の ",
+        math(String.raw`\hat{g}(\delta) = \sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\delta_\mu - \tfrac12\right)`),
+        " と ",
+        ref("eigenvalues_of_V_minus"),
+        " の ",
+        math(String.raw`\hat\Lambda_\delta`),
+        " の定義より、全ての ",
+        math(String.raw`\delta \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " で ",
+        math(String.raw`\hat\Lambda_\delta = a\exp(\hat{g}(\delta))`),
+        " である。",
+        math(String.raw`\epsilon^{\circ}`),
+        " の成分のうち ",
+        math(String.raw`1`),
+        " は ",
+        math(String.raw`M_{\mathrm{col}}-1`),
+        " 個なので ",
+        math(String.raw`|\epsilon^{\circ}| = M_{\mathrm{col}}-1`),
+        " である。",
+      ]),
+      paragraph([
+        "(1)。",
+        math(String.raw`e(0) \neq 0`),
+        " の場合。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(-1)^{M_{\mathrm{col}}-|\epsilon^{\circ}|}
+&= (-1)^{1}
+   &&(\because\ |\epsilon^{\circ}| = M_{\mathrm{col}}-1) \\
+&= (-1)^{0}\,(-1)
+   &&(\because\ \blkref{def_power_of_complex_number}\ \text{の帰納の段}) \\
+&= 1_{\mathbb{C}}\,(-1)
+   &&(\because\ \blkref{def_power_of_complex_number}\ \text{の}\ z^0 := 1_{\mathbb{C}}) \\
+&= -1
+   &&(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field})
+\end{aligned}`,
+      ),
+      paragraph([
+        "なので、",
+        ref("odd_sector_eigenvalues_of_V_minus"),
+        " (2) より ",
+        math(String.raw`(\hat\Lambda_{\epsilon^{\circ}})_{\mathbb{C}} \in \mathcal{E}^{(-)}`),
+        " である。",
+        math(String.raw`e(0) = 0`),
+        " の場合は、",
+        ref("odd_sector_eigenvalues_of_V_minus"),
+        " (3) より ",
+        math(String.raw`(\hat\Lambda_{\epsilon^{\circ}})_{\mathbb{C}} \in \mathcal{E}^{(-)}`),
+        " である。",
+      ]),
+      paragraph([
+        "(2)。",
+        math(String.raw`\lambda \in \mathcal{E}^{(-)}`),
+        " とする。",
+        ref("odd_sector_eigenvalues_of_V_minus"),
+        " (1) より、",
+        math(String.raw`\hat\eta_\epsilon = -1`),
+        " かつ ",
+        math(String.raw`\lambda = (\hat\Lambda_\epsilon)_{\mathbb{C}}`),
+        " を満たす ",
+        math(String.raw`\epsilon`),
+        " がある。この ",
+        math(String.raw`\epsilon`),
+        " について ",
+        math(String.raw`\hat\Lambda_\epsilon \leq \hat\Lambda_{\epsilon^{\circ}}`),
+        " を示す。",
+        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
+        " について ",
+        math(String.raw`a_\mu := \gamma(\theta_\mu)\left(1 - \epsilon_\mu\right) \in \mathbb{R}`),
+        " とおく。",
+        ref("gamma_theta_integer_momentum_positive"),
+        " より ",
+        math(String.raw`\gamma(\theta_\mu) > 0`),
+        "、",
+        math(String.raw`\epsilon_\mu \in \{0,1\}`),
+        " より ",
+        math(String.raw`1 - \epsilon_\mu \in \{0,1\}`),
+        " なので、",
+        math(String.raw`a_\mu \geq 0`),
+        " である。",
+        math(String.raw`S^{\circ} := \sum_{\mu=1}^{M_{\mathrm{col}}-1} a_\mu \in \mathbb{R}`),
+        "（",
+        ref("def_finite_sum_of_real_numbers"),
+        "、",
+        math(String.raw`m \to M_{\mathrm{col}}-1 \geq 1`),
+        "）とおく。",
+        ref("finite_sum_of_nonnegative_reals_is_at_least_each_term"),
+        "（",
+        math(String.raw`m \to M_{\mathrm{col}}-1`),
+        "）より、全ての ",
+        math(String.raw`k \in \hat{\mathcal{M}}^{\circ}`),
+        " で ",
+        math(String.raw`S^{\circ} \geq a_k`),
+        " であり、とくに ",
+        math(String.raw`S^{\circ} \geq a_1 \geq 0`),
+        " である。",
+      ]),
+      paragraph([
+        "Step 1（",
+        math(String.raw`\hat{g}(\epsilon^{\circ}) - \hat{g}(\epsilon) = S^{\circ} - e(0)\,\epsilon_{M_{\mathrm{col}}}`),
+        "）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{g}(\epsilon^{\circ}) - \hat{g}(\epsilon)
+&= \sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\epsilon^{\circ}_\mu - \tfrac12\right) - \sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)
+   &&(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{の}\ \hat{g}\ \text{の定義を 2 か所へ同時適用}) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}}\Bigl(\hat\varepsilon_\mu\left(\epsilon^{\circ}_\mu - \tfrac12\right) - \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)
+   &&\bigl(\because\ \blkref{finite_sum_of_real_differences}\ (m \to M_{\mathrm{col}})\ \text{を右辺から左辺へ}\bigr) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\Bigl(\left(\epsilon^{\circ}_\mu - \tfrac12\right) - \left(\epsilon_\mu - \tfrac12\right)\Bigr)
+   &&(\because\ \mathbb{R}\ \text{の分配律を各項へ同時適用。}\blkref{set_and_algebra_notation}) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\epsilon^{\circ}_\mu - \epsilon_\mu\right)
+   &&(\because\ \mathbb{R}\ \text{で}\ (p - \tfrac12) - (r - \tfrac12) = p - r\ \text{を各項へ同時適用。}\blkref{set_and_algebra_notation}) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\hat\varepsilon_\mu\left(\epsilon^{\circ}_\mu - \epsilon_\mu\right) + \hat\varepsilon_{M_{\mathrm{col}}}\left(\epsilon^{\circ}_{M_{\mathrm{col}}} - \epsilon_{M_{\mathrm{col}}}\right)
+   &&\bigl(\because\ \blkref{def_finite_sum_of_real_numbers}\ \text{の帰納の段}\ (m \to M_{\mathrm{col}}-1)\bigr) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu)\left(1 - \epsilon_\mu\right) + e(0)\left(0 - \epsilon_{M_{\mathrm{col}}}\right)
+   &&(\because\ \blkref{def_hat_epsilon}\ \text{と}\ \epsilon^{\circ}\ \text{の定義を各項へ同時適用}) \\
+&= S^{\circ} + e(0)\left(0 - \epsilon_{M_{\mathrm{col}}}\right)
+   &&(\because\ a_\mu,\ S^{\circ}\ \text{の置き方}) \\
+&= S^{\circ} - e(0)\,\epsilon_{M_{\mathrm{col}}}
+   &&(\because\ \mathbb{R}\ \text{で}\ e(0)(0 - p) = -(e(0)p)\ \text{と}\ \blkref{def_real_difference}\ \text{を右辺から左辺へ。}\blkref{set_and_algebra_notation})
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 2（",
+        math(String.raw`\hat{g}(\epsilon) \leq \hat{g}(\epsilon^{\circ})`),
+        "）。",
+        math(String.raw`D := \hat{g}(\epsilon^{\circ}) - \hat{g}(\epsilon)`),
+        " とおき、",
+        math(String.raw`D \geq 0`),
+        " を三つの場合に分けて示す。",
+        math(String.raw`\epsilon_{M_{\mathrm{col}}} = 0`),
+        " の場合。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+D
+&= S^{\circ} - e(0)\cdot 0
+   &&(\because\ \text{Step 1 と}\ \epsilon_{M_{\mathrm{col}}} = 0) \\
+&= S^{\circ} - 0
+   &&\bigl(\because\ \blkref{real_times_zero_is_zero}\ (x \to e(0))\bigr) \\
+&= S^{\circ}
+   &&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to S^{\circ})\bigr) \\
+&\geq 0
+   &&(\because\ \text{準備の}\ S^{\circ} \geq 0)
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`\epsilon_{M_{\mathrm{col}}} = 1`),
+        " かつ ",
+        math(String.raw`e(0) \leq 0`),
+        " の場合。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+D
+&= S^{\circ} - e(0)\cdot 1
+   &&(\because\ \text{Step 1 と}\ \epsilon_{M_{\mathrm{col}}} = 1) \\
+&= S^{\circ} - e(0)
+   &&(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元。}\blkref{set_and_algebra_notation}) \\
+&\geq 0 - e(0)
+   &&(\because\ \text{準備の}\ S^{\circ} \geq 0\ \text{の両辺から}\ e(0)\ \text{を引く}) \\
+&= -e(0)
+   &&(\because\ \blkref{def_real_difference}\ \text{と}\ 0\ \text{が加法の単位元。}\blkref{set_and_algebra_notation}) \\
+&\geq 0
+   &&(\because\ e(0) \leq 0\ \text{の両辺に}\ -1 < 0\ \text{を掛ける。向きが変わる})
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`\epsilon_{M_{\mathrm{col}}} = 1`),
+        " かつ ",
+        math(String.raw`e(0) > 0`),
+        " の場合。",
+        math(String.raw`e(0) \neq 0`),
+        " なので、",
+        ref("selection_rule_of_V_minus_off_critical_point"),
+        " (1) より ",
+        math(String.raw`\hat\eta_{(1,\dots,1)} = +1`),
+        " である。",
+        math(String.raw`\hat\eta_\epsilon = -1`),
+        " と ",
+        math(String.raw`+1 \neq -1`),
+        "（実部の ",
+        math(String.raw`1 \neq -1`),
+        " による）より ",
+        math(String.raw`\epsilon \neq (1,\dots,1)`),
+        " なので、",
+        math(String.raw`\epsilon_{\mu_0} = 0`),
+        " を満たす ",
+        math(String.raw`\mu_0 \in \hat{\mathcal{M}}`),
+        " があり、",
+        math(String.raw`\epsilon_{M_{\mathrm{col}}} = 1`),
+        " より ",
+        math(String.raw`\mu_0 \neq M_{\mathrm{col}}`),
+        "、すなわち ",
+        math(String.raw`\mu_0 \in \hat{\mathcal{M}}^{\circ}`),
+        " である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+D
+&= S^{\circ} - e(0)\cdot 1
+   &&(\because\ \text{Step 1 と}\ \epsilon_{M_{\mathrm{col}}} = 1) \\
+&= S^{\circ} - e(0)
+   &&(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元。}\blkref{set_and_algebra_notation}) \\
+&\geq a_{\mu_0} - e(0)
+   &&(\because\ \text{準備の}\ S^{\circ} \geq a_{\mu_0}\ \text{の両辺から}\ e(0)\ \text{を引く}) \\
+&= \gamma(\theta_{\mu_0})\left(1 - 0\right) - e(0)
+   &&(\because\ a_{\mu_0}\ \text{の置き方と}\ \epsilon_{\mu_0} = 0) \\
+&= \gamma(\theta_{\mu_0}) - e(0)
+   &&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to 1)\ \text{と}\ 1\ \text{が乗法の単位元}\bigr) \\
+&> |e(0)| - e(0)
+   &&\bigl(\because\ \blkref{gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy}\ (\mu \to \mu_0)\ \text{の両辺から}\ e(0)\ \text{を引く}\bigr) \\
+&= e(0) - e(0)
+   &&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{の}\ q \geq 0\ \text{の場合}\ (q \to e(0))\bigr) \\
+&= 0
+   &&(\because\ \blkref{def_real_difference}\ \text{と加法の逆元。}\blkref{set_and_algebra_notation})
+\end{aligned}`,
+      ),
+      paragraph([
+        "どの場合も ",
+        math(String.raw`D \geq 0`),
+        " なので ",
+        math(String.raw`\hat{g}(\epsilon) \leq \hat{g}(\epsilon^{\circ})`),
+        " である（両辺に ",
+        math(String.raw`\hat{g}(\epsilon)`),
+        " を加える）。",
+      ]),
+      paragraph([
+        "Step 3（",
+        math(String.raw`\hat\Lambda_\epsilon \leq \hat\Lambda_{\epsilon^{\circ}}`),
+        "）。",
+        math(String.raw`\hat{g}(\epsilon) < \hat{g}(\epsilon^{\circ})`),
+        " なら ",
+        ref("real_exp_strictly_increasing"),
+        "（",
+        math(String.raw`x \to \hat{g}(\epsilon),\ y \to \hat{g}(\epsilon^{\circ})`),
+        "）より ",
+        math(String.raw`\exp(\hat{g}(\epsilon)) < \exp(\hat{g}(\epsilon^{\circ}))`),
+        "、",
+        math(String.raw`\hat{g}(\epsilon) = \hat{g}(\epsilon^{\circ})`),
+        " なら ",
+        math(String.raw`\exp(\hat{g}(\epsilon)) = \exp(\hat{g}(\epsilon^{\circ}))`),
+        " なので、",
+        math(String.raw`\exp(\hat{g}(\epsilon)) \leq \exp(\hat{g}(\epsilon^{\circ}))`),
+        " である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat\Lambda_\epsilon
+&= a\exp(\hat{g}(\epsilon))
+   &&(\because\ \text{準備の}\ \hat\Lambda_\delta = a\exp(\hat{g}(\delta))\ (\delta \to \epsilon)) \\
+&\leq a\exp(\hat{g}(\epsilon^{\circ}))
+   &&(\because\ \exp(\hat{g}(\epsilon)) \leq \exp(\hat{g}(\epsilon^{\circ}))\ \text{の両辺に}\ a > 0\ \text{を掛ける}) \\
+&= \hat\Lambda_{\epsilon^{\circ}}
+   &&(\because\ \text{準備の}\ \hat\Lambda_\delta = a\exp(\hat{g}(\delta))\ (\delta \to \epsilon^{\circ})\ \text{を右辺から左辺へ})
+\end{aligned}`,
+      ),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10: (+) の側の max_eigenvalue_of_V_plus_simple (1)(2) に当たる主張を、(−) の側で F^{(−)} に固有ベクトルを持つ固有値に限って置いた。比べる ϵ は odd_sector_eigenvalues_of_V_minus の η̂_ϵ = −1 のものだけで、ĝ(ϵ°) − ĝ(ϵ) = S° − e(0)ϵ_M を ϵ_M と e(0) の符号で三つに分けた。ϵ_M = 0 なら零モードの項が消え、ϵ_M = 1 かつ e(0) ≤ 0（臨界点を含む）なら −e(0) ≥ 0 で足り、ϵ_M = 1 かつ e(0) > 0 では選択則で ϵ ≠ (1,…,1) なので零モード以外のどこかが 0 で、そこで γ(θ_{μ_0}) > |e(0)| = e(0) を使う。最大元が単純かどうかはここでは述べていない。数値検証: sagemath/check/max_odd_sector_eigenvalue_of_V_minus/。",
+      ],
+    },
+  },
+  {
+    id: "minus_sector_selection_rule_theorem_value_of_max_odd_sector_eigenvalue_of_V_minus",
+    kind: "theorem",
+    standing: "mainTheorem",
+    title: { tex: String.raw`\hat\Lambda_{(1,\dots,1,0)} = \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)` },
+    labels: ["value_of_max_odd_sector_eigenvalue_of_V_minus"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とし、",
+        math(String.raw`\epsilon^{\circ} = (1,\dots,1,0)`),
+        " を ",
+        ref("max_odd_sector_eigenvalue_of_V_minus"),
+        " のものとする。",
+        ref("def_Lambda_delta_M"),
+        " の ",
+        math(String.raw`\Lambda^{(\delta)}_{M_{\mathrm{col}}}`),
+        " の ",
+        math(String.raw`\delta = 0`),
+        " の値 ",
+        math(String.raw`\Lambda^{(0)}_{M_{\mathrm{col}}} \in \mathbb{R}`),
+        "、",
+        ref("eigenvalues_of_V_minus"),
+        " の ",
+        math(String.raw`\hat\Lambda_{\epsilon^{\circ}}`),
+        "、",
+        ref("def_zero_mode_energy"),
+        " の ",
+        math(String.raw`e(0)`),
+        " と ",
+        ref("def_real_absolute_value"),
+        " の ",
+        math(String.raw`|e(0)|`),
+        " について次が成り立つ。",
+      ]),
+      list([
+        [
+          math(String.raw`\text{(1)}\quad \Lambda^{(0)}_{M_{\mathrm{col}}} = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) + |e(0)|\Bigr)\right)`),
+        ],
+        [
+          math(String.raw`\text{(2)}\quad \hat\Lambda_{\epsilon^{\circ}} = \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)`),
+        ],
+        [
+          math(String.raw`\text{(3)}\quad e(0) \leq 0 \ \Longrightarrow\ \hat\Lambda_{\epsilon^{\circ}} = \Lambda^{(0)}_{M_{\mathrm{col}}},
+\qquad e(0) \geq 0 \ \Longrightarrow\ \hat\Lambda_{\epsilon^{\circ}} = \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\bigl(-e(0)\bigr)`),
+        ],
+      ]),
+      paragraph([
+        "(1) の ",
+        math(String.raw`\theta_\mu`),
+        " は ",
+        ref("def_theta_integer_momentum"),
+        " の整数運動量、",
+        math(String.raw`\gamma`),
+        " は ",
+        ref("def_gamma_theta"),
+        " で、零モード ",
+        math(String.raw`\mu = M_{\mathrm{col}}`),
+        " の項は ",
+        math(String.raw`\gamma(\theta_{M_{\mathrm{col}}}) = |e(0)|`),
+        "（",
+        ref("gamma_at_zero_mode"),
+        "）として入っている。",
+        ref("max_odd_sector_eigenvalue_of_V_minus"),
+        " より、(2) の値が ",
+        math(String.raw`\mathcal{F}^{(-)}`),
+        " に固有ベクトルを持つ ",
+        math(String.raw`V^{(-)}`),
+        " の固有値の最大である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "準備。",
+        math(String.raw`0 \in [0,1)`),
+        " なので ",
+        ref("def_Theta_delta_M"),
+        "・",
+        ref("def_Lambda_delta_M"),
+        " を ",
+        math(String.raw`\delta \to 0`),
+        " で使える。",
+        math(String.raw`a := (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`S^{\circ} := \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) \in \mathbb{R}`),
+        "（",
+        ref("def_finite_sum_of_real_numbers"),
+        "、",
+        math(String.raw`m \to M_{\mathrm{col}}-1 \geq 1`),
+        "）とおく。",
+        ref("max_odd_sector_eigenvalue_of_V_minus"),
+        " の証明の準備と同じく、",
+        ref("eigenvalues_of_hat_Vprime"),
+        " の ",
+        math(String.raw`\hat{g}`),
+        " と ",
+        ref("eigenvalues_of_V_minus"),
+        " の定義より ",
+        math(String.raw`\hat\Lambda_{\epsilon^{\circ}} = a\exp(\hat{g}(\epsilon^{\circ}))`),
+        " である。",
+      ]),
+      paragraph([
+        "Step 1（",
+        math(String.raw`\theta^{(0)}_{M_{\mathrm{col}},\mu} = \theta_\mu`),
+        "、",
+        math(String.raw`\mu \in \{1,\dots,M_{\mathrm{col}}\}`),
+        "）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\theta^{(0)}_{M_{\mathrm{col}},\mu}
+&= \frac{2\pi\left(\mu_{\mathbb R} - 0\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+   &&\bigl(\because\ \blkref{def_Theta_delta_M}\ (\delta \to 0)\bigr) \\
+&= \frac{2\pi\,\mu_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
+   &&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to \mu_{\mathbb R})\bigr) \\
+&= \theta_\mu
+   &&\bigl(\because\ \blkref{def_theta_integer_momentum}\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 2（",
+        math(String.raw`\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(0)}_{M_{\mathrm{col}},\mu}\bigr) = S^{\circ} + |e(0)|`),
+        "）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(0)}_{M_{\mathrm{col}},\mu}\bigr)
+&= \sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\theta_\mu)
+   &&(\because\ \text{Step 1 を各項へ同時適用}) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) + \gamma(\theta_{M_{\mathrm{col}}})
+   &&\bigl(\because\ \blkref{def_finite_sum_of_real_numbers}\ \text{の帰納の段}\ (m \to M_{\mathrm{col}}-1)\bigr) \\
+&= S^{\circ} + \gamma(\theta_{M_{\mathrm{col}}})
+   &&(\because\ S^{\circ}\ \text{の置き方}) \\
+&= S^{\circ} + |e(0)|
+   &&(\because\ \blkref{gamma_at_zero_mode})
+\end{aligned}`,
+      ),
+      paragraph(["(1)。"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\Lambda^{(0)}_{M_{\mathrm{col}}}
+&= a\exp\!\left(\frac12\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(0)}_{M_{\mathrm{col}},\mu}\bigr)\right)
+   &&\bigl(\because\ \blkref{def_Lambda_delta_M}\ (\delta \to 0)\ \text{と}\ a\ \text{の置き方}\bigr) \\
+&= a\exp\!\left(\frac12\left(S^{\circ} + |e(0)|\right)\right)
+   &&(\because\ \text{Step 2}) \\
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) + |e(0)|\Bigr)\right)
+   &&(\because\ a,\ S^{\circ}\ \text{の置き方})
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 3（",
+        math(String.raw`\hat{g}(\epsilon^{\circ}) = \tfrac12S^{\circ} - \tfrac12e(0)`),
+        "）。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat{g}(\epsilon^{\circ})
+&= \sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\epsilon^{\circ}_\mu - \tfrac12\right)
+   &&(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{の}\ \hat{g}\ \text{の定義}) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\hat\varepsilon_\mu\left(\epsilon^{\circ}_\mu - \tfrac12\right) + \hat\varepsilon_{M_{\mathrm{col}}}\left(\epsilon^{\circ}_{M_{\mathrm{col}}} - \tfrac12\right)
+   &&\bigl(\because\ \blkref{def_finite_sum_of_real_numbers}\ \text{の帰納の段}\ (m \to M_{\mathrm{col}}-1)\bigr) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu)\left(1 - \tfrac12\right) + e(0)\left(0 - \tfrac12\right)
+   &&(\because\ \blkref{def_hat_epsilon}\ \text{と}\ \epsilon^{\circ}\ \text{の定義を各項へ同時適用}) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu)\cdot\tfrac12 + e(0)\left(0 - \tfrac12\right)
+   &&(\because\ \blkref{real_one_minus_half_is_half}\ \text{を各項へ同時適用}) \\
+&= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\tfrac12\,\gamma(\theta_\mu) + e(0)\left(0 - \tfrac12\right)
+   &&(\because\ \mathbb{R}\ \text{の乗法の交換律を各項へ同時適用。}\blkref{set_and_algebra_notation}) \\
+&= \tfrac12\sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu) + e(0)\left(0 - \tfrac12\right)
+   &&\bigl(\because\ \blkref{finite_sum_of_real_scalar_multiples}\ (m \to M_{\mathrm{col}}-1,\ c \to \tfrac12)\bigr) \\
+&= \tfrac12S^{\circ} + e(0)\left(0 - \tfrac12\right)
+   &&(\because\ S^{\circ}\ \text{の置き方}) \\
+&= \tfrac12S^{\circ} + e(0)\left(-\tfrac12\right)
+   &&(\because\ \blkref{def_real_difference}\ \text{と}\ 0\ \text{が加法の単位元。}\blkref{set_and_algebra_notation}) \\
+&= \tfrac12S^{\circ} + \left(-\left(e(0)\cdot\tfrac12\right)\right)
+   &&\bigl(\because\ \blkref{real_times_negation_is_negation_of_product}\ (x \to e(0),\ t \to \tfrac12)\bigr) \\
+&= \tfrac12S^{\circ} - \tfrac12e(0)
+   &&(\because\ \mathbb{R}\ \text{の乗法の交換律と}\ \blkref{def_real_difference}\ \text{を右辺から左辺へ})
+\end{aligned}`,
+      ),
+      paragraph(["(2)。"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat\Lambda_{\epsilon^{\circ}}
+&= a\exp(\hat{g}(\epsilon^{\circ}))
+   &&(\because\ \text{準備}) \\
+&= a\exp\!\left(\tfrac12S^{\circ} - \tfrac12e(0)\right)
+   &&(\because\ \text{Step 3}) \\
+&= a\exp\!\left(\tfrac12\left(S^{\circ} + |e(0)|\right) + \left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)\right)
+   &&(\because\ \mathbb{R}\ \text{の分配律・加法の結合律・交換律と}\ \tfrac12|e(0)| + \bigl(-\tfrac12|e(0)|\bigr) = 0\text{。}\blkref{set_and_algebra_notation}) \\
+&= a\left(\exp\!\left(\tfrac12\left(S^{\circ} + |e(0)|\right)\right)\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)\right)
+   &&\bigl(\because\ \blkref{scalar_exp_product}\ (K \to \mathbb{R})\ \text{を右辺から左辺へ}\bigr) \\
+&= \left(a\exp\!\left(\tfrac12\left(S^{\circ} + |e(0)|\right)\right)\right)\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)
+   &&(\because\ \mathbb{R}\ \text{の乗法の結合律。}\blkref{set_and_algebra_notation}) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)
+   &&(\because\ \text{(1) の鎖の 2 行目までを右辺から左辺へ})
+\end{aligned}`,
+      ),
+      paragraph([
+        "(3)。",
+        math(String.raw`e(0) \leq 0`),
+        " のとき ",
+        math(String.raw`e(0) + |e(0)| = 0`),
+        " である。実際、",
+        math(String.raw`e(0) < 0`),
+        " なら ",
+        ref("def_real_absolute_value"),
+        " の ",
+        math(String.raw`q < 0`),
+        " の場合（",
+        math(String.raw`q \to e(0)`),
+        "）より ",
+        math(String.raw`e(0) + |e(0)| = e(0) + (-e(0)) = 0`),
+        "（加法の逆元）、",
+        math(String.raw`e(0) = 0`),
+        " なら同じ定義の ",
+        math(String.raw`q \geq 0`),
+        " の場合より ",
+        math(String.raw`|e(0)| = 0`),
+        " で ",
+        math(String.raw`e(0) + |e(0)| = 0 + 0 = 0`),
+        " である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat\Lambda_{\epsilon^{\circ}}
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)
+   &&(\because\ \text{(2)}) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\left(\tfrac12\cdot 0\right)\right)
+   &&(\because\ e(0) + |e(0)| = 0) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp(-0)
+   &&\bigl(\because\ \blkref{real_times_zero_is_zero}\ (x \to \tfrac12)\bigr) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp(0)
+   &&(\because\ \blkref{real_negation_of_zero_is_zero}) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\cdot 1
+   &&\bigl(\because\ \blkref{scalar_exp_zero}\ (K \to \mathbb{R})\bigr) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}
+   &&(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元。}\blkref{set_and_algebra_notation})
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`e(0) \geq 0`),
+        " のとき。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\hat\Lambda_{\epsilon^{\circ}}
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)
+   &&(\because\ \text{(2)}) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(e(0) + e(0)\bigr)\right)
+   &&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{の}\ q \geq 0\ \text{の場合}\ (q \to e(0))\bigr) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(2\,e(0)\bigr)\right)
+   &&\bigl(\because\ \mathbb{R}\ \text{の分配律と}\ \blkref{def_real_two}\ \text{の}\ 2 = 1 + 1\bigr) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\left(\tfrac12\cdot 2\right)e(0)\right)
+   &&(\because\ \mathbb{R}\ \text{の乗法の結合律。}\blkref{set_and_algebra_notation}) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\bigl(-\left(1\cdot e(0)\right)\bigr)
+   &&\bigl(\because\ \blkref{def_real_quotient}\ \text{の}\ \tfrac12 = 1\cdot 2^{-1}\ \text{と}\ 2^{-1}\cdot 2 = 1\bigr) \\
+&= \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\bigl(-e(0)\bigr)
+   &&(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元。}\blkref{set_and_algebra_notation})
+\end{aligned}`,
+      ),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10: F^{(−)} に固有ベクトルを持つ V^{(−)} の固有値の最大（max_odd_sector_eigenvalue_of_V_minus の Λ̂_{(1,…,1,0)}）の値を、(+) の側の max_eigenvalue_of_V_plus_simple (1) の Λ^{(1/2)}_{M_col} と対になる def_Lambda_delta_M の Λ^{(0)}_{M_col} で書いた。SML (3.42) に当たる。零モードの γ(θ_{M_col}) = |e(0)|（gamma_at_zero_mode）を Λ^{(0)} に入れたので、符号つきの e(0) との差が係数 exp(−(e(0) + |e(0)|)/2) に出る。e(0) ≤ 0（K_1 ≥ K_2^*。低温側と臨界点）では Λ^{(0)}_{M_col}、e(0) ≥ 0（K_1 ≤ K_2^*。高温側と臨界点）では Λ^{(0)}_{M_col}e^{−e(0)} で、臨界点では両者が一致する。c_−(M_col) を Rayleigh 商の上限（参照用ノート minus_sector_not_adopted.ts の 𝓡_− の上限）として定めたときにそれがこの値に等しいことは、ここでは示していない。数値検証: sagemath/check/value_of_max_odd_sector_eigenvalue_of_V_minus/。",
+      ],
+    },
+  },
 ]);
