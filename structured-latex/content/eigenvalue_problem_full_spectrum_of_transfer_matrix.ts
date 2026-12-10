@@ -821,6 +821,7 @@ QP^{(+)}
       notes: [
         "2026-12-10: (+) の側の Q̌_ϵ と (−) の側の Q̂_ϵ の両方に使うため、ε と可換で ε の固有値が決まる行列一般について述べた。数値検証: sagemath/check/epsilon_projectors_on_epsilon_eigen_matrix/。",
         "2026-12-10（書式の直し）: P^{(−)} の側の主張を epsilon_minus_projector_on_epsilon_eigen_matrix へ分けた。主張の末尾にあった「η = ±1 での ½(1 ± η) の値」は、重みの定義（def_plus_sector_weight_of_check_Q・def_minus_sector_weight_of_hat_Q）がそれぞれ述べているので除いた。準備の aQ + bQ = (a + b)Q を成分の鎖にし、右から掛けたものの鎖の省いていた 3 行を書いた。",
+        "2026-12-10（値の主張の独立）: η = ±1 での ½(1 ± η) の値は、重みの定義から外して主張 plus_sector_weight_by_value_of_eta・minus_sector_weight_by_value_of_hat_eta に置いた。",
       ],
     },
   },
@@ -1694,6 +1695,8 @@ W
         " で写したものである。",
         math(String.raw`\chi^{(+)}_\epsilon`),
         " は ",
+        ref("plus_sector_weight_by_value_of_eta"),
+        " により ",
         math(String.raw`0_{\mathbb{C}}`),
         " か ",
         math(String.raw`1_{\mathbb{C}}`),
