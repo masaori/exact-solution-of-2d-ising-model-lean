@@ -438,6 +438,26 @@ cd lean
 | 整数運動量の共役添字と交換子 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimConjugateIndexOfHatZY.lean`・`ClaimCommutatorOfHMinusAndHatZY.lean` |
 | 零モードの非零性と行列 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeConsequences.lean` |
 | 整数運動量での固有値係数の非零性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGamma2IntegerMomentumNonzero.lean` |
+| 負セクターの半指数・転送行列の可逆性と共役作用 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimVMinusInvertibilityAndConjugation.lean` |
+| 一般角度の固有値係数と指数表示 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGammaPositiveGeneralTheta.lean` |
+| 整数運動量の固有値係数の正値性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGammaIntegerMomentumPositive.lean` |
+| 整数運動量の Ẑ・Ŷ の反交換関係と Z_j・Y_j の復元 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatZY.lean`・`ClaimRecoverZYFromHatZY.lean` |
+| 零モードでの γ_2(±θ_{M_col}) = i sinh e(0) | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGamma2AtZeroModeIsISinhZeroModeEnergy.lean` |
+| 零モードの符号つき対角化 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeSignedDiagonalization.lean` |
+| 整数運動量の共役添字での γ_1・γ_2・γ の値 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimPeriodicityOfHatFermi.lean` |
+| 零モードを符号つきの e(0) にした ε̂_μ の定義 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionHatEpsilon.lean` |
+| (−) 側の P̂_μ と ψ̂_μ^†・ψ̂_μ の定義 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionHatFermi.lean` |
+| ψ̂ の反交換関係 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatPsi.lean` |
+| (−) 側の数演算子 n̂_μ の定義と共役添字の対合 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionHatNumberOperator.lean` |
+| n̂_μ の冪等性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimHatNumberOperatorIdempotent.lean` |
+| n̂_μ どうしの可換性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimHatNumberOperatorsCommute.lean` |
+| n̂_μ の積のトレース | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimTraceOfHatNumberOperatorProduct.lean` |
+| (−) 側の同時固有空間分解 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimHatJointEigenspace.lean` |
+| 整数運動量の入れ子交換子 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimNestedCommutatorInteger.lean` |
+| 整数運動量の係数変換 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimCoefficientConversionInteger.lean` |
+| 整数運動量のテイラー係数 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimExtractTaylorInteger.lean` |
+| 整数運動量の転送作用 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimTActionsOnIntegerFourier.lean` |
+| 整数運動量の行列の対角化 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimDiagonalizationIntegerMomentum.lean` |
 - **どの章のゴールの主張からも使われない 5 主張は本文から参照用ノートへ退避してある（2026-10-31）。**
   `def_eigenspaces_of_epsilon`, `epsilon_action_eigenvalues_are_signs`,
   `H1_H2_via_check_Z_Y`, `V_plus_inverse_is_positive_definite`, `V_plus_inverse_positive_and_trace_positivity` は

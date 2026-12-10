@@ -6114,7 +6114,7 @@ g
     origin: { path: "structured-latex/content/016_even_sector_fermions.ts", ordinal: 4 },
     title: { tex: String.raw`\gamma_1, \gamma_2 \text{ の周期性と共役添字 } M_{\mathrm{col}}+1-\mu` },
     labels: ["periodicity_of_check_fermi"],
-    lean: ["Ising2D.gammaTilde_conj", "Ising2D.gamma2_thetaTilde_conj", "Ising2D.gamma2_neg_thetaTilde_conj"],
+    lean: ["Ising2D.gammaTilde_conj", "Ising2D.gamma2_thetaTilde_conj", "Ising2D.gamma2_neg_thetaTilde_conj", "Ising2D.gamma2_add_two_pi_mul_int", "Ising2D.gamma1R_add_two_pi_mul_int"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

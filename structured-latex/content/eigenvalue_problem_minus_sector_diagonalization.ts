@@ -3339,6 +3339,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
     kind: "claim",
     title: { tex: String.raw`\left(V_1^{(-)}\right)^{1/2} \text{ の可逆性}` },
     labels: ["V1_minus_half_invertible"],
+    lean: ["Ising2D.isUnit_V1minusHalf", "Ising2D.V1minusHalfUnits"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
@@ -3424,6 +3425,7 @@ h\left(V_1^{(-)}\right)^{1/2}
     kind: "definition",
     title: { tex: String.raw`T_{(V^{(-)})} := T_{\left(V_1^{(-)}\right)^{1/2}} \circ T_{V_2} \circ T_{\left(V_1^{(-)}\right)^{1/2}}` },
     labels: ["def_T_V_minus"],
+    lean: ["Ising2D.TVMinus"],
     statement: [
       paragraph([
         ref("def_V_minus"),
@@ -3454,6 +3456,7 @@ T_{V_2}\!\left(T_{\left(V_1^{(-)}\right)^{1/2}}(X)\right)\right)
     kind: "claim",
     title: { tex: String.raw`V^{(-)} \text{ の可逆性}` },
     labels: ["V_minus_factors_invertible"],
+    lean: ["Ising2D.isUnit_VMinus", "Ising2D.VMinusOfTransferUnits"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
@@ -3500,6 +3503,7 @@ V^{(-)}
     kind: "claim",
     title: { tex: String.raw`T_{(V^{(-)})} = T_{V^{(-)}}` },
     labels: ["T_V_minus_is_conjugation"],
+    lean: ["Ising2D.TVMinus_eq_TConj"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
@@ -3647,6 +3651,7 @@ T_{(V^{(-)})}(X)
     kind: "claim",
     title: { tex: String.raw`\hat{Z}, \hat{Y} \text{ についての } n \text{ 重交換子}` },
     labels: ["nesting_of_commutator_of_H_minus_and_hat_Z"],
+    lean: ["Ising2D.nesting_H1_hatZ_even_integer", "Ising2D.nesting_H1_hatZ_odd_integer", "Ising2D.nesting_H1_hatY_even_integer", "Ising2D.nesting_H1_hatY_odd_integer", "Ising2D.nesting_H2_hatZMinus_even_integer", "Ising2D.nesting_H2_hatZMinus_odd_integer", "Ising2D.nesting_H2_hatY_even_integer", "Ising2D.nesting_H2_hatY_odd_integer"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 0}`),
@@ -4151,6 +4156,7 @@ F_{n+1}
     kind: "claim",
     title: { tex: String.raw`\hat{Z}, \hat{Y} \text{ についての } \cosh, \sinh \text{ の展開係数への変換}` },
     labels: ["cosh_sinh_coefficient_conversion_for_hat"],
+    lean: ["Ising2D.conversion_H1_hatZ_even_integer", "Ising2D.conversion_H1_hatZ_odd_integer", "Ising2D.conversion_H1_hatY_even_integer", "Ising2D.conversion_H1_hatY_odd_integer", "Ising2D.conversion_H2_hatZMinus_even_integer", "Ising2D.conversion_H2_hatZMinus_odd_integer", "Ising2D.conversion_H2_hatY_even_integer", "Ising2D.conversion_H2_hatY_odd_integer"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 0}`),
@@ -4596,6 +4602,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
     kind: "claim",
     title: { tex: String.raw`\hat{Z}, \hat{Y} \text{ についてのテイラー係数の抽出}` },
     labels: ["extract_taylor_coefficient_of_hat_Z_Y"],
+    lean: ["Ising2D.extract_taylor_H1_hatZ_integer", "Ising2D.extract_taylor_H1_hatY_integer", "Ising2D.extract_taylor_H2_hatZMinus_integer", "Ising2D.extract_taylor_H2_hatY_integer"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \hat{\mathcal{M}}`), "（", ref("def_hat_index_set"), "）",
@@ -4897,6 +4904,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
     kind: "claim",
     title: { tex: String.raw`T_{\left(V_1^{(-)}\right)^{1/2}}, T_{V_2} \text{ の } \hat{Z}, \hat{Y} \text{ への作用}` },
     labels: ["T_actions_on_hat_Z_Y"],
+    lean: ["Ising2D.TConj_V1minusHalf_integerHatZ", "Ising2D.TConj_V1minusHalf_integerHatY", "Ising2D.TConj_V2_integerHatZ", "Ising2D.TConj_V2_integerHatY"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
@@ -5194,6 +5202,7 @@ T_{V_2}(\hat{Y}_\mu)
     kind: "claim",
     title: { tex: String.raw`T_{\left(V_1^{(-)}\right)^{1/2}}, T_{V_2} \text{ の } (\hat{Z}, \hat{Y}) \text{ への直積作用}` },
     labels: ["calc_of_TxT_hat_Z_Y"],
+    lean: ["Ising2D.actsBy_TConj_V1minusHalf_integer", "Ising2D.actsBy_TConj_V2_integer"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
@@ -5219,7 +5228,9 @@ T_{V_2}(\hat{Y}_\mu)
         math(String.raw`K_1, K_2^*`),
         " の値の像は ",
         ref("T_actions_on_hat_Z_Y"),
-        " のものとする。",
+        " のものとする。半指数の逆元は ",
+        ref("V1_minus_half_invertible"),
+        " により存在する。",
         math(String.raw`B_1(\theta), B_2 \in \mathrm{Mat}(2,\mathbb{C})`),
         " は ",
         ref("def_B1_theta_B2"),
@@ -5312,6 +5323,7 @@ T_{\left(V_1^{(-)}\right)^{1/2}}(\hat{Y}_\mu)\right) \\
     kind: "claim",
     title: { tex: String.raw`T_{(V^{(-)})} \text{ の } \hat{Z}, \hat{Y} \text{ への作用}` },
     labels: ["T_V_minus_hat_Z_Y"],
+    lean: ["Ising2D.TVMinus_integerHatZ_integerHatY"],
     statement: [
       paragraph([math(String.raw`\mu \in \hat{\mathcal{M}}`), "（", ref("def_hat_index_set"), "）", " について、"]),
       displayMath(
@@ -7672,6 +7684,7 @@ A(\theta)
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\theta) \neq 0 \text{ のとき } \gamma_1(\theta) > 1` },
     labels: ["gamma1_gt_1_general_theta"],
+    lean: ["Ising2D.gamma1_gt_1_general_theta"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -7743,8 +7756,10 @@ A(\theta)
       ]),
       displayMath(
         String.raw`\begin{aligned}
-&g \geq \cosh\left(2K_1 - 2K_2^*\right)\ \text{かつ}\ \cosh\left(2K_1 - 2K_2^*\right) \geq 1
-&&(\because\ \blkref{gamma1_lower_bound_all_theta}\ \text{を}\ \theta\ \text{に適用})\\
+&g \geq \cosh\left(2K_1 - 2K_2^*\right)
+&&(\because\ \blkref{gamma1_lower_bound_all_theta}\ \text{の第一の不等式を}\ \theta\ \text{に適用})\\
+&\cosh\left(2K_1 - 2K_2^*\right) \geq 1
+&&(\because\ \blkref{cosh_at_least_one})\\
 &\Longrightarrow\ g \geq 1
 &&(\because\ \mathbb{R}\ \text{の順序の推移律})\\
 &\Longrightarrow\ g > 0
@@ -7831,6 +7846,7 @@ g^2
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\theta) \neq 0 \text{ のとき } \gamma(\theta) > 0` },
     labels: ["gamma_positive_general_theta"],
+    lean: ["Ising2D.gamma_positive_general_theta"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -7929,6 +7945,7 @@ g
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\theta) \neq 0 \text{ のとき } \lambda_{\pm}(\theta) = \exp(\pm\gamma(\theta))` },
     labels: ["lambda_eq_exp_gamma_general_theta"],
+    lean: ["Ising2D.lambda_eq_exp_gamma_general_theta"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -8533,6 +8550,7 @@ s_1c_2
     kind: "claim",
     title: { tex: String.raw`\gamma(\theta_\mu) > 0\ (\mu \in \hat{\mathcal{M}}^{\circ})` },
     labels: ["gamma_theta_integer_momentum_positive"],
+    lean: ["Ising2D.gammaFn_thetaInteger_pos"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -9093,6 +9111,7 @@ A(\theta)
     kind: "claim",
     title: { tex: String.raw`\text{すべての }\mu \in \hat{\mathcal{M}}\text{ での }A(\theta_\mu)\text{ の対角化}` },
     labels: ["diagonalization_of_A_theta_integer_momentum"],
+    lean: ["Ising2D.diagonalization_of_A_integer_momentum", "Ising2D.gamma2_thetaInteger_eq_zero_iff_zero_mode", "Ising2D.integerDiagonalP"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -9226,6 +9245,7 @@ Q_\mu\begin{pmatrix} \exp\gamma(\theta_\mu) & 0 \\ 0 & \exp(-\gamma(\theta_\mu))
     kind: "claim",
     title: { tex: String.raw`\hat{Z}, \hat{Y} \text{ の反交換関係}` },
     labels: ["anticommutator_of_hat_Z_Y"],
+    lean: ["Ising2D.acomm_integerHatZ_integerHatZ_of_mem", "Ising2D.acomm_integerHatZ_integerHatY", "Ising2D.acomm_integerHatY_integerHatY_of_mem", "Ising2D.acomm_integerHatZ_integerHatZ", "Ising2D.acomm_integerHatY_integerHatY"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
@@ -9610,6 +9630,7 @@ j_{\mathbb R}\theta_\mu + j_{\mathbb R}\theta_\nu
     kind: "claim",
     title: { tex: String.raw`\hat{Z}, \hat{Y} \text{ から } Z_j, Y_j \text{ を復元する}` },
     labels: ["recover_Z_Y_from_hat_Z_Y"],
+    lean: ["Ising2D.Z_eq_inverse_dft_integer", "Ising2D.Y_eq_inverse_dft_integer", "Ising2D.recover_integerHatZ", "Ising2D.recover_integerHatY", "Ising2D.integerHatZ_integerHatY_generate_algebra"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
@@ -10014,6 +10035,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\hat{Y}_{\mu_{\mathbb Z}}
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\pm\theta_{M_{\mathrm{col}}}) = i\,(\sinh e(0))_{\mathbb{C}}` },
     labels: ["gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy"],
+    lean: ["Ising2D.gamma2_integer_zero_mode_eq_I_sinh", "Ising2D.gamma2_neg_integer_zero_mode_eq_I_sinh", "Ising2D.gamma2_zero_mode_tail_eq_I_sinh_zeroModeEnergy"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -10051,17 +10073,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\hat{Y}_{\mu_{\mathbb Z}}
         math(String.raw`r \in \mathbb{R}`),
         "）は ",
         ref("inclusion_rr_to_cc"),
-        " の像である。右辺は ",
-        math(String.raw`e(0)`),
-        " の符号を保つ（",
-        ref("gamma_2_at_zero_mode_nonzero_iff"),
-        " が述べる ",
-        math(String.raw`\gamma_2(\theta_{M_{\mathrm{col}}})`),
-        " が ",
-        math(String.raw`0_{\mathbb C}`),
-        " かどうかだけでなく、その値を ",
-        math(String.raw`e(0)`),
-        " で書く）。証明は全実数上の ",
+        " の像である。証明は全実数上の ",
         math(String.raw`\cos,\sin`),
         " の値 ",
         math(String.raw`\cos 2\pi = 1`),
@@ -10123,11 +10135,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\hat{Y}_{\mu_{\mathbb Z}}
 &&\bigl(\because\ \blkref{integer_momentum_special_values}\ (3)\ \text{の第一の式を}\ j = 1\ \text{で}\bigr)
 \end{aligned}`),
       paragraph([
-        "である（",
-        math(String.raw`-i(\cdot)_{\mathbb C}`),
-        " の読みは ",
-        ref("exp_of_negative_i_two_pi_integer_is_one"),
-        " と同じ）。実数の等式を先に作る。",
+        "である。実数の等式を先に作る。",
       ]),
       displayMath(String.raw`\begin{aligned}
 s_2^*\left(c_1 - s_1c_2\right)
@@ -10216,6 +10224,7 @@ s_2^*\left(c_1 - s_1c_2\right)
     kind: "claim",
     title: { tex: String.raw`\text{零モードの }A(\theta_{M_{\mathrm{col}}})\text{ の符号つきの対角化 } (P_0,\, D_0)` },
     labels: ["diagonalization_of_A_theta_zero_mode_signed"],
+    lean: ["Ising2D.diagonalization_A_zero_mode_signed", "Ising2D.zeroModeSignedP_inv"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -10255,11 +10264,7 @@ D_0 := \begin{pmatrix} \bigl(\exp e(0)\bigr)_{\mathbb{C}} & 0 \\ 0 & \bigl(\exp(
       paragraph([
         "とおく（",
         math(String.raw`\sqrt{M_{\mathrm{col}}} \in \mathbb{R}`),
-        " と分母の読みは ",
-        ref("diagonalization_P_D_general_theta"),
-        " の ",
-        math(String.raw`P_A(\theta)`),
-        " と同じで、分数は ",
+        " は実数の平方根、分数は ",
         ref("def_complex_quotient"),
         " の商、",
         math(String.raw`-i := (-1_{\mathbb C})\,i`),
@@ -10307,11 +10312,7 @@ A(\theta_{M_{\mathrm{col}}}) = P_0\,D_0\,P_0^{-1}`),
         math(String.raw`R^{\times}`),
         " の元で、その逆元は ",
         math(String.raw`P_0^{-1} = R_0`),
-        " である。右の等式の右辺は ",
-        math(String.raw`\bigl(P_0D_0\bigr)P_0^{-1}`),
-        " と読む（",
-        ref("diagonalization_P_D_general_theta"),
-        " と同じ読み方）。",
+        " である。",
         math(String.raw`I_2`),
         " は ",
         math(String.raw`2`),
@@ -10323,8 +10324,6 @@ A(\theta_{M_{\mathrm{col}}}) = P_0\,D_0\,P_0^{-1}`),
     proof: [
       paragraph([
         "準備。",
-        ref("diagonalization_P_D_general_theta"),
-        " の証明の Step 1 と同じく、",
         ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
         "（",
         math(String.raw`n \to M_{\mathrm{col}}`),
@@ -10706,6 +10705,7 @@ A(\theta_{M_{\mathrm{col}}})
     kind: "definition",
     title: { tex: String.raw`\hat{P}_\mu \text{（}A(\theta_\mu)\text{ を対角化する } 2\times 2 \text{ 行列）}` },
     labels: ["def_hat_P"],
+    lean: ["Ising2D.hatPmat", "Ising2D.hatPmat_of_nonzero", "Ising2D.hatPmat_zero_mode", "Ising2D.hatPmat_zero_mode_entries", "Ising2D.hatPmat_diagonalizes_of_nonzero", "Ising2D.hatPmat_diagonalizes_zero_mode"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -10775,6 +10775,7 @@ P_0 & (\mu = M_{\mathrm{col}})
     kind: "definition",
     title: { tex: String.raw`\hat\psi_\mu, \hat\psi_\mu^\dagger \text{（}\hat{Z}_\mu, \hat{Y}_\mu\text{ の一次結合）}` },
     labels: ["def_hat_fermi"],
+    lean: ["Ising2D.hatPsiDag", "Ising2D.hatPsi", "Ising2D.hatPsiDag_of_nonzero", "Ising2D.hatPsi_of_nonzero", "Ising2D.hatPsiDag_zero_mode", "Ising2D.hatPsi_zero_mode", "Ising2D.hatPmat_entries_of_nonzero", "Ising2D.hatFermi_r_pos", "Ising2D.hatFermi_two_sqrt_ne_zero", "Ising2D.hatFermi_two_sqrt_mul_b_ne_zero"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -10930,6 +10931,7 @@ P_0 & (\mu = M_{\mathrm{col}})
     kind: "claim",
     title: { tex: String.raw`\gamma_1, \gamma_2, \gamma \text{ の整数運動量の共役添字 } \bar\mu \text{ での値}` },
     labels: ["periodicity_of_hat_fermi"],
+    lean: ["Ising2D.periodicity_of_hat_fermi", "Ising2D.hatFermi_conjugate_index_zero_mode", "Ising2D.hatFermi_conjugate_index_nonzero", "Ising2D.thetaInteger_conjugate_eq_neg_add_two_pi"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -11098,6 +11100,7 @@ P_0 & (\mu = M_{\mathrm{col}})
     kind: "claim",
     title: { tex: String.raw`\hat\psi \text{ の反交換関係}` },
     labels: ["anticommutator_of_hat_psi"],
+    lean: ["Ising2D.anticommutator_of_hat_psi"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -12003,6 +12006,7 @@ u^{+}_\mu u^{+}_\nu + h\,h
     kind: "definition",
     title: { tex: String.raw`\hat\varepsilon_\mu \text{（零モードを符号つきの } e(0) \text{ にした } \gamma(\theta_\mu)\text{）}` },
     labels: ["def_hat_epsilon"],
+    lean: ["Ising2D.hatEpsilon", "Ising2D.hatEpsilon_of_nonzero", "Ising2D.hatEpsilon_zero_mode", "Ising2D.nonzero_index_ne_zero_mode"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -14511,6 +14515,7 @@ V^{(-)}
     kind: "definition",
     title: { tex: String.raw`\hat{n}_\mu := \hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu} \text{ の定義}` },
     labels: ["def_hat_number_operator"],
+    lean: ["Ising2D.HatFermiSetup.nOp", "Ising2D.hatConjIdx", "Ising2D.hatConjIdx_involutive", "Ising2D.HatIdx.card"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -14740,6 +14745,7 @@ V^{(-)}
     kind: "claim",
     title: { tex: String.raw`\hat{n}_\mu^2 = \hat{n}_\mu` },
     labels: ["hat_number_operator_idempotent"],
+    lean: ["Ising2D.HatFermiSetup.hat_number_operator_idempotent", "Ising2D.HatFermiSetup.nOp_sq", "Ising2D.HatFermiSetup.nOp_mul_self", "Ising2D.HatFermiSetup.cre_sq", "Ising2D.HatFermiSetup.ann_sq", "Ising2D.HatFermiSetup.cre_add_self_eq_zero", "Ising2D.HatFermiSetup.ann_add_self_eq_zero", "Ising2D.HatFermiSetup.cre_ann_add_ann_cre_eq_one", "Ising2D.HatFermiSetup.ann_mul_cre"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \hat{\mathcal{M}}`),
@@ -14954,6 +14960,7 @@ V^{(-)}
     kind: "claim",
     title: { tex: String.raw`\hat{n}_\mu \hat{n}_\nu = \hat{n}_\nu \hat{n}_\mu` },
     labels: ["hat_number_operators_commute"],
+    lean: ["Ising2D.HatFermiSetup.hat_number_operators_commute", "Ising2D.HatFermiSetup.nOp_mul_nOp_of_ne", "Ising2D.HatFermiSetup.commute_cre_nOp", "Ising2D.HatFermiSetup.commute_ann_nOp", "Ising2D.HatFermiSetup.conj_val_ne_of_ne", "Ising2D.HatFermiSetup.anticomm_cre_cre_eq_zero", "Ising2D.HatFermiSetup.anticomm_cre_ann_eq_zero", "Ising2D.HatFermiSetup.anticomm_ann_cre_eq_zero", "Ising2D.HatFermiSetup.anticomm_ann_ann_eq_zero", "Ising2D.HatFermiSetup.mul_eq_neg_of_anticomm_eq_zero", "Ising2D.HatFermiSetup.mul_nOp_of_anticommute"],
     statement: [
       paragraph([
         math(String.raw`\mu, \nu \in \hat{\mathcal{M}}`),
@@ -15180,6 +15187,7 @@ X\,\hat{n}_\nu
 \quad \left(R_\mu^{(1)} = \hat{n}_\mu,\ R_\mu^{(0)} = I - \hat{n}_\mu\right)`,
     },
     labels: ["trace_of_hat_number_operator_product"],
+    lean: ["Ising2D.HatFermiSetup.trace_of_hat_number_operator_product", "Ising2D.HatFermiSetup.trace_projFactor_finProdLeft", "Ising2D.HatFermiSetup.trace_identity_base_case", "Ising2D.HatFermiSetup.trace_nOpProd", "Ising2D.HatFermiSetup.trace_nOp", "Ising2D.HatFermiSetup.trace_nOpProd_univ"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \hat{\mathcal{M}}`),
@@ -15683,6 +15691,7 @@ w
     kind: "claim",
     title: { tex: String.raw`\hat{n}_\mu \text{ の同時固有空間分解（各空間は 1 次元）}` },
     labels: ["hat_joint_eigenspace_decomposition"],
+    lean: ["Ising2D.HatFermiSetup.hat_joint_eigenspace_decomposition", "Ising2D.HatFermiSetup.Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Qproj_of_ne", "Ising2D.HatFermiSetup.Qproj_mul_self", "Ising2D.HatFermiSetup.Qproj_sq_step1", "Ising2D.HatFermiSetup.sum_Qproj", "Ising2D.HatFermiSetup.nOp_mul_Qproj_of_mem", "Ising2D.HatFermiSetup.nOp_mul_Qproj_of_not_mem", "Ising2D.HatFermiSetup.commute_nOp_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_nOp_of_mem", "Ising2D.HatFermiSetup.Qproj_mul_nOp_of_not_mem", "Ising2D.HatFermiSetup.trace_Qproj", "Ising2D.HatFermiSetup.finrank_range_Qproj"],
     statement: [
       paragraph([
         math(String.raw`\epsilon = (\epsilon_\mu)_{\mu=1}^{M_{\mathrm{col}}} \in \{0,1\}^{\hat{\mathcal{M}}}`),
