@@ -10,6 +10,7 @@
 **始める時点:** [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runbook.md) のゴールラインが全て満たされてから始める。
 英訳の途中で日本語の本文が変わると、訳し直しが要るためである。
 ただし道具の行（英道具2）と用語集の行（英用語）は日本語の本文を変えず、本文が変わっても作り直しが要らないので、その段を待たずに進める（2026-12-11 に改めた）。
+訳の行のうち英訳A（`000_calculation_formulae_*` の 5 ファイル）と英訳B（`002`〜`020` の番号の付いた 10 ファイル）も、その段を待たずに進める（2026-12-11 に改めた）。この 15 ファイルは、統合ブランチ `stage/kaufman-sml` で日本語の本文が一行も変わっておらず、その段の残りの行が触るファイルにも入っていないので、訳し直しが起きない。英訳C〜E のファイルは、その段が変えたか、残りの行（`partition_function_four_term_formula` を `Z_equals_trace_of_W` より後ろへ移す行など）が変えうるので、その段を待つ。英訳A・英訳B を始める前に `git diff --stat origin/main origin/stage/kaufman-sml -- structured-latex/content` を打ち、訳すファイルが出てこないことを確かめる。出てきたら、そのファイルはその段が済むまで訳さない。
 
 ## 決めたこと
 

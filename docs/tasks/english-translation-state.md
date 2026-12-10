@@ -1,7 +1,7 @@
 # 本文の英訳 状態台帳
 
 Runbook: [english-translation-runbook.md](english-translation-runbook.md)。
-**訳の行（英訳A〜E・英PDF）は、Kaufman・SML の段（minus-sector-full-spectrum-runbook のゴールライン）が済むまで手を付けない。** 英道具2 と英用語は日本語の本文を変えず、本文が変わっても訳し直しが要らないので、その段を待たずに進める（runbook「始める時点」）。
+**訳の行のうち英訳C・英訳D・英訳E・英PDF は、Kaufman・SML の段（minus-sector-full-spectrum-runbook のゴールライン）が済むまで手を付けない。** 英道具2 と英用語は日本語の本文を変えず、英訳A・英訳B のファイルはその段が変えないので、その段を待たずに進める（runbook「始める時点」）。
 
 ## 次の一歩
 
@@ -15,17 +15,17 @@ Runbook: [english-translation-runbook.md](english-translation-runbook.md)。
 | 英道具2 | 対応の検査 `tools/verify-translation.ts` と `npm run check` への追加、`build-latex.ts` の英語版の指定（ゴールラインの 4・5 の道具）。`content-en/` に英語版がまだ無いファイルは対応の検査の対象にせず、全ファイルが揃ったか（ゴールラインの 3）は別に数えて出す。英語版が一つも無いうちも `npm run check` が通るようにする | なし | `structured-latex/tools/`、`structured-latex/package.json` | 済み |
 | 英訳A | `000_calculation_formulae_*` の 5 ファイル（約 7.0 万字） | 英用語・英道具2 | `content-en/000_calculation_formulae_*.ts`（新） | 未着手 |
 | 英訳B | `002`〜`020` の番号の付いた 10 ファイル（約 9.1 万字） | 英用語・英道具2 | `content-en/0[0-2][0-9]_*.ts` のうち `000_` 以外（新） | 未着手 |
-| 英訳C | `chapter_organization.ts`、`eigenvalue_problem_diagonalization_and_exponential_form.ts`、`eigenvalue_problem_reduction_to_A_theta.ts`（約 6.6 万字） | 英用語・英道具2 | 同名の `content-en/` のファイル（新） | 未着手 |
-| 英訳D | `eigenvalue_problem_eigenvalues_of_V_plus.ts`、`eigenvalue_problem_eigenvector_of_max_eigenvalue.ts`、`partition_function_*` の 2 ファイル（約 6.8 万字） | 英用語・英道具2 | 同名の `content-en/` のファイル（新） | 未着手 |
-| 英訳E | `thermodynamic_limit_*` の 2 ファイル、`critical_point_and_log_divergence.ts`（約 5.1 万字）と、Kaufman・SML の段が足す 3 章 | 英用語・英道具2 | 同名の `content-en/` のファイル（新） | 未着手 |
+| 英訳C | `chapter_organization.ts`、`eigenvalue_problem_diagonalization_and_exponential_form.ts`、`eigenvalue_problem_reduction_to_A_theta.ts`（約 6.6 万字） | 英用語・英道具2・Kaufman・SML の段の完了 | 同名の `content-en/` のファイル（新） | 未着手 |
+| 英訳D | `eigenvalue_problem_eigenvalues_of_V_plus.ts`、`eigenvalue_problem_eigenvector_of_max_eigenvalue.ts`、`partition_function_*` の 2 ファイル（約 6.8 万字） | 英用語・英道具2・Kaufman・SML の段の完了 | 同名の `content-en/` のファイル（新） | 未着手 |
+| 英訳E | `thermodynamic_limit_*` の 2 ファイル、`critical_point_and_log_divergence.ts`（約 5.1 万字）と、Kaufman・SML の段が足す 3 章 | 英用語・英道具2・Kaufman・SML の段の完了 | 同名の `content-en/` のファイル（新） | 未着手 |
 | 英PDF | 英語版の PDF を組み、通しで読んで直す。`publication/README.md` に英語版の PDF を足す（ゴールラインの 5・7） | 英訳A〜E | `content-en/`、`publication/` | 未着手 |
 
 ## 依存の図
 
 ```
-英道具2 ──────────────────┐
-英用語 ────────────────────┤
-Kaufman・SML の段の完了 ───┴─ 英訳A〜E（並行）── 英PDF
+英道具2 ─┬────────────────────────────── 英訳A・英訳B（並行）─┐
+英用語 ──┤                                                    ├─ 英PDF
+         └─ Kaufman・SML の段の完了 ─── 英訳C〜E（並行）──────┘
 ```
 
 ## 記録
@@ -37,3 +37,4 @@ Kaufman・SML の段の完了 ───┴─ 英訳A〜E（並行）── 英P
 - 2026-12-11: 英道具2 を済ませた。対応の検査 `tools/verify-translation.ts`（規則は `tools/translation-correspondence.ts`）を `npm run check` に入れた。システムの翻訳検証（ブロックの id・種類・ラベル・並び・見出しの深さ・主張の身分・`lean` の欄の一致）に英語版のあるファイルだけを渡し、数式の `\text` の中身の訳と段落の中の語順の違いだけを、段落・箇条・別行立て数式の並びと、段落ごとの数式・参照・TODO の重複込みの集まりと地の文の有無が一致するときに限って認める。数式は `\text` 系の中身を伏せ、和文の約物を欧文の約物に置き換えて比べる（本文の数式 16,832 件のうち 2,028 件が `\text` に日本語を持ち、`\text` の外の和文は句読点 5 件だけだった）。英語版の地の文と数式にかな・漢字・和文の約物があれば落とす。英語版の無いファイルは対象外にして数え、英語版が無いうちも通る。`build-latex.ts --lang en`（`npm run build:pdf:en`）で、和文のフォントを読まず定理型の名前を英語にした `build/document-en.pdf` を組む。日本語版が和文フォントで組む記号（★ ′ ″ ⇐ ⇒ ε π ≤ ≥）は数式の記号として組む。日本語版の `build/document.tex` は変更前と一字一句同じ。試験 `tools/translation-test.ts` は、日本語版から機械的に作った擬似の英語版で、通るもの 4 件・落ちるもの 22 件・規則の単体 13 件・ファイルから読む経路 4 件を確かめる。擬似の英語版の全ファイルから英語版の PDF が 612 ページ、未解決の参照・組めない文字・はみ出した行がいずれも 0 件で組めた。
 - 2026-12-11: 英道具2 と英用語の依存から Kaufman・SML の段の完了を外した。二つの行は日本語の本文を変えず、段の途中で本文が変わっても作り直しが要らない。段を待たせる理由（訳し直し）は訳の行にしか当たらない。
 - 2026-12-11: 英用語を済ませた。`structured-latex/content-en/glossary.md` に、ブロックの種類と証明の書き方の語・代数の法則・数と関数・行列と線型代数・模型と分配関数・固有値問題の語と、本文の定義のブロック 164 件（統合ブランチの (−) セクターの対角化の章の 18 件を含む）と見出しの題の英語を一つずつ決めた。語は本文の地の文に現れる回数で選んだ。出典の欄の SML・Kaufman は、docs/research が英語のまま記録している論文と節の題に現れる語だけで、ほかの分野の語は原著の本文で確かめていない。選択則の章と全固有値の章の定義は、段が済んだ後に英訳E の行で足す。訳した者と別のエージェントが本文と照らして読み、四則・定数倍の英語の誤り、鎖・帰納法の仮定など頻出語 15 件と見出し 8 件の漏れを直した。
+- 2026-12-11: 英訳A・英訳B の依存から Kaufman・SML の段の完了を外した。二つの行の 15 ファイルは、統合ブランチで日本語の本文が一行も変わっておらず（`git diff --stat origin/main origin/stage/kaufman-sml -- structured-latex/content` に出ない）、段の残りの行も触らないので、段を待たせる理由（訳し直し）が当たらない。英訳C〜E はその段が変えたファイルか、残りの行が変えうるファイルを持つので、その段を待つ。

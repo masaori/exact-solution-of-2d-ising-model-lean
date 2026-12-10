@@ -1,3 +1,5 @@
+2026-12-11: 本文の英訳の段の英訳A（`000_calculation_formulae_*` の 5 ファイル）と英訳B（`002`〜`020` の番号の付いた 10 ファイル）の依存から Kaufman・SML の段の完了を外した。15 ファイルとも統合ブランチ `stage/kaufman-sml` で日本語の本文が変わっておらず、段の残りの行も触らないので、訳し直しが起きない。英訳C〜E・英PDF は従来どおり段の完了を待つ。始める前に `git diff --stat origin/main origin/stage/kaufman-sml -- structured-latex/content` に訳すファイルが出ないことを確かめる（英訳の runbook「始める時点」）。
+
 2026-12-11: 本文の英訳の段の英用語を済ませた。訳語の正本 `structured-latex/content-en/glossary.md` を置いた（定義のブロック 164 件と見出しの題、地の文の頻出語）。分野の語のうち SML・Kaufman の英語で裏付けたのは論文と節の題に現れる語だけで、ほかは原著の本文で未確認。選択則の章と全固有値の章の定義は英訳E で足す。英訳の段で残るのは訳の行（英訳A〜E・英PDF）で、Kaufman・SML の段の完了を待つ。
 
 2026-12-11: 本文の英訳の段の英道具2 を済ませた。英語版（`structured-latex/content-en/`）と日本語版の対応の検査 `tools/verify-translation.ts` を `npm run check` に入れ、`build-latex.ts --lang en`（`npm run build:pdf:en`）で英語版の PDF `build/document-en.pdf` を和文のフォント無しで組めるようにした。検査は、システムの翻訳検証に英語版のあるファイルだけを渡し、数式の `\text` の中身の訳と段落の中の語順の違いだけを、段落・箇条・別行立て数式の並びと段落ごとの数式・参照・TODO の集まりと地の文の有無が一致するときに限って認める。英語版の無いファイルは数えて出すだけで、英語版が無いうちも通る。日本語版の `build/document.tex` は変更前と一字一句同じ。擬似の英語版（`tools/translation-test.ts --write`）で英語版の PDF が 612 ページ、検査 0 件で組めた。次は英用語（用語集）。訳の行（英訳A〜E）は Kaufman・SML の段の完了を待つ。
