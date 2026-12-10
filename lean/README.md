@@ -425,6 +425,13 @@ cd lean
 | 境界項を含む生成子の σ^z の積による表示 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimH1MinusInSigmaZForm.lean` |
 | 境界項を含む生成子の半分の指数の平方 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimV1MinusSquareRootProperty.lean` |
 | 全スピン反転行列と負セクターの転送行列の積のトレース | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimTraceOfEpsilonVMinusReduction.lean`・`Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimTraceOfEpsilonVMinus.lean` |
+| (−) 側の全スピン反転行列と Ẑ・Ŷ の反交換 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimEpsilonAnticommutesWithHatZY.lean` |
+| (−) 側の同時固有空間の射影の上の全スピン反転行列の固有値 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimEpsilonEigenvalueOnHatQ.lean` |
+| (−) 側の同時固有空間の射影の像のセクター | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimHatQImageSectorByEta.lean` |
+| 二つのトレースの底の差と零モードのエネルギー | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimDifferenceOfTraceBasesViaZeroModeEnergy.lean` |
+| 実数の冪の差が底の差で割り切れること | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimDifferenceOfRealPowersFactorsThroughDifference.lean` |
+| 零モード以外の整数運動量で γ(θ_μ) が \|e(0)\| を超えること | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimGammaThetaIntegerMomentumExceedsAbsZeroModeEnergy.lean` |
+| 奇の固有空間に固有ベクトルを持つ負セクターの転送行列の固有値の集合 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/DefinitionOddSectorEigenvaluesOfVMinus.lean` |
 | 転送行列の奇固有空間への制限 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimV1RestrictionToOddEigenspace.lean` |
 | 半指数と負セクターの転送行列 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionV1MinusSquareRoot.lean` |
 | 負射影と半指数・転送行列の可換性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutesWithVMinus.lean` |

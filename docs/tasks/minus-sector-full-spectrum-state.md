@@ -51,8 +51,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 負セクターの全固有値 | 本文3c の転送作用の一致と定数倍、本文3e の符号反転・定数係数・`V^{(−)}` の全固有値（残る6ブロック） | 負セクターの作用・指数行列と正定値性 | `MinusSectorDiagonalization/` | 未着手 |
 | 生成子の σ^z の積による表示 | 本文4 の `iH_1^{(−)} = D_0 − εG`（`H1_minus_in_sigma_z_form`）の具体版（1ブロック） | 本文4・奇固有空間と射影の基礎 | `MinusSectorSelectionRule/` | 済み |
 | Lean3 | 本文4 の残りの具体版（`V1_minus_square_root_property`・`trace_of_epsilon_V_minus`） | 本文4・転送行列の冪のトレース分解 | `MinusSectorSelectionRule/` | 済み |
-| (−) 側の ε と Q̂ の具体版 | 本文5 の `epsilon_anticommutes_with_hat_Z_Y`・`epsilon_eigenvalue_on_hat_Q`・`hat_Q_image_sector_by_eta` の具体版（`V^{(−)}` の固有値を使わない 3 ブロック） | 本文5・(−) 側のフェルミオンと数演算子の具体版 | `MinusSectorSelectionRule/` の新しいファイル | 未着手 |
-| 選択則の実数の補題と固有値の集合の定義の具体版 | 本文5 の `difference_of_trace_bases_via_zero_mode_energy`・`difference_of_real_powers_factors_through_difference` と、本文5b の `gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy`・`def_odd_sector_eigenvalues_of_V_minus` の具体版（`V^{(−)}` の固有値を使わない 4 ブロック） | 本文5・本文5b・零モードの符号と固有値・半指数と負セクターの転送行列 | `MinusSectorSelectionRule/` の新しいファイル | 未着手 |
+| (−) 側の ε と Q̂ の具体版 | 本文5 の `epsilon_anticommutes_with_hat_Z_Y`・`epsilon_eigenvalue_on_hat_Q`・`hat_Q_image_sector_by_eta` の具体版（`V^{(−)}` の固有値を使わない 3 ブロック） | 本文5・(−) 側のフェルミオンと数演算子の具体版 | `MinusSectorSelectionRule/` の新しいファイル | 済み |
+| 選択則の実数の補題と固有値の集合の定義の具体版 | 本文5 の `difference_of_trace_bases_via_zero_mode_energy`・`difference_of_real_powers_factors_through_difference` と、本文5b の `gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy`・`def_odd_sector_eigenvalues_of_V_minus` の具体版（`V^{(−)}` の固有値を使わない 4 ブロック） | 本文5・本文5b・零モードの符号と固有値・半指数と負セクターの転送行列 | `MinusSectorSelectionRule/` の新しいファイル | 済み |
 | Lean4 | 本文5・本文5b の残りの具体版（`V^{(−)}` の固有値を使う 8 ブロック） | 本文5・本文5b・負セクターの全固有値・Lean3・(−) 側の ε と Q̂ の具体版・選択則の実数の補題と固有値の集合の定義の具体版 | `MinusSectorSelectionRule/` | 未着手 |
 | Lean5 | 本文6 の具体版（`Z` の 4 項の式を含む）、`Ising2D.transfer_matrix_full_spectrum_end_to_end`、`lean/scripts/check-full-spectrum.sh`、繋がりの検査の最終定理への追加 | 本文6・Lean4 | `FullSpectrumOfTransferMatrix/`、`lean/scripts/` | 未着手 |
 | Lean6 | `RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の残りの片付けと、点検の検査の台帳を空に保つこと | Lean5 | `RoutesNotAdopted/` | 未着手 |
@@ -60,6 +60,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 - 2026-12-10: 整数運動量の行列の対角化を本文の等号の鎖に沿って具体化した。入れ子交換子から係数変換・テイラー係数の抽出・転送作用までを具体化し、一対一の未対応を7行減らした。零モードの対角化は残る。
 
 - 2026-12-10: 零モードの行列を符号つきのエネルギーで対角化し、行列の両側逆元と各成分の等号を本文に沿って具体化した。一対一の未対応を1行減らし、整数運動量の転送作用と対角化の行を済ませた。
+
+- 2026-12-10: Lean4 のうち `V^{(−)}` の固有値を使わない 7 ブロックを二つの行に割り、両方を済ませた。`ε` と `Ẑ_μ, Ŷ_μ` の反交換、`εQ̂_ε = η̂_εQ̂_ε` と成分を一つ取り替えたときの符号の反転、`im Q̂_ε` のセクターが `η̂_ε` で決まることを、本文の鎖どおり（`(I − 2n̂_μ)Q̂_ε = (1 − 2ε_μ)Q̂_ε` をスカラーのまま、`p_k` の帰納法、`A_ν^δ` をスカラーつきで扱う交換）に具体化した。二つのトレースの底の差と零モードのエネルギー、実数の冪の差の因数分解、零モード以外での `γ(θ_μ) > |e(0)|`、集合 `𝓔^{(−)}` の定義も具体化した。一対一の台帳は 7 行減り、新しい宣言は最終定理に繋がるまで繋がりの台帳に載る。Lean4 の残り 8 ブロックは負セクターの全固有値を待つ。
 
 ## 依存の図
 

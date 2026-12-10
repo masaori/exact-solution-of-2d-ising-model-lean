@@ -1439,6 +1439,7 @@ V_1^{(-)}
     kind: "claim",
     title: { tex: String.raw`\varepsilon \text{ は } \hat{Z}, \hat{Y}, \hat\psi \text{ と反可換}` },
     labels: ["epsilon_anticommutes_with_hat_Z_Y"],
+    lean: ["Ising2D.epsilon_anticommutes_with_hat_Z_Y", "Ising2D.epsilon_anticomm_hat_phase_sum", "Ising2D.epsilon_anticomm_integerHatZ_succ", "Ising2D.epsilon_anticomm_integerHatY_succ", "Ising2D.epsilon_anticomm_integerHatZ", "Ising2D.epsilon_anticomm_integerHatY", "Ising2D.epsilon_anticomm_hat_two_term", "Ising2D.epsilon_anticomm_hatPsiDag", "Ising2D.epsilon_anticomm_hatPsi", "Ising2D.HatFermiSetup.epsilon_anticomm_cre", "Ising2D.HatFermiSetup.epsilon_anticomm_ann", "Ising2D.HatFermiSetup.commute_epsilon_nOp", "Ising2D.HatFermiSetup.epsilon_mul_one_eq_one_mul_epsilon", "Ising2D.HatFermiSetup.commute_epsilon_coefFactor", "Ising2D.HatFermiSetup.commute_epsilon_Qproj_succ", "Ising2D.HatFermiSetup.commute_epsilon_Qproj"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -1722,6 +1723,7 @@ V_1^{(-)}
     title: { tex: String.raw`\varepsilon\hat{Q}_\epsilon = \hat\eta_\epsilon\hat{Q}_\epsilon
 \text{ と符号の反転則}` },
     labels: ["epsilon_eigenvalue_on_hat_Q"],
+    lean: ["Ising2D.HatFermiSetup.epsilon_eigenvalue_on_hat_Q", "Ising2D.HatFermiSetup.exists_Qproj_spanning_vector", "Ising2D.HatFermiSetup.Qproj_mulVec_generator", "Ising2D.HatFermiSetup.Qproj_mulVec_epsilon_mulVec_generator", "Ising2D.HatFermiSetup.generator_eq_eta_mul_eta_smul", "Ising2D.HatFermiSetup.eta_mul_eta_sub_one_smul_generator", "Ising2D.HatFermiSetup.eta_mem_of_mul_self_sub_one", "Ising2D.HatFermiSetup.smul_generator_cancel", "Ising2D.HatFermiSetup.epsilon_mul_Qproj_mulVec", "Ising2D.HatFermiSetup.epsilon_mul_Qproj_eq_smul_of_mulVec", "Ising2D.HatFermiSetup.exists_eta_with_generator", "Ising2D.HatFermiSetup.exists_eta", "Ising2D.HatFermiSetup.eta", "Ising2D.HatFermiSetup.eta_mem", "Ising2D.HatFermiSetup.epsilon_mul_Qproj", "Ising2D.HatFermiSetup.exists_generator_of_eta", "Ising2D.HatFermiSetup.smul_generator_eq_eta_smul", "Ising2D.HatFermiSetup.eta_unique", "Ising2D.HatFermiSetup.epsilon_mulVec_generator_eq_eta_smul", "Ising2D.HatFermiSetup.nOp_mul_Qproj_eq_epsC_smul", "Ising2D.HatFermiSetup.nOp_mulVec_generator_eq_zero", "Ising2D.HatFermiSetup.ann_mulVec_cre_mulVec_generator", "Ising2D.HatFermiSetup.cre_mulVec_generator_ne_zero", "Ising2D.HatFermiSetup.epsilon_mulVec_cre_mulVec_generator", "Ising2D.HatFermiSetup.nOp_mul_cre", "Ising2D.HatFermiSetup.coefFactor_insert_of_ne", "Ising2D.HatFermiSetup.coefFactor_eq_one_sub_nOp_of_notMem", "Ising2D.HatFermiSetup.coefFactor_insert_self", "Ising2D.HatFermiSetup.commute_coefFactor_of_commute", "Ising2D.HatFermiSetup.commute_nOp_nOp", "Ising2D.HatFermiSetup.nOp_mul_coefFactor", "Ising2D.HatFermiSetup.coefFactor_mul_coefFactor", "Ising2D.HatFermiSetup.cre_mul_coefFactor_of_ne", "Ising2D.HatFermiSetup.cre_mul_omittingCoefFactor", "Ising2D.HatFermiSetup.coefFactor_mulVec_generator_of_notMem", "Ising2D.HatFermiSetup.omittingCoefFactor_mulVec_generator", "Ising2D.HatFermiSetup.omittingCoefFactor_insert", "Ising2D.HatFermiSetup.Qproj_insert_mulVec_cre_mulVec_generator", "Ising2D.HatFermiSetup.Qproj_insert_mulVec_cre_mulVec_of_notMem", "Ising2D.HatFermiSetup.eta_insert_smul_cre_mulVec_generator", "Ising2D.HatFermiSetup.eta_insert", "Ising2D.HatFermiSetup.eta_eq_neg_eta_insert", "Ising2D.HatFermiSetup.eta_eq_eta_univ_mul_of_sub_card", "Ising2D.HatFermiSetup.eta_eq_eta_univ_mul", "Ising2D.HatFermiSetup.parityFactor", "Ising2D.HatFermiSetup.parityFactor_mul_Qproj", "Ising2D.HatFermiSetup.finProdLeft_mul_Qproj", "Ising2D.HatFermiSetup.parityProd", "Ising2D.HatFermiSetup.parityScalarProd", "Ising2D.HatFermiSetup.parityScalarProd_eq_neg_one_pow", "Ising2D.HatFermiSetup.parityProd_mul_Qproj", "Ising2D.HatFermiSetup.neg_one_pow_mul_self", "Ising2D.HatFermiSetup.epsilon_mul_Qproj_eq_smul_parityProd_mul", "Ising2D.HatFermiSetup.epsilon_eq_parityProd_succ", "Ising2D.HatFermiSetup.epsilon_eq_parityProd"],
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
@@ -2693,6 +2695,7 @@ P_{k+1}\hat{Q}_\epsilon
     kind: "claim",
     title: { tex: String.raw`\mathrm{im}\,\hat{Q}_\epsilon \text{ のセクターは } \hat\eta_\epsilon \text{ で決まる}` },
     labels: ["hat_Q_image_sector_by_eta"],
+    lean: ["Ising2D.HatFermiSetup.hat_Q_image_sector_by_eta", "Ising2D.two_ne_zero_complex_of_real", "Ising2D.eq_zero_of_mem_even_of_mem_odd", "Ising2D.HatFermiSetup.Qproj_mulVec_of_mem_image", "Ising2D.HatFermiSetup.epsilon_mulVec_of_mem_image", "Ising2D.HatFermiSetup.one_le", "Ising2D.HatFermiSetup.image_subset_odd_of_eta_eq_neg_one", "Ising2D.HatFermiSetup.image_subset_even_of_eta_eq_one", "Ising2D.HatFermiSetup.eta_eq_neg_one_of_image_subset_odd", "Ising2D.HatFermiSetup.eta_eq_one_of_image_subset_even"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -3570,6 +3573,7 @@ y_i
     kind: "claim",
     title: { tex: String.raw`2\exp(-K_2)\cosh K_1 - 2\exp(K_2)\sinh K_1 \text{ を } \sinh(e(0)/2) \text{ で表す}` },
     labels: ["difference_of_trace_bases_via_zero_mode_energy"],
+    lean: ["Ising2D.difference_of_trace_bases_via_zero_mode_energy"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -3743,6 +3747,7 @@ ct
     kind: "claim",
     title: { tex: String.raw`a^m - b^m = (a - b)S \text{ で } S > 0` },
     labels: ["difference_of_real_powers_factors_through_difference"],
+    lean: ["Ising2D.difference_of_real_powers_factors_through_difference"],
     statement: [
       paragraph([
         math(String.raw`a, b \in \mathbb{R}_{>0}`),
@@ -4543,6 +4548,7 @@ g(\epsilon^\sharp)
     kind: "claim",
     title: { tex: String.raw`\gamma(\theta_\mu) > |e(0)| \geq e(0)\ (\mu \in \hat{\mathcal{M}}^{\circ})` },
     labels: ["gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy"],
+    lean: ["Ising2D.gammaFn_thetaInteger_gt_abs_zeroModeEnergy", "Ising2D.cos_thetaInteger_lt_one", "Ising2D.cosh_abs_zeroModeEnergy_lt_cosh_gammaFn_thetaInteger"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -4925,6 +4931,7 @@ V^{(-)}q
     kind: "definition",
     title: { tex: String.raw`\mathcal{F}^{(-)} \text{ に固有ベクトルを持つ } V^{(-)} \text{ の固有値の集合 } \mathcal{E}^{(-)}` },
     labels: ["def_odd_sector_eigenvalues_of_V_minus"],
+    lean: ["Ising2D.oddSectorEigenvaluesOfVMinus", "Ising2D.oddSectorEigenvalue_isEigenvalue_of_VMinus"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
