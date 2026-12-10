@@ -21,7 +21,7 @@
   `μ, ν ∈ 𝓜̂` を要するので合同式版には無く、合同式版の最後の 2 段は本文の 15・16 行目
   （`scalar_multiple_is_associative` と `ℂ` の積の結合律・交換律）を `δ^{(M_col)}_{(μ+ν,0)}` のまま当てたものである。
   ほかのファイルが合同式版を引くので、合同式版も残す。
-* 本文の準備の `e_{j,λ} := exp((-i)(j_ℝθ_λ)_ℂ)` は、定義を増やさず局所記法 `𝐞[M, j, λ]` で書く
+* 本文の準備の `e_{j,λ} := exp((-i)(j_ℝθ_λ)_ℂ)` は、定義も記法も増やさず式 `Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M λ : ℝ) : ℂ))` のまま書く
   （`integerHatZ`・`integerHatY` の定義が持つ係数そのもの）。
 * 本文の準備 1（添字の対角）は `hatZY_index_diagonal_delta_self`（`j = k` で `δ = 1_ℂ`）、
   `hatZY_index_diagonal_delta_of_ne`（`j ≠ k` で `δ = 0_ℂ`）、`hatZY_index_diagonal_phase_mul_delta_of_ne`
@@ -58,9 +58,8 @@ namespace Ising2D
 
 variable {M : ℕ}
 
-/-- 本文の準備の `e_{j,λ} := exp((-i)(j_ℝθ_λ)_ℂ) ∈ ℂ`（`def_integer_momentum_hatZ` の係数）。定義を増やさない記法である。 -/
-local notation "𝐞[" M' ", " j ", " lam "]" =>
-  Complex.exp ((-Complex.I) * ((((finIndexToZZ M' j : ℤ) : ℝ) * thetaInteger M' lam : ℝ) : ℂ))
+/-! 本文の準備の `e_{j,λ} := exp((-i)(j_ℝθ_λ)_ℂ) ∈ ℂ`（`def_integer_momentum_hatZ` の係数）は、定義を増やさずに
+式 `Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M λ : ℝ) : ℂ))` のまま書く。 -/
 
 /-! ## 本文の準備 1（添字の対角） -/
 
@@ -79,10 +78,10 @@ theorem hatZY_index_diagonal_delta_of_ne {j k : Fin M} (h : j ≠ k) : deltaM j 
 /-- **本文の準備 1 の鎖**: `λ, λ' ∈ ℤ`、`j ≠ k` について `(e_{j,λ}e_{k,λ'}) δ^{(M_col)}_{(j_ℤ,k_ℤ)} = 0_ℂ`。
 本文の 2 行に 1 段ずつ対応する。 -/
 theorem hatZY_index_diagonal_phase_mul_delta_of_ne (lam lam' : ℤ) {j k : Fin M} (h : j ≠ k) :
-    (𝐞[M, j, lam] * 𝐞[M, k, lam']) * deltaM j k = 0 :=
-  calc (𝐞[M, j, lam] * 𝐞[M, k, lam']) * deltaM j k
+    (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M lam : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M lam' : ℝ) : ℂ))) * deltaM j k = 0 :=
+  calc (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M lam : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M lam' : ℝ) : ℂ))) * deltaM j k
       -- (∵ 準備 1)
-      = (𝐞[M, j, lam] * 𝐞[M, k, lam']) * 0 := by
+      = (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M lam : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M lam' : ℝ) : ℂ))) * 0 := by
         rw [hatZY_index_diagonal_delta_of_ne h]
       -- (∵ complex_times_zero_is_zero)
     _ = 0 := complex_times_zero_is_zero _
@@ -155,44 +154,44 @@ theorem acomm_integerHatZ_integerHatZ (hM : M ≠ 0) (μ ν : ℤ) :
   have hM0 : M ≠ 0 := hM
   calc acomm (integerHatZ M μ) (integerHatZ M ν)
       -- (∵ def_integer_momentum_hatZ を 2 箇所へ同時適用)
-      = acomm (∑ j : Fin M, 𝐞[M, j, μ] • Z j) (∑ k : Fin M, 𝐞[M, k, ν] • Z k) := by
+      = acomm (∑ j : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) • Z j) (∑ k : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ)) • Z k) := by
         rw [integerHatZ, integerHatZ]
       -- (∵ anticommutator_of_finite_sums_of_scalar_multiples (n = 2^N, r = s = N))
-    _ = ∑ j : Fin M, ∑ k : Fin M, (𝐞[M, j, μ] * 𝐞[M, k, ν]) • acomm (Z j) (Z k) :=
+    _ = ∑ j : Fin M, ∑ k : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) • acomm (Z j) (Z k) :=
         acomm_sum_smul _ _ _ _
       -- (∵ anticommutator_of_Z_and_Y を N² 個の項へ同時適用。右辺の 2Iδ を、2_ℂ I の δ 倍と書いた)
     _ = ∑ j : Fin M, ∑ k : Fin M,
-          (𝐞[M, j, μ] * 𝐞[M, k, ν]) • (deltaM j k • ((2 : ℂ) • (1 : TensorPow M))) := by
+          (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) • (deltaM j k • ((2 : ℂ) • (1 : TensorPow M))) := by
         refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
         rw [anticomm_Z_Z, two_mul_smul_one_eq_smul_two_smul_one]
       -- (∵ scalar_multiple_is_associative を N² 個の項へ同時適用)
     _ = ∑ j : Fin M, ∑ k : Fin M,
-          ((𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
+          ((Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
         refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
         exact scalar_multiple_is_associative_tensorPow _ _ _
       -- (∵ finite_sum_of_scalar_multiples_of_one_matrix を各 j へ同時適用)
     _ = ∑ j : Fin M,
-          (∑ k : Fin M, (𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
+          (∑ k : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
         refine Finset.sum_congr rfl fun j _ => ?_
         exact finite_sum_smul_one_tensorPow_of_ne_zero M hM0 _ _
       -- (∵ finite_sum_of_scalar_multiples_of_one_matrix)
-    _ = (∑ j : Fin M, ∑ k : Fin M, (𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k)
+    _ = (∑ j : Fin M, ∑ k : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k)
           • ((2 : ℂ) • (1 : TensorPow M)) :=
         finite_sum_smul_one_tensorPow_of_ne_zero M hM0 _ _
       -- (∵ finite_sum_with_single_nonzero_term を各 j へ n = j で同時適用。k ≠ j の項は準備 1 の鎖で 0_ℂ)
-    _ = (∑ j : Fin M, (𝐞[M, j, μ] * 𝐞[M, j, ν]) * deltaM j j) • ((2 : ℂ) • (1 : TensorPow M)) := by
+    _ = (∑ j : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j j) • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
         exact finite_sum_with_single_nonzero_term_fintype
-          (fun k => (𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k) j
+          (fun k => (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k) j
           (fun k hk => hatZY_index_diagonal_phase_mul_delta_of_ne μ ν (Ne.symm hk))
       -- (∵ 準備 1 を各 j へ同時適用)
-    _ = (∑ j : Fin M, (𝐞[M, j, μ] * 𝐞[M, j, ν]) * 1) • ((2 : ℂ) • (1 : TensorPow M)) := by
+    _ = (∑ j : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * 1) • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [hatZY_index_diagonal_delta_self j]
       -- (∵ 1_ℂ は積の単位元 (complex_numbers_form_a_field))
-    _ = (∑ j : Fin M, 𝐞[M, j, μ] * 𝐞[M, j, ν]) • ((2 : ℂ) • (1 : TensorPow M)) := by
+    _ = (∑ j : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [complex_numbers_form_a_field_mul_one]
@@ -232,44 +231,44 @@ theorem acomm_integerHatY_integerHatY (hM : M ≠ 0) (μ ν : ℤ) :
   have hM0 : M ≠ 0 := hM
   calc acomm (integerHatY M μ) (integerHatY M ν)
       -- (∵ def_integer_momentum_hatY を 2 箇所へ同時適用)
-      = acomm (∑ j : Fin M, 𝐞[M, j, μ] • Y j) (∑ k : Fin M, 𝐞[M, k, ν] • Y k) := by
+      = acomm (∑ j : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) • Y j) (∑ k : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ)) • Y k) := by
         rw [integerHatY, integerHatY]
       -- (∵ anticommutator_of_finite_sums_of_scalar_multiples (n = 2^N, r = s = N))
-    _ = ∑ j : Fin M, ∑ k : Fin M, (𝐞[M, j, μ] * 𝐞[M, k, ν]) • acomm (Y j) (Y k) :=
+    _ = ∑ j : Fin M, ∑ k : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) • acomm (Y j) (Y k) :=
         acomm_sum_smul _ _ _ _
       -- (∵ anticommutator_of_Z_and_Y を N² 個の項へ同時適用。右辺の 2Iδ を、2_ℂ I の δ 倍と書いた)
     _ = ∑ j : Fin M, ∑ k : Fin M,
-          (𝐞[M, j, μ] * 𝐞[M, k, ν]) • (deltaM j k • ((2 : ℂ) • (1 : TensorPow M))) := by
+          (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) • (deltaM j k • ((2 : ℂ) • (1 : TensorPow M))) := by
         refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
         rw [anticomm_Y_Y, two_mul_smul_one_eq_smul_two_smul_one]
       -- (∵ scalar_multiple_is_associative を N² 個の項へ同時適用)
     _ = ∑ j : Fin M, ∑ k : Fin M,
-          ((𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
+          ((Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
         refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
         exact scalar_multiple_is_associative_tensorPow _ _ _
       -- (∵ finite_sum_of_scalar_multiples_of_one_matrix を各 j へ同時適用)
     _ = ∑ j : Fin M,
-          (∑ k : Fin M, (𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
+          (∑ k : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
         refine Finset.sum_congr rfl fun j _ => ?_
         exact finite_sum_smul_one_tensorPow_of_ne_zero M hM0 _ _
       -- (∵ finite_sum_of_scalar_multiples_of_one_matrix)
-    _ = (∑ j : Fin M, ∑ k : Fin M, (𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k)
+    _ = (∑ j : Fin M, ∑ k : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k)
           • ((2 : ℂ) • (1 : TensorPow M)) :=
         finite_sum_smul_one_tensorPow_of_ne_zero M hM0 _ _
       -- (∵ finite_sum_with_single_nonzero_term を各 j へ n = j で同時適用。k ≠ j の項は準備 1 の鎖で 0_ℂ)
-    _ = (∑ j : Fin M, (𝐞[M, j, μ] * 𝐞[M, j, ν]) * deltaM j j) • ((2 : ℂ) • (1 : TensorPow M)) := by
+    _ = (∑ j : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j j) • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
         exact finite_sum_with_single_nonzero_term_fintype
-          (fun k => (𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k) j
+          (fun k => (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k) j
           (fun k hk => hatZY_index_diagonal_phase_mul_delta_of_ne μ ν (Ne.symm hk))
       -- (∵ 準備 1 を各 j へ同時適用)
-    _ = (∑ j : Fin M, (𝐞[M, j, μ] * 𝐞[M, j, ν]) * 1) • ((2 : ℂ) • (1 : TensorPow M)) := by
+    _ = (∑ j : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * 1) • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [hatZY_index_diagonal_delta_self j]
       -- (∵ 1_ℂ は積の単位元 (complex_numbers_form_a_field))
-    _ = (∑ j : Fin M, 𝐞[M, j, μ] * 𝐞[M, j, ν]) • ((2 : ℂ) • (1 : TensorPow M)) := by
+    _ = (∑ j : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [complex_numbers_form_a_field_mul_one]
@@ -349,44 +348,44 @@ theorem acomm_integerHatZ_integerHatZ_of_mem (hM : 2 ≤ M) {μ ν : ℤ}
   have hM0 : M ≠ 0 := by omega
   calc acomm (integerHatZ M μ) (integerHatZ M ν)
       -- (∵ def_integer_momentum_hatZ を 2 箇所へ同時適用)
-      = acomm (∑ j : Fin M, 𝐞[M, j, μ] • Z j) (∑ k : Fin M, 𝐞[M, k, ν] • Z k) := by
+      = acomm (∑ j : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) • Z j) (∑ k : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ)) • Z k) := by
         rw [integerHatZ, integerHatZ]
       -- (∵ anticommutator_of_finite_sums_of_scalar_multiples (n = 2^N, r = s = N))
-    _ = ∑ j : Fin M, ∑ k : Fin M, (𝐞[M, j, μ] * 𝐞[M, k, ν]) • acomm (Z j) (Z k) :=
+    _ = ∑ j : Fin M, ∑ k : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) • acomm (Z j) (Z k) :=
         acomm_sum_smul _ _ _ _
       -- (∵ anticommutator_of_Z_and_Y を N² 個の項へ同時適用。右辺の 2Iδ を、2_ℂ I の δ 倍と書いた)
     _ = ∑ j : Fin M, ∑ k : Fin M,
-          (𝐞[M, j, μ] * 𝐞[M, k, ν]) • (deltaM j k • ((2 : ℂ) • (1 : TensorPow M))) := by
+          (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) • (deltaM j k • ((2 : ℂ) • (1 : TensorPow M))) := by
         refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
         rw [anticomm_Z_Z, two_mul_smul_one_eq_smul_two_smul_one]
       -- (∵ scalar_multiple_is_associative を N² 個の項へ同時適用)
     _ = ∑ j : Fin M, ∑ k : Fin M,
-          ((𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
+          ((Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
         refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
         exact scalar_multiple_is_associative_tensorPow _ _ _
       -- (∵ finite_sum_of_scalar_multiples_of_one_matrix を各 j へ同時適用)
     _ = ∑ j : Fin M,
-          (∑ k : Fin M, (𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
+          (∑ k : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
         refine Finset.sum_congr rfl fun j _ => ?_
         exact finite_sum_smul_one_tensorPow_of_ne_zero M hM0 _ _
       -- (∵ finite_sum_of_scalar_multiples_of_one_matrix)
-    _ = (∑ j : Fin M, ∑ k : Fin M, (𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k)
+    _ = (∑ j : Fin M, ∑ k : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k)
           • ((2 : ℂ) • (1 : TensorPow M)) :=
         finite_sum_smul_one_tensorPow_of_ne_zero M hM0 _ _
       -- (∵ finite_sum_with_single_nonzero_term を各 j へ n = j で同時適用。k ≠ j の項は準備 1 の鎖で 0_ℂ)
-    _ = (∑ j : Fin M, (𝐞[M, j, μ] * 𝐞[M, j, ν]) * deltaM j j) • ((2 : ℂ) • (1 : TensorPow M)) := by
+    _ = (∑ j : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j j) • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
         exact finite_sum_with_single_nonzero_term_fintype
-          (fun k => (𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k) j
+          (fun k => (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k) j
           (fun k hk => hatZY_index_diagonal_phase_mul_delta_of_ne μ ν (Ne.symm hk))
       -- (∵ 準備 1 を各 j へ同時適用)
-    _ = (∑ j : Fin M, (𝐞[M, j, μ] * 𝐞[M, j, ν]) * 1) • ((2 : ℂ) • (1 : TensorPow M)) := by
+    _ = (∑ j : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * 1) • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [hatZY_index_diagonal_delta_self j]
       -- (∵ 1_ℂ は積の単位元 (complex_numbers_form_a_field))
-    _ = (∑ j : Fin M, 𝐞[M, j, μ] * 𝐞[M, j, ν]) • ((2 : ℂ) • (1 : TensorPow M)) := by
+    _ = (∑ j : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [complex_numbers_form_a_field_mul_one]
@@ -431,44 +430,44 @@ theorem acomm_integerHatY_integerHatY_of_mem (hM : 2 ≤ M) {μ ν : ℤ}
   have hM0 : M ≠ 0 := by omega
   calc acomm (integerHatY M μ) (integerHatY M ν)
       -- (∵ def_integer_momentum_hatY を 2 箇所へ同時適用)
-      = acomm (∑ j : Fin M, 𝐞[M, j, μ] • Y j) (∑ k : Fin M, 𝐞[M, k, ν] • Y k) := by
+      = acomm (∑ j : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) • Y j) (∑ k : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ)) • Y k) := by
         rw [integerHatY, integerHatY]
       -- (∵ anticommutator_of_finite_sums_of_scalar_multiples (n = 2^N, r = s = N))
-    _ = ∑ j : Fin M, ∑ k : Fin M, (𝐞[M, j, μ] * 𝐞[M, k, ν]) • acomm (Y j) (Y k) :=
+    _ = ∑ j : Fin M, ∑ k : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) • acomm (Y j) (Y k) :=
         acomm_sum_smul _ _ _ _
       -- (∵ anticommutator_of_Z_and_Y を N² 個の項へ同時適用。右辺の 2Iδ を、2_ℂ I の δ 倍と書いた)
     _ = ∑ j : Fin M, ∑ k : Fin M,
-          (𝐞[M, j, μ] * 𝐞[M, k, ν]) • (deltaM j k • ((2 : ℂ) • (1 : TensorPow M))) := by
+          (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) • (deltaM j k • ((2 : ℂ) • (1 : TensorPow M))) := by
         refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
         rw [anticomm_Y_Y, two_mul_smul_one_eq_smul_two_smul_one]
       -- (∵ scalar_multiple_is_associative を N² 個の項へ同時適用)
     _ = ∑ j : Fin M, ∑ k : Fin M,
-          ((𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
+          ((Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
         refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
         exact scalar_multiple_is_associative_tensorPow _ _ _
       -- (∵ finite_sum_of_scalar_multiples_of_one_matrix を各 j へ同時適用)
     _ = ∑ j : Fin M,
-          (∑ k : Fin M, (𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
+          (∑ k : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
         refine Finset.sum_congr rfl fun j _ => ?_
         exact finite_sum_smul_one_tensorPow_of_ne_zero M hM0 _ _
       -- (∵ finite_sum_of_scalar_multiples_of_one_matrix)
-    _ = (∑ j : Fin M, ∑ k : Fin M, (𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k)
+    _ = (∑ j : Fin M, ∑ k : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k)
           • ((2 : ℂ) • (1 : TensorPow M)) :=
         finite_sum_smul_one_tensorPow_of_ne_zero M hM0 _ _
       -- (∵ finite_sum_with_single_nonzero_term を各 j へ n = j で同時適用。k ≠ j の項は準備 1 の鎖で 0_ℂ)
-    _ = (∑ j : Fin M, (𝐞[M, j, μ] * 𝐞[M, j, ν]) * deltaM j j) • ((2 : ℂ) • (1 : TensorPow M)) := by
+    _ = (∑ j : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j j) • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
         exact finite_sum_with_single_nonzero_term_fintype
-          (fun k => (𝐞[M, j, μ] * 𝐞[M, k, ν]) * deltaM j k) j
+          (fun k => (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M k : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * deltaM j k) j
           (fun k hk => hatZY_index_diagonal_phase_mul_delta_of_ne μ ν (Ne.symm hk))
       -- (∵ 準備 1 を各 j へ同時適用)
-    _ = (∑ j : Fin M, (𝐞[M, j, μ] * 𝐞[M, j, ν]) * 1) • ((2 : ℂ) • (1 : TensorPow M)) := by
+    _ = (∑ j : Fin M, (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) * 1) • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [hatZY_index_diagonal_delta_self j]
       -- (∵ 1_ℂ は積の単位元 (complex_numbers_form_a_field))
-    _ = (∑ j : Fin M, 𝐞[M, j, μ] * 𝐞[M, j, ν]) • ((2 : ℂ) • (1 : TensorPow M)) := by
+    _ = (∑ j : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M ν : ℝ) : ℂ))) • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [complex_numbers_form_a_field_mul_one]
