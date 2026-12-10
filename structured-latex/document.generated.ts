@@ -38,6 +38,7 @@ import blocks_critical_point_and_log_divergence from './content/critical_point_a
 import blocks_eigenvalue_problem_diagonalization_and_exponential_form from './content/eigenvalue_problem_diagonalization_and_exponential_form.ts'
 import blocks_eigenvalue_problem_eigenvalues_of_V_plus from './content/eigenvalue_problem_eigenvalues_of_V_plus.ts'
 import blocks_eigenvalue_problem_eigenvector_of_max_eigenvalue from './content/eigenvalue_problem_eigenvector_of_max_eigenvalue.ts'
+import blocks_eigenvalue_problem_full_spectrum_of_transfer_matrix from './content/eigenvalue_problem_full_spectrum_of_transfer_matrix.ts'
 import blocks_eigenvalue_problem_minus_sector_diagonalization from './content/eigenvalue_problem_minus_sector_diagonalization.ts'
 import blocks_eigenvalue_problem_minus_sector_selection_rule from './content/eigenvalue_problem_minus_sector_selection_rule.ts'
 import blocks_eigenvalue_problem_reduction_to_A_theta from './content/eigenvalue_problem_reduction_to_A_theta.ts'
@@ -94,6 +95,7 @@ export type AllBlocks = [
   ...typeof blocks_eigenvalue_problem_diagonalization_and_exponential_form,
   ...typeof blocks_eigenvalue_problem_eigenvalues_of_V_plus,
   ...typeof blocks_eigenvalue_problem_eigenvector_of_max_eigenvalue,
+  ...typeof blocks_eigenvalue_problem_full_spectrum_of_transfer_matrix,
   ...typeof blocks_eigenvalue_problem_minus_sector_diagonalization,
   ...typeof blocks_eigenvalue_problem_minus_sector_selection_rule,
   ...typeof blocks_eigenvalue_problem_reduction_to_A_theta,

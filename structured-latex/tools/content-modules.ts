@@ -49,6 +49,7 @@ export const TRAILING_CONTENT_FILES = [
   "eigenvalue_problem_eigenvector_of_max_eigenvalue.ts",
   "eigenvalue_problem_minus_sector_diagonalization.ts",
   "eigenvalue_problem_minus_sector_selection_rule.ts",
+  "eigenvalue_problem_full_spectrum_of_transfer_matrix.ts",
   "thermodynamic_limit_row_limit_and_max_eigenvalue.ts",
   "thermodynamic_limit_column_limit_and_closed_form.ts",
   "critical_point_and_log_divergence.ts",

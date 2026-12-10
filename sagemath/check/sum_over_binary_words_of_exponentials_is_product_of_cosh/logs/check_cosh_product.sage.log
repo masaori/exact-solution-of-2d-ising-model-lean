@@ -1,0 +1,13 @@
+== sum_over_binary_words_of_exponentials_is_product_of_cosh
+PASS r=1: 鎖の各行が隣と等しい（値 5/2）
+PASS r=1: 否定コントロール: Π 2sinh(a_j/2) とは違う
+PASS r=2: 鎖の各行が隣と等しい（値 25/3）
+PASS r=2: 否定コントロール: Π 2sinh(a_j/2) とは違う
+PASS r=3: 鎖の各行が隣と等しい（値 205/12）
+PASS r=3: 否定コントロール: Π 2sinh(a_j/2) とは違う
+PASS r=4: 鎖の各行が隣と等しい（値 10865/168）
+PASS r=4: 否定コントロール: Π 2sinh(a_j/2) とは違う
+PASS r=5: 鎖の各行が隣と等しい（値 236857/1008）
+PASS r=5: 否定コントロール: Π 2sinh(a_j/2) とは違う
+-- sum_over_binary_words_of_exponentials_is_product_of_cosh: 10/10 PASS
+RESULT: PASS

@@ -1,0 +1,48 @@
+== linearity_of_sum_over_binary_words_of_complex_numbers
+PASS r=1 試行0: Σ(az + bw) = aΣz + bΣw
+PASS r=1 → r+1 試行0: 帰納法の段の鎖の各行が隣と等しい
+PASS r=1 試行0: 否定コントロール: b を落とすと一致しない
+PASS r=1 試行1: Σ(az + bw) = aΣz + bΣw
+PASS r=1 → r+1 試行1: 帰納法の段の鎖の各行が隣と等しい
+PASS r=1 試行1: 否定コントロール: b を落とすと一致しない
+PASS r=1 試行2: Σ(az + bw) = aΣz + bΣw
+PASS r=1 → r+1 試行2: 帰納法の段の鎖の各行が隣と等しい
+PASS r=1 試行2: 否定コントロール: b を落とすと一致しない
+PASS r=2 試行0: Σ(az + bw) = aΣz + bΣw
+PASS r=2 → r+1 試行0: 帰納法の段の鎖の各行が隣と等しい
+PASS r=2 試行0: 否定コントロール: b を落とすと一致しない
+PASS r=2 試行1: Σ(az + bw) = aΣz + bΣw
+PASS r=2 → r+1 試行1: 帰納法の段の鎖の各行が隣と等しい
+PASS r=2 試行1: 否定コントロール: b を落とすと一致しない
+PASS r=2 試行2: Σ(az + bw) = aΣz + bΣw
+PASS r=2 → r+1 試行2: 帰納法の段の鎖の各行が隣と等しい
+PASS r=2 試行2: 否定コントロール: b を落とすと一致しない
+PASS r=3 試行0: Σ(az + bw) = aΣz + bΣw
+PASS r=3 → r+1 試行0: 帰納法の段の鎖の各行が隣と等しい
+PASS r=3 試行0: 否定コントロール: b を落とすと一致しない
+PASS r=3 試行1: Σ(az + bw) = aΣz + bΣw
+PASS r=3 → r+1 試行1: 帰納法の段の鎖の各行が隣と等しい
+PASS r=3 試行1: 否定コントロール: b を落とすと一致しない
+PASS r=3 試行2: Σ(az + bw) = aΣz + bΣw
+PASS r=3 → r+1 試行2: 帰納法の段の鎖の各行が隣と等しい
+PASS r=3 試行2: 否定コントロール: b を落とすと一致しない
+PASS r=4 試行0: Σ(az + bw) = aΣz + bΣw
+PASS r=4 → r+1 試行0: 帰納法の段の鎖の各行が隣と等しい
+PASS r=4 試行0: 否定コントロール: b を落とすと一致しない
+PASS r=4 試行1: Σ(az + bw) = aΣz + bΣw
+PASS r=4 → r+1 試行1: 帰納法の段の鎖の各行が隣と等しい
+PASS r=4 試行1: 否定コントロール: b を落とすと一致しない
+PASS r=4 試行2: Σ(az + bw) = aΣz + bΣw
+PASS r=4 → r+1 試行2: 帰納法の段の鎖の各行が隣と等しい
+PASS r=4 試行2: 否定コントロール: b を落とすと一致しない
+PASS r=5 試行0: Σ(az + bw) = aΣz + bΣw
+PASS r=5 → r+1 試行0: 帰納法の段の鎖の各行が隣と等しい
+PASS r=5 試行0: 否定コントロール: b を落とすと一致しない
+PASS r=5 試行1: Σ(az + bw) = aΣz + bΣw
+PASS r=5 → r+1 試行1: 帰納法の段の鎖の各行が隣と等しい
+PASS r=5 試行1: 否定コントロール: b を落とすと一致しない
+PASS r=5 試行2: Σ(az + bw) = aΣz + bΣw
+PASS r=5 → r+1 試行2: 帰納法の段の鎖の各行が隣と等しい
+PASS r=5 試行2: 否定コントロール: b を落とすと一致しない
+-- linearity_of_sum_over_binary_words_of_complex_numbers: 45/45 PASS
+RESULT: PASS

@@ -1,0 +1,16 @@
+== signed_sum_over_binary_words_of_exponentials_is_product_of_sinh
+PASS r=1: 鎖の各行が隣と等しい（値 3/2）
+PASS r=1: 否定コントロール: 符号を外すと一致しない
+PASS r=1: 否定コントロール: 符号 (−1)^|ϵ| では一致しない
+PASS r=2: 鎖の各行が隣と等しい（値 -4）
+PASS r=2: 否定コントロール: 符号を外すと一致しない
+PASS r=3: 鎖の各行が隣と等しい（値 -9/5）
+PASS r=3: 否定コントロール: 符号を外すと一致しない
+PASS r=3: 否定コントロール: 符号 (−1)^|ϵ| では一致しない
+PASS r=4: 鎖の各行が隣と等しい（値 -81/14）
+PASS r=4: 否定コントロール: 符号を外すと一致しない
+PASS r=5: 鎖の各行が隣と等しい（値 351/20）
+PASS r=5: 否定コントロール: 符号を外すと一致しない
+PASS r=5: 否定コントロール: 符号 (−1)^|ϵ| では一致しない
+-- signed_sum_over_binary_words_of_exponentials_is_product_of_sinh: 13/13 PASS
+RESULT: PASS
