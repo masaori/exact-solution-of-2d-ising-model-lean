@@ -179,12 +179,28 @@ Ising 模型の本筋とは関係がない。
 現在ノートに退避してある主な例:
 - リー群・リー環による「指数関数の共役」の経路（級数展開の経路を採用）
 - 抽象テンソル積による見方（具体的なクロネッカー積を採用）
-- 整数運動量 `θ_μ = 2πμ/M` による Fourier 変換の経路（半整数運動量 `θ̃_μ = 2π(μ−1/2)/M` を採用）。
-  整数運動量は境界項 `+Y_M Z_1` をもつ (−) セクターでしか閉じず、自由エネルギーには (+) セクターだけが
-  要るため（`structured-latex/notes/integer_momentum_route_not_adopted.ts`）
-- (−) セクター（全スピン反転 ε の固有値 −1 の側）の議論と「最大固有値はどちらのセクターから来るか」の章。
-  自由エネルギーの証明は c(M_col) ≥ c_+(M_col) と偶セクター側の評価だけで閉じるため
+- (+) セクター（全スピン反転 ε の固有値 +1 の側）を整数運動量 `θ_μ = 2πμ/M` で Fourier 変換する経路
+  （半整数運動量 `θ̃_μ = 2π(μ−1/2)/M` を採用）。整数運動量の交換関係は、境界項 `−Y_M Z_1` をもつ (+) セクターでは
+  閉じないため。同じノートに、共役写像 `T_g` の定義域をクリフォード群に限らない理由も残す
+  （`structured-latex/notes/integer_momentum_route_not_adopted.ts`）
+- Rayleigh 商の上限で「`W` の最大固有値はどちらのセクターから来るか」を決める議論
+  （`c(M_col) = max(c_+(M_col), c_−(M_col))`、`c_−(M_col) ≤ c_+(M_col)`）。自由エネルギーの証明は
+  `c(M_col) ≥ c_+(M_col)` と `W` の成分の正値性による上からの評価だけで閉じ、この比較を使わないため
   （`structured-latex/notes/minus_sector_not_adopted.ts`）
+
+以前はノートに退避していたが、本文へ採用したもの:
+- (−) セクター（ε の固有値 −1 の側）の `V^{(−)}` の対角化（整数運動量 `θ_μ = 2πμ/M` の Fourier 変換と、
+  零モードを符号つきの `e(0) = 2(K_2^* − K_1)` で持つ扱いを含む）、選択則と `𝓕^{(−)}` の側の最大固有値、
+  `W` の全固有値と有限の格子での `Z` の 4 項の式。固有値問題の部の最後の三章
+  `eigenvalue_problem_minus_sector_diagonalization`・`eigenvalue_problem_minus_sector_selection_rule`・
+  `eigenvalue_problem_full_spectrum_of_transfer_matrix` に置いた（2026-12-05 の代表の指示。
+  [docs/tasks/minus-sector-full-spectrum-runbook.md](docs/tasks/minus-sector-full-spectrum-runbook.md)）。
+  整数運動量の交換関係は、境界項 `+Y_M Z_1` をもつ (−) セクターで閉じるので、(−) の側で使う。
+
+二つのセクターの役割は次のとおり分かれる。自由エネルギーの閉形式と臨界点の証明は (+) の側だけで閉じ、
+(−) の側の三章を使わない。(−) の側の三章は、Schultz–Mattis–Lieb（1964）と Kaufman（1949）の方法との対応
+（`chapter_organization.ts` の節「Schultz–Mattis–Lieb と Kaufman の方法との対応」）と、`W` の全固有値・
+有限の `Z` の 4 項の式を示すために置く。
 
 ---
 

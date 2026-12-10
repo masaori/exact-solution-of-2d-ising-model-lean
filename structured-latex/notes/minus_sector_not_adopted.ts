@@ -6,18 +6,39 @@ import type { Label } from "../schema.ts";
 // もとは content/ の 004・010・011・019 章にあった本文ブロックで、内容はそのまま運んだ。退避したラベルへの参照は
 // 〔ラベル〕という文字列に置き換えてある。
 //
-// 2026-12-08: F^{(−)} の定義、V_1 の F^{(−)} への置き換え、その冪への反復、分配関数のセクター分解を、本文の章
-// 「ε の固有値 −1 の側の V^{(−)} とその対角化」（content/eigenvalue_problem_minus_sector_diagonalization.ts）へ
-// いまの記法で書き直して移し、このノートから消した。残るのは F^{(−)} の部分空間性と、c(M) = max(c_+(M), c_-(M))・
-// 「最大固有値はどちらのセクターから来るか」（c_-(M) ≤ c_+(M)）の章である。
+// (−) セクターそのものは本文に採った。F^{(−)}・P^{(−)}・V_1^{(−)}・V^{(−)}・W P^{(−)} = V^{(−)} P^{(−)}・tr(W^n) のセクター分解と
+// V^{(−)} の対角化は章 eigenvalue_problem_minus_sector_diagonalization に、選択則と F^{(−)} の側の最大固有値は章
+// eigenvalue_problem_minus_sector_selection_rule に、W の全固有値と有限の Z の 4 項の式は章
+// eigenvalue_problem_full_spectrum_of_transfer_matrix にある。このノートに残すのは、その三章にも (+) の側の章にも
+// 同じ中身が無いブロックだけで、各ブロックの冒頭に残す理由を書いた。
 //
-// **残りは本文に採らない。** 理由: 自由エネルギー（Onsager の厳密解）の証明が使うのは c(M) ≥ c_+(M) と、
-// W の成分の正値性と ε による上からの評価だけであり、ここに残る比較の議論は要らない。F^{(−)} の部分空間性は、
-// (+) の側でも F^{(+)} について主張しておらず、本文のどの証明も使わない。
+// 残るのは F^{(−)} の部分空間性と、Rayleigh 商の上限で最大固有値の所在を決める議論（c(M) = max(c_+(M), c_-(M))、
+// c_-(M) ≤ c_+(M)、c(M) = c_+(M)）である。自由エネルギー（Onsager の厳密解）の証明が使うのは c(M) ≥ c_+(M) と、
+// W の成分の正値性による上からの評価だけであり、どちらも要らない。
 
 const NOT_ADOPTED = paragraph<Label>([
-  "【本文不採用の (−) セクターの議論。理由: 自由エネルギーの証明は c(M) ≥ c_+(M) と偶セクター側の評価だけで閉じ、",
-  "ここに残る議論を使わないため。(−) セクターの定義・射影・V^{(−)}・トレースのセクター分解は本文へ移した。】",
+  "【本文に採らなかった (−) セクターの議論の残り。(−) セクターの定義・射影・V^{(−)}・トレースのセクター分解・対角化・選択則・",
+  "W の全固有値は本文の固有値問題の部の最後の三章に置いた。ここに残すのは、その三章にも (+) の側の章にも同じ中身が無いものである。】",
+]);
+
+const KEEP_SUBSPACE = paragraph<Label>([
+  "残す理由: 本文は ",
+  ref("def_odd_eigenvectors_of_epsilon"),
+  " で F^{(−)} を集合として定め、それが複素部分線型空間であることを使う証明は本文に無い（F^{(−)} の側の固有ベクトルは、",
+  ref("selection_rule_of_V_minus_off_critical_point"),
+  " などで射影の像 im Q̂_ε が F^{(−)} に含まれることとして述べる）。(+) の側でも F^{(+)} の部分空間性は本文に置いていない。",
+]);
+
+const KEEP_RAYLEIGH_COMPARISON = paragraph<Label>([
+  "残す理由: Rayleigh 商の上限 c_±(M)（",
+  ref("def_sector_rayleigh_sup"),
+  "）の比較で W の最大固有値の所在を決める議論であり、本文には同じ中身が無い。本文は F^{(−)} の側を固有値で述べ（",
+  ref("value_of_max_odd_sector_eigenvalue_of_V_minus"),
+  "、",
+  ref("full_spectrum_of_symmetrized_transfer_matrix"),
+  "）、c_-(M) とその固有値の関係や c_-(M) ≤ c_+(M) は述べない。閉形式の証明は ",
+  ref("c_plus_le_c"),
+  " の c(M) ≥ c_+(M) と W の成分の正値性による上からの評価だけで閉じ、この比較を使わない。",
 ]);
 
 export default defineNotes([
@@ -28,6 +49,7 @@ export default defineNotes([
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 4 },
     body: [
       NOT_ADOPTED,
+      KEEP_SUBSPACE,
       paragraph(["（もと content/004_transfer_matrix.ts の主張ブロック transfer_matrix_004_claim_odd_eigenspace_is_complex_subspace。labels: odd_eigenspace_is_complex_subspace。以下は本文にあったときの内容のまま。）"]),
       paragraph([math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`), " とし、", ref("def_odd_eigenvectors_of_epsilon"), " の ", math(String.raw`\mathcal{F}^{(-)}\subseteq\mathbb{C}^{2^{M_{\mathrm{col}}}}`), " を考える。この集合は零ベクトルを含み、複素数ベクトルの和と複素スカラー倍について閉じる。すなわち、"]),
       displayMath(String.raw`0\in\mathcal{F}^{(-)}`),
@@ -99,6 +121,7 @@ export default defineNotes([
     origin: { path: "structured-latex/content/011_max_eigenvalue.ts", ordinal: 12 },
     body: [
       NOT_ADOPTED,
+      KEEP_RAYLEIGH_COMPARISON,
       paragraph(["（もと content/011_max_eigenvalue.ts の主張ブロック maxeig_010_claim_sector_decomposition_of_c。labels: sector_decomposition_of_rayleigh_sup。以下は本文にあったときの内容のまま。）"]),
       paragraph([ref("def_rayleigh_sup"), " の ", math(String.raw`c(M_{\mathrm{col}})`), " と ", ref("def_sector_rayleigh_sup"), " の ", math(String.raw`c_\pm(M_{\mathrm{col}})`), " について、次が成り立つ。"]),
       displayMath(String.raw`c(M_{\mathrm{col}}) = \max\left(c_+(M_{\mathrm{col}}), c_-(M_{\mathrm{col}})\right)`),
@@ -256,6 +279,7 @@ c_\pm
     origin: { path: "structured-latex/content/019_max_eigenvalue_sector.ts", ordinal: 2 },
     body: [
       NOT_ADOPTED,
+      KEEP_RAYLEIGH_COMPARISON,
       paragraph(["（もと content/019_max_eigenvalue_sector.ts の注意ブロック sector_000_remark_overview。labels: なし。以下は本文にあったときの内容のまま。）"]),
       paragraph(["〔sector_decomposition_of_rayleigh_sup〕", " (3) により ", math(String.raw`c(M_{\mathrm{col}}) = \max\left(c_+(M_{\mathrm{col}}), c_-(M_{\mathrm{col}})\right)`), " である。", ref("onsager_exact_solution"), " はこの ", math(String.raw`\max`), " の値を決めずに、", math(String.raw`\Lambda^{(1/2)}_{M_{\mathrm{col}}} \leq c(M_{\mathrm{col}}) \leq 2\Lambda^{(1/2)}_{M_{\mathrm{col}}}`), " という**粗い挟み撃ち**で自由エネルギーを出した（係数 ", math(String.raw`2`), " は ", math(String.raw`(\log 2)/M_{\mathrm{col}} \to 0`), " で消えるので表式には影響しない）。"]),
       paragraph(["この章では、その ", math(String.raw`\max`), " がどちらから来るかを確定させる："]),
@@ -275,6 +299,7 @@ c(M_{\mathrm{col}}) = c_+(M_{\mathrm{col}}) = \Lambda^{(1/2)}_{M_{\mathrm{col}}}
     origin: { path: "structured-latex/content/019_max_eigenvalue_sector.ts", ordinal: 3 },
     body: [
       NOT_ADOPTED,
+      KEEP_RAYLEIGH_COMPARISON,
       paragraph(["（もと content/019_max_eigenvalue_sector.ts の主張ブロック sector_001_claim_epsilon_is_permutation。labels: epsilon_is_sign_flip_permutation。以下は本文にあったときの内容のまま。）"]),
       paragraph([math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`), " とし、", ref("def_config_basis_iso"), " の ", math(String.raw`\iota`), " による番号付け（", ref("config_numbering_equals_kronecker_numbering"), "）のもとで ", math(String.raw`\mathbb{C}^{2^{M_{\mathrm{col}}}}`), " の標準基底を ", math(String.raw`e_1,\dots,e_{2^{M_{\mathrm{col}}}}`), " とする。", math(String.raw`k \in \{1,\dots,2^{M_{\mathrm{col}}}\}`), " に対応するスピン配置を ", math(String.raw`s_k \in \mathfrak{M}`), "（", ref("def_row_configurations"), " の ", math(String.raw`\mathfrak{M} = \mathrm{Map}(\{1,\dots,M_{\mathrm{col}}\},\{-1,1\})`), "。すなわち ", math(String.raw`e_k = f_{\iota(s_k)}`), "）と書き、写像 ", math(String.raw`\pi : \{1,\dots,2^{M_{\mathrm{col}}}\} \to \{1,\dots,2^{M_{\mathrm{col}}}\}`), " を"]),
       displayMath(String.raw`\pi(k) := \left(\text{スピン配置 } -s_k \text{ に対応する番号}\right),
@@ -326,6 +351,7 @@ c(M_{\mathrm{col}}) = c_+(M_{\mathrm{col}}) = \Lambda^{(1/2)}_{M_{\mathrm{col}}}
     origin: { path: "structured-latex/content/019_max_eigenvalue_sector.ts", ordinal: 4 },
     body: [
       NOT_ADOPTED,
+      KEEP_RAYLEIGH_COMPARISON,
       paragraph(["（もと content/019_max_eigenvalue_sector.ts の主張ブロック sector_002_claim_abs_vector_moves_to_even_sector。labels: abs_vector_moves_to_even_sector。以下は本文にあったときの内容のまま。）"]),
       paragraph([math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`), "、", math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`), " とし、", ref("def_symmetrized_transfer_matrix"), " の ", math(String.raw`W`), " を考える（", ref("W_is_real_symmetric_positive_definite"), " より ", math(String.raw`W`), " は実行列とみなせる）。", math(String.raw`x \in \mathcal{F}^{(-)}\cap\mathbb{R}^{2^{M_{\mathrm{col}}}}`), "（", "〔def_eigenspaces_of_epsilon〕", "）に対し、"]),
       displayMath(String.raw`u \in \mathbb{R}^{2^{M_{\mathrm{col}}}}, \qquad
@@ -398,6 +424,7 @@ u^\top W u
     origin: { path: "structured-latex/content/019_max_eigenvalue_sector.ts", ordinal: 5 },
     body: [
       NOT_ADOPTED,
+      KEEP_RAYLEIGH_COMPARISON,
       paragraph(["（もと content/019_max_eigenvalue_sector.ts の定理ブロック sector_003_theorem_c_minus_le_c_plus。labels: c_minus_le_c_plus。以下は本文にあったときの内容のまま。）"]),
       paragraph([math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`), "、", math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`), " とする。", ref("def_sector_rayleigh_sup"), " の"]),
       displayMath(String.raw`c_\pm(M_{\mathrm{col}}) = \sup\left\{\, x^\top W x \ \middle|\
@@ -431,6 +458,7 @@ x^\top W x
     origin: { path: "structured-latex/content/019_max_eigenvalue_sector.ts", ordinal: 6 },
     body: [
       NOT_ADOPTED,
+      KEEP_RAYLEIGH_COMPARISON,
       paragraph(["（もと content/019_max_eigenvalue_sector.ts の定理ブロック sector_004_theorem_c_equals_c_plus。labels: c_equals_c_plus。以下は本文にあったときの内容のまま。）"]),
       paragraph([math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`), "、", math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`), " とする。", ref("def_rayleigh_sup"), " の ", math(String.raw`c(M_{\mathrm{col}})`), "、", "〔sector_decomposition_of_rayleigh_sup〕", " の ", math(String.raw`c_\pm(M_{\mathrm{col}})`), "、", ref("def_Lambda_delta_M"), " の ", math(String.raw`\Lambda^{(1/2)}_{M_{\mathrm{col}}}`), " について"]),
       displayMath(String.raw`c(M_{\mathrm{col}}) = c_+(M_{\mathrm{col}}) = \Lambda^{(1/2)}_{M_{\mathrm{col}}}
@@ -457,6 +485,7 @@ c(M_{\mathrm{col}})
     origin: { path: "structured-latex/content/019_max_eigenvalue_sector.ts", ordinal: 7 },
     body: [
       NOT_ADOPTED,
+      KEEP_RAYLEIGH_COMPARISON,
       paragraph(["（もと content/019_max_eigenvalue_sector.ts の注意ブロック sector_005_remark_sandwich_becomes_equality。labels: なし。以下は本文にあったときの内容のまま。）"]),
       paragraph([ref("onsager_exact_solution"), " の証明 Step 3 は、", ref("W_has_positive_entries"), " から ", math(String.raw`c(M_{\mathrm{col}}) \leq 2\Lambda^{(1/2)}_{M_{\mathrm{col}}}`), " という**粗い上からの評価**を出し、Step 2 の ", math(String.raw`c(M_{\mathrm{col}}) \geq \Lambda^{(1/2)}_{M_{\mathrm{col}}}`), " と合わせて"]),
       displayMath(String.raw`\Lambda^{(1/2)}_{M_{\mathrm{col}}} \ \leq\ c(M_{\mathrm{col}}) \ \leq\ 2\,\Lambda^{(1/2)}_{M_{\mathrm{col}}}`),

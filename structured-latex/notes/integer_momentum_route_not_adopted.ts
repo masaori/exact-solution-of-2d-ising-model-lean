@@ -1,38 +1,53 @@
 import { defineNotes, paragraph, math, displayMath, ref } from "../schema.ts";
 import type { Label } from "../schema.ts";
 
-// 整数運動量の経路（本文不採用）。文書本体ではない。
+// 整数運動量の経路のうち、本文に採らなかったもの。文書本体ではない。
 //
-// 整数運動量 θ_μ = 2πμ/M による Fourier 変換 Ẑ^{(±)}_μ, Ŷ_μ（μ ∈ 𝓜 = {−M,…,−1,1,…,M}）から、
-// フェルミオン ψ_μ・V'・V の固有値へ進む経路である。もとは content/ の 004・007・008・009 章と
-// 013 章の一部にあった本文ブロックで、内容はそのまま運んだ。退避したラベルへの参照は〔ラベル〕
-// という文字列に置き換えてある（ノートは実在する本文ラベルしか参照できないため）。
+// 整数運動量 θ_μ = 2πμ/M による Fourier 変換から、フェルミオン・V'・V の固有値へ進む経路は、境界項が +Y_M Z_1 の
+// (−) セクターの対角化として本文に採った（章 eigenvalue_problem_minus_sector_diagonalization。μ = 1,…,M の記法で、
+// def_theta_integer_momentum・def_integer_momentum_hatZ・def_integer_momentum_hatY から eigenvalues_of_V_minus まで）。
+// (+) セクターは半整数運動量 θ̃_μ = 2π(μ−1/2)/M（e^{-iMθ̃_μ} = −1）の経路で本文に閉じている。
 //
-// **本文には採用しなかった。** 理由: この経路は境界項の符号が +Y_M Z_1 の (−) セクターでしか
-// 閉じない（位相 e^{-iMθ_μ} = +1 が境界の符号を出さない）。自由エネルギーに必要なのは (+) セクター
-// だけであり、それは半整数運動量 θ̃_μ = 2π(μ−1/2)/M（e^{-iMθ̃_μ} = −1）の経路で本文に閉じている。
-// 各ノートの targets は、本文の半整数運動量側で対応するブロックである。
-//
-// Fourier 変換 Ẑ_μ, Ŷ_μ、A(θ_μ) への帰着と分解、γ_1・γ_2・γ の性質、A(θ_μ) の対角化、零モードの扱いのノートは、
-// 2026-12-08 に (−) の側の本文として章「ε の固有値 −1 の側の V^{(−)} とその対角化」へ移したので、ここから外した。
-// Ẑ・Ŷ の反交換関係と Ẑ・Ŷ から Z・Y を復元する式のノートも、同じ章の anticommutator_of_hat_Z_Y・recover_Z_Y_from_hat_Z_Y へ移したので外した。
-// フェルミオン ψ_μ, ψ_μ^† の定義・ψ の反交換関係・V と ψ の交換関係のノートも、同じ章の def_hat_fermi・
-// anticommutator_of_hat_psi・commutation_V_minus_hat_psi へ移したので外した。
-// V' の定義・T_{(V')} の ψ への作用・γ_2(θ_μ) = 0 のときの T_{(V')} の不動・Ẑ, Ŷ 上と全体での T_{(V)} = T_{(V')}・
-// V = cV' のノートも、同じ章の def_hat_Vprime・action_of_T_hat_Vprime_on_hat_psi・T_V_minus_eq_T_hat_Vprime_on_hat_Z_Y・
-// T_V_minus_eq_T_hat_Vprime・V_minus_eq_c_hat_Vprime へ移したので外した（γ_2 = 0 の場合は、零モードの ψ̂ を
-// e(0) の符号に依らない一次結合で定めたことで不要になった）。
-// 数演算子 n_μ・その冪等性と可換性・数演算子の積のトレース・同時固有空間分解のノートも、同じ章の def_hat_number_operator・
-// hat_number_operator_idempotent・hat_number_operators_commute・trace_of_hat_number_operator_product・
-// hat_joint_eigenspace_decomposition へ移したので外した。
-// V' の固有値・V' のトレース・V の正定値性・定数 c の値・V の固有値のノートと、この経路の章の目的を述べた注意のノートも、同じ章の
-// eigenvalues_of_hat_Vprime・trace_of_hat_Vprime・V_minus_is_positive_definite・constant_c_value_odd_sector・eigenvalues_of_V_minus へ移したので外した。
-// 本文へ移したノートの、もとの本文にあったときの labels: anticommutator_of_hat_Z_and_hat_Y, recover_Z_Y_from_hatZ_hatY, def_fermi, anticommutator_of_psi, commutation_V_psi, def_Vprime, action_of_T_Vprime_on_psi, T_Vprime_fixes_hatZ_hatY_when_gamma2_zero, T_V_eq_T_Vprime_on_hatZ_hatY, T_V_eq_T_Vprime, V_eq_Vprime, def_number_operator, number_operator_idempotent, number_operators_commute, trace_of_number_operator_product, joint_eigenspace_decomposition, eigenvalues_of_Vprime, trace_of_Vprime, V_is_positive_definite, constant_c_value, eigenvalues_of_V
-// 残りのノートの〔ラベル〕は、もとの本文にあったときのラベルの記録のままにしてある。
+// このノートに残すのは、その章にも (+) の側の章にも同じ中身が無いブロックだけで、各ブロックの冒頭に残す理由を書いた。
+// もとは content/ の 004・008・013 章にあった本文ブロックで、内容はそのまま運んだ。退避したラベルへの参照は〔ラベル〕
+// という文字列に置き換えてあり、古い記法（μ ∈ {−M,…,−1,1,…,M}、j = 1 の係数だけ符号を変えた Ẑ^{(±)}_μ）のままである。
+// 〔def_hatZ_pm〕・〔def_hatY〕は本文の def_integer_momentum_hatZ・def_integer_momentum_hatY に当たる（本文は境界の符号を
+// Ẑ_μ に入れず、j = 1 の係数も +1 で定める）。各ノートの targets は、本文の半整数運動量側で対応するブロックである。
 
 const NOT_ADOPTED = paragraph<Label>([
-  "【本文不採用の整数運動量の経路。理由: 整数運動量の Fourier 変換は境界項 +Y_M Z_1 をもつ (−) セクターでしか閉じず、",
-  "自由エネルギーに必要な (+) セクターは半整数運動量の経路で本文に閉じているため。】",
+  "【本文に採らなかった、整数運動量の経路の残り。整数運動量の Fourier 変換は、境界項 +Y_M Z_1 をもつ (−) セクターの対角化として",
+  "本文の章「ε の固有値 −1 の側の V^{(−)} とその対角化」に採った。ここに残すのは、その章にも (+) の側の章にも同じ中身が無いものである。】",
+]);
+
+const KEEP_H_VIA_FOURIER = paragraph<Label>([
+  "残す理由: 本文は H_1^{(−)}, H_2 を Ẑ_μ, Ŷ_μ で書き直さず、サイトごとの交換関係から ",
+  ref("commutator_of_H_minus_and_hat_Z_Y"),
+  " を直接示す。(+) の側も同じで、H_1^{(+)}, H_2 を Fourier 変換した行列で表す主張は本文に無い。",
+]);
+
+const KEEP_CLIFFORD = paragraph<Label>([
+  "残す理由: ",
+  ref("def_T_g"),
+  " の共役写像を定める行列を、クリフォード群に限らず可逆行列全体から取る理由の記録である。V_2 がクリフォード群に入らないので、",
+  "限ると T_{V_2} が定義できない。本文は初めから可逆行列全体を取り、クリフォード群を使わない。",
+]);
+
+const KEEP_INJECTIVITY = paragraph<Label>([
+  "残す理由: 本文の ",
+  ref("V_plus_eq_c_check_Vprime"),
+  "・",
+  ref("V_minus_eq_c_hat_Vprime"),
+  " は、共役作用が等しいことから V'^{-1}V がすべての行列と可換であることを出し、",
+  ref("centralizer_is_scalar"),
+  " で定数倍を得る。可逆行列全体と可換な可逆行列の主張と、T の定数倍を除いた単射性の一般の主張（両向き）は、本文のどの証明も使わない。",
+]);
+
+const KEEP_WHY_MINUS_ONLY = paragraph<Label>([
+  "残す理由: (+) の側に整数運動量を採らない理由の記録である。(−) の側の [H_2, Ẑ_μ] = −2Ŷ_μ は本文の ",
+  ref("commutator_of_H_minus_and_hat_Z_Y"),
+  " (C) にあるが、境界の符号を変えた (+) の側でこの交換関係が閉じないことは本文に無い（(+) の側は ",
+  ref("commutator_of_H_and_check_Z_Y"),
+  " で半整数運動量を使う）。",
 ]);
 
 export default defineNotes([
@@ -43,6 +58,7 @@ export default defineNotes([
     origin: { path: "_old/typst/parts/004_転送行列/011_claim_H1_H2をZhat_Yhatで表す.typ", ordinal: 12 },
     body: [
       NOT_ADOPTED,
+      KEEP_H_VIA_FOURIER,
       paragraph(["（もと content/004_transfer_matrix.ts の主張ブロック transfer_matrix_012_claim_H1_H2_via_hatZ_hatY。labels: H1_H2_via_hatZ_hatY。以下は本文にあったときの内容のまま。）"]),
       displayMath(String.raw`\begin{aligned}
 H_1^{(\pm)} &= \frac{1}{M} \sum_{j=1}^{M}
@@ -114,6 +130,7 @@ M(Y_{k_1}Z_{k_2}) &&(\because\ \delta^M\ \text{が } 0 \text{ を与える項が
     origin: { path: "structured-latex/content/008_TV1_hatZ_hatY_part1.ts", ordinal: 10 },
     body: [
       NOT_ADOPTED,
+      KEEP_CLIFFORD,
       paragraph(["（もと content/008_TV1_hatZ_hatY_part1.ts の定義ブロック TV1_hatZ_hatY_definition_pauli_group。labels: def_pauli_group。以下は本文にあったときの内容のまま。ただし Pauli 行列と単位行列の成分の出典は、いまの本文の定義のラベルに替えた。）"]),
       paragraph([math(String.raw`M \in \mathbb{Z}_{\geq 1}`), " とし、", math(String.raw`R := \mathrm{Mat}(2^M,\mathbb{C})`), " と書く。", ref("def_pauli_matrices"), " の Pauli 行列 ", math(String.raw`\sigma^x, \sigma^y, \sigma^z`), " と単位行列 ", math(String.raw`\sigma^0 := I_{\mathrm{Mat}(2,\mathbb{C})}`), "（", ref("def_identity_matrix"), " で ", math(String.raw`n = 2`), "）を用い、", math(String.raw`\mathbb{A} := \{0, x, y, z\}`), " とおく。"]),
       paragraph([math(String.raw`M`), " 因子のパウリ行列群を"]),
@@ -129,6 +146,7 @@ M(Y_{k_1}Z_{k_2}) &&(\because\ \delta^M\ \text{が } 0 \text{ を与える項が
     origin: { path: "_old/typst/parts/008_T_V1_hatZとhatZ_hatYの関係/009_definition_TODO_クリフォード群.typ", ordinal: 10 },
     body: [
       NOT_ADOPTED,
+      KEEP_CLIFFORD,
       paragraph(["（もと content/008_TV1_hatZ_hatY_part1.ts の定義ブロック TV1_hatZ_hatY_010_definition_clifford_group。labels: def_clifford_group。以下は本文にあったときの内容のまま。）"]),
       paragraph([math(String.raw`M \in \mathbb{Z}_{\geq 1}`), " とし、", math(String.raw`R := \mathrm{Mat}(2^M,\mathbb{C})`), " と書く。", "〔def_pauli_group〕", " のパウリ行列群を ", math(String.raw`\mathcal{P}_M`), " とする。"]),
       paragraph(["クリフォード群を、", math(String.raw`R`), " の可逆元全体（", ref("def_invertible_elements_of_R"), "）", math(String.raw`R^\times`), " の中で ", math(String.raw`\mathcal{P}_M`), " を保つ元全体、すなわち ", math(String.raw`\mathcal{P}_M`), " の ", math(String.raw`R^\times`), " における正規化群として"]),
@@ -153,6 +171,7 @@ M(Y_{k_1}Z_{k_2}) &&(\because\ \delta^M\ \text{が } 0 \text{ を与える項が
     origin: { path: "structured-latex/content/008_TV1_hatZ_hatY_part1.ts", ordinal: 10 },
     body: [
       NOT_ADOPTED,
+      KEEP_CLIFFORD,
       paragraph(["（もと content/008_TV1_hatZ_hatY_part1.ts の主張ブロック TV1_hatZ_hatY_010a_claim_V2_not_in_clifford_group。labels: V2_not_in_clifford_group。以下は本文にあったときの内容のまま。ただし Pauli 行列と単位行列の成分の出典は、いまの本文の定義のラベルに替えた。）"]),
       paragraph([ref("def_transfer_matrix_symbols"), " の ", math(String.raw`V_2 = (2s_2)^{M/2}\exp\!\left(K_2^*\sum_{k=1}^{M}\sigma_k^x\right)`), " は ", "〔def_clifford_group〕", " のクリフォード群 ", math(String.raw`\mathcal{C}_M`), " に属さない。"]),
       paragraph(["したがって ", ref("def_T_g"), " の ", math(String.raw`T_g`), " の定義域をクリフォード群に限定すると、本証明で必要な ", math(String.raw`T_{V_2}`), " およびその合成 ", math(String.raw`T_{(V)}`), " が定義できなくなる。"]),
@@ -215,6 +234,7 @@ M(Y_{k_1}Z_{k_2}) &&(\because\ \delta^M\ \text{が } 0 \text{ を与える項が
     origin: { path: "structured-latex/content/008_TV1_hatZ_hatY_part1.ts", ordinal: 11 },
     body: [
       NOT_ADOPTED,
+      KEEP_INJECTIVITY,
       paragraph(["（もと content/008_TV1_hatZ_hatY_part1.ts の主張ブロック TV1_hatZ_hatY_011a_claim_center_of_invertible_matrices_is_scalar。labels: center_of_multiplicative_group_is_scalar, invertible_matrix_centralizer_is_nonzero_scalar_identity。以下は本文にあったときの内容のまま。）"]),
       paragraph([math(String.raw`R := \mathrm{Mat}(2^M,\mathbb{C})`), "、", math(String.raw`I := I_{\mathrm{Mat}(2^M,\mathbb{C})}`), " とし、", math(String.raw`R^\times`), " を ", ref("def_invertible_elements_of_R"), " の可逆行列全体とする。さらに、", math(String.raw`R^\times`), " のすべての元と可換な ", math(String.raw`R^\times`), " の元全体を"]),
       displayMath(String.raw`C(R^\times) := \left\{\, W \in R^\times \;\middle|\; \forall h \in R^\times,\ W h = h W \,\right\}`),
@@ -293,6 +313,7 @@ Wx
     origin: { path: "structured-latex/content/008_TV1_hatZ_hatY_part1.ts", ordinal: 11 },
     body: [
       NOT_ADOPTED,
+      KEEP_INJECTIVITY,
       paragraph(["（もと content/008_TV1_hatZ_hatY_part1.ts の主張ブロック TV1_hatZ_hatY_011a_claim_injectivity_of_T。labels: injectivity_of_T_up_to_scalar。以下は本文にあったときの内容のまま。）"]),
       paragraph([math(String.raw`R := \mathrm{Mat}(2^M,\mathbb{C})`), "、", math(String.raw`I := I_{\mathrm{Mat}(2^M,\mathbb{C})}`), " とし、", math(String.raw`R^\times`), " を ", ref("def_invertible_elements_of_R"), " の可逆行列全体とする。これは ", ref("def_T_g"), " で共役写像を定める行列 ", math(String.raw`g`), " の許容範囲であり、各 ", math(String.raw`T_g`), " 自身の定義域は ", math(String.raw`R`), " である。このとき、"]),
       paragraph([math(String.raw`g,g'\in R^\times`), " について"]),
@@ -383,6 +404,7 @@ uh
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 3 },
     body: [
       NOT_ADOPTED,
+      KEEP_WHY_MINUS_ONLY,
       paragraph(["（もと content/013_even_sector_modes.ts の主張ブロック evensector_001_claim_why_minus_only。labels: why_008_applies_only_to_minus_sector。以下は本文にあったときの内容のまま。）"]),
       paragraph(["〔def_hatZ_pm〕", " の ", math(String.raw`\hat{Z}_\mu^{(\pm)}`), " と ", ref("def_transfer_matrix_symbols"), " の ", math(String.raw`H_2`), " について、", math(String.raw`\mu \in \mathcal{M}`), " で"]),
       displayMath(String.raw`\left[H_2,\ \hat{Z}_\mu^{(-)}\right] = -2\,\hat{Y}_\mu,

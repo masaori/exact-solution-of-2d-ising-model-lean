@@ -14,21 +14,25 @@ PDF と原著の本文はリポジトリに入れない（著作権）。
 
 論文の対応の節は、SML と Kaufman の両方と段ごとに対応させる（2026-12-05 の代表の指示）。何を入れて何を入れないかの判定は、runbook の「入れるもの・入れないもの」が正本である。Kaufman の第2節以降は原著を読めていないので、Kaufman のファイルの第2節以降は解説論文による。
 
-## 二つの論文に共通して、我々の論文に無いもの
+## 二つの論文に共通して、我々の論文に無かったもの
 
-各ファイルの「どこにも無いもの」の節が詳しい。要点は次の6つで、二つの論文の読みは一致している。
+段の作業の前に、二つの論文にあって我々の論文に無かったものは次の6つで、二つの論文の読みは一致していた。
+いずれも本文の固有値問題の部の最後の三章（`eigenvalue_problem_minus_sector_diagonalization.ts`・
+`eigenvalue_problem_minus_sector_selection_rule.ts`・`eigenvalue_problem_full_spectrum_of_transfer_matrix.ts`）へ足した。
+各ファイルの「`V^{(−)}` の対角化と全固有値」の節が詳しい。
 
 1. `V^{(−)}` の固有ベクトルのうち、どれが `𝓕^{(−)}` に入るかを決める主張（(+) 側の `epsilon_eigenvalue_on_check_Q`・`max_eigenvector_in_even_sector` の対応物）。
+   本文の `epsilon_eigenvalue_on_hat_Q`・`selection_rule_of_V_minus_off_critical_point`・`selection_rule_of_V_minus_at_critical_point`。
 2. 零モード `θ = 0` の符号。Kaufman の `γ_0` と SML の `ε_0` は符号つきで、我々の `κ = 2K_1 − 2K_2^*`（`def_kappa`）に当たる。
-   我々の `γ(θ) = arccosh(…) ≥ 0` では `γ(0) = |κ|` となり、1 の規則が低温側と高温側で入れ替わる。
+   本文は零モードを符号つきの `e(0) = 2(K_2^* − K_1) = −κ`（`def_zero_mode_energy`）で持ち、`V^{(−)}` の対角化に使う（`diagonalization_of_A_theta_zero_mode_signed`）。
 3. `tr(εV^{(−)}) = (2e^{−K_2}cosh K_1)^M − (2e^{K_2}sinh K_1)^M`。(+) 側の `trace_of_epsilon_V_plus` の和が差に変わった形で、
-   符号は `K_2^* − K_1` の符号に等しい。数値でだけ確かめた（両ファイルで独立に）。1 の符号はこれで決まる見込みである。
-4. `c_−(M)` の値。低温側で `Λ^{(0)}_M`、高温側で `Λ^{(0)}_M e^{−|κ|}`。本文 `c_between_Lambda_half_and_twice_Lambda_half` の注記にある
-   比 0.1102 は `e^{−|κ|}` に一致する。
-5. `W` の全 `2^M` 個の固有値を、`𝓕^{(+)}` 側と `𝓕^{(−)}` 側の和集合として述べる主張。数値では、両側の一覧が `W` の固有値と一致した（`M = 2,…,6`、奇数の `M` を含む）。
-6. 有限の `M, N` での `Z` の4項の式（Kaufman にだけある。段のゴールに入れた）。
+   符号は `e(0)` の符号に等しい。本文の `trace_of_epsilon_V_minus`・`difference_of_trace_bases_via_zero_mode_energy`。
+4. `𝓕^{(−)}` の側の最大固有値の値。低温側で `Λ^{(0)}_M`、高温側で `Λ^{(0)}_M e^{−e(0)}`。本文の `value_of_max_odd_sector_eigenvalue_of_V_minus`。
+   `c_between_Lambda_half_and_twice_Lambda_half` の注記（参照用ノート `thermodynamic_limit_column_limit_and_closed_form_remarks.ts`）の
+   比 0.1102 は `e^{−e(0)}` に一致する。Rayleigh 商の上限としての `c_−(M)` がこの値に等しいことは、閉形式に要らないので本文に置いていない。
+5. `W` の全 `2^M` 個の固有値を、`𝓕^{(+)}` 側と `𝓕^{(−)}` 側の和集合として述べる主張。本文の `full_spectrum_of_symmetrized_transfer_matrix`。
+6. 有限の `M, N` での `Z` の4項の式（Kaufman にだけある）。本文の `partition_function_four_term_formula`。
 
-ノート `structured-latex/notes/minus_sector_not_adopted.ts` と `integer_momentum_route_not_adopted.ts` には、`𝓕^{(−)}`・`Z` のセクター分解・
-`c_− ≤ c_+`・整数運動量での `V^{(−)}` の全空間での対角化がある。ただし退避したときの古い記法（`μ ∈ {−M,…,M}∖{0}`、〔ラベル〕の文字列での参照）のままで、
-いまの本文の記法（`μ = 1,…,M`、`ň_μ`、`Q̌_ε`）に揃っていない。また、ノート `minus_sector_not_adopted.ts` の最後の注意
-「`V^{(−)}` の最大固有ベクトルがどちらのセクターに落ちるかは同じ方法では決められない」は、3 の式と食い違う。
+ノート `structured-latex/notes/minus_sector_not_adopted.ts` と `integer_momentum_route_not_adopted.ts` に残るのは、
+本文の三章にも (+) の側の章にも同じ中身が無いもの（Rayleigh 商の上限の比較 `c_− ≤ c_+`、`𝓕^{(−)}` の部分空間性、
+(+) 側に整数運動量を使わない理由、共役写像の定義域をクリフォード群に限らない理由など）である。各ブロックに残す理由を書いてある。
