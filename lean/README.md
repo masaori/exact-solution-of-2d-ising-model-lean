@@ -432,6 +432,12 @@ cd lean
 | 実数の冪の差が底の差で割り切れること | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimDifferenceOfRealPowersFactorsThroughDifference.lean` |
 | 零モード以外の整数運動量で γ(θ_μ) が \|e(0)\| を超えること | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimGammaThetaIntegerMomentumExceedsAbsZeroModeEnergy.lean` |
 | 奇の固有空間に固有ベクトルを持つ負セクターの転送行列の固有値の集合 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/DefinitionOddSectorEigenvaluesOfVMinus.lean` |
+| (−) 側の同時固有値による全スピン反転行列と負セクターの転送行列の積のトレース | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimTraceOfEpsilonVMinusViaHatEigenvalues.lean` |
+| (−) 側のトレースの係数を零モードの因子とそれ以外の正の積に分けること | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimHatVarkappaFactorizesThroughZeroMode.lean` |
+| e(0) ≠ 0 での (−) の側の選択則 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/TheoremSelectionRuleOfVMinusOffCriticalPoint.lean` |
+| e(0) = 0 での (−) の側の選択則 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimSelectionRuleOfVMinusAtCriticalPoint.lean` |
+| (−) 側の各同時固有値が負セクターの転送行列の固有値であること | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimEachHatLambdaIsEigenvalueOfVMinus.lean` |
+| Λ^{(0)} を整数運動量の γ と \|e(0)\| で書くこと | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimLambdaZeroViaIntegerMomentumEnergies.lean` |
 | 転送行列の奇固有空間への制限 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimV1RestrictionToOddEigenspace.lean` |
 | 半指数と負セクターの転送行列 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionV1MinusSquareRoot.lean` |
 | 負射影と半指数・転送行列の可換性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutesWithVMinus.lean` |
@@ -1312,6 +1318,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `ClaimConstantCOddSector.lean` | 負セクターの定数係数の値 | `constant_c_value_odd_sector` |
 | `ClaimEigenvaluesVMinusPreparations.lean` | 転送行列の同時固有射影上の作用 | `eigenvalues_of_V_minus` |
 | `ClaimEveryEigenvalueVMinus.lean` | 負セクターの転送行列の全固有値 | `eigenvalues_of_V_minus` |
+| `ClaimEigenvaluesVMinusOfSetup.lean` | 負セクターの転送行列の同時固有射影上の作用を、定数係数を当てて仮定なしで述べた形 | `eigenvalues_of_V_minus` |
 
 > **`A(θ)` の二重定義（解消済み・2026-07-26）**: 以前は `A(θ)` が `Ising2D.Amat`
 > （`Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionTgAndTV.lean`、5 個の複素パラメータ版）と `Ising2D.AMat`

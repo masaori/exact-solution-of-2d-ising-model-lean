@@ -56,7 +56,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | Lean3 | 本文4 の残りの具体版（`V1_minus_square_root_property`・`trace_of_epsilon_V_minus`） | 本文4・転送行列の冪のトレース分解 | `MinusSectorSelectionRule/` | 済み |
 | (−) 側の ε と Q̂ の具体版 | 本文5 の `epsilon_anticommutes_with_hat_Z_Y`・`epsilon_eigenvalue_on_hat_Q`・`hat_Q_image_sector_by_eta` の具体版（`V^{(−)}` の固有値を使わない 3 ブロック） | 本文5・(−) 側のフェルミオンと数演算子の具体版 | `MinusSectorSelectionRule/` の新しいファイル | 済み |
 | 選択則の実数の補題と固有値の集合の定義の具体版 | 本文5 の `difference_of_trace_bases_via_zero_mode_energy`・`difference_of_real_powers_factors_through_difference` と、本文5b の `gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy`・`def_odd_sector_eigenvalues_of_V_minus` の具体版（`V^{(−)}` の固有値を使わない 4 ブロック） | 本文5・本文5b・零モードの符号と固有値・半指数と負セクターの転送行列 | `MinusSectorSelectionRule/` の新しいファイル | 済み |
-| Lean4 | 本文5・本文5b の残りの具体版（`V^{(−)}` の固有値を使う 8 ブロック） | 本文5・本文5b・負セクターの全固有値・Lean3・(−) 側の ε と Q̂ の具体版・選択則の実数の補題と固有値の集合の定義の具体版 | `MinusSectorSelectionRule/` | 未着手 |
+| Lean4 | 本文5・本文5b の残りの具体版（`V^{(−)}` の固有値を使う 9 ブロック。本文6b2 で一つ割られて 9 になった）。うち 6 ブロック（`trace_of_epsilon_V_minus_via_hat_eigenvalues`・`hat_varkappa_factorizes_through_zero_mode`・二つの選択則・`each_hat_Lambda_is_eigenvalue_of_V_minus`・`Lambda_zero_via_integer_momentum_energies`）は済み。残りは `odd_sector_eigenvalues_of_V_minus`・`max_odd_sector_eigenvalue_of_V_minus`・`value_of_max_odd_sector_eigenvalue_of_V_minus` | 本文5・本文5b・負セクターの全固有値・Lean3・(−) 側の ε と Q̂ の具体版・選択則の実数の補題と固有値の集合の定義の具体版 | `MinusSectorSelectionRule/` | 進行中（6 ブロック済み、残り 3 ブロック） |
 | Lean5 | 本文6 の具体版（`Z` の 4 項の式を含む）、`Ising2D.transfer_matrix_full_spectrum_end_to_end`、`lean/scripts/check-full-spectrum.sh`、繋がりの検査の最終定理への追加 | 本文6・Lean4 | `FullSpectrumOfTransferMatrix/`、`lean/scripts/` | 未着手 |
 | Lean6 | `RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の残りの片付けと、点検の検査の台帳を空に保つこと | Lean5 | `RoutesNotAdopted/` | 未着手 |
 
@@ -82,6 +82,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 ```
 
 ## 記録
+
+- 2026-12-10: Lean4 のうち 6 ブロックの具体版を置いた。`tr(εV^{(−)})` を同時固有値で書く式、`ϰ̂` を零モードの因子とそれ以外の正の積に分ける式、`e(0) ≠ 0` と `e(0) = 0` の二つの選択則、各 `Λ̂_ε` が `V^{(−)}` の固有値であること、`Λ^{(0)}` を整数運動量の `γ` と `|e(0)|` で書く式である。`eigenvalues_of_V_minus` を定数係数 `constant_c_value_odd_sector` を当てて仮定なしで述べた宣言を、その欄に足した。形式化で、二つの選択則の主張 (3) が使う `Q̂_ε` の定義元 `hat_joint_eigenspace_decomposition` を引いていない欠けが見つかり、主張に参照を足した。一対一の台帳は 6 行減り、まだ最終定理に繋がらない新しい宣言 65 行を繋がりの台帳に足した（Lean5 で繋ぐ）。本文6b5 で `each_hat_Lambda_is_eigenvalue_of_V_minus` の証明が零でない元を `hat_Q_has_nonzero_fixed_column` から取る形に替わったので、その主張の具体版を置くまで、一対一の台帳に `CITED_ONLY_IN_TEXT` の 1 行を足した。本文6b7 で `e(0) = 0` の選択則の `1_ℂ ≠ −1_ℂ` が主張 `complex_one_ne_negative_complex_one` を引く形になったので、同じく 1 行を足した（どちらも Lean4 の残りで消す）。
 
 - 2026-12-10: 負セクターの転送作用の一致、符号反転、定数係数、全固有値の残る6ブロックを本文の計算順に具体化した。一対一の未対応行を6行減らした。定数係数の証明では同じ物理パラメータの転送行列と指数行列を結び、記号の出典の注記を章の参照用ノートへ移した。
 

@@ -19991,7 +19991,7 @@ V^{(-)}
     standing: "mainTheorem",
     title: { tex: String.raw`V^{(-)} \text{ の固有値}` },
     labels: ["eigenvalues_of_V_minus"],
-    lean: ["Ising2D.HatFermiSetup.eigenvalues_VMinus", "Ising2D.HatFermiSetup.minusLambda_eq_explicit_sum", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_prefactor", "Ising2D.HatFermiSetup.minusLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.HatFermiSetup.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.HatFermiSetup.colVec_eq_Qproj_mul_of_zero", "Ising2D.HatFermiSetup.exists_minusLambda_eq_of_eigenvalue"],
+    lean: ["Ising2D.HatFermiSetup.eigenvalues_VMinus", "Ising2D.HatFermiSetup.minusLambda_eq_explicit_sum", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_prefactor", "Ising2D.HatFermiSetup.minusLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.HatFermiSetup.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.HatFermiSetup.colVec_eq_Qproj_mul_of_zero", "Ising2D.HatFermiSetup.exists_minusLambda_eq_of_eigenvalue", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_setup"],
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),

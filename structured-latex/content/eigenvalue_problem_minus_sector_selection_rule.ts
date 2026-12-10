@@ -3184,6 +3184,7 @@ y_i
 \text{ を } \hat\eta_{(1,\dots,1)} \text{ で表す}`,
     },
     labels: ["trace_of_epsilon_V_minus_via_hat_eigenvalues"],
+    lean: ["Ising2D.HatFermiSetup.trace_of_epsilon_V_minus_via_hat_eigenvalues", "Ising2D.HatFermiSetup.hatTraceFactor_def", "Ising2D.HatFermiSetup.hatTraceFactor", "Ising2D.HatFermiSetup.hatH", "Ising2D.HatFermiSetup.hatH_mem", "Ising2D.HatFermiSetup.hatH_ofReal", "Ising2D.HatFermiSetup.trace_epsilon_mul_VMinus_step1", "Ising2D.HatFermiSetup.binWordSum_Qproj", "Ising2D.HatFermiSetup.eta_mul_minusLambda_eq_hatT_mul_hatH", "Ising2D.HatFermiSetup.hatT", "Ising2D.HatFermiSetup.hatT_eq_prod_hatW_mul", "Ising2D.HatFermiSetup.hatW", "Ising2D.HatFermiSetup.minusLambda_finsetOfBinWord", "Ising2D.HatFermiSetup.sum_hatT_eq_hatTraceFactor", "Ising2D.HatFermiSetup.trace_epsilon_mul_VMinus_step5_rows_one_to_six", "Ising2D.HatFermiSetup.trace_epsilon_mul_VMinus_step5", "Ising2D.HatFermiSetup.card_finsetOfBinWord", "Ising2D.HatFermiSetup.binVal", "Ising2D.hatU_prod_eq_neg_one_pow", "Ising2D.hatU_prod_univ_eq_neg_one_pow", "Ising2D.hatU"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -3604,6 +3605,7 @@ y_i
     kind: "claim",
     title: { tex: String.raw`\hat\varkappa \text{ から零モードの因子 } 2\sinh(e(0)/2) \text{ を分ける}` },
     labels: ["hat_varkappa_factorizes_through_zero_mode"],
+    lean: ["Ising2D.HatFermiSetup.hat_varkappa_factorizes_through_zero_mode", "Ising2D.HatFermiSetup.hatTraceFactorNonzero", "Ising2D.HatFermiSetup.hatIdxOfFin_castSucc_val", "Ising2D.HatFermiSetup.nonzeroIndex_of_castSucc", "Ising2D.HatFermiSetup.hatIdxOfFin_last_val", "Ising2D.HatFermiSetup.hatTraceFactor_eq_mul_zero_mode_step1", "Ising2D.HatFermiSetup.gammaFn_thetaInteger_half_pos", "Ising2D.HatFermiSetup.sinh_gammaFn_thetaInteger_half_pos", "Ising2D.HatFermiSetup.two_sinh_gammaFn_thetaInteger_half_pos", "Ising2D.HatFermiSetup.prod_two_sinh_gammaFn_thetaInteger_half_pos", "Ising2D.HatFermiSetup.hatTraceFactorNonzero_pos_step2"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -4060,6 +4062,7 @@ ct
     standing: "mainTheorem",
     title: { tex: String.raw`e(0) \neq 0 \text{ での } (-) \text{ の側の選択則}` },
     labels: ["selection_rule_of_V_minus_off_critical_point"],
+    lean: ["Ising2D.HatFermiSetup.selection_rule_of_V_minus_off_critical_point", "Ising2D.zeroModeEnergy_half_ne_zero", "Ising2D.sinh_zeroModeEnergy_half_ne_zero", "Ising2D.traceBaseCosh_pos", "Ising2D.traceBaseSinh_pos", "Ising2D.traceDifferenceFactor_pos", "Ising2D.trace_bases_power_difference_eq_mul_sinh", "Ising2D.HatFermiSetup.traceDifferenceFactor_mul_sinh_ofReal_eq", "Ising2D.HatFermiSetup.traceDifferenceFactor_eq_two_hatH_mul", "Ising2D.HatFermiSetup.eta_univ_eq_one_of_zeroModeEnergy_ne_zero", "Ising2D.HatFermiSetup.eta_eq_neg_one_pow_of_eta_univ", "Ising2D.HatFermiSetup.image_sector_iff_neg_one_pow_of_eta_univ"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -4072,6 +4075,10 @@ ct
         " が ",
         math(String.raw`e(0) \neq 0`),
         " を満たすとする。",
+        ref("hat_joint_eigenspace_decomposition"),
+        " の ",
+        math(String.raw`\hat{Q}_\epsilon`),
+        "、",
         ref("epsilon_eigenvalue_on_hat_Q"),
         " の ",
         math(String.raw`\hat\eta_\epsilon`),
@@ -4467,6 +4474,7 @@ q
     kind: "claim",
     title: { tex: String.raw`e(0) = 0 \text{ での } (-) \text{ の側の選択則}` },
     labels: ["selection_rule_of_V_minus_at_critical_point"],
+    lean: ["Ising2D.HatFermiSetup.selection_rule_of_V_minus_at_critical_point", "Ising2D.HatFermiSetup.zeroIdx", "Ising2D.HatFermiSetup.hatIdxOfFin_last_eq_zeroIdx", "Ising2D.HatFermiSetup.hatIdxOfFin_castSucc_ne_zeroIdx", "Ising2D.HatFermiSetup.explicit_sum_insert_zeroIdx_eq", "Ising2D.HatFermiSetup.minusLambda_insert_zeroIdx_eq", "Ising2D.HatFermiSetup.eta_insert_zeroIdx", "Ising2D.HatFermiSetup.one_ne_neg_one_complex", "Ising2D.HatFermiSetup.xor_image_subset_odd_insert_zeroIdx", "Ising2D.HatFermiSetup.exists_odd_image_with_same_minusLambda"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -4493,6 +4501,10 @@ q
         " 成分だけを ",
         math(String.raw`1`),
         " に取り替えたもの）とおく。",
+        ref("hat_joint_eigenspace_decomposition"),
+        " の ",
+        math(String.raw`\hat{Q}_\epsilon`),
+        "、",
         ref("eigenvalues_of_V_minus"),
         " の ",
         math(String.raw`\hat\Lambda_\epsilon`),
@@ -5074,6 +5086,7 @@ g(\epsilon^\sharp)
     kind: "claim",
     title: { tex: String.raw`\hat\Lambda_\epsilon \text{ は } \mathrm{im}\,\hat{Q}_\epsilon \text{ に固有ベクトルを持つ } V^{(-)} \text{ の固有値}` },
     labels: ["each_hat_Lambda_is_eigenvalue_of_V_minus"],
+    lean: ["Ising2D.HatFermiSetup.each_hat_Lambda_is_eigenvalue_of_V_minus", "Ising2D.HatFermiSetup.exists_ne_zero_mem_image_Qproj", "Ising2D.HatFermiSetup.Qproj_mulVec_eq_self_of_image_of_hat_Lambda", "Ising2D.HatFermiSetup.VMinus_mulVec_of_Qproj_mulVec_eq_self"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -5932,6 +5945,7 @@ D
     kind: "claim",
     title: { tex: String.raw`\Lambda^{(0)}_{M_{\mathrm{col}}} \text{ を整数運動量の } \gamma(\theta_\mu) \text{ と } |e(0)| \text{ で書く}` },
     labels: ["Lambda_zero_via_integer_momentum_energies"],
+    lean: ["Ising2D.Lambda_zero_via_integer_momentum_energies", "Ising2D.tagPoint_zero_eq_thetaInteger"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
