@@ -10705,6 +10705,7 @@ A(\theta_{M_{\mathrm{col}}})
     kind: "definition",
     title: { tex: String.raw`\hat{P}_\mu \text{（}A(\theta_\mu)\text{ を対角化する } 2\times 2 \text{ 行列）}` },
     labels: ["def_hat_P"],
+    lean: ["Ising2D.hatPmat", "Ising2D.hatPmat_of_nonzero", "Ising2D.hatPmat_zero_mode", "Ising2D.hatPmat_zero_mode_entries", "Ising2D.hatPmat_diagonalizes_of_nonzero", "Ising2D.hatPmat_diagonalizes_zero_mode"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -10774,6 +10775,7 @@ P_0 & (\mu = M_{\mathrm{col}})
     kind: "definition",
     title: { tex: String.raw`\hat\psi_\mu, \hat\psi_\mu^\dagger \text{（}\hat{Z}_\mu, \hat{Y}_\mu\text{ の一次結合）}` },
     labels: ["def_hat_fermi"],
+    lean: ["Ising2D.hatPsiDag", "Ising2D.hatPsi", "Ising2D.hatPsiDag_of_nonzero", "Ising2D.hatPsi_of_nonzero", "Ising2D.hatPsiDag_zero_mode", "Ising2D.hatPsi_zero_mode", "Ising2D.hatPmat_entries_of_nonzero", "Ising2D.hatFermi_r_pos", "Ising2D.hatFermi_two_sqrt_ne_zero", "Ising2D.hatFermi_two_sqrt_mul_b_ne_zero"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -11098,6 +11100,7 @@ P_0 & (\mu = M_{\mathrm{col}})
     kind: "claim",
     title: { tex: String.raw`\hat\psi \text{ の反交換関係}` },
     labels: ["anticommutator_of_hat_psi"],
+    lean: ["Ising2D.anticommutator_of_hat_psi"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -14512,6 +14515,7 @@ V^{(-)}
     kind: "definition",
     title: { tex: String.raw`\hat{n}_\mu := \hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu} \text{ の定義}` },
     labels: ["def_hat_number_operator"],
+    lean: ["Ising2D.HatFermiSetup.nOp", "Ising2D.hatConjIdx", "Ising2D.hatConjIdx_involutive", "Ising2D.HatIdx.card"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -14741,6 +14745,7 @@ V^{(-)}
     kind: "claim",
     title: { tex: String.raw`\hat{n}_\mu^2 = \hat{n}_\mu` },
     labels: ["hat_number_operator_idempotent"],
+    lean: ["Ising2D.HatFermiSetup.hat_number_operator_idempotent", "Ising2D.HatFermiSetup.nOp_sq", "Ising2D.HatFermiSetup.nOp_mul_self", "Ising2D.HatFermiSetup.cre_sq", "Ising2D.HatFermiSetup.ann_sq", "Ising2D.HatFermiSetup.cre_add_self_eq_zero", "Ising2D.HatFermiSetup.ann_add_self_eq_zero", "Ising2D.HatFermiSetup.cre_ann_add_ann_cre_eq_one", "Ising2D.HatFermiSetup.ann_mul_cre"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \hat{\mathcal{M}}`),
@@ -14955,6 +14960,7 @@ V^{(-)}
     kind: "claim",
     title: { tex: String.raw`\hat{n}_\mu \hat{n}_\nu = \hat{n}_\nu \hat{n}_\mu` },
     labels: ["hat_number_operators_commute"],
+    lean: ["Ising2D.HatFermiSetup.hat_number_operators_commute", "Ising2D.HatFermiSetup.nOp_mul_nOp_of_ne", "Ising2D.HatFermiSetup.commute_cre_nOp", "Ising2D.HatFermiSetup.commute_ann_nOp", "Ising2D.HatFermiSetup.conj_val_ne_of_ne", "Ising2D.HatFermiSetup.anticomm_cre_cre_eq_zero", "Ising2D.HatFermiSetup.anticomm_cre_ann_eq_zero", "Ising2D.HatFermiSetup.anticomm_ann_cre_eq_zero", "Ising2D.HatFermiSetup.anticomm_ann_ann_eq_zero", "Ising2D.HatFermiSetup.mul_eq_neg_of_anticomm_eq_zero", "Ising2D.HatFermiSetup.mul_nOp_of_anticommute"],
     statement: [
       paragraph([
         math(String.raw`\mu, \nu \in \hat{\mathcal{M}}`),
@@ -15181,6 +15187,7 @@ X\,\hat{n}_\nu
 \quad \left(R_\mu^{(1)} = \hat{n}_\mu,\ R_\mu^{(0)} = I - \hat{n}_\mu\right)`,
     },
     labels: ["trace_of_hat_number_operator_product"],
+    lean: ["Ising2D.HatFermiSetup.trace_of_hat_number_operator_product", "Ising2D.HatFermiSetup.trace_projFactor_finProdLeft", "Ising2D.HatFermiSetup.trace_identity_base_case", "Ising2D.HatFermiSetup.trace_nOpProd", "Ising2D.HatFermiSetup.trace_nOp", "Ising2D.HatFermiSetup.trace_nOpProd_univ"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \hat{\mathcal{M}}`),
@@ -15684,6 +15691,7 @@ w
     kind: "claim",
     title: { tex: String.raw`\hat{n}_\mu \text{ の同時固有空間分解（各空間は 1 次元）}` },
     labels: ["hat_joint_eigenspace_decomposition"],
+    lean: ["Ising2D.HatFermiSetup.hat_joint_eigenspace_decomposition", "Ising2D.HatFermiSetup.Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Qproj_of_ne", "Ising2D.HatFermiSetup.Qproj_mul_self", "Ising2D.HatFermiSetup.Qproj_sq_step1", "Ising2D.HatFermiSetup.sum_Qproj", "Ising2D.HatFermiSetup.nOp_mul_Qproj_of_mem", "Ising2D.HatFermiSetup.nOp_mul_Qproj_of_not_mem", "Ising2D.HatFermiSetup.commute_nOp_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_nOp_of_mem", "Ising2D.HatFermiSetup.Qproj_mul_nOp_of_not_mem", "Ising2D.HatFermiSetup.trace_Qproj", "Ising2D.HatFermiSetup.finrank_range_Qproj"],
     statement: [
       paragraph([
         math(String.raw`\epsilon = (\epsilon_\mu)_{\mu=1}^{M_{\mathrm{col}}} \in \{0,1\}^{\hat{\mathcal{M}}}`),

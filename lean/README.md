@@ -446,6 +446,13 @@ cd lean
 | 零モードの符号つき対角化 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeSignedDiagonalization.lean` |
 | 整数運動量の共役添字での γ_1・γ_2・γ の値 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimPeriodicityOfHatFermi.lean` |
 | 零モードを符号つきの e(0) にした ε̂_μ の定義 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionHatEpsilon.lean` |
+| (−) 側の P̂_μ と ψ̂_μ^†・ψ̂_μ の定義 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionHatFermi.lean` |
+| ψ̂ の反交換関係 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatPsi.lean` |
+| (−) 側の数演算子 n̂_μ の定義と共役添字の対合 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionHatNumberOperator.lean` |
+| n̂_μ の冪等性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimHatNumberOperatorIdempotent.lean` |
+| n̂_μ どうしの可換性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimHatNumberOperatorsCommute.lean` |
+| n̂_μ の積のトレース | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimTraceOfHatNumberOperatorProduct.lean` |
+| (−) 側の同時固有空間分解 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimHatJointEigenspace.lean` |
 | 整数運動量の入れ子交換子 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimNestedCommutatorInteger.lean` |
 | 整数運動量の係数変換 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimCoefficientConversionInteger.lean` |
 | 整数運動量のテイラー係数 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimExtractTaylorInteger.lean` |
