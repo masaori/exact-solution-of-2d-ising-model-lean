@@ -5,7 +5,7 @@
 **対象ラベル**: `multiplicity_of_W_eigenvalue_is_sum_of_matching_ones`
 
 - ファイル: `structured-latex/content/eigenvalue_problem_full_spectrum_of_transfer_matrix.ts`
-- ブロック: `full_spectrum_claim_multiplicity_of_W_eigenvalue_is_sum_of_matching_ones`（m_λ = Σ_ϵ č^λ_ϵ + Σ_ϵ ĉ^λ_ϵ。č^λ_ϵ・ĉ^λ_ϵ は定義 `def_matching_indicators_of_W_eigenvalue` の、重みが 1_ℂ で固有値が λ に等しい項で 1_ℂ、それ以外で 0_ℂ）
+- ブロック: `full_spectrum_claim_multiplicity_of_W_eigenvalue_is_sum_of_matching_ones`（m_λ = Σ_ϵ č^λ_ϵ + Σ_ϵ ĉ^λ_ϵ。č^λ_ϵ・ĉ^λ_ϵ は定義 `def_plus_matching_indicator_of_W_eigenvalue`・`def_minus_matching_indicator_of_W_eigenvalue` の、重みが 1_ℂ で固有値が λ に等しい項で 1_ℂ、それ以外で 0_ℂ）
 
 ## 証明の行との対応
 

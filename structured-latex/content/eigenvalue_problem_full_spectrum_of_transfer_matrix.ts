@@ -2331,10 +2331,10 @@ W
     },
   },
   {
-    id: "full_spectrum_definition_matching_indicators_of_W_eigenvalue",
+    id: "full_spectrum_definition_plus_matching_indicator_of_W_eigenvalue",
     kind: "definition",
-    title: { tex: String.raw`\check{c}^{\lambda}_\epsilon,\ \hat{c}^{\lambda}_\epsilon` },
-    labels: ["def_matching_indicators_of_W_eigenvalue"],
+    title: { tex: String.raw`\check{c}^{\lambda}_\epsilon` },
+    labels: ["def_plus_matching_indicator_of_W_eigenvalue"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -2346,19 +2346,45 @@ W
         ref("def_multiplicity_of_W_eigenvalue_by_sector_weights"),
         " の記号を用いる。",
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
-        " と ",
-        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
         " について、",
-        math(String.raw`\check{c}^{\lambda}_\epsilon, \hat{c}^{\lambda}_\epsilon \in \mathbb{C}`),
+        math(String.raw`\check{c}^{\lambda}_\epsilon \in \mathbb{C}`),
         " を",
       ]),
       displayMath(String.raw`\check{c}^{\lambda}_\epsilon :=
 \begin{cases}
   1_{\mathbb{C}} & \bigl(\chi^{(+)}_\epsilon = 1_{\mathbb{C}}\ \text{かつ}\ (\check\Lambda_\epsilon)_{\mathbb{C}} = \lambda\bigr) \\
   0_{\mathbb{C}} & (\text{それ以外})
-\end{cases},
-\qquad
-\hat{c}^{\lambda}_\epsilon :=
+\end{cases}`),
+      paragraph(["で定める。"]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10（1 ブロック 1 主張）: multiplicity_of_W_eigenvalue_is_sum_of_matching_ones の主張文で「とおく」形で定めていた č^λ_ϵ・ĉ^λ_ϵ を、側ごとの定義のブロックとして分けた。",
+      ],
+    },
+  },
+  {
+    id: "full_spectrum_definition_minus_matching_indicator_of_W_eigenvalue",
+    kind: "definition",
+    title: { tex: String.raw`\hat{c}^{\lambda}_\epsilon` },
+    labels: ["def_minus_matching_indicator_of_W_eigenvalue"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\lambda \in \mathbb{C}`),
+        " とし、",
+        ref("def_multiplicity_of_W_eigenvalue_by_sector_weights"),
+        " の記号を用いる。",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " について、",
+        math(String.raw`\hat{c}^{\lambda}_\epsilon \in \mathbb{C}`),
+        " を",
+      ]),
+      displayMath(String.raw`\hat{c}^{\lambda}_\epsilon :=
 \begin{cases}
   1_{\mathbb{C}} & \bigl(\chi^{(-)}_\epsilon = 1_{\mathbb{C}}\ \text{かつ}\ (\hat\Lambda_\epsilon)_{\mathbb{C}} = \lambda\bigr) \\
   0_{\mathbb{C}} & (\text{それ以外})
@@ -2368,7 +2394,7 @@ W
     conversion: {
       status: "added",
       notes: [
-        "2026-12-10（1 ブロック 1 主張）: multiplicity_of_W_eigenvalue_is_sum_of_matching_ones の主張文で「とおく」形で定めていた č^λ_ϵ・ĉ^λ_ϵ を、定義のブロックとして分けた。",
+        "2026-12-10（1 ブロック 1 主張）: multiplicity_of_W_eigenvalue_is_sum_of_matching_ones の主張文で「とおく」形で定めていた č^λ_ϵ・ĉ^λ_ϵ を、側ごとの定義のブロックとして分けた。",
       ],
     },
   },
@@ -2388,7 +2414,9 @@ W
         " とし、",
         ref("def_multiplicity_of_W_eigenvalue_by_sector_weights"),
         "、",
-        ref("def_matching_indicators_of_W_eigenvalue"),
+        ref("def_plus_matching_indicator_of_W_eigenvalue"),
+        "、",
+        ref("def_minus_matching_indicator_of_W_eigenvalue"),
         " の記号を用いる。このとき",
       ]),
       displayMath(String.raw`m_\lambda = \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check{c}^{\lambda}_\epsilon + \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \hat{c}^{\lambda}_\epsilon`),
@@ -2529,7 +2557,7 @@ m_\lambda
       status: "added",
       notes: [
         "2026-12-10（1 ブロック 1 主張）: terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one の主張の末尾にあった「m_λ は重みが 1 で固有値が λ に等しい項の個数（の ℂ への像）」を独立させた。本文に「個数」の定義が無いので、各項が 1_ℂ か 0_ℂ になる条件を c^λ_ϵ として書き、m_λ をその ℂ の元の和として述べた。数値検証: sagemath/check/multiplicity_of_W_eigenvalue_is_sum_of_matching_ones/。",
-        "2026-12-10（書式の直し）: 主張文で定めていた č^λ_ϵ・ĉ^λ_ϵ を定義 def_matching_indicators_of_W_eigenvalue へ分け、証明の局所見出し「準備 (R1)」を「準備（重みと固有値の一致の判定）」と名前で呼ぶ形にした。",
+        "2026-12-10（書式の直し）: 主張文で定めていた č^λ_ϵ・ĉ^λ_ϵ を定義 def_plus_matching_indicator_of_W_eigenvalue・def_minus_matching_indicator_of_W_eigenvalue へ分け、証明の局所見出し「準備 (R1)」を「準備（重みと固有値の一致の判定）」と名前で呼ぶ形にした。",
       ],
     },
   },
