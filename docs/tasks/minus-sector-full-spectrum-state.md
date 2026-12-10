@@ -45,7 +45,9 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 負セクターの全固有値 | 本文3b の `V^{(−)}` と `ψ` の交換関係（`commutation_V_minus_hat_psi`）、本文3c・本文3e の具体版 | 本文3e・整数運動量の転送作用と対角化・(−) 側のフェルミオンと数演算子の具体版 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
 | 生成子の σ^z の積による表示 | 本文4 の `iH_1^{(−)} = D_0 − εG`（`H1_minus_in_sigma_z_form`）の具体版（1ブロック） | 本文4・奇固有空間と射影の基礎 | `MinusSectorSelectionRule/` | 済み |
 | Lean3 | 本文4 の残りの具体版（`V1_minus_square_root_property`・`trace_of_epsilon_V_minus`） | 本文4・転送行列の冪のトレース分解 | `MinusSectorSelectionRule/` | 済み |
-| Lean4 | 本文5 の具体版 | 本文5・負セクターの全固有値・Lean3 | `MinusSectorSelectionRule/` | 未着手 |
+| (−) 側の ε と Q̂ の具体版 | 本文5 の `epsilon_anticommutes_with_hat_Z_Y`・`epsilon_eigenvalue_on_hat_Q`・`hat_Q_image_sector_by_eta` の具体版（`V^{(−)}` の固有値を使わない 3 ブロック） | 本文5・(−) 側のフェルミオンと数演算子の具体版 | `MinusSectorSelectionRule/` の新しいファイル | 未着手 |
+| 選択則の実数の補題と固有値の集合の定義の具体版 | 本文5 の `difference_of_trace_bases_via_zero_mode_energy`・`difference_of_real_powers_factors_through_difference` と、本文5b の `gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy`・`def_odd_sector_eigenvalues_of_V_minus` の具体版（`V^{(−)}` の固有値を使わない 4 ブロック） | 本文5・本文5b・零モードの符号と固有値・半指数と負セクターの転送行列 | `MinusSectorSelectionRule/` の新しいファイル | 未着手 |
+| Lean4 | 本文5・本文5b の残りの具体版（`V^{(−)}` の固有値を使う 8 ブロック） | 本文5・本文5b・負セクターの全固有値・Lean3・(−) 側の ε と Q̂ の具体版・選択則の実数の補題と固有値の集合の定義の具体版 | `MinusSectorSelectionRule/` | 未着手 |
 | Lean5 | 本文6 の具体版（`Z` の 4 項の式を含む）、`Ising2D.transfer_matrix_full_spectrum_end_to_end`、`lean/scripts/check-full-spectrum.sh`、繋がりの検査の最終定理への追加 | 本文6・Lean4 | `FullSpectrumOfTransferMatrix/`、`lean/scripts/` | 未着手 |
 | Lean6 | `RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の残りの片付けと、点検の検査の台帳を空に保つこと | Lean5 | `RoutesNotAdopted/` | 未着手 |
 
@@ -63,6 +65,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 本文1 → 奇固有空間と射影の基礎 → 奇空間での転送行列の制限 → 半指数と負セクターの転送行列 → 転送行列の冪のトレース分解 → 整数運動量の Fourier 定義と添字 → 整数運動量の転送作用と対角化 → (−) 側のフェルミオンと数演算子の具体版 → 負セクターの全固有値 ─┐
 本文3a + 整数運動量の Fourier 定義と添字 → (−) 側の Ẑ・Ŷ の反交換と復元の具体版 → (−) 側のフェルミオンと数演算子の具体版
 本文4 + 転送行列の冪のトレース分解 → Lean3 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴─ Lean4 → Lean5 → Lean6
+本文5 + (−) 側のフェルミオンと数演算子の具体版 → (−) 側の ε と Q̂ の具体版 → Lean4
+本文5b + 零モードの符号と固有値 → 選択則の実数の補題と固有値の集合の定義の具体版 → Lean4
 ```
 
 ## 記録
