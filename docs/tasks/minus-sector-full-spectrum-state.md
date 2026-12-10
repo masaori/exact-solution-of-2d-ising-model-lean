@@ -35,7 +35,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 整数運動量の Fourier 定義と添字 | 本文2 の整数運動量・Fourier 行列の定義、位相の周期性、添字集合の具体版 | 本文2・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/` | 済み |
 | 一般角度の固有値関係 | 本文2 の一般の角度での γ₂ の関係式と非零性の具体版 | 本文2・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/` | 済み |
 | 零モードの符号と固有値 | 本文2 の e(0) の符号つきの値と γ(0)=|e(0)| の具体版 | 本文2・転送行列の冪のトレース分解 | `MinusSectorDiagonalization/` | 済み |
-| 整数運動量の転送作用と対角化 | 本文2 の転送作用・交換子・A(θ_μ) の対角化の残る具体版 | 本文2・整数運動量の Fourier 定義と添字・一般角度の固有値関係 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 進行中。半指数と転送行列の可逆性、一般角度の固有値係数まで具体化し、一対一の未対応を8行減らした。転送作用と対角化は残る |
+| 整数運動量の転送作用と対角化 | 本文2 の転送作用・交換子・A(θ_μ) の対角化の残る具体版 | 本文2・整数運動量の Fourier 定義と添字・一般角度の固有値関係 | `MinusSectorDiagonalization/`、`RoutesNotAdopted/IntegerMomentum/` | 進行中。整数運動量の行列の対角化、入れ子交換子、係数変換、テイラー係数の抽出、転送作用を具体化した。残るのは零モードの対角化 |
 | (−) 側の Ẑ・Ŷ の反交換と復元の具体版 | 本文3a の具体版（`anticommutator_of_hat_Z_Y`・`recover_Z_Y_from_hat_Z_Y`） | 本文3a・整数運動量の Fourier 定義と添字 | `MinusSectorDiagonalization/` の新しいファイル、`RoutesNotAdopted/IntegerMomentum/` | 済み |
 | (−) 側の ε̂ と共役添字での γ の値の具体版 | 本文3b の `def_hat_epsilon`・`periodicity_of_hat_fermi` と、後者が零モードで引く本文2 の `gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy` の具体版（行「(−) 側のフェルミオンと数演算子の具体版」から、零モードの対角化を待たない部分を分けた） | 本文3b・零モードの符号と固有値 | `MinusSectorDiagonalization/` の新しいファイル | 済み |
 | (−) 側のフェルミオンと数演算子の具体版 | 本文3b のうち `V^{(−)}` との交換関係を除く部分（`def_hat_P`・`def_hat_fermi`・`anticommutator_of_hat_psi`）と本文3d の具体版（`def_hat_number_operator`・`hat_number_operator_idempotent`・`hat_number_operators_commute`・`trace_of_hat_number_operator_product`・`hat_joint_eigenspace_decomposition`） | 本文3d・(−) 側の Ẑ・Ŷ の反交換と復元の具体版・整数運動量の転送作用と対角化 | `MinusSectorDiagonalization/` の新しいファイル、`RoutesNotAdopted/IntegerMomentum/` | 未着手 |
@@ -45,6 +45,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | Lean4 | 本文5 の具体版 | 本文5・負セクターの全固有値・Lean3 | `MinusSectorSelectionRule/` | 未着手 |
 | Lean5 | 本文6 の具体版（`Z` の 4 項の式を含む）、`Ising2D.transfer_matrix_full_spectrum_end_to_end`、`lean/scripts/check-full-spectrum.sh`、繋がりの検査の最終定理への追加 | 本文6・Lean4 | `FullSpectrumOfTransferMatrix/`、`lean/scripts/` | 未着手 |
 | Lean6 | `RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の残りの片付けと、点検の検査の台帳を空に保つこと | Lean5 | `RoutesNotAdopted/` | 未着手 |
+
+- 2026-12-10: 整数運動量の行列の対角化を本文の等号の鎖に沿って具体化した。入れ子交換子から係数変換・テイラー係数の抽出・転送作用までを具体化し、一対一の未対応を7行減らした。零モードの対角化は残る。
 
 ## 依存の図
 

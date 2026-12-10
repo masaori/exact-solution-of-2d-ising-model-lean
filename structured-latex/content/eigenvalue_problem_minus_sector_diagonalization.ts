@@ -3651,6 +3651,7 @@ T_{(V^{(-)})}(X)
     kind: "claim",
     title: { tex: String.raw`\hat{Z}, \hat{Y} \text{ についての } n \text{ 重交換子}` },
     labels: ["nesting_of_commutator_of_H_minus_and_hat_Z"],
+    lean: ["Ising2D.nesting_H1_hatZ_even_integer", "Ising2D.nesting_H1_hatZ_odd_integer", "Ising2D.nesting_H1_hatY_even_integer", "Ising2D.nesting_H1_hatY_odd_integer", "Ising2D.nesting_H2_hatZMinus_even_integer", "Ising2D.nesting_H2_hatZMinus_odd_integer", "Ising2D.nesting_H2_hatY_even_integer", "Ising2D.nesting_H2_hatY_odd_integer"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 0}`),
@@ -4155,6 +4156,7 @@ F_{n+1}
     kind: "claim",
     title: { tex: String.raw`\hat{Z}, \hat{Y} \text{ についての } \cosh, \sinh \text{ の展開係数への変換}` },
     labels: ["cosh_sinh_coefficient_conversion_for_hat"],
+    lean: ["Ising2D.conversion_H1_hatZ_even_integer", "Ising2D.conversion_H1_hatZ_odd_integer", "Ising2D.conversion_H1_hatY_even_integer", "Ising2D.conversion_H1_hatY_odd_integer", "Ising2D.conversion_H2_hatZMinus_even_integer", "Ising2D.conversion_H2_hatZMinus_odd_integer", "Ising2D.conversion_H2_hatY_even_integer", "Ising2D.conversion_H2_hatY_odd_integer"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 0}`),
@@ -4600,6 +4602,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
     kind: "claim",
     title: { tex: String.raw`\hat{Z}, \hat{Y} \text{ についてのテイラー係数の抽出}` },
     labels: ["extract_taylor_coefficient_of_hat_Z_Y"],
+    lean: ["Ising2D.extract_taylor_H1_hatZ_integer", "Ising2D.extract_taylor_H1_hatY_integer", "Ising2D.extract_taylor_H2_hatZMinus_integer", "Ising2D.extract_taylor_H2_hatY_integer"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \hat{\mathcal{M}}`), "（", ref("def_hat_index_set"), "）",
@@ -4901,6 +4904,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
     kind: "claim",
     title: { tex: String.raw`T_{\left(V_1^{(-)}\right)^{1/2}}, T_{V_2} \text{ の } \hat{Z}, \hat{Y} \text{ への作用}` },
     labels: ["T_actions_on_hat_Z_Y"],
+    lean: ["Ising2D.TConj_V1minusHalf_integerHatZ", "Ising2D.TConj_V1minusHalf_integerHatY", "Ising2D.TConj_V2_integerHatZ", "Ising2D.TConj_V2_integerHatY"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
@@ -5198,6 +5202,7 @@ T_{V_2}(\hat{Y}_\mu)
     kind: "claim",
     title: { tex: String.raw`T_{\left(V_1^{(-)}\right)^{1/2}}, T_{V_2} \text{ の } (\hat{Z}, \hat{Y}) \text{ への直積作用}` },
     labels: ["calc_of_TxT_hat_Z_Y"],
+    lean: ["Ising2D.actsBy_TConj_V1minusHalf_integer", "Ising2D.actsBy_TConj_V2_integer"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
@@ -5223,7 +5228,9 @@ T_{V_2}(\hat{Y}_\mu)
         math(String.raw`K_1, K_2^*`),
         " の値の像は ",
         ref("T_actions_on_hat_Z_Y"),
-        " のものとする。",
+        " のものとする。半指数の逆元は ",
+        ref("V1_minus_half_invertible"),
+        " により存在する。",
         math(String.raw`B_1(\theta), B_2 \in \mathrm{Mat}(2,\mathbb{C})`),
         " は ",
         ref("def_B1_theta_B2"),
@@ -5316,6 +5323,7 @@ T_{\left(V_1^{(-)}\right)^{1/2}}(\hat{Y}_\mu)\right) \\
     kind: "claim",
     title: { tex: String.raw`T_{(V^{(-)})} \text{ の } \hat{Z}, \hat{Y} \text{ への作用}` },
     labels: ["T_V_minus_hat_Z_Y"],
+    lean: ["Ising2D.TVMinus_integerHatZ_integerHatY"],
     statement: [
       paragraph([math(String.raw`\mu \in \hat{\mathcal{M}}`), "（", ref("def_hat_index_set"), "）", " について、"]),
       displayMath(
@@ -9103,6 +9111,7 @@ A(\theta)
     kind: "claim",
     title: { tex: String.raw`\text{すべての }\mu \in \hat{\mathcal{M}}\text{ での }A(\theta_\mu)\text{ の対角化}` },
     labels: ["diagonalization_of_A_theta_integer_momentum"],
+    lean: ["Ising2D.diagonalization_of_A_integer_momentum", "Ising2D.gamma2_thetaInteger_eq_zero_iff_zero_mode", "Ising2D.integerDiagonalP"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
