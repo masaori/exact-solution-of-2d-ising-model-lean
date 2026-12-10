@@ -486,6 +486,9 @@ cd lean
 | 二進語の有限列挙 | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimBinaryWordsFormAFiniteList.lean` |
 | 正負の射影とセクター重み | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimEpsilonProjectorsOnEigenmatrix.lean` |
 | セクター重み付きの射影の和 | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimWeightedProjectorSums.lean` |
+| セクター重みの個数と値 | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimSectorWeightCounts.lean` |
+| 転送行列の重み付き射影への作用 | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimWOnWeightedJointEigenprojectors.lean` |
+| 全固有値から導くトレースと分配関数 | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/TraceFormula.lean` |
 
 - **どの章のゴールの主張からも使われない 5 主張は本文から参照用ノートへ退避してある（2026-10-31）。**
   `def_eigenspaces_of_epsilon`, `epsilon_action_eigenvalues_are_signs`,

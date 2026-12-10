@@ -1419,6 +1419,7 @@ I
     kind: "claim",
     title: { tex: String.raw`W\left(\chi^{(+)}_\epsilon\check{Q}_\epsilon\right) = \left(\chi^{(+)}_\epsilon\check{Q}_\epsilon\right)W = \chi^{(+)}_\epsilon\check\Lambda_\epsilon\check{Q}_\epsilon` },
     labels: ["W_on_weighted_check_Q"],
+    lean: ["Ising2D.W_on_weighted_check_Q"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -1430,6 +1431,10 @@ I
         ref("def_symmetrized_transfer_matrix"),
         " の ",
         math(String.raw`W`),
+        "、",
+        ref("check_joint_eigenspace_decomposition"),
+        " の固有射影 ",
+        math(String.raw`\check{Q}_\epsilon`),
         "、",
         ref("eigenvalues_of_V_plus"),
         " の ",
@@ -1537,6 +1542,7 @@ W\left(\chi\check{Q}_\epsilon\right)
     kind: "claim",
     title: { tex: String.raw`W\left(\chi^{(-)}_\epsilon\hat{Q}_\epsilon\right) = \left(\chi^{(-)}_\epsilon\hat{Q}_\epsilon\right)W = \chi^{(-)}_\epsilon\hat\Lambda_\epsilon\hat{Q}_\epsilon` },
     labels: ["W_on_weighted_hat_Q"],
+    lean: ["Ising2D.W_on_weighted_hat_Q"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -1548,6 +1554,10 @@ W\left(\chi\check{Q}_\epsilon\right)
         ref("def_symmetrized_transfer_matrix"),
         " の ",
         math(String.raw`W`),
+        "、",
+        ref("hat_joint_eigenspace_decomposition"),
+        " の固有射影 ",
+        math(String.raw`\hat{Q}_\epsilon`),
         "、",
         ref("eigenvalues_of_V_minus"),
         " の ",
@@ -1651,6 +1661,7 @@ W\left(\chi\hat{Q}_\epsilon\right)
     kind: "claim",
     title: { tex: String.raw`W = \sum_\epsilon \chi^{(+)}_\epsilon\check\Lambda_\epsilon\check{Q}_\epsilon + \sum_\epsilon \chi^{(-)}_\epsilon\hat\Lambda_\epsilon\hat{Q}_\epsilon` },
     labels: ["W_as_weighted_sum_of_joint_eigenprojectors"],
+    lean: ["Ising2D.W_as_weighted_sum_of_joint_eigenprojectors"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -1660,7 +1671,11 @@ W\left(\chi\hat{Q}_\epsilon\right)
         ref("W_on_weighted_check_Q"),
         "・",
         ref("W_on_weighted_hat_Q"),
-        " の記号で",
+        "、",
+        ref("check_joint_eigenspace_decomposition"),
+        "・",
+        ref("hat_joint_eigenspace_decomposition"),
+        " の固有射影の記号で",
       ]),
       displayMath(String.raw`W = \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \left(\chi^{(+)}_\epsilon(\check\Lambda_\epsilon)_{\mathbb{C}}\right)\check{Q}_\epsilon + \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \left(\chi^{(-)}_\epsilon(\hat\Lambda_\epsilon)_{\mathbb{C}}\right)\hat{Q}_\epsilon`),
       paragraph(["が成り立つ。"]),
@@ -1701,6 +1716,7 @@ W
     kind: "claim",
     title: { tex: String.raw`\sum_\epsilon \chi^{(+)}_\epsilon = 2^{M_{\mathrm{col}}-1}` },
     labels: ["count_of_plus_sector_weights"],
+    lean: ["Ising2D.count_of_plus_sector_weights", "Ising2D.count_of_plus_sector_weights_values"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -1796,6 +1812,7 @@ W
     kind: "claim",
     title: { tex: String.raw`\sum_\epsilon \chi^{(-)}_\epsilon = 2^{M_{\mathrm{col}}-1}` },
     labels: ["count_of_minus_sector_weights"],
+    lean: ["Ising2D.count_of_minus_sector_weights"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -1809,9 +1826,7 @@ W
       ]),
       displayMath(String.raw`\sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \chi^{(-)}_\epsilon = \left(2^{M_{\mathrm{col}}-1}\right)_{\mathbb{C}}`),
       paragraph([
-        "が成り立つ（記号は ",
-        ref("count_of_plus_sector_weights"),
-        " と同じ）。臨界点 ",
+        "が成り立つ。右辺は実数の冪の複素数への像である。臨界点 ",
         math(String.raw`e(0) = 0`),
         " でも成り立つ。",
       ]),
@@ -1869,6 +1884,7 @@ W
     kind: "claim",
     title: { tex: String.raw`\chi^{(\pm)}_\epsilon \text{ の値（選択則の言い直し）}` },
     labels: ["explicit_values_of_sector_weights"],
+    lean: ["Ising2D.explicit_plus_sector_weight_values", "Ising2D.explicit_minus_sector_weight_values_off_critical", "Ising2D.explicit_minus_sector_weight_values_at_critical"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -1878,6 +1894,10 @@ W
         ref("def_plus_sector_weight_of_check_Q"),
         " の ",
         math(String.raw`\chi^{(+)}_\epsilon`),
+        "、",
+        ref("check_joint_eigenspace_decomposition"),
+        " の固有射影 ",
+        math(String.raw`\check{Q}_\epsilon`),
         "、",
         ref("def_minus_sector_weight_of_hat_Q"),
         " の ",
@@ -1893,7 +1913,7 @@ W
         " の ",
         math(String.raw`e(0)`),
         "、",
-        ref("eigenvalues_of_V_minus"),
+        ref("selection_rule_of_V_minus_at_critical_point"),
         " の ",
         math(String.raw`\hat\Lambda_\epsilon`),
         " について次が成り立つ。冪 ",
@@ -1992,6 +2012,10 @@ W
         "(2) ",
         math(String.raw`e(0) \neq 0`),
         " なので、",
+        ref("epsilon_eigenvalue_on_hat_Q"),
+        " により ",
+        math(String.raw`\hat\eta_\epsilon \in \{1_{\mathbb{C}},-1_{\mathbb{C}}\}`),
+        " であり、",
         ref("selection_rule_of_V_minus_off_critical_point"),
         " (2) より ",
         math(String.raw`\hat\eta_\epsilon = (-1)^{M_{\mathrm{col}}-|\epsilon|}`),
@@ -3395,6 +3419,7 @@ v
     kind: "claim",
     title: { tex: String.raw`\sum_\epsilon \chi^{(+)}_\epsilon + \sum_\epsilon \chi^{(-)}_\epsilon = 2^{M_{\mathrm{col}}}` },
     labels: ["sum_of_plus_and_minus_sector_weights"],
+    lean: ["Ising2D.sum_of_plus_and_minus_sector_weights"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -4100,14 +4125,29 @@ v
     kind: "claim",
     title: { tex: String.raw`\mathrm{tr}(W^n) = \sum_\epsilon \chi^{(+)}_\epsilon\check\Lambda_\epsilon^{\,n} + \sum_\epsilon \chi^{(-)}_\epsilon\hat\Lambda_\epsilon^{\,n}` },
     labels: ["trace_of_W_power_via_full_spectrum"],
+    lean: ["Ising2D.trace_of_W_power_via_full_spectrum"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
         "、",
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
         " とする。",
-        ref("full_spectrum_of_symmetrized_transfer_matrix"),
-        " の記号のもと、任意の ",
+        ref("def_symmetrized_transfer_matrix"),
+        " の ",
+        math(String.raw`W`),
+        "、",
+        ref("def_plus_sector_weight_of_check_Q"),
+        " と ",
+        ref("def_minus_sector_weight_of_hat_Q"),
+        " の重み ",
+        math(String.raw`\chi^{(\pm)}_\epsilon`),
+        "、",
+        ref("eigenvalues_of_V_plus"),
+        " と ",
+        ref("eigenvalues_of_V_minus"),
+        " の固有値 ",
+        math(String.raw`\check\Lambda_\epsilon,\hat\Lambda_\epsilon`),
+        " について、任意の ",
         math(String.raw`n \in \mathbb{Z}_{\geq 0}`),
         " で",
       ]),
@@ -4287,6 +4327,7 @@ V^{n+1}Q
     kind: "claim",
     title: { tex: String.raw`\mathrm{tr}(W^{n}) \text{ の 4 項の式}` },
     labels: ["trace_of_W_power_four_term_formula"],
+    lean: ["Ising2D.trace_of_W_power_four_term_formula"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -4380,10 +4421,8 @@ S_- &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{
 \end{aligned}`),
       paragraph([
         "とおく。",
-        math(String.raw`|\epsilon|`),
-        " は ",
-        ref("explicit_values_of_sector_weights"),
-        " のもので、",
+        math(String.raw`|\epsilon| := \#\{\mu \mid \epsilon_\mu=1\}`),
+        " とし、",
         math(String.raw`\{0,1\}^{\check{\mathcal{M}}} = \{0,1\}^{\hat{\mathcal{M}}} = \{0,1\}^{M}`),
         "（",
         ref("def_check_index_set"),
@@ -4469,7 +4508,7 @@ S_- &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{
       displayMath(String.raw`\begin{aligned}
 \check\Lambda_\epsilon^{\,n}
 &= \Bigl((2\sinh 2K_2)^{M/2}\exp\Bigl(\sum_{\mu=1}^{M}\gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)^{n}
-&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{の}\ \check\Lambda_\epsilon\ \text{の置き方}) \\
+&&(\because\ \check\Lambda_\epsilon\ \text{の定義}) \\
 &= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}\left(n\gamma(\tilde\theta_\mu)\right)\left(\epsilon_\mu - \tfrac12\right)\Bigr)
 &&(\because\ \text{Step 1}\ (x_\mu \to \gamma(\tilde\theta_\mu))) \\
 &= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}a_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)
@@ -4518,7 +4557,7 @@ S_- &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{
         math(String.raw`\eta_\epsilon`),
         " を実数の冪の像で書く）。",
         math(String.raw`\epsilon \in \{0,1\}^{M}`),
-        " について",
+        " について次の等式を示す。",
       ]),
       displayMath(String.raw`\begin{aligned}
 \eta_\epsilon
@@ -4682,7 +4721,7 @@ S_- &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{
       displayMath(String.raw`\begin{aligned}
 \sum_{\epsilon}\chi^{(-)}_\epsilon\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
 &= \sum_{\epsilon}\left(\tfrac12\left(1_{\mathbb{C}} - \hat\eta_\epsilon\right)\right)\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
-&&(\because\ \blkref{def_minus_sector_weight_of_hat_Q}\ \text{を各項へ同時に}) \\
+&&(\because\ \blkref{def_minus_sector_weight_of_hat_Q}\ \text{を各項へ同時に。}\ \hat\eta_\epsilon\ \text{は}\ \blkref{epsilon_eigenvalue_on_hat_Q}\ \text{の}\ \varepsilon\ \text{の}\ \hat Q_\epsilon\ \text{上の固有値}) \\
 &= \sum_{\epsilon}\left(\tfrac12\left(1_{\mathbb{C}} + \left(-\hat\eta_\epsilon\right)\right)\right)\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
 &&(\because\ \blkref{def_complex_difference}\ \text{を各項へ同時に}) \\
 &= \sum_{\epsilon}\left(\tfrac12\,1_{\mathbb{C}} + \tfrac12\left(-\hat\eta_\epsilon\right)\right)\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
@@ -4759,6 +4798,7 @@ S_- &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{
     standing: "mainTheorem",
     title: { tex: String.raw`\text{有限の格子での } Z \text{ の 4 項の式}` },
     labels: ["partition_function_four_term_formula"],
+    lean: ["Ising2D.partition_function_four_term_formula"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
