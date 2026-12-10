@@ -25,11 +25,15 @@
  * 使い方:
  *   node tools/build-latex.ts            .tex を生成する
  *   node tools/build-latex.ts --pdf      .tex を生成し tectonic で PDF まで作る
+ *   node tools/build-latex.ts --lang en [--pdf] [--content-en <dir>]
+ *                                        英語版（content-en/）から build/document-en.tex（と .pdf）を作る。
+ *                                        和文のフォントを読まず、定理型の名前と見出し語を英語にする。
+ *                                        日本語版の全ファイルに英語版が無ければ落とす（参照先が欠けるため）
  */
 
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 import {
   describeDiagramLayoutError,
@@ -48,7 +52,13 @@ import type {
 } from "../schema.ts";
 import { latexChapterCounterSetup } from "../../structured-latex-system/renderers/chapter-numbering.ts";
 import { CHAPTER_NUMBERING } from "./chapter-numbering.ts";
-import { loadContentFiles, structuredLatexDir } from "./content-modules.ts";
+import {
+  contentEnDir,
+  listContentFilesInDocumentOrder,
+  loadContentFiles,
+  loadTranslatedContentFiles,
+  structuredLatexDir,
+} from "./content-modules.ts";
 import { escapeText, inlineMathForLatex, mathForLatex } from "./latex-escape.ts";
 
 /**
@@ -61,8 +71,16 @@ const cjkMainFont = process.env.ISING_PDF_CJK_MAIN_FONT ?? "Hiragino Mincho ProN
 const cjkSansFont = process.env.ISING_PDF_CJK_SANS_FONT ?? "Hiragino Sans";
 
 const buildDir = join(structuredLatexDir, "build");
-const texPath = join(buildDir, "document.tex");
-const pdfPath = join(buildDir, "document.pdf");
+const languageIndex = process.argv.indexOf("--lang");
+const language = languageIndex >= 0 ? process.argv[languageIndex + 1] : "ja";
+if (language !== "ja" && language !== "en") {
+  throw new Error(`--lang に指定できるのは ja と en だけである: ${String(language)}`);
+}
+const contentEnIndex = process.argv.indexOf("--content-en");
+const translationDir = contentEnIndex >= 0 ? resolve(process.argv[contentEnIndex + 1] ?? "") : contentEnDir;
+const documentName = language === "en" ? "document-en" : "document";
+const texPath = join(buildDir, `${documentName}.tex`);
+const pdfPath = join(buildDir, `${documentName}.pdf`);
 const withPdf = process.argv.includes("--pdf");
 
 /**
@@ -100,7 +118,98 @@ const SECTION_COMMANDS = [
 ] as const;
 
 
-const contentFiles = await loadContentFiles();
+/** 和文のフォント。欧文フォントに無い記号を和文フォント側で組む指定を含む（英語版は読まない）。 */
+function japaneseFonts(): string {
+  return `\\usepackage{xeCJK}
+\\setCJKmainfont{${cjkMainFont}}
+\\setCJKsansfont{${cjkSansFont}}
+% 欧文フォントに無い記号（★ = 実数解析への移行点の印、′ = 章 C' のプライム、⇒ ⇐ = 同値の証明の向き、
+% ブロックの題の平文に書く ε π ≤ ≥ と句読点「、」「。」）は和文フォント側で組む。指定が無いと**無言で消える**。
+\\xeCJKDeclareCharClass{CJK}{"2605, "2032, "2033, "21D0, "21D2, "03B5, "03C0, "2264, "2265, "3001, "3002}
+`;
+}
+
+const JAPANESE_NAMES = `% 見出し語を日本語にする。
+\\renewcommand{\\contentsname}{目次}
+\\renewcommand{\\partname}{部}
+\\renewcommand{\\proofname}{証明}
+`;
+
+/**
+ * 英語版の文字の指定。見出し語は article の既定（Contents・Part・Proof）をそのまま使う。
+ * 日本語版が和文フォントで組んでいる記号（`japaneseFonts` の xeCJKDeclareCharClass と同じ一覧）は、
+ * 欧文フォントに無いので、数式の記号として組む。指定が無いと**無言で消える**（PDF の検査で落ちる）。
+ */
+const ENGLISH_NAMES = `\\usepackage{newunicodechar}
+\\newunicodechar{★}{\\ensuremath{\\bigstar}}
+\\newunicodechar{′}{\\ensuremath{{}^{\\prime}}}
+\\newunicodechar{″}{\\ensuremath{{}^{\\prime\\prime}}}
+\\newunicodechar{⇐}{\\ensuremath{\\Leftarrow}}
+\\newunicodechar{⇒}{\\ensuremath{\\Rightarrow}}
+\\newunicodechar{ε}{\\ensuremath{\\varepsilon}}
+\\newunicodechar{π}{\\ensuremath{\\pi}}
+\\newunicodechar{≤}{\\ensuremath{\\le}}
+\\newunicodechar{≥}{\\ensuremath{\\ge}}
+`;
+
+const JAPANESE_THEOREMS = `\\theoremstyle{definition}
+\\newtheorem{definition}{定義}[section]
+\\newtheorem{claim}[definition]{主張}
+\\newtheorem{theorem}[definition]{定理}
+\\newtheorem{remark}[definition]{注意}
+\\newtheorem{structurednote}[definition]{ノート}
+\\newtheorem{overview}[definition]{概要}
+
+\\crefname{definition}{定義}{定義}
+\\crefname{claim}{主張}{主張}
+\\crefname{theorem}{定理}{定理}
+\\crefname{remark}{注意}{注意}
+\\crefname{structurednote}{ノート}{ノート}
+\\crefname{overview}{概要}{概要}
+\\crefname{section}{節}{節}
+
+% 図表は定理型とは別の番号を持ち、章（\\section）ごとに振り直す（HTML 側 build-html.ts と同じ規則）。
+\\renewcommand{\\figurename}{図}
+\\numberwithin{figure}{section}
+\\crefname{figure}{図}{図}
+`;
+
+const ENGLISH_THEOREMS = `\\theoremstyle{definition}
+\\newtheorem{definition}{Definition}[section]
+\\newtheorem{claim}[definition]{Claim}
+\\newtheorem{theorem}[definition]{Theorem}
+\\newtheorem{remark}[definition]{Remark}
+\\newtheorem{structurednote}[definition]{Note}
+\\newtheorem{overview}[definition]{Overview}
+
+\\crefname{definition}{Definition}{Definitions}
+\\crefname{claim}{Claim}{Claims}
+\\crefname{theorem}{Theorem}{Theorems}
+\\crefname{remark}{Remark}{Remarks}
+\\crefname{structurednote}{Note}{Notes}
+\\crefname{overview}{Overview}{Overviews}
+\\crefname{section}{Section}{Sections}
+
+% 図表は定理型とは別の番号を持ち、章（\\section）ごとに振り直す（HTML 側 build-html.ts と同じ規則）。
+\\numberwithin{figure}{section}
+\\crefname{figure}{Figure}{Figures}
+`;
+
+const contentFiles = language === "en" ? await loadEnglishContentFiles() : await loadContentFiles();
+
+/** 英語版の全ファイル。日本語版のファイルに一つでも英語版が無ければ、組んだ文書の参照先が欠けるので落とす。 */
+async function loadEnglishContentFiles() {
+  const { files, unmatched } = await loadTranslatedContentFiles(translationDir);
+  const present = new Set(files.map(({ file }) => file));
+  const missing = listContentFilesInDocumentOrder().filter((file) => !present.has(file));
+  if (missing.length > 0 || unmatched.length > 0) {
+    throw new Error(
+      `英語版の PDF は、日本語版の全ファイルに英語版が揃うまで組めない（${translationDir}）:\n` +
+        missing.map((file) => `  英語版が無い: ${file}`).concat(unmatched.map((file) => `  日本語版に無い: ${file}`)).join("\n"),
+    );
+  }
+  return files;
+}
 
 // ラベル → ブロック id。相互参照の解決に使う（型でも保証済みだが、生成時にも確かめる）。
 const labelOwner = new Map<string, string>();
@@ -192,7 +301,7 @@ if (result.status !== 0) {
 
 // LaTeX の警告は **stdout ではなくログファイル**にしか出ない（tectonic は要約しか出さない）。
 // 実測: `\cref{lab:missing}` を含む文書でも tectonic の終了コードは 0、stdout に警告は無い。
-const logText = readFileSync(join(buildDir, "document.log"), "utf8");
+const logText = readFileSync(join(buildDir, `${documentName}.log`), "utf8");
 
 // 1. 未解決参照。
 const undefinedRefs = [
@@ -213,7 +322,9 @@ const missingChars = [...new Set([...logText.matchAll(/Missing character: There 
 if (missingChars.length > 0) {
   throw new Error(
     `PDF に組めない文字がある（出力から無言で消える）: ${missingChars.join(" ")}\n` +
-      "  対処: プリアンブルの xeCJKDeclareCharClass にコードポイントを追加する",
+      (language === "en"
+        ? "  対処: 英語版は和文のフォントを読まない。かな・漢字・和文の約物を英語にし、記号は数式で書く"
+        : "  対処: プリアンブルの xeCJKDeclareCharClass にコードポイントを追加する"),
   );
 }
 
@@ -227,7 +338,7 @@ if (overfull.length > 0) {
     `版面から出て内容が切れている行が ${overfull.length} 件ある` +
       `（最大 ${Math.max(...overfull).toFixed(1)}pt 超過）。\n` +
       "  別行立て数式は fitdisplay が自動で縮めるので、残るのは地の文か行内数式。\n" +
-      `  詳細: ${join(buildDir, "document.log")} の Overfull \\hbox`,
+      `  詳細: ${join(buildDir, `${documentName}.log`)} の Overfull \\hbox`,
   );
 }
 
@@ -247,9 +358,10 @@ console.log(
 // --- レンダリング ------------------------------------------------------------
 
 function renderDocument(inner: string): string {
+  const english = language === "en";
   return `% 自動生成ファイル — 直接編集しない。
-% 生成元: structured-latex/content/（tools/build-latex.ts）
-% 再生成: cd structured-latex && npm run build:pdf
+% 生成元: structured-latex/${english ? "content-en" : "content"}/（tools/build-latex.ts）
+% 再生成: cd structured-latex && npm run ${english ? "build:pdf:en" : "build:pdf"}
 \\documentclass[11pt,a4paper]{article}
 
 \\usepackage{amsmath}
@@ -261,20 +373,10 @@ function renderDocument(inner: string): string {
 \\usepackage{tikz}
 % 図式の箱の題を、行の長さを揃えて折り返す定義（システムの renderers/latex/diagram.ts が持つ）。
 ${DIAGRAM_TIKZ_PREAMBLE}
-\\usepackage{xeCJK}
-\\setCJKmainfont{${cjkMainFont}}
-\\setCJKsansfont{${cjkSansFont}}
-% 欧文フォントに無い記号（★ = 実数解析への移行点の印、′ = 章 C' のプライム、⇒ ⇐ = 同値の証明の向き、
-% ブロックの題の平文に書く ε π ≤ ≥ と句読点「、」「。」）は和文フォント側で組む。指定が無いと**無言で消える**。
-\\xeCJKDeclareCharClass{CJK}{"2605, "2032, "2033, "21D0, "21D2, "03B5, "03C0, "2264, "2265, "3001, "3002}
-\\usepackage[hidelinks]{hyperref}
+${english ? "" : japaneseFonts()}\\usepackage[hidelinks]{hyperref}
 \\usepackage[nameinlink]{cleveref}
 
-% 見出し語を日本語にする。
-\\renewcommand{\\contentsname}{目次}
-\\renewcommand{\\partname}{部}
-\\renewcommand{\\proofname}{証明}
-
+${english ? ENGLISH_NAMES : JAPANESE_NAMES}
 % 数式の中からブロックを引く（HTML 側 build-html.ts と同じ記法。lambda 側と同一の定義）
 \\newcommand{\\blkref}[1]{\\text{\\cref{lab:#1}}}
 
@@ -292,28 +394,8 @@ ${DIAGRAM_TIKZ_PREAMBLE}
   \\fi
 }
 
-\\theoremstyle{definition}
-\\newtheorem{definition}{定義}[section]
-\\newtheorem{claim}[definition]{主張}
-\\newtheorem{theorem}[definition]{定理}
-\\newtheorem{remark}[definition]{注意}
-\\newtheorem{structurednote}[definition]{ノート}
-\\newtheorem{overview}[definition]{概要}
-
-\\crefname{definition}{定義}{定義}
-\\crefname{claim}{主張}{主張}
-\\crefname{theorem}{定理}{定理}
-\\crefname{remark}{注意}{注意}
-\\crefname{structurednote}{ノート}{ノート}
-\\crefname{overview}{概要}{概要}
-\\crefname{section}{節}{節}
-
-% 図表は定理型とは別の番号を持ち、章（\\section）ごとに振り直す（HTML 側 build-html.ts と同じ規則）。
-\\renewcommand{\\figurename}{図}
-\\numberwithin{figure}{section}
-\\crefname{figure}{図}{図}
-
-\\title{2次元 Ising 模型の厳密解}
+${english ? ENGLISH_THEOREMS : JAPANESE_THEOREMS}
+\\title{${english ? "Exact solution of the two-dimensional Ising model" : "2次元 Ising 模型の厳密解"}}
 \\date{}
 
 \\begin{document}

@@ -20,6 +20,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 export const structuredLatexDir = join(here, "..");
 export const contentDir = join(structuredLatexDir, "content");
 export const notesDir = join(structuredLatexDir, "notes");
+/** 本文の英語版。`content/` と同じ名前のファイルに、同じブロックを英語で持つ（english-translation-runbook）。 */
+export const contentEnDir = join(structuredLatexDir, "content-en");
 
 const isSourceFile = (fileName: string): boolean =>
   fileName.endsWith(".ts") && !fileName.endsWith(".d.ts");
@@ -106,6 +108,26 @@ export async function loadContentFiles(): Promise<LoadedBlockFile[]> {
     out.push({ file, blocks: blocks as ConvertedBlock[] });
   }
   return out;
+}
+
+/**
+ * 訳のファイル（既定は `content-en/`）を読む。訳のあるファイルだけを、日本語版の文書順で返す。
+ * 日本語版に同じ名前のファイルが無い訳のファイルは、対応の取りようが無いので `unmatched` に返す。
+ */
+export async function loadTranslatedContentFiles(
+  dir: string = contentEnDir,
+): Promise<{ files: LoadedBlockFile[]; unmatched: string[] }> {
+  const present = listSourceFiles(dir);
+  const order = listContentFilesInDocumentOrder();
+  const files: LoadedBlockFile[] = [];
+  for (const file of order.filter((name) => present.includes(name))) {
+    const blocks = await loadDefaultExport(dir, file);
+    if (!Array.isArray(blocks)) {
+      throw new TypeError(`${join(dir, file)} default export must be an array`);
+    }
+    files.push({ file, blocks: blocks as ConvertedBlock[] });
+  }
+  return { files, unmatched: present.filter((name) => !order.includes(name)) };
 }
 
 /** notes/ の全ファイルを読む。ディレクトリが無ければ 0 件。 */

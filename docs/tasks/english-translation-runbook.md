@@ -9,6 +9,7 @@
 
 **始める時点:** [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runbook.md) のゴールラインが全て満たされてから始める。
 英訳の途中で日本語の本文が変わると、訳し直しが要るためである。
+ただし道具の行（英道具2）と用語集の行（英用語）は日本語の本文を変えず、本文が変わっても作り直しが要らないので、その段を待たずに進める（2026-12-11 に改めた）。
 
 ## 決めたこと
 
@@ -53,7 +54,7 @@
 行の一覧・依存・主に触るファイルの正本は、状態台帳 [english-translation-state.md](english-translation-state.md) の表である。依存の要点:
 
 - 英道具1 は、Kaufman・SML の段の本文の行が `npm run check` を要するので、Kaufman・SML の段の状態台帳の先頭の行「道具1」へ移した。
-- 道具の行（英道具2）と用語集の行（英用語）は互いに依らないので、段の始めに並行して進める。
+- 道具の行（英道具2）と用語集の行（英用語）は互いに依らず、Kaufman・SML の段も待たないので、いつでも並行して進める。
 - 訳の行（英訳A〜E）は、用語集と対応の検査が main に入ってから始め、互いに依らないので並行して進める。触るファイルが重ならないように分けてある。
 - 訳の行の中では、一回に一ファイルを訳し、同じ回に別のエージェントの確かめ（ゴールラインの 6）を受けてから main に入れる。
   一回に収まらないファイル（`eigenvalue_problem_diagonalization_and_exponential_form.ts` など）は、見出しのブロックの単位で割る。
@@ -63,3 +64,12 @@
 
 lean-end-to-end-runbook の「毎回の手順」に従う。訳の行では、`npm run check` が通ることを確かめ、状態台帳を更新してコミットし、
 `git fetch origin && git rebase origin/main` の後に main へ入れる。
+
+- 英語版のファイルは `content-en/<日本語版と同じ名前>.ts` に、日本語版を写してから地の文・題・数式の `\text{…}` の中身だけを訳す。
+  ブロックの id・ラベル・`lean` の欄・並び、段落と箇条の数、`\text` の外の数式、参照は変えない。段落の中の語順は変えてよい。
+  日本語版で地の文の無い段落（数式だけの段落）に地の文を足したり、地の文のある段落を空にしたりすると、対応の検査が落ちる。
+  段落の中の地の文の一部を落としたことは検査では捕まらないので、訳した者と別のエージェントの読み合わせ（ゴールラインの 6）で確かめる。
+- 対応の検査は `npm run check` の `verify:translation` が回す（単独では `node tools/verify-translation.ts`）。
+  英語版の PDF は `npm run build:pdf:en` で組む（日本語版の全ファイルに英語版が揃うまでは組めない）。
+- 訳の前に英語版の PDF の組み方を試すには、`node tools/translation-test.ts --write <ディレクトリ>` で擬似の英語版を書き、
+  `node tools/build-latex.ts --lang en --content-en <ディレクトリ> --pdf` で組む。

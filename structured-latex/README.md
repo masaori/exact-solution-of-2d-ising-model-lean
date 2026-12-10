@@ -157,10 +157,13 @@ Work notes at the end of the old `main.typ` (`= 全体のノリ`, `= メモ`, th
 - `tools/codemod-mjs-to-ts.ts` - `.mjs` → `.ts` 一括変換（過去の移行に使用。以後の保険）。
 - `tools/build-latex.ts` - **最終成果物の生成器**（content のみ → LaTeX → PDF）。
 - `tools/verify-no-notes-in-output.ts` - 生成物へノートが混入していないことの検査。
+- `tools/verify-translation.ts` - 英語版（`content-en/`）が日本語版と対応していることの検査（規則は
+  `tools/translation-correspondence.ts`、試験は `tools/translation-test.ts`。english-translation-runbook）。
 - `tools/negative-type-test.ts` - 「実在しないラベル・誤った `conversion` は tsc が拒否する」ことの実証テスト。
 - `tools/schema-runtime-test.ts` - 実行時検証（`conversion` の宣言が効いていること）のテスト。
 - `content/` - 証明ブロック群（出版物の本体）。
 - `notes/` - 参照用ノート（ラベルで紐づく。最終成果物には載らない）。
+- `content-en/` - 本文の英語版。`content/` と同じ名前のファイルに、同じブロックを英語で持つ。
 
 ## 最終成果物の生成（LaTeX / PDF）
 
@@ -170,7 +173,10 @@ Work notes at the end of the old `main.typ` (`= 全体のノリ`, `= メモ`, th
 ```sh
 npm run build:tex   # build/document.tex を生成
 npm run build:pdf   # 生成 → PDF ビルド → ノート混入の検査
+npm run build:pdf:en  # 英語版: 対応の検査（全ファイルが揃っていること）→ build/document-en.pdf → ノート混入の検査
 ```
+
+英語版は和文のフォントを読まず、定理型の名前と見出し語を英語にする。日本語版の全ファイルに英語版が揃うまでは組めない。
 
 PDF 化には tectonic が要る（未導入なら `brew install tectonic`）。日本語は xeCJK ＋ ヒラギノ。
 出力は `build/`（git 管理外）。現在の実測: **173 ページ / 相互参照 945 件すべて解決 / 未解決参照 0 / 組めない文字 0 / 版面外へ出た行 0**。
@@ -184,7 +190,7 @@ PDF 化には tectonic が要る（未導入なら `brew install tectonic`）。
 cd structured-latex && pnpm install
 ```
 
-変更したら `structured-latex/` で一括検査する（生成物の鮮度 → 型検査 → 実行時検証 → 負テスト）。
+変更したら `structured-latex/` で一括検査する（生成物の鮮度 → 型検査 → 実行時検証 → 負テスト → 英語版の対応の検査とその試験）。
 
 ```sh
 npm run check
