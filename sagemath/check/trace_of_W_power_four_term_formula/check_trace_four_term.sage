@@ -98,14 +98,17 @@ for M in [2, 3, 4]:
                 M1 = M - 1
                 rows6 = [bw_sum(M, lambda e: eh(e) * QQbar(Lh[e])),
                          bw_sum(M1, lambda ep: eh(ep + (1,)) * QQbar(Lh[ep + (1,)]) + h(ep)),
+                         bw_sum(M1, lambda ep: (-eh(ep + (0,))) * QQbar(Lh[ep + (1,)]) + eh(ep + (0,)) * QQbar(Lh[ep + (0,)])),
                          bw_sum(M1, lambda ep: (-eh(ep + (0,))) * QQbar(Lh[ep + (1,)]) + h(ep)),
                          bw_sum(M1, lambda ep: (-eh(ep + (0,))) * QQbar(Lh[ep + (0,)]) + h(ep)),
+                         bw_sum(M1, lambda ep: -(eh(ep + (0,)) * QQbar(Lh[ep + (0,)])) + h(ep)),
                          bw_sum(M1, lambda ep: (-h(ep)) + h(ep)), bw_sum(M1, lambda ep: QQbar(0)),
+                         bw_sum(M1, lambda ep: QQbar(0) + QQbar(0)),
                          bw_sum(M1, lambda ep: QQbar(0) * 0 + QQbar(0) * 0), 0 * bw_sum(M1, lambda ep: QQbar(0)) + 0 * bw_sum(M1, lambda ep: QQbar(0)),
                          QQbar(0) + QQbar(0), QQbar(0)]
                 rep.check(chain_ok(rows6), f"{tag}, n={n}: Step 6（e(0) = 0）の和の鎖の各行")
                 sM = th[M]**n
-                rows_sh = [sM - 1 / sM, AA(1)**n - AA(1)**(-n), AA(1) - AA(1), AA(0)]
+                rows_sh = [sM - 1 / sM, sM - 1 / sM, sM - 1 / sM, AA(1)**n - AA(1)**(-n), AA(1)**n - AA(1)**(-n), AA(1) - AA(1), 2 * ((AA(1) - AA(1)) / 2), 2 * ((AA(1) - AA(1)) / 2), 2 * (AA(0) / 2), 2 * AA(0), AA(0)]
                 rep.check(th[M] == 1 and chain_ok(rows_sh), f"{tag}, n={n}: Step 6 の 2sinh(b_M/2) = 0 の鎖（exp(e(0)/2) = 1）")
                 rows_S = [QQbar(Sm), QQbar(Pn) * QQbar(prod(sinh2(th, n, m) for m in range(1, M + 1))),
                           QQbar(Pn) * prod(QQbar(sinh2(th, n, m)) for m in range(1, M + 1)), QQbar(Pn) * 0, QQbar(0)]
@@ -115,6 +118,9 @@ for M in [2, 3, 4]:
             chip = {e: (1 + parity(M, e)) / 2 for e in words}; chim = {e: (1 - S.eta[e]) / 2 for e in words}
             Lc = {e: check_Lam(M, Yq, e, cw)**n for e in words}
             rows7p = [bw_sum(M, lambda e: QQbar(chip[e]) * QQbar(Lc[e])), bw_sum(M, lambda e: QQbar(h_ * (1 + parity(M, e))) * QQbar(Lc[e])),
+                      bw_sum(M, lambda e: (h_ * 1 + h_ * QQbar(parity(M, e))) * QQbar(Lc[e])),
+                      bw_sum(M, lambda e: (h_ * 1) * QQbar(Lc[e]) + (h_ * QQbar(parity(M, e))) * QQbar(Lc[e])),
+                      bw_sum(M, lambda e: h_ * (1 * QQbar(Lc[e])) + h_ * (QQbar(parity(M, e)) * QQbar(Lc[e]))),
                       bw_sum(M, lambda e: h_ * QQbar(Lc[e]) + h_ * (QQbar(parity(M, e)) * QQbar(Lc[e]))),
                       h_ * bw_sum(M, lambda e: QQbar(Lc[e])) + h_ * bw_sum(M, lambda e: QQbar(parity(M, e)) * QQbar(Lc[e])),
                       h_ * QQbar(bw_sum(M, lambda e: Lc[e])) + h_ * bw_sum(M, lambda e: QQbar(parity(M, e)) * QQbar(Lc[e])),
@@ -123,7 +129,14 @@ for M in [2, 3, 4]:
                       h_ * QQbar(bw_sum(M, lambda e: Lc[e])) + h_ * QQbar(bw_sum(M, lambda e: parity(M, e) * Lc[e])),
                       h_ * QQbar(Cp) + h_ * QQbar(bw_sum(M, lambda e: parity(M, e) * Lc[e])), h_ * QQbar(Cp) + h_ * QQbar(Sp)]
             sum_eta_m = bw_sum(M, lambda e: QQbar(S.eta[e]) * QQbar(Lh[e]))
+            et = lambda e: QQbar(S.eta[e])
             rows7m = [bw_sum(M, lambda e: QQbar(chim[e]) * QQbar(Lh[e])), bw_sum(M, lambda e: QQbar(h_ * (1 - S.eta[e])) * QQbar(Lh[e])),
+                      bw_sum(M, lambda e: (h_ * (1 + (-et(e)))) * QQbar(Lh[e])),
+                      bw_sum(M, lambda e: (h_ * 1 + h_ * (-et(e))) * QQbar(Lh[e])),
+                      bw_sum(M, lambda e: (h_ * 1) * QQbar(Lh[e]) + (h_ * (-et(e))) * QQbar(Lh[e])),
+                      bw_sum(M, lambda e: h_ * (1 * QQbar(Lh[e])) + (h_ * (-et(e))) * QQbar(Lh[e])),
+                      bw_sum(M, lambda e: h_ * QQbar(Lh[e]) + (h_ * (-et(e))) * QQbar(Lh[e])),
+                      bw_sum(M, lambda e: h_ * QQbar(Lh[e]) + ((-h_) * et(e)) * QQbar(Lh[e])),
                       bw_sum(M, lambda e: h_ * QQbar(Lh[e]) + (-h_) * (QQbar(S.eta[e]) * QQbar(Lh[e]))),
                       h_ * bw_sum(M, lambda e: QQbar(Lh[e])) + (-h_) * sum_eta_m, h_ * QQbar(bw_sum(M, lambda e: Lh[e])) + (-h_) * sum_eta_m,
                       h_ * QQbar(Cm) + (-h_) * sum_eta_m, h_ * QQbar(Cm) + (-h_) * QQbar(Sm)]
@@ -132,9 +145,16 @@ for M in [2, 3, 4]:
             E = ExactV(M, Yq); W = W_over(M, E.yF, E.F)
             tr = QQbar(E.embF(mpow(W, n).trace()))
             rhs = four_term_Z(M, n, Yq)
+            pc = prod(cosh2(tc, n, m) for m in range(1, M + 1)); ps = prod(sinh2(tc, n, m) for m in range(1, M + 1))
+            pcm = prod(cosh2(th, n, m) for m in range(1, M + 1)); psm = prod(sinh2(th, n, m) for m in range(1, M + 1))
             rows8 = [tr, rows7p[0] + rows7m[0], (h_ * QQbar(Cp) + h_ * QQbar(Sp)) + rows7m[0], (h_ * QQbar(Cp) + h_ * QQbar(Sp)) + (h_ * QQbar(Cm) + (-h_) * QQbar(Sm)),
-                     (QQbar(h_ * Cp) + QQbar(h_ * Sp)) + (QQbar(h_ * Cm) + QQbar(-h_ * Sm)), QQbar((h_ * Cp + h_ * Sp) + (h_ * Cm + (-h_ * Sm))),
-                     QQbar(h_ * (Cp + Sp + Cm - Sm)), QQbar(rhs), QQbar(rhs)]
+                     (QQbar(h_ * Cp) + QQbar(h_ * Sp)) + (QQbar(h_ * Cm) + QQbar((-h_) * Sm)), QQbar((h_ * Cp + h_ * Sp) + (h_ * Cm + (-h_) * Sm)),
+                     QQbar(((h_ * Cp + h_ * Sp) + h_ * Cm) + (-h_) * Sm), QQbar((h_ * (Cp + Sp) + h_ * Cm) + (-h_) * Sm),
+                     QQbar(h_ * ((Cp + Sp) + Cm) + (-h_) * Sm), QQbar(h_ * ((Cp + Sp) + Cm) + h_ * (-Sm)),
+                     QQbar(h_ * (((Cp + Sp) + Cm) + (-Sm))), QQbar(h_ * (Cp + Sp + Cm - Sm)),
+                     QQbar(h_ * (Pn * pc + Pn * ps + Pn * pcm - Pn * psm)), QQbar(h_ * (Pn * pc + Pn * ps + Pn * pcm + (-(Pn * psm)))),
+                     QQbar(h_ * (Pn * pc + Pn * ps + Pn * pcm + Pn * (-psm))), QQbar(h_ * Pn * (pc + ps + pcm + (-psm))),
+                     QQbar(h_ * Pn * (pc + ps + pcm - psm)), QQbar(rhs)]
             rep.check(chain_ok(rows8), f"{tag}, n={n}: Step 8 の鎖の各行（第 1 行 tr(W^n) は数体 F の上で厳密に計算した W から）")
             if S.r0 != 1:
                 rep.check(tr != QQbar(four_term_Z(M, n, Yq, sign_last=1)), f"{tag}, n={n}: 否定コントロール: 最後の項の符号を + にすると一致しない")

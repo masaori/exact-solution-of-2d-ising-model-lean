@@ -16,11 +16,27 @@ for r in range(1, 6):
         L = bw_sum(r, lambda e: a * zr[e] + b * wr[e]); R_ = a * bw_sum(r, lambda e: zr[e]) + b * bw_sum(r, lambda e: wr[e])
         rep.check(L == R_, f"r={r} 試行{trial}: Σ(az + bw) = aΣz + bΣw")
         zp = {e: z[e + (1,)] + z[e + (0,)] for e in bw_words(r)}; wp = {e: w[e + (1,)] + w[e + (0,)] for e in bw_words(r)}
+        z1 = lambda e: z[e + (1,)]; z0 = lambda e: z[e + (0,)]; w1 = lambda e: w[e + (1,)]; w0 = lambda e: w[e + (0,)]
         rows = [bw_sum(r + 1, lambda e: a * z[e] + b * w[e]),
-                bw_sum(r, lambda e: (a * z[e + (1,)] + b * w[e + (1,)]) + (a * z[e + (0,)] + b * w[e + (0,)])),
+                bw_sum(r, lambda e: (a * z1(e) + b * w1(e)) + (a * z0(e) + b * w0(e))),
+                bw_sum(r, lambda e: a * z1(e) + (b * w1(e) + (a * z0(e) + b * w0(e)))),
+                bw_sum(r, lambda e: a * z1(e) + ((b * w1(e) + a * z0(e)) + b * w0(e))),
+                bw_sum(r, lambda e: a * z1(e) + ((a * z0(e) + b * w1(e)) + b * w0(e))),
+                bw_sum(r, lambda e: a * z1(e) + (a * z0(e) + (b * w1(e) + b * w0(e)))),
+                bw_sum(r, lambda e: (a * z1(e) + a * z0(e)) + (b * w1(e) + b * w0(e))),
+                bw_sum(r, lambda e: a * (z1(e) + z0(e)) + b * (w1(e) + w0(e))),
                 bw_sum(r, lambda e: a * zp[e] + b * wp[e]),
                 a * bw_sum(r, lambda e: zp[e]) + b * bw_sum(r, lambda e: wp[e]),
+                a * bw_sum(r, lambda e: z1(e) + z0(e)) + b * bw_sum(r, lambda e: w1(e) + w0(e)),
                 a * bw_sum(r + 1, lambda e: z[e]) + b * bw_sum(r + 1, lambda e: w[e])]
+        if r == 1:
+            zz = zr; ww = wr
+            base = [bw_sum(1, lambda e: a * zz[e] + b * ww[e]), (a * zz[(1,)] + b * ww[(1,)]) + (a * zz[(0,)] + b * ww[(0,)]),
+                    a * zz[(1,)] + (b * ww[(1,)] + (a * zz[(0,)] + b * ww[(0,)])), a * zz[(1,)] + ((b * ww[(1,)] + a * zz[(0,)]) + b * ww[(0,)]),
+                    a * zz[(1,)] + ((a * zz[(0,)] + b * ww[(1,)]) + b * ww[(0,)]), a * zz[(1,)] + (a * zz[(0,)] + (b * ww[(1,)] + b * ww[(0,)])),
+                    (a * zz[(1,)] + a * zz[(0,)]) + (b * ww[(1,)] + b * ww[(0,)]), a * (zz[(1,)] + zz[(0,)]) + b * (ww[(1,)] + ww[(0,)]),
+                    a * bw_sum(1, lambda e: zz[e]) + b * bw_sum(1, lambda e: ww[e])]
+            rep.check(chain_ok(base), f"試行{trial}: r = 1 の鎖の各行が隣と等しい")
         rep.check(chain_ok(rows), f"r={r} → r+1 試行{trial}: 帰納法の段の鎖の各行が隣と等しい")
         rep.check(L != a * bw_sum(r, lambda e: zr[e]) + bw_sum(r, lambda e: wr[e]) or b == 1,
                   f"r={r} 試行{trial}: 否定コントロール: b を落とすと一致しない")

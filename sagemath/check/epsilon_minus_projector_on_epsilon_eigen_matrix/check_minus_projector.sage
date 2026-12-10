@@ -22,7 +22,7 @@ for M in [2, 3]:
         one = KI(1)
         pre1 = [one - half * (one + eta), one - (half * one + half * eta), one + (-(half * one + half * eta)),
                 one + ((-half * one) + (-half * eta)), (one + (-half * one)) + (-half * eta), (one - half * one) - half * eta,
-                (one - half) - half * eta, KI(QQ(1) - QQ(1) / 2) - half * eta, half - half * eta, half * one - half * eta, half * (one - eta)]
+                (one - half) - half * eta, (KI(QQ(1)) - KI(QQ(1) / 2)) - half * eta, KI(QQ(1) - QQ(1) / 2) - half * eta, KI(QQ(1) / 2) - half * eta, half - half * eta, half * one - half * eta, half * (one - eta)]
         rep.check(chain_ok(pre1), f"M={M}, η={eta}: 準備 1 の鎖の各行")
         rep.check(chain_ok([Pp * Q + Pm * Q, (Pp + Pm) * Q, I * Q, Q]), f"M={M}, η={eta}: 準備 2 の鎖の各行")
         rep.check(chain_ok([Q * Pp + Q * Pm, Q * (Pp + Pm), Q * I, Q]), f"M={M}, η={eta}: 準備 3 の鎖の各行")

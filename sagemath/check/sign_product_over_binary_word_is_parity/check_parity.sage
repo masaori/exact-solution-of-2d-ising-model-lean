@@ -31,11 +31,11 @@ for r in range(1, 8):
         for k in range(1, r):
             pk = fprod([u[x] for x in e[:k]]); ck = sum(e[:k])
             if e[k] == 1:
-                rows = [fprod([u[x] for x in e[:k + 1]]), pk * u[e[k]], rpow(QQ(-1), k - ck) * u[1],
-                        rpow(QQ(-1), k - ck), rpow(QQ(-1), (k + 1) - (ck + 1))]
+                rows = [fprod([u[x] for x in e[:k + 1]]), pk * u[e[k]], rpow(QQ(-1), k - ck) * u[e[k]], rpow(QQ(-1), k - ck) * u[1],
+                        rpow(QQ(-1), k - ck) * 1, rpow(QQ(-1), k - ck), rpow(QQ(-1), (k + 1) - (ck + 1))]
             else:
-                rows = [fprod([u[x] for x in e[:k + 1]]), pk * u[e[k]], rpow(QQ(-1), k - ck) * QQ(-1),
-                        rpow(QQ(-1), k - ck + 1), rpow(QQ(-1), (k + 1) - ck)]
+                rows = [fprod([u[x] for x in e[:k + 1]]), pk * u[e[k]], rpow(QQ(-1), k - ck) * u[e[k]], rpow(QQ(-1), k - ck) * u[0],
+                        rpow(QQ(-1), k - ck) * QQ(-1), rpow(QQ(-1), k - ck + 1), rpow(QQ(-1), (k + 1) - ck)]
             ok_chain = ok_chain and chain_ok(rows)
     rep.check(ok_chain, f"r={r}: 帰納法の段（ϵ_(k+1) = 1・0）の鎖の各行が隣と等しい（全ての ϵ と k）")
     if r % 2 == 1:

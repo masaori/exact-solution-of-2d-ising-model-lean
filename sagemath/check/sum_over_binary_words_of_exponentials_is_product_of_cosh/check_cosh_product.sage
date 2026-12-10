@@ -11,9 +11,18 @@ PS = [QQ(2), QQ(1) / 3, QQ(5) / 4, QQ(7) / 2, QQ(3) / 10]
 for r in range(1, 6):
     p = PS[:r]
     v = lambda j, e: p[j]**(2 * e - 1)
-    rows = [bw_sum(r, lambda e: prod(v(j, e[j]) for j in range(r))),
+    # E(j, t) := exp(a_j t)（2t が整数のとき p_j^{2t}）。行は証明の第二の鎖の行と一対一。
+    E = lambda j, t: p[j]**ZZ(2 * t)
+    hf = QQ(1) / 2
+    rows = [bw_sum(r, lambda e: prod(E(j, e[j] - hf) for j in range(r))),
+            bw_sum(r, lambda e: prod(v(j, e[j]) for j in range(r))),
             prod(v(j, 1) + v(j, 0) for j in range(r)),
+            prod(E(j, 1 - hf) + E(j, 0 - hf) for j in range(r)),
+            prod(E(j, hf) + E(j, 0 - hf) for j in range(r)),
+            prod(E(j, hf) + E(j, -hf) for j in range(r)),
+            prod(E(j, hf) + E(j, -(hf)) for j in range(r)),
             prod(p[j] + 1 / p[j] for j in range(r)),
+            prod(2 * ((p[j] + 1 / p[j]) / 2) for j in range(r)),
             prod(2 * ((p[j] + 1 / p[j]) / 2) for j in range(r))]
     rep.check(chain_ok(rows), f"r={r}: 鎖の各行が隣と等しい（値 {rows[0]}）")
     rep.check(rows[0] != prod(p[j] - 1 / p[j] for j in range(r)), f"r={r}: 否定コントロール: Π 2sinh(a_j/2) とは違う")

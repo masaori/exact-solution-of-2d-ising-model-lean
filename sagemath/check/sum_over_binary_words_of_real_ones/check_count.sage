@@ -17,7 +17,7 @@ def rpow(a, m):
 for r in range(1, 11):
     s = bw_sum(r, lambda e: QQ(1))
     rep.check(s == rpow(QQ(2), r), f"r={r}: Σ_ϵ 1 = 2^r（= {s}）")
-    rows = [bw_sum(r + 1, lambda e: QQ(1)), bw_sum(r, lambda e: QQ(1) + QQ(1)), bw_sum(r, lambda e: QQ(1) * 2),
+    rows = [bw_sum(r + 1, lambda e: QQ(1)), bw_sum(r, lambda e: QQ(1) + QQ(1)), bw_sum(r, lambda e: QQ(2)), bw_sum(r, lambda e: QQ(1) * 2),
             bw_sum(r, lambda e: QQ(1)) * 2, rpow(QQ(2), r) * 2, rpow(QQ(2), r + 1)]
     rep.check(chain_ok(rows), f"r={r} → r+1: 帰納法の段の鎖の各行が隣と等しい")
     rep.check(s != rpow(QQ(2), r + 1), f"r={r}: 否定コントロール: 2^(r+1) とは違う")

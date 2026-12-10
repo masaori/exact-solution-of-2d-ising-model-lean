@@ -11,11 +11,22 @@ for r in range(1, 6):
     p = PS[:r]
     ex = lambda e: prod(p[j]**(2 * e[j] - 1) for j in range(r))
     wj = lambda j, e: u[e] * p[j]**(2 * e - 1)
+    E = lambda j, t: p[j]**ZZ(2 * t)   # exp(a_j t)
+    hf = QQ(1) / 2
     rows = [bw_sum(r, lambda e: (-1)**(r - sum(e)) * ex(e)),
             bw_sum(r, lambda e: prod(u[e[j]] for j in range(r)) * ex(e)),
             bw_sum(r, lambda e: prod(wj(j, e[j]) for j in range(r))),
             prod(wj(j, 1) + wj(j, 0) for j in range(r)),
+            prod(u[1] * E(j, 1 - hf) + u[0] * E(j, 0 - hf) for j in range(r)),
+            prod(1 * E(j, 1 - hf) + (-1) * E(j, 0 - hf) for j in range(r)),
+            prod(E(j, 1 - hf) + (-1) * E(j, 0 - hf) for j in range(r)),
+            prod(E(j, 1 - hf) + (-E(j, 0 - hf)) for j in range(r)),
+            prod(E(j, 1 - hf) - E(j, 0 - hf) for j in range(r)),
+            prod(E(j, hf) - E(j, 0 - hf) for j in range(r)),
+            prod(E(j, hf) - E(j, -hf) for j in range(r)),
+            prod(E(j, hf) - E(j, -(hf)) for j in range(r)),
             prod(p[j] - 1 / p[j] for j in range(r)),
+            prod(2 * ((p[j] - 1 / p[j]) / 2) for j in range(r)),
             prod(2 * ((p[j] - 1 / p[j]) / 2) for j in range(r))]
     rep.check(chain_ok(rows), f"r={r}: 鎖の各行が隣と等しい（値 {rows[0]}）")
     rep.check(bw_sum(r, ex) != rows[-1], f"r={r}: 否定コントロール: 符号を外すと一致しない")

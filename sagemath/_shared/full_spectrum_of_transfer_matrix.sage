@@ -235,3 +235,68 @@ def spin_sum_Z_ball(M, N, Yq):
         cnt[(n1, n2)] = cnt.get((n1, n2), 0) + 1
     eK1 = rb(AA(Yq).sqrt())
     return sum(RBB(c) * eK1**a * RBB(XQ)**b for (a, b), c in cnt.items())
+
+
+class SpectrumQQbar:
+    """MaxSetting s（(+) の側、数体 E_1）と同じ (K_1, K_2)・M_col の FullSel（(−) の側、数体 K）から、W・Q̌_ϵ・Q̂_ϵ・λ̌_ϵ・λ̂_ϵ・χ^(±)_ϵ を
+    QQbar へ移して一つの体に置く（Π_λ・m_λ のように両側の和を一つの式で持つ行を、そのまま厳密に比べるため）。
+    δ_λ（def_indicator_of_complex_value）・Π_λ（def_eigenprojector_of_W_by_sector_weights）・m_λ（def_multiplicity_of_W_eigenvalue_by_sector_weights）を
+    定義どおりに作る。lams は相異なる固有値の候補（χ = 1 の λ̌_ϵ・λ̂_ϵ を重複なく）、non は χ^(+) = 0 で lams に無い λ̌_ϵ。"""
+
+    def __init__(self, s):
+        self.s = s
+        M = s.M; Yq = Y_RATIONAL[s.y]
+        S = FullSel(M, Yq); self.S = S
+        self.M, self.n = M, 2**M
+        tq = lambda A: A.apply_map(s.to_qqbar, QQbar)
+        kq = lambda A: A.apply_map(S.emb, QQbar)
+        self.W = tq(plus_W(s))
+        assert self.W == kq(S.W), "W の二つの作り方が一致しない"
+        self.I = identity_matrix(QQbar, self.n); self.O = zero_matrix(QQbar, self.n)
+        self.wc = list(s.words); self.wh = list(S.words)
+        self.Qc = {w: tq(s.Q[w]) for w in self.wc}
+        self.Qh = {e: kq(S.Qs[e]) for e in self.wh}
+        VmK = S.Vminus()
+        self.lc = {w: s.to_qqbar(s.lam[w]) for w in self.wc}
+        self.lh = {e: S.emb(S.ratio(VmK, S.Qs[e])) for e in self.wh}
+        self.chic = {w: QQbar((1 + s.eta[w]) / 2) for w in self.wc}
+        self.chih = {e: QQbar((1 - S.eta[e]) / 2) for e in self.wh}
+        self.lams = []
+        for w in self.wc:
+            if self.chic[w] == 1 and self.lc[w] not in self.lams:
+                self.lams.append(self.lc[w])
+        for e in self.wh:
+            if self.chih[e] == 1 and self.lh[e] not in self.lams:
+                self.lams.append(self.lh[e])
+        self.non = [self.lc[w] for w in self.wc if self.chic[w] == 0 and self.lc[w] not in self.lams]
+        self.tag = s.tag
+
+    @staticmethod
+    def delta(lam, z):
+        return QQbar(1) if z == lam else QQbar(0)
+
+    def cc(self, lam, w):
+        return self.chic[w] * self.delta(lam, self.lc[w])
+
+    def ch(self, lam, e):
+        return self.chih[e] * self.delta(lam, self.lh[e])
+
+    def msum(self, mats):
+        t = self.O
+        for A in mats:
+            t = t + A
+        return t
+
+    def Pi(self, lam):
+        return self.msum([self.cc(lam, w) * self.Qc[w] for w in self.wc]) + self.msum([self.ch(lam, e) * self.Qh[e] for e in self.wh])
+
+    def m(self, lam):
+        return sum((self.cc(lam, w) for w in self.wc), QQbar(0)) + sum((self.ch(lam, e) for e in self.wh), QQbar(0))
+
+    def test_lams(self):
+        """主張を試す λ: 固有値の全て、固有値でない λ̌_ϵ の一つ、どれでもない 0。"""
+        return self.lams + self.non[:1] + [QQbar(0)]
+
+
+def spectrum_settings(Ms=(2,)):
+    return [SpectrumQQbar(s) for s in plus_settings() if s.M in Ms]
