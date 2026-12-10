@@ -1842,6 +1842,23 @@ m_\lambda &:= \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \chi^{(+)}_\epsi
           math(String.raw`2^{M_{\mathrm{col}}}`),
           " 個ある。",
         ],
+        [math(String.raw`\text{(5)}\quad \Pi_\lambda\Pi_\lambda = \Pi_\lambda`), "（", math(String.raw`\lambda \in \mathbb{C}`), "）。"],
+        [
+          math(String.raw`\text{(6)}`),
+          " (3) の固有値の全体は有限集合で空でない。その元を重複なく ",
+          math(String.raw`\lambda_1, \dots, \lambda_s \in \mathbb{C}`),
+          "（",
+          math(String.raw`s \in \mathbb{Z}_{\geq 1}`),
+          "、",
+          math(String.raw`j \neq k`),
+          " なら ",
+          math(String.raw`\lambda_j \neq \lambda_k`),
+          "）と並べると、",
+          math(String.raw`\sum_{j=1}^{s} m_{\lambda_j} = \left(2^{M_{\mathrm{col}}}\right)_{\mathbb{C}}`),
+          "（左辺は ",
+          ref("def_finite_sum_of_complex_numbers"),
+          " の有限和）。",
+        ],
       ]),
       paragraph([
         "したがって、",
@@ -1870,11 +1887,15 @@ m_\lambda &:= \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \chi^{(+)}_\epsi
         math(String.raw`\mathrm{im}\,\Pi_\lambda`),
         " であり、その射影 ",
         math(String.raw`\Pi_\lambda`),
-        " のトレースが ",
+        "（(5)）のトレースが ",
         math(String.raw`\lambda`),
         " に等しい項の個数 ",
         math(String.raw`m_\lambda`),
-        " であることをいう（(1)(2)）。",
+        " であり（(1)(2)）、相異なる固有値の全体にわたる ",
+        math(String.raw`m_\lambda`),
+        " の和が ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " であること（(6)）をいう。",
       ]),
     ],
     proof: [
@@ -2256,11 +2277,268 @@ Wq
         ref("real_sum_of_two_equal_terms_is_twice"),
         "）である。",
       ]),
+      paragraph([
+        "(5)。",
+        math(String.raw`p := 2^{M_{\mathrm{col}}}`),
+        " と書き、",
+        math(String.raw`k \in \{1,\dots,p\}`),
+        " について ",
+        math(String.raw`b_k \in \mathbb{C}^{p}`),
+        " を ",
+        math(String.raw`(b_k)_i := (\Pi_\lambda)_{ik}`),
+        "（",
+        math(String.raw`i \in \{1,\dots,p\}`),
+        "）とおく。両辺の各成分が等しいので、",
+        ref("mat_columnwise"),
+        " の列に並べた行列について ",
+        math(String.raw`\Pi_\lambda = \left[\,b_1\ \cdots\ b_p\,\right]`),
+        " である。各 ",
+        math(String.raw`k`),
+        " と ",
+        math(String.raw`i`),
+        " で",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\left(Wb_k\right)_i
+&= \left(\left[\,Wb_1\ \cdots\ Wb_p\,\right]\right)_{ik}
+&&(\because\ \text{列に並べた行列の成分の定め方}) \\
+&= \left(W\left[\,b_1\ \cdots\ b_p\,\right]\right)_{ik}
+&&(\because\ \blkref{mat_columnwise}\ (A \to W)\ \text{を右辺から左辺へ}) \\
+&= \left(W\Pi_\lambda\right)_{ik}
+&&(\because\ \Pi_\lambda = \left[\,b_1\ \cdots\ b_p\,\right]) \\
+&= \left(\lambda\Pi_\lambda\right)_{ik}
+&&(\because\ \text{(1) の}\ \supseteq\ \text{の最初の鎖の}\ W\Pi_\lambda = \lambda\Pi_\lambda) \\
+&= \lambda\left(\Pi_\lambda\right)_{ik}
+&&(\because\ \blkref{def_matrix_scalar_multiple}) \\
+&= \lambda\left(b_k\right)_i
+&&(\because\ b_k\ \text{の置き方}) \\
+&= \left(\lambda b_k\right)_i
+&&(\because\ \blkref{def_matrix_scalar_multiple}\ \text{を右辺から左辺へ})
+\end{aligned}`),
+      paragraph([
+        "なので ",
+        math(String.raw`Wb_k = \lambda b_k`),
+        " であり、(1) の ",
+        math(String.raw`\subseteq`),
+        " の鎖（",
+        math(String.raw`x \to b_k`),
+        "）より ",
+        math(String.raw`b_k = \Pi_\lambda b_k`),
+        " である。これを使う。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\Pi_\lambda\Pi_\lambda
+&= \Pi_\lambda\left[\,b_1\ \cdots\ b_p\,\right]
+&&(\because\ \Pi_\lambda = \left[\,b_1\ \cdots\ b_p\,\right]) \\
+&= \left[\,\Pi_\lambda b_1\ \cdots\ \Pi_\lambda b_p\,\right]
+&&(\because\ \blkref{mat_columnwise}\ (A \to \Pi_\lambda)) \\
+&= \left[\,b_1\ \cdots\ b_p\,\right]
+&&(\because\ \Pi_\lambda b_k = b_k\ \text{を各列へ同時に}) \\
+&= \Pi_\lambda
+&&(\because\ \Pi_\lambda = \left[\,b_1\ \cdots\ b_p\,\right])
+\end{aligned}`),
+      paragraph([
+        "(6)。(3) の集合は、有限集合 ",
+        math(String.raw`\{0,1\}^{\check{\mathcal{M}}}`),
+        "・",
+        math(String.raw`\{0,1\}^{\hat{\mathcal{M}}}`),
+        " の写像 ",
+        math(String.raw`\epsilon \mapsto \check\lambda_\epsilon`),
+        "・",
+        math(String.raw`\epsilon \mapsto \hat\lambda_\epsilon`),
+        " による像の部分集合の和集合なので有限である。全ての ",
+        math(String.raw`\epsilon`),
+        " で ",
+        math(String.raw`\chi^{(+)}_\epsilon = 0_{\mathbb{C}}`),
+        " なら、",
+        ref("linearity_of_sum_over_binary_words_of_complex_numbers"),
+        "（",
+        math(String.raw`a, b \to 0_{\mathbb{C}}`),
+        "）より ",
+        math(String.raw`\sum_{\epsilon}\chi^{(+)}_\epsilon = 0_{\mathbb{C}}`),
+        " となり、(4) と ",
+        math(String.raw`2^{M_{\mathrm{col}}-1} > 0`),
+        "・",
+        ref("inclusion_rr_to_cc_is_injective"),
+        " に反する。よって ",
+        ref("def_plus_sector_weight_of_check_Q"),
+        " の値から ",
+        math(String.raw`\chi^{(+)}_{\epsilon} = 1_{\mathbb{C}}`),
+        " を満たす ",
+        math(String.raw`\epsilon`),
+        " があり、(3) よりその ",
+        math(String.raw`\check\lambda_\epsilon`),
+        " は固有値なので、(3) の集合は空でない。",
+      ]),
+      paragraph([
+        "準備 (Q1)。各 ",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " で ",
+        math(String.raw`\sum_{j=1}^{s}\chi^{(+)}_\epsilon\,\delta_{\lambda_j}(\check\lambda_\epsilon) = \chi^{(+)}_\epsilon`),
+        " である。",
+        ref("def_plus_sector_weight_of_check_Q"),
+        " より ",
+        math(String.raw`\chi^{(+)}_\epsilon`),
+        " は ",
+        math(String.raw`0_{\mathbb{C}}`),
+        " か ",
+        math(String.raw`1_{\mathbb{C}}`),
+        " である。",
+        math(String.raw`\chi^{(+)}_\epsilon = 0_{\mathbb{C}}`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{j=1}^{s}\chi^{(+)}_\epsilon\,\delta_{\lambda_j}(\check\lambda_\epsilon)
+&= \sum_{j=1}^{s}0_{\mathbb{C}}\,\delta_{\lambda_j}(\check\lambda_\epsilon)
+&&(\because\ \chi^{(+)}_\epsilon = 0_{\mathbb{C}}) \\
+&= \sum_{j=1}^{s}0_{\mathbb{C}}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{から従う}\ 0_{\mathbb{C}}z = 0_{\mathbb{C}}\ \text{を各項へ同時に}) \\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{finite_sum_of_complex_zeros}) \\
+&= \chi^{(+)}_\epsilon
+&&(\because\ \chi^{(+)}_\epsilon = 0_{\mathbb{C}})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`\chi^{(+)}_\epsilon = 1_{\mathbb{C}}`),
+        " なら、(3) より ",
+        math(String.raw`\check\lambda_\epsilon`),
+        " は固有値なので ",
+        math(String.raw`\check\lambda_\epsilon = \lambda_k`),
+        " を満たす ",
+        math(String.raw`k \in \{1,\dots,s\}`),
+        " があり、",
+        math(String.raw`\lambda_j`),
+        " は相異なるので ",
+        math(String.raw`j \neq k`),
+        " なら ",
+        math(String.raw`\check\lambda_\epsilon \neq \lambda_j`),
+        " である。",
+        math(String.raw`j = k`),
+        " なら ",
+        math(String.raw`r_j := 1`),
+        "、",
+        math(String.raw`j \neq k`),
+        " なら ",
+        math(String.raw`r_j := 0`),
+        "（",
+        math(String.raw`r_j \in \mathbb{R}`),
+        "）とおくと、",
+        math(String.raw`\delta_{\lambda_j}`),
+        " の置き方と ",
+        ref("inclusion_rr_to_cc"),
+        " の略記 ",
+        math(String.raw`0_{\mathbb{C}}`),
+        "・",
+        math(String.raw`1_{\mathbb{C}}`),
+        " から ",
+        math(String.raw`\delta_{\lambda_j}(\check\lambda_\epsilon) = (r_j)_{\mathbb{C}}`),
+        " である。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{j=1}^{s}\chi^{(+)}_\epsilon\,\delta_{\lambda_j}(\check\lambda_\epsilon)
+&= \sum_{j=1}^{s}1_{\mathbb{C}}\,\delta_{\lambda_j}(\check\lambda_\epsilon)
+&&(\because\ \chi^{(+)}_\epsilon = 1_{\mathbb{C}}) \\
+&= \sum_{j=1}^{s}\delta_{\lambda_j}(\check\lambda_\epsilon)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の乗法の単位元を各項へ同時に}) \\
+&= \sum_{j=1}^{s}(r_j)_{\mathbb{C}}
+&&(\because\ \delta_{\lambda_j}(\check\lambda_\epsilon) = (r_j)_{\mathbb{C}}\ \text{を各項へ同時に}) \\
+&= \Bigl(\sum_{j=1}^{s}r_j\Bigr)_{\mathbb{C}}
+&&(\because\ \blkref{real_inclusion_preserves_finite_sum}) \\
+&= (r_k)_{\mathbb{C}}
+&&(\because\ \blkref{finite_sum_of_real_numbers_with_single_nonzero_term}\ (m \to s)) \\
+&= 1_{\mathbb{C}}
+&&(\because\ r_k = 1\ \text{と}\ \blkref{inclusion_rr_to_cc}\ \text{の略記}) \\
+&= \chi^{(+)}_\epsilon
+&&(\because\ \chi^{(+)}_\epsilon = 1_{\mathbb{C}})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        ref("def_minus_sector_weight_of_hat_Q"),
+        " と (3) を引く同じ議論で、各 ",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " で ",
+        math(String.raw`\sum_{j=1}^{s}\chi^{(-)}_\epsilon\,\delta_{\lambda_j}(\hat\lambda_\epsilon) = \chi^{(-)}_\epsilon`),
+        " である。",
+      ]),
+      paragraph([
+        "準備 (Q2)。",
+        math(String.raw`j \in \{1,\dots,s\}`),
+        " と ",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " で添字付けられた ",
+        math(String.raw`z_{j,\epsilon} \in \mathbb{C}`),
+        "、",
+        math(String.raw`j`),
+        " と ",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " で添字付けられた ",
+        math(String.raw`w_{j,\epsilon} \in \mathbb{C}`),
+        " について、",
+        math(String.raw`t \in \{1,\dots,s\}`),
+        " で",
+      ]),
+      displayMath(String.raw`\sum_{j=1}^{t}\Bigl(\sum_{\epsilon}z_{j,\epsilon} + \sum_{\epsilon}w_{j,\epsilon}\Bigr)
+= \sum_{\epsilon}\sum_{j=1}^{t}z_{j,\epsilon} + \sum_{\epsilon}\sum_{j=1}^{t}w_{j,\epsilon}`),
+      paragraph([
+        "である。",
+        math(String.raw`t`),
+        " についての帰納法で示す。",
+        math(String.raw`t = 1`),
+        " では",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{j=1}^{1}\Bigl(\sum_{\epsilon}z_{j,\epsilon} + \sum_{\epsilon}w_{j,\epsilon}\Bigr)
+&= \sum_{\epsilon}z_{1,\epsilon} + \sum_{\epsilon}w_{1,\epsilon}
+&&(\because\ \blkref{def_finite_sum_of_complex_numbers}\ \text{の}\ m = 1\ \text{の場合}) \\
+&= \sum_{\epsilon}\sum_{j=1}^{1}z_{j,\epsilon} + \sum_{\epsilon}\sum_{j=1}^{1}w_{j,\epsilon}
+&&(\because\ \blkref{def_finite_sum_of_complex_numbers}\ \text{の}\ m = 1\ \text{の場合を右辺から左辺へ、各項へ同時に})
+\end{aligned}`),
+      paragraph([
+        math(String.raw`t`),
+        " で成り立ち ",
+        math(String.raw`t + 1 \leq s`),
+        " とすると",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{j=1}^{t+1}\Bigl(\sum_{\epsilon}z_{j,\epsilon} + \sum_{\epsilon}w_{j,\epsilon}\Bigr)
+&= \sum_{j=1}^{t}\Bigl(\sum_{\epsilon}z_{j,\epsilon} + \sum_{\epsilon}w_{j,\epsilon}\Bigr) + \Bigl(\sum_{\epsilon}z_{t+1,\epsilon} + \sum_{\epsilon}w_{t+1,\epsilon}\Bigr)
+&&(\because\ \blkref{def_finite_sum_of_complex_numbers}\ (m \to t)) \\
+&= \Bigl(\sum_{\epsilon}\sum_{j=1}^{t}z_{j,\epsilon} + \sum_{\epsilon}\sum_{j=1}^{t}w_{j,\epsilon}\Bigr) + \Bigl(\sum_{\epsilon}z_{t+1,\epsilon} + \sum_{\epsilon}w_{t+1,\epsilon}\Bigr)
+&&(\because\ \text{帰納法の仮定}) \\
+&= \Bigl(\sum_{\epsilon}\sum_{j=1}^{t}z_{j,\epsilon} + \sum_{\epsilon}z_{t+1,\epsilon}\Bigr) + \Bigl(\sum_{\epsilon}\sum_{j=1}^{t}w_{j,\epsilon} + \sum_{\epsilon}w_{t+1,\epsilon}\Bigr)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の和の結合律・交換律}) \\
+&= \sum_{\epsilon}\Bigl(\sum_{j=1}^{t}z_{j,\epsilon} + z_{t+1,\epsilon}\Bigr) + \sum_{\epsilon}\Bigl(\sum_{j=1}^{t}w_{j,\epsilon} + w_{t+1,\epsilon}\Bigr)
+&&(\because\ \blkref{linearity_of_sum_over_binary_words_of_complex_numbers}\ (a, b \to 1_{\mathbb{C}})\ \text{を右辺から左辺へ、二つの和へ同時に。}1_{\mathbb{C}}\ \text{は乗法の単位元}) \\
+&= \sum_{\epsilon}\sum_{j=1}^{t+1}z_{j,\epsilon} + \sum_{\epsilon}\sum_{j=1}^{t+1}w_{j,\epsilon}
+&&(\because\ \blkref{def_finite_sum_of_complex_numbers}\ (m \to t)\ \text{を右辺から左辺へ、各項へ同時に})
+\end{aligned}`),
+      paragraph(["これらを使う。"]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{j=1}^{s} m_{\lambda_j}
+&= \sum_{j=1}^{s}\Bigl(\sum_{\epsilon}\chi^{(+)}_\epsilon\,\delta_{\lambda_j}(\check\lambda_\epsilon) + \sum_{\epsilon}\chi^{(-)}_\epsilon\,\delta_{\lambda_j}(\hat\lambda_\epsilon)\Bigr)
+&&(\because\ m_\lambda\ \text{の置き方}\ (\lambda \to \lambda_j)\ \text{を各項へ同時に}) \\
+&= \sum_{\epsilon}\sum_{j=1}^{s}\chi^{(+)}_\epsilon\,\delta_{\lambda_j}(\check\lambda_\epsilon) + \sum_{\epsilon}\sum_{j=1}^{s}\chi^{(-)}_\epsilon\,\delta_{\lambda_j}(\hat\lambda_\epsilon)
+&&(\because\ \text{(Q2)}\ (t \to s,\ z_{j,\epsilon} \to \chi^{(+)}_\epsilon\,\delta_{\lambda_j}(\check\lambda_\epsilon),\ w_{j,\epsilon} \to \chi^{(-)}_\epsilon\,\delta_{\lambda_j}(\hat\lambda_\epsilon))) \\
+&= \sum_{\epsilon}\chi^{(+)}_\epsilon + \sum_{\epsilon}\chi^{(-)}_\epsilon
+&&(\because\ \text{(Q1) を各項へ同時に}) \\
+&= \left(2^{M_{\mathrm{col}}-1}\right)_{\mathbb{C}} + \left(2^{M_{\mathrm{col}}-1}\right)_{\mathbb{C}}
+&&(\because\ \text{(4)}) \\
+&= \left(2^{M_{\mathrm{col}}-1} + 2^{M_{\mathrm{col}}-1}\right)_{\mathbb{C}}
+&&(\because\ \blkref{real_inclusion_preserves_sum}) \\
+&= \left(2\cdot 2^{M_{\mathrm{col}}-1}\right)_{\mathbb{C}}
+&&(\because\ \blkref{real_sum_of_two_equal_terms_is_twice}\ (a \to 2^{M_{\mathrm{col}}-1})) \\
+&= \left(2^{M_{\mathrm{col}}-1}\cdot 2\right)_{\mathbb{C}}
+&&(\because\ \mathbb{R}\ \text{の積の交換律}) \\
+&= \left(2^{M_{\mathrm{col}}}\right)_{\mathbb{C}}
+&&(\because\ \blkref{def_power_of_real_number}\ \text{の}\ a^{m+1} := a^m a\ (a \to 2,\ m \to M_{\mathrm{col}}-1)\ \text{を右辺から左辺へ})
+\end{aligned}`),
     ],
     conversion: {
       status: "added",
       notes: [
         "2026-12-10: SML (3.38) と直後の選択則にあたる W の全固有値を、固有空間への射影 Π_λ とそのトレースで述べた。重複度は im Π_λ の次元ではなく tr Π_λ で言い、次元の一般論を使わない。数値検証: sagemath/check/full_spectrum_of_symmetrized_transfer_matrix/。",
+        "2026-12-10（レビューの直し）: Π_λ が射影であること (5) Π_λΠ_λ = Π_λ と、相異なる固有値の全体にわたる m_λ の和が 2^{M_col} であること (6) が示されていなかったので、主張に足して証明した。(5) は (1) の ⊇ の最初の鎖の WΠ_λ = λΠ_λ を列ごとに読み、(1) の ⊆ の鎖を各列へ当てる。(6) は重み 1 の各項が (3) によりちょうど一つの λ_j の m_{λ_j} にだけ数えられること (Q1) と、有限和と {0,1}^r の上の和の入れ替え (Q2) による。",
       ],
     },
   },

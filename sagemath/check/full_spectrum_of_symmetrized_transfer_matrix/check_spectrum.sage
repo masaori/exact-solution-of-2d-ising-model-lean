@@ -10,7 +10,9 @@
 # (1)(2): y が有理数の点（Y = (11/10)^4・16）、M_col = 2, 3 で、Π_λ を (+) の側の Π^(+)_λ := Σ(χ^(+)δ_λ(Λ̌))Q̌（数体 E_1）と (−) の側の
 #   Π^(−)_λ := Σ(χ^(−)δ_λ(Λ̂))Q̂（W と同じ数体 K。FullSel）に分け、各固有値 λ で WΠ^(±)_λ = λΠ^(±)_λ、tr Π^(+)_λ + tr Π^(−)_λ = m_λ、
 #   dim ker(W − λI) = m_λ（λ の属する数体で厳密）を見る。M_col = 2 では Q̌・Q̂ を QQbar へ移して Π_λ そのものを組み、WΠ_λ = λΠ_λ、
-#   Π_λ が ker(W − λI) の基底を固定すること（ker ⊆ im Π_λ）、rank Π_λ = m_λ も見る。固有値でない Λ̌_ϵ（χ^(+) = 0）では Π_λ = O、ker(W − λI) = {0}。
+#   Π_λ が ker(W − λI) の基底を固定すること（ker ⊆ im Π_λ）、rank Π_λ = m_λ も見る。
+# (5)(6): 同じ点で、各固有値 λ について Π^(+)_λΠ^(+)_λ = Π^(+)_λ・Π^(−)_λΠ^(−)_λ = Π^(−)_λ（各数体で厳密）、M_col = 2 では QQbar で Π_λΠ_λ = Π_λ、
+#   相異なる固有値の全体にわたる Σ_λ m_λ = 2^{M_col} を見る。固有値でない Λ̌_ϵ（χ^(+) = 0）では Π_λ = O、ker(W − λI) = {0}。
 # 否定コントロール: (−) の側の選択を η̂_ϵ = +1 に替えた積は固有多項式と違う（e(0) ≠ 0 の点）。
 load("../../_shared/full_spectrum_of_transfer_matrix.sage")
 
@@ -70,6 +72,8 @@ for s in plus_settings():
         if chi_m[e] == 1 and qm[e] not in lams:
             lams.append(qm[e])
     ok = True
+    ok_idem = True
+    m_total = 0
     for lam in lams:
         Pp = sum((chi_p[w] * (1 if qp[w] == lam else 0)) * s.Q[w] for w in s.words)
         Pm = sum((chi_m[e] * (1 if qm[e] == lam else 0)) * S.Qs[e] for e in S.words)
@@ -82,12 +86,17 @@ for s in plus_settings():
             lK = lam_m[wm[0]]
             ok = ok and WK * Pm == lK * Pm and (WK - lK * S.I).right_kernel_matrix().nrows() == m
         ok = ok and QQ(s.to_qqbar(Pp.trace())) + QQ(S.emb(Pm.trace())) == m
+        m_total += m
+        ok_idem = ok_idem and Pp * Pp == Pp and Pm * Pm == Pm
         if M == 2:
             Pi = Pp.apply_map(s.to_qqbar, QQbar) + Pm.apply_map(S.emb, QQbar)
             WQ = WE.apply_map(s.to_qqbar, QQbar)
             ker = (WQ - lam * identity_matrix(QQbar, n)).right_kernel_matrix()
             ok = ok and WQ * Pi == lam * Pi and Pi.rank() == m == ker.nrows() and Pi * ker.transpose() == ker.transpose()
+            ok_idem = ok_idem and Pi * Pi == Pi
     rep.check(ok, f"{s.tag}: (1)(2) 各固有値 λ で WΠ^(±)_λ = λΠ^(±)_λ、tr Π_λ = m_λ = dim ker(W − λI)" + ("、QQbar で Π_λ が ker を固定し rank Π_λ = m_λ" if M == 2 else ""))
+    rep.check(ok_idem, f"{s.tag}: (5) 各固有値 λ で Π^(+)_λΠ^(+)_λ = Π^(+)_λ、Π^(−)_λΠ^(−)_λ = Π^(−)_λ（各数体で厳密）" + ("、QQbar で Π_λΠ_λ = Π_λ" if M == 2 else ""))
+    rep.check(m_total == 2**M, f"{s.tag}: (6) 相異なる固有値 λ の全体にわたる Σ m_λ = 2^M（固有値は {len(lams)} 個）")
     non = [w for w in s.words if chi_p[w] == 0 and qp[w] not in lams]
     ok0 = all((WE - lam_p[w] * identity_matrix(s.F, n)).right_kernel_matrix().nrows() == 0 for w in non)
     rep.check(len(non) > 0 and ok0, f"{s.tag}: 固有値でない Λ̌_ϵ（χ^(+) = 0）では ker(W − λI) = {{0}}（Π_λ の各項の係数は 0）")
