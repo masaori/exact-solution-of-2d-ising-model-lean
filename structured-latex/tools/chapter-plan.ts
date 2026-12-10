@@ -9,6 +9,10 @@
  * `goalLabels` は、章立て案のその章の「ゴールの式」を構成する主張・定義のブロックのラベルである。
  * 依存閉包はこれらから取るので、ゴールの式に現れる対象を定める定義もここに挙げる。
  * `proposalEntryCount` は章立て案に書いた項目数で、実際の割り当て数との差の理由は状態台帳に書く。
+ *
+ * 固有値問題の部の最後の三章（ε の固有値 −1 の側の V^{(−)} とその対角化、その側の選択則、W の全固有値と
+ * 有限の格子での Z）は章立て案に無く、部と章の並び（`content/chapter_organization.ts`）に後から足した章である。
+ * この三章の `proposalEntryCount` には、章立て案の項目数の代わりに、足したときにこの章立てで割り当てた項目数を書く。
  */
 import type { Label } from "../labels.generated.ts";
 
@@ -72,6 +76,24 @@ export const plannedParts: readonly PlannedPart[] = [
         organizationGoalLabel: "chapter_organization_goal_eigenvector_of_max_eigenvalue",
         goalLabels: ["trace_of_epsilon_V_plus", "max_eigenvector_in_even_sector"],
         proposalEntryCount: 17,
+      },
+      {
+        title: { tex: String.raw`\varepsilon\text{ の固有値 }-1\text{ の側の }V^{(-)}\text{ とその対角化}` },
+        organizationGoalLabel: "chapter_organization_goal_minus_sector_diagonalization",
+        goalLabels: ["constant_c_value_odd_sector", "hat_X_in_number_operators", "eigenvalues_of_V_minus", "def_hat_epsilon"],
+        proposalEntryCount: 68,
+      },
+      {
+        title: { tex: String.raw`\varepsilon\text{ の固有値 }-1\text{ の側の選択則}` },
+        organizationGoalLabel: "chapter_organization_goal_minus_sector_selection_rule",
+        goalLabels: ["def_odd_sector_eigenvalues_of_V_minus", "odd_sector_eigenvalues_of_V_minus", "max_odd_sector_eigenvalue_of_V_minus", "value_of_max_odd_sector_eigenvalue_of_V_minus", "Lambda_zero_via_integer_momentum_energies"],
+        proposalEntryCount: 26,
+      },
+      {
+        title: { tex: String.raw`W\text{ の全固有値と有限の格子での } Z` },
+        organizationGoalLabel: "chapter_organization_goal_full_spectrum_of_transfer_matrix",
+        goalLabels: ["def_plus_sector_weight_of_check_Q", "def_minus_sector_weight_of_hat_Q", "full_spectrum_of_symmetrized_transfer_matrix", "trace_of_W_power_four_term_formula", "partition_function_four_term_formula"],
+        proposalEntryCount: 36,
       },
     ],
   },
