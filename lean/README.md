@@ -443,6 +443,7 @@ cd lean
 | 整数運動量の固有値係数の正値性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGammaIntegerMomentumPositive.lean` |
 | 整数運動量の Ẑ・Ŷ の反交換関係と Z_j・Y_j の復元 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatZY.lean`・`ClaimRecoverZYFromHatZY.lean` |
 | 零モードでの γ_2(±θ_{M_col}) = i sinh e(0) | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGamma2AtZeroModeIsISinhZeroModeEnergy.lean` |
+| 零モードの符号つき対角化 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeSignedDiagonalization.lean` |
 | 整数運動量の共役添字での γ_1・γ_2・γ の値 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimPeriodicityOfHatFermi.lean` |
 | 零モードを符号つきの e(0) にした ε̂_μ の定義 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionHatEpsilon.lean` |
 | 整数運動量の入れ子交換子 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimNestedCommutatorInteger.lean` |

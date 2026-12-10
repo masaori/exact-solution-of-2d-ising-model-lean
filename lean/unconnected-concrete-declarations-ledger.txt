@@ -305,3 +305,15 @@ Ising2D.finReindexIntegerTaylor_symm_smul
 Ising2D.finReindexIntegerTaylor_tsum
 Ising2D.half_I_pow_route_minus_integer
 Ising2D.two_pow_inv_mul_route_minus_integer
+Ising2D.zeroModeSigma
+Ising2D.zeroModeH
+Ising2D.zeroModeSignedP
+Ising2D.zeroModeSignedR
+Ising2D.zeroModeSignedD
+Ising2D.zeroModeH_sigma
+Ising2D.zeroModeSignedP_R
+Ising2D.zeroModeSignedP_det_ne_zero
+Ising2D.zeroModeSignedP_inv
+Ising2D.zeroModeSigned_A_form
+Ising2D.zeroModeSigned_AP_eq_PD
+Ising2D.diagonalization_A_zero_mode_signed

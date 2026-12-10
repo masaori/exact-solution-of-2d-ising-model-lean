@@ -239,4 +239,36 @@ e(0)
       ]),
     ],
   },
+  {
+    id: "note_zero_mode_signed_diagonalization_comparison",
+    targets: ["diagonalization_of_A_theta_zero_mode_signed"],
+    title: { tex: String.raw`P_0, D_0 \text{ と一般角度の対角化の記法}` },
+    body: [
+      paragraph([
+        math(String.raw`\sqrt{M_{\mathrm{col}}} \in \mathbb{R}`),
+        " と分母の読みは ",
+        ref("diagonalization_P_D_general_theta"),
+        " の ",
+        math(String.raw`P_A(\theta)`),
+        " と同じで、分数は ",
+        ref("def_complex_quotient"),
+        " の商である。",
+      ]),
+      paragraph([
+        "右の等式の右辺は ",
+        math(String.raw`\bigl(P_0D_0\bigr)P_0^{-1}`),
+        " と読む（",
+        ref("diagonalization_P_D_general_theta"),
+        " と同じ読み方）。",
+      ]),
+      paragraph([
+        ref("diagonalization_P_D_general_theta"),
+        " の証明の Step 1 と同じく、",
+        ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
+        "（", math(String.raw`n \to M_{\mathrm{col}}`), "）と ",
+        ref("sqrt_of_positive_real_is_positive"),
+        " より ", math(String.raw`\sqrt{M_{\mathrm{col}}} > 0`), " である。",
+      ]),
+    ],
+  },
 ]);
