@@ -10064,17 +10064,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\hat{Y}_{\mu_{\mathbb Z}}
         math(String.raw`r \in \mathbb{R}`),
         "）は ",
         ref("inclusion_rr_to_cc"),
-        " の像である。右辺は ",
-        math(String.raw`e(0)`),
-        " の符号を保つ（",
-        ref("gamma_2_at_zero_mode_nonzero_iff"),
-        " が述べる ",
-        math(String.raw`\gamma_2(\theta_{M_{\mathrm{col}}})`),
-        " が ",
-        math(String.raw`0_{\mathbb C}`),
-        " かどうかだけでなく、その値を ",
-        math(String.raw`e(0)`),
-        " で書く）。証明は全実数上の ",
+        " の像である。証明は全実数上の ",
         math(String.raw`\cos,\sin`),
         " の値 ",
         math(String.raw`\cos 2\pi = 1`),
@@ -10136,11 +10126,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\hat{Y}_{\mu_{\mathbb Z}}
 &&\bigl(\because\ \blkref{integer_momentum_special_values}\ (3)\ \text{の第一の式を}\ j = 1\ \text{で}\bigr)
 \end{aligned}`),
       paragraph([
-        "である（",
-        math(String.raw`-i(\cdot)_{\mathbb C}`),
-        " の読みは ",
-        ref("exp_of_negative_i_two_pi_integer_is_one"),
-        " と同じ）。実数の等式を先に作る。",
+        "である。実数の等式を先に作る。",
       ]),
       displayMath(String.raw`\begin{aligned}
 s_2^*\left(c_1 - s_1c_2\right)

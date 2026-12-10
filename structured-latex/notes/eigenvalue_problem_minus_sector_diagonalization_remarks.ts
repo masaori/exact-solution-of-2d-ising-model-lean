@@ -212,4 +212,31 @@ e(0)
       ]),
     ],
   },
+  {
+    id: "note_minus_sector_gamma_2_at_zero_mode_is_i_sinh_sign_and_reading",
+    targets: ["gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy"],
+    title: { tex: String.raw`\gamma_2(\pm\theta_{M_{\mathrm{col}}}) \text{ の右辺の符号と } -i(\cdot)_{\mathbb C} \text{ の読み}` },
+    body: [
+      paragraph([
+        "右辺は ",
+        math(String.raw`e(0)`),
+        " の符号を保つ（",
+        ref("gamma_2_at_zero_mode_nonzero_iff"),
+        " が述べる ",
+        math(String.raw`\gamma_2(\theta_{M_{\mathrm{col}}})`),
+        " が ",
+        math(String.raw`0_{\mathbb C}`),
+        " かどうかだけでなく、その値を ",
+        math(String.raw`e(0)`),
+        " で書く）。",
+      ]),
+      paragraph([
+        "証明の位相の式の ",
+        math(String.raw`-i(\cdot)_{\mathbb C}`),
+        " の読みは ",
+        ref("exp_of_negative_i_two_pi_integer_is_one"),
+        " と同じである。",
+      ]),
+    ],
+  },
 ]);
