@@ -5,7 +5,7 @@
 **対象ラベル**: `epsilon_projectors_on_epsilon_eigen_matrix`
 
 - ファイル: `structured-latex/content/eigenvalue_problem_full_spectrum_of_transfer_matrix.ts`
-- ブロック: `full_spectrum_claim_epsilon_projectors_on_epsilon_eigen_matrix`（εQ = Qε = ηQ ⇒ P^(±)Q = QP^(±) = (1/2)(1 ± η)Q）
+- ブロック: `full_spectrum_claim_epsilon_projectors_on_epsilon_eigen_matrix`（εQ = Qε = ηQ ⇒ P^(+)Q = QP^(+) = (1/2)(1 + η)Q）
 
 ## 証明の行との対応
 
@@ -14,9 +14,10 @@
 | 証明の行 | 検査内容 | ステータス |
 |---|---|---|
 | 仮定 | Q := AXA（A = (1/2)(I + ηε)、X は QQ(i) の乱数）が εQ = Qε = ηQ を満たす | **PASS** |
-| (1) 左右の鎖 | 各行を隣と比べる（M_col = 2, 3、η = ±1） | **PASS** |
-| (2) の鎖 | P^(+)Q + P^(−)Q = Q と P^(−)Q の各行、QP^(−) | **PASS** |
-| 否定コントロール | 仮定を満たさない X では (1) が崩れる | **PASS** |
+| 準備 | aQ + bQ = (a + b)Q の成分の鎖の各行（a, b は QQ(i) の乱数） | **PASS** |
+| 左から掛けた鎖 | 各行を隣と比べる（M_col = 2, 3、η = ±1） | **PASS** |
+| 右から掛けた鎖 | 各行を隣と比べる（M_col = 2, 3、η = ±1） | **PASS** |
+| 否定コントロール | 仮定を満たさない X では主張が崩れる | **PASS** |
 
 ## 計算の帰属と範囲
 

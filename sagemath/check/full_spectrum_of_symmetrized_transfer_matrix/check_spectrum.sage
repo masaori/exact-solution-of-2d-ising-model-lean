@@ -13,6 +13,8 @@
 #   Π_λ が ker(W − λI) の基底を固定すること（ker ⊆ im Π_λ）、rank Π_λ = m_λ も見る。
 # (5)(6): 同じ点で、各固有値 λ について Π^(+)_λΠ^(+)_λ = Π^(+)_λ・Π^(−)_λΠ^(−)_λ = Π^(−)_λ（各数体で厳密）、M_col = 2 では QQbar で Π_λΠ_λ = Π_λ、
 #   相異なる固有値の全体にわたる Σ_λ m_λ = 2^{M_col} を見る。固有値でない Λ̌_ϵ（χ^(+) = 0）では Π_λ = O、ker(W − λI) = {0}。
+# (3) の ⊇: 同じ点で、重み 1 の各 Q̌_ϵ・Q̂_ϵ について tr = 1、零でない列 q を取り、Qq = q の成分の鎖（Q の列ごとの QQ = Q）と
+#   Wq = λq の鎖の各行を各数体で厳密に比べる。
 # 否定コントロール: (−) の側の選択を η̂_ϵ = +1 に替えた積は固有多項式と違う（e(0) ≠ 0 の点）。
 load("../../_shared/full_spectrum_of_transfer_matrix.sage")
 
@@ -64,6 +66,14 @@ for s in plus_settings():
     lam_p = {w: s.lam[w] for w in s.words}; lam_m = {e: S.ratio(VmK, S.Qs[e]) for e in S.words}
     qp = {w: s.to_qqbar(lam_p[w]) for w in s.words}; qm = {e: S.emb(lam_m[e]) for e in S.words}
     chi_p = {w: (1 + s.eta[w]) / 2 for w in s.words}; chi_m = {e: (1 - S.eta[e]) / 2 for e in S.words}
+    ok3 = True
+    for Q_, W_, l_ in [(s.Q[w], WE, lam_p[w]) for w in s.words if chi_p[w] == 1] + [(S.Qs[e], WK, lam_m[e]) for e in S.words if chi_m[e] == 1]:
+        ok3 = ok3 and Q_.trace() == 1
+        k = next(kk for kk in range(n) if Q_.column(kk) != 0)
+        q = Q_.column(k)
+        ok3 = ok3 and chain_ok([Q_ * q, (Q_ * Q_).column(k), Q_.column(k), q])
+        ok3 = ok3 and chain_ok([W_ * q, W_ * (Q_ * q), (W_ * Q_) * q, (l_ * Q_) * q, l_ * (Q_ * q), l_ * q]) and q != 0
+    rep.check(ok3, f"{s.tag}: (3) の ⊇ の鎖（tr Q = 1、零でない列 q、Qq = q の成分の鎖、Wq = λq の鎖）の各行（重み 1 の全ての Q̌_ϵ・Q̂_ϵ）")
     lams = []
     for w in s.words:
         if chi_p[w] == 1 and qp[w] not in lams:

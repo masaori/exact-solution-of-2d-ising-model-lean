@@ -97,6 +97,8 @@ export default defineBlocks([
           math(String.raw`\tfrac12(1-\eta)`),
           " 倍として掛かる（",
           ref("epsilon_projectors_on_epsilon_eigen_matrix"),
+          "、",
+          ref("epsilon_minus_projector_on_epsilon_eigen_matrix"),
           "）。この係数を同時固有空間の重み ",
           math(String.raw`\chi^{(+)}_\epsilon,\ \chi^{(-)}_\epsilon \in \{0, 1\}`),
           " と呼ぶ（",
@@ -158,21 +160,15 @@ export default defineBlocks([
           " 乗の和になり（",
           ref("trace_of_W_power_via_full_spectrum"),
           "）、",
-          ref("Z_equals_trace_of_W"),
-          " の ",
-          math(String.raw`Z = \mathrm{tr}(W^{N_{\mathrm{row}}})`),
-          " に入れると、",
           math(String.raw`\{0,1\}^{M_{\mathrm{col}}}`),
           " の上の指数関数の和を ",
           math(String.raw`\cosh`),
           "・",
           math(String.raw`\sinh`),
-          " の積に直して、有限の ",
-          math(String.raw`M_{\mathrm{col}}, N_{\mathrm{row}}`),
-          " での ",
-          math(String.raw`Z`),
+          " の積に直して、",
+          math(String.raw`\mathrm{tr}(W^n)`),
           " の 4 項の式になる（",
-          ref("partition_function_four_term_formula"),
+          ref("trace_of_W_power_four_term_formula"),
           "）。臨界点 ",
           math(String.raw`e(0) = 0`),
           " では、",
@@ -184,6 +180,19 @@ export default defineBlocks([
           " の ",
           math(String.raw`\hat\Lambda_\epsilon`),
           " が等しいので、固有値と重複度は決まり、式もそのまま成り立つ。",
+        ],
+        [
+          "(vi) ",
+          math(String.raw`n = N_{\mathrm{row}}`),
+          " とし、分配関数が ",
+          math(String.raw`\mathrm{tr}(W^{N_{\mathrm{row}}})`),
+          " に等しいことと合わせると、有限の ",
+          math(String.raw`M_{\mathrm{col}}, N_{\mathrm{row}}`),
+          " での ",
+          math(String.raw`Z`),
+          " の 4 項の式になる（",
+          ref("partition_function_four_term_formula"),
+          "）。",
         ],
       ]),
     ],
@@ -653,7 +662,7 @@ export default defineBlocks([
   {
     id: "full_spectrum_claim_epsilon_projectors_on_epsilon_eigen_matrix",
     kind: "claim",
-    title: { tex: String.raw`\varepsilon Q = Q\varepsilon = \eta Q \ \Longrightarrow\ P^{(\pm)}Q = QP^{(\pm)} = \tfrac12(1 \pm \eta)Q` },
+    title: { tex: String.raw`\varepsilon Q = Q\varepsilon = \eta Q \ \Longrightarrow\ P^{(+)}Q = QP^{(+)} = \tfrac12(1 + \eta)Q` },
     labels: ["epsilon_projectors_on_epsilon_eigen_matrix"],
     statement: [
       paragraph([
@@ -666,10 +675,6 @@ export default defineBlocks([
         ref("def_epsilon_projectors"),
         " の ",
         math(String.raw`P^{(+)}`),
-        "、",
-        ref("def_epsilon_minus_projector"),
-        " の ",
-        math(String.raw`P^{(-)}`),
         " を用いる。",
         math(String.raw`Q \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
         " と ",
@@ -686,43 +691,34 @@ export default defineBlocks([
         math(String.raw`\tfrac12`),
         " を写した ",
         math(String.raw`\mathbb{C}`),
-        " の元とする。このとき次が成り立つ。",
+        " の元とする。このとき",
       ]),
-      list([
-        [math(String.raw`\text{(1)}\quad P^{(+)}Q = QP^{(+)} = \left(\tfrac12\left(1_{\mathbb{C}} + \eta\right)\right)Q`)],
-        [math(String.raw`\text{(2)}\quad P^{(-)}Q = QP^{(-)} = \left(\tfrac12\left(1_{\mathbb{C}} - \eta\right)\right)Q`)],
-      ]),
-      paragraph([
-        math(String.raw`\eta = 1_{\mathbb{C}}`),
-        " なら ",
-        math(String.raw`\tfrac12(1_{\mathbb{C}} + \eta) = 1_{\mathbb{C}}`),
-        "、",
-        math(String.raw`\tfrac12(1_{\mathbb{C}} - \eta) = 0_{\mathbb{C}}`),
-        " であり、",
-        math(String.raw`\eta = -1_{\mathbb{C}}`),
-        " なら逆である（",
-        ref("complex_numbers_form_a_field"),
-        " の四則）。",
-      ]),
+      displayMath(String.raw`P^{(+)}Q = QP^{(+)} = \left(\tfrac12\left(1_{\mathbb{C}} + \eta\right)\right)Q`),
+      paragraph(["が成り立つ。"]),
     ],
     proof: [
       paragraph([
         math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
-        " と書く。準備。",
+        " と書く。準備（",
         math(String.raw`a, b \in \mathbb{C}`),
         " について ",
         math(String.raw`aQ + bQ = (a + b)Q`),
-        " である（",
-        ref("def_matrix_sum"),
-        " と ",
-        ref("def_matrix_scalar_multiple"),
-        " により成分ごとに ",
-        math(String.raw`aQ_{kl} + bQ_{kl} = (a+b)Q_{kl}`),
-        "。",
-        ref("complex_numbers_form_a_field"),
-        " の分配律）。",
+        "）。",
+        math(String.raw`k, l \in \{1,\dots,2^{M_{\mathrm{col}}}\}`),
+        " について",
       ]),
-      paragraph(["(1) 左から掛けたもの。"]),
+      displayMath(String.raw`\begin{aligned}
+\left(aQ + bQ\right)_{kl}
+&= \left(aQ\right)_{kl} + \left(bQ\right)_{kl}
+&&(\because\ \blkref{def_matrix_sum}) \\
+&= aQ_{kl} + bQ_{kl}
+&&(\because\ \blkref{def_matrix_scalar_multiple}\ \text{を二つの項へ同時に}) \\
+&= (a + b)Q_{kl}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の分配律}) \\
+&= \left((a + b)Q\right)_{kl}
+&&(\because\ \blkref{def_matrix_scalar_multiple}\ \text{を右辺から左辺へ})
+\end{aligned}`),
+      paragraph(["で、全ての成分が等しい。左から掛けたもの。"]),
       displayMath(String.raw`\begin{aligned}
 P^{(+)}Q
 &= \left(\tfrac12\left(I + \varepsilon\right)\right)Q
@@ -755,16 +751,82 @@ QP^{(+)}
 &&(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}) \\
 &= \tfrac12\left(Q + \eta Q\right)
 &&(\because\ \text{仮定の}\ Q\varepsilon = \eta Q) \\
+&= \tfrac12\left(1_{\mathbb{C}}Q + \eta Q\right)
+&&(\because\ \blkref{scalar_multiple_by_one}\ \text{を右辺から左辺へ}) \\
+&= \tfrac12\left(\left(1_{\mathbb{C}} + \eta\right)Q\right)
+&&(\because\ \text{準備}\ (a \to 1_{\mathbb{C}},\ b \to \eta)) \\
 &= \left(\tfrac12\left(1_{\mathbb{C}} + \eta\right)\right)Q
-&&(\because\ \text{左から掛けたものの鎖の最後の 3 行と同じ})
+&&(\because\ \blkref{scalar_multiple_is_associative}\ (a \to \tfrac12,\ b \to 1_{\mathbb{C}} + \eta,\ A \to Q))
 \end{aligned}`),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10: (+) の側の Q̌_ϵ と (−) の側の Q̂_ϵ の両方に使うため、ε と可換で ε の固有値が決まる行列一般について述べた。数値検証: sagemath/check/epsilon_projectors_on_epsilon_eigen_matrix/。",
+        "2026-12-10（書式の直し）: P^{(−)} の側の主張を epsilon_minus_projector_on_epsilon_eigen_matrix へ分けた。主張の末尾にあった「η = ±1 での ½(1 ± η) の値」は、重みの定義（def_plus_sector_weight_of_check_Q・def_minus_sector_weight_of_hat_Q）がそれぞれ述べているので除いた。準備の aQ + bQ = (a + b)Q を成分の鎖にし、右から掛けたものの鎖の省いていた 3 行を書いた。",
+      ],
+    },
+  },
+  {
+    id: "full_spectrum_claim_epsilon_minus_projector_on_epsilon_eigen_matrix",
+    kind: "claim",
+    title: { tex: String.raw`\varepsilon Q = Q\varepsilon = \eta Q \ \Longrightarrow\ P^{(-)}Q = QP^{(-)} = \tfrac12(1 - \eta)Q` },
+    labels: ["epsilon_minus_projector_on_epsilon_eigen_matrix"],
+    statement: [
       paragraph([
-        "(2) ",
-        ref("epsilon_projectors_sum_to_identity"),
-        " より ",
-        math(String.raw`P^{(+)} + P^{(-)} = I`),
-        " なので",
+        ref("epsilon_projectors_on_epsilon_eigen_matrix"),
+        " と同じ ",
+        math(String.raw`M_{\mathrm{col}}`),
+        "・",
+        math(String.raw`\varepsilon`),
+        "・",
+        math(String.raw`Q`),
+        "・",
+        math(String.raw`\eta`),
+        "・",
+        math(String.raw`\tfrac12`),
+        " とし、",
+        ref("def_epsilon_minus_projector"),
+        " の ",
+        math(String.raw`P^{(-)}`),
+        " を用いる。このとき",
       ]),
+      displayMath(String.raw`P^{(-)}Q = QP^{(-)} = \left(\tfrac12\left(1_{\mathbb{C}} - \eta\right)\right)Q`),
+      paragraph(["が成り立つ。"]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        " と書く。準備 1（",
+        math(String.raw`\tfrac12\left(1_{\mathbb{C}} + \eta\right)`),
+        " を ",
+        math(String.raw`1_{\mathbb{C}}`),
+        " から引いたもの）。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+1_{\mathbb{C}} - \tfrac12\left(1_{\mathbb{C}} + \eta\right)
+&= 1_{\mathbb{C}} - \left(\tfrac12 1_{\mathbb{C}} + \tfrac12\eta\right)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の分配律}) \\
+&= 1_{\mathbb{C}} + \left(-\left(\tfrac12 1_{\mathbb{C}} + \tfrac12\eta\right)\right)
+&&(\because\ \blkref{def_complex_difference}) \\
+&= 1_{\mathbb{C}} + \left(\left(-\tfrac12 1_{\mathbb{C}}\right) + \left(-\tfrac12\eta\right)\right)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{から従う}\ -(z + w) = (-z) + (-w)) \\
+&= \left(1_{\mathbb{C}} + \left(-\tfrac12 1_{\mathbb{C}}\right)\right) + \left(-\tfrac12\eta\right)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の和の結合律}) \\
+&= \left(1_{\mathbb{C}} - \tfrac12 1_{\mathbb{C}}\right) - \tfrac12\eta
+&&(\because\ \blkref{def_complex_difference}\ \text{を右辺から左辺へ、2 箇所へ同時に}) \\
+&= \left(1_{\mathbb{C}} - \tfrac12\right) - \tfrac12\eta
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の乗法の単位元}) \\
+&= \left(1 - \tfrac12\right)_{\mathbb{C}} - \tfrac12\eta
+&&(\because\ \blkref{real_inclusion_preserves_difference}) \\
+&= \tfrac12 - \tfrac12\eta
+&&(\because\ \blkref{real_one_minus_half_is_half}) \\
+&= \tfrac12 1_{\mathbb{C}} - \tfrac12\eta
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の乗法の単位元を右辺から左辺へ}) \\
+&= \tfrac12\left(1_{\mathbb{C}} - \eta\right)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の分配律を右辺から左辺へ})
+\end{aligned}`),
+      paragraph(["準備 2（左から掛けた和）。"]),
       displayMath(String.raw`\begin{aligned}
 P^{(+)}Q + P^{(-)}Q
 &= \left(P^{(+)} + P^{(-)}\right)Q
@@ -774,46 +836,49 @@ P^{(+)}Q + P^{(-)}Q
 &= Q
 &&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult})
 \end{aligned}`),
-      paragraph([
-        "であり、",
-        ref("matrix_summand_from_sum_equation"),
-        "（",
-        math(String.raw`A \to P^{(+)}Q,\ B \to P^{(-)}Q,\ C \to Q`),
-        "）より ",
-        math(String.raw`P^{(-)}Q = Q - P^{(+)}Q`),
-        " である。よって",
-      ]),
+      paragraph(["準備 3（右から掛けた和）。"]),
+      displayMath(String.raw`\begin{aligned}
+QP^{(+)} + QP^{(-)}
+&= Q\left(P^{(+)} + P^{(-)}\right)
+&&(\because\ \blkref{mat_mult_distributes_over_sum_in_right_factor}\ \text{を右辺から左辺へ}) \\
+&= QI
+&&(\because\ \blkref{epsilon_projectors_sum_to_identity}) \\
+&= Q
+&&(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult})
+\end{aligned}`),
+      paragraph(["左から掛けたもの。"]),
       displayMath(String.raw`\begin{aligned}
 P^{(-)}Q
 &= Q - P^{(+)}Q
-&&(\because\ \text{直前の段落}) \\
+&&(\because\ \blkref{matrix_summand_from_sum_equation}\ (A \to P^{(+)}Q,\ B \to P^{(-)}Q,\ C \to Q)\ \text{を準備 2 に}) \\
+&= 1_{\mathbb{C}}Q - P^{(+)}Q
+&&(\because\ \blkref{scalar_multiple_by_one}\ \text{を右辺から左辺へ}) \\
 &= 1_{\mathbb{C}}Q - \left(\tfrac12\left(1_{\mathbb{C}} + \eta\right)\right)Q
-&&(\because\ \blkref{scalar_multiple_by_one}\ \text{を右辺から左辺へ、と (1)}) \\
+&&(\because\ \blkref{epsilon_projectors_on_epsilon_eigen_matrix}) \\
 &= \left(1_{\mathbb{C}} - \tfrac12\left(1_{\mathbb{C}} + \eta\right)\right)Q
 &&(\because\ \blkref{difference_of_scalar_multiples_of_one_matrix}\ (a \to 1_{\mathbb{C}},\ b \to \tfrac12(1_{\mathbb{C}} + \eta),\ A \to Q)) \\
 &= \left(\tfrac12\left(1_{\mathbb{C}} - \eta\right)\right)Q
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の四則と}\ \tfrac12 + \tfrac12 = 1_{\mathbb{C}})
+&&(\because\ \text{準備 1})
 \end{aligned}`),
-      paragraph([
-        "右から掛けたものは、",
-        math(String.raw`QP^{(+)} + QP^{(-)} = Q\left(P^{(+)} + P^{(-)}\right) = QI = Q`),
-        "（",
-        ref("mat_mult_distributes_over_sum_in_right_factor"),
-        " を右辺から左辺へ、",
-        ref("epsilon_projectors_sum_to_identity"),
-        "、",
-        ref("identity_matrix_is_right_unit_of_mat_mult"),
-        "）と (1) の ",
-        math(String.raw`QP^{(+)} = \left(\tfrac12\left(1_{\mathbb{C}} + \eta\right)\right)Q`),
-        " から、左から掛けたものと同じ 4 行の鎖で ",
-        math(String.raw`QP^{(-)} = \left(\tfrac12\left(1_{\mathbb{C}} - \eta\right)\right)Q`),
-        " を得る。",
-      ]),
+      paragraph(["右から掛けたもの。"]),
+      displayMath(String.raw`\begin{aligned}
+QP^{(-)}
+&= Q - QP^{(+)}
+&&(\because\ \blkref{matrix_summand_from_sum_equation}\ (A \to QP^{(+)},\ B \to QP^{(-)},\ C \to Q)\ \text{を準備 3 に}) \\
+&= 1_{\mathbb{C}}Q - QP^{(+)}
+&&(\because\ \blkref{scalar_multiple_by_one}\ \text{を右辺から左辺へ}) \\
+&= 1_{\mathbb{C}}Q - \left(\tfrac12\left(1_{\mathbb{C}} + \eta\right)\right)Q
+&&(\because\ \blkref{epsilon_projectors_on_epsilon_eigen_matrix}) \\
+&= \left(1_{\mathbb{C}} - \tfrac12\left(1_{\mathbb{C}} + \eta\right)\right)Q
+&&(\because\ \blkref{difference_of_scalar_multiples_of_one_matrix}\ (a \to 1_{\mathbb{C}},\ b \to \tfrac12(1_{\mathbb{C}} + \eta),\ A \to Q)) \\
+&= \left(\tfrac12\left(1_{\mathbb{C}} - \eta\right)\right)Q
+&&(\because\ \text{準備 1})
+\end{aligned}`),
     ],
     conversion: {
       status: "added",
       notes: [
-        "2026-12-10: (+) の側の Q̌_ϵ と (−) の側の Q̂_ϵ の両方に使うため、ε と可換で ε の固有値が決まる行列一般について述べた。数値検証: sagemath/check/epsilon_projectors_on_epsilon_eigen_matrix/。",
+        "2026-12-10: epsilon_projectors_on_epsilon_eigen_matrix の (2) だったものを、1 ブロック 1 主張にするため独立させた。数値検証: sagemath/check/epsilon_minus_projector_on_epsilon_eigen_matrix/。",
       ],
     },
   },
@@ -955,12 +1020,23 @@ P^{(-)}Q
         ref("epsilon_projectors_on_epsilon_eigen_matrix"),
         " の仮定が ",
         math(String.raw`Q \to \check{Q}_\epsilon,\ \eta \to \eta_\epsilon`),
-        " で成り立つ。その (1) と ",
-        ref("def_plus_sector_weight_of_check_Q"),
-        " より ",
-        math(String.raw`P^{(+)}\check{Q}_\epsilon = \check{Q}_\epsilon P^{(+)} = \left(\tfrac12(1_{\mathbb{C}} + \eta_\epsilon)\right)\check{Q}_\epsilon = \chi^{(+)}_\epsilon\check{Q}_\epsilon`),
-        " である。",
+        " で成り立つ。左から掛けたもの。",
       ]),
+      displayMath(String.raw`\begin{aligned}
+P^{(+)}\check{Q}_\epsilon
+&= \left(\tfrac12\left(1_{\mathbb{C}} + \eta_\epsilon\right)\right)\check{Q}_\epsilon
+&&(\because\ \blkref{epsilon_projectors_on_epsilon_eigen_matrix}\ (Q \to \check{Q}_\epsilon,\ \eta \to \eta_\epsilon)) \\
+&= \chi^{(+)}_\epsilon\check{Q}_\epsilon
+&&(\because\ \blkref{def_plus_sector_weight_of_check_Q}\ \text{を右辺から左辺へ})
+\end{aligned}`),
+      paragraph(["右から掛けたもの。"]),
+      displayMath(String.raw`\begin{aligned}
+\check{Q}_\epsilonP^{(+)}
+&= \left(\tfrac12\left(1_{\mathbb{C}} + \eta_\epsilon\right)\right)\check{Q}_\epsilon
+&&(\because\ \blkref{epsilon_projectors_on_epsilon_eigen_matrix}\ (Q \to \check{Q}_\epsilon,\ \eta \to \eta_\epsilon)) \\
+&= \chi^{(+)}_\epsilon\check{Q}_\epsilon
+&&(\because\ \blkref{def_plus_sector_weight_of_check_Q}\ \text{を右辺から左辺へ})
+\end{aligned}`),
       paragraph(["(2)"]),
       displayMath(String.raw`\begin{aligned}
 P^{(+)}
@@ -1028,15 +1104,26 @@ P^{(+)}
         " (1) より ",
         math(String.raw`\varepsilon\hat{Q}_\epsilon = \hat\eta_\epsilon\hat{Q}_\epsilon`),
         " なので、",
-        ref("epsilon_projectors_on_epsilon_eigen_matrix"),
+        ref("epsilon_minus_projector_on_epsilon_eigen_matrix"),
         " の仮定が ",
         math(String.raw`Q \to \hat{Q}_\epsilon,\ \eta \to \hat\eta_\epsilon`),
-        " で成り立つ。その (2) と ",
-        ref("def_minus_sector_weight_of_hat_Q"),
-        " より ",
-        math(String.raw`P^{(-)}\hat{Q}_\epsilon = \hat{Q}_\epsilon P^{(-)} = \left(\tfrac12(1_{\mathbb{C}} - \hat\eta_\epsilon)\right)\hat{Q}_\epsilon = \chi^{(-)}_\epsilon\hat{Q}_\epsilon`),
-        " である。",
+        " で成り立つ。左から掛けたもの。",
       ]),
+      displayMath(String.raw`\begin{aligned}
+P^{(-)}\hat{Q}_\epsilon
+&= \left(\tfrac12\left(1_{\mathbb{C}} - \hat\eta_\epsilon\right)\right)\hat{Q}_\epsilon
+&&(\because\ \blkref{epsilon_minus_projector_on_epsilon_eigen_matrix}\ (Q \to \hat{Q}_\epsilon,\ \eta \to \hat\eta_\epsilon)) \\
+&= \chi^{(-)}_\epsilon\hat{Q}_\epsilon
+&&(\because\ \blkref{def_minus_sector_weight_of_hat_Q}\ \text{を右辺から左辺へ})
+\end{aligned}`),
+      paragraph(["右から掛けたもの。"]),
+      displayMath(String.raw`\begin{aligned}
+\hat{Q}_\epsilonP^{(-)}
+&= \left(\tfrac12\left(1_{\mathbb{C}} - \hat\eta_\epsilon\right)\right)\hat{Q}_\epsilon
+&&(\because\ \blkref{epsilon_minus_projector_on_epsilon_eigen_matrix}\ (Q \to \hat{Q}_\epsilon,\ \eta \to \hat\eta_\epsilon)) \\
+&= \chi^{(-)}_\epsilon\hat{Q}_\epsilon
+&&(\because\ \blkref{def_minus_sector_weight_of_hat_Q}\ \text{を右辺から左辺へ})
+\end{aligned}`),
       paragraph(["(2)"]),
       displayMath(String.raw`\begin{aligned}
 P^{(-)}
@@ -2144,27 +2231,79 @@ x
         "。",
         math(String.raw`\chi^{(+)}_\epsilon = 1_{\mathbb{C}}`),
         " とする。",
-        ref("check_joint_eigenspace_decomposition"),
-        " (4) より ",
-        math(String.raw`\dim_{\mathbb{C}}\mathrm{im}\,\check{Q}_\epsilon = 1`),
-        " なので ",
-        math(String.raw`q \neq O`),
-        " を満たす ",
-        math(String.raw`q = \check{Q}_\epsilon x' \in \mathrm{im}\,\check{Q}_\epsilon`),
-        " が取れる。",
+        math(String.raw`k \in \{1,\dots,2^{M_{\mathrm{col}}}\}`),
+        " について ",
+        math(String.raw`q_k \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
+        " を ",
+        math(String.raw`(q_k)_i := (\check{Q}_\epsilon)_{ik}`),
+        "（",
+        math(String.raw`i \in \{1,\dots,2^{M_{\mathrm{col}}}\}`),
+        "）とおく（",
+        math(String.raw`\check{Q}_\epsilon`),
+        " の第 ",
+        math(String.raw`k`),
+        " 列）。両辺の各成分が等しいので、",
+        ref("mat_columnwise"),
+        " の列に並べた行列について ",
+        math(String.raw`\check{Q}_\epsilon = \left[\,q_1\ \cdots\ q_{2^{M_{\mathrm{col}}}}\,\right]`),
+        " である。全ての ",
+        math(String.raw`k`),
+        " で ",
+        math(String.raw`q_k = O`),
+        " と仮定すると、各 ",
+        math(String.raw`i`),
+        " で ",
+        math(String.raw`(\check{Q}_\epsilon)_{ii} = (q_i)_i = 0_{\mathbb{C}}`),
+        "（",
+        ref("def_zero_matrix"),
+        "）なので",
       ]),
       displayMath(String.raw`\begin{aligned}
-\check{Q}_\epsilon q
-&= \check{Q}_\epsilon\left(\check{Q}_\epsilon x'\right)
-&&(\because\ q = \check{Q}_\epsilon x') \\
-&= \left(\check{Q}_\epsilon\check{Q}_\epsilon\right)x'
-&&(\because\ \blkref{mat_mult_associative}) \\
-&= \check{Q}_\epsilon x'
-&&(\because\ \blkref{check_joint_eigenspace_decomposition}\ \text{(1) の}\ \check{Q}_\epsilon\check{Q}_\epsilon = \check{Q}_\epsilon) \\
-&= q
-&&(\because\ q = \check{Q}_\epsilon x')
+\mathrm{tr}\left(\check{Q}_\epsilon\right)
+&= \sum_{i=1}^{2^{M_{\mathrm{col}}}}\left(\check{Q}_\epsilon\right)_{ii}
+&&(\because\ \blkref{def_trace}) \\
+&= \sum_{i=1}^{2^{M_{\mathrm{col}}}}0_{\mathbb{C}}
+&&(\because\ \left(\check{Q}_\epsilon\right)_{ii} = 0_{\mathbb{C}}\ \text{を各項へ同時に}) \\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{finite_sum_of_complex_zeros})
 \end{aligned}`),
-      paragraph(["これを使う。"]),
+      paragraph([
+        "となり、",
+        ref("check_joint_eigenspace_decomposition"),
+        " (4) の ",
+        math(String.raw`\mathrm{tr}\left(\check{Q}_\epsilon\right) = 1_{\mathbb{C}}`),
+        " と ",
+        math(String.raw`1_{\mathbb{C}} \neq 0_{\mathbb{C}}`),
+        "（",
+        ref("complex_numbers_form_a_field"),
+        "）に反する。よって ",
+        math(String.raw`q_k \neq O`),
+        " を満たす ",
+        math(String.raw`k`),
+        " があり、",
+        math(String.raw`q := q_k`),
+        " とおく。各 ",
+        math(String.raw`i`),
+        " で",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\left(\check{Q}_\epsilon q\right)_i
+&= \left(\left[\,\check{Q}_\epsilon q_1\ \cdots\ \check{Q}_\epsilon q_{2^{M_{\mathrm{col}}}}\,\right]\right)_{ik}
+&&(\because\ \text{列に並べた行列の成分の定め方}\ (q = q_k)) \\
+&= \left(\check{Q}_\epsilon\left[\,q_1\ \cdots\ q_{2^{M_{\mathrm{col}}}}\,\right]\right)_{ik}
+&&(\because\ \blkref{mat_columnwise}\ (A \to \check{Q}_\epsilon)\ \text{を右辺から左辺へ}) \\
+&= \left(\check{Q}_\epsilon\check{Q}_\epsilon\right)_{ik}
+&&(\because\ \check{Q}_\epsilon = \left[\,q_1\ \cdots\ q_{2^{M_{\mathrm{col}}}}\,\right]) \\
+&= \left(\check{Q}_\epsilon\right)_{ik}
+&&(\because\ \blkref{check_joint_eigenspace_decomposition}\ \text{(1) の}\ \check{Q}_\epsilon\check{Q}_\epsilon = \check{Q}_\epsilon) \\
+&= \left(q\right)_i
+&&(\because\ q_k\ \text{の置き方}\ (q = q_k))
+\end{aligned}`),
+      paragraph([
+        "なので ",
+        math(String.raw`\check{Q}_\epsilon q = q`),
+        " である。これを使う。",
+      ]),
       displayMath(String.raw`\begin{aligned}
 Wq
 &= W\left(\check{Q}_\epsilon q\right)
@@ -2191,9 +2330,11 @@ Wq
         math(String.raw`\hat\lambda_\epsilon`),
         " も、",
         ref("hat_joint_eigenspace_decomposition"),
-        " と ",
+        " (1)(4) と ",
         ref("W_on_weighted_hat_Q"),
-        " を引く同じ鎖で固有値である。",
+        " を引く同じ議論（",
+        math(String.raw`\hat{Q}_\epsilon`),
+        " の零でない列を取る）で固有値である。",
       ]),
       paragraph([
         "(3) の ",
@@ -2539,6 +2680,7 @@ Wq
       notes: [
         "2026-12-10: SML (3.38) と直後の選択則にあたる W の全固有値を、固有空間への射影 Π_λ とそのトレースで述べた。重複度は im Π_λ の次元ではなく tr Π_λ で言い、次元の一般論を使わない。数値検証: sagemath/check/full_spectrum_of_symmetrized_transfer_matrix/。",
         "2026-12-10（レビューの直し）: Π_λ が射影であること (5) Π_λΠ_λ = Π_λ と、相異なる固有値の全体にわたる m_λ の和が 2^{M_col} であること (6) が示されていなかったので、主張に足して証明した。(5) は (1) の ⊇ の最初の鎖の WΠ_λ = λΠ_λ を列ごとに読み、(1) の ⊆ の鎖を各列へ当てる。(6) は重み 1 の各項が (3) によりちょうど一つの λ_j の m_{λ_j} にだけ数えられること (Q1) と、有限和と {0,1}^r の上の和の入れ替え (Q2) による。",
+        "2026-12-10（レビューの直し）: (3) の ⊇ で、check_joint_eigenspace_decomposition (4) の dim im Q̌_ϵ = 1（次元の一般論）から零でない q ∈ im Q̌_ϵ を取っていたのを、同 (4) の tr Q̌_ϵ = 1 ≠ 0 から Q̌_ϵ の零でない列 q を取り、Q̌_ϵQ̌_ϵ = Q̌_ϵ を列ごとに読んで Q̌_ϵq = q を出す形に直した。次元・基底の一般論は使わない。",
       ],
     },
   },
@@ -2575,116 +2717,180 @@ Wq
     ],
     proof: [
       paragraph([
-        "Step 1（",
-        math(String.raw`\left(V^{(+)}\right)^{n}\check{Q}_\epsilon = \left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}\check{Q}_\epsilon`),
-        "）。",
+        math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        " と書き、和の添字の範囲（",
+        math(String.raw`\{0,1\}^{\check{\mathcal{M}}} = \{0,1\}^{\hat{\mathcal{M}}} = \{0,1\}^{M_{\mathrm{col}}}`),
+        "）は省く。Step 1 と Step 2 は (+) の側と (−) の側の両方に使うので、一般の記号で書く。",
+      ]),
+      paragraph([
+        "Step 1（固有値の冪）。",
+        math(String.raw`V, Q \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " と ",
+        math(String.raw`\Lambda \in \mathbb{R}`),
+        " が ",
+        math(String.raw`VQ = (\Lambda)_{\mathbb{C}}Q`),
+        " を満たすなら、",
+        math(String.raw`n \in \mathbb{Z}_{\geq 0}`),
+        " で ",
+        math(String.raw`V^{n}Q = \left(\Lambda^{n}\right)_{\mathbb{C}}Q`),
+        " である。",
         math(String.raw`n`),
         " についての帰納法で示す。",
         math(String.raw`n = 0`),
         " では",
       ]),
       displayMath(String.raw`\begin{aligned}
-\left(V^{(+)}\right)^{0}\check{Q}_\epsilon
-&= I\check{Q}_\epsilon
+V^{0}Q
+&= IQ
 &&(\because\ \blkref{def_exp}\ \text{(1) の}\ A^0 := I) \\
-&= \check{Q}_\epsilon
+&= Q
 &&(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}) \\
-&= 1_{\mathbb{C}}\check{Q}_\epsilon
+&= 1_{\mathbb{C}}Q
 &&(\because\ \blkref{scalar_multiple_by_one}\ \text{を右辺から左辺へ}) \\
-&= \left(\check\Lambda_\epsilon^{\,0}\right)_{\mathbb{C}}\check{Q}_\epsilon
-&&(\because\ \blkref{def_power_of_real_number}\ \text{の}\ a^0 := 1\ \text{と}\ 1_{\mathbb{C}} = (1)_{\mathbb{C}})
+&= (1)_{\mathbb{C}}Q
+&&(\because\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\ 1_{\mathbb{C}} = (1)_{\mathbb{C}}) \\
+&= \left(\Lambda^{0}\right)_{\mathbb{C}}Q
+&&(\because\ \blkref{def_power_of_real_number}\ \text{の}\ a^0 := 1\ \text{を右辺から左辺へ})
 \end{aligned}`),
       paragraph([math(String.raw`n`), " で成り立つとすると"]),
       displayMath(String.raw`\begin{aligned}
-\left(V^{(+)}\right)^{n+1}\check{Q}_\epsilon
-&= \left(\left(V^{(+)}\right)^{n}V^{(+)}\right)\check{Q}_\epsilon
+V^{n+1}Q
+&= \left(V^{n}V\right)Q
 &&(\because\ \blkref{def_exp}\ \text{(1) の}\ A^{k+1} := A^kA) \\
-&= \left(V^{(+)}\right)^{n}\left(V^{(+)}\check{Q}_\epsilon\right)
+&= V^{n}\left(VQ\right)
 &&(\because\ \blkref{mat_mult_associative}) \\
-&= \left(V^{(+)}\right)^{n}\left((\check\Lambda_\epsilon)_{\mathbb{C}}\check{Q}_\epsilon\right)
-&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{(1)}) \\
-&= (\check\Lambda_\epsilon)_{\mathbb{C}}\left(\left(V^{(+)}\right)^{n}\check{Q}_\epsilon\right)
+&= V^{n}\left((\Lambda)_{\mathbb{C}}Q\right)
+&&(\because\ \text{仮定の}\ VQ = (\Lambda)_{\mathbb{C}}Q) \\
+&= (\Lambda)_{\mathbb{C}}\left(V^{n}Q\right)
 &&(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}) \\
-&= (\check\Lambda_\epsilon)_{\mathbb{C}}\left(\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}\check{Q}_\epsilon\right)
+&= (\Lambda)_{\mathbb{C}}\left(\left(\Lambda^{n}\right)_{\mathbb{C}}Q\right)
 &&(\because\ \text{帰納法の仮定}) \\
-&= \left((\check\Lambda_\epsilon)_{\mathbb{C}}\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}\right)\check{Q}_\epsilon
+&= \left((\Lambda)_{\mathbb{C}}\left(\Lambda^{n}\right)_{\mathbb{C}}\right)Q
 &&(\because\ \blkref{scalar_multiple_is_associative}) \\
-&= \left(\check\Lambda_\epsilon^{\,n}\check\Lambda_\epsilon\right)_{\mathbb{C}}\check{Q}_\epsilon
-&&(\because\ \blkref{real_inclusion_preserves_product}\ \text{と}\ \mathbb{R}\ \text{の乗法の可換律}) \\
-&= \left(\check\Lambda_\epsilon^{\,n+1}\right)_{\mathbb{C}}\check{Q}_\epsilon
+&= \left(\Lambda\Lambda^{n}\right)_{\mathbb{C}}Q
+&&(\because\ \blkref{real_inclusion_preserves_product}) \\
+&= \left(\Lambda^{n}\Lambda\right)_{\mathbb{C}}Q
+&&(\because\ \mathbb{R}\ \text{の乗法の可換律}) \\
+&= \left(\Lambda^{n+1}\right)_{\mathbb{C}}Q
 &&(\because\ \blkref{def_power_of_real_number}\ \text{の}\ a^{m+1} := a^m a\ \text{を右辺から左辺へ})
 \end{aligned}`),
       paragraph([
-        "同じ帰納法で、",
-        ref("eigenvalues_of_V_minus"),
-        " を引いて ",
-        math(String.raw`\left(V^{(-)}\right)^{n}\hat{Q}_\epsilon = \left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}\hat{Q}_\epsilon`),
-        " である。",
+        "Step 2（重み付きの射影の和とのトレース）。",
+        math(String.raw`V, P \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "、",
+        math(String.raw`\epsilon \in \{0,1\}^{M_{\mathrm{col}}}`),
+        " で添字付けられた ",
+        math(String.raw`Q_\epsilon \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "、",
+        math(String.raw`\chi_\epsilon \in \mathbb{C}`),
+        "、",
+        math(String.raw`\Lambda_\epsilon \in \mathbb{R}`),
+        " が、",
+        math(String.raw`P = \sum_{\epsilon}\chi_\epsilon Q_\epsilon`),
+        "、",
+        math(String.raw`VQ_\epsilon = (\Lambda_\epsilon)_{\mathbb{C}}Q_\epsilon`),
+        "、",
+        math(String.raw`\mathrm{tr}\left(Q_\epsilon\right) = 1_{\mathbb{C}}`),
+        " を満たすとする。",
+        math(String.raw`n \in \mathbb{Z}_{\geq 0}`),
+        " について",
       ]),
-      paragraph(["Step 2（(+) の側の項）。"]),
       displayMath(String.raw`\begin{aligned}
-\mathrm{tr}\left(\left(V^{(+)}\right)^{n}P^{(+)}\right)
-&= \mathrm{tr}\Bigl(\left(V^{(+)}\right)^{n}\sum_{\epsilon}\chi^{(+)}_\epsilon\check{Q}_\epsilon\Bigr)
-&&(\because\ \blkref{plus_projector_as_weighted_sum_of_check_Q}\ \text{(2)}) \\
-&= \mathrm{tr}\Bigl(\sum_{\epsilon}\left(V^{(+)}\right)^{n}\left(\chi^{(+)}_\epsilon\check{Q}_\epsilon\right)\Bigr)
-&&(\because\ \blkref{sum_over_binary_words_distributes_in_right_factor}) \\
-&= \sum_{\epsilon}\mathrm{tr}\left(\left(V^{(+)}\right)^{n}\left(\chi^{(+)}_\epsilon\check{Q}_\epsilon\right)\right)
+\mathrm{tr}\left(V^{n}P\right)
+&= \mathrm{tr}\Bigl(V^{n}\sum_{\epsilon}\chi_\epsilon Q_\epsilon\Bigr)
+&&(\because\ \text{仮定の}\ P = \textstyle\sum_{\epsilon}\chi_\epsilon Q_\epsilon) \\
+&= \mathrm{tr}\Bigl(\sum_{\epsilon}V^{n}\left(\chi_\epsilon Q_\epsilon\right)\Bigr)
+&&(\because\ \blkref{sum_over_binary_words_distributes_in_right_factor}\ (C \to V^{n},\ X_\epsilon \to \chi_\epsilon Q_\epsilon)) \\
+&= \sum_{\epsilon}\mathrm{tr}\left(V^{n}\left(\chi_\epsilon Q_\epsilon\right)\right)
 &&(\because\ \blkref{trace_of_sum_over_binary_words}) \\
-&= \sum_{\epsilon}\mathrm{tr}\left(\chi^{(+)}_\epsilon\left(\left(V^{(+)}\right)^{n}\check{Q}_\epsilon\right)\right)
+&= \sum_{\epsilon}\mathrm{tr}\left(\chi_\epsilon\left(V^{n}Q_\epsilon\right)\right)
 &&(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\ \text{を各項へ同時に}) \\
-&= \sum_{\epsilon}\mathrm{tr}\left(\chi^{(+)}_\epsilon\left(\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}\check{Q}_\epsilon\right)\right)
-&&(\because\ \text{Step 1 を各項へ同時に}) \\
-&= \sum_{\epsilon}\left(\chi^{(+)}_\epsilon\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}\right)\mathrm{tr}\left(\check{Q}_\epsilon\right)
-&&(\because\ \blkref{scalar_multiple_is_associative}\ \text{と}\ \blkref{trace_of_scalar_multiple}\ \text{を各項へ同時に}) \\
-&= \sum_{\epsilon}\chi^{(+)}_\epsilon\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
-&&(\because\ \blkref{check_joint_eigenspace_decomposition}\ \text{(4) の}\ \mathrm{tr}(\check{Q}_\epsilon) = 1\ \text{と乗法の単位元を各項へ同時に})
+&= \sum_{\epsilon}\mathrm{tr}\left(\chi_\epsilon\left(\left(\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}Q_\epsilon\right)\right)
+&&(\because\ \text{Step 1}\ (Q \to Q_\epsilon,\ \Lambda \to \Lambda_\epsilon)\ \text{を各項へ同時に}) \\
+&= \sum_{\epsilon}\mathrm{tr}\left(\left(\chi_\epsilon\left(\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}\right)Q_\epsilon\right)
+&&(\because\ \blkref{scalar_multiple_is_associative}\ \text{を各項へ同時に}) \\
+&= \sum_{\epsilon}\left(\chi_\epsilon\left(\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}\right)\mathrm{tr}\left(Q_\epsilon\right)
+&&(\because\ \blkref{trace_of_scalar_multiple}\ \text{を各項へ同時に}) \\
+&= \sum_{\epsilon}\left(\chi_\epsilon\left(\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}\right)1_{\mathbb{C}}
+&&(\because\ \text{仮定の}\ \mathrm{tr}\left(Q_\epsilon\right) = 1_{\mathbb{C}}\ \text{を各項へ同時に}) \\
+&= \sum_{\epsilon}\chi_\epsilon\left(\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の乗法の単位元を各項へ同時に})
 \end{aligned}`),
       paragraph([
-        "同じ鎖で、",
-        ref("minus_projector_as_weighted_sum_of_hat_Q"),
-        " (2)、Step 1 の (−) の側、",
-        ref("hat_joint_eigenspace_decomposition"),
-        " (4) を引いて ",
-        math(String.raw`\mathrm{tr}\left(\left(V^{(-)}\right)^{n}P^{(-)}\right) = \sum_{\epsilon}\chi^{(-)}_\epsilon\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}`),
-        " である。",
+        "Step 3（二つの側への当てはめ）。(+) の側では、",
+        ref("plus_projector_as_weighted_sum_of_check_Q"),
+        " (2) の ",
+        math(String.raw`P^{(+)} = \sum_{\epsilon}\chi^{(+)}_\epsilon\check{Q}_\epsilon`),
+        "、",
+        ref("eigenvalues_of_V_plus"),
+        " (1) の ",
+        math(String.raw`V^{(+)}\check{Q}_\epsilon = (\check\Lambda_\epsilon)_{\mathbb{C}}\check{Q}_\epsilon`),
+        "、",
+        ref("check_joint_eigenspace_decomposition"),
+        " (4) の ",
+        math(String.raw`\mathrm{tr}(\check{Q}_\epsilon) = 1_{\mathbb{C}}`),
+        " が Step 2 の仮定（",
+        math(String.raw`V \to V^{(+)},\ P \to P^{(+)},\ Q_\epsilon \to \check{Q}_\epsilon,\ \chi_\epsilon \to \chi^{(+)}_\epsilon,\ \Lambda_\epsilon \to \check\Lambda_\epsilon`),
+        "）なので、",
       ]),
-      paragraph(["Step 3（主張の等式）。"]),
+      displayMath(String.raw`\mathrm{tr}\left(\left(V^{(+)}\right)^{n}P^{(+)}\right) = \sum_{\epsilon}\chi^{(+)}_\epsilon\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}`),
+      paragraph([
+        "である。(−) の側では、",
+        ref("minus_projector_as_weighted_sum_of_hat_Q"),
+        " (2) の ",
+        math(String.raw`P^{(-)} = \sum_{\epsilon}\chi^{(-)}_\epsilon\hat{Q}_\epsilon`),
+        "、",
+        ref("eigenvalues_of_V_minus"),
+        " の ",
+        math(String.raw`V^{(-)}\hat{Q}_\epsilon = (\hat\Lambda_\epsilon)_{\mathbb{C}}\hat{Q}_\epsilon`),
+        "、",
+        ref("hat_joint_eigenspace_decomposition"),
+        " (4) の ",
+        math(String.raw`\mathrm{tr}(\hat{Q}_\epsilon) = 1_{\mathbb{C}}`),
+        " が Step 2 の仮定（",
+        math(String.raw`V \to V^{(-)},\ P \to P^{(-)},\ Q_\epsilon \to \hat{Q}_\epsilon,\ \chi_\epsilon \to \chi^{(-)}_\epsilon,\ \Lambda_\epsilon \to \hat\Lambda_\epsilon`),
+        "）なので、",
+      ]),
+      displayMath(String.raw`\mathrm{tr}\left(\left(V^{(-)}\right)^{n}P^{(-)}\right) = \sum_{\epsilon}\chi^{(-)}_\epsilon\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}`),
+      paragraph(["である。Step 4（主張の等式）。"]),
       displayMath(String.raw`\begin{aligned}
 \mathrm{tr}\left(W^{n}\right)
 &= \mathrm{tr}\left(\left(V^{(+)}\right)^{n}P^{(+)}\right) + \mathrm{tr}\left(\left(V^{(-)}\right)^{n}P^{(-)}\right)
 &&(\because\ \blkref{trace_of_W_power_sector_decomposition}) \\
+&= \sum_{\epsilon}\chi^{(+)}_\epsilon\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}} + \mathrm{tr}\left(\left(V^{(-)}\right)^{n}P^{(-)}\right)
+&&(\because\ \text{Step 3 の (+) の側}) \\
 &= \sum_{\epsilon}\chi^{(+)}_\epsilon\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}} + \sum_{\epsilon}\chi^{(-)}_\epsilon\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
-&&(\because\ \text{Step 2 の二つの等式})
+&&(\because\ \text{Step 3 の (−) の側})
 \end{aligned}`),
     ],
     conversion: {
       status: "added",
       notes: [
         "2026-12-10: 本文1 のセクター分解（trace_of_W_power_sector_decomposition）に、P^{(±)} の重み付きの和を入れた。数値検証: sagemath/check/trace_of_W_power_via_full_spectrum/。",
+        "2026-12-10（書式の直し）: 固有値の冪（Step 1）とトレース（Step 2）を (+) と (−) の両方に使える一般の記号で書き、(−) の側を「同じ鎖で」と省いていたのを Step 3 の当てはめにした。1 行に根拠を二つ束ねていた行を分けた。",
       ],
     },
   },
   {
-    id: "full_spectrum_theorem_partition_function_four_term_formula",
-    kind: "theorem",
-    standing: "mainTheorem",
-    title: { tex: String.raw`\text{有限の格子での } Z \text{ の 4 項の式}` },
-    labels: ["partition_function_four_term_formula"],
+    id: "full_spectrum_claim_trace_of_W_power_four_term_formula",
+    kind: "claim",
+    title: { tex: String.raw`\mathrm{tr}(W^{n}) \text{ の 4 項の式}` },
+    labels: ["trace_of_W_power_four_term_formula"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
         "、",
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
         "、",
-        math(String.raw`N_{\mathrm{row}} \in \mathbb{Z}_{\geq 1}`),
+        math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
         " とする。",
-        ref("def_partition_function_2d_ising"),
+        ref("def_symmetrized_transfer_matrix"),
         " の ",
-        math(String.raw`Z(K_1, K_2)`),
+        math(String.raw`W`),
         "、",
         ref("def_second_transfer_matrix_prefactor"),
         " の ",
-        math(String.raw`c := (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}`),
+        math(String.raw`(2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}`),
         "、",
         ref("def_gamma_theta"),
         " の ",
@@ -2712,54 +2918,57 @@ Wq
         " の符号つきの値）について",
       ]),
       displayMath(String.raw`\begin{aligned}
-Z(K_1, K_2) = \tfrac12\,c^{N_{\mathrm{row}}}\Biggl(
-&\prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{N_{\mathrm{row}}\,\gamma(\tilde\theta_\mu)}{2}\right)
-+ \prod_{\mu=1}^{M_{\mathrm{col}}} 2\sinh\!\left(\frac{N_{\mathrm{row}}\,\gamma(\tilde\theta_\mu)}{2}\right) \\
-&+ \prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{N_{\mathrm{row}}\,\hat\varepsilon_\mu}{2}\right)
-- \prod_{\mu=1}^{M_{\mathrm{col}}} 2\sinh\!\left(\frac{N_{\mathrm{row}}\,\hat\varepsilon_\mu}{2}\right)\Biggr)
+\mathrm{tr}\left(W^{n}\right) = \Biggl(\tfrac12\,\left((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\right)^{n}\Biggl(
+&\prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{n\,\gamma(\tilde\theta_\mu)}{2}\right)
++ \prod_{\mu=1}^{M_{\mathrm{col}}} 2\sinh\!\left(\frac{n\,\gamma(\tilde\theta_\mu)}{2}\right) \\
+&+ \prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{n\,\hat\varepsilon_\mu}{2}\right)
+- \prod_{\mu=1}^{M_{\mathrm{col}}} 2\sinh\!\left(\frac{n\,\hat\varepsilon_\mu}{2}\right)\Biggr)\Biggr)_{\mathbb{C}}
 \end{aligned}`),
       paragraph([
-        "が ",
-        math(String.raw`\mathbb{R}`),
-        " の等式として成り立つ。",
-        math(String.raw`N_{\mathrm{row}}`),
+        "が成り立つ。行列の冪は ",
+        ref("def_exp"),
+        " (1)、",
+        math(String.raw`n`),
         " は ",
         ref("inclusion_zz_to_rr"),
         " で ",
         math(String.raw`\mathbb{R}`),
-        " へ送った元の略記、",
-        math(String.raw`c^{N_{\mathrm{row}}}`),
-        " は ",
+        " へ送った元の略記、実数の冪は ",
         ref("def_power_of_real_number"),
-        " の冪、積は ",
+        "、積は ",
         ref("def_finite_product_of_real_numbers"),
+        "、",
+        math(String.raw`(\cdot)_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
         " である。前の二項は ",
         math(String.raw`\mathcal{F}^{(+)}`),
         " の側、後の二項は ",
         math(String.raw`\mathcal{F}^{(-)}`),
         " の側から来る。臨界点 ",
         math(String.raw`e(0) = 0`),
-        " では最後の積は ",
-        math(String.raw`\mu = M_{\mathrm{col}}`),
-        " の因子 ",
-        math(String.raw`2\sinh 0 = 0`),
-        " のため ",
-        math(String.raw`0`),
-        " であり、その場合も式はそのまま成り立つ。",
+        " も含めて成り立つ。",
       ]),
     ],
     proof: [
       paragraph([
         math(String.raw`M := M_{\mathrm{col}}`),
-        "、",
-        math(String.raw`N := N_{\mathrm{row}}`),
         " と書き、",
         math(String.raw`\mu \in \{1,\dots,M\}`),
         " について ",
-        math(String.raw`a_\mu := N\gamma(\tilde\theta_\mu)`),
+        math(String.raw`a_\mu := n\gamma(\tilde\theta_\mu) \in \mathbb{R}`),
         "、",
-        math(String.raw`b_\mu := N\hat\varepsilon_\mu \in \mathbb{R}`),
-        " とおく。",
+        math(String.raw`b_\mu := n\hat\varepsilon_\mu \in \mathbb{R}`),
+        " とおき、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+C_+ &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\cosh\frac{a_\mu}{2}, &
+S_+ &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{a_\mu}{2}, \\
+C_- &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\cosh\frac{b_\mu}{2}, &
+S_- &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{2} \quad (\in \mathbb{R})
+\end{aligned}`),
+      paragraph([
+        "とおく。",
         math(String.raw`|\epsilon|`),
         " は ",
         ref("explicit_values_of_sector_weights"),
@@ -2769,117 +2978,177 @@ Z(K_1, K_2) = \tfrac12\,c^{N_{\mathrm{row}}}\Biggl(
         ref("def_check_index_set"),
         "、",
         ref("def_hat_index_set"),
-        "）。",
+        "）。和の添字の範囲 ",
+        math(String.raw`\epsilon \in \{0,1\}^{M}`),
+        " は省く。実数の和は ",
+        ref("def_sum_over_binary_words_of_real_numbers"),
+        "、",
+        math(String.raw`(-1)^{M-|\epsilon|} \in \mathbb{R}`),
+        " は ",
+        ref("def_power_of_real_number"),
+        " の冪である。",
       ]),
       paragraph([
         "Step 1（",
-        math(String.raw`\check\Lambda_\epsilon^{\,N}`),
+        math(String.raw`n`),
+        " 乗）。",
+        math(String.raw`x_1, \dots, x_M \in \mathbb{R}`),
         " と ",
-        math(String.raw`\hat\Lambda_\epsilon^{\,N}`),
-        "）。",
-        math(String.raw`g := \sum_{\mu=1}^{M}\gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right) \in \mathbb{R}`),
+        math(String.raw`\epsilon \in \{0,1\}^{M}`),
+        " について ",
+        math(String.raw`g := \sum_{\mu=1}^{M}x_\mu\left(\epsilon_\mu - \tfrac12\right) \in \mathbb{R}`),
         " とおくと",
       ]),
       displayMath(String.raw`\begin{aligned}
-\check\Lambda_\epsilon^{\,N}
-&= \left(c\exp(g)\right)^{N}
-&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{の}\ \check\Lambda_\epsilon\ \text{の置き方}) \\
-&= c^{N}\exp(g)^{N}
+\left((2\sinh 2K_2)^{M/2}\exp(g)\right)^{n}
+&= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp(g)^{n}
 &&(\because\ \blkref{product_of_real_powers_is_power_of_product}\ \text{を右辺から左辺へ}) \\
-&= c^{N}\prod_{j=1}^{N}\exp(g)
-&&(\because\ \blkref{finite_product_of_constant_real_is_power}\ (m \to N,\ r \to \exp(g))\ \text{を右辺から左辺へ}) \\
-&= c^{N}\exp\Bigl(\sum_{j=1}^{N} g\Bigr)
-&&(\because\ \blkref{real_exp_of_finite_sum}\ (m \to N,\ x_j \to g)\ \text{を右辺から左辺へ}) \\
-&= c^{N}\exp\left(Ng\right)
-&&(\because\ \blkref{finite_sum_of_constant_real_number}\ (m \to N,\ r \to g)) \\
-&= c^{N}\exp\Bigl(\sum_{\mu=1}^{M} N\left(\gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\right)\Bigr)
-&&(\because\ g\ \text{の置き方と}\ \blkref{finite_sum_of_real_scalar_multiples}\ (m \to M,\ c \to N)\ \text{を右辺から左辺へ}) \\
-&= c^{N}\exp\Bigl(\sum_{\mu=1}^{M} a_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)
-&&(\because\ \mathbb{R}\ \text{の乗法の結合律と}\ a_\mu\ \text{の置き方を各項へ同時に})
+&= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{j=1}^{n}\exp(g)
+&&(\because\ \blkref{finite_product_of_constant_real_is_power}\ (m \to n,\ r \to \exp(g))\ \text{を右辺から左辺へ}) \\
+&= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{j=1}^{n} g\Bigr)
+&&(\because\ \blkref{real_exp_of_finite_sum}\ (m \to n,\ x_j \to g)\ \text{を右辺から左辺へ}) \\
+&= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\left(ng\right)
+&&(\because\ \blkref{finite_sum_of_constant_real_number}\ (m \to n,\ r \to g)) \\
+&= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(n\sum_{\mu=1}^{M}x_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)
+&&(\because\ g\ \text{の置き方}) \\
+&= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}n\left(x_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\Bigr)
+&&(\because\ \blkref{finite_sum_of_real_scalar_multiples}\ (m \to M,\ c \to n)\ \text{を右辺から左辺へ}) \\
+&= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}\left(nx_\mu\right)\left(\epsilon_\mu - \tfrac12\right)\Bigr)
+&&(\because\ \mathbb{R}\ \text{の乗法の結合律を各項へ同時に})
 \end{aligned}`),
       paragraph([
-        "同じ鎖で、",
-        ref("eigenvalues_of_V_minus"),
-        " の ",
-        math(String.raw`\hat\Lambda_\epsilon`),
-        " から ",
-        math(String.raw`\hat\Lambda_\epsilon^{\,N} = c^{N}\exp\bigl(\sum_{\mu=1}^{M} b_\mu(\epsilon_\mu - \tfrac12)\bigr)`),
-        " である。",
-      ]),
-      paragraph([
-        "Step 2（実数の和）。",
-        ref("real_sum_over_binary_words_distributes_in_left_factor"),
-        "（",
-        math(String.raw`c \to c^{N}`),
-        "）を右辺から左辺へ使ったうえで、Step 1 と ",
-        ref("sum_over_binary_words_of_exponentials_is_product_of_cosh"),
-        "・",
-        ref("signed_sum_over_binary_words_of_exponentials_is_product_of_sinh"),
-        "（",
-        math(String.raw`r \to M`),
-        "、",
-        math(String.raw`a_j \to a_\mu`),
-        " または ",
-        math(String.raw`b_\mu`),
-        "）より",
+        "Step 2（",
+        math(String.raw`\epsilon`),
+        " についての和）。",
+        math(String.raw`y_1, \dots, y_M \in \mathbb{R}`),
+        " について",
       ]),
       displayMath(String.raw`\begin{aligned}
-\sum_{\epsilon}\check\Lambda_\epsilon^{\,N} &= c^{N}\prod_{\mu=1}^{M}2\cosh\frac{a_\mu}{2} =: C_+,
-&\sum_{\epsilon}(-1)^{M-|\epsilon|}\check\Lambda_\epsilon^{\,N} &= c^{N}\prod_{\mu=1}^{M}2\sinh\frac{a_\mu}{2} =: S_+, \\
-\sum_{\epsilon}\hat\Lambda_\epsilon^{\,N} &= c^{N}\prod_{\mu=1}^{M}2\cosh\frac{b_\mu}{2} =: C_-,
-&\sum_{\epsilon}(-1)^{M-|\epsilon|}\hat\Lambda_\epsilon^{\,N} &= c^{N}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{2} =: S_-
+\sum_{\epsilon}\left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}y_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)
+&= \sum_{\epsilon}\exp\Bigl(\sum_{\mu=1}^{M}y_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)\left((2\sinh 2K_2)^{M/2}\right)^{n}
+&&(\because\ \mathbb{R}\ \text{の乗法の可換律を各項へ同時に}) \\
+&= \Bigl(\sum_{\epsilon}\exp\Bigl(\sum_{\mu=1}^{M}y_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)\left((2\sinh 2K_2)^{M/2}\right)^{n}
+&&(\because\ \blkref{real_sum_over_binary_words_distributes_in_left_factor}\ (r \to M,\ c \to \left((2\sinh 2K_2)^{M/2}\right)^{n})\ \text{を右辺から左辺へ}) \\
+&= \Bigl(\prod_{\mu=1}^{M}2\cosh\frac{y_\mu}{2}\Bigr)\left((2\sinh 2K_2)^{M/2}\right)^{n}
+&&(\because\ \blkref{sum_over_binary_words_of_exponentials_is_product_of_cosh}\ (r \to M,\ a_j \to y_\mu)) \\
+&= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\cosh\frac{y_\mu}{2}
+&&(\because\ \mathbb{R}\ \text{の乗法の可換律})
+\end{aligned}`),
+      paragraph(["であり、"]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{\epsilon}(-1)^{M-|\epsilon|}\Bigl(\left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}y_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)
+&= \sum_{\epsilon}\Bigl((-1)^{M-|\epsilon|}\exp\Bigl(\sum_{\mu=1}^{M}y_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)\left((2\sinh 2K_2)^{M/2}\right)^{n}
+&&(\because\ \mathbb{R}\ \text{の乗法の結合律・可換律を各項へ同時に}) \\
+&= \Bigl(\sum_{\epsilon}(-1)^{M-|\epsilon|}\exp\Bigl(\sum_{\mu=1}^{M}y_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)\left((2\sinh 2K_2)^{M/2}\right)^{n}
+&&(\because\ \blkref{real_sum_over_binary_words_distributes_in_left_factor}\ (r \to M,\ c \to \left((2\sinh 2K_2)^{M/2}\right)^{n})\ \text{を右辺から左辺へ}) \\
+&= \Bigl(\prod_{\mu=1}^{M}2\sinh\frac{y_\mu}{2}\Bigr)\left((2\sinh 2K_2)^{M/2}\right)^{n}
+&&(\because\ \blkref{signed_sum_over_binary_words_of_exponentials_is_product_of_sinh}\ (r \to M,\ a_j \to y_\mu)) \\
+&= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{y_\mu}{2}
+&&(\because\ \mathbb{R}\ \text{の乗法の可換律})
 \end{aligned}`),
       paragraph([
-        "である（和は ",
-        ref("def_sum_over_binary_words_of_real_numbers"),
-        "、",
-        math(String.raw`(-1)^{M-|\epsilon|}`),
-        " は ",
-        ref("def_power_of_real_number"),
-        " の ",
-        math(String.raw`\mathbb{R}`),
-        " の冪）。",
-      ]),
-      paragraph([
-        "Step 3（符号の包含）。",
+        "である。Step 3（",
+        math(String.raw`\check\Lambda_\epsilon^{\,n}`),
+        " と ",
+        math(String.raw`\hat\Lambda_\epsilon^{\,n}`),
+        "）。",
         math(String.raw`\epsilon \in \{0,1\}^{M}`),
-        " について ",
-        ref("real_inclusion_preserves_power"),
-        "（",
-        math(String.raw`r \to -1`),
-        "）と ",
-        math(String.raw`(-1)_{\mathbb{C}} = -1_{\mathbb{C}}`),
-        " より ",
-        math(String.raw`\left((-1)^{M-|\epsilon|}\right)_{\mathbb{C}} = (-1_{\mathbb{C}})^{M-|\epsilon|}`),
-        " であり、",
-        ref("max_eigenvector_in_even_sector"),
-        " (2) より ",
-        math(String.raw`\eta_\epsilon = \left((-1)^{M-|\epsilon|}\right)_{\mathbb{C}}`),
-        " である。",
-        math(String.raw`e(0) \neq 0`),
-        " なら ",
-        ref("selection_rule_of_V_minus_off_critical_point"),
-        " (2) より ",
-        math(String.raw`\hat\eta_\epsilon = \left((-1)^{M-|\epsilon|}\right)_{\mathbb{C}}`),
-        " である。",
+        " について",
       ]),
+      displayMath(String.raw`\begin{aligned}
+\check\Lambda_\epsilon^{\,n}
+&= \Bigl((2\sinh 2K_2)^{M/2}\exp\Bigl(\sum_{\mu=1}^{M}\gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)^{n}
+&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{の}\ \check\Lambda_\epsilon\ \text{の置き方}) \\
+&= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}\left(n\gamma(\tilde\theta_\mu)\right)\left(\epsilon_\mu - \tfrac12\right)\Bigr)
+&&(\because\ \text{Step 1}\ (x_\mu \to \gamma(\tilde\theta_\mu))) \\
+&= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}a_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)
+&&(\because\ a_\mu\ \text{の置き方を各項へ同時に})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\hat\Lambda_\epsilon^{\,n}
+&= \Bigl((2\sinh 2K_2)^{M/2}\exp\Bigl(\sum_{\mu=1}^{M}\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)^{n}
+&&(\because\ \blkref{eigenvalues_of_V_minus}\ \text{の}\ \hat\Lambda_\epsilon\ \text{の置き方}) \\
+&= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}\left(n\hat\varepsilon_\mu\right)\left(\epsilon_\mu - \tfrac12\right)\Bigr)
+&&(\because\ \text{Step 1}\ (x_\mu \to \hat\varepsilon_\mu)) \\
+&= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}b_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)
+&&(\because\ b_\mu\ \text{の置き方を各項へ同時に})
+\end{aligned}`),
+      paragraph(["Step 4（四つの実数の和）。"]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{\epsilon}\check\Lambda_\epsilon^{\,n}
+&= \sum_{\epsilon}\left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}a_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)
+&&(\because\ \text{Step 3 の}\ \check\Lambda_\epsilon^{\,n}\ \text{の鎖を各項へ同時に}) \\
+&= C_+
+&&(\because\ \text{Step 2 の第一の鎖}\ (y_\mu \to a_\mu)\ \text{と}\ C_+\ \text{の置き方})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\sum_{\epsilon}(-1)^{M-|\epsilon|}\check\Lambda_\epsilon^{\,n}
+&= \sum_{\epsilon}(-1)^{M-|\epsilon|}\Bigl(\left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}a_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)
+&&(\because\ \text{Step 3 の}\ \check\Lambda_\epsilon^{\,n}\ \text{の鎖を各項へ同時に}) \\
+&= S_+
+&&(\because\ \text{Step 2 の第二の鎖}\ (y_\mu \to a_\mu)\ \text{と}\ S_+\ \text{の置き方})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\sum_{\epsilon}\hat\Lambda_\epsilon^{\,n}
+&= \sum_{\epsilon}\left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}b_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)
+&&(\because\ \text{Step 3 の}\ \hat\Lambda_\epsilon^{\,n}\ \text{の鎖を各項へ同時に}) \\
+&= C_-
+&&(\because\ \text{Step 2 の第一の鎖}\ (y_\mu \to b_\mu)\ \text{と}\ C_-\ \text{の置き方})
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\sum_{\epsilon}(-1)^{M-|\epsilon|}\hat\Lambda_\epsilon^{\,n}
+&= \sum_{\epsilon}(-1)^{M-|\epsilon|}\Bigl(\left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}b_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)
+&&(\because\ \text{Step 3 の}\ \hat\Lambda_\epsilon^{\,n}\ \text{の鎖を各項へ同時に}) \\
+&= S_-
+&&(\because\ \text{Step 2 の第二の鎖}\ (y_\mu \to b_\mu)\ \text{と}\ S_-\ \text{の置き方})
+\end{aligned}`),
       paragraph([
-        "Step 4（",
-        math(String.raw`\sum_\epsilon \hat\eta_\epsilon(\hat\Lambda_\epsilon^{\,N})_{\mathbb{C}} = (S_-)_{\mathbb{C}}`),
+        "Step 5（",
+        math(String.raw`\eta_\epsilon`),
+        " を実数の冪の像で書く）。",
+        math(String.raw`\epsilon \in \{0,1\}^{M}`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\eta_\epsilon
+&= \left(-1_{\mathbb{C}}\right)^{M-|\epsilon|}
+&&(\because\ \blkref{max_eigenvector_in_even_sector}\ \text{(2)}) \\
+&= \left((-1)_{\mathbb{C}}\right)^{M-|\epsilon|}
+&&(\because\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\ -1_{\mathbb{C}} = (-1)_{\mathbb{C}}) \\
+&= \left((-1)^{M-|\epsilon|}\right)_{\mathbb{C}}
+&&(\because\ \blkref{real_inclusion_preserves_power}\ (r \to -1,\ m \to M-|\epsilon|)\ \text{を右辺から左辺へ})
+\end{aligned}`),
+      paragraph([
+        "であり、",
+        math(String.raw`e(0) \neq 0`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\hat\eta_\epsilon
+&= \left(-1_{\mathbb{C}}\right)^{M-|\epsilon|}
+&&(\because\ \blkref{selection_rule_of_V_minus_off_critical_point}\ \text{(2)}) \\
+&= \left((-1)_{\mathbb{C}}\right)^{M-|\epsilon|}
+&&(\because\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\ -1_{\mathbb{C}} = (-1)_{\mathbb{C}}) \\
+&= \left((-1)^{M-|\epsilon|}\right)_{\mathbb{C}}
+&&(\because\ \blkref{real_inclusion_preserves_power}\ (r \to -1,\ m \to M-|\epsilon|)\ \text{を右辺から左辺へ})
+\end{aligned}`),
+      paragraph([
+        "である。Step 6（",
+        math(String.raw`\sum_\epsilon \hat\eta_\epsilon(\hat\Lambda_\epsilon^{\,n})_{\mathbb{C}} = (S_-)_{\mathbb{C}}`),
         "）。",
         math(String.raw`e(0) \neq 0`),
         " なら",
       ]),
       displayMath(String.raw`\begin{aligned}
-\sum_{\epsilon}\hat\eta_\epsilon\left(\hat\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}}
-&= \sum_{\epsilon}\left((-1)^{M-|\epsilon|}\right)_{\mathbb{C}}\left(\hat\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}}
-&&(\because\ \text{Step 3 を各項へ同時に}) \\
-&= \sum_{\epsilon}\left((-1)^{M-|\epsilon|}\hat\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}}
+\sum_{\epsilon}\hat\eta_\epsilon\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&= \sum_{\epsilon}\left((-1)^{M-|\epsilon|}\right)_{\mathbb{C}}\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&&(\because\ \text{Step 5 の}\ \hat\eta_\epsilon\ \text{の鎖を各項へ同時に}) \\
+&= \sum_{\epsilon}\left((-1)^{M-|\epsilon|}\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
 &&(\because\ \blkref{real_inclusion_preserves_product}\ \text{を各項へ同時に}) \\
-&= \Bigl(\sum_{\epsilon}(-1)^{M-|\epsilon|}\hat\Lambda_\epsilon^{\,N}\Bigr)_{\mathbb{C}}
+&= \Bigl(\sum_{\epsilon}(-1)^{M-|\epsilon|}\hat\Lambda_\epsilon^{\,n}\Bigr)_{\mathbb{C}}
 &&(\because\ \blkref{real_inclusion_preserves_sum_over_binary_words}) \\
 &= \left(S_-\right)_{\mathbb{C}}
-&&(\because\ \text{Step 2})
+&&(\because\ \text{Step 4 の}\ S_-\ \text{の鎖})
 \end{aligned}`),
       paragraph([
         "である。",
@@ -2888,110 +3157,208 @@ Z(K_1, K_2) = \tfrac12\,c^{N_{\mathrm{row}}}\Biggl(
         math(String.raw`\epsilon' \in \{0,1\}^{M-1}`),
         " について ",
         ref("selection_rule_of_V_minus_at_critical_point"),
-        " (1)(2)（",
+        "（",
         math(String.raw`\epsilon \to (\epsilon',0)`),
         "、",
         math(String.raw`\epsilon^\sharp = (\epsilon',1)`),
-        "）より ",
+        "）の (2) より ",
         math(String.raw`\hat\eta_{(\epsilon',1)} = -\hat\eta_{(\epsilon',0)}`),
-        "、",
+        "、(1) より ",
         math(String.raw`\hat\Lambda_{(\epsilon',1)} = \hat\Lambda_{(\epsilon',0)}`),
-        " なので",
+        " である。",
+        math(String.raw`h_{\epsilon'} := \hat\eta_{(\epsilon',0)}\left(\hat\Lambda_{(\epsilon',0)}^{\,n}\right)_{\mathbb{C}} \in \mathbb{C}`),
+        " とおくと",
       ]),
       displayMath(String.raw`\begin{aligned}
-\sum_{\epsilon \in \{0,1\}^{M}}\hat\eta_\epsilon\left(\hat\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}}
-&= \sum_{\epsilon' \in \{0,1\}^{M-1}}\left(\hat\eta_{(\epsilon',1)}\left(\hat\Lambda_{(\epsilon',1)}^{\,N}\right)_{\mathbb{C}} + \hat\eta_{(\epsilon',0)}\left(\hat\Lambda_{(\epsilon',0)}^{\,N}\right)_{\mathbb{C}}\right)
+\sum_{\epsilon \in \{0,1\}^{M}}\hat\eta_\epsilon\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&= \sum_{\epsilon' \in \{0,1\}^{M-1}}\left(\hat\eta_{(\epsilon',1)}\left(\hat\Lambda_{(\epsilon',1)}^{\,n}\right)_{\mathbb{C}} + \hat\eta_{(\epsilon',0)}\left(\hat\Lambda_{(\epsilon',0)}^{\,n}\right)_{\mathbb{C}}\right)
 &&(\because\ \blkref{def_sum_over_binary_words_of_complex_numbers}\ \text{の}\ r+1\ \text{の場合}\ (r \to M-1)) \\
-&= \sum_{\epsilon' \in \{0,1\}^{M-1}}\left(-\hat\eta_{(\epsilon',0)}\left(\hat\Lambda_{(\epsilon',0)}^{\,N}\right)_{\mathbb{C}} + \hat\eta_{(\epsilon',0)}\left(\hat\Lambda_{(\epsilon',0)}^{\,N}\right)_{\mathbb{C}}\right)
-&&(\because\ \text{直前の二つの等式を各項へ同時に}) \\
+&= \sum_{\epsilon' \in \{0,1\}^{M-1}}\left(\left(-\hat\eta_{(\epsilon',0)}\right)\left(\hat\Lambda_{(\epsilon',1)}^{\,n}\right)_{\mathbb{C}} + h_{\epsilon'}\right)
+&&(\because\ \hat\eta_{(\epsilon',1)} = -\hat\eta_{(\epsilon',0)}\ \text{と}\ h_{\epsilon'}\ \text{の置き方を各項へ同時に}) \\
+&= \sum_{\epsilon' \in \{0,1\}^{M-1}}\left(\left(-\hat\eta_{(\epsilon',0)}\right)\left(\hat\Lambda_{(\epsilon',0)}^{\,n}\right)_{\mathbb{C}} + h_{\epsilon'}\right)
+&&(\because\ \hat\Lambda_{(\epsilon',1)} = \hat\Lambda_{(\epsilon',0)}\ \text{を各項へ同時に}) \\
+&= \sum_{\epsilon' \in \{0,1\}^{M-1}}\left(\left(-h_{\epsilon'}\right) + h_{\epsilon'}\right)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{から従う}\ (-z)w = -(zw)\ \text{と}\ h_{\epsilon'}\ \text{の置き方を各項へ同時に}) \\
+&= \sum_{\epsilon' \in \{0,1\}^{M-1}}0_{\mathbb{C}}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の逆元を各項へ同時に}) \\
 &= \sum_{\epsilon' \in \{0,1\}^{M-1}}\left(0_{\mathbb{C}}0_{\mathbb{C}} + 0_{\mathbb{C}}0_{\mathbb{C}}\right)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の}\ -z + z = 0_{\mathbb{C}}\ \text{と}\ 0_{\mathbb{C}} = 0_{\mathbb{C}}0_{\mathbb{C}} + 0_{\mathbb{C}}0_{\mathbb{C}}\ \text{を各項へ同時に}) \\
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{から従う}\ 0_{\mathbb{C}} = 0_{\mathbb{C}}0_{\mathbb{C}} + 0_{\mathbb{C}}0_{\mathbb{C}}\ \text{を各項へ同時に}) \\
 &= 0_{\mathbb{C}}\sum_{\epsilon'}0_{\mathbb{C}} + 0_{\mathbb{C}}\sum_{\epsilon'}0_{\mathbb{C}}
 &&(\because\ \blkref{linearity_of_sum_over_binary_words_of_complex_numbers}\ (r \to M-1,\ a, b \to 0_{\mathbb{C}},\ z_{\epsilon'}, w_{\epsilon'} \to 0_{\mathbb{C}})) \\
+&= 0_{\mathbb{C}} + 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{から従う}\ 0_{\mathbb{C}}z = 0_{\mathbb{C}}\ \text{を 2 箇所へ同時に}) \\
 &= 0_{\mathbb{C}}
-&&(\because\ \blkref{complex_numbers_form_a_field})
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の単位元})
 \end{aligned}`),
       paragraph([
-        "であり、一方 ",
-        math(String.raw`b_M = N\hat\varepsilon_M = Ne(0) = 0`),
-        " なので ",
-        math(String.raw`2\sinh\frac{b_M}{2} = 2\cdot\frac{\exp(0) - \exp(-0)}{2} = 0`),
-        "（",
-        ref("def_cosh_sinh"),
-        "）で、",
+        "であり、一方",
       ]),
+      displayMath(String.raw`\begin{aligned}
+2\sinh\frac{b_M}{2}
+&= 2\sinh\frac{n\hat\varepsilon_M}{2}
+&&(\because\ b_M\ \text{の置き方}) \\
+&= 2\sinh\frac{n\,e(0)}{2}
+&&(\because\ \blkref{def_hat_epsilon}\ \text{の}\ \hat\varepsilon_{M} = e(0)) \\
+&= 2\sinh\frac{n\cdot 0}{2}
+&&(\because\ e(0) = 0) \\
+&= 2\sinh 0
+&&(\because\ \mathbb{R}\ \text{で}\ n\cdot 0 = 0\ \text{と}\ \tfrac{0}{2} = 0) \\
+&= 2\cdot\frac{\exp(0) - \exp(-0)}{2}
+&&(\because\ \blkref{def_cosh_sinh}\ \text{の}\ \sinh\ (x \to 0)) \\
+&= 2\cdot\frac{\exp(0) - \exp(0)}{2}
+&&(\because\ \mathbb{R}\ \text{で}\ -0 = 0) \\
+&= 2\cdot\frac{0}{2}
+&&(\because\ \mathbb{R}\ \text{で}\ r - r = 0) \\
+&= 0
+&&(\because\ \mathbb{R}\ \text{で}\ \tfrac{0}{2} = 0\ \text{と}\ 2\cdot 0 = 0)
+\end{aligned}`),
+      paragraph(["なので"]),
       displayMath(String.raw`\begin{aligned}
 \left(S_-\right)_{\mathbb{C}}
-&= \left(c^{N}\right)_{\mathbb{C}}\Bigl(\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{2}\Bigr)_{\mathbb{C}}
-&&(\because\ S_-\ \text{の置き方と}\ \blkref{real_inclusion_preserves_product}\ \text{を右辺から左辺へ}) \\
-&= \left(c^{N}\right)_{\mathbb{C}}\prod_{\mu=1}^{M}\Bigl(2\sinh\frac{b_\mu}{2}\Bigr)_{\mathbb{C}}
+&= \Bigl(\left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{2}\Bigr)_{\mathbb{C}}
+&&(\because\ S_-\ \text{の置き方}) \\
+&= \left(\left((2\sinh 2K_2)^{M/2}\right)^{n}\right)_{\mathbb{C}}\Bigl(\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{2}\Bigr)_{\mathbb{C}}
+&&(\because\ \blkref{real_inclusion_preserves_product}\ \text{を右辺から左辺へ}) \\
+&= \left(\left((2\sinh 2K_2)^{M/2}\right)^{n}\right)_{\mathbb{C}}\prod_{\mu=1}^{M}\Bigl(2\sinh\frac{b_\mu}{2}\Bigr)_{\mathbb{C}}
 &&(\because\ \blkref{real_inclusion_preserves_finite_product}\ \text{を右辺から左辺へ}) \\
-&= \left(c^{N}\right)_{\mathbb{C}}0_{\mathbb{C}}
-&&(\because\ \blkref{finite_product_with_zero_factor_is_zero}\ (n \to M)) \\
+&= \left(\left((2\sinh 2K_2)^{M/2}\right)^{n}\right)_{\mathbb{C}}0_{\mathbb{C}}
+&&(\because\ \blkref{finite_product_with_zero_factor_is_zero}\ (m \to M,\ n \to M)\text{。第}\ M\ \text{因子は直前の鎖より}\ (0)_{\mathbb{C}} = 0_{\mathbb{C}}) \\
 &= 0_{\mathbb{C}}
-&&(\because\ \blkref{complex_numbers_form_a_field})
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{から従う}\ z0_{\mathbb{C}} = 0_{\mathbb{C}})
 \end{aligned}`),
-      paragraph(["なので、どちらの場合も Step 4 の等式が成り立つ。"]),
       paragraph([
-        "Step 5（重み付きの和）。",
-        ref("def_plus_sector_weight_of_check_Q"),
-        " と Step 3 より",
+        "で、",
+        math(String.raw`e(0) = 0`),
+        " でも Step 6 の等式が成り立つ。Step 7（重み付きの和）。",
       ]),
       displayMath(String.raw`\begin{aligned}
-\sum_{\epsilon}\chi^{(+)}_\epsilon\left(\check\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}}
-&= \sum_{\epsilon}\left(\tfrac12\left(\check\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}} + \tfrac12\left(\eta_\epsilon\left(\check\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}}\right)\right)
-&&(\because\ \blkref{def_plus_sector_weight_of_check_Q}\ \text{と}\ \blkref{complex_numbers_form_a_field}\ \text{の分配律を各項へ同時に}) \\
-&= \tfrac12\sum_{\epsilon}\left(\check\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}} + \tfrac12\sum_{\epsilon}\eta_\epsilon\left(\check\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}}
-&&(\because\ \blkref{linearity_of_sum_over_binary_words_of_complex_numbers}\ (a, b \to \tfrac12)) \\
-&= \tfrac12\Bigl(\sum_{\epsilon}\check\Lambda_\epsilon^{\,N}\Bigr)_{\mathbb{C}} + \tfrac12\Bigl(\sum_{\epsilon}(-1)^{M-|\epsilon|}\check\Lambda_\epsilon^{\,N}\Bigr)_{\mathbb{C}}
-&&(\because\ \blkref{real_inclusion_preserves_sum_over_binary_words}\text{、Step 3 と}\ \blkref{real_inclusion_preserves_product}) \\
+\sum_{\epsilon}\chi^{(+)}_\epsilon\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&= \sum_{\epsilon}\left(\tfrac12\left(1_{\mathbb{C}} + \eta_\epsilon\right)\right)\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&&(\because\ \blkref{def_plus_sector_weight_of_check_Q}\ \text{を各項へ同時に}) \\
+&= \sum_{\epsilon}\left(\tfrac12\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}} + \tfrac12\left(\eta_\epsilon\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}\right)\right)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の分配律・結合律を各項へ同時に}) \\
+&= \tfrac12\sum_{\epsilon}\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}} + \tfrac12\sum_{\epsilon}\eta_\epsilon\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&&(\because\ \blkref{linearity_of_sum_over_binary_words_of_complex_numbers}\ (r \to M,\ a, b \to \tfrac12)) \\
+&= \tfrac12\Bigl(\sum_{\epsilon}\check\Lambda_\epsilon^{\,n}\Bigr)_{\mathbb{C}} + \tfrac12\sum_{\epsilon}\eta_\epsilon\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&&(\because\ \blkref{real_inclusion_preserves_sum_over_binary_words}) \\
+&= \tfrac12\Bigl(\sum_{\epsilon}\check\Lambda_\epsilon^{\,n}\Bigr)_{\mathbb{C}} + \tfrac12\sum_{\epsilon}\left((-1)^{M-|\epsilon|}\right)_{\mathbb{C}}\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&&(\because\ \text{Step 5 の}\ \eta_\epsilon\ \text{の鎖を各項へ同時に}) \\
+&= \tfrac12\Bigl(\sum_{\epsilon}\check\Lambda_\epsilon^{\,n}\Bigr)_{\mathbb{C}} + \tfrac12\sum_{\epsilon}\left((-1)^{M-|\epsilon|}\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&&(\because\ \blkref{real_inclusion_preserves_product}\ \text{を各項へ同時に}) \\
+&= \tfrac12\Bigl(\sum_{\epsilon}\check\Lambda_\epsilon^{\,n}\Bigr)_{\mathbb{C}} + \tfrac12\Bigl(\sum_{\epsilon}(-1)^{M-|\epsilon|}\check\Lambda_\epsilon^{\,n}\Bigr)_{\mathbb{C}}
+&&(\because\ \blkref{real_inclusion_preserves_sum_over_binary_words}) \\
+&= \tfrac12\left(C_+\right)_{\mathbb{C}} + \tfrac12\Bigl(\sum_{\epsilon}(-1)^{M-|\epsilon|}\check\Lambda_\epsilon^{\,n}\Bigr)_{\mathbb{C}}
+&&(\because\ \text{Step 4 の}\ C_+\ \text{の鎖}) \\
 &= \tfrac12\left(C_+\right)_{\mathbb{C}} + \tfrac12\left(S_+\right)_{\mathbb{C}}
-&&(\because\ \text{Step 2})
+&&(\because\ \text{Step 4 の}\ S_+\ \text{の鎖})
 \end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\sum_{\epsilon}\chi^{(-)}_\epsilon\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&= \sum_{\epsilon}\left(\tfrac12\left(1_{\mathbb{C}} - \hat\eta_\epsilon\right)\right)\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&&(\because\ \blkref{def_minus_sector_weight_of_hat_Q}\ \text{を各項へ同時に}) \\
+&= \sum_{\epsilon}\left(\tfrac12\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}} + \left(-\tfrac12\right)\left(\hat\eta_\epsilon\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}\right)\right)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の分配律・結合律を各項へ同時に}) \\
+&= \tfrac12\sum_{\epsilon}\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}} + \left(-\tfrac12\right)\sum_{\epsilon}\hat\eta_\epsilon\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&&(\because\ \blkref{linearity_of_sum_over_binary_words_of_complex_numbers}\ (r \to M,\ a \to \tfrac12,\ b \to -\tfrac12)) \\
+&= \tfrac12\Bigl(\sum_{\epsilon}\hat\Lambda_\epsilon^{\,n}\Bigr)_{\mathbb{C}} + \left(-\tfrac12\right)\sum_{\epsilon}\hat\eta_\epsilon\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&&(\because\ \blkref{real_inclusion_preserves_sum_over_binary_words}) \\
+&= \tfrac12\left(C_-\right)_{\mathbb{C}} + \left(-\tfrac12\right)\sum_{\epsilon}\hat\eta_\epsilon\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&&(\because\ \text{Step 4 の}\ C_-\ \text{の鎖}) \\
+&= \tfrac12\left(C_-\right)_{\mathbb{C}} + \left(-\tfrac12\right)\left(S_-\right)_{\mathbb{C}}
+&&(\because\ \text{Step 6})
+\end{aligned}`),
+      paragraph(["Step 8（主張の等式）。"]),
+      displayMath(String.raw`\begin{aligned}
+\mathrm{tr}\left(W^{n}\right)
+&= \sum_{\epsilon}\chi^{(+)}_\epsilon\left(\check\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}} + \sum_{\epsilon}\chi^{(-)}_\epsilon\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&&(\because\ \blkref{trace_of_W_power_via_full_spectrum}) \\
+&= \left(\tfrac12\left(C_+\right)_{\mathbb{C}} + \tfrac12\left(S_+\right)_{\mathbb{C}}\right) + \sum_{\epsilon}\chi^{(-)}_\epsilon\left(\hat\Lambda_\epsilon^{\,n}\right)_{\mathbb{C}}
+&&(\because\ \text{Step 7 の}\ \chi^{(+)}\ \text{の鎖}) \\
+&= \left(\tfrac12\left(C_+\right)_{\mathbb{C}} + \tfrac12\left(S_+\right)_{\mathbb{C}}\right) + \left(\tfrac12\left(C_-\right)_{\mathbb{C}} + \left(-\tfrac12\right)\left(S_-\right)_{\mathbb{C}}\right)
+&&(\because\ \text{Step 7 の}\ \chi^{(-)}\ \text{の鎖}) \\
+&= \left(\left(\tfrac12C_+\right)_{\mathbb{C}} + \left(\tfrac12S_+\right)_{\mathbb{C}}\right) + \left(\left(\tfrac12C_-\right)_{\mathbb{C}} + \left(-\tfrac12S_-\right)_{\mathbb{C}}\right)
+&&(\because\ \blkref{real_inclusion_preserves_product}\ \text{を 4 箇所へ同時に}) \\
+&= \left(\left(\tfrac12C_+ + \tfrac12S_+\right) + \left(\tfrac12C_- + \left(-\tfrac12S_-\right)\right)\right)_{\mathbb{C}}
+&&(\because\ \blkref{real_inclusion_preserves_sum}\ \text{を右辺から左辺へ、内側の 2 箇所と外側の順に 3 回}) \\
+&= \Bigl(\tfrac12\left(C_+ + S_+ + C_- - S_-\right)\Bigr)_{\mathbb{C}}
+&&(\because\ \mathbb{R}\ \text{の分配律}) \\
+&= \Bigl(\tfrac12\Bigl(\left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\cosh\frac{a_\mu}{2} + \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{a_\mu}{2} + \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\cosh\frac{b_\mu}{2} - \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{2}\Bigr)\Bigr)_{\mathbb{C}}
+&&(\because\ C_\pm, S_\pm\ \text{の置き方}) \\
+&= \Bigl(\tfrac12\,\left((2\sinh 2K_2)^{M/2}\right)^{n}\Bigl(\prod_{\mu=1}^{M}2\cosh\frac{a_\mu}{2} + \prod_{\mu=1}^{M}2\sinh\frac{a_\mu}{2} + \prod_{\mu=1}^{M}2\cosh\frac{b_\mu}{2} - \prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{2}\Bigr)\Bigr)_{\mathbb{C}}
+&&(\because\ \mathbb{R}\ \text{の分配律}) \\
+&= \Bigl(\tfrac12\,\left((2\sinh 2K_2)^{M/2}\right)^{n}\Bigl(\prod_{\mu=1}^{M}2\cosh\frac{n\gamma(\tilde\theta_\mu)}{2} + \prod_{\mu=1}^{M}2\sinh\frac{n\gamma(\tilde\theta_\mu)}{2} + \prod_{\mu=1}^{M}2\cosh\frac{n\hat\varepsilon_\mu}{2} - \prod_{\mu=1}^{M}2\sinh\frac{n\hat\varepsilon_\mu}{2}\Bigr)\Bigr)_{\mathbb{C}}
+&&(\because\ a_\mu, b_\mu\ \text{の置き方})
+\end{aligned}`),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10: Kaufman の主結果にあたる有限の格子での式のうち、Z を使わない tr(W^n) の形。もとは partition_function_four_term_formula の証明の Step 1〜6 だったものを、文書順で後ろの Z_equals_trace_of_W を引かずに済むよう、この主張として切り出した。tr(W^n) に全固有値を入れ、F^{(±)} の側ごとに Π 2cosh(nγ/2) ± Π 2sinh(nγ/2) の形にまとめる。零モードは符号つきの e(0) で持つ。臨界点では選択則が個々の ϵ を決めないが、零モードの成分だけが違う二つの ϵ の Λ̂_ϵ が等しく η̂_ϵ が逆なので、符号つきの和が 0 になり、Π 2sinh(nε̂_μ/2) も 0 になって式が成り立つ。前係数 (2 sinh 2K_2)^{M_col/2} は、W の固有値の上限 c(M) などとの文字の衝突を避けるため、def_second_transfer_matrix_prefactor の記号のまま書いた。数値検証: sagemath/check/trace_of_W_power_four_term_formula/。",
+      ],
+    },
+  },
+  {
+    id: "full_spectrum_theorem_partition_function_four_term_formula",
+    kind: "theorem",
+    standing: "mainTheorem",
+    title: { tex: String.raw`\text{有限の格子での } Z \text{ の 4 項の式}` },
+    labels: ["partition_function_four_term_formula"],
+    statement: [
       paragraph([
-        "同じく ",
-        ref("def_minus_sector_weight_of_hat_Q"),
-        " と Step 4 より",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`N_{\mathrm{row}} \in \mathbb{Z}_{\geq 1}`),
+        " とする。",
+        ref("def_partition_function_2d_ising"),
+        " の ",
+        math(String.raw`Z(K_1, K_2)`),
+        "と、",
+        ref("trace_of_W_power_four_term_formula"),
+        " の記号について",
       ]),
       displayMath(String.raw`\begin{aligned}
-\sum_{\epsilon}\chi^{(-)}_\epsilon\left(\hat\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}}
-&= \sum_{\epsilon}\left(\tfrac12\left(\hat\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}} + \left(-\tfrac12\right)\left(\hat\eta_\epsilon\left(\hat\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}}\right)\right)
-&&(\because\ \blkref{def_minus_sector_weight_of_hat_Q}\ \text{と}\ \blkref{complex_numbers_form_a_field}\ \text{の分配律を各項へ同時に}) \\
-&= \tfrac12\sum_{\epsilon}\left(\hat\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}} + \left(-\tfrac12\right)\sum_{\epsilon}\hat\eta_\epsilon\left(\hat\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}}
-&&(\because\ \blkref{linearity_of_sum_over_binary_words_of_complex_numbers}\ (a \to \tfrac12,\ b \to -\tfrac12)) \\
-&= \tfrac12\left(C_-\right)_{\mathbb{C}} + \left(-\tfrac12\right)\left(S_-\right)_{\mathbb{C}}
-&&(\because\ \blkref{real_inclusion_preserves_sum_over_binary_words}\text{、Step 2 と Step 4})
+Z(K_1, K_2) = \tfrac12\,\left((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\right)^{N_{\mathrm{row}}}\Biggl(
+&\prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{N_{\mathrm{row}}\,\gamma(\tilde\theta_\mu)}{2}\right)
++ \prod_{\mu=1}^{M_{\mathrm{col}}} 2\sinh\!\left(\frac{N_{\mathrm{row}}\,\gamma(\tilde\theta_\mu)}{2}\right) \\
+&+ \prod_{\mu=1}^{M_{\mathrm{col}}} 2\cosh\!\left(\frac{N_{\mathrm{row}}\,\hat\varepsilon_\mu}{2}\right)
+- \prod_{\mu=1}^{M_{\mathrm{col}}} 2\sinh\!\left(\frac{N_{\mathrm{row}}\,\hat\varepsilon_\mu}{2}\right)\Biggr)
 \end{aligned}`),
-      paragraph(["Step 6（主張の等式）。"]),
+      paragraph([
+        "が ",
+        math(String.raw`\mathbb{R}`),
+        " の等式として成り立つ（臨界点 ",
+        math(String.raw`e(0) = 0`),
+        " も含む）。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "右辺の実数を ",
+        math(String.raw`R \in \mathbb{R}`),
+        " と書く。",
+      ]),
       displayMath(String.raw`\begin{aligned}
 \bigl(Z(K_1, K_2)\bigr)_{\mathbb{C}}
-&= \mathrm{tr}\left(W^{N}\right)
+&= \mathrm{tr}\left(W^{N_{\mathrm{row}}}\right)
 &&(\because\ \blkref{Z_equals_trace_of_W}) \\
-&= \sum_{\epsilon}\chi^{(+)}_\epsilon\left(\check\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}} + \sum_{\epsilon}\chi^{(-)}_\epsilon\left(\hat\Lambda_\epsilon^{\,N}\right)_{\mathbb{C}}
-&&(\because\ \blkref{trace_of_W_power_via_full_spectrum}\ (n \to N)) \\
-&= \tfrac12\left(C_+\right)_{\mathbb{C}} + \tfrac12\left(S_+\right)_{\mathbb{C}} + \tfrac12\left(C_-\right)_{\mathbb{C}} + \left(-\tfrac12\right)\left(S_-\right)_{\mathbb{C}}
-&&(\because\ \text{Step 5 の二つの鎖}) \\
-&= \Bigl(\tfrac12\left(C_+ + S_+ + C_- - S_-\right)\Bigr)_{\mathbb{C}}
-&&(\because\ \blkref{real_inclusion_preserves_product}\text{、}\blkref{real_inclusion_preserves_sum}\text{、}\blkref{real_inclusion_preserves_difference}\ \text{を右辺から左辺へ}) \\
-&= \Bigl(\tfrac12\,c^{N}\Bigl(\prod_{\mu}2\cosh\frac{a_\mu}{2} + \prod_{\mu}2\sinh\frac{a_\mu}{2} + \prod_{\mu}2\cosh\frac{b_\mu}{2} - \prod_{\mu}2\sinh\frac{b_\mu}{2}\Bigr)\Bigr)_{\mathbb{C}}
-&&(\because\ C_\pm, S_\pm\ \text{の置き方と}\ \mathbb{R}\ \text{の分配律})
+&= \left(R\right)_{\mathbb{C}}
+&&(\because\ \blkref{trace_of_W_power_four_term_formula}\ (n \to N_{\mathrm{row}}))
 \end{aligned}`),
       paragraph([
-        "両端はどちらも実数の ",
-        ref("inclusion_rr_to_cc"),
-        " による像なので、",
+        "なので、",
         ref("inclusion_rr_to_cc_is_injective"),
-        " より実数の等式を得る。",
-        math(String.raw`a_\mu`),
-        "・",
-        math(String.raw`b_\mu`),
-        " の置き方を戻すと主張の式である。",
+        " より ",
+        math(String.raw`Z(K_1, K_2) = R`),
+        " である。",
       ]),
     ],
     conversion: {
       status: "added",
       notes: [
-        "2026-12-10: Kaufman の主結果にあたる、有限の M_col, N_row での Z の 4 項の式。tr(W^{N_row}) に全固有値を入れ、F^{(±)} の側ごとに Π 2cosh(Nγ/2) ± Π 2sinh(Nγ/2) の形にまとめた。零モードは符号つきの e(0) で持つ。臨界点では選択則が個々の ϵ を決めないが、零モードの成分だけが違う二つの ϵ の Λ̂_ϵ が等しく η̂_ϵ が逆なので、符号つきの和が 0 になり、Π 2sinh(Nε̂_μ/2) も 0 になって式が成り立つ。数値検証: sagemath/check/partition_function_four_term_formula/（スピン和の直接計算との比較を含む）。",
+        "2026-12-10: Kaufman の主結果にあたる、有限の M_col, N_row での Z の 4 項の式。数値検証: sagemath/check/partition_function_four_term_formula/（スピン和の直接計算との比較を含む）。",
+        "2026-12-10（置き場の直し）: tr(W^n) の 4 項の式（trace_of_W_power_four_term_formula）を独立の主張にし、このブロックは Z_equals_trace_of_W を引いて Z の形に読む系にした。証明が引く Z_equals_trace_of_W は文書順で後ろ（熱力学極限の部）にある。前係数を c と書いていたのを (2 sinh 2K_2)^{M_col/2}（def_second_transfer_matrix_prefactor）のまま書いた。",
       ],
     },
   },
