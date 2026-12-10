@@ -60,7 +60,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | Lean4 | 本文5・本文5b の残りの具体版（`V^{(−)}` の固有値を使う 9 ブロック。本文6b2 で一つ割られて 9 になった）。うち 6 ブロック（`trace_of_epsilon_V_minus_via_hat_eigenvalues`・`hat_varkappa_factorizes_through_zero_mode`・二つの選択則・`each_hat_Lambda_is_eigenvalue_of_V_minus`・`Lambda_zero_via_integer_momentum_energies`）は済み。残りは `odd_sector_eigenvalues_of_V_minus`・`max_odd_sector_eigenvalue_of_V_minus`・`value_of_max_odd_sector_eigenvalue_of_V_minus` | 本文5・本文5b・負セクターの全固有値・Lean3・(−) 側の ε と Q̂ の具体版・選択則の実数の補題と固有値の集合の定義の具体版 | `MinusSectorSelectionRule/` | 済み |
 | 二進語とセクター射影の具体版 | 本文6 の二進語の有限和と列挙、正負の射影とセクター重み、重み付き射影の和の 15 ブロックを具体化する | 本文6・Lean4 | `FullSpectrumOfTransferMatrix/` の二進語・射影のファイル | 済み（一対一の台帳を 15 行減らした） |
 | セクター重みと四項式の具体版 | 重み付き射影への転送作用、セクター重みの個数と値、全固有値からのトレース、臨界点を含む四項式、分配関数の四項式の 10 ブロックを具体化する | 二進語とセクター射影の具体版 | `FullSpectrumOfTransferMatrix/` の重み・トレースのファイル | 済み（一対一の台帳を 10 行減らした） |
-| Lean5 | 本文6 の残る 15 ブロックの具体版、`Ising2D.transfer_matrix_full_spectrum_end_to_end`、`lean/scripts/check-full-spectrum.sh`、繋がりの検査の最終定理への追加 | 本文6・Lean4・セクター重みと四項式の具体版 | `FullSpectrumOfTransferMatrix/`、`lean/scripts/` | 未着手 |
+| 重複度と固有射影の具体版 | 固有値の指示関数と重複度、正負の項の値、固有値ごとの射影とその作用・像・トレース・冪等性の 11 ブロックを具体化する | セクター重みと四項式の具体版 | `FullSpectrumOfTransferMatrix/` の重複度・固有射影のファイル | 済み（一対一の台帳を 11 行減らした） |
+| Lean5 | 本文6 の残る 4 ブロックの具体版、`Ising2D.transfer_matrix_full_spectrum_end_to_end`、`lean/scripts/check-full-spectrum.sh`、繋がりの検査の最終定理への追加 | 本文6・Lean4・重複度と固有射影の具体版 | `FullSpectrumOfTransferMatrix/`、`lean/scripts/` | 未着手 |
 | 採用しなかった (−) セクター・整数運動量の形式化の片付け | Lean6 から、Lean5 を待たない部分を分けた行。`RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の形式化を、新しい章のフォルダの具体版と重なるものは消し（引いている宣言は新しい章の具体版へ付け替える）、本文にまだ無いものは残す理由を `lean/docs/` に書く（runbook のゴールラインの 8）。`FullSpectrumOfTransferMatrix/` と `lean/scripts/` には触らない（Lean5 が書いている）。新しい章のフォルダへ移した宣言は、同じ単位で最終定理に繋ぐか消し、繋がりの台帳に行を足さない | Lean4 | `RoutesNotAdopted/MinusSector/`・`IntegerMomentum/`、それらを import する `ReductionToATheta/`・`MinusSectorDiagonalization/`・`ThermodynamicLimit/ColumnLimitAndClosedForm/` のファイル、`lean/docs/` | 未着手 |
 | Lean6 | 点検の検査の台帳を空に保つことと、統合ブランチを `origin/main` へ入れること（`RoutesNotAdopted/` の片付けは上の行へ分けた） | Lean5・採用しなかった (−) セクター・整数運動量の形式化の片付け | 四つの台帳 | 未着手 |
 
@@ -86,6 +87,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 ```
 
 ## 記録
+
+- 2026-12-11: 重複度と固有射影の 11 ブロックを具体化した。指示関数、重みが 0 または 1 の場合分け、固有値ごとの射影の作用・像・トレース・冪等性を本文の計算順に示した。一対一の台帳は 11 行減った。最終定理にまだ繋がらない新しい宣言は繋がりの台帳に残る。
 
 - 2026-12-11: セクター重みと四項式の 10 ブロックを本文の計算順に具体化した。重みの個数と値、転送行列の重み付き射影への作用、全固有値によるトレース、臨界点を含む四項式と分配関数を示した。一対一の台帳は 10 行減った。新しい宣言は全固有値の最終定理に繋ぐまで繋がりの台帳に残る。
 

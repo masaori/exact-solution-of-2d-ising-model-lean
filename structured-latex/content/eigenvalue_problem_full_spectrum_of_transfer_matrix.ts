@@ -2070,6 +2070,7 @@ W
     kind: "definition",
     title: { tex: String.raw`\text{値 } \lambda \text{ の指示関数 } \delta_\lambda` },
     labels: ["def_indicator_of_complex_value"],
+    lean: ["Ising2D.indicatorComplexValue"],
     statement: [
       paragraph([
         math(String.raw`\lambda, z \in \mathbb{C}`),
@@ -2102,6 +2103,7 @@ W
     kind: "definition",
     title: { tex: String.raw`W \text{ の固有値 } \lambda \text{ への射影 } \Pi_\lambda` },
     labels: ["def_eigenprojector_of_W_by_sector_weights"],
+    lean: ["Ising2D.eigenprojectorOfW"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -2161,6 +2163,7 @@ W
     kind: "definition",
     title: { tex: String.raw`W \text{ の固有値 } \lambda \text{ の重複度 } m_\lambda` },
     labels: ["def_multiplicity_of_W_eigenvalue_by_sector_weights"],
+    lean: ["Ising2D.multiplicityOfWEigenvalueBySectorWeights"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -2193,6 +2196,7 @@ W
     kind: "claim",
     title: { tex: String.raw`m_\lambda \text{ の } \mathcal{F}^{(+)} \text{ の側の各項は } 0_{\mathbb{C}} \text{ か } 1_{\mathbb{C}}` },
     labels: ["terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one"],
+    lean: ["Ising2D.terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -2215,6 +2219,8 @@ W
         " とする。",
         ref("plus_sector_weight_by_value_of_eta"),
         " と ",
+        ref("epsilon_eigenvalue_on_check_Q"),
+        " の ",
         math(String.raw`\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
         " より ",
         math(String.raw`\chi^{(+)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
@@ -2259,6 +2265,7 @@ W
     kind: "claim",
     title: { tex: String.raw`m_\lambda \text{ の } \mathcal{F}^{(-)} \text{ の側の各項は } 0_{\mathbb{C}} \text{ か } 1_{\mathbb{C}}` },
     labels: ["minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one"],
+    lean: ["Ising2D.minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -2281,6 +2288,8 @@ W
         " とする。",
         ref("minus_sector_weight_by_value_of_hat_eta"),
         " と ",
+        ref("epsilon_eigenvalue_on_hat_Q"),
+        " の ",
         math(String.raw`\hat\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
         " より ",
         math(String.raw`\chi^{(-)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
@@ -2324,6 +2333,7 @@ W
     kind: "claim",
     title: { tex: String.raw`m_\lambda \text{ は重み } 1_{\mathbb{C}} \text{ で固有値が } \lambda \text{ に等しい項だけ } 1_{\mathbb{C}} \text{ を足した和}` },
     labels: ["multiplicity_of_W_eigenvalue_is_sum_of_matching_ones"],
+    lean: ["Ising2D.multiplicity_of_W_eigenvalue_is_sum_of_matching_ones"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -2447,6 +2457,8 @@ W
         " では、",
         ref("plus_sector_weight_by_value_of_eta"),
         " と ",
+        ref("epsilon_eigenvalue_on_check_Q"),
+        " の ",
         math(String.raw`\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
         " より ",
         math(String.raw`\chi^{(+)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
@@ -2461,6 +2473,8 @@ W
         " では、",
         ref("minus_sector_weight_by_value_of_hat_eta"),
         " と ",
+        ref("epsilon_eigenvalue_on_hat_Q"),
+        " の ",
         math(String.raw`\hat\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
         " より ",
         math(String.raw`\chi^{(-)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
@@ -2497,6 +2511,7 @@ m_\lambda
     kind: "claim",
     title: { tex: String.raw`W\Pi_\lambda = \lambda\Pi_\lambda` },
     labels: ["W_times_eigenprojector_is_lambda_times_eigenprojector"],
+    lean: ["Ising2D.W_times_eigenprojector_is_lambda_times_eigenprojector"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -2608,6 +2623,10 @@ W\left((\chi\delta)Q\right)
         "準備 (P3)。各 ",
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
         " で、",
+        ref("check_joint_eigenspace_decomposition"),
+        " の固有射影 ",
+        math(String.raw`\check{Q}_\epsilon`),
+        " について、",
         ref("W_on_weighted_check_Q"),
         " の ",
         math(String.raw`W\left(\chi^{(+)}_\epsilon\check{Q}_\epsilon\right) = \left(\chi^{(+)}_\epsilon\check\lambda_\epsilon\right)\check{Q}_\epsilon`),
@@ -2620,6 +2639,10 @@ W\left((\chi\delta)Q\right)
         " である。各 ",
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
         " で、",
+        ref("hat_joint_eigenspace_decomposition"),
+        " の固有射影 ",
+        math(String.raw`\hat{Q}_\epsilon`),
+        " について、",
         ref("W_on_weighted_hat_Q"),
         " の ",
         math(String.raw`W\left(\chi^{(-)}_\epsilon\hat{Q}_\epsilon\right) = \left(\chi^{(-)}_\epsilon\hat\lambda_\epsilon\right)\hat{Q}_\epsilon`),
@@ -2680,6 +2703,7 @@ W\Pi_\lambda
     kind: "claim",
     title: { tex: String.raw`Wx = \lambda x \Rightarrow x = \Pi_\lambda x` },
     labels: ["eigenprojector_fixes_eigenvectors_of_W"],
+    lean: ["Ising2D.eigenprojector_fixes_eigenvectors_of_W"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -2688,8 +2712,14 @@ W\Pi_\lambda
         "、",
         math(String.raw`\lambda \in \mathbb{C}`),
         " とし、",
-        ref("W_times_eigenprojector_is_lambda_times_eigenprojector"),
-        " の記号を用いる。",
+        ref("def_symmetrized_transfer_matrix"),
+        " の ",
+        math(String.raw`W`),
+        " と ",
+        ref("def_eigenprojector_of_W_by_sector_weights"),
+        " の ",
+        math(String.raw`\Pi_\lambda`),
+        " を用いる。",
         math(String.raw`x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
         "（",
         ref("mat_mult"),
@@ -2704,18 +2734,16 @@ W\Pi_\lambda
     ],
     proof: [
       paragraph([
-        math(String.raw`I`),
+        math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
         "、",
-        math(String.raw`\check\lambda_\epsilon`),
+        math(String.raw`\check\lambda_\epsilon := (\check\Lambda_\epsilon)_{\mathbb{C}}`),
         "、",
-        math(String.raw`\hat\lambda_\epsilon`),
+        math(String.raw`\hat\lambda_\epsilon := (\hat\Lambda_\epsilon)_{\mathbb{C}}`),
         "、",
-        math(String.raw`\check{c}_\epsilon`),
+        math(String.raw`\check{c}_\epsilon := \chi^{(+)}_\epsilon\,\delta_\lambda(\check\lambda_\epsilon)`),
         "、",
-        math(String.raw`\hat{c}_\epsilon`),
-        " は ",
-        ref("W_times_eigenprojector_is_lambda_times_eigenprojector"),
-        " の証明と同じに書き、和の添字の範囲は省く。数ベクトルは ",
+        math(String.raw`\hat{c}_\epsilon := \chi^{(-)}_\epsilon\,\delta_\lambda(\hat\lambda_\epsilon)`),
+        " と書き、和の添字の範囲は省く。数ベクトルは ",
         ref("mat_mult"),
         " の ",
         math(String.raw`2^{M_{\mathrm{col}}}`),
@@ -2841,6 +2869,10 @@ v
         "である。準備 (P3)。各 ",
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
         " で、",
+        ref("check_joint_eigenspace_decomposition"),
+        " の固有射影 ",
+        math(String.raw`\check{Q}_\epsilon`),
+        " について、",
         ref("W_on_weighted_check_Q"),
         " の ",
         math(String.raw`\left(\chi^{(+)}_\epsilon\check{Q}_\epsilon\right)W = \left(\chi^{(+)}_\epsilon\check\lambda_\epsilon\right)\check{Q}_\epsilon`),
@@ -2853,6 +2885,10 @@ v
         " である。各 ",
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
         " で、",
+        ref("hat_joint_eigenspace_decomposition"),
+        " の固有射影 ",
+        math(String.raw`\hat{Q}_\epsilon`),
+        " について、",
         ref("W_on_weighted_hat_Q"),
         " の ",
         math(String.raw`\left(\chi^{(-)}_\epsilon\hat{Q}_\epsilon\right)W = \left(\chi^{(-)}_\epsilon\hat\lambda_\epsilon\right)\hat{Q}_\epsilon`),
@@ -2898,6 +2934,7 @@ x
     kind: "claim",
     title: { tex: String.raw`\{x \mid Wx = \lambda x\} = \mathrm{im}\,\Pi_\lambda` },
     labels: ["eigenspace_of_W_is_image_of_eigenprojector"],
+    lean: ["Ising2D.eigenspace_of_W_is_image_of_eigenprojector"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -2959,6 +2996,7 @@ Wy
     kind: "claim",
     title: { tex: String.raw`\mathrm{tr}\left(\Pi_\lambda\right) = m_\lambda` },
     labels: ["trace_of_eigenprojector_of_W_is_multiplicity"],
+    lean: ["Ising2D.trace_of_eigenprojector_of_W_is_multiplicity"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -2981,12 +3019,10 @@ Wy
     ],
     proof: [
       paragraph([
-        math(String.raw`\check{c}_\epsilon`),
+        math(String.raw`\check{c}_\epsilon := \chi^{(+)}_\epsilon\,\delta_\lambda((\check\Lambda_\epsilon)_{\mathbb{C}})`),
         "、",
-        math(String.raw`\hat{c}_\epsilon`),
-        " は ",
-        ref("W_times_eigenprojector_is_lambda_times_eigenprojector"),
-        " の証明と同じに書き、和の添字の範囲は省く。",
+        math(String.raw`\hat{c}_\epsilon := \chi^{(-)}_\epsilon\,\delta_\lambda((\hat\Lambda_\epsilon)_{\mathbb{C}})`),
+        " と書き、和の添字の範囲は省く。",
       ]),
       displayMath(String.raw`\begin{aligned}
 \mathrm{tr}\left(\Pi_\lambda\right)
@@ -3026,6 +3062,7 @@ Wy
     kind: "claim",
     title: { tex: String.raw`\Pi_\lambda\Pi_\lambda = \Pi_\lambda` },
     labels: ["eigenprojector_of_W_is_idempotent"],
+    lean: ["Ising2D.eigenprojector_of_W_is_idempotent"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
