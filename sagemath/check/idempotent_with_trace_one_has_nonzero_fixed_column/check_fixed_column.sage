@@ -6,7 +6,7 @@
 #  トレースの鎖: 全ての列が零なら Q_ii = (q_i)_{i1} = 0 で tr Q = Σ_i Q_ii = Σ_i 0 = 0。tr Q = 1 ≠ 0 なので零でない列がある。
 #  列の鎖: 最初の零でない列 q_k について各 i で
 #    (Q q_k)_{i1} = ([Qq_1 … Qq_N])_{ik} = (Q[q_1 … q_N])_{ik} = (QQ)_{ik} = Q_{ik} = (q_k)_{i1}。
-#  否定コントロール: 冪等でない 2Q の零でない列は 2Q で固定されない。冪等でトレースが 0 の零行列には零でない列が無い。
+#  否定コントロール: 冪等でない 2Q の最初の零でない列は 2Q で固定されない。冪等でトレースが 0 の零行列には零でない列が無い。
 load("../../_shared/minus_sector_selection_rule.sage")
 
 rep = Report("idempotent_with_trace_one_has_nonzero_fixed_column")
@@ -42,8 +42,8 @@ for S in all_sel():
     rep.check(res[0], f"{S.tag()}: Q̂_ϵ: 冒頭 Q = [q_1 … q_N]（全 ϵ）")
     rep.check(res[1], f"{S.tag()}: Q̂_ϵ: 仮定 QQ = Q、tr Q = 1（全 ϵ）")
     rep.check(res[2], f"{S.tag()}: Q̂_ϵ: トレースの鎖 tr Q = Σ_i Q_ii、1 ≠ 0、零でない列がある（全 ϵ）")
-    rep.check(res[3], f"{S.tag()}: Q̂_ϵ: 列の鎖の 6 項（零でない全ての列 q_k、全 i）と q_k ≠ O、Qq_k = q_k（全 ϵ）")
-    rep.check(res[4], f"{S.tag()}: Q̂_ϵ: 否定コントロール: 2Q の零でない列は固定されない（全 ϵ）")
+    rep.check(res[3], f"{S.tag()}: Q̂_ϵ: 列の鎖の 6 項（最初の零でない列 q_k、全 i）と q_k ≠ O、Qq_k = q_k（全 ϵ）")
+    rep.check(res[4], f"{S.tag()}: Q̂_ϵ: 否定コントロール: 2Q の最初の零でない列は 2Q で固定されない（全 ϵ）")
 
 # (b) 有理数の冪等行列
 set_random_seed(20261210)
@@ -73,7 +73,7 @@ for M in (1, 2, 3, 4):
         r = check_one(Q, n, QQ(1), QQ(0))
         res = [a and b for a, b in zip(res, r)]
         count += 1
-    rep.check(all(res), f"M_col={M}: 有理数の冪等行列 6 個（対角成分 0 を含む例を含む）で冒頭・仮定・トレースの鎖・列の鎖・否定コントロール")
+    rep.check(all(res), f"M_col={M}: 有理数の冪等行列 6 個（対角成分 0 を含む例を含む）で冒頭・仮定・トレースの鎖・列の鎖（最初の零でない列）・否定コントロール（2Q の最初の零でない列）")
     Z = zero_matrix(QQ, n)
     rep.check(Z * Z == Z and Z.trace() == 0 and all(Z.column(k) == 0 for k in range(n)), f"M_col={M}: 否定コントロール: 冪等でトレース 0 の零行列には零でない列が無い（tr = 1 の仮定が要る）")
 rep.finish()

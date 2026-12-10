@@ -4414,13 +4414,13 @@ q
     labels: ["complex_one_ne_negative_complex_one"],
     statement: [
       paragraph([
-        math(String.raw`1_{\mathbb{C}}, 0_{\mathbb{C}}, 2_{\mathbb{C}} \in \mathbb{C}`),
+        math(String.raw`1_{\mathbb{C}} \in \mathbb{C}`),
         " を ",
         ref("inclusion_rr_to_cc"),
         " の略記 ",
         math(String.raw`r_{\mathbb{C}}`),
         " の ",
-        math(String.raw`r = 1, 0, 2 \in \mathbb{R}`),
+        math(String.raw`r = 1 \in \mathbb{R}`),
         " とし、",
         math(String.raw`-1_{\mathbb{C}}`),
         " を ",
@@ -4434,6 +4434,14 @@ q
     ],
     proof: [
       paragraph([
+        math(String.raw`0_{\mathbb{C}}, 2_{\mathbb{C}} \in \mathbb{C}`),
+        " を ",
+        ref("inclusion_rr_to_cc"),
+        " の略記 ",
+        math(String.raw`r_{\mathbb{C}}`),
+        " の ",
+        math(String.raw`r = 0, 2 \in \mathbb{R}`),
+        " とする。",
         math(String.raw`1_{\mathbb{C}} = -1_{\mathbb{C}}`),
         " と仮定すると",
       ]),
@@ -4466,6 +4474,7 @@ q
       status: "added",
       notes: [
         "2026-12-10: selection_rule_of_V_minus_at_critical_point (3) と max_odd_sector_eigenvalue_of_V_minus (2) Step 2 に同じ形で書いていた 1_ℂ ≠ −1_ℂ の鎖を、一つの主張にして二か所から引く形にした。数値検証: sagemath/check/complex_one_ne_negative_complex_one/。",
+        "2026-12-10（書式の直し）: 主張に現れない 0_ℂ・2_ℂ の置き方を、主張文から証明の冒頭へ移した。主張と証明の筋は変えていない。",
       ],
     },
   },

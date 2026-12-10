@@ -105,6 +105,10 @@ export default defineBlocks([
           ref("def_plus_sector_weight_of_check_Q"),
           "、",
           ref("def_minus_sector_weight_of_hat_Q"),
+          "。値は ",
+          ref("plus_sector_weight_by_value_of_eta"),
+          "、",
+          ref("minus_sector_weight_by_value_of_hat_eta"),
           "）。",
         ],
         [
@@ -965,22 +969,89 @@ QP^{(-)}
         " は ",
         ref("inclusion_rr_to_cc"),
         " の像）。",
-        math(String.raw`\eta_\epsilon = 1_{\mathbb{C}}`),
-        " なら ",
-        math(String.raw`\chi^{(+)}_\epsilon = 1_{\mathbb{C}}`),
-        "、",
-        math(String.raw`\eta_\epsilon = -1_{\mathbb{C}}`),
-        " なら ",
-        math(String.raw`\chi^{(+)}_\epsilon = 0_{\mathbb{C}}`),
-        " である（",
-        ref("complex_numbers_form_a_field"),
-        " の四則）。",
       ]),
     ],
     conversion: {
       status: "added",
       notes: [
         "2026-12-10: 選択則で F^{(+)} に入る im Q̌_ϵ だけを和に残すための重みとして置いた。",
+        "2026-12-10（1 ブロック 1 主張）: 定義の中に置いていた「η_ϵ = 1_ℂ なら χ^{(+)}_ϵ = 1_ℂ、η_ϵ = −1_ℂ なら χ^{(+)}_ϵ = 0_ℂ」という主張を、独立の主張 plus_sector_weight_by_value_of_eta に移した。定義は変えていない。",
+      ],
+    },
+  },
+  {
+    id: "full_spectrum_claim_plus_sector_weight_by_value_of_eta",
+    kind: "claim",
+    title: { tex: String.raw`\chi^{(+)}_\epsilon \text{ の値は } \eta_\epsilon = 1_{\mathbb{C}} \text{ なら } 1_{\mathbb{C}}\text{、} \eta_\epsilon = -1_{\mathbb{C}} \text{ なら } 0_{\mathbb{C}}` },
+    labels: ["plus_sector_weight_by_value_of_eta"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " とし、",
+        ref("def_plus_sector_weight_of_check_Q"),
+        " の ",
+        math(String.raw`\chi^{(+)}_\epsilon \in \mathbb{C}`),
+        " と ",
+        math(String.raw`\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
+        " を用いる。このとき",
+      ]),
+      displayMath(String.raw`\chi^{(+)}_\epsilon =
+\begin{cases}
+  1_{\mathbb{C}} & (\eta_\epsilon = 1_{\mathbb{C}}) \\
+  0_{\mathbb{C}} & (\eta_\epsilon = -1_{\mathbb{C}})
+\end{cases}`),
+      paragraph(["である。"]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`\tfrac12 \in \mathbb{C}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の像とする。",
+        math(String.raw`\eta_\epsilon = 1_{\mathbb{C}}`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\chi^{(+)}_\epsilon
+&= \tfrac12\left(1_{\mathbb{C}} + \eta_\epsilon\right)
+&&(\because\ \blkref{def_plus_sector_weight_of_check_Q}) \\
+&= \tfrac12\left(1_{\mathbb{C}} + 1_{\mathbb{C}}\right)
+&&(\because\ \eta_\epsilon = 1_{\mathbb{C}}) \\
+&= \tfrac12\,1_{\mathbb{C}} + \tfrac12\,1_{\mathbb{C}}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の左からの分配律}) \\
+&= \tfrac12 + \tfrac12
+&&(\because\ \blkref{complex_one_is_multiplicative_identity}\ (z \to \tfrac12)\ \text{を二つの項へ同時に}) \\
+&= 1_{\mathbb{C}}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の四則と}\ \tfrac12 + \tfrac12 = 1_{\mathbb{C}})
+\end{aligned}`),
+      paragraph([
+        "であり、",
+        math(String.raw`\eta_\epsilon = -1_{\mathbb{C}}`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\chi^{(+)}_\epsilon
+&= \tfrac12\left(1_{\mathbb{C}} + \eta_\epsilon\right)
+&&(\because\ \blkref{def_plus_sector_weight_of_check_Q}) \\
+&= \tfrac12\left(1_{\mathbb{C}} + \left(-1_{\mathbb{C}}\right)\right)
+&&(\because\ \eta_\epsilon = -1_{\mathbb{C}}) \\
+&= \tfrac12\left(\left(-1_{\mathbb{C}}\right) + 1_{\mathbb{C}}\right)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の交換律}) \\
+&= \tfrac12\,0_{\mathbb{C}}
+&&(\because\ \blkref{negation_plus_self_is_zero_in_cc}\ (x \to 1_{\mathbb{C}})) \\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_times_zero_is_zero}\ (z \to \tfrac12))
+\end{aligned}`),
+      paragraph(["である。"]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10: def_plus_sector_weight_of_check_Q の定義の中に置いていた η_ϵ = ±1_ℂ での χ^{(+)}_ϵ の値を、1 ブロック 1 主張にするため独立の主張にし、値を四則の鎖で示した。数値検証: sagemath/check/plus_sector_weight_by_value_of_eta/。",
       ],
     },
   },
@@ -1009,22 +1080,95 @@ QP^{(-)}
         " は ",
         ref("inclusion_rr_to_cc"),
         " の像）。",
-        math(String.raw`\hat\eta_\epsilon = -1_{\mathbb{C}}`),
-        " なら ",
-        math(String.raw`\chi^{(-)}_\epsilon = 1_{\mathbb{C}}`),
-        "、",
-        math(String.raw`\hat\eta_\epsilon = 1_{\mathbb{C}}`),
-        " なら ",
-        math(String.raw`\chi^{(-)}_\epsilon = 0_{\mathbb{C}}`),
-        " である（",
-        ref("complex_numbers_form_a_field"),
-        " の四則）。",
       ]),
     ],
     conversion: {
       status: "added",
       notes: [
         "2026-12-10: 選択則で F^{(−)} に入る im Q̂_ϵ だけを和に残すための重みとして置いた。",
+        "2026-12-10（1 ブロック 1 主張）: 定義の中に置いていた「η̂_ϵ = −1_ℂ なら χ^{(−)}_ϵ = 1_ℂ、η̂_ϵ = 1_ℂ なら χ^{(−)}_ϵ = 0_ℂ」という主張を、独立の主張 minus_sector_weight_by_value_of_hat_eta に移した。定義は変えていない。",
+      ],
+    },
+  },
+  {
+    id: "full_spectrum_claim_minus_sector_weight_by_value_of_hat_eta",
+    kind: "claim",
+    title: { tex: String.raw`\chi^{(-)}_\epsilon \text{ の値は } \hat\eta_\epsilon = -1_{\mathbb{C}} \text{ なら } 1_{\mathbb{C}}\text{、} \hat\eta_\epsilon = 1_{\mathbb{C}} \text{ なら } 0_{\mathbb{C}}` },
+    labels: ["minus_sector_weight_by_value_of_hat_eta"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " とし、",
+        ref("def_minus_sector_weight_of_hat_Q"),
+        " の ",
+        math(String.raw`\chi^{(-)}_\epsilon \in \mathbb{C}`),
+        " と ",
+        math(String.raw`\hat\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
+        " を用いる。このとき",
+      ]),
+      displayMath(String.raw`\chi^{(-)}_\epsilon =
+\begin{cases}
+  1_{\mathbb{C}} & (\hat\eta_\epsilon = -1_{\mathbb{C}}) \\
+  0_{\mathbb{C}} & (\hat\eta_\epsilon = 1_{\mathbb{C}})
+\end{cases}`),
+      paragraph(["である。"]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`\tfrac12 \in \mathbb{C}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の像とする。",
+        math(String.raw`\hat\eta_\epsilon = -1_{\mathbb{C}}`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\chi^{(-)}_\epsilon
+&= \tfrac12\left(1_{\mathbb{C}} - \hat\eta_\epsilon\right)
+&&(\because\ \blkref{def_minus_sector_weight_of_hat_Q}) \\
+&= \tfrac12\left(1_{\mathbb{C}} + \left(-\hat\eta_\epsilon\right)\right)
+&&(\because\ \blkref{def_complex_difference}) \\
+&= \tfrac12\left(1_{\mathbb{C}} + \left(-\left(-1_{\mathbb{C}}\right)\right)\right)
+&&(\because\ \hat\eta_\epsilon = -1_{\mathbb{C}}) \\
+&= \tfrac12\left(1_{\mathbb{C}} + 1_{\mathbb{C}}\right)
+&&(\because\ \blkref{double_negation_in_cc}\ (x \to 1_{\mathbb{C}})) \\
+&= \tfrac12\,1_{\mathbb{C}} + \tfrac12\,1_{\mathbb{C}}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の左からの分配律}) \\
+&= \tfrac12 + \tfrac12
+&&(\because\ \blkref{complex_one_is_multiplicative_identity}\ (z \to \tfrac12)\ \text{を二つの項へ同時に}) \\
+&= 1_{\mathbb{C}}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の四則と}\ \tfrac12 + \tfrac12 = 1_{\mathbb{C}})
+\end{aligned}`),
+      paragraph([
+        "であり、",
+        math(String.raw`\hat\eta_\epsilon = 1_{\mathbb{C}}`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\chi^{(-)}_\epsilon
+&= \tfrac12\left(1_{\mathbb{C}} - \hat\eta_\epsilon\right)
+&&(\because\ \blkref{def_minus_sector_weight_of_hat_Q}) \\
+&= \tfrac12\left(1_{\mathbb{C}} + \left(-\hat\eta_\epsilon\right)\right)
+&&(\because\ \blkref{def_complex_difference}) \\
+&= \tfrac12\left(1_{\mathbb{C}} + \left(-1_{\mathbb{C}}\right)\right)
+&&(\because\ \hat\eta_\epsilon = 1_{\mathbb{C}}) \\
+&= \tfrac12\left(\left(-1_{\mathbb{C}}\right) + 1_{\mathbb{C}}\right)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の交換律}) \\
+&= \tfrac12\,0_{\mathbb{C}}
+&&(\because\ \blkref{negation_plus_self_is_zero_in_cc}\ (x \to 1_{\mathbb{C}})) \\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_times_zero_is_zero}\ (z \to \tfrac12))
+\end{aligned}`),
+      paragraph(["である。"]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10: def_minus_sector_weight_of_hat_Q の定義の中に置いていた η̂_ϵ = ±1_ℂ での χ^{(−)}_ϵ の値を、1 ブロック 1 主張にするため独立の主張にし、値を四則の鎖で示した。数値検証: sagemath/check/minus_sector_weight_by_value_of_hat_eta/。",
       ],
     },
   },
@@ -1802,7 +1946,7 @@ W
         " (2) より ",
         math(String.raw`\eta_\epsilon = (-1)^{M_{\mathrm{col}}-|\epsilon|}`),
         " なので、",
-        ref("def_plus_sector_weight_of_check_Q"),
+        ref("plus_sector_weight_by_value_of_eta"),
         " の値の場合分け（",
         math(String.raw`\eta_\epsilon = 1_{\mathbb{C}}`),
         " なら ",
@@ -1821,7 +1965,7 @@ W
         " (2) より ",
         math(String.raw`\hat\eta_\epsilon = (-1)^{M_{\mathrm{col}}-|\epsilon|}`),
         " であり、",
-        ref("def_minus_sector_weight_of_hat_Q"),
+        ref("minus_sector_weight_by_value_of_hat_eta"),
         " の値の場合分け（",
         math(String.raw`\hat\eta_\epsilon = -1_{\mathbb{C}}`),
         " なら ",
@@ -1842,7 +1986,7 @@ W
         " なら ",
         math(String.raw`\hat\eta_{\epsilon^\sharp} = -1_{\mathbb{C}}`),
         " で、",
-        ref("def_minus_sector_weight_of_hat_Q"),
+        ref("minus_sector_weight_by_value_of_hat_eta"),
         " の値の場合分けより ",
         math(String.raw`\chi^{(-)}_\epsilon = 0_{\mathbb{C}}`),
         "、",
@@ -1862,6 +2006,7 @@ W
       status: "added",
       notes: [
         "2026-12-10: max_eigenvector_in_even_sector (2)、selection_rule_of_V_minus_off_critical_point (2)、selection_rule_of_V_minus_at_critical_point を、重み χ^{(±)}_ϵ の言葉で言い直した。数値検証: sagemath/check/explicit_values_of_sector_weights/。",
+        "2026-12-10（根拠の付け替え）: 重みの値の場合分けの根拠を、重みの定義から、定義から独立させた主張 plus_sector_weight_by_value_of_eta・minus_sector_weight_by_value_of_hat_eta に替えた。主張と証明の筋は変えていない。",
       ],
     },
   },
@@ -1991,7 +2136,7 @@ W
   {
     id: "full_spectrum_claim_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one",
     kind: "claim",
-    title: { tex: String.raw`m_\lambda \text{ の各項は } 0_{\mathbb{C}} \text{ か } 1_{\mathbb{C}}` },
+    title: { tex: String.raw`m_\lambda \text{ の } \mathcal{F}^{(+)} \text{ の側の各項は } 0_{\mathbb{C}} \text{ か } 1_{\mathbb{C}}` },
     labels: ["terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one"],
     statement: [
       paragraph([
@@ -2006,27 +2151,17 @@ W
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
         " で ",
         math(String.raw`\chi^{(+)}_\epsilon\,\delta_\lambda\bigl((\check\Lambda_\epsilon)_{\mathbb{C}}\bigr) \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
-        " であり、全ての ",
-        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
-        " で ",
-        math(String.raw`\chi^{(-)}_\epsilon\,\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr) \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
-        " である。とくに ",
-        math(String.raw`m_\lambda`),
-        " は、重みが ",
-        math(String.raw`1_{\mathbb{C}}`),
-        " で固有値が ",
-        math(String.raw`\lambda`),
-        " に等しい項の個数（の ",
-        math(String.raw`\mathbb{C}`),
-        " への像）である。",
+        " である。",
       ]),
     ],
     proof: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
         " とする。",
-        ref("explicit_values_of_sector_weights"),
-        " (1) より ",
+        ref("plus_sector_weight_by_value_of_eta"),
+        " と ",
+        math(String.raw`\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
+        " より ",
         math(String.raw`\chi^{(+)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
         "、",
         ref("def_indicator_of_complex_value"),
@@ -2049,57 +2184,256 @@ W
       paragraph([
         "となり、どれも ",
         math(String.raw`\{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
-        " に入る（",
+        " に入る。",
         math(String.raw`a \to \chi^{(+)}_\epsilon,\ b \to \delta_\lambda\bigl((\check\Lambda_\epsilon)_{\mathbb{C}}\bigr)`),
-        "）。",
-        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
-        " とする。",
-        math(String.raw`e(0) \neq 0`),
-        " なら ",
-        ref("explicit_values_of_sector_weights"),
-        " (2)、",
-        math(String.raw`e(0) = 0`),
-        " なら同 (3)（",
-        math(String.raw`\epsilon_{M_{\mathrm{col}}} = 0`),
-        " なら ",
-        math(String.raw`\epsilon`),
         " として、",
-        math(String.raw`\epsilon_{M_{\mathrm{col}}} = 1`),
-        " なら ",
-        math(String.raw`\epsilon = \epsilon'^\sharp`),
-        "、",
-        math(String.raw`\epsilon' := \epsilon[M_{\mathrm{col}}\to0]`),
-        " として当てる）より ",
-        math(String.raw`\chi^{(-)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
-        "、",
-        ref("def_indicator_of_complex_value"),
-        " より ",
-        math(String.raw`\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr) \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
-        " なので、上の四つの場合（",
-        math(String.raw`a \to \chi^{(-)}_\epsilon,\ b \to \delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr)`),
-        "）より積は ",
-        math(String.raw`\{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
-        " に入る。積が ",
-        math(String.raw`1_{\mathbb{C}}`),
-        " になるのは四つ目の場合、すなわち重みが ",
-        math(String.raw`1_{\mathbb{C}}`),
-        " かつ ",
-        math(String.raw`\delta_\lambda(\cdot) = 1_{\mathbb{C}}`),
-        "（",
-        ref("def_indicator_of_complex_value"),
-        " より固有値が ",
-        math(String.raw`\lambda`),
-        " に等しい）のときだけなので、",
-        math(String.raw`m_\lambda`),
-        " はその項の個数だけ ",
-        math(String.raw`1_{\mathbb{C}}`),
-        " を足した和である。",
+        math(String.raw`\chi^{(+)}_\epsilon\,\delta_\lambda\bigl((\check\Lambda_\epsilon)_{\mathbb{C}}\bigr) \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " である。",
       ]),
     ],
     conversion: {
       status: "added",
       notes: [
         "2026-12-10: def_multiplicity_of_W_eigenvalue_by_sector_weights の定義の中に置いていた「各項は 0_ℂ か 1_ℂ なので個数である」を、explicit_values_of_sector_weights と def_indicator_of_complex_value を引く主張として独立させた。数値検証: sagemath/check/terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one/。",
+        "2026-12-10（1 ブロック 1 主張）: 主張にあった三つの主張を割り、このブロックには F^{(+)} の側の項が 0_ℂ か 1_ℂ であることだけを残した。F^{(−)} の側の項は minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one、m_λ が重み 1 で固有値が λ に等しい項の数だけ 1_ℂ を足した和であることは multiplicity_of_W_eigenvalue_is_sum_of_matching_ones へ移した。χ^{(+)}_ϵ ∈ {0_ℂ, 1_ℂ} の根拠を explicit_values_of_sector_weights (1) から plus_sector_weight_by_value_of_eta に替えた。",
+      ],
+    },
+  },
+  {
+    id: "full_spectrum_claim_minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one",
+    kind: "claim",
+    title: { tex: String.raw`m_\lambda \text{ の } \mathcal{F}^{(-)} \text{ の側の各項は } 0_{\mathbb{C}} \text{ か } 1_{\mathbb{C}}` },
+    labels: ["minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\lambda \in \mathbb{C}`),
+        " とし、",
+        ref("def_multiplicity_of_W_eigenvalue_by_sector_weights"),
+        " の記号を用いる。全ての ",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " で ",
+        math(String.raw`\chi^{(-)}_\epsilon\,\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr) \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " とする。",
+        ref("minus_sector_weight_by_value_of_hat_eta"),
+        " と ",
+        math(String.raw`\hat\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
+        " より ",
+        math(String.raw`\chi^{(-)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        "、",
+        ref("def_indicator_of_complex_value"),
+        " より ",
+        math(String.raw`\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr) \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " である。",
+        math(String.raw`a, b \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " の積は四つの場合で",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+0_{\mathbb{C}}\,0_{\mathbb{C}} &= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_zero_times_is_zero}\ (z \to 0_{\mathbb{C}})) \\
+0_{\mathbb{C}}\,1_{\mathbb{C}} &= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_zero_times_is_zero}\ (z \to 1_{\mathbb{C}})) \\
+1_{\mathbb{C}}\,0_{\mathbb{C}} &= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_times_zero_is_zero}\ (z \to 1_{\mathbb{C}})) \\
+1_{\mathbb{C}}\,1_{\mathbb{C}} &= 1_{\mathbb{C}}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元}\ (z \cdot 1_{\mathbb{C}} = z,\ z \to 1_{\mathbb{C}}))
+\end{aligned}`),
+      paragraph([
+        "となり、どれも ",
+        math(String.raw`\{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " に入る。",
+        math(String.raw`a \to \chi^{(-)}_\epsilon,\ b \to \delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr)`),
+        " として、",
+        math(String.raw`\chi^{(-)}_\epsilon\,\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr) \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " である。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10（1 ブロック 1 主張）: terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one にあった F^{(−)} の側の項の主張を独立させた。χ^{(−)}_ϵ ∈ {0_ℂ, 1_ℂ} の根拠を、explicit_values_of_sector_weights (2)・(3) の e(0) による場合分けから、η̂_ϵ ∈ {1_ℂ, −1_ℂ} だけを使う minus_sector_weight_by_value_of_hat_eta に替えた。数値検証: sagemath/check/minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one/。",
+      ],
+    },
+  },
+  {
+    id: "full_spectrum_claim_multiplicity_of_W_eigenvalue_is_sum_of_matching_ones",
+    kind: "claim",
+    title: { tex: String.raw`m_\lambda \text{ は重み } 1_{\mathbb{C}} \text{ で固有値が } \lambda \text{ に等しい項だけ } 1_{\mathbb{C}} \text{ を足した和}` },
+    labels: ["multiplicity_of_W_eigenvalue_is_sum_of_matching_ones"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\lambda \in \mathbb{C}`),
+        " とし、",
+        ref("def_multiplicity_of_W_eigenvalue_by_sector_weights"),
+        " の記号を用いる。",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " と ",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " について",
+      ]),
+      displayMath(String.raw`\check{c}^{\lambda}_\epsilon :=
+\begin{cases}
+  1_{\mathbb{C}} & \bigl(\chi^{(+)}_\epsilon = 1_{\mathbb{C}}\ \text{かつ}\ (\check\Lambda_\epsilon)_{\mathbb{C}} = \lambda\bigr) \\
+  0_{\mathbb{C}} & (\text{それ以外})
+\end{cases},
+\qquad
+\hat{c}^{\lambda}_\epsilon :=
+\begin{cases}
+  1_{\mathbb{C}} & \bigl(\chi^{(-)}_\epsilon = 1_{\mathbb{C}}\ \text{かつ}\ (\hat\Lambda_\epsilon)_{\mathbb{C}} = \lambda\bigr) \\
+  0_{\mathbb{C}} & (\text{それ以外})
+\end{cases}`),
+      paragraph([
+        "とおく（",
+        math(String.raw`\check{c}^{\lambda}_\epsilon, \hat{c}^{\lambda}_\epsilon \in \mathbb{C}`),
+        "）。このとき",
+      ]),
+      displayMath(String.raw`m_\lambda = \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check{c}^{\lambda}_\epsilon + \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \hat{c}^{\lambda}_\epsilon`),
+      paragraph([
+        "が成り立つ（和は ",
+        ref("def_sum_over_binary_words_of_complex_numbers"),
+        "）。すなわち ",
+        math(String.raw`m_\lambda`),
+        " は、重みが ",
+        math(String.raw`1_{\mathbb{C}}`),
+        " で固有値が ",
+        math(String.raw`\lambda`),
+        " に等しい項の数だけ ",
+        math(String.raw`1_{\mathbb{C}}`),
+        " を足し、ほかの項では ",
+        math(String.raw`0_{\mathbb{C}}`),
+        " を足した ",
+        math(String.raw`\mathbb{C}`),
+        " の元である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "準備 (R1)。",
+        math(String.raw`\chi \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        "、",
+        math(String.raw`\mu \in \mathbb{C}`),
+        " について、",
+        math(String.raw`\chi = 1_{\mathbb{C}}`),
+        " かつ ",
+        math(String.raw`\mu = \lambda`),
+        " なら ",
+        math(String.raw`c := 1_{\mathbb{C}}`),
+        "、それ以外なら ",
+        math(String.raw`c := 0_{\mathbb{C}}`),
+        " とおくと、",
+        math(String.raw`\chi\,\delta_\lambda(\mu) = c`),
+        " である。",
+        math(String.raw`\chi = 1_{\mathbb{C}}`),
+        " かつ ",
+        math(String.raw`\mu = \lambda`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\chi\,\delta_\lambda(\mu)
+&= 1_{\mathbb{C}}\,\delta_\lambda(\mu)
+&&(\because\ \chi = 1_{\mathbb{C}}) \\
+&= 1_{\mathbb{C}}\,1_{\mathbb{C}}
+&&(\because\ \blkref{def_indicator_of_complex_value}\ (z \to \mu)\ \text{と}\ \mu = \lambda) \\
+&= 1_{\mathbb{C}}
+&&(\because\ \blkref{complex_one_is_multiplicative_identity}\ (z \to 1_{\mathbb{C}})) \\
+&= c
+&&(\because\ c\ \text{の定め方})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`\chi \neq 1_{\mathbb{C}}`),
+        " なら ",
+        math(String.raw`\chi \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " より ",
+        math(String.raw`\chi = 0_{\mathbb{C}}`),
+        " で",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\chi\,\delta_\lambda(\mu)
+&= 0_{\mathbb{C}}\,\delta_\lambda(\mu)
+&&(\because\ \chi = 0_{\mathbb{C}}) \\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_zero_times_is_zero}\ (z \to \delta_\lambda(\mu))) \\
+&= c
+&&(\because\ c\ \text{の定め方。}\chi \neq 1_{\mathbb{C}})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`\chi = 1_{\mathbb{C}}`),
+        " かつ ",
+        math(String.raw`\mu \neq \lambda`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\chi\,\delta_\lambda(\mu)
+&= \chi\,0_{\mathbb{C}}
+&&(\because\ \blkref{def_indicator_of_complex_value}\ (z \to \mu)\ \text{と}\ \mu \neq \lambda) \\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_times_zero_is_zero}\ (z \to \chi)) \\
+&= c
+&&(\because\ c\ \text{の定め方。}\mu \neq \lambda)
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " では、",
+        ref("plus_sector_weight_by_value_of_eta"),
+        " と ",
+        math(String.raw`\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
+        " より ",
+        math(String.raw`\chi^{(+)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " なので、(R1)（",
+        math(String.raw`\chi \to \chi^{(+)}_\epsilon,\ \mu \to (\check\Lambda_\epsilon)_{\mathbb{C}}`),
+        "。このとき ",
+        math(String.raw`c = \check{c}^{\lambda}_\epsilon`),
+        "）より ",
+        math(String.raw`\chi^{(+)}_\epsilon\,\delta_\lambda\bigl((\check\Lambda_\epsilon)_{\mathbb{C}}\bigr) = \check{c}^{\lambda}_\epsilon`),
+        " である。",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " では、",
+        ref("minus_sector_weight_by_value_of_hat_eta"),
+        " と ",
+        math(String.raw`\hat\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
+        " より ",
+        math(String.raw`\chi^{(-)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " なので、(R1)（",
+        math(String.raw`\chi \to \chi^{(-)}_\epsilon,\ \mu \to (\hat\Lambda_\epsilon)_{\mathbb{C}}`),
+        "。このとき ",
+        math(String.raw`c = \hat{c}^{\lambda}_\epsilon`),
+        "）より ",
+        math(String.raw`\chi^{(-)}_\epsilon\,\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr) = \hat{c}^{\lambda}_\epsilon`),
+        " である。これらを使う。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+m_\lambda
+&= \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \chi^{(+)}_\epsilon\,\delta_\lambda\bigl((\check\Lambda_\epsilon)_{\mathbb{C}}\bigr)
++ \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \chi^{(-)}_\epsilon\,\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr)
+&&(\because\ \blkref{def_multiplicity_of_W_eigenvalue_by_sector_weights}) \\
+&= \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check{c}^{\lambda}_\epsilon
++ \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \chi^{(-)}_\epsilon\,\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr)
+&&(\because\ \text{直前の}\ \chi^{(+)}_\epsilon\,\delta_\lambda\bigl((\check\Lambda_\epsilon)_{\mathbb{C}}\bigr) = \check{c}^{\lambda}_\epsilon\ \text{を第 1 の和の各項へ同時に}) \\
+&= \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check{c}^{\lambda}_\epsilon
++ \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \hat{c}^{\lambda}_\epsilon
+&&(\because\ \text{直前の}\ \chi^{(-)}_\epsilon\,\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr) = \hat{c}^{\lambda}_\epsilon\ \text{を第 2 の和の各項へ同時に})
+\end{aligned}`),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-10（1 ブロック 1 主張）: terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one の主張の末尾にあった「m_λ は重みが 1 で固有値が λ に等しい項の個数（の ℂ への像）」を独立させた。本文に「個数」の定義が無いので、各項が 1_ℂ か 0_ℂ になる条件を c^λ_ϵ として書き、m_λ をその ℂ の元の和として述べた。数値検証: sagemath/check/multiplicity_of_W_eigenvalue_is_sum_of_matching_ones/。",
       ],
     },
   },
@@ -2991,7 +3325,7 @@ v
         "・",
         ref("complex_times_zero_is_zero"),
         "）なので、",
-        ref("def_plus_sector_weight_of_check_Q"),
+        ref("plus_sector_weight_by_value_of_eta"),
         " の値と ",
         ref("def_indicator_of_complex_value"),
         " から ",
@@ -3003,7 +3337,7 @@ v
         " かつ ",
         math(String.raw`\delta_\lambda(\hat\lambda_{\epsilon_0}) \neq 0_{\mathbb{C}}`),
         "（同じ二つのブロック）なので、",
-        ref("def_minus_sector_weight_of_hat_Q"),
+        ref("minus_sector_weight_by_value_of_hat_eta"),
         " の値と ",
         ref("def_indicator_of_complex_value"),
         " から ",
@@ -3021,6 +3355,7 @@ v
         "2026-12-10（レビューの直し）: (3) の ⊇ で、check_joint_eigenspace_decomposition (4) の dim im Q̌_ϵ = 1（次元の一般論）から零でない q ∈ im Q̌_ϵ を取っていたのを、同 (4) の tr Q̌_ϵ = 1 ≠ 0 から Q̌_ϵ の零でない列 q を取り、Q̌_ϵQ̌_ϵ = Q̌_ϵ を列ごとに読んで Q̌_ϵq = q を出す形に直した。次元・基底の一般論は使わない。",
         "2026-12-10（1 ブロック 1 主張）: 主張にあった六つの項を割った。このブロックには固有値の全体（もとの (3)）だけを残し、δ_λ・Π_λ・m_λ の定義、WΠ_λ = λΠ_λ、Wx = λx ⇒ x = Π_λx、もとの (1)・(2)・(5)、重みの個数の和（もとの (4)）、固有値の全体が有限であることと空でないこと、m_λ の和（もとの (6)）を、それぞれ独立のブロックにした。(3) の ⊇ の (−) の側を「同じ議論」と省いていたのを、(+) と (−) の両方に使える一般の記号の準備 (P1) とその当てはめにした。",
         "2026-12-10（レビューの直し）: 準備 (P1) で Q の零でない固定の列を取る議論を、選択則の章の idempotent_with_trace_one_has_nonzero_fixed_column（hat_Q_has_nonzero_fixed_column と共通）を引く形にした。主張と証明の筋は変えていない。",
+        "2026-12-10（根拠の付け替え）: χ^{(±)}_{ϵ_0} ≠ 0_ℂ から χ^{(±)}_{ϵ_0} = 1_ℂ を出す根拠を、重みの定義から、定義から独立させた主張 plus_sector_weight_by_value_of_eta・minus_sector_weight_by_value_of_hat_eta に替えた。",
       ],
     },
   },
@@ -3166,30 +3501,64 @@ v
         "）、",
         math(String.raw`e := \epsilon_{r+1} \in \{0,1\}`),
         " とおく。",
-        ref("def_sum_over_binary_words"),
-        " の ",
-        math(String.raw`(\epsilon', e)`),
-        " の定め方より、",
-        math(String.raw`(\epsilon', e)_i = \epsilon'_i = \epsilon_i`),
-        "（",
-        math(String.raw`i \leq r`),
-        "）と ",
-        math(String.raw`(\epsilon', e)_{r+1} = e = \epsilon_{r+1}`),
-        " なので、写像として ",
+        math(String.raw`i \in \{1,\dots,r\}`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+(\epsilon', e)_i
+&= \epsilon'_i
+&&(\because\ \blkref{def_sum_over_binary_words}\ \text{の}\ (\epsilon', e)\ \text{の定め方}) \\
+&= \epsilon_i
+&&(\because\ \epsilon'\ \text{の定め方})
+\end{aligned}`),
+      paragraph(["であり、"]),
+      displayMath(String.raw`\begin{aligned}
+(\epsilon', e)_{r+1}
+&= e
+&&(\because\ \blkref{def_sum_over_binary_words}\ \text{の}\ (\epsilon', e)\ \text{の定め方}) \\
+&= \epsilon_{r+1}
+&&(\because\ e\ \text{の定め方})
+\end{aligned}`),
+      paragraph([
+        "なので、写像として ",
         math(String.raw`\epsilon = (\epsilon', e)`),
         " である。帰納法の仮定より ",
         math(String.raw`\epsilon' = \epsilon^{(j)}`),
         " を満たす ",
         math(String.raw`j \in \{1,\dots,N_r\}`),
-        " があり、",
+        " がある。",
         math(String.raw`e = 1`),
-        " なら ",
-        math(String.raw`\epsilon = (\epsilon^{(j)}, 1) = \epsilon^{(2j-1)}_{+}`),
-        "、",
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\epsilon
+&= (\epsilon', e)
+&&(\because\ \text{直前の成分の比較}) \\
+&= (\epsilon', 1)
+&&(\because\ e = 1) \\
+&= (\epsilon^{(j)}, 1)
+&&(\because\ \epsilon' = \epsilon^{(j)}) \\
+&= \epsilon^{(2j-1)}_{+}
+&&(\because\ \epsilon^{(2j-1)}_{+}\ \text{の定め方})
+\end{aligned}`),
+      paragraph([
+        "であり、",
         math(String.raw`e = 0`),
-        " なら ",
-        math(String.raw`\epsilon = (\epsilon^{(j)}, 0) = \epsilon^{(2j)}_{+}`),
-        " である。よって ",
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\epsilon
+&= (\epsilon', e)
+&&(\because\ \text{直前の成分の比較}) \\
+&= (\epsilon', 0)
+&&(\because\ e = 0) \\
+&= (\epsilon^{(j)}, 0)
+&&(\because\ \epsilon' = \epsilon^{(j)}) \\
+&= \epsilon^{(2j)}_{+}
+&&(\because\ \epsilon^{(2j)}_{+}\ \text{の定め方})
+\end{aligned}`),
+      paragraph([
+        "である。よって ",
         math(String.raw`r+1`),
         " でも成り立つ。",
       ]),
@@ -3198,6 +3567,7 @@ v
       status: "added",
       notes: [
         "2026-12-10: set_of_eigenvalues_of_W_is_finite が「{0,1}^𝓜̌・{0,1}^𝓜̂ は有限集合」を散文だけで使っていたので、その根拠として、def_sum_over_binary_words の {0,1}^r の元が有限個の列で尽くされることを帰納法で示す主張として置いた。数値検証: sagemath/check/binary_words_form_a_finite_list/。",
+        "2026-12-10（書式の直し）: 帰納の段の地の文に書いていた等号の連鎖 (ϵ', e)_i = ϵ'_i = ϵ_i、(ϵ', e)_{r+1} = e = ϵ_{r+1}、ϵ = (ϵ^{(j)}, 1) = ϵ_+^{(2j−1)}、ϵ = (ϵ^{(j)}, 0) = ϵ_+^{(2j)} を、1 行 1 等号の式にした。主張と証明の筋は変えていない。",
       ],
     },
   },
@@ -3331,7 +3701,7 @@ v
         " から従う ",
         math(String.raw`\left(2^{M_{\mathrm{col}}-1}\right)_{\mathbb{C}} \neq 0_{\mathbb{C}}`),
         " に反する。よって ",
-        ref("def_plus_sector_weight_of_check_Q"),
+        ref("plus_sector_weight_by_value_of_eta"),
         " の値から ",
         math(String.raw`\chi^{(+)}_{\epsilon} = 1_{\mathbb{C}}`),
         " を満たす ",
@@ -3347,6 +3717,7 @@ v
       status: "added",
       notes: [
         "2026-12-10: full_spectrum_of_symmetrized_transfer_matrix の (6) の前半のうち空でないことを、1 ブロック 1 主張にするため独立させた。Σχ^{(+)} = 0 を linearity_of_sum_over_binary_words_of_complex_numbers（a, b → 0）の一行で済ませていたのを、0_ℂ = 0_ℂ0_ℂ + 0_ℂ0_ℂ を経る鎖にした。数値検証: sagemath/check/set_of_eigenvalues_of_W_is_nonempty/。",
+        "2026-12-10（根拠の付け替え）: χ^{(+)}_ϵ ≠ 0_ℂ から χ^{(+)}_ϵ = 1_ℂ を出す根拠を、重みの定義から、定義から独立させた主張 plus_sector_weight_by_value_of_eta に替えた。",
       ],
     },
   },
@@ -3492,7 +3863,7 @@ v
         "である。各 ",
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
         " で、",
-        ref("def_plus_sector_weight_of_check_Q"),
+        ref("plus_sector_weight_by_value_of_eta"),
         " より ",
         math(String.raw`\chi^{(+)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
         "、",
@@ -3508,7 +3879,7 @@ v
         " である。各 ",
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
         " で、",
-        ref("def_minus_sector_weight_of_hat_Q"),
+        ref("minus_sector_weight_by_value_of_hat_eta"),
         " より ",
         math(String.raw`\chi^{(-)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
         "、",
@@ -3618,6 +3989,7 @@ v
       status: "added",
       notes: [
         "2026-12-10: full_spectrum_of_symmetrized_transfer_matrix の (6) の m_λ の和を、1 ブロック 1 主張にするため独立させた。(Q1) を (+) と (−) の両方に使える一般の記号で書き、(−) の側を「同じ議論」と省いていたのを当てはめにした。(Q2) の帰納の段の、和の結合律と交換律を一行で使っていた行と、二つの根拠を束ねていた行を分けた。数値検証: sagemath/check/sum_of_multiplicities_over_distinct_eigenvalues_of_W/。",
+        "2026-12-10（根拠の付け替え）: χ^{(±)}_ϵ ∈ {0_ℂ, 1_ℂ} の根拠を、重みの定義から、定義から独立させた主張 plus_sector_weight_by_value_of_eta・minus_sector_weight_by_value_of_hat_eta に替えた。",
       ],
     },
   },
@@ -3671,6 +4043,10 @@ v
         ref("trace_of_eigenprojector_of_W_is_multiplicity"),
         "・",
         ref("terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one"),
+        "・",
+        ref("minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one"),
+        "・",
+        ref("multiplicity_of_W_eigenvalue_is_sum_of_matching_ones"),
         "）、相異なる固有値の全体にわたる ",
         math(String.raw`m_\lambda`),
         " の和が ",

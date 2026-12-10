@@ -4,7 +4,7 @@
 
 **対象ラベル**: `epsilon_commutes_with_W`
 
-- ファイル: `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts`
+- ファイル: `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`
 - ブロック: `maxeig_010b_claim_epsilon_commutes_with_W`（`εW = Wε` と、`W` が `F^{(+)}` を保つこと）
 - 範囲: 証明の準備（`εD = Dε`・`ε(cD) = (cD)ε`・`εV_2 = V_2ε` と `εS` の鎖 3 行）、本体の鎖 11 行、`F^{(+)}` の鎖 4 行と結論 `Wf ∈ F^{(+)}`。
 - 記号は証明のとおり `S := V_1^{1/2} = exp(cD)`（検算のコードでは変数名 `B`）、`c := ((1/2)K_1)_ℂ`、`D := Σ_m σ_m^zσ_{m+1}^z`、`W := (SV_2)S`。
