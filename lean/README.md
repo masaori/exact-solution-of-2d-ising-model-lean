@@ -1303,6 +1303,15 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `ClaimTraceHatVprime.lean` | 逆元の固有値と両トレースの有限積表示 | `eigenvalues_of_inverse_of_hat_Vprime`・`trace_of_hat_Vprime` |
 | `ClaimVMinusExplicitInverse.lean` | 負セクターの転送行列の明示的な左右逆元 | `V_minus_is_invertible` |
 | `ClaimVMinusPositiveDefinite.lean` | 負セクターの実対称性・正定値性・トレースの正値性 | `iH_minus_is_real_symmetric`・`V_minus_is_positive_definite`・`trace_V_minus_is_positive` |
+| `ClaimTVMinusEqTHatVprimeOnHatZY.lean` | Fourier 成分の二つの共役作用の一致 | `T_V_minus_eq_T_hat_Vprime_on_hat_Z_Y` |
+| `ClaimTVMinusEqTHatVprime.lean` | 復元公式と生成性による共役作用の一致 | `T_V_minus_eq_T_hat_Vprime` |
+| `ClaimSignFlipConjugationMinus.lean` | 負セクターの生成子の符号反転共役 | `sign_flip_conjugation_minus` |
+| `ClaimVMinusEqCHatVprime.lean` | 共役作用から転送行列の定数倍を導く | `V_minus_eq_c_hat_Vprime` |
+| `ClaimConstantCOddSectorPreparations.lean` | 定数係数の決定に使うトレースと符号反転の準備 | `constant_c_value_odd_sector` |
+| `ClaimConstantCOddSectorStep3.lean` | 逆元とトレースの等式から定数係数を比較する | `constant_c_value_odd_sector` |
+| `ClaimConstantCOddSector.lean` | 負セクターの定数係数の値 | `constant_c_value_odd_sector` |
+| `ClaimEigenvaluesVMinusPreparations.lean` | 転送行列の同時固有射影上の作用 | `eigenvalues_of_V_minus` |
+| `ClaimEveryEigenvalueVMinus.lean` | 負セクターの転送行列の全固有値 | `eigenvalues_of_V_minus` |
 
 > **`A(θ)` の二重定義（解消済み・2026-07-26）**: 以前は `A(θ)` が `Ising2D.Amat`
 > （`Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionTgAndTV.lean`、5 個の複素パラメータ版）と `Ising2D.AMat`

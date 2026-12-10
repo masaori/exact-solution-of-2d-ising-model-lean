@@ -48,7 +48,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | (−) 側の ε̂ と共役添字での γ の値の具体版 | 本文3b の `def_hat_epsilon`・`periodicity_of_hat_fermi` と、後者が零モードで引く本文2 の `gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy` の具体版（行「(−) 側のフェルミオンと数演算子の具体版」から、零モードの対角化を待たない部分を分けた） | 本文3b・零モードの符号と固有値 | `MinusSectorDiagonalization/` の新しいファイル | 済み |
 | (−) 側のフェルミオンと数演算子の具体版 | 本文3b のうち `V^{(−)}` との交換関係を除く部分（`def_hat_P`・`def_hat_fermi`・`anticommutator_of_hat_psi`）と本文3d の具体版（`def_hat_number_operator`・`hat_number_operator_idempotent`・`hat_number_operators_commute`・`trace_of_hat_number_operator_product`・`hat_joint_eigenspace_decomposition`） | 本文3d・(−) 側の Ẑ・Ŷ の反交換と復元の具体版・整数運動量の転送作用と対角化 | `MinusSectorDiagonalization/` の新しいファイル、`RoutesNotAdopted/IntegerMomentum/` | 済み |
 | 負セクターの作用・指数行列と正定値性 | 本文3b の `commutation_V_minus_hat_psi`、本文3c の `def_hat_Vprime`・`hat_X_in_number_operators`・`action_of_T_hat_Vprime_on_hat_psi`、本文3e の実対称性・可逆性・正定値性・トレースと `V̂′` の固有値（11ブロック） | 本文3e・整数運動量の転送作用と対角化・(−) 側のフェルミオンと数演算子の具体版 | `MinusSectorDiagonalization/` | 済み |
-| 負セクターの全固有値 | 本文3c の転送作用の一致と定数倍、本文3e の符号反転・定数係数・`V^{(−)}` の全固有値（残る6ブロック） | 負セクターの作用・指数行列と正定値性 | `MinusSectorDiagonalization/` | 未着手 |
+| 負セクターの全固有値 | 本文3c の転送作用の一致と定数倍、本文3e の符号反転・定数係数・`V^{(−)}` の全固有値（残る6ブロック） | 負セクターの作用・指数行列と正定値性 | `MinusSectorDiagonalization/` | 済み |
 | 生成子の σ^z の積による表示 | 本文4 の `iH_1^{(−)} = D_0 − εG`（`H1_minus_in_sigma_z_form`）の具体版（1ブロック） | 本文4・奇固有空間と射影の基礎 | `MinusSectorSelectionRule/` | 済み |
 | Lean3 | 本文4 の残りの具体版（`V1_minus_square_root_property`・`trace_of_epsilon_V_minus`） | 本文4・転送行列の冪のトレース分解 | `MinusSectorSelectionRule/` | 済み |
 | (−) 側の ε と Q̂ の具体版 | 本文5 の `epsilon_anticommutes_with_hat_Z_Y`・`epsilon_eigenvalue_on_hat_Q`・`hat_Q_image_sector_by_eta` の具体版（`V^{(−)}` の固有値を使わない 3 ブロック） | 本文5・(−) 側のフェルミオンと数演算子の具体版 | `MinusSectorSelectionRule/` の新しいファイル | 済み |
@@ -79,6 +79,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 ```
 
 ## 記録
+
+- 2026-12-10: 負セクターの転送作用の一致、符号反転、定数係数、全固有値の残る6ブロックを本文の計算順に具体化した。一対一の未対応行を6行減らした。定数係数の証明では同じ物理パラメータの転送行列と指数行列を結び、記号の出典の注記を章の参照用ノートへ移した。
 
 - 2026-12-10: 負セクターの作用・指数行列と正定値性の11ブロックを本文の計算順に具体化した。交換関係、指数行列の固有値とトレース、実対称性、正定値性、明示的な逆元を示した。一対一の未対応行を11行減らし、転送作用の一致・符号反転・定数係数・全固有値の6ブロックを残した。
 

@@ -5,6 +5,15 @@ import { defineNotes, paragraph, math, displayMath, ref } from "../schema.ts";
 
 export default defineNotes([
   {
+    id: "note_constant_c_odd_sector_s1_notation_source",
+    targets: ["constant_c_value_odd_sector"],
+    title: { tex: String.raw`S_1 \text{ の表記}` },
+    body: [paragraph([
+      ref("iH_minus_is_real_symmetric"), " の ",
+      math(String.raw`S_1 := S_1^{(-)}`), "。",
+    ])],
+  },
+  {
     id: "note_minus_sector_gamma2_integer_momentum_zero_mode_exception",
     targets: ["gamma_2_theta_integer_momentum_nonzero"],
     title: { text: "非零性の主張から除く零モード" },

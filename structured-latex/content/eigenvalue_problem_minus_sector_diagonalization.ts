@@ -13645,6 +13645,7 @@ T\!\left(\hat\psi_\mu\right)
       tex: String.raw`T_{(V^{(-)})} \text{ と } T_{(\hat{V}')} \text{ は } \hat{Z}, \hat{Y} \text{ 上で一致する}`,
     },
     labels: ["T_V_minus_eq_T_hat_Vprime_on_hat_Z_Y"],
+    lean: ["Ising2D.HatFermiSetup.TVMinus_eq_TVprime_on_hatZY", "Ising2D.hatPmat_mul_inv", "Ising2D.hatZY_component_eq_inv_sum", "Ising2D.hatZ_eq_inv_col", "Ising2D.hatY_eq_inv_col"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -13968,6 +13969,7 @@ T_{(V^{(-)})}\!\left(X_l\right)
     kind: "claim",
     title: { tex: String.raw`T_{(V^{(-)})} = T_{(\hat{V}')}` },
     labels: ["T_V_minus_eq_T_hat_Vprime"],
+    lean: ["Ising2D.HatFermiSetup.TVMinus_eq_TVprime"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -14337,6 +14339,7 @@ T_{(V^{(-)})}(I)
     standing: "mainTheorem",
     title: { tex: String.raw`V^{(-)} = c\,\hat{V}' \text{（定数倍を除いて一致）}` },
     labels: ["V_minus_eq_c_hat_Vprime"],
+    lean: ["Ising2D.HatFermiSetup.VMinus_eq_smul_Vprime", "Ising2D.HatFermiSetup.Vprime_mul_comparisonUnit", "Ising2D.HatFermiSetup.comparisonUnit_commutes"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -18029,6 +18032,7 @@ G
     kind: "claim",
     title: { tex: String.raw`\text{符号反転共役 } U \text{ による } S_1^{(-)} \text{ の符号反転}` },
     labels: ["sign_flip_conjugation_minus"],
+    lean: ["Ising2D.sign_flip_conjugation_minus", "Ising2D.Uflip_conj_H1minus"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -19411,6 +19415,7 @@ R^{(-)}V^{(-)}
     standing: "mainTheorem",
     title: { tex: String.raw`V^{(-)} = c\,\hat{V}' \text{ の } c = \bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}` },
     labels: ["constant_c_value_odd_sector"],
+    lean: ["Ising2D.constant_c_value_odd_sector", "Ising2D.constant_c_value_odd_sector_of_eq", "Ising2D.half_S1minus_eq", "Ising2D.V1minusHalf_as_half_S1minus", "Ising2D.trace_VMinus_eq_tauMinus", "Ising2D.trace_VMinusInv_eq_tauMinusPrime", "Ising2D.Uflip_conj_S1minus", "Ising2D.tauMinusPrime_eq_tauMinus", "Ising2D.VMinus_mul_constantCWOdd", "Ising2D.constantCWOdd_mul_VMinus", "Ising2D.VMinusExplicitInv_eq_constantCWOdd", "Ising2D.trace_VMinus_eq_c_mul", "Ising2D.trace_VMinusInv_eq_cinv_mul"],
     statement: [
       paragraph([
         ref("V_minus_eq_c_hat_Vprime"),
@@ -19450,8 +19455,6 @@ R^{(-)}V^{(-)}
         "、",
         math(String.raw`I := I_{\mathrm{Mat}(n,\mathbb{C})}`),
         " と書く。",
-        ref("iH_minus_is_real_symmetric"),
-        " の ",
         math(String.raw`S_1 := S_1^{(-)}`),
         "、",
         ref("iH_is_real_symmetric"),
@@ -19988,6 +19991,7 @@ V^{(-)}
     standing: "mainTheorem",
     title: { tex: String.raw`V^{(-)} \text{ の固有値}` },
     labels: ["eigenvalues_of_V_minus"],
+    lean: ["Ising2D.HatFermiSetup.eigenvalues_VMinus", "Ising2D.HatFermiSetup.minusLambda_eq_explicit_sum", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_prefactor", "Ising2D.HatFermiSetup.minusLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.HatFermiSetup.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.HatFermiSetup.colVec_eq_Qproj_mul_of_zero", "Ising2D.HatFermiSetup.exists_minusLambda_eq_of_eigenvalue"],
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),

@@ -1,0 +1,72 @@
+/- 本文 `eigenvalues_of_V_minus` の、定数を決めた後の左右の固有値の鎖。 -/
+import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimEigenvaluesHatVprime
+import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1MinusSquareRoot
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+
+namespace Ising2D
+open Matrix
+namespace HatFermiSetup
+variable {M : ℕ} (F : HatFermiSetup M)
+
+noncomputable def minusLambda (K2 : ℝ) (T : Finset (HatIdx M)) : ℝ :=
+  (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) * Real.exp (F.gval T)
+
+/-- 本文の `Λ̂_ε` を `μ=1,…,M_col` の添字で書いた式。 -/
+theorem minusLambda_eq_explicit_sum (K2 : ℝ) (T : Finset (HatIdx M)) :
+    F.minusLambda K2 T = (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) *
+      Real.exp (∑ j : Fin M,
+        hatEpsilon F.P M (hatIdxOfFin j).1 *
+          ((if hatIdxOfFin j ∈ T then (1 : ℝ) else 0) - 1 / 2)) := by
+  rw [minusLambda, gval]
+  congr 2
+  exact (Fintype.sum_bijective hatIdxOfFin
+    ⟨hatIdxOfFin_injective, hatIdxOfFin_surjective⟩ _ _ (fun _ => rfl)).symm
+
+private theorem mul_Qproj_of_prefactor (K1 K2 : ℝ)
+    (hV : VMinusOfTransfer M K1 K2 =
+      ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) • F.Vprime)
+    (T : Finset (HatIdx M)) :
+    VMinusOfTransfer M K1 K2 * F.Qproj T = ((F.minusLambda K2 T : ℝ) : ℂ) • F.Qproj T :=
+  calc VMinusOfTransfer M K1 K2 * F.Qproj T
+      = ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) • F.Vprime) * F.Qproj T := by rw [hV]
+    _ = (((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) •
+        (F.Vprime * F.Qproj T) := smul_mul_matrix_tensorPow _ _ _
+    _ = (((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) •
+        (((Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T) := by rw [F.Vprime_mul_Qproj]
+    _ = ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) *
+        ((Real.exp (F.gval T) : ℝ) : ℂ)) • F.Qproj T :=
+          scalar_multiple_is_associative_tensorPow _ _ _
+    _ = ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) *
+        Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T := by rw [real_inclusion_mul]
+    _ = ((F.minusLambda K2 T : ℝ) : ℂ) • F.Qproj T := rfl
+
+private theorem Qproj_mul_of_prefactor (K1 K2 : ℝ)
+    (hV : VMinusOfTransfer M K1 K2 =
+      ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) • F.Vprime)
+    (T : Finset (HatIdx M)) :
+    F.Qproj T * VMinusOfTransfer M K1 K2 = ((F.minusLambda K2 T : ℝ) : ℂ) • F.Qproj T :=
+  calc F.Qproj T * VMinusOfTransfer M K1 K2
+      = F.Qproj T * ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) • F.Vprime) := by rw [hV]
+    _ = (((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) •
+        (F.Qproj T * F.Vprime) := mul_smul_matrix_tensorPow _ _ _
+    _ = (((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) •
+        (((Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T) := by rw [F.Qproj_mul_Vprime]
+    _ = ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) *
+        ((Real.exp (F.gval T) : ℝ) : ℂ)) • F.Qproj T :=
+          scalar_multiple_is_associative_tensorPow _ _ _
+    _ = ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) *
+        Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T := by rw [real_inclusion_mul]
+    _ = ((F.minusLambda K2 T : ℝ) : ℂ) • F.Qproj T := rfl
+
+/-- 本文 `eigenvalues_of_V_minus` の射影への左右の作用（係数の決定後）。 -/
+theorem eigenvalues_VMinus_of_prefactor (K1 K2 : ℝ)
+    (hV : VMinusOfTransfer M K1 K2 =
+      ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) • F.Vprime)
+    (T : Finset (HatIdx M)) :
+    VMinusOfTransfer M K1 K2 * F.Qproj T = ((F.minusLambda K2 T : ℝ) : ℂ) • F.Qproj T ∧
+    F.Qproj T * VMinusOfTransfer M K1 K2 = ((F.minusLambda K2 T : ℝ) : ℂ) • F.Qproj T :=
+  ⟨F.mul_Qproj_of_prefactor K1 K2 hV T, F.Qproj_mul_of_prefactor K1 K2 hV T⟩
+
+end HatFermiSetup
+end Ising2D
