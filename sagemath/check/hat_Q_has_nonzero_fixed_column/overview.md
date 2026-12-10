@@ -5,7 +5,7 @@
 **対象ラベル**: `hat_Q_has_nonzero_fixed_column`
 
 - ファイル: `structured-latex/content/eigenvalue_problem_minus_sector_selection_rule.ts`
-- ブロック: `minus_sector_selection_rule_claim_hat_Q_has_nonzero_fixed_column`（Q̂_ϵ の零でない列 q があり、Q̂_ϵq = q を満たす）
+- ブロック: `minus_sector_selection_rule_claim_hat_Q_has_nonzero_fixed_column`（Q̂_ϵ の列に Q̂_ϵq = q を満たす零でない q がある）
 
 ## 証明の行との対応
 
@@ -13,10 +13,9 @@
 
 | 証明の行 | 検査内容 | ステータス |
 |---|---|---|
-| 冒頭（列 q_k の置き方） | Q̂_ϵ = [q_1 … q_N]（全 ϵ） | **PASS** |
-| トレースの鎖 | tr Q̂_ϵ = Σ_i (Q̂_ϵ)_ii = 1 ≠ 0、零でない列がある（全 ϵ） | **PASS** |
-| 列の鎖 | (Q̂_ϵq)_i = ([Q̂_ϵq_1 … Q̂_ϵq_N])_ik = (Q̂_ϵ[q_1 … q_N])_ik = (Q̂_ϵQ̂_ϵ)_ik = (Q̂_ϵ)_ik = (q)_i（零でない列 q = q_k、全 ϵ、全 i）と q ≠ O、Q̂_ϵq = q | **PASS** |
-| 否定コントロール | 冪等でない 2Q̂_ϵ の零でない列は 2Q̂_ϵ で固定されない。零行列のトレースは 0 で 1 ではない | **PASS** |
+| 証明（引いた補題の仮定） | Q̂_ϵQ̂_ϵ = Q̂_ϵ、tr Q̂_ϵ = 1（全 ϵ） | **PASS** |
+| 証明（引いた補題の結論と q の置き方） | Q̂_ϵ の列 q で q ≠ O、Q̂_ϵq = q、q = Q̂_ϵq（全 ϵ）。列の鎖そのものは idempotent_with_trace_one_has_nonzero_fixed_column の検算で確かめる | **PASS** |
+| 否定コントロール | 冪等でない 2Q̂_ϵ の零でない列は 2Q̂_ϵ で固定されない | **PASS** |
 
 ## 計算の帰属と範囲
 

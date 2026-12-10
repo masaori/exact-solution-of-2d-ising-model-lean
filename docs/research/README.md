@@ -30,7 +30,8 @@ PDF と原著の本文はリポジトリに入れない（著作権）。
 4. `𝓕^{(−)}` の側の最大固有値の値。低温側で `Λ^{(0)}_M`、高温側で `Λ^{(0)}_M e^{−e(0)}`。本文の `value_of_max_odd_sector_eigenvalue_of_V_minus`。
    `c_between_Lambda_half_and_twice_Lambda_half` の注記（参照用ノート `thermodynamic_limit_column_limit_and_closed_form_remarks.ts`）の
    比 0.1102 は `e^{−e(0)}` に一致する。Rayleigh 商の上限としての `c_−(M)` がこの値に等しいことは、閉形式に要らないので本文に置いていない。
-5. `W` の全 `2^M` 個の固有値を、`𝓕^{(+)}` 側と `𝓕^{(−)}` 側の和集合として述べる主張。本文の `full_spectrum_of_symmetrized_transfer_matrix`。
+5. `W` の全固有値を、`𝓕^{(+)}` 側と `𝓕^{(−)}` 側の和集合として述べる主張。本文の `full_spectrum_of_symmetrized_transfer_matrix`（固有値の集合）。
+   重複を込めた `2^M` 個は、`trace_of_eigenprojector_of_W_is_multiplicity`（重複度は射影のトレース）と `sum_of_multiplicities_over_distinct_eigenvalues_of_W`（重複度の和が `2^M`）で述べる。
 6. 有限の `M, N` での `Z` の4項の式（Kaufman にだけある）。本文の `partition_function_four_term_formula`。
 
 ノート `structured-latex/notes/minus_sector_not_adopted.ts` と `integer_momentum_route_not_adopted.ts` に残るのは、

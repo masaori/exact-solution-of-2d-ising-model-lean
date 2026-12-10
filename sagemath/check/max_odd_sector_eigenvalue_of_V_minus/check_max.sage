@@ -46,10 +46,6 @@ for S in all_sel():
     rep.check(ok3 and max(S.Lam(e) for e in odd) == S.Lam(ec), f"{S.tag()}: (2) Step 3 Λ̂_ϵ ≤ Λ̂_(ϵ°)、最大は Λ̂_(ϵ°)")
     if S.r0 > 1:
         rep.check(S.eta[e1] == 1 and S.Lam(e1) > S.Lam(ec), f"{S.tag()}: 否定コントロール: e(0) > 0 では F^(−) の外の Λ̂_(1,…,1) が Λ̂_(ϵ°) より大きい")
-# 1_C ≠ −1_C の鎖。2_C = 1_C + 1_C（one_plus_one_is_two_in_cc）、(−1_C) + 1_C = 0_C（negation_plus_self_is_zero_in_cc）、
-# 2_C ≠ 0_C（ι の単射性と 2 ≠ 0）。仮定 1_C = −1_C を第 1 項へ当てる行は仮定のもとでだけ成り立ち、実際には外れる（否定コントロール）。
-one_c = QQbar(1); two_c = QQbar(2)
-ok_one = two_c == one_c + one_c and (-one_c) + one_c == 0 and two_c != 0 and QQ(2) != QQ(0)
-ok_one = ok_one and one_c + one_c != (-one_c) + one_c and one_c != -one_c
-rep.check(ok_one, "(2) Step 2 の ϵ_M = 1 かつ e(0) > 0 の場合 の 1_C ≠ −1_C の鎖 2_C = 1_C + 1_C、(−1_C) + 1_C = 0_C、2_C ≠ 0_C（否定コントロール: 仮定 1_C = −1_C の行は外れる）")
+# 1_C ≠ −1_C は complex_one_ne_negative_complex_one を引く。その結論だけを見る（鎖はその検算で確かめる）。
+rep.check(QQbar(1) != -QQbar(1), "(2) Step 2 の ϵ_M = 1 かつ e(0) > 0 の場合 で引いた 1_C ≠ −1_C")
 rep.finish()

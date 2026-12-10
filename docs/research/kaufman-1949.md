@@ -157,7 +157,7 @@
 4. **$\mathcal F^{(-)}$ の側の最大固有値の値。** $\Lambda^{(0)}_M\exp(-(e(0)+\lvert e(0)\rvert)/2)$、
    低温側で $\Lambda^{(0)}_M$、高温側で $\Lambda^{(0)}_Me^{-e(0)}$（`max_odd_sector_eigenvalue_of_V_minus`, `value_of_max_odd_sector_eigenvalue_of_V_minus`）【ファイル】。
    Kaufman の $\lambda^-_{\max}$ に当たる。
-5. **$W$ の全 $2^M$ 個の固有値**（`full_spectrum_of_symmetrized_transfer_matrix`）と、**有限の $M,N$ での $Z$ の4項の式**
+5. **$W$ の全固有値**（固有値の集合は `full_spectrum_of_symmetrized_transfer_matrix`、重複を込めた $2^M$ 個は `trace_of_eigenprojector_of_W_is_multiplicity`・`sum_of_multiplicities_over_distinct_eigenvalues_of_W`）と、**有限の $M,N$ での $Z$ の4項の式**
    （`partition_function_four_term_formula`）【ファイル】。
 6. **SML・Kaufman との対応の節**（`chapter_organization.ts` の「Schultz–Mattis–Lieb と Kaufman の方法との対応」）【ファイル】。
 

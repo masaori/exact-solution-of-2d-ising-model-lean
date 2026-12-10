@@ -6,7 +6,7 @@
 #     （理由は _shared/full_spectrum_of_transfer_matrix.sage の「浮動小数点（ボール）を使う所と理由」）。
 #   χ^(−)_ϵ は Sel の η̂_ϵ から、χ^(+)_ϵ は explicit_values_of_sector_weights (1) の (−1)^{M−|ϵ|} から取る。W は実対称なので、固有多項式の根の重複度は固有空間の次元に等しい。
 # 証明の行: M_col = 2, 3、(x, y) = (2, 11/10)・(2, 2) で、W・Q̌_ϵ・Q̂_ϵ・λ̌_ϵ・λ̂_ϵ・χ^(±)_ϵ を QQbar に置き（SpectrumQQbar）、
-#   (P1) の仮定と tr・(Qq)_i・Wq の鎖、(P2) の鎖、⊇ の当てはめ（重み 1 の全ての Q̌_ϵ・Q̂_ϵ）、⊆ の Π_λ = O の鎖（固有値でない λ）とその結論を比べる。
+#   (P1) の仮定、引いた idempotent_with_trace_one_has_nonzero_fixed_column の結論（零でない列 q、Qq = q。その tr・(Qq)_{i1} の鎖も重ねて見る）と Wq の鎖、(P2) の鎖、⊇ の当てはめ（重み 1 の全ての Q̌_ϵ・Q̂_ϵ）、⊆ の Π_λ = O の鎖（固有値でない λ）とその結論を比べる。
 # 否定コントロール: (−) の側の選択を η̂_ϵ = +1 に替えた積は固有多項式と違う（e(0) ≠ 0 の点）。
 load("../../_shared/full_spectrum_of_transfer_matrix.sage")
 
@@ -66,7 +66,7 @@ for D in spectrum_settings((2, 3)):
         QQs = cols([Q * qq for qq in qs])
         ok3 = ok3 and all(chain_ok([(Q * q)[i, 0], QQs[i, k], (Q * cols(qs))[i, k], (Q * Q)[i, k], Q[i, k], q[i, 0]]) for i in range(n))
         ok3 = ok3 and chain_ok([W * q, W * (Q * q), (W * Q) * q, (mu * Q) * q, mu * (Q * q), mu * q]) and q != 0
-    rep.check(ok3, f"{D.tag}: (P1) の仮定（QQ = Q、tr Q = 1、WQ = μQ）、tr の鎖、零でない列 q、(Qq)_i の鎖、Wq の鎖の各行（重み 1 の全ての Q̌_ϵ・Q̂_ϵ）")
+    rep.check(ok3, f"{D.tag}: (P1) の仮定（QQ = Q、tr Q = 1、WQ = μQ）、引いた補題の結論（零でない列 q で Qq = q）、Wq の鎖の各行（重み 1 の全ての Q̌_ϵ・Q̂_ϵ）")
     # (P2)
     X = D.Qc[D.wc[0]] + 2 * W
     rep.check(chain_ok([(0 * I) * X, 0 * (I * X), 0 * X]), f"{D.tag}: (P2) の鎖の各行")

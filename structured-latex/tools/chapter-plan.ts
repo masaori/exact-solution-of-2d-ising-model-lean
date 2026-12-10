@@ -92,7 +92,7 @@ export const plannedParts: readonly PlannedPart[] = [
       {
         title: { tex: String.raw`W\text{ の全固有値と有限の格子での } Z` },
         organizationGoalLabel: "chapter_organization_goal_full_spectrum_of_transfer_matrix",
-        goalLabels: ["def_plus_sector_weight_of_check_Q", "def_minus_sector_weight_of_hat_Q", "full_spectrum_of_symmetrized_transfer_matrix", "trace_of_W_power_four_term_formula", "partition_function_four_term_formula"],
+        goalLabels: ["def_plus_sector_weight_of_check_Q", "def_minus_sector_weight_of_hat_Q", "full_spectrum_of_symmetrized_transfer_matrix", "trace_of_eigenprojector_of_W_is_multiplicity", "sum_of_multiplicities_over_distinct_eigenvalues_of_W", "trace_of_W_power_four_term_formula", "partition_function_four_term_formula"],
         proposalEntryCount: 36,
       },
     ],
