@@ -442,6 +442,9 @@ cd lean
 | 一般角度の固有値係数と指数表示 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGammaPositiveGeneralTheta.lean` |
 | 整数運動量の固有値係数の正値性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGammaIntegerMomentumPositive.lean` |
 | 整数運動量の Ẑ・Ŷ の反交換関係と Z_j・Y_j の復元 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatZY.lean`・`ClaimRecoverZYFromHatZY.lean` |
+| 零モードでの γ_2(±θ_{M_col}) = i sinh e(0) | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGamma2AtZeroModeIsISinhZeroModeEnergy.lean` |
+| 整数運動量の共役添字での γ_1・γ_2・γ の値 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimPeriodicityOfHatFermi.lean` |
+| 零モードを符号つきの e(0) にした ε̂_μ の定義 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionHatEpsilon.lean` |
 - **どの章のゴールの主張からも使われない 5 主張は本文から参照用ノートへ退避してある（2026-10-31）。**
   `def_eigenspaces_of_epsilon`, `epsilon_action_eigenvalues_are_signs`,
   `H1_H2_via_check_Z_Y`, `V_plus_inverse_is_positive_definite`, `V_plus_inverse_positive_and_trace_positivity` は

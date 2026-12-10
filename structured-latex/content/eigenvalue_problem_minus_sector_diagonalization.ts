@@ -10026,6 +10026,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\hat{Y}_{\mu_{\mathbb Z}}
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\pm\theta_{M_{\mathrm{col}}}) = i\,(\sinh e(0))_{\mathbb{C}}` },
     labels: ["gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy"],
+    lean: ["Ising2D.gamma2_integer_zero_mode_eq_I_sinh", "Ising2D.gamma2_neg_integer_zero_mode_eq_I_sinh", "Ising2D.gamma2_zero_mode_tail_eq_I_sinh_zeroModeEnergy"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -10942,6 +10943,7 @@ P_0 & (\mu = M_{\mathrm{col}})
     kind: "claim",
     title: { tex: String.raw`\gamma_1, \gamma_2, \gamma \text{ の整数運動量の共役添字 } \bar\mu \text{ での値}` },
     labels: ["periodicity_of_hat_fermi"],
+    lean: ["Ising2D.periodicity_of_hat_fermi", "Ising2D.hatFermi_conjugate_index_zero_mode", "Ising2D.hatFermi_conjugate_index_nonzero", "Ising2D.thetaInteger_conjugate_eq_neg_add_two_pi"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -12015,6 +12017,7 @@ u^{+}_\mu u^{+}_\nu + h\,h
     kind: "definition",
     title: { tex: String.raw`\hat\varepsilon_\mu \text{（零モードを符号つきの } e(0) \text{ にした } \gamma(\theta_\mu)\text{）}` },
     labels: ["def_hat_epsilon"],
+    lean: ["Ising2D.hatEpsilon", "Ising2D.hatEpsilon_of_nonzero", "Ising2D.hatEpsilon_zero_mode", "Ising2D.nonzero_index_ne_zero_mode"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
