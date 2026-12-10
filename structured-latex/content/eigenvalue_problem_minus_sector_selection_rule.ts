@@ -3500,7 +3500,7 @@ P_{k+1}\hat{Q}_\epsilon
   {
     id: "minus_sector_selection_rule_claim_difference_of_trace_bases_via_zero_mode_energy",
     kind: "claim",
-    title: { tex: String.raw`2e^{-K_2}\cosh K_1 - 2e^{K_2}\sinh K_1 \text{ を } \sinh(e(0)/2) \text{ で表す}` },
+    title: { tex: String.raw`2\exp(-K_2)\cosh K_1 - 2\exp(K_2)\sinh K_1 \text{ を } \sinh(e(0)/2) \text{ で表す}` },
     labels: ["difference_of_trace_bases_via_zero_mode_energy"],
     statement: [
       paragraph([
