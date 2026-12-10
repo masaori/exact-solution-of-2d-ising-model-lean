@@ -16,7 +16,8 @@
 | --- | --- |
 | (1) の鎖: `Q̂_ε q = q`（4 行）・`Q̂_ε(εq) = εq`（4 行）・`q = (η̂η̂)q`（7 行）・`(η̂η̂ − 1)q = O`（4 行）・`(η̂ − 1)(η̂ + 1) = 0`（12 行）・`(εQ̂_ε)x = (η̂Q̂_ε)x`（9 行）・列ごとの `εQ̂_ε = η̂Q̂_ε`（7 行）・一意性（6 行） | `exists_Qproj_spanning_vector`・`Qproj_mulVec_generator`・`Qproj_mulVec_epsilon_mulVec_generator`・`generator_eq_eta_mul_eta_smul`・`eta_mul_eta_sub_one_smul_generator`・`eta_mem_of_mul_self_sub_one`・`epsilon_mul_Qproj_mulVec`・`epsilon_mul_Qproj_eq_smul_of_mulVec`・`smul_generator_eq_eta_smul`・`smul_generator_cancel` |
 | (1) `∃! η̂_ε ∈ {±1}, εQ̂_ε = η̂_εQ̂_ε` | `Ising2D.HatFermiSetup.exists_eta_with_generator`・`exists_eta`・`eta`・`eta_mem`・`epsilon_mul_Qproj`・`exists_generator_of_eta`・`eta_unique` |
-| (2) の冒頭（5 行）と Step 1（`n̂_μq = 0` の 6 行・`ψ̂_{μ̄}(ψ̂_μ^†q) = q` の 6 行・背理法の 3 行）・Step 3 の前半（9 行） | `epsilon_mulVec_generator_eq_eta_smul`・`nOp_mul_Qproj_eq_epsC_smul`・`nOp_mulVec_generator_eq_zero`・`ann_mulVec_cre_mulVec_generator`・`cre_mulVec_generator_ne_zero`・`epsilon_mulVec_cre_mulVec_generator` |
+| (2) の冒頭の `q` を取る段（`hat_Q_has_nonzero_fixed_column` より `q ≠ 0` と `Q̂_ε q = q` を満たす `q`） | `eta_insert` の 1 行目（`hat_Q_has_nonzero_fixed_column` の具体版の主の宣言 `Ising2D.HatFermiSetup.hat_Q_has_nonzero_fixed_column` を呼ぶ。(2) は `im Q̂_ε` の 1 次元性を使わない） |
+| (2) の冒頭の `εq = η̂_ε q`（5 行）と Step 1（`n̂_μq = 0` の 6 行・`ψ̂_{μ̄}(ψ̂_μ^†q) = q` の 6 行・背理法の 3 行）・Step 3 の前半（9 行） | `epsilon_mulVec_generator_eq_eta_smul`・`nOp_mul_Qproj_eq_epsC_smul`・`nOp_mulVec_generator_eq_zero`・`ann_mulVec_cre_mulVec_generator`・`cre_mulVec_generator_ne_zero`・`epsilon_mulVec_cre_mulVec_generator` |
 | (2) Step 2 の `n̂_μψ̂_μ^† = ψ̂_μ^†`（13 行）・`ν ≠ μ` で `A_ν^{ε'} = A_ν^{ε}`・`A_μ^{ε} = I − n̂_μ`（8 行）・`A_μ^{ε'} = n̂_μ`（8 行） | `nOp_mul_cre`・`coefFactor_insert_of_ne`・`coefFactor_eq_one_sub_nOp_of_notMem`・`coefFactor_insert_self` |
 | (2) Step 2 の可換性（前置きの 3 式と `XA_ν^δ = A_ν^δX` の 5 行）と、それを `X → n̂_κ`・`X → A_κ^δ`・`X → ψ̂_μ^†` に使ったもの・`ψ̂_μ^†Π' = Π'ψ̂_μ^†` | `commute_coefFactor_of_commute`・`commute_nOp_nOp`・`nOp_mul_coefFactor`・`coefFactor_mul_coefFactor`・`cre_mul_coefFactor_of_ne`・`cre_mul_omittingCoefFactor`（`Π'` は `def_finite_product_of_matrices_omitting_one_index` の `finiteMatrixProductOmitting_tensorPow`。人手の `M_col` が Lean の `r + 2`） |
 | (2) Step 2 の 3 式（`A_μ^{ε}q = q` の 5 行・`Π'q = q` の 5 行・`Q̂_{ε'}(ψ̂_μ^†q) = ψ̂_μ^†q` の 10 行） | `coefFactor_mulVec_generator_of_notMem`・`omittingCoefFactor_mulVec_generator`・`omittingCoefFactor_insert`・`Qproj_insert_mulVec_cre_mulVec_generator`・`Qproj_insert_mulVec_cre_mulVec_of_notMem` |
@@ -27,6 +28,7 @@
 | 主張の全部 | `Ising2D.HatFermiSetup.epsilon_eigenvalue_on_hat_Q`（主の宣言） |
 -/
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimEpsilonAnticommutesWithHatZY
+import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimHatQHasNonzeroFixedColumn
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimHatNumberOperatorIdempotent
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimHatNumberOperatorsCommute
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
@@ -649,14 +651,12 @@ theorem eta_insert_smul_cre_mulVec_generator {T : Finset (HatIdx M)} {μ : HatId
     _ = (-η) • (F.cre μ *ᵥ q) := h3                     -- 上の式変形
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (2)**: `μ ∉ T`（`ε_μ = 0`）なら `η̂_{ε[μ→1]} = −η̂_ε`。
-`im Q̂_ε` の `0` でない元 `q` を 1 つ取り（`q = Q̂_ε x`）、冪等性で `Q̂_ε q = q`、冒頭の 5 行で `εq = η̂_ε q`、Step 1 で `ψ̂_μ^† q ≠ 0`、
+`hat_Q_has_nonzero_fixed_column` で `q ≠ 0` と `Q̂_ε q = q` を満たす `q` を取り、冒頭の 5 行で `εq = η̂_ε q`、Step 1 で `ψ̂_μ^† q ≠ 0`、
 Step 2 で `Q̂_{ε'}(ψ̂_μ^† q) = ψ̂_μ^† q`、Step 3 で `η̂_{ε'}(ψ̂_μ^† q) = (−η̂_ε)(ψ̂_μ^† q)` を出し、`ψ̂_μ^† q ≠ 0` で約す。 -/
 theorem eta_insert {T : Finset (HatIdx M)} {μ : HatIdx M} (hμ : μ ∉ T) :
     F.eta (insert μ T) = -F.eta T := by
-  obtain ⟨q, hq0, ⟨x, hx⟩, _⟩ := F.exists_Qproj_spanning_vector T
-                                                        -- `im Q̂_ε` の `0` でない元 `q`（`q = Q̂_ε x`）
-  have hqfix : F.Qproj T *ᵥ q = q := F.Qproj_mulVec_generator hx
-                                                        -- `hat_joint_eigenspace_decomposition` (1) の冪等性
+  obtain ⟨q, hq0, hqfix, _⟩ := F.hat_Q_has_nonzero_fixed_column T
+                                                        -- `hat_Q_has_nonzero_fixed_column`: `q ≠ 0` と `Q̂_ε q = q`
   have hεq := F.epsilon_mulVec_generator_eq_eta_smul hqfix
                                                         -- (2) の冒頭の `εq = η̂_ε q`
   have h1 := F.cre_mulVec_generator_ne_zero hμ hq0 hqfix

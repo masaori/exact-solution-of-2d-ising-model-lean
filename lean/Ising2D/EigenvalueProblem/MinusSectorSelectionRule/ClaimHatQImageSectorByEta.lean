@@ -14,10 +14,11 @@
 | 準備の `Q̂_ε y = y`（4 行）と `εy = σ_ℂ y`（6 行） | `Qproj_mulVec_of_mem_image`・`epsilon_mulVec_of_mem_image` |
 | (1)(2) の `⇐` | `image_subset_odd_of_eta_eq_neg_one`・`image_subset_even_of_eta_eq_one` |
 | `𝓕^{(+)} ∩ 𝓕^{(−)}` の元は零ベクトル（`2_ℂ y_i` の 3 行と `2_ℂ ≠ 0_ℂ`） | `two_ne_zero_complex_of_real`・`eq_zero_of_mem_even_of_mem_odd` |
-| (1)(2) の `⇒`（零ベクトルでない `q ∈ im Q̂_ε` と背理法） | `eta_eq_neg_one_of_image_subset_odd`・`eta_eq_one_of_image_subset_even` |
+| (1)(2) の `⇒`（`hat_Q_has_nonzero_fixed_column` で零ベクトルでなく `Q̂_ε q = q` を満たす `q` を取り、`q = Q̂_ε q` なので `q ∈ im Q̂_ε`、と背理法） | `eta_eq_neg_one_of_image_subset_odd`・`eta_eq_one_of_image_subset_even`（`q` は `hat_Q_has_nonzero_fixed_column` の具体版の主の宣言 `Ising2D.HatFermiSetup.hat_Q_has_nonzero_fixed_column` から取る） |
 | 主張の全部 | `Ising2D.HatFermiSetup.hat_Q_image_sector_by_eta`（主の宣言） |
 -/
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimEpsilonEigenvalueOnHatQ
+import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimHatQHasNonzeroFixedColumn
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionOddEigenvectors
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.EvenEigenvectors
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
@@ -112,12 +113,14 @@ theorem image_subset_even_of_eta_eq_one {T : Finset (HatIdx M)} (h : F.eta T = 1
   exact one_smul ℂ y                                    -- `scalar_multiple_by_one`
 
 /-- **本文 `hat_Q_image_sector_by_eta` (1) の `⇒`**: `im Q̂_ε ⊆ 𝓕^{(−)}` なら `η̂_ε = −1`。
-`hat_joint_eigenspace_decomposition` (4) の `dim im Q̂_ε = 1` から零ベクトルでない `q ∈ im Q̂_ε` を取り
-（`epsilon_eigenvalue_on_hat_Q` の具体版の `exists_Qproj_spanning_vector`）、`η̂_ε = +1` なら (2) の `⇐` で `q ∈ 𝓕^{(+)}` となり矛盾。 -/
+`hat_Q_has_nonzero_fixed_column` で零ベクトルでなく `Q̂_ε q = q` を満たす `q` を取り（`q = Q̂_ε q` なので `q ∈ im Q̂_ε`）、
+`η̂_ε = +1` なら (2) の `⇐` で `q ∈ 𝓕^{(+)}` となり、`𝓕^{(+)} ∩ 𝓕^{(−)}` の元は零ベクトルなので矛盾。 -/
 theorem eta_eq_neg_one_of_image_subset_odd {T : Finset (HatIdx M)}
     (h : {y : Conf M → ℂ | ∃ x, y = F.Qproj T *ᵥ x} ⊆ oddEigenvectors M F.one_le) : F.eta T = -1 := by
-  obtain ⟨q, hq0, ⟨x, hx⟩, _⟩ := F.exists_Qproj_spanning_vector T
-  have hq : q ∈ {y : Conf M → ℂ | ∃ x, y = F.Qproj T *ᵥ x} := ⟨x, hx.symm⟩
+  obtain ⟨q, hq0, hqfix, _⟩ := F.hat_Q_has_nonzero_fixed_column T
+                                                        -- `hat_Q_has_nonzero_fixed_column`: `q ≠ O` と `Q̂_ε q = q`
+  have hq : q ∈ {y : Conf M → ℂ | ∃ x, y = F.Qproj T *ᵥ x} := ⟨q, hqfix.symm⟩
+                                                        -- `q = Q̂_ε q` なので `q ∈ im Q̂_ε`
   rcases F.eta_mem T with h1 | h1
   · exact absurd (eq_zero_of_mem_even_of_mem_odd F.one_le (F.image_subset_even_of_eta_eq_one h1 hq) (h hq)) hq0
   · exact h1
@@ -125,8 +128,10 @@ theorem eta_eq_neg_one_of_image_subset_odd {T : Finset (HatIdx M)}
 /-- **本文 `hat_Q_image_sector_by_eta` (2) の `⇒`**: `im Q̂_ε ⊆ 𝓕^{(+)}` なら `η̂_ε = 1`（(1) の `⇒` と同じ）。 -/
 theorem eta_eq_one_of_image_subset_even {T : Finset (HatIdx M)}
     (h : {y : Conf M → ℂ | ∃ x, y = F.Qproj T *ᵥ x} ⊆ evenEigenvectors M F.one_le) : F.eta T = 1 := by
-  obtain ⟨q, hq0, ⟨x, hx⟩, _⟩ := F.exists_Qproj_spanning_vector T
-  have hq : q ∈ {y : Conf M → ℂ | ∃ x, y = F.Qproj T *ᵥ x} := ⟨x, hx.symm⟩
+  obtain ⟨q, hq0, hqfix, _⟩ := F.hat_Q_has_nonzero_fixed_column T
+                                                        -- `hat_Q_has_nonzero_fixed_column`: `q ≠ O` と `Q̂_ε q = q`
+  have hq : q ∈ {y : Conf M → ℂ | ∃ x, y = F.Qproj T *ᵥ x} := ⟨q, hqfix.symm⟩
+                                                        -- `q = Q̂_ε q` なので `q ∈ im Q̂_ε`
   rcases F.eta_mem T with h1 | h1
   · exact h1
   · exact absurd (eq_zero_of_mem_even_of_mem_odd F.one_le (h hq) (F.image_subset_odd_of_eta_eq_neg_one h1 hq)) hq0

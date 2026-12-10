@@ -438,6 +438,12 @@ cd lean
 | e(0) = 0 での (−) の側の選択則 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimSelectionRuleOfVMinusAtCriticalPoint.lean` |
 | (−) 側の各同時固有値が負セクターの転送行列の固有値であること | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimEachHatLambdaIsEigenvalueOfVMinus.lean` |
 | Λ^{(0)} を整数運動量の γ と \|e(0)\| で書くこと | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimLambdaZeroViaIntegerMomentumEnergies.lean` |
+| 冪等でトレース 1 の行列が零でない不動の列を持つこと | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimIdempotentWithTraceOneHasNonzeroFixedColumn.lean` |
+| (−) 側の同時固有空間の射影が零でない不動の列を持つこと | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimHatQHasNonzeroFixedColumn.lean` |
+| 1_ℂ ≠ −1_ℂ | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimComplexOneNeNegativeComplexOne.lean` |
+| 奇の固有空間に固有ベクトルを持つ負セクターの転送行列の固有値の集合の三つの表し方 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/ClaimOddSectorEigenvaluesOfVMinus.lean` |
+| その集合の最大元 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/TheoremMaxOddSectorEigenvalueOfVMinus.lean` |
+| その最大元の値 | `Ising2D/EigenvalueProblem/MinusSectorSelectionRule/TheoremValueOfMaxOddSectorEigenvalueOfVMinus.lean` |
 | 転送行列の奇固有空間への制限 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimV1RestrictionToOddEigenspace.lean` |
 | 半指数と負セクターの転送行列 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionV1MinusSquareRoot.lean` |
 | 負射影と半指数・転送行列の可換性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutesWithVMinus.lean` |

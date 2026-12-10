@@ -1722,6 +1722,7 @@ V_1^{(-)}
     kind: "claim",
     title: { tex: String.raw`QQ = Q,\ \mathrm{tr}(Q) = 1_{\mathbb{C}} \text{ なら } Q \text{ の列に } Qq = q \text{ を満たす零でない } q \text{ がある}` },
     labels: ["idempotent_with_trace_one_has_nonzero_fixed_column"],
+    lean: ["Ising2D.idempotent_with_trace_one_has_nonzero_fixed_column", "Ising2D.tensorPow_trace_eq_zero_of_columns_eq_zero", "Ising2D.tensorPow_exists_column_ne_zero_of_trace_eq_one", "Ising2D.tensorPow_mulVec_column_of_mul_self"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
@@ -1843,6 +1844,7 @@ Q_{ii}
     kind: "claim",
     title: { tex: String.raw`\hat{Q}_\epsilon \text{ の列に } \hat{Q}_\epsilon q = q \text{ を満たす零でない } q \text{ がある}` },
     labels: ["hat_Q_has_nonzero_fixed_column"],
+    lean: ["Ising2D.HatFermiSetup.hat_Q_has_nonzero_fixed_column"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -4412,6 +4414,7 @@ q
     kind: "claim",
     title: { tex: String.raw`1_{\mathbb{C}} \neq -1_{\mathbb{C}}` },
     labels: ["complex_one_ne_negative_complex_one"],
+    lean: ["Ising2D.complex_one_ne_negative_complex_one"],
     statement: [
       paragraph([
         math(String.raw`1_{\mathbb{C}} \in \mathbb{C}`),
@@ -4483,7 +4486,7 @@ q
     kind: "claim",
     title: { tex: String.raw`e(0) = 0 \text{ での } (-) \text{ の側の選択則}` },
     labels: ["selection_rule_of_V_minus_at_critical_point"],
-    lean: ["Ising2D.HatFermiSetup.selection_rule_of_V_minus_at_critical_point", "Ising2D.HatFermiSetup.zeroIdx", "Ising2D.HatFermiSetup.hatIdxOfFin_last_eq_zeroIdx", "Ising2D.HatFermiSetup.hatIdxOfFin_castSucc_ne_zeroIdx", "Ising2D.HatFermiSetup.explicit_sum_insert_zeroIdx_eq", "Ising2D.HatFermiSetup.minusLambda_insert_zeroIdx_eq", "Ising2D.HatFermiSetup.eta_insert_zeroIdx", "Ising2D.HatFermiSetup.one_ne_neg_one_complex", "Ising2D.HatFermiSetup.xor_image_subset_odd_insert_zeroIdx", "Ising2D.HatFermiSetup.exists_odd_image_with_same_minusLambda"],
+    lean: ["Ising2D.HatFermiSetup.selection_rule_of_V_minus_at_critical_point", "Ising2D.HatFermiSetup.zeroIdx", "Ising2D.HatFermiSetup.hatIdxOfFin_last_eq_zeroIdx", "Ising2D.HatFermiSetup.hatIdxOfFin_castSucc_ne_zeroIdx", "Ising2D.HatFermiSetup.explicit_sum_insert_zeroIdx_eq", "Ising2D.HatFermiSetup.minusLambda_insert_zeroIdx_eq", "Ising2D.HatFermiSetup.eta_insert_zeroIdx", "Ising2D.HatFermiSetup.xor_image_subset_odd_insert_zeroIdx", "Ising2D.HatFermiSetup.exists_odd_image_with_same_minusLambda"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -5095,7 +5098,7 @@ g(\epsilon^\sharp)
     kind: "claim",
     title: { tex: String.raw`\hat\Lambda_\epsilon \text{ は } \mathrm{im}\,\hat{Q}_\epsilon \text{ に固有ベクトルを持つ } V^{(-)} \text{ の固有値}` },
     labels: ["each_hat_Lambda_is_eigenvalue_of_V_minus"],
-    lean: ["Ising2D.HatFermiSetup.each_hat_Lambda_is_eigenvalue_of_V_minus", "Ising2D.HatFermiSetup.exists_ne_zero_mem_image_Qproj", "Ising2D.HatFermiSetup.Qproj_mulVec_eq_self_of_image_of_hat_Lambda", "Ising2D.HatFermiSetup.VMinus_mulVec_of_Qproj_mulVec_eq_self"],
+    lean: ["Ising2D.HatFermiSetup.each_hat_Lambda_is_eigenvalue_of_V_minus", "Ising2D.HatFermiSetup.VMinus_mulVec_of_Qproj_mulVec_eq_self"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -5247,6 +5250,7 @@ V^{(-)}q
     kind: "claim",
     title: { tex: String.raw`\mathcal{E}^{(-)} = \left\{(\hat\Lambda_\epsilon)_{\mathbb{C}} \mid \hat\eta_\epsilon = -1\right\}` },
     labels: ["odd_sector_eigenvalues_of_V_minus"],
+    lean: ["Ising2D.HatFermiSetup.odd_sector_eigenvalues_of_V_minus", "Ising2D.complex_eq_of_smul_vec_eq_of_ne_zero", "Ising2D.HatFermiSetup.hatLambda_mem_oddSectorEigenvalues_of_eta_eq_neg_one", "Ising2D.HatFermiSetup.hatLambda_smul_Qproj_mulVec_of_eigen", "Ising2D.HatFermiSetup.exists_Qproj_mulVec_ne_zero", "Ising2D.HatFermiSetup.eta_eq_neg_one_of_Qproj_mulVec_of_odd", "Ising2D.HatFermiSetup.exists_hatLambda_eq_of_mem_oddSectorEigenvalues"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -5591,6 +5595,7 @@ x &= Ix
     kind: "theorem",
     title: { tex: String.raw`\mathcal{E}^{(-)} \text{ の最大元は } (\hat\Lambda_{(1,\dots,1,0)})_{\mathbb{C}}` },
     labels: ["max_odd_sector_eigenvalue_of_V_minus"],
+    lean: ["Ising2D.HatFermiSetup.max_odd_sector_eigenvalue_of_V_minus", "Ising2D.hatOddSectorMaxWord", "Ising2D.hatIdxOfFin_castSucc_val_eq", "Ising2D.hatIdxOfFin_last_val_eq", "Ising2D.nonzeroIndex_hatIdxOfFin_castSucc", "Ising2D.hatEpsilon_hatIdxOfFin_castSucc", "Ising2D.hatEpsilon_hatIdxOfFin_last", "Ising2D.hatIdxOfFin_castSucc_mem_hatOddSectorMaxWord", "Ising2D.hatIdxOfFin_last_notMem_hatOddSectorMaxWord", "Ising2D.hatOddSectorMaxWord_eq_image", "Ising2D.card_hatOddSectorMaxWord", "Ising2D.HatFermiSetup.hatGval_eq_sum_fin", "Ising2D.HatFermiSetup.minusLambda_eq_prefactor_mul_exp_gval", "Ising2D.HatFermiSetup.prefactor_minus_pos", "Ising2D.one_sub_bit_nonneg", "Ising2D.HatFermiSetup.sum_gamma_one_sub_bit_ge_term", "Ising2D.HatFermiSetup.sum_gamma_one_sub_bit_nonneg", "Ising2D.HatFermiSetup.gval_hatOddSectorMaxWord_sub_gval", "Ising2D.HatFermiSetup.gval_le_gval_hatOddSectorMaxWord_of_eta_eq_neg_one", "Ising2D.HatFermiSetup.minusLambda_le_minusLambda_hatOddSectorMaxWord", "Ising2D.HatFermiSetup.neg_one_pow_sub_card_hatOddSectorMaxWord", "Ising2D.HatFermiSetup.hatLambda_hatOddSectorMaxWord_mem_oddSectorEigenvalues", "Ising2D.HatFermiSetup.max_odd_sector_eigenvalue_of_V_minus_is_max"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -6065,6 +6070,7 @@ D
     standing: "mainTheorem",
     title: { tex: String.raw`\hat\Lambda_{(1,\dots,1,0)} = \Lambda^{(0)}_{M_{\mathrm{col}}}\exp\!\left(-\tfrac12\bigl(e(0) + |e(0)|\bigr)\right)` },
     labels: ["value_of_max_odd_sector_eigenvalue_of_V_minus"],
+    lean: ["Ising2D.HatFermiSetup.value_of_max_odd_sector_eigenvalue_of_V_minus", "Ising2D.sum_gamma_castSucc_eq_sum_Icc", "Ising2D.HatFermiSetup.minusLambda_hatOddSectorMaxWord_eq_prefactor_mul_exp_gval", "Ising2D.HatFermiSetup.gval_hatOddSectorMaxWord_eq", "Ising2D.HatFermiSetup.hatLambda_hatOddSectorMaxWord_eq_LambdaM_zero_mul_exp", "Ising2D.HatFermiSetup.zeroModeEnergy_add_abs_eq_zero_of_nonpos", "Ising2D.HatFermiSetup.hatLambda_hatOddSectorMaxWord_eq_LambdaM_zero_of_nonpos", "Ising2D.HatFermiSetup.hatLambda_hatOddSectorMaxWord_eq_LambdaM_zero_mul_exp_neg_of_nonneg"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

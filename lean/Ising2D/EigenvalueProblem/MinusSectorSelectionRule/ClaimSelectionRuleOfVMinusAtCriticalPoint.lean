@@ -22,13 +22,14 @@
 | (1) の `g(ε^♯) = g(ε)` の 11 行の鎖 | `explicit_sum_insert_zeroIdx_eq` |
 | (1) の `Λ̂_{ε^♯} = Λ̂_ε` の 3 行の鎖 | `minusLambda_insert_zeroIdx_eq` |
 | (2) | `eta_insert_zeroIdx` |
-| (3) の場合分け（`η̂_ε = −1` の側の 3 行の鎖と `1_ℂ ≠ −1_ℂ`、`η̂_ε = +1` の側の 2 行の鎖） | `one_ne_neg_one_complex`・`xor_image_subset_odd_insert_zeroIdx` |
+| (3) の場合分け（`η̂_ε = −1` の側の 3 行の鎖と `1_ℂ ≠ −1_ℂ`、`η̂_ε = +1` の側の 2 行の鎖） | `xor_image_subset_odd_insert_zeroIdx`（`1_ℂ ≠ −1_ℂ` は `complex_one_ne_negative_complex_one`） |
 | (4) の `ε'_{M_col} = 0` と `ε'_{M_col} = 1` の場合分け | `exists_odd_image_with_same_minusLambda` |
 | 主張の全部 | `Ising2D.HatFermiSetup.selection_rule_of_V_minus_at_critical_point`（主の宣言） |
 
 必要十分版は置かない。
 -/
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimHatQImageSectorByEta
+import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimComplexOneNeNegativeComplexOne
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimEveryEigenvalueVMinus
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionHatEpsilon
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
@@ -174,12 +175,6 @@ theorem eta_insert_zeroIdx {T : Finset (HatIdx M)} (hT : F.zeroIdx ∉ T) :
     F.eta (insert F.zeroIdx T) = -F.eta T :=
   F.epsilon_eigenvalue_on_hat_Q.2.1 T F.zeroIdx hT
 
-/-- **本文 `selection_rule_of_V_minus_at_critical_point` (3)** の `1_ℂ ≠ −1_ℂ`（実部の `1 ≠ −1` による）。 -/
-theorem one_ne_neg_one_complex : (1 : ℂ) ≠ -1 := by
-  intro h
-  have hre := congrArg Complex.re h                     -- 実部を取る
-  norm_num at hre                                       -- 実部は `1` と `−1` で、`1 ≠ −1`
-
 /-- **本文 `selection_rule_of_V_minus_at_critical_point` (3)**: `im Q̂_ε ⊆ 𝓕^{(−)}` と `im Q̂_{ε^♯} ⊆ 𝓕^{(−)}` のちょうど一方が成り立つ。 -/
 theorem xor_image_subset_odd_insert_zeroIdx {T : Finset (HatIdx M)} (hT : F.zeroIdx ∉ T) :
     Xor ({y : Conf M → ℂ | ∃ x, y = F.Qproj T *ᵥ x} ⊆ oddEigenvectors M F.one_le)
@@ -187,7 +182,7 @@ theorem xor_image_subset_odd_insert_zeroIdx {T : Finset (HatIdx M)} (hT : F.zero
   rcases (F.epsilon_eigenvalue_on_hat_Q.1 T).2.1 with h1 | hm1
                                                         -- `η̂_ε ∈ {+1, −1}`（`epsilon_eigenvalue_on_hat_Q` (1)）で場合を分ける
   · -- `η̂_ε = +1` の場合
-    have hne : F.eta T ≠ -1 := by rw [h1]; exact one_ne_neg_one_complex
+    have hne : F.eta T ≠ -1 := by rw [h1]; exact complex_one_ne_negative_complex_one   -- `complex_one_ne_negative_complex_one`
     have hsharp : F.eta (insert F.zeroIdx T) = -1 :=
       calc F.eta (insert F.zeroIdx T)
           = -F.eta T := F.eta_insert_zeroIdx hT         -- (2)
@@ -201,7 +196,7 @@ theorem xor_image_subset_odd_insert_zeroIdx {T : Finset (HatIdx M)} (hT : F.zero
           = -F.eta T := F.eta_insert_zeroIdx hT         -- (2)
         _ = -(-1 : ℂ) := by rw [hm1]                    -- `η̂_ε = −1_ℂ`
         _ = 1 := complex_double_negation 1              -- `double_negation_in_cc`
-    refine Or.inl ⟨(F.hat_Q_image_sector_by_eta T).1.2 hm1, fun hB => one_ne_neg_one_complex ?_⟩
+    refine Or.inl ⟨(F.hat_Q_image_sector_by_eta T).1.2 hm1, fun hB => complex_one_ne_negative_complex_one ?_⟩
                                                         -- `hat_Q_image_sector_by_eta` (1) より `im Q̂_ε ⊆ 𝓕^{(−)}`
     exact hsharp.symm.trans ((F.hat_Q_image_sector_by_eta (insert F.zeroIdx T)).1.1 hB)
                                                         -- `1_ℂ ≠ −1_ℂ` と `hat_Q_image_sector_by_eta` (1) より `im Q̂_{ε^♯} ⊆ 𝓕^{(−)}` は成り立たない

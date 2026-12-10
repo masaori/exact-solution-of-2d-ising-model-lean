@@ -16425,7 +16425,7 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
     kind: "claim",
     title: { tex: String.raw`\hat{V}' \text{ の固有値}` },
     labels: ["eigenvalues_of_hat_Vprime"],
-    lean: ["Ising2D.HatFermiSetup.eigenvalues_of_hat_Vprime", "Ising2D.HatFermiSetup.Vprime_mulVec_of_mem_range", "Ising2D.HatFermiSetup.Vprime_mul_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Vprime"],
+    lean: ["Ising2D.HatFermiSetup.eigenvalues_of_hat_Vprime", "Ising2D.HatFermiSetup.gval", "Ising2D.HatFermiSetup.Vprime_mulVec_of_mem_range", "Ising2D.HatFermiSetup.Vprime_mul_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Vprime"],
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
