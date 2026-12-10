@@ -18,6 +18,8 @@
     "document.generated.ts",
     "content",
     "notes",
+    // 本文の英語版（english-translation-runbook）。日本語版と同じラベルの型で参照を検査する。
+    "content-en",
     "tools",
     "type-tests",
     // 同じプロジェクトの検証スクリプト（構造化テキストのラベルに依存する）も検査対象にする。

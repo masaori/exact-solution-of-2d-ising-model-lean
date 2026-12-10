@@ -18,8 +18,12 @@
     "build:tex": "node tools/build-latex.ts",
     "build:html": "node tools/build-html.ts",
     "build:pdf": "node tools/build-latex.ts --pdf && node tools/verify-no-notes-in-output.ts",
+    "build:tex:en": "node tools/build-latex.ts --lang en",
+    "build:pdf:en": "node tools/verify-translation.ts --require-all && node tools/build-latex.ts --lang en --pdf && node tools/verify-no-notes-in-output.ts --lang en",
     "verify:no-notes": "node tools/build-latex.ts && node tools/verify-no-notes-in-output.ts",
-    "check": "npm run check:generated && npm run typecheck && npm run validate && npm run check:exp-notation && npm run verify:proofs && npm run verify:no-notes && npm run test:types && npm run test:runtime"
+    "verify:translation": "node tools/verify-translation.ts",
+    "test:translation": "node tools/translation-test.ts",
+    "check": "npm run check:generated && npm run typecheck && npm run validate && npm run check:exp-notation && npm run verify:proofs && npm run verify:no-notes && npm run test:types && npm run test:runtime && npm run verify:translation && npm run test:translation"
   },
   "dependencies": {
     "zod": "4.6.6"

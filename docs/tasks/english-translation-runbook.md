@@ -64,3 +64,12 @@
 
 lean-end-to-end-runbook の「毎回の手順」に従う。訳の行では、`npm run check` が通ることを確かめ、状態台帳を更新してコミットし、
 `git fetch origin && git rebase origin/main` の後に main へ入れる。
+
+- 英語版のファイルは `content-en/<日本語版と同じ名前>.ts` に、日本語版を写してから地の文・題・数式の `\text{…}` の中身だけを訳す。
+  ブロックの id・ラベル・`lean` の欄・並び、段落と箇条の数、`\text` の外の数式、参照は変えない。段落の中の語順は変えてよい。
+  日本語版で地の文の無い段落（数式だけの段落）に地の文を足したり、地の文のある段落を空にしたりすると、対応の検査が落ちる。
+  段落の中の地の文の一部を落としたことは検査では捕まらないので、訳した者と別のエージェントの読み合わせ（ゴールラインの 6）で確かめる。
+- 対応の検査は `npm run check` の `verify:translation` が回す（単独では `node tools/verify-translation.ts`）。
+  英語版の PDF は `npm run build:pdf:en` で組む（日本語版の全ファイルに英語版が揃うまでは組めない）。
+- 訳の前に英語版の PDF の組み方を試すには、`node tools/translation-test.ts --write <ディレクトリ>` で擬似の英語版を書き、
+  `node tools/build-latex.ts --lang en --content-en <ディレクトリ> --pdf` で組む。

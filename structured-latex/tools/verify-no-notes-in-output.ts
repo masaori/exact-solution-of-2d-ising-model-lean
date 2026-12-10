@@ -12,17 +12,37 @@
  *   3. **本文**: 各ノートの本文から取った特徴的な文字列が、生成物に現れないこと
  *      （id を書き換えただけで中身が混入する経路を塞ぐ）。
  *
- * 使い方: node tools/verify-no-notes-in-output.ts
+ * 使い方:
+ *   node tools/verify-no-notes-in-output.ts                                  build/document.tex を検査する
+ *   node tools/verify-no-notes-in-output.ts --lang en [--content-en <dir>]   英語版の build/document-en.tex を検査する
+ *                                         （本文に同じ文言があるかの照合には英語版の本文を使う）
+ *   ノートは訳さないので、英語版の生成物に対しては、実質的に効くのは 2 の識別子の照合である
+ *   （3 の標本は日本語の文で、英語版の生成物には訳されない限り現れない）。
  */
 
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 import type { Node } from "../schema.ts";
 import { escapeText } from "./latex-escape.ts";
-import { loadContentFiles, loadNoteFiles, structuredLatexDir } from "./content-modules.ts";
+import {
+  contentEnDir,
+  loadContentFiles,
+  loadNoteFiles,
+  loadTranslatedContentFiles,
+  structuredLatexDir,
+} from "./content-modules.ts";
 
-const texPath = join(structuredLatexDir, "build", "document.tex");
+const languageIndex = process.argv.indexOf("--lang");
+const language = languageIndex >= 0 ? process.argv[languageIndex + 1] : "ja";
+if (language !== "ja" && language !== "en") {
+  throw new Error(`--lang に指定できるのは ja と en だけである: ${String(language)}`);
+}
+const english = language === "en";
+const contentEnIndex = process.argv.indexOf("--content-en");
+const translationDir = contentEnIndex >= 0 ? resolve(process.argv[contentEnIndex + 1] ?? "") : contentEnDir;
+const texName = english ? "document-en.tex" : "document.tex";
+const texPath = join(structuredLatexDir, "build", texName);
 if (!existsSync(texPath)) {
   throw new Error(`生成物が無い: ${texPath}\n  先に npm run build:tex を実行する`);
 }
@@ -48,7 +68,7 @@ const noteFiles = await loadNoteFiles();
 // 本文ブロック自身の地の文。ノートの標本がここにも現れるなら、生成物に在っても混入の証拠にならない
 // （退避した経路のノートが、本文の対応ブロックと同じ文言を持つ場合）。
 const contentTexts: string[] = [];
-for (const { blocks } of await loadContentFiles()) {
+for (const { blocks } of english ? (await loadTranslatedContentFiles(translationDir)).files : await loadContentFiles()) {
   for (const block of blocks) {
     if (block.kind === "heading" || block.kind === "figure") continue;
     const collect = (list: readonly Node[]): void => {
@@ -100,7 +120,7 @@ if (leakedIds.length > 0 || leakedTexts.length > 0) {
 
 console.log(
   `no notes in output: ノート ${noteCount} 件（本文サンプル ${checkedSamples} 件）は ` +
-    "いずれも build/document.tex に現れない" +
+    `いずれも build/${texName} に現れない` +
     (sharedWithContent > 0 ? `（本文ブロックにも同じ文言がある標本 ${sharedWithContent} 件は照合から除いた）` : ""),
 );
 if (notesWithoutSample.length > 0) {

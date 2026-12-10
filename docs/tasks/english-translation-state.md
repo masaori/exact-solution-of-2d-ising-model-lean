@@ -12,7 +12,7 @@ Runbook: [english-translation-runbook.md](english-translation-runbook.md)。
 | --- | --- | --- | --- | --- |
 | 英道具1 | Kaufman・SML の段の状態台帳の先頭の行「道具1」へ移した（本文の行の `npm run check` に要るため） | — | — | 移した |
 | 英用語 | 用語集（ゴールラインの 2）。Kaufman・SML の段が足す 3 章の語は、統合ブランチ `stage/kaufman-sml` のその時点の本文から拾い、段が済んだ後に新しい語があれば英訳E の回で足す | なし | `structured-latex/content-en/glossary.md`（新） | 未着手 |
-| 英道具2 | 対応の検査 `tools/verify-translation.ts` と `npm run check` への追加、`build-latex.ts` の英語版の指定（ゴールラインの 4・5 の道具）。`content-en/` に英語版がまだ無いファイルは対応の検査の対象にせず、全ファイルが揃ったか（ゴールラインの 3）は別に数えて出す。英語版が一つも無いうちも `npm run check` が通るようにする | なし | `structured-latex/tools/`、`structured-latex/package.json` | 未着手 |
+| 英道具2 | 対応の検査 `tools/verify-translation.ts` と `npm run check` への追加、`build-latex.ts` の英語版の指定（ゴールラインの 4・5 の道具）。`content-en/` に英語版がまだ無いファイルは対応の検査の対象にせず、全ファイルが揃ったか（ゴールラインの 3）は別に数えて出す。英語版が一つも無いうちも `npm run check` が通るようにする | なし | `structured-latex/tools/`、`structured-latex/package.json` | 済み |
 | 英訳A | `000_calculation_formulae_*` の 5 ファイル（約 7.0 万字） | 英用語・英道具2 | `content-en/000_calculation_formulae_*.ts`（新） | 未着手 |
 | 英訳B | `002`〜`020` の番号の付いた 10 ファイル（約 9.1 万字） | 英用語・英道具2 | `content-en/0[0-2][0-9]_*.ts` のうち `000_` 以外（新） | 未着手 |
 | 英訳C | `chapter_organization.ts`、`eigenvalue_problem_diagonalization_and_exponential_form.ts`、`eigenvalue_problem_reduction_to_A_theta.ts`（約 6.6 万字） | 英用語・英道具2 | 同名の `content-en/` のファイル（新） | 未着手 |
@@ -34,4 +34,5 @@ Kaufman・SML の段の完了 ───┴─ 英訳A〜E（並行）── 英P
 - 2026-12-05: 代表の指示で、論文の道具をこのリポジトリへ写すのをやめ、masaori/structured-latex として単体のリポジトリへ切り出すことにした。英道具1 はその版を読む形に変える行にした。
 - 2026-12-05: 11/20 の版の本文では、`npm run build:pdf` が組めない文字 22 件で落ちる（主張の見出しの `⊤` 10 件・`ℝ` 7 件と、`。` 4 件・`、` 1 件。`tools/build-latex.ts` の検査「PDF に組めない文字がある」）。masaori/math の部品を一時的に写して確かめた。英道具1 で `build:pdf` を通すときに直す。
 - 2026-12-05: Kaufman・SML の段の本文の行が `npm run check` を要し、英道具1 を待つと二つの段が互いに待ち合うので、英道具1 を Kaufman・SML の段の状態台帳の先頭の行「道具1」へ移した。英道具2 は Kaufman・SML の段の完了（道具1 を含む）を待つ。
+- 2026-12-11: 英道具2 を済ませた。対応の検査 `tools/verify-translation.ts`（規則は `tools/translation-correspondence.ts`）を `npm run check` に入れた。システムの翻訳検証（ブロックの id・種類・ラベル・並び・見出しの深さ・主張の身分・`lean` の欄の一致）に英語版のあるファイルだけを渡し、数式の `\text` の中身の訳と段落の中の語順の違いだけを、段落・箇条・別行立て数式の並びと、段落ごとの数式・参照・TODO の重複込みの集まりと地の文の有無が一致するときに限って認める。数式は `\text` 系の中身を伏せ、和文の約物を欧文の約物に置き換えて比べる（本文の数式 16,832 件のうち 2,028 件が `\text` に日本語を持ち、`\text` の外の和文は句読点 5 件だけだった）。英語版の地の文と数式にかな・漢字・和文の約物があれば落とす。英語版の無いファイルは対象外にして数え、英語版が無いうちも通る。`build-latex.ts --lang en`（`npm run build:pdf:en`）で、和文のフォントを読まず定理型の名前を英語にした `build/document-en.pdf` を組む。日本語版が和文フォントで組む記号（★ ′ ″ ⇐ ⇒ ε π ≤ ≥）は数式の記号として組む。日本語版の `build/document.tex` は変更前と一字一句同じ。試験 `tools/translation-test.ts` は、日本語版から機械的に作った擬似の英語版で、通るもの 4 件・落ちるもの 22 件・規則の単体 13 件・ファイルから読む経路 4 件を確かめる。擬似の英語版の全ファイルから英語版の PDF が 612 ページ、未解決の参照・組めない文字・はみ出した行がいずれも 0 件で組めた。
 - 2026-12-11: 英道具2 と英用語の依存から Kaufman・SML の段の完了を外した。二つの行は日本語の本文を変えず、段の途中で本文が変わっても作り直しが要らない。段を待たせる理由（訳し直し）は訳の行にしか当たらない。
