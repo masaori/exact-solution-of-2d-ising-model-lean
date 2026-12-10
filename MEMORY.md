@@ -1,3 +1,4 @@
+2026-12-11: 本文の英訳の段の英訳A（`000_calculation_formulae_*` の 5 ファイル）と英訳B（`002`〜`020` の番号の付いた 10 ファイル）の依存から Kaufman・SML の段の完了を外した。15 ファイルとも統合ブランチ `stage/kaufman-sml` で日本語の本文が変わっておらず、段の残りの行も触らないので、訳し直しが起きない。英訳C〜E・英PDF は従来どおり段の完了を待つ。始める前に `git diff --stat origin/main origin/stage/kaufman-sml -- structured-latex/content` に訳すファイルが出ないことを確かめる（英訳の runbook「始める時点」）。
 2026-12-11: Kaufman・SML の段の Lean6 から、`RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の片付けを行「採用しなかった (−) セクター・整数運動量の形式化の片付け」へ分けた（Lean4 だけを待つ）。Lean5 の `FullSpectrumOfTransferMatrix/` は二つのフォルダを import していない。Lean6 は、Lean5 と片付けの後に台帳を空に保って統合ブランチを `origin/main` へ入れる行になった。
 
 2026-12-10: Kaufman・SML の段の Lean4 を済ませた。選択則の章の全てのブロックに本文と一対一の具体版がある（残りの 3 ブロックと、本文6b5・本文6b7 で足された冪等でトレース 1 の行列の不動の列・`Q̂_ε` の不動の列・`1_ℂ ≠ −1_ℂ`）。新しい宣言はまだ最終定理に繋がらず、繋がりの台帳に載せてある（Lean5 で繋ぐ）。
