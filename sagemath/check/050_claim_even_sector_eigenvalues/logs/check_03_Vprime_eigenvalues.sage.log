@@ -1,0 +1,8 @@
+=== check_03: V^' の固有値 ===
+  X^ Q^_eps = g^(eps) Q^_eps: max residual = 1.323e-14  ->  PASS
+  V^' Q^_eps = e^{g^(eps)} Q^_eps: max residual = 7.380e-12  ->  PASS
+  V^' の固有値集合 = { e^{g^(eps)} }（相対差）: max residual = 6.811e-13  ->  PASS
+  固有値の虚部が 0（実数）: PASS
+  固有値の全体最小 = 9.413e-04  ->  PASS（すべて正）
+  相異なる eps で固有値が一致した隣接ペアの個数 = 144（>0 が正常。mu <-> M+1-mu の縮退。本文は「固有値がすべて相異なる」とは主張しない）
+check_03: PASS

@@ -60,7 +60,7 @@ c(M)^{N_row} <= Z <= 2^M c(M)^{N_row},   c(M) = sup_{||x||=1} x^T W x
 ## 実行方法
 
 ```bash
-for f in sagemath/check/044_claim_max_eigenvalue/check_*.sage; do sage "$f"; done
+bash sagemath/tools/run-all-checks.sh 044_claim_max_eigenvalue
 ```
 
 ## 実行ログ

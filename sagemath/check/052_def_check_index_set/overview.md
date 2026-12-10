@@ -72,7 +72,7 @@
 ## 実行方法
 
 ```bash
-for f in sagemath/check/052_def_check_index_set/check_*.sage; do sage "$f"; done
+bash sagemath/tools/run-all-checks.sh 052_def_check_index_set
 ```
 
 ## 実行ログ

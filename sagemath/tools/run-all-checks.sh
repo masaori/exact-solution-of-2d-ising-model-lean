@@ -30,6 +30,17 @@ matches_filter() {
   return 1
 }
 
+# 検算は、準備（`_prelude.sage`・`_shared/*.sage`）を次のどちらかを起点に読む。
+#   - `__file__`: `_dir = os.path.dirname(os.path.abspath(__file__))` から作ったパス
+#   - 作業ディレクトリ: `load("_prelude.sage")` のような相対パス
+# SageMath 10.9 の `sage <file>.sage` は、検算を sage.all の名前空間で実行するので、`__file__` が
+# sage のパッケージの sage/all.py になり、前者の検算は準備を見つけられずに落ちる。
+# そこで検算のディレクトリへ cd し、`sage -c` で `__file__` を検算の絶対パスに置いてから load する。
+# `sage -c` は sys.argv を [sage, -c, <命令>] にするので、`sage <file>.sage` と同じ [<file>.sage] に戻す
+# （`Ms = [int(a) for a in sys.argv[1:]] or [2, 3]` のように引数で大きさを選ぶ検算がある）。
+# 検算のパスは命令の文字列に埋めず、環境変数で渡す（パスの引用符を気にしなくてよいように）。
+runner='import os, sys; __file__ = os.environ["RUN_ALL_CHECKS_SCRIPT"]; sys.argv = [os.path.basename(__file__)]; load(__file__)'
+
 total=0
 failed=0
 failed_list=()
@@ -53,12 +64,10 @@ for dir in "${check_root}"/*/; do
     log="${dir}logs/${base}.log"
     total=$((total + 1))
     printf '[run] %s/%s ... ' "$name" "$base"
-    # check ディレクトリへ cd してから相対名で呼ぶ。検算は `load("_prelude.sage")` のように
-    # そのディレクトリからの相対パスで準備を読む（SageMath 10.9 は __file__ を自分のパッケージの
-    # 位置にするので、__file__ からはパスを作れない）。
     # 終了コードだけでなく、ログ本文の `RESULT: FAIL` も失敗として扱う。
     # 検証スクリプトが失敗を exit コードで伝え忘れても見逃さないための二重の安全網。
-    if (cd "$dir" && sage "$base") >"$log" 2>&1 && ! grep -q 'RESULT: FAIL' "$log"; then
+    if (cd "$dir" && RUN_ALL_CHECKS_SCRIPT="$script" sage -c "$runner") >"$log" 2>&1 \
+        && ! grep -q 'RESULT: FAIL' "$log"; then
       printf 'PASS\n'
     else
       printf 'FAIL (see %s)\n' "${log#${project_root}/}"

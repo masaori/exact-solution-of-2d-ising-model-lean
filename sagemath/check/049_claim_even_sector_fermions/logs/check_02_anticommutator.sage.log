@@ -1,0 +1,7 @@
+=== check_02: anticommutator_of_check_psi ===
+  [psi^dagger_mu, psi^dagger_nu]_+ = 0: max residual = 1.093e-15  ->  PASS
+  [psi_mu, psi_nu]_+ = 0: max residual = 1.073e-15  ->  PASS
+  [psi^dagger_mu, psi_nu]_+ = I   (mu+nu = 1 mod M): max residual = 2.060e-15  ->  PASS
+  [psi^dagger_mu, psi_nu]_+ = 0   (mu+nu != 1 mod M): max residual = 1.101e-15  ->  PASS
+  対照: 対を mu+nu = 0 (mod M) と誤ると残差 = 1.000e+00 -> 期待どおり不成立
+check_02: PASS

@@ -133,7 +133,7 @@ check_04（`factorization_of_A_theta_general` / `def_T_V_plus` / `T_V_plus_is_co
 ## 実行方法
 
 ```bash
-for f in sagemath/check/047_claim_even_sector_T_action/check_*.sage; do sage "$f"; done
+bash sagemath/tools/run-all-checks.sh 047_claim_even_sector_T_action
 ```
 
 ## 実行ログ

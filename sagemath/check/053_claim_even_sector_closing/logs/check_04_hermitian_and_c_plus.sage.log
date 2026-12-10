@@ -1,0 +1,13 @@
+=== check_04: エルミート性と c_+(M) = Λ^{(1/2)}_M ===
+  (1) Z_j, Y_j はエルミート: max residual = 0.000e+00  ->  PASS
+  (2) Ž_μ^* = Ž_{M+1−μ}, Y̌_μ^* = Y̌_{M+1−μ}: max residual = 5.196e-15  ->  PASS
+  (3a) conj(α_μ) = −α_{M+1−μ}: max residual = 2.407e-16  ->  PASS
+  (3) (ψ̌_μ^†)^* = ψ̌_{M+1−μ}: max residual = 2.955e-15  ->  PASS
+  (4a) ň_μ はエルミート: max residual = 6.674e-15  ->  PASS
+  (4b) Q̌_ε はエルミート: max residual = 1.125e-14  ->  PASS
+  (5a) V^{(+)}, W は実対称: max residual = 1.040e-12  ->  PASS
+  (5b) W の成分がすべて正: PASS
+  (6) W P^{(+)} = V^{(+)} P^{(+)}: max residual = 5.368e-12  ->  PASS
+  (7) c_+(M) = Λ^{(1/2)}_M（F^{(+)} 上の最大 Rayleigh 商）: max residual = 2.152e-15  ->  PASS
+  (8) 最大固有ベクトル q: εq = q かつ V^{(+)}q = Λ^{(1/2)}_M q: max residual = 2.873e-15  ->  PASS
+=== check_04: ALL PASS ===

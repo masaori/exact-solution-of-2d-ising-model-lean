@@ -1,0 +1,9 @@
+=== check_04: def_check_Vprime / action_of_T_check_Vprime_on_check_psi ===
+  V^' (V^')^{-1} = I: max residual = 8.106e-12  ->  PASS
+  (a) [X^, psi^dagger_mu] = +gamma psi^dagger_mu: max residual = 7.617e-15  ->  PASS
+  (b) [X^, psi_mu]        = -gamma psi_mu: max residual = 8.045e-15  ->  PASS
+  T_{(V^')}(psi^dagger_mu) = e^{+gamma} psi^dagger_mu: max residual = 1.268e-11  ->  PASS
+  T_{(V^')}(psi_mu)        = e^{-gamma} psi_mu: max residual = 1.406e-12  ->  PASS
+  和の範囲を {1..M-1} に狭めると (a) の残差 = 4.744e+00 -> 期待どおり不成立（数え落とし）
+  和の範囲を {1..M+1} に広げると (a) の残差 = 4.744e+00 -> 期待どおり不成立（重複）
+check_04: PASS

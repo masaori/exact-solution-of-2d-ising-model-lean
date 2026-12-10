@@ -184,12 +184,8 @@ check_02 の第 2 成分の段を新しい 6 行 `eigenvector (v 2-1)`〜`(v 2-6
 
 ## 実行
 
-```
-cd exact-solution-of-2d-ising-model/sagemath/check/051_stepwise_identities_of_chapter_Cprime
-sage check_01_013_steps.sage
-sage check_02_015_steps.sage
-sage check_03_014_steps.sage
-sage check_04_016_steps.sage
+```bash
+bash sagemath/tools/run-all-checks.sh 051_stepwise_identities_of_chapter_Cprime
 ```
 
 ## 零行列の和と差の段の根拠の付け替え（2026-11-01）

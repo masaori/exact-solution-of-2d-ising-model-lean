@@ -66,7 +66,7 @@
 ## 実行方法
 
 ```bash
-for f in sagemath/check/045_claim_free_energy/check_*.sage; do sage "$f"; done
+bash sagemath/tools/run-all-checks.sh 045_claim_free_energy
 ```
 
 ## 実行ログ
