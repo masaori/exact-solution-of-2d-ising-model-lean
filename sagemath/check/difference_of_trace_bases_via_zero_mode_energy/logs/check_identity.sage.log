@@ -1,0 +1,27 @@
+== difference_of_trace_bases_via_zero_mode_energy
+PASS Y=14641/10000: Step 1 exp(−2K_2^*) = tanh K_2
+PASS Y=14641/10000: Step 2 ct = s
+PASS Y=14641/10000: Step 3 の 6 行
+PASS Y=14641/10000: Step 4 の行（exp の積を指数の和にまとめた行は値で同じ）
+PASS Y=14641/10000: 主張 2exp(−K_2)cosh K_1 − 2exp(K_2)sinh K_1 = 4cosh K_2 exp(−K_2^*) sinh(e(0)/2)
+PASS Y=14641/10000: 否定コントロール: exp(K_2^*) にすると外れる
+PASS Y=16: Step 1 exp(−2K_2^*) = tanh K_2
+PASS Y=16: Step 2 ct = s
+PASS Y=16: Step 3 の 6 行
+PASS Y=16: Step 4 の行（exp の積を指数の和にまとめた行は値で同じ）
+PASS Y=16: 主張 2exp(−K_2)cosh K_1 − 2exp(K_2)sinh K_1 = 4cosh K_2 exp(−K_2^*) sinh(e(0)/2)
+PASS Y=16: 否定コントロール: exp(K_2^*) にすると外れる
+PASS Y=5/3: Step 1 exp(−2K_2^*) = tanh K_2
+PASS Y=5/3: Step 2 ct = s
+PASS Y=5/3: Step 3 の 6 行
+PASS Y=5/3: Step 4 の行（exp の積を指数の和にまとめた行は値で同じ）
+PASS Y=5/3: 主張 2exp(−K_2)cosh K_1 − 2exp(K_2)sinh K_1 = 4cosh K_2 exp(−K_2^*) sinh(e(0)/2)
+PASS Y=5/3: 否定コントロール: exp(K_2^*) にすると外れる
+PASS Y=9/4: Step 1 exp(−2K_2^*) = tanh K_2
+PASS Y=9/4: Step 2 ct = s
+PASS Y=9/4: Step 3 の 6 行
+PASS Y=9/4: Step 4 の行（exp の積を指数の和にまとめた行は値で同じ）
+PASS Y=9/4: 主張 2exp(−K_2)cosh K_1 − 2exp(K_2)sinh K_1 = 4cosh K_2 exp(−K_2^*) sinh(e(0)/2)
+PASS Y=9/4: 否定コントロール: exp(K_2^*) にすると外れる
+-- difference_of_trace_bases_via_zero_mode_energy: 24/24 PASS
+RESULT: PASS
