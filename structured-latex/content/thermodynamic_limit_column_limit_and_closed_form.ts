@@ -182,11 +182,9 @@ export default defineBlocks([
         math(String.raw`W`),
         " が ",
         math(String.raw`\varepsilon`),
-        " と可換で ",
-        math(String.raw`\mathcal{F}^{(+)}`),
-        " を保つことを示し（",
+        " と可換であること（",
         ref("epsilon_commutes_with_W"),
-        "）、その可換性と ",
+        "）と、",
         math(String.raw`\varepsilon`),
         " と ",
         math(String.raw`W`),
@@ -279,6 +277,7 @@ export default defineBlocks([
         "2026-10-31: 章立ての組み直しで、旧い案内文 maxeig_000_remark_overview を N→∞ の極限と最大固有値 c(M) の章の冒頭へ移し、ここに残る c_+(M) と ε の性質を述べる段落だけをこの案内文とした。「偶セクター」を「ε の固有値 +1 の固有空間」に直し、c(M) の出どころ（def_rayleigh_sup）を添えた。数学の中身は変えていない。",
         "2026-10-31: 章立ての組み直しで、M→∞ の極限と閉形式の章へ移した。WP^{(+)} = V^{(+)}P^{(+)} の使い先を c_plus_equals_Lambda_half_integer に、c(M) を c_+(M) と 2c_+(M) で挟む場所を、onsager_exact_solution の証明から独立させた c_between_Lambda_half_and_twice_Lambda_half に直した。",
         "2026-11-07（Lean の通しの証明のゴールラインの確認）: c_+(M) の定義（def_sector_rayleigh_sup）と c(M) を挟む証明（c_between_Lambda_half_and_twice_Lambda_half の Step 2）を実数の行列 W_ℝ・ε_ℝ で書き直したのに合わせ、道筋を書き直した。c_+(M) を W_ℝ の二次形式の上限として述べ、ε_ℝ の定義（def_epsilon_real）、ε_ℝx = x と 𝓕^{(+)} の同値（epsilon_real_fixed_vector_iff_inclusion_in_even_eigenvectors）、c(M) を挟むために使う W_ℝ・ε_ℝ の性質（W_real_has_positive_entries・epsilon_real_is_symmetric・epsilon_real_square_is_identity・epsilon_real_commutes_with_W_real）と、c_between_Lambda_half_and_twice_Lambda_half の Step 2 が直接引く v = u + ε_ℝu の 4 主張を道筋に足した。4 主張の証明が引く ε_ℝ の性質（epsilon_real_preserves_nonnegative_vectors・epsilon_real_preserves_norm）を括弧で添えた。ε_ℝW_ℝ = W_ℝε_ℝ の出どころを、その証明が使う εW = Wε と ε・W の成分の実性に直した。冒頭の文を、𝓕^{(+)} と ε_ℝ・W_ℝ についての道筋である形に言い直した。題に W_ℝ と ε_ℝ を足した。",
+        "2026-12-10: εW = Wε（epsilon_commutes_with_W）を ε の固有値 +1 の固有空間への射影と Jordan–Wigner 表示の章へ移したのに合わせ、この章で示すものの列挙から外し、ε_ℝW_ℝ = W_ℝε_ℝ の根拠として引く形に言い直した。W が 𝓕^{(+)} を保つことはこの章で使わないので、道筋から外した。",
       ],
     },
   },
@@ -2570,176 +2569,6 @@ c_+(M_{\mathrm{col}})
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。最大値分解 c(M_col) = max(c_+(M_col), c_-(M_col)) のうち、最終定理が使う片側の不等式 c_+(M_col) ≤ c(M_col) だけを独立した主張として立てた（証明は最大値分解の証明の該当部分と同じ）。",
         "2026-11-06（Lean の通しの証明のゴールラインの確認）: def_sector_rayleigh_sup の 𝓡_+ を W_ℝ の実数の二次形式にしたのに合わせ、𝓡_+ ⊆ 𝓡 を「単位ベクトルどうしの包含」から「𝓡_+ の元 x^⊤W_ℝx が同じ式で 𝓡 の元である」と値の包含で述べ直した。主張は不変。",
         "2026-11-06（Lean の通しの証明のゴールラインの確認）: def_sector_rayleigh_sup の 𝓡_+ の条件を x ∈ ℝ^{2^{M_col}}、ε_ℝx = x に述べ直したのに合わせ、𝓡_+ の元の x の条件を書き直した。主張と論法は不変。",
-      ],
-    },
-  },
-
-  {
-    id: "maxeig_010b_claim_epsilon_commutes_with_W",
-    kind: "claim",
-    origin: { path: "structured-latex/content/011_max_eigenvalue.ts", ordinal: 12 },
-    title: { tex: String.raw`\varepsilon W = W\varepsilon` },
-    labels: ["epsilon_commutes_with_W"],
-    lean: ["Ising2D.epsilon_commute_physicalSymTransferC"],
-    statement: [
-      paragraph([
-        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
-        "、結合定数 ",
-        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
-        " とする。",
-        ref("def_symmetrized_transfer_matrix"),
-        " の ",
-        math(String.raw`W \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        " は ",
-        ref("def_global_spin_flip_matrix"),
-        " の全スピン反転行列 ",
-        math(String.raw`\varepsilon \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        " と可換である（積は ",
-        ref("mat_mult"),
-        "）。",
-      ]),
-      displayMath(String.raw`\varepsilon W = W\varepsilon`),
-      paragraph([
-        "したがって ",
-        math(String.raw`W`),
-        " は ",
-        ref("def_even_eigenvectors_of_epsilon"),
-        " の ",
-        math(String.raw`\mathcal{F}^{(+)}`),
-        " を保つ。すなわち、すべての ",
-        math(String.raw`f \in \mathcal{F}^{(+)}`),
-        " について ",
-        math(String.raw`Wf \in \mathcal{F}^{(+)}`),
-        " である。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "準備。",
-        math(String.raw`S := V_1^{1/2}`),
-        "（",
-        ref("def_transfer_matrix_square_root"),
-        "）とおく。",
-        ref("def_transfer_matrix_square_root"),
-        " の ",
-        math(String.raw`D = \sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^z\sigma_{m+1}^z`),
-        " は ",
-        ref("epsilon_commutes_with_bond_sum"),
-        " の ",
-        math(String.raw`D`),
-        " と同じ式で定まる同じ行列である。",
-        math(String.raw`\tfrac12 K_1 D`),
-        " は実数 ",
-        math(String.raw`\tfrac12 K_1 \in \mathbb{R}`),
-        " の ",
-        ref("inclusion_rr_to_cc"),
-        " による像 ",
-        math(String.raw`c := \left(\tfrac12 K_1\right)_{\mathbb{C}} \in \mathbb{C}`),
-        " による ",
-        ref("def_matrix_scalar_multiple"),
-        " のスカラー倍 ",
-        math(String.raw`cD`),
-        " と読む。したがって ",
-        math(String.raw`S = \exp(cD)`),
-        " である。",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\varepsilon D &= D\varepsilon
-   &&(\because \blkref{epsilon_commutes_with_bond_sum}) \\
-\varepsilon(cD) &= (cD)\varepsilon
-   &&(\because \blkref{commuting_with_scalar_multiple}\ (G \to \varepsilon,\ X \to D)\text{、仮定 }GX = XG\text{ は }\varepsilon D = D\varepsilon) \\
-\varepsilon V_2 &= V_2\varepsilon
-   &&(\because \blkref{epsilon_commutes_with_V2})
-\end{aligned}`,
-      ),
-      displayMath(
-        String.raw`\begin{aligned}
-\varepsilon S
-&= \varepsilon\exp(cD)
-   &&(\because \blkref{def_transfer_matrix_square_root}) \\
-&= \exp(cD)\,\varepsilon
-   &&(\because \blkref{commuting_matrix_commutes_with_exp}\ (A \to \varepsilon,\ B \to cD)\text{、仮定 }AB = BA\text{ は }\varepsilon(cD) = (cD)\varepsilon) \\
-&= S\varepsilon
-   &&(\because \blkref{def_transfer_matrix_square_root})
-\end{aligned}`,
-      ),
-      paragraph([
-        "本体。",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\varepsilon W
-&= \varepsilon\left((SV_2)S\right)
-   &&(\because \blkref{def_symmetrized_transfer_matrix}) \\
-&= \left(\varepsilon(SV_2)\right)S
-   &&(\because \blkref{mat_mult_associative}) \\
-&= \left((\varepsilon S)V_2\right)S
-   &&(\because \blkref{mat_mult_associative}) \\
-&= \left((S\varepsilon)V_2\right)S
-   &&(\because \varepsilon S = S\varepsilon) \\
-&= \left(S(\varepsilon V_2)\right)S
-   &&(\because \blkref{mat_mult_associative}) \\
-&= \left(S(V_2\varepsilon)\right)S
-   &&(\because \varepsilon V_2 = V_2\varepsilon) \\
-&= \left((SV_2)\varepsilon\right)S
-   &&(\because \blkref{mat_mult_associative}) \\
-&= (SV_2)(\varepsilon S)
-   &&(\because \blkref{mat_mult_associative}) \\
-&= (SV_2)(S\varepsilon)
-   &&(\because \varepsilon S = S\varepsilon) \\
-&= \left((SV_2)S\right)\varepsilon
-   &&(\because \blkref{mat_mult_associative}) \\
-&= W\varepsilon
-   &&(\because \blkref{def_symmetrized_transfer_matrix})
-\end{aligned}`,
-      ),
-      paragraph([
-        math(String.raw`f \in \mathcal{F}^{(+)}`),
-        " とする。",
-        math(String.raw`f`),
-        " は ",
-        ref("mat_mult"),
-        " の取り決めで ",
-        math(String.raw`2^{M_{\mathrm{col}}}`),
-        " 行 1 列の行列として積に入る。",
-        ref("def_even_eigenvectors_of_epsilon"),
-        " より ",
-        math(String.raw`\varepsilon f = f`),
-        " である。",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\varepsilon(Wf)
-&= (\varepsilon W)f
-   &&(\because \blkref{mat_mult_associative}\ (q = 1)) \\
-&= (W\varepsilon)f
-   &&(\because \varepsilon W = W\varepsilon) \\
-&= W(\varepsilon f)
-   &&(\because \blkref{mat_mult_associative}\ (q = 1)) \\
-&= Wf
-   &&(\because \varepsilon f = f)
-\end{aligned}`,
-      ),
-      paragraph([
-        math(String.raw`Wf \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
-        "（",
-        ref("mat_mult"),
-        "）と ",
-        math(String.raw`\varepsilon(Wf) = Wf`),
-        " より、",
-        ref("def_even_eigenvectors_of_epsilon"),
-        " から ",
-        math(String.raw`Wf \in \mathcal{F}^{(+)}`),
-        " である。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-09-05 の分割で、上限のセクター分解のブロックから、全スピン反転行列との可換性と固有空間の保存を独立させた。式変形と根拠は分割前と同じである。",
-        "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。",
-        "2026-11-05: 全証明の SageMath 検算（sagemath/check/epsilon_commutes_with_W/）に合わせ、括弧を省いた等式鎖を mat_mult_associative と可換性を一行ずつ当てる鎖にし、準備の可換性を (∵) 付きの鎖にした。主張文に M_col・K_1・K_2 の帰属と「F^(+) を保つ」の読み方を書いた（主張は不変）。",
       ],
     },
   },
