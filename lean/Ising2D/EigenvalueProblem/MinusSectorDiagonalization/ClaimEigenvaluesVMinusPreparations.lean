@@ -15,7 +15,7 @@ noncomputable def minusLambda (K2 : ℝ) (T : Finset (HatIdx M)) : ℝ :=
       hatEpsilon F.P M (hatIdxOfFin j).1 *
         ((if hatIdxOfFin j ∈ T then (1 : ℝ) else 0) - 1 / 2))
 
-private theorem minusLambda_eq_prefactor_mul_exp_gval (K2 : ℝ) (T : Finset (HatIdx M)) :
+private theorem minusLambda_eq_gval_for_prefactor (K2 : ℝ) (T : Finset (HatIdx M)) :
     F.minusLambda K2 T = (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) * Real.exp (F.gval T) := by
   rw [minusLambda, gval]
   congr 2
@@ -47,7 +47,7 @@ private theorem mul_Qproj_of_prefactor (K1 K2 : ℝ)
     _ = ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) *
         Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T := by rw [real_inclusion_mul]
     _ = ((F.minusLambda K2 T : ℝ) : ℂ) • F.Qproj T := by
-      rw [F.minusLambda_eq_prefactor_mul_exp_gval]
+      rw [F.minusLambda_eq_gval_for_prefactor]
 
 private theorem Qproj_mul_of_prefactor (K1 K2 : ℝ)
     (hV : VMinusOfTransfer M K1 K2 =
@@ -66,7 +66,7 @@ private theorem Qproj_mul_of_prefactor (K1 K2 : ℝ)
     _ = ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) *
         Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T := by rw [real_inclusion_mul]
     _ = ((F.minusLambda K2 T : ℝ) : ℂ) • F.Qproj T := by
-      rw [F.minusLambda_eq_prefactor_mul_exp_gval]
+      rw [F.minusLambda_eq_gval_for_prefactor]
 
 /-- 本文 `eigenvalues_of_V_minus` の射影への左右の作用（係数の決定後）。 -/
 theorem eigenvalues_VMinus_of_prefactor (K1 K2 : ℝ)
