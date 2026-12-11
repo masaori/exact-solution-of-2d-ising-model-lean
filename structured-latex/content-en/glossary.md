@@ -332,9 +332,9 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | `def_finite_sum_of_matrices_from_index_zero` | 添字が 0 から始まる行列の有限和 | Finite sum of matrices with indices starting at 0 |
 | `def_matrix_anticommutator` | 行列の反交換子 | Anticommutator of matrices |
 | `def_finite_product_of_matrices` | 行列の有限積 | Finite product of matrices |
-| `def_sum_over_binary_words` | $\{0,1\}^{r}$ の上の行列の和 | Sum of matrices over $\{0,1\}^{r}$ |
-| `def_sum_over_binary_words_of_complex_numbers` | $\{0,1\}^{r}$ の上の複素数の和 | Sum of complex numbers over $\{0,1\}^{r}$ |
-| `def_sum_over_binary_words_of_real_numbers` | $\{0,1\}^{r}$ の上の実数の和 | Sum of real numbers over $\{0,1\}^{r}$ |
+| `def_sum_over_binary_words` | $\{0,1\}^{r}$ の上の行列の和 | $\{0,1\}^{r}$: sum of matrices over it |
+| `def_sum_over_binary_words_of_complex_numbers` | $\{0,1\}^{r}$ の上の複素数の和 | $\{0,1\}^{r}$: sum of complex numbers over it |
+| `def_sum_over_binary_words_of_real_numbers` | $\{0,1\}^{r}$ の上の実数の和 | $\{0,1\}^{r}$: sum of real numbers over it |
 | `def_finite_product_of_matrices_omitting_one_index` | 一つの添字を除いた行列の有限積 | Finite product of matrices omitting one index |
 | `def_kronecker` | クロネッカー積（2 次の複素行列・2 次元数ベクトルの M 個の積） | Kronecker product (a product of M complex matrices of order 2 or of M two-dimensional column vectors) |
 | `def_matrix_transpose` | 行列の転置 | Transpose of a matrix |
