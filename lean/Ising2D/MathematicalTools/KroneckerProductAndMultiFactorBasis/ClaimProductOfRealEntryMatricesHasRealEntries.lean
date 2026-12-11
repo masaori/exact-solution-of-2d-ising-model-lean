@@ -41,9 +41,11 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 namespace Ising2D
 
 /-- **人手 `product_of_real_entry_matrices_has_real_entries`**: `A ∈ Mat(m,n,ℂ)`・`B ∈ Mat(n,p,ℂ)`（`n ≥ 1`）の成分がすべて実数なら、`AB` の成分もすべて実数。 -/
-theorem matrix_mul_hasRealEntries {m n p : ℕ} [Nonempty (Fin n)]
+theorem matrix_mul_hasRealEntries {m n p : ℕ} [Nonempty (Fin n)] {hm : 1 ≤ Fintype.card (Fin m)}
+    {hn : 1 ≤ Fintype.card (Fin n)} {hp : 1 ≤ Fintype.card (Fin p)}
     (A : Matrix (Fin m) (Fin n) ℂ) (B : Matrix (Fin n) (Fin p) ℂ)
-    (hA : MatrixHasRealEntries A) (hB : MatrixHasRealEntries B) : MatrixHasRealEntries (A * B) := by
+    (hA : MatrixHasRealEntries hm hn A) (hB : MatrixHasRealEntries hn hp B) :
+    MatrixHasRealEntries hm hp (A * B) := by
   intro i k
   choose s hs using fun j => hA i j                                         -- 仮定（`def_matrix_with_real_entries`）から各 `j` の `s_j`
   choose t ht using fun j => hB j k                                         -- 仮定（`def_matrix_with_real_entries`）から各 `j` の `t_j`
@@ -58,14 +60,16 @@ theorem matrix_mul_hasRealEntries {m n p : ℕ} [Nonempty (Fin n)]
         real_inclusion_of_finite_sum_fintype _                              -- `real_inclusion_preserves_finite_sum`（`m → n`, `r_j → s_jt_j`）
 
 /-- **`product_of_real_entry_matrices_has_real_entries` の `Mat(2^M, ℂ)` の版**（Lean だけの段。冒頭の説明を見よ）。 -/
-theorem matrix_mul_hasRealEntries_tensorPow {M : ℕ} (A B : TensorPow M)
-    (hA : MatrixHasRealEntries A) (hB : MatrixHasRealEntries B) : MatrixHasRealEntries (A * B) := by
+theorem matrix_mul_hasRealEntries_tensorPow {M : ℕ} {hd : 1 ≤ Fintype.card (Conf M)} (A B : TensorPow M)
+    (hA : MatrixHasRealEntries hd hd A) (hB : MatrixHasRealEntries hd hd B) :
+    MatrixHasRealEntries hd hd (A * B) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  have hn := card_fin_is_at_least_one_of_mem (hord (Classical.arbitrary (Conf M))).choose
   haveI : Nonempty (Fin n) := ⟨(hord (Classical.arbitrary (Conf M))).choose⟩
   let A' : Matrix (Fin n) (Fin n) ℂ := fun i k => A (σ i) (σ k)
   let B' : Matrix (Fin n) (Fin n) ℂ := fun i k => B (σ i) (σ k)
-  have hA' : MatrixHasRealEntries A' := fun i k => hA (σ i) (σ k)
-  have hB' : MatrixHasRealEntries B' := fun i k => hB (σ i) (σ k)
+  have hA' : MatrixHasRealEntries hn hn A' := fun i k => hA (σ i) (σ k)
+  have hB' : MatrixHasRealEntries hn hn B' := fun i k => hB (σ i) (σ k)
   intro I K
   obtain ⟨s, hs⟩ := hord I
   obtain ⟨t, ht⟩ := hord K

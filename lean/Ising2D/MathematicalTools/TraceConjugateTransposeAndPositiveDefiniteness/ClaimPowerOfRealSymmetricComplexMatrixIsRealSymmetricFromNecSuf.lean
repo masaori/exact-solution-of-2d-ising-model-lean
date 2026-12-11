@@ -16,8 +16,8 @@ namespace Ising2D
 variable {M : ℕ}
 
 /-- `power_of_real_symmetric_complex_matrix_is_real_symmetric` を `NecSuf.pow_entries_mem_and_transpose_eq'` の特殊化として得る。 -/
-theorem power_of_real_symmetric_complex_matrix_is_real_symmetric_of_necSuf (A : TensorPow M)
-    (hA : MatrixIsRealSymmetric A) (p : ℕ) : MatrixIsRealSymmetric (A ^ p) :=
+theorem power_of_real_symmetric_complex_matrix_is_real_symmetric_of_necSuf {hd : 1 ≤ Fintype.card (Conf M)} (A : TensorPow M)
+    (hA : MatrixIsRealSymmetric hd A) (p : ℕ) : MatrixIsRealSymmetric hd (A ^ p) :=
   NecSuf.pow_entries_mem_and_transpose_eq' (fun w : ℂ => ∃ r : ℝ, w = (r : ℂ))
     ⟨0, Complex.ofReal_zero.symm⟩ ⟨1, Complex.ofReal_one.symm⟩
     real_image_mul_closed real_image_add_closed A hA.1 hA.2 p

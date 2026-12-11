@@ -16,8 +16,8 @@ open Matrix
 
 /-- `hermitian_and_transpose_invariant_matrix_is_real_symmetric` を
 `NecSuf.star_fixed_entries_of_hermitian_symmetric` の特殊化として得る。 -/
-theorem hermitian_and_transpose_invariant_matrix_is_real_symmetric_of_necSuf {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ)
-    (hH : Aᴴ = A) (hT : Aᵀ = A) : MatrixIsRealSymmetric A :=
+theorem hermitian_and_transpose_invariant_matrix_is_real_symmetric_of_necSuf {n : ℕ} (hn : 1 ≤ Fintype.card (Fin n))
+    (A : Matrix (Fin n) (Fin n) ℂ) (hH : Aᴴ = A) (hT : Aᵀ = A) : MatrixIsRealSymmetric hn A :=
   NecSuf.star_fixed_entries_of_hermitian_symmetric (fun w : ℂ => ∃ r : ℝ, w = (r : ℂ))
     exists_real_of_star_eq A hH hT
 

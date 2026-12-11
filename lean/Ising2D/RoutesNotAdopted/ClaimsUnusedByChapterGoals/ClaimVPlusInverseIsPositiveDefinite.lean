@@ -43,7 +43,7 @@ theorem S2_isHermitian {K2star : ℂ} (hK2 : star K2star = K2star) :
 Lean の `hEinv` は `V_plus_is_invertible` の Step 1 の `E_+E_- = I`（`expHalfS1plus_mul_expNegHalfS1plus`）を引く。この 1 点はノートと一対一でない。 -/
 theorem VPlusInv_posDef {K1 K2star : ℂ} {s2 : ℝ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2) :
-    IsPositiveDefiniteTensorPow (VPlusInv M K1 s2 K2star) := by
+    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlusInv M K1 s2 K2star) := by
   set E := matExp (-((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))) with hE
   set B := matExp (-((Complex.I * K2star) • H2 M)) with hB
   -- Step 2: `-\tfrac12 S_1^{(+)}` はエルミート
@@ -58,7 +58,7 @@ theorem VPlusInv_posDef {K1 K2star : ℂ} {s2 : ℝ}
   have hEherm : E.IsHermitian := by
     rw [hE, matExp]
     -- `exp_hermitian_is_positive_definite`（`S → -½S_1^{(+)}`）で正定値、`def_hermitian_positive_definite` よりとくにエルミート
-    exact (posDef_exp_of_isHermitian hS1).1
+    exact (posDef_exp_of_isHermitian (card_conf_is_at_least_one M) hS1).1
   -- Step 2: `E' := exp(½S_1^{(+)})` は `E'E = I` を満たす（`V_plus_is_invertible` の Step 1 の `E_+E_- = I`）
   have hEinv : matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)) * E = 1 := by
     rw [hE]
@@ -68,13 +68,13 @@ theorem VPlusInv_posDef {K1 K2star : ℂ} {s2 : ℝ}
     have h : (-((Complex.I * K2star) • H2 M))ᴴ = -((Complex.I * K2star) • H2 M) := by
       rw [Matrix.conjTranspose_neg, (matrix_conf_isHermitian_iff _).1 (S2_isHermitian hK2)]
     exact (matrix_conf_isHermitian_iff _).2 h
-  have hBpos : IsPositiveDefiniteTensorPow B := by
+  have hBpos : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) B := by
     rw [hB, matExp]
-    exact posDef_exp_of_isHermitian hS2
+    exact posDef_exp_of_isHermitian (card_conf_is_at_least_one M) hS2
   -- Step 3: `E^*(BE)` は正定値（`congruence_preserves_positive_definite` の `Mat(2^M, ℂ)` の場合の具体版
   -- `congruence_preserves_positive_definite_tensorPow`、`A → B`, `B → E`, `B' → E'`）、`(E^*B)E = E^*(BE)`（`mat_mult_associative`）、
   -- `E^* = E`（`def_hermitian_positive_definite` のエルミートの定義）
-  have hEBE : IsPositiveDefiniteTensorPow (Eᴴ * B * E) := by
+  have hEBE : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (Eᴴ * B * E) := by
     rw [Matrix.mul_assoc]                                                         -- `mat_mult_associative`
     exact congruence_preserves_positive_definite_tensorPow hBpos hEinv            -- `congruence_preserves_positive_definite`
   rw [(matrix_conf_isHermitian_iff E).1 hEherm] at hEBE

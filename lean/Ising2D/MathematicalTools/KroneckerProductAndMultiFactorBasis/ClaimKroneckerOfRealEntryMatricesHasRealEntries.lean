@@ -26,7 +26,9 @@ namespace Ising2D
 
 /-- **人手 `kronecker_of_real_entry_matrices_has_real_entries`**: `A_1, …, A_M` の成分がすべて実数なら、`A_1⊠⋯⊠A_M` の成分もすべて実数。 -/
 theorem siteProd_hasRealEntries {n : ℕ} (x : Fin (n + 1) → Matrix (Fin 2) (Fin 2) ℂ)
-    (hx : ∀ k, MatrixHasRealEntries (x k)) : MatrixHasRealEntries (siteProd (n + 1) x) := by
+    (hd : 1 ≤ Fintype.card (Conf (n + 1)))
+    (hx : ∀ k, MatrixHasRealEntries card_fin_two_is_at_least_one card_fin_two_is_at_least_one (x k)) :
+    MatrixHasRealEntries hd hd (siteProd (n + 1) x) := by
   intro s t
   obtain ⟨r, hr⟩ := finite_product_of_real_inclusions_is_real n (fun k => x k (s k) (t k))
     (fun k => hx k (s k) (t k))     -- 各 `k` の `r_k` と `finite_product_of_real_inclusions_is_real`（`m → M`, `j → k`, `z_j → (A_k)_{i_kj_k}`, `r_j → r_k`）

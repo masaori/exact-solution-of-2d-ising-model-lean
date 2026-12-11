@@ -39,8 +39,10 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Tenso
 namespace Ising2D
 
 /-- **人手 `sum_of_real_entry_matrices_has_real_entries`**: `A`・`B` の成分がすべて実数なら、`A + B` の成分もすべて実数。 -/
-theorem matrix_add_hasRealEntries {α β : Type*} (A B : Matrix α β ℂ)
-    (hA : MatrixHasRealEntries A) (hB : MatrixHasRealEntries B) : MatrixHasRealEntries (A + B) := by
+theorem matrix_add_hasRealEntries {α β : Type*} [Fintype α] [Fintype β] {hm : 1 ≤ Fintype.card α}
+    {hn : 1 ≤ Fintype.card β} (A B : Matrix α β ℂ)
+    (hA : MatrixHasRealEntries hm hn A) (hB : MatrixHasRealEntries hm hn B) :
+    MatrixHasRealEntries hm hn (A + B) := by
   intro p q
   obtain ⟨s, hs⟩ := hA p q                                                  -- 仮定（`def_matrix_with_real_entries`）から `s`
   obtain ⟨t, ht⟩ := hB p q                                                  -- 仮定（`def_matrix_with_real_entries`）から `t`
@@ -63,8 +65,10 @@ theorem matrix_sub_eq_add_real_neg_one_smul {m n : ℕ} (A B : Matrix (Fin m) (F
         rw [Complex.ofReal_neg, Complex.ofReal_one]                         -- `inclusion_rr_to_cc` の略記 `-1_ℂ = ι(-1)`
 
 /-- **人手 `difference_of_real_entry_matrices_has_real_entries`**（添字 `Fin m`）: `A`・`B` の成分がすべて実数なら、`A - B` の成分もすべて実数。 -/
-theorem matrix_sub_hasRealEntries {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℂ)
-    (hA : MatrixHasRealEntries A) (hB : MatrixHasRealEntries B) : MatrixHasRealEntries (A - B) := by
+theorem matrix_sub_hasRealEntries {m n : ℕ} {hm : 1 ≤ Fintype.card (Fin m)} {hn : 1 ≤ Fintype.card (Fin n)}
+    (A B : Matrix (Fin m) (Fin n) ℂ)
+    (hA : MatrixHasRealEntries hm hn A) (hB : MatrixHasRealEntries hm hn B) :
+    MatrixHasRealEntries hm hn (A - B) := by
   have hnB := real_smul_hasRealEntries (-1) B hB          -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → -1`）
   have hsum := matrix_add_hasRealEntries A _ hA hnB       -- `sum_of_real_entry_matrices_has_real_entries`（`B → (-1)_ℂB`）
   rw [matrix_sub_eq_add_real_neg_one_smul A B]            -- 上の鎖
@@ -74,8 +78,9 @@ theorem matrix_sub_hasRealEntries {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℂ)
 番号 `ν^{-1}` で読んだ `Fin n` の行列 `numberedMatrix σ A` の成分がすべて実数であることと同じ（`ν` は全単射）。 -/
 theorem matrixHasRealEntries_iff_numberedMatrix {M n : ℕ} {σ : Fin n → Conf M}
     (hord : ∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k)
-    (hσ : ∀ k, kroneckerNumbering (σ k) = finIndexToZZ n k) (A : TensorPow M) :
-    MatrixHasRealEntries A ↔ MatrixHasRealEntries (numberedMatrix σ A) := by
+    (hσ : ∀ k, kroneckerNumbering (σ k) = finIndexToZZ n k) (hd : 1 ≤ Fintype.card (Conf M))
+    (hn : 1 ≤ Fintype.card (Fin n)) (A : TensorPow M) :
+    MatrixHasRealEntries hd hd A ↔ MatrixHasRealEntries hn hn (numberedMatrix σ A) := by
   -- `𝓘_M` のどの元も、ある番号 `k` の `ν^{-1}(k)` である
   have hsurj : ∀ I : Conf M, ∃ k : Fin n, σ k = I := fun I => by
     obtain ⟨k, hk⟩ := hord I
@@ -91,19 +96,22 @@ theorem matrixHasRealEntries_iff_numberedMatrix {M n : ℕ} {σ : Fin n → Conf
 
 /-- **人手 `difference_of_real_entry_matrices_has_real_entries`**（`TensorPow M`）: `A`・`B` の成分がすべて実数なら、`A - B` の成分もすべて実数。
 番号 `ν^{-1}` で読んだ `Fin n` の行列について `Mat(n, ℂ)` の具体版 `matrix_sub_hasRealEntries` の `m, n → 2^M` を引く。 -/
-theorem sub_hasRealEntries_tensorPow {M : ℕ} (A B : TensorPow M)
-    (hA : MatrixHasRealEntries A) (hB : MatrixHasRealEntries B) : MatrixHasRealEntries (A - B) := by
+theorem sub_hasRealEntries_tensorPow {M : ℕ} {hd : 1 ≤ Fintype.card (Conf M)} (A B : TensorPow M)
+    (hA : MatrixHasRealEntries hd hd A) (hB : MatrixHasRealEntries hd hd B) :
+    MatrixHasRealEntries hd hd (A - B) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
-  have hreal := matrixHasRealEntries_iff_numberedMatrix hord hσ
+  have hreal := matrixHasRealEntries_iff_numberedMatrix hord hσ hd
+    (card_fin_is_at_least_one_of_mem (hord (Classical.arbitrary (Conf M))).choose)
   have h := matrix_sub_hasRealEntries _ _ ((hreal A).1 hA) ((hreal B).1 hB)  -- 主張の `m, n → 2^M`
   rw [← numberedMatrix_sub] at h                                            -- `def_matrix_difference`（番号で読む）
   exact (hreal (A - B)).2 h
 
 /-- **人手 `finite_sum_of_real_entry_matrices_has_real_entries`**: `X_1, …, X_{r+1}` の成分がすべて実数なら、
 `Σ_{j=1}^{r+1} X_j` の成分もすべて実数（人手の `r` は Lean の `r + 1`）。`r` についての帰納法。 -/
-theorem finite_sum_hasRealEntries {α β : Type*} :
-    ∀ (r : ℕ) (X : Fin (r + 1) → Matrix α β ℂ), (∀ j, MatrixHasRealEntries (X j)) →
-      MatrixHasRealEntries (∑ j, X j)
+theorem finite_sum_hasRealEntries {α β : Type*} [Fintype α] [Fintype β] {hm : 1 ≤ Fintype.card α}
+    {hn : 1 ≤ Fintype.card β} :
+    ∀ (r : ℕ) (X : Fin (r + 1) → Matrix α β ℂ), (∀ j, MatrixHasRealEntries hm hn (X j)) →
+      MatrixHasRealEntries hm hn (∑ j, X j)
   | 0, X, hX => by
     rw [Fin.sum_univ_one]                                 -- `def_finite_sum_of_matrices`（`Σ_{j=1}^{1} X_j = X_1`）
     exact hX 0                                            -- 仮定

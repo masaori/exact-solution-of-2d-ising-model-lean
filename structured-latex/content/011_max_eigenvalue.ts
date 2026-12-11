@@ -73,7 +73,7 @@ export default defineBlocks([
     kind: "definition",
     title: { text: "実数の行列が対称であること" },
     labels: ["def_real_symmetric_matrix"],
-    lean: ["Ising2D.real_matrix_isSymm_iff"],
+    lean: ["Ising2D.RealMatrixIsSymmetric"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),

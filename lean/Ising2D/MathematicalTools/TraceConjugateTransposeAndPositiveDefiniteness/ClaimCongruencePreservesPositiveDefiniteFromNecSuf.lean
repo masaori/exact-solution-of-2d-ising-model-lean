@@ -56,8 +56,9 @@ theorem congruence_preserves_positive_definite_of_necSuf {n : ℕ} {A B B' : Mat
     NecSuf.congruence_preserves_pos' (fun z => ∃ r : ℝ, 0 < r ∧ z = realInclusionAddHom r) hB hA.2⟩
 
 /-- `congruence_preserves_positive_definite` の `TensorPow M` の具体版を、必要十分版の添字 `Conf M` の特殊化として得る。 -/
-theorem congruence_preserves_positive_definite_tensorPow_of_necSuf {M : ℕ} {A B B' : TensorPow M}
-    (hA : IsPositiveDefiniteTensorPow A) (hB : B' * B = 1) : IsPositiveDefiniteTensorPow (Bᴴ * (A * B)) :=
+theorem congruence_preserves_positive_definite_tensorPow_of_necSuf {M : ℕ} {hd : 1 ≤ Fintype.card (Conf M)}
+    {A B B' : TensorPow M} (hA : IsPositiveDefiniteTensorPow hd A) (hB : B' * B = 1) :
+    IsPositiveDefiniteTensorPow hd (Bᴴ * (A * B)) :=
   ⟨NecSuf.congruence_isHermitian' hA.1 B,
     NecSuf.congruence_preserves_pos' (fun z => ∃ r : ℝ, 0 < r ∧ z = realInclusionAddHom r) hB hA.2⟩
 

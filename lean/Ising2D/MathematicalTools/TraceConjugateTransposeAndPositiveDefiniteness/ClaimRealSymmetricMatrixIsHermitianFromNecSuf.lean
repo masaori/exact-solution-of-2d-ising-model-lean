@@ -13,7 +13,8 @@ import Ising2D.NecSuf.HermitianOfStarFixedSymmetricEntries
 namespace Ising2D
 
 /-- `real_symmetric_isHermitian` を `NecSuf.hermitian_of_star_fixed_symmetric_entries` の特殊化として得る。 -/
-theorem real_symmetric_isHermitian_of_necSuf {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (hA : MatrixIsRealSymmetric A) :
+theorem real_symmetric_isHermitian_of_necSuf {n : ℕ} {hn : 1 ≤ Fintype.card (Fin n)} (A : Matrix (Fin n) (Fin n) ℂ)
+    (hA : MatrixIsRealSymmetric hn A) :
     A.IsHermitian :=
   NecSuf.hermitian_of_star_fixed_symmetric_entries (fun w : ℂ => ∃ r : ℝ, w = (r : ℂ))
     (by rintro w ⟨r, rfl⟩; exact complex_conjugate_of_real_inclusion r) A hA.1 hA.2

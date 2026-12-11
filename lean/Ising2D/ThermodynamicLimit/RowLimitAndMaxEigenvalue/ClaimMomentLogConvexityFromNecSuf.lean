@@ -21,7 +21,7 @@ open Matrix
 variable {M : ℕ}
 
 /-- 必要十分版のモーメント `⟪x, W^kx⟫`（`matBilin 1`・`mulVecLin`）は、具体版の `m_k := x^⊤(W_ℝ)^kx`。 -/
-theorem momentWReal_eq_necSuf_moment (W : TensorPow M) (hW : MatrixIsRealSymmetric W)
+theorem momentWReal_eq_necSuf_moment {hd : 1 ≤ Fintype.card (Conf M)} (W : TensorPow M) (hW : MatrixIsRealSymmetric hd W)
     (x : Conf M → ℝ) (k : ℕ) :
     momentWReal W hW x k
       = matBilin (1 : Matrix (Conf M) (Conf M) ℝ) x
@@ -30,14 +30,14 @@ theorem momentWReal_eq_necSuf_moment (W : TensorPow M) (hW : MatrixIsRealSymmetr
   rfl
 
 /-- **人手 `moment_log_convexity` を必要十分版から得たもの**（具体版 `moment_log_convexity` と同じ結論。具体版は本文どおり半正定値性も仮定に取るが、ここでは正定値性から従うので取らない）。 -/
-theorem moment_log_convexity_of_necSuf (W : TensorPow M) (hW : MatrixIsRealSymmetric W)
-    (hWRsymm : (realMatrixOfRealEntries W hW.1).IsSymm)
+theorem moment_log_convexity_of_necSuf {hd : 1 ≤ Fintype.card (Conf M)} (W : TensorPow M) (hW : MatrixIsRealSymmetric hd W)
+    (hWRsymm : RealMatrixIsSymmetric hd (realMatrixOfRealEntries W hW.1))
     (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)
     {x : Conf M → ℝ} (hx : vecNorm x = 1) :
     (∀ k : ℕ, 0 < momentWReal W hW x k)
       ∧ ∀ k : ℕ, 1 ≤ k →
           momentWReal W hW x k ^ 2 ≤ momentWReal W hW x (k - 1) * momentWReal W hW x (k + 1) := by
-  have hpair := isPdPair_of_matrix hWRsymm hpd
+  have hpair := isPdPair_of_matrix (Matrix.IsSymm.ext fun i j => hWRsymm.entry_symm j i) hpd
   refine ⟨fun k => ?_, fun k hk => ?_⟩
   · rw [momentWReal_eq_necSuf_moment]
     exact hpair.moment_pos (ne_zero_of_unit_norm hx) k

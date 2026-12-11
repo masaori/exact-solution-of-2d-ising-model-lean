@@ -49,7 +49,9 @@ theorem identity_matrix_two_eq_ofReal :
         rw [Complex.ofReal_one, Complex.ofReal_zero]                  -- `inclusion_rr_to_cc` の略記 `1_ℂ = ι(1)`, `0_ℂ = ι(0)` を各成分へ
 
 /-- **人手 `identity_matrix_of_order_two_has_real_entries`**: `I_{Mat(2,ℂ)}` の成分はすべて実数。 -/
-theorem identity_matrix_two_hasRealEntries : MatrixHasRealEntries (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+theorem identity_matrix_two_hasRealEntries :
+    MatrixHasRealEntries card_fin_two_is_at_least_one card_fin_two_is_at_least_one
+      (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
   intro p q
   refine ⟨(!![(1 : ℝ), 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) p q, ?_⟩
   rw [identity_matrix_two_eq_ofReal]
@@ -64,7 +66,8 @@ theorem pauliX_eq_ofReal :
         rw [Complex.ofReal_zero, Complex.ofReal_one]                  -- `inclusion_rr_to_cc` の略記 `0_ℂ = ι(0)`, `1_ℂ = ι(1)` を各成分へ
 
 /-- **人手 `pauli_x_has_real_entries`**: `σ^x` の成分はすべて実数。 -/
-theorem pauliX_hasRealEntries : MatrixHasRealEntries pauliX := by
+theorem pauliX_hasRealEntries :
+    MatrixHasRealEntries card_fin_two_is_at_least_one card_fin_two_is_at_least_one pauliX := by
   intro p q
   refine ⟨(!![(0 : ℝ), 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ) p q, ?_⟩
   rw [pauliX_eq_ofReal]
@@ -80,7 +83,8 @@ theorem pauliZ_eq_ofReal :
                                                                        -- `inclusion_rr_to_cc` の略記 `1_ℂ = ι(1)`, `0_ℂ = ι(0)`, `-1_ℂ = ι(-1)` を各成分へ
 
 /-- **人手 `pauli_z_has_real_entries`**: `σ^z` の成分はすべて実数。 -/
-theorem pauliZ_hasRealEntries : MatrixHasRealEntries pauliZ := by
+theorem pauliZ_hasRealEntries :
+    MatrixHasRealEntries card_fin_two_is_at_least_one card_fin_two_is_at_least_one pauliZ := by
   intro p q
   refine ⟨(!![(1 : ℝ), 0; 0, -1] : Matrix (Fin 2) (Fin 2) ℝ) p q, ?_⟩
   rw [pauliZ_eq_ofReal]
@@ -116,7 +120,8 @@ theorem pauliYReal_eq_ofReal :
                                                                        -- `inclusion_rr_to_cc` の略記 `0_ℂ = ι(0)`, `-1_ℂ = ι(-1)`, `1_ℂ = ι(1)` を各成分へ
 
 /-- **人手 `real_factor_of_pauli_y_has_real_entries`**: `R^y` の成分はすべて実数。 -/
-theorem pauliYReal_hasRealEntries : MatrixHasRealEntries pauliYReal := by
+theorem pauliYReal_hasRealEntries :
+    MatrixHasRealEntries card_fin_two_is_at_least_one card_fin_two_is_at_least_one pauliYReal := by
   intro p q
   refine ⟨(!![(0 : ℝ), -1; 1, 0] : Matrix (Fin 2) (Fin 2) ℝ) p q, ?_⟩
   rw [pauliYReal_eq_ofReal]

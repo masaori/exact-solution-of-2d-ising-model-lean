@@ -26,7 +26,9 @@ theorem finite_product_of_real_inclusions_is_real_of_necSuf (m : ℕ) (z : Fin (
 
 /-- `siteProd_hasRealEntries` を `NecSuf.kroneckerProdOf_entries_mem` の特殊化として得る。 -/
 theorem siteProd_hasRealEntries_of_necSuf {n : ℕ} (x : Fin (n + 1) → Matrix (Fin 2) (Fin 2) ℂ)
-    (hx : ∀ k, MatrixHasRealEntries (x k)) : MatrixHasRealEntries (siteProd (n + 1) x) := by
+    (hd : 1 ≤ Fintype.card (Conf (n + 1)))
+    (hx : ∀ k, MatrixHasRealEntries card_fin_two_is_at_least_one card_fin_two_is_at_least_one (x k)) :
+    MatrixHasRealEntries hd hd (siteProd (n + 1) x) := by
   rw [siteProd_eq_kroneckerProdOf]
   exact NecSuf.kroneckerProdOf_entries_mem (fun w : ℂ => ∃ r : ℝ, w = (r : ℂ)) real_image_mul_closed x hx
 

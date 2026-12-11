@@ -8,7 +8,7 @@
 （`Ising2D/NecSuf/RayleighMoments.lean`）
 
 具体版 `rayleigh_bounds_operator_norm`・`rayleigh_bounds_operator_norm_pow` は、人手証明の鎖を同じ順に書いた証明である。
-人手の `W_ℝ`（`def_W_real`）は、ここでは仮定 `W.IsSymm`（人手 `W_real_is_symmetric`）と半正定値性 `hpsd`
+人手の `W_ℝ`（`def_W_real`）は、ここでは仮定 `RealMatrixIsSymmetric hn W`（人手 `W_real_is_symmetric`）と半正定値性 `hpsd`
 （人手 `W_real_is_positive_semidefinite`）と `c(M_col) > 0`（人手 `def_rayleigh_sup`）を持つ実行列 `W : Matrix n n ℝ` で表す。
 本文の `W_ℝ` に当てたものは `PhysicalPartitionFunctionSandwich.lean` の `rayleigh_bounds_operator_norm_pow_physical` である。
 
@@ -77,7 +77,8 @@ theorem vecNorm_mulVec_sq_eq_bilinear (W : Matrix n n ℝ) (x : n → ℝ) :
     _ = y ⬝ᵥ W *ᵥ x := (dotProduct_mulVec_eq_real_bilinear_value y x W).symm  -- 6 行目: `def_real_bilinear_value`（`x → y`、`y → x`）
 
 /-- **`‖W_ℝx‖ ≤ c(M)‖x‖`**（人手証明 `rayleigh_bounds_operator_norm` の前半。鎖を人手と同じ順に書いた具体版）。 -/
-theorem rayleigh_bounds_operator_norm {W : Matrix n n ℝ} (hW : W.IsSymm)
+theorem rayleigh_bounds_operator_norm {W : Matrix n n ℝ}
+    {hn : 1 ≤ Fintype.card n} (hW : RealMatrixIsSymmetric hn W)
     (hpsd : ∀ u : n → ℝ, 0 ≤ u ⬝ᵥ W *ᵥ u) (hc : 0 < rayleighSup W) (x : n → ℝ) :
     vecNorm (W *ᵥ x) ≤ rayleighSup W * vecNorm x := by
   set c := rayleighSup W with hcdef                                           -- `c := c(M_col) ∈ ℝ_{>0}`（`def_rayleigh_sup`。仮定 `hc`）
@@ -111,7 +112,8 @@ theorem rayleigh_bounds_operator_norm {W : Matrix n n ℝ} (hW : W.IsSymm)
       (mul_nonneg hc.le (vecNorm_nonneg x)) h3                                -- `nonnegative_real_order_from_squares`（`u → ‖W_ℝx‖`、`v → c‖x‖`）
 
 /-- **`‖(W_ℝ)^k x‖ ≤ c(M)^k ‖x‖`**（人手証明の帰納法の部分。`k = 0` の 3 行と帰納法の 5 行）。 -/
-theorem rayleigh_bounds_operator_norm_pow {W : Matrix n n ℝ} (hW : W.IsSymm)
+theorem rayleigh_bounds_operator_norm_pow {W : Matrix n n ℝ}
+    {hn : 1 ≤ Fintype.card n} (hW : RealMatrixIsSymmetric hn W)
     (hpsd : ∀ u : n → ℝ, 0 ≤ u ⬝ᵥ W *ᵥ u) (hc : 0 < rayleighSup W) (k : ℕ) (x : n → ℝ) :
     vecNorm (W ^ k *ᵥ x) ≤ rayleighSup W ^ k * vecNorm x := by
   induction k generalizing x with

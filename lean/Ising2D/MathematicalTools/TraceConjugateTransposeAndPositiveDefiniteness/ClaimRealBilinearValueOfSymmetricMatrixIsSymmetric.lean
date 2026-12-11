@@ -13,8 +13,9 @@
 
 - 人手の `x^⊤Py`（`def_real_bilinear_value` の `Σ_kΣ_l (x_kP_kl)y_l`）は Lean の `x ⬝ᵥ P *ᵥ y` で、
   `dotProduct_mulVec_eq_real_bilinear_value`（`RealMatrixBilinearFormAndNorm.lean`）が人手の和の形へ開く。
-- 人手の「`P` が対称」（`def_real_symmetric_matrix` の `P_kl = P_lk`）は Lean の `Matrix.IsSymm`（`P^⊤ = P`）で、
-  両者の一致を `real_matrix_isSymm_iff`（`def_real_symmetric_matrix` の具体版）で述べ、成分の等式はこれで引く。
+- 人手の「`P` が対称」（`def_real_symmetric_matrix` の `P_kl = P_lk`）は Lean の `RealMatrixIsSymmetric`（本ファイルで定義する
+  `def_real_symmetric_matrix` の具体版）で、成分の等式はその欄 `entry_symm` で引く。人手の定義は `n ∈ ℤ_{≥1}` を前提に置くので、
+  `RealMatrixIsSymmetric` も添字の型の元の個数が 1 以上であることを引数に取る。
 - 人手の和の添字 `{1, …, n}` は Lean では有限型 `n` で、二重和の順序の入れ替えは `_fintype` 版を引く。
 - 人手 `psd_cauchy_schwarz` の `q(t)` の展開の 6 行目はこの主張を引き、その具体版 `Ising2D.psd_cauchy_schwarz`
   （`ClaimPsdCauchySchwarz.lean`）も本ファイルの定理を引く。
@@ -35,14 +36,16 @@ open Matrix
 
 variable {n : Type*} [Fintype n]
 
-/-- **`def_real_symmetric_matrix`**: `P ∈ Mat(n, ℝ)` について、Lean の `Matrix.IsSymm`（`P^⊤ = P`）は人手の
-「すべての `k, l` について `P_kl = P_lk`」と同値である。 -/
-theorem real_matrix_isSymm_iff (P : Matrix n n ℝ) : P.IsSymm ↔ ∀ k l, P k l = P l k :=
-  ⟨fun h k l => h.apply l k, fun h => Matrix.IsSymm.ext fun i j => h j i⟩
+/-- **`def_real_symmetric_matrix`**: 添字の型 `n` の元の個数が 1 以上（人手の `n ∈ ℤ_{≥1}`）のとき、`P ∈ Mat(n, ℝ)` が
+対称であるとは、すべての `k, l` について `P_kl = P_lk` が成り立つことである。 -/
+structure RealMatrixIsSymmetric {n : Type*} [Fintype n] (_hn : 1 ≤ Fintype.card n) (P : Matrix n n ℝ) : Prop where
+  /-- すべての `k, l` について `P_kl = P_lk`。 -/
+  entry_symm : ∀ k l, P k l = P l k
 
 /-- **人手 `real_bilinear_value_of_symmetric_matrix_is_symmetric`**: `P` が対称なら、すべての `u, v` で
 `u^⊤Pv = v^⊤Pu`（人手の 7 行の鎖と 1 対 1）。 -/
-theorem real_bilinear_value_of_symmetric_matrix_is_symmetric (P : Matrix n n ℝ) (hP : P.IsSymm)
+theorem real_bilinear_value_of_symmetric_matrix_is_symmetric {hn : 1 ≤ Fintype.card n} (P : Matrix n n ℝ)
+    (hP : RealMatrixIsSymmetric hn P)
     (u v : n → ℝ) :
     u ⬝ᵥ P *ᵥ v = v ⬝ᵥ P *ᵥ u :=
   calc u ⬝ᵥ P *ᵥ v
@@ -50,7 +53,7 @@ theorem real_bilinear_value_of_symmetric_matrix_is_symmetric (P : Matrix n n ℝ
         dotProduct_mulVec_eq_real_bilinear_value u v P                -- `def_real_bilinear_value`（`x → u`、`y → v`）
     _ = ∑ k, ∑ l, u k * P l k * v l :=
         Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by
-          rw [(real_matrix_isSymm_iff P).1 hP k l]                                          -- `def_real_symmetric_matrix`（`P_kl = P_lk`）を各項へ
+          rw [hP.entry_symm k l]                                                -- `def_real_symmetric_matrix`（`P_kl = P_lk`）を各項へ
     _ = ∑ k, ∑ l, v l * (u k * P l k) :=
         Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ =>
           mul_comm (u k * P l k) (v l)                               -- ℝ の乗法の可換律 `(u_kP_lk)v_l = v_l(u_kP_lk)` を各項へ

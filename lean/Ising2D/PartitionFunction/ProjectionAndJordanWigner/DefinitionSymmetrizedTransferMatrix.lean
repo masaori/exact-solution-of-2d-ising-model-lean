@@ -24,7 +24,6 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowTraceIsCyclic
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
-import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 
 set_option linter.unusedSectionVars false
@@ -40,20 +39,6 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- 人手証明の `W := V₁^{1/2} V₂ V₁^{1/2}`（`B = V₁^{1/2}`）。 -/
 def symTransfer (B V2 : Matrix n n ℝ) : Matrix n n ℝ := B * V2 * B
-
-/-! ## 行列の大きさ `d := 2_ℤ^{M_col}`
-
-本文は `V_1, V_2, V_1^{1/2}, W` を `Mat(d,ℂ)` の元とし、行列の大きさを `d := 2_ℤ^{M_col}`（`def_power_of_integer` の `ℤ` の冪）と置いて、
-`d ∈ ℤ_{≥1}` を `power_of_two_in_integers_is_at_least_one` で示す（`Z_equals_trace_of_W`・`W_is_real_symmetric_positive_definite`・
-`W_real_is_symmetric` ほか、行の極限と最大固有値の章の主張の冒頭）。Lean の行列は添字 `Conf M` で述べるので、`d` は `Conf M` の個数
-（`card_conf_nat`）に当たる。Lean の行列の型は大きさが `1` 以上であることを要らないが、本文の冒頭の段と一対一にするため、
-各主張の具体版の冒頭でこの定理を引く。 -/
-
-/-- 本文の主張の冒頭の段「`d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one` より）」を、Lean の添字 `Conf M` で述べたもの:
-`Conf M` の個数は `2^M`（`card_conf_nat`）で、`2^M ≥ 1`（`power_of_two_in_integers_is_at_least_one`、`M → M_col`）。 -/
-theorem card_conf_eq_power_of_two_at_least_one (M : ℕ) :
-    Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M :=
-  ⟨card_conf_nat M, power_of_two_in_integers_is_at_least_one M⟩
 
 /-! ## `Z_ℂ = tr(W^{N_row})`（人手 `Z_equals_trace_of_W`）
 
@@ -128,12 +113,12 @@ theorem symmetrized_pow_succ {M : ℕ} {B V1 V2 W : TensorPow M} (hBB : B * B = 
       _ = ((B * (V2 * V1) ^ (k + 1)) * V2) * B := by rw [← pow_succ] -- `def_matrix_power` の `(V_2V_1)^{k+1} := (V_2V_1)^k(V_2V_1)`
 
 /-- **人手 `Z_equals_trace_of_W` の本体**（`Mat(2^{M_col}, ℂ)`（Lean の `TensorPow M`）の任意の `B, V_1, V_2, W` についての形。本文の `V_1, V_2, W` について全ての `n` で述べた版は無い）: `n ∈ ℤ_{≥1}` について `tr((V_1V_2)^n) = tr(W^n)`。
-証明の冒頭の `n_0 := 2_ℤ^{M_col} ∈ ℤ_{≥1}` は `card_conf_eq_power_of_two_at_least_one`。`k := n - 1` と置いて（`k + 1 = n`）、人手の 6 行と同じ段の calc で示す。`B * B = V₁`（準備 1）だけを仮定する。 -/
+`k := n - 1` と置いて（`k + 1 = n`）、人手の 6 行と同じ段の calc で示す。`B * B = V₁`（準備 1）だけを仮定する。 -/
 theorem trace_mul_pow_eq_trace_symmetrized_pow {M : ℕ} {B V1 V2 W : TensorPow M} (hBB : B * B = V1)
     (hW : W = (B * V2) * B) (N : ℕ) (hN : 1 ≤ N) :
     ((V1 * V2) ^ N).trace = (W ^ N).trace := by
   -- 証明の冒頭の `n_0 := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`B, V_1, V_2 ∈ Mat(n_0,ℂ)` は Lean の `TensorPow M`
-  have _hn0 : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
+  have _hn0 : 1 ≤ Fintype.card (Conf M) := card_conf_is_at_least_one M
   obtain ⟨k, rfl⟩ : ∃ k, N = k + 1 := ⟨N - 1, by omega⟩
   calc ((V1 * V2) ^ (k + 1)).trace
       = ((V1 * (V2 * V1) ^ k) * V2).trace := by

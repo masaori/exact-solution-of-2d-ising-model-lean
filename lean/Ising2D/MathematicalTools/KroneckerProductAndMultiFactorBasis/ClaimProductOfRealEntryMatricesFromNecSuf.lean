@@ -14,9 +14,11 @@ import Ising2D.NecSuf.ProductOfClosedEntries
 namespace Ising2D
 
 /-- `matrix_mul_hasRealEntries` を `NecSuf.mul_entries_mem` の特殊化として得る。 -/
-theorem matrix_mul_hasRealEntries_of_necSuf {m n p : ℕ} [Nonempty (Fin n)]
+theorem matrix_mul_hasRealEntries_of_necSuf {m n p : ℕ} [Nonempty (Fin n)] {hm : 1 ≤ Fintype.card (Fin m)}
+    {hn : 1 ≤ Fintype.card (Fin n)} {hp : 1 ≤ Fintype.card (Fin p)}
     (A : Matrix (Fin m) (Fin n) ℂ) (B : Matrix (Fin n) (Fin p) ℂ)
-    (hA : MatrixHasRealEntries A) (hB : MatrixHasRealEntries B) : MatrixHasRealEntries (A * B) :=
+    (hA : MatrixHasRealEntries hm hn A) (hB : MatrixHasRealEntries hn hp B) :
+    MatrixHasRealEntries hm hp (A * B) :=
   NecSuf.mul_entries_mem (fun w : ℂ => ∃ r : ℝ, w = (r : ℂ)) real_image_mul_closed real_image_add_closed
     A B hA hB
 

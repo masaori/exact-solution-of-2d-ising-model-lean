@@ -19,7 +19,7 @@
   （`RealMatrixBilinearFormAndNorm.lean`）が人手の和の形へ開く。
 - 人手の `Px`（`def_real_matrix_vector_product` の `(Px)_i = Σ_j P_ij x_j`）は Lean の `P *ᵥ x` で、成分は人手の式と `rfl` である
   （`ClaimRealMatrixVectorProductAssociativityAndIdentity.lean` と同じ）。
-- 人手の対称（`def_real_symmetric_matrix` の `P_kl = P_lk`）は Lean の `Matrix.IsSymm` で、各項へ当てる段は `Matrix.IsSymm.apply` である。
+- 人手の対称（`def_real_symmetric_matrix` の `P_kl = P_lk`）は Lean の `RealMatrixIsSymmetric` で、各項へ当てる段はその欄 `entry_symm` である。
 - `finite_sum_of_real_scalar_multiples`・`finite_double_sum_of_real_numbers_interchange` は有限型の添字の版
   `finite_sum_of_real_scalar_multiples_fintype`・`finite_double_sum_of_real_numbers_interchange_fintype` を引く。
   乗法の結合律・可換律は `mul_assoc`・`mul_comm` である。
@@ -37,7 +37,7 @@
 -/
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.RealMatrixBilinearFormAndNorm
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
-import Mathlib.LinearAlgebra.Matrix.Symmetric
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealBilinearValueOfSymmetricMatrixIsSymmetric
 
 set_option linter.unusedSectionVars false
 
@@ -63,7 +63,8 @@ theorem real_bilinear_value_is_sum_with_real_matrix_vector_product (P : Matrix n
 
 /-- **人手 `real_symmetric_matrix_moves_between_factors_of_sum_of_products`**: 対称な `Q` について
 `Σ_k (Qu)_k v_k = Σ_k u_k (Qv)_k`（人手の 10 行の鎖と 1 対 1）。 -/
-theorem real_symmetric_matrix_moves_between_factors_of_sum_of_products (Q : Matrix n n ℝ) (hQ : Q.IsSymm)
+theorem real_symmetric_matrix_moves_between_factors_of_sum_of_products {hn : 1 ≤ Fintype.card n} (Q : Matrix n n ℝ)
+    (hQ : RealMatrixIsSymmetric hn Q)
     (u v : n → ℝ) :
     ∑ k, (Q *ᵥ u) k * v k = ∑ k, u k * (Q *ᵥ v) k :=
   calc ∑ k, (Q *ᵥ u) k * v k
@@ -77,7 +78,7 @@ theorem real_symmetric_matrix_moves_between_factors_of_sum_of_products (Q : Matr
                                                                      -- `finite_sum_of_real_scalar_multiples`（`c → v_k`）を右辺から左辺へ、各 `k` へ
     _ = ∑ k, ∑ l, v k * (Q l k * u l) :=
         Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by
-          rw [hQ.apply l k]                                          -- `def_real_symmetric_matrix`（`Q_kl = Q_lk`）を各項へ
+          rw [hQ.entry_symm k l]                                              -- `def_real_symmetric_matrix`（`Q_kl = Q_lk`）を各項へ
     _ = ∑ k, ∑ l, Q l k * u l * v k :=
         Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ =>
           mul_comm (v k) (Q l k * u l)                               -- ℝ の乗法の可換律を各項へ

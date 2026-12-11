@@ -96,7 +96,7 @@ theorem norm_of_standard_basis_vector (k : Conf M) : vecNorm (Pi.single k (1 : �
 
 section General
 
-variable (W : TensorPow M) (hW : MatrixIsRealSymmetric W)
+variable {hd : 1 ≤ Fintype.card (Conf M)} (W : TensorPow M) (hW : MatrixIsRealSymmetric hd W)
 
 /-- 人手【冪の対称性】: `((W_ℝ)^p)_kl = ((W_ℝ)^p)_lk`（6 行の鎖と `inclusion_rr_to_cc_is_injective`）。 -/
 theorem power_of_W_real_entry_symm (p : ℕ) (k l : Conf M) :

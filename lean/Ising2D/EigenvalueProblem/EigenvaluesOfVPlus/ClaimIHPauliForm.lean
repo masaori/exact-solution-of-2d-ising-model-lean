@@ -532,12 +532,14 @@ theorem sigmaZ_castSucc_mul_sigmaZ_succ_transpose {r : ℕ} (m : Fin (r + 1)) :
 /-- **人手 `iH_is_real_symmetric` Step 3 の `σ^x_m` の成分の実性**（`1 ≤ m ≤ M_col`、`M = n + 1`）:
 `σ^x_m = I⊠⋯⊠σ^x⊠⋯⊠I`（`def_site_pauli_matrices`）の因子 `I`・`σ^x` の成分はすべて実数なので、
 `kronecker_of_real_entry_matrices_has_real_entries` より `σ^x_m` の成分はすべて実数。 -/
-theorem sigmaX_hasRealEntries {n : ℕ} (m : Fin (n + 1)) : MatrixHasRealEntries (sigmaX m) := by
+theorem sigmaX_hasRealEntries {n : ℕ} (m : Fin (n + 1)) :
+    MatrixHasRealEntries (card_conf_is_at_least_one (n + 1)) (card_conf_is_at_least_one (n + 1)) (sigmaX m) := by
   have hform : sigmaX m
       = siteProd (n + 1) (Function.update (1 : Fin (n + 1) → Matrix (Fin 2) (Fin 2) ℂ) m pauliX) := rfl
                                                         -- `def_site_pauli_matrices`（`k → m`, `a → x`）
   rw [hform]
-  refine siteProd_hasRealEntries _ fun k => ?_          -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_m → σ^x`, `A_k → I`（`k ≠ m`））
+  refine siteProd_hasRealEntries _ (card_conf_is_at_least_one _) fun k => ?_
+                                                                -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_m → σ^x`, `A_k → I`（`k ≠ m`））
   by_cases h : k = m
   · rw [h, Function.update_self]
     exact pauliX_hasRealEntries                         -- `pauli_x_has_real_entries`
@@ -548,9 +550,11 @@ theorem sigmaX_hasRealEntries {n : ℕ} (m : Fin (n + 1)) : MatrixHasRealEntries
 Step 2 の準備の表示 `I⊠⋯⊠I⊠σ^z⊠σ^z⊠I⊠⋯⊠I` の因子 `I`・`σ^z` の成分はすべて実数なので、
 `kronecker_of_real_entry_matrices_has_real_entries` より `σ^z_mσ^z_{m+1}` の成分はすべて実数。 -/
 theorem sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries {r : ℕ} (m : Fin (r + 1)) :
-    MatrixHasRealEntries (sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m)) := by
+    MatrixHasRealEntries (card_conf_is_at_least_one (r + 2)) (card_conf_is_at_least_one (r + 2))
+      (sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m)) := by
   rw [sigmaZ_castSucc_mul_sigmaZ_succ_kronecker]        -- Step 2 の準備の `σ^z_mσ^z_{m+1}` の表示
-  refine siteProd_hasRealEntries _ fun k => ?_          -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_m, A_{m+1} → σ^z`, `A_k → I`（`k ≠ m, m+1`））
+  refine siteProd_hasRealEntries _ (card_conf_is_at_least_one _) fun k => ?_
+                                                                -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_m, A_{m+1} → σ^z`, `A_k → I`（`k ≠ m, m+1`））
   by_cases ha : k = Fin.castSucc m
   · rw [ha, Function.update_self]
     exact pauliZ_hasRealEntries                         -- `pauli_z_has_real_entries`（第 `m` 因子）
@@ -724,10 +728,12 @@ theorem boundaryYXY_eq_neg_one_smul_real (r : ℕ) :
 因子 `R^y`・`σ^x` の成分はすべて実数なので `kronecker_of_real_entry_matrices_has_real_entries` より `R^y⊠σ^x⊠⋯⊠σ^x⊠R^y` の成分はすべて実数、
 `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`c → -1`）と `boundaryYXY_eq_neg_one_smul_real` より `G` の成分はすべて実数。 -/
 theorem boundaryYXY_hasRealEntries (r : ℕ) :
-    MatrixHasRealEntries (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega))) := by
+    MatrixHasRealEntries (card_conf_is_at_least_one (r + 2)) (card_conf_is_at_least_one (r + 2))
+      (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega))) := by
   rw [boundaryYXY_eq_neg_one_smul_real]                 -- 上の鎖
   refine real_smul_hasRealEntries_tensorPow (-1) _ ?_   -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`m, n → 2^{M_col}`, `c → -1`）
-  refine siteProd_hasRealEntries _ fun k => ?_          -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_1, A_{M_col} → R^y`, `A_k → σ^x`（`2 ≤ k ≤ M_col-1`））
+  refine siteProd_hasRealEntries _ (card_conf_is_at_least_one _) fun k => ?_
+                                                                -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_1, A_{M_col} → R^y`, `A_k → σ^x`（`2 ≤ k ≤ M_col-1`））
   by_cases h0 : k = 0
   · rw [if_pos h0]
     exact pauliYReal_hasRealEntries                     -- `real_factor_of_pauli_y_has_real_entries`（第 `1` 因子）
@@ -821,7 +827,8 @@ theorem S1plus_transpose_by_pauli_form (K1 : ℂ) (r : ℕ) :
 `σ^x_m` の成分はすべて実数なので `finite_sum_of_real_entry_matrices_has_real_entries` より `Σσ^x_m` の成分はすべて実数、
 Step 1 の表示 `S_2 = (K_2^*)_ℂΣσ^x_m` と `real_scalar_multiple_of_real_entry_matrix_has_real_entries` より `S_2` の成分はすべて実数。 -/
 theorem S2_hasRealEntries (K2star : ℝ) (r : ℕ) :
-    MatrixHasRealEntries ((Complex.I * (K2star : ℂ)) • H2 (r + 1)) := by
+    MatrixHasRealEntries (card_conf_is_at_least_one (r + 1)) (card_conf_is_at_least_one (r + 1))
+      ((Complex.I * (K2star : ℂ)) • H2 (r + 1)) := by
   have hsum := finite_sum_hasRealEntries r (fun m : Fin (r + 1) => sigmaX m)
     fun m => sigmaX_hasRealEntries m                     -- `finite_sum_of_real_entry_matrices_has_real_entries`（`m, n → 2^{M_col}`, `r → M_col`, `(X_1, …, X_r) → (σ^x_1, …, σ^x_{M_col})`）
   rw [S2_eq_K2star_smul_sum_sigmaX]                      -- Step 1 の `S_2` の表示
@@ -832,7 +839,8 @@ theorem S2_hasRealEntries (K2star : ℝ) (r : ℕ) :
 これと `G` の成分の実性に `real_scalar_multiple_of_real_entry_matrix_has_real_entries` を当てはめ、
 Step 2 の表示 `S_1^{(+)} = (K_1)_ℂΣσ^zσ^z - (K_1)_ℂG` と `difference_of_real_entry_matrices_has_real_entries` より `S_1^{(+)}` の成分はすべて実数。 -/
 theorem S1plus_hasRealEntries (K1 : ℝ) (r : ℕ) :
-    MatrixHasRealEntries ((Complex.I * (K1 : ℂ)) • H1plus (r + 2)) := by
+    MatrixHasRealEntries (card_conf_is_at_least_one (r + 2)) (card_conf_is_at_least_one (r + 2))
+      ((Complex.I * (K1 : ℂ)) • H1plus (r + 2)) := by
   have hsum := finite_sum_hasRealEntries r
     (fun m : Fin (r + 1) => sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m))
     fun m => sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries m  -- `finite_sum_of_real_entry_matrices_has_real_entries`（`r → M_col-1 ≥ 1`, `(X_1, …, X_r) → (σ^z_1σ^z_2, …, σ^z_{M_col-1}σ^z_{M_col})`）
@@ -867,7 +875,8 @@ theorem H1plus_zero : H1plus 0 = 0 := by
   simp [H1plus]
 
 /-- 範囲外の補助: 零行列は実対称（成分 `0 = (0)_ℂ`、`0^⊤ = 0`）。 -/
-theorem zero_tensorPow_isRealSymmetric {M : ℕ} : MatrixIsRealSymmetric (0 : TensorPow M) :=
+theorem zero_tensorPow_isRealSymmetric {M : ℕ} :
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M) (0 : TensorPow M) :=
   ⟨fun _ _ => ⟨0, by simp⟩, Matrix.transpose_zero⟩
 
 /-- 範囲外の補助: `M_col = 1` では `H_1^{(+)} = -Y_1Z_1` で、その `(s, t)` 成分は `(-i)(σ^x)_{s(0), t(0)}`
@@ -894,7 +903,7 @@ theorem H1plus_one_transpose : (H1plus 1)ᵀ = H1plus 1 := by
 
 /-- 範囲外の補助: `M_col = 1` では `S_1^{(+)} = i(K_1)_ℂH_1^{(+)}` は実対称（成分は `(K_1)_ℂ(σ^x)_{s(0), t(0)}`）。 -/
 theorem S1plus_one_isRealSymmetric (K1 : ℝ) :
-    MatrixIsRealSymmetric ((Complex.I * (K1 : ℂ)) • H1plus 1) := by
+    MatrixIsRealSymmetric (card_conf_is_at_least_one 1) ((Complex.I * (K1 : ℂ)) • H1plus 1) := by
   refine ⟨fun s t => ?_, by rw [Matrix.transpose_smul, H1plus_one_transpose]⟩
   rw [Matrix.smul_apply, H1plus_one_apply, smul_eq_mul]
   generalize s 0 = a
@@ -913,7 +922,7 @@ theorem real_coefficient_of_star_eq {K : ℂ} (hK : star K = K) : ((K.re : ℝ) 
 /-- **人手 `iH_is_real_symmetric` の結論（`S_2`）**: `S_2 = i(K_2^*)_ℂH_2` は実対称（`K_2^* ∈ ℝ`、`def_real_symmetric_complex_matrix`）。
 `M = r + 1` では Step 3 の `S_2` の成分の実性 `S2_hasRealEntries` と `(S_2)^⊤ = S_2` の鎖 `S2_transpose_by_pauli_form` の組。 -/
 theorem S2_isRealSymmetric {M : ℕ} (K2star : ℝ) :
-    MatrixIsRealSymmetric ((Complex.I * (K2star : ℂ)) • H2 M) := by
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * (K2star : ℂ)) • H2 M) := by
   rcases M with _ | r
   · rw [H2_zero, smul_zero]                                                     -- 人手の主張の範囲外（`M_col = 0`）
     exact zero_tensorPow_isRealSymmetric
@@ -922,7 +931,7 @@ theorem S2_isRealSymmetric {M : ℕ} (K2star : ℝ) :
 /-- **人手 `iH_is_real_symmetric` の結論（`S_1^{(+)}`）**: `S_1^{(+)} = i(K_1)_ℂH_1^{(+)}` は実対称（`K_1 ∈ ℝ`、`def_real_symmetric_complex_matrix`）。
 `M = r + 2` では Step 3 の `S_1^{(+)}` の成分の実性 `S1plus_hasRealEntries` と `(S_1^{(+)})^⊤ = S_1^{(+)}` の鎖 `S1plus_transpose_by_pauli_form` の組。 -/
 theorem S1plus_isRealSymmetric {M : ℕ} (K1 : ℝ) :
-    MatrixIsRealSymmetric ((Complex.I * (K1 : ℂ)) • H1plus M) := by
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * (K1 : ℂ)) • H1plus M) := by
   rcases M with _ | _ | r
   · rw [H1plus_zero, smul_zero]                                                 -- 人手の主張の範囲外（`M_col = 0`）
     exact zero_tensorPow_isRealSymmetric
@@ -932,7 +941,7 @@ theorem S1plus_isRealSymmetric {M : ℕ} (K1 : ℝ) :
 /-- **人手 `iH_is_real_symmetric` の結論（`S_2`）**: `S_2` は実対称で、とくにエルミート。
 Step 3 の最後の文（実対称（`def_real_symmetric_complex_matrix`）なので `real_symmetric_matrix_is_hermitian`（`n → 2^{M_col}`, `A → S_2`）でエルミート）。 -/
 theorem S2_isRealSymmetric_and_isHermitian {M : ℕ} (K2star : ℝ) :
-    MatrixIsRealSymmetric ((Complex.I * (K2star : ℂ)) • H2 M)
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * (K2star : ℂ)) • H2 M)
       ∧ ((Complex.I * (K2star : ℂ)) • H2 M).IsHermitian :=
   ⟨S2_isRealSymmetric K2star,
     real_symmetric_isHermitian_tensorPow _ (S2_isRealSymmetric K2star)⟩  -- `real_symmetric_matrix_is_hermitian`
@@ -940,7 +949,7 @@ theorem S2_isRealSymmetric_and_isHermitian {M : ℕ} (K2star : ℝ) :
 /-- **人手 `iH_is_real_symmetric` の結論（`S_1^{(+)}`）**: `S_1^{(+)}` は実対称で、とくにエルミート。
 Step 3 の最後の文（実対称（`def_real_symmetric_complex_matrix`）なので `real_symmetric_matrix_is_hermitian`（`n → 2^{M_col}`, `A → S_1^{(+)}`）でエルミート）。 -/
 theorem S1plus_isRealSymmetric_and_isHermitian {M : ℕ} (K1 : ℝ) :
-    MatrixIsRealSymmetric ((Complex.I * (K1 : ℂ)) • H1plus M)
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * (K1 : ℂ)) • H1plus M)
       ∧ ((Complex.I * (K1 : ℂ)) • H1plus M).IsHermitian :=
   ⟨S1plus_isRealSymmetric K1,
     real_symmetric_isHermitian_tensorPow _ (S1plus_isRealSymmetric K1)⟩  -- `real_symmetric_matrix_is_hermitian`

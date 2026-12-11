@@ -20,9 +20,10 @@ theorem real_bilinear_value_is_sum_with_real_matrix_vector_product_of_necSuf (P 
     ∑ k, ∑ l, u k * P k l * v l = ∑ k, u k * (P *ᵥ v) k :=
   NecSuf.bilinear_value_is_sum_with_matrix_vector_product' (R := ℝ) P u v
 
-theorem real_symmetric_matrix_moves_between_factors_of_sum_of_products_of_necSuf (Q : Matrix n n ℝ)
-    (hQ : Q.IsSymm) (u v : n → ℝ) :
+theorem real_symmetric_matrix_moves_between_factors_of_sum_of_products_of_necSuf {hn : 1 ≤ Fintype.card n}
+    (Q : Matrix n n ℝ) (hQ : RealMatrixIsSymmetric hn Q) (u v : n → ℝ) :
     ∑ k, (Q *ᵥ u) k * v k = ∑ k, u k * (Q *ᵥ v) k :=
-  NecSuf.symmetric_matrix_moves_between_factors_of_sum_of_products' (R := ℝ) Q hQ u v
+  NecSuf.symmetric_matrix_moves_between_factors_of_sum_of_products' (R := ℝ) Q
+    (Matrix.IsSymm.ext fun i j => hQ.entry_symm j i) u v
 
 end Ising2D

@@ -57,8 +57,9 @@ theorem real_vector_inclusion_is_injective {n : Type*} {x y : n → ℝ} (h : cv
 
 /-- **人手 `real_vector_inclusion_intertwines_matrix_vector_product`**:
 `ι^m_{ℝ→ℂ}(B_ℝx) = B ι^n_{ℝ→ℂ}(x)`（`B` は成分がすべて実数の複素行列、`B_ℝ := ϱ(B)`）。 -/
-theorem real_vector_inclusion_intertwines_matrix_vector_product {α β : Type*} [Fintype β]
-    (B : Matrix α β ℂ) (hB : MatrixHasRealEntries B) (x : β → ℝ) :
+theorem real_vector_inclusion_intertwines_matrix_vector_product {α β : Type*} [Fintype α] [Fintype β]
+    {hm : 1 ≤ Fintype.card α} {hn : 1 ≤ Fintype.card β}
+    (B : Matrix α β ℂ) (hB : MatrixHasRealEntries hm hn B) (x : β → ℝ) :
     cvec (realMatrixOfRealEntries B hB *ᵥ x) = B *ᵥ cvec x := by
   funext i
   calc cvec (realMatrixOfRealEntries B hB *ᵥ x) i

@@ -125,12 +125,13 @@ theorem real_identity_matrix_entry_symm (k l : Conf M) :
     _ = (1 : Matrix (Conf M) (Conf M) ℝ) l k := Matrix.one_apply.symm       -- `def_real_identity_matrix`
 
 /-- 人手【`I_ℝ` と `W_ℝ` の正値性】の `I_ℝ` は `def_real_symmetric_matrix` の意味で対称。 -/
-theorem real_identity_matrix_is_symmetric : (1 : Matrix (Conf M) (Conf M) ℝ).IsSymm :=
-  Matrix.IsSymm.ext fun k l => real_identity_matrix_entry_symm l k
+theorem real_identity_matrix_is_symmetric (hd : 1 ≤ Fintype.card (Conf M)) :
+    RealMatrixIsSymmetric hd (1 : Matrix (Conf M) (Conf M) ℝ) :=
+  ⟨real_identity_matrix_entry_symm⟩
 
 section General
 
-variable (W : TensorPow M) (hW : MatrixIsRealSymmetric W)
+variable {hd : 1 ≤ Fintype.card (Conf M)} (W : TensorPow M) (hW : MatrixIsRealSymmetric hd W)
 
 /-- 人手の主張の `m_k := x^⊤(W_ℝ)^kx ∈ ℝ`（`W_ℝ = ϱ(W)`）。 -/
 noncomputable def momentWReal (x : Conf M → ℝ) (k : ℕ) : ℝ :=
@@ -140,13 +141,13 @@ include hW in
 /-- 人手【冪の実数の行列】の `I_ℝ = (W_ℝ)^0 = (W^0)_ℝ = ϱ(I)`（3 行）。 -/
 theorem real_identity_matrix_eq_real_matrix_of_identity :
     (1 : Matrix (Conf M) (Conf M) ℝ)
-      = realMatrixOfRealEntries (1 : TensorPow M) identity_matrix_hasRealEntries_tensorPow :=
+      = realMatrixOfRealEntries (1 : TensorPow M) (identity_matrix_hasRealEntries_tensorPow hd) :=
   calc (1 : Matrix (Conf M) (Conf M) ℝ)
       = realMatrixOfRealEntries W hW.1 ^ 0 :=
         (realMatrix_conf_pow_zero_and_succ _).1.symm                        -- `def_matrix_power` の `A^0 := I`（`K = ℝ`、`I` は `def_real_identity_matrix`）
     _ = realMatrixOfRealEntries (W ^ 0) (matrix_pow_hasRealEntries_tensorPow W hW.1 0) :=
         (real_matrix_of_real_entry_matrix_preserves_power_tensorPow W hW.1 0).symm     -- 【冪の実数の行列】（`p → 0`）
-    _ = realMatrixOfRealEntries (1 : TensorPow M) identity_matrix_hasRealEntries_tensorPow :=
+    _ = realMatrixOfRealEntries (1 : TensorPow M) (identity_matrix_hasRealEntries_tensorPow hd) :=
         realMatrixOfRealEntries_congr_tensorPow (tensorPow_pow_zero_and_succ W).1 _ _  -- `def_matrix_power` の `A^0 := I`（`K = ℂ`）
 
 /-- 人手【添字の等式】の一つ目の 3 行: `(a + b) + 1 = b + (1 + a)`（人手の `ℤ_{≥0}` の元を Lean の `ℕ` で書く）。 -/
@@ -194,7 +195,7 @@ theorem power_of_W_split_with_W (a b : ℕ) : W ^ (a + b + 1) = W ^ b * (W * W ^
     _ = W ^ b * (W * W ^ a) := by rw [identity_matrix_mul_tensorPow W]      -- `identity_matrix_is_left_unit_of_mat_mult`
 
 /-- 人手【冪の分け方】の 5 行: `W^s = W^b(CW^a)`（`C ∈ Mat^re`）なら `(W_ℝ)^s = (W_ℝ)^b(C_ℝ(W_ℝ)^a)`。 -/
-theorem power_of_W_real_split (C : TensorPow M) (hC : MatrixHasRealEntries C) (s a b : ℕ)
+theorem power_of_W_real_split (C : TensorPow M) (hC : MatrixHasRealEntries hd hd C) (s a b : ℕ)
     (hs : W ^ s = W ^ b * (C * W ^ a)) :
     realMatrixOfRealEntries W hW.1 ^ s
       = realMatrixOfRealEntries W hW.1 ^ b
@@ -224,7 +225,7 @@ theorem power_of_W_real_split_with_identity (a b : ℕ) :
       = realMatrixOfRealEntries W hW.1 ^ b
           * ((1 : Matrix (Conf M) (Conf M) ℝ) * realMatrixOfRealEntries W hW.1 ^ a) := by
   rw [real_identity_matrix_eq_real_matrix_of_identity W hW]
-  exact power_of_W_real_split W hW 1 identity_matrix_hasRealEntries_tensorPow (a + b) a b
+  exact power_of_W_real_split W hW 1 (identity_matrix_hasRealEntries_tensorPow hd) (a + b) a b
     (power_of_W_split_with_identity W a b)
 
 /-- 人手【冪の分け方】の二つ目: `(W_ℝ)^{a+b+1} = (W_ℝ)^b(W_ℝ(W_ℝ)^a)`（`C = W`、`C_ℝ = W_ℝ` は `def_W_real`）。 -/
@@ -325,7 +326,7 @@ theorem power_succ_of_W_real (a : ℕ) :
           (matrix_mul_hasRealEntries_tensorPow _ _ (matrix_pow_hasRealEntries_tensorPow W hW.1 0) hWWa) :=
         realMatrixOfRealEntries_congr_tensorPow (power_of_W_split_with_W W a 0) _ _   -- 【冪の分け方】の `Mat(d,ℂ)` の二つ目の鎖（`b → 0`）
     _ = realMatrixOfRealEntries (1 * (W * W ^ a))
-          (matrix_mul_hasRealEntries_tensorPow _ _ identity_matrix_hasRealEntries_tensorPow hWWa) :=
+          (matrix_mul_hasRealEntries_tensorPow _ _ (identity_matrix_hasRealEntries_tensorPow hd) hWWa) :=
         realMatrixOfRealEntries_congr_tensorPow (by rw [(tensorPow_pow_zero_and_succ W).1]) _ _ -- `def_matrix_power` の `A^0 := I`（`K = ℂ`）
     _ = realMatrixOfRealEntries (W * W ^ a) hWWa :=
         realMatrixOfRealEntries_congr_tensorPow (identity_matrix_mul_tensorPow _) _ _  -- `identity_matrix_is_left_unit_of_mat_mult`
@@ -435,7 +436,7 @@ theorem moment_odd_pos
 
 /-- 人手【`P = W_ℝ` の不等式】の 8 行: `(m_{a+b+1})^2 ≤ m_{2a+1}m_{2b+1}`。 -/
 theorem moment_sq_le_with_W_real
-    (hWRsymm : (realMatrixOfRealEntries W hW.1).IsSymm)
+    (hWRsymm : RealMatrixIsSymmetric hd (realMatrixOfRealEntries W hW.1))
     (hpsd : ∀ u : Conf M → ℝ, 0 ≤ u ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ u)
     (x : Conf M → ℝ) (a b : ℕ) :
     momentWReal W hW x (a + b + 1) ^ 2
@@ -476,7 +477,7 @@ theorem moment_sq_le_with_real_identity (x : Conf M → ℝ) (a b : ℕ) :
         rw [real_bilinear_value_between_two_powers W hW I a b x]            -- 【二つの冪で挟んだ値】（`C_ℝ = I_ℝ`）
     _ ≤ (((WR ^ a) *ᵥ x) ⬝ᵥ I *ᵥ ((WR ^ a) *ᵥ x))
           * (((WR ^ b) *ᵥ x) ⬝ᵥ I *ᵥ ((WR ^ b) *ᵥ x)) :=
-        psd_cauchy_schwarz real_identity_matrix_is_symmetric
+        psd_cauchy_schwarz (real_identity_matrix_is_symmetric hd)
           real_identity_matrix_is_positive_semidefinite _ _                 -- `psd_cauchy_schwarz`（`P → I_ℝ`, `x → u^{(a)}`, `y → u^{(b)}`）
     _ = (x ⬝ᵥ (WR ^ a * (I * WR ^ a)) *ᵥ x) * (x ⬝ᵥ (WR ^ b * (I * WR ^ b)) *ᵥ x) := by
         rw [real_bilinear_value_between_two_powers W hW I a a x,
@@ -491,7 +492,7 @@ theorem moment_sq_le_with_real_identity (x : Conf M → ℝ) (a b : ℕ) :
 /-- **仮定 `hW`・`hWRsymm`・`hpd`・`hpsd` を持つ任意の `W` についての一般形**（人手 `moment_log_convexity`。本文の `W` の版は `moment_log_convexity_physical`）: 単位ベクトル `x`（`‖x‖ = 1`）について、すべての `k ≥ 0` で `m_k > 0`、
 すべての `k ≥ 1` で `m_k^2 ≤ m_{k-1}m_{k+1}`（`m_k := x^⊤(W_ℝ)^kx`）。 -/
 theorem moment_log_convexity
-    (hWRsymm : (realMatrixOfRealEntries W hW.1).IsSymm)
+    (hWRsymm : RealMatrixIsSymmetric hd (realMatrixOfRealEntries W hW.1))
     (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)
     (hpsd : ∀ u : Conf M → ℝ, 0 ≤ u ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ u)
     {x : Conf M → ℝ} (hx : vecNorm x = 1) :

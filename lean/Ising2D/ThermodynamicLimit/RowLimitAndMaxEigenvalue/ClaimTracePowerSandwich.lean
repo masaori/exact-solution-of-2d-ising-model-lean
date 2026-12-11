@@ -109,7 +109,7 @@ theorem pow_pred_pos_of_pos {c : ℝ} (hc : 0 < c) {n : ℕ} (hn : 1 ≤ n) : 0 
 
 section General
 
-variable (W : TensorPow M) (hW : MatrixIsRealSymmetric W)
+variable {hd : 1 ≤ Fintype.card (Conf M)} (W : TensorPow M) (hW : MatrixIsRealSymmetric hd W)
   (hmlc : ∀ x : Conf M → ℝ, vecNorm x = 1 →
     (∀ k : ℕ, 0 < momentWReal W hW x k)
       ∧ ∀ k : ℕ, 1 ≤ k →
@@ -131,11 +131,10 @@ theorem trace_of_power_pos (n : ℕ) : 0 < ∑ k, (realMatrixOfRealEntries W hW.
 /-- **人手【上限への移行】**: `n ≥ 1` について `c^n ≤ T`（`c := c(M_col)`、`T := Σ_k ((W_ℝ)^n)_kk`）を背理法で示す。 -/
 theorem rayleighSup_pow_le_trace_of_power (hcpos : 0 < rayleighSup (realMatrixOfRealEntries W hW.1))
     (hR : ∀ x : Conf M → ℝ, vecNorm x = 1 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)
-    (hcard : 1 ≤ Fintype.card (Conf M))
     {n : ℕ} (hn : 1 ≤ n) :
     rayleighSup (realMatrixOfRealEntries W hW.1) ^ n
       ≤ ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k := by
-  haveI : Nonempty (Conf M) := Fintype.card_pos_iff.mp (by omega)
+  haveI : Nonempty (Conf M) := Fintype.card_pos_iff.mp hd
   set WR := realMatrixOfRealEntries W hW.1 with hWR
   set c := rayleighSup WR with hcdef
   set T := ∑ k, (WR ^ n) k k with hT

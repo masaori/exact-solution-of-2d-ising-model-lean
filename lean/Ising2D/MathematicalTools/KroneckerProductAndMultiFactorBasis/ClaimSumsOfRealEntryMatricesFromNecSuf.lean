@@ -28,20 +28,23 @@ theorem real_image_add_closed (a b : ℂ) :
     _ = ((s + t : ℝ) : ℂ) := rfl                                            -- `inclusion_rr_to_cc`
 
 /-- `matrix_add_hasRealEntries` を `NecSuf.add_entries_mem` の特殊化として得る。 -/
-theorem matrix_add_hasRealEntries_of_necSuf {α β : Type*} (A B : Matrix α β ℂ)
-    (hA : MatrixHasRealEntries A) (hB : MatrixHasRealEntries B) : MatrixHasRealEntries (A + B) :=
+theorem matrix_add_hasRealEntries_of_necSuf {α β : Type*} [Fintype α] [Fintype β] {hm : 1 ≤ Fintype.card α}
+    {hn : 1 ≤ Fintype.card β} (A B : Matrix α β ℂ)
+    (hA : MatrixHasRealEntries hm hn A) (hB : MatrixHasRealEntries hm hn B) : MatrixHasRealEntries hm hn (A + B) :=
   NecSuf.add_entries_mem (fun w : ℂ => ∃ r : ℝ, w = (r : ℂ)) real_image_add_closed A B hA hB
 
 /-- `matrix_sub_hasRealEntries`（と `sub_hasRealEntries_tensorPow`）を `NecSuf.sub_entries_mem` の特殊化として得る。 -/
-theorem matrix_sub_hasRealEntries_of_necSuf {α β : Type*} (A B : Matrix α β ℂ)
-    (hA : MatrixHasRealEntries A) (hB : MatrixHasRealEntries B) : MatrixHasRealEntries (A - B) :=
+theorem matrix_sub_hasRealEntries_of_necSuf {α β : Type*} [Fintype α] [Fintype β] {hm : 1 ≤ Fintype.card α}
+    {hn : 1 ≤ Fintype.card β} (A B : Matrix α β ℂ)
+    (hA : MatrixHasRealEntries hm hn A) (hB : MatrixHasRealEntries hm hn B) : MatrixHasRealEntries hm hn (A - B) :=
   NecSuf.sub_entries_mem (fun w : ℂ => ∃ r : ℝ, w = (r : ℂ)) sub_eq_add_neg
     (fun x => (neg_one_mul x).symm) ⟨-1, by rw [Complex.ofReal_neg, Complex.ofReal_one]⟩
     real_image_mul_closed real_image_add_closed A B hA hB
 
 /-- `finite_sum_hasRealEntries` を `NecSuf.finite_sum_entries_mem` の特殊化として得る。 -/
-theorem finite_sum_hasRealEntries_of_necSuf {α β : Type*} (r : ℕ) (X : Fin (r + 1) → Matrix α β ℂ)
-    (hX : ∀ j, MatrixHasRealEntries (X j)) : MatrixHasRealEntries (∑ j, X j) :=
+theorem finite_sum_hasRealEntries_of_necSuf {α β : Type*} [Fintype α] [Fintype β] {hm : 1 ≤ Fintype.card α}
+    {hn : 1 ≤ Fintype.card β} (r : ℕ) (X : Fin (r + 1) → Matrix α β ℂ)
+    (hX : ∀ j, MatrixHasRealEntries hm hn (X j)) : MatrixHasRealEntries hm hn (∑ j, X j) :=
   NecSuf.finite_sum_entries_mem (fun w : ℂ => ∃ r : ℝ, w = (r : ℂ)) real_image_add_closed r X hX
 
 end Ising2D
