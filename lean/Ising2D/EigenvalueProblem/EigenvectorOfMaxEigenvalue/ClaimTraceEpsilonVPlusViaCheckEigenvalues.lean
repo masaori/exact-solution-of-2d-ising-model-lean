@@ -17,8 +17,9 @@
   `Λ̌_ε = (2 sinh 2K_2)^{M/2} exp(∑_{μ∈𝓜̌} γ(θ̃_μ)h(ε(μ)))`（`h` は `def_half_sign_of_binary_value`）
 
 を主張する（章 017）。構造 `Ising2D.VPlusData` は `V^{(+)}`・`(2 sinh 2K_2)^{M/2}`・`γ(θ̃_μ)` の値と、その具体版を
-`F` の `Q̌_ε` へ運ぶのに要る組（章 017 の `ψ̌` の組と二つの `Q̌_ε` の一致、`V^{(+)} = cV̌'`）を持つ。
-Step 1 の `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε` は `VPlusData.V_mul_Qproj` で、`eigenvalues_of_V_plus` (1) の具体版 `VPlus_mul_Qproj` を当てたものである。
+`F` の `Q̌_ε` へ運ぶのに要る組（章 017 の `ψ̌` の組 `checkFermiSetupOf` と二つの `Q̌_ε` の一致）を持つ。
+Step 1 の `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε` は `VPlusData.V_mul_Qproj` で、`eigenvalues_of_V_plus` (1) を具体的な `V^{(+)}` について述べた
+`VPlus_mul_Qproj_checkFermiSetupOf` を当てたものである。
 Step 6 の `γ(θ̃_μ) > 0`（原文 `gamma_theta_tilde_mu_positive`）は、欄 `hgamEq` の `γ_μ = γ(θ̃_μ)` に具体版 `gammaFn_thetaTilde_pos` を当てて出す。
 **`γ(θ̃_μ) > 0` が半整数運動量に固有の要点であり、これがあるので `sinh` の積が `0` にならない。**
 
@@ -50,6 +51,7 @@ import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGammaThe
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionCheckVprime
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGammaTildeMu
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlusAllParts
+import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlusForCheckFermiSetupOf
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSecondTransferMatrixPauliForm
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfSumOverBinaryWords
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
@@ -83,17 +85,8 @@ variable {M : ℕ}
 noncomputable def checkLambda (C : ℝ) (gam : Fin M → ℝ) (T : Finset (Fin M)) : ℝ :=
   C * Real.exp (∑ μ : Fin M, gam μ * ((if μ ∈ T then (1 : ℝ) else 0) - 1 / 2))
 
-/-- `Fin M` と章「`V^{(+)}` の固有値」の添字型 `CheckIdx M = 𝓜̌` の間の全単射（`j` を写像の像 `finIndexToZZ M j` へ送る
-`CheckFermiSetup.checkIdxOfFin`。`def_index_set_from_one_to_n`）。 -/
-noncomputable def finCheckIdxEquiv (M : ℕ) : Fin M ≃ CheckIdx M :=
-  Equiv.ofBijective CheckFermiSetup.checkIdxOfFin
-    ⟨CheckFermiSetup.checkIdxOfFin_injective, CheckFermiSetup.checkIdxOfFin_surjective⟩
-
-theorem star_ofReal_self (r : ℝ) : star ((r : ℝ) : ℂ) = ((r : ℝ) : ℂ) := by
-  rw [Complex.star_def, Complex.conj_ofReal]
-
 /-- **章「V^{(+)} の固有値」から受け取る入力**。`V^{(+)}`・`(2 sinh 2K_2)^{M/2}`・`γ(θ̃_μ)` を結合定数 `P` で定め、
-`eigenvalues_of_V_plus` の具体版を当てるのに要る `ψ̌` の組 `Fs`（添字 `𝓜̌ = CheckIdx M`）と `V^{(+)} = cV̌'` を持つ。
+`eigenvalues_of_V_plus` の具体版を当てるのに要る `ψ̌` の組 `Fs`（添字 `𝓜̌ = CheckIdx M`。章 016 の `ψ̌` から作った `checkFermiSetupOf`）を持つ。
 `V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε` と `Λ̌_ε ≤ Λ̌_{(1,…,1)}` は欄ではなく、`eigenvalues_of_V_plus` (1)・(2) の具体版から
 `VPlusData.V_mul_Qproj` と `eigenvalues_of_V_plus` (2) の具体版で出す。 -/
 structure VPlusData (M : ℕ) (F : CheckFermi M) where
@@ -112,15 +105,14 @@ structure VPlusData (M : ℕ) (F : CheckFermi M) where
   hVdef : V = VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
   /-- `C` は `def_second_transfer_matrix_prefactor` の `(2 sinh 2K_2)^{M/2}` -/
   hCdef : C = (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2)
+  /-- `M_col ≠ 0`（`checkFermiSetupOf` の仮定） -/
+  hM : M ≠ 0
   /-- 章「V^{(+)} の固有値」の `ψ̌` の組（添字 `𝓜̌ = CheckIdx M`） -/
   Fs : CheckFermiSetup M
+  /-- `Fs` は章 016 の `ψ̌` から作った `checkFermiSetupOf` -/
+  hFs : Fs = checkFermiSetupOf P hM
   /-- 運ぶ段: `F` の `Q̌_T` と `Fs` の `Q̌_{e(T)}`（`e = finCheckIdxEquiv M`）は同じ行列 -/
   hQ : ∀ T : Finset (Fin M), F.Qproj T = Fs.Qproj (T.map (finCheckIdxEquiv M).toEmbedding)
-  /-- `V_plus_eq_c_check_Vprime` の `c` -/
-  c : ℂ
-  /-- `V_plus_eq_c_check_Vprime` の `V^{(+)} = cV̌'` -/
-  hVc : VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
-    = c • Fs.Vprime (fun i => gammaTilde P M i.1)
 
 namespace VPlusData
 
@@ -130,11 +122,6 @@ variable {F : CheckFermi M} (D : VPlusData M F)
 theorem C_pos : 0 < D.C := by
   rw [D.hCdef]
   exact Real.rpow_pos_of_pos (secondTransferPrefactor_base_pos D.P.K2_pos) _
-
-/-- `s_2 = sinh 2K_2 > 0`（`def_second_transfer_matrix_prefactor` の底の正値性 `2 sinh 2K_2 > 0` から）。 -/
-theorem s2_pos : 0 < Real.sinh (2 * D.P.K2) := by
-  have h := secondTransferPrefactor_base_pos D.P.K2_pos
-  linarith
 
 /-- 運ぶ段: `eigenvalues_of_V_plus` の `Λ̌_{e(T)}`（`checkBigLambda`。`ǧ(ε) = Σ_{μ∈𝓜̌} γ(θ~_μ) h(ε(μ))`）と
 `checkLambda`（`h(ε(μ))` を `χ_T(μ) − ½` と書く）は同じ実数。`ǧ` を `gval_eq_sum_fin_real` で `Fin M` の和に開き、
@@ -157,8 +144,8 @@ theorem checkBigLambda_eq_checkLambda (T : Finset (Fin M)) :
   · rw [binOfMem_of_not_mem (fun h => hT (by simpa using Finset.mem_map_equiv.1 h)), halfSign_zero, if_neg hT]
     norm_num
 
-/-- `eigenvalues_of_V_plus` (1) の `V^{(+)} Q̌_ε = (Λ̌_ε)_ℂ Q̌_ε` を `F` の `Q̌_ε` で述べたもの。2 段目が主の宣言 `eigenvalues_of_V_plus` から取り出す `VPlus_mul_Qproj` の部分で、
-1 段目と 3 段目は二つの `Q̌_ε`（欄 `hQ`）と二つの `Λ̌_ε`（`checkBigLambda_eq_checkLambda`）の付け替え（運ぶ段）である。 -/
+/-- `eigenvalues_of_V_plus` (1) の `V^{(+)} Q̌_ε = (Λ̌_ε)_ℂ Q̌_ε` を `F` の `Q̌_ε` で述べたもの。2 段目が `eigenvalues_of_V_plus` (1) を具体的な `V^{(+)}` について述べた
+`VPlus_mul_Qproj_checkFermiSetupOf`（欄 `hFs` で `Fs` を `checkFermiSetupOf` に戻す）で、1 段目と 3 段目は二つの `Q̌_ε`（欄 `hQ`）と二つの `Λ̌_ε`（`checkBigLambda_eq_checkLambda`）の付け替え（運ぶ段）である。 -/
 theorem V_mul_Qproj (T : Finset (Fin M)) :
     D.V * F.Qproj T = ((checkLambda D.C D.gam T : ℝ) : ℂ) • F.Qproj T :=
   calc D.V * F.Qproj T
@@ -167,9 +154,9 @@ theorem V_mul_Qproj (T : Finset (Fin M)) :
         rw [D.hVdef, D.hQ T]                            -- 運ぶ段（`V^{(+)}` の形と、二つの `Q̌_ε` は同じ行列）
     _ = ((checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1) (Real.sinh (2 * D.P.K2))
             (T.map (finCheckIdxEquiv M).toEmbedding) : ℝ) : ℂ)
-          • D.Fs.Qproj (T.map (finCheckIdxEquiv M).toEmbedding) :=
-        ((eigenvalues_of_V_plus D.Fs D.P (fun i => gammaTilde D.P M i.1) (fun _ => rfl) (star_ofReal_self D.P.K1)
-          (star_ofReal_self D.P.K2star) D.s2_pos D.hVc).1 _).1
+          • D.Fs.Qproj (T.map (finCheckIdxEquiv M).toEmbedding) := by
+        rw [D.hFs]
+        exact (VPlus_mul_Qproj_checkFermiSetupOf D.P D.hM _).1
                                                         -- `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = (Λ̌_ε)_ℂQ̌_ε`
     _ = ((checkLambda D.C D.gam T : ℝ) : ℂ) • F.Qproj T := by
         rw [D.checkBigLambda_eq_checkLambda T, ← D.hQ T] -- 運ぶ段（二つの `Λ̌_ε`・`Q̌_ε` を戻す）
