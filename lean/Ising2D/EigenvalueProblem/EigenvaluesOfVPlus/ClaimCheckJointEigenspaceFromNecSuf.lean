@@ -89,13 +89,14 @@ theorem commute_nOp_Qproj_of_necSuf (ν : CheckIdx M) (T : Finset (CheckIdx M)) 
 
 /-- (4) 前半 `trace_Qproj` を、必要十分版 `NecSuf.two_pow_smul_tau_projOn`（加法的かつ巡回的な汎関数 `τ = tr`）の
 `s := 𝓜̌`（`|𝓜̌| = M_col`）の特殊化 `2^{M_col} tr(Q̌_ε) = tr(I) = 2^{M_col}` から `2^{M_col}` を約して得る。 -/
-theorem trace_Qproj_of_necSuf (T : Finset (CheckIdx M)) : (F.Qproj T).trace = 1 := by
+theorem trace_Qproj_of_necSuf (T : Finset (CheckIdx M)) : tensorPowTrace (card_conf_is_at_least_one M) (F.Qproj T) = 1 := by
   have h0 := NecSuf.two_pow_smul_tau_projOn F.cre F.ann F.commute_nOp_nOp
-    (Matrix.trace : TensorPow M → ℂ) (fun x y => Matrix.trace_add x y)
-    (fun x y => Matrix.trace_mul_comm x y) F.acomm_cre_ann_self
+    (tensorPowTrace (card_conf_is_at_least_one M)) (fun x y => Matrix.trace_add x y)
+    (fun x y => tensorPow_trace_cyclic _ x y) F.acomm_cre_ann_self
     (fun i j hij => F.commute_cre_nOp hij) (fun i j hij => F.commute_ann_nOp hij) Finset.univ T
   change (2 ^ (Finset.univ : Finset (CheckIdx M)).card) •
-    (NecSuf.projOn F.nOp F.commute_nOp_nOp Finset.univ T).trace = (1 : TensorPow M).trace at h0
+    tensorPowTrace (card_conf_is_at_least_one M) (NecSuf.projOn F.nOp F.commute_nOp_nOp Finset.univ T)
+      = tensorPowTrace (card_conf_is_at_least_one M) (1 : TensorPow M) at h0
   rw [← F.Qproj_eq_projOn_of_necSuf, Finset.card_univ, CheckIdx.card, nsmul_eq_mul,
     trace_identity_base_case, Nat.sub_zero] at h0
   have hne : ((2 ^ M : ℕ) : ℂ) ≠ 0 := by simp

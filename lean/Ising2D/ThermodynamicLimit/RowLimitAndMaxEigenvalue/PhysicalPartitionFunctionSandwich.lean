@@ -178,7 +178,7 @@ theorem partition_function_eq_trace_physicalSymTransferC {K1 K2 : ℝ} (hK1 : 0 
       = tensorPowTrace (card_conf_is_at_least_one M) (physicalSymTransferC M K1 K2 ^ Nrow) :=
   calc ((partitionFunction Nrow M K1 K2 : ℝ) : ℂ)
       = tensorPowTrace (card_conf_is_at_least_one M) ((V1 M K1 * V2 M K2) ^ Nrow) :=
-        partition_function_via_transfer_matrix hK1 hK2 hN        -- `partition_function_via_transfer_matrix`（右辺の `tr` は `tensorPowTrace` の定義を開いた形）
+        partition_function_via_transfer_matrix hK1 hK2 hN        -- `partition_function_via_transfer_matrix`
     _ = tensorPowTrace (card_conf_is_at_least_one M) (physicalSymTransferC M K1 K2 ^ Nrow) :=
         trace_mul_pow_eq_trace_symmetrized_pow (physicalV1halfC_mul_self K1) rfl Nrow hN
                                                                 -- 本体を `n := N_row` に適用
@@ -658,10 +658,12 @@ theorem conjugate_bilinear_value_of_real_vector_W (K1 : ℝ) {K2 : ℝ} (hK2 : 0
 /-- **人手 `W_real_is_positive_definite`**: `d := 2_ℤ^{M_col}` について `x ∈ ℝ^d` が `x ≠ 0` なら `x^⊤W_ℝx > 0`
 （人手の `M_col` は Lean の `M`、`x` は Lean の `x : Conf M → ℝ`。`d = 2_ℤ^M` は `ℕ` の等式 `card_conf_nat`、`d ∈ ℤ_{≥1}` は `power_of_two_in_integers_is_at_least_one`）。
 `ξ_k := (x_k)_ℂ` は `ξ ≠ 0`（`x_k ≠ 0` の `k` で `ξ_k = 0_ℂ = (0)_ℂ` なら単射性で `x_k = 0`）、`W` は正定値なので
-`ξ^*Wξ = ρ_ℂ` を満たす `ρ ∈ ℝ_{>0}` があり、10 行の鎖と単射性（`a → ρ`, `b → x^⊤W_ℝx`）で `x^⊤W_ℝx = ρ > 0`。 -/
+`ξ^*Wξ = ρ_ℂ` を満たす `ρ ∈ ℝ_{>0}` があり、10 行の鎖と単射性（`a → ρ`, `b → x^⊤W_ℝx`）で `x^⊤W_ℝx = ρ > 0`。
+`x^⊤W_ℝx` は **`def_real_bilinear_value`** の具体版 `realBilinearValue` の `n → d` の値で、その前提 `d ∈ ℤ_{≥1}` を
+`card_conf_is_at_least_one M`（`power_of_two_in_integers_is_at_least_one`）で満たす。 -/
 theorem W_real_is_positive_definite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ) (hx : x ≠ 0) :
-    0 < x ⬝ᵥ realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-      (physicalSymTransferC_hasRealEntries K1 hK2) *ᵥ x := by
+    0 < realBilinearValue (card_conf_is_at_least_one M) x (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+      (physicalSymTransferC_hasRealEntries K1 hK2)) x := by
   have hξ : (fun k => (x k : ℂ)) ≠ 0 := by
     obtain ⟨k, hk⟩ := Function.ne_iff.mp hx                                     -- `x_k ≠ 0` となる `k`
     intro h
@@ -673,13 +675,14 @@ theorem W_real_is_positive_definite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Co
                                                   -- `W` は正定値（`W_is_real_symmetric_positive_definite`）
   have hxWx := inclusion_rr_to_cc_is_injective
     (conjugate_bilinear_value_of_real_vector_W K1 hK2 x hρW)                      -- 単射性（`a → ρ`, `b → x^⊤W_ℝx`）
+  unfold realBilinearValue                                                        -- `def_real_bilinear_value`（`realBilinearValue` の定義を開く）
   rw [dotProduct_mulVec_eq_real_bilinear_value, ← hxWx]                           -- `def_real_bilinear_value`（人手の鎖の 10 行目）
   exact hρ
 
 /-- 人手 `W_real_is_positive_definite` を、実成分で組んだ `physicalSymTransferR` で読む
 （`physicalSymTransferR_eq_realMatrixOfRealEntries`。`ClaimPartitionFunctionSandwichAndLimitInNRow.lean`・`TheoremOnsagerUnconditional.lean` が使う形）。 -/
 theorem physicalSymTransferR_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ) (hx : x ≠ 0) :
-    0 < x ⬝ᵥ physicalSymTransferR M K1 K2 *ᵥ x := by
+    0 < realBilinearValue (card_conf_is_at_least_one M) x (physicalSymTransferR M K1 K2) x := by
   rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
   exact W_real_is_positive_definite K1 hK2 x hx
 
@@ -716,7 +719,8 @@ theorem rayleighSup_physicalSymTransferR_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2
 /-- **人手 `def_rayleigh_sup` の `𝓡 ⊆ ℝ_{>0}` を本文の `W_ℝ` について**: `‖x‖ = 1` なら `x ≠ 0`（`unit_norm_vector_is_nonzero`）、
 よって `x^⊤W_ℝx > 0`（`W_real_is_positive_definite`）。 -/
 theorem rayleighSet_physicalSymTransferR_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ)
-    (hx : vecNorm x = 1) : 0 < x ⬝ᵥ physicalSymTransferR M K1 K2 *ᵥ x :=
+    (hx : vecNorm x = 1) :
+    0 < realBilinearValue (card_conf_is_at_least_one M) x (physicalSymTransferR M K1 K2) x :=
   physicalSymTransferR_posDef K1 hK2 x (ne_zero_of_unit_norm hx)
 
 /-- **人手 `rayleigh_bounds_operator_norm` を本文の `W_ℝ` について**（冪の主張 `‖(W_ℝ)^kx‖ ≤ c(M_col)^k‖x‖`）:
@@ -785,11 +789,10 @@ theorem moment_log_convexity_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {x : 
       (realMatrixOfRealEntries (physicalSymTransferC M K1 K2) (physicalSymTransferC_hasRealEntries K1 hK2)) := by
     rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
     exact W_real_is_symmetric K1 hK2                                            -- `W_real_is_symmetric`
-  have hpsd : ∀ u : Conf M → ℝ, 0 ≤ u ⬝ᵥ realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-      (physicalSymTransferC_hasRealEntries K1 hK2) *ᵥ u := by
+  have hpsd : ∀ u : Conf M → ℝ, 0 ≤ realBilinearValue (card_conf_is_at_least_one M) u
+      (realMatrixOfRealEntries (physicalSymTransferC M K1 K2) (physicalSymTransferC_hasRealEntries K1 hK2)) u := by
     rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
-    intro u
-    exact W_real_is_positive_semidefinite K1 hK2 u                              -- `W_real_is_positive_semidefinite`（`realBilinearValue` の定義を開く）
+    exact W_real_is_positive_semidefinite K1 hK2                                -- `W_real_is_positive_semidefinite`
   exact moment_log_convexity (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2)
     hsymm (W_real_is_positive_definite K1 hK2) hpsd hx
 
@@ -852,7 +855,8 @@ theorem partition_function_sandwich_physical {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
         ≤ 2 ^ M * rayleighSup (physicalSymTransferR M K1 K2) ^ Nrow := by
   -- 主張の「`partition_function_via_transfer_matrix` と同じ設定のもと」: `K_1, K_2 ∈ ℝ_{>0}`、`N_row ∈ ℤ_{≥1}` の
   -- `Z(K_1,K_2)` と `V_1, V_2` は、その主張 `(Z(K_1,K_2))_ℂ = tr((V_1V_2)^{N_row})` が成り立つ設定である
-  have _hset : ((partitionFunction Nrow M K1 K2 : ℝ) : ℂ) = ((V1 M K1 * V2 M K2) ^ Nrow).trace :=
+  have _hset : ((partitionFunction Nrow M K1 K2 : ℝ) : ℂ)
+      = tensorPowTrace (card_conf_is_at_least_one M) ((V1 M K1 * V2 M K2) ^ Nrow) :=
     partition_function_via_transfer_matrix hK1 hK2 hN
   set WR := physicalSymTransferR M K1 K2 with hWR                                -- `W_ℝ`（`def_W_real`）
   have hZT : partitionFunction Nrow M K1 K2 = ∑ k, (WR ^ Nrow) k k :=             -- 準備の `Z(K_1,K_2) = T`

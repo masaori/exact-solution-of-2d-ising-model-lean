@@ -116,56 +116,56 @@ theorem matExp_neg_half_mul_matExp_neg_half (S : TensorPow M) :
 
 /-- **人手の準備の `τ`**: `τ := tr(exp(S_1) exp(S_2))`（`S_1 := S_1^{(+)}`・`S_2` は `iH_is_real_symmetric` の置き方 `S1plusMat`・`S2Mat`）。 -/
 noncomputable def tauPlus (M : ℕ) (K1 K2star : ℂ) : ℂ :=
-  (matExp (S1plusMat M K1) * matExp (S2Mat M K2star)).trace
+  tensorPowTrace (card_conf_is_at_least_one M) (matExp (S1plusMat M K1) * matExp (S2Mat M K2star))
 
 /-- **人手の準備の `τ'`**: `τ' := tr(exp(-S_1) exp(-S_2))`。 -/
 noncomputable def tauPlusPrime (M : ℕ) (K1 K2star : ℂ) : ℂ :=
-  (matExp (-(S1plusMat M K1)) * matExp (-(S2Mat M K2star))).trace
+  tensorPowTrace (card_conf_is_at_least_one M) (matExp (-(S1plusMat M K1)) * matExp (-(S2Mat M K2star)))
 
 /-! ### Step 1 -/
 
 /-- **人手 Step 1 の第一の鎖**: `tr(V^{(+)}) = a_ℂ τ`。 -/
 theorem trace_VPlus_eq_tauPlus (K1 : ℂ) (s2 : ℝ) (K2star : ℂ) :
-    (VPlus M s2 K1 K2star).trace
+    tensorPowTrace (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star)
       = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) * tauPlus M K1 K2star := by
   set a : ℂ := (((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) with ha
   -- 準備の `S_1 := S_1^{(+)}`・`S_2`（`iH_is_real_symmetric` の置き方）と `H := (1/2)_ℂ S_1`
   set E := matExp ((1 / 2 : ℂ) • S1plusMat M K1) with hE
   set B := matExp (S2Mat M K2star) with hB
-  calc (VPlus M s2 K1 K2star).trace
-      = (a • ((E * B) * E)).trace := by
+  calc tensorPowTrace (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star)
+      = tensorPowTrace (card_conf_is_at_least_one M) (a • ((E * B) * E)) := by
         rw [VPlus_eq_smul]; rfl                                       -- `V_plus_is_positive_definite` の表示
-    _ = a * ((E * B) * E).trace := trace_smul_tensorPow _ _            -- `trace_of_scalar_multiple`（`α → a_ℂ`）
-    _ = a * (E * (E * B)).trace := by
+    _ = a * tensorPowTrace (card_conf_is_at_least_one M) ((E * B) * E) := trace_smul_tensorPow _ _ _            -- `trace_of_scalar_multiple`（`α → a_ℂ`）
+    _ = a * tensorPowTrace (card_conf_is_at_least_one M) (E * (E * B)) := by
         -- `trace_basic_properties` (2)（`A → exp(H)exp(S_2)`、`B → exp(H)`）
-        rw [tensorPow_trace_cyclic (E * B) E]
-    _ = a * ((E * E) * B).trace := by
+        rw [tensorPow_trace_cyclic _ (E * B) E]
+    _ = a * tensorPowTrace (card_conf_is_at_least_one M) ((E * E) * B) := by
         -- `mat_mult_associative`
         rw [mat_mult_associative_tensorPow E E B]
-    _ = a * (matExp (S1plusMat M K1) * B).trace := by
+    _ = a * tensorPowTrace (card_conf_is_at_least_one M) (matExp (S1plusMat M K1) * B) := by
         -- 準備の `exp(H)exp(H) = exp(S_1)`
         rw [hE, matExp_half_mul_matExp_half]
     _ = a * tauPlus M K1 K2star := rfl                                -- `τ` の定義
 
 /-- **人手 Step 1 の第二の鎖**: `tr((V^{(+)})^{-1}) = (a^{-1})_ℂ τ'`。 -/
 theorem trace_VPlusInv_eq_tauPlusPrime (K1 : ℂ) (s2 : ℝ) (K2star : ℂ) :
-    (VPlusInv M K1 s2 K2star).trace
+    tensorPowTrace (card_conf_is_at_least_one M) (VPlusInv M K1 s2 K2star)
       = (((((2 * s2) ^ ((M : ℝ) / 2))⁻¹ : ℝ) : ℂ)) * tauPlusPrime M K1 K2star := by
   set b : ℂ := ((((2 * s2) ^ ((M : ℝ) / 2))⁻¹ : ℝ) : ℂ) with hb
   -- 準備の `S_1 := S_1^{(+)}`・`S_2`（`iH_is_real_symmetric` の置き方）と `-H`
   set E := matExp (-((1 / 2 : ℂ) • S1plusMat M K1)) with hE
   set B := matExp (-(S2Mat M K2star)) with hB
-  calc (VPlusInv M K1 s2 K2star).trace
-      = (b • ((E * B) * E)).trace := by
+  calc tensorPowTrace (card_conf_is_at_least_one M) (VPlusInv M K1 s2 K2star)
+      = tensorPowTrace (card_conf_is_at_least_one M) (b • ((E * B) * E)) := by
         rw [VPlusInv]; rfl                                            -- `V_plus_is_invertible` の `(V^{(+)})^{-1} = R^{(+)}`
-    _ = b * ((E * B) * E).trace := trace_smul_tensorPow _ _            -- `trace_of_scalar_multiple`（`α → (a^{-1})_ℂ`）
-    _ = b * (E * (E * B)).trace := by
+    _ = b * tensorPowTrace (card_conf_is_at_least_one M) ((E * B) * E) := trace_smul_tensorPow _ _ _            -- `trace_of_scalar_multiple`（`α → (a^{-1})_ℂ`）
+    _ = b * tensorPowTrace (card_conf_is_at_least_one M) (E * (E * B)) := by
         -- `trace_basic_properties` (2)（`A → exp(-H)exp(-S_2)`、`B → exp(-H)`）
-        rw [tensorPow_trace_cyclic (E * B) E]
-    _ = b * ((E * E) * B).trace := by
+        rw [tensorPow_trace_cyclic _ (E * B) E]
+    _ = b * tensorPowTrace (card_conf_is_at_least_one M) ((E * E) * B) := by
         -- `mat_mult_associative`
         rw [mat_mult_associative_tensorPow E E B]
-    _ = b * (matExp (-(S1plusMat M K1)) * B).trace := by
+    _ = b * tensorPowTrace (card_conf_is_at_least_one M) (matExp (-(S1plusMat M K1)) * B) := by
         -- 準備の `exp(-H)exp(-H) = exp(-S_1)`
         rw [hE, matExp_neg_half_mul_matExp_neg_half]
     _ = b * tauPlusPrime M K1 K2star := rfl                           -- `τ'` の定義
@@ -184,22 +184,22 @@ theorem tauPlusPrime_eq_tauPlus (K1 K2star : ℂ) :
   set S1 := S1plusMat M K1 with hS1
   set S2 := S2Mat M K2star with hS2
   calc tauPlusPrime M K1 K2star
-      = (matExp (-S1) * matExp (-S2)).trace := rfl                     -- `τ'` の定義
-    _ = (matExp (Uflip M * S1 * UflipInv M) * matExp (Uflip M * S2 * UflipInv M)).trace := by
+      = tensorPowTrace (card_conf_is_at_least_one M) (matExp (-S1) * matExp (-S2)) := rfl                     -- `τ'` の定義
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (matExp (Uflip M * S1 * UflipInv M) * matExp (Uflip M * S2 * UflipInv M)) := by
         -- `sign_flip_conjugation` の `US_1^{(+)}U^{-1} = -S_1^{(+)}`、`US_2U^{-1} = -S_2` を右辺から左辺へ
         rw [hUS1', hUS2']
-    _ = ((Uflip M * matExp S1 * UflipInv M) * (Uflip M * matExp S2 * UflipInv M)).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) ((Uflip M * matExp S1 * UflipInv M) * (Uflip M * matExp S2 * UflipInv M)) := by
         -- `conjugation_commutes_with_matrix_exp`（`B → U`、`X → S_1, S_2`）を右辺から左辺へ（`Uflip_conj_matExp`）
         rw [Uflip_conj_matExp _ _ hU hU' S1, Uflip_conj_matExp _ _ hU hU' S2]
-    _ = (Uflip M * (matExp S1 * matExp S2) * UflipInv M).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (Uflip M * (matExp S1 * matExp S2) * UflipInv M) := by
         -- `conjugation_is_ring_homomorphism` の乗法的（`B → U`）を右辺から左辺へ
         rw [Conjugation.conj_mul_tensorPow (Uflip M) (UflipInv M) hU hU']
-    _ = (Uflip M * ((matExp S1 * matExp S2) * UflipInv M)).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (Uflip M * ((matExp S1 * matExp S2) * UflipInv M)) := by
         -- `mat_mult_associative`
         rw [mat_mult_associative_tensorPow (Uflip M) (matExp S1 * matExp S2) (UflipInv M)]
-    _ = (matExp S1 * matExp S2).trace :=
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (matExp S1 * matExp S2) :=
         -- `trace_basic_properties` (4)（`P → U`、`P' → U^{-1}`）と `U^{-1}U = I`
-        trace_similarity_invariant_tensorPow _ _ _ hU'
+        trace_similarity_invariant_tensorPow _ _ _ _ hU'
     _ = tauPlus M K1 K2star := rfl                                    -- `τ` の定義
 
 /-! ### Step 3 -/
@@ -272,22 +272,22 @@ theorem VPlusInv_eq_W (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
 /-- **人手 Step 3 の第一のトレースの鎖**: `tr(V^{(+)}) = c t_ℂ`。 -/
 theorem trace_VPlus_eq_c_mul (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ} {t : ℝ}
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (ht : (F.Vprime g).trace = (t : ℂ)) :
-    (VPlus M s2 K1 K2star).trace = c * (t : ℂ) :=
-  calc (VPlus M s2 K1 K2star).trace
-      = (c • F.Vprime g).trace := by rw [hVeq]                         -- `V_plus_eq_c_check_Vprime`
-    _ = c * (F.Vprime g).trace := trace_smul_tensorPow _ _             -- `trace_of_scalar_multiple`（`α → c`）
+    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (ht : tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g) = (t : ℂ)) :
+    tensorPowTrace (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star) = c * (t : ℂ) :=
+  calc tensorPowTrace (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star)
+      = tensorPowTrace (card_conf_is_at_least_one M) (c • F.Vprime g) := by rw [hVeq]                         -- `V_plus_eq_c_check_Vprime`
+    _ = c * tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g) := trace_smul_tensorPow _ _ _             -- `trace_of_scalar_multiple`（`α → c`）
     _ = c * (t : ℂ) := by rw [ht]                                     -- `trace_of_check_Vprime` と `t` の置き方
 
 /-- **人手 Step 3 の第二のトレースの鎖**: `tr((V^{(+)})^{-1}) = c^{-1} t_ℂ`。 -/
 theorem trace_VPlusInv_eq_cinv_mul (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ} {t : ℝ} (hs2 : 0 < s2) (hcne : c ≠ 0)
-    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (ht : (F.Vprime g).trace = (t : ℂ)) :
-    (VPlusInv M K1 s2 K2star).trace = c⁻¹ * (t : ℂ) :=
-  calc (VPlusInv M K1 s2 K2star).trace
-      = (constantCW F g c).trace := by rw [VPlusInv_eq_W F g hs2 hcne hVeq]  -- `(V^{(+)})^{-1} = W`
-    _ = c⁻¹ * (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M).trace :=
-        trace_smul_tensorPow _ _                                      -- `trace_of_scalar_multiple`（`α → c^{-1}`）
+    (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g) (ht : tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g) = (t : ℂ)) :
+    tensorPowTrace (card_conf_is_at_least_one M) (VPlusInv M K1 s2 K2star) = c⁻¹ * (t : ℂ) :=
+  calc tensorPowTrace (card_conf_is_at_least_one M) (VPlusInv M K1 s2 K2star)
+      = tensorPowTrace (card_conf_is_at_least_one M) (constantCW F g c) := by rw [VPlusInv_eq_W F g hs2 hcne hVeq]  -- `(V^{(+)})^{-1} = W`
+    _ = c⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M) :=
+        trace_smul_tensorPow _ _ _                                      -- `trace_of_scalar_multiple`（`α → c^{-1}`）
     _ = c⁻¹ * (t : ℂ) := by
         -- `trace_of_check_Vprime`（`tr((V̌')^{-1}) = tr(V̌')`）と `t` の置き方
         rw [F.VprimeUnits_inv g, F.trace_Vprime_inv g, ht]
@@ -421,7 +421,7 @@ theorem c_ne_zero_of_VPlus_eq_smul (F : CheckFermiSetup M) (g : CheckIdx M → �
 theorem constant_c_value_even_sector_of_trace_pos (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ} (hs2 : 0 < s2)
     (hVeq : VPlus M s2 K1 K2star = c • F.Vprime g)
-    (hr : ∃ r : ℝ, 0 < r ∧ (VPlus M s2 K1 K2star).trace = (r : ℂ)) :
+    (hr : ∃ r : ℝ, 0 < r ∧ (tensorPowTrace (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star)) = (r : ℂ)) :
     c = ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) := by
   -- 準備: 人手の `c ∈ ℂ^×` の `c ≠ 0`。Lean は `V^{(+)} = cV̌'` と `V_plus_is_invertible` から出す（`c_ne_zero_of_VPlus_eq_smul`）
   have hcne : c ≠ 0 := c_ne_zero_of_VPlus_eq_smul F g hs2 hVeq

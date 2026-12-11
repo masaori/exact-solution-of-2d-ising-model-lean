@@ -490,11 +490,12 @@ theorem moment_sq_le_with_real_identity (x : Conf M → ℝ) (a b : ℕ) :
     _ = momentWReal W hW x (2 * a) * momentWReal W hW x (2 * b) := rfl      -- `m_k := x^⊤(W_ℝ)^kx` を両因子へ同時に
 
 /-- **仮定 `hW`・`hWRsymm`・`hpd`・`hpsd` を持つ任意の `W` についての一般形**（人手 `moment_log_convexity`。本文の `W` の版は `moment_log_convexity_physical`）: 単位ベクトル `x`（`‖x‖ = 1`）について、すべての `k ≥ 0` で `m_k > 0`、
-すべての `k ≥ 1` で `m_k^2 ≤ m_{k-1}m_{k+1}`（`m_k := x^⊤(W_ℝ)^kx`）。 -/
+すべての `k ≥ 1` で `m_k^2 ≤ m_{k-1}m_{k+1}`（`m_k := x^⊤(W_ℝ)^kx`）。
+仮定 `hpd`・`hpsd` の `x^⊤W_ℝx` は **`def_real_bilinear_value`** の具体版 `realBilinearValue` で、その前提は `hd`。 -/
 theorem moment_log_convexity
     (hWRsymm : RealMatrixIsSymmetric hd (realMatrixOfRealEntries W hW.1))
-    (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)
-    (hpsd : ∀ u : Conf M → ℝ, 0 ≤ u ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ u)
+    (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < realBilinearValue hd x (realMatrixOfRealEntries W hW.1) x)
+    (hpsd : ∀ u : Conf M → ℝ, 0 ≤ realBilinearValue hd u (realMatrixOfRealEntries W hW.1) u)
     {x : Conf M → ℝ} (hx : vecNorm x = 1) :
     (∀ k : ℕ, 0 < momentWReal W hW x k)
       ∧ ∀ k : ℕ, 1 ≤ k →

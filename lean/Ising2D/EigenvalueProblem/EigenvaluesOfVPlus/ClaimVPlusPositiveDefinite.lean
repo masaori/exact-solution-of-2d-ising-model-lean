@@ -416,7 +416,7 @@ theorem VPlus_isUnit_and_inv_eq {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2) :
 `trace_of_positive_definite_is_positive` を `A = V^{(+)}` へ（添字が `Conf M` なので `Mat(2^M, ℂ)` の場合の具体版
 `trace_of_positive_definite_is_positive_tensorPow` を引く。人手の証明の冒頭の `2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）は、正定値の述語の前提に渡す `card_conf_is_at_least_one M`）。 -/
 theorem trace_VPlusOfTransfer_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    ∃ r : ℝ, 0 < r ∧ (VPlusOfTransfer M (K1 : ℂ) K2).trace = (r : ℂ) :=
+    ∃ r : ℝ, 0 < r ∧ tensorPowTrace (card_conf_is_at_least_one M) (VPlusOfTransfer M (K1 : ℂ) K2) = (r : ℂ) :=
   have hpos : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlusOfTransfer M (K1 : ℂ) K2) :=
     VPlusOfTransfer_posDef K1 hK2                                          -- `V_plus_is_positive_definite`
   trace_of_positive_definite_is_positive_tensorPow _ hpos                  -- `trace_of_positive_definite_is_positive`（`A = V^{(+)}`）
@@ -425,7 +425,7 @@ theorem trace_VPlusOfTransfer_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
 `VPlus_posDef` で）。 -/
 theorem trace_VPlus_pos {K1 K2star : ℂ} {s2 : ℝ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2) :
-    ∃ r : ℝ, 0 < r ∧ (VPlus M s2 K1 K2star).trace = (r : ℂ) :=
+    ∃ r : ℝ, 0 < r ∧ tensorPowTrace (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star) = (r : ℂ) :=
   have hpos : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star) :=
     VPlus_posDef hK1 hK2 hs2                                               -- `V_plus_is_positive_definite`
   trace_of_positive_definite_is_positive_tensorPow _ hpos                  -- `trace_of_positive_definite_is_positive`（`A = V^{(+)}`）

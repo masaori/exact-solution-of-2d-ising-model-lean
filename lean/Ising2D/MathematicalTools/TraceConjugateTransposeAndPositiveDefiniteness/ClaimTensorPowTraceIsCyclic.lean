@@ -22,15 +22,17 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 namespace Ising2D
 
 /-- **人手 `trace_basic_properties` (2)**（`Mat(2^M, ℂ)`）: `tr(AB) = tr(BA)`。
+トレースは **`def_trace`** の具体版 `tensorPowTrace` で、その前提 `2^M ∈ ℤ_{≥1}` を引数 `hd` に取る。
 `ν^{-1}` で番号へ移した成分の行列に `Fin n` の版 `trace_cyclic` を当ててから戻す。 -/
-theorem tensorPow_trace_cyclic {M : ℕ} (A B : TensorPow M) : (A * B).trace = (B * A).trace := by
+theorem tensorPow_trace_cyclic {M : ℕ} (hd : 1 ≤ Fintype.card (Conf M)) (A B : TensorPow M) :
+    tensorPowTrace hd (A * B) = tensorPowTrace hd (B * A) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M     -- `def_inverse_of_kronecker_numbering`
   -- 番号で読んだ成分の行列（Lean だけの段。本文の `A_{ik}` は Lean の `A (σ i) (σ k)`）
   let A' : Matrix (Fin n) (Fin n) ℂ := fun i k => A (σ i) (σ k)
   let B' : Matrix (Fin n) (Fin n) ℂ := fun i k => B (σ i) (σ k)
-  calc (A * B).trace
+  calc tensorPowTrace hd (A * B)
       = ∑ k : Fin n, (A * B) (σ k) (σ k) :=
-        tensorPow_trace_eq_def_trace M n hord σ hσ _                      -- `def_trace`（`ν^{-1}` で番号へ移す）
+        tensorPow_trace_eq_def_trace M hd n hord σ hσ _                      -- `def_trace`（`ν^{-1}` で番号へ移す）
     _ = ∑ k : Fin n, ∑ j : Fin n, A (σ k) (σ j) * B (σ j) (σ k) :=
         Finset.sum_congr rfl fun k _ => tensorPow_mul_apply_eq_mat_mult M n hord σ hσ A B k k  -- `mat_mult`
     _ = ∑ k : Fin n, (A' * B') k k :=
@@ -44,7 +46,7 @@ theorem tensorPow_trace_cyclic {M : ℕ} (A B : TensorPow M) : (A * B).trace = (
     _ = ∑ k : Fin n, (B * A) (σ k) (σ k) :=
         Finset.sum_congr rfl fun k _ => (tensorPow_mul_apply_eq_mat_mult M n hord σ hσ B A k k).symm
                                                                           -- `mat_mult`（`ν^{-1}` で番号へ移した形から戻す）
-    _ = (B * A).trace := (tensorPow_trace_eq_def_trace M n hord σ hσ _).symm
+    _ = tensorPowTrace hd (B * A) := (tensorPow_trace_eq_def_trace M hd n hord σ hσ _).symm
                                                                           -- `def_trace`（`ν^{-1}` で番号へ移した形から戻す）
 
 end Ising2D

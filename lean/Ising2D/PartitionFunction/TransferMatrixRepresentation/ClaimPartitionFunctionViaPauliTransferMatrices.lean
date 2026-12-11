@@ -30,11 +30,14 @@ namespace Ising2D
 
 variable {M : ℕ}
 
-/-- **人手 `partition_function_via_pauli_transfer_matrices`**。 -/
+/-- **人手 `partition_function_via_pauli_transfer_matrices`**。
+トレースは **`def_trace`** の具体版 `tensorPowTrace` で、その前提 `2^{M_col} ∈ ℤ_{≥1}`（人手の主張の冒頭）を
+`card_conf_is_at_least_one M`（`power_of_two_in_integers_is_at_least_one`）で満たす。 -/
 theorem partition_function_via_pauli_transfer_matrices {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2)
     {Nrow : ℕ} (hN : 1 ≤ Nrow) :
     ((partitionFunction Nrow M K1 K2 : ℝ) : ℂ) =
-      ((V1PauliForm M (K1 : ℂ) * V2PauliForm M (Real.sinh (2 * K2)) ((Kstar K2 : ℝ) : ℂ)) ^ Nrow).trace := by
+      tensorPowTrace (card_conf_is_at_least_one M)
+        ((V1PauliForm M (K1 : ℂ) * V2PauliForm M (Real.sinh (2 * K2)) ((Kstar K2 : ℝ) : ℂ)) ^ Nrow) := by
   rw [partition_function_via_transfer_matrix hK1 hK2 hN, -- 人手の 1 行目
     first_transfer_matrix_pauli_form K1,                -- 人手の 2 行目
     second_transfer_matrix_pauli_form hK2]              -- 人手の 3 行目

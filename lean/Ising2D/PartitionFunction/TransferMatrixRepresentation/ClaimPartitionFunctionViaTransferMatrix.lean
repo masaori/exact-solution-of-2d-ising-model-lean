@@ -46,6 +46,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteProduct
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionPartitionFunction
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 
 namespace Ising2D
 
@@ -103,10 +104,13 @@ def rowsToLattice (Nrow M : ℕ) : (Fin Nrow → SpinConf M) ≃ (Fin Nrow × Fi
 
 /-- **人手 `partition_function_via_transfer_matrix`: `(Z(K_1,K_2))_ℂ = tr((V_1V_2)^{N_row})`。**
 人手の `r_ℂ`（`inclusion_rr_to_cc`）は Lean の `((· : ℝ) : ℂ)`。人手の分配関数との一致の鎖の 3 行目
-（包含を和の外へ出す `real_inclusion_preserves_finite_sum`）は、`real_inclusion_of_finite_sum_fintype`（添字の格子の配位の集合は空でない）。 -/
+（包含を和の外へ出す `real_inclusion_preserves_finite_sum`）は、`real_inclusion_of_finite_sum_fintype`（添字の格子の配位の集合は空でない）。
+トレースは **`def_trace`** の具体版 `tensorPowTrace` で、その前提 `2^{M_col} ∈ ℤ_{≥1}`（人手の主張の冒頭）を
+`card_conf_is_at_least_one M`（`power_of_two_in_integers_is_at_least_one`）で満たす。 -/
 theorem partition_function_via_transfer_matrix {K1 K2 : ℝ} (_hK1 : 0 < K1) (_hK2 : 0 < K2)
     {Nrow : ℕ} (hN : 1 ≤ Nrow) :
-    ((partitionFunction Nrow M K1 K2 : ℝ) : ℂ) = ((V1 M K1 * V2 M K2) ^ Nrow).trace := by
+    ((partitionFunction Nrow M K1 K2 : ℝ) : ℂ)
+      = tensorPowTrace (card_conf_is_at_least_one M) ((V1 M K1 * V2 M K2) ^ Nrow) := by
   obtain ⟨n, rfl⟩ : ∃ n, Nrow = n + 1 := ⟨Nrow - 1, by omega⟩
   -- 人手の `A := V_1 V_2`
   set A : Matrix (Conf M) (Conf M) ℂ := V1 M K1 * V2 M K2 with hA
@@ -179,9 +183,9 @@ theorem partition_function_via_transfer_matrix {K1 K2 : ℝ} (_hK1 : 0 < K1) (_h
       congr 1
       exact (Fin.ext (nextSite_val_of_lt (by simp))).symm
   -- 中間目標「トレースの展開」
-  have htrace : (A ^ (n + 1)).trace
+  have htrace : tensorPowTrace (card_conf_is_at_least_one M) (A ^ (n + 1))
       = ∑ s : Fin (n + 1) → SpinConf M, ∏ k : Fin (n + 1), A (ordIndex (s k)) (ordIndex (s (nextSite k))) := by
-    calc (A ^ (n + 1)).trace
+    calc tensorPowTrace (card_conf_is_at_least_one M) (A ^ (n + 1))
         = ∑ I : Conf M, (A ^ (n + 1)) I I := rfl                        -- `def_trace`
       _ = ∑ μ : SpinConf M, (A ^ (n + 1)) (ordIndex μ) (ordIndex μ) :=
             sum_index_eq_sum_ordIndex _                                  -- (R)
@@ -213,7 +217,7 @@ theorem partition_function_via_transfer_matrix {K1 K2 : ℝ} (_hK1 : 0 < K1) (_h
       Fintype.sum_prod_type]                                            -- `{1,…,N_row}×{1,…,M_col}` 上の和を二重和として書き直す
   -- 中間目標「分配関数との一致」
   symm
-  calc (A ^ (n + 1)).trace
+  calc tensorPowTrace (card_conf_is_at_least_one M) (A ^ (n + 1))
       = ∑ w : Fin (n + 1) → SpinConf M, ((Real.exp (∑ p : Fin (n + 1) × Fin M,
             (K1 * (w p.1 p.2 : ℝ) * (w p.1 (nextSite p.2) : ℝ)
               + K2 * (w p.1 p.2 : ℝ) * (w (nextSite p.1) p.2 : ℝ))) : ℝ) : ℂ) := by

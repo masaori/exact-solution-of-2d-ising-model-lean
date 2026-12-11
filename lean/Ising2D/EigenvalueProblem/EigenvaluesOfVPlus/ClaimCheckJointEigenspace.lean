@@ -831,17 +831,17 @@ theorem Qproj_mul_nOp_of_not_mem {ν : CheckIdx M} {T : Finset (CheckIdx M)} (h�
 適用する行である。`Q̌_ε` は証明の冒頭の `Q̌_ε = ∏_{μ=1}^{M_col} R_μ^{(ε(μ))}`（`Qproj_eq_finProdLeft`）で左から掛ける積に読む。人手の `M_col` が Lean の `r + 1`。
 3 行目の `z^0 := 1_ℂ`（`def_power_of_complex_number`、`z → 2`）は、その具体版 `complex_pow_zero_and_succ`（`DefinitionPowerOfComplexNumber.lean`）で受ける。
 人手の範囲外の `M = 0` は `Q̌ = I` なので、1 行目を `trace_of_check_number_operator_product` の基底段階 `trace_identity_base_case`（`k = 0`）に替えて同じ 3 行を通す。 -/
-theorem trace_Qproj_step4 (T : Finset (CheckIdx M)) : (F.Qproj T).trace = 1 := by
+theorem trace_Qproj_step4 (T : Finset (CheckIdx M)) : tensorPowTrace (card_conf_is_at_least_one M) (F.Qproj T) = 1 := by
   match M, F, T with
   | 0, F, T =>
-    calc (F.Qproj T).trace
+    calc tensorPowTrace (card_conf_is_at_least_one 0) (F.Qproj T)
         = (2 : ℂ) ^ (0 - 0) := by
           rw [Qproj_zero]
           exact (F.trace_of_check_number_operator_product T).2.1   -- `trace_of_check_number_operator_product` の基底段階（`k = 0`）
       _ = (2 : ℂ) ^ 0 := by rw [Nat.sub_self]           -- `M_col − M_col = 0`
       _ = 1 := (complex_pow_zero_and_succ (2 : ℂ)).1                         -- `def_power_of_complex_number` の `z^0 := 1_ℂ`（`z → 2`）
   | r + 1, F, T =>
-    calc (F.Qproj T).trace
+    calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Qproj T)
         = (2 : ℂ) ^ ((r + 1) - (r + 1)) := by
           rw [Qproj_eq_finProdLeft F T]
           exact (F.trace_of_check_number_operator_product T).1 r checkIdxOfFin checkIdxOfFin_injective
@@ -852,7 +852,7 @@ theorem trace_Qproj_step4 (T : Finset (CheckIdx M)) : (F.Qproj T).trace = 1 := b
 /-- **原文 (4)**: `tr(Q̌_ε) = 1`。Step 4 の鎖 `trace_Qproj_step4` で示す。
 
 章 009 の同じ計算が `2^{M-m}` を与えるところで、`m = M` により `2^0 = 1` になる。 -/
-theorem trace_Qproj (T : Finset (CheckIdx M)) : (F.Qproj T).trace = 1 :=
+theorem trace_Qproj (T : Finset (CheckIdx M)) : tensorPowTrace (card_conf_is_at_least_one M) (F.Qproj T) = 1 :=
   F.trace_Qproj_step4 T
 
 /-- **原文 (4) 後半**: `dim_ℂ (im Q̌_ε) = 1`。本文の `dim_ℂ` は `matDim`。 -/
@@ -861,7 +861,8 @@ theorem finrank_range_Qproj (T : Finset (CheckIdx M)) :
       (image_of_matrix_is_subspace (F.Qproj T)) = 1 := by
   have h := trace_of_idempotent (F.Qproj T)
     ((idempotent_sq_eq_mul_self _).trans ((F.Qproj_mul_Qproj).2 T))  -- `Q̌_ε` は Step 1 の (1) より冪等
-  rw [F.trace_Qproj T] at h
+  have h1 : (F.Qproj T).trace = 1 := F.trace_Qproj T      -- (4) の `tr(Q̌_ε) = 1`（`tensorPowTrace` を開く。`def_trace`）
+  rw [h1] at h
   exact_mod_cast h.symm
 
 end CheckFermiSetup

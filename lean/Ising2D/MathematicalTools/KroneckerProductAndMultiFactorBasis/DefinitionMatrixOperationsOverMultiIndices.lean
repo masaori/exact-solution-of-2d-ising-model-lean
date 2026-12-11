@@ -377,16 +377,16 @@ theorem tensorPow_mulVec_apply {M : ℕ} (A : TensorPow M) (f : Conf M → ℂ) 
 def tensorPowTrace {M : ℕ} (_hd : 1 ≤ Fintype.card (Conf M)) (A : TensorPow M) : ℂ :=
   A.trace
 
-/-- **`def_trace`**: Lean の `TensorPow M` のトレースを `ν^{-1}` で番号へ移すと、本文の `tr(A) := Σ_{k=1}^{n} A_{kk}`（`n = 2^M`）の
+/-- **`def_trace`**: `TensorPow M` のトレースの具体版 `tensorPowTrace hd A` を `ν^{-1}` で番号へ移すと、本文の `tr(A) := Σ_{k=1}^{n} A_{kk}`（`n = 2^M`）の
 右辺に等しい（Lean だけの段の補題。冒頭の説明を見よ）。mathlib の `Matrix.trace` の定義を開いた対角成分の和は `𝓘_M`（Lean の `Conf M`）の
 上の和で、それを番号の上の和へ移すのは `def_finite_sum_of_complex_numbers_over_multi_indices`（`finset_sum_conf_complex_eq_finite_sum_over_multi_indices`）である。 -/
-theorem tensorPow_trace_eq_def_trace (M : ℕ) :
+theorem tensorPow_trace_eq_def_trace (M : ℕ) (hd : 1 ≤ Fintype.card (Conf M)) :
     ∀ (n : ℕ), (∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k) →
       ∀ (σ : Fin n → Conf M), (∀ k, kroneckerNumbering (σ k) = finIndexToZZ n k) →
-        ∀ (A : TensorPow M), A.trace = ∑ k : Fin n, A (σ k) (σ k) := by
+        ∀ (A : TensorPow M), tensorPowTrace hd A = ∑ k : Fin n, A (σ k) (σ k) := by
   intro n hord σ hσ A
-  calc A.trace
-      = ∑ K : Conf M, A K K := rfl                          -- mathlib の `Matrix.trace` の定義を開く（Lean だけの段）
+  calc tensorPowTrace hd A
+      = ∑ K : Conf M, A K K := rfl                          -- `tensorPowTrace` と mathlib の `Matrix.trace` の定義を開く（Lean だけの段）
     _ = ∑ k : Fin n, A (σ k) (σ k) :=
         finset_sum_conf_complex_eq_finite_sum_over_multi_indices M n hord σ hσ _
                                                             -- `def_finite_sum_of_complex_numbers_over_multi_indices`
@@ -394,11 +394,11 @@ theorem tensorPow_trace_eq_def_trace (M : ℕ) :
 /-- **`def_trace`**（`𝓘_M` の添字の形）: `TensorPow M` のトレースは `tr(A) = Σ_{I∈𝓘_M} A_{II}` である。
 `tensorPow_trace_eq_def_trace` で番号の上の和にし、`def_finite_sum_of_complex_numbers_over_multi_indices` で `𝓘_M` の上の和へ戻す
 （Lean だけの段。本文の和の添字を `𝓘_M` の元で書く証明の段が使う）。 -/
-theorem tensorPow_trace_apply {M : ℕ} (A : TensorPow M) :
-    A.trace = ∑ I : Conf M, A I I := by
+theorem tensorPow_trace_apply {M : ℕ} (hd : 1 ≤ Fintype.card (Conf M)) (A : TensorPow M) :
+    tensorPowTrace hd A = ∑ I : Conf M, A I I := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
-  calc A.trace
-      = ∑ k : Fin n, A (σ k) (σ k) := tensorPow_trace_eq_def_trace M n hord σ hσ A  -- `def_trace`
+  calc tensorPowTrace hd A
+      = ∑ k : Fin n, A (σ k) (σ k) := tensorPow_trace_eq_def_trace M hd n hord σ hσ A  -- `def_trace`
     _ = ∑ I : Conf M, A I I :=
         (finset_sum_conf_complex_eq_finite_sum_over_multi_indices M n hord σ hσ (fun I => A I I)).symm
                                                             -- `def_finite_sum_of_complex_numbers_over_multi_indices`

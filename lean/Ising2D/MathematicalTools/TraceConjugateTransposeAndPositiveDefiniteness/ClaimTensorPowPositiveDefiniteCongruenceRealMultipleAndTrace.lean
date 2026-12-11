@@ -157,7 +157,7 @@ theorem positive_real_multiple_preserves_positive_definite_tensorPow {M : ℕ} {
 /-- **`trace_of_positive_definite_is_positive`**（`Mat(2^M, ℂ)`）: `A ∈ TensorPow M` が正定値なら `tr(A) ∈ ℝ_{>0}`。 -/
 theorem trace_of_positive_definite_is_positive_tensorPow {M : ℕ} {hd : 1 ≤ Fintype.card (Conf M)} (A : TensorPow M)
     (hA : IsPositiveDefiniteTensorPow hd A) :
-    ∃ s : ℝ, 0 < s ∧ A.trace = (s : ℂ) := by
+    ∃ s : ℝ, 0 < s ∧ tensorPowTrace hd A = (s : ℂ) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
   have hpd := isPositiveDefiniteTensorPow_iff_by_kronecker_numbering M hd n hord σ hσ
   -- 番号で読んだ成分の行列 `A_{ik}`
@@ -166,9 +166,9 @@ theorem trace_of_positive_definite_is_positive_tensorPow {M : ℕ} {hd : 1 ≤ F
   obtain ⟨k₀, _⟩ := hord (fun _ => 0)
   have hn : 1 ≤ n := Nat.one_le_iff_ne_zero.2 fun h => by subst h; exact k₀.elim0
   -- `tr(A)` を番号で読むと `tr(Aν)`
-  have htr : A.trace = Aν.trace :=
-    calc A.trace
-        = ∑ k : Fin n, A (σ k) (σ k) := tensorPow_trace_eq_def_trace M n hord σ hσ A  -- `def_trace`
+  have htr : tensorPowTrace hd A = Aν.trace :=
+    calc tensorPowTrace hd A
+        = ∑ k : Fin n, A (σ k) (σ k) := tensorPow_trace_eq_def_trace M hd n hord σ hσ A  -- `def_trace`
       _ = ∑ k : Fin n, Aν k k := rfl                                             -- `Aν` の定義
       _ = Aν.trace := (trace_eq_sum_diag Aν).symm                                -- `def_trace`
   obtain ⟨s, hs, hsA⟩ := trace_of_positive_definite_is_positive hn Aν ((hpd A Aν fun _ _ => rfl).1 hA)  -- `trace_of_positive_definite_is_positive` の `n → 2^M`

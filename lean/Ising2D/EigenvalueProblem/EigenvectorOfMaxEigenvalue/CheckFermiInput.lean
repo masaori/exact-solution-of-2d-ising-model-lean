@@ -814,94 +814,94 @@ theorem ann_mul_rFactor_prep2 {ν μ : Fin M} (h : ν ≠ μ) (e : Fin 2) :
 
 /-- **人手の準備 3**（10 行）: `tr(P(I - ň_{μ_k})) = tr(P) - tr(Pň_{μ_k})`。 -/
 theorem trace_mul_one_sub_nOp_prep3 (P : TensorPow M) (ν : Fin M) :
-    (P * (1 - F.nOp ν)).trace = P.trace - (P * F.nOp ν).trace :=
-  calc (P * (1 - F.nOp ν)).trace
-      = (P * (1 + (-F.nOp ν))).trace := by rw [sub_eq_add_neg_tensorPow]
+    tensorPowTrace (card_conf_is_at_least_one M) (P * (1 - F.nOp ν)) = tensorPowTrace (card_conf_is_at_least_one M) P - (tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν)) :=
+  calc tensorPowTrace (card_conf_is_at_least_one M) (P * (1 - F.nOp ν))
+      = tensorPowTrace (card_conf_is_at_least_one M) (P * (1 + (-F.nOp ν))) := by rw [sub_eq_add_neg_tensorPow]
                                                           -- `matrix_difference_is_sum_with_negation`（`A → I`、`B → ň_{μ_k}`）
-    _ = (P * 1 + P * (-F.nOp ν)).trace := by rw [mul_add_matrix_tensorPow]
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (P * 1 + P * (-F.nOp ν)) := by rw [mul_add_matrix_tensorPow]
                                                           -- `mat_mult_distributes_over_sum_in_right_factor`
-    _ = (P + P * (-F.nOp ν)).trace := by rw [mul_identity_matrix_tensorPow]
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (P + P * (-F.nOp ν)) := by rw [mul_identity_matrix_tensorPow]
                                                           -- `identity_matrix_is_right_unit_of_mat_mult`（`A → P`）
-    _ = (P + (-(P * F.nOp ν))).trace := by rw [mul_neg_matrix_tensorPow]
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (P + (-(P * F.nOp ν))) := by rw [mul_neg_matrix_tensorPow]
                                                           -- `negation_factors_out_of_right_factor`
-    _ = ((1 : ℂ) • P + (-(P * F.nOp ν))).trace := by rw [one_smul_tensorPow]
+    _ = tensorPowTrace (card_conf_is_at_least_one M) ((1 : ℂ) • P + (-(P * F.nOp ν))) := by rw [one_smul_tensorPow]
                                                           -- `scalar_multiple_by_one`（`A → P`）を右辺から左辺へ
-    _ = ((1 : ℂ) • P + (-1 : ℂ) • (P * F.nOp ν)).trace := by rw [← neg_eq_neg_one_smul_tensorPow]
+    _ = tensorPowTrace (card_conf_is_at_least_one M) ((1 : ℂ) • P + (-1 : ℂ) • (P * F.nOp ν)) := by rw [← neg_eq_neg_one_smul_tensorPow]
                                                           -- `negation_is_scalar_multiple_by_minus_one`（`A → Pň_{μ_k}`）
-    _ = 1 * P.trace + (-1) * (P * F.nOp ν).trace := tensorPow_trace_linear _ _ _ _
+    _ = 1 * tensorPowTrace (card_conf_is_at_least_one M) P + (-1) * tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν) := tensorPow_trace_linear _ _ _ _ _
                                                           -- `trace_basic_properties` (1)（`α → 1_ℂ`、`β → -1_ℂ`）
-    _ = P.trace + (-1) * (P * F.nOp ν).trace := by rw [complex_numbers_form_a_field_one_mul]
+    _ = tensorPowTrace (card_conf_is_at_least_one M) P + (-1) * tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν) := by rw [complex_numbers_form_a_field_one_mul]
                                                           -- `1_ℂ` は `ℂ` の積の単位元
-    _ = P.trace + (-(P * F.nOp ν).trace) := by rw [neg_one_mul]
+    _ = tensorPowTrace (card_conf_is_at_least_one M) P + (-(tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν))) := by rw [neg_one_mul]
                                                           -- `multiply_by_minus_one` を右辺から左辺へ
-    _ = P.trace - (P * F.nOp ν).trace := (sub_eq_add_neg _ _).symm
+    _ = tensorPowTrace (card_conf_is_at_least_one M) P - (tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν)) := (sub_eq_add_neg _ _).symm
                                                           -- `def_complex_difference` を右辺から左辺へ
 
 /-- **人手の帰納段階**の `tr(Pň_{μ_k})` の鎖（8 行）: `tr(Pň_{μ_k}) = tr(P) - tr(Pň_{μ_k})`。前提 `hP` は準備 2。 -/
 theorem trace_mul_nOp_chain (P : TensorPow M) (ν : Fin M) (hP : F.ann ν * P = P * F.ann ν) :
-    (P * F.nOp ν).trace = P.trace - (P * F.nOp ν).trace :=
-  calc (P * F.nOp ν).trace
-      = (P * (F.cre ν * F.ann ν)).trace := by rw [F.nOp_def]     -- `def_check_number_operator`
-    _ = ((P * F.cre ν) * F.ann ν).trace := by rw [mat_mult_associative_tensorPow]
+    tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν) = tensorPowTrace (card_conf_is_at_least_one M) P - (tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν)) :=
+  calc tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν)
+      = tensorPowTrace (card_conf_is_at_least_one M) (P * (F.cre ν * F.ann ν)) := by rw [F.nOp_def]     -- `def_check_number_operator`
+    _ = tensorPowTrace (card_conf_is_at_least_one M) ((P * F.cre ν) * F.ann ν) := by rw [mat_mult_associative_tensorPow]
                                                                   -- `mat_mult_associative` を右辺から左辺へ
-    _ = (F.ann ν * (P * F.cre ν)).trace := tensorPow_trace_cyclic _ _ -- `trace_basic_properties` (2)
-    _ = ((F.ann ν * P) * F.cre ν).trace := by rw [mat_mult_associative_tensorPow]
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (F.ann ν * (P * F.cre ν)) := tensorPow_trace_cyclic _ _ _ -- `trace_basic_properties` (2)
+    _ = tensorPowTrace (card_conf_is_at_least_one M) ((F.ann ν * P) * F.cre ν) := by rw [mat_mult_associative_tensorPow]
                                                                   -- `mat_mult_associative` を右辺から左辺へ
-    _ = ((P * F.ann ν) * F.cre ν).trace := by rw [hP]             -- 準備 2
-    _ = (P * (F.ann ν * F.cre ν)).trace := by rw [mat_mult_associative_tensorPow]
+    _ = tensorPowTrace (card_conf_is_at_least_one M) ((P * F.ann ν) * F.cre ν) := by rw [hP]             -- 準備 2
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (P * (F.ann ν * F.cre ν)) := by rw [mat_mult_associative_tensorPow]
                                                                   -- `mat_mult_associative`
-    _ = (P * (1 - F.nOp ν)).trace := by rw [F.ann_mul_cre]        -- `check_number_operator_idempotent` (2)（`μ → μ_k`）
-    _ = P.trace - (P * F.nOp ν).trace := F.trace_mul_one_sub_nOp_prep3 P ν
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (P * (1 - F.nOp ν)) := by rw [F.ann_mul_cre]        -- `check_number_operator_idempotent` (2)（`μ → μ_k`）
+    _ = tensorPowTrace (card_conf_is_at_least_one M) P - (tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν)) := F.trace_mul_one_sub_nOp_prep3 P ν
                                                                   -- 準備 3
 
 /-- **人手の帰納段階**の `tr(Pň_{μ_k}) = 2_ℂ^{-1} tr(P)` の鎖（9 行）。 -/
 theorem trace_mul_nOp_eq_half (P : TensorPow M) (ν : Fin M) (hP : F.ann ν * P = P * F.ann ν) :
-    (P * F.nOp ν).trace = (2 : ℂ)⁻¹ * P.trace := by
+    tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν) = (2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P := by
   have h := F.trace_mul_nOp_chain P ν hP
-  calc (P * F.nOp ν).trace
-      = (2 : ℂ)⁻¹ * (2 * (P * F.nOp ν).trace) := CheckFermiSetup.eq_inv_two_mul_two_mul_prep4 _
+  calc tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν)
+      = (2 : ℂ)⁻¹ * (2 * tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν)) := CheckFermiSetup.eq_inv_two_mul_two_mul_prep4 _
                                                                       -- 準備 4 の `w = 2_ℂ^{-1}(2_ℂ w)`
-    _ = (2 : ℂ)⁻¹ * ((P * F.nOp ν).trace + (P * F.nOp ν).trace) := by rw [CheckFermiSetup.two_mul_eq_add_prep4]
+    _ = (2 : ℂ)⁻¹ * (tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν) + tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν)) := by rw [CheckFermiSetup.two_mul_eq_add_prep4]
                                                                       -- 準備 4 の `2_ℂ w = w + w`
-    _ = (2 : ℂ)⁻¹ * ((P * F.nOp ν).trace + (P.trace - (P * F.nOp ν).trace)) := by rw [← h]
+    _ = (2 : ℂ)⁻¹ * (tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν) + (tensorPowTrace (card_conf_is_at_least_one M) P - (tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν)))) := by rw [← h]
                                                                       -- 直前の鎖を 2 つ目の `tr(Pň_{μ_k})` へ
-    _ = (2 : ℂ)⁻¹ * ((P * F.nOp ν).trace + (P.trace + (-(P * F.nOp ν).trace))) := by
+    _ = (2 : ℂ)⁻¹ * (tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν) + (tensorPowTrace (card_conf_is_at_least_one M) P + (-(tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν))))) := by
           rw [sub_eq_add_neg]                                         -- `def_complex_difference`
-    _ = (2 : ℂ)⁻¹ * ((P * F.nOp ν).trace + ((-(P * F.nOp ν).trace) + P.trace)) := by
-          rw [complex_numbers_form_a_field_add_comm P.trace]          -- `complex_numbers_form_a_field` の和の可換律
-    _ = (2 : ℂ)⁻¹ * (((P * F.nOp ν).trace + (-(P * F.nOp ν).trace)) + P.trace) := by
+    _ = (2 : ℂ)⁻¹ * (tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν) + ((-(tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν))) + tensorPowTrace (card_conf_is_at_least_one M) P)) := by
+          rw [complex_numbers_form_a_field_add_comm (tensorPowTrace (card_conf_is_at_least_one M) P)]          -- `complex_numbers_form_a_field` の和の可換律
+    _ = (2 : ℂ)⁻¹ * ((tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν) + (-(tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν)))) + tensorPowTrace (card_conf_is_at_least_one M) P) := by
           rw [complex_numbers_form_a_field_add_assoc]                 -- `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
-    _ = (2 : ℂ)⁻¹ * (0 + P.trace) := by rw [complex_numbers_form_a_field_add_neg]
+    _ = (2 : ℂ)⁻¹ * (0 + tensorPowTrace (card_conf_is_at_least_one M) P) := by rw [complex_numbers_form_a_field_add_neg]
                                                                       -- `complex_numbers_form_a_field` の加法の逆元
-    _ = (2 : ℂ)⁻¹ * (P.trace + 0) := by rw [complex_numbers_form_a_field_add_comm (0 : ℂ)]
+    _ = (2 : ℂ)⁻¹ * (tensorPowTrace (card_conf_is_at_least_one M) P + 0) := by rw [complex_numbers_form_a_field_add_comm (0 : ℂ)]
                                                                       -- `complex_numbers_form_a_field` の和の可換律
-    _ = (2 : ℂ)⁻¹ * P.trace := by rw [complex_numbers_form_a_field_add_zero]
+    _ = (2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P := by rw [complex_numbers_form_a_field_add_zero]
                                                                       -- `complex_numbers_form_a_field` の零元
 
 /-- **人手の帰納段階**の二場合（`e_k = 1` の 2 行、`e_k = 0` の 8 行）: `tr(PR_{μ_k}^{(e_k)}) = 2_ℂ^{-1} tr(P)`。 -/
 theorem trace_mul_rFactor_eq_half (P : TensorPow M) (ν : Fin M) (e : Fin 2)
     (hP : F.ann ν * P = P * F.ann ν) :
-    (P * F.rFactor ν e).trace = (2 : ℂ)⁻¹ * P.trace := by
+    tensorPowTrace (card_conf_is_at_least_one M) (P * F.rFactor ν e) = (2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P := by
   rcases binaryWord_fin_two_eq_one_or_zero e with he | he <;> rw [he]
-  · calc (P * F.rFactor ν 1).trace
-        = (P * F.nOp ν).trace := by rw [rFactor_one]                   -- `R_{μ_k}^{(1)}` の定義（主張）
-      _ = (2 : ℂ)⁻¹ * P.trace := F.trace_mul_nOp_eq_half P ν hP         -- 直前の鎖
-  · calc (P * F.rFactor ν 0).trace
-        = (P * (1 - F.nOp ν)).trace := by rw [rFactor_zero]            -- `R_{μ_k}^{(0)}` の定義（主張）
-      _ = P.trace - (P * F.nOp ν).trace := F.trace_mul_one_sub_nOp_prep3 P ν
+  · calc tensorPowTrace (card_conf_is_at_least_one M) (P * F.rFactor ν 1)
+        = tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν) := by rw [rFactor_one]                   -- `R_{μ_k}^{(1)}` の定義（主張）
+      _ = (2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P := F.trace_mul_nOp_eq_half P ν hP         -- 直前の鎖
+  · calc tensorPowTrace (card_conf_is_at_least_one M) (P * F.rFactor ν 0)
+        = tensorPowTrace (card_conf_is_at_least_one M) (P * (1 - F.nOp ν)) := by rw [rFactor_zero]            -- `R_{μ_k}^{(0)}` の定義（主張）
+      _ = tensorPowTrace (card_conf_is_at_least_one M) P - (tensorPowTrace (card_conf_is_at_least_one M) (P * F.nOp ν)) := F.trace_mul_one_sub_nOp_prep3 P ν
                                                                        -- 準備 3
-      _ = P.trace - (2 : ℂ)⁻¹ * P.trace := by rw [F.trace_mul_nOp_eq_half P ν hP]
+      _ = tensorPowTrace (card_conf_is_at_least_one M) P - (2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P := by rw [F.trace_mul_nOp_eq_half P ν hP]
                                                                        -- 直前の鎖
-      _ = ((2 : ℂ)⁻¹ * P.trace + (2 : ℂ)⁻¹ * P.trace) - (2 : ℂ)⁻¹ * P.trace := by
-          rw [← CheckFermiSetup.eq_inv_two_mul_add_inv_two_mul_prep4 P.trace]
+      _ = ((2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P + (2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P) - (2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P := by
+          rw [← CheckFermiSetup.eq_inv_two_mul_add_inv_two_mul_prep4 (tensorPowTrace (card_conf_is_at_least_one M) P)]
                                                                        -- 準備 4 の `w = 2_ℂ^{-1} w + 2_ℂ^{-1} w` を 1 つ目の `tr(P)` へ
-      _ = ((2 : ℂ)⁻¹ * P.trace + (2 : ℂ)⁻¹ * P.trace) + (-((2 : ℂ)⁻¹ * P.trace)) := sub_eq_add_neg _ _
+      _ = ((2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P + (2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P) + (-((2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P)) := sub_eq_add_neg _ _
                                                                        -- `def_complex_difference`
-      _ = (2 : ℂ)⁻¹ * P.trace + ((2 : ℂ)⁻¹ * P.trace + (-((2 : ℂ)⁻¹ * P.trace))) :=
+      _ = (2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P + ((2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P + (-((2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P))) :=
           complex_numbers_form_a_field_add_assoc _ _ _                 -- `complex_numbers_form_a_field` の和の結合律
-      _ = (2 : ℂ)⁻¹ * P.trace + 0 := by rw [complex_numbers_form_a_field_add_neg]
+      _ = (2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P + 0 := by rw [complex_numbers_form_a_field_add_neg]
                                                                        -- `complex_numbers_form_a_field` の加法の逆元
-      _ = (2 : ℂ)⁻¹ * P.trace := complex_numbers_form_a_field_add_zero _
+      _ = (2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) P := complex_numbers_form_a_field_add_zero _
                                                                        -- `complex_numbers_form_a_field` の零元
 
 /-- **`trace_of_check_number_operator_product`**（`k ≥ 1`。人手の帰納法と 1 対 1）:
@@ -910,18 +910,18 @@ theorem trace_mul_rFactor_eq_half (P : TensorPow M) (ν : Fin M) (e : Fin 2)
 `P := ∏_{j=1}^{k-1}`）の 2 つの節が帰納段階の 2 つの場合で、`k = 1` の帰納法の仮定は基底段階 `trace_identity_base_case` である。 -/
 theorem trace_rFactor_prod :
     ∀ (r : ℕ) (μ : Fin (r + 1) → Fin M), Function.Injective μ → ∀ e : Fin (r + 1) → Fin 2,
-      (finiteMatrixProduct r (fun j => F.rFactor (μ j) (e j))).trace = (2 : ℂ) ^ (M - (r + 1))
+      tensorPowTrace (card_conf_is_at_least_one M) (finiteMatrixProduct r (fun j => F.rFactor (μ j) (e j))) = (2 : ℂ) ^ (M - (r + 1))
   | 0, μ, hμ, e => by
     have hle : 0 + 1 ≤ M := by
       simpa using Fintype.card_le_of_injective μ hμ              -- `k ≤ M_col`
     have hP : F.ann (μ 0) * 1 = 1 * F.ann (μ 0) :=
       F.ann_mul_identity_prep2 (μ 0)                           -- 準備 2（`k = 1`、`P := I`）
-    calc (finiteMatrixProduct 0 (fun j => F.rFactor (μ j) (e j))).trace
-        = (F.rFactor (μ 0) (e 0)).trace := by rw [finiteMatrixProduct_zero]
+    calc tensorPowTrace (card_conf_is_at_least_one M) (finiteMatrixProduct 0 (fun j => F.rFactor (μ j) (e j)))
+        = tensorPowTrace (card_conf_is_at_least_one M) (F.rFactor (μ 0) (e 0)) := by rw [finiteMatrixProduct_zero]
                                                                 -- 準備 1: `def_finite_product_of_matrices`
-      _ = (1 * F.rFactor (μ 0) (e 0)).trace := by rw [identity_matrix_mul_tensorPow]
+      _ = tensorPowTrace (card_conf_is_at_least_one M) (1 * F.rFactor (μ 0) (e 0)) := by rw [identity_matrix_mul_tensorPow]
                                                                 -- 準備 1: `identity_matrix_is_left_unit_of_mat_mult` を右辺から左辺へ
-      _ = (2 : ℂ)⁻¹ * (1 : TensorPow M).trace := F.trace_mul_rFactor_eq_half 1 (μ 0) (e 0) hP
+      _ = (2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) (1 : TensorPow M) := F.trace_mul_rFactor_eq_half 1 (μ 0) (e 0) hP
                                                                 -- 直前の二場合
       _ = (2 : ℂ)⁻¹ * (2 : ℂ) ^ (M - 0) := by rw [CheckFermiSetup.trace_identity_base_case]
                                                                 -- 帰納法の仮定（`k = 0`）
@@ -951,12 +951,12 @@ theorem trace_rFactor_prod :
       matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow r _ _ (fun j =>
         F.ann_mul_rFactor_prep2 (fun h => (Fin.castSucc_lt_last j).ne' (hμ h)) _)
                                                                 -- 準備 2: `matrix_commuting_with_each_factor_commutes_with_finite_product`（`r → k - 1`）
-    calc (finiteMatrixProduct (r + 1) (fun j => F.rFactor (μ j) (e j))).trace
-        = (finiteMatrixProduct r (fun j => F.rFactor (μ (Fin.castSucc j)) (e (Fin.castSucc j)))
-            * F.rFactor (μ (Fin.last (r + 1))) (e (Fin.last (r + 1)))).trace := by rw [finiteMatrixProduct_succ]
+    calc tensorPowTrace (card_conf_is_at_least_one M) (finiteMatrixProduct (r + 1) (fun j => F.rFactor (μ j) (e j)))
+        = tensorPowTrace (card_conf_is_at_least_one M) (finiteMatrixProduct r (fun j => F.rFactor (μ (Fin.castSucc j)) (e (Fin.castSucc j)))
+            * F.rFactor (μ (Fin.last (r + 1))) (e (Fin.last (r + 1)))) := by rw [finiteMatrixProduct_succ]
                                                                 -- 準備 1: `def_finite_product_of_matrices`（`r → k - 1`）
-      _ = (2 : ℂ)⁻¹ * (finiteMatrixProduct r
-            (fun j => F.rFactor (μ (Fin.castSucc j)) (e (Fin.castSucc j)))).trace :=
+      _ = (2 : ℂ)⁻¹ * tensorPowTrace (card_conf_is_at_least_one M) (finiteMatrixProduct r
+            (fun j => F.rFactor (μ (Fin.castSucc j)) (e (Fin.castSucc j)))) :=
           F.trace_mul_rFactor_eq_half _ _ _ hP                  -- 直前の二場合
       _ = (2 : ℂ)⁻¹ * (2 : ℂ) ^ (M - (r + 1)) := by rw [hIH]   -- 帰納法の仮定
       _ = (2 : ℂ)⁻¹ * (2 : ℂ) ^ ((M - (r + 1 + 1)) + 1) := by
@@ -977,9 +977,9 @@ theorem trace_rFactor_prod :
 
 /-- **原文 Step 4** の 3 行（人手の `M_col` が Lean の `r + 1`）: `tr(Q̌_ε) = 2^{M_col-M_col} = 2^0 = 1`
 （`trace_of_check_number_operator_product` を `k = M_col`、`μ_j = j`、`e_j = ε_j` で適用）。 -/
-theorem trace_Qproj_step4 {r : ℕ} (F : CheckFermi (r + 1)) (T : Finset (Fin (r + 1))) : (F.Qproj T).trace = 1 :=
-  calc (F.Qproj T).trace
-      = (finiteMatrixProduct r (fun j => F.rFactor (id j) (epsVal T j))).trace := by rw [Qproj_succ]; rfl
+theorem trace_Qproj_step4 {r : ℕ} (F : CheckFermi (r + 1)) (T : Finset (Fin (r + 1))) : tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Qproj T) = 1 :=
+  calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Qproj T)
+      = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (finiteMatrixProduct r (fun j => F.rFactor (id j) (epsVal T j))) := by rw [Qproj_succ]; rfl
                                                         -- `Q̌_ε` の定義（冒頭）
     _ = (2 : ℂ) ^ ((r + 1) - (r + 1)) := F.trace_rFactor_prod r id Function.injective_id (epsVal T)
                                                         -- `trace_of_check_number_operator_product`（上の適用）
@@ -988,15 +988,17 @@ theorem trace_Qproj_step4 {r : ℕ} (F : CheckFermi (r + 1)) (T : Finset (Fin (r
 
 /-- **原文 (4) 前半**: `tr(Q̌_ε) = 1`。`M = r + 1` は `trace_Qproj_step4`。人手の主張の外の `M = 0` は `Q̌ = I` で、
 `𝓘_0` の元が 1 個なので `tr(I) = 1`（下流が `M` を限らないため）。 -/
-theorem trace_Qproj : ∀ {M : ℕ} (F : CheckFermi M) (T : Finset (Fin M)), (F.Qproj T).trace = 1
+theorem trace_Qproj : ∀ {M : ℕ} (F : CheckFermi M) (T : Finset (Fin M)), tensorPowTrace (card_conf_is_at_least_one M) (F.Qproj T) = 1
   | 0, F, T => by
-    rw [Qproj_zero, Matrix.trace_one]
+    rw [Qproj_zero]
+    show (1 : TensorPow 0).trace = 1                     -- `tensorPowTrace` を開く（`def_trace`）
+    rw [Matrix.trace_one]
     simp [Conf]
   | _ + 1, F, T => trace_Qproj_step4 F T
 
 theorem Qproj_ne_zero (T : Finset (Fin M)) : F.Qproj T ≠ 0 := by
   intro h
-  have := F.trace_Qproj T
+  have : (F.Qproj T).trace = 1 := F.trace_Qproj T       -- `tensorPowTrace` を開く（`def_trace`）
   rw [h, Matrix.trace_zero] at this
   exact one_ne_zero this.symm
 

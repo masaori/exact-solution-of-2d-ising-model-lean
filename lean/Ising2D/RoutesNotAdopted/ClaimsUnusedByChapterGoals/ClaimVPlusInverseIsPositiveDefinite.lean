@@ -92,7 +92,7 @@ theorem trace_VPlusInv_pos {K1 K2star : ℂ} {s2 : ℝ}
     0 < (VPlusInv M K1 s2 K2star).trace := by
   obtain ⟨r, hr, htr⟩ :=
     trace_of_positive_definite_is_positive_tensorPow _ (VPlusInv_posDef hK1 hK2 hs2)
-  rw [htr]
+  rw [show (VPlusInv M K1 s2 K2star).trace = (r : ℂ) from htr]
   exact_mod_cast hr
 
 end VPlusInverse

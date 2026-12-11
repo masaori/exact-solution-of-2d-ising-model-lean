@@ -89,30 +89,30 @@ theorem ne_zero_of_two_le_col (hM : 2 ≤ M) : M ≠ 0 := by omega
 人手 4 行目の `BB = V_1^{(+)}` は、`V1_plus_square_root_property` の主張 `B^2 = V_1^{(+)}` と
 その主張の中の `A^2 := AA` の 2 段に分けて当てる。 -/
 theorem trace_epsilon_VPlusOfTransfer (K1 : ℂ) (K2 : ℝ) :
-    (epsilon M * VPlusOfTransfer M K1 K2).trace = (epsilon M * V1plus M K1 * V2 M K2).trace := by
-  calc (epsilon M * VPlusOfTransfer M K1 K2).trace
-      = (epsilon M * (V1plusHalf M K1 * V2 M K2 * V1plusHalf M K1)).trace := by
+    tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * VPlusOfTransfer M K1 K2) = tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * V1plus M K1 * V2 M K2) := by
+  calc tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * VPlusOfTransfer M K1 K2)
+      = tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * (V1plusHalf M K1 * V2 M K2 * V1plusHalf M K1)) := by
         rw [VPlusOfTransfer]                              -- 人手 1: `def_V_plus`
-    _ = (epsilon M * V1plusHalf M K1 * V2 M K2 * V1plusHalf M K1).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * V1plusHalf M K1 * V2 M K2 * V1plusHalf M K1) := by
         rw [← mat_mult_associative_tensorPow, ← mat_mult_associative_tensorPow]                     -- 括弧の付け替え（`mat_mult_associative`）
-    _ = (V1plusHalf M K1 * epsilon M * V2 M K2 * V1plusHalf M K1).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (V1plusHalf M K1 * epsilon M * V2 M K2 * V1plusHalf M K1) := by
         rw [(epsilon_commute_V1plusHalf K1).eq]           -- 人手 2: `epsilon_commutes_with_V1_plus_square_root` の `εB = Bε`
-    _ = (V1plusHalf M K1 * (epsilon M * V2 M K2 * V1plusHalf M K1)).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (V1plusHalf M K1 * (epsilon M * V2 M K2 * V1plusHalf M K1)) := by
         rw [mat_mult_associative_tensorPow (V1plusHalf M K1) (epsilon M), mat_mult_associative_tensorPow (V1plusHalf M K1)]
                                                           -- 括弧の付け替え（`mat_mult_associative`）
-    _ = (epsilon M * V2 M K2 * V1plusHalf M K1 * V1plusHalf M K1).trace :=
-        tensorPow_trace_cyclic _ _                        -- 人手 3: `trace_basic_properties` (2) を `A = B`, `B' = εV_2B` に
-    _ = (epsilon M * V2 M K2 * (V1plusHalf M K1 * V1plusHalf M K1)).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * V2 M K2 * V1plusHalf M K1 * V1plusHalf M K1) :=
+        tensorPow_trace_cyclic _ _ _                        -- 人手 3: `trace_basic_properties` (2) を `A = B`, `B' = εV_2B` に
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * V2 M K2 * (V1plusHalf M K1 * V1plusHalf M K1)) := by
         rw [mat_mult_associative_tensorPow (epsilon M * V2 M K2)]              -- 括弧の付け替え（`mat_mult_associative`）
-    _ = (epsilon M * V2 M K2 * V1plusHalf M K1 ^ 2).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * V2 M K2 * V1plusHalf M K1 ^ 2) := by
         rw [← pow_two]                                    -- 人手 4 の前半: `V1_plus_square_root_property` の `A^2 := AA`
-    _ = (epsilon M * V2 M K2 * V1plus M K1).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * V2 M K2 * V1plus M K1) := by
         rw [V1_plus_square_root_property]                 -- 人手 4: `V1_plus_square_root_property` の `BB = V_1^{(+)}`
-    _ = (V1plus M K1 * (epsilon M * V2 M K2)).trace :=
-        tensorPow_trace_cyclic _ _                        -- 人手 5: `trace_basic_properties` (2) を `A = εV_2`, `B' = V_1^{(+)}` に
-    _ = (V1plus M K1 * epsilon M * V2 M K2).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (V1plus M K1 * (epsilon M * V2 M K2)) :=
+        tensorPow_trace_cyclic _ _ _                        -- 人手 5: `trace_basic_properties` (2) を `A = εV_2`, `B' = V_1^{(+)}` に
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (V1plus M K1 * epsilon M * V2 M K2) := by
         rw [← mat_mult_associative_tensorPow]                                  -- 括弧の付け替え（`mat_mult_associative`）
-    _ = (epsilon M * V1plus M K1 * V2 M K2).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * V1plus M K1 * V2 M K2) := by
         rw [← (epsilon_commute_V1plus K1).eq]             -- 人手 6: `epsilon_commutes_with_V1_plus` の `V_1^{(+)}ε = εV_1^{(+)}`
 
 /-! ## Step 2: `εV_1^{(+)}` を対角行列と `ε` で書く -/

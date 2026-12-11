@@ -111,10 +111,13 @@ theorem exists_cvec_eq_of_star_eq_self {n : Type*} {w : n → ℂ} (hw : star w 
   exact Complex.ext (by simp [cvec]) (by simp [cvec, him])
 
 /-- **人手 `c_plus_equals_Lambda_half_integer` の準備 2**: `(x^⊤W_ℝx)_ℂ = u^*Wu`（`u = ι^n(x)`）。
-`W_ℝ` の成分は `def_W_real` の `((W_ℝ)_{kl})_ℂ = W_{kl}`（`ofReal_physicalSymTransferR_apply`）。 -/
+`W_ℝ` の成分は `def_W_real` の `((W_ℝ)_{kl})_ℂ = W_{kl}`（`ofReal_physicalSymTransferR_apply`）。
+`x^⊤W_ℝx` は **`def_real_bilinear_value`** の具体版 `realBilinearValue` の `n → 2^{M_col}` の値で、その前提を
+`card_conf_is_at_least_one M`（`power_of_two_in_integers_is_at_least_one`。人手の準備 1）で満たす。 -/
 theorem ofReal_quad_physicalSymTransferR (P : IsingParam) (x : Conf M → ℝ) :
-    ((x ⬝ᵥ physicalSymTransferR M P.K1 P.K2 *ᵥ x : ℝ) : ℂ)
+    ((realBilinearValue (card_conf_is_at_least_one M) x (physicalSymTransferR M P.K1 P.K2) x : ℝ) : ℂ)
       = star (cvec x) ⬝ᵥ (physicalSymTransferC M P.K1 P.K2 *ᵥ cvec x) := by
+  unfold realBilinearValue                                                        -- `def_real_bilinear_value`（`realBilinearValue` の定義を開く）
   have hmap : (physicalSymTransferR M P.K1 P.K2).map (fun r : ℝ => (r : ℂ))
       = physicalSymTransferC M P.K1 P.K2 := by
     ext k l
@@ -193,12 +196,13 @@ theorem sum_finsets_vector_apply {N r : ℕ} (v : Finset (Fin (r + 1)) → Conf 
     _ = ∑ T, v T I := Fintype.sum_bijective _ CheckFermi.wordFinset_bijective _ _ (fun _ => rfl)
 
 /-- **人手 `c_plus_equals_Lambda_half_integer` の Step 1**: `x ∈ ℝ^{2^{M_col}}`, `ε_ℝx = x`, `‖x‖ = 1` なら
-`x^⊤W_ℝx ≤ Λ̌_max`。 -/
+`x^⊤W_ℝx ≤ Λ̌_max`（`x^⊤W_ℝx` は `def_real_bilinear_value` の具体版 `realBilinearValue`。前提は人手の準備 1 の `card_conf_is_at_least_one`）。 -/
 theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 ≤ r + 1)
     {x : Conf (r + 1) → ℝ} (hx : epsilonR (r + 1) *ᵥ x = x) (hn : vecNormSq x = 1) :
-    x ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ x
+    realBilinearValue (card_conf_is_at_least_one (r + 1)) x (physicalSymTransferR (r + 1) P.K1 P.K2) x
       ≤ checkBigLambda (checkFermiSetupOf P (Nat.succ_ne_zero r))
           (fun i => gammaTilde P (r + 1) i.1) (Real.sinh (2 * P.K2)) Finset.univ := by
+  unfold realBilinearValue                                                        -- `def_real_bilinear_value`（`realBilinearValue` の定義を開く）
   set Fs := checkFermiSetupOf P (Nat.succ_ne_zero r) with hFs
   set V := VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) with hVdef
   -- `Λ̌_ε`（添字 `ε` は `Fin (r+1)` の部分集合を `CheckIdx` へ運んだもの）と `Λ̌_max = Λ̌_{(1,…,1)}`
@@ -321,10 +325,11 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
     _ = Lmax := by rw [← Finset.mul_sum, hsum, hn, mul_one]
 
 /-- **人手 `c_plus_equals_Lambda_half_integer` の Step 2 と Step 3**: `ε_ℝx_0 = x_0`、`‖x_0‖ = 1`、
-`x_0^⊤W_ℝx_0 = Λ̌_max` を満たす実ベクトル `x_0` がある。 -/
+`x_0^⊤W_ℝx_0 = Λ̌_max` を満たす実ベクトル `x_0` がある（`x_0^⊤W_ℝx_0` は `def_real_bilinear_value` の具体版 `realBilinearValue`。
+前提は人手の準備 1 の `card_conf_is_at_least_one`）。 -/
 theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 2 ≤ r + 1) :
     ∃ x0 : Conf (r + 1) → ℝ, epsilonR (r + 1) *ᵥ x0 = x0 ∧ vecNormSq x0 = 1 ∧
-      x0 ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ x0
+      realBilinearValue (card_conf_is_at_least_one (r + 1)) x0 (physicalSymTransferR (r + 1) P.K1 P.K2) x0
         = checkBigLambda (checkFermiSetupOf P (Nat.succ_ne_zero r))
             (fun i => gammaTilde P (r + 1) i.1) (Real.sinh (2 * P.K2)) Finset.univ := by
   set F := checkFermiOf P (Nat.succ_ne_zero r) with hF
@@ -432,7 +437,8 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
   refine ⟨c • v, (epsilonR_mulVec_eq_self_iff_cvec_mem_evenEigenvectors r (by omega) _).2 hx0ε,
     hunit, ?_⟩
   -- Step 3: `(x_0^⊤W_ℝx_0)_ℂ = u_0^*Wu_0 = u_0^*V^{(+)}u_0 = Λ̌_max ‖u_0‖² = Λ̌_max`
-  have hC : ((c • v ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ (c • v) : ℝ) : ℂ) = ((L : ℝ) : ℂ) := by
+  have hC : ((realBilinearValue (card_conf_is_at_least_one (r + 1)) (c • v) (physicalSymTransferR (r + 1) P.K1 P.K2) (c • v) : ℝ) : ℂ)
+      = ((L : ℝ) : ℂ) := by
     rw [ofReal_quad_physicalSymTransferR P (c • v), physicalSymTransferC_mulVec_eq_VPlus_mulVec P hM2 hx0ε,
       hEig _ hx0Im, dotProduct_smul, smul_eq_mul, star_dotProduct_self]
     have hn : ∑ k, Complex.normSq (cvec (c • v) k) = 1 := by
