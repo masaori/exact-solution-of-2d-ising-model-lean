@@ -2739,7 +2739,6 @@ targets=(
   Ising2D.CheckFermi.Qproj_mul_nOp
   Ising2D.CheckFermi.trace_rFactor_prod
   Ising2D.CheckFermi.trace_Qproj_step4
-  Ising2D.CheckFermi.Qproj_ne_zero
   Ising2D.CheckFermi.epsilon_anticomm_cre
   Ising2D.CheckFermi.epsilon_anticomm_ann
   Ising2D.CheckFermi.commute_epsilon_nOp

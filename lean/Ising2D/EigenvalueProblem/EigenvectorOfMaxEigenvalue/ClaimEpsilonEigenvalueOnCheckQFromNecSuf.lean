@@ -114,7 +114,7 @@ theorem eta_insert_smul_cre_mulVec_generator_of_necSuf {T : Finset (Fin M)} {μ 
 は成分を比べない別の手順なので使わない）。 -/
 theorem eta_insert_of_necSuf {T : Finset (Fin M)} {μ : Fin M} (hμ : μ ∉ T) :
     F.eta (insert μ T) = -F.eta T := by
-  obtain ⟨q, hq0, x, hx⟩ := F.exists_ne_zero_mem_range_Qproj T
+  obtain ⟨q, hq0, ⟨x, hx⟩, -⟩ := F.exists_Qproj_spanning_vector T
   have hqfix : F.Qproj T *ᵥ q = q := F.Qproj_mulVec_generator hx
   have hεq := F.epsilon_mulVec_generator_eq_eta_smul_of_necSuf hqfix
   have h1 := F.cre_mulVec_generator_ne_zero_of_necSuf hμ hq0 hqfix
