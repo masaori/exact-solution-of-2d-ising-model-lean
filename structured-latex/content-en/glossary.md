@@ -29,7 +29,17 @@
 | 本体 | Main computation | 準備の後の、主張の左辺から始まる式変形の段落の書き出し |
 | 中間目標 | intermediate goal | 「中間目標: 指数の積を指数の和へ。」は Intermediate goal: from a product of exponentials to an exponential of a sum. |
 | 〜の置き方 | as set | 根拠の欄の「$P$ の置き方」は `P\ \text{as set}`、地の文では as set in 〜 |
-| 〜の取り方 | as chosen | 根拠の欄の「$y$ の取り方」は `y\ \text{as chosen}`。選んだ元についての「置き方」と同じ形 |
+| 〜の定め方 | as defined | 根拠の欄の「$g_\nu$ の定め方」は `g_\nu\ \text{as defined}`。前が日本語の語なら the definition of 〜（「共役添字の定め方の場合 $\mu = M_{\mathrm{col}}$」は `\text{definition of the conjugate index, case}\ \mu = M_{\mathrm{col}}`） |
+| 〜の定義（根拠の欄） | : definition | 根拠の欄で記号の後ろに付く「$v$ の定義」は `v\ \text{: definition}`。「〜の定め方」の as defined と訳し分ける |
+| 〜の取り方 | as chosen | 根拠の欄の「$y$ の取り方」は `y\ \text{as chosen}`。選んだ元についての「置き方」と同じ形。地の文では the choice of 〜 |
+| 定まる | is defined / is determined by / is uniquely determined | 「$X$ が定まる」（式が意味をもつ）は is defined、「〜で定まる」は is determined by 〜、「一意に定まる」「一つに定まる」は is uniquely determined、「写像として定まる」は is well-defined as a map |
+| 〜の読み | the reading in 〜 | 引いたブロックが記号の読み方を書いた部分。「def_gamma1_gamma2_of_theta の読みのとおり」は as in the reading in [参照]。記号そのものの読み方は the reading of $X$ |
+| 【…】 | [ … ] | 証明の中で立てた補題の名札。角括弧に英語の名前を入れ、根拠の欄でも同じ名前で引く（【冪の実数の行列】は [Real matrices of powers]、【冪の対称性】は [Symmetry of powers]） |
+| 挟み撃ち | sandwich bounds | 「分配関数の挟み撃ち」は Sandwich bounds for the partition function。動詞の「$Z$ を $c(M)$ で挟む」は bound $Z$ from both sides by $c(M)$、「$a$ と $b$ で挟む」は bound … between $a$ and $b$ |
+| 上からの評価・下からの評価 | upper estimate / lower estimate | |
+| 〜による脱出 | escape via 〜 | 「指数評価による脱出」は escape via the evaluation of the exponential、「完備性による脱出」は escape via completeness |
+| 行列の大きさ | the matrix size | トレースの主張の前提「行列の大きさが 1 以上」は the premise that the matrix size is at least 1 |
+| 数え上げの定義 | the definition of the count | $|\epsilon|$ の性質の根拠 |
 | 第 $k$ 因子 | the $k$-th factor | クロネッカー積の因子。「第 $k$ 因子以外の因子へ同時適用」は applied simultaneously to the factors other than the $k$-th |
 | 第 $n$ 式 | the $n$-th formula | 「第 1 式」は the first formula。equation にしない |
 | 逆数 | reciprocal | |
@@ -103,7 +113,7 @@
 | 線型性 | linearity | |
 | 乗法性 | multiplicativity | |
 | 劣乗法性 | submultiplicativity | |
-| 閉性 | closedness | 「共役添字の閉性」は closedness of the index set under $\mu\mapsto\bar\mu$ |
+| 閉性 | closedness | 「共役添字の閉性」は closedness under the conjugate index |
 | 順序体 | ordered field | |
 | 完備性 | completeness | |
 | アルキメデス性 | Archimedean property | |
@@ -169,7 +179,7 @@
 | 等間隔点 | equally spaced points | |
 | Riemann 和 | Riemann sum | |
 | 実数解析 | real analysis | |
-| 全実数上 | on all of $\mathbb{R}$ | |
+| 全実数上 | on all of $\mathbb{R}$ | 数式を足せない地の文と `\text` の中では on all real numbers、「全実数への拡張」は the extension to all real numbers |
 | 位相 | phase | 複素数 $e^{i\phi}$ の $\phi$ の意味だけで使う。位相空間の意味では使っていない |
 | 定数関数 | constant function | |
 | 閉形式 | closed form | |
@@ -207,6 +217,13 @@
 | 双線型形式 | bilinear form | |
 | ノルム・行列ノルム | norm / matrix norm | |
 | 単位ベクトル | unit vector | |
+| 生成元 | spanning vector | 1 次元の空間を張るベクトル。用語集の「生成子」（generator）と訳し分ける |
+| 列に並べた行列 | matrix formed by arranging columns | `mat_columnwise` の $\left[\,b_1\ \cdots\ b_p\,\right]$。「列に並べた行列の成分の定め方」は definition of the entries of the matrix formed by arranging columns |
+| 二次形式 | quadratic form | $x^\top W_{\mathbb{R}} x$ |
+| 零因子 | zero divisor | 「零因子を持たない」は has no zero divisors |
+| 重複度 | multiplicity | |
+| 固有射影 | eigenprojector | $\check{Q}_\epsilon$・$\hat{Q}_\epsilon$ |
+| 指示関数 | indicator function | |
 | 線型空間・線型写像 | linear space / linear map | |
 | 線型結合・一次結合 | linear combination | 二つの日本語を同じ英語にする |
 | 交換子・反交換子・重交換子 | commutator / anticommutator / nested commutator | 「$n$ 重交換子」は $n$-fold nested commutator |
@@ -260,8 +277,17 @@
 | 離散 Fourier 変換 | discrete Fourier transform | | |
 | 半整数・整数運動量 | half-integer momentum / integer momentum | | $\tilde\theta_\mu$ と $\theta_\mu$ |
 | 共役添字 | conjugate index | | $\bar\mu$、$M_{\mathrm{col}}+1-\mu$ |
+| 対の判定 | criterion for pairs | | `def_check_index_set`・`def_hat_index_set` の性質の名前。「対の条件」は the condition on the pairs |
+| 共役添字の対合 | involutivity of the conjugate index | | `def_hat_index_set` の性質の名前。性質でない「対合」は involution |
+| 自己共役な添字 | self-conjugate index | | `def_hat_index_set` の性質の名前 |
+| 像の記号 | the notation for images | | $a_{\mathbb R}$、$a_{\mathbb C}$ など包含写像の像の書き方。「像の記号を省く」は omit the notation for images |
+| 周期デルタ | periodic delta | | $\delta^{(M_{\mathrm{col}})}$ |
 | 零モード | zero mode | | |
 | 符号つきエネルギー | signed energy | | $e(0)$ |
+| 符号つきの値 | signed value | | $\hat\varepsilon_\mu$ が零モードで $e(0)$ をとること |
+| 重み | weight | | 同時固有空間の重み $\chi^{(\pm)}_\epsilon$。「$\mathcal{F}^{(+)}$ の側の重み」は weight on the $\mathcal{F}^{(+)}$ side |
+| 二値性 | two-valuedness | | $\eta_\epsilon$・$\chi^{(\pm)}_\epsilon$ が二つの値のどちらかをとること |
+| 4 項の式 | four-term formula | | $\mathrm{tr}(W^n)$ と $Z$ の式 |
 | フェルミオン | fermion | SML | SML の題 … of Many Fermions と節の題 Introduction of fermion operators。$\check\psi_\mu$・$\hat\psi_\mu$ は fermion operators |
 | 数演算子 | number operator | | |
 | 指数表示 | exponential form | | |
@@ -281,8 +307,7 @@
 定義のブロックの題の英語である。数式は日本語版と同じにし、`\text{…}` の中だけを訳す。
 「〜の定義」の形の題は「〜」だけにし、Definition の見出しと重ねない（$A(\theta)$ の定義 は $A(\theta)$）。
 対応の検査は題の数式（`\text` の外）と `\text` の並びを日本語版と比べるので、日本語の題が数式で始まるときは、英語の題も同じ数式で始める（$\mathbb{R}\to\mathbb{C}$ の包含写像 は「$\mathbb{R}\to\mathbb{C}$: the inclusion map」）。2026-12-11 に、英訳A で訳した題に合わせて、この形でなかった行を直した。
-Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_diagonalization.ts` は統合ブランチ `stage/kaufman-sml` の 2026-12-10 の版から拾った。
-`eigenvalue_problem_minus_sector_selection_rule.ts`（その版には定義が無い）と `eigenvalue_problem_full_spectrum_of_transfer_matrix.ts`（その版に無い）の定義は、段が済んだ後に英訳E の行で足す。
+Kaufman・SML の段が足す三章（`eigenvalue_problem_minus_sector_diagonalization.ts`・`eigenvalue_problem_minus_sector_selection_rule.ts`・`eigenvalue_problem_full_spectrum_of_transfer_matrix.ts`）の定義は、英訳E の行で訳した題に合わせてある。
 
 ### 計算公式（`000_calculation_formulae_*`）
 
@@ -443,31 +468,37 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | `def_D0_open_chain_operator` | 開鎖項 $D_0$ | Open-chain term $D_0$ |
 | `def_G_boundary_operator` | 周期境界項 $G$ | Periodic boundary term $G$ |
 | `def_open_chain_spin_energy` | 1 次元開鎖のスピン配置とエネルギー | Spin configurations and energy of the one-dimensional open chain |
-| `def_odd_eigenvectors_of_epsilon` | $\varepsilon$ の固有値 $-1$ の固有ベクトル全体 | The set of eigenvectors of $\varepsilon$ for the eigenvalue $-1$ |
+| `def_odd_eigenvectors_of_epsilon` | $\varepsilon$ の固有値 $-1$ の固有ベクトル全体 | $\varepsilon$: the set of eigenvectors for the eigenvalue $-1$ |
 | `def_H1_minus` | 一般生成子 $H_1^{(-)}$ | Generator $H_1^{(-)}$ |
 | `def_V1_minus` | $V_1^{(-)}$ の定義 | $V_1^{(-)}$ |
-| `def_epsilon_minus_projector` | $\mathcal{F}^{(-)}$ への射影子 $P^{(-)}$ | Projector $P^{(-)}$ onto $\mathcal{F}^{(-)}$ |
-| `def_V1_minus_square_root` | $V_1^{(-)}$ の平方根として用いる行列 | The matrix used as the square root of $V_1^{(-)}$ |
+| `def_epsilon_minus_projector` | $\mathcal{F}^{(-)}$ への射影子 $P^{(-)}$ | $\mathcal{F}^{(-)}$: the projector onto it, $P^{(-)}$ |
+| `def_V1_minus_square_root` | $V_1^{(-)}$ の平方根として用いる行列 | $V_1^{(-)}$: the matrix used as its square root |
 | `def_V_minus` | $V^{(-)} := \left(V_1^{(-)}\right)^{1/2} V_2 \left(V_1^{(-)}\right)^{1/2}$ | （同じ） |
 | `def_theta_integer_momentum` | 整数運動量 $\theta_\mu\ (\mu\in\mathbb{Z})$ の定義 | Integer momentum $\theta_\mu\ (\mu\in\mathbb{Z})$ |
-| `def_integer_momentum_hatZ` | $\hat{Z}_\mu$（整数運動量 $\theta_\mu$ による $Z_j$ の離散 Fourier 変換） | $\hat{Z}_\mu$ (discrete Fourier transform of $Z_j$ by the integer momentum $\theta_\mu$) |
-| `def_integer_momentum_hatY` | $\hat{Y}_\mu$（整数運動量 $\theta_\mu$ による $Y_j$ の離散 Fourier 変換） | $\hat{Y}_\mu$ (discrete Fourier transform of $Y_j$ by the integer momentum $\theta_\mu$) |
+| `def_integer_momentum_hatZ` | $\hat{Z}_\mu$（整数運動量 $\theta_\mu$ による $Z_j$ の離散 Fourier 変換） | $\hat{Z}_\mu$ (the discrete Fourier transform by the integer momentum $\theta_\mu$ of $Z_j$) |
+| `def_integer_momentum_hatY` | $\hat{Y}_\mu$（整数運動量 $\theta_\mu$ による $Y_j$ の離散 Fourier 変換） | $\hat{Y}_\mu$ (the discrete Fourier transform by the integer momentum $\theta_\mu$ of $Y_j$) |
 | `def_hat_index_set` | 整数運動量の添字集合 $\hat{\mathcal{M}} := \{1, \dots, M_{\mathrm{col}}\}$ と共役添字 $\bar\mu$ | Index set $\hat{\mathcal{M}} := \{1, \dots, M_{\mathrm{col}}\}$ of integer momenta and the conjugate index $\bar\mu$ |
 | `def_T_V_minus` | $T_{(V^{(-)})} := T_{\left(V_1^{(-)}\right)^{1/2}} \circ T_{V_2} \circ T_{\left(V_1^{(-)}\right)^{1/2}}$ | （同じ） |
 | `def_zero_mode_energy` | 零モードの符号つきエネルギー $e(0) := 2(K_2^* - K_1)$ | Signed energy of the zero mode $e(0) := 2(K_2^* - K_1)$ |
-| `def_hat_P` | $\hat{P}_\mu$（$A(\theta_\mu)$ を対角化する $2\times 2$ 行列） | $\hat{P}_\mu$ (the $2\times 2$ matrix diagonalizing $A(\theta_\mu)$) |
+| `def_hat_P` | $\hat{P}_\mu$（$A(\theta_\mu)$ を対角化する $2\times 2$ 行列） | $\hat{P}_\mu$ (the matrix diagonalizing $A(\theta_\mu)$, of size $2\times 2$) |
 | `def_hat_fermi` | $\hat\psi_\mu, \hat\psi_\mu^\dagger$（$\hat{Z}_\mu, \hat{Y}_\mu$ の一次結合） | $\hat\psi_\mu, \hat\psi_\mu^\dagger$ (linear combinations of $\hat{Z}_\mu, \hat{Y}_\mu$) |
-| `def_hat_epsilon` | $\hat\varepsilon_\mu$（零モードを符号つきの $e(0)$ にした $\gamma(\theta_\mu)$） | $\hat\varepsilon_\mu$ ($\gamma(\theta_\mu)$ with the zero mode replaced by the signed $e(0)$) |
+| `def_hat_epsilon` | $\hat\varepsilon_\mu$（零モードを符号つきの $e(0)$ にした $\gamma(\theta_\mu)$） | $\hat\varepsilon_\mu$ (the signed $e(0)$ at the zero mode, otherwise $\gamma(\theta_\mu)$) |
 | `def_hat_Vprime` | $\hat{V}'$ の定義 | $\hat{V}'$ |
 | `def_hat_number_operator` | $\hat{n}_\mu := \hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu}$ の定義 | $\hat{n}_\mu := \hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu}$ |
+| `def_odd_sector_eigenvalues_of_V_minus` | $\mathcal{F}^{(-)}$ に固有ベクトルを持つ $V^{(-)}$ の固有値の集合 $\mathcal{E}^{(-)}$ | $\mathcal{F}^{(-)}$: the set of eigenvalues of $V^{(-)}$ with an eigenvector in it, $\mathcal{E}^{(-)}$ |
+| `def_plus_sector_weight_of_check_Q` | $\mathrm{im}\,\check{Q}_\epsilon$ の $\mathcal{F}^{(+)}$ の側の重み $\chi^{(+)}_\epsilon$ | $\mathrm{im}\,\check{Q}_\epsilon$: weight on the $\mathcal{F}^{(+)}$ side, $\chi^{(+)}_\epsilon$ |
+| `def_minus_sector_weight_of_hat_Q` | $\mathrm{im}\,\hat{Q}_\epsilon$ の $\mathcal{F}^{(-)}$ の側の重み $\chi^{(-)}_\epsilon$ | $\mathrm{im}\,\hat{Q}_\epsilon$: weight on the $\mathcal{F}^{(-)}$ side, $\chi^{(-)}_\epsilon$ |
+| `def_indicator_of_complex_value` | 値 $\lambda$ の指示関数 $\delta_\lambda$ | Indicator function of the value $\lambda$, $\delta_\lambda$ |
+| `def_eigenprojector_of_W_by_sector_weights` | $W$ の固有値 $\lambda$ への射影 $\Pi_\lambda$ | $W$: projection for the eigenvalue $\lambda$, $\Pi_\lambda$ |
+| `def_multiplicity_of_W_eigenvalue_by_sector_weights` | $W$ の固有値 $\lambda$ の重複度 $m_\lambda$ | $W$: multiplicity of the eigenvalue $\lambda$, $m_\lambda$ |
 
 ### 熱力学極限と臨界点の章
 
 | label | 日本語 | 英語 |
 | --- | --- | --- |
-| `def_W_real` | $W$ の実数の行列 $W_{\mathbb{R}}$ | The real matrix $W_{\mathbb{R}}$ of $W$ |
+| `def_W_real` | $W$ の実数の行列 $W_{\mathbb{R}}$ | $W$: the real matrix $W_{\mathbb{R}}$ |
 | `def_rayleigh_sup` | $c(M_{\mathrm{col}}) := \sup_{\|x\|=1} x^\top W_{\mathbb{R}} x$ | （同じ） |
-| `def_epsilon_real` | $\varepsilon$ の実数の行列 $\varepsilon_{\mathbb{R}}$ | The real matrix $\varepsilon_{\mathbb{R}}$ of $\varepsilon$ |
+| `def_epsilon_real` | $\varepsilon$ の実数の行列 $\varepsilon_{\mathbb{R}}$ | $\varepsilon$: the real matrix $\varepsilon_{\mathbb{R}}$ |
 | `def_negated_row_configuration` | 符号を反転したスピン配置 $-s$ | The negated spin configuration $-s$ |
 | `def_sector_rayleigh_sup` | $c_+(M_{\mathrm{col}}) := \sup \mathcal{R}_+$（$\varepsilon_{\mathbb{R}}x = x$ を満たす単位ベクトルでの上限） | $c_+(M_{\mathrm{col}}) := \sup \mathcal{R}_+$ (supremum over unit vectors with $\varepsilon_{\mathbb{R}}x = x$) |
 | `def_kappa` | $\kappa := 2K_1 - 2K_2^*$ | （同じ） |
@@ -489,8 +520,8 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | 熱力学極限 | Thermodynamic limit |
 | 臨界点 | Critical point |
 | Schultz–Mattis–Lieb と Kaufman の方法との対応 | Correspondence with the methods of Schultz–Mattis–Lieb and Kaufman |
-| $N\to\infty$ の極限と最大固有値 $c(M)$ | The limit $N\to\infty$ and the largest eigenvalue $c(M)$ |
-| $M\to\infty$ の極限と閉形式 | The limit $M\to\infty$ and the closed form |
+| $N\to\infty$ の極限と最大固有値 $c(M)$ | $N\to\infty$: the limit and the largest eigenvalue $c(M)$ |
+| $M\to\infty$ の極限と閉形式 | $M\to\infty$: the limit and the closed form |
 | 等間隔点の平均の積分への収束 | Convergence of averages over equally spaced points to the integral |
 | 半正定値双線型形式の Cauchy–Schwarz の不等式 | Cauchy–Schwarz inequality for positive semidefinite bilinear forms |
 | トレース・エルミート行列・正定値性 | Trace, Hermitian matrices, and positive definiteness |
@@ -499,7 +530,7 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | 離散 Fourier 変換による $2\times2$ 行列 $A(\tilde\theta_\mu)$ への帰着 | Reduction to the $2\times2$ matrix $A(\tilde\theta_\mu)$ by the discrete Fourier transform |
 | $A(\tilde\theta_\mu)$ の対角化と $V^{(+)}$ の指数表示 | $A(\tilde\theta_\mu)$: diagonalization, and $V^{(+)}$: exponential form |
 | $V^{(+)}$ の最大固有値に属する固有ベクトル | $V^{(+)}$: the eigenvector for the largest eigenvalue |
-| $\varepsilon$ の固有値 $-1$ の側の選択則 | Selection rule on the eigenvalue $-1$ side of $\varepsilon$ |
+| $\varepsilon$ の固有値 $-1$ の側の選択則 | $\varepsilon$: selection rule on the eigenvalue $-1$ side |
 | 線型写像のexp | exp of linear maps |
 | $\exp(X) Y \exp(-X) = \exp(\mathrm{ad}(X))(Y)$ の証明 | $\exp(X) Y \exp(-X) = \exp(\mathrm{ad}(X))(Y)$: proof |
 | $\sinh,\cosh$ のテイラー展開、可逆行列と共役写像 $T_g$ | $\sinh,\cosh$: Taylor expansions; invertible matrices and the conjugation map $T_g$ |
@@ -507,4 +538,5 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | $\varepsilon$ の固有値 $+1$ の固有空間への射影と Jordan–Wigner 表示 | $\varepsilon$: projection onto the eigenspace for the eigenvalue $+1$, and the Jordan–Wigner representation |
 | $V^{(+)}$ の固有値 | $V^{(+)}$: eigenvalues |
 | 臨界点 $K_c$ と $\frac{d^2f}{dK^2}$ の対数発散 | The critical point $K_c$ and the logarithmic divergence of $\frac{d^2f}{dK^2}$ |
-| $\varepsilon$ の固有値 $-1$ の側の $V^{(-)}$ とその対角化 | $V^{(-)}$ on the eigenvalue $-1$ side of $\varepsilon$ and its diagonalization |
+| $\varepsilon$ の固有値 $-1$ の側の $V^{(-)}$ とその対角化 | $\varepsilon$: on the eigenvalue $-1$ side, $V^{(-)}$ and its diagonalization |
+| $W$ の全固有値と有限の格子での $Z$ | $W$: all eigenvalues, and the finite-lattice $Z$ |
