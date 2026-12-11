@@ -298,9 +298,10 @@ theorem sigmaZ_castSucc_mul_sigmaZ_succ_transpose_minus {r : ℕ} (m : Fin (r + 
 
 
 theorem sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries_minus {r : ℕ} (m : Fin (r + 1)) :
-    MatrixHasRealEntries (sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m)) := by
+    MatrixHasRealEntries (card_conf_is_at_least_one (r + 2)) (card_conf_is_at_least_one (r + 2))
+      (sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m)) := by
   rw [sigmaZ_castSucc_mul_sigmaZ_succ_kronecker]        -- Step 2 の準備の `σ^z_mσ^z_{m+1}` の表示
-  refine siteProd_hasRealEntries _ fun k => ?_          -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_m, A_{m+1} → σ^z`, `A_k → I`（`k ≠ m, m+1`））
+  refine siteProd_hasRealEntries _ (card_conf_is_at_least_one _) fun k => ?_          -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_m, A_{m+1} → σ^z`, `A_k → I`（`k ≠ m, m+1`））
   by_cases ha : k = Fin.castSucc m
   · rw [ha, Function.update_self]
     exact pauliZ_hasRealEntries                         -- `pauli_z_has_real_entries`（第 `m` 因子）
@@ -313,10 +314,11 @@ theorem sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries_minus {r : ℕ} (m : Fin 
 
 
 theorem boundaryYXY_hasRealEntries_minus (r : ℕ) :
-    MatrixHasRealEntries (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega))) := by
+    MatrixHasRealEntries (card_conf_is_at_least_one (r + 2)) (card_conf_is_at_least_one (r + 2))
+      (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega))) := by
   rw [boundaryYXY_eq_neg_one_smul_real_minus]                 -- 上の鎖
   refine real_smul_hasRealEntries_tensorPow (-1) _ ?_   -- `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（`m, n → 2^{M_col}`, `c → -1`）
-  refine siteProd_hasRealEntries _ fun k => ?_          -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_1, A_{M_col} → R^y`, `A_k → σ^x`（`2 ≤ k ≤ M_col-1`））
+  refine siteProd_hasRealEntries _ (card_conf_is_at_least_one _) fun k => ?_          -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_1, A_{M_col} → R^y`, `A_k → σ^x`（`2 ≤ k ≤ M_col-1`））
   by_cases h0 : k = 0
   · rw [if_pos h0]
     exact pauliYReal_hasRealEntries                     -- `real_factor_of_pauli_y_has_real_entries`（第 `1` 因子）
@@ -392,7 +394,8 @@ theorem S1minus_transpose_by_pauli_form (K1 : ℂ) (r : ℕ) :
 
 /-- 本文 `iH_minus_is_real_symmetric` の成分の実性。 -/
 theorem S1minus_hasRealEntries (K1 : ℝ) (r : ℕ) :
-    MatrixHasRealEntries ((Complex.I * (K1 : ℂ)) • H1minus (r + 2)) := by
+    MatrixHasRealEntries (card_conf_is_at_least_one (r + 2)) (card_conf_is_at_least_one (r + 2))
+      ((Complex.I * (K1 : ℂ)) • H1minus (r + 2)) := by
   have hsum := finite_sum_hasRealEntries r
     (fun m : Fin (r + 1) => sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m))
     fun m => sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries_minus m
@@ -403,13 +406,13 @@ theorem S1minus_hasRealEntries (K1 : ℝ) (r : ℕ) :
 
 /-- 本文 `iH_minus_is_real_symmetric`。 -/
 theorem S1minus_isRealSymmetric (K1 : ℝ) {M : ℕ} (hM : 2 ≤ M) :
-    MatrixIsRealSymmetric ((Complex.I * (K1 : ℂ)) • H1minus M) := by
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * (K1 : ℂ)) • H1minus M) := by
   obtain ⟨r, rfl⟩ : ∃ r, M = r + 2 := ⟨M - 2, by omega⟩
   exact ⟨S1minus_hasRealEntries K1 r, S1minus_transpose_by_pauli_form (K1 : ℂ) r⟩
 
 /-- 本文 `iH_minus_is_real_symmetric` の最後: 実対称性からエルミート性を得る。 -/
 theorem S1minus_isRealSymmetric_and_isHermitian (K1 : ℝ) {M : ℕ} (hM : 2 ≤ M) :
-    MatrixIsRealSymmetric ((Complex.I * (K1 : ℂ)) • H1minus M) ∧
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * (K1 : ℂ)) • H1minus M) ∧
       ((Complex.I * (K1 : ℂ)) • H1minus M).IsHermitian := by
   have hs := S1minus_isRealSymmetric K1 hM
   exact ⟨hs, real_symmetric_isHermitian_tensorPow _ hs⟩
@@ -435,7 +438,7 @@ theorem VMinus_eq_smul (M : ℕ) (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
 
 /-- 本文 `V_minus_is_positive_definite`。 -/
 theorem VMinus_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {M : ℕ} (hM : 2 ≤ M) :
-    IsPositiveDefiniteTensorPow (VMinusOfTransfer M K1 K2) := by
+    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VMinusOfTransfer M K1 K2) := by
   let X : TensorPow M := ((Complex.I / 2) * (K1 : ℂ)) • H1minus M
   let Y : TensorPow M := (Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M
   let B : TensorPow M := matExp X
@@ -459,14 +462,14 @@ theorem VMinus_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {M : ℕ} (hM : 2 ≤
       (S2_isRealSymmetric_and_isHermitian (Kstar K2)).1
   have hBherm : B.IsHermitian := by
     rw [show B = matExp X from rfl, matExp]
-    exact (posDef_exp_of_isHermitian hX).1
+    exact (posDef_exp_of_isHermitian (card_conf_is_at_least_one M) hX).1
   have hBinv : matExp (-X) * B = 1 := by
     change matExp (-X) * matExp X = 1
     exact matExp_neg_mul_matExp_tensorPow X
-  have hApos : IsPositiveDefiniteTensorPow A := by
+  have hApos : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) A := by
     rw [show A = matExp Y from rfl, matExp]
-    exact posDef_exp_of_isHermitian hY
-  have hBAB : IsPositiveDefiniteTensorPow (Bᴴ * A * B) := by
+    exact posDef_exp_of_isHermitian (card_conf_is_at_least_one M) hY
+  have hBAB : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (Bᴴ * A * B) := by
     rw [mat_mult_associative_tensorPow]
     exact congruence_preserves_positive_definite_tensorPow hApos hBinv
   rw [(matrix_conf_isHermitian_iff B).1 hBherm] at hBAB
