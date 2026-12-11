@@ -41,8 +41,10 @@ theorem trace_VMinus_eq_tauMinus (M : ℕ) (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) 
       = (a • ((E * B) * E)).trace := by
           rw [VMinus_eq_smul M K1 hK2, V1minusHalf_as_half_S1minus]
           rfl
-    _ = a * ((E * B) * E).trace := trace_smul_tensorPow _ _
-    _ = a * (E * (E * B)).trace := by rw [tensorPow_trace_cyclic (E * B) E]
+    _ = a * ((E * B) * E).trace := trace_smul_tensorPow (card_conf_is_at_least_one M) _ _
+    _ = a * (E * (E * B)).trace := by
+          exact congrArg (fun z : ℂ => a * z)
+            (tensorPow_trace_cyclic (card_conf_is_at_least_one M) (E * B) E)
     _ = a * ((E * E) * B).trace := by rw [mat_mult_associative_tensorPow E E B]
     _ = a * (matExp (S1minusMat M K1) * B).trace := by
           rw [show E = matExp ((1 / 2 : ℂ) • S1minusMat M K1) from rfl,
@@ -62,8 +64,10 @@ theorem trace_VMinusInv_eq_tauMinusPrime (M : ℕ) (K1 K2 : ℝ) :
           congr 1
           rw [half_S1minus_eq]
           rfl
-    _ = b * ((E * B) * E).trace := trace_smul_tensorPow _ _
-    _ = b * (E * (E * B)).trace := by rw [tensorPow_trace_cyclic (E * B) E]
+    _ = b * ((E * B) * E).trace := trace_smul_tensorPow (card_conf_is_at_least_one M) _ _
+    _ = b * (E * (E * B)).trace := by
+          exact congrArg (fun z : ℂ => b * z)
+            (tensorPow_trace_cyclic (card_conf_is_at_least_one M) (E * B) E)
     _ = b * ((E * E) * B).trace := by rw [mat_mult_associative_tensorPow E E B]
     _ = b * (matExp (-(S1minusMat M K1)) * B).trace := by
           rw [show E = matExp (-((1 / 2 : ℂ) • S1minusMat M K1)) from rfl,
@@ -101,7 +105,7 @@ theorem tauMinusPrime_eq_tauMinus (M : ℕ) (hM : 2 ≤ M) (K1 K2 : ℝ) :
     _ = (Uflip M * ((matExp S1 * matExp S2) * UflipInv M)).trace := by
           rw [mat_mult_associative_tensorPow]
     _ = (matExp S1 * matExp S2).trace :=
-          trace_similarity_invariant_tensorPow _ _ _ hU.2
+          trace_similarity_invariant_tensorPow (card_conf_is_at_least_one M) _ _ _ hU.2
     _ = tauMinus M K1 K2 := rfl
 
 end Ising2D

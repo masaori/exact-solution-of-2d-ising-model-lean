@@ -184,7 +184,7 @@ theorem trace_epsilon_VMinusOfTransfer (hM : 2 ≤ M) (K1 K2 : ℝ) :
         rw [mat_mult_associative_tensorPow (V1minusHalf (r + 2) K1) (epsilon (r + 2)),
           mat_mult_associative_tensorPow (V1minusHalf (r + 2) K1)]  -- 括弧の付け替え（`mat_mult_associative`）
     _ = (epsilon (r + 2) * V2 (r + 2) K2 * V1minusHalf (r + 2) K1 * V1minusHalf (r + 2) K1).trace :=
-        tensorPow_trace_cyclic _ _                        -- 人手 3: `trace_basic_properties` (2) を `A = B`, `B' = εV_2B` に
+        tensorPow_trace_cyclic (card_conf_is_at_least_one (r + 2)) _ _ -- 人手 3: `trace_basic_properties` (2) を `A = B`, `B' = εV_2B` に
     _ = (epsilon (r + 2) * V2 (r + 2) K2 * (V1minusHalf (r + 2) K1 * V1minusHalf (r + 2) K1)).trace := by
         rw [mat_mult_associative_tensorPow (epsilon (r + 2) * V2 (r + 2) K2)]  -- 括弧の付け替え（`mat_mult_associative`）
     _ = (epsilon (r + 2) * V2 (r + 2) K2 * V1minusHalf (r + 2) K1 ^ 2).trace := by
@@ -192,7 +192,7 @@ theorem trace_epsilon_VMinusOfTransfer (hM : 2 ≤ M) (K1 K2 : ℝ) :
     _ = (epsilon (r + 2) * V2 (r + 2) K2 * V1minus (r + 2) K1).trace := by
         rw [V1_minus_square_root_property]  -- 人手 4: `V1_minus_square_root_property` の `BB = V_1^{(-)}`
     _ = (V1minus (r + 2) K1 * (epsilon (r + 2) * V2 (r + 2) K2)).trace :=
-        tensorPow_trace_cyclic _ _                        -- 人手 5: `trace_basic_properties` (2) を `A = εV_2`, `B' = V_1^{(-)}` に
+        tensorPow_trace_cyclic (card_conf_is_at_least_one (r + 2)) _ _ -- 人手 5: `trace_basic_properties` (2) を `A = εV_2`, `B' = V_1^{(-)}` に
     _ = (V1minus (r + 2) K1 * epsilon (r + 2) * V2 (r + 2) K2).trace := by
         rw [← mat_mult_associative_tensorPow]             -- 括弧の付け替え（`mat_mult_associative`）
     _ = (epsilon (r + 2) * V1minus (r + 2) K1 * V2 (r + 2) K2).trace := by

@@ -67,7 +67,7 @@ theorem trace_of_W_power_sector_decomposition (r : ℕ) (K1 : ℝ)
     _ = ((1 : ℂ) • (W ^ k * Pplus) + (1 : ℂ) • (W ^ k * Pminus)).trace := by
       rw [one_smul_tensorPow, one_smul_tensorPow]
     _ = 1 * (W ^ k * Pplus).trace + 1 * (W ^ k * Pminus).trace :=
-      tensorPow_trace_linear _ _ _ _
+      tensorPow_trace_linear (card_conf_is_at_least_one (r + 2)) _ _ _ _
     _ = (W ^ k * Pplus).trace + (W ^ k * Pminus).trace := by rw [one_mul, one_mul]
     _ = (U ^ k * Pplus).trace + (W ^ k * Pminus).trace := by rw [hplus]
     _ = (U ^ k * Pplus).trace + (V ^ k * Pminus).trace := by rw [hminus]

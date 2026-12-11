@@ -76,7 +76,7 @@ theorem trace_identity_base_case : (1 : TensorPow M).trace = (2 : ℂ) ^ (M - 0)
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, card_conf_nat, nsmul_eq_mul, mul_one] at h
     exact_mod_cast h.symm
   calc (1 : TensorPow M).trace
-      = ∑ _l : Conf M, (1 : ℂ) := tensorPow_trace_identity_eq_sum_one M  -- `trace_basic_properties` (3)（`n → 2_ℤ^{M_col}`、添字 `k → l`）
+      = ∑ _l : Conf M, (1 : ℂ) := tensorPow_trace_identity_eq_sum_one M (card_conf_is_at_least_one M)  -- `trace_basic_properties` (3)（`n → 2_ℤ^{M_col}`、添字 `k → l`）
     _ = ∑ _l : Conf M, ((1 : ℝ) : ℂ) :=
         Finset.sum_congr rfl fun _ _ => Complex.ofReal_one.symm      -- `1_ℂ` は `(1_ℝ)_ℂ` の略記を `2_ℤ^{M_col}` 個の項へ同時に
     _ = ((∑ _l : Conf M, (1 : ℝ) : ℝ) : ℂ) := real_inclusion_of_finite_sum_over_multi_indices _
@@ -137,7 +137,7 @@ theorem trace_mul_one_sub_nOp_prep3 (P : TensorPow M) (ν : HatIdx M) :
                                                           -- `scalar_multiple_by_one`（`A → P`）を右辺から左辺へ
     _ = ((1 : ℂ) • P + (-1 : ℂ) • (P * F.nOp ν)).trace := by rw [← neg_eq_neg_one_smul_tensorPow]
                                                           -- `negation_is_scalar_multiple_by_minus_one`（`A → Pn̂_{μ_k}`）
-    _ = 1 * P.trace + (-1) * (P * F.nOp ν).trace := tensorPow_trace_linear _ _ _ _
+    _ = 1 * P.trace + (-1) * (P * F.nOp ν).trace := tensorPow_trace_linear (card_conf_is_at_least_one M) _ _ _ _
                                                           -- `trace_basic_properties` (1)（`α → 1_ℂ`、`β → -1_ℂ`）
     _ = P.trace + (-1) * (P * F.nOp ν).trace := by rw [complex_numbers_form_a_field_one_mul]
                                                           -- `1_ℂ` は `ℂ` の積の単位元
@@ -153,7 +153,7 @@ theorem trace_mul_nOp_chain (P : TensorPow M) (ν : HatIdx M) (hP : F.ann ν * P
       = (P * (F.cre ν * F.ann ν)).trace := by rw [F.nOp_def]     -- `def_hat_number_operator`
     _ = ((P * F.cre ν) * F.ann ν).trace := by rw [mat_mult_associative_tensorPow]
                                                                   -- `mat_mult_associative` を右辺から左辺へ
-    _ = (F.ann ν * (P * F.cre ν)).trace := tensorPow_trace_cyclic _ _ -- `trace_basic_properties` (2)
+    _ = (F.ann ν * (P * F.cre ν)).trace := tensorPow_trace_cyclic (card_conf_is_at_least_one M) _ _ -- `trace_basic_properties` (2)
     _ = ((F.ann ν * P) * F.cre ν).trace := by rw [mat_mult_associative_tensorPow]
                                                                   -- `mat_mult_associative` を右辺から左辺へ
     _ = ((P * F.ann ν) * F.cre ν).trace := by rw [hP]             -- 準備 2

@@ -30,6 +30,7 @@ Lean では成分の定め方そのもの（`rfl`）である。
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatColumnwise
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 
 namespace Ising2D
 
@@ -43,7 +44,7 @@ theorem tensorPow_trace_eq_zero_of_columns_eq_zero {M : ℕ} {Q : TensorPow M}
     have hi := congrFun (hall i) i                      -- `Q_{ii} = (q_i)_{i1}`（`q_k` の定め方、`k → i`）
     rwa [confVec_zero_apply] at hi                      -- 仮定の `q_i = O` の第 `(i,1)` 成分。`def_zero_matrix`
   calc Q.trace
-      = ∑ i : Conf M, Q i i := tensorPow_trace_apply _  -- `def_trace`
+      = ∑ i : Conf M, Q i i := tensorPow_trace_apply (card_conf_is_at_least_one M) _  -- `def_trace`
     _ = ∑ _i : Conf M, (0 : ℂ) := Finset.sum_congr rfl (fun i _ => hdiag i)
                                                         -- `Q_{ii} = 0_ℂ` を各項へ同時に
     _ = 0 := Finset.sum_const_zero                      -- `finite_sum_of_complex_zeros`
