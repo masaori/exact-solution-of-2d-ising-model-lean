@@ -87,6 +87,20 @@ theorem gamma2_integer_step1_a_mul_b (θ : ℝ) :
     _ = 1 := by
         rw [mul_one, mul_one]                            -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
 
+/-- **人手証明 `gamma_2_theta_integer_momentum_nonzero` の Step 1**: `a(θ) ≠ 0_ℂ`。 -/
+theorem gamma2_integer_step1_a_ne_zero (θ : ℝ) :
+    Complex.I * Complex.exp (Complex.I * (θ : ℂ)) * (P.const.s2star : ℂ) ≠ 0 := by
+  intro ha
+  have h10 : (1 : ℂ) = 0 :=
+    calc (1 : ℂ)
+        = (Complex.I * Complex.exp (Complex.I * (θ : ℂ)) * (P.const.s2star : ℂ)) *
+            ((-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * ((P.const.s2star⁻¹ : ℝ) : ℂ)) :=
+          (gamma2_integer_step1_a_mul_b P θ).symm
+      _ = 0 * ((-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * ((P.const.s2star⁻¹ : ℝ) : ℂ)) := by
+          rw [ha]
+      _ = 0 := complex_zero_times_is_zero _
+  exact one_ne_zero h10
+
 /-- **人手証明 `gamma_2_theta_integer_momentum_nonzero` の Step 1**（零点の必要条件）: `γ_2(θ) = 0_ℂ` なら
 `c_1cos θ = s_1c_2` かつ `sin θ = 0`。本文の同値の鎖の左から右への向き（6 段）で、`w(θ)` の成分の鎖と、
 `a(θ)w(θ) = 0_ℂ` から `w(θ) = 0_ℂ` への鎖（6 行）と、`-sin θ = 0` から `sin θ = 0` への鎖（3 行）を踏む。 -/
@@ -96,15 +110,6 @@ theorem gamma2_integer_step1_zero (θ : ℝ) (h : gamma2 P.const θ = 0) :
   set b := (-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * ((P.const.s2star⁻¹ : ℝ) : ℂ) with hb
   set w := (P.const.c1 : ℂ) * (Real.cos θ : ℂ) - Complex.I * (Real.sin θ : ℂ) - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)
     with hw
-  -- 本文の「したがって `a(θ) ≠ 0_ℂ` である」。後続の逆元の鎖は非零性を使わない。
-  have _ha0 : a ≠ 0 := by
-    intro ha0
-    have h10 : (1 : ℂ) = 0 :=
-      calc (1 : ℂ)
-          = a * b := (gamma2_integer_step1_a_mul_b P θ).symm
-        _ = 0 * b := by rw [ha0]
-        _ = 0 := complex_zero_times_is_zero _
-    exact one_ne_zero h10
   -- 1 段目: `γ_2(θ) = a(θ)w(θ)`（`def_gamma1_gamma2_of_theta` の定義式を積の結合律で括り直す）
   have haw : a * w = 0 := h
   -- 2 段目: `a(θ)w(θ) = 0_ℂ` から `w(θ) = 0_ℂ`（本文の 6 行）
