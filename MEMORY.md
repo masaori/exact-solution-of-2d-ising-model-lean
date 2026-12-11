@@ -1,3 +1,5 @@
+2026-12-11: 一対一の検査が、存在から選ぶ記号（`η_ε` など）の定義の本体で `Classical.choose`・`Exists.choose` に渡す述語（存在の証明の主張）をたどらないようにした。Kaufman・SML の段の三章に出ていた `Qproj` 由来の「Lean だけが使う」12 行のためで、origin/main の台帳の件数は変わらない。
+
 2026-12-11: `epsilon_eigenvalue_on_check_Q` (2) の「`im Q̌_ε` の 0 でない元を取る」を、トレースを開いて `Q̌_ε ≠ 0` を出す Lean だけの段から、(1) の冒頭と同じく次元 1 から取る形にした。前提つきの定義を当てる行は済んだ。
 
 2026-12-11: 前提つきの `realBilinearValue`・`tensorPowTrace` を添字が一般の有限型の定義にし、一般の有限型の x^⊤Py の主張（Rayleigh 上限・道具の主張ほか）と `trace_of_idempotent` をそれで書いた。本文の c(M_col)・c_+(M_col) に当たる物理の定義 `physicalRayleighSup`・`physicalEvenSectorRayleighSup` を置き、c(M) を使うだけの主張はそれで書いた。本文の仮定の抜け 3 か所に `power_of_two_in_integers_is_at_least_one` の引用を足した。次回: 前提つきの定義を当てる行の残りは `CheckFermiInput.lean` の 2 か所。

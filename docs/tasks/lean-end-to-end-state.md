@@ -430,6 +430,7 @@
 
 ## 現在地
 
+- 2026-12-11: 一対一の検査の書き出し（`Dependencies.lean`）が、`Classical.choose`・`Exists.choose`（と `choose_spec`）に直接渡した述語の引数をたどらないようにした。述語は存在の証明の型（主張）で、`η_ε` のように存在から選んで定める記号の定義の本体が、述語の中で射影 `Qproj` に触れるだけで、本文が `Qproj` の構成を引かない箇所に「Lean だけが使う」が出ていた（Kaufman・SML の段の三章で 12 行）。存在の証明はたどる。origin/main の台帳の件数は変わらない（分離 0・繋がり 64・一般論 0・一対一 22）。
 - 2026-12-11: 行「大きさが 1 以上の前提つきの定義 `tensorPowTrace`・`realBilinearValue` を、本文が `def_trace`・`def_real_bilinear_value` を当てる残りの段にも当てる」を済ませ、表から消した。二つの定義を添字が一般の有限型の定義（`1 ≤ Fintype.card n` を前提に取る）にし、一般の有限型の x^⊤Py の主張と `trace_of_idempotent` に当てた。本文の c(M_col)・c_+(M_col) の具体版 `physicalRayleighSup`・`physicalEvenSectorRayleighSup` を置いた。`epsilon_eigenvalue_on_check_Q` (2) の「`im Q̌_ε` の 0 でない元を取る」は、`tr Q̌_ε = 1` から `Q̌_ε ≠ 0` を出す Lean だけの段（トレースを開いて `Matrix.trace_zero` を当てていた）をやめ、(1) の冒頭と同じく `dim_ℂ im Q̌_ε = 1` から取る形にした。トレースを開く段で残るのは、本文の主張の外の場合 `M = 0` の `trace_Qproj` だけである。
 
 - 2026-12-11: 12-07 に本文から外した章のゴールの式 7 件（と、それが引くので一緒に戻した `V_plus_exponential_form`・`V_plus_eq_c_exp_sum_gamma_check_number_operator`・実数の族の最大値の 3 ブロック）と主張の一部 3 件（と Step 1 が引く `nonzero_kernel_iff_det_zero_two_by_two`）を、外す前の版から本文・英語版・SageMath・Lean へ戻した。Lean で消せない行（一対一 2・繋がり 40）は理由を「次の一歩」の表に書いて台帳に足した。主張の欄の `def` は、本文の主張そのものが `:=` で記号を定める 5 件（`matImage`・`S1plusMat`・`S2Mat`・`CheckFermiSetup.Qproj`・`CheckFermi.Qproj`）を `lean/claim-statement-definitions.txt` に載せて認め、それ以外の定義を主張の欄に置くと一対一の検査が落ちるようにした。検査は定義の本体の中の証明も数える。`η_ε` の組は、最大固有ベクトルの (4) を連言の射影でなく (4) だけを述べる宣言から取って消した。

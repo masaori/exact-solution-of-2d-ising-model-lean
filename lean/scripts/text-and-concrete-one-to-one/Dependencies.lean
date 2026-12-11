@@ -11,6 +11,7 @@
 - `USES  <宣言>  <使う宣言>`
   宣言の本体（定理なら証明、定義なら定義の式）が直接使う Ising2D の宣言。
   自動生成の補助（`._proof_1`・`.match_1` など）の本体が使うものも、それを生んだ宣言が使うものに数える。
+  存在から一つを選ぶ `Classical.choose`・`Exists.choose`（と `choose_spec`）の述語の引数は数えない（`bodyConstants`）。
 -/
 import Ising2D
 open Lean
@@ -65,6 +66,41 @@ partial def rootDecl (env : Environment) (n : Name) : Name :=
           if generated then rootDecl env q else n
       | _ => n
 
+/-- 存在から一つを選ぶ関数とその性質。述語の引数 `p` は、存在の証明 `h : ∃ x, p x` の型（主張）そのものである。 -/
+def choicePredicateFns : List Name :=
+  [``Classical.choose, ``Classical.choose_spec, ``Exists.choose, ``Exists.choose_spec]
+
+/-- 本体が使う定数を集める。ただし、`choicePredicateFns` に直接渡した述語の引数（第 2 引数）だけはたどらない。
+述語は存在の証明の型（主張）で、そこにしか現れない定数は、選んだ値の定義がそれを使ったことにならない（存在の証明はたどる）。
+共有された部分項を二度たどらないよう、たどった部分項を覚える。 -/
+partial def bodyConstantsAux (e : Expr) : StateM (Std.HashSet Expr × Std.HashSet Name) Unit := do
+  if (← get).1.contains e then return
+  modify fun (v, s) => (v.insert e, s)
+  match e with
+  | .const n _ => modify fun (v, s) => (v, s.insert n)
+  | .app .. =>
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    if fn.isConst && choicePredicateFns.contains fn.constName! && args.size ≥ 2 then
+      bodyConstantsAux fn
+      for i in [0:args.size] do
+        if i != 1 then bodyConstantsAux args[i]!
+    else
+      bodyConstantsAux e.appFn!
+      bodyConstantsAux e.appArg!
+  | .letE _ t v b _ =>
+    bodyConstantsAux t
+    bodyConstantsAux v
+    bodyConstantsAux b
+  | .lam _ t b _ | .forallE _ t b _ =>
+    bodyConstantsAux t
+    bodyConstantsAux b
+  | .mdata _ b | .proj _ _ b => bodyConstantsAux b
+  | _ => pure ()
+
+def bodyConstants (e : Expr) : Array Name :=
+  ((bodyConstantsAux e).run ({}, {})).2.2.toArray
+
 def hasComponent (n : Name) (c : String) : Bool :=
   n.components.any fun x => x.toString == c
 
@@ -113,7 +149,7 @@ def leadingBold (doc : String) : String :=
     -- 定義を開いて使う定理が使うものに数えるため、定義の分も書き出す（たどるかは compare.ts が決める）。
     let some v := ci.value? (allowOpaque := true) | continue
     let mut s := uses.getD r {}
-    for d in v.getUsedConstants do
+    for d in bodyConstants v do
       if inIsing d then
         let dr := rootDecl env d
         if dr != r && inIsing dr then s := s.insert dr
