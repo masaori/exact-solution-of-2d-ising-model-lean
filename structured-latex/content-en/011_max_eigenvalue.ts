@@ -103,7 +103,7 @@ export default defineBlocks([
   {
     id: "maxeig_claim_real_bilinear_value_of_symmetric_matrix_is_symmetric",
     kind: "claim",
-    title: { text: "For a symmetric real matrix, u^⊤Pv and v^⊤Pu are equal" },
+    title: { tex: String.raw`\text{For a symmetric real matrix, }u^\top P v\text{ and }v^\top P u\text{ are equal}` },
     labels: ["real_bilinear_value_of_symmetric_matrix_is_symmetric"],
     lean: ["Ising2D.real_bilinear_value_of_symmetric_matrix_is_symmetric"],
     statement: [
@@ -163,7 +163,7 @@ u^\top Pv
   {
     id: "maxeig_claim_real_bilinear_value_is_additive_in_right_vector",
     kind: "claim",
-    title: { text: "If the right vector is an entrywise sum, the real bilinear value x^⊤Pw splits into a sum" },
+    title: { tex: String.raw`\text{If the right vector is an entrywise sum, the real bilinear value }x^\top P w\text{ splits into a sum}` },
     labels: ["real_bilinear_value_is_additive_in_right_vector"],
     lean: ["Ising2D.real_bilinear_value_is_additive_in_right_vector"],
     statement: [
@@ -235,7 +235,7 @@ x^\top Pw
   {
     id: "maxeig_claim_real_bilinear_value_is_additive_in_left_vector",
     kind: "claim",
-    title: { text: "If the left vector is an entrywise sum, the real bilinear value w^⊤Px splits into a sum" },
+    title: { tex: String.raw`\text{If the left vector is an entrywise sum, the real bilinear value }w^\top P x\text{ splits into a sum}` },
     labels: ["real_bilinear_value_is_additive_in_left_vector"],
     lean: ["Ising2D.real_bilinear_value_is_additive_in_left_vector"],
     statement: [
@@ -309,9 +309,7 @@ w^\top Px
   {
     id: "maxeig_claim_real_bilinear_value_with_nonnegative_entries_is_nonnegative",
     kind: "claim",
-    title: {
-      text: "For a real matrix with nonnegative entries and two real vectors with nonnegative entries, x^⊤Py is nonnegative",
-    },
+    title: { tex: String.raw`\text{For a real matrix with nonnegative entries and two real vectors with nonnegative entries, }x^\top P y\text{ is nonnegative}` },
     labels: ["real_bilinear_value_with_nonnegative_entries_is_nonnegative"],
     lean: ["Ising2D.real_bilinear_value_with_nonnegative_entries_is_nonnegative"],
     statement: [
@@ -400,9 +398,7 @@ x^\top Py
   {
     id: "maxeig_claim_real_bilinear_value_of_scalar_multiple_vector",
     kind: "claim",
-    title: {
-      text: "When a vector is multiplied by a real number, the real bilinear value w^⊤Pw is the original value multiplied by the product of that real number with itself",
-    },
+    title: { tex: String.raw`\text{When a vector is multiplied by a real number, the real bilinear value }w^\top P w\text{ is the original value multiplied by the product of that real number with itself}` },
     labels: ["real_bilinear_value_of_scalar_multiple_vector"],
     lean: ["Ising2D.real_bilinear_value_of_scalar_multiple_vector"],
     statement: [
@@ -492,9 +488,7 @@ w^\top Pw
   {
     id: "maxeig_claim_real_bilinear_value_is_sum_with_real_matrix_vector_product",
     kind: "claim",
-    title: {
-      text: "The real bilinear value u^⊤Pv is the sum of the products of the entries of u and the entries of Pv",
-    },
+    title: { tex: String.raw`\text{The real bilinear value }u^\top P v\text{ is the sum of the products of the entries of }u\text{ and of }Pv\text{ with the same index}` },
     labels: ["real_bilinear_value_is_sum_with_real_matrix_vector_product"],
     lean: ["Ising2D.real_bilinear_value_is_sum_with_real_matrix_vector_product"],
     statement: [
@@ -636,9 +630,7 @@ u^\top Pv
   {
     id: "maxeig_claim_real_bilinear_value_at_most_value_at_absolute_vector",
     kind: "claim",
-    title: {
-      text: "For a real matrix with nonnegative entries, x^⊤Px is at most its value at the vector of the absolute values of the entries",
-    },
+    title: { tex: String.raw`\text{For a real matrix with nonnegative entries, }x^\top P x\text{ is at most its value at the vector of the absolute values of the entries}` },
     labels: ["real_bilinear_value_at_most_value_at_absolute_vector"],
     lean: ["Ising2D.real_bilinear_value_at_most_value_at_absolute_vector", "Ising2D.abs_real_bilinear_row_le_row_abs_sum"],
     statement: [

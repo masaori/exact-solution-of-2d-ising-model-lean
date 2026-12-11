@@ -1284,7 +1284,7 @@ P^{(+)}\check{Q}_\epsilon
 \end{aligned}`),
       paragraph(["The product from the right:"]),
       displayMath(String.raw`\begin{aligned}
-\check{Q}_\epsilonP^{(+)}
+\check{Q}_\epsilon P^{(+)}
 &= \left(\tfrac12\left(1_{\mathbb{C}} + \eta_\epsilon\right)\right)\check{Q}_\epsilon
 &&(\because\ \blkref{epsilon_projectors_on_epsilon_eigen_matrix}\ (Q \to \check{Q}_\epsilon,\ \eta \to \eta_\epsilon)) \\
 &= \chi^{(+)}_\epsilon\check{Q}_\epsilon
@@ -1373,7 +1373,7 @@ P^{(-)}\hat{Q}_\epsilon
 \end{aligned}`),
       paragraph(["The product from the right:"]),
       displayMath(String.raw`\begin{aligned}
-\hat{Q}_\epsilonP^{(-)}
+\hat{Q}_\epsilon P^{(-)}
 &= \left(\tfrac12\left(1_{\mathbb{C}} - \hat\eta_\epsilon\right)\right)\hat{Q}_\epsilon
 &&(\because\ \blkref{epsilon_minus_projector_on_epsilon_eigen_matrix}\ (Q \to \hat{Q}_\epsilon,\ \eta \to \hat\eta_\epsilon)) \\
 &= \chi^{(-)}_\epsilon\hat{Q}_\epsilon

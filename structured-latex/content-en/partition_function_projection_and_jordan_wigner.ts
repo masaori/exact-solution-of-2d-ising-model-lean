@@ -18,7 +18,7 @@ export default defineBlocks([
     id: "transfer_matrix_000c_definition_jordan_wigner_Z_matrices",
     kind: "definition",
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 4 },
-    title: { text: "Jordan–Wigner family of matrices Z_m" },
+    title: { tex: String.raw`\text{Jordan–Wigner family of matrices }Z_m` },
     labels: ["def_jordan_wigner_Z_matrices"],
     lean: ["Ising2D.Z", "Ising2D.Z_eq_finiteMatrixProduct"],
     statement: [
@@ -87,7 +87,7 @@ export default defineBlocks([
     id: "transfer_matrix_000d_definition_jordan_wigner_Y_matrices",
     kind: "definition",
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 5 },
-    title: { text: "Jordan–Wigner family of matrices Y_m" },
+    title: { tex: String.raw`\text{Jordan–Wigner family of matrices }Y_m` },
     labels: ["def_jordan_wigner_Y_matrices"],
     lean: ["Ising2D.Y", "Ising2D.Y_eq_finiteMatrixProduct"],
     statement: [

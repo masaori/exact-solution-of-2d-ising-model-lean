@@ -174,6 +174,11 @@ const JAPANESE_THEOREMS = `\\theoremstyle{definition}
 \\crefname{figure}{図}{図}
 `;
 
+// 欧文は語の間でしか改行できないので、長い行内数式の前で行分けに失敗して版面からはみ出す。
+// 行の伸びの許容を足し、はみ出す代わりに語の間を広げさせる。
+const ENGLISH_LINE_BREAKING = `\\setlength{\\emergencystretch}{3em}
+`;
+
 const ENGLISH_THEOREMS = `\\theoremstyle{definition}
 \\newtheorem{definition}{Definition}[section]
 \\newtheorem{claim}[definition]{Claim}
@@ -221,6 +226,7 @@ for (const { blocks } of contentFiles) {
 
 const usedRefs: { target: string; blockId: string }[] = [];
 const suspiciousTexts: { blockId: string; sample: string }[] = [];
+const unpairedStrong: string[] = [];
 const body: string[] = [];
 let blockCount = 0;
 let headingCount = 0;
@@ -239,8 +245,18 @@ for (const { blocks } of contentFiles) {
       body.push(renderFigure(block));
       continue;
     }
-    body.push(renderTheoremLike(block));
+    const rendered = renderTheoremLike(block);
+    if (rendered.includes("**")) unpairedStrong.push(block.id);
+    body.push(rendered);
   }
+}
+
+// 太字にできなかった強調の印 `**` は、そのままの文字として組まれる。
+if (unpairedStrong.length > 0) {
+  throw new Error(
+    `太字にできない強調の印 ** が残るブロックがある（生成を中止）:\n${unpairedStrong.map((id) => `  ${id}`).join("\n")}\n` +
+      "  強調は一つの段落か箇条の一項の中で閉じ、別行立て数式をまたがないこと。",
+  );
 }
 
 // 相互参照の解決検査（未解決が 1 件でもあれば生成を中止する）。
@@ -395,7 +411,7 @@ ${english ? ENGLISH_NAMES : JAPANESE_NAMES}
 }
 
 ${english ? ENGLISH_THEOREMS : JAPANESE_THEOREMS}
-\\title{${english ? "Exact solution of the two-dimensional Ising model" : "2次元 Ising 模型の厳密解"}}
+${english ? ENGLISH_LINE_BREAKING : ""}\\title{${english ? "Exact solution of the two-dimensional Ising model" : "2次元 Ising 模型の厳密解"}}
 \\date{}
 
 \\begin{document}
@@ -416,6 +432,7 @@ function renderHeading(block: HeadingBlock): string {
   const command = SECTION_COMMANDS[block.level - 1] ?? "paragraph";
   const title = renderTitle(block.title, block.id);
   const labels = block.labels.map((label) => `\\label{lab:${label}}`).join("");
+  if (title.includes("**")) unpairedStrong.push(block.id);
   return `\\${command}{${title}}${labels}`;
 }
 
@@ -455,7 +472,7 @@ function renderTitle(
   blockId = "(title)",
 ): string {
   if (title === null || title === undefined) return "";
-  if (title.tex !== undefined) return `$${mathForLatex(title.tex)}$`;
+  if (title.tex !== undefined) return renderTitleTex(title.tex);
   const text = title.text ?? "";
   // 地の文と同じく、数式記法らしき文字は素の文字として組まれてしまう
   // （実測: タイトルの "2^M" が上付きにならない）。
@@ -463,14 +480,112 @@ function renderTitle(
   return escapeText(text);
 }
 
+/**
+ * 数式で書いた題を組む。題を丸ごと一つの数式にすると、`\text{…}` の地の文の中で改行できず、
+ * 長い題が版面からはみ出す。最上位の `\text{…}` を地の文として数式の外へ出し、残りを数式の断片として組む。
+ * 断片の `\left`/`\right` や `\begin`/`\end` の対が崩れる題は、分けずに一つの数式のまま組む。
+ */
+function renderTitleTex(tex: string): string {
+  const opener = "\\text{";
+  const parts: { kind: "text" | "math"; value: string }[] = [];
+  let depth = 0;
+  let mathStart = 0;
+  for (let i = 0; i < tex.length; i += 1) {
+    const char = tex[i];
+    if (char === "\\" && depth === 0 && tex.startsWith(opener, i)) {
+      let inner = 1;
+      let j = i + opener.length;
+      for (; j < tex.length && inner > 0; j += 1) {
+        if (tex[j] === "\\") j += 1;
+        else if (tex[j] === "{") inner += 1;
+        else if (tex[j] === "}") inner -= 1;
+      }
+      if (inner !== 0) return `$${mathForLatex(tex)}$`;
+      parts.push({ kind: "math", value: tex.slice(mathStart, i) });
+      parts.push({ kind: "text", value: tex.slice(i + opener.length, j - 1) });
+      mathStart = j;
+      i = j - 1;
+      continue;
+    }
+    if (char === "\\") i += 1;
+    else if (char === "{") depth += 1;
+    else if (char === "}") depth -= 1;
+  }
+  parts.push({ kind: "math", value: tex.slice(mathStart) });
+  const count = (value: string, pattern: RegExp): number => (value.match(pattern) ?? []).length;
+  const balanced = parts.every(
+    (part) =>
+      part.kind === "text" ||
+      (count(part.value, /\\left(?![a-zA-Z])/g) === count(part.value, /\\right(?![a-zA-Z])/g) &&
+        count(part.value, /\\begin\{/g) === count(part.value, /\\end\{/g)),
+  );
+  // `x_\text{max}` や `\hat\text{…}` のように、`\text{…}` が前後の数式の添字や命令の引数になっている題は分けない。
+  const attached = parts.some((part, index) => {
+    if (part.kind !== "math") return false;
+    const before = parts[index - 1];
+    const after = parts[index + 1];
+    return (
+      (after?.kind === "text" && /([_^]|\\(?:hat|check|tilde|bar|vec|dot|ddot|widehat|widetilde|overline|underline|mathrm|mathbb|mathcal|mathfrak|mathbf|boldsymbol|operatorname|frac|tfrac|dfrac|sqrt|binom))\s*$/.test(part.value)) ||
+      (before?.kind === "text" && /^\s*[_^]/.test(part.value))
+    );
+  });
+  if (!balanced || attached) return `$${mathForLatex(tex)}$`;
+  return parts
+    .map((part) => {
+      if (part.kind === "text") return part.value;
+      return part.value.trim() === "" ? part.value : `$${mathForLatex(part.value)}$`;
+    })
+    .join("");
+}
+
+/**
+ * 別行立て数式の直後の地の文が句読点で始まるとき、その句読点を数式の末尾へ移す。
+ * 移さないと、句読点だけの行や句読点で始まる行が数式の下に組まれる。
+ */
+function attachPunctuationToDisplays(nodes: readonly Node[]): Node[] {
+  const result: Node[] = [];
+  for (const node of nodes) {
+    const previous = result[result.length - 1];
+    if (previous?.type === "displayMath" && !previous.tex.includes("\\tag")) {
+      const split = splitLeadingPunctuation(node);
+      if (split !== null) {
+        result[result.length - 1] = { ...previous, tex: `${previous.tex}${split.punctuation}` };
+        if (split.rest !== null) result.push(split.rest);
+        continue;
+      }
+    }
+    result.push(node);
+  }
+  return result;
+}
+
+function splitLeadingPunctuation(node: Node): { punctuation: string; rest: Node | null } | null {
+  if (node.type === "text") {
+    const match = /^([.,;:。、])\s*/.exec(node.value);
+    if (match === null) return null;
+    const value = node.value.slice(match[0].length);
+    return { punctuation: node.value.charAt(0), rest: value === "" ? null : { ...node, value } };
+  }
+  if (node.type === "paragraph") {
+    const [first, ...others] = node.children;
+    if (first === undefined) return null;
+    const split = splitLeadingPunctuation(first);
+    if (split === null) return null;
+    const children = split.rest === null ? others : [split.rest, ...others];
+    return { punctuation: split.punctuation, rest: children.length === 0 ? null : { ...node, children } };
+  }
+  return null;
+}
+
 function renderNodes(nodes: readonly Node[], blockId: string): string {
   // 別行立て数式の直後に続く地の文は、同じ文の続きであることが多い。
   // 空行で連結すると LaTeX が新段落として字下げしてしまうので `\noindent` を付ける
   // （日本語の数学組版の通例に合わせる）。
-  return nodes
+  const attached = attachPunctuationToDisplays(nodes);
+  return attached
     .map((node, index) => {
       const rendered = renderNode(node, blockId);
-      const previous = nodes[index - 1];
+      const previous = attached[index - 1];
       const continuesAfterDisplay =
         previous?.type === "displayMath" && (node.type === "text" || node.type === "paragraph");
       return continuesAfterDisplay ? `\\noindent ${rendered}` : rendered;
@@ -491,10 +606,10 @@ function renderNode(node: Node, blockId: string): string {
       return renderDisplayMath(node.tex);
     case "paragraph":
       // 段落の中身は連結する（数式と地の文が交互に並ぶため、間に空行を入れない）。
-      return node.children.map((child) => renderInline(child, blockId)).join("");
+      return renderStrong(attachPunctuationToDisplays(node.children).map((child) => renderInline(child, blockId)).join(""));
     case "list": {
       const items = node.items
-        .map((item) => `  \\item ${item.map((child) => renderInline(child, blockId)).join("")}`)
+        .map((item) => `  \\item ${renderStrong(attachPunctuationToDisplays(item).map((child) => renderInline(child, blockId)).join(""))}`)
         .join("\n");
       return `\\begin{itemize}\n${items}\n\\end{itemize}`;
     }
@@ -551,6 +666,16 @@ function renderDisplayMath(rawTex: string): string {
     return `\\begin{equation*}\n${tex}\n\\end{equation*}`;
   }
   return `\\fitdisplay{%\n${tex}%\n}`;
+}
+
+/**
+ * 地の文の強調 `**…**` を太字にする。強調は数式や参照をまたぐことがあるので、段落・箇条の一項を連結した後で置き換える。
+ * 別行立て数式や箇条をまたぐ強調は太字にできないので、残った `**` は生成の検査で落とす。
+ */
+function renderStrong(rendered: string): string {
+  return rendered.replace(/\*\*([\s\S]+?)\*\*/g, (whole, inner: string) =>
+    /\n/.test(inner) ? whole : `\\textbf{${inner}}`,
+  );
 }
 
 /** 段落・リスト項目の内部（改行を挟まない）。 */

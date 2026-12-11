@@ -43,6 +43,9 @@ Zenodo は `.zenodo.json` があるとそちらだけを読み、`CITATION.cff` 
 - `lean/` の Lean のソース（`Ising2D.lean`、`Ising2D/`）、ツールチェーンと依存の固定
   （`lean-toolchain`、`lakefile.toml`、`lake-manifest.json`）、検証のスクリプト2本
   （`check-end-to-end.sh`、`check-no-sorry.sh`）。
+- 人手証明の PDF の日本語版と英語版（`paper/human-written-proof-ja.pdf`・`paper/human-written-proof-en.pdf`）。
+  git が追跡しない組み上がりなので、`export.sh` が `structured-latex/build/` の `document.pdf`・`document-en.pdf` を写す。
+  書き出す前に、同じ中身から `structured-latex` で `npm run build:pdf` と `npm run build:pdf:en` を打って組む。
 
 ### 公開しない範囲と理由
 
@@ -51,7 +54,7 @@ Zenodo は `.zenodo.json` があるとそちらだけを読み、`CITATION.cff` 
   主定理の正しさは `check-end-to-end.sh` と `check-no-sorry.sh` で確かめられる。
 - `lean/README.md`、`lean/docs/`: 元のリポジトリ（masaori/math）の道筋を指していて、このリポジトリ単独では辿れない。
 - `structured-latex/`（人手証明の正本）: PDF を組む道具は submodule `structured-latex-system/`（masaori/structured-latex。非公開）を
-  読むので、公開用リポジトリでは組めない。PDF は組んだものを公開に足す。英訳の段で英語版の PDF も足す（arXiv の段階でも要る）。
+  読むので、公開用リポジトリでは組めない。PDF は組んだものを公開に足す（上の「公開する範囲」）。
 - `Ising(自著).typst`、`_old/`、`sage/`、`sagemath/` ほか直下のメモ: 元の原稿と途中の検討である。
   `Ising(自著).typst` には共著者の連絡先が書いてある。
 

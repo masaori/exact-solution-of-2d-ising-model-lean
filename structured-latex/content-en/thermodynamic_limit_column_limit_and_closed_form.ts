@@ -1011,7 +1011,7 @@ w
   {
     id: "maxeig_claim_epsilon_real_fixes_sum_of_vector_and_its_image",
     kind: "claim",
-    title: { text: "The vector with entries u_k + (ε_ℝu)_k is unchanged by multiplication by ε_ℝ" },
+    title: { tex: String.raw`\text{The vector with entries }u_k + (\varepsilon_{\mathbb{R}} u)_k\text{ is unchanged when multiplied by }\varepsilon_{\mathbb{R}}\text{ from the left}` },
     labels: ["epsilon_real_fixes_sum_of_vector_and_its_image"],
     lean: ["Ising2D.epsilon_real_fixes_sum_of_vector_and_its_image"],
     statement: [
@@ -1561,7 +1561,7 @@ w
   {
     id: "maxeig_claim_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_nonzero",
     kind: "claim",
-    title: { text: "For a nonzero vector u with nonnegative entries, the vector with entries u_k + (ε_ℝu)_k is nonzero" },
+    title: { tex: String.raw`\text{For a nonzero vector }u\text{ with nonnegative entries, the vector with entries }u_k + (\varepsilon_{\mathbb{R}} u)_k\text{ is nonzero}` },
     labels: ["sum_of_nonnegative_vector_and_its_epsilon_real_image_is_nonzero"],
     lean: ["Ising2D.sum_of_nonnegative_vector_and_its_epsilon_real_image_is_nonzero"],
     statement: [
@@ -1845,7 +1845,7 @@ k
   {
     id: "maxeig_claim_norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four",
     kind: "claim",
-    title: { text: "If ‖u‖ = 1, then ‖v‖^2 ≤ 4 for the vector v with entries u_k + (ε_ℝu)_k" },
+    title: { tex: String.raw`\|u\| = 1\text{ implies that the vector with entries }u_k + (\varepsilon_{\mathbb{R}} u)_k\text{, denoted }v\text{, satisfies }\|v\|^2 \le 4` },
     labels: ["norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four"],
     lean: ["Ising2D.norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four"],
     statement: [
@@ -2758,7 +2758,7 @@ c_+(M_{\mathrm{col}})
   {
     id: "maxeig_claim_W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice",
     kind: "claim",
-    title: { text: "For a vector u with nonnegative entries, the vector v with entries u_k + (ε_ℝu)_k satisfies v^⊤W_ℝv ≥ 2(u^⊤W_ℝu)" },
+    title: { tex: String.raw`\text{For a vector }u\text{ with nonnegative entries and the vector with entries }u_k + (\varepsilon_{\mathbb{R}} u)_k\text{, denoted }v\text{, we have }v^\top W_{\mathbb{R}} v \ge 2\left(u^\top W_{\mathbb{R}} u\right)` },
     labels: ["W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice"],
     lean: ["Ising2D.W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice"],
     statement: [

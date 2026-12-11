@@ -360,9 +360,7 @@ t
     id: "transfer_matrix_015_claim_Z_Y_generate_algebra",
     kind: "claim",
     origin: { path: "_old/typst/parts/004_転送行列/014_claim_Z_YはMat2C^Mを環として生成する.typ", ordinal: 15 },
-    title: {
-      text: "All complex matrices of order 2^M are obtained from Z, Y by sums, scalar multiples, and products alone",
-    },
+    title: { tex: String.raw`\text{From the matrices }Z, Y\text{, all complex matrices of order }2^M\text{ are obtained by sums, scalar multiples, and products alone}` },
     labels: ["Z_Y_generate_algebra"],
     lean: ["Ising2D.Z_Y_generate_algebra"],
     statement: [

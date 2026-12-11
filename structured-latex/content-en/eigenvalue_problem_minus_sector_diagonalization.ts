@@ -12719,7 +12719,7 @@ T(\hat\psi_\mu)
           "(3) Splitting into the terms for ",
           math(String.raw`\hat{\mathcal{M}}^{\circ}`),
           " and the term for the zero mode, ",
-          math(String.raw`\displaystyle \hat{X} = \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}}
+          math(String.raw`\hat{X} = \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}}
 \left(\hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu} - \left(\tfrac12\right)_{\mathbb{C}} I\right)
 + \left(e(0)\right)_{\mathbb{C}}\left(\hat\psi_{M_{\mathrm{col}}}^\dagger\,\hat\psi_{M_{\mathrm{col}}} - \left(\tfrac12\right)_{\mathbb{C}} I\right)`),
           ". The coefficient of the zero-mode term is the signed ",

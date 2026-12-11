@@ -68,6 +68,10 @@ The same checks run on GitHub Actions for every push (`.github/workflows/lean.ym
 | `NecSuf/` | For many statements, a second proof with the same steps, in which the objects are generalized only as far as the proof needs. It shows which properties are actually used |
 | `RoutesNotAdopted/` | Routes that were checked but are not used by the main theorem (integer momenta, the odd sector) |
 
+The human-written proof is in `paper/`, in Japanese (`human-written-proof-ja.pdf`) and in
+English (`human-written-proof-en.pdf`). The two versions have the same blocks, labels, and
+formulas.
+
 Comments in the Lean files are written in Japanese and refer to the statements of the
 human-written proof by their labels (for example `def_partition_function_2d_ising`).
 

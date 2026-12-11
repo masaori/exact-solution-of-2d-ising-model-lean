@@ -358,9 +358,7 @@ t
     id: "transfer_matrix_015_claim_Z_Y_generate_algebra",
     kind: "claim",
     origin: { path: "_old/typst/parts/004_転送行列/014_claim_Z_YはMat2C^Mを環として生成する.typ", ordinal: 15 },
-    title: {
-      text: "Z, Y から和・スカラー倍・積だけで 2^M 次の複素行列がすべて得られる",
-    },
+    title: { tex: String.raw`\text{行列 }Z, Y\text{ から和・スカラー倍・積だけで }2^M\text{ 次の複素行列がすべて得られる}` },
     labels: ["Z_Y_generate_algebra"],
     lean: ["Ising2D.Z_Y_generate_algebra"],
     statement: [

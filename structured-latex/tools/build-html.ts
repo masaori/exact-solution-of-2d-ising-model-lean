@@ -257,6 +257,11 @@ function renderNodes(nodes: readonly Node[], blockId: string): string {
   return nodes.map((node) => renderNode(node, blockId)).join("");
 }
 
+/** 地の文の強調 `**…**` を太字にする。強調は数式や参照をまたぐことがあるので、段落・箇条の一項を連結した後で置き換える。 */
+function renderStrong(rendered: string): string {
+  return rendered.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+}
+
 function renderNode(node: Node, blockId: string): string {
   switch (node.type) {
     case "text":
@@ -266,10 +271,10 @@ function renderNode(node: Node, blockId: string): string {
     case "displayMath":
       return renderMath(node.tex, true, blockId);
     case "paragraph":
-      return `<p>${node.children.map((child) => renderNode(child, blockId)).join("")}</p>`;
+      return `<p>${renderStrong(node.children.map((child) => renderNode(child, blockId)).join(""))}</p>`;
     case "list": {
       const items = node.items
-        .map((item) => `<li>${item.map((child) => renderNode(child, blockId)).join("")}</li>`)
+        .map((item) => `<li>${renderStrong(item.map((child) => renderNode(child, blockId)).join(""))}</li>`)
         .join("");
       return `<ul>${items}</ul>`;
     }
