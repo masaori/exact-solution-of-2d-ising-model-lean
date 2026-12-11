@@ -5,6 +5,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 
 **この表の正本は、統合ブランチ `stage/kaufman-sml` の上のこのファイルである**（runbook「段の行を積むブランチ」）。`origin/main` の上のこのファイルは、段を `origin/main` へ入れるまで古いままになる。
 
+**本文のブロックを参照用ノートへ移すことは、代表の判断が出るまでしない（2026-12-11 から）。** `origin/main` の lean-end-to-end-runbook（a74e5cda）は、章のゴールの式の主張と主張の一部を移すことを代表の判断まで止め、その判断を代表に問うている。この段でも 12-11 に、`chapter_organization.ts` が全固有値の章のゴールの証明の流れとして引いていた `explicit_values_of_sector_weights`・`W_as_weighted_sum_of_joint_eigenprojectors`（8d299bab）と、重複度の主張 5 件（2709b0ca）を本文から移した。判断が出るまで、繋ぐ三行は、本文の引用のとおりに後続の具体版から使う形で繋ぐことだけを行い、どこからも引かれないブロックは繋がりの台帳に残す（統合ブランチの台帳に残る行は、Lean6 の前に判断に従って片付ける）。移した 7 件は、判断が「戻す」なら本文へ戻し、具体版を最終定理へ繋ぐ。
+
 ## 次の一歩
 
 依存が全て済んだ一番上の行から進める。済んだ行は「状態」を「済み」にし、記録に一行書く。
