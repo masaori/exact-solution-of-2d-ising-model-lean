@@ -29,7 +29,7 @@
 和 `Σ_{ν ∈ 𝓜̌}` は `Fin M` の上の和で、`ν = finIndexToZZ M j` と読む。`M+1-ν` は `Fin.rev j` にあたる
 （`checkIdx_rev`）。
 
-Step 3〜5 の極限は `matExp_hasSum` で読む。指数関数の級数の収束は本文の `def_exp` に対応する。
+Step 3〜5 の極限は本文の `def_exp` (1) の具体版 `matrix_exp_eq_limit_of_partial_sums` で読む。
 Step 5 の積の極限は、本文が引く `matrix_multiplication_continuity`・`matrix_multiplication_continuity_in_right_factor` の
 `Mat(2^{M_col}, ℂ)` の場合 `mul_right_tendsto_tensorPow`・`mul_left_tendsto_tensorPow` を引く。
 `action_of_T_check_Vprime_on_check_psi` の主の宣言 `TCheckVprime_checkPsi_pair`（`ClaimCheckFermiActionsUnconditional.lean`）と、
@@ -153,8 +153,13 @@ theorem matExp_mul_eq_mul_matExp_add_smul_one {X a : TensorPow M} {c : ℂ}
           intro n _
           exact (mul_smul_matrix_tensorPow _ _ _).symm
       _ = a * (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n) := (hmul_sum N _).symm
-  have hX := (matExp_hasSum X).tendsto_sum_nat
-  have hY := (matExp_hasSum Y).tendsto_sum_nat
+  -- `def_exp` (1) の `exp(X) = lim_{N→∞} S_N(X)`（具体版 `matrix_exp_eq_limit_of_partial_sums`。部分和の上端を一つずらして読む）
+  have hX : Filter.Tendsto (fun N => ∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n)
+      Filter.atTop (nhds (matExp X)) :=
+    (Filter.tendsto_add_atTop_iff_nat 1).mp (matrix_exp_eq_limit_of_partial_sums X)
+  have hY : Filter.Tendsto (fun N => ∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n)
+      Filter.atTop (nhds (matExp Y)) :=
+    (Filter.tendsto_add_atTop_iff_nat 1).mp (matrix_exp_eq_limit_of_partial_sums Y)
   -- `S_N(X)W → exp(X)W`（`matrix_multiplication_continuity` の `n → 2^{M_col}`。`A_N → S_N(X)`、`A → exp(X)`、`B → W`）
   have hlimX : Filter.Tendsto
       (fun N => (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a)

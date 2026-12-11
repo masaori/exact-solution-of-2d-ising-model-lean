@@ -84,6 +84,7 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMat
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionIndexSetFromOneToN
 import Ising2D.Representation
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpZero
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
@@ -382,12 +383,12 @@ noncomputable def matExpUnits (A : TensorPow M) : (TensorPow M)ˣ where
     have h : A * (-A) = (-A) * A := by rw [mul_neg, neg_mul]   -- `A(-A) = -(AA) = (-A)A`
     show NormedSpace.exp A * NormedSpace.exp (-A) = 1
     rw [matrix_exp_product A (-A) h, add_neg_cancel]          -- `theorem_exp_product`、`A + (-A) = O`
-    exact NormedSpace.exp_zero
+    exact matrix_exp_zero                                     -- `theorem_exp_zero`
   inv_val := by
     have h : (-A) * A = A * (-A) := by rw [mul_neg, neg_mul]   -- `(-A)A = -(AA) = A(-A)`
     show NormedSpace.exp (-A) * NormedSpace.exp A = 1
     rw [matrix_exp_product (-A) A h, neg_add_cancel]          -- `theorem_exp_product`、`(-A) + A = O`
-    exact NormedSpace.exp_zero
+    exact matrix_exp_zero                                     -- `theorem_exp_zero`
 
 @[simp]
 theorem matExpUnits_val (A : TensorPow M) : ((matExpUnits A : (TensorPow M)ˣ) : TensorPow M) =
