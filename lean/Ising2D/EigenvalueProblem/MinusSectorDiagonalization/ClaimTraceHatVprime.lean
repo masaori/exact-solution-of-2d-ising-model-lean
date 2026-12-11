@@ -39,13 +39,13 @@ theorem trace_Vprime_step1 {r : ℕ} (F : HatFermiSetup (r + 1)) :
     _ = (binaryWordMatrixSum_tensorPow r (fun ε => F.Vprime * F.Qproj (finsetOfBinWord ε))).trace := by
           rw [mul_binaryWordMatrixSum_tensorPow]
     _ = binaryWordComplexSum r (fun ε => (F.Vprime * F.Qproj (finsetOfBinWord ε)).trace) :=
-          trace_binaryWordMatrixSum_tensorPow r _
+          trace_binaryWordMatrixSum_tensorPow (card_conf_is_at_least_one (r + 1)) r _
     _ = binaryWordComplexSum r
           (fun ε => (((Real.exp (F.gval (finsetOfBinWord ε)) : ℝ) : ℂ) • F.Qproj (finsetOfBinWord ε)).trace) := by
           congr 1; funext ε; rw [F.Vprime_mul_Qproj]
     _ = binaryWordComplexSum r
           (fun ε => ((Real.exp (F.gval (finsetOfBinWord ε)) : ℝ) : ℂ) * (F.Qproj (finsetOfBinWord ε)).trace) := by
-          congr 1; funext ε; exact trace_smul_tensorPow _ _
+          congr 1; funext ε; exact trace_smul_tensorPow (card_conf_is_at_least_one (r + 1)) _ _
     _ = binaryWordComplexSum r (fun ε => ((Real.exp (F.gval (finsetOfBinWord ε)) : ℝ) : ℂ) * 1) := by
           congr 1; funext ε; rw [F.trace_Qproj]
     _ = binaryWordComplexSum r (fun ε => ((Real.exp (F.gval (finsetOfBinWord ε)) : ℝ) : ℂ)) := by
@@ -197,7 +197,7 @@ theorem trace_Vprime_inv_step3 {r : ℕ} (F : HatFermiSetup (r + 1)) :
           rw [mul_binaryWordMatrixSum_tensorPow]
     _ = binaryWordComplexSum r (fun ε =>
           ((((F.VprimeUnits)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1)) *
-            F.Qproj (finsetOfBinWord ε)).trace) := trace_binaryWordMatrixSum_tensorPow r _
+            F.Qproj (finsetOfBinWord ε)).trace) := trace_binaryWordMatrixSum_tensorPow (card_conf_is_at_least_one (r + 1)) r _
     _ = binaryWordComplexSum r (fun ε =>
           (((Real.exp (-(F.gval (finsetOfBinWord ε))) : ℝ) : ℂ) •
             F.Qproj (finsetOfBinWord ε)).trace) := by
@@ -205,7 +205,7 @@ theorem trace_Vprime_inv_step3 {r : ℕ} (F : HatFermiSetup (r + 1)) :
     _ = binaryWordComplexSum r (fun ε =>
           ((Real.exp (-(F.gval (finsetOfBinWord ε))) : ℝ) : ℂ) *
             (F.Qproj (finsetOfBinWord ε)).trace) := by
-          congr 1; funext ε; exact trace_smul_tensorPow _ _
+          congr 1; funext ε; exact trace_smul_tensorPow (card_conf_is_at_least_one (r + 1)) _ _
     _ = binaryWordComplexSum r (fun ε =>
           ((Real.exp (-(F.gval (finsetOfBinWord ε))) : ℝ) : ℂ) * 1) := by
           congr 1; funext ε; rw [F.trace_Qproj]

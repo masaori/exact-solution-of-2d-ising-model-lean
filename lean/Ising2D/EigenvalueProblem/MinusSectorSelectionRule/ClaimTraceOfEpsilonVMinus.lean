@@ -78,7 +78,7 @@ theorem trace_epsilon_VMinusOfTransfer_eq_spin_sums (hM : 2 ≤ M) (K1 K2 : ℝ)
     _ = ((Real.cosh K1 : ℝ) : ℂ) * (matExp ((K1 : ℂ) • openChainD0 M) * (epsilon M * V2 M K2)).trace
           + (-((Real.sinh K1 : ℝ) : ℂ))
             * (matExp ((K1 : ℂ) • openChainD0 M) * (boundaryG M hM0 * V2 M K2)).trace :=
-        tensorPow_trace_linear _ _ _ _                             -- 人手 8: `trace_basic_properties` (1)
+        tensorPow_trace_linear (card_conf_is_at_least_one M) _ _ _ _   -- 人手 8: `trace_basic_properties` (1)
     _ = ((Real.cosh K1 : ℝ) : ℂ)
           * ((Real.exp (-(K2 * M)) * ∑ s : SpinConf M, Real.exp (K1 * openChainEnergy s) : ℝ) : ℂ)
           + (-((Real.sinh K1 : ℝ) : ℂ))
@@ -86,7 +86,10 @@ theorem trace_epsilon_VMinusOfTransfer_eq_spin_sums (hM : 2 ≤ M) (K1 K2 : ℝ)
                 (s (lastSite M hM0) : ℝ) * (s (firstSite M hM0) : ℝ)
                   * Real.exp (K1 * openChainEnergy s) : ℝ) : ℂ) := by
         -- 人手 9: 直前の二つの鎖
-        rw [trace_matExp_openChainD0_mul_epsilon_mul_V2 hM, trace_matExp_openChainD0_mul_boundaryG_mul_V2 hM]
+        have hcosh := trace_matExp_openChainD0_mul_epsilon_mul_V2 hM K1 K2
+        have hsinh := trace_matExp_openChainD0_mul_boundaryG_mul_V2 hM hM0 K1 K2
+        dsimp only [tensorPowTrace] at hcosh hsinh
+        rw [hcosh, hsinh]
     _ = ((Real.cosh K1 : ℝ) : ℂ)
           * ((Real.exp (-(K2 * M)) * ∑ s : SpinConf M, Real.exp (K1 * openChainEnergy s) : ℝ) : ℂ)
           + -(((Real.sinh K1 : ℝ) : ℂ)

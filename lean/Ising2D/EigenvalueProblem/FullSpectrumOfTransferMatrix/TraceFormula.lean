@@ -57,7 +57,7 @@ theorem trace_power_weighted_eigenprojectors {M : ℕ} (r : ℕ)
     _ = (binaryWordMatrixSum_tensorPow r (fun e => V ^ n * (chi e • Q e))).trace := by
           rw [mul_binaryWordMatrixSum_tensorPow]
     _ = binaryWordComplexSum r (fun e => (V ^ n * (chi e • Q e)).trace) :=
-          trace_binaryWordMatrixSum_tensorPow r _
+          trace_binaryWordMatrixSum_tensorPow (card_conf_is_at_least_one M) r _
     _ = binaryWordComplexSum r (fun e => (chi e • (V ^ n * Q e)).trace) := by
           congr 1; funext e; rw [mul_smul_matrix_tensorPow]
     _ = binaryWordComplexSum r (fun e => (chi e • (((lam e ^ n : ℝ) : ℂ) • Q e)).trace) := by
@@ -65,7 +65,7 @@ theorem trace_power_weighted_eigenprojectors {M : ℕ} (r : ℕ)
     _ = binaryWordComplexSum r (fun e => ((chi e * ((lam e ^ n : ℝ) : ℂ)) • Q e).trace) := by
           congr 1; funext e; rw [scalar_multiple_is_associative_tensorPow]
     _ = binaryWordComplexSum r (fun e => (chi e * ((lam e ^ n : ℝ) : ℂ)) * (Q e).trace) := by
-          congr 1; funext e; rw [trace_smul_tensorPow]
+          congr 1; funext e; exact trace_smul_tensorPow (card_conf_is_at_least_one M) _ _
     _ = binaryWordComplexSum r (fun e => chi e * ((lam e ^ n : ℝ) : ℂ)) := by
           congr 1; funext e; rw [htrace e, mul_one]
 

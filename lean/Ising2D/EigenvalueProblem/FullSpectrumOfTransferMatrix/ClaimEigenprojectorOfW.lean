@@ -158,7 +158,7 @@ theorem trace_of_eigenprojector_of_W_is_multiplicity (r : ℕ)
           plusCoef ε • Fplus.Qproj (CheckFermi.finsetOfWord ε))).trace +
         (1 : ℂ) * (binaryWordMatrixSum_tensorPow (r + 1) (fun ε =>
           minusCoef ε • Fminus.Qproj (HatFermiSetup.finsetOfBinWord ε))).trace := by
-          exact tensorPow_trace_linear 1 1 _ _
+          exact tensorPow_trace_linear (card_conf_is_at_least_one (r + 2)) 1 1 _ _
     _ =
         (binaryWordMatrixSum_tensorPow (r + 1) (fun ε =>
           plusCoef ε • Fplus.Qproj (CheckFermi.finsetOfWord ε))).trace +
@@ -169,16 +169,25 @@ theorem trace_of_eigenprojector_of_W_is_multiplicity (r : ℕ)
           (plusCoef ε • Fplus.Qproj (CheckFermi.finsetOfWord ε)).trace) +
         binaryWordComplexSum (r + 1) (fun ε =>
           (minusCoef ε • Fminus.Qproj (HatFermiSetup.finsetOfBinWord ε)).trace) := by
-          rw [trace_binaryWordMatrixSum_tensorPow, trace_binaryWordMatrixSum_tensorPow]
+          exact congrArg₂ (fun x y : ℂ => x + y)
+            (trace_binaryWordMatrixSum_tensorPow (card_conf_is_at_least_one (r + 2)) (r + 1) _)
+            (trace_binaryWordMatrixSum_tensorPow (card_conf_is_at_least_one (r + 2)) (r + 1) _)
     _ = binaryWordComplexSum (r + 1) (fun ε =>
           plusCoef ε * (Fplus.Qproj (CheckFermi.finsetOfWord ε)).trace) +
         binaryWordComplexSum (r + 1) (fun ε =>
           minusCoef ε * (Fminus.Qproj (HatFermiSetup.finsetOfBinWord ε)).trace) := by
-          simp only [trace_smul_tensorPow]
+          exact congrArg₂ (fun x y : ℂ => x + y)
+            (congrArg (binaryWordComplexSum (r + 1))
+              (funext fun ε => trace_smul_tensorPow (card_conf_is_at_least_one (r + 2)) _ _))
+            (congrArg (binaryWordComplexSum (r + 1))
+              (funext fun ε => trace_smul_tensorPow (card_conf_is_at_least_one (r + 2)) _ _))
     _ = binaryWordComplexSum (r + 1) (fun ε => plusCoef ε * (1 : ℂ)) +
         binaryWordComplexSum (r + 1) (fun ε =>
           minusCoef ε * (Fminus.Qproj (HatFermiSetup.finsetOfBinWord ε)).trace) := by
-          simp only [Fplus.trace_Qproj]
+          have htrace (ε : Fin (r + 2) → Fin 2) :
+              (Fplus.Qproj (CheckFermi.finsetOfWord ε)).trace = 1 :=
+            Fplus.trace_Qproj _
+          simp only [htrace]
     _ = binaryWordComplexSum (r + 1) (fun ε => plusCoef ε * (1 : ℂ)) +
         binaryWordComplexSum (r + 1) (fun ε => minusCoef ε * (1 : ℂ)) := by
           simp only [Fminus.trace_Qproj]

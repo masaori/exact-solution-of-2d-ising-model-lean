@@ -227,7 +227,7 @@ theorem trace_epsilon_mul_VMinus_step1 {r : ℕ} (F : HatFermiSetup (r + 2)) :
         rw [mul_binaryWordMatrixSum_tensorPow]          -- `sum_over_binary_words_distributes_in_right_factor`（`C → εV^{(−)}`、`X_ε → Q̂_ε`）
     _ = binaryWordComplexSum (r + 1) (fun ε =>
           (epsilon (r + 2) * VMinusOfTransfer (r + 2) F.P.K1 F.P.K2 * F.Qproj (HatFermiSetup.finsetOfBinWord ε)).trace) := by
-        rw [trace_binaryWordMatrixSum_tensorPow]        -- `trace_of_sum_over_binary_words`（`B_ε → (εV^{(−)})Q̂_ε`）
+        exact trace_binaryWordMatrixSum_tensorPow (card_conf_is_at_least_one (r + 2)) (r + 1) _ -- `trace_of_sum_over_binary_words`（`B_ε → (εV^{(−)})Q̂_ε`）
     _ = binaryWordComplexSum (r + 1) (fun ε =>
           (epsilon (r + 2) * (VMinusOfTransfer (r + 2) F.P.K1 F.P.K2 * F.Qproj (HatFermiSetup.finsetOfBinWord ε))).trace) :=
         congrArg (binaryWordComplexSum (r + 1)) (funext fun ε => by rw [mat_mult_associative_tensorPow])
@@ -255,7 +255,7 @@ theorem trace_epsilon_mul_VMinus_step1 {r : ℕ} (F : HatFermiSetup (r + 2)) :
     _ = binaryWordComplexSum (r + 1) (fun ε =>
           (((F.minusLambda F.P.K2 (HatFermiSetup.finsetOfBinWord ε) : ℝ) : ℂ) * F.eta (HatFermiSetup.finsetOfBinWord ε))
             * (F.Qproj (HatFermiSetup.finsetOfBinWord ε)).trace) :=
-        congrArg (binaryWordComplexSum (r + 1)) (funext fun ε => trace_smul_tensorPow _ _)
+        congrArg (binaryWordComplexSum (r + 1)) (funext fun ε => trace_smul_tensorPow (card_conf_is_at_least_one (r + 2)) _ _)
                                                         -- `trace_of_scalar_multiple`（`α → (Λ̂_ε)_ℂη̂_ε`、`A → Q̂_ε`）を各項へ同時に
     _ = binaryWordComplexSum (r + 1) (fun ε =>
           (((F.minusLambda F.P.K2 (HatFermiSetup.finsetOfBinWord ε) : ℝ) : ℂ) * F.eta (HatFermiSetup.finsetOfBinWord ε)) * 1) :=

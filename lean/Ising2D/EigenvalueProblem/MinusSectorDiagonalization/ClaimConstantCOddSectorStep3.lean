@@ -72,7 +72,7 @@ theorem trace_VMinus_eq_c_mul (F : HatFermiSetup M) (K1 : ℝ)
     (VMinusOfTransfer M K1 K2).trace = c * (t : ℂ) :=
   calc (VMinusOfTransfer M K1 K2).trace
       = (c • F.Vprime).trace := by rw [hVeq]
-    _ = c * F.Vprime.trace := trace_smul_tensorPow _ _
+    _ = c * F.Vprime.trace := trace_smul_tensorPow (card_conf_is_at_least_one M) _ _
     _ = c * (t : ℂ) := by rw [ht]
 
 /-- 本文 Step 3 の `tr((V^{(-)})⁻¹) = c⁻¹ t_C` の鎖。 -/
@@ -84,7 +84,7 @@ theorem trace_VMinusInv_eq_cinv_mul (F : HatFermiSetup M) (K1 : ℝ)
   calc (VMinusExplicitInv M K1 K2).trace
       = (constantCWOdd F c).trace := by rw [VMinusExplicitInv_eq_constantCWOdd F K1 hK2 hc hVeq]
     _ = c⁻¹ * ((((F.VprimeUnits)⁻¹ : (TensorPow M)ˣ) : TensorPow M)).trace :=
-          trace_smul_tensorPow _ _
+          trace_smul_tensorPow (card_conf_is_at_least_one M) _ _
     _ = c⁻¹ * (t : ℂ) := by rw [htinv]
 
 end Ising2D
