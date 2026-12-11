@@ -34,12 +34,12 @@
   `real_inclusion_preserves_inverse` で示してから当てる（`star_inv_factorial`）。
 * 複素共役の性質 `complex_conjugate_of_sum`・`complex_conjugate_of_product` は、和の具体版を添字 `0, …, N`（`Finset.range (N + 1)`）へ
   読み替えた `complex_conjugate_star_sum_range`（`N → N + 1`。`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifferenceStarForm.lean`）と、積の具体版 `complex_conjugate_of_product_eq`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifference.lean`）を引く。
-* `def_exp` (1) の「部分和が `exp(S)` へ収束する」は、`ClaimExpOfSymmetricIsSymmetric.lean` と同じく `matExp_hasSum` の部分和
-  `Σ_{m<N}` を `N → N+1` とずらして人手の `Σ_{m=0}^{N}` に合わせる。ノルムは mathlib の Frobenius ノルムで、
+* `def_exp` (1) の「部分和 `Σ_{m=0}^{N}` が `exp(S)` へ収束する」は、`def_exp` の具体版 `matrix_exp_eq_limit_of_partial_sums` で引く。ノルムは mathlib の Frobenius ノルムで、
   `def_matrix_norm` の行列ノルムと値が一致する。極限の段で `ℝ` へ脱出する（人手の主張に書いてある）。
 * 極限の一意性（人手 `matrix_norm_triangle_inequality` (4)）は、本文に Lean の具体版が無く、
   `ClaimExpOfSymmetricIsSymmetric.lean` と同じく mathlib の `tendsto_nhds_unique` を引く。
 -/
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifferenceStarForm
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimExpOfSymmetricIsSymmetric
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimIdentityMatrixIsPositiveDefinite
@@ -137,9 +137,9 @@ theorem expPartialSum_conjTranspose (S : TensorPow M) (hS : Sᴴ = S) (N : ℕ) 
 /-- **人手 `exp_of_hermitian_is_hermitian`**: `S^* = S` なら `exp(S)^* = exp(S)`。 -/
 theorem matExp_conjTranspose_of_conjTranspose_eq (S : TensorPow M) (hS : Sᴴ = S) :
     (matExp S)ᴴ = matExp S := by
-  -- `def_exp` (1): `E_N → exp(S)`（`matExp_hasSum` の部分和 `Σ_{m<N}` を `N → N+1` とずらす）
+  -- `def_exp` (1): `E_N → exp(S)`（具体版 `matrix_exp_eq_limit_of_partial_sums`）
   have hE : Tendsto (fun N => expPartialSum S N) atTop (𝓝 (matExp S)) :=
-    ((matExp_hasSum S).tendsto_sum_nat).comp (tendsto_add_atTop_nat 1)
+    matrix_exp_eq_limit_of_partial_sums S
   -- `star_preserves_norm_and_limits` (3)（`A_N → E_N`, `A → exp(S)`）: `E_N^* → exp(S)^*`
   have hT := conjTranspose_tendsto_tensorPow (fun N => expPartialSum S N) (matExp S)
     (tendsto_iff_norm_sub_tendsto_zero.1 hE)
