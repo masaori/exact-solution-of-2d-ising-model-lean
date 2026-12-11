@@ -31,8 +31,8 @@ theorem full_spectrum_of_symmetrized_transfer_matrix (r : ℕ)
         plusSectorWeight (checkFermiOf Fminus.P (by omega : r + 2 ≠ 0))
             (CheckFermi.finsetOfWord ε) = 1 ∧
         lam = ((checkLambda
-          (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).C
-          (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).gam
+          ((2 * Real.sinh (2 * Fminus.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
+          (checkGam Fminus.P (r + 2))
           (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)) ∨
       (∃ ε : Fin (r + 2) → Fin 2,
         minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε) = 1 ∧
@@ -143,9 +143,11 @@ theorem set_of_eigenvalues_of_W_is_finite (r : ℕ)
     Set.Finite {lam : ℂ |
       IsEigenvalue (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam} := by
   let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
-  let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)
   let checkMu (ε : Fin (r + 2) → Fin 2) : ℂ :=
-    ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
+    ((checkLambda
+      ((2 * Real.sinh (2 * Fminus.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
+      (checkGam Fminus.P (r + 2))
+      (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
   let hatMu (ε : Fin (r + 2) → Fin 2) : ℂ :=
     ((Fminus.minusLambda Fminus.P.K2 (HatFermiSetup.finsetOfBinWord ε) : ℝ) : ℂ)
   have hlist (ε : Fin (r + 2) → Fin 2) : ε ∈ binaryWordList (r + 1) :=
@@ -204,7 +206,6 @@ theorem set_of_eigenvalues_of_W_is_nonempty (r : ℕ)
     (Set.Nonempty {lam : ℂ |
       IsEigenvalue (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam}) := by
   let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
-  let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)
   have hcount := (count_of_plus_sector_weights Fplus).1
   have hpositive : (0 : ℝ) < (2 : ℝ) ^ (r + 1) :=
     pow_pos (by norm_num : (0 : ℝ) < 2) _
@@ -242,7 +243,10 @@ theorem set_of_eigenvalues_of_W_is_nonempty (r : ℕ)
         _ = 0 := zero_add 0
     exact hnonzero (hcount ▸ hsum)
   obtain ⟨ε, hχ⟩ := hex
-  refine ⟨((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ), ?_⟩
+  refine ⟨((checkLambda
+      ((2 * Real.sinh (2 * Fminus.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
+      (checkGam Fminus.P (r + 2))
+      (CheckFermi.finsetOfWord ε) : ℝ) : ℂ), ?_⟩
   exact (full_spectrum_of_symmetrized_transfer_matrix r Fminus _).2
     (Or.inl ⟨ε, hχ, rfl⟩)
 
@@ -385,16 +389,18 @@ private theorem sum_of_multiplicities_over_distinct_eigenvalues_of_W_of_finset (
       multiplicityOfWEigenvalueBySectorWeights
         (checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)) Fminus
         (fun ε => checkLambda
-          (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).C
-          (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).gam
+          ((2 * Real.sinh (2 * Fminus.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
+          (checkGam Fminus.P (r + 2))
           (CheckFermi.finsetOfWord ε))
         (fun ε => Fminus.minusLambda Fminus.P.K2
           (HatFermiSetup.finsetOfBinWord ε)) lam) =
       ((2 : ℝ) ^ (r + 2) : ℂ) := by
   let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
-  let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)
   let checkMu (ε : Fin (r + 2) → Fin 2) : ℂ :=
-    ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
+    ((checkLambda
+      ((2 * Real.sinh (2 * Fminus.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
+      (checkGam Fminus.P (r + 2))
+      (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
   let hatMu (ε : Fin (r + 2) → Fin 2) : ℂ :=
     ((Fminus.minusLambda Fminus.P.K2 (HatFermiSetup.finsetOfBinWord ε) : ℝ) : ℂ)
   let plusWeight (ε : Fin (r + 2) → Fin 2) : ℂ :=
@@ -461,8 +467,8 @@ theorem sum_of_multiplicities_over_distinct_eigenvalues_of_W (r : ℕ)
         multiplicityOfWEigenvalueBySectorWeights
           (checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)) Fminus
           (fun ε => checkLambda
-            (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).C
-            (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).gam
+            ((2 * Real.sinh (2 * Fminus.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
+            (checkGam Fminus.P (r + 2))
             (CheckFermi.finsetOfWord ε))
           (fun ε => Fminus.minusLambda Fminus.P.K2
             (HatFermiSetup.finsetOfBinWord ε)) lam) =

@@ -654,13 +654,13 @@ theorem partition_function_four_term_of_trace (M Nrow : ℕ)
 /-- 半整数運動量の固有値を二進語の各成分で書いた式。 -/
 theorem checkLambda_word_explicit (r : ℕ) (P : IsingParam)
     (e : Fin (r + 2) → Fin 2) :
-    checkLambda (vPlusDataOf P (by omega : r + 2 ≠ 0)).C
-      (vPlusDataOf P (by omega : r + 2 ≠ 0)).gam
+    checkLambda ((2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
+      (checkGam P (r + 2))
       (CheckFermi.finsetOfWord e) =
       (2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) *
         Real.exp (∑ j : Fin (r + 2),
           checkGam P (r + 2) j * (((e j).val : ℝ) - 1 / 2)) := by
-  dsimp only [vPlusDataOf, checkGam]
+  dsimp only [checkGam]
   unfold checkLambda
   congr 2
   apply Finset.sum_congr rfl
@@ -716,7 +716,6 @@ theorem trace_of_W_power_four_term_formula_offcritical (r n : ℕ) (P : IsingPar
         (fun j => hatEpsilon P (r + 2) (HatFermiSetup.hatIdxOfFin j).1) : ℂ) := by
   let Fp : CheckFermi (r + 2) := checkFermiOf P (by omega)
   let Fm : HatFermiSetup (r + 2) := ⟨P, by omega⟩
-  let D : VPlusData (r + 2) Fp := vPlusDataOf P (by omega)
   apply trace_four_term_of_eigenvalue_data_offcritical r n P.K1 P.K2
     ((2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
     (checkGam P (r + 2))
@@ -725,7 +724,9 @@ theorem trace_of_W_power_four_term_formula_offcritical (r n : ℕ) (P : IsingPar
     (fun e => minusSectorWeight Fm (HatFermiSetup.finsetOfBinWord e))
     (fun e => Fp.eta (CheckFermi.finsetOfWord e))
     (fun e => Fm.eta (HatFermiSetup.finsetOfBinWord e))
-    (fun e => checkLambda D.C D.gam (CheckFermi.finsetOfWord e))
+    (fun e => checkLambda
+      ((2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
+      (checkGam P (r + 2)) (CheckFermi.finsetOfWord e))
     (fun e => Fm.minusLambda P.K2 (HatFermiSetup.finsetOfBinWord e))
   · exact trace_of_W_power_via_full_spectrum r P n
   · intro e
@@ -800,8 +801,8 @@ theorem plus_sector_weighted_sum_physical (r n : ℕ) (P : IsingParam) :
     binaryWordComplexSum (r + 1) (fun e =>
       plusSectorWeight (checkFermiOf P (by omega : r + 2 ≠ 0))
         (CheckFermi.finsetOfWord e) *
-      ((checkLambda (vPlusDataOf P (by omega : r + 2 ≠ 0)).C
-        (vPlusDataOf P (by omega : r + 2 ≠ 0)).gam
+      ((checkLambda ((2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
+      (checkGam P (r + 2))
         (CheckFermi.finsetOfWord e) ^ n : ℝ) : ℂ)) =
       (1 / 2 : ℂ) *
         (((((2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)) ^ n *
@@ -811,8 +812,8 @@ theorem plus_sector_weighted_sum_physical (r n : ℕ) (P : IsingParam) :
   let c : ℝ := (2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)
   let a : Fin (r + 2) → ℝ := checkGam P (r + 2)
   let lam : (Fin (r + 2) → Fin 2) → ℝ := fun e =>
-    checkLambda (vPlusDataOf P (by omega : r + 2 ≠ 0)).C
-      (vPlusDataOf P (by omega : r + 2 ≠ 0)).gam
+    checkLambda ((2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
+      (checkGam P (r + 2))
       (CheckFermi.finsetOfWord e)
   let sign : (Fin (r + 2) → Fin 2) → ℝ := fun e =>
     (-1 : ℝ) ^ ((r + 2) - (CheckFermi.finsetOfWord e).card)
@@ -863,7 +864,6 @@ theorem trace_of_W_power_four_term_formula_critical (r n : ℕ) (P : IsingParam)
         (fun j => hatEpsilon P (r + 2) (HatFermiSetup.hatIdxOfFin j).1) : ℂ) := by
   let Fp : CheckFermi (r + 2) := checkFermiOf P (by omega)
   let Fm : HatFermiSetup (r + 2) := ⟨P, by omega⟩
-  let D : VPlusData (r + 2) Fp := vPlusDataOf P (by omega)
   apply trace_four_term_of_eigenvalue_data_at_critical_point r n P.K1 P.K2
     ((2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
     (checkGam P (r + 2))
@@ -871,7 +871,9 @@ theorem trace_of_W_power_four_term_formula_critical (r n : ℕ) (P : IsingParam)
     (fun e => plusSectorWeight Fp (CheckFermi.finsetOfWord e))
     (fun e => minusSectorWeight Fm (HatFermiSetup.finsetOfBinWord e))
     (fun e => Fm.eta (HatFermiSetup.finsetOfBinWord e))
-    (fun e => checkLambda D.C D.gam (CheckFermi.finsetOfWord e))
+    (fun e => checkLambda
+      ((2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
+      (checkGam P (r + 2)) (CheckFermi.finsetOfWord e))
     (fun e => Fm.minusLambda P.K2 (HatFermiSetup.finsetOfBinWord e))
   · exact trace_of_W_power_via_full_spectrum r P n
   · exact plus_sector_weighted_sum_physical r n P
