@@ -65,7 +65,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 重複度と固有射影の具体版 | 固有値の指示関数と重複度、正負の項の値、固有値ごとの射影とその作用・像・トレース・冪等性の 11 ブロックを具体化する | セクター重みと四項式の具体版 | `FullSpectrumOfTransferMatrix/` の重複度・固有射影のファイル | 済み（一対一の台帳を 11 行減らした） |
 | Lean5 | 本文6 の残る 4 ブロックの具体版、`Ising2D.transfer_matrix_full_spectrum_end_to_end`、`lean/scripts/check-full-spectrum.sh`、繋がりの検査の最終定理への追加 | 本文6・Lean4・重複度と固有射影の具体版 | `FullSpectrumOfTransferMatrix/`、`lean/scripts/` | 済み（一対一の台帳を 4 行、繋がりの台帳を 746 行減らした。繋がりの台帳には 135 行が残る） |
 | 採用しなかった (−) セクター・整数運動量の形式化の片付け | Lean6 から、Lean5 を待たない部分を分けた行。`RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の形式化を、新しい章のフォルダの具体版と重なるものは消し（引いている宣言は新しい章の具体版へ付け替える）、本文にまだ無いものは残す理由を `lean/docs/` に書く（runbook のゴールラインの 8）。`FullSpectrumOfTransferMatrix/` と `lean/scripts/` には触らない（Lean5 が書いている）。新しい章のフォルダへ移した宣言は、同じ単位で最終定理に繋ぐか消し、繋がりの台帳に行を足さない | Lean4 | `RoutesNotAdopted/MinusSector/`・`IntegerMomentum/`、それらを import する `ReductionToATheta/`・`MinusSectorDiagonalization/`・`ThermodynamicLimit/ColumnLimitAndClosedForm/` のファイル、`lean/docs/` | 済み（繋がりの台帳を 9 行減らした） |
-| 負セクター対角化の宣言を最終定理へ繋ぐ | 対角化の章の具体版で、後続の証明が使う主張を最終定理の依存に繋ぐ | Lean5・採用しなかった (−) セクター・整数運動量の形式化の片付け | `MinusSectorDiagonalization/`、繋がりの台帳 | 進行中（補助等式を参照用へ移し、繋がりの台帳は8行。残る宣言は本文の後続証明から使われない） |
+| 負セクター対角化の宣言を最終定理へ繋ぐ | 対角化の章の具体版で、後続の証明が使う主張を最終定理の依存に繋ぐ | Lean5・採用しなかった (−) セクター・整数運動量の形式化の片付け | `MinusSectorDiagonalization/`、繋がりの台帳 | 進行中（対合から直接従う未使用の全射補助定理を消し、繋がりの台帳は7行。残る宣言は本文の後続証明から使われない） |
 | 負セクター選択則の宣言を最終定理へ繋ぐ | 選択則の章の具体版で、後続の証明が使う主張を最終定理の依存に繋ぐ | Lean5・採用しなかった (−) セクター・整数運動量の形式化の片付け | `MinusSectorSelectionRule/`、繋がりの台帳 | 進行中（固有値集合・最大固有値・臨界点の選択則を最終定理へ接続した） |
 | 全固有値の宣言を最終定理へ繋ぐ | 全固有値の章の具体版と、選択則の結果を引く証明を最終定理の依存に繋ぐ | Lean5・採用しなかった (−) セクター・整数運動量の形式化の片付け | `FullSpectrumOfTransferMatrix/`、繋がりの台帳 | 進行中（二進語の列挙を固有値の証明へ接続し、不要な重複補題を参照用へ移した） |
 | Lean6 | 四つの台帳を空に保ち、統合ブランチを `origin/main` へ入れる（`RoutesNotAdopted/` の片付けは上の行へ分けた）。入れる前に `origin/main` を merge で取り込み、取り込んだ Lean の点検の検査の直し（必要十分版を使わない導出の検出など）で新しい三つのフォルダに出た違反を直す。使わない `have _名前 := 補題` で繋いだことにする形（整数運動量の γ_2 の具体版の `have _ha0 : a ≠ 0 := gamma2_integer_step1_a_ne_zero P θ` など）は、`origin/main` の検査がまだ拾わなくても、本文の根拠を実際に使う形に直す | 負セクター対角化の宣言を最終定理へ繋ぐ・負セクター選択則の宣言を最終定理へ繋ぐ・全固有値の宣言を最終定理へ繋ぐ | 四つの台帳 | 未着手 |
@@ -102,6 +102,8 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 ```
 
 ## 記録
+
+- 2026-12-11: 共役添字の対合から直接従い、本文の対応欄にも後続の証明にも現れない全射の補助定理を消した。繋がりの台帳を1行減らし、7行が残る。残る宣言は複合ブロックの一部に対応し、後続の証明では使われない。
 
 - 2026-12-11: `H1minus_eq_H1` と `V1minus_eq_V1pm` は本文のブロックの具体版ではなく、後続の証明にも使われないので、主張と証明を参照用の置き場へ移した。繋がりの台帳を2行減らした。残る8宣言には、本文のブロックの具体版が含まれ、後続の証明はその主張を根拠に引かない。本文の主張や証明を変えずに、使わない補題を証明へ足して接続した形にしてはならない。
 

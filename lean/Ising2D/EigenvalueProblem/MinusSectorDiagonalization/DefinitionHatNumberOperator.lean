@@ -120,10 +120,6 @@ theorem hatConjIdx_involutive (M : ℕ) : Function.Involutive (hatConjIdx M) := 
 theorem hatConjIdx_injective (M : ℕ) : Function.Injective (hatConjIdx M) :=
   (hatConjIdx_involutive M).injective
 
-/-- 本文 `def_hat_number_operator` (1) の証明の「全射」: `ν = σ(σ(ν))` なので `ν` は `σ(ν)` の像。 -/
-theorem hatConjIdx_surjective (M : ℕ) : Function.Surjective (hatConjIdx M) :=
-  (hatConjIdx_involutive M).surjective
-
 /-! ## 本文 `def_hat_fermi` の `ψ̂` と `anticommutator_of_hat_psi` -/
 
 /-- 本文 `def_hat_fermi` の `ψ̂_μ^†`, `ψ̂_μ` を決める結合定数 `P` と、`M_col ≥ 2`（本文 `def_hat_number_operator` の前提）。 -/

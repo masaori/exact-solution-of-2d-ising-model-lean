@@ -6,5 +6,4 @@ Ising2D.integer_conjugate_exponent_real
 Ising2D.integer_conjugate_neg_I_neg
 Ising2D.integer_conjugate_phase
 Ising2D.integerHatZ_integerHatY_generate_algebra
-Ising2D.hatConjIdx_surjective
 Ising2D.HatFermiSetup.Xop_nonzero_and_zero_mode
