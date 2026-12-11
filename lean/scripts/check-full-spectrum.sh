@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 全固有値、重複度、固有射影、有限格子の四項式を結合定数の正値性だけから得る最終定理の型を固定する。
+# 全固有値、重複度、固有射影、有限格子の四項式と、負セクターの固有値集合・最大固有値・その値を結合定数の正値性だけから得る最終定理の型を固定する。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if ! command -v lake >/dev/null 2>&1; then
@@ -65,7 +65,10 @@ example (P : IsingParam) (r Nrow : ℕ)
         ((2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
         (checkGam P (r + 2))
         (fun j => hatEpsilon P (r + 2) (HatFermiSetup.hatIdxOfFin j).1) :=
-  Ising2D.transfer_matrix_full_spectrum_end_to_end P r Nrow hN
+  by
+    rcases Ising2D.transfer_matrix_full_spectrum_end_to_end P r Nrow hN with
+      ⟨hspectral, htrace, heigenspace, hidempotent, hmultiplicity, hfour, _⟩
+    exact ⟨hspectral, htrace, heigenspace, hidempotent, hmultiplicity, hfour⟩
 
 example (P : Ising2D.IsingParam) (r Nrow : ℕ) (hN : 1 ≤ Nrow) :
     Ising2D.partitionFunction Nrow (r + 2) P.K1 P.K2 =
@@ -78,7 +81,35 @@ example (P : Ising2D.IsingParam) (r Nrow : ℕ) (hN : 1 ≤ Nrow) :
        (∏ i : Fin (r + 2), 2 * Real.sinh ((Nrow : ℝ) *
          Ising2D.hatEpsilon P (r + 2) (Ising2D.HatFermiSetup.hatIdxOfFin i).1 / 2))) := by
   simpa only [Ising2D.fourTermValue] using
-    (Ising2D.transfer_matrix_full_spectrum_end_to_end P r Nrow hN).2.2.2.2.2
+    (Ising2D.transfer_matrix_full_spectrum_end_to_end P r Nrow hN).2.2.2.2.2.1
+
+example (P : Ising2D.IsingParam) (r Nrow : ℕ) (hN : 1 ≤ Nrow) :
+    (let F : HatFermiSetup (r + 2) := ⟨P, by omega⟩;
+      (oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2
+        = {lam | ∃ T : Finset (HatIdx (r + 2)), F.eta T = -1 ∧ lam = ((F.minusLambda F.P.K2 T : ℝ) : ℂ)} ∧
+    (zeroModeEnergy F.P ≠ 0 →
+      oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2
+        = {lam | ∃ T : Finset (HatIdx (r + 2)),
+            (-1 : ℂ) ^ ((r + 2) - T.card) = -1 ∧ lam = ((F.minusLambda F.P.K2 T : ℝ) : ℂ)}) ∧
+    (zeroModeEnergy F.P = 0 →
+      oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2
+        = {lam | ∃ T : Finset (HatIdx (r + 2)), lam = ((F.minusLambda F.P.K2 T : ℝ) : ℂ)})) ∧
+      (((F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) : ℝ) : ℂ)
+        ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2 ∧
+    ∀ lam ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2,
+      ∃ T : Finset (HatIdx (r + 2)), F.eta T = -1 ∧ lam = ((F.minusLambda F.P.K2 T : ℝ) : ℂ) ∧
+        F.minusLambda F.P.K2 T ≤ F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2))) ∧
+      (F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2))
+        = LambdaM F.P 0 (r + 2) * Real.exp (-(1 / 2 * (zeroModeEnergy F.P + |zeroModeEnergy F.P|))) ∧
+    (zeroModeEnergy F.P ≤ 0 → F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) = LambdaM F.P 0 (r + 2)) ∧
+    (0 ≤ zeroModeEnergy F.P →
+      F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) = LambdaM F.P 0 (r + 2) * Real.exp (-zeroModeEnergy F.P)) ∧
+    (((LambdaM F.P 0 (r + 2) * Real.exp (-(1 / 2 * (zeroModeEnergy F.P + |zeroModeEnergy F.P|))) : ℝ) : ℂ)
+        ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2 ∧
+      ∀ lam ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2,
+        ∃ t : ℝ, lam = (t : ℂ) ∧
+          t ≤ LambdaM F.P 0 (r + 2) * Real.exp (-(1 / 2 * (zeroModeEnergy F.P + |zeroModeEnergy F.P|)))))) :=
+  (Ising2D.transfer_matrix_full_spectrum_end_to_end P r Nrow hN).2.2.2.2.2.2
 
 #print axioms Ising2D.transfer_matrix_full_spectrum_end_to_end
 EOF
@@ -92,4 +123,4 @@ if echo "$out" | grep -q 'sorryAx'; then
   echo "NG: 全固有値の最終定理が sorry に依存している" >&2
   exit 1
 fi
-echo "OK: 全固有値、重複度、固有射影、有限格子の四項式が結合定数の正値性だけから従う"
+echo "OK: 全固有値、重複度、固有射影、四項式と負セクターの固有値集合・最大固有値・その値が結合定数の正値性だけから従う"

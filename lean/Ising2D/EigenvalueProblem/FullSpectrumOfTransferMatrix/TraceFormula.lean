@@ -152,16 +152,6 @@ theorem trace_of_W_power_via_full_spectrum (r : ℕ) (P : IsingParam) (n : ℕ) 
   · intro e
     exact Fm.trace_Qproj (HatFermiSetup.finsetOfBinWord e)
 
-private theorem binaryWordComplexSum_zero_family :
-    ∀ (r : ℕ) (z : (Fin (r + 1) → Fin 2) → ℂ),
-      (∀ e, z e = 0) → binaryWordComplexSum r z = 0
-  | 0, z, hz => by rw [binaryWordComplexSum_zero, hz, hz, zero_add]
-  | r + 1, z, hz => by
-      rw [binaryWordComplexSum_succ]
-      apply binaryWordComplexSum_zero_family r
-      intro e
-      rw [hz, hz, zero_add]
-
 /-- 本文 `trace_of_W_power_four_term_formula` の臨界点の場合。
 零モードだけが異なる二つの語では固有値が同じで、符号が逆になる。 -/
 theorem signed_eigenvalue_sum_vanishes_at_zero_mode (r n : ℕ)
@@ -624,16 +614,9 @@ theorem trace_four_term_of_eigenvalue_data_at_critical_point (r n : ℕ)
       (Sm : ℂ) = ((c ^ n : ℝ) : ℂ) *
           (((∏ j : Fin (r + 2), 2 * Real.sinh ((n : ℝ) * b j / 2)) : ℝ) : ℂ) := by
             simp only [Sm, Complex.ofReal_mul]
-      _ = ((c ^ n : ℝ) : ℂ) *
-          (∏ j : Fin (r + 2), ((2 * Real.sinh ((n : ℝ) * b j / 2) : ℝ) : ℂ)) := by
-            norm_cast
       _ = ((c ^ n : ℝ) : ℂ) * 0 := by
-            have hprod : (∏ j : Fin (r + 2),
-                ((2 * Real.sinh ((n : ℝ) * b j / 2) : ℝ) : ℂ)) = 0 :=
-              finite_product_with_zero_factor_is_zero (r + 2) (by omega)
-                (fun j => ((2 * Real.sinh ((n : ℝ) * b j / 2) : ℝ) : ℂ))
-                (Fin.last (r + 1)) (by rw [hZero]; simp)
-            rw [hprod]
+            rw [sinh_product_vanishes_at_zero_mode r n b hZero]
+            simp
       _ = 0 := by rw [mul_zero]
   have hSectorTrace : (physicalSymTransferC (r + 2) K1 K2 ^ n).trace =
       (1 / 2 : ℂ) * ((Cp : ℂ) + (Sp : ℂ)) +

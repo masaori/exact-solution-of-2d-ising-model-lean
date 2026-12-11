@@ -1,11 +1,12 @@
 import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.TheoremFullSpectrumOfSymmetrizedTransferMatrix
 import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.TraceFormula
+import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.TheoremValueOfMaxOddSectorEigenvalueOfVMinus
 
 namespace Ising2D
 
 open Matrix
 
-/-- 有限格子の分配関数の四項式と転送行列の全固有値・重複度・固有射影。 -/
+/-- 有限格子の分配関数の四項式、転送行列の全固有値・重複度・固有射影、負セクターの固有値集合・最大値。 -/
 theorem transfer_matrix_full_spectrum_end_to_end (P : IsingParam) (r Nrow : ℕ)
     (hN : 1 ≤ Nrow) :
     (∀ lam : ℂ,
@@ -61,7 +62,32 @@ theorem transfer_matrix_full_spectrum_end_to_end (P : IsingParam) (r Nrow : ℕ)
       fourTermValue (r + 2) Nrow
         ((2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
         (checkGam P (r + 2))
-        (fun j => hatEpsilon P (r + 2) (HatFermiSetup.hatIdxOfFin j).1) := by
+        (fun j => hatEpsilon P (r + 2) (HatFermiSetup.hatIdxOfFin j).1)
+    ∧ (let F : HatFermiSetup (r + 2) := ⟨P, by omega⟩;
+      (oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2
+        = {lam | ∃ T : Finset (HatIdx (r + 2)), F.eta T = -1 ∧ lam = ((F.minusLambda F.P.K2 T : ℝ) : ℂ)} ∧
+    (zeroModeEnergy F.P ≠ 0 →
+      oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2
+        = {lam | ∃ T : Finset (HatIdx (r + 2)),
+            (-1 : ℂ) ^ ((r + 2) - T.card) = -1 ∧ lam = ((F.minusLambda F.P.K2 T : ℝ) : ℂ)}) ∧
+    (zeroModeEnergy F.P = 0 →
+      oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2
+        = {lam | ∃ T : Finset (HatIdx (r + 2)), lam = ((F.minusLambda F.P.K2 T : ℝ) : ℂ)})) ∧
+      (((F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) : ℝ) : ℂ)
+        ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2 ∧
+    ∀ lam ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2,
+      ∃ T : Finset (HatIdx (r + 2)), F.eta T = -1 ∧ lam = ((F.minusLambda F.P.K2 T : ℝ) : ℂ) ∧
+        F.minusLambda F.P.K2 T ≤ F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2))) ∧
+      (F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2))
+        = LambdaM F.P 0 (r + 2) * Real.exp (-(1 / 2 * (zeroModeEnergy F.P + |zeroModeEnergy F.P|))) ∧
+    (zeroModeEnergy F.P ≤ 0 → F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) = LambdaM F.P 0 (r + 2)) ∧
+    (0 ≤ zeroModeEnergy F.P →
+      F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2)) = LambdaM F.P 0 (r + 2) * Real.exp (-zeroModeEnergy F.P)) ∧
+    (((LambdaM F.P 0 (r + 2) * Real.exp (-(1 / 2 * (zeroModeEnergy F.P + |zeroModeEnergy F.P|))) : ℝ) : ℂ)
+        ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2 ∧
+      ∀ lam ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2,
+        ∃ t : ℝ, lam = (t : ℂ) ∧
+          t ≤ LambdaM F.P 0 (r + 2) * Real.exp (-(1 / 2 * (zeroModeEnergy F.P + |zeroModeEnergy F.P|)))))) := by
   let F : HatFermiSetup (r + 2) := ⟨P, by omega⟩
   have hspectral : ∀ lam : ℂ, IsEigenvalue (physicalSymTransferC (r + 2) P.K1 P.K2) lam ↔
       (∃ ε : Fin (r + 2) → Fin 2,
@@ -76,7 +102,7 @@ theorem transfer_matrix_full_spectrum_end_to_end (P : IsingParam) (r Nrow : ℕ)
         lam = ((F.minusLambda P.K2 (HatFermiSetup.finsetOfBinWord ε) : ℝ) : ℂ)) := by
     intro lam
     exact full_spectrum_of_symmetrized_transfer_matrix r F lam
-  refine ⟨hspectral, ?_, ?_, ?_, ?_, partition_function_four_term_formula r Nrow P hN⟩
+  refine ⟨hspectral, ?_, ?_, ?_, ?_, partition_function_four_term_formula r Nrow P hN, ?_⟩
   · intro lam
     exact trace_of_eigenprojector_of_W_is_multiplicity r F lam
   · intro lam
@@ -84,5 +110,8 @@ theorem transfer_matrix_full_spectrum_end_to_end (P : IsingParam) (r Nrow : ℕ)
   · intro lam
     exact eigenprojector_of_W_is_idempotent r F lam
   · exact sum_of_multiplicities_over_distinct_eigenvalues_of_W r F
+  · exact ⟨F.odd_sector_eigenvalues_of_V_minus,
+      F.max_odd_sector_eigenvalue_of_V_minus,
+      F.value_of_max_odd_sector_eigenvalue_of_V_minus⟩
 
 end Ising2D

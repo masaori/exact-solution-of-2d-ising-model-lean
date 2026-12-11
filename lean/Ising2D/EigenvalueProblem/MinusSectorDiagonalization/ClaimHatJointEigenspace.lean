@@ -366,13 +366,14 @@ theorem Qproj_sq_step1 {r : ℕ} (F : HatFermiSetup (r + 1)) (T : Finset (HatIdx
                                                         -- 鎖の 1〜4 行
     _ = F.Qproj T := Qproj_mul_self_step1 F T           -- 鎖の 5〜8 行
 
-/-- **本文 (1) 後半**: `Q̂_εQ̂_ε = Q̂_ε`（人手の主張 `Q̂_ε^2 = Q̂_ε` は `Qproj_sq_step1`。使う側が積の形で引くので、型は積の形のままにする）。
-人手の範囲 `M_col ≥ 2`（`M = r + 1` に含まれる）では Step 1 の鎖の 5〜8 行 `Qproj_mul_self_step1` で示す。
+/-- **本文 (1) 後半**: `Q̂_εQ̂_ε = Q̂_ε`。人手の `Q̂_ε^2 = Q̂_ε` の 8 行の鎖を
+`Qproj_sq_step1` で受け、その 1〜4 行を逆に使って積の形へ戻す。
 `M = 0` は `M_col ≥ 2` に反する。 -/
 theorem Qproj_mul_self (T : Finset (HatIdx M)) : F.Qproj T * F.Qproj T = F.Qproj T := by
   match M, F, T with
   | 0, F, _ => exact absurd F.hM (by omega)                        -- `M_col ≥ 2`（`HatFermiSetup.hM`）
-  | r + 1, F, T => exact Qproj_mul_self_step1 F T
+  | r + 1, F, T =>
+    exact (F.Qproj_sq_eq_mul_self_step1 T).symm.trans (F.Qproj_sq_step1 T)
 
 /-! ## 本文 Step 1 の `ε ≠ ε'` の鎖
 

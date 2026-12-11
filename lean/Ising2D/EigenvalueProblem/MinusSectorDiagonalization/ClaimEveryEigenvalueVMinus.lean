@@ -18,13 +18,6 @@ private theorem one_mul_column {M : ℕ} (x : Matrix (Conf M) (Fin 1) ℂ) :
   fin_cases j
   exact h
 
-/-- 一列行列についての `mat_mult_distributes_over_sum_in_left_factor`。 -/
-private theorem add_mul_column {M : ℕ} (A B : TensorPow M)
-    (x : Matrix (Conf M) (Fin 1) ℂ) :
-    (A + B) * x = A * x + B * x := by
-  ext i j
-  simp only [Matrix.mul_apply, Matrix.add_apply, add_mul, Finset.sum_add_distrib]
-
 /-- 一列行列についての `sum_over_binary_words_distributes_in_left_factor`。 -/
 private theorem binaryWordSum_mul_column {M : ℕ} :
     ∀ (n : ℕ) (B : (Fin (n + 1) → Fin 2) → TensorPow M)

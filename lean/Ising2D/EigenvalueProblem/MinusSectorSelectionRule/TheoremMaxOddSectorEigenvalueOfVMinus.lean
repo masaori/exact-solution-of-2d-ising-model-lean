@@ -55,6 +55,17 @@ open Matrix HatFermiSetup
 def hatOddSectorMaxWord (M : ℕ) : Finset (HatIdx M) :=
   Finset.univ.filter (fun i => i.1 ≠ (M : ℤ))
 
+/-- `ε°_μ = 1` となる添字集合は `def_hat_Vprime` (3) の非零モードの添字集合である。 -/
+theorem hatOddSectorMaxWord_eq_nonzeroHatIdxFinset (r : ℕ) :
+    hatOddSectorMaxWord (r + 2) = HatFermiSetup.nonzeroHatIdxFinset (r := r + 1) := by
+  ext i
+  rw [HatFermiSetup.mem_nonzeroHatIdxFinset]
+  simp only [hatOddSectorMaxWord, Finset.mem_filter, Finset.mem_univ, true_and]
+  have hi := HatIdx.prop' i
+  dsimp [IntegerMomentumIndex] at hi
+  dsimp [IntegerMomentumNonzeroIndex]
+  omega
+
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の和の添字 `μ ∈ 𝓜̂°`: `hatIdxOfFin (Fin.castSucc j)` の整数は `j + 1`。 -/
 theorem hatIdxOfFin_castSucc_val_eq {r : ℕ} (j : Fin (r + 1)) :
     (hatIdxOfFin (Fin.castSucc j) : HatIdx (r + 2)).1 = ((j : ℕ) : ℤ) + 1 := by
@@ -95,17 +106,17 @@ theorem hatEpsilon_hatIdxOfFin_last (P : IsingParam) (r : ℕ) :
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の `ε°` の定義: `μ ∈ 𝓜̂°` で `ε°_μ = 1`。 -/
 theorem hatIdxOfFin_castSucc_mem_hatOddSectorMaxWord {r : ℕ} (j : Fin (r + 1)) :
     hatIdxOfFin (Fin.castSucc j) ∈ hatOddSectorMaxWord (r + 2) := by
-  simp only [hatOddSectorMaxWord, Finset.mem_filter, Finset.mem_univ, true_and]
-  rw [hatIdxOfFin_castSucc_val_eq]
-  have hj := j.isLt
-  push_cast
-  omega
+  rw [hatOddSectorMaxWord_eq_nonzeroHatIdxFinset, HatFermiSetup.mem_nonzeroHatIdxFinset]
+  exact nonzeroIndex_hatIdxOfFin_castSucc j
 
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の `ε°` の定義: `ε°_{M_col} = 0`。 -/
 theorem hatIdxOfFin_last_notMem_hatOddSectorMaxWord (r : ℕ) :
     hatIdxOfFin (Fin.last (r + 1)) ∉ hatOddSectorMaxWord (r + 2) := by
-  simp only [hatOddSectorMaxWord, Finset.mem_filter, Finset.mem_univ, true_and, not_not]
-  exact hatIdxOfFin_last_val_eq r
+  rw [hatOddSectorMaxWord_eq_nonzeroHatIdxFinset]
+  have hzero : (hatIdxOfFin (Fin.last (r + 1)) : HatIdx (r + 2)) =
+      HatFermiSetup.zeroHatIdx := Subtype.ext (hatIdxOfFin_last_val_eq r)
+  rw [hzero]
+  simp [HatFermiSetup.nonzeroHatIdxFinset]
 
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の `ε°`: `ε°_μ = 1` の `μ` は `𝓜̂° = {1,…,M_col−1}` の元 `hatIdxOfFin (Fin.castSucc j)` の全体。 -/
 theorem hatOddSectorMaxWord_eq_image (r : ℕ) :

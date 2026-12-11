@@ -143,7 +143,9 @@ theorem TVprime_psi_pair (k : HatIdx M) :
     TConj F.VprimeUnits (F.psi k.1) =
         ((Real.exp (-hatEpsilon F.P M k.1) : ℝ) : ℂ) • F.psi k.1 := by
   constructor
-  · change matExp F.Xop * F.cre k * matExp (-F.Xop) =
+  · change F.Vprime * F.cre k * (((F.VprimeUnits)⁻¹ : (TensorPow M)ˣ) : TensorPow M) = _
+    rw [F.VprimeUnits_inv]
+    change matExp F.Xop * F.cre k * matExp (-F.Xop) =
       ((Real.exp (hatEpsilon F.P M k.1) : ℝ) : ℂ) • F.cre k
     calc
       matExp F.Xop * F.cre k * matExp (-F.Xop) =
@@ -151,7 +153,9 @@ theorem TVprime_psi_pair (k : HatIdx M) :
         matExp_conj_eigen (F.lie_Xop_psiDag k)
       _ = ((Real.exp (hatEpsilon F.P M k.1) : ℝ) : ℂ) • F.cre k := by
         rw [complex_exp_of_real_argument]
-  · change matExp F.Xop * F.psi k.1 * matExp (-F.Xop) =
+  · change F.Vprime * F.psi k.1 * (((F.VprimeUnits)⁻¹ : (TensorPow M)ˣ) : TensorPow M) = _
+    rw [F.VprimeUnits_inv]
+    change matExp F.Xop * F.psi k.1 * matExp (-F.Xop) =
       ((Real.exp (-hatEpsilon F.P M k.1) : ℝ) : ℂ) • F.psi k.1
     calc
       matExp F.Xop * F.psi k.1 * matExp (-F.Xop) =

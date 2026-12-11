@@ -39,8 +39,10 @@ variable {M : ℕ} (F : HatFermiSetup M)
 theorem hat_Q_has_nonzero_fixed_column (T : Finset (HatIdx M)) :
     ∃ q : Conf M → ℂ, q ≠ 0 ∧ F.Qproj T *ᵥ q = q ∧
       (∃ k : Conf M, q = fun i => F.Qproj T i k) ∧ (∃ x : Conf M → ℂ, F.Qproj T *ᵥ x = q) := by
+  have hdecomposition := F.hat_joint_eigenspace_decomposition
   obtain ⟨k, hk0, hkfix⟩ := idempotent_with_trace_one_has_nonzero_fixed_column
-    (le_trans (by norm_num) F.hM) (F.Qproj T) (F.Qproj_mul_self T) (F.trace_Qproj T)
+    (le_trans (by norm_num) F.hM) (F.Qproj T)
+    (hdecomposition.1.2 T) ((hdecomposition.2.2.2 T).1)
                                                         -- `idempotent_with_trace_one_has_nonzero_fixed_column`（`Q → Q̂_ε`）の仮定は
                                                         -- `hat_joint_eigenspace_decomposition` (1) の `Q̂_εQ̂_ε = Q̂_ε` と同 (4) の `tr(Q̂_ε) = 1_ℂ`
   exact ⟨fun i => F.Qproj T i k, hk0, hkfix, ⟨k, rfl⟩, ⟨fun i => F.Qproj T i k, hkfix⟩⟩
