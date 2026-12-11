@@ -31,6 +31,7 @@ import {
   CHAPTER_NAVIGATION_SCRIPT,
   renderChapterNavigation,
 } from "../../structured-latex-system/renderers/html/chapter-navigation.ts";
+import { DEFAULT_UI_TEXT } from "../../structured-latex-system/renderers/html/ui-text.ts";
 import { DIAGRAM_CSS, renderDiagramHtml } from "../../structured-latex-system/renderers/html/diagram.ts";
 import {
   describeDiagramLayoutError,
@@ -205,6 +206,7 @@ function renderHeading(block: HeadingBlock): string {
       anchor: `blk-${main.id}`,
       text: headLine(main),
     })),
+    DEFAULT_UI_TEXT.ja,
   );
   return heading + lead;
 }
@@ -335,7 +337,7 @@ function katexCss(): string {
   }).replace(/,\s*;/g, ";");
 }
 
-const { desktopHtml, mobileHtml } = renderChapterNavigation(toc);
+const { desktopHtml, mobileHtml } = renderChapterNavigation(toc, DEFAULT_UI_TEXT.ja);
 
 const html = `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
