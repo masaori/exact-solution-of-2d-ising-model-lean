@@ -738,12 +738,12 @@ theorem rayleigh_bounds_operator_norm_pow_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 
 `W` の成分の実性は `physicalSymTransferC_hasRealEntries`（`W_is_real_symmetric_positive_definite`）、`W^q` の成分の実性と
 `(W^q)_ℝ = (W_ℝ)^q` は `real_matrix_of_real_entry_matrix_preserves_power`（`n → d`, `A → W`）。 -/
 theorem trace_of_W_power_via_W_real (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (q : ℕ) :
-    (physicalSymTransferC M K1 K2 ^ q).trace
+    tensorPowTrace (card_conf_is_at_least_one M) (physicalSymTransferC M K1 K2 ^ q)
       = ((∑ k, (physicalSymTransferR M K1 K2 ^ q) k k : ℝ) : ℂ) := by
   rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]                  -- `W_ℝ := ϱ(W)`（`def_W_real`）
   set hW := physicalSymTransferC_hasRealEntries (M := M) K1 hK2
-  calc (physicalSymTransferC M K1 K2 ^ q).trace
-      = ∑ k, (physicalSymTransferC M K1 K2 ^ q) k k := rfl                    -- `def_trace`（`n → d`, `A → W^q`）
+  calc tensorPowTrace (card_conf_is_at_least_one M) (physicalSymTransferC M K1 K2 ^ q)
+      = ∑ k, (physicalSymTransferC M K1 K2 ^ q) k k := rfl                    -- `def_trace`（`n → d`, `A → W^q`。前提 `d ∈ ℤ_{≥1}` は `card_conf_is_at_least_one`）
     _ = ∑ k, ((realMatrixOfRealEntries (physicalSymTransferC M K1 K2 ^ q)
           (matrix_pow_hasRealEntries_tensorPow _ hW q) k k : ℝ) : ℂ) :=
         Finset.sum_congr rfl fun k _ =>
