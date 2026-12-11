@@ -2,6 +2,32 @@ import { defineNotes, paragraph, math, ref } from "../schema.ts";
 
 export default defineNotes([
   {
+    id: "note_full_spectrum_sector_weight_values",
+    targets: ["full_spectrum_of_symmetrized_transfer_matrix"],
+    title: { tex: String.raw`\chi^{(\pm)}_\epsilon \text{ の値}` },
+    body: [paragraph([
+      math(String.raw`\chi^{(\pm)}_\epsilon`),
+      " の値は ",
+      ref("explicit_values_of_sector_weights"),
+      "。",
+    ])],
+  },
+  {
+    id: "note_full_spectrum_sector_eigenvalue_formulas",
+    targets: ["full_spectrum_of_symmetrized_transfer_matrix"],
+    title: { tex: String.raw`\check\Lambda_\epsilon,\hat\Lambda_\epsilon \text{ の出典}` },
+    body: [paragraph([
+      math(String.raw`\check\Lambda_\epsilon`),
+      " は ",
+      ref("eigenvalues_of_V_plus"),
+      "、",
+      math(String.raw`\hat\Lambda_\epsilon`),
+      " は ",
+      ref("eigenvalues_of_V_minus"),
+      " の式である。",
+    ])],
+  },
+  {
     id: "note_trace_power_full_spectrum_notation",
     targets: ["trace_of_W_power_via_full_spectrum"],
     title: { tex: String.raw`\mathrm{tr}(W^n) \text{ の記号の参照}` },

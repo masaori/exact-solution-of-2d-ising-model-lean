@@ -491,6 +491,8 @@ cd lean
 | 全固有値から導くトレースと分配関数 | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/TraceFormula.lean` |
 | セクター重みによる重複度 | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimMultiplicityBySectorWeights.lean` |
 | 固有値ごとの射影 | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimEigenprojectorOfW.lean` |
+| 転送行列の全固有値 | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/TheoremFullSpectrumOfSymmetrizedTransferMatrix.lean` |
+| 全固有値と分配関数の通しの証明 | `Ising2D/EigenvalueProblem/FullSpectrumOfTransferMatrix/TransferMatrixFullSpectrumEndToEnd.lean` |
 
 - **どの章のゴールの主張からも使われない 5 主張は本文から参照用ノートへ退避してある（2026-10-31）。**
   `def_eigenspaces_of_epsilon`, `epsilon_action_eigenvalues_are_signs`,

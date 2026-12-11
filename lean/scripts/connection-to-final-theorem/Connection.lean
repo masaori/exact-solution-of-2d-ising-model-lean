@@ -1,8 +1,8 @@
 /-
-具体版の宣言が、ただ一つの最終定理の依存に入っているかの検査が読む、依存の書き出し。
+具体版の宣言が、二つの最終定理の依存に入っているかの検査が読む、依存の書き出し。
 `check.sh` が `lake env lean` で実行する。ライブラリの一部ではない。
 
-最終定理は `Ising2D.onsager_exact_solution_end_to_end`（`scripts/check-end-to-end.sh` が型を固定する定理）である。
+最終定理は `Ising2D.onsager_exact_solution_end_to_end` と `Ising2D.transfer_matrix_full_spectrum_end_to_end` である。
 その主張と証明から、Ising2D の定数の主張・本体・帰納型の構成子を推移的にたどり、届いた定数を集める。
 mathlib の定数は Ising2D の定数を使わないので、たどるのは Ising2D のモジュールの定数だけでよい。
 
@@ -23,6 +23,7 @@ mathlib の定数は Ising2D の定数を使わないので、たどるのは Is
 数えた宣言のどれも届かないモジュールの `MODULE_WITHOUT_CONNECTED  <モジュール>`、最後に `TOTAL  <数えた具体版の宣言の数>`。
 -/
 import Ising2D
+import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.TransferMatrixFullSpectrumEndToEnd
 open Lean
 
 def userName (n : Name) : Name := (privateToUserName? n).getD n
@@ -109,9 +110,12 @@ def usedConstants (ci : ConstantInfo) : Array Name :=
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  let finalTheorem := `Ising2D.onsager_exact_solution_end_to_end
-  unless (env.find? finalTheorem).isSome do
-    throwError "最終定理 {finalTheorem} が無い"
+  let finalTheorems : Array Name := #[
+    `Ising2D.onsager_exact_solution_end_to_end,
+    `Ising2D.transfer_matrix_full_spectrum_end_to_end]
+  for finalTheorem in finalTheorems do
+    unless (env.find? finalTheorem).isSome do
+      throwError "最終定理 {finalTheorem} が無い"
   -- モジュールの番号ごとの判定を先に作る（定数ごとにモジュール名を引くと遅い）。
   let moduleNames := env.header.moduleNames
   let isingModules : Array Bool := moduleNames.map isIsingModule
@@ -122,7 +126,7 @@ def usedConstants (ci : ConstantInfo) : Array Name :=
     | none => false
   -- 最終定理から Ising2D の定数を推移的にたどる。
   let mut reached : Std.HashSet Name := {}
-  let mut stack : Array Name := #[finalTheorem]
+  let mut stack : Array Name := finalTheorems
   while h : stack.size > 0 do
     let n := stack[stack.size - 1]
     stack := stack.pop

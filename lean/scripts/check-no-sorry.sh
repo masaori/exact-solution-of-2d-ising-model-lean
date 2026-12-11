@@ -3548,6 +3548,7 @@ targets=(
   Ising2D.onsager_limit_in_N_row_physical
   Ising2D.gammaFn_eq_arcosh_Kstar
   Ising2D.onsager_exact_solution_end_to_end
+  Ising2D.transfer_matrix_full_spectrum_end_to_end
   # --- 020 章（比熱の対数発散：章の到達点）---
   Ising2D.gammaFn_isoParam_eq_gammaK
   Ising2D.integral_gammaFn_isoParam
@@ -3892,6 +3893,7 @@ trap 'rm -f "$axiom_check_file"' EXIT
 
 {
   echo "import Ising2D"
+  echo "import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.TransferMatrixFullSpectrumEndToEnd"
   for t in "${targets[@]}"; do
     echo "#print axioms $t"
   done

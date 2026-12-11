@@ -1,0 +1,477 @@
+import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.ClaimEigenprojectorOfW
+import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.ClaimBinaryWordsFormAFiniteList
+import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.ClaimSectorWeightCounts
+import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimIdempotentWithTraceOneHasNonzeroFixedColumn
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNonzeroKernelIffDetZeroTwoByTwo
+
+namespace Ising2D
+
+open Matrix
+
+private theorem eigenvalue_of_rank_one_projector {M : ℕ} (hM : 1 ≤ M)
+    (W Q : TensorPow M) (mu : ℂ) (hQQ : Q * Q = Q)
+    (htrace : Q.trace = 1) (hWQ : W * Q = mu • Q) : IsEigenvalue W mu := by
+  obtain ⟨k, hq0, hQq⟩ :=
+    idempotent_with_trace_one_has_nonzero_fixed_column hM Q hQQ htrace
+  let q : Conf M → ℂ := fun i => Q i k
+  have hWq : W *ᵥ q = mu • q := by
+    calc
+      W *ᵥ q = W *ᵥ (Q *ᵥ q) := by rw [hQq]
+      _ = (W * Q) *ᵥ q := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
+      _ = (mu • Q) *ᵥ q := by rw [hWQ]
+      _ = mu • (Q *ᵥ q) := smul_mulVec_tensorPow _ _ _
+      _ = mu • q := by rw [hQq]
+  exact ⟨q, hq0, hWq⟩
+
+/-- **本文 `full_spectrum_of_symmetrized_transfer_matrix`**。 -/
+theorem full_spectrum_of_symmetrized_transfer_matrix (r : ℕ)
+    (Fminus : HatFermiSetup (r + 2)) (lam : ℂ) :
+    IsEigenvalue (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam ↔
+      (∃ ε : Fin (r + 2) → Fin 2,
+        plusSectorWeight (checkFermiOf Fminus.P (by omega : r + 2 ≠ 0))
+            (CheckFermi.finsetOfWord ε) = 1 ∧
+        lam = ((checkLambda
+          (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).C
+          (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).gam
+          (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)) ∨
+      (∃ ε : Fin (r + 2) → Fin 2,
+        minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε) = 1 ∧
+        lam = ((Fminus.minusLambda Fminus.P.K2
+          (HatFermiSetup.finsetOfBinWord ε) : ℝ) : ℂ)) := by
+  let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
+  let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)
+  let W := physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2
+  let checkMu (ε : Fin (r + 2) → Fin 2) : ℂ :=
+    ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
+  let hatMu (ε : Fin (r + 2) → Fin 2) : ℂ :=
+    ((Fminus.minusLambda Fminus.P.K2 (HatFermiSetup.finsetOfBinWord ε) : ℝ) : ℂ)
+  change IsEigenvalue W lam ↔
+    (∃ ε, plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) = 1 ∧ lam = checkMu ε) ∨
+    (∃ ε, minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε) = 1 ∧ lam = hatMu ε)
+  constructor
+  · rintro ⟨x, hx0, hx⟩
+    have himage : x ∈ Set.range
+        (fun y : Conf (r + 2) → ℂ => eigenprojectorOfW r Fminus lam *ᵥ y) := by
+      rw [← eigenspace_of_W_is_image_of_eigenprojector r Fminus lam]
+      exact hx
+    obtain ⟨y, hy⟩ := himage
+    have hfix : x = eigenprojectorOfW r Fminus lam *ᵥ y := hy.symm
+    by_contra hnone
+    push_neg at hnone
+    have hp (ε : Fin (r + 2) → Fin 2) :
+        (plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) *
+          indicatorComplexValue lam (checkMu ε)) = 0 := by
+      rcases Fplus.eta_mem (CheckFermi.finsetOfWord ε) with he | he
+      · have hχ := (plus_sector_weight_by_value_of_eta Fplus _).1 he
+        have hne : checkMu ε ≠ lam := by
+          intro heq
+          exact (hnone.1 ε hχ) heq.symm
+        rw [indicatorComplexValue_eq_zero hne, mul_zero]
+      · rw [(plus_sector_weight_by_value_of_eta Fplus _).2 he, zero_mul]
+    have hm (ε : Fin (r + 2) → Fin 2) :
+        (minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε) *
+          indicatorComplexValue lam (hatMu ε)) = 0 := by
+      rcases Fminus.eta_mem (HatFermiSetup.finsetOfBinWord ε) with he | he
+      · rw [(minus_sector_weight_by_value_of_hat_eta Fminus _).2 he, zero_mul]
+      · have hχ := (minus_sector_weight_by_value_of_hat_eta Fminus _).1 he
+        have hne : hatMu ε ≠ lam := by
+          intro heq
+          exact (hnone.2 ε hχ) heq.symm
+        rw [indicatorComplexValue_eq_zero hne, mul_zero]
+    have hPi : eigenprojectorOfW r Fminus lam = 0 := by
+      let Qplus (ε : Fin (r + 2) → Fin 2) : TensorPow (r + 2) :=
+        Fplus.Qproj (CheckFermi.finsetOfWord ε)
+      let Qminus (ε : Fin (r + 2) → Fin 2) : TensorPow (r + 2) :=
+        Fminus.Qproj (HatFermiSetup.finsetOfBinWord ε)
+      let cp (ε : Fin (r + 2) → Fin 2) : ℂ :=
+        plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) *
+          indicatorComplexValue lam (checkMu ε)
+      let cm (ε : Fin (r + 2) → Fin 2) : ℂ :=
+        minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε) *
+          indicatorComplexValue lam (hatMu ε)
+      have hP2 (Q : TensorPow (r + 2)) :
+          ((0 : ℂ) • (1 : TensorPow (r + 2))) * Q = (0 : ℂ) • Q := by
+        calc
+          ((0 : ℂ) • (1 : TensorPow (r + 2))) * Q =
+              (0 : ℂ) • ((1 : TensorPow (r + 2)) * Q) :=
+            smul_mul_matrix_tensorPow _ _ _
+          _ = (0 : ℂ) • Q := by rw [one_mul]
+      change binaryWordMatrixSum_tensorPow (r + 1) (fun ε => cp ε • Qplus ε) +
+        binaryWordMatrixSum_tensorPow (r + 1) (fun ε => cm ε • Qminus ε) = 0
+      calc
+        binaryWordMatrixSum_tensorPow (r + 1) (fun ε => cp ε • Qplus ε) +
+            binaryWordMatrixSum_tensorPow (r + 1) (fun ε => cm ε • Qminus ε) =
+          binaryWordMatrixSum_tensorPow (r + 1) (fun ε => (0 : ℂ) • Qplus ε) +
+            binaryWordMatrixSum_tensorPow (r + 1) (fun ε => (0 : ℂ) • Qminus ε) := by
+            simp only [cp, cm, hp, hm]
+        _ = binaryWordMatrixSum_tensorPow (r + 1) (fun ε =>
+              ((0 : ℂ) • (1 : TensorPow (r + 2))) * Qplus ε) +
+            binaryWordMatrixSum_tensorPow (r + 1) (fun ε =>
+              ((0 : ℂ) • (1 : TensorPow (r + 2))) * Qminus ε) := by
+            simp only [hP2]
+        _ = ((0 : ℂ) • (1 : TensorPow (r + 2))) *
+              binaryWordMatrixSum_tensorPow (r + 1) Qplus +
+            ((0 : ℂ) • (1 : TensorPow (r + 2))) *
+              binaryWordMatrixSum_tensorPow (r + 1) Qminus := by
+            rw [mul_binaryWordMatrixSum_tensorPow, mul_binaryWordMatrixSum_tensorPow]
+        _ = (0 : TensorPow (r + 2)) * binaryWordMatrixSum_tensorPow (r + 1) Qplus +
+            (0 : TensorPow (r + 2)) * binaryWordMatrixSum_tensorPow (r + 1) Qminus := by
+            rw [zero_smul]
+        _ = (0 : TensorPow (r + 2)) + 0 := by rw [zero_mul, zero_mul]
+        _ = 0 := zero_add 0
+    have hxzero : x = 0 := by
+      calc
+        x = eigenprojectorOfW r Fminus lam *ᵥ y := hfix
+        _ = (0 : TensorPow (r + 2)) *ᵥ y := by rw [hPi]
+        _ = 0 := Matrix.zero_mulVec y
+    exact hx0 hxzero
+  · rintro (⟨ε, hχ, rfl⟩ | ⟨ε, hχ, rfl⟩)
+    · let Q := Fplus.Qproj (CheckFermi.finsetOfWord ε)
+      have hWQ : W * Q = checkMu ε • Q :=
+        ((W_on_weighted_check_Q Fminus.P r (CheckFermi.finsetOfWord ε)).2.2 hχ).1
+      exact eigenvalue_of_rank_one_projector (by omega) W Q (checkMu ε)
+        (Fplus.Qproj_mul_self _) (Fplus.trace_Qproj _) hWQ
+    · let Q := Fminus.Qproj (HatFermiSetup.finsetOfBinWord ε)
+      have hWQ : W * Q = hatMu ε • Q :=
+        ((W_on_weighted_hat_Q r Fminus (HatFermiSetup.finsetOfBinWord ε)).2.2 hχ).1
+      exact eigenvalue_of_rank_one_projector (by omega) W Q (hatMu ε)
+        (Fminus.Qproj_mul_self _) (Fminus.trace_Qproj _) hWQ
+
+/-- **本文 `set_of_eigenvalues_of_W_is_finite`**。 -/
+theorem set_of_eigenvalues_of_W_is_finite (r : ℕ)
+    (Fminus : HatFermiSetup (r + 2)) :
+    Set.Finite {lam : ℂ |
+      IsEigenvalue (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam} := by
+  let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
+  let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)
+  let checkMu (ε : Fin (r + 2) → Fin 2) : ℂ :=
+    ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
+  let hatMu (ε : Fin (r + 2) → Fin 2) : ℂ :=
+    ((Fminus.minusLambda Fminus.P.K2 (HatFermiSetup.finsetOfBinWord ε) : ℝ) : ℂ)
+  have hlist (ε : Fin (r + 2) → Fin 2) : ε ∈ binaryWordList (r + 1) :=
+    binary_words_form_a_finite_list (r + 1) ε
+  let words : Finset (Fin (r + 2) → Fin 2) := (binaryWordList (r + 1)).toFinset
+  have hwords (ε : Fin (r + 2) → Fin 2) : ε ∈ words := by
+    change ε ∈ (binaryWordList (r + 1)).toFinset
+    simpa using hlist ε
+  have hcheck : Set.range checkMu ⊆ (↑(words.image checkMu) : Set ℂ) := by
+    rintro lam ⟨ε, rfl⟩
+    exact Finset.mem_image.mpr ⟨ε, hwords ε, rfl⟩
+  have hhat : Set.range hatMu ⊆ (↑(words.image hatMu) : Set ℂ) := by
+    rintro lam ⟨ε, rfl⟩
+    exact Finset.mem_image.mpr ⟨ε, hwords ε, rfl⟩
+  have hsubset :
+      {lam : ℂ | IsEigenvalue
+        (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam} ⊆
+        Set.range checkMu ∪ Set.range hatMu := by
+    intro lam hlam
+    rcases (full_spectrum_of_symmetrized_transfer_matrix r Fminus lam).1 hlam with
+      ⟨ε, _, h⟩ | ⟨ε, _, h⟩
+    · exact Or.inl ⟨ε, h.symm⟩
+    · exact Or.inr ⟨ε, h.symm⟩
+  have hfiniteCheck : (Set.range checkMu).Finite :=
+    (Finset.finite_toSet (words.image checkMu)).subset hcheck
+  have hfiniteHat : (Set.range hatMu).Finite :=
+    (Finset.finite_toSet (words.image hatMu)).subset hhat
+  exact (hfiniteCheck.union hfiniteHat).subset hsubset
+
+private theorem binaryWordComplexSum_zero_terms :
+    ∀ (r : ℕ) (z : (Fin (r + 1) → Fin 2) → ℂ),
+      (∀ ε, z ε = 0) → binaryWordComplexSum r z = 0
+  | 0, z, hz => by
+      calc
+        binaryWordComplexSum 0 z = z (fun _ => 1) + z (fun _ => 0) := binaryWordComplexSum_zero z
+        _ = (0 : ℂ) + 0 := by rw [hz, hz]
+        _ = 0 := zero_add 0
+  | r + 1, z, hz => by
+      calc
+        binaryWordComplexSum (r + 1) z = binaryWordComplexSum r (fun ε' =>
+          z (Fin.snoc (α := fun _ => Fin 2) ε' 1) +
+            z (Fin.snoc (α := fun _ => Fin 2) ε' 0)) := binaryWordComplexSum_succ r z
+        _ = 0 := binaryWordComplexSum_zero_terms r _ (by
+          intro ε'
+          rw [hz, hz, zero_add])
+
+/-- **本文 `set_of_eigenvalues_of_W_is_nonempty`**。 -/
+theorem set_of_eigenvalues_of_W_is_nonempty (r : ℕ)
+    (Fminus : HatFermiSetup (r + 2)) :
+    (Set.Nonempty {lam : ℂ |
+      IsEigenvalue (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam}) := by
+  let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
+  let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)
+  have hcount := count_of_plus_sector_weights Fplus
+  have hpositive : (0 : ℝ) < (2 : ℝ) ^ (r + 1) :=
+    pow_pos (by norm_num : (0 : ℝ) < 2) _
+  have hnonzero : ((2 : ℝ) ^ (r + 1) : ℂ) ≠ 0 := by
+    intro hzero
+    have hcast : (((2 : ℝ) ^ (r + 1) : ℝ) : ℂ) = ((0 : ℝ) : ℂ) := by
+      simpa using hzero
+    have hreal : (2 : ℝ) ^ (r + 1) = 0 := Complex.ofReal_injective hcast
+    exact (ne_of_gt hpositive) hreal
+  have hex : ∃ ε : Fin (r + 2) → Fin 2,
+      plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) = 1 := by
+    by_contra h
+    push_neg at h
+    have hz (ε : Fin (r + 2) → Fin 2) :
+        plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) = 0 := by
+      rcases Fplus.eta_mem (CheckFermi.finsetOfWord ε) with he | he
+      · exact False.elim (h ε ((plus_sector_weight_by_value_of_eta Fplus _).1 he))
+      · exact (plus_sector_weight_by_value_of_eta Fplus _).2 he
+    have hsum : binaryWordComplexSum (r + 1)
+        (fun ε => plusSectorWeight Fplus (CheckFermi.finsetOfWord ε)) = 0 := by
+      calc
+        binaryWordComplexSum (r + 1)
+            (fun ε => plusSectorWeight Fplus (CheckFermi.finsetOfWord ε)) =
+          binaryWordComplexSum (r + 1) (fun _ => (0 : ℂ)) := by
+            congr 1; funext ε; exact hz ε
+        _ = binaryWordComplexSum (r + 1) (fun _ => (0 : ℂ) + 0) := by
+          congr 1; funext ε; rw [zero_add]
+        _ = binaryWordComplexSum (r + 1) (fun _ =>
+            (0 : ℂ) * 0 + (0 : ℂ) * 0) := by
+          congr 1; funext ε; simp only [zero_mul]
+        _ = (0 : ℂ) * binaryWordComplexSum (r + 1) (fun _ => 0) +
+            (0 : ℂ) * binaryWordComplexSum (r + 1) (fun _ => 0) :=
+          linearity_of_sum_over_binary_words_of_complex_numbers (r + 1) 0 0 _ _
+        _ = (0 : ℂ) + 0 := by simp only [zero_mul]
+        _ = 0 := zero_add 0
+    exact hnonzero (hcount ▸ hsum)
+  obtain ⟨ε, hχ⟩ := hex
+  refine ⟨((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ), ?_⟩
+  exact (full_spectrum_of_symmetrized_transfer_matrix r Fminus _).2
+    (Or.inl ⟨ε, hχ, rfl⟩)
+
+private theorem binaryWordComplexSum_add_terms (r : ℕ)
+    (z w : (Fin (r + 1) → Fin 2) → ℂ) :
+    binaryWordComplexSum r (fun ε => z ε + w ε) =
+      binaryWordComplexSum r z + binaryWordComplexSum r w := by
+  calc
+    binaryWordComplexSum r (fun ε => z ε + w ε) =
+        binaryWordComplexSum r (fun ε => 1 * z ε + 1 * w ε) := by simp
+    _ = 1 * binaryWordComplexSum r z + 1 * binaryWordComplexSum r w :=
+      linearity_of_sum_over_binary_words_of_complex_numbers r 1 1 z w
+    _ = binaryWordComplexSum r z + binaryWordComplexSum r w := by simp
+
+private theorem finite_sum_binaryWordComplexSum_interchange (r : ℕ) (s : Finset ℂ)
+    (z w : ℂ → (Fin (r + 1) → Fin 2) → ℂ) :
+    (∑ lam ∈ s, (binaryWordComplexSum r (z lam) + binaryWordComplexSum r (w lam))) =
+      binaryWordComplexSum r (fun ε => ∑ lam ∈ s, z lam ε) +
+        binaryWordComplexSum r (fun ε => ∑ lam ∈ s, w lam ε) := by
+  induction s using Finset.induction_on with
+  | empty =>
+      have hzero : binaryWordComplexSum r (fun _ => (0 : ℂ)) = 0 :=
+        binaryWordComplexSum_zero_terms r _ (by intro; rfl)
+      simpa only [Finset.sum_empty, hzero, zero_add]
+  | @insert a s ha ih =>
+      let A := binaryWordComplexSum r (z a)
+      let B := binaryWordComplexSum r (w a)
+      let C := binaryWordComplexSum r (fun ε => ∑ lam ∈ s, z lam ε)
+      let D := binaryWordComplexSum r (fun ε => ∑ lam ∈ s, w lam ε)
+      calc
+        (∑ lam ∈ insert a s,
+          (binaryWordComplexSum r (z lam) + binaryWordComplexSum r (w lam))) =
+            (binaryWordComplexSum r (z a) + binaryWordComplexSum r (w a)) +
+              ∑ lam ∈ s, (binaryWordComplexSum r (z lam) + binaryWordComplexSum r (w lam)) :=
+          Finset.sum_insert ha
+        _ = (binaryWordComplexSum r (z a) + binaryWordComplexSum r (w a)) +
+              (binaryWordComplexSum r (fun ε => ∑ lam ∈ s, z lam ε) +
+                binaryWordComplexSum r (fun ε => ∑ lam ∈ s, w lam ε)) := by rw [ih]
+        _ = (binaryWordComplexSum r (z a) +
+              binaryWordComplexSum r (fun ε => ∑ lam ∈ s, z lam ε)) +
+            (binaryWordComplexSum r (w a) +
+              binaryWordComplexSum r (fun ε => ∑ lam ∈ s, w lam ε)) := by
+              change (A + B) + (C + D) = (A + C) + (B + D)
+              calc
+                (A + B) + (C + D) = A + (B + (C + D)) := add_assoc _ _ _
+                _ = A + ((B + C) + D) := by rw [← add_assoc B C D]
+                _ = A + ((C + B) + D) := by rw [add_comm B C]
+                _ = A + (C + (B + D)) := by rw [add_assoc C B D]
+                _ = (A + C) + (B + D) := by rw [← add_assoc A C (B + D)]
+        _ = binaryWordComplexSum r (fun ε => z a ε + ∑ lam ∈ s, z lam ε) +
+            binaryWordComplexSum r (fun ε => w a ε + ∑ lam ∈ s, w lam ε) := by
+              rw [binaryWordComplexSum_add_terms, binaryWordComplexSum_add_terms]
+        _ = binaryWordComplexSum r (fun ε => ∑ lam ∈ insert a s, z lam ε) +
+            binaryWordComplexSum r (fun ε => ∑ lam ∈ insert a s, w lam ε) := by
+              simp only [Finset.sum_insert ha]
+
+private theorem finite_real_sum_single (s : Finset ℂ) (v : ℂ → ℝ) (k : ℂ)
+    (hk : k ∈ s) (hv : ∀ j ∈ s, j ≠ k → v j = 0) :
+    (∑ j ∈ s, v j) = v k := by
+  induction s using Finset.induction_on with
+  | empty => simp at hk
+  | @insert a s ha ih =>
+      by_cases heq : a = k
+      · subst a
+        have hz : (∑ j ∈ s, v j) = 0 := by
+          apply Finset.sum_eq_zero
+          intro j hj
+          exact hv j (Finset.mem_insert_of_mem hj) (by
+            intro h
+            subst j
+            exact ha hj)
+        calc
+          (∑ j ∈ insert k s, v j) = v k + ∑ j ∈ s, v j := Finset.sum_insert ha
+          _ = v k + 0 := by rw [hz]
+          _ = v k := add_zero _
+      · have hk' : k ∈ s := by
+          rcases Finset.mem_insert.mp hk with h | h
+          · exact False.elim (heq h.symm)
+          · exact h
+        calc
+          (∑ j ∈ insert a s, v j) = v a + ∑ j ∈ s, v j := Finset.sum_insert ha
+          _ = 0 + ∑ j ∈ s, v j := by rw [hv a (Finset.mem_insert_self _ _) heq]
+          _ = ∑ j ∈ s, v j := zero_add _
+          _ = v k := ih hk' (by
+            intro j hj hne
+            exact hv j (Finset.mem_insert_of_mem hj) hne)
+
+private theorem real_finite_sum_inclusion (s : Finset ℂ) (v : ℂ → ℝ) :
+    (∑ j ∈ s, ((v j : ℝ) : ℂ)) = ((∑ j ∈ s, v j : ℝ) : ℂ) := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+      calc
+        (∑ j ∈ insert a s, ((v j : ℝ) : ℂ)) =
+            (v a : ℂ) + ∑ j ∈ s, ((v j : ℝ) : ℂ) := Finset.sum_insert ha
+        _ = (v a : ℂ) + ((∑ j ∈ s, v j : ℝ) : ℂ) := by rw [ih]
+        _ = ((v a + ∑ j ∈ s, v j : ℝ) : ℂ) := by norm_cast
+        _ = ((∑ j ∈ insert a s, v j : ℝ) : ℂ) := by rw [Finset.sum_insert ha]
+
+private theorem weighted_indicator_sum (s : Finset ℂ) (chi mu : ℂ)
+    (hchi : chi = 0 ∨ chi = 1) (hmu : chi = 1 → mu ∈ s) :
+    (∑ lam ∈ s, chi * indicatorComplexValue lam mu) = chi := by
+  rcases hchi with hz | ho
+  · calc
+      (∑ lam ∈ s, chi * indicatorComplexValue lam mu) =
+          ∑ lam ∈ s, (0 : ℂ) * indicatorComplexValue lam mu := by rw [hz]
+      _ = ∑ _lam ∈ s, (0 : ℂ) := by simp only [zero_mul]
+      _ = 0 := by simp
+      _ = chi := hz.symm
+  · have hmem : mu ∈ s := hmu ho
+    let v (lam : ℂ) : ℝ := if lam = mu then 1 else 0
+    have hv (lam : ℂ) : indicatorComplexValue lam mu = (v lam : ℂ) := by
+      by_cases heq : lam = mu
+      · rw [indicatorComplexValue_eq_one heq.symm]
+        simp only [v, if_pos heq, Complex.ofReal_one]
+      · have hne : mu ≠ lam := Ne.symm heq
+        rw [indicatorComplexValue_eq_zero hne]
+        simp only [v, if_neg heq, Complex.ofReal_zero]
+    have hsingle : (∑ lam ∈ s, v lam) = v mu := by
+      apply finite_real_sum_single s v mu hmem
+      intro lam hlam hne
+      simp [v, hne]
+    calc
+      (∑ lam ∈ s, chi * indicatorComplexValue lam mu) =
+          ∑ lam ∈ s, (1 : ℂ) * indicatorComplexValue lam mu := by rw [ho]
+      _ = ∑ lam ∈ s, indicatorComplexValue lam mu := by simp only [one_mul]
+      _ = ∑ lam ∈ s, ((v lam : ℝ) : ℂ) := by simp only [hv]
+      _ = ((∑ lam ∈ s, v lam : ℝ) : ℂ) := real_finite_sum_inclusion s v
+      _ = (v mu : ℂ) := by rw [hsingle]
+      _ = (1 : ℂ) := by simp [v]
+      _ = chi := ho.symm
+
+/-- **本文 `sum_of_multiplicities_over_distinct_eigenvalues_of_W`**。
+`s` は相異なる固有値を一度ずつ並べた有限集合である。 -/
+private theorem sum_of_multiplicities_over_distinct_eigenvalues_of_W_of_finset (r : ℕ)
+    (Fminus : HatFermiSetup (r + 2)) (s : Finset ℂ)
+    (hs : ∀ lam : ℂ, lam ∈ s ↔
+      IsEigenvalue (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam) :
+    (∑ lam ∈ s,
+      multiplicityOfWEigenvalueBySectorWeights
+        (checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)) Fminus
+        (fun ε => checkLambda
+          (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).C
+          (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).gam
+          (CheckFermi.finsetOfWord ε))
+        (fun ε => Fminus.minusLambda Fminus.P.K2
+          (HatFermiSetup.finsetOfBinWord ε)) lam) =
+      ((2 : ℝ) ^ (r + 2) : ℂ) := by
+  let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
+  let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)
+  let checkMu (ε : Fin (r + 2) → Fin 2) : ℂ :=
+    ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
+  let hatMu (ε : Fin (r + 2) → Fin 2) : ℂ :=
+    ((Fminus.minusLambda Fminus.P.K2 (HatFermiSetup.finsetOfBinWord ε) : ℝ) : ℂ)
+  let plusWeight (ε : Fin (r + 2) → Fin 2) : ℂ :=
+    plusSectorWeight Fplus (CheckFermi.finsetOfWord ε)
+  let minusWeight (ε : Fin (r + 2) → Fin 2) : ℂ :=
+    minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε)
+  have hplus (ε : Fin (r + 2) → Fin 2) :
+      (∑ lam ∈ s, plusWeight ε * indicatorComplexValue lam (checkMu ε)) =
+        plusWeight ε := by
+    apply weighted_indicator_sum
+    · rcases Fplus.eta_mem (CheckFermi.finsetOfWord ε) with he | he
+      · exact Or.inr ((plus_sector_weight_by_value_of_eta Fplus _).1 he)
+      · exact Or.inl ((plus_sector_weight_by_value_of_eta Fplus _).2 he)
+    · intro hχ
+      apply (hs _).2
+      exact (full_spectrum_of_symmetrized_transfer_matrix r Fminus _).2
+        (Or.inl ⟨ε, hχ, rfl⟩)
+  have hminus (ε : Fin (r + 2) → Fin 2) :
+      (∑ lam ∈ s, minusWeight ε * indicatorComplexValue lam (hatMu ε)) =
+        minusWeight ε := by
+    apply weighted_indicator_sum
+    · rcases Fminus.eta_mem (HatFermiSetup.finsetOfBinWord ε) with he | he
+      · exact Or.inl ((minus_sector_weight_by_value_of_hat_eta Fminus _).2 he)
+      · exact Or.inr ((minus_sector_weight_by_value_of_hat_eta Fminus _).1 he)
+    · intro hχ
+      apply (hs _).2
+      exact (full_spectrum_of_symmetrized_transfer_matrix r Fminus _).2
+        (Or.inr ⟨ε, hχ, rfl⟩)
+  change (∑ lam ∈ s,
+    (binaryWordComplexSum (r + 1) (fun ε =>
+      plusWeight ε * indicatorComplexValue lam (checkMu ε)) +
+    binaryWordComplexSum (r + 1) (fun ε =>
+      minusWeight ε * indicatorComplexValue lam (hatMu ε)))) = _
+  calc
+    (∑ lam ∈ s,
+      (binaryWordComplexSum (r + 1) (fun ε =>
+        plusWeight ε * indicatorComplexValue lam (checkMu ε)) +
+      binaryWordComplexSum (r + 1) (fun ε =>
+        minusWeight ε * indicatorComplexValue lam (hatMu ε)))) =
+        binaryWordComplexSum (r + 1) (fun ε =>
+          ∑ lam ∈ s, plusWeight ε * indicatorComplexValue lam (checkMu ε)) +
+        binaryWordComplexSum (r + 1) (fun ε =>
+          ∑ lam ∈ s, minusWeight ε * indicatorComplexValue lam (hatMu ε)) :=
+      finite_sum_binaryWordComplexSum_interchange (r + 1) s _ _
+    _ = binaryWordComplexSum (r + 1) plusWeight +
+        binaryWordComplexSum (r + 1) (fun ε =>
+          ∑ lam ∈ s, minusWeight ε * indicatorComplexValue lam (hatMu ε)) := by
+          simp only [hplus]
+    _ = binaryWordComplexSum (r + 1) plusWeight +
+        binaryWordComplexSum (r + 1) minusWeight := by
+          simp only [hminus]
+    _ = ((2 : ℝ) ^ (r + 2) : ℂ) :=
+      sum_of_plus_and_minus_sector_weights Fplus Fminus
+
+/-- **本文 `sum_of_multiplicities_over_distinct_eigenvalues_of_W`**。
+全固有値を一度ずつ含む有限集合は空でなく、その重複度の和は `2 ^ M`。 -/
+theorem sum_of_multiplicities_over_distinct_eigenvalues_of_W (r : ℕ)
+    (Fminus : HatFermiSetup (r + 2)) :
+    ∃ s : Finset ℂ,
+      s.Nonempty ∧
+      (∀ lam : ℂ, lam ∈ s ↔
+        IsEigenvalue (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam) ∧
+      (∑ lam ∈ s,
+        multiplicityOfWEigenvalueBySectorWeights
+          (checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)) Fminus
+          (fun ε => checkLambda
+            (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).C
+            (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).gam
+            (CheckFermi.finsetOfWord ε))
+          (fun ε => Fminus.minusLambda Fminus.P.K2
+            (HatFermiSetup.finsetOfBinWord ε)) lam) =
+        ((2 : ℝ) ^ (r + 2) : ℂ) := by
+  let E : Set ℂ := {lam |
+    IsEigenvalue (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam}
+  have hfinite : E.Finite := set_of_eigenvalues_of_W_is_finite r Fminus
+  let s : Finset ℂ := hfinite.toFinset
+  have hs (lam : ℂ) : lam ∈ s ↔
+      IsEigenvalue (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam := by
+    change lam ∈ hfinite.toFinset ↔ lam ∈ E
+    exact hfinite.mem_toFinset
+  obtain ⟨lam, hlam⟩ := set_of_eigenvalues_of_W_is_nonempty r Fminus
+  have hnonempty : s.Nonempty := ⟨lam, (hs lam).2 hlam⟩
+  exact ⟨s, hnonempty, hs,
+    sum_of_multiplicities_over_distinct_eigenvalues_of_W_of_finset r Fminus s hs⟩
+
+end Ising2D

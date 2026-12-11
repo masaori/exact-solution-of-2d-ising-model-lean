@@ -3153,6 +3153,7 @@ Wy
     standing: "mainTheorem",
     title: { tex: String.raw`W \text{ の固有値の全体}` },
     labels: ["full_spectrum_of_symmetrized_transfer_matrix"],
+    lean: ["Ising2D.full_spectrum_of_symmetrized_transfer_matrix"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -3163,16 +3164,13 @@ Wy
         " の ",
         math(String.raw`W \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
         "、",
-        ref("eigenvalues_of_V_plus"),
-        " の",
+        "次の ",
       ]),
       displayMath(String.raw`\check\Lambda_\epsilon = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}
 \exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\Bigr)
 \quad \left(\epsilon \in \{0,1\}^{\check{\mathcal{M}}}\right)`),
       paragraph([
         "と ",
-        ref("eigenvalues_of_V_minus"),
-        " の",
       ]),
       displayMath(String.raw`\hat\Lambda_\epsilon = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}
 \exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)
@@ -3196,11 +3194,7 @@ Wy
         ref("def_minus_sector_weight_of_hat_Q"),
         " の重み ",
         math(String.raw`\chi^{(\pm)}_\epsilon`),
-        " を用いる（",
-        math(String.raw`\chi^{(\pm)}_\epsilon`),
-        " の値は ",
-        ref("explicit_values_of_sector_weights"),
-        "）。このとき、",
+        " を用いる。このとき、",
         math(String.raw`W`),
         " の固有値（",
         ref("def_eigenvalue"),
@@ -3417,6 +3411,8 @@ v
         "・",
         ref("complex_times_zero_is_zero"),
         "）なので、",
+        ref("epsilon_eigenvalue_on_check_Q"),
+        " による二値性と ",
         ref("plus_sector_weight_by_value_of_eta"),
         " の値と ",
         ref("def_indicator_of_complex_value"),
@@ -3429,6 +3425,8 @@ v
         " かつ ",
         math(String.raw`\delta_\lambda(\hat\lambda_{\epsilon_0}) \neq 0_{\mathbb{C}}`),
         "（同じ二つのブロック）なので、",
+        ref("epsilon_eigenvalue_on_hat_Q"),
+        " による二値性と ",
         ref("minus_sector_weight_by_value_of_hat_eta"),
         " の値と ",
         ref("def_indicator_of_complex_value"),
@@ -3670,6 +3668,7 @@ v
     kind: "claim",
     title: { tex: String.raw`W \text{ の固有値の全体は有限集合}` },
     labels: ["set_of_eigenvalues_of_W_is_finite"],
+    lean: ["Ising2D.set_of_eigenvalues_of_W_is_finite"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -3744,6 +3743,7 @@ v
     kind: "claim",
     title: { tex: String.raw`W \text{ の固有値の全体は空でない}` },
     labels: ["set_of_eigenvalues_of_W_is_nonempty"],
+    lean: ["Ising2D.set_of_eigenvalues_of_W_is_nonempty"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -3795,6 +3795,8 @@ v
         " から従う ",
         math(String.raw`\left(2^{M_{\mathrm{col}}-1}\right)_{\mathbb{C}} \neq 0_{\mathbb{C}}`),
         " に反する。よって ",
+        ref("epsilon_eigenvalue_on_check_Q"),
+        " による二値性と ",
         ref("plus_sector_weight_by_value_of_eta"),
         " の値から ",
         math(String.raw`\chi^{(+)}_{\epsilon} = 1_{\mathbb{C}}`),
@@ -3820,6 +3822,7 @@ v
     kind: "claim",
     title: { tex: String.raw`\sum_{j=1}^{s} m_{\lambda_j} = 2^{M_{\mathrm{col}}}` },
     labels: ["sum_of_multiplicities_over_distinct_eigenvalues_of_W"],
+    lean: ["Ising2D.sum_of_multiplicities_over_distinct_eigenvalues_of_W", "Ising2D.sum_of_multiplicities_over_distinct_eigenvalues_of_W_of_finset"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -3957,6 +3960,8 @@ v
         "である。各 ",
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
         " で、",
+        ref("epsilon_eigenvalue_on_check_Q"),
+        " による二値性と ",
         ref("plus_sector_weight_by_value_of_eta"),
         " より ",
         math(String.raw`\chi^{(+)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
@@ -3973,6 +3978,8 @@ v
         " である。各 ",
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
         " で、",
+        ref("epsilon_eigenvalue_on_hat_Q"),
+        " による二値性と ",
         ref("minus_sector_weight_by_value_of_hat_eta"),
         " より ",
         math(String.raw`\chi^{(-)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
