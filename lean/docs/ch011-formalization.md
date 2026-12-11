@@ -1,8 +1,8 @@
 # 章 011「転送行列の最大固有値と分配関数の挟み撃ち」の Lean 形式化
 
 正本: `structured-latex/content/011_max_eigenvalue.ts`。ただし `def_transfer_matrix_square_root`・`def_symmetrized_transfer_matrix`・
-`symmetrized_transfer_matrix_on_sectors` の正本は `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`（2026-10-31 の章立ての組み直しで移した）。`epsilon_commutes_with_W` の正本も同じファイル（章「ε の固有値 +1 の固有空間への射影と Jordan–Wigner 表示」）である（2026-12-10 に、それを引く全固有値の章より前へ移した）。
-`Z_equals_trace_of_W`・`W_is_real_symmetric_positive_definite`・`def_rayleigh_sup`・`rayleigh_bounds_operator_norm`・`trace_power_upper_bound`・
+`symmetrized_transfer_matrix_on_sectors` の正本は `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`（2026-10-31 の章立ての組み直しで移した）。`epsilon_commutes_with_W`・`Z_equals_trace_of_W` の正本も同じファイル（章「ε の固有値 +1 の固有空間への射影と Jordan–Wigner 表示」）である（2026-12-10・2026-12-11 に、それを引く全固有値の章より前へ移した）。
+`W_is_real_symmetric_positive_definite`・`def_rayleigh_sup`・`rayleigh_bounds_operator_norm`・`trace_power_upper_bound`・
 `moment_log_convexity`・`trace_power_sandwich`・`partition_function_sandwich` の正本は `structured-latex/content/thermodynamic_limit_row_limit_and_max_eigenvalue.ts`（同じく移した）。
 `W_has_positive_entries`・`def_sector_rayleigh_sup`・`c_plus_le_c`・`epsilon_is_real_symmetric` の正本は
 `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts`（同じく移した）。011 に残るのは `def_real_bilinear_value`・`def_real_symmetric_matrix`・`real_bilinear_value_of_symmetric_matrix_is_symmetric`・`real_bilinear_value_is_additive_in_right_vector`・`real_bilinear_value_is_additive_in_left_vector`・`real_bilinear_value_with_nonnegative_entries_is_nonnegative`・`real_bilinear_value_of_scalar_multiple_vector`・`real_bilinear_value_is_sum_with_real_matrix_vector_product`・`real_symmetric_matrix_moves_between_factors_of_sum_of_products`・`real_bilinear_value_at_most_value_at_absolute_vector`・`norm_of_vector_of_absolute_values_equals_norm`・`norm_of_normalized_real_vector_is_one`・`real_matrix_fixed_vector_stays_fixed_after_normalization`・`real_bilinear_value_of_normalized_vector`・`psd_cauchy_schwarz` である。

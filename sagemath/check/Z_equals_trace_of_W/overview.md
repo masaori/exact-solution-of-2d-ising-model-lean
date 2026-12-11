@@ -4,7 +4,7 @@
 
 **対象ラベル**: `Z_equals_trace_of_W` （structured-latex 側の安定識別子）
 
-- ファイル: `structured-latex/content/thermodynamic_limit_row_limit_and_max_eigenvalue.ts`
+- ファイル: `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`
 - ブロック: `maxeig_002_claim_Z_equals_trace_of_W`（`(Z(K_1,K_2))_ℂ = tr(W^{N_row})`）
 - 範囲: 証明の準備 1〜3 の全ての行、本体の鎖の 6 等号、最後の `(Z(K_1,K_2))_ℂ = tr(W^{N_row})` の 2 等号、主張
 

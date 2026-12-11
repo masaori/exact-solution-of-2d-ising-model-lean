@@ -97,16 +97,26 @@ private theorem weighted_indicator_is_matching_one (lam chi mu : ℂ)
         _ = 0 := mul_zero _
         _ = matchingOne lam chi mu := by simp [matchingOne, hmatch]
 
+/-- **本文 `def_plus_matching_indicator_of_W_eigenvalue`**。 -/
+noncomputable def plusMatchingIndicatorOfWEigenvalue {r : ℕ}
+    (Fplus : CheckFermi (r + 1)) (lamPlus : (Fin (r + 1) → Fin 2) → ℝ) (lam : ℂ)
+    (e : Fin (r + 1) → Fin 2) : ℂ :=
+  if plusSectorWeight Fplus (CheckFermi.finsetOfWord e) = 1 ∧ (lamPlus e : ℂ) = lam then 1 else 0
+
+/-- **本文 `def_minus_matching_indicator_of_W_eigenvalue`**。 -/
+noncomputable def minusMatchingIndicatorOfWEigenvalue {r : ℕ}
+    (Fminus : HatFermiSetup (r + 1)) (lamMinus : (Fin (r + 1) → Fin 2) → ℝ) (lam : ℂ)
+    (e : Fin (r + 1) → Fin 2) : ℂ :=
+  if minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord e) = 1 ∧ (lamMinus e : ℂ) = lam
+  then 1 else 0
+
 /-- **本文 `multiplicity_of_W_eigenvalue_is_sum_of_matching_ones`**。 -/
 theorem multiplicity_of_W_eigenvalue_is_sum_of_matching_ones {r : ℕ}
     (Fplus : CheckFermi (r + 1)) (Fminus : HatFermiSetup (r + 1))
     (lamPlus lamMinus : (Fin (r + 1) → Fin 2) → ℝ) (lam : ℂ) :
     multiplicityOfWEigenvalueBySectorWeights Fplus Fminus lamPlus lamMinus lam =
-      binaryWordComplexSum r (fun e =>
-        matchingOne lam (plusSectorWeight Fplus (CheckFermi.finsetOfWord e)) (lamPlus e : ℂ)) +
-      binaryWordComplexSum r (fun e =>
-        matchingOne lam (minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord e))
-          (lamMinus e : ℂ)) := by
+      binaryWordComplexSum r (plusMatchingIndicatorOfWEigenvalue Fplus lamPlus lam) +
+      binaryWordComplexSum r (minusMatchingIndicatorOfWEigenvalue Fminus lamMinus lam) := by
   calc
     multiplicityOfWEigenvalueBySectorWeights Fplus Fminus lamPlus lamMinus lam
         = binaryWordComplexSum r (fun e =>
@@ -139,5 +149,8 @@ theorem multiplicity_of_W_eigenvalue_is_sum_of_matching_ones {r : ℕ}
         rcases Fminus.eta_mem (HatFermiSetup.finsetOfBinWord e) with h | h
         · left; exact (minus_sector_weight_by_value_of_hat_eta Fminus _).2 h
         · right; exact (minus_sector_weight_by_value_of_hat_eta Fminus _).1 h
+    -- 準備の c は、第 1 の和では č^λ_ϵ、第 2 の和では ĉ^λ_ϵ である。
+    _ = binaryWordComplexSum r (plusMatchingIndicatorOfWEigenvalue Fplus lamPlus lam) +
+        binaryWordComplexSum r (minusMatchingIndicatorOfWEigenvalue Fminus lamMinus lam) := rfl
 
 end Ising2D

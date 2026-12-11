@@ -196,7 +196,9 @@ export default defineBlocks([
           math(String.raw`n = N_{\mathrm{row}}`),
           " とし、分配関数が ",
           math(String.raw`\mathrm{tr}(W^{N_{\mathrm{row}}})`),
-          " に等しいことと合わせると、有限の ",
+          " に等しいこと（",
+          ref("Z_equals_trace_of_W"),
+          "）と合わせると、有限の ",
           math(String.raw`M_{\mathrm{col}}, N_{\mathrm{row}}`),
           " での ",
           math(String.raw`Z`),
@@ -210,6 +212,7 @@ export default defineBlocks([
       status: "added",
       notes: [
         "2026-12-10: W の全固有値（SML (3.38) と直後の選択則）と有限の Z の 4 項の式（Kaufman の主結果）を求める一連のブロックの道筋として置いた。数値検証は個々のブロックに付ける。",
+        "2026-12-11: Z_equals_trace_of_W を文書順でこの章より前の章 partition_function_projection_and_jordan_wigner へ移したので、(vi) から引いた。",
       ],
     },
   },
@@ -2335,6 +2338,7 @@ W
     kind: "definition",
     title: { tex: String.raw`\check{c}^{\lambda}_\epsilon` },
     labels: ["def_plus_matching_indicator_of_W_eigenvalue"],
+    lean: ["Ising2D.plusMatchingIndicatorOfWEigenvalue"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -2369,6 +2373,7 @@ W
     kind: "definition",
     title: { tex: String.raw`\hat{c}^{\lambda}_\epsilon` },
     labels: ["def_minus_matching_indicator_of_W_eigenvalue"],
+    lean: ["Ising2D.minusMatchingIndicatorOfWEigenvalue"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -4954,6 +4959,7 @@ Z(K_1, K_2) = \tfrac12\,\left((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\right)^{N_{\mat
       notes: [
         "2026-12-10: Kaufman の主結果にあたる、有限の M_col, N_row での Z の 4 項の式。数値検証: sagemath/check/partition_function_four_term_formula/（スピン和の直接計算との比較を含む）。",
         "2026-12-10（置き場の直し）: tr(W^n) の 4 項の式（trace_of_W_power_four_term_formula）を独立の主張にし、このブロックは Z_equals_trace_of_W を引いて Z の形に読む系にした。証明が引く Z_equals_trace_of_W は文書順で後ろ（熱力学極限の部）にある。前係数を c と書いていたのを (2 sinh 2K_2)^{M_col/2}（def_second_transfer_matrix_prefactor）のまま書いた。",
+        "2026-12-11（置き場の直し）: 証明が引く Z_equals_trace_of_W を、文書順でこの章より前の章 partition_function_projection_and_jordan_wigner へ移した。このブロックは章のゴールなので、この章に残した。",
       ],
     },
   },
