@@ -6,3 +6,9 @@ Ising2D.S1plusMat	iH_is_real_symmetric	S_1^{(+)} := i (K_1)_{\mathbb{C}} H_1^{(+
 Ising2D.S2Mat	iH_is_real_symmetric	S_2 := i (K_2^*)_{\mathbb{C}} H_2
 Ising2D.CheckFermiSetup.Qproj	check_joint_eigenspace_decomposition	\check{Q}_\epsilon := \prod_{\mu=1}^{M_{\mathrm{col}}}
 Ising2D.CheckFermi.Qproj	check_joint_eigenspace_decomposition	\check{Q}_\epsilon := \prod_{\mu=1}^{M_{\mathrm{col}}}
+Ising2D.VMinusExplicitInv	V_minus_is_invertible	R^{(-)} :=
+Ising2D.integerDiagonalP	diagonalization_of_A_theta_integer_momentum	Q_\mu :=
+Ising2D.HatFermiSetup.gval	eigenvalues_of_hat_Vprime	\hat{g}(\epsilon) :=
+Ising2D.HatFermiSetup.Qproj	hat_joint_eigenspace_decomposition	\hat{Q}_\epsilon :=
+Ising2D.HatFermiSetup.hatTraceFactorNonzero	hat_varkappa_factorizes_through_zero_mode	\hat\varkappa^{\circ} :=
+Ising2D.HatFermiSetup.hatTraceFactor	trace_of_epsilon_V_minus_via_hat_eigenvalues	\hat\varkappa :=

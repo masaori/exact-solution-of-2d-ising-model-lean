@@ -2677,7 +2677,7 @@ j_{\mathbb R}\theta_{\bar\mu}
     kind: "claim",
     title: { tex: String.raw`H_1^{(-)}, H_2 \text{ と } \hat{Z}, \hat{Y} \text{ の交換関係}` },
     labels: ["commutator_of_H_minus_and_hat_Z_Y"],
-    lean: ["Ising2D.previousSite", "Ising2D.nextSite_previousSite", "Ising2D.nextSite_injective", "Ising2D.nextSiteEquiv", "Ising2D.commutator_H1minus_Z_site", "Ising2D.commutator_H2_integer_Z_site", "Ising2D.commutator_H2_integer_Y_site", "Ising2D.commutator_H1minus_Y_site", "Ising2D.commutator_H2_integerHatZ", "Ising2D.commutator_H2_integerHatY", "Ising2D.commutator_H1minus_integerHatZ", "Ising2D.commutator_H1minus_integerHatY"],
+    lean: ["Ising2D.nextSite_previousSite", "Ising2D.nextSite_injective", "Ising2D.commutator_H1minus_Z_site", "Ising2D.commutator_H2_integer_Z_site", "Ising2D.commutator_H2_integer_Y_site", "Ising2D.commutator_H1minus_Y_site", "Ising2D.commutator_H2_integerHatZ", "Ising2D.commutator_H2_integerHatY", "Ising2D.commutator_H1minus_integerHatZ", "Ising2D.commutator_H1minus_integerHatY"],
     statement: [
       paragraph([
         math(String.raw`\mu \in \hat{\mathcal{M}}`),
@@ -3339,7 +3339,7 @@ Z_jZ_j &= I,\quad Y_jY_j = I
     kind: "claim",
     title: { tex: String.raw`\left(V_1^{(-)}\right)^{1/2} \text{ の可逆性}` },
     labels: ["V1_minus_half_invertible"],
-    lean: ["Ising2D.isUnit_V1minusHalf", "Ising2D.V1minusHalfUnits"],
+    lean: ["Ising2D.isUnit_V1minusHalf"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
@@ -3456,7 +3456,7 @@ T_{V_2}\!\left(T_{\left(V_1^{(-)}\right)^{1/2}}(X)\right)\right)
     kind: "claim",
     title: { tex: String.raw`V^{(-)} \text{ の可逆性}` },
     labels: ["V_minus_factors_invertible"],
-    lean: ["Ising2D.isUnit_VMinus", "Ising2D.VMinusOfTransferUnits"],
+    lean: ["Ising2D.isUnit_VMinus"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 2}`),
@@ -12075,7 +12075,7 @@ e(0) & (\mu = M_{\mathrm{col}})
     kind: "claim",
     title: { tex: String.raw`V^{(-)} \text{ と } \hat\psi \text{ の交換関係}` },
     labels: ["commutation_V_minus_hat_psi"],
-    lean: ["Ising2D.TVMinus_hatPsi_pair", "Ising2D.AMat_hatPmat_eq_hatPmat_hatDmat", "Ising2D.AMat_eq_hatPmat_hatDmat_mul_inv", "Ising2D.hatPmat_inv_mul_hatPmat", "Ising2D.hatDmat"],
+    lean: ["Ising2D.TVMinus_hatPsi_pair", "Ising2D.AMat_hatPmat_eq_hatPmat_hatDmat", "Ising2D.AMat_eq_hatPmat_hatDmat_mul_inv", "Ising2D.hatPmat_inv_mul_hatPmat"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
