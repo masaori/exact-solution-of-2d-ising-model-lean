@@ -7181,5 +7181,207 @@ V^{(+)}y
       ],
     },
   },
-
+  {
+    id: "eigenvalues_of_V_plus_claim_c_value_eigenvalues_and_strict_maximum",
+    kind: "claim",
+    standing: "mainTheorem",
+    title: {
+      tex: String.raw`V^{(+)}\check{Q}_\epsilon = \check\Lambda_\epsilon\check{Q}_\epsilon \text{ and } \max_\epsilon \check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)} = \Lambda^{(1/2)}_{M_{\mathrm{col}}}`,
+    },
+    labels: ["V_plus_eigenvalues_with_c_value_and_strict_maximum"],
+    lean: ["Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        " and ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        ". For ",
+        math(String.raw`V^{(+)} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " of ",
+        ref("def_V_plus"),
+        ", ",
+        math(String.raw`\check{n}_\mu \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " of ",
+        ref("def_check_number_operator"),
+        " (",
+        math(String.raw`\mu \in \check{\mathcal{M}}`),
+        ", ",
+        ref("def_check_index_set"),
+        "), ",
+        math(String.raw`\gamma(\tilde\theta_\mu) \in \mathbb{R}`),
+        " of ",
+        ref("def_gamma_theta"),
+        " (it lives in ",
+        math(String.raw`\mathbb{R}`),
+        " because ",
+        ref("def_arccosh"),
+        " defines the inverse hyperbolic cosine by the real logarithm), ",
+        math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        ", ",
+        math(String.raw`\check{Q}_\epsilon \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " of ",
+        ref("check_joint_eigenspace_decomposition"),
+        " for ",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        ", ",
+        math(String.raw`\check\Lambda_\epsilon \in \mathbb{R}`),
+        " of ",
+        ref("eigenvalues_of_V_plus"),
+        ", and ",
+        math(String.raw`\Lambda^{(1/2)}_{M_{\mathrm{col}}} \in \mathbb{R}`),
+        " of ",
+        ref("def_Lambda_delta_M"),
+        " (these two live in ",
+        math(String.raw`\mathbb{R}`),
+        " because each is a value obtained by putting a sum of the real numbers ",
+        math(String.raw`\gamma(\tilde\theta_\mu)`),
+        " into the real exponential function and multiplying by a real power of ",
+        math(String.raw`2\sinh 2K_2 > 0`),
+        "), the following hold.",
+      ]),
+      list([
+        [
+          math(String.raw`\text{(1)}\quad V^{(+)} = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)`),
+          ". That is, the formula of ",
+          ref("V_plus_eq_c_exp_sum_gamma_check_number_operator"),
+          " holds with ",
+          math(String.raw`c = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}`),
+          ".",
+        ],
+        [
+          math(String.raw`\text{(2)}\quad V^{(+)}\check{Q}_\epsilon = \check\Lambda_\epsilon\check{Q}_\epsilon
+\quad \left(\epsilon \in \{0,1\}^{\check{\mathcal{M}}}\right)`),
+        ],
+        [
+          math(String.raw`\text{(3)}\quad \Lambda^{(1/2)}_{M_{\mathrm{col}}} = \check\Lambda_{(1,\dots,1)}
+= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\right)`),
+        ],
+        [
+          math(String.raw`\text{(4)}\quad \epsilon \neq (1,\dots,1) \ \Longrightarrow\ \check\Lambda_\epsilon < \check\Lambda_{(1,\dots,1)}`),
+          ". In particular, ",
+          math(String.raw`\check\Lambda_{(1,\dots,1)}`),
+          " is the maximum of the family ",
+          math(String.raw`(\check\Lambda_\epsilon)_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}}`),
+          " in the sense of ",
+          ref("def_maximum_value_of_real_family"),
+          ", and in the notation of ",
+          ref("def_max_of_real_family"),
+          " we have ",
+          math(String.raw`\max_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)}`),
+          ".",
+        ],
+      ]),
+    ],
+    proof: [
+      paragraph(["(1)"]),
+      displayMath(
+        String.raw`\begin{aligned}
+V^{(+)}
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\,\check{V}'
+&&(\because\ \blkref{constant_c_value_even_sector}) \\
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\check{X}\right)
+&&(\because\ \blkref{def_check_Vprime}\ \text{:}\ \check{V}' := \exp(\check{X})) \\
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check\psi_\mu^\dagger\,\check\psi_{M_{\mathrm{col}}+1-\mu} - \tfrac12 I\right)\right)
+&&(\because\ \blkref{def_check_Vprime}\ \text{: the definition of}\ \check{X}\ \text{}) \\
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)
+&&(\because\ \blkref{def_check_number_operator}\ \text{:}\ \check{n}_\mu := \check\psi_\mu^\dagger\,\check\psi_{M_{\mathrm{col}}+1-\mu})
+\end{aligned}`,
+      ),
+      paragraph(["(2)"]),
+      displayMath(
+        String.raw`V^{(+)}\check{Q}_\epsilon = \check\Lambda_\epsilon\check{Q}_\epsilon
+\qquad (\because\ \blkref{eigenvalues_of_V_plus}\ \text{(1)})`,
+      ),
+      paragraph(["(3)"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\Lambda^{(1/2)}_{M_{\mathrm{col}}}
+&= \check\Lambda_{\max}
+&&(\because\ \blkref{max_eigenvalue_of_V_plus_simple}\ \text{(1), from the right-hand side to the left-hand side}) \\
+&= \check\Lambda_{(1,\dots,1)}
+&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{(2):}\ \check\Lambda_{\max} := \check\Lambda_{(1,\dots,1)})
+\end{aligned}`,
+      ),
+      paragraph(["and"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check\Lambda_{(1,\dots,1)}
+&= \check\Lambda_{\max}
+&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{(2):}\ \check\Lambda_{\max} := \check\Lambda_{(1,\dots,1)}\ \text{, from the right-hand side to the left-hand side}) \\
+&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\right)
+&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{(2): the value of}\ \check\Lambda_{\max}\ \text{})
+\end{aligned}`,
+      ),
+      paragraph(["hold."]),
+      paragraph([
+        "(4) Let ",
+        math(String.raw`\epsilon \neq (1,\dots,1)`),
+        ".",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check\Lambda_\epsilon
+&< \check\Lambda_{\max}
+&&(\because\ \blkref{max_eigenvalue_of_V_plus_simple}\ \text{(2)}) \\
+&= \check\Lambda_{(1,\dots,1)}
+&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{(2):}\ \check\Lambda_{\max} := \check\Lambda_{(1,\dots,1)})
+\end{aligned}`,
+      ),
+      paragraph([
+        "We show by (1)(2) of ",
+        ref("def_maximum_value_of_real_family"),
+        " that ",
+        math(String.raw`\check\Lambda_{(1,\dots,1)}`),
+        " is the maximum of the family ",
+        math(String.raw`(\check\Lambda_\epsilon)_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}}`),
+        ". (1) For ",
+        math(String.raw`(1,\dots,1) \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " we have ",
+        math(String.raw`\check\Lambda_{(1,\dots,1)} = \check\Lambda_{(1,\dots,1)}`),
+        ". (2) Take ",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        ". If ",
+        math(String.raw`\epsilon = (1,\dots,1)`),
+        ", then",
+      ]),
+      displayMath(
+        String.raw`\check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)}
+\qquad (\because\ \epsilon = (1,\dots,1))`,
+      ),
+      paragraph([
+        "so ",
+        math(String.raw`\check\Lambda_\epsilon \leq \check\Lambda_{(1,\dots,1)}`),
+        ". If ",
+        math(String.raw`\epsilon \neq (1,\dots,1)`),
+        ", then",
+      ]),
+      displayMath(
+        String.raw`\check\Lambda_\epsilon < \check\Lambda_{(1,\dots,1)}
+\qquad (\because\ \text{the chain in the first half of (4)})`,
+      ),
+      paragraph([
+        "so ",
+        math(String.raw`\check\Lambda_\epsilon \leq \check\Lambda_{(1,\dots,1)}`),
+        ". Hence ",
+        math(String.raw`\check\Lambda_{(1,\dots,1)}`),
+        " is the maximum of the family ",
+        math(String.raw`(\check\Lambda_\epsilon)_{\epsilon}`),
+        ", and",
+      ]),
+      displayMath(
+        String.raw`\max_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)}
+\qquad (\because\ \blkref{def_max_of_real_family}\ \text{and}\ \blkref{maximum_value_of_real_family_is_unique})`,
+      ),
+      paragraph(["holds."]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-10-31: 章立ての組み直しで、V^{(+)} の固有値の章のゴールの式を一つの主張として立てた。既存の主張 constant_c_value_even_sector・eigenvalues_of_V_plus・max_eigenvalue_of_V_plus_simple を並べ、V̌'・X̌・ň_μ・Λ̌_ε の定義を代入するだけで、新しい証明は無い。",
+        "2026-11-04: (3) の 5 行の鎖の名前だけの根拠（「eigenvalues_of_V_plus (2)：最大のものは全ての ε_μ = 1 を取ったとき」「Λ̌_ε の定義に ε_μ = 1 を代入」「1 − ½ = ½」「分配法則」）を、主張の二つの等号ごとの 2 本の鎖にした。Λ^{(1/2)}_{M_col} = Λ̌_max（max_eigenvalue_of_V_plus_simple (1) を右辺から左辺へ）= Λ̌_{(1,…,1)}（eigenvalues_of_V_plus (2) の Λ̌_max := Λ̌_{(1,…,1)}）と、Λ̌_{(1,…,1)} = Λ̌_max = (2 sinh 2K_2)^{M_col/2} exp(½Σγ(θ~_μ))（同じ置き方を右辺から左辺へ、eigenvalues_of_V_plus (2) の Λ̌_max の値）である。値の計算（ǧ(1,…,1) = ½Σγ）は eigenvalues_of_V_plus の証明が一ステップ一定理で済ませているので繰り返さない。この置き方は eigenvalues_of_V_plus の証明の中でしか書かれていなかったので、その主張 (2) に Λ̌_max := Λ̌_{(1,…,1)}、Λ̌_min := Λ̌_{(0,…,0)} を書き足した（内容は不変）。(4) の 2 行目の根拠も同じ置き方にした。Lean の Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum の (3) は同じ行の calc 二本で、値の行は Ising2D.checkBigLambda_max_eq。数値検証: sagemath/check/V_plus_eigenvalues_with_c_value_and_strict_maximum/check_goal_chain.sage。",
+        "2026-11-04: (4) の後半の散文「集合 {Λ̌_ε} は有限集合で Λ̌_{(1,…,1)} を含み、他の元は小さいので最大元が存在して max = Λ̌_{(1,…,1)}」が最大値と max を定義せずに使っていたので、定義 def_maximum_value_of_real_family（族の最大値: ある i_0 で x_{i_0} = m、すべての i で x_i ≤ m）・主張 maximum_value_of_real_family_is_unique・記号の定義 def_max_of_real_family を 000_calculation_formulae_00_09.ts に足し、(4) の後半を、Λ̌_{(1,…,1)} が最大値の定義の (1)(2) を満たすこと（(2) は ε = (1,…,1) と ε ≠ (1,…,1) の場合分け。後者は前半の鎖）と、記号の定義で max_ε Λ̌_ε = Λ̌_{(1,…,1)} とする行に書き下した。主張の文にも、最大値と記号 max の定義を引く形で書いた（内容は不変）。有限性は使わないので外した。Lean の Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum に同じ内容の 6 つ目の連言（IsMaxValueOfRealFamily と maxOfRealFamily）を足した。",
+      ],
+    },
+  },
 ]);

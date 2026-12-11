@@ -7,13 +7,13 @@ import { defineNotes, paragraph, math, displayMath, ref } from "../schema.ts";
 //
 // **本文には採用しなかった。** 理由: 承認された章立て案のこの章のゴールの式は、W P^{(+)} = V^{(+)} P^{(+)} と
 // V^{(+)} そのものの指数表示を別々に主張する。本文はその二つを symmetrized_transfer_matrix_on_sectors と
-// V^{(+)} の指数表示は、def_V_plus・def_V1_plus_square_root・V2_exponential_representation
-// の代入で得る。二つを代入して合わせたこの主張は、本文のどこからも使われない。
+// V_plus_exponential_form として持ち、章末の主張 W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form が
+// それらを挙げる。二つを代入して合わせたこの主張は、本文のどこからも使われない。
 
 export default defineNotes([
   {
     id: "note_projection_and_jordan_wigner_claim_V_plus_exponential_form_W_P_plus_exponential_form_not_adopted",
-    targets: ["def_V_plus", "def_V1_plus_square_root", "V2_exponential_representation", "symmetrized_transfer_matrix_on_sectors"],
+    targets: ["V_plus_exponential_form", "symmetrized_transfer_matrix_on_sectors"],
     title: { tex: String.raw`W P^{(+)} \text{ の } H_1^{(+)},\ H_2 \text{ による指数表示}` },
     body: [
       paragraph([

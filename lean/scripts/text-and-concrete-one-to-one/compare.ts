@@ -1,6 +1,6 @@
 // 本文のブロックと具体版の宣言を突き合わせ、一対一でない箇所を一行ずつ標準出力へ書く。check.sh から呼ばれる。
 //
-// 使い方: node compare.ts <Dependencies.lean の書き出し lean.tsv> <本文の content ディレクトリ> <件数の書き出し先>
+// 使い方: node compare.ts <Dependencies.lean の書き出し lean.tsv> <本文の content ディレクトリ> <件数の書き出し先> [<主張の中の定義の一覧>]
 //
 // 本文の側（structured-latex/content/*.ts）:
 //   - 数えるブロックは定義・主張・定理（kind が definition・claim・theorem）である。ブロックの名前はラベルの最初のものとする。
@@ -27,8 +27,9 @@
 //   - 一つのブロックの欄に宣言が二つ以上あるときは（Step ごとの宣言、特殊化した宣言）、全てから依存をたどった和で比べる。
 //   - 主張・定理のブロック B について、B の欄の宣言から証明の依存をたどる。たどった宣言が
 //       ・B 以外のブロックの欄にある宣言なら、そのブロックを Lean の証明が使うブロックに数え、その先はたどらない。
-//       ・B の欄にある宣言か、どの欄にも無い具体版の定理（証明の中の補題）なら、その証明の中へ進む。
-//       ・それ以外（具体版の定義、必要十分版・導出・RoutesNotAdopted の宣言）は、使ったことに数えず、たどらない。
+//       ・B の欄にある宣言か、どの欄にも無い具体版の宣言（証明の中の補題と、補助の定義）なら、その本体の中へ進む。
+//         定義の本体の中の証明（`Units` の構成の逆元の等式など）も、定義を開いて使う証明が使うものに数える。
+//       ・それ以外（必要十分版・導出・RoutesNotAdopted の宣言）は、使ったことに数えず、たどらない。
 //     したがって、本文が引く主張と同じ内容を証明の中の補題として作り直したものは、その主張を使ったことにならない。
 //     必要十分版や導出の定理を特殊化しただけの具体版は、本文が引く主張を使わないことになる。
 //
@@ -36,6 +37,13 @@
 //   NO_CONCRETE_DECLARATION  <ブロック>            欄 `lean` が無い定義・主張・定理
 //   LEAN_FIELD_NOT_CONCRETE_DECLARATION  <ブロック>  <名前>  欄 `lean` の名前が具体版の宣言でない（台帳に載せない）
 //   LEAN_FIELD_SHARED_DECLARATION  <宣言>  <ブロック>  二つ以上のブロックの欄 `lean` に書いた宣言（台帳に載せない）
+//   LEAN_FIELD_CLAIM_NOT_THEOREM  <ブロック>  <宣言>  主張・定理のブロックの欄 `lean` に定理でない宣言（def・abbrev）がある
+//                                                 （台帳に載せない。定義を開くだけで主張を使ったことになるため。定義は定義のブロックの欄に置く）
+//       ただし、本文の主張そのものが記号を `:=` で定める（`trace_of_idempotent` の `\mathrm{im}\,Q := \{Qx \mid x \in \mathbb{C}^n\}` など）
+//       ときは、その記号の具体版の定義はその主張の欄に置く。本文はその記号の出どころとしてその主張を引くので、定義を開くことは主張を使うことである。
+//       この定義は、主張の中の定義の一覧（第 4 引数。lean/claim-statement-definitions.txt）に「宣言<TAB>ラベル<TAB>本文の主張の中の定義の式」の
+//       形で載せたときだけ認める。式は `:=` を含み、そのブロックの主張（statement）の文字列にそのまま現れなければならない。
+//   LEAN_FIELD_CLAIM_DEFINITION_LIST_INVALID  <宣言>  <ラベル>  <理由>  主張の中の定義の一覧の行が、上の条件を満たさない（台帳に載せない）
 //   LEAN_FIELD_DOCSTRING_CONFLICT  <宣言>  <docstring が指すブロック>  欄と docstring が別のブロックを指す（台帳に載せない）
 //   LEAN_FIELD_MISSING_DECLARATION  <ブロック>  <宣言>  docstring がこのブロックを指すのに、どの欄にも無い具体版の宣言（台帳に載せない）
 //   UNKNOWN_LABEL_IN_DOCSTRING  <具体版の宣言>  <語>  docstring の先頭の太字が、本文に無いラベルを指す具体版の宣言（たどり方は他の宣言と同じ）
@@ -48,13 +56,13 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const [leanTsv, contentDir, countsPath] = process.argv.slice(2);
+const [leanTsv, contentDir, countsPath, claimDefinitionsPath] = process.argv.slice(2);
 if (!leanTsv || !contentDir || !countsPath) {
   console.error("使い方: node compare.ts <lean.tsv> <content ディレクトリ> <件数の書き出し先>");
   process.exit(2);
 }
 
-type TextBlock = { name: string; kind: string; file: string; labels: string[]; cites: Set<string>; lean?: string[] };
+type TextBlock = { name: string; kind: string; file: string; labels: string[]; cites: Set<string>; lean?: string[]; statementText: string };
 
 const LAW_FILE_PREFIXES = ["000_calculation_formulae", "002_linear_space_general"];
 const isLawBlock = (b: TextBlock): boolean => LAW_FILE_PREFIXES.some((p) => b.file.startsWith(p));
@@ -63,6 +71,19 @@ const countedKinds = new Set(["definition", "claim", "theorem"]);
 const claimKinds = new Set(["claim", "theorem"]);
 
 // --- 本文 ---------------------------------------------------------------------
+
+/** 主張の木の文字列を全てつなぐ（主張の中の定義の式を探すため）。 */
+function collectStrings(node: unknown, out: string[]): void {
+  if (typeof node === "string") {
+    out.push(node);
+    return;
+  }
+  if (Array.isArray(node)) {
+    for (const x of node) collectStrings(x, out);
+    return;
+  }
+  if (node !== null && typeof node === "object") for (const v of Object.values(node as Record<string, unknown>)) collectStrings(v, out);
+}
 
 /** 証明の木から、参照の宛先と \blkref の宛先を集める。 */
 function collectRefs(node: unknown, out: Set<string>): void {
@@ -97,7 +118,17 @@ for (const f of readdirSync(contentDir).filter((f) => f.endsWith(".ts")).sort())
       const cites = new Set<string>();
       collectRefs(b.proof ?? [], cites);
       collectRefs((b as { statement?: unknown }).statement ?? [], cites);
-      const tb: TextBlock = { name: b.labels[0], kind: b.kind!, file: f, labels: [...b.labels], cites, lean: b.lean ? [...b.lean] : undefined };
+      const strs: string[] = [];
+      collectStrings((b as { statement?: unknown }).statement ?? [], strs);
+      const tb: TextBlock = {
+        name: b.labels[0],
+        kind: b.kind!,
+        file: f,
+        labels: [...b.labels],
+        cites,
+        lean: b.lean ? [...b.lean] : undefined,
+        statementText: strs.join("\n"),
+      };
       blocks.push(tb);
       for (const l of b.labels) blockOfLabel.set(l, tb);
     }
@@ -158,8 +189,25 @@ for (const line of readFileSync(leanTsv, "utf8").split("\n")) {
 }
 for (const [a, b] of pendingUses) decls.get(a)?.uses.push(b);
 
-// 欄 `lean` から対応を決める。
+// 主張の中の定義の一覧（宣言 → ブロック）。条件を満たさない行は LEAN_FIELD_CLAIM_DEFINITION_LIST_INVALID に出し、認めない。
 const fieldRows: string[] = [];
+const claimDefinitions = new Map<string, TextBlock>();
+if (claimDefinitionsPath) {
+  for (const line of readFileSync(claimDefinitionsPath, "utf8").split("\n")) {
+    if (line.trim() === "" || line.startsWith("#")) continue;
+    const [decl = "", label = "", tex = ""] = line.split("\t");
+    const b = blockOfLabel.get(label);
+    const d = decls.get(decl);
+    const bad = (why: string) => fieldRows.push(`LEAN_FIELD_CLAIM_DEFINITION_LIST_INVALID\t${decl}\t${label}\t${why}`);
+    if (!b || !claimKinds.has(b.kind)) bad("ラベルが本文の主張・定理のブロックでない");
+    else if (!b.lean?.includes(decl)) bad("宣言がそのブロックの欄 lean に無い");
+    else if (!d || d.theorem) bad("宣言が定理でない宣言（def・abbrev）でない");
+    else if (!tex.includes(":=")) bad("本文の主張の中の定義の式が := を含まない");
+    else if (!b.statementText.includes(tex)) bad("本文の主張の中の定義の式がそのブロックの主張に無い");
+    else claimDefinitions.set(decl, b);
+  }
+}
+// 欄 `lean` から対応を決める。
 const fieldOwner = new Map<string, TextBlock>();
 const fieldStarts = new Map<TextBlock, Decl[]>();
 for (const b of blocks) {
@@ -178,6 +226,7 @@ for (const b of blocks) {
       continue;
     }
     fieldOwner.set(n, b);
+    if (claimKinds.has(b.kind) && !d.theorem && claimDefinitions.get(n) !== b) fieldRows.push(`LEAN_FIELD_CLAIM_NOT_THEOREM\t${b.name}\t${n}`);
     if (d.docBlock && d.docBlock !== b) fieldRows.push(`LEAN_FIELD_DOCSTRING_CONFLICT\t${n}\t${d.docBlock.name}`);
     d.block = b;
     starts.push(d);
@@ -206,7 +255,7 @@ function usedBlocks(b: TextBlock, starts: Decl[]): Set<TextBlock> {
         used.add(u.block);
         continue;
       }
-      if (u.theorem) stack.push(u);
+      stack.push(u);
     }
   }
   return used;

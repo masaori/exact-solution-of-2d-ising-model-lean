@@ -645,6 +645,271 @@ T_B(I)
     },
   },
   {
+    id: "finite_matrix_claim_nonzero_kernel_iff_determinant_zero_two_by_two",
+    kind: "claim",
+    title: { tex: String.raw`2 \times 2 \text{ matrix: sending a non-} 0 \text{ vector to } 0 \text{ is equivalent to the determinant being } 0 \text{}` },
+    labels: ["nonzero_kernel_iff_det_zero_two_by_two"],
+    lean: ["Ising2D.exists_ne_zero_mulVec_eq_zero_iff_det_fin_two"],
+    statement: [
+      paragraph([
+        "For ",
+        math(String.raw`B \in \mathrm{Mat}(2,\mathbb{C})`),
+        ",",
+      ]),
+      displayMath(String.raw`\left(\exists\, v \in \mathbb{C}^2,\quad v \neq 0 \ \text{and}\ Bv = 0\right)
+\iff \det B = 0`),
+      paragraph([
+        "holds. The product ",
+        math(String.raw`Bv`),
+        " is given by ",
+        ref("mat_mult"),
+        ", and ",
+        math(String.raw`\det B`),
+        " by ",
+        ref("def_det_two_by_two"),
+        ".",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "(Only if) Suppose that ",
+        math(String.raw`v = (v_1, v_2)^{\mathsf T} \in \mathbb{C}^2`),
+        " satisfies ",
+        math(String.raw`v \neq 0`),
+        " and ",
+        math(String.raw`Bv = 0`),
+        ". By ",
+        ref("mat_mult"),
+        ", ",
+        math(String.raw`(Bv)_1 = B_{11}v_1 + B_{12}v_2`),
+        " and ",
+        math(String.raw`(Bv)_2 = B_{21}v_1 + B_{22}v_2`),
+        ".",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\det B \cdot v_1
+&= \left(B_{11}B_{22} - B_{12}B_{21}\right)v_1
+   &&\bigl(\because \blkref{def_det_two_by_two}\bigr) \\
+&= B_{11}B_{22}v_1 - B_{12}B_{21}v_1
+   &&\bigl(\because \text{distributivity}\bigr) \\
+&= B_{22}B_{11}v_1 - B_{12}B_{21}v_1
+   &&\bigl(\because \mathbb{C}\text{: commutativity of multiplication}\bigr) \\
+&= B_{22}B_{11}v_1 - B_{12}B_{21}v_1 + \left(B_{22}B_{12}v_2 - B_{22}B_{12}v_2\right)
+   &&\bigl(\because x - x = 0\ (x := B_{22}B_{12}v_2)\bigr) \\
+&= B_{22}B_{11}v_1 - B_{12}B_{21}v_1 + \left(B_{22}B_{12}v_2 - B_{12}B_{22}v_2\right)
+   &&\bigl(\because \mathbb{C}\text{: commutativity of multiplication}\bigr) \\
+&= B_{22}B_{11}v_1 + B_{22}B_{12}v_2 - B_{12}B_{21}v_1 - B_{12}B_{22}v_2
+   &&\bigl(\because \mathbb{C}\text{: commutativity and associativity of addition}\bigr) \\
+&= B_{22}\left(B_{11}v_1 + B_{12}v_2\right) - B_{12}\left(B_{21}v_1 + B_{22}v_2\right)
+   &&\bigl(\because \text{distributivity}\bigr) \\
+&= B_{22}(Bv)_1 - B_{12}(Bv)_2
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= B_{22}\cdot 0 - B_{12}\cdot 0
+   &&\bigl(\because Bv = 0\bigr) \\
+&= 0
+   &&\bigl(\because \mathbb{C}\text{: the arithmetic operations}\bigr)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+\det B \cdot v_2
+&= \left(B_{11}B_{22} - B_{12}B_{21}\right)v_2
+   &&\bigl(\because \blkref{def_det_two_by_two}\bigr) \\
+&= B_{11}B_{22}v_2 - B_{12}B_{21}v_2
+   &&\bigl(\because \text{distributivity}\bigr) \\
+&= B_{11}B_{22}v_2 - B_{21}B_{12}v_2
+   &&\bigl(\because \mathbb{C}\text{: commutativity of multiplication}\bigr) \\
+&= B_{11}B_{22}v_2 - B_{21}B_{12}v_2 + \left(B_{11}B_{21}v_1 - B_{11}B_{21}v_1\right)
+   &&\bigl(\because x - x = 0\ (x := B_{11}B_{21}v_1)\bigr) \\
+&= B_{11}B_{22}v_2 - B_{21}B_{12}v_2 + \left(B_{11}B_{21}v_1 - B_{21}B_{11}v_1\right)
+   &&\bigl(\because \mathbb{C}\text{: commutativity of multiplication}\bigr) \\
+&= B_{11}B_{21}v_1 + B_{11}B_{22}v_2 - B_{21}B_{11}v_1 - B_{21}B_{12}v_2
+   &&\bigl(\because \mathbb{C}\text{: commutativity and associativity of addition}\bigr) \\
+&= B_{11}\left(B_{21}v_1 + B_{22}v_2\right) - B_{21}\left(B_{11}v_1 + B_{12}v_2\right)
+   &&\bigl(\because \text{distributivity}\bigr) \\
+&= B_{11}(Bv)_2 - B_{21}(Bv)_1
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= B_{11}\cdot 0 - B_{21}\cdot 0
+   &&\bigl(\because Bv = 0\bigr) \\
+&= 0
+   &&\bigl(\because \mathbb{C}\text{: the arithmetic operations}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "Since ",
+        math(String.raw`v \neq 0`),
+        ", there is ",
+        math(String.raw`i \in \{1, 2\}`),
+        " with ",
+        math(String.raw`v_i \neq 0`),
+        ". The chain above for that ",
+        math(String.raw`i`),
+        " gives ",
+        math(String.raw`\det B \cdot v_i = 0`),
+        ". Since ",
+        math(String.raw`\mathbb{C}`),
+        " is a field (",
+        ref("complex_numbers_form_a_field"),
+        ") and hence has no zero divisors, ",
+        math(String.raw`\det B = 0`),
+        " or ",
+        math(String.raw`v_i = 0`),
+        ", and the latter contradicts ",
+        math(String.raw`v_i \neq 0`),
+        ". Hence ",
+        math(String.raw`\det B = 0`),
+        ".",
+      ]),
+      paragraph([
+        "(If) Suppose ",
+        math(String.raw`\det B = 0`),
+        ". According to whether the first row ",
+        math(String.raw`(B_{11}, B_{12})`),
+        " and the second row ",
+        math(String.raw`(B_{21}, B_{22})`),
+        " of ",
+        math(String.raw`B`),
+        " are zero, we split into the following three cases. The three cases do not overlap and exhaust all ",
+        math(String.raw`B`),
+        ".",
+      ]),
+      paragraph([
+        "The case where the first row is nonzero (",
+        math(String.raw`(B_{11}, B_{12}) \neq (0, 0)`),
+        "). Put ",
+        math(String.raw`v := (B_{12},\ -B_{11})^{\mathsf T}`),
+        ". Since ",
+        math(String.raw`B_{12} \neq 0`),
+        " or ",
+        math(String.raw`-B_{11} \neq 0`),
+        ", we have ",
+        math(String.raw`v \neq 0`),
+        ".",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(Bv)_1
+&= B_{11}B_{12} + B_{12}\left(-B_{11}\right)
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= B_{11}B_{12} - B_{12}B_{11}
+   &&\bigl(\because \mathbb{C}\text{: the arithmetic operations}\bigr) \\
+&= B_{11}B_{12} - B_{11}B_{12}
+   &&\bigl(\because \mathbb{C}\text{: commutativity of multiplication}\bigr) \\
+&= 0
+   &&\bigl(\because x - x = 0\bigr)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+(Bv)_2
+&= B_{21}B_{12} + B_{22}\left(-B_{11}\right)
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= B_{21}B_{12} - B_{22}B_{11}
+   &&\bigl(\because \mathbb{C}\text{: the arithmetic operations}\bigr) \\
+&= B_{12}B_{21} - B_{11}B_{22}
+   &&\bigl(\because \mathbb{C}\text{: commutativity of multiplication}\bigr) \\
+&= -\left(B_{11}B_{22} - B_{12}B_{21}\right)
+   &&\bigl(\because \mathbb{C}\text{: the arithmetic operations}\bigr) \\
+&= -\det B
+   &&\bigl(\because \blkref{def_det_two_by_two}\bigr) \\
+&= -0
+   &&\bigl(\because \det B = 0\bigr) \\
+&= 0
+   &&\bigl(\because \mathbb{C}\text{: the arithmetic operations}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "The case where the first row is zero and the second row is nonzero (",
+        math(String.raw`B_{11} = B_{12} = 0`),
+        " and ",
+        math(String.raw`(B_{21}, B_{22}) \neq (0, 0)`),
+        "). Put ",
+        math(String.raw`v := (B_{22},\ -B_{21})^{\mathsf T}`),
+        ". Since ",
+        math(String.raw`B_{22} \neq 0`),
+        " or ",
+        math(String.raw`-B_{21} \neq 0`),
+        ", we have ",
+        math(String.raw`v \neq 0`),
+        ".",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(Bv)_1
+&= B_{11}B_{22} + B_{12}\left(-B_{21}\right)
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= 0\cdot B_{22} + 0\cdot\left(-B_{21}\right)
+   &&\bigl(\because B_{11} = B_{12} = 0\bigr) \\
+&= 0
+   &&\bigl(\because \mathbb{C}\text{: the arithmetic operations}\bigr)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+(Bv)_2
+&= B_{21}B_{22} + B_{22}\left(-B_{21}\right)
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= B_{21}B_{22} - B_{22}B_{21}
+   &&\bigl(\because \mathbb{C}\text{: the arithmetic operations}\bigr) \\
+&= B_{21}B_{22} - B_{21}B_{22}
+   &&\bigl(\because \mathbb{C}\text{: commutativity of multiplication}\bigr) \\
+&= 0
+   &&\bigl(\because x - x = 0\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "The case where both rows are zero (",
+        math(String.raw`B_{11} = B_{12} = B_{21} = B_{22} = 0`),
+        "). Put ",
+        math(String.raw`v := (1,\ 0)^{\mathsf T}`),
+        ". Since ",
+        math(String.raw`1 \neq 0`),
+        ", we have ",
+        math(String.raw`v \neq 0`),
+        ".",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(Bv)_1
+&= B_{11}\cdot 1 + B_{12}\cdot 0
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= 0\cdot 1 + 0\cdot 0
+   &&\bigl(\because B_{11} = B_{12} = 0\bigr) \\
+&= 0
+   &&\bigl(\because \mathbb{C}\text{: the arithmetic operations}\bigr)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+(Bv)_2
+&= B_{21}\cdot 1 + B_{22}\cdot 0
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= 0\cdot 1 + 0\cdot 0
+   &&\bigl(\because B_{21} = B_{22} = 0\bigr) \\
+&= 0
+   &&\bigl(\because \mathbb{C}\text{: the arithmetic operations}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "In every case there is ",
+        math(String.raw`v \in \mathbb{C}^2`),
+        " with ",
+        math(String.raw`v \neq 0`),
+        " and ",
+        math(String.raw`Bv = 0`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-01: eigenvector_of_A_theta_tilde の Step 1 が「λ が固有値であることは det(A(θ) − λI) = 0 と同値」を証明なしに使っていたので、その中身として足した。一般の n×n の行列式の理論（余因子展開・乗法性）は使わず、2×2 の成分計算だけで示す。",
+        "数値検証: sagemath/check/nonzero_kernel_iff_det_zero_two_by_two/。",
+      ],
+    },
+  },
+  {
     id: "finite_matrix_definition_adjugate_two_by_two",
     kind: "definition",
     title: { tex: String.raw`2 \times 2 \text{ matrix adjugate}` },

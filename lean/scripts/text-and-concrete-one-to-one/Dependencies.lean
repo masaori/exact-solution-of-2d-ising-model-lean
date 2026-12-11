@@ -9,7 +9,7 @@
   具体版なら `1`、そうでなければ `0`。docstring の先頭の太字は、docstring が `**` で始まるときの最初の `**…**` の中身
   （タブと改行は空白に替える）で、無ければ空。
 - `USES  <宣言>  <使う宣言>`
-  定理の証明（本体）が直接使う Ising2D の宣言。定理でない宣言の本体は見ない（本文の証明が引く主張と比べるのは証明だからである）。
+  宣言の本体（定理なら証明、定義なら定義の式）が直接使う Ising2D の宣言。
   自動生成の補助（`._proof_1`・`.match_1` など）の本体が使うものも、それを生んだ宣言が使うものに数える。
 -/
 import Ising2D
@@ -109,9 +109,8 @@ def leadingBold (doc : String) : String :=
     let r := rootDecl env n
     unless inIsing r do continue
     roots := roots.insert r
-    let some rci := env.find? r | continue
-    unless rci matches .thmInfo _ do continue
-    -- 定理とその自動生成の補助の本体だけを見る。
+    -- 定理と定義（とその自動生成の補助）の本体を見る。定義の本体の中の証明（`Units` の構成の逆元の等式など）も、
+    -- 定義を開いて使う定理が使うものに数えるため、定義の分も書き出す（たどるかは compare.ts が決める）。
     let some v := ci.value? (allowOpaque := true) | continue
     let mut s := uses.getD r {}
     for d in v.getUsedConstants do

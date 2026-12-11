@@ -9,8 +9,8 @@
   - `def_gamma1_gamma2_of_theta`（`γ_1(θ), γ_2(θ)` と `A(θ)` の成分表示）
   - `gamma_2_theta_tilde_nonzero`（**半整数運動量では `γ_2(θ~_μ) ≠ 0` が常に成り立つ**）
   - `relation_of_gamma_2_theta_tilde`（`γ_2(−θ~) = −conj(γ_2(θ~))` と根号の確定）
-  - `eigenvector_of_A_theta_tilde`（固有値の明示式と固有ベクトル）
-  - `det_A_theta_tilde`（`γ_1² + γ_2γ_2(−) = 1`、`γ_1² = 1 + |γ_2|²`）
+  - `eigenvector_of_A_theta_tilde`（固有値 `λ_{±,μ}` と固有ベクトル）
+  - `det_A_theta_tilde`（`det A(θ~) = 1`、`γ_1² + γ_2γ_2(−) = 1`、`λ_+λ_- = 1`）
   - `gamma1_gt_1_theta_tilde`（`γ_1(θ~_μ) > 1`）
   - `def_gamma_theta`（`γ(θ) := arccosh γ_1(θ)` の `θ = θ~_μ` での値。`cosh γ = γ_1`）
   - `gamma_theta_tilde_mu_positive`（`γ(θ~_μ) > 0`。証明の鎖 `γ_1 = cosh γ = cosh 0 = … = 1` の各行は check_05 の (1)(5)）/ `lambda_eq_exp_gamma_theta_tilde`（`λ_± = e^{±γ}`）
@@ -55,8 +55,8 @@ A(θ)   = [[γ_1(θ), γ_2(θ)], [−γ_2(−θ), γ_1(θ)]]
 |---|---------|---------|-----------|------|
 | 01 | check_01_gamma2_tilde_nonzero.sage | (a) 全 `M, μ, K` で `|γ_2(θ~_μ)|` が 0 から離れている（全体最小 `1.6e-1`）、(b) 対比: 同じ `K` でも整数運動量 `θ = 2π` は臨界点で `|γ_2| ~ 1e-16`、(c) `sin θ~_μ = 0` となる `(M, μ)`（`M ≤ 40` 全探索）では必ず `cos θ~_μ = −1` | PASS | run-log.txt |
 | 02 | check_02_relation_of_gamma2.sage | `γ_2(−θ~) = −conj(γ_2(θ~))`、積 `= −|γ_2|²`、`arg = π`、`sqrt(−積) = |γ_2|`、`sqrt(積) = i|γ_2|` | PASS | 残差 ≤ 4e-15 |
-| 03 | check_03_eigen_and_diagonalization.sage | 固有ベクトル `A v_± = λ_± v_±`、`det P̌_μ` の明示式、`A = P̌ Ď P̌^{-1}` | PASS | 残差 ≤ 2e-12、`min|det P̌| = 6.25e-2` |
-| 04 | check_04_det_and_gamma1.sage | `γ_1² + γ_2γ_2(−) = 1`、`γ_1² = 1 + |γ_2|²`、`γ_1² − 1 = |γ_2|²`、`min(γ_1 − 1) > 0` | PASS | 残差 ≤ 1.4e-12、`min(γ_1 − 1) ≥ 1.3e-2` |
+| 03 | check_03_eigen_and_diagonalization.sage | 特性方程式、固有ベクトル `A v_± = λ_± v_±`、Sage の固有値集合との一致、`det P̌_μ` の明示式、`A = P̌ Ď P̌^{-1}` | PASS | 残差 ≤ 2e-12、`min|det P̌| = 6.25e-2` |
+| 04 | check_04_det_and_gamma1.sage | `det A(θ~) = 1`、`γ_1² + γ_2γ_2(−) = 1`、`λ_+λ_- = 1`、`γ_1² − 1 = |γ_2|²`、`min(γ_1 − 1) > 0` | PASS | 残差 ≤ 1.4e-12、`min(γ_1 − 1) ≥ 1.3e-2` |
 | 05 | check_05_gamma_and_exp.sage | `cosh γ = γ_1`、`sinh γ = |γ_2|`、`λ_± = e^{±γ}`、`min γ(θ~_μ) > 0`、`cosh 0 = 1` の鎖の各行（厳密）。対比として整数運動量 `θ = 2π` の `γ` も表示 | PASS | 残差 ≤ 1e-12、`min γ(θ~_μ) ≥ 3.0e-1` |
 | 06 | check_06_quotient_chains.sage | `diagonalization_check_P_D` の Step 1（`M_col ≥ 2 ≥ 1`、`ι(M_col) ≥ 1 > 0`、`√M_col > 0`、`2_ℂ = (2,0)` の第 1 成分、一般の点で `u, d ≠ 0`）と Step 2 の商の鎖（第 1 成分 `c x = x/d` の 5 行、第 2 成分 `c b = 1_ℂ/u` の 13 行。`def_complex_quotient` の `z w^{-1}` と体の公理・逆元を 1 行に 1 つずつ）。`s, b, x` を不定元にした QQ(i) 上の有理関数体で一行ずつ。実際の値の `u ≠ 0`（M_col = 2..8）、否定の対照 3 件（`cb ≠ d^{-1}`、`(ub)^{-1} ≠ u^{-1}b`、`cb ≠ u`） | PASS | 54/54、厳密 |
 | 07 | check_07_det_chain.sage | `diagonalization_check_P_D` の Step 1 の `c = 1_ℂ/d = 1_ℂd^{-1} = d^{-1}`（3 行）、Step 3 の前置き (a) `s s = ℓ`（5 行。実際の `M_col = 2..8` で `AA`/`QQbar`）・(b) `ℓ, 2_ℂℓ, q ≠ 0`・(c) `1_ℂ + 1_ℂ = 2_ℂ`（4 行）・(d) `d u = 2_ℂ q`（12 行）と、`det P̌_μ = (-ρ)/q` の 29 行の鎖（`def_complex_quotient`・`def_complex_difference`・`multiply_by_minus_one`・体の公理・逆元を 1 行に 1 つずつ）。鎖は `s, b, ρ` を不定元にした QQ(i) 上の有理関数体で `ℓ = s s` と置いて一行ずつ。否定の対照 3 件（`(-ρ)/(4ℓb)`、符号、`du ≠ q`）、`b = -conj(a)`・`r = |a| = |b|` を満たす値での `det ≠ 0`（M_col = 2..8 の 35 組） | PASS | 160/160、厳密 |

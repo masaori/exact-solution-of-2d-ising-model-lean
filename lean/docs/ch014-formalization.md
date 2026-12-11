@@ -73,7 +73,7 @@
 | **`Ising2D.TVPlus_checkZ_checkY`** | **章の結論** `(T_{(V^{(+)})}(Ž_μ), T_{(V^{(+)})}(Y̌_μ)) = (Ž_μ, Y̌_μ) A(θ~_μ)`（(z)・(y) の鎖を 2 列に並べる 8 行の鎖。`mat_mult_associative`・組と数の列の積の約束・`mat_mult`・`β_j` の成分・`def_pair_of_matrices_times_two_by_two_matrix` の行を経て `factorization_of_A_thetaTilde` を当てる） | **`T_V_plus_check_Z_Y`** |
 | `Ising2D.TVPlus_checkZ_checkY_of_necSuf` | 上を必要十分版 `NecSuf.actsBy_TV_sandwich` の特殊化として得たもの（`ClaimTVPlusActionFromNecSuf.lean`） | 同上 |
 | `Ising2D.TVPlus_checkZ_checkY_components` | 上を 2 本の等式（成分の形）で書いた版 | 同上 |
-| `Ising2D.T_V_plus_check_Z_Y_via_B1_B2_B1`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimTVPlusCheckZYViaB1B2B1.lean`、参照用ノート） | 参照用へ移した複合主張: `V^{(+)} X (V^{(+)})^{-1} = T_{(V^{(+)})}(X)`（`X = Ž_μ, Y̌_μ`）と、`(Ž_μ, Y̌_μ)` への作用行列が `A(θ~_μ)` かつ `B_1(θ~_μ) B_2 B_1(θ~_μ)` であること（既存の主張を並べたもの） | `T_V_plus_check_Z_Y_via_B1_B2_B1` （参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
+| `Ising2D.T_V_plus_check_Z_Y_via_B1_B2_B1`（`ClaimTVPlusCheckZYViaB1B2B1.lean`） | 章「離散 Fourier 変換による 2×2 行列 A(θ~_μ) への帰着」の章末の主張: `V^{(+)} X (V^{(+)})^{-1} = T_{(V^{(+)})}(X)`（`X = Ž_μ, Y̌_μ`）と、`(Ž_μ, Y̌_μ)` への作用行列が `A(θ~_μ)` かつ `B_1(θ~_μ) B_2 B_1(θ~_μ)` であること（既存の主張を並べたもの） | `T_V_plus_check_Z_Y_via_B1_B2_B1` |
 
 ### 必要十分版
 
