@@ -30,7 +30,4 @@ theorem H1minus_eq_add (r : ℕ) :
       Fin.ext (by rw [nextSite_val_of_last hlast]; rfl)
     rw [lastSign_of_last hlast, hnext, one_smul]
 
-/-- 符号一般形との定義上の一致。 -/
-theorem H1minus_eq_H1 (M : ℕ) : H1minus M = H1 M 1 := rfl
-
 end Ising2D

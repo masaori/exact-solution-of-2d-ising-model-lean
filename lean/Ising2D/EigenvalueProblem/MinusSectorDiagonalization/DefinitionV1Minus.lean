@@ -10,9 +10,4 @@ namespace Ising2D
 noncomputable def V1minus (M : ℕ) (K1 : ℝ) : TensorPow M :=
   matExp ((Complex.I * (K1 : ℂ)) • H1minus M)
 
-/-- 補助の符号一般形と本文の具体形の一致。 -/
-theorem V1minus_eq_V1pm (M : ℕ) (K1 : ℝ) :
-    V1minus M K1 = V1pm M (K1 : ℂ) 1 := by
-  rw [V1minus, V1pm, H1minus_eq_H1]
-
 end Ising2D

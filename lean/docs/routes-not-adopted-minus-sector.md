@@ -23,7 +23,12 @@
 | `RoutesNotAdopted/MinusSector/TheoremCEqualsCPlus.lean` | `c_equals_c_plus` | 本文は `c(M) = c_+(M)` を使わず、挟み撃ちで閉形式へ移る |
 | `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean` | `epsilon_is_sign_flip_permutation`・`abs_vector_moves_to_even_sector`・`c_minus_le_c_plus`・`c_equals_c_plus` | 上の四つのファイルが必要十分版 `NecSuf/PermSector.lean`・`NecSuf/PermMatrix.lean` の特殊化であることを述べる導出 |
 
+| 参照用のファイル | 主張 | 残す理由 |
+| --- | --- | --- |
+| `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimH1V1MinusGeneralSignEquivalence.lean` | `H_1^{(−)}` と `V_1^{(−)}` を符号一般形へ読み替える補助等式 | 本文の主張に含まれず、後続の証明も使わない |
+
 ## 消したファイル
+
 
 次のファイルは、新しい章の具体版と同じ主張を述べていたので削除した（拡張子を除いたモジュールの名前で書く）。
 削除したファイルを import していたのはライブラリの入口 `Ising2D.lean` と、削除した同士だけである。

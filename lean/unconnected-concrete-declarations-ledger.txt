@@ -1,7 +1,5 @@
 # 二つの最終定理 Ising2D.onsager_exact_solution_end_to_end と Ising2D.transfer_matrix_full_spectrum_end_to_end の依存に入らない具体版の宣言の既知の一覧。scripts/connection-to-final-theorem/check.sh が読む。
 # 行は減らすだけにする。繋いだか消した宣言の行は同じ回に消す。
-Ising2D.H1minus_eq_H1
-Ising2D.V1minus_eq_V1pm
 Ising2D.integerMomentum_self_conjugate_iff
 Ising2D.integerMomentum_theta_pi_mode
 Ising2D.integer_conjugate_exponent_real
