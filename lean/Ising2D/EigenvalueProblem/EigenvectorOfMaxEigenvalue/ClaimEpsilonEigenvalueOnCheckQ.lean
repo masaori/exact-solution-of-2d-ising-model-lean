@@ -16,7 +16,7 @@
 | --- | --- |
 | (1) `∃! η_ε ∈ {±1}, ε Q̌_ε = η_ε Q̌_ε` | `Ising2D.CheckFermi.eta` / `eta_mem` / `epsilon_mul_Qproj` / `eta_unique` |
 | (1) の鎖: `Q̌_ε q = q`（4 行）・`Q̌_ε(εq) = εq`（4 行）・`q = (ηη)q`（7 行）・`(ηη − 1)q = O`（4 行）・`(η − 1)(η + 1) = 0`（12 行）・`(εQ̌_ε)x = (ηQ̌_ε)x`（9 行）・列ごとの `εQ̌_ε = ηQ̌_ε`（7 行）・一意性（6 行） | `exists_eta_with_generator`・`Qproj_mulVec_generator`・`Qproj_mulVec_epsilon_mulVec_generator`・`generator_eq_eta_mul_eta_smul`・`eta_mul_eta_sub_one_smul_generator`・`eta_mem_of_mul_self_sub_one`・`epsilon_mul_Qproj_mulVec`・`epsilon_mul_Qproj_eq_smul_of_mulVec`・`smul_generator_eq_eta_smul`（各 calc が人手の鎖と同じ行。`mat_mult_associative` の行は、Lean の数ベクトルが 1 列の行列でないので `Conf M` の数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow`。ただし `Qproj_mulVec_generator` の行は mathlib の `Matrix.mulVec_mulVec` で、理由はその証明の注にある） |
-| (2) の冒頭: `im Q̌_ε` の `0` でない元 `q` を取り、冪等性で `Q̌_ε q = q`、5 行の鎖で `εq = η_ε q` | `eta_insert` の冒頭（`q` は `exists_ne_zero_mem_range_Qproj` の `q = Q̌_ε x`。1 次元性は使わない）・`Qproj_mulVec_generator`・`epsilon_mulVec_generator_eq_eta_smul` |
+| (2) の冒頭: `im Q̌_ε` の `0` でない元 `q` を取り、冪等性で `Q̌_ε q = q`、5 行の鎖で `εq = η_ε q` | `eta_insert` の冒頭（`q` は `exists_Qproj_spanning_vector` の `q = Q̌_ε x`）・`Qproj_mulVec_generator`・`epsilon_mulVec_generator_eq_eta_smul` |
 | (2) Step 1: `ň_μ q = 0`（4 行）・`ψ̌_{M+1−μ}(ψ̌_μ^† q) = q`（6 行）・背理法（3 行）で `ψ̌_μ^† q ≠ 0` | `nOp_mulVec_generator_eq_zero`・`ann_mulVec_cre_mulVec_generator`・`cre_mulVec_generator_ne_zero` |
 | (2) Step 2 の前半: `ň_μψ̌_μ^† = ψ̌_μ^†`（13 行）・`R_μ^{(ε(μ))} = I − ň_μ`・`R_μ^{(ε'(μ))} = ň_μ`（2 行ずつ）・`ν ≠ μ` で `R_ν^{(ε'(ν))} = R_ν^{(ε(ν))}`・`XR_ν^{(δ(ν))} = R_ν^{(δ(ν))}X`（`X(I − ň_ν) = (I − ň_ν)X` と `δ(ν) = 1`・`δ(ν) = 0` の 5 行ずつ）と、その `X → ň_κ`・`X → R_κ^{(δ(κ))}`・`X → ψ̌_μ^†`（`R_ν^{(e)}` は `rFactor`、`ε(ν)` は `epsVal`、`R_ν^{(ε(ν))}` は `defFactor`。`CheckFermiInput.lean`） | `nOp_mul_cre`・`defFactor_of_notMem`・`defFactor_of_mem`・`defFactor_insert_of_ne`・`commute_defFactor_of_commute`・`nOp_mul_defFactor`・`defFactor_mul_defFactor`・`cre_mul_defFactor_of_ne`（必要十分版の特殊化は `nOp_mul_cre_of_necSuf`（`NecSuf.num_mul_cre'`）・`commute_defFactor_of_commute_of_necSuf`（`NecSuf.commute_defFactor_of_commute'`）） |
 | (2) Step 2 の後半: `Π' := ∏_{ν≠μ}R_ν^{(ε(ν))}` と `ψ̌_μ^†Π' = Π'ψ̌_μ^†`、`R_μ^{(ε(μ))} q = q`（5 行）・`Π'q = q`（6 行）・`Q̌_{ε'}(ψ̌_μ^† q) = ψ̌_μ^† q`（11 行）の 3 本の鎖（`def_product_over_check_index_set` の行は `rfl` の段） | `cre_mul_omittingDefFactor`・`defFactor_mulVec_generator_of_notMem`・`omittingDefFactor_mulVec_generator`・`omittingDefFactor_insert`・`Qproj_insert_mulVec_cre_mulVec_generator`（`Π'` は `def_finite_product_of_matrices_omitting_one_index` の `Mat(2^M, ℂ)` の場合 `finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T)`、人手の `M_col` が Lean の `r + 2`。`ψ̌_μ^†Π' = Π'ψ̌_μ^†` は `matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow`、因子を末尾へ運ぶ行は `moving_one_factor_of_finite_product_to_the_end_tensorPow`。必要十分版の特殊化は `*_of_necSuf`） |
@@ -655,27 +655,14 @@ theorem Qproj_insert_mulVec_cre_mulVec_of_notMem {T : Finset (Fin M)} {μ : Fin 
   · exact F.Qproj_insert_mulVec_cre_mulVec_generator
       (F.omittingDefFactor_mulVec_generator (F.defFactor_mulVec_generator_of_notMem hμ hn) hqfix)
 
-/-- 人手の (2) の冒頭の「`im Q̌_ε` の `0` でない元を 1 つ取る」: `Q̌_ε x = q`・`q ≠ 0` なる `q`。
-`im Q̌_ε` の 1 次元性は使わず、`Q̌_ε ≠ 0`（`Qproj_ne_zero`。`tr Q̌_ε = 1` から）の `0` でない第 `j` 列 `q := Q̌_ε e_j` を取る
-（`e_j` は `I` の第 `j` 列。`Q̌_ε e_j` の第 `i` 成分は `Q̌_ε` の `(i, j)` 成分）。 -/
-theorem exists_ne_zero_mem_range_Qproj (T : Finset (Fin M)) :
-    ∃ q : Conf M → ℂ, q ≠ 0 ∧ ∃ x : Conf M → ℂ, F.Qproj T *ᵥ x = q := by
-  obtain ⟨i, j, hij⟩ : ∃ i j, F.Qproj T i j ≠ 0 := by   -- `Q̌_ε ≠ 0` なので `0` でない成分がある
-    by_contra hc
-    push_neg at hc
-    exact F.Qproj_ne_zero T (by ext i j; simp [hc i j])
-  refine ⟨F.Qproj T *ᵥ Pi.single j 1, fun h => hij ?_, Pi.single j 1, rfl⟩
-  have := congrFun h i
-  simpa [Matrix.mulVec_single_one] using this           -- 第 `i` 成分は `Q̌_ε` の `(i, j)` 成分
-
 /-- **原文 (2)**: `μ ∉ T`（`ε(μ) = 0`）なら `η_{ε[μ→1]} = -η_ε`（`ε[μ→1]` は Lean の `insert μ T`）。
 
-人手どおり `im Q̌_ε` の `0` でない元 `q` を 1 つ取り（`q = Q̌_ε x`。`exists_ne_zero_mem_range_Qproj`。1 次元性は使わない）、冪等性で `Q̌_ε q = q`、冒頭の 5 行で `εq = η_ε q`、Step 1 で `ψ̌_μ^† q ≠ 0`、Step 2 で
+人手どおり `im Q̌_ε` の `0` でない元 `q` を 1 つ取り（`q = Q̌_ε x`。(1) の冒頭と同じく `dim_ℂ im Q̌_ε = 1` から取る `exists_Qproj_spanning_vector`）、冪等性で `Q̌_ε q = q`、冒頭の 5 行で `εq = η_ε q`、Step 1 で `ψ̌_μ^† q ≠ 0`、Step 2 で
 `Q̌_{ε'}(ψ̌_μ^† q) = ψ̌_μ^† q`、Step 3 の前半と後半で `η_{ε'}(ψ̌_μ^† q) = (−η_ε)(ψ̌_μ^† q)` を出し、
 `ψ̌_μ^† q ≠ 0` の 0 でない成分を比べて（(1) の `ηη − 1 = 0` の段と同じ `smul_generator_cancel`）`η_{ε'} = −η_ε`。 -/
 theorem eta_insert {T : Finset (Fin M)} {μ : Fin M} (hμ : μ ∉ T) :
     F.eta (insert μ T) = -F.eta T := by
-  obtain ⟨q, hq0, x, hx⟩ := F.exists_ne_zero_mem_range_Qproj T
+  obtain ⟨q, hq0, ⟨x, hx⟩, -⟩ := F.exists_Qproj_spanning_vector T
                                                         -- `im Q̌_ε` の `0` でない元 `q`（`q = Q̌_ε x`）
   have hqfix : F.Qproj T *ᵥ q = q := F.Qproj_mulVec_generator hx
                                                         -- `check_joint_eigenspace_decomposition` (1) の冪等性

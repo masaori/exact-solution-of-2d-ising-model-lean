@@ -52,7 +52,7 @@
 | `CheckFermi.sum_Qproj_step2` / `sum_Qproj` | Step 2（語の上の和 `def_sum_over_binary_words` の 4 行と、部分集合の上の和への付け替え） | 同上 |
 | `CheckFermi.nOp_comm_defFactor_step3` / `nOp_mul_defFactor_self_step3` / `nOp_mul_Qproj_step3` / `Qproj_mul_nOp_step3` / `nOp_mul_Qproj` / `Qproj_mul_nOp` / `nOp_mul_Qproj_and_Qproj_mul_nOp`（(3) の両側をまとめた主張） / `nOp_mul_Qproj_of_mem` / `nOp_mul_Qproj_of_notMem` | Step 3（9 行と、右から掛けた側の 4 行） | 同上 |
 | `CheckFermi.trace_rFactor_prod`（準備 2・3 と帰納段の鎖） | 相異なる `μ_1..μ_k` で `tr(∏R_{μ_j}^{(e_j)}) = 2^{M_col−k}`（`2^{-1}` を使う本文の帰納法） | `trace_of_check_number_operator_product` |
-| `CheckFermi.trace_Qproj_step4` / `trace_Qproj` / `Qproj_ne_zero` | Step 4: `tr Q̌_ε = 2^{M_col−M_col} = 2^0 = 1` | `check_joint_eigenspace_decomposition` |
+| `CheckFermi.trace_Qproj_step4` / `trace_Qproj` | Step 4: `tr Q̌_ε = 2^{M_col−M_col} = 2^0 = 1` | `check_joint_eigenspace_decomposition` |
 | `CheckFermi.epsilon_anticomm_cre` / `epsilon_anticomm_ann` | `ε ψ̌^† = −ψ̌^† ε`, `ε ψ̌ = −ψ̌ ε` | `epsilon_anticommutes_with_check_Z_Y` (3) |
 | **`CheckFermi.commute_epsilon_nOp`** | **`ε ň_μ = ň_μ ε`**（人手の 3 行の鎖と同じ calc。2 行目は `product_of_anticommuting_matrices_commutes` の `Mat(2^M, ℂ)` の場合の具体版 `mul_comm_of_anticomm_pair_tensorPow`） | **同 (4) 前半** |
 | `CheckFermi.epsVal` / `rFactor` / `defFactor` | 人手の `ε(ν) ∈ {0,1}`（`ν ∈ T` なら `1`）、def_check_R_factor（2026-12-05 に本文を巻き戻して本文から外れた） の `R_ν^{(e)}`、def_check_Q_epsilon（2026-12-05 に本文を巻き戻して本文から外れた） の因子 `R_ν^{(ε(ν))}` | def_binary_assignments_on_check_index_set（2026-12-05 に本文を巻き戻して本文から外れた）・def_check_R_factor・def_check_Q_epsilon |
@@ -103,7 +103,7 @@
 | `CheckFermi.epsilon_mulVec_generator_eq_eta_smul` | `εq = η_ε q`（5 行。`Q̌_ε q = q` は冪等性の `Qproj_mulVec_generator`） | (2) の冒頭 |
 | `CheckFermi.eta_insert_smul_cre_mulVec_generator` | (1) を `ε'` に使った `η_{ε'}(ψ̌_μ^† q) = (−η_ε)(ψ̌_μ^† q)`（6 行） | (2) Step 3 の後半 |
 | `CheckFermi.Qproj_insert_mulVec_cre_mulVec_of_notMem` / `Qproj_insert_mulVec_cre_mulVec_generator_one` | Step 2 の結論を `M` を限らずに述べたもの（`M = r + 2` は上の 3 本の鎖。人手の範囲外の `M = 1` は `Π'` が因子を持たない場合の縮めた鎖） | (2) Step 2 |
-| **`CheckFermi.eta_insert`** / `eta_insert_of_necSuf` | **反転則 `η_{ε[μ→1]} = −η_ε`**（`im Q̌_ε` の `0` でない元 `q`（`exists_ne_zero_mem_range_Qproj`。`Q̌_ε ≠ 0` の 0 でない列で、1 次元性は使わない）を取り、上の数ベクトルの鎖を人手の順に組み、`ψ̌_μ^† q ≠ 0` の 0 でない成分で約す。後者は同じ組み方で冒頭の `εq = η_ε q`・Step 1〜3 の鎖を必要十分版の特殊化に替えたもの。`q` を取る段・`Q̌_ε q = q`・`M = 1`・約す段は共通） | **(2)** |
+| **`CheckFermi.eta_insert`** / `eta_insert_of_necSuf` | **反転則 `η_{ε[μ→1]} = −η_ε`**（`im Q̌_ε` の `0` でない元 `q`（`exists_Qproj_spanning_vector`。(1) の冒頭と同じく `dim_ℂ im Q̌_ε = 1` から取る）を取り、上の数ベクトルの鎖を人手の順に組み、`ψ̌_μ^† q ≠ 0` の 0 でない成分で約す。後者は同じ組み方で冒頭の `εq = η_ε q`・Step 1〜3 の鎖を必要十分版の特殊化に替えたもの。`q` を取る段・`Q̌_ε q = q`・`M = 1`・約す段は共通） | **(2)** |
 | `CheckFermi.eta_eq_neg_eta_insert` / `eta_eq_eta_univ_mul_of_sub_card` | (2) の両辺に `−1` を掛けた `η_ε = −η_{ε[μ→1]}`（2 行）と、`k := M−|ε|` の帰納法（`k = 0` の 4 行、`k ≥ 1` で `ε(μ) = 0` の `μ` を取る 7 行の鎖） | (3) |
 | **`CheckFermi.eta_eq_eta_univ_mul`** / `eta_eq_eta_univ_mul_of_necSuf` | **`η_ε = η_{(1,…,1)}·(−1)^{M−|ε|}`**（後者は必要十分版 `NecSuf.eq_univ_mul_neg_one_pow`（`NecSuf/SignAfterReplacingComponents.lean`）の特殊化。`eta_eq_neg_eta_insert_of_necSuf` も同じ） | **(3)** |
 | `CheckFermi.parityFactor_mul_Qproj` / `parityFactor_mul_Qproj_of_mem` / `parityFactor_mul_Qproj_of_notMem`（と `*_of_necSuf`） | `(I − 2ň_μ)Q̌_ε = Q̌_ε − 2(ň_μQ̌_ε)`（共通の 6 行）、`ε(μ) = 1` なら `(−1)Q̌_ε`（4 行）、`ε(μ) = 0` なら `Q̌_ε`（3 行）。人手と同じ行の calc。`*_of_necSuf` は必要十分版 `NecSuf.one_sub_smul_mul_eq_sub_smul_mul'`・`sub_smul_mul_eq_smul_of_mul_eq'`・`sub_smul_mul_eq_self_of_mul_eq_zero'` の特殊化 | (4) |

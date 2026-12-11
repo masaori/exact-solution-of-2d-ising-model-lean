@@ -996,12 +996,6 @@ theorem trace_Qproj : ∀ {M : ℕ} (F : CheckFermi M) (T : Finset (Fin M)), ten
     simp [Conf]
   | _ + 1, F, T => trace_Qproj_step4 F T
 
-theorem Qproj_ne_zero (T : Finset (Fin M)) : F.Qproj T ≠ 0 := by
-  intro h
-  have : (F.Qproj T).trace = 1 := F.trace_Qproj T       -- `tensorPowTrace` を開く（`def_trace`）
-  rw [h, Matrix.trace_zero] at this
-  exact one_ne_zero this.symm
-
 /-! ## `ε` との交換（原文 `epsilon_anticommutes_with_check_Z_Y` (3)(4)） -/
 
 theorem epsilon_anticomm_cre (i : Fin M) :
