@@ -3,8 +3,7 @@
 
 具体版 `ClaimCheckJointEigenspace.lean`（人手 `check_joint_eigenspace_decomposition`）の (1)〜(4) の主張が、必要十分版
 `Ising2D/NecSuf/JointEigenspace.lean`（台が環で `n_i` が互いに可換な冪等元であること、トレースについては加法的かつ巡回的な汎関数と CAR）の
-`n := ň`（`F.nOp`）、`ι := 𝓜̌` の特殊化として得られることを述べる。章 009 の
-削除した整数運動量の経路の記録 `ClaimJointEigenspaceDecompositionFromNecSuf` と同じ作りである。
+`n := ň`（`F.nOp`）、`ι := 𝓜̌` の特殊化として得られることを述べる。
 
 具体版の `Q̌_ε`（`Qproj`）は人手の定義どおり左から掛ける有限積 `finiteMatrixProduct` で置いてあるので、まず
 `Qproj_eq_projOn_of_necSuf` で必要十分版の `NecSuf.projOn`（`Finset.noncommProd`）に等しいことを示す。`M_col = r + 1` では、具体版の

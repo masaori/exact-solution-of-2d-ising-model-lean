@@ -12,11 +12,11 @@
   `TV1_hatZ_hatY_018_claim_T_V_action`）
 
 **具体版は `Ising2D/EigenvalueProblem/ReductionToATheta/ClaimTVPlusAction.lean`**（半整数運動量）と
-削除した整数運動量の経路の記録 `ClaimTVActionsOnHatZHatY`（整数運動量）。
+(−) セクターの章の `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimTActionsOnIntegerFourier.lean`・
+`ClaimTVMinusEqTHatVprimeOnHatZY.lean`（整数運動量）。
 半整数運動量の具体版がこの必要十分版の特殊化として得られることは
 `EigenvalueProblem/ReductionToATheta/ClaimTVPlusActionFromNecSuf.lean`（`TVPlus_checkZ_checkY_of_necSuf`）に書いた。
-**この 2 つは本ファイルの同じ定理の別の特殊化である**ことを
-導出 削除した整数運動量の経路の記録 `ClaimTVActionsOnHatZHatYFromNecSuf` の `TV_hatZ_hatY_via_sandwich` で明示的に示している。
+整数運動量の具体版をこの必要十分版の特殊化として得る導出は置いていない。
 
 **このファイルには必要十分版だけを置く。必要十分版は Lean の中だけの道具であり、
 人手証明の本文にも参照用ノートにも持ち込まない**
@@ -62,7 +62,7 @@
 
 行ベクトル記法の述語 `ActsBy'`（`(T z, T y) = (z, y) B`）・その合成則 `ActsBy'.comp`・共役作用 `TConj'`
 （`X ↦ g X g⁻¹`）・その 3 つの合成 `TV'` は、このファイルに必要十分版の側の定義として置く。具体版の同じ定義
-`Ising2D.ActsBy`・`Ising2D.ActsBy.comp`・`Ising2D.TConj`・`Ising2D.TV`
+`Ising2D.ActsBy`・`Ising2D.TConj`・`Ising2D.TV`
 （`Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionTgAndTV.lean`）を
 参照しないためである（具体版と必要十分版は互いを参照しない。`lean/README.md`）。両者の一致は、具体版と同じフォルダの
 導出 `DefinitionTgAndTVFromNecSuf.lean` だけが述べる。
@@ -70,7 +70,7 @@
 | 具体版 | 必要十分版 | 仮定 |
 | --- | --- | --- |
 | `ActsBy`（ℂ 上の加群の上の写像 `A → A` についての述語） | `ActsBy'`（同じ式。ℂ 線型写像についての述語） | なし（具体版と同じ） |
-| `ActsBy.comp`（`S` の線型性の仮定 `PreservesLinComb S` で展開して係数を比べる） | `ActsBy'.comp`（同じ手順。線型性は `map_add`・`map_smul`） | なし（具体版と同じ） |
+| （具体版には合成則を置いていない） | `ActsBy'.comp`（線型性 `map_add`・`map_smul` で展開して係数を比べる） | なし |
 | `TConj g`（環 `𝔸` の上の写像 `𝔸 → 𝔸`。ℂ 線型性は `𝔸 = Mat(2^M,ℂ)` について `linearity_of_T_on_check` が示す） | `TConj' g`（ℂ 上の半環 `𝔸` の ℂ 線型写像 `𝔸 →ₗ[ℂ] 𝔸`） | 乗法性・逆写像は主張に効かない。負元も使わない（使うのは分配則・スカラーと積の結合・単元だけ）ので、環でなく半環 |
 | `TV g₁ g₂`（`TConj` の 3 つの合成） | `TV' g₁ g₂`（`TConj'` の 3 つの合成） | 同上 |
 
@@ -93,7 +93,7 @@ variable {A : Type*} [AddCommMonoid A] [Module ℂ A]
 def ActsBy' (T : A →ₗ[ℂ] A) (z y : A) (B : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=
   T z = B 0 0 • z + B 1 0 • y ∧ T y = B 0 1 • z + B 1 1 • y
 
-/-- **合成則**（具体版 `Ising2D.ActsBy.comp` と同じ手順）: `(z,y)` に `P` で作用する `T` のあとに
+/-- **合成則**: `(z,y)` に `P` で作用する `T` のあとに
 `Q` で作用する `S` を施すと `Q P` で作用する。 -/
 theorem ActsBy'.comp {S T : A →ₗ[ℂ] A} {z y : A} {P Q : Matrix (Fin 2) (Fin 2) ℂ}
     (hT : ActsBy' T z y P) (hS : ActsBy' S z y Q) : ActsBy' (S ∘ₗ T) z y (Q * P) := by

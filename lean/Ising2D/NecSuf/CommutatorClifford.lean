@@ -10,7 +10,8 @@
 * `<commutator_of_H_and_Z_Y>`
   （`structured-latex/content/008_TV1_hatZ_hatY_part1.mjs` の
   `TV1_hatZ_hatY_001_claim_commutator_H_Z_Y`）— 具体版は
-  削除した整数運動量の経路の記録 `ClaimCommutatorHAndHatZHatY`
+  (−) セクターの章の `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimCommutatorOfHMinusAndHatZY.lean`
+  （`[H_2, hat(Z)^{(+)}]` は `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimWhyIntegerMomentumOnlyMinusSector.lean`）
 
 ## このファイルの目的（`lean/README.md`「具体版と必要十分版の 2 本立て」）
 

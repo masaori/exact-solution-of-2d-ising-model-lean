@@ -11,9 +11,6 @@
 `θ~_μ` に使えないので、本章で `θ ∈ ℝ` 一般の主張として立て直している。
 
 本ファイルの `factorization_of_A_theta_general` は、人手の準備・Step 1〜5 の calc を Step 6 で組み立てて示す。
-Lean 側の既存定理 `Ising2D.B1_mul_B2_mul_B1_eq_AMat`
-（`Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionTgAndTV.lean`。
-`simp`・`field_simp`・`ring` で成分を一度に計算する）は使わない。
 
 ## 原文が明示していない前提（008 章と同じ）
 

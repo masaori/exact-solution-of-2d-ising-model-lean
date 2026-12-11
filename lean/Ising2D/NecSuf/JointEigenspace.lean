@@ -1,7 +1,7 @@
 /-
 # 個数演算子の同時固有射影（**必要十分版**）
 
-対応する人手証明のラベル（具体版だった整数運動量の経路の記録は削除した。同じ内容の具体版は (−) セクターの章の `ClaimHatJointEigenspace.lean`）:
+対応する人手証明のラベル（具体版は (−) セクターの章の `ClaimHatJointEigenspace.lean`・`ClaimTraceOfHatNumberOperatorProduct.lean`。具体版をこのファイルの特殊化として得る導出は置いていない）:
 `joint_eigenspace_decomposition`、および `trace_of_number_operator_product`。
 
 ## この主張に本質的に効いている構造（＝具体版が過剰な構造を要求していないかの検査）

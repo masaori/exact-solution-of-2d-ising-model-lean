@@ -14,12 +14,12 @@
   `evenEigen_008_claim_eigenvalues_of_V_plus`）
 
 具体版:
-- 章 009: 削除した整数運動量の経路の記録 `ClaimJointEigenspaceDecomposition`,
-  削除した整数運動量の経路の記録 `ClaimEigenvaluesAndTraceOfVprime`
+- 章 009: `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimHatJointEigenspace.lean`,
+  `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimEigenvaluesHatVprime.lean`（(−) セクターの章）
 - 章 017: `Ising2D/EigenvalueProblem/EigenvaluesOfVPlus/ClaimCheckJointEigenspace.lean`,
   `Ising2D/EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimEigenvaluesCheckVprime.lean`
 
-**章 009 と章 017 は同じ構造なので、本ファイルの必要十分版 1 本を両章の特殊化として使う。**
+**章 009 と章 017 は同じ構造なので、本ファイルの必要十分版 1 本が両章を覆う。** 具体版をこの特殊化として得る導出は章 017 の側にだけある。
 
 ## この主張に本質的に効いている構造（＝具体版が過剰な構造を要求していないかの検査）
 

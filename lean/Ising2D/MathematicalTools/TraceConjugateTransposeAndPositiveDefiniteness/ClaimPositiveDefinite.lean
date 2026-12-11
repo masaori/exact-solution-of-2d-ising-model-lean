@@ -19,10 +19,8 @@
 具体版 `matExp_conjTranspose_of_conjTranspose_eq`（`ClaimExpOfHermitianIsHermitian.lean`）を引く。`matExp_conjTranspose_of_conjTranspose_eq` は `TensorPow M` で述べてあるので、`posDef_exp_of_isHermitian` も
 `TensorPow M` で述べる（使う側はすべて `TensorPow M` である）。
 
-## 反可換性による `S_1`・`S_2` のエルミート性の置き場
+## `S_1`・`S_2` のエルミート性の置き場
 
-`[Z_μ, Y_ν]_+ = 0` から `S_1`・`S_2` のエルミート性を出す別の論法の補助は、
-それだけを使っていた整数運動量の経路の記録とともに削除した。
 人手 `iH_is_real_symmetric` の主張の具体版は `EigenvalueProblem/EigenvaluesOfVPlus/ClaimIHPauliForm.lean` にある。
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2

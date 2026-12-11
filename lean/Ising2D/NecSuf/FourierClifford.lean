@@ -9,11 +9,10 @@
 
 | 人手証明のラベル | 具体版（複素行列） |
 | --- | --- |
-| `anticommutator_of_hat_Z_and_hat_Y` | 削除した整数運動量の経路の記録 `ClaimAnticommutatorHatZHatY` |
+| `anticommutator_of_hat_Z_Y` | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatZY.lean` |
 | （使う 2 つの材料）`anticommutator_of_Z_and_Y`, `exp_sum` | `Ising2D/EigenvalueProblem/ReductionToATheta/ClaimAnticommutatorZY.lean`, `Ising2D/EigenvalueProblem/ReductionToATheta/ClaimExpSum.lean` |
 
-具体版を本ファイルの必要十分版の特殊化として導出したものは
-削除した整数運動量の経路の記録 `ClaimAnticommutatorHatZHatYFromNecSuf` にある。
+具体版を本ファイルの必要十分版の特殊化として得る導出は置いていない。
 
 ## 必要十分版が何を明らかにするか
 

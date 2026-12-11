@@ -6,7 +6,7 @@
 `Athetatilde_006_claim_det_A`。008 章の `det_A_theta` も同じ計算）
 
 具体版: `Ising2D/EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimDetATilde.lean`
-（既存の `Ising2D.det_AMat_eq_one`（削除した整数運動量の経路の記録 `ClaimEigenvectorsAndDiagonalizationOfATheta`）も具体版）。
+（(−) セクターの章の `EigenvalueProblem/MinusSectorDiagonalization/ClaimDetAGeneralTheta.lean` の `det_A_general_theta` も具体版）。
 
 ## この主張に本質的に効いている構造は何か（具体版が過剰な構造を要求していないかの検査）
 
@@ -29,8 +29,7 @@
   それは下の `γ_2` の積の**表示**の話であって、恒等式そのものには現れない）
 
 は一切効いていない。とくに (iii)（双対関係の帰結）を落とすと恒等式は成り立たない
-（`u` の 1 次の項が相殺しなくなる）。これは 008 章の `det_A_theta` について
-削除した整数運動量の経路の記録 `ClaimEigenvectorsAndDiagonalizationOfATheta` が指摘している原文の穴と同じ構造である。
+（`u` の 1 次の項が相殺しなくなる）。これは 008 章の原文が `det_A_theta` で (iii) を明示していなかった穴と同じ構造である。
 -/
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.LinearCombination

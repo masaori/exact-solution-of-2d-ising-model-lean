@@ -2,10 +2,10 @@
 
 対象の人手証明: `structured-latex/content/009_eigenvalues_of_V.ts`（19 ブロック。章立ての組み直しで、`iH_is_real_symmetric`・`sign_flip_conjugation` は `structured-latex/content/eigenvalue_problem_eigenvalues_of_V_plus.ts` へ移った）
 
-- 具体版: 整数運動量の経路の具体版は削除した（下の段落）。`def_trace`・`trace_basic_properties`・`trace_of_idempotent` の `DefinitionTrace.lean` と、`def_hermitian_positive_definite`・`star_preserves_norm_and_limits`・`exp_hermitian_is_positive_definite` の `ClaimPositiveDefinite.lean` は、数学的道具立て「トレース・共役転置・正定値性」の項が多いので `Ising2D/MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/` にある
-- 必要十分版: `Ising2D/NecSuf/NumberOperator.lean`, `Ising2D/NecSuf/JointEigenspace.lean`, `Ising2D/NecSuf/JointEigenspaceDecomposition.lean`（この 3 ファイルは具体版への導出が削除されたので、必要十分版だけが残っている）, `Ising2D/NecSuf/TraceOfIdempotent.lean`（`trace_of_idempotent` の準備・Step 1〜3 を係数が可換環で、具体版と同じ段で書く。導出は `MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimTraceOfIdempotentFromNecSuf.lean` の `trace_of_idempotent_of_necSuf`）, `Ising2D/NecSuf/ConjugationOfExpSeries.lean`（`constant_c_value_even_sector` Step 2 の共役と指数関数の交換。導出は `EigenvalueProblem/EigenvaluesOfVPlus/ClaimSignFlipConjugationFromNecSuf.lean`）
+- 具体版: 整数運動量の経路の具体版は (−) セクターの章 `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/` にある（下の段落）。`def_trace`・`trace_basic_properties`・`trace_of_idempotent` の `DefinitionTrace.lean` と、`def_hermitian_positive_definite`・`star_preserves_norm_and_limits`・`exp_hermitian_is_positive_definite` の `ClaimPositiveDefinite.lean` は、数学的道具立て「トレース・共役転置・正定値性」の項が多いので `Ising2D/MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/` にある
+- 必要十分版: `Ising2D/NecSuf/NumberOperator.lean`, `Ising2D/NecSuf/JointEigenspace.lean`, `Ising2D/NecSuf/JointEigenspaceDecomposition.lean`（この 3 ファイルは具体版をその特殊化として得る導出を持たない）, `Ising2D/NecSuf/TraceOfIdempotent.lean`（`trace_of_idempotent` の準備・Step 1〜3 を係数が可換環で、具体版と同じ段で書く。導出は `MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimTraceOfIdempotentFromNecSuf.lean` の `trace_of_idempotent_of_necSuf`）, `Ising2D/NecSuf/ConjugationOfExpSeries.lean`（`constant_c_value_even_sector` Step 2 の共役と指数関数の交換。導出は `EigenvalueProblem/EigenvaluesOfVPlus/ClaimSignFlipConjugationFromNecSuf.lean`）
 
-この章の整数運動量の経路の具体版（個数演算子・同時固有空間分解・`V'` の固有値とトレース・`V` の正定値性・定数 `c` と `V` の固有値）と、それを必要十分版の特殊化として得る導出は、本文の (−) セクターの章と内容が重なるので 2026-12-11 に削除した（残したファイルと削除の対応は [routes-not-adopted-integer-momentum.md](routes-not-adopted-integer-momentum.md)）。
+この章の整数運動量の経路の主張（個数演算子・同時固有空間分解・`V'` の固有値とトレース・`V` の正定値性・定数 `c` と `V` の固有値）は本文の (−) セクターの章にあり、具体版は `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/` にある（主張ごとの対応は [routes-not-adopted-integer-momentum.md](routes-not-adopted-integer-momentum.md)）。それらを必要十分版の特殊化として得る導出は置いていない。
 
 `lake build` 成功・`scripts/check-no-sorry.sh` exit 0（`sorry` / `admit` ゼロ）。
 
@@ -115,7 +115,7 @@
 
 ## 2. 2 本立ての対応表と「必要十分版で判明した本質」
 
-必要十分版 `NecSuf/NumberOperator.lean`・`NecSuf/JointEigenspace.lean`・`NecSuf/JointEigenspaceDecomposition.lean` は、整数運動量の経路の具体版と導出を 2026-12-11 に削除したので、具体版との対応を持たない。下の「必要十分版で判明した本質」はその必要十分版について述べる。
+必要十分版 `NecSuf/NumberOperator.lean`・`NecSuf/JointEigenspace.lean`・`NecSuf/JointEigenspaceDecomposition.lean` は、この章の具体版をその特殊化として得る導出を持たない。下の「必要十分版で判明した本質」はその必要十分版について述べる。
 
 ### 必要十分版で判明した本質
 
@@ -171,7 +171,7 @@
 
 ## 3. 形式化できなかった主張とその理由
 
-この章の主張のうち、削除した整数運動量の経路の具体版が仮定として受け取っていたもの（`arccosh` による `γ` の定義、`V = cV'`、`𝓘` の同定、平方根の分枝）は、具体版の削除に伴って Lean のどこにも現れなくなった。人手証明の側の問題は次の節に残す。
+人手証明の側の問題は次の節にある。
 
 ---
 

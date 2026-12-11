@@ -1,12 +1,11 @@
 /-
 # 必要十分版: 2 次元を保つ交換子の `n` 重の入れ子（偶奇の閉じた形）
 
-対応する人手証明のラベル: **`nesting_of_commutator_of_H_and_check_Z`**（本文）と
-**`nesting_of_commutator_of_H_and_Z`**（参照用ノート `integer_momentum_route_not_adopted.ts` へ退避した整数運動量の経路）。
+対応する人手証明のラベル: **`nesting_of_commutator_of_H_and_check_Z`** と
+**`nesting_of_commutator_of_H_minus_and_hat_Z`**（どちらも本文）。
 具体版は、前者が `EigenvalueProblem/ReductionToATheta/ClaimNestedCommutator.lean`、後者が
-削除した整数運動量の経路の記録 `ClaimNestingCommutatorHatZHatY` の `nesting_*_even` / `_odd`、
-具体版をこのファイルの特殊化として得る定理は、それぞれ `EigenvalueProblem/ReductionToATheta/ClaimNestedCommutatorFromNecSuf.lean` と
-削除した整数運動量の経路の記録 `ClaimNestingCommutatorHatZHatYFromNecSuf` の `nesting_*_of_necSuf` である。
+(−) セクターの章の `EigenvalueProblem/MinusSectorDiagonalization/ClaimNestedCommutatorInteger.lean` の `nesting_*_even_integer` / `_odd_integer` である。
+具体版をこのファイルの特殊化として得る定理は、前者についてだけ `EigenvalueProblem/ReductionToATheta/ClaimNestedCommutatorFromNecSuf.lean` にある。
 
 ## 手順の対応
 

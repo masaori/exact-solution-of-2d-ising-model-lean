@@ -31,7 +31,7 @@ theorem checkPhase_eq_weight_mul (hM : M ≠ 0) (b μ : ℤ) :
 
 /-- **`half_integer_checkZ_periodicity` を `NecSuf.transform_periodic` の特殊化として導いたもの**。
 
-整数運動量の `hatZ_hatY_M_periodicity`（削除した整数運動量の経路の記録 `ClaimHatZHatYPeriodicityFromNecSuf`）と
+整数運動量の周期性（`integer_momentum_phase_periodicity`）に当たる必要十分版と
 **同じ必要十分版**を、重み `w_j = e^{iπ j/M}` に取り替えて使っているだけである。 -/
 theorem checkZ_period_of_necSuf (hM : M ≠ 0) (μ : ℤ) :
     checkZ M (μ + inclusionNNtoZZ M) = checkZ M μ := by

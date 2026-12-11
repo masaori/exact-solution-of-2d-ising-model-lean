@@ -7,8 +7,7 @@
 渡す仮定は、`Q̌_ε` の直交性 (1)（`Qproj_mul_Qproj_of_ne`）と和 (2)（`sum_Qproj`）、`V̌'`・`V^{(+)}` については射影の等式
 `V̌' Q̌_ε = e^{ǧ(ε)} Q̌_ε`（`Vprime_mul_Qproj`）・`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`（`VPlus_mul_Qproj`）である。
 
-章 009（導出 削除した整数運動量の経路の記録 `ClaimDirectSumAndDiagonalizationOfVFromNecSuf`）と
-**まったく同じ必要十分版の特殊化**であり、違いは同時固有空間の次元
+章 009 の同時固有空間分解と同じ構造で、違いは同時固有空間の次元
 （章 009 の `2^{M-m}` が `m = M` により `1` になる）だけである。
 基底の構成の必要十分版 `NecSuf.exists_eigenBasis_of_matrix_proj` は、同じファイルの導出 `exists_eigenBasis_VPlus_of_joint_eigenspaces` と同じ
 `collectedBasis` の手順で、各成分が 1 次元であることは使わない。

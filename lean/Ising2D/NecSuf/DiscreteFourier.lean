@@ -9,12 +9,10 @@
 
 | 人手証明のラベル | 具体版（複素行列） |
 | --- | --- |
-| `hatZ_hatY_M_periodicity` | 削除した整数運動量の経路の記録 `ClaimHatZHatYPeriodicity` |
-| `recover_Z_Y_from_hatZ_hatY` | 削除した整数運動量の経路の記録 `ClaimRecoverZYFromHatZHatY` |
+| `integer_momentum_phase_periodicity` | `EigenvalueProblem/MinusSectorDiagonalization/ClaimIntegerMomentumPhasePeriodicity.lean` |
+| `recover_Z_Y_from_hat_Z_Y` | `EigenvalueProblem/MinusSectorDiagonalization/ClaimRecoverZYFromHatZY.lean` |
 
-具体版を本ファイルの必要十分版の特殊化として導出したものは
-削除した整数運動量の経路の記録 `ClaimHatZHatYPeriodicityFromNecSuf` と
-削除した整数運動量の経路の記録 `ClaimRecoverZYFromHatZHatYFromNecSuf` にある。
+具体版を本ファイルの必要十分版の特殊化として得る導出は置いていない。
 
 ## 必要十分版が何を明らかにするか
 

@@ -5,7 +5,7 @@
 この章は **008 章後半（`A(θ)` の固有ベクトル・対角化・`det A`）の半整数運動量版**である。
 `A(θ)` は `θ ∈ ℝ` について述べられた 2×2 の主張なので、
 本章の固有ベクトル・対角化・行列式は、人手証明の Step どおりに証明している
-（整数運動量の経路の記録にあった同じ形の定理は 2026-12-11 に削除した）。
+（整数運動量の側の同じ形の定理は、(−) セクターの章の `ClaimEigenvectorAGeneralTheta.lean`・`ClaimDiagonalizationPDGeneralTheta.lean`・`ClaimDetAGeneralTheta.lean`）。
 
 **本章に固有で、かつ本章の最大の価値は `γ_2(θ~_μ) ≠ 0` を無条件に閉じたこと**である
 （`Ising2D.gamma2_thetaTilde_ne_zero`）。これにより整数運動量にあった臨界点の例外処理
@@ -158,7 +158,7 @@
    中間段階である。本形式化は複素平方根関数を導入せず、(4)(5) を 2 乗の等式
    （`sq_absGamma2`）として述べるので、偏角の計算が不要になる。
    「積が負の実数である」という (3) の内容自体は (2)（`gamma2_mul_gamma2_neg_eq_neg_absSq` と
-   `absGamma2_thetaTilde_pos`）で述べてある。この方針は、削除した 008 章の整数運動量の経路の記録と同じである。
+   `absGamma2_thetaTilde_pos`）で述べてある。(−) セクターの章の `ClaimEigenvectorAGeneralTheta.lean` も同じ方針である。
 2. **`eigenvector_of_A_theta_tilde` の固有値・固有ベクトルの排他性は本文から参照用へ分けてある。**
    固有値が `λ_±` に限ることは参照用の `ClaimEigenATildeSpectrumUnused.lean` に形式化した。
    固有ベクトルが `v_±` のスカラー倍に限ること（もとの Step 3）は形式化の対象に無い。

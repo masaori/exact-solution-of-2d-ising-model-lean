@@ -46,15 +46,14 @@
    無関係に `γ_2 ≡ 0` である。定義だけから言える同値は
    `γ_2(θ) = 0 ⟺ s_2^* = 0 ∨ (sin θ = 0 ∧ c_1cos θ - s_1c_2 = 0)`で、
    原文の形は `s_2^* ≠ 0` の下でのみ成り立つ。
-   二つは整数運動量の経路だけのもので、その記録とともに削除した。
+   Lean では、(−) セクターの章の `ClaimGamma2IntegerMomentumNonzero.lean` が `γ_2 ≠ 0` を直接示し、この同値を経由しない。
    → **本セッションと並行して原文側が修正済み**（当該ブロックは本文にあったときに
    `K_1, K_2 ∈ ℝ_{>0}` を前提に置き、そこから `s_2^* = sinh(2K_2^*) > 0` が従う。参照用ノートにもその形のまま在る）。
 2. **`gamma_2_theta_is_0` の同値 `sin θ_μ = 0 ⟺ μ = ±M` が単独では偽だった。**
-   `θ_μ = 2πμ/M` に対し `sin θ_μ = 0 ⟺ M ∣ 2μ` であり（`sin_thetaMu_eq_zero_iff`）、
+   `θ_μ = 2πμ/M` に対し `sin θ_μ = 0 ⟺ M ∣ 2μ` であり、
    `ℳ = {-M,…,-1,1,…,M}` の範囲では `M` が偶数のとき `μ = ±M/2`（`θ_μ = ±π`）も該当する。
    → **これも並行して原文側が修正済み**（本文にあったときに「連立条件全体としての同値」であること、
    `μ = ±M/2` が `c_2s_1 = -c_1 < 0` と `c_1, s_1, c_2 > 0` の矛盾で排除されることが明記され、参照用ノートにもその形のまま在る）。
-   Lean 側の `sin_thetaMu_eq_zero_iff` はその機械的な裏づけとして残す。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealTwo
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexConjugate

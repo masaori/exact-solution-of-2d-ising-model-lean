@@ -142,7 +142,6 @@ Lean での機械的裏づけである。
 
 本章の結論を必要十分版から導いた `Ising2D.TVPlus_checkZ_checkY_of_necSuf`（`ClaimTVPlusActionFromNecSuf.lean`）は、
 `NecSuf.actsBy_TV_sandwich` に `ActsBy'`（具体版の `ActsBy` から読み替えたもの）として `(Ž, Y̌, B_1(θ~_μ))` を渡す。
-整数運動量の経路では同じ必要十分版に `(Ẑ^{(-)}, Ŷ, B_1(θ_μ))` を渡して 008 章の結論を導き直していたが、その導出は 2026-12-11 に削除した。
 
 さらに、必要十分版から次の 3 点が分かった。
 
