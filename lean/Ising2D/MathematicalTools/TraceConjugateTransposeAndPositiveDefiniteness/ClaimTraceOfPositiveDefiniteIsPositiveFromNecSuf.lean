@@ -39,7 +39,7 @@ theorem trace_of_positive_definite_is_positive_of_necSuf {n : ℕ} (hn : 1 ≤ n
 /-- `trace_of_positive_definite_is_positive` の `TensorPow M` の具体版を、`NecSuf.trace_pos_of_conjBilin_pos'` の添字 `Conf M` の特殊化として得る。 -/
 theorem trace_of_positive_definite_is_positive_tensorPow_of_necSuf {M : ℕ} {hd : 1 ≤ Fintype.card (Conf M)} (A : TensorPow M)
     (hA : IsPositiveDefiniteTensorPow hd A) :
-    ∃ s : ℝ, 0 < s ∧ A.trace = (s : ℂ) := by
+    ∃ s : ℝ, 0 < s ∧ tensorPowTrace hd A = (s : ℂ) := by
   haveI : Nonempty (Conf M) := ⟨fun _ => 0⟩
   exact NecSuf.trace_pos_of_conjBilin_pos' (star_one ℂ) (star_zero ℂ) realInclusionAddHom A hA.2
 

@@ -310,24 +310,24 @@ theorem sum_exp_gval (g : CheckIdx M → ℝ) :
 `tr(V̌') = tr(V̌'I) = tr(V̌'Σ_εQ̌_ε) = tr(Σ_εV̌'Q̌_ε) = Σ_εtr(V̌'Q̌_ε) = Σ_εtr(e^{ǧ(ε)}Q̌_ε) = Σ_εe^{ǧ(ε)}tr(Q̌_ε)
 = Σ_εe^{ǧ(ε)}1_ℂ = Σ_εe^{ǧ(ε)}`（人手の `M_col` が Lean の `r + 1`）。 -/
 theorem trace_Vprime_step1 {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckIdx (r + 1) → ℝ) :
-    (F.Vprime g).trace
+    tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime g)
       = binaryWordComplexSum r (fun ε => ((Real.exp (F.gval g (finsetOfBinWord ε)) : ℝ) : ℂ)) :=
-  calc (F.Vprime g).trace
-      = (F.Vprime g * 1).trace := by rw [mul_identity_matrix_tensorPow]
+  calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime g)
+      = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime g * 1) := by rw [mul_identity_matrix_tensorPow]
                                                         -- `identity_matrix_is_right_unit_of_mat_mult`（`A → V̌'`）を右辺から左辺へ
-    _ = (F.Vprime g * binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfBinWord ε))).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime g * binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfBinWord ε))) := by
         rw [sum_Qproj_step2 F]                          -- `check_joint_eigenspace_decomposition` (2) を右辺から左辺へ
-    _ = (binaryWordMatrixSum_tensorPow r (fun ε => F.Vprime g * F.Qproj (finsetOfBinWord ε))).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (binaryWordMatrixSum_tensorPow r (fun ε => F.Vprime g * F.Qproj (finsetOfBinWord ε))) := by
         rw [mul_binaryWordMatrixSum_tensorPow]          -- `sum_over_binary_words_distributes_in_right_factor`
                                                         -- （`C → V̌'`、`X_ε → Q̌_ε`）
-    _ = binaryWordComplexSum r (fun ε => (F.Vprime g * F.Qproj (finsetOfBinWord ε)).trace) :=
-        trace_binaryWordMatrixSum_tensorPow r _         -- `trace_of_sum_over_binary_words`（`B_ε → V̌'Q̌_ε`）
+    _ = binaryWordComplexSum r (fun ε => tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime g * F.Qproj (finsetOfBinWord ε))) :=
+        trace_binaryWordMatrixSum_tensorPow _ r _         -- `trace_of_sum_over_binary_words`（`B_ε → V̌'Q̌_ε`）
     _ = binaryWordComplexSum r
-          (fun ε => ((((Real.exp (F.gval g (finsetOfBinWord ε)) : ℝ) : ℂ)) • F.Qproj (finsetOfBinWord ε)).trace) := by
+          (fun ε => tensorPowTrace (card_conf_is_at_least_one (r + 1)) ((((Real.exp (F.gval g (finsetOfBinWord ε)) : ℝ) : ℂ)) • F.Qproj (finsetOfBinWord ε))) := by
         congr 1; funext ε; rw [F.Vprime_mul_Qproj]      -- `eigenvalues_of_check_Vprime` を各項へ同時に
     _ = binaryWordComplexSum r
-          (fun ε => (((Real.exp (F.gval g (finsetOfBinWord ε)) : ℝ) : ℂ)) * (F.Qproj (finsetOfBinWord ε)).trace) := by
-        congr 1; funext ε; exact trace_smul_tensorPow _ _
+          (fun ε => (((Real.exp (F.gval g (finsetOfBinWord ε)) : ℝ) : ℂ)) * tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Qproj (finsetOfBinWord ε))) := by
+        congr 1; funext ε; exact trace_smul_tensorPow _ _ _
                                                         -- `trace_of_scalar_multiple`（`α → (e^{ǧ(ε)})_ℂ`、`A → Q̌_ε`）を各項へ同時に
     _ = binaryWordComplexSum r (fun ε => (((Real.exp (F.gval g (finsetOfBinWord ε)) : ℝ) : ℂ)) * 1) := by
         congr 1; funext ε; rw [F.trace_Qproj]           -- `check_joint_eigenspace_decomposition` (4) の `tr(Q̌_ε) = 1` を各項へ同時に
@@ -336,15 +336,15 @@ theorem trace_Vprime_step1 {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckIdx
 
 /-- 人手の範囲外の `M = 0` の `tr(V̌') = Σ_T e^{ǧ(T)}`（mathlib の `Matrix.trace_sum`・`Matrix.trace_smul` で閉じる）。 -/
 theorem trace_Vprime_eq_finset_sum_of_mathlib (g : CheckIdx M → ℝ) :
-    (F.Vprime g).trace = ((∑ T : Finset (CheckIdx M), Real.exp (F.gval g T) : ℝ) : ℂ) := by
+    tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g) = ((∑ T : Finset (CheckIdx M), Real.exp (F.gval g T) : ℝ) : ℂ) := by
   classical
-  calc (F.Vprime g).trace
-      = (∑ T : Finset (CheckIdx M), F.Vprime g * F.Qproj T).trace := by
+  calc tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g)
+      = tensorPowTrace (card_conf_is_at_least_one M) (∑ T : Finset (CheckIdx M), F.Vprime g * F.Qproj T) := by
         rw [← Finset.mul_sum, F.sum_Qproj, mul_one]
-    _ = ∑ T : Finset (CheckIdx M), (F.Vprime g * F.Qproj T).trace := Matrix.trace_sum _ _
+    _ = ∑ T : Finset (CheckIdx M), tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g * F.Qproj T) := Matrix.trace_sum _ _
     _ = ∑ T : Finset (CheckIdx M), ((Real.exp (F.gval g T) : ℝ) : ℂ) := by
         refine Finset.sum_congr rfl fun T _ => ?_
-        rw [F.Vprime_mul_Qproj g T, Matrix.trace_smul, F.trace_Qproj T, smul_eq_mul, mul_one]
+        rw [F.Vprime_mul_Qproj g T, trace_smul_tensorPow, F.trace_Qproj T, mul_one]
     _ = ((∑ T : Finset (CheckIdx M), Real.exp (F.gval g T) : ℝ) : ℂ) := by push_cast; ring
 
 /-- `tr(V̌') = (∏_{μ∈𝓜̌} 2 cosh(γ(θ~_μ)/2))_ℂ`（積の添字が `𝓜̌`。**前因子 `2^{M-m}` は無い**）。
@@ -353,11 +353,11 @@ theorem trace_Vprime_eq_finset_sum_of_mathlib (g : CheckIdx M → ℝ) :
 最後の段で積の添字を `𝓜̌` へ戻す（運ぶ段）。このファイルで使うのは人手の範囲外の `M = 0` の枝（`trace_Vprime_eq_finset_sum_of_mathlib` と
 `sum_exp_gval` で閉じる）だけである。 -/
 theorem trace_Vprime (g : CheckIdx M → ℝ) :
-    (F.Vprime g).trace = ((∏ i : CheckIdx M, (2 * Real.cosh (g i / 2)) : ℝ) : ℂ) := by
+    tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g) = ((∏ i : CheckIdx M, (2 * Real.cosh (g i / 2)) : ℝ) : ℂ) := by
   match M, F, g with
   | 0, F, g => rw [F.trace_Vprime_eq_finset_sum_of_mathlib g, F.sum_exp_gval g]
   | r + 1, F, g =>
-    calc (F.Vprime g).trace
+    calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime g)
         = binaryWordComplexSum r (fun ε => ((Real.exp (F.gval g (finsetOfBinWord ε)) : ℝ) : ℂ)) :=
           trace_Vprime_step1 F g                        -- Step 1 の鎖
       _ = ((binaryWordRealSum r (fun ε => Real.exp (F.gval g (finsetOfBinWord ε))) : ℝ) : ℂ) :=
@@ -382,27 +382,27 @@ theorem trace_Vprime (g : CheckIdx M → ℝ) :
 `eigenvalues_of_inverse_of_check_Vprime`（`Vprime_inv_mul_Qproj`）を引く。9 行目は Step 2 の 1 行目と同じ
 `real_inclusion_preserves_sum_over_binary_words`（`binaryWordComplexSum_ofReal`）である。 -/
 theorem trace_Vprime_inv_step3 {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckIdx (r + 1) → ℝ) :
-    ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1))).trace
+    tensorPowTrace (card_conf_is_at_least_one (r + 1)) ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1)))
       = ((binaryWordRealSum r (fun ε => Real.exp (-(F.gval g (finsetOfBinWord ε)))) : ℝ) : ℂ) :=
-  calc ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1))).trace
-      = ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1)) * 1).trace := by
+  calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1)))
+      = tensorPowTrace (card_conf_is_at_least_one (r + 1)) ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1)) * 1) := by
         rw [mul_identity_matrix_tensorPow]              -- `identity_matrix_is_right_unit_of_mat_mult`（`A → (V̌')^{-1}`）を右辺から左辺へ
-    _ = ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1))
-          * binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfBinWord ε))).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one (r + 1)) ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1))
+          * binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfBinWord ε))) := by
         rw [sum_Qproj_step2 F]                          -- `check_joint_eigenspace_decomposition` (2) を右辺から左辺へ
-    _ = (binaryWordMatrixSum_tensorPow r (fun ε =>
-          (((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1)) * F.Qproj (finsetOfBinWord ε))).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (binaryWordMatrixSum_tensorPow r (fun ε =>
+          (((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1)) * F.Qproj (finsetOfBinWord ε))) := by
         rw [mul_binaryWordMatrixSum_tensorPow]          -- `sum_over_binary_words_distributes_in_right_factor`
                                                         -- （`C → (V̌')^{-1}`、`X_ε → Q̌_ε`）
     _ = binaryWordComplexSum r (fun ε =>
-          ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1)) * F.Qproj (finsetOfBinWord ε)).trace) :=
-        trace_binaryWordMatrixSum_tensorPow r _         -- `trace_of_sum_over_binary_words`（`B_ε → (V̌')^{-1}Q̌_ε`）
+          tensorPowTrace (card_conf_is_at_least_one (r + 1)) ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1)) * F.Qproj (finsetOfBinWord ε))) :=
+        trace_binaryWordMatrixSum_tensorPow _ r _         -- `trace_of_sum_over_binary_words`（`B_ε → (V̌')^{-1}Q̌_ε`）
     _ = binaryWordComplexSum r (fun ε =>
-          ((((Real.exp (-(F.gval g (finsetOfBinWord ε))) : ℝ) : ℂ)) • F.Qproj (finsetOfBinWord ε)).trace) := by
+          tensorPowTrace (card_conf_is_at_least_one (r + 1)) ((((Real.exp (-(F.gval g (finsetOfBinWord ε))) : ℝ) : ℂ)) • F.Qproj (finsetOfBinWord ε))) := by
         congr 1; funext ε; rw [F.Vprime_inv_mul_Qproj]  -- `eigenvalues_of_inverse_of_check_Vprime` を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
-          (((Real.exp (-(F.gval g (finsetOfBinWord ε))) : ℝ) : ℂ)) * (F.Qproj (finsetOfBinWord ε)).trace) := by
-        congr 1; funext ε; exact trace_smul_tensorPow _ _
+          (((Real.exp (-(F.gval g (finsetOfBinWord ε))) : ℝ) : ℂ)) * tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Qproj (finsetOfBinWord ε))) := by
+        congr 1; funext ε; exact trace_smul_tensorPow _ _ _
                                                         -- `trace_of_scalar_multiple`（`α → (exp(−ǧ(ε)))_ℂ`、`A → Q̌_ε`）を各項へ同時に
     _ = binaryWordComplexSum r (fun ε => (((Real.exp (-(F.gval g (finsetOfBinWord ε))) : ℝ) : ℂ)) * 1) := by
         congr 1; funext ε; rw [F.trace_Qproj]           -- `check_joint_eigenspace_decomposition` (4) の `tr(Q̌_ε) = 1` を各項へ同時に
@@ -470,15 +470,15 @@ theorem sum_exp_neg_gval_step3_expansion {r : ℕ} (F : CheckFermiSetup (r + 1))
 `cosh_is_even`、Step 2 の鎖を右辺から左辺へ、`real_inclusion_preserves_sum_over_binary_words` を右辺から左辺へ、Step 1 の鎖を右辺から左辺へ）と
 1 対 1 の 5 段で `tr(V̌')` に戻る。人手の範囲外の `M = 0` は `trace_Vprime` と `Real.cosh_neg` で閉じる。 -/
 theorem trace_Vprime_inv (g : CheckIdx M → ℝ) :
-    (F.Vprime (fun i => -(g i))).trace = (F.Vprime g).trace := by
+    tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime (fun i => -(g i))) = tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g) := by
   match M, F, g with
   | 0, F, g =>
     rw [F.trace_Vprime, F.trace_Vprime]
     exact congrArg (fun x : ℝ => (x : ℂ)) (Finset.prod_congr rfl fun i _ => by
       rw [show -(g i) / 2 = -(g i / 2) by ring, Real.cosh_neg])
   | r + 1, F, g =>
-    calc (F.Vprime (fun i => -(g i))).trace
-        = ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1))).trace := by
+    calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime (fun i => -(g i)))
+        = tensorPowTrace (card_conf_is_at_least_one (r + 1)) ((((F.VprimeUnits g)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1))) := by
           rw [F.VprimeUnits_inv g]                      -- 人手の `(V̌')^{-1}` の Lean の二つの表し方を付け替える（運ぶ段。人手の行は無い）
       _ = ((binaryWordRealSum r (fun ε => Real.exp (-(F.gval g (finsetOfBinWord ε)))) : ℝ) : ℂ) :=
           trace_Vprime_inv_step3 F g                    -- Step 3 のトレースの鎖
@@ -501,7 +501,7 @@ theorem trace_Vprime_inv (g : CheckIdx M → ℝ) :
                                                         -- （展開までの `sum_exp_gval_step2_expansion` と続く 6 行の `prod_step2_cosh`）を右辺から左辺へ
       _ = binaryWordComplexSum r (fun ε => ((Real.exp (F.gval g (finsetOfBinWord ε)) : ℝ) : ℂ)) :=
           (binaryWordComplexSum_ofReal r _).symm        -- `real_inclusion_preserves_sum_over_binary_words`（`x_ε → exp(ǧ(ε))`）を右辺から左辺へ
-      _ = (F.Vprime g).trace :=
+      _ = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime g) :=
           (trace_Vprime_step1 F g).symm                 -- Step 1 の `tr(V̌') = Σ_ε (exp(ǧ(ε)))_ℂ` の鎖を右辺から左辺へ
 
 /-- **原文 `trace_of_check_Vprime` Step 4 の各 `μ` の 3 行の鎖**:
@@ -520,8 +520,8 @@ theorem two_cosh_half_step4 (x : ℝ) : 2 * Real.cosh (x / 2) > 0 :=
 3 段は人手の 3 行と 1 対 1 である。3 段目の「Step 2 の鎖」は、Step 2 の展開までの `sum_exp_gval_step2_expansion` と続く 6 行の
 `prod_step2_cosh` を続けて当てる（Step 3 の 20 行目と同じ当て方で、向きが逆）。 -/
 theorem trace_Vprime_step5 {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckIdx (r + 1) → ℝ) :
-    (F.Vprime g).trace = ((∏ j : Fin (r + 1), 2 * Real.cosh (g (checkIdxOfFin j) / 2) : ℝ) : ℂ) :=
-  calc (F.Vprime g).trace
+    tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime g) = ((∏ j : Fin (r + 1), 2 * Real.cosh (g (checkIdxOfFin j) / 2) : ℝ) : ℂ) :=
+  calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Vprime g)
       = binaryWordComplexSum r (fun ε => ((Real.exp (F.gval g (finsetOfBinWord ε)) : ℝ) : ℂ)) :=
         trace_Vprime_step1 F g                          -- Step 1 の `tr(V̌') = Σ_ε (exp(ǧ(ε)))_ℂ` の鎖
     _ = ((binaryWordRealSum r (fun ε => Real.exp (F.gval g (finsetOfBinWord ε))) : ℝ) : ℂ) :=
@@ -545,7 +545,7 @@ theorem prod_two_cosh_half_pos_step4 {r : ℕ} (g : CheckIdx (r + 1) → ℝ) :
 （`∏ j : Fin (r + 1)`）を取り、正値性は Step 4 の最後の不等号 `prod_two_cosh_half_pos_step4`、等号は Step 5 の鎖
 `trace_Vprime_step5` で、どちらも人手の行と 1 対 1 である。人手の範囲外の `M = 0`（空の積）は `trace_Vprime` と mathlib の `Finset.prod_pos` で閉じる。 -/
 theorem trace_Vprime_pos (g : CheckIdx M → ℝ) :
-    ∃ r : ℝ, 0 < r ∧ (F.Vprime g).trace = (r : ℂ) := by
+    ∃ r : ℝ, 0 < r ∧ tensorPowTrace (card_conf_is_at_least_one M) (F.Vprime g) = (r : ℂ) := by
   match M, F, g with
   | 0, F, g =>
     exact ⟨∏ i : CheckIdx 0, (2 * Real.cosh (g i / 2)),

@@ -173,42 +173,42 @@ theorem V_mul_Qproj (T : Finset (Fin M)) :
 `Mat(2^M, ℂ)` の場合 `trace_binaryWordMatrixSum_tensorPow`）。`mat_mult_associative` の行は `Mat(2^M, ℂ)` の場合の具体版 `mat_mult_associative_tensorPow` で、
 `scalar_multiple_is_associative` の行は `Mat(2^M, ℂ)` の場合の具体版 `scalar_multiple_is_associative_tensorPow` である。 -/
 theorem trace_epsilon_mul_V_step1 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusData (r + 1) F) :
-    (epsilon (r + 1) * D.V).trace
+    tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V)
       = binaryWordComplexSum r (fun ε =>
           F.eta (CheckFermi.finsetOfWord ε) * ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)) :=
-  calc (epsilon (r + 1) * D.V).trace
-      = (epsilon (r + 1) * D.V * 1).trace := by rw [mul_identity_matrix_tensorPow]
+  calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V)
+      = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V * 1) := by rw [mul_identity_matrix_tensorPow]
                                                         -- `identity_matrix_is_right_unit_of_mat_mult`（`A → εV^{(+)}`）を右辺から左辺へ
-    _ = (epsilon (r + 1) * D.V * binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (CheckFermi.finsetOfWord ε))).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V * binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (CheckFermi.finsetOfWord ε))) := by
         rw [CheckFermi.binWordSum_Qproj F]              -- `check_joint_eigenspace_decomposition` (2) を右辺から左辺へ
-    _ = (binaryWordMatrixSum_tensorPow r (fun ε => epsilon (r + 1) * D.V * F.Qproj (CheckFermi.finsetOfWord ε))).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (binaryWordMatrixSum_tensorPow r (fun ε => epsilon (r + 1) * D.V * F.Qproj (CheckFermi.finsetOfWord ε))) := by
         rw [mul_binaryWordMatrixSum_tensorPow]          -- `sum_over_binary_words_distributes_in_right_factor`
                                                         -- （`C → εV^{(+)}`、`X_ε → Q̌_ε`）
-    _ = binaryWordComplexSum r (fun ε => (epsilon (r + 1) * D.V * F.Qproj (CheckFermi.finsetOfWord ε)).trace) :=
-        trace_binaryWordMatrixSum_tensorPow r _         -- `trace_of_sum_over_binary_words`（`B_ε → (εV^{(+)})Q̌_ε`）
-    _ = binaryWordComplexSum r (fun ε => (epsilon (r + 1) * (D.V * F.Qproj (CheckFermi.finsetOfWord ε))).trace) := by
+    _ = binaryWordComplexSum r (fun ε => tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V * F.Qproj (CheckFermi.finsetOfWord ε))) :=
+        trace_binaryWordMatrixSum_tensorPow _ r _         -- `trace_of_sum_over_binary_words`（`B_ε → (εV^{(+)})Q̌_ε`）
+    _ = binaryWordComplexSum r (fun ε => tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * (D.V * F.Qproj (CheckFermi.finsetOfWord ε)))) := by
         congr 1; funext ε; rw [mat_mult_associative_tensorPow] -- `mat_mult_associative` を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
-          (epsilon (r + 1) * (((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) • F.Qproj (CheckFermi.finsetOfWord ε))).trace) := by
+          tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * (((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) • F.Qproj (CheckFermi.finsetOfWord ε)))) := by
         congr 1; funext ε; rw [D.V_mul_Qproj]           -- `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε` を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
-          (((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) • (epsilon (r + 1) * F.Qproj (CheckFermi.finsetOfWord ε))).trace) := by
+          tensorPowTrace (card_conf_is_at_least_one (r + 1)) (((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) • (epsilon (r + 1) * F.Qproj (CheckFermi.finsetOfWord ε)))) := by
         congr 1; funext ε; rw [mul_smul_matrix_tensorPow]
                                                         -- `scalar_multiple_factors_out_of_right_factor`
                                                         -- （`a → (Λ̌_ε)_ℂ`、`A → ε`、`B → Q̌_ε`）を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
-          (((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
-            • (F.eta (CheckFermi.finsetOfWord ε) • F.Qproj (CheckFermi.finsetOfWord ε))).trace) := by
+          tensorPowTrace (card_conf_is_at_least_one (r + 1)) (((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
+            • (F.eta (CheckFermi.finsetOfWord ε) • F.Qproj (CheckFermi.finsetOfWord ε)))) := by
         congr 1; funext ε; rw [(F.epsilon_eigenvalue_on_check_Q.1 _).2.2]     -- `epsilon_eigenvalue_on_check_Q` (1) の `εQ̌_ε = η_εQ̌_ε` を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
-          ((((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) * F.eta (CheckFermi.finsetOfWord ε))
-            • F.Qproj (CheckFermi.finsetOfWord ε)).trace) := by
+          tensorPowTrace (card_conf_is_at_least_one (r + 1)) ((((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) * F.eta (CheckFermi.finsetOfWord ε))
+            • F.Qproj (CheckFermi.finsetOfWord ε))) := by
         congr 1; funext ε; rw [scalar_multiple_is_associative_tensorPow] -- `scalar_multiple_is_associative`
                                                         -- （`a → (Λ̌_ε)_ℂ`、`b → η_ε`、`A → Q̌_ε`）を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
           (((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) * F.eta (CheckFermi.finsetOfWord ε))
-            * (F.Qproj (CheckFermi.finsetOfWord ε)).trace) := by
-        congr 1; funext ε; exact trace_smul_tensorPow _ _
+            * tensorPowTrace (card_conf_is_at_least_one (r + 1)) (F.Qproj (CheckFermi.finsetOfWord ε))) := by
+        congr 1; funext ε; exact trace_smul_tensorPow _ _ _
                                                         -- `trace_of_scalar_multiple`
                                                         -- （`α → (Λ̌_ε)_ℂη_ε`、`A → Q̌_ε`）を各項へ同時に
     _ = binaryWordComplexSum r (fun ε =>
@@ -558,8 +558,8 @@ Step 1・Step 3・Step 4 の鎖、`real_inclusion_preserves_sum_over_binary_word
 `real_sum_over_binary_words_distributes_in_left_factor` と ℝ の乗法の交換律だけで、
 この鎖はそれらをつなぐだけなので、この鎖に固有の取り払える構造が無い）。 -/
 theorem trace_epsilon_mul_V_step5_rows_one_to_six {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusData (r + 1) F) :
-    (epsilon (r + 1) * D.V).trace = ((F.checkH * D.traceFactor : ℝ) : ℂ) :=
-  calc (epsilon (r + 1) * D.V).trace
+    tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V) = ((F.checkH * D.traceFactor : ℝ) : ℂ) :=
+  calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V)
       = binaryWordComplexSum r (fun ε =>
           F.eta (CheckFermi.finsetOfWord ε) * ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)) :=
         trace_epsilon_mul_V_step1 D                     -- Step 1 の鎖
@@ -580,8 +580,8 @@ theorem trace_epsilon_mul_V_step5_rows_one_to_six {r : ℕ} {F : CheckFermi (r +
 （Step 7 の `⟸` が 1〜6 行目だけを引くので分けた）、7・8 行目はこの calc の 2 段である
 （7 行目の根拠は `real_inclusion_preserves_product`、8 行目は `ȟ` の取り方）。必要十分版は置かない（1〜6 行目と同じ理由）。 -/
 theorem trace_epsilon_mul_V_step5 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusData (r + 1) F) :
-    (epsilon (r + 1) * D.V).trace = F.eta Finset.univ * ((D.traceFactor : ℝ) : ℂ) :=
-  calc (epsilon (r + 1) * D.V).trace
+    tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V) = F.eta Finset.univ * ((D.traceFactor : ℝ) : ℂ) :=
+  calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V)
       = ((F.checkH * D.traceFactor : ℝ) : ℂ) :=
         D.trace_epsilon_mul_V_step5_rows_one_to_six     -- Step 5 の鎖の 1〜6 行目
     _ = ((F.checkH : ℝ) : ℂ) * ((D.traceFactor : ℝ) : ℂ) :=
@@ -600,17 +600,19 @@ variable {F : CheckFermi M} (D : VPlusData M F)
 人手の範囲外の `M = 0`（和が `T = ∅` の 1 項だけ）は、`tr(εV^{(+)}) = Σ_T η_TΛ̌_T`（部分集合の上の `Finset.sum`）を
 mathlib の `Finset.mul_sum`・`Matrix.trace_sum`・`Matrix.mul_smul`・`smul_smul`・`Matrix.trace_smul` で作り、mathlib の `simp` で閉じる（人手の行は無い）。 -/
 theorem trace_epsilon_mul_V :
-    (epsilon M * D.V).trace = F.eta Finset.univ * ((D.traceFactor : ℝ) : ℂ) := by
+    tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * D.V) = F.eta Finset.univ * ((D.traceFactor : ℝ) : ℂ) := by
   match M, F, D with
   | 0, F, D =>
-    have hsum : (epsilon 0 * D.V).trace
+    have hsum : tensorPowTrace (card_conf_is_at_least_one 0) (epsilon 0 * D.V)
         = ∑ T : Finset (Fin 0), F.eta T * ((checkLambda D.C D.gam T : ℝ) : ℂ) := by
       have hdecomp : epsilon 0 * D.V = ∑ T : Finset (Fin 0), (epsilon 0 * D.V * F.Qproj T) := by
         rw [← Finset.mul_sum, F.sum_Qproj, mul_one]
-      rw [hdecomp, Matrix.trace_sum]
+      rw [hdecomp]
+      show Matrix.trace _ = _                             -- `tensorPowTrace` を開く（`def_trace`）
+      rw [Matrix.trace_sum]
       refine Finset.sum_congr rfl fun T _ => ?_
       rw [mat_mult_associative_tensorPow, D.V_mul_Qproj T, Matrix.mul_smul, (F.epsilon_eigenvalue_on_check_Q.1 T).2.2, smul_smul, Matrix.trace_smul,
-        F.trace_Qproj T, smul_eq_mul, mul_one, mul_comm]
+        show (F.Qproj T).trace = 1 from F.trace_Qproj T, smul_eq_mul, mul_one, mul_comm]
     rw [hsum]
     simp [traceFactor, checkLambda, Finset.univ_eq_empty]
     exact Or.inl (congrArg F.eta (Subsingleton.elim _ _))
@@ -699,9 +701,9 @@ theorem traceFactor_pos : 0 < D.traceFactor := by
 `tr(εV^{(+)}) = 1_ℂϰ_ℂ = ϰ_ℂ` で、(2) の `ϰ ∈ ℝ_{>0}` を `r` に取れば `tr(εV^{(+)}) > 0`（人手の `M_col` が Lean の `r + 1`）。 -/
 theorem trace_pos_of_eta_univ_eq_one_step7 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusData (r + 1) F)
     (hη : F.eta Finset.univ = 1) :
-    ∃ s : ℝ, 0 < s ∧ (epsilon (r + 1) * D.V).trace = (s : ℂ) :=
+    ∃ s : ℝ, 0 < s ∧ tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V) = (s : ℂ) :=
   ⟨D.traceFactor, D.traceFactor_pos_step6,             -- (2) の `ϰ ∈ ℝ_{>0}` を `r` に取る
-    calc (epsilon (r + 1) * D.V).trace
+    calc tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V)
         = 1 * ((D.traceFactor : ℝ) : ℂ) := by
           rw [D.trace_epsilon_mul_V_step5, hη]          -- (1) と `η_{(1,…,1)} = 1_ℂ`
       _ = ((D.traceFactor : ℝ) : ℂ) := complex_numbers_form_a_field_one_mul _⟩      -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
@@ -712,12 +714,12 @@ theorem trace_pos_of_eta_univ_eq_one_step7 {r : ℕ} {F : CheckFermi (r + 1)} (D
 `r > 0` に `real_less_than_is_asymmetric` を当てた「`r < 0` ではない」に反するので `ȟ = 1`、
 `η_{(1,…,1)} = ȟ_ℂ = 1_ℂ`（人手の `M_col` が Lean の `r + 1`、人手の `r` が Lean の `s`）。 -/
 theorem eta_univ_eq_one_of_trace_pos_step7 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusData (r + 1) F)
-    (htr : ∃ s : ℝ, 0 < s ∧ (epsilon (r + 1) * D.V).trace = (s : ℂ)) :
+    (htr : ∃ s : ℝ, 0 < s ∧ tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V) = (s : ℂ)) :
     F.eta Finset.univ = 1 := by
   obtain ⟨s, hs, hst⟩ := htr
   have hinc : (s : ℂ) = ((F.checkH * D.traceFactor : ℝ) : ℂ) :=
     calc (s : ℂ)
-        = (epsilon (r + 1) * D.V).trace := hst.symm     -- `r` の取り方
+        = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V) := hst.symm     -- `r` の取り方
       _ = ((F.checkH * D.traceFactor : ℝ) : ℂ) :=
           D.trace_epsilon_mul_V_step5_rows_one_to_six   -- Step 5 の鎖の 1 行目から 6 行目
   have hH : F.checkH = 1 := by
@@ -745,7 +747,7 @@ theorem eta_univ_eq_one_of_trace_pos_step7 {r : ℕ} {F : CheckFermi (r + 1)} (D
 （`(−1)a = −a`（`real_minus_one_times_is_negation`）、`a > 0` なら `−a < 0`（`real_negation_of_positive_is_negative`）、狭義順序の非対称律（`real_less_than_is_asymmetric`））だけで、ℝ の完備性は効かない。しかし引く (1)・(2) の主張が
 `ϰ ∈ ℝ` と `ℝ ⊂ ℂ` の包含に固定されていて、この鎖だけを順序環へ持ち上げても (1)・(2) を当てられないので、置かない。 -/
 theorem eta_univ_eq_one_iff_trace_pos_step7 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusData (r + 1) F) :
-    F.eta Finset.univ = 1 ↔ ∃ s : ℝ, 0 < s ∧ (epsilon (r + 1) * D.V).trace = (s : ℂ) :=
+    F.eta Finset.univ = 1 ↔ ∃ s : ℝ, 0 < s ∧ tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V) = (s : ℂ) :=
   ⟨D.trace_pos_of_eta_univ_eq_one_step7, D.eta_univ_eq_one_of_trace_pos_step7⟩
 
 end VPlusData
@@ -757,14 +759,14 @@ variable {F : CheckFermi M} (D : VPlusData M F)
 /-- (1) を `tr(εV^{(+)}) = (ȟϰ)_ℂ` の形で読んだもの（`M` を一般に取る形。運ぶ段で、人手の行は無い）。
 `M = r + 1` は Step 5 の鎖の 1〜6 行目 `trace_epsilon_mul_V_step5_rows_one_to_six` と同じ等式である。 -/
 theorem trace_epsilon_mul_V_eq_ofReal :
-    (epsilon M * D.V).trace = ((F.checkH * D.traceFactor : ℝ) : ℂ) := by
+    tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * D.V) = ((F.checkH * D.traceFactor : ℝ) : ℂ) := by
   rw [D.trace_epsilon_mul_V, ← F.checkH_ofReal, real_inclusion_mul]
 
 /-- **人手 `trace_of_epsilon_V_plus_via_check_eigenvalues` (3)**（`M` を一般に取る形）。`M = r + 1` は Step 7 の
 `eta_univ_eq_one_iff_trace_pos_step7` である。人手の範囲外の `M = 0` は、(1)・(2) の `M` を一般に取る形から
 `ȟ = −1` を `Complex.ofReal_injective` と `linarith` で退ける。 -/
 theorem eta_univ_eq_one_iff_trace_pos :
-    F.eta Finset.univ = 1 ↔ ∃ s : ℝ, 0 < s ∧ (epsilon M * D.V).trace = (s : ℂ) := by
+    F.eta Finset.univ = 1 ↔ ∃ s : ℝ, 0 < s ∧ tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * D.V) = (s : ℂ) := by
   match M, F, D with
   | r + 1, F, D => exact D.eta_univ_eq_one_iff_trace_pos_step7
   | 0, F, D =>

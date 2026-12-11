@@ -59,10 +59,10 @@ variable {M : ℕ}
 (1) `tr(εV^{(+)}) = (2exp(-K_2)cosh K_1)^{M_col} + (2exp(K_2)sinh K_1)^{M_col} ∈ ℝ_{>0}`、
 (2) `im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`。 -/
 theorem max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus (P : IsingParam) (hM2 : 2 ≤ M) :
-    ((epsilon M * VPlusOfTransfer M (P.K1 : ℂ) P.K2).trace
+    (tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * VPlusOfTransfer M (P.K1 : ℂ) P.K2)
         = (((2 * Real.exp (-P.K2) * Real.cosh P.K1) ^ M
             + (2 * Real.exp P.K2 * Real.sinh P.K1) ^ M : ℝ) : ℂ)
-      ∧ 0 < ((epsilon M * VPlusOfTransfer M (P.K1 : ℂ) P.K2).trace).re)
+      ∧ 0 < (tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * VPlusOfTransfer M (P.K1 : ℂ) P.K2)).re)
     ∧ ∀ x : Conf M → ℂ,
         epsilon M *ᵥ ((checkFermiOf P (by omega : M ≠ 0)).Qproj (Finset.univ : Finset (Fin M)) *ᵥ x)
           = (checkFermiOf P (by omega : M ≠ 0)).Qproj Finset.univ *ᵥ x := by
@@ -74,7 +74,7 @@ theorem max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus (P : IsingPar
   set D := vPlusDataOf P (Nat.succ_ne_zero m) with hD
   -- (2) 含意の鎖の 1 行目 `tr(εV^{(+)}) = r_ℂ` かつ `r ∈ ℝ_{>0}` は (1) の `h1`。
   -- 2 行目: `tr(εV^{(+)}) > 0`（ℂ の元の `z > 0` の定め方で、存在する実数として人手の `r`（下の `_`）を取る）
-  have htr : ∃ s : ℝ, 0 < s ∧ (epsilon (m + 1) * D.V).trace = (s : ℂ) := by
+  have htr : ∃ s : ℝ, 0 < s ∧ tensorPowTrace (card_conf_is_at_least_one (m + 1)) (epsilon (m + 1) * D.V) = (s : ℂ) := by
     have hV : D.V = VPlusOfTransfer (m + 1) (P.K1 : ℂ) P.K2 := by
       rw [hD, vPlusDataOf_V, IsingParam.K2star, ← VPlusOfTransfer_eq_VPlus P.K2_pos]
     obtain ⟨heq, hpos⟩ := h1

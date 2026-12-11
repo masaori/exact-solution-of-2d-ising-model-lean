@@ -17,6 +17,7 @@ theorem trace_mul_pow_eq_trace_symmetrized_pow_of_necSuf {M : ℕ} {B V1 V2 W : 
     (hBB : B * B = V1) (hW : W = (B * V2) * B) (N : ℕ) (hN : 1 ≤ N) :
     tensorPowTrace (card_conf_is_at_least_one M) ((V1 * V2) ^ N)
       = tensorPowTrace (card_conf_is_at_least_one M) (W ^ N) :=
-  NecSuf.trace_mul_pow_eq_trace_sandwich_pow Matrix.trace tensorPow_trace_cyclic hBB hW N hN
+  NecSuf.trace_mul_pow_eq_trace_sandwich_pow (tensorPowTrace (card_conf_is_at_least_one M))
+    (tensorPow_trace_cyclic (card_conf_is_at_least_one M)) hBB hW N hN
 
 end Ising2D

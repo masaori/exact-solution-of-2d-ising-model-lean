@@ -83,7 +83,7 @@ theorem constant_c_value_even_sector_checkFermiSetupOf (P : IsingParam) (hM : M 
   -- 準備の `r`: `tr(V^{(+)}) = r_ℂ`（`trace_V_plus_is_positive`。人手 `def_V_plus` の `V^{(+)}` について述べた
   -- `trace_VPlusOfTransfer_pos` を、`VPlusOfTransfer_eq_VPlus`（`def_V_plus`）と `K_2^*` の定め方で `VPlus` の形へ運ぶ）
   have hr : ∃ r : ℝ, 0 < r
-      ∧ (VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)).trace = (r : ℂ) := by
+      ∧ tensorPowTrace (card_conf_is_at_least_one M) (VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)) = (r : ℂ) := by
     rw [IsingParam.K2star, ← VPlusOfTransfer_eq_VPlus P.K2_pos]
     exact trace_VPlusOfTransfer_pos P.K1 P.K2_pos
   -- 準備・Step 1〜5: `c = ((2s_2)^{M/2})_ℂ`

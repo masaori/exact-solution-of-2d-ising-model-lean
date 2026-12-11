@@ -71,8 +71,8 @@ variable {M : ℕ}
 `row_configuration_numbering_bijective` の `ord` の全単射性と `ord = ν∘ι` から読むとおりに、
 `configBasisIso_injective_via_numbering`・`configBasisIso_surjective_via_numbering` から得る。 -/
 theorem trace_eq_sum_configBasisIso (X : TensorPow M) :
-    X.trace = ∑ s : SpinConf M, X (configBasisIso M s) (configBasisIso M s) := by
-  rw [tensorPow_trace_apply]                                -- `def_trace`
+    tensorPowTrace (card_conf_is_at_least_one M) X = ∑ s : SpinConf M, X (configBasisIso M s) (configBasisIso M s) := by
+  rw [tensorPow_trace_apply (card_conf_is_at_least_one M)]                                -- `def_trace`
   exact (Fintype.sum_bijective (configBasisIso M)
     ⟨fun _ _ h => configBasisIso_injective_via_numbering h, configBasisIso_surjective_via_numbering⟩
     (fun s => X (configBasisIso M s) (configBasisIso M s)) (fun I => X I I) (fun _ => rfl)).symm
@@ -181,9 +181,9 @@ theorem matExp_openChainD0_mul_boundaryG_mul_V2_apply_self (hM2 : 2 ≤ M) (hM :
 /-- **人手 Step 5 の一つ目の鎖**（4 行）:
 `tr(exp(κD_0)(εV_2)) = (exp(-K_2M_col)S_cosh)_ℂ`、`S_cosh := ∑_{s∈𝔐} exp(K_1E(s))`。 -/
 theorem trace_matExp_openChainD0_mul_epsilon_mul_V2 (hM : 2 ≤ M) (K1 K2 : ℝ) :
-    (matExp ((K1 : ℂ) • openChainD0 M) * (epsilon M * V2 M K2)).trace
+    tensorPowTrace (card_conf_is_at_least_one M) (matExp ((K1 : ℂ) • openChainD0 M) * (epsilon M * V2 M K2))
       = ((Real.exp (-(K2 * M)) * ∑ s : SpinConf M, Real.exp (K1 * openChainEnergy s) : ℝ) : ℂ) :=
-  calc (matExp ((K1 : ℂ) • openChainD0 M) * (epsilon M * V2 M K2)).trace
+  calc tensorPowTrace (card_conf_is_at_least_one M) (matExp ((K1 : ℂ) • openChainD0 M) * (epsilon M * V2 M K2))
       = ∑ s : SpinConf M, (matExp ((K1 : ℂ) • openChainD0 M) * (epsilon M * V2 M K2))
           (configBasisIso M s) (configBasisIso M s) :=
         trace_eq_sum_configBasisIso _                              -- 人手 1: `def_trace` と `def_finite_sum_of_complex_numbers_over_row_configurations`
@@ -200,10 +200,10 @@ theorem trace_matExp_openChainD0_mul_epsilon_mul_V2 (hM : 2 ≤ M) (K1 K2 : ℝ)
 /-- **人手 Step 5 の二つ目の鎖**（4 行）:
 `tr(exp(κD_0)(GV_2)) = (exp(K_2M_col)S_sinh)_ℂ`、`S_sinh := ∑_{s∈𝔐} s(M_col)s(1)exp(K_1E(s))`。 -/
 theorem trace_matExp_openChainD0_mul_boundaryG_mul_V2 (hM2 : 2 ≤ M) (hM : M ≠ 0) (K1 K2 : ℝ) :
-    (matExp ((K1 : ℂ) • openChainD0 M) * (boundaryG M hM * V2 M K2)).trace
+    tensorPowTrace (card_conf_is_at_least_one M) (matExp ((K1 : ℂ) • openChainD0 M) * (boundaryG M hM * V2 M K2))
       = ((Real.exp (K2 * M) * ∑ s : SpinConf M,
           (s (lastSite M hM) : ℝ) * (s (firstSite M hM) : ℝ) * Real.exp (K1 * openChainEnergy s) : ℝ) : ℂ) :=
-  calc (matExp ((K1 : ℂ) • openChainD0 M) * (boundaryG M hM * V2 M K2)).trace
+  calc tensorPowTrace (card_conf_is_at_least_one M) (matExp ((K1 : ℂ) • openChainD0 M) * (boundaryG M hM * V2 M K2))
       = ∑ s : SpinConf M, (matExp ((K1 : ℂ) • openChainD0 M) * (boundaryG M hM * V2 M K2))
           (configBasisIso M s) (configBasisIso M s) :=
         trace_eq_sum_configBasisIso _                              -- 人手 1: `def_trace` と `def_finite_sum_of_complex_numbers_over_row_configurations`
@@ -223,46 +223,46 @@ theorem trace_matExp_openChainD0_mul_boundaryG_mul_V2 (hM2 : 2 ≤ M) (hM : M �
 /-- **人手 Step 5 の組み立ての鎖**（11 行）:
 `tr(εV^{(+)}) = (cosh K_1(exp(-K_2M_col)S_cosh) + sinh K_1(exp(K_2M_col)S_sinh))_ℂ`。 -/
 theorem trace_epsilon_VPlusOfTransfer_eq_spin_sums (hM : 2 ≤ M) (K1 K2 : ℝ) :
-    (epsilon M * VPlusOfTransfer M (K1 : ℂ) K2).trace
+    tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * VPlusOfTransfer M (K1 : ℂ) K2)
       = ((Real.cosh K1 * (Real.exp (-(K2 * M)) * ∑ s : SpinConf M, Real.exp (K1 * openChainEnergy s))
           + Real.sinh K1 * (Real.exp (K2 * M) * ∑ s : SpinConf M,
               (s (lastSite M (by omega)) : ℝ) * (s (firstSite M (by omega)) : ℝ)
                 * Real.exp (K1 * openChainEnergy s)) : ℝ) : ℂ) := by
   have hM0 : M ≠ 0 := by omega
-  calc (epsilon M * VPlusOfTransfer M (K1 : ℂ) K2).trace
-      = (epsilon M * V1plus M (K1 : ℂ) * V2 M K2).trace :=
+  calc tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * VPlusOfTransfer M (K1 : ℂ) K2)
+      = tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * V1plus M (K1 : ℂ) * V2 M K2) :=
         trace_epsilon_VPlusOfTransfer _ _                          -- 人手 1: Step 1
-    _ = (matExp ((K1 : ℂ) • openChainD0 M)
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (matExp ((K1 : ℂ) • openChainD0 M)
           * (((Real.cosh K1 : ℝ) : ℂ) • epsilon M + ((Real.sinh K1 : ℝ) : ℂ) • boundaryG M hM0)
-          * V2 M K2).trace := by
+          * V2 M K2) := by
         rw [epsilon_mul_V1plus hM]                                 -- 人手 2: Step 2
-    _ = (matExp ((K1 : ℂ) • openChainD0 M)
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (matExp ((K1 : ℂ) • openChainD0 M)
           * ((((Real.cosh K1 : ℝ) : ℂ) • epsilon M + ((Real.sinh K1 : ℝ) : ℂ) • boundaryG M hM0)
-            * V2 M K2)).trace := by
+            * V2 M K2)) := by
         -- 人手 3: `mat_mult_associative`
         rw [mat_mult_associative_tensorPow]
-    _ = (matExp ((K1 : ℂ) • openChainD0 M)
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (matExp ((K1 : ℂ) • openChainD0 M)
           * ((((Real.cosh K1 : ℝ) : ℂ) • epsilon M) * V2 M K2
-            + (((Real.sinh K1 : ℝ) : ℂ) • boundaryG M hM0) * V2 M K2)).trace := by
+            + (((Real.sinh K1 : ℝ) : ℂ) • boundaryG M hM0) * V2 M K2)) := by
         rw [add_mul_matrix_tensorPow]                              -- 人手 4: `mat_mult_distributes_over_sum_in_left_factor`
-    _ = (matExp ((K1 : ℂ) • openChainD0 M)
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (matExp ((K1 : ℂ) • openChainD0 M)
           * (((Real.cosh K1 : ℝ) : ℂ) • (epsilon M * V2 M K2)
-            + ((Real.sinh K1 : ℝ) : ℂ) • (boundaryG M hM0 * V2 M K2))).trace := by
+            + ((Real.sinh K1 : ℝ) : ℂ) • (boundaryG M hM0 * V2 M K2))) := by
         -- 人手 5: `scalar_multiple_factors_out_of_left_factor`（2 か所へ同時適用）
         rw [smul_mul_matrix_tensorPow, smul_mul_matrix_tensorPow]
-    _ = (matExp ((K1 : ℂ) • openChainD0 M) * (((Real.cosh K1 : ℝ) : ℂ) • (epsilon M * V2 M K2))
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (matExp ((K1 : ℂ) • openChainD0 M) * (((Real.cosh K1 : ℝ) : ℂ) • (epsilon M * V2 M K2))
           + matExp ((K1 : ℂ) • openChainD0 M)
-            * (((Real.sinh K1 : ℝ) : ℂ) • (boundaryG M hM0 * V2 M K2))).trace := by
+            * (((Real.sinh K1 : ℝ) : ℂ) • (boundaryG M hM0 * V2 M K2))) := by
         rw [mul_add_matrix_tensorPow]                              -- 人手 6: `mat_mult_distributes_over_sum_in_right_factor`
-    _ = (((Real.cosh K1 : ℝ) : ℂ) • (matExp ((K1 : ℂ) • openChainD0 M) * (epsilon M * V2 M K2))
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (((Real.cosh K1 : ℝ) : ℂ) • (matExp ((K1 : ℂ) • openChainD0 M) * (epsilon M * V2 M K2))
           + ((Real.sinh K1 : ℝ) : ℂ)
-            • (matExp ((K1 : ℂ) • openChainD0 M) * (boundaryG M hM0 * V2 M K2))).trace := by
+            • (matExp ((K1 : ℂ) • openChainD0 M) * (boundaryG M hM0 * V2 M K2))) := by
         -- 人手 7: `scalar_multiple_factors_out_of_right_factor`（2 か所へ同時適用）
         rw [mul_smul_matrix_tensorPow, mul_smul_matrix_tensorPow]
-    _ = ((Real.cosh K1 : ℝ) : ℂ) * (matExp ((K1 : ℂ) • openChainD0 M) * (epsilon M * V2 M K2)).trace
+    _ = ((Real.cosh K1 : ℝ) : ℂ) * tensorPowTrace (card_conf_is_at_least_one M) (matExp ((K1 : ℂ) • openChainD0 M) * (epsilon M * V2 M K2))
           + ((Real.sinh K1 : ℝ) : ℂ)
-            * (matExp ((K1 : ℂ) • openChainD0 M) * (boundaryG M hM0 * V2 M K2)).trace :=
-        tensorPow_trace_linear _ _ _ _                             -- 人手 8: `trace_basic_properties` (1)
+            * tensorPowTrace (card_conf_is_at_least_one M) (matExp ((K1 : ℂ) • openChainD0 M) * (boundaryG M hM0 * V2 M K2)) :=
+        tensorPow_trace_linear _ _ _ _ _                             -- 人手 8: `trace_basic_properties` (1)
     _ = ((Real.cosh K1 : ℝ) : ℂ)
           * ((Real.exp (-(K2 * M)) * ∑ s : SpinConf M, Real.exp (K1 * openChainEnergy s) : ℝ) : ℂ)
           + ((Real.sinh K1 : ℝ) : ℂ)
@@ -354,7 +354,7 @@ theorem spin_sums_combination_eq_closed_form (n : ℕ) (hn : 1 ≤ n) (K1 K2 : �
 括弧の中の実数を、実数の鎖（`spin_sums_combination_eq_closed_form`）で書き換える。
 `tr(εV^{(+)}) = ((2exp(-K_2)cosh K_1)^{M_col} + (2exp(K_2)sinh K_1)^{M_col})_ℂ`。 -/
 theorem trace_epsilon_VPlusOfTransfer_closed_form (hM : 2 ≤ M) (K1 K2 : ℝ) :
-    (epsilon M * VPlusOfTransfer M (K1 : ℂ) K2).trace
+    tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * VPlusOfTransfer M (K1 : ℂ) K2)
       = (((2 * Real.exp (-K2) * Real.cosh K1) ^ M + (2 * Real.exp K2 * Real.sinh K1) ^ M : ℝ) : ℂ) := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, M = n + 1 := ⟨M - 1, by omega⟩
   rw [trace_epsilon_VPlusOfTransfer_eq_spin_sums hM K1 K2,
@@ -381,7 +381,7 @@ theorem closed_form_of_trace_epsilon_V_plus_pos (hM : 2 ≤ M) {K1 : ℝ} (hK1 :
 /-- `0 < Re tr(εV^{(+)})`: Step 5 の主張の等号で `tr(εV^{(+)})` を実数の包含に書き、その実部（包含した実数そのもの）に
 Step 6 を当てる。 -/
 theorem trace_epsilon_VPlusOfTransfer_pos (hM : 2 ≤ M) {K1 : ℝ} (hK1 : 0 < K1) (K2 : ℝ) :
-    0 < ((epsilon M * VPlusOfTransfer M (K1 : ℂ) K2).trace).re := by
+    0 < (tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * VPlusOfTransfer M (K1 : ℂ) K2)).re := by
   rw [trace_epsilon_VPlusOfTransfer_closed_form hM K1 K2, Complex.ofReal_re]
   exact closed_form_of_trace_epsilon_V_plus_pos hM hK1 K2
 
@@ -390,9 +390,9 @@ theorem trace_epsilon_VPlusOfTransfer_pos (hM : 2 ≤ M) {K1 : ℝ} (hK1 : 0 < K
 /-- **人手 `trace_of_epsilon_V_plus`**:
 `tr(εV^{(+)}) = (2exp(-K_2)cosh K_1)^{M_col} + (2exp(K_2)sinh K_1)^{M_col} ∈ ℝ_{>0}`。 -/
 theorem trace_of_epsilon_V_plus (hM : 2 ≤ M) {K1 : ℝ} (hK1 : 0 < K1) (K2 : ℝ) :
-    (epsilon M * VPlusOfTransfer M (K1 : ℂ) K2).trace
+    tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * VPlusOfTransfer M (K1 : ℂ) K2)
         = (((2 * Real.exp (-K2) * Real.cosh K1) ^ M + (2 * Real.exp K2 * Real.sinh K1) ^ M : ℝ) : ℂ)
-      ∧ 0 < ((epsilon M * VPlusOfTransfer M (K1 : ℂ) K2).trace).re :=
+      ∧ 0 < (tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * VPlusOfTransfer M (K1 : ℂ) K2)).re :=
   ⟨trace_epsilon_VPlusOfTransfer_closed_form hM K1 K2, trace_epsilon_VPlusOfTransfer_pos hM hK1 K2⟩
 
 end Ising2D

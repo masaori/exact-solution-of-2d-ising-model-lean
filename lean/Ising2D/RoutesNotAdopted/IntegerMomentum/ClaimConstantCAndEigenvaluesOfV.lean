@@ -142,7 +142,7 @@ theorem trace_exp_neg_eq_tau (K1 η K2star : ℂ) :
       = matExp (-((Complex.I * K2star) • H2 M)) := by
     rw [Uflip_conj_matExp _ _ Uflip_mul_inv UflipInv_mul, Uflip_conj_S2]
   rw [← hAU, ← hBU, ← Uflip_conj_mul, Matrix.mul_assoc]
-  exact trace_similarity_invariant_tensorPow _ _ _ UflipInv_mul   -- `trace_basic_properties` (4)（`P → U`、`P' → U^{-1}`）
+  exact trace_similarity_invariant_tensorPow (card_conf_is_at_least_one _) _ _ _ UflipInv_mul   -- `trace_basic_properties` (4)（`P → U`、`P' → U^{-1}`）
 
 /-- **原文 `constant_c_value` Step 1（後半）**: `tr(V^{-1}) = (2s_2)^{-M/2} τ`。 -/
 theorem trace_VmatInv (K1 η : ℂ) (s2 : ℝ) (K2star : ℂ) :

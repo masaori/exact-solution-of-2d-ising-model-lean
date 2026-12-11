@@ -237,7 +237,7 @@ theorem trace_Vmat_pos {K1 η K2star : ℂ} {s2 : ℝ}
     0 < (Vmat M K1 η s2 K2star).trace := by
   obtain ⟨r, hr, htr⟩ :=
     trace_of_positive_definite_is_positive_tensorPow _ (Vmat_posDef hK1 hη hK2 hs2)
-  rw [htr]
+  rw [show (Vmat M K1 η s2 K2star).trace = (r : ℂ) from htr]
   exact_mod_cast hr
 
 end Vpos

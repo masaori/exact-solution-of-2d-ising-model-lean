@@ -1469,6 +1469,19 @@ P_{k+1}\check{Q}_\epsilon
           math(String.raw`\text{(3)}\quad \eta_{(1,\dots,1)} = +1 \iff \mathrm{tr}\!\left(\varepsilon V^{(+)}\right) > 0`),
         ],
       ]),
+      paragraph([
+        "トレース ",
+        math(String.raw`\mathrm{tr}`),
+        " は ",
+        ref("def_trace"),
+        "（",
+        math(String.raw`n \to 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
+        "。",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
+        " は ",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        "）のものである。",
+      ]),
     ],
     proof: [
       paragraph([
@@ -3462,6 +3475,19 @@ c+c
         ref("open_chain_endpoint_product_sum"),
         "）を実行するだけである。",
       ]),
+      paragraph([
+        "トレース ",
+        math(String.raw`\mathrm{tr}`),
+        " は ",
+        ref("def_trace"),
+        "（",
+        math(String.raw`n \to 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
+        "。",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
+        " は ",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        "）のものである。",
+      ]),
     ],
     proof: [
       paragraph([
@@ -4331,7 +4357,17 @@ V_1^{(+)}
       paragraph([
         "(1) ",
         math(String.raw`r := \left(2\exp(-K_2)\cosh K_1\right)^{M_{\mathrm{col}}} + \left(2\exp(K_2)\sinh K_1\right)^{M_{\mathrm{col}}} \in \mathbb{R}`),
-        " とおく。",
+        " とおく。トレース ",
+        math(String.raw`\mathrm{tr}`),
+        " は ",
+        ref("def_trace"),
+        "（",
+        math(String.raw`n \to 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
+        "。",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
+        " は ",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        "）のものである。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -4542,6 +4578,19 @@ V_1^{(+)}
         [
           math(String.raw`\text{(2)}\quad \mathrm{im}\,\check{Q}_{(1,\dots,1)} \subseteq \mathcal{F}^{(+)}`),
         ],
+      ]),
+      paragraph([
+        "トレース ",
+        math(String.raw`\mathrm{tr}`),
+        " は ",
+        ref("def_trace"),
+        "（",
+        math(String.raw`n \to 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
+        "。",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
+        " は ",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        "）のものである。",
       ]),
     ],
     proof: [

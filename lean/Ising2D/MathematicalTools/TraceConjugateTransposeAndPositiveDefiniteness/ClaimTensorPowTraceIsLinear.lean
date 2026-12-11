@@ -22,16 +22,17 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 namespace Ising2D
 
 /-- **人手 `trace_basic_properties` (1)**（`Mat(2^M, ℂ)`）: `tr(αA + βB) = α tr(A) + β tr(B)`。
+トレースは **`def_trace`** の具体版 `tensorPowTrace` で、その前提 `2^M ∈ ℤ_{≥1}` を引数 `hd` に取る。
 `ν^{-1}` で番号へ移した成分の行列に `Fin n` の版 `trace_linear` を当ててから戻す。 -/
-theorem tensorPow_trace_linear {M : ℕ} (α β : ℂ) (A B : TensorPow M) :
-    (α • A + β • B).trace = α * A.trace + β * B.trace := by
+theorem tensorPow_trace_linear {M : ℕ} (hd : 1 ≤ Fintype.card (Conf M)) (α β : ℂ) (A B : TensorPow M) :
+    tensorPowTrace hd (α • A + β • B) = α * tensorPowTrace hd A + β * tensorPowTrace hd B := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M     -- `def_inverse_of_kronecker_numbering`
   -- 番号で読んだ成分の行列（Lean だけの段。本文の `A_{ik}` は Lean の `A (σ i) (σ k)`）
   let A' : Matrix (Fin n) (Fin n) ℂ := fun i k => A (σ i) (σ k)
   let B' : Matrix (Fin n) (Fin n) ℂ := fun i k => B (σ i) (σ k)
-  calc (α • A + β • B).trace
+  calc tensorPowTrace hd (α • A + β • B)
       = ∑ k : Fin n, (α • A + β • B) (σ k) (σ k) :=
-        tensorPow_trace_eq_def_trace M n hord σ hσ _                      -- `def_trace`（`ν^{-1}` で番号へ移す）
+        tensorPow_trace_eq_def_trace M hd n hord σ hσ _                      -- `def_trace`（`ν^{-1}` で番号へ移す）
     _ = ∑ k : Fin n, ((α • A) (σ k) (σ k) + (β • B) (σ k) (σ k)) :=
         Finset.sum_congr rfl fun k _ => tensorPow_add_apply _ _ _ _       -- `def_matrix_sum`
     _ = ∑ k : Fin n, (α * A (σ k) (σ k) + β * B (σ k) (σ k)) := by
@@ -46,8 +47,8 @@ theorem tensorPow_trace_linear {M : ℕ} (α β : ℂ) (A B : TensorPow M) :
     _ = α * A'.trace + β * B'.trace := trace_linear α β A' B'            -- `trace_basic_properties` (1)（`Mat(n, ℂ)`）
     _ = α * ∑ k : Fin n, A (σ k) (σ k) + β * ∑ k : Fin n, B (σ k) (σ k) := by
         rw [trace_eq_sum_diag A', trace_eq_sum_diag B']                   -- `def_trace`
-    _ = α * A.trace + β * B.trace := by
-        rw [← tensorPow_trace_eq_def_trace M n hord σ hσ A, ← tensorPow_trace_eq_def_trace M n hord σ hσ B]
+    _ = α * tensorPowTrace hd A + β * tensorPowTrace hd B := by
+        rw [← tensorPow_trace_eq_def_trace M hd n hord σ hσ A, ← tensorPow_trace_eq_def_trace M hd n hord σ hσ B]
                                                                           -- `def_trace`（`ν^{-1}` で番号へ移した形から戻す）
 
 end Ising2D

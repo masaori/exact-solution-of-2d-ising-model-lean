@@ -131,7 +131,7 @@ theorem trace_mul_pow_eq_trace_symmetrized_pow {M : ℕ} {B V1 V2 W : TensorPow 
     _ = tensorPowTrace (card_conf_is_at_least_one M) (B * ((B * (V2 * V1) ^ k) * V2)) := by
         rw [mat_mult_associative_tensorPow B (B * (V2 * V1) ^ k) V2] -- `mat_mult_associative`
     _ = tensorPowTrace (card_conf_is_at_least_one M) (((B * (V2 * V1) ^ k) * V2) * B) :=
-        tensorPow_trace_cyclic _ _                             -- `trace_basic_properties` (2)（左の因子 `B`、右の因子 `(B(V_2V_1)^k)V_2`）
+        tensorPow_trace_cyclic _ _ _                             -- `trace_basic_properties` (2)（左の因子 `B`、右の因子 `(B(V_2V_1)^k)V_2`）
     _ = tensorPowTrace (card_conf_is_at_least_one M) (W ^ (k + 1)) := by
         rw [symmetrized_pow_succ hBB hW]                          -- 準備 3
 

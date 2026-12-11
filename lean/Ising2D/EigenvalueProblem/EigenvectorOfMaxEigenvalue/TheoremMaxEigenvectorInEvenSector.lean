@@ -177,7 +177,7 @@ theorem vPlusDataOf_eta_univ_eq_one (P : IsingParam) (hM2 : 2 ≤ M) :
   set D := vPlusDataOf P hM with hD
   set r : ℝ := (2 * Real.exp (-P.K2) * Real.cosh P.K1) ^ M + (2 * Real.exp P.K2 * Real.sinh P.K1) ^ M with hr
   -- 人手 1 行目: `tr(εV^{(+)}) = r_ℂ` かつ `r ∈ ℝ_{>0}`（`trace_of_epsilon_V_plus`）
-  have h1 : (epsilon M * D.V).trace = (r : ℂ) ∧ 0 < r := by
+  have h1 : tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * D.V) = (r : ℂ) ∧ 0 < r := by
     have hV : D.V = VPlusOfTransfer M (P.K1 : ℂ) P.K2 := by
       rw [hD, vPlusDataOf_V, IsingParam.K2star, ← VPlusOfTransfer_eq_VPlus P.K2_pos]
     obtain ⟨heq, hpos⟩ := trace_of_epsilon_V_plus hM2 P.K1_pos P.K2
@@ -186,7 +186,7 @@ theorem vPlusDataOf_eta_univ_eq_one (P : IsingParam) (hM2 : 2 ≤ M) :
     rw [heq, Complex.ofReal_re] at hpos
     exact hpos
   -- 人手 2 行目: `tr(εV^{(+)}) > 0`（ℂ の元の `z > 0` の定め方。存在する実数として `r` を取る）
-  have h2 : ∃ s : ℝ, 0 < s ∧ (epsilon M * D.V).trace = (s : ℂ) := ⟨r, h1.2, h1.1⟩
+  have h2 : ∃ s : ℝ, 0 < s ∧ tensorPowTrace (card_conf_is_at_least_one M) (epsilon M * D.V) = (s : ℂ) := ⟨r, h1.2, h1.1⟩
   -- 人手 3 行目: `trace_of_epsilon_V_plus_via_check_eigenvalues` (3) の `⟸`
   exact D.eta_univ_eq_one_iff_trace_pos.mpr h2
 

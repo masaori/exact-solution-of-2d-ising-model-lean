@@ -48,12 +48,15 @@ open Matrix
 
 /-- **人手 `W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice`**:
 すべての `k` で `u_k ≥ 0` かつ `v_k = u_k + (ε_ℝu)_k` なら `v^⊤W_ℝv ≥ 2(u^⊤W_ℝu)`
-（人手の `M_col` は `n + 1`。準備の 3 つと主張の 11 行の鎖と 1 対 1）。 -/
+（人手の `M_col` は `n + 1`。準備の 3 つと主張の 11 行の鎖と 1 対 1）。
+`v^⊤W_ℝv`・`u^⊤W_ℝu` は **`def_real_bilinear_value`** の具体版 `realBilinearValue` で、その前提 `2_ℤ^{M_col} ∈ ℤ_{≥1}` を
+`card_conf_is_at_least_one`（`power_of_two_in_integers_is_at_least_one`）で満たす。 -/
 theorem W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice
     (n : ℕ) {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2) (u v : Conf (n + 1) → ℝ) (hu : ∀ k, 0 ≤ u k)
     (hv : ∀ k, v k = u k + (epsilonReal n *ᵥ u) k) :
-    v ⬝ᵥ physicalSymTransferR (n + 1) K1 K2 *ᵥ v
-      ≥ 2 * (u ⬝ᵥ physicalSymTransferR (n + 1) K1 K2 *ᵥ u) := by
+    realBilinearValue (card_conf_is_at_least_one (n + 1)) v (physicalSymTransferR (n + 1) K1 K2) v
+      ≥ 2 * realBilinearValue (card_conf_is_at_least_one (n + 1)) u (physicalSymTransferR (n + 1) K1 K2) u := by
+  unfold realBilinearValue                                                     -- `def_real_bilinear_value`（`realBilinearValue` の定義を開く）
   set W := physicalSymTransferR (n + 1) K1 K2 with hW                         -- `W_ℝ`（`def_W_real`）
   set ut := epsilonReal n *ᵥ u with hut                                      -- 準備: `ũ := ε_ℝu`
   -- 一つ目の準備: `u^⊤W_ℝũ ≥ 0`・`ũ^⊤W_ℝu ≥ 0`

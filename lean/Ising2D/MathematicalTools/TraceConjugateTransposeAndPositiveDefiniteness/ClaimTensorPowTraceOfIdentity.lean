@@ -21,13 +21,14 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionM
 namespace Ising2D
 
 /-- **人手 `trace_basic_properties` (3)**（`Mat(2^M, ℂ)`、和の添字を `𝓘_M` の元で書いた形）: `tr(I) = Σ_{l∈𝓘_M} 1_ℂ`。
+トレースは **`def_trace`** の具体版 `tensorPowTrace` で、その前提 `2^M ∈ ℤ_{≥1}` を引数 `hd` に取る。
 `ν^{-1}` で番号へ移し、`Fin n` の版 `trace_identity_eq_sum_one` を当ててから `𝓘_M` の上の和へ戻す。 -/
-theorem tensorPow_trace_identity_eq_sum_one (M : ℕ) :
-    (1 : TensorPow M).trace = ∑ _l : Conf M, (1 : ℂ) := by
+theorem tensorPow_trace_identity_eq_sum_one (M : ℕ) (hd : 1 ≤ Fintype.card (Conf M)) :
+    tensorPowTrace hd (1 : TensorPow M) = ∑ _l : Conf M, (1 : ℂ) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M     -- `def_inverse_of_kronecker_numbering`
-  calc (1 : TensorPow M).trace
+  calc tensorPowTrace hd (1 : TensorPow M)
       = ∑ k : Fin n, (1 : TensorPow M) (σ k) (σ k) :=
-        tensorPow_trace_eq_def_trace M n hord σ hσ 1                      -- `def_trace`（`ν^{-1}` で番号へ移す）
+        tensorPow_trace_eq_def_trace M hd n hord σ hσ 1                      -- `def_trace`（`ν^{-1}` で番号へ移す）
     _ = ∑ k : Fin n, kroneckerDelta k k :=
         Finset.sum_congr rfl fun k _ => tensorPow_one_apply_eq_identity_matrix M n σ hσ k k
                                                                           -- `def_identity_matrix`

@@ -22,14 +22,16 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 
 namespace Ising2D
 
-/-- **人手 `trace_basic_properties` (4)**（`Mat(2^M, ℂ)`）: `P'P = I` なら `tr(P(AP')) = tr(A)`。 -/
-theorem trace_similarity_invariant_tensorPow {M : ℕ} (P P' A : TensorPow M) (h : P' * P = 1) :
-    (P * (A * P')).trace = A.trace :=
-  calc (P * (A * P')).trace
-      = ((P * A) * P').trace := by rw [mat_mult_associative_tensorPow]   -- `mat_mult_associative`
-    _ = (P' * (P * A)).trace := tensorPow_trace_cyclic _ _   -- (2) を `A → PA`、`B → P'` に適用
-    _ = ((P' * P) * A).trace := by rw [mat_mult_associative_tensorPow]   -- `mat_mult_associative`
-    _ = ((1 : TensorPow M) * A).trace := by rw [h]         -- `P'P = I`
-    _ = A.trace := by rw [identity_matrix_mul_tensorPow]   -- `identity_matrix_is_left_unit_of_mat_mult`
+/-- **人手 `trace_basic_properties` (4)**（`Mat(2^M, ℂ)`）: `P'P = I` なら `tr(P(AP')) = tr(A)`。
+トレースは **`def_trace`** の具体版 `tensorPowTrace` で、その前提 `2^M ∈ ℤ_{≥1}` を引数 `hd` に取る。 -/
+theorem trace_similarity_invariant_tensorPow {M : ℕ} (hd : 1 ≤ Fintype.card (Conf M)) (P P' A : TensorPow M)
+    (h : P' * P = 1) :
+    tensorPowTrace hd (P * (A * P')) = tensorPowTrace hd A :=
+  calc tensorPowTrace hd (P * (A * P'))
+      = tensorPowTrace hd ((P * A) * P') := by rw [mat_mult_associative_tensorPow]   -- `mat_mult_associative`
+    _ = tensorPowTrace hd (P' * (P * A)) := tensorPow_trace_cyclic hd _ _   -- (2) を `A → PA`、`B → P'` に適用
+    _ = tensorPowTrace hd ((P' * P) * A) := by rw [mat_mult_associative_tensorPow]   -- `mat_mult_associative`
+    _ = tensorPowTrace hd ((1 : TensorPow M) * A) := by rw [h]         -- `P'P = I`
+    _ = tensorPowTrace hd A := by rw [identity_matrix_mul_tensorPow]   -- `identity_matrix_is_left_unit_of_mat_mult`
 
 end Ising2D

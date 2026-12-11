@@ -430,7 +430,7 @@ theorem trace_sub_tensorPow (A B : TensorPow M) : (A - B).trace = A.trace - B.tr
                                                         -- 行列の差は符号反転との和
     _ = ((1 : ℂ) • A + (-1 : ℂ) • B).trace := by rw [one_smul_tensorPow, neg_eq_neg_one_smul_tensorPow]
                                                         -- `1` 倍と、符号反転は `-1` 倍
-    _ = 1 * A.trace + (-1) * B.trace := tensorPow_trace_linear _ _ _ _
+    _ = 1 * A.trace + (-1) * B.trace := tensorPow_trace_linear (card_conf_is_at_least_one _) _ _ _ _
                                                         -- トレースの線型性
     _ = A.trace - B.trace := by ring                    -- 複素数の四則演算
 
@@ -464,7 +464,7 @@ theorem trace_nOp_mul_QprojOn_eq {s : Finset F.Idx} {j : F.Idx} (hj : j ∉ s) (
   calc (F.nOp j * P).trace
       = (F.cre j * (F.ann j * P)).trace := by
         rw [F.nOp_def, mat_mult_associative_tensorPow]  -- `n_{μ_1}` の定義
-    _ = ((F.ann j * P) * F.cre j).trace := tensorPow_trace_cyclic _ _
+    _ = ((F.ann j * P) * F.cre j).trace := tensorPow_trace_cyclic (card_conf_is_at_least_one _) _ _
                                                         -- 巡回性（`A = ψ_{μ_1}^†`, `B = ψ_{-μ_1}P`）
     _ = (P * (F.ann j * F.cre j)).trace := by
         rw [haP, mat_mult_associative_tensorPow]        -- `ψ_{-μ_1}` と `P` が可換
@@ -678,7 +678,7 @@ theorem trace_Qproj (T : Finset F.Idx) :
                                                         -- 分配律と `T`, `S` の積をまとめる
     _ = ∑ S ∈ U.powerset, ((-1 : ℂ) ^ S.card) * (F.QprojOn (T ∪ S) (T ∪ S)).trace := by
         rw [Matrix.trace_sum]
-        exact Finset.sum_congr rfl fun S _ => trace_smul_tensorPow _ _
+        exact Finset.sum_congr rfl fun S _ => trace_smul_tensorPow (card_conf_is_at_least_one _) _ _
                                                         -- トレースの線型性
     _ = ∑ S ∈ U.powerset, ((-1 : ℂ) ^ S.card) * ((2 ^ (M - (T.card + S.card)) : ℕ) : ℂ) := by
         refine Finset.sum_congr rfl fun S hS => ?_
