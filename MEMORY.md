@@ -1,3 +1,5 @@
+2026-12-11: 代表の答え「これは本文も同じ設定のような省略を行わず、ちゃんと記述するように修正して」で、本文の主張 `partition_function_sandwich`・`Z_equals_trace_of_W`・`onsager_exact_solution` の冒頭の「`partition_function_via_transfer_matrix` と同じ設定」をやめ、設定（K_1, K_2 ∈ ℝ_{>0}、`def_lattice_size` の列数と行数）と V_1, V_2, W, Z の出どころを直接書いた（英語版も）。具体版 `partition_function_sandwich_physical` の使わない `_hset` を外し、一対一の台帳から `onsager_exact_solution`→`partition_function_via_transfer_matrix` の 1 行を消した。点検の表の「使わない have の残る 4 か所」は済みになり、「使わない束縛を検査が使ったと数えない」に着手できる。
+
 2026-12-12: Lean の点検の件数の記録に 2026-12-12 07:16 の行を足した（分離 0・繋がり 71・一般論 0・一対一 22。93 行は全て、Lean で消せない理由を状態台帳に書いた行）。点検の表に残るのは、代表の判断を待つ 2 行（分配関数の挟み撃ちの「同じ設定」の引用の扱い、一対一で比べない範囲）と、それを待つ 1 行（使わない束縛を検査が使ったと数えない）である。
 
 2026-12-12: Kaufman・SML の段のゴールを達成にした。`origin/main`（7005b9e1）で、段の runbook のゴールラインの 10 の確認コマンド（`npm run check`・SageMath の対応・`lake build`・`check-no-sorry.sh`・`check-end-to-end.sh`・`check-full-spectrum.sh`）と四つの検査が全て通り、未検算は 0 件だった。ゴール台帳の状態だけが未達のまま残っていた。Lean の点検の表には、代表の判断待ちの 2 行（`_hset`、一対一で比べない範囲）と、`_hset` を待つ検査の行が残る。

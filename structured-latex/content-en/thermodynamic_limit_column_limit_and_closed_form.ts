@@ -5448,11 +5448,19 @@ c(M_{\mathrm{col}})
     lean: ["Ising2D.onsager_exact_solution_with_c_plus_value", "Ising2D.onsager_exact_solution_unconditional"],
     statement: [
       paragraph([
-        "Under the same setting as ",
-        ref("partition_function_via_transfer_matrix"),
-        " (coupling constants ",
+        "Fix the coupling constants ",
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
-        "),",
+        ". For the ",
+        math(String.raw`Z(K_1,K_2) \in \mathbb{R}_{>0}`),
+        " of ",
+        ref("def_partition_function_2d_ising"),
+        " with the number of columns ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " and the number of rows ",
+        math(String.raw`N_{\mathrm{row}} \in \mathbb{Z}_{\geq 1}`),
+        " of ",
+        ref("def_lattice_size"),
+        ",",
       ]),
       displayMath(
         String.raw`\lim_{M_{\mathrm{col}}\to\infty}\ \lim_{N_{\mathrm{row}}\to\infty}
@@ -5561,6 +5569,7 @@ c(M_{\mathrm{col}})
         "2026-09-26: V_1, V_2 の定義を分配関数の章の成分定義 1 つにし、パウリ行列表示を転送行列の章の主張にした（記号を M_col, N_row, K_1, K_2 に統一）。参照を新しいラベル（<partition_function_via_transfer_matrix>・<def_transfer_matrix>・<config_numbering_equals_kronecker_numbering>・<def_row_configurations>）へ付け替え、Z(J,J') を Z(K_1,K_2) にし、読み替えの断り書きを除いた。",
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。",
         "2026-10-31: 章立ての組み直しで、M→∞ の極限と閉形式の章へ移した。証明の Step 2（下からの評価）と Step 3（上からの評価）を、内容を変えずに主張 c_between_Lambda_half_and_twice_Lambda_half の証明の Step 1・Step 2 へ移し、ここではそれを引く。旧 Step 4 を Step 3 にした。",
+        "2026-12-11: 主張の冒頭の「partition_function_via_transfer_matrix と同じ設定（結合定数 K_1, K_2 ∈ ℝ_{>0}）のもとで」をやめ、設定（K_1, K_2 ∈ ℝ_{>0}、def_lattice_size の列数 M_col ∈ ℤ_{≥2} と行数 N_row ∈ ℤ_{≥1}、def_partition_function_2d_ising の Z(K_1,K_2)）を直接書いた。列数を ℤ_{≥2} としたのは、証明が引く limit_of_log_Z_in_N_row の範囲に合わせたためである。主張の値と証明は変えていない。",
       ],
     },
   },

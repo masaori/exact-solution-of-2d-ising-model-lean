@@ -858,11 +858,6 @@ theorem partition_function_sandwich_physical {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
     rayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M K1 K2) ^ Nrow ≤ partitionFunction Nrow M K1 K2
       ∧ partitionFunction Nrow M K1 K2
         ≤ 2 ^ M * rayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M K1 K2) ^ Nrow := by
-  -- 主張の「`partition_function_via_transfer_matrix` と同じ設定のもと」: `K_1, K_2 ∈ ℝ_{>0}`、`N_row ∈ ℤ_{≥1}` の
-  -- `Z(K_1,K_2)` と `V_1, V_2` は、その主張 `(Z(K_1,K_2))_ℂ = tr((V_1V_2)^{N_row})` が成り立つ設定である
-  have _hset : ((partitionFunction Nrow M K1 K2 : ℝ) : ℂ)
-      = tensorPowTrace (card_conf_is_at_least_one M) ((V1 M K1 * V2 M K2) ^ Nrow) :=
-    partition_function_via_transfer_matrix hK1 hK2 hN
   set WR := physicalSymTransferR M K1 K2 with hWR                                -- `W_ℝ`（`def_W_real`）
   have hZT : partitionFunction Nrow M K1 K2 = ∑ k, (WR ^ Nrow) k k :=             -- 準備の `Z(K_1,K_2) = T`
     partition_function_eq_sum_diag_W_real_pow hK1 hK2 hN
