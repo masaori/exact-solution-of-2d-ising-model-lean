@@ -44,7 +44,7 @@ namespace HatFermiSetup
 
 variable {M : ℕ} (F : HatFermiSetup M)
 
-/-- **本文 `selection_rule_of_V_minus_at_critical_point`** の零モードの添字 `M_col ∈ 𝓜̂ = {1,…,M_col}`（`M_col ≥ 2` から `1 ≤ M_col`）。 -/
+/-- 本文 `selection_rule_of_V_minus_at_critical_point` の零モードの添字 `M_col ∈ 𝓜̂ = {1,…,M_col}`（`M_col ≥ 2` から `1 ≤ M_col`）。 -/
 def zeroIdx : HatIdx M :=
   ⟨(M : ℤ), by
     refine mem_hatIdxFinset.2 ⟨?_, le_refl _⟩

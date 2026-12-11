@@ -50,7 +50,7 @@ namespace Ising2D
 
 open Matrix HatFermiSetup
 
-/-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の前置きの `ε° ∈ {0,1}^{𝓜̂}`: `ε°_μ := 1`（`μ ∈ 𝓜̂°`）、`ε°_{M_col} := 0`
+/-- 本文 `max_odd_sector_eigenvalue_of_V_minus` の前置きの `ε° ∈ {0,1}^{𝓜̂}`: `ε°_μ := 1`（`μ ∈ 𝓜̂°`）、`ε°_{M_col} := 0`
 （`ε° = (1,…,1,0)`）。`𝓜̂ = 𝓜̂° ∪ {M_col}`（`def_hat_index_set`）なので、`ε°_μ = 1` となる `μ ∈ 𝓜̂` の集合は `μ ≠ M_col` の `μ` の全体である。 -/
 def hatOddSectorMaxWord (M : ℕ) : Finset (HatIdx M) :=
   Finset.univ.filter (fun i => i.1 ≠ (M : ℤ))

@@ -280,7 +280,7 @@ theorem exists_eta (T : Finset (HatIdx M)) :
   obtain ⟨η, hpm, hmat, _⟩ := F.exists_eta_with_generator T
   exact ⟨η, hpm, hmat⟩
 
-/-- **本文 `epsilon_eigenvalue_on_hat_Q` (1) の `η̂_ε`**（選択関数として与える。人手の「この `η̂` を `η̂_ε` と書く」）。 -/
+/-- 本文 `epsilon_eigenvalue_on_hat_Q` (1) の `η̂_ε`（選択関数として与える。人手の「この `η̂` を `η̂_ε` と書く」）。 -/
 noncomputable def eta (T : Finset (HatIdx M)) : ℂ := (F.exists_eta_with_generator T).choose
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (1)**: `η̂_ε ∈ {±1}`。 -/
@@ -734,7 +734,7 @@ theorem eta_eq_eta_univ_mul (T : Finset (HatIdx M)) :
 
 /-! ## 本文 (4): `ε` はパリティ演算子 -/
 
-/-- **本文 `epsilon_eigenvalue_on_hat_Q` (4)** の因子 `I − 2n̂_μ`。 -/
+/-- 本文 `epsilon_eigenvalue_on_hat_Q` (4) の因子 `I − 2n̂_μ`。 -/
 noncomputable def parityFactor (μ : HatIdx M) : TensorPow M := 1 - (2 : ℂ) • F.nOp μ
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (4)** の前半の 10 行の鎖: `(I − 2n̂_μ)Q̂_ε = (1 − 2ε_μ)Q̂_ε`（`ε_μ` は `epsC T μ`）。 -/
@@ -809,14 +809,14 @@ theorem finProdLeft_mul_Qproj (T : Finset (HatIdx M)) :
                                                         -- `complex_numbers_form_a_field` の積の可換律
       _ = (∏ j, c j) • F.Qproj T := by rw [hdef]        -- `def_finite_product_of_complex_numbers`
 
-/-- **本文 `epsilon_eigenvalue_on_hat_Q` (4)** の `P := P_{M_col} = ∏_{μ=1}^{M_col}(I − 2n̂_μ)`（人手の `M_col` が Lean の `r + 1`、
+/-- 本文 `epsilon_eigenvalue_on_hat_Q` (4) の `P := P_{M_col} = ∏_{μ=1}^{M_col}(I − 2n̂_μ)`（人手の `M_col` が Lean の `r + 1`、
 人手の `μ` が `hatIdxOfFin j`）。`M = 0` は `HatFermiSetup` の `M_col ≥ 2` に反するが、`M` についての場合分けで定義するため `I` と置く。 -/
 noncomputable def parityProd : TensorPow M :=
   match M, F with
   | 0, _ => 1
   | r + 1, F => finiteMatrixProduct r (fun j => F.parityFactor (hatIdxOfFin j))
 
-/-- **本文 `epsilon_eigenvalue_on_hat_Q` (4)** の `p_{M_col} = ∏_{μ=1}^{M_col}(1 − 2ε_μ) ∈ ℂ`（`def_finite_product_of_complex_numbers`。
+/-- 本文 `epsilon_eigenvalue_on_hat_Q` (4) の `p_{M_col} = ∏_{μ=1}^{M_col}(1 − 2ε_μ) ∈ ℂ`（`def_finite_product_of_complex_numbers`。
 人手の `μ` が `hatIdxOfFin j`、`ε_μ` が `epsC T μ`）。 -/
 noncomputable def parityScalarProd (T : Finset (HatIdx M)) : ℂ :=
   ∏ j : Fin M, (1 - 2 * epsC T (hatIdxOfFin j))
