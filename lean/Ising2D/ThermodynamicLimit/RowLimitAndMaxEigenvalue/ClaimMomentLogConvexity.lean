@@ -52,7 +52,7 @@
   `(W^p)_ℝ` に渡す証明は `matrix_pow_hasRealEntries_tensorPow`、`(AB)_ℝ` に渡す証明は `matrix_mul_hasRealEntries_tensorPow` である。
   `A = B` から `A_ℝ = B_ℝ` を出す行は `realMatrixOfRealEntries_congr` で書く。
 - 人手の `def_real_matrix_product`・`def_real_matrix_vector_product` は Lean の `Matrix _ _ ℝ` の `*`・`*ᵥ`（成分は和で `rfl`）、
-  `def_real_bilinear_value` は `realMatrix_conf_bilinear_value_apply`（`x ⬝ᵥ P *ᵥ y` を `𝓘_M` の上の二重の和へ開く）、`‖·‖` は `vecNorm` である。
+  `def_real_bilinear_value` は具体版 `realBilinearValue hd x P y`（前提 `hd` は人手の `d ∈ ℤ_{≥1}`。`𝓘_M` の外で述べる補題は `card_conf_is_at_least_one M`）で、定義を開いて `realMatrix_conf_bilinear_value_apply` で `𝓘_M` の上の二重の和にする。`‖·‖` は `vecNorm` である。
 - 人手の「`k` 以外の各項へ 0 を当てる」行は `Finset.sum_congr` で各項を `if _ = k then _ else 0` に書き、
   「`0 + r = r` と `r + 0 = r` を左から順に」の行は mathlib の `Finset.sum_ite_eq'` で書く（`ClaimTracePowerUpperBound.lean` と同じ扱い）。
   「各項は 0 以上なので和は 0 以上」「正の項があるので和は正」は mathlib の `Finset.sum_nonneg`・`Finset.sum_pos'` で書く
@@ -77,7 +77,7 @@ variable {M : ℕ}
 
 /-- 人手【`I_ℝ` と `W_ℝ` の正値性】の `y^⊤I_ℝy = Σ_k y_ky_k`（準備の 3 行と主の 4 行）。 -/
 theorem real_bilinear_value_of_real_identity_matrix (y : Conf M → ℝ) :
-    y ⬝ᵥ (1 : Matrix (Conf M) (Conf M) ℝ) *ᵥ y = ∑ k, y k * y k := by
+    realBilinearValue (card_conf_is_at_least_one M) y (1 : Matrix (Conf M) (Conf M) ℝ) y = ∑ k, y k * y k := by
   set I : Matrix (Conf M) (Conf M) ℝ := 1 with hI
   -- 準備: `l ≠ k` の項（3 行）
   have hterm : ∀ k l, l ≠ k → y k * I k l * y l = 0 := fun k l hlk =>
@@ -85,7 +85,7 @@ theorem real_bilinear_value_of_real_identity_matrix (y : Conf M → ℝ) :
         = y k * 0 * y l := by rw [hI, Matrix.one_apply_ne (Ne.symm hlk)]   -- `l ≠ k` なので `def_real_identity_matrix` の `(I_ℝ)_kl = 0`
       _ = 0 * y l := by rw [real_times_zero_is_zero (y k)]                 -- `real_times_zero_is_zero`（`x → y_k`）
       _ = 0 := real_zero_times_is_zero (y l)                               -- `real_zero_times_is_zero`（`x → y_l`）
-  calc y ⬝ᵥ I *ᵥ y
+  calc realBilinearValue (card_conf_is_at_least_one M) y I y
       = ∑ k, ∑ l, y k * I k l * y l :=
         realMatrix_conf_bilinear_value_apply y y I                         -- `def_real_bilinear_value`
     _ = ∑ k, ∑ l, if l = k then y k * I k k * y k else 0 := by
@@ -101,13 +101,13 @@ theorem real_bilinear_value_of_real_identity_matrix (y : Conf M → ℝ) :
 
 /-- 人手【`I_ℝ` と `W_ℝ` の正値性】の `y^⊤I_ℝy ≥ 0`（各項 `y_ky_k` は `0` 以上）。 -/
 theorem real_identity_matrix_is_positive_semidefinite (y : Conf M → ℝ) :
-    0 ≤ y ⬝ᵥ (1 : Matrix (Conf M) (Conf M) ℝ) *ᵥ y := by
+    0 ≤ realBilinearValue (card_conf_is_at_least_one M) y (1 : Matrix (Conf M) (Conf M) ℝ) y := by
   rw [real_bilinear_value_of_real_identity_matrix]
   exact Finset.sum_nonneg fun k _ => mul_self_nonneg (y k)
 
 /-- 人手【`I_ℝ` と `W_ℝ` の正値性】の `y ≠ 0` なら `y^⊤I_ℝy > 0`（`y_{k_0} ≠ 0` となる `k_0` の項が正）。 -/
 theorem real_identity_matrix_is_positive_definite {y : Conf M → ℝ} (hy : y ≠ 0) :
-    0 < y ⬝ᵥ (1 : Matrix (Conf M) (Conf M) ℝ) *ᵥ y := by
+    0 < realBilinearValue (card_conf_is_at_least_one M) y (1 : Matrix (Conf M) (Conf M) ℝ) y := by
   rw [real_bilinear_value_of_real_identity_matrix]
   obtain ⟨k0, hk0⟩ := Function.ne_iff.mp hy
   exact Finset.sum_pos' (fun k _ => mul_self_nonneg (y k))
@@ -135,7 +135,7 @@ variable {hd : 1 ≤ Fintype.card (Conf M)} (W : TensorPow M) (hW : MatrixIsReal
 
 /-- 人手の主張の `m_k := x^⊤(W_ℝ)^kx ∈ ℝ`（`W_ℝ = ϱ(W)`）。 -/
 noncomputable def momentWReal (x : Conf M → ℝ) (k : ℕ) : ℝ :=
-  x ⬝ᵥ (realMatrixOfRealEntries W hW.1 ^ k) *ᵥ x
+  realBilinearValue hd x (realMatrixOfRealEntries W hW.1 ^ k) x
 
 include hW in
 /-- 人手【冪の実数の行列】の `I_ℝ = (W_ℝ)^0 = (W^0)_ℝ = ϱ(I)`（3 行）。 -/
@@ -238,12 +238,11 @@ theorem power_of_W_real_split_with_W_real (a b : ℕ) :
 /-- 人手【二つの冪で挟んだ値】の 13 行: `x^⊤((W_ℝ)^b(C_ℝ(W_ℝ)^a))x = (u^{(b)})^⊤C_ℝu^{(a)}`（`u^{(a)} := (W_ℝ)^ax`）。 -/
 theorem real_bilinear_value_between_two_powers (CR : Matrix (Conf M) (Conf M) ℝ) (a b : ℕ)
     (x : Conf M → ℝ) :
-    x ⬝ᵥ (realMatrixOfRealEntries W hW.1 ^ b * (CR * realMatrixOfRealEntries W hW.1 ^ a)) *ᵥ x
-      = ((realMatrixOfRealEntries W hW.1 ^ b) *ᵥ x) ⬝ᵥ CR
-          *ᵥ ((realMatrixOfRealEntries W hW.1 ^ a) *ᵥ x) := by
+    realBilinearValue hd x (realMatrixOfRealEntries W hW.1 ^ b * (CR * realMatrixOfRealEntries W hW.1 ^ a)) x
+      = realBilinearValue hd ((realMatrixOfRealEntries W hW.1 ^ b) *ᵥ x) CR ((realMatrixOfRealEntries W hW.1 ^ a) *ᵥ x) := by
   set Pa := realMatrixOfRealEntries W hW.1 ^ a
   set Pb := realMatrixOfRealEntries W hW.1 ^ b with hPb
-  calc x ⬝ᵥ (Pb * (CR * Pa)) *ᵥ x
+  calc realBilinearValue hd x (Pb * (CR * Pa)) x
       = ∑ i, ∑ j, x i * (Pb * (CR * Pa)) i j * x j :=
         realMatrix_conf_bilinear_value_apply x x _                         -- `def_real_bilinear_value`
     _ = ∑ i, ∑ j, x i * (∑ l, Pb i l * (CR * Pa) l j) * x j := rfl          -- `def_real_matrix_product`
@@ -284,7 +283,7 @@ theorem real_bilinear_value_between_two_powers (CR : Matrix (Conf M) (Conf M) �
     _ = ∑ l, ∑ m, (∑ i, Pb l i * x i) * CR l m * (∑ j, Pa m j * x j) := by
         simp only [mul_comm (x _) (Pb _ _)]                                 -- `ℝ` の乗法の交換律
     _ = ∑ l, ∑ m, (Pb *ᵥ x) l * CR l m * (Pa *ᵥ x) m := rfl                 -- 【`(W_ℝ)^ax` の成分】を `a` と `b` へ同時に
-    _ = (Pb *ᵥ x) ⬝ᵥ CR *ᵥ (Pa *ᵥ x) :=
+    _ = realBilinearValue hd (Pb *ᵥ x) CR (Pa *ᵥ x) :=
         (realMatrix_conf_bilinear_value_apply _ _ CR).symm                 -- `def_real_bilinear_value`
 
 /-- 人手【`(W_ℝ)^ax` は零でない】の `a = 0` の `m ≠ l` の項の 2 行と 5 行: `u^{(0)}_l = x_l`。 -/
@@ -362,14 +361,14 @@ theorem power_succ_of_W_real_mulVec_apply (a : ℕ) (x : Conf M → ℝ) (l : Co
 /-- 人手【`(W_ℝ)^ax` は零でない】の背理法の 7 行: `W_ℝu = 0` なら `u^⊤W_ℝu = 0`。 -/
 theorem real_bilinear_value_eq_zero_of_mulVec_eq_zero (u : Conf M → ℝ)
     (hu : realMatrixOfRealEntries W hW.1 *ᵥ u = 0) :
-    u ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ u = 0 := by
+    realBilinearValue hd u (realMatrixOfRealEntries W hW.1) u = 0 := by
   set WR := realMatrixOfRealEntries W hW.1
   obtain ⟨d, τ, hord, hτ⟩ := exists_inverse_of_kronecker_numbering M     -- `def_inverse_of_kronecker_numbering`
-  have hd : d = 2 ^ M := by                                               -- `ν^{-1}` の定義域は `{1,…,2^{M_col}}`（Lean だけの段: 定数 `1` の和で項の個数を比べる）
+  have hdPow : d = 2 ^ M := by                                               -- `ν^{-1}` の定義域は `{1,…,2^{M_col}}`（Lean だけの段: 定数 `1` の和で項の個数を比べる）
     have h := finset_sum_conf_real_eq_finite_sum_over_multi_indices M d hord τ hτ (fun _ => (1 : ℝ))
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, card_conf_nat, nsmul_eq_mul, mul_one] at h
     exact_mod_cast h.symm
-  calc u ⬝ᵥ WR *ᵥ u
+  calc realBilinearValue hd u WR u
       = ∑ k, ∑ l, u k * WR k l * u l := realMatrix_conf_bilinear_value_apply u u WR
                                                                             -- `def_real_bilinear_value`
     _ = ∑ k, u k * ∑ l, WR k l * u l := by
@@ -381,13 +380,13 @@ theorem real_bilinear_value_eq_zero_of_mulVec_eq_zero (u : Conf M → ℝ)
         Finset.sum_congr rfl fun k _ => real_times_zero_is_zero (u k)       -- `real_times_zero_is_zero`（`x → u^{(a)}_k`）を `d` 個の項へ同時に
     _ = (((d : ℤ)) : ℝ) * 0 :=
         finite_sum_over_multi_indices_of_constant_real_number d hord τ hτ
-          (hd ▸ power_of_two_in_integers_is_at_least_one M) 0
+          (hdPow ▸ power_of_two_in_integers_is_at_least_one M) 0
                                                                             -- `finite_sum_of_constant_real_number`（`m → d ∈ ℤ_{≥1}`, `r → 0`）
     _ = 0 := real_times_zero_is_zero _                                      -- `real_times_zero_is_zero`（`x → ι_{ℤ→ℝ}(d)`）
 
 /-- 人手【`(W_ℝ)^ax` は零でない】: `x ≠ 0` なら `u^{(a)} := (W_ℝ)^ax ≠ 0`（`a` の帰納法。`W_ℝ` の正定値性 `hpd` を使う）。 -/
 theorem power_of_W_real_mulVec_ne_zero
-    (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x) {x : Conf M → ℝ} (hx : x ≠ 0) :
+    (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < realBilinearValue hd x (realMatrixOfRealEntries W hW.1) x) {x : Conf M → ℝ} (hx : x ≠ 0) :
     ∀ a : ℕ, (realMatrixOfRealEntries W hW.1 ^ a) *ᵥ x ≠ 0
   | 0 => by
       have h0 : (realMatrixOfRealEntries W hW.1 ^ 0) *ᵥ x = x :=
@@ -406,15 +405,15 @@ theorem power_of_W_real_mulVec_ne_zero
 
 /-- 人手【正値性】の `k = 2a` の 5 行: `m_{2a} > 0`。 -/
 theorem moment_even_pos
-    (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x) {x : Conf M → ℝ} (hx : x ≠ 0) (a : ℕ) :
+    (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < realBilinearValue hd x (realMatrixOfRealEntries W hW.1) x) {x : Conf M → ℝ} (hx : x ≠ 0) (a : ℕ) :
     momentWReal W hW x (2 * a) > 0 := by
   set WR := realMatrixOfRealEntries W hW.1
   calc momentWReal W hW x (2 * a)
-      = x ⬝ᵥ (WR ^ (2 * a)) *ᵥ x := rfl                                     -- `m_k := x^⊤(W_ℝ)^kx`
-    _ = x ⬝ᵥ (WR ^ (a + a)) *ᵥ x := by rw [moment_index_two_mul_eq_add a]   -- 【添字の等式】の `2a = a + a`
-    _ = x ⬝ᵥ (WR ^ a * ((1 : Matrix (Conf M) (Conf M) ℝ) * WR ^ a)) *ᵥ x := by
+      = realBilinearValue hd x (WR ^ (2 * a)) x := rfl                                     -- `m_k := x^⊤(W_ℝ)^kx`
+    _ = realBilinearValue hd x (WR ^ (a + a)) x := by rw [moment_index_two_mul_eq_add a]   -- 【添字の等式】の `2a = a + a`
+    _ = realBilinearValue hd x (WR ^ a * ((1 : Matrix (Conf M) (Conf M) ℝ) * WR ^ a)) x := by
         rw [power_of_W_real_split_with_identity W hW a a]                   -- 【冪の分け方】の一つ目（`b → a`）
-    _ = ((WR ^ a) *ᵥ x) ⬝ᵥ (1 : Matrix (Conf M) (Conf M) ℝ) *ᵥ ((WR ^ a) *ᵥ x) :=
+    _ = realBilinearValue hd ((WR ^ a) *ᵥ x) (1 : Matrix (Conf M) (Conf M) ℝ) ((WR ^ a) *ᵥ x) :=
         real_bilinear_value_between_two_powers W hW 1 a a x                 -- 【二つの冪で挟んだ値】（`b → a`, `C_ℝ = I_ℝ`）
     _ > 0 :=
         real_identity_matrix_is_positive_definite (power_of_W_real_mulVec_ne_zero W hW hpd hx a)
@@ -422,42 +421,42 @@ theorem moment_even_pos
 
 /-- 人手【正値性】の `k = 2a+1` の 5 行: `m_{2a+1} > 0`。 -/
 theorem moment_odd_pos
-    (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x) {x : Conf M → ℝ} (hx : x ≠ 0) (a : ℕ) :
+    (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < realBilinearValue hd x (realMatrixOfRealEntries W hW.1) x) {x : Conf M → ℝ} (hx : x ≠ 0) (a : ℕ) :
     momentWReal W hW x (2 * a + 1) > 0 := by
   set WR := realMatrixOfRealEntries W hW.1
   calc momentWReal W hW x (2 * a + 1)
-      = x ⬝ᵥ (WR ^ (2 * a + 1)) *ᵥ x := rfl                                 -- `m_k := x^⊤(W_ℝ)^kx`
-    _ = x ⬝ᵥ (WR ^ (a + a + 1)) *ᵥ x := by rw [moment_index_two_mul_add_one_eq a]  -- 【添字の等式】の `2a + 1 = (a + a) + 1`
-    _ = x ⬝ᵥ (WR ^ a * (WR * WR ^ a)) *ᵥ x := by
+      = realBilinearValue hd x (WR ^ (2 * a + 1)) x := rfl                                 -- `m_k := x^⊤(W_ℝ)^kx`
+    _ = realBilinearValue hd x (WR ^ (a + a + 1)) x := by rw [moment_index_two_mul_add_one_eq a]  -- 【添字の等式】の `2a + 1 = (a + a) + 1`
+    _ = realBilinearValue hd x (WR ^ a * (WR * WR ^ a)) x := by
         rw [power_of_W_real_split_with_W_real W hW a a]                     -- 【冪の分け方】の二つ目（`b → a`）
-    _ = ((WR ^ a) *ᵥ x) ⬝ᵥ WR *ᵥ ((WR ^ a) *ᵥ x) :=
+    _ = realBilinearValue hd ((WR ^ a) *ᵥ x) WR ((WR ^ a) *ᵥ x) :=
         real_bilinear_value_between_two_powers W hW WR a a x                -- 【二つの冪で挟んだ値】（`b → a`, `C_ℝ = W_ℝ`）
     _ > 0 := hpd _ (power_of_W_real_mulVec_ne_zero W hW hpd hx a)           -- 【`(W_ℝ)^ax` は零でない】と【`I_ℝ` と `W_ℝ` の正値性】
 
 /-- 人手【`P = W_ℝ` の不等式】の 8 行: `(m_{a+b+1})^2 ≤ m_{2a+1}m_{2b+1}`。 -/
 theorem moment_sq_le_with_W_real
     (hWRsymm : RealMatrixIsSymmetric hd (realMatrixOfRealEntries W hW.1))
-    (hpsd : ∀ u : Conf M → ℝ, 0 ≤ u ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ u)
+    (hpsd : ∀ u : Conf M → ℝ, 0 ≤ realBilinearValue hd u (realMatrixOfRealEntries W hW.1) u)
     (x : Conf M → ℝ) (a b : ℕ) :
     momentWReal W hW x (a + b + 1) ^ 2
       ≤ momentWReal W hW x (2 * a + 1) * momentWReal W hW x (2 * b + 1) := by
   set WR := realMatrixOfRealEntries W hW.1
   calc momentWReal W hW x (a + b + 1) ^ 2
-      = (x ⬝ᵥ (WR ^ (a + b + 1)) *ᵥ x) ^ 2 := rfl                           -- `m_k := x^⊤(W_ℝ)^kx`
-    _ = (x ⬝ᵥ (WR ^ b * (WR * WR ^ a)) *ᵥ x) ^ 2 := by
+      = (realBilinearValue hd x (WR ^ (a + b + 1)) x) ^ 2 := rfl                           -- `m_k := x^⊤(W_ℝ)^kx`
+    _ = (realBilinearValue hd x (WR ^ b * (WR * WR ^ a)) x) ^ 2 := by
         rw [power_of_W_real_split_with_W_real W hW a b]                     -- 【冪の分け方】の二つ目
-    _ = (((WR ^ b) *ᵥ x) ⬝ᵥ WR *ᵥ ((WR ^ a) *ᵥ x)) ^ 2 := by
+    _ = (realBilinearValue hd ((WR ^ b) *ᵥ x) WR ((WR ^ a) *ᵥ x)) ^ 2 := by
         rw [real_bilinear_value_between_two_powers W hW WR a b x]           -- 【二つの冪で挟んだ値】（`C_ℝ = W_ℝ`）
-    _ ≤ (((WR ^ a) *ᵥ x) ⬝ᵥ WR *ᵥ ((WR ^ a) *ᵥ x))
-          * (((WR ^ b) *ᵥ x) ⬝ᵥ WR *ᵥ ((WR ^ b) *ᵥ x)) :=
+    _ ≤ (realBilinearValue hd ((WR ^ a) *ᵥ x) WR ((WR ^ a) *ᵥ x))
+          * (realBilinearValue hd ((WR ^ b) *ᵥ x) WR ((WR ^ b) *ᵥ x)) :=
         psd_cauchy_schwarz hWRsymm hpsd _ _                                  -- `psd_cauchy_schwarz`（`P → W_ℝ`, `x → u^{(a)}`, `y → u^{(b)}`。半正定値は `W_real_is_positive_semidefinite`）
-    _ = (x ⬝ᵥ (WR ^ a * (WR * WR ^ a)) *ᵥ x) * (x ⬝ᵥ (WR ^ b * (WR * WR ^ b)) *ᵥ x) := by
+    _ = (realBilinearValue hd x (WR ^ a * (WR * WR ^ a)) x) * (realBilinearValue hd x (WR ^ b * (WR * WR ^ b)) x) := by
         rw [real_bilinear_value_between_two_powers W hW WR a a x,
           real_bilinear_value_between_two_powers W hW WR b b x]             -- 【二つの冪で挟んだ値】を `(a,a)`, `(b,b)` で両因子へ同時に
-    _ = (x ⬝ᵥ (WR ^ (a + a + 1)) *ᵥ x) * (x ⬝ᵥ (WR ^ (b + b + 1)) *ᵥ x) := by
+    _ = (realBilinearValue hd x (WR ^ (a + a + 1)) x) * (realBilinearValue hd x (WR ^ (b + b + 1)) x) := by
         rw [power_of_W_real_split_with_W_real W hW a a,
           power_of_W_real_split_with_W_real W hW b b]                       -- 【冪の分け方】の二つ目を両因子へ同時に
-    _ = (x ⬝ᵥ (WR ^ (2 * a + 1)) *ᵥ x) * (x ⬝ᵥ (WR ^ (2 * b + 1)) *ᵥ x) := by
+    _ = (realBilinearValue hd x (WR ^ (2 * a + 1)) x) * (realBilinearValue hd x (WR ^ (2 * b + 1)) x) := by
         rw [moment_index_two_mul_add_one_eq a, moment_index_two_mul_add_one_eq b]
                                                                             -- 【添字の等式】の `2a + 1 = (a + a) + 1` を右辺から左辺へ `(a → a)`, `(a → b)` で両因子へ
     _ = momentWReal W hW x (2 * a + 1) * momentWReal W hW x (2 * b + 1) := rfl
@@ -470,22 +469,22 @@ theorem moment_sq_le_with_real_identity (x : Conf M → ℝ) (a b : ℕ) :
   set WR := realMatrixOfRealEntries W hW.1
   set I : Matrix (Conf M) (Conf M) ℝ := 1
   calc momentWReal W hW x (a + b) ^ 2
-      = (x ⬝ᵥ (WR ^ (a + b)) *ᵥ x) ^ 2 := rfl                               -- `m_k := x^⊤(W_ℝ)^kx`
-    _ = (x ⬝ᵥ (WR ^ b * (I * WR ^ a)) *ᵥ x) ^ 2 := by
+      = (realBilinearValue hd x (WR ^ (a + b)) x) ^ 2 := rfl                               -- `m_k := x^⊤(W_ℝ)^kx`
+    _ = (realBilinearValue hd x (WR ^ b * (I * WR ^ a)) x) ^ 2 := by
         rw [power_of_W_real_split_with_identity W hW a b]                   -- 【冪の分け方】の一つ目
-    _ = (((WR ^ b) *ᵥ x) ⬝ᵥ I *ᵥ ((WR ^ a) *ᵥ x)) ^ 2 := by
+    _ = (realBilinearValue hd ((WR ^ b) *ᵥ x) I ((WR ^ a) *ᵥ x)) ^ 2 := by
         rw [real_bilinear_value_between_two_powers W hW I a b x]            -- 【二つの冪で挟んだ値】（`C_ℝ = I_ℝ`）
-    _ ≤ (((WR ^ a) *ᵥ x) ⬝ᵥ I *ᵥ ((WR ^ a) *ᵥ x))
-          * (((WR ^ b) *ᵥ x) ⬝ᵥ I *ᵥ ((WR ^ b) *ᵥ x)) :=
+    _ ≤ (realBilinearValue hd ((WR ^ a) *ᵥ x) I ((WR ^ a) *ᵥ x))
+          * (realBilinearValue hd ((WR ^ b) *ᵥ x) I ((WR ^ b) *ᵥ x)) :=
         psd_cauchy_schwarz (real_identity_matrix_is_symmetric hd)
           real_identity_matrix_is_positive_semidefinite _ _                 -- `psd_cauchy_schwarz`（`P → I_ℝ`, `x → u^{(a)}`, `y → u^{(b)}`）
-    _ = (x ⬝ᵥ (WR ^ a * (I * WR ^ a)) *ᵥ x) * (x ⬝ᵥ (WR ^ b * (I * WR ^ b)) *ᵥ x) := by
+    _ = (realBilinearValue hd x (WR ^ a * (I * WR ^ a)) x) * (realBilinearValue hd x (WR ^ b * (I * WR ^ b)) x) := by
         rw [real_bilinear_value_between_two_powers W hW I a a x,
           real_bilinear_value_between_two_powers W hW I b b x]              -- 【二つの冪で挟んだ値】を `(a,a)`, `(b,b)` で両因子へ同時に
-    _ = (x ⬝ᵥ (WR ^ (a + a)) *ᵥ x) * (x ⬝ᵥ (WR ^ (b + b)) *ᵥ x) := by
+    _ = (realBilinearValue hd x (WR ^ (a + a)) x) * (realBilinearValue hd x (WR ^ (b + b)) x) := by
         rw [power_of_W_real_split_with_identity W hW a a,
           power_of_W_real_split_with_identity W hW b b]                     -- 【冪の分け方】の一つ目を両因子へ同時に
-    _ = (x ⬝ᵥ (WR ^ (2 * a)) *ᵥ x) * (x ⬝ᵥ (WR ^ (2 * b)) *ᵥ x) := by
+    _ = (realBilinearValue hd x (WR ^ (2 * a)) x) * (realBilinearValue hd x (WR ^ (2 * b)) x) := by
         rw [moment_index_two_mul_eq_add a, moment_index_two_mul_eq_add b]  -- 【添字の等式】の `2a = a + a` を右辺から左辺へ `(a → a)`, `(a → b)` で両因子へ
     _ = momentWReal W hW x (2 * a) * momentWReal W hW x (2 * b) := rfl      -- `m_k := x^⊤(W_ℝ)^kx` を両因子へ同時に
 
