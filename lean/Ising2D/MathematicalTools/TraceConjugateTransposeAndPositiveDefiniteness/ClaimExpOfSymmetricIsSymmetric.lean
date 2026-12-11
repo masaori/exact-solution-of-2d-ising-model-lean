@@ -30,8 +30,7 @@
   `mat_mult_associative` は `TensorPow M` での具体版 `mat_mult_associative_tensorPow`（`ClaimTensorPowMatMultAssociative.lean`）を引く。
 * 部分和の成分の式は、人手が `def_matrix_sum` を項の数についての帰納法で、`def_matrix_scalar_multiple` を各項へ当てはめて得ている段で、
   Lean は和とスカラー倍の成分の定義そのもの（mathlib の `Matrix.sum_apply`・`Matrix.smul_apply`）で閉じる。
-* `def_exp` (1) の「部分和が `exp(S)` へ収束する」は `matrix_exp_eq_limit_of_partial_sums`（項 `(m!)^{-1}S^m` の和）の部分和の収束で、
-  mathlib の部分和 `Σ_{m<N}` を `N → N+1` とずらして人手の `Σ_{m=0}^{N}` に合わせる。
+* `def_exp` (1) の「部分和 `Σ_{m=0}^{N}` が `exp(S)` へ収束する」は、`def_exp` の具体版 `matrix_exp_eq_limit_of_partial_sums` で引く。
   ノルムは mathlib の Frobenius ノルムで、`def_matrix_norm` の行列ノルムと値が一致する（`ClaimTransposePreservesMatrixNormAndLimits.lean` と同じ入れ方）。
   極限の段で `ℝ` へ脱出する（人手の主張に書いてある）。
 * 極限の一意性（人手 `matrix_norm_triangle_inequality` (4)）は、本文に Lean の具体版が無く、`ClaimSignFlipConjugation.lean` の

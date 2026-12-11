@@ -9189,7 +9189,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
     kind: "claim",
     title: { text: "Continuity of matrix multiplication in the right factor" },
     labels: ["matrix_multiplication_continuity_in_right_factor"],
-    lean: ["Ising2D.matrix_mul_left_tendsto"],
+    lean: ["Ising2D.matrix_mul_left_tendsto", "Ising2D.mul_left_tendsto_tensorPow"],
     statement: [
       paragraph(["The norm and convergence are as in ", ref("def_matrix_norm"), ", the matrix product is as in ", ref("mat_mult"), ", and the estimate of the norm of a product is as in ", ref("matrix_norm_submultiplicativity"), ". ", math(String.raw`(A_N)_{N\in\mathbb Z_{\ge0}}`), " is a sequence in the matrix space below."]),
       paragraph([

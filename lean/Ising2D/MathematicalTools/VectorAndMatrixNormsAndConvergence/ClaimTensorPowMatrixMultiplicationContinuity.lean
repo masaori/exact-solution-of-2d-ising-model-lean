@@ -27,7 +27,7 @@
 
 右の因子が動く形 `matrix_multiplication_continuity_in_right_factor` の `Mat(2^M, ℂ)` の場合 `mul_left_tendsto_tensorPow` も、
 同じ読み替えで、番号で読んだ成分の行列について具体版 `matrix_mul_left_tendsto`（`ClaimMatrixMultiplicationContinuityInRightFactor.lean`）を引く。
-本文の欄 `lean` に無い補助なので、本文のブロックとの対応は引く `matrix_mul_left_tendsto` が持つ。
+本文のそのブロックの欄 `lean` に、`matrix_mul_left_tendsto` に続けて載せてある。
 -/
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixMultiplicationContinuity
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixMultiplicationContinuityInRightFactor
@@ -67,7 +67,7 @@ theorem mul_right_tendsto_tensorPow {M : ℕ} (B : TensorPow M) (A : ℕ → Ten
   rw [tensorPow_norm_eq_numberedMatrix_norm hord hσ, numberedMatrix_sub, numberedMatrix_mul hord hσ,
     numberedMatrix_mul hord hσ]                         -- ノルム・`def_matrix_difference`・`mat_mult` を番号で読む
 
-/-- 本文にブロックの無い補助（右の因子が動く形の行列乗算の連続性を `Mat(2^M, ℂ)` で番号へ移して引く）:
+/-- 人手 `matrix_multiplication_continuity_in_right_factor` の `Mat(2^M, ℂ)` の場合（番号へ移して `matrix_mul_left_tendsto` を引く）:
 `‖A_N − A‖ → 0` なら `‖BA_N − BA‖ → 0`（`A_N, A, B ∈ TensorPow M`）。読み替えは `mul_right_tendsto_tensorPow` と同じ。 -/
 theorem mul_left_tendsto_tensorPow {M : ℕ} (B : TensorPow M) (A : ℕ → TensorPow M) (Alim : TensorPow M)
     (h : Tendsto (fun N => ‖A N - Alim‖) atTop (𝓝 0)) :

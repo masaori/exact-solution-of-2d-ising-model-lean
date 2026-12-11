@@ -9005,7 +9005,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
     kind: "claim",
     title: { text: "行列乗算の右の因子についての連続性" },
     labels: ["matrix_multiplication_continuity_in_right_factor"],
-    lean: ["Ising2D.matrix_mul_left_tendsto"],
+    lean: ["Ising2D.matrix_mul_left_tendsto", "Ising2D.mul_left_tendsto_tensorPow"],
     statement: [
       paragraph(["ノルムと収束は ", ref("def_matrix_norm"), "、行列積は ", ref("mat_mult"), "、積のノルムの評価は ", ref("matrix_norm_submultiplicativity"), " による。", math(String.raw`(A_N)_{N\in\mathbb Z_{\ge0}}`), " は以下の行列空間の列とする。"]),
       paragraph([
