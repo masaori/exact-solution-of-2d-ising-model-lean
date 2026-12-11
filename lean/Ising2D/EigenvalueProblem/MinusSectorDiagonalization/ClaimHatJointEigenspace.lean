@@ -807,8 +807,9 @@ theorem trace_Qproj (T : Finset (HatIdx M)) : (F.Qproj T).trace = 1 :=
 theorem finrank_range_Qproj (T : Finset (HatIdx M)) :
     matDim {y : Matrix (Conf M) (Fin 1) ℂ | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
       (image_of_matrix_is_subspace (F.Qproj T)) = 1 := by
-  have h := trace_of_idempotent (F.Qproj T)
+  have h := trace_of_idempotent (card_conf_is_at_least_one M) (F.Qproj T)
     ((idempotent_sq_eq_mul_self _).trans ((F.Qproj_mul_Qproj).2 T))  -- `Q̂_ε` は Step 1 の (1) より冪等
+  change (F.Qproj T).trace = _ at h
   rw [F.trace_Qproj T] at h
   exact_mod_cast h.symm
 
