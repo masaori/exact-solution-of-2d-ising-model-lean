@@ -43,7 +43,7 @@
   `ClaimMomentLogConvexity.lean` と同じく一般の `W` で述べ、人手が引く主張を仮定に置く: `hW` は `W_is_real_symmetric_positive_definite` の実対称性、
   `hmlc` は `moment_log_convexity` の結論（本文の `W` では `moment_log_convexity_physical`）。
 - 人手の `W_ℝ = ϱ(W)` は `realMatrixOfRealEntries W hW.1`、`m_k := x^⊤(W_ℝ)^kx` は `momentWReal`、`e_q` は `Pi.single q 1`、
-  `T := Σ_k ((W_ℝ)^n)_kk` は `∑ k, (W_ℝ ^ n) k k` である。`‖·‖` は `vecNorm`（`def_matrix_norm` の `K = ℝ`）。
+  `T := Σ_k ((W_ℝ)^n)_kk` は `∑ k, (W_ℝ ^ n) k k` である。`x^⊤Py`（`def_real_bilinear_value`）は具体版 `realBilinearValue hd x P y`（前提 `hd` は人手の `d ∈ ℤ_{≥1}`）。`‖·‖` は `vecNorm`（`def_matrix_norm` の `K = ℝ`）。
 - 人手【`(W_ℝ)^n` の成分の評価】の準備の「`g`（`h`）以外の各項へ 0 を当てる」行は `Finset.sum_congr` で各項を `if _ = g then _ else 0` に書き、
   「`0 + r = r` と `r + 0 = r` を左から順に」の行は mathlib の `Finset.sum_ite_eq'` で書く（`ClaimTracePowerUpperBound.lean` と同じ扱い）。
 - 人手【単位ベクトルでの評価】の `m_0` の鎖の「各 `k` の内側の和の `l ≠ k` の各項へ 0 を当てる」行は `Finset.sum_congr` で各項を `if l = k then _ else 0` に書き、
@@ -230,12 +230,12 @@ include hmlc
 
 /-- 人手【`(W_ℝ)^n` の半正定値性】: すべての `z ∈ ℝ^d` で `z^⊤(W_ℝ)^nz ≥ 0`。 -/
 theorem power_of_W_real_is_positive_semidefinite (n : ℕ) (z : Conf M → ℝ) :
-    0 ≤ z ⬝ᵥ (realMatrixOfRealEntries W hW.1 ^ n) *ᵥ z := by
+    0 ≤ realBilinearValue hd z (realMatrixOfRealEntries W hW.1 ^ n) z := by
   set P := realMatrixOfRealEntries W hW.1 ^ n with hP
   by_cases hz : z = 0
   · -- `z = 0` の場合
-    have h0 : z ⬝ᵥ P *ᵥ z = 0 :=
-      calc z ⬝ᵥ P *ᵥ z
+    have h0 : realBilinearValue hd z P z = 0 :=
+      calc realBilinearValue hd z P z
           = ∑ i, ∑ j, z i * P i j * z j :=
             dotProduct_mulVec_eq_real_bilinear_value z z P                  -- 1 行目: `def_real_bilinear_value`（`P → (W_ℝ)^n`、`x → z`、`y → z`）
         _ = ∑ i, ∑ j, (0 : ℝ) * P i j * 0 := by
@@ -261,10 +261,10 @@ theorem power_of_W_real_is_positive_semidefinite (n : ℕ) (z : Conf M → ℝ) 
         _ = vecNorm z * w i := rfl                                          -- `w_i := ‖z‖^{-1}z_i`
     have hw1 : vecNorm w = 1 :=
       norm_of_inverse_norm_multiple_is_one hj0 w fun i => rfl               -- 上の 15 行
-    have hwpos : w ⬝ᵥ P *ᵥ w > 0 :=
+    have hwpos : realBilinearValue hd w P w > 0 :=
       (hmlc w hw1).1 n                       -- `moment_log_convexity` の正値性（`x → w`, `k → n`）
-    have hpos : z ⬝ᵥ P *ᵥ z > 0 :=
-      calc z ⬝ᵥ P *ᵥ z
+    have hpos : realBilinearValue hd z P z > 0 :=
+      calc realBilinearValue hd z P z
           = ∑ i, ∑ j, z i * P i j * z j :=
             dotProduct_mulVec_eq_real_bilinear_value z z P                  -- `def_real_bilinear_value`
         _ = ∑ i, ∑ j, (vecNorm z * w i) * P i j * (vecNorm z * w j) := by
@@ -279,8 +279,8 @@ theorem power_of_W_real_is_positive_semidefinite (n : ℕ) (z : Conf M → ℝ) 
               finite_sum_over_multi_indices_of_real_scalar_multiples _ _               -- `finite_sum_of_real_scalar_multiples`（`c → ‖z‖^2`）を各 `i` の内側の和へ同時に
         _ = vecNorm z ^ 2 * ∑ i, ∑ j, w i * P i j * w j :=
             finite_sum_over_multi_indices_of_real_scalar_multiples _ _                 -- `finite_sum_of_real_scalar_multiples`（`c → ‖z‖^2`）を外側の和へ
-        _ = vecNorm z ^ 2 * (w ⬝ᵥ P *ᵥ w) := by
-            rw [dotProduct_mulVec_eq_real_bilinear_value w w P]             -- `def_real_bilinear_value`
+        _ = vecNorm z ^ 2 * (realBilinearValue hd w P w) :=
+            congrArg (vecNorm z ^ 2 * ·) (dotProduct_mulVec_eq_real_bilinear_value w w P).symm  -- `def_real_bilinear_value`
         _ > 0 :=
             real_product_of_positives_is_positive _ _ hsq hwpos  -- 上の `‖z‖^2 > 0` と `w^⊤(W_ℝ)^nw > 0` で `real_product_of_positives_is_positive`（`a → ‖z‖^2, b → w^⊤(W_ℝ)^nw`）
     exact hpos.le
@@ -298,7 +298,7 @@ theorem power_of_W_real_entry_bound (n : ℕ) (x : Conf M → ℝ) (k l : Conf M
   have h :
       0 ≤ x l ^ 2 * P k k - 2 * x k * P k l * x l + x k ^ 2 * P l l :=
     calc (0 : ℝ)
-        ≤ v ⬝ᵥ P *ᵥ v :=
+        ≤ realBilinearValue hd v P v :=
           power_of_W_real_is_positive_semidefinite W hW hmlc n v     -- 【`(W_ℝ)^n` の半正定値性】（`z → v`）
       _ = ∑ i, ∑ j, v i * P i j * v j :=
           dotProduct_mulVec_eq_real_bilinear_value v v P                    -- `def_real_bilinear_value`
@@ -346,8 +346,8 @@ theorem moment_zero_eq_one {x : Conf M → ℝ} (hx : vecNorm x = 1) : momentWRe
       _ = 0 * x l := by rw [real_times_zero_is_zero (x k)]                 -- `real_times_zero_is_zero`（`x → x_k`）
       _ = 0 := real_zero_times_is_zero (x l)                               -- `real_zero_times_is_zero`（`x → x_l`）
   calc momentWReal W hW x 0
-      = x ⬝ᵥ (realMatrixOfRealEntries W hW.1 ^ 0) *ᵥ x := rfl              -- `m_0 := x^⊤(W_ℝ)^0x`
-    _ = x ⬝ᵥ I *ᵥ x := by rw [(realMatrix_conf_pow_zero_and_succ _).1]     -- `def_matrix_power` の `A^0 := I`（`K = ℝ`、`I = I_ℝ`）
+      = realBilinearValue hd x (realMatrixOfRealEntries W hW.1 ^ 0) x := rfl              -- `m_0 := x^⊤(W_ℝ)^0x`
+    _ = realBilinearValue hd x I x := by rw [(realMatrix_conf_pow_zero_and_succ _).1]     -- `def_matrix_power` の `A^0 := I`（`K = ℝ`、`I = I_ℝ`）
     _ = ∑ k, ∑ l, x k * I k l * x l := dotProduct_mulVec_eq_real_bilinear_value x x I
                                                                             -- `def_real_bilinear_value`
     _ = ∑ k, ∑ l, if l = k then x k * I k k * x k else 0 := by
@@ -366,10 +366,10 @@ theorem moment_zero_eq_one {x : Conf M → ℝ} (hx : vecNorm x = 1) : momentWRe
 omit hmlc in
 /-- 人手【単位ベクトルでの評価】の `m_1 = x^⊤W_ℝx`（2 行）。 -/
 theorem moment_one_eq (x : Conf M → ℝ) :
-    momentWReal W hW x 1 = x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x :=
+    momentWReal W hW x 1 = realBilinearValue hd x (realMatrixOfRealEntries W hW.1) x :=
   calc momentWReal W hW x 1
-      = x ⬝ᵥ (realMatrixOfRealEntries W hW.1 ^ 1) *ᵥ x := rfl              -- `m_1 := x^⊤(W_ℝ)^1x`
-    _ = x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x := by
+      = realBilinearValue hd x (realMatrixOfRealEntries W hW.1 ^ 1) x := rfl              -- `m_1 := x^⊤(W_ℝ)^1x`
+    _ = realBilinearValue hd x (realMatrixOfRealEntries W hW.1) x := by
         rw [power_one_of_W_real W hW]                                       -- 【冪の実数の行列】の `(W_ℝ)^1 = W_ℝ`
 
 /-- 人手【単位ベクトルでの評価】の `k ≥ 1` で `m_k ≥ m_1m_{k-1}`（`k` についての帰納法）。 -/
@@ -462,9 +462,9 @@ theorem moment_le_trace_of_power {x : Conf M → ℝ} (hx : vecNorm x = 1) (n : 
 
 /-- 人手【単位ベクトルでの評価】のまとめ: 単位ベクトル `x` について `(x^⊤W_ℝx)^n ≤ T`（3 行）。 -/
 theorem real_bilinear_value_pow_le_trace_of_power {x : Conf M → ℝ} (hx : vecNorm x = 1) (n : ℕ) :
-    (x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x) ^ n
+    (realBilinearValue hd x (realMatrixOfRealEntries W hW.1) x) ^ n
       ≤ ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k :=
-  calc (x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x) ^ n
+  calc (realBilinearValue hd x (realMatrixOfRealEntries W hW.1) x) ^ n
       = momentWReal W hW x 1 ^ n := by rw [moment_one_eq W hW x]            -- 上の `m_1 = x^⊤W_ℝx`
     _ ≤ momentWReal W hW x n := moment_ge_moment_one_pow W hW hmlc hx n
                                                                             -- 上の `m_p ≥ m_1^p`（`p → n`）

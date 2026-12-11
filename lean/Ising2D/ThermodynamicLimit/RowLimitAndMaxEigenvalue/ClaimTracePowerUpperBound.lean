@@ -42,7 +42,7 @@
   `(AB)_ℝ` に渡す証明は `matrix_mul_hasRealEntries_tensorPow` である（`ClaimRealMatrixOfRealEntryMatrixPreservesProductAndPower.lean`）。
   `A = B` から `A_ℝ = B_ℝ` を出す行は `realMatrixOfRealEntries_congr` で書く。
 - 人手の `def_real_matrix_product`・`def_real_matrix_vector_product` は Lean の `Matrix _ _ ℝ` の `*`・`*ᵥ`（成分は和で `rfl`）、
-  `def_real_bilinear_value` は `dotProduct_mulVec_eq_real_bilinear_value`、`‖·‖` は `vecNorm`（`def_matrix_norm` の `K = ℝ`）である。
+  `def_real_bilinear_value` は具体版 `realBilinearValue hd x P y`（前提 `hd` は人手の `d ∈ ℤ_{≥1}`）で、定義を開いて `dotProduct_mulVec_eq_real_bilinear_value` で二重の和にする。`‖·‖` は `vecNorm`（`def_matrix_norm` の `K = ℝ`）である。
 - 人手の「`k` 以外の各項へ 0 を当てる」行は `Finset.sum_congr` で各項を `if _ = k then _ else 0` に書き、
   「`0 + r = r` と `r + 0 = r` を左から順に」の行は mathlib の `Finset.sum_ite_eq'` で書く（`norm_of_standard_basis_vector` と同じ。
   本文に対応する主張は `finite_sum_with_single_nonzero_term`（係数 `ℂ`）で、`ℝ` の版は本文に無い）。
@@ -117,7 +117,7 @@ theorem power_of_W_real_entry_symm (p : ℕ) (k l : Conf M) :
 
 /-- 人手【対角成分の表示】: `e_k^⊤(W_ℝ)^pe_k = ((W_ℝ)^p)_kk`（準備の 3 行・2 行・2 行と主の 9 行）。 -/
 theorem diagonal_entry_via_standard_basis (p : ℕ) (k : Conf M) :
-    (Pi.single k (1 : ℝ)) ⬝ᵥ (realMatrixOfRealEntries W hW.1 ^ p) *ᵥ (Pi.single k (1 : ℝ))
+    realBilinearValue hd (Pi.single k (1 : ℝ)) (realMatrixOfRealEntries W hW.1 ^ p) (Pi.single k (1 : ℝ))
       = (realMatrixOfRealEntries W hW.1 ^ p) k k := by
   set P := realMatrixOfRealEntries W hW.1 ^ p
   set e : Conf M → ℝ := Pi.single k 1 with he
@@ -138,7 +138,7 @@ theorem diagonal_entry_via_standard_basis (p : ℕ) (k : Conf M) :
     calc P k j * e j
         = P k j * 0 := by rw [he, Pi.single_eq_of_ne hjk]                 -- `j ≠ k` なので `(e_k)_j = 0`
       _ = 0 := real_times_zero_is_zero (P k j)                             -- `real_times_zero_is_zero`（`x → ((W_ℝ)^p)_kj`）
-  calc e ⬝ᵥ P *ᵥ e
+  calc realBilinearValue hd e P e
       = ∑ i, ∑ j, e i * P i j * e j :=
         dotProduct_mulVec_eq_real_bilinear_value e e P                     -- `def_real_bilinear_value`（`P → (W_ℝ)^p`, `x, y → e_k`）
     _ = ∑ i, if i = k then ∑ j, e k * P k j * e j else 0 := by
@@ -289,13 +289,13 @@ theorem norm_sq_power_of_W_real_mulVec_standard_basis_le (a : ℕ) (k : Conf M) 
 
 /-- 人手 偶数の場合 `n = 2a`（`a ≥ 1`）の 9 行: `e_k^⊤(W_ℝ)^{2a}e_k ≤ c^n`（Lean は `a = 0` も含めて述べる）。 -/
 theorem diagonal_bound_even (n a : ℕ) (hn : n = 2 * a) (k : Conf M) :
-    (Pi.single k (1 : ℝ)) ⬝ᵥ (realMatrixOfRealEntries W hW.1 ^ (2 * a)) *ᵥ (Pi.single k (1 : ℝ))
+    realBilinearValue hd (Pi.single k (1 : ℝ)) (realMatrixOfRealEntries W hW.1 ^ (2 * a)) (Pi.single k (1 : ℝ))
       ≤ rayleighSup (realMatrixOfRealEntries W hW.1) ^ n := by
   set WR := realMatrixOfRealEntries W hW.1 with hWR
   set u := (WR ^ a) *ᵥ (Pi.single k (1 : ℝ)) with hu                       -- `u := (W_ℝ)^ae_k`
   have hul : ∀ l, u l = (WR ^ a) l k :=
     power_of_W_real_mulVec_standard_basis_apply W hW a k                    -- 【`(W_ℝ)^ae_k` の成分とノルム】の `u_l = ((W_ℝ)^a)_lk`
-  calc (Pi.single k (1 : ℝ)) ⬝ᵥ (WR ^ (2 * a)) *ᵥ (Pi.single k (1 : ℝ))
+  calc realBilinearValue hd (Pi.single k (1 : ℝ)) (WR ^ (2 * a)) (Pi.single k (1 : ℝ))
       = (WR ^ (2 * a)) k k := diagonal_entry_via_standard_basis W hW (2 * a) k  -- 【対角成分の表示】（`p → 2a`）
     _ = (WR ^ a * WR ^ a) k k := by rw [power_of_W_real_even_split W hW a]  -- 上の式変形
     _ = ∑ l, (WR ^ a) k l * (WR ^ a) l k := rfl                             -- `def_real_matrix_product`（`P, Q → (W_ℝ)^a`）
@@ -313,7 +313,7 @@ theorem diagonal_bound_even (n a : ℕ) (hn : n = 2 * a) (k : Conf M) :
 
 /-- 人手 奇数の場合 `n = 2a+1` の 12 行: `e_k^⊤(W_ℝ)^{2a+1}e_k ≤ c^n`。 -/
 theorem diagonal_bound_odd (n a : ℕ) (hn : n = 2 * a + 1) (k : Conf M) :
-    (Pi.single k (1 : ℝ)) ⬝ᵥ (realMatrixOfRealEntries W hW.1 ^ (2 * a + 1)) *ᵥ (Pi.single k (1 : ℝ))
+    realBilinearValue hd (Pi.single k (1 : ℝ)) (realMatrixOfRealEntries W hW.1 ^ (2 * a + 1)) (Pi.single k (1 : ℝ))
       ≤ rayleighSup (realMatrixOfRealEntries W hW.1) ^ n := by
   set WR := realMatrixOfRealEntries W hW.1 with hWR
   set c := rayleighSup WR with hc
@@ -321,7 +321,7 @@ theorem diagonal_bound_odd (n a : ℕ) (hn : n = 2 * a + 1) (k : Conf M) :
   set u := (WR ^ a) *ᵥ (Pi.single k (1 : ℝ)) with hu                       -- `u := (W_ℝ)^ae_k`
   have hul : ∀ l, u l = (WR ^ a) l k :=
     power_of_W_real_mulVec_standard_basis_apply W hW a k                    -- 【`(W_ℝ)^ae_k` の成分とノルム】の `u_l = ((W_ℝ)^a)_lk`
-  calc (Pi.single k (1 : ℝ)) ⬝ᵥ (WR ^ (2 * a + 1)) *ᵥ (Pi.single k (1 : ℝ))
+  calc realBilinearValue hd (Pi.single k (1 : ℝ)) (WR ^ (2 * a + 1)) (Pi.single k (1 : ℝ))
       = (WR ^ (2 * a + 1)) k k := diagonal_entry_via_standard_basis W hW (2 * a + 1) k
                                                                             -- 【対角成分の表示】（`p → 2a + 1`）
     _ = (WR ^ a * (WR * WR ^ a)) k k := by rw [power_of_W_real_odd_split W hW a]  -- 上の式変形
@@ -334,7 +334,7 @@ theorem diagonal_bound_odd (n a : ℕ) (hn : n = 2 * a + 1) (k : Conf M) :
         Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun r _ => by
           rw [power_of_W_real_entry_symm W hW a k l]                        -- 【冪の対称性】の `((W_ℝ)^a)_kl = ((W_ℝ)^a)_lk`
     _ = ∑ l, ∑ r, u l * WR l r * u r := by simp only [hul]                  -- `u_l = ((W_ℝ)^a)_lk`, `u_r = ((W_ℝ)^a)_rk`
-    _ = u ⬝ᵥ WR *ᵥ u := (dotProduct_mulVec_eq_real_bilinear_value u u WR).symm  -- `def_real_bilinear_value`（`P → W_ℝ`, `x, y → u`, `(k, l) → (l, r)`）
+    _ = realBilinearValue hd u WR u := (dotProduct_mulVec_eq_real_bilinear_value u u WR).symm  -- `def_real_bilinear_value`（`P → W_ℝ`, `x, y → u`, `(k, l) → (l, r)`）
     _ ≤ c * vecNorm u ^ 2 := by
         rw [vecNorm_sq]; exact quad_le_rayleighSup_mul u                    -- `def_rayleigh_sup` の `x^⊤W_ℝx ≤ c‖x‖^2`（`x → u`）
     _ ≤ c * c ^ (2 * a) :=
@@ -353,12 +353,12 @@ theorem trace_power_upper_bound {n : ℕ} (_hn : 1 ≤ n) :
   set WR := realMatrixOfRealEntries W hW.1 with hWR
   set c := rayleighSup WR with hc
   obtain ⟨d, τ, hord, hτ⟩ := exists_inverse_of_kronecker_numbering M     -- `def_inverse_of_kronecker_numbering`
-  have hd : d = 2 ^ M := by                                   -- `ν^{-1}` の定義域は `{1,…,2^{M_col}}`（Lean だけの段: 定数 `1` の和で項の個数を比べる）
+  have hdPow : d = 2 ^ M := by                                   -- `ν^{-1}` の定義域は `{1,…,2^{M_col}}`（Lean だけの段: 定数 `1` の和で項の個数を比べる）
     have h := finset_sum_conf_real_eq_finite_sum_over_multi_indices M d hord τ hτ (fun _ => (1 : ℝ))
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, card_conf_nat, nsmul_eq_mul, mul_one] at h
     exact_mod_cast h.symm
   have hbound : ∀ k : Conf M,
-      (Pi.single k (1 : ℝ)) ⬝ᵥ (WR ^ n) *ᵥ (Pi.single k (1 : ℝ)) ≤ c ^ n := by
+      realBilinearValue hd (Pi.single k (1 : ℝ)) (WR ^ n) (Pi.single k (1 : ℝ)) ≤ c ^ n := by
     intro k
     rcases Nat.even_or_odd' n with ⟨a, hna | hna⟩
     · rw [show WR ^ n = WR ^ (2 * a) by rw [hna]]
@@ -366,16 +366,16 @@ theorem trace_power_upper_bound {n : ℕ} (_hn : 1 ≤ n) :
     · rw [show WR ^ n = WR ^ (2 * a + 1) by rw [hna]]
       exact diagonal_bound_odd W hW hop hcpos n a hna k                   -- `n = 2a + 1` の場合
   calc ∑ k, (WR ^ n) k k
-      = ∑ k, (Pi.single k (1 : ℝ)) ⬝ᵥ (WR ^ n) *ᵥ (Pi.single k (1 : ℝ)) :=
+      = ∑ k, realBilinearValue hd (Pi.single k (1 : ℝ)) (WR ^ n) (Pi.single k (1 : ℝ)) :=
         Finset.sum_congr rfl fun k _ =>
           (diagonal_entry_via_standard_basis W hW n k).symm                 -- 【対角成分の表示】（`p → n`）を `d` 個の項へ同時に
     _ ≤ ∑ _k : Conf M, c ^ n :=
         finite_sum_over_multi_indices_of_real_numbers_is_monotone _ _ hbound -- `finite_sum_of_real_numbers_is_monotone`（各 `k` は偶数・奇数の鎖）
     _ = (((d : ℤ)) : ℝ) * c ^ n :=
         finite_sum_over_multi_indices_of_constant_real_number d hord τ hτ
-          (hd ▸ power_of_two_in_integers_is_at_least_one M) (c ^ n)
+          (hdPow ▸ power_of_two_in_integers_is_at_least_one M) (c ^ n)
                                                                             -- `finite_sum_of_constant_real_number`（`m → d ∈ ℤ_{≥1}`, `r → c^n`）
-    _ = ((((2 ^ M : ℕ) : ℤ)) : ℝ) * c ^ n := by rw [hd]                     -- `d := 2_ℤ^{M_col}`
+    _ = ((((2 ^ M : ℕ) : ℤ)) : ℝ) * c ^ n := by rw [hdPow]                     -- `d := 2_ℤ^{M_col}`
     _ = (((2 : ℤ) ^ M : ℤ) : ℝ) * c ^ n := by rw [Nat.cast_pow, Nat.cast_ofNat]
                                                                             -- `ℕ` の冪 `2^M` を `ℤ` の冪 `2_ℤ^M` へ（Lean だけの読み替えの段）
     _ = 2 ^ M * c ^ n := by rw [inclusion_zz_to_rr_of_power_of_two M]       -- `inclusion_zz_to_rr_of_power_of_two`（`M → M_col`）

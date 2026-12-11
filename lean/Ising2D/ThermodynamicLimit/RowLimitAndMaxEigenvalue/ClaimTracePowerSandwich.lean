@@ -130,7 +130,7 @@ theorem trace_of_power_pos (n : ℕ) : 0 < ∑ k, (realMatrixOfRealEntries W hW.
 
 /-- **人手【上限への移行】**: `n ≥ 1` について `c^n ≤ T`（`c := c(M_col)`、`T := Σ_k ((W_ℝ)^n)_kk`）を背理法で示す。 -/
 theorem rayleighSup_pow_le_trace_of_power (hcpos : 0 < rayleighSup (realMatrixOfRealEntries W hW.1))
-    (hR : ∀ x : Conf M → ℝ, vecNorm x = 1 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)
+    (hR : ∀ x : Conf M → ℝ, vecNorm x = 1 → 0 < realBilinearValue hd x (realMatrixOfRealEntries W hW.1) x)
     {n : ℕ} (hn : 1 ≤ n) :
     rayleighSup (realMatrixOfRealEntries W hW.1) ^ n
       ≤ ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k := by
@@ -166,12 +166,12 @@ theorem rayleighSup_pow_le_trace_of_power (hcpos : 0 < rayleighSup (realMatrixOf
   have hrpos : 0 < r := by rw [hr]; linarith                                -- `r = c − δ > 0`
   obtain ⟨t, ⟨x, hx1, rfl⟩, hrt⟩ :=
     exists_lt_of_lt_csSup (rayleighSet_nonempty WR) hrc                     -- `r < c = sup 𝓡` で、上限は最小の上界なので `r` は `𝓡` の上界でない
-  have htpos : 0 < x ⬝ᵥ WR *ᵥ x := hR x hx1                                 -- `t ∈ 𝓡 ⊆ ℝ_{>0}`（`def_rayleigh_sup`）
+  have htpos : 0 < realBilinearValue hd x WR x := hR x hx1                                 -- `t ∈ 𝓡 ⊆ ℝ_{>0}`（`def_rayleigh_sup`）
   have hcomp_t := power_comparison_of_positive_reals hrpos htpos hrt hn
   have hcomp_c := power_comparison_of_positive_reals hrpos hc hrc hn
   have hTT : T > T :=
     calc T
-        ≥ (x ⬝ᵥ WR *ᵥ x) ^ n :=
+        ≥ (realBilinearValue hd x WR x) ^ n :=
           real_bilinear_value_pow_le_trace_of_power W hW hmlc hx1 n  -- 【単位ベクトルでの評価】の `(x^⊤W_ℝx)^n ≤ T`
       _ > r ^ n := hcomp_t.1.2                                              -- 【正の実数の冪の比較】(a)（`r → r, s → t, p → n`）
       _ ≥ c ^ n - (n : ℝ) * c ^ (n - 1) * (c - r) := by

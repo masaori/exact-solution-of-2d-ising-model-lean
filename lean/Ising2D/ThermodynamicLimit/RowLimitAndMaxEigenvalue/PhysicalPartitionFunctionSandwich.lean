@@ -834,8 +834,8 @@ theorem trace_power_sandwich_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {n : 
       (physicalSymTransferC_hasRealEntries K1 hK2)) := by
     rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
     exact rayleighSup_physicalSymTransferR_pos K1 hK2                           -- `def_rayleigh_sup` の `c ∈ ℝ_{>0}`
-  have hR : ∀ x : Conf M → ℝ, vecNorm x = 1 → 0 < x ⬝ᵥ realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-      (physicalSymTransferC_hasRealEntries K1 hK2) *ᵥ x := by
+  have hR : ∀ x : Conf M → ℝ, vecNorm x = 1 → 0 < realBilinearValue (card_conf_is_at_least_one M) x
+      (realMatrixOfRealEntries (physicalSymTransferC M K1 K2) (physicalSymTransferC_hasRealEntries K1 hK2)) x := by
     rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
     exact rayleighSet_physicalSymTransferR_pos K1 hK2                           -- `def_rayleigh_sup` の `𝓡 ⊆ ℝ_{>0}`
   exact ⟨rayleighSup_pow_le_trace_of_power (physicalSymTransferC M K1 K2)
