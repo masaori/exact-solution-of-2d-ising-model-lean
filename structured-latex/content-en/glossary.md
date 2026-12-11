@@ -85,7 +85,7 @@
 | 約分 | cancellation | |
 | 代入 | substitution | |
 | 展開 | expansion | |
-| 評価 | estimate | 「各点評価」は pointwise estimate、「指数評価」は exponential estimate |
+| 評価 | estimate | 「各点評価」は pointwise estimate。「指数評価」は不等式の評価ではなく exp の値を級数の極限として求めること（ℝ への脱出の理由）なので evaluation of the exponential |
 
 ## 代数の法則と順序
 
@@ -493,7 +493,7 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | 行列と線型写像の対応と、対角行列の指数関数 | Correspondence between matrices and linear maps, and the exponential of diagonal matrices |
 | Pauli 行列の積と、クロネッカー積の反交換 | Products of Pauli matrices and anticommutation of Kronecker products |
 | 離散 Fourier 変換による $2\times2$ 行列 $A(\tilde\theta_\mu)$ への帰着 | Reduction to the $2\times2$ matrix $A(\tilde\theta_\mu)$ by the discrete Fourier transform |
-| $A(\tilde\theta_\mu)$ の対角化と $V^{(+)}$ の指数表示 | Diagonalization of $A(\tilde\theta_\mu)$ and the exponential form of $V^{(+)}$ |
+| $A(\tilde\theta_\mu)$ の対角化と $V^{(+)}$ の指数表示 | $A(\tilde\theta_\mu)$: diagonalization, and $V^{(+)}$: exponential form |
 | $V^{(+)}$ の最大固有値に属する固有ベクトル | The eigenvector of $V^{(+)}$ for the largest eigenvalue |
 | $\varepsilon$ の固有値 $-1$ の側の選択則 | Selection rule on the eigenvalue $-1$ side of $\varepsilon$ |
 | 線型写像のexp | exp of linear maps |
