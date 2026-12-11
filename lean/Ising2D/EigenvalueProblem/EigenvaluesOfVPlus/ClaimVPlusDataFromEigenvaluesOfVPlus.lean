@@ -9,20 +9,20 @@
 
 `Ising2D.VPlusData`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimTraceEpsilonVPlusViaCheckEigenvalues.lean`）を、
 具体的な `V^{(+)}` について構成する（`Ising2D.vPlusDataOf`）。欄に入れるのは `V^{(+)}`・`C = (2 sinh 2K_2)^{M/2}`・`γ_μ = γ(θ̃_μ)` の値と、
-`eigenvalues_of_V_plus` の具体版を当てるのに要る次の二つである。`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε` と `Λ̌_ε ≤ Λ̌_{(1,…,1)}` は、
+`eigenvalues_of_V_plus` の具体版を当てるのに要る次のものである。`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε` と `Λ̌_ε ≤ Λ̌_{(1,…,1)}` は、
 前者は `VPlusData.V_mul_Qproj` が `eigenvalues_of_V_plus` (1) の具体版から出し、後者は `eigenvalues_of_V_plus` (2) の具体版そのものである。
 
 | 欄 | 何を与えるか | 使うもの |
 | --- | --- | --- |
-| `Fs`・`hQ` | 章 017 の `ψ̌` の組と、二つの `Q̌_ε` が同じ行列であること | `Ising2D.checkFermiSetupOf`・`Ising2D.checkFermiOf_Qproj_eq` |
-| `c`・`hVc` | `V^{(+)} = c V̌'` | `Ising2D.VPlus_eq_smul_checkVprime_of_dual`・`Ising2D.checkFermiSetupOf_Vprime` |
+| `hM`・`Fs`・`hFs`・`hQ` | 章 017 の `ψ̌` の組と、二つの `Q̌_ε` が同じ行列であること | `Ising2D.checkFermiSetupOf`・`Ising2D.checkFermiOf_Qproj_eq` |
 
 ## 噛み合わせ（本ファイルの橋渡し部分）
 
 章 017 の `Ising2D.CheckFermiSetup` は添字型が `CheckIdx M`、章 018 の
 `Ising2D.CheckFermi` は `Fin M` である。両者は名前を付けた写像 `Ising2D.finIndexToZZ`（`def_index_set_from_one_to_n`）の像
-`Ising2D.finCheckIdxEquiv`（`ClaimTraceEpsilonVPlusViaCheckEigenvalues.lean`）で 1 対 1 に対応する。本ファイルは、
-`X̌` が両側で同じ行列であること（`Ising2D.checkFermiSetupOf_Vprime`）と、二つの `Q̌_ε` が同じ行列であること（`Ising2D.checkFermiOf_Qproj_eq`）を示す。
+`Ising2D.finCheckIdxEquiv`（`ClaimConstantCEvenSectorForCheckFermiSetupOf.lean`）で 1 対 1 に対応する。本ファイルは、
+二つの `Q̌_ε` が同じ行列であること（`Ising2D.checkFermiOf_Qproj_eq`）を示す。`checkFermiSetupOf` と、`X̌` が両側で同じ行列であること
+（`Ising2D.checkFermiSetupOf_Vprime`）は `ClaimConstantCEvenSectorForCheckFermiSetupOf.lean` にある。
 -/
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimCheckFermiFromDiagonalizationAndExponentialForm
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPlusViaCheckEigenvalues
@@ -33,28 +33,6 @@ namespace Ising2D
 open Matrix
 
 variable {M : ℕ}
-
-/-! ## 章 016 の `ψ̌` から章 017 の `CheckFermiSetup` を作る -/
-
-/-- **章 016 から `Ising2D.CheckFermiSetup` を構成する**（仮定は `M ≠ 0` だけ）。 -/
-noncomputable def checkFermiSetupOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) :
-    CheckFermiSetup M where
-  P := P
-  hM := hM
-
-/-- 章 017 の `X̌` は章 016 の `checkX`（`EigenvalueProblem/DiagonalizationAndExponentialForm/DefinitionCheckVprime.lean`）と同じ行列。 -/
-theorem checkFermiSetupOf_Xop (P : IsingParam) (hM : M ≠ 0) :
-    (checkFermiSetupOf P hM).Xop (fun i => gammaTilde P M i.1)
-      = checkX P.const M (gammaTildeC P M) := by
-  rw [CheckFermiSetup.Xop, checkX]
-  exact (Fintype.sum_bijective (finCheckIdxEquiv M) (finCheckIdxEquiv M).bijective _ _
-    (fun _ => rfl)).symm
-
-/-- 章 017 の `V̌' = exp(X̌)` は章 016 の `checkVprime` と同じ行列。 -/
-theorem checkFermiSetupOf_Vprime (P : IsingParam) (hM : M ≠ 0) :
-    (checkFermiSetupOf P hM).Vprime (fun i => gammaTilde P M i.1)
-      = checkVprime P.const M (gammaTildeC P M) := by
-  rw [CheckFermiSetup.Vprime, checkVprime, checkFermiSetupOf_Xop]
 
 /-- 章 018 の `Ising2D.checkLambda` に渡す重み `γ_μ := γ(θ̃_{μ})`（人手の `μ` は写像の像 `finIndexToZZ M j`。`def_index_set_from_one_to_n`）。 -/
 noncomputable def checkGam (P : IsingParam) (M : ℕ) (j : Fin M) : ℝ :=
@@ -100,8 +78,7 @@ theorem checkFermiOf_Qproj_eq (P : IsingParam) {r : ℕ} (T : Finset (Fin (r + 1
 /-- **章 016・017 から `Ising2D.VPlusData` を構成する**（仮定は `M ≠ 0` だけ）。
 
 `C = (2 sinh 2K_2)^{M/2}`、`γ_μ = γ(θ̃_μ)`、`ψ̌` の組は `checkFermiSetupOf`。欄 `hQ` は二つの `Q̌_ε` が同じ行列であること
-（`checkFermiOf_Qproj_eq`）、欄 `c`・`hVc` は `V_plus_eq_c_check_Vprime` の具体版 `VPlus_eq_smul_checkVprime_of_dual` の `c` と、
-二つの `V̌'` が同じ行列であること（`checkFermiSetupOf_Vprime`）で作る。 -/
+（`checkFermiOf_Qproj_eq`）で作る。 -/
 noncomputable def vPlusDataOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) :
     VPlusData M (checkFermiOf P hM) where
   V := VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
@@ -111,12 +88,12 @@ noncomputable def vPlusDataOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) :
   hgamEq _ := rfl
   hVdef := rfl
   hCdef := rfl
+  hM := hM
   Fs := checkFermiSetupOf P hM
+  hFs := rfl
   hQ T := by
     obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
     exact checkFermiOf_Qproj_eq P T
-  c := (VPlus_eq_smul_checkVprime_of_dual P hM).choose
-  hVc := (VPlus_eq_smul_checkVprime_of_dual P hM).choose_spec.2.trans (by rw [checkFermiSetupOf_Vprime])
 
 @[simp]
 theorem vPlusDataOf_V (P : IsingParam) (hM : M ≠ 0) :
