@@ -1419,7 +1419,7 @@ u^\top W_{\mathbb{R}} u
     origin: { path: "structured-latex/content/011_max_eigenvalue.ts", ordinal: 8 },
     title: { tex: String.raw`c(M_{\mathrm{col}}) := \sup_{\|x\|=1} x^\top W_{\mathbb{R}} x` },
     labels: ["def_rayleigh_sup"],
-    lean: ["Ising2D.rayleighSup", "Ising2D.rayleighSet", "Ising2D.rayleighSet_bddAbove", "Ising2D.rayleighSup_pos", "Ising2D.rayleighSup_physicalSymTransferR_pos", "Ising2D.rayleighSet_physicalSymTransferR_pos"],
+    lean: ["Ising2D.rayleighSup", "Ising2D.physicalRayleighSup", "Ising2D.rayleighSet", "Ising2D.rayleighSet_bddAbove", "Ising2D.rayleighSup_pos", "Ising2D.rayleighSup_physicalSymTransferR_pos", "Ising2D.rayleighSet_physicalSymTransferR_pos"],
     statement: [
       paragraph([
         math(String.raw`d := 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),

@@ -10,7 +10,10 @@
 
 ここでは以下を用意する。
 
-* `Ising2D.dotProduct_mulVec_eq_real_bilinear_value` — Lean の `x ⬝ᵥ P *ᵥ y` を人手 `def_real_bilinear_value` の和の形へ開く
+* `Ising2D.realBilinearValue` — 人手 `def_real_bilinear_value` の `x^⊤Py` の具体版。本文の定義の前提 `n ∈ ℤ_{≥1}` を、
+  添字の型の元の個数が 1 以上であることの証明として引数に取る。値は mathlib の `x ⬝ᵥ P *ᵥ y` である
+* `Ising2D.dotProduct_mulVec_eq_real_bilinear_value`・`Ising2D.realBilinearValue_apply` — Lean の `x ⬝ᵥ P *ᵥ y`・`realBilinearValue` を
+  人手 `def_real_bilinear_value` の和の形へ開く
 * `Ising2D.vecNormSq` / `Ising2D.vecNorm` — `‖x‖²` と `‖x‖`
   （`n → ℝ` に mathlib が入れている既定のノルムは sup ノルムなので、
   ユークリッドノルムは自前で定義する）
@@ -52,6 +55,22 @@ theorem dotProduct_mulVec_eq_real_bilinear_value (x y : n → ℝ) (P : Matrix n
       = ∑ k, x k * ∑ l, P k l * y l := rfl                                    -- `⬝ᵥ`・`*ᵥ` の定義を開く
     _ = ∑ k, ∑ l, x k * (P k l * y l) := by simp only [Finset.mul_sum]         -- `x_k` を内側の和へ入れる
     _ = ∑ k, ∑ l, x k * P k l * y l := by simp only [mul_assoc]                -- 積の括弧を付け替える
+
+/-- **`def_real_bilinear_value`**（添字が一般の有限型 `n` の場合。本文の前提 `n ∈ ℤ_{≥1}` は、添字の型の元の個数が 1 以上であることの
+証明 `_hd` を引数に取って持つ）: 実数の双線型値 `x^⊤Py` である。値は Lean の `x ⬝ᵥ P *ᵥ y` で、本文の右辺 `Σ_kΣ_l (x_kP_kl)y_l` に
+等しいことは `realBilinearValue_apply` が述べる。添字が `2^M` 個の行配位 `Conf M` のときは、`_hd` を
+`card_conf_is_at_least_one`（`power_of_two_in_integers_is_at_least_one`）で満たし、成分を番号へ移した形は
+`realMatrix_conf_bilinear_value_eq_def_real_bilinear_value`（`DefinitionRealMatrixOperationsOverMultiIndices.lean`）が述べる。 -/
+def realBilinearValue {n : Type*} [Fintype n] (_hd : 1 ≤ Fintype.card n) (x : n → ℝ)
+    (P : Matrix n n ℝ) (y : n → ℝ) : ℝ :=
+  x ⬝ᵥ P *ᵥ y
+
+omit [DecidableEq n] in
+/-- 人手 `def_real_bilinear_value` の行（前提つきの定義を開く）: `realBilinearValue hd x P y = Σ_kΣ_l (x_kP_kl)y_l`。
+`realBilinearValue` の定義を開いて `dotProduct_mulVec_eq_real_bilinear_value` を当てる。 -/
+theorem realBilinearValue_apply (hd : 1 ≤ Fintype.card n) (x y : n → ℝ) (P : Matrix n n ℝ) :
+    realBilinearValue hd x P y = ∑ k, ∑ l, x k * P k l * y l :=
+  dotProduct_mulVec_eq_real_bilinear_value x y P
 
 /-! ## ユークリッドノルム -/
 

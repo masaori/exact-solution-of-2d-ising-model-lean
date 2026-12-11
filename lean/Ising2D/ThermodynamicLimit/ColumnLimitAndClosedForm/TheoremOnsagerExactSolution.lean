@@ -85,13 +85,14 @@ variable {M : ℕ}
   `W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice`（どちらも人手どおり
   `K_1, K_2 > 0` を取る）へ渡す。 -/
 theorem c_le_twice_c_plus_physical (n : ℕ) {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2) (Λ : ℝ)
-    (hΛ : Λ = evenSectorRayleighSup (physicalSymTransferR (n + 1) K1 K2) (epsilonReal n)) :
-    rayleighSup (physicalSymTransferR (n + 1) K1 K2) ≤ 2 * Λ := by
+    (hΛ : Λ = evenSectorRayleighSup (card_conf_is_at_least_one (n + 1)) (physicalSymTransferR (n + 1) K1 K2) (epsilonReal n)) :
+    rayleighSup (card_conf_is_at_least_one (n + 1)) (physicalSymTransferR (n + 1) K1 K2) ≤ 2 * Λ := by
+  set hd := (card_conf_is_at_least_one (n + 1))                                -- 行列の大きさ `d = 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`def_real_bilinear_value` の前提）
   set W := physicalSymTransferR (n + 1) K1 K2 with hWdef
   -- 準備: `W_real_has_positive_entries` より `(W_ℝ)_kl > 0`、とくに `(W_ℝ)_kl ≥ 0`
   have hWnn : ∀ k l, 0 ≤ W k l := fun k l => (W_real_has_positive_entries (Nat.le_add_left 1 n) hK1 hK2 k l).le
   -- 各 `x`（`‖x‖ = 1`）で `x^⊤W_ℝx ≤ 2Λ`
-  have hbound : ∀ x : Conf (n + 1) → ℝ, vecNorm x = 1 → x ⬝ᵥ W *ᵥ x ≤ 2 * Λ := by
+  have hbound : ∀ x : Conf (n + 1) → ℝ, vecNorm x = 1 → realBilinearValue hd x W x ≤ 2 * Λ := by
     intro x hxnorm
     set u : Conf (n + 1) → ℝ := fun k => |x k| with hu
     set v : Conf (n + 1) → ℝ := fun k => u k + (epsilonReal n *ᵥ u) k with hv
@@ -99,8 +100,8 @@ theorem c_le_twice_c_plus_physical (n : ℕ) {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
     -- 準備: `def_real_absolute_value`（`q → x_k`）の `|q| ≥ 0` より `u_k ≥ 0`
     have hunn : ∀ k, 0 ≤ u k := fun k => (real_abs_of_nonneg_and_of_neg (x k)).2.2
     -- 準備: `real_bilinear_value_at_most_value_at_absolute_vector`（`P → W_ℝ`）より `x^⊤W_ℝx ≤ u^⊤W_ℝu`
-    have hxu : x ⬝ᵥ W *ᵥ x ≤ u ⬝ᵥ W *ᵥ u :=
-      real_bilinear_value_at_most_value_at_absolute_vector W hWnn x
+    have hxu : realBilinearValue hd x W x ≤ realBilinearValue hd u W u :=
+      real_bilinear_value_at_most_value_at_absolute_vector hd W hWnn x
     -- 準備: `‖u‖ = ‖x‖ = 1` の 2 行
     have hunorm : vecNorm u = 1 :=
       calc vecNorm u
@@ -124,7 +125,7 @@ theorem c_le_twice_c_plus_physical (n : ℕ) {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
       real_matrix_fixed_vector_stays_fixed_after_normalization (epsilonReal n) v vhat hv0 (fun _ => rfl)
         (fun i => congrFun hεv i)
     -- 準備: `def_sector_rayleigh_sup`（`x → v̂`）より `v̂^⊤W_ℝv̂ ∈ 𝓡_+`
-    have hvhat_mem : vhat ⬝ᵥ W *ᵥ vhat ∈ evenSectorSet W (epsilonReal n) :=
+    have hvhat_mem : realBilinearValue hd vhat W vhat ∈ evenSectorSet hd W (epsilonReal n) :=
       ⟨vhat, funext hεvhat, hvhatnorm, rfl⟩
     -- 準備: `norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four`（`u → u`）より `‖v‖^2 ≤ 4`、
     -- 正の数の逆数を取ると大小が逆になることから `1/‖v‖^2 ≥ 1/4`
@@ -132,38 +133,38 @@ theorem c_le_twice_c_plus_physical (n : ℕ) {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
       norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four n u v hunorm (fun _ => rfl)
     have hinv : 1 / vecNorm v ^ 2 ≥ 1 / 4 := one_div_le_one_div_of_le hv2pos hv4
     -- 準備: `W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice`（`u → u`）
-    have hvW : v ⬝ᵥ W *ᵥ v ≥ 2 * (u ⬝ᵥ W *ᵥ u) :=
+    have hvW : realBilinearValue hd v W v ≥ 2 * (realBilinearValue hd u W u) :=
       W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice
         n hK1 hK2 u v hunn (fun _ => rfl)
     -- 準備: `real_bilinear_value_with_nonnegative_entries_is_nonnegative`（`P → W_ℝ`、`x → u`、`y → u`）、`2 > 0` を掛ける
-    have huW : u ⬝ᵥ W *ᵥ u ≥ 0 :=
-      real_bilinear_value_with_nonnegative_entries_is_nonnegative W hWnn u u hunn hunn
-    have h2uW : 2 * (u ⬝ᵥ W *ᵥ u) ≥ 0 := mul_nonneg zero_le_two huW
+    have huW : realBilinearValue hd u W u ≥ 0 :=
+      real_bilinear_value_with_nonnegative_entries_is_nonnegative hd W hWnn u u hunn hunn
+    have h2uW : 2 * (realBilinearValue hd u W u) ≥ 0 := mul_nonneg zero_le_two huW
     -- 主の 7 行の鎖
-    have hchain : Λ ≥ x ⬝ᵥ W *ᵥ x / 2 :=
+    have hchain : Λ ≥ realBilinearValue hd x W x / 2 :=
       calc Λ
-          = evenSectorRayleighSup W (epsilonReal n) := hΛ                    -- `c_plus_equals_Lambda_half_integer`
-        _ ≥ vhat ⬝ᵥ W *ᵥ vhat :=
-            le_csSup (evenSectorSet_bddAbove W (epsilonReal n)) hvhat_mem   -- `def_sector_rayleigh_sup` の `sup 𝓡_+` は `𝓡_+` の上界
+          = evenSectorRayleighSup hd W (epsilonReal n) := hΛ                    -- `c_plus_equals_Lambda_half_integer`
+        _ ≥ realBilinearValue hd vhat W vhat :=
+            le_csSup (evenSectorSet_bddAbove hd W (epsilonReal n)) hvhat_mem   -- `def_sector_rayleigh_sup` の `sup 𝓡_+` は `𝓡_+` の上界
                                                                             --（`𝓡_+` が上に有界であることは `def_sector_rayleigh_sup` の `𝓡_+ ⊆ 𝓡` から）
-        _ = (v ⬝ᵥ W *ᵥ v) / vecNorm v ^ 2 :=
-            real_bilinear_value_of_normalized_vector W v vhat hv0 (fun _ => rfl) -- `real_bilinear_value_of_normalized_vector`（`P → W_ℝ`、`v → v`）
-        _ ≥ 2 * (u ⬝ᵥ W *ᵥ u) / vecNorm v ^ 2 :=
+        _ = (realBilinearValue hd v W v) / vecNorm v ^ 2 :=
+            real_bilinear_value_of_normalized_vector hd W v vhat hv0 (fun _ => rfl) -- `real_bilinear_value_of_normalized_vector`（`P → W_ℝ`、`v → v`）
+        _ ≥ 2 * (realBilinearValue hd u W u) / vecNorm v ^ 2 :=
             div_le_div_of_nonneg_right hvW hv2pos.le                        -- 準備の `v^⊤W_ℝv ≥ 2(u^⊤W_ℝu)` の両辺を正の数 `‖v‖^2` で割る
-        _ ≥ 2 * (u ⬝ᵥ W *ᵥ u) / 4 := by
+        _ ≥ 2 * (realBilinearValue hd u W u) / 4 := by
             rw [div_eq_mul_one_div _ (vecNorm v ^ 2), div_eq_mul_one_div _ (4 : ℝ)]
             exact mul_le_mul_of_nonneg_left hinv h2uW                       -- 準備の `1/‖v‖^2 ≥ 1/4` の両辺に非負の数 `2(u^⊤W_ℝu)` を掛ける
-        _ = (u ⬝ᵥ W *ᵥ u) / 2 := by ring                                    -- `ℝ` の約分
-        _ ≥ x ⬝ᵥ W *ᵥ x / 2 :=
+        _ = (realBilinearValue hd u W u) / 2 := by ring                                    -- `ℝ` の約分
+        _ ≥ realBilinearValue hd x W x / 2 :=
             div_le_div_of_nonneg_right hxu zero_le_two                      -- 準備の `x^⊤W_ℝx ≤ u^⊤W_ℝu` の両辺を正の数 `2` で割る
     -- 続く 2 行
-    calc x ⬝ᵥ W *ᵥ x
-        = 2 * (x ⬝ᵥ W *ᵥ x / 2) := by ring                                  -- `ℝ` の四則演算
+    calc realBilinearValue hd x W x
+        = 2 * (realBilinearValue hd x W x / 2) := by ring                                  -- `ℝ` の四則演算
       _ ≤ 2 * Λ := mul_le_mul_of_nonneg_left hchain zero_le_two             -- 上の鎖の `x^⊤W_ℝx/2 ≤ Λ` の両辺に正の数 `2` を掛ける
   -- 最後の 2 行: `c(M) = sup 𝓡 ≤ 2Λ`
-  calc rayleighSup W
-      = sSup (rayleighSet W) := rfl                                         -- `def_rayleigh_sup`
-    _ ≤ 2 * Λ := csSup_le (rayleighSet_nonempty W) (by
+  calc rayleighSup hd W
+      = sSup (rayleighSet hd W) := rfl                                         -- `def_rayleigh_sup`
+    _ ≤ 2 * Λ := csSup_le (rayleighSet_nonempty hd W) (by
         rintro r ⟨x, hx1, rfl⟩
         exact hbound x hx1)                                                 -- 上限は上界のうち最小で、`2Λ` は `𝓡` の上界
                                                                             --（`𝓡` が空でないことは `def_rayleigh_sup` の `rayleighSet_nonempty`）

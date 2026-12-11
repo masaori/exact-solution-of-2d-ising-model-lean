@@ -162,16 +162,15 @@ theorem trace_of_positive_definite_is_positive_tensorPow {M : ℕ} {hd : 1 ≤ F
   have hpd := isPositiveDefiniteTensorPow_iff_by_kronecker_numbering M hd n hord σ hσ
   -- 番号で読んだ成分の行列 `A_{ik}`
   set Aν : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i k => A (σ i) (σ k) with hAν
-  -- `n ∈ ℤ_{≥1}`: 全ての成分が `1` の多重添字の番号 `k` があるので `{1,…,n}` は空でない
-  obtain ⟨k₀, _⟩ := hord (fun _ => 0)
-  have hn : 1 ≤ n := Nat.one_le_iff_ne_zero.2 fun h => by subst h; exact k₀.elim0
+  -- `n ∈ ℤ_{≥1}`（`Fin n` の行列に当てる `def_trace` の前提）
+  have hdn : 1 ≤ Fintype.card (Fin n) := card_fin_of_kronecker_numbering_at_least_one hd hord
   -- `tr(A)` を番号で読むと `tr(Aν)`
-  have htr : tensorPowTrace hd A = Aν.trace :=
+  have htr : tensorPowTrace hd A = tensorPowTrace hdn Aν :=
     calc tensorPowTrace hd A
         = ∑ k : Fin n, A (σ k) (σ k) := tensorPow_trace_eq_def_trace M hd n hord σ hσ A  -- `def_trace`
       _ = ∑ k : Fin n, Aν k k := rfl                                             -- `Aν` の定義
-      _ = Aν.trace := (trace_eq_sum_diag Aν).symm                                -- `def_trace`
-  obtain ⟨s, hs, hsA⟩ := trace_of_positive_definite_is_positive hn Aν ((hpd A Aν fun _ _ => rfl).1 hA)  -- `trace_of_positive_definite_is_positive` の `n → 2^M`
+      _ = tensorPowTrace hdn Aν := (trace_eq_sum_diag hdn Aν).symm                -- `def_trace`
+  obtain ⟨s, hs, hsA⟩ := trace_of_positive_definite_is_positive hdn Aν ((hpd A Aν fun _ _ => rfl).1 hA)  -- `trace_of_positive_definite_is_positive` の `n → 2^M`
   exact ⟨s, hs, htr.trans hsA⟩
 
 end Ising2D

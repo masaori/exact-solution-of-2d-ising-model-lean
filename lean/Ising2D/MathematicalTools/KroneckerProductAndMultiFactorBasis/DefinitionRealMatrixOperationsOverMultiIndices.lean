@@ -22,7 +22,8 @@ Lean の `Matrix (Conf M) (Conf M) ℝ` は添字型が `𝓘_M`（Lean の `Con
   `def_finite_sum_of_real_numbers_over_multi_indices` で番号の上の和へ移す（`realMatrix_conf_mul_apply_eq_def_real_matrix_product`・
   `realMatrix_conf_mulVec_apply_eq_def_real_matrix_vector_product`）。証明の段が `𝓘_M` の元を添字に書くときのために、`𝓘_M` の上の和の形
   `realMatrix_conf_mul_apply`・`realMatrix_conf_mulVec_apply` もそこから導く。
-- 実数の双線型値 `x^⊤Py := Σ_{k=1}^{n} Σ_{l=1}^{n} x_k P_{kl} y_l`（`def_real_bilinear_value`）は、Lean では `x ⬝ᵥ P *ᵥ y` と書く。
+- 実数の双線型値 `x^⊤Py := Σ_{k=1}^{n} Σ_{l=1}^{n} x_k P_{kl} y_l`（`def_real_bilinear_value`）の具体版は、添字が一般の有限型の
+  `realBilinearValue`（`RealMatrixBilinearFormAndNorm.lean`。本文の前提 `n ∈ ℤ_{≥1}` を引数に取り、値は `x ⬝ᵥ P *ᵥ y`）である。
   `⬝ᵥ` と `*ᵥ` の値を番号の上の和へ移し、`x_k` を内側の和へ入れて、本文の二重の和に等しいことを示す
   （`realMatrix_conf_bilinear_value_eq_def_real_bilinear_value`）。`𝓘_M` の上の二重の和の形 `realMatrix_conf_bilinear_value_apply` もそこから導く。
 - 冪（`def_matrix_power` の `K = ℝ`）は `P^0 := I`、`P^{m+1} := P^m P` の帰納法で定まる。mathlib の行列の冪も同じ帰納法 `npowRec` で
@@ -40,6 +41,7 @@ Lean の `Matrix (Conf M) (Conf M) ℝ` は添字型が `𝓘_M`（Lean の `Con
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionKroneckerNumbering
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionFiniteSumOverMultiIndices
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.RealMatrixBilinearFormAndNorm
 
 namespace Ising2D
 
@@ -204,14 +206,6 @@ theorem realMatrix_conf_one_apply {M : ℕ} :
     obtain ⟨t, rfl⟩ := hsurj K
     exact (realMatrix_conf_one_apply_eq_def_real_identity_matrix M n σ hσ).2 s t
       (fun h => hIK (by rw [h]))                            -- `def_real_identity_matrix` の `s ≠ t`
-
-/-- **`def_real_bilinear_value`** の `Mat(2^M, ℝ)` の場合（添字を `2^M` 個の行配位 `Conf M` で付けた行列 `P` とベクトル `x, y`。
-本文の前提 `n ∈ ℤ_{≥1}`（`n → 2^M`）は、`Conf M` の個数が 1 以上であることの証明 `_hd` を引数に取って持つ）: 実数の双線型値 `x^⊤Py` である。
-値は Lean の `x ⬝ᵥ P *ᵥ y` で、本文の右辺 `Σ_{k=1}^{n} Σ_{l=1}^{n} x_k P_{kl} y_l` に等しいことは
-`realMatrix_conf_bilinear_value_eq_def_real_bilinear_value` が述べる。 -/
-def realBilinearValue {M : ℕ} (_hd : 1 ≤ Fintype.card (Conf M)) (x : Conf M → ℝ)
-    (P : Matrix (Conf M) (Conf M) ℝ) (y : Conf M → ℝ) : ℝ :=
-  x ⬝ᵥ P *ᵥ y
 
 /-- **`def_real_bilinear_value`**: Lean の `x ⬝ᵥ P *ᵥ y`（`x y : Conf M → ℝ`、`P : Matrix (Conf M) (Conf M) ℝ`）は、成分を `ν^{-1}` で番号へ移すと、
 本文の `x^⊤Py := Σ_{k=1}^{n} Σ_{l=1}^{n} x_k P_{kl} y_l`（`n = 2^M`、`x_k` が `x (ν^{-1}(k))`、`P_{kl}` が `P (ν^{-1}(k)) (ν^{-1}(l))`）の右辺に等しい

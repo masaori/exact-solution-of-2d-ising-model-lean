@@ -32,8 +32,11 @@
 | `\|(e_1)_i\|^2` の 3 行の鎖 2 本と `‖e_1‖ = √(1 + 0 + ⋯ + 0) = √1 = 1` の 4 行 | `vecNorm_single` |
 | `c(M_col) = sup 𝓡 ≥ e_1^⊤W_ℝe_1 > 0` の 3 行 | `rayleighSup_pos` |
 
-人手の `x^⊤W_ℝx` は `def_real_bilinear_value` の `Σ_kΣ_l (x_kW_kl)x_l` で、Lean の `x ⬝ᵥ W *ᵥ x` は `Σ_k x_k (Σ_l W_kl x_l)` である。
-`dotProduct_mulVec_eq_real_bilinear_value`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/RealMatrixBilinearFormAndNorm.lean`）が mathlib の `⬝ᵥ`・`*ᵥ` の定義を人手の和の形へ開く（`def_real_bilinear_value` の行に当たる）。
+人手の `x^⊤W_ℝx` は `def_real_bilinear_value` の `Σ_kΣ_l (x_kW_kl)x_l` で、Lean では前提つきの `realBilinearValue hd x W x`
+（値は mathlib の `x ⬝ᵥ W *ᵥ x`）である。本文の定義の前提 `n ∈ ℤ_{≥1}`（ここでは `d ∈ ℤ_{≥1}`）は、添字の型の元の個数が 1 以上であることの
+証明 `hd` として `𝓡`・`c(M)`（`rayleighSet hd W`・`rayleighSup hd W`）と補題が引数に取る。
+`realBilinearValue_apply`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/RealMatrixBilinearFormAndNorm.lean`）が定義を人手の和の形へ開く（`def_real_bilinear_value` の行に当たる）。
+`e_1` を取る段の「添字 `1` がある」は `hd` から得る（`Fintype.card_pos_iff`）。
 有限和の主張は、添字が有限型 `n` の和に当てる `_fintype` 版（`ClaimFiniteSumsOfRealNumbers.lean`）を引く。
 -/
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
@@ -55,8 +58,9 @@ open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- スカラー倍に対する 2 次形式の振る舞い `(cx)ᵀA(cx) = c²(xᵀAx)`。 -/
-theorem quad_smul (A : Matrix n n ℝ) (c : ℝ) (x : n → ℝ) :
-    (c • x) ⬝ᵥ A *ᵥ (c • x) = c ^ 2 * (x ⬝ᵥ A *ᵥ x) := by
+theorem quad_smul (hd : 1 ≤ Fintype.card n) (A : Matrix n n ℝ) (c : ℝ) (x : n → ℝ) :
+    realBilinearValue hd (c • x) A (c • x) = c ^ 2 * realBilinearValue hd x A x := by
+  unfold realBilinearValue
   rw [Matrix.mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul]
   ring
 
@@ -79,11 +83,11 @@ theorem abs_component_le_one_of_unit (x : n → ℝ) (hx : vecNorm x = 1) (i : n
   exact nonnegative_real_order_from_squares (abs_nonneg _) zero_le_one hsq  -- `nonnegative_real_order_from_squares`（`u → |x_i|`、`v → 1`）
 
 /-- 人手証明の `𝓡 = {xᵀWx | ‖x‖ = 1}`。 -/
-def rayleighSet (W : Matrix n n ℝ) : Set ℝ :=
-  {r | ∃ x : n → ℝ, vecNorm x = 1 ∧ r = x ⬝ᵥ W *ᵥ x}
+def rayleighSet (hd : 1 ≤ Fintype.card n) (W : Matrix n n ℝ) : Set ℝ :=
+  {r | ∃ x : n → ℝ, vecNorm x = 1 ∧ r = realBilinearValue hd x W x}
 
 /-- 人手証明の `c(M) := sup 𝓡`。 -/
-noncomputable def rayleighSup (W : Matrix n n ℝ) : ℝ := sSup (rayleighSet W)
+noncomputable def rayleighSup (hd : 1 ≤ Fintype.card n) (W : Matrix n n ℝ) : ℝ := sSup (rayleighSet hd W)
 
 /-- 人手 `def_rayleigh_sup` の項ごとの 6 行: すべての `k` で `|x_k| ≤ 1` なら `|x_iW_ijx_j| ≤ |W_ij|`。 -/
 theorem abs_bilinear_term_le_abs_entry (W : Matrix n n ℝ) (x : n → ℝ) (hx : ∀ k, |x k| ≤ 1) (i j : n) :
@@ -108,12 +112,12 @@ theorem abs_bilinear_row_le_row_abs_sum (W : Matrix n n ℝ) (x : n → ℝ) (hx
           (abs_bilinear_term_le_abs_entry W x hx i)                           -- `finite_sum_of_real_numbers_is_monotone`。各 `j` の大小は項ごとの 6 行
 
 /-- 人手 `def_rayleigh_sup` の外側の 4 行: すべての `k` で `|x_k| ≤ 1` なら `x^⊤Wx ≤ Σ_iΣ_j|W_ij|`。 -/
-theorem bilinear_le_abs_entry_sum (W : Matrix n n ℝ) (x : n → ℝ) (hx : ∀ k, |x k| ≤ 1) :
-    x ⬝ᵥ W *ᵥ x ≤ ∑ i, ∑ j, |W i j| :=
-  calc x ⬝ᵥ W *ᵥ x
-      ≤ |x ⬝ᵥ W *ᵥ x| := real_number_is_at_most_its_absolute_value _        -- `real_number_is_at_most_its_absolute_value`（`q → x^⊤Wx`）
+theorem bilinear_le_abs_entry_sum (hd : 1 ≤ Fintype.card n) (W : Matrix n n ℝ) (x : n → ℝ) (hx : ∀ k, |x k| ≤ 1) :
+    realBilinearValue hd x W x ≤ ∑ i, ∑ j, |W i j| :=
+  calc realBilinearValue hd x W x
+      ≤ |realBilinearValue hd x W x| := real_number_is_at_most_its_absolute_value _ -- `real_number_is_at_most_its_absolute_value`（`q → x^⊤Wx`）
     _ = |∑ i, ∑ j, x i * W i j * x j| := by
-        rw [dotProduct_mulVec_eq_real_bilinear_value]                         -- `def_real_bilinear_value`（`P → W`、`y → x`）
+        rw [realBilinearValue_apply hd]                         -- `def_real_bilinear_value`（`P → W`、`y → x`）
     _ ≤ ∑ i, |∑ j, x i * W i j * x j| :=
         finite_sum_of_real_numbers_triangle_inequality_fintype _              -- `finite_sum_of_real_numbers_triangle_inequality`（`a_i → Σ_j x_iW_ijx_j`）
     _ ≤ ∑ i, ∑ j, |W i j| :=
@@ -121,21 +125,21 @@ theorem bilinear_le_abs_entry_sum (W : Matrix n n ℝ) (x : n → ℝ) (hx : ∀
           (abs_bilinear_row_le_row_abs_sum W x hx)                            -- `finite_sum_of_real_numbers_is_monotone`。各 `i` の大小は各 `i` の 2 行
 
 /-- 人手 `def_rayleigh_sup` の「`𝓡` は上に有界」: 上界は `x` によらない `Σ_iΣ_j|W_ij|`。`W` に仮定を置かない。 -/
-theorem rayleighSet_bddAbove (W : Matrix n n ℝ) : BddAbove (rayleighSet W) := by
+theorem rayleighSet_bddAbove (hd : 1 ≤ Fintype.card n) (W : Matrix n n ℝ) : BddAbove (rayleighSet hd W) := by
   refine ⟨∑ i, ∑ j, |W i j|, ?_⟩
   rintro r ⟨x, hx, rfl⟩
-  exact bilinear_le_abs_entry_sum W x (abs_component_le_one_of_unit x hx)     -- `‖x‖ = 1` から `|x_k| ≤ 1`、続けて外側の 4 行
+  exact bilinear_le_abs_entry_sum hd W x (abs_component_le_one_of_unit x hx)     -- `‖x‖ = 1` から `|x_k| ≤ 1`、続けて外側の 4 行
 
 /-- 単位ベクトルに対する `xᵀWx ≤ c(M)`。 -/
-theorem le_rayleighSup {W : Matrix n n ℝ} {x : n → ℝ} (hx : vecNorm x = 1) :
-    x ⬝ᵥ W *ᵥ x ≤ rayleighSup W :=
-  le_csSup (rayleighSet_bddAbove W) ⟨x, hx, rfl⟩
+theorem le_rayleighSup {hd : 1 ≤ Fintype.card n} {W : Matrix n n ℝ} {x : n → ℝ} (hx : vecNorm x = 1) :
+    realBilinearValue hd x W x ≤ rayleighSup hd W :=
+  le_csSup (rayleighSet_bddAbove hd W) ⟨x, hx, rfl⟩
 
 /-- 人手証明の `xᵀWx ≤ c(M)‖x‖²`（任意の `x`）。 -/
-theorem quad_le_rayleighSup_mul {W : Matrix n n ℝ} (x : n → ℝ) :
-    x ⬝ᵥ W *ᵥ x ≤ rayleighSup W * vecNormSq x := by
+theorem quad_le_rayleighSup_mul {hd : 1 ≤ Fintype.card n} {W : Matrix n n ℝ} (x : n → ℝ) :
+    realBilinearValue hd x W x ≤ rayleighSup hd W * vecNormSq x := by
   rcases eq_or_ne x 0 with rfl | hx
-  · simp [vecNormSq]
+  · simp [vecNormSq, realBilinearValue]
   · have ha : 0 < vecNormSq x := vecNormSq_pos hx
     set a := vecNormSq x with hadef
     set c : ℝ := (Real.sqrt a)⁻¹ with hcdef
@@ -147,13 +151,13 @@ theorem quad_le_rayleighSup_mul {W : Matrix n n ℝ} (x : n → ℝ) :
       rw [vecNormSq_smul, ← hadef, hc2, inv_mul_cancel₀ (ne_of_gt ha)]
     have hunit : vecNorm (c • x) = 1 :=
       vecNorm_eq_one_of_vecNormSq_eq_one hunitSq                            -- `‖x/‖x‖‖^2 = 1` から `‖x/‖x‖‖ = √1 = 1`
-    have hle := le_rayleighSup (W := W) hunit
+    have hle := le_rayleighSup (hd := hd) (W := W) hunit
     rw [quad_smul, hc2] at hle
-    calc x ⬝ᵥ W *ᵥ x = a * (a⁻¹ * (x ⬝ᵥ W *ᵥ x)) := by
+    calc realBilinearValue hd x W x = a * (a⁻¹ * realBilinearValue hd x W x) := by
           field_simp
-      _ ≤ a * rayleighSup W := by
+      _ ≤ a * rayleighSup hd W := by
           exact mul_le_mul_of_nonneg_left hle ha.le
-      _ = rayleighSup W * a := by ring
+      _ = rayleighSup hd W * a := by ring
 
 /-- 人手 `def_rayleigh_sup` の `‖e_1‖ = 1`: `i ≠ 1` の `|(e_1)_i|^2 = |0|^2 = 0^2 = 0` と `|(e_1)_1|^2 = |1|^2 = 1^2 = 1` の 3 行の鎖 2 本と、
 `‖e_1‖ = √(Σ_i|(e_1)_i|^2) = √(1 + 0 + ⋯ + 0) = √1 = 1` の 4 行の鎖。人手の `e_1` は Lean の `Pi.single i₁ 1`（`i₁` が人手の添字 `1`）。 -/
@@ -182,20 +186,18 @@ theorem vecNorm_single (i₁ : n) : vecNorm (Pi.single i₁ (1 : ℝ)) = 1 := by
                                                                             -- `ℝ` で `1 + 0 = 1` を左から順に（`def_finite_sum_of_real_numbers`。具体版が無いので mathlib）
     _ = 1 := sqrt_of_real_one_is_one                                        -- `sqrt_of_real_one_is_one`
 
-variable [Nonempty n]
-
-theorem rayleighSet_nonempty (W : Matrix n n ℝ) : (rayleighSet W).Nonempty := by
-  obtain ⟨i⟩ := (inferInstance : Nonempty n)
+theorem rayleighSet_nonempty (hd : 1 ≤ Fintype.card n) (W : Matrix n n ℝ) : (rayleighSet hd W).Nonempty := by
+  obtain ⟨i⟩ := (Fintype.card_pos_iff.mp hd : Nonempty n)                  -- `d ≥ 1` なので添字 `1` がある
   exact ⟨_, ⟨Pi.single i 1, vecNorm_single i, rfl⟩⟩
 
 /-- **人手 `def_rayleigh_sup` の `c(M_col) > 0` の 3 行の鎖**（`W` の正定値性だけを使う）:
-`c(M_col) = sup 𝓡 ≥ e_1^⊤We_1 > 0`。`e_1` は Lean の `Pi.single i 1`（添字 `i` は `Nonempty n` から取る）、
+`c(M_col) = sup 𝓡 ≥ e_1^⊤We_1 > 0`。`e_1` は Lean の `Pi.single i 1`（添字 `i` は前提 `hd`（`d ≥ 1`）から取る）、
 `‖e_1‖ = 1` は `vecNorm_single`、`e_1^⊤We_1 > 0` は `𝓡 ⊆ ℝ_{>0}` の段（`ne_zero_of_unit_norm` と正定値性）。 -/
-theorem rayleighSup_pos {W : Matrix n n ℝ}
-    (hpd : ∀ x : n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ W *ᵥ x) : 0 < rayleighSup W := by
-  obtain ⟨i⟩ := (inferInstance : Nonempty n)
-  calc 0 < (Pi.single i 1 : n → ℝ) ⬝ᵥ W *ᵥ (Pi.single i 1 : n → ℝ) :=
+theorem rayleighSup_pos {hd : 1 ≤ Fintype.card n} {W : Matrix n n ℝ}
+    (hpd : ∀ x : n → ℝ, x ≠ 0 → 0 < realBilinearValue hd x W x) : 0 < rayleighSup hd W := by
+  obtain ⟨i⟩ := (Fintype.card_pos_iff.mp hd : Nonempty n)                  -- `d ≥ 1` なので添字 `1` がある
+  calc 0 < realBilinearValue hd (Pi.single i 1 : n → ℝ) W (Pi.single i 1 : n → ℝ) :=
         hpd _ (ne_zero_of_unit_norm (vecNorm_single i))                     -- `e_1^⊤We_1 ∈ 𝓡 ⊆ ℝ_{>0}`
-    _ ≤ rayleighSup W := le_rayleighSup (vecNorm_single i)                  -- 上限は `𝓡` の上界（`c(M_col) = sup 𝓡`）
+    _ ≤ rayleighSup hd W := le_rayleighSup (vecNorm_single i)                  -- 上限は `𝓡` の上界（`c(M_col) = sup 𝓡`）
 
 end Ising2D

@@ -113,17 +113,20 @@ theorem conjugate_bilinear_value_basis_eq_diag {n : ℕ} (A : Matrix (Fin n) (Fi
     _ = ((1 : Matrix (Fin n) (Fin n) ℂ) * A) k k := (matrix_mul_apply_sum _ _ _ _).symm  -- `mat_mult`
     _ = A k k := by rw [identity_matrix_mul]                                      -- `identity_matrix_is_left_unit_of_mat_mult`
 
-/-- **`trace_of_positive_definite_is_positive`**: `n ∈ ℤ_{≥1}`、`A ∈ Mat(n,ℂ)` が正定値なら `tr(A) ∈ ℝ_{>0}`。 -/
-theorem trace_of_positive_definite_is_positive {n : ℕ} (hn : 1 ≤ n) (A : Matrix (Fin n) (Fin n) ℂ)
-    (hA : (Aᴴ = A ∧ ∀ x : Fin n → ℂ, x ≠ 0 → ∃ r : ℝ, 0 < r ∧ conjugateBilinearValue x A x = (r : ℂ))) : ∃ s : ℝ, 0 < s ∧ A.trace = (s : ℂ) := by
+/-- **`trace_of_positive_definite_is_positive`**: `n ∈ ℤ_{≥1}`（`Fin n` の個数が 1 以上であることの証明 `hdn`。トレースは **`def_trace`** の
+具体版 `tensorPowTrace` で、その前提に当てる）、`A ∈ Mat(n,ℂ)` が正定値なら `tr(A) ∈ ℝ_{>0}`。 -/
+theorem trace_of_positive_definite_is_positive {n : ℕ} (hdn : 1 ≤ Fintype.card (Fin n)) (A : Matrix (Fin n) (Fin n) ℂ)
+    (hA : (Aᴴ = A ∧ ∀ x : Fin n → ℂ, x ≠ 0 → ∃ r : ℝ, 0 < r ∧ conjugateBilinearValue x A x = (r : ℂ))) :
+    ∃ s : ℝ, 0 < s ∧ tensorPowTrace hdn A = (s : ℂ) := by
+  have hn : 1 ≤ n := (Fintype.card_fin n).symm ▸ hdn                             -- `Fin n` の個数は `n`
   -- `A` が正定値で `b^{(k)} ≠ 0` なので、`A_{kk} = b^{(k)*}Ab^{(k)} = (r_k)_ℂ` を満たす `r_k ∈ ℝ_{>0}` がある
   choose r hr hrA using fun k : Fin n => hA.2 (standardBasisVec k) (standardBasisVec_ne_zero k)
   have hd : ∀ k, A k k = (r k : ℂ) := fun k =>
     (conjugate_bilinear_value_basis_eq_diag A k).symm.trans (hrA k)
   haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩                                          -- `n ∈ ℤ_{≥1}` なので添字の集合は空でない
-  have htr : A.trace = ((∑ k, r k : ℝ) : ℂ) :=
-    calc A.trace
-        = ∑ k, A k k := trace_eq_sum_diag A                                       -- `def_trace`
+  have htr : tensorPowTrace hdn A = ((∑ k, r k : ℝ) : ℂ) :=
+    calc tensorPowTrace hdn A
+        = ∑ k, A k k := trace_eq_sum_diag hdn A                                   -- `def_trace`
       _ = ∑ k, (r k : ℂ) := Finset.sum_congr rfl fun k _ => hd k                  -- `r_k` の取り方を各項へ
       _ = ((∑ k, r k : ℝ) : ℂ) := real_inclusion_of_finite_sum_fintype _          -- `real_inclusion_preserves_finite_sum`
   -- `n ≥ 1` なので `r_1` がある

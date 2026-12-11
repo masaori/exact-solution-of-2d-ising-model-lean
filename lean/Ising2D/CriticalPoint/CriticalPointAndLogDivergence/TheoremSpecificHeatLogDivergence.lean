@@ -396,7 +396,7 @@ theorem specific_heat_log_divergence {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ K
     -- `onsager_exact_solution` の自由エネルギーの積分項は、`isotropic_gamma_in_kappa` より `γ(θ) = γ(θ,κ(K))`
     -- （`gamma_derivatives_in_kappa` の記法）なので `G(κ(K))` に一致する（`integral_gammaFn_isoParam`）
     rw [integral_gammaFn_isoParam K hKpos] at hM
-    exact ⟨fun M => 1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K K)), hN, hM⟩
+    exact ⟨fun M => 1 / (M : ℝ) * Real.log (physicalRayleighSup M K K), hN, hM⟩
   · -- 主張の「臨界点 `K → K_c`（`sinh 2K_1 sinh 2K_2 = 1`、`critical_point_iff_kappa_zero`）」:
     -- `κ(K_c) = 2K_c − 2K_c^* = 0`（`kappa_of_K_basic` (2)）から (3) ⟹ (2) ⟹ (1)
     have hcrit := critical_point_iff_kappa_zero Kc_pos Kc_pos

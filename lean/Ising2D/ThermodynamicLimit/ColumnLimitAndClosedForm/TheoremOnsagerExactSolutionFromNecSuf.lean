@@ -30,7 +30,8 @@ variable {M : ℕ}
 theorem onsager_step3_c_le_two_c_plus {W : Matrix (Conf M) (Conf M) ℝ} (hW : W.IsSymm)
     (hpos : ∀ k l, 0 < W k l)
     (hcomm : epsilonR M * W = W * epsilonR M) :
-    rayleighSup W ≤ 2 * evenSectorRayleighSup W (epsilonR M) := by
+    rayleighSup (card_conf_is_at_least_one M) W
+      ≤ 2 * evenSectorRayleighSup (card_conf_is_at_least_one M) W (epsilonR M) := by
   have h : epsilonR M = NecSuf.permMat (flipConf (M := M)) :=
     Matrix.ext fun l k => by rw [epsilonR_apply, NecSuf.permMat_apply]
   rw [h] at hcomm ⊢

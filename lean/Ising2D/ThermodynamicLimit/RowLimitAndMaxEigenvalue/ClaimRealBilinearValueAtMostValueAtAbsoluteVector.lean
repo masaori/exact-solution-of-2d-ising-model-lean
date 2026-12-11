@@ -13,8 +13,8 @@
 | 準備: `P_kl ≥ 0` なので `\|P_kl\| = P_kl`（`def_real_absolute_value` の `q ≥ 0` の場合） | `(real_abs_of_nonneg_and_of_neg _).1 (hP k l)` |
 | 主張の 9 行の鎖 | `real_bilinear_value_at_most_value_at_absolute_vector` の `calc` の 9 段 |
 
-- 人手の `x^⊤Px`（`def_real_bilinear_value` の `Σ_kΣ_l (x_kP_kl)x_l`）は Lean の `x ⬝ᵥ P *ᵥ x` で、
-  `dotProduct_mulVec_eq_real_bilinear_value`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/RealMatrixBilinearFormAndNorm.lean`）が人手の和の形へ開く。
+- 人手の `x^⊤Px`（`def_real_bilinear_value` の `Σ_kΣ_l (x_kP_kl)x_l`）は Lean の前提つきの `realBilinearValue hd x P x`
+  （前提 `hd` は本文の定義の `n ∈ ℤ_{≥1}`）で、`realBilinearValue_apply`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/RealMatrixBilinearFormAndNorm.lean`）が人手の和の形へ開く。
 - 人手の和の添字 `{1, …, n}` は Lean では有限型 `n` で、有限和の主張は `_fintype` 版を引く。
 - 人手の `u` は Lean の `fun k => |x k|` である。
 
@@ -44,13 +44,13 @@ theorem abs_real_bilinear_row_le_row_abs_sum (P : Matrix n n ℝ) (x : n → ℝ
 
 /-- **人手 `real_bilinear_value_at_most_value_at_absolute_vector`**: すべての `k, l` で `P_kl ≥ 0` なら、
 `u_k := |x_k|` について `x^⊤Px ≤ u^⊤Pu`（人手の 9 行の鎖と 1 対 1）。 -/
-theorem real_bilinear_value_at_most_value_at_absolute_vector (P : Matrix n n ℝ)
+theorem real_bilinear_value_at_most_value_at_absolute_vector (hd : 1 ≤ Fintype.card n) (P : Matrix n n ℝ)
     (hP : ∀ k l, 0 ≤ P k l) (x : n → ℝ) :
-    x ⬝ᵥ P *ᵥ x ≤ (fun k => |x k|) ⬝ᵥ P *ᵥ (fun k => |x k|) :=
-  calc x ⬝ᵥ P *ᵥ x
-      ≤ |x ⬝ᵥ P *ᵥ x| := real_number_is_at_most_its_absolute_value _  -- `real_number_is_at_most_its_absolute_value`（`q → x^⊤Px`）
+    realBilinearValue hd x P x ≤ realBilinearValue hd (fun k => |x k|) P (fun k => |x k|) :=
+  calc realBilinearValue hd x P x
+      ≤ |realBilinearValue hd x P x| := real_number_is_at_most_its_absolute_value _  -- `real_number_is_at_most_its_absolute_value`（`q → x^⊤Px`）
     _ = |∑ k, ∑ l, x k * P k l * x l| := by
-        rw [dotProduct_mulVec_eq_real_bilinear_value]                -- `def_real_bilinear_value`（`y → x`）
+        rw [realBilinearValue_apply hd]                -- `def_real_bilinear_value`（`y → x`）
     _ ≤ ∑ k, |∑ l, x k * P k l * x l| :=
         finite_sum_of_real_numbers_triangle_inequality_fintype _     -- `finite_sum_of_real_numbers_triangle_inequality`（`a_k → Σ_l x_kP_klx_l`）
     _ ≤ ∑ k, ∑ l, |x k * P k l * x l| :=
@@ -67,7 +67,7 @@ theorem real_bilinear_value_at_most_value_at_absolute_vector (P : Matrix n n ℝ
           rw [(real_abs_of_nonneg_and_of_neg _).1 (hP k l)]          -- `|P_kl| = P_kl`（準備。`def_real_absolute_value` の `q ≥ 0` の場合）を各項へ
     _ = ∑ k, ∑ l, (fun k => |x k|) k * P k l * (fun k => |x k|) l :=
         rfl                                                          -- `u_k := |x_k|` を各項へ
-    _ = (fun k => |x k|) ⬝ᵥ P *ᵥ (fun k => |x k|) :=
-        (dotProduct_mulVec_eq_real_bilinear_value _ _ P).symm        -- `def_real_bilinear_value`（`x → u`、`y → u`）を右辺から左辺へ
+    _ = realBilinearValue hd (fun k => |x k|) P (fun k => |x k|) :=
+        (realBilinearValue_apply hd _ _ P).symm        -- `def_real_bilinear_value`（`x → u`、`y → u`）を右辺から左辺へ
 
 end Ising2D

@@ -74,7 +74,7 @@ theorem c_minus_le_c_plus_of_necSuf {W : Matrix (Conf M) (Conf M) ℝ}
 theorem c_equals_c_plus_of_necSuf {W : Matrix (Conf M) (Conf M) ℝ}
     (hpsd : ∀ x : Conf M → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (hnn : ∀ k l, 0 ≤ W k l)
     (hcomm : epsilonR M * W = W * epsilonR M) :
-    rayleighSup W = sectorRayleighSup W (epsilonR M) 1 := by
+    rayleighSup (card_conf_is_at_least_one M) W = sectorRayleighSup W (epsilonR M) 1 := by
   rw [rayleighSup_eq_rayleighSup_necSuf, sectorRayleighSup_eq_sectorRayleighSup_necSuf,
     epsilonR_eq_permMat_flipConf]
   rw [epsilonR_eq_permMat_flipConf] at hcomm

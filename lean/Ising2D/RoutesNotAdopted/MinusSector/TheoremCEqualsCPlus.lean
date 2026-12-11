@@ -64,8 +64,8 @@ variable {M : ℕ}
 theorem c_equals_c_plus {W : Matrix (Conf M) (Conf M) ℝ}
     (hpsd : ∀ x : Conf M → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (hpos : ∀ k l, 0 < W k l)
     (hcomm : epsilonR M * W = W * epsilonR M) :
-    rayleighSup W = sectorRayleighSup W (epsilonR M) 1 := by
-  calc rayleighSup W
+    rayleighSup Fintype.card_pos W = sectorRayleighSup W (epsilonR M) 1 := by
+  calc rayleighSup Fintype.card_pos W
       = max (sectorRayleighSup W (epsilonR M) 1) (sectorRayleighSup W (epsilonR M) (-1)) :=
         sector_decomposition_of_rayleigh_sup hpsd epsilonR_isSymm epsilonR_mul_self hcomm
     _ = sectorRayleighSup W (epsilonR M) 1 := max_eq_left (c_minus_le_c_plus hpsd hpos)
@@ -76,7 +76,7 @@ theorem c_equals_c_plus_symTransfer {d : Conf M → ℝ} {V2 : Matrix (Conf M) (
     (hV2pd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ V2 *ᵥ x)
     (hcomm : epsilonR M * symTransfer (diagonal d) V2
       = symTransfer (diagonal d) V2 * epsilonR M) :
-    rayleighSup (symTransfer (diagonal d) V2)
+    rayleighSup Fintype.card_pos (symTransfer (diagonal d) V2)
       = sectorRayleighSup (symTransfer (diagonal d) V2) (epsilonR M) 1 := by
   have hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ symTransfer (diagonal d) V2 *ᵥ x :=
     symTransfer_posDef (Matrix.isSymm_diagonal d) (isUnit_diagonal_of_pos hd) hV2pd
@@ -97,7 +97,7 @@ theorem rayleighSup_eq_of_sectorRayleighSup_pos_eq {W : Matrix (Conf M) (Conf M)
     (hpsd : ∀ x : Conf M → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (hpos : ∀ k l, 0 < W k l)
     (hcomm : epsilonR M * W = W * epsilonR M) {Λ : ℝ}
     (hΛ : sectorRayleighSup W (epsilonR M) 1 = Λ) :
-    rayleighSup W = Λ := by
+    rayleighSup Fintype.card_pos W = Λ := by
   rw [c_equals_c_plus hpsd hpos hcomm, hΛ]
 
 /-! ## Step 3: 上限が偶セクターで達成されること -/
@@ -109,7 +109,7 @@ theorem rayleighSup_attained_in_even_sector {W : Matrix (Conf M) (Conf M) ℝ}
     (hcomm : epsilonR M * W = W * epsilonR M) {x₀ : Conf M → ℝ}
     (hx₀ : epsilonR M *ᵥ x₀ = (1 : ℝ) • x₀) (hx₀1 : vecNormSq x₀ = 1)
     (hattain : x₀ ⬝ᵥ W *ᵥ x₀ = sectorRayleighSup W (epsilonR M) 1) :
-    x₀ ⬝ᵥ W *ᵥ x₀ = rayleighSup W := by
+    x₀ ⬝ᵥ W *ᵥ x₀ = rayleighSup Fintype.card_pos W := by
   rw [hattain, c_equals_c_plus hpsd hpos hcomm]
 
 /-- 上の系: 偶セクターで上限が達成されるなら、`𝓡` の上限も達成される
@@ -119,7 +119,7 @@ theorem rayleighSup_mem_rayleighSet {W : Matrix (Conf M) (Conf M) ℝ}
     (hcomm : epsilonR M * W = W * epsilonR M) {x₀ : Conf M → ℝ}
     (hx₀ : epsilonR M *ᵥ x₀ = (1 : ℝ) • x₀) (hx₀1 : vecNormSq x₀ = 1)
     (hattain : x₀ ⬝ᵥ W *ᵥ x₀ = sectorRayleighSup W (epsilonR M) 1) :
-    rayleighSup W ∈ rayleighSet W :=
+    rayleighSup Fintype.card_pos W ∈ rayleighSet Fintype.card_pos W :=
   ⟨x₀, vecNorm_eq_one_of_vecNormSq_eq_one hx₀1,
     (rayleighSup_attained_in_even_sector hpsd hpos hcomm hx₀ hx₀1 hattain).symm⟩
 

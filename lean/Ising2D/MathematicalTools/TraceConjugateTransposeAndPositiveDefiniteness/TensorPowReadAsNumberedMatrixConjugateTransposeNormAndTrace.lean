@@ -27,11 +27,12 @@ theorem numberedMatrix_conjTranspose (A : TensorPow M) : numberedMatrix σ Aᴴ 
   Matrix.ext fun i k => by
     rw [matrix_fin_conjTranspose_apply, numberedMatrix_apply, numberedMatrix_apply, matrix_conf_conjTranspose_apply]
 
-/-- 本文にブロックの無い補助（`def_trace`）: 番号で読んだ行列のトレースは、もとの行列のトレース（具体版 `tensorPowTrace`）である。 -/
+/-- 本文にブロックの無い補助（`def_trace`）: 番号で読んだ行列のトレースは、もとの行列のトレース（具体版 `tensorPowTrace`）である。
+番号で読んだ行列の大きさの前提は `card_fin_of_kronecker_numbering_at_least_one` が `hd` から与える。 -/
 theorem numberedMatrix_trace (hd : 1 ≤ Fintype.card (Conf M))
     (hord : ∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k)
     (hσ : ∀ k, kroneckerNumbering (σ k) = finIndexToZZ n k) (A : TensorPow M) :
-    (numberedMatrix σ A).trace = tensorPowTrace hd A :=
+    tensorPowTrace (card_fin_of_kronecker_numbering_at_least_one hd hord) (numberedMatrix σ A) = tensorPowTrace hd A :=
   (tensorPow_trace_eq_def_trace M hd n hord σ hσ A).symm
 
 attribute [local instance] Matrix.frobeniusNormedAddCommGroup

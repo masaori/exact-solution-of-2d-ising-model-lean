@@ -29,21 +29,21 @@ theorem single_dotProduct_mulVec_single (A : Matrix n n ℝ) (i j : n) :
 
 /-- **必要十分版の特殊化**: 対称で半正定値な任意の実数の行列 `W` と `N ≥ 0` について `Σ_k (W^N)_kk ≤ (dim) c(W)^N`。
 各 `k` の評価 `e_k^⊤W^Ne_k ≤ c^N` を `NecSuf.IsPsdPair.moment_le_pow` の特殊化で得る。 -/
-theorem trace_pow_le {W : Matrix n n ℝ} (hW : W.IsSymm)
+theorem trace_pow_le (hd : 1 ≤ Fintype.card n) {W : Matrix n n ℝ} (hW : W.IsSymm)
     (hpsd : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (N : ℕ) :
-    (W ^ N).trace ≤ (Fintype.card n : ℝ) * rayleighSup W ^ N := by
+    (W ^ N).trace ≤ (Fintype.card n : ℝ) * rayleighSup hd W ^ N := by
   have hpair := isPsdPair_of_matrix hW hpsd
-  have hdiag : ∀ i : n, (W ^ N) i i ≤ rayleighSup W ^ N := by
+  have hdiag : ∀ i : n, (W ^ N) i i ≤ rayleighSup hd W ^ N := by
     intro i
-    have h := hpair.moment_le_pow (rayleighSup_nonneg hpsd)
-      (necSuf_rayleigh_hyp (W := W)) (Pi.single i 1) N
+    have h := hpair.moment_le_pow (rayleighSup_nonneg hd hpsd)
+      (necSuf_rayleigh_hyp hd (W := W)) (Pi.single i 1) N
     rw [matBilin_one_mulVecLin_pow, single_dotProduct_mulVec_single] at h
     have he : matBilin (1 : Matrix n n ℝ) (Pi.single i 1) (Pi.single i 1) = 1 := by
       simp
     rwa [he, mul_one] at h
   calc (W ^ N).trace = ∑ i, (W ^ N) i i := rfl
-    _ ≤ ∑ _i : n, rayleighSup W ^ N := Finset.sum_le_sum fun i _ => hdiag i
-    _ = (Fintype.card n : ℝ) * rayleighSup W ^ N := by
+    _ ≤ ∑ _i : n, rayleighSup hd W ^ N := Finset.sum_le_sum fun i _ => hdiag i
+    _ = (Fintype.card n : ℝ) * rayleighSup hd W ^ N := by
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
 end RealMatrix
@@ -56,13 +56,13 @@ theorem trace_power_upper_bound_of_necSuf {hd : 1 ≤ Fintype.card (Conf M)} (W 
     (hpd : ∀ x : Conf M → ℝ, x ≠ 0 → 0 < x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x)
     {n : ℕ} (_hn : 1 ≤ n) :
     ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k
-      ≤ 2 ^ M * rayleighSup (realMatrixOfRealEntries W hW.1) ^ n := by
+      ≤ 2 ^ M * rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ n := by
   haveI : Nonempty (Conf M) := ⟨fun _ => 0⟩
   have hpsd : ∀ x : Conf M → ℝ, 0 ≤ x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x := fun x => by
     rcases eq_or_ne x 0 with rfl | hx
     · simp
     · exact (hpd x hx).le
-  have h := trace_pow_le hWRsymm hpsd n
+  have h := trace_pow_le hd hWRsymm hpsd n
   rw [card_conf_nat, Nat.cast_pow, Nat.cast_ofNat] at h
   exact h
 

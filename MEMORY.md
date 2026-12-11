@@ -1,3 +1,5 @@
+2026-12-11: 前提つきの `realBilinearValue`・`tensorPowTrace` を添字が一般の有限型の定義にし、一般の有限型の x^⊤Py の主張（Rayleigh 上限・道具の主張ほか）と `trace_of_idempotent` をそれで書いた。本文の c(M_col)・c_+(M_col) に当たる物理の定義 `physicalRayleighSup`・`physicalEvenSectorRayleighSup` を置き、c(M) を使うだけの主張はそれで書いた。本文の仮定の抜け 3 か所に `power_of_two_in_integers_is_at_least_one` の引用を足した。次回: 前提つきの定義を当てる行の残りは `CheckFermiInput.lean` の 2 か所。
+
 2026-12-11: 熱力学極限の部の Conf M の上の途中の補題と `momentWReal` の本体の x^⊤Py を前提つきの `realBilinearValue` で書き、固有値の部に足したトレースの引用に 2^{M_col} = 2_ℤ^{M_col} の橋渡しを足した。前提つきの定義を当てる行の残りは、一般の有限型の x^⊤Py と `trace_of_idempotent`（どちらも上流のファイル）。
 
 2026-12-11: 前提つきのトレース `tensorPowTrace` を、`Mat(2^M, ℂ)` のトレースの基本性質の具体版と、固有値の部・転送行列による表示の主張と証明に当て、熱力学極限の部の Conf M の上の x^⊤Py の主張 9 件を `realBilinearValue` で書いた。トレースを使うのに 2_ℤ^{M_col} ∈ ℤ_{≥1} を引いていなかった本文の 12 ブロックに引用を足した（仮定の抜け）。残り（`trace_of_idempotent`、一般の有限型の x^⊤Py ほか）は状態台帳の行に書いた。

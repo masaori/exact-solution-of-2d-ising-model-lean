@@ -859,10 +859,9 @@ theorem trace_Qproj (T : Finset (CheckIdx M)) : tensorPowTrace (card_conf_is_at_
 theorem finrank_range_Qproj (T : Finset (CheckIdx M)) :
     matDim {y : Matrix (Conf M) (Fin 1) ℂ | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
       (image_of_matrix_is_subspace (F.Qproj T)) = 1 := by
-  have h := trace_of_idempotent (F.Qproj T)
+  have h := trace_of_idempotent (card_conf_is_at_least_one M) (F.Qproj T)
     ((idempotent_sq_eq_mul_self _).trans ((F.Qproj_mul_Qproj).2 T))  -- `Q̌_ε` は Step 1 の (1) より冪等
-  have h1 : (F.Qproj T).trace = 1 := F.trace_Qproj T      -- (4) の `tr(Q̌_ε) = 1`（`tensorPowTrace` を開く。`def_trace`）
-  rw [h1] at h
+  rw [F.trace_Qproj T] at h                                -- (4) の `tr(Q̌_ε) = 1`
   exact_mod_cast h.symm
 
 end CheckFermiSetup

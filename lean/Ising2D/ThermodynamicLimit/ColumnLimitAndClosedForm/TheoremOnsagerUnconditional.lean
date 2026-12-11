@@ -33,7 +33,7 @@
 
 `Z` は具体的な分配関数 `Ising2D.partitionFunction N_row M K_1 K_2`（人手 `def_partition_function_2d_ising`）、
 `c(M)` は具体的な対称化転送行列 `W = V_1^{1/2} V_2 V_1^{1/2}` の Rayleigh 上限
-`rayleighSup (physicalSymTransferR M K_1 K_2)`（人手 `def_rayleigh_sup`）である。
+`physicalRayleighSup M K_1 K_2`（人手 `def_rayleigh_sup`。中身は `rayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M K_1 K_2)`）である。
 `N_row ≥ 1` での挟み撃ち `c(M)^{N_row} ≤ Z ≤ 2^M c(M)^{N_row}` は、章 011 の
 `Ising2D.partition_function_sandwich_physical`（`ThermodynamicLimit/RowLimitAndMaxEigenvalue/PhysicalPartitionFunctionSandwich.lean`）が与える。
 Step 1 で `log c(M)` を定めるための `c(M) > 0` は、人手 `limit_of_log_Z_in_N_row` と同じく `def_rayleigh_sup` から
@@ -452,10 +452,10 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
 `c_plus_value_c_sandwich_and_double_limit_of_log_Z` の (1) が引く）:
 `c_+(M_col) = Λ^{(1/2)}_{M_col}`。仮定は `M_col ≥ 2` だけ。`Λ̌_max` は `Λ̌_{(1,…,1)}`（`checkBigLambda … Finset.univ`）。 -/
 theorem c_plus_eq_LambdaM_half_physical (P : IsingParam) {M : ℕ} (hM2 : 2 ≤ M) :
-    evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M) = LambdaM P (1 / 2) M := by
+    evenSectorRayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M P.K1 P.K2) (epsilonR M) = LambdaM P (1 / 2) M := by
   obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
   obtain ⟨x0, hx0ε, hx0n, hx0q⟩ := exists_even_unit_real_max_eigenvector P hM2
-  calc evenSectorRayleighSup (physicalSymTransferR (r + 1) P.K1 P.K2) (epsilonR (r + 1))
+  calc evenSectorRayleighSup (card_conf_is_at_least_one (r + 1)) (physicalSymTransferR (r + 1) P.K1 P.K2) (epsilonR (r + 1))
       = checkBigLambda (checkFermiSetupOf P (Nat.succ_ne_zero r)) (fun i => gammaTilde P (r + 1) i.1)
           (Real.sinh (2 * P.K2)) Finset.univ := by
         refine le_antisymm ?_ ?_
@@ -478,21 +478,21 @@ Step 1 は人手の 2 行の鎖 `Λ^{(1/2)}_M = c_+(M) ≤ c(M)`（`c_plus_equal
 Step 2 は人手の鎖と 1 対 1 の `Ising2D.c_le_twice_c_plus_physical` に、`c_plus_equals_Lambda_half_integer` の
 `Λ = c_+(M)` を、Lean の `ε = epsilonR (n+1)` から人手の `ε_ℝ`（`epsilonR_eq_epsilonReal`）へ書き換えて渡す。 -/
 theorem rayleighSup_sandwich_LambdaM_physical (P : IsingParam) (hM2 : 2 ≤ M) :
-    LambdaM P (1 / 2) M ≤ rayleighSup (physicalSymTransferR M P.K1 P.K2)
-      ∧ rayleighSup (physicalSymTransferR M P.K1 P.K2) ≤ 2 * LambdaM P (1 / 2) M := by
+    LambdaM P (1 / 2) M ≤ rayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M P.K1 P.K2)
+      ∧ rayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M P.K1 P.K2) ≤ 2 * LambdaM P (1 / 2) M := by
   have hc := c_plus_eq_LambdaM_half_physical P hM2
                                       -- `c_plus_equals_Lambda_half_integer`: `c_+(M) = Λ^{(1/2)}_M`
   refine ⟨?_, ?_⟩
   · -- Step 1（下からの評価）: `Λ^{(1/2)}_M = c_+(M) ≤ c(M)`
     calc LambdaM P (1 / 2) M
-        = evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M) := hc.symm
+        = evenSectorRayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M P.K1 P.K2) (epsilonR M) := hc.symm
                                       -- `c_plus_equals_Lambda_half_integer` を右辺から左辺へ
-      _ ≤ rayleighSup (physicalSymTransferR M P.K1 P.K2) := c_plus_le_c _
+      _ ≤ rayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M P.K1 P.K2) := c_plus_le_c _
                                       -- `c_plus_le_c`
   · -- Step 2（上からの評価）
     obtain ⟨n, rfl⟩ : ∃ n, M = n + 1 := ⟨M - 1, by omega⟩
     have hΛ : LambdaM P (1 / 2) (n + 1)
-        = evenSectorRayleighSup (physicalSymTransferR (n + 1) P.K1 P.K2) (epsilonReal n) := by
+        = evenSectorRayleighSup (card_conf_is_at_least_one (n + 1)) (physicalSymTransferR (n + 1) P.K1 P.K2) (epsilonReal n) := by
       rw [← epsilonR_eq_epsilonReal]
       exact hc.symm
     exact c_le_twice_c_plus_physical n P.K1_pos P.K2_pos _ hΛ
@@ -508,31 +508,30 @@ theorem rayleighSup_sandwich_LambdaM_physical (P : IsingParam) (hM2 : 2 ≤ M) :
 
   `lim_{M→∞} lim_{N_row→∞} (1/(M N_row)) log Z(K_1,K_2) = (1/2)log(2 sinh 2K_2) + (1/4π)∫₀^{2π} γ(θ)dθ`
 
-`Z` は `partitionFunction N_row M K_1 K_2`、`c(M)` は `rayleighSup (physicalSymTransferR M K_1 K_2)` である。
+`Z` は `partitionFunction N_row M K_1 K_2`、`c(M)` は `physicalRayleighSup M K_1 K_2`（人手 `def_rayleigh_sup`）である。
 入力は結合定数の組 `P` だけであり、**章 014・015・016・017 に由来する仮定、双対関係、分配関数の挟み撃ち、
 `W` と `V^{(+)}` の橋渡し、`W` の成分の正値性と `ε` との可換性は 1 つも残っていない**。 -/
 theorem onsager_exact_solution_unconditional (P : IsingParam) :
     (∀ m : ℕ, 2 ≤ m →
         Tendsto (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (partitionFunction N m P.K1 P.K2))
-          atTop (𝓝 (1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m P.K1 P.K2)))))
-      ∧ Tendsto (fun m : ℕ => 1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m P.K1 P.K2)))
+          atTop (𝓝 (1 / (m : ℝ) * Real.log (physicalRayleighSup m P.K1 P.K2))))
+      ∧ Tendsto (fun m : ℕ => 1 / (m : ℝ) * Real.log (physicalRayleighSup m P.K1 P.K2))
           atTop
           (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
             + 1 / (4 * Real.pi) * ∫ θ in (0 : ℝ)..(2 * Real.pi), gammaFn P θ)) :=
   ⟨fun _ hm => (onsager_limit_in_N_row_physical P.K1_pos P.K2_pos hm).1,
-    onsager_limit_in_M P (cM := fun m => rayleighSup (physicalSymTransferR m P.K1 P.K2))
+    onsager_limit_in_M P (cM := fun m => physicalRayleighSup m P.K1 P.K2)
       (fun _ hm => rayleighSup_sandwich_LambdaM_physical P hm)⟩
 
 /-- **人手 `onsager_exact_solution`**（主張の全部）: 2 重極限が Onsager の表式に等しいこと
 （`onsager_exact_solution_unconditional`）と、主張の最後の文「`c_+(M_col) = Λ^{(1/2)}_{M_col}` は
 `c_plus_equals_Lambda_half_integer` で証明された」（`c_plus_eq_LambdaM_half_physical`）。 -/
 theorem onsager_exact_solution_with_c_plus_value (P : IsingParam) :
-    (∀ m : ℕ, 2 ≤ m →
-        evenSectorRayleighSup (physicalSymTransferR m P.K1 P.K2) (epsilonR m) = LambdaM P (1 / 2) m)
+    (∀ m : ℕ, 2 ≤ m → physicalEvenSectorRayleighSup m P.K1 P.K2 = LambdaM P (1 / 2) m)
       ∧ (∀ m : ℕ, 2 ≤ m →
           Tendsto (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (partitionFunction N m P.K1 P.K2))
-            atTop (𝓝 (1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m P.K1 P.K2)))))
-      ∧ Tendsto (fun m : ℕ => 1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m P.K1 P.K2)))
+            atTop (𝓝 (1 / (m : ℝ) * Real.log (physicalRayleighSup m P.K1 P.K2))))
+      ∧ Tendsto (fun m : ℕ => 1 / (m : ℝ) * Real.log (physicalRayleighSup m P.K1 P.K2))
           atTop
           (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
             + 1 / (4 * Real.pi) * ∫ θ in (0 : ℝ)..(2 * Real.pi), gammaFn P θ)) :=

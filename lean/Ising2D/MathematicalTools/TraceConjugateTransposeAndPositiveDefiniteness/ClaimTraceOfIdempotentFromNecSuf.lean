@@ -15,14 +15,15 @@ import Ising2D.NecSuf.TraceOfIdempotent
 
 namespace Ising2D
 
-/-- `trace_of_idempotent` を `NecSuf.trace_of_idempotent`（`K := ℂ`）の特殊化として得る。 -/
+/-- `trace_of_idempotent` を `NecSuf.trace_of_idempotent`（`K := ℂ`）の特殊化として得る。具体版のトレース `tensorPowTrace hd Q` の値は
+`Q.trace` なので、前提 `hd` は特殊化に使わない（必要十分版はトレースの定義の前提を持たない）。 -/
 theorem trace_of_idempotent_of_necSuf {n : Type*} [Fintype n] [DecidableEq n]
-    (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
-    Q.trace = (matDim {y : Matrix n (Fin 1) ℂ | ∃ x, y = Q * x} (image_of_matrix_is_subspace Q) : ℂ) := by
+    (hd : 1 ≤ Fintype.card n) (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
+    tensorPowTrace hd Q = (matDim {y : Matrix n (Fin 1) ℂ | ∃ x, y = Q * x} (image_of_matrix_is_subspace Q) : ℂ) := by
   have hIm : ∃ p, ∃ u : Fin p → Matrix n (Fin 1) ℂ, NecSuf.FamIsBasis ℂ {y : Matrix n (Fin 1) ℂ | ∃ x, y = Q * x} u :=
     ⟨_, matDim_spec _ (image_of_matrix_is_subspace Q)⟩
   have hKer : ∃ p, ∃ u : Fin p → Matrix n (Fin 1) ℂ, NecSuf.FamIsBasis ℂ {x : Matrix n (Fin 1) ℂ | Q * x = 0} u :=
     ⟨_, matDim_spec _ (kernel_of_matrix_is_subspace Q)⟩
-  rw [NecSuf.trace_of_idempotent Q hQ hIm hKer, matDim_eq_necSuf _ _ hIm]
+  rw [tensorPowTrace, NecSuf.trace_of_idempotent Q hQ hIm hKer, matDim_eq_necSuf _ _ hIm]
 
 end Ising2D

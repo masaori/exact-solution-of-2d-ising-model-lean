@@ -27,8 +27,9 @@ variable {M : ℕ}
 
 /-- **人手本文 `c_plus_le_c`**: `c_+(M) ≤ c(M)`（`W` に仮定を置かない）。 -/
 theorem c_plus_le_c (W : Matrix (Conf M) (Conf M) ℝ) :
-    evenSectorRayleighSup W (epsilonR M) ≤ rayleighSup W :=
-  csSup_le_csSup (rayleighSet_bddAbove W) (evenSectorSet_epsilonR_nonempty W)
-    (evenSectorSet_subset W (epsilonR M))
+    evenSectorRayleighSup (card_conf_is_at_least_one M) W (epsilonR M)
+      ≤ rayleighSup (card_conf_is_at_least_one M) W :=
+  csSup_le_csSup (rayleighSet_bddAbove (card_conf_is_at_least_one M) W) (evenSectorSet_epsilonR_nonempty W)
+    (evenSectorSet_subset (card_conf_is_at_least_one M) W (epsilonR M))
 
 end Ising2D

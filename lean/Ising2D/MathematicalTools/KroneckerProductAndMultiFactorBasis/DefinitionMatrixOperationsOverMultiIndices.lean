@@ -44,8 +44,8 @@ Lean の `TensorPow M = Matrix (Conf M) (Conf M) ℂ` は添字型が `𝓘_M`�
 行列と数ベクトルの積（`mat_mult` の `p = 1` の場合。数ベクトルは `def_complex_number_vectors` の `ℂ^n := Mat(n,1,ℂ)` の元）も同じく、
 Lean の `A *ᵥ f`（`f : Conf M → ℂ` は `ℂ^{2^M}` の数ベクトルを、第 `k` 成分 `a_k` を `f (ν^{-1}(k))` として持つ）の成分を `ν^{-1}` で番号へ移して書き
 （`tensorPow_mulVec_apply_eq_mat_mult`）、`𝓘_M` の上の和の形 `tensorPow_mulVec_apply` をそこから導く。
-トレース（`def_trace`、`tr(A) := Σ_{k=1}^{n} A_{kk}`）も同じく、Lean の `A.trace`（mathlib の定義を開くと対角成分の
-`𝓘_M` の上の和）を `ν^{-1}` で番号へ移して書き（`tensorPow_trace_eq_def_trace`）、`𝓘_M` の上の和の形 `tensorPow_trace_apply` をそこから導く。
+トレース（`def_trace`、`tr(A) := Σ_{k=1}^{n} A_{kk}`）も同じく、具体版 `tensorPowTrace hd A`（`DefinitionTrace.lean` で添字が一般の有限型の行列について
+大きさが 1 以上の前提 `hd` つきで定める。値は mathlib の `A.trace` で、定義を開くと対角成分の `𝓘_M` の上の和）を `ν^{-1}` で番号へ移して書き（`tensorPow_trace_eq_def_trace`）、`𝓘_M` の上の和の形 `tensorPow_trace_apply` をそこから導く。
 符号反転（`def_matrix_negation`）と差（`def_matrix_difference`）もスカラー倍と同じく成分の式が各成分だけで閉じるので、`Conf M` の添字で
 一本ずつ書く（`matrix_conf_neg_apply`・`matrix_conf_sub_apply` を本体とし、`tensorPow_neg_apply`・`tensorPow_sub_apply` をそこから導く）。
 和と差は、左右の項の一方を `Matrix (Conf M) (Conf M) ℂ`、他方を `TensorPow M` と書いた形（積との和・差）も主張に現れるので、
@@ -371,11 +371,15 @@ theorem tensorPow_mulVec_apply {M : ℕ} (A : TensorPow M) (f : Conf M → ℂ) 
           (fun J => A (σ i) J * f J)).symm
                                                             -- `def_finite_sum_of_complex_numbers_over_multi_indices`
 
-/-- **`def_trace`** の `Mat(2^M, ℂ)` の場合（添字を `2^M` 個の行配位 `Conf M` で付けた行列 `A`。
-本文の前提 `n ∈ ℤ_{≥1}`（`n → 2^M`）は、`Conf M` の個数が 1 以上であることの証明 `_hd` を引数に取って持つ）: トレース `tr(A)` である。
-値は Lean の `A.trace` で、本文の右辺 `Σ_{k=1}^{n} A_{kk}` に等しいことは `tensorPow_trace_eq_def_trace` が述べる。 -/
-def tensorPowTrace {M : ℕ} (_hd : 1 ≤ Fintype.card (Conf M)) (A : TensorPow M) : ℂ :=
-  A.trace
+/-- 本文にブロックの無い補助（Lean だけの段）: `𝓘_M`（Lean の `Conf M`）の個数が 1 以上なら、`ν^{-1}` の番号の範囲 `Fin n` の個数も 1 以上である。
+本文は番号の範囲を `{1,…,2^M}` と書くので、`Fin n` の添字の行列に当てる `def_trace` の前提 `n ∈ ℤ_{≥1}` は `2^M ∈ ℤ_{≥1}` そのものである。
+Lean は番号の範囲の大きさ `n` を `exists_inverse_of_kronecker_numbering` から受け取るので、`𝓘_M` の元を一つ取り、その番号が `Fin n` の元であることから示す。 -/
+theorem card_fin_of_kronecker_numbering_at_least_one {M n : ℕ} (hd : 1 ≤ Fintype.card (Conf M))
+    (hord : ∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k) :
+    1 ≤ Fintype.card (Fin n) := by
+  obtain ⟨I⟩ : Nonempty (Conf M) := Fintype.card_pos_iff.mp hd
+  obtain ⟨k, _⟩ := hord I
+  exact Fintype.card_pos_iff.mpr ⟨k⟩
 
 /-- **`def_trace`**: `TensorPow M` のトレースの具体版 `tensorPowTrace hd A` を `ν^{-1}` で番号へ移すと、本文の `tr(A) := Σ_{k=1}^{n} A_{kk}`（`n = 2^M`）の
 右辺に等しい（Lean だけの段の補題。冒頭の説明を見よ）。mathlib の `Matrix.trace` の定義を開いた対角成分の和は `𝓘_M`（Lean の `Conf M`）の

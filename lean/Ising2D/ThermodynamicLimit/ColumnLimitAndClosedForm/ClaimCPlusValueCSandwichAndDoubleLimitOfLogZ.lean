@@ -44,14 +44,14 @@ open scoped Topology
 (3) `(1/(M_col N_row)) log Z` の 2 重極限が Onsager の表式に等しい。 -/
 theorem c_plus_value_c_sandwich_and_double_limit_of_log_Z (P : IsingParam) :
     (∀ m : ℕ, 2 ≤ m →
-        evenSectorRayleighSup (physicalSymTransferR m P.K1 P.K2) (epsilonR m) = LambdaM P (1 / 2) m)
+        evenSectorRayleighSup (card_conf_is_at_least_one m) (physicalSymTransferR m P.K1 P.K2) (epsilonR m) = LambdaM P (1 / 2) m)
       ∧ (∀ m : ℕ, 2 ≤ m →
-          LambdaM P (1 / 2) m ≤ rayleighSup (physicalSymTransferR m P.K1 P.K2)
-            ∧ rayleighSup (physicalSymTransferR m P.K1 P.K2) ≤ 2 * LambdaM P (1 / 2) m)
+          LambdaM P (1 / 2) m ≤ rayleighSup (card_conf_is_at_least_one m) (physicalSymTransferR m P.K1 P.K2)
+            ∧ rayleighSup (card_conf_is_at_least_one m) (physicalSymTransferR m P.K1 P.K2) ≤ 2 * LambdaM P (1 / 2) m)
       ∧ (∀ m : ℕ, 2 ≤ m →
           Tendsto (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (partitionFunction N m P.K1 P.K2))
-            atTop (𝓝 (1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m P.K1 P.K2)))))
-      ∧ Tendsto (fun m : ℕ => 1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m P.K1 P.K2)))
+            atTop (𝓝 (1 / (m : ℝ) * Real.log (rayleighSup (card_conf_is_at_least_one m) (physicalSymTransferR m P.K1 P.K2)))))
+      ∧ Tendsto (fun m : ℕ => 1 / (m : ℝ) * Real.log (rayleighSup (card_conf_is_at_least_one m) (physicalSymTransferR m P.K1 P.K2)))
           atTop
           (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
             + 1 / (4 * Real.pi) * ∫ θ in (0 : ℝ)..(2 * Real.pi), gammaFn P θ)) :=

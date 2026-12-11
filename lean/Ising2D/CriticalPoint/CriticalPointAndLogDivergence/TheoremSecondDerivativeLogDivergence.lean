@@ -988,7 +988,7 @@ theorem integral_gammaFn_isoParam (K : ℝ) (hK : 0 < K) :
 積分項そのもので、等方な場合 `K_1 = K_2 = K` には `isotropic_gamma_in_kappa` により `κ(K)` だけの関数になる。
 すなわち `(1/M) log c(M)` の `M → ∞` の極限は `(1/2)log(2 sinh 2K) + G(κ(K))` である。 -/
 theorem Gfun_kappaK_is_integral_term_of_free_energy (K : ℝ) (hK : 0 < K) :
-    Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K K)))
+    Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (physicalRayleighSup M K K))
       atTop (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * K)) + Gfun (kappaK K))) := by
   -- `onsager_exact_solution` の `M → ∞` の極限の側を `K_1 = K_2 = K` で取る
   have h := (onsager_exact_solution_unconditional (isoParam K hK)).2
@@ -1002,7 +1002,7 @@ theorem Gfun_kappaK_is_integral_term_of_free_energy (K : ℝ) (hK : 0 < K) :
 `|G'(κ)| ≤ 1/2` は `abs_Gfirst_le`。 -/
 theorem second_derivative_log_divergence :
     (∀ K : ℝ, 0 < K →
-        Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K K)))
+        Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (physicalRayleighSup M K K))
           atTop (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * K)) + Gfun (kappaK K))))
       ∧ ∀ {κ : ℝ}, κ ≠ 0 → |κ| ≤ 1/2 →
         |Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|)| ≤ 6/5 :=

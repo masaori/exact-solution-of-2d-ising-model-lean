@@ -696,9 +696,9 @@ theorem trace_Qproj (T : Finset F.Idx) :
 theorem finrank_range_Qproj (T : Finset F.Idx) :
     matDim {y : Matrix (Conf M) (Fin 1) ℂ | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
       (image_of_matrix_is_subspace (F.Qproj T)) = 2 ^ (M - F.I.card) := by
-  have h := trace_of_idempotent (F.Qproj T)
+  have h := trace_of_idempotent (card_conf_is_at_least_one M) (F.Qproj T)
     ((idempotent_sq_eq_mul_self _).trans (F.Qproj_mul_self T))
-  rw [F.trace_Qproj T] at h
+  rw [tensorPowTrace, F.trace_Qproj T] at h
   exact_mod_cast h.symm
 
 /-! ## 原文 (5): `ℂ^{2^M}` の直和分解 -/

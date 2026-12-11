@@ -97,13 +97,13 @@ theorem abs_quad_le_quad_absVec_epsilonR {W : Matrix (Conf M) (Conf M) ℝ}
 theorem quad_le_quad_absVec_epsilonR {W : Matrix (Conf M) (Conf M) ℝ}
     (hW : ∀ k l, 0 < W k l) (x : Conf M → ℝ) :
     x ⬝ᵥ W *ᵥ x ≤ (fun k => |x k|) ⬝ᵥ W *ᵥ (fun k => |x k|) :=
-  real_bilinear_value_at_most_value_at_absolute_vector W (fun k l => (hW k l).le) x
+  real_bilinear_value_at_most_value_at_absolute_vector (card_conf_is_at_least_one M) W (fun k l => (hW k l).le) x
 
 /-- 上の**非負版**（本当に効いている仮定）。 -/
 theorem quad_le_quad_absVec_epsilonR_of_nonneg {W : Matrix (Conf M) (Conf M) ℝ}
     (hW : ∀ k l, 0 ≤ W k l) (x : Conf M → ℝ) :
     x ⬝ᵥ W *ᵥ x ≤ (fun k => |x k|) ⬝ᵥ W *ᵥ (fun k => |x k|) :=
-  real_bilinear_value_at_most_value_at_absolute_vector W hW x
+  real_bilinear_value_at_most_value_at_absolute_vector (card_conf_is_at_least_one M) W hW x
 
 /-- **人手証明 (1)(2)(3) をまとめた形**: 奇セクターの単位ベクトル `x` に対し、
 偶セクターの単位ベクトル `u` で `xᵀWx ≤ uᵀWu` を満たすものが存在する。 -/
