@@ -31,3 +31,4 @@ AlgHom
 Subalgebra
 Algebra.adjoin
 PiTensorProduct
+TensorProduct

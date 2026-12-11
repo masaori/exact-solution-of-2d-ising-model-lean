@@ -35,9 +35,6 @@ noncomputable def zetaM (M : ℕ) : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Co
 theorem isPrimitiveRoot_zetaM {M : ℕ} (hM : M ≠ 0) : IsPrimitiveRoot (zetaM M) M :=
   Complex.isPrimitiveRoot_exp M hM
 
-theorem zetaM_ne_zero {M : ℕ} (hM : M ≠ 0) : zetaM M ≠ 0 :=
-  (isPrimitiveRoot_zetaM hM).ne_zero hM
-
 /-- 原文の位相因子は `zetaM M` の整数べき: `exp(-2π√-1 k/M) = zetaM M ^ (-k)`。 -/
 theorem expPhase_eq_zetaM_zpow (M : ℕ) (k : ℤ) : expPhase M k = zetaM M ^ (-k) :=
   expPhase_eq_zpow M k

@@ -38,7 +38,7 @@
 | `Ising2D.I_pow_even` / `I_pow_odd` | 補題 2 `i^{2k} = (-1)^k`、`i^{2k+1} = i(-1)^k` | 同上の補題 2 |
 | `Ising2D.conversion_H1Plus_checkZ_even` / `..._odd` ほか 8 本 | (h1.z)(h1.y)(h2.z)(h2.y)。人手の鎖（生成子のスカラー倍 → `nesting_*` の代入 → `(i/2)^n = i^n2^{-n}`・`(2K_1)^n = 2^nK_1^n`・`2^{-n}2^n = 1` → 補題 2 → 符号の整理）どおりの `calc` | `cosh_sinh_coefficient_conversion_for_check` |
 | `Ising2D.adPow_smul_left_of_necSuf` / `conversion_*_of_necSuf` 8 本（`ClaimCoefficientConversionFromNecSuf.lean`） | 同じ 8 本を、具体版と同じ手順のまま生成子のスカラー倍を `NecSuf.iterComm_smul_left` の特殊化、代入する入れ子交換子を `nesting_*_of_necSuf` に差し替えて導いたもの | 同上 |
-| `Ising2D.ad_V1plusHalf_checkZ` / `ad_V1plusHalf_checkY` / `ad_V2H2Form_checkZ` / `ad_V2H2Form_checkY` / `sK1_sq` / `sK2_sq`（同） | スカラー倍した生成子 `(i/2)K_1H_1^{(+)}`・`iK_2^*H_2` の 2 次元不変性（`αβ = K_1^2`, `(2K_2^*)^2`）。`T_actions_on_check_Z_Y` を必要十分版から導く `ClaimTActionsOnCheckFromNecSuf.lean` が使う | `T_actions_on_check_Z_Y` |
+| `Ising2D.ad_V1plusHalf_checkZ` / `ad_V1plusHalf_checkY` / `ad_V2H2Form_checkZ` / `ad_V2H2Form_checkY` / `sK2_sq`（同） | スカラー倍した生成子 `(i/2)K_1H_1^{(+)}`・`iK_2^*H_2` の 2 次元不変性（`αβ = (2K_2^*)^2`）。`T_actions_on_check_Z_Y` を必要十分版から導く `ClaimTActionsOnCheckFromNecSuf.lean` が使う | `T_actions_on_check_Z_Y` |
 | `Ising2D.two_mul_real_inclusion` / `adPow_G1_checkZ_of_even` / `_of_odd` / `adPow_G1_checkY_of_even` / `_of_odd` / `adPow_G2_checkZ_of_even` / `_of_odd` / `adPow_G2_checkY_of_even` / `_of_odd`（`ClaimExtractTaylor.lean`） | 準備 `2(K_2^*)_ℂ = (2K_2^*)_ℂ` と、各項 `ad^n_G(·)` を `exponential_series_of_even_odd_power_terms` の仮定の形 `(x_ℂ)^nA`・`(c(x_ℂ)^n)B` へ並べ替える人手の鎖（係数変換 → 積の結合律・可換律、または準備の代入） | `extract_taylor_coefficient_of_check_Z_Y` |
 | `Ising2D.extract_taylor_H1Plus_checkZ` / `..._checkY` / `extract_taylor_H2_checkZ` / `..._checkY`（同） | 4 式。`Φ := Matrix.reindex finFunctionFinEquiv finFunctionFinEquiv` で移した部分和の収束と、級数の和 `∑'` の値。人手の最後の行（`exponential_series_of_even_odd_power_terms`、(h1.y)(h2.y) は続けて `matrix_sum_is_commutative`）を `Φ` で移して当て、逆写像で戻す。`K_1, K_2^*` は実数 | 同上 |
 | `Ising2D.toFinPow_eq_evenOddSeriesSum_of_hasSum`（`SeriesSumUnderReindexToFin.lean`） | `HasSum` の和を `Φ` で移すと、移した列の部分和の極限 `evenOddSeriesSum` に等しい（人手の項目を持たない補助） | 同上 |
@@ -153,7 +153,7 @@ Lean での機械的裏づけである。
    `T_actions_on_check_Z_Y` の導出が使う 2 次元の必要十分版 `NecSuf.exp_conj_two_dim_*` では `(α, β, s)` の付け替えに完全に吸収される
    （各主張の必要十分版は、具体版と同じ手順をたどる `NecSuf.nested_*`・`NecSuf.iterComm_smul_left` である）。原文で
    `(-1)^{n/2}(2K_1)^n` が `K_1^n` へ変わるのは、`s` が純虚数 `2iK_1` から実の `K_1` へ
-   変わることに他ならない（`Ising2D.sK1_sq`）。
+   変わることに他ならない（`αβ = K_1^2`）。
 2. **原文が 4 段の往復（`T_actions` → 線型性 → `calc_of_TxT` → 線型性 → `calc_of_TxT`）で
    行っている合成の計算に効いているのは、「`T` が ℂ 線型であること」と
    「行ベクトル記法のもとで合成が行列の積になること」の 2 つだけである。**

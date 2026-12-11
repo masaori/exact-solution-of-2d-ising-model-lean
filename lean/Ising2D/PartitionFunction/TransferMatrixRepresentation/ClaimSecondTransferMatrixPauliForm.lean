@@ -35,8 +35,9 @@
   `V2_eq_siteProd_twoByTwo` が使う。
 * 中間目標「1 因子の `exp` をサイト演算子の `exp` にする」→ `exp_smul_sigmaX`。
   人手の「冪の等式 `(σ^x_m)^p = I⊠⋯⊠(σ^x)^p⊠⋯⊠I` を指数級数の部分和へ適用し、成分ごとの極限を取る」を、
-  冪の等式 `siteOp_pow`、部分和の像（連続線型写像 `siteOp m` による級数の像 `HasSum.mapL`）、
-  極限の一意性（`HasSum.unique`）の 3 段で書く。成分ごとの収束は `exp_of_diagonal_matrix` の極限の段 `matrix_hasSum_entry`。
+  冪の等式 `siteOp_pow`、部分和の像（`kronecker_multilinear` の具体版 `siteProd_update_sum_smul`・`siteProd_update_smul`）、
+  成分ごとの極限と極限の一意性の 3 段で書く。部分和が `exp` へ収束することは `def_exp` (1)
+  （具体版 `matrix_exp_eq_limit_of_partial_sums`）、成分ごとの収束は `exp_of_diagonal_matrix` の極限の段 `matrix_tendsto_entry`。
 * 中間目標「積にまとめる」→ `exp_smul_sum_sigmaX`。
   互いに可換な `K_2^* σ^x_m` の有限和の指数関数が積になること（`theorem_exp_product` の繰り返し適用）は
   `matExp_finset_sum_of_exp_product`（`theorem_exp_product` の具体版 `matrix_exp_product` を有限集合の元の数についての帰納法で繰り返し当てる。
@@ -96,8 +97,9 @@ theorem secondTransferPrefactor_eq_rpow {K2 : ℝ} (h : 0 < K2) (M : ℕ) :
 
 /-! ## パウリ行列表示の右辺 -/
 
-/-- **人手 `second_transfer_matrix_pauli_form` の右辺
-`(2 s_2)^{M/2} exp(K_2^* (σ^x_1 + ⋯ + σ^x_M))`**（`s2`, `K2star` は独立な引数）。 -/
+/-- 人手 `second_transfer_matrix_pauli_form` の右辺
+`(2 s_2)^{M/2} exp(K_2^* (σ^x_1 + ⋯ + σ^x_M))` に付けた名前（`s2`, `K2star` は独立な引数）。
+主張の具体版は `second_transfer_matrix_pauli_form` で、この定義は主張を述べない。 -/
 noncomputable def V2PauliForm (M : ℕ) (s2 : ℝ) (K2star : ℂ) : TensorPow M :=
   (((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ) • exp (K2star • ∑ m : Fin M, sigmaX m)
 
@@ -152,31 +154,30 @@ theorem siteOp_pow (m : Fin M) (B : Matrix (Fin 2) (Fin 2) ℂ) (p : ℕ) :
 /-- **人手の中間目標**: `exp(t σ^x_m) = I⊠⋯⊠exp(t σ^x)⊠⋯⊠I`（`t = K_2^*`）。 -/
 theorem exp_smul_sigmaX (t : ℂ) (m : Fin M) :
     exp (t • sigmaX m) = siteOp m (exp (t • pauliX)) := by
-  -- 指数級数の各項への冪の等式の適用（スカラーは `kronecker_multilinear` の `r = 1` の場合で前へ出す）
-  have hterm : ∀ p : ℕ, siteOp m (((Nat.factorial p : ℂ))⁻¹ • (t • pauliX) ^ p)
-      = ((Nat.factorial p : ℂ))⁻¹ • (t • sigmaX m) ^ p := fun p => by
-    rw [smul_pow, smul_pow, smul_smul, smul_smul, siteOp_apply, siteProd_update_smul,
-      ← siteOp_apply, siteOp_pow]
+  -- 指数級数の部分和への冪の等式の適用（和とスカラーは `kronecker_multilinear` で外へ出す）
+  have hpart : ∀ N : ℕ, siteOp m (matrixExpPartialSum (t • pauliX) N)
+      = matrixExpPartialSum (t • sigmaX m) N := fun N => by
+    rw [matrixExpPartialSum, matrixExpPartialSum, siteOp_apply, siteProd_update_sum_smul]
+    refine Finset.sum_congr rfl fun p _ => ?_
+    rw [smul_pow, smul_pow, siteProd_update_smul, ← siteOp_apply, siteOp_pow]
     rfl
-  -- `def_exp` の級数。行列の完備性は成分ごとの位相の積の完備性（`Pi.complete`）で渡す
-  -- （インスタンスの探索に任せると有限次元の一般論 `FiniteDimensional.complete` を経る）
-  open scoped Matrix.Norms.Operator in
-  have h0 := @NormedSpace.exp_series_hasSum_exp' ℂ (Matrix (Fin 2) (Fin 2) ℂ) _ _ _ _ _
-    (Pi.complete fun _ : Fin 2 => Fin 2 → ℂ) (t • pauliX)
+  -- `def_exp` (1) の `exp(t σ^x) = lim S_N(t σ^x)`（`matrix_exp_eq_limit_of_partial_sums`）
+  have h0 : Filter.Tendsto (matrixExpPartialSum (t • pauliX)) Filter.atTop
+      (nhds (exp (t • pauliX))) :=
+    matrix_exp_eq_limit_of_partial_sums (t • pauliX)
   -- 成分ごとの極限: `(I⊠⋯⊠A⊠⋯⊠I)_{s,u} = (∏_{k≠m} I_{s_k u_k}) · A_{s_m u_m}` なので、
-  -- 級数の各成分に定数を掛けた和をとる
-  have hL : HasSum (fun p : ℕ => siteOp m (((Nat.factorial p : ℂ))⁻¹ • (t • pauliX) ^ p))
-      (siteOp m (exp (t • pauliX))) := by
-    refine Pi.hasSum.mpr fun s => Pi.hasSum.mpr fun u => ?_
-    simp only [siteOp_apply, siteProd_update_apply]
-    -- 成分ごとの収束（`exp_of_diagonal_matrix` の極限の段 `matrix_hasSum_entry`）に定数を掛ける
-    exact (matrix_hasSum_entry h0 (s m) (u m)).mul_left _
-  -- 極限の一意性
-  open scoped Matrix.Norms.Operator in
-  have hR := @NormedSpace.exp_series_hasSum_exp' ℂ (TensorPow M) _ _ _ _ _
-    (Pi.complete fun _ : Conf M => Conf M → ℂ) (t • sigmaX m)
-  simp only [hterm] at hL
-  exact hR.unique hL
+  -- 部分和の各成分に定数を掛けた列の極限をとる
+  have hL : Filter.Tendsto (matrixExpPartialSum (t • sigmaX m)) Filter.atTop
+      (nhds (siteOp m (exp (t • pauliX)))) := by
+    refine tendsto_pi_nhds.mpr fun s => tendsto_pi_nhds.mpr fun u => ?_
+    simp only [← hpart, siteOp_apply, siteProd_update_apply]
+    -- 成分ごとの収束（`exp_of_diagonal_matrix` の極限の段 `matrix_tendsto_entry`）に定数を掛ける
+    exact (matrix_tendsto_entry h0 (s m) (u m)).const_mul _
+  -- `def_exp` (1) の `exp(t σ^x_m) = lim S_N(t σ^x_m)`（`matrix_exp_eq_limit_of_partial_sums`）と極限の一意性
+  have hR : Filter.Tendsto (matrixExpPartialSum (t • sigmaX m)) Filter.atTop
+      (nhds (exp (t • sigmaX m))) :=
+    matrix_exp_eq_limit_of_partial_sums (t • sigmaX m)
+  exact tendsto_nhds_unique hR hL
 
 /-! ## 中間目標「積にまとめる」 -/
 

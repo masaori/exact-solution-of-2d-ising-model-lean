@@ -209,8 +209,9 @@ theorem antiperiodic_exp_sum_zero_of_necSuf (hM : M ≠ 0) :
     ∑ μ : Fin M, checkPhase M 0 (finIndexToZZ M μ) = (M : ℂ) := by
   calc
     ∑ μ : Fin M, checkPhase M 0 (finIndexToZZ M μ)
-        = (M : ℂ) * (-1 : ℂ) ^ (0 : ℤ) := by
-            simpa using antiperiodic_exp_sum_dvd_of_necSuf hM 0
+        = ∑ μ : Fin M, checkPhase M (-((0 : ℤ) * (M : ℤ))) (finIndexToZZ M μ) := by
+            rw [zero_mul, neg_zero]
+    _ = (M : ℂ) * (-1 : ℂ) ^ (0 : ℤ) := antiperiodic_exp_sum_dvd_of_necSuf hM 0
     _ = (M : ℂ) * 1 := by rw [zpow_zero]
     _ = (M : ℂ) := by rw [mul_one]
 

@@ -184,13 +184,6 @@ theorem tensorPowBasis_apply (M : ℕ) (b : Basis ι K V) (p : Fin M → ι) :
     tensorPowBasis M b p = ⨂ₜ[K] i, b (p i) :=
   Basis.piTensorProduct_apply _ _
 
-/-- `tensorPowBasis` による座標表示。 -/
-@[simp]
-theorem tensorPowBasis_repr_tprod_apply (M : ℕ) (b : Basis ι K V)
-    (x : Fin M → V) (p : Fin M → ι) :
-    (tensorPowBasis M b).repr (⨂ₜ[K] i, x i) p = ∏ i : Fin M, b.repr (x i) (p i) :=
-  Basis.piTensorProduct_repr_tprod_apply _ _ _
-
 /-- **`tensorPowBasis` を `Mat(2, ℂ)` に適用した系**。本文の `tensor_basis` の具体版ではない。
 
 `Mat(2, ℂ)` の標準基底（行列単位 `E_{ij}`）から作られる族

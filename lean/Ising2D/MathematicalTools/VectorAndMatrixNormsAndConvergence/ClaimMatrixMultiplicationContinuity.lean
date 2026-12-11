@@ -7,7 +7,7 @@
 人手の 3 行の鎖 `‖A_NB − AB‖ = ‖(A_N − A)B‖ ≤ ‖A_N − A‖‖B‖ → 0` と 1 対 1 に対応する。
 係数は人手の `K = ℂ` の場合で、`K = ℝ` の場合は置いていない（使う箇所が `ℂ` だけのため）。
 ノルムは mathlib の Frobenius ノルム（成分の絶対値の二乗和の `1/2` 乗）で、`def_matrix_norm` の行列ノルム（二乗和の平方根）と値が一致する。
-劣乗法性 `Matrix.frobenius_norm_mul` は、値が一致するこのノルムでの人手 `matrix_norm_submultiplicativity` と同じ主張である。
+劣乗法性の行は、人手が引く `matrix_norm_submultiplicativity` の具体版（`ClaimMatrixNormSubmultiplicativity.lean`）を引く。
 人手の「→ 0」の行は、評価の右辺が実数列 `‖A_N − A‖` の定数倍として 0 に収束すること（`Filter.Tendsto.mul_const`）と、
 非負の列がそれで上から抑えられること（`squeeze_zero`）の 2 つで書く。
 
@@ -16,6 +16,7 @@
 -/
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Complex.Basic
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormSubmultiplicativity
 
 namespace Ising2D
 
@@ -31,7 +32,7 @@ theorem matrix_mul_right_tendsto {n : ℕ} (B : Matrix (Fin n) (Fin n) ℂ) (A :
     calc ‖A N * B - Alim * B‖
         = ‖(A N - Alim) * B‖ := by rw [Matrix.sub_mul]
                                                         -- 行列の積の右分配律
-      _ ≤ ‖A N - Alim‖ * ‖B‖ := Matrix.frobenius_norm_mul _ _
+      _ ≤ ‖A N - Alim‖ * ‖B‖ := matrix_norm_submultiplicativity _ _
                                                         -- `matrix_norm_submultiplicativity`（`A → A_N − A`）
   -- `‖A_N − A‖ → 0` と、収束する実数列に定数を掛けた列の極限
   have h0 : Tendsto (fun N => ‖A N - Alim‖ * ‖B‖) atTop (𝓝 0) := by

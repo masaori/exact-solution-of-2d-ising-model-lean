@@ -581,7 +581,6 @@ targets=(
   Ising2D.NecSuf.sum_zpow_primitiveRoot
   Ising2D.zetaM
   Ising2D.isPrimitiveRoot_zetaM
-  Ising2D.zetaM_ne_zero
   Ising2D.expPhase_eq_zetaM_zpow
   Ising2D.expPhase_eq_zetaM_zpow_neg
   Ising2D.expPhase_sum_of_necSuf
@@ -814,7 +813,6 @@ targets=(
   Ising2D.S1plus_isRealSymmetric
   Ising2D.posDef_exp_of_isHermitian
   Ising2D.matBilin
-  Ising2D.matBilin_apply
   Ising2D.matBilin_one_apply
   Ising2D.dotProduct_mulVec_comm
   Ising2D.mulVec_dotProduct_selfadjoint
@@ -826,7 +824,6 @@ targets=(
   Ising2D.vecNormSq_eq_zero_iff
   Ising2D.vecNormSq_pos
   Ising2D.vecNormSq_smul
-  Ising2D.vecNormSq_single
   Ising2D.vecNorm_nonneg
   Ising2D.vecNorm_sq
   Ising2D.mulVecLin_pow
@@ -2169,7 +2166,6 @@ targets=(
   Ising2D.finite_sum_smul_one_matrix
   Ising2D.finite_sum_smul_one_matrix_of_necSuf
   Ising2D.finite_sum_smul_one_tensorPow
-  Ising2D.finite_sum_smul_one_tensorPow_fin
   Ising2D.matrix_add_smul_apply
   Ising2D.matrix_add_smul
   Ising2D.matrix_add_smul_of_necSuf
@@ -3618,11 +3614,7 @@ targets=(
   Ising2D.acomm_ZY
   Ising2D.clifford_coeffs_eq_zero
   Ising2D.ZY_coeffs_eq_zero
-  Ising2D.linearIndependent_of_clifford
-  Ising2D.ZY_linearIndependent
-  Ising2D.ZY_injective
   Ising2D.ZYSet_eq_range
-  Ising2D.ZYSet_linearIndepOn
   Ising2D.pauliComb_apply_00
   Ising2D.pauliComb_apply_01
   Ising2D.pauliComb_apply_10
@@ -3634,7 +3626,6 @@ targets=(
   Ising2D.pauliComb_coeff_I_mul_y_eq_zero
   Ising2D.pauliComb_coeff_y_eq_zero
   Ising2D.pauliComb_eq_zero_coeffs
-  Ising2D.pauliFamily_linearIndependent
   Ising2D.pauliComb_eq_sum_pauliFamily
   Ising2D.pauliFamily_sum_eq_zero_coeffs
   Ising2D.pauliKroneckerFamily_independent

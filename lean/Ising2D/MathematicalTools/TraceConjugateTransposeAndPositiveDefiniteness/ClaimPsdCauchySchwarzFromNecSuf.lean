@@ -26,6 +26,6 @@ theorem psd_cauchy_schwarz_of_necSuf {P : Matrix n n ℝ} (hP : P.IsSymm)
   have h := NecSuf.psd_cauchy_schwarz (matBilin P)
     (fun u v => real_bilinear_value_of_symmetric_matrix_is_symmetric P hP u v)
     (fun u => hpsd u) x y
-  simpa using h
+  exact h
 
 end Ising2D

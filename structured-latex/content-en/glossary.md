@@ -28,6 +28,16 @@
 | 準備 | Preparation | 証明の冒頭で記号を置き、補助の等式を作る段落の書き出し。「準備 2（復元公式の記号）」は Preparation 2 (notation for the inversion formula) |
 | 本体 | Main computation | 準備の後の、主張の左辺から始まる式変形の段落の書き出し |
 | 中間目標 | intermediate goal | 「中間目標: 指数の積を指数の和へ。」は Intermediate goal: from a product of exponentials to an exponential of a sum. |
+| 〜の置き方 | as set | 根拠の欄の「$P$ の置き方」は `P\ \text{as set}`、地の文では as set in 〜 |
+| 第 $k$ 因子 | the $k$-th factor | クロネッカー積の因子。「第 $k$ 因子以外の因子へ同時適用」は applied simultaneously to the factors other than the $k$-th |
+| 第 $n$ 式 | the $n$-th formula | 「第 1 式」は the first formula。equation にしない |
+| 逆数 | reciprocal | |
+| 可逆の定義・逆元の一意性 | the definition of invertibility / uniqueness of the inverse | |
+| 単位性・乗法性 | unitality / multiplicativity | 共役が環の準同型であることの性質 |
+| 通分 | reducing to a common denominator | |
+| 反周期性 | antiperiodicity | 「反周期的な」は antiperiodic |
+| 置換積分・合成関数の微分・積分記号下の微分 | integration by substitution / the chain rule / differentiation under the integral sign | |
+| 数値の評価 | numerical estimates | |
 | Step | Step | 日本語版も Step と書く |
 | $(\because\ \dots)$ | $(\because\ \dots)$ | 式の行の根拠。記号は変えず、`\text{…}` の中だけを訳す |
 | 同時適用 | applied simultaneously | 「〜を 2 か所へ同時適用」は applying 〜 at 2 places simultaneously |
@@ -133,7 +143,7 @@
 | 角度表現 | angle representation | |
 | 主値区間 | principal interval | |
 | 単位円・円弧 | unit circle / arc | |
-| 円周率 | $\pi$ | 地の文では the number $\pi$ |
+| 円周率 | $\pi$ | 地の文では the number $\pi$。対応の検査で数式を足せない段落では pi |
 | 正弦・余弦 | sine / cosine | |
 | 双曲線余弦・双曲線正弦・双曲線正接 | hyperbolic cosine / hyperbolic sine / hyperbolic tangent | |
 | 逆双曲線余弦 | inverse hyperbolic cosine | |
@@ -176,7 +186,7 @@
 | 零行列・単位行列 | zero matrix / identity matrix | |
 | 零ベクトル | zero vector | |
 | スカラー倍 | scalar multiple | |
-| 符号反転 | negation | |
+| 符号反転 | negation | ブロックの名前の「符号反転共役」（`sign_flip_conjugation`）は sign-flip conjugation |
 | 転置・共役転置 | transpose / conjugate transpose | |
 | 行列式・余因子行列 | determinant / adjugate matrix | |
 | 可逆・正則・可逆元 | invertible / invertible / invertible element | 「正則」と「可逆」を同じ英語にする |
@@ -188,7 +198,7 @@
 | 単純固有値 | simple eigenvalue | |
 | 同時固有空間 | joint eigenspace | label `check_joint_eigenspace_decomposition` |
 | 射影・射影子 | projection / projector | |
-| 冪等 | idempotent | |
+| 冪等 | idempotent | 「冪等性」は idempotence |
 | トレース | trace | |
 | エルミート行列 | Hermitian matrix | |
 | 正定値・半正定値 | positive definite / positive semidefinite | |
@@ -198,7 +208,7 @@
 | 単位ベクトル | unit vector | |
 | 線型空間・線型写像 | linear space / linear map | |
 | 線型結合・一次結合 | linear combination | 二つの日本語を同じ英語にする |
-| 交換子・反交換子・重交換子 | commutator / anticommutator / nested commutator | |
+| 交換子・反交換子・重交換子 | commutator / anticommutator / nested commutator | 「$n$ 重交換子」は $n$-fold nested commutator |
 | 反交換・反可換 | anticommute | 「反交換関係」は anticommutation relation |
 | 交換関係 | commutation relation | |
 | 共役・共役写像 | conjugation / conjugation map | $T_g(X) = gXg^{-1}$ |
@@ -489,6 +499,6 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | $\sinh,\cosh$ のテイラー展開、可逆行列と共役写像 $T_g$ | $\sinh,\cosh$: Taylor expansions; invertible matrices and the conjugation map $T_g$ |
 | $\cosh,\sinh$ の加法定理と、正弦およびそれを含む積分の評価 | $\cosh,\sinh$: addition formulas, and estimates of the sine and of integrals containing it |
 | $\varepsilon$ の固有値 $+1$ の固有空間への射影と Jordan–Wigner 表示 | Projection onto the eigenspace of $\varepsilon$ for the eigenvalue $+1$, and the Jordan–Wigner representation |
-| $V^{(+)}$ の固有値 | Eigenvalues of $V^{(+)}$ |
+| $V^{(+)}$ の固有値 | $V^{(+)}$: eigenvalues |
 | 臨界点 $K_c$ と $\frac{d^2f}{dK^2}$ の対数発散 | The critical point $K_c$ and the logarithmic divergence of $\frac{d^2f}{dK^2}$ |
 | $\varepsilon$ の固有値 $-1$ の側の $V^{(-)}$ とその対角化 | $V^{(-)}$ on the eigenvalue $-1$ side of $\varepsilon$ and its diagonalization |

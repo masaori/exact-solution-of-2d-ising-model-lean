@@ -45,12 +45,6 @@ open Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- 正則行列 `B` を単元 `(Matrix n n ℂ)ˣ` として見たときの逆元は `Matrix.inv` と一致する。
-必要十分版（単元で述べてある）と原文の記法（`Matrix.inv`）をつなぐ橋。 -/
-@[simp]
-theorem coe_inv_nonsingInvUnit (B : Matrix n n ℂ) (hB : IsUnit B.det) :
-    (((B.nonsingInvUnit hB)⁻¹ : (Matrix n n ℂ)ˣ) : Matrix n n ℂ) = B⁻¹ := rfl
-
 /-- **合成則 (3) の群準同型としての形**を行列で述べたもの。
 `B ↦ T_B` は `(Mat(n,ℂ))ˣ` から `Mat(n,ℂ)` の環自己同型群への群準同型である
 （必要十分版 `Conj.conjRingAutHom` の特殊化）。 -/

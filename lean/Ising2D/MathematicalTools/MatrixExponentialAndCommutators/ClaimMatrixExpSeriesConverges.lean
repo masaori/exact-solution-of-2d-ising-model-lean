@@ -24,7 +24,7 @@
   任意の `Mat(n, K)`（`theorem_exp_product`）である。人手の `n ≥ 1` は証明に使わないので仮定に置かない。
 - ノルムは `def_matrix_norm` の行列のノルムで、Lean の Frobenius ノルム（局所インスタンス `Matrix.frobeniusNormedAddCommGroup`）。
   収束は `def_matrix_norm` の収束で、Lean の `Tendsto … atTop (𝓝 …)` の行列の位相は Frobenius ノルムの与える位相と定義として同じ
-  （`tensorPow_sequence_tendsto_iff`）。劣乗法性 `matrix_norm_submultiplicativity` は `Matrix.frobenius_norm_mul`、
+  （`tensorPow_sequence_tendsto_iff`）。劣乗法性 `matrix_norm_submultiplicativity` は具体版 `matrix_norm_submultiplicativity`、
   `matrix_norm_triangle_inequality` (2)(3) は `norm_smul`・`norm_sum_le`、`matrix_completeness` (2) は具体版 `matrix_completeness` である。
 - 人手の (1) は「極限が存在する」で、`def_exp` (1) はその極限を `exp(A)` と定める。Lean の `exp(A)` は mathlib の
   `NormedSpace.exp A`（級数 `∑' (m!)⁻¹A^m` の和。`def_exp` の具体版 `matrix_exp_eq_tsum`。`TensorPow M` の `matExp A` はこれの名前）なので、
@@ -39,6 +39,7 @@ import Ising2D.Representation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpSeriesConverges
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixCompleteness
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormSubmultiplicativity
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
@@ -71,7 +72,7 @@ theorem norm_matrix_pow_le (A : Matrix n n 𝕂) : ∀ m : ℕ, 1 ≤ m → ‖A
   | m + 2, _ =>
     calc ‖A ^ (m + 2)‖
         = ‖A ^ (m + 1) * A‖ := by rw [pow_succ A (m + 1)]  -- `A^{m+1} = A^mA`
-      _ ≤ ‖A ^ (m + 1)‖ * ‖A‖ := Matrix.frobenius_norm_mul _ _  -- ノルムの劣乗法性（`matrix_norm_submultiplicativity`）
+      _ ≤ ‖A ^ (m + 1)‖ * ‖A‖ := matrix_norm_submultiplicativity _ _  -- ノルムの劣乗法性（`matrix_norm_submultiplicativity`）
       _ ≤ ‖A‖ ^ (m + 1) * ‖A‖ :=
           mul_le_mul_of_nonneg_right (norm_matrix_pow_le A (m + 1) (by omega)) (norm_nonneg _)  -- 帰納法の仮定
       _ = ‖A‖ ^ (m + 2) := (pow_succ _ _).symm               -- 冪の定義
@@ -145,6 +146,12 @@ theorem matrix_exp_series_converges (A : Matrix n n 𝕂) :
           Real.tsum_le_of_sum_range_le (fun _ => norm_nonneg _) fun k =>
             (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (Nat.le_succ k))
               fun _ _ _ => norm_nonneg _).trans (sum_norm_matrix_exp_term_le A k)
+
+/-- **`def_exp`** (1) の `exp(A) := lim_{N→∞} S_N(A)`: 部分和 `S_N(A)` は `exp(A)` へ収束する。
+本文はこの極限が在ることを `matrix_exp_series_converges` (1) で示すので、その (1) を引く。 -/
+theorem matrix_exp_eq_limit_of_partial_sums (A : Matrix n n 𝕂) :
+    Tendsto (matrixExpPartialSum A) atTop (𝓝 (NormedSpace.exp A)) :=
+  (matrix_exp_series_converges A).1                         -- `matrix_exp_series_converges` (1)
 
 end Frobenius
 

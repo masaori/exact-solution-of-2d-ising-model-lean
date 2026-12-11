@@ -10,7 +10,7 @@
 **始める時点:** [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runbook.md) のゴールラインが全て満たされてから始める。
 英訳の途中で日本語の本文が変わると、訳し直しが要るためである。
 ただし道具の行（英道具2）と用語集の行（英用語）は日本語の本文を変えず、本文が変わっても作り直しが要らないので、その段を待たずに進める（2026-12-11 に改めた）。
-訳の行のうち英訳A（`000_calculation_formulae_*` の 5 ファイル）と英訳B（`002`〜`020` の番号の付いた 10 ファイル）も、その段を待たずに進める（2026-12-11 に改めた）。この 15 ファイルは、統合ブランチ `stage/kaufman-sml` で日本語の本文が一行も変わっておらず、その段の残りの行が触るファイルにも入っていないので、訳し直しが起きない。英訳C〜E のファイルは、その段が変えたか、残りの行（`partition_function_four_term_formula` を `Z_equals_trace_of_W` より後ろへ移す行など）が変えうるので、その段を待つ。英訳A・英訳B を始める前に `git diff --stat origin/main origin/stage/kaufman-sml -- structured-latex/content` を打ち、訳すファイルが出てこないことを確かめる。出てきたら、そのファイルはその段が済むまで訳さない。
+訳の行のうち英訳A（`000_calculation_formulae_*` の 5 ファイル）と英訳B（`002`〜`020` の番号の付いた 10 ファイル）も、その段を待たずに進める（2026-12-11 に改めた）。この 15 ファイルは、統合ブランチ `stage/kaufman-sml` で日本語の本文が一行も変わっておらず、その段の残りの行が触るファイルにも入っていないので、訳し直しが起きない。英訳F（`eigenvalue_problem_reduction_to_A_theta.ts`・`eigenvalue_problem_eigenvalues_of_V_plus.ts`・`partition_function_transfer_matrix_representation.ts`・`critical_point_and_log_divergence.ts` の 4 ファイル）も同じ理由で、その段を待たずに進める（2026-12-11 に改めた。段の残りの行は新しい三章と Lean だけを触る）。英訳C〜E のファイルは、その段が変えたか、残りの行が変えうるので、その段を待つ。英訳A・英訳B・英訳F を始める前に `git diff --stat origin/main origin/stage/kaufman-sml -- structured-latex/content` を打ち、訳すファイルが出てこないことを確かめる。出てきたら、そのファイルはその段が済むまで訳さない。
 
 ## 決めたこと
 
@@ -56,7 +56,7 @@
 
 - 英道具1 は、Kaufman・SML の段の本文の行が `npm run check` を要するので、Kaufman・SML の段の状態台帳の先頭の行「道具1」へ移した。
 - 道具の行（英道具2）と用語集の行（英用語）は互いに依らず、Kaufman・SML の段も待たないので、いつでも並行して進める。
-- 訳の行（英訳A〜E）は、用語集と対応の検査が main に入ってから始め、互いに依らないので並行して進める。触るファイルが重ならないように分けてある。
+- 訳の行（英訳A〜F）は、用語集と対応の検査が main に入ってから始め、互いに依らないので並行して進める。触るファイルが重ならないように分けてある。
 - 訳の行の中では、一回に一ファイルを訳し、同じ回に別のエージェントの確かめ（ゴールラインの 6）を受けてから main に入れる。
   一回に収まらないファイル（`eigenvalue_problem_diagonalization_and_exponential_form.ts` など）は、見出しのブロックの単位で割る。
 - 英語版の PDF の行（英PDF）は、全ての訳の行の後に、組み上がった版を通しで読んで直す。

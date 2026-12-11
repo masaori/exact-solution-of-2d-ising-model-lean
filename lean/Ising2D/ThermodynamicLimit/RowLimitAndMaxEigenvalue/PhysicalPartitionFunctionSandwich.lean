@@ -160,7 +160,7 @@ variable {M : ℕ}
 theorem physicalV1halfC_mul_self (K1 : ℝ) :
     physicalV1halfC M K1 * physicalV1halfC M K1 = V1 M K1 := by
   rw [first_transfer_matrix_pauli_form, physicalV1halfC, V1PauliForm, V1PauliForm, matExp, matExp,
-    ← Matrix.exp_add_of_commute _ _ (Commute.refl _), ← add_smul]
+    matrix_exp_product _ _ rfl, ← add_smul]                   -- `theorem_exp_product`（`A, B → ½K_1D`。自分自身と可換）
   congr 2
   push_cast
   ring

@@ -24,8 +24,13 @@
 
 必要十分版は `Ising2D/NecSuf/ContinuityOfProductsAndScalarMultiples.lean` の `NecSuf.mul_right_tendsto'`、
 この具体版をその特殊化として導くのは `ClaimContinuityOfProductsAndScalarMultiplesFromNecSuf.lean` の `mul_right_tendsto_tensorPow_of_necSuf`。
+
+右の因子が動く形 `matrix_multiplication_continuity_in_right_factor` の `Mat(2^M, ℂ)` の場合 `mul_left_tendsto_tensorPow` も、
+同じ読み替えで、番号で読んだ成分の行列について具体版 `matrix_mul_left_tendsto`（`ClaimMatrixMultiplicationContinuityInRightFactor.lean`）を引く。
+本文のそのブロックの欄 `lean` に、`matrix_mul_left_tendsto` に続けて載せてある。
 -/
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixMultiplicationContinuity
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixMultiplicationContinuityInRightFactor
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.TensorPowReadAsNumberedMatrix
 
 namespace Ising2D
@@ -59,6 +64,20 @@ theorem mul_right_tendsto_tensorPow {M : ℕ} (B : TensorPow M) (A : ℕ → Ten
     h.congr fun N => by rw [tensorPow_norm_eq_numberedMatrix_norm hord hσ, numberedMatrix_sub]
   -- `matrix_multiplication_continuity` の `n → 2^M`（番号で読んだ行列 `A_N`・`A`・`B`）
   refine (matrix_mul_right_tendsto (numberedMatrix σ B) _ _ hν).congr fun N => ?_
+  rw [tensorPow_norm_eq_numberedMatrix_norm hord hσ, numberedMatrix_sub, numberedMatrix_mul hord hσ,
+    numberedMatrix_mul hord hσ]                         -- ノルム・`def_matrix_difference`・`mat_mult` を番号で読む
+
+/-- 人手 `matrix_multiplication_continuity_in_right_factor` の `Mat(2^M, ℂ)` の場合（番号へ移して `matrix_mul_left_tendsto` を引く）:
+`‖A_N − A‖ → 0` なら `‖BA_N − BA‖ → 0`（`A_N, A, B ∈ TensorPow M`）。読み替えは `mul_right_tendsto_tensorPow` と同じ。 -/
+theorem mul_left_tendsto_tensorPow {M : ℕ} (B : TensorPow M) (A : ℕ → TensorPow M) (Alim : TensorPow M)
+    (h : Tendsto (fun N => ‖A N - Alim‖) atTop (𝓝 0)) :
+    Tendsto (fun N => ‖B * A N - B * Alim‖) atTop (𝓝 0) := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  -- 仮定 `‖A_N − A‖ → 0` を番号で読んだ行列で書く（ノルムと `def_matrix_difference`）
+  have hν : Tendsto (fun N => ‖numberedMatrix σ (A N) - numberedMatrix σ Alim‖) atTop (𝓝 0) :=
+    h.congr fun N => by rw [tensorPow_norm_eq_numberedMatrix_norm hord hσ, numberedMatrix_sub]
+  -- `matrix_multiplication_continuity_in_right_factor` の `n → 2^M`（番号で読んだ行列 `A_N`・`A`・`B`）
+  refine (matrix_mul_left_tendsto (numberedMatrix σ B) _ _ hν).congr fun N => ?_
   rw [tensorPow_norm_eq_numberedMatrix_norm hord hσ, numberedMatrix_sub, numberedMatrix_mul hord hσ,
     numberedMatrix_mul hord hσ]                         -- ノルム・`def_matrix_difference`・`mat_mult` を番号で読む
 

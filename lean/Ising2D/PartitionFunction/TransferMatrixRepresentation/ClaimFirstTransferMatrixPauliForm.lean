@@ -77,8 +77,8 @@ theorem sigmaZ_nextSite_of_last {m : Fin M} (h : (m : ℕ) + 1 = M) :
 
 /-! ## パウリ行列表示の右辺 -/
 
-/-- **人手 `first_transfer_matrix_pauli_form` の右辺 `exp(K_1 ∑_m σ^z_m σ^z_{m+1})`**
-（`K1 : ℂ` の一般の値で定義する）。 -/
+/-- 人手 `first_transfer_matrix_pauli_form` の右辺 `exp(K_1 ∑_m σ^z_m σ^z_{m+1})` に付けた名前
+（`K1 : ℂ` の一般の値で定義する）。主張の具体版は `first_transfer_matrix_pauli_form` で、この定義は主張を述べない。 -/
 noncomputable def V1PauliForm (M : ℕ) (K1 : ℂ) : TensorPow M :=
   matExp (K1 • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m))
 

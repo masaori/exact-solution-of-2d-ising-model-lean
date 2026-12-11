@@ -990,7 +990,7 @@ h
       tex: String.raw`\text{Matrix version: } \exp(X) Y \exp(-X) = \exp(\mathrm{ad}_X)(Y)`,
     },
     labels: ["matrix_exp_conjugation"],
-    lean: ["Ising2D.matrix_exp_conjugation", "Ising2D.matExp_mul_matExp_neg", "Ising2D.matExpUnitsOfExpProduct"],
+    lean: ["Ising2D.matrix_exp_conjugation", "Ising2D.matExp_mul_matExp_neg"],
     statement: [
       paragraph(["We use ", ref("mat_mult"), " for matrix products, ", ref("complex_numbers_form_a_field"), " for operations on complex entries, ", ref("inclusion_rr_to_cc"), " for the inclusion of real coefficients, and ", ref("matrix_norm_submultiplicativity"), " for estimates of the norm of products."]),
       paragraph([

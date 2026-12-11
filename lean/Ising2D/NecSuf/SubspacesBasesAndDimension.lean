@@ -17,9 +17,11 @@
 
 - 定義（部分空間・線型結合・張る・線型独立・基底）は係数が半環、`V` が可換モノイドの加群で書ける。
 - `finite_sum_of_complex_numbers_times_complex_number`: 右分配律だけ（`NonUnitalNonAssocSemiring`）。
-- `linear_combination_splits_off_last_term`・`linear_combination_splits_into_two_blocks`・
+- `linear_combination_splits_into_two_blocks`・
   `linear_combination_of_subspace_elements_stays_in_subspace`: 和の結合律・可換律と零元（`AddCommMonoid`）だけで、
-  係数の性質は使わない。`matrix_sum_is_associative` は `AddSemigroup` の公理そのもの。
+  係数の性質は使わない。具体版の補助 `linear_combination_splits_off_last_term`（最後の項を分ける）と
+  `matrix_sum_is_associative`（和の結合律）は本文にブロックが無く、ここでは独立した宣言を置かずに、使う証明の中で
+  それぞれ `Fin.sum_univ_castSucc` と `add_assoc` の段として書く。
 - `linearly_independent_family_has_no_zero_element`: `1 ≠ 0`（`Nontrivial K`）が要る。零環では零元だけの族も
   線型独立になり、主張が崩れる。
 - `homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution`: **乗法の可換性は要らない**（`DivisionRing`）。
@@ -123,14 +125,6 @@ section AddCommMonoidLemmas
 
 variable {K : Type*} {V : Type*} [Semiring K] [AddCommMonoid V] [Module K V]
 
-/-- **`linear_combination_splits_off_last_term`**: `Σ_{t=1}^{p+1} c_t u_t = (Σ_{t=1}^{p} c_t u_t) + c_{p+1} u_{p+1}`。 -/
-theorem linear_combination_splits_off_last_term {p : ℕ} (c : Fin (p + 1) → K) (u : Fin (p + 1) → V) :
-    famLinComb c u = famLinComb (fun t => c t.castSucc) (fun t => u t.castSucc) + c (Fin.last p) • u (Fin.last p) :=
-  Fin.sum_univ_castSucc _                                    -- `def_linear_combination` と `def_finite_sum_of_matrices`
-
-/-- **`matrix_sum_is_associative`**（`V` の加法の結合律そのもの）。 -/
-theorem matrix_sum_is_associative (A B C : V) : (A + B) + C = A + (B + C) := add_assoc A B C
-
 /-- **`linear_combination_splits_into_two_blocks`**（`s` についての帰納法。`Fin.append` が人手の `v_t`・`v_{r+t}`）。 -/
 theorem linear_combination_splits_into_two_blocks {r : ℕ} :
     ∀ (s : ℕ) (c : Fin (r + s) → K) (v : Fin (r + s) → V),
@@ -142,11 +136,15 @@ theorem linear_combination_splits_into_two_blocks {r : ℕ} :
     simp only [famLinComb, Finset.univ_eq_empty, Finset.sum_empty, add_zero]
     rfl
   | s + 1, c, v => by
-    have h1 := linear_combination_splits_off_last_term (p := r + s) c v  -- `linear_combination_splits_off_last_term`（`p → r+s`）
+    -- 最後の項を分ける段（具体版の補助 `linear_combination_splits_off_last_term`）: `Fin.sum_univ_castSucc`
+    have hsplit : ∀ {q : ℕ} (c' : Fin (q + 1) → K) (u : Fin (q + 1) → V),
+        famLinComb c' u = famLinComb (fun t => c' t.castSucc) (fun t => u t.castSucc) + c' (Fin.last q) • u (Fin.last q) :=
+      fun _ _ => Fin.sum_univ_castSucc _
+    have h1 := hsplit (q := r + s) c v                              -- 最後の項を分ける（`q → r+s`）
     have h2 := linear_combination_splits_into_two_blocks s (fun t => c t.castSucc) (fun t => v t.castSucc) -- 帰納法の仮定
-    have h3 := linear_combination_splits_off_last_term (fun t => c (Fin.natAdd r t)) (fun t => v (Fin.natAdd r t))
+    have h3 := hsplit (fun t => c (Fin.natAdd r t)) (fun t => v (Fin.natAdd r t))  -- 最後の項を分ける（`q → s`）
     refine h1.trans ?_
-    rw [h2, matrix_sum_is_associative, h3]                          -- `matrix_sum_is_associative`・`linear_combination_splits_off_last_term` を右辺から左辺へ
+    rw [h2, add_assoc, h3]                                          -- 和の結合律（具体版の補助 `matrix_sum_is_associative`）と `h3` を右辺から左辺へ
     rfl                                                             -- 同じ添字の読み替え
 
 /-- **`linear_combination_of_subspace_elements_stays_in_subspace`**（`p` についての帰納法）。 -/
@@ -155,7 +153,7 @@ theorem linear_combination_of_subspace_elements_stays_in_subspace {U : Set V} (h
   | 0, c, u, _ => by
     simpa [famLinComb] using hU.zero_mem                          -- `def_linear_combination` の `p = 0` と `def_subspace` (i)
   | p + 1, c, u, hu => by
-    rw [linear_combination_splits_off_last_term]                   -- `linear_combination_splits_off_last_term`
+    rw [famLinComb, Fin.sum_univ_castSucc]                         -- 最後の項を分ける（具体版の補助 `linear_combination_splits_off_last_term`）
     exact hU.add_mem                                               -- `def_subspace` (ii)
       (linear_combination_of_subspace_elements_stays_in_subspace hU _ _ fun t => hu _)  -- 帰納法の仮定
       (hU.smul_mem _ (hu _))                                       -- `def_subspace` (iii)
@@ -268,7 +266,7 @@ theorem extending_independent_family_by_element_outside_span {p : ℕ} {u : Fin 
     (hu : FamLinIndep K u) (hx : ¬ FamIsLinComb K x u) :
     FamLinIndep K (Fin.snoc (α := fun _ => V) u x) := by
   intro c hc
-  rw [linear_combination_splits_off_last_term] at hc               -- `linear_combination_splits_off_last_term`
+  rw [famLinComb, Fin.sum_univ_castSucc] at hc                    -- 最後の項を分ける（具体版の補助 `linear_combination_splits_off_last_term`）
   simp only [Fin.snoc_castSucc, Fin.snoc_last] at hc
   set L := famLinComb (fun t => c t.castSucc) u with hL
   have hneg : c (Fin.last p) • x = -L := eq_neg_of_add_eq_zero_left (by rw [add_comm]; exact hc)

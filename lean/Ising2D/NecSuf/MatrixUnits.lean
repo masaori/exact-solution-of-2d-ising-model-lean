@@ -53,10 +53,21 @@ theorem single_mul_single_eq_ite [Fintype m] (i : l) (j k : m) (x : n) :
 
 /-- **単位元の分解の必要十分版**: `I = Σ_P E_{PP}`。
 
-mathlib の `Matrix.sum_single_one` の向きを人手証明に合わせただけ。 -/
+具体版 `Ising2D.one_eq_sum_E` と同じ手順で示す: 成分 `(P, Q)` を、和の成分と単位行列の成分
+（クロネッカーのデルタ）で計算し、和 `Σ_R (E_{RR})_{PQ}` のうち `R = P` の項だけが残ることを使う。
+係数について使うのは `0`・`1` と和だけ（半環）、添字について使うのは和が取れること（`Fintype`）と
+`R = P` の判定（`DecidableEq`）だけである。 -/
 theorem one_eq_sum_single [Fintype n] :
-    (1 : Matrix n n α) = ∑ P : n, Matrix.single P P (1 : α) :=
-  Matrix.sum_single_one.symm
+    (1 : Matrix n n α) = ∑ P : n, Matrix.single P P (1 : α) := by
+  have hE : ∀ A B P Q : n, Matrix.single A B (1 : α) P Q = if A = P ∧ B = Q then 1 else 0 :=
+    fun A B P Q => Matrix.single_apply A B 1 P Q
+  ext P Q
+  rw [Matrix.sum_apply, Matrix.one_apply, Finset.sum_eq_single P]
+  · rw [hE]
+    by_cases h : P = Q <;> simp [h]
+  · intro R _ hR
+    rw [hE, if_neg (fun hc => hR hc.1)]
+  · intro hP; exact absurd (Finset.mem_univ P) hP
 
 end MatrixUnits
 

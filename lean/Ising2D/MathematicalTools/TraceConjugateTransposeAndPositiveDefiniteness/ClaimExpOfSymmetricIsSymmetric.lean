@@ -30,13 +30,13 @@
   `mat_mult_associative` は `TensorPow M` での具体版 `mat_mult_associative_tensorPow`（`ClaimTensorPowMatMultAssociative.lean`）を引く。
 * 部分和の成分の式は、人手が `def_matrix_sum` を項の数についての帰納法で、`def_matrix_scalar_multiple` を各項へ当てはめて得ている段で、
   Lean は和とスカラー倍の成分の定義そのもの（mathlib の `Matrix.sum_apply`・`Matrix.smul_apply`）で閉じる。
-* `def_exp` (1) の「部分和が `exp(S)` へ収束する」は `matExp_hasSum`（項 `(m!)^{-1}S^m` の和）の部分和の収束で、
-  mathlib の部分和 `Σ_{m<N}` を `N → N+1` とずらして人手の `Σ_{m=0}^{N}` に合わせる。
+* `def_exp` (1) の「部分和 `Σ_{m=0}^{N}` が `exp(S)` へ収束する」は、`def_exp` の具体版 `matrix_exp_eq_limit_of_partial_sums` で引く。
   ノルムは mathlib の Frobenius ノルムで、`def_matrix_norm` の行列ノルムと値が一致する（`ClaimTransposePreservesMatrixNormAndLimits.lean` と同じ入れ方）。
   極限の段で `ℝ` へ脱出する（人手の主張に書いてある）。
 * 極限の一意性（人手 `matrix_norm_triangle_inequality` (4)）は、本文に Lean の具体版が無く、`ClaimSignFlipConjugation.lean` の
   `Uflip_conj_matExp` と同じく mathlib の `tendsto_nhds_unique` を引く。
 -/
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixProduct
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTransposePreservesMatrixNormAndLimits
@@ -185,9 +185,9 @@ theorem expPartialSum_transpose (S : TensorPow M) (hS : Sᵀ = S) (N : ℕ) :
 /-- **人手 `exp_of_symmetric_is_symmetric`**: `S^⊤ = S` なら `exp(S)^⊤ = exp(S)`。 -/
 theorem matExp_transpose_of_transpose_eq (S : TensorPow M) (hS : Sᵀ = S) :
     (matExp S)ᵀ = matExp S := by
-  -- `def_exp` (1): `E_N → exp(S)`（`matExp_hasSum` の部分和 `Σ_{m<N}` を `N → N+1` とずらす）
+  -- `def_exp` (1): `E_N → exp(S)`（具体版 `matrix_exp_eq_limit_of_partial_sums`）
   have hE : Tendsto (fun N => expPartialSum S N) atTop (𝓝 (matExp S)) :=
-    ((matExp_hasSum S).tendsto_sum_nat).comp (tendsto_add_atTop_nat 1)
+    matrix_exp_eq_limit_of_partial_sums S
   -- `transpose_preserves_matrix_limits`（`A_N → E_N`, `A → exp(S)`）: `E_N^⊤ → exp(S)^⊤`
   have hT := transpose_tendsto_tensorPow_from_fin (fun N => expPartialSum S N) (matExp S)
     (tendsto_iff_norm_sub_tendsto_zero.1 hE)
