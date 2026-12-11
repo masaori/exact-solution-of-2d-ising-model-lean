@@ -30,6 +30,8 @@ theorem tensorPow_trace_cyclic {M : ℕ} (hd : 1 ≤ Fintype.card (Conf M)) (A B
   -- 番号で読んだ成分の行列（Lean だけの段。本文の `A_{ik}` は Lean の `A (σ i) (σ k)`）
   let A' : Matrix (Fin n) (Fin n) ℂ := fun i k => A (σ i) (σ k)
   let B' : Matrix (Fin n) (Fin n) ℂ := fun i k => B (σ i) (σ k)
+  -- `Fin n` の行列に当てる `def_trace` の前提 `n ∈ ℤ_{≥1}`（Lean だけの段）
+  have hdn : 1 ≤ Fintype.card (Fin n) := card_fin_of_kronecker_numbering_at_least_one hd hord
   calc tensorPowTrace hd (A * B)
       = ∑ k : Fin n, (A * B) (σ k) (σ k) :=
         tensorPow_trace_eq_def_trace M hd n hord σ hσ _                      -- `def_trace`（`ν^{-1}` で番号へ移す）
@@ -38,9 +40,9 @@ theorem tensorPow_trace_cyclic {M : ℕ} (hd : 1 ≤ Fintype.card (Conf M)) (A B
     _ = ∑ k : Fin n, (A' * B') k k :=
         Finset.sum_congr rfl fun k _ => (matrix_mul_apply_sum A' B' k k).symm
                                                                           -- `mat_mult`（`Mat(n, ℂ)` の成分へ戻す）
-    _ = (A' * B').trace := (trace_eq_sum_diag _).symm                     -- `def_trace`
-    _ = (B' * A').trace := trace_cyclic A' B'                             -- `trace_basic_properties` (2)（`Mat(n, ℂ)`）
-    _ = ∑ k : Fin n, (B' * A') k k := trace_eq_sum_diag _                 -- `def_trace`
+    _ = tensorPowTrace hdn (A' * B') := (trace_eq_sum_diag hdn _).symm    -- `def_trace`
+    _ = tensorPowTrace hdn (B' * A') := trace_cyclic hdn A' B'            -- `trace_basic_properties` (2)（`Mat(n, ℂ)`）
+    _ = ∑ k : Fin n, (B' * A') k k := trace_eq_sum_diag hdn _             -- `def_trace`
     _ = ∑ k : Fin n, ∑ j : Fin n, B (σ k) (σ j) * A (σ j) (σ k) :=
         Finset.sum_congr rfl fun k _ => matrix_mul_apply_sum B' A' k k    -- `mat_mult`
     _ = ∑ k : Fin n, (B * A) (σ k) (σ k) :=

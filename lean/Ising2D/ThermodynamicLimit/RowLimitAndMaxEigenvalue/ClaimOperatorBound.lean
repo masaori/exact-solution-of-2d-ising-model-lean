@@ -13,6 +13,8 @@
 本文の `W_ℝ` に当てたものは `PhysicalPartitionFunctionSandwich.lean` の `rayleigh_bounds_operator_norm_pow_physical` である。
 
 人手の主張の冒頭の `d := 2_ℤ^{M_col}`（行列の大きさ・ベクトルの次元・有限和の上端）は、ここでは任意の有限型の添字 `n` で受ける。
+`d ∈ ℤ_{≥1}`（`def_real_bilinear_value`・`def_rayleigh_sup` の前提）は `hn : 1 ≤ Fintype.card n` で受け、`x^⊤W_ℝy` は前提つきの
+`realBilinearValue hn x W y`、`c(M_col)` は `rayleighSup hn W` と書く。
 具体的な `W` に当てるときの添字は `Conf M` で、`d = 2_ℤ^M` に当たるのは `ℕ` の等式 `card_conf_nat`、`d ∈ ℤ_{≥1}` は人手 `power_of_two_in_integers_is_at_least_one` である。
 
 人手の行と Lean の対応:
@@ -42,8 +44,8 @@ open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
 
 /-- **人手 `rayleigh_bounds_operator_norm` の一つ目の鎖 6 行**: `y := W_ℝx` について `‖W_ℝx‖^2 = y^⊤W_ℝx`。 -/
-theorem vecNorm_mulVec_sq_eq_bilinear (W : Matrix n n ℝ) (x : n → ℝ) :
-    vecNorm (W *ᵥ x) ^ 2 = (W *ᵥ x) ⬝ᵥ W *ᵥ x := by
+theorem vecNorm_mulVec_sq_eq_bilinear (hn : 1 ≤ Fintype.card n) (W : Matrix n n ℝ) (x : n → ℝ) :
+    vecNorm (W *ᵥ x) ^ 2 = realBilinearValue hn (W *ᵥ x) W x := by
   set y := W *ᵥ x with hy                                                     -- 置き方 `y := W_ℝx`（成分 `y_k = Σ_l (W_ℝ)_kl x_l`、`def_real_matrix_vector_product`）
   calc vecNorm (W *ᵥ x) ^ 2
       = vecNorm y ^ 2 := rfl                                                  -- 1 行目: `y := W_ℝx`
@@ -53,25 +55,25 @@ theorem vecNorm_mulVec_sq_eq_bilinear (W : Matrix n n ℝ) (x : n → ℝ) :
     _ = ∑ k, y k * ∑ l, W k l * x l := by rw [hy]; rfl                        -- 4 行目: `y = W_ℝx` の成分（`def_real_matrix_vector_product`）
     _ = ∑ k, ∑ l, y k * W k l * x l := by
         simp only [Finset.mul_sum, mul_assoc]                                 -- 5 行目: 分配律と乗法の結合律
-    _ = y ⬝ᵥ W *ᵥ x := (dotProduct_mulVec_eq_real_bilinear_value y x W).symm  -- 6 行目: `def_real_bilinear_value`（`x → y`、`y → x`）
+    _ = realBilinearValue hn y W x := (realBilinearValue_apply hn y x W).symm  -- 6 行目: `def_real_bilinear_value`（`x → y`、`y → x`）
 
 /-- **`‖W_ℝx‖ ≤ c(M)‖x‖`**（人手証明 `rayleigh_bounds_operator_norm` の前半。鎖を人手と同じ順に書いた具体版）。 -/
 theorem rayleigh_bounds_operator_norm {W : Matrix n n ℝ}
     {hn : 1 ≤ Fintype.card n} (hW : RealMatrixIsSymmetric hn W)
-    (hpsd : ∀ u : n → ℝ, 0 ≤ u ⬝ᵥ W *ᵥ u) (hc : 0 < rayleighSup W) (x : n → ℝ) :
-    vecNorm (W *ᵥ x) ≤ rayleighSup W * vecNorm x := by
-  set c := rayleighSup W with hcdef                                           -- `c := c(M_col) ∈ ℝ_{>0}`（`def_rayleigh_sup`。仮定 `hc`）
+    (hpsd : ∀ u : n → ℝ, 0 ≤ realBilinearValue hn u W u) (hc : 0 < rayleighSup hn W) (x : n → ℝ) :
+    vecNorm (W *ᵥ x) ≤ rayleighSup hn W * vecNorm x := by
+  set c := rayleighSup hn W with hcdef                                           -- `c := c(M_col) ∈ ℝ_{>0}`（`def_rayleigh_sup`。仮定 `hc`）
   set y := W *ᵥ x with hy                                                     -- `y := W_ℝx`
-  have hRx : x ⬝ᵥ W *ᵥ x ≤ c * vecNorm x ^ 2 := by
+  have hRx : realBilinearValue hn x W x ≤ c * vecNorm x ^ 2 := by
     rw [vecNorm_sq]; exact quad_le_rayleighSup_mul x                          -- `def_rayleigh_sup` の `x^⊤W_ℝx ≤ c‖x‖^2`
-  have hRy : y ⬝ᵥ W *ᵥ y ≤ c * vecNorm y ^ 2 := by
+  have hRy : realBilinearValue hn y W y ≤ c * vecNorm y ^ 2 := by
     rw [vecNorm_sq]; exact quad_le_rayleighSup_mul y                          -- 同じ評価（`x → y`）
   have h4 : vecNorm y ^ 4 ≤ c ^ 2 * vecNorm x ^ 2 * vecNorm y ^ 2 :=
     calc vecNorm y ^ 4
         = (vecNorm y ^ 2) ^ 2 := by rw [← pow_mul]                            -- 1 行目: 冪の指数法則
-      _ = (y ⬝ᵥ W *ᵥ x) ^ 2 := by rw [vecNorm_mulVec_sq_eq_bilinear]          -- 2 行目: 一つ目の鎖
-      _ ≤ (x ⬝ᵥ W *ᵥ x) * (y ⬝ᵥ W *ᵥ y) := psd_cauchy_schwarz hW hpsd x y     -- 3 行目: `psd_cauchy_schwarz`（`P → W_ℝ`）
-      _ ≤ (c * vecNorm x ^ 2) * (y ⬝ᵥ W *ᵥ y) :=
+      _ = (realBilinearValue hn y W x) ^ 2 := by rw [vecNorm_mulVec_sq_eq_bilinear hn]          -- 2 行目: 一つ目の鎖
+      _ ≤ (realBilinearValue hn x W x) * (realBilinearValue hn y W y) := psd_cauchy_schwarz hW hpsd x y     -- 3 行目: `psd_cauchy_schwarz`（`P → W_ℝ`）
+      _ ≤ (c * vecNorm x ^ 2) * (realBilinearValue hn y W y) :=
           mul_le_mul_of_nonneg_right hRx (hpsd y)                             -- 4 行目: `x^⊤W_ℝx ≤ c‖x‖^2` と `0 ≤ y^⊤W_ℝy`
       _ ≤ (c * vecNorm x ^ 2) * (c * vecNorm y ^ 2) :=
           mul_le_mul_of_nonneg_left hRy
@@ -93,8 +95,8 @@ theorem rayleigh_bounds_operator_norm {W : Matrix n n ℝ}
 /-- **`‖(W_ℝ)^k x‖ ≤ c(M)^k ‖x‖`**（人手証明の帰納法の部分。`k = 0` の 3 行と帰納法の 5 行）。 -/
 theorem rayleigh_bounds_operator_norm_pow {W : Matrix n n ℝ}
     {hn : 1 ≤ Fintype.card n} (hW : RealMatrixIsSymmetric hn W)
-    (hpsd : ∀ u : n → ℝ, 0 ≤ u ⬝ᵥ W *ᵥ u) (hc : 0 < rayleighSup W) (k : ℕ) (x : n → ℝ) :
-    vecNorm (W ^ k *ᵥ x) ≤ rayleighSup W ^ k * vecNorm x := by
+    (hpsd : ∀ u : n → ℝ, 0 ≤ realBilinearValue hn u W u) (hc : 0 < rayleighSup hn W) (k : ℕ) (x : n → ℝ) :
+    vecNorm (W ^ k *ᵥ x) ≤ rayleighSup hn W ^ k * vecNorm x := by
   induction k generalizing x with
   | zero =>
       exact le_of_eq <|
@@ -103,16 +105,16 @@ theorem rayleigh_bounds_operator_norm_pow {W : Matrix n n ℝ}
           _ = vecNorm x := by
               rw [real_identity_matrix_is_left_unit_of_real_matrix_vector_product x]
                                                                               -- 2 行目: `real_identity_matrix_is_left_unit_of_real_matrix_vector_product`
-          _ = rayleighSup W ^ 0 * vecNorm x := by rw [pow_zero, one_mul]      -- 3 行目: `c^0 = 1`
+          _ = rayleighSup hn W ^ 0 * vecNorm x := by rw [pow_zero, one_mul]      -- 3 行目: `c^0 = 1`
   | succ k ih =>
       calc vecNorm (W ^ (k + 1) *ᵥ x)
           = vecNorm ((W ^ k * W) *ᵥ x) := by rw [pow_succ]                    -- 1 行目: `def_matrix_power` の `A^{m+1} := A^mA`（積は `def_real_matrix_product`）
         _ = vecNorm (W ^ k *ᵥ (W *ᵥ x)) := by
             rw [real_matrix_vector_product_is_associative (W ^ k) W x]       -- 2 行目: `real_matrix_vector_product_is_associative`（`P → (W_ℝ)^k`, `Q → W_ℝ`）
-        _ ≤ rayleighSup W ^ k * vecNorm (W *ᵥ x) := ih (W *ᵥ x)               -- 3 行目: 帰納法の仮定を `W_ℝx` に適用
-        _ ≤ rayleighSup W ^ k * (rayleighSup W * vecNorm x) :=
+        _ ≤ rayleighSup hn W ^ k * vecNorm (W *ᵥ x) := ih (W *ᵥ x)               -- 3 行目: 帰納法の仮定を `W_ℝx` に適用
+        _ ≤ rayleighSup hn W ^ k * (rayleighSup hn W * vecNorm x) :=
             mul_le_mul_of_nonneg_left (rayleigh_bounds_operator_norm hW hpsd hc x)
               (pow_nonneg hc.le k)                                            -- 4 行目: `‖W_ℝx‖ ≤ c‖x‖` と `c^k ≥ 0`
-        _ = rayleighSup W ^ (k + 1) * vecNorm x := by ring                    -- 5 行目: 冪の指数法則と乗法の結合律
+        _ = rayleighSup hn W ^ (k + 1) * vecNorm x := by ring                    -- 5 行目: 冪の指数法則と乗法の結合律
 
 end Ising2D

@@ -11,7 +11,9 @@
 と、上限が定まること（`𝓡_+` が空でなく上に有界であること）。`W_ℝ` は `def_W_real` の実数の行列、
 `ε_ℝ` は `def_epsilon_real` の実数の行列、
 `xᵀW_ℝx` は `def_real_bilinear_value` の実数の値で、`def_rayleigh_sup` の `𝓡` の元と同じ式である。
-Lean の `x ⬝ᵥ W *ᵥ x` を人手の和の形へ開くのは `dotProduct_mulVec_eq_real_bilinear_value`
+Lean では前提つきの `realBilinearValue hd x W x`（本文の定義の前提 `n ∈ ℤ_{≥1}` を、添字の型の元の個数が 1 以上であることの証明 `hd` で受ける。
+Ising の `Conf M` では `card_conf_is_at_least_one`（`power_of_two_in_integers_is_at_least_one`））で、`𝓡_+`・`c_+(M)` も `hd` を引数に取る。
+それを人手の和の形へ開くのは `realBilinearValue_apply`
 （`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/RealMatrixBilinearFormAndNorm.lean`）である。
 Lean の `evenSectorSet W ε` は実数の行列 `W`・`ε` を受け取り、Ising では `W := physicalSymTransferR`
 （`W_ℝ` の具体形。`physicalSymTransferR_eq_realMatrixOfRealEntries`）、`ε := epsilonR M`
@@ -61,6 +63,7 @@ Lean の `evenSectorSet W ε` は実数の行列 `W`・`ε` を受け取り、Is
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.DefinitionRayleighSup
+import Ising2D.PartitionFunction.ProjectionAndJordanWigner.PhysicalSymTransferBridge
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonIsRealSymmetric
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealFixedVectorIffInclusionInEvenEigenvectors
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerProductRuleOnVectors
@@ -92,27 +95,29 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- **人手本文 `def_sector_rayleigh_sup` の `𝓡_+`**:
 `{xᵀW_ℝx | x ∈ ℝ^{2^M}, ε_ℝx = x, ‖x‖ = 1}`。 -/
-def evenSectorSet (W ε : Matrix n n ℝ) : Set ℝ :=
-  {r | ∃ x : n → ℝ, ε *ᵥ x = x ∧ vecNorm x = 1 ∧ r = x ⬝ᵥ W *ᵥ x}
+def evenSectorSet (hd : 1 ≤ Fintype.card n) (W ε : Matrix n n ℝ) : Set ℝ :=
+  {r | ∃ x : n → ℝ, ε *ᵥ x = x ∧ vecNorm x = 1 ∧ r = realBilinearValue hd x W x}
 
 /-- **人手本文 `def_sector_rayleigh_sup` の `c_+(M) := sup 𝓡_+`**。 -/
-noncomputable def evenSectorRayleighSup (W ε : Matrix n n ℝ) : ℝ := sSup (evenSectorSet W ε)
+noncomputable def evenSectorRayleighSup (hd : 1 ≤ Fintype.card n) (W ε : Matrix n n ℝ) : ℝ :=
+  sSup (evenSectorSet hd W ε)
 
 /-- 人手の「`𝓡_+` の元 `xᵀW_ℝx` は、`x ∈ ℝ^{2^M}`、`‖x‖ = 1` なので同じ式で `𝓡` の元」（`𝓡_+ ⊆ 𝓡`）。 -/
-theorem evenSectorSet_subset (W ε : Matrix n n ℝ) : evenSectorSet W ε ⊆ rayleighSet W := by
+theorem evenSectorSet_subset (hd : 1 ≤ Fintype.card n) (W ε : Matrix n n ℝ) :
+    evenSectorSet hd W ε ⊆ rayleighSet hd W := by
   rintro r ⟨x, _, hx, rfl⟩
   exact ⟨x, hx, rfl⟩
 
 /-- 人手の「`𝓡_+` は上に有界」（`𝓡_+ ⊆ 𝓡` と `𝓡` の有界性）。`W` に仮定を置かない。 -/
-theorem evenSectorSet_bddAbove (W ε : Matrix n n ℝ) :
-    BddAbove (evenSectorSet W ε) :=
-  (rayleighSet_bddAbove W).mono (evenSectorSet_subset W ε)
+theorem evenSectorSet_bddAbove (hd : 1 ≤ Fintype.card n) (W ε : Matrix n n ℝ) :
+    BddAbove (evenSectorSet hd W ε) :=
+  (rayleighSet_bddAbove hd W).mono (evenSectorSet_subset hd W ε)
 
 /-- 偶セクターの単位ベクトルに対する `xᵀW_ℝx ≤ c_+(M)`（上限の定義そのもの）。 -/
-theorem le_evenSectorRayleighSup {W : Matrix n n ℝ} {ε : Matrix n n ℝ} {x : n → ℝ}
+theorem le_evenSectorRayleighSup {hd : 1 ≤ Fintype.card n} {W : Matrix n n ℝ} {ε : Matrix n n ℝ} {x : n → ℝ}
     (hx : ε *ᵥ x = x) (hx1 : vecNorm x = 1) :
-    x ⬝ᵥ W *ᵥ x ≤ evenSectorRayleighSup W ε :=
-  le_csSup (evenSectorSet_bddAbove W ε) ⟨x, hx, hx1, rfl⟩
+    realBilinearValue hd x W x ≤ evenSectorRayleighSup hd W ε :=
+  le_csSup (evenSectorSet_bddAbove hd W ε) ⟨x, hx, hx1, rfl⟩
 
 end General
 
@@ -321,9 +326,16 @@ theorem vecNorm_evenUnit : vecNorm (evenUnit M) = 1 := by
 
 /-- **人手 `def_sector_rayleigh_sup` の「`𝓡_+ ≠ ∅`」**: `(x^{(+)})ᵀW_ℝx^{(+)} ∈ 𝓡_+`。 -/
 theorem evenSectorSet_epsilonR_nonempty (W : Matrix (Conf M) (Conf M) ℝ) :
-    (evenSectorSet W (epsilonR M)).Nonempty := by
+    (evenSectorSet (card_conf_is_at_least_one M) W (epsilonR M)).Nonempty := by
   cases M with
   | zero => exact ⟨_, evenUnit 0, epsilonR_zero_mulVec_evenUnit, vecNorm_evenUnit, rfl⟩
   | succ n => exact ⟨_, evenUnit (n + 1), epsilonR_mulVec_evenUnit n, vecNorm_evenUnit, rfl⟩
+
+/-- **人手 `def_sector_rayleigh_sup` の `c_+(M_col)`**（本文の `W_ℝ`（`def_W_real`）と `ε_ℝ`（`def_epsilon_real`）についての上限）:
+`c_+(M_col) := sup{x^⊤W_ℝx | x ∈ ℝ^{2^{M_col}}, ε_ℝx = x, ‖x‖ = 1}`。本文の定義は、`2_ℤ^{M_col} ∈ ℤ_{≥1}` を定義の中で
+`power_of_two_in_integers_is_at_least_one` で満たす。Lean でも前提 `hd` を `card_conf_is_at_least_one` で定義の中で満たすので、
+`c_+(M_col)` を使う主張は前提を引かない。 -/
+noncomputable def physicalEvenSectorRayleighSup (M : ℕ) (K1 K2 : ℝ) : ℝ :=
+  evenSectorRayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M K1 K2) (epsilonR M)
 
 end Ising2D

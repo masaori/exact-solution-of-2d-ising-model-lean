@@ -34,7 +34,7 @@ theorem sectorRayleighSup_eq_sectorRayleighSup_necSuf (W ε : Matrix n n ℝ) (s
 theorem sector_decomposition_of_rayleigh_sup_of_necSuf {W ε : Matrix n n ℝ}
     (hpsd : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (hε : ε.IsSymm) (hεε : ε * ε = 1)
     (hcomm : ε * W = W * ε) :
-    rayleighSup W = max (sectorRayleighSup W ε 1) (sectorRayleighSup W ε (-1)) := by
+    rayleighSup Fintype.card_pos W = max (sectorRayleighSup W ε 1) (sectorRayleighSup W ε (-1)) := by
   rw [rayleighSup_eq_rayleighSup_necSuf, sectorRayleighSup_eq_sectorRayleighSup_necSuf,
     sectorRayleighSup_eq_sectorRayleighSup_necSuf]
   exact NecSuf.sector_decomposition_of_rayleigh_sup' hpsd hε hεε hcomm

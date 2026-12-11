@@ -59,13 +59,13 @@ def sectorSet (W ε : Matrix n n ℝ) (s : ℝ) : Set ℝ :=
 noncomputable def sectorRayleighSup (W ε : Matrix n n ℝ) (s : ℝ) : ℝ := sSup (sectorSet W ε s)
 
 /-- `s = 1` の集合は本文 `def_sector_rayleigh_sup` の `𝓡_+`。 -/
-theorem sectorSet_one_eq (W ε : Matrix n n ℝ) : sectorSet W ε 1 = evenSectorSet W ε := by
+theorem sectorSet_one_eq (W ε : Matrix n n ℝ) : sectorSet W ε 1 = evenSectorSet Fintype.card_pos W ε := by
   ext r
-  simp only [sectorSet, evenSectorSet, one_smul, Set.mem_setOf_eq]
+  simp only [sectorSet, evenSectorSet, realBilinearValue, one_smul, Set.mem_setOf_eq]
 
 /-- `s = 1` の上限は本文 `def_sector_rayleigh_sup` の `c_+(M)`。 -/
 theorem sectorRayleighSup_one_eq (W ε : Matrix n n ℝ) :
-    sectorRayleighSup W ε 1 = evenSectorRayleighSup W ε := by
+    sectorRayleighSup W ε 1 = evenSectorRayleighSup Fintype.card_pos W ε := by
   rw [sectorRayleighSup, evenSectorRayleighSup, sectorSet_one_eq]
 
 /-- **(1) `W` は `F^{(±)}` を保つ**（ノートの証明 (1) の後半）。 -/
@@ -87,24 +87,24 @@ theorem sector_smul {ε : Matrix n n ℝ} {s c : ℝ} {x : n → ℝ} (hx : ε *
   rw [Matrix.mulVec_smul, hx, smul_comm]
 
 theorem sectorSet_subset (W ε : Matrix n n ℝ) (s : ℝ) :
-    sectorSet W ε s ⊆ rayleighSet W := by
+    sectorSet W ε s ⊆ rayleighSet Fintype.card_pos W := by
   rintro r ⟨x, _, hx, rfl⟩
   exact ⟨x, hx, rfl⟩
 
 theorem sectorSet_bddAbove (W ε : Matrix n n ℝ) (s : ℝ) :
     BddAbove (sectorSet W ε s) :=
-  (rayleighSet_bddAbove W).mono (sectorSet_subset W ε s)
+  (rayleighSet_bddAbove Fintype.card_pos W).mono (sectorSet_subset W ε s)
 
 theorem sectorRayleighSup_le {W : Matrix n n ℝ}
     (hpsd : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (ε : Matrix n n ℝ) (s : ℝ) :
-    sectorRayleighSup W ε s ≤ rayleighSup W := by
+    sectorRayleighSup W ε s ≤ rayleighSup Fintype.card_pos W := by
   rcases Set.eq_empty_or_nonempty (sectorSet W ε s) with hemp | hne
   · rw [sectorRayleighSup, hemp, Real.sSup_empty]
     obtain ⟨i⟩ := (inferInstance : Nonempty n)
-    exact le_trans (hpsd (Pi.single i 1)) (le_rayleighSup (W := W) (vecNorm_single i))
+    exact le_trans (hpsd (Pi.single i 1)) (le_rayleighSup (hd := Fintype.card_pos) (W := W) (vecNorm_single i))
   · refine csSup_le hne ?_
     intro r hr
-    exact le_csSup (rayleighSet_bddAbove W) (sectorSet_subset W ε s hr)
+    exact le_csSup (rayleighSet_bddAbove Fintype.card_pos W) (sectorSet_subset W ε s hr)
 
 /-- セクター内の任意のベクトルに対する `xᵀWx ≤ c_s ‖x‖²`。 -/
 theorem sector_quad_le {W : Matrix n n ℝ} {ε : Matrix n n ℝ} {s : ℝ} {x : n → ℝ}
@@ -124,7 +124,7 @@ theorem sector_quad_le {W : Matrix n n ℝ} {ε : Matrix n n ℝ} {s : ℝ} {x :
       ⟨c • x, sector_smul hx, vecNorm_eq_one_of_vecNormSq_eq_one hunit, rfl⟩
     have hle : (c • x) ⬝ᵥ W *ᵥ (c • x) ≤ sectorRayleighSup W ε s :=
       le_csSup (sectorSet_bddAbove W ε s) hmem
-    rw [quad_smul, hc2] at hle
+    rw [show (c • x) ⬝ᵥ W *ᵥ (c • x) = c ^ 2 * (x ⬝ᵥ W *ᵥ x) from quad_smul Fintype.card_pos W c x, hc2] at hle
     calc x ⬝ᵥ W *ᵥ x = a * (a⁻¹ * (x ⬝ᵥ W *ᵥ x)) := by field_simp
       _ ≤ a * sectorRayleighSup W ε s := mul_le_mul_of_nonneg_left hle ha.le
       _ = sectorRayleighSup W ε s * a := by ring
@@ -163,10 +163,10 @@ theorem projMinus_mulVec_eigen {ε : Matrix n n ℝ} (hεε : ε * ε = 1) (x : 
 theorem sector_decomposition_of_rayleigh_sup {W ε : Matrix n n ℝ}
     (hpsd : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (hε : ε.IsSymm) (hεε : ε * ε = 1)
     (hcomm : ε * W = W * ε) :
-    rayleighSup W = max (sectorRayleighSup W ε 1) (sectorRayleighSup W ε (-1)) := by
+    rayleighSup Fintype.card_pos W = max (sectorRayleighSup W ε 1) (sectorRayleighSup W ε (-1)) := by
   refine le_antisymm ?_ ?_
   · -- `c(M) ≤ max(c₊, c₋)`
-    refine csSup_le (rayleighSet_nonempty W) ?_
+    refine csSup_le (rayleighSet_nonempty Fintype.card_pos W) ?_
     rintro r ⟨x, hx, rfl⟩
     set xp := projPlus ε *ᵥ x with hxp
     set xm := projMinus ε *ᵥ x with hxm

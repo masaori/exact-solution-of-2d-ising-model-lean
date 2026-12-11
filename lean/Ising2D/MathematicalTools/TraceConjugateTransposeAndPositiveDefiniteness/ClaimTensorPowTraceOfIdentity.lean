@@ -26,6 +26,8 @@ namespace Ising2D
 theorem tensorPow_trace_identity_eq_sum_one (M : ℕ) (hd : 1 ≤ Fintype.card (Conf M)) :
     tensorPowTrace hd (1 : TensorPow M) = ∑ _l : Conf M, (1 : ℂ) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M     -- `def_inverse_of_kronecker_numbering`
+  -- `Fin n` の行列に当てる `def_trace` の前提 `n ∈ ℤ_{≥1}`（Lean だけの段）
+  have hdn : 1 ≤ Fintype.card (Fin n) := card_fin_of_kronecker_numbering_at_least_one hd hord
   calc tensorPowTrace hd (1 : TensorPow M)
       = ∑ k : Fin n, (1 : TensorPow M) (σ k) (σ k) :=
         tensorPow_trace_eq_def_trace M hd n hord σ hσ 1                      -- `def_trace`（`ν^{-1}` で番号へ移す）
@@ -34,8 +36,8 @@ theorem tensorPow_trace_identity_eq_sum_one (M : ℕ) (hd : 1 ≤ Fintype.card (
                                                                           -- `def_identity_matrix`
     _ = ∑ k : Fin n, (1 : Matrix (Fin n) (Fin n) ℂ) k k :=
         Finset.sum_congr rfl fun k _ => (identity_matrix_apply k k).symm  -- `def_identity_matrix`（`Mat(n, ℂ)` の成分へ戻す）
-    _ = (1 : Matrix (Fin n) (Fin n) ℂ).trace := (trace_eq_sum_diag _).symm   -- `def_trace`
-    _ = ∑ _k : Fin n, (1 : ℂ) := trace_identity_eq_sum_one n              -- `trace_basic_properties` (3)（`Mat(n, ℂ)`）
+    _ = tensorPowTrace hdn (1 : Matrix (Fin n) (Fin n) ℂ) := (trace_eq_sum_diag hdn _).symm   -- `def_trace`
+    _ = ∑ _k : Fin n, (1 : ℂ) := trace_identity_eq_sum_one n hdn          -- `trace_basic_properties` (3)（`Mat(n, ℂ)`）
     _ = ∑ _l : Conf M, (1 : ℂ) :=
         (finset_sum_conf_complex_eq_finite_sum_over_multi_indices M n hord σ hσ (fun _ => (1 : ℂ))).symm
                                                                           -- `def_finite_sum_of_complex_numbers_over_multi_indices`

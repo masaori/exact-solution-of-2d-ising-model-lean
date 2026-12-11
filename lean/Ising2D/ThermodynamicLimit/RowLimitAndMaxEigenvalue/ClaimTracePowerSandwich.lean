@@ -129,14 +129,14 @@ theorem trace_of_power_pos (n : ℕ) : 0 < ∑ k, (realMatrixOfRealEntries W hW.
         moment_le_trace_of_power W hW hmlc he n                      -- 【単位ベクトルでの評価】の `m_n ≤ T`
 
 /-- **人手【上限への移行】**: `n ≥ 1` について `c^n ≤ T`（`c := c(M_col)`、`T := Σ_k ((W_ℝ)^n)_kk`）を背理法で示す。 -/
-theorem rayleighSup_pow_le_trace_of_power (hcpos : 0 < rayleighSup (realMatrixOfRealEntries W hW.1))
+theorem rayleighSup_pow_le_trace_of_power (hcpos : 0 < rayleighSup hd (realMatrixOfRealEntries W hW.1))
     (hR : ∀ x : Conf M → ℝ, vecNorm x = 1 → 0 < realBilinearValue hd x (realMatrixOfRealEntries W hW.1) x)
     {n : ℕ} (hn : 1 ≤ n) :
-    rayleighSup (realMatrixOfRealEntries W hW.1) ^ n
+    rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ n
       ≤ ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k := by
   haveI : Nonempty (Conf M) := Fintype.card_pos_iff.mp hd
   set WR := realMatrixOfRealEntries W hW.1 with hWR
-  set c := rayleighSup WR with hcdef
+  set c := rayleighSup hd WR with hcdef
   set T := ∑ k, (WR ^ n) k k with hT
   have hc : 0 < c := hcpos                                                  -- `c ∈ ℝ_{>0}`（`def_rayleigh_sup`）
   have hTpos : 0 < T := trace_of_power_pos W hW hmlc n               -- `T ≥ m_n > 0`
@@ -165,7 +165,7 @@ theorem rayleighSup_pow_le_trace_of_power (hcpos : 0 < rayleighSup (realMatrixOf
           nlinarith                                                         -- `n ≥ 1` なので `0 < n^{-1} ≤ 1` と `c > 0`
   have hrpos : 0 < r := by rw [hr]; linarith                                -- `r = c − δ > 0`
   obtain ⟨t, ⟨x, hx1, rfl⟩, hrt⟩ :=
-    exists_lt_of_lt_csSup (rayleighSet_nonempty WR) hrc                     -- `r < c = sup 𝓡` で、上限は最小の上界なので `r` は `𝓡` の上界でない
+    exists_lt_of_lt_csSup (rayleighSet_nonempty hd WR) hrc                     -- `r < c = sup 𝓡` で、上限は最小の上界なので `r` は `𝓡` の上界でない
   have htpos : 0 < realBilinearValue hd x WR x := hR x hx1                                 -- `t ∈ 𝓡 ⊆ ℝ_{>0}`（`def_rayleigh_sup`）
   have hcomp_t := power_comparison_of_positive_reals hrpos htpos hrt hn
   have hcomp_c := power_comparison_of_positive_reals hrpos hc hrc hn

@@ -1,4 +1,6 @@
 2026-12-11: 負セクターのトレースの具体版に行列の大きさが1以上である前提を渡し、本文の対応する証明に整数冪の下限の根拠を明記した。
+2026-12-11: 前提つきの `realBilinearValue`・`tensorPowTrace` を添字が一般の有限型の定義にし、一般の有限型の x^⊤Py の主張（Rayleigh 上限・道具の主張ほか）と `trace_of_idempotent` をそれで書いた。本文の c(M_col)・c_+(M_col) に当たる物理の定義 `physicalRayleighSup`・`physicalEvenSectorRayleighSup` を置き、c(M) を使うだけの主張はそれで書いた。本文の仮定の抜け 3 か所に `power_of_two_in_integers_is_at_least_one` の引用を足した。次回: 前提つきの定義を当てる行の残りは `CheckFermiInput.lean` の 2 か所。
+
 2026-12-11: 熱力学極限の部の Conf M の上の途中の補題と `momentWReal` の本体の x^⊤Py を前提つきの `realBilinearValue` で書き、固有値の部に足したトレースの引用に 2^{M_col} = 2_ℤ^{M_col} の橋渡しを足した。前提つきの定義を当てる行の残りは、一般の有限型の x^⊤Py と `trace_of_idempotent`（どちらも上流のファイル）。
 
 2026-12-11: 整数運動量の γ₂(θ) ≠ 0 の Step 1 で a(θ) ≠ 0 を示す具体版を独立させた。直後の零点の必要条件の証明は a(θ)b(θ)=1 を直接使うため、この補助主張を後続へ接続せず、状態台帳に理由を記録した。

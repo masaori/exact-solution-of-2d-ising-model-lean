@@ -67,13 +67,18 @@ variable {M : ℕ}
 `lim = a` を出す段である。 -/
 theorem onsager_limit_in_N_row_physical {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2) {m : ℕ} (hm : 2 ≤ m) :
     Tendsto (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (partitionFunction N m K1 K2))
-        atTop (𝓝 (1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m K1 K2))))
+        atTop (𝓝 (1 / (m : ℝ) * Real.log (physicalRayleighSup m K1 K2)))
       ∧ limUnder atTop (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (partitionFunction N m K1 K2))
-        = 1 / (m : ℝ) * Real.log (rayleighSup (physicalSymTransferR m K1 K2)) := by
-  have hlim := limit_of_log_Z_in_N_row hm
-    (rayleighSup_physicalSymTransferR_pos K1 hK2)                               -- `def_rayleigh_sup` より `c > 0`
-    (fun _ hN => (partition_function_sandwich_physical (M := m) hK1 hK2 hN).1)
-    (fun _ hN => (partition_function_sandwich_physical (M := m) hK1 hK2 hN).2)
+        = 1 / (m : ℝ) * Real.log (physicalRayleighSup m K1 K2) := by
+  have hc : 0 < physicalRayleighSup m K1 K2 :=
+    rayleighSup_physicalSymTransferR_pos K1 hK2                                 -- `def_rayleigh_sup` より `c > 0`
+  have hsand : ∀ N : ℕ, 1 ≤ N →
+      physicalRayleighSup m K1 K2 ^ N ≤ partitionFunction N m K1 K2
+        ∧ partitionFunction N m K1 K2 ≤ 2 ^ m * physicalRayleighSup m K1 K2 ^ N :=
+    fun _ hN => partition_function_sandwich_physical hK1 hK2 hN               -- `partition_function_sandwich`
+  have hlim := limit_of_log_Z_in_N_row hm (c := physicalRayleighSup m K1 K2)
+    (Z := fun N : ℕ => partitionFunction N m K1 K2) hc
+    (fun N hN => (hsand N hN).1) (fun N hN => (hsand N hN).2)
   -- 極限は `scalar_limit_is_unique` により一つに定まるので、`lim` の値は `a`
   exact ⟨hlim, real_scalar_limit_is_unique (tendsto_nhds_limUnder ⟨_, hlim⟩) hlim⟩
 
@@ -82,30 +87,30 @@ theorem onsager_limit_in_N_row_physical {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < 
 `c(M_col)^{N_row} ≤ Z ≤ 2^{M_col} c(M_col)^{N_row}`、`(1/(M_col N_row)) log Z → (1/M_col) log c(M_col)`（極限の値も同じ）。 -/
 theorem partition_function_sandwich_and_limit_in_N_row {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2)
     (hM : 2 ≤ M) :
-    0 < rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+    0 < rayleighSup (card_conf_is_at_least_one M) (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
           (physicalSymTransferC_hasRealEntries K1 hK2))
       ∧ (∀ Nrow : ℕ, 1 ≤ Nrow →
-          rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+          rayleighSup (card_conf_is_at_least_one M) (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
               (physicalSymTransferC_hasRealEntries K1 hK2)) ^ Nrow ≤ partitionFunction Nrow M K1 K2
             ∧ partitionFunction Nrow M K1 K2
-              ≤ 2 ^ M * rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
+              ≤ 2 ^ M * rayleighSup (card_conf_is_at_least_one M) (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
                   (physicalSymTransferC_hasRealEntries K1 hK2)) ^ Nrow)
       ∧ (Tendsto (fun Nrow : ℕ => 1 / ((M : ℝ) * Nrow) * Real.log (partitionFunction Nrow M K1 K2))
-            atTop (𝓝 (1 / (M : ℝ) * Real.log (rayleighSup (realMatrixOfRealEntries
+            atTop (𝓝 (1 / (M : ℝ) * Real.log (rayleighSup (card_conf_is_at_least_one M) (realMatrixOfRealEntries
               (physicalSymTransferC M K1 K2) (physicalSymTransferC_hasRealEntries K1 hK2)))))
           ∧ limUnder atTop (fun Nrow : ℕ => 1 / ((M : ℝ) * Nrow) * Real.log (partitionFunction Nrow M K1 K2))
-            = 1 / (M : ℝ) * Real.log (rayleighSup (realMatrixOfRealEntries
+            = 1 / (M : ℝ) * Real.log (rayleighSup (card_conf_is_at_least_one M) (realMatrixOfRealEntries
               (physicalSymTransferC M K1 K2) (physicalSymTransferC_hasRealEntries K1 hK2)))) := by
   -- 主張の段落の `W_ℝ := ϱ(W)`（`def_W_real`。`W` の成分が実数であること（`W_is_real_symmetric_positive_definite`）と
   -- `d ≥ 1`（`power_of_two_in_integers_is_at_least_one`）を前提に取る）を、具体版の `W_ℝ` の `physicalSymTransferR` へ運ぶ
   rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
   -- 前提: c(M_col) > 0（人手 def_rayleigh_sup）
-  have hc : 0 < rayleighSup (physicalSymTransferR M K1 K2) :=
+  have hc : 0 < rayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M K1 K2) :=
     rayleighSup_physicalSymTransferR_pos K1 hK2
   -- (1): 人手の証明の「`partition_function_sandwich` そのもの」
   have h1 : ∀ Nrow : ℕ, 1 ≤ Nrow →
-      rayleighSup (physicalSymTransferR M K1 K2) ^ Nrow ≤ partitionFunction Nrow M K1 K2
-        ∧ partitionFunction Nrow M K1 K2 ≤ 2 ^ M * rayleighSup (physicalSymTransferR M K1 K2) ^ Nrow :=
+      rayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M K1 K2) ^ Nrow ≤ partitionFunction Nrow M K1 K2
+        ∧ partitionFunction Nrow M K1 K2 ≤ 2 ^ M * rayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M K1 K2) ^ Nrow :=
     fun _ hN => partition_function_sandwich_physical hK1 hK2 hN
   -- (2): 人手の証明の「`limit_of_log_Z_in_N_row` そのもの」（`onsager_limit_in_N_row_physical`）
   exact ⟨hc, h1, onsager_limit_in_N_row_physical hK1 hK2 hM⟩

@@ -18,10 +18,10 @@
 | 主張の 11 行の鎖 | 主定理の `calc` の 11 段 |
 
 - 人手の `M_col` は Lean の `n + 1`、`ε_ℝ` は `epsilonReal n`、`W_ℝ`（`def_W_real`）は `physicalSymTransferR (n + 1) K1 K2`、
-  `ℝ^d` の元は `Conf (n + 1) → ℝ` である。人手の `x^⊤Py`（`def_real_bilinear_value`）は Lean の `x ⬝ᵥ P *ᵥ y` で、
-  二重和との行き来は `dotProduct_mulVec_eq_real_bilinear_value` である。
+  `ℝ^d` の元は `Conf (n + 1) → ℝ` である。人手の `x^⊤Py`（`def_real_bilinear_value`）は Lean の前提つきの
+  `realBilinearValue hd x P y`（前提 `hd` は `d ∈ ℤ_{≥1}` で、`card_conf_is_at_least_one` で満たす）で、二重和との行き来は `realBilinearValue_apply` である。
 - 人手の `real_bilinear_value_is_sum_with_real_matrix_vector_product` の `u^⊤Pv = Σ_k u_k(Pv)_k` は、Lean では
-  `dotProduct_mulVec_eq_real_bilinear_value`（左辺を二重和へ開く）と `real_bilinear_value_is_sum_with_real_matrix_vector_product`
+  `realBilinearValue_apply`（左辺を二重和へ開く）と `real_bilinear_value_is_sum_with_real_matrix_vector_product`
   （二重和 `= Σ_k u_k(Pv)_k`）の合成で、1 行に当たる段は `rw` の 2 補題になる。
 - 人手は `ℝ^d` の元どうしの和を定めず、`v` を成分の等式 `v_k = u_k + ũ_k` で与える。Lean も同じく仮定 `hv` に置く
   （`epsilon_real_fixes_sum_of_vector_and_its_image` と同じ形）。
@@ -56,7 +56,7 @@ theorem W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_
     (hv : ∀ k, v k = u k + (epsilonReal n *ᵥ u) k) :
     realBilinearValue (card_conf_is_at_least_one (n + 1)) v (physicalSymTransferR (n + 1) K1 K2) v
       ≥ 2 * realBilinearValue (card_conf_is_at_least_one (n + 1)) u (physicalSymTransferR (n + 1) K1 K2) u := by
-  unfold realBilinearValue                                                     -- `def_real_bilinear_value`（`realBilinearValue` の定義を開く）
+  set hd := card_conf_is_at_least_one (n + 1)                                 -- 行列の大きさ `d = 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`def_real_bilinear_value` の前提）
   set W := physicalSymTransferR (n + 1) K1 K2 with hW                         -- `W_ℝ`（`def_W_real`）
   set ut := epsilonReal n *ᵥ u with hut                                      -- 準備: `ũ := ε_ℝu`
   -- 一つ目の準備: `u^⊤W_ℝũ ≥ 0`・`ũ^⊤W_ℝu ≥ 0`
@@ -64,15 +64,15 @@ theorem W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_
                                                                               -- `W_real_has_positive_entries`（`(W_ℝ)_kl > 0` より `≥ 0`）
   have hut0 : ∀ l, 0 ≤ ut l := epsilon_real_preserves_nonnegative_vectors n u hu
                                                                               -- `epsilon_real_preserves_nonnegative_vectors`（`ũ_l ≥ 0`）
-  have hcross1 : u ⬝ᵥ W *ᵥ ut ≥ 0 :=
-    real_bilinear_value_with_nonnegative_entries_is_nonnegative W hW0 u ut hu hut0
+  have hcross1 : realBilinearValue hd u W ut ≥ 0 :=
+    real_bilinear_value_with_nonnegative_entries_is_nonnegative hd W hW0 u ut hu hut0
                                                                               -- `real_bilinear_value_with_nonnegative_entries_is_nonnegative`（`x → u, y → ũ`）
-  have hcross2 : ut ⬝ᵥ W *ᵥ u ≥ 0 :=
-    real_bilinear_value_with_nonnegative_entries_is_nonnegative W hW0 ut u hut0 hu
+  have hcross2 : realBilinearValue hd ut W u ≥ 0 :=
+    real_bilinear_value_with_nonnegative_entries_is_nonnegative hd W hW0 ut u hut0 hu
                                                                               -- `real_bilinear_value_with_nonnegative_entries_is_nonnegative`（`x → ũ, y → u`）
-  have hpart1 : u ⬝ᵥ W *ᵥ u + u ⬝ᵥ W *ᵥ ut ≥ u ⬝ᵥ W *ᵥ u + 0 :=
+  have hpart1 : realBilinearValue hd u W u + realBilinearValue hd u W ut ≥ realBilinearValue hd u W u + 0 :=
     add_le_add_right hcross1 _                                                -- ℝ の順序と加法の両立 `x ≥ y ⇒ c + x ≥ c + y`（`c → A`）
-  have hpart2 : ut ⬝ᵥ W *ᵥ u + u ⬝ᵥ W *ᵥ u ≥ 0 + u ⬝ᵥ W *ᵥ u :=
+  have hpart2 : realBilinearValue hd ut W u + realBilinearValue hd u W u ≥ 0 + realBilinearValue hd u W u :=
     add_le_add_left hcross2 _                                                 -- ℝ の順序と加法の両立 `x ≥ y ⇒ x + c ≥ y + c`（`c → A`）
   -- 二つ目の準備: `ε_ℝ(W_ℝũ) = W_ℝu`（7 行の鎖）
   have hvec : epsilonReal n *ᵥ (W *ᵥ ut) = W *ᵥ u :=
@@ -91,37 +91,37 @@ theorem W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_
       _ = W *ᵥ u := by
           rw [real_identity_matrix_is_left_unit_of_real_matrix_vector_product] -- `real_identity_matrix_is_left_unit_of_real_matrix_vector_product`（`x → u`）
   -- 三つ目の準備: `ũ^⊤W_ℝũ = A`（5 行の鎖）
-  have hww : ut ⬝ᵥ W *ᵥ ut = u ⬝ᵥ W *ᵥ u :=
-    calc ut ⬝ᵥ W *ᵥ ut
+  have hww : realBilinearValue hd ut W ut = realBilinearValue hd u W u :=
+    calc realBilinearValue hd ut W ut
         = ∑ k, ut k * (W *ᵥ ut) k := by
-          rw [dotProduct_mulVec_eq_real_bilinear_value,
+          rw [realBilinearValue_apply hd,
             real_bilinear_value_is_sum_with_real_matrix_vector_product]       -- `real_bilinear_value_is_sum_with_real_matrix_vector_product`（`P → W_ℝ, u → ũ, v → ũ`）
       _ = ∑ k, (epsilonReal n *ᵥ u) k * (W *ᵥ ut) k := rfl                    -- `ũ` の定義
       _ = ∑ k, u k * (epsilonReal n *ᵥ (W *ᵥ ut)) k :=
           real_symmetric_matrix_moves_between_factors_of_sum_of_products
             (epsilonReal n) (epsilon_real_is_symmetric n) u (W *ᵥ ut)         -- `real_symmetric_matrix_moves_between_factors_of_sum_of_products`（`Q → ε_ℝ, u → u, v → W_ℝũ`）
       _ = ∑ k, u k * (W *ᵥ u) k := by rw [hvec]                               -- 二つ目の準備の `ε_ℝ(W_ℝũ) = W_ℝu` を各 `k` へ
-      _ = u ⬝ᵥ W *ᵥ u := by
-          rw [dotProduct_mulVec_eq_real_bilinear_value,
+      _ = realBilinearValue hd u W u := by
+          rw [realBilinearValue_apply hd,
             real_bilinear_value_is_sum_with_real_matrix_vector_product]       -- `real_bilinear_value_is_sum_with_real_matrix_vector_product`（`u, v → u`）を右辺から左辺へ
   -- 主張の 11 行の鎖
-  calc v ⬝ᵥ W *ᵥ v
-      = u ⬝ᵥ W *ᵥ v + ut ⬝ᵥ W *ᵥ v :=
-        real_bilinear_value_is_additive_in_left_vector W v u ut v hv          -- `real_bilinear_value_is_additive_in_left_vector`（`x → v, y → u, z → ũ, w → v`）
-    _ = (u ⬝ᵥ W *ᵥ u + u ⬝ᵥ W *ᵥ ut) + ut ⬝ᵥ W *ᵥ v := by
-        rw [real_bilinear_value_is_additive_in_right_vector W u u ut v hv]    -- `real_bilinear_value_is_additive_in_right_vector`（`x → u, y → u, z → ũ, w → v`）
-    _ = (u ⬝ᵥ W *ᵥ u + u ⬝ᵥ W *ᵥ ut) + (ut ⬝ᵥ W *ᵥ u + ut ⬝ᵥ W *ᵥ ut) := by
-        rw [real_bilinear_value_is_additive_in_right_vector W ut u ut v hv]   -- `real_bilinear_value_is_additive_in_right_vector`（`x → ũ, y → u, z → ũ, w → v`）
-    _ = (u ⬝ᵥ W *ᵥ u + u ⬝ᵥ W *ᵥ ut) + (ut ⬝ᵥ W *ᵥ u + u ⬝ᵥ W *ᵥ u) := by
+  calc realBilinearValue hd v W v
+      = realBilinearValue hd u W v + realBilinearValue hd ut W v :=
+        real_bilinear_value_is_additive_in_left_vector hd W v u ut v hv          -- `real_bilinear_value_is_additive_in_left_vector`（`x → v, y → u, z → ũ, w → v`）
+    _ = (realBilinearValue hd u W u + realBilinearValue hd u W ut) + realBilinearValue hd ut W v := by
+        rw [real_bilinear_value_is_additive_in_right_vector hd W u u ut v hv]    -- `real_bilinear_value_is_additive_in_right_vector`（`x → u, y → u, z → ũ, w → v`）
+    _ = (realBilinearValue hd u W u + realBilinearValue hd u W ut) + (realBilinearValue hd ut W u + realBilinearValue hd ut W ut) := by
+        rw [real_bilinear_value_is_additive_in_right_vector hd W ut u ut v hv]   -- `real_bilinear_value_is_additive_in_right_vector`（`x → ũ, y → u, z → ũ, w → v`）
+    _ = (realBilinearValue hd u W u + realBilinearValue hd u W ut) + (realBilinearValue hd ut W u + realBilinearValue hd u W u) := by
         rw [hww]                                                              -- 三つ目の準備の `ũ^⊤W_ℝũ = A`
-    _ ≥ (u ⬝ᵥ W *ᵥ u + 0) + (ut ⬝ᵥ W *ᵥ u + u ⬝ᵥ W *ᵥ u) :=
+    _ ≥ (realBilinearValue hd u W u + 0) + (realBilinearValue hd ut W u + realBilinearValue hd u W u) :=
         add_le_add_left hpart1 _                                              -- 一つ目の準備と `x ≥ y ⇒ x + c ≥ y + c`
-    _ ≥ (u ⬝ᵥ W *ᵥ u + 0) + (0 + u ⬝ᵥ W *ᵥ u) :=
+    _ ≥ (realBilinearValue hd u W u + 0) + (0 + realBilinearValue hd u W u) :=
         add_le_add_right hpart2 _                                             -- 一つ目の準備と `x ≥ y ⇒ c + x ≥ c + y`
-    _ = u ⬝ᵥ W *ᵥ u + (0 + u ⬝ᵥ W *ᵥ u) := by rw [add_zero]                 -- `0` は ℝ の加法の単位元 `x + 0 = x`（`x → A`）
-    _ = u ⬝ᵥ W *ᵥ u + u ⬝ᵥ W *ᵥ u := by rw [zero_add]                       -- `0` は ℝ の加法の単位元 `0 + x = x`（`x → A`）
-    _ = 1 * (u ⬝ᵥ W *ᵥ u) + 1 * (u ⬝ᵥ W *ᵥ u) := by rw [one_mul]            -- `1` は ℝ の乗法の単位元 `1x = x`（`x → A`）を 2 か所へ同時に右辺から左辺へ
-    _ = (1 + 1) * (u ⬝ᵥ W *ᵥ u) := (add_mul 1 1 _).symm                       -- ℝ の分配律 `(a + b)c = ac + bc`（`a, b → 1`、`c → A`）を右辺から左辺へ
-    _ = 2 * (u ⬝ᵥ W *ᵥ u) := by rw [← real_two_eq_one_add_one]                      -- `def_real_two` を右辺から左辺へ
+    _ = realBilinearValue hd u W u + (0 + realBilinearValue hd u W u) := by rw [add_zero]                 -- `0` は ℝ の加法の単位元 `x + 0 = x`（`x → A`）
+    _ = realBilinearValue hd u W u + realBilinearValue hd u W u := by rw [zero_add]                       -- `0` は ℝ の加法の単位元 `0 + x = x`（`x → A`）
+    _ = 1 * (realBilinearValue hd u W u) + 1 * (realBilinearValue hd u W u) := by rw [one_mul]            -- `1` は ℝ の乗法の単位元 `1x = x`（`x → A`）を 2 か所へ同時に右辺から左辺へ
+    _ = (1 + 1) * (realBilinearValue hd u W u) := (add_mul 1 1 _).symm                       -- ℝ の分配律 `(a + b)c = ac + bc`（`a, b → 1`、`c → A`）を右辺から左辺へ
+    _ = 2 * (realBilinearValue hd u W u) := by rw [← real_two_eq_one_add_one]                      -- `def_real_two` を右辺から左辺へ
 
 end Ising2D

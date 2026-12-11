@@ -14,13 +14,13 @@ namespace Ising2D
 variable {n : Type*} [Fintype n]
 
 /-- 具体版の `𝓡_+` は、必要十分版の `𝓡_+` と一致する（同じ式の定義）。 -/
-theorem evenSectorSet_eq_evenSectorSet_necSuf (W ε : Matrix n n ℝ) :
-    evenSectorSet W ε = NecSuf.evenSectorSet' W ε :=
+theorem evenSectorSet_eq_evenSectorSet_necSuf (hd : 1 ≤ Fintype.card n) (W ε : Matrix n n ℝ) :
+    evenSectorSet hd W ε = NecSuf.evenSectorSet' W ε :=
   rfl
 
 /-- 具体版の `c_+(M) = sup 𝓡_+` は、必要十分版の `sup 𝓡_+` と一致する（同じ式の定義）。 -/
-theorem evenSectorRayleighSup_eq_evenSectorRayleighSup_necSuf (W ε : Matrix n n ℝ) :
-    evenSectorRayleighSup W ε = NecSuf.evenSectorRayleighSup' W ε :=
+theorem evenSectorRayleighSup_eq_evenSectorRayleighSup_necSuf (hd : 1 ≤ Fintype.card n) (W ε : Matrix n n ℝ) :
+    evenSectorRayleighSup hd W ε = NecSuf.evenSectorRayleighSup' W ε :=
   rfl
 
 end Ising2D

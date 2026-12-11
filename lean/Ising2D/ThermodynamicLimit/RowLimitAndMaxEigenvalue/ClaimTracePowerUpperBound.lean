@@ -42,7 +42,7 @@
   `(AB)_ℝ` に渡す証明は `matrix_mul_hasRealEntries_tensorPow` である（`ClaimRealMatrixOfRealEntryMatrixPreservesProductAndPower.lean`）。
   `A = B` から `A_ℝ = B_ℝ` を出す行は `realMatrixOfRealEntries_congr` で書く。
 - 人手の `def_real_matrix_product`・`def_real_matrix_vector_product` は Lean の `Matrix _ _ ℝ` の `*`・`*ᵥ`（成分は和で `rfl`）、
-  `def_real_bilinear_value` は具体版 `realBilinearValue hd x P y`（前提 `hd` は人手の `d ∈ ℤ_{≥1}`）で、定義を開いて `dotProduct_mulVec_eq_real_bilinear_value` で二重の和にする。`‖·‖` は `vecNorm`（`def_matrix_norm` の `K = ℝ`）である。
+  `def_real_bilinear_value` は具体版 `realBilinearValue hd x P y`（前提 `hd` は人手の `d ∈ ℤ_{≥1}`）で、`realBilinearValue_apply` で二重の和にする。`‖·‖` は `vecNorm`（`def_matrix_norm` の `K = ℝ`）である。
 - 人手の「`k` 以外の各項へ 0 を当てる」行は `Finset.sum_congr` で各項を `if _ = k then _ else 0` に書き、
   「`0 + r = r` と `r + 0 = r` を左から順に」の行は mathlib の `Finset.sum_ite_eq'` で書く（`norm_of_standard_basis_vector` と同じ。
   本文に対応する主張は `finite_sum_with_single_nonzero_term`（係数 `ℂ`）で、`ℝ` の版は本文に無い）。
@@ -140,7 +140,7 @@ theorem diagonal_entry_via_standard_basis (p : ℕ) (k : Conf M) :
       _ = 0 := real_times_zero_is_zero (P k j)                             -- `real_times_zero_is_zero`（`x → ((W_ℝ)^p)_kj`）
   calc realBilinearValue hd e P e
       = ∑ i, ∑ j, e i * P i j * e j :=
-        dotProduct_mulVec_eq_real_bilinear_value e e P                     -- `def_real_bilinear_value`（`P → (W_ℝ)^p`, `x, y → e_k`）
+        realBilinearValue_apply hd e e P                     -- `def_real_bilinear_value`（`P → (W_ℝ)^p`, `x, y → e_k`）
     _ = ∑ i, if i = k then ∑ j, e k * P k j * e j else 0 := by
         refine Finset.sum_congr rfl fun i _ => ?_
         by_cases h : i = k
@@ -257,40 +257,40 @@ theorem power_of_W_real_odd_split (a : ℕ) :
 
 variable (hop : ∀ (a : ℕ) (x : Conf M → ℝ),
     vecNorm (realMatrixOfRealEntries W hW.1 ^ a *ᵥ x)
-      ≤ rayleighSup (realMatrixOfRealEntries W hW.1) ^ a * vecNorm x)
-  (hcpos : 0 < rayleighSup (realMatrixOfRealEntries W hW.1))
+      ≤ rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ a * vecNorm x)
+  (hcpos : 0 < rayleighSup hd (realMatrixOfRealEntries W hW.1))
 
 include hop hcpos
 
 /-- 人手【`(W_ℝ)^ae_k` の成分とノルム】のノルムの 3 行: `‖u‖ ≤ c^a`。 -/
 theorem norm_power_of_W_real_mulVec_standard_basis_le (a : ℕ) (k : Conf M) :
     vecNorm ((realMatrixOfRealEntries W hW.1 ^ a) *ᵥ (Pi.single k (1 : ℝ)))
-      ≤ rayleighSup (realMatrixOfRealEntries W hW.1) ^ a := by
+      ≤ rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ a := by
   set u := (realMatrixOfRealEntries W hW.1 ^ a) *ᵥ (Pi.single k (1 : ℝ)) with hu  -- `u := (W_ℝ)^ae_k`
   calc vecNorm u
       = vecNorm ((realMatrixOfRealEntries W hW.1 ^ a) *ᵥ (Pi.single k (1 : ℝ))) := by rw [hu]
                                                                             -- `u := (W_ℝ)^ae_k`
-    _ ≤ rayleighSup (realMatrixOfRealEntries W hW.1) ^ a * vecNorm (Pi.single k (1 : ℝ)) :=
+    _ ≤ rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ a * vecNorm (Pi.single k (1 : ℝ)) :=
         hop a _                                                             -- `rayleigh_bounds_operator_norm` の冪の主張（指数 `k → a`, `x → e_k`）
-    _ = rayleighSup (realMatrixOfRealEntries W hW.1) ^ a := by
+    _ = rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ a := by
         rw [norm_of_standard_basis_vector, mul_one]                         -- 【`e_k` のノルム】
 
 /-- 人手【`(W_ℝ)^ae_k` の成分とノルム】の平方の 2 行: `‖u‖^2 ≤ c^{2a}`。 -/
 theorem norm_sq_power_of_W_real_mulVec_standard_basis_le (a : ℕ) (k : Conf M) :
     vecNorm ((realMatrixOfRealEntries W hW.1 ^ a) *ᵥ (Pi.single k (1 : ℝ))) ^ 2
-      ≤ rayleighSup (realMatrixOfRealEntries W hW.1) ^ (2 * a) :=
+      ≤ rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ (2 * a) :=
   calc vecNorm ((realMatrixOfRealEntries W hW.1 ^ a) *ᵥ (Pi.single k (1 : ℝ))) ^ 2
-      ≤ (rayleighSup (realMatrixOfRealEntries W hW.1) ^ a) ^ 2 :=
+      ≤ (rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ a) ^ 2 :=
         pow_le_pow_left₀ (vecNorm_nonneg _)
           (norm_power_of_W_real_mulVec_standard_basis_le W hW hop hcpos a k) 2
                                                                             -- `0 ≤ ‖u‖ ≤ c^a` と `ℝ_{≥0}` の平方の単調性
-    _ = rayleighSup (realMatrixOfRealEntries W hW.1) ^ (2 * a) := by
+    _ = rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ (2 * a) := by
         rw [← pow_mul, Nat.mul_comm]                                        -- `ℝ` の冪の指数法則
 
 /-- 人手 偶数の場合 `n = 2a`（`a ≥ 1`）の 9 行: `e_k^⊤(W_ℝ)^{2a}e_k ≤ c^n`（Lean は `a = 0` も含めて述べる）。 -/
 theorem diagonal_bound_even (n a : ℕ) (hn : n = 2 * a) (k : Conf M) :
     realBilinearValue hd (Pi.single k (1 : ℝ)) (realMatrixOfRealEntries W hW.1 ^ (2 * a)) (Pi.single k (1 : ℝ))
-      ≤ rayleighSup (realMatrixOfRealEntries W hW.1) ^ n := by
+      ≤ rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ n := by
   set WR := realMatrixOfRealEntries W hW.1 with hWR
   set u := (WR ^ a) *ᵥ (Pi.single k (1 : ℝ)) with hu                       -- `u := (W_ℝ)^ae_k`
   have hul : ∀ l, u l = (WR ^ a) l k :=
@@ -307,16 +307,16 @@ theorem diagonal_bound_even (n a : ℕ) (hn : n = 2 * a) (k : Conf M) :
         Finset.sum_congr rfl fun l _ => by
           rw [square_of_real_absolute_value, sq]                            -- `u_l ∈ ℝ` なので `u_lu_l = |u_l|^2`（`square_of_real_absolute_value`。人手は `def_real_absolute_value` を引く）
     _ = vecNorm u ^ 2 := (vecNorm_sq_eq_sum_abs_sq u).symm                  -- `def_matrix_norm` と `(√b)^2 = b`
-    _ ≤ rayleighSup WR ^ (2 * a) :=
+    _ ≤ rayleighSup hd WR ^ (2 * a) :=
         norm_sq_power_of_W_real_mulVec_standard_basis_le W hW hop hcpos a k  -- 【`(W_ℝ)^ae_k` の成分とノルム】の `‖u‖^2 ≤ c^{2a}`
-    _ = rayleighSup WR ^ n := by rw [hn]                                    -- `n = 2a`
+    _ = rayleighSup hd WR ^ n := by rw [hn]                                    -- `n = 2a`
 
 /-- 人手 奇数の場合 `n = 2a+1` の 12 行: `e_k^⊤(W_ℝ)^{2a+1}e_k ≤ c^n`。 -/
 theorem diagonal_bound_odd (n a : ℕ) (hn : n = 2 * a + 1) (k : Conf M) :
     realBilinearValue hd (Pi.single k (1 : ℝ)) (realMatrixOfRealEntries W hW.1 ^ (2 * a + 1)) (Pi.single k (1 : ℝ))
-      ≤ rayleighSup (realMatrixOfRealEntries W hW.1) ^ n := by
+      ≤ rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ n := by
   set WR := realMatrixOfRealEntries W hW.1 with hWR
-  set c := rayleighSup WR with hc
+  set c := rayleighSup hd WR with hc
   have hc0 : 0 < c := hcpos                                                 -- `c ∈ ℝ_{>0}`（`def_rayleigh_sup`）
   set u := (WR ^ a) *ᵥ (Pi.single k (1 : ℝ)) with hu                       -- `u := (W_ℝ)^ae_k`
   have hul : ∀ l, u l = (WR ^ a) l k :=
@@ -334,7 +334,7 @@ theorem diagonal_bound_odd (n a : ℕ) (hn : n = 2 * a + 1) (k : Conf M) :
         Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun r _ => by
           rw [power_of_W_real_entry_symm W hW a k l]                        -- 【冪の対称性】の `((W_ℝ)^a)_kl = ((W_ℝ)^a)_lk`
     _ = ∑ l, ∑ r, u l * WR l r * u r := by simp only [hul]                  -- `u_l = ((W_ℝ)^a)_lk`, `u_r = ((W_ℝ)^a)_rk`
-    _ = realBilinearValue hd u WR u := (dotProduct_mulVec_eq_real_bilinear_value u u WR).symm  -- `def_real_bilinear_value`（`P → W_ℝ`, `x, y → u`, `(k, l) → (l, r)`）
+    _ = realBilinearValue hd u WR u := (realBilinearValue_apply hd u u WR).symm  -- `def_real_bilinear_value`（`P → W_ℝ`, `x, y → u`, `(k, l) → (l, r)`）
     _ ≤ c * vecNorm u ^ 2 := by
         rw [vecNorm_sq]; exact quad_le_rayleighSup_mul u                    -- `def_rayleigh_sup` の `x^⊤W_ℝx ≤ c‖x‖^2`（`x → u`）
     _ ≤ c * c ^ (2 * a) :=
@@ -349,9 +349,9 @@ theorem diagonal_bound_odd (n a : ℕ) (hn : n = 2 * a + 1) (k : Conf M) :
 仮定 `1 ≤ n` は人手の主張に合わせて置いたもので、証明は使わない（`n = 0` でも `Σ_k (I_ℝ)_kk = 2^{M_col}` で成り立つ）。 -/
 theorem trace_power_upper_bound {n : ℕ} (_hn : 1 ≤ n) :
     ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k
-      ≤ 2 ^ M * rayleighSup (realMatrixOfRealEntries W hW.1) ^ n := by
+      ≤ 2 ^ M * rayleighSup hd (realMatrixOfRealEntries W hW.1) ^ n := by
   set WR := realMatrixOfRealEntries W hW.1 with hWR
-  set c := rayleighSup WR with hc
+  set c := rayleighSup hd WR with hc
   obtain ⟨d, τ, hord, hτ⟩ := exists_inverse_of_kronecker_numbering M     -- `def_inverse_of_kronecker_numbering`
   have hdPow : d = 2 ^ M := by                                   -- `ν^{-1}` の定義域は `{1,…,2^{M_col}}`（Lean だけの段: 定数 `1` の和で項の個数を比べる）
     have h := finset_sum_conf_real_eq_finite_sum_over_multi_indices M d hord τ hτ (fun _ => (1 : ℝ))

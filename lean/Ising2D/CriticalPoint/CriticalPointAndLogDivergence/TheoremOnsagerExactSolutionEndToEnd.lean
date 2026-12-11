@@ -83,8 +83,23 @@ theorem onsager_exact_solution_end_to_end :
     critical_point_sinh_K_c_and_second_derivative_log_divergence
   refine ⟨fun K1 K2 hK1 hK2 => ?_, ?_, ?_⟩
   · -- 人手 c_plus_value_c_sandwich_and_double_limit_of_log_Z (3) と def_gamma_theta
-    obtain ⟨-, -, hN, hM⟩ := c_plus_value_c_sandwich_and_double_limit_of_log_Z ⟨K1, K2, hK1, hK2⟩
-    refine ⟨fun M => 1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K1 K2)), hN, ?_⟩
+    -- `c(M_col)`・`c_+(M_col)` は `def_rayleigh_sup`・`def_sector_rayleigh_sup` の定義のまま（`physicalRayleighSup`・
+    -- `physicalEvenSectorRayleighSup`）書いて受け取る
+    have hcv : (∀ m : ℕ, 2 ≤ m →
+          physicalEvenSectorRayleighSup m K1 K2 = LambdaM ⟨K1, K2, hK1, hK2⟩ (1 / 2) m)
+        ∧ (∀ m : ℕ, 2 ≤ m →
+            LambdaM ⟨K1, K2, hK1, hK2⟩ (1 / 2) m ≤ physicalRayleighSup m K1 K2
+              ∧ physicalRayleighSup m K1 K2 ≤ 2 * LambdaM ⟨K1, K2, hK1, hK2⟩ (1 / 2) m)
+        ∧ (∀ m : ℕ, 2 ≤ m →
+            Tendsto (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (partitionFunction N m K1 K2))
+              atTop (𝓝 (1 / (m : ℝ) * Real.log (physicalRayleighSup m K1 K2))))
+        ∧ Tendsto (fun m : ℕ => 1 / (m : ℝ) * Real.log (physicalRayleighSup m K1 K2))
+            atTop
+            (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * K2))
+              + 1 / (4 * Real.pi) * ∫ θ in (0 : ℝ)..(2 * Real.pi), gammaFn ⟨K1, K2, hK1, hK2⟩ θ)) :=
+      c_plus_value_c_sandwich_and_double_limit_of_log_Z ⟨K1, K2, hK1, hK2⟩
+    obtain ⟨-, -, hN, hM⟩ := hcv
+    refine ⟨fun M => 1 / (M : ℝ) * Real.log (physicalRayleighSup M K1 K2), hN, ?_⟩
     simpa only [gammaFn_eq_arcosh_Kstar K1 K2 hK1 hK2] using hM
   · -- 臨界点の主張 (1)（K_c = (1/2)log(1+√2)）
     rw [← hKc]

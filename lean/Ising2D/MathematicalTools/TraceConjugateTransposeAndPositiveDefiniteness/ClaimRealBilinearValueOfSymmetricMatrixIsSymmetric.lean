@@ -11,8 +11,9 @@
 | --- | --- |
 | 主張の 7 行の鎖 | `real_bilinear_value_of_symmetric_matrix_is_symmetric` の `calc` の 7 段 |
 
-- 人手の `x^⊤Py`（`def_real_bilinear_value` の `Σ_kΣ_l (x_kP_kl)y_l`）は Lean の `x ⬝ᵥ P *ᵥ y` で、
-  `dotProduct_mulVec_eq_real_bilinear_value`（`RealMatrixBilinearFormAndNorm.lean`）が人手の和の形へ開く。
+- 人手の `x^⊤Py`（`def_real_bilinear_value` の `Σ_kΣ_l (x_kP_kl)y_l`）は Lean の前提つきの `realBilinearValue hn x P y` で、
+  `realBilinearValue_apply`（`RealMatrixBilinearFormAndNorm.lean`）が人手の和の形へ開く。前提 `hn`（本文の `n ∈ ℤ_{≥1}`）は
+  `RealMatrixIsSymmetric` と同じものを使う。
 - 人手の「`P` が対称」（`def_real_symmetric_matrix` の `P_kl = P_lk`）は Lean の `RealMatrixIsSymmetric`（本ファイルで定義する
   `def_real_symmetric_matrix` の具体版）で、成分の等式はその欄 `entry_symm` で引く。人手の定義は `n ∈ ℤ_{≥1}` を前提に置くので、
   `RealMatrixIsSymmetric` も添字の型の元の個数が 1 以上であることを引数に取る。
@@ -47,10 +48,10 @@ structure RealMatrixIsSymmetric {n : Type*} [Fintype n] (_hn : 1 ≤ Fintype.car
 theorem real_bilinear_value_of_symmetric_matrix_is_symmetric {hn : 1 ≤ Fintype.card n} (P : Matrix n n ℝ)
     (hP : RealMatrixIsSymmetric hn P)
     (u v : n → ℝ) :
-    u ⬝ᵥ P *ᵥ v = v ⬝ᵥ P *ᵥ u :=
-  calc u ⬝ᵥ P *ᵥ v
+    realBilinearValue hn u P v = realBilinearValue hn v P u :=
+  calc realBilinearValue hn u P v
       = ∑ k, ∑ l, u k * P k l * v l :=
-        dotProduct_mulVec_eq_real_bilinear_value u v P                -- `def_real_bilinear_value`（`x → u`、`y → v`）
+        realBilinearValue_apply hn u v P                -- `def_real_bilinear_value`（`x → u`、`y → v`）
     _ = ∑ k, ∑ l, u k * P l k * v l :=
         Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by
           rw [hP.entry_symm k l]                                                -- `def_real_symmetric_matrix`（`P_kl = P_lk`）を各項へ
@@ -66,7 +67,7 @@ theorem real_bilinear_value_of_symmetric_matrix_is_symmetric {hn : 1 ≤ Fintype
     _ = ∑ l, ∑ k, v l * P l k * u k :=
         finite_double_sum_of_real_numbers_interchange_fintype
           (fun k l => v l * P l k * u k)                             -- `finite_double_sum_of_real_numbers_interchange`（`c_{k,l} → (v_lP_lk)u_k`）
-    _ = v ⬝ᵥ P *ᵥ u :=
-        (dotProduct_mulVec_eq_real_bilinear_value v u P).symm        -- `def_real_bilinear_value`（`x → v`、`y → u`）を右辺から左辺へ
+    _ = realBilinearValue hn v P u :=
+        (realBilinearValue_apply hn v u P).symm        -- `def_real_bilinear_value`（`x → v`、`y → u`）を右辺から左辺へ
 
 end Ising2D
