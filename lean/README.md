@@ -1084,6 +1084,8 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`（参照用の複合主張） | `Ising2D.W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimWPPlusEqVPlusPPlusImageAndVPlusExponentialForm.lean` （参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
 | `explicit_values_of_sector_weights`（参照用） | `Ising2D.explicit_plus_sector_weight_values`・`Ising2D.explicit_minus_sector_weight_values_off_critical`・`Ising2D.explicit_minus_sector_weight_values_at_critical` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimExplicitSectorWeightValues.lean`（参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
 | `W_as_weighted_sum_of_joint_eigenprojectors`（参照用） | `Ising2D.W_as_weighted_sum_of_joint_eigenprojectors` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimWAsWeightedSumOfJointEigenprojectors.lean`（参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
+| `terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one`・`minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one`（参照用） | `Ising2D.terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one`・`Ising2D.minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimMultiplicityTermsZeroOrOne.lean`（参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
+| `multiplicity_of_W_eigenvalue_is_sum_of_matching_ones` と一致判定の定義（参照用） | `Ising2D.multiplicity_of_W_eigenvalue_is_sum_of_matching_ones`・`Ising2D.plusMatchingIndicatorOfWEigenvalue`・`Ising2D.minusMatchingIndicatorOfWEigenvalue` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimMultiplicityAsMatchingOnes.lean`（参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
 
 ### 下流で `V_2` をどう扱っているか
 

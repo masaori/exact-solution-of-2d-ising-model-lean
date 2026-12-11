@@ -98,6 +98,358 @@ const NOT_ADOPTED = paragraph<Label>([
 
 export default defineNotes([
   {
+    id: "note_full_spectrum_plus_matching_indicator_of_W_eigenvalue_unused_by_chapter_goals",
+    targets: ["trace_of_eigenprojector_of_W_is_multiplicity"],
+    title: { tex: String.raw`\check{c}^{\lambda}_\epsilon` },
+    origin: { path: "structured-latex/content/eigenvalue_problem_full_spectrum_of_transfer_matrix.ts", ordinal: 5 },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["本文不採用の主張 plus_matching_indicator_of_W_eigenvalue。以下は本文にあったときの定義・主張と証明。"]),
+
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\lambda \in \mathbb{C}`),
+        " とし、",
+        ref("def_multiplicity_of_W_eigenvalue_by_sector_weights"),
+        " の記号を用いる。",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " について、",
+        math(String.raw`\check{c}^{\lambda}_\epsilon \in \mathbb{C}`),
+        " を",
+      ]),
+      displayMath(String.raw`\check{c}^{\lambda}_\epsilon :=
+\begin{cases}
+  1_{\mathbb{C}} & \bigl(\chi^{(+)}_\epsilon = 1_{\mathbb{C}}\ \text{かつ}\ (\check\Lambda_\epsilon)_{\mathbb{C}} = \lambda\bigr) \\
+  0_{\mathbb{C}} & (\text{それ以外})
+\end{cases}`),
+      paragraph(["で定める。"]),
+    ],
+  },
+  {
+    id: "note_full_spectrum_minus_matching_indicator_of_W_eigenvalue_unused_by_chapter_goals",
+    targets: ["trace_of_eigenprojector_of_W_is_multiplicity"],
+    title: { tex: String.raw`\hat{c}^{\lambda}_\epsilon` },
+    origin: { path: "structured-latex/content/eigenvalue_problem_full_spectrum_of_transfer_matrix.ts", ordinal: 6 },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["本文不採用の主張 minus_matching_indicator_of_W_eigenvalue。以下は本文にあったときの定義・主張と証明。"]),
+
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\lambda \in \mathbb{C}`),
+        " とし、",
+        ref("def_multiplicity_of_W_eigenvalue_by_sector_weights"),
+        " の記号を用いる。",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " について、",
+        math(String.raw`\hat{c}^{\lambda}_\epsilon \in \mathbb{C}`),
+        " を",
+      ]),
+      displayMath(String.raw`\hat{c}^{\lambda}_\epsilon :=
+\begin{cases}
+  1_{\mathbb{C}} & \bigl(\chi^{(-)}_\epsilon = 1_{\mathbb{C}}\ \text{かつ}\ (\hat\Lambda_\epsilon)_{\mathbb{C}} = \lambda\bigr) \\
+  0_{\mathbb{C}} & (\text{それ以外})
+\end{cases}`),
+      paragraph(["で定める。"]),
+    ],
+  },
+  {
+    id: "note_full_spectrum_multiplicity_of_W_eigenvalue_is_sum_of_matching_ones_unused_by_chapter_goals",
+    targets: ["trace_of_eigenprojector_of_W_is_multiplicity"],
+    title: { tex: String.raw`m_\lambda \text{ は重み } 1_{\mathbb{C}} \text{ で固有値が } \lambda \text{ に等しい項だけ } 1_{\mathbb{C}} \text{ を足した和}` },
+    origin: { path: "structured-latex/content/eigenvalue_problem_full_spectrum_of_transfer_matrix.ts", ordinal: 7 },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["本文不採用の主張 multiplicity_of_W_eigenvalue_is_sum_of_matching_ones。labels: multiplicity_of_W_eigenvalue_is_sum_of_matching_ones。以下は本文にあったときの定義・主張と証明。"]),
+
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\lambda \in \mathbb{C}`),
+        " とし、",
+        ref("def_multiplicity_of_W_eigenvalue_by_sector_weights"),
+        "、",
+        "〔def_plus_matching_indicator_of_W_eigenvalue〕",
+        "、",
+        "〔def_minus_matching_indicator_of_W_eigenvalue〕",
+        " の記号を用いる。このとき",
+      ]),
+      displayMath(String.raw`m_\lambda = \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check{c}^{\lambda}_\epsilon + \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \hat{c}^{\lambda}_\epsilon`),
+      paragraph([
+        "が成り立つ（和は ",
+        ref("def_sum_over_binary_words_of_complex_numbers"),
+        "）。すなわち ",
+        math(String.raw`m_\lambda`),
+        " は、重みが ",
+        math(String.raw`1_{\mathbb{C}}`),
+        " で固有値が ",
+        math(String.raw`\lambda`),
+        " に等しい項の数だけ ",
+        math(String.raw`1_{\mathbb{C}}`),
+        " を足し、ほかの項では ",
+        math(String.raw`0_{\mathbb{C}}`),
+        " を足した ",
+        math(String.raw`\mathbb{C}`),
+        " の元である。",
+      ]),
+      paragraph(["証明."]),
+
+      paragraph([
+        "準備（重みと固有値の一致の判定）。",
+        math(String.raw`\chi \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        "、",
+        math(String.raw`\mu \in \mathbb{C}`),
+        " について、",
+        math(String.raw`\chi = 1_{\mathbb{C}}`),
+        " かつ ",
+        math(String.raw`\mu = \lambda`),
+        " なら ",
+        math(String.raw`c := 1_{\mathbb{C}}`),
+        "、それ以外なら ",
+        math(String.raw`c := 0_{\mathbb{C}}`),
+        " とおくと、",
+        math(String.raw`\chi\,\delta_\lambda(\mu) = c`),
+        " である。",
+        math(String.raw`\chi = 1_{\mathbb{C}}`),
+        " かつ ",
+        math(String.raw`\mu = \lambda`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\chi\,\delta_\lambda(\mu)
+&= 1_{\mathbb{C}}\,\delta_\lambda(\mu)
+&&(\because\ \chi = 1_{\mathbb{C}}) \\
+&= 1_{\mathbb{C}}\,1_{\mathbb{C}}
+&&(\because\ \blkref{def_indicator_of_complex_value}\ (z \to \mu)\ \text{と}\ \mu = \lambda) \\
+&= 1_{\mathbb{C}}
+&&(\because\ \blkref{complex_one_is_multiplicative_identity}\ (z \to 1_{\mathbb{C}})) \\
+&= c
+&&(\because\ c\ \text{の定め方})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`\chi \neq 1_{\mathbb{C}}`),
+        " なら ",
+        math(String.raw`\chi \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " より ",
+        math(String.raw`\chi = 0_{\mathbb{C}}`),
+        " で",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\chi\,\delta_\lambda(\mu)
+&= 0_{\mathbb{C}}\,\delta_\lambda(\mu)
+&&(\because\ \chi = 0_{\mathbb{C}}) \\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_zero_times_is_zero}\ (z \to \delta_\lambda(\mu))) \\
+&= c
+&&(\because\ c\ \text{の定め方。}\chi \neq 1_{\mathbb{C}})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`\chi = 1_{\mathbb{C}}`),
+        " かつ ",
+        math(String.raw`\mu \neq \lambda`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\chi\,\delta_\lambda(\mu)
+&= \chi\,0_{\mathbb{C}}
+&&(\because\ \blkref{def_indicator_of_complex_value}\ (z \to \mu)\ \text{と}\ \mu \neq \lambda) \\
+&= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_times_zero_is_zero}\ (z \to \chi)) \\
+&= c
+&&(\because\ c\ \text{の定め方。}\mu \neq \lambda)
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " では、",
+        ref("plus_sector_weight_by_value_of_eta"),
+        " と ",
+        ref("epsilon_eigenvalue_on_check_Q"),
+        " の ",
+        math(String.raw`\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
+        " より ",
+        math(String.raw`\chi^{(+)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " なので、準備（重みと固有値の一致の判定）（",
+        math(String.raw`\chi \to \chi^{(+)}_\epsilon,\ \mu \to (\check\Lambda_\epsilon)_{\mathbb{C}}`),
+        "。このとき ",
+        "〔def_plus_matching_indicator_of_W_eigenvalue〕",
+        " より ",
+        math(String.raw`c = \check{c}^{\lambda}_\epsilon`),
+        "）より ",
+        math(String.raw`\chi^{(+)}_\epsilon\,\delta_\lambda\bigl((\check\Lambda_\epsilon)_{\mathbb{C}}\bigr) = \check{c}^{\lambda}_\epsilon`),
+        " である。",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " では、",
+        ref("minus_sector_weight_by_value_of_hat_eta"),
+        " と ",
+        ref("epsilon_eigenvalue_on_hat_Q"),
+        " の ",
+        math(String.raw`\hat\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
+        " より ",
+        math(String.raw`\chi^{(-)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " なので、準備（重みと固有値の一致の判定）（",
+        math(String.raw`\chi \to \chi^{(-)}_\epsilon,\ \mu \to (\hat\Lambda_\epsilon)_{\mathbb{C}}`),
+        "。このとき ",
+        "〔def_minus_matching_indicator_of_W_eigenvalue〕",
+        " より ",
+        math(String.raw`c = \hat{c}^{\lambda}_\epsilon`),
+        "）より ",
+        math(String.raw`\chi^{(-)}_\epsilon\,\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr) = \hat{c}^{\lambda}_\epsilon`),
+        " である。これらを使う。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+m_\lambda
+&= \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \chi^{(+)}_\epsilon\,\delta_\lambda\bigl((\check\Lambda_\epsilon)_{\mathbb{C}}\bigr)
++ \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \chi^{(-)}_\epsilon\,\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr)
+&&(\because\ \blkref{def_multiplicity_of_W_eigenvalue_by_sector_weights}) \\
+&= \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check{c}^{\lambda}_\epsilon
++ \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \chi^{(-)}_\epsilon\,\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr)
+&&(\because\ \text{直前の}\ \chi^{(+)}_\epsilon\,\delta_\lambda\bigl((\check\Lambda_\epsilon)_{\mathbb{C}}\bigr) = \check{c}^{\lambda}_\epsilon\ \text{を第 1 の和の各項へ同時に}) \\
+&= \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check{c}^{\lambda}_\epsilon
++ \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \hat{c}^{\lambda}_\epsilon
+&&(\because\ \text{直前の}\ \chi^{(-)}_\epsilon\,\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr) = \hat{c}^{\lambda}_\epsilon\ \text{を第 2 の和の各項へ同時に})
+\end{aligned}`),
+    ],
+  },
+  {
+    id: "note_full_spectrum_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one_unused_by_chapter_goals",
+    targets: ["trace_of_eigenprojector_of_W_is_multiplicity"],
+    title: { tex: String.raw`m_\lambda \text{ の } \mathcal{F}^{(+)} \text{ の側の各項は } 0_{\mathbb{C}} \text{ か } 1_{\mathbb{C}}` },
+    origin: { path: "structured-latex/content/eigenvalue_problem_full_spectrum_of_transfer_matrix.ts", ordinal: 3 },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["本文不採用の主張 terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one。labels: terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one。以下は本文にあったときの主張と証明。"]),
+
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\lambda \in \mathbb{C}`),
+        " とし、",
+        ref("def_multiplicity_of_W_eigenvalue_by_sector_weights"),
+        " の記号を用いる。全ての ",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " で ",
+        math(String.raw`\chi^{(+)}_\epsilon\,\delta_\lambda\bigl((\check\Lambda_\epsilon)_{\mathbb{C}}\bigr) \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " である。",
+      ]),
+      paragraph(["証明."]),
+
+      paragraph([
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " とする。",
+        ref("plus_sector_weight_by_value_of_eta"),
+        " と ",
+        ref("epsilon_eigenvalue_on_check_Q"),
+        " の ",
+        math(String.raw`\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
+        " より ",
+        math(String.raw`\chi^{(+)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        "、",
+        ref("def_indicator_of_complex_value"),
+        " より ",
+        math(String.raw`\delta_\lambda\bigl((\check\Lambda_\epsilon)_{\mathbb{C}}\bigr) \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " である。",
+        math(String.raw`a, b \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " の積は四つの場合で",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+0_{\mathbb{C}}\,0_{\mathbb{C}} &= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_zero_times_is_zero}\ (z \to 0_{\mathbb{C}})) \\
+0_{\mathbb{C}}\,1_{\mathbb{C}} &= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_zero_times_is_zero}\ (z \to 1_{\mathbb{C}})) \\
+1_{\mathbb{C}}\,0_{\mathbb{C}} &= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_times_zero_is_zero}\ (z \to 1_{\mathbb{C}})) \\
+1_{\mathbb{C}}\,1_{\mathbb{C}} &= 1_{\mathbb{C}}
+&&(\because\ \blkref{complex_one_is_multiplicative_identity}\ (z \to 1_{\mathbb{C}}))
+\end{aligned}`),
+      paragraph([
+        "となり、どれも ",
+        math(String.raw`\{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " に入る。",
+        math(String.raw`a \to \chi^{(+)}_\epsilon,\ b \to \delta_\lambda\bigl((\check\Lambda_\epsilon)_{\mathbb{C}}\bigr)`),
+        " として、",
+        math(String.raw`\chi^{(+)}_\epsilon\,\delta_\lambda\bigl((\check\Lambda_\epsilon)_{\mathbb{C}}\bigr) \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " である。",
+      ]),
+    ],
+  },
+  {
+    id: "note_full_spectrum_minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one_unused_by_chapter_goals",
+    targets: ["trace_of_eigenprojector_of_W_is_multiplicity"],
+    title: { tex: String.raw`m_\lambda \text{ の } \mathcal{F}^{(-)} \text{ の側の各項は } 0_{\mathbb{C}} \text{ か } 1_{\mathbb{C}}` },
+    origin: { path: "structured-latex/content/eigenvalue_problem_full_spectrum_of_transfer_matrix.ts", ordinal: 3 },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["本文不採用の主張 minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one。labels: minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one。以下は本文にあったときの主張と証明。"]),
+
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        "、",
+        math(String.raw`\lambda \in \mathbb{C}`),
+        " とし、",
+        ref("def_multiplicity_of_W_eigenvalue_by_sector_weights"),
+        " の記号を用いる。全ての ",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " で ",
+        math(String.raw`\chi^{(-)}_\epsilon\,\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr) \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " である。",
+      ]),
+      paragraph(["証明."]),
+
+      paragraph([
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " とする。",
+        ref("minus_sector_weight_by_value_of_hat_eta"),
+        " と ",
+        ref("epsilon_eigenvalue_on_hat_Q"),
+        " の ",
+        math(String.raw`\hat\eta_\epsilon \in \{1_{\mathbb{C}}, -1_{\mathbb{C}}\}`),
+        " より ",
+        math(String.raw`\chi^{(-)}_\epsilon \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        "、",
+        ref("def_indicator_of_complex_value"),
+        " より ",
+        math(String.raw`\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr) \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " である。",
+        math(String.raw`a, b \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " の積は四つの場合で",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+0_{\mathbb{C}}\,0_{\mathbb{C}} &= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_zero_times_is_zero}\ (z \to 0_{\mathbb{C}})) \\
+0_{\mathbb{C}}\,1_{\mathbb{C}} &= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_zero_times_is_zero}\ (z \to 1_{\mathbb{C}})) \\
+1_{\mathbb{C}}\,0_{\mathbb{C}} &= 0_{\mathbb{C}}
+&&(\because\ \blkref{complex_times_zero_is_zero}\ (z \to 1_{\mathbb{C}})) \\
+1_{\mathbb{C}}\,1_{\mathbb{C}} &= 1_{\mathbb{C}}
+&&(\because\ \blkref{complex_one_is_multiplicative_identity}\ (z \to 1_{\mathbb{C}}))
+\end{aligned}`),
+      paragraph([
+        "となり、どれも ",
+        math(String.raw`\{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " に入る。",
+        math(String.raw`a \to \chi^{(-)}_\epsilon,\ b \to \delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr)`),
+        " として、",
+        math(String.raw`\chi^{(-)}_\epsilon\,\delta_\lambda\bigl((\hat\Lambda_\epsilon)_{\mathbb{C}}\bigr) \in \{0_{\mathbb{C}}, 1_{\mathbb{C}}\}`),
+        " である。",
+      ]),
+    ],
+  },
+  {
     id: "note_full_spectrum_W_as_weighted_sum_of_joint_eigenprojectors_unused_by_chapter_goals",
     targets: ["full_spectrum_of_symmetrized_transfer_matrix"],
     title: { tex: String.raw`W = \sum_\epsilon \chi^{(+)}_\epsilon\check\Lambda_\epsilon\check{Q}_\epsilon + \sum_\epsilon \chi^{(-)}_\epsilon\hat\Lambda_\epsilon\hat{Q}_\epsilon` },

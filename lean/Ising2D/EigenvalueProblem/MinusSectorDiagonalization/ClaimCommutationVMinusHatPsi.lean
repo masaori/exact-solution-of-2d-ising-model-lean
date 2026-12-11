@@ -52,14 +52,12 @@ theorem AMat_eq_hatPmat_hatDmat_mul_inv (P : IsingParam) {M : ℕ} (hM : 2 ≤ M
       (hatPmat P.const M μ * hatDmat P M μ) * (hatPmat P.const M μ)⁻¹ := by
   by_cases hzero : μ = (M : ℤ)
   · subst μ
-    rw [hatPmat_zero_mode, hatDmat, hatEpsilon_zero_mode]
+    rw [hatDmat, hatEpsilon_zero_mode]
     have hD : zeroModeSignedD P =
         !![((Real.exp (zeroModeEnergy P) : ℝ) : ℂ), 0;
            0, ((Real.exp (-zeroModeEnergy P) : ℝ) : ℂ)] := rfl
     rw [← hD]
-    rw [← inclusionNNtoZZ_eq_natCast M]
-    have hdiag := (diagonalization_A_zero_mode_signed P M hM).2.2
-    exact hdiag
+    exact hatPmat_diagonalizes_zero_mode P hM
   · have hnonzero : IntegerMomentumNonzeroIndex M μ := by
       constructor
       · exact hμ.1

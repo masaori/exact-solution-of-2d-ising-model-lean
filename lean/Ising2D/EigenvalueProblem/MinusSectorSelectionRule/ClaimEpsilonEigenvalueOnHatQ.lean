@@ -125,7 +125,8 @@ theorem Qproj_mulVec_epsilon_mulVec_generator {T : Finset (HatIdx M)} {q : Conf 
   calc F.Qproj T *ᵥ (epsilon M *ᵥ q)
       = (F.Qproj T * epsilon M) *ᵥ q := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative`
-    _ = (epsilon M * F.Qproj T) *ᵥ q := by rw [F.commute_epsilon_Qproj T]
+    _ = (epsilon M * F.Qproj T) *ᵥ q := by
+      rw [((epsilon_anticommutes_with_hat_Z_Y (M := M)).2.2.2 F).2 T]
                                                         -- `epsilon_anticommutes_with_hat_Z_Y` (4)
     _ = epsilon M *ᵥ (F.Qproj T *ᵥ q) := mat_mult_associative_mulVec_tensorPow _ _ _
                                                         -- `mat_mult_associative`
@@ -387,7 +388,10 @@ theorem epsilon_mulVec_cre_mulVec_generator {μ : HatIdx M} {q : Conf M → ℂ}
   calc epsilon M *ᵥ (F.cre μ *ᵥ q)
       = (epsilon M * F.cre μ) *ᵥ q := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative`
-    _ = (-(F.cre μ * epsilon M)) *ᵥ q := by rw [F.epsilon_anticomm_cre μ]
+    _ = (-(F.cre μ * epsilon M)) *ᵥ q := by
+      change (epsilon M * hatPsiDag F.P.const M μ.1) *ᵥ q =
+        (-(hatPsiDag F.P.const M μ.1 * epsilon M)) *ᵥ q
+      rw [((epsilon_anticommutes_with_hat_Z_Y (M := M)).2.2.1 F.P.const μ.1).1]
                                                         -- `epsilon_anticommutes_with_hat_Z_Y` (3)
     _ = -((F.cre μ * epsilon M) *ᵥ q) := Matrix.neg_mulVec _ _
                                                         -- `negation_factors_out_of_left_factor`

@@ -441,7 +441,8 @@ theorem VMinus_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {M : ℕ} (hM : 2 ≤
   let B : TensorPow M := matExp X
   let A : TensorPow M := matExp Y
   have hS1 : ((Complex.I * (K1 : ℂ)) • H1minus M).IsHermitian :=
-    real_symmetric_isHermitian_tensorPow _ (S1minus_isRealSymmetric K1 hM)
+    real_symmetric_isHermitian_tensorPow _
+      (S1minus_isRealSymmetric_and_isHermitian K1 hM).1
   have hXeq : X = (1 / 2 : ℂ) • ((Complex.I * (K1 : ℂ)) • H1minus M) := by
     change (((Complex.I / 2) * (K1 : ℂ)) • H1minus M) = _
     rw [scalar_multiple_is_associative_tensorPow]
@@ -454,7 +455,8 @@ theorem VMinus_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {M : ℕ} (hM : 2 ≤
     rwa [hhalf] at h
   have hY : Y.IsHermitian := by
     change ((Complex.I * (((Kstar K2 : ℝ) : ℂ))) • H2 M).IsHermitian
-    exact (S2_isRealSymmetric_and_isHermitian (Kstar K2)).2
+    exact real_symmetric_isHermitian_tensorPow _
+      (S2_isRealSymmetric_and_isHermitian (Kstar K2)).1
   have hBherm : B.IsHermitian := by
     rw [show B = matExp X from rfl, matExp]
     exact (posDef_exp_of_isHermitian hX).1
