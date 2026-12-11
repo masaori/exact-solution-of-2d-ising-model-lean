@@ -19,13 +19,12 @@
 - 人手の `def_real_matrix_vector_product` は Lean の `Matrix _ _ ℝ` の `*ᵥ`、`‖·‖` は `vecNorm`（`def_matrix_norm` の `K = ℝ`）である。
 - 人手は `ℝ^n` の元の実数倍を定めず、`v̂` を成分の等式 `v̂_k = v_k/‖v‖` で与える。Lean も同じく仮定 `hvhat` に置く。
   仮定 `(Pv)_i = v_i`（すべての `i`）は `hfix` である。
-- 人手の「`ℝ` の四則演算」の 2 つ（`a/b = (1/b)a`、`(1/b)a = a/b`）は `div_eq_mul_one_div`・`mul_comm`・`one_div_mul_eq_div` で埋める。
-  Lean の `ℝ` の商は `b = 0` でも値を持つので、人手が添える `b ≠ 0` は Lean の段では使わない（`hN` は人手の準備の行に対応させて置く）。
+- 人手の「`ℝ` の四則演算」の 2 つ（`a/b = (1/b)a`、`(1/b)a = a/b`。どちらも人手は `b → ‖v‖ ≠ 0` を添えて引く）は、`hN` を仮定に取る
+  `div_eq_iff`・`eq_div_iff` と `one_div_mul_cancel` で両辺に `‖v‖` を掛けて確かめる。
 
 必要十分版は置かない。主張は `real_matrix_vector_product_commutes_with_real_scalar_multiple`（必要十分版は
 `NecSuf/MatrixVectorProductCommutesWithScalarMultiple.lean`）を `c → 1/‖v‖` で 1 回当て、`ℝ` の四則演算で整えることに尽きる。
-ノルムであることは効いていない（`v̂` が `v` の実数倍であることだけを使い、`‖v‖` を任意の実数 `s` に替えた `v̂_k = v_k/s` でも同じ段で通る。
-`hN` は人手の準備の行との対応のために置いており、Lean の段では使わない）。
+ノルムであることは効いていない（`v̂` が `v` の実数倍であることと、分母 `‖v‖` が 0 でないことだけを使う）。
 -/
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimNormOfNormalizedRealVectorIsOne
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealMatrixVectorProductCommutesWithRealScalarMultiple
@@ -49,14 +48,17 @@ theorem real_matrix_fixed_vector_stays_fixed_after_normalization (P : Matrix n n
     calc vhat k
         = v k / vecNorm v := hvhat k                                -- `v̂` の定義
       _ = 1 / vecNorm v * v k := by
-          rw [div_eq_mul_one_div, mul_comm]                         -- `ℝ` の四則演算 `a/b = (1/b)a`（`a → v_k`, `b → ‖v‖`）
+          rw [div_eq_iff hN, mul_comm (1 / vecNorm v) (v k), mul_assoc, one_div_mul_cancel hN, mul_one]
+                                                                    -- `ℝ` の四則演算 `a/b = (1/b)a`（`a → v_k`, `b → ‖v‖ ≠ 0`）
   intro i
   calc (P *ᵥ vhat) i
       = 1 / vecNorm v * (P *ᵥ v) i :=
         real_matrix_vector_product_commutes_with_real_scalar_multiple
           P (1 / vecNorm v) v vhat hscal i                          -- `real_matrix_vector_product_commutes_with_real_scalar_multiple`（`c → 1/‖v‖`, `u → v`, `w → v̂`）
     _ = 1 / vecNorm v * v i := by rw [hfix i]                       -- 仮定 `(Pv)_i = v_i`
-    _ = v i / vecNorm v := one_div_mul_eq_div _ _                   -- `ℝ` の四則演算 `(1/b)a = a/b`（`a → v_i`, `b → ‖v‖`）
+    _ = v i / vecNorm v := by
+        rw [eq_div_iff hN, mul_comm (1 / vecNorm v) (v i), mul_assoc, one_div_mul_cancel hN, mul_one]
+                                                                    -- `ℝ` の四則演算 `(1/b)a = a/b`（`a → v_i`, `b → ‖v‖ ≠ 0`）
     _ = vhat i := (hvhat i).symm                                    -- `v̂` の定義（`k → i`）を右辺から左辺へ
 
 end Ising2D

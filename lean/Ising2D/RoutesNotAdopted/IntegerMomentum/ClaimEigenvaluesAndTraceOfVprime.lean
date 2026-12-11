@@ -31,6 +31,10 @@ namespace Ising2D
 
 open Matrix Filter Topology
 
+/-- 単元 `Ising2D.matExpUnits A` の逆元は `exp(-A)`（`matExpUnits` の定義の `inv`）。 -/
+theorem matExpUnits_inv {M : ℕ} (A : TensorPow M) :
+    (((matExpUnits A)⁻¹ : (TensorPow M)ˣ) : TensorPow M) = matExp (-A) := rfl
+
 namespace FermiSetup
 
 variable {M : ℕ} {K : IsingConst} (F : FermiSetup M K)

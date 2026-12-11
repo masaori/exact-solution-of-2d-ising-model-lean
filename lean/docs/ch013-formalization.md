@@ -49,7 +49,6 @@
 | `Ising2D.CheckIndex`（`DefinitionCheckIndexSet.lean`） | `μ ∈ 𝓜̌ = {1,…,M}` | `def_check_index_set` |
 | `Ising2D.thetaTilde_ne` | (1) `μ ≠ ν ⟹ θ~_μ ≠ θ~_ν` | 同上 (1) |
 | `Ising2D.thetaTilde_pos` / `thetaTilde_lt_two_pi`（`DefinitionCheckIndexSet.lean`） | (1) `0 < θ~_μ < 2π` | 同上 (1) |
-| `Ising2D.checkIndex_conj` | (2) `μ ∈ 𝓜̌ ⟹ M+1-μ ∈ 𝓜̌`（`ClaimCheckFermiFromDiagonalizationAndExponentialForm.lean` の `checkFermiOf` が引く） | 同上 (2) |
 | `Ising2D.conj_index_sub` | (3) `(M+1-μ)-(1-μ) = M` | 同上 (3) |
 | `Ising2D.conj_index_self_iff` / `thetaTilde_of_self_conj` | (4) 自己共役点と `θ~_μ = π` | 同上 (4) |
 | `Ising2D.dvd_add_sub_one_iff` | (5) `μ+ν ≡ 1 (mod M) ⟺ ν = M+1-μ` | 同上 (5) |

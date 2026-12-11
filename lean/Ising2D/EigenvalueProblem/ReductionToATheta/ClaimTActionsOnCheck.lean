@@ -31,7 +31,7 @@
 | --- | --- |
 | `def_T_g`（`T_g(X) = gXg^{-1}`） | `TConj_apply` |
 | `def_V1_plus_square_root`（`(V_1^{(+)})^{1/2} := exp((i/2)K_1H_1^{(+)})`） | `V1plusHalfUnits_val`・`V1plusHalf` |
-| `matrix_exp_conjugation` (3)（`exp(X)^{-1} = exp(-X)`） | `matExpUnits_inv_eq_matExp_neg`（`V1plusHalfUnits` は `matExpUnits` の値） |
+| `matrix_exp_conjugation` (3)（`exp(X)^{-1} = exp(-X)`） | `matExp_mul_matExp_neg` の `exp(X) exp(-X) = I` と `Units.inv_eq_of_mul_eq_one_right`（単元 `V1plusHalfUnits` の値は `exp(X)`） |
 | `V2_invertible`（`V_2^{-1} = (a^{-1})_ℂ exp(-Y)`） | `V2Units_inv_val` |
 | `V2_exponential_representation`、`V2_invertible` の `a`・`Y` | `V2_exponential_representation` の書き換えと `V2H2Form` の展開の 1 段 |
 | `scalar_multiple_factors_out_of_left_factor` を 2 回、`_right_factor`、`scalar_multiple_is_associative` | `smul_mul_matrix_tensorPow`・`mul_smul_matrix_tensorPow`・`scalar_multiple_is_associative_tensorPow` |
@@ -102,11 +102,16 @@ theorem TConj_V1plusHalf_checkZ (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
             exact TConj_apply _ _
       -- `def_V1_plus_square_root`
     _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkZ M μ *
-          (((matExpUnits (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M))⁻¹ : (TensorPow M)ˣ) :
-            TensorPow M) := by rw [hunit_eq, V1plusHalfUnits_val, V1plusHalf]; rfl
-      -- `matrix_exp_conjugation` (3): `exp(X)^{-1} = exp(-X)`
+          (((V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := by
+            rw [hunit_eq, V1plusHalfUnits_val, V1plusHalf]
+      -- `matrix_exp_conjugation` (3): `exp(X)^{-1} = exp(-X)`（`exp(X) exp(-X) = I` から逆元が `exp(-X)`。
+      -- 単元 `V1plusHalfUnits` の値は `exp(X)`）
     _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkZ M μ *
-          matExp (-(((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)) := by rw [matExpUnits_inv_eq_matExp_neg]
+          matExp (-(((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)) := by
+            have h : ((V1plusHalfUnits M (K1 : ℂ) : (TensorPow M)ˣ) : TensorPow M)
+                * matExp (-(((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)) = 1 :=
+              (matExp_mul_matExp_neg (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)).1
+            rw [Units.inv_eq_of_mul_eq_one_right h]
       -- `exp_X_Y_exp_-X`
     _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ •
           adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) n (checkZ M μ) :=
@@ -130,11 +135,16 @@ theorem TConj_V1plusHalf_checkY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
           (((V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := TConj_apply _ _
       -- `def_V1_plus_square_root`
     _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkY M μ *
-          (((matExpUnits (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M))⁻¹ : (TensorPow M)ˣ) :
-            TensorPow M) := by rw [V1plusHalfUnits_val, V1plusHalf]; rfl
-      -- `matrix_exp_conjugation` (3): `exp(X)^{-1} = exp(-X)`
+          (((V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := by
+            rw [V1plusHalfUnits_val, V1plusHalf]
+      -- `matrix_exp_conjugation` (3): `exp(X)^{-1} = exp(-X)`（`exp(X) exp(-X) = I` から逆元が `exp(-X)`。
+      -- 単元 `V1plusHalfUnits` の値は `exp(X)`）
     _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkY M μ *
-          matExp (-(((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)) := by rw [matExpUnits_inv_eq_matExp_neg]
+          matExp (-(((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)) := by
+            have h : ((V1plusHalfUnits M (K1 : ℂ) : (TensorPow M)ˣ) : TensorPow M)
+                * matExp (-(((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)) = 1 :=
+              (matExp_mul_matExp_neg (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)).1
+            rw [Units.inv_eq_of_mul_eq_one_right h]
       -- `exp_X_Y_exp_-X`
     _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ •
           adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) n (checkY M μ) :=

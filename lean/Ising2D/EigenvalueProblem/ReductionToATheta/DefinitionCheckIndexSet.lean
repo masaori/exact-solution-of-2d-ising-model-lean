@@ -79,12 +79,11 @@ theorem thetaTilde_lt_two_pi (hM : M ≠ 0) {μ : ℤ} (hμ : CheckIndex M μ) :
   rw [thetaTilde, inclusionNNtoZZ_eq_natCast, Int.cast_natCast, div_lt_iff₀ hMR]
   nlinarith
 
-/-! ## (2) 共役添字の閉性 -/
+/-! ## (2) 共役添字の閉性
 
-/-- **(2)**: `μ ∈ 𝓜̌ ⟹ M+1-μ ∈ 𝓜̌`。 -/
-theorem checkIndex_conj {μ : ℤ} (hμ : CheckIndex M μ) : CheckIndex M ((M : ℤ) + 1 - μ) := by
-  obtain ⟨h1, h2⟩ := hμ
-  exact ⟨by omega, by omega⟩
+本文の (2) `μ ∈ 𝓜̌ ⟹ M+1-μ ∈ 𝓜̌` は、本文では `def_check_Vprime` (1)・`check_number_operator_is_hermitian` (2) が
+`ψ̌_{M+1-μ}`・`Y̌_{M+1-μ}` が定義されていることの根拠に引く。Lean の `checkPsi`・`checkY` は `ℤ` の全ての添字で定まるので、
+その根拠は Lean の証明には現れず、(2) の具体版は置かない。 -/
 
 /-! ## (3) 共役添字の言い換え -/
 

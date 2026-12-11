@@ -71,6 +71,10 @@ namespace Ising2D
 
 variable {M : ℕ}
 
+/-- 単元 `Ising2D.matExpUnits X` の逆元は `exp(-X)`（`matExpUnits` の定義の `inv`）。 -/
+theorem matExpUnits_inv_eq_matExp_neg (X : TensorPow M) :
+    (((matExpUnits X)⁻¹ : (TensorPow M)ˣ) : TensorPow M) = matExp (-X) := rfl
+
 /-- ℂ-線型性を保つ写像の合成は ℂ-線型性を保つ（`S` と `T` の線型性を順に使う）。 -/
 theorem PreservesLinComb.comp {A : Type*} [AddCommMonoid A] [Module ℂ A] {S T : A → A} (hS : PreservesLinComb S) (hT : PreservesLinComb T) :
     PreservesLinComb (S ∘ T) := fun a b X W => by

@@ -394,7 +394,6 @@ targets=(
   Ising2D.V2H2Form
   Ising2D.V1pmHalf_sq
   Ising2D.matExpUnits
-  Ising2D.matExpUnits_val
   Ising2D.matExpUnits_inv
   Ising2D.smulUnits
   Ising2D.V1pmHalfUnits
@@ -581,7 +580,6 @@ targets=(
   Ising2D.matExpUnits_inv_eq_matExp_neg
   Ising2D.matExp_mul_matExp_neg
   Ising2D.matExpUnitsOfExpProduct
-  Ising2D.matExpUnits_eq_matExpUnitsOfExpProduct
   Ising2D.nestedComm_eq_adPow
   Ising2D.hasSum_matExp_conj_of_necSuf
   Ising2D.matExp_conj_two_dim_z_of_necSuf
@@ -1487,7 +1485,6 @@ targets=(
   Ising2D.thetaTilde_ne
   Ising2D.thetaTilde_pos
   Ising2D.thetaTilde_lt_two_pi
-  Ising2D.checkIndex_conj
   Ising2D.conj_index_self_iff
   Ising2D.thetaTilde_of_self_conj
   Ising2D.dvd_add_sub_one_iff
@@ -1809,7 +1806,6 @@ targets=(
   Ising2D.odd_two_mul_sub_one
   Ising2D.gamma2_thetaTilde_ne_zero
   Ising2D.gamma2_step1_a_mul_b
-  Ising2D.gamma2_step1_a_ne_zero
   Ising2D.gamma2_step1_zero
   Ising2D.cos_thetaTilde_eq_neg_one_of_sin_eq_zero
   Ising2D.gamma2_neg_thetaTilde_ne_zero
@@ -2852,8 +2848,6 @@ targets=(
   Ising2D.CheckFermi.epsilon_eq_parityProd
   Ising2D.checkLambda
   Ising2D.VPlusData
-  Ising2D.VPlusData.lamMax
-  Ising2D.VPlusData.checkLambda_le_lamMax
   Ising2D.VPlusData.trace_epsilon_mul_V_step1
   Ising2D.checkU
   Ising2D.ite_eq_one_eq_val
@@ -3360,8 +3354,6 @@ targets=(
   Ising2D.checkGam
   Ising2D.vPlusDataOf
   Ising2D.vPlusDataOf_V
-  Ising2D.vPlusDataOf_C
-  Ising2D.vPlusDataOf_gam
   Ising2D.epsProjPlus_mulVec_of_even
   Ising2D.W_mulVec_eq_VPlus_mulVec_of_even
   Ising2D.epsProjPlus_mulVec_of_even_of_necSuf

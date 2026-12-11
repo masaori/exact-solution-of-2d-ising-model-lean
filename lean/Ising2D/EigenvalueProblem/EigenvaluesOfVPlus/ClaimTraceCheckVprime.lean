@@ -99,7 +99,9 @@ theorem VprimeUnits_val (g : CheckIdx M → ℝ) :
 theorem VprimeUnits_inv (g : CheckIdx M → ℝ) :
     (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
       = F.Vprime (fun i => -(g i)) := by
-  rw [VprimeUnits, matExpUnits_inv, Vprime, F.Xop_neg g]
+  change matExp (-F.Xop g) = F.Vprime (fun i => -(g i))
+                                                        -- `def_check_Vprime` (2): `(V̌')^{-1} = exp(-X̌)`（単元 `VprimeUnits` の逆元）
+  rw [Vprime, F.Xop_neg g]                              -- `exp(-X̌)` を `ǧ ↦ -ǧ` の `V̌'` の形へ（運ぶ段。人手の行は無い）
 
 /-- **原文 `eigenvalues_of_inverse_of_check_Vprime`** の 11 行の鎖:
 `(V̌')^{-1}Q̌_ε = (V̌')^{-1}(1_ℂQ̌_ε) = (V̌')^{-1}((exp 0)_ℂQ̌_ε) = (V̌')^{-1}((exp(−ǧ+ǧ))_ℂQ̌_ε)

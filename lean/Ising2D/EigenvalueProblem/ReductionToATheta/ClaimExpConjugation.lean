@@ -34,7 +34,6 @@
 | 同 Step 7（`exp(X) exp(-X) = I = exp(-X) exp(X)`。`theorem_exp_product` と `theorem_exp_zero`） | `Ising2D.matExp_mul_matExp_neg` |
 | 同 Step 7 の「逆行列の定義により `exp(X)` は正則で `exp(X)^{-1} = exp(-X)`」 | `Ising2D.matExpUnitsOfExpProduct` |
 | 同 Step 7 の `Ad_{exp(X)}(Y) = exp(X) Y exp(X)^{-1} = exp(X) Y exp(-X) = exp(ad_X)(Y)`（(3)） | `Ising2D.matrix_exp_conjugation` の 4 つ目 |
-| `Ising2D.matExpUnits X`（`def_V1_plus_square_root` などが使う単元）の逆元が `exp(-X)` であること | `Ising2D.matExpUnits_eq_matExpUnitsOfExpProduct` / `matExpUnits_inv_eq_matExp_neg` |
 | `<exp_X_Y_exp_-X>` の主張の全部（Step 1 の収束、Step 3、Step 1、Step 2 の鎖） | `Ising2D.exp_X_Y_exp_neg_X` |
 | `<exp_X_Y_exp_-X>` の等式の両端と級数の和 | `Ising2D.matExp_conj_eq_tsum` / `hasSum_matExp_conj` |
 
@@ -498,18 +497,6 @@ theorem matrix_exp_conjugation (X Y : TensorPow M) :
           (((matExpUnitsOfExpProduct X)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := rfl   -- `def_ad_X_matrix` (2)
     _ = matExp X * Y * matExp (-X) := rfl
     _ = linMapExpSum (fun Z => X * Z - Z * X) Y := h2
-
-/-- `Ising2D.matExpUnits X` は Step 7 の単元 `matExpUnitsOfExpProduct X` に等しい（値がどちらも `exp(X)`）。 -/
-theorem matExpUnits_eq_matExpUnitsOfExpProduct (X : TensorPow M) :
-    matExpUnits X = matExpUnitsOfExpProduct X :=
-  Units.ext (matExpUnits_val X)
-
-/-- 本文 `<matrix_exp_conjugation>` (3) の `exp(X)^{-1} = exp(-X)` を単元 `Ising2D.matExpUnits X` の逆元で読んだもの。 -/
-theorem matExpUnits_inv_eq_matExp_neg (X : TensorPow M) :
-    (((matExpUnits X)⁻¹ : (TensorPow M)ˣ) : TensorPow M) = matExp (-X) := by
-  rw [matExpUnits_eq_matExpUnitsOfExpProduct]               -- Step 7 の単元
-  -- 逆行列の定義: `exp(X) exp(-X) = I`（`matrix_exp_conjugation` (3) の Step 7）なので `exp(X)^{-1} = exp(-X)`
-  exact Units.inv_eq_of_mul_eq_one_right (matExp_mul_matExp_neg X).1
 
 /-- Lean の `HasSum`（無条件収束）へ移すための絶対収束の評価 `‖ad_X^m(Y)‖ ≤ (2‖X‖)^m ‖Y‖`。
 人手の行ではない（人手の「収束」は部分和 `P_N` の収束であり、Step 6 がそれを示す）。 -/

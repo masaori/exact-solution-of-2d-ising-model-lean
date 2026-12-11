@@ -2863,7 +2863,7 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 6 },
     title: { tex: String.raw`\text{添字集合 } \check{\mathcal{M}} := \{1, \dots, M_{\mathrm{col}}\}` },
     labels: ["def_check_index_set"],
-    lean: ["Ising2D.CheckIndex", "Ising2D.thetaTilde_ne", "Ising2D.thetaTilde_pos", "Ising2D.thetaTilde_lt_two_pi", "Ising2D.checkIndex_conj", "Ising2D.conj_index_sub", "Ising2D.conj_index_self_iff", "Ising2D.thetaTilde_of_self_conj", "Ising2D.dvd_add_sub_one_iff", "Ising2D.deltaMod_add_one_eq", "Ising2D.CheckIdx"],
+    lean: ["Ising2D.CheckIndex", "Ising2D.thetaTilde_ne", "Ising2D.thetaTilde_pos", "Ising2D.thetaTilde_lt_two_pi", "Ising2D.conj_index_sub", "Ising2D.conj_index_self_iff", "Ising2D.thetaTilde_of_self_conj", "Ising2D.dvd_add_sub_one_iff", "Ising2D.deltaMod_add_one_eq", "Ising2D.CheckIdx"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -4311,7 +4311,7 @@ hV_2
     origin: { path: "structured-latex/content/014_even_sector_T_action.ts", ordinal: 3 },
     title: { tex: String.raw`T_{(V^{(+)})} := T_{\left(V_1^{(+)}\right)^{1/2}} \circ T_{V_2} \circ T_{\left(V_1^{(+)}\right)^{1/2}}` },
     labels: ["def_T_V_plus"],
-    lean: ["Ising2D.TVPlus"],
+    lean: ["Ising2D.TVPlus", "Ising2D.V1plusHalfUnits", "Ising2D.V2Units"],
     statement: [
       paragraph([
         ref("def_V_plus"),

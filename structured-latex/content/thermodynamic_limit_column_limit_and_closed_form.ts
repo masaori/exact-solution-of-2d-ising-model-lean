@@ -3636,7 +3636,7 @@ v^\top W_{\mathbb{R}}v
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 10 },
     title: { tex: String.raw`\check{n}_\mu, \check{Q}_\epsilon \text{ はエルミート}` },
     labels: ["check_number_operator_is_hermitian"],
-    lean: ["Ising2D.Z_conjTranspose", "Ising2D.Y_conjTranspose", "Ising2D.checkZ_conjTranspose", "Ising2D.checkY_conjTranspose", "Ising2D.checkPsiDag_conjTranspose", "Ising2D.star_checkP", "Ising2D.siteProd_conjTranspose", "Ising2D.siteProd_conjTranspose_apply", "Ising2D.siteOp_conjTranspose_of_conjTranspose_eq", "Ising2D.jw_conjTranspose_of_siteOp_conjTranspose_eq", "Ising2D.CheckFermi.nOp_conjTranspose", "Ising2D.CheckFermi.Qproj_conjTranspose", "Ising2D.CheckFermi.defFactor_comm_of_commute_nOp", "Ising2D.CheckFermi.ann_conjTranspose", "Ising2D.CheckFermi.star_dotProduct_Qproj_mulVec", "Ising2D.vecMul_conjTranspose_star"],
+    lean: ["Ising2D.Z_conjTranspose", "Ising2D.Y_conjTranspose", "Ising2D.checkZ_conjTranspose", "Ising2D.checkY_conjTranspose", "Ising2D.checkPsiDag_conjTranspose", "Ising2D.CheckFermi.hstar", "Ising2D.star_checkP", "Ising2D.siteProd_conjTranspose", "Ising2D.siteProd_conjTranspose_apply", "Ising2D.siteOp_conjTranspose_of_conjTranspose_eq", "Ising2D.jw_conjTranspose_of_siteOp_conjTranspose_eq", "Ising2D.CheckFermi.nOp_conjTranspose", "Ising2D.CheckFermi.Qproj_conjTranspose", "Ising2D.CheckFermi.defFactor_comm_of_commute_nOp", "Ising2D.CheckFermi.ann_conjTranspose", "Ising2D.CheckFermi.star_dotProduct_Qproj_mulVec", "Ising2D.vecMul_conjTranspose_star"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

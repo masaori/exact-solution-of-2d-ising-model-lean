@@ -232,9 +232,9 @@ theorem vecNorm_sq_evenUnit_succ (n : ℕ) : vecNorm (evenUnit (n + 1)) ^ 2 = 1 
     _ = ((((2 ^ (n + 1) : ℕ) : ℤ)) : ℝ) * ((1 / Real.sqrt 2) ^ (n + 1)) ^ 2 := by
         rw [hd]
                           -- `ν^{-1}` の定義域の大きさ `= 2_ℤ^{M_col}`（人手は和の上端の `2^{M_col}` で書くので、Lean だけの読み替えの段）
-    _ = ((2 ^ (n + 1) : ℕ) : ℝ) * ((1 / Real.sqrt 2) ^ (n + 1)) ^ 2 := by
-        rw [inclusion_zz_to_rr_of_natCast]
-                          -- `ι` の `Int.cast` の形を `Nat.cast` の形へ（Lean だけの読み替えの段）
+    _ = (((2 : ℤ) ^ (n + 1) : ℤ) : ℝ) * ((1 / Real.sqrt 2) ^ (n + 1)) ^ 2 := by
+        rw [Nat.cast_pow, Nat.cast_ofNat]
+                          -- `ℕ` の冪 `2^{M_col}` を `ℤ` の冪 `2_ℤ^{M_col}` へ（Lean だけの読み替えの段）
     _ = (2 : ℝ) ^ (n + 1) * ((1 / Real.sqrt 2) ^ (n + 1)) ^ 2 := by
         rw [inclusion_zz_to_rr_of_power_of_two]
                           -- `inclusion_zz_to_rr_of_power_of_two`（`M → M_col`）
