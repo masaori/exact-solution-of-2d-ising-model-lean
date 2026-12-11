@@ -150,10 +150,16 @@ theorem set_of_eigenvalues_of_W_is_finite (r : ℕ)
     ((Fminus.minusLambda Fminus.P.K2 (HatFermiSetup.finsetOfBinWord ε) : ℝ) : ℂ)
   have hlist (ε : Fin (r + 2) → Fin 2) : ε ∈ binaryWordList (r + 1) :=
     binary_words_form_a_finite_list (r + 1) ε
-  let words : Finset (Fin (r + 2) → Fin 2) := (binaryWordList (r + 1)).toFinset
+  have hlen : (binaryWordList (r + 1)).length = 2 ^ (r + 2) :=
+    binaryWordList_length (r + 1)
+  let words : Finset (Fin (r + 2) → Fin 2) :=
+    Finset.univ.image (fun j : Fin (2 ^ (r + 2)) =>
+      (binaryWordList (r + 1)).get (Fin.cast hlen.symm j))
   have hwords (ε : Fin (r + 2) → Fin 2) : ε ∈ words := by
-    change ε ∈ (binaryWordList (r + 1)).toFinset
-    simpa using hlist ε
+    obtain ⟨j, hj⟩ := List.mem_iff_get.mp (hlist ε)
+    apply Finset.mem_image.mpr
+    refine ⟨Fin.cast hlen j, Finset.mem_univ _, ?_⟩
+    simpa [words] using hj
   have hcheck : Set.range checkMu ⊆ (↑(words.image checkMu) : Set ℂ) := by
     rintro lam ⟨ε, rfl⟩
     exact Finset.mem_image.mpr ⟨ε, hwords ε, rfl⟩
@@ -199,7 +205,7 @@ theorem set_of_eigenvalues_of_W_is_nonempty (r : ℕ)
       IsEigenvalue (physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2) lam}) := by
   let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
   let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)
-  have hcount := count_of_plus_sector_weights Fplus
+  have hcount := (count_of_plus_sector_weights Fplus).1
   have hpositive : (0 : ℝ) < (2 : ℝ) ^ (r + 1) :=
     pow_pos (by norm_num : (0 : ℝ) < 2) _
   have hnonzero : ((2 : ℝ) ^ (r + 1) : ℂ) ≠ 0 := by

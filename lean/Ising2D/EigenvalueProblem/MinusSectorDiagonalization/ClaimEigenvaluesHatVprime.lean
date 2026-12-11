@@ -231,12 +231,6 @@ theorem Qproj_mul_Vprime (T : Finset (HatIdx M)) :
     _ = Complex.exp G • Q := hcQ.limUnder_eq
     _ = ((Real.exp (F.gval T) : ℝ) : ℂ) • Q := by rw [← complex_exp_of_real_argument]
 
-/-- 本文 `eigenvalues_of_hat_Vprime` の両側の固有値等式。 -/
-theorem eigenvalues_of_hat_Vprime (T : Finset (HatIdx M)) :
-    F.Vprime * F.Qproj T = ((Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T ∧
-    F.Qproj T * F.Vprime = ((Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T :=
-  ⟨F.Vprime_mul_Qproj T, F.Qproj_mul_Vprime T⟩
-
 /-- 本文 Step 4: `im Q̂_ε` の元は固有値 `exp ĝ(ε)` の固有ベクトルである。 -/
 theorem Vprime_mulVec_of_mem_range (T : Finset (HatIdx M)) (x : Conf M → ℂ) :
     F.Vprime.mulVec ((F.Qproj T).mulVec x)
@@ -252,6 +246,14 @@ theorem Vprime_mulVec_of_mem_range (T : Finset (HatIdx M)) (x : Conf M → ℂ) 
     _ = (((Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T).mulVec y := by rw [F.Vprime_mul_Qproj T]
     _ = ((Real.exp (F.gval T) : ℝ) : ℂ) • (F.Qproj T).mulVec y := smul_mulVec_tensorPow _ _ _
     _ = ((Real.exp (F.gval T) : ℝ) : ℂ) • y := by rw [hQy]
+
+/-- 本文 `eigenvalues_of_hat_Vprime` の両側の固有値等式と、Step 4 の像上の固有ベクトル。 -/
+theorem eigenvalues_of_hat_Vprime (T : Finset (HatIdx M)) :
+    F.Vprime * F.Qproj T = ((Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T ∧
+    F.Qproj T * F.Vprime = ((Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T ∧
+    ∀ x : Conf M → ℂ, F.Vprime.mulVec ((F.Qproj T).mulVec x) =
+      ((Real.exp (F.gval T) : ℝ) : ℂ) • ((F.Qproj T).mulVec x) :=
+  ⟨F.Vprime_mul_Qproj T, F.Qproj_mul_Vprime T, F.Vprime_mulVec_of_mem_range T⟩
 
 end HatFermiSetup
 

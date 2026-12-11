@@ -9245,7 +9245,7 @@ Q_\mu\begin{pmatrix} \exp\gamma(\theta_\mu) & 0 \\ 0 & \exp(-\gamma(\theta_\mu))
     kind: "claim",
     title: { tex: String.raw`\hat{Z}, \hat{Y} \text{ の反交換関係}` },
     labels: ["anticommutator_of_hat_Z_Y"],
-    lean: ["Ising2D.acomm_integerHatZ_integerHatZ_of_mem", "Ising2D.acomm_integerHatZ_integerHatY", "Ising2D.acomm_integerHatY_integerHatY_of_mem", "Ising2D.acomm_integerHatZ_integerHatZ", "Ising2D.acomm_integerHatY_integerHatY"],
+    lean: ["Ising2D.acomm_integerHatZ_integerHatZ_of_mem", "Ising2D.acomm_integerHatZ_integerHatY", "Ising2D.acomm_integerHatY_integerHatY_of_mem"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),

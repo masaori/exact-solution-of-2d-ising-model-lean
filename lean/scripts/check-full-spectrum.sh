@@ -109,7 +109,22 @@ example (P : Ising2D.IsingParam) (r Nrow : ℕ) (hN : 1 ≤ Nrow) :
       ∀ lam ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2,
         ∃ t : ℝ, lam = (t : ℂ) ∧
           t ≤ LambdaM F.P 0 (r + 2) * Real.exp (-(1 / 2 * (zeroModeEnergy F.P + |zeroModeEnergy F.P|)))))) :=
-  (Ising2D.transfer_matrix_full_spectrum_end_to_end P r Nrow hN).2.2.2.2.2.2
+  (Ising2D.transfer_matrix_full_spectrum_end_to_end P r Nrow hN).2.2.2.2.2.2.1
+
+example (P : IsingParam) (r Nrow : ℕ) (hN : 1 ≤ Nrow) :
+    (let F : HatFermiSetup (r + 2) := ⟨P, by omega⟩;
+      (∀ lam ∈ oddSectorEigenvaluesOfVMinus (r + 2) F.hM F.P.K1 F.P.K2,
+        IsEigenvalue (VMinusOfTransfer (r + 2) F.P.K1 F.P.K2) lam) ∧
+      (zeroModeEnergy F.P = 0 → ∀ (T : Finset (HatIdx (r + 2))) (_ : F.zeroIdx ∉ T),
+        F.minusLambda F.P.K2 (insert F.zeroIdx T) = F.minusLambda F.P.K2 T ∧
+        F.eta (insert F.zeroIdx T) = -F.eta T ∧
+        Xor ({y : Conf (r + 2) → ℂ | ∃ x, y = F.Qproj T *ᵥ x} ⊆ oddEigenvectors (r + 2) F.one_le)
+          ({y : Conf (r + 2) → ℂ | ∃ x, y = F.Qproj (insert F.zeroIdx T) *ᵥ x} ⊆ oddEigenvectors (r + 2) F.one_le) ∧
+        ∀ T' : Finset (HatIdx (r + 2)), ∃ T'' : Finset (HatIdx (r + 2)),
+          (∀ μ : HatIdx (r + 2), μ ≠ F.zeroIdx → (μ ∈ T'' ↔ μ ∈ T')) ∧
+          F.minusLambda F.P.K2 T'' = F.minusLambda F.P.K2 T' ∧
+          {y : Conf (r + 2) → ℂ | ∃ x, y = F.Qproj T'' *ᵥ x} ⊆ oddEigenvectors (r + 2) F.one_le)) :=
+  (Ising2D.transfer_matrix_full_spectrum_end_to_end P r Nrow hN).2.2.2.2.2.2.2
 
 #print axioms Ising2D.transfer_matrix_full_spectrum_end_to_end
 EOF

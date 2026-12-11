@@ -64,8 +64,12 @@ private theorem minus_weight_pair {r : ℕ} (F : HatFermiSetup (r + 2))
 /-- **本文 `count_of_plus_sector_weights`**。 -/
 theorem count_of_plus_sector_weights {r : ℕ} (F : CheckFermi (r + 2)) :
     binaryWordComplexSum (r + 1)
-      (fun ε => plusSectorWeight F (CheckFermi.finsetOfWord ε)) = ((2 : ℝ) ^ (r + 1) : ℂ) := by
-  calc
+      (fun ε => plusSectorWeight F (CheckFermi.finsetOfWord ε)) = ((2 : ℝ) ^ (r + 1) : ℂ) ∧
+    ∀ ε : Fin (r + 2) → Fin 2,
+      plusSectorWeight F (CheckFermi.finsetOfWord ε) = 0 ∨
+      plusSectorWeight F (CheckFermi.finsetOfWord ε) = 1 := by
+  constructor
+  · calc
     binaryWordComplexSum (r + 1) (fun ε => plusSectorWeight F (CheckFermi.finsetOfWord ε))
       = binaryWordComplexSum r (fun ε' =>
           plusSectorWeight F (CheckFermi.finsetOfWord (Fin.snoc (α := fun _ => Fin 2) ε' 1)) +
@@ -77,15 +81,10 @@ theorem count_of_plus_sector_weights {r : ℕ} (F : CheckFermi (r + 2)) :
       exact plus_weight_pair F ε'
     _ = ((binaryWordRealSum r (fun _ => (1 : ℝ)) : ℝ) : ℂ) := binaryWordComplexSum_ofReal r _
     _ = ((2 : ℝ) ^ (r + 1) : ℂ) := by rw [sum_over_binary_words_of_real_ones r]; norm_cast
-
-/-- **本文 `count_of_plus_sector_weights`** の和を語の個数と読むための重みの値。 -/
-theorem count_of_plus_sector_weights_values {r : ℕ} (F : CheckFermi (r + 2))
-    (ε : Fin (r + 2) → Fin 2) :
-    plusSectorWeight F (CheckFermi.finsetOfWord ε) = 0 ∨
-      plusSectorWeight F (CheckFermi.finsetOfWord ε) = 1 := by
-  rcases F.eta_mem (CheckFermi.finsetOfWord ε) with h | h
-  · exact Or.inr ((plus_sector_weight_by_value_of_eta F _).1 h)
-  · exact Or.inl ((plus_sector_weight_by_value_of_eta F _).2 h)
+  · intro ε
+    rcases F.eta_mem (CheckFermi.finsetOfWord ε) with h | h
+    · exact Or.inr ((plus_sector_weight_by_value_of_eta F _).1 h)
+    · exact Or.inl ((plus_sector_weight_by_value_of_eta F _).2 h)
 
 /-- **本文 `count_of_minus_sector_weights`**。 -/
 theorem count_of_minus_sector_weights {r : ℕ} (F : HatFermiSetup (r + 2)) :
@@ -113,7 +112,7 @@ theorem sum_of_plus_and_minus_sector_weights {r : ℕ} (Fplus : CheckFermi (r + 
   calc
     _ = ((2 : ℝ) ^ (r + 1) : ℂ) +
         binaryWordComplexSum (r + 1) (fun ε => minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε)) := by
-          rw [count_of_plus_sector_weights Fplus]
+          rw [(count_of_plus_sector_weights Fplus).1]
     _ = ((2 : ℝ) ^ (r + 1) : ℂ) + ((2 : ℝ) ^ (r + 1) : ℂ) := by
       rw [count_of_minus_sector_weights Fminus]
     _ = (((2 : ℝ) ^ (r + 1) + (2 : ℝ) ^ (r + 1) : ℝ) : ℂ) := by norm_cast

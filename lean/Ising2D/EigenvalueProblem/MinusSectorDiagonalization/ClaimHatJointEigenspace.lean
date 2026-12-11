@@ -246,8 +246,6 @@ noncomputable def Qproj : {M : ℕ} → HatFermiSetup M → Finset (HatIdx M) �
   | 0, _, _ => 1
   | r + 1, F, T => finiteMatrixProduct r (fun j => F.coefFactor T (hatIdxOfFin j))
 
-theorem Qproj_zero (F : HatFermiSetup 0) (T : Finset (HatIdx 0)) : F.Qproj T = 1 := rfl
-
 /-- 証明の冒頭の `ε(μ) = 1` の場合の 10 行: `ε(μ)n̂_μ + (1 − ε(μ))(I − n̂_μ) = R_μ^{(ε(μ))}`。 -/
 theorem coefFactor_of_mem {T : Finset (HatIdx M)} {μ : HatIdx M} (h : μ ∈ T) :
     F.coefFactor T μ = F.projFactor T μ :=

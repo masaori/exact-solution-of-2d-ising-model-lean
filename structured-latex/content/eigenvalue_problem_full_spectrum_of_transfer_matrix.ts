@@ -1660,7 +1660,7 @@ W\left(\chi\hat{Q}_\epsilon\right)
     kind: "claim",
     title: { tex: String.raw`\sum_\epsilon \chi^{(+)}_\epsilon = 2^{M_{\mathrm{col}}-1}` },
     labels: ["count_of_plus_sector_weights"],
-    lean: ["Ising2D.count_of_plus_sector_weights", "Ising2D.count_of_plus_sector_weights_values"],
+    lean: ["Ising2D.count_of_plus_sector_weights"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

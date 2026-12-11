@@ -69,16 +69,22 @@ theorem AMat_eq_hatPmat_hatDmat_mul_inv (P : IsingParam) {M : ℕ} (hM : 2 ≤ M
     simpa [integerDiagonalP, hgamma, hatDmat, hatEpsilon_of_nonzero P hnonzero]
       using hdiag.2.2
 
-/-- 本文の準備 4 の対角化から、逆元との積を一行ずつ消去する。 -/
+/-- 本文の準備 4 の対角化から、最初の置換と逆元の消去を述べる。 -/
 theorem AMat_hatPmat_eq_hatPmat_hatDmat (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
     {μ : ℤ} (hμ : IntegerMomentumIndex M μ) :
+    (AMat P.const (thetaInteger M μ) * hatPmat P.const M μ =
+      ((hatPmat P.const M μ * hatDmat P M μ) * (hatPmat P.const M μ)⁻¹) *
+        hatPmat P.const M μ) ∧
     AMat P.const (thetaInteger M μ) * hatPmat P.const M μ =
       hatPmat P.const M μ * hatDmat P M μ := by
   let Q := hatPmat P.const M μ
   let D := hatDmat P M μ
+  have hfactor : AMat P.const (thetaInteger M μ) * Q = ((Q * D) * Q⁻¹) * Q := by
+    rw [AMat_eq_hatPmat_hatDmat_mul_inv P hM hμ]
+  constructor
+  · exact hfactor
   calc
-    AMat P.const (thetaInteger M μ) * Q = ((Q * D) * Q⁻¹) * Q := by
-      rw [AMat_eq_hatPmat_hatDmat_mul_inv P hM hμ]
+    AMat P.const (thetaInteger M μ) * Q = ((Q * D) * Q⁻¹) * Q := hfactor
     _ = (Q * D) * (Q⁻¹ * Q) := Matrix.mul_assoc _ _ _
     _ = (Q * D) * 1 := by rw [hatPmat_inv_mul_hatPmat P hM hμ]
     _ = Q * D := Matrix.mul_one _
@@ -111,7 +117,7 @@ theorem TVMinus_hatPsi_pair (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
         rw [(actsBy_iff_rowApply_eq_rowMul).1 hT]
       _ = rowMul p (AMat P.const (thetaInteger M μ) * Q) := rowMul_rowMul p _ _
       _ = rowMul p (((Q * D) * Q⁻¹) * Q) := by
-        rw [AMat_eq_hatPmat_hatDmat_mul_inv P hM hμ]
+        rw [(AMat_hatPmat_eq_hatPmat_hatDmat P hM hμ).1]
       _ = rowMul p ((Q * D) * (Q⁻¹ * Q)) := by rw [Matrix.mul_assoc]
       _ = rowMul p ((Q * D) * 1) := by rw [hatPmat_inv_mul_hatPmat P hM hμ]
       _ = rowMul p (Q * D) := by rw [Matrix.mul_one]

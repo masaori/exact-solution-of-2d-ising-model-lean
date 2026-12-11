@@ -1086,6 +1086,8 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `W_as_weighted_sum_of_joint_eigenprojectors`（参照用） | `Ising2D.W_as_weighted_sum_of_joint_eigenprojectors` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimWAsWeightedSumOfJointEigenprojectors.lean`（参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
 | `terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one`・`minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one`（参照用） | `Ising2D.terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one`・`Ising2D.minus_terms_of_multiplicity_of_W_eigenvalue_are_zero_or_one` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimMultiplicityTermsZeroOrOne.lean`（参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
 | `multiplicity_of_W_eigenvalue_is_sum_of_matching_ones` と一致判定の定義（参照用） | `Ising2D.multiplicity_of_W_eigenvalue_is_sum_of_matching_ones`・`Ising2D.plusMatchingIndicatorOfWEigenvalue`・`Ising2D.minusMatchingIndicatorOfWEigenvalue` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimMultiplicityAsMatchingOnes.lean`（参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
+| `Ẑ, Ŷ` の合同変換に関する補助定理（参照用） | `Ising2D` の反交換関係の言い換え | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimHatZYCongruenceAnticommutators.lean`（本文の後続証明は直接の反交換関係を使う） |
+| 正セクターの重みの値の補助定理（参照用） | `Ising2D.count_of_plus_sector_weights_values` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimPlusSectorWeightValuesUnused.lean`（本文は `plus_sector_weight_by_value_of_eta` を使う） |
 
 ### 下流で `V_2` をどう扱っているか
 
