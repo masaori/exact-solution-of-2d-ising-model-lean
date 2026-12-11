@@ -266,6 +266,7 @@
 
 定義のブロックの題の英語である。数式は日本語版と同じにし、`\text{…}` の中だけを訳す。
 「〜の定義」の形の題は「〜」だけにし、Definition の見出しと重ねない（$A(\theta)$ の定義 は $A(\theta)$）。
+対応の検査は題の数式（`\text` の外）と `\text` の並びを日本語版と比べるので、日本語の題が数式で始まるときは、英語の題も同じ数式で始める（$\mathbb{R}\to\mathbb{C}$ の包含写像 は「$\mathbb{R}\to\mathbb{C}$: the inclusion map」）。2026-12-11 に、英訳A で訳した題に合わせて、この形でなかった行を直した。
 Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_diagonalization.ts` は統合ブランチ `stage/kaufman-sml` の 2026-12-10 の版から拾った。
 `eigenvalue_problem_minus_sector_selection_rule.ts`（その版には定義が無い）と `eigenvalue_problem_full_spectrum_of_transfer_matrix.ts`（その版に無い）の定義は、段が済んだ後に英訳E の行で足す。
 
@@ -281,9 +282,9 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | `mat_mult` | 行列の積の成分による定義 | Matrix product defined by entries |
 | `definition_of_cc` | $\mathbb{C}$ の定義 | $\mathbb{C}$ |
 | `def_imaginary_unit` | 虚数単位 | Imaginary unit |
-| `inclusion_rr_to_cc` | $\mathbb{R}\to\mathbb{C}$ の包含写像 | The inclusion map $\mathbb{R}\to\mathbb{C}$ |
-| `inclusion_zz_to_rr` | $\mathbb{Z}\to\mathbb{R}$ の包含写像 | The inclusion map $\mathbb{Z}\to\mathbb{R}$ |
-| `multiply_by_minus_one` | $-1$ 倍 | Multiplication by $-1$ |
+| `inclusion_rr_to_cc` | $\mathbb{R}\to\mathbb{C}$ の包含写像 | $\mathbb{R}\to\mathbb{C}$: the inclusion map |
+| `inclusion_zz_to_rr` | $\mathbb{Z}\to\mathbb{R}$ の包含写像 | $\mathbb{Z}\to\mathbb{R}$: the inclusion map |
+| `multiply_by_minus_one` | $-1$ 倍 | $-1$ times |
 | `def_complex_difference` | 複素数の差 | Difference of complex numbers |
 | `def_finite_sum_of_complex_numbers` | 複素数の有限和 | Finite sum of complex numbers |
 | `def_finite_sum_of_complex_numbers_from_index_zero` | 添字が 0 から始まる複素数の有限和 | Finite sum of complex numbers with indices starting at 0 |
@@ -292,7 +293,7 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | `def_bijection_composed_with_index_skipping_map` | 最後の添字へ送られる添字を飛ばしてから全単射で送る写像 | Map that skips the index sent to the last index and then applies the bijection |
 | `def_real_absolute_value` | 実数の絶対値 | Absolute value of a real number |
 | （ラベル無し） | $\sqrt{-1}$ | $\sqrt{-1}$ |
-| `def_real_imag_parts` | $\mathbb{C}$ の実部/虚部 | Real and imaginary parts on $\mathbb{C}$ |
+| `def_real_imag_parts` | $\mathbb{C}$ の実部/虚部 | $\mathbb{C}$: real and imaginary parts |
 | `def_unit_circle` | 単位円 | Unit circle |
 | `def_arc_length` | 円弧の定義 | Arc |
 | `def_arcsin` | $\arcsin$ の定義 | $\arcsin$ |
@@ -310,14 +311,14 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | `def_phi_cartesian` | 極座標同値類から複素数への写像 | Map from polar equivalence classes to complex numbers |
 | `first_and_second_projections` | 第1座標, 第2座標 | First coordinate, second coordinate |
 | `def_abs_arg` | 絶対値, 偏角 | Absolute value, argument |
-| `def_sqrt_cc` | $\mathbb{C}$ の $\sqrt{\cdot}$ | $\sqrt{\cdot}$ on $\mathbb{C}$ |
+| `def_sqrt_cc` | $\mathbb{C}$ の $\sqrt{\cdot}$ | $\mathbb{C}$: $\sqrt{\cdot}$ |
 | `def_matrix_difference` | 行列の差 | Difference of matrices |
 | `def_zero_matrix` | 零行列 | Zero matrix |
 | `def_matrix_negation` | 行列の符号反転 | Negation of a matrix |
 | `def_eigenvector` | 固有ベクトル | Eigenvector |
 | `def_eigenvalue` | 固有値 | Eigenvalue |
-| `def_det_two_by_two` | $2 \times 2$ 行列の行列式 | Determinant of a $2 \times 2$ matrix |
-| `def_adjugate_two_by_two` | $2 \times 2$ 行列の余因子行列 | Adjugate of a $2 \times 2$ matrix |
+| `def_det_two_by_two` | $2 \times 2$ 行列の行列式 | $2 \times 2$ matrix determinant |
+| `def_adjugate_two_by_two` | $2 \times 2$ 行列の余因子行列 | $2 \times 2$ matrix adjugate |
 
 ### 数学的道具立ての章（`002`〜`020`）
 
