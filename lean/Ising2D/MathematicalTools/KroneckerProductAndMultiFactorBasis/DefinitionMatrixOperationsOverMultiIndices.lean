@@ -371,6 +371,12 @@ theorem tensorPow_mulVec_apply {M : ℕ} (A : TensorPow M) (f : Conf M → ℂ) 
           (fun J => A (σ i) J * f J)).symm
                                                             -- `def_finite_sum_of_complex_numbers_over_multi_indices`
 
+/-- **`def_trace`** の `Mat(2^M, ℂ)` の場合（添字を `2^M` 個の行配位 `Conf M` で付けた行列 `A`。
+本文の前提 `n ∈ ℤ_{≥1}`（`n → 2^M`）は、`Conf M` の個数が 1 以上であることの証明 `_hd` を引数に取って持つ）: トレース `tr(A)` である。
+値は Lean の `A.trace` で、本文の右辺 `Σ_{k=1}^{n} A_{kk}` に等しいことは `tensorPow_trace_eq_def_trace` が述べる。 -/
+def tensorPowTrace {M : ℕ} (_hd : 1 ≤ Fintype.card (Conf M)) (A : TensorPow M) : ℂ :=
+  A.trace
+
 /-- **`def_trace`**: Lean の `TensorPow M` のトレースを `ν^{-1}` で番号へ移すと、本文の `tr(A) := Σ_{k=1}^{n} A_{kk}`（`n = 2^M`）の
 右辺に等しい（Lean だけの段の補題。冒頭の説明を見よ）。mathlib の `Matrix.trace` の定義を開いた対角成分の和は `𝓘_M`（Lean の `Conf M`）の
 上の和で、それを番号の上の和へ移すのは `def_finite_sum_of_complex_numbers_over_multi_indices`（`finset_sum_conf_complex_eq_finite_sum_over_multi_indices`）である。 -/

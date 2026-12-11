@@ -19,7 +19,7 @@
 
 | 人手の段 | Lean |
 | --- | --- |
-| `W_real_is_positive_semidefinite`（`u ≠ 0` は `W_real_is_positive_definite`、`u = 0` は 5 行の鎖） | `psd_of_pd` |
+| `W_real_is_positive_semidefinite`（`u ≠ 0` は `W_real_is_positive_definite`、`u = 0` は 5 行の鎖） | `PhysicalPartitionFunctionSandwich.lean` の `W_real_is_positive_semidefinite` |
 | 一つ目の鎖 6 行 `‖W_ℝx‖^2 = … = y^⊤W_ℝx` | `vecNorm_mulVec_sq_eq_bilinear` |
 | 二つ目の鎖 6 行 `‖W_ℝx‖^4 ≤ … = c^2‖x‖^2‖W_ℝx‖^2` | `rayleigh_bounds_operator_norm` の `h4` |
 | 場合分けと割り算・平方の 3 行 | `rayleigh_bounds_operator_norm` の後半 |
@@ -40,27 +40,6 @@ namespace Ising2D
 open Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
-
-/-- **仮定 `hpd` を持つ任意の実行列 `W` についての一般形**（人手 `W_real_is_positive_semidefinite` の `W_ℝ` を `W` で表した形）: `W_ℝ` は半正定値。
-`u ≠ 0` なら正定値性（人手 `W_real_is_positive_definite`）、`u = 0` なら人手の 5 行の鎖で `u^⊤W_ℝu = 0`。
-本文の `W_ℝ` に当てたものは `PhysicalPartitionFunctionSandwich.lean` の `Ising2D.W_real_is_positive_semidefinite`。 -/
-theorem psd_of_pd {W : Matrix n n ℝ} (hpd : ∀ x : n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ W *ᵥ x)
-    (u : n → ℝ) : 0 ≤ u ⬝ᵥ W *ᵥ u := by
-  rcases eq_or_ne u 0 with rfl | hu
-  · have h0 : (0 : n → ℝ) ⬝ᵥ W *ᵥ (0 : n → ℝ) = 0 :=
-      calc (0 : n → ℝ) ⬝ᵥ W *ᵥ (0 : n → ℝ)
-          = ∑ k, ∑ l, (0 : n → ℝ) k * W k l * (0 : n → ℝ) l :=
-            dotProduct_mulVec_eq_real_bilinear_value 0 0 W                    -- 1 行目: `def_real_bilinear_value`（`P → W_ℝ`、`x → u`、`y → u`）
-        _ = ∑ k, ∑ l, (0 : ℝ) * W k l * 0 := rfl                              -- 2 行目: `u_k = 0`、`u_l = 0` を各項へ
-        _ = ∑ _k : n, ∑ _l : n, (0 : ℝ) * 0 :=
-            Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by
-              rw [Ising2D.real_zero_times_is_zero (W k l)]                    -- 3 行目: `real_zero_times_is_zero`（`x → (W_ℝ)_kl`）を各項へ
-        _ = ∑ _k : n, ∑ _l : n, (0 : ℝ) :=
-            Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
-              Ising2D.real_zero_times_is_zero 0                               -- 4 行目: `real_zero_times_is_zero`（`x → 0`）を各項へ
-        _ = 0 := by simp only [Finset.sum_const_zero]                         -- 5 行目: `def_finite_sum_of_real_numbers` の和と `0 + 0 = 0`（具体版が無いので mathlib）
-    exact h0.ge
-  · exact (hpd u hu).le                                                       -- `u ≠ 0`: `W_real_is_positive_definite`（`x → u`）
 
 /-- **人手 `rayleigh_bounds_operator_norm` の一つ目の鎖 6 行**: `y := W_ℝx` について `‖W_ℝx‖^2 = y^⊤W_ℝx`。 -/
 theorem vecNorm_mulVec_sq_eq_bilinear (W : Matrix n n ℝ) (x : n → ℝ) :

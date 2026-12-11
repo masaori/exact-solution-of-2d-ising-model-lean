@@ -7,7 +7,7 @@
 具体版 `Ising2D.trace_power_upper_bound`（`ClaimTracePowerUpperBound.lean`）と同じ型の主張を、各 `k` の評価を必要十分版
 `Ising2D.NecSuf.IsPsdPair.moment_le_pow` の特殊化で得る `trace_pow_le` から得る。
 具体版が必要十分版の特殊化として得られることの記録で、具体版の証明と通しの証明には使わない。
-必要十分版の側では `W_ℝ` の正定値性は要らず、半正定値性（`psd_of_pd` で正定値性から出す）で足りる。
+必要十分版の側では `W_ℝ` の正定値性は要らず、半正定値性（`x = 0` なら値が `0`、`x ≠ 0` なら正定値性から出す）で足りる。
 -/
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimTracePowerUpperBound
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimOperatorBoundFromNecSuf
@@ -58,7 +58,11 @@ theorem trace_power_upper_bound_of_necSuf {hd : 1 ≤ Fintype.card (Conf M)} (W 
     ∑ k, (realMatrixOfRealEntries W hW.1 ^ n) k k
       ≤ 2 ^ M * rayleighSup (realMatrixOfRealEntries W hW.1) ^ n := by
   haveI : Nonempty (Conf M) := ⟨fun _ => 0⟩
-  have h := trace_pow_le hWRsymm (psd_of_pd hpd) n
+  have hpsd : ∀ x : Conf M → ℝ, 0 ≤ x ⬝ᵥ realMatrixOfRealEntries W hW.1 *ᵥ x := fun x => by
+    rcases eq_or_ne x 0 with rfl | hx
+    · simp
+    · exact (hpd x hx).le
+  have h := trace_pow_le hWRsymm hpsd n
   rw [card_conf_nat, Nat.cast_pow, Nat.cast_ofNat] at h
   exact h
 

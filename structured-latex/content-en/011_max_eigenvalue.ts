@@ -17,7 +17,7 @@ export default defineBlocks([
     kind: "definition",
     title: { tex: String.raw`\text{The number built from real column vectors and a real matrix: } x^\top Py` },
     labels: ["def_real_bilinear_value"],
-    lean: ["Ising2D.realMatrix_conf_bilinear_value_eq_def_real_bilinear_value", "Ising2D.realMatrix_conf_bilinear_value_apply"],
+    lean: ["Ising2D.realMatrix_conf_bilinear_value_eq_def_real_bilinear_value", "Ising2D.realMatrix_conf_bilinear_value_apply", "Ising2D.realBilinearValue"],
     statement: [
       paragraph([
         "Let ",
