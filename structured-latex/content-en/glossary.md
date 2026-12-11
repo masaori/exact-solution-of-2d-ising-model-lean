@@ -35,7 +35,7 @@
 | 鎖 | chain | 式変形の連なり。「準備 1 の第 1 の鎖」は the first chain of Preparation 1 |
 | 一続きの式 | a single chain of equalities | 「ここは一続きの式にしない」は we do not write this as a single chain of equalities |
 | 式変形 | computation | 一つの式の連なり。等号の一行一行は line |
-| 略記 | shorthand | 「〜の略記」は shorthand for 〜 |
+| 略記 | shorthand | 「〜の略記」は shorthand for 〜。「[参照] の略記」（その記号を定めたブロックを指す）は the shorthand from [参照] |
 | 約束 | convention | 「冪の約束 $x^0 := 1$」は the convention $x^0 := 1$ for powers |
 | 記法 | notation | |
 | 記号の帰属 | membership of the symbols | 各記号がどの集合の元かを並べる段落の書き出し |
@@ -108,7 +108,7 @@
 | 台集合 | underlying set | |
 | 部分集合 | subset | |
 | 定義域・値域 | domain / range | |
-| 引数 | slot | 「交換子の第 1 引数」は the first slot of the commutator。偏角の argument と訳し分ける |
+| 引数 | slot | 「交換子の第 1 引数」は the first slot of the commutator。偏角の argument と訳し分ける。関数に渡す値の意味の引数は argument |
 | 延長・拡張 | extension | 「全実数上への拡張」は extension to all of $\mathbb{R}$ |
 | 全単射・単射・全射 | bijection / injection / surjection | |
 | 包含写像 | inclusion map | |
@@ -149,7 +149,7 @@
 | 級数・指数級数 | series / exponential series | |
 | 数列・実数列 | sequence / sequence of real numbers | |
 | 収束・極限 | convergence / limit | |
-| 連続・連続性 | continuous / continuity | |
+| 連続・連続性 | continuous / continuity | 「$\mathbb{R}$ の連続性」（上に有界な集合が上限をもつこと）は completeness of $\mathbb{R}$ |
 | 一様連続 | uniformly continuous | |
 | 微分可能・導関数 | differentiable / derivative | 「$[a,b]$ 上微分可能」は differentiable on $[a,b]$ |
 | 積分・被積分関数 | integral / integrand | |
@@ -332,9 +332,9 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | `def_finite_sum_of_matrices_from_index_zero` | 添字が 0 から始まる行列の有限和 | Finite sum of matrices with indices starting at 0 |
 | `def_matrix_anticommutator` | 行列の反交換子 | Anticommutator of matrices |
 | `def_finite_product_of_matrices` | 行列の有限積 | Finite product of matrices |
-| `def_sum_over_binary_words` | $\{0,1\}^{r}$ の上の行列の和 | Sum of matrices over $\{0,1\}^{r}$ |
-| `def_sum_over_binary_words_of_complex_numbers` | $\{0,1\}^{r}$ の上の複素数の和 | Sum of complex numbers over $\{0,1\}^{r}$ |
-| `def_sum_over_binary_words_of_real_numbers` | $\{0,1\}^{r}$ の上の実数の和 | Sum of real numbers over $\{0,1\}^{r}$ |
+| `def_sum_over_binary_words` | $\{0,1\}^{r}$ の上の行列の和 | $\{0,1\}^{r}$: sum of matrices over it |
+| `def_sum_over_binary_words_of_complex_numbers` | $\{0,1\}^{r}$ の上の複素数の和 | $\{0,1\}^{r}$: sum of complex numbers over it |
+| `def_sum_over_binary_words_of_real_numbers` | $\{0,1\}^{r}$ の上の実数の和 | $\{0,1\}^{r}$: sum of real numbers over it |
 | `def_finite_product_of_matrices_omitting_one_index` | 一つの添字を除いた行列の有限積 | Finite product of matrices omitting one index |
 | `def_kronecker` | クロネッカー積（2 次の複素行列・2 次元数ベクトルの M 個の積） | Kronecker product (a product of M complex matrices of order 2 or of M two-dimensional column vectors) |
 | `def_matrix_transpose` | 行列の転置 | Transpose of a matrix |
@@ -354,14 +354,14 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | `def_complex_conjugate` | 複素共役 | Complex conjugate |
 | `def_ad_X_matrix` | $\mathrm{ad}_X$ と $\mathrm{Ad}_g$ の定義（複素行列） | $\mathrm{ad}_X$ and $\mathrm{Ad}_g$ (complex matrices) |
 | `def_pauli_matrices` | Pauli 行列 | Pauli matrices |
-| `def_real_factor_of_pauli_y` | $\sigma^y$ の実の因子 $R^y$ | The real factor $R^y$ of $\sigma^y$ |
-| `def_invertible_elements_of_R` | $\mathrm{Mat}(2^M,\mathbb{C})$ の可逆元 | Invertible elements of $\mathrm{Mat}(2^M,\mathbb{C})$ |
+| `def_real_factor_of_pauli_y` | $\sigma^y$ の実の因子 $R^y$ | $\sigma^y$: real factor $R^y$ |
+| `def_invertible_elements_of_R` | $\mathrm{Mat}(2^M,\mathbb{C})$ の可逆元 | $\mathrm{Mat}(2^M,\mathbb{C})$: invertible elements |
 | `def_T_g` | $T_g$ の定義 | $T_g$ |
 | `def_trace` | トレース $\mathrm{tr}$ | Trace $\mathrm{tr}$ |
-| `def_conjugate_bilinear_value` | 数ベクトルと行列から作る数 $x^*Ay$ | The number $x^*Ay$ built from column vectors and a matrix |
+| `def_conjugate_bilinear_value` | 数ベクトルと行列から作る数 $x^*Ay$ | The number built from column vectors and a matrix: $x^*Ay$ |
 | `def_hermitian_positive_definite` | 共役転置・エルミート行列・正定値行列 | Conjugate transpose, Hermitian matrices, positive definite matrices |
 | `def_real_symmetric_complex_matrix` | 実対称な複素行列 | Real symmetric complex matrices |
-| `def_real_bilinear_value` | 実数の数ベクトルと実数の行列から作る数 $x^\top Py$ | The number $x^\top Py$ built from real column vectors and a real matrix |
+| `def_real_bilinear_value` | 実数の数ベクトルと実数の行列から作る数 $x^\top Py$ | The number built from real column vectors and a real matrix: $x^\top Py$ |
 | `def_real_symmetric_matrix` | 実数の行列が対称であること | Symmetry of a real matrix |
 | `def_arcsinh` | $\mathrm{arcsinh}$ | $\mathrm{arcsinh}$ |
 | `def_sine_bound_constant` | $c_0 := 1 - \tfrac{\pi^2}{24}$ | （同じ） |
@@ -485,9 +485,9 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | $V^{(+)}$ の最大固有値に属する固有ベクトル | The eigenvector of $V^{(+)}$ for the largest eigenvalue |
 | $\varepsilon$ の固有値 $-1$ の側の選択則 | Selection rule on the eigenvalue $-1$ side of $\varepsilon$ |
 | 線型写像のexp | exp of linear maps |
-| $\exp(X) Y \exp(-X) = \exp(\mathrm{ad}(X))(Y)$ の証明 | Proof of $\exp(X) Y \exp(-X) = \exp(\mathrm{ad}(X))(Y)$ |
-| $\sinh,\cosh$ のテイラー展開、可逆行列と共役写像 $T_g$ | Taylor expansions of $\sinh,\cosh$, invertible matrices, and the conjugation map $T_g$ |
-| $\cosh,\sinh$ の加法定理と、正弦およびそれを含む積分の評価 | Addition formulas for $\cosh,\sinh$, and estimates of the sine and of integrals containing it |
+| $\exp(X) Y \exp(-X) = \exp(\mathrm{ad}(X))(Y)$ の証明 | $\exp(X) Y \exp(-X) = \exp(\mathrm{ad}(X))(Y)$: proof |
+| $\sinh,\cosh$ のテイラー展開、可逆行列と共役写像 $T_g$ | $\sinh,\cosh$: Taylor expansions; invertible matrices and the conjugation map $T_g$ |
+| $\cosh,\sinh$ の加法定理と、正弦およびそれを含む積分の評価 | $\cosh,\sinh$: addition formulas, and estimates of the sine and of integrals containing it |
 | $\varepsilon$ の固有値 $+1$ の固有空間への射影と Jordan–Wigner 表示 | Projection onto the eigenspace of $\varepsilon$ for the eigenvalue $+1$, and the Jordan–Wigner representation |
 | $V^{(+)}$ の固有値 | Eigenvalues of $V^{(+)}$ |
 | 臨界点 $K_c$ と $\frac{d^2f}{dK^2}$ の対数発散 | The critical point $K_c$ and the logarithmic divergence of $\frac{d^2f}{dK^2}$ |
