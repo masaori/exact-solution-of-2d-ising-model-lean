@@ -5,7 +5,7 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 
 **この表の正本は、統合ブランチ `stage/kaufman-sml` の上のこのファイルである**（runbook「段の行を積むブランチ」）。`origin/main` の上のこのファイルは、段を `origin/main` へ入れるまで古いままになる。
 
-**本文のブロックを参照用ノートへ移すことは、代表の判断が出るまでしない（2026-12-11 から）。** `origin/main` の lean-end-to-end-runbook（a74e5cda）は、章のゴールの式の主張と主張の一部を移すことを代表の判断まで止め、その判断を代表に問うている。この段でも 12-11 に、`chapter_organization.ts` が全固有値の章のゴールの証明の流れとして引いていた `explicit_values_of_sector_weights`・`W_as_weighted_sum_of_joint_eigenprojectors`（8d299bab）と、重複度の主張 5 件（2709b0ca）を本文から移した。判断が出るまで、繋ぐ三行は、本文の引用のとおりに後続の具体版から使う形で繋ぐことだけを行い、どこからも引かれないブロックは繋がりの台帳に残す（統合ブランチの台帳に残る行は、Lean6 の前に判断に従って片付ける）。移した 7 件は、判断が「戻す」なら本文へ戻し、具体版を最終定理へ繋ぐ。
+**本文の主張の一部だけを参照用ノートへ移さない。** 代表の 2026-12-11 の答えに従い、後続証明が使わない部分も本文に残す。対応する具体版が最終定理に繋がらない場合は、宣言ごとに理由を書いて繋がりの台帳に残す。本文から外した全固有値の章の主張は、章のゴールの式に当たるものを戻し、具体版を最終定理へ繋ぐ。
 
 ## 次の一歩
 
@@ -65,10 +65,22 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 重複度と固有射影の具体版 | 固有値の指示関数と重複度、正負の項の値、固有値ごとの射影とその作用・像・トレース・冪等性の 11 ブロックを具体化する | セクター重みと四項式の具体版 | `FullSpectrumOfTransferMatrix/` の重複度・固有射影のファイル | 済み（一対一の台帳を 11 行減らした） |
 | Lean5 | 本文6 の残る 4 ブロックの具体版、`Ising2D.transfer_matrix_full_spectrum_end_to_end`、`lean/scripts/check-full-spectrum.sh`、繋がりの検査の最終定理への追加 | 本文6・Lean4・重複度と固有射影の具体版 | `FullSpectrumOfTransferMatrix/`、`lean/scripts/` | 済み（一対一の台帳を 4 行、繋がりの台帳を 746 行減らした。繋がりの台帳には 135 行が残る） |
 | 採用しなかった (−) セクター・整数運動量の形式化の片付け | Lean6 から、Lean5 を待たない部分を分けた行。`RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の形式化を、新しい章のフォルダの具体版と重なるものは消し（引いている宣言は新しい章の具体版へ付け替える）、本文にまだ無いものは残す理由を `lean/docs/` に書く（runbook のゴールラインの 8）。`FullSpectrumOfTransferMatrix/` と `lean/scripts/` には触らない（Lean5 が書いている）。新しい章のフォルダへ移した宣言は、同じ単位で最終定理に繋ぐか消し、繋がりの台帳に行を足さない | Lean4 | `RoutesNotAdopted/MinusSector/`・`IntegerMomentum/`、それらを import する `ReductionToATheta/`・`MinusSectorDiagonalization/`・`ThermodynamicLimit/ColumnLimitAndClosedForm/` のファイル、`lean/docs/` | 済み（繋がりの台帳を 9 行減らした） |
-| 負セクター対角化の宣言を最終定理へ繋ぐ | 対角化の章の具体版で、後続の証明が使う主張を最終定理の依存に繋ぐ | Lean5・採用しなかった (−) セクター・整数運動量の形式化の片付け | `MinusSectorDiagonalization/`、繋がりの台帳 | 未着手（残る7宣言は本文の複合ブロックの一部に対応するが、後続証明では使われない。2026-12-11 の代表の答えに従い本文へ残し、台帳にも残す。段の合流条件は四つの台帳が空であることを求めている） |
+| 負セクター対角化の宣言を最終定理へ繋ぐ | 対角化の章の具体版で、後続の証明が使う主張を最終定理の依存に繋ぐ | Lean5・採用しなかった (−) セクター・整数運動量の形式化の片付け | `MinusSectorDiagonalization/`、繋がりの台帳 | 済み（後続が使う宣言は接続した。残る7宣言は下の表の理由で繋がりの台帳に残す） |
 | 負セクター選択則の宣言を最終定理へ繋ぐ | 選択則の章の具体版で、後続の証明が使う主張を最終定理の依存に繋ぐ | Lean5・採用しなかった (−) セクター・整数運動量の形式化の片付け | `MinusSectorSelectionRule/`、繋がりの台帳 | 済み |
 | 全固有値の宣言を最終定理へ繋ぐ | 全固有値の章の具体版と、選択則の結果を引く証明を最終定理の依存に繋ぐ | Lean5・採用しなかった (−) セクター・整数運動量の形式化の片付け | `FullSpectrumOfTransferMatrix/`、繋がりの台帳 | 済み |
-| Lean6 | 四つの台帳を空に保ち、統合ブランチを `origin/main` へ入れる（`RoutesNotAdopted/` の片付けは上の行へ分けた）。入れる前に `origin/main` を merge で取り込み、取り込んだ Lean の点検の検査の直し（必要十分版を使わない導出の検出など）で新しい三つのフォルダに出た違反を直す。使わない `have _名前 := 補題` で繋いだことにする形（整数運動量の γ_2 の具体版の `have _ha0 : a ≠ 0 := gamma2_integer_step1_a_ne_zero P θ` など）は、`origin/main` の検査がまだ拾わなくても、本文の根拠を実際に使う形に直す | 負セクター対角化の宣言を最終定理へ繋ぐ・負セクター選択則の宣言を最終定理へ繋ぐ・全固有値の宣言を最終定理へ繋ぐ | 四つの台帳 | 未着手 |
+| Lean6 | 四つの台帳を、下の表に理由を書いた7宣言を除いて空に保ち、統合ブランチを `origin/main` へ入れる（`RoutesNotAdopted/` の片付けは上の行へ分けた）。入れる前に `origin/main` を merge で取り込み、取り込んだ Lean の点検の検査の直しで新しい三つのフォルダに出た違反を直す。使わない `have _名前 := 補題` で繋いだことにする形は、本文の根拠を実際に使う形に直す | 負セクター対角化の宣言を最終定理へ繋ぐ・負セクター選択則の宣言を最終定理へ繋ぐ・全固有値の宣言を最終定理へ繋ぐ | 四つの台帳 | 未着手 |
+
+本文に残す主張の一部に対応し、後続証明が使わない具体版は次のとおり。本文のブロックを一部だけ参照用ノートへ移さないという決定に従い、最終定理の結論へ無関係な主張を足して接続したことにもしない。
+
+| 繋がりの台帳に残す宣言 | 本文での位置と、Lean で消せない理由 |
+| --- | --- |
+| `Ising2D.integerMomentum_self_conjugate_iff` | 整数運動量の添字集合の主張に含む自己共役の判定で、後続はこの判定を引用しない。 |
+| `Ising2D.integerMomentum_theta_pi_mode` | 整数運動量の特別な値の主張に含む `M=2m` の角度の式で、後続は零モードの式だけを使う。 |
+| `Ising2D.integer_conjugate_exponent_real` | 共役添字の位相の証明の途中の実数の指数の式で、位相の結論自体を後続が引用しない。 |
+| `Ising2D.integer_conjugate_neg_I_neg` | 同じ証明の途中の複素数の符号計算で、位相の結論自体を後続が引用しない。 |
+| `Ising2D.integer_conjugate_phase` | 共役添字の位相の主張に含む指数関数の式で、後続は角度の式だけを引用する。 |
+| `Ising2D.integerHatZ_integerHatY_generate_algebra` | Fourier 逆変換の主張の末尾に含む生成の結論で、後続は逆変換の式だけを使う。 |
+| `Ising2D.HatFermiSetup.Xop_nonzero_and_zero_mode` | 負セクターの指数行列の定義に含む、生成子を非零モードと零モードに分ける式で、後続は生成子の定義を使い、この分割式は引用しない。 |
 
 - 2026-12-11: 負セクターの臨界点の選択則、固有ベクトルの計算、二進語の列挙を後続の具体版へ接続した。後続が使わない Lean の補助宣言は参照用へ移し、本文の主張は残した。繋がりの台帳を 11 行減らし、10 行が残る。
 

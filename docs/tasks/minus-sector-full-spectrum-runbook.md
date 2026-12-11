@@ -23,7 +23,7 @@ masaori/structured-latex を読む形に変わるまでこのリポジトリ単�
 
 - 本文に新しいブロックを足すと、具体版が揃うまで一対一の台帳に行が増える。新しい具体版は、Lean5 が最終定理
   `Ising2D.transfer_matrix_full_spectrum_end_to_end` を立てるまで、繋がりの台帳にも行が増える。
-- `origin/main` の台帳は「行は減らすだけ」で、[ゴール台帳](../ゴール台帳.md) は 2026-12-12 に `origin/main` の四つの台帳が空であることを宣言している。
+- `origin/main` の台帳は「行は減らすだけ」で、[ゴール台帳](../ゴール台帳.md) は 2026-12-12 に `origin/main` の四つの台帳が、状態台帳に理由を書いた Lean で消せない行を除いて空であることを宣言している。
   段の途中の単位を `origin/main` へ入れると、どちらも破れる。
 
 統合ブランチでの決まり:
@@ -36,7 +36,7 @@ masaori/structured-latex を読む形に変わるまでこのリポジトリ単�
    一対一と繋がりの台帳へ行を足してよい。ほかの章・フォルダの行は、統合ブランチでも足さない。分離と一般論の台帳には足さない。
    Lean の行は、自分が具体版を置いたブロックの一対一の行と、繋いだ宣言の繋がりの行を、同じ単位で消す。
 3. `origin/main` が進んだら、`origin/main` を統合ブランチへ merge で取り込む（統合ブランチの履歴は書き換えない。上に積む作業があるため）。
-4. 統合ブランチを `origin/main` へ入れるのは、統合ブランチの上で四つの台帳が全て空で、下のゴールラインの 10 の検査が全て通ったときだけである
+4. 統合ブランチを `origin/main` へ入れるのは、統合ブランチの上で四つの台帳が、状態台帳に理由を書いた Lean で消せない行を除いて空で、下のゴールラインの 10 の検査が全て通ったときだけである
    （Lean5 か Lean6 が済んだとき）。入れたら統合ブランチを消す。
 
 **材料:** [docs/research/schultz-mattis-lieb-1964.md](../research/schultz-mattis-lieb-1964.md)（SML の全文で確かめた対応表）と
@@ -83,7 +83,7 @@ masaori/structured-latex を読む形に変わるまでこのリポジトリ単�
    型を固定する判定スクリプト `lean/scripts/check-full-spectrum.sh` を通す（`check-end-to-end.sh` と同じ作り。主張を弱めて通さない）。
    `lean/Ising2D/RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の形式化は、使えるものを新しい章のフォルダへ移して本文どおりに直し、使わないものは消す。
 9. **Lean の点検のゴールラインを新しい宣言にも保つ。** lean-end-to-end-runbook のゴールラインの検査（そのときの版）を全て通す。
-   繋がりの検査の最終定理に `Ising2D.transfer_matrix_full_spectrum_end_to_end` を足し、新しい具体版はどちらかの最終定理の依存に入れる。
+   繋がりの検査の最終定理に `Ising2D.transfer_matrix_full_spectrum_end_to_end` を足し、新しい具体版はどちらかの最終定理の依存に入れる。ただし、本文に残すと代表が決め、後続証明では使わない主張の一部に対応する宣言は、消せない理由を状態台帳に宣言ごとに書いて台帳に残す。
 10. `npm run check`、`node sagemath/tools/verify-check-linkage.ts`、`lake build`、`check-no-sorry.sh`、`check-end-to-end.sh`、`check-full-spectrum.sh` が通る。
 
 ## 入れるもの・入れないもの
