@@ -12,9 +12,9 @@
   `H_2       = (1/M) ∑_{j=1}^{M} hat(Z)^{(-)}_{-j} hat(Y)_j`
 
 必要十分版はこの主張には無い（この等式は `hat(Z), hat(Y)` の**具体形**＝離散フーリエ変換に
-本質的に依存するので、抽象化する余地がない）。本ファイルの結果を使う交換関係の側は
-具体版 `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimCommutatorHAndHatZHatY.lean` と
-必要十分版 `Ising2D/NecSuf/CommutatorClifford.lean` の 2 本立てになっている。
+本質的に依存するので、抽象化する余地がない）。本文の章 `eigenvalue_problem_minus_sector_diagonalization` の
+交換関係 `commutator_of_H_minus_and_hat_Z_Y`（`EigenvalueProblem/MinusSectorDiagonalization/ClaimCommutatorOfHMinusAndHatZY.lean`）は、
+`(+)` の側と同じくサイトごとの交換関係から出しており、本ファイルを使わない。
 
 ## 形式化の方針
 
@@ -57,7 +57,6 @@ private theorem dvd_sub_iff_eq_valInH1H2ViaHatZHatY {M : ℕ} (j m : Fin M) :
 
 /-! ## 位相因子・`hat` の合同による一致（`M` 周期性の一般形）
 
-`ClaimHatZHatYPeriodicity.lean` の `hatZ_periodic` / `hatY_periodic` は「`+M` で不変」の形。
 以下の計算では「添字が `M` を法として合同なら等しい」という形が要るので、定義から直接出す。 -/
 
 /-- `M ∣ a - b` なら位相因子は等しい。 -/

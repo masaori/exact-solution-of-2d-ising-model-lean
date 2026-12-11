@@ -89,8 +89,6 @@ targets=(
   Ising2D.IsingParam.K2star_pos
   Ising2D.IsingParam.c2_mul_s2star_eq_c2star
   Ising2D.isoParam_K2star
-  Ising2D.commute_V1_epsProj
-  Ising2D.commute_V2_epsProj
   Ising2D.V2Units
   Ising2D.V2Units_eq_V2H2FormUnits
   Ising2D.V2_prefactor_pos
@@ -307,7 +305,6 @@ targets=(
   Ising2D.NecSuf.update_sitewise_commute_of_ne
   Ising2D.NecSuf.update_mul_comm_of_ne
   Ising2D.sigmaX_eq
-  Ising2D.jw_eq_xString_mul
   Ising2D.Z_eq_xString_mul
   Ising2D.Y_eq_xString_mul
   Ising2D.Z_mul_Y_same
@@ -390,14 +387,11 @@ targets=(
   Ising2D.H2
   Ising2D.I_smul_H2_eq_sum_sigmaX
   Ising2D.V1pm
-  Ising2D.V1pmHalf
   Ising2D.V2H2Form
-  Ising2D.V1pmHalf_sq
   Ising2D.matExpUnits
   Ising2D.matExpUnits_val
   Ising2D.matExpUnits_inv
   Ising2D.smulUnits
-  Ising2D.V1pmHalfUnits
   Ising2D.rpow_two_s2_ne_zero
   Ising2D.V2H2FormUnits
   Ising2D.I_mul_real_neg_eq_neg_I_mul
@@ -512,16 +506,9 @@ targets=(
   Ising2D.AMat_eq
   Ising2D.AMat_two_one_eq_neg_gamma2_neg
   Ising2D.gamma2_neg_eq_neg_conj
-  Ising2D.gamma2_neg_eq_zero_iff
   Ising2D.gamma2_add_two_pi_mul_int
   Ising2D.real_cos_add_two_pi_mul_int
   Ising2D.real_sin_add_two_pi_mul_int
-  Ising2D.thetaMu_neg
-  Ising2D.thetaMu_add_int_mul
-  Ising2D.gamma2_thetaMu_of_dvd
-  Ising2D.gamma2_eq_zero_iff
-  Ising2D.gamma2_eq_zero_iff_of_s2star_ne_zero
-  Ising2D.sin_thetaMu_eq_zero_iff
   Ising2D.NecSuf.acomm_lincomb
   Ising2D.NecSuf.acomm_lincomb_clifford
   Ising2D.NecSuf.car_of_coeffs
@@ -730,12 +717,8 @@ targets=(
   Ising2D.TConj_trans
   Ising2D.TV
   Ising2D.ActsBy
-  Ising2D.ActsBy.comp
-  Ising2D.ActsBy.eigen
   Ising2D.B1mat
   Ising2D.B2mat
-  Ising2D.B1_mul_B2_mul_B1_eq_explicit
-  Ising2D.B1_mul_B2_mul_B1_eq_AMat
   # --- 数学的道具立て「トレース・共役転置・正定値性」（MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/。必要十分版は NecSuf/PsdCauchySchwarz.lean・NecSuf/TraceOfPositiveDefinite.lean・NecSuf/CongruencePreservesPositiveDefinite.lean・NecSuf/StarFixedScalarMultipleOfHermitian.lean・NecSuf/PositiveMultiplePreservesPositiveDefinite.lean・NecSuf/PowerOfSymmetricMatrixWithClosedEntries.lean）---
   Ising2D.trace_eq_sum_diag
   Ising2D.trace_linear
@@ -762,7 +745,6 @@ targets=(
   Ising2D.NecSuf.trace_of_idempotent
   Ising2D.NecSuf.idempotent_mul_columns_eq
   Ising2D.NecSuf.isCompl_range_ker_of_idempotent
-  Ising2D.trace_one_tensorPow
   Ising2D.trace_add_matrix
   Ising2D.trace_binaryWordMatrixSum
   Ising2D.trace_binaryWordMatrixSum_of_necSuf
@@ -822,19 +804,14 @@ targets=(
   Ising2D.identity_matrix_is_positive_definite_tensorPow
   Ising2D.positive_real_multiple_preserves_positive_definite_tensorPow
   Ising2D.trace_of_positive_definite_is_positive_tensorPow
-  Ising2D.Z_transpose
   Ising2D.Z_conjTranspose
   Ising2D.Y_conjTranspose
-  Ising2D.Y_transpose
-  Ising2D.S1_isHermitian
-  Ising2D.S1_transpose
   Ising2D.S1plus_isHermitian
   Ising2D.S1plus_isRealSymmetric_and_isHermitian
   Ising2D.S2_isRealSymmetric_and_isHermitian
   Ising2D.S2_isHermitian
   Ising2D.S2_isRealSymmetric
   Ising2D.S1plus_isRealSymmetric
-  Ising2D.S2_isHermitian_by_anticommutation
   Ising2D.posDef_exp_of_isHermitian
   Ising2D.matBilin
   Ising2D.matBilin_apply
@@ -940,9 +917,6 @@ targets=(
   Ising2D.NecSuf.add_mem_negatedVectors
   Ising2D.NecSuf.smul_mem_negatedVectors
   Ising2D.NecSuf.negatedSubmodule
-  Ising2D.epsProj_sq
-  Ising2D.epsProj_add_epsProj_neg
-  Ising2D.epsProj_mulVec_mem
   Ising2D.epsilon_commute_sigmaX
   Ising2D.epsilon_anticomm_sigmaZ
   Ising2D.epsilon_anticomm_sigmaY
@@ -950,16 +924,10 @@ targets=(
   Ising2D.epsilon_commute_V1
   Ising2D.epsilon_commute_V2PauliForm
   Ising2D.epsilon_commute_V2
-  Ising2D.epsilon_commute_V1pm
-  Ising2D.epsilon_commute_V1pmHalf
   Ising2D.commute_epsProj_of_commute_epsilon
   Ising2D.epsProj_eq_invProj
-  Ising2D.epsProj_sq_of_necSuf
-  Ising2D.epsProj_add_epsProj_neg_of_necSuf
   Ising2D.commute_epsProj_of_commute_epsilon_of_necSuf
   Ising2D.sandwich_mul_epsProjPlus_eq_of_necSuf
-  Ising2D.sector_replacement_pow_of_necSuf
-  Ising2D.V1pmHalf_mul_sym_pow_of_necSuf
   Ising2D.NecSuf.continuous_arcosh_comp
   Ising2D.NecSuf.cosh_sub_le_cosh_mul_cosh_sub
   Ising2D.NecSuf.one_le_cosh_mul_cosh_sub
@@ -1116,7 +1084,6 @@ targets=(
   Ising2D.V1plus_exponential_representation
   Ising2D.V1plus_eq_V1pm
   Ising2D.V1_plus_square_root_property
-  Ising2D.V1plusHalf_eq_V1pmHalf
   Ising2D.epsProjPlus_eq_epsProj
   Ising2D.epsProjPlus_sq
   Ising2D.epsProjPlus_mulVec_mem
@@ -1382,7 +1349,7 @@ targets=(
   Ising2D.trace_of_W_power_via_W_real
   Ising2D.partition_function_eq_sum_diag_W_real_pow
   Ising2D.partition_function_sandwich_physical
-  # --- 数演算子と同時固有空間の必要十分版（NecSuf/NumberOperator.lean・NecSuf/JointEigenspace.lean。章「V^{(+)} の固有値」と整数運動量の経路の記録が共有）と、それに続く各章 ---
+  # --- 数演算子と同時固有空間の必要十分版（NecSuf/NumberOperator.lean・NecSuf/JointEigenspace.lean。章「V^{(+)} の固有値」が使う）と、それに続く各章 ---
   Ising2D.NecSuf.num_mul_num
   Ising2D.NecSuf.ann_mul_cre
   Ising2D.NecSuf.commute_cre_num
@@ -1440,7 +1407,6 @@ targets=(
   Ising2D.Uflip_conj_YZ
   Ising2D.Uflip_conj_ZY
   Ising2D.Uflip_conj_H2
-  Ising2D.Uflip_conj_S1
   Ising2D.Uflip_conj_S2
   Ising2D.sigmaX_mul_sigmaX_site
   Ising2D.sigmaZ_mul_sigmaZ_site
@@ -3588,77 +3554,9 @@ targets=(
   Ising2D.CheckFermiSetup.exists_conj_diagonal_Vprime
   Ising2D.exists_eigenBasis_VPlus
   Ising2D.exists_conj_diagonal_VPlus
-  # --- 本文から参照用ノートへ退避した整数運動量の経路の形式化の記録（RoutesNotAdopted/IntegerMomentum/。必要十分版は NecSuf/DiscreteFourier.lean・NecSuf/FourierClifford.lean・NecSuf/CommutatorClifford.lean・NecSuf/TVAction.lean・NecSuf/Fermion.lean・NecSuf/NumberOperator.lean・NecSuf/JointEigenspace.lean・NecSuf/JointEigenspaceDecomposition.lean）---
-  Ising2D.Vmat_posDef
-  Ising2D.trace_Vmat_pos
+  # --- 本文に無いので残した整数運動量の経路の形式化の記録（RoutesNotAdopted/IntegerMomentum/。残した理由は lean/docs/routes-not-adopted-integer-momentum.md）---
   Ising2D.hatZMinus_eq
   Ising2D.hatZPlus_eq_hatZMinus_sub
-  Ising2D.expPhase_add_mul_natCast
-  Ising2D.hatZ_periodic
-  Ising2D.hatY_periodic
-  Ising2D.hatZMinus_M_eq_neg_M
-  Ising2D.hatY_M_eq_neg_M
-  Ising2D.inverse_dft
-  Ising2D.recover_Y
-  Ising2D.recover_Z
-  Ising2D.Y_eq_inverse_dft
-  Ising2D.Z_eq_inverse_dft
-  Ising2D.acomm_sum_smul_clifford
-  Ising2D.acomm_sum_smul_zero
-  Ising2D.expPhase_site_mul
-  Ising2D.acomm_hatZ_hatZ_same
-  Ising2D.acomm_hatZ_hatZ_opp
-  Ising2D.acomm_hatZ_hatY
-  Ising2D.acomm_hatY_hatZ
-  Ising2D.acomm_hatY_hatY
-  Ising2D.acomm_hatZPlus_hatZPlus
-  Ising2D.acomm_hatZMinus_hatZMinus
-  Ising2D.acomm_hatZPlus_hatZMinus
-  Ising2D.charPoly_expand
-  Ising2D.charPoly_root
-  Ising2D.charPoly_factor
-  Ising2D.AMat_mulVec_eigen
-  "Ising2D.AMat_mulVec_eigen'"
-  Ising2D.AMat_mulVec_col_pos
-  Ising2D.AMat_mulVec_col_neg
-  Ising2D.AMat_of_gamma2_eq_zero
-  Ising2D.det_AMat
-  Ising2D.gamma2_mul_gamma2_neg
-  Ising2D.det_AMat_eq_one
-  Ising2D.gamma1_sq_eq_one_of_gamma2_eq_zero
-  Ising2D.lambda_mul_lambda
-  Ising2D.det_Pmat
-  Ising2D.det_Pmat_ne_zero
-  Ising2D.AMat_mul_Pmat
-  Ising2D.AMat_eq_Pmat_mul_Dmat_mul_inv
-  Ising2D.AMat_thetaMu_eq_Pmat_mul_Dmat_mul_inv
-  Ising2D.acomm_lin2
-  Ising2D.acomm_hatZMinus_hatY_lin2
-  Ising2D.psiDag
-  Ising2D.psi
-  Ising2D.psiDag_eq
-  Ising2D.psi_eq
-  Ising2D.t_ne_zero
-  Ising2D.gamma2_neg_mul_gamma2_neg_of_dvd
-  Ising2D.t_sq_eq_of_dvd
-  Ising2D.acomm_psiDag_psiDag
-  Ising2D.acomm_psi_psi
-  Ising2D.acomm_psiDag_psi
-  Ising2D.Pmat_col_zero
-  Ising2D.Pmat_col_one
-  Ising2D.AMat_mulVec_Pmat_col_zero
-  Ising2D.AMat_mulVec_Pmat_col_one
-  Ising2D.Dmat_zero_zero
-  Ising2D.Dmat_one_one
-  Ising2D.TV_psiDag_of_action
-  Ising2D.TV_psi_of_action
-  Ising2D.TV_psiDag_psi_of_action
-  Ising2D.acomm_hatZMinus_hatY_lin2_of_necSuf
-  Ising2D.psi_eq_neg_coeff
-  Ising2D.psi_coeff_identities
-  Ising2D.acomm_psi_relations_of_car
-  Ising2D.acomm_psiDag_psiDag_of_opposite_branch
-  Ising2D.acomm_psiDag_psi_of_opposite_branch
   Ising2D.expPhase_congr
   Ising2D.hatZ_congr
   Ising2D.hatY_congr
@@ -3668,130 +3566,17 @@ targets=(
   Ising2D.H1_eq_hat_sum
   Ising2D.H2_eq_hat_sum
   Ising2D.H2_eq_hatZMinus_sum
-  Ising2D.expPhase_ne_zero
-  Ising2D.deltaMod_neg
-  Ising2D.deltaMod_succ_eq
-  Ising2D.deltaMod_val_eq
-  Ising2D.sum_deltaMod_select
-  Ising2D.sum_hatY
-  Ising2D.sum_expPhase_neg_smul_hatY
-  Ising2D.hatCliffordTriple
-  Ising2D.lie_H1_hatZ_same
-  Ising2D.lie_H1_hatY
-  Ising2D.lie_H1_hatZ_opp
-  Ising2D.lie_H2_hatZMinus
-  Ising2D.lie_H2_hatY
-  Ising2D.lie_H2_hatZPlus
-  Ising2D.Y_ne_zero
-  Ising2D.lie_H1_hatZ_opp_ne_orig
-  Ising2D.lie_H2_hatZPlus_ne_orig
-  Ising2D.lie_H1Plus_hatZPlus
-  Ising2D.lie_H1Minus_hatZMinus
-  Ising2D.lie_H1Plus_hatY
-  Ising2D.lie_H1Minus_hatY
-  "Ising2D.lie_H2_hatZMinus'"
-  "Ising2D.lie_H2_hatY'"
-  "Ising2D.lie_H2_hatZPlus'"
-  Ising2D.expPhase_eq_exp_neg_thetaMu
-  Ising2D.expPhase_neg_eq_exp_thetaMu
-  Ising2D.ad_V1pmHalf_hatZMinus
-  Ising2D.ad_V1pmHalf_hatY
-  Ising2D.actsBy_TConj_V1pmHalf
-  Ising2D.ad_V2H2Form_hatZMinus
-  Ising2D.ad_V2H2Form_hatY
-  Ising2D.actsBy_TConj_V2H2Form
-  Ising2D.TV_hatZ_hatY_of_action
-  "Ising2D.TV_hatZ_hatY_of_action'"
-  Ising2D.TV_hatZ_hatY
-  Ising2D.TV_psiDag
-  Ising2D.TV_psi
-  Ising2D.TV_psiDag_psi
-  Ising2D.TV_hatZ_hatY_via_sandwich
-  Ising2D.hatZ_eq_weighted_zetaM
-  Ising2D.hatY_eq_weighted_zetaM
-  Ising2D.deltaMod_eq_ite_neg
-  Ising2D.acomm_hatZ_hatZ_same_of_necSuf
-  Ising2D.acomm_hatY_hatY_of_necSuf
-  Ising2D.acomm_hatZPlus_hatZMinus_of_necSuf
-  Ising2D.expPhase_eq_zetaM_zpow_freq
-  Ising2D.hatZ_periodic_of_necSuf
-  Ising2D.hatY_periodic_of_necSuf
-  Ising2D.hatZMinus_M_eq_neg_M_of_necSuf
-  Ising2D.hatY_M_eq_neg_M_of_necSuf
-  Ising2D.inverse_dft_of_necSuf
-  Ising2D.recover_Y_of_necSuf
-  Ising2D.recover_Z_of_necSuf
-  Ising2D.FermiSetup.acomm_cre_cre
-  Ising2D.FermiSetup.acomm_ann_ann
-  Ising2D.FermiSetup.acomm_cre_ann
-  Ising2D.FermiSetup.cre_sq
-  Ising2D.FermiSetup.ann_sq
-  Ising2D.FermiSetup.ann_mul_cre
-  Ising2D.FermiSetup.nOp_mul_self
-  Ising2D.FermiSetup.commute_cre_nOp
-  Ising2D.FermiSetup.commute_ann_nOp
-  Ising2D.FermiSetup.commute_nOp_nOp
-  Ising2D.FermiSetup.Qproj_mul_self
-  Ising2D.FermiSetup.Qproj_mul_Qproj_of_ne
-  Ising2D.FermiSetup.sum_Qproj
-  Ising2D.FermiSetup.nOp_mul_Qproj
-  Ising2D.FermiSetup.two_pow_mul_trace_Qproj_of_necSuf
-  Ising2D.FermiSetup.card_I_le
-  Ising2D.FermiSetup.trace_Qproj
-  Ising2D.FermiSetup.finrank_range_Qproj
-  Ising2D.FermiSetup.sum_Qproj_mulVec
-  Ising2D.FermiSetup.eq_zero_of_sum_eq_zero
-  Ising2D.FermiSetup.Xop_mul_Qproj
-  Ising2D.FermiSetup.Xop_pow_mul_Qproj
-  Ising2D.FermiSetup.partialExpSum_mul_Qproj
-  Ising2D.FermiSetup.matrix_mul_right_tendsto_of_tensorPow
-  Ising2D.FermiSetup.smul_matrix_tendsto_of_tensorPow
-  Ising2D.FermiSetup.Vprime_mul_Qproj
-  Ising2D.FermiSetup.Vprime_mulVec_of_mem_range
-  Ising2D.FermiSetup.Vprime_mul_Vprime_neg
-  Ising2D.FermiSetup.Vprime_neg_mul_Vprime
-  Ising2D.FermiSetup.sum_exp_gval
-  Ising2D.FermiSetup.trace_Vprime
-  Ising2D.FermiSetup.trace_Vprime_inv
-  Ising2D.FermiSetup.trace_Vprime_pos
-  Ising2D.VmatInv_mul_Vmat
-  Ising2D.Vmat_mul_VmatInv
-  Ising2D.trace_Vmat
-  Ising2D.trace_exp_neg_eq_tau
-  Ising2D.trace_VmatInv
-  Ising2D.constant_c_value
-  Ising2D.Vmat_mul_Qproj
-  Ising2D.bigLambda_pos
-  Ising2D.bigLambda_le_max
-  Ising2D.bigLambda_min_le
-  Ising2D.bigLambda_max_mul_min
   Ising2D.lie_H2_hatZMinus_eq
   Ising2D.lie_H2_hatZPlus_eq
   Ising2D.lie_H2_hatZPlus_ne_lie_H2_hatZMinus
   Ising2D.lie_H2_hatZPlus_ne_hatZMinus
-  Ising2D.FermiSetup.isInternal_range_Qproj_of_necSuf
-  Ising2D.FermiSetup.iSup_range_Qproj_eq_top_of_necSuf
-  Ising2D.FermiSetup.iSupIndep_range_Qproj_of_necSuf
-  Ising2D.FermiSetup.exists_eigenBasis_Vprime_of_necSuf
-  Ising2D.FermiSetup.exists_conj_diagonal_Vprime_of_necSuf
-  Ising2D.FermiSetup.exists_conj_diagonal_Vmat_of_necSuf
-  # --- 本文から参照用ノートへ退避した (−) セクター（全スピン反転 ε の固有値 −1 の側）の形式化の記録（RoutesNotAdopted/MinusSector/。必要十分版は NecSuf/NegatedVectorsSubmodule.lean・NecSuf/Projector.lean・NecSuf/PermSector.lean。oddEigenspace_eq_negatedSubmodule は導出 DefinitionOddEigenvectorsFromNecSuf.lean）---
-  Ising2D.sector_replacement_pow
-  Ising2D.partition_function_sector_decomposition
-  Ising2D.V1_restrictsOnSector_of_opposite_sign
-  Ising2D.V1_restrictsOnEvenSector
-  Ising2D.V1_restrictsOnOddSector
+  # --- 本文にまだ無い (−) セクター（全スピン反転 ε の固有値 −1 の側）の主張の形式化の記録（RoutesNotAdopted/MinusSector/。残す理由は docs/routes-not-adopted-minus-sector.md。必要十分版は NecSuf/NegatedVectorsSubmodule.lean・NecSuf/SignedSectorRayleighSupDecomposition.lean・NecSuf/PermSector.lean。oddEigenspace_eq_negatedSubmodule は導出 DefinitionOddEigenvectorsFromNecSuf.lean）---
   Ising2D.oddEigenvectors
   Ising2D.zero_mem_oddEigenvectors
   Ising2D.add_mem_oddEigenvectors
   Ising2D.smul_mem_oddEigenvectors
   Ising2D.oddEigenspace
   Ising2D.oddEigenspace_eq_negatedSubmodule
-  Ising2D.sector_replacement_of_V1
-  Ising2D.trace_eq_sector_sum
-  Ising2D.trace_epsProj_sym_pow
-  Ising2D.trace_epsProj_sym_pow_eq_plain
-  Ising2D.Vsym_neg_one_eq_VPlusOfTransfer
   Ising2D.sectorSet_one_eq
   Ising2D.sectorRayleighSup_one_eq
   Ising2D.sectorSet

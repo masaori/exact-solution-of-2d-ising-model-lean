@@ -10,18 +10,14 @@
 `PartitionFunction/ProjectionAndJordanWigner/` にある。(−) セクターの本文の具体版は
 `EigenvalueProblem/MinusSectorDiagonalization/`、参照用ノートの記録は `RoutesNotAdopted/MinusSector/` にある。
 
-**`(−)` セクターの退避（2026-09-26）**: 人手の本文は `(+)` セクターだけで述べる形になり、
-`P^{(-)}`, `V_1^{(-)}` を使う主張（`sector_replacement_of_V1`, `sector_replacement_pow`,
-`partition_function_sector_decomposition`。以前この章の結論だった
-`(Z)_ℂ = tr(P^{(+)}(V^{(+)})^{N_row}) + tr(P^{(-)}(V^{(-)})^{N_row})`）と 004 章の
-`odd_eigenspace_is_complex_subspace` は参照用ノート
-`structured-latex/notes/minus_sector_not_adopted.ts` にある。`def_odd_eigenvectors_of_epsilon` は本文の
-`eigenvalue_problem_minus_sector_diagonalization.ts` に戻した。参照用ノートに対応する Lean
-（`RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSign.lean`, `RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSignFromNecSuf.lean`,
-`RoutesNotAdopted/MinusSector/ClaimSectorReplacementOfV1.lean`, `RoutesNotAdopted/MinusSector/ClaimPartitionFunctionSectorDecomposition.lean`,
-`RoutesNotAdopted/MinusSector/ClaimOddEigenspaceIsComplexSubspace.lean`, `NecSuf/NegatedVectorsSubmodule.lean`, `RoutesNotAdopted/MinusSector/DefinitionOddEigenvectorsFromNecSuf.lean`）は形式化の記録として残し、
+**`(−)` セクター**: この章の本文は `(+)` セクターだけで述べる。`P^{(-)}`, `V_1^{(-)}` を使う主張
+（`V_1` の `𝓕^{(-)}` への制限、`tr(W^n)` のセクター分解ほか）と `def_odd_eigenvectors_of_epsilon` は本文の
+`eigenvalue_problem_minus_sector_diagonalization.ts` にあり、具体版は `EigenvalueProblem/MinusSectorDiagonalization/` にある。
+004 章の `odd_eigenspace_is_complex_subspace` は参照用ノート `structured-latex/notes/minus_sector_not_adopted.ts` にあり、
+対応する Lean（`RoutesNotAdopted/MinusSector/ClaimOddEigenspaceIsComplexSubspace.lean`, `NecSuf/NegatedVectorsSubmodule.lean`, `RoutesNotAdopted/MinusSector/DefinitionOddEigenvectorsFromNecSuf.lean`）は形式化の記録として残し、
 ビルドは通し続ける（下の表の「ノート」の行）。本文の主張の Lean はこれらに依存しない。
-境界項の符号を引数に持つ一般形（`H1 M η`, `V1pm`, `V1pmHalf`, `epsProj M η` ほか）は補助として残し（`V1pmHalf` とその `ε`・`epsProj M η` との可換性は `RoutesNotAdopted/IntegerMomentum/DefinitionV1pmHalfOfGeneralSign.lean`・`RoutesNotAdopted/MinusSector/ClaimEpsilonCommutesOfGeneralSign.lean`）、
+`RoutesNotAdopted/MinusSector/` のファイルごとの扱いは [routes-not-adopted-minus-sector](routes-not-adopted-minus-sector.md) にある。
+境界項の符号を引数に持つ一般形（`H1 M η`, `V1pm`, `epsProj M η` ほか）は補助として残し、
 本文のラベルに対応する `(+)` の定義・主張はその特殊化と定義から一致する。
 
 `V_1, V_2` は 001 章 `def_transfer_matrix` の成分定義（`Ising2D.V1`, `Ising2D.V2`、
@@ -66,16 +62,9 @@
 | `Ising2D.epsilon_anticomm_Z` / `..._Y` | `ε Z_m = -Z_m ε`, `ε Y_m = -Y_m ε`（`Z_m`・`Y_m` の 4 行の鎖は `Z_eq_finiteMatrixProduct` と `finiteMatrixProduct_jwFactor_kronecker_form`） | `epsilon_anticommutes_with_jordan_wigner_Z` / `epsilon_anticommutes_with_jordan_wigner_Y` |
 | `Ising2D.epsilon_commute_V1` / `epsilon_commute_V1PauliForm` | **`ε V_1 = V_1 ε`**（前者が `def_transfer_matrix` の `V_1` で `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimEpsilonAndProjectorCommuteWithV1AndV1Plus.lean` の形式化の記録、後者が右辺の式 `exp(K_1D)`） | 参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` の `epsilon_commutes_with_V1` |
 | `Ising2D.epsilon_commute_V2` / `epsilon_commute_V2PauliForm` | **`ε V_2 = V_2 ε`**（前者が `def_transfer_matrix` の `V_2`、後者が右辺の式） | `epsilon_commutes_with_V2` |
-| `Ising2D.epsilon_commute_H1plus` | `ε H_1^{(+)} = H_1^{(+)} ε`（一般形 `epsilon_commute_H1` は `RoutesNotAdopted/MinusSector/ClaimEpsilonCommutesOfGeneralSign.lean`） | `epsilon_commutes_with_H1_plus` |
-| `Ising2D.epsilon_commute_V1plus` / `epsilon_commute_V1plusHalf` | **`ε V_1^{(+)} = V_1^{(+)}ε`, `ε (V_1^{(+)})^{1/2} = ⋯`**（一般形 `epsilon_commute_V1pm` / `..._V1pmHalf` は `RoutesNotAdopted/MinusSector/ClaimEpsilonCommutesOfGeneralSign.lean`） | `epsilon_commutes_with_V1_plus` / `epsilon_commutes_with_V1_plus_square_root` |
-| `Ising2D.commute_epsProjPlus_of_commute_epsilon` / `commute_V2_epsProjPlus` / `commute_V1plusHalf_epsProjPlus`（`ClaimEpsilonCommutes.lean`）/ `commute_V1_epsProjPlus` / `commute_V1plus_epsProjPlus`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimEpsilonAndProjectorCommuteWithV1AndV1Plus.lean`。形式化の記録） | `P^{(+)}` と `V_2, (V_1^{(+)})^{1/2}`、および記録の側の `V_1, V_1^{(+)}` の可換性（一般形 `commute_*_epsProj` は `RoutesNotAdopted/MinusSector/ClaimEpsilonCommutesOfGeneralSign.lean`） | `epsilon_projector_commutes_with_epsilon_commuting_matrix`・`epsilon_projector_commutes_with_V2`・`epsilon_projector_commutes_with_V1_plus_square_root`・参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` の `epsilon_projector_commutes_with_V1`・`epsilon_projector_commutes_with_V1_plus` |
-| `Ising2D.epsProj_add_epsProj_neg`（`RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSign.lean`） | `P^{(+)} + P^{(-)} = I`（ノートの `P^{(+)}P^{(-)} = 0` は形式化していない） | ノート（旧 `epsilon_projector_properties` (1)(2)） |
-| `Ising2D.RestrictsOnSector` / `V1_restrictsOnSector_of_opposite_sign` / `V1_restrictsOnEvenSector` / `V1_restrictsOnOddSector`（`ClaimSectorReplacementOfV1.lean`） | 符号つきのセクターごとの制限 | 本文 `V1_restriction_to_odd_eigenspace` の前提（移す前のノートの形の形式化） |
-| `Ising2D.sector_replacement_of_V1` | `V_1 P^{(±)} = V_1^{(±)} P^{(±)}` | 本文 `V1_restriction_to_odd_eigenspace`・`symmetrized_transfer_matrix_on_minus_sector`（移す前のノートの形の形式化） |
-| `Ising2D.sector_replacement_pow` | `(V_1V_2)^n P^{(±)} = (V_1^{(±)}V_2)^n P^{(±)}` | 本文 `matrix_power_agrees_on_image_of_commuting_idempotent`（移す前のノートの形の形式化） |
-| `Ising2D.Vsym` / `Vsym_neg_one_eq_VPlusOfTransfer` | `V^{(±)} = (V_1^{(±)})^{1/2} V_2 (V_1^{(±)})^{1/2}`（`ηsign = -1` で本文の `VPlusOfTransfer`） | 本文 `def_V_minus`（移す前のノートの形の形式化） |
-| `Ising2D.trace_eq_sector_sum` / `trace_epsProj_sym_pow` / `trace_epsProj_sym_pow_eq_plain`（`ClaimPartitionFunctionSectorDecomposition.lean`） | Step 1・Step 3・Step 2 と 3 の合成 | 本文 `trace_of_W_power_sector_decomposition`（移す前のノートの形の形式化。本文は tr(W^n) で述べる） |
-| `Ising2D.partition_function_sector_decomposition` | `(Z)_ℂ = tr(P^{(+)}(V^{(+)})^{N_row}) + tr(P^{(-)}(V^{(-)})^{N_row})` | 本文 `trace_of_W_power_sector_decomposition`（移す前のノートの形の形式化。本文は tr(W^n) で述べる） |
+| `Ising2D.epsilon_commute_H1plus` | `ε H_1^{(+)} = H_1^{(+)} ε` | `epsilon_commutes_with_H1_plus` |
+| `Ising2D.epsilon_commute_V1plus` / `epsilon_commute_V1plusHalf` | **`ε V_1^{(+)} = V_1^{(+)}ε`, `ε (V_1^{(+)})^{1/2} = ⋯`** | `epsilon_commutes_with_V1_plus` / `epsilon_commutes_with_V1_plus_square_root` |
+| `Ising2D.commute_epsProjPlus_of_commute_epsilon` / `commute_V2_epsProjPlus` / `commute_V1plusHalf_epsProjPlus`（`ClaimEpsilonCommutes.lean`）/ `commute_V1_epsProjPlus` / `commute_V1plus_epsProjPlus`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimEpsilonAndProjectorCommuteWithV1AndV1Plus.lean`。形式化の記録） | `P^{(+)}` と `V_2, (V_1^{(+)})^{1/2}`、および記録の側の `V_1, V_1^{(+)}` の可換性 | `epsilon_projector_commutes_with_epsilon_commuting_matrix`・`epsilon_projector_commutes_with_V2`・`epsilon_projector_commutes_with_V1_plus_square_root`・参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` の `epsilon_projector_commutes_with_V1`・`epsilon_projector_commutes_with_V1_plus` |
 | `Ising2D.symmetrized_transfer_matrix_on_sector_exponential_form`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSymmetrizedTransferMatrixOnSectorExponentialForm.lean`） | `M ≥ 2`、`K_2 > 0`（`K_1` は任意の実数）で `W P^{(+)} = exp((i/2)K_1H_1^{(+)}) (2 sinh 2K_2)^{M/2} exp(iK_2^*H_2) exp((i/2)K_1H_1^{(+)}) P^{(+)}` | ノート `symmetrized_transfer_matrix_on_sector_exponential_form` |
 
 必要十分版（`Ising2D/NecSuf/`）:
@@ -85,8 +74,8 @@
 | `Ising2D.NecSuf.prod_entry_eq_zero_of_ne` / `prod_entry_eq_ite`（`SiteDiagonal.lean`） | 因子が全部「対角」なら積も対角 |
 | `Ising2D.NecSuf.map_exp_of_continuous`（`ExpDiagonal.lean`） | 連続な環準同型は `exp` と可換 |
 | `Ising2D.NecSuf.invProj` / `invProj_sq` / `invProj_mul_invProj_neg` / `invProj_add_invProj_neg` / `commute_invProj` | 対合から作る射影子とその性質 |
-| `Ising2D.NecSuf.pow_mul_proj` | 冪等元上での因子の置き換え |
-| `Ising2D.NecSuf.mul_pow_conj_left` | `B (BVB)^n = (BBV)^n B` |
+| `Ising2D.NecSuf.pow_mul_proj` | 冪等元上での因子の置き換え（具体版からの導出は無い） |
+| `Ising2D.NecSuf.mul_pow_conj_left` | `B (BVB)^n = (BBV)^n B`（具体版からの導出は無い） |
 | `Ising2D.NecSuf.cycSucc` / `openW` / `openW_snoc`（`TracePathSum.lean`） | 巡回後者と「開いた道」の重み |
 | `Ising2D.NecSuf.pow_succ_apply_eq_sum` | `(A^{n+1})_{ij}` は道の重みの総和 |
 | `Ising2D.NecSuf.trace_pow_succ` | `tr(A^{n+1})` は閉じた道の重みの総和 |
@@ -99,10 +88,8 @@
 
 | 人手証明のラベル | 具体版 | 必要十分版 | 必要十分版で分かったこと |
 | --- | --- | --- | --- |
-| `epsilon_projector_properties` (1)（とノートの `P^{(+)}P^{(-)} = 0`・`P^{(+)} + P^{(-)} = I`） | `Ising2D.epsProjPlus_sq`（本文の 15 行の鎖を具体版の主張で 1 行ずつ。必要十分版の系としての導出は `ClaimEpsilonProjectorsFromNecSuf.lean` の `epsProjPlus_sq_of_necSuf`）/ 一般形の記録 `epsProj_sq` / `epsProj_add_epsProj_neg`（具体版は `RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSign.lean`。必要十分版の系としての導出は `RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSignFromNecSuf.lean` の `*_of_necSuf`） | `Ising2D.NecSuf.invProj_sq` ほか（`NecSuf/Projector.lean`） | 効いているのは **`ε² = I` と `2` が可逆であること**だけ。`ε` が Jordan–Wigner 文字列の積であることも、行列であることも、環が可換であることも効いていない |
+| `epsilon_projector_properties` (1)（とノートの `P^{(+)}P^{(-)} = 0`・`P^{(+)} + P^{(-)} = I`） | `Ising2D.epsProjPlus_sq`（本文の 15 行の鎖を具体版の主張で 1 行ずつ。必要十分版の系としての導出は `ClaimEpsilonProjectorsFromNecSuf.lean` の `epsProjPlus_sq_of_necSuf`） | `Ising2D.NecSuf.invProj_sq` ほか（`NecSuf/Projector.lean`） | 効いているのは **`ε² = I` と `2` が可逆であること**だけ。`ε` が Jordan–Wigner 文字列の積であることも、行列であることも、環が可換であることも効いていない |
 | `epsilon_projector_commutes_with_epsilon_commuting_matrix` | `Ising2D.commute_epsProjPlus_of_commute_epsilon`（一般形 `commute_epsProj_of_commute_epsilon` の `η = 1`。一般形が本文の 9 行の鎖を辿り、`η` の出し入れの 2 行と `1ε = ε` の段だけが本文に無い。必要十分版の系としての導出は `ClaimEpsilonProjectorsFromNecSuf.lean` の `commute_epsProj_of_commute_epsilon_of_necSuf`） | `Ising2D.NecSuf.commute_invProj` | 「`ε` と可換なら `P^{(+)}` とも可換」に効いているのはスカラー作用と加法の両立則だけ |
-| 本文 `matrix_power_agrees_on_image_of_commuting_idempotent`（移す前のノートの形） | `Ising2D.sector_replacement_pow`（`n` についての帰納法の具体版。必要十分版の系としての導出は `RoutesNotAdopted/MinusSector/ClaimSectorReplacementFromNecSuf.lean` の `sector_replacement_pow_of_necSuf`。`trace_epsProj_sym_pow` の中の対称形の解消の導出 `V1pmHalf_mul_sym_pow_of_necSuf` も同じファイル） | `Ising2D.NecSuf.pow_mul_proj` | 効いているのは「`P` が冪等」「`P` が `V_1, V_2, V_1^{(±)}` と可換」「`V_1P = V_1^{(±)}P`」の 3 点だけ。**`P` が `(I±ε)/2` の形であることすら使わない**。すなわち「偶奇セクター」という言葉のうちこの段で使われている情報は冪等元と可換性だけである |
-| 本文 `trace_of_W_power_sector_decomposition` の対称形の解消（移す前のノートの Step 3） | `Ising2D.trace_epsProj_sym_pow` | `Ising2D.NecSuf.mul_pow_conj_left` | 対称形 `(BV_2B)^n` の解消は**結合律だけ**（原文の「結合法則で括り直すだけ」が文字どおり正しい）。トレース側で追加に要るのは巡回性と `P` と `B` の可換性のみで、`B` が `exp` であることは効いていない |
 
 必要十分版を置かなかった主張とその理由: 本章の主張は上の表のとおり必要十分版を持つか、その系である。
 この章から移した主張のうち、`first_transfer_matrix_pauli_form`, `second_transfer_matrix_pauli_form`,
@@ -119,14 +106,13 @@
 
 | 主張 | 状況 | 記録 |
 | --- | --- | --- |
-| （ノート）`sector_replacement_of_V1` と、それに依存する `partition_function_sector_decomposition` | **同期済み（形式化の記録）**。`sector_replacement_of_V1` と冪・トレースの補助定理は `M>=2` と `η²=1` を受けて `ηsign=-η` を内部で使い、最終定理も `M>=2` を直接受け取る。下流の `RestrictsOnSector` 仮定は残らない | `docs/tasks/2026-07_lean-ch009-013/001_ch010_sector_replacement_depends_on_unformalized_ch004.md` |
 | `V2_in_Z_Y` | **形式化済み**（004 章の主張）。`I_smul_H2_eq_sum_sigmaX` が各サイトの `iZ_mY_m=σ_m^x` を有限和へ持ち上げ、`V2_in_Z_Y` が `def_transfer_matrix` の `V_2` について `second_transfer_matrix_pauli_form` から本文どおりに導く | `Ising2D/PartitionFunction/ProjectionAndJordanWigner/DefinitionH1H2V1V2.lean`・`Ising2D/PartitionFunction/ProjectionAndJordanWigner/ClaimV2InZY.lean` |
 | `def_even_eigenvectors_of_epsilon` | **固有値 `+1` の集合定義を同期済み**。`evenEigenvectors` は本文と同じ `M≥1` の下で、`epsilon M *ᵥ f = f` を満たす数ベクトルの集合として定める | `Ising2D/PartitionFunction/ProjectionAndJordanWigner/EvenEigenvectors.lean` |
 | （ノート）`even_eigenspace_is_complex_subspace` | **固有値 `+1` の集合の複素部分線型空間性を同期済み（形式化の記録。2026-12-07 に本文から参照用ノートへ退避）**。本文の零・和・複素スカラー倍に含まれる17段の成分計算を同じ順で `zero_mem_evenEigenvectors`・`add_mem_evenEigenvectors`・`smul_mem_evenEigenvectors` に展開した（具体版は mathlib の部分加群を構成しない）。必要十分版は有限添字と可換半環行列だけを仮定して同じ17段を証明し、導出 `evenEigenvectors_eq_fixedSubmodule_carrier` が具体版の集合が必要十分版の部分加群の台集合であることを示す | `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimEvenEigenspaceIsComplexSubspace.lean`・`Ising2D/NecSuf/FixedVectorsSubmodule.lean`・`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimEvenEigenspaceIsComplexSubspaceFromNecSuf.lean` |
 | `def_odd_eigenvectors_of_epsilon` | **固有値 `-1` の集合定義を同期済み**。`oddEigenvectors` は本文と同じ `M≥1` の下で、`epsilon M *ᵥ f = -f` を満たす数ベクトルの集合として定める | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionOddEigenvectors.lean` |
 | （ノート）`odd_eigenspace_is_complex_subspace` | **固有値 `-1` の集合の複素部分線型空間性を同期済み（形式化の記録）**。ノートの零・和・複素スカラー倍に含まれる20段の成分計算を同じ順で `zero_mem_oddEigenvectors`・`add_mem_oddEigenvectors`・`smul_mem_oddEigenvectors` に展開した。導出のファイルで同じ集合を台集合とする `oddEigenspace` を構成し、`oddEigenspace_eq_negatedSubmodule` が必要十分版との一致を示す（具体版のファイルは必要十分版を import しない） | `Ising2D/RoutesNotAdopted/MinusSector/ClaimOddEigenspaceIsComplexSubspace.lean`・`Ising2D/NecSuf/NegatedVectorsSubmodule.lean`・`Ising2D/RoutesNotAdopted/MinusSector/DefinitionOddEigenvectorsFromNecSuf.lean` |
 | `epsilon_action_eigenvalues_are_signs` | **固有値候補を同期済み**。具体版は本文と同じ `M≥1`、非零数ベクトル `f`、`epsilon M *ᵥ f = lambda • f` の下で、行列作用の結合律、複素線型性、単位行列の作用を成分和から示し、`epsilon_mul_self` から `f=lambda^2f` を得る。非零成分と複素数の零積の法則から `lambda=1` または `lambda=-1` を示す。必要十分版は二回作用で元へ戻る線型写像、非可換でもよい整域、無ねじれ加群に抽象化した。特殊化定理と必要十分性の記録は専用ファイルへ分離した。固有空間の次元公式は対象外である | `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimEpsilonActionEigenvalues.lean`・`Ising2D/NecSuf/InvolutionEigenvalue.lean`・`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimEpsilonActionEigenvaluesFromNecSuf.lean`・`docs/necsuf-involution-eigenvalue.md` |
-| `epsilon_projector_properties` (2) の「`im P^{(+)} = 𝓕^{(+)}`」 | **同期済み**。2 つの包含（`epsProjPlus_mulVec_mem` / `epsProjPlus_mulVec_eq_self`）と、像を数ベクトル空間の部分集合として述べた集合の等式（`epsilon_projector_properties_image`）。Lean も人手の (2) の証明と同じく、`(P^{(+)})^2 = P^{(+)}`（`epsProjPlus_sq`）から `P^{(+)}y = y` を得て `ε y = y` を示す（一般形の行列の等式 `ε P = ηP` の `epsilon_mul_epsProj` は `RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSign.lean` の記録の側にある） | `Ising2D/PartitionFunction/ProjectionAndJordanWigner/ClaimEpsilonProjectors.lean` |
+| `epsilon_projector_properties` (2) の「`im P^{(+)} = 𝓕^{(+)}`」 | **同期済み**。2 つの包含（`epsProjPlus_mulVec_mem` / `epsProjPlus_mulVec_eq_self`）と、像を数ベクトル空間の部分集合として述べた集合の等式（`epsilon_projector_properties_image`）。Lean も人手の (2) の証明と同じく、`(P^{(+)})^2 = P^{(+)}`（`epsProjPlus_sq`）から `P^{(+)}y = y` を得て `ε y = y` を示す | `Ising2D/PartitionFunction/ProjectionAndJordanWigner/ClaimEpsilonProjectors.lean` |
 | `bridge_000_remark_overview`（旧 010 の章の内容の説明） | 主張ではなく章の概要なので、定理としては形式化していない。2026-10-31 の章立ての組み直しで、説明する中身がすべて別の章へ移ったので本文から外した | 本ファイル |
 
 ### mathlib について調べた結果（一次情報）

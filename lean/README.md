@@ -365,38 +365,35 @@ cd lean
   | `parts/004_転送行列/009_definition_Zhat_Yhatの定義.typ` | `Ising2D/RoutesNotAdopted/IntegerMomentum/DefinitionHatZHatY.lean` |
   | `parts/004_転送行列/010_definition_H1_H2の定義とV1V2の表式.typ` | `Ising2D/PartitionFunction/ProjectionAndJordanWigner/DefinitionH1H2V1V2.lean` |
   | `parts/008_T_V1_hatZとhatZ_hatYの関係/010,014,015,016,017` | `Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionTgAndTV.lean` |
-  | `parts/004_転送行列/012_claim_hatZ_hatYのM周期性.typ` | `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimHatZHatYPeriodicity.lean` |
-  | `parts/004_転送行列/013_claim_hatZ_hatYからZ_Yの復元.typ` | `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimRecoverZYFromHatZHatY.lean` |
+  | `parts/004_転送行列/012_claim_hatZ_hatYのM周期性.typ` | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimIntegerMomentumPhasePeriodicity.lean`（本文 `integer_momentum_phase_periodicity` の具体版） |
+  | `parts/004_転送行列/013_claim_hatZ_hatYからZ_Yの復元.typ` | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimRecoverZYFromHatZY.lean`（本文 `recover_Z_Y_from_hat_Z_Y` の具体版） |
   | `parts/004_転送行列/014_claim_Z_YはMat2C^Mを環として生成する.typ` | `Ising2D/EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimZYGenerateAlgebra.lean` |
   | `parts/006_ZとYの反交換関係/000_claim_Z_muとZ_nuとY_muとY_nuの反交換関係.typ` | `Ising2D/EigenvalueProblem/ReductionToATheta/ClaimAnticommutatorZY.lean` |
-  | `parts/007_hatZとhatYの反交換関係/000_claim_hatZ同士_hatZとhatY_hatY同士の反交換関係.typ` | `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimAnticommutatorHatZHatY.lean` |
-  | `parts/008_T_V1_hatZとhatZ_hatYの関係/019`（整数運動量の角度と補題） | `Ising2D/RoutesNotAdopted/IntegerMomentum/DefinitionThetaMu.lean` |
+  | `parts/007_hatZとhatYの反交換関係/000_claim_hatZ同士_hatZとhatY_hatY同士の反交換関係.typ` | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatZY.lean`（本文 `anticommutator_of_hat_Z_Y` の具体版） |
+  | `parts/008_T_V1_hatZとhatZ_hatYの関係/019`（整数運動量の角度と補題） | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionIntegerMomentumFourier.lean`（本文 `def_theta_integer_momentum` の具体版） |
   | `parts/008_T_V1_hatZとhatZ_hatYの関係/020,022,023,041`（`γ_1`, `γ_2`, `A(θ)`） | `Ising2D/EigenvalueProblem/ReductionToATheta/DefinitionThetaGamma.lean` |
-  | `parts/008_T_V1_hatZとhatZ_hatYの関係/027,028,034`（固有値・対角化・`det A`） | `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimEigenvectorsAndDiagonalizationOfATheta.lean` |
-  | `parts/008_T_V1_hatZとhatZ_hatYの関係/029,030,031`（`ψ` の定義・`V` との交換関係・反交換関係） | `Ising2D/RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean` |
+  | `parts/008_T_V1_hatZとhatZ_hatYの関係/027,028,034`（固有値・対角化・`det A`） | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimEigenvectorAGeneralTheta.lean`・`ClaimDiagonalizationPDGeneralTheta.lean`・`ClaimDetAGeneralTheta.lean`（本文 `eigenvector_of_A_general_theta`・`diagonalization_P_D_general_theta`・`det_A_general_theta` の具体版） |
+  | `parts/008_T_V1_hatZとhatZ_hatYの関係/029,030,031`（`ψ` の定義・`V` との交換関係・反交換関係） | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/DefinitionHatFermi.lean`・`ClaimCommutationVMinusHatPsi.lean`・`ClaimAnticommutatorOfHatPsi.lean`（本文 `def_hat_fermi`・`commutation_V_minus_hat_psi`・`anticommutator_of_hat_psi` の具体版） |
   | （表現の選択と両表現の同型） | `Ising2D/Basic.lean`, `Ising2D/Representation.lean` |
 
-- **整数運動量の経路は本文から参照用ノートへ退避してある。** 人手証明の本文は半整数運動量
-  `θ̃_μ = 2π(μ−1/2)/M` の経路だけで書かれており、整数運動量 `θ_μ = 2πμ/M` の `Ẑ^{(±)}, Ŷ`、
-  `ψ`、`V'`、`V` の固有値の各主張は `structured-latex/notes/integer_momentum_route_not_adopted.ts`
-  にある。退避したラベルの一覧は同ファイルの各ノートの冒頭段落が持つ。
-  これらに対応する Lean ファイル（`Ẑ, Ŷ` 関係、`ψ`、`V'`・`V` の固有値の主張）は形式化の記録として
-  `Ising2D/RoutesNotAdopted/IntegerMomentum/` にまとめてあり、対応先は本文ではなくそのノートである。
-  同じファイルに置かれた一般の定義・補題（共役写像 `T_g`、`A(θ)`、交換子の計算など）は、
-  半整数運動量の章の Lean からも引き続き import している。
-- **(−) セクターの議論のうち、奇固有空間・生成子・射影子は本文にある。**
-  `𝓕^{(-)}`、`H_1^{(-)}`、`V_1^{(-)}`、`P^{(-)}` とその性質は
-  `structured-latex/content/eigenvalue_problem_minus_sector_diagonalization.ts` にある。
-  複素部分空間性と、まだ本文に移していない主張（`odd_eigenspace_is_complex_subspace`,
-  `sector_replacement_of_V1`, `sector_replacement_pow`, `partition_function_sector_decomposition`,
+- **整数運動量の経路は、(−) セクターの対角化の章として本文にある。** 整数運動量 `θ_μ = 2πμ/M` の `Ẑ_μ, Ŷ_μ`、
+  `ψ̂_μ`、`V̂'`、`V^{(−)}` の固有値の各主張は `structured-latex/content/eigenvalue_problem_minus_sector_diagonalization.ts`
+  にあり、具体版は `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/` にある（下の「(−) セクターの本文と具体版」）。
+  参照用ノート `structured-latex/notes/integer_momentum_route_not_adopted.ts` の記録の形式化のうち、本文に無い主張の 3 ファイルだけを
+  `Ising2D/RoutesNotAdopted/IntegerMomentum/` に残した。残した理由と、消したファイルの置き換え先は
+  [routes-not-adopted-integer-momentum.md](docs/routes-not-adopted-integer-momentum.md) にある。
+- **(−) セクターの議論のうち、奇固有空間・生成子・射影子・`Z` のセクター分解は本文にある。**
+  `𝓕^{(-)}`、`H_1^{(-)}`、`V_1^{(-)}`、`P^{(-)}` とその性質、`tr(W^n)` のセクター分解は
+  `structured-latex/content/eigenvalue_problem_minus_sector_diagonalization.ts` にあり、具体版は
+  `EigenvalueProblem/MinusSectorDiagonalization/` にある。
+  まだ本文に無い主張（`odd_eigenspace_is_complex_subspace`、
   `sector_decomposition_of_rayleigh_sup` と章 019 全体（`epsilon_is_sign_flip_permutation`,
   `abs_vector_moves_to_even_sector`, `c_minus_le_c_plus`, `c_equals_c_plus`））は
   `structured-latex/notes/minus_sector_not_adopted.ts` にある。
   これらに対応する Lean ファイル（`RoutesNotAdopted/MinusSector/ClaimOddEigenspaceIsComplexSubspace.lean`, `NecSuf/NegatedVectorsSubmodule.lean`, `RoutesNotAdopted/MinusSector/DefinitionOddEigenvectorsFromNecSuf.lean`,
-  `RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSign.lean`, `RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSignFromNecSuf.lean`,
-  `RoutesNotAdopted/MinusSector/ClaimSectorReplacementOfV1.lean`, `RoutesNotAdopted/MinusSector/ClaimPartitionFunctionSectorDecomposition.lean`,
   `RoutesNotAdopted/MinusSector/ClaimRayleighSupSectorDecomposition.lean`, `NecSuf/PermSector.lean`, `RoutesNotAdopted/MinusSector/` の章 019 の 4 本と導出 `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean`）は形式化の記録として
   残してあり（ビルドは通し続ける）、対応先は本文ではなくそのノートである。本文の主張の Lean はこれらに依存しない。
+  ファイルごとの残す理由と、新しい章の具体版と重なったので消したファイルの一覧は [routes-not-adopted-minus-sector](docs/routes-not-adopted-minus-sector.md) にある。
   `NecSuf/EvenSectorUpperBound.lean`（`c_between_Lambda_half_and_twice_Lambda_half` の Step 2 が `W_ℝ`・`ε_ℝ` で書き直される前の形の形式化）と、
   それを特殊化した `onsager_step3_c_le_two_c_plus`
   （導出 `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerExactSolutionFromNecSuf.lean`）も形式化の記録として残す。通しの定理はこれらを使わない。
@@ -404,12 +401,10 @@ cd lean
   置換行列 `permMat`）は、`PartitionFunction/ProjectionAndJordanWigner/ClaimV1RestrictionToEigenspaces.lean`,
   `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimEpsilonIsRealSymmetric.lean`, `NecSuf/PermMatrix.lean` へ移した。
   同じとき `NecSuf/PermMatrix.lean` へ移した成分の絶対値 `absVec` の側は、今は形式化の記録（`NecSuf/EvenSectorUpperBound.lean`・`NecSuf/PermSector.lean`）と、その特殊化を述べる導出 `RoutesNotAdopted/MinusSector/TheoremCMinusLeCPlusFromNecSuf.lean` だけが使う（`RoutesNotAdopted/MinusSector/` の具体版は本文の具体版 `real_bilinear_value_at_most_value_at_absolute_vector` を使う）。
-  境界項の符号を引数に持つ一般形（`H1 M η`, `V1pm`, `V1pmHalf`, `V1pmHalfUnits`,
-  `epsProj M η`）は、これらの記録と整数運動量の経路のために補助として残し（`V1pmHalf` の一式は
-  `RoutesNotAdopted/IntegerMomentum/DefinitionV1pmHalfOfGeneralSign.lean`、一般形と `ε`・`epsProj M η` の可換性は
-  `RoutesNotAdopted/MinusSector/ClaimEpsilonCommutesOfGeneralSign.lean`）、
+  境界項の符号を引数に持つ一般形（`H1 M η`, `V1pm`,
+  `epsProj M η`）は補助として残し、
   本文のラベルに対応する (+) の定義・主張（`H1plus`, `V1plus`, `V1plusHalf`, `epsProjPlus` ほか）は
-  その `η` を固定した場合と定義から一致する（`V1plus_eq_V1pm`, `V1plusHalf_eq_V1pmHalf`,
+  その `η` を固定した場合と定義から一致する（`V1plus_eq_V1pm`,
   `epsProjPlus_eq_epsProj`）。
 
 ### (−) セクターの本文と具体版
@@ -756,20 +751,20 @@ cd lean
 | `<centralizer_is_scalar>` | `Ising2D.centralizer_is_scalar`（`Mat(2,ℂ)^{⊗M}`。本文の Step 1〜4 の鎖を成分の計算で辿る。必要十分版からの導出は `Ising2D.centralizer_is_scalar_of_necSuf`・一般の添字の `Ising2D.matrix_centralizer_is_scalar_of_necSuf`、`LemmaCentralizerIsScalarFromNecSuf.lean`） | `Ising2D.NecSuf.centralizer_is_scalar_semiring`（係数は任意の半環） |
 | `<centralizer_is_scalar>` Step 2 の `E_{IJ}E_{KL} = δ_{JK}E_{IL}` | `Ising2D.E_mul_E`（成分の計算。必要十分版からの導出は `Ising2D.E_mul_E_of_necSuf`） | `Ising2D.NecSuf.single_mul_single_eq_ite`（任意の半環・添字は 4 つとも別の型でよい。`NecSuf/MatrixUnits.lean`） |
 | `<centralizer_is_scalar>` Step 2 の `I = Σ_P E_{PP}` | `Ising2D.one_eq_sum_E`（成分の計算。必要十分版からの導出は `Ising2D.one_eq_sum_E_of_necSuf`） | `Ising2D.NecSuf.one_eq_sum_single`（任意の半環・任意の有限添字型） |
-| `<anticommutator_of_psi>` | `Ising2D.acomm_psiDag_psiDag` / `acomm_psiDag_psi` / `acomm_psi_psi`（`Mat(2,ℂ)^{⊗M}`。必要十分版からの導出は `Ising2D.acomm_psi_relations_of_car`） | `Ising2D.NecSuf.acomm_lincomb_clifford` / `NecSuf.car_of_coeffs`（係数は任意の可換環、台は任意の環） |
+| `anticommutator_of_hat_psi` | `Ising2D.anticommutator_of_hat_psi`（`Mat(2,ℂ)^{⊗M}`、`Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatPsi.lean`） | `Ising2D.NecSuf.acomm_lincomb_clifford` / `NecSuf.car_of_coeffs`（係数は任意の可換環、台は任意の環。具体版をこの必要十分版の特殊化として得る導出は置いていない） |
 | `Z_Y_linearly_independent`（2026-12-05 に本文から参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避） | `Ising2D.ZY_coeffs_eq_zero`（`Mat(2,ℂ)^{⊗M}`。`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean`。線型独立性の型と必要十分版からの導出は `ClaimZYLinearlyIndependentFromNecSuf.lean`） | `Ising2D.NecSuf.linearIndependent_of_clifford_necSuf`（係数は任意の可換環、台は任意の環。仮定は Clifford 関係＋スカラーの忠実性＋`2` の非零因子性だけ。`NecSuf/CliffordIndependence.lean`） |
 | `two_by_two_transfer_identity` の中間目標「`B_τ` の冪」〜「部分和の成分の極限」`exp(τσ^x) = !![(cosh τ)_ℂ, (sinh τ)_ℂ; (sinh τ)_ℂ, (cosh τ)_ℂ]` | `Ising2D.exp_real_smul_pauliX`（`τ ∈ ℝ`。冪・各項・部分和の成分は `real_smul_pauliX_pow`・`real_smul_pauliX_exp_term_apply`・`real_smul_pauliX_partial_sum_apply`。`exp(tσ^x) = cosh(t)I + sinh(t)σ^x`（`t ∈ ℂ`）の必要十分版からの導出は `Ising2D.exp_smul_pauliX_eq_cosh_add_sinh_of_necSuf`、`PartitionFunction/TransferMatrixRepresentation/ClaimTwoByTwoTransferIdentityFromNecSuf.lean`） | `Ising2D.NecSuf.exp_series_sum_of_sq_eq_one`（`A^2 = 1` を満たす元を持つ `ℂ`-代数の半環で、`ContinuousAdd`・`ContinuousSMul ℂ`・`T2`。`NecSuf/ExpOfInvolution.lean`） |
 | `exp_sum` | `Ising2D.expPhase_sum`（複素指数関数。必要十分版からの導出は `Ising2D.expPhase_sum_of_necSuf`、`EigenvalueProblem/ReductionToATheta/ClaimExpSumFromNecSuf.lean`） | `Ising2D.NecSuf.sum_zpow_primitiveRoot`（任意の体と 1 の原始 `M` 乗根。`NecSuf/RootOfUnitySum.lean`） |
-| `anticommutator_of_hat_Z_and_hat_Y` | `Ising2D.acomm_hatZ_hatZ_same` / `acomm_hatZ_hatZ_opp` / `acomm_hatY_hatY` / `acomm_hatZPlus_hatZMinus`（`Mat(2,ℂ)^{⊗M}`。必要十分版からの導出は `Ising2D.acomm_hatZ_hatZ_same_of_necSuf` / `acomm_hatY_hatY_of_necSuf` / `acomm_hatZPlus_hatZMinus_of_necSuf`、`RoutesNotAdopted/IntegerMomentum/ClaimAnticommutatorHatZHatYFromNecSuf.lean`） | `Ising2D.NecSuf.acomm_fourier_clifford` / `acomm_fourier_clifford_flip` / `acomm_fourier_clifford_weights`（体上の任意の環、Clifford 関係と 1 の原始 `M` 乗根だけ。`NecSuf/FourierClifford.lean`） |
+| `anticommutator_of_hat_Z_Y` | `Ising2D.acomm_integerHatZ_integerHatZ` / `acomm_integerHatZ_integerHatY` / `acomm_integerHatY_integerHatY`（`Mat(2,ℂ)^{⊗M}`、`Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatZY.lean`） | `Ising2D.NecSuf.acomm_fourier_clifford` / `acomm_fourier_clifford_flip` / `acomm_fourier_clifford_weights`（体上の任意の環、Clifford 関係と 1 の原始 `M` 乗根だけ。`NecSuf/FourierClifford.lean`。具体版をこの必要十分版の特殊化として得る導出は置いていない） |
 | `constant_c_value_even_sector` Step 2 の `U exp(S) U^{-1} = exp(USU^{-1})` | `Ising2D.Uflip_conj_pow` / `Uflip_conj_expPartialSum` / `Uflip_conj_matExp`（`Mat(2,ℂ)^{⊗M}` の正則な `B` について述べ、Step 2 は `B → U` で使う。`EigenvalueProblem/EigenvaluesOfVPlus/ClaimSignFlipConjugation.lean`。必要十分版からの導出は `*_of_necSuf`、`ClaimSignFlipConjugationFromNecSuf.lean`） | `Ising2D.NecSuf.conj_pow_of_inv` / `conj_partialSum_of_inv` / `conj_series_limit_of_inv`（台は半環、`u` の両側の逆、`x ↦ uxv` の連続性と T2 だけ。`NecSuf/ConjugationOfExpSeries.lean`） |
 | `constant_c_value_even_sector` の準備・Step 1〜5 | `Ising2D.half_smul_add_half_smul` / `matExp_half_mul_matExp_half` / `matExp_neg_half_mul_matExp_neg_half`（準備）、`trace_VPlus_eq_tauPlus` / `trace_VPlusInv_eq_tauPlusPrime`（Step 1）、`tauPlusPrime_eq_tauPlus`（Step 2。`trace_basic_properties` (4) の人手の形の `Mat(2^M, ℂ)` の場合は `Ising2D.trace_similarity_invariant_tensorPow`）、`VPlus_mul_W` / `W_mul_VPlus` / `VPlusInv_eq_W` / `trace_VPlus_eq_c_mul` / `trace_VPlusInv_eq_cinv_mul`（Step 3）、`constant_c_steps_four_five`（Step 4・Step 5。必要十分版からの導出は `constant_c_steps_four_five_of_necSuf`、`EigenvalueProblem/EigenvaluesOfVPlus/ClaimConstantCEvenSectorFromNecSuf.lean`） | `Ising2D.NecSuf.const_eq_of_trace_chains`（`NecSuf/ConstantC.lean`。Step 4・Step 5 だけ。係数は零を持つ群、包含は積と `0`・`1` を保つ単射、実数の側は順序体） |
 | `<exp_X_Y_exp_-X>` | `Ising2D.exp_X_Y_exp_neg_X`（主張の全部を束ねた主の宣言）/ `hasSum_matExp_conj` / `matExp_conj_eq_tsum`（`Mat(2,ℂ)^{⊗M}`、`EigenvalueProblem/ReductionToATheta/ClaimExpConjugation.lean`。Step 1 は本文 `<matrix_exp_conjugation>` の具体版 `Ising2D.matrix_exp_conjugation` の (2)、Step 2 は `<ad_binomial>` の第 1 の等号 `Ising2D.nestedComm_eq_adPow`、Step 3 は `Ising2D.matExpUnits_inv_eq_matExp_neg`（`matExpUnits X` を Step 7 の単元 `matExpUnitsOfExpProduct X` と同一視する）。必要十分版からの導出は `Ising2D.hasSum_matExp_conj_of_necSuf`、`EigenvalueProblem/ReductionToATheta/ClaimExpConjugationFromNecSuf.lean`） | `Ising2D.NecSuf.exp_adCLM_apply` / `NecSuf.hasSum_exp_conj`（ℂ 上の完備ノルム環なら何でもよい、`NecSuf/ExpConjugation.lean`） |
 | `<def_ad_X_matrix>` | `Ising2D.adPow`（(1) の `ad_X` とその反復）・`Ising2D.adConj`（(2) の `Ad_g`。正則な `g` は単元で受ける）（任意の添字の有限集合 `n` の `Matrix n n ℂ`。`Mat(2,ℂ)^{⊗M}` では `n := Conf M`。`EigenvalueProblem/ReductionToATheta/ClaimExpConjugation.lean`） | （定義なので無い） |
 | `<matrix_exp_conjugation>` | `Ising2D.matrix_exp_conjugation` / `matExp_mul_matExp_neg`（Step 7 の 2 つの積） / `matExpUnitsOfExpProduct`（Step 7 の正則性と `exp(X)^{-1} = exp(-X)`。(3) の `Ad_{exp(X)}(Y)` はこの単元で述べる）（`Mat(2,ℂ)^{⊗M}`。本文は任意の `n` の `Mat(n,ℂ)`。`EigenvalueProblem/ReductionToATheta/ClaimExpConjugation.lean`。Step 1〜7 の段どおりで、ノルムの評価は `<matrix_norm_triangle_inequality>`・`<matrix_norm_submultiplicativity>` の具体版、収束は `matrix_exp_series_converges`・`real_exp_series_converges`・`exp_converges`、Step 7 は `matrix_exp_product`・`matrix_exp_zero`） | （同じ行の `<exp_X_Y_exp_-X>` の必要十分版） |
 | `<exp_X_Y_exp_-X>` の 2 次元不変部分空間版（`<extract_taylor_coefficient_of_hat_Z_Y>` の cosh/sinh の根拠） | `Ising2D.matExp_conj_two_dim_z_of_necSuf` / `matExp_conj_two_dim_y_of_necSuf`（導出。`EigenvalueProblem/ReductionToATheta/ClaimExpConjugationFromNecSuf.lean`） | `Ising2D.NecSuf.exp_conj_two_dim_z` / `exp_conj_two_dim_y` |
-| `<commutator_of_H_minus_and_hat_Z_Y>` | `Ising2D.lie_H1_hatZ_same` / `lie_H1_hatY` / `lie_H1_hatZ_opp` / `lie_H2_hatZMinus` / `lie_H2_hatY` / `lie_H2_hatZPlus`（`Mat(2,ℂ)^{⊗M}`、`RoutesNotAdopted/IntegerMomentum/ClaimCommutatorHAndHatZHatY.lean`） | `Ising2D.NecSuf.CliffordTriple.lie_sum_yz_z` ほか 6 本（台は任意の環、係数は任意の可換半環、族の添字型も任意。`NecSuf/CommutatorClifford.lean`。具体版の 6 本の特殊化は導出 `ClaimCommutatorHAndHatZHatYFromNecSuf.lean` の `*_of_necSuf`） |
-| `<nesting_of_commutator_of_H_minus_and_hat_Z>`（(h1.z)・(h1.y)・(h2.z−)・(h2.y)） | `Ising2D.nesting_H1_hatZ_even` / `nesting_H1_hatZ_odd` / `nesting_H1_hatY_even` / `nesting_H1_hatY_odd` / `nesting_H2_hatZMinus_even` / `nesting_H2_hatZMinus_odd` / `nesting_H2_hatY_even` / `nesting_H2_hatY_odd`（`Mat(2,ℂ)^{⊗M}`、帰納段階は `*_step_even_to_odd` / `*_step_odd_to_even`。`RoutesNotAdopted/IntegerMomentum/ClaimNestingCommutatorHatZHatY.lean`。必要十分版の特殊化は導出 `ClaimNestingCommutatorHatZHatYFromNecSuf.lean` の `*_of_necSuf`） | `Ising2D.NecSuf.nested_z_even` / `nested_z_odd` / `nested_y_even` / `nested_y_odd`（本文の経路の `check(Z), check(Y)` と共通。`NecSuf/NestedCommutatorTwoDim.lean`） |
-| `<T_actions_on_hat_Z_Y>` / `<T_V_minus_hat_Z_Y>`（exp 共役の 2 次元部分空間への「行列としての」作用） | `Ising2D.actsBy_TConj_V1pmHalf` / `actsBy_TConj_V2H2Form` / `TV_hatZ_hatY`（`Mat(2,ℂ)^{⊗M}`、実数の `K_1, K_2^*`、`RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean`。ノートの鎖どおり共役の定義・指数表示・`exp_X_Y_exp_-X` を経て、`cosh_sinh_coefficient_conversion` の具体版 `ClaimCoshSinhCoefficientConversionHatZHatY.lean` と `extract_taylor_coefficient_of_hat_Z_Y` の具体版 `ClaimExtractTaylorHatZHatY.lean` で示す） | `Ising2D.NecSuf.twoDimConjMat` / `NecSuf.exp_conj_two_dim_actsBy` / `NecSuf.conj_smul_eq`（ℂ 上の完備ノルム環。スカラー相殺は任意の ℂ-代数。`NecSuf/TVAction.lean`）。複素数の `K_1, K_2^*` での特殊化は導出 `RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatYFromNecSuf.lean` の `actsBy_TConj_V1pmHalf_of_necSuf` / `actsBy_TConj_V2H2Form_of_necSuf`。`TV_hatZ_hatY` が `NecSuf.actsBy_TV_sandwich`（`NecSuf/TVActionSandwich.lean`）の特殊化であることは導出 `RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatYFromNecSuf.lean` の `TV_hatZ_hatY_via_sandwich` |
+| `<commutator_of_H_minus_and_hat_Z_Y>` | `Ising2D.commutator_H1minus_integerHatZ` / `commutator_H1minus_integerHatY` / `commutator_H2_integerHatZ` / `commutator_H2_integerHatY`（`Mat(2,ℂ)^{⊗M}`、サイトごとの交換関係から出す。`Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimCommutatorOfHMinusAndHatZY.lean`） | `Ising2D.NecSuf.CliffordTriple.lie_sum_yz_z` ほか 6 本（台は任意の環、係数は任意の可換半環、族の添字型も任意。`NecSuf/CommutatorClifford.lean`。具体版をこの必要十分版の特殊化として得る導出は置いていない） |
+| `<nesting_of_commutator_of_H_minus_and_hat_Z>`（(h1.z)・(h1.y)・(h2.z−)・(h2.y)） | `Ising2D.nesting_H1_hatZ_even_integer` / `nesting_H1_hatZ_odd_integer` / `nesting_H1_hatY_even_integer` / `nesting_H1_hatY_odd_integer` / `nesting_H2_hatZMinus_even_integer` / `nesting_H2_hatZMinus_odd_integer` / `nesting_H2_hatY_even_integer` / `nesting_H2_hatY_odd_integer`（`Mat(2,ℂ)^{⊗M}`、`Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimNestedCommutatorInteger.lean`） | `Ising2D.NecSuf.nested_z_even` / `nested_z_odd` / `nested_y_even` / `nested_y_odd`（本文の経路の `check(Z), check(Y)` と共通。`NecSuf/NestedCommutatorTwoDim.lean`。整数運動量の側では具体版をこの必要十分版の特殊化として得る導出は置いていない） |
+| `<T_actions_on_hat_Z_Y>` / `<T_V_minus_hat_Z_Y>`（exp 共役の 2 次元部分空間への「行列としての」作用） | `Ising2D.TConj_V1minusHalf_integerHatZ` / `TConj_V2_integerHatZ` ほか・`actsBy_TConj_V1minusHalf_integer` / `actsBy_TConj_V2_integer`・`TVMinus_integerHatZ_integerHatY`（`Mat(2,ℂ)^{⊗M}`、実数の `K_1, K_2`、`Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimTActionsOnIntegerFourier.lean`。本文の鎖どおり共役の定義・指数表示・`exp_X_Y_exp_-X` を経て、`cosh_sinh_coefficient_conversion_for_hat` の具体版 `ClaimCoefficientConversionInteger.lean` と `extract_taylor_coefficient_of_hat_Z_Y` の具体版 `ClaimExtractTaylorInteger.lean` で示す） | `Ising2D.NecSuf.twoDimConjMat` / `NecSuf.exp_conj_two_dim_actsBy` / `NecSuf.conj_smul_eq`（ℂ 上の完備ノルム環。スカラー相殺は任意の ℂ-代数。`NecSuf/TVAction.lean`）と `NecSuf.actsBy_TV_sandwich`（`NecSuf/TVActionSandwich.lean`）。整数運動量の側では具体版をこの必要十分版の特殊化として得る導出は置いていない（半整数運動量の側の導出は `EigenvalueProblem/ReductionToATheta/ClaimTActionsOnCheckFromNecSuf.lean`） |
 | `anticommutator_of_Z_and_Y` | `Ising2D.anticomm_Z_Z` / `anticomm_Z_Y` / `anticomm_Y_Y`（`Mat(2,ℂ)^{⊗M}`。必要十分版からの導出は `Ising2D.anticomm_Z_Z_of_necSuf` / `anticomm_Z_Y_of_necSuf` / `anticomm_Y_Y_of_necSuf`、`EigenvalueProblem/ReductionToATheta/ClaimAnticommutatorZYFromNecSuf.lean`） | `Ising2D.NecSuf.acomm_jwStr` / `NecSuf.jwStr_sq` / `NecSuf.acomm_of_single_site`（台は任意の環、サイトごとの積は「単位的・乗法的・多重線型」な写像なら何でもよい。`NecSuf/SiteLocalAnticomm.lean`） |
 | `tensor_commutation_from_all_sites` | `Ising2D.siteProd_commute_of_sitewise_commute`（`Mat(2,ℂ)^{⊗M}`、`MathematicalTools/KroneckerProductAndMultiFactorBasis/ClaimTensorCommutationFromAllSites.lean`。必要十分版からの導出は `Ising2D.siteProd_commute_of_sitewise_commute_of_necSuf`、`MathematicalTools/KroneckerProductAndMultiFactorBasis/ClaimTensorCommutationFromAllSitesFromNecSuf.lean`） | `Ising2D.NecSuf.commute_of_sitewise_commute`（族から元を作る写像が積を保つことだけを仮定する。`NecSuf/SitewiseCommute.lean`） |
 | `def_kronecker` (1) / `kronecker_product_rule` (3)（と証明の準備「多重添字の和を各因子ごとの和の積へ直すこと」） | `Ising2D.vecKron`（`v_1⊠⋯⊠v_M`。成分は `vecKron_apply` で `rfl`。`MathematicalTools/KroneckerProductAndMultiFactorBasis/DefinitionKroneckerProductOfVectors.lean`）/ `Ising2D.sum_over_multi_index_of_product_eq_product_of_sums`（人手の `M = 1` の 2 段・`M → M+1` の 4 段と 1 対 1。1 段目は `sum_conf_succ_eq_sum_last_sum_init`）/ `Ising2D.kronecker_product_rule_mulVec`（人手の (3) の 6 行と 1 対 1 の `calc`。人手の `M` は Lean の `M + 1`。`MathematicalTools/KroneckerProductAndMultiFactorBasis/ClaimKroneckerProductRuleOnVectors.lean`。必要十分版からの導出は `Ising2D.siteProd_eq_matKron'` / `vecKron_eq_vecKron'` / `sum_over_multi_index_of_product_eq_product_of_sums_of_necSuf` / `kronecker_product_rule_mulVec_of_necSuf`、同じフォルダの `ClaimKroneckerProductRuleOnVectorsFromNecSuf.lean`） | `Ising2D.NecSuf.sum_pi_finProdLeft_eq_finProdLeft_sum` / `matKron'_mulVec_vecKron'`（`NecSuf/KroneckerProductRuleOnVectors.lean`。有限積は左から掛ける `finProdLeft`、因子の添字は任意の有限型。準備に効くのは和の可換モノイド・二つの分配律・`0·0 = 0`（`ι` が空のときだけ）だけで、積の結合律・可換律・単位元は効かない。仮定の `NonUnitalNonAssocSemiring` は `Finset.mul_sum`・`Finset.sum_mul` の要求。(3) はこれに `(ab)(cd) = (ac)(bd)` を足すだけで、行列が正方であることは効かない） |
@@ -848,8 +843,8 @@ cd lean
 | `power_of_real_symmetric_complex_matrix_is_real_symmetric` | `Ising2D.power_of_real_symmetric_complex_matrix_is_real_symmetric`（`TensorPow M` で述べ、人手の `n` は `2^M` に限る（使う側 `trace_power_upper_bound` の `W` が `TensorPow M` のため）。準備の `A^1 = A` の 4 行は `matrix_pow_one_eq_self_tensorPow`、`p = 0` は `identity_matrix_isRealSymmetric_tensorPow`（成分の 3 行は `identity_matrix_entry_cases_tensorPow`（1・2 行目は `Matrix.one_apply` の 1 段）と `identity_matrix_hasRealEntries_tensorPow`、`(I^⊤)_{kl}` の 4 行は `identity_transpose_tensorPow`）、`p + 1` の転置の 11 行は `matrix_pow_succ_transpose_apply_tensorPow` の `calc` の 11 段と 1 対 1。`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimPowerOfRealSymmetricComplexMatrixIsRealSymmetric.lean`。必要十分版からの導出は `Ising2D.power_of_real_symmetric_complex_matrix_is_real_symmetric_of_necSuf`（`ClaimPowerOfRealSymmetricComplexMatrixIsRealSymmetricFromNecSuf.lean`）） | `Ising2D.NecSuf.pow_entries_mem_and_transpose_eq'`（係数は可換半環、「実数」は `0`・`1` を含み積と和で閉じた任意の性質。転置の段に係数の乗法の可換律が効く。`NecSuf/PowerOfSymmetricMatrixWithClosedEntries.lean`） |
 | `distinct_site_pauli_matrices_commute` | `Ising2D.siteOp_mul_comm`（`Mat(2,ℂ)^{⊗M}`、`PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean`。人手の `σ^a, σ^b` を `A, B ∈ Mat(2,ℂ)` で述べる。必要十分版からの導出は `Ising2D.siteOp_mul_comm_of_necSuf`、`PartitionFunction/ProjectionAndJordanWigner/ClaimDistinctSitePauliMatricesCommuteFromNecSuf.lean`） | `Ising2D.NecSuf.update_sitewise_commute_of_ne` / `NecSuf.update_mul_comm_of_ne`（各サイトの台は単位元を持つ乗法だけ、写像は積を保つことだけ。`NecSuf/SitewiseCommute.lean`） |
 | `site_pauli_prefix_product_kronecker_form` | `Ising2D.site_pauli_prefix_product_kronecker_form`（`Mat(2,ℂ)^{⊗M}`、`PartitionFunction/ProjectionAndJordanWigner/ClaimSitePauliPrefixProductKroneckerForm.lean`。左辺は `finiteMatrixProduct`（`ι := Conf M`）に因子 `sitePauliFamily`、右辺は `siteProd` に `prefixKroneckerFamily`。人手の `σ^{a_j}` を `a j ∈ Mat(2,ℂ)` で述べる。`s = 1` の 2 行と `s → s + 1` の 6 行の鎖と 1 段ずつの `calc`。同じファイルの `Ising2D.Z_eq_finiteMatrixProduct`・`Y_eq_finiteMatrixProduct`（共通の鎖 `jw_eq_finiteMatrixProduct`）が、Lean の `Z`・`Y` は人手 `def_jordan_wigner_Z_matrices`・`def_jordan_wigner_Y_matrices` の積 `∏_{j=1}^{m}F_j^{(z)}`・`∏_{j=1}^{m}F_j^{(y)}`（因子 `jwFactor`）に等しいことを示す。必要十分版からの導出は `Ising2D.site_pauli_prefix_product_kronecker_form_of_necSuf`、`ClaimSitePauliPrefixProductKroneckerFormFromNecSuf.lean`） | `Ising2D.NecSuf.prefix_product_eq_map_prefixFamily`（各サイトの台は `MulOneClass`、写像は積を保つことだけ、行き先の積は `Mul` だけで結合律を使わない。`NecSuf/SitePauliPrefixProductKroneckerForm.lean`） |
-| `integer_momentum_phase_periodicity` | `Ising2D.hatZ_periodic` / `hatY_periodic` / `hatZMinus_M_eq_neg_M` / `hatY_M_eq_neg_M`（複素指数関数。必要十分版からの導出は `Ising2D.hatZ_periodic_of_necSuf` ほか、`RoutesNotAdopted/IntegerMomentum/ClaimHatZHatYPeriodicityFromNecSuf.lean`） | `Ising2D.NecSuf.transform_periodic` / `NecSuf.zpow_mul_add_natCast`（任意の体、`ζ^M = 1` だけ。`NecSuf/DiscreteFourier.lean`） |
-| `recover_Z_Y_from_hatZ_hatY` | `Ising2D.inverse_dft` / `recover_Y` / `recover_Z`（`Mat(2,ℂ)^{⊗M}`。必要十分版からの導出は `Ising2D.inverse_dft_of_necSuf` / `recover_Y_of_necSuf` / `recover_Z_of_necSuf`、`RoutesNotAdopted/IntegerMomentum/ClaimRecoverZYFromHatZHatYFromNecSuf.lean`） | `Ising2D.NecSuf.inverse_dft_necSuf`（任意の体の 1 の原始 `M` 乗根と、その体上の任意の加群。`NecSuf/DiscreteFourier.lean`） |
+| `integer_momentum_phase_periodicity` | `Ising2D.integerMomentum_phase_periodicity`（複素指数関数。`Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimIntegerMomentumPhasePeriodicity.lean`） | `Ising2D.NecSuf.transform_periodic` / `NecSuf.zpow_mul_add_natCast`（任意の体、`ζ^M = 1` だけ。`NecSuf/DiscreteFourier.lean`。具体版をこの必要十分版の特殊化として得る導出は置いていない） |
+| `recover_Z_Y_from_hat_Z_Y` | `Ising2D.Z_eq_inverse_dft_integer` / `Y_eq_inverse_dft_integer` / `recover_integerHatZ` / `recover_integerHatY`（`Mat(2,ℂ)^{⊗M}`。`Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimRecoverZYFromHatZY.lean`） | `Ising2D.NecSuf.inverse_dft_necSuf`（任意の体の 1 の原始 `M` 乗根と、その体上の任意の加群。`NecSuf/DiscreteFourier.lean`。具体版をこの必要十分版の特殊化として得る導出は置いていない） |
 | `exp_of_negative_is_left_inverse` | `Ising2D.matrixExp_neg_mul_matrixExp`（`Mat(n,ℂ)` を添字 `Fin n` で。準備の第一の鎖の 8 行は `neg_matrix_mul_self_apply`、第二の鎖の 11 行は `neg_matrix_add_self_apply`、指数の鎖の 3 行は `calc` の 3 段と 1 対 1。`theorem_exp_product`・`theorem_exp_zero` は mathlib の `Matrix.exp_add_of_commute`・`NormedSpace.exp_zero`。`MathematicalTools/MatrixExponentialAndCommutators/ClaimExpOfNegativeIsLeftInverse.lean`。必要十分版からの導出は `Ising2D.matrixExp_neg_mul_matrixExp_of_necSuf`（`ClaimExpOfNegativeIsLeftInverseFromNecSuf.lean`）。`Mat(2^M, ℂ)` の場合の具体版は `Ising2D.matExp_neg_mul_matExp_tensorPow`（両辺を番号 ν^{-1} で読んだ `Fin n` の行列にし（指数を番号で読むのは `numberedMatrix_matExp`）、`Ising2D.matrixExp_neg_mul_matrixExp` を引く。`ClaimTensorPowExpOfNegativeIsLeftInverse.lean`。導出は `Ising2D.matExp_neg_mul_matExp_tensorPow_of_necSuf`）） | `Ising2D.NecSuf.matrixExp_neg_mul_matrixExp'`（係数は非可換でよい完備なノルム環。積の可換律は効かず、`-1` が全ての元と可換であることだけが効く。添字は任意の有限型。`NecSuf/ExpNegMulExp.lean`） |
 | `matrix_power_exponent_law` | `Ising2D.matrix_power_exponent_law`（`TensorPow M` で述べ、人手の `n` は `2^M` に限る（使う側 `trace_power_upper_bound`・`power_of_real_symmetric_complex_matrix_is_real_symmetric` が `TensorPow M` のため）。`q = 0` の 3 行と `q + 1` の 5 行は `calc` の段と 1 対 1。`mat_mult_associative` は `TensorPow M` での具体版 `mat_mult_associative_tensorPow`。`MathematicalTools/MatrixExponentialAndCommutators/ClaimMatrixPowerExponentLaw.lean`。必要十分版からの導出は `Ising2D.matrix_power_exponent_law_of_necSuf`（`ClaimMatrixPowerExponentLawFromNecSuf.lean`）） | `Ising2D.NecSuf.power_exponent_law'`（任意のモノイド。効くのは乗法の結合律と右単位律だけ。`NecSuf/PowerExponentLaw.lean`） |
 | `trace_of_positive_definite_is_positive` | `Ising2D.trace_of_positive_definite_is_positive`（`Mat(n,ℂ)` を添字 `Fin n` で、`1 ≤ n`。成分の鎖の 11 行は `conjugate_bilinear_value_basis_eq_diag`、トレースの鎖の 3 行と `Σ r_k ≥ r_1 > 0` の 2 行は `calc` の段と 1 対 1。人手の `x^*Ay`（`def_conjugate_bilinear_value`）は `conjugateBilinearValue`、正定値（`def_hermitian_positive_definite`）は仮定の中に本文どおりの条件を書き下す（`Conf M` の添字は述語 `IsPositiveDefiniteTensorPow`）。`real_inclusion_preserves_finite_sum` は mathlib の `Complex.ofReal_sum`。`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimTraceOfPositiveDefiniteIsPositive.lean`。必要十分版からの導出は `Ising2D.trace_of_positive_definite_is_positive_of_necSuf`（`ClaimTraceOfPositiveDefiniteIsPositiveFromNecSuf.lean`）。`Mat(2^M, ℂ)` の場合の具体版は `Ising2D.trace_of_positive_definite_is_positive_tensorPow`（番号 ν^{-1} で `Fin n` の行列へ移して上の主張を引く。正定値の読み替えは `isPositiveDefiniteTensorPow_iff_by_kronecker_numbering`。`ClaimTensorPowPositiveDefiniteCongruenceRealMultipleAndTrace.lean`。導出は `Ising2D.trace_of_positive_definite_is_positive_tensorPow_of_necSuf`）） | `Ising2D.NecSuf.trace_pos_of_conjBilin_pos'`（係数は共役付きの半環で、積の可換律・符号反転は効かない。正値は和を保つ包含 `S →+ R` の正の元の像として受け渡し、`S` は順序付き加法モノイド。添字は空でない有限型。`NecSuf/TraceOfPositiveDefinite.lean`） |
@@ -1009,8 +1004,8 @@ Lean も同じ構成にしてある。
 | `Ising2D.V1plus M K1` | `V_1^{(+)}`（`def_V1_plus`）。`V_1` とは別の行列 |
 | `Ising2D.V1plusHalf M K1` / `V1plusHalfUnits` | `(V_1^{(+)})^{1/2}`（`def_V1_plus_square_root`、`PartitionFunction/ProjectionAndJordanWigner/DefinitionV1PlusSquareRoot.lean`）とその単元 |
 | `Ising2D.VPlusOfTransfer M K1 K2` | `V^{(+)} = (V_1^{(+)})^{1/2}V_2(V_1^{(+)})^{1/2}`（`def_V_plus`。`V_2` は `def_transfer_matrix` の `V_2`） |
-| `Ising2D.V1pm M K1 η` / `V1pmHalf` / `V1pmHalfUnits` | 境界項の係数を `η` にした補助の一般形（`η = -1` が `(+)`。`V1pmHalf` の一式は `RoutesNotAdopted/IntegerMomentum/DefinitionV1pmHalfOfGeneralSign.lean`）。整数運動量の経路と退避した `(−)` セクターの形式化の記録が使う |
-| `Ising2D.V2H2FormUnits` | `V2H2Form` の単元（`RoutesNotAdopted/IntegerMomentum/DefinitionV2H2FormUnits.lean`。整数運動量の経路の記録と必要十分版からの導出が使う） |
+| `Ising2D.V1pm M K1 η` | 境界項の係数を `η` にした補助の一般形（`η = -1` が `(+)`）。退避した `(−)` セクターの形式化の記録が使う |
+| `Ising2D.V2H2FormUnits` | `V2H2Form` の単元（`EigenvalueProblem/ReductionToATheta/ClaimTActionsOnCheckFromNecSuf.lean`。そのファイルの必要十分版からの導出だけが使う） |
 | `Ising2D.V2Units` | `def_transfer_matrix` の `V_2` の単元（`K_2 > 0`） |
 
 旧名との対応（2026-09-26 の改名）: `V1comp → V1`, `V2comp → V2`, `V1pauli → V1PauliForm`,
@@ -1097,8 +1092,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
   2026-12-07 に参照用ノートへ退避し、Lean は `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimEpsilonAndProjectorCommuteWithV1AndV1Plus.lean` の記録）と 011 章（`physicalSymTransferC`, `symmetrized_transfer_matrix_on_sectors`,
   `epsilon_commutes_with_W`）は `V1`, `V2` そのものについて述べ、
   `first_transfer_matrix_pauli_form` / `second_transfer_matrix_pauli_form` / `V1_in_Z_Y_epsilon` を
-  人手が引く位置で使う（参照用ノートへ退避した `sector_replacement_of_V1`, `sector_replacement_pow`,
-  `partition_function_sector_decomposition` の形式化の記録も同じ）。
+  人手が引く位置で使う。
 * 014〜018 章の `VPlus M s2 K1 K2star` と、その上の定理は、
   `V_2` を `V2_exponential_representation` の右辺の式 `V2H2Form`（`s2`, `K2star` を独立な引数とする一般化）で
   書いたまま残してある（補助的な一般形）。人手の `V_2` についての主張は `V2Units` / `isUnit_V2`
@@ -1187,30 +1181,20 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.deltaMod` | `δ^M_{(μ,ν)}` の整数添字版 | `parts/004/007_definition_…` |
 | `Ising2D.hatZ` / `hatZPlus` / `hatZMinus` | `hat(Z)_μ^{(±)}` | `<def_integer_momentum_hatZ>` |
 | `Ising2D.hatY` | `hat(Y)_μ` | `<def_integer_momentum_hatY>` |
-| `Ising2D.hatZMinus_eq` | `hat(Z)^{(-)}` は一様和 | `<recover_Z_Y_from_hatZ_hatY>` 冒頭 |
-| `Ising2D.hatZ_periodic` / `hatY_periodic` | `hat(Z)_{μ+M} = hat(Z)_μ` ほか（一般の `μ`） | `<integer_momentum_phase_periodicity>` の一般化 |
-| `Ising2D.hatZMinus_M_eq_neg_M` / `hatY_M_eq_neg_M` | `hat(Z)_M^{(-)} = hat(Z)_{-M}^{(-)}` ほか | `<integer_momentum_phase_periodicity>` |
-| `Ising2D.inverse_dft` | 離散フーリエ逆変換（任意の族に対する形） | `<recover_Z_Y_from_hatZ_hatY>` Step 1/2 の共通部分 |
-| `Ising2D.recover_Y` / `recover_Z` | `∑_μ hat(Y)_μ e^{√-1 m 2πμ/M} = M Y_m` ほか | `<recover_Z_Y_from_hatZ_hatY>` |
-| `Ising2D.Y_eq_inverse_dft` / `Z_eq_inverse_dft` | `Y_m = (1/M)∑_μ …` ほか | 同 Step 3 |
-| `Ising2D.acomm_hatZ_hatZ_same` | `[hat(Z)_μ^{(±)}, hat(Z)_ν^{(±)}]₊ = 2M δ^M_{μ+ν,0} I` | `<anticommutator_of_hat_Z_and_hat_Y>` 1 |
-| `Ising2D.acomm_hatZ_hatZ_opp` | `[hat(Z)_μ^{(±)}, hat(Z)_ν^{(∓)}]₊` | 同 2 |
-| `Ising2D.acomm_hatZ_hatY` | `[hat(Z)_μ^{(±)}, hat(Y)_ν]₊ = 0` | 同 3（**原文は「同様」で省略**） |
-| `Ising2D.acomm_hatY_hatY` | `[hat(Y)_μ, hat(Y)_ν]₊ = 2M δ^M_{μ+ν,0} I` | 同 4（**原文は「同様」で省略**） |
+| `Ising2D.hatZMinus_eq` | `hat(Z)^{(-)}` は一様和 | 参照用ノート `integer_momentum_route_not_adopted.ts` の `recover_Z_Y_from_hatZ_hatY` 冒頭 |
 | `Ising2D.nextSite` | site 添字の巡回 `m ↦ m+1`（`M` で巻き戻る） | `Z_{M+1} := Z_1` の規約 |
 | `Ising2D.H1plus` / `Ising2D.H2` | `H_1^{(+)}`, `H_2`（`Ising2D.H1 M η` は境界項の係数を `η` にした補助の一般形） | `def_H1_plus` / `def_H2` |
 | `Ising2D.I_smul_H2_eq_sum_sigmaX` | `√-1 H_2 = ∑_m σ^x_m`（`Z_mY_m = -√-1 σ^x_m` の有限和） | `V2_in_Z_Y` Step 2 の直後の等式 |
 | `Ising2D.V1plus` | `V_1^{(+)}` の有限和を省略しない定義 | `def_V1_plus` |
 | `Ising2D.V1plus_exponential_representation` | `V_1^{(+)}=\exp(iK_1H_1^{(+)})` | `V1_plus_exponential_representation` |
 | `Ising2D.V1plusHalf` | `(V_1^{(+)})^{1/2} := \exp((i/2)K_1H_1^{(+)})` | `def_V1_plus_square_root` |
-| `Ising2D.V1pm` / `V1pmHalf` | 上の `V1plus`・`V1plusHalf` の、境界項の係数を `η` にした補助の一般形 | （補助。整数運動量の経路と退避した `(−)` セクターの記録が使う） |
+| `Ising2D.V1pm` | 上の `V1plus` の、境界項の係数を `η` にした補助の一般形 | （補助。退避した `(−)` セクターの記録が使う） |
 | `Ising2D.V2FromJordanWigner` | `V2_in_Z_Y` の右辺 `(2s_2)^{M/2}\exp(iK_2^*\sum_m Z_mY_m)`（`s2`, `K2star` は独立な引数） | `V2_in_Z_Y` |
 | `Ising2D.V2H2Form` / `Ising2D.V2FromJordanWigner_eq_V2H2Form` | `V2_exponential_representation` の右辺 `(2s_2)^{M/2}\exp(iK_2^*H_2)`（同上） | `V2_exponential_representation` |
 | `Ising2D.V2_in_Z_Y` / `Ising2D.V2_exponential_representation` | **`def_transfer_matrix` の `V_2` について** `V_2 = (2s_2)^{M/2}\exp(iK_2^*\sum_m Z_mY_m) = (2s_2)^{M/2}\exp(iK_2^*H_2)`（`s_2 = \sinh 2K_2`, `K_2^*`、`K_2 > 0`） | `V2_in_Z_Y` / `V2_exponential_representation` |
 | `Ising2D.V1_plus_square_root_property` | `((V_1^{(+)})^{1/2})^2 = V_1^{(+)}` | `V1_plus_square_root_property` |
-| `Ising2D.V1pmHalf_sq` | 上の補助の一般形 | （補助） |
-| `Ising2D.matExpUnits` / `smulUnits` | `exp X` と 0 でないスカラー倍の可逆性（`smulUnits` は `RoutesNotAdopted/IntegerMomentum/DefinitionV2H2FormUnits.lean`） | 補助（原文は暗黙に可逆性を使用） |
-| `Ising2D.V1plusHalfUnits` / `V2H2FormUnits` | `(V_1^{(+)})^{1/2}`, `V2H2Form` を単元 `(TensorPow M)ˣ` として（`V1pmHalfUnits` は補助の一般形） | 同上（`V2H2Form` には `s_2 > 0` が要る） |
+| `Ising2D.matExpUnits` / `smulUnits` | `exp X` と 0 でないスカラー倍の可逆性（`smulUnits` は `EigenvalueProblem/ReductionToATheta/ClaimTActionsOnCheckFromNecSuf.lean`） | 補助（原文は暗黙に可逆性を使用） |
+| `Ising2D.V1plusHalfUnits` / `V2H2FormUnits` | `(V_1^{(+)})^{1/2}`, `V2H2Form` を単元 `(TensorPow M)ˣ` として| 同上（`V2H2Form` には `s_2 > 0` が要る） |
 | `Ising2D.isUnit_V1plusHalf` | `V1plusHalfUnits` の `IsUnit` 版 | `V1_plus_half_invertible` |
 | `Ising2D.V2Units` / `Ising2D.isUnit_V2` / `Ising2D.V2Units_inv_val` | **`def_transfer_matrix` の `V_2`** の単元と可逆性と逆元 `(a^{-1})_ℂ exp(-Y)`（`K_2 > 0`。人手の二つの鎖 `V2_mul_V2Inv`・`V2Inv_mul_V2` から作る。`EigenvalueProblem/ReductionToATheta/DefinitionVPlus.lean`） | `V2_invertible` |
 | `Ising2D.H1JordanWigner` / `sum_sigmaZ_sigmaZ_eq_jordanWigner` / `V1PauliForm_eq_jordanWigner` / `V1_in_Z_Y_epsilon` | `V_1 = exp(iK_1(Y_1Z_2+⋯+Y_{M-1}Z_M-εY_MZ_1))`（最後が `def_transfer_matrix` の `V_1` について） | `V1_in_Z_Y_epsilon` |
@@ -1219,15 +1203,10 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.TConj_trans` | `T_g ∘ T_h = T_{gh}` | `conjugation_is_ring_homomorphism` (3) |
 | `Ising2D.TV` | `T_{(V)}(X) = T_{g_1}(T_{g_2}(T_{g_1}(X)))` | `def_T_V_minus` |
 | `Ising2D.ActsBy` | 行ベクトル記法 `(T z, T y) = (z, y) B` | `T_V_minus_hat_Z_Y` の記法 |
-| `Ising2D.ActsBy.comp`（`RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean`） | 合成則 `Q P`（原文の `B_1 B_2 B_1` の根拠） | `T_V_minus_hat_Z_Y` の証明 |
-| `Ising2D.ActsBy.eigen`（`RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean`） | **固有ベクトルの移送**（`B v = λ v ⇒ T(v_0 z + v_1 y) = λ(⋯)`） | 整数運動量の経路（`RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean`）が使う一般補題 |
 | `Ising2D.rowMul` / `rowApply` / `actsBy_iff_rowApply_eq_rowMul` | 行ベクトルと `2×2` 行列の積 `(z,y)G`、行ベクトルへの作用 `(Tz,Ty)`、`ActsBy` との同値 | `calc_of_TxT_check_Z_Y` の記法（`commutation_V_plus_check_psi` の結合律と Step 1 が使う） |
 | `Ising2D.B1mat` / `B2mat` | `B_1(θ)`, `B_2` | `T_V_minus_hat_Z_Y` の証明 |
-| `Ising2D.B1_mul_B2_mul_B1_eq_explicit`（`RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean`） | `B_1(θ) B_2 B_1(θ)` の 4 成分の明示計算（5 個の複素パラメータで書いた右辺） | 同上（**双対関係 `c_2^* = s_2^* c_2` が必要**） |
 | `Ising2D.duality_c2_star_eq_s2_star_c2`（`EigenvalueProblem/ReductionToATheta/ClaimDualityC2StarEqS2StarC2.lean`） | `K_2 > 0` で `c_2^* = s_2^* c_2`（`s2star_eq_inv_s2`・`c2star_eq_c2_div_s2` を経る人手の三つの鎖）。`IsingParam` の上では `IsingParam.c2_mul_s2star_eq_c2star` として、仮定 `hdual` を埋める | `duality_c2_star_eq_s2_star_c2` |
-| `Ising2D.B1_mul_B2_mul_B1_eq_AMat`（同じファイル） | `B_1(θ) B_2 B_1(θ) = A(θ)`（`AMat` 版。上を実パラメータ・実 `θ` へ cast したもの） | 同上 |
-| `Ising2D.TV_hatZ_hatY_of_action` / `TV_hatZ_hatY_of_action'`（`RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean`） | `T_{(V)}` の `hat(Z)^{(-)}, hat(Y)` への作用（**`B_1`, `B_2` の作用を仮定**。作用行列は `AMat K θ`） | `T_V_minus_hat_Z_Y` |
-| `Ising2D.IsingConst` / `Ising2D.thetaMu` | モデル定数 `c_1, s_1, c_2, c_2^*, s_2^*` と `θ_μ := 2πμ/M` | `def_theta_integer_momentum`（`008` part1 の `019`） |
+| `Ising2D.IsingConst` | モデル定数 `c_1, s_1, c_2, c_2^*, s_2^*` | `def_theta_integer_momentum`（`008` part1 の `019`） |
 | `Ising2D.gamma1` / `Ising2D.gamma2` / `Ising2D.AMat` | `γ_1(θ)`, `γ_2(θ)`, `A(θ)` | `def_A_theta`、`008` part1 の `020` |
 | `Ising2D.AMat_eq` / `AMat_two_one_eq_neg_gamma2_neg` | `A(θ) = !![γ_1, γ_2(θ); -γ_2(-θ), γ_1]`（`(2,1)` 成分は人手の 5 行と 1 対 1 の `calc`） | `def_gamma1_gamma2_of_theta` |
 | `Ising2D.complex_minus_one_mul_minus_one`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimMinusOneTimesMinusOneIsOneInCC.lean`） | `(-1_ℂ)(-1_ℂ) = 1_ℂ`（人手の 4 行と 1 対 1 の `calc`。`matrix_double_negation` の成分の鎖と、必要十分版 `NecSuf.neg_neg_matrix'` へ渡す仮定 `complex_neg_one_mul_neg_one` がこれを引く） | `minus_one_times_minus_one_is_one_in_cc` |
@@ -1255,41 +1234,10 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.complex_conjugate_of_finite_sum_succ_of_necSuf` / `complex_conjugate_star_finite_sum_of_necSuf` / `complex_finset_sum_eq_finSumLeftFromEmpty`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumFromNecSuf.lean`） | `complex_conjugate_of_finite_sum_succ` を必要十分版 `NecSuf.map_finSumLeft_of_map_add'` の `f := star`（`ℂ` の `star`）として、`complex_conjugate_star_finite_sum`（`n = 0` を含む）を `NecSuf.map_finSumLeftFromEmpty_of_map_add_of_map_zero'` の `f := star`・`hzero := complex_conjugate_star_zero` として得る | `complex_conjugate_of_sum` |
 | `Ising2D.gamma2_neg` | `γ_2(-θ) = i exp(-iθ) s_2^*(c_1cos θ + i sin θ - s_1c_2)`（6 段の `calc`） | `relation_of_gamma_2_theta_tilde` の証明の「第三に」、`def_gamma1_gamma2_of_theta` の `(2,1)` 成分 |
 | `Ising2D.gamma2_neg_eq_neg_conj` | `γ_2(-θ) = -\overline{γ_2(θ)}` | `relation_of_gamma_2_general_theta` |
-| `Ising2D.gamma2_neg_eq_zero_iff` | `γ_2(-θ) = 0 ⟺ γ_2(θ) = 0` | 同上の系 |
 | `Ising2D.gamma2_add_two_pi_mul_int` | `γ_2` の `2π` 周期性 `γ_2(θ + 2π k_ℝ) = γ_2(θ)`（人手の 6 行と 1 対 1。`DefinitionCheckFermi.lean` が使う） | `periodicity_of_check_fermi` の (1) の `γ_2` 側 |
-| `Ising2D.gamma2_thetaMu_of_dvd` | `M ∣ μ+ν ⇒ γ_2(θ_ν) = γ_2(-θ_μ)`（整数運動量の経路の `DefinitionFermiPsi.lean` だけが使う） | 参照用ノート `integer_momentum_route_not_adopted.ts` へ退避した `gamma_at_zero_mode`（`γ_2(θ_M) = γ_2(θ_{-M})`）の一般形 |
-| `Ising2D.gamma2_eq_zero_iff` | `γ_2(θ) = 0 ⟺ s_2^* = 0 ∨ (sin θ = 0 ∧ c_1cos θ = s_1c_2)` | `gamma_2_theta_integer_momentum_nonzero`（**原文は `s_2^* = 0` を落としている**） |
-| `Ising2D.sin_thetaMu_eq_zero_iff` | `sin θ_μ = 0 ⟺ M ∣ 2μ` | 同上（**原文の「⟺ μ = ±M」は不足**） |
-| `Ising2D.charPoly_expand` / `charPoly_root` / `charPoly_factor` | 特性多項式 `λ^2 - 2γ_1λ + (γ_1^2 + γ_2γ_2(-θ))` とその根 `γ_1 ± s` | `eigenvector_of_A_general_theta` 前半 |
-| `Ising2D.AMat_mulVec_eigen` / `AMat_mulVec_eigen'` | `s^2 = -γ_2(θ)γ_2(-θ)` のとき `(-s, γ_2(-θ))`, `(γ_2(θ), s)` が固有値 `γ_1+s` の固有ベクトル | `eigenvector_of_A_general_theta` 後半 |
-| `Ising2D.AMat_mulVec_col_pos` / `AMat_mulVec_col_neg` | 原文の `v_± = c(±i√(γ_2γ_2(-θ)), γ_2(-θ))` に対応（固有値は `γ_1 ∓ i t`） | 同上（分枝の突き合わせ） |
-| `Ising2D.AMat_of_gamma2_eq_zero` | `γ_2(θ) = 0 ⇒ A(θ) = γ_1(θ) I` | `eigenvector_of_A_general_theta` の場合分け 1) |
-| `Ising2D.det_AMat` | `det A(θ) = γ_1^2 + γ_2(θ)γ_2(-θ)`（無条件） | `det_A_general_theta` |
-| `Ising2D.det_AMat_eq_one` | 上が `1` になるのは `c_1^2-s_1^2 = 1`, `(c_2^*)^2-(s_2^*)^2 = 1`, `c_2s_2^* = c_2^*` の下 | `det_A_general_theta`（**追加関係が必要**） |
-| `Ising2D.lambda_mul_lambda` | `λ_+λ_- = det A(θ)` | `det_A_general_theta` の第 3 式 |
-| `Ising2D.Pmat` / `Ising2D.Dmat` | `P_μ`, `D_μ`（平方根は `t^2 = γ_2(θ)γ_2(-θ)` の仮定として持つ） | `diagonalization_P_D_general_theta` |
-| `Ising2D.det_Pmat` / `det_Pmat_ne_zero` | `det P_μ = i t/(2(√M)^2γ_2(-θ)) ≠ 0`（`P_μ` は可逆） | 同上（原文は可逆性を確認していない） |
-| `Ising2D.AMat_mul_Pmat` / `AMat_eq_Pmat_mul_Dmat_mul_inv` | `A P = P D` および `A(θ) = P D P⁻¹` | `diagonalization_P_D_general_theta` |
-| `Ising2D.AMat_thetaMu_eq_Pmat_mul_Dmat_mul_inv` | 上を `θ_μ`, `√M = Real.sqrt M`, `M ≠ 0` で具体化した版 | 同上 |
-| `Ising2D.acomm_lin2` | 反交換子の双線型性（2 元の線型結合どうし） | `anticommutator_of_psi` の「双線型性より」 |
-| `Ising2D.acomm_hatZMinus_hatY_lin2` | `hat(Z)^{(-)}, hat(Y)` の線型結合どうしの反交換子 | 同上（4 つの反交換関係を代入した形） |
 | `Ising2D.sqrtM` / `sqrtM_ne_zero` / `sqrtM_sq` | `√M`（`M ∈ ℕ`）を ℂ の元として（定義は本文の `EigenvalueProblem/DiagonalizationAndExponentialForm/DefinitionCheckFermi.lean` にあり、ここから使う） | `def_fermi` の正規化因子 |
-| `Ising2D.psiDag` / `Ising2D.psi` | `ψ_μ^†`, `ψ_μ`（`P_μ` の第 0 列・第 1 列） | `def_fermi` |
-| `Ising2D.psiDag_eq` / `psi_eq` | 原文の「すなわち」の明示式と一致すること | `def_fermi` の検算 |
-| `Ising2D.t_ne_zero` | `γ_2(θ) ≠ 0` なら `t ≠ 0`（`t^2 = γ_2(θ)γ_2(-θ)`） | `anticommutator_of_psi`（原文は暗黙） |
-| `Ising2D.gamma2_neg_mul_gamma2_neg_of_dvd` | `M ∣ μ+ν` ⇒ `γ_2(-θ_μ)γ_2(-θ_ν) = γ_2(θ_μ)γ_2(-θ_μ)` | 同上 |
-| `Ising2D.t_sq_eq_of_dvd` | `M ∣ μ+ν` ⇒ `t_ν^2 = t_μ^2`（**分枝は決まらない**） | 同上 |
-| `Ising2D.acomm_psiDag_psiDag` / `acomm_psi_psi` | `[ψ_μ^†, ψ_ν^†]₊ = 0`, `[ψ_μ, ψ_ν]₊ = 0` | `anticommutator_of_psi`（**同一分枝の仮定が必要**） |
-| `Ising2D.acomm_psiDag_psi` | `[ψ_μ^†, ψ_ν]₊ = δ^M_{μ+ν,0} I` | 同上（**同上**） |
-| `Ising2D.AMat_mulVec_Pmat_col_zero` / `..._col_one` | `P_μ` の各列は `A(θ_μ)` の固有ベクトル（固有値は `D_μ` の対角成分） | `commutation_V_psi` |
-| `Ising2D.TV_psiDag_of_action` / `TV_psi_of_action` | `T(ψ_μ^†) = λ_{+,μ}ψ_μ^†`, `T(ψ_μ) = λ_{-,μ}ψ_μ`（**`T` の作用を仮定**） | `commutation_V_psi` |
-| `Ising2D.TV_psiDag_psi_of_action` | 上を `λ_{±,μ} = γ_1 ∓ i t` の明示形で述べた版 | 同上 |
 | `Ising2D.NecSuf.acomm_lincomb` / `NecSuf.acomm_lincomb_clifford` | 反交換関係を満たす 4 元の線型結合の反交換子 `= ((pp'+qq')D)·1`（**必要十分版**、任意の ℂ-代数） | `anticommutator_of_psi` |
 | `Ising2D.NecSuf.car_of_coeffs` | 必要十分版 CAR（仮定は反交換関係＋係数のスカラー恒等式 2 本だけ） | 同上 |
-| `Ising2D.acomm_hatZMinus_hatY_lin2_of_necSuf`（`ClaimAnticommutatorPsiFromNecSuf.lean`） | `acomm_hatZMinus_hatY_lin2` が必要十分版の特殊化であることの確認 | 同上 |
-| `Ising2D.acomm_psi_relations_of_car` | `ψ` の反交換関係 3 式を**必要十分版の系として**導出した版（具体版と同じ主張） | 同上 |
-| `Ising2D.acomm_psiDag_psiDag_of_opposite_branch` | **逆分枝 `t_ν = -t_μ` では `[ψ_μ^†, ψ_ν^†]₊ = I`**（同一分枝の仮定が必要なことの証明） | 同上 |
-| `Ising2D.acomm_psiDag_psi_of_opposite_branch` | **逆分枝では `[ψ_μ^†, ψ_ν]₊ = 0`**（原文第 2 式が破れる） | 同上 |
 | `Ising2D.NecSuf.sinhc` | `sinhc(s) = sinh(s)/s`（`s = 0` では `1`）と冪級数 `Σ s^{2k}/(2k+1)!` | 新規（0 割りを避けるため導入） |
 | `Ising2D.NecSuf.lmulCLM` / `rmulCLM` / `adCLM` | 左乗法 `L_X`、右乗法 `R_X`、随伴作用 `ad X = L_X - R_X`（連続 ℂ-線型作用素） | `<def_ad_X_matrix>` |
 | `Ising2D.NecSuf.commute_lmulCLM_rmulCLM` | **`L_X` と `R_Y` は可換**（級数展開ルートの核） | `<matrix_exp_conjugation>` の証明の骨格 |
@@ -1303,28 +1251,12 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.matExp_conj_two_dim_z_of_necSuf` / `..._y_of_necSuf` | 2 次元不変部分空間での閉じた形（必要十分版からの導出） | `<extract_taylor_coefficient_of_hat_Z_Y>` |
 | `Ising2D.NecSuf.conj_smul_eq` | `(c g) a (c⁻¹ g⁻¹) = g a g⁻¹`（スカラー因子は共役で打ち消える。**必要十分版**、任意の ℂ-代数） | `<T_actions_on_hat_Z_Y>` の「`(2s_2)^{M/2}` は共役で打ち消し合う」 |
 | `Ising2D.NecSuf.twoDimConjMat` / `NecSuf.exp_conj_two_dim_actsBy` | exp 共役の `span{z,y}` への作用行列 `!![cosh s, β sinhc s; α sinhc s, cosh s]`（**必要十分版**） | `<T_actions_on_hat_Z_Y>` |
-| `Ising2D.expPhase_eq_exp_neg_thetaMu` / `expPhase_neg_eq_exp_thetaMu` | `exp(-i2πμ/M) = e^{-iθ_μ}`、`exp(i2πμ/M) = e^{iθ_μ}` | `def_theta_integer_momentum` との突き合わせ |
 | `Ising2D.B1mat_eq_twoDimConjMat` / `B2mat_eq_twoDimConjMat`（`EigenvalueProblem/ReductionToATheta/ClaimTActionsOnCheckFromNecSuf.lean`） | 原文の `B_1(θ)`, `B_2` が必要十分版の作用行列に一致すること（`α = i K_1 e^{-iθ}`, `s = K_1` 等） | `<extract_taylor_coefficient_of_hat_Z_Y>` の係数の検算（**原文の誤りは無し**） |
 | `Ising2D.actsBy_TConj_matExpUnits` / `actsBy_TConj_smulUnits`（同上） | 上を `ActsBy` の形にした具体版と、スカラー倍した単元でも作用行列が変わらないこと | 同上 |
-| `Ising2D.ad_V1pmHalf_hatZMinus` / `ad_V1pmHalf_hatY` / `ad_V2H2Form_hatZMinus` / `ad_V2H2Form_hatY` | `ad((1/2)iK_1H_1^{(-)})` と `ad(iK_2^*H_2)` が `span{Ẑ_μ^{(-)}, Ŷ_μ}` を保つこと | `<commutator_of_H_minus_and_hat_Z_Y>` (1)(3)(4)(6) の帰結 |
-| `Ising2D.actsBy_TConj_V1pmHalf` / `actsBy_TConj_V2H2Form` | **`T_{(V_1^{(-)})^{1/2}}`, `T_{V_2}` の作用行列が `B_1(θ_μ)`, `B_2` であること（証明済み。以前は仮定）** | `<T_actions_on_hat_Z_Y>` |
-| `Ising2D.TV_hatZ_hatY` | **原文 `T_V_minus_hat_Z_Y` の無条件版**（`ActsBy` の仮定なし。残るのは `IsingConst` と `K_1,K_2^*` の関係と双対関係 `hdual` だけ） | `<T_V_minus_hat_Z_Y>` |
-| `Ising2D.TV_psiDag` / `TV_psi` / `TV_psiDag_psi` | **原文 `commutation_V_psi` の無条件版**（`ActsBy` の仮定なし） | `<commutation_V_psi>` |
 | `Ising2D.expPhase_congr` / `hatZ_congr` / `hatY_congr`（`ClaimH1H2ViaHatZHatY.lean`） | 添字が `M` を法として合同なら位相因子・`hat(Z)`・`hat(Y)` は等しい（`M` 周期性の一般形） | `<commutator_of_H_minus_and_hat_Z_Y>` の場合分けの代用 |
 | `Ising2D.dvd_succ_sub_iff_eq_nextSite` | `M ∣ (k_1 - k_2 + 1) ⟺ k_2 = nextSite k_1`（原文の 2 通りの場合分けの一意性） | `<H1_H2_via_hatZ_hatY>` |
 | `Ising2D.firstSign_nextSite` | `hat(Z)^{(±)}` の `j = 1` の係数と `H_1^{(±)}` の `m = M` の係数が同じ `η` で対応すること | 同上 |
 | `Ising2D.H1_eq_hat_sum` / `H2_eq_hat_sum` | `H_1^{(±)} = (1/M)∑_j e^{-i2πj/M} hat(Y)_j hat(Z)^{(±)}_{-j}`、`H_2 = (1/M)∑_j hat(Z)^{(-)}_{-j} hat(Y)_j` | `<H1_H2_via_hatZ_hatY>` |
-| `Ising2D.sum_deltaMod_select` | `∑_{j=1}^M δ^M_{μ-j,0} F(j) = F(μ)`（`F` が `M` を法として合同不変なら） | `<commutator_of_H_minus_and_hat_Z_Y>` の 3 通りの場合分けの代用 |
-| `Ising2D.sum_hatY` / `sum_expPhase_neg_smul_hatY` | `∑_j hat(Y)_j = M Y_M`、`∑_j e^{i2πj/M} hat(Y)_j = M Y_1` | 同上（**原文が `0` と置いた項の正体**） |
-| `Ising2D.hatCliffordTriple` | `hat(Z)^{(η)}, hat(Z)^{(-η)}, hat(Y)` を必要十分版の Clifford 3 族として与える橋渡し | 同上 |
-| `Ising2D.lie_H1_hatZ_same` | `[H_1^{(±)}, hat(Z)_μ^{(±)}] = 2e^{-iθ_μ}hat(Y)_μ` | `<commutator_of_H_minus_and_hat_Z_Y>` (1) |
-| `Ising2D.lie_H1_hatY` | `[H_1^{(±)}, hat(Y)_μ] = -2e^{iθ_μ}hat(Z)_μ^{(±)}` | 同 (3) |
-| `Ising2D.lie_H2_hatZMinus` | `[H_2, hat(Z)_μ^{(-)}] = -2 hat(Y)_μ` | 同 (4) |
-| `Ising2D.lie_H2_hatY` | `[H_2, hat(Y)_μ] = 2 hat(Z)_μ^{(-)}` | 同 (6) |
-| `Ising2D.lie_H1_hatZ_opp` | `[H_1^{(±)}, hat(Z)_μ^{(∓)}] = 2e^{-iθ_μ}hat(Y)_μ - 4e^{-iθ_μ}Y_M`（**原文 (2) の訂正版**） | 同 (2) |
-| `Ising2D.lie_H2_hatZPlus` | `[H_2, hat(Z)_μ^{(+)}] = -2 hat(Y)_μ + 4e^{-iθ_μ}Y_1`（**原文 (5) の訂正版**） | 同 (5) |
-| `Ising2D.Y_ne_zero` | `Y_m ≠ 0`（`Y_m^2 = I` より） | 上 2 件の反証に使用 |
-| `Ising2D.lie_H1_hatZ_opp_ne_orig` / `lie_H2_hatZPlus_ne_orig` | **原文 (2), (5) が偽であることの証明** | 同上 |
 | `ClaimCommutationVMinusHatPsi.lean` | 整数運動量の非零モードと符号つき零モードでのフェルミオンへの転送作用 | `commutation_V_minus_hat_psi` |
 | `DefinitionHatVprime.lean` | 符号つきエネルギーで定める指数行列とその逆元 | `def_hat_Vprime`・`hat_X_in_number_operators` |
 | `ClaimActionTHatVprime.lean` | 数演算子との交換子から得る指数行列の共役作用 | `action_of_T_hat_Vprime_on_hat_psi` |
@@ -1359,7 +1291,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 >   重い行列計算（`maxHeartbeats 2000000`）は前者に閉じている。
 > - `TV_hatZ_hatY_of_action` / `TV_hatZ_hatY_of_action'` のステートメントを
 >   `(K : IsingConst) … (θ : ℝ)` を取り作用行列が `AMat K θ` になる形へ移した。
-> - これにより不要になった橋渡し補題（`RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean` 末尾の
+> - これにより不要になった橋渡し補題（当時の整数運動量の経路の記録の `ψ` の定義のファイルの末尾の
 >   `Amat_eq_AMat` / `B1_mul_B2_mul_B1_eq_AMat'` / `TV_hatZ_hatY_of_action_AMat`）を削除した。
 >   `Amat_eq_AMat` の cast の証明（`Complex.ofReal_cos` / `Complex.ofReal_sin` /
 >   `Complex.exp_mul_I` による三角関数の cast）は `B1_mul_B2_mul_B1_eq_AMat` の中へ移してある。
@@ -1379,8 +1311,8 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 
 | 章 | 内容 | Lean | ドキュメント |
 | --- | --- | --- | --- |
-| 009 | 転送行列 `V` の固有値（個数演算子・同時固有空間分解・`c = (2 sinh 2K_2)^{M/2}`） | `RoutesNotAdopted/IntegerMomentum/`（整数運動量の経路。本文から参照用ノートへ退避済みで、Lean は形式化の記録。トレースの定義と基本性質、エルミート性・正定値性は数学的道具立て「トレース・共役転置・正定値性」の項なので `MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/`） | [ch009](docs/ch009-formalization.md) |
-| 010 | 偶セクターへの射影 `P^{(+)}`、`(V_1^{(+)})^{1/2}`, `V^{(+)}`、`ε` との可換性（`(−)` セクターとの分解は形式化の記録） | `PartitionFunction/ProjectionAndJordanWigner/`（`(−)` セクターとの分解の形式化の記録は `RoutesNotAdopted/MinusSector/`） | [ch010](docs/ch010-formalization.md) |
+| 009 | 転送行列 `V` の固有値（個数演算子・同時固有空間分解・`c = (2 sinh 2K_2)^{M/2}`） | `EigenvalueProblem/MinusSectorDiagonalization/`（整数運動量の経路は (−) セクターの対角化の章として本文にある。`RoutesNotAdopted/IntegerMomentum/` には本文に無い主張の記録だけを残した。トレースの定義と基本性質、エルミート性・正定値性は数学的道具立て「トレース・共役転置・正定値性」の項なので `MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/`） | [ch009](docs/ch009-formalization.md) |
+| 010 | 偶セクターへの射影 `P^{(+)}`、`(V_1^{(+)})^{1/2}`, `V^{(+)}`、`ε` との可換性（`(−)` セクターとの分解は本文の (−) セクターの対角化の章） | `PartitionFunction/ProjectionAndJordanWigner/`（`(−)` セクターとの分解は `EigenvalueProblem/MinusSectorDiagonalization/`） | [ch010](docs/ch010-formalization.md) |
 | 011 | 最大固有値（Rayleigh 商の上限による分配関数の挟み撃ち、`c_+ ≤ c`、`ε^⊤ = ε`、`εW = Wε`） | `ThermodynamicLimit/RowLimitAndMaxEigenvalue/`（Rayleigh 商の上限 `c(M)` の定義と分配関数の挟み撃ち）・`ThermodynamicLimit/ColumnLimitAndClosedForm/`（`c_+(M)` の定義・`c_+ ≤ c`・`ε^⊤ = ε`・`εW = Wε`・`W` の成分の正値性）。半正定値形式の Cauchy–Schwarz と実行列の双線型形式・ノルムの補助は `MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/`、参照用ノートへ退避した `c(M) = max(c_+, c_-)` の形式化の記録は `RoutesNotAdopted/MinusSector/` | [ch011](docs/ch011-formalization.md) |
 | 012 | 自由エネルギーと熱力学極限（Onsager の表式） | `MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/`（等間隔点の平均の積分への収束は数学的道具立て「三角関数の評価・有限和・積分」の項。`N_row → ∞` の極限は `ThermodynamicLimit/RowLimitAndMaxEigenvalue/`、`γ_1` の下界と `γ(θ)` の定義は `EigenvalueProblem/DiagonalizationAndExponentialForm/`、`Λ^{(δ)}_M` の定義と Onsager の表式は `EigenvalueProblem/EigenvaluesOfVPlus/`、`γ` の連続性は `ThermodynamicLimit/ColumnLimitAndClosedForm/`） | [ch012](docs/ch012-formalization.md) |
 | 013 | 偶セクターの半整数運動量モード | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/`（参照用ノートへ退避した `H1_H2_via_check_Z_Y` の形式化の記録と、2026-12-07 に退避した添字の周期性（`half_integer_phase_periodicity`・`half_integer_checkZ_periodicity`・`half_integer_checkY_periodicity`）・`def_half_integer_modes`・`conjugate_index_of_check_Z_Y` (3)・`def_check_index_set` (1)(3)(4) の形式化の記録。`why_008_applies_only_to_minus_sector` は整数運動量の経路の記録なので `RoutesNotAdopted/IntegerMomentum/`、半整数運動量の定義・反周期指数和・`[H, check(Z/Y)]` は `EigenvalueProblem/ReductionToATheta/`、共役添字・`check(Z/Y)` の反交換関係・`Z, Y` の復元は `EigenvalueProblem/DiagonalizationAndExponentialForm/`） | [ch013](docs/ch013-formalization.md) |
@@ -1438,18 +1370,18 @@ Step 2。結論は正しい）、根拠の欠落（章 011 の `c_±(M)` の `su
 | `parts/004_転送行列/000_definition_...`（`<def_transfer_matrix_symbols>`） | `ε = (√-1)^M Z_1 Y_1 + ⋯ + Z_M Y_M` の `+` は**積の誤り**（`M = 2` で反例） | `Ising2D/PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean` 冒頭に記載。`Z_mul_Y_same`（`Z_m Y_m = -√-1 σ^x_m`）と `epsilon_eq_i_pow_smul_zyPrefixProduct`（`ε = (√-1)^M Q_M`、`Q_M` は `Z_m Y_m` を左から掛けた積 `zyPrefixProduct`）が積であることの根拠 |
 | `parts/006_ZとYの反交換関係/000_claim_...`（`<anticommutator_of_Z_and_Y>`） | `[Z_μ, Y_ν]₊`, `[Y_μ, Y_ν]₊` の証明が TODO のまま | Lean 側で 3 式とも証明済み（`Ising2D/EigenvalueProblem/ReductionToATheta/ClaimAnticommutatorZY.lean`） |
 | `parts/004_転送行列/001_claim_Z_mとY_mは線型独立.typ` | 形式化時点で証明が「TODO: 証明略」のままだった（その後、別経路の人手証明が追記されている）。また線型独立性は**族**の性質なのに集合 `{Z_1,…,Y_M}` で述べている | Lean 側で証明済み（`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean`）。具体版は係数の零性（`ZY_coeffs_eq_zero`）で述べ、線型独立性の型と集合の形は導出ファイルで述べる |
-| `parts/007_hatZとhatYの反交換関係/000_claim_...`（`<anticommutator_of_hat_Z_and_hat_Y>`） | `[hat(Z), hat(Y)]₊` と `[hat(Y), hat(Y)]₊` を「同様」として省略（原文自身が省略と明記） | Lean 側で 4 式とも証明済み（`Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimAnticommutatorHatZHatY.lean`） |
+| `parts/007_hatZとhatYの反交換関係/000_claim_...`（`<anticommutator_of_hat_Z_and_hat_Y>`） | `[hat(Z), hat(Y)]₊` と `[hat(Y), hat(Y)]₊` を「同様」として省略（原文自身が省略と明記） | Lean 側で 4 式とも証明した（整数運動量の経路の記録（`RoutesNotAdopted/IntegerMomentum/` の該当ファイル。2026-12-11 に削除し、本文の章 `eigenvalue_problem_minus_sector_diagonalization` の具体版に置き換えた））。本文の `anticommutator_of_hat_Z_Y` は 3 式を全て書き、具体版は `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatZY.lean` |
 | `transfer_matrix_001_definition_symbols` と `transfer_matrix_011d_claim_V2_exponential_representation`（`V_2` の 2 つの表式） | （形式化時点）一方は `exp(K_2^*(σ^x_1+⋯+σ^x_M))`、他方は `exp(√-1 K_2^* H_2)` と書かれているが、一致の根拠（`√-1 Z_m Y_m = σ^x_m`）が明示されていなかった | **解消済み**。現在の本文は `V2_in_Z_Y` の Step 2 の直後にこの等式を置き、Step 3 で `second_transfer_matrix_pauli_form` から `V_2` の Jordan--Wigner 表示を導く。Lean は `I_smul_H2_eq_sum_sigmaX`（`PartitionFunction/ProjectionAndJordanWigner/DefinitionH1H2V1V2.lean`）と `V2_in_Z_Y`（`PartitionFunction/ProjectionAndJordanWigner/ClaimV2InZY.lean`） |
 | `TV1_hatZ_hatY_017_definition_A_theta`（`def_A_theta`）と `TV1_hatZ_hatY_018_claim_T_V_action`（`T_V_minus_hat_Z_Y`） | `A(θ)` の非対角成分に `c_2` が現れるが、`B_1 B_2 B_1` を計算すると同じ位置に出るのは `c_2^*` である。一致には双対関係から従う等式 `c_2^* = s_2^* c_2` が要るのに、原文はどこにも書いていない | `Ising2D/MathematicalTools/InvertibleMatricesLinearMapCorrespondenceAndConjugation/DefinitionTgAndTV.lean` 冒頭に記載。`B1_mul_B2_mul_B1_eq_explicit` / `B1_mul_B2_mul_B1_eq_AMat` の仮定 `hdual` として明示 |
-| `TV1_hatZ_hatY_012_claim_TV1_TV2_actions`（`T_actions_on_hat_Z_Y`） | （かつて）ネストした交換子のテイラー係数抽出（`parts 008` の 001〜005）に依存し、本リポジトリでは未形式化だった | **解消済み（2026-07-26）**。`Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean` の `actsBy_TConj_V1pmHalf` / `actsBy_TConj_V2H2Form` として証明した。係数を独立に導出して原文の `cosh K_1`, `±i e^{∓iθ_μ} sinh K_1`, `cosh 2K_2^*`, `±i sinh 2K_2^*` と突き合わせた結果、**原文の誤りは無かった**（`B1mat_eq_twoDimConjMat` / `B2mat_eq_twoDimConjMat`） |
-| `008_TV1_hatZ_hatY_part2.mjs` の `TV1_hatZ_hatY_022`（`gamma_2_theta_integer_momentum_nonzero`） | 形式化時点の原文は `γ_2(θ_μ) = 0` の同値条件で **`s_2^* = 0` の場合を落としていた**（`γ_2` は `s_2^*` を因子に持つ）。また「`sin θ_μ = 0 ⟺ μ = ±M`」は単独では偽で、正しくは `M ∣ 2μ`（`M` が偶数なら `μ = ±M/2` も該当） | **並行して原文側が修正済み**（現在は `K_1, K_2 ∈ ℝ_{>0}` を前提に置き、`μ = ±M/2` が排除される理由も明記）。Lean 側は `gamma2_eq_zero_iff` と `sin_thetaMu_eq_zero_iff` として機械的裏づけを残した |
-| `008_TV1_hatZ_hatY_part2.mjs` の `TV1_hatZ_hatY_035`（`det_A_general_theta`） | `det A(θ_μ) = 1` は `A(θ)` の定義からは出ず、**`c_2 s_2^* = c_2^*`（双対関係の帰結）が要る**。原文は `A = B_1B_2B_1` からこれを出しているが、`B_1, B_2` には `c_2^*, s_2^*` しか現れず `c_2` は展開の結果 `c_2^*/s_2^*` として出る。つまり (iii) は `factorization_of_A_theta`（proof が原文では TODO）に埋め込まれた前提 | `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimEigenvectorsAndDiagonalizationOfATheta.lean` の `det_AMat`（無条件）と `det_AMat_eq_one`（3 関係を仮定）に分離 |
-| `008_TV1_hatZ_hatY_part2.mjs` の `TV1_hatZ_hatY_027`（`eigenvector_of_A_general_theta`） | 固有値と固有ベクトルの符号対応（`λ_± = γ_1 ± √(-γ_2γ_2)` と `v_± = c(±i√(γ_2γ_2), γ_2(-θ))`）は、**`arg^{[0,2π)}` 分枝での `√(-1·z) = -√(-1)√z` を使ってはじめて整合する**。原文は proof 中でこの分枝規約を導いているが statement 側に分枝の指定が無い | 検算の結果**原文は正しい**。Lean 側は平方根関数を使わず `t^2 = γ_2(θ)γ_2(-θ)` の仮定形にし、`i t` 側の固有値が `γ_1 - i t` であることを明示（`AMat_mulVec_col_pos`） |
-| `008_TV1_hatZ_hatY_part2.mjs` の `TV1_hatZ_hatY_028`（`diagonalization_P_D_general_theta`） | `A(θ_μ) = P_μ D_μ P_μ^{-1}` と書くが、**`P_μ` が可逆であること（`det P_μ ≠ 0`）を確認していない** | `det_Pmat` / `det_Pmat_ne_zero` で `det P_μ = i t/(2(√M)^2γ_2(-θ_μ))` を計算し、`γ_2(θ_μ) ≠ 0`, `M ≠ 0` の下で非零を証明 |
-| `008_TV1_hatZ_hatY_part2.mjs` の `TV1_hatZ_hatY_032`（`anticommutator_of_psi`） | `M ∣ μ+ν` のとき、原文は `√(γ_2(θ_ν)γ_2(-θ_ν)) = √(γ_2(θ_μ)γ_2(-θ_μ))` を根号の中身が等しいことだけから使っている。**中身が等しいことから従うのは `t_ν = ±t_μ` までで、`μ` と `ν` で分枝が同じであることは自明でない。**検算の結果、逆分枝だと 3 式のうち第 1・第 2 式が偽になる（`t_μ ≠ 0` なので符号は結論に効く） | `Ising2D/RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean` 冒頭に検算を記載。同一分枝の選択を仮定 `hbr : (M:ℤ) ∣ (μ+ν) → tν = tμ` として明示 |
-| `008_TV1_hatZ_hatY_part1.mjs` の `TV1_hatZ_hatY_001`（`commutator_of_H_minus_and_hat_Z_Y`）の第 2 式 | `[H_1^{(±)}, hat(Z)_μ^{(∓)}] = 2e^{-iθ_μ}hat(Y)_μ` は**偽**。原文自身が最終段で余分な項 `-(4/M)e^{-iθ_μ}∑_{k=1}^M Y_k M δ^M_{(k,0)}` を持ちながら、それを `0` と置いて結論している。`k ∈ {1,…,M}` で `δ^M_{(k,0)} = 1` になるのは `k = M` なので、この項は `-4e^{-iθ_μ}Y_M` であり消えない（原文ブロックの `conversion.notes` にも「正当化が不完全」と記録済み） | `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimCommutatorHAndHatZHatY.lean` 冒頭に記載。訂正版を `lie_H1_hatZ_opp` として証明し、原文の主張が偽であることを `lie_H1_hatZ_opp_ne_orig` で証明した |
-| 同ブロックの第 5 式（`[H_2, hat(Z)_μ^{(+)}]`） | 原文の値 `-2hat(Y)_μ + (1/M)∑_j(-2e^{-i(2π/M)(-j+μ)}hat(Y)_j)` は**偽**。`-[hat(Z)_μ^{(+)}, hat(Z)_{-j}^{(-)}]₊` の展開でマイナス符号を第 1 項にしか分配しておらず（第 2 項の符号が変わっていない）、さらに次の行で係数 `4` が `2` になっている。正しくは `-2hat(Y)_μ + 4e^{-iθ_μ}Y_1`（`hat(Z)^{(+)}_μ = hat(Z)^{(-)}_μ - 2e^{-iθ_μ}Z_1` と `[H_2, Z_1] = -2Y_1` からの独立な検算でも一致） | 同上。訂正版を `lie_H2_hatZPlus`、原文が偽であることを `lie_H2_hatZPlus_ne_orig` で証明した。**後段（`nesting_of_commutator_of_H_minus_and_hat_Z` 以降）が使うのは (1)(3)(4)(6) の 4 本だけ**なので、この誤りは後段の結論には波及しない |
-| `008_TV1_hatZ_hatY_part2.mjs` の `TV1_hatZ_hatY_031`（`commutation_V_psi`） | 原文の証明は `T_V_minus_hat_Z_Y`（かつて未形式化）に依存する | **解消済み（2026-07-26）**。`Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean` の `TV_psiDag` / `TV_psi` / `TV_psiDag_psi` が無条件版。`DefinitionFermiPsi.lean` の仮定つき版（`T` が任意の線型写像の一般形）も残してある |
+| `TV1_hatZ_hatY_012_claim_TV1_TV2_actions`（`T_actions_on_hat_Z_Y`） | （かつて）ネストした交換子のテイラー係数抽出（`parts 008` の 001〜005）に依存し、本リポジトリでは未形式化だった | **解消済み（2026-07-26）**。整数運動量の経路の記録（`RoutesNotAdopted/IntegerMomentum/` の該当ファイル。2026-12-11 に削除し、本文の章 `eigenvalue_problem_minus_sector_diagonalization` の具体版に置き換えた）の `actsBy_TConj_V1pmHalf` / `actsBy_TConj_V2H2Form` として証明した。係数を独立に導出して原文の `cosh K_1`, `±i e^{∓iθ_μ} sinh K_1`, `cosh 2K_2^*`, `±i sinh 2K_2^*` と突き合わせた結果、**原文の誤りは無かった**（`B1mat_eq_twoDimConjMat` / `B2mat_eq_twoDimConjMat`） |
+| `008_TV1_hatZ_hatY_part2.mjs` の `TV1_hatZ_hatY_022`（`gamma_2_theta_integer_momentum_nonzero`） | 形式化時点の原文は `γ_2(θ_μ) = 0` の同値条件で **`s_2^* = 0` の場合を落としていた**（`γ_2` は `s_2^*` を因子に持つ）。また「`sin θ_μ = 0 ⟺ μ = ±M`」は単独では偽で、正しくは `M ∣ 2μ`（`M` が偶数なら `μ = ±M/2` も該当） | **並行して原文側が修正済み**（現在は `K_1, K_2 ∈ ℝ_{>0}` を前提に置き、`μ = ±M/2` が排除される理由も明記）。Lean 側は `gamma2_eq_zero_iff` と `sin_thetaMu_eq_zero_iff` として機械的裏づけを残した（整数運動量の経路の記録（`RoutesNotAdopted/IntegerMomentum/` の該当ファイル。2026-12-11 に削除し、本文の章 `eigenvalue_problem_minus_sector_diagonalization` の具体版に置き換えた）） |
+| `008_TV1_hatZ_hatY_part2.mjs` の `TV1_hatZ_hatY_035`（`det_A_general_theta`） | `det A(θ_μ) = 1` は `A(θ)` の定義からは出ず、**`c_2 s_2^* = c_2^*`（双対関係の帰結）が要る**。原文は `A = B_1B_2B_1` からこれを出しているが、`B_1, B_2` には `c_2^*, s_2^*` しか現れず `c_2` は展開の結果 `c_2^*/s_2^*` として出る。つまり (iii) は `factorization_of_A_theta`（proof が原文では TODO）に埋め込まれた前提 | 整数運動量の経路の記録（`RoutesNotAdopted/IntegerMomentum/` の該当ファイル。2026-12-11 に削除し、本文の章 `eigenvalue_problem_minus_sector_diagonalization` の具体版に置き換えた）の `det_AMat`（無条件）と `det_AMat_eq_one`（3 関係を仮定）に分離した |
+| `008_TV1_hatZ_hatY_part2.mjs` の `TV1_hatZ_hatY_027`（`eigenvector_of_A_general_theta`） | 固有値と固有ベクトルの符号対応（`λ_± = γ_1 ± √(-γ_2γ_2)` と `v_± = c(±i√(γ_2γ_2), γ_2(-θ))`）は、**`arg^{[0,2π)}` 分枝での `√(-1·z) = -√(-1)√z` を使ってはじめて整合する**。原文は proof 中でこの分枝規約を導いているが statement 側に分枝の指定が無い | 検算の結果**原文は正しい**。Lean 側は平方根関数を使わず `t^2 = γ_2(θ)γ_2(-θ)` の仮定形にし、`i t` 側の固有値が `γ_1 - i t` であることを明示した（`AMat_mulVec_col_pos`。整数運動量の経路の記録（`RoutesNotAdopted/IntegerMomentum/` の該当ファイル。2026-12-11 に削除し、本文の章 `eigenvalue_problem_minus_sector_diagonalization` の具体版に置き換えた）） |
+| `008_TV1_hatZ_hatY_part2.mjs` の `TV1_hatZ_hatY_028`（`diagonalization_P_D_general_theta`） | `A(θ_μ) = P_μ D_μ P_μ^{-1}` と書くが、**`P_μ` が可逆であること（`det P_μ ≠ 0`）を確認していない** | `det_Pmat` / `det_Pmat_ne_zero` で `det P_μ = i t/(2(√M)^2γ_2(-θ_μ))` を計算し、`γ_2(θ_μ) ≠ 0`, `M ≠ 0` の下で非零を証明した（整数運動量の経路の記録（`RoutesNotAdopted/IntegerMomentum/` の該当ファイル。2026-12-11 に削除し、本文の章 `eigenvalue_problem_minus_sector_diagonalization` の具体版に置き換えた）） |
+| `008_TV1_hatZ_hatY_part2.mjs` の `TV1_hatZ_hatY_032`（`anticommutator_of_psi`） | `M ∣ μ+ν` のとき、原文は `√(γ_2(θ_ν)γ_2(-θ_ν)) = √(γ_2(θ_μ)γ_2(-θ_μ))` を根号の中身が等しいことだけから使っている。**中身が等しいことから従うのは `t_ν = ±t_μ` までで、`μ` と `ν` で分枝が同じであることは自明でない。**検算の結果、逆分枝だと 3 式のうち第 1・第 2 式が偽になる（`t_μ ≠ 0` なので符号は結論に効く） | 整数運動量の経路の記録（`RoutesNotAdopted/IntegerMomentum/` の該当ファイル。2026-12-11 に削除し、本文の章 `eigenvalue_problem_minus_sector_diagonalization` の具体版に置き換えた）の冒頭に検算を記載し、同一分枝の選択を仮定 `hbr : (M:ℤ) ∣ (μ+ν) → tν = tμ` として明示した |
+| `008_TV1_hatZ_hatY_part1.mjs` の `TV1_hatZ_hatY_001`（`commutator_of_H_minus_and_hat_Z_Y`）の第 2 式 | `[H_1^{(±)}, hat(Z)_μ^{(∓)}] = 2e^{-iθ_μ}hat(Y)_μ` は**偽**。原文自身が最終段で余分な項 `-(4/M)e^{-iθ_μ}∑_{k=1}^M Y_k M δ^M_{(k,0)}` を持ちながら、それを `0` と置いて結論している。`k ∈ {1,…,M}` で `δ^M_{(k,0)} = 1` になるのは `k = M` なので、この項は `-4e^{-iθ_μ}Y_M` であり消えない（原文ブロックの `conversion.notes` にも「正当化が不完全」と記録済み） | 整数運動量の経路の記録（`RoutesNotAdopted/IntegerMomentum/` の該当ファイル。2026-12-11 に削除し、本文の章 `eigenvalue_problem_minus_sector_diagonalization` の具体版に置き換えた）の冒頭に記載した。訂正版を `lie_H1_hatZ_opp` として証明し、原文の主張が偽であることを `lie_H1_hatZ_opp_ne_orig` で証明した |
+| 同ブロックの第 5 式（`[H_2, hat(Z)_μ^{(+)}]`） | 原文の値 `-2hat(Y)_μ + (1/M)∑_j(-2e^{-i(2π/M)(-j+μ)}hat(Y)_j)` は**偽**。`-[hat(Z)_μ^{(+)}, hat(Z)_{-j}^{(-)}]₊` の展開でマイナス符号を第 1 項にしか分配しておらず（第 2 項の符号が変わっていない）、さらに次の行で係数 `4` が `2` になっている。正しくは `-2hat(Y)_μ + 4e^{-iθ_μ}Y_1`（`hat(Z)^{(+)}_μ = hat(Z)^{(-)}_μ - 2e^{-iθ_μ}Z_1` と `[H_2, Z_1] = -2Y_1` からの独立な検算でも一致） | 同上。訂正版を `lie_H2_hatZPlus`、原文が偽であることを `lie_H2_hatZPlus_ne_orig` で証明した（整数運動量の経路の記録（`RoutesNotAdopted/IntegerMomentum/` の該当ファイル。2026-12-11 に削除し、本文の章 `eigenvalue_problem_minus_sector_diagonalization` の具体版に置き換えた）。訂正版の値と `(−)` の側との食い違いは、残した `RoutesNotAdopted/IntegerMomentum/ClaimWhyIntegerMomentumOnlyMinusSector.lean` の `lie_H2_hatZPlus_eq`・`lie_H2_hatZPlus_ne_lie_H2_hatZMinus` がサイトごとの交換関係から示す）。**後段（`nesting_of_commutator_of_H_minus_and_hat_Z` 以降）が使うのは (1)(3)(4)(6) の 4 本だけ**なので、この誤りは後段の結論には波及しない |
+| `008_TV1_hatZ_hatY_part2.mjs` の `TV1_hatZ_hatY_031`（`commutation_V_psi`） | 原文の証明は `T_V_minus_hat_Z_Y`（かつて未形式化）に依存する | **解消済み（2026-07-26）**。整数運動量の経路の記録（`RoutesNotAdopted/IntegerMomentum/` の該当ファイル。2026-12-11 に削除し、本文の章 `eigenvalue_problem_minus_sector_diagonalization` の具体版に置き換えた）の `TV_psiDag` / `TV_psi` / `TV_psiDag_psi` が無条件版だった。本文の `commutation_V_minus_hat_psi` の具体版は `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimCommutationVMinusHatPsi.lean` |
 
 ## 今後の方針
 
@@ -1467,14 +1399,16 @@ Step 2。結論は正しい）、根拠の欠落（章 011 の `c_±(M)` の `su
      無条件の定理にすること~~ **完了（2026-07-26）**。
      `<exp_X_Y_exp_-X>` と `ad X` が 2 次元部分空間を保つ場合の閉じた形（cosh/sinhc）は
      `Ising2D/NecSuf/ExpConjugation.lean` と `Ising2D/EigenvalueProblem/ReductionToATheta/ClaimExpConjugation.lean`、
-     `<commutator_of_H_minus_and_hat_Z_Y>` は `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimCommutatorHAndHatZHatY.lean`
+     `<commutator_of_H_minus_and_hat_Z_Y>` は整数運動量の経路の記録の交換関係のファイル
      （必要十分版は `Ising2D/NecSuf/CommutatorClifford.lean`）。
      この 2 つを `matExp_conj_two_dim_z_of_necSuf` / `..._y_of_necSuf`（`ClaimExpConjugationFromNecSuf.lean`）に代入して
      `<extract_taylor_coefficient_of_hat_Z_Y>` / `<T_actions_on_hat_Z_Y>` の
-     `B_1(θ_μ)`, `B_2` を導き（`Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean`、必要十分版は
+     `B_1(θ_μ)`, `B_2` を導き（整数運動量の経路の記録の転送作用のファイル、必要十分版は
      `Ising2D/NecSuf/TVAction.lean`）、`Ising2D.TV_hatZ_hatY_of_action` の仮定
      `hT1`, `hT2` と `Ising2D.TV_psiDag_of_action` / `TV_psi_of_action` の仮定 `hT` を
      除去した無条件版 `Ising2D.TV_hatZ_hatY` / `TV_psiDag` / `TV_psi` / `TV_psiDag_psi` を得た。
+     これらの整数運動量の経路の記録は 2026-12-11 に削除し、本文の章 `eigenvalue_problem_minus_sector_diagonalization` の
+     具体版（`Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimTActionsOnIntegerFourier.lean`・`ClaimCommutationVMinusHatPsi.lean`）に置き換えた。
      **これにより「未形式化に由来する仮定」は本リポジトリから無くなった。**
      残っている非自明な仮定は次の 2 種類だけで、いずれも**数学的に必要**なものである。
      - `ψ` の反交換関係の `hbr`（平方根の分枝の選択）— **原文の穴**に由来

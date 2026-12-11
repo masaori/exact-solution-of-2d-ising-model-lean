@@ -7,6 +7,12 @@
 * もと `transfer_matrix_010a_definition_hatZ_pm`（ラベル `def_hatZ_pm`）
 * もと `transfer_matrix_010b_definition_hatY`（ラベル `def_hatY`）
 
+本文の章 `eigenvalue_problem_minus_sector_diagonalization` は `hat(Z)^{(-)}` と `hat(Y)` だけを
+`integerHatZ`・`integerHatY`（`EigenvalueProblem/MinusSectorDiagonalization/DefinitionIntegerMomentumFourier.lean`）として定義する。
+本ファイルは `j = 1` の項の符号を引数に持つ `hat(Z)^{(±)}` の定義で、`(+)` の側は本文に無い。
+本文に無い主張 `H1_H2_via_hatZ_hatY`（`ClaimH1H2ViaHatZHatY.lean`）と `why_008_applies_only_to_minus_sector`
+（`ClaimWhyIntegerMomentumOnlyMinusSector.lean`）が使うので残す。
+
 原文の定義（`ℳ := {-M, …, -1, 1, …, M}`、`μ ∈ ℳ`）:
 
   `hat(Z)_μ^{(±)} := ∑_{j=1}^{M} (∓1 if j = 1 else 1) Z_j exp(-√-1 · 2π j μ / M)`
@@ -19,7 +25,7 @@
 ## 形式化の方針
 
 * 添字 `μ` は `ℤ` のまま扱う（原文の `ℳ` は `ℤ` の部分集合であり、定義式自体は
-  すべての `μ ∈ ℤ` で意味を持つ。`M` 周期性は `ClaimHatZHatYPeriodicity.lean` で述べる）。
+  すべての `μ ∈ ℤ` で意味を持つ）。
 * サイトの添字は Lean では `Fin M`（`0, …, M-1`）で、原文の `j` は `(j : ℕ) + 1`。
   したがって位相因子は `expPhase M (((j : ℕ) + 1) * μ)`、
   原文の「`j = 1` の項」は Lean の `(j : ℕ) = 0` の項である。

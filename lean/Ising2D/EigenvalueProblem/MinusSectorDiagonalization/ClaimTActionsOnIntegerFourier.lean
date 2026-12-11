@@ -2,7 +2,7 @@
 本文 `T_actions_on_hat_Z_Y` に使う Fourier 和と具体的な共役計算。
 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionIntegerMomentumIndexSet
-import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimTVActionsOnHatZHatY
+import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheck
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimVMinusInvertibilityAndConjugation
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma1LowerBound
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimExtractTaylorInteger
@@ -13,126 +13,6 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 namespace Ising2D
 
 open Matrix
-
-/-- 同じ整数運動量を二つの表示で書いたときの角の一致。 -/
-theorem thetaInteger_eq_thetaMu (M : ℕ) (μ : ℤ) :
-    thetaInteger M μ = thetaMu M μ := by
-  simp [thetaInteger, thetaMu, inclusionNNtoZZ_eq_natCast]
-
-/-- 本文の `j` 番目の Fourier 係数と整数運動量の旧表示の一致。 -/
-theorem integerFourier_phase_eq_expPhase (M : ℕ) (μ : ℤ) (j : Fin M) :
-    Complex.exp ((-Complex.I) *
-      ((((finIndexToZZ M j : ℤ) : ℝ) * thetaInteger M μ : ℝ) : ℂ)) =
-    expPhase M (((j : ℕ) + 1 : ℤ) * μ) := by
-  simp only [expPhase, thetaInteger, finIndexToZZ, inclusionNNtoZZ_eq_natCast]
-  congr 1
-  push_cast
-  ring
-
-/-- 本文の一様な `Ẑ_μ` と同じ Fourier 和である。 -/
-theorem integerHatZ_eq_hatZMinus (M : ℕ) (μ : ℤ) :
-    integerHatZ M μ = hatZMinus M μ := by
-  rw [integerHatZ, hatZMinus_eq]
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [integerFourier_phase_eq_expPhase]
-
-/-- 本文の `Ŷ_μ` と同じ Fourier 和である。 -/
-theorem integerHatY_eq_hatY (M : ℕ) (μ : ℤ) :
-    integerHatY M μ = hatY M μ := by
-  rw [integerHatY, hatY]
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [integerFourier_phase_eq_expPhase]
-
-/-- 整数運動量の Fourier 和による第一の共役作用。 -/
-theorem TConj_V1pmHalf_integerHatZ (M : ℕ) (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
-    TConj (V1pmHalfUnits M (K1 : ℂ) 1) (integerHatZ M μ)
-      = Complex.cosh (K1 : ℂ) • integerHatZ M μ
-        + (Complex.I * Complex.exp (-Complex.I * (thetaInteger M μ : ℂ)) *
-            Complex.sinh (K1 : ℂ)) • integerHatY M μ := by
-  calc
-    TConj (V1pmHalfUnits M (K1 : ℂ) 1) (integerHatZ M μ)
-        = TConj (V1pmHalfUnits M (K1 : ℂ) 1) (hatZMinus M μ) := by
-            rw [integerHatZ_eq_hatZMinus]
-    _ = Complex.cosh (K1 : ℂ) • hatZMinus M μ
-          + (Complex.I * expPhase M μ * Complex.sinh (K1 : ℂ)) • hatY M μ :=
-            TConj_V1pmHalf_hatZMinus hM K1 μ
-    _ = Complex.cosh (K1 : ℂ) • integerHatZ M μ
-          + (Complex.I * Complex.exp (-Complex.I * (thetaInteger M μ : ℂ)) *
-              Complex.sinh (K1 : ℂ)) • integerHatY M μ := by
-            rw [integerHatZ_eq_hatZMinus, integerHatY_eq_hatY,
-              thetaInteger_eq_thetaMu, expPhase_eq_exp_neg_thetaMu]
-            congr 2
-            congr 1
-            ring
-
-/-- 整数運動量の Fourier 和による第二の共役作用。 -/
-theorem TConj_V1pmHalf_integerHatY (M : ℕ) (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
-    TConj (V1pmHalfUnits M (K1 : ℂ) 1) (integerHatY M μ)
-      = (-Complex.I * Complex.exp (Complex.I * (thetaInteger M μ : ℂ)) *
-            Complex.sinh (K1 : ℂ)) • integerHatZ M μ
-        + Complex.cosh (K1 : ℂ) • integerHatY M μ := by
-  calc
-    TConj (V1pmHalfUnits M (K1 : ℂ) 1) (integerHatY M μ)
-        = TConj (V1pmHalfUnits M (K1 : ℂ) 1) (hatY M μ) := by
-            rw [integerHatY_eq_hatY]
-    _ = (-Complex.I * expPhase M (-μ) * Complex.sinh (K1 : ℂ)) • hatZMinus M μ
-          + Complex.cosh (K1 : ℂ) • hatY M μ := TConj_V1pmHalf_hatY hM K1 μ
-    _ = (-Complex.I * Complex.exp (Complex.I * (thetaInteger M μ : ℂ)) *
-            Complex.sinh (K1 : ℂ)) • integerHatZ M μ
-          + Complex.cosh (K1 : ℂ) • integerHatY M μ := by
-            rw [integerHatZ_eq_hatZMinus, integerHatY_eq_hatY,
-              thetaInteger_eq_thetaMu, expPhase_neg_eq_exp_thetaMu]
-            congr 2
-            congr 1
-            ring
-
-/-- 整数運動量の Fourier 和による第三の共役作用。 -/
-theorem TConj_V2H2Form_integerHatZ (M : ℕ) (hM : M ≠ 0)
-    {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℝ) (μ : ℤ) :
-    TConj (V2H2FormUnits M hs2 (K2star : ℂ)) (integerHatZ M μ)
-      = ((Real.cosh (2 * K2star) : ℝ) : ℂ) • integerHatZ M μ
-        + (-Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • integerHatY M μ := by
-  calc
-    TConj (V2H2FormUnits M hs2 (K2star : ℂ)) (integerHatZ M μ)
-        = TConj (V2H2FormUnits M hs2 (K2star : ℂ)) (hatZMinus M μ) := by
-            rw [integerHatZ_eq_hatZMinus]
-    _ = ((Real.cosh (2 * K2star) : ℝ) : ℂ) • hatZMinus M μ
-          + (-Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • hatY M μ :=
-            TConj_V2H2Form_hatZMinus hM hs2 K2star μ
-    _ = ((Real.cosh (2 * K2star) : ℝ) : ℂ) • integerHatZ M μ
-          + (-Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • integerHatY M μ := by
-            rw [integerHatZ_eq_hatZMinus, integerHatY_eq_hatY]
-
-/-- 整数運動量の Fourier 和による第四の共役作用。 -/
-theorem TConj_V2H2Form_integerHatY (M : ℕ) (hM : M ≠ 0)
-    {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℝ) (μ : ℤ) :
-    TConj (V2H2FormUnits M hs2 (K2star : ℂ)) (integerHatY M μ)
-      = (Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • integerHatZ M μ
-        + ((Real.cosh (2 * K2star) : ℝ) : ℂ) • integerHatY M μ := by
-  calc
-    TConj (V2H2FormUnits M hs2 (K2star : ℂ)) (integerHatY M μ)
-        = TConj (V2H2FormUnits M hs2 (K2star : ℂ)) (hatY M μ) := by
-            rw [integerHatY_eq_hatY]
-    _ = (Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • hatZMinus M μ
-          + ((Real.cosh (2 * K2star) : ℝ) : ℂ) • hatY M μ :=
-            TConj_V2H2Form_hatY hM hs2 K2star μ
-    _ = (Complex.I * ((Real.sinh (2 * K2star) : ℝ) : ℂ)) • integerHatZ M μ
-          + ((Real.cosh (2 * K2star) : ℝ) : ℂ) • integerHatY M μ := by
-            rw [integerHatZ_eq_hatZMinus, integerHatY_eq_hatY]
-
-/-- 本文の半指数単元を、整数運動量の指数計算に用いた単元へ書き換える。 -/
-theorem V1minusHalfUnits_eq_V1pmHalfUnits (M : ℕ) (K1 : ℝ) :
-    V1minusHalfUnits M K1 = V1pmHalfUnits M (K1 : ℂ) 1 := by
-  apply Units.ext
-  rw [show ((V1minusHalfUnits M K1 : (TensorPow M)ˣ) : TensorPow M) =
-    V1minusHalf M K1 from (isUnit_V1minusHalf (M := M) K1).unit_spec]
-  change matExp (((Complex.I / 2) * (K1 : ℂ)) • H1minus M) =
-    matExp (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1 M 1)
-  rw [H1minus_eq_H1]
-  congr 1
-  ring
 
 /-- 本文 `T_actions_on_hat_Z_Y` の第一式。 -/
 theorem TConj_V1minusHalf_integerHatZ (M : ℕ) (hM : 2 ≤ M) (K1 : ℝ) (μ : ℤ) :
@@ -205,8 +85,7 @@ private theorem TConj_V2_as_matExp_integer (M : ℕ) {K2 : ℝ}
   let s2 := Real.sinh (2 * K2)
   let c : ℂ := (((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)
   let Y : TensorPow M := (Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M
-  have hs2 : 0 < s2 := Real.sinh_pos_iff.mpr (by linarith)
-  have hcne : c ≠ 0 := rpow_two_s2_ne_zero hs2 M
+  have hcne : c ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt (V2_prefactor_pos hK2 M))
   have hu : (isUnit_V2 (M := M) hK2).unit = V2Units M hK2 := by
     apply Units.ext
     exact (isUnit_V2 (M := M) hK2).unit_spec

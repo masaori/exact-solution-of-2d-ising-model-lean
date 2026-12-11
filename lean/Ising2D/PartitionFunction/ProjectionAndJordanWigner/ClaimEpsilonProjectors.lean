@@ -13,17 +13,15 @@
 ## 符号引数つきの一般形（補助）
 
 `epsProj M η := (1/2)(I + ηε)` は符号引数つきの補助の一般形で、`P^{(+)}` は `η = 1`
-（`epsProjPlus_eq_epsProj`）。`η = -1` の `P^{(-)}` についての性質（冪等性 `epsProj_sq`、
-`P^{(+)} + P^{(-)} = I` の `epsProj_add_epsProj_neg`、一般形の像が `ε` の固有空間に入ること `epsilon_mul_epsProj`・`epsProj_mulVec_mem`）は、人手の本文から参照用ノート
-`structured-latex/notes/minus_sector_not_adopted.ts` へ退避した `(−)` セクターの議論
-（`partition_function_sector_decomposition` ほか）の形式化の記録で、
-`Ising2D/RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSign.lean` にある。
+（`epsProjPlus_eq_epsProj`）。`P^{(-)}` の性質（本文 `epsilon_minus_projector_properties`・
+`epsilon_projectors_sum_to_identity`）の具体版は、一般形を使わずに
+`EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutes.lean`（`epsProjMinus`）と
+`EigenvalueProblem/MinusSectorDiagonalization/ClaimEpsilonProjectorsSumToIdentity.lean` にある。
 
 (1) は本文の 15 行の鎖（スカラー倍の出し入れ・分配律・単位行列・`ε² = I`・成分ごとの加法）を
 `TensorPow M` の具体版の主張で一行ずつ辿る（`epsProjPlus_sq`）。
 必要十分版は `Ising2D/NecSuf/Projector.lean`（同じラベル）。一般形がその特殊化であることは
-導出（`ClaimEpsilonProjectorsFromNecSuf.lean` と、退避した経路の
-`Ising2D/RoutesNotAdopted/MinusSector/ClaimEpsilonProjectorsOfGeneralSignFromNecSuf.lean`）だけが述べる。
+導出 `ClaimEpsilonProjectorsFromNecSuf.lean` だけが述べる。
 
 (2)（`im P^{(+)} = 𝓕^{(+)}`）は「行列がベクトルに作用する」という具体的な文脈が要るので、
 ベクトルの言葉で直接述べる。`(⊆)` は本文どおり (1) の `epsProjPlus_sq` を使う。

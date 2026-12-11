@@ -15,7 +15,7 @@
     — `T_{(V)}(X) := T_{(V_1^{(±)})^{1/2}}(T_{V_2}(T_{(V_1^{(±)})^{1/2}}(X)))`
   * `TV1_hatZ_hatY_018_claim_T_V_action`（ラベル `T_V_hatZ_hatY`）
     — その証明の行列の計算 `B_1(θ) B_2 B_1(θ) = A(θ)`（`B1_mul_B2_mul_B1_eq_AMat`）と
-      `hat(Z)^{(-)}, hat(Y)` への作用の主張は `RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean` にある
+      `hat(Z)^{(-)}, hat(Y)` への作用の主張は 削除した整数運動量の経路の記録 `ClaimTVActionsOnHatZHatY` にある
   * `TV1_hatZ_hatY_012_claim_TV1_TV2_actions`（ラベル `ホロノミック量子場_p142下段_1`）
     — `T_{(V_1^{(±)})^{1/2}}`, `T_{V_2}` の `hat(Z)^{(-)}, hat(Y)` への作用（行列 `B_1(θ)`, `B_2`）。
       行列 `B1mat`・`B2mat` の定義だけを本ファイルに置く
@@ -27,17 +27,15 @@
   具体版 `linearity_of_T_on_check` が人手の鎖どおりに示し、それを述語 `PreservesLinComb`
   （`T(aX + bW) = a T(X) + b T(W)`）の形で使う。`T_{(V)}` も同じく写像 `TV g1 g2 : A → A` とする。
 * 原文の行ベクトル記法 `(T z, T y) = (z, y) B` を述語 `ActsBy T z y B` として定義する。
-  合成則 `ActsBy.comp` と固有ベクトルの移送 `ActsBy.eigen` は整数運動量の経路だけが使うので、
-  `RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean`・`RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean` に置く。
+  合成則と固有ベクトルの移送は整数運動量の経路の記録だけが使っていたので、その記録とともに削除した。
 * 行ベクトルと `2×2` 行列の積 `(z, y) G` を `rowMul`、行ベクトルへの作用 `(T z, T y)` を `rowApply` とする
   （`calc_of_TxT_check_Z_Y` の定め方。`ActsBy T z y B` は `rowApply T (z, y) = rowMul (z, y) B` と同値で、
   それが `actsBy_iff_rowApply_eq_rowMul`）。`commutation_V_plus_check_psi` の準備 2（結合律）と準備 3 がこの 2 つの上で述べられる。
 
 ## `T_{(V)}` の `hat(Z)^{(-)}, hat(Y)` への作用の置き場
 
-`hat(Z)^{(-)}, hat(Y)` は整数運動量の経路の量なので、その作用の主張（仮定つきの
-`TV_hatZ_hatY_of_action` / `TV_hatZ_hatY_of_action'` と無条件版 `TV_hatZ_hatY`）は
-`RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean` に置く。本ファイルは運動量の取り方に依らない
+`hat(Z)^{(-)}, hat(Y)` への作用の主張は (−) セクターの章
+`EigenvalueProblem/MinusSectorDiagonalization/ClaimTVMinusEqTHatVprimeOnHatZY.lean` にある。本ファイルは運動量の取り方に依らない
 `T_g`・`T_{(V)}`・`ActsBy`・`rowMul`・`rowApply` と、行列 `B1mat`・`B2mat` の定義を持つ。
 
 ## 形式化の過程で見つかった原文の問題
@@ -47,7 +45,7 @@
   である。両者が一致するには**双対関係から従う等式 `c_2^* = s_2^* c_2` が必要**
   （`sinh 2K_2 · sinh 2K_2^* = 1` より `s_2^* = 1/s_2`、`c_2^* = coth 2K_2 = c_2/s_2 = s_2^* c_2`）。
   原文はこの等式を `def_A_theta` でも `T_V_hatZ_hatY` の証明でも明示していない。
-  `RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean` の `B1_mul_B2_mul_B1_eq_AMat` の仮定 `hdual : s_2^* c_2 = c_2^*` として明示する。
+  削除した整数運動量の経路の記録 `ClaimTVActionsOnHatZHatY` の `B1_mul_B2_mul_B1_eq_AMat` の仮定 `hdual : s_2^* c_2 = c_2^*` として明示する。
 
 ## `A(θ)` の定義の所在
 

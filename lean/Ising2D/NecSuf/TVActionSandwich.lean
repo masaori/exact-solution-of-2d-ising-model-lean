@@ -12,11 +12,11 @@
   `TV1_hatZ_hatY_018_claim_T_V_action`）
 
 **具体版は `Ising2D/EigenvalueProblem/ReductionToATheta/ClaimTVPlusAction.lean`**（半整数運動量）と
-`Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean`（整数運動量）。
+削除した整数運動量の経路の記録 `ClaimTVActionsOnHatZHatY`（整数運動量）。
 半整数運動量の具体版がこの必要十分版の特殊化として得られることは
 `EigenvalueProblem/ReductionToATheta/ClaimTVPlusActionFromNecSuf.lean`（`TVPlus_checkZ_checkY_of_necSuf`）に書いた。
 **この 2 つは本ファイルの同じ定理の別の特殊化である**ことを
-導出 `RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatYFromNecSuf.lean` の `TV_hatZ_hatY_via_sandwich` で明示的に示している。
+導出 削除した整数運動量の経路の記録 `ClaimTVActionsOnHatZHatYFromNecSuf` の `TV_hatZ_hatY_via_sandwich` で明示的に示している。
 
 **このファイルには必要十分版だけを置く。必要十分版は Lean の中だけの道具であり、
 人手証明の本文にも参照用ノートにも持ち込まない**

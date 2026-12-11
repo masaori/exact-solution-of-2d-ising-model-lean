@@ -34,8 +34,7 @@
 人手の本文は `(+)` セクターの `H_1^{(+)}`, `V_1^{(+)}` だけを定義する（`(−)` セクターは参照用ノート
 `structured-latex/notes/minus_sector_not_adopted.ts` へ退避済み）。Lean では、境界項の係数を
 引数 `η` に持たせた一般形 `H1 M η` / `V1pm M K1 η` を**補助**として残す
-（半指数 `V1pmHalf M K1 η` とその単元 `V1pmHalfUnits` は、形式化の記録だけが使うので
-`RoutesNotAdopted/IntegerMomentum/DefinitionV1pmHalfOfGeneralSign.lean` に置く）。`η = -1` が `(+)`、`η = +1` が `(−)` である。
+（半指数の一般形は、整数運動量の経路の記録とともに削除した）。`η = -1` が `(+)`、`η = +1` が `(−)` である。
 一般形を使うのは、形式化の記録として残した整数運動量の経路（章 008・009）と `(−)` セクターの議論
 （章 010 の旧セクター分解・章 019）、および両符号に共通な計算（`H1_transpose` など）である。
 人手のラベルに対応する `(+)` の定義は `H1plus` / `V1plus` で、
@@ -323,7 +322,7 @@ theorem indexedHyperbolicAbbreviations_pos
   別の行列であり、`V_1` は `Ising2D.V1`（`PartitionFunction/TransferMatrixRepresentation/DefinitionTransferMatrix.lean`）である。
   平方根 `(V_1^{(+)})^{1/2}`（人手 `def_V1_plus_square_root`、章 010）は
   `Ising2D.V1plusHalf`（`PartitionFunction/ProjectionAndJordanWigner/DefinitionV1PlusSquareRoot.lean`）。
-* `V1pm M K1 η` は符号引数つきの補助の一般形（半指数 `V1pmHalf` は `RoutesNotAdopted/IntegerMomentum/DefinitionV1pmHalfOfGeneralSign.lean`）。
+* `V1pm M K1 η` は符号引数つきの補助の一般形。
 * `V2FromJordanWigner M s2 K2star`, `V2H2Form M s2 K2star` は、人手 `V2_in_Z_Y`・
   `V2_exponential_representation` の**右辺の式**に名前を付けたもの。`s2`, `K2star` を
   独立な引数として持つ一般化であり、人手の `V_2`（`Ising2D.V2`）と一致するのは

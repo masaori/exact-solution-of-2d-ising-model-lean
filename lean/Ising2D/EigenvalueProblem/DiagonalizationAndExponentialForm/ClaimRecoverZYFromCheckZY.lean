@@ -19,7 +19,7 @@
 
 ## 形式化の方針
 
-整数運動量版（`RoutesNotAdopted/IntegerMomentum/ClaimRecoverZYFromHatZHatY.lean`）と同じく、まず族 `x : Fin M → TensorPow M`
+整数運動量版（削除した整数運動量の経路の記録 `ClaimRecoverZYFromHatZHatY`）と同じく、まず族 `x : Fin M → TensorPow M`
 に対する一般形（`inverse_dft_check`）を証明し、それを `Z`, `Y` に適用する。
 `inverse_dft_check` は人手の第 1 式の鎖のうち、`c = (M_col)_ℂ^{-1}` を掛ける前の部分（`def_half_integer_checkZ` で開いた後から
 `antiperiodic_exp_sum` の「とくに」を整数 `0` で当てるまで）と 1 行ずつ対応する `calc` で書く。人手の `j`・`k` は Lean の

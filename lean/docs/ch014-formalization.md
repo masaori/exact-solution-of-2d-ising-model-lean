@@ -119,7 +119,7 @@
 | `linearity_of_T_on_check_Z_Y` | `Ising2D.linearity_of_T_V1plusHalf` | 置かない（`linearity_of_T` と同じ） |
 | `linearity_of_T_V2` | `Ising2D.linearity_of_T_V2` | 置かない（`linearity_of_T` と同じ） |
 | `def_B1_theta_B2` | 既存の `Ising2D.B1mat` / `B2mat`（最初から `θ : ℂ` 一般） | 既存の `NecSuf.twoDimConjMat` |
-| `factorization_of_A_theta_general` | `Ising2D.factorization_of_A_theta_general`（人手の準備・Step 1〜6 の calc から組み立てる。既存の `Ising2D.B1_mul_B2_mul_B1_eq_AMat` の一括計算は使わない） | （2×2 行列の計算そのもので、取り払える構造が無い） |
+| `factorization_of_A_theta_general` | `Ising2D.factorization_of_A_theta_general`（人手の準備・Step 1〜6 の calc から組み立てる） | （2×2 行列の計算そのもので、取り払える構造が無い） |
 | `pair_of_matrices_times_matrix_times_column_associative` | `Ising2D.rowMulCol_rowMul_assoc` | `NecSuf.rowMul2Col_rowMul2_assoc`（`Ising2D/NecSuf/PairTimesMatrixTimesColumnAssociative.lean`。係数は可換半環、台は加群。係数の積の可換性は外せない。導出は `Ising2D.rowMulCol_rowMul_assoc_of_necSuf`） |
 | **`T_V_plus_check_Z_Y`** | **`Ising2D.TVPlus_checkZ_checkY`**（人手の (z)・(y) の 12 行の鎖と、2 列を並べる 8 行の鎖どおり） | **`NecSuf.actsBy_sandwich` / `actsBy_TV_sandwich`（新規。導出は `Ising2D.TVPlus_checkZ_checkY_of_necSuf`）** |
 
@@ -140,10 +140,9 @@
 （`e^{-iMθ_μ} = +1`、添字集合 `𝓜` の形、`M` 周期性）を使っていない」という観察の、
 Lean での機械的裏づけである。
 
-具体的な確認として、`Ising2D.TV_hatZ_hatY_via_sandwich`（本文から退避した整数運動量の経路の記録の導出 `RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatYFromNecSuf.lean`）で
-**008 章の結論を本章の必要十分版から導き直した**。本章の結論を必要十分版から導いた
-`Ising2D.TVPlus_checkZ_checkY_of_necSuf`（`ClaimTVPlusActionFromNecSuf.lean`）とこの定理は、`NecSuf.actsBy_TV_sandwich` に渡す
-`ActsBy'`（具体版の `ActsBy` から読み替えたもの）が `(Ẑ^{(-)}, Ŷ, B_1(θ_μ))` か `(Ž, Y̌, B_1(θ~_μ))` かだけが違う。
+本章の結論を必要十分版から導いた `Ising2D.TVPlus_checkZ_checkY_of_necSuf`（`ClaimTVPlusActionFromNecSuf.lean`）は、
+`NecSuf.actsBy_TV_sandwich` に `ActsBy'`（具体版の `ActsBy` から読み替えたもの）として `(Ž, Y̌, B_1(θ~_μ))` を渡す。
+整数運動量の経路では同じ必要十分版に `(Ẑ^{(-)}, Ŷ, B_1(θ_μ))` を渡して 008 章の結論を導き直していたが、その導出は 2026-12-11 に削除した。
 
 さらに、必要十分版から次の 3 点が分かった。
 

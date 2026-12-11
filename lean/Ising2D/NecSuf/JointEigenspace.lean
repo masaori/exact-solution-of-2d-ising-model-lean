@@ -1,7 +1,7 @@
 /-
 # 個数演算子の同時固有射影（**必要十分版**）
 
-対応する人手証明のラベル（具体版は `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimJointEigenspaceDecomposition.lean`）:
+対応する人手証明のラベル（具体版だった整数運動量の経路の記録は削除した。同じ内容の具体版は (−) セクターの章の `ClaimHatJointEigenspace.lean`）:
 `joint_eigenspace_decomposition`、および `trace_of_number_operator_product`。
 
 ## この主張に本質的に効いている構造（＝具体版が過剰な構造を要求していないかの検査）
@@ -21,7 +21,7 @@
 割り算も、値域が ℂ であることも要らない）。
 
 (5)（`ℂ^{2^M}` の直和分解）は台が行列環であることを本質的に使うので、
-具体版だけに置く（`Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimJointEigenspaceDecomposition.lean`）。
+具体版だけに置く（具体版は (−) セクターの章の `EigenvalueProblem/MinusSectorDiagonalization/ClaimHatJointEigenspace.lean`）。
 
 ## 添字づけについて
 

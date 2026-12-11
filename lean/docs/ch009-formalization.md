@@ -2,8 +2,10 @@
 
 対象の人手証明: `structured-latex/content/009_eigenvalues_of_V.ts`（19 ブロック。章立ての組み直しで、`iH_is_real_symmetric`・`sign_flip_conjugation` は `structured-latex/content/eigenvalue_problem_eigenvalues_of_V_plus.ts` へ移った）
 
-- 具体版: `Ising2D/RoutesNotAdopted/IntegerMomentum/`（この章は整数運動量の経路として参照用ノートへ退避済みで、Lean は形式化の記録。`def_trace`・`trace_basic_properties`・`trace_of_idempotent` の `DefinitionTrace.lean` と、`def_hermitian_positive_definite`・`star_preserves_norm_and_limits`・`exp_hermitian_is_positive_definite` の `ClaimPositiveDefinite.lean` は、数学的道具立て「トレース・共役転置・正定値性」の項が多いので `Ising2D/MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/` にある）
-- 必要十分版: `Ising2D/NecSuf/NumberOperator.lean`, `Ising2D/NecSuf/JointEigenspace.lean`, `Ising2D/NecSuf/TraceOfIdempotent.lean`（`trace_of_idempotent` の準備・Step 1〜3 を係数が可換環で、具体版と同じ段で書く。導出は `MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimTraceOfIdempotentFromNecSuf.lean` の `trace_of_idempotent_of_necSuf`）, `Ising2D/NecSuf/ConjugationOfExpSeries.lean`（`constant_c_value_even_sector` Step 2 の共役と指数関数の交換。導出は `EigenvalueProblem/EigenvaluesOfVPlus/ClaimSignFlipConjugationFromNecSuf.lean`）
+- 具体版: 整数運動量の経路の具体版は削除した（下の段落）。`def_trace`・`trace_basic_properties`・`trace_of_idempotent` の `DefinitionTrace.lean` と、`def_hermitian_positive_definite`・`star_preserves_norm_and_limits`・`exp_hermitian_is_positive_definite` の `ClaimPositiveDefinite.lean` は、数学的道具立て「トレース・共役転置・正定値性」の項が多いので `Ising2D/MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/` にある
+- 必要十分版: `Ising2D/NecSuf/NumberOperator.lean`, `Ising2D/NecSuf/JointEigenspace.lean`, `Ising2D/NecSuf/JointEigenspaceDecomposition.lean`（この 3 ファイルは具体版への導出が削除されたので、必要十分版だけが残っている）, `Ising2D/NecSuf/TraceOfIdempotent.lean`（`trace_of_idempotent` の準備・Step 1〜3 を係数が可換環で、具体版と同じ段で書く。導出は `MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimTraceOfIdempotentFromNecSuf.lean` の `trace_of_idempotent_of_necSuf`）, `Ising2D/NecSuf/ConjugationOfExpSeries.lean`（`constant_c_value_even_sector` Step 2 の共役と指数関数の交換。導出は `EigenvalueProblem/EigenvaluesOfVPlus/ClaimSignFlipConjugationFromNecSuf.lean`）
+
+この章の整数運動量の経路の具体版（個数演算子・同時固有空間分解・`V'` の固有値とトレース・`V` の正定値性・定数 `c` と `V` の固有値）と、それを必要十分版の特殊化として得る導出は、本文の (−) セクターの章と内容が重なるので 2026-12-11 に削除した（残したファイルと削除の対応は [routes-not-adopted-integer-momentum.md](routes-not-adopted-integer-momentum.md)）。
 
 `lake build` 成功・`scripts/check-no-sorry.sh` exit 0（`sorry` / `admit` ゼロ）。
 
@@ -43,7 +45,7 @@
 | `NecSuf.conj_pow_of_inv` / `conj_partialSum_of_inv` / `conj_series_limit_of_inv` | `uv = vu = 1` の下で `us^kv = (usv)^k`、部分和の共役、`x ↦ uxv` の連続性と極限の一意性から `u e v = e'` | `constant_c_value_even_sector` Step 2 |
 | `NecSuf.isInternal_range_matrix_proj` / `exists_eigenBasis_of_matrix_proj` / `exists_conj_diagonal_of_matrix_proj` | 上記の行列版（**対角化可能性**: `P P' = P' P = 1` かつ `P' A P = diagonal Λ`） | 同 Step 4 の結論 |
 
-### 具体版（`Ising2D`, `Ising2D.FermiSetup`）
+### 具体版（`Ising2D`）
 
 この表の人手証明のラベルのうち本文に無いものは、参照用ノート `integer_momentum_route_not_adopted.ts` へ退避した整数運動量の経路のものである（退避の記録はノートの各ブロックの冒頭にある）。
 
@@ -63,40 +65,7 @@
 | `isCompl_range_ker_of_idempotent` | `Q^2 = Q ⇒ ℂ^n = im Q ⊕ ker Q`（上の鎖から組み立てる） | 同 Step 1 |
 | `idempotent_mulVec_of_eq_mulVec`（4 行）/ `idempotentAdaptedBasis`・`idempotentAdaptedBasis_mem_range`・`idempotentAdaptedBasis_mem_ker` / `idempotentDiag` / `idempotent_mul_columns_eq`（11 行） | `v = Qx ⇒ Qv = v`、基底 `v_1,…,v_n`、`D`、`QP = PD` | 同 Step 2 |
 | `matrix_of_basis_columns_has_inverse`（`SubspacesBasesAndDimension.lean`）/ `trace_similarity_invariant_of_columns`（5 行） | `P'P = PP' = I` なる `P'`、行と列の添字の型が違う `P` での (4) | 同 Step 3、`trace_basic_properties` (4) |
-| `trace_one_tensorPow`（`RoutesNotAdopted/IntegerMomentum/ClaimJointEigenspaceDecomposition.lean`） | `tr(I) = 2^M` | `trace_of_number_operator_product` の `k=0` |
 | `eq_zero_of_add_self_eq_zero_tensorPow` | `x+x=0 → x=0`（`Mat(2^M,ℂ)`。定義は数学的道具の `MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimTensorPowZeroMatrixProductAndSumEquations.lean` にあり、ここから使う） | `number_operator_idempotent` (1) の「`2≠0`」 |
-| `FermiSetup`（`DefinitionNumberOperator.lean`） | 原文 `def_number_operator` の設定（`𝓘`, 分枝 `t`） | `def_number_operator` |
-| `FermiSetup.nOp` | `n_μ = ψ_μ^† ψ_{-μ}` | `def_number_operator` |
-| `FermiSetup.acomm_cre_cre` / `acomm_ann_ann` / `acomm_cre_ann` | `𝓘` 上の CAR（`δ^M` が Kronecker `δ_{μν}` になる） | `anticommutator_of_psi` の制限 |
-| `FermiSetup.cre_sq` / `ann_sq` | `(ψ^†)^2 = 0`, `(ψ)^2 = 0` | `number_operator_idempotent` (1) |
-| `FermiSetup.ann_mul_cre` | `ψ_{-μ}ψ_μ^† = I - n_μ` | 同 (2) |
-| `FermiSetup.nOp_mul_self` | `n_μ^2 = n_μ` | 同 (3) |
-| `FermiSetup.commute_cre_nOp` / `commute_ann_nOp` | `ψ_μ^†, ψ_{-μ}` は `n_ν` と可換 | `number_operators_commute` (1) |
-| `FermiSetup.commute_nOp_nOp` | `n_μ n_ν = n_ν n_μ` | 同 (2) |
-| `FermiSetup.numFactor`（`ClaimJointEigenspaceDecomposition.lean`） | `R_μ^{(e)}`（`R^{(1)} = n_μ`, `R^{(0)} = I - n_μ`） | `trace_of_number_operator_product` の記号 |
-| `FermiSetup.QprojOn` | `∏_{μ∈s} R_μ^{(e_μ)}`（`s ⊆ 𝓘`） | 同 |
-| `FermiSetup.trace_nOp_mul_QprojOn_eq` / `two_mul_trace_nOp_mul_QprojOn` / `trace_nOp_mul_QprojOn` / `trace_QprojOn` | 帰納段階の鎖と `tr(R_{μ_1}^{(e_1)}⋯R_{μ_k}^{(e_k)}) = 2^{M-k}` | `trace_of_number_operator_product` |
-| `FermiSetup.Qproj` / `Qproj'` | `Q_ε`（`Finset` 版 / `ε : 𝓘 → Bool` 版） | `joint_eigenspace_decomposition` |
-| `FermiSetup.numFactor_mul_self` / `numFactor_mul_numFactor_of_ne` / `nOp_add_one_sub_nOp` / `commute_numFactor` | Step 0 の冪等性・直交性・`R^{(1)} + R^{(0)} = I`・可換性 | 同 Step 0 |
-| `FermiSetup.Qproj_mul_self` / `Qproj_mul_Qproj_of_ne` | (1) | 同 (1) |
-| `FermiSetup.sum_Qproj` | `∑_ε Q_ε = I` | 同 (2) |
-| `FermiSetup.nOp_mul_Qproj` | `n_ν Q_ε = ε_ν Q_ε` | 同 (3) |
-| `FermiSetup.QprojOn_empty_expand` / `sum_powerset_neg_one_pow_mul_two_pow` / `trace_Qproj` | `∏(I - n_μ)` の展開、二項定理の計算、`tr(Q_ε) = 2^{M-m}` | 同 (4) |
-| `FermiSetup.finrank_range_Qproj` | `dim im Q_ε = 2^{M-m}` | 同 (4) 後半 |
-| `FermiSetup.card_I_le` | `m ≤ M` | 同（`2^{M-m}` が書けることの根拠） |
-| `FermiSetup.sum_Qproj_mulVec` / `eq_zero_of_sum_eq_zero` | 直和分解（張ること・直和性） | 同 (5) Step 5 |
-| `FermiSetup.Xop` / `Vprime` / `gval`（`ClaimEigenvaluesAndTraceOfVprime.lean`） | `X`, `V' = exp(X)`, `g(ε)` | `def_number_operator`, `def_Vprime` |
-| `FermiSetup.Xop_mul_Qproj` | `X Q_ε = g(ε) Q_ε` | `eigenvalues_of_Vprime` Step 1 |
-| `FermiSetup.Xop_pow_mul_Qproj` | `X^k Q_ε = g(ε)^k Q_ε` | 同 Step 2 |
-| `FermiSetup.partialExpSum` / `partialExpSum_mul_Qproj` | `E_K := Σ_{k=0}^{K} X^k/k!`、`E_K Q_ε = (Σ_{k=0}^{K} g(ε)^k/k!) Q_ε` | 同 Step 3 前半 |
-| `FermiSetup.matrix_mul_right_tendsto_of_tensorPow` / `smul_matrix_tendsto_of_tensorPow` | `matrix_multiplication_continuity`・`scalar_sequence_times_matrix_converges` の `Mat(2^M, ℂ)` の場合 | 同 Step 3 後半が引く |
-| `FermiSetup.Vprime_mul_Qproj` | `V' Q_ε = e^{g(ε)} Q_ε` | 同 Step 3 |
-| `FermiSetup.Vprime_mulVec_of_mem_range` | `im Q_ε` の元は固有ベクトル | 同 Step 4 |
-| `FermiSetup.Vprime_mul_Vprime_neg` / `Vprime_neg_mul_Vprime` | `V'^{-1} = exp(-X)` | `trace_of_Vprime` Step 1 |
-| `FermiSetup.sum_exp_gval` | `∑_ε e^{g(ε)} = ∏_μ 2cosh(γ_μ/2)` | 同 Step 3 |
-| `FermiSetup.trace_Vprime` | `tr(V') = 2^{M-m}∏ 2cosh(γ_μ/2)` | 同 Step 2〜3 |
-| `FermiSetup.trace_Vprime_inv` | `tr(V'^{-1}) = tr(V')` | 同 Step 4 |
-| `FermiSetup.trace_Vprime_pos` | `tr(V') > 0` | 同 Step 5 |
 | `pauliX/Y/Z_transpose`・`identity_matrix_two_transpose`（`PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean`） | Pauli 行列と 2 次の単位行列の転置 | `transpose_of_pauli_x`・`transpose_of_pauli_z`・`transpose_of_pauli_y`・`transpose_of_identity_matrix_of_order_two` |
 | `identity_matrix_two_hasRealEntries`・`pauliX_hasRealEntries`・`pauliZ_hasRealEntries`（`PartitionFunction/ProjectionAndJordanWigner/ClaimPauliMatricesHaveRealEntries.lean`。人手の鎖と 1 対 1） | 2 次の単位行列・`σ^x`・`σ^z` の成分はすべて実数 | `identity_matrix_of_order_two_has_real_entries`・`pauli_x_has_real_entries`・`pauli_z_has_real_entries` |
 | `pauliYReal`・`pauliY_eq_I_smul_pauliYReal`・`pauliYReal_hasRealEntries`（`PartitionFunction/ProjectionAndJordanWigner/ClaimPauliMatricesHaveRealEntries.lean`。人手の鎖と 1 対 1） | `σ^y` の実の因子 `R^y`、`σ^y = iR^y`、`R^y` の成分はすべて実数 | `def_real_factor_of_pauli_y`・`pauli_y_is_i_times_real_factor`・`real_factor_of_pauli_y_has_real_entries` |
@@ -114,17 +83,15 @@
 | `matrix_mul_hasRealEntries`（`MathematicalTools/KroneckerProductAndMultiFactorBasis/ClaimProductOfRealEntryMatricesHasRealEntries.lean`。人手の鎖と 1 対 1。必要十分版は `NecSuf/ProductOfClosedEntries.lean`、導出は `ClaimProductOfRealEntryMatricesFromNecSuf.lean`） | 成分がすべて実数の行列の積も成分がすべて実数 | `product_of_real_entry_matrices_has_real_entries`（`power_of_real_symmetric_complex_matrix_is_real_symmetric`・`trace_power_upper_bound`・`moment_log_convexity` が引く。`W_is_real_symmetric_positive_definite` Step 1 の `σ^z_mσ^z_{m^+}` の成分の実性でも引く予定で、書き換えは状態台帳の (r2c1b2)） |
 | `matrix_transpose_add`・`matrix_transpose_smul`・`matrix_transpose_sub`・`finite_sum_transpose_of_matrices`（`MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimTransposeOfMatrixSumsAndScalarMultiples.lean`。人手の鎖と 1 対 1。必要十分版は `NecSuf/TransposeOfMatrixSums.lean`、導出と `TensorPow M` の系は `ClaimTransposeOfMatrixSumsAndScalarMultiplesFromNecSuf.lean`） | 行列の和・スカラー倍・差・有限和の転置は、転置の和・スカラー倍・差・有限和 | `transpose_of_matrix_sum`・`transpose_of_matrix_scalar_multiple`・`transpose_of_matrix_difference`・`transpose_of_finite_sum_of_matrices`（`iH_is_real_symmetric` Step 3 の S_2・S_1^{(+)} の転置の鎖で引く） |
 | `matrix_transpose_mul_apply`・`matrix_transpose_mul`（`MathematicalTools/FiniteMatricesPauliMatricesAndCommutators/ClaimTransposeOfMatrixProduct.lean`。人手の鎖と 1 対 1。必要十分版は `NecSuf/TransposeOfMatrixProduct.lean`、導出は `ClaimTransposeOfMatrixProductFromNecSuf.lean`、`TensorPow M` での具体版 `transpose_mul_tensorPow` は `ClaimTensorPowTransposeOfMatrixSumsProductsAndScalarMultiples.lean`） | 行列の積の転置は転置を逆の順に掛けた積 | `transpose_of_matrix_product`（`W_is_real_symmetric_positive_definite` の実対称性の鎖の「転置の積の法則」に当たり、物理的な対称化転送行列の転置の補題が `Mat(2^M, ℂ)` の具体版で引く） |
-| `Z_transpose` / `Y_transpose`（`RoutesNotAdopted/IntegerMomentum/ClaimVIsPositiveDefinite.lean`） | `Z^⊤=Z`, `Y^⊤=-Y` | 同（原文には無い中間段階） |
 | `Z_conjTranspose` / `Y_conjTranspose`・`jw_conjTranspose_of_siteOp_conjTranspose_eq`・`xString_conjTranspose`・`revSiteProduct_sigmaXAt_conjTranspose`・`commute_xString_of_commute_sigmaX`・`siteOp_mul_xString`・`revSiteProduct_sigmaX_eq_xString`（`ClaimPositiveDefinite.lean`。逆順の積は `revSiteProduct`、Lean のサイト `i` の `σ^x` は `sigmaXAt`） | `Z^*=Z`, `Y^*=Y` | `check_number_operator_is_hermitian` (1) の `Z_j^*` の 5 行の鎖と 1 対 1（Y_j は σ_j^z を σ_j^y に替えた同じ計算） |
 | `S1plus_isHermitian` / `S2_isHermitian`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimVPlusInverseIsPositiveDefinite.lean`。係数の `star K = K` を `real_coefficient_of_star_eq` で `(K.re)_ℂ` に読み、`S1plus_isRealSymmetric`・`S2_isRealSymmetric` に `real_symmetric_isHermitian_tensorPow` を当てる） | `S_1^{(+)}, S_2` はエルミート | 参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避した `V_plus_inverse_is_positive_definite` の証明だけが使う補助 |
 | `S1plus_isRealSymmetric` / `S2_isRealSymmetric`（同じファイル。係数は `K_1, K_2^* ∈ ℝ`。`M_col ≥ 2`（`S_2` は `M_col ≥ 1`）では Step 3 の成分の実性 `S1plus_hasRealEntries`・`S2_hasRealEntries` と転置の鎖 `*_transpose_by_pauli_form` の組。範囲外は上の成分の計算の補助） | `S_1^{(+)}, S_2` は実対称（`MatrixIsRealSymmetric`） | `iH_is_real_symmetric` の結論 |
-| `S1_isHermitian` / `S1_transpose` / `S2_isHermitian_by_anticommutation` / `H2_transpose`（`RoutesNotAdopted/IntegerMomentum/ClaimVIsPositiveDefinite.lean`） | 反可換性による別の論法の補助（`S1_*` は境界項の係数を `η` にした一般形）。整数運動量の経路の `Vmat` だけが使う | 人手の論法ではない |
 | `MatrixIsRealSymmetric`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/DefinitionRealSymmetricComplexMatrix.lean`） / `real_symmetric_isHermitian`・`complex_conjugate_of_real_inclusion`（`ClaimRealSymmetricMatrixIsHermitian.lean`。人手の鎖と 1 対 1（`Fin n` の添字）。`Mat(2^M, ℂ)` の版 `real_symmetric_isHermitian_tensorPow` は `ν^{-1}` で番号へ移して導く。必要十分版は `NecSuf/HermitianOfStarFixedSymmetricEntries.lean`、導出は `ClaimRealSymmetricMatrixIsHermitianFromNecSuf.lean`） | 成分がすべて実数で転置で不変な複素行列（実対称）はエルミート、`\overline{r_ℂ} = r_ℂ` | `def_real_symmetric_complex_matrix`・`real_symmetric_matrix_is_hermitian`・`complex_conjugate_of_real_inclusion` |
 | `hermitian_and_transpose_invariant_matrix_is_real_symmetric`（`Fin n` の行列）・`exists_real_of_star_eq`・`hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow`（`Mat(2^M, ℂ)` の版。`ν^{-1}` で番号へ移して導く）（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimHermitianAndTransposeInvariantMatrixIsRealSymmetric.lean`。人手の鎖と 1 対 1。必要十分版は `NecSuf/StarFixedEntriesOfHermitianSymmetric.lean` の `star_fixed_entries_of_hermitian_symmetric`、導出は `ClaimHermitianAndTransposeInvariantMatrixIsRealSymmetricFromNecSuf.lean`） | `A^* = A` かつ `A^⊤ = A` なら `A` は実対称 | `hermitian_and_transpose_invariant_matrix_is_real_symmetric` |
 | `matrix_conjTranspose_mul` / `matrix_conjTranspose_add_smul` / `matrix_conjTranspose_norm` / `matrix_conjTranspose_tendsto`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimStarPreservesNormAndLimits.lean`。人手の鎖と 1 対 1。必要十分版は `NecSuf/StarPreservesNormAndLimits.lean` の `conjTranspose_mul_matrix'`・`conjTranspose_add_smul_matrix'`・`conjTranspose_norm'`・`conjTranspose_tendsto'`、`Mat(2^M,ℂ)` の (1) の具体版 `conjTranspose_mul_tensorPow`・`conjTranspose_add_smul_tensorPow` は `ClaimTensorPowStarOfProductAndLinearCombination.lean`、(3) の具体版 `conjTranspose_tendsto_tensorPow` は `ClaimTensorPowStarPreservesNormAndLimits.lean`、導出は `ClaimStarPreservesNormAndLimitsFromNecSuf.lean`） | `(AB)^* = B^*A^*`、`(αA + βB)^* = \overline{α}A^* + \overline{β}B^*`、`‖A^*‖ = ‖A‖`、`A_N → A` なら `A_N^* → A^*` | `star_preserves_norm_and_limits` |
 | `matrix_transpose_norm` / `matrix_transpose_tendsto`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimTransposePreservesMatrixNormAndLimits.lean`。人手の鎖と 1 対 1。必要十分版は `NecSuf/TransposePreservesMatrixNormAndLimits.lean` の `transpose_norm'`・`transpose_tendsto'`、導出は `ClaimTransposePreservesMatrixNormAndLimitsFromNecSuf.lean`） | `‖A^⊤‖ = ‖A‖` と、`A_N → A` なら `A_N^⊤ → A^⊤` | `transpose_preserves_matrix_norm` / `transpose_preserves_matrix_limits` |
 | `matExp_transpose_of_transpose_eq`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimExpOfSymmetricIsSymmetric.lean`。人手の鎖と 1 対 1。必要十分版は `NecSuf/SeriesOfSymmetricIsSymmetric.lean` の `limit_transpose_of_transpose_eq'` ほか、導出は `ClaimExpOfSymmetricIsSymmetricFromNecSuf.lean`） | `S^⊤ = S` なら `exp(S)^⊤ = exp(S)` | `exp_of_symmetric_is_symmetric` |
-| `matExp_conjTranspose_of_conjTranspose_eq`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimExpOfHermitianIsHermitian.lean`。人手の鎖と 1 対 1。冒頭の `I^* = I` は `identity_matrix_is_positive_definite` のエルミート性の 5 行を `identity_conjTranspose_tensorPow` に置いた。必要十分版は `NecSuf/SeriesOfHermitianIsHermitian.lean` の `limit_conjTranspose_of_conjTranspose_eq'` ほか、導出は `ClaimExpOfHermitianIsHermitianFromNecSuf.lean`。使う側の `posDef_exp_of_isHermitian`（`T^* = T`）と `exp_of_real_symmetric_is_real_symmetric` はこれを引く。`Vmat_posDef`・`VPlus_posDef`・`VPlusInv_posDef` の `B^* = B` は、人手どおり `posDef_exp_of_isHermitian` の正定値性から読む（mathlib の `Matrix.IsHermitian.exp` は使っていない）） | `S^* = S` なら `exp(S)^* = exp(S)` | `exp_of_hermitian_is_hermitian` |
+| `matExp_conjTranspose_of_conjTranspose_eq`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimExpOfHermitianIsHermitian.lean`。人手の鎖と 1 対 1。冒頭の `I^* = I` は `identity_matrix_is_positive_definite` のエルミート性の 5 行を `identity_conjTranspose_tensorPow` に置いた。必要十分版は `NecSuf/SeriesOfHermitianIsHermitian.lean` の `limit_conjTranspose_of_conjTranspose_eq'` ほか、導出は `ClaimExpOfHermitianIsHermitianFromNecSuf.lean`。使う側の `posDef_exp_of_isHermitian`（`T^* = T`）と `exp_of_real_symmetric_is_real_symmetric` はこれを引く。`VPlus_posDef`・`VPlusInv_posDef` の `B^* = B` は、人手どおり `posDef_exp_of_isHermitian` の正定値性から読む（mathlib の `Matrix.IsHermitian.exp` は使っていない）） | `S^* = S` なら `exp(S)^* = exp(S)` | `exp_of_hermitian_is_hermitian` |
 | `exp_of_real_symmetric_is_real_symmetric`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimExpOfRealSymmetricIsRealSymmetric.lean`。`TensorPow M` で述べる。人手の 4 行は `real_symmetric_isHermitian_tensorPow`・`MatrixIsRealSymmetric` の第 2 成分・`matExp_conjTranspose_of_conjTranspose_eq`・`matExp_transpose_of_transpose_eq`、結論は `hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow` と 1 対 1。既存の主張を並べるだけなので必要十分版は置かない。使う側は `PhysicalPartitionFunctionSandwich.lean` の `physicalV1halfC_isRealSymmetric`・`expS2C_isRealSymmetric`） | 実対称な複素行列の `exp` は実対称 | `exp_of_real_symmetric_is_real_symmetric` |
 | `power_of_real_symmetric_complex_matrix_is_real_symmetric`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimPowerOfRealSymmetricComplexMatrixIsRealSymmetric.lean`。`TensorPow M` で述べる。準備の 4 行は `matrix_pow_one_eq_self_tensorPow`、`p = 0` は `identity_matrix_entry_cases_tensorPow`・`identity_matrix_hasRealEntries_tensorPow`・`identity_matrix_isRealSymmetric_tensorPow`、`p + 1` の転置の 11 行は `matrix_pow_succ_transpose_apply_tensorPow` と 1 対 1。必要十分版は `NecSuf/PowerOfSymmetricMatrixWithClosedEntries.lean` の `pow_entries_mem_and_transpose_eq'`、導出は `ClaimPowerOfRealSymmetricComplexMatrixIsRealSymmetricFromNecSuf.lean`。使う側は `trace_power_upper_bound` の【冪の対称性】（具体版はまだ無い）） | 実対称な複素行列の冪は実対称 | `power_of_real_symmetric_complex_matrix_is_real_symmetric` |
 | `conjugate_bilinear_value_of_positive_real_multiple` / `positive_real_multiple_preserves_positive_definite`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimPositiveRealMultiplePreservesPositiveDefinite.lean`。人手の鎖と 1 対 1。必要十分版は `NecSuf/PositiveMultiplePreservesPositiveDefinite.lean`、導出は `ClaimPositiveRealMultiplePreservesPositiveDefiniteFromNecSuf.lean`。`Mat(2^M, ℂ)` の場合の具体版 `positive_real_multiple_preserves_positive_definite_tensorPow` は `ClaimTensorPowPositiveDefiniteCongruenceRealMultipleAndTrace.lean`） | 正値性の 13 行の鎖 `x^*(α_ℂA)x = (αr)_ℂ`、正定値の正実数倍は正定値 | `positive_real_multiple_preserves_positive_definite` |
@@ -132,7 +99,6 @@
 | `conjugateBilinearValue` / `IsPositiveDefiniteTensorPow` / `standardBasisVec_ne_zero` / `star_kroneckerDelta` / `kroneckerDelta_comm` / `conjugate_bilinear_value_basis_eq_diag` / `trace_of_positive_definite_is_positive`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimTraceOfPositiveDefiniteIsPositive.lean`。人手の鎖と 1 対 1。必要十分版は `NecSuf/TraceOfPositiveDefinite.lean`。`Mat(2^M, ℂ)` の場合の具体版 `trace_of_positive_definite_is_positive_tensorPow` と、正定値を番号 ν^{-1} で読んだ `Fin n` の行列の正定値にする補題 `isPositiveDefiniteTensorPow_iff_by_kronecker_numbering` は `ClaimTensorPowPositiveDefiniteCongruenceRealMultipleAndTrace.lean`） | `x^*Ay` の式、正定値の述語（添字 `Conf M`）、`b^{(k)*}Ab^{(k)} = A_{kk}`、正定値行列のトレースは正 | `def_conjugate_bilinear_value`、`def_hermitian_positive_definite`、`trace_of_positive_definite_is_positive` |
 | `conjugate_bilinear_value_of_congruence` / `conjTranspose_conjTranspose_apply`・`conjTranspose_conjTranspose_eq` / `mulVec_zero_apply`・`mulVec_zero_eq` / `congruence_isHermitian` / `mulVec_ne_zero_of_left_inverse` / `congruence_preserves_positive_definite`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimCongruencePreservesPositiveDefinite.lean`。人手の鎖と 1 対 1。必要十分版は `NecSuf/CongruencePreservesPositiveDefinite.lean`、`Mat(2^M, ℂ)` の場合の具体版 `congruence_preserves_positive_definite_tensorPow` は `ClaimTensorPowPositiveDefiniteCongruenceRealMultipleAndTrace.lean`、導出は `ClaimCongruencePreservesPositiveDefiniteFromNecSuf.lean`） | `x^*(B^*(AB))y = (Bx)^*A(By)`、準備の `(B^*)^* = B`・`B'0 = 0`、エルミート性の鎖、`B'B = I` なら `Bx ≠ 0`、`B^*(AB)` は正定値 | `conjugate_bilinear_value_of_congruence`、`congruence_preserves_positive_definite` |
 | `real_multiple_isHermitian`（`MathematicalTools/TraceConjugateTransposeAndPositiveDefiniteness/ClaimRealMultipleOfHermitianIsHermitian.lean`。人手の鎖と 1 対 1（`Fin n` の添字）。`Mat(2^M, ℂ)` の版 `real_multiple_isHermitian_tensorPow` は `ν^{-1}` で番号へ移して導く。必要十分版は `NecSuf/StarFixedScalarMultipleOfHermitian.lean`、導出 `real_multiple_isHermitian_of_necSuf` は `ClaimRealMultipleOfHermitianIsHermitianFromNecSuf.lean`） | `α ∈ ℝ`、`A^* = A` なら `(α_ℂA)^* = α_ℂA` | `real_multiple_of_hermitian_is_hermitian` |
-| `Vmat` / `Vmat_posDef` / `trace_Vmat_pos`（`RoutesNotAdopted/IntegerMomentum/ClaimVIsPositiveDefinite.lean`） | `V` の定義・正定値性・`tr(V) > 0` | `V_is_positive_definite` |
 | `eFlipFam` / `Eflip` / `Fflip` / `Uflip` / `UflipInv` / `eFlipFam_mul_self` / `Fflip_mul_self` / `Eflip_mul_self` / `Uflip_mul_inv` / `UflipInv_mul` | `E_m`・`E = E_1⊠⋯⊠E_M`・`F = σ^z⊠⋯⊠σ^z`・`U = EF`・`U^{-1} = FE`、`E_mE_m = I`・`FF = I`・`EE = I`（人手の鎖と 1 対 1）、`U` の可逆性（`def_invertible_elements_of_R` (ii) の証明の鎖を `g_1 = E`・`g_2 = F` で） | `sign_flip_conjugation` の定義と Step 0 |
 | `siteProd_conj_siteOp` / `siteProd_update_conj_eq_siteOp` / `siteProd_update_eFlipFam_conj_of_odd` / `Fflip_conj_siteOp` / `Eflip_conj_siteOp_of_even` / `Eflip_conj_siteOp_of_odd` / `Fflip_conj_sigmaX` / `Fflip_conj_sigmaY` / `Fflip_conj_sigmaZ` / `Eflip_conj_sigmaX_of_even` / `Eflip_conj_sigmaY_of_even` / `Eflip_conj_sigmaZ_of_even` | `(Wσ_k^a)W = I⊠⋯⊠((W_kσ^a)W_k)⊠⋯⊠I`、`I⊠⋯⊠((σ^pσ^a)σ^p)⊠⋯⊠I = (σ_k^pσ_k^a)σ_k^p`、`k` 偶数の `E` の鎖、`F`・`E` による共役の鎖の全体（人手の鎖と 1 対 1。Lean の添字 `(k : ℕ)` 偶数が人手の `k` 奇数） | 同 Step 1 の `W` の鎖と `F`・`E` による共役の鎖の 1 行目 |
 | `Eflip_conj_sigmaX_of_odd` / `Eflip_conj_sigmaY_of_odd` / `Eflip_conj_sigmaZ_of_odd` | `E` による共役の第 1 式（人手の `k` 偶数）を `a = x, y, z` で | 同 Step 1 の `E` による共役の鎖 |
@@ -144,46 +110,12 @@
 | `Uflip_conj_YZ` / `Uflip_conj_ZY` / `Uflip_conj_H1plus` / `Uflip_conj_H2` / `Uflip_conj_S1plus` / `Uflip_conj_S2` | `U(Y_jZ_k)U^{-1} = -(Y_jZ_k)`・`U(Z_jY_j)U^{-1} = -(Z_jY_j)`（Step 3 の項の鎖）、`U H U^{-1} = -H`, `U S U^{-1} = -S`（`H = H_1^{(+)}, H_2`。`Uflip_conj_H1plus` は `M = r + 2` で人手の `H_1^{(+)}` の鎖の 9 行と 1 対 1（両端は `H1plus_eq_sub`）、`Uflip_conj_H2` は人手の `H_2` の鎖の 7 行と 1 対 1。`Uflip_conj_S1plus` は主張の「`U` は可逆」（Step 0）も連言に持つ。`Uflip_conj_S1plus`・`Uflip_conj_S2` の鎖の両端は `iH_is_real_symmetric` の置き方 `S1plusMat`・`S2Mat` を開く段。`Uflip_conj_H1` / `Uflip_conj_S1` は補助の一般形） | `sign_flip_conjugation` |
 | `Uflip_conj_pow` / `Uflip_conj_expPartialSum` | 正則な `B` について `BS^kB^{-1} = (BSB^{-1})^k`、部分和の共役 `B s_n(S) B^{-1} = s_n(BSB^{-1})` | `conjugation_commutes_with_matrix_exp` Step 1・Step 2 |
 | `Uflip_conj_matExp` | 正則な `B` について `B exp(S) B^{-1} = exp(BSB^{-1})`（部分和の共役・ノルム評価による極限との交換・極限の一意性。`constant_c_value` Step 2 は `B → U`） | `conjugation_commutes_with_matrix_exp` |
-| `VmatInv` / `Vmat_mul_VmatInv` / `VmatInv_mul_Vmat`（`ClaimConstantCAndEigenvaluesOfV.lean`） | `V^{-1}` の明示形 | `V_is_positive_definite` Step 4 |
-| `tauTrace` / `trace_Vmat` / `trace_VmatInv` | `τ`, `tr(V) = (2s_2)^{M/2}τ`, `tr(V^{-1}) = (2s_2)^{-M/2}τ` | `constant_c_value` Step 1 |
-| `trace_exp_neg_eq_tau` | `tr(exp(-S_1)exp(-S_2)) = τ` | 同 Step 2 |
-| `constant_c_value` | **`c = (2 sinh 2K_2)^{M/2}`** | `constant_c_value` |
-| `bigLambda` / `Vmat_mul_Qproj` | `Λ_ε` と **`V Q_ε = Λ_ε Q_ε`** | `eigenvalues_of_V` (1) |
-| `bigLambda_pos` | `Λ_ε > 0` | 同 (2) |
-| `bigLambda_le_max` / `bigLambda_min_le` | `Λ_max` は全 `ε_μ=1`、`Λ_min` は全 `ε_μ=0` | 同 (2) |
-| `bigLambda_max_mul_min` | `Λ_max Λ_min = (2 sinh 2K_2)^M` | 同 |
-| `FermiSetup.isInternal_range_Qproj_of_necSuf`（導出） | **`ℂ^{2^M} = ⊕_ε im Q_ε`（内部直和）** | `joint_eigenspace_decomposition` (5) |
-| `FermiSetup.iSup_range_Qproj_eq_top_of_necSuf` / `iSupIndep_range_Qproj_of_necSuf`（導出） | 同 (5) を `Submodule` の言葉で分けて述べた版 | 同 (5) |
-| `FermiSetup.exists_eigenBasis_Vprime_of_necSuf`（導出） | **`V'` の固有ベクトルからなる基底が取れ、表現行列は対角行列** | `eigenvalues_of_Vprime`（対角化可能） |
-| `FermiSetup.exists_conj_diagonal_Vprime_of_necSuf`（導出） | **`P' V' P = diagonal Λ`（`P` は可逆）** | 同 |
-| `FermiSetup.exists_conj_diagonal_Vmat_of_necSuf`（導出） | **`V = cV'` を仮定した `V` の対角化** | `eigenvalues_of_V`（対角化可能） |
 
 ---
 
 ## 2. 2 本立ての対応表と「必要十分版で判明した本質」
 
-この表の人手証明のラベルのうち本文に無いものは、参照用ノート `integer_momentum_route_not_adopted.ts` へ退避した整数運動量の経路のものである（退避の記録はノートの各ブロックの冒頭にある）。
-
-| 人手証明のラベル | 具体版 | 必要十分版 |
-| --- | --- | --- |
-| `def_number_operator` | `Ising2D.FermiSetup.nOp`（`Mat(2^M,ℂ)`） | `Ising2D.NecSuf.num`（任意の環、任意の添字型。この行と次の 2 行の特殊化は導出 `DefinitionNumberOperatorFromNecSuf.lean` の `*_of_necSuf`） |
-| `number_operator_idempotent` | `FermiSetup.cre_sq` / `ann_sq` / `ann_mul_cre` / `nOp_mul_self` | `NecSuf.sq_eq_zero_of_acomm_self` / `ann_mul_cre` / `num_mul_num` |
-| `number_operators_commute` | `FermiSetup.commute_cre_nOp` / `commute_ann_nOp` / `nOp_mul_nOp_of_ne`（`commute_nOp_nOp` は `μ = ν` を足した `Commute` の形） | `NecSuf.commute_cre_num` / `commute_ann_num` / `commute_num_num` |
-| `trace_of_number_operator_product` | `FermiSetup.trace_QprojOn`（`Matrix.trace`。帰納段階の特殊化は導出の `two_mul_trace_nOp_mul_QprojOn_of_necSuf`） | `NecSuf.tau_num_mul_add_self` / `two_pow_smul_tau_projOn`（加法的かつ巡回的な汎関数） |
-| `joint_eigenspace_decomposition` (1)(2)(3)(4) | `FermiSetup.Qproj_*` / `sum_Qproj` / `nOp_mul_Qproj` / `trace_Qproj` | `NecSuf.projOn_*` / `sum_projOn` / `num_mul_projOn` / `two_pow_smul_tau_projOn`（特殊化は導出 `ClaimJointEigenspaceDecompositionFromNecSuf.lean` の `*_of_necSuf`） |
-| `eigenvalues_of_Vprime` Step 2/3 | `FermiSetup.Xop_pow_mul_Qproj` / `partialExpSum_mul_Qproj` / `Vprime_mul_Qproj` | `NecSuf.pow_mul_eq_of_mul_eq_smul` / `exp_mul_eq_of_mul_eq_smul` |
-| `joint_eigenspace_decomposition` (5) | `FermiSetup.sum_Qproj_mulVec` / `eq_zero_of_sum_eq_zero`（人手証明 Step 5 の 2 つの事実。`Submodule` の言葉で述べた特殊化は導出 `ClaimDirectSumAndDiagonalizationOfVFromNecSuf.lean` の `isInternal_range_Qproj_of_necSuf` / `iSup_range_Qproj_eq_top_of_necSuf` / `iSupIndep_range_Qproj_of_necSuf`） | `NecSuf.isInternal_range_proj` / `isInternal_range_matrix_proj`（任意の環上の加群、有限個の直交射影だけ） |
-| `eigenvalues_of_Vprime` / `eigenvalues_of_V`（対角化可能） | 具体版なし（固有関係の具体版は `FermiSetup.Vprime_mul_Qproj`。特殊化は導出 `ClaimDirectSumAndDiagonalizationOfVFromNecSuf.lean` の `exists_eigenBasis_Vprime_of_necSuf` / `exists_conj_diagonal_Vprime_of_necSuf` / `exists_conj_diagonal_Vmat_of_necSuf`） | `NecSuf.exists_eigenBasis_of_matrix_proj` / `exists_conj_diagonal_of_matrix_proj`（任意の体上の有限次元、固有関係 `f Q_ε = c_ε Q_ε` だけ） |
-
-`DefinitionNumberOperator.lean` の具体版（`def_number_operator`・`number_operator_idempotent`・`number_operators_commute`）は
-ノートの人手の鎖を `TensorPow M` の具体版の法則でたどり、必要十分版の特殊化であることは導出
-`DefinitionNumberOperatorFromNecSuf.lean`（`*_of_necSuf`）だけが述べる。
-`ClaimJointEigenspaceDecomposition.lean` の具体版（`trace_of_number_operator_product`・`joint_eigenspace_decomposition` (1)〜(4)）も
-ノートの人手の鎖を `TensorPow M` の具体版の法則でたどり、必要十分版の特殊化であることは導出
-`ClaimJointEigenspaceDecompositionFromNecSuf.lean`（`*_of_necSuf`）だけが述べる。
-`ClaimEigenvaluesAndTraceOfVprime.lean` は、`eigenvalues_of_Vprime` の Step 2 の帰納法と Step 3 の部分和の極限の鎖
-（`Xop_pow_mul_Qproj`・`partialExpSum_mul_Qproj`・`Vprime_mul_Qproj`）をノートどおり `TensorPow M` の具体版の法則でたどり、
-必要十分版も導出も直接は import しない。Step 1・Step 4 と `trace_of_Vprime` は、ノートの行と 1 対 1 の鎖にはしていない。
+必要十分版 `NecSuf/NumberOperator.lean`・`NecSuf/JointEigenspace.lean`・`NecSuf/JointEigenspaceDecomposition.lean` は、整数運動量の経路の具体版と導出を 2026-12-11 に削除したので、具体版との対応を持たない。下の「必要十分版で判明した本質」はその必要十分版について述べる。
 
 ### 必要十分版で判明した本質
 
@@ -239,16 +171,7 @@
 
 ## 3. 形式化できなかった主張とその理由
 
-この表の人手証明のラベルのうち本文に無いものは、参照用ノート `integer_momentum_route_not_adopted.ts` へ退避した整数運動量の経路のものである（退避の記録はノートの各ブロックの冒頭にある）。
-
-| 原文の主張 | 状況 | 理由 |
-| --- | --- | --- |
-| `joint_eigenspace_decomposition` (5) の `DirectSum.IsInternal` 形 | **導出として形式化した** | 導出 `Ising2D.FermiSetup.isInternal_range_Qproj_of_necSuf`（`RoutesNotAdopted/IntegerMomentum/ClaimDirectSumAndDiagonalizationOfVFromNecSuf.lean`）。必要十分版 `Ising2D.NecSuf.isInternal_range_matrix_proj`（`NecSuf/JointEigenspaceDecomposition.lean`）の特殊化。人手証明 Step 5 の 2 つの事実（`x = ∑_ε Q_ε x` / 直和性）の具体版は `sum_Qproj_mulVec` / `eq_zero_of_sum_eq_zero` にあり、`Submodule` の言葉で述べた特殊化が導出の `iSup_range_Qproj_eq_top_of_necSuf` / `iSupIndep_range_Qproj_of_necSuf` である |
-| `eigenvalues_of_Vprime` / `eigenvalues_of_V` の「`V'`（`V`）は対角化可能」 | **導出として形式化した。具体版は置いていない** | 導出 `Ising2D.FermiSetup.exists_eigenBasis_Vprime_of_necSuf`（固有ベクトルからなる基底 `b` と `LinearMap.toMatrix b b V' = diagonal Λ`）、`exists_conj_diagonal_Vprime_of_necSuf`（`P' V' P = diagonal Λ`, `P P' = P' P = 1`）、`exists_conj_diagonal_Vmat_of_necSuf`（`V = cV'` を仮定した `V` 版）。ノートの Step 4（各 `im Q_ε` の基底を合わせる段）の具体版は無い。いずれも必要十分版 `Ising2D.NecSuf.exists_eigenBasis_of_matrix_proj` / `exists_conj_diagonal_of_matrix_proj` の特殊化 |
-| `γ(θ_μ) = arccosh(γ_1(θ_μ))` であること | **仮定として受け取った** | mathlib に `Real.arccosh` が無い（`lean/README.md`「mathlib に無いことが分かっているもの」に既出）。本章が `γ` について使うのは `γ(θ_μ) ≥ 0` だけなので、非負実数の族 `g : 𝓘 → ℝ` として受け取っている |
-| `V_eq_Vprime`（008 章、「ある `c ∈ ℂ^×` が存在して `V = cV'`」） | **仮定として受け取った** | 008 章の内容で本リポジトリでは未形式化。`constant_c_value` の仮定 `hVeq : Vmat = c • Vprime` として明示 |
-| `gamma_2_theta_integer_momentum_nonzero` による `𝓘` の同定（`𝓘 = {1,…,M}` または `{1,…,M-1}`） | **仮定として受け取った** | 008 章の内容（`Ising2D.gamma2_eq_zero_iff` として形式化済み）。009 章では「`{1,…,M}` に含まれ、そこで `γ_2(θ_μ) ≠ 0` となる有限集合 `I`」として `FermiSetup` の仮定に置いた |
-| `ψ` の平方根の分枝の一意性 | **仮定として受け取った** | 008 章で既に指摘済みの**原文の穴**。`FermiSetup.hbr` として明示（`docs/tasks/2026-07_lean-ch009-013/001_...md` (2) 参照） |
+この章の主張のうち、削除した整数運動量の経路の具体版が仮定として受け取っていたもの（`arccosh` による `γ` の定義、`V = cV'`、`𝓘` の同定、平方根の分枝）は、具体版の削除に伴って Lean のどこにも現れなくなった。人手証明の側の問題は次の節に残す。
 
 ---
 

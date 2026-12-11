@@ -6,11 +6,11 @@
 （リポジトリ直下の `README.md` 4 節）。
 
 対応する人手証明（具体版は下記のファイルにあり、本ファイルの必要十分版からの特殊化として
-`Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimAnticommutatorPsiFromNecSuf.lean` で導出される）:
+削除した整数運動量の経路の記録 `ClaimAnticommutatorPsiFromNecSuf` で導出される）:
 
 | 人手証明のラベル | 具体版（複素行列） |
 | --- | --- |
-| `<anticommutator_of_psi>` | `Ising2D/RoutesNotAdopted/IntegerMomentum/DefinitionFermiPsi.lean` |
+| `<anticommutator_of_psi>` | 削除した整数運動量の経路の記録 `DefinitionFermiPsi` |
 | （係数の由来）`<def_fermi>` | 同上 |
 
 ## 必要十分版が何を明らかにするか

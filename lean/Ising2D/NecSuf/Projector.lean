@@ -4,10 +4,8 @@
 対応する人手証明のラベル: **`epsilon_projector_properties`** / **`symmetrized_transfer_matrix_on_sectors`**
 （具体版は `Ising2D/PartitionFunction/ProjectionAndJordanWigner/ClaimEpsilonProjectors.lean` と
 `Ising2D/PartitionFunction/ProjectionAndJordanWigner/PhysicalSymTransferBridge.lean`）。
-本文から参照用ノート `structured-latex/notes/minus_sector_not_adopted.ts` へ退避した
-`sector_replacement_of_V1` / `sector_replacement_pow` / `partition_function_sector_decomposition` の
-形式化の記録（`Ising2D/RoutesNotAdopted/MinusSector/ClaimSectorReplacementOfV1.lean`,
-`Ising2D/RoutesNotAdopted/MinusSector/ClaimPartitionFunctionSectorDecomposition.lean`）も本ファイルを使う。
+セクター上での因子の置き換えの冪 `pow_mul_proj` と対称形の解消 `mul_pow_conj_left` には、具体版からの導出が無い
+（`(−)` セクターの本文の具体版 `EigenvalueProblem/MinusSectorDiagonalization/` は本ファイルを使わない）。
 
 ## この主張に本質的に効いている構造は何か
 
@@ -19,11 +17,11 @@ Lean で抽象化してみると、効いているのは次だけである。
   `e * e = 1` と、係数環で `2` が可逆であることだけ。`ε` が Pauli 行列の積であることも、
   行列であることも、複素数であることも、環が可換であることも効いていない
   （**任意の環 + `Invertible 2`**）。
-* **セクター上の置き換えの冪（`sector_replacement_pow`）**: 効いているのは
+* **セクター上の置き換えの冪（`pow_mul_proj`）**: 効いているのは
   「`P` が冪等」「`P` が `a, b, a'` と可換」「`a P = a' P`」の 3 点だけで、
   `P` が `(1 ± e)/2` の形であることすら使わない。つまり「偶奇セクター」という言葉が
   持つ情報のうち、この段で実際に使われているのは**冪等元と可換性**だけである。
-* **対称形の分解（`partition_function_sector_decomposition` の Step 3）**:
+* **対称形の分解（`mul_pow_conj_left`）**:
   `B (B V B)^n = (B B V)^n B` は結合律だけで成り立つ
   （原文が「結合法則で括り直すだけ」と書いているとおり）。
 * **射影後の対称形における因子の置き換え（`symmetrized_transfer_matrix_on_sectors`）**:
@@ -98,7 +96,7 @@ end Projector
 
 /-! ## セクター上での因子の置き換え -/
 
-/-- **ノートへ退避した `sector_replacement_pow` の必要十分版（形式化の記録）。**
+/-- **セクター上での因子の置き換えの冪。**
 
 冪等元 `P` が `a, b, a'` と可換で `a P = a' P` なら `(a b)^n P = (a' b)^n P`。 -/
 theorem pow_mul_proj {P a b a' : R} (hP : P * P = P)
@@ -153,7 +151,7 @@ theorem sandwich_mul_proj_eq {B C V P : S} (hBP : B * P = C * P)
 
 end SymmetricSectorReplacement
 
-/-- **`(B V B)^n` の対称形の解消**（原文 `partition_function_sector_decomposition` Step 3）。 -/
+/-- **`(B V B)^n` の対称形の解消**。 -/
 theorem mul_pow_conj_left (B V : R) : ∀ n : ℕ, B * (B * V * B) ^ n = (B * B * V) ^ n * B
   | 0 => by simp
   | n + 1 => by

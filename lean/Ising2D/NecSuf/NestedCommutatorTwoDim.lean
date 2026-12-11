@@ -4,9 +4,9 @@
 対応する人手証明のラベル: **`nesting_of_commutator_of_H_and_check_Z`**（本文）と
 **`nesting_of_commutator_of_H_and_Z`**（参照用ノート `integer_momentum_route_not_adopted.ts` へ退避した整数運動量の経路）。
 具体版は、前者が `EigenvalueProblem/ReductionToATheta/ClaimNestedCommutator.lean`、後者が
-`RoutesNotAdopted/IntegerMomentum/ClaimNestingCommutatorHatZHatY.lean` の `nesting_*_even` / `_odd`、
+削除した整数運動量の経路の記録 `ClaimNestingCommutatorHatZHatY` の `nesting_*_even` / `_odd`、
 具体版をこのファイルの特殊化として得る定理は、それぞれ `EigenvalueProblem/ReductionToATheta/ClaimNestedCommutatorFromNecSuf.lean` と
-`RoutesNotAdopted/IntegerMomentum/ClaimNestingCommutatorHatZHatYFromNecSuf.lean` の `nesting_*_of_necSuf` である。
+削除した整数運動量の経路の記録 `ClaimNestingCommutatorHatZHatYFromNecSuf` の `nesting_*_of_necSuf` である。
 
 ## 手順の対応
 

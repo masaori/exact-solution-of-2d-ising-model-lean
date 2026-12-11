@@ -26,54 +26,88 @@
 
 ## 形式化の状況
 
-2 つの等式は**すでに `RoutesNotAdopted/IntegerMomentum/ClaimCommutatorHAndHatZHatY.lean` で証明済み**である
-（`Ising2D.lie_H2_hatZMinus`, `Ising2D.lie_H2_hatZPlus`）。013 章の
-`why_008_applies_only_to_minus_sector` は、これに「2 つは一致しない」という
-不等式を足したものなので、本ファイルではその不等式だけを新たに証明する。
+本文の章 `eigenvalue_problem_minus_sector_diagonalization` は `hat(Z)^{(-)}`（`integerHatZ`）だけを定義し、
+`H_2` との交換関係をサイトごとの交換関係 `commutator_H2_integer_Z_site`
+（`EigenvalueProblem/MinusSectorDiagonalization/ClaimCommutatorOfHMinusAndHatZY.lean`）から出す。
+本ファイルは、`hat(Z)^{(±)}` の符号つきの定義（`DefinitionHatZHatY.lean`。`(+)` の側は本文に無い）について、
+同じサイトごとの交換関係から 2 つの等式を出し、「2 つは一致しない」という不等式を足す。
 
-なお `lie_H2_hatZPlus` の右辺（`+4 e^{-iθ_μ} Y_1`）は、008 章の原文 (5) の
-**訂正版**である（原文 (5) は符号と係数を誤っている。`RoutesNotAdopted/IntegerMomentum/ClaimCommutatorHAndHatZHatY.lean`
-の冒頭コメント参照）。013 章の本文はこの訂正後の値を採用しており、Lean と一致する。
+`lie_H2_hatZPlus_eq` の右辺（`+4 e^{-iθ_μ} Y_1`）は、008 章の原文 (5) の**訂正版**である
+（原文 (5) は符号と係数を誤っていた）。013 章の本文はこの訂正後の値を採用しており、Lean と一致する。
 -/
-import Ising2D.RoutesNotAdopted.IntegerMomentum.ClaimCommutatorHAndHatZHatY
+import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionHatZHatY
+import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimCommutatorOfHMinusAndHatZY
 
 namespace Ising2D
 
 variable {M : ℕ}
 
-/-- **原文第 1 式**: `[H_2, hat(Z)_μ^{(-)}] = -2 hat(Y)_μ`（`ClaimCommutatorHAndHatZHatY.lean` の再掲）。 -/
-theorem lie_H2_hatZMinus_eq (hM : M ≠ 0) (μ : ℤ) :
-    ⁅H2 M, hatZMinus M μ⁆ = (-2 : ℂ) • hatY M μ :=
-  lie_H2_hatZMinus hM μ
+/-- `Y_m ≠ 0`（`Y_m Y_m = I` より）。 -/
+private theorem Y_ne_zero_inWhyMinusOnly (m : Fin M) : Y m ≠ (0 : TensorPow M) := by
+  intro h
+  have h1 : Y m * Y m = 1 := Y_mul_self_from_anticomm m
+  rw [h, zero_mul] at h1
+  exact zero_ne_one h1
 
-/-- **原文第 2 式**: `[H_2, hat(Z)_μ^{(+)}] = -2 hat(Y)_μ + 4 e^{-i2πμ/M} Y_1`（`ClaimCommutatorHAndHatZHatY.lean` の再掲）。 -/
+/-- **原文第 1 式**: `[H_2, hat(Z)_μ^{(-)}] = -2 hat(Y)_μ`。サイトごとの `[H_2, Z_j] = -2 Y_j` を和へ代入する。 -/
+theorem lie_H2_hatZMinus_eq (μ : ℤ) :
+    ⁅H2 M, hatZMinus M μ⁆ = (-2 : ℂ) • hatY M μ := by
+  calc
+    ⁅H2 M, hatZMinus M μ⁆
+        = ⁅H2 M, ∑ j : Fin M, expPhase M (((j : ℕ) + 1 : ℤ) * μ) • Z j⁆ := by
+          rw [hatZMinus_eq]
+    _ = ∑ j : Fin M, expPhase M (((j : ℕ) + 1 : ℤ) * μ) • ⁅H2 M, Z j⁆ :=
+          lie_sum_smul_right' _ _ _
+    _ = ∑ j : Fin M, expPhase M (((j : ℕ) + 1 : ℤ) * μ) • ((-2 : ℂ) • Y j) := by
+          simp only [commutator_H2_integer_Z_site]
+    _ = (-2 : ℂ) • ∑ j : Fin M, expPhase M (((j : ℕ) + 1 : ℤ) * μ) • Y j := by
+          rw [Finset.smul_sum]
+          exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
+    _ = (-2 : ℂ) • hatY M μ := rfl
+
+/-- **原文第 2 式**: `[H_2, hat(Z)_μ^{(+)}] = -2 hat(Y)_μ + 4 e^{-i2πμ/M} Y_1`。
+`hat(Z)^{(+)} = hat(Z)^{(-)} - 2 e^{-i2πμ/M} Z_1`（`hatZPlus_eq_hatZMinus_sub`）に第 1 式と `[H_2, Z_1] = -2 Y_1` を当てる。 -/
 theorem lie_H2_hatZPlus_eq (hM : M ≠ 0) (μ : ℤ) :
     ⁅H2 M, hatZPlus M μ⁆
-      = (-2 : ℂ) • hatY M μ + (4 * expPhase M μ) • Y (firstSite M hM) :=
-  lie_H2_hatZPlus hM μ
+      = (-2 : ℂ) • hatY M μ + (4 * expPhase M μ) • Y (firstSite M hM) := by
+  calc
+    ⁅H2 M, hatZPlus M μ⁆
+        = ⁅H2 M, hatZMinus M μ - (2 * expPhase M μ) • Z (firstSite M hM)⁆ := by
+          rw [hatZPlus_eq_hatZMinus_sub hM]
+          rfl
+    _ = ⁅H2 M, hatZMinus M μ⁆ - (2 * expPhase M μ) • ⁅H2 M, Z (firstSite M hM)⁆ := by
+          simp only [Ring.lie_def, mul_sub, sub_mul, Algebra.mul_smul_comm,
+            Algebra.smul_mul_assoc, smul_sub]
+          abel
+    _ = (-2 : ℂ) • hatY M μ - (2 * expPhase M μ) • ((-2 : ℂ) • Y (firstSite M hM)) := by
+          rw [lie_H2_hatZMinus_eq, commutator_H2_integer_Z_site]
+    _ = (-2 : ℂ) • hatY M μ + (4 * expPhase M μ) • Y (firstSite M hM) := by
+          rw [smul_smul, sub_eq_add_neg, ← neg_smul]
+          congr 2
+          ring
 
 /-- **原文の結論**: `[H_2, hat(Z)_μ^{(+)}] ≠ -2 hat(Y)_μ`。
 
 差は `4 e^{-iθ_μ} Y_1` で、`Y_1` は `Y_1^2 = I` より `0` でなく、
 位相因子 `e^{-iθ_μ}` も `0` でないので消えない。
-したがって `commutator_of_H_and_Z_Y` (C) を土台にする 008 章以降の議論は
+したがって `(-)` の Fourier 和の交換関係を土台にする整数運動量の議論は
 `(-)` セクター専用であり、`V^{(+)}` にはそのまま適用できない。 -/
 theorem lie_H2_hatZPlus_ne_lie_H2_hatZMinus (hM : M ≠ 0) (μ : ℤ) :
     ⁅H2 M, hatZPlus M μ⁆ ≠ (-2 : ℂ) • hatY M μ := by
-  rw [lie_H2_hatZPlus hM μ]
+  rw [lie_H2_hatZPlus_eq hM μ]
   intro h
   have hz : (4 * expPhase M μ) • Y (firstSite M hM) = 0 := by
     refine add_left_cancel (a := (-2 : ℂ) • hatY M μ) ?_
     rw [add_zero]
     exact h
   rcases smul_eq_zero.1 hz with hc | hy
-  · exact (mul_ne_zero (by norm_num) (expPhase_ne_zero M μ)) hc
-  · exact Y_ne_zero _ hy
+  · exact (mul_ne_zero (by norm_num) (Complex.exp_ne_zero _)) hc
+  · exact Y_ne_zero_inWhyMinusOnly _ hy
 
 /-- 同じことを「2 つの交換子が一致しない」形で述べたもの。 -/
 theorem lie_H2_hatZPlus_ne_hatZMinus (hM : M ≠ 0) (μ : ℤ) :
     ⁅H2 M, hatZPlus M μ⁆ ≠ ⁅H2 M, hatZMinus M μ⁆ := by
-  rw [lie_H2_hatZMinus hM μ]
+  rw [lie_H2_hatZMinus_eq]
   exact lie_H2_hatZPlus_ne_lie_H2_hatZMinus hM μ
 
 end Ising2D

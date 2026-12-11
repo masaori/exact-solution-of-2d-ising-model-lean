@@ -19,20 +19,46 @@
 
 `V_2` の前因子 `(2s_2)^{M/2}` が共役で打ち消えることは `NecSuf.conj_smul_eq`（任意の ℂ-代数）による。
 
-`B1mat_eq_twoDimConjMat`・`B2mat_eq_twoDimConjMat`・`actsBy_TConj_matExpUnits`・`actsBy_TConj_smulUnits` は
-運動量の取り方に依らない補題なので、本文から退避した整数運動量の経路の記録
-（`RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean`）もここから使う。
+`V_2` を `s_2`, `K_2^*` を独立な引数とする一般形 `(2s_2)^{M/2}exp(iK_2^*H_2)` の単元 `V2H2FormUnits` は、
+必要十分版の作用（`exp` の共役とスカラーの相殺）を当てる形に `V_2` を書き直すためだけのもので、本文の経路の具体版は
+人手の `V_2` の単元 `V2Units` を使い、この一般形を使わない。使うのが本ファイルだけなので、ここに置く。
 -/
 import Ising2D.NecSuf.TVAction
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheck
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimCoefficientConversionFromNecSuf
-import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionV2H2FormUnits
 
 namespace Ising2D
 
 open Ising2D.NecSuf (sinhc twoDimConjMat)
 
 variable {M : ℕ}
+
+/-! ## `V_2` の指数表示の単元（本ファイルの導出だけが使う） -/
+
+/-- 0 でないスカラー倍は単元性を保つ。 -/
+noncomputable def smulUnits (c : ℂ) (hc : c ≠ 0) (u : (TensorPow M)ˣ) : (TensorPow M)ˣ where
+  val := c • (u : TensorPow M)
+  inv := c⁻¹ • ((u⁻¹ : (TensorPow M)ˣ) : TensorPow M)
+  val_inv := by
+    rw [smul_mul_smul_comm, u.mul_inv, mul_inv_cancel₀ hc, one_smul]
+  inv_val := by
+    rw [smul_mul_smul_comm, u.inv_mul, inv_mul_cancel₀ hc, one_smul]
+
+/-- `(2 s_2)^{M/2} ≠ 0`（`s_2 > 0` のとき）。 -/
+theorem rpow_two_s2_ne_zero {s2 : ℝ} (hs2 : 0 < s2) (M : ℕ) :
+    ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) ≠ 0 := by
+  refine Complex.ofReal_ne_zero.mpr (ne_of_gt ?_)
+  exact Real.rpow_pos_of_pos (by linarith) _
+
+/-- `V2H2Form` を単元として。スカラー因子が 0 でないために `s_2 > 0` を要する。 -/
+noncomputable def V2H2FormUnits (M : ℕ) {s2 : ℝ} (hs2 : 0 < s2) (K2star : ℂ) : (TensorPow M)ˣ :=
+  smulUnits ((((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) (rpow_two_s2_ne_zero hs2 M)
+    (matExpUnits ((Complex.I * K2star) • H2 M))
+
+/-- `V2_exponential_representation` による単元の書き換え。 -/
+theorem V2Units_eq_V2H2FormUnits {K2 : ℝ} (hK2 : 0 < K2) :
+    V2Units M hK2 = V2H2FormUnits M (sinh_two_mul_pos hK2) ((Kstar K2 : ℝ) : ℂ) :=
+  Units.ext (V2_exponential_representation hK2)
 
 /-! ## `B_1(θ)`, `B_2` が必要十分版の作用行列であること -/
 

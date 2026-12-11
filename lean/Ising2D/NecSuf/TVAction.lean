@@ -17,8 +17,6 @@
 本文の具体版の行との対応: `exp_X_Y_exp_-X` と `extract_taylor_coefficient_of_check_Z_Y` の 2 行は
 `exp_conj_two_dim_z` / `exp_conj_two_dim_y`（`NecSuf/ExpConjugation.lean`）、4 式を 2 列に並べて
 `B_1(θ~_μ)`, `B_2` と突き合わせる行は `exp_conj_two_dim_actsBy`、`V_2` の前因子を打ち消す 2 行は `conj_smul_eq`。
-本文から退避した整数運動量の経路の記録 `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimTVActionsOnHatZHatY.lean` も
-`hat(Z)_μ^{(-)}, hat(Y)_μ` について本ファイルの系として導出している。
 
 **このファイルには必要十分版だけを置く。必要十分版は Lean の中だけの道具であり、
 人手証明の本文にも参照用ノートにも持ち込まない**

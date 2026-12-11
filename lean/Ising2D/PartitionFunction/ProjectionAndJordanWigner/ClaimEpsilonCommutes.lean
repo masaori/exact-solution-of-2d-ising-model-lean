@@ -38,9 +38,10 @@
   一般形はその鎖を `ε` を `ηε` に替えて同じ順に辿り、`η` を出し入れする 2 行だけが鎖に無い。
   `P^{(+)} = (1/2)(I + 1ε)` と読む段（`scalar_multiple_by_one`）も鎖に無い。
 
-符号引数つきの一般形（`H1 M η`・`V1pm`・`V1pmHalf` と `ε`・`epsProj M η` との可換性）は、人手の本文から参照用ノート
-`structured-latex/notes/minus_sector_not_adopted.ts` へ退避した `(−)` セクターの議論の形式化の記録だけが使うので、
-`Ising2D/RoutesNotAdopted/MinusSector/ClaimEpsilonCommutesOfGeneralSign.lean` に置く。
+`(−)` セクターの `ε`・`P^{(-)}` の可換性（本文 `epsilon_commutes_with_H1_minus`・
+`epsilon_minus_projector_commutes_with_epsilon_commuting_matrix` ほか）の具体版は
+`EigenvalueProblem/MinusSectorDiagonalization/ClaimEpsilonCommutesWithH1Minus.lean`・
+`EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutes.lean` にある。
 
 必要十分版は射影子との可換性の部分だけ（`Ising2D/NecSuf/Projector.lean`。特殊化としての導出は
 `ClaimEpsilonProjectorsFromNecSuf.lean`）。Step 1〜4 は

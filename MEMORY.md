@@ -1,3 +1,5 @@
+2026-12-11: Kaufman・SML の段の「採用しなかった (−) セクター・整数運動量の形式化の片付け」を済ませた。`RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の 47 ファイルのうち新しい章の具体版と重なる 35 ファイルを消し、本文に無い主張の 12 ファイルを残した（理由は `lean/docs/routes-not-adopted-*.md`）。繋がりの台帳 −9。残る課題: 導く具体版を失った必要十分版（`NecSuf/` の整数運動量と負の射影の分）の扱い、主経路の導出 `ClaimEpsilonIsRealSymmetricFromNecSuf.lean` が残した `RoutesNotAdopted/MinusSector/ClaimEpsilonIsSignFlipPermutation` を import していること、本経路のコメントに入った消したファイルの経緯の書き方の整理。
+
 2026-12-11: 英訳の段の英訳A（計算公式の 5 ファイルの英語版）を済ませた。英語版では `conversion` の記録を日本語のまま残す（対応の検査が完全一致で比べる）。題が数式で始まるときは英語の題も数式で始める（用語集に書いた）。
 
 2026-12-11: Kaufman・SML の段の重複度と固有射影の 11 ブロックを具体化した。指示関数、重みの二値性、固有値ごとの射影の作用・像・トレース・冪等性を本文に沿って証明し、一対一の台帳を 11 行減らした。新しい宣言は最終定理に繋ぐまで繋がりの台帳に残る。

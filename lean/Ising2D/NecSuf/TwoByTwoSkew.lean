@@ -8,7 +8,7 @@
 具体版: `Ising2D/EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimEigenATildeDiag.lean`。
 具体版をこのファイルの特殊化として導く定理は
 `Ising2D/EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimEigenATildeDiagFromNecSuf.lean` にある。
-（整数運動量の経路の記録 `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimEigenvectorsAndDiagonalizationOfATheta.lean` の `AMat_mulVec_eigen` 等も同じ形の主張である）。
+（(−) セクターの章の `eigenvector_of_A_general_theta` も同じ形の主張である）。
 
 ## 具体版との手順の対応
 
