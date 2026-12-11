@@ -29,6 +29,7 @@
 | 本体 | Main computation | 準備の後の、主張の左辺から始まる式変形の段落の書き出し |
 | 中間目標 | intermediate goal | 「中間目標: 指数の積を指数の和へ。」は Intermediate goal: from a product of exponentials to an exponential of a sum. |
 | 〜の置き方 | as set | 根拠の欄の「$P$ の置き方」は `P\ \text{as set}`、地の文では as set in 〜 |
+| 〜の取り方 | as chosen | 根拠の欄の「$y$ の取り方」は `y\ \text{as chosen}`。選んだ元についての「置き方」と同じ形 |
 | 第 $k$ 因子 | the $k$-th factor | クロネッカー積の因子。「第 $k$ 因子以外の因子へ同時適用」は applied simultaneously to the factors other than the $k$-th |
 | 第 $n$ 式 | the $n$-th formula | 「第 1 式」は the first formula。equation にしない |
 | 逆数 | reciprocal | |
@@ -85,7 +86,7 @@
 | 約分 | cancellation | |
 | 代入 | substitution | |
 | 展開 | expansion | |
-| 評価 | estimate | 「各点評価」は pointwise estimate、「指数評価」は exponential estimate |
+| 評価 | estimate | 「各点評価」は pointwise estimate。「指数評価」は不等式の評価ではなく exp の値を級数の極限として求めること（ℝ への脱出の理由）なので evaluation of the exponential |
 
 ## 代数の法則と順序
 
@@ -268,6 +269,9 @@
 | 復元公式 | inversion formula | | $Z_j$, $Y_j$ を $\check Z_\mu$, $\check Y_\mu$ から戻す、離散 Fourier 変換の逆の式 |
 | セクター | sector | | $\varepsilon$ の固有値 $\pm 1$ の固有空間 |
 | 選択則 | selection rule | | |
+| 反転則 | sign-flip rule | | 「符号の反転則」（$\eta_\epsilon$ の符号が $\epsilon_\mu$ の反転で反転すること）は the sign-flip rule |
+| 配置基底・配置の基底 | configuration basis | | 転送行列を成分で見るときの、スピン配置で添字を付けた基底 |
+| Jordan–Wigner 文字列 | Jordan–Wigner string | | $Z_m$, $Y_m$ の中の $\sigma^x$ の積（$\sigma_1^x\cdots\sigma_{m-1}^x$ など）。「文字列が付いていない」は no string is attached |
 | 偶奇 | parity | | |
 | Bogoliubov–Valatin 変換 | Bogoliubov–Valatin transformation | | |
 | spin 表現 | spin representation | | Kaufman の題の spinor analysis とは別の語 |
@@ -404,12 +408,12 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | `def_jordan_wigner_Y_matrices` | Jordan–Wigner 行列族 Y_m | Jordan–Wigner family of matrices Y_m |
 | `def_global_spin_flip_matrix` | 全スピン反転行列 | Global spin-flip matrix |
 | `def_transfer_matrix_symbols` | 記号の定義 | Notation |
-| `def_even_eigenvectors_of_epsilon` | $\varepsilon$ の固有値 $+1$ の固有ベクトル全体 | The set of eigenvectors of $\varepsilon$ for the eigenvalue $+1$ |
+| `def_even_eigenvectors_of_epsilon` | $\varepsilon$ の固有値 $+1$ の固有ベクトル全体 | $\varepsilon$: the set of eigenvectors for the eigenvalue $+1$ |
 | `def_V1_plus` | $V_1^{(+)}$ の定義 | $V_1^{(+)}$ |
 | `def_H1_plus` | 一般生成子 $H_1^{(+)}$ | Generator $H_1^{(+)}$ |
 | `def_H2` | 一般生成子 $H_2$ | Generator $H_2$ |
-| `def_epsilon_projectors` | $\mathcal{F}^{(+)}$ への射影子 $P^{(+)}$ | Projector $P^{(+)}$ onto $\mathcal{F}^{(+)}$ |
-| `def_V1_plus_square_root` | $V_1^{(+)}$ の平方根として用いる行列 | The matrix used as the square root of $V_1^{(+)}$ |
+| `def_epsilon_projectors` | $\mathcal{F}^{(+)}$ への射影子 $P^{(+)}$ | $\mathcal{F}^{(+)}$: the projector onto it, $P^{(+)}$ |
+| `def_V1_plus_square_root` | $V_1^{(+)}$ の平方根として用いる行列 | $V_1^{(+)}$: the matrix used as its square root |
 | `def_V_plus` | $V^{(+)} := \left(V_1^{(+)}\right)^{1/2} V_2 \left(V_1^{(+)}\right)^{1/2}$ | （同じ） |
 | `def_transfer_matrix_square_root` | $V_1^{1/2} := \exp\!\left(\tfrac{1}{2}K_1D\right)$ | （同じ） |
 | `def_symmetrized_transfer_matrix` | 対称化転送行列 $W$ | Symmetrized transfer matrix $W$ |
@@ -493,14 +497,14 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | 行列と線型写像の対応と、対角行列の指数関数 | Correspondence between matrices and linear maps, and the exponential of diagonal matrices |
 | Pauli 行列の積と、クロネッカー積の反交換 | Products of Pauli matrices and anticommutation of Kronecker products |
 | 離散 Fourier 変換による $2\times2$ 行列 $A(\tilde\theta_\mu)$ への帰着 | Reduction to the $2\times2$ matrix $A(\tilde\theta_\mu)$ by the discrete Fourier transform |
-| $A(\tilde\theta_\mu)$ の対角化と $V^{(+)}$ の指数表示 | Diagonalization of $A(\tilde\theta_\mu)$ and the exponential form of $V^{(+)}$ |
-| $V^{(+)}$ の最大固有値に属する固有ベクトル | The eigenvector of $V^{(+)}$ for the largest eigenvalue |
+| $A(\tilde\theta_\mu)$ の対角化と $V^{(+)}$ の指数表示 | $A(\tilde\theta_\mu)$: diagonalization, and $V^{(+)}$: exponential form |
+| $V^{(+)}$ の最大固有値に属する固有ベクトル | $V^{(+)}$: the eigenvector for the largest eigenvalue |
 | $\varepsilon$ の固有値 $-1$ の側の選択則 | Selection rule on the eigenvalue $-1$ side of $\varepsilon$ |
 | 線型写像のexp | exp of linear maps |
 | $\exp(X) Y \exp(-X) = \exp(\mathrm{ad}(X))(Y)$ の証明 | $\exp(X) Y \exp(-X) = \exp(\mathrm{ad}(X))(Y)$: proof |
 | $\sinh,\cosh$ のテイラー展開、可逆行列と共役写像 $T_g$ | $\sinh,\cosh$: Taylor expansions; invertible matrices and the conjugation map $T_g$ |
 | $\cosh,\sinh$ の加法定理と、正弦およびそれを含む積分の評価 | $\cosh,\sinh$: addition formulas, and estimates of the sine and of integrals containing it |
-| $\varepsilon$ の固有値 $+1$ の固有空間への射影と Jordan–Wigner 表示 | Projection onto the eigenspace of $\varepsilon$ for the eigenvalue $+1$, and the Jordan–Wigner representation |
+| $\varepsilon$ の固有値 $+1$ の固有空間への射影と Jordan–Wigner 表示 | $\varepsilon$: projection onto the eigenspace for the eigenvalue $+1$, and the Jordan–Wigner representation |
 | $V^{(+)}$ の固有値 | $V^{(+)}$: eigenvalues |
 | 臨界点 $K_c$ と $\frac{d^2f}{dK^2}$ の対数発散 | The critical point $K_c$ and the logarithmic divergence of $\frac{d^2f}{dK^2}$ |
 | $\varepsilon$ の固有値 $-1$ の側の $V^{(-)}$ とその対角化 | $V^{(-)}$ on the eigenvalue $-1$ side of $\varepsilon$ and its diagonalization |
