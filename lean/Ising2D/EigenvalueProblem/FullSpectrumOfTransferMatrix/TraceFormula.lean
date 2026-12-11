@@ -146,7 +146,7 @@ theorem trace_of_W_power_via_full_spectrum (r : ℕ) (P : IsingParam) (n : ℕ) 
     rw [VPlusOfTransfer_eq_VPlus P.K2_pos]
     exact D.V_mul_Qproj (CheckFermi.finsetOfWord e)
   · intro e
-    exact (Fm.eigenvalues_VMinus_of_setup (HatFermiSetup.finsetOfBinWord e)).1
+    exact (Fm.eigenvalues_VMinus_of_setup (HatFermiSetup.finsetOfBinWord e)).1.1
   · intro e
     exact CheckFermi.trace_Qproj Fp (CheckFermi.finsetOfWord e)
   · intro e

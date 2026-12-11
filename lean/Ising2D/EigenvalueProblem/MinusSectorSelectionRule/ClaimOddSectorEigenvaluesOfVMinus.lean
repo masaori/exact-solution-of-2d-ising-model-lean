@@ -92,7 +92,7 @@ theorem hatLambda_smul_Qproj_mulVec_of_eigen {lam : ℂ} {x : Conf (r + 2) → �
       = (((F.minusLambda F.P.K2 T : ℝ) : ℂ) • F.Qproj T) *ᵥ x := (smul_mulVec_tensorPow _ _ _).symm
                                                         -- `scalar_multiple_factors_out_of_left_factor`（`a → (Λ̂_ε)_ℂ, A → Q̂_ε, B → x`）を右辺から左辺へ
     _ = (F.Qproj T * VMinusOfTransfer (r + 2) F.P.K1 F.P.K2) *ᵥ x := by
-          rw [(F.eigenvalues_VMinus_of_setup T).2]      -- `eigenvalues_of_V_minus` の `Q̂_εV^{(−)} = (Λ̂_ε)_ℂQ̂_ε` を右辺から左辺へ
+          rw [(F.eigenvalues_VMinus_of_setup T).1.2]    -- `eigenvalues_of_V_minus` の `Q̂_εV^{(−)} = (Λ̂_ε)_ℂQ̂_ε` を右辺から左辺へ
     _ = F.Qproj T *ᵥ (VMinusOfTransfer (r + 2) F.P.K1 F.P.K2 *ᵥ x) := mat_mult_associative_mulVec_tensorPow _ _ _
                                                         -- `mat_mult_associative`
     _ = F.Qproj T *ᵥ (lam • x) := by rw [hx]            -- `V^{(−)}x = λx`

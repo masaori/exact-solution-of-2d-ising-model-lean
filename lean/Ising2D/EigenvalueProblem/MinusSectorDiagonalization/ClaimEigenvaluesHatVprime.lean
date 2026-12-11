@@ -58,12 +58,11 @@ theorem Qproj_mul_nOp_sub_half (i : HatIdx M) (T : Finset (HatIdx M)) :
     F.Qproj T * (F.nOp i - (1 / 2 : ℂ) • (1 : TensorPow M))
       = (((if i ∈ T then (1 : ℝ) else 0) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by
   rw [mul_sub, mul_smul_comm, mul_one]
-  rw [← (F.commute_nOp_Qproj i T).eq]
   by_cases hi : i ∈ T
-  · rw [F.nOp_mul_Qproj_of_mem hi]
+  · rw [F.Qproj_mul_nOp_of_mem hi]
     simp only [if_pos hi]
     simp [sub_smul, one_smul]
-  · rw [F.nOp_mul_Qproj_of_not_mem hi]
+  · rw [F.Qproj_mul_nOp_of_not_mem hi]
     simp only [if_neg hi]
     simp
 

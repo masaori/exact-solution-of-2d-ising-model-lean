@@ -63,10 +63,12 @@ Runbook: [minus-sector-full-spectrum-runbook.md](minus-sector-full-spectrum-runb
 | 重複度と固有射影の具体版 | 固有値の指示関数と重複度、正負の項の値、固有値ごとの射影とその作用・像・トレース・冪等性の 11 ブロックを具体化する | セクター重みと四項式の具体版 | `FullSpectrumOfTransferMatrix/` の重複度・固有射影のファイル | 済み（一対一の台帳を 11 行減らした） |
 | Lean5 | 本文6 の残る 4 ブロックの具体版、`Ising2D.transfer_matrix_full_spectrum_end_to_end`、`lean/scripts/check-full-spectrum.sh`、繋がりの検査の最終定理への追加 | 本文6・Lean4・重複度と固有射影の具体版 | `FullSpectrumOfTransferMatrix/`、`lean/scripts/` | 済み（一対一の台帳を 4 行、繋がりの台帳を 746 行減らした。繋がりの台帳には 135 行が残る） |
 | 採用しなかった (−) セクター・整数運動量の形式化の片付け | Lean6 から、Lean5 を待たない部分を分けた行。`RoutesNotAdopted/MinusSector/`・`IntegerMomentum/` の形式化を、新しい章のフォルダの具体版と重なるものは消し（引いている宣言は新しい章の具体版へ付け替える）、本文にまだ無いものは残す理由を `lean/docs/` に書く（runbook のゴールラインの 8）。`FullSpectrumOfTransferMatrix/` と `lean/scripts/` には触らない（Lean5 が書いている）。新しい章のフォルダへ移した宣言は、同じ単位で最終定理に繋ぐか消し、繋がりの台帳に行を足さない | Lean4 | `RoutesNotAdopted/MinusSector/`・`IntegerMomentum/`、それらを import する `ReductionToATheta/`・`MinusSectorDiagonalization/`・`ThermodynamicLimit/ColumnLimitAndClosedForm/` のファイル、`lean/docs/` | 済み（繋がりの台帳を 9 行減らした） |
-| 負セクター対角化の宣言を最終定理へ繋ぐ | 対角化の章の具体版で、後続の証明が使う主張を最終定理の依存に繋ぐ | Lean5・採用しなかった (−) セクター・整数運動量の形式化の片付け | `MinusSectorDiagonalization/`、繋がりの台帳 | 進行中（繋がりの台帳を 9 行減らした） |
+| 負セクター対角化の宣言を最終定理へ繋ぐ | 対角化の章の具体版で、後続の証明が使う主張を最終定理の依存に繋ぐ | Lean5・採用しなかった (−) セクター・整数運動量の形式化の片付け | `MinusSectorDiagonalization/`、繋がりの台帳 | 進行中（繋がりの台帳を 22 行減らした） |
 | 負セクター選択則の宣言を最終定理へ繋ぐ | 選択則の章の具体版で、後続の証明が使う主張を最終定理の依存に繋ぐ | Lean5・採用しなかった (−) セクター・整数運動量の形式化の片付け | `MinusSectorSelectionRule/`、繋がりの台帳 | 進行中（繋がりの台帳を 1 行減らした） |
 | 全固有値の宣言を最終定理へ繋ぐ | 全固有値の章の具体版と、選択則の結果を引く証明を最終定理の依存に繋ぐ | Lean5・採用しなかった (−) セクター・整数運動量の形式化の片付け | `FullSpectrumOfTransferMatrix/`、繋がりの台帳 | 進行中（後続が使わない主張を参照用へ移し、繋がりの台帳を 13 行減らした） |
 | Lean6 | 四つの台帳を空に保ち、統合ブランチを `origin/main` へ入れる（`RoutesNotAdopted/` の片付けは上の行へ分けた） | 負セクター対角化の宣言を最終定理へ繋ぐ・負セクター選択則の宣言を最終定理へ繋ぐ・全固有値の宣言を最終定理へ繋ぐ | 四つの台帳 | 未着手 |
+
+- 2026-12-11: 負セクターの射影と数演算子の左右の作用を、固有値の導出に接続した。負セクターの固有値を尽くす主張を本文どおり Lean の結論に加え、後続の選択則に渡した。繋がりの台帳を 13 行減らし、92 行が残る。
 
 - 2026-12-11: 負セクターの実対称性・零モード対角化・反交換関係を、本文どおり後続の具体版へ接続した。後続が引用しない重複度の補足主張は、証明と検算ごと参照用へ移した。繋がりの台帳を 12 行減らし、105 行が残る。
 

@@ -50,7 +50,7 @@ theorem VMinus_mulVec_of_Qproj_mulVec_eq_self {T : Finset (HatIdx (r + 2))} {q :
           (mat_mult_associative_mulVec_tensorPow _ _ _).symm
                                                         -- `mat_mult_associative`
     _ = (((F.minusLambda F.P.K2 T : ℝ) : ℂ) • F.Qproj T) *ᵥ q := by
-          rw [(F.eigenvalues_VMinus_of_setup T).1]      -- `eigenvalues_of_V_minus` の `V^{(−)}Q̂_ε = (Λ̂_ε)_ℂQ̂_ε`
+          rw [(F.eigenvalues_VMinus_of_setup T).1.1]    -- `eigenvalues_of_V_minus` の `V^{(−)}Q̂_ε = (Λ̂_ε)_ℂQ̂_ε`
     _ = ((F.minusLambda F.P.K2 T : ℝ) : ℂ) • (F.Qproj T *ᵥ q) := smul_mulVec_tensorPow _ _ _
                                                         -- `scalar_multiple_factors_out_of_left_factor`（`a → (Λ̂_ε)_ℂ, A → Q̂_ε, B → q`）
     _ = ((F.minusLambda F.P.K2 T : ℝ) : ℂ) • q := by rw [hqfix]

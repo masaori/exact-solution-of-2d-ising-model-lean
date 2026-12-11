@@ -115,7 +115,7 @@ theorem W_on_weighted_hat_Q (r : ℕ) (F : HatFermiSetup (r + 2))
       _ = VMinusOfTransfer M F.P.K1 F.P.K2 * (epsProjMinus M * F.Qproj T) := mat_mult_associative_tensorPow _ _ _
       _ = VMinusOfTransfer M F.P.K1 F.P.K2 * (χ • F.Qproj T) := by rw [hweighted.1]
       _ = χ • (VMinusOfTransfer M F.P.K1 F.P.K2 * F.Qproj T) := mul_smul_matrix_tensorPow _ _ _
-      _ = χ • (lam • F.Qproj T) := by rw [heigen.1]
+      _ = χ • (lam • F.Qproj T) := by rw [heigen.1.1]
       _ = (χ * lam) • F.Qproj T := scalar_multiple_is_associative_tensorPow _ _ _
   have hright : (χ • F.Qproj T) * W = (χ * lam) • F.Qproj T := by
     calc
@@ -127,7 +127,7 @@ theorem W_on_weighted_hat_Q (r : ℕ) (F : HatFermiSetup (r + 2))
       _ = (F.Qproj T * epsProjMinus M) * VMinusOfTransfer M F.P.K1 F.P.K2 := (mat_mult_associative_tensorPow _ _ _).symm
       _ = (χ • F.Qproj T) * VMinusOfTransfer M F.P.K1 F.P.K2 := by rw [hweighted.2]
       _ = χ • (F.Qproj T * VMinusOfTransfer M F.P.K1 F.P.K2) := smul_mul_matrix_tensorPow _ _ _
-      _ = χ • (lam • F.Qproj T) := by rw [heigen.2]
+      _ = χ • (lam • F.Qproj T) := by rw [heigen.1.2]
       _ = (χ * lam) • F.Qproj T := scalar_multiple_is_associative_tensorPow _ _ _
   refine ⟨hleft, hright, ?_⟩
   intro hχ

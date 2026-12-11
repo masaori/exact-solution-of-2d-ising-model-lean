@@ -33,7 +33,7 @@ private theorem mul_Qproj_of_prefactor (K1 K2 : ℝ)
     _ = (((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) •
         (F.Vprime * F.Qproj T) := smul_mul_matrix_tensorPow _ _ _
     _ = (((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) •
-        (((Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T) := by rw [F.Vprime_mul_Qproj]
+        (((Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T) := by rw [(F.eigenvalues_of_hat_Vprime T).1]
     _ = ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) *
         ((Real.exp (F.gval T) : ℝ) : ℂ)) • F.Qproj T :=
           scalar_multiple_is_associative_tensorPow _ _ _
@@ -51,7 +51,7 @@ private theorem Qproj_mul_of_prefactor (K1 K2 : ℝ)
     _ = (((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) •
         (F.Qproj T * F.Vprime) := mul_smul_matrix_tensorPow _ _ _
     _ = (((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) •
-        (((Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T) := by rw [F.Qproj_mul_Vprime]
+        (((Real.exp (F.gval T) : ℝ) : ℂ) • F.Qproj T) := by rw [(F.eigenvalues_of_hat_Vprime T).2]
     _ = ((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ) *
         ((Real.exp (F.gval T) : ℝ) : ℂ)) • F.Qproj T :=
           scalar_multiple_is_associative_tensorPow _ _ _

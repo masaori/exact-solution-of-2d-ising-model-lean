@@ -235,7 +235,7 @@ theorem trace_epsilon_mul_VMinus_step1 {r : ℕ} (F : HatFermiSetup (r + 2)) :
     _ = binaryWordComplexSum (r + 1) (fun ε =>
           (epsilon (r + 2) * (((F.minusLambda F.P.K2 (HatFermiSetup.finsetOfBinWord ε) : ℝ) : ℂ)
             • F.Qproj (HatFermiSetup.finsetOfBinWord ε))).trace) :=
-        congrArg (binaryWordComplexSum (r + 1)) (funext fun ε => by rw [(F.eigenvalues_VMinus_of_setup (HatFermiSetup.finsetOfBinWord ε)).1])
+        congrArg (binaryWordComplexSum (r + 1)) (funext fun ε => by rw [(F.eigenvalues_VMinus_of_setup (HatFermiSetup.finsetOfBinWord ε)).1.1])
                                                         -- `eigenvalues_of_V_minus` の `V^{(−)}Q̂_ε = Λ̂_εQ̂_ε` を各項へ同時に
     _ = binaryWordComplexSum (r + 1) (fun ε =>
           (((F.minusLambda F.P.K2 (HatFermiSetup.finsetOfBinWord ε) : ℝ) : ℂ)
