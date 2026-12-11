@@ -68,7 +68,8 @@ theorem nOp_mul_nOp_of_sq (i : HatIdx M) : F.nOp i * F.nOp i = F.nOp i :=
     _ = F.nOp i ^ 1 * F.nOp i := by rw [← (tensorPow_pow_zero_and_succ (F.nOp i)).2 0]
                                                         -- `def_exp` (1) の `A^{m+1} := A^m A`（`m → 0`）を右辺から左辺へ
     _ = F.nOp i ^ 2 := ((tensorPow_pow_zero_and_succ (F.nOp i)).2 1).symm              -- `def_exp` (1) の `A^{m+1} := A^m A`（`m → 1`）を右辺から左辺へ
-    _ = F.nOp i := F.nOp_sq i                           -- `hat_number_operator_idempotent` (3)
+    _ = F.nOp i := (F.hat_number_operator_idempotent i).2.2
+                                                        -- `hat_number_operator_idempotent` (3)
 
 /-- **本文 Step 0** の `R_μ^{(1)}R_μ^{(0)} = 0`（と Step 3 の `ε(ν) = 0` の場合の `n̂_ν R_ν^{(0)} = 0`）。 -/
 theorem nOp_mul_one_sub_nOp (i : HatIdx M) : F.nOp i * (1 - F.nOp i) = 0 :=
@@ -145,7 +146,8 @@ theorem mul_identity_eq_identity_mul_step0 (Y : TensorPow M) : Y * 1 = 1 * Y :=
 theorem nOp_mul_nOp_comm_step0 {μ ν : HatIdx M} (h : μ ≠ ν) :
     F.nOp ν * F.nOp μ = F.nOp μ * F.nOp ν :=
   calc F.nOp ν * F.nOp μ
-      = F.nOp μ * F.nOp ν := F.nOp_mul_nOp_of_ne h.symm -- `hat_number_operators_commute` (2)（`μ → ν`、`ν → μ`）
+      = F.nOp μ * F.nOp ν := (F.hat_number_operators_commute h.symm).2
+                                                        -- `hat_number_operators_commute` (2)（`μ → ν`、`ν → μ`）
 
 /-- **本文 Step 0** の `R_ν^{(1)}R_μ^{(0)} = R_μ^{(0)}R_ν^{(1)}`（`μ ≠ ν`）。 -/
 theorem nOp_mul_one_sub_nOp_comm_step0 {μ ν : HatIdx M} (h : μ ≠ ν) :

@@ -55,7 +55,11 @@ theorem symmetrized_transfer_matrix_on_minus_sector (r : ℕ) (K1 : ℝ)
       _ = B *ᵥ (P *ᵥ x) := mat_mult_associative_mulVec_tensorPow _ _ _
       _ = C *ᵥ (P *ᵥ x) := hBf _ (by
         change epsilon (r + 2) *ᵥ (P *ᵥ x) = -(P *ᵥ x)
-        exact epsProjMinus_mulVec_mem x)
+        have hRange : P *ᵥ x ∈ Set.range
+            (fun y : Conf (r + 2) → ℂ => epsProjMinus (r + 2) *ᵥ y) := ⟨x, rfl⟩
+        rw [epsProjMinus_image] at hRange
+        change epsilon (r + 2) *ᵥ (P *ᵥ x) = -(P *ᵥ x) at hRange
+        exact hRange)
       _ = (C * P) *ᵥ x := (mat_mult_associative_mulVec_tensorPow _ _ _).symm
       _ = endMap (C * P) x := (endMap_eq_mulVec _ _).symm
   have hCP : C * P = P * C := (epsProjMinus_commute_V1minusHalf r K1).symm.eq

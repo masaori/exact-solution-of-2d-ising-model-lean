@@ -8,7 +8,7 @@ export default defineNotes([
     body: [paragraph([
       math(String.raw`\chi^{(\pm)}_\epsilon`),
       " の値は ",
-      ref("explicit_values_of_sector_weights"),
+      "〔explicit_values_of_sector_weights〕",
       "。",
     ])],
   },
@@ -43,7 +43,7 @@ export default defineNotes([
     body: [paragraph([
       math(String.raw`|\epsilon|`),
       " は ",
-      ref("explicit_values_of_sector_weights"),
+      "〔explicit_values_of_sector_weights〕",
       " のもので、",
     ])],
   },

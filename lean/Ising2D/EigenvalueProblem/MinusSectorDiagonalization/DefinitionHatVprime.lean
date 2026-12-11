@@ -31,13 +31,6 @@ theorem Xop_eq_sum_nOp :
     F.Xop = ∑ i : HatIdx M, ((hatEpsilon F.P M i.1 : ℝ) : ℂ) •
       (F.nOp i - (1 / 2 : ℂ) • (1 : TensorPow M)) := rfl
 
-/-- 本文 `def_hat_Vprime` (2): `V̂'` の可逆性。 -/
-noncomputable def VprimeUnits : (TensorPow M)ˣ := matExpUnits F.Xop
-
-@[simp] theorem VprimeUnits_val : ((F.VprimeUnits : (TensorPow M)ˣ) : TensorPow M) = F.Vprime := rfl
-
-@[simp] theorem VprimeUnits_inv : (((F.VprimeUnits)⁻¹ : (TensorPow M)ˣ) : TensorPow M) = matExp (-F.Xop) := rfl
-
 /-- 本文 (2) の `V̂′ exp(-X̂) = I` の三行。 -/
 theorem Vprime_mul_exp_neg_Xop : F.Vprime * matExp (-F.Xop) = 1 :=
   calc F.Vprime * matExp (-F.Xop)
@@ -50,6 +43,14 @@ theorem exp_neg_Xop_mul_Vprime : matExp (-F.Xop) * F.Vprime = 1 :=
   calc matExp (-F.Xop) * F.Vprime
       = matExp (-F.Xop) * matExp F.Xop := rfl
     _ = 1 := matExp_neg_mul_matExp_tensorPow F.Xop
+
+/-- 本文 `def_hat_Vprime` (2): `V̂'` の可逆性。 -/
+noncomputable def VprimeUnits : (TensorPow M)ˣ :=
+  ⟨F.Vprime, matExp (-F.Xop), F.Vprime_mul_exp_neg_Xop, F.exp_neg_Xop_mul_Vprime⟩
+
+@[simp] theorem VprimeUnits_val : ((F.VprimeUnits : (TensorPow M)ˣ) : TensorPow M) = F.Vprime := rfl
+
+@[simp] theorem VprimeUnits_inv : (((F.VprimeUnits)⁻¹ : (TensorPow M)ˣ) : TensorPow M) = matExp (-F.Xop) := rfl
 
 /-- 本文 (3) の零モードの添字 `M_col`。 -/
 def zeroHatIdx {r : ℕ} : HatIdx (r + 1) :=

@@ -2,8 +2,6 @@
 # 行は減らすだけにする。繋いだか消した宣言の行は同じ回に消す。
 Ising2D.H1minus_eq_H1
 Ising2D.V1minus_eq_V1pm
-Ising2D.epsProjMinus_image
-Ising2D.epsProjMinus_mulVec_eq_self
 Ising2D.integerMomentum_self_conjugate_iff
 Ising2D.integerMomentum_theta_pi_mode
 Ising2D.integer_conjugate_exponent_real
@@ -20,17 +18,13 @@ Ising2D.HatFermiSetup.Qproj_sq_eq_mul_self_step1
 Ising2D.HatFermiSetup.Qproj_sq_step1
 Ising2D.HatFermiSetup.Qproj_zero
 Ising2D.HatFermiSetup.hat_joint_eigenspace_decomposition
-Ising2D.HatFermiSetup.hat_number_operator_idempotent
-Ising2D.HatFermiSetup.hat_number_operators_commute
 Ising2D.hatConjIdx_surjective
 Ising2D.hatPmat_diagonalizes_zero_mode
 Ising2D.AMat_hatPmat_eq_hatPmat_hatDmat
 Ising2D.HatFermiSetup.VprimeUnits_inv
 Ising2D.HatFermiSetup.Vprime_mulVec_of_mem_range
-Ising2D.HatFermiSetup.Vprime_mul_exp_neg_Xop
 Ising2D.HatFermiSetup.Xop_nonzero_and_zero_mode
 Ising2D.HatFermiSetup.eigenvalues_of_hat_Vprime
-Ising2D.HatFermiSetup.exp_neg_Xop_mul_Vprime
 Ising2D.HatFermiSetup.mem_nonzeroHatIdxFinset
 Ising2D.HatFermiSetup.nonzeroHatIdxFinset
 Ising2D.HatFermiSetup.zeroHatIdx
@@ -59,7 +53,6 @@ Ising2D.HatFermiSetup.colVec_one_smul
 Ising2D.HatFermiSetup.colVec_smul_assoc
 Ising2D.HatFermiSetup.colVec_smul_zero
 Ising2D.HatFermiSetup.colVec_sub_smul
-Ising2D.HatFermiSetup.eigenvalues_VMinus
 Ising2D.HatFermiSetup.exists_minusLambda_eq_of_eigenvalue
 Ising2D.HatFermiSetup.minusLambda_smul_Qproj_mulVec_of_eigenvalue
 Ising2D.HatFermiSetup.one_mul_column
@@ -112,11 +105,7 @@ Ising2D.one_sub_bit_nonneg
 Ising2D.sum_gamma_castSucc_eq_sum_Icc
 Ising2D.HatFermiSetup.max_odd_sector_eigenvalue_of_V_minus_is_max
 Ising2D.binaryWordList_length
-Ising2D.W_as_weighted_sum_of_joint_eigenprojectors
 Ising2D.binaryWordComplexSum_zero_family
-Ising2D.explicit_minus_sector_weight_values_at_critical
-Ising2D.explicit_minus_sector_weight_values_off_critical
-Ising2D.explicit_plus_sector_weight_values
 Ising2D.sinh_product_vanishes_at_zero_mode
 Ising2D.count_of_plus_sector_weights_values
 Ising2D.indicatorComplexValue_zero_or_one

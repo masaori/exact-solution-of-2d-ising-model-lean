@@ -1082,6 +1082,8 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `V2_in_Z_Y` / `V2_exponential_representation` | `Ising2D.V2_in_Z_Y` / `Ising2D.V2_exponential_representation` | `PartitionFunction/ProjectionAndJordanWigner/ClaimV2InZY.lean` |
 | `V_plus_exponential_form`（参照用） | `Ising2D.V_plus_exponential_form`（`VPlusOfTransfer` の指数表示） | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimVPlusExponentialForm.lean`（参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
 | `W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`（参照用の複合主張） | `Ising2D.W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimWPPlusEqVPlusPPlusImageAndVPlusExponentialForm.lean` （参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
+| `explicit_values_of_sector_weights`（参照用） | `Ising2D.explicit_plus_sector_weight_values`・`Ising2D.explicit_minus_sector_weight_values_off_critical`・`Ising2D.explicit_minus_sector_weight_values_at_critical` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimExplicitSectorWeightValues.lean`（参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
+| `W_as_weighted_sum_of_joint_eigenprojectors`（参照用） | `Ising2D.W_as_weighted_sum_of_joint_eigenprojectors` | `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimWAsWeightedSumOfJointEigenprojectors.lean`（参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts`） |
 
 ### 下流で `V_2` をどう扱っているか
 
