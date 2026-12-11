@@ -354,8 +354,8 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | `def_complex_conjugate` | 複素共役 | Complex conjugate |
 | `def_ad_X_matrix` | $\mathrm{ad}_X$ と $\mathrm{Ad}_g$ の定義（複素行列） | $\mathrm{ad}_X$ and $\mathrm{Ad}_g$ (complex matrices) |
 | `def_pauli_matrices` | Pauli 行列 | Pauli matrices |
-| `def_real_factor_of_pauli_y` | $\sigma^y$ の実の因子 $R^y$ | The real factor $R^y$ of $\sigma^y$ |
-| `def_invertible_elements_of_R` | $\mathrm{Mat}(2^M,\mathbb{C})$ の可逆元 | Invertible elements of $\mathrm{Mat}(2^M,\mathbb{C})$ |
+| `def_real_factor_of_pauli_y` | $\sigma^y$ の実の因子 $R^y$ | $\sigma^y$: real factor $R^y$ |
+| `def_invertible_elements_of_R` | $\mathrm{Mat}(2^M,\mathbb{C})$ の可逆元 | $\mathrm{Mat}(2^M,\mathbb{C})$: invertible elements |
 | `def_T_g` | $T_g$ の定義 | $T_g$ |
 | `def_trace` | トレース $\mathrm{tr}$ | Trace $\mathrm{tr}$ |
 | `def_conjugate_bilinear_value` | 数ベクトルと行列から作る数 $x^*Ay$ | The number $x^*Ay$ built from column vectors and a matrix |
@@ -485,8 +485,8 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | $V^{(+)}$ の最大固有値に属する固有ベクトル | The eigenvector of $V^{(+)}$ for the largest eigenvalue |
 | $\varepsilon$ の固有値 $-1$ の側の選択則 | Selection rule on the eigenvalue $-1$ side of $\varepsilon$ |
 | 線型写像のexp | exp of linear maps |
-| $\exp(X) Y \exp(-X) = \exp(\mathrm{ad}(X))(Y)$ の証明 | Proof of $\exp(X) Y \exp(-X) = \exp(\mathrm{ad}(X))(Y)$ |
-| $\sinh,\cosh$ のテイラー展開、可逆行列と共役写像 $T_g$ | Taylor expansions of $\sinh,\cosh$, invertible matrices, and the conjugation map $T_g$ |
+| $\exp(X) Y \exp(-X) = \exp(\mathrm{ad}(X))(Y)$ の証明 | $\exp(X) Y \exp(-X) = \exp(\mathrm{ad}(X))(Y)$: proof |
+| $\sinh,\cosh$ のテイラー展開、可逆行列と共役写像 $T_g$ | $\sinh,\cosh$: Taylor expansions; invertible matrices and the conjugation map $T_g$ |
 | $\cosh,\sinh$ の加法定理と、正弦およびそれを含む積分の評価 | Addition formulas for $\cosh,\sinh$, and estimates of the sine and of integrals containing it |
 | $\varepsilon$ の固有値 $+1$ の固有空間への射影と Jordan–Wigner 表示 | Projection onto the eigenspace of $\varepsilon$ for the eigenvalue $+1$, and the Jordan–Wigner representation |
 | $V^{(+)}$ の固有値 | Eigenvalues of $V^{(+)}$ |
