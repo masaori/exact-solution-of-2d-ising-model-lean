@@ -1,7 +1,7 @@
 # 章 011「転送行列の最大固有値と分配関数の挟み撃ち」の Lean 形式化
 
 正本: `structured-latex/content/011_max_eigenvalue.ts`。ただし `def_transfer_matrix_square_root`・`def_symmetrized_transfer_matrix`・
-`symmetrized_transfer_matrix_on_sectors` の正本は `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`（2026-10-31 の章立ての組み直しで移した）。`epsilon_commutes_with_W`・`Z_equals_trace_of_W` の正本も同じファイル（章「ε の固有値 +1 の固有空間への射影と Jordan–Wigner 表示」）である（2026-12-10・2026-12-11 に、それを引く全固有値の章より前へ移した）。
+`symmetrized_transfer_matrix_on_sectors` の正本は `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`（2026-10-31 の章立ての組み直しで移した）。`epsilon_commutes_with_W` の正本も同じファイル（章「ε の固有値 +1 の固有空間への射影と Jordan–Wigner 表示」）である（2026-12-10 に、それを引く全固有値の章より前へ移した）。`Z_equals_trace_of_W` の正本は `structured-latex/content/eigenvalue_problem_full_spectrum_of_transfer_matrix.ts`（章「W の全固有値と有限の格子での Z」）である（2026-12-11 に、それを引く `partition_function_four_term_formula` の直前へ移した）。
 `W_is_real_symmetric_positive_definite`・`def_rayleigh_sup`・`rayleigh_bounds_operator_norm`・`trace_power_upper_bound`・
 `moment_log_convexity`・`trace_power_sandwich`・`partition_function_sandwich` の正本は `structured-latex/content/thermodynamic_limit_row_limit_and_max_eigenvalue.ts`（同じく移した）。
 `W_has_positive_entries`・`def_sector_rayleigh_sup`・`c_plus_le_c`・`epsilon_is_real_symmetric` の正本は
