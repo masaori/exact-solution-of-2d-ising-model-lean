@@ -2462,6 +2462,19 @@ Wy
     ],
     proof: [
       paragraph([
+        "行列の大きさ ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " は ",
+        ref("def_power_of_integer"),
+        " の整数の冪 ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
+        " で、",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        " より ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
+        " である。以下で引くトレースの主張は、この大きさの前提を満たす。",
+      ]),
+      paragraph([
         math(String.raw`\check{c}_\epsilon := \chi^{(+)}_\epsilon\,\delta_\lambda((\check\Lambda_\epsilon)_{\mathbb{C}})`),
         "、",
         math(String.raw`\hat{c}_\epsilon := \chi^{(-)}_\epsilon\,\delta_\lambda((\hat\Lambda_\epsilon)_{\mathbb{C}})`),
@@ -3584,6 +3597,19 @@ v
       ]),
     ],
     proof: [
+      paragraph([
+        "行列の大きさ ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " は ",
+        ref("def_power_of_integer"),
+        " の整数の冪 ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
+        " で、",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        " より ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
+        " である。Step 2 で引くトレースの主張は、この大きさの前提を満たす。",
+      ]),
       paragraph([
         math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
         " と書き、和の添字の範囲（",

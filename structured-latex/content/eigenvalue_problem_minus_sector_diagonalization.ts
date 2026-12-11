@@ -1679,6 +1679,19 @@ X^{k+1}P
     ],
     proof: [
       paragraph([
+        "行列の大きさ ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " は ",
+        ref("def_power_of_integer"),
+        " の整数の冪 ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
+        " で、",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        " より ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
+        " である。以下で引くトレースの定義と性質は、この大きさの前提を満たす。",
+      ]),
+      paragraph([
         math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
         " と書く。",
         ref("matrix_power_agrees_on_image_of_commuting_idempotent"),
@@ -17012,6 +17025,19 @@ E_K \hat{Q}_\epsilon
         " により ",
         math(String.raw`\{0,1\}^{\hat{\mathcal{M}}} = \{0,1\}^{M_{\mathrm{col}}}`),
         "）。",
+      ]),
+      paragraph([
+        "行列の大きさ ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " は ",
+        ref("def_power_of_integer"),
+        " の整数の冪 ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
+        " で、",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        " より ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
+        " である。以下で引くトレースの定義と性質は、この大きさの前提を満たす。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
