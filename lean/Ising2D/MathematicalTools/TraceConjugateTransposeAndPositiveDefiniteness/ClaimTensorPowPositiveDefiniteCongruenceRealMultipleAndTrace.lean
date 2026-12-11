@@ -44,11 +44,11 @@ open Matrix
 
 /-- **`def_hermitian_positive_definite`**（`Mat(2^M, ℂ)`）: `A ∈ TensorPow M` が正定値であることは、`ν^{-1}` で番号へ移した成分の行列
 `C`（`C_{ik} = A (ν^{-1}(i)) (ν^{-1}(k))`、`Fin n` の添字）が正定値であることと同じである（Lean だけの段の補題。冒頭の説明を見よ）。 -/
-theorem isPositiveDefiniteTensorPow_iff_by_kronecker_numbering (M : ℕ) :
+theorem isPositiveDefiniteTensorPow_iff_by_kronecker_numbering (M : ℕ) (hd : 1 ≤ Fintype.card (Conf M)) :
     ∀ (n : ℕ), (∀ I : Conf M, ∃ k : Fin n, kroneckerNumbering I = finIndexToZZ n k) →
       ∀ (σ : Fin n → Conf M), (∀ k, kroneckerNumbering (σ k) = finIndexToZZ n k) →
         ∀ (A : TensorPow M) (C : Matrix (Fin n) (Fin n) ℂ), (∀ i k : Fin n, A (σ i) (σ k) = C i k) →
-          (IsPositiveDefiniteTensorPow A ↔
+          (IsPositiveDefiniteTensorPow hd A ↔
             (Cᴴ = C ∧ ∀ y : Fin n → ℂ, y ≠ 0 → ∃ r : ℝ, 0 < r ∧ conjugateBilinearValue y C y = (r : ℂ))) := by
   intro n hord σ hσ A Aν hAν
   have hent := tensorPow_entries_by_kronecker_numbering M n hord σ hσ
@@ -97,10 +97,11 @@ theorem isPositiveDefiniteTensorPow_iff_by_kronecker_numbering (M : ℕ) :
     exact ⟨r, hr, (hcbv x).trans hrx⟩
 
 /-- **`congruence_preserves_positive_definite`**（`Mat(2^M, ℂ)`）: `A ∈ TensorPow M` が正定値で `B'B = I` なら `B^*(AB)` は正定値。 -/
-theorem congruence_preserves_positive_definite_tensorPow {M : ℕ} {A B B' : TensorPow M}
-    (hA : IsPositiveDefiniteTensorPow A) (hB : B' * B = 1) : IsPositiveDefiniteTensorPow (Bᴴ * (A * B)) := by
+theorem congruence_preserves_positive_definite_tensorPow {M : ℕ} {hd : 1 ≤ Fintype.card (Conf M)}
+    {A B B' : TensorPow M} (hA : IsPositiveDefiniteTensorPow hd A) (hB : B' * B = 1) :
+    IsPositiveDefiniteTensorPow hd (Bᴴ * (A * B)) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
-  have hpd := isPositiveDefiniteTensorPow_iff_by_kronecker_numbering M n hord σ hσ
+  have hpd := isPositiveDefiniteTensorPow_iff_by_kronecker_numbering M hd n hord σ hσ
   -- 番号で読んだ成分の行列 `A_{ik}`・`B_{ik}`・`B'_{ik}`
   set Aν : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i k => A (σ i) (σ k) with hAν
   set Bν : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i k => B (σ i) (σ k) with hBν
@@ -135,10 +136,11 @@ theorem congruence_preserves_positive_definite_tensorPow {M : ℕ} {A B B' : Ten
   exact congruence_preserves_positive_definite ((hpd A Aν fun _ _ => rfl).1 hA) hBinv            -- `congruence_preserves_positive_definite` の `n → 2^M`
 
 /-- **`positive_real_multiple_preserves_positive_definite`**（`Mat(2^M, ℂ)`）: `A ∈ TensorPow M` が正定値、`α ∈ ℝ_{>0}` なら `α_ℂA` は正定値。 -/
-theorem positive_real_multiple_preserves_positive_definite_tensorPow {M : ℕ} {A : TensorPow M}
-    (hA : IsPositiveDefiniteTensorPow A) {α : ℝ} (hα : 0 < α) : IsPositiveDefiniteTensorPow ((α : ℂ) • A) := by
+theorem positive_real_multiple_preserves_positive_definite_tensorPow {M : ℕ} {hd : 1 ≤ Fintype.card (Conf M)}
+    {A : TensorPow M} (hA : IsPositiveDefiniteTensorPow hd A) {α : ℝ} (hα : 0 < α) :
+    IsPositiveDefiniteTensorPow hd ((α : ℂ) • A) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
-  have hpd := isPositiveDefiniteTensorPow_iff_by_kronecker_numbering M n hord σ hσ
+  have hpd := isPositiveDefiniteTensorPow_iff_by_kronecker_numbering M hd n hord σ hσ
   -- 番号で読んだ成分の行列 `A_{ik}`
   set Aν : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i k => A (σ i) (σ k) with hAν
   -- `α_ℂA` を番号で読んだ成分の行列は `α_ℂAν`
@@ -153,10 +155,11 @@ theorem positive_real_multiple_preserves_positive_definite_tensorPow {M : ℕ} {
   exact positive_real_multiple_preserves_positive_definite ((hpd A Aν fun _ _ => rfl).1 hA) hα    -- `positive_real_multiple_preserves_positive_definite` の `n → 2^M`
 
 /-- **`trace_of_positive_definite_is_positive`**（`Mat(2^M, ℂ)`）: `A ∈ TensorPow M` が正定値なら `tr(A) ∈ ℝ_{>0}`。 -/
-theorem trace_of_positive_definite_is_positive_tensorPow {M : ℕ} (A : TensorPow M) (hA : IsPositiveDefiniteTensorPow A) :
+theorem trace_of_positive_definite_is_positive_tensorPow {M : ℕ} {hd : 1 ≤ Fintype.card (Conf M)} (A : TensorPow M)
+    (hA : IsPositiveDefiniteTensorPow hd A) :
     ∃ s : ℝ, 0 < s ∧ A.trace = (s : ℂ) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
-  have hpd := isPositiveDefiniteTensorPow_iff_by_kronecker_numbering M n hord σ hσ
+  have hpd := isPositiveDefiniteTensorPow_iff_by_kronecker_numbering M hd n hord σ hσ
   -- 番号で読んだ成分の行列 `A_{ik}`
   set Aν : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i k => A (σ i) (σ k) with hAν
   -- `n ∈ ℤ_{≥1}`: 全ての成分が `1` の多重添字の番号 `k` があるので `{1,…,n}` は空でない

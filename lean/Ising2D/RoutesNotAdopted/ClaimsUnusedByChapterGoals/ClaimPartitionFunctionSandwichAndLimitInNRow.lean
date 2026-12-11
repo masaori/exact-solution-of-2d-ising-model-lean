@@ -19,7 +19,7 @@ Lean でも `(2 : ℝ) ^ M` である。
 
 ## 人手証明との対応
 
-- 主張の段落の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（人手 `power_of_two_in_integers_is_at_least_one`）: `card_conf_eq_power_of_two_at_least_one`
+- 主張の段落の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（人手 `power_of_two_in_integers_is_at_least_one`）: `card_conf_is_at_least_one`
 - 主張の段落の `W_ℝ`（人手 `def_W_real`）: `physicalSymTransferR` で述べる。`W` の成分が実数であること（人手 `W_is_real_symmetric_positive_definite`）は
   `physicalSymTransferC_hasRealEntries` で、`W_ℝ = ϱ(W)` は `physicalSymTransferR_eq_realMatrixOfRealEntries`
 - 主張の前提 `c(M_col) ∈ ℝ_{>0}`（人手 `def_rayleigh_sup`）: `rayleighSup_physicalSymTransferR_pos`
@@ -51,7 +51,7 @@ theorem partition_function_sandwich_and_limit_in_N_row {K1 K2 : ℝ} (hK1 : 0 < 
       ∧ Tendsto (fun Nrow : ℕ => 1 / ((M : ℝ) * Nrow) * Real.log (partitionFunction Nrow M K1 K2))
           atTop (𝓝 (1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K1 K2)))) := by
   -- 主張の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W ∈ Mat(d,ℂ)`・`W_ℝ ∈ Mat(d,ℝ)`・`x ∈ ℝ^d` は添字 `Conf M`
-  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
+  have _hd : 1 ≤ Fintype.card (Conf M) := card_conf_is_at_least_one M
   -- 主張の「`W` の成分はすべて実数（`W_is_real_symmetric_positive_definite`）、その成分を実数として並べた `W_ℝ`（`def_W_real`）」
   have _hWR : physicalSymTransferR M K1 K2
       = realMatrixOfRealEntries (physicalSymTransferC M K1 K2) (physicalSymTransferC_hasRealEntries K1 hK2) :=

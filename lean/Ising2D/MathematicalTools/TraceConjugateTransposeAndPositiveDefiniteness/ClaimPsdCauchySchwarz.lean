@@ -20,7 +20,7 @@
 
 - 人手の `x^⊤Py`（`def_real_bilinear_value` の `Σ_kΣ_l (x_kP_kl)y_l`）は Lean の `x ⬝ᵥ P *ᵥ y` で、
   `dotProduct_mulVec_eq_real_bilinear_value`（`RealMatrixBilinearFormAndNorm.lean`）が人手の和の形へ開く。
-- 人手の「`P` が対称」（`def_real_symmetric_matrix`）は Lean の `Matrix.IsSymm`。
+- 人手の「`P` が対称」（`def_real_symmetric_matrix`）は Lean の `RealMatrixIsSymmetric`。
 - 人手の `ℝ` の四則演算・分配律・有限和の項の並べ替えは、mathlib の `ring`・`field_simp`・`Finset.sum_add_distrib`・
   `Finset.mul_sum` で行う（人手もこれらを本文の主張ではなく `ℝ` の演算律として引く）。
 -/
@@ -36,7 +36,8 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- 人手 `psd_cauchy_schwarz` の証明の `q(t)` の展開の 7 行（`w(t)_k := y_k + t x_k`、`q(t) := w(t)^⊤Pw(t)`）。
 `q(t) = (x^⊤Px)t^2 + 2(y^⊤Px)t + y^⊤Py`。 -/
-theorem psd_cauchy_schwarz_q_expand {P : Matrix n n ℝ} (hP : P.IsSymm) (x y : n → ℝ) (t : ℝ) :
+theorem psd_cauchy_schwarz_q_expand {hn : 1 ≤ Fintype.card n} {P : Matrix n n ℝ} (hP : RealMatrixIsSymmetric hn P)
+    (x y : n → ℝ) (t : ℝ) :
     (fun k => y k + t * x k) ⬝ᵥ P *ᵥ (fun k => y k + t * x k)
       = (x ⬝ᵥ P *ᵥ x) * t ^ 2 + 2 * (y ⬝ᵥ P *ᵥ x) * t + y ⬝ᵥ P *ᵥ y :=
   calc (fun k => y k + t * x k) ⬝ᵥ P *ᵥ (fun k => y k + t * x k)
@@ -66,7 +67,7 @@ theorem psd_cauchy_schwarz_q_expand {P : Matrix n n ℝ} (hP : P.IsSymm) (x y : 
 
 `P ∈ Mat(n, ℝ)` が対称かつ半正定値（`∀ x, xᵀPx ≥ 0`）ならば、
 任意の `x, y ∈ ℝ^n` について `(yᵀPx)² ≤ (xᵀPx)(yᵀPy)`。 -/
-theorem psd_cauchy_schwarz {P : Matrix n n ℝ} (hP : P.IsSymm)
+theorem psd_cauchy_schwarz {hn : 1 ≤ Fintype.card n} {P : Matrix n n ℝ} (hP : RealMatrixIsSymmetric hn P)
     (hpsd : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ P *ᵥ x) (x y : n → ℝ) :
     (y ⬝ᵥ P *ᵥ x) ^ 2 ≤ (x ⬝ᵥ P *ᵥ x) * (y ⬝ᵥ P *ᵥ y) := by
   have hq0 : ∀ t : ℝ, 0 ≤ (x ⬝ᵥ P *ᵥ x) * t ^ 2 + 2 * (y ⬝ᵥ P *ᵥ x) * t + y ⬝ᵥ P *ᵥ y :=

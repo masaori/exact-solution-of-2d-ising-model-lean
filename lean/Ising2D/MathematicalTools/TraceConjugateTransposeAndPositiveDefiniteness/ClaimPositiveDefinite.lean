@@ -294,8 +294,8 @@ Lean も同じ段で示す: `I` の正定値は `identity_matrix_is_positive_def
 人手の `H := (1/2)_ℂ S` の `H^* = H`（`real_multiple_of_hermitian_is_hermitian` の `α = 1/2`）と、`T^* = T`（`exp_of_hermitian_is_hermitian` を
 `H` に当てはめる）は、それぞれの具体版 `real_multiple_isHermitian_tensorPow`・`matExp_conjTranspose_of_conjTranspose_eq` を引き、
 人手の `exp(H)exp(H) = exp(H+H)`（`theorem_exp_product` の `K = ℂ`）はその具体版 `matrix_exp_product` を引く。 -/
-theorem posDef_exp_of_isHermitian {M : ℕ} {S : TensorPow M} (hS : S.IsHermitian) :
-    IsPositiveDefiniteTensorPow (NormedSpace.exp S) := by
+theorem posDef_exp_of_isHermitian {M : ℕ} (hd : 1 ≤ Fintype.card (Conf M)) {S : TensorPow M} (hS : S.IsHermitian) :
+    IsPositiveDefiniteTensorPow hd (NormedSpace.exp S) := by
   -- 人手の `H := (1/2)_ℂ S`（`inclusion_rr_to_cc`）
   set X : TensorPow M := ((1 / 2 : ℝ) : ℂ) • S with hX
   -- 人手の `H^* = H`（`real_multiple_of_hermitian_is_hermitian` の `α = 1/2`）
@@ -305,7 +305,7 @@ theorem posDef_exp_of_isHermitian {M : ℕ} {S : TensorPow M} (hS : S.IsHermitia
     rw [matrix_exp_product X X rfl, hX, ← two_smul ℂ, smul_smul]
     norm_num
   -- 人手 `T^* = T`（`exp_of_hermitian_is_hermitian`、`S → H = S/2`）
-  have hT : (NormedSpace.exp X)ᴴ = NormedSpace.exp X := matExp_conjTranspose_of_conjTranspose_eq X hhalf
+  have hT : (NormedSpace.exp X)ᴴ = NormedSpace.exp X := matExp_conjTranspose_of_conjTranspose_eq hd X hhalf
   -- 人手 `T'T = I`（`exp_of_negative_is_left_inverse` を `H` に当てはめる。`T' := exp(-H)`）
   have hT' : matExp (-X) * NormedSpace.exp X = 1 := matExp_neg_mul_matExp_tensorPow X
   -- 人手の主の鎖 `exp(S) = exp(H+H) = exp(H)exp(H) = TT = T^*T = T^*(IT)`
@@ -319,7 +319,7 @@ theorem posDef_exp_of_isHermitian {M : ℕ} {S : TensorPow M} (hS : S.IsHermitia
   -- 人手 `identity_matrix_is_positive_definite` より `I` は正定値、`T'T = I` なので
   -- `congruence_preserves_positive_definite`（`A = I`, `B = T`, `B' = T'`）より `T^*(IT)` は正定値
   rw [hchain]
-  exact congruence_preserves_positive_definite_tensorPow identity_matrix_is_positive_definite_tensorPow hT'
+  exact congruence_preserves_positive_definite_tensorPow (identity_matrix_is_positive_definite_tensorPow hd) hT'
 
 end PosDef
 

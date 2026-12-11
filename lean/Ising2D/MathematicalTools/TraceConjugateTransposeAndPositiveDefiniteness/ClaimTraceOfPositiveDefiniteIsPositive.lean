@@ -50,13 +50,14 @@ open scoped ComplexOrder
 def conjugateBilinearValue {ι : Type*} [Fintype ι] (x : ι → ℂ) (A : Matrix ι ι ℂ) (y : ι → ℂ) : ℂ :=
   ∑ k, ∑ l, (star (x k) * A k l) * y l
 
-/-- **`def_hermitian_positive_definite`** の正定値の `Mat(2^M,ℂ)` の場合（添字を `2^M` 個の行配位 `Conf M` で付けた行列 `A`）:
+/-- **`def_hermitian_positive_definite`** の正定値の `Mat(2^M,ℂ)` の場合（添字を `2^M` 個の行配位 `Conf M` で付けた行列 `A`。
+本文の前提 `n ∈ ℤ_{≥1}`（`n → 2^M`）は、`Conf M` の個数が 1 以上であることの証明 `_hd` を引数に取って持つ）:
 `A^* = A`（エルミート）で、零でない全ての `x ∈ ℂ^{Conf M}` について `x^*Ax ∈ ℝ_{>0}`、すなわち `x^*Ax = r_ℂ` を満たす
 `r ∈ ℝ_{>0}` がある（`x^*Ax` は `def_conjugate_bilinear_value`、`r_ℂ` は `inclusion_rr_to_cc`、`0` は `def_zero_matrix` の零ベクトル）。
 添字 `{1,…,n}`（`Fin n`）の行列の正定値は述語の宣言を置かず、それを使う主張（`trace_of_positive_definite_is_positive`・
 `congruence_preserves_positive_definite`・`positive_real_multiple_preserves_positive_definite`）の中に同じ条件を書き下す
 （これらの主張は最終定理に繋がらないので、述語を宣言すると最終定理に繋がらない宣言が増える）。 -/
-def IsPositiveDefiniteTensorPow {M : ℕ} (A : TensorPow M) : Prop :=
+def IsPositiveDefiniteTensorPow {M : ℕ} (_hd : 1 ≤ Fintype.card (Conf M)) (A : TensorPow M) : Prop :=
   Aᴴ = A ∧ ∀ x : Conf M → ℂ, x ≠ 0 → ∃ r : ℝ, 0 < r ∧ conjugateBilinearValue x A x = (r : ℂ)
 
 /-- 標準基底ベクトル `b^{(k)}_i := δ_{ik}`（`def_kronecker_delta`）。 -/

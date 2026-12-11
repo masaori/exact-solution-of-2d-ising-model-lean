@@ -74,7 +74,7 @@ export default defineBlocks([
     kind: "definition",
     title: { text: "Symmetry of a real matrix" },
     labels: ["def_real_symmetric_matrix"],
-    lean: ["Ising2D.real_matrix_isSymm_iff"],
+    lean: ["Ising2D.RealMatrixIsSymmetric"],
     statement: [
       paragraph([
         "Let ",

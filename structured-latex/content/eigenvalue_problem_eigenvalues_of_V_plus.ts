@@ -232,6 +232,19 @@ S_2 &= (K_2^*)_{\mathbb{C}}\left(\sigma_1^x + \sigma_2^x + \cdots + \sigma_{M_{\
     ],
     proof: [
       paragraph([
+        "行列の大きさ ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " は ",
+        ref("def_power_of_integer"),
+        " の整数の冪 ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
+        " で、",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        " より ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
+        " である。以下で行や列の数をこの値として引く定義と主張（行列の全体、成分がすべて実数であること、実対称、エルミート）は、行や列の数が 1 以上の整数であることを前提にしており、この前提はこれで満たされる。",
+      ]),
+      paragraph([
         "Step 0（用いる ",
         math(String.raw`2\times 2`),
         " の積）。準備として、主張の ",
@@ -1127,6 +1140,7 @@ G
         "2026-11-13（Lean の通しの証明のゴールラインの確認）: 並べて書いた積の括弧の付け方が定まっていなかった箇所を直した。主張の G の式を def_finite_product_of_matrices の有限積 G := Π_{j=1}^{M_col}F_j^{(G)}（F_1^{(G)} = σ_1^y、F_j^{(G)} = σ_j^x（2 ≤ j ≤ M_col−1）、F_{M_col}^{(G)} = σ_{M_col}^y）にし（並べて書いた σ_1^yσ_2^xσ_3^x⋯ は M_col = 2, 3 で字面が合わなかった）、M_col ≥ 2（def_H1_plus の範囲）を主張に書いた。Step 1 の準備の Z_m・Y_m の表示を、epsilon_anticommutes_with_jordan_wigner_Z・Z_Y_linearly_independent の Step 3 と同じ「定義の有限積 Π F_j → (k) で因子を σ_j^{a_j} に → site_pauli_prefix_product_kronecker_form → a_j の定義」の 4 行にし、「積は左から掛けたものと読む」の根拠を外した。Step 2 の準備の Y_m・Z_{m+1}・Y_{M_col}・Z_1 の表示は、Step 1 の準備の表示を m を替えて引く形にした（Y_{M_col}・Z_1 は因子の並びの第 1・最後の因子を分けて書く行を足した）。G の表示を a_j^{(G)} と (kG) を置いた同じ 4 行にした。表示の式と鎖の残りは不変。",
         "2026-11-13: Step 0 の三つの Pauli 行列積で σ^x, σ^y, σ^z の成分を引く段落の参照と、鎖の 1 行目・最後の行の根拠（6 行）を、Pauli 行列の積の主張 pauli_matrix_products から、そこから分けた定義 def_pauli_matrices に替えた。σ^xσ^x = I を引く段落と Step 1・Step 2 の行は pauli_matrix_products のまま。式は不変。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: Step 0 の三つの Pauli 行列積の鎖で、左から足す 0_C と右から足す 0_C を「0_C は加法の単位元」の 1 行でまとめて消していた行を、左から足す 0_C（complex_zero_plus_is_original を 2 か所へ）と右から足す 0_C（complex_numbers_form_a_field の加法の単位元を 2 か所へ）の 2 行に分けた。complex_numbers_form_a_field が示すのは z + 0_C = z だけであるため。式の両端は不変。",
+        "2026-12-11（Lean の具体版の行列の定義に本文の前提を持たせる点検）: 行や列の数を 2^{M_col} として引く定義と主張（行列の全体、成分がすべて実数であること、実対称、エルミート）は、行や列の数が ℤ_{≥1} の元であることを前提にするのに、本文はその前提を満たす根拠を引いていなかった（仮定の抜け）。証明の冒頭に、行列の大きさ 2^{M_col} が def_power_of_integer の整数の冪 2_ℤ^{M_col} で、power_of_two_in_integers_is_at_least_one より ℤ_{≥1} の元であることを書いた。主張は変えていない。",
       ],
     },
   },
@@ -4710,6 +4724,19 @@ E_K \check{Q}_\epsilon
     ],
     proof: [
       paragraph([
+        "行列の大きさ ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " は ",
+        ref("def_power_of_integer"),
+        " の整数の冪 ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
+        " で、",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        " より ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
+        " である。以下で行や列の数をこの値として引く定義と主張（行列の全体、エルミート、正定値）は、行や列の数が 1 以上の整数であることを前提にしており、この前提はこれで満たされる。",
+      ]),
+      paragraph([
         "Step 1（表示）。二つの因子を順に書き直す（",
         ref("def_V_plus"),
         "、",
@@ -4885,6 +4912,7 @@ V^{(+)}
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。",
         "2026-11-04（全証明の SageMath 検算）: 数値検証の場所は sagemath/check/V_plus_is_positive_definite/（K_1 = 2 log y・K_2 = log x と選んで AA で厳密に、と def_exp の部分和のボールで）。Step 1 の最後の段落を、引いていた scalar_identity_commutes（[cI, A] = O）では出ない B(cA) = c(BA)・(cX)B = c(XB) を scalar_multiple_factors_out_of_right_factor・scalar_multiple_factors_out_of_left_factor で引く鎖にした。Step 2 の S_2 のエルミート性の根拠を、実係数倍ではなく iH_is_real_symmetric と real_symmetric_matrix_is_hermitian（A → S_2）にした。Step 3 の (2s_2)^{M_col/2} > 0 に def_second_transfer_matrix_prefactor を引いた。主張は変えていない。",
         "2026-11-03（Lean の通しの証明のゴールラインの確認）: Step 2 が「def_hermitian_positive_definite の最後の注意よりエルミート」と定義の中の主張を引いていたのを、それを切り出した定義 def_real_symmetric_complex_matrix と主張 real_symmetric_matrix_is_hermitian（n → 2^{M_col}、A → S_1^{(+)}）を引く形にした。主張は変えていない。",
+        "2026-12-11（Lean の具体版の行列の定義に本文の前提を持たせる点検）: 行や列の数を 2^{M_col} として引く定義と主張（行列の全体、エルミート、正定値）は、行や列の数が ℤ_{≥1} の元であることを前提にするのに、本文はその前提を満たす根拠を引いていなかった（仮定の抜け）。証明の冒頭に、行列の大きさ 2^{M_col} が def_power_of_integer の整数の冪 2_ℤ^{M_col} で、power_of_two_in_integers_is_at_least_one より ℤ_{≥1} の元であることを書いた。主張は変えていない。",
       ],
     },
   },
@@ -5201,6 +5229,19 @@ R^{(+)}V^{(+)}
     ],
     proof: [
       paragraph([
+        "行列の大きさ ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " は ",
+        ref("def_power_of_integer"),
+        " の整数の冪 ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
+        " で、",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        " より ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
+        " である。以下で行や列の数をこの値として引く定義と主張（行列の全体、正定値、トレース）は、行や列の数が 1 以上の整数であることを前提にしており、この前提はこれで満たされる。",
+      ]),
+      paragraph([
         math(String.raw`n := 2^{M_{\mathrm{col}}}`),
         " と置く。",
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
@@ -5226,6 +5267,7 @@ R^{(+)}V^{(+)}
       notes: [
         "旧 V_plus_inverse_positive_and_trace_positivity の Step 2 から、V^{(+)} 自身のトレース正値性だけを一主張として分離した。Lean の対応定理は Ising2D.trace_VPlus_pos。",
         "2026-11-04（全証明の SageMath 検算）: 散文の「〜と〜より」を、二つの主張を順に当てる (∵) 付きの二行にした。主張に V^{(+)} の住処と、ℝ_{>0} が def_hermitian_positive_definite の略記であることを書いた（主張の値は不変）。数値検証: sagemath/check/trace_V_plus_is_positive/（AA の厳密計算と def_exp の部分和のボール）。",
+        "2026-12-11（Lean の具体版の行列の定義に本文の前提を持たせる点検）: 行や列の数を 2^{M_col} として引く定義と主張（行列の全体、正定値、トレース）は、行や列の数が ℤ_{≥1} の元であることを前提にするのに、本文はその前提を満たす根拠を引いていなかった（仮定の抜け）。証明の冒頭に、行列の大きさ 2^{M_col} が def_power_of_integer の整数の冪 2_ℤ^{M_col} で、power_of_two_in_integers_is_at_least_one より ℤ_{≥1} の元であることを書いた。主張は変えていない。",
       ],
     },
   },

@@ -85,12 +85,13 @@ theorem identity_conjTranspose_tensorPow : (1 : TensorPow M)ᴴ = 1 :=
       _ = (1 : TensorPow M) k l := Matrix.one_apply.symm                         -- `def_identity_matrix`（`i → k`, `j → l`）
 
 /-- 人手 準備: `S^* = S` なら、すべての `m` について `(S^m)^* = S^m`（`m` についての帰納法）。 -/
-theorem tensorPow_pow_conjTranspose_of_conjTranspose_eq (S : TensorPow M) (hS : Sᴴ = S) (m : ℕ) :
+theorem tensorPow_pow_conjTranspose_of_conjTranspose_eq (hd : 1 ≤ Fintype.card (Conf M)) (S : TensorPow M)
+    (hS : Sᴴ = S) (m : ℕ) :
     (S ^ m)ᴴ = S ^ m := by
   induction m with
   | zero =>
     calc (S ^ 0)ᴴ = (1 : TensorPow M)ᴴ := by rw [(tensorPow_pow_zero_and_succ S).1] -- `def_matrix_power` の `A^0 := I`
-      _ = 1 := identity_matrix_is_positive_definite_tensorPow.1                 -- `I^* = I`（`identity_matrix_is_positive_definite` より `I` はエルミート）
+      _ = 1 := (identity_matrix_is_positive_definite_tensorPow hd).1                 -- `I^* = I`（`identity_matrix_is_positive_definite` より `I` はエルミート）
       _ = S ^ 0 := (tensorPow_pow_zero_and_succ S).1.symm                        -- `def_matrix_power` の `A^0 := I`
   | succ m ih =>
     calc (S ^ (m + 1))ᴴ = (S ^ m * S)ᴴ := by rw [(tensorPow_pow_zero_and_succ S).2 m] -- `def_matrix_power` の `A^{m+1} := A^mA`
@@ -111,7 +112,8 @@ theorem star_inv_factorial (m : ℕ) : star ((m.factorial : ℂ))⁻¹ = ((m.fac
   exact complex_conjugate_of_real_inclusion _                                    -- `complex_conjugate_of_real_inclusion`
 
 /-- 人手 `((E_N)^*)_{kl}` の 8 行。 -/
-theorem expPartialSum_conjTranspose_apply (S : TensorPow M) (hS : Sᴴ = S) (N : ℕ) (k l : Conf M) :
+theorem expPartialSum_conjTranspose_apply (hd : 1 ≤ Fintype.card (Conf M)) (S : TensorPow M) (hS : Sᴴ = S)
+    (N : ℕ) (k l : Conf M) :
     (expPartialSum S N)ᴴ k l = expPartialSum S N k l :=
   calc (expPartialSum S N)ᴴ k l
       = star (expPartialSum S N l k) := matrix_conf_conjTranspose_apply _ k l                -- `def_hermitian_positive_definite`
@@ -126,16 +128,18 @@ theorem expPartialSum_conjTranspose_apply (S : TensorPow M) (hS : Sᴴ = S) (N :
     _ = ∑ m ∈ Finset.range (N + 1), ((m.factorial : ℂ))⁻¹ * (S ^ m)ᴴ k l :=
         Finset.sum_congr rfl (fun m _ => by rw [matrix_conf_conjTranspose_apply])                                        -- `def_hermitian_positive_definite` を各項へ
     _ = ∑ m ∈ Finset.range (N + 1), ((m.factorial : ℂ))⁻¹ * (S ^ m) k l := by
-        simp only [tensorPow_pow_conjTranspose_of_conjTranspose_eq S hS]                     -- 上で示した `(S^m)^* = S^m` を各項へ
+        simp only [tensorPow_pow_conjTranspose_of_conjTranspose_eq hd S hS]                     -- 上で示した `(S^m)^* = S^m` を各項へ
     _ = expPartialSum S N k l := (expPartialSum_apply S N k l).symm                          -- `(E_N)_{kl}` の成分の式
 
 /-- 人手「すべての `N` で `E_N^* = E_N`」。 -/
-theorem expPartialSum_conjTranspose (S : TensorPow M) (hS : Sᴴ = S) (N : ℕ) :
+theorem expPartialSum_conjTranspose (hd : 1 ≤ Fintype.card (Conf M)) (S : TensorPow M) (hS : Sᴴ = S)
+    (N : ℕ) :
     (expPartialSum S N)ᴴ = expPartialSum S N :=
-  Matrix.ext (expPartialSum_conjTranspose_apply S hS N)
+  Matrix.ext (expPartialSum_conjTranspose_apply hd S hS N)
 
 /-- **人手 `exp_of_hermitian_is_hermitian`**: `S^* = S` なら `exp(S)^* = exp(S)`。 -/
-theorem matExp_conjTranspose_of_conjTranspose_eq (S : TensorPow M) (hS : Sᴴ = S) :
+theorem matExp_conjTranspose_of_conjTranspose_eq (hd : 1 ≤ Fintype.card (Conf M)) (S : TensorPow M)
+    (hS : Sᴴ = S) :
     (matExp S)ᴴ = matExp S := by
   -- `def_exp` (1): `E_N → exp(S)`（具体版 `matrix_exp_eq_limit_of_partial_sums`）
   have hE : Tendsto (fun N => expPartialSum S N) atTop (𝓝 (matExp S)) :=
@@ -144,7 +148,7 @@ theorem matExp_conjTranspose_of_conjTranspose_eq (S : TensorPow M) (hS : Sᴴ = 
   have hT := conjTranspose_tendsto_tensorPow (fun N => expPartialSum S N) (matExp S)
     (tendsto_iff_norm_sub_tendsto_zero.1 hE)
   -- `E_N^* = E_N` なので `E_N → exp(S)^*`
-  simp only [expPartialSum_conjTranspose S hS] at hT
+  simp only [expPartialSum_conjTranspose hd S hS] at hT
   -- `matrix_norm_triangle_inequality` (4)（極限の一意性）
   exact tendsto_nhds_unique (tendsto_iff_norm_sub_tendsto_zero.2 hT) hE
 

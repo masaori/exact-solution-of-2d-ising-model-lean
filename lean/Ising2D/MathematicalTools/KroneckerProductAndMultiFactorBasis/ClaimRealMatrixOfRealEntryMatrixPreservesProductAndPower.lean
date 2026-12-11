@@ -32,7 +32,7 @@
   `A'_{ik} := A_{ν^{-1}(i)ν^{-1}(k)}` に一般の版を当て、成分を `ν^{-1}` で戻して得る（Lean だけの段。`ϱ` と番号への移し替えの交換は
   `realMatrixOfRealEntries_tensorPow_apply_eq_fin`、行列の等号は `realMatrix_conf_entries_by_kronecker_numbering`）。
   `Mat(2^M, ℂ)` の `A^0 = I` の成分が実数であることは `identity_matrix_tensorPow_hasRealEntries` である。
-- 人手の `Mat^re(m,n,ℂ)` の元 `A` は、Lean では行列 `A` と `MatrixHasRealEntries A` の証明 `hA` の組である
+- 人手の `Mat^re(m,n,ℂ)` の元 `A` は、Lean では行列 `A` と `MatrixHasRealEntries hm hn A` の証明 `hA` の組である
   （`DefinitionRealMatrixOfRealEntryMatrix.lean`）。`(AB)_ℝ` に渡す証明は `matrix_mul_hasRealEntries`（`Mat(2^M, ℂ)` の版は `matrix_mul_hasRealEntries_tensorPow`）、`(A^q)_ℝ` に渡す証明は
   `matrix_pow_hasRealEntries` である。`MatrixHasRealEntries` は命題なので、どの証明を渡しても `realMatrixOfRealEntries` の値は同じである。
   `A^{q+1}` と `A^qA` は行列として等しいが証明の型が違うので、その行は `realMatrixOfRealEntries_congr`（等しい行列の `ϱ` は等しい）で書く。
@@ -52,16 +52,18 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 namespace Ising2D
 
 /-- 等しい行列の `ϱ` は等しい（`ϱ` は写像なので、引数が等しければ値が等しい）。 -/
-theorem realMatrixOfRealEntries_congr {m n : ℕ} {B B' : Matrix (Fin m) (Fin n) ℂ} (h : B = B')
-    (hB : MatrixHasRealEntries B) (hB' : MatrixHasRealEntries B') :
+theorem realMatrixOfRealEntries_congr {m n : ℕ} {hm : 1 ≤ Fintype.card (Fin m)} {hn : 1 ≤ Fintype.card (Fin n)}
+    {B B' : Matrix (Fin m) (Fin n) ℂ} (h : B = B')
+    (hB : MatrixHasRealEntries hm hn B) (hB' : MatrixHasRealEntries hm hn B') :
     realMatrixOfRealEntries B hB = realMatrixOfRealEntries B' hB' := by
   subst h
   rfl
 
 /-- **人手 `real_matrix_of_real_entry_matrix_preserves_product`**: `(AB)_ℝ = A_ℝB_ℝ`（`A ∈ Mat^re(m,n,ℂ)`、`B ∈ Mat^re(n,p,ℂ)`、`n ≥ 1`）。 -/
 theorem real_matrix_of_real_entry_matrix_preserves_product {m n p : ℕ} [Nonempty (Fin n)]
+    {hm : 1 ≤ Fintype.card (Fin m)} {hn : 1 ≤ Fintype.card (Fin n)} {hp : 1 ≤ Fintype.card (Fin p)}
     (A : Matrix (Fin m) (Fin n) ℂ) (B : Matrix (Fin n) (Fin p) ℂ)
-    (hA : MatrixHasRealEntries A) (hB : MatrixHasRealEntries B) :
+    (hA : MatrixHasRealEntries hm hn A) (hB : MatrixHasRealEntries hn hp B) :
     realMatrixOfRealEntries (A * B) (matrix_mul_hasRealEntries A B hA hB)
       = realMatrixOfRealEntries A hA * realMatrixOfRealEntries B hB := by
   apply ((realMatrix_fin_entries_determine_and_realize m p).1 _ _).mpr
@@ -100,24 +102,26 @@ theorem identity_matrix_entry_eq_real_identity_entry {n : ℕ} (s t : Fin n) :
 
 /-- **人手 `real_matrix_of_real_entry_matrix_preserves_power` の `q = 0`**: `I` の成分はすべて実数
 （`(I_{Mat(n,ℝ)})_st` が `def_matrix_with_real_entries` の `r` に当たる）。 -/
-theorem identity_matrix_hasRealEntries {n : ℕ} : MatrixHasRealEntries (1 : Matrix (Fin n) (Fin n) ℂ) :=
+theorem identity_matrix_hasRealEntries {n : ℕ} (hn : 1 ≤ Fintype.card (Fin n)) :
+    MatrixHasRealEntries hn hn (1 : Matrix (Fin n) (Fin n) ℂ) :=
   fun s t => ⟨(1 : Matrix (Fin n) (Fin n) ℝ) s t, identity_matrix_entry_eq_real_identity_entry s t⟩
 
 /-- **人手 `real_matrix_of_real_entry_matrix_preserves_power` の「`A^q` の成分はすべて実数」**（`q` の帰納法。
 `q = 0` は `identity_matrix_hasRealEntries`、`q + 1` は `A^{q+1} = A^qA` と `product_of_real_entry_matrices_has_real_entries`
 （`A → A^q`, `B → A`））。 -/
-theorem matrix_pow_hasRealEntries {n : ℕ} [Nonempty (Fin n)] (A : Matrix (Fin n) (Fin n) ℂ)
-    (hA : MatrixHasRealEntries A) : ∀ q : ℕ, MatrixHasRealEntries (A ^ q)
+theorem matrix_pow_hasRealEntries {n : ℕ} [Nonempty (Fin n)] {hn : 1 ≤ Fintype.card (Fin n)}
+    (A : Matrix (Fin n) (Fin n) ℂ)
+    (hA : MatrixHasRealEntries hn hn A) : ∀ q : ℕ, MatrixHasRealEntries hn hn (A ^ q)
   | 0 => by
       rw [(matrix_fin_pow_zero_and_succ A).1]                                 -- `def_matrix_power` の `A^0 := I`
-      exact identity_matrix_hasRealEntries
+      exact identity_matrix_hasRealEntries hn
   | q + 1 => by
       rw [(matrix_fin_pow_zero_and_succ A).2 q]                               -- `def_matrix_power` の `A^{q+1} := A^qA`
       exact matrix_mul_hasRealEntries _ _ (matrix_pow_hasRealEntries A hA q) hA
 
 /-- **人手 `real_matrix_of_real_entry_matrix_preserves_power`**: `(A^q)_ℝ = (A_ℝ)^q`（`A ∈ Mat^re(n,n,ℂ)`、`n ≥ 1`）。 -/
 theorem real_matrix_of_real_entry_matrix_preserves_power {n : ℕ} [Nonempty (Fin n)]
-    (A : Matrix (Fin n) (Fin n) ℂ) (hA : MatrixHasRealEntries A) :
+    {hn : 1 ≤ Fintype.card (Fin n)} (A : Matrix (Fin n) (Fin n) ℂ) (hA : MatrixHasRealEntries hn hn A) :
     ∀ q : ℕ, realMatrixOfRealEntries (A ^ q) (matrix_pow_hasRealEntries A hA q)
       = realMatrixOfRealEntries A hA ^ q
   | 0 => by
@@ -151,32 +155,35 @@ theorem real_matrix_of_real_entry_matrix_preserves_power {n : ℕ} [Nonempty (Fi
 variable {M : ℕ}
 
 /-- 等しい行列の `ϱ` は等しい（`Mat(2^M, ℂ)` の場合）。 -/
-theorem realMatrixOfRealEntries_congr_tensorPow {B B' : TensorPow M} (h : B = B')
-    (hB : MatrixHasRealEntries B) (hB' : MatrixHasRealEntries B') :
+theorem realMatrixOfRealEntries_congr_tensorPow {hd : 1 ≤ Fintype.card (Conf M)} {B B' : TensorPow M}
+    (h : B = B') (hB : MatrixHasRealEntries hd hd B) (hB' : MatrixHasRealEntries hd hd B') :
     realMatrixOfRealEntries B hB = realMatrixOfRealEntries B' hB' := by
   subst h
   rfl
 
 /-- `ϱ` は `ν^{-1}` で番号へ移すことと交換する: `B'_{ik} = B_{ν^{-1}(i)ν^{-1}(k)}` なら `((B_ℝ)')_{ik} = (B'_ℝ)_{ik}`
 （Lean だけの段。`def_real_matrix_of_real_entry_matrix` の `w_pq` の一意性 `realMatrixOfRealEntries_apply_eq`）。 -/
-theorem realMatrixOfRealEntries_tensorPow_apply_eq_fin {n : ℕ} (σ : Fin n → Conf M)
-    (B : TensorPow M) (hB : MatrixHasRealEntries B) (B' : Matrix (Fin n) (Fin n) ℂ) (hB' : MatrixHasRealEntries B')
+theorem realMatrixOfRealEntries_tensorPow_apply_eq_fin {n : ℕ} {hd : 1 ≤ Fintype.card (Conf M)}
+    {hn : 1 ≤ Fintype.card (Fin n)} (σ : Fin n → Conf M)
+    (B : TensorPow M) (hB : MatrixHasRealEntries hd hd B) (B' : Matrix (Fin n) (Fin n) ℂ)
+    (hB' : MatrixHasRealEntries hn hn B')
     (h : ∀ i k : Fin n, B (σ i) (σ k) = B' i k) (i k : Fin n) :
     realMatrixOfRealEntries B hB (σ i) (σ k) = realMatrixOfRealEntries B' hB' i k :=
   (realMatrixOfRealEntries_apply_eq B' hB'
     ((h i k).symm.trans (ofReal_realMatrixOfRealEntries_apply B hB (σ i) (σ k)).symm)).symm
 
 /-- **`real_matrix_of_real_entry_matrix_preserves_product` の `Mat(2^M, ℂ)` の版**: `(AB)_ℝ = A_ℝB_ℝ`。 -/
-theorem real_matrix_of_real_entry_matrix_preserves_product_tensorPow
-    (A B : TensorPow M) (hA : MatrixHasRealEntries A) (hB : MatrixHasRealEntries B) :
+theorem real_matrix_of_real_entry_matrix_preserves_product_tensorPow {hd : 1 ≤ Fintype.card (Conf M)}
+    (A B : TensorPow M) (hA : MatrixHasRealEntries hd hd A) (hB : MatrixHasRealEntries hd hd B) :
     realMatrixOfRealEntries (A * B) (matrix_mul_hasRealEntries_tensorPow A B hA hB)
       = realMatrixOfRealEntries A hA * realMatrixOfRealEntries B hB := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  have hn := card_fin_is_at_least_one_of_mem (hord (Classical.arbitrary (Conf M))).choose
   haveI : Nonempty (Fin n) := ⟨(hord (Classical.arbitrary (Conf M))).choose⟩
   let A' : Matrix (Fin n) (Fin n) ℂ := fun i k => A (σ i) (σ k)
   let B' : Matrix (Fin n) (Fin n) ℂ := fun i k => B (σ i) (σ k)
-  have hA' : MatrixHasRealEntries A' := fun i k => hA (σ i) (σ k)
-  have hB' : MatrixHasRealEntries B' := fun i k => hB (σ i) (σ k)
+  have hA' : MatrixHasRealEntries hn hn A' := fun i k => hA (σ i) (σ k)
+  have hB' : MatrixHasRealEntries hn hn B' := fun i k => hB (σ i) (σ k)
   have hAB : ∀ i k : Fin n, (A * B) (σ i) (σ k) = (A' * B') i k := fun i k => by
     rw [tensorPow_mul_apply_eq_mat_mult M n hord σ hσ A B i k, matrix_mul_apply_sum]  -- `mat_mult` の二つの書き方
   apply ((realMatrix_conf_entries_by_kronecker_numbering M n hord σ hσ).1 _ _).mpr  -- `def_real_matrices`
@@ -200,7 +207,8 @@ theorem real_matrix_of_real_entry_matrix_preserves_product_tensorPow
 /-- **`real_matrix_of_real_entry_matrix_preserves_power` の `q = 0` の `Mat(2^M, ℂ)` の版**: `I` の成分はすべて実数。
 多重添字 `I, K` を `ν^{-1}(s)`・`ν^{-1}(t)` と書き、`I_{ν^{-1}(s)ν^{-1}(t)} = δ_st`（`def_identity_matrix`）を `Fin n` の単位行列の成分に移して
 `identity_matrix_hasRealEntries` を当てる。 -/
-theorem identity_matrix_tensorPow_hasRealEntries : MatrixHasRealEntries (1 : TensorPow M) := by
+theorem identity_matrix_tensorPow_hasRealEntries (hd : 1 ≤ Fintype.card (Conf M)) :
+    MatrixHasRealEntries hd hd (1 : TensorPow M) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
   intro I K
   obtain ⟨s, hs⟩ := hord I
@@ -208,29 +216,30 @@ theorem identity_matrix_tensorPow_hasRealEntries : MatrixHasRealEntries (1 : Ten
   have hI : σ s = I := kronecker_numbering_injective _ _ (by rw [hσ, hs])    -- `σ` の全射（`hord` と `ν` の単射から）
   have hK : σ t = K := kronecker_numbering_injective _ _ (by rw [hσ, ht])
   subst hI hK
-  obtain ⟨r, hr⟩ := identity_matrix_hasRealEntries (n := n) s t
+  obtain ⟨r, hr⟩ := identity_matrix_hasRealEntries (card_fin_is_at_least_one_of_mem s) s t
   refine ⟨r, ?_⟩
   rw [tensorPow_one_apply_eq_identity_matrix M n σ hσ s t, ← identity_matrix_apply s t, hr]  -- `def_identity_matrix` の二つの書き方
 
 /-- **`real_matrix_of_real_entry_matrix_preserves_power` の「`A^q` の成分はすべて実数」の `Mat(2^M, ℂ)` の版**。 -/
-theorem matrix_pow_hasRealEntries_tensorPow (A : TensorPow M) (hA : MatrixHasRealEntries A) :
-    ∀ q : ℕ, MatrixHasRealEntries (A ^ q)
+theorem matrix_pow_hasRealEntries_tensorPow {hd : 1 ≤ Fintype.card (Conf M)} (A : TensorPow M)
+    (hA : MatrixHasRealEntries hd hd A) : ∀ q : ℕ, MatrixHasRealEntries hd hd (A ^ q)
   | 0 => by
       rw [(tensorPow_pow_zero_and_succ A).1]                                  -- `def_matrix_power` の `A^0 := I`
-      exact identity_matrix_tensorPow_hasRealEntries
+      exact identity_matrix_tensorPow_hasRealEntries hd
   | q + 1 => by
       rw [(tensorPow_pow_zero_and_succ A).2 q]                                -- `def_matrix_power` の `A^{q+1} := A^qA`
       exact matrix_mul_hasRealEntries_tensorPow _ _ (matrix_pow_hasRealEntries_tensorPow A hA q) hA
 
 /-- **`real_matrix_of_real_entry_matrix_preserves_power` の `Mat(2^M, ℂ)` の版**: `(A^q)_ℝ = (A_ℝ)^q`。 -/
-theorem real_matrix_of_real_entry_matrix_preserves_power_tensorPow (A : TensorPow M)
-    (hA : MatrixHasRealEntries A) (q : ℕ) :
+theorem real_matrix_of_real_entry_matrix_preserves_power_tensorPow {hd : 1 ≤ Fintype.card (Conf M)}
+    (A : TensorPow M) (hA : MatrixHasRealEntries hd hd A) (q : ℕ) :
     realMatrixOfRealEntries (A ^ q) (matrix_pow_hasRealEntries_tensorPow A hA q)
       = realMatrixOfRealEntries A hA ^ q := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  have hn := card_fin_is_at_least_one_of_mem (hord (Classical.arbitrary (Conf M))).choose
   haveI : Nonempty (Fin n) := ⟨(hord (Classical.arbitrary (Conf M))).choose⟩
   let A' : Matrix (Fin n) (Fin n) ℂ := fun i k => A (σ i) (σ k)
-  have hA' : MatrixHasRealEntries A' := fun i k => hA (σ i) (σ k)
+  have hA' : MatrixHasRealEntries hn hn A' := fun i k => hA (σ i) (σ k)
   -- `(A^q)_{ν^{-1}(i)ν^{-1}(k)} = (A'^q)_{ik}`（`q` の帰納法。`def_identity_matrix`・`def_matrix_power`・`mat_mult`）
   have hpowC : ∀ r : ℕ, ∀ i k : Fin n, (A ^ r) (σ i) (σ k) = (A' ^ r) i k := by
     intro r

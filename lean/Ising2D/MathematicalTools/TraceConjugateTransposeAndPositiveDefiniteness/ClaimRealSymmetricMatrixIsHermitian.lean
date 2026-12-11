@@ -50,7 +50,8 @@ theorem complex_conjugate_of_real_inclusion (r : ℝ) : star (r : ℂ) = (r : �
     _ = (r : ℂ) := rfl                                                      -- `inclusion_rr_to_cc`
 
 /-- **人手 `real_symmetric_matrix_is_hermitian`**: 実対称な `A ∈ Mat(n,ℂ)` はエルミートである。 -/
-theorem real_symmetric_isHermitian {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (hA : MatrixIsRealSymmetric A) :
+theorem real_symmetric_isHermitian {n : ℕ} {hn : 1 ≤ Fintype.card (Fin n)} (A : Matrix (Fin n) (Fin n) ℂ)
+    (hA : MatrixIsRealSymmetric hn A) :
     A.IsHermitian := by
   obtain ⟨hreal, hT⟩ := hA
   apply (matrix_fin_isHermitian_iff A).2                                    -- エルミートの条件 `A^* = A`（`def_hermitian_positive_definite`）
@@ -65,11 +66,12 @@ theorem real_symmetric_isHermitian {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (h
     _ = A k l := by rw [hT]                                                 -- `A^⊤ = A`（`def_real_symmetric_complex_matrix`）
 
 /-- **`real_symmetric_matrix_is_hermitian` の `Mat(2^M, ℂ)` の版**（Lean だけの段。冒頭の説明を見よ）。 -/
-theorem real_symmetric_isHermitian_tensorPow {M : ℕ} (A : TensorPow M) (hA : MatrixIsRealSymmetric A) :
+theorem real_symmetric_isHermitian_tensorPow {M : ℕ} {hd : 1 ≤ Fintype.card (Conf M)} (A : TensorPow M)
+    (hA : MatrixIsRealSymmetric hd A) :
     A.IsHermitian := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
   let A' : Matrix (Fin n) (Fin n) ℂ := fun i k => A (σ i) (σ k)
-  have hA' : MatrixIsRealSymmetric A' := by
+  have hA' : MatrixIsRealSymmetric (card_fin_is_at_least_one_of_mem (hord (Classical.arbitrary (Conf M))).choose) A' := by
     refine ⟨fun i k => hA.1 (σ i) (σ k), ?_⟩
     ext i k
     calc A'ᵀ i k

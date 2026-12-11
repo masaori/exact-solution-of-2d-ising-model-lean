@@ -157,7 +157,7 @@ theorem VPlusOfTransfer_eq_smul {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
 `a ∈ ℝ_{>0}`）について述べたもの。`VPlusOfTransfer_posDef` と `VPlus_posDef` が、それぞれの Step 1 の表示を書き換えてから当てる。 -/
 theorem posDef_smul_expHalfS1plus_expS2_expHalfS1plus {K1 K2star : ℂ} {a : ℝ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (ha : 0 < a) :
-    IsPositiveDefiniteTensorPow ((a : ℂ)
+    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) ((a : ℂ)
       • (matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))
           * matExp ((Complex.I * K2star) • H2 M)
           * matExp ((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)))) := by
@@ -165,13 +165,13 @@ theorem posDef_smul_expHalfS1plus_expS2_expHalfS1plus {K1 K2star : ℂ} {a : ℝ
   set A := matExp ((Complex.I * K2star) • H2 M) with hA
   -- Step 2: `S_1^{(+)}` は実対称（`iH_is_real_symmetric`。Lean の `K1 : ℂ` を `star K1 = K1` から `((K_1).re)_ℂ` と読む）、
   -- したがってエルミート（`real_symmetric_matrix_is_hermitian`、`n → 2^{M_col}`、`A → S_1^{(+)}`）
-  have hS1sym : MatrixIsRealSymmetric ((Complex.I * K1) • H1plus M) := by
+  have hS1sym : MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * K1) • H1plus M) := by
     rw [← real_coefficient_of_star_eq hK1]
     exact (S1plus_isRealSymmetric_and_isHermitian K1.re).1  -- `iH_is_real_symmetric`
   have hS1herm : ((Complex.I * K1) • H1plus M).IsHermitian :=
     real_symmetric_isHermitian_tensorPow _ hS1sym           -- `real_symmetric_matrix_is_hermitian`
   -- Step 2: `S_2` は実対称（`iH_is_real_symmetric`）、したがってエルミート（`real_symmetric_matrix_is_hermitian`、`A → S_2`）
-  have hS2sym : MatrixIsRealSymmetric ((Complex.I * K2star) • H2 M) := by
+  have hS2sym : MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * K2star) • H2 M) := by
     rw [← real_coefficient_of_star_eq hK2]
     exact (S2_isRealSymmetric_and_isHermitian K2star.re).1  -- `iH_is_real_symmetric`
   have hS2herm : ((Complex.I * K2star) • H2 M).IsHermitian :=
@@ -186,19 +186,19 @@ theorem posDef_smul_expHalfS1plus_expS2_expHalfS1plus {K1 K2star : ℂ} {a : ℝ
   have hBherm : B.IsHermitian := by
     rw [hB, matExp]
     -- `exp_hermitian_is_positive_definite`（`S → ½S_1^{(+)}`）で正定値、`def_hermitian_positive_definite` よりとくにエルミート
-    exact (posDef_exp_of_isHermitian hS1).1
+    exact (posDef_exp_of_isHermitian (card_conf_is_at_least_one M) hS1).1
   -- Step 2: `B' := exp(-½S_1^{(+)})` は `B'B = I` を満たす（`exp_of_negative_is_left_inverse`、`A → ½S_1^{(+)}`）
   have hBinv : matExp (-((1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M))) * B = 1 := by
     rw [hB]
     exact matExp_neg_mul_matExp_tensorPow _
   -- Step 2: `A` は正定値（`exp_hermitian_is_positive_definite`）
-  have hApos : IsPositiveDefiniteTensorPow A := by
+  have hApos : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) A := by
     rw [hA, matExp]
-    exact posDef_exp_of_isHermitian hS2herm
+    exact posDef_exp_of_isHermitian (card_conf_is_at_least_one M) hS2herm
   -- Step 3: `B^*(AB)` は正定値（`congruence_preserves_positive_definite`、`A → A`, `B → B`, `B' → B'`。添字が `Conf M` なので
   -- `Mat(2^M, ℂ)` の場合の具体版 `congruence_preserves_positive_definite_tensorPow`）、`(B^*A)B = B^*(AB)`（`mat_mult_associative`）、
   -- `B^* = B`（`def_hermitian_positive_definite` のエルミートの定義）
-  have hBAB : IsPositiveDefiniteTensorPow (Bᴴ * A * B) := by
+  have hBAB : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (Bᴴ * A * B) := by
     rw [mat_mult_associative_tensorPow]                                                         -- `mat_mult_associative`
     exact congruence_preserves_positive_definite_tensorPow hApos hBinv            -- `congruence_preserves_positive_definite`
   rw [(matrix_conf_isHermitian_iff B).1 hBherm] at hBAB
@@ -210,7 +210,7 @@ theorem posDef_smul_expHalfS1plus_expS2_expHalfS1plus {K1 K2star : ℂ} {a : ℝ
 Step 1 は `VPlusOfTransfer_eq_smul`、Step 2〜3 は `posDef_smul_expHalfS1plus_expS2_expHalfS1plus`。Step 3 の
 `(2s_2)^{M/2} = (2 sinh 2K_2)^{M/2} ∈ ℝ_{>0}`（`def_second_transfer_matrix_prefactor`）は `V2_prefactor_pos`。 -/
 theorem VPlusOfTransfer_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    IsPositiveDefiniteTensorPow (VPlusOfTransfer M (K1 : ℂ) K2) := by
+    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlusOfTransfer M (K1 : ℂ) K2) := by
   -- Step 1（`V_plus_is_positive_definite` の表示）
   rw [VPlusOfTransfer_eq_smul hK2]
   -- Step 2〜3。`K_1`・`K_2^*` は ℝ の元の包含なので共役で変わらない（`complex_conjugate_of_real_inclusion`）
@@ -222,7 +222,7 @@ theorem VPlusOfTransfer_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
 （`V_plus_is_positive_definite` の Step 1 を `VPlus_eq_smul` で、Step 2〜3 を同じ補題で）。 -/
 theorem VPlus_posDef {K1 K2star : ℂ} {s2 : ℝ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2) :
-    IsPositiveDefiniteTensorPow (VPlus M s2 K1 K2star) := by
+    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star) := by
   rw [VPlus_eq_smul]
   have : (0 : ℝ) < 2 * s2 := by linarith
   exact posDef_smul_expHalfS1plus_expS2_expHalfS1plus hK1 hK2 (Real.rpow_pos_of_pos this _)
@@ -414,10 +414,10 @@ theorem VPlus_isUnit_and_inv_eq {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2) :
 
 人手の 2 行と 1 対 1: `V^{(+)}` は正定値（`V_plus_is_positive_definite`）、
 `trace_of_positive_definite_is_positive` を `A = V^{(+)}` へ（添字が `Conf M` なので `Mat(2^M, ℂ)` の場合の具体版
-`trace_of_positive_definite_is_positive_tensorPow` を引く。人手の `n = 2^{M_col} ≥ 1` は、Lean では `Conf M` が空でないことで受け取り、`Conf 0` も空でないので `M_col ≥ 1` は使わない）。 -/
+`trace_of_positive_definite_is_positive_tensorPow` を引く。人手の証明の冒頭の `2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）は、正定値の述語の前提に渡す `card_conf_is_at_least_one M`）。 -/
 theorem trace_VPlusOfTransfer_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
     ∃ r : ℝ, 0 < r ∧ (VPlusOfTransfer M (K1 : ℂ) K2).trace = (r : ℂ) :=
-  have hpos : IsPositiveDefiniteTensorPow (VPlusOfTransfer M (K1 : ℂ) K2) :=
+  have hpos : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlusOfTransfer M (K1 : ℂ) K2) :=
     VPlusOfTransfer_posDef K1 hK2                                          -- `V_plus_is_positive_definite`
   trace_of_positive_definite_is_positive_tensorPow _ hpos                  -- `trace_of_positive_definite_is_positive`（`A = V^{(+)}`）
 
@@ -426,7 +426,8 @@ theorem trace_VPlusOfTransfer_pos (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
 theorem trace_VPlus_pos {K1 K2star : ℂ} {s2 : ℝ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2) :
     ∃ r : ℝ, 0 < r ∧ (VPlus M s2 K1 K2star).trace = (r : ℂ) :=
-  have hpos : IsPositiveDefiniteTensorPow (VPlus M s2 K1 K2star) := VPlus_posDef hK1 hK2 hs2   -- `V_plus_is_positive_definite`
+  have hpos : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (VPlus M s2 K1 K2star) :=
+    VPlus_posDef hK1 hK2 hs2                                               -- `V_plus_is_positive_definite`
   trace_of_positive_definite_is_positive_tensorPow _ hpos                  -- `trace_of_positive_definite_is_positive`（`A = V^{(+)}`）
 
 end VPlus

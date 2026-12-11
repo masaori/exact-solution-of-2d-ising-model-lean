@@ -187,7 +187,7 @@ noncomputable def Vmat (M : ℕ) (K1 η : ℂ) (s2 : ℝ) (K2star : ℂ) : Tenso
 theorem Vmat_posDef {K1 η K2star : ℂ} {s2 : ℝ}
     (hK1 : star K1 = K1) (hη : star η = η)
     (hK2 : star K2star = K2star) (hs2 : 0 < s2) :
-    IsPositiveDefiniteTensorPow (Vmat M K1 η s2 K2star) := by
+    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (Vmat M K1 η s2 K2star) := by
   set X : TensorPow M := ((1 / 2 : ℂ) * Complex.I * K1) • H1 M η with hX
   -- `½(iK_1H)` はエルミート（`iH_is_real_symmetric` と実係数倍。`S1_isHermitian`）
   have hS1 : X.IsHermitian := by
@@ -200,18 +200,19 @@ theorem Vmat_posDef {K1 η K2star : ℂ} {s2 : ℝ}
   have hB : (V1pmHalf M K1 η).IsHermitian := by
     rw [V1pmHalf, matExp]
     -- `exp_hermitian_is_positive_definite`（`S → ½(iK_1H)`）で正定値、`def_hermitian_positive_definite` よりとくにエルミート
-    exact (posDef_exp_of_isHermitian hS1).1
+    exact (posDef_exp_of_isHermitian (card_conf_is_at_least_one M) hS1).1
   -- `B' := exp(-½(iK_1H))` は `B'B = I` を満たす（`exp_of_negative_is_left_inverse`、`A → ½(iK_1H)`）
   have hBinv : matExp (-X) * V1pmHalf M K1 η = 1 := by
     rw [V1pmHalf]
     exact matExp_neg_mul_matExp_tensorPow _
   -- `A := exp(iK_2^* H_2)` は正定値（`exp_hermitian_is_positive_definite`）
-  have hA : IsPositiveDefiniteTensorPow (matExp ((Complex.I * K2star) • H2 M)) := by
+  have hA :
+      IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (matExp ((Complex.I * K2star) • H2 M)) := by
     rw [matExp]
-    exact posDef_exp_of_isHermitian (S2_isHermitian_by_anticommutation hK2)
+    exact posDef_exp_of_isHermitian (card_conf_is_at_least_one M) (S2_isHermitian_by_anticommutation hK2)
   -- `B^*(AB)` は正定値（`congruence_preserves_positive_definite` の `Mat(2^M, ℂ)` の場合の具体版
   -- `congruence_preserves_positive_definite_tensorPow`）、`(B^*A)B = B^*(AB)`（`mat_mult_associative`）、`B^* = B`
-  have hBAB : IsPositiveDefiniteTensorPow
+  have hBAB : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M)
       ((V1pmHalf M K1 η)ᴴ * matExp ((Complex.I * K2star) • H2 M) * V1pmHalf M K1 η) := by
     rw [Matrix.mul_assoc]                                                         -- `mat_mult_associative`
     exact congruence_preserves_positive_definite_tensorPow hA hBinv               -- `congruence_preserves_positive_definite`

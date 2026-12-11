@@ -11,7 +11,7 @@
 | 人手 | Lean |
 | --- | --- |
 | `epsilon_real_is_symmetric` の 4 行の鎖 `((ε_ℝ)_kl)_ℂ = ε_kl = (ε^⊤)_kl = ε_lk = ((ε_ℝ)_lk)_ℂ` と `inclusion_rr_to_cc_is_injective`（`a → (ε_ℝ)_kl`, `b → (ε_ℝ)_lk`） | `epsilon_real_entry_symm` の `calc` の 4 段 |
-| 同じ主張の結び（`def_real_symmetric_matrix` の意味で対称。Lean の `Matrix.IsSymm`） | `epsilon_real_is_symmetric` |
+| 同じ主張の結び（`def_real_symmetric_matrix` の意味で対称。Lean の `RealMatrixIsSymmetric`） | `epsilon_real_is_symmetric` |
 | `epsilon_real_square_is_identity` の 5 行の鎖 `ε_ℝε_ℝ = ϱ(εε) = ϱ(I_{Mat(d,ℂ)}) = ϱ(ε^0) = (ε_ℝ)^0 = I_{Mat(d,ℝ)}` | `epsilon_real_square_is_identity` の `calc` の 5 段 |
 
 - 人手の `M_col` は Lean の `n + 1`、`ε_ℝ` は `epsilonReal n`（`ClaimEpsilonRealFixedVectorIffInclusionInEvenEigenvectors.lean`）である。
@@ -27,6 +27,7 @@ import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealFixed
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealMatrixOfRealEntryMatrixPreservesProductAndPower
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonProjectors
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOperationsOverMultiIndices
+import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealBilinearValueOfSymmetricMatrixIsSymmetric
 
 namespace Ising2D
 
@@ -45,10 +46,11 @@ theorem epsilon_real_entry_symm (n : ℕ) (k l : Conf (n + 1)) :
       _ = ((epsilonReal n l k : ℝ) : ℂ) := (ofReal_epsilonReal_apply n l k).symm
                                                                             -- `def_epsilon_real`
 
-/-- **人手 `epsilon_real_is_symmetric`**: `ε_ℝ` は対称（`def_real_symmetric_matrix`。Lean の `Matrix.IsSymm` は `ε_ℝ^⊤ = ε_ℝ`、
-成分では `(ε_ℝ)_lk = (ε_ℝ)_kl`）。`k, l` は任意なので、上の鎖を各 `k, l` に当てる。 -/
-theorem epsilon_real_is_symmetric (n : ℕ) : (epsilonReal n).IsSymm :=
-  Matrix.IsSymm.ext fun k l => epsilon_real_entry_symm n l k
+/-- **人手 `epsilon_real_is_symmetric`**: `ε_ℝ` は対称（`def_real_symmetric_matrix`。Lean の `RealMatrixIsSymmetric` で、
+行列の大きさ `d = 2_ℤ^{M_col} ∈ ℤ_{≥1}` は `card_conf_is_at_least_one`）。`k, l` は任意なので、上の鎖を各 `k, l` に当てる。 -/
+theorem epsilon_real_is_symmetric (n : ℕ) :
+    RealMatrixIsSymmetric (card_conf_is_at_least_one (n + 1)) (epsilonReal n) :=
+  ⟨epsilon_real_entry_symm n⟩
 
 /-- **人手 `epsilon_real_square_is_identity`**: `ε_ℝε_ℝ = I_{Mat(2^{M_col},ℝ)}`（人手の `M_col` は `n + 1`、`d := 2^{M_col}`）。
 準備（`ε ∈ Mat^re`、`ε_ℝ = ϱ(ε)` なので `real_matrix_of_real_entry_matrix_preserves_product`（`A, B → ε`）・
@@ -62,7 +64,7 @@ theorem epsilon_real_square_is_identity (n : ℕ) : epsilonReal n * epsilonReal 
           (epsilon_hasRealEntries n) (epsilon_hasRealEntries n)).symm
                                                                             -- `real_matrix_of_real_entry_matrix_preserves_product`（`A, B → ε`）を右辺から左辺へ
     _ = realMatrixOfRealEntries (1 : Matrix (Conf (n + 1)) (Conf (n + 1)) ℂ)
-          identity_matrix_tensorPow_hasRealEntries :=
+          (identity_matrix_tensorPow_hasRealEntries (card_conf_is_at_least_one (n + 1))) :=
         realMatrixOfRealEntries_congr_tensorPow epsilon_sq _ _                        -- `epsilon_square_and_eigenvalues` の `εε = I_{Mat(d,ℂ)}`
     _ = realMatrixOfRealEntries (epsilon (n + 1) ^ 0)
           (matrix_pow_hasRealEntries_tensorPow _ (epsilon_hasRealEntries n) 0) :=

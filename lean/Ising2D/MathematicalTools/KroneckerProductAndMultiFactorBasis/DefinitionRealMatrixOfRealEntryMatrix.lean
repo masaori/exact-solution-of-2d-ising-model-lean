@@ -9,7 +9,8 @@
 
 - 人手の `r_ℂ := ι_{ℝ→ℂ}(r) = (r, 0)`（`inclusion_rr_to_cc`）は Lean の `(r : ℂ)` で、`(r : ℂ) = ⟨r, 0⟩` は `complex_ofReal_eq_mk`、
   `𝐂 = 𝐑²` の二つの元の等号を成分ごとに見るのは `complex_mk_eq_mk_iff` である（`DefinitionComplexNumbers.lean`）。
-- 人手の `Mat^re(m,n,ℂ)`（成分がすべて実数の複素行列の全体）の元 `B` は、Lean では行列 `B` と `MatrixHasRealEntries B`（`def_matrix_with_real_entries`）の証明 `hB` の組で受け取る。
+- 人手の `Mat^re(m,n,ℂ)`（成分がすべて実数の複素行列の全体）の元 `B` は、Lean では行列 `B` と `MatrixHasRealEntries hm hn B`（`def_matrix_with_real_entries`）の証明 `hB` の組で受け取る。
+  人手の前提 `m, n ∈ ℤ_{≥1}` は、`hB` の型が持つ `hm`・`hn` である。
 - 人手の `w_pq(B)`（`B_pq = r_ℂ` を満たす `r ∈ ℝ`）は、存在（`hB p q`）から `Classical.choose` で取る。
   人手が `w_pq(B)` を定めるのに使う一意性（`inclusion_rr_to_cc_is_injective`）は、`realMatrixOfRealEntries_apply_eq`
   （`B_pq = r_ℂ` を満たす `r` は `(B_ℝ)_pq` に等しい）で使う。
@@ -33,22 +34,22 @@ theorem inclusion_rr_to_cc_is_injective {a b : ℝ} (h : (a : ℂ) = (b : ℂ)) 
       _ = ⟨b, 0⟩ := complex_ofReal_eq_mk b         -- `inclusion_rr_to_cc`（`x → b`）
   ((complex_mk_eq_mk_iff a 0 b 0).mp hpair).1      -- `definition_of_cc` の `𝐑²` の元の等号の第 1 成分
 
-variable {α β : Type*}
+variable {α β : Type*} [Fintype α] [Fintype β] {hm : 1 ≤ Fintype.card α} {hn : 1 ≤ Fintype.card β}
 
 /-- **人手 `def_real_matrix_of_real_entry_matrix` の `ϱ^{m,n}_{ℂ→ℝ}`**: 成分がすべて実数の `B` に、
 `(B_ℝ)_pq := w_pq(B)`（`B_pq = r_ℂ` を満たす `r ∈ ℝ`）を成分とする実数の行列 `B_ℝ` を対応させる。 -/
-noncomputable def realMatrixOfRealEntries (B : Matrix α β ℂ) (hB : MatrixHasRealEntries B) :
+noncomputable def realMatrixOfRealEntries (B : Matrix α β ℂ) (hB : MatrixHasRealEntries hm hn B) :
     Matrix α β ℝ :=
   Matrix.of fun p q => Classical.choose (hB p q)
 
 /-- **人手 `def_real_matrix_of_real_entry_matrix` の `((B_ℝ)_pq)_ℂ = B_pq`**（`w_pq(B)` の取り方）。 -/
-theorem ofReal_realMatrixOfRealEntries_apply (B : Matrix α β ℂ) (hB : MatrixHasRealEntries B)
+theorem ofReal_realMatrixOfRealEntries_apply (B : Matrix α β ℂ) (hB : MatrixHasRealEntries hm hn B)
     (p : α) (q : β) : ((realMatrixOfRealEntries B hB p q : ℝ) : ℂ) = B p q :=
   (Classical.choose_spec (hB p q)).symm
 
 /-- **人手 `def_real_matrix_of_real_entry_matrix` の一意性の段**: `B_pq = r_ℂ` を満たす `r ∈ ℝ` は `(B_ℝ)_pq` に等しい
 （`r_ℂ = B_pq = ((B_ℝ)_pq)_ℂ` に `inclusion_rr_to_cc_is_injective` を当てる）。 -/
-theorem realMatrixOfRealEntries_apply_eq (B : Matrix α β ℂ) (hB : MatrixHasRealEntries B)
+theorem realMatrixOfRealEntries_apply_eq (B : Matrix α β ℂ) (hB : MatrixHasRealEntries hm hn B)
     {p : α} {q : β} {r : ℝ} (h : B p q = (r : ℂ)) : realMatrixOfRealEntries B hB p q = r :=
   inclusion_rr_to_cc_is_injective ((ofReal_realMatrixOfRealEntries_apply B hB p q).trans h)
 

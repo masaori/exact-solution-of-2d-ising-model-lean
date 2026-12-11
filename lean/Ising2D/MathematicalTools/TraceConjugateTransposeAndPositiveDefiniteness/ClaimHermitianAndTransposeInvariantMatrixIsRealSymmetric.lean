@@ -81,8 +81,8 @@ theorem exists_real_of_star_eq (z : ℂ) (h : star z = z) : ∃ a : ℝ, z = (a 
     _ = (a : ℂ) := rfl                                                      -- `inclusion_rr_to_cc`
 
 /-- **人手 `hermitian_and_transpose_invariant_matrix_is_real_symmetric`**: `A ∈ Mat(n,ℂ)` が `A^* = A` かつ `A^⊤ = A` なら `A` は実対称。 -/
-theorem hermitian_and_transpose_invariant_matrix_is_real_symmetric {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ)
-    (hH : Aᴴ = A) (hT : Aᵀ = A) : MatrixIsRealSymmetric A := by
+theorem hermitian_and_transpose_invariant_matrix_is_real_symmetric {n : ℕ} (hn : 1 ≤ Fintype.card (Fin n))
+    (A : Matrix (Fin n) (Fin n) ℂ) (hH : Aᴴ = A) (hT : Aᵀ = A) : MatrixIsRealSymmetric hn A := by
   refine ⟨fun k l => ?_, hT⟩
   have hconj : star (A k l) = A k l :=
     calc star (A k l)
@@ -93,8 +93,8 @@ theorem hermitian_and_transpose_invariant_matrix_is_real_symmetric {n : ℕ} (A 
   exact exists_real_of_star_eq (A k l) hconj
 
 /-- **`hermitian_and_transpose_invariant_matrix_is_real_symmetric` の `Mat(2^M, ℂ)` の版**（Lean だけの段。冒頭の説明を見よ）。 -/
-theorem hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow {M : ℕ} (A : TensorPow M)
-    (hH : Aᴴ = A) (hT : Aᵀ = A) : MatrixIsRealSymmetric A := by
+theorem hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow {M : ℕ} (hd : 1 ≤ Fintype.card (Conf M))
+    (A : TensorPow M) (hH : Aᴴ = A) (hT : Aᵀ = A) : MatrixIsRealSymmetric hd A := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
   let A' : Matrix (Fin n) (Fin n) ℂ := fun i k => A (σ i) (σ k)
   have hH' : A'ᴴ = A' := by
@@ -109,7 +109,8 @@ theorem hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow {M 
         = A (σ k) (σ i) := matrix_transpose_apply A' i k                    -- `def_matrix_transpose`（`Fin n` の添字）
       _ = Aᵀ (σ i) (σ k) := (matrix_conf_transpose_apply A _ _).symm        -- 同じ（`Conf M` の添字）
       _ = A (σ i) (σ k) := by rw [hT]                                       -- `A^⊤ = A`
-  have hR' := hermitian_and_transpose_invariant_matrix_is_real_symmetric A' hH' hT'
+  have hR' := hermitian_and_transpose_invariant_matrix_is_real_symmetric
+    (card_fin_is_at_least_one_of_mem (hord (Classical.arbitrary (Conf M))).choose) A' hH' hT'
                                                                             -- 上の版（`n → n`（`ν` の番号の個数）, `A → A'`）
   refine ⟨fun I K => ?_, hT⟩                                                -- `def_real_symmetric_complex_matrix`
   obtain ⟨s, hs⟩ := hord I

@@ -67,7 +67,7 @@
 | Step 3: `BV_2` と `W = (BV_2)B` の成分は実（`product_of_real_entry_matrices_has_real_entries` を 2 回） | `physicalSymTransferC_hasRealEntries` |
 | Step 3 の結論「`W` は実対称」（`def_real_symmetric_complex_matrix`） | `physicalSymTransferC_isRealSymmetric` |
 | `W_real_is_symmetric`: 4 行の鎖 `((W_ℝ)_kl)_ℂ = W_kl = (W^⊤)_kl = W_lk = ((W_ℝ)_lk)_ℂ` と `inclusion_rr_to_cc_is_injective`（`a → (W_ℝ)_kl`, `b → (W_ℝ)_lk`） | `W_real_entry_symm` の `calc` の 4 段 |
-| 同じ主張の結び（`def_real_symmetric_matrix` の意味で対称。Lean の `Matrix.IsSymm`） | `W_real_is_symmetric` |
+| 同じ主張の結び（`def_real_symmetric_matrix` の意味で対称。Lean の `RealMatrixIsSymmetric`） | `W_real_is_symmetric` |
 | 可逆性: `BB' = I` の 3 行の鎖（`B`・`B'` の置き方、`matrix_double_negation`（`m, n → d`, `A → ½K_1D`）、`exp_of_negative_is_left_inverse`（`n → d`, `A → -½K_1D`）） | `physicalV1halfC_mul_physicalV1halfInvC` の `calc` の 3 段 |
 | 可逆性: `B ∈ R^×`（`def_invertible_elements_of_R` の `g → B`, `h → B'`。`B'B = I` は Step 2） | `physicalV1halfC_isUnit` |
 | 可逆性: `BV_2 ∈ R^×`（`B ∈ R^×`、`V2_invertible`、`def_invertible_elements_of_R` (ii)（`g_1 → B`, `g_2 → V_2`）） | `physicalV1halfC_mul_V2_isUnit`（`V2_invertible` は `isUnit_V2`） |
@@ -77,8 +77,7 @@
 | `moment_log_convexity` を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの（`W` の実対称性は `W_is_real_symmetric_positive_definite`、`W_ℝ` の対称性・正定値性は `W_real_is_symmetric`・`W_real_is_positive_definite`） | `moment_log_convexity_physical`（一般の `W` の具体版は `ClaimMomentLogConvexity.lean` の `moment_log_convexity`） |
 | `trace_power_sandwich` を本文の `W`（`def_symmetrized_transfer_matrix`）と `W_ℝ`（`def_W_real`）に当てたもの（下側は【上限への移行】、上側は `trace_power_upper_bound`） | `trace_power_sandwich_physical` |
 | `partition_function_sandwich`（準備の `Z(K_1,K_2) = T`（`T := Σ_k ((W_ℝ)^{N_row})_kk`）→ `trace_power_sandwich` の両側の評価を `n = N_row` に適用） | `partition_function_sandwich_physical` |
-| 主張の冒頭や証明の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`。`W_is_real_symmetric_positive_definite`・`W_real_is_symmetric`・`W_real_is_positive_definite`・`W_real_is_positive_semidefinite`・`trace_of_W_power_via_W_real`・`rayleigh_bounds_operator_norm`・`partition_function_sandwich`） | 各主張の主の宣言の冒頭の `_hd`（`card_conf_eq_power_of_two_at_least_one`、`DefinitionSymmetrizedTransferMatrix.lean`）。`rayleigh_bounds_operator_norm` は本文の `W_ℝ` について述べた `rayleigh_bounds_operator_norm_pow_physical` の冒頭 |
-| `partition_function_sandwich` の主張の「`partition_function_via_transfer_matrix` と同じ設定のもと」 | `partition_function_sandwich_physical` の冒頭の `_hset`（その設定で `(Z(K_1,K_2))_ℂ = tr((V_1V_2)^{N_row})` が成り立つこと） |
+| 主張の冒頭や証明の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`） | `card_conf_is_at_least_one`（`DefinitionConfigBasisIso.lean`）。`Mat(d, ℂ)`・`Mat(d, ℝ)` の行列についての述語 `MatrixHasRealEntries`・`MatrixIsRealSymmetric`・`IsPositiveDefiniteTensorPow`・`RealMatrixIsSymmetric` が、定義の前提 `d ≥ 1` としてこの証明を受け取る |
 
 - Step 3 の `scalar_multiple_factors_out_of_right_factor`・`scalar_multiple_factors_out_of_left_factor` は、添字が `Conf M` の行列なので
   `TensorPow M` の系 `mul_smul_matrix_tensorPow`・`smul_mul_matrix_tensorPow`（必要十分版の特殊化。具体版は添字 `Fin n` の
@@ -267,12 +266,13 @@ theorem K1D_transpose (K1 : ℝ) :
 /-- **人手 Step 1 の `σ^z_k` の成分の実性**（`k ∈ {1, …, M_col}`、`M = n + 1`。`sigmaX_hasRealEntries` と同じ形）:
 `σ^z_k = I⊠⋯⊠σ^z⊠⋯⊠I`（`def_site_pauli_matrices`）の因子 `I`・`σ^z` の成分はすべて実数なので、
 `kronecker_of_real_entry_matrices_has_real_entries` より `σ^z_k` の成分はすべて実数。 -/
-theorem sigmaZ_hasRealEntries {n : ℕ} (k : Fin (n + 1)) : MatrixHasRealEntries (sigmaZ k) := by
+theorem sigmaZ_hasRealEntries {n : ℕ} (k : Fin (n + 1)) :
+    MatrixHasRealEntries (card_conf_is_at_least_one (n + 1)) (card_conf_is_at_least_one (n + 1)) (sigmaZ k) := by
   have hform : sigmaZ k
       = siteProd (n + 1) (Function.update (1 : Fin (n + 1) → Matrix (Fin 2) (Fin 2) ℂ) k pauliZ) := rfl
                                                         -- `def_site_pauli_matrices`（`k → k`, `a → z`）
   rw [hform]
-  refine siteProd_hasRealEntries _ fun j => ?_          -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_k → σ^z`, `A_j → I`（`j ≠ k`））
+  refine siteProd_hasRealEntries _ (card_conf_is_at_least_one _) fun j => ?_          -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_k → σ^z`, `A_j → I`（`j ≠ k`））
   by_cases h : j = k
   · rw [h, Function.update_self]
     exact pauliZ_hasRealEntries                         -- `pauli_z_has_real_entries`
@@ -284,8 +284,10 @@ theorem sigmaZ_hasRealEntries {n : ℕ} (k : Fin (n + 1)) : MatrixHasRealEntries
 `finite_sum_of_real_entry_matrices_has_real_entries` より `D` の成分は実数、
 `real_scalar_multiple_of_real_entry_matrix_has_real_entries` より `K_1D = (K_1)_ℂD` の成分は実数。 -/
 theorem K1D_hasRealEntries_succ (K1 : ℝ) (n : ℕ) :
-    MatrixHasRealEntries ((K1 : ℂ) • ∑ m : Fin (n + 1), sigmaZ m * sigmaZ (nextSite m)) := by
-  have hterm : ∀ m : Fin (n + 1), MatrixHasRealEntries (sigmaZ m * sigmaZ (nextSite m)) := fun m =>
+    MatrixHasRealEntries (card_conf_is_at_least_one (n + 1)) (card_conf_is_at_least_one (n + 1))
+      ((K1 : ℂ) • ∑ m : Fin (n + 1), sigmaZ m * sigmaZ (nextSite m)) := by
+  have hterm : ∀ m : Fin (n + 1), MatrixHasRealEntries (card_conf_is_at_least_one (n + 1))
+      (card_conf_is_at_least_one (n + 1)) (sigmaZ m * sigmaZ (nextSite m)) := fun m =>
     matrix_mul_hasRealEntries_tensorPow _ _ (sigmaZ_hasRealEntries m) (sigmaZ_hasRealEntries (nextSite m))
                                                         -- `product_of_real_entry_matrices_has_real_entries`（`m, n, p → d`, `A → σ^z_m`, `B → σ^z_{m^+}`）。準備の `σ^z_{m+1} = σ^z_{m^+}` は定義どおり
   have hD := finite_sum_hasRealEntries n (fun m : Fin (n + 1) => sigmaZ m * sigmaZ (nextSite m)) hterm
@@ -295,7 +297,8 @@ theorem K1D_hasRealEntries_succ (K1 : ℝ) (n : ℕ) :
 /-- `K_1D` の成分は実（使う側が引く、一般の `M` の形）。`M = n + 1` は人手の 2 段落 `K1D_hasRealEntries_succ`、
 `M = 0`（人手の範囲外）は `D` が零行列なので成分は `0 = (0)_ℂ`（補助）。 -/
 theorem K1D_hasRealEntries (K1 : ℝ) :
-    MatrixHasRealEntries ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) := by
+    MatrixHasRealEntries (card_conf_is_at_least_one M) (card_conf_is_at_least_one M)
+      ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) := by
   cases M with
   | zero =>
     intro I J
@@ -305,7 +308,7 @@ theorem K1D_hasRealEntries (K1 : ℝ) :
 
 /-- 人手 Step 1 の結論: `K_1D` は実対称（`def_real_symmetric_complex_matrix`）。 -/
 theorem K1D_isRealSymmetric (K1 : ℝ) :
-    MatrixIsRealSymmetric ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) :=
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) :=
   ⟨K1D_hasRealEntries K1, K1D_transpose K1⟩
 
 /-- 人手 Step 2: `K_1D` はエルミート（`real_symmetric_matrix_is_hermitian`、`n → d`, `A → K_1D`）。 -/
@@ -340,7 +343,8 @@ theorem physicalV1halfC_eq_matExp_half (K1 : ℝ) :
 /-- 人手 Step 2: `½K_1D` の成分はすべて実数（Step 1 の `K_1D` の成分の実性と
 `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（主張の行数・列数 `m, n → d`, `c → ½`, `B → K_1D`））。 -/
 theorem halfK1D_hasRealEntries (K1 : ℝ) :
-    MatrixHasRealEntries (((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m))) :=
+    MatrixHasRealEntries (card_conf_is_at_least_one M) (card_conf_is_at_least_one M)
+      (((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m))) :=
   real_smul_hasRealEntries_tensorPow (1 / 2) _ (K1D_hasRealEntries K1)
 
 /-- **人手 Step 2 の `(½K_1D)^⊤ = ½K_1D` の 3 行の鎖**。 -/
@@ -356,11 +360,13 @@ theorem halfK1D_transpose (K1 : ℝ) :
 
 /-- 人手 Step 2: `½K_1D` は実対称（成分の実性と転置の 3 行の鎖、`def_real_symmetric_complex_matrix`）。 -/
 theorem halfK1D_isRealSymmetric (K1 : ℝ) :
-    MatrixIsRealSymmetric (((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m))) :=
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M)
+      (((1 / 2 : ℝ) : ℂ) • ((K1 : ℂ) • ∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m))) :=
   ⟨halfK1D_hasRealEntries K1, halfK1D_transpose K1⟩
 
 /-- 人手 Step 2: `B = exp(½K_1D)` は実対称（`exp_of_real_symmetric_is_real_symmetric`、`n → d`, `A → ½K_1D`）。 -/
-theorem physicalV1halfC_isRealSymmetric (K1 : ℝ) : MatrixIsRealSymmetric (physicalV1halfC M K1) := by
+theorem physicalV1halfC_isRealSymmetric (K1 : ℝ) :
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M) (physicalV1halfC M K1) := by
   rw [physicalV1halfC_eq_matExp_half]
   exact exp_of_real_symmetric_is_real_symmetric _ (halfK1D_isRealSymmetric K1)
 
@@ -371,9 +377,10 @@ theorem physicalV1halfC_transpose (K1 : ℝ) : (physicalV1halfC M K1)ᵀ = physi
 /-! ## Step 1・Step 2: `B = exp(½K_1D)` と `A = exp(S_2)` は正定値、`B' = exp(-½K_1D)` は `B'B = I` -/
 
 /-- 人手 Step 2: `B = exp(½K_1D)` は正定値（`exp_hermitian_is_positive_definite`、`n → d`, `S → ½K_1D`）。 -/
-theorem physicalV1halfC_posDef (K1 : ℝ) : IsPositiveDefiniteTensorPow (physicalV1halfC M K1) := by
+theorem physicalV1halfC_posDef (K1 : ℝ) :
+    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (physicalV1halfC M K1) := by
   rw [physicalV1halfC_eq_matExp_half]
-  exact posDef_exp_of_isHermitian (halfK1D_isHermitian K1)
+  exact posDef_exp_of_isHermitian (card_conf_is_at_least_one M) (halfK1D_isHermitian K1)
 
 /-- 人手 Step 3 の `B^* = B`（Step 2 の「`B` は正定値（とくにエルミート）」から）。 -/
 theorem physicalV1halfC_conjTranspose (K1 : ℝ) : (physicalV1halfC M K1)ᴴ = physicalV1halfC M K1 :=
@@ -393,7 +400,7 @@ theorem physicalV1halfInvC_mul_physicalV1halfC (K1 : ℝ) :
 `iH_is_real_symmetric` の結論の Lean `S2_isRealSymmetric_and_isHermitian` の実対称の成分（`ClaimIHPauliForm.lean`。`M = r + 1` は Step 3 の成分の実性と転置の鎖、
 `M = 0` は人手の範囲外の補助）を `K_2^* = Kstar K_2` で引く。 -/
 theorem S2C_isRealSymmetric (K2 : ℝ) :
-    MatrixIsRealSymmetric ((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M) :=
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M) ((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M) :=
   (S2_isRealSymmetric_and_isHermitian (Kstar K2)).1                               -- `iH_is_real_symmetric` の結論（`K_2^* → K_2^*`）
 
 /-- 人手 Step 2 の `A := exp(S_2)`（`S_2 = iK_2^*H_2`）。 -/
@@ -402,8 +409,8 @@ noncomputable def expS2C (M : ℕ) (K2 : ℝ) : TensorPow M :=
 
 /-- 人手 Step 2: `A = exp(S_2)` は正定値（Step 1 の `S_2` の実対称性と `real_symmetric_matrix_is_hermitian`（`n → d`, `A → S_2`）で
 `S_2` はエルミート、`exp_hermitian_is_positive_definite`（`n → d`, `S → S_2`））。 -/
-theorem expS2C_posDef (K2 : ℝ) : IsPositiveDefiniteTensorPow (expS2C M K2) :=
-  posDef_exp_of_isHermitian (real_symmetric_isHermitian_tensorPow _ (S2C_isRealSymmetric K2))
+theorem expS2C_posDef (K2 : ℝ) : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (expS2C M K2) :=
+  posDef_exp_of_isHermitian (card_conf_is_at_least_one M) (real_symmetric_isHermitian_tensorPow _ (S2C_isRealSymmetric K2))
 
 /-- 人手 Step 3 の係数 `(2s_2)^{M_col/2}`（`s_2 = sinh 2K_2`）。 -/
 noncomputable def twoS2Pow (M : ℕ) (K2 : ℝ) : ℝ := (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2)
@@ -415,7 +422,7 @@ theorem twoS2Pow_pos {K2 : ℝ} (hK2 : 0 < K2) : 0 < twoS2Pow M K2 :=
 /-! ## Step 2: `A = exp(S_2)` は実対称、Step 3 が使う `V_2^⊤ = V_2` -/
 
 /-- 人手 Step 2: `A = exp(S_2)` は実対称（`exp_of_real_symmetric_is_real_symmetric`、`n → d`, `A → S_2`）。 -/
-theorem expS2C_isRealSymmetric (K2 : ℝ) : MatrixIsRealSymmetric (expS2C M K2) :=
+theorem expS2C_isRealSymmetric (K2 : ℝ) : MatrixIsRealSymmetric (card_conf_is_at_least_one M) (expS2C M K2) :=
   exp_of_real_symmetric_is_real_symmetric _ (S2C_isRealSymmetric K2)
 
 /-- 人手 Step 3 の `V_2 = (2s_2)^{M_col/2}A`（`V2_exponential_representation`。`A = exp(S_2)`、係数は `((2s_2)^{M_col/2})_ℂ`）。 -/
@@ -457,23 +464,22 @@ theorem physicalSymTransferC_transpose (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
 
 /-- 人手 Step 3: `V_2 = (2s_2)^{M_col/2}A` の成分は実（Step 2 の `A` の成分の実性と
 `real_scalar_multiple_of_real_entry_matrix_has_real_entries`（主張の行数・列数 `m, n → d`, `c → (2s_2)^{M_col/2}`, `B → A`））。 -/
-theorem V2_hasRealEntries {K2 : ℝ} (hK2 : 0 < K2) : MatrixHasRealEntries (V2 M K2) := by
+theorem V2_hasRealEntries {K2 : ℝ} (hK2 : 0 < K2) :
+    MatrixHasRealEntries (card_conf_is_at_least_one M) (card_conf_is_at_least_one M) (V2 M K2) := by
   rw [V2_eq_twoS2Pow_smul_expS2C hK2]
   exact real_smul_hasRealEntries_tensorPow _ _ (expS2C_isRealSymmetric K2).1
 
 /-- 人手 Step 3: `W = (BV_2)B` の成分は実（`product_of_real_entry_matrices_has_real_entries` を `m, n, p → d, A → B, B → V_2` と
 `m, n, p → d, A → BV_2, B → B` で 2 回）。 -/
 theorem physicalSymTransferC_hasRealEntries (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    MatrixHasRealEntries (physicalSymTransferC M K1 K2) :=
+    MatrixHasRealEntries (card_conf_is_at_least_one M) (card_conf_is_at_least_one M) (physicalSymTransferC M K1 K2) :=
   matrix_mul_hasRealEntries_tensorPow _ _
     (matrix_mul_hasRealEntries_tensorPow _ _ (physicalV1halfC_isRealSymmetric K1).1 (V2_hasRealEntries hK2))
     (physicalV1halfC_isRealSymmetric K1).1
 
 /-- **人手 `W_is_real_symmetric_positive_definite` Step 3 の結論「`W` は実対称」**（`def_real_symmetric_complex_matrix`）。 -/
 theorem physicalSymTransferC_isRealSymmetric (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    MatrixIsRealSymmetric (physicalSymTransferC M K1 K2) :=
-  -- 証明の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W ∈ Mat(d,ℂ)` は Lean の `TensorPow M`
-  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M) (physicalSymTransferC M K1 K2) :=
   ⟨physicalSymTransferC_hasRealEntries K1 hK2, physicalSymTransferC_transpose K1 hK2⟩
 
 /-- **人手 `def_W_real` の `W_ℝ := ϱ(W)`（`def_real_matrix_of_real_entry_matrix`、`B → W`）を具体的な `W` について**:
@@ -510,13 +516,11 @@ theorem W_real_entry_symm (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (k l : Conf M) :
       _ = ((physicalSymTransferR M K1 K2 l k : ℝ) : ℂ) :=
           (ofReal_physicalSymTransferR_apply K1 hK2 l k).symm                    -- `def_W_real`
 
-/-- **人手 `W_real_is_symmetric`**: `W_ℝ` は対称（`def_real_symmetric_matrix`。Lean の `Matrix.IsSymm` は `W_ℝ^⊤ = W_ℝ`、
-成分では `(W_ℝ)_lk = (W_ℝ)_kl`）。`k, l` は任意なので、上の鎖を各 `k, l` に当てる。 -/
+/-- **人手 `W_real_is_symmetric`**: `W_ℝ` は対称（`def_real_symmetric_matrix`。Lean の `RealMatrixIsSymmetric` で、
+行列の大きさ `d = 2_ℤ^{M_col} ∈ ℤ_{≥1}` は `card_conf_is_at_least_one`）。`k, l` は任意なので、上の鎖を各 `k, l` に当てる。 -/
 theorem W_real_is_symmetric (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    (physicalSymTransferR M K1 K2).IsSymm :=
-  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W_ℝ ∈ Mat(d,ℝ)` は添字 `Conf M` の実行列
-  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
-  Matrix.IsSymm.ext fun k l => W_real_entry_symm K1 hK2 l k
+    RealMatrixIsSymmetric (card_conf_is_at_least_one M) (physicalSymTransferR M K1 K2) :=
+  ⟨W_real_entry_symm K1 hK2⟩
 
 /-! ## Step 3: 具体的な `W` は正定値 -/
 
@@ -542,8 +546,9 @@ theorem physicalSymTransferC_eq_smul_congruence (K1 : ℝ) {K2 : ℝ} (hK2 : 0 <
 `congruence_preserves_positive_definite`（`n → d`, `A → A = exp(S_2)`, `B → B = V_1^{1/2}`, `B' → B' = exp(-½K_1D)`）で `B^*(AB)` は正定値、
 `mat_mult_associative`（`m, n, p, q → d`, `A → B^*`, `B → A`, `C → B`）で `(B^*A)B = B^*(AB)`、`positive_real_multiple_preserves_positive_definite`（`n → d`, `α → (2s_2)^{M_col/2}`, `A → (B^*A)B`）で `W` は正定値。 -/
 theorem physicalSymTransferC_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    IsPositiveDefiniteTensorPow (physicalSymTransferC M K1 K2) := by
-  have hcong : IsPositiveDefiniteTensorPow ((physicalV1halfC M K1)ᴴ * (expS2C M K2 * physicalV1halfC M K1)) :=
+    IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (physicalSymTransferC M K1 K2) := by
+  have hcong : IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M)
+      ((physicalV1halfC M K1)ᴴ * (expS2C M K2 * physicalV1halfC M K1)) :=
     congruence_preserves_positive_definite_tensorPow (expS2C_posDef K2)
       (physicalV1halfInvC_mul_physicalV1halfC K1)                               -- `congruence_preserves_positive_definite`
   have hassoc : (physicalV1halfC M K1)ᴴ * expS2C M K2 * physicalV1halfC M K1
@@ -609,8 +614,8 @@ theorem physicalSymTransferC_isUnit (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
 三つの部分は Step 3 の結論 `physicalSymTransferC_isRealSymmetric`、Step 3 の正定値性 `physicalSymTransferC_posDef`、
 可逆性の段 `physicalSymTransferC_isUnit` である。 -/
 theorem physicalSymTransferC_isRealSymmetric_posDef_isUnit (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) :
-    MatrixIsRealSymmetric (physicalSymTransferC M K1 K2)
-      ∧ IsPositiveDefiniteTensorPow (physicalSymTransferC M K1 K2)
+    MatrixIsRealSymmetric (card_conf_is_at_least_one M) (physicalSymTransferC M K1 K2)
+      ∧ IsPositiveDefiniteTensorPow (card_conf_is_at_least_one M) (physicalSymTransferC M K1 K2)
       ∧ IsUnit (physicalSymTransferC M K1 K2) :=
   ⟨physicalSymTransferC_isRealSymmetric K1 hK2, physicalSymTransferC_posDef K1 hK2,
     physicalSymTransferC_isUnit K1 hK2⟩
@@ -654,8 +659,6 @@ theorem conjugate_bilinear_value_of_real_vector_W (K1 : ℝ) {K2 : ℝ} (hK2 : 0
 theorem W_real_is_positive_definite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ) (hx : x ≠ 0) :
     0 < x ⬝ᵥ realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
       (physicalSymTransferC_hasRealEntries K1 hK2) *ᵥ x := by
-  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`x ∈ ℝ^d` は `x : Conf M → ℝ`
-  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
   have hξ : (fun k => (x k : ℂ)) ≠ 0 := by
     obtain ⟨k, hk⟩ := Function.ne_iff.mp hx                                     -- `x_k ≠ 0` となる `k`
     intro h
@@ -682,7 +685,7 @@ theorem physicalSymTransferR_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Co
 theorem W_real_is_positive_semidefinite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (u : Conf M → ℝ) :
     0 ≤ u ⬝ᵥ physicalSymTransferR M K1 K2 *ᵥ u :=
   -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`u ∈ ℝ^d` は `u : Conf M → ℝ`
-  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
+  have _hd : 1 ≤ Fintype.card (Conf M) := card_conf_is_at_least_one M
   psd_of_pd (physicalSymTransferR_posDef K1 hK2) u
 
 /-- **人手 `def_rayleigh_sup` の `c(M_col) ∈ ℝ_{>0}` を本文の `W_ℝ` について**: `rayleighSup_pos` に
@@ -704,8 +707,6 @@ theorem rayleigh_bounds_operator_norm_pow_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 
     (x : Conf M → ℝ) :
     vecNorm (physicalSymTransferR M K1 K2 ^ k *ᵥ x)
       ≤ rayleighSup (physicalSymTransferR M K1 K2) ^ k * vecNorm x :=
-  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W_ℝ ∈ Mat(d,ℝ)`・`x ∈ ℝ^d` は添字 `Conf M`
-  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
   rayleigh_bounds_operator_norm_pow (W_real_is_symmetric K1 hK2) (W_real_is_positive_semidefinite K1 hK2)
     (rayleighSup_physicalSymTransferR_pos K1 hK2) k x
 
@@ -718,8 +719,6 @@ theorem rayleigh_bounds_operator_norm_pow_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 
 theorem trace_of_W_power_via_W_real (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (q : ℕ) :
     (physicalSymTransferC M K1 K2 ^ q).trace
       = ((∑ k, (physicalSymTransferR M K1 K2 ^ q) k k : ℝ) : ℂ) := by
-  -- 主張の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W ∈ Mat(d,ℂ)`・`W_ℝ ∈ Mat(d,ℝ)` は添字 `Conf M`
-  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
   rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]                  -- `W_ℝ := ϱ(W)`（`def_W_real`）
   set hW := physicalSymTransferC_hasRealEntries (M := M) K1 hK2
   calc (physicalSymTransferC M K1 K2 ^ q).trace
@@ -759,8 +758,8 @@ theorem moment_log_convexity_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {x : 
           momentWReal (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2) x k ^ 2
             ≤ momentWReal (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2) x (k - 1)
               * momentWReal (physicalSymTransferC M K1 K2) (physicalSymTransferC_isRealSymmetric K1 hK2) x (k + 1) := by
-  have hsymm : (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
-      (physicalSymTransferC_hasRealEntries K1 hK2)).IsSymm := by
+  have hsymm : RealMatrixIsSymmetric (card_conf_is_at_least_one M)
+      (realMatrixOfRealEntries (physicalSymTransferC M K1 K2) (physicalSymTransferC_hasRealEntries K1 hK2)) := by
     rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
     exact W_real_is_symmetric K1 hK2                                            -- `W_real_is_symmetric`
   have hpsd : ∀ u : Conf M → ℝ, 0 ≤ u ⬝ᵥ realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
@@ -804,9 +803,6 @@ theorem trace_power_sandwich_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {n : 
       ∧ ∑ k, (physicalSymTransferR M K1 K2 ^ n) k k
         ≤ 2 ^ M * rayleighSup (physicalSymTransferR M K1 K2) ^ n := by
   rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]                  -- `W_ℝ := ϱ(W)`（`def_W_real`）
-  have hcard : 1 ≤ Fintype.card (Conf M) := by
-    rw [card_conf_nat]
-    exact power_of_two_in_integers_is_at_least_one M
   have hcpos : 0 < rayleighSup (realMatrixOfRealEntries (physicalSymTransferC M K1 K2)
       (physicalSymTransferC_hasRealEntries K1 hK2)) := by
     rw [← physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]
@@ -817,7 +813,7 @@ theorem trace_power_sandwich_physical (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {n : 
     exact rayleighSet_physicalSymTransferR_pos K1 hK2                           -- `def_rayleigh_sup` の `𝓡 ⊆ ℝ_{>0}`
   exact ⟨rayleighSup_pow_le_trace_of_power (physicalSymTransferC M K1 K2)
       (physicalSymTransferC_isRealSymmetric K1 hK2)
-      (fun _ hx => moment_log_convexity_physical K1 hK2 hx) hcpos hR hcard hn, -- `moment_log_convexity`
+      (fun _ hx => moment_log_convexity_physical K1 hK2 hx) hcpos hR hn, -- `moment_log_convexity`
     trace_power_upper_bound_physical K1 hK2 hn⟩                                 -- `trace_power_upper_bound`
 
 /-- **人手 `partition_function_sandwich`（具体的な `Z(K_1,K_2)` と具体的な `W` について）**:
@@ -835,7 +831,7 @@ theorem partition_function_sandwich_physical {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 :
   have _hset : ((partitionFunction Nrow M K1 K2 : ℝ) : ℂ) = ((V1 M K1 * V2 M K2) ^ Nrow).trace :=
     partition_function_via_transfer_matrix hK1 hK2 hN
   -- 証明の冒頭の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`W ∈ Mat(d,ℂ)`・`W_ℝ ∈ Mat(d,ℝ)` は添字 `Conf M`
-  have _hd : Fintype.card (Conf M) = 2 ^ M ∧ 1 ≤ 2 ^ M := card_conf_eq_power_of_two_at_least_one M
+  have _hd : 1 ≤ Fintype.card (Conf M) := card_conf_is_at_least_one M
   set WR := physicalSymTransferR M K1 K2 with hWR                                -- `W_ℝ`（`def_W_real`）
   have hZT : partitionFunction Nrow M K1 K2 = ∑ k, (WR ^ Nrow) k k :=             -- 準備の `Z(K_1,K_2) = T`
     partition_function_eq_sum_diag_W_real_pow hK1 hK2 hN

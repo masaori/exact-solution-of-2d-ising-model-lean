@@ -87,9 +87,10 @@ theorem identity_matrix_is_positive_definite {n : ℕ} (hn : 1 ≤ n) :
   exact ⟨∑ k, ‖x k‖ ^ 2, hpos, hval⟩
 
 /-- **人手 `identity_matrix_is_positive_definite`**（`Mat(2^M, ℂ)`）: `I ∈ TensorPow M` は正定値である。 -/
-theorem identity_matrix_is_positive_definite_tensorPow {M : ℕ} : IsPositiveDefiniteTensorPow (1 : TensorPow M) := by
+theorem identity_matrix_is_positive_definite_tensorPow {M : ℕ} (hd : 1 ≤ Fintype.card (Conf M)) :
+    IsPositiveDefiniteTensorPow hd (1 : TensorPow M) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
-  have hpd := isPositiveDefiniteTensorPow_iff_by_kronecker_numbering M n hord σ hσ
+  have hpd := isPositiveDefiniteTensorPow_iff_by_kronecker_numbering M hd n hord σ hσ
   -- `n ∈ ℤ_{≥1}`: 全ての成分が `1` の多重添字の番号 `k` があるので `{1,…,n}` は空でない
   obtain ⟨k₀, _⟩ := hord (fun _ => 0)
   have hn : 1 ≤ n := Nat.one_le_iff_ne_zero.2 fun h => by subst h; exact k₀.elim0

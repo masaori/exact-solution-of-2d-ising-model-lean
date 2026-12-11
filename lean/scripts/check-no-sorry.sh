@@ -1213,7 +1213,7 @@ targets=(
   Ising2D.norm_of_normalized_real_vector_is_one
   Ising2D.real_matrix_fixed_vector_stays_fixed_after_normalization
   Ising2D.real_bilinear_value_of_normalized_vector
-  Ising2D.real_matrix_isSymm_iff
+  Ising2D.RealMatrixIsSymmetric
   Ising2D.real_bilinear_value_of_symmetric_matrix_is_symmetric
   Ising2D.real_bilinear_value_of_symmetric_matrix_is_symmetric_of_necSuf
   "Ising2D.NecSuf.bilinear_value_of_symmetric_matrix_is_symmetric'"
@@ -1373,6 +1373,9 @@ targets=(
   "Ising2D.NecSuf.int_cast_nonpos'"
   "Ising2D.NecSuf.int_cast_mono'"
   Ising2D.card_conf_nat
+  Ising2D.card_conf_is_at_least_one
+  Ising2D.card_fin_two_is_at_least_one
+  Ising2D.card_fin_is_at_least_one_of_mem
   Ising2D.physicalSymTransferR_eq_realMatrixOfRealEntries
   Ising2D.trace_of_W_power_via_W_real
   Ising2D.partition_function_eq_sum_diag_W_real_pow

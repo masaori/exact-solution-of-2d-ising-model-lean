@@ -101,7 +101,8 @@ theorem epsilon_apply (l k : Conf M) :
 
 /-- `ε` の成分はすべて実数（人手の範囲外の `M = 0` も含む全ての `M`）。成分表示 `epsilon_apply` の
 `1_ℂ = (1_ℝ)_ℂ`・`0_ℂ = (0_ℝ)_ℂ` による。 -/
-theorem epsilon_hasRealEntries_allSizes (M : ℕ) : MatrixHasRealEntries (epsilon M) := by
+theorem epsilon_hasRealEntries_allSizes (M : ℕ) :
+    MatrixHasRealEntries (card_conf_is_at_least_one M) (card_conf_is_at_least_one M) (epsilon M) := by
   intro l k
   by_cases h : k = flipConf l
   · exact ⟨1, by rw [epsilon_apply, if_pos h, Complex.ofReal_one]⟩
@@ -223,15 +224,17 @@ theorem epsilon_transpose (n : ℕ) : (epsilon (n + 1))ᵀ = epsilon (n + 1) :=
 
 /-- **人手証明の成分の実性**: `ε = σ^x⊠⋯⊠σ^x`（`M_col = n + 1` 個の因子）の因子 `σ^x` の成分はすべて実数なので、
 `kronecker_of_real_entry_matrices_has_real_entries`（`A_k → σ^x`）より `ε` の成分はすべて実数。 -/
-theorem epsilon_hasRealEntries (n : ℕ) : MatrixHasRealEntries (epsilon (n + 1)) := by
+theorem epsilon_hasRealEntries (n : ℕ) :
+    MatrixHasRealEntries (card_conf_is_at_least_one (n + 1)) (card_conf_is_at_least_one (n + 1)) (epsilon (n + 1)) := by
   rw [epsilon_square_and_eigenvalues_kronecker_form n]  -- `epsilon_square_and_eigenvalues` の証明で得た表示
-  exact siteProd_hasRealEntries _ fun _ => pauliX_hasRealEntries
+  exact siteProd_hasRealEntries _ (card_conf_is_at_least_one (n + 1)) fun _ => pauliX_hasRealEntries
                                                         -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_k → σ^x`）と `pauli_x_has_real_entries`
 
 /-- **人手本文 `epsilon_is_real_symmetric`**: `ε` の成分はすべて実数（`def_matrix_with_real_entries`）であり、`ε^⊤ = ε`
 （人手の `M_col` は `n + 1`）。実行列 `epsilonR` との関係は `epsilon_eq_ofReal_epsilonR` が与える。 -/
 theorem epsilon_is_real_symmetric (n : ℕ) :
-    MatrixHasRealEntries (epsilon (n + 1)) ∧ (epsilon (n + 1))ᵀ = epsilon (n + 1) :=
+    MatrixHasRealEntries (card_conf_is_at_least_one (n + 1)) (card_conf_is_at_least_one (n + 1)) (epsilon (n + 1))
+      ∧ (epsilon (n + 1))ᵀ = epsilon (n + 1) :=
   ⟨epsilon_hasRealEntries n, epsilon_transpose n⟩
 
 end Ising2D

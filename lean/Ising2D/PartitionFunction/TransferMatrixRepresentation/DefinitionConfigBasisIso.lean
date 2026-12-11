@@ -25,6 +25,7 @@ Lean 側の表現 `Ising2D.TensorPow M = Matrix (Conf M) (Conf M) ℂ`（`Ising2
 import Ising2D.Basic
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionRowConfigurations
 import Mathlib.Tactic.Linarith
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 
 namespace Ising2D
 
@@ -107,5 +108,12 @@ noncomputable def basisVec {M : ℕ} (I : Conf M) : Conf M → ℂ := Pi.single 
 /-- 行の配置の数（行列の行数）は `2^{M_col}`（`ℕ` の等式。人手の `d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`）。 -/
 theorem card_conf_nat (M : ℕ) : Fintype.card (Conf M) = 2 ^ M := by
   simp [Conf]
+
+/-- 本文の「`d := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one` より）」を、行列の添字 `Conf M` の個数で述べたもの:
+`Conf M` の個数は `2^M`（`card_conf_nat`）で、`2^M ≥ 1`（`power_of_two_in_integers_is_at_least_one`、`M → M_col`）。
+`Mat(d, ℂ)`・`Mat(d, ℝ)` の行列の定義（大きさが `ℤ_{≥1}` の元であることを前提に置く）を `n → d` で当てるときに渡す。 -/
+theorem card_conf_is_at_least_one (M : ℕ) : 1 ≤ Fintype.card (Conf M) := by
+  rw [card_conf_nat M]
+  exact power_of_two_in_integers_is_at_least_one M
 
 end Ising2D

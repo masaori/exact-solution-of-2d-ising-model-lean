@@ -50,7 +50,8 @@ noncomputable def physicalSymTransferC (M : ℕ) (K1 K2 : ℝ) : TensorPow M :=
 `first_transfer_matrix_pauli_form` を結合定数 `K_1/2` で引いて `def_transfer_matrix` の `V_1` の成分（`V1_apply`）を読むと、
 添字 `I, J : Conf M` の対角成分は `(exp((K_1/2) Σ_m sgn(I_m) sgn(I_{m+1})))_ℂ`、非対角成分は
 `0_ℂ = (0_ℝ)_ℂ`（`complex_zero_eq_ofReal_zero`）である。 -/
-theorem physicalV1halfC_hasRealEntries (K1 : ℝ) : MatrixHasRealEntries (physicalV1halfC M K1) := by
+theorem physicalV1halfC_hasRealEntries (K1 : ℝ) :
+    MatrixHasRealEntries (card_conf_is_at_least_one M) (card_conf_is_at_least_one M) (physicalV1halfC M K1) := by
   intro I J
   rw [physicalV1halfC, ← first_transfer_matrix_pauli_form, V1_apply]
   by_cases h : I = J

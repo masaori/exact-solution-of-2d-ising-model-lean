@@ -59,11 +59,12 @@ theorem rayleigh_bounds_operator_normSq_pow {W : Matrix n n ℝ} (hW : W.IsSymm)
 
 /-- **`‖Wx‖ ≤ c(M)‖x‖` を必要十分版から導いたもの**（`rayleigh_bounds_operator_normSq` の平方根を取る）。
 具体版 `rayleigh_bounds_operator_norm` と同じ主張が必要十分版の特殊化として得られることの記録で、通しの証明には使わない。 -/
-theorem rayleigh_bounds_operator_norm_of_necSuf {W : Matrix n n ℝ} (hW : W.IsSymm)
+theorem rayleigh_bounds_operator_norm_of_necSuf {W : Matrix n n ℝ}
+    {hn : 1 ≤ Fintype.card n} (hW : RealMatrixIsSymmetric hn W)
     (hpsd : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (x : n → ℝ) :
     vecNorm (W *ᵥ x) ≤ rayleighSup W * vecNorm x := by
   have hc0 : 0 ≤ rayleighSup W := rayleighSup_nonneg hpsd
-  have h := rayleigh_bounds_operator_normSq hW hpsd x
+  have h := rayleigh_bounds_operator_normSq (Matrix.IsSymm.ext fun i j => hW.entry_symm j i) hpsd x
   calc vecNorm (W *ᵥ x) = Real.sqrt (vecNormSq (W *ᵥ x)) := rfl
     _ ≤ Real.sqrt (rayleighSup W ^ 2 * vecNormSq x) := Real.sqrt_le_sqrt h
     _ = rayleighSup W * vecNorm x := by
@@ -71,11 +72,12 @@ theorem rayleigh_bounds_operator_norm_of_necSuf {W : Matrix n n ℝ} (hW : W.IsS
         rfl
 
 /-- **`‖W^k x‖ ≤ c(M)^k ‖x‖` を必要十分版から導いたもの**（`rayleigh_bounds_operator_normSq_pow` の平方根を取る）。通しの証明には使わない。 -/
-theorem rayleigh_bounds_operator_norm_pow_of_necSuf {W : Matrix n n ℝ} (hW : W.IsSymm)
+theorem rayleigh_bounds_operator_norm_pow_of_necSuf {W : Matrix n n ℝ}
+    {hn : 1 ≤ Fintype.card n} (hW : RealMatrixIsSymmetric hn W)
     (hpsd : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ W *ᵥ x) (k : ℕ) (x : n → ℝ) :
     vecNorm (W ^ k *ᵥ x) ≤ rayleighSup W ^ k * vecNorm x := by
   have hc0 : 0 ≤ rayleighSup W := rayleighSup_nonneg hpsd
-  have h := rayleigh_bounds_operator_normSq_pow hW hpsd k x
+  have h := rayleigh_bounds_operator_normSq_pow (Matrix.IsSymm.ext fun i j => hW.entry_symm j i) hpsd k x
   have hpow : (rayleighSup W ^ 2) ^ k = (rayleighSup W ^ k) ^ 2 := by
     rw [← pow_mul, ← pow_mul, Nat.mul_comm]
   rw [hpow] at h

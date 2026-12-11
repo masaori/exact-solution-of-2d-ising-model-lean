@@ -58,7 +58,8 @@ theorem identity_matrix_entry_cases_tensorPow (k l : Conf M) :
         rw [Complex.ofReal_one, Complex.ofReal_zero]                        -- 略記 `1_ℂ = ι(1)`、`0_ℂ = ι(0)`
 
 /-- 人手 `p = 0`: `I` の成分はすべて実数（`def_matrix_with_real_entries`。`r` は `k = l` なら `1`、`k ≠ l` なら `0`）。 -/
-theorem identity_matrix_hasRealEntries_tensorPow : MatrixHasRealEntries (1 : TensorPow M) := by
+theorem identity_matrix_hasRealEntries_tensorPow (hd : 1 ≤ Fintype.card (Conf M)) :
+    MatrixHasRealEntries hd hd (1 : TensorPow M) := by
   intro k l
   rw [identity_matrix_entry_cases_tensorPow]                                -- 上の 3 行
   split_ifs
@@ -66,8 +67,9 @@ theorem identity_matrix_hasRealEntries_tensorPow : MatrixHasRealEntries (1 : Ten
   · exact ⟨0, rfl⟩                                                          -- `k ≠ l`: `r := 0`
 
 /-- 人手 `p = 0`: `A^0 = I` は実対称（成分の 3 行と `(I^⊤)_{kl}` の 4 行）。 -/
-theorem identity_matrix_isRealSymmetric_tensorPow : MatrixIsRealSymmetric (1 : TensorPow M) :=
-  ⟨identity_matrix_hasRealEntries_tensorPow, identity_transpose_tensorPow⟩
+theorem identity_matrix_isRealSymmetric_tensorPow (hd : 1 ≤ Fintype.card (Conf M)) :
+    MatrixIsRealSymmetric hd (1 : TensorPow M) :=
+  ⟨identity_matrix_hasRealEntries_tensorPow hd, identity_transpose_tensorPow⟩
 
 /-- 人手 `p + 1` の `((A^{p+1})^⊤)_{kl}` の 11 行。 -/
 theorem matrix_pow_succ_transpose_apply_tensorPow (A : TensorPow M) (hAT : Aᵀ = A) (p : ℕ)
@@ -89,11 +91,11 @@ theorem matrix_pow_succ_transpose_apply_tensorPow (A : TensorPow M) (hAT : Aᵀ 
 
 /-- **人手 `power_of_real_symmetric_complex_matrix_is_real_symmetric`**: 実対称な `A` について、すべての `p` で `A^p` は実対称
 （`p` についての帰納法）。 -/
-theorem power_of_real_symmetric_complex_matrix_is_real_symmetric (A : TensorPow M)
-    (hA : MatrixIsRealSymmetric A) : ∀ p : ℕ, MatrixIsRealSymmetric (A ^ p)
+theorem power_of_real_symmetric_complex_matrix_is_real_symmetric {hd : 1 ≤ Fintype.card (Conf M)} (A : TensorPow M)
+    (hA : MatrixIsRealSymmetric hd A) : ∀ p : ℕ, MatrixIsRealSymmetric hd (A ^ p)
   | 0 => by
       rw [(tensorPow_pow_zero_and_succ A).1]                                -- `def_matrix_power` の `A^0 := I`
-      exact identity_matrix_isRealSymmetric_tensorPow
+      exact identity_matrix_isRealSymmetric_tensorPow hd
   | p + 1 => by
       have ih := power_of_real_symmetric_complex_matrix_is_real_symmetric A hA p  -- 帰納法の仮定（`A^p` は実対称）
       refine ⟨?_, ?_⟩

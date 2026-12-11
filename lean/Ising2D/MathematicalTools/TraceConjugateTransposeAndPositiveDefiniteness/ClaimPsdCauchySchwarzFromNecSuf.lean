@@ -20,7 +20,7 @@ open Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- 具体版 `psd_cauchy_schwarz` を、必要十分版 `NecSuf.psd_cauchy_schwarz` の `matBilin P` への特殊化として得る。 -/
-theorem psd_cauchy_schwarz_of_necSuf {P : Matrix n n ℝ} (hP : P.IsSymm)
+theorem psd_cauchy_schwarz_of_necSuf {hn : 1 ≤ Fintype.card n} {P : Matrix n n ℝ} (hP : RealMatrixIsSymmetric hn P)
     (hpsd : ∀ x : n → ℝ, 0 ≤ x ⬝ᵥ P *ᵥ x) (x y : n → ℝ) :
     (y ⬝ᵥ P *ᵥ x) ^ 2 ≤ (x ⬝ᵥ P *ᵥ x) * (y ⬝ᵥ P *ᵥ y) := by
   have h := NecSuf.psd_cauchy_schwarz (matBilin P)

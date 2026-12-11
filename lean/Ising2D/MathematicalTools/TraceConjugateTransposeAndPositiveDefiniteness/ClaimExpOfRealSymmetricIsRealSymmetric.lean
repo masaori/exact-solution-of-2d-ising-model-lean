@@ -37,15 +37,16 @@ open Matrix
 variable {M : ℕ}
 
 /-- **人手 `exp_of_real_symmetric_is_real_symmetric`**: 実対称な `A` について `exp(A)` も実対称。 -/
-theorem exp_of_real_symmetric_is_real_symmetric (A : TensorPow M) (hA : MatrixIsRealSymmetric A) :
-    MatrixIsRealSymmetric (matExp A) := by
+theorem exp_of_real_symmetric_is_real_symmetric {hd : 1 ≤ Fintype.card (Conf M)} (A : TensorPow M)
+    (hA : MatrixIsRealSymmetric hd A) :
+    MatrixIsRealSymmetric hd (matExp A) := by
   have hH : Aᴴ = A := real_symmetric_isHermitian_tensorPow A hA            -- 1 行目 `real_symmetric_matrix_is_hermitian`（`n → 2^M`, `A → A`）
   have hT : Aᵀ = A := hA.2                                                  -- 2 行目 `def_real_symmetric_complex_matrix`
   have hEH : (matExp A)ᴴ = matExp A :=
-    matExp_conjTranspose_of_conjTranspose_eq A hH                           -- 3 行目 `A^* = A`、`exp_of_hermitian_is_hermitian`（`S → A`）
+    matExp_conjTranspose_of_conjTranspose_eq hd A hH                           -- 3 行目 `A^* = A`、`exp_of_hermitian_is_hermitian`（`S → A`）
   have hET : (matExp A)ᵀ = matExp A :=
     matExp_transpose_of_transpose_eq A hT                                   -- 4 行目 `A^⊤ = A`、`exp_of_symmetric_is_symmetric`（`S → A`）
-  exact hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow
+  exact hermitian_and_transpose_invariant_matrix_is_real_symmetric_tensorPow hd
     (matExp A) hEH hET                                                      -- 結論 `hermitian_and_transpose_invariant_matrix_is_real_symmetric`（`A → exp(A)`）
 
 end Ising2D

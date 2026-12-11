@@ -33,8 +33,9 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 namespace Ising2D
 
 /-- **人手 `real_scalar_multiple_of_real_entry_matrix_has_real_entries`**: `B ∈ Mat(m,n,ℂ)` の成分がすべて実数なら、`c ∈ ℝ` について `c_ℂB` の成分もすべて実数。 -/
-theorem real_smul_hasRealEntries {m n : ℕ} (c : ℝ) (B : Matrix (Fin m) (Fin n) ℂ)
-    (hB : MatrixHasRealEntries B) : MatrixHasRealEntries ((c : ℂ) • B) := by
+theorem real_smul_hasRealEntries {m n : ℕ} {hm : 1 ≤ Fintype.card (Fin m)} {hn : 1 ≤ Fintype.card (Fin n)}
+    (c : ℝ) (B : Matrix (Fin m) (Fin n) ℂ)
+    (hB : MatrixHasRealEntries hm hn B) : MatrixHasRealEntries hm hn ((c : ℂ) • B) := by
   intro p q
   obtain ⟨s, hs⟩ := hB p q                                                  -- 仮定（`def_matrix_with_real_entries`）から `s`
   refine ⟨c * s, ?_⟩                                                        -- `r := cs`
@@ -44,11 +45,12 @@ theorem real_smul_hasRealEntries {m n : ℕ} (c : ℝ) (B : Matrix (Fin m) (Fin 
     _ = ((c * s : ℝ) : ℂ) := real_inclusion_mul c s                         -- `real_inclusion_preserves_product`（`a → c`, `b → s`）
 
 /-- **`real_scalar_multiple_of_real_entry_matrix_has_real_entries` の `Mat(2^M, ℂ)` の版**（Lean だけの段。冒頭の説明を見よ）。 -/
-theorem real_smul_hasRealEntries_tensorPow {M : ℕ} (c : ℝ) (B : TensorPow M)
-    (hB : MatrixHasRealEntries B) : MatrixHasRealEntries ((c : ℂ) • B) := by
+theorem real_smul_hasRealEntries_tensorPow {M : ℕ} {hd : 1 ≤ Fintype.card (Conf M)} (c : ℝ) (B : TensorPow M)
+    (hB : MatrixHasRealEntries hd hd B) : MatrixHasRealEntries hd hd ((c : ℂ) • B) := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  have hn := card_fin_is_at_least_one_of_mem (hord (Classical.arbitrary (Conf M))).choose
   let B' : Matrix (Fin n) (Fin n) ℂ := fun i k => B (σ i) (σ k)
-  have hB' : MatrixHasRealEntries B' := fun i k => hB (σ i) (σ k)
+  have hB' : MatrixHasRealEntries hn hn B' := fun i k => hB (σ i) (σ k)
   intro I K
   obtain ⟨s, hs⟩ := hord I
   obtain ⟨t, ht⟩ := hord K
