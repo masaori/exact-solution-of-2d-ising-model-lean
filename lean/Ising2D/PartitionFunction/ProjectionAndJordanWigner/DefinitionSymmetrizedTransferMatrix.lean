@@ -113,24 +113,26 @@ theorem symmetrized_pow_succ {M : ℕ} {B V1 V2 W : TensorPow M} (hBB : B * B = 
       _ = ((B * (V2 * V1) ^ (k + 1)) * V2) * B := by rw [← pow_succ] -- `def_matrix_power` の `(V_2V_1)^{k+1} := (V_2V_1)^k(V_2V_1)`
 
 /-- **人手 `Z_equals_trace_of_W` の本体**（`Mat(2^{M_col}, ℂ)`（Lean の `TensorPow M`）の任意の `B, V_1, V_2, W` についての形。本文の `V_1, V_2, W` について全ての `n` で述べた版は無い）: `n ∈ ℤ_{≥1}` について `tr((V_1V_2)^n) = tr(W^n)`。
-`k := n - 1` と置いて（`k + 1 = n`）、人手の 6 行と同じ段の calc で示す。`B * B = V₁`（準備 1）だけを仮定する。 -/
+`k := n - 1` と置いて（`k + 1 = n`）、人手の 6 行と同じ段の calc で示す。`B * B = V₁`（準備 1）だけを仮定する。
+トレースは **`def_trace`** の具体版 `tensorPowTrace` で、その前提 `n_0 := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（人手の主張の冒頭。`B, V_1, V_2 ∈ Mat(n_0,ℂ)` は
+Lean の `TensorPow M`）を `card_conf_is_at_least_one M`（`power_of_two_in_integers_is_at_least_one`）で満たす。 -/
 theorem trace_mul_pow_eq_trace_symmetrized_pow {M : ℕ} {B V1 V2 W : TensorPow M} (hBB : B * B = V1)
     (hW : W = (B * V2) * B) (N : ℕ) (hN : 1 ≤ N) :
-    ((V1 * V2) ^ N).trace = (W ^ N).trace := by
-  -- 証明の冒頭の `n_0 := 2_ℤ^{M_col} ∈ ℤ_{≥1}`（`power_of_two_in_integers_is_at_least_one`）。`B, V_1, V_2 ∈ Mat(n_0,ℂ)` は Lean の `TensorPow M`
-  have _hn0 : 1 ≤ Fintype.card (Conf M) := card_conf_is_at_least_one M
+    tensorPowTrace (card_conf_is_at_least_one M) ((V1 * V2) ^ N)
+      = tensorPowTrace (card_conf_is_at_least_one M) (W ^ N) := by
   obtain ⟨k, rfl⟩ : ∃ k, N = k + 1 := ⟨N - 1, by omega⟩
-  calc ((V1 * V2) ^ (k + 1)).trace
-      = ((V1 * (V2 * V1) ^ k) * V2).trace := by
+  calc tensorPowTrace (card_conf_is_at_least_one M) ((V1 * V2) ^ (k + 1))
+      = tensorPowTrace (card_conf_is_at_least_one M) ((V1 * (V2 * V1) ^ k) * V2) := by
         rw [open_product_pow]                                  -- 準備 2 を `X := V_1`、`Y := V_2` に適用
-    _ = (((B * B) * (V2 * V1) ^ k) * V2).trace := by rw [hBB]  -- 準備 1
-    _ = ((B * (B * (V2 * V1) ^ k)) * V2).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (((B * B) * (V2 * V1) ^ k) * V2) := by
+        rw [hBB]                                               -- 準備 1
+    _ = tensorPowTrace (card_conf_is_at_least_one M) ((B * (B * (V2 * V1) ^ k)) * V2) := by
         rw [mat_mult_associative_tensorPow B B]                -- `mat_mult_associative`
-    _ = (B * ((B * (V2 * V1) ^ k) * V2)).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (B * ((B * (V2 * V1) ^ k) * V2)) := by
         rw [mat_mult_associative_tensorPow B (B * (V2 * V1) ^ k) V2] -- `mat_mult_associative`
-    _ = (((B * (V2 * V1) ^ k) * V2) * B).trace :=
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (((B * (V2 * V1) ^ k) * V2) * B) :=
         tensorPow_trace_cyclic _ _                             -- `trace_basic_properties` (2)（左の因子 `B`、右の因子 `(B(V_2V_1)^k)V_2`）
-    _ = (W ^ (k + 1)).trace := by
+    _ = tensorPowTrace (card_conf_is_at_least_one M) (W ^ (k + 1)) := by
         rw [symmetrized_pow_succ hBB hW]                          -- 準備 3
 
 end Ising2D

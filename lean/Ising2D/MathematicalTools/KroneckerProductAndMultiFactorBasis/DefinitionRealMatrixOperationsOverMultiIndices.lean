@@ -205,6 +205,14 @@ theorem realMatrix_conf_one_apply {M : ℕ} :
     exact (realMatrix_conf_one_apply_eq_def_real_identity_matrix M n σ hσ).2 s t
       (fun h => hIK (by rw [h]))                            -- `def_real_identity_matrix` の `s ≠ t`
 
+/-- **`def_real_bilinear_value`** の `Mat(2^M, ℝ)` の場合（添字を `2^M` 個の行配位 `Conf M` で付けた行列 `P` とベクトル `x, y`。
+本文の前提 `n ∈ ℤ_{≥1}`（`n → 2^M`）は、`Conf M` の個数が 1 以上であることの証明 `_hd` を引数に取って持つ）: 実数の双線型値 `x^⊤Py` である。
+値は Lean の `x ⬝ᵥ P *ᵥ y` で、本文の右辺 `Σ_{k=1}^{n} Σ_{l=1}^{n} x_k P_{kl} y_l` に等しいことは
+`realMatrix_conf_bilinear_value_eq_def_real_bilinear_value` が述べる。 -/
+def realBilinearValue {M : ℕ} (_hd : 1 ≤ Fintype.card (Conf M)) (x : Conf M → ℝ)
+    (P : Matrix (Conf M) (Conf M) ℝ) (y : Conf M → ℝ) : ℝ :=
+  x ⬝ᵥ P *ᵥ y
+
 /-- **`def_real_bilinear_value`**: Lean の `x ⬝ᵥ P *ᵥ y`（`x y : Conf M → ℝ`、`P : Matrix (Conf M) (Conf M) ℝ`）は、成分を `ν^{-1}` で番号へ移すと、
 本文の `x^⊤Py := Σ_{k=1}^{n} Σ_{l=1}^{n} x_k P_{kl} y_l`（`n = 2^M`、`x_k` が `x (ν^{-1}(k))`、`P_{kl}` が `P (ν^{-1}(k)) (ν^{-1}(l))`）の右辺に等しい
 （Lean だけの段の補題。冒頭の説明を見よ）。本文の `x^⊤Py` は一つの記号で、数ベクトルの転置と行列の積の組み合わせとしては読まないので、

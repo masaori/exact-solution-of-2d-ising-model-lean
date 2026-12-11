@@ -17,7 +17,7 @@ export default defineBlocks([
     kind: "definition",
     title: { tex: String.raw`\text{実数の数ベクトルと実数の行列から作る数 } x^\top Py` },
     labels: ["def_real_bilinear_value"],
-    lean: ["Ising2D.realMatrix_conf_bilinear_value_eq_def_real_bilinear_value", "Ising2D.realMatrix_conf_bilinear_value_apply"],
+    lean: ["Ising2D.realMatrix_conf_bilinear_value_eq_def_real_bilinear_value", "Ising2D.realMatrix_conf_bilinear_value_apply", "Ising2D.realBilinearValue"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),

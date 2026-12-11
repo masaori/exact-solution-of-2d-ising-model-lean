@@ -1013,7 +1013,6 @@ targets=(
   Ising2D.rayleighSup_nonneg
   Ising2D.rayleighSup_pos
   Ising2D.matBilin_one_mulVecLin_pow
-  Ising2D.psd_of_pd
   Ising2D.necSuf_rayleigh_hyp
   Ising2D.rayleigh_bounds_operator_normSq
   Ising2D.rayleigh_bounds_operator_normSq_pow
@@ -1060,6 +1059,7 @@ targets=(
   Ising2D.symTransfer
   Ising2D.open_product_pow
   Ising2D.symmetrized_pow_succ
+  Ising2D.tensorPowTrace
   Ising2D.trace_mul_pow_eq_trace_symmetrized_pow
   Ising2D.trace_mul_pow_eq_trace_symmetrized_pow_of_necSuf
   Ising2D.NecSuf.open_product_pow
@@ -1179,6 +1179,7 @@ targets=(
   Ising2D.real_matrix_fixed_vector_stays_fixed_after_normalization
   Ising2D.real_bilinear_value_of_normalized_vector
   Ising2D.RealMatrixIsSymmetric
+  Ising2D.realBilinearValue
   Ising2D.real_bilinear_value_of_symmetric_matrix_is_symmetric
   Ising2D.real_bilinear_value_of_symmetric_matrix_is_symmetric_of_necSuf
   "Ising2D.NecSuf.bilinear_value_of_symmetric_matrix_is_symmetric'"

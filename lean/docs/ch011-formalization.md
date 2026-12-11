@@ -66,8 +66,8 @@
 | `Ising2D.quad_le_rayleighSup_mul` | 任意の `x` で `xᵀWx ≤ c(M)‖x‖²` | 同上 |
 | `Ising2D.rayleighSup_nonneg`（導出 `ClaimOperatorBoundFromNecSuf.lean`） | `c(M) ≥ 0`（半正定値性だけを使う。必要十分版の仮定へ渡すためだけに使う） | `def_rayleigh_sup` |
 | `Ising2D.ne_zero_of_unit_norm`（`ClaimUnitNormVectorIsNonzero.lean`）/ `vecNorm_single` / `rayleighSup_pos`（`DefinitionRayleighSup.lean`） | `unit_norm_vector_is_nonzero`（`def_rayleigh_sup` の `𝓡 ⊆ ℝ_{>0}` の段・`moment_log_convexity`・`c_between_Lambda_half_and_twice_Lambda_half` の Step 2 の準備が引く「`‖x‖ = 1` なら `x ≠ 0`」。`‖0‖ = √(Σ\|0\|²) = ⋯ = √0 = 0` の 6 行の鎖と 1 対 1 の `calc`。和の `0 + 0 = 0` は mathlib の `Finset.sum_const_zero`）/ `‖e_1‖ = 1`（`\|(e_1)_i\|^2` の 3 行の鎖 2 本と `‖e_1‖ = √(1 + 0 + ⋯ + 0) = √1 = 1` の 4 行の鎖と 1 対 1 の `calc`。`1 + 0 + ⋯ + 0 = 1` は mathlib の `Finset.sum_ite_eq'`）/ `c(M) = sup 𝓡 ≥ e_1ᵀWe_1 > 0` の 3 行の鎖 | `def_rayleigh_sup`、`moment_log_convexity` の【(W_ℝ)^ax は零でない】の `x ≠ 0` |
-| `Ising2D.psd_of_pd`（`ClaimOperatorBound.lean`）/ `Ising2D.W_real_is_positive_semidefinite`（`PhysicalPartitionFunctionSandwich.lean`、本文の `W_ℝ` に当てたもの） | 正定値なら半正定値（`u ≠ 0` は正定値性、`u = 0` は人手の 5 行の鎖） | `W_real_is_positive_semidefinite` |
-| `Ising2D.vecNorm_mulVec_sq_eq_bilinear` | `‖Wx‖² = (Wx)ᵀWx`（人手の一つ目の鎖 6 行） | `rayleigh_bounds_operator_norm`（一つ目の鎖） |
+| `Ising2D.W_real_is_positive_semidefinite`（`PhysicalPartitionFunctionSandwich.lean`、本文の `W_ℝ` について。`u^⊤W_ℝu` は `def_real_bilinear_value` の具体版 `realBilinearValue`） | 正定値なら半正定値（`u ≠ 0` は正定値性、`u = 0` は人手の 5 行の鎖） | `W_real_is_positive_semidefinite` |
+| `Ising2D.vecNorm_mulVec_sq_eq_bilinear`（`ClaimOperatorBound.lean`） | `‖Wx‖² = (Wx)ᵀWx`（人手の一つ目の鎖 6 行） | `rayleigh_bounds_operator_norm`（一つ目の鎖） |
 | `Ising2D.rayleigh_bounds_operator_norm` | `‖Wx‖ ≤ c(M)‖x‖`（人手の二つ目の鎖・場合分け・割り算と平方の 3 行を同じ順に。半正定値性 `hpsd` と `c(M) > 0` を取る） | 同上 |
 | `Ising2D.rayleigh_bounds_operator_norm_pow` | `‖W^k x‖ ≤ c(M)^k‖x‖`（人手の `k = 0` の 3 行と帰納法の 5 行。`Ix = x` は `real_identity_matrix_is_left_unit_of_real_matrix_vector_product`、`(W^kW)x = W^k(Wx)` は `real_matrix_vector_product_is_associative` の具体版を引く） | 同上（帰納法の部分） |
 | `Ising2D.rayleigh_bounds_operator_normSq` / `rayleigh_bounds_operator_normSq_pow`（導出 `ClaimOperatorBoundFromNecSuf.lean`） | `‖Wx‖² ≤ c(M)²‖x‖²` / `‖W^k x‖² ≤ (c(M)²)^k‖x‖²`（必要十分版の特殊化。具体版の証明には使わない） | 同上 |
@@ -91,7 +91,7 @@
 | `Ising2D.open_product_pow` | `X, Y ∈ Mat(2^M, ℂ)`（Lean の `TensorPow M`）で `(X(YX)^k)Y = (XY)^{k+1}` | `Z_equals_trace_of_W` の準備 2（`k = 0` の 5 行と帰納段階の 6 行） |
 | `Ising2D.symmetrized_pow_succ` | `B, V₁, V₂, W ∈ Mat(2^M, ℂ)`（Lean の `TensorPow M`）で `BB = V₁` のもとで `((BV₂)B)^{k+1} = ((B(V₂V₁)^k)V₂)B` | 同 準備 3（`k = 0` の 6 行と帰納段階の 12 行） |
 | **`Ising2D.trace_mul_pow_eq_trace_symmetrized_pow`** | `Mat(2^{M_col}, ℂ)`（`TensorPow M`）の行列で、`n ≥ 1` なら `tr((V₁V₂)^n) = tr(((BV₂)B)^n)` | **`Z_equals_trace_of_W`** の本体（6 行） |
-| `Ising2D.partition_function_eq_trace_physicalSymTransferC`（`PhysicalPartitionFunctionSandwich.lean`） | 具体的な `(Z(K_1,K_2))_ℂ = tr(W^{N_row})`（`W` は `physicalSymTransferC`、`(·)_ℂ` は Lean の `((· : ℝ) : ℂ)`） | 同「とくに」（2 行） |
+| `Ising2D.partition_function_eq_trace_physicalSymTransferC`（`PhysicalPartitionFunctionSandwich.lean`） | 具体的な `(Z(K_1,K_2))_ℂ = tr(W^{N_row})`（`W` は `physicalSymTransferC`、`(·)_ℂ` は Lean の `((· : ℝ) : ℂ)`、`tr` は `def_trace` の具体版 `tensorPowTrace`） | 同「とくに」（2 行） |
 | `Ising2D.physicalV1halfR` / `physicalV2R` / `physicalSymTransferR`（`PhysicalSymTransferBridge.lean`） | 章 011 の物理的な `V₁^{1/2}`, `V₂`, `W` を実数の行列で定義（`V₂` は実成分で、`V₁^{1/2}` は成分が実数の複素行列 `physicalV1halfC` を `def_real_matrix_of_real_entry_matrix` の `ϱ` で移して） | `def_transfer_matrix_square_root`, `def_symmetrized_transfer_matrix` |
 | `Ising2D.physicalV1halfC` / `physicalSymTransferC` | 同じ物理的行列を複素行列として定義（`V₁^{1/2} = exp(½K₁D)` は `V1PauliForm` の `K₁/2` での値、`V₂` は `def_transfer_matrix` の `Ising2D.V2`） | 同上 |
 | **`Ising2D.physicalSymTransferC_eq_map`** | 複素側の物理的転送行列は実行列 `W` の成分ごとの複素化に一致 | **`def_symmetrized_transfer_matrix` の章間接続** |
