@@ -660,7 +660,7 @@ theorem checkLambda_word_explicit (r : ℕ) (P : IsingParam)
       (2 * Real.sinh (2 * P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) *
         Real.exp (∑ j : Fin (r + 2),
           checkGam P (r + 2) j * (((e j).val : ℝ) - 1 / 2)) := by
-  rw [vPlusDataOf_C, vPlusDataOf_gam]
+  dsimp only [vPlusDataOf, checkGam]
   unfold checkLambda
   congr 2
   apply Finset.sum_congr rfl

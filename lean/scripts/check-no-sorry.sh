@@ -389,7 +389,6 @@ targets=(
   Ising2D.V1pm
   Ising2D.V2H2Form
   Ising2D.matExpUnits
-  Ising2D.matExpUnits_inv
   Ising2D.smulUnits
   Ising2D.rpow_two_s2_ne_zero
   Ising2D.V2H2FormUnits
@@ -564,7 +563,6 @@ targets=(
   Ising2D.exp_X_Y_exp_neg_X
   Ising2D.matrix_exp_conjugation
   Ising2D.adConj
-  Ising2D.matExpUnits_inv_eq_matExp_neg
   Ising2D.matExp_mul_matExp_neg
   Ising2D.matExpUnitsOfExpProduct
   Ising2D.nestedComm_eq_adPow
@@ -3667,7 +3665,10 @@ trap 'rm -f "$axiom_check_file"' EXIT
   done
 } > "$axiom_check_file"
 
-out="$(lake env lean --stdin < "$axiom_check_file")"
+if ! out="$(lake env lean --stdin < "$axiom_check_file" 2>&1)"; then
+  echo "$out" >&2
+  exit 1
+fi
 echo "$out"
 
 if echo "$out" | grep -q 'sorryAx'; then

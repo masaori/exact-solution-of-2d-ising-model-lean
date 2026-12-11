@@ -8148,7 +8148,7 @@ g
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\theta_\mu) \neq 0\ (\mu \in \hat{\mathcal{M}}^{\circ})` },
     labels: ["gamma_2_theta_integer_momentum_nonzero"],
-    lean: ["Ising2D.cos_thetaInteger_eq_neg_one_of_sin_eq_zero", "Ising2D.gamma2_thetaInteger_ne_zero", "Ising2D.gamma2_integer_step1_a_mul_b", "Ising2D.gamma2_integer_step1_a_ne_zero", "Ising2D.gamma2_integer_step1_first_equation_iff", "Ising2D.gamma2_integer_step1_zero"],
+    lean: ["Ising2D.cos_thetaInteger_eq_neg_one_of_sin_eq_zero", "Ising2D.gamma2_thetaInteger_ne_zero", "Ising2D.gamma2_integer_step1_a_mul_b", "Ising2D.gamma2_integer_step1_first_equation_iff", "Ising2D.gamma2_integer_step1_zero"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),

@@ -40,9 +40,9 @@ theorem W_on_weighted_check_Q (P : IsingParam) (r : ℕ)
           VPlus M (Real.sinh (2 * D.P.K2)) (D.P.K1 : ℂ) (D.P.K2star : ℂ) := by
             rw [D.hQ T, D.hVdef]
       _ = ((checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1)
-          (Real.sinh (2 * D.P.K2)) U : ℝ) : ℂ) • D.Fs.Qproj U :=
-            Qproj_mul_VPlus D.Fs (fun i => gammaTilde D.P M i.1)
-              (star_ofReal_self D.P.K1) (star_ofReal_self D.P.K2star) D.s2_pos D.hVc U
+          (Real.sinh (2 * D.P.K2)) U : ℝ) : ℂ) • D.Fs.Qproj U := by
+            rw [D.hFs]
+            exact (VPlus_mul_Qproj_checkFermiSetupOf D.P D.hM U).2
       _ = lam • F.Qproj T := by rw [D.checkBigLambda_eq_checkLambda T, ← D.hQ T]
   have hWP : W * epsProjPlus M = VPlusOfTransfer M (P.K1 : ℂ) P.K2 * epsProjPlus M :=
     symmetrized_transfer_matrix_on_sectors P.K1 (by omega) P.K2_pos
