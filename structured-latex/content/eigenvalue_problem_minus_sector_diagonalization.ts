@@ -16344,6 +16344,13 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
         math(String.raw`\hat{Q}_\epsilon`),
         " は Step 1 より冪等なので、",
       ]),
+      paragraph([
+        "行列の大きさ ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " は ",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        " より 1 以上である。",
+      ]),
       displayMath(
         String.raw`\begin{aligned}
 \dim_{\mathbb{C}}\mathrm{im}\,\hat{Q}_\epsilon
@@ -19524,6 +19531,11 @@ R^{(-)}V^{(-)}
         "、",
         math(String.raw`I := I_{\mathrm{Mat}(n,\mathbb{C})}`),
         " と書く。",
+        "行列の大きさ ",
+        math(String.raw`n`),
+        " は ",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        " より 1 以上である。",
         math(String.raw`S_1 := S_1^{(-)}`),
         "、",
         ref("iH_is_real_symmetric"),
