@@ -47,6 +47,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimTensorPowMatrixMultiplicationContinuity
 
 namespace Ising2D
 
@@ -896,45 +897,31 @@ theorem Uflip_conj_expPartialSum (B Binv : TensorPow M) (hB : B * Binv = 1) (hB'
 
 人手どおり、`def_exp` と `matrix_exp_series_converges` (1) の部分和 `s_n(X) := ∑_{k<n} (k!)^{-1} X^k` について
 1. `T_B(s_n(X)) = s_n(T_B(X))`（Step 1・Step 2。`Uflip_conj_expPartialSum`）、
-2. `‖BYB^{-1} - BWB^{-1}‖ = ‖B(Y-W)B^{-1}‖ ≤ ‖B‖‖B^{-1}‖‖Y-W‖`（`matrix_norm_submultiplicativity`）から
-   `s_n(X) → exp(X)` のとき `T_B(s_n(X)) → T_B(exp(X))`、
+2. `s_n(X) → exp(X)` に `matrix_multiplication_continuity_in_right_factor`（`B → B`）を当てて `Bs_n(X) → B exp(X)`、
+   これに `matrix_multiplication_continuity`（`B → B^{-1}`）を当てて `T_B(s_n(X)) → T_B(exp(X))`（Step 3。
+   どちらも `Mat(2^M, ℂ)` の場合の具体版 `mul_left_tendsto_tensorPow`・`mul_right_tendsto_tensorPow` を引く）、
 3. `s_n(T_B(X)) → exp(T_B(X))` と極限の一意性（`def_exp` が引く `matrix_norm_triangle_inequality` (4)）
 の順に示す。ノルムは mathlib の Frobenius ノルム（成分の絶対値の二乗和の `1/2` 乗）で、
-`def_matrix_norm` の行列ノルム（二乗和の平方根）と値が一致する。劣乗法性 `Matrix.frobenius_norm_mul` は、
-値が一致するこのノルムでの人手 `matrix_norm_submultiplicativity` と同じ主張である。
+`def_matrix_norm` の行列ノルム（二乗和の平方根）と値が一致する。
 必要十分版は `NecSuf.conj_series_limit_of_inv`（連続性を仮定として受け取る）。 -/
 theorem Uflip_conj_matExp (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv * B = 1)
     (S : TensorPow M) :
     B * matExp S * Binv = matExp (B * S * Binv) := by
   letI : NormedAddCommGroup (TensorPow M) := Matrix.frobeniusNormedAddCommGroup
-  -- 2 の評価 `‖BYB^{-1} - BWB^{-1}‖ ≤ ‖B‖‖B^{-1}‖‖Y-W‖`
-  have hle : ∀ X W : TensorPow M,
-      ‖B * X * Binv - B * W * Binv‖ ≤ ‖B‖ * ‖Binv‖ * ‖X - W‖ := by
-    intro X W
-    calc ‖B * X * Binv - B * W * Binv‖
-        = ‖B * (X - W) * Binv‖ := by rw [mul_sub, sub_mul]
-      _ ≤ ‖B * (X - W)‖ * ‖Binv‖ := Matrix.frobenius_norm_mul _ _
-      _ ≤ ‖B‖ * ‖X - W‖ * ‖Binv‖ := by
-          gcongr
-          exact Matrix.frobenius_norm_mul _ _
-      _ = ‖B‖ * ‖Binv‖ * ‖X - W‖ := by ring
   -- 準備の `P_N(X) → exp(X)`（`def_exp` (1) と `matrix_exp_series_converges` (1)、`A → S`）。
   -- 人手の `P_N` は `Finset.range (N + 1)` の上の和で、ここでは `n = N + 1` 項の和 `s_n` を `N ↦ N + 1` で送って読む
   have hS : Filter.Tendsto (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k)
       Filter.atTop (nhds (matExp S)) :=
     (Filter.tendsto_add_atTop_iff_nat 1).1 (matrix_exp_series_converges S).1
-  -- 2: `T_B(s_n(X)) → T_B(exp(X))`
+  -- 2（Step 3）: `T_B(s_n(X)) → T_B(exp(X))`
   have hconj : Filter.Tendsto
       (fun n => B * (∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k) * Binv)
       Filter.atTop (nhds (B * matExp S * Binv)) := by
-    have hS0 := tendsto_iff_norm_sub_tendsto_zero.1 hS
-    refine tendsto_iff_norm_sub_tendsto_zero.2 ?_
-    have h0 : Filter.Tendsto
-        (fun n => ‖B‖ * ‖Binv‖
-          * ‖(∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • S ^ k) - matExp S‖)
-        Filter.atTop (nhds 0) := by
-      simpa using hS0.const_mul (‖B‖ * ‖Binv‖)
-    exact squeeze_zero (fun _ => norm_nonneg _) (fun n => hle _ _) h0
+    -- `Bs_n(X) → B exp(X)`（`matrix_multiplication_continuity_in_right_factor`、`(A_N)_N → (s_n(X))_n`、`A → exp(X)`、`B → B`）
+    have hBS0 := mul_left_tendsto_tensorPow B _ (matExp S) (tendsto_iff_norm_sub_tendsto_zero.1 hS)
+    -- `(Bs_n(X))B^{-1} → (B exp(X))B^{-1}`（`matrix_multiplication_continuity`、`(A_N)_N → (Bs_n(X))_n`、`A → B exp(X)`、
+    -- `B → B^{-1}`）
+    exact tendsto_iff_norm_sub_tendsto_zero.2 (mul_right_tendsto_tensorPow Binv _ (B * matExp S) hBS0)
   -- 1 で `T_B(P_N(X))` を `P_N(T_B(X))` に書き換える
   have hconj' : Filter.Tendsto
       (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (B * S * Binv) ^ k)

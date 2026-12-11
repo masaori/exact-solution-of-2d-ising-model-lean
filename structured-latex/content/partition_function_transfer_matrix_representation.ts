@@ -1762,7 +1762,7 @@ i_m := \begin{cases} 1 & (\mu(m) = +1) \\ 2 & (\mu(m) = -1) \end{cases}
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 4 },
     title: { tex: String.raw`V_1 \text{ のパウリ行列表示}` },
     labels: ["first_transfer_matrix_pauli_form"],
-    lean: ["Ising2D.first_transfer_matrix_pauli_form", "Ising2D.V1PauliForm"],
+    lean: ["Ising2D.first_transfer_matrix_pauli_form"],
     statement: [
       paragraph([
         ref("def_transfer_matrix"),
@@ -3268,7 +3268,7 @@ A
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 6 },
     title: { tex: String.raw`V_2 \text{ のパウリ行列表示}` },
     labels: ["second_transfer_matrix_pauli_form"],
-    lean: ["Ising2D.second_transfer_matrix_pauli_form", "Ising2D.second_transfer_matrix_pauli_form_prefactor", "Ising2D.V2PauliForm"],
+    lean: ["Ising2D.second_transfer_matrix_pauli_form", "Ising2D.second_transfer_matrix_pauli_form_prefactor"],
     statement: [
       paragraph([
         ref("def_transfer_matrix"),

@@ -508,7 +508,8 @@ theorem matExpUnits_eq_matExpUnitsOfExpProduct (X : TensorPow M) :
 theorem matExpUnits_inv_eq_matExp_neg (X : TensorPow M) :
     (((matExpUnits X)⁻¹ : (TensorPow M)ˣ) : TensorPow M) = matExp (-X) := by
   rw [matExpUnits_eq_matExpUnitsOfExpProduct]               -- Step 7 の単元
-  rfl                                                       -- その逆元は `exp(-X)`
+  -- 逆行列の定義: `exp(X) exp(-X) = I`（`matrix_exp_conjugation` (3) の Step 7）なので `exp(X)^{-1} = exp(-X)`
+  exact Units.inv_eq_of_mul_eq_one_right (matExp_mul_matExp_neg X).1
 
 /-- Lean の `HasSum`（無条件収束）へ移すための絶対収束の評価 `‖ad_X^m(Y)‖ ≤ (2‖X‖)^m ‖Y‖`。
 人手の行ではない（人手の「収束」は部分和 `P_N` の収束であり、Step 6 がそれを示す）。 -/

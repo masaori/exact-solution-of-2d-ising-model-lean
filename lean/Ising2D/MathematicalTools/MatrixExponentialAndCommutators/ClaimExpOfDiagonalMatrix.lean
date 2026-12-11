@@ -42,7 +42,7 @@
   （`MathematicalTools/MatrixExponentialAndCommutators/ClaimScalarExpIsLimitOfPartialSums.lean`）を引く。
 * 行列の列・数の列の収束（`def_matrix_norm` の意味の `‖A_N − A‖ → 0`）と Lean の `Tendsto … (𝓝 A)` は、
   `tendsto_iff_norm_sub_tendsto_zero` で行き来する（人手の行ではない。収束の定義の読み替え）。
-* `matrix_hasSum_entry` は、行列の級数の収束から各成分の級数の収束を得る段（Lean の行列の位相は成分ごとの直積の位相なので `Pi.hasSum`）で、
+* `matrix_tendsto_entry` は、行列の列の収束から各成分の列の収束を得る段（Lean の行列の位相は成分ごとの直積の位相なので `tendsto_pi_nhds`）で、
   `second_transfer_matrix_pauli_form` の「1 因子の `exp` をサイト演算子の `exp` にする」が引く。
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
@@ -61,11 +61,13 @@ open NormedSpace Filter Topology
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **`exp_of_diagonal_matrix` の極限の段**: 行列の級数 `Σ_p B_p` が `A` へ収束すれば、各成分の級数 `Σ_p (B_p)_{kl}` は `A_{kl}` へ
+omit [Fintype ι] [DecidableEq ι] in
+/-- **`exp_of_diagonal_matrix` の極限の段**: 行列の列 `S_N` が `A` へ収束すれば、各成分の列 `(S_N)_{kl}` は `A_{kl}` へ
 収束する（人手の評価 `|B_{kl}| ≤ ‖B‖` による成分ごとの収束）。 -/
-theorem matrix_hasSum_entry {f : ℕ → Matrix ι ι ℂ} {A : Matrix ι ι ℂ} (h : HasSum f A) (k l : ι) :
-    HasSum (fun p => f p k l) (A k l) :=
-  Pi.hasSum.mp (Pi.hasSum.mp h k) l
+theorem matrix_tendsto_entry {f : ℕ → Matrix ι ι ℂ} {A : Matrix ι ι ℂ}
+    (h : Tendsto f atTop (𝓝 A)) (k l : ι) :
+    Tendsto (fun N => f N k l) atTop (𝓝 (A k l)) :=
+  tendsto_pi_nhds.mp (tendsto_pi_nhds.mp h k) l
 
 /-- **`exp_of_diagonal_matrix`**: `exp(D)_{kl} = exp(d_k)`（`k = l`）、`0`（`k ≠ l`）。人手の中間目標
 （対角行列の積・冪・指数級数の部分和の成分・極限）を証明の中の `have` で順にたどる。 -/

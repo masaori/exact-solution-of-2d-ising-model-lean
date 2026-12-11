@@ -30,6 +30,8 @@
 （`checkIdx_rev`）。
 
 Step 3〜5 の極限は `matExp_hasSum` で読む。指数関数の級数の収束は本文の `def_exp` に対応する。
+Step 5 の積の極限は、本文が引く `matrix_multiplication_continuity`・`matrix_multiplication_continuity_in_right_factor` の
+`Mat(2^{M_col}, ℂ)` の場合 `mul_right_tendsto_tensorPow`・`mul_left_tendsto_tensorPow` を引く。
 `action_of_T_check_Vprime_on_check_psi` の主の宣言 `TCheckVprime_checkPsi_pair`（`ClaimCheckFermiActionsUnconditional.lean`）と、
 一般の `g` で述べた `TCheckVprime_checkPsiDag`・`TCheckVprime_checkPsi`（`TVPlus_eq_TCheckVprime_on_checkZY` が引く）は、
 どちらも `matExp_conj_eigen_of_scalar` を通る。
@@ -63,6 +65,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutatorViaAnticommutators
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimTensorPowMatrixMultiplicationContinuity
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarIdentityCommutes
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixDifferenceZeroIffEqual
 
@@ -152,30 +155,19 @@ theorem matExp_mul_eq_mul_matExp_add_smul_one {X a : TensorPow M} {c : ℂ}
       _ = a * (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n) := (hmul_sum N _).symm
   have hX := (matExp_hasSum X).tendsto_sum_nat
   have hY := (matExp_hasSum Y).tendsto_sum_nat
+  -- `S_N(X)W → exp(X)W`（`matrix_multiplication_continuity` の `n → 2^{M_col}`。`A_N → S_N(X)`、`A → exp(X)`、`B → W`）
   have hlimX : Filter.Tendsto
       (fun N => (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a)
-      Filter.atTop (nhds (matExp X * a)) := by
-    have hn := (tendsto_iff_norm_sub_tendsto_zero).mp hX
-    apply (tendsto_iff_norm_sub_tendsto_zero).mpr
-    have hb (N : ℕ) :
-        ‖(∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a - matExp X * a‖ ≤
-          ‖(∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) - matExp X‖ * ‖a‖ := by
-      rw [← Matrix.sub_mul]
-      exact Matrix.frobenius_norm_mul _ _
-    have hzero := hn.mul_const ‖a‖
-    simpa using squeeze_zero (fun N => norm_nonneg _) hb (by simpa using hzero)
+      Filter.atTop (nhds (matExp X * a)) :=
+    (tendsto_iff_norm_sub_tendsto_zero).mpr
+      (mul_right_tendsto_tensorPow a _ (matExp X) ((tendsto_iff_norm_sub_tendsto_zero).mp hX))
+  -- `WS_N(X + cI) → W exp(X + cI)`（`matrix_multiplication_continuity_in_right_factor` の `n → 2^{M_col}`。
+  -- `A_N → S_N(X + cI)`、`A → exp(X + cI)`、`B → W`）
   have hlimY : Filter.Tendsto
       (fun N => a * (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n))
-      Filter.atTop (nhds (a * matExp Y)) := by
-    have hn := (tendsto_iff_norm_sub_tendsto_zero).mp hY
-    apply (tendsto_iff_norm_sub_tendsto_zero).mpr
-    have hb (N : ℕ) :
-        ‖a * (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n) - a * matExp Y‖ ≤
-          ‖a‖ * ‖(∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n) - matExp Y‖ := by
-      rw [← Matrix.mul_sub]
-      exact Matrix.frobenius_norm_mul _ _
-    have hzero := hn.const_mul ‖a‖
-    simpa using squeeze_zero (fun N => norm_nonneg _) hb (by simpa using hzero)
+      Filter.atTop (nhds (a * matExp Y)) :=
+    (tendsto_iff_norm_sub_tendsto_zero).mpr
+      (mul_left_tendsto_tensorPow a _ (matExp Y) ((tendsto_iff_norm_sub_tendsto_zero).mp hY))
   apply tendsto_nhds_unique hlimX
   exact hlimY.congr' (Filter.Eventually.of_forall fun N => (hpartial N).symm)
 

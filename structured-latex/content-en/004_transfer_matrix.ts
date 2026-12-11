@@ -281,7 +281,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
     origin: { path: "structured-latex/content/010_transfer_matrix_bridge.ts", ordinal: 5 },
     title: { text: "Exponential of a diagonal matrix" },
     labels: ["exp_of_diagonal_matrix"],
-    lean: ["Ising2D.matrixExp_diagonal_apply", "Ising2D.matrixExp_diagonal", "Ising2D.matrix_hasSum_entry"],
+    lean: ["Ising2D.matrixExp_diagonal_apply", "Ising2D.matrixExp_diagonal", "Ising2D.matrix_tendsto_entry"],
     statement: [
       paragraph(["The matrix product is that of ", ref("mat_mult"), ", the operations on complex entries are those of ", ref("complex_numbers_form_a_field"), ", and the real coefficients ", math(String.raw`1/p!`), " (", math(String.raw`p \in \mathbb{Z}_{\ge 0}`), ") of the partial sums of the exponential series are included into the complex numbers by ", ref("inclusion_rr_to_cc"), "."]),
       paragraph([

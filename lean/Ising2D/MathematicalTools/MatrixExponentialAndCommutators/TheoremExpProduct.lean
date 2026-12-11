@@ -28,8 +28,8 @@
 - 本文が引く `real_exp_series_converges` (2)(3) と `matrix_exp_series_converges` (1)(2) は、それぞれの具体版
   `real_exp_series_converges`・`matrix_exp_series_converges` を引く。Step 4 の `matrix_exp_series_converges` の Step 1 は、
   その具体版の Step 1 の補題 `norm_matrix_pow_le` を引く。
-- 演算律の章の `matrix_norm_submultiplicativity`・`matrix_norm_triangle_inequality` (1)(2)(3) は具体版の宣言を持たないので、
-  mathlib の Frobenius ノルムの補題（`Matrix.frobenius_norm_mul`・`norm_smul`・`norm_sub_le_norm_sub_add_norm_sub`・
+- 本文が引く `matrix_norm_submultiplicativity` は、その具体版 `matrix_norm_submultiplicativity` を引く。
+  `matrix_norm_triangle_inequality` (1)(2)(3) は mathlib の Frobenius ノルムの補題（`norm_smul`・`norm_sub_le_norm_sub_add_norm_sub`・
   `norm_sum_le`・`norm_sub_rev`・`norm_eq_zero`）で受ける。ノルムは本文の `def_matrix_norm` と同じ Frobenius ノルムである。
 - 本文の `n ≥ 1` は Step 4 の `‖I‖ ≥ 1` で使う。Lean の添字の有限集合 `m` が空のときは `Mat` の元が一つしかないので、
   主張はそのまま成り立つ（`matrix_exp_product` の冒頭の場合分け）。
@@ -44,6 +44,7 @@ import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormSubmultiplicativity
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremAdBinomialPascalRule
 
 namespace Ising2D
@@ -258,7 +259,7 @@ theorem norm_expProductTerm_le [Nonempty m] (A B : Matrix m m 𝕂) (p : ℕ × 
     _ ≤ ‖A ^ p.1‖ * ‖B ^ p.2‖ / ((p.1 ! : ℝ) * (p.2 ! : ℝ)) := by
         -- 行列ノルムの劣乗法性（`matrix_norm_submultiplicativity`）と `1/(j! l!) > 0`
         gcongr
-        exact Matrix.frobenius_norm_mul _ _
+        exact matrix_norm_submultiplicativity _ _
     _ ≤ (‖(1 : Matrix m m 𝕂)‖ * ‖A‖ ^ p.1) * (‖(1 : Matrix m m 𝕂)‖ * ‖B‖ ^ p.2)
           / ((p.1 ! : ℝ) * (p.2 ! : ℝ)) := by
         -- `‖A^j‖ ≤ ‖I‖ a^j` と `‖B^l‖ ≤ ‖I‖ b^l`
@@ -406,7 +407,7 @@ theorem norm_matrix_exp_partial_sums_mul_sub_le (A B : Matrix m m 𝕂) (N : ℕ
     _ ≤ ‖matrixExpPartialSum A N‖ * ‖matrixExpPartialSum B N - NormedSpace.exp B‖
         + ‖matrixExpPartialSum A N - NormedSpace.exp A‖ * ‖NormedSpace.exp B‖ :=
         -- 行列ノルムの劣乗法性（`matrix_norm_submultiplicativity`）を 2 つの項へ当てる
-        add_le_add (Matrix.frobenius_norm_mul _ _) (Matrix.frobenius_norm_mul _ _)
+        add_le_add (matrix_norm_submultiplicativity _ _) (matrix_norm_submultiplicativity _ _)
     _ ≤ (‖(1 : Matrix m m 𝕂)‖ + realExpSeriesSum ‖A‖) * ‖matrixExpPartialSum B N - NormedSpace.exp B‖
         + (‖(1 : Matrix m m 𝕂)‖ + realExpSeriesSum ‖B‖) * ‖matrixExpPartialSum A N - NormedSpace.exp A‖ := by
         -- `‖S_N‖ ≤ M_A` と `‖exp(B)‖ ≤ M_B`

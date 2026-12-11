@@ -1125,7 +1125,7 @@ s_i
     },
     title: { text: "exp (for matrices and for linear maps on matrices)" },
     labels: ["def_exp"],
-    lean: ["Ising2D.matrix_exp_eq_tsum", "Ising2D.matExp", "Ising2D.linMapExpSum"],
+    lean: ["Ising2D.matrix_exp_eq_tsum", "Ising2D.matrix_exp_eq_limit_of_partial_sums", "Ising2D.matExp", "Ising2D.linMapExpSum"],
     statement: [
       paragraph([
         "The matrix product and the identity matrix ",
