@@ -19,7 +19,7 @@
   新しい配置と一致している。
 
 - **2026-11-21 の代表の指示（複素行列版イジングの Lean を全て直すこと）による条件。** 同じ日の点検が四つの条件を立て、どれも満たしていないと判定した。2026-12-05 に代表が次の変更を承認した: 未定義の記号の条件を外す。一般論の検査の対象に線型写像・多重線型写像・代数の準同型と部分代数・抽象テンソル積を足す。一対一は演算律の章の主張を比べない。同じ日に、四つの検査に合わせて 11-21 以降に書き換えた本文を、11-20 の版へ戻した（本文は Lean の都合で変えない。下の「本文を変えてよいとき」）。直す行は節「Lean の点検で見つかった直し」にあり、状態台帳の「次の一歩」の先頭に置いた。
-  - **分離**: リポジトリ直下から `bash scripts/lean-concrete-necsuf-separation/check.sh lean` が出す四つの件数が全て 0 で、台帳 `lean/concrete-necsuf-separation-ledger.txt` が空である。
+  - **分離**: リポジトリ直下から `bash scripts/lean-concrete-necsuf-separation/check.sh lean` が出す五つの件数（2026-12-11 に、必要十分版を使わない導出の宣言の件数を足した）が全て 0 で、台帳 `lean/concrete-necsuf-separation-ledger.txt` が空である。
   - **繋がり**: 具体版の宣言（`Ising2D/RoutesNotAdopted/` を除く）が全て、ただ一つの最終定理の依存に入っている。判定は `lean/` で `lake build` の後に `bash scripts/connection-to-final-theorem/check.sh` を通し、台帳 `lean/unconnected-concrete-declarations-ledger.txt` が空であることで行う。
   - **一般論**: リポジトリ直下から `bash scripts/lean-concrete-general-theory/check.sh lean` を通し、台帳 `lean/concrete-general-theory-ledger.txt` が空である。見る一般論は `scripts/lean-concrete-general-theory/general-theory-prefixes.txt` の接頭辞である。
   - **一対一**: 本文の定義・主張・定理の全てに、対応する具体版の宣言が機械で読める形で書かれ、本文の証明が根拠として引く主張と、具体版の証明が使う対応先が一致する。ただし演算律の章（計算公式 `000_calculation_formulae_*`・線型空間の一般論 `002_linear_space_general`）の主張は、引く側・使う側のどちらに現れても比べない。判定は `lean/` で `lake build` の後に `bash scripts/text-and-concrete-one-to-one/check.sh` を通し、台帳 `lean/text-and-concrete-one-to-one-ledger.txt` が空であることで行う（対応の正本は本文のブロックの欄 `lean`（具体版の宣言の完全な名前の列。主の宣言を先頭に置く）である。欄の無いブロックは具体版の宣言を持たないとみなし、台帳の `NO_CONCRETE_DECLARATION` の行に出る。docstring の先頭の太字は対応を決めず、欄と食い違わないことだけを確かめる。読み方と突き合わせの規則は `lean/scripts/text-and-concrete-one-to-one/compare.ts`）。

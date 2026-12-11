@@ -63,10 +63,6 @@ def matBilin (A : Matrix n n ℝ) : (n → ℝ) →ₗ[ℝ] (n → ℝ) →ₗ[�
     (fun _ _ _ => by simp [Matrix.mulVec_smul, dotProduct_smul])
 
 @[simp]
-theorem matBilin_apply (A : Matrix n n ℝ) (x y : n → ℝ) :
-    matBilin A x y = x ⬝ᵥ A *ᵥ y := rfl
-
-@[simp]
 theorem matBilin_one_apply (x y : n → ℝ) :
     matBilin (1 : Matrix n n ℝ) x y = x ⬝ᵥ y := by
   simp [matBilin]

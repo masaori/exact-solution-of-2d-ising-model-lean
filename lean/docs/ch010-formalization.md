@@ -129,14 +129,11 @@
 
 ### mathlib について調べた結果（一次情報）
 
-* `Matrix.exp_diagonal`（`Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean:84`）が存在する。具体版は人手どおりに
-  級数の部分和から計算し、これを使うのは導出 `matrixExp_diagonal_of_necSuf`（`ClaimExpOfDiagonalMatrixFromNecSuf.lean`）だけである。
-* 一方 `NormedSpace.map_exp`（`Mathlib/Analysis/Normed/Algebra/Exponential.lean:578`）は
-  **始域・終域の両方に `NormedRing` を要求する**（同ファイル 504 行目の `variable`）が、
-  `Matrix ι ι ℂ` にノルム（Frobenius ノルム `Matrix.frobeniusNormedRing` など）を入れれば `Matrix.diagonalRingHom` にそのまま当たる。
-  必要十分版 `NecSuf.map_exp_of_continuous` は終域に `NormedAlgebra ℚ` を仮定し（mathlib の `map_exp` は `Algebra ℚ` だけ）、
-  終域 `Matrix ι ι ℂ` にはそのインスタンスが無いので、
-  導出は `diagonal` と `exp` の可換性を `Matrix.exp_diagonal` で受ける。この事情は導出のファイル `Ising2D/MathematicalTools/MatrixExponentialAndCommutators/ClaimExpOfDiagonalMatrixFromNecSuf.lean` の冒頭に記録した。
+* `Matrix.exp_diagonal`（`Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean:84`）と `NormedSpace.map_exp`
+  （`Mathlib/Analysis/Normed/Algebra/Exponential.lean:578`）が存在するが、どちらも使っていない。
+  必要十分版 `NecSuf.map_exp_of_continuous` は、人手の中間目標（冪・有限部分和・極限）を連続な環準同型について自前でたどる。
+  終域にはノルムを仮定しない（ハウスドルフな位相環で `Algebra ℚ` を持てばよい）ので、導出 `matrixExp_diagonal_of_necSuf`
+  （`ClaimExpOfDiagonalMatrixFromNecSuf.lean`）は `diagonal` と `exp` の可換性を、必要十分版の `Matrix.diagonalRingHom` への特殊化で得る。
   具体版 `matrixExp_diagonal_apply`（同じフォルダの `ClaimExpOfDiagonalMatrix.lean`）は
   `Matrix.exp_diagonal` も必要十分版も使わず、人手の中間目標（対角行列の積・冪・部分和の成分・極限）を証明の中で順にたどる。
   部分和の成分の極限は `exp_converges` (1b) の具体版 `Ising2D.exp_converges` で得る。

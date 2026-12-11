@@ -8,7 +8,8 @@
 # 定義を介した依存・型の中の依存・開いた名前空間からの修飾なしの呼び出しも拾う。
 # 推移的な依存は、途中の宣言の直接の依存として必ずどこかに現れる。分類の決まりは Separation.lean.in にある。
 #
-# 許すのは導出が両方を使うことだけである。既に在る違反は、そのプロジェクトの
+# 許すのは導出が両方を使うことだけである。導出の宣言は必要十分版の定数を使う（直接か、ほかの導出を経て）か、
+# そうする導出が使う補助でなければならない（名前か置き場だけで導出になった具体版を拾う）。既に在る違反は、そのプロジェクトの
 # <プロジェクト>/lean/concrete-necsuf-separation-ledger.txt に一行ずつ載せる（無ければ違反は零として扱う）。
 #   - 台帳に無い違反が現れたら落ちる（新しく混ぜない）。
 #   - 台帳にあるのに違反でなくなった行が残っていたら落ちる（直したら同じ回に台帳から消す）。
@@ -50,6 +51,7 @@ lake env lean "$work/Separation.lean"
 {
   awk -F'\t' '$1 == "DEP" { print "DEP\t" $2 "\t" $3 }' "$dump"
   awk -F'\t' '$1 == "IMPORT"' "$dump"
+  awk -F'\t' '$1 == "DERIVATION_WITHOUT_NECSUF"' "$dump"
 } | LC_ALL=C sort -u > "$tmp/now.txt"
 if [ -f "$ledger" ]; then
   { grep -v -e '^#' -e '^$' "$ledger" || true; } | LC_ALL=C sort -u > "$tmp/ledger.txt"
@@ -65,6 +67,7 @@ echo "$lib: 具体版が必要十分版か導出を使う宣言: $(count $'^DEP\
 echo "$lib: 必要十分版が具体版か導出を使う宣言: $(count $'^DEP\tnecsuf')"
 echo "$lib: 具体版のモジュールが必要十分版か導出を import する組: $(count $'^IMPORT\tconcrete')"
 echo "$lib: 必要十分版のモジュールが具体版か導出を import する組: $(count $'^IMPORT\tnecsuf')"
+echo "$lib: 必要十分版を使わない導出の宣言: $(count $'^DERIVATION_WITHOUT_NECSUF\t')"
 
 status=0
 if [ -n "$new" ]; then

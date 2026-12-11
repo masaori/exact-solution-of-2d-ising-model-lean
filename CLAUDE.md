@@ -197,7 +197,7 @@ git submodule update --init structured-latex-system  # システム（初回の�
 - `lake build` の後に、リポジトリ直下から `bash scripts/lean-concrete-necsuf-separation/check.sh lean`
   — **具体版と必要十分版が互いを参照していないこと**を、ビルド後の Lean の環境の
   定数の依存と import で判定する。許すのは導出（`*FromNecSuf.lean` と、名前の最後の成分に `necSuf` を含む
-  必要十分版でない宣言）が両方を使うことだけである。既知の違反は `lean/concrete-necsuf-separation-ledger.txt`
+  必要十分版でない宣言）が両方を使うことだけである。導出の宣言は、必要十分版の定数を使う（直接か、ほかの導出を経て）か、そうする導出が使う補助でなければならない（名前か置き場だけで導出になった具体版を拾う）。既知の違反は `lean/concrete-necsuf-separation-ledger.txt`
   に載せ、**行は減らすだけにする**（台帳に無い違反も、直したのに残した行も落ちる）。
   分類の決まりは `scripts/lean-concrete-necsuf-separation/Separation.lean.in`
 - 続けて、リポジトリ直下から `bash scripts/lean-concrete-general-theory/check.sh lean` —

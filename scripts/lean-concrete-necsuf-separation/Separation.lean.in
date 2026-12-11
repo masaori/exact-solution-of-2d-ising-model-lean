@@ -22,6 +22,11 @@
   具体版が必要十分版か導出を、または必要十分版が具体版か導出を、主張か本体で直接使うもの。
 - `IMPORT  <取り込む側の分類>  <取り込む側のモジュール>  <取り込まれる側の分類>  <取り込まれる側のモジュール>`:
   同じ向きのモジュールの import。
+- `DERIVATION_WITHOUT_NECSUF  <導出の宣言>`: 導出に分類されたのに、必要十分版の定数を使わない宣言。
+  導出は具体版が必要十分版の特殊化であることを述べる場所なので、導出の宣言は、必要十分版の定数を
+  主張か本体で使う（直接か、ほかの導出の宣言を経て）か、そうする導出の宣言に（導出の宣言を経て）使われる
+  補助でなければならない。どちらでもない宣言は、名前か置き場だけで導出になった具体版であり、
+  一般論・繋がり・一対一の検査の対象から外れてしまう。
 -/
 import @LIB@
 open Lean
@@ -33,7 +38,8 @@ partial def rootDecl (env : Environment) (n : Name) : Name :=
     let generated := s.startsWith "_" || s.startsWith "eq_" || s.startsWith "match_" ||
       s.startsWith "proof_" || s == "eq_def" || s == "injEq" || s == "inj" ||
       s == "casesOn" || s == "recOn" || s == "rec" || s == "noConfusion" ||
-      s == "noConfusionType" || s == "ctorIdx" || s == "below" || s == "brecOn"
+      s == "noConfusionType" || s == "ctorIdx" || s == "below" || s == "brecOn" ||
+      s == "congr_simp"
     if generated && (env.find? p).isSome then rootDecl env p else n
   | _ => n
 
@@ -74,15 +80,28 @@ def crosses (user used : String) : Bool :=
   let mods := moduleClasses env
   let out ← IO.FS.Handle.mk (System.FilePath.mk ".lake/concrete-necsuf-separation/dependencies.tsv") .write
   let mut seen : Std.HashSet (Name × Name) := {}
+  -- 導出の宣言の集合、必要十分版を直接使う導出、導出から導出への依存。
+  let mut derivations : Std.HashSet Name := {}
+  let mut usesNecSuf : Std.HashSet Name := {}
+  let mut derivationEdges : Std.HashMap Name (Array Name) := {}
   for (n, ci) in env.constants.toList do
     let some cu := classify env mods n | continue
-    if cu == "derivation" then continue
     let used : Array Name := ci.type.getUsedConstants ++ match ci with
       | .inductInfo i => i.ctors.toArray
       | _ => match ci.value? (allowOpaque := true) with
         | some v => v.getUsedConstants
         | none => #[]
     let user := userName (rootDecl env n)
+    if cu == "derivation" then
+      derivations := derivations.insert user
+      for d in used do
+        let some cd := classify env mods d | continue
+        let target := userName (rootDecl env d)
+        if target == user then continue
+        if cd == "necsuf" then usesNecSuf := usesNecSuf.insert user
+        else if cd == "derivation" then
+          derivationEdges := derivationEdges.insert user ((derivationEdges.getD user #[]).push target)
+      continue
     for d in used do
       let some cd := classify env mods d | continue
       if crosses cu cd then
@@ -90,6 +109,29 @@ def crosses (user used : String) : Bool :=
         if !seen.contains (user, target) then
           seen := seen.insert (user, target)
           out.putStrLn s!"DEP\t{cu}\t{user}\t{cd}\t{target}"
+  -- 必要十分版へ届く導出（導出の依存をたどって必要十分版の定数を使う）。
+  let mut reaches := usesNecSuf
+  let mut changed := true
+  while changed do
+    changed := false
+    for u in derivations.toList do
+      if reaches.contains u then continue
+      if (derivationEdges.getD u #[]).any reaches.contains then
+        reaches := reaches.insert u
+        changed := true
+  -- それらが導出の依存をたどって使う補助も認める。
+  let mut allowed := reaches
+  changed := true
+  while changed do
+    changed := false
+    for u in allowed.toList do
+      for t in derivationEdges.getD u #[] do
+        unless allowed.contains t do
+          allowed := allowed.insert t
+          changed := true
+  for u in derivations.toList do
+    unless allowed.contains u do
+      out.putStrLn s!"DERIVATION_WITHOUT_NECSUF\t{u}"
   let names := env.header.moduleNames
   for i in [0:names.size] do
     let m := names[i]!

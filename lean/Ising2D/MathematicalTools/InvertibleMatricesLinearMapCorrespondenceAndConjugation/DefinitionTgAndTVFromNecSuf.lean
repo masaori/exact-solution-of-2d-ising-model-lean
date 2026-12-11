@@ -29,10 +29,6 @@ def PreservesLinComb.toLinearMapNecSuf {A : Type*} [AddCommMonoid A] [Module ℂ
     have h := hT c 0 X X
     simpa only [zero_smul, add_zero, RingHom.id_apply] using h
 
-@[simp]
-theorem PreservesLinComb.toLinearMapNecSuf_apply {A : Type*} [AddCommMonoid A] [Module ℂ A] {T : A → A}
-    (hT : PreservesLinComb T) (X : A) : hT.toLinearMapNecSuf X = T X := rfl
-
 section Conj
 
 variable {𝔸 : Type*} [Ring 𝔸] [Algebra ℂ 𝔸]

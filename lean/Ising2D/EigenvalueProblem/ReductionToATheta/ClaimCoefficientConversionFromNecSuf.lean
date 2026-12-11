@@ -15,7 +15,7 @@
   開き、`2^{-n}2^n = 1`（`two_pow_inv_mul`）と `(-1)^k(-1)^k = 1`・`(-1)^k(-1)^{k+1} = -1` を一次結合で当てる。
 
 このファイルには、スカラー倍した生成子 `(i/2)K_1H_1^{(+)}`・`iK_2^*H_2` が `span{check(Z)_μ, check(Y)_μ}` を保つこと
-（`ad_V1plusHalf_*`・`ad_V2H2Form_*`・`sK1_sq`・`sK2_sq`）も置く。人手の本主張の証明はこれらを使わないが、
+（`ad_V1plusHalf_*`・`ad_V2H2Form_*`・`sK2_sq`）も置く。人手の本主張の証明はこれらを使わないが、
 `T_actions_on_check_Z_Y` を必要十分版 `NecSuf.exp_conj_two_dim_actsBy` から導く
 `EigenvalueProblem/ReductionToATheta/ClaimTActionsOnCheckFromNecSuf.lean` がこれらを使う。
 -/
@@ -181,13 +181,6 @@ theorem ad_V1plusHalf_checkY (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) :
     smul_smul]
   congr 1
   ring
-
-/-- `αβ = K_1^2`（`i·(-i) = 1` と `e^{-iθ~}e^{iθ~} = 1`）。 -/
-theorem sK1_sq (M : ℕ) (K1 : ℂ) (μ : ℤ) :
-    K1 ^ 2 = (Complex.I * K1 * checkPhase M 1 μ) * (-Complex.I * K1 * checkPhase M (-1) μ) := by
-  have hp := checkPhase_mul_neg M μ
-  linear_combination
-    (K1 ^ 2 * checkPhase M 1 μ * checkPhase M (-1) μ) * Complex.I_sq - (K1 ^ 2) * hp
 
 /-- 人手 (C) を `i K_2^*` 倍したもの。 -/
 theorem ad_V2H2Form_checkZ (K2star : ℂ) (μ : ℤ) :

@@ -67,14 +67,6 @@ section Claims
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-theorem linear_combination_splits_off_last_term_of_necSuf {p : ℕ} (c : Fin (p + 1) → ℂ)
-    (u : Fin (p + 1) → Matrix ι κ ℂ) :
-    matLinComb c u = matLinComb (fun t => c t.castSucc) (fun t => u t.castSucc) + c (Fin.last p) • u (Fin.last p) :=
-  NecSuf.linear_combination_splits_off_last_term c u
-
-theorem matrix_sum_is_associative_of_necSuf (A B C : Matrix ι κ ℂ) : (A + B) + C = A + (B + C) :=
-  NecSuf.matrix_sum_is_associative A B C
-
 theorem linear_combination_splits_into_two_blocks_of_necSuf {r : ℕ} (s : ℕ) (c : Fin (r + s) → ℂ)
     (v : Fin (r + s) → Matrix ι κ ℂ) :
     matLinComb c v
