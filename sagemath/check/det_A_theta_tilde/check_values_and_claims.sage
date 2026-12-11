@@ -1,5 +1,5 @@
 # 対象ラベル: det_A_theta_tilde
-# 具体の結合定数と全ての μ で、鎖の全ての行と本文に残る二つの等式を厳密に確かめる。
+# 具体の結合定数と全ての μ で、鎖の全ての行と主張の四つの等式を厳密に確かめる。
 # 行の式は _chains.sage の一般の点の式に、本文の定義どおりに作った値を代入して得る（行どうしを同じ値から写さない）。
 # γ_1, γ_2, γ_2(-θ), A(θ) は円分体 F = Q(ζ_{4M}) の元。r = |γ_2| を含む鎖の行は F に r を r^2 = γ_2 conj(γ_2) で添えた商環で、
 # 主張の |γ_2|・λ_± の値は AA（実代数的数）で計算する。浮動小数点なし。
@@ -67,7 +67,7 @@ for (Yq, Zq) in COUPLINGS:
             vals_F = [I_, Ep, Em, k['c1'], k['s1'], k['c2'], k['c2s'], k['s2s'], co, si, a0, g1, g2, g2m, A[1, 0], F(0), F(0), F(0), a0, si]
             vals_Q = [Q(w) for w in vals_F[:15]] + [rq, Q(g1) + rq, Q(g1) - rq, Q(a0), Q(si)]
             for (name, ch) in CHAINS:
-                use_r = "ℂ の中" in name   # r = |γ_2| を含む鎖（CH_last）だけを商環で評価する
+                use_r = name.startswith("第 3") or name.startswith("最後")
                 vals = vals_Q if use_r else vals_F
                 ev = []
                 for (e, _) in ch:
@@ -78,13 +78,18 @@ for (Yq, Zq) in COUPLINGS:
                 for j in range(1, len(ev)):
                     tick(ev[j - 1] == ev[j], f"{name} 第 {j} 行 = 第 {j+1} 行")
             # 主張
+            tick(A[0, 0] * A[1, 1] - A[0, 1] * A[1, 0] == 1 and A.det() == 1, "主張: det A(θ~_μ) = 1（def_det_two_by_two と Sage の det）")
             tick(g1**2 + g2 * g2m == 1, "主張: γ_1^2 + γ_2(θ~)γ_2(-θ~) = 1")
             tick(g2 * g2m == -N, "relation_of_gamma_2_theta_tilde (2): γ_2γ_2(-θ) = -|γ_2|^2（|γ_2|^2 = γ_2 conj(γ_2)）")
             r = AA(QQbar(N)).sqrt()
             assert r > 0 and r**2 == AA(QQbar(N))
             G1 = AA(QQbar(g1))
             lp, lm = G1 + r, G1 - r
+            tick(lp * lm == 1, "主張: λ_+λ_- = 1（AA）")
             tick(G1**2 == 1 + r**2, "主張: γ_1^2 = 1 + |γ_2|^2（AA）")
+            # λ_± は A(θ) の固有値: 特性多項式 t^2 - tr(A) t + det(A) が (t - λ_+)(t - λ_-) = t^2 - 2γ_1 t + (γ_1^2 - r^2) と一致
+            cp = A.charpoly()
+            tick(cp[1] == -2 * g1 and cp[0] == g1**2 - N, "λ_± = γ_1 ± |γ_2| は A(θ) の特性多項式の根")
 
 for key, nf in fail.items():
     rep.check(nf == 0, f"{key}（{n_cases} 組のうち不一致 {nf}）")

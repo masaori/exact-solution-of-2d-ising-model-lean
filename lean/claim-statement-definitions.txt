@@ -1,0 +1,8 @@
+# 本文の主張そのものが `:=` で定める記号の具体版の定義（主張のブロックの欄 lean に置いてよい定義）。
+# 一行に「宣言<TAB>ラベル<TAB>本文の主張の中の定義の式」。式はそのブロックの主張の文字列にそのまま現れ、`:=` を含む。
+# 一対一の検査（scripts/text-and-concrete-one-to-one/compare.ts）が確かめる。定義のブロックがある記号の定義はここに載せない。
+Ising2D.matImage	trace_of_idempotent	\mathrm{im}\,Q := \{Qx \mid x \in \mathbb{C}^n\}
+Ising2D.S1plusMat	iH_is_real_symmetric	S_1^{(+)} := i (K_1)_{\mathbb{C}} H_1^{(+)}
+Ising2D.S2Mat	iH_is_real_symmetric	S_2 := i (K_2^*)_{\mathbb{C}} H_2
+Ising2D.CheckFermiSetup.Qproj	check_joint_eigenspace_decomposition	\check{Q}_\epsilon := \prod_{\mu=1}^{M_{\mathrm{col}}}
+Ising2D.CheckFermi.Qproj	check_joint_eigenspace_decomposition	\check{Q}_\epsilon := \prod_{\mu=1}^{M_{\mathrm{col}}}

@@ -760,7 +760,7 @@ y^2>x\ \land\ x>0
     origin: { path: "_old/typst/parts/000_計算公式/003_theorem_行列の分解.typ", ordinal: 4 },
     title: { text: "Matrix product defined by entries" },
     labels: ["mat_mult"],
-    lean: ["Ising2D.matrix_mul_apply_sum", "Ising2D.mulVec_apply_sum", "Ising2D.mul_two_apply", "Ising2D.tensorPow_mul_apply_eq_mat_mult", "Ising2D.matrix_conf_mul_apply_eq_mat_mult", "Ising2D.tensorPow_mul_apply", "Ising2D.matrix_conf_mul_tensorPow_apply_eq_mat_mult", "Ising2D.tensorPow_mul_matrix_conf_apply_eq_mat_mult", "Ising2D.matrix_conf_mul_tensorPow_apply", "Ising2D.tensorPow_mul_matrix_conf_apply", "Ising2D.tensorPow_mulVec_apply_eq_mat_mult", "Ising2D.tensorPow_mulVec_apply"],
+    lean: ["Ising2D.matrix_mul_apply_sum", "Ising2D.mulVec_apply_sum", "Ising2D.mul_two_apply", "Ising2D.mulVec_two_zero", "Ising2D.mulVec_two_one", "Ising2D.tensorPow_mul_apply_eq_mat_mult", "Ising2D.matrix_conf_mul_apply_eq_mat_mult", "Ising2D.tensorPow_mul_apply", "Ising2D.matrix_conf_mul_tensorPow_apply_eq_mat_mult", "Ising2D.tensorPow_mul_matrix_conf_apply_eq_mat_mult", "Ising2D.matrix_conf_mul_tensorPow_apply", "Ising2D.tensorPow_mul_matrix_conf_apply", "Ising2D.tensorPow_mulVec_apply_eq_mat_mult", "Ising2D.tensorPow_mulVec_apply"],
     statement: [
       paragraph([
         "Let ",
@@ -4666,6 +4666,149 @@ r^2
       status: "added",
       notes: [
         "2026-11-06: 原文（Typst）に対応ブロックは無い。def_rayleigh_sup の上に有界であることの鎖が「|x_i| ≤ 1, |x_j| ≤ 1」の名前だけで項ごとの評価を有限和へ移していたので、引けるよう足した。",
+      ],
+    },
+  },
+
+  {
+    id: "calc_formulae_definition_maximum_value_of_real_family",
+    kind: "definition",
+    title: { text: "Maximum of a family of real numbers" },
+    labels: ["def_maximum_value_of_real_family"],
+    lean: ["Ising2D.IsMaxValueOfRealFamily"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`S`),
+        " be a set, and let ",
+        math(String.raw`(x_i)_{i \in S}`),
+        " be a family that assigns one real number ",
+        math(String.raw`x_i \in \mathbb{R}`),
+        " to each element ",
+        math(String.raw`i`),
+        " of ",
+        math(String.raw`S`),
+        ". A real number ",
+        math(String.raw`m \in \mathbb{R}`),
+        " is called the maximum of the family ",
+        math(String.raw`(x_i)_{i \in S}`),
+        " if the following two conditions hold.",
+      ]),
+      displayMath(String.raw`\text{(1)}\quad \text{for some}\ i_0 \in S\ \text{we have}\ x_{i_0} = m,
+\qquad
+\text{(2)}\quad \text{for all}\ i \in S\ \text{we have}\ x_i \leq m`),
+      paragraph([
+        "The order ",
+        math(String.raw`\leq`),
+        " is the order of ",
+        math(String.raw`\mathbb{R}`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-04: 原文（Typst）に対応ブロックは無い。V_plus_eigenvalues_with_c_value_and_strict_maximum (4) の「集合 {Λ̌_ε} は有限集合で Λ̌_{(1,…,1)} を含み、他の元は小さいので最大元が存在して max = Λ̌_{(1,…,1)}」が最大値と max を定義せずに使っていたので、引けるよう足した。S の有限性と空でないことは、最大値の存在を言うためには要らない（最大値になる元を直接示す）ので仮定しない。",
+      ],
+    },
+  },
+
+  {
+    id: "calc_formulae_claim_maximum_value_of_real_family_is_unique",
+    kind: "claim",
+    title: { text: "A family of real numbers has at most one maximum" },
+    labels: ["maximum_value_of_real_family_is_unique"],
+    lean: ["Ising2D.maximum_value_of_real_family_is_unique"],
+    statement: [
+      paragraph([
+        "For a family of real numbers ",
+        math(String.raw`(x_i)_{i \in S}`),
+        " on a set ",
+        math(String.raw`S`),
+        ", if ",
+        math(String.raw`m, m' \in \mathbb{R}`),
+        " are both maxima of the family ",
+        math(String.raw`(x_i)_{i \in S}`),
+        " in the sense of ",
+        ref("def_maximum_value_of_real_family"),
+        ", then ",
+        math(String.raw`m = m'`),
+        ".",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "Take ",
+        math(String.raw`i_0 \in S`),
+        " with ",
+        math(String.raw`x_{i_0} = m`),
+        " and ",
+        math(String.raw`i_0' \in S`),
+        " with ",
+        math(String.raw`x_{i_0'} = m'`),
+        ".",
+      ]),
+      displayMath(String.raw`i_0,\ i_0' \in S\ \text{can be taken}
+\qquad \bigl(\because\ m, m'\ \text{each satisfy}\ \blkref{def_maximum_value_of_real_family}\ \text{(1)}\bigr)`),
+      displayMath(String.raw`\begin{aligned}
+m
+&= x_{i_0}
+&&\bigl(\because\ i_0\ \text{as chosen}\bigr)\\
+&\leq m'
+&&\bigl(\because\ m'\ \text{satisfies}\ \blkref{def_maximum_value_of_real_family}\ \text{(2), applied with}\ i = i_0\ \text{substituted}\bigr)
+\end{aligned}`),
+      paragraph(["and"]),
+      displayMath(String.raw`\begin{aligned}
+m'
+&= x_{i_0'}
+&&\bigl(\because\ i_0'\ \text{as chosen}\bigr)\\
+&\leq m
+&&\bigl(\because\ m\ \text{satisfies}\ \blkref{def_maximum_value_of_real_family}\ \text{(2), applied with}\ i = i_0'\ \text{substituted}\bigr)
+\end{aligned}`),
+      paragraph(["hold. Therefore"]),
+      displayMath(String.raw`m = m'
+\qquad \bigl(\because\ \text{the two chains above give}\ m \leq m'\ \text{and}\ m' \leq m\ \text{; apply the antisymmetry of the order of}\ \mathbb{R}\ \text{to them}\bigr)`),
+      paragraph(["holds."]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-04: 原文（Typst）に対応ブロックは無い。記号 max（def_max_of_real_family）が一つの実数を指すために要るので足した。",
+      ],
+    },
+  },
+
+  {
+    id: "calc_formulae_definition_max_of_real_family",
+    kind: "definition",
+    title: { text: "The symbol max for the maximum of a family of real numbers" },
+    labels: ["def_max_of_real_family"],
+    lean: ["Ising2D.maxOfRealFamily", "Ising2D.maxOfRealFamily_eq"],
+    statement: [
+      paragraph([
+        "When a family of real numbers ",
+        math(String.raw`(x_i)_{i \in S}`),
+        " on a set ",
+        math(String.raw`S`),
+        " has a maximum in the sense of ",
+        ref("def_maximum_value_of_real_family"),
+        ", we write that maximum as",
+      ]),
+      displayMath(String.raw`\max_{i \in S} x_i \in \mathbb{R}`),
+      paragraph([
+        ". By ",
+        ref("maximum_value_of_real_family_is_unique"),
+        " the maximum is unique, so this symbol denotes a single real number. When ",
+        math(String.raw`S`),
+        " is clear from the context, we also write ",
+        math(String.raw`\max_{i} x_i`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-04: 原文（Typst）に対応ブロックは無い。V_plus_eigenvalues_with_c_value_and_strict_maximum (4) と章のゴール（chapter_organization_goal_eigenvalues_of_V_plus）の max_ε Λ̌_ε を定義するために足した。",
       ],
     },
   },

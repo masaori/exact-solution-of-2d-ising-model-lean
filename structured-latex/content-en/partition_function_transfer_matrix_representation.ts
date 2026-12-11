@@ -3539,4 +3539,87 @@ V_2
       ],
     },
   },
+  {
+    id: "transfer_matrix_representation_claim_partition_function_via_pauli_transfer_matrices",
+    kind: "claim",
+    standing: "mainTheorem",
+    title: { text: "Expression of the partition function by the transfer matrices written with Pauli matrices" },
+    labels: ["partition_function_via_pauli_transfer_matrices"],
+    lean: ["Ising2D.partition_function_via_pauli_transfer_matrices"],
+    statement: [
+      paragraph([
+        "For ",
+        math(String.raw`Z`),
+        " of ",
+        ref("def_partition_function_2d_ising"),
+        ", the site-wise family of Pauli matrices ",
+        math(String.raw`\sigma_m^x, \sigma_m^z \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " of ",
+        ref("def_site_pauli_matrices"),
+        " and its periodic extension of ",
+        ref("def_site_pauli_periodic_extension"),
+        ", ",
+        math(String.raw`K_2^*\in\mathbb{R}_{>0}`),
+        " of ",
+        ref("def_second_dual_coupling_constant"),
+        ", and the prefactor ",
+        math(String.raw`(2\sinh 2K_2)^{M_{\mathrm{col}}/2}\in\mathbb{R}_{>0}`),
+        " of ",
+        ref("def_second_transfer_matrix_prefactor"),
+        ", if ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        ", then",
+      ]),
+      displayMath(
+        String.raw`\bigl(Z(K_1, K_2)\bigr)_{\mathbb{C}} = \mathrm{tr}\!\left(\left(
+  \exp\!\left(K_1 \sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^z\sigma_{m+1}^z\right)
+  (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(K_2^*\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x\right)
+\right)^{N_{\mathrm{row}}}\right)`,
+      ),
+      paragraph([
+        "holds. The ",
+        math(String.raw`\exp`),
+        " appearing here is the matrix exponential function defined as an entrywise series in ",
+        ref("def_exp"),
+        ", and ",
+        math(String.raw`r_{\mathbb{C}}`),
+        " is the shorthand from ",
+        ref("inclusion_rr_to_cc"),
+        ".",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "We use ",
+        math(String.raw`V_1, V_2 \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " of ",
+        ref("def_transfer_matrix"),
+        ".",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\bigl(Z(K_1, K_2)\bigr)_{\mathbb{C}}
+&= \mathrm{tr}\!\left((V_1 V_2)^{N_{\mathrm{row}}}\right)
+&&(\because\ \blkref{partition_function_via_transfer_matrix}) \\
+&= \mathrm{tr}\!\left(\left(
+  \exp\!\left(K_1 \sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^z\sigma_{m+1}^z\right)
+  V_2
+\right)^{N_{\mathrm{row}}}\right)
+&&(\because\ \blkref{first_transfer_matrix_pauli_form}) \\
+&= \mathrm{tr}\!\left(\left(
+  \exp\!\left(K_1 \sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^z\sigma_{m+1}^z\right)
+  (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(K_2^*\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x\right)
+\right)^{N_{\mathrm{row}}}\right)
+&&(\because\ \blkref{second_transfer_matrix_pauli_form})
+\end{aligned}`,
+      ),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-10-31: 章立ての組み直しで、転送行列による表示の章のゴールの式を一つの主張として立てた。既存の三つの主張を代入するだけで、新しい証明は無い。",
+        "2026-11-06（Lean の通しの証明のゴールラインの確認）: partition_function_via_transfer_matrix の左辺を (Z(K_1,K_2))_ℂ と書き直したのに合わせ、主張と鎖の左辺を (Z(K_1,K_2))_ℂ にした。",
+      ],
+    },
+  },
 ]);

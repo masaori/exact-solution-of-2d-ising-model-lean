@@ -8,8 +8,9 @@
 # Lean の側はビルド後の環境から書き出す（Dependencies.lean）。本文の側の読み方と突き合わせの規則は compare.ts にある。
 # 具体版の宣言とブロックの対応は、本文のブロックの欄 `lean`（具体版の宣言の完全な名前）だけで決める。
 # 欄の無いブロックは具体版の宣言を持たないとみなし、NO_CONCRETE_DECLARATION の行に出す。
-# 欄の誤りの行（`LEAN_FIELD_` で始まる行。具体版でない名前、二つのブロックの欄に同じ宣言、欄と docstring が別のブロックを指す、
+# 欄の誤りの行（`LEAN_FIELD_` で始まる行。具体版でない名前、主張・定理の欄に定理でない宣言、二つのブロックの欄に同じ宣言、欄と docstring が別のブロックを指す、
 # docstring がブロックを指すのにどの欄にも無い宣言。規則は compare.ts）は台帳に載せられない。出たら欄か docstring を直す。
+# 本文の主張そのものが `:=` で定める記号の具体版の定義だけは、lean/claim-statement-definitions.txt に載せてその主張の欄に置いてよい（規則は compare.ts）。
 #
 # 既に在る食い違いは lean/text-and-concrete-one-to-one-ledger.txt に一行ずつ載せる（行の形は compare.ts の書き出しと同じ）。
 #   - 台帳に無い食い違いが現れたら落ちる。
@@ -43,7 +44,7 @@ rm -f "$dump" "$work/mismatches.tsv" "$work/counts.tsv"
 lake env lean "$here/Dependencies.lean"
 [ -f "$dump" ] || { echo "NG: 宣言の書き出しが作られなかった" >&2; exit 1; }
 node "$here/negative-test.ts"
-node "$here/compare.ts" "$dump" ../structured-latex/content "$work/counts.tsv" > "$work/mismatches.tsv"
+node "$here/compare.ts" "$dump" ../structured-latex/content "$work/counts.tsv" claim-statement-definitions.txt > "$work/mismatches.tsv"
 
 LC_ALL=C sort -u "$work/mismatches.tsv" > "$tmp/now.txt"
 if [ -f "$ledger" ]; then

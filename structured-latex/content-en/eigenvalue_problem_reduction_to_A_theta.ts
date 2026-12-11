@@ -4038,9 +4038,7 @@ A\!\left(\tilde\theta_\mu\right) = B_1\!\left(\tilde\theta_\mu\right) B_2 B_1\!\
         "), we state the result as an expression for ",
         math(String.raw`V^{(+)}\check{Z}_\mu\left(V^{(+)}\right)^{-1}, V^{(+)}\check{Y}_\mu\left(V^{(+)}\right)^{-1}`),
         " (",
-        ref("T_V_plus_check_Z_Y"),
-        ", ",
-        ref("factorization_of_A_theta_general"),
+        ref("T_V_plus_check_Z_Y_via_B1_B2_B1"),
         "). ",
         "In this last stage we use the invertibility of ",
         math(String.raw`\left(V_1^{(+)}\right)^{1/2}`),
@@ -7866,5 +7864,106 @@ T_{(V^{(+)})}(\check{Y}_\mu)
       ],
     },
   },
-
+  {
+    id: "reduction_to_A_theta_claim_T_V_plus_check_Z_Y_via_B1_B2_B1",
+    kind: "claim",
+    standing: "mainTheorem",
+    title: { tex: String.raw`V^{(+)} \text{: the conjugates of } \check{Z}_\mu, \check{Y}_\mu \text{ by it, expressed by the } 2\times2 \text{ matrix } A(\tilde\theta_\mu) \text{}` },
+    labels: ["T_V_plus_check_Z_Y_via_B1_B2_B1"],
+    lean: ["Ising2D.T_V_plus_check_Z_Y_via_B1_B2_B1"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`\mu \in \check{\mathcal{M}}`),
+        " (",
+        ref("def_check_index_set"),
+        "). For ",
+        math(String.raw`V^{(+)}`),
+        " of ",
+        ref("def_V_plus"),
+        " (by ",
+        ref("V_plus_factors_invertible"),
+        ", an element of ",
+        math(String.raw`R^\times`),
+        " of ",
+        ref("def_invertible_elements_of_R"),
+        "; ",
+        math(String.raw`R=\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "), ",
+        math(String.raw`T_{(V^{(+)})}`),
+        " of ",
+        ref("def_T_V_plus"),
+        ", ",
+        math(String.raw`\tilde\theta_\mu = \frac{2\pi\left(\mu - \tfrac12\right)}{M_{\mathrm{col}}} \in \mathbb{R}`),
+        " of ",
+        ref("def_theta_tilde"),
+        ", ",
+        math(String.raw`\check{Z}_\mu`),
+        " of ",
+        ref("def_half_integer_checkZ"),
+        ", ",
+        math(String.raw`\check{Y}_\mu`),
+        " of ",
+        ref("def_half_integer_checkY"),
+        " (both elements of ",
+        math(String.raw`R`),
+        "), ",
+        math(String.raw`A(\theta)`),
+        " of ",
+        ref("def_A_theta"),
+        ", and ",
+        math(String.raw`B_1(\theta), B_2`),
+        " of ",
+        ref("def_B1_theta_B2"),
+        " (both elements of ",
+        math(String.raw`\mathrm{Mat}(2,\mathbb{C})`),
+        "),",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\left(V^{(+)}\check{Z}_\mu\left(V^{(+)}\right)^{-1},\; V^{(+)}\check{Y}_\mu\left(V^{(+)}\right)^{-1}\right)
+&= \left(T_{(V^{(+)})}(\check{Z}_\mu),\; T_{(V^{(+)})}(\check{Y}_\mu)\right) \\
+&= \left(\check{Z}_\mu,\; \check{Y}_\mu\right) A\!\left(\tilde\theta_\mu\right) \\
+&= \left(\check{Z}_\mu,\; \check{Y}_\mu\right) B_1\!\left(\tilde\theta_\mu\right) B_2\, B_1\!\left(\tilde\theta_\mu\right)
+\end{aligned}`,
+      ),
+      paragraph([
+        "holds. The product of a row vector and a ",
+        math(String.raw`2\times 2`),
+        " matrix is ",
+        math(String.raw`\begin{pmatrix}A, & B\end{pmatrix}\begin{pmatrix}p & q \\ r & s\end{pmatrix} = (pA + rB,\ qA + sB)`),
+        ", obtained by expanding ",
+        ref("def_pair_of_matrices_times_two_by_two_matrix"),
+        " and then ",
+        ref("def_pair_of_matrices_times_column_of_numbers"),
+        ". The matrix equality ",
+        math(String.raw`A(\theta) = B_1(\theta) B_2 B_1(\theta)\ (\theta \in \mathbb{R})`),
+        ", which is the reason for the last equality, is ",
+        ref("factorization_of_A_theta_general"),
+        ".",
+      ]),
+    ],
+    proof: [
+      displayMath(
+        String.raw`\begin{aligned}
+\left(V^{(+)}\check{Z}_\mu\left(V^{(+)}\right)^{-1},\; V^{(+)}\check{Y}_\mu\left(V^{(+)}\right)^{-1}\right)
+&= \left(T_{V^{(+)}}(\check{Z}_\mu),\; T_{V^{(+)}}(\check{Y}_\mu)\right)
+&&(\because\ \blkref{def_T_g}\ \text{with}\ g = V^{(+)}\ \text{;}\ V^{(+)} \in R^\times\ \text{by}\ \blkref{V_plus_factors_invertible}) \\
+&= \left(T_{(V^{(+)})}(\check{Z}_\mu),\; T_{(V^{(+)})}(\check{Y}_\mu)\right)
+&&(\because\ \blkref{T_V_plus_is_conjugation}) \\
+&= \left(\check{Z}_\mu,\; \check{Y}_\mu\right) A\!\left(\tilde\theta_\mu\right)
+&&(\because\ \blkref{T_V_plus_check_Z_Y}) \\
+&= \left(\check{Z}_\mu,\; \check{Y}_\mu\right) B_1\!\left(\tilde\theta_\mu\right) B_2\, B_1\!\left(\tilde\theta_\mu\right)
+&&(\because\ \blkref{factorization_of_A_theta_general}\ \text{with}\ \theta = \tilde\theta_\mu \in \mathbb{R}\ \text{})
+\end{aligned}`,
+      ),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-10-31: 章立ての組み直しで、離散 Fourier 変換による 2×2 行列 A(θ̃_μ) への帰着の章のゴールの式を一つの主張として立てた。既存の主張を順に当てるだけで、新しい証明は無い。",
+        "2026-10-31: 章立て案の約束 T_{(V)}(X)=VXV^{-1} と合わせるため、V^{(+)} による共役から始まる式変形にした（T_V_plus_is_conjugation と V_plus_factors_invertible を対角化の章からこの章へ移して引く）。",
+      ],
+    },
+  },
 ]);

@@ -39,13 +39,13 @@ export const plannedParts: readonly PlannedPart[] = [
       {
         title: { text: "転送行列による表示" },
         organizationGoalLabel: "chapter_organization_goal_transfer_matrix_representation",
-        goalLabels: ["partition_function_via_transfer_matrix", "first_transfer_matrix_pauli_form", "second_transfer_matrix_pauli_form"],
+        goalLabels: ["partition_function_via_pauli_transfer_matrices"],
         proposalEntryCount: 20,
       },
       {
         title: { tex: String.raw`\varepsilon \text{ の固有値 } +1 \text{ の固有空間への射影と Jordan–Wigner 表示}` },
         organizationGoalLabel: "chapter_organization_goal_projection_and_jordan_wigner",
-        goalLabels: ["symmetrized_transfer_matrix_on_sectors", "epsilon_projector_properties", "def_V_plus", "def_V1_plus_square_root", "V2_exponential_representation", "def_indexed_hyperbolic_abbreviations"],
+        goalLabels: ["W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form"],
         proposalEntryCount: 27,
       },
     ],
@@ -56,25 +56,25 @@ export const plannedParts: readonly PlannedPart[] = [
       {
         title: { tex: String.raw`\text{離散 Fourier 変換による }2\times2\text{ 行列 }A(\tilde\theta_\mu)\text{ への帰着}` },
         organizationGoalLabel: "chapter_organization_goal_reduction_to_A_theta",
-        goalLabels: ["V_plus_factors_invertible", "T_V_plus_is_conjugation", "T_V_plus_check_Z_Y", "factorization_of_A_theta_general"],
+        goalLabels: ["T_V_plus_check_Z_Y_via_B1_B2_B1"],
         proposalEntryCount: 27,
       },
       {
         title: { tex: String.raw`A(\tilde\theta_\mu)\text{ の対角化と }V^{(+)}\text{ の指数表示}` },
         organizationGoalLabel: "chapter_organization_goal_diagonalization_and_exponential_form",
-        goalLabels: ["diagonalization_check_P_D", "lambda_eq_exp_gamma_theta_tilde", "def_gamma_theta", "def_check_fermi", "def_check_number_operator", "V_plus_eq_c_check_Vprime", "def_check_Vprime"],
+        goalLabels: ["A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form"],
         proposalEntryCount: 27,
       },
       {
         title: { tex: String.raw`V^{(+)}\text{ の固有値}` },
         organizationGoalLabel: "chapter_organization_goal_eigenvalues_of_V_plus",
-        goalLabels: ["constant_c_value_even_sector", "eigenvalues_of_V_plus", "max_eigenvalue_of_V_plus_simple"],
+        goalLabels: ["V_plus_eigenvalues_with_c_value_and_strict_maximum"],
         proposalEntryCount: 15,
       },
       {
         title: { tex: String.raw`V^{(+)}\text{ の最大固有値に属する固有ベクトル}` },
         organizationGoalLabel: "chapter_organization_goal_eigenvector_of_max_eigenvalue",
-        goalLabels: ["trace_of_epsilon_V_plus", "max_eigenvector_in_even_sector"],
+        goalLabels: ["max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus"],
         proposalEntryCount: 17,
       },
       {
@@ -103,7 +103,7 @@ export const plannedParts: readonly PlannedPart[] = [
       {
         title: { tex: String.raw`N\to\infty\text{ の極限と最大固有値 }c(M)` },
         organizationGoalLabel: "chapter_organization_goal_row_limit_and_max_eigenvalue",
-        goalLabels: ["partition_function_sandwich", "limit_of_log_Z_in_N_row", "def_rayleigh_sup"],
+        goalLabels: ["partition_function_sandwich_and_limit_in_N_row"],
         proposalEntryCount: 9,
       },
       {

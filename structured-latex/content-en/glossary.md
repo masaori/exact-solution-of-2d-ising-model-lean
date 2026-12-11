@@ -302,6 +302,8 @@ Kaufman・SML の段が足す章のうち、`eigenvalue_problem_minus_sector_dia
 | `def_index_skipping_map` | 一つの添字を飛ばす写像 | Map skipping one index |
 | `def_bijection_composed_with_index_skipping_map` | 最後の添字へ送られる添字を飛ばしてから全単射で送る写像 | Map that skips the index sent to the last index and then applies the bijection |
 | `def_real_absolute_value` | 実数の絶対値 | Absolute value of a real number |
+| `def_maximum_value_of_real_family` | 実数の族の最大値 | Maximum of a family of real numbers |
+| `def_max_of_real_family` | 実数の族の最大値の記号 max | The symbol max for the maximum of a family of real numbers |
 | （ラベル無し） | $\sqrt{-1}$ | $\sqrt{-1}$ |
 | `def_real_imag_parts` | $\mathbb{C}$ の実部/虚部 | $\mathbb{C}$: real and imaginary parts |
 | `def_unit_circle` | 単位円 | Unit circle |

@@ -344,10 +344,11 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
       have hmem : y ∈ {x : Conf (r + 1) → ℂ | ∃ z, x = F.Qproj Finset.univ *ᵥ z} := by
         rw [← hE]; exact hy
       exact hmem
-  -- `max_eigenvector_in_even_sector` (4): `im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`
+  -- `max_eigenvector_in_even_sector` (4): `im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`（(4) だけを述べる宣言から取る。
+  -- 主張全体の連言から射影すると、証明の項が (1)〜(3) の `η_ε` を含み、使わない記号の定義を開くことになる）
   have hEven : ∀ z : Conf (r + 1) → ℂ,
       epsilon (r + 1) *ᵥ (F.Qproj Finset.univ *ᵥ z) = F.Qproj Finset.univ *ᵥ z :=
-    fun z => (max_eigenvector_in_even_sector P hM2).2.2.2.2.2 ⟨z, rfl⟩
+    fun z => (eigenspace_VPlus_max_subset_evenSector P hM2).2 ⟨z, rfl⟩
   -- `im Q̌_{(1,…,1)}` は 1 次元で、その生成元 `q ≠ 0` をとる（`check_joint_eigenspace_decomposition` (4)）
   obtain ⟨q, hq0, ⟨x1, hx1⟩, hspan⟩ :=
     F.exists_Qproj_spanning_vector (Finset.univ : Finset (Fin (r + 1)))

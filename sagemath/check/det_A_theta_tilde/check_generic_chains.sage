@@ -28,17 +28,20 @@ rep.check(all(g in J for g in REL['g2form']), "γ_2(±θ) の表示は def_gamma
 # γ_2(θ)γ_2(-θ) の鎖の結論（g2prod）は g2form・ii・ee から従う
 J = Rg.ideal(REL['g2form'] + REL['ii'] + REL['ee'])
 rep.check(REL['g2prod'][0] in J, "γ_2(θ)γ_2(-θ) = -(s_2^*)^2(a_0^2 + v^2) は γ_2(±θ) の表示・ii = -1・e_+e_- = 1 から従う")
-# 第 1 の等式の結論は、引いた関係だけから従い、どの一つを抜いても従わない
+# 第 2 の等式の結論は、引いた関係だけから従い、どの一つを抜いても従わない
 used = ['g1def', 'g2prod', 'uv', 'a0', 'hyp_iii', 'hyp_i', 'hyp_ii']
 target = REL['second'][0]
-rep.check(target in Rg.ideal(sum((REL[r] for r in used), [])), "第 1 の等式は g1def・g2prod・uv・a0・hyp_iii・hyp_i・hyp_ii から従う")
+rep.check(target in Rg.ideal(sum((REL[r] for r in used), [])), "第 2 の等式は g1def・g2prod・uv・a0・hyp_iii・hyp_i・hyp_ii から従う")
 for r in used:
     rest = sum((REL[q] for q in used if q != r), [])
-    rep.check(target not in Rg.ideal(rest), f"第 1 の等式は関係 {r} を抜くと従わない")
+    rep.check(target not in Rg.ideal(rest), f"第 2 の等式は関係 {r} を抜くと従わない")
 
 # u + iv = e_+ と exp_of_negative_i_real_as_cos_minus_i_sin の e_- = u - iv は、Euler の式（euler_formula_cos_sin）の二本と両立する
 Je = Rg.ideal(REL['euler'] + [I**2 + 1])
 rep.check(REL['upiv'][0] in Je and REL['eminus'][0] in Je, "u + iv = e_+、e_- = u - iv は Euler の式の二本（と ii = -1）から従う")
+# 第 1 行の def_det_two_by_two は Sage の det と一致
+rep.check(det_by_definition(Agam) == Agam.det(), "def_det_two_by_two の det = Sage の det（A(θ) の γ の形で）")
+
 # e_+e_- の鎖の第 4 行（ほぼ自明な行。記録のために残す）: iθ + (-iθ) = 0 を QQ(i)[θ] で
 K0.<i0> = QuadraticField(-1)
 Rt.<t> = PolynomialRing(K0)
@@ -65,15 +68,30 @@ ii_chain = [cc_mul(ip, ip), (QQ(0) * 0 - 1 * 1, QQ(0) * 1 + 1 * 0), (QQ(-1), QQ(
 for k in range(1, len(ii_chain)):
     rep.check(ii_chain[k - 1] == ii_chain[k], f"ii = -1_C の鎖 第 {k} 行 = 第 {k+1} 行")
 
-# 第 2 の等式の対の比較: (a, 0) = a_C、1_C = (1, 0)、(1 + r^2)_C = 1_C + (r^2)_C
+# 第 3・最後の等式の対の比較: (a, 0) = a_C、1_C = (1, 0)、(1 + r^2)_C = 1_C + (r^2)_C
 Rab.<a, rr> = PolynomialRing(QQ)
 rep.check(iota(a, Rab) == (a, Rab(0)) and iota(1, Rab) == (Rab(1), Rab(0)), "inclusion_rr_to_cc: a_C = (a, 0)、1_C = (1, 0)")
-rep.check(iota(0, Rab) == (Rab(0), Rab(0)), "inclusion_rr_to_cc の略記: 0_C = (0)_C（第 2 の等式の鎖の第 6 行）")
-rep.check(iota(-rr**2 + rr**2, Rab) == iota(0, Rab), "ℝ の加法逆元: (-r^2 + r^2)_C = (0)_C（第 2 の等式の鎖の第 7 行）")
-rep.check(cc_add(iota(-rr**2, Rab), iota(rr**2, Rab)) == iota(-rr**2 + rr**2, Rab), "real_inclusion_preserves_sum: (-r^2)_C + (r^2)_C = (-r^2 + r^2)_C（第 2 の等式の鎖の第 8 行）")
-rep.check(cc_add(iota(1, Rab), iota(rr**2, Rab)) == iota(1 + rr**2, Rab), "real_inclusion_preserves_sum: 1_C + (r^2)_C = (1 + r^2)_C（第 2 の等式の鎖の第 12 行）")
-rep.check(cc_mul(iota(a, Rab), iota(a, Rab)) == iota(a * a, Rab), "real_inclusion_preserves_product: a_C a_C = (aa)_C（第 2 の等式の鎖の第 3 行）")
+rep.check(iota(0, Rab) == (Rab(0), Rab(0)), "inclusion_rr_to_cc の略記: 0_C = (0)_C（最後の等式の鎖の第 6 行）")
+rep.check(iota(-rr**2 + rr**2, Rab) == iota(0, Rab), "ℝ の加法逆元: (-r^2 + r^2)_C = (0)_C（最後の等式の鎖の第 7 行）")
+rep.check(cc_add(iota(-rr**2, Rab), iota(rr**2, Rab)) == iota(-rr**2 + rr**2, Rab), "real_inclusion_preserves_sum: (-r^2)_C + (r^2)_C = (-r^2 + r^2)_C（最後の等式の鎖の第 8 行）")
+rep.check(cc_add(iota(1, Rab), iota(rr**2, Rab)) == iota(1 + rr**2, Rab), "real_inclusion_preserves_sum: 1_C + (r^2)_C = (1 + r^2)_C（最後の等式の鎖の第 12 行）")
+rep.check(cc_mul(iota(a, Rab), iota(a, Rab)) == iota(a * a, Rab), "real_inclusion_preserves_product: a_C a_C = (aa)_C（最後の等式の鎖の第 3 行）")
 rep.check(cc_add(iota(rr, Rab), iota(a, Rab)) == iota(rr + a, Rab) and cc_mul(iota(rr, Rab), iota(a, Rab)) == iota(rr * a, Rab),
-          "real_inclusion_preserves_sum・real_inclusion_preserves_product: 実数の和・積の像は像の和・積（像の和と積）")
+          "real_inclusion_preserves_sum・real_inclusion_preserves_product: 実数の和・積の像は像の和・積（第 3 の等式の鎖の第 4 行の和の像）")
+rep.check(cc_sub(iota(rr, Rab), iota(a, Rab), Rab) == iota(rr - a, Rab), "real_inclusion_preserves_difference: 実数の差の像は像の差（第 3 の等式の鎖の第 5 行）")
+
+# 第 3 の等式の鎖の 16〜21 行（r の像の書き戻し。g := γ_1(θ)γ_1(θ) は対の不定元 (g1, g2) で持つ）
+Rgr.<g1, g2, rq> = PolynomialRing(QQ)
+gg = (g1, g2)
+lam_tail = [
+    cc_add(gg, cc_mul(iota(-1, Rgr), cc_mul(iota(rq, Rgr), iota(rq, Rgr)))),   # 16 行目: g + (-(r_C r_C))（-w = (-1_C)w）
+    cc_add(gg, cc_mul(iota(-1, Rgr), iota(rq * rq, Rgr))),                     # 17 行目: real_inclusion_preserves_product
+    cc_add(gg, cc_mul(iota(-1, Rgr), iota(rq**2, Rgr))),                       # 18 行目: square_of_real_number_is_product を右辺から左辺へ
+    cc_add(gg, cc_mul(iota(-1, Rgr), iota(rq**2, Rgr))),                       # 19 行目: multiply_by_minus_one。−w := (−1_C)w は定義なので、対では 18 行目と同じ式（形だけの検査）
+    cc_add(gg, iota((-1) * rq**2, Rgr)),                                       # 20 行目: real_inclusion_preserves_product
+    cc_add(gg, iota(-(rq**2), Rgr)),                                           # 21 行目: ℝ の四則 (-1)x = -x
+]
+for k in range(1, len(lam_tail)):
+    rep.check(lam_tail[k - 1] == lam_tail[k], f"第 3 の等式の鎖（対で）第 {k+15} 行 = 第 {k+16} 行")
 
 rep.finish()
