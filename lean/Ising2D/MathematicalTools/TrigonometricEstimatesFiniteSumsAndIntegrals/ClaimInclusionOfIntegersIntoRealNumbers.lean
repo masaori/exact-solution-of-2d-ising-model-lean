@@ -25,7 +25,7 @@
   `inclusion_zz_to_rr_zero`（`Nat.cast_zero`）・`inclusion_zz_to_rr_succ`（`Nat.cast_succ`）・`inclusion_zz_to_rr_neg` で、
   `ℤ_{≥0}` の上で 2 つの書き方が一致することは `inclusion_zz_to_rr_of_natCast`（人手 `inclusion_nn_to_rr` の `ι_{ℕ→ℝ}` を通す）である。
   `ι(0) := 0` を `Int.cast` の形で書いたものは `inclusion_zz_to_rr_zero_intCast`（`inclusion_zz_to_rr_of_natCast` で `Nat.cast` の形へ移して当てる）。
-  `trace_power_upper_bound`・`real_log_of_power` は `ℤ_{≥0}` の元だけを送るので `Nat.cast` の形だけを使い、`limit_of_log_Z_in_N_row` の
+  `real_log_of_power` は `ℤ_{≥0}` の元だけを送るので `Nat.cast` の形だけを使い、`inclusion_zz_to_rr_of_power_of_two` は `ℤ` の冪 `2_ℤ^M` を `Int.cast` で送り、`limit_of_log_Z_in_N_row` の
   `N_0 ∈ ℤ` は `Int.cast` で送る。
 * `inclusion_zz_to_rr_of_one` は人手の 4 行と 1 対 1 の `calc` である。`ℤ` の元を送る主張が引く `Int.cast` の形は
   `inclusion_zz_to_rr_of_one_intCast`（`inclusion_zz_to_rr_of_natCast` で `Nat.cast` の形へ移してから `inclusion_zz_to_rr_of_one` を当てる）。
@@ -66,6 +66,10 @@
   `ℤ_{≥0}` の元の冪は Lean の `ℕ` の冪で、その三つの式 `nat_pow_zero_and_succ_and_two` は `int_pow_zero_and_succ_and_two` を `ℕ` へ読み替えて得る。
 * `power_of_two_in_integers_is_at_least_one` は人手と同じく `M` についての帰納法で、`M = 0` の 2 行と帰納法の段の 8 行が人手の行と 1 対 1 の `calc` である。
 * `inclusion_zz_to_rr_of_power_of_two` は人手と同じく `M` についての帰納法で、`M = 0` の 3 行と帰納法の段の 10 行が人手の行と 1 対 1 の `calc` である。
+  人手どおり `2_ℤ^M` を `ℤ` の冪（`int_pow_zero_and_succ_and_two`）、`ι_{ℤ→ℝ}` を `Int.cast` で書く。帰納法の段の
+  `inclusion_zz_to_rr_preserves_sum_of_nonnegatives` は、人手どおり `a, b ∈ ℤ` と仮定 `0 ≤ a`・`0 ≤ b` で述べた
+  `inclusion_zz_to_rr_preserves_sum_of_nonnegatives_of_nonneg` を引き、その仮定 `2_ℤ^M ∈ ℤ_{≥0}` を、人手どおり
+  `power_of_two_in_integers_is_at_least_one`（`2_ℤ^M ∈ ℤ_{≥1} ⊂ ℤ_{≥0}`）で満たす。
   人手の `2_ℝ := 1_ℝ + 1_ℝ` は `def_real_two` の具体版 `real_two_eq_one_add_one`（Lean の `(2 : ℝ)` は数字の `2`）で読む。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealTwo
@@ -166,6 +170,18 @@ theorem inclusion_zz_to_rr_preserves_sum_of_nonnegatives_intCast (a b : ℕ) :
     _ = ((a : ℤ) : ℝ) + ((b : ℤ) : ℝ) := by
         rw [inclusion_zz_to_rr_of_natCast a, inclusion_zz_to_rr_of_natCast b]
                                                                            -- 同じ一致を右辺から左辺へ二か所へ同時に
+
+/-- **人手 `inclusion_zz_to_rr_preserves_sum_of_nonnegatives`** を、人手の主張どおり `a, b ∈ ℤ` と仮定 `a, b ∈ ℤ_{≥0}`（`0 ≤ a`・`0 ≤ b`）で
+述べたもの: `ι(a + b) = ι(a) + ι(b)`（`ι` は `Int.cast`）。仮定から `a = ι_{ℕ→ℤ}(m)`・`b = ι_{ℕ→ℤ}(k)` と書き
+（`inclusionNNtoZZ_exists_preimage_of_nonneg`。人手の `b ∈ ℤ_{≥0}` についての帰納法は、Lean では `ℕ` の元 `k` についての帰納法である）、
+`Int.cast` の形 `inclusion_zz_to_rr_preserves_sum_of_nonnegatives_intCast` を当てる。`ℤ` の冪 `2_ℤ^M` を送る `inclusion_zz_to_rr_of_power_of_two` が引く。 -/
+theorem inclusion_zz_to_rr_preserves_sum_of_nonnegatives_of_nonneg (a b : ℤ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    ((a + b : ℤ) : ℝ) = (a : ℝ) + (b : ℝ) := by
+  obtain ⟨m, hm⟩ := inclusionNNtoZZ_exists_preimage_of_nonneg a ha        -- `a ∈ ℤ_{≥0}` を `ι_{ℕ→ℤ}(m)` と書く
+  obtain ⟨k, hk⟩ := inclusionNNtoZZ_exists_preimage_of_nonneg b hb        -- `b ∈ ℤ_{≥0}` を `ι_{ℕ→ℤ}(k)` と書く
+  rw [inclusionNNtoZZ_eq_natCast] at hm hk                                 -- `ι_{ℕ→ℤ}` と `Nat.cast` の一致（Lean だけの段）
+  subst hm hk
+  exact inclusion_zz_to_rr_preserves_sum_of_nonnegatives_intCast m k       -- `inclusion_zz_to_rr_preserves_sum_of_nonnegatives`（`Int.cast` の形）
 
 /-- **`inclusion_zz_to_rr`** の `ι(n + 1_ℤ) := ι(n) + 1_ℝ`（`n ∈ ℤ_{≥0}`）を `ℤ` 全体の `ι`（`Int.cast`）の形で書いたもの。
 `n, n + 1 ∈ ℤ_{≥0}` なので、2 つの書き方の一致 `inclusion_zz_to_rr_of_natCast` で `Nat.cast` の形 `inclusion_zz_to_rr_succ` へ移し、同じ一致で戻す。
@@ -441,23 +457,30 @@ theorem power_of_two_in_integers_is_at_least_one (M : ℕ) : 1 ≤ 2 ^ M := by
       _ ≥ 1 + 0 := Nat.add_le_add_left (Nat.zero_le 1) 1                   -- `1 ≥ 0` の両辺に `1` を足す
       _ = 1 := Nat.add_zero 1                                              -- `0_ℤ` は和の単位元
 
-/-- **人手 `inclusion_zz_to_rr_of_power_of_two`**: `M ∈ ℤ_{≥0}` なら `ι(2_ℤ^M) = 2_ℝ^M`。`M` についての帰納法。 -/
-theorem inclusion_zz_to_rr_of_power_of_two (M : ℕ) : ((2 ^ M : ℕ) : ℝ) = (2 : ℝ) ^ M := by
+/-- **人手 `inclusion_zz_to_rr_of_power_of_two`**: `M ∈ ℤ_{≥0}` なら `ι(2_ℤ^M) = 2_ℝ^M`。`M` についての帰納法。
+人手どおり、左辺の `2_ℤ^M` は `ℤ` の冪（`def_power_of_integer`、Lean の `(2 : ℤ) ^ M`）、`ι_{ℤ→ℝ}` は `Int.cast` で書く。 -/
+theorem inclusion_zz_to_rr_of_power_of_two (M : ℕ) : (((2 : ℤ) ^ M : ℤ) : ℝ) = (2 : ℝ) ^ M := by
   induction M with
   | zero =>
-    calc ((2 ^ 0 : ℕ) : ℝ) = ((1 : ℕ) : ℝ) := by rw [Nat.pow_zero]        -- `def_power_of_integer` の `a^0 := 1`（`a → 2_ℤ`）
-      _ = 1 := inclusion_zz_to_rr_of_one                                   -- `inclusion_zz_to_rr_of_one`
-      _ = (2 : ℝ) ^ 0 := ((real_pow_zero_and_succ 2).1).symm                                 -- `def_power_of_real_number` の `a^0 := 1`（`a → 2_ℝ`）を右辺から左辺へ
+    calc (((2 : ℤ) ^ 0 : ℤ) : ℝ) = ((1 : ℤ) : ℝ) := by
+          rw [(int_pow_zero_and_succ_and_two 2).1]                         -- `def_power_of_integer` の `a^0 := 1`（`a → 2_ℤ`）
+      _ = 1 := inclusion_zz_to_rr_of_one_intCast                           -- `inclusion_zz_to_rr_of_one`
+      _ = (2 : ℝ) ^ 0 := ((real_pow_zero_and_succ 2).1).symm               -- `def_power_of_real_number` の `a^0 := 1`（`a → 2_ℝ`）を右辺から左辺へ
   | succ M ih =>
-    -- `power_of_two_in_integers_is_at_least_one` より `2_ℤ^M ∈ ℤ_{≥1} ⊂ ℤ_{≥0}`（下の `inclusion_zz_to_rr_preserves_sum_of_nonnegatives` の仮定。
-    -- Lean の `2 ^ M : ℕ` は型が `ℤ_{≥0}` を表すので、`ℤ_{≥1}` の元であることは仮定に渡す形では現れない）
-    have _hM : 1 ≤ 2 ^ M := power_of_two_in_integers_is_at_least_one M
-    calc ((2 ^ (M + 1) : ℕ) : ℝ) = ((2 ^ M * 2 : ℕ) : ℝ) := by rw [Nat.pow_succ]  -- `def_power_of_integer` の `a^{m+1} := a^ma`
-      _ = ((2 ^ M * (1 + 1) : ℕ) : ℝ) := rfl                               -- `2_ℤ := 1_ℤ + 1_ℤ`
-      _ = ((2 ^ M * 1 + 2 ^ M * 1 : ℕ) : ℝ) := by rw [Nat.mul_add]         -- `ℤ` の分配律
-      _ = ((2 ^ M + 2 ^ M : ℕ) : ℝ) := by rw [Nat.mul_one]                 -- `1_ℤ` は乗法の単位元を二か所へ同時に
-      _ = ((2 ^ M : ℕ) : ℝ) + ((2 ^ M : ℕ) : ℝ) :=
-          inclusion_zz_to_rr_preserves_sum_of_nonnegatives _ _             -- `inclusion_zz_to_rr_preserves_sum_of_nonnegatives`（`a, b → 2^M`）
+    -- `power_of_two_in_integers_is_at_least_one` より `2_ℤ^M ∈ ℤ_{≥1} ⊂ ℤ_{≥0}`（下の `inclusion_zz_to_rr_preserves_sum_of_nonnegatives` の仮定
+    -- `a, b ∈ ℤ_{≥0}`）。Lean の `power_of_two_in_integers_is_at_least_one` は `ℕ` の冪で述べてあるので、`ℤ` へ送って読む（Lean だけの読み替えの段）
+    have hM : (0 : ℤ) ≤ (2 : ℤ) ^ M :=
+      le_trans zero_le_one (by exact_mod_cast power_of_two_in_integers_is_at_least_one M)
+    calc (((2 : ℤ) ^ (M + 1) : ℤ) : ℝ) = (((2 : ℤ) ^ M * 2 : ℤ) : ℝ) := by
+          rw [(int_pow_zero_and_succ_and_two 2).2.1 M]                     -- `def_power_of_integer` の `a^{m+1} := a^ma`（`a → 2_ℤ`, `m → M`）
+      _ = (((2 : ℤ) ^ M * (1 + 1) : ℤ) : ℝ) :=
+          congrArg (fun t : ℤ => (((2 : ℤ) ^ M * t : ℤ) : ℝ))
+            (int_pow_zero_and_succ_and_two 2).2.2                          -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ`
+      _ = (((2 : ℤ) ^ M * 1 + (2 : ℤ) ^ M * 1 : ℤ) : ℝ) := by rw [mul_add] -- `ℤ` の分配律
+      _ = (((2 : ℤ) ^ M + (2 : ℤ) ^ M : ℤ) : ℝ) := by rw [mul_one]         -- `1_ℤ` は乗法の単位元を二か所へ同時に
+      _ = (((2 : ℤ) ^ M : ℤ) : ℝ) + (((2 : ℤ) ^ M : ℤ) : ℝ) :=
+          inclusion_zz_to_rr_preserves_sum_of_nonnegatives_of_nonneg _ _ hM hM
+                                                                           -- `inclusion_zz_to_rr_preserves_sum_of_nonnegatives`（`a, b → 2_ℤ^M`）
       _ = (2 : ℝ) ^ M + (2 : ℝ) ^ M := by rw [ih]                          -- 帰納法の仮定を二か所へ同時に
       _ = (2 : ℝ) ^ M * 1 + (2 : ℝ) ^ M * 1 := by rw [mul_one]             -- `1_ℝ` は `ℝ` の乗法の単位元を二か所へ同時に
       _ = (2 : ℝ) ^ M * (1 + 1) := (mul_add _ _ _).symm                    -- `ℝ` の分配律

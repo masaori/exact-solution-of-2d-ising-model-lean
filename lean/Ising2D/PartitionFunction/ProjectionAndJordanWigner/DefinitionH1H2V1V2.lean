@@ -82,6 +82,8 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.Representation
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpZero
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimTensorPowExpOfNegativeIsLeftInverse
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
@@ -371,28 +373,16 @@ theorem V2FromJordanWigner_eq_V2H2Form (M : ℕ) (s2 : ℝ) (K2star : ℂ) :
 
 /-! ## 可逆性 -/
 
-/-- `exp X` を単元として取り出したもの（逆元は `exp (-X)`）。積が `I` になることは、本文 `matrix_exp_conjugation` の
-Step 7 と同じく、`X` と `-X` が交換することから `theorem_exp_product`（具体版 `matrix_exp_product`）で示す。 -/
+/-- `exp X` を単元として取り出したもの（逆元は `exp (-X)`）。本文 `V1_plus_half_invertible`・`def_check_Vprime` (2) と同じく、
+`exp_of_negative_is_left_inverse` を `A → -X` と `A → X` の二つの積に当て（前者は `matrix_double_negation` で `-(-X) = X` と読む）、
+左右の逆の等式から単元を作る（`def_invertible_elements_of_R` の可逆の定義）。 -/
 noncomputable def matExpUnits (A : TensorPow M) : (TensorPow M)ˣ where
   val := matExp A
   inv := matExp (-A)
   val_inv := by
-    have h : A * (-A) = (-A) * A := by rw [mul_neg, neg_mul]   -- `A(-A) = -(AA) = (-A)A`
-    show NormedSpace.exp A * NormedSpace.exp (-A) = 1
-    rw [matrix_exp_product A (-A) h, add_neg_cancel]          -- `theorem_exp_product`、`A + (-A) = O`
-    exact matrix_exp_zero                                     -- `theorem_exp_zero`
-  inv_val := by
-    have h : (-A) * A = A * (-A) := by rw [mul_neg, neg_mul]   -- `(-A)A = -(AA) = A(-A)`
-    show NormedSpace.exp (-A) * NormedSpace.exp A = 1
-    rw [matrix_exp_product (-A) A h, neg_add_cancel]          -- `theorem_exp_product`、`(-A) + A = O`
-    exact matrix_exp_zero                                     -- `theorem_exp_zero`
-
-@[simp]
-theorem matExpUnits_val (A : TensorPow M) : ((matExpUnits A : (TensorPow M)ˣ) : TensorPow M) =
-    matExp A := rfl
-
-@[simp]
-theorem matExpUnits_inv (A : TensorPow M) :
-    (((matExpUnits A)⁻¹ : (TensorPow M)ˣ) : TensorPow M) = matExp (-A) := rfl
+    have h := matExp_neg_mul_matExp_tensorPow (-A)            -- `exp_of_negative_is_left_inverse`（`A → -X`）
+    rw [neg_neg_tensorPow] at h                               -- `matrix_double_negation`（`A → X`）
+    exact h
+  inv_val := matExp_neg_mul_matExp_tensorPow A                -- `exp_of_negative_is_left_inverse`（`A → X`）
 
 end Ising2D

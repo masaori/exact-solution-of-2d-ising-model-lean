@@ -439,6 +439,8 @@ export default defineBlocks([
         "記号 ",
         math(String.raw`E_{x}, E_{-x}, E_{y}, E_{-y} \in \mathbb{R}`),
         " は ",
+        ref("cosh_addition_formula"),
+        " の証明と同じく、",
         ref("def_scalar_exp"),
         " の実数の exp の値 ",
         math(String.raw`\exp(x), \exp(-x), \exp(y), \exp(-y)`),

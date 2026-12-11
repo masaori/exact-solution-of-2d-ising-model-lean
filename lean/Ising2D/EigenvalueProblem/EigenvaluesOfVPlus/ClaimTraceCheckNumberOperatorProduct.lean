@@ -98,9 +98,9 @@ theorem trace_identity_base_case : (1 : TensorPow M).trace = (2 : ℂ) ^ (M - 0)
         rw [finite_sum_over_multi_indices_of_constant_real_number n hord σ hσ (hn ▸ power_of_two_in_integers_is_at_least_one M)]
                                                                      -- `finite_sum_of_constant_real_number`（`m → 2_ℤ^{M_col}`、`r → 1_ℝ`）
     _ = ((((((2 ^ M : ℕ) : ℤ)) : ℝ) * 1 : ℝ) : ℂ) := by rw [hn]       -- `n = 2_ℤ^{M_col}`（Lean だけの読み替えの段）
-    _ = ((((2 ^ M : ℕ) : ℝ) * 1 : ℝ) : ℂ) := by rw [inclusion_zz_to_rr_of_natCast]
-                                                                     -- `ι` の `Int.cast` の形を `Nat.cast` の形へ（Lean だけの読み替えの段）
-    _ = (((2 ^ M : ℕ) : ℝ) : ℂ) := by rw [mul_one]                     -- `1_ℝ` は `ℝ` の乗法の単位元
+    _ = (((((2 : ℤ) ^ M : ℤ) : ℝ) * 1 : ℝ) : ℂ) := by rw [Nat.cast_pow, Nat.cast_ofNat]
+                                                                     -- `ℕ` の冪 `2^M` を `ℤ` の冪 `2_ℤ^M` へ（Lean だけの読み替えの段）
+    _ = ((((2 : ℤ) ^ M : ℤ) : ℝ) : ℂ) := by rw [mul_one]               -- `1_ℝ` は `ℝ` の乗法の単位元
     _ = (((2 : ℝ) ^ M : ℝ) : ℂ) := by rw [inclusion_zz_to_rr_of_power_of_two]
                                                                      -- `inclusion_zz_to_rr_of_power_of_two`（`M → M_col`）
     _ = ((2 : ℝ) : ℂ) ^ M := real_inclusion_of_power 2 M                  -- `real_inclusion_preserves_power`（`r → 2_ℝ`、`m → M_col`）

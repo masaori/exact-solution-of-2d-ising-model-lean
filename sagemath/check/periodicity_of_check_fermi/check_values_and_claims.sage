@@ -1,5 +1,5 @@
 # 対象ラベル: periodicity_of_check_fermi
-# 具体の結合定数（4 組、臨界点 2 組を含む）と M_col = 2..8 で、(1)(3) の各鎖の各行と主張を厳密に確かめる。
+# 具体の結合定数（4 組、臨界点 2 組を含む）と M_col = 2..8 で、(1)(2)(3) の各鎖の各行と主張を厳密に確かめる。
 # 角度は qπ（q ∈ QQ）で、γ_1・γ_2 は円分体 Q(ζ_{4M}) の元（_prelude.sage）。|γ_2| は根号の中を F で、P̌ は F(r, √M) の有理式で厳密に。
 # 浮動小数点・ボールは使わない。全実数上の cos・sin の 2π 周期性（本文で未整備の前提）は、円分体の中では ζ の冪の指数が
 #  4M を法として一致することで自明に成り立つので、Sage 組み込みの記号の cos(qπ)・sin(qπ) を QQbar へ厳密に落とした値と照合する。
@@ -55,6 +55,15 @@ for M in M_RANGE:
                         gamma2(a, k),
                     ]
                     T(all(g2_lines[j] == g2_lines[j + 1] for j in range(6)), "(1) γ_2 の鎖の各行")
+        # ---- (2): μ = -2M..3M、k = -3..3 ----
+        for m in range(-2 * M, 3 * M + 1):
+            for kk in range(-3, 4):
+                qa = theta_tilde_over_pi(M, m + kk * M); qb = theta_tilde_over_pi(M, m)
+                A, B = ang(F, qa), ang(F, qb)
+                An, Bn = ang(F, -qa), ang(F, -qb)
+                T(gamma1(A, k) == gamma1(ang(F, qb + 2 * kk), k) == gamma1(B, k), "(2) γ_1(θ~_(μ+kM)) = γ_1(θ~_μ + 2πk) = γ_1(θ~_μ)")
+                T(gamma2(A, k) == gamma2(ang(F, qb + 2 * kk), k) == gamma2(B, k), "(2) γ_2(θ~_(μ+kM)) の鎖")
+                T(gamma2(An, k) == gamma2(ang(F, -qb + 2 * (-kk)), k) == gamma2(Bn, k), "(2) γ_2(-θ~_(μ+kM)) の鎖")
         # ---- (3): μ ∈ M̌ ----
         for m in range(1, M + 1):
             nu = M + 1 - m

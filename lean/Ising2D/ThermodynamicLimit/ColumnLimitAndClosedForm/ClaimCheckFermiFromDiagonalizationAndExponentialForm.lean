@@ -10,12 +10,11 @@
 （`EigenvalueProblem/EigenvectorOfMaxEigenvalue/CheckFermiInput.lean`）は `ψ̌_μ^†, ψ̌_μ` の正準反交換関係と `(ψ̌_μ^†)^* = ψ̌_{M+1-μ}` を
 **仮定として**受け取っていた（`lean/docs/ch018-formalization.md` の 0 章の表）。
 
-その後 `Ising2D/Part016/` が main に入り、`Ising2D.checkPsi_car'`
-（`EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimCheckFermiResultsUnconditional.lean`）が CAR を**無条件に**（仮定は `M ≠ 0` だけ）
-与えるようになった。本ファイルはそれを使って `CheckFermi` の
-**インスタンスを実際に構成する**（`Ising2D.checkFermiOf`）。
+いまの `CheckFermi` の場は `ψ̌` そのもの（`def_check_fermi` の `checkPsiDag`・`checkPsi`）だけで、CAR と `(ψ̌_μ^†)^* = ψ̌_{M+1-μ}` を
+場に持たない。本ファイルは `CheckFermi` の**インスタンスを構成し**（`Ising2D.checkFermiOf`）、
+`(ψ̌_μ^†)^* = ψ̌_{M+1-μ}` を `CheckFermi` の添字で述べた `Ising2D.CheckFermi.hstar` と、それを使うエルミート性の補題を置く。
 
-`hstar`（`(ψ̌_μ^†)^* = ψ̌_{M+1-μ}`）だけは章 016 側に対応する定理が無かったので、
+`(ψ̌_μ^†)^* = ψ̌_{M+1-μ}` は章 016 側に対応する定理が無かったので、
 `Ising2D.checkZ_conjTranspose` / `checkY_conjTranspose`
 （`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimCheckQHermitian.lean`）と、係数の共役 `star_checkP` から
 本ファイルで証明する（`checkPsiDag_conjTranspose`）。`star_checkP` は人手 `check_number_operator_is_hermitian` (3) の
@@ -264,7 +263,7 @@ theorem star_checkP (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
 
 /-- **原文 `check_number_operator_is_hermitian` (3)**: `(ψ̌_μ^†)^* = ψ̌_{M+1-μ}`（人手の鎖 7 行）。
 
-`Ising2D.CheckFermi` の場 `hstar` を埋める補題である。
+`CheckFermi` の添字で述べた形は `Ising2D.CheckFermi.hstar`。
 4 行目は人手の準備 (f)（`\overline{β} = β`。`β = 1_ℂ/u` は Lean の `checkQ`）で、Lean では `star_checkQ` を引く。
 6 行目は人手の準備 (e)（`r_ℂ/d_ν = -α_ν`）を右辺から左辺へ当てる段で、Lean では `checkPPlus_eq_neg_checkP`（`ν` で）を引く。 -/
 theorem checkPsiDag_conjTranspose (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
@@ -291,41 +290,53 @@ theorem checkPsiDag_conjTranspose (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
     _ = checkPsi P.const M ((M : ℤ) + 1 - μ) := rfl
                                       -- 7 行目: `def_check_fermi`（`μ → ν`）
 
+/-! ## `CheckFermi` の `ψ̌` のエルミート性（原文 `check_number_operator_is_hermitian` (3)(4)） -/
+
+namespace CheckFermi
+
+variable (F : CheckFermi M)
+
+/-- **原文 `check_number_operator_is_hermitian` (3)** を `CheckFermi` の添字で述べたもの: `(ψ̌_μ^†)^* = ψ̌_{M+1-μ}`
+（`μ = finIndexToZZ M i`）。`cre i`・`ann i` は `def_check_fermi` の `ψ̌`（場 `cre_eq`・`ann_eq`）なので、`checkPsiDag_conjTranspose` の鎖そのものである。 -/
+theorem hstar (i : Fin M) : (F.cre i)ᴴ = F.ann i := by
+  rw [F.cre_eq, F.ann_eq]
+  exact checkPsiDag_conjTranspose F.P (Fin.pos i).ne' (finIndexToZZ M i)
+
+/-- `(ψ̌_{M+1-μ})^* = ψ̌_μ^†`（`CheckFermi.hstar` の帰結）。 -/
+theorem ann_conjTranspose (i : Fin M) : (F.ann i)ᴴ = F.cre i := by
+  rw [← F.hstar i, Matrix.conjTranspose_conjTranspose]
+
+/-- **原文 (4) 前半**: `ň_μ^* = ň_μ`。 -/
+theorem nOp_conjTranspose (i : Fin M) : (F.nOp i)ᴴ = F.nOp i := by
+  rw [nOp_def, Matrix.conjTranspose_mul, F.ann_conjTranspose, F.hstar, ← nOp_def]
+
+/-- `R_ν^{(ε(ν))}` はエルミート（`ň_ν^* = ň_ν` と `(I − ň_ν)^* = I − ň_ν`）。 -/
+theorem defFactor_conjTranspose (T : Finset (Fin M)) (ν : Fin M) : (F.defFactor T ν)ᴴ = F.defFactor T ν := by
+  by_cases h : ν ∈ T
+  · rw [F.defFactor_of_mem' h, F.nOp_conjTranspose]
+  · rw [F.defFactor_of_notMem' h, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, F.nOp_conjTranspose]
+
+/-- **原文 (4) 後半**: `Q̌_ε^* = Q̌_ε`（`Q̌_ε` の定義（冒頭）の積を開き、積の順の反転・各因子のエルミート性・因子の可換性を当てる）。 -/
+theorem Qproj_conjTranspose : ∀ {M : ℕ} (F : CheckFermi M) (T : Finset (Fin M)), (F.Qproj T)ᴴ = F.Qproj T
+  | 0, F, T => by rw [Qproj_zero, Matrix.conjTranspose_one]
+  | r + 1, F, T => by
+    rw [Qproj_succ]
+    exact finiteMatrixProduct_conjTranspose r _ (fun j => F.defFactor_conjTranspose T j)
+      (fun i j => F.defFactor_comm_of_commute_nOp T j i)
+
+end CheckFermi
+
 /-! ## `CheckFermi` のインスタンス -/
 
-/-- **章 016 から `Ising2D.CheckFermi` を構成する**（仮定は `M ≠ 0` だけ）。
+/-- **章 016 から `Ising2D.CheckFermi` を構成する**（場は `def_check_fermi` の `ψ̌` だけなので、仮定 `_hM` は使わない）。
 
 人手の添字 `μ` を写像の像 `finIndexToZZ M j`（`def_index_set_from_one_to_n`）として、`cre j` は `ψ̌_μ^†`、`ann j` は `ψ̌_{M+1-μ}` である
 （`EigenvalueProblem/EigenvectorOfMaxEigenvalue/CheckFermiInput.lean` の `CheckFermi` の添字づけと同じ）。 -/
-noncomputable def checkFermiOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) : CheckFermi M where
+noncomputable def checkFermiOf (P : IsingParam) {M : ℕ} (_hM : M ≠ 0) : CheckFermi M where
   cre j := checkPsiDag P.const M (finIndexToZZ M j)
   ann j := checkPsi P.const M ((M : ℤ) + 1 - finIndexToZZ M j)
   hcre j := ⟨P.const, finIndexToZZ M j, Or.inl rfl⟩
   hann j := ⟨P.const, (M : ℤ) + 1 - finIndexToZZ M j, Or.inr rfl⟩
-  acomm_cre_cre i j := by
-    have h := (checkPsi_car' P hM (checkIndex_checkIdx M i) (checkIndex_checkIdx M j)).1
-    simpa [acomm] using h
-  acomm_ann_ann i j := by
-    have hi : CheckIndex M ((M : ℤ) + 1 - finIndexToZZ M i) :=
-      checkIndex_conj (checkIndex_checkIdx M i)   -- `def_check_index_set` (2)
-    have hj : CheckIndex M ((M : ℤ) + 1 - finIndexToZZ M j) :=
-      checkIndex_conj (checkIndex_checkIdx M j)   -- `def_check_index_set` (2)
-    have h := (checkPsi_car' P hM hi hj).2.2
-    simpa [acomm] using h
-  acomm_cre_ann i j := by
-    have hj : CheckIndex M ((M : ℤ) + 1 - finIndexToZZ M j) :=
-      checkIndex_conj (checkIndex_checkIdx M j)   -- `def_check_index_set` (2)
-    have h := (checkPsi_car' P hM (checkIndex_checkIdx M i) hj).2.1
-    rw [acomm] at h
-    rw [h]
-    by_cases hij : i = j
-    · subst hij
-      rw [if_pos rfl, if_pos rfl, one_smul]
-    · have hne : ¬((M : ℤ) + 1 - finIndexToZZ M j = (M : ℤ) + 1 - finIndexToZZ M i) := by
-        intro hc
-        exact hij ((finIndexToZZ_bijective_onto_index_set M).1 _ _ (by omega)).symm
-      rw [if_neg hne, if_neg hij, zero_smul]
-  hstar j := checkPsiDag_conjTranspose P hM (finIndexToZZ M j)
   P := P
   cre_eq _ := rfl
   ann_eq _ := rfl

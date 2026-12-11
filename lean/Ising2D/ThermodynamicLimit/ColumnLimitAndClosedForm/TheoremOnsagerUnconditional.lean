@@ -4,9 +4,9 @@
 正本: `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts`
 （`closing_010_theorem_onsager_exact_solution`、ラベル **`onsager_exact_solution`**）
 
-挟み撃ち `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` を仮定に取らずに示すため、本ファイルは、`Ising2D.CheckFermi`（章 016）と
-`Ising2D.VPlusData`（章 015・017）を `Ising2D.checkFermiOf`（`ClaimCheckFermiFromDiagonalizationAndExponentialForm.lean`）と
-`Ising2D.vPlusDataOf`（`ClaimVPlusDataFromEigenvaluesOfVPlus.lean`）で構成し、具体的な `W` について
+挟み撃ち `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` を仮定に取らずに示すため、本ファイルは、`Ising2D.CheckFermi`（章 016）を
+`Ising2D.checkFermiOf`（`ClaimCheckFermiFromDiagonalizationAndExponentialForm.lean`）で構成し、`V^{(+)}` の固有値は
+`eigenvalues_of_V_plus` の具体版 `Ising2D.VPlus_mul_Qproj_checkFermiSetupOf`・`Ising2D.checkBigLambda_le_checkBigLambda_univ_of_K2_pos` から引いて、具体的な `W` について
 `c_+(M) = Λ^{(1/2)}_M`（`c_plus_eq_LambdaM_half_physical`。人手 `c_plus_equals_Lambda_half_integer` の準備・Step 0〜3 を
 補題ごとに述べる）と挟み撃ち（`rayleighSup_sandwich_LambdaM_physical`）を示して、仮定を一つも取らない版
 （`Ising2D.onsager_exact_solution_unconditional`）を立てる。
@@ -15,16 +15,14 @@
 
 | もとの仮定 | 何で埋めたか |
 | --- | --- |
-| `F : CheckFermi M`（`ψ̌` の CAR と `(ψ̌_μ^†)^* = ψ̌_{M+1-μ}`） | `Ising2D.checkFermiOf`（章 016 `checkPsi_car'` ＋ 本セッションの `checkPsiDag_conjTranspose`） |
-| `D.hV`（`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`） | `Ising2D.vPlusDataOf`（章 016 `VPlus_eq_smul_checkVprime_of_dual` ＋ 章 017 `constant_c_value_even_sector`） |
-| `D.C > 0`、`D.C = (2 sinh 2K_2)^{M/2}` | 同上（`C` は構成で `(2 sinh 2K_2)^{M/2}` に確定する） |
-| `D.gam μ > 0`（`γ(θ̃_μ) > 0`） | 章 017 `Ising2D.gammaFn_thetaTilde_pos`（無条件） |
+| `F : CheckFermi M`（`ψ̌` と `Q̌_ε`） | `Ising2D.checkFermiOf`（場は `def_check_fermi` の `ψ̌`） |
+| `D.hV`（`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`）と `Λ̌_ε ≤ Λ̌_max` | `eigenvalues_of_V_plus` (1)(2) の具体版 `Ising2D.VPlus_mul_Qproj_checkFermiSetupOf`・`Ising2D.checkBigLambda_le_checkBigLambda_univ_of_K2_pos`（`Q̌_ε` は `checkFermiOf_Qproj_eq` で運ぶ） |
 | `Λ̌_max = Λ^{(1/2)}_M` | `checkBigLambda_univ_eq_LambdaM` で、章 017 の最大固有値の表示を章 012 の代表点の和へ直す |
 | `hdual`（双対関係 `c_2 s_2^* = c_2^*`） | `IsingParam.K2star := Kstar K2`（人手 `def_second_dual_coupling_constant`）とし、`IsingParam.c2_mul_s2star_eq_c2star`（人手 `duality_c2_star_eq_s2_star_c2`、`EigenvalueProblem/ReductionToATheta/ClaimDualityC2StarEqS2StarC2.lean`）で証明 |
 | `htr`（`tr(εV^{(+)}) > 0`）と `hM`（`M ≠ 0`） | `max_eigenvector_in_even_sector` (4) の具体版 `Ising2D.max_eigenvector_in_even_sector`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/TheoremMaxEigenvectorInEvenSector.lean`）を、本文の `c_plus_equals_Lambda_half_integer` Step 2 が引く形で `exists_even_unit_real_max_eigenvector` が引く。`M ≠ 0` は `2 ≤ M` から出す |
 | `hWpos`（具体的な `W` の成分が正） | Step 2 の `c_le_twice_c_plus_physical` が人手 `W_real_has_positive_entries`（`Ising2D.W_real_has_positive_entries`）を引く |
 | `hWcomm`（`ε` と具体的な `W` の可換性） | Step 2 の `c_le_twice_c_plus_physical` が引く `W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice` が、`epsilon_real_commutes_with_W_real` を通して可換性を使う（複素行列の `εW = Wε` は人手 `epsilon_commutes_with_W` の具体版 `Ising2D.epsilon_commute_physicalSymTransferC`） |
-| `bridge`（章 011 の実行列 `W` と `V^{(+)}` の橋渡し）と `hW`（`bridge.W` が具体的な `W` であること） | 要らない。`c_plus_eq_LambdaM_half_physical` は具体的な `W`（`physicalSymTransferR`）と `vPlusDataOf` の `V^{(+)}` について Step 0〜3 を直接述べる |
+| `bridge`（章 011 の実行列 `W` と `V^{(+)}` の橋渡し）と `hW`（`bridge.W` が具体的な `W` であること） | 要らない。`c_plus_eq_LambdaM_half_physical` は具体的な `W`（`physicalSymTransferR`）と `V^{(+)}`（`VPlus`）について Step 0〜3 を直接述べる |
 
 ## 残った仮定
 
@@ -199,20 +197,27 @@ theorem sum_finsets_vector_apply {N r : ℕ} (v : Finset (Fin (r + 1)) → Conf 
 theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 ≤ r + 1)
     {x : Conf (r + 1) → ℝ} (hx : epsilonR (r + 1) *ᵥ x = x) (hn : vecNormSq x = 1) :
     x ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ x
-      ≤ (vPlusDataOf P (Nat.succ_ne_zero r)).lamMax := by
-  set D := vPlusDataOf P (Nat.succ_ne_zero r) with hD
+      ≤ checkBigLambda (checkFermiSetupOf P (Nat.succ_ne_zero r))
+          (fun i => gammaTilde P (r + 1) i.1) (Real.sinh (2 * P.K2)) Finset.univ := by
+  set Fs := checkFermiSetupOf P (Nat.succ_ne_zero r) with hFs
+  set V := VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) with hVdef
+  -- `Λ̌_ε`（添字 `ε` は `Fin (r+1)` の部分集合を `CheckIdx` へ運んだもの）と `Λ̌_max = Λ̌_{(1,…,1)}`
+  set L : Finset (Fin (r + 1)) → ℝ := fun T => checkBigLambda Fs (fun i => gammaTilde P (r + 1) i.1)
+    (Real.sinh (2 * P.K2)) (T.map (finCheckIdxEquiv (r + 1)).toEmbedding) with hLdef
+  set Lmax := checkBigLambda Fs (fun i => gammaTilde P (r + 1) i.1) (Real.sinh (2 * P.K2)) Finset.univ
+    with hLmax
   -- 準備 1: `ε_ℝx = x` なら `u = ι(x) ∈ 𝓕^{(+)}`（`epsilon_real_fixed_vector_iff_inclusion_in_even_eigenvectors`）
   have hu : epsilon (r + 1) *ᵥ cvec x = cvec x :=
     (epsilonR_mulVec_eq_self_iff_cvec_mem_evenEigenvectors r (by omega) x).1 hx
   -- Step 0: `Wu = V^{(+)}u`
-  have hWV : physicalSymTransferC (r + 1) P.K1 P.K2 *ᵥ cvec x = D.V *ᵥ cvec x :=
+  have hWV : physicalSymTransferC (r + 1) P.K1 P.K2 *ᵥ cvec x = V *ᵥ cvec x :=
     physicalSymTransferC_mulVec_eq_VPlus_mulVec P hM2 hu
   -- `∑_ε Q̌_ε = I`（`check_joint_eigenspace_decomposition` (2)）と `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε`（`eigenvalues_of_V_plus` (1)）
-  have hV : D.V *ᵥ cvec x
-      = ∑ T : Finset (Fin (r + 1)), ((checkLambda D.C D.gam T : ℝ) : ℂ) • ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) := by
-    conv_lhs => rw [show D.V = D.V * 1 from (mul_one _).symm, ← (checkFermiOf P (Nat.succ_ne_zero r)).sum_Qproj]
+  have hV : V *ᵥ cvec x
+      = ∑ T : Finset (Fin (r + 1)), ((L T : ℝ) : ℂ) • ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) := by
+    conv_lhs => rw [show V = V * 1 from (mul_one _).symm, ← (checkFermiOf P (Nat.succ_ne_zero r)).sum_Qproj]
     rw [Finset.mul_sum, Matrix.sum_mulVec]
-    exact Finset.sum_congr rfl fun T _ => by rw [D.V_mul_Qproj T, Matrix.smul_mulVec]
+    exact Finset.sum_congr rfl fun T _ => by rw [checkFermiOf_Qproj_eq P T, (VPlus_mul_Qproj_checkFermiSetupOf P _ _).1, Matrix.smul_mulVec]
   -- `u = Σ_ε Q̌_ε u`（`check_joint_eigenspace_decomposition` (2)）
   have hu_sum : cvec x = ∑ T : Finset (Fin (r + 1)), (checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x :=
     calc cvec x
@@ -228,8 +233,8 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
     fun k => by
       conv_lhs => rw [hu_sum]
       exact sum_finsets_vector_apply _ k
-  have hVk : ∀ k, (D.V *ᵥ cvec x) k
-      = ∑ T : Finset (Fin (r + 1)), ((checkLambda D.C D.gam T : ℝ) : ℂ) * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
+  have hVk : ∀ k, (V *ᵥ cvec x) k
+      = ∑ T : Finset (Fin (r + 1)), ((L T : ℝ) : ℂ) * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
     fun k => by
       rw [hV]
       exact sum_finsets_vector_apply _ k
@@ -260,60 +265,60 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
   -- `(x^⊤W_ℝx)_ℂ = u^*Wu = u^*V^{(+)}u = ∑_ε Λ̌_ε ‖Q̌_εu‖²`（準備 2 と実数の埋め込みの単射性）
   have hquad : x ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ x
       = ∑ T : Finset (Fin (r + 1)),
-          checkLambda D.C D.gam T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) := by
+          L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) := by
     have hC : ((x ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ x : ℝ) : ℂ)
         = ((∑ T : Finset (Fin (r + 1)),
-            checkLambda D.C D.gam T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) := by
+            L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) := by
       calc ((x ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ x : ℝ) : ℂ)
           = star (cvec x) ⬝ᵥ (physicalSymTransferC (r + 1) P.K1 P.K2 *ᵥ cvec x) := ofReal_quad_physicalSymTransferR P x
                                       -- 準備 2
         _ = ∑ k, star (cvec x) k * (physicalSymTransferC (r + 1) P.K1 P.K2 *ᵥ cvec x) k := rfl
                                       -- 準備 3
-        _ = ∑ k, star (cvec x) k * (D.V *ᵥ cvec x) k := by rw [hWV]
+        _ = ∑ k, star (cvec x) k * (V *ᵥ cvec x) k := by rw [hWV]
                                       -- `u ∈ 𝓕^{(+)}` と Step 0
         _ = ∑ k, star (cvec x) k * ∑ T : Finset (Fin (r + 1)),
-              ((checkLambda D.C D.gam T : ℝ) : ℂ) * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
+              ((L T : ℝ) : ℂ) * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
             Finset.sum_congr rfl fun k _ => by rw [hVk k]
                                       -- 直前の成分の式
         _ = ∑ k, ∑ T : Finset (Fin (r + 1)),
-              ((checkLambda D.C D.gam T : ℝ) : ℂ) * (star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) :=
+              ((L T : ℝ) : ℂ) * (star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) :=
             Finset.sum_congr rfl fun k _ => by
               rw [Finset.mul_sum]
               exact Finset.sum_congr rfl fun T _ => by ring
                                       -- `ℂ` の分配律・交換律・結合律
         _ = ∑ T : Finset (Fin (r + 1)), ∑ k,
-              ((checkLambda D.C D.gam T : ℝ) : ℂ) * (star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) :=
+              ((L T : ℝ) : ℂ) * (star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) :=
             Finset.sum_comm           -- 有限個の複素数の和の順序の入れ替え
         _ = ∑ T : Finset (Fin (r + 1)),
-              ((checkLambda D.C D.gam T : ℝ) : ℂ) * ∑ k, star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
+              ((L T : ℝ) : ℂ) * ∑ k, star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=
             Finset.sum_congr rfl fun T _ => (Finset.mul_sum _ _ _).symm
                                       -- `ℂ` の分配律
         _ = ∑ T : Finset (Fin (r + 1)),
-              ((checkLambda D.C D.gam T : ℝ) : ℂ) * (star (cvec x) ⬝ᵥ ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x)) := rfl
+              ((L T : ℝ) : ℂ) * (star (cvec x) ⬝ᵥ ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x)) := rfl
                                       -- 準備 3（`A → Q̌_ε`）
-        _ = ∑ T : Finset (Fin (r + 1)), ((checkLambda D.C D.gam T : ℝ) : ℂ) *
+        _ = ∑ T : Finset (Fin (r + 1)), ((L T : ℝ) : ℂ) *
               ((∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) : ℝ) : ℂ) :=
             Finset.sum_congr rfl fun T _ => by
               rw [(checkFermiOf P (Nat.succ_ne_zero r)).star_dotProduct_Qproj_mulVec T (cvec x)]
                                       -- `check_number_operator_is_hermitian` の (4) に続く式
         _ = ∑ T : Finset (Fin (r + 1)),
-              ((checkLambda D.C D.gam T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) :=
+              ((L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) :=
             Finset.sum_congr rfl fun T _ => (Complex.ofReal_mul _ _).symm
                                       -- `real_inclusion_preserves_product`
         _ = ((∑ T : Finset (Fin (r + 1)),
-              checkLambda D.C D.gam T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) :=
+              L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) :=
             (Complex.ofReal_sum _ _).symm
                                       -- `real_inclusion_preserves_sum_over_binary_words`
     exact_mod_cast hC
   rw [hquad]
   -- `Λ̌_ε ≤ Λ̌_max`（`eigenvalues_of_V_plus` (2)）
   calc ∑ T : Finset (Fin (r + 1)),
-        checkLambda D.C D.gam T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k))
+        L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k))
       ≤ ∑ T : Finset (Fin (r + 1)),
-          D.lamMax * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) :=
-        Finset.sum_le_sum fun T _ => mul_le_mul_of_nonneg_right (D.checkLambda_le_lamMax T)
+          Lmax * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) :=
+        Finset.sum_le_sum fun T _ => mul_le_mul_of_nonneg_right ((checkBigLambda_le_checkBigLambda_univ_of_K2_pos Fs P _ (fun _ => rfl) _))
           (Finset.sum_nonneg fun k _ => Complex.normSq_nonneg _)
-    _ = D.lamMax := by rw [← Finset.mul_sum, hsum, hn, mul_one]
+    _ = Lmax := by rw [← Finset.mul_sum, hsum, hn, mul_one]
 
 /-- **人手 `c_plus_equals_Lambda_half_integer` の Step 2 と Step 3**: `ε_ℝx_0 = x_0`、`‖x_0‖ = 1`、
 `x_0^⊤W_ℝx_0 = Λ̌_max` を満たす実ベクトル `x_0` がある。 -/
@@ -342,7 +347,7 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
   -- `max_eigenvector_in_even_sector` (4): `im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`
   have hEven : ∀ z : Conf (r + 1) → ℂ,
       epsilon (r + 1) *ᵥ (F.Qproj Finset.univ *ᵥ z) = F.Qproj Finset.univ *ᵥ z :=
-    (max_eigenvector_in_even_sector P hM2).2.2.2.1
+    fun z => (max_eigenvector_in_even_sector P hM2).2.2.2.2.2 ⟨z, rfl⟩
   -- `im Q̌_{(1,…,1)}` は 1 次元で、その生成元 `q ≠ 0` をとる（`check_joint_eigenspace_decomposition` (4)）
   obtain ⟨q, hq0, ⟨x1, hx1⟩, hspan⟩ :=
     F.exists_Qproj_spanning_vector (Finset.univ : Finset (Fin (r + 1)))
@@ -438,23 +443,10 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
 
 /-- **人手 `c_plus_equals_Lambda_half_integer`**（`c_between_Lambda_half_and_twice_Lambda_half` の Step 1 と
 `c_plus_value_c_sandwich_and_double_limit_of_log_Z` の (1) が引く）:
-`c_+(M_col) = Λ^{(1/2)}_{M_col}`。仮定は `M_col ≥ 2` だけ。`Λ̌_max` は `vPlusDataOf` の `lamMax`。 -/
+`c_+(M_col) = Λ^{(1/2)}_{M_col}`。仮定は `M_col ≥ 2` だけ。`Λ̌_max` は `Λ̌_{(1,…,1)}`（`checkBigLambda … Finset.univ`）。 -/
 theorem c_plus_eq_LambdaM_half_physical (P : IsingParam) {M : ℕ} (hM2 : 2 ≤ M) :
     evenSectorRayleighSup (physicalSymTransferR M P.K1 P.K2) (epsilonR M) = LambdaM P (1 / 2) M := by
   obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
-  -- `Λ̌_max = Λ̌_{(1,…,1)}`（`eigenvalues_of_V_plus` (2)）
-  have hcheck : (vPlusDataOf P (Nat.succ_ne_zero r)).lamMax
-      = checkBigLambda (checkFermiSetupOf P (Nat.succ_ne_zero r)) (fun i => gammaTilde P (r + 1) i.1)
-          (Real.sinh (2 * P.K2)) Finset.univ := by
-    rw [VPlusData.lamMax, checkBigLambda_max_eq]
-    unfold checkLambda
-    rw [vPlusDataOf_C, vPlusDataOf_gam]
-    congr 2
-    rw [Finset.mul_sum]
-    exact Finset.sum_congr rfl fun j _ => by
-      simp only [Finset.mem_univ, if_true]
-      change checkGam P (r + 1) j * (1 - 1 / 2) = 1 / 2 * checkGam P (r + 1) j
-      ring
   obtain ⟨x0, hx0ε, hx0n, hx0q⟩ := exists_even_unit_real_max_eigenvector P hM2
   calc evenSectorRayleighSup (physicalSymTransferR (r + 1) P.K1 P.K2) (epsilonR (r + 1))
       = checkBigLambda (checkFermiSetupOf P (Nat.succ_ne_zero r)) (fun i => gammaTilde P (r + 1) i.1)
@@ -463,7 +455,6 @@ theorem c_plus_eq_LambdaM_half_physical (P : IsingParam) {M : ℕ} (hM2 : 2 ≤ 
         · -- Step 1: 上限は `Λ̌_max` 以下
           refine csSup_le ⟨_, ⟨x0, hx0ε, vecNorm_eq_one_of_vecNormSq_eq_one hx0n, rfl⟩⟩ ?_
           rintro _ ⟨x, hxs, hxn, rfl⟩
-          rw [← hcheck]
           exact quad_physicalSymTransferR_le_lamMax P hM2 hxs (vecNormSq_eq_one_of_vecNorm_eq_one hxn)
         · -- Step 2・3: `x_0` が `Λ̌_max` を与える
           rw [← hx0q]
@@ -521,7 +512,7 @@ theorem onsager_exact_solution_unconditional (P : IsingParam) :
           atTop
           (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
             + 1 / (4 * Real.pi) * ∫ θ in (0 : ℝ)..(2 * Real.pi), gammaFn P θ)) :=
-  ⟨fun _ hm => onsager_limit_in_N_row_physical P.K1_pos P.K2_pos hm,
+  ⟨fun _ hm => (onsager_limit_in_N_row_physical P.K1_pos P.K2_pos hm).1,
     onsager_limit_in_M P (cM := fun m => rayleighSup (physicalSymTransferR m P.K1 P.K2))
       (fun _ hm => rayleighSup_sandwich_LambdaM_physical P hm)⟩
 

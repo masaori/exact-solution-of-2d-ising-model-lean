@@ -376,7 +376,8 @@ theorem trace_power_upper_bound {n : ℕ} (_hn : 1 ≤ n) :
           (hd ▸ power_of_two_in_integers_is_at_least_one M) (c ^ n)
                                                                             -- `finite_sum_of_constant_real_number`（`m → d ∈ ℤ_{≥1}`, `r → c^n`）
     _ = ((((2 ^ M : ℕ) : ℤ)) : ℝ) * c ^ n := by rw [hd]                     -- `d := 2_ℤ^{M_col}`
-    _ = ((2 ^ M : ℕ) : ℝ) * c ^ n := by rw [inclusion_zz_to_rr_of_natCast]  -- `ι` の `Int.cast` の形を `Nat.cast` の形へ（Lean だけの読み替えの段）
+    _ = (((2 : ℤ) ^ M : ℤ) : ℝ) * c ^ n := by rw [Nat.cast_pow, Nat.cast_ofNat]
+                                                                            -- `ℕ` の冪 `2^M` を `ℤ` の冪 `2_ℤ^M` へ（Lean だけの読み替えの段）
     _ = 2 ^ M * c ^ n := by rw [inclusion_zz_to_rr_of_power_of_two M]       -- `inclusion_zz_to_rr_of_power_of_two`（`M → M_col`）
 
 end General

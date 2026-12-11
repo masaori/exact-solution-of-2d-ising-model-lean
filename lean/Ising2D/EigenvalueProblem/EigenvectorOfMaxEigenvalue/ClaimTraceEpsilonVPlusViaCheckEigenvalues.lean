@@ -95,7 +95,7 @@ theorem star_ofReal_self (r : ℝ) : star ((r : ℝ) : ℂ) = ((r : ℝ) : ℂ) 
 /-- **章「V^{(+)} の固有値」から受け取る入力**。`V^{(+)}`・`(2 sinh 2K_2)^{M/2}`・`γ(θ̃_μ)` を結合定数 `P` で定め、
 `eigenvalues_of_V_plus` の具体版を当てるのに要る `ψ̌` の組 `Fs`（添字 `𝓜̌ = CheckIdx M`）と `V^{(+)} = cV̌'` を持つ。
 `V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε` と `Λ̌_ε ≤ Λ̌_{(1,…,1)}` は欄ではなく、`eigenvalues_of_V_plus` (1)・(2) の具体版から
-`VPlusData.V_mul_Qproj`・`VPlusData.checkLambda_le_lamMax` で出す。 -/
+`VPlusData.V_mul_Qproj` と `eigenvalues_of_V_plus` (2) の具体版で出す。 -/
 structure VPlusData (M : ℕ) (F : CheckFermi M) where
   /-- `V^{(+)}` -/
   V : TensorPow M
@@ -173,24 +173,6 @@ theorem V_mul_Qproj (T : Finset (Fin M)) :
                                                         -- `eigenvalues_of_V_plus` (1) の `V^{(+)}Q̌_ε = (Λ̌_ε)_ℂQ̌_ε`
     _ = ((checkLambda D.C D.gam T : ℝ) : ℂ) • F.Qproj T := by
         rw [D.checkBigLambda_eq_checkLambda T, ← D.hQ T] -- 運ぶ段（二つの `Λ̌_ε`・`Q̌_ε` を戻す）
-
-/-- `Λ̌_{max} = Λ̌_{(1,…,1)}`。 -/
-noncomputable def lamMax : ℝ := checkLambda D.C D.gam (Finset.univ : Finset (Fin M))
-
-/-- `Λ̌_ε ≤ Λ̌_{(1,…,1)}`。2 段目が主の宣言 `eigenvalues_of_V_plus` から取り出す (2) の大小の比較（`checkBigLambda_le_checkBigLambda_univ`）で、
-ほかの段は二つの `Λ̌_ε` の付け替え（`checkBigLambda_eq_checkLambda`）と `e((1,…,1)) = (1,…,1)`（運ぶ段）である。 -/
-theorem checkLambda_le_lamMax (T : Finset (Fin M)) : checkLambda D.C D.gam T ≤ D.lamMax :=
-  calc checkLambda D.C D.gam T
-      = checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1) (Real.sinh (2 * D.P.K2))
-          (T.map (finCheckIdxEquiv M).toEmbedding) := (D.checkBigLambda_eq_checkLambda T).symm
-    _ ≤ checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1) (Real.sinh (2 * D.P.K2)) Finset.univ :=
-        ((eigenvalues_of_V_plus D.Fs D.P (fun i => gammaTilde D.P M i.1) (fun _ => rfl) (star_ofReal_self D.P.K1)
-          (star_ofReal_self D.P.K2star) D.s2_pos D.hVc).2.2.1 _).2
-                                                        -- `eigenvalues_of_V_plus` (2) の大小の比較
-    _ = checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1) (Real.sinh (2 * D.P.K2))
-          ((Finset.univ : Finset (Fin M)).map (finCheckIdxEquiv M).toEmbedding) := by
-        rw [Finset.map_univ_equiv]
-    _ = D.lamMax := D.checkBigLambda_eq_checkLambda Finset.univ
 
 /-! ## Step 1: トレースの分解 -/
 

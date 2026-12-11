@@ -99,7 +99,9 @@ theorem VprimeUnits_val (g : CheckIdx M → ℝ) :
 theorem VprimeUnits_inv (g : CheckIdx M → ℝ) :
     (((F.VprimeUnits g)⁻¹ : (TensorPow M)ˣ) : TensorPow M)
       = F.Vprime (fun i => -(g i)) := by
-  rw [VprimeUnits, matExpUnits_inv, Vprime, F.Xop_neg g]
+  change matExp (-F.Xop g) = F.Vprime (fun i => -(g i))
+                                                        -- `def_check_Vprime` (2): `(V̌')^{-1} = exp(-X̌)`（単元 `VprimeUnits` の逆元）
+  rw [Vprime, F.Xop_neg g]                              -- `exp(-X̌)` を `ǧ ↦ -ǧ` の `V̌'` の形へ（運ぶ段。人手の行は無い）
 
 /-- **原文 `eigenvalues_of_inverse_of_check_Vprime`** の 11 行の鎖:
 `(V̌')^{-1}Q̌_ε = (V̌')^{-1}(1_ℂQ̌_ε) = (V̌')^{-1}((exp 0)_ℂQ̌_ε) = (V̌')^{-1}((exp(−ǧ+ǧ))_ℂQ̌_ε)
@@ -504,7 +506,7 @@ theorem trace_Vprime_inv (g : CheckIdx M → ℝ) :
 
 /-- **原文 `trace_of_check_Vprime` Step 4 の各 `μ` の 3 行の鎖**:
 `2cosh(γ(θ̃_μ)/2) ≥ 2·1 = 2 > 0`（人手の `γ(θ̃_μ)` が Lean の `x`）。3 段は人手の 3 行と 1 対 1 である。
-鎖が要るのは `γ(θ̃_μ)/2 ∈ ℝ` だけで、正値性は使わない（`x` は任意の実数でよい）。 -/
+人手は鎖の前に `gamma_theta_tilde_mu_positive` で `γ(θ̃_μ) ∈ ℝ_{>0}` を述べるが、鎖はその正値性を使わない（`x` は任意の実数でよい）。 -/
 theorem two_cosh_half_step4 (x : ℝ) : 2 * Real.cosh (x / 2) > 0 :=
   calc 2 * Real.cosh (x / 2)
       ≥ 2 * 1 := mul_le_mul_of_nonneg_left (cosh_at_least_one (x / 2)) two_pos.le

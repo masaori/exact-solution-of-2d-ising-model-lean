@@ -5,7 +5,7 @@
 （`structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts` の
 `evensector_003a_definition_check_index_set`）
 
-**必要十分版は無い。** この主張は整数の不等式だけを
+**必要十分版は無い。** この主張は整数の不等式と `θ~_μ = 2π(μ-1/2)/M` という実数の値だけを
 扱っており、取り払える構造が残っていない（環・体・加群のどれも登場しない）。
 必要十分版で得られる知見（何が本質的か）は「添字を `{1,…,M}` に絞ると
 合同式 `μ+ν ≡ 1 (mod M)` が等式 `ν = M+1-μ` に落ちる」ことだが、
@@ -15,12 +15,7 @@
 
   `𝓜̌ := {1, 2, …, M} ⊂ ℤ`
 
-と、後で繰り返し使う性質 (2)(5)。
-
-本文の (1)・(3)・(4) は、本文のどこからも根拠として引かれないので参照用ノート
-`structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した。その形式化の記録は
-`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimThetaTildeRangeOfCheckIndex.lean`（(1) の後半）と
-`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimCheckIndexDistinctAnglesAndSelfConjugateUnused.lean`（(1) の前半・(3)・(4)）。
+と、後で繰り返し使う 5 つの性質 (1)〜(5)。
 
 ## 形式化の方針
 
@@ -36,12 +31,81 @@ variable {M : ℕ}
 /-- **原文の `μ ∈ 𝓜̌ = {1,…,M}`**。 -/
 def CheckIndex (M : ℕ) (μ : ℤ) : Prop := 1 ≤ μ ∧ μ ≤ (M : ℤ)
 
-/-! ## (2) 共役添字の閉性 -/
+/-! ## (1) 相異なる `M` 個の運動量 -/
 
-/-- **(2)**: `μ ∈ 𝓜̌ ⟹ M+1-μ ∈ 𝓜̌`。 -/
-theorem checkIndex_conj {μ : ℤ} (hμ : CheckIndex M μ) : CheckIndex M ((M : ℤ) + 1 - μ) := by
-  obtain ⟨h1, h2⟩ := hμ
-  exact ⟨by omega, by omega⟩
+/-- 原文の `θ~_ν - θ~_μ = (2π/M)(ν - μ)`。 -/
+theorem thetaTilde_sub (M : ℕ) (μ ν : ℤ) :
+    thetaTilde M ν - thetaTilde M μ = 2 * Real.pi * ((ν : ℝ) - (μ : ℝ)) / M := by
+  -- Lean だけの段: `θ~` の分母の像 `ι_{ℕ→ℤ}(M)` を Lean の `Nat.cast` へ移す
+  rw [thetaTilde, thetaTilde, inclusionNNtoZZ_eq_natCast, Int.cast_natCast]
+  ring
+
+/-- **(1) 前半**: `μ ≠ ν` なら `θ~_μ ≠ θ~_ν`（`μ, ν ∈ ℤ` 全体で成り立つ）。 -/
+theorem thetaTilde_ne (hM : M ≠ 0) {μ ν : ℤ} (h : μ ≠ ν) :
+    thetaTilde M μ ≠ thetaTilde M ν := by
+  have hMR : (0 : ℝ) < (M : ℝ) := by
+    exact_mod_cast Nat.pos_of_ne_zero hM
+  intro heq
+  have hsub : 2 * Real.pi * ((ν : ℝ) - (μ : ℝ)) / M = 0 := by
+    rw [← thetaTilde_sub, heq, sub_self]
+  have hne : ((ν : ℝ) - (μ : ℝ)) ≠ 0 := by
+    intro h0
+    exact h (by exact_mod_cast (sub_eq_zero.1 h0).symm)
+  have hnum : 2 * Real.pi * ((ν : ℝ) - (μ : ℝ)) = 0 :=
+    (div_eq_zero_iff.1 hsub).resolve_right hMR.ne'
+  rcases mul_eq_zero.1 hnum with h1 | h1
+  · rcases mul_eq_zero.1 h1 with h2 | h2
+    · norm_num at h2
+    · exact Real.pi_ne_zero h2
+  · exact hne h1
+
+/-- **(1) 後半**: `μ ∈ 𝓜̌` なら `0 < θ~_μ < 2π`。 -/
+theorem thetaTilde_pos (hM : M ≠ 0) {μ : ℤ} (hμ : CheckIndex M μ) : 0 < thetaTilde M μ := by
+  have hMR : (0 : ℝ) < (M : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hM
+  have h1 : (1 : ℝ) ≤ (μ : ℝ) := by exact_mod_cast hμ.1
+  have hpi : 0 < Real.pi := Real.pi_pos
+  -- Lean だけの段: `θ~` の分母の像 `ι_{ℕ→ℤ}(M)` を Lean の `Nat.cast` へ移す
+  rw [thetaTilde, inclusionNNtoZZ_eq_natCast, Int.cast_natCast]
+  apply div_pos _ hMR
+  nlinarith
+
+/-- **(1) 後半**: `μ ∈ 𝓜̌` なら `θ~_μ < 2π`。 -/
+theorem thetaTilde_lt_two_pi (hM : M ≠ 0) {μ : ℤ} (hμ : CheckIndex M μ) :
+    thetaTilde M μ < 2 * Real.pi := by
+  have hMR : (0 : ℝ) < (M : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hM
+  have h2 : (μ : ℝ) ≤ (M : ℝ) := by exact_mod_cast hμ.2
+  have hpi : 0 < Real.pi := Real.pi_pos
+  -- Lean だけの段: `θ~` の分母の像 `ι_{ℕ→ℤ}(M)` を Lean の `Nat.cast` へ移す
+  rw [thetaTilde, inclusionNNtoZZ_eq_natCast, Int.cast_natCast, div_lt_iff₀ hMR]
+  nlinarith
+
+/-! ## (2) 共役添字の閉性
+
+本文の (2) `μ ∈ 𝓜̌ ⟹ M+1-μ ∈ 𝓜̌` は、本文では `def_check_Vprime` (1)・`check_number_operator_is_hermitian` (2) が
+`ψ̌_{M+1-μ}`・`Y̌_{M+1-μ}` が定義されていることの根拠に引く。Lean の `checkPsi`・`checkY` は `ℤ` の全ての添字で定まるので、
+その根拠は Lean の証明には現れず、(2) の具体版は置かない。 -/
+
+/-! ## (3) 共役添字の言い換え -/
+
+/-- **(3)**: `(M+1-μ) - (1-μ) = M`、すなわち `1-μ ≡ M+1-μ (mod M)`。 -/
+theorem conj_index_sub (M : ℕ) (μ : ℤ) : ((M : ℤ) + 1 - μ) - (1 - μ) = (M : ℤ) := by ring
+
+/-! ## (4) 自己共役点 -/
+
+/-- **(4) 前半**: `M+1-μ = μ ⟺ 2μ = M+1`（`μ ∈ ℤ` なので `M` は奇数でなければならない）。 -/
+theorem conj_index_self_iff (M : ℕ) (μ : ℤ) : (M : ℤ) + 1 - μ = μ ↔ 2 * μ = (M : ℤ) + 1 := by
+  omega
+
+/-- **(4) 後半**: 自己共役点では `θ~_μ = π`。 -/
+theorem thetaTilde_of_self_conj (hM : M ≠ 0) {μ : ℤ} (h : 2 * μ = (M : ℤ) + 1) :
+    thetaTilde M μ = Real.pi := by
+  have hMR : (M : ℝ) ≠ 0 := by
+    exact_mod_cast Nat.cast_ne_zero.mpr hM
+  have hR : 2 * (μ : ℝ) = (M : ℝ) + 1 := by exact_mod_cast h
+  -- Lean だけの段: `θ~` の分母の像 `ι_{ℕ→ℤ}(M)` を Lean の `Nat.cast` へ移す
+  rw [thetaTilde, inclusionNNtoZZ_eq_natCast, Int.cast_natCast]
+  field_simp
+  linarith
 
 /-! ## (5) 対の判定（合同式が消える） -/
 

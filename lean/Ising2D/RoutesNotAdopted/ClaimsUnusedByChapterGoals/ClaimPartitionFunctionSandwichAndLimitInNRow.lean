@@ -67,7 +67,7 @@ theorem partition_function_sandwich_and_limit_in_N_row {K1 K2 : ℝ} (hK1 : 0 < 
   -- (2): 人手の証明の「`limit_of_log_Z_in_N_row` そのもの」（`onsager_limit_in_N_row_physical`）
   have h2 : Tendsto (fun Nrow : ℕ => 1 / ((M : ℝ) * Nrow) * Real.log (partitionFunction Nrow M K1 K2))
       atTop (𝓝 (1 / (M : ℝ) * Real.log (rayleighSup (physicalSymTransferR M K1 K2)))) :=
-    onsager_limit_in_N_row_physical hK1 hK2 hM
+    (onsager_limit_in_N_row_physical hK1 hK2 hM).1
   exact ⟨hc, h1, h2⟩
 
 end Ising2D

@@ -34,9 +34,11 @@ theorem finite_sum_of_constant_real_number_of_necSuf (m : ℕ) (r : ℝ) :
   rw [inclusion_zz_to_rr_of_natCast]
   exact NecSuf.sum_const_fin' m r
 
-/-- `inclusion_zz_to_rr_of_power_of_two` を `NecSuf.cast_two_pow'` の `R := ℝ` として得る。 -/
-theorem inclusion_zz_to_rr_of_power_of_two_of_necSuf (M : ℕ) : ((2 ^ M : ℕ) : ℝ) = (2 : ℝ) ^ M :=
-  NecSuf.cast_two_pow' (R := ℝ) M
+/-- `inclusion_zz_to_rr_of_power_of_two` を `NecSuf.cast_two_pow'` の `R := ℝ` として得る
+（具体版の主張の `ℤ` の冪 `2_ℤ^M` と `Int.cast` の形へは、`2_ℤ^M = ι_{ℕ→ℤ}(2^M)` と `Int.cast_natCast` で移す）。 -/
+theorem inclusion_zz_to_rr_of_power_of_two_of_necSuf (M : ℕ) : (((2 : ℤ) ^ M : ℤ) : ℝ) = (2 : ℝ) ^ M := by
+  rw [show ((2 : ℤ) ^ M) = ((2 ^ M : ℕ) : ℤ) by norm_cast, Int.cast_natCast]
+  exact NecSuf.cast_two_pow' (R := ℝ) M
 
 /-- `power_of_two_in_integers_is_at_least_one` を `NecSuf.one_le_two_pow'` の `R := ℕ` として得る。 -/
 theorem power_of_two_in_integers_is_at_least_one_of_necSuf (M : ℕ) : 1 ≤ 2 ^ M :=

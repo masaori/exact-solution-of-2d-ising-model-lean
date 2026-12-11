@@ -9,6 +9,7 @@
 `∧` で束ねる。本文で `eigenvalues_of_V_plus` を引く証明の具体版は、この宣言から要る部分を取り出す。
 -/
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimEveryEigenvalueOfVPlusIsCheckLambda
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSecondTransferMatrixPauliForm
 
 namespace Ising2D
 
@@ -46,5 +47,16 @@ theorem eigenvalues_of_V_plus (F : CheckFermiSetup M) (P : IsingParam) (g : Chec
   intro lam hM hlam
   obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
   exact exists_checkBigLambda_eq_of_eigenvalue F g hK1 hK2 hs2 hVeq hlam
+
+/-- **原文 `eigenvalues_of_V_plus` (2) の `Λ̌_ε ≤ Λ̌_{(1,…,1)}` を、本文の設定 `s_2 = sinh 2K_2`（`K_2 > 0`）で述べたもの**。
+本文の主張は `def_transfer_matrix_symbols` の設定のもとで述べられ、`s_2 > 0` はその設定（`def_second_transfer_matrix_prefactor` の
+`2s_2 > 0`）から出る。本文でこの比較を引く証明（`c_plus_equals_Lambda_half_integer` など）の具体版は、この形を使う。 -/
+theorem checkBigLambda_le_checkBigLambda_univ_of_K2_pos (F : CheckFermiSetup M) (P : IsingParam) (g : CheckIdx M → ℝ)
+    (hg : ∀ i : CheckIdx M, g i = gammaFn P (thetaTilde M i.1)) (T : Finset (CheckIdx M)) :
+    checkBigLambda F g (Real.sinh (2 * P.K2)) T ≤ checkBigLambda F g (Real.sinh (2 * P.K2)) Finset.univ := by
+  have hs2 : 0 < Real.sinh (2 * P.K2) := by
+    have h := secondTransferPrefactor_base_pos P.K2_pos  -- `def_second_transfer_matrix_prefactor` の `2s_2 > 0`
+    linarith                                              -- 両辺を `2` で割る
+  exact checkBigLambda_le_checkBigLambda_univ F P g hg hs2 T
 
 end Ising2D

@@ -74,7 +74,8 @@ theorem Sfun_pos_of_ne_zero {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) : 0 < Sfun θ
     fun h => h1 (sinh_injective_real h)                  -- `sinh_is_injective` の対偶
   have h : Real.sinh (κ / 2) ≠ 0 := by
     rw [real_sinh_zero] at h2; exact h2                  -- `sinh_zero`
-  have : 0 < Real.sinh (κ / 2) ^ 2 := by positivity      -- 0 でない実数の 2 乗は正
+  have : 0 < Real.sinh (κ / 2) ^ 2 :=
+    lt_of_le_of_ne (sq_nonneg _) (pow_ne_zero 2 h).symm  -- 0 でない実数の 2 乗は正
   simp only [Sfun]
   nlinarith [sq_nonneg (Real.sin (θ / 2))]
 

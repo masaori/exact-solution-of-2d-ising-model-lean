@@ -17,14 +17,13 @@
 - 人手の `‖v‖^2` は `def_power_of_real_number` の冪で、Lean の `vecNorm v ^ 2`（`Monoid.npow`）である。準備の `‖v‖^2 = ‖v‖‖v‖` と 3 段目の書き戻しは
   `square_of_real_number_is_product` で引く（mathlib の `sq` は使わない）。
 - 人手は `ℝ^n` の元の実数倍を定めず、`v̂` を成分の等式 `v̂_k = v_k/‖v‖` で与える。Lean も同じく仮定 `hvhat` に置く。
-- 人手の「`ℝ` の四則演算」の 3 つ（`a/b = (1/b)a`、`(1/b)(1/b) = 1/(bb)`、`(1/c)a = a/c`）は
-  `div_eq_mul_one_div`・`mul_comm`・`one_div_mul_one_div`・`one_div_mul_eq_div` で埋める。
-  Lean の `ℝ` の商は分母が 0 でも値を持つので、人手が添える `≠ 0` は Lean の段では使わない（`hN`・`hN2` は人手の準備の行に対応させて置く）。
+- 人手の「`ℝ` の四則演算」の 3 つ（`a/b = (1/b)a`、`(1/b)(1/b) = 1/(bb)`、`(1/c)a = a/c`）のうち、人手が分母の `≠ 0` を添えて引く
+  `a/b = (1/b)a`（`b → ‖v‖ ≠ 0`）と `(1/c)a = a/c`（`c → ‖v‖^2 ≠ 0`）は、`hN`・`hN2` を仮定に取る `div_eq_iff`・`eq_div_iff` と
+  `one_div_mul_cancel` で両辺に分母を掛けて確かめる。`(1/b)(1/b) = 1/(bb)` は `one_div_mul_one_div` で埋める。
 
 必要十分版は置かない。主張は `real_bilinear_value_of_scalar_multiple_vector`（必要十分版は
 `NecSuf/BilinearValueNonnegativeAndScalarMultiple.lean`）を `c → 1/‖v‖` で 1 回当て、`ℝ` の四則演算で整えることに尽きる。
-ノルムであることは効いていない（`v̂` が `v` の実数倍であることだけを使い、`‖v‖` を任意の実数 `s` に替えた `v̂_k = v_k/s` でも同じ段で通る。
-`hN`・`hN2` は人手の準備の行との対応のために置いており、Lean の段では使わない）。
+ノルムであることは効いていない（`v̂` が `v` の実数倍であることと、分母 `‖v‖` が 0 でないことだけを使う）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimNormOfNormalizedRealVectorIsOne
@@ -53,7 +52,8 @@ theorem real_bilinear_value_of_normalized_vector (P : Matrix n n ℝ) (v vhat : 
     calc vhat k
         = v k / vecNorm v := hvhat k                                -- `v̂` の定義
       _ = 1 / vecNorm v * v k := by
-          rw [div_eq_mul_one_div, mul_comm]                         -- `ℝ` の四則演算 `a/b = (1/b)a`（`a → v_k`, `b → ‖v‖`）
+          rw [div_eq_iff hN, mul_comm (1 / vecNorm v) (v k), mul_assoc, one_div_mul_cancel hN, mul_one]
+                                                                    -- `ℝ` の四則演算 `a/b = (1/b)a`（`a → v_k`, `b → ‖v‖ ≠ 0`）
   calc vhat ⬝ᵥ P *ᵥ vhat
       = 1 / vecNorm v * (1 / vecNorm v) * (v ⬝ᵥ P *ᵥ v) :=
         real_bilinear_value_of_scalar_multiple_vector
@@ -62,6 +62,8 @@ theorem real_bilinear_value_of_normalized_vector (P : Matrix n n ℝ) (v vhat : 
         rw [one_div_mul_one_div]                                    -- `ℝ` の四則演算 `(1/b)(1/b) = 1/(bb)`（`b → ‖v‖`）
     _ = 1 / vecNorm v ^ 2 * (v ⬝ᵥ P *ᵥ v) := by
         rw [← square_of_real_number_is_product (vecNorm v)]         -- `square_of_real_number_is_product`（`r → ‖v‖`）を右辺から左辺へ
-    _ = (v ⬝ᵥ P *ᵥ v) / vecNorm v ^ 2 := one_div_mul_eq_div _ _     -- `ℝ` の四則演算 `(1/c)a = a/c`（`a → v^⊤Pv`, `c → ‖v‖^2`）
+    _ = (v ⬝ᵥ P *ᵥ v) / vecNorm v ^ 2 := by
+        rw [eq_div_iff hN2, mul_comm (1 / vecNorm v ^ 2) (v ⬝ᵥ P *ᵥ v), mul_assoc, one_div_mul_cancel hN2, mul_one]
+                                                                    -- `ℝ` の四則演算 `(1/c)a = a/c`（`a → v^⊤Pv`, `c → ‖v‖^2 ≠ 0`）
 
 end Ising2D

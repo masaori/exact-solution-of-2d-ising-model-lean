@@ -20,9 +20,12 @@
 | `CheckFermi` の場 | 原文の主張 | 章 |
 | --- | --- | --- |
 | `hcre` / `hann` | `ψ̌_μ^†, ψ̌_μ` は `Ž_μ, Y̌_μ` の ℂ 係数 1 次結合（`def_check_fermi`） | 016 |
-| `acomm_cre_cre` ほか 3 本 | `ψ̌` の正準反交換関係（`anticommutator_of_check_psi`） | 016 |
-| `hstar` | `(ψ̌_μ^†)^* = ψ̌_{M+1-μ}`（`check_number_operator_is_hermitian` (3)） | 016 |
 | `P`・`cre_eq`・`ann_eq` | `cre`・`ann` が結合定数 `P` の `ψ̌`（`def_check_fermi` の具体版 `checkPsiDag`・`checkPsi`）であること | 016 |
+
+`ψ̌` の正準反交換関係（`anticommutator_of_check_psi`）と `(ψ̌_μ^†)^* = ψ̌_{M+1-μ}`（`check_number_operator_is_hermitian` (3)）は場に置かない。
+前者は、それを引く `check_number_operator_idempotent`・`check_number_operators_commute` の具体版を `CheckFermiSetup` から運ぶときに
+その具体版の中で使われ、後者は `check_number_operator_is_hermitian` の具体版 `Ising2D.CheckFermi.hstar`
+（`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimCheckFermiFromDiagonalizationAndExponentialForm.lean`）が場 `cre_eq`・`ann_eq` から示す。
 
 **`ε` が `Ž, Y̌` と反可換であること（原文 (1)(2)）は仮定していない。**
 それは章 004・010・013 の形式化済みの定理から**無条件に**従う
@@ -72,10 +75,6 @@ structure CheckFermi (M : ℕ) where
   ann : Fin M → TensorPow M
   hcre : ∀ i, IsCheckMode (cre i)
   hann : ∀ i, IsCheckMode (ann i)
-  acomm_cre_cre : ∀ i j, cre i * cre j + cre j * cre i = 0
-  acomm_ann_ann : ∀ i j, ann i * ann j + ann j * ann i = 0
-  acomm_cre_ann : ∀ i j, cre i * ann j + ann j * cre i = if i = j then 1 else 0
-  hstar : ∀ i, (cre i)ᴴ = ann i
   /-- `ψ̌` を決める結合定数 -/
   P : IsingParam
   /-- `cre j` は本文 `def_check_fermi` の `ψ̌_μ^†`（`μ = finIndexToZZ M j`） -/
@@ -1085,21 +1084,11 @@ theorem commute_epsilon_Qproj : ∀ {M : ℕ} (F : CheckFermi M) (T : Finset (Fi
     rw [Qproj_zero]; exact epsilon_mul_identity_eq_identity_mul_epsilon 0
   | _ + 1, F, T => commute_epsilon_Qproj_succ F T
 
-/-! ## エルミート性（原文 `check_number_operator_is_hermitian` (4)） -/
+/-! ## エルミート性（原文 `check_number_operator_is_hermitian` (4)）の部品
 
-/-- `(ψ̌_{M+1-μ})^* = ψ̌_μ^†`（`hstar` の帰結）。 -/
-theorem ann_conjTranspose (i : Fin M) : (F.ann i)ᴴ = F.cre i := by
-  rw [← F.hstar i, Matrix.conjTranspose_conjTranspose]
-
-/-- **原文 (4) 前半**: `ň_μ^* = ň_μ`。 -/
-theorem nOp_conjTranspose (i : Fin M) : (F.nOp i)ᴴ = F.nOp i := by
-  rw [nOp_def, Matrix.conjTranspose_mul, F.ann_conjTranspose, F.hstar, ← nOp_def]
-
-/-- `R_ν^{(ε(ν))}` はエルミート（`ň_ν^* = ň_ν` と `(I − ň_ν)^* = I − ň_ν`）。 -/
-theorem defFactor_conjTranspose (T : Finset (Fin M)) (ν : Fin M) : (F.defFactor T ν)ᴴ = F.defFactor T ν := by
-  by_cases h : ν ∈ T
-  · rw [F.defFactor_of_mem' h, F.nOp_conjTranspose]
-  · rw [F.defFactor_of_notMem' h, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, F.nOp_conjTranspose]
+`ψ̌^* = ψ̌^†` を使う `ann_conjTranspose`・`nOp_conjTranspose`・`defFactor_conjTranspose`・`Qproj_conjTranspose` は、
+`check_number_operator_is_hermitian` (3) の具体版 `CheckFermi.hstar` と同じファイル
+`ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimCheckFermiFromDiagonalizationAndExponentialForm.lean` にある。 -/
 
 /-- 各因子がエルミートで互いに可換なら、有限積もエルミート（`(XW)^* = W^*X^*` と `matrix_commuting_with_each_factor_commutes_with_finite_product`）。 -/
 theorem finiteMatrixProduct_conjTranspose :
@@ -1132,14 +1121,6 @@ theorem defFactor_comm_of_commute_nOp (T : Finset (Fin M)) (μ ν : Fin M) :
                                       -- 分配律: `(I − ň_ν)ň_μ = ň_μ − ň_νň_μ = ň_μ − ň_μň_ν = ň_μ(I − ň_ν)`
   · exact ((Commute.one_right _).sub_right ((Commute.one_left _).sub_left hc)).eq
                                       -- 分配律を二度
-
-/-- **原文 (4) 後半**: `Q̌_ε^* = Q̌_ε`（`Q̌_ε` の定義（冒頭）の積を開き、積の順の反転・各因子のエルミート性・因子の可換性を当てる）。 -/
-theorem Qproj_conjTranspose : ∀ {M : ℕ} (F : CheckFermi M) (T : Finset (Fin M)), (F.Qproj T)ᴴ = F.Qproj T
-  | 0, F, T => by rw [Qproj_zero, Matrix.conjTranspose_one]
-  | r + 1, F, T => by
-    rw [Qproj_succ]
-    exact finiteMatrixProduct_conjTranspose r _ (fun j => F.defFactor_conjTranspose T j)
-      (fun i j => F.defFactor_comm_of_commute_nOp T j i)
 
 end CheckFermi
 

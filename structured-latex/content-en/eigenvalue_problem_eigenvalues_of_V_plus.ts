@@ -2678,6 +2678,21 @@ X\,\check{n}_\nu
         math(String.raw`\mathrm{tr}(\check{n}_1\cdots\check{n}_{M_{\mathrm{col}}}) = 1`),
         ".",
       ]),
+      paragraph([
+        "**The key point is that factors ",
+        math(String.raw`\check{n}_\mu`),
+        " and ",
+        math(String.raw`I - \check{n}_\mu`),
+        " are allowed to be mixed.** Because of this, ",
+        math(String.raw`\mathrm{tr}\!\left(\check{Q}_\epsilon\right) = 1`),
+        " in ",
+        ref("check_joint_eigenspace_decomposition"),
+        " is obtained directly (as the case ",
+        math(String.raw`k = M_{\mathrm{col}}`),
+        "), without the procedure of expanding ",
+        math(String.raw`\prod_{\mu \notin T}\left(I - \check{n}_\mu\right)`),
+        " into a sum over subsets and adding up by the binomial theorem.",
+      ]),
     ],
     proof: [
       paragraph([
@@ -3108,7 +3123,6 @@ w
     conversion: {
       status: "added",
       notes: [
-        "2026-12-08: 主張の末尾の注「因子として ň_μ と I − ň_μ の混在を許しているのが要点である。これにより check_joint_eigenspace_decomposition の tr(Q̌_ε) = 1 が…直接得られる」を、主張の正しさに要らない補足として参照用ノート structured-latex/notes/eigenvalue_problem_eigenvalues_of_V_plus_remarks.ts へ言い換えずに移した。主張の式は変えていない。",
         "009 章の trace_of_number_operator_product の半整数運動量版。添字集合が I ではなく {1,…,M} 全部になるので、k は M まで走れて tr(ň_1⋯ň_M) = 2^0 = 1 になる（009 章では臨界点で |I| = M−1 までしか走れなかった）。",
         "009 章と違い、因子として ň_μ と I − ň_μ の混在を許す形で述べてある。どちらの因子でも tr(R_μ P) = tr(P)/2 が成り立つので帰納法は 1 段で済み、check_joint_eigenspace_decomposition の tr(Q̌_ε) = 1 を、∏(I − ň) の部分集合展開と二項定理を経ずに k = M の場合として直接得られる（docs/tasks/2026-07_lean-ch009-013/004_ch017_冗長な手順と暗黙の前提.md の指摘 1 に対応。Lean 側の Ising2D.Abstract.two_pow_smul_tau_projOn が同じ構造である）。",
         "数値検証: sagemath/check/050_claim_even_sector_eigenvalues/check_01（ň のみの積について {1,…,M} の全部分集合、残差 ≤ 7.1e-15）。因子が混在する場合は check_02 の tr(Q̌_ε) = 1（k = M、残差 ≤ 1.1e-15）が該当する。",
@@ -4164,7 +4178,13 @@ E_K \check{Q}_\epsilon
    \quad (\because \text{the limit chain of Step 3})
 \end{aligned}`,
       ),
-      paragraph(["is obtained."]),
+      paragraph([
+        "is obtained. **This form from the left (multiplying both sides of the eigenvalue equation by ",
+        math(String.raw`\check{Q}_\epsilon`),
+        " from the left) is needed in ",
+        ref("max_eigenvalue_of_V_plus_simple"),
+        " (3).**",
+      ]),
       paragraph([
         "Step 4 (restatement in terms of eigenvalues). If ",
         math(String.raw`y \in \mathrm{im}\,\check{Q}_\epsilon`),
@@ -4236,7 +4256,6 @@ E_K \check{Q}_\epsilon
     conversion: {
       status: "added",
       notes: [
-        "2026-12-08: Step 3' の後の先読みの注「この左からの形（Q̌_ε を固有方程式の両辺に左から掛ける使い方）が max_eigenvalue_of_V_plus_simple (3) で必要になる。」を、証明の正しさに要らない補足として参照用ノート structured-latex/notes/eigenvalue_problem_eigenvalues_of_V_plus_remarks.ts へ言い換えずに移した。式・式変形・根拠の行は変えていない。",
         "2026-12-05: 代表の承認で、主張の「(5) より V̌' は対角化可能で、固有値は重複度を込めて exp(ǧ(ε)) で尽くされる。とくに固有値はすべて正の実数」と「固有値がすべて相異なることは主張しない」の段落、証明の直和の段落と exp(ǧ(ε)) > 0 の段落を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ退避した。本文でこの主張を引く箇所は射影の等式と ǧ の定義だけを使うため。Step 4 の鎖の後に、im Q̌_ε の 0 でない元が固有ベクトルであることを def_eigenvector で結ぶ一文を足した（もとは退避した直和の段落の中で述べていた）。",
         "009 章の eigenvalues_of_Vprime の半整数運動量版。重複度 2^{M-m} が m = M により 1 になる。",
         "V̌' Q̌_ε = Q̌_ε V̌' = e^{ǧ(ε)} Q̌_ε の「左から掛ける形」（Step 3'）を明示してある。max_eigenvalue_of_V_plus_simple (3) がこの形を使うため（Lean 側は Ising2D.CheckFermiSetup.Qproj_mul_Vprime / Ising2D.Qproj_mul_VPlus）。根拠は X̌ と Q̌_ε の可換性で、これは check_joint_eigenspace_decomposition (3) の両側版から従う。",
@@ -4603,8 +4622,11 @@ E_K \check{Q}_\epsilon
 \end{aligned}`,
       ),
       paragraph([
-        "Step 4 (positivity). ",
-        "For each ", math(String.raw`\mu`), ", we obtain the following chain.",
+        "Step 4 (positivity). By ",
+        ref("gamma_theta_tilde_mu_positive"),
+        ", ",
+        math(String.raw`\gamma(\tilde\theta_\mu) \in \mathbb{R}_{>0}`),
+        ", and for each ", math(String.raw`\mu`), " we obtain the following chain.",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -4655,7 +4677,6 @@ E_K \check{Q}_\epsilon
     conversion: {
       status: "added",
       notes: [
-        "2026-12-08: Step 4 の冒頭の「gamma_theta_tilde_mu_positive より γ(θ̃_μ) ∈ ℝ_{>0} であり、」を、証明の正しさに要らない補足として参照用ノート structured-latex/notes/eigenvalue_problem_eigenvalues_of_V_plus_remarks.ts へ言い換えずに移した。続く鎖が cosh_at_least_one（x → γ(θ̃_μ)/2）に要るのは γ(θ̃_μ) ∈ ℝ だけで、それは Step 2・Step 3 が γ(θ̃_μ) を実数として計算するのと同じ前提であり、正値性は使わない。式・式変形・根拠の行は変えていない。",
         "009 章の trace_of_Vprime の半整数運動量版。可逆性は def_check_Vprime (2) で既に示してあるので、009 章の Step 1（可逆性）は繰り返さない。",
         "数値検証: sagemath/check/050_claim_even_sector_eigenvalues/check_04（tr(V̌') = Π 2cosh(γ/2) の相対差 ≤ 3.8e-15、tr((V̌')^{-1}) = tr(V̌') の相対差 ≤ 2.5e-15）。",
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",
@@ -6049,7 +6070,7 @@ V^{(+)}
     origin: { path: "structured-latex/content/017_even_sector_eigenvalues.ts", ordinal: 12 },
     title: { tex: String.raw`V^{(+)} \text{: eigenvalues}` },
     labels: ["eigenvalues_of_V_plus"],
-    lean: ["Ising2D.eigenvalues_of_V_plus", "Ising2D.VPlus_mul_Qproj_checkFermiSetupOf", "Ising2D.VPlus_mul_Qproj", "Ising2D.Qproj_mul_VPlus", "Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.exists_checkBigLambda_eq_of_eigenvalue", "Ising2D.gval_empty_eq_neg_half_sum", "Ising2D.gval_univ_eq_half_sum", "Ising2D.gval_empty_le_gval", "Ising2D.gval_le_gval_univ", "Ising2D.real_exp_le_exp_of_le", "Ising2D.checkBigLambda_empty_le_checkBigLambda", "Ising2D.checkBigLambda_le_checkBigLambda_univ", "Ising2D.checkBigLambda_max_eq", "Ising2D.checkBigLambda_min_eq", "Ising2D.checkBigLambda_max_mul_min", "Ising2D.checkBigLambda_max_mul_min_eq_sq_prefactor", "Ising2D.checkBigLambda_max_mul_min_eq_c_sq"],
+    lean: ["Ising2D.eigenvalues_of_V_plus", "Ising2D.VPlus_mul_Qproj_checkFermiSetupOf", "Ising2D.checkBigLambda_le_checkBigLambda_univ_of_K2_pos", "Ising2D.VPlus_mul_Qproj", "Ising2D.Qproj_mul_VPlus", "Ising2D.checkBigLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.exists_checkBigLambda_eq_of_eigenvalue", "Ising2D.gval_empty_eq_neg_half_sum", "Ising2D.gval_univ_eq_half_sum", "Ising2D.gval_empty_le_gval", "Ising2D.gval_le_gval_univ", "Ising2D.real_exp_le_exp_of_le", "Ising2D.checkBigLambda_empty_le_checkBigLambda", "Ising2D.checkBigLambda_le_checkBigLambda_univ", "Ising2D.checkBigLambda_max_eq", "Ising2D.checkBigLambda_min_eq", "Ising2D.checkBigLambda_max_mul_min", "Ising2D.checkBigLambda_max_mul_min_eq_sq_prefactor", "Ising2D.checkBigLambda_max_mul_min_eq_c_sq"],
     statement: [
       paragraph([
         "For ",

@@ -63,12 +63,6 @@
   （`γ_1, γ_2` の `θ~_{μ+kM}` での値）。前二者は本ディレクトリの check_02 が使う橋渡しであり、
   後者は `γ_1, γ_2` が `θ ∈ ℝ` の関数であることによって意味をもつ。
 
-- 2026-12-07 に、本文の `def_check_index_set` の (1)（`θ~_μ` が相異なること）・(3)・(4) と、`conjugate_index_of_check_Z_Y` の (3)、
-  `half_integer_checkZ_periodicity`・`half_integer_checkY_periodicity` を本文から参照用ノート
-  `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した（`def_check_index_set` の (1) の `0 < θ~_μ < 2π` はそれより前に退避済み）。
-  本文に残るのは `def_check_index_set` の (2)(5) と `conjugate_index_of_check_Z_Y` の (1)(2) である。
-  check_01・check_02 のうち退避した主張を確かめる段は、記録として残す。
-
 ## 実行方法
 
 ```bash

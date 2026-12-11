@@ -1347,7 +1347,7 @@ T_B(X - W)
     kind: "claim",
     title: { tex: String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}(a+b) = \iota_{\mathbb{Z}\to\mathbb{R}}(a)+\iota_{\mathbb{Z}\to\mathbb{R}}(b)\quad(a, b \geq 0)` },
     labels: ["inclusion_zz_to_rr_preserves_sum_of_nonnegatives"],
-    lean: ["Ising2D.inclusion_zz_to_rr_preserves_sum_of_nonnegatives", "Ising2D.inclusion_zz_to_rr_preserves_sum_of_nonnegatives_intCast"],
+    lean: ["Ising2D.inclusion_zz_to_rr_preserves_sum_of_nonnegatives", "Ising2D.inclusion_zz_to_rr_preserves_sum_of_nonnegatives_intCast", "Ising2D.inclusion_zz_to_rr_preserves_sum_of_nonnegatives_of_nonneg"],
     statement: [
       paragraph([
         "For the ",

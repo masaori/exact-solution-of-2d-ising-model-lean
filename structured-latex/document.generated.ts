@@ -54,25 +54,15 @@ import notes_005_exp_conjugation_lie_route from './notes/005_exp_conjugation_lie
 import notes_008_TV1_hatZ_hatY from './notes/008_TV1_hatZ_hatY.ts'
 import notes_008_group_theory_general from './notes/008_group_theory_general.ts'
 import notes_009_clifford_algebra from './notes/009_clifford_algebra.ts'
-import notes_011_max_eigenvalue_remarks from './notes/011_max_eigenvalue_remarks.ts'
-import notes_020_critical_point_remarks from './notes/020_critical_point_remarks.ts'
 import notes_claims_unused_by_chapter_goals_not_adopted from './notes/claims_unused_by_chapter_goals_not_adopted.ts'
-import notes_critical_point_and_log_divergence_remarks from './notes/critical_point_and_log_divergence_remarks.ts'
 import notes_critical_point_physical_specific_heat_not_adopted from './notes/critical_point_physical_specific_heat_not_adopted.ts'
-import notes_eigenvalue_problem_diagonalization_and_exponential_form_remarks from './notes/eigenvalue_problem_diagonalization_and_exponential_form_remarks.ts'
-import notes_eigenvalue_problem_eigenvalues_of_V_plus_remarks from './notes/eigenvalue_problem_eigenvalues_of_V_plus_remarks.ts'
-import notes_eigenvalue_problem_eigenvector_of_max_eigenvalue_remarks from './notes/eigenvalue_problem_eigenvector_of_max_eigenvalue_remarks.ts'
 import notes_eigenvalue_problem_full_spectrum_of_transfer_matrix_remarks from './notes/eigenvalue_problem_full_spectrum_of_transfer_matrix_remarks.ts'
 import notes_eigenvalue_problem_minus_sector_diagonalization_remarks from './notes/eigenvalue_problem_minus_sector_diagonalization_remarks.ts'
 import notes_eigenvalue_problem_minus_sector_selection_rule_remarks from './notes/eigenvalue_problem_minus_sector_selection_rule_remarks.ts'
-import notes_eigenvalue_problem_reduction_to_A_theta_remarks from './notes/eigenvalue_problem_reduction_to_A_theta_remarks.ts'
 import notes_integer_momentum_route_not_adopted from './notes/integer_momentum_route_not_adopted.ts'
 import notes_minus_sector_not_adopted from './notes/minus_sector_not_adopted.ts'
-import notes_partition_function_projection_and_jordan_wigner_remarks from './notes/partition_function_projection_and_jordan_wigner_remarks.ts'
-import notes_partition_function_transfer_matrix_representation_remarks from './notes/partition_function_transfer_matrix_representation_remarks.ts'
 import notes_symmetrized_transfer_matrix_on_sector_exponential_form_not_adopted from './notes/symmetrized_transfer_matrix_on_sector_exponential_form_not_adopted.ts'
 import notes_thermodynamic_limit_column_limit_and_closed_form_remarks from './notes/thermodynamic_limit_column_limit_and_closed_form_remarks.ts'
-import notes_thermodynamic_limit_row_limit_and_max_eigenvalue_remarks from './notes/thermodynamic_limit_row_limit_and_max_eigenvalue_remarks.ts'
 
 
 /** 文書順（キー昇順 × 配列順）に連結した全ブロック。 */
@@ -117,25 +107,15 @@ export type AllNotes = [
   ...typeof notes_008_TV1_hatZ_hatY,
   ...typeof notes_008_group_theory_general,
   ...typeof notes_009_clifford_algebra,
-  ...typeof notes_011_max_eigenvalue_remarks,
-  ...typeof notes_020_critical_point_remarks,
   ...typeof notes_claims_unused_by_chapter_goals_not_adopted,
-  ...typeof notes_critical_point_and_log_divergence_remarks,
   ...typeof notes_critical_point_physical_specific_heat_not_adopted,
-  ...typeof notes_eigenvalue_problem_diagonalization_and_exponential_form_remarks,
-  ...typeof notes_eigenvalue_problem_eigenvalues_of_V_plus_remarks,
-  ...typeof notes_eigenvalue_problem_eigenvector_of_max_eigenvalue_remarks,
   ...typeof notes_eigenvalue_problem_full_spectrum_of_transfer_matrix_remarks,
   ...typeof notes_eigenvalue_problem_minus_sector_diagonalization_remarks,
   ...typeof notes_eigenvalue_problem_minus_sector_selection_rule_remarks,
-  ...typeof notes_eigenvalue_problem_reduction_to_A_theta_remarks,
   ...typeof notes_integer_momentum_route_not_adopted,
   ...typeof notes_minus_sector_not_adopted,
-  ...typeof notes_partition_function_projection_and_jordan_wigner_remarks,
-  ...typeof notes_partition_function_transfer_matrix_representation_remarks,
   ...typeof notes_symmetrized_transfer_matrix_on_sector_exponential_form_not_adopted,
   ...typeof notes_thermodynamic_limit_column_limit_and_closed_form_remarks,
-  ...typeof notes_thermodynamic_limit_row_limit_and_max_eigenvalue_remarks,
 ]
 
 type AllBlockIds = BlockIdsOf<AllBlocks>

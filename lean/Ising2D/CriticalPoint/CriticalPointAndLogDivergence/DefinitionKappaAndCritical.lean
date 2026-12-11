@@ -182,29 +182,30 @@ theorem critical_point_iff_kappa_zero {K1 K2 : ℝ} (hK1 : 0 < K1) (hK2 : 0 < K2
   -- 人手: `indexed_hyperbolic_abbreviations_positive` の `i = 2` の `s_2 > 0`（`Kstar K1` が人手の `K_1^*`（`def_first_dual_coupling_constant`）に当たる）
   have hs2 : 0 < Real.sinh (2 * K2) :=
     (indexedHyperbolicAbbreviations_pos hK1 hK2 (first_dual_coupling_constant_pos hK1) (Kstar_pos hK2)).2.2.2.2.2.1
-  -- 準備の鎖: `s_2^* = (s_2 s_2^*)/s_2`（`s_2 ≠ 0`）`= 1/s_2`（`second_dual_coupling_relation`）
+  -- 準備: `s_2 ≠ 0`（`s_2 > 0` と ℝ の順序）
+  have hs2ne : Real.sinh (2 * K2) ≠ 0 := ne_of_gt hs2
+  -- 準備の鎖: `s_2^* = (s_2 s_2^*)/s_2`（`s_2 ≠ 0` なので ℝ の四則）`= 1/s_2`（`second_dual_coupling_relation`）
   have hs2star : Real.sinh (2 * Kstar K2) = 1 / Real.sinh (2 * K2) := by
     have hrel := second_dual_coupling_relation hK2
     calc Real.sinh (2 * Kstar K2)
-        = Real.sinh (2 * K2) * Real.sinh (2 * Kstar K2) / Real.sinh (2 * K2) := by
-          field_simp
+        = Real.sinh (2 * K2) * Real.sinh (2 * Kstar K2) / Real.sinh (2 * K2) :=
+          (mul_div_cancel_left₀ _ hs2ne).symm
       _ = 1 / Real.sinh (2 * K2) := by rw [hrel]
   -- (1) ⟺ (2)
   have h12 : Real.sinh (2 * K1) * Real.sinh (2 * K2) = 1 ↔ K1 = Kstar K2 := by
     constructor
     · intro h
       -- `s_1 s_2 = 1 ⟹ s_1 = 1/s_2`（`s_2 ≠ 0` なので両辺を `s_2` で割る）
-      have h1 : Real.sinh (2 * K1) = 1 / Real.sinh (2 * K2) := by
-        field_simp at h ⊢; linarith [h]
+      have h1 : Real.sinh (2 * K1) = 1 / Real.sinh (2 * K2) := eq_div_of_mul_eq hs2ne h
       -- `⟹ s_1 = s_2^*`（準備）
       rw [← hs2star] at h1
       -- `⟹ 2K_1 = 2K_2^*`（`sinh_is_injective`）
       have := sinh_injective_real h1
       linarith
     · intro h
-      -- `⟸`: `K_1 = K_2^*` を代入し、準備の `s_2^* = 1/s_2` の両辺に `s_2` を掛ける
+      -- `⟸`: `K_1 = K_2^*` を代入し、準備の `s_2^* = 1/s_2` の両辺に `s_2` を掛ける（`s_2 ≠ 0`）
       rw [h, hs2star]
-      field_simp
+      exact one_div_mul_cancel hs2ne
   -- (2) ⟺ (3)
   have h23 : K1 = Kstar K2 ↔ 2 * K1 - 2 * Kstar K2 = 0 := by
     constructor

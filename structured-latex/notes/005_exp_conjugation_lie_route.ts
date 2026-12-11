@@ -138,7 +138,7 @@ export default defineNotes([
         "・",
         math(String.raw`\mathrm{Aut}(G)`),
         " の Lie 群構造を定義したブロックが存在せず（",
-        "〔def_frobenius_inner_product〕",
+        ref("def_frobenius_inner_product"),
         " から先で扱っているのは行列環 ",
         math(String.raw`\mathrm{Mat}(n,K)`),
         " とその上のノルム位相だけである）、主張の記号が意味をもつ土台自体が未整備だからである。",

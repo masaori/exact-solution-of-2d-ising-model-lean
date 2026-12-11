@@ -10,7 +10,7 @@
 `Ising2D.VPlusData`（`EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimTraceEpsilonVPlusViaCheckEigenvalues.lean`）を、
 具体的な `V^{(+)}` について構成する（`Ising2D.vPlusDataOf`）。欄に入れるのは `V^{(+)}`・`C = (2 sinh 2K_2)^{M/2}`・`γ_μ = γ(θ̃_μ)` の値と、
 `eigenvalues_of_V_plus` の具体版を当てるのに要る次の二つである。`V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε` と `Λ̌_ε ≤ Λ̌_{(1,…,1)}` は、
-`VPlusData.V_mul_Qproj`・`VPlusData.checkLambda_le_lamMax` が `eigenvalues_of_V_plus` (1)・(2) の具体版から出す。
+前者は `VPlusData.V_mul_Qproj` が `eigenvalues_of_V_plus` (1) の具体版から出し、後者は `eigenvalues_of_V_plus` (2) の具体版そのものである。
 
 | 欄 | 何を与えるか | 使うもの |
 | --- | --- | --- |
@@ -121,13 +121,5 @@ noncomputable def vPlusDataOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) :
 @[simp]
 theorem vPlusDataOf_V (P : IsingParam) (hM : M ≠ 0) :
     (vPlusDataOf P hM).V = VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) := rfl
-
-@[simp]
-theorem vPlusDataOf_C (P : IsingParam) (hM : M ≠ 0) :
-    (vPlusDataOf P hM).C = ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ) := rfl
-
-@[simp]
-theorem vPlusDataOf_gam (P : IsingParam) (hM : M ≠ 0) :
-    (vPlusDataOf P hM).gam = checkGam P M := rfl
 
 end Ising2D
