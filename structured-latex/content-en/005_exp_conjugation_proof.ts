@@ -503,6 +503,59 @@ y
     },
   },
   {
+    id: "exp_conjugation_proof_003_definition_M_n_C_convergence",
+    kind: "definition",
+    origin: {
+      path: "_old/typst/parts/005_exp(X)Yexp(-X)=exp(ad(X))(Y)の証明/002_式変形アプローチの概要と行列空間の内積ノルム収束の定義.typ",
+      ordinal: 3,
+    },
+    title: { tex: String.raw`M(n;\mathbb{C}) \text{: the Frobenius inner product}` },
+    labels: ["def_frobenius_inner_product"],
+    lean: ["Ising2D.frobeniusInnerProduct"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`n \in \mathbb{Z}_{\ge 1}`),
+        ", and identify ",
+        math(String.raw`M(n;\mathbb{C}) := \mathrm{Mat}(n,\mathbb{C})`),
+        " with ",
+        math(String.raw`\mathbb{C}^{n\times n}`),
+        " (the set of all ",
+        math(String.raw`n\times n`),
+        " arrays whose entries belong to ",
+        math(String.raw`\mathbb{C}`),
+        " of ",
+        ref("definition_of_cc"),
+        "). In what follows, let ",
+        math(String.raw`A=(a_{ij})_{1\le i,j\le n},\ B=(b_{ij})_{1\le i,j\le n}\in M(n;\mathbb{C})`),
+        ".",
+      ]),
+      paragraph([
+        "Using the conjugate transpose of ", ref("def_hermitian_positive_definite"), ", the matrix product of ", ref("mat_mult"), ", and the trace of ", ref("def_trace"), ", define the Frobenius inner product ",
+        math(String.raw`\langle\cdot,\cdot\rangle : M(n;\mathbb{C})\times M(n;\mathbb{C})\to\mathbb{C}`),
+        " by",
+      ]),
+      displayMath(String.raw`\langle A, B\rangle := \mathrm{tr}\!\left(A^{*}B\right)`),
+      paragraph([
+        "The entrywise expression and the basic properties of the inner product are shown by entrywise computation in the subsequent claim on the properties of the inner product. For the norm of this ",
+        math(String.raw`\langle\cdot,\cdot\rangle`),
+        ", we use the entrywise formula ",
+        ref("def_matrix_norm"),
+        " given earlier. The subsequent claim on the properties of the inner product shows that it equals the length obtained from this inner product.",
+      ]),
+    ],
+    conversion: {
+      status: "converted",
+      notes: [
+        "原文（Typst）は内積・ノルム・収束の3つとも本文が TODO だった。" +
+          "ノルムと収束は既に labels: def_matrix_norm / matrix_norm_triangle_inequality / " +
+          "matrix_norm_submultiplicativity / matrix_completeness として 002 章で定義・証明済みなので、" +
+          "重複定義を避けて参照で結び、原文が意図していた内積（Frobenius 内積 tr(A^*B)）を" +
+          "ここで新たに定義した。",
+      ],
+    },
+  },
+  {
     id: "exp_conjugation_proof_004_theorem_ad_binomial",
     kind: "theorem",
     origin: {
@@ -818,13 +871,15 @@ y
         math(String.raw`n\in\mathbb{Z}_{\ge 1}`),
         ", and let ",
         math(String.raw`\mathrm{M}(n,\mathbb{C}) := \mathrm{Mat}(n,\mathbb{C})`),
-        " be the set of all ",
+        " be that of ",
+        ref("def_frobenius_inner_product"),
+        " (the set of all ",
         math(String.raw`n\times n`),
         " matrices whose entries belong to ",
         math(String.raw`\mathbb{C}`),
         " of ",
         ref("definition_of_cc"),
-        ". As in ",
+        "). As in ",
         ref("ad_binomial"),
         ", the commutator is ",
         math(String.raw`[P,Q] := PQ-QP\in\mathrm{M}(n,\mathbb{C})`),

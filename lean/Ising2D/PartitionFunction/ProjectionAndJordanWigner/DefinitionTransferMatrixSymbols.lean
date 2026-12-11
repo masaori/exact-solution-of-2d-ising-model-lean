@@ -54,9 +54,8 @@ Pauli 行列の積の 6 式（`pauliX_mul_pauliX`・`pauliY_mul_pauliY`・`pauli
 
 となり積なら正しいが、和の場合は `M = 2` で
 `(√-1)^2 (Z_1 Y_1 + Z_2 Y_2) = √-1 (σ^x_1 + σ^x_2) ≠ σ^x_1 σ^x_2` となって成り立たない。
-本ファイルでは `ε := σ^x_1 ⋯ σ^x_M`（左辺）を定義とする。積の形の等式（人手 `global_spin_flip_jordan_wigner_representation`）は、
-本文のどの証明からも引かれないので参照用ノートへ退避し、その具体版は
-`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimGlobalSpinFlipJordanWignerRepresentation.lean` に置く。
+本ファイルでは `ε := σ^x_1 ⋯ σ^x_M`（左辺）を定義とする。積の形の等式（人手 `global_spin_flip_jordan_wigner_representation`）の具体版は
+同じフォルダの `ClaimGlobalSpinFlipJordanWignerRepresentation.lean` に置く。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.Representation

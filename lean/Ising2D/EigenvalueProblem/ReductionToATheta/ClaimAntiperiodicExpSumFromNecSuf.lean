@@ -1,8 +1,9 @@
 /-
-# 半整数運動量の指数和・位相の反周期性を**必要十分版から導出**する
+# 半整数運動量の指数和・添字周期性を**必要十分版から導出**する
 
 対応する人手証明のラベル: `antiperiodic_exp_sum`,
-`half_integer_phase_antiperiodicity`
+`half_integer_phase_antiperiodicity`, `half_integer_checkZ_periodicity`,
+`half_integer_checkY_periodicity`
 （`structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts`）
 
 具体版（直接証明）は `Ising2D/EigenvalueProblem/ReductionToATheta/ClaimAntiperiodicExpSum.lean` と
@@ -19,10 +20,10 @@
 | `antiperiodic_exp_sum` の奇偶分割 | `NecSuf.sum_zpow_antiperiodic_delta_difference` | `ξ := e^{-iπ/M}`（1 の原始 `2M` 乗根） |
 | `antiperiodic_exp_sum` の閉形式 | `NecSuf.sum_zpow_antiperiodic` | 同上 |
 | `half_integer_phase_antiperiodicity` | `NecSuf.pow_half_eq_neg_one` | 同上 |
+| `half_integer_checkZ_periodicity` / `half_integer_checkY_periodicity` | `NecSuf.transform_periodic`（**整数運動量と共通**） | 重み `w_j = ξ^{-j}`、周波数 `a_j = j`、`ζ = ξ^2` |
 
-本文から参照用ノートへ退避した `half_integer_checkZ_periodicity` / `half_integer_checkY_periodicity` を
-`NecSuf.transform_periodic` の特殊化として導いた記録は
-`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimCheckZYIndexPeriodicityUnusedFromNecSuf.lean`。
+とくに (2) は**整数運動量版 `hatZ_hatY_M_periodicity` とまったく同じ必要十分版**の
+別の特殊化である（重みの取り方が違うだけ）。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
 import Ising2D.NecSuf.AntiperiodicFourier
@@ -258,5 +259,56 @@ theorem checkPhase_M_of_necSuf (hM : M ≠ 0) (μ : ℤ) : checkPhase M (M : ℤ
   rw [show 2 * μ - 1 = 2 * (μ - 1) + 1 by ring, zpow_add₀ (by norm_num : (-1 : ℂ) ≠ 0)]
   rw [zpow_mul]
   norm_num
+
+/-! ## 添字の周期性を（整数運動量と共通の）必要十分版から導く -/
+
+/-- 半整数運動量の位相因子を「重み × 整数運動量の位相」に分解する:
+
+  `e^{-i b θ~_μ} = e^{iπ b/M} · (e^{-2π√-1/M})^{b μ}`
+
+必要十分版 `NecSuf.transform_periodic`（重み `w_j` と周波数 `a_j` が任意）へ
+渡すための形である。 -/
+theorem checkPhase_eq_weight_mul (hM : M ≠ 0) (b μ : ℤ) :
+    checkPhase M b μ = expPhase (2 * M) (-b) * (expPhase M 1) ^ (b * μ) := by
+  rw [← expPhase_eq_zpow_one, checkPhase, ← expPhase_two_mul hM (b * μ), ← expPhase_add]
+  congr 1
+  ring
+
+/-- **`half_integer_checkZ_periodicity` を `NecSuf.transform_periodic` の特殊化として導いたもの**。
+
+整数運動量の `hatZ_hatY_M_periodicity`（`RoutesNotAdopted/IntegerMomentum/ClaimHatZHatYPeriodicityFromNecSuf.lean`）と
+**同じ必要十分版**を、重み `w_j = e^{iπ j/M}` に取り替えて使っているだけである。 -/
+theorem checkZ_period_of_necSuf (hM : M ≠ 0) (μ : ℤ) :
+    checkZ M (μ + inclusionNNtoZZ M) = checkZ M μ := by
+  have hζ : IsPrimitiveRoot (expPhase M 1) M := isPrimitiveRoot_expPhase_one hM
+  have h := NecSuf.transform_periodic (K := ℂ) (V := TensorPow M) hM hζ
+      (fun j : Fin M => finIndexToZZ M j)
+      (fun j : Fin M => expPhase (2 * M) (-(finIndexToZZ M j)))
+      (fun j : Fin M => Z j) μ
+  have hL : ∀ ν : ℤ, checkZ M ν
+      = ∑ j : Fin M, (expPhase (2 * M) (-(finIndexToZZ M j)) *
+          (expPhase M 1) ^ ((finIndexToZZ M j) * ν)) • Z j := by
+    intro ν
+    rw [checkZ]
+    exact Finset.sum_congr rfl fun j _ => by rw [checkPhase_eq_weight_mul hM]
+  rw [inclusionNNtoZZ_eq_natCast, hL (μ + (M : ℤ)), hL μ]   -- 主張の像 `ι_{ℕ→ℤ}(M)` を、必要十分版に渡す Lean の `Nat.cast` へ移す
+  exact h
+
+/-- **`half_integer_checkY_periodicity`**を同じ必要十分版から導いたもの。 -/
+theorem checkY_period_of_necSuf (hM : M ≠ 0) (μ : ℤ) :
+    checkY M (μ + inclusionNNtoZZ M) = checkY M μ := by
+  have hζ : IsPrimitiveRoot (expPhase M 1) M := isPrimitiveRoot_expPhase_one hM
+  have h := NecSuf.transform_periodic (K := ℂ) (V := TensorPow M) hM hζ
+      (fun j : Fin M => finIndexToZZ M j)
+      (fun j : Fin M => expPhase (2 * M) (-(finIndexToZZ M j)))
+      (fun j : Fin M => Y j) μ
+  have hL : ∀ ν : ℤ, checkY M ν
+      = ∑ j : Fin M, (expPhase (2 * M) (-(finIndexToZZ M j)) *
+          (expPhase M 1) ^ ((finIndexToZZ M j) * ν)) • Y j := by
+    intro ν
+    rw [checkY]
+    exact Finset.sum_congr rfl fun j _ => by rw [checkPhase_eq_weight_mul hM]
+  rw [inclusionNNtoZZ_eq_natCast, hL (μ + (M : ℤ)), hL μ]   -- 主張の像 `ι_{ℕ→ℤ}(M)` を、必要十分版に渡す Lean の `Nat.cast` へ移す
+  exact h
 
 end Ising2D

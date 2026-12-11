@@ -1,7 +1,7 @@
 /-
 # スカラー倍された因子から作る接頭積（必要十分版）
 
-対応する人手証明のラベル: `<global_spin_flip_jordan_wigner_representation>`（2026-12-07 に本文から参照用ノート `claims_unused_by_chapter_goals_not_adopted.ts` へ退避した）。
+対応する人手証明のラベル: `<global_spin_flip_jordan_wigner_representation>`。
 
 ## 本文との段対応
 

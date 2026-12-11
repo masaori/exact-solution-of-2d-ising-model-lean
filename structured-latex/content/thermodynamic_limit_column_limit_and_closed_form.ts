@@ -1533,7 +1533,11 @@ w
         math(String.raw`k \in \{1,\dots,d\}`),
         " で ",
         math(String.raw`x_k = 0`),
-        " であることを表す）。",
+        " であることを表す。",
+        ref("def_rayleigh_sup"),
+        "・",
+        ref("W_real_is_positive_definite"),
+        " と同じ）。",
         math(String.raw`v \in \mathbb{R}^{d}`),
         " を、成分ごとに",
       ]),
@@ -5420,16 +5424,10 @@ c(M_{\mathrm{col}})
     lean: ["Ising2D.onsager_exact_solution_with_c_plus_value", "Ising2D.onsager_exact_solution_unconditional"],
     statement: [
       paragraph([
-        ref("def_partition_function_2d_ising"),
-        " で定めた列数 ",
-        math(String.raw`M_{\mathrm{col}}`),
-        "、行数 ",
-        math(String.raw`N_{\mathrm{row}}`),
-        " の格子の分配関数 ",
-        math(String.raw`Z(K_1,K_2)`),
-        " について、",
+        ref("partition_function_via_transfer_matrix"),
+        " と同じ設定（結合定数 ",
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
-        " のもとで、",
+        "）のもとで、",
       ]),
       displayMath(
         String.raw`\lim_{M_{\mathrm{col}}\to\infty}\ \lim_{N_{\mathrm{row}}\to\infty}
@@ -5522,6 +5520,14 @@ c(M_{\mathrm{col}})
 &&\bigl(\because\ \blkref{onsager_free_energy_expression}\text{ に }\delta=\tfrac12\text{ を代入}\bigr).
 \end{aligned}`,
       ),
+      paragraph([
+        "**実数解析（Riemann 積分）を使ったのは ",
+        ref("riemann_sum_to_integral"),
+        " を経由する最後の等号だけである**（",
+        ref("remark_real_analysis_escape_point"),
+        "）。それ以外の段はすべて有限サイズの複素行列の積・和・トレースと、",
+        "有限個の実数の不等式で書かれている。",
+      ]),
     ],
     conversion: {
       status: "added",
@@ -5647,7 +5653,9 @@ c(M_{\mathrm{col}})
       paragraph([
         "(3) ",
         ref("onsager_exact_solution"),
-        " そのものである。",
+        " そのものである（その証明は (2) の挟み込みを ",
+        ref("onsager_free_energy_expression"),
+        " と合わせて使う）。",
       ]),
     ],
     conversion: {

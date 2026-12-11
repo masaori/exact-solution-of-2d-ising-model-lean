@@ -491,6 +491,58 @@ y
     },
   },
   {
+    id: "exp_conjugation_proof_003_definition_M_n_C_convergence",
+    kind: "definition",
+    origin: {
+      path: "_old/typst/parts/005_exp(X)Yexp(-X)=exp(ad(X))(Y)の証明/002_式変形アプローチの概要と行列空間の内積ノルム収束の定義.typ",
+      ordinal: 3,
+    },
+    title: { tex: String.raw`M(n;\mathbb{C}) \text{ の Frobenius 内積}` },
+    labels: ["def_frobenius_inner_product"],
+    lean: ["Ising2D.frobeniusInnerProduct"],
+    statement: [
+      paragraph([
+        math(String.raw`n \in \mathbb{Z}_{\ge 1}`),
+        " とし、",
+        math(String.raw`M(n;\mathbb{C}) := \mathrm{Mat}(n,\mathbb{C})`),
+        " を ",
+        math(String.raw`\mathbb{C}^{n\times n}`),
+        "（成分が ",
+        ref("definition_of_cc"),
+        " の ",
+        math(String.raw`\mathbb{C}`),
+        " に属する ",
+        math(String.raw`n\times n`),
+        " 配列全体）と同一視する。以下、",
+        math(String.raw`A=(a_{ij})_{1\le i,j\le n},\ B=(b_{ij})_{1\le i,j\le n}\in M(n;\mathbb{C})`),
+        " とする。",
+      ]),
+      paragraph([
+        ref("def_hermitian_positive_definite"), " の共役転置、", ref("mat_mult"), " の行列積と ", ref("def_trace"), " のトレースを使い、Frobenius 内積 ",
+        math(String.raw`\langle\cdot,\cdot\rangle : M(n;\mathbb{C})\times M(n;\mathbb{C})\to\mathbb{C}`),
+        " を",
+      ]),
+      displayMath(String.raw`\langle A, B\rangle := \mathrm{tr}\!\left(A^{*}B\right)`),
+      paragraph([
+        "と定める。成分表示と内積の基本性質は後続の内積の性質の主張で成分計算から示す。この ",
+        math(String.raw`\langle\cdot,\cdot\rangle`),
+        " のノルムは既出の成分公式 ",
+        ref("def_matrix_norm"),
+        " を使う。後続の内積の性質の主張で、この内積から得る長さと同じ値になることを示す。",
+      ]),
+    ],
+    conversion: {
+      status: "converted",
+      notes: [
+        "原文（Typst）は内積・ノルム・収束の3つとも本文が TODO だった。" +
+          "ノルムと収束は既に labels: def_matrix_norm / matrix_norm_triangle_inequality / " +
+          "matrix_norm_submultiplicativity / matrix_completeness として 002 章で定義・証明済みなので、" +
+          "重複定義を避けて参照で結び、原文が意図していた内積（Frobenius 内積 tr(A^*B)）を" +
+          "ここで新たに定義した。",
+      ],
+    },
+  },
+  {
     id: "exp_conjugation_proof_004_theorem_ad_binomial",
     kind: "theorem",
     origin: {
@@ -801,13 +853,15 @@ y
         math(String.raw`n\in\mathbb{Z}_{\ge 1}`),
         " とし、",
         math(String.raw`\mathrm{M}(n,\mathbb{C}) := \mathrm{Mat}(n,\mathbb{C})`),
-        " は、成分が ",
+        " は ",
+        ref("def_frobenius_inner_product"),
+        " のもの（成分が ",
         ref("definition_of_cc"),
         " の ",
         math(String.raw`\mathbb{C}`),
         " に属する ",
         math(String.raw`n\times n`),
-        " 行列全体とする。交換子は ",
+        " 行列全体）とする。交換子は ",
         ref("ad_binomial"),
         " と同じく ",
         math(String.raw`[P,Q] := PQ-QP\in\mathrm{M}(n,\mathbb{C})`),

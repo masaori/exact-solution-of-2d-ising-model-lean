@@ -504,7 +504,7 @@ theorem trace_Vprime_inv (g : CheckIdx M → ℝ) :
 
 /-- **原文 `trace_of_check_Vprime` Step 4 の各 `μ` の 3 行の鎖**:
 `2cosh(γ(θ̃_μ)/2) ≥ 2·1 = 2 > 0`（人手の `γ(θ̃_μ)` が Lean の `x`）。3 段は人手の 3 行と 1 対 1 である。
-鎖が要るのは `γ(θ̃_μ)/2 ∈ ℝ` だけで、正値性は使わない（`x` は任意の実数でよい）。 -/
+人手は鎖の前に `gamma_theta_tilde_mu_positive` で `γ(θ̃_μ) ∈ ℝ_{>0}` を述べるが、鎖はその正値性を使わない（`x` は任意の実数でよい）。 -/
 theorem two_cosh_half_step4 (x : ℝ) : 2 * Real.cosh (x / 2) > 0 :=
   calc 2 * Real.cosh (x / 2)
       ≥ 2 * 1 := mul_le_mul_of_nonneg_left (cosh_at_least_one (x / 2)) two_pos.le

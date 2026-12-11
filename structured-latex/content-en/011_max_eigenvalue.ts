@@ -123,7 +123,15 @@ export default defineBlocks([
         ". Then",
       ]),
       displayMath(String.raw`u^\top P v = v^\top P u`),
-      paragraph(["holds."]),
+      paragraph([
+        "holds. ",
+        math(String.raw`\mathbb{R}`),
+        " is used because this claim is applied, in ",
+        ref("psd_cauchy_schwarz"),
+        " and in the chapter on the thermodynamic limit, to matrices whose entries take real values. The proof uses only commutativity and associativity of multiplication in ",
+        math(String.raw`\mathbb{R}`),
+        " and finite sums, and does not use limits or completeness.",
+      ]),
     ],
     proof: [
       displayMath(String.raw`\begin{aligned}

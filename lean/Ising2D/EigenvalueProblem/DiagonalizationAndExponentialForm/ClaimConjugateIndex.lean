@@ -5,7 +5,8 @@
 （`structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts` の
 `evensector_003b_claim_conjugate_index_of_check_Z_Y`）
 
-**必要十分版は無い。** (1) は `θ~` の定義から出る書き換えで、
+**必要十分版は無い。** (1)(3) は `θ~` の定義と添字の周期性（既存の必要十分版
+`Ising2D.NecSuf.transform_periodic` の特殊化）から出る書き換えで、
 新たに取り払える構造が無い。(2) は (1)・指数法則・負の角の Euler の公式・`cos(2πj) = 1, sin(2πj) = 0`
 と、包含の和・積の保存と ℂ の符号の計算の行で、使っているのは複素指数関数のこれらの性質と
 ℝ・ℂ の体の等式だけであり、取り払える構造が無い。
@@ -14,10 +15,7 @@
 
   (1) `θ~_{M+1-μ} = 2π - θ~_μ`
   (2) `e^{-ij θ~_{M+1-μ}} = e^{ij θ~_μ}`  (`j ∈ ℤ`)
-
-本文の (3)（`check(Z)_{M+1-μ} = check(Z)_{1-μ}` など）は、本文のどこからも根拠として引かれないので参照用ノート
-`structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した。その形式化の記録
-`checkZ_conj`・`checkY_conj` は `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimCheckZYIndexPeriodicityAndConjugateIndexUnused.lean`。
+  (3) `check(Z)_{M+1-μ} = check(Z)_{1-μ}`,  `check(Y)_{M+1-μ} = check(Y)_{1-μ}`
 
 (1)(2) は `μ ∈ ℤ` 全体で成り立つので、Lean でも `μ : ℤ` のまま述べる
 （`𝓜̌` への制限は必要ない）。
@@ -259,5 +257,31 @@ theorem checkPhase_conj (hM : M ≠ 0) (k μ : ℤ) :
   rw [checkPhase_conj' hM, checkPhase]
   congr 1
   ring
+
+/-- **(3)**: `check(Z)_{M+1-μ} = check(Z)_{1-μ}`。
+
+人手の式変形どおり、添字を `(1-μ)+M` と書き直し、`half_integer_checkZ_periodicity`
+（`checkZ_period`）を添字 `1-μ` に当てる。 -/
+theorem checkZ_conj (hM : M ≠ 0) (μ : ℤ) : checkZ M ((M : ℤ) + 1 - μ) = checkZ M (1 - μ) := by
+  calc
+    checkZ M ((M : ℤ) + 1 - μ) = checkZ M ((1 - μ) + inclusionNNtoZZ M) := by
+      -- Lean だけの段: 主張の Lean の `Nat.cast` の `(M : ℤ)` を、`checkZ_period` の像 `ι_{ℕ→ℤ}(M)` へ移す
+      rw [inclusionNNtoZZ_eq_natCast]
+      -- 人手の段: 添字 `M_col+1-μ` を `(1-μ)+M_col` と書き直す（ℤ の加法の交換律・結合律）
+      rw [show (M : ℤ) + 1 - μ = (1 - μ) + (M : ℤ) by ring]
+    _ = checkZ M (1 - μ) := checkZ_period hM (1 - μ)
+
+/-- **(3)**: `check(Y)_{M+1-μ} = check(Y)_{1-μ}`。
+
+人手の式変形どおり、添字を `(1-μ)+M` と書き直し、`half_integer_checkY_periodicity`
+（`checkY_period`）を添字 `1-μ` に当てる。 -/
+theorem checkY_conj (hM : M ≠ 0) (μ : ℤ) : checkY M ((M : ℤ) + 1 - μ) = checkY M (1 - μ) := by
+  calc
+    checkY M ((M : ℤ) + 1 - μ) = checkY M ((1 - μ) + inclusionNNtoZZ M) := by
+      -- Lean だけの段: 主張の Lean の `Nat.cast` の `(M : ℤ)` を、`checkY_period` の像 `ι_{ℕ→ℤ}(M)` へ移す
+      rw [inclusionNNtoZZ_eq_natCast]
+      -- 人手の段: 添字 `M_col+1-μ` を `(1-μ)+M_col` と書き直す（ℤ の加法の交換律・結合律）
+      rw [show (M : ℤ) + 1 - μ = (1 - μ) + (M : ℤ) by ring]
+    _ = checkY M (1 - μ) := checkY_period hM (1 - μ)
 
 end Ising2D

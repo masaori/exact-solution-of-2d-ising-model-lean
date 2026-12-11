@@ -4,12 +4,11 @@
 
 **対象ラベル**: `periodicity_of_check_fermi`
 
-- 2026-12-07: 添字の周期性 (2) は本文で引用されないため参照用ノートへ移した。対応する角度の鎖と具体値の検算は `sagemath/_old/claims-unused-by-chapter-goals/periodicity_of_check_fermi_index/` に置く。
 - 2026-12-06: (3) の P̌_{M_col+1-μ} の式と分母が ℂ^× に属すること、証明の最後の段落（P̌_ν の 3 等号と分母の鎖）は、代表の承認で本文から参照用ノート `structured-latex/notes/claims_unused_by_chapter_goals_not_adopted.ts` へ退避した。下の該当部分の検算は、退避したノートの証明の検算として残す。
 - ファイル: `structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts`
 - ブロック: `evenfermi_002_claim_periodicity`（γ_1, γ_2 の 2π 周期性と共役添字 M_col+1-μ）
 - 範囲: 準備の第一の cos x + i sin x の 22 等号（6 行目が引く `i(2_C i)^{-1} = 2_C^{-1}` は主張 `i_times_inverse_of_two_i_is_inverse_of_two_in_cc` の参照で、その鎖は同名のラベルのディレクトリが確かめる）、第二の (-k)_R の 7 等号、第三の ℝ の等式 cos(-x) = cos x（`cos_of_negated_real` と `inclusion_rr_to_cc_is_injective` から作る）、(1) の γ_1 の 3 等号と γ_2 の 6 等号、
-  (3) の θ̃_ν の 5 等号・-θ̃_ν の 9 等号・γ_2 の二つの 2 等号・
+  (2) の θ̃_{μ+kM} の 17 等号・-θ̃_{μ+kM} の 4 等号・γ の三つの 2 等号、(3) の θ̃_ν の 5 等号・-θ̃_ν の 9 等号・γ_2 の二つの 2 等号・
   γ_1 の 5 等号・γ の 3 等号・P̌_ν の 3 等号、主張
 
 ## 証明の行との対応
@@ -20,8 +19,8 @@
 | 準備の第二: (-k)_R = -k_R の 7 等号 | `check_angle_chains.sage` | ι_{Z→R} を ZZ → QQ の埋め込みで持ち、k = -30..30 で各行を比べる。ι が和・積・単位元・零を保つことも見る（4 行目の根拠は `inclusion_zz_to_rr_preserves_sum`。定義の再帰での中身は `sagemath/check/inclusion_zz_to_rr_preserves_sum/`） | **PASS** | 成り立つ |
 | 準備の第三: ℝ の等式 cos(-x) = cos x | `check_values_and_claims.sage` | 本文は鎖を持たず、`cos_of_negated_real`（鎖は `sagemath/check/cos_of_negated_real/`）と `inclusion_rr_to_cc_is_injective` を当てる。具体値の照合は作り方で自明（下記）で、中身は `cos_of_negated_real` の検算が担う | **PASS** | 成り立つ |
 | (1) γ_1(θ+2πk_R) の鎖、γ_2(θ+2πk_R) の鎖 | `check_generic_chains.sage`・`check_values_and_claims.sage` | 一般の点: 各行の差が「cos の周期性」「sin の周期性」「準備の exp(ix) の表示」のうちその行の根拠だけのイデアルに入る（対照つき。exp の表示が euler の関係から出ることも確かめる）。具体値: 結合定数 4 組 × M_col = 2..8、θ = ±θ̃_m（m = -M..2M）、k = -3..3 で円分体 Q(ζ_{4M}) の中で各行 | **PASS** | 成り立つ |
-| (2) θ̃_{μ+kM} の 17 等号、-θ̃_{μ+kM} の 4 等号 | `sagemath/_old/claims-unused-by-chapter-goals/periodicity_of_check_fermi_index/check_angle_chains.sage` | π・μ_R・k_R・(M)_R を不定元にした ℚ 上の有理関数体で各行を別々に組み隣と比べる（分数は `def_real_quotient` の y z^{-1} に開く）。M = 2..8、μ = -2M..3M、k = -3..3 で θ/π ∈ QQ として各行。対照: θ̃_{μ+kM} ≠ θ̃_μ + kπ、(M)_R (M)_R^{-1} ≠ (M)_R | **PASS** | 成り立つ |
-| (2) γ_1(θ̃_{μ+kM})・γ_2(±θ̃_{μ+kM}) の各 2 等号 | `sagemath/_old/claims-unused-by-chapter-goals/periodicity_of_check_fermi_index/check_values_and_claims.sage` | 結合定数 4 組 × M_col = 2..8 × μ = -2M..3M × k = -3..3 で、中間の値 γ(θ̃_μ ± 2πk) を含めて円分体で | **PASS** | 成り立つ |
+| (2) θ̃_{μ+kM} の 17 等号、-θ̃_{μ+kM} の 4 等号 | `check_angle_chains.sage` | π・μ_R・k_R・(M)_R を不定元にした ℚ 上の有理関数体で各行を別々に組み隣と比べる（分数は `def_real_quotient` の y z^{-1} に開く）。M = 2..8、μ = -2M..3M、k = -3..3 で θ/π ∈ QQ として各行。対照: θ̃_{μ+kM} ≠ θ̃_μ + kπ、(M)_R (M)_R^{-1} ≠ (M)_R | **PASS** | 成り立つ |
+| (2) γ_1(θ̃_{μ+kM})・γ_2(±θ̃_{μ+kM}) の各 2 等号 | `check_values_and_claims.sage` | 結合定数 4 組 × M_col = 2..8 × μ = -2M..3M × k = -3..3 で、中間の値 γ(θ̃_μ ± 2πk) を含めて円分体で | **PASS** | 成り立つ |
 | (3) θ̃_ν・-θ̃_ν の鎖（ν = M+1-μ） | `check_angle_chains.sage` | 有理関数体で各行と `conjugate_index_of_check_Z_Y` (1)。M = 2..8 の全 μ ∈ M̌ で ν ∈ M̌ と各行。対照: θ̃_ν ≠ -θ̃_μ + π | **PASS** | 成り立つ |
 | (3) γ_2(θ̃_ν)・γ_2(-θ̃_ν)・γ_1(θ̃_ν) の鎖 | `check_generic_chains.sage`・`check_values_and_claims.sage` | γ_1 の鎖は一般の点で各行の根拠のイデアル（周期性、準備の ℝ の等式 cos(-x) = cos x）。具体値は結合定数 4 組 × M_col = 2..8 の全 μ ∈ M̌ で各行を円分体で。対照: γ_2(θ̃_ν) ≠ γ_2(θ̃_μ) | **PASS** | 成り立つ |
 | (3) γ(θ̃_ν) の鎖 | `check_generic_chains.sage`・`check_values_and_claims.sage` | arccosh を未解釈の関数記号として、γ_1 の一致の代入で行が移ることを見る。具体値は γ_1(θ̃_ν) ∈ ℝ_{≥1}（arccosh の定義域）を QQbar で厳密に見る。行の中身の γ_1 の一致は上の行で厳密に確かめている | **PASS** | 成り立つ |

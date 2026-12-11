@@ -1707,7 +1707,9 @@ i_m := \begin{cases} 1 & (\mu(m) = +1) \\ 2 & (\mu(m) = -1) \end{cases}
       ]),
       displayMath(String.raw`(\sigma_m^z\sigma_{m'}^z)_{kk} = \mu(m)_{\mathbb{C}}\,\mu(m')_{\mathbb{C}}`),
       paragraph([
-        "が成り立つ。",
+        "が成り立つ。記号は ",
+        ref("sigma_z_diagonal_action"),
+        " のものである。",
       ]),
     ],
     proof: [
