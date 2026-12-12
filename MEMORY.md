@@ -1,3 +1,5 @@
+2026-12-12: Lean の点検の件数の記録に 19:14 の行を足した。分離 0・繋がり 71・一般論 0・一対一 21 で、前回から変わらない。残る 92 行は状態台帳に Lean で消せない理由を記録した行である。点検の表は一対一で比べない範囲への判断を待つ 1 行だけで、Kaufman・SML の段と英訳の段は達成済みである。
+
 2026-12-12: 一対一と繋がりの検査は、使わない束縛の値と型を依存に数えなくなった。実際に使う束縛と定理の主張は数える。点検の表の該当行を済ませた。
 
 2026-12-11: 代表の答え「これは本文も同じ設定のような省略を行わず、ちゃんと記述するように修正して」で、本文の主張 `partition_function_sandwich`・`Z_equals_trace_of_W`・`onsager_exact_solution` の冒頭の「`partition_function_via_transfer_matrix` と同じ設定」をやめ、設定（K_1, K_2 ∈ ℝ_{>0}、`def_lattice_size` の列数と行数）と V_1, V_2, W, Z の出どころを直接書いた（英語版も）。具体版 `partition_function_sandwich_physical` の使わない `_hset` を外し、一対一の台帳から `onsager_exact_solution`→`partition_function_via_transfer_matrix` の 1 行を消した。点検の表の「使わない have の残る 4 か所」は済みになり、「使わない束縛を検査が使ったと数えない」に着手できる。
