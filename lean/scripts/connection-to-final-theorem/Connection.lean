@@ -4,6 +4,7 @@
 
 最終定理は `Ising2D.onsager_exact_solution_end_to_end` と `Ising2D.transfer_matrix_full_spectrum_end_to_end` である。
 その主張と証明から、Ising2D の定数の主張・本体・帰納型の構成子を推移的にたどり、届いた定数を集める。
+本体のうち、使わない束縛の値（`have _h := 補題` の `補題`）はたどらない（`liveConstants`）。
 mathlib の定数は Ising2D の定数を使わないので、たどるのは Ising2D のモジュールの定数だけでよい。
 
 数える宣言は具体版のものだけである。分類は分離の検査
@@ -84,6 +85,40 @@ def isCoercionInstance (ci : ConstantInfo) : Bool :=
       ``CoeSort, ``CoeFun, ``CoeDep, ``CoeT].contains c
   | none => false
 
+/-- 項が使う定数を集める。ただし、本体が束縛した変数を使わない束縛（`have _h := 補題; …` が作る `let`・`letFun`・
+β 簡約できる `(fun _h => …) 補題`）の値と型は数えない。値は項に残るが、証明はそれを使っていない。
+共有された部分項を二度たどらないよう、たどった部分項を覚える（束縛の外の文脈に結果が依らないので、覚えてよい）。 -/
+partial def liveConstantsAux (e : Expr) : StateM (Std.HashSet Expr × Std.HashSet Name) Unit := do
+  if (← get).1.contains e then return
+  modify fun (v, s) => (v.insert e, s)
+  match e with
+  | .const n _ => modify fun (v, s) => (v, s.insert n)
+  | .app f a =>
+    if let .lam _ _ b _ := f then
+      if !b.hasLooseBVar 0 then
+        liveConstantsAux b
+        return
+    if e.isAppOfArity ``letFun 4 then
+      if let .lam _ _ b _ := e.appArg! then
+        if !b.hasLooseBVar 0 then
+          liveConstantsAux b
+          return
+    liveConstantsAux f
+    liveConstantsAux a
+  | .letE _ t v b _ =>
+    if b.hasLooseBVar 0 then
+      liveConstantsAux t
+      liveConstantsAux v
+    liveConstantsAux b
+  | .lam _ t b _ | .forallE _ t b _ =>
+    liveConstantsAux t
+    liveConstantsAux b
+  | .mdata _ b | .proj _ _ b => liveConstantsAux b
+  | _ => pure ()
+
+def liveConstants (e : Expr) : Array Name :=
+  ((liveConstantsAux e).run ({}, {})).2.2.toArray
+
 def hasComponent (n : Name) (c : String) : Bool :=
   n.components.any fun x => x.toString == c
 
@@ -105,7 +140,7 @@ def usedConstants (ci : ConstantInfo) : Array Name :=
   ci.type.getUsedConstants ++ match ci with
     | .inductInfo i => i.ctors.toArray
     | _ => match ci.value? (allowOpaque := true) with
-      | some v => v.getUsedConstants
+      | some v => liveConstants v
       | none => #[]
 
 #eval show CoreM Unit from do

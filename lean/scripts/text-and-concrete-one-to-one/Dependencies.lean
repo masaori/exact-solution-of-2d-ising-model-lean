@@ -12,6 +12,7 @@
   宣言の本体（定理なら証明、定義なら定義の式）が直接使う Ising2D の宣言。
   自動生成の補助（`._proof_1`・`.match_1` など）の本体が使うものも、それを生んだ宣言が使うものに数える。
   存在から一つを選ぶ `Classical.choose`・`Exists.choose`（と `choose_spec`）の述語の引数は数えない（`bodyConstants`）。
+  使わない束縛の値（`have _h := 補題; …` の `補題`）も数えない（`bodyConstants`）。
 -/
 import Ising2D
 open Lean
@@ -72,13 +73,24 @@ def choicePredicateFns : List Name :=
 
 /-- 本体が使う定数を集める。ただし、`choicePredicateFns` に直接渡した述語の引数（第 2 引数）だけはたどらない。
 述語は存在の証明の型（主張）で、そこにしか現れない定数は、選んだ値の定義がそれを使ったことにならない（存在の証明はたどる）。
-共有された部分項を二度たどらないよう、たどった部分項を覚える。 -/
+また、本体が束縛した変数を使わない束縛（`have _h := 補題; …` が作る `let`・`letFun`・β 簡約できる `(fun _h => …) 補題`）の
+値と型は数えない。値は項に残るが、証明はそれを使っていない。
+共有された部分項を二度たどらないよう、たどった部分項を覚える（束縛の外の文脈に結果が依らないので、覚えてよい）。 -/
 partial def bodyConstantsAux (e : Expr) : StateM (Std.HashSet Expr × Std.HashSet Name) Unit := do
   if (← get).1.contains e then return
   modify fun (v, s) => (v.insert e, s)
   match e with
   | .const n _ => modify fun (v, s) => (v, s.insert n)
-  | .app .. =>
+  | .app f a =>
+    if let .lam _ _ b _ := f then
+      if !b.hasLooseBVar 0 then
+        bodyConstantsAux b
+        return
+    if e.isAppOfArity ``letFun 4 then
+      if let .lam _ _ b _ := e.appArg! then
+        if !b.hasLooseBVar 0 then
+          bodyConstantsAux b
+          return
     let fn := e.getAppFn
     let args := e.getAppArgs
     if fn.isConst && choicePredicateFns.contains fn.constName! && args.size ≥ 2 then
@@ -86,11 +98,12 @@ partial def bodyConstantsAux (e : Expr) : StateM (Std.HashSet Expr × Std.HashSe
       for i in [0:args.size] do
         if i != 1 then bodyConstantsAux args[i]!
     else
-      bodyConstantsAux e.appFn!
-      bodyConstantsAux e.appArg!
+      bodyConstantsAux f
+      bodyConstantsAux a
   | .letE _ t v b _ =>
-    bodyConstantsAux t
-    bodyConstantsAux v
+    if b.hasLooseBVar 0 then
+      bodyConstantsAux t
+      bodyConstantsAux v
     bodyConstantsAux b
   | .lam _ t b _ | .forallE _ t b _ =>
     bodyConstantsAux t
