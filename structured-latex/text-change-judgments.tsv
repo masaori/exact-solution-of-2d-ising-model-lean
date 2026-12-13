@@ -1,0 +1,277 @@
+# 基準の版（commit c22c2e2d の本文）から変わった本文のブロックの判定表。判定の種類と意味は docs/ゴール台帳.md の本文の段の節が正本である。
+# 一行に「ブロック<TAB>変化<TAB>今の中身のハッシュ<TAB>判定<TAB>理由」。tools/verify-text-changes-are-judged.ts が確かめる。
+real_bilinear_value_of_symmetric_matrix_is_symmetric	変更	84376901facd7299	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+real_bilinear_value_is_additive_in_right_vector	変更	cb6507eecfb90e95	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+real_bilinear_value_is_additive_in_left_vector	変更	b5db55045560289c	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+real_bilinear_value_with_nonnegative_entries_is_nonnegative	変更	8f7e42c29cffcfc4	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+real_bilinear_value_of_scalar_multiple_vector	変更	dc237a0948b02168	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+real_bilinear_value_is_sum_with_real_matrix_vector_product	変更	fd9f2d13de47e465	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+real_bilinear_value_at_most_value_at_absolute_vector	変更	7a8d632bac815f50	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+chapter_organization_goal_of_this_paper	変更	d2d9025288dfb596	指示	論文のゴールに、Kaufman・SML の段の三章（W の全固有値と有限の格子での Z）と、方法の対応の節への案内を足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+chapter_organization_parts_and_chapters	変更	248b80b0996fb197	指示	部と章の並びと章のゴールの説明に、Kaufman・SML の段の三章（ε の固有値 −1 の側の対角化・選択則・W の全固有値）を足した（2026-12-05 の代表の指示）。
+chapter_organization_goal_minus_sector_diagonalization	追加	e6bb7b8f5f674fdb	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+chapter_organization_goal_minus_sector_selection_rule	追加	3a8d5fc89dc251de	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+chapter_organization_goal_full_spectrum_of_transfer_matrix	追加	27e1bfc452c52809	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+id:chapter_organization_heading_correspondence_with_sml_and_kaufman	追加	c73b198c4b72ab06	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+chapter_organization_correspondence_sources_and_symbols	追加	feb513041c886fb9	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+chapter_organization_correspondence_step_by_step	追加	f1c76b68a962a258	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+chapter_organization_correspondence_steps_with_different_tools	追加	27203859a6f76867	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+chapter_organization_correspondence_contents_not_included	追加	f33851b69459ff22	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+specific_heat_log_divergence	変更	46b7f3d6fdab9916	欠け	証明が根拠を書かずに使っていた sinh 2K > 0（cosh_sinh_basic_properties の (3)）、cosh² − sinh² = 1（同 (2)。名前だけの根拠を引用に直した）、x log(1/x) の導関数の符号（real_exp_positive と real_log_strictly_increasing）の引用を足した（2026-12-06・12-07）。
+Z_Y_generate_algebra	変更	91257a1f7a322cf0	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+def_half_integer_modes	変更	2847c634e28de945	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+conjugate_index_of_check_Z_Y	変更	137e331b9e9a7067	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+anticommutator_of_check_Z_Y	変更	a7ccbba991f1996c	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+recover_Z_Y_from_check_Z_Y	変更	b6f1ce2140e6181a	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+id:Athetatilde_000_remark_overview	変更	81312cc4c1e1f837	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+def_gamma_theta	変更	12d9cd3a8ba7366c	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+gamma_2_theta_tilde_nonzero	変更	8257275bb09786a3	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+relation_of_gamma_2_theta_tilde	変更	1f3540c551b39a34	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+det_A_theta_tilde	変更	eab38867cb0918aa	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+gamma1_gt_1_theta_tilde	変更	8d26ce92e254b51c	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+periodicity_of_check_fermi	変更	9ddf89114a18a2b0	記号・移す	θ̃_μ の引用を def_theta_tilde へ付け替えた。主張の (3) にあった P̌_{M+1−μ} の式とその証明を参照用ノートへ移した（2026-12-06）。基準の版でこの式を引くブロックは無く、(3) を引く主張（action_of_T_check_Vprime_on_check_psi ほか）が使うのは γ_1・γ_2・γ の関係だけである。
+anticommutator_of_check_psi	変更	c0b60a1ae718cac6	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+iH_is_real_symmetric	変更	b677e630f64198ca	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+def_Theta_delta_M	変更	f158c0e883f20306	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+trace_of_check_number_operator_product	変更	4af2cda060c3f5f2	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+check_joint_eigenspace_decomposition	変更	fde86c3474acd21f	欠け・移す	大きさ 2^M ≥ 1 とトレースの出どころを示す文を足した（2026-12-11）。主張の (5)（ℂ^{2^M} が im Q̌_ε の直和であること）とその証明を参照用ノートへ移した（2026-12-05）。基準の版で (5) を引いていたのは eigenvalues_of_check_Vprime と eigenvalues_of_V_plus の対角化可能性の部分だけで、その部分も移した。
+eigenvalues_of_check_Vprime	変更	90feda3717689d85	移す・引用・欠け	主張から、V̌' が対角化可能で固有値が重複度込みで exp(ǧ(ε)) で尽くされること、固有値が正であること、固有値が相異なるとは限らないという注を、証明ごと参照用ノートへ移した（2026-12-05・12-08）。基準の版でこれを引くブロックは無く、引く側が使うのは V̌'Q̌_ε の関係と ǧ の定義だけである。級数がノルムで収束することの根拠を、各点収束を述べる exp_converges から、ノルムでの収束そのものを述べる matrix_exp_series_converges (1) に直した。固有ベクトルの文に零行列 def_zero_matrix と固有ベクトル def_eigenvector の定義の引用を足した。
+trace_of_check_Vprime	変更	4d020f6b241cf770	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+V_plus_is_positive_definite	変更	44637bcf600e6612	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+trace_V_plus_is_positive	変更	721a634f692e44d0	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+constant_c_value_even_sector	変更	b97c30df4e2a29e7	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+eigenvalues_of_V_plus	変更	c771d4ec3aac53ab	移す	主張から、V^(+) が対角化可能であること（固有ベクトルの基底）と、Λ̌_ε > 0（旧 (2) の前半）を、証明ごと参照用ノートへ移した（2026-12-05）。基準の版で (2) を引く主張（max_eigenvalue_of_V_plus_simple・c_plus_equals_Lambda_half_integer ほか）が使うのは最大と最小の比較で、正値性と対角化可能性を引くブロックは無い。残した文は基準の版と同じ。
+max_eigenvalue_of_V_plus_simple	変更	ff5d0bc91ff5cf67	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+trace_of_epsilon_V_plus_via_check_eigenvalues	変更	36f908e7a0573b6e	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+def_open_chain_spin_energy	変更	2bb1c4bac6b864dc	誤り	E(s) は実数 s(m) の ℝ での有限和なのに、基準の版は値を ∈ ℤ と書いていた。∈ ℝ に直し、s(m)・積・和の出どころを書いた（2026-12-07）。
+trace_of_epsilon_V_plus	変更	44d2158753ae1f1f	欠け	大きさ 2^M ≥ 1 とトレースの出どころを示す文を足し（2026-12-11）、根拠を書かずに使っていた (−(−s))(m) = s(m) を、準備の −s の定義から書いた（2026-12-06）。
+max_eigenvector_in_even_sector	変更	fec31a6fbda07a5a	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus	変更	ae41b733b262c285	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+id:heading_chapter_full_spectrum_of_transfer_matrix	追加	82f22d56fd831ae0	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+id:full_spectrum_remark_overview	追加	cd3e0649c8923e03	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+sign_product_over_binary_word_is_parity	追加	eaa9fda64c265364	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+sum_over_binary_words_of_real_ones	追加	460f552a0704be7f	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+linearity_of_sum_over_binary_words_of_complex_numbers	追加	d234992723d86e68	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+sum_over_binary_words_of_exponentials_is_product_of_cosh	追加	a834c5ee991cc963	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+signed_sum_over_binary_words_of_exponentials_is_product_of_sinh	追加	6494582cb41c17da	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_projectors_on_epsilon_eigen_matrix	追加	0bf11658832ec97d	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_minus_projector_on_epsilon_eigen_matrix	追加	95e04f975e58ab68	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_plus_sector_weight_of_check_Q	追加	34733d6a4a191f6d	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+plus_sector_weight_by_value_of_eta	追加	b5a2e11ec9668ce5	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_minus_sector_weight_of_hat_Q	追加	ea60f12a60eb67f0	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+minus_sector_weight_by_value_of_hat_eta	追加	828edb33531e2c87	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+plus_projector_as_weighted_sum_of_check_Q	追加	6011f6883996520b	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+minus_projector_as_weighted_sum_of_hat_Q	追加	549fd3d3c8c0360d	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+identity_as_weighted_sum_of_joint_eigenprojectors	追加	757e88f41f26ef61	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+W_on_weighted_check_Q	追加	73a597771c19db88	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+W_on_weighted_hat_Q	追加	c0d3909fef1f96e0	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+count_of_plus_sector_weights	追加	e42969f057aa7550	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+count_of_minus_sector_weights	追加	8626cfc3ad579cc5	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_indicator_of_complex_value	追加	c8d5d49409e25c26	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_eigenprojector_of_W_by_sector_weights	追加	7166855f5a403339	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_multiplicity_of_W_eigenvalue_by_sector_weights	追加	b7af0e69019b436e	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+W_times_eigenprojector_is_lambda_times_eigenprojector	追加	a369d824f10fd024	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+eigenprojector_fixes_eigenvectors_of_W	追加	8cd59e45e7f865a7	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+eigenspace_of_W_is_image_of_eigenprojector	追加	0485f05fb5be9202	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+trace_of_eigenprojector_of_W_is_multiplicity	追加	f67c2d7769d1bbbb	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+eigenprojector_of_W_is_idempotent	追加	947109e8938cf9a6	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+full_spectrum_of_symmetrized_transfer_matrix	追加	fd9fb87235d36d1b	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+sum_of_plus_and_minus_sector_weights	追加	46c4c87913d4b60f	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+binary_words_form_a_finite_list	追加	27e6fa947955a46b	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+set_of_eigenvalues_of_W_is_finite	追加	23332d864c0fb11c	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+set_of_eigenvalues_of_W_is_nonempty	追加	e293aeed24c2358c	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+sum_of_multiplicities_over_distinct_eigenvalues_of_W	追加	6d1471398cebe527	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+trace_of_W_power_via_full_spectrum	追加	633080832aaece9e	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+trace_of_W_power_four_term_formula	追加	fc08524e70cd7ea0	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+Z_equals_trace_of_W	変更	d30117dbebb825c2	指示・欠け	冒頭の「partition_function_via_transfer_matrix と同じ設定」をやめて、K_1, K_2・列数・行数・V_1, V_2, W, Z とトレースの出どころを直接書いた（2026-12-11 の代表の指示「本文も同じ設定のような省略を行わず、ちゃんと記述するように修正して」）。n_0 の略記を証明から主張の冒頭へ移した。
+partition_function_four_term_formula	追加	112fea42fa1abe34	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+id:heading_chapter_minus_sector_diagonalization	追加	d279e4d693e1ef16	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_odd_eigenvectors_of_epsilon	追加	4d4c2955f18938cf	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_H1_minus	追加	4a33d0cc47dfb199	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_V1_minus	追加	6f5834c4435e6cd8	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_commutes_with_jordan_wigner_Y_Z_product	追加	5d54eebf4c403b4d	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_commutes_with_open_chain_Y_Z_bond_sum	追加	4206699a77a4e456	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_commutes_with_H1_minus	追加	a4876e1ecad511ee	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+V1_restriction_to_odd_eigenspace	追加	e24accbd6e6f43b9	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_epsilon_minus_projector	追加	042b71363f07e06c	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_minus_projector_properties	追加	ce79efaf7dfc7436	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_projectors_sum_to_identity	追加	faefb363d67a574a	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_minus_projector_commutes_with_epsilon_commuting_matrix	追加	6226b2ad3fdf8de1	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_V1_minus_square_root	追加	45ffc3b26e362a89	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_V_minus	追加	46a930084980b3c8	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_commutes_with_V1_minus_square_root	追加	477ba4f82fa920ae	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_minus_projector_commutes_with_V2	追加	c068de3a809843e0	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_minus_projector_commutes_with_V1_minus_square_root	追加	2ae3535a602115f1	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+symmetrized_transfer_matrix_on_minus_sector	追加	f86df900f5d862a2	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_projector_commutes_with_V_plus	追加	ced220038aa07d91	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_minus_projector_commutes_with_V_minus	追加	dafd0b5712bf6fb3	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+matrix_power_agrees_on_image_of_commuting_idempotent	追加	5ce4307ed9210d43	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+trace_of_W_power_sector_decomposition	追加	6ed2ce3a9f9fc3ce	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_theta_integer_momentum	追加	e295679b144f81d3	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_integer_momentum_hatZ	追加	8f60fa6dcea258fe	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_integer_momentum_hatY	追加	c5d59a1e0eff7ba2	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+exp_of_negative_i_two_pi_integer_is_one	追加	24482e6406e9da5b	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+integer_momentum_phase_periodicity	追加	ba68d97e33bf0b1b	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+integer_momentum_special_values	追加	977f60d502873f28	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_hat_index_set	追加	e18627391f369b1e	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+conjugate_index_of_hat_Z_Y	追加	f709861439680462	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+commutator_of_H_minus_and_hat_Z_Y	追加	8acd98e4d4ba2a91	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+V1_minus_half_invertible	追加	a3ba558484f30f81	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_T_V_minus	追加	84e57c92077aa662	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+V_minus_factors_invertible	追加	5dcc89197112b7cd	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+T_V_minus_is_conjugation	追加	baf4aee7f9f9d066	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+nesting_of_commutator_of_H_minus_and_hat_Z	追加	bb8a85420825a653	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+cosh_sinh_coefficient_conversion_for_hat	追加	f4ff17a899236b31	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+extract_taylor_coefficient_of_hat_Z_Y	追加	b5b37bce5bffcbc0	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+T_actions_on_hat_Z_Y	追加	e45cc3ff81e027b5	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+calc_of_TxT_hat_Z_Y	追加	4b8245c2c60c0f6a	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+T_V_minus_hat_Z_Y	追加	9f42ada0ed0d667c	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+relation_of_gamma_2_general_theta	追加	6077d093fca8d20b	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+relation_of_gamma_2_nonzero_general_theta	追加	44d57159fd12d7f0	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+det_A_general_theta	追加	7c438c0b6bfb9e23	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+eigenvector_of_A_general_theta	追加	fb11e9bf1d1394ba	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+diagonalization_P_D_general_theta	追加	0c7a2dbf23397e1a	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+gamma1_gt_1_general_theta	追加	8a37f7695b064c64	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+gamma_positive_general_theta	追加	97a2a8da2238fdfd	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+lambda_eq_exp_gamma_general_theta	追加	3b52c5b13bfb1dba	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+gamma_2_theta_integer_momentum_nonzero	追加	a1ef0c114a8f6c28	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+gamma_theta_integer_momentum_positive	追加	a14d4c2c067a6456	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_zero_mode_energy	追加	d54083f3cd252fa8	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+gamma_at_zero_is_abs_zero_mode_energy	追加	ece990fb69fdacc6	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+gamma_at_zero_mode	追加	79c1d83fa68690fb	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+gamma_2_at_zero_mode_nonzero_iff	追加	eb6f749656605a41	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+A_theta_zero_mode_identity_when_zero_mode_energy_vanishes	追加	b2a5888ca3a9f39f	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+diagonalization_of_A_theta_integer_momentum	追加	b7dc0268d3e910d4	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+anticommutator_of_hat_Z_Y	追加	a8d255b7190d9b08	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+recover_Z_Y_from_hat_Z_Y	追加	fe84f334ac560680	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy	追加	41c6012d5e12071d	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+diagonalization_of_A_theta_zero_mode_signed	追加	9e92ce37650ff6bf	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_hat_P	追加	38d2938907003de2	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_hat_fermi	追加	5a4299510cb6e8d3	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+periodicity_of_hat_fermi	追加	2b50ecabe028f9f1	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+anticommutator_of_hat_psi	追加	74e08d50cbf1a52e	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_hat_epsilon	追加	4ffe894b169eec19	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+commutation_V_minus_hat_psi	追加	5cdfbe298c9db1a8	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_hat_Vprime	追加	2aa62cc35b0dc07d	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+action_of_T_hat_Vprime_on_hat_psi	追加	fc814456afe4960e	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+T_V_minus_eq_T_hat_Vprime_on_hat_Z_Y	追加	5c8fc947ff7fb191	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+T_V_minus_eq_T_hat_Vprime	追加	b4ee9c355764e779	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+V_minus_eq_c_hat_Vprime	追加	d808b9c04ade91db	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_hat_number_operator	追加	8df982253dc1cb96	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+hat_number_operator_idempotent	追加	982f06738e60333a	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+hat_number_operators_commute	追加	4d0f65b4538df4aa	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+trace_of_hat_number_operator_product	追加	d03fb5cf30564b63	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+hat_joint_eigenspace_decomposition	追加	8c761f8b69dc9a1a	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+hat_X_in_number_operators	追加	6fcbbb2a4896fd27	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+eigenvalues_of_hat_Vprime	追加	14553ebcc223388d	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+eigenvalues_of_inverse_of_hat_Vprime	追加	ae686205fede323d	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+trace_of_hat_Vprime	追加	c7f3041944f682d9	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+iH_minus_is_real_symmetric	追加	456047d60b6bfb10	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+sign_flip_conjugation_minus	追加	4644f838d587e6cd	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+V_minus_is_positive_definite	追加	87545cf7c60f842f	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+V_minus_is_invertible	追加	eddbe24e0e87d8b7	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+trace_V_minus_is_positive	追加	fa957626f8837da9	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+constant_c_value_odd_sector	追加	6f9c4782dde2e564	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+eigenvalues_of_V_minus	追加	0b1426f63e86f942	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+id:heading_chapter_minus_sector_selection_rule	追加	3f72c00ed3ad45ad	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+H1_minus_in_sigma_z_form	追加	caee73fd3c5eb926	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+V1_minus_square_root_property	追加	fc8eeef42fb2ce09	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+trace_of_epsilon_V_minus	追加	310c111987662f3a	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+id:minus_sector_selection_rule_remark_selection_rule_overview	追加	cb485957a8fcadf4	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_anticommutes_with_hat_Z_Y	追加	fbccb7b4585c6fdd	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+idempotent_with_trace_one_has_nonzero_fixed_column	追加	70f462b992b38f03	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+hat_Q_has_nonzero_fixed_column	追加	fbc8cef841c6578a	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_eigenvalue_on_hat_Q	追加	03269531a8aae1f6	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+hat_Q_image_sector_by_eta	追加	a1970aed9b831ac3	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+trace_of_epsilon_V_minus_via_hat_eigenvalues	追加	b2f6037bd27f4b0b	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+hat_varkappa_factorizes_through_zero_mode	追加	53f1f0d25ffbba00	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+difference_of_trace_bases_via_zero_mode_energy	追加	7b830c9d0cb7ca67	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+difference_of_real_powers_factors_through_difference	追加	b3190758ec654926	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+selection_rule_of_V_minus_off_critical_point	追加	b768923b4b487a5b	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+complex_one_ne_negative_complex_one	追加	e3ae5fae1c2b0a0f	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+selection_rule_of_V_minus_at_critical_point	追加	c5c602e026e6a0e4	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+id:minus_sector_selection_rule_remark_max_odd_sector_eigenvalue_overview	追加	c6ba3bfe7c5a0cce	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy	追加	c9660291867f7973	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+each_hat_Lambda_is_eigenvalue_of_V_minus	追加	e9e26b6ef18c4a3f	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+def_odd_sector_eigenvalues_of_V_minus	追加	3878de9ffac7997f	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+odd_sector_eigenvalues_of_V_minus	追加	c7e2e745d2e48277	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+max_odd_sector_eigenvalue_of_V_minus	追加	6c9db85e8b34f247	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+Lambda_zero_via_integer_momentum_energies	追加	c7bd3cb65d146749	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+value_of_max_odd_sector_eigenvalue_of_V_minus	追加	c58651af5862e5f8	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+duality_c2_star_eq_s2_star_c2	変更	5a9b9051bf57d609	欠け	根拠を書かずに使っていた sinh K_2 > 0・cosh K_2 > 0（cosh_sinh_basic_properties の (3)・(1)）と cosh² − sinh² = 1（同 (2)）の引用を足した（2026-12-07）。
+def_theta_tilde	追加	c43f68533e90fcb4	記号	主張 antiperiodic_exp_sum の文の中で := で定めていた θ̃_μ と像の記号（整数・実数・複素数への包含）を、この定義のブロックへ移した（2026-12-06）。中身は基準の版の antiperiodic_exp_sum の該当の文と同じ。
+antiperiodic_exp_sum	変更	245d23f5fb456b21	記号	主張の文の中で := で定めていた θ̃_μ と像の記号を、定義のブロック def_theta_tilde へ移し、この主張は def_theta_tilde を引くようにした（2026-12-06）。主張の内容は基準の版と同じ。
+def_half_integer_checkZ	変更	4ed5d1d4ec64ba12	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+def_half_integer_checkY	変更	5b5b84f2806629f4	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+half_integer_phase_antiperiodicity	変更	1e3e60914e383f2d	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+half_integer_phase_periodicity	変更	24222c4b3b905712	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+half_integer_checkZ_periodicity	変更	5e51d3e6254160e9	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+half_integer_checkY_periodicity	変更	2f333f417f688d6e	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+def_check_index_set	変更	a181008c23c0d535	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+nesting_of_commutator_of_H_and_check_Z	変更	593503676cd556d0	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+cosh_sinh_coefficient_conversion_for_check	変更	4d912f5e4f334bdf	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+factorization_of_A_theta_general	変更	fe8668840fdfdeae	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+T_V_plus_check_Z_Y_via_B1_B2_B1	変更	a839150fcaaaefd5	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+def_jordan_wigner_Z_matrices	変更	481075a83891a3d3	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+def_jordan_wigner_Y_matrices	変更	67c58cca29787b9e	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+V2_in_Z_Y	変更	0218ce9ea24f0766	欠け	根拠を書かずに使っていた σ^xσ^x = I に pauli_matrix_products の引用を足した（2026-12-06）。
+V1_restriction_to_eigenspaces	変更	19e12bc85cfdc13e	欠け	行列の積と線型写像の作用を同一視する箇所（ε̂f = f など 3 か所）に、根拠 end_agrees_with_matrix_vector_product の引用を足した（2026-12-06）。
+partition_function_via_transfer_matrix	変更	3964c3c3a3304bf2	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+partition_function_via_pauli_transfer_matrices	変更	f4714a383aad9449	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+id:maxeig_remark_overview_c_plus_and_epsilon	変更	25e32d94fa8c8866	指示	Kaufman・SML の段（2026-12-05 の代表の指示）で、εW = Wε の主張 epsilon_commutes_with_W を、それを引く全固有値の章より前の Jordan–Wigner 表示の章へ移したので（2026-12-10）、この章の概観の「示す」を「引く」に直した。
+epsilon_is_real_symmetric	変更	7e664a69d8a2f4f5	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+epsilon_real_is_symmetric	変更	6a8a1e707595e7b4	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+epsilon_real_square_is_identity	変更	547d58e770f866c1	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+epsilon_real_fixes_sum_of_vector_and_its_image	変更	333c97910cbbd585	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+sum_of_nonnegative_vector_and_its_epsilon_real_image_is_nonzero	変更	2323425aa4690511	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four	変更	2ec37de16e23bfe1	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+epsilon_real_fixed_vector_iff_inclusion_in_even_eigenvectors	変更	4895a43ad7d3f6c2	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+c_plus_le_c	変更	f933df899089197e	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+epsilon_real_commutes_with_W_real	変更	02fe1770d3e0245d	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice	変更	b20dc98cec399c14	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+onsager_free_energy_expression	変更	908afe90bbdf3f1b	欠け	根拠を書かずに使っていた 2 sinh 2K_2 > 0 に cosh_sinh_basic_properties の (3) の引用を足した（2026-12-06）。
+remark_remaining_input_even_sector	変更	5111a6815caec4dc	記号	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。
+c_plus_equals_Lambda_half_integer	変更	e700368712e01997	記号・欠け	記号 θ̃_μ と像の記号（整数・実数・複素数への包含）を、主張 antiperiodic_exp_sum の中の := から定義のブロック def_theta_tilde へ移したので（2026-12-06）、それを引く箇所を def_theta_tilde へ付け替えた。ほかの文は基準の版と同じ。 加えて、本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+c_between_Lambda_half_and_twice_Lambda_half	変更	c5506eb8dd00419d	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+onsager_exact_solution	変更	9bbf0a185843403b	指示・欠け	冒頭の「partition_function_via_transfer_matrix と同じ設定」をやめて設定を直接書いた（2026-12-11 の代表の指示「本文も同じ設定のような省略を行わず、ちゃんと記述するように修正して」）。三つの量が正である根拠（cosh_sinh_basic_properties の (3) と exp の正値性、両側評価）を足した（2026-12-06）。
+c_plus_value_c_sandwich_and_double_limit_of_log_Z	変更	5e51dd9cf457a986	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
+W_is_real_symmetric_positive_definite	変更	bedb0ce6b5479d4f	欠け	根拠を書かずに使っていた (2s_2)^{M/2} > 0 に cosh_sinh_basic_properties の (3) の引用を足した（2026-12-06）。
+partition_function_sandwich	変更	719048490ca30485	指示	冒頭の「partition_function_via_transfer_matrix と同じ設定」をやめて、K_1, K_2・列数・行数を直接書いた（2026-12-11 の代表の指示「本文も同じ設定のような省略を行わず、ちゃんと記述するように修正して」）。
+negative_number_to_sqrt	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+radial_normalization_exists_unique	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+def_complex_to_unit_circle	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+cos_arctan_sin_arctan	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+angle_representation_of_rr	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+polar_multiplication_well_defined	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+operations_on_polar_representation	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+monoid_of_polar_representation	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+polar_zero_class_criterion	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+inverse_in_polar_representation	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+right_inverse_in_polar_representation_is_unique	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+multiplicative_group_of_polar_representation	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+phi_cartesian_after_phi_polar_is_identity	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+isomorphism_of_phi_cartesian	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+arg_of_product_of_complex_numbers	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+arg_of_quotient_of_complex_numbers	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+range_of_args_of_multiple_of_complex_numbers	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+range_of_args_of_square_of_complex_numbers	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+range_of_args_of_reciprocal_of_complex_numbers	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+condition_of_commutativity_of_sqrt_and_product	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+sqrt_squared_is_original	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+square_of_sqrt	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+inverse_of_sqrt_cc	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+sqrt_cc_of_inverse	削除		移す	計算公式の章の極形式・偏角・複素平方根のブロック（2026-12-07 に 24 ブロックを移した）。基準の版でこのブロックを引くのは、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+finite_sum_of_matrix_sums	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+scalar_sum_distributes_over_matrix	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+kronecker_family_of_independent_family_is_independent	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+cosh_sinh_product	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+end_acts_on_kronecker_products	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+frobenius_inner_product_axioms	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+brianhall_exc14	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+sinh_cosh_taylor_series	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+epsilon_anticommutes_with_site_sigma_y	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+epsilon_commutes_with_V1	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+epsilon_projector_commutes_with_V1	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+epsilon_projector_commutes_with_V1_plus	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+Z_Y_linearly_independent	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
+even_eigenspace_is_complex_subspace	削除		移す	基準の版でこのブロックを引くブロックは無いか、同じく移したブロックだけで、最終定理から届かない。参照用ノートへ移した。
