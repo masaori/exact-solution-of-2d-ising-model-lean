@@ -6,6 +6,7 @@
 
 - ファイル: `structured-latex/content/eigenvalue_problem_minus_sector_selection_rule.ts`
 - ブロック: `minus_sector_selection_rule_claim_epsilon_eigenvalue_on_hat_Q`（εQ̂_ϵ = η̂_ϵQ̂_ϵ、符号の反転則、η̂_ϵ = η̂_(1,…,1)(−1)^{M−|ϵ|}、ε = η̂_(1,…,1)(−1)^M Π(I − 2n̂_μ)）
+- 2026-12-13: この項目は参照用ノートへ移した（(4) ε = η̂_(1,…,1)(−1)^M Π(I − 2n̂_μ) と、その証明の段。ノート `note_minus_sector_selection_rule_epsilon_eigenvalue_on_hat_Q_unused_item_parity_form`）。
 
 ## 証明の行との対応
 

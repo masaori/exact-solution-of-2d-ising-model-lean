@@ -10,6 +10,42 @@ export default defineBlocks([
     labels: [],
   },
   {
+    id: "exp_linear_map_000a_definition_real_exp_series",
+    kind: "definition",
+    title: { text: "Partial sums, limit and remainder of the exponential series of a nonnegative real number" },
+    labels: ["def_real_exp_series"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`a \in \mathbb{R}_{\ge 0}`),
+        ", and for ",
+        math(String.raw`N \in \mathbb{Z}_{\ge 0}`),
+        " define",
+      ]),
+      displayMath(
+        String.raw`E_N(a) := \sum_{m=0}^{N}\frac{a^m}{m!}
+\qquad (a^0 := 1,\ 0! := 1)`,
+      ),
+      paragraph([
+        "When the real sequence ",
+        math(String.raw`(E_N(a))_{N\ge 0}`),
+        " converges, its limit is written ",
+        math(String.raw`E(a) := \sum_{m=0}^{\infty}\frac{a^m}{m!}`),
+        ", and for ",
+        math(String.raw`N \in \mathbb{Z}_{\ge 0}`),
+        " the remainder is defined by ",
+        math(String.raw`R_N(a) := E(a)-E_N(a)`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 real_exp_series_converges の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "exp_linear_map_000a_claim_real_exp_series_converges",
     kind: "claim",
     origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 1 },
@@ -22,20 +58,23 @@ export default defineBlocks([
         math(String.raw`a \in \mathbb{R}_{\ge 0}`),
         ", and for ",
         math(String.raw`N \in \mathbb{Z}_{\ge 0}`),
-        " put",
+        " use ",
+        ref("def_real_exp_series"),
+        " ",
+        math(String.raw`E_N(a)`),
+        ". Then the following hold.",
       ]),
-      displayMath(
-        String.raw`E_N(a) := \sum_{m=0}^{N}\frac{a^m}{m!}
-\qquad (a^0 := 1,\ 0! := 1)`,
-      ),
-      paragraph(["Then the following hold."]),
       list([
         [
           "(1) ",
           math(String.raw`(E_N(a))_{N\ge 0}`),
-          " is monotonically nondecreasing and bounded above, and it converges. Its limit is written ",
-          math(String.raw`E(a) := \sum_{m=0}^{\infty}\frac{a^m}{m!}`),
-          ".",
+          " is monotonically nondecreasing and bounded above, and it converges. Hence the ",
+          ref("def_real_exp_series"),
+          " limit ",
+          math(String.raw`E(a) = \sum_{m=0}^{\infty}\frac{a^m}{m!}`),
+          " and remainder ",
+          math(String.raw`R_N(a)`),
+          " are defined.",
         ],
         [
           "(2) For every ",
@@ -46,7 +85,7 @@ export default defineBlocks([
         ],
         [
           "(3) The remainder ",
-          math(String.raw`R_N(a) := E(a)-E_N(a)`),
+          math(String.raw`R_N(a) = E(a)-E_N(a)`),
           " is nonnegative and ",
           math(String.raw`R_N(a)\to 0\ (N\to\infty)`),
           ". Moreover, for ",
@@ -63,7 +102,11 @@ export default defineBlocks([
         math(String.raw`a\ge 0`),
         ", each term satisfies ",
         math(String.raw`a^m/m!\ge 0`),
-        ", so",
+        ", so taking the difference of the ",
+        ref("def_real_exp_series"),
+        " partial sums ",
+        math(String.raw`E_N(a)`),
+        " gives",
       ]),
       displayMath(
         String.raw`E_{N+1}(a)-E_N(a)=\frac{a^{N+1}}{(N+1)!}\ge 0`,
@@ -142,8 +185,10 @@ export default defineBlocks([
       paragraph([
         "Step 3: (1). A monotonically nondecreasing sequence of real numbers that is bounded above converges (by the completeness of ",
         math(String.raw`\mathbb{R}`),
-        ", that is, every set bounded above has a supremum). Hence ",
-        math(String.raw`E(a):=\lim_{N\to\infty}E_N(a)`),
+        ", that is, every set bounded above has a supremum). Hence the ",
+        ref("def_real_exp_series"),
+        " limit ",
+        math(String.raw`E(a)=\lim_{N\to\infty}E_N(a)`),
         " exists.",
       ]),
       paragraph([
@@ -168,11 +213,11 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 \sum_{m=p}^{q}\frac{a^m}{m!}
 &= E_q(a)-E_{p-1}(a)
-&&\bigl(\because\ E_N(a)=\sum_{m=0}^{N}a^m/m! \text{: taking the difference of two of these}\bigr)\\
+&&\bigl(\because\ \blkref{def_real_exp_series}\ \text{:}\ E_N(a)=\sum_{m=0}^{N}a^m/m! \text{, taking the difference of two of these}\bigr)\\
 &\le E(a)-E_{p-1}(a)
 &&\bigl(\because\ (2)\bigr)\\
 &= R_{p-1}(a)
-&&\bigl(\because\ R_N(a)=E(a)-E_N(a) \text{: definition}\bigr)
+&&\bigl(\because\ \blkref{def_real_exp_series}\ \text{:}\ R_N(a)=E(a)-E_N(a)\bigr)
 \end{aligned}`,
       ),
     ],
@@ -184,6 +229,105 @@ export default defineBlocks([
           "実数の指数級数の収束と剰余評価を、章の冒頭に置いた。",
         "2026-09-01 の式変形統一で、三本の鎖に行中の \\quad(\\because …) で置かれていた根拠 8 行を、" +
           "他の証明と同じ行末の根拠列（aligned の &&）へ揃えた。内容・式変形・根拠は変えていない。",
+      ],
+    },
+  },
+  {
+    id: "exp_linear_map_000b_definition_matrix_exp_partial_sum",
+    kind: "definition",
+    title: { text: "Partial sums of the exp series of a matrix" },
+    labels: ["def_matrix_exp_partial_sum"],
+    statement: [
+      paragraph(["The matrix product is that of ", ref("mat_mult"), ", and the inclusion used when real coefficients are treated as complex numbers is that of ", ref("inclusion_rr_to_cc"), "."]),
+      paragraph([
+        "Let ",
+        math(String.raw`K := \mathbb{R}`),
+        " or ",
+        math(String.raw`K := \mathbb{C}`),
+        ", ",
+        math(String.raw`n \in \mathbb{Z}_{\ge 1}`),
+        ", and ",
+        math(String.raw`A \in \mathrm{Mat}(n,K)`),
+        ". Put ",
+        math(String.raw`A^0 := I`),
+        " (the identity matrix), and for ",
+        math(String.raw`N \in \mathbb{Z}_{\ge 0}`),
+        " define",
+      ]),
+      displayMath(String.raw`S_N(A) := \sum_{m=0}^{N}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`),
+      paragraph(["These are the partial sums of the exp series."]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 matrix_exp_series_converges の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "exp_linear_map_claim_matrix_power_norm_bound",
+    kind: "claim",
+    title: { text: "The norm of a matrix power is at most the power of the norm" },
+    labels: ["matrix_power_norm_bound"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`K := \mathbb{R}`),
+        " or ",
+        math(String.raw`K := \mathbb{C}`),
+        ", ",
+        math(String.raw`n \in \mathbb{Z}_{\ge 1}`),
+        ", and ",
+        math(String.raw`A \in \mathrm{Mat}(n,K)`),
+        "; the norm is that of ",
+        ref("def_matrix_norm"),
+        ", and the power ",
+        math(String.raw`A^m`),
+        " is the product of ",
+        math(String.raw`m`),
+        " copies of ",
+        math(String.raw`A`),
+        " under the product of ",
+        ref("mat_mult"),
+        " (",
+        math(String.raw`A^{m+1}=A^mA`),
+        "). For ",
+        math(String.raw`m \in \mathbb{Z}_{\ge 1}`),
+        ",",
+      ]),
+      displayMath(String.raw`\|A^m\|\le\|A\|^m`),
+      paragraph(["holds."]),
+    ],
+    proof: [
+      paragraph([
+        "We prove this by induction on ",
+        math(String.raw`m`),
+        ". For ",
+        math(String.raw`m=1`),
+        " it is an equality. If it holds for ",
+        math(String.raw`m`),
+        ", then by ",
+        ref("matrix_norm_submultiplicativity"),
+        ",",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\|A^{m+1}\|
+&= \|A^m A\|
+&&\bigl(\because\ A^{m+1}=A^m A\bigr) \\
+&\le \|A^m\|\cdot\|A\|
+&&\bigl(\because\ \text{submultiplicativity of the norm}\bigr) \\
+&\le \|A\|^m\cdot\|A\|
+&&\bigl(\because\ \text{induction hypothesis}\bigr) \\
+&= \|A\|^{m+1}
+&&\bigl(\because\ \text{definition of powers}\bigr)
+\end{aligned}`,
+      ),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: matrix_exp_series_converges の証明の中の Step 1（m ≥ 1 で ‖A^m‖ ≤ ‖A‖^m）を、matrix_exp_series_converges・theorem_exp_product が使うので主張にした。証明は Step 1 の段をそのまま写した。",
       ],
     },
   },
@@ -207,12 +351,14 @@ export default defineBlocks([
         math(String.raw`A \in \mathrm{Mat}(n,K)`),
         ", and let the norm and convergence be those of ",
         ref("def_matrix_norm"),
-        ". Put ",
-        math(String.raw`A^0 := I`),
-        " (the identity matrix) and",
+        ". For the ",
+        ref("def_matrix_exp_partial_sum"),
+        " partial sums ",
+        math(String.raw`S_N(A) \in \mathrm{Mat}(n,K)`),
+        " (",
+        math(String.raw`N \in \mathbb{Z}_{\ge 0}`),
+        "), the following hold.",
       ]),
-      displayMath(String.raw`S_N(A) := \sum_{m=0}^{N}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`),
-      paragraph(["Then the following hold."]),
       list([
         [
           "(1) ",
@@ -226,9 +372,11 @@ export default defineBlocks([
           math(String.raw`M_A := \|I\| + E(\|A\|)`),
           " (where ",
           math(String.raw`E`),
-          " is the limit in ",
+          " is the limit of ",
+          ref("def_real_exp_series"),
+          ", which exists by ",
           ref("real_exp_series_converges"),
-          "), we have ",
+          " (1)), we have ",
           math(String.raw`\|S_N(A)\| \le M_A`),
           " for every ",
           math(String.raw`N`),
@@ -244,29 +392,10 @@ export default defineBlocks([
         math(String.raw`m\ge 1`),
         ", ",
         math(String.raw`\|A^m\|\le\|A\|^m`),
-        ". We prove this by induction on ",
-        math(String.raw`m`),
-        ". For ",
-        math(String.raw`m=1`),
-        " it is an equality. If it holds for ",
-        math(String.raw`m`),
-        ", then by ",
-        ref("matrix_norm_submultiplicativity"),
-        ",",
+        " (",
+        ref("matrix_power_norm_bound"),
+        ").",
       ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\|A^{m+1}\|
-&= \|A^m A\|
-&&\bigl(\because\ A^{m+1}=A^m A\bigr) \\
-&\le \|A^m\|\cdot\|A\|
-&&\bigl(\because\ \text{submultiplicativity of the norm}\bigr) \\
-&\le \|A\|^m\cdot\|A\|
-&&\bigl(\because\ \text{induction hypothesis}\bigr) \\
-&= \|A\|^{m+1}
-&&\bigl(\because\ \text{definition of powers}\bigr)
-\end{aligned}`,
-      ),
       paragraph([
         "Step 2: convergence of the real series ",
         math(String.raw`\sum_{m=0}^{\infty}\left\|\frac{1}{m!}A^m\right\|`),
@@ -288,7 +417,7 @@ export default defineBlocks([
 &\le \|I\| + \sum_{m=1}^{N}\frac{\|A\|^m}{m!}
 &&\bigl(\because\ \text{Step 1}\bigr) \\
 &= \|I\| + \bigl(E_N(\|A\|) - 1\bigr)
-&&\bigl(\because\ \blkref{real_exp_series_converges}\ \text{:}\ E_N(a)\ \text{as defined there}\ (a \to \|A\| \in \mathbb{R}_{\ge 0},\ \blkref{def_matrix_norm})\ \text{, in which the term for}\ m=0\ \text{is}\ \|A\|^0/0! = 1\text{. For }N=0\ \text{the sum on the left is the empty sum}\ 0\ \text{and}\ E_0(\|A\|)-1=0\bigr) \\
+&&\bigl(\because\ \blkref{def_real_exp_series}\ \text{:}\ E_N(a)\ \text{as defined there}\ (a \to \|A\| \in \mathbb{R}_{\ge 0},\ \blkref{def_matrix_norm})\ \text{, in which the term for}\ m=0\ \text{is}\ \|A\|^0/0! = 1\text{. For }N=0\ \text{the sum on the left is the empty sum}\ 0\ \text{and}\ E_0(\|A\|)-1=0\bigr) \\
 &\le \|I\| + E_N(\|A\|)
 &&\bigl(\because\ 1 \ge 0\ \text{gives}\ E_N(\|A\|) - 1 \le E_N(\|A\|)\bigr) \\
 &\le \|I\| + E(\|A\|)
@@ -525,9 +654,9 @@ S := \sum_{m=0}^{\infty}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`,
         math(String.raw`|b_{ij}|\ge 0`),
         " and ",
         math(String.raw`\|B\|\ge 0`),
-        ", Step 0 of ",
-        ref("matrix_norm_triangle_inequality"),
-        " (monotonicity of the square on nonnegative real numbers) gives",
+        ", ",
+        ref("nonnegative_real_order_from_squares"),
+        " (the order of nonnegative real numbers from the order of their squares) gives",
       ]),
       displayMath(String.raw`|b_{ij}| \le \|B\| \qquad (i,j\in\{1,\dots,n\})`),
       paragraph([
@@ -855,8 +984,8 @@ s_i
 \qquad \sigma(k,l) := (k-1)n+l`,
       ),
       paragraph([
-        " we rewrite the double sum as a single sum (rearrangement of the terms of a finite sum), and applying Step 4 of ",
-        ref("matrix_norm_triangle_inequality"),
+        " we rewrite the double sum as a single sum (rearrangement of the terms of a finite sum), and applying ",
+        ref("real_finite_sequence_cauchy_schwarz"),
         " (the Cauchy--Schwarz inequality for finite sequences) to ",
         math(String.raw`u_{\sigma(k,l)}:=|y_{kl}|`),
         " and ",
@@ -880,8 +1009,8 @@ s_i
         math(String.raw`\sum_{k,l}|y_{kl}|\,\left\|\Phi\!\left(E^{(k,l)}\right)\right\|`),
         ", and ",
         math(String.raw`c_{\Phi}\|Y\|`),
-        " are both nonnegative, so by Step 0 of ",
-        ref("matrix_norm_triangle_inequality"),
+        " are both nonnegative, so by ",
+        ref("nonnegative_real_order_from_squares"),
         ",",
       ]),
       displayMath(
@@ -981,7 +1110,7 @@ s_i
 &\le \|Y\|\sum_{m=0}^{N}\frac{c_{\Phi}^{\,m}}{m!}
 &&(\because\ \text{applying (2b) to each term})\\
 &\le \|Y\|\,E(c_{\Phi})
-&&(\because\ \blkref{real_exp_series_converges}\ \text{(2) applied to}\ a=c_{\Phi}\ \text{, and}\ \|Y\|\ge 0)
+&&(\because\ \blkref{real_exp_series_converges}\ \text{(2) applied to}\ a=c_{\Phi}\ \text{(}E\ \text{is the limit of}\ \blkref{def_real_exp_series}\ \text{), and}\ \|Y\|\ge 0)
 \end{aligned}`,
       ),
       paragraph([
@@ -1583,7 +1712,7 @@ A\exp(B)
     labels: ["theorem_exp_product"],
     lean: ["Ising2D.matrix_exp_product", "Ising2D.real_exp_add_of_exp_product", "Ising2D.complex_exp_add_of_exp_product"],
     statement: [
-      paragraph(["The matrix product is that of ", ref("mat_mult"), ", the operations on entries are those of ", ref("complex_numbers_form_a_field"), ", the inclusion of real coefficients is that of ", ref("inclusion_rr_to_cc"), ", and the nonnegative square root is that of ", ref("definition_of_sqrt_r_positive"), ". For binomial coefficients and Pascal's rule we use those stated in the definition and in the preparation of the proof of ", ref("ad_binomial"), "."]),
+      paragraph(["The matrix product is that of ", ref("mat_mult"), ", the operations on entries are those of ", ref("complex_numbers_form_a_field"), ", the inclusion of real coefficients is that of ", ref("inclusion_rr_to_cc"), ", and the nonnegative square root is that of ", ref("definition_of_sqrt_r_positive"), ". Binomial coefficients are those of ", ref("def_binomial_coefficient"), ", and for Pascal's rule we use ", ref("binomial_coefficient_pascal_rule"), "."]),
       paragraph([
         "Let ",
         math(String.raw`K := \mathbb{R}`),
@@ -1711,7 +1840,7 @@ AB^{m+1}
 &= \sum_{j=0}^{k+1}\left(\binom{k}{j-1}+\binom{k}{j}\right)A^{j}B^{k+1-j}
 &&\left(\because\ \binom{k}{-1}:=0,\ \binom{k}{k+1}:=0\ \text{are set, and the sums are combined}\right)\\
 &= \sum_{j=0}^{k+1}\binom{k+1}{j}A^{j}B^{k+1-j}
-&&(\because\ \text{Pascal's rule})
+&&(\because\ \text{Pascal's rule; }\blkref{binomial_coefficient_pascal_rule}\ (m \to k,\ k \to j))
 \end{aligned}`,
       ),
       paragraph([
@@ -1763,9 +1892,11 @@ S_NT_N
         math(String.raw`\|I\|=\sqrt{n}^{\,(\mathbb{R}_{\ge 0})}`),
         " and ",
         math(String.raw`n\ge 1`),
-        "). By Step 1 of ",
-        ref("matrix_exp_series_converges"),
-        ", ",
+        "). By ",
+        ref("matrix_power_norm_bound"),
+        " (",
+        math(String.raw`m \to j`),
+        "), ",
         math(String.raw`\|A^j\|\le a^j`),
         " for ",
         math(String.raw`j\ge 1`),
@@ -1855,7 +1986,7 @@ S_NT_N
 \left(\sum_{j=P_N}^{N}\frac{a^j}{j!}\right)E_N(b)
 +E_N(a)\left(\sum_{l=P_N}^{N}\frac{b^l}{l!}\right)
 \right)
-&&(\because\ \blkref{real_exp_series_converges}\ \text{: the definitions of}\ E_N(b),\ E_N(a)\ \text{ (with the summation variable}\ m\ \text{written as}\ l,\ j\ \text{)})\\
+&&(\because\ \blkref{def_real_exp_series}\ \text{: the definitions of}\ E_N(b),\ E_N(a)\ \text{ (with the summation variable}\ m\ \text{written as}\ l,\ j\ \text{; the}\ R_N(\cdot),\ E(\cdot)\ \text{from the next line on are those of the same definition)})\\
 &\le \|I\|^2\left(R_{P_N-1}(a)\,E_N(b)+E_N(a)\,R_{P_N-1}(b)\right)
 &&(\because\ N\ge 1\ \text{implies, by}\ N\ge (N+1)/2\ \text{and the minimality of}\ P_N\ \text{,}\ P_N\le N\ \text{, and then }\blkref{real_exp_series_converges}\ \text{(3)}\ (p\to P_N,\ q\to N)\text{. }N=0\ \text{implies, by}\ P_N\in\mathbb{Z}_{\ge 1}\ \text{and minimality,}\ P_N=1>N\ \text{, so the sum is the empty sum}\ 0\ \text{, which is bounded using (3) by}\ R_{P_N-1}\ge 0\text{. The factors}\ E_N(\cdot)\ \text{are sums of nonnegative terms, hence}\ \ge 0\text{, and }\|I\|^2\ge 0)\\
 &\le \|I\|^2\left(R_{P_N-1}(a)\,E(b)+E(a)\,R_{P_N-1}(b)\right)
@@ -1895,10 +2026,11 @@ S_NT_N
         " of ",
         ref("matrix_exp_series_converges"),
         " (2) (",
-        math(String.raw`M_A=\|I\|+E(\|A\|)`),
+        "where we put ",
+        math(String.raw`M_A:=\|I\|+E(\|A\|)`),
         " and ",
-        math(String.raw`M_B=\|I\|+E(\|B\|)`),
-        " are ",
+        math(String.raw`M_B:=\|I\|+E(\|B\|)`),
+        "; the two estimates are ",
         ref("matrix_exp_series_converges"),
         " (2) applied to ",
         math(String.raw`A`),
@@ -2326,15 +2458,35 @@ a
         math(String.raw`K`),
         " in ",
         ref("def_matrix_norm"),
-        "). Here ",
-        math(String.raw`x^0 := 1`),
-        ", ",
-        math(String.raw`x^{m+1} := x^m\,x`),
+        "). Here the powers ",
+        math(String.raw`x^m`),
         " (",
         math(String.raw`m \in \mathbb{Z}_{\ge 0}`),
-        "), and ",
+        ") are those of ",
+        ref("def_power_of_real_number"),
+        " for ",
+        math(String.raw`K = \mathbb{R}`),
+        " and those of ",
+        ref("def_power_of_complex_number"),
+        " for ",
+        math(String.raw`K = \mathbb{C}`),
+        ", and ",
         math(String.raw`0! := 1`),
-        ".",
+        ". ",
+        math(String.raw`\frac{x^m}{m!}`),
+        " is the product of the real number ",
+        math(String.raw`\frac{1}{m!}`),
+        " and ",
+        math(String.raw`x^m`),
+        " (for ",
+        math(String.raw`K = \mathbb{C}`),
+        ", ",
+        math(String.raw`\frac{1}{m!}`),
+        " is made an element of ",
+        math(String.raw`\mathbb{C}`),
+        " by ",
+        ref("inclusion_rr_to_cc"),
+        " and then multiplied).",
       ]),
     ],
     proof: [
@@ -2357,7 +2509,7 @@ a
 &= [1]_K
    \quad (\because \text{the diagonal entry of the identity matrix is } 1) \\
 &= [x^0]_K
-   \quad (\because \text{the convention of the claim } x^0 := 1)
+   \quad (\because \text{the definition of powers } x^0 := 1\text{; for }K = \mathbb{R} \text{, }\blkref{def_power_of_real_number}\text{; for }K = \mathbb{C} \text{, }\blkref{def_power_of_complex_number})
 \end{aligned}`,
       ),
       paragraph([
@@ -2379,7 +2531,7 @@ a
 &= x^m\,x
    \quad (\because \blkref{def_one_by_one_matrix}) \\
 &= x^{m+1}
-   \quad (\because \text{the convention of the claim } x^{m+1} := x^m\,x)
+   \quad (\because \text{the definition of powers } x^{m+1} := x^m\,x\text{; for }K = \mathbb{R} \text{, }\blkref{def_power_of_real_number}\text{; for }K = \mathbb{C} \text{, }\blkref{def_power_of_complex_number})
 \end{aligned}`,
       ),
       paragraph(["so"]),
@@ -2396,7 +2548,7 @@ a
         "Step 2 (entries of the partial sums). For the partial sum ",
         math(String.raw`S_N([x]_K) = \sum_{m=0}^{N}\frac{1}{m!}[x]_K^{\,m} \in \mathrm{Mat}(1,K)`),
         " of ",
-        ref("matrix_exp_series_converges"),
+        ref("def_matrix_exp_partial_sum"),
         ",",
       ]),
       displayMath(
@@ -2423,7 +2575,7 @@ a
 &= \left|\left(S_N([x]_K)\right)_{11} - \left(\exp([x]_K)\right)_{11}\right|
    \quad (\because \blkref{def_scalar_exp}) \\
 &\to 0 \quad (N \to \infty)
-   \quad (\because \blkref{exp_converges}\text{ (1b) applied to } n = 1,\ A = [x]_K,\ i = j = 1 \text{. }\textstyle\sum_{m=0}^{\infty}\frac{1}{m!}[x]_K^{\,m} = \exp([x]_K)\text{ is }\blkref{def_exp}\text{ (1)})
+   \quad (\because \blkref{exp_converges}\text{ (1b) applied to } n = 1,\ A = [x]_K,\ i = j = 1 \text{. }\textstyle\sum_{m=0}^{\infty}\frac{1}{m!}[x]_K^{\,m} = \exp([x]_K)\text{ is }\blkref{def_exp}\text{ (1), and the limit exists by }\blkref{matrix_exp_series_converges}\text{ (1)})
 \end{aligned}`,
       ),
       paragraph([
@@ -2590,7 +2742,7 @@ a
       ),
       paragraph([
         "holds. For the partial sums of ",
-        ref("matrix_exp_series_converges"),
+        ref("def_matrix_exp_partial_sum"),
         ", for ",
         math(String.raw`N = 0`),
         ",",
@@ -2599,7 +2751,7 @@ a
         String.raw`\begin{aligned}
 S_0([0]_K)
 &= \sum_{m=0}^{0}\frac{1}{m!}[0]_K^{\,m}
-   \quad (\because \blkref{matrix_exp_series_converges}\text{: } S_N\ (N \to 0)) \\
+   \quad (\because \blkref{def_matrix_exp_partial_sum}\text{: } S_N\ (N \to 0)) \\
 &= \sum_{j=1}^{1}\frac{1}{(j-1)!}[0]_K^{\,j-1}
    \quad (\because K = \mathbb{R} \text{: shift the index by 1; } K = \mathbb{C} \text{: }\blkref{def_finite_sum_of_matrices_from_index_zero}\ (\text{the upper limit of the sum} \to 0,\ X_k \to \tfrac{1}{k!}[0]_{\mathbb{C}}^{\,k})) \\
 &= \frac{1}{0!}[0]_K^{\,0}
@@ -2623,7 +2775,7 @@ S_0([0]_K)
         String.raw`\begin{aligned}
 S_N([0]_K)
 &= \sum_{m=0}^{N}\frac{1}{m!}[0]_K^{\,m}
-   \quad (\because \blkref{matrix_exp_series_converges}\text{: } S_N) \\
+   \quad (\because \blkref{def_matrix_exp_partial_sum}\text{: } S_N) \\
 &= \frac{1}{0!}[0]_K^{\,0} + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
    \quad (\because \text{separating the 0th term}) \\
 &= \frac{1}{0!}I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
@@ -2665,7 +2817,9 @@ S_N([0]_K)
         ref("def_matrix_norm"),
         ". On the other hand, by ",
         ref("def_exp"),
-        " (1), ",
+        " (1) and ",
+        ref("matrix_exp_series_converges"),
+        " (1) (existence of the limit), ",
         math(String.raw`S_N([0]_K) \to \exp([0]_K)`),
         ". By the uniqueness of the limit in ",
         ref("matrix_norm_triangle_inequality"),
@@ -2896,11 +3050,13 @@ S_N([0]_K)
         math(String.raw`a > 0`),
         ". We use ",
         math(String.raw`E_N(a) = \sum_{m=0}^{N}\frac{a^m}{m!}`),
-        " and ",
-        math(String.raw`E(a) = \lim_{N\to\infty}E_N(a)`),
         " of ",
+        ref("def_real_exp_series"),
+        " and its limit ",
+        math(String.raw`E(a) = \lim_{N\to\infty}E_N(a)`),
+        ", which exists by ",
         ref("real_exp_series_converges"),
-        " (applicable since ",
+        " (1) (applicable since ",
         math(String.raw`a \in \mathbb{R}_{\ge 0}`),
         "). For ",
         math(String.raw`u \in \mathbb{R}`),
@@ -2948,7 +3104,7 @@ S_N([0]_K)
 &= \left|E_N(a) - E(a)\right|
    \quad (\because \text{above, } \|[u]_{\mathbb{R}}\| = |u|) \\
 &\to 0 \quad (N \to \infty)
-   \quad (\because E(a) \text{ is the limit of } (E_N(a))_N \text{. }\blkref{real_exp_series_converges}\text{ (1)})
+   \quad (\because E(a) \text{ is the limit of } (E_N(a))_N \text{. }\blkref{def_real_exp_series}\text{, }\blkref{real_exp_series_converges}\text{ (1)})
 \end{aligned}`,
       ),
       displayMath(
@@ -2959,7 +3115,7 @@ S_N([0]_K)
 &= \left|E_N(a) - \exp(a)\right|
    \quad (\because \text{above, } \|[u]_{\mathbb{R}}\| = |u|) \\
 &= \left|\sum_{m=0}^{N}\frac{a^m}{m!} - \exp(a)\right|
-   \quad (\because \blkref{real_exp_series_converges}\text{: the definition of } E_N(a) \text{. The convention for the powers } a^m \text{ is the same as in }\blkref{scalar_exp_is_limit_of_partial_sums}\text{}) \\
+   \quad (\because \blkref{def_real_exp_series}\text{: the definition of } E_N(a) \text{. The powers } a^m \text{ are those of }\blkref{def_power_of_real_number}\text{}) \\
 &\to 0 \quad (N \to \infty)
    \quad (\because \blkref{scalar_exp_is_limit_of_partial_sums}\text{ with } K = \mathbb{R},\ x = a \text{})
 \end{aligned}`,
@@ -2997,7 +3153,7 @@ E(a)
 &\ge E_1(a)
    \quad (\because \blkref{real_exp_series_converges}\text{ (2)}) \\
 &= 1 + a
-   \quad (\because E_1(a) = \tfrac{a^0}{0!} + \tfrac{a^1}{1!}) \\
+   \quad (\because E_1(a) = \tfrac{a^0}{0!} + \tfrac{a^1}{1!}\text{; }\blkref{def_real_exp_series}\text{: } E_N(a) \text{ and its } a^0 := 1,\ 0! := 1) \\
 &> 1
    \quad (\because a > 0)
 \end{aligned}`,
@@ -3115,15 +3271,17 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         math(String.raw`\left(x_{\mathbb{C}}\right)^m = \left(x^m\right)_{\mathbb{C}}`),
         " by induction on ",
         math(String.raw`m`),
-        " (the conventions for powers ",
+        " (the definitions of powers ",
         math(String.raw`x^0 := 1`),
         " and ",
         math(String.raw`x^{m+1} := x^m\,x`),
-        " are those of ",
-        ref("scalar_exp_is_limit_of_partial_sums"),
-        "; the left-hand side is a power for ",
+        " are, on the left-hand side, those of ",
+        ref("def_power_of_complex_number"),
+        " for ",
         math(String.raw`K = \mathbb{C}`),
-        ", and the inner part of the right-hand side is a power for ",
+        ", and in the inner part of the right-hand side, those of ",
+        ref("def_power_of_real_number"),
+        " for ",
         math(String.raw`K = \mathbb{R}`),
         "). For ",
         math(String.raw`m = 0`),
@@ -3133,9 +3291,9 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 \left(x_{\mathbb{C}}\right)^0
 &= 1_{\mathbb{C}}
-   \quad (\because \text{the convention for powers } x^0 := 1 \text{ with } K = \mathbb{C} \text{. }\blkref{scalar_exp_is_limit_of_partial_sums}) \\
+   \quad (\because \text{the definition of powers } x^0 := 1 \text{ with } K = \mathbb{C} \text{. }\blkref{def_power_of_complex_number}) \\
 &= \left(x^0\right)_{\mathbb{C}}
-   \quad (\because 1_{\mathbb{C}} \text{ is the shorthand from }\blkref{inclusion_rr_to_cc}\text{, } r_{\mathbb{C}} \text{ with } r = 1\text{, and the convention for powers } x^0 := 1 \text{ with } K = \mathbb{R} \text{. }\blkref{scalar_exp_is_limit_of_partial_sums})
+   \quad (\because 1_{\mathbb{C}} \text{ is the shorthand from }\blkref{inclusion_rr_to_cc}\text{, } r_{\mathbb{C}} \text{ with } r = 1\text{, and the definition of powers } x^0 := 1 \text{ with } K = \mathbb{R} \text{. }\blkref{def_power_of_real_number})
 \end{aligned}`,
       ),
       paragraph([
@@ -3147,13 +3305,13 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 \left(x_{\mathbb{C}}\right)^{m+1}
 &= \left(x_{\mathbb{C}}\right)^m x_{\mathbb{C}}
-   \quad (\because \text{the convention for powers } x^{m+1} := x^m\,x \text{ with } K = \mathbb{C} \text{. }\blkref{scalar_exp_is_limit_of_partial_sums}) \\
+   \quad (\because \text{the definition of powers } x^{m+1} := x^m\,x \text{ with } K = \mathbb{C} \text{. }\blkref{def_power_of_complex_number}) \\
 &= \left(x^m\right)_{\mathbb{C}}\, x_{\mathbb{C}}
    \quad (\because \text{induction hypothesis}) \\
 &= \left(x^m\,x\right)_{\mathbb{C}}
    \quad (\because \text{the product chain above}) \\
 &= \left(x^{m+1}\right)_{\mathbb{C}}
-   \quad (\because \text{the convention for powers } x^{m+1} := x^m\,x \text{ with } K = \mathbb{R} \text{. }\blkref{scalar_exp_is_limit_of_partial_sums})
+   \quad (\because \text{the definition of powers } x^{m+1} := x^m\,x \text{ with } K = \mathbb{R} \text{. }\blkref{def_power_of_real_number})
 \end{aligned}`,
       ),
       paragraph([
@@ -3165,7 +3323,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 \frac{\left(x_{\mathbb{C}}\right)^m}{m!}
 &= \left(\frac{1}{m!}\right)_{\mathbb{C}}\left(x_{\mathbb{C}}\right)^m
-   \quad (\because K = \mathbb{C} \text{: } x^m/m! \text{ is the product with the real coefficient } 1/m! \text{ via }\blkref{inclusion_rr_to_cc}\text{. Step 2 of }\blkref{scalar_exp_is_limit_of_partial_sums}\text{, }\blkref{def_exp}) \\
+   \quad (\because K = \mathbb{C} \text{: } x^m/m! \text{ is the product with the real coefficient } 1/m! \text{ via }\blkref{inclusion_rr_to_cc}\text{. }\blkref{scalar_exp_is_limit_of_partial_sums}\text{: the reading, in its statement, of } x^m/m! \text{}) \\
 &= \left(\frac{1}{m!}\right)_{\mathbb{C}}\left(x^m\right)_{\mathbb{C}}
    \quad (\because \text{above, } \left(x_{\mathbb{C}}\right)^m = \left(x^m\right)_{\mathbb{C}}) \\
 &= \left(\frac{1}{m!}\,x^m\right)_{\mathbb{C}}

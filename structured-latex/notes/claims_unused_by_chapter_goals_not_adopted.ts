@@ -4105,7 +4105,7 @@ d_\nu
   },
   {
     id: "note_exp_conjugation_proof_003b_claim_frobenius_inner_product_axioms_unused_by_chapter_goals",
-    targets: ["def_frobenius_inner_product"],
+    targets: ["def_ad_X_matrix"],
     title: { text: "Frobenius 内積の性質（Hermite 内積の公理と Cauchy--Schwarz の不等式）" },
     body: [
       NOT_ADOPTED,
@@ -4124,7 +4124,7 @@ d_\nu
         "、",
         math(String.raw`\mathrm{Re}`),
         " は ",
-        ref("def_frobenius_inner_product"), "、複素共役は ", ref("def_complex_conjugate"), "、実部は ", ref("def_real_imag_parts"), " のものとする。次が成り立つ。",
+        "〔def_frobenius_inner_product〕", "、複素共役は ", ref("def_complex_conjugate"), "、実部は ", ref("def_real_imag_parts"), " のものとする。次が成り立つ。",
       ]),
       list([
         [

@@ -75,3 +75,5 @@ bash sagemath/tools/run-all-checks.sh global_spin_flip_jordan_wigner_representat
 ```
 
 実行ログは `sagemath/check/global_spin_flip_jordan_wigner_representation/logs/` に保存する。
+
+- 2026-12-13: 対象のブロックが最終定理から届かなくなったので、本文から参照用ノート structured-latex/notes/blocks_unreached_from_final_theorems.ts へ移した。この検算はここへ移して残す。

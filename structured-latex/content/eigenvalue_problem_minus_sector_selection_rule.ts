@@ -1498,7 +1498,7 @@ V_1^{(-)}
         "、",
         math(String.raw`\hat{Q}_\epsilon`),
         " は ",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         "。）",
       ]),
     ],
@@ -1651,7 +1651,7 @@ V_1^{(-)}
         " とし、",
         math(String.raw`\nu \in \hat{\mathcal{M}}`),
         " について ",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         " の ",
         math(String.raw`\hat{Q}_\epsilon`),
         " の定義の因子を ",
@@ -1717,11 +1717,11 @@ V_1^{(-)}
         String.raw`\begin{aligned}
 \varepsilon\,\hat{Q}_\epsilon
 &= \varepsilon\prod_{\nu=1}^{M_{\mathrm{col}}}A_\nu
-&&\bigl(\because\ \blkref{hat_joint_eigenspace_decomposition}\text{ の }\hat{Q}_\epsilon\text{ の定義と }A_\nu\text{ の置き方}\bigr)\\
+&&\bigl(\because\ \blkref{def_hat_joint_eigenprojector}\text{ の }\hat{Q}_\epsilon\text{ の定義と }A_\nu\text{ の置き方}\bigr)\\
 &= \Bigl(\prod_{\nu=1}^{M_{\mathrm{col}}}A_\nu\Bigr)\varepsilon
 &&\bigl(\because\ \blkref{matrix_commuting_with_each_factor_commutes_with_finite_product}\ (n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ X \to \varepsilon,\ A_j \to A_\nu)\bigr)\\
 &= \hat{Q}_\epsilon\,\varepsilon
-&&\bigl(\because\ \blkref{hat_joint_eigenspace_decomposition}\text{ の }\hat{Q}_\epsilon\text{ の定義と }A_\nu\text{ の置き方}\bigr)
+&&\bigl(\because\ \blkref{def_hat_joint_eigenprojector}\text{ の }\hat{Q}_\epsilon\text{ の定義と }A_\nu\text{ の置き方}\bigr)
 \end{aligned}`,
       ),
     ],
@@ -1881,7 +1881,7 @@ Q_{ii}
         "、",
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
         " とし、",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         " の ",
         math(String.raw`\hat{Q}_\epsilon \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
         " を取る。このとき",
@@ -1902,7 +1902,9 @@ Q_{ii}
         math(String.raw`2^{M_{\mathrm{col}}}`),
         " 行 1 列の行列）。とくに ",
         math(String.raw`q = \hat{Q}_\epsilon q`),
-        " なので ",
+        " なので、",
+        ref("def_matrix_image"),
+        " の像の定め方により ",
         math(String.raw`q \in \mathrm{im}\,\hat{Q}_\epsilon`),
         " である。",
       ]),
@@ -1942,6 +1944,22 @@ Q_{ii}
     },
   },
   {
+    id: "minus_sector_selection_rule_definition_number_of_ones_of_hat_word",
+    kind: "definition",
+    title: { tex: String.raw`|\epsilon| \ \left(\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}\right)` },
+    labels: ["def_number_of_ones_of_hat_word"],
+    statement: [
+      paragraph([
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        " に対し ",
+        math(String.raw`|\epsilon| := \#\{\mu \in \hat{\mathcal{M}} \mid \epsilon_\mu = 1\}`),
+        " と定める。",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 epsilon_eigenvalue_on_hat_Q の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
     id: "minus_sector_selection_rule_claim_epsilon_eigenvalue_on_hat_Q",
     kind: "claim",
     title: { tex: String.raw`\varepsilon\hat{Q}_\epsilon = \hat\eta_\epsilon\hat{Q}_\epsilon
@@ -1951,9 +1969,15 @@ Q_{ii}
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
-        " に対し ",
-        math(String.raw`|\epsilon| := \#\{\mu \in \hat{\mathcal{M}} \mid \epsilon_\mu = 1\}`),
-        " とおく。次が成り立つ。",
+        " に対し、",
+        ref("def_hat_joint_eigenprojector"),
+        " の ",
+        math(String.raw`\hat{Q}_\epsilon`),
+        " と ",
+        ref("def_number_of_ones_of_hat_word"),
+        " の ",
+        math(String.raw`|\epsilon|`),
+        " について次が成り立つ。",
       ]),
       list([
         [
@@ -1977,10 +2001,6 @@ Q_{ii}
           math(String.raw`\text{(3)}\quad \hat\eta_\epsilon
 = \hat\eta_{(1,\dots,1)}\,(-1)^{M_{\mathrm{col}}-|\epsilon|}`),
         ],
-        [
-          math(String.raw`\text{(4)}\quad \varepsilon
-= \hat\eta_{(1,\dots,1)}\,(-1)^{M_{\mathrm{col}}}\prod_{\mu=1}^{M_{\mathrm{col}}}\left(I - 2\hat{n}_\mu\right)`),
-        ],
       ]),
     ],
     proof: [
@@ -1995,7 +2015,9 @@ Q_{ii}
         math(String.raw`q \neq 0`),
         " が取れる。",
         math(String.raw`q \in \mathrm{im}\,\hat{Q}_\epsilon`),
-        " なので ",
+        " なので、",
+        ref("def_matrix_image"),
+        " の像の定め方により ",
         math(String.raw`q = \hat{Q}_\epsilon x`),
         " なる ",
         math(String.raw`x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
@@ -2418,7 +2440,7 @@ q
         " について ",
         math(String.raw`A_\nu^{\delta} := \delta_\nu\,\hat{n}_\nu + (1-\delta_\nu)\left(I - \hat{n}_\nu\right)`),
         " とおく。",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         " の ",
         math(String.raw`\hat{Q}_\delta`),
         " の定義により ",
@@ -2745,171 +2767,13 @@ A_\mu^{\epsilon}q
         math(String.raw`k`),
         " で (3) が成り立つ。",
       ]),
-      paragraph([
-        "(4) まず各 ",
-        math(String.raw`\mu \in \hat{\mathcal{M}}`),
-        " について",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\left(I - 2\hat{n}_\mu\right)\hat{Q}_\epsilon
-&= \left(I + \left(-\left(2\hat{n}_\mu\right)\right)\right)\hat{Q}_\epsilon
-   \quad (\because \blkref{matrix_difference_is_sum_with_negation}) \\
-&= I\hat{Q}_\epsilon + \left(-\left(2\hat{n}_\mu\right)\right)\hat{Q}_\epsilon
-   \quad (\because \blkref{mat_mult_distributes_over_sum_in_left_factor}) \\
-&= I\hat{Q}_\epsilon + \left(-\left(\left(2\hat{n}_\mu\right)\hat{Q}_\epsilon\right)\right)
-   \quad (\because \blkref{negation_factors_out_of_left_factor}) \\
-&= I\hat{Q}_\epsilon - \left(2\hat{n}_\mu\right)\hat{Q}_\epsilon
-   \quad (\because \blkref{matrix_difference_is_sum_with_negation}) \\
-&= \hat{Q}_\epsilon - \left(2\hat{n}_\mu\right)\hat{Q}_\epsilon
-   \quad (\because \blkref{identity_matrix_is_left_unit_of_mat_mult}) \\
-&= \hat{Q}_\epsilon - 2\left(\hat{n}_\mu\hat{Q}_\epsilon\right)
-   \quad (\because \blkref{scalar_multiple_factors_out_of_left_factor}) \\
-&= \hat{Q}_\epsilon - 2\left(\epsilon_\mu\hat{Q}_\epsilon\right)
-   \quad (\because \blkref{hat_joint_eigenspace_decomposition}\text{ (3)}) \\
-&= 1\hat{Q}_\epsilon - 2\left(\epsilon_\mu\hat{Q}_\epsilon\right)
-   \quad (\because \blkref{scalar_multiple_by_one}) \\
-&= 1\hat{Q}_\epsilon - \left(2\epsilon_\mu\right)\hat{Q}_\epsilon
-   \quad (\because \blkref{scalar_multiple_is_associative}) \\
-&= \left(1 - 2\epsilon_\mu\right)\hat{Q}_\epsilon
-   \quad (\because \blkref{difference_of_scalar_multiples_of_one_matrix})
-\end{aligned}`,
-      ),
-      paragraph([
-        "である。",
-        math(String.raw`P_k := \prod_{\mu=1}^{k}\left(I - 2\hat{n}_\mu\right)`),
-        "、",
-        math(String.raw`p_k := \prod_{\mu=1}^{k}\left(1 - 2\epsilon_\mu\right) \in \mathbb{C}`),
-        "（",
-        ref("def_finite_product_of_matrices"),
-        "・",
-        ref("def_finite_product_of_complex_numbers"),
-        "、",
-        math(String.raw`k \in \{1,\dots,M_{\mathrm{col}}\}`),
-        "）とおき、",
-        math(String.raw`P_k\hat{Q}_\epsilon = p_k\hat{Q}_\epsilon`),
-        " を ",
-        math(String.raw`k`),
-        " についての帰納法で示す。",
-        math(String.raw`k = 1`),
-        " は上の式（",
-        math(String.raw`\mu \to 1`),
-        "）である。",
-        math(String.raw`k < M_{\mathrm{col}}`),
-        " で成り立つとすると",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-P_{k+1}\hat{Q}_\epsilon
-&= \left(P_k\left(I - 2\hat{n}_{k+1}\right)\right)\hat{Q}_\epsilon
-   \quad (\because \blkref{def_finite_product_of_matrices}) \\
-&= P_k\left(\left(I - 2\hat{n}_{k+1}\right)\hat{Q}_\epsilon\right)
-   \quad (\because \blkref{mat_mult_associative}) \\
-&= P_k\left(\left(1 - 2\epsilon_{k+1}\right)\hat{Q}_\epsilon\right)
-   \quad (\because \text{上の式 } (\mu \to k+1)) \\
-&= \left(1 - 2\epsilon_{k+1}\right)\left(P_k\hat{Q}_\epsilon\right)
-   \quad (\because \blkref{scalar_multiple_factors_out_of_right_factor}) \\
-&= \left(1 - 2\epsilon_{k+1}\right)\left(p_k\hat{Q}_\epsilon\right)
-   \quad (\because \text{帰納法の仮定}) \\
-&= \left(\left(1 - 2\epsilon_{k+1}\right)p_k\right)\hat{Q}_\epsilon
-   \quad (\because \blkref{scalar_multiple_is_associative}) \\
-&= \left(p_k\left(1 - 2\epsilon_{k+1}\right)\right)\hat{Q}_\epsilon
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の積の可換律}) \\
-&= p_{k+1}\hat{Q}_\epsilon
-   \quad (\because \blkref{def_finite_product_of_complex_numbers})
-\end{aligned}`,
-      ),
-      paragraph([
-        "で、",
-        math(String.raw`k+1`),
-        " でも成り立つ。",
-        math(String.raw`1 - 2\epsilon_\mu`),
-        " は ",
-        math(String.raw`\epsilon_\mu = 1`),
-        " なら ",
-        math(String.raw`-1`),
-        "、",
-        math(String.raw`\epsilon_\mu = 0`),
-        " なら ",
-        math(String.raw`+1`),
-        " なので、",
-        math(String.raw`p_{M_{\mathrm{col}}}`),
-        " は ",
-        math(String.raw`-1`),
-        " を ",
-        math(String.raw`|\epsilon|`),
-        " 個、",
-        math(String.raw`+1`),
-        " を残りの個数だけ掛けたものであり ",
-        math(String.raw`p_{M_{\mathrm{col}}} = (-1)^{|\epsilon|}`),
-        " である。以下 ",
-        math(String.raw`P := P_{M_{\mathrm{col}}}`),
-        "、",
-        math(String.raw`c := \hat\eta_{(1,\dots,1)}(-1)^{M_{\mathrm{col}}} \in \{+1,-1\}`),
-        " とおく。(1)(3) より",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\varepsilon\hat{Q}_\epsilon
-&= \hat\eta_\epsilon\hat{Q}_\epsilon
-   \quad (\because \text{(1)}) \\
-&= \left(\hat\eta_{(1,\dots,1)}(-1)^{M_{\mathrm{col}}-|\epsilon|}\right)\hat{Q}_\epsilon
-   \quad (\because \text{(3)}) \\
-&= \left(\hat\eta_{(1,\dots,1)}(-1)^{M_{\mathrm{col}}-|\epsilon|}\left((-1)^{|\epsilon|}(-1)^{|\epsilon|}\right)\right)\hat{Q}_\epsilon
-   \quad (\because (-1)^{|\epsilon|}(-1)^{|\epsilon|} = \left((-1)(-1)\right)^{|\epsilon|} = 1^{|\epsilon|} = 1) \\
-&= \left(\hat\eta_{(1,\dots,1)}\left((-1)^{M_{\mathrm{col}}-|\epsilon|}(-1)^{|\epsilon|}\right)(-1)^{|\epsilon|}\right)\hat{Q}_\epsilon
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の積の結合律}) \\
-&= \left(\hat\eta_{(1,\dots,1)}(-1)^{M_{\mathrm{col}}}(-1)^{|\epsilon|}\right)\hat{Q}_\epsilon
-   \quad (\because \text{非負の指数の指数法則 } z^{a}z^{b} = z^{a+b}\text{（}\blkref{def_power_of_complex_number}\text{ から } b \text{ の帰納法）}) \\
-&= c\left((-1)^{|\epsilon|}\hat{Q}_\epsilon\right)
-   \quad (\because c\text{ の置き方と }\blkref{scalar_multiple_is_associative}) \\
-&= c\left(P\hat{Q}_\epsilon\right)
-   \quad (\because \text{上の } P\hat{Q}_\epsilon = p_{M_{\mathrm{col}}}\hat{Q}_\epsilon = (-1)^{|\epsilon|}\hat{Q}_\epsilon)
-\end{aligned}`,
-      ),
-      paragraph([
-        "である。和 ",
-        math(String.raw`\sum_\epsilon`),
-        " は ",
-        ref("def_sum_over_binary_words"),
-        " による。",
-        ref("hat_joint_eigenspace_decomposition"),
-        " (2) の ",
-        math(String.raw`\sum_\epsilon\hat{Q}_\epsilon = I`),
-        " を使うと",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\varepsilon
-&= \varepsilon I
-   \quad (\because \blkref{identity_matrix_is_right_unit_of_mat_mult}) \\
-&= \varepsilon\sum_{\epsilon}\hat{Q}_\epsilon
-   \quad (\because \blkref{hat_joint_eigenspace_decomposition}\text{ (2)}) \\
-&= \sum_{\epsilon}\varepsilon\hat{Q}_\epsilon
-   \quad (\because \blkref{sum_over_binary_words_distributes_in_right_factor}) \\
-&= \sum_{\epsilon}c\left(P\hat{Q}_\epsilon\right)
-   \quad (\because \text{上の式を } 2^{M_{\mathrm{col}}} \text{ 箇所へ同時適用}) \\
-&= \sum_{\epsilon}\left(cP\right)\hat{Q}_\epsilon
-   \quad (\because \blkref{scalar_multiple_factors_out_of_left_factor}) \\
-&= \left(cP\right)\sum_{\epsilon}\hat{Q}_\epsilon
-   \quad (\because \blkref{sum_over_binary_words_distributes_in_right_factor}) \\
-&= \left(cP\right)I
-   \quad (\because \blkref{hat_joint_eigenspace_decomposition}\text{ (2)}) \\
-&= cP
-   \quad (\because \blkref{identity_matrix_is_right_unit_of_mat_mult}) \\
-&= \hat\eta_{(1,\dots,1)}(-1)^{M_{\mathrm{col}}}\prod_{\mu=1}^{M_{\mathrm{col}}}\left(I - 2\hat{n}_\mu\right)
-   \quad (\because c,\ P\text{ の置き方})
-\end{aligned}`,
-      ),
-      paragraph([
-        "で (4) を得る。",
-      ]),
     ],
     conversion: {
       status: "added",
       notes: [
         "2026-12-10: (+) の側の epsilon_eigenvalue_on_check_Q と同じ鎖を (−) の側の Q̂_ε・n̂_μ・ψ̂_μ について置いた。使う性質（hat_joint_eigenspace_decomposition (1)〜(4)、hat_number_operator_idempotent (1)(2)、hat_number_operators_commute (1)(2)、epsilon_anticommutes_with_hat_Z_Y (3)(4)）は (+) の側と同じ形なので、鎖は記号を替えただけである。自己共役の添字（零モード μ = M_col と、M_col が偶数のときの μ = M_col/2）も場合に分けずに通る。この段階では η̂_{(1,…,1)} の値は決まっていない。それを決めるのが selection_rule_of_V_minus_off_critical_point である。数値検証: sagemath/check/epsilon_eigenvalue_on_hat_Q/。",
         "2026-12-10（レビューの直し）: (2) の q（零でなく Q̂_ϵq = q を満たす元）を、im Q̂_ϵ の零でない元を取って冪等性を当てる形から、hat_Q_has_nonzero_fixed_column（tr Q̂_ϵ = 1 ≠ 0 から零でない列を取る）を引く形に替えた。(1) は im Q̂_ϵ = ℂq（像が 1 次元であること）を εq ∈ ℂq を出すのに使うので、hat_joint_eigenspace_decomposition (4) の dim im Q̂_ϵ = 1 を引くまま残した。(+) の側の epsilon_eigenvalue_on_check_Q (1) も check_joint_eigenspace_decomposition (4) の次元を同じ形で使っており、(−) の側だけを別の筋にしないためである。",
+        "2026-12-13: どのブロックも使わない (4)（ε = η̂_{(1,…,1)}(−1)^{M_col} Π(I − 2n̂_μ)）とその証明の段を、参照用ノート note_minus_sector_selection_rule_epsilon_eigenvalue_on_hat_Q_unused_item_parity_form へ移した（ゴール台帳の本文の段のルール「本文に置くもの」）。(1)(2)(3) の番号は変えていない。",
       ],
     },
   },
@@ -2927,7 +2791,7 @@ P_{k+1}\hat{Q}_\epsilon
         "、",
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
         " とする。",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         " の ",
         math(String.raw`\hat{Q}_\epsilon`),
         "、",
@@ -2942,7 +2806,11 @@ P_{k+1}\hat{Q}_\epsilon
         ref("def_odd_eigenvectors_of_epsilon"),
         " の ",
         math(String.raw`\mathcal{F}^{(-)}`),
-        " について次が成り立つ。",
+        " について次が成り立つ（像 ",
+        math(String.raw`\mathrm{im}`),
+        " は ",
+        ref("def_matrix_image"),
+        " のもの）。",
       ]),
       list([
         [
@@ -3209,30 +3077,17 @@ y_i
     },
   },
   {
-    id: "minus_sector_selection_rule_claim_trace_of_epsilon_V_minus_via_hat_eigenvalues",
-    kind: "claim",
-    title: {
-      tex: String.raw`\mathrm{tr}\!\left(\varepsilon V^{(-)}\right)
-\text{ を } \hat\eta_{(1,\dots,1)} \text{ で表す}`,
-    },
-    labels: ["trace_of_epsilon_V_minus_via_hat_eigenvalues"],
-    lean: ["Ising2D.HatFermiSetup.trace_of_epsilon_V_minus_via_hat_eigenvalues", "Ising2D.HatFermiSetup.hatTraceFactor_def", "Ising2D.HatFermiSetup.hatTraceFactor", "Ising2D.HatFermiSetup.hatH_mem", "Ising2D.HatFermiSetup.hatH_ofReal", "Ising2D.HatFermiSetup.trace_epsilon_mul_VMinus_step1", "Ising2D.HatFermiSetup.binWordSum_Qproj", "Ising2D.HatFermiSetup.eta_mul_minusLambda_eq_hatT_mul_hatH", "Ising2D.HatFermiSetup.hatT_eq_prod_hatW_mul", "Ising2D.HatFermiSetup.minusLambda_finsetOfBinWord", "Ising2D.HatFermiSetup.sum_hatT_eq_hatTraceFactor", "Ising2D.HatFermiSetup.trace_epsilon_mul_VMinus_step5_rows_one_to_six", "Ising2D.HatFermiSetup.trace_epsilon_mul_VMinus_step5", "Ising2D.HatFermiSetup.card_finsetOfBinWord", "Ising2D.hatU_prod_eq_neg_one_pow", "Ising2D.hatU_prod_univ_eq_neg_one_pow"],
+    id: "minus_sector_selection_rule_definition_hat_varkappa",
+    kind: "definition",
+    title: { tex: String.raw`\hat\varkappa` },
+    labels: ["def_hat_varkappa"],
+    lean: ["Ising2D.HatFermiSetup.hatTraceFactor"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
         "、",
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
         " とする。",
-        ref("epsilon_eigenvalue_on_hat_Q"),
-        " (1) の ",
-        math(String.raw`\hat\eta_{(1,\dots,1)} \in \{+1,-1\}`),
-        "（",
-        math(String.raw`\mathbb{C}`),
-        " の元 ",
-        math(String.raw`1_{\mathbb{C}}`),
-        " と ",
-        math(String.raw`-1_{\mathbb{C}}`),
-        "）、",
         ref("def_second_transfer_matrix_prefactor"),
         " の ",
         math(String.raw`(2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}`),
@@ -3249,21 +3104,57 @@ y_i
 \prod_{\mu=1}^{M_{\mathrm{col}}}2\sinh\!\left(\frac{\hat\varepsilon_\mu}{2}\right) \in \mathbb{R}`,
       ),
       paragraph([
-        "とおく。積は ",
+        "と定める。積は ",
         ref("def_finite_product_of_real_numbers"),
         "（",
         math(String.raw`m \to M_{\mathrm{col}}`),
-        "）の実数の有限積、",
-        math(String.raw`(\cdot)_{\mathbb{C}}`),
-        " は ",
-        ref("inclusion_rr_to_cc"),
-        " の包含である。このとき",
+        "）の実数の有限積である。",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 trace_of_epsilon_V_minus_via_hat_eigenvalues の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "minus_sector_selection_rule_claim_trace_of_epsilon_V_minus_via_hat_eigenvalues",
+    kind: "claim",
+    title: {
+      tex: String.raw`\mathrm{tr}\!\left(\varepsilon V^{(-)}\right)
+\text{ を } \hat\eta_{(1,\dots,1)} \text{ で表す}`,
+    },
+    labels: ["trace_of_epsilon_V_minus_via_hat_eigenvalues"],
+    lean: ["Ising2D.HatFermiSetup.trace_of_epsilon_V_minus_via_hat_eigenvalues", "Ising2D.HatFermiSetup.hatTraceFactor_def", "Ising2D.HatFermiSetup.hatH_mem", "Ising2D.HatFermiSetup.hatH_ofReal", "Ising2D.HatFermiSetup.trace_epsilon_mul_VMinus_step1", "Ising2D.HatFermiSetup.binWordSum_Qproj", "Ising2D.HatFermiSetup.eta_mul_minusLambda_eq_hatT_mul_hatH", "Ising2D.HatFermiSetup.hatT_eq_prod_hatW_mul", "Ising2D.HatFermiSetup.minusLambda_finsetOfBinWord", "Ising2D.HatFermiSetup.sum_hatT_eq_hatTraceFactor", "Ising2D.HatFermiSetup.trace_epsilon_mul_VMinus_step5_rows_one_to_six", "Ising2D.HatFermiSetup.trace_epsilon_mul_VMinus_step5", "Ising2D.HatFermiSetup.card_finsetOfBinWord", "Ising2D.hatU_prod_eq_neg_one_pow", "Ising2D.hatU_prod_univ_eq_neg_one_pow"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とする。",
+        ref("epsilon_eigenvalue_on_hat_Q"),
+        " (1) の ",
+        math(String.raw`\hat\eta_{(1,\dots,1)} \in \{+1,-1\}`),
+        "（",
+        math(String.raw`\mathbb{C}`),
+        " の元 ",
+        math(String.raw`1_{\mathbb{C}}`),
+        " と ",
+        math(String.raw`-1_{\mathbb{C}}`),
+        "）と ",
+        ref("def_hat_varkappa"),
+        " の ",
+        math(String.raw`\hat\varkappa \in \mathbb{R}`),
+        " について",
       ]),
       displayMath(
         String.raw`\mathrm{tr}\!\left(\varepsilon\,V^{(-)}\right)
 = \hat\eta_{(1,\dots,1)}\,\hat\varkappa_{\mathbb{C}}`,
       ),
-      paragraph(["が成り立つ。"]),
+      paragraph([
+        "が成り立つ。",
+        math(String.raw`(\cdot)_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の包含である。",
+      ]),
     ],
     proof: [
       paragraph([
@@ -3299,7 +3190,7 @@ y_i
         " により ",
         math(String.raw`\{0,1\}^{\hat{\mathcal{M}}} = \{0,1\}^{M_{\mathrm{col}}}`),
         "）。",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         " の ",
         math(String.raw`\hat\Lambda_\epsilon \in \mathbb{R}`),
         " による行列のスカラー倍 ",
@@ -3342,7 +3233,11 @@ y_i
         math(String.raw`|\epsilon|_{k+1} = |\epsilon|_k + \epsilon_{k+1}`),
         "、",
         math(String.raw`0 \le |\epsilon|_k \le k`),
-        " である（数え上げの定義）。",
+        " である（",
+        math(String.raw`|\epsilon|`),
+        " は ",
+        ref("def_number_of_ones_of_hat_word"),
+        " のもの。数え上げの定義）。",
       ]),
       paragraph([
         "Step 1（トレースの分解）。",
@@ -3558,7 +3453,7 @@ y_i
 &&\bigl(\because\ \hat{t}_\epsilon\ \text{の置き方}\bigr)\\
 &= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}}\hat{u}^{(\epsilon_\mu)}\Bigr)
    \Bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)
-&&\bigl(\because\ \blkref{eigenvalues_of_V_minus}\ \text{の}\ \hat\Lambda_\epsilon\ \text{の定義}\bigr)\\
+&&\bigl(\because\ \blkref{def_hat_Lambda_epsilon}\ \text{の}\ \hat\Lambda_\epsilon\ \text{の定義}\bigr)\\
 &= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}}\hat{u}^{(\epsilon_\mu)}\Bigr)
    \Bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\prod_{\mu=1}^{M_{\mathrm{col}}}\exp\!\left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\Bigr)
 &&\bigl(\because\ \blkref{real_exp_of_finite_sum}\ (m \to M_{\mathrm{col}},\ j \to \mu,\ x_j \to \hat\varepsilon_\mu(\epsilon_\mu - \tfrac12))\bigr)\\
@@ -3611,7 +3506,7 @@ y_i
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\prod_{\mu=1}^{M_{\mathrm{col}}}2\sinh\!\left(\frac{\hat\varepsilon_\mu}{2}\right)
 &&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律}\bigr)\\
 &= \hat\varkappa
-&&\bigl(\because\ \hat\varkappa\ \text{の置き方}\bigr)
+&&\bigl(\because\ \blkref{def_hat_varkappa}\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -3648,21 +3543,17 @@ y_i
     },
   },
   {
-    id: "minus_sector_selection_rule_claim_hat_varkappa_factorizes_through_zero_mode",
-    kind: "claim",
-    title: { tex: String.raw`\hat\varkappa \text{ から零モードの因子 } 2\sinh(e(0)/2) \text{ を分ける}` },
-    labels: ["hat_varkappa_factorizes_through_zero_mode"],
-    lean: ["Ising2D.HatFermiSetup.hat_varkappa_factorizes_through_zero_mode", "Ising2D.HatFermiSetup.hatTraceFactorNonzero", "Ising2D.HatFermiSetup.hatIdxOfFin_castSucc_val", "Ising2D.HatFermiSetup.nonzeroIndex_of_castSucc", "Ising2D.HatFermiSetup.hatIdxOfFin_last_val", "Ising2D.HatFermiSetup.hatTraceFactor_eq_mul_zero_mode_step1", "Ising2D.HatFermiSetup.gammaFn_thetaInteger_half_pos", "Ising2D.HatFermiSetup.sinh_gammaFn_thetaInteger_half_pos", "Ising2D.HatFermiSetup.two_sinh_gammaFn_thetaInteger_half_pos", "Ising2D.HatFermiSetup.prod_two_sinh_gammaFn_thetaInteger_half_pos", "Ising2D.HatFermiSetup.hatTraceFactorNonzero_pos_step2"],
+    id: "minus_sector_selection_rule_definition_hat_varkappa_circ",
+    kind: "definition",
+    title: { tex: String.raw`\hat\varkappa^{\circ}` },
+    labels: ["def_hat_varkappa_circ"],
+    lean: ["Ising2D.HatFermiSetup.hatTraceFactorNonzero"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
         "、",
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
-        " とし、",
-        ref("trace_of_epsilon_V_minus_via_hat_eigenvalues"),
-        " の ",
-        math(String.raw`\hat\varkappa \in \mathbb{R}`),
-        " を用いる。",
+        " とする。",
         ref("def_gamma_theta"),
         " の ",
         math(String.raw`\gamma`),
@@ -3670,18 +3561,14 @@ y_i
         math(String.raw`\theta_\mu`),
         "（",
         ref("def_theta_integer_momentum"),
-        "）での値と ",
-        ref("def_zero_mode_energy"),
-        " の ",
-        math(String.raw`e(0)`),
-        " について",
+        "）での値について",
       ]),
       displayMath(
         String.raw`\hat\varkappa^{\circ} := (2\sinh 2K_2)^{M_{\mathrm{col}}/2}
 \prod_{\mu=1}^{M_{\mathrm{col}}-1}2\sinh\!\left(\frac{\gamma(\theta_\mu)}{2}\right) \in \mathbb{R}`,
       ),
       paragraph([
-        "とおく（積は ",
+        "と定める（積は ",
         ref("def_finite_product_of_real_numbers"),
         "（",
         math(String.raw`m \to M_{\mathrm{col}}-1`),
@@ -3689,7 +3576,36 @@ y_i
         math(String.raw`M_{\mathrm{col}} \geq 2`),
         " なので ",
         math(String.raw`M_{\mathrm{col}}-1 \geq 1`),
-        " である）。このとき次が成り立つ。",
+        " である）。",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 hat_varkappa_factorizes_through_zero_mode の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "minus_sector_selection_rule_claim_hat_varkappa_factorizes_through_zero_mode",
+    kind: "claim",
+    title: { tex: String.raw`\hat\varkappa \text{ から零モードの因子 } 2\sinh(e(0)/2) \text{ を分ける}` },
+    labels: ["hat_varkappa_factorizes_through_zero_mode"],
+    lean: ["Ising2D.HatFermiSetup.hat_varkappa_factorizes_through_zero_mode", "Ising2D.HatFermiSetup.hatIdxOfFin_castSucc_val", "Ising2D.HatFermiSetup.nonzeroIndex_of_castSucc", "Ising2D.HatFermiSetup.hatIdxOfFin_last_val", "Ising2D.HatFermiSetup.hatTraceFactor_eq_mul_zero_mode_step1", "Ising2D.HatFermiSetup.gammaFn_thetaInteger_half_pos", "Ising2D.HatFermiSetup.sinh_gammaFn_thetaInteger_half_pos", "Ising2D.HatFermiSetup.two_sinh_gammaFn_thetaInteger_half_pos", "Ising2D.HatFermiSetup.prod_two_sinh_gammaFn_thetaInteger_half_pos", "Ising2D.HatFermiSetup.hatTraceFactorNonzero_pos_step2"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とし、",
+        ref("def_hat_varkappa"),
+        " の ",
+        math(String.raw`\hat\varkappa \in \mathbb{R}`),
+        "、",
+        ref("def_hat_varkappa_circ"),
+        " の ",
+        math(String.raw`\hat\varkappa^{\circ} \in \mathbb{R}`),
+        "、",
+        ref("def_zero_mode_energy"),
+        " の ",
+        math(String.raw`e(0)`),
+        " について次が成り立つ。",
       ]),
       list([
         [
@@ -3718,7 +3634,7 @@ y_i
         String.raw`\begin{aligned}
 \hat\varkappa
 &= P\prod_{\mu=1}^{M_{\mathrm{col}}}2\sinh\!\left(\frac{\hat\varepsilon_\mu}{2}\right)
-&&\bigl(\because\ \hat\varkappa\ \text{の置き方（}\blkref{trace_of_epsilon_V_minus_via_hat_eigenvalues}\text{）と}\ P\ \text{の置き方}\bigr)\\
+&&\bigl(\because\ \blkref{def_hat_varkappa}\ \text{の}\ \hat\varkappa\ \text{の定義と}\ P\ \text{の置き方}\bigr)\\
 &= P\left(\Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}-1}2\sinh\!\left(\frac{\hat\varepsilon_\mu}{2}\right)\Bigr)\cdot 2\sinh\!\left(\frac{\hat\varepsilon_{M_{\mathrm{col}}}}{2}\right)\right)
 &&\bigl(\because\ \blkref{def_finite_product_of_real_numbers}\ \text{の帰納の段}\ (m \to M_{\mathrm{col}}-1)\bigr)\\
 &= P\left(\Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}-1}2\sinh\!\left(\frac{\gamma(\theta_\mu)}{2}\right)\Bigr)\cdot 2\sinh\!\left(\frac{\hat\varepsilon_{M_{\mathrm{col}}}}{2}\right)\right)
@@ -3728,7 +3644,7 @@ y_i
 &= \Bigl(P\prod_{\mu=1}^{M_{\mathrm{col}}-1}2\sinh\!\left(\frac{\gamma(\theta_\mu)}{2}\right)\Bigr)\cdot 2\sinh\!\left(\frac{e(0)}{2}\right)
 &&\bigl(\because\ \mathbb{R}\ \text{の乗法の結合律（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
 &= \hat\varkappa^{\circ}\cdot 2\sinh\!\left(\frac{e(0)}{2}\right)
-&&\bigl(\because\ \hat\varkappa^{\circ}\ \text{と}\ P\ \text{の置き方}\bigr)
+&&\bigl(\because\ \blkref{def_hat_varkappa_circ}\ \text{の}\ \hat\varkappa^{\circ}\ \text{の定義と}\ P\ \text{の置き方}\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -3800,7 +3716,7 @@ y_i
         String.raw`\begin{aligned}
 \hat\varkappa^{\circ}
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\prod_{\mu=1}^{M_{\mathrm{col}}-1}2\sinh\!\left(\frac{\gamma(\theta_\mu)}{2}\right)
-&&\bigl(\because\ \hat\varkappa^{\circ}\ \text{の置き方}\bigr)\\
+&&\bigl(\because\ \blkref{def_hat_varkappa_circ}\bigr)\\
 &> 0
 &&\bigl(\because\ \mathbb{R}\ \text{で正の数どうしの積は正（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）に、}\blkref{def_second_transfer_matrix_prefactor}\ \text{の}\ (2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}\ \text{と直前の鎖を当てる}\bigr)
 \end{aligned}`,
@@ -4122,7 +4038,7 @@ ct
         " が ",
         math(String.raw`e(0) \neq 0`),
         " を満たすとする。",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         " の ",
         math(String.raw`\hat{Q}_\epsilon`),
         "、",
@@ -4130,6 +4046,8 @@ ct
         " の ",
         math(String.raw`\hat\eta_\epsilon`),
         " と ",
+        ref("def_number_of_ones_of_hat_word"),
+        " の ",
         math(String.raw`|\epsilon|`),
         " について次が成り立つ。",
       ]),
@@ -4138,21 +4056,6 @@ ct
         [
           math(String.raw`\text{(2)}\quad \hat\eta_\epsilon = (-1)^{M_{\mathrm{col}}-|\epsilon|}
 \qquad \left(\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}\right)`),
-        ],
-        [
-          math(String.raw`\text{(3)}\quad \mathrm{im}\,\hat{Q}_\epsilon \subseteq \mathcal{F}^{(-)}
-\iff (-1)^{M_{\mathrm{col}}-|\epsilon|} = -1,
-\qquad \mathrm{im}\,\hat{Q}_\epsilon \subseteq \mathcal{F}^{(+)}
-\iff (-1)^{M_{\mathrm{col}}-|\epsilon|} = +1`),
-          "（",
-          ref("def_odd_eigenvectors_of_epsilon"),
-          " の ",
-          math(String.raw`\mathcal{F}^{(-)}`),
-          "、",
-          ref("def_even_eigenvectors_of_epsilon"),
-          " の ",
-          math(String.raw`\mathcal{F}^{(+)}`),
-          "）。",
         ],
       ]),
       paragraph([
@@ -4433,24 +4336,12 @@ q
 &&\bigl(\because\ 1_{\mathbb{C}}\ \text{は乗法の単位元。}\blkref{complex_numbers_form_a_field}\bigr)
 \end{aligned}`,
       ),
-      paragraph([
-        "Step 6（(3)）。",
-        ref("hat_Q_image_sector_by_eta"),
-        " (1) より ",
-        math(String.raw`\mathrm{im}\,\hat{Q}_\epsilon \subseteq \mathcal{F}^{(-)} \iff \hat\eta_\epsilon = -1`),
-        " であり、(2) より右辺は ",
-        math(String.raw`(-1)^{M_{\mathrm{col}}-|\epsilon|} = -1`),
-        " と同値である。",
-        math(String.raw`\mathcal{F}^{(+)}`),
-        " についても ",
-        ref("hat_Q_image_sector_by_eta"),
-        " (2) と (2) から同じである。",
-      ]),
     ],
     conversion: {
       status: "added",
       notes: [
         "2026-12-10: (+) の側の max_eigenvector_in_even_sector (1)(2) に当たる主張を、(−) の側で e(0) ≠ 0 のもとで置いた。(+) の側は tr(εV^{(+)}) > 0 と ϰ > 0 を比べて符号を決めたが、(−) の側は両辺が同じ因子 sinh(e(0)/2) を持ち、その符号が e(0) の符号で変わる。そこで e(0) の符号で場合を分けず、直接計算の側を q·sinh(e(0)/2)（q > 0、difference_of_real_powers_factors_through_difference と difference_of_trace_bases_via_zero_mode_energy）、固有値の側を (2ĥϰ̂°)·sinh(e(0)/2)（ϰ̂° > 0、hat_varkappa_factorizes_through_zero_mode）と書き、sinh(e(0)/2) ≠ 0 で割って q = 2ĥϰ̂° から ĥ = 1 を出した。e(0) = 0 では両辺が 0 になって ĥ は決まらない。その場合は selection_rule_of_V_minus_at_critical_point で扱う。数値検証: sagemath/check/selection_rule_of_V_minus_off_critical_point/。",
+        "2026-12-13: どのブロックも使わない (3)（im Q̂_ϵ が 𝓕^{(−)}・𝓕^{(+)} に入る条件を (−1)^{M_col−|ϵ|} で書いたもの）と、その記号の断り・証明の Step 6 を、参照用ノート note_minus_sector_selection_rule_selection_rule_of_V_minus_off_critical_point_unused_item_image_sector へ移した（ゴール台帳の本文の段のルール「本文に置くもの」）。使う側は hat_Q_image_sector_by_eta と (2) を直接引いている。(1)(2) の番号は変えていない。",
       ],
     },
   },
@@ -4558,11 +4449,11 @@ q
         " 成分だけを ",
         math(String.raw`1`),
         " に取り替えたもの）とおく。",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         " の ",
         math(String.raw`\hat{Q}_\epsilon`),
         "、",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         " の ",
         math(String.raw`\hat\Lambda_\epsilon`),
         "、",
@@ -4579,6 +4470,10 @@ q
           " と ",
           math(String.raw`\mathrm{im}\,\hat{Q}_{\epsilon^\sharp} \subseteq \mathcal{F}^{(-)}`),
           " のちょうど一方が成り立つ（",
+          ref("def_matrix_image"),
+          " の像 ",
+          math(String.raw`\mathrm{im}`),
+          "、",
           ref("def_odd_eigenvectors_of_epsilon"),
           " の ",
           math(String.raw`\mathcal{F}^{(-)}`),
@@ -4615,7 +4510,7 @@ q
         "、",
         math(String.raw`m \to M_{\mathrm{col}}`),
         "）とおくと、",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         " より ",
         math(String.raw`\hat\Lambda_\delta = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp(g(\delta))`),
         " である。",
@@ -4671,11 +4566,11 @@ g(\epsilon^\sharp)
         String.raw`\begin{aligned}
 \hat\Lambda_{\epsilon^\sharp}
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp(g(\epsilon^\sharp))
-&&\bigl(\because\ \blkref{eigenvalues_of_V_minus}\ \text{の}\ \hat\Lambda_\delta\ \text{と}\ g\ \text{の置き方}\ (\delta \to \epsilon^\sharp)\bigr)\\
+&&\bigl(\because\ \blkref{def_hat_Lambda_epsilon}\ \text{の}\ \hat\Lambda_\delta\ \text{と}\ g\ \text{の置き方}\ (\delta \to \epsilon^\sharp)\bigr)\\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp(g(\epsilon))
 &&\bigl(\because\ \text{直前の鎖}\bigr)\\
 &= \hat\Lambda_\epsilon
-&&\bigl(\because\ \blkref{eigenvalues_of_V_minus}\ \text{の}\ \hat\Lambda_\delta\ \text{と}\ g\ \text{の置き方}\ (\delta \to \epsilon)\ \text{を右辺から左辺へ}\bigr)
+&&\bigl(\because\ \blkref{def_hat_Lambda_epsilon}\ \text{の}\ \hat\Lambda_\delta\ \text{と}\ g\ \text{の置き方}\ (\delta \to \epsilon)\ \text{を右辺から左辺へ}\bigr)
 \end{aligned}`,
       ),
       paragraph([
@@ -5152,7 +5047,7 @@ g(\epsilon^\sharp)
         "、",
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
         " とする。",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         " の ",
         math(String.raw`\hat{Q}_\epsilon`),
         "、",
@@ -5160,7 +5055,7 @@ g(\epsilon^\sharp)
         " の ",
         math(String.raw`V^{(-)}`),
         "、",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         " の ",
         math(String.raw`\hat\Lambda_\epsilon \in \mathbb{R}`),
         " について、",
@@ -5181,7 +5076,9 @@ g(\epsilon^\sharp)
         ref("def_eigenvalue"),
         "）であり、",
         math(String.raw`q \in \mathrm{im}\,\hat{Q}_\epsilon`),
-        " はそれに属する固有ベクトル（",
+        "（",
+        ref("def_matrix_image"),
+        " の像）はそれに属する固有ベクトル（",
         ref("def_eigenvector"),
         "）である。",
       ]),
@@ -5306,14 +5203,16 @@ V^{(-)}q
         " の ",
         math(String.raw`\mathcal{E}^{(-)}`),
         "、",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         " の ",
         math(String.raw`\hat\Lambda_\epsilon`),
         "、",
         ref("epsilon_eigenvalue_on_hat_Q"),
         " の ",
         math(String.raw`\hat\eta_\epsilon`),
-        " と ",
+        "、",
+        ref("def_number_of_ones_of_hat_word"),
+        " の ",
         math(String.raw`|\epsilon|`),
         "、",
         ref("def_zero_mode_energy"),
@@ -5420,7 +5319,9 @@ a
         math(String.raw`q`),
         " がある。",
         math(String.raw`q = \hat{Q}_\epsilon q \in \mathrm{im}\,\hat{Q}_\epsilon`),
-        " であり、",
+        "（",
+        ref("def_matrix_image"),
+        " の像）であり、",
         ref("hat_Q_image_sector_by_eta"),
         " (1) と ",
         math(String.raw`\hat\eta_\epsilon = -1`),
@@ -5636,15 +5537,12 @@ x &= Ix
     },
   },
   {
-    id: "minus_sector_selection_rule_theorem_max_odd_sector_eigenvalue_of_V_minus",
-    kind: "theorem",
-    title: { tex: String.raw`\mathcal{E}^{(-)} \text{ の最大元は } (\hat\Lambda_{(1,\dots,1,0)})_{\mathbb{C}}` },
-    labels: ["max_odd_sector_eigenvalue_of_V_minus"],
-    lean: ["Ising2D.HatFermiSetup.max_odd_sector_eigenvalue_of_V_minus", "Ising2D.hatIdxOfFin_castSucc_val_eq", "Ising2D.hatIdxOfFin_last_val_eq", "Ising2D.nonzeroIndex_hatIdxOfFin_castSucc", "Ising2D.hatEpsilon_hatIdxOfFin_castSucc", "Ising2D.hatEpsilon_hatIdxOfFin_last", "Ising2D.hatIdxOfFin_castSucc_mem_hatOddSectorMaxWord", "Ising2D.hatIdxOfFin_last_notMem_hatOddSectorMaxWord", "Ising2D.hatOddSectorMaxWord_eq_image", "Ising2D.card_hatOddSectorMaxWord", "Ising2D.HatFermiSetup.hatGval_eq_sum_fin", "Ising2D.HatFermiSetup.minusLambda_eq_prefactor_mul_exp_gval", "Ising2D.HatFermiSetup.prefactor_minus_pos", "Ising2D.one_sub_bit_nonneg", "Ising2D.HatFermiSetup.sum_gamma_one_sub_bit_ge_term", "Ising2D.HatFermiSetup.sum_gamma_one_sub_bit_nonneg", "Ising2D.HatFermiSetup.gval_hatOddSectorMaxWord_sub_gval", "Ising2D.HatFermiSetup.gval_le_gval_hatOddSectorMaxWord_of_eta_eq_neg_one", "Ising2D.HatFermiSetup.minusLambda_le_minusLambda_hatOddSectorMaxWord", "Ising2D.HatFermiSetup.neg_one_pow_sub_card_hatOddSectorMaxWord", "Ising2D.HatFermiSetup.hatLambda_hatOddSectorMaxWord_mem_oddSectorEigenvalues", "Ising2D.HatFermiSetup.max_odd_sector_eigenvalue_of_V_minus_is_max"],
+    id: "minus_sector_selection_rule_definition_epsilon_circ_odd_sector_max_word",
+    kind: "definition",
+    title: { tex: String.raw`\epsilon^{\circ} = (1,\dots,1,0)` },
+    labels: ["def_epsilon_circ_odd_sector_max_word"],
     statement: [
       paragraph([
-        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
-        "、",
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
         " とする。",
         math(String.raw`\epsilon^{\circ} \in \{0,1\}^{\hat{\mathcal{M}}}`),
@@ -5659,11 +5557,32 @@ x &= Ix
         " は ",
         ref("def_hat_index_set"),
         "）。",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 max_odd_sector_eigenvalue_of_V_minus の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "minus_sector_selection_rule_theorem_max_odd_sector_eigenvalue_of_V_minus",
+    kind: "theorem",
+    title: { tex: String.raw`\mathcal{E}^{(-)} \text{ の最大元は } (\hat\Lambda_{(1,\dots,1,0)})_{\mathbb{C}}` },
+    labels: ["max_odd_sector_eigenvalue_of_V_minus"],
+    lean: ["Ising2D.HatFermiSetup.max_odd_sector_eigenvalue_of_V_minus", "Ising2D.hatIdxOfFin_castSucc_val_eq", "Ising2D.hatIdxOfFin_last_val_eq", "Ising2D.nonzeroIndex_hatIdxOfFin_castSucc", "Ising2D.hatEpsilon_hatIdxOfFin_castSucc", "Ising2D.hatEpsilon_hatIdxOfFin_last", "Ising2D.hatIdxOfFin_castSucc_mem_hatOddSectorMaxWord", "Ising2D.hatIdxOfFin_last_notMem_hatOddSectorMaxWord", "Ising2D.hatOddSectorMaxWord_eq_image", "Ising2D.card_hatOddSectorMaxWord", "Ising2D.HatFermiSetup.hatGval_eq_sum_fin", "Ising2D.HatFermiSetup.minusLambda_eq_prefactor_mul_exp_gval", "Ising2D.HatFermiSetup.prefactor_minus_pos", "Ising2D.one_sub_bit_nonneg", "Ising2D.HatFermiSetup.sum_gamma_one_sub_bit_ge_term", "Ising2D.HatFermiSetup.sum_gamma_one_sub_bit_nonneg", "Ising2D.HatFermiSetup.gval_hatOddSectorMaxWord_sub_gval", "Ising2D.HatFermiSetup.gval_le_gval_hatOddSectorMaxWord_of_eta_eq_neg_one", "Ising2D.HatFermiSetup.minusLambda_le_minusLambda_hatOddSectorMaxWord", "Ising2D.HatFermiSetup.neg_one_pow_sub_card_hatOddSectorMaxWord", "Ising2D.HatFermiSetup.hatLambda_hatOddSectorMaxWord_mem_oddSectorEigenvalues", "Ising2D.HatFermiSetup.max_odd_sector_eigenvalue_of_V_minus_is_max"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とする。",
+        ref("def_epsilon_circ_odd_sector_max_word"),
+        " の ",
+        math(String.raw`\epsilon^{\circ} \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        "、",
         ref("def_odd_sector_eigenvalues_of_V_minus"),
         " の ",
         math(String.raw`\mathcal{E}^{(-)}`),
         "、",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         " の ",
         math(String.raw`\hat\Lambda_\epsilon`),
         "、",
@@ -5709,11 +5628,11 @@ x &= Ix
         " より ",
         math(String.raw`P \in \mathbb{R}_{>0}`),
         " である。",
-        ref("eigenvalues_of_hat_Vprime"),
+        ref("def_hat_g_epsilon"),
         " の ",
         math(String.raw`\hat{g}(\delta) = \sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\delta_\mu - \tfrac12\right)`),
         " と ",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         " の ",
         math(String.raw`\hat\Lambda_\delta`),
         " の定義より、全ての ",
@@ -5817,7 +5736,7 @@ x &= Ix
         String.raw`\begin{aligned}
 \hat{g}(\epsilon^{\circ}) - \hat{g}(\epsilon)
 &= \sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\epsilon^{\circ}_\mu - \tfrac12\right) - \sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)
-   &&(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{の}\ \hat{g}\ \text{の定義を 2 か所へ同時適用}) \\
+   &&(\because\ \blkref{def_hat_g_epsilon}\ \text{の}\ \hat{g}\ \text{の定義を 2 か所へ同時適用}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}}\Bigl(\hat\varepsilon_\mu\left(\epsilon^{\circ}_\mu - \tfrac12\right) - \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)
    &&\bigl(\because\ \blkref{finite_sum_of_real_differences}\ (m \to M_{\mathrm{col}})\ \text{を右辺から左辺へ}\bigr) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\Bigl(\left(\epsilon^{\circ}_\mu - \tfrac12\right) - \left(\epsilon_\mu - \tfrac12\right)\Bigr)
@@ -5829,7 +5748,7 @@ x &= Ix
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu)\left(\epsilon^{\circ}_\mu - \epsilon_\mu\right) + e(0)\left(\epsilon^{\circ}_{M_{\mathrm{col}}} - \epsilon_{M_{\mathrm{col}}}\right)
    &&(\because\ \blkref{def_hat_epsilon}\ \text{を各項へ同時適用}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu)\left(1 - \epsilon_\mu\right) + e(0)\left(0 - \epsilon_{M_{\mathrm{col}}}\right)
-   &&(\because\ \epsilon^{\circ}\ \text{の定義を各項へ同時適用}) \\
+   &&(\because\ \blkref{def_epsilon_circ_odd_sector_max_word}\ \text{の}\ \epsilon^{\circ}\ \text{の定義を各項へ同時適用}) \\
 &= S^{\circ} + e(0)\left(0 - \epsilon_{M_{\mathrm{col}}}\right)
    &&(\because\ a_\mu,\ S^{\circ}\ \text{の置き方}) \\
 &= S^{\circ} + \left(-\left(e(0)\,\epsilon_{M_{\mathrm{col}}}\right)\right)
@@ -6124,7 +6043,7 @@ D
         " とし、",
         math(String.raw`\epsilon^{\circ} = (1,\dots,1,0)`),
         " を ",
-        ref("max_odd_sector_eigenvalue_of_V_minus"),
+        ref("def_epsilon_circ_odd_sector_max_word"),
         " のものとする。",
         ref("def_Lambda_delta_M"),
         " の ",
@@ -6140,7 +6059,7 @@ D
         " と ",
         math(String.raw`|e(0)|`),
         " で書いたもの）、",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         " の ",
         math(String.raw`\hat\Lambda_{\epsilon^{\circ}}`),
         "、",
@@ -6182,13 +6101,11 @@ D
         "、",
         math(String.raw`m \to M_{\mathrm{col}}-1 \geq 1`),
         "）とおく。",
-        ref("max_odd_sector_eigenvalue_of_V_minus"),
-        " の証明の準備と同じく、",
-        ref("eigenvalues_of_hat_Vprime"),
+        ref("def_hat_g_epsilon"),
         " の ",
         math(String.raw`\hat{g}`),
         " と ",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         " の定義より ",
         math(String.raw`\hat\Lambda_{\epsilon^{\circ}} = P\exp(\hat{g}(\epsilon^{\circ}))`),
         " である。",
@@ -6202,13 +6119,13 @@ D
         String.raw`\begin{aligned}
 \hat{g}(\epsilon^{\circ})
 &= \sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\epsilon^{\circ}_\mu - \tfrac12\right)
-   &&(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{の}\ \hat{g}\ \text{の定義}) \\
+   &&(\because\ \blkref{def_hat_g_epsilon}\ \text{の}\ \hat{g}\ \text{の定義}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\hat\varepsilon_\mu\left(\epsilon^{\circ}_\mu - \tfrac12\right) + \hat\varepsilon_{M_{\mathrm{col}}}\left(\epsilon^{\circ}_{M_{\mathrm{col}}} - \tfrac12\right)
    &&\bigl(\because\ \blkref{def_finite_sum_of_real_numbers}\ \text{の帰納の段}\ (m \to M_{\mathrm{col}}-1)\bigr) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu)\left(\epsilon^{\circ}_\mu - \tfrac12\right) + e(0)\left(\epsilon^{\circ}_{M_{\mathrm{col}}} - \tfrac12\right)
    &&(\because\ \blkref{def_hat_epsilon}\ \text{を各項へ同時に}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu)\left(1 - \tfrac12\right) + e(0)\left(0 - \tfrac12\right)
-   &&(\because\ \epsilon^{\circ}\ \text{の定義を各項へ同時に}) \\
+   &&(\because\ \blkref{def_epsilon_circ_odd_sector_max_word}\ \text{の}\ \epsilon^{\circ}\ \text{の定義を各項へ同時に}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\gamma(\theta_\mu)\cdot\tfrac12 + e(0)\left(0 - \tfrac12\right)
    &&(\because\ \blkref{real_one_minus_half_is_half}\ \text{を各項へ同時に}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}-1}\tfrac12\,\gamma(\theta_\mu) + e(0)\left(0 - \tfrac12\right)

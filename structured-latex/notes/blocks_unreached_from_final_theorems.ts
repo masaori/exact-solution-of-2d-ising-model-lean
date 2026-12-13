@@ -1368,4 +1368,949 @@ V^{(+)}
       paragraph(["となる。"]),
     ],
   },
+
+  {
+    id: "note_finite_matrix_claim_nonzero_kernel_iff_determinant_zero_two_by_two_unreached_from_final_theorems",
+    targets: ["eigenvector_of_A_theta_tilde"],
+    title: { tex: String.raw`2 \times 2 \text{ 行列が } 0 \text{ でないベクトルを } 0 \text{ へ送ることと行列式が } 0 \text{ であることの同値}` },
+    body: [
+      UNREACHED,
+      paragraph(["本文から移した主張のブロック finite_matrix_claim_nonzero_kernel_iff_determinant_zero_two_by_two（labels: nonzero_kernel_iff_det_zero_two_by_two、もとは structured-latex/content/000_calculation_formulae_45_46.ts）。以下は本文にあったときの主張と証明。"]),
+      paragraph([
+        math(String.raw`B \in \mathrm{Mat}(2,\mathbb{C})`),
+        " について、",
+      ]),
+      displayMath(String.raw`\left(\exists\, v \in \mathbb{C}^2,\quad v \neq 0 \ \text{かつ}\ Bv = 0\right)
+\iff \det B = 0`),
+      paragraph([
+        "が成り立つ。",
+        math(String.raw`Bv`),
+        " は ",
+        ref("mat_mult"),
+        "、",
+        math(String.raw`\det B`),
+        " は ",
+        ref("def_det_two_by_two"),
+        " による。",
+      ]),
+      paragraph(["証明。"]),
+      paragraph([
+        "（⇒）",
+        math(String.raw`v = (v_1, v_2)^{\mathsf T} \in \mathbb{C}^2`),
+        " が ",
+        math(String.raw`v \neq 0`),
+        " かつ ",
+        math(String.raw`Bv = 0`),
+        " を満たすとする。",
+        ref("mat_mult"),
+        " より ",
+        math(String.raw`(Bv)_1 = B_{11}v_1 + B_{12}v_2`),
+        "、",
+        math(String.raw`(Bv)_2 = B_{21}v_1 + B_{22}v_2`),
+        " である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\det B \cdot v_1
+&= \left(B_{11}B_{22} - B_{12}B_{21}\right)v_1
+   &&\bigl(\because \blkref{def_det_two_by_two}\bigr) \\
+&= B_{11}B_{22}v_1 - B_{12}B_{21}v_1
+   &&\bigl(\because \text{分配律}\bigr) \\
+&= B_{22}B_{11}v_1 - B_{12}B_{21}v_1
+   &&\bigl(\because \mathbb{C}\text{ の乗法の可換律}\bigr) \\
+&= B_{22}B_{11}v_1 - B_{12}B_{21}v_1 + \left(B_{22}B_{12}v_2 - B_{22}B_{12}v_2\right)
+   &&\bigl(\because x - x = 0\ (x := B_{22}B_{12}v_2)\bigr) \\
+&= B_{22}B_{11}v_1 - B_{12}B_{21}v_1 + \left(B_{22}B_{12}v_2 - B_{12}B_{22}v_2\right)
+   &&\bigl(\because \mathbb{C}\text{ の乗法の可換律}\bigr) \\
+&= B_{22}B_{11}v_1 + B_{22}B_{12}v_2 - B_{12}B_{21}v_1 - B_{12}B_{22}v_2
+   &&\bigl(\because \mathbb{C}\text{ の加法の交換律と結合律}\bigr) \\
+&= B_{22}\left(B_{11}v_1 + B_{12}v_2\right) - B_{12}\left(B_{21}v_1 + B_{22}v_2\right)
+   &&\bigl(\because \text{分配律}\bigr) \\
+&= B_{22}(Bv)_1 - B_{12}(Bv)_2
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= B_{22}\cdot 0 - B_{12}\cdot 0
+   &&\bigl(\because Bv = 0\bigr) \\
+&= 0
+   &&\bigl(\because \mathbb{C}\text{ の四則}\bigr)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+\det B \cdot v_2
+&= \left(B_{11}B_{22} - B_{12}B_{21}\right)v_2
+   &&\bigl(\because \blkref{def_det_two_by_two}\bigr) \\
+&= B_{11}B_{22}v_2 - B_{12}B_{21}v_2
+   &&\bigl(\because \text{分配律}\bigr) \\
+&= B_{11}B_{22}v_2 - B_{21}B_{12}v_2
+   &&\bigl(\because \mathbb{C}\text{ の乗法の可換律}\bigr) \\
+&= B_{11}B_{22}v_2 - B_{21}B_{12}v_2 + \left(B_{11}B_{21}v_1 - B_{11}B_{21}v_1\right)
+   &&\bigl(\because x - x = 0\ (x := B_{11}B_{21}v_1)\bigr) \\
+&= B_{11}B_{22}v_2 - B_{21}B_{12}v_2 + \left(B_{11}B_{21}v_1 - B_{21}B_{11}v_1\right)
+   &&\bigl(\because \mathbb{C}\text{ の乗法の可換律}\bigr) \\
+&= B_{11}B_{21}v_1 + B_{11}B_{22}v_2 - B_{21}B_{11}v_1 - B_{21}B_{12}v_2
+   &&\bigl(\because \mathbb{C}\text{ の加法の交換律と結合律}\bigr) \\
+&= B_{11}\left(B_{21}v_1 + B_{22}v_2\right) - B_{21}\left(B_{11}v_1 + B_{12}v_2\right)
+   &&\bigl(\because \text{分配律}\bigr) \\
+&= B_{11}(Bv)_2 - B_{21}(Bv)_1
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= B_{11}\cdot 0 - B_{21}\cdot 0
+   &&\bigl(\because Bv = 0\bigr) \\
+&= 0
+   &&\bigl(\because \mathbb{C}\text{ の四則}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`v \neq 0`),
+        " なので、",
+        math(String.raw`v_i \neq 0`),
+        " となる ",
+        math(String.raw`i \in \{1, 2\}`),
+        " がある。上の 2 本の鎖のうちその ",
+        math(String.raw`i`),
+        " の鎖から ",
+        math(String.raw`\det B \cdot v_i = 0`),
+        " である。",
+        math(String.raw`\mathbb{C}`),
+        " は体（",
+        ref("complex_numbers_form_a_field"),
+        "）ゆえ零因子を持たないので、",
+        math(String.raw`\det B = 0`),
+        " または ",
+        math(String.raw`v_i = 0`),
+        " であり、後者は ",
+        math(String.raw`v_i \neq 0`),
+        " に反する。よって ",
+        math(String.raw`\det B = 0`),
+        " である。",
+      ]),
+      paragraph([
+        "（⇐）",
+        math(String.raw`\det B = 0`),
+        " とする。",
+        math(String.raw`B`),
+        " の 1 行目 ",
+        math(String.raw`(B_{11}, B_{12})`),
+        " と 2 行目 ",
+        math(String.raw`(B_{21}, B_{22})`),
+        " が零であるかどうかで、次の 3 つの場合に分ける。3 つの場合は互いに重ならず、すべての ",
+        math(String.raw`B`),
+        " を尽くす。",
+      ]),
+      paragraph([
+        "1 行目が零でない場合（",
+        math(String.raw`(B_{11}, B_{12}) \neq (0, 0)`),
+        "）。",
+        math(String.raw`v := (B_{12},\ -B_{11})^{\mathsf T}`),
+        " と置く。",
+        math(String.raw`B_{12} \neq 0`),
+        " または ",
+        math(String.raw`-B_{11} \neq 0`),
+        " なので ",
+        math(String.raw`v \neq 0`),
+        " である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(Bv)_1
+&= B_{11}B_{12} + B_{12}\left(-B_{11}\right)
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= B_{11}B_{12} - B_{12}B_{11}
+   &&\bigl(\because \mathbb{C}\text{ の四則}\bigr) \\
+&= B_{11}B_{12} - B_{11}B_{12}
+   &&\bigl(\because \mathbb{C}\text{ の乗法の可換律}\bigr) \\
+&= 0
+   &&\bigl(\because x - x = 0\bigr)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+(Bv)_2
+&= B_{21}B_{12} + B_{22}\left(-B_{11}\right)
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= B_{21}B_{12} - B_{22}B_{11}
+   &&\bigl(\because \mathbb{C}\text{ の四則}\bigr) \\
+&= B_{12}B_{21} - B_{11}B_{22}
+   &&\bigl(\because \mathbb{C}\text{ の乗法の可換律}\bigr) \\
+&= -\left(B_{11}B_{22} - B_{12}B_{21}\right)
+   &&\bigl(\because \mathbb{C}\text{ の四則}\bigr) \\
+&= -\det B
+   &&\bigl(\because \blkref{def_det_two_by_two}\bigr) \\
+&= -0
+   &&\bigl(\because \det B = 0\bigr) \\
+&= 0
+   &&\bigl(\because \mathbb{C}\text{ の四則}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "1 行目が零で 2 行目が零でない場合（",
+        math(String.raw`B_{11} = B_{12} = 0`),
+        " かつ ",
+        math(String.raw`(B_{21}, B_{22}) \neq (0, 0)`),
+        "）。",
+        math(String.raw`v := (B_{22},\ -B_{21})^{\mathsf T}`),
+        " と置く。",
+        math(String.raw`B_{22} \neq 0`),
+        " または ",
+        math(String.raw`-B_{21} \neq 0`),
+        " なので ",
+        math(String.raw`v \neq 0`),
+        " である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(Bv)_1
+&= B_{11}B_{22} + B_{12}\left(-B_{21}\right)
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= 0\cdot B_{22} + 0\cdot\left(-B_{21}\right)
+   &&\bigl(\because B_{11} = B_{12} = 0\bigr) \\
+&= 0
+   &&\bigl(\because \mathbb{C}\text{ の四則}\bigr)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+(Bv)_2
+&= B_{21}B_{22} + B_{22}\left(-B_{21}\right)
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= B_{21}B_{22} - B_{22}B_{21}
+   &&\bigl(\because \mathbb{C}\text{ の四則}\bigr) \\
+&= B_{21}B_{22} - B_{21}B_{22}
+   &&\bigl(\because \mathbb{C}\text{ の乗法の可換律}\bigr) \\
+&= 0
+   &&\bigl(\because x - x = 0\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "1 行目も 2 行目も零の場合（",
+        math(String.raw`B_{11} = B_{12} = B_{21} = B_{22} = 0`),
+        "）。",
+        math(String.raw`v := (1,\ 0)^{\mathsf T}`),
+        " と置く。",
+        math(String.raw`1 \neq 0`),
+        " なので ",
+        math(String.raw`v \neq 0`),
+        " である。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(Bv)_1
+&= B_{11}\cdot 1 + B_{12}\cdot 0
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= 0\cdot 1 + 0\cdot 0
+   &&\bigl(\because B_{11} = B_{12} = 0\bigr) \\
+&= 0
+   &&\bigl(\because \mathbb{C}\text{ の四則}\bigr)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+(Bv)_2
+&= B_{21}\cdot 1 + B_{22}\cdot 0
+   &&\bigl(\because \blkref{mat_mult}\bigr) \\
+&= 0\cdot 1 + 0\cdot 0
+   &&\bigl(\because B_{21} = B_{22} = 0\bigr) \\
+&= 0
+   &&\bigl(\because \mathbb{C}\text{ の四則}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "どの場合も ",
+        math(String.raw`v \neq 0`),
+        " かつ ",
+        math(String.raw`Bv = 0`),
+        " となる ",
+        math(String.raw`v \in \mathbb{C}^2`),
+        " がある。",
+      ]),
+    ],
+  },
+
+  {
+    id: "note_exp_conjugation_proof_003_definition_M_n_C_convergence_unreached_from_final_theorems",
+    targets: ["def_ad_X_matrix"],
+    title: { tex: String.raw`M(n;\mathbb{C}) \text{ の Frobenius 内積}` },
+    body: [
+      UNREACHED,
+      paragraph(["本文から移した定義のブロック exp_conjugation_proof_003_definition_M_n_C_convergence（labels: def_frobenius_inner_product、もとは structured-latex/content/005_exp_conjugation_proof.ts）。以下は本文にあったときの定義。"]),
+      paragraph([
+        math(String.raw`n \in \mathbb{Z}_{\ge 1}`),
+        " とし、",
+        math(String.raw`M(n;\mathbb{C}) := \mathrm{Mat}(n,\mathbb{C})`),
+        " を ",
+        math(String.raw`\mathbb{C}^{n\times n}`),
+        "（成分が ",
+        ref("definition_of_cc"),
+        " の ",
+        math(String.raw`\mathbb{C}`),
+        " に属する ",
+        math(String.raw`n\times n`),
+        " 配列全体）と同一視する。以下、",
+        math(String.raw`A=(a_{ij})_{1\le i,j\le n},\ B=(b_{ij})_{1\le i,j\le n}\in M(n;\mathbb{C})`),
+        " とする。",
+      ]),
+      paragraph([
+        ref("def_hermitian_positive_definite"), " の共役転置、", ref("mat_mult"), " の行列積と ", ref("def_trace"), " のトレースを使い、Frobenius 内積 ",
+        math(String.raw`\langle\cdot,\cdot\rangle : M(n;\mathbb{C})\times M(n;\mathbb{C})\to\mathbb{C}`),
+        " を",
+      ]),
+      displayMath(String.raw`\langle A, B\rangle := \mathrm{tr}\!\left(A^{*}B\right)`),
+      paragraph([
+        "と定める。成分表示と内積の基本性質は後続の内積の性質の主張で成分計算から示す。この ",
+        math(String.raw`\langle\cdot,\cdot\rangle`),
+        " のノルムは既出の成分公式 ",
+        ref("def_matrix_norm"),
+        " を使う。後続の内積の性質の主張で、この内積から得る長さと同じ値になることを示す。",
+      ]),
+    ],
+  },
+
+  {
+    id: "note_transfer_matrix_000f_claim_global_spin_flip_jordan_wigner_representation_unreached_from_final_theorems",
+    targets: ["def_global_spin_flip_matrix"],
+    title: { text: "全スピン反転行列の Jordan–Wigner 表示" },
+    body: [
+      UNREACHED,
+      paragraph(["本文から移した主張のブロック transfer_matrix_000f_claim_global_spin_flip_jordan_wigner_representation（labels: global_spin_flip_jordan_wigner_representation、もとは structured-latex/content/partition_function_projection_and_jordan_wigner.ts）。以下は本文にあったときの主張と証明。"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`),
+        " とする。",
+        ref("def_jordan_wigner_Z_matrices"),
+        " の ",
+        math(String.raw`Z_1,\dots,Z_{M_{\mathrm{col}}}`),
+        "、",
+        ref("def_jordan_wigner_Y_matrices"),
+        " の ",
+        math(String.raw`Y_1,\dots,Y_{M_{\mathrm{col}}}`),
+        "、および ",
+        ref("def_global_spin_flip_matrix"),
+        " の全スピン反転行列 ",
+        math(String.raw`\varepsilon`),
+        " について、",
+      ]),
+      displayMath(
+        String.raw`\varepsilon=i^{M_{\mathrm{col}}}(Z_1Y_1)(Z_2Y_2)\cdots(Z_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}})\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`,
+      ),
+      paragraph([
+        "が成り立つ。右辺は ",
+        math(String.raw`Z_mY_m`),
+        " の積であって、和ではない。",
+      ]),
+      paragraph(["証明。"]),
+      paragraph([
+        ref("def_pauli_matrices"),
+        " の Pauli 行列の成分表示、",
+        ref("mat_mult"),
+        " の行列積、および ",
+        ref("complex_numbers_form_a_field"),
+        " の複素数の四則から、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sigma^z\sigma^y
+&=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}
+&&(\because\ \blkref{def_pauli_matrices})\\
+&=\begin{pmatrix}0&-i\\-i&0\end{pmatrix}
+&&(\because\ 2\times2\text{ 行列の積の定義。}\blkref{mat_mult})\\
+&=-i\begin{pmatrix}0&1\\1&0\end{pmatrix}
+&&(\because\ \mathbb{C}\text{ の四則})\\
+&=-i\,\sigma^x
+&&(\because\ \blkref{def_pauli_matrices})
+\end{aligned}`),
+      paragraph([
+        "を得る。次に任意の ",
+        math(String.raw`m\in\{1,\dots,M_{\mathrm{col}}\}`),
+        " を固定する。まず ",
+        math(String.raw`r\in\{0,1,\dots,M_{\mathrm{col}}\}`),
+        " に対して ",
+        math(String.raw`P_r:=\sigma_1^x\cdots\sigma_r^x\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)`),
+        " と置き、",
+        math(String.raw`P_0:=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}`),
+        " とする。",
+        ref("def_site_pauli_matrices"),
+        " と ",
+        ref("kronecker_product_rule"),
+        " を用いる有限帰納法で、次の表示を示す。後で一因子の複素スカラーを外へ出すときは ",
+        ref("kronecker_multilinear"),
+        " の各因子についての線型性を用いる。以下の ",
+        math(String.raw`I`),
+        " は ",
+        ref("def_identity_matrix"),
+        " で ",
+        math(String.raw`n = 2`),
+        " とした単位行列 ",
+        math(String.raw`I_{\mathrm{Mat}(2,\mathbb{C})}`),
+        " である。",
+      ]),
+      displayMath(String.raw`P_r=
+\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{r}
+\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r}
+\qquad(0\leq r\leq M_{\mathrm{col}})`),
+      paragraph(["を示す。初項では"]),
+      displayMath(String.raw`\begin{aligned}
+P_0
+&=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}
+&&(\because\ P_0\text{ の定義})\\
+&=\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}}
+&&(\because\ \text{単位因子のクロネッカー積。}\blkref{kronecker_product_rule})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`0\leq r<M_{\mathrm{col}}`),
+        " で帰納法の仮定が成り立つとする。このとき",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+P_{r+1}
+&=P_r\sigma_{r+1}^x
+&&(\because\ P_{r+1}\text{ の定義})\\
+&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{r}
+\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r}\right)\sigma_{r+1}^x
+&&(\because\ \text{帰納法の仮定})\\
+&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{r}
+\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r}\right)
+\left(\overbrace{I\boxtimes\cdots\boxtimes I}^{r}
+\boxtimes\sigma^x\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r-1}\right)
+&&(\because\ \text{サイト行列の定義。}\blkref{def_site_pauli_matrices})\\
+&=\overbrace{(\sigma^xI)\boxtimes\cdots\boxtimes(\sigma^xI)}^{r}
+\boxtimes(I\sigma^x)\boxtimes
+\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-r-1}
+&&(\because\ \text{クロネッカー積の積の規則。}\blkref{kronecker_product_rule})\\
+&=\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{r+1}
+\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r-1}
+&&(\because\ AI=IA=A)
+\end{aligned}`),
+      paragraph([
+        "となる。よって有限帰納法により上の ",
+        math(String.raw`P_r`),
+        " の表示がすべての ",
+        math(String.raw`0\leq r\leq M_{\mathrm{col}}`),
+        " で成り立つ。特に ",
+        ref("def_jordan_wigner_Z_matrices"),
+        " と ",
+        ref("def_jordan_wigner_Y_matrices"),
+        " から、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+Z_m
+&=P_{m-1}\sigma_m^z
+&&(\because\ Z_m\text{ の定義。}\blkref{def_jordan_wigner_Z_matrices})\\
+&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
+\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m+1}\right)\sigma_m^z
+&&(\because\ P_{m-1}\text{ の表示})\\
+&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
+\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m+1}\right)
+\left(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
+\boxtimes\sigma^z\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
+&&(\because\ \text{サイト行列の定義。}\blkref{def_site_pauli_matrices})\\
+&=\overbrace{(\sigma^xI)\boxtimes\cdots\boxtimes(\sigma^xI)}^{m-1}
+\boxtimes(I\sigma^z)\boxtimes\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m}
+&&(\because\ \text{クロネッカー積の積の規則。}\blkref{kronecker_product_rule})\\
+&=\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
+\boxtimes\sigma^z\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ AI=IA=A)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+Y_m
+&=P_{m-1}\sigma_m^y
+&&(\because\ Y_m\text{ の定義。}\blkref{def_jordan_wigner_Y_matrices})\\
+&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
+\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m+1}\right)\sigma_m^y
+&&(\because\ P_{m-1}\text{ の表示})\\
+&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
+\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m+1}\right)
+\left(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
+\boxtimes\sigma^y\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
+&&(\because\ \text{サイト行列の定義。}\blkref{def_site_pauli_matrices})\\
+&=\overbrace{(\sigma^xI)\boxtimes\cdots\boxtimes(\sigma^xI)}^{m-1}
+\boxtimes(I\sigma^y)\boxtimes\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m}
+&&(\because\ \text{クロネッカー積の積の規則。}\blkref{kronecker_product_rule})\\
+&=\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
+\boxtimes\sigma^y\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ AI=IA=A)
+\end{aligned}`),
+      paragraph(["を得る。したがって"]),
+      displayMath(String.raw`\begin{aligned}
+Z_mY_m
+&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
+\boxtimes\sigma^z\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
+\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
+\boxtimes\sigma^y\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
+&&(\because\ \text{直前の }Z_m,Y_m\text{ のクロネッカー積表示})\\
+&=\overbrace{(\sigma^x\sigma^x)\boxtimes\cdots\boxtimes(\sigma^x\sigma^x)}^{m-1}
+\boxtimes(\sigma^z\sigma^y)\boxtimes
+\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m}
+&&(\because\ \text{クロネッカー積の積の規則。}\blkref{kronecker_product_rule})\\
+&=\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
+\boxtimes(\sigma^z\sigma^y)\boxtimes
+\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m}
+&&(\because\ \sigma^x\sigma^x=I.\ \blkref{pauli_matrix_products})\\
+&=\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
+\boxtimes(\sigma^z\sigma^y)\boxtimes
+\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ II=I)\\
+&=\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
+\boxtimes(-i\,\sigma^x)\boxtimes
+\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
+&&(\because\ \text{上の }\sigma^z\sigma^y=-i\sigma^x)\\
+&=-i\left(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
+\boxtimes\sigma^x\boxtimes
+\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
+&&(\because\ \text{クロネッカー積の線型性。}\blkref{kronecker_multilinear})\\
+&=-i\,\sigma_m^x
+&&(\because\ \text{サイト行列の定義。}\blkref{def_site_pauli_matrices})
+\end{aligned}`),
+      paragraph([
+        math(String.raw`m=1`),
+        " では先頭の ",
+        math(String.raw`m-1`),
+        " 因子を空積、",
+        math(String.raw`m=M_{\mathrm{col}}`),
+        " では末尾の ",
+        math(String.raw`M_{\mathrm{col}}-m`),
+        " 因子を空積と読む。ここで ",
+        math(String.raw`Q_0:=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}`),
+        "、",
+        math(String.raw`Q_r:=(Z_1Y_1)\cdots(Z_rY_r)\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)`),
+        " と置く。",
+        math(String.raw`Q_r=(-i)^rP_r`),
+        " を ",
+        math(String.raw`r=0,\dots,M_{\mathrm{col}}`),
+        " について有限帰納法で示す。初項は",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+Q_0
+&=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}
+&&(\because\ Q_0\text{ の定義})\\
+&=(-i)^0I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}
+&&(\because\ (-i)^0=1)\\
+&=(-i)^0P_0
+&&(\because\ P_0\text{ の定義})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`0\leq r<M_{\mathrm{col}}`),
+        " で帰納法の仮定が成り立つとすると、因子を並べ替えずに",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+Q_{r+1}
+&=Q_r(Z_{r+1}Y_{r+1})
+&&(\because\ Q_{r+1}\text{ の定義})\\
+&=(-i)^rP_r(Z_{r+1}Y_{r+1})
+&&(\because\ \text{帰納法の仮定})\\
+&=(-i)^rP_r(-i\,\sigma_{r+1}^x)
+&&(\because\ Z_{r+1}Y_{r+1}=-i\sigma_{r+1}^x)\\
+&=(-i)^r\bigl(P_r(-i\,\sigma_{r+1}^x)\bigr)
+&&(\because\ \text{左側のスカラー倍と行列積の両立})\\
+&=(-i)^r\bigl((-i)(P_r\sigma_{r+1}^x)\bigr)
+&&(\because\ \text{右側のスカラー倍と行列積の両立})\\
+&=\bigl((-i)^r(-i)\bigr)(P_r\sigma_{r+1}^x)
+&&(\because\ \text{スカラー倍の結合律})\\
+&=(-i)^{r+1}P_r\sigma_{r+1}^x
+&&(\because\ \text{冪の再帰})\\
+&=(-i)^{r+1}P_{r+1}
+&&(\because\ P_{r+1}\text{ の定義})
+\end{aligned}`),
+      paragraph([
+        "となる。したがって有限帰納法の終端 ",
+        math(String.raw`r=M_{\mathrm{col}}`),
+        " で ",
+        math(String.raw`Q_{M_{\mathrm{col}}}=(-i)^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}`),
+        " を得る。ゆえに",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\varepsilon
+&=\sigma_1^x\sigma_2^x\cdots\sigma_{M_{\mathrm{col}}}^x
+&&(\because\ \text{全スピン反転行列の定義。}\blkref{def_global_spin_flip_matrix})\\
+&=P_{M_{\mathrm{col}}}
+&&(\because\ P_{M_{\mathrm{col}}}\text{ の定義})\\
+&=1^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}
+&&(\because\ 1^{M_{\mathrm{col}}}=1)\\
+&=(i(-i))^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}
+&&(\because\ i(-i)=1)\\
+&=i^{M_{\mathrm{col}}}(-i)^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}
+&&(\because\ \mathbb{C}\text{ の乗法の可換律と冪の法則})\\
+&=i^{M_{\mathrm{col}}}Q_{M_{\mathrm{col}}}
+&&(\because\ \text{有限帰納法の終端})\\
+&=i^{M_{\mathrm{col}}}(Z_1Y_1)(Z_2Y_2)\cdots(Z_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}})
+&&(\because\ Q_{M_{\mathrm{col}}}\text{ の定義})
+\end{aligned}`),
+      paragraph(["ゆえに主張が示された。"]),
+    ],
+  },
+
+  {
+    id: "note_transfer_matrix_000j_claim_first_dual_coupling_relation_unreached_from_final_theorems",
+    targets: ["def_first_dual_coupling_constant"],
+    title: { text: "第一の結合定数と双対結合定数の双対関係" },
+    body: [
+      UNREACHED,
+      paragraph(["本文から移した主張のブロック transfer_matrix_000j_claim_first_dual_coupling_relation（labels: first_dual_coupling_relation、もとは structured-latex/content/partition_function_projection_and_jordan_wigner.ts）。以下は本文にあったときの主張と証明。"]),
+      paragraph([
+        ref("def_first_dual_coupling_constant"),
+        " の ",
+        math(String.raw`K_1,K_1^*\in\mathbb{R}_{>0}`),
+        " に対して、",
+      ]),
+      displayMath(String.raw`\sinh(2K_1)\sinh(2K_1^*)=1`),
+      paragraph(["が成り立つ。"]),
+      paragraph(["証明。"]),
+      paragraph([
+        "（実対数による ",
+        math(String.raw`\mathbb{R}`),
+        " 脱出）この証明では、",
+        ref("def_positive_coupling_tanh"),
+        " の実数値の双曲線正接、",
+        ref("def_real_logarithm_positive"),
+        " の実対数、",
+        ref("def_cosh_sinh"),
+        " の双曲線関数の定義、および ",
+        ref("cosh_sinh_basic_properties"),
+        " の実双曲線関数の基本性質を用いる。まず、各分母が零でないことを確認する。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+K_1\in\mathbb{R}_{>0}
+&\Longrightarrow \cosh K_1>\sinh K_1>0
+&&\left(\because\ \blkref{cosh_sinh_basic_properties}\text{ の (3)}\right)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\cosh K_1>\sinh K_1>0
+&\Longrightarrow \sinh K_1\ne0\ \land\ \cosh K_1\ne0
+&&\left(\because\ \mathbb{R}\text{ の正の元は零でない}\right)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\sinh K_1\ne0\ \land\ \cosh K_1\ne0
+&\Longrightarrow \sinh K_1\cosh K_1\ne0
+&&\left(\because\ \mathbb{R}\text{ は体である}\right)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+K_1\in\mathbb{R}_{>0}
+&\Longrightarrow 0<\tanh K_1<1
+&&\left(\because\ \blkref{def_positive_coupling_tanh}\right)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+0<\tanh K_1
+&\Longrightarrow \tanh K_1\in\mathbb{R}_{>0}
+&&\left(\because\ \mathbb{R}_{>0}\text{ の定義}\right)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\tanh K_1\in\mathbb{R}_{>0}
+&\Longrightarrow \tanh K_1\ne0
+&&\left(\because\ \mathbb{R}\text{ の正の元は零でない}\right)
+\end{aligned}`),
+      paragraph(["双対結合定数の定義を指数関数へ戻すと、"]),
+      displayMath(String.raw`\begin{aligned}
+K_1^*&=-\frac12\log(\tanh K_1)
+&&\left(\because\ \blkref{def_first_dual_coupling_constant}\right)\\
+2K_1^*&=-\log(\tanh K_1)
+&&\left(\because\ \mathbb{R}\text{ の等式の両辺を }2\text{ 倍}\right)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+&\exp\!\left(-\log(\tanh K_1)\right)\tanh K_1\\
+&\qquad=\exp\!\left(-\log(\tanh K_1)\right)\exp\!\left(\log(\tanh K_1)\right)
+&&\left(\because\ \blkref{def_real_logarithm_positive}\text{ の }\exp(\log y)=y\right)\\
+&\qquad=\exp\!\left(-\log(\tanh K_1)+\log(\tanh K_1)\right)
+&&\left(\because\ \exp(x)\exp(y)=\exp(x+y)\ \blkref{scalar_exp_product}\right)\\
+&\qquad=\exp(0)
+&&\left(\because\ \mathbb{R}\text{ の加法逆元}\right)\\
+&\qquad=1
+&&\left(\because\ \exp(0)=1\ \blkref{scalar_exp_zero}\right)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\exp\!\left(-\log(\tanh K_1)\right)
+&=\frac1{\tanh K_1}
+&&\left(\because\ \text{直前の等式の両辺を }\tanh K_1\ne0\text{ で割る}\right)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\exp(2K_1^*)
+&=\exp\!\left(-\log(\tanh K_1)\right)
+&&\left(\because\ 2K_1^*=-\log(\tanh K_1)\right)\\
+&=\frac{1}{\tanh K_1}
+&&\left(\because\ \text{直前の等式}\right)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+-2K_1^*&=\log(\tanh K_1)
+&&\left(\because\ 2K_1^*=-\log(\tanh K_1)\text{ の両辺を符号反転}\right)\\
+\exp(-2K_1^*)&=\exp(\log(\tanh K_1))
+&&\left(\because\ \text{等しい実数への指数関数の適用}\right)\\
+&=\tanh K_1
+&&\left(\because\ \blkref{def_real_logarithm_positive}\text{ の }\exp(\log y)=y\right)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\sinh(2K_1^*)
+&=\frac{\exp(2K_1^*)-\exp(-2K_1^*)}{2}
+&&\left(\because\ \blkref{def_cosh_sinh}\right)\\
+&=\frac{\frac1{\tanh K_1}-\exp(-2K_1^*)}{2}
+&&\left(\because\ \exp(2K_1^*)=\frac1{\tanh K_1}\right)\\
+&=\frac{\frac1{\tanh K_1}-\tanh K_1}{2}
+&&\left(\because\ \exp(-2K_1^*)=\tanh K_1\right)\\
+&=\frac12\left(\frac1{\tanh K_1}-\tanh K_1\right)
+&&\left(\because\ \mathbb{R}\text{ の分配法則}\right)
+\end{aligned}`),
+      paragraph(["一方、倍角の双曲線正弦は定義から"]),
+      displayMath(String.raw`\begin{aligned}
+2\sinh K_1\cosh K_1
+&=2\frac{\exp(K_1)-\exp(-K_1)}2\frac{\exp(K_1)+\exp(-K_1)}2
+&&\left(\because\ \blkref{def_cosh_sinh}\right)\\
+&=\frac12\left(\exp(K_1)-\exp(-K_1)\right)\left(\exp(K_1)+\exp(-K_1)\right)
+&&\left(\because\ 2\cdot\frac12\cdot\frac12=\frac12\right)\\
+&=\frac{\exp(K_1)^2-\exp(-K_1)^2}{2}
+&&\left(\because\ (a-b)(a+b)=a^2-b^2\right)\\
+&=\frac{\exp(2K_1)-\exp(-2K_1)}2
+&&\left(\because\ \exp(x)\exp(y)=\exp(x+y)\ \blkref{scalar_exp_product}\right)\\
+&=\sinh(2K_1)
+&&\left(\because\ \blkref{def_cosh_sinh}\right)
+\end{aligned}`),
+      paragraph(["したがって、"]),
+      displayMath(String.raw`\begin{aligned}
+\sinh(2K_1)\sinh(2K_1^*)
+&=2\sinh K_1\cosh K_1\sinh(2K_1^*)
+&&\left(\because\ \sinh(2K_1)=2\sinh K_1\cosh K_1\right)\\
+&=2\sinh K_1\cosh K_1\cdot\frac12\left(\frac1{\tanh K_1}-\tanh K_1\right)
+&&\left(\because\ \sinh(2K_1^*)=\frac12\left(\frac1{\tanh K_1}-\tanh K_1\right)\right)\\
+&=\sinh K_1\cosh K_1\left(\frac1{\tanh K_1}-\tanh K_1\right)
+&&\left(\because\ 2\cdot\frac12=1\right)\\
+&=\sinh K_1\cosh K_1\left(\frac1{\sinh K_1/\cosh K_1}-\frac{\sinh K_1}{\cosh K_1}\right)
+&&\left(\because\ \blkref{def_positive_coupling_tanh}\right)\\
+&=\sinh K_1\cosh K_1\left(\frac{\cosh K_1}{\sinh K_1}-\frac{\sinh K_1}{\cosh K_1}\right)
+&&\left(\because\ \sinh K_1\ne0\ \land\ \cosh K_1\ne0\right)\\
+&=\sinh K_1\cosh K_1\frac{(\cosh K_1)^2-(\sinh K_1)^2}{\sinh K_1\cosh K_1}
+&&\left(\because\ \mathbb{R}\text{ の分数の通分}\right)\\
+&=(\cosh K_1)^2-(\sinh K_1)^2
+&&\left(\because\ \sinh K_1\cosh K_1\ne0\right)\\
+&=1
+&&\left(\because\ \blkref{cosh_sinh_basic_properties}\text{ の (2)}\right)
+\end{aligned}`),
+      paragraph(["ゆえに第一の結合定数と双対結合定数の双対関係が示された。"]),
+    ],
+  },
+
+  {
+    id: "note_evensector_003_claim_half_integer_checkY_periodicity_unreached_from_final_theorems",
+    targets: ["def_half_integer_checkY"],
+    title: { tex: String.raw`\check{Y}_\mu \text{ の添字周期性 } \check{Y}_{\mu+M_{\mathrm{col}}} = \check{Y}_\mu` },
+    body: [
+      UNREACHED,
+      paragraph(["本文から移した主張のブロック evensector_003_claim_half_integer_checkY_periodicity（labels: half_integer_checkY_periodicity、もとは structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts）。以下は本文にあったときの主張と証明。"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
+        "、",
+        math(String.raw`\mu\in\mathbb Z`),
+        " とする。",
+        ref("def_theta_tilde"),
+        " の ",
+        math(String.raw`\tilde\theta_\mu`),
+        " と、",
+        ref("def_half_integer_checkY"),
+        " の Fourier 行列について、",
+        math(String.raw`\check{Y}_{\mu+M_{\mathrm{col}}} = \check{Y}_\mu`),
+        " が成り立つ。この主張は ",
+        "〔half_integer_phase_periodicity〕",
+        " を通じて、全実数上の ",
+        math(String.raw`\cos,\sin`),
+        " の ",
+        math(String.raw`2\pi`),
+        " 周期性（未整備）を前提とする。",
+      ]),
+      paragraph(["証明。"]),
+      paragraph([
+        math(String.raw`j\in\{1,\dots,(M_{\mathrm{col}})_{\mathbb N}\}`),
+        " について ",
+        math(String.raw`j_{\mathbb Z}\in\mathbb Z`),
+        " であり、",
+        ref("def_theta_tilde"),
+        " の記号で ",
+        math(String.raw`(j_{\mathbb Z})_{\mathbb R}=j_{\mathbb R}`),
+        " である。主張の左辺から",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check{Y}_{\mu+M_{\mathrm{col}}}
+&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})Y_{j_{\mathbb Z}}
+&&\left(\because\ \blkref{def_half_integer_checkY}\text{ を }\mu+M_{\mathrm{col}}\in\mathbb Z\text{ で}\right)\\
+&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu})_{\mathbb C})Y_{j_{\mathbb Z}}
+&&\left(\because\ \text{〔half_integer_phase_periodicity〕}\text{ を整数 }j_{\mathbb Z}\text{ で全項へ同時適用}\right)\\
+&=\check{Y}_{\mu}
+&&\left(\because\ \blkref{def_half_integer_checkY}\text{ を }\mu\text{ で}\right)
+\end{aligned}`,
+      ),
+      paragraph(["となる。"]),
+    ],
+  },
+
+  {
+    id: "note_evensector_003_claim_half_integer_checkZ_periodicity_unreached_from_final_theorems",
+    targets: ["def_half_integer_checkZ"],
+    title: { tex: String.raw`\check{Z}_\mu \text{ の添字周期性 } \check{Z}_{\mu+M_{\mathrm{col}}} = \check{Z}_\mu` },
+    body: [
+      UNREACHED,
+      paragraph(["本文から移した主張のブロック evensector_003_claim_half_integer_checkZ_periodicity（labels: half_integer_checkZ_periodicity、もとは structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts）。以下は本文にあったときの主張と証明。"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
+        "、",
+        math(String.raw`\mu\in\mathbb Z`),
+        " とする。",
+        ref("def_theta_tilde"),
+        " の ",
+        math(String.raw`\tilde\theta_\mu`),
+        " と、",
+        ref("def_half_integer_checkZ"),
+        " の Fourier 行列について、",
+        math(String.raw`\check{Z}_{\mu+M_{\mathrm{col}}} = \check{Z}_\mu`),
+        " が成り立つ。この主張は ",
+        "〔half_integer_phase_periodicity〕",
+        " を通じて、全実数上の ",
+        math(String.raw`\cos,\sin`),
+        " の ",
+        math(String.raw`2\pi`),
+        " 周期性（未整備）を前提とする。",
+      ]),
+      paragraph(["証明。"]),
+      paragraph([
+        math(String.raw`j\in\{1,\dots,(M_{\mathrm{col}})_{\mathbb N}\}`),
+        " について ",
+        math(String.raw`j_{\mathbb Z}\in\mathbb Z`),
+        " であり、",
+        ref("def_theta_tilde"),
+        " の記号で ",
+        math(String.raw`(j_{\mathbb Z})_{\mathbb R}=j_{\mathbb R}`),
+        " である。主張の左辺から",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\check{Z}_{\mu+M_{\mathrm{col}}}
+&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})Z_{j_{\mathbb Z}}
+&&\left(\because\ \blkref{def_half_integer_checkZ}\text{ を }\mu+M_{\mathrm{col}}\in\mathbb Z\text{ で}\right)\\
+&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu})_{\mathbb C})Z_{j_{\mathbb Z}}
+&&\left(\because\ \text{〔half_integer_phase_periodicity〕}\text{ を整数 }j_{\mathbb Z}\text{ で全項へ同時適用}\right)\\
+&=\check{Z}_{\mu}
+&&\left(\because\ \blkref{def_half_integer_checkZ}\text{ を }\mu\text{ で}\right)
+\end{aligned}`,
+      ),
+      paragraph(["となる。"]),
+    ],
+  },
+
+  {
+    id: "note_evensector_claim_half_integer_phase_periodicity_unreached_from_final_theorems",
+    targets: ["def_theta_tilde"],
+    title: { tex: String.raw`\tilde\theta_\mu \text{ の添字をずらした位相 } \exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C}) = \exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})` },
+    body: [
+      UNREACHED,
+      paragraph(["本文から移した主張のブロック evensector_claim_half_integer_phase_periodicity（labels: half_integer_phase_periodicity、もとは structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts）。以下は本文にあったときの主張と証明。"]),
+      paragraph([
+        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
+        "、",
+        math(String.raw`\mu\in\mathbb Z`),
+        "、",
+        math(String.raw`j\in\mathbb Z`),
+        " とする。",
+        ref("def_theta_tilde"),
+        " の ",
+        math(String.raw`\tilde\theta_\mu\in\mathbb R`),
+        " と像の記号 ",
+        math(String.raw`a_{\mathbb R}`),
+        "（",
+        math(String.raw`a\in\mathbb Z`),
+        "）、",
+        ref("inclusion_rr_to_cc"),
+        " の ",
+        math(String.raw`r_{\mathbb C}`),
+        "（",
+        math(String.raw`r\in\mathbb R`),
+        "）を用いる。主張の ",
+        math(String.raw`-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C},\ -i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}`),
+        " は、",
+        math(String.raw`-i := (-1_{\mathbb C})\,i`),
+        "（",
+        ref("multiply_by_minus_one"),
+        "）を掛けた ",
+        math(String.raw`(-i)\,(\cdot)_{\mathbb C}`),
+        " の意味である（",
+        ref("def_half_integer_checkZ"),
+        "・",
+        ref("def_half_integer_checkY"),
+        " の係数と同じ読み）。このとき",
+      ]),
+      displayMath(String.raw`\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C}) = \exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})`),
+      paragraph([
+        "が成り立つ。証明は全実数上の ",
+        math(String.raw`\cos,\sin`),
+        " の ",
+        math(String.raw`2\pi`),
+        " 周期性（",
+        math(String.raw`x\in\mathbb R`),
+        "、",
+        math(String.raw`n\in\mathbb Z`),
+        " について ",
+        math(String.raw`\cos(x+2\pi n_{\mathbb R})=\cos x`),
+        "、",
+        math(String.raw`\sin(x+2\pi n_{\mathbb R})=\sin x`),
+        "）を使う。全実数への拡張は ",
+        ref("euler_formula_cos_sin"),
+        " の前置きのとおり未整備なので、この主張はその拡張を前提とする。",
+      ]),
+      paragraph(["証明。"]),
+      paragraph([
+        "添字をずらした角度を求める。",
+        ref("def_theta_tilde"),
+        " より ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}`),
+        " である。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\tilde\theta_{\mu+M_{\mathrm{col}}}
+&=\frac{2\pi\left((\mu+M_{\mathrm{col}})_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \tilde\theta\text{ の定義を }\mu+M_{\mathrm{col}}\in\mathbb Z\text{ で。}\blkref{def_theta_tilde}\bigr)\\
+&=\frac{2\pi\left((\mu_{\mathbb R}+(M_{\mathrm{col}})_{\mathbb R})-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a \to \mu,\ b \to M_{\mathrm{col}})\bigr)\\
+&=\frac{2\pi\left(\left((M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ の加法の交換律}\bigr)\\
+&=\frac{2\pi\left(\left((M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R}\right)+\left(-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{def_real_difference}\bigr)\\
+&=\frac{2\pi\left((M_{\mathrm{col}})_{\mathbb R}+\left(\mu_{\mathbb R}+\left(-\tfrac12\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ の加法の結合律}\bigr)\\
+&=\frac{2\pi\left((M_{\mathrm{col}})_{\mathbb R}+\left(\mu_{\mathbb R}-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{def_real_difference}\text{ を右辺から左辺へ}\bigr)\\
+&=\frac{2\pi\left(\left(\mu_{\mathbb R}-\tfrac12\right)+(M_{\mathrm{col}})_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ の加法の交換律}\bigr)\\
+&=\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)+2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \mathbb R\text{ の分配法則}\bigr)\\
+&=\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}+\frac{2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ を分母とする分数の和}\bigr)\\
+&=\tilde\theta_\mu+\frac{2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \tilde\theta_\mu\text{ の定義。}\blkref{def_theta_tilde}\bigr)\\
+&=\tilde\theta_\mu+2\pi
+&&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ による約分}\bigr)
+\end{aligned}`),
+      paragraph(["これに ", math(String.raw`j_{\mathbb R}`), " を掛けると"]),
+      displayMath(String.raw`\begin{aligned}
+j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
+&=j_{\mathbb R}\left(\tilde\theta_\mu+2\pi\right)
+&&\bigl(\because\ \text{上の鎖}\bigr)\\
+&=j_{\mathbb R}\tilde\theta_\mu+j_{\mathbb R}\cdot2\pi
+&&\bigl(\because\ \mathbb R\text{ の分配法則}\bigr)\\
+&=j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}
+&&\bigl(\because\ \mathbb R\text{ の積の交換律}\bigr)
+\end{aligned}`),
+      paragraph(["となる。これを使って、主張の左辺から"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})
+&=\exp\bigl(-\bigl(i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C}\bigr)\bigr)
+&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z\to(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})\bigr) \\
+&=(\cos(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}))_{\mathbb C}
+&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\text{ を }\theta=j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}\text{ で}\bigr) \\
+&=(\cos(j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}))_{\mathbb C}
+&&\bigl(\because\ \text{上の鎖を 2 箇所へ同時代入}\bigr) \\
+&=(\cos(j_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}))_{\mathbb C}
+&&\bigl(\because\ j\in\mathbb Z\text{ と }\cos\text{ の }2\pi\text{ 周期性}\ (x\to j_{\mathbb R}\tilde\theta_\mu,\ n\to j)\bigr) \\
+&=(\cos(j_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}
+&&\bigl(\because\ j\in\mathbb Z\text{ と }\sin\text{ の }2\pi\text{ 周期性}\ (x\to j_{\mathbb R}\tilde\theta_\mu,\ n\to j)\bigr) \\
+&=\exp\bigl(-\bigl(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\bigr)\bigr)
+&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\text{ を }\theta=j_{\mathbb R}\tilde\theta_\mu\text{ で（右辺から左辺へ）}\bigr) \\
+&=\exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
+&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z\to(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})\text{ を右辺から左辺へ}\bigr)
+\end{aligned}`,
+      ),
+      paragraph(["となる。"]),
+    ],
+  },
 ]);

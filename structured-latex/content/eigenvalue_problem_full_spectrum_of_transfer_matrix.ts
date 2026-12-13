@@ -213,6 +213,34 @@ export default defineBlocks([
     },
   },
   {
+    id: "full_spectrum_definition_signs_and_weight_of_binary_word",
+    kind: "definition",
+    title: { tex: String.raw`\text{符号 } u^{(e)} \text{ と 2 進語の重み } |\epsilon|` },
+    labels: ["def_signs_and_weight_of_binary_word"],
+    statement: [
+      paragraph([
+        math(String.raw`e \in \{0,1\}`),
+        " について ",
+        math(String.raw`u^{(1)} := 1,\ u^{(0)} := -1 \in \mathbb{R}`),
+        " とおく。",
+        math(String.raw`r \in \mathbb{Z}_{\geq 1}`),
+        " とし、",
+        math(String.raw`\epsilon \in \{0,1\}^{r}`),
+        "（",
+        ref("def_sum_over_binary_words"),
+        " の記号）について ",
+        math(String.raw`|\epsilon| := \#\{j \in \{1,\dots,r\} \mid \epsilon_j = 1\}`),
+        " とおく。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 sign_product_over_binary_word_is_parity の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "full_spectrum_claim_sign_product_over_binary_word_is_parity",
     kind: "claim",
     title: { tex: String.raw`\prod_{j=1}^{r} u^{(\epsilon_j)} = (-1)^{r-|\epsilon|}` },
@@ -222,16 +250,14 @@ export default defineBlocks([
       paragraph([
         math(String.raw`r \in \mathbb{Z}_{\geq 1}`),
         " とし、",
-        math(String.raw`e \in \{0,1\}`),
-        " について ",
-        math(String.raw`u^{(1)} := 1,\ u^{(0)} := -1 \in \mathbb{R}`),
-        " とおく。",
+        ref("def_signs_and_weight_of_binary_word"),
+        " の ",
+        math(String.raw`u^{(1)}, u^{(0)} \in \mathbb{R}`),
+        " と、",
         math(String.raw`\epsilon \in \{0,1\}^{r}`),
-        "（",
-        ref("def_sum_over_binary_words"),
-        " の記号）について ",
-        math(String.raw`|\epsilon| := \#\{j \in \{1,\dots,r\} \mid \epsilon_j = 1\}`),
-        " とおくと、",
+        " の ",
+        math(String.raw`|\epsilon|`),
+        " を用いる。",
         math(String.raw`0 \leq |\epsilon| \leq r`),
         " なので ",
         math(String.raw`r - |\epsilon| \in \mathbb{Z}_{\geq 0}`),
@@ -251,7 +277,13 @@ export default defineBlocks([
         math(String.raw`k \in \{1,\dots,r\}`),
         " について ",
         math(String.raw`|\epsilon|_k := \#\{j \in \{1,\dots,k\} \mid \epsilon_j = 1\}`),
-        " とおく。数え上げの定義から ",
+        " とおく。",
+        math(String.raw`|\epsilon|_k`),
+        " と ",
+        ref("def_signs_and_weight_of_binary_word"),
+        " の ",
+        math(String.raw`|\epsilon|`),
+        " の数え上げの定義から ",
         math(String.raw`|\epsilon|_r = |\epsilon|`),
         "、",
         math(String.raw`|\epsilon|_1 = \epsilon_1`),
@@ -278,7 +310,7 @@ export default defineBlocks([
 &= u^{(1)}
 &&(\because\ \epsilon_1 = 1) \\
 &= 1
-&&(\because\ u^{(1)}\ \text{の置き方}) \\
+&&(\because\ \blkref{def_signs_and_weight_of_binary_word}\ \text{の}\ u^{(1)}\ \text{の置き方}) \\
 &= (-1)^{0}
 &&(\because\ \blkref{def_power_of_real_number}\ \text{の}\ a^0 := 1\ \text{を右辺から左辺へ}) \\
 &= (-1)^{1-|\epsilon|_1}
@@ -297,7 +329,7 @@ export default defineBlocks([
 &= u^{(0)}
 &&(\because\ \epsilon_1 = 0) \\
 &= -1
-&&(\because\ u^{(0)}\ \text{の置き方}) \\
+&&(\because\ \blkref{def_signs_and_weight_of_binary_word}\ \text{の}\ u^{(0)}\ \text{の置き方}) \\
 &= 1\cdot(-1)
 &&(\because\ \mathbb{R}\ \text{の乗法の単位元}) \\
 &= (-1)^{0}(-1)
@@ -324,7 +356,7 @@ export default defineBlocks([
 &= (-1)^{k-|\epsilon|_k}\,u^{(1)}
 &&(\because\ \epsilon_{k+1} = 1) \\
 &= (-1)^{k-|\epsilon|_k}\cdot 1
-&&(\because\ u^{(1)}\ \text{の置き方}) \\
+&&(\because\ \blkref{def_signs_and_weight_of_binary_word}\ \text{の}\ u^{(1)}\ \text{の置き方}) \\
 &= (-1)^{k-|\epsilon|_k}
 &&(\because\ \mathbb{R}\ \text{の乗法の単位元}) \\
 &= (-1)^{(k+1)-|\epsilon|_{k+1}}
@@ -345,7 +377,7 @@ export default defineBlocks([
 &= (-1)^{k-|\epsilon|_k}\,u^{(0)}
 &&(\because\ \epsilon_{k+1} = 0) \\
 &= (-1)^{k-|\epsilon|_k}(-1)
-&&(\because\ u^{(0)}\ \text{の置き方}) \\
+&&(\because\ \blkref{def_signs_and_weight_of_binary_word}\ \text{の}\ u^{(0)}\ \text{の置き方}) \\
 &= (-1)^{(k-|\epsilon|_k)+1}
 &&(\because\ \blkref{def_power_of_real_number}\ \text{の}\ a^{m+1} := a^m a\ (m \to k-|\epsilon|_k)\ \text{を右辺から左辺へ}) \\
 &= (-1)^{(k+1)-|\epsilon|_{k+1}}
@@ -638,7 +670,7 @@ export default defineBlocks([
         " とし、",
         math(String.raw`|\epsilon|`),
         " は ",
-        ref("sign_product_over_binary_word_is_parity"),
+        ref("def_signs_and_weight_of_binary_word"),
         " のものとする。",
       ]),
       displayMath(String.raw`\sum_{\epsilon \in \{0,1\}^{r}} (-1)^{r-|\epsilon|}\exp\!\Bigl(\sum_{j=1}^{r} a_j\left(\epsilon_j - \tfrac12\right)\Bigr)
@@ -667,7 +699,7 @@ export default defineBlocks([
       paragraph([
         math(String.raw`u^{(e)}`),
         " を ",
-        ref("sign_product_over_binary_word_is_parity"),
+        ref("def_signs_and_weight_of_binary_word"),
         " のものとし、",
         math(String.raw`j \in \{1,\dots,r\}`),
         " と ",
@@ -1211,7 +1243,7 @@ QP^{(-)}
         " の ",
         math(String.raw`P^{(+)}`),
         "、",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         " の ",
         math(String.raw`\check{Q}_\epsilon`),
         "、",
@@ -1299,7 +1331,7 @@ P^{(+)}
         " の ",
         math(String.raw`P^{(-)}`),
         "、",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         " の ",
         math(String.raw`\hat{Q}_\epsilon`),
         "、",
@@ -1389,9 +1421,9 @@ P^{(-)}
         "・",
         ref("minus_projector_as_weighted_sum_of_hat_Q"),
         " の記号で、",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         "・",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         " の同時固有空間の射影を用いると、",
       ]),
       displayMath(String.raw`I = \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \chi^{(+)}_\epsilon\check{Q}_\epsilon + \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \chi^{(-)}_\epsilon\hat{Q}_\epsilon`),
@@ -1433,11 +1465,11 @@ I
         " の ",
         math(String.raw`W`),
         "、",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         " の固有射影 ",
         math(String.raw`\check{Q}_\epsilon`),
         "、",
-        ref("eigenvalues_of_V_plus"),
+        ref("def_check_Lambda_epsilon"),
         " の ",
         math(String.raw`\check\Lambda_\epsilon \in \mathbb{R}`),
         "、",
@@ -1556,11 +1588,11 @@ W\left(\chi\check{Q}_\epsilon\right)
         " の ",
         math(String.raw`W`),
         "、",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         " の固有射影 ",
         math(String.raw`\hat{Q}_\epsilon`),
         "、",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         " の ",
         math(String.raw`\hat\Lambda_\epsilon \in \mathbb{R}`),
         "、",
@@ -1870,19 +1902,19 @@ W\left(\chi\hat{Q}_\epsilon\right)
         "、",
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
         " とし、",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         " の ",
         math(String.raw`\check{Q}_\epsilon`),
         "、",
-        ref("eigenvalues_of_V_plus"),
+        ref("def_check_Lambda_epsilon"),
         " の ",
         math(String.raw`\check\Lambda_\epsilon \in \mathbb{R}`),
         "、",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         " の ",
         math(String.raw`\hat{Q}_\epsilon`),
         "、",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         " の ",
         math(String.raw`\hat\Lambda_\epsilon \in \mathbb{R}`),
         "、",
@@ -2068,7 +2100,7 @@ W\left((\chi\delta)Q\right)
         "準備 (P3)。各 ",
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
         " で、",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         " の固有射影 ",
         math(String.raw`\check{Q}_\epsilon`),
         " について、",
@@ -2084,7 +2116,7 @@ W\left((\chi\delta)Q\right)
         " である。各 ",
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
         " で、",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         " の固有射影 ",
         math(String.raw`\hat{Q}_\epsilon`),
         " について、",
@@ -2314,7 +2346,7 @@ v
         "である。準備 (P3)。各 ",
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
         " で、",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         " の固有射影 ",
         math(String.raw`\check{Q}_\epsilon`),
         " について、",
@@ -2330,7 +2362,7 @@ v
         " である。各 ",
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
         " で、",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         " の固有射影 ",
         math(String.raw`\hat{Q}_\epsilon`),
         " について、",
@@ -2390,8 +2422,12 @@ x
         " とし、",
         ref("W_times_eigenprojector_is_lambda_times_eigenprojector"),
         " の記号を用いる。",
-        math(String.raw`\mathrm{im}\,\Pi_\lambda := \left\{\Pi_\lambda x \;\middle|\; x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}\right\}`),
-        " として",
+        ref("def_matrix_image"),
+        "（",
+        math(String.raw`n \to 2^{M_{\mathrm{col}}},\ Q \to \Pi_\lambda`),
+        "）の像 ",
+        math(String.raw`\mathrm{im}\,\Pi_\lambda = \left\{\Pi_\lambda x \;\middle|\; x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}\right\}`),
+        " について",
       ]),
       displayMath(String.raw`\left\{x \in \mathbb{C}^{2^{M_{\mathrm{col}}}} \;\middle|\; Wx = \lambda x\right\} = \mathrm{im}\,\Pi_\lambda`),
       paragraph(["が成り立つ。"]),
@@ -3574,10 +3610,10 @@ v
         " の重み ",
         math(String.raw`\chi^{(\pm)}_\epsilon`),
         "、",
-        ref("eigenvalues_of_V_plus"),
+        ref("def_check_Lambda_epsilon"),
         " と ",
-        ref("eigenvalues_of_V_minus"),
-        " の固有値 ",
+        ref("def_hat_Lambda_epsilon"),
+        " の ",
         math(String.raw`\check\Lambda_\epsilon,\hat\Lambda_\epsilon`),
         " について、任意の ",
         math(String.raw`n \in \mathbb{Z}_{\geq 0}`),
@@ -3953,7 +3989,7 @@ S_- &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{
       displayMath(String.raw`\begin{aligned}
 \check\Lambda_\epsilon^{\,n}
 &= \Bigl((2\sinh 2K_2)^{M/2}\exp\Bigl(\sum_{\mu=1}^{M}\gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)^{n}
-&&(\because\ \check\Lambda_\epsilon\ \text{の定義}) \\
+&&(\because\ \blkref{def_check_Lambda_epsilon}\ \text{の}\ \check\Lambda_\epsilon\ \text{の定義}) \\
 &= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}\left(n\gamma(\tilde\theta_\mu)\right)\left(\epsilon_\mu - \tfrac12\right)\Bigr)
 &&(\because\ \text{Step 1}\ (x_\mu \to \gamma(\tilde\theta_\mu))) \\
 &= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}a_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)
@@ -3962,7 +3998,7 @@ S_- &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{
       displayMath(String.raw`\begin{aligned}
 \hat\Lambda_\epsilon^{\,n}
 &= \Bigl((2\sinh 2K_2)^{M/2}\exp\Bigl(\sum_{\mu=1}^{M}\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)^{n}
-&&(\because\ \blkref{eigenvalues_of_V_minus}\ \text{の}\ \hat\Lambda_\epsilon\ \text{の置き方}) \\
+&&(\because\ \blkref{def_hat_Lambda_epsilon}\ \text{の}\ \hat\Lambda_\epsilon\ \text{の置き方}) \\
 &= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}\left(n\hat\varepsilon_\mu\right)\left(\epsilon_\mu - \tfrac12\right)\Bigr)
 &&(\because\ \text{Step 1}\ (x_\mu \to \hat\varepsilon_\mu)) \\
 &= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}b_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)

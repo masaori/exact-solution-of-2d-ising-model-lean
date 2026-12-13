@@ -10,12 +10,10 @@ export default defineBlocks([
     labels: [],
   },
   {
-    id: "exp_linear_map_000a_claim_real_exp_series_converges",
-    kind: "claim",
-    origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 1 },
-    title: { text: "非負実数の指数級数の収束" },
-    labels: ["real_exp_series_converges"],
-    lean: ["Ising2D.real_exp_series_converges"],
+    id: "exp_linear_map_000a_definition_real_exp_series",
+    kind: "definition",
+    title: { text: "非負実数の指数級数の部分和・極限・剰余" },
+    labels: ["def_real_exp_series"],
     statement: [
       paragraph([
         math(String.raw`a \in \mathbb{R}_{\ge 0}`),
@@ -27,14 +25,54 @@ export default defineBlocks([
         String.raw`E_N(a) := \sum_{m=0}^{N}\frac{a^m}{m!}
 \qquad (a^0 := 1,\ 0! := 1)`,
       ),
-      paragraph(["とおく。このとき次が成り立つ。"]),
+      paragraph([
+        "と定める。実数列 ",
+        math(String.raw`(E_N(a))_{N\ge 0}`),
+        " が収束するとき、その極限を ",
+        math(String.raw`E(a) := \sum_{m=0}^{\infty}\frac{a^m}{m!}`),
+        " と書き、",
+        math(String.raw`N \in \mathbb{Z}_{\ge 0}`),
+        " について剰余を ",
+        math(String.raw`R_N(a) := E(a)-E_N(a)`),
+        " と定める。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 real_exp_series_converges の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "exp_linear_map_000a_claim_real_exp_series_converges",
+    kind: "claim",
+    origin: { path: "structured-latex/content/003_exp_linear_map.ts", ordinal: 1 },
+    title: { text: "非負実数の指数級数の収束" },
+    labels: ["real_exp_series_converges"],
+    lean: ["Ising2D.real_exp_series_converges"],
+    statement: [
+      paragraph([
+        math(String.raw`a \in \mathbb{R}_{\ge 0}`),
+        " とし、",
+        math(String.raw`N \in \mathbb{Z}_{\ge 0}`),
+        " について ",
+        ref("def_real_exp_series"),
+        " の ",
+        math(String.raw`E_N(a)`),
+        " を用いる。このとき次が成り立つ。",
+      ]),
       list([
         [
           "(1) ",
           math(String.raw`(E_N(a))_{N\ge 0}`),
-          " は単調非減少かつ上に有界であり、収束する。その極限を ",
-          math(String.raw`E(a) := \sum_{m=0}^{\infty}\frac{a^m}{m!}`),
-          " と書く。",
+          " は単調非減少かつ上に有界であり、収束する。したがって ",
+          ref("def_real_exp_series"),
+          " の極限 ",
+          math(String.raw`E(a) = \sum_{m=0}^{\infty}\frac{a^m}{m!}`),
+          " と剰余 ",
+          math(String.raw`R_N(a)`),
+          " が定まる。",
         ],
         [
           "(2) すべての ",
@@ -45,7 +83,7 @@ export default defineBlocks([
         ],
         [
           "(3) 剰余 ",
-          math(String.raw`R_N(a) := E(a)-E_N(a)`),
+          math(String.raw`R_N(a) = E(a)-E_N(a)`),
           " は非負であり ",
           math(String.raw`R_N(a)\to 0\ (N\to\infty)`),
           "。さらに ",
@@ -62,7 +100,11 @@ export default defineBlocks([
         math(String.raw`a\ge 0`),
         " より各項 ",
         math(String.raw`a^m/m!\ge 0`),
-        " であるから",
+        " であるから、",
+        ref("def_real_exp_series"),
+        " の ",
+        math(String.raw`E_N(a)`),
+        " の差をとって",
       ]),
       displayMath(
         String.raw`E_{N+1}(a)-E_N(a)=\frac{a^{N+1}}{(N+1)!}\ge 0`,
@@ -142,7 +184,9 @@ export default defineBlocks([
         "Step 3: (1)。単調非減少かつ上に有界な実数列は収束する（",
         math(String.raw`\mathbb{R}`),
         " の連続性、すなわち上に有界な集合が上限をもつことによる）。よって ",
-        math(String.raw`E(a):=\lim_{N\to\infty}E_N(a)`),
+        ref("def_real_exp_series"),
+        " の極限 ",
+        math(String.raw`E(a)=\lim_{N\to\infty}E_N(a)`),
         " が存在する。",
       ]),
       paragraph([
@@ -167,11 +211,11 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 \sum_{m=p}^{q}\frac{a^m}{m!}
 &= E_q(a)-E_{p-1}(a)
-&&\bigl(\because\ E_N(a)=\sum_{m=0}^{N}a^m/m! \text{ の差}\bigr)\\
+&&\bigl(\because\ \blkref{def_real_exp_series}\ \text{の}\ E_N(a)=\sum_{m=0}^{N}a^m/m! \text{ の差}\bigr)\\
 &\le E(a)-E_{p-1}(a)
 &&\bigl(\because\ (2)\bigr)\\
 &= R_{p-1}(a)
-&&\bigl(\because\ R_N(a)=E(a)-E_N(a) \text{ の定義}\bigr)
+&&\bigl(\because\ \blkref{def_real_exp_series}\ \text{の}\ R_N(a)=E(a)-E_N(a)\bigr)
 \end{aligned}`,
       ),
     ],
@@ -183,6 +227,102 @@ export default defineBlocks([
           "実数の指数級数の収束と剰余評価を、章の冒頭に置いた。",
         "2026-09-01 の式変形統一で、三本の鎖に行中の \\quad(\\because …) で置かれていた根拠 8 行を、" +
           "他の証明と同じ行末の根拠列（aligned の &&）へ揃えた。内容・式変形・根拠は変えていない。",
+      ],
+    },
+  },
+  {
+    id: "exp_linear_map_000b_definition_matrix_exp_partial_sum",
+    kind: "definition",
+    title: { text: "行列の exp 級数の部分和" },
+    labels: ["def_matrix_exp_partial_sum"],
+    statement: [
+      paragraph(["行列積は ", ref("mat_mult"), "、実数係数を複素数として使うときの包含は ", ref("inclusion_rr_to_cc"), " による。"]),
+      paragraph([
+        math(String.raw`K := \mathbb{R}`),
+        " または ",
+        math(String.raw`K := \mathbb{C}`),
+        "、",
+        math(String.raw`n \in \mathbb{Z}_{\ge 1}`),
+        "、",
+        math(String.raw`A \in \mathrm{Mat}(n,K)`),
+        " とする。",
+        math(String.raw`A^0 := I`),
+        "（単位行列）とおき、",
+        math(String.raw`N \in \mathbb{Z}_{\ge 0}`),
+        " について",
+      ]),
+      displayMath(String.raw`S_N(A) := \sum_{m=0}^{N}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`),
+      paragraph(["と定める。"]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 matrix_exp_series_converges の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "exp_linear_map_claim_matrix_power_norm_bound",
+    kind: "claim",
+    title: { text: "行列の冪のノルムはノルムの冪以下" },
+    labels: ["matrix_power_norm_bound"],
+    statement: [
+      paragraph([
+        math(String.raw`K := \mathbb{R}`),
+        " または ",
+        math(String.raw`K := \mathbb{C}`),
+        "、",
+        math(String.raw`n \in \mathbb{Z}_{\ge 1}`),
+        "、",
+        math(String.raw`A \in \mathrm{Mat}(n,K)`),
+        " とし、ノルムは ",
+        ref("def_matrix_norm"),
+        " のもの、冪 ",
+        math(String.raw`A^m`),
+        " は ",
+        math(String.raw`A`),
+        " を ",
+        math(String.raw`m`),
+        " 個 ",
+        ref("mat_mult"),
+        " の積で掛けたもの（",
+        math(String.raw`A^{m+1}=A^mA`),
+        "）とする。",
+        math(String.raw`m \in \mathbb{Z}_{\ge 1}`),
+        " について",
+      ]),
+      displayMath(String.raw`\|A^m\|\le\|A\|^m`),
+      paragraph(["が成り立つ。"]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`m`),
+        " に関する帰納法で示す。",
+        math(String.raw`m=1`),
+        " のときは等号。",
+        math(String.raw`m`),
+        " で成り立つとすると ",
+        ref("matrix_norm_submultiplicativity"),
+        " より",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\|A^{m+1}\|
+&= \|A^m A\|
+&&\bigl(\because\ A^{m+1}=A^m A\bigr) \\
+&\le \|A^m\|\cdot\|A\|
+&&\bigl(\because\ \text{ノルムの劣乗法性}\bigr) \\
+&\le \|A\|^m\cdot\|A\|
+&&\bigl(\because\ \text{帰納法の仮定}\bigr) \\
+&= \|A\|^{m+1}
+&&\bigl(\because\ \text{冪の定義}\bigr)
+\end{aligned}`,
+      ),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: matrix_exp_series_converges の証明の中の Step 1（m ≥ 1 で ‖A^m‖ ≤ ‖A‖^m）を、matrix_exp_series_converges・theorem_exp_product が使うので主張にした。証明は Step 1 の段をそのまま写した。",
       ],
     },
   },
@@ -206,11 +346,13 @@ export default defineBlocks([
         " とし、ノルムと収束は ",
         ref("def_matrix_norm"),
         " のものとする。",
-        math(String.raw`A^0 := I`),
-        "（単位行列）とおき",
+        ref("def_matrix_exp_partial_sum"),
+        " の部分和 ",
+        math(String.raw`S_N(A) \in \mathrm{Mat}(n,K)`),
+        "（",
+        math(String.raw`N \in \mathbb{Z}_{\ge 0}`),
+        "）について、次が成り立つ。",
       ]),
-      displayMath(String.raw`S_N(A) := \sum_{m=0}^{N}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`),
-      paragraph(["とおくと、次が成り立つ。"]),
       list([
         [
           "(1) ",
@@ -225,8 +367,10 @@ export default defineBlocks([
           "（",
           math(String.raw`E`),
           " は ",
+          ref("def_real_exp_series"),
+          " の極限で、",
           ref("real_exp_series_converges"),
-          " の極限）とおくと、すべての ",
+          " (1) により定まる）とおくと、すべての ",
           math(String.raw`N`),
           " について ",
           math(String.raw`\|S_N(A)\| \le M_A`),
@@ -242,29 +386,10 @@ export default defineBlocks([
         math(String.raw`m\ge 1`),
         " について ",
         math(String.raw`\|A^m\|\le\|A\|^m`),
-        "。",
-        math(String.raw`m`),
-        " に関する帰納法で示す。",
-        math(String.raw`m=1`),
-        " のときは等号。",
-        math(String.raw`m`),
-        " で成り立つとすると ",
-        ref("matrix_norm_submultiplicativity"),
-        " より",
+        "（",
+        ref("matrix_power_norm_bound"),
+        "）。",
       ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\|A^{m+1}\|
-&= \|A^m A\|
-&&\bigl(\because\ A^{m+1}=A^m A\bigr) \\
-&\le \|A^m\|\cdot\|A\|
-&&\bigl(\because\ \text{ノルムの劣乗法性}\bigr) \\
-&\le \|A\|^m\cdot\|A\|
-&&\bigl(\because\ \text{帰納法の仮定}\bigr) \\
-&= \|A\|^{m+1}
-&&\bigl(\because\ \text{冪の定義}\bigr)
-\end{aligned}`,
-      ),
       paragraph([
         "Step 2: 実数級数 ",
         math(String.raw`\sum_{m=0}^{\infty}\left\|\frac{1}{m!}A^m\right\|`),
@@ -286,7 +411,7 @@ export default defineBlocks([
 &\le \|I\| + \sum_{m=1}^{N}\frac{\|A\|^m}{m!}
 &&\bigl(\because\ \text{Step 1}\bigr) \\
 &= \|I\| + \bigl(E_N(\|A\|) - 1\bigr)
-&&\bigl(\because\ \blkref{real_exp_series_converges}\ \text{の}\ E_N(a)\ \text{の定義}\ (a \to \|A\| \in \mathbb{R}_{\ge 0},\ \blkref{def_matrix_norm})\ \text{で}\ m=0\ \text{の項は}\ \|A\|^0/0! = 1\text{。}N=0\ \text{では左の和は空の和}\ 0\ \text{で}\ E_0(\|A\|)-1=0\bigr) \\
+&&\bigl(\because\ \blkref{def_real_exp_series}\ \text{の}\ E_N(a)\ \text{の定義}\ (a \to \|A\| \in \mathbb{R}_{\ge 0},\ \blkref{def_matrix_norm})\ \text{で}\ m=0\ \text{の項は}\ \|A\|^0/0! = 1\text{。}N=0\ \text{では左の和は空の和}\ 0\ \text{で}\ E_0(\|A\|)-1=0\bigr) \\
 &\le \|I\| + E_N(\|A\|)
 &&\bigl(\because\ 1 \ge 0\ \text{より}\ E_N(\|A\|) - 1 \le E_N(\|A\|)\bigr) \\
 &\le \|I\| + E(\|A\|)
@@ -522,8 +647,8 @@ S := \sum_{m=0}^{\infty}\frac{1}{m!}A^m \in \mathrm{Mat}(n,K)`,
         " かつ ",
         math(String.raw`\|B\|\ge 0`),
         " であるから ",
-        ref("matrix_norm_triangle_inequality"),
-        " の Step 0（非負実数の平方の単調性）より",
+        ref("nonnegative_real_order_from_squares"),
+        "（非負実数の平方の大小から元の大小）より",
       ]),
       displayMath(String.raw`|b_{ij}| \le \|B\| \qquad (i,j\in\{1,\dots,n\})`),
       paragraph([
@@ -851,8 +976,8 @@ s_i
       ),
       paragraph([
         " により二重和を 1 重の和へ書き換え（有限和の項の並べ替え）、",
-        ref("matrix_norm_triangle_inequality"),
-        " の Step 4（有限列に対する Cauchy--Schwarz の不等式）を ",
+        ref("real_finite_sequence_cauchy_schwarz"),
+        "（有限列に対する Cauchy--Schwarz の不等式）を ",
         math(String.raw`u_{\sigma(k,l)}:=|y_{kl}|`),
         "、",
         math(String.raw`v_{\sigma(k,l)}:=\left\|\Phi\!\left(E^{(k,l)}\right)\right\|`),
@@ -876,8 +1001,8 @@ s_i
         " と ",
         math(String.raw`c_{\Phi}\|Y\|`),
         " はともに非負であるから、",
-        ref("matrix_norm_triangle_inequality"),
-        " の Step 0 より",
+        ref("nonnegative_real_order_from_squares"),
+        " より",
       ]),
       displayMath(
         String.raw`\sum_{k=1}^{n}\sum_{l=1}^{n}|y_{kl}|\,\left\|\Phi\!\left(E^{(k,l)}\right)\right\|
@@ -975,7 +1100,7 @@ s_i
 &\le \|Y\|\sum_{m=0}^{N}\frac{c_{\Phi}^{\,m}}{m!}
 &&(\because\ \text{(2b) を各項に適用する})\\
 &\le \|Y\|\,E(c_{\Phi})
-&&(\because\ \blkref{real_exp_series_converges}\ \text{(2) を}\ a=c_{\Phi}\ \text{に適用し、}\ \|Y\|\ge 0)
+&&(\because\ \blkref{real_exp_series_converges}\ \text{(2) を}\ a=c_{\Phi}\ \text{に適用し（}E\ \text{は}\ \blkref{def_real_exp_series}\ \text{の極限）、}\ \|Y\|\ge 0)
 \end{aligned}`,
       ),
       paragraph([
@@ -1570,7 +1695,7 @@ A\exp(B)
     labels: ["theorem_exp_product"],
     lean: ["Ising2D.matrix_exp_product", "Ising2D.real_exp_add_of_exp_product", "Ising2D.complex_exp_add_of_exp_product"],
     statement: [
-      paragraph(["行列積は ", ref("mat_mult"), "、成分の演算は ", ref("complex_numbers_form_a_field"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), "、非負平方根は ", ref("definition_of_sqrt_r_positive"), " による。二項係数とPascalの関係式は ", ref("ad_binomial"), " の定義と証明の準備で述べたものを使う。"]),
+      paragraph(["行列積は ", ref("mat_mult"), "、成分の演算は ", ref("complex_numbers_form_a_field"), "、実数係数の包含は ", ref("inclusion_rr_to_cc"), "、非負平方根は ", ref("definition_of_sqrt_r_positive"), " による。二項係数は ", ref("def_binomial_coefficient"), " のもの、Pascalの関係式は ", ref("binomial_coefficient_pascal_rule"), " のものを使う。"]),
       paragraph([
         math(String.raw`K := \mathbb{R}`),
         " または ",
@@ -1695,7 +1820,7 @@ AB^{m+1}
 &= \sum_{j=0}^{k+1}\left(\binom{k}{j-1}+\binom{k}{j}\right)A^{j}B^{k+1-j}
 &&\left(\because\ \binom{k}{-1}:=0,\ \binom{k}{k+1}:=0\ \text{として和をまとめた}\right)\\
 &= \sum_{j=0}^{k+1}\binom{k+1}{j}A^{j}B^{k+1-j}
-&&(\because\ \text{Pascal の関係式})
+&&(\because\ \text{Pascal の関係式。}\blkref{binomial_coefficient_pascal_rule}\ (m \to k,\ k \to j))
 \end{aligned}`,
       ),
       paragraph([
@@ -1747,8 +1872,10 @@ S_NT_N
         " であり ",
         math(String.raw`n\ge 1`),
         "）。",
-        ref("matrix_exp_series_converges"),
-        " の Step 1 より ",
+        ref("matrix_power_norm_bound"),
+        "（",
+        math(String.raw`m \to j`),
+        "）より ",
         math(String.raw`j\ge 1`),
         " で ",
         math(String.raw`\|A^j\|\le a^j`),
@@ -1837,7 +1964,7 @@ S_NT_N
 \left(\sum_{j=P_N}^{N}\frac{a^j}{j!}\right)E_N(b)
 +E_N(a)\left(\sum_{l=P_N}^{N}\frac{b^l}{l!}\right)
 \right)
-&&(\because\ \blkref{real_exp_series_converges}\ \text{の}\ E_N(b),\ E_N(a)\ \text{の定義（和の変数}\ m\ \text{を}\ l,\ j\ \text{と書いた）})\\
+&&(\because\ \blkref{def_real_exp_series}\ \text{の}\ E_N(b),\ E_N(a)\ \text{の定義（和の変数}\ m\ \text{を}\ l,\ j\ \text{と書いた。次の行からの}\ R_N(\cdot),\ E(\cdot)\ \text{も同じ定義のもの）})\\
 &\le \|I\|^2\left(R_{P_N-1}(a)\,E_N(b)+E_N(a)\,R_{P_N-1}(b)\right)
 &&(\because\ N\ge 1\ \text{なら}\ N\ge (N+1)/2\ \text{と}\ P_N\ \text{の最小性より}\ P_N\le N\ \text{で、}\blkref{real_exp_series_converges}\ \text{(3)}\ (p\to P_N,\ q\to N)\text{。}N=0\ \text{なら}\ P_N\in\mathbb{Z}_{\ge 1}\ \text{と最小性より}\ P_N=1>N\ \text{で和は空の和}\ 0\ \text{なので (3) の}\ R_{P_N-1}\ge 0\text{。掛かる}\ E_N(\cdot)\ \text{は非負の項の和で}\ \ge 0\text{、}\|I\|^2\ge 0)\\
 &\le \|I\|^2\left(R_{P_N-1}(a)\,E(b)+E(a)\,R_{P_N-1}(b)\right)
@@ -1876,10 +2003,10 @@ S_NT_N
         "、",
         math(String.raw`\|\exp(B)\|\le M_B`),
         "（",
-        math(String.raw`M_A=\|I\|+E(\|A\|)`),
+        math(String.raw`M_A:=\|I\|+E(\|A\|)`),
         "、",
-        math(String.raw`M_B=\|I\|+E(\|B\|)`),
-        " は ",
+        math(String.raw`M_B:=\|I\|+E(\|B\|)`),
+        " と置く。二つの評価は ",
         ref("matrix_exp_series_converges"),
         " (2) をそれぞれ ",
         math(String.raw`A`),
@@ -2300,15 +2427,35 @@ a
         ref("def_matrix_norm"),
         " の ",
         math(String.raw`K`),
-        " の列の収束の意味で）成り立つ。ここで ",
-        math(String.raw`x^0 := 1`),
-        "、",
-        math(String.raw`x^{m+1} := x^m\,x`),
+        " の列の収束の意味で）成り立つ。ここで冪 ",
+        math(String.raw`x^m`),
         "（",
         math(String.raw`m \in \mathbb{Z}_{\ge 0}`),
-        "）、",
+        "）は、",
+        math(String.raw`K = \mathbb{R}`),
+        " では ",
+        ref("def_power_of_real_number"),
+        "、",
+        math(String.raw`K = \mathbb{C}`),
+        " では ",
+        ref("def_power_of_complex_number"),
+        " のものとし、",
         math(String.raw`0! := 1`),
         " とする。",
+        math(String.raw`\frac{x^m}{m!}`),
+        " は実数 ",
+        math(String.raw`\frac{1}{m!}`),
+        " と ",
+        math(String.raw`x^m`),
+        " の積である（",
+        math(String.raw`K = \mathbb{C}`),
+        " では ",
+        math(String.raw`\frac{1}{m!}`),
+        " を ",
+        ref("inclusion_rr_to_cc"),
+        " で ",
+        math(String.raw`\mathbb{C}`),
+        " の元にして掛ける）。",
       ]),
     ],
     proof: [
@@ -2331,7 +2478,7 @@ a
 &= [1]_K
    \quad (\because \text{単位行列の対角成分は } 1) \\
 &= [x^0]_K
-   \quad (\because \text{主張の約束 } x^0 := 1)
+   \quad (\because \text{冪の定義 } x^0 := 1\text{。}K = \mathbb{R} \text{ では }\blkref{def_power_of_real_number}\text{、}K = \mathbb{C} \text{ では }\blkref{def_power_of_complex_number})
 \end{aligned}`,
       ),
       paragraph([
@@ -2352,7 +2499,7 @@ a
 &= x^m\,x
    \quad (\because \blkref{def_one_by_one_matrix}) \\
 &= x^{m+1}
-   \quad (\because \text{主張の約束 } x^{m+1} := x^m\,x)
+   \quad (\because \text{冪の定義 } x^{m+1} := x^m\,x\text{。}K = \mathbb{R} \text{ では }\blkref{def_power_of_real_number}\text{、}K = \mathbb{C} \text{ では }\blkref{def_power_of_complex_number})
 \end{aligned}`,
       ),
       paragraph(["であるから"]),
@@ -2367,7 +2514,7 @@ a
       ),
       paragraph([
         "Step 2（部分和の成分）。",
-        ref("matrix_exp_series_converges"),
+        ref("def_matrix_exp_partial_sum"),
         " の部分和 ",
         math(String.raw`S_N([x]_K) = \sum_{m=0}^{N}\frac{1}{m!}[x]_K^{\,m} \in \mathrm{Mat}(1,K)`),
         " について",
@@ -2396,7 +2543,7 @@ a
 &= \left|\left(S_N([x]_K)\right)_{11} - \left(\exp([x]_K)\right)_{11}\right|
    \quad (\because \blkref{def_scalar_exp}) \\
 &\to 0 \quad (N \to \infty)
-   \quad (\because \blkref{exp_converges}\text{ (1b) を } n = 1,\ A = [x]_K,\ i = j = 1 \text{ に適用。}\textstyle\sum_{m=0}^{\infty}\frac{1}{m!}[x]_K^{\,m} = \exp([x]_K)\text{ は }\blkref{def_exp}\text{ (1)})
+   \quad (\because \blkref{exp_converges}\text{ (1b) を } n = 1,\ A = [x]_K,\ i = j = 1 \text{ に適用。}\textstyle\sum_{m=0}^{\infty}\frac{1}{m!}[x]_K^{\,m} = \exp([x]_K)\text{ は }\blkref{def_exp}\text{ (1) で、極限の存在は }\blkref{matrix_exp_series_converges}\text{ (1)})
 \end{aligned}`,
       ),
       paragraph([
@@ -2561,7 +2708,7 @@ a
       ),
       paragraph([
         "である。",
-        ref("matrix_exp_series_converges"),
+        ref("def_matrix_exp_partial_sum"),
         " の部分和について、",
         math(String.raw`N = 0`),
         " では",
@@ -2570,7 +2717,7 @@ a
         String.raw`\begin{aligned}
 S_0([0]_K)
 &= \sum_{m=0}^{0}\frac{1}{m!}[0]_K^{\,m}
-   \quad (\because \blkref{matrix_exp_series_converges}\text{ の } S_N\ (N \to 0)) \\
+   \quad (\because \blkref{def_matrix_exp_partial_sum}\text{ の } S_N\ (N \to 0)) \\
 &= \sum_{j=1}^{1}\frac{1}{(j-1)!}[0]_K^{\,j-1}
    \quad (\because K = \mathbb{R} \text{ なら添字を 1 ずらす、} K = \mathbb{C} \text{ なら }\blkref{def_finite_sum_of_matrices_from_index_zero}\ (\text{和の上端} \to 0,\ X_k \to \tfrac{1}{k!}[0]_{\mathbb{C}}^{\,k})) \\
 &= \frac{1}{0!}[0]_K^{\,0}
@@ -2594,7 +2741,7 @@ S_0([0]_K)
         String.raw`\begin{aligned}
 S_N([0]_K)
 &= \sum_{m=0}^{N}\frac{1}{m!}[0]_K^{\,m}
-   \quad (\because \blkref{matrix_exp_series_converges}\text{ の } S_N) \\
+   \quad (\because \blkref{def_matrix_exp_partial_sum}\text{ の } S_N) \\
 &= \frac{1}{0!}[0]_K^{\,0} + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
    \quad (\because \text{第 0 項を分ける}) \\
 &= \frac{1}{0!}I + \sum_{m=1}^{N}\frac{1}{m!}[0]_K^{\,m}
@@ -2636,7 +2783,9 @@ S_N([0]_K)
         math(String.raw`S_N([0]_K) \to [1]_K`),
         " である。一方 ",
         ref("def_exp"),
-        " (1) より ",
+        " (1) と ",
+        ref("matrix_exp_series_converges"),
+        " (1)（極限の存在）より ",
         math(String.raw`S_N([0]_K) \to \exp([0]_K)`),
         " である。",
         ref("matrix_norm_triangle_inequality"),
@@ -2861,10 +3010,12 @@ S_N([0]_K)
         "、",
         math(String.raw`a > 0`),
         " とする。",
-        ref("real_exp_series_converges"),
+        ref("def_real_exp_series"),
         " の ",
         math(String.raw`E_N(a) = \sum_{m=0}^{N}\frac{a^m}{m!}`),
-        " と ",
+        " と、",
+        ref("real_exp_series_converges"),
+        " (1) により存在するその極限 ",
         math(String.raw`E(a) = \lim_{N\to\infty}E_N(a)`),
         " を使う（",
         math(String.raw`a \in \mathbb{R}_{\ge 0}`),
@@ -2914,7 +3065,7 @@ S_N([0]_K)
 &= \left|E_N(a) - E(a)\right|
    \quad (\because \text{上の } \|[u]_{\mathbb{R}}\| = |u|) \\
 &\to 0 \quad (N \to \infty)
-   \quad (\because E(a) \text{ は } (E_N(a))_N \text{ の極限。}\blkref{real_exp_series_converges}\text{ (1)})
+   \quad (\because E(a) \text{ は } (E_N(a))_N \text{ の極限。}\blkref{def_real_exp_series}\text{、}\blkref{real_exp_series_converges}\text{ (1)})
 \end{aligned}`,
       ),
       displayMath(
@@ -2925,7 +3076,7 @@ S_N([0]_K)
 &= \left|E_N(a) - \exp(a)\right|
    \quad (\because \text{上の } \|[u]_{\mathbb{R}}\| = |u|) \\
 &= \left|\sum_{m=0}^{N}\frac{a^m}{m!} - \exp(a)\right|
-   \quad (\because \blkref{real_exp_series_converges}\text{ の } E_N(a) \text{ の定義。冪 } a^m \text{ の約束は }\blkref{scalar_exp_is_limit_of_partial_sums}\text{ と同じ}) \\
+   \quad (\because \blkref{def_real_exp_series}\text{ の } E_N(a) \text{ の定義。冪 } a^m \text{ は }\blkref{def_power_of_real_number}\text{ のもの}) \\
 &\to 0 \quad (N \to \infty)
    \quad (\because \blkref{scalar_exp_is_limit_of_partial_sums}\text{ を } K = \mathbb{R},\ x = a \text{ で})
 \end{aligned}`,
@@ -2963,7 +3114,7 @@ E(a)
 &\ge E_1(a)
    \quad (\because \blkref{real_exp_series_converges}\text{ (2)}) \\
 &= 1 + a
-   \quad (\because E_1(a) = \tfrac{a^0}{0!} + \tfrac{a^1}{1!}) \\
+   \quad (\because E_1(a) = \tfrac{a^0}{0!} + \tfrac{a^1}{1!}\text{。}\blkref{def_real_exp_series}\text{ の } E_N(a) \text{ と、そこでの } a^0 := 1,\ 0! := 1) \\
 &> 1
    \quad (\because a > 0)
 \end{aligned}`,
@@ -3080,17 +3231,19 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         math(String.raw`\left(x_{\mathbb{C}}\right)^m = \left(x^m\right)_{\mathbb{C}}`),
         " を ",
         math(String.raw`m`),
-        " に関する帰納法で示す（冪の約束 ",
+        " に関する帰納法で示す（冪の定義 ",
         math(String.raw`x^0 := 1`),
         "、",
         math(String.raw`x^{m+1} := x^m\,x`),
-        " は ",
-        ref("scalar_exp_is_limit_of_partial_sums"),
-        " のもので、左辺は ",
+        " は、左辺では ",
         math(String.raw`K = \mathbb{C}`),
-        "、右辺の内側は ",
+        " の ",
+        ref("def_power_of_complex_number"),
+        "、右辺の内側では ",
         math(String.raw`K = \mathbb{R}`),
-        " の冪である）。",
+        " の ",
+        ref("def_power_of_real_number"),
+        " のものである）。",
         math(String.raw`m = 0`),
         " では",
       ]),
@@ -3098,9 +3251,9 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 \left(x_{\mathbb{C}}\right)^0
 &= 1_{\mathbb{C}}
-   \quad (\because \text{冪の約束 } x^0 := 1 \text{ を } K = \mathbb{C} \text{ で。}\blkref{scalar_exp_is_limit_of_partial_sums}) \\
+   \quad (\because \text{冪の定義 } x^0 := 1 \text{ を } K = \mathbb{C} \text{ で。}\blkref{def_power_of_complex_number}) \\
 &= \left(x^0\right)_{\mathbb{C}}
-   \quad (\because 1_{\mathbb{C}} \text{ は }\blkref{inclusion_rr_to_cc}\text{ の略記 } r_{\mathbb{C}} \text{ の } r = 1\text{ と、冪の約束 } x^0 := 1 \text{ を } K = \mathbb{R} \text{ で。}\blkref{scalar_exp_is_limit_of_partial_sums})
+   \quad (\because 1_{\mathbb{C}} \text{ は }\blkref{inclusion_rr_to_cc}\text{ の略記 } r_{\mathbb{C}} \text{ の } r = 1\text{ と、冪の定義 } x^0 := 1 \text{ を } K = \mathbb{R} \text{ で。}\blkref{def_power_of_real_number})
 \end{aligned}`,
       ),
       paragraph([
@@ -3111,13 +3264,13 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 \left(x_{\mathbb{C}}\right)^{m+1}
 &= \left(x_{\mathbb{C}}\right)^m x_{\mathbb{C}}
-   \quad (\because \text{冪の約束 } x^{m+1} := x^m\,x \text{ を } K = \mathbb{C} \text{ で。}\blkref{scalar_exp_is_limit_of_partial_sums}) \\
+   \quad (\because \text{冪の定義 } x^{m+1} := x^m\,x \text{ を } K = \mathbb{C} \text{ で。}\blkref{def_power_of_complex_number}) \\
 &= \left(x^m\right)_{\mathbb{C}}\, x_{\mathbb{C}}
    \quad (\because \text{帰納法の仮定}) \\
 &= \left(x^m\,x\right)_{\mathbb{C}}
    \quad (\because \text{上の積の鎖}) \\
 &= \left(x^{m+1}\right)_{\mathbb{C}}
-   \quad (\because \text{冪の約束 } x^{m+1} := x^m\,x \text{ を } K = \mathbb{R} \text{ で。}\blkref{scalar_exp_is_limit_of_partial_sums})
+   \quad (\because \text{冪の定義 } x^{m+1} := x^m\,x \text{ を } K = \mathbb{R} \text{ で。}\blkref{def_power_of_real_number})
 \end{aligned}`,
       ),
       paragraph([
@@ -3129,7 +3282,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
         String.raw`\begin{aligned}
 \frac{\left(x_{\mathbb{C}}\right)^m}{m!}
 &= \left(\frac{1}{m!}\right)_{\mathbb{C}}\left(x_{\mathbb{C}}\right)^m
-   \quad (\because K = \mathbb{C} \text{ の } x^m/m! \text{ は実数係数 } 1/m! \text{ を }\blkref{inclusion_rr_to_cc}\text{ で掛けたもの。}\blkref{scalar_exp_is_limit_of_partial_sums}\text{ の Step 2、}\blkref{def_exp}) \\
+   \quad (\because K = \mathbb{C} \text{ の } x^m/m! \text{ は実数係数 } 1/m! \text{ を }\blkref{inclusion_rr_to_cc}\text{ で掛けたもの。}\blkref{scalar_exp_is_limit_of_partial_sums}\text{ の主張の } x^m/m! \text{ の読み方}) \\
 &= \left(\frac{1}{m!}\right)_{\mathbb{C}}\left(x^m\right)_{\mathbb{C}}
    \quad (\because \text{上の } \left(x_{\mathbb{C}}\right)^m = \left(x^m\right)_{\mathbb{C}}) \\
 &= \left(\frac{1}{m!}\,x^m\right)_{\mathbb{C}}

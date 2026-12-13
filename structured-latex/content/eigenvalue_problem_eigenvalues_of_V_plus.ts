@@ -155,12 +155,114 @@ V^{(+)} = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\,\check{V}'`,
     },
   },
   {
+    id: "evenEigen_definition_S1_plus",
+    kind: "definition",
+    title: { tex: String.raw`S_1^{(+)}\ \text{の定義}` },
+    labels: ["def_S1_plus"],
+    lean: ["Ising2D.S1plusMat"],
+    statement: [
+      paragraph([
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とし、",
+        ref("def_transfer_matrix_symbols"),
+        " の記号のもとで、",
+        math(String.raw`i \in \mathbb{C}`),
+        " を ",
+        ref("def_imaginary_unit"),
+        " の虚数単位とする。",
+        math(String.raw`K_1 \in \mathbb{R}`),
+        "（",
+        ref("def_transfer_matrix_symbols"),
+        " の記号）は、",
+        math(String.raw`\mathbb{C}`),
+        " の積と行列のスカラー倍の係数としては ",
+        math(String.raw`(K_1)_{\mathbb{C}} \in \mathbb{C}`),
+        "（",
+        ref("inclusion_rr_to_cc"),
+        " の略記）として使う。",
+        ref("def_H1_plus"),
+        " の ",
+        math(String.raw`H_1^{(+)} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`S_1^{(+)} := i (K_1)_{\mathbb{C}} H_1^{(+)} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`,
+      ),
+      paragraph([
+        "と定める。右辺は、",
+        math(String.raw`\mathbb{C}`),
+        " の積 ",
+        math(String.raw`i (K_1)_{\mathbb{C}} \in \mathbb{C}`),
+        " を係数とする ",
+        ref("def_matrix_scalar_multiple"),
+        " のスカラー倍である。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 iH_is_real_symmetric の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "evenEigen_definition_S2",
+    kind: "definition",
+    title: { tex: String.raw`S_2\ \text{の定義}` },
+    labels: ["def_S2"],
+    lean: ["Ising2D.S2Mat"],
+    statement: [
+      paragraph([
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とし、",
+        ref("def_transfer_matrix_symbols"),
+        " の記号のもとで、",
+        math(String.raw`i \in \mathbb{C}`),
+        " を ",
+        ref("def_imaginary_unit"),
+        " の虚数単位とする。",
+        math(String.raw`K_2^* \in \mathbb{R}`),
+        "（",
+        ref("def_transfer_matrix_symbols"),
+        " の記号）は、",
+        math(String.raw`\mathbb{C}`),
+        " の積と行列のスカラー倍の係数としては ",
+        math(String.raw`(K_2^*)_{\mathbb{C}} \in \mathbb{C}`),
+        "（",
+        ref("inclusion_rr_to_cc"),
+        " の略記）として使う。",
+        ref("def_H2"),
+        " の ",
+        math(String.raw`H_2 \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`S_2 := i (K_2^*)_{\mathbb{C}} H_2 \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`,
+      ),
+      paragraph([
+        "と定める。右辺は、",
+        math(String.raw`\mathbb{C}`),
+        " の積 ",
+        math(String.raw`i (K_2^*)_{\mathbb{C}} \in \mathbb{C}`),
+        " を係数とする ",
+        ref("def_matrix_scalar_multiple"),
+        " のスカラー倍である。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 iH_is_real_symmetric の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "eigenvalues_of_V_014_claim_iH_is_real_symmetric",
     kind: "claim",
     origin: { path: "structured-latex/content/009_eigenvalues_of_V.ts", ordinal: 16 },
     title: { tex: String.raw`i (K_1)_{\mathbb{C}} H_1^{(+)} \text{ と } i (K_2^*)_{\mathbb{C}} H_2 \text{ は実対称}` },
     labels: ["iH_is_real_symmetric"],
-    lean: ["Ising2D.S1plus_isRealSymmetric_and_isHermitian", "Ising2D.S2_isRealSymmetric_and_isHermitian", "Ising2D.S1plus_isRealSymmetric", "Ising2D.S2_isRealSymmetric", "Ising2D.S1plus_hasRealEntries", "Ising2D.S2_hasRealEntries", "Ising2D.H2_eq_neg_I_smul_sum_sigmaX", "Ising2D.S2_eq_K2star_smul_sum_sigmaX", "Ising2D.S1plus_eq_K1_smul_sub", "Ising2D.Z_mul_Y_same_by_kronecker_form", "Ising2D.boundaryG_kronecker_form", "Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_kronecker", "Ising2D.Y_castSucc_mul_Z_succ", "Ising2D.Y_last_mul_Z_zero", "Ising2D.sigmaX_hasRealEntries", "Ising2D.sigmaX_transpose", "Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries", "Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_transpose", "Ising2D.boundaryYXY_eq_neg_one_smul_real", "Ising2D.boundaryYXY_hasRealEntries", "Ising2D.boundaryYXY_transpose", "Ising2D.S1plus_transpose_by_pauli_form", "Ising2D.S2_transpose_by_pauli_form", "Ising2D.S1plusMat", "Ising2D.S2Mat"],
+    lean: ["Ising2D.S1plus_isRealSymmetric_and_isHermitian", "Ising2D.S2_isRealSymmetric_and_isHermitian", "Ising2D.S1plus_isRealSymmetric", "Ising2D.S2_isRealSymmetric", "Ising2D.S1plus_hasRealEntries", "Ising2D.S2_hasRealEntries", "Ising2D.H2_eq_neg_I_smul_sum_sigmaX", "Ising2D.S2_eq_K2star_smul_sum_sigmaX", "Ising2D.S1plus_eq_K1_smul_sub", "Ising2D.Z_mul_Y_same_by_kronecker_form", "Ising2D.boundaryG_kronecker_form", "Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_kronecker", "Ising2D.Y_castSucc_mul_Z_succ", "Ising2D.Y_last_mul_Z_zero", "Ising2D.sigmaX_hasRealEntries", "Ising2D.sigmaX_transpose", "Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries", "Ising2D.sigmaZ_castSucc_mul_sigmaZ_succ_transpose", "Ising2D.boundaryYXY_eq_neg_one_smul_real", "Ising2D.boundaryYXY_hasRealEntries", "Ising2D.boundaryYXY_transpose", "Ising2D.S1plus_transpose_by_pauli_form", "Ising2D.S2_transpose_by_pauli_form"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -179,11 +281,15 @@ V^{(+)} = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\,\check{V}'`,
         "（",
         ref("inclusion_rr_to_cc"),
         " の略記）として使い、式でもそう書く。",
+        ref("def_S1_plus"),
+        " の ",
+        math(String.raw`S_1^{(+)} = i (K_1)_{\mathbb{C}} H_1^{(+)}`),
+        " と ",
+        ref("def_S2"),
+        " の ",
+        math(String.raw`S_2 = i (K_2^*)_{\mathbb{C}} H_2`),
+        " について、",
       ]),
-      displayMath(
-        String.raw`S_1^{(+)} := i (K_1)_{\mathbb{C}} H_1^{(+)}, \qquad S_2 := i (K_2^*)_{\mathbb{C}} H_2`,
-      ),
-      paragraph(["とおくと、"]),
       displayMath(
         String.raw`\begin{aligned}
 S_1^{(+)} &= (K_1)_{\mathbb{C}}\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z\right)
@@ -543,7 +649,7 @@ H_2
         String.raw`\begin{aligned}
 S_2
 &= (i(K_2^*)_{\mathbb{C}})H_2
-   \quad (\because S_2 \text{ の定義（係数 } i(K_2^*)_{\mathbb{C}} \in \mathbb{C} \text{ のスカラー倍）}) \\
+   \quad (\because \blkref{def_S2}\ \text{（係数 } i(K_2^*)_{\mathbb{C}} \in \mathbb{C} \text{ のスカラー倍）}) \\
 &= (i(K_2^*)_{\mathbb{C}})\left((-i)\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x\right)
    \quad (\because \text{上で得た } H_2 \text{ の表示}) \\
 &= \bigl((i(K_2^*)_{\mathbb{C}})(-i)\bigr)\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x
@@ -768,7 +874,7 @@ Y_{M_{\mathrm{col}}} Z_1
         String.raw`\begin{aligned}
 S_1^{(+)}
 &= (i(K_1)_{\mathbb{C}})H_1^{(+)}
-   \quad (\because S_1^{(+)} \text{ の定義（係数 } i(K_1)_{\mathbb{C}} \in \mathbb{C} \text{ のスカラー倍）}) \\
+   \quad (\because \blkref{def_S1_plus}\ \text{（係数 } i(K_1)_{\mathbb{C}} \in \mathbb{C} \text{ のスカラー倍）}) \\
 &= (i(K_1)_{\mathbb{C}})\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1} - Y_{M_{\mathrm{col}}}Z_1\right)
    \quad (\because\ \blkref{def_H1_plus}) \\
 &= (i(K_1)_{\mathbb{C}})\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\left((-i)\sigma_m^z\sigma_{m+1}^z\right) - Y_{M_{\mathrm{col}}}Z_1\right)
@@ -1145,12 +1251,10 @@ G
     },
   },
   {
-    id: "eigenvalues_of_V_016_claim_sign_flip_conjugation",
-    kind: "claim",
-    origin: { path: "structured-latex/content/009_eigenvalues_of_V.ts", ordinal: 18 },
-    title: { tex: String.raw`\text{符号反転共役 } U` },
-    labels: ["sign_flip_conjugation"],
-    lean: ["Ising2D.Uflip_conj_H1plus", "Ising2D.Uflip_conj_H2", "Ising2D.Uflip_conj_S1plus", "Ising2D.Uflip_conj_S2"],
+    id: "evenEigen_definition_sign_flip_U",
+    kind: "definition",
+    title: { tex: String.raw`\text{符号反転の行列 } U \text{ の定義}` },
+    labels: ["def_sign_flip_U"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -1172,7 +1276,7 @@ G
       paragraph([
         "とおき、",
         ref("def_kronecker"),
-        " のクロネッカー積で",
+        " のクロネッカー積で次のように定める。",
       ]),
       displayMath(
         String.raw`E := E_1 \boxtimes \cdots \boxtimes E_{M_{\mathrm{col}}}, \qquad
@@ -1180,8 +1284,37 @@ F := \underbrace{\sigma^z \boxtimes \cdots \boxtimes \sigma^z}_{M_{\mathrm{col}}
 U := E F
 \qquad \left(E, F, U \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})\right)`,
       ),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 sign_flip_conjugation の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。主張 sign_flip_conjugation_minus が同じ式で定め直していた U も、この定義を引く形にした。",
+      ],
+    },
+  },
+  {
+    id: "eigenvalues_of_V_016_claim_sign_flip_conjugation",
+    kind: "claim",
+    origin: { path: "structured-latex/content/009_eigenvalues_of_V.ts", ordinal: 18 },
+    title: { tex: String.raw`\text{符号反転共役 } U` },
+    labels: ["sign_flip_conjugation"],
+    lean: ["Ising2D.Uflip_conj_H1plus", "Ising2D.Uflip_conj_H2", "Ising2D.Uflip_conj_S1plus", "Ising2D.Uflip_conj_S2"],
+    statement: [
       paragraph([
-        "とおく。このとき ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とし、",
+        ref("def_sign_flip_U"),
+        " の ",
+        math(String.raw`U \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "、",
+        ref("def_S1_plus"),
+        " の ",
+        math(String.raw`S_1^{(+)}`),
+        "、",
+        ref("def_S2"),
+        " の ",
+        math(String.raw`S_2`),
+        " について、",
         math(String.raw`U`),
         " は可逆で、",
       ]),
@@ -1236,13 +1369,13 @@ U\,S_2\,U^{-1} = -\,S_2`,
         String.raw`\begin{aligned}
 E_mE_m
 &= \sigma^x\sigma^x
-   \quad (\because\ E_m\ \text{の定義、}m\ \text{奇数}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{の}\ E_m\text{、}m\ \text{奇数}) \\
 &= I_{\mathrm{Mat}(2,\mathbb{C})}
    \quad \left(\because\ \blkref{pauli_matrix_products}\text{ の }\sigma^x\sigma^x = I\right)
    \qquad (m\ \text{奇数}), \\
 E_mE_m
 &= I_{\mathrm{Mat}(2,\mathbb{C})}\,I_{\mathrm{Mat}(2,\mathbb{C})}
-   \quad (\because\ E_m\ \text{の定義、}m\ \text{偶数}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{の}\ E_m\text{、}m\ \text{偶数}) \\
 &= I_{\mathrm{Mat}(2,\mathbb{C})}
    \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\right)
    \qquad (m\ \text{偶数})
@@ -1257,7 +1390,7 @@ E_mE_m
         String.raw`\begin{aligned}
 FF
 &= \left(\sigma^z\boxtimes\cdots\boxtimes\sigma^z\right)\left(\sigma^z\boxtimes\cdots\boxtimes\sigma^z\right)
-   \quad (\because\ F\ \text{の定義}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{の}\ F) \\
 &= (\sigma^z\sigma^z)\boxtimes\cdots\boxtimes(\sigma^z\sigma^z)
    \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (1)}\right) \\
 &= I\boxtimes\cdots\boxtimes I
@@ -1266,7 +1399,7 @@ FF
    \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (2)}\right), \\
 EE
 &= \left(E_1\boxtimes\cdots\boxtimes E_{M_{\mathrm{col}}}\right)\left(E_1\boxtimes\cdots\boxtimes E_{M_{\mathrm{col}}}\right)
-   \quad (\because\ E\ \text{の定義}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{の}\ E) \\
 &= (E_1E_1)\boxtimes\cdots\boxtimes(E_{M_{\mathrm{col}}}E_{M_{\mathrm{col}}})
    \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (1)}\right) \\
 &= I\boxtimes\cdots\boxtimes I
@@ -1307,7 +1440,7 @@ EE
         String.raw`\begin{aligned}
 U^{-1}
 &= (EF)^{-1}
-   \quad (\because\ U\ \text{の定義}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{の}\ U) \\
 &= F^{-1}E^{-1}
    \quad \left(\because\ \blkref{def_invertible_elements_of_R}\text{ (ii)}\right) \\
 &= FE^{-1}
@@ -1415,7 +1548,7 @@ I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^p\sigma^a)\sigma^p\right)}^{k\
         String.raw`\begin{aligned}
 I\boxtimes\cdots\boxtimes\overbrace{\left((E_k\sigma^a)E_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((I\sigma^a)I\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
-   \quad (\because\ E_k\ \text{の定義、}k\ \text{偶数}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{の}\ E_k\text{、}k\ \text{偶数}) \\
 &= I\boxtimes\cdots\boxtimes\overbrace{\left(\sigma^aI\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
    \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\right) \\
 &= I\boxtimes\cdots\boxtimes\overbrace{\sigma^a}^{k\text{th}}\boxtimes\cdots\boxtimes I
@@ -1562,7 +1695,7 @@ E\sigma_k^xE^{-1}
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((E_k\sigma^x)E_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
    \quad (\because\ \text{上の }W\sigma_k^aW^{-1}\text{ の鎖を }W = E\text{、}a = x\text{ で})\\
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^x\sigma^x)\sigma^x\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
-   \quad (\because\ E_k\ \text{の定義、}k\ \text{奇数})\\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{の}\ E_k\text{、}k\ \text{奇数})\\
 &= \left(\sigma_k^x\sigma_k^x\right)\sigma_k^x
    \quad (\because\ \text{上の }(\sigma_k^p\sigma_k^a)\sigma_k^p\text{ の鎖を }p = x\text{、}a = x\text{ で})\\
 &= I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\sigma_k^x
@@ -1573,7 +1706,7 @@ E\sigma_k^yE^{-1}
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((E_k\sigma^y)E_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
    \quad (\because\ \text{上の }W\sigma_k^aW^{-1}\text{ の鎖を }W = E\text{、}a = y\text{ で})\\
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^x\sigma^y)\sigma^x\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
-   \quad (\because\ E_k\ \text{の定義、}k\ \text{奇数})\\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{の}\ E_k\text{、}k\ \text{奇数})\\
 &= \left(\sigma_k^x\sigma_k^y\right)\sigma_k^x
    \quad (\because\ \text{上の }(\sigma_k^p\sigma_k^a)\sigma_k^p\text{ の鎖を }p = x\text{、}a = y\text{ で})\\
 &= \sigma_k^x\left(\sigma_k^y\sigma_k^x\right)
@@ -1592,7 +1725,7 @@ E\sigma_k^zE^{-1}
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((E_k\sigma^z)E_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
    \quad (\because\ \text{上の }W\sigma_k^aW^{-1}\text{ の鎖を }W = E\text{、}a = z\text{ で})\\
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^x\sigma^z)\sigma^x\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
-   \quad (\because\ E_k\ \text{の定義、}k\ \text{奇数})\\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{の}\ E_k\text{、}k\ \text{奇数})\\
 &= \left(\sigma_k^x\sigma_k^z\right)\sigma_k^x
    \quad (\because\ \text{上の }(\sigma_k^p\sigma_k^a)\sigma_k^p\text{ の鎖を }p = x\text{、}a = z\text{ で})\\
 &= \sigma_k^x\left(\sigma_k^z\sigma_k^x\right)
@@ -1618,7 +1751,7 @@ E\sigma_k^zE^{-1}
         String.raw`\begin{aligned}
 UXU^{-1}
 &= \left((EF)X\right)U^{-1}
-   \quad (\because\ U\ \text{の定義}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{の}\ U) \\
 &= \left((EF)X\right)(FE)
    \quad (\because\ \text{Step 0 の }U^{-1} = FE) \\
 &= \left(E(FX)\right)(FE)
@@ -1767,7 +1900,7 @@ UP_0U^{-1}
 &= U\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,U^{-1}
    \quad (\because\ P_0\ \text{の定義}) \\
 &= T_U\left(I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
 &= I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
    \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の単位性}\right) \\
 &= P_0
@@ -1789,11 +1922,11 @@ UP_{r+1}U^{-1}
 &= U\left(P_r\sigma_{r+1}^x\right)U^{-1}
    \quad (\because\ P_{r+1}\ \text{の定義}) \\
 &= T_U\left(P_r\sigma_{r+1}^x\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
 &= T_U(P_r)\,T_U\left(\sigma_{r+1}^x\right)
    \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の乗法性}\right) \\
 &= \left(UP_rU^{-1}\right)\left(U\sigma_{r+1}^xU^{-1}\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
 &= \left(UP_rU^{-1}\right)\left(-\sigma_{r+1}^x\right)
    \quad (\because\ \text{Step 1 の }U\sigma_k^xU^{-1} = -\sigma_k^x\text{ を }k = r+1\text{ で}) \\
 &= -\left(\left(UP_rU^{-1}\right)\sigma_{r+1}^x\right)
@@ -1839,11 +1972,11 @@ U Z_m U^{-1}
 &= U\left(P_{m-1}\sigma_m^z\right)U^{-1}
    \quad \left(\because\ \blkref{def_jordan_wigner_Z_matrices}\text{ と }P_{m-1}\ \text{の定義}\right) \\
 &= T_U\left(P_{m-1}\sigma_m^z\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
 &= T_U(P_{m-1})\,T_U\left(\sigma_m^z\right)
    \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の乗法性}\right) \\
 &= \left(UP_{m-1}U^{-1}\right)\left(U\sigma_m^zU^{-1}\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
 &= \begin{cases}P_{m-1}\left(U\sigma_m^zU^{-1}\right) & (m\ \text{奇数}) \\ \left(-P_{m-1}\right)\left(U\sigma_m^zU^{-1}\right) & (m\ \text{偶数})\end{cases}
    \quad (\because\ \text{上の }UP_rU^{-1}\text{ を }r = m-1\text{ で}) \\
 &= \begin{cases}P_{m-1}\left(-\sigma_m^z\right) & (m\ \text{奇数}) \\ \left(-P_{m-1}\right)\sigma_m^z & (m\ \text{偶数})\end{cases}
@@ -1858,11 +1991,11 @@ U Y_m U^{-1}
 &= U\left(P_{m-1}\sigma_m^y\right)U^{-1}
    \quad \left(\because\ \blkref{def_jordan_wigner_Y_matrices}\text{ と }P_{m-1}\ \text{の定義}\right) \\
 &= T_U\left(P_{m-1}\sigma_m^y\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
 &= T_U(P_{m-1})\,T_U\left(\sigma_m^y\right)
    \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の乗法性}\right) \\
 &= \left(UP_{m-1}U^{-1}\right)\left(U\sigma_m^yU^{-1}\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義（}B=U\text{）}\right) \\
 &= \begin{cases}P_{m-1}\left(U\sigma_m^yU^{-1}\right) & (m\ \text{奇数}) \\ \left(-P_{m-1}\right)\left(U\sigma_m^yU^{-1}\right) & (m\ \text{偶数})\end{cases}
    \quad (\because\ \text{上の }UP_rU^{-1}\text{ を }r = m-1\text{ で}) \\
 &= \begin{cases}P_{m-1}\sigma_m^y & (m\ \text{奇数}) \\ \left(-P_{m-1}\right)\left(-\sigma_m^y\right) & (m\ \text{偶数})\end{cases}
@@ -1910,22 +2043,22 @@ U Y_m U^{-1}
         String.raw`\begin{aligned}
 U\left(Y_j Z_k\right)U^{-1}
 &= T_U\left(Y_j Z_k\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
 &= T_U(Y_j)\,T_U(Z_k)
    \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の乗法性}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
 &= \left(U Y_j U^{-1}\right)\left(U Z_k U^{-1}\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
 &= Y_j(-Z_k)
    \quad (\because\ \text{Step 2 の }UY_mU^{-1}=Y_m\text{ を }m = j\text{ で、}UZ_mU^{-1}=-\,Z_m\text{ を }m = k\text{ で}) \\
 &= -\,(Y_j Z_k)
    \quad \left(\because\ \blkref{negation_factors_out_of_right_factor}\ (m \to 2^{M_{\mathrm{col}}},\ n \to 2^{M_{\mathrm{col}}},\ p \to 2^{M_{\mathrm{col}}},\ A \to Y_j,\ B \to Z_k)\right), \\
 U\left(Z_j Y_j\right)U^{-1}
 &= T_U\left(Z_j Y_j\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
 &= T_U(Z_j)\,T_U(Y_j)
    \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の乗法性}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
 &= \left(U Z_j U^{-1}\right)\left(U Y_j U^{-1}\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
 &= (-Z_j)Y_j
    \quad (\because\ \text{Step 2 の }UZ_mU^{-1}=-\,Z_m\text{ と }UY_mU^{-1}=Y_m\text{ を }m = j\text{ で}) \\
 &= -\,(Z_j Y_j)
@@ -1943,11 +2076,11 @@ U H_2 U^{-1}
 &= U\Bigl(\sum_{m=1}^{M_{\mathrm{col}}} Z_mY_m\Bigr)U^{-1}
    \quad \left(\because\ \blkref{def_H2}\right) \\
 &= T_U\Bigl(\sum_{m=1}^{M_{\mathrm{col}}} Z_mY_m\Bigr)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}} T_U\left(Z_mY_m\right)
    \quad \left(\because\ \blkref{matrix_conjugation_preserves_finite_sum}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U,\ r \to M_{\mathrm{col}},\ (X_1,\dots,X_r) \to (Z_1Y_1,\dots,Z_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}}))\right) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}} U\left(Z_mY_m\right)U^{-1}
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\text{ を各項に}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\text{ を各項に}\right) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}} \left(-\,(Z_mY_m)\right)
    \quad (\because\ \text{上の }U(Z_jY_j)U^{-1} = -\,(Z_jY_j)\text{ を各項に }j = m\text{ で}) \\
 &= -\sum_{m=1}^{M_{\mathrm{col}}} Z_mY_m
@@ -1971,13 +2104,13 @@ U H_1^{(+)} U^{-1}
 &= U\Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1} - Y_{M_{\mathrm{col}}}Z_1\Bigr)U^{-1}
    \quad \left(\because\ \blkref{def_H1_plus}\right) \\
 &= T_U\Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1} - Y_{M_{\mathrm{col}}}Z_1\Bigr)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
 &= T_U\Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\Bigr) - T_U\left(Y_{M_{\mathrm{col}}}Z_1\right)
    \quad \left(\because\ \blkref{matrix_conjugation_preserves_difference}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U,\ X \to \textstyle\sum_{\ell=1}^{M_{\mathrm{col}}-1} Y_\ell Z_{\ell+1},\ W \to Y_{M_{\mathrm{col}}}Z_1)\right) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}-1} T_U\left(Y_mZ_{m+1}\right) - T_U\left(Y_{M_{\mathrm{col}}}Z_1\right)
    \quad \left(\because\ \blkref{matrix_conjugation_preserves_finite_sum}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U,\ r \to M_{\mathrm{col}}-1,\ (X_1,\dots,X_r) \to (Y_1Z_2,\dots,Y_{M_{\mathrm{col}}-1}Z_{M_{\mathrm{col}}}))\right) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}-1} U\left(Y_mZ_{m+1}\right)U^{-1} - U\left(Y_{M_{\mathrm{col}}}Z_1\right)U^{-1}
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\text{ を各項と引く項に}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{ の }T_B\text{ の定義}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\text{ を各項と引く項に}\right) \\
 &= \sum_{m=1}^{M_{\mathrm{col}}-1} \left(-\,(Y_mZ_{m+1})\right) - \left(-\,(Y_{M_{\mathrm{col}}}Z_1)\right)
    \quad (\because\ \text{上の }U(Y_jZ_k)U^{-1} = -\,(Y_jZ_k)\text{ を各項に }j = m\text{、}k = m+1\text{ で、引く項に }j = M_{\mathrm{col}}\text{、}k = 1\text{ で}) \\
 &= \Bigl(-\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\Bigr) - \left(-\,(Y_{M_{\mathrm{col}}}Z_1)\right)
@@ -1997,7 +2130,9 @@ U H_1^{(+)} U^{-1}
         "、",
         math(String.raw`S_2 = i(K_2^*)_{\mathbb{C}}H_2`),
         "（",
-        ref("iH_is_real_symmetric"),
+        ref("def_S1_plus"),
+        "・",
+        ref("def_S2"),
         "）である。",
         math(String.raw`i(K_1)_{\mathbb{C}}, i(K_2^*)_{\mathbb{C}} \in \mathbb{C}`),
         " はスカラーである。Step 3 から",
@@ -2006,7 +2141,7 @@ U H_1^{(+)} U^{-1}
         String.raw`\begin{aligned}
 U S_1^{(+)} U^{-1}
 &= \bigl(U\,(i(K_1)_{\mathbb{C}}H_1^{(+)})\bigr)U^{-1}
-   \quad \left(\because\ \blkref{iH_is_real_symmetric}\text{ の }S_1^{(+)}:=i(K_1)_{\mathbb{C}}H_1^{(+)}\right) \\
+   \quad \left(\because\ \blkref{def_S1_plus}\text{ の }S_1^{(+)}:=i(K_1)_{\mathbb{C}}H_1^{(+)}\right) \\
 &= \bigl((i(K_1)_{\mathbb{C}})(UH_1^{(+)})\bigr)U^{-1}
    \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\right) \\
 &= (i(K_1)_{\mathbb{C}})\bigl((UH_1^{(+)})U^{-1}\bigr)
@@ -2016,10 +2151,10 @@ U S_1^{(+)} U^{-1}
 &= -\bigl((i(K_1)_{\mathbb{C}})H_1^{(+)}\bigr)
    \quad \left(\because\ \blkref{scalar_multiple_of_negated_matrix}\right) \\
 &= -\,S_1^{(+)}
-   \quad \left(\because\ \blkref{iH_is_real_symmetric}\text{ の }S_1^{(+)}:=i(K_1)_{\mathbb{C}}H_1^{(+)}\right), \\
+   \quad \left(\because\ \blkref{def_S1_plus}\text{ の }S_1^{(+)}:=i(K_1)_{\mathbb{C}}H_1^{(+)}\right), \\
 U S_2 U^{-1}
 &= \bigl(U\,(i(K_2^*)_{\mathbb{C}}H_2)\bigr)U^{-1}
-   \quad \left(\because\ \blkref{iH_is_real_symmetric}\text{ の }S_2:=i(K_2^*)_{\mathbb{C}}H_2\right) \\
+   \quad \left(\because\ \blkref{def_S2}\text{ の }S_2:=i(K_2^*)_{\mathbb{C}}H_2\right) \\
 &= \bigl((i(K_2^*)_{\mathbb{C}})(UH_2)\bigr)U^{-1}
    \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\right) \\
 &= (i(K_2^*)_{\mathbb{C}})\bigl((UH_2)U^{-1}\bigr)
@@ -2029,7 +2164,7 @@ U S_2 U^{-1}
 &= -\bigl((i(K_2^*)_{\mathbb{C}})H_2\bigr)
    \quad \left(\because\ \blkref{scalar_multiple_of_negated_matrix}\right) \\
 &= -\,S_2
-   \quad \left(\because\ \blkref{iH_is_real_symmetric}\text{ の }S_2:=i(K_2^*)_{\mathbb{C}}H_2\right)
+   \quad \left(\because\ \blkref{def_S2}\text{ の }S_2:=i(K_2^*)_{\mathbb{C}}H_2\right)
 \end{aligned}`,
       ),
       paragraph([
@@ -2418,7 +2553,13 @@ U S_2 U^{-1}
         math(String.raw`(\nu,M_{\mathrm{col}}+1-\mu)`),
         "、",
         math(String.raw`(M_{\mathrm{col}}+1-\mu,M_{\mathrm{col}}+1-\nu)`),
-        " の 4 通りに適用できる。まず対の条件を見る：",
+        " の 4 通りに適用できる。以下の ",
+        math(String.raw`I`),
+        " は ",
+        ref("def_identity_matrix"),
+        " の単位行列 ",
+        math(String.raw`I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        " である。まず対の条件を見る：",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -3129,14 +3270,25 @@ w
     },
   },
   {
-    id: "evenEigen_005_claim_check_joint_eigenspace_decomposition",
-    kind: "claim",
-    origin: { path: "structured-latex/content/017_even_sector_eigenvalues.ts", ordinal: 7 },
-    title: { tex: String.raw`\check{n}_\mu \text{ の同時固有空間分解（各空間は 1 次元）}` },
-    labels: ["check_joint_eigenspace_decomposition"],
-    lean: ["Ising2D.CheckFermiSetup.Qproj_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne", "Ising2D.CheckFermiSetup.Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_self", "Ising2D.CheckFermiSetup.sum_Qproj", "Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_mem", "Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_not_mem", "Ising2D.CheckFermiSetup.commute_nOp_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_nOp_of_mem", "Ising2D.CheckFermiSetup.Qproj_mul_nOp_of_not_mem", "Ising2D.CheckFermiSetup.trace_Qproj", "Ising2D.CheckFermiSetup.finrank_range_Qproj", "Ising2D.CheckFermiSetup.Qproj_eq_finProdLeft_rFactor", "Ising2D.CheckFermiSetup.Qproj_eq_finProdLeft", "Ising2D.CheckFermiSetup.rFactor_one_add_rFactor_zero", "Ising2D.CheckFermiSetup.nOp_add_one_sub_nOp", "Ising2D.CheckFermiSetup.nOp_mul_nOp_of_sq", "Ising2D.CheckFermiSetup.nOp_mul_one_sub_nOp", "Ising2D.CheckFermiSetup.one_sub_nOp_mul_nOp", "Ising2D.CheckFermiSetup.one_sub_nOp_mul_self", "Ising2D.CheckFermiSetup.one_sub_nOp_mul_nOp_comm_step0", "Ising2D.CheckFermiSetup.nOp_mul_one_sub_nOp_comm_step0", "Ising2D.CheckFermiSetup.one_sub_nOp_mul_one_sub_nOp_comm_step0", "Ising2D.CheckFermiSetup.nOp_mul_nOp_comm_step0", "Ising2D.CheckFermiSetup.mul_identity_eq_identity_mul_step0", "Ising2D.CheckFermiSetup.projFactor_mul_comm_step0", "Ising2D.CheckFermiSetup.projFactor_mul_self_step0", "Ising2D.CheckFermiSetup.Qproj_sq_step1", "Ising2D.CheckFermiSetup.Qproj_sq_eq_mul_self_step1", "Ising2D.CheckFermiSetup.Qproj_mul_self_step1", "Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne_step1", "Ising2D.CheckFermiSetup.projFactor_comm_factor_step1", "Ising2D.CheckFermiSetup.projFactor_mul_projFactor_eq_zero_step1", "Ising2D.CheckFermiSetup.sum_Qproj_step2", "Ising2D.CheckFermiSetup.nOp_mul_projFactor_of_mem", "Ising2D.CheckFermiSetup.nOp_mul_projFactor_of_not_mem", "Ising2D.CheckFermiSetup.nOp_mul_projFactor_comm_step3", "Ising2D.CheckFermiSetup.nOp_mul_Qproj_common_step3", "Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_mem_step3", "Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_not_mem_step3", "Ising2D.CheckFermiSetup.Qproj_mul_nOp_eq_nOp_mul_Qproj_step3", "Ising2D.CheckFermiSetup.trace_Qproj_step4", "Ising2D.CheckFermi.nOp_mul_Qproj_of_mem", "Ising2D.CheckFermi.nOp_mul_Qproj_of_notMem", "Ising2D.CheckFermi.trace_Qproj", "Ising2D.CheckFermi.finrank_range_Qproj", "Ising2D.CheckFermi.Qproj", "Ising2D.CheckFermi.coefFactor_of_mem", "Ising2D.CheckFermi.coefFactor_of_notMem", "Ising2D.CheckFermi.Qproj_succ", "Ising2D.CheckFermi.nOp_mul_nOp_of_sq", "Ising2D.CheckFermi.nOp_mul_one_sub_nOp", "Ising2D.CheckFermi.one_sub_nOp_mul_nOp", "Ising2D.CheckFermi.one_sub_nOp_mul_self", "Ising2D.CheckFermi.rFactor_one_mul_rFactor_zero", "Ising2D.CheckFermi.rFactor_zero_mul_rFactor_one", "Ising2D.CheckFermi.rFactor_one_mul_self", "Ising2D.CheckFermi.rFactor_zero_mul_self", "Ising2D.CheckFermi.rFactor_one_add_rFactor_zero", "Ising2D.CheckFermi.rFactor_mul_self", "Ising2D.CheckFermi.mul_identity_eq_identity_mul_step0", "Ising2D.CheckFermi.rFactor_one_comm_one_step0", "Ising2D.CheckFermi.nOp_mul_one_sub_nOp_comm_step0", "Ising2D.CheckFermi.rFactor_one_comm_zero_step0", "Ising2D.CheckFermi.rFactor_zero_comm_one_step0", "Ising2D.CheckFermi.rFactor_zero_comm_zero_step0", "Ising2D.CheckFermi.rFactor_comm_of_ne", "Ising2D.CheckFermi.Qproj_mul_self_step1", "Ising2D.CheckFermi.Qproj_mul_self", "Ising2D.CheckFermi.Qproj_mul_Qproj", "Ising2D.CheckFermi.Qproj_sq", "Ising2D.CheckFermi.defFactor_mul_defFactor_eq_zero_step1", "Ising2D.CheckFermi.defFactor_comm_factor_step1", "Ising2D.CheckFermi.Qproj_mul_Qproj_of_ne_step1", "Ising2D.CheckFermi.Qproj_mul_Qproj_of_ne", "Ising2D.CheckFermi.sum_Qproj_step2", "Ising2D.CheckFermi.sum_Qproj", "Ising2D.CheckFermi.nOp_comm_defFactor_step3", "Ising2D.CheckFermi.nOp_mul_defFactor_self_step3", "Ising2D.CheckFermi.nOp_mul_Qproj_step3", "Ising2D.CheckFermi.Qproj_mul_nOp_step3", "Ising2D.CheckFermi.nOp_mul_Qproj", "Ising2D.CheckFermi.nOp_mul_Qproj_and_Qproj_mul_nOp", "Ising2D.CheckFermi.Qproj_mul_nOp", "Ising2D.CheckFermi.trace_Qproj_step4"],
+    id: "evenEigen_definition_check_Q_epsilon",
+    kind: "definition",
+    title: { tex: String.raw`\check{Q}_\epsilon\ \text{の定義}` },
+    labels: ["def_check_Q_epsilon"],
+    lean: ["Ising2D.CheckFermiSetup.Qproj", "Ising2D.CheckFermi.Qproj"],
     statement: [
       paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とし、",
+        ref("def_check_number_operator"),
+        " の ",
+        math(String.raw`\check{n}_\mu \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "（",
+        math(String.raw`\mu \in \check{\mathcal{M}}`),
+        "、",
+        ref("def_check_index_set"),
+        "）を用いる。",
         math(String.raw`\epsilon = (\epsilon_\mu)_{\mu=1}^{M_{\mathrm{col}}} \in \{0,1\}^{\check{\mathcal{M}}}`),
         " に対して",
       ]),
@@ -3150,7 +3302,41 @@ w
         ref("def_finite_product_of_matrices"),
         "（",
         math(String.raw`n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ A_\mu \to \epsilon_\mu\,\check{n}_\mu + (1-\epsilon_\mu)\left(I - \check{n}_\mu\right)`),
-        "）による）。このとき、",
+        "）による）。行列の大きさ ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " は ",
+        ref("def_power_of_integer"),
+        " の整数の冪 ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
+        " で、",
+        ref("power_of_two_in_integers_is_at_least_one"),
+        " より ",
+        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
+        " である。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 check_joint_eigenspace_decomposition の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "evenEigen_005_claim_check_joint_eigenspace_decomposition",
+    kind: "claim",
+    origin: { path: "structured-latex/content/017_even_sector_eigenvalues.ts", ordinal: 7 },
+    title: { tex: String.raw`\check{n}_\mu \text{ の同時固有空間分解（各空間は 1 次元）}` },
+    labels: ["check_joint_eigenspace_decomposition"],
+    lean: ["Ising2D.CheckFermiSetup.Qproj_mul_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne", "Ising2D.CheckFermiSetup.Qproj_mul_self", "Ising2D.CheckFermiSetup.sum_Qproj", "Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_mem", "Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_not_mem", "Ising2D.CheckFermiSetup.commute_nOp_Qproj", "Ising2D.CheckFermiSetup.Qproj_mul_nOp_of_mem", "Ising2D.CheckFermiSetup.Qproj_mul_nOp_of_not_mem", "Ising2D.CheckFermiSetup.trace_Qproj", "Ising2D.CheckFermiSetup.finrank_range_Qproj", "Ising2D.CheckFermiSetup.Qproj_eq_finProdLeft_rFactor", "Ising2D.CheckFermiSetup.Qproj_eq_finProdLeft", "Ising2D.CheckFermiSetup.rFactor_one_add_rFactor_zero", "Ising2D.CheckFermiSetup.nOp_add_one_sub_nOp", "Ising2D.CheckFermiSetup.nOp_mul_nOp_of_sq", "Ising2D.CheckFermiSetup.nOp_mul_one_sub_nOp", "Ising2D.CheckFermiSetup.one_sub_nOp_mul_nOp", "Ising2D.CheckFermiSetup.one_sub_nOp_mul_self", "Ising2D.CheckFermiSetup.one_sub_nOp_mul_nOp_comm_step0", "Ising2D.CheckFermiSetup.nOp_mul_one_sub_nOp_comm_step0", "Ising2D.CheckFermiSetup.one_sub_nOp_mul_one_sub_nOp_comm_step0", "Ising2D.CheckFermiSetup.nOp_mul_nOp_comm_step0", "Ising2D.CheckFermiSetup.mul_identity_eq_identity_mul_step0", "Ising2D.CheckFermiSetup.projFactor_mul_comm_step0", "Ising2D.CheckFermiSetup.projFactor_mul_self_step0", "Ising2D.CheckFermiSetup.Qproj_sq_step1", "Ising2D.CheckFermiSetup.Qproj_sq_eq_mul_self_step1", "Ising2D.CheckFermiSetup.Qproj_mul_self_step1", "Ising2D.CheckFermiSetup.Qproj_mul_Qproj_of_ne_step1", "Ising2D.CheckFermiSetup.projFactor_comm_factor_step1", "Ising2D.CheckFermiSetup.projFactor_mul_projFactor_eq_zero_step1", "Ising2D.CheckFermiSetup.sum_Qproj_step2", "Ising2D.CheckFermiSetup.nOp_mul_projFactor_of_mem", "Ising2D.CheckFermiSetup.nOp_mul_projFactor_of_not_mem", "Ising2D.CheckFermiSetup.nOp_mul_projFactor_comm_step3", "Ising2D.CheckFermiSetup.nOp_mul_Qproj_common_step3", "Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_mem_step3", "Ising2D.CheckFermiSetup.nOp_mul_Qproj_of_not_mem_step3", "Ising2D.CheckFermiSetup.Qproj_mul_nOp_eq_nOp_mul_Qproj_step3", "Ising2D.CheckFermiSetup.trace_Qproj_step4", "Ising2D.CheckFermi.nOp_mul_Qproj_of_mem", "Ising2D.CheckFermi.nOp_mul_Qproj_of_notMem", "Ising2D.CheckFermi.trace_Qproj", "Ising2D.CheckFermi.finrank_range_Qproj", "Ising2D.CheckFermi.coefFactor_of_mem", "Ising2D.CheckFermi.coefFactor_of_notMem", "Ising2D.CheckFermi.Qproj_succ", "Ising2D.CheckFermi.nOp_mul_nOp_of_sq", "Ising2D.CheckFermi.nOp_mul_one_sub_nOp", "Ising2D.CheckFermi.one_sub_nOp_mul_nOp", "Ising2D.CheckFermi.one_sub_nOp_mul_self", "Ising2D.CheckFermi.rFactor_one_mul_rFactor_zero", "Ising2D.CheckFermi.rFactor_zero_mul_rFactor_one", "Ising2D.CheckFermi.rFactor_one_mul_self", "Ising2D.CheckFermi.rFactor_zero_mul_self", "Ising2D.CheckFermi.rFactor_one_add_rFactor_zero", "Ising2D.CheckFermi.rFactor_mul_self", "Ising2D.CheckFermi.mul_identity_eq_identity_mul_step0", "Ising2D.CheckFermi.rFactor_one_comm_one_step0", "Ising2D.CheckFermi.nOp_mul_one_sub_nOp_comm_step0", "Ising2D.CheckFermi.rFactor_one_comm_zero_step0", "Ising2D.CheckFermi.rFactor_zero_comm_one_step0", "Ising2D.CheckFermi.rFactor_zero_comm_zero_step0", "Ising2D.CheckFermi.rFactor_comm_of_ne", "Ising2D.CheckFermi.Qproj_mul_self_step1", "Ising2D.CheckFermi.Qproj_mul_self", "Ising2D.CheckFermi.Qproj_mul_Qproj", "Ising2D.CheckFermi.Qproj_sq", "Ising2D.CheckFermi.defFactor_mul_defFactor_eq_zero_step1", "Ising2D.CheckFermi.defFactor_comm_factor_step1", "Ising2D.CheckFermi.Qproj_mul_Qproj_of_ne_step1", "Ising2D.CheckFermi.Qproj_mul_Qproj_of_ne", "Ising2D.CheckFermi.sum_Qproj_step2", "Ising2D.CheckFermi.sum_Qproj", "Ising2D.CheckFermi.nOp_comm_defFactor_step3", "Ising2D.CheckFermi.nOp_mul_defFactor_self_step3", "Ising2D.CheckFermi.nOp_mul_Qproj_step3", "Ising2D.CheckFermi.Qproj_mul_nOp_step3", "Ising2D.CheckFermi.nOp_mul_Qproj", "Ising2D.CheckFermi.nOp_mul_Qproj_and_Qproj_mul_nOp", "Ising2D.CheckFermi.Qproj_mul_nOp", "Ising2D.CheckFermi.trace_Qproj_step4"],
+    statement: [
+      paragraph([
+        math(String.raw`\epsilon = (\epsilon_\mu)_{\mu=1}^{M_{\mathrm{col}}} \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " に対して ",
+        ref("def_check_Q_epsilon"),
+        " の ",
+        math(String.raw`\check{Q}_\epsilon \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " を考える。このとき、",
       ]),
       list([
         [
@@ -3199,6 +3385,12 @@ w
         math(String.raw`\mathrm{tr}`),
         " は ",
         ref("def_trace"),
+        "（",
+        math(String.raw`n \to 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
+        "）のものである。像 ",
+        math(String.raw`\mathrm{im}`),
+        " は ",
+        ref("def_matrix_image"),
         "（",
         math(String.raw`n \to 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
         "）のものである。",
@@ -3295,7 +3487,7 @@ w
 \check{Q}_\epsilon
 &= \prod_{\mu=1}^{M_{\mathrm{col}}}
 \Bigl(\epsilon_\mu\,\check{n}_\mu + (1-\epsilon_\mu)\left(I - \check{n}_\mu\right)\Bigr)
-  \quad (\because \check{Q}_\epsilon \text{ の定義（主張）}) \\
+  \quad (\because \blkref{def_check_Q_epsilon}) \\
 &= \prod_{\mu=1}^{M_{\mathrm{col}}} R_\mu^{(\epsilon_\mu)}
   \quad (\because \text{直前の二つの場合を各因子へ同時に適用})
 \end{aligned}`,
@@ -3813,6 +4005,43 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
     },
   },
   {
+    id: "evenEigen_definition_check_g",
+    kind: "definition",
+    title: { tex: String.raw`\check{g}(\epsilon)\ \text{の定義}` },
+    labels: ["def_check_g"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とし、",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        "（",
+        ref("def_check_index_set"),
+        "）に対して",
+      ]),
+      displayMath(
+        String.raw`\check{g}(\epsilon) := \sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)
+\left(\epsilon_\mu - \tfrac{1}{2}\right) \in \mathbb{R}`,
+      ),
+      paragraph([
+        "と定める（",
+        ref("def_gamma_theta"),
+        "。和は ",
+        ref("def_finite_sum_of_real_numbers"),
+        " の ",
+        math(String.raw`\mathbb{R}`),
+        " の有限和である）。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 eigenvalues_of_check_Vprime の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "evenEigen_006_claim_eigenvalues_of_check_Vprime",
     kind: "claim",
     origin: { path: "structured-latex/content/017_even_sector_eigenvalues.ts", ordinal: 8 },
@@ -3822,20 +4051,15 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
-        " に対して",
-      ]),
-      displayMath(
-        String.raw`\check{g}(\epsilon) := \sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)
-\left(\epsilon_\mu - \tfrac{1}{2}\right) \in \mathbb{R}`,
-      ),
-      paragraph([
-        "とおく（",
-        ref("def_gamma_theta"),
-        "。和は ",
-        ref("def_finite_sum_of_real_numbers"),
+        " に対して、",
+        ref("def_check_Q_epsilon"),
         " の ",
-        math(String.raw`\mathbb{R}`),
-        " の有限和である）。このとき",
+        math(String.raw`\check{Q}_\epsilon`),
+        " と ",
+        ref("def_check_g"),
+        " の ",
+        math(String.raw`\check{g}(\epsilon) \in \mathbb{R}`),
+        " について",
       ]),
       displayMath(
         String.raw`\check{V}'\,\check{Q}_\epsilon = \check{Q}_\epsilon\,\check{V}'
@@ -3852,7 +4076,9 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
         math(String.raw`(\exp(\check{g}(\epsilon)))_{\mathbb{C}}`),
         " にして掛けた行列である。すなわち ",
         math(String.raw`\mathrm{im}\,\check{Q}_\epsilon`),
-        " の 0 でない各元は ",
+        "（",
+        ref("def_matrix_image"),
+        " の像）の 0 でない各元は ",
         math(String.raw`\check{V}'`),
         " の固有値 ",
         math(String.raw`(\exp(\check{g}(\epsilon)))_{\mathbb{C}}`),
@@ -3907,7 +4133,7 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
 &= \left(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\right)\check{Q}_\epsilon
    \quad \left(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ (c_1,\dots,c_r) \to (\gamma(\tilde\theta_1)(\epsilon_1 - \tfrac12),\dots,\gamma(\tilde\theta_{M_{\mathrm{col}}})(\epsilon_{M_{\mathrm{col}}} - \tfrac12)),\ A \to \check{Q}_\epsilon)\right) \\
 &= \check{g}(\epsilon)\,\check{Q}_\epsilon
-   \quad (\because \check{g} \text{ の定義})
+   \quad (\because \blkref{def_check_g})
 \end{aligned}`,
       ),
       paragraph([
@@ -3949,7 +4175,7 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
 &= \left(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\right)\check{Q}_\epsilon
    \quad \left(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ (c_1,\dots,c_r) \to (\gamma(\tilde\theta_1)(\epsilon_1 - \tfrac12),\dots,\gamma(\tilde\theta_{M_{\mathrm{col}}})(\epsilon_{M_{\mathrm{col}}} - \tfrac12)),\ A \to \check{Q}_\epsilon)\right) \\
 &= \check{g}(\epsilon)\,\check{Q}_\epsilon
-   \quad (\because \check{g} \text{ の定義})
+   \quad (\because \blkref{def_check_g})
 \end{aligned}`,
       ),
       paragraph([
@@ -4283,11 +4509,11 @@ E_K \check{Q}_\epsilon
         " とし、",
         math(String.raw`\check{g}(\epsilon) \in \mathbb{R}`),
         " を ",
-        ref("eigenvalues_of_check_Vprime"),
+        ref("def_check_g"),
         " のもの、",
         math(String.raw`\check{Q}_\epsilon`),
         " を ",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         " のもの、",
         math(String.raw`\left(\check{V}'\right)^{-1}`),
         " を ",
@@ -4498,7 +4724,7 @@ E_K \check{Q}_\epsilon
         String.raw`\begin{aligned}
 \exp(\check{g}(\epsilon))
 &= \exp\!\left(\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\right)
-&&\bigl(\because\ \blkref{eigenvalues_of_check_Vprime}\ \text{の}\ \check{g}\ \text{の定義}\bigr)\\
+&&\bigl(\because\ \blkref{def_check_g}\ \text{の}\ \check{g}\ \text{の定義}\bigr)\\
 &= \prod_{\mu=1}^{M_{\mathrm{col}}}
 \exp\!\left(\gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\right)
 &&\bigl(\because\ \blkref{real_exp_of_finite_sum}\ (m \to M_{\mathrm{col}},\ j \to \mu,\ x_j \to \gamma(\tilde\theta_\mu)(\epsilon_\mu - \tfrac12))\bigr)
@@ -4559,7 +4785,7 @@ E_K \check{Q}_\epsilon
         String.raw`\begin{aligned}
 \exp(-\check{g}(\epsilon))
 &= \exp\!\left(-\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\right)
-&&\bigl(\because\ \blkref{eigenvalues_of_check_Vprime}\ \text{の}\ \check{g}\ \text{の定義}\bigr)\\
+&&\bigl(\because\ \blkref{def_check_g}\ \text{の}\ \check{g}\ \text{の定義}\bigr)\\
 &= \exp\!\left(\sum_{\mu=1}^{M_{\mathrm{col}}}\left(-\left(\gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\right)\right)\right)
 &&\bigl(\because\ \blkref{finite_sum_of_negated_real_numbers}\ (m \to M_{\mathrm{col}},\ j \to \mu,\ x_j \to \gamma(\tilde\theta_\mu)(\epsilon_\mu - \tfrac12))\ \text{を右辺から左辺へ}\bigr)\\
 &= \exp\!\left(\sum_{\mu=1}^{M_{\mathrm{col}}}\left(-\gamma(\tilde\theta_\mu)\right)\left(\epsilon_\mu - \tfrac12\right)\right)
@@ -4721,11 +4947,13 @@ E_K \check{Q}_\epsilon
     lean: ["Ising2D.VPlusOfTransfer_posDef", "Ising2D.VPlusOfTransfer_eq_smul", "Ising2D.VPlus_posDef", "Ising2D.VPlus_eq_smul"],
     statement: [
       paragraph([
-        ref("iH_is_real_symmetric"),
+        ref("def_S1_plus"),
         " の ",
-        math(String.raw`S_1^{(+)} := i(K_1)_{\mathbb{C}}H_1^{(+)}`),
+        math(String.raw`S_1^{(+)} = i(K_1)_{\mathbb{C}}H_1^{(+)}`),
         "、",
-        math(String.raw`S_2 := i(K_2^*)_{\mathbb{C}}H_2`),
+        ref("def_S2"),
+        " の ",
+        math(String.raw`S_2 = i(K_2^*)_{\mathbb{C}}H_2`),
         " について、",
         ref("def_V_plus"),
         " の ",
@@ -4781,7 +5009,9 @@ E_K \check{Q}_\epsilon
         "、",
         ref("def_transfer_matrix_symbols"),
         "、",
-        ref("iH_is_real_symmetric"),
+        ref("def_S1_plus"),
+        "、",
+        ref("def_S2"),
         "）。",
       ]),
       displayMath(
@@ -4802,7 +5032,7 @@ E_K \check{Q}_\epsilon
 &= \exp\!\left(\bigl(\tfrac12\bigr)_{\mathbb{C}}\Bigl(\bigl(i(K_1)_{\mathbb{C}}\bigr)H_1^{(+)}\Bigr)\right)
    \quad (\because \blkref{scalar_multiple_is_associative}\text{（}m,n \to 2^{M_{\mathrm{col}}},\ a \to \bigl(\tfrac12\bigr)_{\mathbb{C}},\ b \to i(K_1)_{\mathbb{C}},\ A \to H_1^{(+)}\text{。右辺から左辺へ）}) \\
 &= \exp\!\left(\bigl(\tfrac12\bigr)_{\mathbb{C}}S_1^{(+)}\right)
-   \quad (\because S_1^{(+)} = i(K_1)_{\mathbb{C}}H_1^{(+)}) \\
+   \quad (\because \blkref{def_S1_plus}\text{ の }S_1^{(+)} = i(K_1)_{\mathbb{C}}H_1^{(+)}) \\
 &= \exp\!\left(\tfrac12 S_1^{(+)}\right)
    \quad (\because \text{主張の略記 }\tfrac12 S_1^{(+)} = \bigl(\tfrac12\bigr)_{\mathbb{C}}S_1^{(+)})
 \end{aligned}`,
@@ -4817,7 +5047,7 @@ V_2
 &= \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\exp\!\left(i(K_2^*)_{\mathbb{C}}H_2\right)
    \quad (\because \blkref{V2_exponential_representation}\text{ の }K_2^*\in\mathbb{R}_{>0}\subset\mathbb{C}\text{ は }\blkref{inclusion_rr_to_cc}\text{ の包含}) \\
 &= \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\exp(S_2)
-   \quad (\because S_2 = i(K_2^*)_{\mathbb{C}}H_2)
+   \quad (\because \blkref{def_S2}\text{ の }S_2 = i(K_2^*)_{\mathbb{C}}H_2)
 \end{aligned}`,
       ),
       paragraph([
@@ -4894,7 +5124,13 @@ V^{(+)}
           math(String.raw`B' := \exp\!\left(-\tfrac12 S_1^{(+)}\right)`),
           " は ",
           math(String.raw`B'B = I`),
-          " を満たす",
+          "（",
+          math(String.raw`I`),
+          " は ",
+          ref("def_identity_matrix"),
+          " の単位行列 ",
+          math(String.raw`I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+          "）を満たす",
         ],
         [math(String.raw`A`), " は正定値"],
       ]),
@@ -4952,6 +5188,92 @@ V^{(+)}
     },
   },
   {
+    id: "evenEigen_definition_inverse_of_second_transfer_matrix_prefactor",
+    kind: "definition",
+    title: { tex: String.raw`(2s_2)^{-M_{\mathrm{col}}/2}\ \text{の定義}` },
+    labels: ["def_inverse_of_second_transfer_matrix_prefactor"],
+    statement: [
+      paragraph([
+        ref("def_second_transfer_matrix_prefactor"),
+        " の正の実数 ",
+        math(String.raw`(2s_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}`),
+        " は ",
+        math(String.raw`0`),
+        " でないので、その ",
+        math(String.raw`\mathbb{R}`),
+        " の逆数として次のように定める。",
+      ]),
+      displayMath(
+        String.raw`(2s_2)^{-M_{\mathrm{col}}/2} := \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)^{-1} \in \mathbb{R}`,
+      ),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 V_plus_is_invertible と主張 V_minus_is_invertible の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "evenEigen_definition_R_plus",
+    kind: "definition",
+    title: { tex: String.raw`R^{(+)}\ \text{の定義}` },
+    labels: ["def_R_plus"],
+    statement: [
+      paragraph([
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とし、",
+        ref("def_S1_plus"),
+        " の ",
+        math(String.raw`S_1^{(+)}`),
+        "、",
+        ref("def_S2"),
+        " の ",
+        math(String.raw`S_2`),
+        "、",
+        ref("def_inverse_of_second_transfer_matrix_prefactor"),
+        " の ",
+        math(String.raw`(2s_2)^{-M_{\mathrm{col}}/2} \in \mathbb{R}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`R^{(+)} := \bigl((2s_2)^{-M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\,
+\exp\!\left(-\tfrac12 S_1^{(+)}\right)\exp(-S_2)
+\exp\!\left(-\tfrac12 S_1^{(+)}\right)
+\in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`,
+      ),
+      paragraph([
+        "と定める（",
+        math(String.raw`r_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記、",
+        math(String.raw`\tfrac12 S_1^{(+)}`),
+        " は ",
+        math(String.raw`\bigl(\tfrac12\bigr)_{\mathbb{C}}S_1^{(+)}`),
+        "（",
+        ref("def_matrix_scalar_multiple"),
+        "）の略記、",
+        math(String.raw`-\tfrac12 S_1^{(+)} := -\bigl(\tfrac12 S_1^{(+)}\bigr)`),
+        "・",
+        math(String.raw`-S_2`),
+        " は ",
+        ref("def_matrix_negation"),
+        " の符号反転、",
+        math(String.raw`\exp`),
+        " は ",
+        ref("def_exp"),
+        "）。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 V_plus_is_invertible の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "evenEigen_claim_V_plus_is_invertible",
     kind: "claim",
     origin: { path: "structured-latex/content/017_even_sector_eigenvalues.ts", ordinal: 10 },
@@ -4979,34 +5301,13 @@ V^{(+)}
         math(String.raw`R`),
         " とは別の記号である）。",
         ref("V_plus_is_positive_definite"),
-        " の表示に対して、次の行列を",
-      ]),
-      displayMath(
-        String.raw`R^{(+)} := \bigl((2s_2)^{-M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\,
-\exp\!\left(-\tfrac12 S_1^{(+)}\right)\exp(-S_2)
-\exp\!\left(-\tfrac12 S_1^{(+)}\right)
-\in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`,
-      ),
-      paragraph([
-        "と置く（",
-        math(String.raw`(2s_2)^{-M_{\mathrm{col}}/2} := \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)^{-1} \in \mathbb{R}`),
-        " は ",
-        ref("def_second_transfer_matrix_prefactor"),
-        " の正の実数 ",
-        math(String.raw`(2s_2)^{M_{\mathrm{col}}/2}`),
+        " の表示の ",
+        math(String.raw`V^{(+)}`),
+        " と ",
+        ref("def_R_plus"),
         " の ",
-        math(String.raw`\mathbb{R}`),
-        " の逆数、",
-        math(String.raw`r_{\mathbb{C}}`),
-        " は ",
-        ref("inclusion_rr_to_cc"),
-        " の略記、",
-        math(String.raw`-\tfrac12 S_1^{(+)} := -\bigl(\tfrac12 S_1^{(+)}\bigr)`),
-        "・",
-        math(String.raw`-S_2`),
-        " は ",
-        ref("def_matrix_negation"),
-        " の符号反転）。このとき左右の積はそれぞれ",
+        math(String.raw`R^{(+)}`),
+        " について、左右の積はそれぞれ",
       ]),
       displayMath(
         String.raw`V^{(+)}R^{(+)}=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})},
@@ -5096,9 +5397,11 @@ A_-A_+
         math(String.raw`\mathbb{R}`),
         " の逆数 ",
         math(String.raw`a^{-1}=(2s_2)^{-M_{\mathrm{col}}/2} \in \mathbb{R}`),
-        " がある（等号は主張の ",
+        " がある（等号は ",
+        ref("def_inverse_of_second_transfer_matrix_prefactor"),
+        " の ",
         math(String.raw`(2s_2)^{-M_{\mathrm{col}}/2}`),
-        " の置き方）。",
+        " の定義）。",
         ref("def_matrix_scalar_multiple"),
         " のスカラー倍は係数を ",
         math(String.raw`\mathbb{C}`),
@@ -5132,7 +5435,7 @@ A_-A_+
         String.raw`\begin{aligned}
 V^{(+)}R^{(+)}
 &=(a_{\mathbb{C}}((E_+A_+)E_+))((a^{-1})_{\mathbb{C}}((E_-A_-)E_-))
-&&(\because\ V^{(+)}\text{ と }R^{(+)}\text{ の表示})\\
+&&(\because\ V^{(+)}\text{ の表示と }\blkref{def_R_plus})\\
 &=a_{\mathbb{C}}\bigl(((E_+A_+)E_+)((a^{-1})_{\mathbb{C}}((E_-A_-)E_-))\bigr)
 &&\left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\right)\\
 &=a_{\mathbb{C}}\bigl((a^{-1})_{\mathbb{C}}\bigl(((E_+A_+)E_+)((E_-A_-)E_-)\bigr)\bigr)
@@ -5172,7 +5475,7 @@ V^{(+)}R^{(+)}
         String.raw`\begin{aligned}
 R^{(+)}V^{(+)}
 &=((a^{-1})_{\mathbb{C}}((E_-A_-)E_-))(a_{\mathbb{C}}((E_+A_+)E_+))
-&&(\because\ R^{(+)}\text{ と }V^{(+)}\text{ の表示})\\
+&&(\because\ \blkref{def_R_plus}\text{ と }V^{(+)}\text{ の表示})\\
 &=(a^{-1})_{\mathbb{C}}\bigl(((E_-A_-)E_-)(a_{\mathbb{C}}((E_+A_+)E_+))\bigr)
 &&\left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\right)\\
 &=(a^{-1})_{\mathbb{C}}\bigl(a_{\mathbb{C}}\bigl(((E_-A_-)E_-)((E_+A_+)E_+)\bigr)\bigr)
@@ -5326,12 +5629,12 @@ R^{(+)}V^{(+)}
         " は正則とし、",
         math(String.raw`T_B(A) := (BA)B^{-1}`),
         " は ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         " の共役写像とする（",
         math(String.raw`B^{-1}`),
         " は ",
-        ref("conjugation_is_ring_homomorphism"),
-        " の正則の意味の逆行列）。冪 ",
+        ref("def_invertible_matrix"),
+        " の逆行列）。冪 ",
         math(String.raw`A^p`),
         "（",
         math(String.raw`p \in \mathbb{Z}_{\geq 0}`),
@@ -5484,7 +5787,7 @@ T_B\bigl(P_{N+1}(X)\bigr)
         "）を当てて ",
         math(String.raw`\bigl(BP_N(X)\bigr)B^{-1} \to \bigl(B\exp(X)\bigr)B^{-1}`),
         " である。",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         " の ",
         math(String.raw`T_B`),
         " の定義より、これは ",
@@ -5581,10 +5884,12 @@ T_B\bigl(\exp(X)\bigr)
         "、",
         math(String.raw`I := I_{\mathrm{Mat}(n,\mathbb{C})}`),
         " と書く。",
-        ref("iH_is_real_symmetric"),
+        ref("def_S1_plus"),
         " の ",
         math(String.raw`S_1 := S_1^{(+)}`),
         "、",
+        ref("def_S2"),
+        " の ",
         math(String.raw`S_2`),
         " を用い、",
         ref("V_plus_is_positive_definite"),
@@ -5595,7 +5900,7 @@ T_B\bigl(\exp(X)\bigr)
         "（",
         ref("def_matrix_scalar_multiple"),
         "）と書く。",
-        ref("V_plus_is_invertible"),
+        ref("def_R_plus"),
         " の ",
         math(String.raw`-\tfrac12 S_1^{(+)} := -\bigl(\tfrac12 S_1^{(+)}\bigr)`),
         " はこの ",
@@ -5613,7 +5918,7 @@ T_B\bigl(\exp(X)\bigr)
         " をその ",
         math(String.raw`\mathbb{R}`),
         " の逆数（",
-        ref("V_plus_is_invertible"),
+        ref("def_inverse_of_second_transfer_matrix_prefactor"),
         " の ",
         math(String.raw`(2s_2)^{-M_{\mathrm{col}}/2}`),
         "）と書く。二乗 ",
@@ -5766,11 +6071,13 @@ T_B\bigl(\exp(X)\bigr)
         "Step 2（",
         math(String.raw`\tau' = \tau`),
         "）。",
-        ref("sign_flip_conjugation"),
-        " の可逆な ",
+        ref("def_sign_flip_U"),
+        " の ",
         math(String.raw`U \in \mathrm{Mat}(n,\mathbb{C})`),
-        " と、",
-        ref("mat_conj"),
+        "（",
+        ref("sign_flip_conjugation"),
+        " より可逆）と、",
+        ref("def_matrix_conjugation"),
         " の共役写像 ",
         math(String.raw`T_U(A) := (UA)U^{-1}`),
         " を用いる。",
@@ -5787,7 +6094,7 @@ T_B\bigl(\exp(X)\bigr)
 &= \mathrm{tr}\Bigl(T_U\bigl(\exp(S_1)\exp(S_2)\bigr)\Bigr)
    &&(\because\ \blkref{conjugation_is_ring_homomorphism}\ \text{の乗法的}\ (B \to U,\ A \to \exp(S_1),\ C \to \exp(S_2))\ \text{を右辺から左辺へ}) \\
 &= \mathrm{tr}\Bigl(\bigl(U(\exp(S_1)\exp(S_2))\bigr)U^{-1}\Bigr)
-   &&(\because\ \blkref{mat_conj}\ \text{の}\ T_U\ \text{の定義}) \\
+   &&(\because\ \blkref{def_matrix_conjugation}\ \text{の}\ T_U\ \text{の定義}) \\
 &= \mathrm{tr}\Bigl(U\bigl((\exp(S_1)\exp(S_2))U^{-1}\bigr)\Bigr)
    &&(\because\ \blkref{mat_mult_associative}) \\
 &= \mathrm{tr}\bigl(\exp(S_1)\exp(S_2)\bigr)
@@ -6121,6 +6428,76 @@ V^{(+)}
     },
   },
   {
+    id: "evenEigen_definition_check_Lambda_epsilon",
+    kind: "definition",
+    title: { tex: String.raw`\check\Lambda_\epsilon\ \text{の定義}` },
+    labels: ["def_check_Lambda_epsilon"],
+    statement: [
+      paragraph([
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        "、",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        " とし、",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        "（",
+        ref("def_check_index_set"),
+        "）に対して",
+      ]),
+      displayMath(
+        String.raw`\check\Lambda_\epsilon := (2\sinh 2K_2)^{M_{\mathrm{col}}/2}
+\exp\!\left(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)
+\left(\epsilon_\mu - \tfrac{1}{2}\right)\right) \in \mathbb{R}`,
+      ),
+      paragraph([
+        "と定める（",
+        math(String.raw`(2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}`),
+        " は ",
+        ref("def_second_transfer_matrix_prefactor"),
+        "、",
+        math(String.raw`\gamma(\tilde\theta_\mu) \in \mathbb{R}`),
+        " は ",
+        ref("def_gamma_theta"),
+        " のもの。和は ",
+        ref("def_finite_sum_of_real_numbers"),
+        " の ",
+        math(String.raw`\mathbb{R}`),
+        " の有限和である）。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 eigenvalues_of_V_plus の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "evenEigen_definition_check_Lambda_max",
+    kind: "definition",
+    title: { tex: String.raw`\check\Lambda_{\max}\ \text{の定義}` },
+    labels: ["def_check_Lambda_max"],
+    statement: [
+      paragraph([
+        ref("def_check_Lambda_epsilon"),
+        " の ",
+        math(String.raw`\check\Lambda_\epsilon \in \mathbb{R}`),
+        " について、全ての成分が ",
+        math(String.raw`1`),
+        " の ",
+        math(String.raw`(1,\dots,1) \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " での値を ",
+        math(String.raw`\check\Lambda_{\max} := \check\Lambda_{(1,\dots,1)} \in \mathbb{R}`),
+        " と定める。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 eigenvalues_of_V_plus の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "evenEigen_010_theorem_eigenvalues_of_V_plus",
     kind: "theorem",
     standing: "mainTheorem",
@@ -6131,14 +6508,16 @@ V^{(+)}
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
-        " に対して",
+        " に対して、",
+        ref("def_check_Q_epsilon"),
+        " の ",
+        math(String.raw`\check{Q}_\epsilon`),
+        " と ",
+        ref("def_check_Lambda_epsilon"),
+        " の ",
+        math(String.raw`\check\Lambda_\epsilon \in \mathbb{R}`),
+        " について、次が成り立つ。",
       ]),
-      displayMath(
-        String.raw`\check\Lambda_\epsilon := (2\sinh 2K_2)^{M_{\mathrm{col}}/2}
-\exp\!\left(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)
-\left(\epsilon_\mu - \tfrac{1}{2}\right)\right) \in \mathbb{R}`,
-      ),
-      paragraph(["とおく。このとき"]),
       list([
         [
           math(String.raw`\text{(1)}\quad V^{(+)}\check{Q}_\epsilon
@@ -6171,10 +6550,12 @@ V^{(+)}
           " を取ったとき、最小のものは全ての ",
           math(String.raw`\epsilon_\mu = 0`),
           " を取ったときである。",
-          math(String.raw`\check\Lambda_{\max} := \check\Lambda_{(1,\dots,1)} \in \mathbb{R}`),
-          "、",
+          ref("def_check_Lambda_max"),
+          " の ",
+          math(String.raw`\check\Lambda_{\max} = \check\Lambda_{(1,\dots,1)} \in \mathbb{R}`),
+          " と ",
           math(String.raw`\check\Lambda_{\min} := \check\Lambda_{(0,\dots,0)} \in \mathbb{R}`),
-          " と書くと、次が成り立つ：",
+          " について、次が成り立つ：",
         ],
       ]),
       displayMath(
@@ -6236,11 +6617,11 @@ V^{(+)}\check{Q}_\epsilon
 &= \bigl((2s_2)^{M_{\mathrm{col}}/2}\exp(\check{g}(\epsilon))\bigr)_{\mathbb{C}}\check{Q}_\epsilon
    &&(\because\ a\ \text{の置き方}) \\
 &= \Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)\Bigr)_{\mathbb{C}}\check{Q}_\epsilon
-   &&(\because\ \blkref{eigenvalues_of_check_Vprime}\ \text{の}\ \check{g}(\epsilon)\ \text{の定義}) \\
+   &&(\because\ \blkref{def_check_g}\ \text{の}\ \check{g}(\epsilon)\ \text{の定義}) \\
 &= \Bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)\Bigr)_{\mathbb{C}}\check{Q}_\epsilon
    &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ (i \to 2)\ \text{の}\ s_2 = \sinh 2K_2) \\
 &= (\check\Lambda_\epsilon)_{\mathbb{C}}\check{Q}_\epsilon
-   &&(\because\ \check\Lambda_\epsilon\ \text{の定義})
+   &&(\because\ \blkref{def_check_Lambda_epsilon}\ \text{の}\ \check\Lambda_\epsilon\ \text{の定義})
 \end{aligned}`,
       ),
       displayMath(
@@ -6259,11 +6640,11 @@ V^{(+)}\check{Q}_\epsilon
 &= \bigl((2s_2)^{M_{\mathrm{col}}/2}\exp(\check{g}(\epsilon))\bigr)_{\mathbb{C}}\check{Q}_\epsilon
    &&(\because\ a\ \text{の置き方}) \\
 &= \Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)\Bigr)_{\mathbb{C}}\check{Q}_\epsilon
-   &&(\because\ \blkref{eigenvalues_of_check_Vprime}\ \text{の}\ \check{g}(\epsilon)\ \text{の定義}) \\
+   &&(\because\ \blkref{def_check_g}\ \text{の}\ \check{g}(\epsilon)\ \text{の定義}) \\
 &= \Bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)\Bigr)_{\mathbb{C}}\check{Q}_\epsilon
    &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ (i \to 2)\ \text{の}\ s_2 = \sinh 2K_2) \\
 &= (\check\Lambda_\epsilon)_{\mathbb{C}}\check{Q}_\epsilon
-   &&(\because\ \check\Lambda_\epsilon\ \text{の定義})
+   &&(\because\ \blkref{def_check_Lambda_epsilon}\ \text{の}\ \check\Lambda_\epsilon\ \text{の定義})
 \end{aligned}`,
       ),
       paragraph([
@@ -6428,7 +6809,7 @@ x &= Ix
         " なので ",
         math(String.raw`1 \in \check{\mathcal{M}}`),
         " である。",
-        ref("eigenvalues_of_check_Vprime"),
+        ref("def_check_g"),
         " の ",
         math(String.raw`\check{g}`),
         " について",
@@ -6438,7 +6819,7 @@ x &= Ix
 \check{g}(1,\dots,1) - \check{g}(\epsilon)
 &= \sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\Bigl(1 - \tfrac12\Bigr)
  - \sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\Bigl(\epsilon_\mu - \tfrac12\Bigr)
-   \quad (\because \blkref{eigenvalues_of_check_Vprime}\text{ の }\check{g}\text{ の定義を 2 か所へ同時適用}) \\
+   \quad (\because \blkref{def_check_g}\text{ の }\check{g}\text{ の定義を 2 か所へ同時適用}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}}\Bigl(\gamma(\tilde\theta_\mu)\Bigl(1 - \tfrac12\Bigr)
  - \gamma(\tilde\theta_\mu)\Bigl(\epsilon_\mu - \tfrac12\Bigr)\Bigr)
    \quad \left(\because \blkref{finite_sum_of_real_differences}\ \bigl(m \to M_{\mathrm{col}},\ a_j \to \gamma(\tilde\theta_j)\bigl(1 - \tfrac12\bigr),\ b_j \to \gamma(\tilde\theta_j)\bigl(\epsilon_j - \tfrac12\bigr)\bigr)\ \text{を右辺から左辺へ}\right) \\
@@ -6460,7 +6841,7 @@ x &= Ix
 \check{g}(\epsilon) - \check{g}(0,\dots,0)
 &= \sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\Bigl(\epsilon_\mu - \tfrac12\Bigr)
  - \sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\Bigl(0 - \tfrac12\Bigr)
-   \quad (\because \blkref{eigenvalues_of_check_Vprime}\text{ の }\check{g}\text{ の定義を 2 か所へ同時適用}) \\
+   \quad (\because \blkref{def_check_g}\text{ の }\check{g}\text{ の定義を 2 か所へ同時適用}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}}\Bigl(\gamma(\tilde\theta_\mu)\Bigl(\epsilon_\mu - \tfrac12\Bigr)
  - \gamma(\tilde\theta_\mu)\Bigl(0 - \tfrac12\Bigr)\Bigr)
    \quad \left(\because \blkref{finite_sum_of_real_differences}\ \bigl(m \to M_{\mathrm{col}},\ a_j \to \gamma(\tilde\theta_j)\bigl(\epsilon_j - \tfrac12\bigr),\ b_j \to \gamma(\tilde\theta_j)\bigl(0 - \tfrac12\bigr)\bigr)\ \text{を右辺から左辺へ}\right) \\
@@ -6531,11 +6912,11 @@ x &= Ix
         String.raw`\begin{aligned}
 \check\Lambda_\epsilon
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)
-   &&(\because\ \check\Lambda_\epsilon\ \text{の定義}) \\
+   &&(\because\ \blkref{def_check_Lambda_epsilon}\ \text{の}\ \check\Lambda_\epsilon\ \text{の定義}) \\
 &= (2s_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)
    &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ (i \to 2)\ \text{の}\ s_2 = \sinh 2K_2\ \text{を右辺から左辺へ}) \\
 &= (2s_2)^{M_{\mathrm{col}}/2}\exp(\check{g}(\epsilon))
-   &&(\because\ \blkref{eigenvalues_of_check_Vprime}\ \text{の}\ \check{g}(\epsilon)\ \text{の定義を右辺から左辺へ}) \\
+   &&(\because\ \blkref{def_check_g}\ \text{の}\ \check{g}(\epsilon)\ \text{の定義を右辺から左辺へ}) \\
 &= a\exp(\check{g}(\epsilon))
    &&(\because\ a\ \text{の置き方を右辺から左辺へ}) \\
 &\leq a\exp(\check{g}(1,\dots,1))
@@ -6543,11 +6924,11 @@ x &= Ix
 &= (2s_2)^{M_{\mathrm{col}}/2}\exp(\check{g}(1,\dots,1))
    &&(\because\ a\ \text{の置き方}) \\
 &= (2s_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(1 - \tfrac{1}{2}\right)\Bigr)
-   &&(\because\ \blkref{eigenvalues_of_check_Vprime}\ \text{の}\ \check{g}\ \text{の定義}\ (\epsilon \to (1,\dots,1))) \\
+   &&(\because\ \blkref{def_check_g}\ \text{の}\ \check{g}\ \text{の定義}\ (\epsilon \to (1,\dots,1))) \\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(1 - \tfrac{1}{2}\right)\Bigr)
    &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ (i \to 2)\ \text{の}\ s_2 = \sinh 2K_2) \\
 &= \check\Lambda_{(1,\dots,1)}
-   &&(\because\ \check\Lambda_\epsilon\ \text{の定義}\ (\epsilon \to (1,\dots,1))\ \text{を右辺から左辺へ})
+   &&(\because\ \blkref{def_check_Lambda_epsilon}\ \text{の}\ \check\Lambda_\epsilon\ \text{の定義}\ (\epsilon \to (1,\dots,1))\ \text{を右辺から左辺へ})
 \end{aligned}`,
       ),
       paragraph(["であり、"]),
@@ -6555,11 +6936,11 @@ x &= Ix
         String.raw`\begin{aligned}
 \check\Lambda_{(0,\dots,0)}
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(0 - \tfrac{1}{2}\right)\Bigr)
-   &&(\because\ \check\Lambda_\epsilon\ \text{の定義}\ (\epsilon \to (0,\dots,0))) \\
+   &&(\because\ \blkref{def_check_Lambda_epsilon}\ \text{の}\ \check\Lambda_\epsilon\ \text{の定義}\ (\epsilon \to (0,\dots,0))) \\
 &= (2s_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(0 - \tfrac{1}{2}\right)\Bigr)
    &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ (i \to 2)\ \text{の}\ s_2 = \sinh 2K_2\ \text{を右辺から左辺へ}) \\
 &= (2s_2)^{M_{\mathrm{col}}/2}\exp(\check{g}(0,\dots,0))
-   &&(\because\ \blkref{eigenvalues_of_check_Vprime}\ \text{の}\ \check{g}\ \text{の定義}\ (\epsilon \to (0,\dots,0))\ \text{を右辺から左辺へ}) \\
+   &&(\because\ \blkref{def_check_g}\ \text{の}\ \check{g}\ \text{の定義}\ (\epsilon \to (0,\dots,0))\ \text{を右辺から左辺へ}) \\
 &= a\exp(\check{g}(0,\dots,0))
    &&(\because\ a\ \text{の置き方を右辺から左辺へ}) \\
 &\leq a\exp(\check{g}(\epsilon))
@@ -6567,11 +6948,11 @@ x &= Ix
 &= (2s_2)^{M_{\mathrm{col}}/2}\exp(\check{g}(\epsilon))
    &&(\because\ a\ \text{の置き方}) \\
 &= (2s_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)
-   &&(\because\ \blkref{eigenvalues_of_check_Vprime}\ \text{の}\ \check{g}(\epsilon)\ \text{の定義}) \\
+   &&(\because\ \blkref{def_check_g}\ \text{の}\ \check{g}(\epsilon)\ \text{の定義}) \\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)
    &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ (i \to 2)\ \text{の}\ s_2 = \sinh 2K_2) \\
 &= \check\Lambda_\epsilon
-   &&(\because\ \check\Lambda_\epsilon\ \text{の定義を右辺から左辺へ})
+   &&(\because\ \blkref{def_check_Lambda_epsilon}\ \text{の}\ \check\Lambda_\epsilon\ \text{の定義を右辺から左辺へ})
 \end{aligned}`,
       ),
       paragraph([
@@ -6587,8 +6968,10 @@ x &= Ix
         math(String.raw`\epsilon_\mu = 0`),
         " を取った ",
         math(String.raw`\check\Lambda_{(0,\dots,0)}`),
-        " である。主張のとおり、これを ",
-        math(String.raw`\check\Lambda_{\max} := \check\Lambda_{(1,\dots,1)} \in \mathbb{R}`),
+        " である。",
+        ref("def_check_Lambda_max"),
+        " と主張のとおり、これを ",
+        math(String.raw`\check\Lambda_{\max} = \check\Lambda_{(1,\dots,1)} \in \mathbb{R}`),
         "、",
         math(String.raw`\check\Lambda_{\min} := \check\Lambda_{(0,\dots,0)} \in \mathbb{R}`),
         " と書く。値を求める。",
@@ -6596,7 +6979,7 @@ x &= Ix
         "、",
         math(String.raw`\gamma(\tilde\theta_\mu) \in \mathbb{R}`),
         " である。",
-        ref("eigenvalues_of_check_Vprime"),
+        ref("def_check_g"),
         " の ",
         math(String.raw`\check{g}`),
         " について",
@@ -6605,7 +6988,7 @@ x &= Ix
         String.raw`\begin{aligned}
 \check{g}(1,\dots,1)
 &= \sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\Bigl(1 - \tfrac12\Bigr)
-   \quad (\because \blkref{eigenvalues_of_check_Vprime}\text{ の }\check{g}\text{ の定義}\ (\epsilon \to (1,\dots,1))) \\
+   \quad (\because \blkref{def_check_g}\text{ の }\check{g}\text{ の定義}\ (\epsilon \to (1,\dots,1))) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\cdot\tfrac12
    \quad (\because \blkref{real_one_minus_half_is_half}\text{ を各項へ同時適用}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}} \tfrac12\,\gamma(\tilde\theta_\mu)
@@ -6619,7 +7002,7 @@ x &= Ix
         String.raw`\begin{aligned}
 \check{g}(0,\dots,0)
 &= \sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\Bigl(0 - \tfrac12\Bigr)
-   \quad (\because \blkref{eigenvalues_of_check_Vprime}\text{ の }\check{g}\text{ の定義}\ (\epsilon \to (0,\dots,0))) \\
+   \quad (\because \blkref{def_check_g}\text{ の }\check{g}\text{ の定義}\ (\epsilon \to (0,\dots,0))) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\cdot\Bigl(-\tfrac12\Bigr)
    \quad (\because \mathbb{R}\text{ で }0 - \tfrac12 = -\tfrac12\text{ を各項へ同時適用}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}} \Bigl(-\tfrac12\Bigr)\gamma(\tilde\theta_\mu)
@@ -6635,11 +7018,11 @@ x &= Ix
         String.raw`\begin{aligned}
 \check\Lambda_{\max}
 &= \check\Lambda_{(1,\dots,1)}
-   &&(\because\ \check\Lambda_{\max}\ \text{の置き方}) \\
+   &&(\because\ \blkref{def_check_Lambda_max}) \\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(1 - \tfrac{1}{2}\right)\Bigr)
-   &&(\because\ \check\Lambda_\epsilon\ \text{の定義}\ (\epsilon \to (1,\dots,1))) \\
+   &&(\because\ \blkref{def_check_Lambda_epsilon}\ \text{の}\ \check\Lambda_\epsilon\ \text{の定義}\ (\epsilon \to (1,\dots,1))) \\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp(\check{g}(1,\dots,1))
-   &&(\because\ \blkref{eigenvalues_of_check_Vprime}\ \text{の}\ \check{g}\ \text{の定義}\ (\epsilon \to (1,\dots,1))\ \text{を右辺から左辺へ}) \\
+   &&(\because\ \blkref{def_check_g}\ \text{の}\ \check{g}\ \text{の定義}\ (\epsilon \to (1,\dots,1))\ \text{を右辺から左辺へ}) \\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\Bigr)
    &&(\because\ \text{上の}\ \check{g}(1,\dots,1)\ \text{の鎖})
 \end{aligned}`,
@@ -6651,9 +7034,9 @@ x &= Ix
 &= \check\Lambda_{(0,\dots,0)}
    &&(\because\ \check\Lambda_{\min}\ \text{の置き方}) \\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\left(0 - \tfrac{1}{2}\right)\Bigr)
-   &&(\because\ \check\Lambda_\epsilon\ \text{の定義}\ (\epsilon \to (0,\dots,0))) \\
+   &&(\because\ \blkref{def_check_Lambda_epsilon}\ \text{の}\ \check\Lambda_\epsilon\ \text{の定義}\ (\epsilon \to (0,\dots,0))) \\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp(\check{g}(0,\dots,0))
-   &&(\because\ \blkref{eigenvalues_of_check_Vprime}\ \text{の}\ \check{g}\ \text{の定義}\ (\epsilon \to (0,\dots,0))\ \text{を右辺から左辺へ}) \\
+   &&(\because\ \blkref{def_check_g}\ \text{の}\ \check{g}\ \text{の定義}\ (\epsilon \to (0,\dots,0))\ \text{を右辺から左辺へ}) \\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(-\Bigl(\frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}} \gamma(\tilde\theta_\mu)\Bigr)\Bigr)
    &&(\because\ \text{上の}\ \check{g}(0,\dots,0)\ \text{の鎖})
 \end{aligned}`,
@@ -6785,6 +7168,18 @@ x &= Ix
         ref("def_Lambda_delta_M"),
         " の ",
         math(String.raw`\Lambda^{(\delta)}_{M_{\mathrm{col}}}`),
+        "、",
+        ref("def_check_Lambda_epsilon"),
+        " の ",
+        math(String.raw`\check\Lambda_\epsilon`),
+        "、",
+        ref("def_check_Lambda_max"),
+        " の ",
+        math(String.raw`\check\Lambda_{\max}`),
+        "、",
+        ref("def_check_Q_epsilon"),
+        " の ",
+        math(String.raw`\check{Q}_\epsilon`),
         " について、次が成り立つ。",
       ]),
       list([
@@ -6813,7 +7208,11 @@ x &= Ix
 = \mathrm{im}\,\check{Q}_{(1,\dots,1)}`),
           " であり、この空間の次元は ",
           math(String.raw`1`),
-          " である。",
+          " である（像 ",
+          math(String.raw`\mathrm{im}`),
+          " は ",
+          ref("def_matrix_image"),
+          " のもの）。",
         ],
       ]),
       paragraph([
@@ -6897,7 +7296,7 @@ x &= Ix
         " 以上の実数の積として ",
         math(String.raw`a_\mu \geq 0`),
         " である。",
-        ref("eigenvalues_of_check_Vprime"),
+        ref("def_check_g"),
         " の ",
         math(String.raw`\check{g}`),
         " について",
@@ -6907,7 +7306,7 @@ x &= Ix
 \check{g}(1,\dots,1) - \check{g}(\epsilon)
 &= \sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\Bigl(1 - \tfrac12\Bigr)
  - \sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\Bigl(\epsilon_\mu - \tfrac12\Bigr)
-   \quad (\because \blkref{eigenvalues_of_check_Vprime}\text{ の }\check{g}\text{ の定義を 2 か所へ同時適用}) \\
+   \quad (\because \blkref{def_check_g}\text{ の }\check{g}\text{ の定義を 2 か所へ同時適用}) \\
 &= \sum_{\mu=1}^{M_{\mathrm{col}}}\Bigl(\gamma(\tilde\theta_\mu)\Bigl(1 - \tfrac12\Bigr)
  - \gamma(\tilde\theta_\mu)\Bigl(\epsilon_\mu - \tfrac12\Bigr)\Bigr)
    \quad \left(\because \blkref{finite_sum_of_real_differences}\ \bigl(m \to M_{\mathrm{col}},\ a_j \to \gamma(\tilde\theta_j)\bigl(1 - \tfrac12\bigr),\ b_j \to \gamma(\tilde\theta_j)\bigl(\epsilon_j - \tfrac12\bigr)\bigr)\ \text{を右辺から左辺へ}\right) \\
@@ -6955,19 +7354,19 @@ x &= Ix
         String.raw`\begin{aligned}
 \check\Lambda_\epsilon
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\bigl(\epsilon_\mu - \tfrac12\bigr)\Bigr)
-   \quad (\because \blkref{eigenvalues_of_V_plus}\text{ の }\check\Lambda_\epsilon\text{ の定義}) \\
+   \quad (\because \blkref{def_check_Lambda_epsilon}\text{ の }\check\Lambda_\epsilon\text{ の定義}) \\
 &= (2s_2)^{M_{\mathrm{col}}/2}\exp\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\bigl(\epsilon_\mu - \tfrac12\bigr)\Bigr)
    \quad (\because \blkref{def_indexed_hyperbolic_abbreviations}\text{ の }s_2 = \sinh 2K_2) \\
 &= (2s_2)^{M_{\mathrm{col}}/2}\exp(\check{g}(\epsilon))
-   \quad (\because \blkref{eigenvalues_of_check_Vprime}\text{ の }\check{g}\text{ の定義}) \\
+   \quad (\because \blkref{def_check_g}\text{ の }\check{g}\text{ の定義}) \\
 &< (2s_2)^{M_{\mathrm{col}}/2}\exp(\check{g}(1,\dots,1))
    \quad (\because \exp(\check{g}(\epsilon)) < \exp(\check{g}(1,\dots,1))\text{ の両辺に正の実数 }(2s_2)^{M_{\mathrm{col}}/2}\text{ を掛ける}) \\
 &= (2s_2)^{M_{\mathrm{col}}/2}\exp\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\bigl(1 - \tfrac12\bigr)\Bigr)
-   \quad (\because \blkref{eigenvalues_of_check_Vprime}\text{ の }\check{g}\text{ の定義（}\epsilon \to (1,\dots,1)\text{）}) \\
+   \quad (\because \blkref{def_check_g}\text{ の }\check{g}\text{ の定義（}\epsilon \to (1,\dots,1)\text{）}) \\
 &= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\bigl(1 - \tfrac12\bigr)\Bigr)
    \quad (\because \blkref{def_indexed_hyperbolic_abbreviations}\text{ の }s_2 = \sinh 2K_2) \\
 &= \check\Lambda_{(1,\dots,1)}
-   \quad (\because \blkref{eigenvalues_of_V_plus}\text{ の }\check\Lambda_\epsilon\text{ の定義（}\epsilon \to (1,\dots,1)\text{）}) \\
+   \quad (\because \blkref{def_check_Lambda_epsilon}\text{ の }\check\Lambda_\epsilon\text{ の定義（}\epsilon \to (1,\dots,1)\text{）}) \\
 &= \check\Lambda_{\max}
    \quad (\because \blkref{eigenvalues_of_V_plus}\text{ (2)})
 \end{aligned}`,
@@ -7116,7 +7515,7 @@ x &= Ix
         " である（",
         math(String.raw`\mathrm{im}\,Q := \{Qz \mid z \in \mathbb{C}^n\}`),
         " は ",
-        ref("trace_of_idempotent"),
+        ref("def_matrix_image"),
         " の定義。",
         math(String.raw`n \to 2^{M_{\mathrm{col}}},\ Q \to \check{Q}_{(1,\dots,1)}`),
         "）。逆に ",

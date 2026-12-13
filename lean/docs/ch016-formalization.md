@@ -102,8 +102,8 @@
 
 | Lean の名前 | 内容 | 対応する人手証明のラベル |
 | --- | --- | --- |
-| `Ising2D.V_plus_eq_c_exp_sum_gamma_check_number_operator`（`ClaimVPlusEqCExpSumCheckNumberOperator.lean`） | ある `c ≠ 0` で `V^{(+)} = c exp(Σ_μ γ(θ~_μ)(ň_μ - ½I))`（`VPlus_eq_smul_checkVprime_of_dual` に `V̌'`・`X̌`・`ň_μ` の定義を代入したもの） | `V_plus_eq_c_exp_sum_gamma_check_number_operator` |
-| `Ising2D.A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form`（`ClaimATildeDiagonalizationLambdaExpGammaAndVPlusExponentialForm.lean`） | 章末の主張の (1)〜(5): `A(θ~_μ) = P̌_μ diag(λ_{+,μ}, λ_{-,μ}) P̌_μ^{-1}`、`λ_{±,μ} = e^{±γ(θ~_μ)}`、`γ(θ)` の arccosh 表示、`(ψ̌_μ^†, ψ̌_μ) = (Ž_μ, Y̌_μ)P̌_μ` と `ň_μ`、`V^{(+)}` の指数表示（既存の主張を並べたもの） | `A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form` |
+| `Ising2D.V_plus_eq_c_exp_sum_gamma_check_number_operator`（`ClaimVPlusEqCExpSumCheckNumberOperator.lean`） | ある `c ≠ 0` で `V^{(+)} = c exp(Σ_μ γ(θ~_μ)(ň_μ - ½I))`（`VPlus_eq_smul_checkVprime_of_dual` に `V̌'`・`X̌`・`ň_μ` の定義を代入したもの） | `V_plus_eq_c_exp_sum_gamma_check_number_operator`（本文から参照用ノート `blocks_unreached_from_final_theorems.ts` へ移した） |
+| `Ising2D.A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form`（`ClaimATildeDiagonalizationLambdaExpGammaAndVPlusExponentialForm.lean`） | 章末の主張の (1)〜(5): `A(θ~_μ) = P̌_μ diag(λ_{+,μ}, λ_{-,μ}) P̌_μ^{-1}`、`λ_{±,μ} = e^{±γ(θ~_μ)}`、`γ(θ)` の arccosh 表示、`(ψ̌_μ^†, ψ̌_μ) = (Ž_μ, Y̌_μ)P̌_μ` と `ň_μ`、`V^{(+)}` の指数表示（既存の主張を並べたもの） | `A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form`（本文から参照用ノート `blocks_unreached_from_final_theorems.ts` へ移した） |
 
 ## 2. 2 本立ての対応表と「必要十分版で判明した本質」
 

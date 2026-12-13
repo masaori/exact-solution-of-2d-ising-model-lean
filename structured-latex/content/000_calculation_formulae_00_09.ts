@@ -852,6 +852,136 @@ y^2>x\ \land\ x>0
     },
   },
   {
+    id: "calc_formulae_claim_inverse_of_matrix_is_unique",
+    kind: "claim",
+    title: { text: "左から掛けて単位行列になる行列と右から掛けて単位行列になる行列は等しい" },
+    labels: ["inverse_of_matrix_is_unique"],
+    statement: [
+      paragraph([
+        math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`g, h, k \in \mathrm{Mat}(n,\mathbb{C})`),
+        " とし、",
+        math(String.raw`I := I_{\mathrm{Mat}(n,\mathbb{C})}`),
+        " を ",
+        ref("def_identity_matrix"),
+        " の単位行列、積を ",
+        ref("mat_mult"),
+        " の積とする。",
+        math(String.raw`hg = I`),
+        " かつ ",
+        math(String.raw`gk = I`),
+        " ならば ",
+        math(String.raw`h = k`),
+        " が成り立つ。",
+      ]),
+    ],
+    proof: [
+      displayMath(String.raw`\begin{aligned}
+h &= hI
+&&\bigl(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\bigr)\\
+&= h(gk)
+&&\bigl(\because\ gk = I\bigr)\\
+&= (hg)k
+&&\bigl(\because\ \blkref{mat_mult_associative}\bigr)\\
+&= Ik
+&&\bigl(\because\ hg = I\bigr)\\
+&= k
+&&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\bigr)
+\end{aligned}`),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 行列の正則と逆行列を定義のブロック def_invertible_matrix で定めるとき、逆行列がただ一つに定まることの根拠として置いた。" +
+          "それまでは、主張 conjugation_is_ring_homomorphism の主張の中と、定義 def_ad_X_matrix の (2) の中で、正則の意味をそれぞれ書いていた。数値検証: sagemath/check/inverse_of_matrix_is_unique/。",
+      ],
+    },
+  },
+  {
+    id: "calc_formulae_definition_invertible_matrix",
+    kind: "definition",
+    title: { text: "正則な行列と逆行列の定義" },
+    labels: ["def_invertible_matrix"],
+    statement: [
+      paragraph([
+        math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
+        " とし、",
+        math(String.raw`I := I_{\mathrm{Mat}(n,\mathbb{C})}`),
+        " を ",
+        ref("def_identity_matrix"),
+        " の単位行列、積を ",
+        ref("mat_mult"),
+        " の積とする。",
+        math(String.raw`g \in \mathrm{Mat}(n,\mathbb{C})`),
+        " が正則であるとは、",
+      ]),
+      displayMath(String.raw`gh = I \ \text{ かつ } \ hg = I`),
+      paragraph([
+        "を満たす ",
+        math(String.raw`h \in \mathrm{Mat}(n,\mathbb{C})`),
+        " が存在することをいう。正則な ",
+        math("g"),
+        " について、この ",
+        math("h"),
+        " は ",
+        ref("inverse_of_matrix_is_unique"),
+        " によりただ一つに定まる。これを ",
+        math("g"),
+        " の逆行列といい、",
+        math(String.raw`g^{-1}`),
+        " と書く。正則な行列全体の集合を ",
+        math(String.raw`(\mathrm{Mat}(n,\mathbb{C}))^\times`),
+        " と書く。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 正則と逆行列の意味は、主張 conjugation_is_ring_homomorphism の主張の中と定義 def_ad_X_matrix の (2) の中にだけ書かれ、" +
+          "def_matrix_conjugation・mat_conj などは出どころを引かずに使っていた。ほかのブロックも使う用語なので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "calc_formulae_005_definition_matrix_conjugation",
+    kind: "definition",
+    title: { text: "行列の共役写像の定義" },
+    labels: ["def_matrix_conjugation"],
+    statement: [
+      paragraph([
+        math("n\\in\\mathbb{Z}_{\\geq 1}"),
+        "、",
+        math("B\\in\\operatorname{Mat}(n,\\mathbb{C})"),
+        "、",
+        math("B"),
+        " は ",
+        ref("def_invertible_matrix"),
+        " の意味で正則とし、",
+        math("B^{-1}"),
+        " をその逆行列とする。",
+      ]),
+      paragraph([
+        math("\\operatorname{Mat}(n,\\mathbb{C})"),
+        " の各元 ",
+        math("A"),
+        " に対して ",
+        math("T_B(A):=BAB^{-1} \\in \\operatorname{Mat}(n,\\mathbb{C})"),
+        " と定める（",
+        math("BAB^{-1}"),
+        " は ",
+        math("(BA)B^{-1}"),
+        " と読む）。これにより写像 ",
+        math("T_B:\\operatorname{Mat}(n,\\mathbb{C})\\to\\operatorname{Mat}(n,\\mathbb{C})"),
+        " が定まる。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: ["2026-12-13: 主張 mat_conj の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"],
+    },
+  },
+  {
     id: "calc_formulae_005_matrix_conjugation",
     kind: "theorem",
     origin: { path: "_old/typst/parts/000_計算公式/005_theorem_行列の共役.typ", ordinal: 6 },
@@ -865,19 +995,13 @@ y^2>x\ \land\ x>0
         math("A,B\\in\\operatorname{Mat}(n,\\mathbb{C})"),
         "、",
         math("B"),
-        " は正則とする。",
-      ]),
-      paragraph([
-        math("\\operatorname{Mat}(n,\\mathbb{C})"),
-        " の各元 ",
-        math("A"),
-        " に対して ",
-        math("T_B(A):=BAB^{-1} \\in \\operatorname{Mat}(n,\\mathbb{C})"),
-        " と定める（",
-        math("BAB^{-1}"),
         " は ",
-        math("(BA)B^{-1}"),
-        " と読む）。このとき ",
+        ref("def_invertible_matrix"),
+        " の意味で正則とし、",
+        math("T_B"),
+        " を ",
+        ref("def_matrix_conjugation"),
+        " の共役写像とする。このとき ",
         math("T_B"),
         " は和とスカラー倍を保つ。すなわち",
       ]),
@@ -902,13 +1026,13 @@ T_B(\alpha A)=\alpha\,T_B(A)
       displayMath(String.raw`\begin{aligned}
 T_B(A+C)
 &=\bigl(B(A+C)\bigr)B^{-1}
-&&(\because\ T_B\ \text{の定義})\\
+&&(\because\ \blkref{def_matrix_conjugation}\ \text{の}\ T_B\ \text{の定義})\\
 &=(BA+BC)B^{-1}
 &&(\because\ \blkref{mat_mult_distributes_over_sum_in_right_factor})\\
 &=(BA)B^{-1}+(BC)B^{-1}
 &&(\because\ \blkref{mat_mult_distributes_over_sum_in_left_factor})\\
 &=T_B(A)+T_B(C)
-&&(\because\ T_B\ \text{の定義を 2 か所へ同時適用})
+&&(\because\ \blkref{def_matrix_conjugation}\ \text{の}\ T_B\ \text{の定義を 2 か所へ同時適用})
 \end{aligned}`),
       paragraph([
         "である。第二に、スカラー倍を保つこと。",
@@ -920,13 +1044,13 @@ T_B(A+C)
       displayMath(String.raw`\begin{aligned}
 T_B(\alpha A)
 &=\bigl(B(\alpha A)\bigr)B^{-1}
-&&(\because\ T_B\ \text{の定義})\\
+&&(\because\ \blkref{def_matrix_conjugation}\ \text{の}\ T_B\ \text{の定義})\\
 &=\bigl(\alpha(BA)\bigr)B^{-1}
 &&(\because\ \blkref{scalar_multiple_factors_out_of_right_factor})\\
 &=\alpha\bigl((BA)B^{-1}\bigr)
 &&(\because\ \blkref{scalar_multiple_factors_out_of_left_factor})\\
 &=\alpha\,T_B(A)
-&&(\because\ T_B\ \text{の定義})
+&&(\because\ \blkref{def_matrix_conjugation}\ \text{の}\ T_B\ \text{の定義})
 \end{aligned}`),
       paragraph([
         "である。以上より ",
@@ -960,10 +1084,12 @@ T_B(\alpha A)
         math(String.raw`n, r \in \mathbb{Z}_{\geq 1}`),
         "、",
         math(String.raw`B \in \operatorname{Mat}(n,\mathbb{C})`),
-        " は正則とし、",
+        " は ",
+        ref("def_invertible_matrix"),
+        " の意味で正則とし、",
         math(String.raw`T_B`),
         " は ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         " の共役写像とする。",
         math(String.raw`X_1,\dots,X_r \in \operatorname{Mat}(n,\mathbb{C})`),
         " について、有限和は ",
@@ -1021,10 +1147,12 @@ T_B\Bigl(\sum_{j=1}^{r+1} X_j\Bigr)
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
         "、",
         math(String.raw`B \in \operatorname{Mat}(n,\mathbb{C})`),
-        " は正則とし、",
+        " は ",
+        ref("def_invertible_matrix"),
+        " の意味で正則とし、",
         math(String.raw`T_B`),
         " は ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         " の共役写像とする。",
         math(String.raw`W \in \operatorname{Mat}(n,\mathbb{C})`),
         " について、符号反転は ",
@@ -1045,13 +1173,13 @@ T_B\Bigl(\sum_{j=1}^{r+1} X_j\Bigr)
       displayMath(String.raw`\begin{aligned}
 T_B(-W)
 &=\bigl(B(-W)\bigr)B^{-1}
-&&(\because\ \blkref{mat_conj}\ \text{の}\ T_B\ \text{の定義})\\
+&&(\because\ \blkref{def_matrix_conjugation}\ \text{の}\ T_B\ \text{の定義})\\
 &=\bigl(-(BW)\bigr)B^{-1}
 &&(\because\ \blkref{negation_factors_out_of_right_factor})\\
 &=-\bigl((BW)B^{-1}\bigr)
 &&(\because\ \blkref{negation_factors_out_of_left_factor})\\
 &=-\,T_B(W)
-&&(\because\ \blkref{mat_conj}\ \text{の}\ T_B\ \text{の定義})
+&&(\because\ \blkref{def_matrix_conjugation}\ \text{の}\ T_B\ \text{の定義})
 \end{aligned}`),
     ],
     conversion: {
@@ -1072,10 +1200,12 @@ T_B(-W)
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
         "、",
         math(String.raw`B \in \operatorname{Mat}(n,\mathbb{C})`),
-        " は正則とし、",
+        " は ",
+        ref("def_invertible_matrix"),
+        " の意味で正則とし、",
         math(String.raw`T_B`),
         " は ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         " の共役写像とする。",
         math(String.raw`X, W \in \operatorname{Mat}(n,\mathbb{C})`),
         " について、差は ",
@@ -1647,8 +1777,6 @@ T_B(X - W)
       paragraph([
         math(String.raw`a \in \mathbb{Z}`),
         " を固定する。",
-        ref("inclusion_zz_to_rr_preserves_sum"),
-        " の証明と同じく、",
         math(String.raw`b = 0_{\mathbb{Z}}`),
         " で主張を示し、",
         math(String.raw`b`),

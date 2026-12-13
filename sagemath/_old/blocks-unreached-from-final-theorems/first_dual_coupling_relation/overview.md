@@ -36,3 +36,5 @@ bash sagemath/tools/run-all-checks.sh first_dual_coupling_relation
 ```
 
 実行ログは `logs/` に保存する。共通の準備は `_prelude.sage` と `sagemath/_shared/positive_coupling_and_real_log.sage`。
+
+- 2026-12-13: 対象のブロックが最終定理から届かなくなったので、本文から参照用ノート structured-latex/notes/blocks_unreached_from_final_theorems.ts へ移した。この検算はここへ移して残す。

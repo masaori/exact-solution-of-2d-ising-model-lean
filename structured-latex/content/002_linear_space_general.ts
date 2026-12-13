@@ -6859,12 +6859,10 @@ I_{st}
     },
   },
   {
-    id: "linear_space_general_001_theorem_tensor_product_basis",
-    kind: "theorem",
-    origin: { path: "_old/typst/parts/002_線型空間の一般論/000_theorem_テンソル積の基底は基底のテンソル積.typ", ordinal: 1 },
-    title: { text: "クロネッカー積がつくる基底" },
-    labels: ["tensor_basis"],
-    lean: ["Ising2D.tensor_basis", "Ising2D.vecKron_single_apply", "Ising2D.E_eq_siteProd_single"],
+    id: "linear_space_general_001_definition_kronecker_matrix_units",
+    kind: "definition",
+    title: { text: "行列単位のクロネッカー積" },
+    labels: ["def_kronecker_matrix_units"],
     statement: [
       paragraph([
         math(String.raw`M \in \mathbb{Z}_{\geq 1}`),
@@ -6882,18 +6880,50 @@ I_{st}
         math(String.raw`0`),
         "、",
         math(String.raw`i,j\in\{1,2\}`),
-        "）、",
-        math(String.raw`\mathbb{C}^2`),
-        " の標準基底を ",
-        math(String.raw`e_1=(1,0),\ e_2=(0,1)`),
-        " とする。",
+        "）とする。",
         math(String.raw`I=(i_1,\dots,i_M),\ J=(j_1,\dots,j_M)\in\mathcal{I}_M`),
         " について",
       ]),
       displayMath(
-        String.raw`E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\mathbb{C}),
-\qquad
-f_I := e_{i_1}\boxtimes\cdots\boxtimes e_{i_M} \in \mathbb{C}^{2^M}`,
+        String.raw`E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\mathbb{C})`,
+      ),
+      paragraph(["と定める。"]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 tensor_basis の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_001_theorem_tensor_product_basis",
+    kind: "theorem",
+    origin: { path: "_old/typst/parts/002_線型空間の一般論/000_theorem_テンソル積の基底は基底のテンソル積.typ", ordinal: 1 },
+    title: { text: "クロネッカー積がつくる基底" },
+    labels: ["tensor_basis"],
+    lean: ["Ising2D.tensor_basis", "Ising2D.vecKron_single_apply", "Ising2D.E_eq_siteProd_single"],
+    statement: [
+      paragraph([
+        math(String.raw`M \in \mathbb{Z}_{\geq 1}`),
+        " とし、記号は ",
+        ref("def_kronecker"),
+        " のものとする。",
+        ref("def_kronecker_matrix_units"),
+        " の ",
+        math(String.raw`E_{I,J} \in \mathrm{Mat}(2^M,\mathbb{C})`),
+        "（",
+        math(String.raw`I,J\in\mathcal{I}_M`),
+        "）を用いる。",
+        math(String.raw`\mathbb{C}^2`),
+        " の標準基底を ",
+        math(String.raw`e_1=(1,0),\ e_2=(0,1)`),
+        " とする。",
+        math(String.raw`I=(i_1,\dots,i_M)\in\mathcal{I}_M`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`f_I := e_{i_1}\boxtimes\cdots\boxtimes e_{i_M} \in \mathbb{C}^{2^M}`,
       ),
       paragraph(["とおく。次が成り立つ。"]),
       list([
@@ -6988,9 +7018,9 @@ I\neq K \text{ ならば } i_k\neq k_k \text{ となる } k \text{ があって�
         String.raw`\begin{aligned}
 \left(E_{I,J}\right)_{\nu(K),\nu(L)}
 &= \prod_{k=1}^{M}(E_{i_kj_k})_{k_kl_k}
-&&(\because \blkref{def_kronecker} \text{ のクロネッカー積の成分の定め方}) \\
+&&(\because \blkref{def_kronecker_matrix_units} \text{ の } E_{I,J} \text{ の定義と、} \blkref{def_kronecker} \text{ のクロネッカー積の成分の定め方}) \\
 &= \prod_{k=1}^{M}\delta_{i_kk_k}\delta_{j_kl_k}
-&&(\because (E_{ij})_{st}=\delta_{is}\delta_{jt}) \\
+&&(\because (E_{ij})_{st}=\delta_{is}\delta_{jt}\text{。}\blkref{def_kronecker_matrix_units} \text{ の } E_{ij} \text{ の定め方}) \\
 &= \begin{cases}1 & (I=K \text{ かつ } J=L)\\ 0 & (\text{それ以外})\end{cases}
 &&(\because I=K \text{ かつ } J=L \text{ ならばどの因子も } 1\text{、}
 \text{そうでなければ } 0 \text{ となる因子がある})
@@ -7061,6 +7091,50 @@ I\neq K \text{ ならば } i_k\neq k_k \text{ となる } k \text{ があって�
     },
   },
   {
+    id: "linear_space_general_definition_kronecker_family_of_four_matrices",
+    kind: "definition",
+    title: { text: "4 つの 2 次行列から作るクロネッカー積の族" },
+    labels: ["def_kronecker_family_of_four_matrices"],
+    statement: [
+      paragraph([
+        math(String.raw`M \in \mathbb{Z}_{\geq 1}`),
+        " とし、記号は ",
+        ref("def_kronecker"),
+        " のものとする。",
+        math(String.raw`b_1,b_2,b_3,b_4 \in \mathrm{Mat}(2,\mathbb{C})`),
+        " とする。",
+        math(String.raw`\mathcal{P} := \{1,2,3,4\}^M`),
+        "、",
+        math(String.raw`N := 4^M`),
+        " とし、",
+        math(String.raw`\pi : \{1,\dots,N\} \to \mathcal{P}`),
+        " を全単射（",
+        math(String.raw`\#\mathcal{P} = 4^M`),
+        " なので存在する。",
+        math(String.raw`\#\mathcal{P} = 4^M`),
+        " は ",
+        math(String.raw`\mathcal{P}`),
+        " の元が各成分 4 通りの選び方の ",
+        math(String.raw`M`),
+        " 個の組であることによる）として、",
+        math(String.raw`q \in \{1,\dots,N\}`),
+        " について ",
+        math(String.raw`\pi(q) = (\pi(q)_1,\dots,\pi(q)_M)`),
+        " と書き",
+      ]),
+      displayMath(
+        String.raw`F_q := b_{\pi(q)_1}\boxtimes\cdots\boxtimes b_{\pi(q)_M} \in \mathrm{Mat}(2^M,\mathbb{C})`,
+      ),
+      paragraph(["と定める。"]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 kronecker_family_of_spanning_family_spans の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "linear_space_general_claim_kronecker_family_of_spanning_family_spans",
     kind: "claim",
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 1 },
@@ -7084,31 +7158,26 @@ I\neq K \text{ ならば } i_k\neq k_k \text{ となる } k \text{ があって�
         math(String.raw`c_1,c_2,c_3,c_4 \in \mathbb{C}`),
         " があって ",
         math(String.raw`A = \sum_{a=1}^{4} c_a b_a`),
-        " と書けるとする。",
-        math(String.raw`\mathcal{P} := \{1,2,3,4\}^M`),
-        "、",
-        math(String.raw`N := 4^M`),
-        " とし、",
-        math(String.raw`\pi : \{1,\dots,N\} \to \mathcal{P}`),
-        " を全単射（",
-        math(String.raw`\#\mathcal{P} = 4^M`),
-        " なので存在する。",
-        math(String.raw`\#\mathcal{P} = 4^M`),
-        " は ",
-        math(String.raw`\mathcal{P}`),
-        " の元が各成分 4 通りの選び方の ",
+        " と書けるとする。この ",
         math(String.raw`M`),
-        " 個の組であることによる）として、",
-        math(String.raw`q \in \{1,\dots,N\}`),
+        " と ",
+        math(String.raw`b_1,b_2,b_3,b_4`),
         " について ",
-        math(String.raw`\pi(q) = (\pi(q)_1,\dots,\pi(q)_M)`),
-        " と書き",
+        ref("def_kronecker_family_of_four_matrices"),
+        " の ",
+        math(String.raw`\mathcal{P}`),
+        "、",
+        math(String.raw`N`),
+        "、",
+        math(String.raw`\pi`),
+        "、",
+        math(String.raw`F_q \in \mathrm{Mat}(2^M,\mathbb{C})`),
+        "（",
+        math(String.raw`q \in \{1,\dots,N\}`),
+        "）を用いる。",
       ]),
-      displayMath(
-        String.raw`F_q := b_{\pi(q)_1}\boxtimes\cdots\boxtimes b_{\pi(q)_M} \in \mathrm{Mat}(2^M,\mathbb{C})`,
-      ),
       paragraph([
-        "とおく。このとき族 ",
+        "このとき族 ",
         math(String.raw`(F_q)_{q\in\{1,\dots,N\}}`),
         "（",
         math(String.raw`\left(b_{a_1}\boxtimes\cdots\boxtimes b_{a_M}\right)_{(a_1,\dots,a_M)\in\mathcal{P}}`),
@@ -7235,7 +7304,7 @@ A_1\boxtimes\cdots\boxtimes A_M
 &= b_{a_1}\boxtimes\cdots\boxtimes b_{a_M}
 &&(\because\ A_k = b_{a_k})\\
 &= F_{q_0}
-&&(\because\ q_0\ \text{と}\ F_{q_0}\ \text{の定義})\\
+&&(\because\ q_0\ \text{と、}\blkref{def_kronecker_family_of_four_matrices}\ \text{の}\ F_{q_0}\ \text{の定義})\\
 &= 1_{\mathbb{C}}F_{q_0}
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\ \text{を右辺から左辺へ}\bigr)\\
 &= \delta_{q_0q_0}F_{q_0}
@@ -7332,7 +7401,7 @@ A_1\boxtimes\cdots\boxtimes A_M
         "）と書ける。各 ",
         math(String.raw`E_{I_t,J_t}`),
         " は ",
-        ref("tensor_basis"),
+        ref("def_kronecker_matrix_units"),
         " の定義により ",
         math(String.raw`\mathrm{Mat}(2,\mathbb{C})`),
         " の行列単位の ",
@@ -7814,6 +7883,223 @@ W
     },
   },
   {
+    id: "linear_space_general_claim_nonnegative_real_square_is_monotone",
+    kind: "claim",
+    title: { text: "非負実数の平方の単調性" },
+    labels: ["nonnegative_real_square_is_monotone"],
+    statement: [
+      paragraph([
+        math(String.raw`u,v\in\mathbb{R}_{\ge 0}`),
+        " が ",
+        math(String.raw`u\le v`),
+        " を満たすならば ",
+        math(String.raw`u^2\le v^2`),
+        "。",
+      ]),
+    ],
+    proof: [
+      displayMath(String.raw`\begin{aligned}
+u^2&=u\cdot u &&(\because\ \text{平方の定義})\\
+&\le v\cdot u &&(\because\ u\le v,\ u\ge0)\\
+&\le v\cdot v &&(\because\ u\le v,\ v\ge0)\\
+&=v^2 &&(\because\ \text{平方の定義})
+\end{aligned}`),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: matrix_norm_triangle_inequality の証明の中の Step 0 の前半（u ≤ v ⇒ u² ≤ v²）を、matrix_norm_triangle_inequality・matrix_norm_submultiplicativity・matrix_completeness が使うので主張にした。逆向き（u² ≤ v² ⇒ u ≤ v）は既存の主張 nonnegative_real_order_from_squares が持つ。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_absolute_value_of_real_or_complex_basic_properties",
+    kind: "claim",
+    title: { text: "実数・複素数の絶対値の乗法性・三角不等式・非退化性" },
+    labels: ["absolute_value_of_real_or_complex_basic_properties"],
+    statement: [
+      paragraph([
+        math(String.raw`K := \mathbb{R}`),
+        " または ",
+        math(String.raw`K := \mathbb{C}`),
+        " とし、",
+        math(String.raw`|\cdot| : K \to \mathbb{R}_{\geq 0}`),
+        " を ",
+        ref("def_matrix_norm"),
+        " の絶対値（",
+        math(String.raw`K=\mathbb{R}`),
+        " のときは ",
+        ref("def_real_absolute_value"),
+        "、",
+        math(String.raw`K=\mathbb{C}`),
+        " のときは ",
+        ref("def_abs_arg"),
+        " のもの）とする。",
+        math(String.raw`z,w\in K`),
+        " について次が成り立つ。",
+      ]),
+      list([
+        ["(1) ", math(String.raw`|zw|=|z|\,|w|`), "。"],
+        ["(2) ", math(String.raw`|z+w|\le|z|+|w|`), "。"],
+        ["(3) ", math(String.raw`|z|=0\iff z=0`), "。"],
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`K=\mathbb{R}`),
+        " のとき。(1) は ",
+        ref("real_abs_of_product"),
+        "（",
+        math(String.raw`a \to z,\ b \to w`),
+        "）、(2) は ",
+        ref("real_abs_triangle_inequality"),
+        "（",
+        math(String.raw`a \to z,\ b \to w`),
+        "）による。(3) は ",
+        math(String.raw`z`),
+        " の符号で場合を分ける。",
+        math(String.raw`z\ge 0`),
+        " のとき",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+|z|&=z &&\bigl(\because\ \blkref{def_real_absolute_value}\ (z \geq 0)\bigr)
+\end{aligned}`),
+      paragraph([
+        "であるから、",
+        math(String.raw`|z|=0`),
+        " と ",
+        math(String.raw`z=0`),
+        " は同値である。",
+        math(String.raw`z<0`),
+        " のとき",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+|z|&=-z &&\bigl(\because\ \blkref{def_real_absolute_value}\ (z < 0)\bigr)\\
+&>0 &&\bigl(\because\ z<0\ \text{の両辺の符号を反転する}\bigr)
+\end{aligned}`),
+      paragraph([
+        "であるから ",
+        math(String.raw`|z|\ne 0`),
+        " であり、",
+        math(String.raw`z<0`),
+        " より ",
+        math(String.raw`z\ne 0`),
+        " でもある。よって ",
+        math(String.raw`|z|=0`),
+        " と ",
+        math(String.raw`z=0`),
+        " はどちらも成り立たず、同値である。",
+      ]),
+      paragraph([
+        math(String.raw`K=\mathbb{C}`),
+        " のとき。(1)(2)(3) はそれぞれ ",
+        ref("abs_basic_properties"),
+        " (4)(5)(3)（",
+        math(String.raw`z_1 \to z,\ z_2 \to w`),
+        "。(3) の ",
+        math(String.raw`0`),
+        " は ",
+        math(String.raw`0_{\mathbb{C}}`),
+        "）による。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: matrix_norm_triangle_inequality の証明の中の Step 1（K = ℝ・ℂ の絶対値の性質）を、matrix_norm_triangle_inequality・matrix_norm_submultiplicativity が使うので主張にした。もとの Step 1 は K = ℝ の場合を ι_{ℝ→ℂ} で ℂ へ送って abs_basic_properties (6) から導いていたが、ここでは K = ℝ の場合を本文の実数の絶対値の主張（real_abs_of_product・real_abs_triangle_inequality・def_real_absolute_value）で示した。数学の内容（四つの性質が K = ℝ・ℂ で成り立つこと）は同じである。もとの Step 1 の非負性 |z| ≥ 0 は、引く箇所が無く、def_matrix_norm の |·| : K → ℝ_{≥0} が与えるので主張に入れなかった。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_real_finite_sequence_cauchy_schwarz",
+    kind: "claim",
+    title: { text: "有限列に対する Cauchy--Schwarz の不等式" },
+    labels: ["real_finite_sequence_cauchy_schwarz"],
+    statement: [
+      paragraph([
+        math(String.raw`m\in\mathbb{Z}_{\ge 1}`),
+        "、",
+        math(String.raw`u_1,\dots,u_m,v_1,\dots,v_m\in\mathbb{R}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`\left(\sum_{k=1}^{m}u_kv_k\right)^2
+\le \left(\sum_{k=1}^{m}u_k^2\right)\left(\sum_{k=1}^{m}v_k^2\right)`,
+      ),
+      paragraph(["が成り立つ。"]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`P:=\sum_k u_k^2,\ Q:=\sum_k v_k^2,\ R:=\sum_k u_kv_k`),
+        " とおく。",
+        math(String.raw`Q=0`),
+        " のときは非負数の有限和が ",
+        math(String.raw`0`),
+        " であることから各 ",
+        math(String.raw`v_k^2=0`),
+        " すなわち ",
+        math(String.raw`v_k=0`),
+        " となり ",
+        math(String.raw`R=0`),
+        " であるから ",
+        math(String.raw`R^2=0=PQ`),
+        "。",
+        math(String.raw`Q>0`),
+        " のときは、任意の ",
+        math(String.raw`t\in\mathbb{R}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+0
+&\le\sum_{k=1}^{m}(u_k-tv_k)^2
+&&(\because \text{実数の平方は非負であり、非負数の有限和は非負}) \\
+&= \sum_{k=1}^{m}\left(u_k^2-2tu_kv_k+t^2v_k^2\right)
+&&(\because \text{分配律}) \\
+&= P-2tR+t^2Q
+&&(\because P,\ Q,\ R \text{ の置き方と有限和の分解})
+\end{aligned}`,
+      ),
+      paragraph([
+        "であるから、",
+        math(String.raw`t:=R/Q`),
+        " とおくと",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+0
+&\le P-2\frac{R}{Q}R+\left(\frac{R}{Q}\right)^2Q
+&&(\because \text{上の不等式に } t=R/Q \text{ を代入した}) \\
+&= P-2\frac{R^2}{Q}+\frac{R^2}{Q}
+&&(\because Q>0 \text{ による約分}) \\
+&= P-\frac{R^2}{Q}
+&&(\because \text{同類項をまとめた})
+\end{aligned}`,
+      ),
+      paragraph(["となる。したがって"]),
+      displayMath(
+        String.raw`\begin{aligned}
+R^2
+&= \frac{R^2}{Q}\cdot Q
+&&(\because Q>0 \text{ と } \mathbb{R} \text{ の四則}) \\
+&\le P\cdot Q
+&&(\because \text{直前の } 0\le P-R^2/Q \text{ の移項による } R^2/Q\le P \text{ と、両辺に正の数 } Q \text{ を掛けても順序が保たれること})
+\end{aligned}`,
+      ),
+      paragraph([
+        "を得る。すなわち ",
+        math(String.raw`R^2\le PQ`),
+        "。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: matrix_norm_triangle_inequality の証明の中の Step 4（有限列に対する Cauchy--Schwarz の不等式）を、matrix_norm_triangle_inequality・matrix_norm_submultiplicativity・exp_converges が使うので主張にした。証明は Step 4 の段をそのまま写した。",
+      ],
+    },
+  },
+  {
     id: "linear_space_general_002c_claim_matrix_norm_triangle_inequality",
     kind: "claim",
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
@@ -7869,35 +8155,30 @@ W
         " の全体にわたるものとする。",
       ]),
       paragraph([
-        "Step 0: 補題（非負実数の平方の単調性）。",
+        "Step 0: 非負実数の平方の単調性。",
         math(String.raw`u,v\in\mathbb{R}_{\ge 0}`),
-        " について",
-      ]),
-      displayMath(String.raw`u\le v \iff u^2\le v^2`),
-      paragraph([
-        "が成り立つ。実際、", math(String.raw`u\le v`), " ならば",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-u^2&=u\cdot u &&(\because\ \text{平方の定義})\\
-&\le v\cdot u &&(\because\ u\le v,\ u\ge0)\\
-&\le v\cdot v &&(\because\ u\le v,\ v\ge0)\\
-&=v^2 &&(\because\ \text{平方の定義})
-\end{aligned}`),
-      paragraph([
-        "である。逆に ", math(String.raw`u>v\ (\ge 0)`), " ならば ",
-        math(String.raw`u>0`), " であり、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-u^2&=u\cdot u &&(\because\ \text{平方の定義})\\
-&>v\cdot u &&(\because\ u>v,\ u>0)\\
-&\ge v\cdot v &&(\because\ u>v,\ v\ge0)\\
-&=v^2 &&(\because\ \text{平方の定義})
-\end{aligned}`),
-      paragraph([
-        "であるから、対偶により ",
+        " について、",
+        math(String.raw`u\le v\Rightarrow u^2\le v^2`),
+        " は ",
+        ref("nonnegative_real_square_is_monotone"),
+        "、",
         math(String.raw`u^2\le v^2\Rightarrow u\le v`),
-        "。特に ",
-        math(String.raw`u^2=v^2\Rightarrow u=v`),
+        " は ",
+        ref("nonnegative_real_order_from_squares"),
+        " による。特に ",
+        math(String.raw`u^2=v^2`),
+        " ならば、",
+        math(String.raw`u^2\le v^2`),
+        " と ",
+        math(String.raw`v^2\le u^2`),
+        " にそれぞれ ",
+        ref("nonnegative_real_order_from_squares"),
+        " を当てて ",
+        math(String.raw`u\le v`),
+        " かつ ",
+        math(String.raw`v\le u`),
+        "、すなわち ",
+        math(String.raw`u=v`),
         "。",
       ]),
       paragraph([
@@ -7906,58 +8187,13 @@ u^2&=u\cdot u &&(\because\ \text{平方の定義})\\
         " について",
       ]),
       displayMath(
-        String.raw`|z|\ge 0, \qquad |zw|=|z|\,|w|, \qquad |z+w|\le|z|+|w|,
+        String.raw`|zw|=|z|\,|w|, \qquad |z+w|\le|z|+|w|,
 \qquad \left(|z|=0\iff z=0\right)`,
       ),
       paragraph([
-        "が成り立つ。",
-        math(String.raw`K=\mathbb{C}`),
-        " のときは ",
-        ref("abs_basic_properties"),
-        " (3)(4)(5) と ",
-        ref("def_abs_arg"),
-        "（値域が ",
-        math(String.raw`\mathbb{R}_{\ge 0}`),
-        "）による。",
-        math(String.raw`K=\mathbb{R}`),
-        " のときは、",
-        math(String.raw`x,y\in\mathbb{R}`),
-        " について ",
-        ref("inclusion_rr_to_cc"),
-        " の ",
-        math(String.raw`\iota_{\mathbb{R}\to\mathbb{C}}`),
-        " が和と積を保つこと（",
-        ref("real_inclusion_preserves_sum"),
-        "・",
-        ref("real_inclusion_preserves_product"),
-        " の ",
-        math(String.raw`r_{\mathbb{C}}`),
-        " は ",
-        ref("inclusion_rr_to_cc"),
-        " の略記 ",
-        math(String.raw`r_{\mathbb{C}}:=\iota_{\mathbb{R}\to\mathbb{C}}(r)`),
-        " である）",
-      ]),
-      displayMath(
-        String.raw`\iota_{\mathbb{R}\to\mathbb{C}}(x)+\iota_{\mathbb{R}\to\mathbb{C}}(y)
-= \iota_{\mathbb{R}\to\mathbb{C}}(x+y)
-\quad (\because\ \blkref{real_inclusion_preserves_sum}\ (a \to x,\ b \to y))`,
-      ),
-      displayMath(
-        String.raw`\iota_{\mathbb{R}\to\mathbb{C}}(x)\,\iota_{\mathbb{R}\to\mathbb{C}}(y)
-= \iota_{\mathbb{R}\to\mathbb{C}}(xy)
-\quad (\because\ \blkref{real_inclusion_preserves_product}\ (a \to x,\ b \to y))`,
-      ),
-      paragraph([
-        "と ",
-        ref("abs_basic_properties"),
-        " (6) を組み合わせて同じ 4 つの性質が従う。たとえば ",
-        math(String.raw`x,y\in\mathbb{R}`),
-        " について ",
-        math(String.raw`|x+y|=\left|\iota_{\mathbb{R}\to\mathbb{C}}(x+y)\right|
-=\left|\iota_{\mathbb{R}\to\mathbb{C}}(x)+\iota_{\mathbb{R}\to\mathbb{C}}(y)\right|
-\le\left|\iota_{\mathbb{R}\to\mathbb{C}}(x)\right|+\left|\iota_{\mathbb{R}\to\mathbb{C}}(y)\right|=|x|+|y|`),
-        " であり、乗法性・非負性・非退化性も同様である。",
+        "が成り立つ（",
+        ref("absolute_value_of_real_or_complex_basic_properties"),
+        " (1)(2)(3)）。",
       ]),
       paragraph([
         "Step 2: (1)。",
@@ -8028,67 +8264,9 @@ u^2&=u\cdot u &&(\because\ \text{平方の定義})\\
 \le \left(\sum_{k=1}^{m}u_k^2\right)\left(\sum_{k=1}^{m}v_k^2\right)`,
       ),
       paragraph([
-        "が成り立つ。実際 ",
-        math(String.raw`P:=\sum_k u_k^2,\ Q:=\sum_k v_k^2,\ R:=\sum_k u_kv_k`),
-        " とおく。",
-        math(String.raw`Q=0`),
-        " のときは非負数の有限和が ",
-        math(String.raw`0`),
-        " であることから各 ",
-        math(String.raw`v_k^2=0`),
-        " すなわち ",
-        math(String.raw`v_k=0`),
-        " となり ",
-        math(String.raw`R=0`),
-        " であるから ",
-        math(String.raw`R^2=0=PQ`),
-        "。",
-        math(String.raw`Q>0`),
-        " のときは、任意の ",
-        math(String.raw`t\in\mathbb{R}`),
-        " について",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-0
-&\le\sum_{k=1}^{m}(u_k-tv_k)^2
-&&(\because \text{実数の平方は非負であり、非負数の有限和は非負}) \\
-&= \sum_{k=1}^{m}\left(u_k^2-2tu_kv_k+t^2v_k^2\right)
-&&(\because \text{分配律}) \\
-&= P-2tR+t^2Q
-&&(\because P,\ Q,\ R \text{ の置き方と有限和の分解})
-\end{aligned}`,
-      ),
-      paragraph([
-        "であるから、",
-        math(String.raw`t:=R/Q`),
-        " とおくと",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-0
-&\le P-2\frac{R}{Q}R+\left(\frac{R}{Q}\right)^2Q
-&&(\because \text{上の不等式に } t=R/Q \text{ を代入した}) \\
-&= P-2\frac{R^2}{Q}+\frac{R^2}{Q}
-&&(\because Q>0 \text{ による約分}) \\
-&= P-\frac{R^2}{Q}
-&&(\because \text{同類項をまとめた})
-\end{aligned}`,
-      ),
-      paragraph(["となる。したがって"]),
-      displayMath(
-        String.raw`\begin{aligned}
-R^2
-&= \frac{R^2}{Q}\cdot Q
-&&(\because Q>0 \text{ と } \mathbb{R} \text{ の四則}) \\
-&\le P\cdot Q
-&&(\because \text{直前の } 0\le P-R^2/Q \text{ の移項による } R^2/Q\le P \text{ と、両辺に正の数 } Q \text{ を掛けても順序が保たれること})
-\end{aligned}`,
-      ),
-      paragraph([
-        "を得る。すなわち ",
-        math(String.raw`R^2\le PQ`),
-        "。",
+        "が成り立つ（",
+        ref("real_finite_sequence_cauchy_schwarz"),
+        "）。",
       ]),
       paragraph([
         "Step 5: (3)。Step 1 の三角不等式と Step 0 より、各 ",
@@ -8311,14 +8489,14 @@ R^2
         " で等号成立。",
         math(String.raw`m`),
         " で成り立つと仮定すると、",
-        ref("matrix_norm_triangle_inequality"),
-        " の Step 1（絶対値の三角不等式）より",
+        ref("absolute_value_of_real_or_complex_basic_properties"),
+        " (2)（絶対値の三角不等式）より",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \left|\sum_{k=1}^{m+1}z_k\right|
 &= \left|\left(\sum_{k=1}^{m}z_k\right)+z_{m+1}\right| \\
-&\le \left|\sum_{k=1}^{m}z_k\right|+|z_{m+1}| &&(\because\ \blkref{matrix_norm_triangle_inequality}\text{ の Step 1}) \\
+&\le \left|\sum_{k=1}^{m}z_k\right|+|z_{m+1}| &&(\because\ \blkref{absolute_value_of_real_or_complex_basic_properties}\ (2)) \\
 &\le \sum_{k=1}^{m}|z_k|+|z_{m+1}| &&(\because\ \text{帰納法の仮定}) \\
 &= \sum_{k=1}^{m+1}|z_k| &&(\because\ \text{有限和の末項の吸収})
 \end{aligned}`,
@@ -8327,8 +8505,8 @@ R^2
         "Step 2: 各成分の評価。",
         math(String.raw`1\le i,j\le n`),
         " を固定する。Step 1 と絶対値の乗法性（",
-        ref("matrix_norm_triangle_inequality"),
-        " の Step 1）より",
+        ref("absolute_value_of_real_or_complex_basic_properties"),
+        " (1)）より",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -8340,14 +8518,16 @@ R^2
       ),
       paragraph([
         "である。ここから、",
-        ref("matrix_norm_triangle_inequality"),
-        " の Step 0（非負実数の平方の単調性）と Step 4（Cauchy--Schwarz の不等式）により",
+        ref("nonnegative_real_square_is_monotone"),
+        "（非負実数の平方の単調性）と ",
+        ref("real_finite_sequence_cauchy_schwarz"),
+        "（Cauchy--Schwarz の不等式）により",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \left|(AB)_{ij}\right|^2
-&\le \left(\sum_{k=1}^{n}|a_{ik}|\,|b_{kj}|\right)^2 &&(\because\ \text{直前の評価と }\blkref{matrix_norm_triangle_inequality}\text{ の Step 0}) \\
-&\le \left(\sum_{k=1}^{n}|a_{ik}|^2\right)\left(\sum_{k=1}^{n}|b_{kj}|^2\right) &&(\because\ \blkref{matrix_norm_triangle_inequality}\text{ の Step 4 を } u_k=|a_{ik}|,\ v_k=|b_{kj}| \text{ として適用}) \\
+&\le \left(\sum_{k=1}^{n}|a_{ik}|\,|b_{kj}|\right)^2 &&(\because\ \text{直前の評価と }\blkref{nonnegative_real_square_is_monotone}) \\
+&\le \left(\sum_{k=1}^{n}|a_{ik}|^2\right)\left(\sum_{k=1}^{n}|b_{kj}|^2\right) &&(\because\ \blkref{real_finite_sequence_cauchy_schwarz}\text{ を } u_k=|a_{ik}|,\ v_k=|b_{kj}| \text{ として適用}) \\
 &= \left(\sum_{k=1}^{n}|a_{ik}|^2\right)\left(\sum_{l=1}^{n}|b_{lj}|^2\right) &&(\because\ \text{第 2 因子の和の添字の付け替え})
 \end{aligned}`,
       ),
@@ -8378,11 +8558,11 @@ R^2
         " かつ ",
         math(String.raw`\|A\|\cdot\|B\|\ge 0`),
         " であるから、",
-        ref("matrix_norm_triangle_inequality"),
-        " の Step 0 より",
+        ref("nonnegative_real_order_from_squares"),
+        " より",
       ]),
       displayMath(String.raw`\|AB\|\le\|A\|\cdot\|B\|
-\qquad(\because\ \blkref{matrix_norm_triangle_inequality}\text{ の Step 0 を Step 3 の平方の不等式へ適用})`),
+\qquad(\because\ \blkref{nonnegative_real_order_from_squares}\text{ を Step 3 の平方の不等式へ適用})`),
     ],
     conversion: {
       status: "converted",
@@ -8420,7 +8600,7 @@ R^2
     labels: ["matrix_norm_vector_bound"],
     lean: ["Ising2D.matrix_norm_vector_bound", "Ising2D.mul_vectorAsFirstColumn_apply", "Ising2D.norm_mul_vectorAsFirstColumn", "Ising2D.norm_vectorAsFirstColumn"],
     statement: [
-      paragraph(["行列と数ベクトルの積は ", ref("mat_mult"), "、零成分の絶対値は ", ref("matrix_norm_triangle_inequality"), " の証明冒頭、0 の項を落とす実数の有限和は ", ref("finite_sum_of_real_numbers_with_single_nonzero_term"), "、積のノルムの評価は ", ref("matrix_norm_submultiplicativity"), " による。"]),
+      paragraph(["行列と数ベクトルの積は ", ref("mat_mult"), "、零成分の絶対値は ", ref("def_real_absolute_value"), "（", math(String.raw`K=\mathbb{R}`), "）と ", ref("abs_basic_properties"), " (3)（", math(String.raw`K=\mathbb{C}`), "）、0 の項を落とす実数の有限和は ", ref("finite_sum_of_real_numbers_with_single_nonzero_term"), "、積のノルムの評価は ", ref("matrix_norm_submultiplicativity"), " による。"]),
       paragraph([
         math(String.raw`K := \mathbb{R}`),
         " または ",
@@ -8541,7 +8721,7 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
 &=\left|0\right|^2
 &&(\because\ \text{上の}\ (AW)_{ij}=0)\\
 &=0^2
-&&(\because\ \blkref{matrix_norm_triangle_inequality}\ \text{の証明の Step 1 の}\ |z|=0 \iff z=0\ (z \to 0))\\
+&&(\because\ K=\mathbb{R}\ \text{なら}\ \blkref{def_real_absolute_value}\ \text{の}\ q \geq 0\ \text{の場合}\ (q \to 0)\text{、}K=\mathbb{C}\ \text{なら}\ \blkref{abs_basic_properties}\ (3)\ (z \to 0_{\mathbb{C}}))\\
 &=0\cdot 0
 &&(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0))\\
 &=0
@@ -8553,7 +8733,7 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
 &=\left|0\right|^2
 &&(\because\ W\ \text{の第 2 列以降の定め方})\\
 &=0^2
-&&(\because\ \blkref{matrix_norm_triangle_inequality}\ \text{の証明の Step 1 の}\ |z|=0 \iff z=0\ (z \to 0))\\
+&&(\because\ K=\mathbb{R}\ \text{なら}\ \blkref{def_real_absolute_value}\ \text{の}\ q \geq 0\ \text{の場合}\ (q \to 0)\text{、}K=\mathbb{C}\ \text{なら}\ \blkref{abs_basic_properties}\ (3)\ (z \to 0_{\mathbb{C}}))\\
 &=0\cdot 0
 &&(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0))\\
 &=0
@@ -8714,8 +8894,8 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
         "、",
         math(String.raw`\|A\|\ge 0`),
         " であるから ",
-        ref("matrix_norm_triangle_inequality"),
-        " の Step 0 より ",
+        ref("nonnegative_real_order_from_squares"),
+        " より ",
         "次の一段を得る。",
       ]),
       displayMath(String.raw`|a_{ij}|\le\|A\|
@@ -8748,8 +8928,8 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
         "最後の等号は実数の絶対値の定義 ",
         math(String.raw`|x|\in\{x,-x\}`),
         " による。",
-        ref("matrix_norm_triangle_inequality"),
-        " の Step 0 より ",
+        ref("nonnegative_real_order_from_squares"),
+        " より ",
         math(String.raw`|x|\le|z|`),
         "、同様に ",
         math(String.raw`|y|\le|z|`),
@@ -8811,8 +8991,10 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
         " なる ",
         math(String.raw`N`),
         " 以降で ",
-        ref("matrix_norm_triangle_inequality"),
-        " の Step 0 より ",
+        ref("nonnegative_real_square_is_monotone"),
+        " の対偶（",
+        math(String.raw`u \to \varepsilon,\ v \to u_N`),
+        "）より ",
         math(String.raw`u_N<\varepsilon`),
         "）。",
       ]),

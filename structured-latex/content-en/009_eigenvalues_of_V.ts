@@ -299,12 +299,42 @@ export default defineBlocks([
   },
 
   {
+    id: "eigenvalues_of_V_003_definition_matrix_image",
+    kind: "definition",
+    title: { text: "The image of a matrix" },
+    labels: ["def_matrix_image"],
+    lean: ["Ising2D.matImage"],
+    statement: [
+      paragraph([
+        "The product of a matrix and a column vector is that of ", ref("mat_mult"), " (a column vector is a matrix with ", math(String.raw`n`), " rows and 1 column).",
+      ]),
+      paragraph([
+        "For ",
+        math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
+        " and ",
+        math(String.raw`Q \in \mathrm{Mat}(n,\mathbb{C})`),
+        ", we define the image of ",
+        math(String.raw`Q`),
+        " by",
+      ]),
+      displayMath(String.raw`\mathrm{im}\,Q := \{Qx \mid x \in \mathbb{C}^n\} \subseteq \mathbb{C}^n`),
+      paragraph(["."]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 trace_of_idempotent の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+
+  {
     id: "eigenvalues_of_V_003_claim_trace_of_idempotent",
     kind: "claim",
     origin: { path: SRC, ordinal: 5 },
     title: { text: "The trace of an idempotent matrix is the dimension of its image" },
     labels: ["trace_of_idempotent"],
-    lean: ["Ising2D.trace_of_idempotent", "Ising2D.matImage", "Ising2D.isCompl_range_ker_of_idempotent", "Ising2D.idempotent_sq_eq_mul_self", "Ising2D.idempotent_decomposition_apply", "Ising2D.idempotent_mulVec_of_eq_mulVec", "Ising2D.idempotent_mul_columns_eq", "Ising2D.idempotent_mul_self_of_sq", "Ising2D.idempotent_decomposition", "Ising2D.idempotent_sub_mem_ker", "Ising2D.idempotent_range_inter_ker_eq_zero", "Ising2D.idempotentAdaptedBasis_mem_range", "Ising2D.idempotentAdaptedBasis_mem_ker"],
+    lean: ["Ising2D.trace_of_idempotent", "Ising2D.isCompl_range_ker_of_idempotent", "Ising2D.idempotent_sq_eq_mul_self", "Ising2D.idempotent_decomposition_apply", "Ising2D.idempotent_mulVec_of_eq_mulVec", "Ising2D.idempotent_mul_columns_eq", "Ising2D.idempotent_mul_self_of_sq", "Ising2D.idempotent_decomposition", "Ising2D.idempotent_sub_mem_ker", "Ising2D.idempotent_range_inter_ker_eq_zero", "Ising2D.idempotentAdaptedBasis_mem_range", "Ising2D.idempotentAdaptedBasis_mem_ker"],
     statement: [
       paragraph([
         "The trace is that of ", ref("def_trace"), ", the matrix product is that of ", ref("mat_mult"), ", the matrix power ",
@@ -325,7 +355,11 @@ export default defineBlocks([
 \mathrm{tr}(Q) = \dim_{\mathbb{C}} \mathrm{im}\,Q`),
       paragraph([
         "hold. Here ",
-        math(String.raw`\mathrm{im}\,Q := \{Qx \mid x \in \mathbb{C}^n\}`),
+        math(String.raw`\mathrm{im}\,Q`),
+        " is the image of ",
+        math(String.raw`Q`),
+        " from ",
+        ref("def_matrix_image"),
         " and ",
         math(String.raw`\ker Q := \{x \in \mathbb{C}^n \mid Qx = 0\}`),
         ". The natural number ",
@@ -400,6 +434,8 @@ Q^2
         math(String.raw`Qx \in \mathrm{im}\,Q`),
         " (by the definition of ",
         math(String.raw`\mathrm{im}\,Q`),
+        " in ",
+        ref("def_matrix_image"),
         "). That ",
         math(String.raw`x - Qx \in \ker Q`),
         " follows from the following computation.",
@@ -424,7 +460,11 @@ Q(x - Qx)
         math(String.raw`x \in \mathbb{C}^n`),
         " with ",
         math(String.raw`y = Qx`),
-        ", and",
+        " (by the definition of ",
+        math(String.raw`\mathrm{im}\,Q`),
+        " in ",
+        ref("def_matrix_image"),
+        "), and",
       ]),
       displayMath(String.raw`\begin{aligned}
 y
@@ -469,7 +509,11 @@ y
         math(String.raw`x_j \in \mathbb{C}^n`),
         " with ",
         math(String.raw`v_j = Qx_j`),
-        ", and",
+        " (by the definition of ",
+        math(String.raw`\mathrm{im}\,Q`),
+        " in ",
+        ref("def_matrix_image"),
+        "), and",
       ]),
       displayMath(String.raw`\begin{aligned}
 Qv_j

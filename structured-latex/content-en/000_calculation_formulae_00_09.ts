@@ -864,21 +864,117 @@ y^2>x\ \land\ x>0
     },
   },
   {
-    id: "calc_formulae_005_matrix_conjugation",
-    kind: "theorem",
-    origin: { path: "_old/typst/parts/000_計算公式/005_theorem_行列の共役.typ", ordinal: 6 },
-    title: { text: "Conjugation of matrices" },
-    labels: ["mat_conj"],
-    lean: ["Ising2D.conj_add_matrix", "Ising2D.conj_smul_matrix", "Ising2D.conj_add_tensorPow", "Ising2D.conj_smul_tensorPow"],
+    id: "calc_formulae_claim_inverse_of_matrix_is_unique",
+    kind: "claim",
+    title: { text: "A left inverse and a right inverse of a matrix are equal" },
+    labels: ["inverse_of_matrix_is_unique"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
+        " and ",
+        math(String.raw`g, h, k \in \mathrm{Mat}(n,\mathbb{C})`),
+        ", let ",
+        math(String.raw`I := I_{\mathrm{Mat}(n,\mathbb{C})}`),
+        " be the identity matrix of ",
+        ref("def_identity_matrix"),
+        ", and let the product be that of ",
+        ref("mat_mult"),
+        ". If ",
+        math(String.raw`hg = I`),
+        " and ",
+        math(String.raw`gk = I`),
+        ", then ",
+        math(String.raw`h = k`),
+        ".",
+      ]),
+    ],
+    proof: [
+      displayMath(String.raw`\begin{aligned}
+h &= hI
+&&\bigl(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\bigr)\\
+&= h(gk)
+&&\bigl(\because\ gk = I\bigr)\\
+&= (hg)k
+&&\bigl(\because\ \blkref{mat_mult_associative}\bigr)\\
+&= Ik
+&&\bigl(\because\ hg = I\bigr)\\
+&= k
+&&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\bigr)
+\end{aligned}`),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 行列の正則と逆行列を定義のブロック def_invertible_matrix で定めるとき、逆行列がただ一つに定まることの根拠として置いた。" +
+          "それまでは、主張 conjugation_is_ring_homomorphism の主張の中と、定義 def_ad_X_matrix の (2) の中で、正則の意味をそれぞれ書いていた。数値検証: sagemath/check/inverse_of_matrix_is_unique/。",
+      ],
+    },
+  },
+  {
+    id: "calc_formulae_definition_invertible_matrix",
+    kind: "definition",
+    title: { text: "Definition of invertible matrices and the inverse matrix" },
+    labels: ["def_invertible_matrix"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
+        ", let ",
+        math(String.raw`I := I_{\mathrm{Mat}(n,\mathbb{C})}`),
+        " be the identity matrix of ",
+        ref("def_identity_matrix"),
+        ", and let the product be that of ",
+        ref("mat_mult"),
+        ". A matrix ",
+        math(String.raw`g \in \mathrm{Mat}(n,\mathbb{C})`),
+        " is said to be invertible when",
+      ]),
+      displayMath(String.raw`gh = I \ \text{ and } \ hg = I`),
+      paragraph([
+        "holds for some ",
+        math(String.raw`h \in \mathrm{Mat}(n,\mathbb{C})`),
+        ". For invertible ",
+        math("g"),
+        ", this ",
+        math("h"),
+        " is unique by ",
+        ref("inverse_of_matrix_is_unique"),
+        ". It is called the inverse matrix of ",
+        math("g"),
+        " and written ",
+        math(String.raw`g^{-1}`),
+        ". The set of all invertible matrices is written ",
+        math(String.raw`(\mathrm{Mat}(n,\mathbb{C}))^\times`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 正則と逆行列の意味は、主張 conjugation_is_ring_homomorphism の主張の中と定義 def_ad_X_matrix の (2) の中にだけ書かれ、" +
+          "def_matrix_conjugation・mat_conj などは出どころを引かずに使っていた。ほかのブロックも使う用語なので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "calc_formulae_005_definition_matrix_conjugation",
+    kind: "definition",
+    title: { text: "Definition of the conjugation map of matrices" },
+    labels: ["def_matrix_conjugation"],
     statement: [
       paragraph([
         "Let ",
         math("n\\in\\mathbb{Z}_{\\geq 1}"),
         ", ",
-        math("A,B\\in\\operatorname{Mat}(n,\\mathbb{C})"),
+        math("B\\in\\operatorname{Mat}(n,\\mathbb{C})"),
         ", and let ",
         math("B"),
-        " be invertible.",
+        " be invertible in the sense of ",
+        ref("def_invertible_matrix"),
+        ", with inverse matrix ",
+        math("B^{-1}"),
+        ".",
       ]),
       paragraph([
         "For each element ",
@@ -891,7 +987,38 @@ y^2>x\ \land\ x>0
         math("BAB^{-1}"),
         " is read as ",
         math("(BA)B^{-1}"),
-        "). Then ",
+        "). This determines a map ",
+        math("T_B:\\operatorname{Mat}(n,\\mathbb{C})\\to\\operatorname{Mat}(n,\\mathbb{C})"),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: ["2026-12-13: 主張 mat_conj の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"],
+    },
+  },
+  {
+    id: "calc_formulae_005_matrix_conjugation",
+    kind: "theorem",
+    origin: { path: "_old/typst/parts/000_計算公式/005_theorem_行列の共役.typ", ordinal: 6 },
+    title: { text: "Conjugation of matrices" },
+    labels: ["mat_conj"],
+    lean: ["Ising2D.conj_add_matrix", "Ising2D.conj_smul_matrix", "Ising2D.conj_add_tensorPow", "Ising2D.conj_smul_tensorPow"],
+    statement: [
+      paragraph([
+        "Let ",
+        math("n\\in\\mathbb{Z}_{\\geq 1}"),
+        ", ",
+        math("A,B\\in\\operatorname{Mat}(n,\\mathbb{C})"),
+        ", let ",
+        math("B"),
+        " be invertible in the sense of ",
+        ref("def_invertible_matrix"),
+        ", and let ",
+        math("T_B"),
+        " be the conjugation map of ",
+        ref("def_matrix_conjugation"),
+        ". Then ",
         math("T_B"),
         " preserves sums and scalar multiples. That is,",
       ]),
@@ -916,13 +1043,13 @@ T_B(\alpha A)=\alpha\,T_B(A)
       displayMath(String.raw`\begin{aligned}
 T_B(A+C)
 &=\bigl(B(A+C)\bigr)B^{-1}
-&&(\because\ T_B\ \text{as defined})\\
+&&(\because\ \blkref{def_matrix_conjugation}\ \text{:}\ T_B\ \text{as defined there})\\
 &=(BA+BC)B^{-1}
 &&(\because\ \blkref{mat_mult_distributes_over_sum_in_right_factor})\\
 &=(BA)B^{-1}+(BC)B^{-1}
 &&(\because\ \blkref{mat_mult_distributes_over_sum_in_left_factor})\\
 &=T_B(A)+T_B(C)
-&&(\because\ T_B\ \text{as defined, applied at 2 places simultaneously})
+&&(\because\ \blkref{def_matrix_conjugation}\ \text{:}\ T_B\ \text{as defined there, applied at 2 places simultaneously})
 \end{aligned}`),
       paragraph([
         "holds. Second, scalar multiples are preserved. For ",
@@ -934,13 +1061,13 @@ T_B(A+C)
       displayMath(String.raw`\begin{aligned}
 T_B(\alpha A)
 &=\bigl(B(\alpha A)\bigr)B^{-1}
-&&(\because\ T_B\ \text{as defined})\\
+&&(\because\ \blkref{def_matrix_conjugation}\ \text{:}\ T_B\ \text{as defined there})\\
 &=\bigl(\alpha(BA)\bigr)B^{-1}
 &&(\because\ \blkref{scalar_multiple_factors_out_of_right_factor})\\
 &=\alpha\bigl((BA)B^{-1}\bigr)
 &&(\because\ \blkref{scalar_multiple_factors_out_of_left_factor})\\
 &=\alpha\,T_B(A)
-&&(\because\ T_B\ \text{as defined})
+&&(\because\ \blkref{def_matrix_conjugation}\ \text{:}\ T_B\ \text{as defined there})
 \end{aligned}`),
       paragraph([
         "holds. From the above, ",
@@ -975,10 +1102,12 @@ T_B(\alpha A)
         math(String.raw`n, r \in \mathbb{Z}_{\geq 1}`),
         ", let ",
         math(String.raw`B \in \operatorname{Mat}(n,\mathbb{C})`),
-        " be invertible, and let ",
+        " be invertible in the sense of ",
+        ref("def_invertible_matrix"),
+        ", and let ",
         math(String.raw`T_B`),
         " be the conjugation map of ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         ". For ",
         math(String.raw`X_1,\dots,X_r \in \operatorname{Mat}(n,\mathbb{C})`),
         ", the finite sum is that of ",
@@ -1037,10 +1166,12 @@ T_B\Bigl(\sum_{j=1}^{r+1} X_j\Bigr)
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
         ", let ",
         math(String.raw`B \in \operatorname{Mat}(n,\mathbb{C})`),
-        " be invertible, and let ",
+        " be invertible in the sense of ",
+        ref("def_invertible_matrix"),
+        ", and let ",
         math(String.raw`T_B`),
         " be the conjugation map of ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         ". For ",
         math(String.raw`W \in \operatorname{Mat}(n,\mathbb{C})`),
         ", negation is that of ",
@@ -1061,13 +1192,13 @@ T_B\Bigl(\sum_{j=1}^{r+1} X_j\Bigr)
       displayMath(String.raw`\begin{aligned}
 T_B(-W)
 &=\bigl(B(-W)\bigr)B^{-1}
-&&(\because\ \blkref{mat_conj}\ \text{, the definition of}\ T_B\ \text{})\\
+&&(\because\ \blkref{def_matrix_conjugation}\ \text{, the definition of}\ T_B\ \text{})\\
 &=\bigl(-(BW)\bigr)B^{-1}
 &&(\because\ \blkref{negation_factors_out_of_right_factor})\\
 &=-\bigl((BW)B^{-1}\bigr)
 &&(\because\ \blkref{negation_factors_out_of_left_factor})\\
 &=-\,T_B(W)
-&&(\because\ \blkref{mat_conj}\ \text{, the definition of}\ T_B\ \text{})
+&&(\because\ \blkref{def_matrix_conjugation}\ \text{, the definition of}\ T_B\ \text{})
 \end{aligned}`),
     ],
     conversion: {
@@ -1089,10 +1220,12 @@ T_B(-W)
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
         ", let ",
         math(String.raw`B \in \operatorname{Mat}(n,\mathbb{C})`),
-        " be invertible, and let ",
+        " be invertible in the sense of ",
+        ref("def_invertible_matrix"),
+        ", and let ",
         math(String.raw`T_B`),
         " be the conjugation map of ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         ". For ",
         math(String.raw`X, W \in \operatorname{Mat}(n,\mathbb{C})`),
         ", the difference is that of ",
@@ -1674,9 +1807,7 @@ T_B(X - W)
       paragraph([
         "Fix ",
         math(String.raw`a \in \mathbb{Z}`),
-        ". As in the proof of ",
-        ref("inclusion_zz_to_rr_preserves_sum"),
-        ", we prove the claim for ",
+        ". We prove the claim for ",
         math(String.raw`b = 0_{\mathbb{Z}}`),
         ", and show that if it holds for ",
         math(String.raw`b`),

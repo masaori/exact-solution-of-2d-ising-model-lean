@@ -747,8 +747,8 @@ w
         ". The definitions and claims applied below with this number of rows and columns (the set of matrices, matrices with all entries real, the transpose) assume that the number of rows and columns is an integer at least 1, and this satisfies that assumption.",
       ]),
       paragraph([
-        "By the expression obtained in the proof of ",
-        ref("epsilon_square_and_eigenvalues"),
+        "By ",
+        ref("global_spin_flip_kronecker_form"),
         ", ",
         math(String.raw`\varepsilon = \sigma^x\boxtimes\cdots\boxtimes\sigma^x`),
         " (",
@@ -771,13 +771,13 @@ w
         String.raw`\begin{aligned}
 \varepsilon^\top
 &=\left(\sigma^x\boxtimes\cdots\boxtimes\sigma^x\right)^\top
-  \quad (\because \blkref{epsilon_square_and_eigenvalues}\ \text{: the expression obtained in its proof})\\
+  \quad (\because \blkref{global_spin_flip_kronecker_form})\\
 &=(\sigma^x)^\top\boxtimes\cdots\boxtimes(\sigma^x)^\top
   \quad (\because \blkref{kronecker_transpose})\\
 &=\sigma^x\boxtimes\cdots\boxtimes\sigma^x
   \quad (\because \blkref{transpose_of_pauli_x}\ \text{applied to each factor simultaneously})\\
 &=\varepsilon
-  \quad (\because \blkref{epsilon_square_and_eigenvalues}\ \text{: the expression obtained in its proof}).
+  \quad (\because \blkref{global_spin_flip_kronecker_form}\ \text{from right to left}).
 \end{aligned}`,
       ),
     ],
@@ -787,6 +787,7 @@ w
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。旧 <sector_decomposition_of_rayleigh_sup> の証明の中にあった ε^⊤ = ε の導出を、最終定理が引く独立した主張として取り出した。",
         "2026-11-03（Lean の通しの証明のゴールラインの確認）: 成分の実性を「σ^x の成分は 0 または 1」「クロネッカー積の成分は各因子の成分の積」と名前だけで述べていたのを、epsilon_square_and_eigenvalues の証明の表示と pauli_x_has_real_entries・kronecker_of_real_entry_matrices_has_real_entries を引く形にした。転置の鎖の (σ^x)^⊤ = σ^x の段の根拠を pauli_matrix_products の成分表示から transpose_of_pauli_x に替えた。主張は変えていない。",
         "2026-12-11（Lean の具体版の行列の定義に本文の前提を持たせる点検）: 行や列の数を 2^{M_col} として引く定義と主張（行列の全体、成分がすべて実数であること、転置）は、行や列の数が ℤ_{≥1} の元であることを前提にするのに、本文はその前提を満たす根拠を引いていなかった（仮定の抜け）。証明の冒頭に、行列の大きさ 2^{M_col} が def_power_of_integer の整数の冪 2_ℤ^{M_col} で、power_of_two_in_integers_is_at_least_one より ℤ_{≥1} の元であることを書いた。主張は変えていない。",
+        "2026-12-13: ε = σ^x⊠⋯⊠σ^x の根拠を、epsilon_square_and_eigenvalues の証明の中の表示（ほかの証明の中の事実は根拠にならない）から、その表示を結論とする主張 global_spin_flip_kronecker_form に替えた。主張は変えていない。",
       ],
     },
   },
@@ -972,13 +973,31 @@ w
         math(String.raw`\varepsilon^2`),
         " of ",
         ref("epsilon_square_and_eigenvalues"),
-        " denotes the product ",
+        " is the power of ",
+        ref("def_exp"),
+        " (1) (",
+        math(String.raw`K = \mathbb{C},\ A \to \varepsilon`),
+        "), so for the product ",
         math(String.raw`\varepsilon\varepsilon`),
         " (",
         ref("mat_mult"),
-        ") (the first line of the chain in its proof), so ",
-        math(String.raw`\varepsilon\varepsilon = I_{\mathrm{Mat}(d,\mathbb{C})}`),
-        ". In particular, ",
+        ") we have",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\varepsilon\varepsilon
+&= \bigl(I_{\mathrm{Mat}(d,\mathbb{C})}\,\varepsilon\bigr)\varepsilon
+  &&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\ (m, n \to d,\ A \to \varepsilon)\ \text{from the right-hand side to the left-hand side}\bigr)\\
+&= \bigl(\varepsilon^0\varepsilon\bigr)\varepsilon
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{: }\ A^0 := I\ (K = \mathbb{C},\ A \to \varepsilon)\ \text{from the right-hand side to the left-hand side}\bigr)\\
+&= \varepsilon^1\varepsilon
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{: }\ A^{m+1} := A^m A\ (K = \mathbb{C},\ A \to \varepsilon,\ m \to 0)\ \text{from the right-hand side to the left-hand side}\bigr)\\
+&= \varepsilon^2
+  &&\bigl(\because\ \blkref{def_exp}\ (1)\ \text{: }\ A^{m+1} := A^m A\ (K = \mathbb{C},\ A \to \varepsilon,\ m \to 1)\ \text{from the right-hand side to the left-hand side}\bigr)\\
+&= I_{\mathrm{Mat}(d,\mathbb{C})}
+  &&\bigl(\because\ \blkref{epsilon_square_and_eigenvalues}\bigr)
+\end{aligned}`),
+      paragraph([
+        "In particular, ",
         math(String.raw`I_{\mathrm{Mat}(d,\mathbb{C})} = \varepsilon\varepsilon \in \mathrm{Mat}^{\mathrm{re}}(d,d,\mathbb{C})`),
         " (",
         ref("product_of_real_entry_matrices_has_real_entries"),
@@ -1005,6 +1024,7 @@ w
       notes: [
         "2026-11-06（Lean の通しの証明のゴールラインの確認）: 原文（Typst）に対応ブロックは無い。c_between_Lambda_half_and_twice_Lambda_half の Step 2 は実数のベクトル u に複素行列 ε を掛け、ε^2 = I（epsilon_square_and_eigenvalues は複素行列 ε についての主張）で ε(εu) = u としていた。この同一視を def_epsilon_real の ε_ℝ で書き直すために、ε_ℝ と自身の積が実数の単位行列であることを示す主張として足した。冪 (ε_ℝ)^2 ではなく積で述べたのは、Step 2 が使う ε_ℝ(ε_ℝu) = u へ real_matrix_vector_product_is_associative だけで渡せるようにするため（冪の形だと実数の行列どうしの積の左単位が別に要る）。ϱ(I) = I_ℝ の段は trace_of_W_power_via_W_real と同じ経路（real_matrix_of_real_entry_matrix_preserves_power の q → 0）である。数値検証: sagemath/check/epsilon_real_square_is_identity/。",
         "2026-12-11（Lean の具体版の行列の定義に本文の前提を持たせる点検）: 証明の冒頭の略記 d := 2^{M_col} は、d を行や列の数として引く定義と主張（成分が実数の行列の全体 Mat^re(d,d,ℂ)、def_real_matrix_of_real_entry_matrix、real_matrix_of_real_entry_matrix_preserves_product・real_matrix_of_real_entry_matrix_preserves_power）の前提 d ∈ ℤ_{≥1} を満たす根拠を引いていなかった（仮定の抜け）。d := 2_ℤ^{M_col} ∈ ℤ_{≥1}（def_power_of_integer の冪。power_of_two_in_integers_is_at_least_one より ℤ_{≥1} の元）と書いた。値と主張は変えていない。",
+        "2026-12-13: epsilon_square_and_eigenvalues の ε^2 を積 εε と読む根拠を、その証明の鎖の 1 行目（ほかの証明の中の読みは根拠にならない）から、冪を定める def_exp (1) の A^0 := I・A^{m+1} := A^m A と identity_matrix_is_left_unit_of_mat_mult の鎖に替えた。値と主張は変えていない。",
       ],
     },
   },
@@ -2278,15 +2298,15 @@ b_+ := \iota^{2}(a_+) \in \mathbb{C}^2`,
         math(String.raw`M_{\mathrm{col}}`),
         " factors). Using ",
         math(String.raw`\varepsilon = \sigma^x\boxtimes\cdots\boxtimes\sigma^x`),
-        " obtained in the proof of ",
-        ref("epsilon_square_and_eigenvalues"),
+        " of ",
+        ref("global_spin_flip_kronecker_form"),
         ",",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \varepsilon\,\iota^{2^{M_{\mathrm{col}}}}\!\left(x^{(+)}\right)
 &= \left(\sigma^x\boxtimes\cdots\boxtimes\sigma^x\right)\iota^{2^{M_{\mathrm{col}}}}\!\left(x^{(+)}\right)
-   \quad (\because \blkref{epsilon_square_and_eigenvalues}\ \text{: the expression obtained in its proof}) \\
+   \quad (\because \blkref{global_spin_flip_kronecker_form}) \\
 &= \left(\sigma^x\boxtimes\cdots\boxtimes\sigma^x\right)\left(b_+\boxtimes\cdots\boxtimes b_+\right)
    \quad (\because \iota^{2^{M_{\mathrm{col}}}}\!\left(x^{(+)}\right) = b_+\boxtimes\cdots\boxtimes b_+) \\
 &= \left(\sigma^xb_+\right)\boxtimes\cdots\boxtimes\left(\sigma^xb_+\right)
@@ -2546,6 +2566,7 @@ b_+ := \iota^{2}(a_+) \in \mathbb{C}^2`,
       notes: [
         "2026-09-05 の分割で、上限のセクター分解のブロックから、セクターごとの上限の定義とその整合性（値の集合が空でなく上に有界であること）を独立させた。式変形と根拠は分割前と同じである。",
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。ε のクロネッカー積表示の参照先を <epsilon_square_and_eigenvalues> の証明に直し（旧参照 <def_eigenspaces_of_epsilon> にはこの表示が無い）、ε x^{(+)} = x^{(+)} とノルムの計算を一行一等号の鎖に開いた。",
+        "2026-12-13: ε = σ^x⊠⋯⊠σ^x の参照先を、epsilon_square_and_eigenvalues の証明の中の表示（ほかの証明の中の事実は根拠にならない）から、その表示を結論とする主張 global_spin_flip_kronecker_form に替えた。定めた値は変えていない。",
         "2026-11-06（Lean の通しの証明のゴールラインの確認）: 𝓡_+ の値 x^⊤Wx は複素行列 W の二次形式で、def_rayleigh_sup の 𝓡（W_ℝ の実数の二次形式 def_real_bilinear_value）と式が違い、𝓡_+ ⊆ 𝓡 も c_+(M_col) が実数の上限であることも型が合っていなかった。𝓡_+ の値を def_W_real の W_ℝ の x^⊤W_ℝx（def_real_bilinear_value）にし、有界性の評価の和を Σ_iΣ_j|(W_ℝ)_ij| に、空でないことの元を (x^{(+)})^⊤W_ℝx^{(+)} にした。値は不変（W_ℝ の成分の包含が W の成分）。",
         "2026-11-06（Lean の通しの証明のゴールラインの確認）: 𝓡_+ の条件 x ∈ 𝓕^{(+)} ∩ ℝ^{2^{M_col}} は実数のベクトルを複素数のベクトルの集合 𝓕^{(+)} の元とみなす同一視だったので、def_epsilon_real の ε_ℝ で x ∈ ℝ^{2^{M_col}}、ε_ℝx = x と述べ直した（epsilon_real_fixed_vector_iff_inclusion_in_even_eigenvectors で ι(x) ∈ 𝓕^{(+)} と同値）。a_+ を ℝ^2 の元、x^{(+)} を成分 Π_k (a_+)_{i_k}（実数の有限積）で定め、def_kronecker (1) が複素数のベクトルのクロネッカー積だけを定めるので、b_+ := ι^2(a_+) を置いて ι(x^{(+)}) = b_+⊠⋯⊠b_+ を成分の 5 行の鎖（real_inclusion_preserves_finite_product を引く）で示し、ει(x^{(+)}) = ι(x^{(+)}) の鎖を b_+ で書き、epsilon_real_fixed_vector_iff_inclusion_in_even_eigenvectors で ε_ℝx^{(+)} = x^{(+)} へ戻した。σ^x b_+ = b_+ を 3 行の鎖に開いた。M_col ∈ ℤ_{≥1} を明記した。ノルムの鎖と上限の存在は不変。",
         "2026-11-08（Lean の通しの証明のゴールラインの確認）: x^{(+)} の各成分の値を「(a_+)_{i_k} = 1/√2 なので (1/√2)^{M_col} = 2^{-M_col/2}」という散文の 1 文から、x^{(+)} の定義 → a_+ の定義 → finite_product_of_constant_real_is_power の 3 行の鎖にした。値の書き方を (1/√2)^{M_col} に揃え、本文に定義の無い 2^{-M_col/2}（実数の非整数の冪）を消した（ノルムの鎖の 1 行目もこの値で書いた）。ノルムの鎖の 2・3 行目は内容を変えていない。",
@@ -3864,13 +3885,23 @@ Z_j^*
         math(String.raw`\mu`),
         " and ",
         math(String.raw`\nu`),
-        "). Applying Step 1 of the proof of ",
-        ref("diagonalization_check_P_D"),
+        "). Applying ",
+        ref("def_check_P_mu"),
         " to ",
         math(String.raw`\mu`),
         " and to ",
         math(String.raw`\nu \in \check{\mathcal{M}}`),
-        " (seen in (2)), we have ",
+        " (seen in (2)), the denominators ",
+        math(String.raw`2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}`),
+        ", ",
+        math(String.raw`\bigl(2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}\bigr)\,\gamma_2(-\tilde\theta_\mu)`),
+        ", ",
+        math(String.raw`\bigl(2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}\bigr)\,\gamma_2(-\tilde\theta_\nu)`),
+        ", which that definition shows to belong to ",
+        math(String.raw`\mathbb{C}^{\times}`),
+        ", are ",
+        math(String.raw`u,\ d_\mu,\ d_\nu`),
+        " respectively, so ",
         math(String.raw`u,\ d_\mu,\ d_\nu \in \mathbb{C}^{\times}`),
         " (",
         ref("multiplicative_group_of_cc"),
@@ -4168,7 +4199,7 @@ t^{-1}
         "For ",
         math(String.raw`\check{Q}_\epsilon = \prod_{\mu=1}^{M_{\mathrm{col}}}R_\mu^{(\epsilon_\mu)}`),
         " of ",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         " (",
         math(String.raw`R_\mu^{(1)} = \check{n}_\mu`),
         ", ",
@@ -4183,7 +4214,7 @@ t^{-1}
         String.raw`\begin{aligned}
 \check{Q}_\epsilon^*
 &= \left(R_1^{(\epsilon_1)}\cdots R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}\right)^*
-&&\left(\because\ \blkref{check_joint_eigenspace_decomposition}\right)\\
+&&\left(\because\ \blkref{def_check_Q_epsilon}\right)\\
 &= \left(R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}\right)^*\cdots\left(R_1^{(\epsilon_1)}\right)^*
 &&\left(\because\ \blkref{star_preserves_norm_and_limits}\text{ (1): }(XW)^*=W^*X^*\text{ applied repeatedly}\right)\\
 &= R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}\cdots R_1^{(\epsilon_1)}
@@ -4191,7 +4222,7 @@ t^{-1}
 &= R_1^{(\epsilon_1)}\cdots R_{M_{\mathrm{col}}}^{(\epsilon_{M_{\mathrm{col}}})}
 &&\left(\because\ \text{commutativity of the factors: }\blkref{check_number_operators_commute}\text{ (2): }\check n_\mu\check n_\nu=\check n_\nu\check n_\mu\text{, and by distributivity }(I-\check n_\mu)\check n_\nu=\check n_\nu(I-\check n_\mu)\text{, etc.}\right)\\
 &= \check{Q}_\epsilon
-&&\left(\because\ \blkref{check_joint_eigenspace_decomposition}\right)
+&&\left(\because\ \blkref{def_check_Q_epsilon}\right)
 \end{aligned}`,
       ),
       paragraph([
@@ -4262,6 +4293,7 @@ x^*\check{Q}_\epsilon x
         "数値検証: sagemath/check/053_claim_even_sector_closing/check_04（(ψ̌_μ^†)^* = ψ̌_{M+1−μ}、ň_μ, Q̌_ε のエルミート性、残差 ≤ 1.2e-14）。",
         "2026-10-31: 章立ての組み直しで、M→∞ の極限と閉形式の章へ移した（c_plus_equals_Lambda_half_integer の証明が (4) を引く）。",
         "2026-11-11（Lean の通しの証明のゴールラインの確認）: (3) の conj(α_μ) = −α_ν の鎖を開いた。もとの 6 行は、商を逆元の積と黙って読む行と「\\overline{z^{-1}} = (\\bar z)^{-1}」「r, 2√M_col ∈ ℝ」を根拠にする行、根拠の無い符号の行を含んでいた。diagonalization_check_P_D の前置きの s・u・d を μ と ν について置き（d_μ := u b_μ、d_ν := u b_ν）、def_check_fermi の読みで α_μ = (−r_C)/d_μ、α_ν = (−r_C)/d_ν とし、準備 (a) conj(−r_C) = −r_C、(b) conj(u) = u、(c) conj(d_μ) = (−1_C) d_ν（relation_of_gamma_2_theta_tilde (1) を ν で、periodicity_of_check_fermi (3)、minus_one_times_minus_one_is_one_in_cc）、(d) ((−1_C) d_ν)^{-1} = (−1_C) d_ν^{-1} と 13 行の主鎖にした。逆元の共役は新しく足した主張 complex_conjugate_of_inverse を引く。「3 段目で使った…」の段落（conj(conj z) = z を名前だけで使っていた）は不要になったので消した。主張と (ψ̌_μ^†)^* の鎖は不変。",
+        "2026-12-13: u, d_μ, d_ν ∈ ℂ^× の根拠を、diagonalization_check_P_D の証明の Step 1（ほかの証明の中の事実は根拠にならない）から、分母が ℂ^× に属することを定義の本文で示している def_check_P_mu（μ と ν に当てる）に替えた。主張は変えていない。",
         "2026-11-12（Lean の通しの証明のゴールラインの確認）: (3) の (ψ̌_μ^†)^* の鎖の最後の行「−α_νŽ_ν + βY̌_ν = ψ̌_ν」は def_check_fermi だけを根拠にしていたが、def_check_fermi の ψ̌_ν の Ž_ν の係数は r_ℂ/d_ν で、−α_ν との一致が書かれていなかった。準備 (e)（r_ℂ/d_ν = −α_ν。def_complex_quotient・double_negation_in_cc・negation_times_complex_is_negation_of_product_in_cc・def_complex_quotient・α_ν の読みの 5 行）を conj(α_μ) = −α_ν の主鎖の後・(ψ̌_μ^†)^* の鎖の前に足し（分子が r_ℂ・分母が d_ν である理由を添えた）、鎖の最後を「準備 (e) を右辺から左辺へ」と「def_check_fermi (μ → ν)」の 2 行に割った。主張は不変。",
         "2026-11-12（Lean の通しの証明のゴールラインの確認）: (3) の (ψ̌_μ^†)^* の鎖の 3 行目「(∵ (2) と β ∈ ℝ)」は、(2) の Ž_μ^* = Ž_ν・Y̌_μ^* = Y̌_ν の適用と \\overline{β} = β を 1 行に束ね、後者に出典が無かった。(2) の行と complex_conjugate_of_real_inclusion（r → β）の行に割った（鎖は 6 → 7 行。準備 (e) を使う行は 6 行目になった）。計算と主張は不変。",
         "2026-11-12（Lean の通しの証明のゴールラインの確認）: (3) の前置きの β := 1/(2√M_col) ∈ ℝ_{>0} と、def_check_fermi の Y̌ の係数（def_complex_quotient の商 1_ℂ/u）の一致が書かれておらず、(ψ̌_μ^†)^* の鎖の 4 行目は β を実数として complex_conjugate_of_real_inclusion（r → β）で動かさなかった。β の所属を外し、α_μ・α_ν と同じ読みで β = 1_ℂ/u と書き、準備 (f)（\\overline{β} = β。def_complex_quotient・complex_conjugate_of_product・complex_conjugate_of_real_inclusion（r → 1）・complex_conjugate_of_inverse（w → u）・準備 (b) の 8 行）を足して、4 行目の根拠を準備 (f) にした。計算と主張は不変。",
@@ -4307,6 +4339,10 @@ x \in \mathbb{R}^{2^{M_{\mathrm{col}}}},\ \varepsilon_{\mathbb{R}}x = x,\ \|x\| 
         math(String.raw`\Lambda^{(1/2)}_{M_{\mathrm{col}}}`),
         " of ",
         ref("def_Lambda_delta_M"),
+        ", and ",
+        math(String.raw`\check\Lambda_{\max}`),
+        " of ",
+        ref("def_check_Lambda_max"),
         ",",
       ]),
       displayMath(
@@ -4684,7 +4720,9 @@ x^\top W_{\mathbb{R}}x
         ref("check_joint_eigenspace_decomposition"),
         " (4), ",
         math(String.raw`\mathrm{im}\,\check{Q}_{(1,\dots,1)}`),
-        " is 1-dimensional, so taking a spanning vector ",
+        " (the image of ",
+        ref("def_matrix_image"),
+        ") is 1-dimensional, so taking a spanning vector ",
         math(String.raw`q \neq 0`),
         " we have ",
         math(String.raw`\mathrm{im}\,\check{Q}_{(1,\dots,1)} = \mathbb{C}q`),
@@ -5567,7 +5605,7 @@ c(M_{\mathrm{col}})
     kind: "claim",
     standing: "mainTheorem",
     title: {
-      tex: String.raw`c_+(M_{\mathrm{col}}) = \Lambda^{(1/2)}_{M_{\mathrm{col}}}\text{, }\Lambda^{(1/2)}_{M_{\mathrm{col}}} \leq c(M_{\mathrm{col}}) \leq 2\Lambda^{(1/2)}_{M_{\mathrm{col}}}\text{, and the closed form of }\lim_{M_{\mathrm{col}}\to\infty}\lim_{N_{\mathrm{row}}\to\infty}\frac{1}{M_{\mathrm{col}}N_{\mathrm{row}}}\log Z\text{}`,
+      tex: String.raw`\lim_{M_{\mathrm{col}}\to\infty}\lim_{N_{\mathrm{row}}\to\infty}\frac{1}{M_{\mathrm{col}}N_{\mathrm{row}}}\log Z\text{: its closed form}`,
     },
     labels: ["c_plus_value_c_sandwich_and_double_limit_of_log_Z"],
     lean: ["Ising2D.c_plus_value_c_sandwich_and_double_limit_of_log_Z"],
@@ -5583,62 +5621,6 @@ c(M_{\mathrm{col}})
         "For ",
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
         ", ",
-        math(String.raw`W_{\mathbb{R}} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{R})`),
-        " of ",
-        ref("def_W_real"),
-        ", ",
-        math(String.raw`\varepsilon_{\mathbb{R}} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{R})`),
-        " of ",
-        ref("def_epsilon_real"),
-        " (",
-        math(String.raw`\varepsilon_{\mathbb{R}}x \in \mathbb{R}^{2^{M_{\mathrm{col}}}}`),
-        " is the product of ",
-        ref("def_real_matrix_vector_product"),
-        ", ",
-        math(String.raw`x^\top W_{\mathbb{R}} x \in \mathbb{R}`),
-        " is the value of ",
-        ref("def_real_bilinear_value"),
-        " (",
-        math(String.raw`n \to 2^{M_{\mathrm{col}}},\ P \to W_{\mathbb{R}},\ y \to x`),
-        "; the matrix size ",
-        math(String.raw`2^{M_{\mathrm{col}}}`),
-        " is the integer power ",
-        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
-        " of ",
-        ref("def_power_of_integer"),
-        ", and by ",
-        ref("power_of_two_in_integers_is_at_least_one"),
-        ", ",
-        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
-        "), and ",
-        math(String.raw`\|x\|`),
-        " is the norm of column vectors of ",
-        ref("def_matrix_norm"),
-        " (",
-        math(String.raw`K = \mathbb{R}`),
-        ", ",
-        math(String.raw`d \to 2^{M_{\mathrm{col}}}`),
-        ")), ",
-        math(String.raw`c(M_{\mathrm{col}}) \in \mathbb{R}_{>0}`),
-        " of ",
-        ref("def_rayleigh_sup"),
-        ", ",
-        math(String.raw`c_+(M_{\mathrm{col}}) \in \mathbb{R}`),
-        " of ",
-        ref("def_sector_rayleigh_sup"),
-        " (both live in ",
-        math(String.raw`\mathbb{R}`),
-        " because the existence of the supremum is obtained from the completeness of ",
-        math(String.raw`\mathbb{R}`),
-        "; escape via completeness), ",
-        math(String.raw`\Lambda^{(1/2)}_{M_{\mathrm{col}}} \in \mathbb{R}_{>0}`),
-        " of ",
-        ref("def_Lambda_delta_M"),
-        " (it lives in ",
-        math(String.raw`\mathbb{R}`),
-        " because it is built from the real exponential function and values of ",
-        math(String.raw`\mathrm{arccosh}`),
-        "; escape via the evaluation of the exponential), ",
         math(String.raw`Z(K_1,K_2) \in \mathbb{R}_{>0}`),
         " of ",
         ref("def_partition_function_2d_ising"),
@@ -5656,12 +5638,6 @@ c(M_{\mathrm{col}})
       ]),
       list([
         [
-          math(String.raw`\text{(1)}\quad c_+(M_{\mathrm{col}}) = \sup\left\{\, x^\top W_{\mathbb{R}} x \ \middle|\ x \in \mathbb{R}^{2^{M_{\mathrm{col}}}},\ \varepsilon_{\mathbb{R}}x = x,\ \|x\| = 1 \,\right\} = \Lambda^{(1/2)}_{M_{\mathrm{col}}}`),
-        ],
-        [
-          math(String.raw`\text{(2)}\quad \Lambda^{(1/2)}_{M_{\mathrm{col}}} \leq c(M_{\mathrm{col}}) \leq 2\Lambda^{(1/2)}_{M_{\mathrm{col}}}`),
-        ],
-        [
           math(String.raw`\text{(3)}\quad \lim_{M_{\mathrm{col}}\to\infty}\ \lim_{N_{\mathrm{row}}\to\infty}\frac{1}{M_{\mathrm{col}}\,N_{\mathrm{row}}}\log Z(K_1,K_2) = \frac{1}{2}\log\left(2\sinh 2K_2\right) + \frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta)\,d\theta`),
           " (",
           math(String.raw`\log`),
@@ -5675,16 +5651,6 @@ c(M_{\mathrm{col}})
     ],
     proof: [
       paragraph([
-        "(1) This is exactly ",
-        ref("c_plus_equals_Lambda_half_integer"),
-        ".",
-      ]),
-      paragraph([
-        "(2) This is exactly ",
-        ref("c_between_Lambda_half_and_twice_Lambda_half"),
-        ".",
-      ]),
-      paragraph([
         "(3) This is exactly ",
         ref("onsager_exact_solution"),
         ".",
@@ -5696,6 +5662,7 @@ c(M_{\mathrm{col}})
         "2026-10-31: 章立ての組み直しで、M→∞ の極限と閉形式の章のゴールの式（c_+(M) = Λ^{(1/2)}_M、Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M、2 重極限の閉形式）を一つの主張として立てた。既存の主張 c_plus_equals_Lambda_half_integer・c_between_Lambda_half_and_twice_Lambda_half・onsager_exact_solution を並べるだけで、新しい証明は無い。",
         "2026-11-06（Lean の通しの証明のゴールラインの確認）: def_sector_rayleigh_sup の 𝓡_+ の条件を x ∈ ℝ^{2^{M_col}}、ε_ℝx = x に述べ直したのに合わせ、(1) の集合の条件を同じ形にした。",
         "2026-11-07（Lean の通しの証明のゴールラインの確認）: def_sector_rayleigh_sup の 𝓡_+ の値を W_ℝ の二次形式 x^⊤W_ℝx に述べ直したのに合わせ、(1) の集合の値を x^⊤W_ℝx にした。主張の記号の一覧から (1) が使わなくなった W（def_symmetrized_transfer_matrix）と 𝓕^{(+)}（def_even_eigenvectors_of_epsilon）を外し、(1) が使う W_ℝ（def_W_real）・ε_ℝ（def_epsilon_real）と、積 ε_ℝx（def_real_matrix_vector_product）・二次形式 x^⊤W_ℝx（def_real_bilinear_value）・ノルム ‖x‖（def_matrix_norm）の出どころを書いた。値と主張は不変。",
+        "2026-12-13: どのブロックも使わない (1)（c_+(M) = Λ^{(1/2)}_M）と (2)（Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M）と、その証明の段、(1)(2) だけが使う記号 W_ℝ・ε_ℝ・ε_ℝx・x^⊤W_ℝx・‖x‖・c(M)・c_+(M)・Λ^{(1/2)}_M の出どころの句を、参照用ノート note_column_limit_and_closed_form_claim_c_plus_sandwich_and_double_limit_unused_items_c_plus_and_sandwich へ移した（ゴール台帳の本文の段のルール「本文に置くもの」）。題を (3) の 2 重極限の閉形式だけにした。(3) の番号は変えていない。",
       ],
     },
   },

@@ -327,9 +327,7 @@ theorem one_le_card_of_mul_eq_one {ι : Type*} [Fintype ι] [DecidableEq n]
   simp only [Matrix.mul_apply, Finset.univ_eq_empty, Finset.sum_empty, Matrix.one_apply_eq] at hii
   exact zero_ne_one hii
 
-/-- **人手 `trace_of_idempotent` の主張の中の定義** `im Q := {Qx | x ∈ ℂ^n}`（数ベクトルは `n` 行 1 列の行列）。
-本文はこの定義を `trace_of_idempotent` の主張で置き、ほかのブロック（`max_eigenvalue_of_V_plus_simple` (3) など）は
-記号 `im` をここから引く。 -/
+/-- **人手 `def_matrix_image`** の `im Q := {Qx | x ∈ ℂ^n}`（数ベクトルは `n` 行 1 列の行列）。 -/
 abbrev matImage {n : Type*} [Fintype n] (Q : Matrix n n ℂ) : Set (Matrix n (Fin 1) ℂ) :=
   {y : Matrix n (Fin 1) ℂ | ∃ x, y = Q * x}
 

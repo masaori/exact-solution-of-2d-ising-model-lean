@@ -490,11 +490,11 @@ A &= s_1 s_2^*
         " を使うのは、cosh・sinh・cos・sin・arccosh・arcsinh の値が部分和の極限・平方根・実対数として定まる実数だからである。",
         "以下 ",
         math(String.raw`\sinh^2(a) := (\sinh a)^2`),
-        "（",
-        ref("cosh_half_angle_formula"),
-        "）、",
+        "、",
         math(String.raw`\sin^2(a) := (\sin a)^2`),
-        " と書く。",
+        " と書く（二乗は ",
+        ref("def_power_of_real_number"),
+        " の冪）。",
       ]),
       paragraph([
         "Step 1（",
@@ -1748,6 +1748,46 @@ h(b) - h(a)
     },
   },
   {
+    id: "critical_007_definition_S_and_gamma_of_theta_kappa",
+    kind: "definition",
+    title: { tex: String.raw`S(\theta,\kappa) \text{ と } \gamma(\theta,\kappa)` },
+    labels: ["def_S_and_gamma_of_theta_kappa"],
+    statement: [
+      paragraph([
+        math(String.raw`(\theta,\kappa) \in \mathbb{R}\times\mathbb{R}`),
+        " の関数を",
+      ]),
+      displayMath(
+        String.raw`S(\theta,\kappa) := \sinh^2\!\left(\frac{\kappa}{2}\right) + \sin^2\!\left(\frac{\theta}{2}\right),
+\qquad
+\gamma(\theta,\kappa) := 2\,\mathrm{arcsinh}\!\left(\sqrt{S(\theta,\kappa)}^{(\mathbb{R}_{\ge 0})}\right)`,
+      ),
+      paragraph([
+        "と定める。",
+        math(String.raw`S(\theta,\kappa)`),
+        " は実数の 2 乗の和なので ",
+        math(String.raw`\mathbb{R}_{\ge 0}`),
+        " に属し、",
+        math(String.raw`\sqrt{\cdot}^{(\mathbb{R}_{\ge 0})}`),
+        " は ",
+        ref("definition_of_sqrt_r_positive"),
+        " の平方根である。",
+        math(String.raw`\theta`),
+        " を固定したときは ",
+        math(String.raw`S := S(\theta,\kappa)`),
+        "、",
+        math(String.raw`\gamma := \gamma(\theta,\kappa)`),
+        " と書く。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 gamma_derivatives_in_kappa の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "critical_007_claim_gamma_derivatives_in_kappa",
     kind: "claim",
     origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 9 },
@@ -1756,30 +1796,20 @@ h(b) - h(a)
     lean: ["Ising2D.hasDerivAt_gammaK", "Ising2D.hasDerivAt_dgammaK", "Ising2D.abs_dgammaK_le_one", "Ising2D.continuousOn_dgammaK", "Ising2D.continuousOn_d2gammaK", "Ising2D.sinh_half_gammaK", "Ising2D.cosh_half_gammaK", "Ising2D.sinh_gammaK", "Ising2D.cosh_gammaK", "Ising2D.Sfun_pos_of_ne_zero", "Ising2D.continuous_gammaK", "Ising2D.gammaK_def"],
     statement: [
       paragraph([
+        ref("def_S_and_gamma_of_theta_kappa"),
+        " の ",
         math(String.raw`(\theta,\kappa) \in \mathbb{R}\times\mathbb{R}`),
-        " の関数",
-      ]),
-      displayMath(
-        String.raw`S(\theta,\kappa) := \sinh^2\!\left(\frac{\kappa}{2}\right) + \sin^2\!\left(\frac{\theta}{2}\right),
-\qquad
-\gamma(\theta,\kappa) := 2\,\mathrm{arcsinh}\!\left(\sqrt{S(\theta,\kappa)}^{(\mathbb{R}_{\ge 0})}\right)`,
-      ),
-      paragraph([
-        "を考える。",
+        " の関数 ",
         math(String.raw`S(\theta,\kappa)`),
-        " は実数の 2 乗の和なので ",
-        math(String.raw`\mathbb{R}_{\ge 0}`),
-        " に属し、",
-        math(String.raw`\sqrt{\cdot}^{(\mathbb{R}_{\ge 0})}`),
-        " は ",
-        ref("definition_of_sqrt_r_positive"),
-        " の平方根である。以下、",
-        math(String.raw`\theta`),
-        " を固定したときは ",
-        math(String.raw`S := S(\theta,\kappa)`),
         "、",
-        math(String.raw`\gamma := \gamma(\theta,\kappa)`),
-        " と書く。このとき次が成り立つ。",
+        math(String.raw`\gamma(\theta,\kappa)`),
+        " と、",
+        math(String.raw`\theta`),
+        " を固定したときの略記 ",
+        math(String.raw`S`),
+        "、",
+        math(String.raw`\gamma`),
+        " を用いる。このとき次が成り立つ。",
       ]),
       list([
         [
@@ -1884,7 +1914,7 @@ t < 1
         String.raw`\begin{aligned}
 \sinh\!\left(\frac{\gamma}{2}\right)
 &= \sinh\!\left(\frac{2\,\mathrm{arcsinh}(r)}{2}\right)
-   &&(\because\ \gamma\text{ と }r\text{ の定義}) \\
+   &&(\because\ \gamma\text{（}\blkref{def_S_and_gamma_of_theta_kappa}\text{）と }r\text{ の定義}) \\
 &= \sinh\bigl(\mathrm{arcsinh}(r)\bigr)
    &&(\because\ \mathbb R\text{ の四則}) \\
 &= r
@@ -1959,7 +1989,7 @@ t < 1
         String.raw`\begin{aligned}
 S
 &= \sinh^2\!\left(\frac{\kappa}{2}\right) + \sin^2\!\left(\frac{\theta}{2}\right)
-   &&(\because\ S\text{ の定義}) \\
+   &&(\because\ \blkref{def_S_and_gamma_of_theta_kappa}\text{ の }S\text{ の定義}) \\
 &\geq \sinh^2\!\left(\frac{\kappa}{2}\right)
    &&(\because\ \text{実数の 2 乗は非負}) \\
 &> 0
@@ -2014,7 +2044,7 @@ S > 0
         String.raw`\begin{aligned}
 \frac{\partial S}{\partial\kappa}
 &= \frac{d}{d\kappa}\left(\sinh^2\!\left(\frac{\kappa}{2}\right) + \sin^2\!\left(\frac{\theta}{2}\right)\right)
-   &&(\because\ S\text{ の定義}) \\
+   &&(\because\ \blkref{def_S_and_gamma_of_theta_kappa}\text{ の }S\text{ の定義}) \\
 &= \frac{d}{d\kappa}\sinh^2\!\left(\frac{\kappa}{2}\right) + \frac{d}{d\kappa}\sin^2\!\left(\frac{\theta}{2}\right)
    &&(\because\ \text{微分の公式の和}) \\
 &= \frac{d}{d\kappa}\sinh^2\!\left(\frac{\kappa}{2}\right) + 0
@@ -2040,7 +2070,7 @@ S > 0
         String.raw`\begin{aligned}
 \frac{\partial\gamma}{\partial\kappa}
 &= \frac{d}{d\kappa}\Bigl(2\,\mathrm{arcsinh}\bigl(r\bigr)\Bigr)
-   &&(\because\ \gamma\text{ と }r\text{ の定義}) \\
+   &&(\because\ \gamma\text{（}\blkref{def_S_and_gamma_of_theta_kappa}\text{）と }r\text{ の定義}) \\
 &= 2\cdot\frac{d}{d\kappa}\mathrm{arcsinh}\bigl(r\bigr)
    &&(\because\ \text{微分の公式の定数倍}) \\
 &= 2\cdot\mathrm{arcsinh}'(r)\cdot\frac{d}{d\kappa}\sqrt{S}^{(\mathbb{R}_{\ge 0})}
@@ -2132,7 +2162,7 @@ S > 0
 &= 4\left(S - \sinh^2\tfrac{\kappa}{2}\right)\left(1 + S + \sinh^2\tfrac{\kappa}{2}\right)
    &&(\because\ \text{因数分解 }S(1+S) - a(1+a) = (S-a)(1+S+a)) \\
 &= 4\sin^2\tfrac{\theta}{2}\left(1 + S + \sinh^2\tfrac{\kappa}{2}\right)
-   &&(\because\ S\text{ の定義}) \\
+   &&(\because\ \blkref{def_S_and_gamma_of_theta_kappa}\text{ の }S\text{ の定義}) \\
 &\geq 0
    &&(\because\ \text{実数の 2 乗は非負},\ S \geq 0)
 \end{aligned}`,
@@ -2202,7 +2232,7 @@ S > 0
         String.raw`\begin{aligned}
 S
 &\geq \sinh^2\!\left(\frac{\kappa}{2}\right)
-   &&(\because\ S\text{ の定義と実数の 2 乗は非負}) \\
+   &&(\because\ \blkref{def_S_and_gamma_of_theta_kappa}\text{ の }S\text{ の定義と実数の 2 乗は非負}) \\
 &\geq \sinh^2\!\left(\frac{\kappa_1}{2}\right)
    &&(\because\ \sinh\tfrac{\kappa}{2} \geq \sinh\tfrac{\kappa_1}{2} > 0) \\
 &> 0
@@ -2237,6 +2267,30 @@ S
     },
   },
   {
+    id: "critical_011_definition_integral_of_gamma_G",
+    kind: "definition",
+    title: { tex: String.raw`\gamma \text{ の積分 } G(\kappa)` },
+    labels: ["def_integral_of_gamma_G"],
+    statement: [
+      paragraph([
+        ref("def_S_and_gamma_of_theta_kappa"),
+        " の ",
+        math(String.raw`\gamma(\theta,\kappa)`),
+        " に対して",
+      ]),
+      displayMath(
+        String.raw`G(\kappa) := \frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta,\kappa)\,d\theta`,
+      ),
+      paragraph(["とおく。"]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 second_derivative_log_divergence の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "critical_011_theorem_second_derivative_log_divergence",
     kind: "theorem",
     origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 13 },
@@ -2245,16 +2299,10 @@ S
     lean: ["Ising2D.second_derivative_log_divergence", "Ising2D.second_derivative_log_divergence_pos", "Ising2D.abs_Gfirst_le", "Ising2D.Gfun_eq_integral_gammaK", "Ising2D.Gfun_kappaK_is_integral_term_of_free_energy", "Ising2D.hasDerivAt_Gfun", "Ising2D.hasDerivAt_Gfirst"],
     statement: [
       paragraph([
-        ref("gamma_derivatives_in_kappa"),
+        ref("def_integral_of_gamma_G"),
         " の ",
-        math(String.raw`\gamma(\theta,\kappa)`),
-        " に対して",
-      ]),
-      displayMath(
-        String.raw`G(\kappa) := \frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta,\kappa)\,d\theta`,
-      ),
-      paragraph([
-        "とおく（",
+        math(String.raw`G`),
+        " を用いる（",
         ref("onsager_exact_solution"),
         " の自由エネルギーの積分項そのものであり、等方な場合 ",
         ref("isotropic_gamma_in_kappa"),
@@ -2374,11 +2422,11 @@ S
       displayMath(String.raw`\begin{aligned}
 G(-\kappa)
 &=\frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta,-\kappa)\,d\theta
-&& (\because\ G\text{ の定義})\\
+&& (\because\ \blkref{def_integral_of_gamma_G}\ \text{の}\ G\text{ の定義})\\
 &=\frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta,\kappa)\,d\theta
 && (\because\ \blkref{gamma_kappa_identity})\\
 &=G(\kappa)
-&& (\because\ G\text{ の定義}).
+&& (\because\ \blkref{def_integral_of_gamma_G}\ \text{の}\ G\text{ の定義}).
 \end{aligned}`),
       paragraph([
         "ここから ",
@@ -2509,6 +2557,8 @@ G''(\kappa)
         " であり、",
         math(String.raw`S = \delta^2 + \sin^2\!\left(\tfrac\theta2\right)`),
         " である（",
+        ref("def_S_and_gamma_of_theta_kappa"),
+        " の ",
         math(String.raw`S`),
         " の定義と ",
         math(String.raw`\delta`),
@@ -3095,7 +3145,7 @@ G''(\kappa)
       ),
       paragraph([
         "と書く（",
-        ref("second_derivative_log_divergence"),
+        ref("def_integral_of_gamma_G"),
         " の ",
         math(String.raw`G`),
         " と ",
@@ -3163,7 +3213,7 @@ G''(\kappa)
         " より ",
         math(String.raw`\gamma(\theta) = \gamma(\theta,\kappa(K))`),
         "（",
-        ref("gamma_derivatives_in_kappa"),
+        ref("def_S_and_gamma_of_theta_kappa"),
         " の記法）なので、積分項は ",
         math(String.raw`G(\kappa(K))`),
         " に一致する。",
@@ -3535,7 +3585,7 @@ K_c
         " のもの、",
         math(String.raw`G`),
         " を ",
-        ref("second_derivative_log_divergence"),
+        ref("def_integral_of_gamma_G"),
         " のものとする。",
         math(String.raw`f`),
         " は ",
@@ -3550,9 +3600,9 @@ f(K)
 &= \frac{1}{2}\log\left(2\sinh 2K\right) + \frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta)\,d\theta
 &&\bigl(\because\ f\text{ の定義}\bigr)\\
 &= \frac{1}{2}\log\left(2\sinh 2K\right) + \frac{1}{4\pi}\int_0^{2\pi}\gamma\!\left(\theta,\kappa(K)\right)d\theta
-&&\bigl(\because\ \blkref{isotropic_gamma_in_kappa}\text{ と }\blkref{gamma_derivatives_in_kappa}\text{ の記法}\bigr)\\
+&&\bigl(\because\ \blkref{isotropic_gamma_in_kappa}\text{ と }\blkref{def_S_and_gamma_of_theta_kappa}\text{ の記法}\bigr)\\
 &= \frac{1}{2}\log\left(2\sinh 2K\right) + G\!\left(\kappa(K)\right)
-&&\bigl(\because\ \blkref{second_derivative_log_divergence}\text{ の }G\text{ の定義}\bigr)
+&&\bigl(\because\ \blkref{def_integral_of_gamma_G}\text{ の }G\text{ の定義}\bigr)
 \end{aligned}`,
       ),
       paragraph([

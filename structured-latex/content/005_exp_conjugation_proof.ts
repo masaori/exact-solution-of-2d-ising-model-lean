@@ -336,7 +336,7 @@ export default defineBlocks([
       paragraph([
         math(String.raw`w \in \mathbb{C}^{\times}`),
         "（",
-        ref("multiplicative_group_of_cc"),
+        ref("def_nonzero_complex_numbers"),
         "）について、",
         math(String.raw`\overline{w} \in \mathbb{C}^{\times}`),
         " であり（したがって右辺の逆元は定まる）",
@@ -392,7 +392,9 @@ y
         math(String.raw`w = (0,0)`),
         " である。これは ",
         math(String.raw`w \in \mathbb{C}^{\times} = \mathbb{C}\setminus\{(0,0)\}`),
-        " に反する。したがって ",
+        "（",
+        ref("def_nonzero_complex_numbers"),
+        "）に反する。したがって ",
         math(String.raw`\overline{w} \in \mathbb{C}^{\times}`),
         " であり、",
         ref("multiplicative_group_of_cc"),
@@ -491,54 +493,183 @@ y
     },
   },
   {
-    id: "exp_conjugation_proof_003_definition_M_n_C_convergence",
+    id: "exp_conjugation_proof_004_definition_iterated_commutator",
     kind: "definition",
-    origin: {
-      path: "_old/typst/parts/005_exp(X)Yexp(-X)=exp(ad(X))(Y)の証明/002_式変形アプローチの概要と行列空間の内積ノルム収束の定義.typ",
-      ordinal: 3,
-    },
-    title: { tex: String.raw`M(n;\mathbb{C}) \text{ の Frobenius 内積}` },
-    labels: ["def_frobenius_inner_product"],
-    lean: ["Ising2D.frobeniusInnerProduct"],
+    title: { text: "交換子と m 重の交換子" },
+    labels: ["def_iterated_commutator"],
     statement: [
+      paragraph(["行列の積は ", ref("mat_mult"), " の成分計算による。"]),
       paragraph([
-        math(String.raw`n \in \mathbb{Z}_{\ge 1}`),
-        " とし、",
-        math(String.raw`M(n;\mathbb{C}) := \mathrm{Mat}(n,\mathbb{C})`),
+        math(String.raw`K := \mathbb{R}`),
+        " もしくは ",
+        math(String.raw`K := \mathbb{C}`),
+        "、",
+        math(String.raw`d \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`X, Y \in M(K,d) := \mathrm{Mat}(d,K)`),
+        " とする。交換子を ",
+        math(String.raw`[P,Q] := PQ-QP \in \mathrm{Mat}(d,K)`),
+        "（",
+        math(String.raw`P, Q \in \mathrm{Mat}(d,K)`),
+        "）と定め、",
+        math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
+        " 重の交換子 ",
+        math(String.raw`\mathrm{ad}_X^{m}(Y)\in\mathrm{Mat}(d,K)`),
         " を ",
-        math(String.raw`\mathbb{C}^{n\times n}`),
-        "（成分が ",
-        ref("definition_of_cc"),
-        " の ",
-        math(String.raw`\mathbb{C}`),
-        " に属する ",
-        math(String.raw`n\times n`),
-        " 配列全体）と同一視する。以下、",
-        math(String.raw`A=(a_{ij})_{1\le i,j\le n},\ B=(b_{ij})_{1\le i,j\le n}\in M(n;\mathbb{C})`),
-        " とする。",
+        math(String.raw`m`),
+        " についての再帰で",
       ]),
+      displayMath(
+        String.raw`\mathrm{ad}_X^{0}(Y) := Y,
+\qquad
+\mathrm{ad}_X^{m+1}(Y) := \left[X,\ \mathrm{ad}_X^{m}(Y)\right]
+\quad (m\in\mathbb{Z}_{\ge 0})`,
+      ),
       paragraph([
-        ref("def_hermitian_positive_definite"), " の共役転置、", ref("mat_mult"), " の行列積と ", ref("def_trace"), " のトレースを使い、Frobenius 内積 ",
-        math(String.raw`\langle\cdot,\cdot\rangle : M(n;\mathbb{C})\times M(n;\mathbb{C})\to\mathbb{C}`),
-        " を",
-      ]),
-      displayMath(String.raw`\langle A, B\rangle := \mathrm{tr}\!\left(A^{*}B\right)`),
-      paragraph([
-        "と定める。成分表示と内積の基本性質は後続の内積の性質の主張で成分計算から示す。この ",
-        math(String.raw`\langle\cdot,\cdot\rangle`),
-        " のノルムは既出の成分公式 ",
-        ref("def_matrix_norm"),
-        " を使う。後続の内積の性質の主張で、この内積から得る長さと同じ値になることを示す。",
+        "と定める（すなわち ",
+        math(String.raw`\mathrm{ad}_X^{m}(Y)=\underbrace{[X,[X,\dots,[X,Y]\dots]]}_{m\text{ times}}`),
+        " であり、",
+        math(String.raw`m=0`),
+        " のときは括弧を付けずに ",
+        math(String.raw`Y`),
+        " そのものとする規約である）。",
       ]),
     ],
     conversion: {
-      status: "converted",
+      status: "added",
       notes: [
-        "原文（Typst）は内積・ノルム・収束の3つとも本文が TODO だった。" +
-          "ノルムと収束は既に labels: def_matrix_norm / matrix_norm_triangle_inequality / " +
-          "matrix_norm_submultiplicativity / matrix_completeness として 002 章で定義・証明済みなので、" +
-          "重複定義を避けて参照で結び、原文が意図していた内積（Frobenius 内積 tr(A^*B)）を" +
-          "ここで新たに定義した。",
+        "2026-12-13: 主張 ad_binomial の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "exp_conjugation_proof_004_definition_binomial_coefficient",
+    kind: "definition",
+    title: { text: "二項係数" },
+    labels: ["def_binomial_coefficient"],
+    statement: [
+      paragraph([
+        math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
+        "、",
+        math(String.raw`k\in\mathbb{Z}`),
+        " について、",
+        math(String.raw`\binom{m}{k} := \dfrac{m!}{k!\,(m-k)!}\in\mathbb{Z}_{\ge 1}`),
+        "（",
+        math(String.raw`0\le k\le m`),
+        "）、および ",
+        math(String.raw`k<0`),
+        " または ",
+        math(String.raw`k>m`),
+        " のとき ",
+        math(String.raw`\binom{m}{k} := 0`),
+        " と約束する。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 ad_binomial の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "exp_conjugation_proof_claim_binomial_coefficient_pascal_rule",
+    kind: "claim",
+    title: { text: "二項係数の Pascal の法則" },
+    labels: ["binomial_coefficient_pascal_rule"],
+    statement: [
+      paragraph([
+        ref("def_binomial_coefficient"),
+        " の二項係数について、",
+        math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
+        "、",
+        math(String.raw`k\in\mathbb{Z}`),
+        " なら",
+      ]),
+      displayMath(
+        String.raw`\binom{m}{k-1}+\binom{m}{k}=\binom{m+1}{k}`,
+      ),
+      paragraph(["が成り立つ。"]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`1\le k\le m`),
+        " のときは",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\binom{m}{k-1}+\binom{m}{k}
+&= \frac{m!}{(k-1)!\,(m-k+1)!}+\frac{m!}{k!\,(m-k)!}
+   \quad (\because \blkref{def_binomial_coefficient}) \\
+&= \frac{m!\cdot k}{k!\,(m+1-k)!}+\frac{m!\cdot (m+1-k)}{k!\,(m+1-k)!}
+   \quad \left(\because k!=k\cdot(k-1)!,\ (m+1-k)!=(m+1-k)\cdot(m-k)!\right) \\
+&= \frac{m!\left(k+(m+1-k)\right)}{k!\,(m+1-k)!}
+   \quad (\because \text{分配律}) \\
+&= \frac{m!\,(m+1)}{k!\,(m+1-k)!}
+   \quad (\because k+(m+1-k)=m+1) \\
+&= \frac{(m+1)!}{k!\,(m+1-k)!}
+   \quad (\because (m+1)!=(m+1)\cdot m!) \\
+&= \binom{m+1}{k}
+   \quad (\because \blkref{def_binomial_coefficient})
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`k=0`),
+        " のときは",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\binom{m}{-1}+\binom{m}{0}
+&= 0+\binom{m}{0}
+   \quad (\because k<0 \text{ のとき } \binom{m}{k}:=0 \text{ という約束。}\blkref{def_binomial_coefficient}) \\
+&= \binom{m}{0}
+   \quad (\because \text{零元との和}) \\
+&= 1
+   \quad (\because \blkref{def_binomial_coefficient}\text{ と } 0!=1) \\
+&= \binom{m+1}{0}
+   \quad (\because \blkref{def_binomial_coefficient}\text{ と } 0!=1)
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`k=m+1`),
+        " のときは",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\binom{m}{m}+\binom{m}{m+1}
+&= \binom{m}{m}+0
+   \quad (\because k>m \text{ のとき } \binom{m}{k}:=0 \text{ という約束。}\blkref{def_binomial_coefficient}) \\
+&= \binom{m}{m}
+   \quad (\because \text{零元との和}) \\
+&= 1
+   \quad (\because \blkref{def_binomial_coefficient}\text{ と } 0!=1) \\
+&= \binom{m+1}{m+1}
+   \quad (\because \blkref{def_binomial_coefficient}\text{ と } 0!=1)
+\end{aligned}`,
+      ),
+      paragraph([
+        math(String.raw`k<0`),
+        " または ",
+        math(String.raw`k>m+1`),
+        " のときは、",
+        math(String.raw`\binom{m}{k-1}`),
+        " も ",
+        math(String.raw`\binom{m}{k}`),
+        " も ",
+        math(String.raw`\binom{m+1}{k}`),
+        " も ",
+        ref("def_binomial_coefficient"),
+        " の約束により ",
+        math(String.raw`0`),
+        " なので、両辺とも ",
+        math(String.raw`0`),
+        " である。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: ad_binomial の証明の中の Pascal の法則（Step 1）を、theorem_exp_product が使うので主張にした。",
       ],
     },
   },
@@ -562,42 +693,21 @@ y
         math(String.raw`d \in \mathbb{Z}_{\geq 1}`),
         "、",
         math(String.raw`X, Y \in M(K,d) := \mathrm{Mat}(d,K)`),
-        " とする。交換子を ",
-        math(String.raw`[P,Q] := PQ-QP \in \mathrm{Mat}(d,K)`),
-        " と定め、",
+        " とし、交換子 ",
+        math(String.raw`[P,Q]`),
+        " と ",
         math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
         " 重の交換子 ",
         math(String.raw`\mathrm{ad}_X^{m}(Y)\in\mathrm{Mat}(d,K)`),
-        " を ",
-        math(String.raw`m`),
-        " についての再帰で",
-      ]),
-      displayMath(
-        String.raw`\mathrm{ad}_X^{0}(Y) := Y,
-\qquad
-\mathrm{ad}_X^{m+1}(Y) := \left[X,\ \mathrm{ad}_X^{m}(Y)\right]
-\quad (m\in\mathbb{Z}_{\ge 0})`,
-      ),
-      paragraph([
-        "と定める（すなわち ",
-        math(String.raw`\mathrm{ad}_X^{m}(Y)=\underbrace{[X,[X,\dots,[X,Y]\dots]]}_{m\text{ times}}`),
-        " であり、",
-        math(String.raw`m=0`),
-        " のときは括弧を付けずに ",
-        math(String.raw`Y`),
-        " そのものとする規約である）。また ",
+        " は ",
+        ref("def_iterated_commutator"),
+        " のものとする。また ",
         math(String.raw`P^0 := I`),
-        "（単位行列）、",
-        math(String.raw`\binom{m}{k} := \dfrac{m!}{k!\,(m-k)!}\in\mathbb{Z}_{\ge 1}`),
-        "（",
-        math(String.raw`0\le k\le m`),
-        "）、および ",
-        math(String.raw`k<0`),
-        " または ",
-        math(String.raw`k>m`),
-        " のとき ",
-        math(String.raw`\binom{m}{k} := 0`),
-        " と約束する。このとき次が成り立つ。",
+        "（単位行列）とし、二項係数 ",
+        math(String.raw`\binom{m}{k}`),
+        " は ",
+        ref("def_binomial_coefficient"),
+        " のものとする。このとき次が成り立つ。",
       ]),
       displayMath(
         String.raw`\underbrace{[X,[X,\dots,[X,Y]\dots]]}_{m\text{ times}}
@@ -645,89 +755,7 @@ y
 \end{aligned}`,
       ),
       paragraph([
-        "Step 1: 準備（Pascal の法則）。",
-        math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
-        "、",
-        math(String.raw`k\in\mathbb{Z}`),
-        " について",
-      ]),
-      displayMath(
-        String.raw`\binom{m}{k-1}+\binom{m}{k}=\binom{m+1}{k}`,
-      ),
-      paragraph([
-        "が成り立つ。実際、",
-        math(String.raw`1\le k\le m`),
-        " のときは",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\binom{m}{k-1}+\binom{m}{k}
-&= \frac{m!}{(k-1)!\,(m-k+1)!}+\frac{m!}{k!\,(m-k)!}
-   \quad (\because \text{二項係数の定義}) \\
-&= \frac{m!\cdot k}{k!\,(m+1-k)!}+\frac{m!\cdot (m+1-k)}{k!\,(m+1-k)!}
-   \quad \left(\because k!=k\cdot(k-1)!,\ (m+1-k)!=(m+1-k)\cdot(m-k)!\right) \\
-&= \frac{m!\left(k+(m+1-k)\right)}{k!\,(m+1-k)!}
-   \quad (\because \text{分配律}) \\
-&= \frac{m!\,(m+1)}{k!\,(m+1-k)!}
-   \quad (\because k+(m+1-k)=m+1) \\
-&= \frac{(m+1)!}{k!\,(m+1-k)!}
-   \quad (\because (m+1)!=(m+1)\cdot m!) \\
-&= \binom{m+1}{k}
-   \quad (\because \text{二項係数の定義})
-\end{aligned}`,
-      ),
-      paragraph([
-        math(String.raw`k=0`),
-        " のときは",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\binom{m}{-1}+\binom{m}{0}
-&= 0+\binom{m}{0}
-   \quad (\because k<0 \text{ のとき } \binom{m}{k}:=0 \text{ という約束}) \\
-&= \binom{m}{0}
-   \quad (\because \text{零元との和}) \\
-&= 1
-   \quad (\because \text{二項係数の定義と } 0!=1) \\
-&= \binom{m+1}{0}
-   \quad (\because \text{二項係数の定義と } 0!=1)
-\end{aligned}`,
-      ),
-      paragraph([
-        math(String.raw`k=m+1`),
-        " のときは",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\binom{m}{m}+\binom{m}{m+1}
-&= \binom{m}{m}+0
-   \quad (\because k>m \text{ のとき } \binom{m}{k}:=0 \text{ という約束}) \\
-&= \binom{m}{m}
-   \quad (\because \text{零元との和}) \\
-&= 1
-   \quad (\because \text{二項係数の定義と } 0!=1) \\
-&= \binom{m+1}{m+1}
-   \quad (\because \text{二項係数の定義と } 0!=1)
-\end{aligned}`,
-      ),
-      paragraph([
-        math(String.raw`k<0`),
-        " または ",
-        math(String.raw`k>m+1`),
-        " のときは、",
-        math(String.raw`\binom{m}{k-1}`),
-        " も ",
-        math(String.raw`\binom{m}{k}`),
-        " も ",
-        math(String.raw`\binom{m+1}{k}`),
-        " も約束により ",
-        math(String.raw`0`),
-        " なので、両辺とも ",
-        math(String.raw`0`),
-        " である。",
-      ]),
-      paragraph([
-        "Step 2: ",
+        "Step 1: ",
         math(String.raw`m=0`),
         " の場合。",
       ]),
@@ -743,11 +771,11 @@ y
 &= Y
    \quad (\because \text{単位行列との積とスカラー } 1 \text{ 倍}) \\
 &= \mathrm{ad}_X^{0}(Y)
-   \quad (\because \mathrm{ad}_X^{0} \text{ の定義})
+   \quad (\because \mathrm{ad}_X^{0} \text{ の定義。}\blkref{def_iterated_commutator})
 \end{aligned}`,
       ),
       paragraph([
-        "Step 3: 帰納段階。ある ",
+        "Step 2: 帰納段階。ある ",
         math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
         " について",
       ]),
@@ -755,15 +783,17 @@ y
         String.raw`\mathrm{ad}_X^{m}(Y)=\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}`,
       ),
       paragraph([
-        "が成り立つと仮定する（帰納法の仮定）。定義と分配律より",
+        "が成り立つと仮定する（帰納法の仮定）。",
+        ref("def_iterated_commutator"),
+        " の定義と分配律より",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \mathrm{ad}_X^{m+1}(Y)
 &= \left[X,\ \mathrm{ad}_X^{m}(Y)\right]
-   \quad (\because \mathrm{ad}_X^{m+1} \text{ の定義}) \\
+   \quad (\because \mathrm{ad}_X^{m+1} \text{ の定義。}\blkref{def_iterated_commutator}) \\
 &= X\,\mathrm{ad}_X^{m}(Y)-\mathrm{ad}_X^{m}(Y)\,X
-   \quad (\because [P,Q]=PQ-QP) \\
+   \quad (\because [P,Q]=PQ-QP\text{。}\blkref{def_iterated_commutator}) \\
 &= X\left(\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}\right)
    -\left(\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}\right)X
    \quad (\because \text{帰納法の仮定}) \\
@@ -805,7 +835,9 @@ y
         math(String.raw`\binom{m}{-1}=0`),
         "、",
         math(String.raw`\binom{m}{m+1}=0`),
-        " の約束により両方の和の範囲を ",
+        "（",
+        ref("def_binomial_coefficient"),
+        " の約束）により両方の和の範囲を ",
         math(String.raw`j=0,\dots,m+1`),
         " に揃えると",
       ]),
@@ -814,11 +846,11 @@ y
 \mathrm{ad}_X^{m+1}(Y)
 &= \sum_{j=0}^{m+1}\binom{m}{j-1}X^{j}Y(-X)^{m+1-j}
    +\sum_{j=0}^{m+1}\binom{m}{j}X^{j}Y(-X)^{m+1-j}
-   \quad (\because \binom{m}{-1}=0,\ \binom{m}{m+1}=0 \text{ の約束により足した項が } 0 \text{ である}) \\
+   \quad (\because \binom{m}{-1}=0,\ \binom{m}{m+1}=0 \text{ の約束により足した項が } 0 \text{ である。}\blkref{def_binomial_coefficient}) \\
 &= \sum_{j=0}^{m+1}\left(\binom{m}{j-1}+\binom{m}{j}\right)X^{j}Y(-X)^{m+1-j}
    \quad (\because \text{分配律}) \\
 &= \sum_{j=0}^{m+1}\binom{m+1}{j}X^{j}Y(-X)^{m+1-j}
-   \quad (\because \text{Step 1: Pascal の法則})
+   \quad (\because \text{Pascal の法則。}\blkref{binomial_coefficient_pascal_rule}\ (k \to j))
 \end{aligned}`,
       ),
       paragraph([
@@ -837,6 +869,7 @@ y
           "本ブロックで m についての帰納法（Pascal の法則を明示）により証明を完成させたので、" +
           "その使用禁止の注記は撤回した。labels: ad_binomial を付け、" +
           "labels: matrix_exp_conjugation の証明から参照している。",
+        "2026-12-13: 証明の Step 1（Pascal の法則）を、theorem_exp_product も使うので主張 binomial_coefficient_pascal_rule へ移し、帰納段階はその主張を引く形にした。残りの段を Step 1（m = 0 の場合）・Step 2（帰納段階）と呼び直した。",
       ],
     },
   },
@@ -853,17 +886,21 @@ y
         math(String.raw`n\in\mathbb{Z}_{\ge 1}`),
         " とし、",
         math(String.raw`\mathrm{M}(n,\mathbb{C}) := \mathrm{Mat}(n,\mathbb{C})`),
+        " とする（",
+        math(String.raw`\mathrm{Mat}(n,\mathbb{C})`),
         " は ",
-        ref("def_frobenius_inner_product"),
-        " のもの（成分が ",
+        ref("mat_mult"),
+        " の記号で、成分が ",
         ref("definition_of_cc"),
         " の ",
         math(String.raw`\mathbb{C}`),
         " に属する ",
         math(String.raw`n\times n`),
-        " 行列全体）とする。交換子は ",
-        ref("ad_binomial"),
-        " と同じく ",
+        " 行列全体）。交換子は ",
+        ref("def_iterated_commutator"),
+        "（",
+        math(String.raw`K \to \mathbb{C},\ d \to n`),
+        "）と同じく ",
         math(String.raw`[P,Q] := PQ-QP\in\mathrm{M}(n,\mathbb{C})`),
         " とする。",
       ]),
@@ -888,7 +925,7 @@ y
         " 重の反復 ",
         math(String.raw`\mathrm{ad}_X^{m}`),
         " は ",
-        ref("ad_binomial"),
+        ref("def_iterated_commutator"),
         " の再帰 ",
         math(String.raw`\mathrm{ad}_X^{0}(Y)=Y,\ \mathrm{ad}_X^{m+1}(Y)=[X,\mathrm{ad}_X^{m}(Y)]`),
         " による。",
@@ -896,19 +933,11 @@ y
       paragraph([
         "（2）",
         math(String.raw`g\in\mathrm{M}(n,\mathbb{C})`),
-        " が正則（すなわち、",
-        math(String.raw`I := I_{\mathrm{Mat}(n,\mathbb{C})}`),
-        "（",
-        ref("def_identity_matrix"),
-        "）として ",
-        math(String.raw`gh=hg=I`),
-        " を満たす ",
-        math(String.raw`h\in\mathrm{M}(n,\mathbb{C})`),
-        " が存在し、この ",
-        math(String.raw`h`),
-        " を ",
+        " が ",
+        ref("def_invertible_matrix"),
+        " の意味で正則であるとき、その逆行列 ",
         math(String.raw`g^{-1}`),
-        " と書く）であるとき、写像 ",
+        " を用いて、写像 ",
         math(String.raw`\mathrm{Ad}_g`),
         " を",
       ]),
@@ -916,33 +945,7 @@ y
         String.raw`\mathrm{Ad}_g : \mathrm{M}(n,\mathbb{C}) \to \mathrm{M}(n,\mathbb{C}),
 \quad Y \mapsto g\,Y\,g^{-1}`,
       ),
-      paragraph([
-        "と定める（",
-        math(String.raw`g^{-1}`),
-        " は存在すれば一意である。実際 ",
-        math(String.raw`h,h'`),
-        " がともに逆行列なら",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-h
-&=hI
-  \quad (\because \blkref{identity_matrix_is_right_unit_of_mat_mult}) \\
-&=h(gh')
-  \quad (\because gh'=I) \\
-&=(hg)h'
-  \quad (\because \blkref{mat_mult_associative}) \\
-&=Ih'
-  \quad (\because hg=I) \\
-&=h'
-  \quad (\because \blkref{identity_matrix_is_left_unit_of_mat_mult})
-\end{aligned}`,
-      ),
-      paragraph([
-        "である。したがって右辺は ",
-        math(String.raw`\mathrm{M}(n,\mathbb{C})`),
-        " の積だけで一意に定まる）。",
-      ]),
+      paragraph(["と定める。"]),
       paragraph([
         "この定義に Lie 群・Lie 環は現れない。必要なのは ",
         math(String.raw`\mathrm{M}(n,\mathbb{C})`),
@@ -958,6 +961,7 @@ h
           "複素行列だけを使う具体版へ置き換えた。旧ブロックは " +
           "structured-latex/notes/005_exp_conjugation_lie_route.ts に原文のまま退避してある。",
         "2026-11-02: 逆行列の一意性の鎖で、名前だけの根拠「単位行列との右からの積」「単位行列との左からの積」を identity_matrix_is_right_unit_of_mat_mult・identity_matrix_is_left_unit_of_mat_mult へのラベル参照に、「行列積の結合律」を mat_mult_associative へのラベル参照に替え、正則の定義の I が I_{Mat(n,C)}（def_identity_matrix）であることを書いた。",
+        "2026-12-13: (2) の中で書いていた正則の意味と逆行列の一意性の鎖を、ほかのブロックも使うので定義 def_invertible_matrix と主張 inverse_of_matrix_is_unique へ移し、ここはそれを引く形にした。",
       ],
     },
   },
@@ -1050,7 +1054,7 @@ h
         "）、",
         math(String.raw`\mathrm{ad}_X^{m}`),
         " は ",
-        ref("ad_binomial"),
+        ref("def_iterated_commutator"),
         " の ",
         math(String.raw`m`),
         " 重交換子とする。このとき次が成り立つ。",
@@ -1073,10 +1077,16 @@ h
         [
           "(3) さらに ",
           math(String.raw`\exp(X)`),
-          " は正則で ",
+          " は正則（",
+          ref("def_invertible_matrix"),
+          "）で ",
           math(String.raw`\exp(X)^{-1}=\exp(-X)`),
-          " であるから、",
-          math(String.raw`\mathrm{Ad}_{\exp(X)}(Y):=\exp(X)\,Y\,\exp(X)^{-1}=\exp(\mathrm{ad}_X)(Y)`),
+          " であり、",
+          ref("def_ad_X_matrix"),
+          " の ",
+          math(String.raw`\mathrm{Ad}`),
+          " について ",
+          math(String.raw`\mathrm{Ad}_{\exp(X)}(Y)=\exp(X)\,Y\,\exp(X)^{-1}=\exp(\mathrm{ad}_X)(Y)`),
           "。",
         ],
       ]),
@@ -1086,7 +1096,7 @@ h
         "以下 ",
         math(String.raw`a:=\|X\|\in\mathbb{R}_{\ge 0}`),
         " とおき、",
-        ref("real_exp_series_converges"),
+        ref("def_real_exp_series"),
         " の記号 ",
         math(String.raw`E_N(a)=\sum_{m=0}^{N}a^m/m!`),
         "、",
@@ -1256,9 +1266,7 @@ P_N := \sum_{m=0}^{N}\frac{1}{m!}\,\mathrm{ad}_X^{m}(Y)`,
         math(String.raw`Q_N`),
         " と ",
         math(String.raw`P_N`),
-        " の有限和表示。まず ",
-        math(String.raw`(-X)^q=(-1)^qX^q`),
-        " に注意すると、有限和の分配律より",
+        " の有限和表示。有限和の分配律より",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -1268,7 +1276,7 @@ Q_N
 &= \left(\sum_{p=0}^{N}\frac{1}{p!}X^{p}\right)Y\left(\sum_{q=0}^{N}\frac{1}{q!}(-X)^{q}\right)
    \quad (\because \text{部分和 } S_N \text{ の定義}) \\
 &= \sum_{p=0}^{N}\sum_{q=0}^{N}\frac{1}{p!}\,\frac{1}{q!}\,X^{p}\,Y\,(-X)^{q}
-   \quad (\because \text{有限和の分配律を 2 度。}\blkref{ad_binomial}\text{ の証明 Step 0}) \\
+   \quad (\because \text{有限和の分配律を 2 度。}\blkref{finite_sum_of_matrices_distributes_in_left_factor}\text{・}\blkref{finite_sum_of_matrices_distributes_in_right_factor}) \\
 &= \sum_{p=0}^{N}\sum_{q=0}^{N}\frac{1}{p!\,q!}\,X^{p}\,Y\,(-X)^{q}
    \quad (\because \text{スカラーの積})
 \end{aligned}`,
@@ -1284,7 +1292,7 @@ Q_N
         String.raw`\begin{aligned}
 \dfrac{1}{m!}\binom{m}{k}
 &= \dfrac{1}{m!}\cdot\dfrac{m!}{k!\,(m-k)!}
-   \quad (\because \text{二項係数の定義}) \\
+   \quad (\because \blkref{def_binomial_coefficient}) \\
 &= \dfrac{1}{k!\,(m-k)!}
    \quad (\because \text{約分（}m!\ne0\text{）})
 \end{aligned}`,
@@ -1348,63 +1356,39 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
         math(String.raw`l\in\mathbb{Z}_{\ge 1}`),
         " について ",
         math(String.raw`\|X^{l}\|\le a^{l}`),
-        " を ",
-        math(String.raw`l`),
-        " についての帰納法で示す。",
-        math(String.raw`l=1`),
-        " のときは",
+        " と ",
+        math(String.raw`\|(-X)^{l}\|\le a^{l}`),
+        " を示す。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-\left\|X^{1}\right\|
-&= \|X\|
-   \quad (\because X^{1}=X\ \text{（行列の冪の定義）}) \\
-&= a
-   \quad (\because a \text{ の定義}) \\
-&= a^{1}
-   \quad (\because a^{1}=a\ \text{（指数法則）})
+\left\|X^{l}\right\|
+&\le \|X\|^{l}
+   \quad (\because \blkref{matrix_power_norm_bound}\ (A=X)) \\
+&= a^{l}
+   \quad (\because a \text{ の定義})
 \end{aligned}`,
       ),
       paragraph([
-        "である。",
-        math(String.raw`l`),
-        " のとき ",
-        math(String.raw`\|X^{l}\|\le a^{l}`),
-        " とすると",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\left\|X^{l+1}\right\|
-&= \left\|X^{l}X\right\|
-   \quad (\because \text{行列の冪の定義}) \\
-&\le \left\|X^{l}\right\|\,\|X\|
-   \quad (\because \text{ノルムの劣乗法性。}\blkref{matrix_norm_submultiplicativity}) \\
-&\le a^{l}\,\|X\|
-   \quad (\because \text{帰納法の仮定}) \\
-&= a^{l}\,a
-   \quad (\because a \text{ の定義}) \\
-&= a^{l+1}
-   \quad (\because \text{指数法則})
-\end{aligned}`,
-      ),
-      paragraph([
-        "であるから、任意の ",
-        math(String.raw`l\in\mathbb{Z}_{\ge 1}`),
-        " について ",
-        math(String.raw`\|X^{l}\|\le a^{l}`),
-        " が成り立つ。符号を付けたものも同じ評価をもつ。",
+        "である。符号を付けたものは、",
+        math(String.raw`-X=(-1)X`),
+        "（",
+        ref("def_matrix_negation"),
+        " の成分 ",
+        math(String.raw`(-X)_{ik}=-X_{ik}`),
+        " と ",
+        ref("multiply_by_minus_one"),
+        "）を使って",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \left\|(-X)^{l}\right\|
-&= \left\|(-1)^{l}X^{l}\right\|
-   \quad (\because (-X)^{l}=(-1)^{l}X^{l}) \\
-&= \left|(-1)^{l}\right|\,\left\|X^{l}\right\|
-   \quad (\because \text{ノルムの斉次性。}\blkref{matrix_norm_triangle_inequality}) \\
-&= \left\|X^{l}\right\|
-   \quad (\because \left|(-1)^{l}\right|=1) \\
-&\le a^{l}
-   \quad (\because \text{直前の帰納法})
+&\le \|-X\|^{l}
+   \quad (\because \blkref{matrix_power_norm_bound}\ (A=-X)) \\
+&= \left(|-1|\,\|X\|\right)^{l}
+   \quad (\because -X=(-1)X,\ \blkref{matrix_norm_triangle_inequality}\ \text{(2)}\ (c=-1)) \\
+&= a^{l}
+   \quad (\because |-1|=1\ \text{（}\ \blkref{abs_basic_properties}\ \text{(6) より}\ |-1_{\mathbb{C}}|=|-1|=1\text{）と}\ a \text{ の定義})
 \end{aligned}`,
       ),
       paragraph([
@@ -1563,7 +1547,7 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
 &\le R_{L}(a)\left(\sum_{q=0}^{N}\frac{a^{q}}{q!}\right)
    &&(\because\ \sum_{p=L+1}^{N}\tfrac{a^{p}}{p!}\le R_{L}(a)\ \text{と}\ \sum_{q=0}^{N}\tfrac{a^{q}}{q!}\ge 0\text{。}\blkref{real_exp_series_converges}) \\
 &= R_{L}(a)\,E_N(a)
-   &&(\because\ E_N(a)\ \text{の定義}) \\
+   &&(\because\ \blkref{def_real_exp_series}\ \text{の}\ E_N(a)\ \text{の定義}) \\
 &\le R_{L}(a)\,E(a)
    &&(\because\ E_N(a)\le E(a)\ \text{と}\ R_{L}(a)\ge 0\text{。}\blkref{real_exp_series_converges})
 \end{aligned}`,
@@ -1577,7 +1561,7 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
 &\le \left(\sum_{p=0}^{N}\frac{a^{p}}{p!}\right)R_{L}(a)
    &&(\because\ \sum_{q=L+1}^{N}\tfrac{a^{q}}{q!}\le R_{L}(a)\ \text{と}\ \sum_{p=0}^{N}\tfrac{a^{p}}{p!}\ge 0\text{。}\blkref{real_exp_series_converges}) \\
 &= E_N(a)\,R_{L}(a)
-   &&(\because\ E_N(a)\ \text{の定義}) \\
+   &&(\because\ \blkref{def_real_exp_series}\ \text{の}\ E_N(a)\ \text{の定義}) \\
 &\le E(a)\,R_{L}(a)
    &&(\because\ E_N(a)\le E(a)\ \text{と}\ R_{L}(a)\ge 0\text{。}\blkref{real_exp_series_converges})
 \end{aligned}`,
@@ -1700,7 +1684,9 @@ X(-X)
       paragraph([
         "2 つの積がどちらも ",
         math(String.raw`I`),
-        " なので、逆行列の定義により ",
+        " なので、",
+        ref("def_invertible_matrix"),
+        " により ",
         math(String.raw`\exp(X)`),
         " は正則で ",
         math(String.raw`\exp(X)^{-1}=\exp(-X)`),

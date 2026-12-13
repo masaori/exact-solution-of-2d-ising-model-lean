@@ -2550,6 +2550,43 @@ K_2^*\in\mathbb{R}\ \land\ K_2^*>0
     },
   },
   {
+    id: "bridge_005_definition_two_by_two_transfer_matrix",
+    kind: "definition",
+    title: { tex: String.raw`2\times 2 \text{ transfer matrix } A` },
+    labels: ["def_two_by_two_transfer_matrix"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`K_2 \in \mathbb{R}_{>0}`),
+        ". In this definition, a real number ",
+        math(String.raw`a`),
+        " written as an entry of a complex matrix is shorthand for its image ",
+        math(String.raw`a_{\mathbb{C}}`),
+        " under ",
+        ref("inclusion_rr_to_cc"),
+        ". Define ",
+        math(String.raw`A \in \mathrm{Mat}(2,\mathbb{C})`),
+        " by",
+      ]),
+      displayMath(
+        String.raw`A := \begin{pmatrix} \exp(K_2) & \exp(-K_2) \\ \exp(-K_2) & \exp(K_2) \end{pmatrix}`,
+      ),
+      paragraph([
+        "(that is, ",
+        math(String.raw`A_{ij} = \exp(K_2\,\varsigma_i\,\varsigma_j)`),
+        " with ",
+        math(String.raw`\varsigma_1 := +1,\ \varsigma_2 := -1`),
+        ").",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 two_by_two_transfer_identity の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "bridge_005_claim_two_by_two_transfer_identity",
     kind: "claim",
     origin: { path: "structured-latex/content/010_transfer_matrix_bridge.ts", ordinal: 7 },
@@ -2586,19 +2623,13 @@ K_2^*\in\mathbb{R}\ \land\ K_2^*>0
         ref("def_matrix_scalar_multiple"),
         " (in the proof we write ",
         math(String.raw`a_{\mathbb{C}}`),
-        " explicitly). If we define ",
+        " explicitly). For this ",
+        math(String.raw`K_2`),
+        ", with ",
         math(String.raw`A \in \mathrm{Mat}(2,\mathbb{C})`),
-        " by",
-      ]),
-      displayMath(
-        String.raw`A := \begin{pmatrix} \exp(K_2) & \exp(-K_2) \\ \exp(-K_2) & \exp(K_2) \end{pmatrix}`,
-      ),
-      paragraph([
-        "(that is, ",
-        math(String.raw`A_{ij} = \exp(K_2\,\varsigma_i\,\varsigma_j)`),
-        " with ",
-        math(String.raw`\varsigma_1 := +1,\ \varsigma_2 := -1`),
-        "), then",
+        " of ",
+        ref("def_two_by_two_transfer_matrix"),
+        ",",
       ]),
       displayMath(String.raw`A = (2 s_2)^{1/2}\exp\!\left(K_2^*\,\sigma^x\right)`),
       paragraph([
@@ -3275,7 +3306,7 @@ q\sinh K_2^*
         String.raw`\begin{aligned}
 A
 &= \begin{pmatrix} (\exp K_2)_{\mathbb{C}} & (\exp(-K_2))_{\mathbb{C}} \\ (\exp(-K_2))_{\mathbb{C}} & (\exp K_2)_{\mathbb{C}} \end{pmatrix}
-&&(\because A\ \text{by definition, and the notational convention of the claim}) \\
+&&(\because \blkref{def_two_by_two_transfer_matrix}\ \text{:}\ A\ \text{by definition, and the notational convention}) \\
 &= \begin{pmatrix} (q\cosh K_2^*)_{\mathbb{C}} & (q\sinh K_2^*)_{\mathbb{C}} \\ (q\sinh K_2^*)_{\mathbb{C}} & (q\cosh K_2^*)_{\mathbb{C}} \end{pmatrix}
 &&(\because \text{substituting the 2 equalities to be shown into the four entries simultaneously}) \\
 &= (2s_2)^{1/2}\exp\!\left(K_2^*\sigma^x\right)
@@ -3398,7 +3429,7 @@ A
         "We use ",
         math(String.raw`A \in \mathrm{Mat}(2,\mathbb{C})`),
         " of ",
-        ref("two_by_two_transfer_identity"),
+        ref("def_two_by_two_transfer_matrix"),
         " (",
         math(String.raw`A_{ij} = \exp(K_2\varsigma_i\varsigma_j)`),
         ", ",
@@ -3444,7 +3475,7 @@ A
 &= \prod_{m=1}^{M_{\mathrm{col}}}\left(\exp\!\left(K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
    &&(\because \blkref{real_inclusion_preserves_finite_product}\ (m \to M_{\mathrm{col}}\text{, }r_m \to \exp(K_2(\mu(m)\mu'(m))))) \\
 &= \prod_{m=1}^{M_{\mathrm{col}}} A_{i_m j_m}
-   &&(\because A\text{: its entries (}\blkref{two_by_two_transfer_identity}\text{: by its shorthand, }A_{ij}=(\exp(K_2\varsigma_i\varsigma_j))_{\mathbb{C}}\text{) and }\varsigma_{i_m}=\mu(m),\ \varsigma_{j_m}=\mu'(m)\text{, applied to all factors simultaneously}) \\
+   &&(\because A\text{: its entries (}\blkref{def_two_by_two_transfer_matrix}\text{: by its shorthand, }A_{ij}=(\exp(K_2\varsigma_i\varsigma_j))_{\mathbb{C}}\text{) and }\varsigma_{i_m}=\mu(m),\ \varsigma_{j_m}=\mu'(m)\text{, applied to all factors simultaneously}) \\
 &= \left(\underbrace{A \boxtimes \cdots \boxtimes A}_{M_{\mathrm{col}}}\right)_{\nu(\iota(\mu)),\nu(\iota(\mu'))}
    &&(\because \blkref{def_kronecker}\text{ (2): the entries of the Kronecker product}) \\
 &= \left(\underbrace{A \boxtimes \cdots \boxtimes A}_{M_{\mathrm{col}}}\right)_{\mathrm{ord}(\mu),\mathrm{ord}(\mu')}
@@ -3497,11 +3528,9 @@ A
         ref("kronecker_multilinear"),
         ", and the entrywise convergence given by the entry formula of ",
         ref("def_kronecker"),
-        " (2) (the same estimate ",
-        math(String.raw`|B_{kl}| \leq \|B\|`),
-        " as in the limit step of ",
-        ref("exp_of_diagonal_matrix"),
-        "), we get",
+        " (2) (",
+        ref("exp_converges"),
+        " (1b)), we get",
       ]),
       displayMath(
         String.raw`\exp\!\left(K_2^*\sigma_m^x\right)

@@ -1352,23 +1352,13 @@ Y_\nu Y_\mu
     ],
     proof: [
       paragraph([
-        "This claim is a claim on the matrix ring ",
-        math(String.raw`\mathrm{Mat}(d,\mathbb{C})`),
-        ", and it can be proved without using the theory of Lie groups and Lie algebras. We apply ",
+        "We apply ",
         ref("matrix_exp_conjugation"),
         " with ",
         math(String.raw`K:=\mathbb{C}`),
         " and ",
         math(String.raw`n:=d`),
-        ". That block is proved only from ",
-        ref("ad_binomial"),
-        " (the purely algebraic ad expansion formula) and ",
-        ref("real_exp_series_converges"),
-        ", ",
-        ref("matrix_norm_submultiplicativity"),
-        ", ",
-        ref("matrix_exp_series_converges"),
-        " (absolute convergence of the exponential series and submultiplicativity of the matrix norm), and does not depend on Lie group theory.",
+        ".",
       ]),
       paragraph([
         "Step 1: By ",
@@ -1394,7 +1384,7 @@ Y_\nu Y_\mu
         ", ",
         math(String.raw`\mathrm{ad}_X^{m+1}(Y)=[X,\mathrm{ad}_X^{m}(Y)]`),
         " of ",
-        ref("ad_binomial"),
+        ref("def_iterated_commutator"),
         ",",
       ]),
       displayMath(
@@ -1407,7 +1397,7 @@ Y_\nu Y_\mu
 &&\left(\because\ \mathrm{ad}_X\text{: the definition of its iterates}\right), \\
 \mathrm{ad}_X^{m}(Y)
 &= \underbrace{[X,[X,\dots,[X,Y]\dots]]}_{m}
-&&\left(\because\ m\in\mathbb{Z}_{\ge 0}\text{: iterating the recursion of }\blkref{ad_binomial}\text{}\right)
+&&\left(\because\ m\in\mathbb{Z}_{\ge 0}\text{: iterating the recursion of }\blkref{def_iterated_commutator}\text{}\right)
 \end{aligned}`,
       ),
       paragraph([
@@ -1436,15 +1426,7 @@ Y_\nu Y_\mu
 \end{aligned}`,
       ),
       paragraph([
-        "From the above, all the equalities of the claim hold. Note that the only place in this proof where analysis (limits) on the uncountable sets ",
-        math(String.raw`\mathbb{R}/\mathbb{C}`),
-        " is used is the convergence argument inside ",
-        ref("matrix_exp_conjugation"),
-        ", and its basis is ",
-        ref("matrix_completeness"),
-        " (completeness of ",
-        math(String.raw`\mathbb{R}`),
-        ").",
+        "From the above, all the equalities of the claim hold.",
       ]),
     ],
     conversion: {
@@ -2661,268 +2643,6 @@ k
     },
   },
   {
-    id: "evensector_claim_half_integer_phase_periodicity",
-    kind: "claim",
-    title: { tex: String.raw`\tilde\theta_\mu \text{: phase with shifted index } \exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C}) = \exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})` },
-    labels: ["half_integer_phase_periodicity"],
-    lean: ["Ising2D.checkPhase_period_for_checkZY", "Ising2D.thetaTilde_period_for_checkZY"],
-    statement: [
-      paragraph([
-        "Let ",
-        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
-        ", ",
-        math(String.raw`\mu\in\mathbb Z`),
-        ", and ",
-        math(String.raw`j\in\mathbb Z`),
-        ". We use ",
-        math(String.raw`\tilde\theta_\mu\in\mathbb R`),
-        " of ",
-        ref("def_theta_tilde"),
-        " together with its notation for images ",
-        math(String.raw`a_{\mathbb R}`),
-        " (",
-        math(String.raw`a\in\mathbb Z`),
-        "), and ",
-        math(String.raw`r_{\mathbb C}`),
-        " (",
-        math(String.raw`r\in\mathbb R`),
-        ") of ",
-        ref("inclusion_rr_to_cc"),
-        ". The expressions ",
-        math(String.raw`-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C},\ -i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}`),
-        " in the claim mean ",
-        math(String.raw`(-i)\,(\cdot)_{\mathbb C}`),
-        ", the product with ",
-        math(String.raw`-i := (-1_{\mathbb C})\,i`),
-        " (",
-        ref("multiply_by_minus_one"),
-        ") (the same reading as for the coefficients in ",
-        ref("def_half_integer_checkZ"),
-        " and ",
-        ref("def_half_integer_checkY"),
-        "). Then",
-      ]),
-      displayMath(String.raw`\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C}) = \exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})`),
-      paragraph([
-        "holds. The proof uses the periodicity with period ",
-        math(String.raw`2\pi`),
-        " of ",
-        math(String.raw`\cos,\sin`),
-        " on all real numbers (for ",
-        math(String.raw`x\in\mathbb R`),
-        " and ",
-        math(String.raw`n\in\mathbb Z`),
-        ", ",
-        math(String.raw`\cos(x+2\pi n_{\mathbb R})=\cos x`),
-        " and ",
-        math(String.raw`\sin(x+2\pi n_{\mathbb R})=\sin x`),
-        "). As stated in the preamble of ",
-        ref("euler_formula_cos_sin"),
-        ", the extension to all real numbers is not yet developed in this paper, so this claim presupposes that extension.",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "We compute the angle with the shifted index. By ",
-        ref("def_theta_tilde"),
-        ", ",
-        math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}`),
-        ".",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\tilde\theta_{\mu+M_{\mathrm{col}}}
-&=\frac{2\pi\left((\mu+M_{\mathrm{col}})_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \tilde\theta\text{: definition with }\mu+M_{\mathrm{col}}\in\mathbb Z\text{; }\blkref{def_theta_tilde}\bigr)\\
-&=\frac{2\pi\left((\mu_{\mathbb R}+(M_{\mathrm{col}})_{\mathbb R})-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a \to \mu,\ b \to M_{\mathrm{col}})\bigr)\\
-&=\frac{2\pi\left(\left((M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{: commutativity of addition}\bigr)\\
-&=\frac{2\pi\left(\left((M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R}\right)+\left(-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\bigr)\\
-&=\frac{2\pi\left((M_{\mathrm{col}})_{\mathbb R}+\left(\mu_{\mathbb R}+\left(-\tfrac12\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{: associativity of addition}\bigr)\\
-&=\frac{2\pi\left((M_{\mathrm{col}})_{\mathbb R}+\left(\mu_{\mathbb R}-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\text{ from right to left}\bigr)\\
-&=\frac{2\pi\left(\left(\mu_{\mathbb R}-\tfrac12\right)+(M_{\mathrm{col}})_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{: commutativity of addition}\bigr)\\
-&=\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)+2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{: distributivity}\bigr)\\
-&=\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}+\frac{2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{: sum of fractions with this denominator}\bigr)\\
-&=\tilde\theta_\mu+\frac{2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \tilde\theta_\mu\text{: definition; }\blkref{def_theta_tilde}\bigr)\\
-&=\tilde\theta_\mu+2\pi
-&&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{: cancellation}\bigr)
-\end{aligned}`),
-      paragraph(["Multiplying this by ", math(String.raw`j_{\mathbb R}`), " gives"]),
-      displayMath(String.raw`\begin{aligned}
-j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
-&=j_{\mathbb R}\left(\tilde\theta_\mu+2\pi\right)
-&&\bigl(\because\ \text{the chain above}\bigr)\\
-&=j_{\mathbb R}\tilde\theta_\mu+j_{\mathbb R}\cdot2\pi
-&&\bigl(\because\ \mathbb R\text{: distributivity}\bigr)\\
-&=j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}
-&&\bigl(\because\ \mathbb R\text{: commutativity of multiplication}\bigr)
-\end{aligned}`),
-      paragraph(["Using this, starting from the left-hand side of the claim,"]),
-      displayMath(
-        String.raw`\begin{aligned}
-\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})
-&=\exp\bigl(-\bigl(i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C}\bigr)\bigr)
-&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z\to(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})\bigr) \\
-&=(\cos(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}))_{\mathbb C}
-&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\text{ with }\theta=j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}\text{ substituted}\bigr) \\
-&=(\cos(j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}))_{\mathbb C}
-&&\bigl(\because\ \text{substituting the chain above at 2 places simultaneously}\bigr) \\
-&=(\cos(j_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}))_{\mathbb C}
-&&\bigl(\because\ j\in\mathbb Z\text{ and the periodicity of }\cos\text{ with period }2\pi\text{ applied}\ (x\to j_{\mathbb R}\tilde\theta_\mu,\ n\to j)\bigr) \\
-&=(\cos(j_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}
-&&\bigl(\because\ j\in\mathbb Z\text{ and the periodicity of }\sin\text{ with period }2\pi\text{ applied}\ (x\to j_{\mathbb R}\tilde\theta_\mu,\ n\to j)\bigr) \\
-&=\exp\bigl(-\bigl(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\bigr)\bigr)
-&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\text{ with }\theta=j_{\mathbb R}\tilde\theta_\mu\text{ (from right to left)}\bigr) \\
-&=\exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
-&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z\to(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})\text{ from right to left}\bigr)
-\end{aligned}`,
-      ),
-      paragraph(["holds."]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-02（全証明の SageMath 検算）: half_integer_checkZ_periodicity と half_integer_checkY_periodicity の証明が同じ二つの鎖（添字をずらした角度と係数の一致）を重複して持っていたので、係数の一致を一つの主張に切り出した。",
-        "2026-11-09（Lean の通しの証明）: 主張の -i(·)_C の読みが書かれていなかった。def_half_integer_checkZ・def_half_integer_checkY の係数と同じ (-i)(·)_C の読みを主張に書き、exp_of_negative_i_real_as_cos_minus_i_sin（-iθ_C は -(iθ_C)）を当てる 1 行目の前と末尾の行の後に negative_i_times_complex_is_negation_of_i_times の行を 1 行ずつ足した（4 等号 → 6 等号）。ほかの行は変えていない。",
-        "2026-11-10（Lean の通しの証明）: 1 行に 2 つの事実を当てていた 2 行を割った。角度の鎖の「ℝ の加法の結合律と交換律」を、交換律・差の定義（def_real_difference）・結合律・差の定義（右辺から左辺へ）・交換律の 5 行に（7 等号 → 11 等号）、主鎖の「cos,sin の 2π 周期性を 2 箇所へ同時適用」を、cos の周期性と sin の周期性の 2 行に（6 等号 → 7 等号）した。主張の中身は不変。",
-        "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49b2)。ℤ 全体で和を保つ主張の件）: 準備の鎖の 2 行目の名前だけの根拠「ι_{ℤ→ℝ} は和を保つ」を、新しく足した inclusion_zz_to_rr_preserves_sum（a → μ、b → M_col。μ ∈ ℤ は符号が決まっていない）の参照にした。主張・鎖・段数は不変。Lean の thetaTilde_period_for_checkZY の対応する段の Int.cast_add を Ising2D.inclusion_zz_to_rr_preserves_sum に替えた。",
-      ],
-    },
-  },
-  {
-    id: "evensector_003_claim_half_integer_checkZ_periodicity",
-    kind: "claim",
-    origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 5 },
-    title: { tex: String.raw`\check{Z}_\mu \text{: periodicity in the index } \check{Z}_{\mu+M_{\mathrm{col}}} = \check{Z}_\mu` },
-    labels: ["half_integer_checkZ_periodicity"],
-    lean: ["Ising2D.checkZ_period"],
-    statement: [
-      paragraph([
-        "Let ",
-        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
-        " and ",
-        math(String.raw`\mu\in\mathbb Z`),
-        ". For ",
-        math(String.raw`\tilde\theta_\mu`),
-        " of ",
-        ref("def_theta_tilde"),
-        " and the Fourier matrices of ",
-        ref("def_half_integer_checkZ"),
-        ", ",
-        math(String.raw`\check{Z}_{\mu+M_{\mathrm{col}}} = \check{Z}_\mu`),
-        " holds. Through ",
-        ref("half_integer_phase_periodicity"),
-        ", this claim presupposes the periodicity with period ",
-        math(String.raw`2\pi`),
-        " of ",
-        math(String.raw`\cos,\sin`),
-        " on all real numbers (not yet developed in this paper).",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "For ",
-        math(String.raw`j\in\{1,\dots,(M_{\mathrm{col}})_{\mathbb N}\}`),
-        ", we have ",
-        math(String.raw`j_{\mathbb Z}\in\mathbb Z`),
-        ", and in the notation of ",
-        ref("def_theta_tilde"),
-        ", ",
-        math(String.raw`(j_{\mathbb Z})_{\mathbb R}=j_{\mathbb R}`),
-        ". Starting from the left-hand side of the claim,",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\check{Z}_{\mu+M_{\mathrm{col}}}
-&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})Z_{j_{\mathbb Z}}
-&&\left(\because\ \blkref{def_half_integer_checkZ}\text{ with }\mu+M_{\mathrm{col}}\in\mathbb Z\text{ substituted}\right)\\
-&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu})_{\mathbb C})Z_{j_{\mathbb Z}}
-&&\left(\because\ \blkref{half_integer_phase_periodicity}\text{ with the integer }j_{\mathbb Z}\text{ applied to all terms simultaneously}\right)\\
-&=\check{Z}_{\mu}
-&&\left(\because\ \blkref{def_half_integer_checkZ}\text{ with }\mu\text{ substituted}\right)
-\end{aligned}`,
-      ),
-      paragraph(["holds."]),
-    ],
-    conversion: {
-      status: "converted",
-      notes: [
-        "旧複合ラベル def_half_integer_modes の (2) から、半整数運動量 Fourier Z 行列の添字周期性だけを独立した主張へ分離した。",
-        "2026-11-02（全証明の SageMath 検算）: 係数の一致の二つの鎖を half_integer_phase_periodicity へ切り出し、ここではそれを引く。",
-      ],
-    },
-  },
-  {
-    id: "evensector_003_claim_half_integer_checkY_periodicity",
-    kind: "claim",
-    origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 5 },
-    title: { tex: String.raw`\check{Y}_\mu \text{: periodicity in the index } \check{Y}_{\mu+M_{\mathrm{col}}} = \check{Y}_\mu` },
-    labels: ["half_integer_checkY_periodicity"],
-    lean: ["Ising2D.checkY_period"],
-    statement: [
-      paragraph([
-        "Let ",
-        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
-        " and ",
-        math(String.raw`\mu\in\mathbb Z`),
-        ". For ",
-        math(String.raw`\tilde\theta_\mu`),
-        " of ",
-        ref("def_theta_tilde"),
-        " and the Fourier matrices of ",
-        ref("def_half_integer_checkY"),
-        ", ",
-        math(String.raw`\check{Y}_{\mu+M_{\mathrm{col}}} = \check{Y}_\mu`),
-        " holds. Through ",
-        ref("half_integer_phase_periodicity"),
-        ", this claim presupposes the periodicity with period ",
-        math(String.raw`2\pi`),
-        " of ",
-        math(String.raw`\cos,\sin`),
-        " on all real numbers (not yet developed in this paper).",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "For ",
-        math(String.raw`j\in\{1,\dots,(M_{\mathrm{col}})_{\mathbb N}\}`),
-        ", we have ",
-        math(String.raw`j_{\mathbb Z}\in\mathbb Z`),
-        ", and in the notation of ",
-        ref("def_theta_tilde"),
-        ", ",
-        math(String.raw`(j_{\mathbb Z})_{\mathbb R}=j_{\mathbb R}`),
-        ". Starting from the left-hand side of the claim,",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\check{Y}_{\mu+M_{\mathrm{col}}}
-&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})Y_{j_{\mathbb Z}}
-&&\left(\because\ \blkref{def_half_integer_checkY}\text{ with }\mu+M_{\mathrm{col}}\in\mathbb Z\text{ substituted}\right)\\
-&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu})_{\mathbb C})Y_{j_{\mathbb Z}}
-&&\left(\because\ \blkref{half_integer_phase_periodicity}\text{ with the integer }j_{\mathbb Z}\text{ applied to all terms simultaneously}\right)\\
-&=\check{Y}_{\mu}
-&&\left(\because\ \blkref{def_half_integer_checkY}\text{ with }\mu\text{ substituted}\right)
-\end{aligned}`,
-      ),
-      paragraph(["holds."]),
-    ],
-    conversion: {
-      status: "converted",
-      notes: [
-        "旧複合ラベル def_half_integer_modes の (2) から、半整数運動量 Fourier Y 行列の添字周期性だけを独立した主張へ分離した。",
-        "2026-11-02（全証明の SageMath 検算）: 係数の一致の二つの鎖を half_integer_phase_periodicity へ切り出し、ここではそれを引く。",
-      ],
-    },
-  },
-  {
     id: "evensector_003a_definition_check_index_set",
     kind: "definition",
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 6 },
@@ -2950,67 +2670,14 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
       paragraph([
         "**Unless otherwise stated, the claims below are stated for ",
         math(String.raw`\mu, \nu \in \check{\mathcal{M}}`),
-        ".** The symbols defined in this chapter for all ",
-        math(String.raw`\mu \in \mathbb{Z}`),
-        " are ",
-        math(String.raw`\delta^{(M_{\mathrm{col}})}_{(\mu,\nu)}`),
-        " (",
-        math(String.raw`\mu, \nu \in \mathbb{Z}`),
-        ") of ",
-        ref("def_delta_M"),
-        ", ",
-        math(String.raw`\tilde\theta_\mu`),
-        " of ",
-        ref("def_theta_tilde"),
-        ", ",
-        math(String.raw`\check Z_\mu`),
-        " of ",
-        ref("def_half_integer_checkZ"),
-        ", and ",
-        math(String.raw`\check Y_\mu`),
-        " of ",
-        ref("def_half_integer_checkY"),
-        ". The claims in this chapter that state the periodicity in the index are ",
-        ref("half_integer_checkZ_periodicity"),
-        " and ",
-        ref("half_integer_checkY_periodicity"),
-        ". They are the bridge that brings an index appearing outside ",
-        math(String.raw`\check{\mathcal{M}}`),
-        " in the middle of a computation back into ",
-        math(String.raw`\check{\mathcal{M}}`),
-        ", so they must be stated over ",
-        math(String.raw`\mathbb{Z}`),
-        ".",
+        ".**",
       ]),
-      paragraph(["The following 5 properties are used repeatedly later."]),
+      paragraph(["The following properties are used repeatedly later."]),
       list([
-        [
-          math(
-            String.raw`\text{(1) } M_{\mathrm{col}} \text{ distinct momenta:}\quad
-\mu, \nu \in \check{\mathcal{M}},\ \mu \neq \nu \implies \tilde\theta_\mu \neq \tilde\theta_\nu,
-\qquad 0 < \tilde\theta_\mu < 2\pi`,
-          ),
-        ],
         [
           math(
             String.raw`\text{(2) closedness under the conjugate index:}\quad \mu \in \check{\mathcal{M}} \implies M_{\mathrm{col}}+1-\mu \in \check{\mathcal{M}}`,
           ),
-        ],
-        [
-          math(
-            String.raw`\text{(3) restatement of the conjugate index:}\quad \left(M_{\mathrm{col}}+1-\mu\right) - \left(1-\mu\right) = M_{\mathrm{col}},
-\quad \text{that is, } 1-\mu \equiv M_{\mathrm{col}}+1-\mu \pmod M_{\mathrm{col}}`,
-          ),
-        ],
-        [
-          math(
-            String.raw`\text{(4) self-conjugate point:}\quad
-\mu \in \check{\mathcal{M}},\ M_{\mathrm{col}}+1-\mu = \mu
-\iff M_{\mathrm{col}} \text{ is odd and } \mu = \tfrac{M_{\mathrm{col}}+1}{2}`,
-          ),
-          ". In this case ",
-          math(String.raw`\tilde\theta_\mu = \pi`),
-          ".",
         ],
         [
           math(
@@ -3031,96 +2698,8 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
           " otherwise).",
         ],
       ]),
-      paragraph([
-        "(5) states that restricting the range to ",
-        math(String.raw`\check{\mathcal{M}}`),
-        " **makes the congruence disappear**. Therefore, in the claims below, no congruence is needed to specify the pair ",
-        math(String.raw`(\mu,\ M_{\mathrm{col}}+1-\mu)`),
-        ".",
-      ]),
     ],
     proof: [
-      paragraph([
-        "(1) By ",
-        ref("def_theta_tilde"),
-        ", ",
-        math(String.raw`\tilde\theta_\mu = \dfrac{2\pi\left(\mu-\frac12\right)}{M_{\mathrm{col}}}`),
-        ".",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\tilde\theta_\nu - \tilde\theta_\mu
-&= \frac{2\pi\left(\nu-\frac12\right)}{M_{\mathrm{col}}} - \frac{2\pi\left(\mu-\frac12\right)}{M_{\mathrm{col}}}
-&&\bigl(\because \blkref{def_theta_tilde}\text{: the definition of } \tilde\theta \text{ applied}\bigr) \\
-&= \frac{2\pi}{M_{\mathrm{col}}}\left(\nu - \mu\right)
-&&\bigl(\because \text{reducing to a common denominator and distributivity}\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "holds. From ",
-        math(String.raw`0 < \pi`),
-        " of ",
-        ref("pi_is_positive"),
-        " and ",
-        math(String.raw`0 < 2`),
-        ", we have ",
-        math(String.raw`0 < 2\pi`),
-        ", since in ",
-        math(String.raw`\mathbb{R}`),
-        " the product of positive numbers is positive (",
-        math(String.raw`\mathbb{R}`),
-        " is an ordered field, ",
-        ref("set_and_algebra_notation"),
-        "). From ",
-        math(String.raw`M_{\mathrm{col}} \geq 2 > 0`),
-        " and the fact that in ",
-        math(String.raw`\mathbb{R}`),
-        " the reciprocal of a positive number is positive (again because it is an ordered field), we get ",
-        math(String.raw`0 < \frac{1}{M_{\mathrm{col}}}`),
-        ", and the product of this with ",
-        math(String.raw`0 < 2\pi`),
-        " gives ",
-        math(String.raw`\frac{2\pi}{M_{\mathrm{col}}} > 0`),
-        ". Hence ",
-        math(String.raw`\mu \neq \nu`),
-        " implies ",
-        math(String.raw`\tilde\theta_\mu \neq \tilde\theta_\nu`),
-        ". The same formula also shows that ",
-        math(String.raw`\mu \mapsto \tilde\theta_\mu`),
-        " is strictly increasing, so for ",
-        math(String.raw`1 \leq \mu \leq M_{\mathrm{col}}`),
-        " we have",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\tilde\theta_1
-&=\frac{2\pi\left(1-\frac12\right)}{M_{\mathrm{col}}}
-&&\left(\because\ \blkref{def_theta_tilde}\text{: the definition of }\tilde\theta\text{ applied}\right)\\
-&=\frac{\pi}{M_{\mathrm{col}}}
-&&\left(\because\ \mathbb R\text{: arithmetic}\right)\\
-&\leq\tilde\theta_\mu
-&&\left(\because\ 1\leq\mu\text{ and }\mu\mapsto\tilde\theta_\mu\text{ is increasing}\right)\\
-&\leq\tilde\theta_{M_{\mathrm{col}}}
-&&\left(\because\ \mu\leq M_{\mathrm{col}}\text{ and }\mu\mapsto\tilde\theta_\mu\text{ is increasing}\right)\\
-&=\frac{2\pi\left(M_{\mathrm{col}}-\frac12\right)}{M_{\mathrm{col}}}
-&&\left(\because\ \blkref{def_theta_tilde}\text{: the definition of }\tilde\theta\text{ applied}\right)\\
-&=2\pi-\frac{\pi}{M_{\mathrm{col}}}
-&&\left(\because\ \mathbb R\text{: arithmetic}\right)
-\end{aligned}`,
-      ),
-      paragraph([
-        "and the product of ",
-        math(String.raw`0 < \pi`),
-        " with the above ",
-        math(String.raw`0 < \frac{1}{M_{\mathrm{col}}}`),
-        " gives ",
-        math(String.raw`0 < \frac{\pi}{M_{\mathrm{col}}}`),
-        " and ",
-        math(String.raw`2\pi - \frac{\pi}{M_{\mathrm{col}}} < 2\pi`),
-        ", so ",
-        math(String.raw`0 < \tilde\theta_\mu < 2\pi`),
-        ".",
-      ]),
       paragraph([
         "(2) Multiplying each side of ",
         math(String.raw`1 \leq \mu \leq M_{\mathrm{col}}`),
@@ -3138,55 +2717,6 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
         math(String.raw`M_{\mathrm{col}}+1-\mu \in \check{\mathcal{M}}`),
         ".",
       ]),
-      paragraph([
-        "(3) ",
-        math(String.raw`(M_{\mathrm{col}}+1-\mu) - (1-\mu) = M_{\mathrm{col}}`),
-        " follows just by expanding. By the meaning of congruence in ",
-        ref("def_delta_M"),
-        ", the fact that the difference is a multiple of ",
-        math(String.raw`M_{\mathrm{col}}`),
-        " is ",
-        math(String.raw`1-\mu \equiv M_{\mathrm{col}}+1-\mu \pmod M_{\mathrm{col}}`),
-        ".",
-      ]),
-      paragraph([
-        "(4) ",
-        math(String.raw`M_{\mathrm{col}}+1-\mu = \mu`),
-        " is equivalent to ",
-        math(String.raw`M_{\mathrm{col}}+1 = 2\mu`),
-        ", which is equivalent to ",
-        math(String.raw`\mu = \frac{M_{\mathrm{col}}+1}{2}`),
-        ". Since ",
-        math(String.raw`\mu \in \mathbb{Z}`),
-        ", ",
-        math(String.raw`M_{\mathrm{col}}+1`),
-        " must be even, that is, ",
-        math(String.raw`M_{\mathrm{col}}`),
-        " must be odd. Conversely, if ",
-        math(String.raw`M_{\mathrm{col}}`),
-        " is odd, then ",
-        math(String.raw`\frac{M_{\mathrm{col}}+1}{2} \in \mathbb{Z}`),
-        ", and together with ",
-        math(String.raw`M_{\mathrm{col}} \geq 2`),
-        " we have ",
-        math(String.raw`1 \leq \frac{M_{\mathrm{col}}+1}{2} \leq M_{\mathrm{col}}`),
-        " (the right inequality is ",
-        math(String.raw`M_{\mathrm{col}}+1 \leq 2M_{\mathrm{col}} \iff 1 \leq M_{\mathrm{col}}`),
-        "), so ",
-        math(String.raw`\frac{M_{\mathrm{col}}+1}{2} \in \check{\mathcal{M}}`),
-        ". In this case",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\tilde\theta_{\frac{M_{\mathrm{col}}+1}{2}}
-&= \frac{2\pi\left(\frac{M_{\mathrm{col}}+1}{2}-\frac12\right)}{M_{\mathrm{col}}}
-&&\bigl(\because \blkref{def_theta_tilde}\text{: the definition of } \tilde\theta \text{ applied}\bigr) \\
-&= \frac{2\pi\cdot\frac{M_{\mathrm{col}}}{2}}{M_{\mathrm{col}}}
-&&\bigl(\because \tfrac{M_{\mathrm{col}}+1}{2}-\tfrac12 = \tfrac{M_{\mathrm{col}}}{2}\bigr) \\
-&= \pi
-&&\bigl(\because \text{cancellation}\bigr)
-\end{aligned}`,
-      ),
       paragraph([
         "(5) ",
         math(String.raw`(\Leftarrow)`),
@@ -3261,6 +2791,7 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
         "𝓜̌ = {1,…,M} はこれ以上減らせない: θ~_μ (μ = 1..M) は (0,2π) 内の相異なる M 個であり ((1))、共役 μ ↦ M+1−μ について閉じている ((2))。008 章の 𝓜 = {−M,…,−1,1,…,M} が μ ↦ −μ について閉じていたのと同じ構造である。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認）: (1) の 2π/M_col > 0 と 0 < π/M_col を、pi_is_positive の 0 < π から正の数どうしの積と正の数の逆数は正（ℝ は順序体 set_and_algebra_notation）の段を書いて導く形にした。値と主張は不変。",
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",
+        "2026-12-13: どのブロックも使わない (1)（相異なる M_col 個の運動量と 0 < θ̃_μ < 2π）・(3)（共役添字の言い換え）・(4)（自己共役点）とその証明の段、(5) の言い換えの文を、参照用ノート note_evensector_003a_definition_check_index_set_unused_items へ移した。ほかの主張の紹介の文（μ ∈ ℤ 全体で定める記号と添字の周期性の主張の紹介）を、参照用ノート note_evensector_003a_definition_check_index_set_non_ground_citation へ移した。(2)(5) の番号は変えていない。",
       ],
     },
   },
@@ -4069,13 +3600,7 @@ A\!\left(\tilde\theta_\mu\right) = B_1\!\left(\tilde\theta_\mu\right) B_2 B_1\!\
         ref("def_half_integer_checkY"),
         " are defined for ",
         math(String.raw`\mu \in \mathbb{Z}`),
-        ", but by the index periodicity ",
-        math(String.raw`\check{Z}_{\mu+M_{\mathrm{col}}} = \check{Z}_\mu`),
-        " of ",
-        ref("half_integer_checkZ_periodicity"),
-        " there are essentially ",
-        math(String.raw`M_{\mathrm{col}}`),
-        " distinct indices. **All the claims below are stated for ",
+        ", but **all the claims below are stated for ",
         math(String.raw`\mu \in \check{\mathcal{M}} = \{1,\dots,M_{\mathrm{col}}\}`),
         " of ",
         ref("def_check_index_set"),
@@ -4179,6 +3704,84 @@ h\left(V_1^{(+)}\right)^{1/2}
     conversion: { status: "added" },
   },
   {
+    id: "evensectorT_definition_second_transfer_matrix_prefactor_abbreviation",
+    kind: "definition",
+    title: { tex: String.raw`V_2 \text{: abbreviation of its coefficient, } a` },
+    labels: ["def_second_transfer_matrix_prefactor_abbreviation"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`),
+        ". We write ",
+        math(String.raw`(2\sinh 2K_2)^{M_{\mathrm{col}}/2}\in\mathbb{R}_{>0}`),
+        " of ",
+        ref("def_second_transfer_matrix_prefactor"),
+        ", using ",
+        math(String.raw`s_2=\sinh 2K_2`),
+        " of ",
+        ref("def_indexed_hyperbolic_abbreviations"),
+        ", as",
+      ]),
+      displayMath(String.raw`a:=(2s_2)^{M_{\mathrm{col}}/2}\in\mathbb{R}_{>0}`),
+      paragraph(["for short."]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 V2_invertible の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "evensectorT_definition_exponent_of_second_transfer_matrix",
+    kind: "definition",
+    title: { tex: String.raw`V_2 \text{: the exponent } Y` },
+    labels: ["def_exponent_of_second_transfer_matrix"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`),
+        " and use ",
+        math(String.raw`R=\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " of ",
+        ref("def_invertible_elements_of_R"),
+        " with ",
+        math(String.raw`M`),
+        " taken to be ",
+        math(String.raw`M_{\mathrm{col}}`),
+        ". Use ",
+        math(String.raw`K_2^*\in\mathbb{R}_{>0}`),
+        " defined in ",
+        ref("def_transfer_matrix_symbols"),
+        ", ",
+        math(String.raw`H_2\in R`),
+        " of ",
+        ref("def_H2"),
+        " and the imaginary unit ",
+        math(String.raw`i\in\mathbb{C}`),
+        " of ",
+        ref("def_imaginary_unit"),
+        ", and let ",
+        math(String.raw`(K_2^*)_{\mathbb{C}}\in\mathbb{C}`),
+        " be the image under ",
+        ref("inclusion_rr_to_cc"),
+        ". Define",
+      ]),
+      displayMath(String.raw`Y:=\bigl(i(K_2^*)_{\mathbb{C}}\bigr)H_2\in R`),
+      paragraph([
+        "(the scalar multiple is that of ",
+        ref("def_matrix_scalar_multiple"),
+        ").",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 V2_invertible の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "evensectorT_claim_V2_invertible",
     kind: "claim",
     origin: { path: "structured-latex/content/014_even_sector_T_action.ts", ordinal: 3 },
@@ -4199,34 +3802,23 @@ h\left(V_1^{(+)}\right)^{1/2}
         math(String.raw`M_{\mathrm{col}}`),
         ". Use ",
         math(String.raw`V_2\in R`),
-        " and ",
-        math(String.raw`K_2^*\in\mathbb{R}_{>0}`),
         " defined in ",
         ref("def_transfer_matrix_symbols"),
         ", ",
-        math(String.raw`H_2\in R`),
+        math(String.raw`a\in\mathbb{R}_{>0}`),
         " of ",
-        ref("def_H2"),
-        ", ",
-        math(String.raw`a:=(2s_2)^{M_{\mathrm{col}}/2}\in\mathbb{R}_{>0}`),
-        " of ",
-        ref("def_second_transfer_matrix_prefactor"),
-        " (",
-        math(String.raw`s_2`),
-        " is that of ",
-        ref("def_indexed_hyperbolic_abbreviations"),
-        ")",
+        ref("def_second_transfer_matrix_prefactor_abbreviation"),
         " and its reciprocal ",
         math(String.raw`a^{-1}\in\mathbb{R}`),
         "; let ",
-        math(String.raw`(K_2^*)_{\mathbb{C}}, (a^{-1})_{\mathbb{C}}\in\mathbb{C}`),
-        " be the images under ",
+        math(String.raw`(a^{-1})_{\mathbb{C}}\in\mathbb{C}`),
+        " be the image under ",
         ref("inclusion_rr_to_cc"),
         ", and let ",
-        math(String.raw`Y:=\bigl(i(K_2^*)_{\mathbb{C}}\bigr)H_2\in R`),
-        " (the scalar multiple is that of ",
-        ref("def_matrix_scalar_multiple"),
-        ", ",
+        math(String.raw`Y\in R`),
+        " be that of ",
+        ref("def_exponent_of_second_transfer_matrix"),
+        " (",
         math(String.raw`-Y`),
         " is that of ",
         ref("def_matrix_negation"),
@@ -4245,7 +3837,9 @@ h\left(V_1^{(+)}\right)^{1/2}
       paragraph([
         "We use ",
         math(String.raw`Y`),
-        " of the claim (the ",
+        " of ",
+        ref("def_exponent_of_second_transfer_matrix"),
+        " (the ",
         math(String.raw`K_2^*`),
         " and the coefficient ",
         math(String.raw`(2s_2)^{M_{\mathrm{col}}/2}`),
@@ -4259,7 +3853,9 @@ h\left(V_1^{(+)}\right)^{1/2}
         math(String.raw`a_{\mathbb{C}}`),
         " below, respectively). For ",
         math(String.raw`a`),
-        " of the claim,",
+        " of ",
+        ref("def_second_transfer_matrix_prefactor_abbreviation"),
+        ",",
       ]),
       displayMath(String.raw`\begin{aligned}
 a
@@ -4312,9 +3908,9 @@ V_2h
 &=\Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\left(iK_2^*H_2\right)\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{V2_exponential_representation}\bigr)\\
 &=\Bigl(a_{\mathbb{C}}\exp\!\left(iK_2^*H_2\right)\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ a\ \text{as set}\ (\text{the coefficient is the image under}\ \blkref{inclusion_rr_to_cc}\ \text{, namely}\ a_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_second_transfer_matrix_prefactor_abbreviation}\ \text{:}\ a\ \text{as defined}\ (\text{the coefficient is the image under}\ \blkref{inclusion_rr_to_cc}\ \text{, namely}\ a_{\mathbb{C}})\bigr)\\
 &=\bigl(a_{\mathbb{C}}\exp(Y)\bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ Y\ \text{as set}\ (K_2^*\ \text{is the image under}\ \blkref{inclusion_rr_to_cc}\ \text{, namely}\ (K_2^*)_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_exponent_of_second_transfer_matrix}\ \text{:}\ Y\ \text{as defined}\ (K_2^*\ \text{is the image under}\ \blkref{inclusion_rr_to_cc}\ \text{, namely}\ (K_2^*)_{\mathbb{C}})\bigr)\\
 &=a_{\mathbb{C}}\Bigl(\exp(Y)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\Bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\bigr)\\
 &=a_{\mathbb{C}}\Bigl((a^{-1})_{\mathbb{C}}\bigl(\exp(Y)\exp(-Y)\bigr)\Bigr)
@@ -4339,9 +3935,9 @@ hV_2
 &=\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\left(iK_2^*H_2\right)\Bigr)
 &&\bigl(\because\ \blkref{V2_exponential_representation}\bigr)\\
 &=\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\Bigl(a_{\mathbb{C}}\exp\!\left(iK_2^*H_2\right)\Bigr)
-&&\bigl(\because\ a\ \text{as set}\ (\text{the coefficient is the image under}\ \blkref{inclusion_rr_to_cc}\ \text{, namely}\ a_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_second_transfer_matrix_prefactor_abbreviation}\ \text{:}\ a\ \text{as defined}\ (\text{the coefficient is the image under}\ \blkref{inclusion_rr_to_cc}\ \text{, namely}\ a_{\mathbb{C}})\bigr)\\
 &=\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\bigl(a_{\mathbb{C}}\exp(Y)\bigr)
-&&\bigl(\because\ Y\ \text{as set}\ (K_2^*\ \text{is the image under}\ \blkref{inclusion_rr_to_cc}\ \text{, namely}\ (K_2^*)_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_exponent_of_second_transfer_matrix}\ \text{:}\ Y\ \text{as defined}\ (K_2^*\ \text{is the image under}\ \blkref{inclusion_rr_to_cc}\ \text{, namely}\ (K_2^*)_{\mathbb{C}})\bigr)\\
 &=(a^{-1})_{\mathbb{C}}\Bigl(\exp(-Y)\bigl(a_{\mathbb{C}}\exp(Y)\bigr)\Bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\bigr)\\
 &=(a^{-1})_{\mathbb{C}}\Bigl(a_{\mathbb{C}}\bigl(\exp(-Y)\exp(Y)\bigr)\Bigr)
@@ -4517,7 +4113,7 @@ V^{(+)}
         ", ",
         math(String.raw`T'_g(X):=(gX)g^{-1}`),
         ", for the map of ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         " with ",
         math(String.raw`n`),
         " taken to be ",
@@ -4529,7 +4125,7 @@ V^{(+)}
         " (to distinguish in notation the ",
         math(String.raw`T_B`),
         " of ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         " from the ",
         math(String.raw`T_g`),
         " of ",
@@ -4545,7 +4141,7 @@ V^{(+)}
         ", ",
         math(String.raw`g`),
         " is invertible in the sense of ",
-        ref("conjugation_is_ring_homomorphism"),
+        ref("def_invertible_matrix"),
         ", and ",
         math(String.raw`g^{-1}`),
         " is also the inverse matrix there. We read ",
@@ -4697,7 +4293,7 @@ T_{(V^{(+)})}(X)
         ", ",
         math(String.raw`x^{m+1} := x^{m}x`),
         " of ",
-        ref("scalar_exp_is_limit_of_partial_sums"),
+        ref("def_power_of_complex_number"),
         ". The product of a coefficient and a matrix is a scalar multiple. Then the following hold.",
       ]),
       paragraph(["(h1.z)"]),
@@ -4807,7 +4403,7 @@ C_0
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\check{Z}_\mu
 &&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{0}\bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places. }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["Induction step (", math(String.raw`n`), " even). Assume ", math(String.raw`C_n = \bigl((-1)^{n/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigr)\check{Z}_\mu`), "."]),
       displayMath(String.raw`\begin{aligned}
@@ -4833,7 +4429,7 @@ C_{n+1}
 &= \bigl(\bigl((-1)^{n/2}\bigl(\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_1)_{\mathbb{C}}\bigr)\bigr)\bigr)\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\check{Y}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: associativity of multiplication}\bigr)\\
 &= \bigl((-1)^{n/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{((n+1)-1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\check{Y}_\mu
 &&\bigl(\because\ \tfrac{n}{2} = \tfrac{(n+1)-1}{2}\bigr)
 \end{aligned}`),
@@ -4875,7 +4471,7 @@ C_{n+1}
 &= \bigl(\bigl(\bigl((-1)^{(n-1)/2}(-1)\bigr)\bigl(\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_1)_{\mathbb{C}}\bigr)\bigr)\bigr)\bigl(\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Z}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}\bigr)\\
 &= \bigl(\bigl((-1)^{(n-1)/2+1}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)\bigl(\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_1)_{\mathbb{C}}\text{. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_1)_{\mathbb{C}}\text{. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl(\bigl((-1)^{(n-1)/2+1}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)1_{\mathbb{C}}\bigr)\check{Z}_\mu
 &&\bigl(\because\ \text{the equality from the Preparation }\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr) = 1_{\mathbb{C}}\bigr)\\
 &= \bigl((-1)^{(n-1)/2+1}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Z}_\mu
@@ -4894,7 +4490,7 @@ D_0
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\check{Y}_\mu
 &&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{0}\bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places. }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["Induction step (", math(String.raw`n`), " even). Assume ", math(String.raw`D_n = \bigl((-1)^{n/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigr)\check{Y}_\mu`), "."]),
       displayMath(String.raw`\begin{aligned}
@@ -4928,7 +4524,7 @@ D_{n+1}
 &= \bigl(\bigl(\bigl((-1)^{n/2}(-1)\bigr)\bigl(\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_1)_{\mathbb{C}}\bigr)\bigr)\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\check{Z}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}\bigr)\\
 &= \bigl((-1)^{n/2+1}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_1)_{\mathbb{C}}\text{. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_1)_{\mathbb{C}}\text{. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{((n+1)+1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\check{Z}_\mu
 &&\bigl(\because\ \tfrac{n}{2}+1 = \tfrac{(n+1)+1}{2}\bigr)
 \end{aligned}`),
@@ -4962,7 +4558,7 @@ D_{n+1}
 &= \bigl(\bigl((-1)^{(n+1)/2}\bigl(\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_1)_{\mathbb{C}}\bigr)\bigr)\bigr)\bigl(\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Y}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}\bigr)\\
 &= \bigl(\bigl((-1)^{(n+1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)\bigl(\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl(\bigl((-1)^{(n+1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)1_{\mathbb{C}}\bigr)\check{Y}_\mu
 &&\bigl(\because\ \text{the equality from the Preparation }\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr) = 1_{\mathbb{C}}\bigr)\\
 &= \bigl((-1)^{(n+1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Y}_\mu
@@ -4979,7 +4575,7 @@ E_0
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\check{Z}_\mu
 &&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{0}\bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places. }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["Induction step (", math(String.raw`n`), " even). Assume ", math(String.raw`E_n = \bigl((-1)^{n/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigr)\check{Z}_\mu`), "."]),
       displayMath(String.raw`\begin{aligned}
@@ -5011,7 +4607,7 @@ E_{n+1}
 &= \bigl(\bigl((-1)^{n/2}(-1)\bigr)\bigl(\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Y}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}\bigr)\\
 &= \bigl((-1)^{n/2+1}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_2^*)_{\mathbb{C}}\text{. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_2^*)_{\mathbb{C}}\text{. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{((n+1)+1)/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Y}_\mu
 &&\bigl(\because\ \tfrac{n}{2}+1 = \tfrac{(n+1)+1}{2}\bigr)
 \end{aligned}`),
@@ -5037,7 +4633,7 @@ E_{n+1}
 &= \bigl((-1)^{(n+1)/2}\bigl(\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Z}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: associativity of multiplication}\bigr)\\
 &= \bigl((-1)^{(n+1)/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["The last line is the right-hand side of the claim for the parity of ", math(String.raw`n+1`), ". This proves (h2.z)."]),
       paragraph(["Proof of (h2.y). Put ", math(String.raw`F_n := \underbrace{\left[(K_2^*)_{\mathbb{C}} H_2,\dots,\left[(K_2^*)_{\mathbb{C}} H_2, \check{Y}_\mu\right]\dots\right]}_{n}\in R`), " (", math(String.raw`n\in\mathbb{Z}_{\geq 0}`), ") and prove the claim by induction on ", math(String.raw`n`), ". Base case (", math(String.raw`n = 0`), ")."]),
@@ -5050,7 +4646,7 @@ F_0
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\check{Y}_\mu
 &&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{0}\bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places. }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["Induction step (", math(String.raw`n`), " even). Assume ", math(String.raw`F_n = \bigl((-1)^{n/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigr)\check{Y}_\mu`), "."]),
       displayMath(String.raw`\begin{aligned}
@@ -5074,7 +4670,7 @@ F_{n+1}
 &= \bigl((-1)^{n/2}\bigl(\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Z}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: associativity of multiplication}\bigr)\\
 &= \bigl((-1)^{n/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{((n+1)-1)/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Z}_\mu
 &&\bigl(\because\ \tfrac{n}{2} = \tfrac{(n+1)-1}{2}\bigr)
 \end{aligned}`),
@@ -5108,7 +4704,7 @@ F_{n+1}
 &= \bigl(\bigl((-1)^{(n-1)/2}(-1)\bigr)\bigl(\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Y}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}\bigr)\\
 &= \bigl((-1)^{(n-1)/2+1}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_2^*)_{\mathbb{C}}\text{. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_2^*)_{\mathbb{C}}\text{. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{(n+1)/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Y}_\mu
 &&\bigl(\because\ \tfrac{n-1}{2}+1 = \tfrac{n+1}{2}\bigr)
 \end{aligned}`),
@@ -5185,7 +4781,7 @@ F_{n+1}
         "), we have ",
         math(String.raw`2_{\mathbb{C}}\in\mathbb{C}^{\times}`),
         " (",
-        ref("multiplicative_group_of_cc"),
+        ref("def_nonzero_complex_numbers"),
         "), and ",
         math(String.raw`\tfrac{i}{2} \in \mathbb{C}`),
         " is the quotient ",
@@ -5199,7 +4795,7 @@ F_{n+1}
         " and ",
         math(String.raw`x^{m+1} := x^{m}x`),
         " of ",
-        ref("scalar_exp_is_limit_of_partial_sums"),
+        ref("def_power_of_complex_number"),
         ". The ",
         math(String.raw`2`),
         " appearing in the coefficients of this claim and in the expressions of its proof (including (",
@@ -5262,7 +4858,7 @@ F_{n+1}
 &= 1_{\mathbb{C}}\,W
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)\\
 &= \alpha^{0}\,W
-&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers; }\blkref{def_power_of_complex_number}\bigr)\\
 &= \alpha^{0}\,\mathrm{ad}^{0}_{X}(W)
 &&\bigl(\because\ \mathrm{ad}^{0}_X(W) = W\text{; }\blkref{def_ad_X_matrix}\bigr)
 \end{aligned}`),
@@ -5278,7 +4874,7 @@ F_{n+1}
 &= \bigl(\alpha^{m}\,\alpha\bigr)\left[X,\ \mathrm{ad}^{m}_{X}(W)\right]
 &&\bigl(\because\ \mathbb{C}\text{: commutativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \alpha^{m+1}\left[X,\ \mathrm{ad}^{m}_{X}(W)\right]
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers; }\blkref{def_power_of_complex_number}\bigr)\\
 &= \alpha^{m+1}\,\mathrm{ad}^{m+1}_{X}(W)
 &&\bigl(\because\ \mathrm{ad}^{m+1}_X(W) = [X,\mathrm{ad}^{m}_X(W)]\text{ (recursion); }\blkref{def_ad_X_matrix}\bigr)
 \end{aligned}`),
@@ -5329,15 +4925,15 @@ i\,i
       displayMath(String.raw`\begin{aligned}
 \left(\tfrac{i}{2}\right)^{0}(2k)^{0}
 &= 1_{\mathbb{C}}\,1_{\mathbb{C}}
-&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)\\
 &= i^{0}k^{0}
-&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["Induction step. Assume (", math(String.raw`\dagger`), ") for ", math(String.raw`m`), "."]),
       displayMath(String.raw`\begin{aligned}
 \left(\tfrac{i}{2}\right)^{m+1}(2k)^{m+1}
 &= \Bigl(\left(\tfrac{i}{2}\right)^{m}\tfrac{i}{2}\Bigr)\bigl((2k)^{m}(2k)\bigr)
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\left(\tfrac{i}{2}\right)^{m}(2k)^{m}\Bigr)\Bigl(\tfrac{i}{2}(2k)\Bigr)
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl(i^{m}k^{m}\bigr)\Bigl(\tfrac{i}{2}(2k)\Bigr)
@@ -5353,7 +4949,7 @@ i\,i
 &= \bigl(i^{m}i\bigr)\bigl(k^{m}k\bigr)
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= i^{m+1}k^{m+1}
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph([
         "Preparation (powers of the coefficients, part two). We show by induction on ",
@@ -5367,7 +4963,7 @@ i^{2\cdot 0}(-1_{\mathbb{C}})^{0}
 &= i^{0}(-1_{\mathbb{C}})^{0}
 &&\bigl(\because\ 2\cdot 0 = 0\ (\mathbb{Z})\bigr)\\
 &= 1_{\mathbb{C}}\,1_{\mathbb{C}}
-&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)\\
 &= 1_{\mathbb{C}}
 &&\bigl(\because\ \mathbb{C}\text{: multiplicative identity; }\blkref{complex_numbers_form_a_field}\bigr)
 \end{aligned}`),
@@ -5377,7 +4973,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= i^{(2l+1)+1}(-1_{\mathbb{C}})^{l+1}
 &&\bigl(\because\ 2(l+1) = (2l+1)+1\ (\mathbb{Z})\bigr)\\
 &= \bigl(\bigl(i^{2l}\,i\bigr)i\bigr)\bigl((-1_{\mathbb{C}})^{l}(-1_{\mathbb{C}})\bigr)
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 3 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 3 places; }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl((i\,i)(-1_{\mathbb{C}})\bigr)
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= 1_{\mathbb{C}}\bigl((i\,i)(-1_{\mathbb{C}})\bigr)
@@ -5428,7 +5024,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= \Bigl(\bigl(i^{2l+1}k_1^{\,n}\bigr)\bigl((-1_{\mathbb{C}})^{l}e_{-}\bigr)\Bigr)\check{Y}_\mu
 &&\bigl(\because\ n = 2l+1\bigr)\\
 &= \Bigl(\bigl(\bigl(i^{2l}\,i\bigr)k_1^{\,n}\bigr)\bigl((-1_{\mathbb{C}})^{l}e_{-}\bigr)\Bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers; }\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl(i\,k_1^{\,n}e_{-}\bigr)\Bigr)\check{Y}_\mu
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl(1_{\mathbb{C}}\bigl(i\,k_1^{\,n}e_{-}\bigr)\bigr)\check{Y}_\mu
@@ -5488,7 +5084,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= \Bigl(\bigl(i^{2l+1}k_1^{\,n}\bigr)\bigl((-1_{\mathbb{C}})^{l+1}e_{+}\bigr)\Bigr)\check{Z}_\mu
 &&\bigl(\because\ n = 2l+1\bigr)\\
 &= \Bigl(\bigl(\bigl(i^{2l}\,i\bigr)k_1^{\,n}\bigr)\bigl(\bigl((-1_{\mathbb{C}})^{l}(-1_{\mathbb{C}})\bigr)e_{+}\bigr)\Bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl(\bigl((-1_{\mathbb{C}})\,i\bigr)k_1^{\,n}e_{+}\bigr)\Bigr)\check{Z}_\mu
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \Bigl(1_{\mathbb{C}}\bigl(\bigl((-1_{\mathbb{C}})\,i\bigr)k_1^{\,n}e_{+}\bigr)\Bigr)\check{Z}_\mu
@@ -5512,7 +5108,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= \Bigl(i^{2l+1}\bigl((-1_{\mathbb{C}})^{l+1}(2k_2)^{n}\bigr)\Bigr)\check{Y}_\mu
 &&\bigl(\because\ n = 2l+1\bigr)\\
 &= \Bigl(\bigl(i^{2l}\,i\bigr)\bigl(\bigl((-1_{\mathbb{C}})^{l}(-1_{\mathbb{C}})\bigr)(2k_2)^{n}\bigr)\Bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl(\bigl((-1_{\mathbb{C}})\,i\bigr)(2k_2)^{n}\bigr)\Bigr)\check{Y}_\mu
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \Bigl(1_{\mathbb{C}}\bigl(\bigl((-1_{\mathbb{C}})\,i\bigr)(2k_2)^{n}\bigr)\Bigr)\check{Y}_\mu
@@ -5536,7 +5132,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= \Bigl(i^{2l+1}\bigl((-1_{\mathbb{C}})^{l}(2k_2)^{n}\bigr)\Bigr)\check{Z}_\mu
 &&\bigl(\because\ n = 2l+1\bigr)\\
 &= \Bigl(\bigl(i^{2l}\,i\bigr)\bigl((-1_{\mathbb{C}})^{l}(2k_2)^{n}\bigr)\Bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers; }\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl(i\,(2k_2)^{n}\bigr)\Bigr)\check{Z}_\mu
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \Bigl(1_{\mathbb{C}}\bigl(i\,(2k_2)^{n}\bigr)\Bigr)\check{Z}_\mu
@@ -5615,13 +5211,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
         ref("def_power_of_complex_number"),
         " in ",
         math(String.raw`\mathbb{C}`),
-        " (both are determined by the same formulas as the conventions ",
-        math(String.raw`y^{0} := 1`),
-        " and ",
-        math(String.raw`y^{m+1} := y^{m}y`),
-        " of ",
-        ref("scalar_exp_is_limit_of_partial_sums"),
-        "); the product of a coefficient and a matrix is the scalar multiple (",
+        "; the product of a coefficient and a matrix is the scalar multiple (",
         ref("def_matrix_scalar_multiple"),
         "); ",
         math(String.raw`\cosh, \sinh`),
@@ -6038,25 +5628,49 @@ b_n
       paragraph([
         "Let ",
         math(String.raw`\mu \in \check{\mathcal{M}}`), " (", ref("def_check_index_set"), ")",
-        ". The symbols ",
-        math(String.raw`R`),
-        ", ",
+        ", let ",
+        math(String.raw`R = \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " (",
+        ref("def_invertible_elements_of_R"),
+        " with ",
+        math(String.raw`M`),
+        " taken to be ",
+        math(String.raw`M_{\mathrm{col}}`),
+        "), let ",
+        math(String.raw`\tilde\theta := \tilde\theta_\mu \in \mathbb{R}`),
+        " (",
+        ref("def_theta_tilde"),
+        ") with its image ",
+        math(String.raw`(\tilde\theta)_{\mathbb{C}}`),
+        " under ",
+        ref("inclusion_rr_to_cc"),
+        ", and let ",
+        math(String.raw`-i = (-1_{\mathbb{C}})\,i`),
+        " (",
+        ref("multiply_by_minus_one"),
+        "). The symbols ",
         math(String.raw`H_1^{(+)}, H_2, \check{Z}_\mu, \check{Y}_\mu \in R`),
         ", ",
         math(String.raw`K_1, K_2^* \in \mathbb{R}`),
         " and their images ",
         math(String.raw`(K_1)_{\mathbb{C}}, (K_2^*)_{\mathbb{C}}`),
-        ", ",
-        math(String.raw`\tilde\theta := \tilde\theta_\mu`),
-        " and its image ",
-        math(String.raw`(\tilde\theta)_{\mathbb{C}}`),
-        ", ",
-        math(String.raw`i, -i, \tfrac{i}{2} \in \mathbb{C}`),
-        ", the convention for powers, and the ",
-        math(String.raw`n`),
-        "-fold nested commutator notation are those of ",
+        ", and ",
+        math(String.raw`i, \tfrac{i}{2} \in \mathbb{C}`),
+        " are those of ",
         ref("cosh_sinh_coefficient_conversion_for_check"),
-        ". Here ",
+        ". Powers follow the convention ",
+        math(String.raw`x^{0} := 1_{\mathbb{C}}`),
+        ", ",
+        math(String.raw`x^{m+1} := x^{m}x`),
+        " of ",
+        ref("def_power_of_complex_number"),
+        ", and the ",
+        math(String.raw`n`),
+        "-fold nested commutator notation ",
+        math(String.raw`\underbrace{[X,\dots,[X, W]\dots]}_{n} := \mathrm{ad}^{n}_X(W)`),
+        " (",
+        ref("def_ad_X_matrix"),
+        ") is used. Here ",
         math(String.raw`2K_2^* \in \mathbb{R}`),
         " is the product of real numbers, ",
         math(String.raw`(1/n!)_{\mathbb{C}}`),
@@ -6133,7 +5747,7 @@ b_n
         String.raw`\begin{aligned}
 2\,(K_2^*)_{\mathbb{C}}
 &= (2_{\mathbb{R}})_{\mathbb{C}}\,(K_2^*)_{\mathbb{C}}
-&&(\because \blkref{cosh_sinh_coefficient_conversion_for_check}\ \text{:}\ 2 = 2_{\mathbb{C}} := (2_{\mathbb{R}})_{\mathbb{C}}) \\
+&&(\because \blkref{cosh_sinh_coefficient_conversion_for_check}\ \text{: in its formulas}\ 2\ \text{denotes}\ 2_{\mathbb{C}} := (2_{\mathbb{R}})_{\mathbb{C}}\ \text{(}\blkref{inclusion_rr_to_cc}\text{)}) \\
 &= (2K_2^*)_{\mathbb{C}}
 &&(\because \blkref{real_inclusion_preserves_product})
 \end{aligned}`,
@@ -6460,9 +6074,7 @@ T_{V_2}(\check{Y}_\mu)
       paragraph([
         "Set ",
         math(String.raw`S := \left(V_1^{(+)}\right)^{1/2}`),
-        "; as in the proof of ",
-        ref("extract_taylor_coefficient_of_check_Z_Y"),
-        ", set ",
+        ", ",
         math(String.raw`G_1 := \tfrac{i}{2}\bigl((K_1)_{\mathbb{C}} H_1^{(+)}\bigr)`),
         " and ",
         math(String.raw`G_2 := i\bigl((K_2^*)_{\mathbb{C}} H_2\bigr)`),
@@ -6472,9 +6084,7 @@ T_{V_2}(\check{Y}_\mu)
         math(String.raw`\mathrm{ad}^{n}_{G}(W)`),
         " (",
         ref("def_ad_X_matrix"),
-        "); as in the proof of ",
-        ref("V1_plus_half_invertible"),
-        ", set ",
+        "), and set ",
         math(String.raw`X := \bigl(\tfrac{i}{2}(K_1)_{\mathbb{C}}\bigr)H_1^{(+)}\in R`),
         " (the ",
         math(String.raw`K_1`),
@@ -6487,13 +6097,15 @@ T_{V_2}(\check{Y}_\mu)
         " under ",
         ref("inclusion_rr_to_cc"),
         "). Let ",
-        math(String.raw`a`),
+        math(String.raw`a\in\mathbb{R}_{>0}`),
+        " be that of ",
+        ref("def_second_transfer_matrix_prefactor_abbreviation"),
         ", ",
-        math(String.raw`a^{-1}`),
-        ", and ",
-        math(String.raw`Y`),
-        " be those of the claim of ",
-        ref("V2_invertible"),
+        math(String.raw`a^{-1}\in\mathbb{R}`),
+        " its reciprocal, and ",
+        math(String.raw`Y\in R`),
+        " that of ",
+        ref("def_exponent_of_second_transfer_matrix"),
         " (the ",
         math(String.raw`K_2^*`),
         " and the coefficient ",
@@ -6527,7 +6139,7 @@ X
 &&(\because\ G_1\ \text{as set}),\\[2mm]
 Y
 &= \bigl(i(K_2^*)_{\mathbb{C}}\bigr)H_2
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{: its}\ Y\bigr)\\
+&&\bigl(\because\ \blkref{def_exponent_of_second_transfer_matrix}\ \text{: its}\ Y\bigr)\\
 &= i\bigl((K_2^*)_{\mathbb{C}}H_2\bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_is_associative}\ (a\to i,\ b\to(K_2^*)_{\mathbb{C}},\ A\to H_2)\bigr)\\
 &= G_2
@@ -6604,9 +6216,9 @@ T_{V_2}(\check{Z}_\mu)
 &= \Bigl(\Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\left(iK_2^*H_2\right)\Bigr)\check{Z}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{V2_exponential_representation}\bigr)\\
 &= \Bigl(\Bigl(a_{\mathbb{C}}\exp\!\left(iK_2^*H_2\right)\Bigr)\check{Z}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{: its}\ a\ (\text{the coefficient is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ a_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_second_transfer_matrix_prefactor_abbreviation}\ \text{: its}\ a\ (\text{the coefficient is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ a_{\mathbb{C}})\bigr)\\
 &= \Bigl(\bigl(a_{\mathbb{C}}\exp(Y)\bigr)\check{Z}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{: its}\ Y\ (K_2^*\ \text{is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ (K_2^*)_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_exponent_of_second_transfer_matrix}\ \text{: its}\ Y\ (K_2^*\ \text{is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ (K_2^*)_{\mathbb{C}})\bigr)\\
 &= \Bigl(a_{\mathbb{C}}\bigl(\exp(Y)\check{Z}_\mu\bigr)\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (a\to a_{\mathbb{C}},\ A\to\exp(Y),\ B\to \check{Z}_\mu)\bigr)\\
 &= a_{\mathbb{C}}\Bigl(\bigl(\exp(Y)\check{Z}_\mu\bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\Bigr)
@@ -6645,9 +6257,9 @@ T_{V_2}(\check{Y}_\mu)
 &= \Bigl(\Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\left(iK_2^*H_2\right)\Bigr)\check{Y}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{V2_exponential_representation}\bigr)\\
 &= \Bigl(\Bigl(a_{\mathbb{C}}\exp\!\left(iK_2^*H_2\right)\Bigr)\check{Y}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{: its}\ a\ (\text{the coefficient is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ a_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_second_transfer_matrix_prefactor_abbreviation}\ \text{: its}\ a\ (\text{the coefficient is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ a_{\mathbb{C}})\bigr)\\
 &= \Bigl(\bigl(a_{\mathbb{C}}\exp(Y)\bigr)\check{Y}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{: its}\ Y\ (K_2^*\ \text{is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ (K_2^*)_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_exponent_of_second_transfer_matrix}\ \text{: its}\ Y\ (K_2^*\ \text{is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ (K_2^*)_{\mathbb{C}})\bigr)\\
 &= \Bigl(a_{\mathbb{C}}\bigl(\exp(Y)\check{Y}_\mu\bigr)\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (a\to a_{\mathbb{C}},\ A\to\exp(Y),\ B\to \check{Y}_\mu)\bigr)\\
 &= a_{\mathbb{C}}\Bigl(\bigl(\exp(Y)\check{Y}_\mu\bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\Bigr)
@@ -7078,11 +6690,15 @@ B_2 := \begin{pmatrix}
         math(String.raw`M_{\mathrm{col}}`),
         "), ",
         math(String.raw`\mu \in \check{\mathcal{M}}`), " (", ref("def_check_index_set"), ")",
-        ", ",
-        math(String.raw`\tilde\theta = \tilde\theta_\mu \in \mathbb{R}`),
-        " and its image ",
+        ", and ",
+        math(String.raw`\tilde\theta := \tilde\theta_\mu \in \mathbb{R}`),
+        " (",
+        ref("def_theta_tilde"),
+        ") with its image ",
         math(String.raw`(\tilde\theta)_{\mathbb{C}}`),
-        ", ",
+        " under ",
+        ref("inclusion_rr_to_cc"),
+        ". Let ",
         math(String.raw`\check{Z}_\mu, \check{Y}_\mu \in R`),
         ", the conjugations ",
         math(String.raw`T_{\left(V_1^{(+)}\right)^{1/2}}, T_{V_2}: R\to R`),

@@ -6,6 +6,7 @@
 
 - ファイル: `structured-latex/content/eigenvalue_problem_minus_sector_selection_rule.ts`
 - ブロック: `minus_sector_selection_rule_theorem_selection_rule_of_V_minus_off_critical_point`（e(0) ≠ 0 なら η̂_(1,…,1) = +1、η̂_ϵ = (−1)^{M−|ϵ|}、im Q̂_ϵ ⊆ F^{(−)} ⟺ (−1)^{M−|ϵ|} = −1）
+- 2026-12-13: この項目は参照用ノートへ移した（(3) im Q̂_ϵ ⊆ F^{(−)} ⟺ (−1)^{M−|ϵ|} = −1 と、その証明の Step 6。ノート `note_minus_sector_selection_rule_selection_rule_of_V_minus_off_critical_point_unused_item_image_sector`）。
 
 ## 証明の行との対応
 

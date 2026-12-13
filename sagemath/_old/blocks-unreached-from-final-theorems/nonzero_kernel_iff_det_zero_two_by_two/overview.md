@@ -10,6 +10,7 @@
   `(∃ v ∈ ℂ², v ≠ 0 かつ Bv = 0) ⟺ det B = 0`（`det B := B_{11}B_{22} − B_{12}B_{21}`、`def_det_two_by_two`）
 - 範囲: 証明の「⇒」の 2 本の鎖と、「⇐」の 3 つの場合の成分の鎖の各行。あわせて、この主張を引く
   `eigenvector_of_A_theta_tilde` Step 1 の同値の鎖のうち、ベクトルの恒等式 `Av − λv = Av − λ(Iv) = Av − (λI)v = (A − λI)v` を確かめる。
+- 2026-12-13: 本文の最終定理から引用をたどって届かない（引いていた主張 eigenvector_of_A_theta_tilde の「固有値はこの 2 つに限る」の項を参照用ノートへ移したため）ので、主張と証明を参照用ノート `structured-latex/notes/blocks_unreached_from_final_theorems.ts` へ移した。この検算は、移したノートの証明の検算として残す。
 
 ## チェック一覧
 

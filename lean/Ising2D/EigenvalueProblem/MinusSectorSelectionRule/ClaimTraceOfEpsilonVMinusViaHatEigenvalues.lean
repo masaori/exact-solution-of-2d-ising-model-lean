@@ -383,7 +383,7 @@ theorem hatT_eq_prod_hatW_mul {r : ℕ} (F : HatFermiSetup (r + 2)) (ε : Fin (r
     _ = (∏ j, F.hatW j (ε j)) * (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) :=
         mul_comm _ _                                    -- ℝ の乗法の交換律
 
-/-- **本文 `trace_of_epsilon_V_minus_via_hat_eigenvalues`** の主張の
+/-- **本文 `def_hat_varkappa`** の
 `ϰ̂ := (2 sinh 2K_2)^{M_col/2} Π_{μ=1}^{M_col} 2 sinh(ε̂_μ/2) ∈ ℝ`（`μ` は写像の像 `hatIdxOfFin j`）。 -/
 noncomputable def hatTraceFactor (F : HatFermiSetup M) : ℝ :=
   (2 * Real.sinh (2 * F.P.K2)) ^ ((M : ℝ) / 2) * ∏ j : Fin M, 2 * Real.sinh (hatEpsilon F.P M (hatIdxOfFin j).1 / 2)

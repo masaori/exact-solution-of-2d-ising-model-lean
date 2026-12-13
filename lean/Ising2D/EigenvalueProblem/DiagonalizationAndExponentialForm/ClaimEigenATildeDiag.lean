@@ -109,11 +109,11 @@ noncomputable def lambdaPlusR : ℝ := gamma1R K θ + absGamma2 K θ
 /-- 人手証明の `λ_{-,μ} = γ_1(θ~_μ) - |γ_2(θ~_μ)|`（実数値）。 -/
 noncomputable def lambdaMinusR : ℝ := gamma1R K θ - absGamma2 K θ
 
-/-- **人手証明 `eigenvector_of_A_theta_tilde` の固有値の式**: `λ_+ = γ_1 + |γ_2|`。 -/
+/-- **人手証明 `def_lambda_pm_theta_tilde` の固有値の式**: `λ_+ = γ_1 + |γ_2|`。 -/
 theorem lambdaPlusR_eq_gamma1R_add_absGamma2 :
     lambdaPlusR K θ = gamma1R K θ + absGamma2 K θ := rfl
 
-/-- **人手証明 `eigenvector_of_A_theta_tilde` の固有値の式**: `λ_- = γ_1 - |γ_2|`。 -/
+/-- **人手証明 `def_lambda_pm_theta_tilde` の固有値の式**: `λ_- = γ_1 - |γ_2|`。 -/
 theorem lambdaMinusR_eq_gamma1R_sub_absGamma2 :
     lambdaMinusR K θ = gamma1R K θ - absGamma2 K θ := rfl
 

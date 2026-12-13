@@ -2510,6 +2510,42 @@ K_2^*\in\mathbb{R}\ \land\ K_2^*>0
     },
   },
   {
+    id: "bridge_005_definition_two_by_two_transfer_matrix",
+    kind: "definition",
+    title: { tex: String.raw`2\times 2 \text{ の転送行列 } A` },
+    labels: ["def_two_by_two_transfer_matrix"],
+    statement: [
+      paragraph([
+        math(String.raw`K_2 \in \mathbb{R}_{>0}`),
+        " とする。この定義では、複素行列の成分に書いた実数 ",
+        math(String.raw`a`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の像 ",
+        math(String.raw`a_{\mathbb{C}}`),
+        " の略記である。",
+        math(String.raw`A \in \mathrm{Mat}(2,\mathbb{C})`),
+        " を",
+      ]),
+      displayMath(
+        String.raw`A := \begin{pmatrix} \exp(K_2) & \exp(-K_2) \\ \exp(-K_2) & \exp(K_2) \end{pmatrix}`,
+      ),
+      paragraph([
+        "（すなわち ",
+        math(String.raw`A_{ij} = \exp(K_2\,\varsigma_i\,\varsigma_j)`),
+        "、",
+        math(String.raw`\varsigma_1 := +1,\ \varsigma_2 := -1`),
+        "）と定める。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 two_by_two_transfer_identity の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "bridge_005_claim_two_by_two_transfer_identity",
     kind: "claim",
     origin: { path: "structured-latex/content/010_transfer_matrix_bridge.ts", ordinal: 7 },
@@ -2545,19 +2581,13 @@ K_2^*\in\mathbb{R}\ \land\ K_2^*>0
         math(String.raw`a_{\mathbb{C}}X`),
         " の略記である（証明では ",
         math(String.raw`a_{\mathbb{C}}`),
-        " と明示して書く）。",
+        " と明示して書く）。この ",
+        math(String.raw`K_2`),
+        " について ",
+        ref("def_two_by_two_transfer_matrix"),
+        " の ",
         math(String.raw`A \in \mathrm{Mat}(2,\mathbb{C})`),
-        " を",
-      ]),
-      displayMath(
-        String.raw`A := \begin{pmatrix} \exp(K_2) & \exp(-K_2) \\ \exp(-K_2) & \exp(K_2) \end{pmatrix}`,
-      ),
-      paragraph([
-        "（すなわち ",
-        math(String.raw`A_{ij} = \exp(K_2\,\varsigma_i\,\varsigma_j)`),
-        "、",
-        math(String.raw`\varsigma_1 := +1,\ \varsigma_2 := -1`),
-        "）と定めると、",
+        " を用いると、",
       ]),
       displayMath(String.raw`A = (2 s_2)^{1/2}\exp\!\left(K_2^*\,\sigma^x\right)`),
       paragraph([
@@ -3233,7 +3263,7 @@ q\sinh K_2^*
         String.raw`\begin{aligned}
 A
 &= \begin{pmatrix} (\exp K_2)_{\mathbb{C}} & (\exp(-K_2))_{\mathbb{C}} \\ (\exp(-K_2))_{\mathbb{C}} & (\exp K_2)_{\mathbb{C}} \end{pmatrix}
-&&(\because A\ \text{の定義と主張の記法の約束}) \\
+&&(\because \blkref{def_two_by_two_transfer_matrix}\ \text{の}\ A\ \text{の定義と記法の約束}) \\
 &= \begin{pmatrix} (q\cosh K_2^*)_{\mathbb{C}} & (q\sinh K_2^*)_{\mathbb{C}} \\ (q\sinh K_2^*)_{\mathbb{C}} & (q\cosh K_2^*)_{\mathbb{C}} \end{pmatrix}
 &&(\because \text{示すべき 2 つの等式を四つの成分へ同時に代入}) \\
 &= (2s_2)^{1/2}\exp\!\left(K_2^*\sigma^x\right)
@@ -3351,7 +3381,7 @@ A
     ],
     proof: [
       paragraph([
-        ref("two_by_two_transfer_identity"),
+        ref("def_two_by_two_transfer_matrix"),
         " の ",
         math(String.raw`A \in \mathrm{Mat}(2,\mathbb{C})`),
         "（",
@@ -3399,7 +3429,7 @@ A
 &= \prod_{m=1}^{M_{\mathrm{col}}}\left(\exp\!\left(K_2\,\bigl(\mu(m)\mu'(m)\bigr)\right)\right)_{\mathbb{C}}
    &&(\because \blkref{real_inclusion_preserves_finite_product}\ (m \to M_{\mathrm{col}}\text{、}r_m \to \exp(K_2(\mu(m)\mu'(m))))) \\
 &= \prod_{m=1}^{M_{\mathrm{col}}} A_{i_m j_m}
-   &&(\because A\text{ の成分（}\blkref{two_by_two_transfer_identity}\text{ の略記で }A_{ij}=(\exp(K_2\varsigma_i\varsigma_j))_{\mathbb{C}}\text{）と }\varsigma_{i_m}=\mu(m),\ \varsigma_{j_m}=\mu'(m)\text{ を全因子へ同時適用}) \\
+   &&(\because A\text{ の成分（}\blkref{def_two_by_two_transfer_matrix}\text{ の略記で }A_{ij}=(\exp(K_2\varsigma_i\varsigma_j))_{\mathbb{C}}\text{）と }\varsigma_{i_m}=\mu(m),\ \varsigma_{j_m}=\mu'(m)\text{ を全因子へ同時適用}) \\
 &= \left(\underbrace{A \boxtimes \cdots \boxtimes A}_{M_{\mathrm{col}}}\right)_{\nu(\iota(\mu)),\nu(\iota(\mu'))}
    &&(\because \blkref{def_kronecker}\text{ (2) のクロネッカー積の成分}) \\
 &= \left(\underbrace{A \boxtimes \cdots \boxtimes A}_{M_{\mathrm{col}}}\right)_{\mathrm{ord}(\mu),\mathrm{ord}(\mu')}
@@ -3452,10 +3482,8 @@ A
         " の線型性、および ",
         ref("def_kronecker"),
         " (2) の成分表示による成分ごとの収束（",
-        ref("exp_of_diagonal_matrix"),
-        " の極限の段と同じ評価 ",
-        math(String.raw`|B_{kl}| \leq \|B\|`),
-        "）から",
+        ref("exp_converges"),
+        " (1b)）から",
       ]),
       displayMath(
         String.raw`\exp\!\left(K_2^*\sigma_m^x\right)

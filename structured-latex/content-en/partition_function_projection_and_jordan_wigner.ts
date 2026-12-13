@@ -853,435 +853,6 @@ v_iu_i
     },
   },
   {
-    id: "transfer_matrix_000f_claim_global_spin_flip_jordan_wigner_representation",
-    kind: "claim",
-    origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 7 },
-    title: { text: "Jordan–Wigner representation of the global spin-flip matrix" },
-    labels: ["global_spin_flip_jordan_wigner_representation"],
-    lean: ["Ising2D.epsilon_eq_i_pow_smul_zyPrefixProduct", "Ising2D.zyPrefixProduct_eq_neg_i_pow_smul_xString"],
-    statement: [
-      paragraph([
-        "Let ",
-        math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`),
-        ". For ",
-        math(String.raw`Z_1,\dots,Z_{M_{\mathrm{col}}}`),
-        " of ",
-        ref("def_jordan_wigner_Z_matrices"),
-        ", ",
-        math(String.raw`Y_1,\dots,Y_{M_{\mathrm{col}}}`),
-        " of ",
-        ref("def_jordan_wigner_Y_matrices"),
-        ", and the global spin-flip matrix ",
-        math(String.raw`\varepsilon`),
-        " of ",
-        ref("def_global_spin_flip_matrix"),
-        ",",
-      ]),
-      displayMath(
-        String.raw`\varepsilon=i^{M_{\mathrm{col}}}(Z_1Y_1)(Z_2Y_2)\cdots(Z_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}})\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`,
-      ),
-      paragraph([
-        "holds. The right-hand side is a product of the ",
-        math(String.raw`Z_mY_m`),
-        ", not a sum.",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "From the entrywise form of the Pauli matrices in ",
-        ref("def_pauli_matrices"),
-        ", the matrix product of ",
-        ref("mat_mult"),
-        ", and the arithmetic operations of complex numbers in ",
-        ref("complex_numbers_form_a_field"),
-        ", we have",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\sigma^z\sigma^y
-&=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}
-&&(\because\ \blkref{def_pauli_matrices})\\
-&=\begin{pmatrix}0&-i\\-i&0\end{pmatrix}
-&&(\because\ 2\times2\text{ matrix product: definition; }\blkref{mat_mult})\\
-&=-i\begin{pmatrix}0&1\\1&0\end{pmatrix}
-&&(\because\ \mathbb{C}\text{: arithmetic operations})\\
-&=-i\,\sigma^x
-&&(\because\ \blkref{def_pauli_matrices})
-\end{aligned}`),
-      paragraph([
-        "Next, fix an arbitrary ",
-        math(String.raw`m\in\{1,\dots,M_{\mathrm{col}}\}`),
-        ". First, for ",
-        math(String.raw`r\in\{0,1,\dots,M_{\mathrm{col}}\}`),
-        " put ",
-        math(String.raw`P_r:=\sigma_1^x\cdots\sigma_r^x\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)`),
-        ", and let ",
-        math(String.raw`P_0:=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}`),
-        ". By finite induction using ",
-        ref("def_site_pauli_matrices"),
-        " and ",
-        ref("kronecker_product_rule"),
-        ", we show the following representation. Later, when we take a complex scalar out of one factor, we use the linearity in each factor from ",
-        ref("kronecker_multilinear"),
-        ".",
-      ]),
-      displayMath(String.raw`P_r=
-\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{r}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r}
-\qquad(0\leq r\leq M_{\mathrm{col}})`),
-      paragraph(["This is the representation to be shown. For the initial term,"]),
-      displayMath(String.raw`\begin{aligned}
-P_0
-&=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}
-&&(\because\ P_0\text{: definition})\\
-&=\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}}
-&&(\because\ \text{Kronecker product of identity factors; }\blkref{kronecker_product_rule})
-\end{aligned}`),
-      paragraph([
-        "holds. Assume that the induction hypothesis holds for ",
-        math(String.raw`0\leq r<M_{\mathrm{col}}`),
-        ". Then",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-P_{r+1}
-&=P_r\sigma_{r+1}^x
-&&(\because\ P_{r+1}\text{: definition})\\
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{r}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r}\right)\sigma_{r+1}^x
-&&(\because\ \text{induction hypothesis})\\
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{r}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r}\right)
-\left(\overbrace{I\boxtimes\cdots\boxtimes I}^{r}
-\boxtimes\sigma^x\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r-1}\right)
-&&(\because\ \text{definition of the site matrices; }\blkref{def_site_pauli_matrices})\\
-&=\overbrace{(\sigma^xI)\boxtimes\cdots\boxtimes(\sigma^xI)}^{r}
-\boxtimes(I\sigma^x)\boxtimes
-\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-r-1}
-&&(\because\ \text{product rule for Kronecker products; }\blkref{kronecker_product_rule})\\
-&=\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{r+1}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r-1}
-&&(\because\ AI=IA=A)
-\end{aligned}`),
-      paragraph([
-        "follows. Hence, by finite induction, the above representation of ",
-        math(String.raw`P_r`),
-        " holds for all ",
-        math(String.raw`0\leq r\leq M_{\mathrm{col}}`),
-        ". In particular, from ",
-        ref("def_jordan_wigner_Z_matrices"),
-        " and ",
-        ref("def_jordan_wigner_Y_matrices"),
-        ",",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-Z_m
-&=P_{m-1}\sigma_m^z
-&&(\because\ Z_m\text{: definition; }\blkref{def_jordan_wigner_Z_matrices})\\
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m+1}\right)\sigma_m^z
-&&(\because\ P_{m-1}\text{: the representation above})\\
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m+1}\right)
-\left(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
-\boxtimes\sigma^z\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
-&&(\because\ \text{definition of the site matrices; }\blkref{def_site_pauli_matrices})\\
-&=\overbrace{(\sigma^xI)\boxtimes\cdots\boxtimes(\sigma^xI)}^{m-1}
-\boxtimes(I\sigma^z)\boxtimes\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m}
-&&(\because\ \text{product rule for Kronecker products; }\blkref{kronecker_product_rule})\\
-&=\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\sigma^z\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
-&&(\because\ AI=IA=A)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-Y_m
-&=P_{m-1}\sigma_m^y
-&&(\because\ Y_m\text{: definition; }\blkref{def_jordan_wigner_Y_matrices})\\
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m+1}\right)\sigma_m^y
-&&(\because\ P_{m-1}\text{: the representation above})\\
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m+1}\right)
-\left(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
-\boxtimes\sigma^y\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
-&&(\because\ \text{definition of the site matrices; }\blkref{def_site_pauli_matrices})\\
-&=\overbrace{(\sigma^xI)\boxtimes\cdots\boxtimes(\sigma^xI)}^{m-1}
-\boxtimes(I\sigma^y)\boxtimes\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m}
-&&(\because\ \text{product rule for Kronecker products; }\blkref{kronecker_product_rule})\\
-&=\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\sigma^y\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
-&&(\because\ AI=IA=A)
-\end{aligned}`),
-      paragraph(["are obtained. Therefore"]),
-      displayMath(String.raw`\begin{aligned}
-Z_mY_m
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\sigma^z\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
-\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\sigma^y\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
-&&(\because\ \text{the preceding Kronecker product representations of }Z_m,Y_m\text{})\\
-&=\overbrace{(\sigma^x\sigma^x)\boxtimes\cdots\boxtimes(\sigma^x\sigma^x)}^{m-1}
-\boxtimes(\sigma^z\sigma^y)\boxtimes
-\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m}
-&&(\because\ \text{product rule for Kronecker products; }\blkref{kronecker_product_rule})\\
-&=\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
-\boxtimes(\sigma^z\sigma^y)\boxtimes
-\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m}
-&&(\because\ \sigma^x\sigma^x=I.\ \blkref{pauli_matrix_products})\\
-&=\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
-\boxtimes(\sigma^z\sigma^y)\boxtimes
-\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
-&&(\because\ II=I)\\
-&=\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
-\boxtimes(-i\,\sigma^x)\boxtimes
-\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
-&&(\because\ \text{the above }\sigma^z\sigma^y=-i\sigma^x)\\
-&=-i\left(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
-\boxtimes\sigma^x\boxtimes
-\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
-&&(\because\ \text{linearity of the Kronecker product; }\blkref{kronecker_multilinear})\\
-&=-i\,\sigma_m^x
-&&(\because\ \text{definition of the site matrices; }\blkref{def_site_pauli_matrices})
-\end{aligned}`),
-      paragraph([
-        "For ",
-        math(String.raw`m=1`),
-        " the leading ",
-        math(String.raw`m-1`),
-        " factors are read as the empty product, and for ",
-        math(String.raw`m=M_{\mathrm{col}}`),
-        " the trailing ",
-        math(String.raw`M_{\mathrm{col}}-m`),
-        " factors are read as the empty product. Now put ",
-        math(String.raw`Q_0:=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}`),
-        " and ",
-        math(String.raw`Q_r:=(Z_1Y_1)\cdots(Z_rY_r)\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)`),
-        ". We show ",
-        math(String.raw`Q_r=(-i)^rP_r`),
-        " for ",
-        math(String.raw`r=0,\dots,M_{\mathrm{col}}`),
-        " by finite induction. The initial term is",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-Q_0
-&=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}
-&&(\because\ Q_0\text{: definition})\\
-&=(-i)^0I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}
-&&(\because\ (-i)^0=1)\\
-&=(-i)^0P_0
-&&(\because\ P_0\text{: definition})
-\end{aligned}`),
-      paragraph([
-        "holds. Assuming that the induction hypothesis holds for ",
-        math(String.raw`0\leq r<M_{\mathrm{col}}`),
-        ", we have, without reordering the factors,",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-Q_{r+1}
-&=Q_r(Z_{r+1}Y_{r+1})
-&&(\because\ Q_{r+1}\text{: definition})\\
-&=(-i)^rP_r(Z_{r+1}Y_{r+1})
-&&(\because\ \text{induction hypothesis})\\
-&=(-i)^rP_r(-i\,\sigma_{r+1}^x)
-&&(\because\ Z_{r+1}Y_{r+1}=-i\sigma_{r+1}^x)\\
-&=(-i)^r\bigl(P_r(-i\,\sigma_{r+1}^x)\bigr)
-&&(\because\ \text{compatibility of scalar multiplication on the left with the matrix product})\\
-&=(-i)^r\bigl((-i)(P_r\sigma_{r+1}^x)\bigr)
-&&(\because\ \text{compatibility of scalar multiplication on the right with the matrix product})\\
-&=\bigl((-i)^r(-i)\bigr)(P_r\sigma_{r+1}^x)
-&&(\because\ \text{associativity of scalar multiplication})\\
-&=(-i)^{r+1}P_r\sigma_{r+1}^x
-&&(\because\ \text{recursion for powers})\\
-&=(-i)^{r+1}P_{r+1}
-&&(\because\ P_{r+1}\text{: definition})
-\end{aligned}`),
-      paragraph([
-        "Therefore, at the final step ",
-        math(String.raw`r=M_{\mathrm{col}}`),
-        " of the finite induction, we obtain ",
-        math(String.raw`Q_{M_{\mathrm{col}}}=(-i)^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}`),
-        ". Hence",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\varepsilon
-&=\sigma_1^x\sigma_2^x\cdots\sigma_{M_{\mathrm{col}}}^x
-&&(\because\ \text{definition of the global spin-flip matrix; }\blkref{def_global_spin_flip_matrix})\\
-&=P_{M_{\mathrm{col}}}
-&&(\because\ P_{M_{\mathrm{col}}}\text{: definition})\\
-&=1^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}
-&&(\because\ 1^{M_{\mathrm{col}}}=1)\\
-&=(i(-i))^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}
-&&(\because\ i(-i)=1)\\
-&=i^{M_{\mathrm{col}}}(-i)^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}
-&&(\because\ \mathbb{C}\text{: commutativity of multiplication and the law of exponents})\\
-&=i^{M_{\mathrm{col}}}Q_{M_{\mathrm{col}}}
-&&(\because\ \text{final step of the finite induction})\\
-&=i^{M_{\mathrm{col}}}(Z_1Y_1)(Z_2Y_2)\cdots(Z_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}})
-&&(\because\ Q_{M_{\mathrm{col}}}\text{: definition})
-\end{aligned}`),
-      paragraph(["Hence the claim is proved."]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "旧来の複合定義から、全スピン反転行列の Jordan--Wigner 表示だけを独立した主張として分離した。各サイトの積 Z_mY_m=-i sigma_m^x と昇順の有限積を明示し、右辺が和でないことを保持した。Lean の zyPrefixProduct_eq_neg_i_pow_smul_xString と epsilon_eq_i_pow_smul_zyPrefixProduct が本文の向きの第二の有限帰納法と終端に対応し、NecSuf.prefix_eq_pow_smul_of_local_smul が同じ手順の必要十分版を担う。SageMath は同じ各行を global_spin_flip_jordan_wigner_representation で検算する。",
-        "2026-11-13（Lean の通しの証明のゴールラインの確認）: 証明の冒頭で Pauli 行列の成分表示を引く出典を、pauli_matrix_products（Pauli 行列の積の主張）から Pauli 行列の定義 def_pauli_matrices に替えた（Pauli 行列の定義を主張から分けたため）。式は不変。",
-      ],
-    },
-  },
-  {
-    id: "transfer_matrix_000j_claim_first_dual_coupling_relation",
-    kind: "claim",
-    origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 1 },
-    title: { text: "Duality relation between the first coupling constant and its dual coupling constant" },
-    labels: ["first_dual_coupling_relation"],
-    lean: ["Ising2D.first_dual_coupling_relation"],
-    statement: [
-      paragraph([
-        "For ",
-        math(String.raw`K_1,K_1^*\in\mathbb{R}_{>0}`),
-        " of ",
-        ref("def_first_dual_coupling_constant"),
-        ",",
-      ]),
-      displayMath(String.raw`\sinh(2K_1)\sinh(2K_1^*)=1`),
-      paragraph(["holds."]),
-    ],
-    proof: [
-      paragraph([
-        "(Escape to ",
-        math(String.raw`\mathbb{R}`),
-        " via the real logarithm.) This proof uses the real-valued hyperbolic tangent of ",
-        ref("def_positive_coupling_tanh"),
-        ", the real logarithm of ",
-        ref("def_real_logarithm_positive"),
-        ", the definitions of the hyperbolic functions in ",
-        ref("def_cosh_sinh"),
-        ", and the basic properties of the real hyperbolic functions in ",
-        ref("cosh_sinh_basic_properties"),
-        ". First, we check that each denominator is nonzero.",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-K_1\in\mathbb{R}_{>0}
-&\Longrightarrow \cosh K_1>\sinh K_1>0
-&&\left(\because\ \blkref{cosh_sinh_basic_properties}\text{ (3)}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\cosh K_1>\sinh K_1>0
-&\Longrightarrow \sinh K_1\ne0\ \land\ \cosh K_1\ne0
-&&\left(\because\ \mathbb{R}\text{: positive elements are nonzero}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\sinh K_1\ne0\ \land\ \cosh K_1\ne0
-&\Longrightarrow \sinh K_1\cosh K_1\ne0
-&&\left(\because\ \mathbb{R}\text{ is a field}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-K_1\in\mathbb{R}_{>0}
-&\Longrightarrow 0<\tanh K_1<1
-&&\left(\because\ \blkref{def_positive_coupling_tanh}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-0<\tanh K_1
-&\Longrightarrow \tanh K_1\in\mathbb{R}_{>0}
-&&\left(\because\ \mathbb{R}_{>0}\text{: definition}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\tanh K_1\in\mathbb{R}_{>0}
-&\Longrightarrow \tanh K_1\ne0
-&&\left(\because\ \mathbb{R}\text{: positive elements are nonzero}\right)
-\end{aligned}`),
-      paragraph(["Rewriting the definition of the dual coupling constant in terms of the exponential function,"]),
-      displayMath(String.raw`\begin{aligned}
-K_1^*&=-\frac12\log(\tanh K_1)
-&&\left(\because\ \blkref{def_first_dual_coupling_constant}\right)\\
-2K_1^*&=-\log(\tanh K_1)
-&&\left(\because\ \mathbb{R}\text{: both sides of the equality multiplied by }2\text{}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-&\exp\!\left(-\log(\tanh K_1)\right)\tanh K_1\\
-&\qquad=\exp\!\left(-\log(\tanh K_1)\right)\exp\!\left(\log(\tanh K_1)\right)
-&&\left(\because\ \blkref{def_real_logarithm_positive}\text{: }\exp(\log y)=y\right)\\
-&\qquad=\exp\!\left(-\log(\tanh K_1)+\log(\tanh K_1)\right)
-&&\left(\because\ \exp(x)\exp(y)=\exp(x+y)\ \blkref{scalar_exp_product}\right)\\
-&\qquad=\exp(0)
-&&\left(\because\ \mathbb{R}\text{: additive inverse}\right)\\
-&\qquad=1
-&&\left(\because\ \exp(0)=1\ \blkref{scalar_exp_zero}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\exp\!\left(-\log(\tanh K_1)\right)
-&=\frac1{\tanh K_1}
-&&\left(\because\ \text{dividing both sides of the preceding equality by }\tanh K_1\ne0\text{}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\exp(2K_1^*)
-&=\exp\!\left(-\log(\tanh K_1)\right)
-&&\left(\because\ 2K_1^*=-\log(\tanh K_1)\right)\\
-&=\frac{1}{\tanh K_1}
-&&\left(\because\ \text{the preceding equality}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
--2K_1^*&=\log(\tanh K_1)
-&&\left(\because\ 2K_1^*=-\log(\tanh K_1)\text{: both sides negated}\right)\\
-\exp(-2K_1^*)&=\exp(\log(\tanh K_1))
-&&\left(\because\ \text{applying the exponential function to equal real numbers}\right)\\
-&=\tanh K_1
-&&\left(\because\ \blkref{def_real_logarithm_positive}\text{: }\exp(\log y)=y\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\sinh(2K_1^*)
-&=\frac{\exp(2K_1^*)-\exp(-2K_1^*)}{2}
-&&\left(\because\ \blkref{def_cosh_sinh}\right)\\
-&=\frac{\frac1{\tanh K_1}-\exp(-2K_1^*)}{2}
-&&\left(\because\ \exp(2K_1^*)=\frac1{\tanh K_1}\right)\\
-&=\frac{\frac1{\tanh K_1}-\tanh K_1}{2}
-&&\left(\because\ \exp(-2K_1^*)=\tanh K_1\right)\\
-&=\frac12\left(\frac1{\tanh K_1}-\tanh K_1\right)
-&&\left(\because\ \mathbb{R}\text{: distributivity}\right)
-\end{aligned}`),
-      paragraph(["On the other hand, by definition, the hyperbolic sine of the double angle satisfies"]),
-      displayMath(String.raw`\begin{aligned}
-2\sinh K_1\cosh K_1
-&=2\frac{\exp(K_1)-\exp(-K_1)}2\frac{\exp(K_1)+\exp(-K_1)}2
-&&\left(\because\ \blkref{def_cosh_sinh}\right)\\
-&=\frac12\left(\exp(K_1)-\exp(-K_1)\right)\left(\exp(K_1)+\exp(-K_1)\right)
-&&\left(\because\ 2\cdot\frac12\cdot\frac12=\frac12\right)\\
-&=\frac{\exp(K_1)^2-\exp(-K_1)^2}{2}
-&&\left(\because\ (a-b)(a+b)=a^2-b^2\right)\\
-&=\frac{\exp(2K_1)-\exp(-2K_1)}2
-&&\left(\because\ \exp(x)\exp(y)=\exp(x+y)\ \blkref{scalar_exp_product}\right)\\
-&=\sinh(2K_1)
-&&\left(\because\ \blkref{def_cosh_sinh}\right)
-\end{aligned}`),
-      paragraph(["Therefore,"]),
-      displayMath(String.raw`\begin{aligned}
-\sinh(2K_1)\sinh(2K_1^*)
-&=2\sinh K_1\cosh K_1\sinh(2K_1^*)
-&&\left(\because\ \sinh(2K_1)=2\sinh K_1\cosh K_1\right)\\
-&=2\sinh K_1\cosh K_1\cdot\frac12\left(\frac1{\tanh K_1}-\tanh K_1\right)
-&&\left(\because\ \sinh(2K_1^*)=\frac12\left(\frac1{\tanh K_1}-\tanh K_1\right)\right)\\
-&=\sinh K_1\cosh K_1\left(\frac1{\tanh K_1}-\tanh K_1\right)
-&&\left(\because\ 2\cdot\frac12=1\right)\\
-&=\sinh K_1\cosh K_1\left(\frac1{\sinh K_1/\cosh K_1}-\frac{\sinh K_1}{\cosh K_1}\right)
-&&\left(\because\ \blkref{def_positive_coupling_tanh}\right)\\
-&=\sinh K_1\cosh K_1\left(\frac{\cosh K_1}{\sinh K_1}-\frac{\sinh K_1}{\cosh K_1}\right)
-&&\left(\because\ \sinh K_1\ne0\ \land\ \cosh K_1\ne0\right)\\
-&=\sinh K_1\cosh K_1\frac{(\cosh K_1)^2-(\sinh K_1)^2}{\sinh K_1\cosh K_1}
-&&\left(\because\ \mathbb{R}\text{: reducing fractions to a common denominator}\right)\\
-&=(\cosh K_1)^2-(\sinh K_1)^2
-&&\left(\because\ \sinh K_1\cosh K_1\ne0\right)\\
-&=1
-&&\left(\because\ \blkref{cosh_sinh_basic_properties}\text{ (2)}\right)
-\end{aligned}`),
-      paragraph(["Hence the duality relation between the first coupling constant and its dual coupling constant is proved."]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "残余複合定義から第一の双対関係だけを独立した主張として分離した。第一の双対結合定数、双曲線正接、実対数、および双曲線関数の基本性質を先行入力とし、指数関数へ戻す計算から双対関係を一段ずつ示した。第二の双対結合定数、第二の双対関係、双曲線関数の略記、および残る正値性には進んでいない。",
-      ],
-    },
-  },
-  {
     id: "transfer_matrix_000l_claim_second_dual_coupling_relation",
     kind: "claim",
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 1 },
@@ -1518,14 +1089,6 @@ c_i^*&>0
         math(String.raw`V_1, V_2`),
         " defined by their entries in ",
         ref("def_transfer_matrix"),
-        ", the Pauli-matrix form of ",
-        math(String.raw`V_1`),
-        " shown in ",
-        ref("first_transfer_matrix_pauli_form"),
-        ", the Pauli-matrix form of ",
-        math(String.raw`V_2`),
-        " shown in ",
-        ref("second_transfer_matrix_pauli_form"),
         ", the periodic extension ",
         math(String.raw`\sigma_{M_{\mathrm{col}}+1}^z=\sigma_1^z`),
         " defined in ",
@@ -1538,12 +1101,18 @@ c_i^*&>0
         ref("def_identity_matrix"),
         " with ",
         math(String.raw`n = 2`),
-        ", the Kronecker product of identity matrices of order two shown in (2) of ",
-        ref("kronecker_product_rule"),
         ", the site-wise family of Pauli matrices defined in ",
         ref("def_site_pauli_matrices"),
-        ", the Jordan--Wigner representation of the global spin-flip matrix shown in ",
-        ref("global_spin_flip_jordan_wigner_representation"),
+        ", the Jordan--Wigner families of matrices ",
+        math(String.raw`Z_m, Y_m`),
+        " defined in ",
+        ref("def_jordan_wigner_Z_matrices"),
+        " and ",
+        ref("def_jordan_wigner_Y_matrices"),
+        ", the global spin-flip matrix ",
+        math(String.raw`\varepsilon`),
+        " defined in ",
+        ref("def_global_spin_flip_matrix"),
         ", and the hyperbolic cosine and hyperbolic sine defined in ",
         ref("def_cosh_sinh"),
         ". Also, the hyperbolic tangent appearing in the formulas for the dual coupling constants is the one defined in ",
@@ -1552,16 +1121,10 @@ c_i^*&>0
         ref("def_real_logarithm_positive"),
         ". The first dual coupling constant is the one defined in ",
         ref("def_first_dual_coupling_constant"),
-        ". The first duality relation is the one shown in ",
-        ref("first_dual_coupling_relation"),
         ". The second dual coupling constant is the one defined in ",
         ref("def_second_dual_coupling_constant"),
-        ". In addition to the second duality relation shown in ",
-        ref("second_dual_coupling_relation"),
-        ", we use the indexed shorthand for hyperbolic functions defined in ",
+        ". We use the indexed shorthand for hyperbolic functions defined in ",
         ref("def_indexed_hyperbolic_abbreviations"),
-        ", and its positivity shown in ",
-        ref("indexed_hyperbolic_abbreviations_positive"),
         ".",
       ]),
       paragraph([
@@ -1603,6 +1166,7 @@ c_i^*&>0
         "2026-11-13（Lean の通しの証明のゴールラインの確認）: 先頭段落で二次の Pauli 行列と単位行列を引く出典を、pauli_matrix_products（Pauli 行列の積の主張）から、Pauli 行列は定義 def_pauli_matrices、I_{Mat(2,C)} は def_identity_matrix（n = 2）に替えた（Pauli 行列の定義を主張から分けたため）。定めた記号は不変。",
         "2026-12-07（Lean の点検の直し）: 本文のどの証明からも根拠として引かれない global_spin_flip_jordan_wigner_representation と first_dual_coupling_relation を参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ移した。先頭段落の Z_m, Y_m, ε の出典は、移した表示の主張から、その主張が引いていた定義 def_jordan_wigner_Z_matrices・def_jordan_wigner_Y_matrices・def_global_spin_flip_matrix に替え、第一の双対関係を用いるとした文を外した。定めた記号は不変。",
         "2026-12-11（代表の答え「戻して良いです」）: 2026-12-07 の書き換えを戻し、先頭段落の Z_m, Y_m, ε の出典を global_spin_flip_jordan_wigner_representation に、第一の双対関係を用いるとした文を first_dual_coupling_relation の引用ごと元の文言に戻した。二つの主張は主張と証明ごと本文の元の位置へ戻した。定めた記号は不変。",
+        "2026-12-13: 先頭段落の Z_m, Y_m, ε の出典を、表示の主張 global_spin_flip_jordan_wigner_representation から定義 def_jordan_wigner_Z_matrices・def_jordan_wigner_Y_matrices・def_global_spin_flip_matrix に替えた。第一・第二の双対関係 first_dual_coupling_relation・second_dual_coupling_relation を用いるとした文は、この定義が定める記号に使われないので、参照用ノート non_ground_citation_sentences.ts へ移した（ゴール台帳の本文の段のルール「根拠」）。定めた記号は不変。",
       ],
     },
   },
@@ -1828,10 +1392,6 @@ c_i^*&>0
         math(String.raw`Y_m = \sigma_1^x\cdots\sigma_{m-1}^x\sigma_m^y`),
         " of ",
         ref("def_jordan_wigner_Y_matrices"),
-        ", and ",
-        math(String.raw`\varepsilon = \sigma_1^x\cdots\sigma_{M_{\mathrm{col}}}^x`),
-        " of ",
-        ref("def_transfer_matrix_symbols"),
         " (for ",
         math(String.raw`m=1`),
         ", these are ",
@@ -1861,7 +1421,7 @@ Y_m &= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
 \boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
 &&(\because \text{the general formula above and the definition of } Y_m \text{ in }\blkref{def_jordan_wigner_Y_matrices}) \\
 \varepsilon &= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}}
-&&(\because \text{the general formula above (with } r=M_{\mathrm{col}} \text{) and the definition of } \varepsilon \text{})
+&&(\because \blkref{global_spin_flip_kronecker_form})
 \end{aligned}`,
       ),
       paragraph([
@@ -2051,6 +1611,7 @@ V_1
         "2026-11-01: Step 0 の 3 本の鎖で、2 つの事実を 1 段に束ねていた「行列のスカラー倍の定義」の段を、def_matrix_scalar_multiple を引く段と、ℂ の事実（0·z = 0、加法の単位元、z·0 = 0、積の単位元・可換律・結合律、multiply_by_minus_one、(-1)·(-1) = 1）を 1 段に 1 つずつ使う段に割った。「ℂ の四則」で複数の事実を束ねていた段も同じく割り、「2×2 行列の積の成分計算」「Pauli 行列の定義」を mat_mult・pauli_matrix_products へのラベル参照に替えた。主張は変えていない。",
         "2026-11-13（Lean の通しの証明のゴールラインの確認）: 証明の冒頭で σ^x, σ^y, σ^z と I を置く段落の出典と、Step 0 の 3 本の鎖の 1 行目（σ の成分）と最後の行（= ∓iσ^a）の根拠 6 行を、pauli_matrix_products（Pauli 行列の積の主張）から Pauli 行列の定義 def_pauli_matrices に替え、I := I_{Mat(2,C)} は def_identity_matrix（n = 2）から引く形にした（Pauli 行列の定義を主張から分けたため）。σ^xσ^x = I を引く行は積の公式なので替えていない。式は不変。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: Step 0 の 3 本の鎖で、左から足す 0_C と右から足す 0_C を「0_C は加法の単位元」の 1 行でまとめて消していた行を、左から足す 0_C（complex_zero_plus_is_original を 2 か所へ）と右から足す 0_C（complex_numbers_form_a_field の加法の単位元を 2 か所へ）の 2 行に分けた。complex_numbers_form_a_field が示すのは z + 0_C = z だけであるため。式の両端は不変。",
+        "2026-12-13: Step 1 の ε のクロネッカー積による表示の根拠を、一般式と ε の定義から、主張 global_spin_flip_kronecker_form に替えた（V1_restriction_to_eigenspaces・epsilon_is_real_symmetric・def_sector_rayleigh_sup がこの証明の中の表示を引いていたため、表示を主張から引く形にそろえた）。",
       ],
     },
   },
@@ -2339,71 +1900,13 @@ V_2
     ],
     proof: [
       paragraph([
-        "First, we use the shorthand ",
-        math(String.raw`I:=I_{\mathrm{Mat}(2,\mathbb{C})}`),
-        " and set ",
-        math(String.raw`P_0:=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
-        " and ",
-        math(String.raw`P_r:=\sigma_1^x\cdots\sigma_r^x\ (1\leq r\leq M_{\mathrm{col}})`),
-        ". For each ",
-        math(String.raw`r\in\{0,\dots,M_{\mathrm{col}}\}`),
-        ", we show",
-      ]),
-      displayMath(
-        String.raw`P_r
-=\underbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}_{r}
- \boxtimes
- \underbrace{I\boxtimes\cdots\boxtimes I}_{M_{\mathrm{col}}-r}`,
-      ),
-      paragraph([
-        "Here, parts with zero factors are not written. In the case ",
-        math(String.raw`r=0`),
-        ", repeated use of ",
-        ref("kronecker_product_rule"),
-        " (2) shows that the right-hand side is ",
-        math(String.raw`I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}=P_0`),
-        ". Assume that this formula holds for some ",
-        math(String.raw`r\in\{0,\dots,M_{\mathrm{col}}-1\}`),
-        ". Then, since ",
-        math(String.raw`r+1\leq M_{\mathrm{col}}`),
-        ", by the definition of the site operators and ",
-        ref("kronecker_product_rule"),
-        " (1)(2),",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-P_{r+1}=P_r\sigma_{r+1}^x
-&=\left(
-   \underbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}_{r}
-   \boxtimes
-   \underbrace{I\boxtimes\cdots\boxtimes I}_{M_{\mathrm{col}}-r}
-  \right)
-  \left(
-   \underbrace{I\boxtimes\cdots\boxtimes I}_{r}
-   \boxtimes\sigma^x\boxtimes
-   \underbrace{I\boxtimes\cdots\boxtimes I}_{M_{\mathrm{col}}-r-1}
-  \right)
-&&(\because\ \text{induction hypothesis and the definition of}\ \sigma_{r+1}^x\ \text{})\\
-&=\underbrace{(\sigma^x I)\boxtimes\cdots\boxtimes(\sigma^x I)}_{r}
-  \boxtimes(I\sigma^x)\boxtimes
-  \underbrace{(II)\boxtimes\cdots\boxtimes(II)}_{M_{\mathrm{col}}-r-1}
-&&(\because\ \text{multiplication rule for Kronecker products})\\
-&=\underbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}_{r+1}
-  \boxtimes
-  \underbrace{I\boxtimes\cdots\boxtimes I}_{M_{\mathrm{col}}-r-1}
-&&(\because\ \sigma^x I=I\sigma^x=\sigma^x\ \text{and}\ II=I).
-\end{aligned}`,
-      ),
-      paragraph([
-        "Hence the general formula holds by finite induction. From ",
-        math(String.raw`r=M_{\mathrm{col}}`),
-        " and the definition ",
-        math(String.raw`\varepsilon=\sigma_1^x\cdots\sigma_{M_{\mathrm{col}}}^x`),
-        " in ",
-        ref("def_transfer_matrix_symbols"),
-        ", we obtain ",
+        "By ",
+        ref("global_spin_flip_kronecker_form"),
+        ", ",
         math(String.raw`\varepsilon=\sigma^x\boxtimes\cdots\boxtimes\sigma^x`),
-        ". Therefore, by ",
+        " (with ",
+        math(String.raw`M_{\mathrm{col}}`),
+        " factors). Therefore, by ",
         math(String.raw`\sigma^x\sigma^x = I_{\mathrm{Mat}(2,\mathbb{C})}`),
         " of ",
         ref("pauli_matrix_products"),
@@ -2415,7 +1918,7 @@ P_{r+1}=P_r\sigma_{r+1}^x
         String.raw`\begin{aligned}
 \varepsilon^2
 &= (\sigma^x\boxtimes\cdots\boxtimes\sigma^x)(\sigma^x\boxtimes\cdots\boxtimes\sigma^x)
-&&(\because\ \varepsilon=\sigma^x\boxtimes\cdots\boxtimes\sigma^x)\\
+&&(\because\ \blkref{global_spin_flip_kronecker_form})\\
 &= (\sigma^x\sigma^x)\boxtimes\cdots\boxtimes(\sigma^x\sigma^x)
 &&(\because\ \text{multiplication rule for Kronecker products})\\
 &= \underbrace{I_{\mathrm{Mat}(2,\mathbb{C})}\boxtimes\cdots\boxtimes I_{\mathrm{Mat}(2,\mathbb{C})}}_{M_{\mathrm{col}}}
@@ -2427,7 +1930,10 @@ P_{r+1}=P_r\sigma_{r+1}^x
     ],
     conversion: {
       status: "added",
-      notes: ["全スピン反転行列の二乗と固有値候補を、一ブロック一主張になるよう分離した。"],
+      notes: [
+        "全スピン反転行列の二乗と固有値候補を、一ブロック一主張になるよう分離した。",
+        "2026-12-13: 証明の冒頭で帰納法により ε = σ^x⊠⋯⊠σ^x を導いていた段を、同じ結論の主張 global_spin_flip_kronecker_form の引用に替えた（V1_restriction_to_eigenspaces・epsilon_is_real_symmetric・def_sector_rayleigh_sup がこの証明の中の表示を引いていたため、表示を主張から引く形にそろえた。同じ議論を二か所に置かない）。",
+      ],
     },
   },
   {
@@ -2517,74 +2023,10 @@ G^{(+)} &:= i K_1\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_m Z_{m+1} - W\right) \ 
         String.raw`\varepsilon Z_m = -\,Z_m\varepsilon, \qquad \varepsilon Y_m = -\,Y_m\varepsilon`,
       ),
       paragraph([
-        "Under the same representation by Kronecker products as in Step 1 of the proof of ",
-        ref("V1_in_Z_Y_epsilon"),
-      ]),
-      displayMath(
-        String.raw`\varepsilon = \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}},\qquad
-Z_m = \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\overbrace{\sigma^z}^{m\text{th}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m},\qquad
-Y_m = \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\overbrace{\sigma^y}^{m\text{th}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}`,
-      ),
-      paragraph([
-        "we apply ",
-        ref("tensor_anticommutation_from_single_site"),
-        " to ",
-        math(String.raw`X=\varepsilon`),
-        ", ",
-        math(String.raw`Y=Z_m`),
-        ". The pair ",
-        math(String.raw`(x_k,y_k)`),
-        " of the ",
-        math(String.raw`k`),
-        "-th factors is",
-      ]),
-      list([
-        [
-          math(String.raw`(\sigma^x,\sigma^x)`),
-          " when ",
-          math(String.raw`k<m`),
-          "; they commute since ",
-          math(String.raw`\sigma^x\sigma^x = \sigma^x\sigma^x`),
-          ".",
-        ],
-        [
-          math(String.raw`(\sigma^x,\sigma^z)`),
-          " when ",
-          math(String.raw`k=m`),
-          "; they anticommute by ",
-          math(String.raw`\sigma^z\sigma^x = -\,\sigma^x\sigma^z`),
-          " of ",
-          ref("pauli_matrix_products"),
-          ".",
-        ],
-        [
-          math(String.raw`(\sigma^x,I)`),
-          " when ",
-          math(String.raw`k>m`),
-          "; they commute since ",
-          math(String.raw`I\sigma^x = \sigma^x I`),
-          ".",
-        ],
-      ]),
-      paragraph([
-        "and exactly one site (",
-        math(String.raw`k=m`),
-        ") anticommutes, so ",
-        math(String.raw`[\varepsilon, Z_m]_+ = \varepsilon Z_m + Z_m\varepsilon = 0`),
-        ", that is, ",
-        math(String.raw`\varepsilon Z_m = -Z_m\varepsilon`),
-        ". For ",
-        math(String.raw`Y_m`),
-        " as well, the pair at ",
-        math(String.raw`k=m`),
-        " is ",
-        math(String.raw`(\sigma^x,\sigma^y)`),
-        ", which anticommutes by ",
-        math(String.raw`\sigma^y\sigma^x = -\,\sigma^x\sigma^y`),
-        " of ",
-        ref("pauli_matrix_products"),
-        ", and the other sites commute in the same way, so ",
-        math(String.raw`\varepsilon Y_m = -Y_m\varepsilon`),
+        "The former is ",
+        ref("epsilon_anticommutes_with_jordan_wigner_Z"),
+        ", and the latter is ",
+        ref("epsilon_anticommutes_with_jordan_wigner_Y"),
         ".",
       ]),
       paragraph([
@@ -2932,6 +2374,7 @@ S_N := \sum_{n=0}^{N}\frac{1}{n!}\hat{G}^{\,n}f
           "三角不等式・二つの収束・ノルム零からの一致を一行ずつ根拠付きで示す鎖へ開いた。内容は変えていない。",
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。",
         "2026-12-06: F^{(+)} に入ることと \\hat{ε}g = g を行き来する 3 か所（Step 3 の鎖の 2 行目と結論、Step 4 の Step 3 を引く行）に end_agrees_with_matrix_vector_product の参照を足した（F^{(+)} は行列とベクトルの積で定めた集合で、end の値との一致はこの主張による）。式は不変。",
+        "2026-12-13: Step 1 は V1_in_Z_Y_epsilon の証明 Step 1 の中のクロネッカー積による表示を引いて tensor_anticommutation_from_single_site を当てていた。ほかの証明の中の表示は根拠にならないので、Step 1 の結論 εZ_m = −Z_mε・εY_m = −Y_mε そのものを結論とする主張 epsilon_anticommutes_with_jordan_wigner_Z・epsilon_anticommutes_with_jordan_wigner_Y の引用に替えた。Step 1 の結論は不変。",
       ],
     },
   },
@@ -3239,7 +2682,14 @@ V_2
       list([
         [math(String.raw`\text{(1)}\quad \left(P^{(+)}\right)^2 = P^{(+)}`)],
         [
-          math(String.raw`\text{(2)}\quad \mathrm{im}\,P^{(+)} := \left\{P^{(+)}x \;\middle|\; x\in\mathbb{C}^{2^{M_{\mathrm{col}}}}\right\} = \mathcal{F}^{(+)}`),
+          math(String.raw`\text{(2)}\quad \mathrm{im}\,P^{(+)} = \left\{P^{(+)}x \;\middle|\; x\in\mathbb{C}^{2^{M_{\mathrm{col}}}}\right\} = \mathcal{F}^{(+)}`),
+          " (",
+          math(String.raw`\mathrm{im}\,P^{(+)}`),
+          " is the image of ",
+          ref("def_matrix_image"),
+          " with ",
+          math(String.raw`n \to 2^{M_{\mathrm{col}}},\ Q \to P^{(+)}`),
+          ")",
         ],
       ]),
     ],
@@ -3412,6 +2862,8 @@ P^{(+)} f
         math(String.raw`f = P^{(+)}f`),
         ", and by the definition of ",
         math(String.raw`\mathrm{im}\,P^{(+)}`),
+        " in ",
+        ref("def_matrix_image"),
         " (taking ",
         math(String.raw`x := f`),
         "), ",
@@ -3469,7 +2921,7 @@ P^{(+)} f
         "), we have ",
         math(String.raw`2_{\mathbb{C}}\in\mathbb{C}^{\times}`),
         " (",
-        ref("multiplicative_group_of_cc"),
+        ref("def_nonzero_complex_numbers"),
         "), and ",
         math(String.raw`\tfrac{i}{2}`),
         " is the quotient ",
@@ -3478,11 +2930,7 @@ P^{(+)} f
         ref("def_complex_quotient"),
         " (",
         math(String.raw`z\to i,\ w\to2_{\mathbb{C}}`),
-        "); this is the same as the ",
-        math(String.raw`\tfrac{i}{2}`),
-        " of ",
-        ref("cosh_sinh_coefficient_conversion_for_check"),
-        ". With ",
+        "). With ",
         math(String.raw`r_{\mathbb{C}}`),
         " the shorthand from ",
         ref("inclusion_rr_to_cc"),
@@ -3506,6 +2954,7 @@ P^{(+)} f
         "2026-11-04（Lean の通しの証明のゴールラインの確認）: i/2 の読み（i·2_C^{-1}。cosh_sinh_coefficient_conversion_for_check と同じ）と、(i/2)K_1H_1^{(+)} を ℂ の元 (i/2)(K_1)_C によるスカラー倍と読むことを書いた（V_plus_is_positive_definite の鎖が引く）。定めた行列は変えていない。",
         "もとの可換性の主張で未定義のまま使われていた (V_1^{(\pm)})^{1/2} を、1 ブロック 1 定義に従って独立させた。二乗が V_1^{(\pm)} に等しいことは後続の平方根の主張で証明する。",
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。偶セクターの章にあった同じ行列の重複定義（exp((i/2)K_1H_1^{(+)}) の形）を削除してこのブロックを唯一の定義とし、式をその形にそろえた。ラベルを <def_V1_pm_square_root> から <def_V1_plus_square_root> に改めた。",
+        "2026-12-13: i/2 の読みに添えていた比較の句「cosh_sinh_coefficient_conversion_for_check の i/2 と同じ」は、この定義が引用先の内容を使わないので、参照用ノート non_ground_citation_sentences.ts へ移した。定めた行列は変えていない。",
       ],
     },
   },

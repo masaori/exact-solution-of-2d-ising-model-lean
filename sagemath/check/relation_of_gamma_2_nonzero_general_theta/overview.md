@@ -7,6 +7,7 @@
 - ファイル: `structured-latex/content/eigenvalue_problem_minus_sector_diagonalization.ts`
 - ブロック: `minus_sector_claim_relation_of_gamma_2_nonzero_general_theta`（γ_2(θ) ≠ 0_ℂ のもとで −|γ_2(θ)|^2 < 0、(3) arg(γ_2(θ)γ_2(−θ)) = π、(4) √(−γ_2γ_2') = |γ_2| > 0、(5) √(γ_2γ_2') = i|γ_2|、γ_2(−θ) ≠ 0_ℂ）
 - 範囲: 準備（(1) から conj(γ_2(θ)) = −γ_2(−θ)）、不等式の段落と二つの不等式の鎖、γ_2(−θ) ≠ 0_ℂ の背理の鎖、(3)(4)(5) の鎖のすべての行、主張そのもの
+- 2026-12-13: この項目は参照用ノートへ移した（(3) arg(γ_2(θ)γ_2(−θ)) = π と、その鎖。ノート `note_minus_sector_relation_of_gamma_2_nonzero_general_theta_unused_item_arg_pi`）。
 - (3)〜(5) の鎖は (+) の側の `relation_of_gamma_2_theta_tilde` と同じ式なので、具体値の行は `sagemath/check/relation_of_gamma_2_theta_tilde/` と同じ形で書いた。
 
 ## 証明の行との対応

@@ -763,7 +763,14 @@ V_1f
       list([
         [math(String.raw`\text{(1)}\quad \left(P^{(-)}\right)^2 = P^{(-)}`)],
         [
-          math(String.raw`\text{(2)}\quad \mathrm{im}\,P^{(-)} := \left\{P^{(-)}x \;\middle|\; x\in\mathbb{C}^{2^{M_{\mathrm{col}}}}\right\} = \mathcal{F}^{(-)}`),
+          math(String.raw`\text{(2)}\quad \mathrm{im}\,P^{(-)} = \left\{P^{(-)}x \;\middle|\; x\in\mathbb{C}^{2^{M_{\mathrm{col}}}}\right\} = \mathcal{F}^{(-)}`),
+          " (",
+          math(String.raw`\mathrm{im}\,P^{(-)}`),
+          " is the image of ",
+          ref("def_matrix_image"),
+          " with ",
+          math(String.raw`n \to 2^{M_{\mathrm{col}}},\ Q \to P^{(-)}`),
+          ")",
         ],
       ]),
     ],
@@ -964,6 +971,8 @@ P^{(-)} f
         math(String.raw`f = P^{(-)}f`),
         ", and by the definition of ",
         math(String.raw`\mathrm{im}\,P^{(-)}`),
+        " in ",
+        ref("def_matrix_image"),
         " (taking ",
         math(String.raw`x := f`),
         "), ",
@@ -2073,11 +2082,15 @@ X^{k+1}P
         math(String.raw`r\in\mathbb R`),
         ") of ",
         ref("inclusion_rr_to_cc"),
-        ". The reading of ",
+        ". In the claim, ",
         math(String.raw`-i(\cdot)_{\mathbb C}`),
-        " in the claim is the same as in ",
-        ref("exp_of_negative_i_two_pi_integer_is_one"),
-        ". Then",
+        " means ",
+        math(String.raw`(-i)\,(\cdot)_{\mathbb C}`),
+        ", where we multiply by ",
+        math(String.raw`-i := (-1_{\mathbb C})\,i`),
+        " (",
+        ref("multiply_by_minus_one"),
+        "). Then",
       ]),
       displayMath(String.raw`\exp(-i((M_{\mathrm{col}})_{\mathbb R}\theta_\mu)_{\mathbb C}) = 1_{\mathbb C}`),
       paragraph([
@@ -2122,7 +2135,7 @@ X^{k+1}P
   {
     id: "minus_sector_claim_integer_momentum_special_values",
     kind: "claim",
-    title: { tex: String.raw`\theta_{M_{\mathrm{col}}} = 2\pi\text{, }\theta_{M_{\mathrm{col}}/2} = \pi\text{, and the phase of the zero mode}` },
+    title: { tex: String.raw`\theta_{M_{\mathrm{col}}} = 2\pi\text{ and the phase of the zero mode}` },
     labels: ["integer_momentum_special_values"],
     lean: ["Ising2D.integerMomentum_theta_zero_mode", "Ising2D.integerMomentum_theta_pi_mode", "Ising2D.integerMomentum_zero_mode_negative_phase", "Ising2D.integerMomentum_zero_mode_positive_phase"],
     statement: [
@@ -2142,38 +2155,23 @@ X^{k+1}P
       list([
         [math(String.raw`\text{(1)}\quad \theta_{M_{\mathrm{col}}} = 2\pi`)],
         [
-          math(String.raw`\text{(2) If}\quad M_{\mathrm{col}} = 2m\ (m\in\mathbb Z)\text{, then}\quad \theta_{m} = \pi`),
-        ],
-        [
           math(
             String.raw`\text{(3)}\quad \exp(-i(j_{\mathbb R}\theta_{M_{\mathrm{col}}})_{\mathbb C}) = 1_{\mathbb C},\qquad \exp(i(j_{\mathbb R}\theta_{M_{\mathrm{col}}})_{\mathbb C}) = 1_{\mathbb C}\qquad(j\in\mathbb Z)`,
           ),
         ],
       ]),
       paragraph([
-        "The reading of ",
+        "In (3), ",
         math(String.raw`-i(\cdot)_{\mathbb C}`),
-        " in (3) is the same as in ",
-        ref("exp_of_negative_i_two_pi_integer_is_one"),
-        ". We call ",
-        math(String.raw`\mu = M_{\mathrm{col}}`),
-        " the **zero mode**, and, when ",
-        math(String.raw`M_{\mathrm{col}}`),
-        " is even, ",
-        math(String.raw`\mu = M_{\mathrm{col}}/2`),
-        " the **mode of momentum ",
-        math(String.raw`\pi`),
-        "**. (3) says that all coefficients of ",
-        math(String.raw`\hat Z_{M_{\mathrm{col}}}`),
-        " and ",
-        math(String.raw`\hat Y_{M_{\mathrm{col}}}`),
+        " means ",
+        math(String.raw`(-i)\,(\cdot)_{\mathbb C}`),
+        ", where we multiply by ",
+        math(String.raw`-i := (-1_{\mathbb C})\,i`),
         " (",
-        ref("def_integer_momentum_hatZ"),
-        ", ",
-        ref("def_integer_momentum_hatY"),
-        ") of the zero mode are ",
-        math(String.raw`1_{\mathbb C}`),
-        ".",
+        ref("multiply_by_minus_one"),
+        "). We call ",
+        math(String.raw`\mu = M_{\mathrm{col}}`),
+        " the **zero mode**.",
       ]),
     ],
     proof: [
@@ -2195,40 +2193,6 @@ X^{k+1}P
 &=2\pi\cdot1_{\mathbb R}
 &&\bigl(\because\ \mathbb R\text{: multiplicative inverse}\ ((M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R})\bigr)\\
 &=2\pi
-&&\bigl(\because\ \mathbb R\text{: multiplicative identity}\bigr)
-\end{aligned}`),
-      paragraph([
-        "(2) Let ",
-        math(String.raw`M_{\mathrm{col}}=2m`),
-        ". Since the inclusion preserves products, ",
-        math(String.raw`(M_{\mathrm{col}})_{\mathbb R}=2_{\mathbb R}\,m_{\mathbb R}`),
-        " (the preamble of ",
-        ref("def_theta_tilde"),
-        "), and from ",
-        math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}`),
-        " we get ",
-        math(String.raw`m_{\mathbb R}\neq0_{\mathbb R}`),
-        " (if ",
-        math(String.raw`m_{\mathbb R}=0_{\mathbb R}`),
-        ", the product would be ",
-        math(String.raw`0_{\mathbb R}`),
-        ").",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\theta_{m}
-&=\frac{2\pi\,m_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_theta_integer_momentum}\text{ with }\mu=m\text{}\bigr)\\
-&=\frac{2\pi\,m_{\mathbb R}}{2_{\mathbb R}\,m_{\mathbb R}}
-&&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb R}=2_{\mathbb R}\,m_{\mathbb R}\bigr)\\
-&=\bigl(2\pi\,m_{\mathbb R}\bigr)\bigl(2_{\mathbb R}\,m_{\mathbb R}\bigr)^{-1}
-&&\bigl(\because\ \blkref{def_real_quotient}\bigr)\\
-&=\bigl(2\pi\,m_{\mathbb R}\bigr)\bigl(2_{\mathbb R}^{-1}\,m_{\mathbb R}^{-1}\bigr)
-&&\bigl(\because\ \mathbb R\text{: the inverse of a product of invertible elements is the product of the inverses}\ (2_{\mathbb R}\neq0_{\mathbb R},\ m_{\mathbb R}\neq0_{\mathbb R})\bigr)\\
-&=\pi\bigl(2_{\mathbb R}\,2_{\mathbb R}^{-1}\bigr)\bigl(m_{\mathbb R}\,m_{\mathbb R}^{-1}\bigr)
-&&\bigl(\because\ \mathbb R\text{: associativity and commutativity of multiplication}\bigr)\\
-&=\pi\cdot1_{\mathbb R}\cdot1_{\mathbb R}
-&&\bigl(\because\ \mathbb R\text{: multiplicative inverse, applied at 2 places}\bigr)\\
-&=\pi
 &&\bigl(\because\ \mathbb R\text{: multiplicative identity}\bigr)
 \end{aligned}`),
       paragraph([
@@ -2283,7 +2247,7 @@ X^{k+1}P
 \end{aligned}`),
       paragraph(["follows."]),
     ],
-    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの「零モード μ = M（θ = 0 と同じ位相）」と「M が偶数のときの μ = M/2（θ = π）」の扱いを、一つの主張にまとめて本文に置いた。"] },
+    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの「零モード μ = M（θ = 0 と同じ位相）」と「M が偶数のときの μ = M/2（θ = π）」の扱いを、一つの主張にまとめて本文に置いた。", "2026-12-13: どのブロックも使わない (2)（θ_{M_col/2} = π）と「運動量 π のモード」の呼び名、(3) の言い換えの文（零モードの Ẑ・Ŷ の係数がすべて 1）と、(2) の証明の段を、参照用ノート note_minus_sector_claim_integer_momentum_special_values_unused_item_pi_mode へ移した。(1)(3) の番号は変えていない。"] },
   },
   {
     id: "minus_sector_definition_hat_index_set",
@@ -2331,25 +2295,7 @@ X^{k+1}P
         " **From here on in this chapter, unless otherwise stated, claims are stated for ",
         math(String.raw`\mu, \nu \in \hat{\mathcal{M}}`),
         ".** ",
-        "The symbols defined for all ",
-        math(String.raw`\mu \in \mathbb{Z}`),
-        " are ",
-        math(String.raw`\delta^{(M_{\mathrm{col}})}_{(\mu,\nu)}`),
-        " of ",
-        ref("def_delta_M"),
-        ", ",
-        math(String.raw`\theta_\mu`),
-        " of ",
-        ref("def_theta_integer_momentum"),
-        ", ",
-        math(String.raw`\hat Z_\mu`),
-        " of ",
-        ref("def_integer_momentum_hatZ"),
-        ", and ",
-        math(String.raw`\hat Y_\mu`),
-        " of ",
-        ref("def_integer_momentum_hatY"),
-        ". We use the following properties later.",
+        "We use the following properties later.",
       ]),
       list([
         [
@@ -2551,12 +2497,12 @@ X^{k+1}P
 &&(\because\ 0\ \text{is the additive identity of}\ \mathbb{Z}\ \text{})
 \end{aligned}`),
     ],
-    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの添字の対 μ ↔ M − μ と零モード μ = M（θ = 0 と同じ位相）、M が偶数のときの μ = M/2 を、(+) の側の def_check_index_set と同じ形で書いた。(+) の側の共役添字 M + 1 − μ は 𝓜̌ の全体で閉じるが、(−) の側の M − μ は μ = M で 0 になって 𝓜̂ から出るので、零モードだけ自分自身を共役添字にした。", "2026-12-08（本文3c のレビューの直し）: action_of_T_hat_Vprime_on_hat_psi の証明の冒頭で対の判定から導いていた対合 μ̄̄ = μ を、この定義の性質の一つとして置き、その証明を場合ごとの鎖で書いた。"] },
+    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの添字の対 μ ↔ M − μ と零モード μ = M（θ = 0 と同じ位相）、M が偶数のときの μ = M/2 を、(+) の側の def_check_index_set と同じ形で書いた。(+) の側の共役添字 M + 1 − μ は 𝓜̌ の全体で閉じるが、(−) の側の M − μ は μ = M で 0 になって 𝓜̂ から出るので、零モードだけ自分自身を共役添字にした。", "2026-12-08（本文3c のレビューの直し）: action_of_T_hat_Vprime_on_hat_psi の証明の冒頭で対の判定から導いていた対合 μ̄̄ = μ を、この定義の性質の一つとして置き、その証明を場合ごとの鎖で書いた。", "2026-12-13: ほかの定義の紹介の文（μ ∈ ℤ 全体で定めた記号 δ・θ_μ・Ẑ_μ・Ŷ_μ の紹介）を、参照用ノート note_minus_sector_definition_hat_index_set_non_ground_citation へ移した。"] },
   },
   {
     id: "minus_sector_claim_conjugate_index_of_hat_Z_Y",
     kind: "claim",
-    title: { tex: String.raw`\hat{\mathcal{M}} \text{: conjugate indices and complex conjugation of phases}` },
+    title: { tex: String.raw`\hat{\mathcal{M}} \text{: conjugate indices}` },
     labels: ["conjugate_index_of_hat_Z_Y"],
     lean: ["Ising2D.thetaInteger_conjugate", "Ising2D.integer_conjugate_exponent_real", "Ising2D.integer_conjugate_neg_I_neg", "Ising2D.integer_conjugate_phase"],
     statement: [
@@ -2565,49 +2511,10 @@ X^{k+1}P
         math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
         ", and use the notation of ",
         ref("def_theta_integer_momentum"),
-        " and ",
-        ref("def_hat_index_set"),
         ". Then the following hold.",
       ]),
       list([
         [math(String.raw`\text{(1)}\quad \theta_{M_{\mathrm{col}}-\mu} = 2\pi - \theta_\mu \qquad (\mu \in \mathbb{Z})`)],
-        [
-          math(
-            String.raw`\text{(2)}\quad \exp(-i(j_{\mathbb R}\theta_{\bar\mu})_{\mathbb C}) = \exp(i(j_{\mathbb R}\theta_\mu)_{\mathbb C})
-\qquad (\mu \in \hat{\mathcal{M}},\ j \in \mathbb{Z})`,
-          ),
-        ],
-      ]),
-      paragraph([
-        "Here ",
-        math(String.raw`j_{\mathbb R}`),
-        " is the image of the integer in the real numbers, as in ",
-        ref("def_theta_tilde"),
-        ", ",
-        math(String.raw`r_{\mathbb C}`),
-        " (",
-        math(String.raw`r\in\mathbb R`),
-        ") is the image under the inclusion of ",
-        ref("inclusion_rr_to_cc"),
-        ", and the reading of ",
-        math(String.raw`-i(\cdot)_{\mathbb C}`),
-        " in (2) is the same as in ",
-        ref("exp_of_negative_i_two_pi_integer_is_one"),
-        ". (2) says that the coefficients of ",
-        math(String.raw`\hat Z_{\bar\mu}`),
-        " and ",
-        math(String.raw`\hat Y_{\bar\mu}`),
-        " are those of ",
-        math(String.raw`\hat Z_\mu`),
-        " and ",
-        math(String.raw`\hat Y_\mu`),
-        " with the phase reversed. Through ",
-        ref("exp_of_negative_i_two_pi_integer_is_one"),
-        ", the proof of (2) presupposes the extension of ",
-        math(String.raw`\cos,\sin`),
-        " to all real numbers (not yet developed in this paper, as stated in the preamble of ",
-        ref("euler_formula_cos_sin"),
-        ").",
       ]),
     ],
     proof: [
@@ -2649,85 +2556,8 @@ X^{k+1}P
    &&\bigl(\because\ \blkref{def_real_difference}\ (y \to 2\pi,\ z \to \theta_\mu)\text{ from the right-hand side to the left-hand side}\bigr)
 \end{aligned}`,
       ),
-      paragraph([
-        "(2) Let ",
-        math(String.raw`j \in \mathbb{Z}`),
-        ". If ",
-        math(String.raw`\mu = M_{\mathrm{col}}`),
-        ", then ",
-        math(String.raw`\bar\mu = M_{\mathrm{col}}`),
-        " (",
-        ref("def_hat_index_set"),
-        "), and by ",
-        ref("integer_momentum_special_values"),
-        " (3) both sides are ",
-        math(String.raw`1_{\mathbb C}`),
-        ". Below let ",
-        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
-        ", so that ",
-        math(String.raw`\bar\mu = M_{\mathrm{col}}-\mu`),
-        ". As a preparation, we rewrite the real number in the exponent using (1).",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-j_{\mathbb R}\theta_{\bar\mu}
-&= j_{\mathbb R}\left(2\pi - \theta_\mu\right)
-   &&(\because\ \bar\mu = M_{\mathrm{col}}-\mu\ \text{and (1)}) \\
-&= j_{\mathbb R}\cdot2\pi - j_{\mathbb R}\theta_\mu
-   &&(\because\ \mathbb R\text{: distributivity}) \\
-&= 2\pi j_{\mathbb R} - j_{\mathbb R}\theta_\mu
-   &&(\because\ \mathbb R\text{: commutativity of multiplication}) \\
-&= 2\pi j_{\mathbb R} + \left(-(j_{\mathbb R}\theta_\mu)\right)
-   &&(\because\ \blkref{def_real_difference})
-\end{aligned}`,
-      ),
-      paragraph([
-        "We also rewrite the product of ",
-        math(String.raw`-i`),
-        " and ",
-        math(String.raw`(-(j_{\mathbb R}\theta_\mu))_{\mathbb C}`),
-        ".",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-(-i)\left(-(j_{\mathbb R}\theta_\mu)\right)_{\mathbb C}
-&= (-i)\left((-1_{\mathbb R})(j_{\mathbb R}\theta_\mu)\right)_{\mathbb C}
-   &&(\because\ \blkref{real_minus_one_times_is_negation}\ (a \to j_{\mathbb R}\theta_\mu)\ \text{from the right-hand side to the left-hand side}) \\
-&= (-i)\left((-1_{\mathbb R})_{\mathbb C}\,(j_{\mathbb R}\theta_\mu)_{\mathbb C}\right)
-   &&(\because\ \blkref{real_inclusion_preserves_product}) \\
-&= \left((-1_{\mathbb C})\,i\right)\left((-1_{\mathbb C})\,(j_{\mathbb R}\theta_\mu)_{\mathbb C}\right)
-   &&\bigl(\because\ \blkref{multiply_by_minus_one}\ \text{and}\ (-1_{\mathbb R})_{\mathbb C}=(-1_{\mathbb R},0_{\mathbb R})=-1_{\mathbb C}\ (\blkref{inclusion_rr_to_cc})\bigr) \\
-&= \left((-1_{\mathbb C})(-1_{\mathbb C})\right)\left(i\,(j_{\mathbb R}\theta_\mu)_{\mathbb C}\right)
-   &&(\because\ \mathbb C\text{: associativity and commutativity of multiplication, }\blkref{complex_numbers_form_a_field}) \\
-&= 1_{\mathbb C}\left(i\,(j_{\mathbb R}\theta_\mu)_{\mathbb C}\right)
-   &&(\because\ (-1_{\mathbb C})(-1_{\mathbb C})=1_{\mathbb C}\ (\blkref{complex_numbers_form_a_field})) \\
-&= i\,(j_{\mathbb R}\theta_\mu)_{\mathbb C}
-   &&(\because\ 1_{\mathbb C}\text{ is the multiplicative identity}\ (\blkref{complex_numbers_form_a_field}))
-\end{aligned}`,
-      ),
-      paragraph(["Using these, starting from the left-hand side of the claim,"]),
-      displayMath(
-        String.raw`\begin{aligned}
-\exp(-i(j_{\mathbb R}\theta_{\bar\mu})_{\mathbb C})
-&= \exp\!\left((-i)\left(2\pi j_{\mathbb R} + \left(-(j_{\mathbb R}\theta_\mu)\right)\right)_{\mathbb C}\right)
-   &&(\because\ \text{the first chain of the preparation}) \\
-&= \exp\!\left((-i)\left((2\pi j_{\mathbb R})_{\mathbb C} + \left(-(j_{\mathbb R}\theta_\mu)\right)_{\mathbb C}\right)\right)
-   &&(\because\ \blkref{real_inclusion_preserves_sum}) \\
-&= \exp\!\left((-i)(2\pi j_{\mathbb R})_{\mathbb C} + (-i)\left(-(j_{\mathbb R}\theta_\mu)\right)_{\mathbb C}\right)
-   &&(\because\ \mathbb C\text{: distributivity, }\blkref{complex_numbers_form_a_field}) \\
-&= \exp\!\left((-i)(2\pi j_{\mathbb R})_{\mathbb C} + i(j_{\mathbb R}\theta_\mu)_{\mathbb C}\right)
-   &&(\because\ \text{the second chain of the preparation}) \\
-&= \exp((-i)(2\pi j_{\mathbb R})_{\mathbb C})\,\exp(i(j_{\mathbb R}\theta_\mu)_{\mathbb C})
-   &&(\because\ \blkref{scalar_exp_product}\text{ with }K=\mathbb C\text{}) \\
-&= 1_{\mathbb C}\,\exp(i(j_{\mathbb R}\theta_\mu)_{\mathbb C})
-   &&(\because\ \blkref{exp_of_negative_i_two_pi_integer_is_one}\ (n \to j)) \\
-&= \exp(i(j_{\mathbb R}\theta_\mu)_{\mathbb C})
-   &&(\because\ 1_{\mathbb C}\text{ is the multiplicative identity}\ (\blkref{complex_numbers_form_a_field}))
-\end{aligned}`,
-      ),
-      paragraph(["follows."]),
     ],
-    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートで e^{iθ_{M−μ}} = e^{−iθ_μ} として使っていた対の位相の関係を、(+) の側の conjugate_index_of_check_Z_Y と同じ形で書いた。零モードは自分自身が共役添字なので、integer_momentum_special_values (3) で扱う。"] },
+    conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートで e^{iθ_{M−μ}} = e^{−iθ_μ} として使っていた対の位相の関係を、(+) の側の conjugate_index_of_check_Z_Y と同じ形で書いた。零モードは自分自身が共役添字なので、integer_momentum_special_values (3) で扱う。", "2026-12-13: どのブロックも使わない (2)（共役添字の位相の反転）と、その記号の断りの文・証明の段を、参照用ノート note_minus_sector_claim_conjugate_index_of_hat_Z_Y_unused_item_phase_conjugation へ移した。(2) だけが使う def_hat_index_set の引用も外した。(1) の番号は変えていない。"] },
   },
   {
     id: "minus_sector_claim_commutator_of_H_minus_and_hat_Z_Y",
@@ -2789,7 +2619,7 @@ Z_{M_{\mathrm{col}}+1}^{\sharp} := Z_1,\quad Z_j^{\sharp} := Z_j\ (1\leq j\leq M
         math(String.raw`Z_{M_{\mathrm{col}}+1} := Z_1`),
         " of ",
         ref("def_jordan_wigner_Z_matrices"),
-        "; it differs from the antiperiodic extension in commutator_of_H_and_check_Z_Y on the (+) side only in the sign at the boundary).",
+        ").",
       ]),
       paragraph([
         "As a preparation, we collect the relations that follow from ",
@@ -3627,7 +3457,7 @@ V^{(-)}
         ", ",
         math(String.raw`T'_g(X):=(gX)g^{-1}`),
         ", for the map of ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         " with ",
         math(String.raw`n`),
         " taken to be ",
@@ -3639,7 +3469,7 @@ V^{(-)}
         " (to distinguish in notation the ",
         math(String.raw`T_B`),
         " of ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         " from the ",
         math(String.raw`T_g`),
         " of ",
@@ -3655,7 +3485,7 @@ V^{(-)}
         ", ",
         math(String.raw`g`),
         " is invertible in the sense of ",
-        ref("conjugation_is_ring_homomorphism"),
+        ref("def_invertible_matrix"),
         ", and ",
         math(String.raw`g^{-1}`),
         " is also the inverse matrix there. We read ",
@@ -3800,7 +3630,7 @@ T_{(V^{(-)})}(X)
         ", ",
         math(String.raw`x^{m+1} := x^{m}x`),
         " of ",
-        ref("scalar_exp_is_limit_of_partial_sums"),
+        ref("def_power_of_complex_number"),
         ". The product of a coefficient and a matrix is a scalar multiple. Then the following hold.",
       ]),
       paragraph(["(h1.z)"]),
@@ -3910,7 +3740,7 @@ C_0
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\hat{Z}_\mu
 &&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{0}\bigr)\hat{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["Induction step (", math(String.raw`n`), " even). Assume ", math(String.raw`C_n = \bigl((-1)^{n/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigr)\hat{Z}_\mu`), "."]),
       displayMath(String.raw`\begin{aligned}
@@ -3936,7 +3766,7 @@ C_{n+1}
 &= \bigl(\bigl((-1)^{n/2}\bigl(\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_1)_{\mathbb{C}}\bigr)\bigr)\bigr)\exp\bigl(-i(\theta)_{\mathbb{C}}\bigr)\bigr)\hat{Y}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: associativity of multiplication}\bigr)\\
 &= \bigl((-1)^{n/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\exp\bigl(-i(\theta)_{\mathbb{C}}\bigr)\bigr)\hat{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{((n+1)-1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\exp\bigl(-i(\theta)_{\mathbb{C}}\bigr)\bigr)\hat{Y}_\mu
 &&\bigl(\because\ \tfrac{n}{2} = \tfrac{(n+1)-1}{2}\bigr)
 \end{aligned}`),
@@ -3978,7 +3808,7 @@ C_{n+1}
 &= \bigl(\bigl(\bigl((-1)^{(n-1)/2}(-1)\bigr)\bigl(\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_1)_{\mathbb{C}}\bigr)\bigr)\bigr)\bigl(\exp\bigl(-i(\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\theta)_{\mathbb{C}}\bigr)\bigr)\bigr)\hat{Z}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}\bigr)\\
 &= \bigl(\bigl((-1)^{(n-1)/2+1}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)\bigl(\exp\bigl(-i(\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\theta)_{\mathbb{C}}\bigr)\bigr)\bigr)\hat{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_1)_{\mathbb{C}}\text{. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_1)_{\mathbb{C}}\text{. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl(\bigl((-1)^{(n-1)/2+1}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)1_{\mathbb{C}}\bigr)\hat{Z}_\mu
 &&\bigl(\because\ \text{the equality from the Preparation }\exp\bigl(-i(\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) = 1_{\mathbb{C}}\bigr)\\
 &= \bigl((-1)^{(n-1)/2+1}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)\hat{Z}_\mu
@@ -3997,7 +3827,7 @@ D_0
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\hat{Y}_\mu
 &&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{0}\bigr)\hat{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["Induction step (", math(String.raw`n`), " even). Assume ", math(String.raw`D_n = \bigl((-1)^{n/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigr)\hat{Y}_\mu`), "."]),
       displayMath(String.raw`\begin{aligned}
@@ -4031,7 +3861,7 @@ D_{n+1}
 &= \bigl(\bigl(\bigl((-1)^{n/2}(-1)\bigr)\bigl(\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_1)_{\mathbb{C}}\bigr)\bigr)\bigr)\exp\bigl(i(\theta)_{\mathbb{C}}\bigr)\bigr)\hat{Z}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}\bigr)\\
 &= \bigl((-1)^{n/2+1}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\exp\bigl(i(\theta)_{\mathbb{C}}\bigr)\bigr)\hat{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_1)_{\mathbb{C}}\text{. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_1)_{\mathbb{C}}\text{. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{((n+1)+1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\exp\bigl(i(\theta)_{\mathbb{C}}\bigr)\bigr)\hat{Z}_\mu
 &&\bigl(\because\ \tfrac{n}{2}+1 = \tfrac{(n+1)+1}{2}\bigr)
 \end{aligned}`),
@@ -4065,7 +3895,7 @@ D_{n+1}
 &= \bigl(\bigl((-1)^{(n+1)/2}\bigl(\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_1)_{\mathbb{C}}\bigr)\bigr)\bigr)\bigl(\exp\bigl(-i(\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\theta)_{\mathbb{C}}\bigr)\bigr)\bigr)\hat{Y}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}\bigr)\\
 &= \bigl(\bigl((-1)^{(n+1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)\bigl(\exp\bigl(-i(\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\theta)_{\mathbb{C}}\bigr)\bigr)\bigr)\hat{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl(\bigl((-1)^{(n+1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)1_{\mathbb{C}}\bigr)\hat{Y}_\mu
 &&\bigl(\because\ \text{the equality from the Preparation }\exp\bigl(-i(\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) = 1_{\mathbb{C}}\bigr)\\
 &= \bigl((-1)^{(n+1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)\hat{Y}_\mu
@@ -4082,7 +3912,7 @@ E_0
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\hat{Z}_\mu
 &&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{0}\bigr)\hat{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["Induction step (", math(String.raw`n`), " even). Assume ", math(String.raw`E_n = \bigl((-1)^{n/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigr)\hat{Z}_\mu`), "."]),
       displayMath(String.raw`\begin{aligned}
@@ -4114,7 +3944,7 @@ E_{n+1}
 &= \bigl(\bigl((-1)^{n/2}(-1)\bigr)\bigl(\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)\bigr)\bigr)\hat{Y}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}\bigr)\\
 &= \bigl((-1)^{n/2+1}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\hat{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_2^*)_{\mathbb{C}}\text{. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_2^*)_{\mathbb{C}}\text{. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{((n+1)+1)/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\hat{Y}_\mu
 &&\bigl(\because\ \tfrac{n}{2}+1 = \tfrac{(n+1)+1}{2}\bigr)
 \end{aligned}`),
@@ -4140,7 +3970,7 @@ E_{n+1}
 &= \bigl((-1)^{(n+1)/2}\bigl(\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)\bigr)\bigr)\hat{Z}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: associativity of multiplication}\bigr)\\
 &= \bigl((-1)^{(n+1)/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\hat{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["The last line is the right-hand side of the claim for the parity of ", math(String.raw`n+1`), ". This proves (h2.z)."]),
       paragraph(["Proof of (h2.y). Put ", math(String.raw`F_n := \underbrace{\left[(K_2^*)_{\mathbb{C}} H_2,\dots,\left[(K_2^*)_{\mathbb{C}} H_2, \hat{Y}_\mu\right]\dots\right]}_{n}\in R`), " (", math(String.raw`n\in\mathbb{Z}_{\geq 0}`), ") and prove the claim by induction on ", math(String.raw`n`), ". Base case (", math(String.raw`n = 0`), ")."]),
@@ -4153,7 +3983,7 @@ F_0
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\hat{Y}_\mu
 &&\bigl(\because\ 1_{\mathbb{C}}\text{ is the multiplicative identity of }\mathbb{C}\text{}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{0}\bigr)\hat{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{0} := 1\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["Induction step (", math(String.raw`n`), " even). Assume ", math(String.raw`F_n = \bigl((-1)^{n/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigr)\hat{Y}_\mu`), "."]),
       displayMath(String.raw`\begin{aligned}
@@ -4177,7 +4007,7 @@ F_{n+1}
 &= \bigl((-1)^{n/2}\bigl(\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)\bigr)\bigr)\hat{Z}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: associativity of multiplication}\bigr)\\
 &= \bigl((-1)^{n/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\hat{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{((n+1)-1)/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\hat{Z}_\mu
 &&\bigl(\because\ \tfrac{n}{2} = \tfrac{(n+1)-1}{2}\bigr)
 \end{aligned}`),
@@ -4211,7 +4041,7 @@ F_{n+1}
 &= \bigl(\bigl((-1)^{(n-1)/2}(-1)\bigr)\bigl(\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)\bigr)\bigr)\hat{Y}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}\bigr)\\
 &= \bigl((-1)^{(n-1)/2+1}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\hat{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_2^*)_{\mathbb{C}}\text{. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at the 2 places }-1\text{ and }2(K_2^*)_{\mathbb{C}}\text{. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{(n+1)/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\hat{Y}_\mu
 &&\bigl(\because\ \tfrac{n-1}{2}+1 = \tfrac{n+1}{2}\bigr)
 \end{aligned}`),
@@ -4274,7 +4104,7 @@ F_{n+1}
         "), we have ",
         math(String.raw`2_{\mathbb{C}}\in\mathbb{C}^{\times}`),
         " (",
-        ref("multiplicative_group_of_cc"),
+        ref("def_nonzero_complex_numbers"),
         "), and ",
         math(String.raw`\tfrac{i}{2} \in \mathbb{C}`),
         " is the quotient ",
@@ -4288,7 +4118,7 @@ F_{n+1}
         " and ",
         math(String.raw`x^{m+1} := x^{m}x`),
         " of ",
-        ref("scalar_exp_is_limit_of_partial_sums"),
+        ref("def_power_of_complex_number"),
         ". The ",
         math(String.raw`2`),
         " appearing in the coefficients of this claim and in the expressions of its proof (including (",
@@ -4351,7 +4181,7 @@ F_{n+1}
 &= 1_{\mathbb{C}}\,W
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)\\
 &= \alpha^{0}\,W
-&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \alpha^{0}\,\mathrm{ad}^{0}_{X}(W)
 &&\bigl(\because\ \mathrm{ad}^{0}_X(W) = W\text{. }\blkref{def_ad_X_matrix}\bigr)
 \end{aligned}`),
@@ -4367,7 +4197,7 @@ F_{n+1}
 &= \bigl(\alpha^{m}\,\alpha\bigr)\left[X,\ \mathrm{ad}^{m}_{X}(W)\right]
 &&\bigl(\because\ \mathbb{C}\text{: commutativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \alpha^{m+1}\left[X,\ \mathrm{ad}^{m}_{X}(W)\right]
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \alpha^{m+1}\,\mathrm{ad}^{m+1}_{X}(W)
 &&\bigl(\because\ \mathrm{ad}^{m+1}_X(W) = [X,\mathrm{ad}^{m}_X(W)]\text{ (recursion); }\blkref{def_ad_X_matrix}\bigr)
 \end{aligned}`),
@@ -4418,15 +4248,15 @@ i\,i
       displayMath(String.raw`\begin{aligned}
 \left(\tfrac{i}{2}\right)^{0}(2k)^{0}
 &= 1_{\mathbb{C}}\,1_{\mathbb{C}}
-&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)\\
 &= i^{0}k^{0}
-&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["Induction step. Assume (", math(String.raw`\dagger`), ") for ", math(String.raw`m`), "."]),
       displayMath(String.raw`\begin{aligned}
 \left(\tfrac{i}{2}\right)^{m+1}(2k)^{m+1}
 &= \Bigl(\left(\tfrac{i}{2}\right)^{m}\tfrac{i}{2}\Bigr)\bigl((2k)^{m}(2k)\bigr)
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\left(\tfrac{i}{2}\right)^{m}(2k)^{m}\Bigr)\Bigl(\tfrac{i}{2}(2k)\Bigr)
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl(i^{m}k^{m}\bigr)\Bigl(\tfrac{i}{2}(2k)\Bigr)
@@ -4442,7 +4272,7 @@ i\,i
 &= \bigl(i^{m}i\bigr)\bigl(k^{m}k\bigr)
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= i^{m+1}k^{m+1}
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph([
         "Preparation (powers of the coefficients, part two). We show by induction on ",
@@ -4456,7 +4286,7 @@ i^{2\cdot 0}(-1_{\mathbb{C}})^{0}
 &= i^{0}(-1_{\mathbb{C}})^{0}
 &&\bigl(\because\ 2\cdot 0 = 0\ (\mathbb{Z})\bigr)\\
 &= 1_{\mathbb{C}}\,1_{\mathbb{C}}
-&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{0} := 1_{\mathbb{C}}\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)\\
 &= 1_{\mathbb{C}}
 &&\bigl(\because\ \mathbb{C}\text{: multiplicative identity; }\blkref{complex_numbers_form_a_field}\bigr)
 \end{aligned}`),
@@ -4466,7 +4296,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= i^{(2l+1)+1}(-1_{\mathbb{C}})^{l+1}
 &&\bigl(\because\ 2(l+1) = (2l+1)+1\ (\mathbb{Z})\bigr)\\
 &= \bigl(\bigl(i^{2l}\,i\bigr)i\bigr)\bigl((-1_{\mathbb{C}})^{l}(-1_{\mathbb{C}})\bigr)
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 3 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 3 places; }\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl((i\,i)(-1_{\mathbb{C}})\bigr)
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= 1_{\mathbb{C}}\bigl((i\,i)(-1_{\mathbb{C}})\bigr)
@@ -4517,7 +4347,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= \Bigl(\bigl(i^{2l+1}k_1^{\,n}\bigr)\bigl((-1_{\mathbb{C}})^{l}e_{-}\bigr)\Bigr)\hat{Y}_\mu
 &&\bigl(\because\ n = 2l+1\bigr)\\
 &= \Bigl(\bigl(\bigl(i^{2l}\,i\bigr)k_1^{\,n}\bigr)\bigl((-1_{\mathbb{C}})^{l}e_{-}\bigr)\Bigr)\hat{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl(i\,k_1^{\,n}e_{-}\bigr)\Bigr)\hat{Y}_\mu
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl(1_{\mathbb{C}}\bigl(i\,k_1^{\,n}e_{-}\bigr)\bigr)\hat{Y}_\mu
@@ -4577,7 +4407,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= \Bigl(\bigl(i^{2l+1}k_1^{\,n}\bigr)\bigl((-1_{\mathbb{C}})^{l+1}e_{+}\bigr)\Bigr)\hat{Z}_\mu
 &&\bigl(\because\ n = 2l+1\bigr)\\
 &= \Bigl(\bigl(\bigl(i^{2l}\,i\bigr)k_1^{\,n}\bigr)\bigl(\bigl((-1_{\mathbb{C}})^{l}(-1_{\mathbb{C}})\bigr)e_{+}\bigr)\Bigr)\hat{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl(\bigl((-1_{\mathbb{C}})\,i\bigr)k_1^{\,n}e_{+}\bigr)\Bigr)\hat{Z}_\mu
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \Bigl(1_{\mathbb{C}}\bigl(\bigl((-1_{\mathbb{C}})\,i\bigr)k_1^{\,n}e_{+}\bigr)\Bigr)\hat{Z}_\mu
@@ -4601,7 +4431,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= \Bigl(i^{2l+1}\bigl((-1_{\mathbb{C}})^{l+1}(2k_2)^{n}\bigr)\Bigr)\hat{Y}_\mu
 &&\bigl(\because\ n = 2l+1\bigr)\\
 &= \Bigl(\bigl(i^{2l}\,i\bigr)\bigl(\bigl((-1_{\mathbb{C}})^{l}(-1_{\mathbb{C}})\bigr)(2k_2)^{n}\bigr)\Bigr)\hat{Y}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers, applied at 2 places; }\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl(\bigl((-1_{\mathbb{C}})\,i\bigr)(2k_2)^{n}\bigr)\Bigr)\hat{Y}_\mu
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \Bigl(1_{\mathbb{C}}\bigl(\bigl((-1_{\mathbb{C}})\,i\bigr)(2k_2)^{n}\bigr)\Bigr)\hat{Y}_\mu
@@ -4625,7 +4455,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= \Bigl(i^{2l+1}\bigl((-1_{\mathbb{C}})^{l}(2k_2)^{n}\bigr)\Bigr)\hat{Z}_\mu
 &&\bigl(\because\ n = 2l+1\bigr)\\
 &= \Bigl(\bigl(i^{2l}\,i\bigr)\bigl((-1_{\mathbb{C}})^{l}(2k_2)^{n}\bigr)\Bigr)\hat{Z}_\mu
-&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{the convention }x^{m+1} := x^{m}x\text{ for powers. }\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl(i\,(2k_2)^{n}\bigr)\Bigr)\hat{Z}_\mu
 &&\bigl(\because\ \mathbb{C}\text{: commutativity and associativity of multiplication; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \Bigl(1_{\mathbb{C}}\bigl(i\,(2k_2)^{n}\bigr)\Bigr)\hat{Z}_\mu
@@ -4678,25 +4508,49 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
       paragraph([
         "Let ",
         math(String.raw`\mu \in \hat{\mathcal{M}}`), " (", ref("def_hat_index_set"), ")",
-        ". The symbols ",
-        math(String.raw`R`),
-        ", ",
+        ", let ",
+        math(String.raw`R = \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " (",
+        ref("def_invertible_elements_of_R"),
+        " with ",
+        math(String.raw`M`),
+        " taken to be ",
+        math(String.raw`M_{\mathrm{col}}`),
+        "), let ",
+        math(String.raw`\theta := \theta_\mu \in \mathbb{R}`),
+        " (",
+        ref("def_theta_integer_momentum"),
+        ") with its image ",
+        math(String.raw`(\theta)_{\mathbb{C}}`),
+        " under ",
+        ref("inclusion_rr_to_cc"),
+        ", and let ",
+        math(String.raw`-i = (-1_{\mathbb{C}})\,i`),
+        " (",
+        ref("multiply_by_minus_one"),
+        "). The symbols ",
         math(String.raw`H_1^{(-)}, H_2, \hat{Z}_\mu, \hat{Y}_\mu \in R`),
         ", ",
         math(String.raw`K_1, K_2^* \in \mathbb{R}`),
         " and their images ",
         math(String.raw`(K_1)_{\mathbb{C}}, (K_2^*)_{\mathbb{C}}`),
-        ", ",
-        math(String.raw`\theta := \theta_\mu`),
-        " and its image ",
-        math(String.raw`(\theta)_{\mathbb{C}}`),
-        ", ",
-        math(String.raw`i, -i, \tfrac{i}{2} \in \mathbb{C}`),
-        ", the convention for powers, and the ",
-        math(String.raw`n`),
-        "-fold nested commutator notation are those of ",
+        ", and ",
+        math(String.raw`i, \tfrac{i}{2} \in \mathbb{C}`),
+        " are those of ",
         ref("cosh_sinh_coefficient_conversion_for_hat"),
-        ". Here ",
+        ". Powers follow the convention ",
+        math(String.raw`x^{0} := 1_{\mathbb{C}}`),
+        ", ",
+        math(String.raw`x^{m+1} := x^{m}x`),
+        " of ",
+        ref("def_power_of_complex_number"),
+        ", and the ",
+        math(String.raw`n`),
+        "-fold nested commutator notation ",
+        math(String.raw`\underbrace{[X,\dots,[X, W]\dots]}_{n} := \mathrm{ad}^{n}_X(W)`),
+        " (",
+        ref("def_ad_X_matrix"),
+        ") is used. Here ",
         math(String.raw`2K_2^* \in \mathbb{R}`),
         " is the product of real numbers, ",
         math(String.raw`(1/n!)_{\mathbb{C}}`),
@@ -4773,7 +4627,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
         String.raw`\begin{aligned}
 2\,(K_2^*)_{\mathbb{C}}
 &= (2_{\mathbb{R}})_{\mathbb{C}}\,(K_2^*)_{\mathbb{C}}
-&&(\because \blkref{cosh_sinh_coefficient_conversion_for_hat}\ \text{:}\ 2 = 2_{\mathbb{C}} := (2_{\mathbb{R}})_{\mathbb{C}}) \\
+&&(\because \blkref{cosh_sinh_coefficient_conversion_for_hat}\ \text{: in its formulas}\ 2\ \text{denotes}\ 2_{\mathbb{C}} := (2_{\mathbb{R}})_{\mathbb{C}}\ \text{(}\blkref{inclusion_rr_to_cc}\text{)}) \\
 &= (2K_2^*)_{\mathbb{C}}
 &&(\because \blkref{real_inclusion_preserves_product})
 \end{aligned}`,
@@ -5050,9 +4904,7 @@ T_{V_2}(\hat{Y}_\mu)
       paragraph([
         "Set ",
         math(String.raw`S := \left(V_1^{(-)}\right)^{1/2}`),
-        "; as in the proof of ",
-        ref("extract_taylor_coefficient_of_hat_Z_Y"),
-        ", set ",
+        ", ",
         math(String.raw`G_1 := \tfrac{i}{2}\bigl((K_1)_{\mathbb{C}} H_1^{(-)}\bigr)`),
         " and ",
         math(String.raw`G_2 := i\bigl((K_2^*)_{\mathbb{C}} H_2\bigr)`),
@@ -5062,9 +4914,7 @@ T_{V_2}(\hat{Y}_\mu)
         math(String.raw`\mathrm{ad}^{n}_{G}(W)`),
         " (",
         ref("def_ad_X_matrix"),
-        "); as in the proof of ",
-        ref("V1_minus_half_invertible"),
-        ", set ",
+        "), and set ",
         math(String.raw`X := \bigl(\tfrac{i}{2}(K_1)_{\mathbb{C}}\bigr)H_1^{(-)}\in R`),
         " (the ",
         math(String.raw`K_1`),
@@ -5077,13 +4927,15 @@ T_{V_2}(\hat{Y}_\mu)
         " under ",
         ref("inclusion_rr_to_cc"),
         "). Let ",
-        math(String.raw`a`),
+        math(String.raw`a\in\mathbb{R}_{>0}`),
+        " be that of ",
+        ref("def_second_transfer_matrix_prefactor_abbreviation"),
         ", ",
-        math(String.raw`a^{-1}`),
-        ", and ",
-        math(String.raw`Y`),
-        " be those of the claim of ",
-        ref("V2_invertible"),
+        math(String.raw`a^{-1}\in\mathbb{R}`),
+        " its reciprocal, and ",
+        math(String.raw`Y\in R`),
+        " that of ",
+        ref("def_exponent_of_second_transfer_matrix"),
         " (the ",
         math(String.raw`K_2^*`),
         " and the coefficient ",
@@ -5117,7 +4969,7 @@ X
 &&(\because\ G_1\ \text{as set}),\\[2mm]
 Y
 &= \bigl(i(K_2^*)_{\mathbb{C}}\bigr)H_2
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{:}\ Y\bigr)\\
+&&\bigl(\because\ \blkref{def_exponent_of_second_transfer_matrix}\ \text{:}\ Y\bigr)\\
 &= i\bigl((K_2^*)_{\mathbb{C}}H_2\bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_is_associative}\ (a\to i,\ b\to(K_2^*)_{\mathbb{C}},\ A\to H_2)\bigr)\\
 &= G_2
@@ -5194,9 +5046,9 @@ T_{V_2}(\hat{Z}_\mu)
 &= \Bigl(\Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\left(iK_2^*H_2\right)\Bigr)\hat{Z}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{V2_exponential_representation}\bigr)\\
 &= \Bigl(\Bigl(a_{\mathbb{C}}\exp\!\left(iK_2^*H_2\right)\Bigr)\hat{Z}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{: its}\ a\ (\text{the coefficient is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ a_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_second_transfer_matrix_prefactor_abbreviation}\ \text{: its}\ a\ (\text{the coefficient is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ a_{\mathbb{C}})\bigr)\\
 &= \Bigl(\bigl(a_{\mathbb{C}}\exp(Y)\bigr)\hat{Z}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{: its}\ Y\ (K_2^*\ \text{is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ (K_2^*)_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_exponent_of_second_transfer_matrix}\ \text{: its}\ Y\ (K_2^*\ \text{is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ (K_2^*)_{\mathbb{C}})\bigr)\\
 &= \Bigl(a_{\mathbb{C}}\bigl(\exp(Y)\hat{Z}_\mu\bigr)\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (a\to a_{\mathbb{C}},\ A\to\exp(Y),\ B\to \hat{Z}_\mu)\bigr)\\
 &= a_{\mathbb{C}}\Bigl(\bigl(\exp(Y)\hat{Z}_\mu\bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\Bigr)
@@ -5235,9 +5087,9 @@ T_{V_2}(\hat{Y}_\mu)
 &= \Bigl(\Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\left(iK_2^*H_2\right)\Bigr)\hat{Y}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{V2_exponential_representation}\bigr)\\
 &= \Bigl(\Bigl(a_{\mathbb{C}}\exp\!\left(iK_2^*H_2\right)\Bigr)\hat{Y}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{: its}\ a\ (\text{the coefficient is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ a_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_second_transfer_matrix_prefactor_abbreviation}\ \text{: its}\ a\ (\text{the coefficient is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ a_{\mathbb{C}})\bigr)\\
 &= \Bigl(\bigl(a_{\mathbb{C}}\exp(Y)\bigr)\hat{Y}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{: its}\ Y\ (K_2^*\ \text{is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ (K_2^*)_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_exponent_of_second_transfer_matrix}\ \text{: its}\ Y\ (K_2^*\ \text{is, via}\ \blkref{inclusion_rr_to_cc}\ \text{,}\ (K_2^*)_{\mathbb{C}})\bigr)\\
 &= \Bigl(a_{\mathbb{C}}\bigl(\exp(Y)\hat{Y}_\mu\bigr)\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (a\to a_{\mathbb{C}},\ A\to\exp(Y),\ B\to \hat{Y}_\mu)\bigr)\\
 &= a_{\mathbb{C}}\Bigl(\bigl(\exp(Y)\hat{Y}_\mu\bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\Bigr)
@@ -5292,11 +5144,15 @@ T_{V_2}(\hat{Y}_\mu)
         math(String.raw`M_{\mathrm{col}}`),
         "), ",
         math(String.raw`\mu \in \hat{\mathcal{M}}`), " (", ref("def_hat_index_set"), ")",
-        ", ",
-        math(String.raw`\theta = \theta_\mu \in \mathbb{R}`),
-        " and its image ",
+        ", and ",
+        math(String.raw`\theta := \theta_\mu \in \mathbb{R}`),
+        " (",
+        ref("def_theta_integer_momentum"),
+        ") with its image ",
         math(String.raw`(\theta)_{\mathbb{C}}`),
-        ", ",
+        " under ",
+        ref("inclusion_rr_to_cc"),
+        ". Let ",
         math(String.raw`\hat{Z}_\mu, \hat{Y}_\mu \in R`),
         ", the conjugations ",
         math(String.raw`T_{\left(V_1^{(-)}\right)^{1/2}}, T_{V_2}: R\to R`),
@@ -5955,7 +5811,7 @@ T_{(V^{(-)})}(\hat{Y}_\mu)
     id: "minus_sector_claim_relation_of_gamma_2_nonzero_general_theta",
     kind: "claim",
     title: {
-      tex: String.raw`\gamma_2(\theta) \neq 0 \text{: argument and square root of } \gamma_2(\theta)\gamma_2(-\theta) \text{ in this case}`,
+      tex: String.raw`\gamma_2(\theta) \neq 0 \text{: square root of } \gamma_2(\theta)\gamma_2(-\theta) \text{ in this case}`,
     },
     labels: ["relation_of_gamma_2_nonzero_general_theta"],
     lean: ["Ising2D.relation_of_gamma_2_nonzero_general_theta"],
@@ -5982,9 +5838,7 @@ T_{(V^{(-)})}(\hat{Y}_\mu)
         "), and",
       ]),
       displayMath(
-        String.raw`\text{(3)}\quad \arg^{[0,2\pi)}\!\left(\gamma_2(\theta)\gamma_2(-\theta)\right) = \pi,
-\qquad
-\text{(4)}\quad \sqrt{-\gamma_2(\theta)\gamma_2(-\theta)}
+        String.raw`\text{(4)}\quad \sqrt{-\gamma_2(\theta)\gamma_2(-\theta)}
 = \left|\gamma_2(\theta)\right| > 0`,
       ),
       displayMath(
@@ -6092,7 +5946,7 @@ T_{(V^{(-)})}(\hat{Y}_\mu)
         ".",
       ]),
       paragraph([
-        "(3) Below we set ",
+        "Preparation for (4)(5). Below we set ",
         math(String.raw`r := |\gamma_2(\theta)|^2 \in \mathbb{R}_{>0}`),
         " (",
         math(String.raw`r > 0`),
@@ -6126,36 +5980,6 @@ T_{(V^{(-)})}(\hat{Y}_\mu)
 &&(\because\ \blkref{arctan_zero})\\
 &= \left[\left(r,\ \pi\right)\right]_{\sim}
 &&\bigl(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{:}\ 0 + x = x\ (x \to \pi)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)
-\end{aligned}`),
-      paragraph([
-        "By ",
-        ref("angle_section_integer_of_pi_is_zero"),
-        ", the integer of ",
-        ref("angle_section_existence_uniqueness"),
-        " for the angle ",
-        math(String.raw`\pi`),
-        " is ",
-        math(String.raw`0`),
-        ". We start from the left-hand side of Claim (3).",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\arg^{[0,2\pi)}\!\left(\gamma_2(\theta)\gamma_2(-\theta)\right)
-&= \arg^{[0,2\pi)}\!\left((-r)_{\mathbb{C}}\right)
-&&(\because\ \blkref{relation_of_gamma_2_general_theta}\ (2))\\
-&= s_{[0,2\pi)}\!\left(\mathrm{pr}_2\bigl(\phi_{\mathrm{polar}}((-r)_{\mathbb{C}})\bigr)\right)
-&&(\because\ \blkref{def_abs_arg})\\
-&= s_{[0,2\pi)}\!\left(\mathrm{pr}_2\bigl([(r,\pi)]_{\sim}\bigr)\right)
-&&(\because\ \text{the above value of}\ \phi_{\mathrm{polar}}((-r)_{\mathbb{C}})\ \text{})\\
-&= s_{[0,2\pi)}\!\left([\pi]_{\sim_{\mathrm{angle}}}\right)
-&&(\because\ \blkref{first_and_second_projections}\ \text{, the case}\ r \neq 0\ \text{})\\
-&= \pi - 2\cdot 0\cdot\pi
-&&\bigl(\because\ \blkref{section_of_angle_representation}\ \text{with}\ \theta \to \pi\ \text{and the integer}\ n \to 0\ \text{(}\blkref{angle_section_integer_of_pi_is_zero}\text{)}\bigr)\\
-&= \pi - 0\cdot\pi
-&&\bigl(\because\ \blkref{real_times_zero_is_zero}\ (x \to 2)\bigr)\\
-&= \pi - 0
-&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to \pi)\bigr)\\
-&= \pi
-&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to \pi)\bigr)
 \end{aligned}`),
       paragraph([
         "(4) First we compute ",
@@ -6294,7 +6118,7 @@ T_{(V^{(-)})}(\hat{Y}_\mu)
 &&(\because\ \blkref{inclusion_rr_to_cc})
 \end{aligned}`),
     ],
-    conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " (+) の側の relation_of_gamma_2_theta_tilde の不等式と (3)〜(5)、γ_2(−θ̃_μ) ≠ 0 の証明は、γ_2(θ̃_μ) ≠ 0（gamma_2_theta_tilde_nonzero）だけを使う。その部分を、非零性を仮定とする一般の θ ∈ ℝ の主張として切り出した。"] },
+    conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " (+) の側の relation_of_gamma_2_theta_tilde の不等式と (3)〜(5)、γ_2(−θ̃_μ) ≠ 0 の証明は、γ_2(θ̃_μ) ≠ 0（gamma_2_theta_tilde_nonzero）だけを使う。その部分を、非零性を仮定とする一般の θ ∈ ℝ の主張として切り出した。", "2026-12-13: どのブロックも使わない (3)（arg^{[0,2π)}(γ_2(θ)γ_2(−θ)) = π）と、その証明の段（角度 π の整数の文と (3) の主の鎖）を、参照用ノート note_minus_sector_relation_of_gamma_2_nonzero_general_theta_unused_item_arg_pi へ移した（ゴール台帳の本文の段のルール「本文に置くもの」）。r の置き方と φ_polar((−r)_C) の鎖は (4)(5) が使うので残し、段の見出しを「(4)(5) の準備」にした。(4)(5) の番号は変えていない。"] },
   },
   {
     id: "minus_sector_claim_det_A_general_theta",
@@ -6907,6 +6731,78 @@ c_2s_2^*
     conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " (+) の側の det_A_theta_tilde の証明は θ̃_μ の実数性だけを使い、γ_2 の非零性を使わないので、一般の θ ∈ ℝ について述べ直した。零モードで γ_2(θ_M) = 0 となる場合にも使う。ノートの det_A_theta（記録）にあたる。"] },
   },
   {
+    id: "minus_sector_definition_lambda_pm_general_theta",
+    kind: "definition",
+    title: { tex: String.raw`\gamma_2(\theta) \neq 0 \text{: } \lambda_{\pm}(\theta) \text{ (definition)}` },
+    labels: ["def_lambda_pm_general_theta"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        " and ",
+        math(String.raw`\theta \in \mathbb{R}`),
+        ", and assume that ",
+        math(String.raw`\gamma_2`),
+        " of ",
+        ref("def_gamma1_gamma2_of_theta"),
+        " satisfies ",
+        math(String.raw`\gamma_2(\theta) \neq 0_{\mathbb{C}}`),
+        ". Define",
+      ]),
+      displayMath(
+        String.raw`\lambda_{\pm}(\theta)
+:= \gamma_1(\theta) \pm \sqrt{-\gamma_2(\theta)\,\gamma_2(-\theta)}
+ = \gamma_1(\theta) \pm \left|\gamma_2(\theta)\right| \in \mathbb{R}`,
+      ),
+      paragraph([
+        "That the two expressions agree, and the value of ",
+        math(String.raw`\left|\gamma_2(\theta)\right|`),
+        ", follow from ",
+        ref("relation_of_gamma_2_nonzero_general_theta"),
+        ".",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 eigenvector_of_A_general_theta の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "minus_sector_definition_v_pm_general_theta",
+    kind: "definition",
+    title: { tex: String.raw`\gamma_2(\theta) \neq 0 \text{: } v_{\pm}(\theta) \text{ (definition)}` },
+    labels: ["def_v_pm_general_theta"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        " and ",
+        math(String.raw`\theta \in \mathbb{R}`),
+        ", and assume that ",
+        math(String.raw`\gamma_2`),
+        " of ",
+        ref("def_gamma1_gamma2_of_theta"),
+        " satisfies ",
+        math(String.raw`\gamma_2(\theta) \neq 0_{\mathbb{C}}`),
+        ". For ",
+        math(String.raw`c \in \mathbb{C}^\times`),
+        ", define",
+      ]),
+      displayMath(
+        String.raw`v_{\pm}(\theta)
+:= c\begin{pmatrix} \pm i\,\sqrt{\gamma_2(\theta)\gamma_2(-\theta)} \\ \gamma_2(-\theta) \end{pmatrix}
+= c\begin{pmatrix} \mp\left|\gamma_2(\theta)\right| \\ \gamma_2(-\theta) \end{pmatrix}`,
+      ),
+      paragraph([
+        "That the two expressions agree, and the value of ",
+        math(String.raw`\left|\gamma_2(\theta)\right|`),
+        ", follow from ",
+        ref("relation_of_gamma_2_nonzero_general_theta"),
+        ".",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 eigenvector_of_A_general_theta の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
     id: "minus_sector_claim_eigenvector_of_A_general_theta",
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\theta) \neq 0 \text{: eigenvalues and eigenvectors of } A(\theta) \text{ in this case}` },
@@ -6924,41 +6820,26 @@ c_2s_2^*
         ref("def_gamma1_gamma2_of_theta"),
         " satisfies ",
         math(String.raw`\gamma_2(\theta) \neq 0_{\mathbb{C}}`),
-        ". For ",
-        math(String.raw`A(\theta)`),
-        ", define",
-      ]),
-      displayMath(
-        String.raw`\lambda_{\pm}(\theta)
-:= \gamma_1(\theta) \pm \sqrt{-\gamma_2(\theta)\,\gamma_2(-\theta)}
- = \gamma_1(\theta) \pm \left|\gamma_2(\theta)\right| \in \mathbb{R}`,
-      ),
-      paragraph([
-        "These are eigenvalues (",
+        ". Then ",
+        math(String.raw`\lambda_{\pm}(\theta)`),
+        " of ",
+        ref("def_lambda_pm_general_theta"),
+        " are eigenvalues (",
         ref("def_eigenvalue"),
         ") of ",
         math(String.raw`A(\theta)`),
         ". For ",
         math(String.raw`c \in \mathbb{C}^\times`),
-        ",",
-      ]),
-      displayMath(
-        String.raw`v_{\pm}(\theta)
-:= c\begin{pmatrix} \pm i\,\sqrt{\gamma_2(\theta)\gamma_2(-\theta)} \\ \gamma_2(-\theta) \end{pmatrix}
-= c\begin{pmatrix} \mp\left|\gamma_2(\theta)\right| \\ \gamma_2(-\theta) \end{pmatrix}`,
-      ),
-      paragraph([
-        "is an eigenvector (",
+        ", ",
+        math(String.raw`v_{\pm}(\theta)`),
+        " of ",
+        ref("def_v_pm_general_theta"),
+        " is an eigenvector (",
         ref("def_eigenvector"),
         ") of ",
         math(String.raw`A(\theta)`),
         " for ",
         math(String.raw`\lambda_{\pm}(\theta)`),
-        ". ",
-        "That the two expressions agree, and the value of ",
-        math(String.raw`\left|\gamma_2(\theta)\right|`),
-        ", follow from ",
-        ref("relation_of_gamma_2_nonzero_general_theta"),
         ".",
       ]),
     ],
@@ -7018,7 +6899,9 @@ c_2s_2^*
         ref("relation_of_gamma_2_nonzero_general_theta"),
         " (5), ",
         math(String.raw`\pm i\sqrt{ab} = \pm i\cdot ir = \mp r`),
-        ", so the 2 expressions in the statement agree. Taking ",
+        ", so the 2 expressions in ",
+        ref("def_v_pm_general_theta"),
+        " agree. Taking ",
         math(String.raw`c = 1`),
         " and substituting ",
         math(String.raw`v_\pm := (\mp r,\ b)^{\mathsf{T}}`),
@@ -7040,7 +6923,7 @@ c_2s_2^*
 &= \left(g_1 \pm r\right)\left(\mp r\right)
    \quad (\because \text{distributivity}\ (\left(g_1 \pm r\right)\left(\mp r\right) = \mp g_1 r - r^2)) \\
 &= \lambda_{\pm}(\theta)\,\left(v_\pm\right)_1
-   \quad (\because \lambda_{\pm}(\theta) = g_1 \pm r,\ \left(v_\pm\right)_1 = \mp r)
+   \quad (\because \blkref{def_lambda_pm_general_theta}\ (\lambda_{\pm}(\theta) = g_1 \pm r),\ \left(v_\pm\right)_1 = \mp r)
 \end{aligned}`,
       ),
       paragraph(["The second component is"]),
@@ -7058,7 +6941,7 @@ c_2s_2^*
 &= \left(g_1 \pm r\right)b
    \quad (\because \mathbb{C}\text{: commutativity of addition (for the lower sign we write } g_1 + (-r) = g_1 - r \text{)}) \\
 &= \lambda_{\pm}(\theta)\,\left(v_\pm\right)_2
-   \quad (\because \lambda_{\pm}(\theta) = g_1 \pm r,\ \left(v_\pm\right)_2 = b)
+   \quad (\because \blkref{def_lambda_pm_general_theta}\ (\lambda_{\pm}(\theta) = g_1 \pm r),\ \left(v_\pm\right)_2 = b)
 \end{aligned}`,
       ),
       paragraph([
@@ -7118,11 +7001,10 @@ A(\theta)(cv)
     conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " (+) の側の eigenvector_of_A_theta_tilde の証明は θ̃_μ の実数性と γ_2(θ̃_μ) ≠ 0 だけを使うので、非零性を仮定とする一般の θ ∈ ℝ の主張として述べ直した。ノートの eigenvector_of_A_theta（記録）にあたる。"] },
   },
   {
-    id: "minus_sector_claim_diagonalization_P_D_general_theta",
-    kind: "claim",
-    title: { tex: String.raw`A(\theta) \text{: diagonalization } (P_A(\theta),\, D_A(\theta))` },
-    labels: ["diagonalization_P_D_general_theta"],
-    lean: ["Ising2D.diagonalization_P_D_general_theta"],
+    id: "minus_sector_definition_P_A_general_theta",
+    kind: "definition",
+    title: { tex: String.raw`P_A(\theta) \text{ (the matrix whose columns are eigenvectors of }A(\theta)\text{)}` },
+    labels: ["def_P_A_general_theta"],
     statement: [
       paragraph([
         "Let ",
@@ -7137,13 +7019,9 @@ A(\theta)(cv)
         ref("def_gamma1_gamma2_of_theta"),
         " satisfies ",
         math(String.raw`\gamma_2(\theta) \neq 0_{\mathbb{C}}`),
-        ". ",
-        math(String.raw`M_{\mathrm{col}}`),
-        " appears only in the normalization constant. Choosing the arbitrary constant of ",
-        ref("eigenvector_of_A_general_theta"),
-        " to be ",
-        math(String.raw`c = \dfrac{1}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\theta)}`),
-        ", we set",
+        ". We define ",
+        math(String.raw`P_A(\theta) \in \mathrm{Mat}(2,\mathbb{C})`),
+        " by",
       ]),
       displayMath(
         String.raw`P_A(\theta)
@@ -7151,16 +7029,10 @@ A(\theta)(cv)
 \dfrac{-\left|\gamma_2(\theta)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\theta)}
 & \dfrac{+\left|\gamma_2(\theta)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\theta)} \\[8pt]
 \dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
-\end{pmatrix},
-\qquad
-D_A(\theta) := \begin{pmatrix} \lambda_{+}(\theta) & 0 \\ 0 & \lambda_{-}(\theta)\end{pmatrix}`,
+\end{pmatrix}`,
       ),
       paragraph([
-        "The fractions in ",
-        math(String.raw`c`),
-        " and in the entries of ",
-        math(String.raw`P_A(\theta)`),
-        " are the quotient ",
+        "The fractions in the entries are the quotient ",
         math(String.raw`z/w = z\,w^{-1}`),
         " of ",
         ref("def_complex_quotient"),
@@ -7206,9 +7078,135 @@ D_A(\theta) := \begin{pmatrix} \lambda_{+}(\theta) & 0 \\ 0 & \lambda_{-}(\theta
         math(String.raw`\left|\gamma_2(\theta)\right|_{\mathbb{C}}`),
         ", and ",
         math(String.raw`1_{\mathbb{C}}`),
-        ". That the denominators belong to ",
+        ".",
+      ]),
+      paragraph([
+        "The denominators belong to ",
         math(String.raw`\mathbb{C}^{\times}`),
-        " is shown in Step 1 of the proof. Then",
+        ". By ",
+        ref("relation_of_gamma_2_nonzero_general_theta"),
+        ", ",
+        math(String.raw`\gamma_2(-\theta) \neq 0_{\mathbb{C}}`),
+        ". By ",
+        ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
+        " (",
+        math(String.raw`n \to M_{\mathrm{col}}`),
+        "), ",
+        math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}(M_{\mathrm{col}}) \geq 1_{\mathbb{R}} > 0`),
+        ", so ",
+        math(String.raw`\sqrt{M_{\mathrm{col}}} > 0`),
+        " by ",
+        ref("sqrt_of_positive_real_is_positive"),
+        ", and as images under ",
+        ref("inclusion_rr_to_cc"),
+        " we have ",
+        math(String.raw`(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}} = (\sqrt{M_{\mathrm{col}}},\,0) \neq 0_{\mathbb{C}}`),
+        " and ",
+        math(String.raw`2_{\mathbb{C}} = (2,0) \neq 0_{\mathbb{C}}`),
+        " (in both, the first component is not 0). Hence, by the group product of ",
+        ref("multiplicative_group_of_cc"),
+        ", ",
+        math(String.raw`2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}} \in \mathbb{C}^{\times}`),
+        " and ",
+        math(String.raw`\bigl(2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}\bigr)\,\gamma_2(-\theta) \in \mathbb{C}^{\times}`),
+        ", and the fractions in the entries of ",
+        math(String.raw`P_A(\theta)`),
+        " are thereby defined.",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 diagonalization_P_D_general_theta の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "minus_sector_definition_D_A_general_theta",
+    kind: "definition",
+    title: { tex: String.raw`D_A(\theta) \text{ (the diagonal matrix of the eigenvalues of }A(\theta)\text{)}` },
+    labels: ["def_D_A_general_theta"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        " and ",
+        math(String.raw`\theta \in \mathbb{R}`),
+        ", and assume that ",
+        math(String.raw`\gamma_2`),
+        " of ",
+        ref("def_gamma1_gamma2_of_theta"),
+        " satisfies ",
+        math(String.raw`\gamma_2(\theta) \neq 0_{\mathbb{C}}`),
+        ". Using ",
+        math(String.raw`\lambda_{\pm}(\theta) \in \mathbb{R}`),
+        " of ",
+        ref("def_lambda_pm_general_theta"),
+        ", we define ",
+        math(String.raw`D_A(\theta) \in \mathrm{Mat}(2,\mathbb{C})`),
+        " by",
+      ]),
+      displayMath(
+        String.raw`D_A(\theta) := \begin{pmatrix} \lambda_{+}(\theta) & 0 \\ 0 & \lambda_{-}(\theta)\end{pmatrix}`,
+      ),
+      paragraph([
+        "The diagonal entries are the images ",
+        math(String.raw`(\lambda_{\pm}(\theta))_{\mathbb{C}}`),
+        " under ",
+        ref("inclusion_rr_to_cc"),
+        ", and the off-diagonal ",
+        math(String.raw`0`),
+        " is ",
+        math(String.raw`0_{\mathbb{C}}`),
+        ".",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 diagonalization_P_D_general_theta の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "minus_sector_claim_diagonalization_P_D_general_theta",
+    kind: "claim",
+    title: { tex: String.raw`A(\theta) \text{: diagonalization } (P_A(\theta),\, D_A(\theta))` },
+    labels: ["diagonalization_P_D_general_theta"],
+    lean: ["Ising2D.diagonalization_P_D_general_theta"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        ", ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        ", and ",
+        math(String.raw`\theta \in \mathbb{R}`),
+        ", and assume that ",
+        math(String.raw`\gamma_2`),
+        " of ",
+        ref("def_gamma1_gamma2_of_theta"),
+        " satisfies ",
+        math(String.raw`\gamma_2(\theta) \neq 0_{\mathbb{C}}`),
+        ". ",
+        math(String.raw`M_{\mathrm{col}}`),
+        " appears only in the normalization constant. We choose the arbitrary constant of ",
+        ref("def_v_pm_general_theta"),
+        " to be ",
+        math(String.raw`c = \dfrac{1}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\theta)}`),
+        ". The fraction in ",
+        math(String.raw`c`),
+        " is the quotient ",
+        math(String.raw`z/w = z\,w^{-1}`),
+        " of ",
+        ref("def_complex_quotient"),
+        ", and its denominator ",
+        math(String.raw`2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\theta)`),
+        " is ",
+        math(String.raw`\bigl(2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}\bigr)\,\gamma_2(-\theta) \in \mathbb{C}^{\times}`),
+        ", the same as the denominator of the entries in the first row of ",
+        ref("def_P_A_general_theta"),
+        ". For ",
+        math(String.raw`P_A(\theta)`),
+        " of ",
+        ref("def_P_A_general_theta"),
+        " and ",
+        math(String.raw`D_A(\theta)`),
+        " of ",
+        ref("def_D_A_general_theta"),
+        ", then",
       ]),
       displayMath(
         String.raw`\det P_A(\theta)
@@ -7253,7 +7251,7 @@ A(\theta) = P_A(\theta)\,D_A(\theta)\,P_A(\theta)^{-1}`,
         " (the same reading as ",
         math(String.raw`BAB^{-1}`),
         " in ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         ").",
       ]),
     ],
@@ -7265,8 +7263,6 @@ A(\theta) = P_A(\theta)\,D_A(\theta)\,P_A(\theta)^{-1}`,
         math(String.raw`b := \gamma_2(-\theta)`),
         ", ",
         math(String.raw`r := |a|`),
-        " of ",
-        ref("eigenvector_of_A_general_theta"),
         " (the ",
         math(String.raw`\mp r`),
         " in the numerators of the entries of ",
@@ -7283,6 +7279,12 @@ A(\theta) = P_A(\theta)\,D_A(\theta)\,P_A(\theta)^{-1}`,
         math(String.raw`2\sqrt{M_{\mathrm{col}}}`),
         " and ",
         math(String.raw`2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\theta)`),
+        " of the entries of ",
+        math(String.raw`P_A(\theta)`),
+        " of ",
+        ref("def_P_A_general_theta"),
+        " and of ",
+        math(String.raw`c`),
         " in the statement are ",
         math(String.raw`u`),
         " and ",
@@ -7373,7 +7375,7 @@ c
         " in ",
         math(String.raw`v_{\pm}(\theta) = c(\mp r,\ b)^{\mathsf{T}}`),
         " of ",
-        ref("eigenvector_of_A_general_theta"),
+        ref("def_v_pm_general_theta"),
         " is ",
         math(String.raw`\mp r_{\mathbb{C}}`),
         " (",
@@ -7454,6 +7456,8 @@ c\,b
         math(String.raw`v_{+}(\theta), v_{-}(\theta)`),
         " coincide with the first and second columns of ",
         math(String.raw`P_A(\theta)`),
+        " of ",
+        ref("def_P_A_general_theta"),
         ", respectively. That is, in the notation of ",
         ref("mat_columnwise"),
         " for a matrix formed by arranging columns, ",
@@ -7462,6 +7466,8 @@ c\,b
         math(String.raw`(j,k)`),
         " entries of both sides agree by the above 2 chains). Also, ",
         math(String.raw`D_A(\theta)`),
+        " of ",
+        ref("def_D_A_general_theta"),
         " is a diagonal matrix (",
         ref("def_diagonal_matrix"),
         "; its off-diagonal entries are ",
@@ -7492,7 +7498,7 @@ A(\theta)\,P_A(\theta)
 &= \left[\,\lambda_{+}(\theta)v_{+}(\theta)\ \ \lambda_{-}(\theta)v_{-}(\theta)\,\right]
    &&(\because\ \blkref{eigenvector_of_A_general_theta}\ \text{applied simultaneously to the 2 columns})\\
 &= \left[\,(D_A(\theta))_{11}\,v_{+}(\theta)\ \ (D_A(\theta))_{22}\,v_{-}(\theta)\,\right]
-   &&(\because\ D_A(\theta)\ \text{: definition (in the statement), applied simultaneously at 2 places from the right-hand side to the left-hand side})\\
+   &&\bigl(\because\ \blkref{def_D_A_general_theta}\ \text{applied simultaneously at 2 places from the right-hand side to the left-hand side}\bigr)\\
 &= \left[\,v_{+}(\theta)\ \ v_{-}(\theta)\,\right]D_A(\theta)
    &&\bigl(\because\ \blkref{column_matrix_times_diagonal_matrix_scales_columns}\ (n, p \to 2,\ b_1 \to v_{+}(\theta),\ b_2 \to v_{-}(\theta),\ D \to D_A(\theta))\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= P_A(\theta)\,D_A(\theta)
@@ -8057,8 +8063,8 @@ g
       paragraph([
         "holds. Here ",
         math(String.raw`\lambda_{\pm}(\theta)`),
-        " are the eigenvalues of ",
-        ref("eigenvector_of_A_general_theta"),
+        " are the real numbers of ",
+        ref("def_lambda_pm_general_theta"),
         ", ",
         math(String.raw`\gamma`),
         " is the function of ",
@@ -8135,7 +8141,7 @@ g
         ],
         [
           "(e) By ",
-          ref("eigenvector_of_A_general_theta"),
+          ref("def_lambda_pm_general_theta"),
           ", ",
           math(String.raw`\lambda_{+}(\theta) = g + r`),
           " and ",
@@ -9210,11 +9216,11 @@ A(\theta)
     conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの A_theta_is_identity_when_gamma2_zero（記録）を、零モードで e(0) = 0 のときの主張として書き直した。", "2026-12-08（本文2 のレビューの直し）: γ_1(θ) の鎖の cosh 0 = 1 の行が二つの根拠を一行で引き、その導出を鎖の後の文で補っていたので、cosh 0 = 1 を準備の鎖と含意の鎖で示して引く形にした。準備の γ_2(θ) = 0 と γ(θ) = 0 も文から鎖にし、A(θ) の鎖の「上の三つの値」の行を値ごとの行に割り、−0_ℂ = 0_ℂ と 1_ℂ = (1)_ℂ の行を分けた。γ_2(−θ) の鎖の最後の行（multiply_by_minus_one と complex_times_zero_is_zero）を 2 行に割った。主張は変えていない。"] },
   },
   {
-    id: "minus_sector_claim_diagonalization_of_A_theta_integer_momentum",
-    kind: "claim",
-    title: { tex: String.raw`\text{For all }\mu \in \hat{\mathcal{M}}\text{: diagonalization of }A(\theta_\mu)\text{}` },
-    labels: ["diagonalization_of_A_theta_integer_momentum"],
-    lean: ["Ising2D.diagonalization_of_A_integer_momentum", "Ising2D.gamma2_thetaInteger_eq_zero_iff_zero_mode", "Ising2D.integerDiagonalP"],
+    id: "minus_sector_definition_Q_mu_integer_momentum",
+    kind: "definition",
+    title: { tex: String.raw`Q_\mu \text{ (the matrix diagonalizing }A(\theta_\mu)\text{)}` },
+    labels: ["def_Q_mu_integer_momentum"],
+    lean: ["Ising2D.integerDiagonalP"],
     statement: [
       paragraph([
         "With the notation of ",
@@ -9227,20 +9233,63 @@ A(\theta)
         math(String.raw`\mu \in \hat{\mathcal{M}}`),
         " (",
         ref("def_hat_index_set"),
-        "). Set ",
-        math(String.raw`Q_\mu := P_A(\theta_\mu)`),
-        " (",
-        ref("diagonalization_P_D_general_theta"),
-        " with ",
+        "). For ",
+        math(String.raw`\gamma_2`),
+        " of ",
+        ref("def_gamma1_gamma2_of_theta"),
+        " and ",
+        math(String.raw`\theta_\mu`),
+        " of ",
+        ref("def_theta_integer_momentum"),
+        ", we define ",
+        math(String.raw`Q_\mu \in \mathrm{Mat}(2,\mathbb{C})`),
+        " by",
+      ]),
+      displayMath(
+        String.raw`Q_\mu := \begin{cases}
+P_A(\theta_\mu) & (\gamma_2(\theta_\mu) \neq 0_{\mathbb{C}}) \\
+I_2 & (\gamma_2(\theta_\mu) = 0_{\mathbb{C}})
+\end{cases}`,
+      ),
+      paragraph([
+        "(",
+        math(String.raw`P_A(\theta_\mu)`),
+        " is ",
+        ref("def_P_A_general_theta"),
+        " read with ",
         math(String.raw`\theta \to \theta_\mu`),
-        ") when ",
+        "; its assumption is satisfied when ",
         math(String.raw`\gamma_2(\theta_\mu) \neq 0_{\mathbb{C}}`),
+        ". ",
+        math(String.raw`I_2`),
+        " is the 2-by-2 identity matrix.)",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 diagonalization_of_A_theta_integer_momentum の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "minus_sector_claim_diagonalization_of_A_theta_integer_momentum",
+    kind: "claim",
+    title: { tex: String.raw`\text{For all }\mu \in \hat{\mathcal{M}}\text{: diagonalization of }A(\theta_\mu)\text{}` },
+    labels: ["diagonalization_of_A_theta_integer_momentum"],
+    lean: ["Ising2D.diagonalization_of_A_integer_momentum", "Ising2D.gamma2_thetaInteger_eq_zero_iff_zero_mode"],
+    statement: [
+      paragraph([
+        "With the notation of ",
+        ref("def_transfer_matrix_symbols"),
+        ", let ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        ", ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
         ", and ",
-        math(String.raw`Q_\mu := I_2`),
-        " when ",
-        math(String.raw`\gamma_2(\theta_\mu) = 0_{\mathbb{C}}`),
-        ". Then ",
+        math(String.raw`\mu \in \hat{\mathcal{M}}`),
+        " (",
+        ref("def_hat_index_set"),
+        "). Then ",
         math(String.raw`Q_\mu`),
+        " of ",
+        ref("def_Q_mu_integer_momentum"),
         " is an invertible element of ",
         math(String.raw`\mathrm{Mat}(2,\mathbb{C})`),
         ", and",
@@ -9297,16 +9346,18 @@ A(\theta)
         math(String.raw`\det P_A(\theta_\mu) \neq 0_{\mathbb{C}}`),
         ", so ",
         math(String.raw`Q_\mu = P_A(\theta_\mu)`),
-        " is invertible, and",
+        " (",
+        ref("def_Q_mu_integer_momentum"),
+        ") is invertible, and",
       ]),
       displayMath(String.raw`\begin{aligned}
 A(\theta_\mu)
 &= P_A(\theta_\mu)\,D_A(\theta_\mu)\,P_A(\theta_\mu)^{-1}
 &&\bigl(\because\ \blkref{diagonalization_P_D_general_theta}\ (\theta \to \theta_\mu)\bigr)\\
 &= P_A(\theta_\mu)\begin{pmatrix} \lambda_{+}(\theta_\mu) & 0 \\ 0 & \lambda_{-}(\theta_\mu) \end{pmatrix}P_A(\theta_\mu)^{-1}
-&&\bigl(\because\ \blkref{diagonalization_P_D_general_theta}\ \text{: the definition of}\ D_A(\theta)\ \text{}\bigr)\\
+&&\bigl(\because\ \blkref{def_D_A_general_theta}\ (\theta \to \theta_\mu)\bigr)\\
 &= Q_\mu\begin{pmatrix} \exp\gamma(\theta_\mu) & 0 \\ 0 & \exp(-\gamma(\theta_\mu)) \end{pmatrix}Q_\mu^{-1}
-&&\bigl(\because\ \blkref{lambda_eq_exp_gamma_general_theta}\ (\theta \to \theta_\mu)\ \text{and the definition of}\ Q_\mu\ \text{}\bigr)
+&&\bigl(\because\ \blkref{lambda_eq_exp_gamma_general_theta}\ (\theta \to \theta_\mu)\ \text{and}\ \blkref{def_Q_mu_integer_momentum}\bigr)
 \end{aligned}`),
       paragraph([
         "The case ",
@@ -9323,7 +9374,9 @@ A(\theta_\mu)
         math(String.raw`\gamma(\theta_\mu) = 0`),
         ". ",
         math(String.raw`Q_\mu = I_2`),
-        " is an invertible element that is its own inverse, by ",
+        " (",
+        ref("def_Q_mu_integer_momentum"),
+        ") is an invertible element that is its own inverse, by ",
         math(String.raw`I_2I_2 = I_2`),
         ".",
       ]),
@@ -9806,33 +9859,6 @@ j_{\mathbb R}\theta_\mu + j_{\mathbb R}\theta_\nu
         ref("def_hat_index_set"),
         " exactly once.",
       ]),
-      paragraph([
-        "In particular, if a subset ",
-        math(String.raw`T`),
-        " of ",
-        math(String.raw`\mathrm{Mat}(2^{N},\mathbb{C})`),
-        " satisfies ",
-        math(String.raw`\hat{Z}_{\mu_{\mathbb Z}}, \hat{Y}_{\mu_{\mathbb Z}} \in T`),
-        " for every ",
-        math(String.raw`\mu \in \{1,\dots,N\}`),
-        " and satisfies (ii)–(iv) of ",
-        ref("Z_Y_generate_algebra"),
-        " (it contains the identity matrix and is closed under sums, scalar multiples, and matrix products), then ",
-        math(String.raw`T = \mathrm{Mat}(2^{N},\mathbb{C})`),
-        ". That is, ",
-        math(String.raw`\hat{Z}_{1_{\mathbb Z}},\dots,\hat{Z}_{N_{\mathbb Z}},\hat{Y}_{1_{\mathbb Z}},\dots,\hat{Y}_{N_{\mathbb Z}}`),
-        " generate ",
-        math(String.raw`\mathrm{Mat}(2^{N},\mathbb{C})`),
-        " as a unital ",
-        math(String.raw`\mathbb{C}`),
-        "-algebra (",
-        math(String.raw`\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        " of ",
-        ref("Z_Y_generate_algebra"),
-        " is this ",
-        math(String.raw`\mathrm{Mat}(2^{N},\mathbb{C})`),
-        ").",
-      ]),
     ],
     proof: [
       paragraph([
@@ -10075,59 +10101,6 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\hat{Y}_{\mu_{\mathbb Z}}
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)
 \end{aligned}`,
       ),
-      paragraph([
-        "On generation. Let ",
-        math(String.raw`T`),
-        " be the subset in the claim, and take ",
-        math(String.raw`j \in \{1,\dots,N\}`),
-        ". By the scalar multiples in (iii) of ",
-        ref("Z_Y_generate_algebra"),
-        ", ",
-        math(String.raw`f_{j,\mu}\hat{Z}_{\mu_{\mathbb Z}} \in T`),
-        "; applying the sums in (iii) at each step of the induction of ",
-        ref("def_finite_sum_of_matrices"),
-        ", ",
-        math(String.raw`\sum_{\mu=1}^{N} f_{j,\mu}\hat{Z}_{\mu_{\mathbb Z}} \in T`),
-        "; and once more by the scalar multiples in (iii), ",
-        math(String.raw`c\sum_{\mu=1}^{N} f_{j,\mu}\hat{Z}_{\mu_{\mathbb Z}} \in T`),
-        ", which by the first formula is ",
-        math(String.raw`Z_{j_{\mathbb Z}}`),
-        ". Likewise, by the second formula, ",
-        math(String.raw`Y_{j_{\mathbb Z}} \in T`),
-        ". Every integer ",
-        math(String.raw`l`),
-        " with ",
-        math(String.raw`1 \leq l \leq M_{\mathrm{col}}`),
-        " has some ",
-        math(String.raw`j \in \{1,\dots,N\}`),
-        " with ",
-        math(String.raw`l = j_{\mathbb Z}`),
-        " (",
-        math(String.raw`N_{\mathbb Z} = M_{\mathrm{col}}`),
-        "), so for ",
-        math(String.raw`S`),
-        " of ",
-        ref("Z_Y_generate_algebra"),
-        ", ",
-        math(String.raw`S \subseteq T`),
-        "; that is, ",
-        math(String.raw`T`),
-        " also satisfies (i) and is closed. Since ",
-        math(String.raw`\mathcal{A}`),
-        " of ",
-        ref("Z_Y_generate_algebra"),
-        " is the smallest closed subset, ",
-        math(String.raw`\mathcal{A} \subseteq T`),
-        ", and since ",
-        math(String.raw`\mathcal{A} = \mathrm{Mat}(2^{N},\mathbb{C})`),
-        " by ",
-        ref("Z_Y_generate_algebra"),
-        ", we get ",
-        math(String.raw`\mathrm{Mat}(2^{N},\mathbb{C}) = \mathcal{A} \subseteq T \subseteq \mathrm{Mat}(2^{N},\mathbb{C})`),
-        ", that is, ",
-        math(String.raw`T = \mathrm{Mat}(2^{N},\mathbb{C})`),
-        ".",
-      ]),
     ],
     conversion: {
       status: "added",
@@ -10135,6 +10108,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\hat{Y}_{\mu_{\mathbb Z}}
         MOVED_FROM_INTEGER_NOTE +
           " ノートの「Ẑ, Ŷ から Z, Y の復元」（もとのラベル recover_Z_Y_from_hatZ_hatY）を、(+) の側の recover_Z_Y_from_check_Z_Y と同じ主張の形（(M_col)_C^{-1} を左から掛け、係数 exp(i(j_R θ_μ)_C) を左に置く形と、生成の「とくに」）と同じ証明の筋で書いた。" +
           "(+) の側が指数和に antiperiodic_exp_sum の「とくに」を引くところは、整数運動量では位相が 1 の M_col 乗根そのものなので exp_sum を引き、その読みを準備 1 に置いた。そのため j = k の項の値を出す段が 2 行増えた（δ^{(M)}_{(0,0)} = 1_C と 1_C を外す行）。",
+        "2026-12-13: どのブロックも使わない生成の「とくに」の文（Ẑ・Ŷ が Mat(2^N, C) を生成すること）と、その証明の段「生成について」を、参照用ノート note_minus_sector_claim_recover_Z_Y_from_hat_Z_Y_unused_generation へ移した。T_V_minus_eq_T_hat_Vprime が使うのは復元の二式だけで、生成は Z_Y_generate_algebra から得ている。",
       ],
     },
   },
@@ -10329,6 +10303,159 @@ s_2^*\left(c_1 - s_1c_2\right)
     conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " 零モードのフェルミオンを e(0) の符号に依らない Ẑ_M, Ŷ_M の一次結合で定めるために、A(θ_M) の非対角成分を符号つきの e(0) で書いた。gamma_2_at_zero_mode_nonzero_iff は γ_2(θ_M) が 0 かどうかだけを述べる。", "2026-12-08（本文3a・本文3b のレビューの直し）: (2) の鎖の 2 行目が exp(i(−θ_M)) を exp(−iθ_M) に一行で書き換え、i(−θ)_ℂ = −(iθ_ℂ) と (−i)z = −(iz) の二つを使っていたので、i_times_negated_real_is_negation_of_i_times の行と negative_i_times_complex_is_negation_of_i_times を右辺から左辺へ使う行の 2 行に割った。"] },
   },
   {
+    id: "minus_sector_definition_zero_mode_P0",
+    kind: "definition",
+    title: { tex: String.raw`P_0 \text{ (the matrix diagonalizing }A(\theta_{M_{\mathrm{col}}})\text{ for the zero mode)}` },
+    labels: ["def_zero_mode_P0"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        ", and let ",
+        math(String.raw`i \in \mathbb{C}`),
+        " be the imaginary unit of ",
+        ref("def_imaginary_unit"),
+        ". We define ",
+        math(String.raw`P_0 \in \mathrm{Mat}(2,\mathbb{C})`),
+        " by",
+      ]),
+      displayMath(
+        String.raw`P_0
+:= \begin{pmatrix}
+\dfrac{i}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{-i}{2\sqrt{M_{\mathrm{col}}}} \\[8pt]
+\dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
+\end{pmatrix}`,
+      ),
+      paragraph([
+        "(here ",
+        math(String.raw`\sqrt{M_{\mathrm{col}}} \in \mathbb{R}`),
+        " is the real square root, the fractions are quotients of ",
+        ref("def_complex_quotient"),
+        ", ",
+        math(String.raw`-i := (-1_{\mathbb C})\,i`),
+        " (",
+        ref("multiply_by_minus_one"),
+        "), and ",
+        math(String.raw`1`),
+        " is ",
+        math(String.raw`1_{\mathbb C}`),
+        "). The denominator ",
+        math(String.raw`2\sqrt{M_{\mathrm{col}}}`),
+        " is ",
+        math(String.raw`2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}`),
+        ". By ",
+        ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
+        " (",
+        math(String.raw`n \to M_{\mathrm{col}}`),
+        ") and ",
+        ref("sqrt_of_positive_real_is_positive"),
+        ", ",
+        math(String.raw`\sqrt{M_{\mathrm{col}}} > 0`),
+        ", and as images under ",
+        ref("inclusion_rr_to_cc"),
+        ", ",
+        math(String.raw`(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}} = (\sqrt{M_{\mathrm{col}}},\,0) \neq 0_{\mathbb{C}}`),
+        " and ",
+        math(String.raw`2_{\mathbb{C}} = (2,0) \neq 0_{\mathbb{C}}`),
+        ", so by the group product of ",
+        ref("multiplicative_group_of_cc"),
+        ", ",
+        math(String.raw`2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}} \in \mathbb{C}^{\times}`),
+        ". The fractions in the entries of ",
+        math(String.raw`P_0`),
+        " are thereby defined.",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 diagonalization_of_A_theta_zero_mode_signed の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "minus_sector_definition_zero_mode_R0",
+    kind: "definition",
+    title: { tex: String.raw`R_0 \text{ (the matrix that is the inverse of }P_0\text{)}` },
+    labels: ["def_zero_mode_R0"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        ", and let ",
+        math(String.raw`i \in \mathbb{C}`),
+        " be the imaginary unit of ",
+        ref("def_imaginary_unit"),
+        ". We define ",
+        math(String.raw`R_0 \in \mathrm{Mat}(2,\mathbb{C})`),
+        " by",
+      ]),
+      displayMath(
+        String.raw`R_0
+:= \begin{pmatrix}
+-i\sqrt{M_{\mathrm{col}}} & \sqrt{M_{\mathrm{col}}} \\
+i\sqrt{M_{\mathrm{col}}} & \sqrt{M_{\mathrm{col}}}
+\end{pmatrix}`,
+      ),
+      paragraph([
+        "(here ",
+        math(String.raw`\sqrt{M_{\mathrm{col}}} \in \mathbb{R}`),
+        " is the real square root, used in the entries as the image ",
+        math(String.raw`(\sqrt{M_{\mathrm{col}}})_{\mathbb C}`),
+        " under ",
+        ref("inclusion_rr_to_cc"),
+        "; ",
+        math(String.raw`-i := (-1_{\mathbb C})\,i`),
+        " (",
+        ref("multiply_by_minus_one"),
+        "), and the products in the entries are products such as ",
+        math(String.raw`(-i)(\sqrt{M_{\mathrm{col}}})_{\mathbb C}`),
+        " in ",
+        math(String.raw`\mathbb C`),
+        ").",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 diagonalization_of_A_theta_zero_mode_signed の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "minus_sector_definition_zero_mode_D0",
+    kind: "definition",
+    title: { tex: String.raw`D_0 \text{ (the diagonal matrix of the eigenvalues of }A(\theta_{M_{\mathrm{col}}})\text{ for the zero mode)}` },
+    labels: ["def_zero_mode_D0"],
+    statement: [
+      paragraph([
+        "With the notation of ",
+        ref("def_transfer_matrix_symbols"),
+        ", let ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        " and ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        ". Using ",
+        math(String.raw`e(0) \in \mathbb{R}`),
+        " of ",
+        ref("def_zero_mode_energy"),
+        ", we define ",
+        math(String.raw`D_0 \in \mathrm{Mat}(2,\mathbb{C})`),
+        " by",
+      ]),
+      displayMath(
+        String.raw`D_0 := \begin{pmatrix} \bigl(\exp e(0)\bigr)_{\mathbb{C}} & 0 \\ 0 & \bigl(\exp(-e(0))\bigr)_{\mathbb{C}}\end{pmatrix}`,
+      ),
+      paragraph([
+        "(here ",
+        math(String.raw`\exp`),
+        " is the real exp, ",
+        math(String.raw`(\cdot)_{\mathbb{C}}`),
+        " is the image under ",
+        ref("inclusion_rr_to_cc"),
+        ", and the off-diagonal ",
+        math(String.raw`0`),
+        " is ",
+        math(String.raw`0_{\mathbb C}`),
+        ").",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 diagonalization_of_A_theta_zero_mode_signed の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
     id: "minus_sector_claim_diagonalization_of_A_theta_zero_mode_signed",
     kind: "claim",
     title: { tex: String.raw`\text{Signed diagonalization of }A(\theta_{M_{\mathrm{col}}})\text{ for the zero mode: } (P_0,\, D_0)` },
@@ -10350,56 +10477,22 @@ s_2^*\left(c_1 - s_1c_2\right)
         math(String.raw`\theta_{M_{\mathrm{col}}}`),
         " (",
         ref("def_theta_integer_momentum"),
-        "). Using ",
+        "). For ",
+        math(String.raw`P_0`),
+        " of ",
+        ref("def_zero_mode_P0"),
+        ", ",
+        math(String.raw`R_0`),
+        " of ",
+        ref("def_zero_mode_R0"),
+        ", and ",
+        math(String.raw`D_0`),
+        " of ",
+        ref("def_zero_mode_D0"),
+        ", regardless of the sign of ",
         math(String.raw`e(0) \in \mathbb{R}`),
         " of ",
         ref("def_zero_mode_energy"),
-        ", set",
-      ]),
-      displayMath(
-        String.raw`P_0
-:= \begin{pmatrix}
-\dfrac{i}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{-i}{2\sqrt{M_{\mathrm{col}}}} \\[8pt]
-\dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
-\end{pmatrix},
-\qquad
-R_0
-:= \begin{pmatrix}
--i\sqrt{M_{\mathrm{col}}} & \sqrt{M_{\mathrm{col}}} \\
-i\sqrt{M_{\mathrm{col}}} & \sqrt{M_{\mathrm{col}}}
-\end{pmatrix},
-\qquad
-D_0 := \begin{pmatrix} \bigl(\exp e(0)\bigr)_{\mathbb{C}} & 0 \\ 0 & \bigl(\exp(-e(0))\bigr)_{\mathbb{C}}\end{pmatrix}`,
-      ),
-      paragraph([
-        "(here ",
-        math(String.raw`\sqrt{M_{\mathrm{col}}} \in \mathbb{R}`),
-        " is the real square root, the fractions are quotients of ",
-        ref("def_complex_quotient"),
-        ", ",
-        math(String.raw`-i := (-1_{\mathbb C})\,i`),
-        " (",
-        ref("multiply_by_minus_one"),
-        "), the products in the entries of ",
-        math(String.raw`R_0`),
-        " are products such as ",
-        math(String.raw`(-i)(\sqrt{M_{\mathrm{col}}})_{\mathbb C}`),
-        " in ",
-        math(String.raw`\mathbb C`),
-        ", ",
-        math(String.raw`\exp`),
-        " is the real exp, ",
-        math(String.raw`(\cdot)_{\mathbb{C}}`),
-        " is the image under ",
-        ref("inclusion_rr_to_cc"),
-        ", and the off-diagonal ",
-        math(String.raw`0`),
-        " of ",
-        math(String.raw`D_0`),
-        " is ",
-        math(String.raw`0_{\mathbb C}`),
-        "). Then, regardless of the sign of ",
-        math(String.raw`e(0)`),
         " and of whether ",
         math(String.raw`e(0) = 0`),
         ",",
@@ -10463,6 +10556,8 @@ A(\theta_{M_{\mathrm{col}}}) = P_0\,D_0\,P_0^{-1}`),
         ref("multiplicative_group_of_cc"),
         "). The denominator of the entries of ",
         math(String.raw`P_0`),
+        " of ",
+        ref("def_zero_mode_P0"),
         ", ",
         math(String.raw`2\sqrt{M_{\mathrm{col}}}`),
         ", is ",
@@ -10479,7 +10574,11 @@ A(\theta_{M_{\mathrm{col}}}) = P_0\,D_0\,P_0^{-1}`),
         math(String.raw`\frac{-i}{t} = (-i)\,h`),
         ", and ",
         math(String.raw`\frac{1}{t} = 1_{\mathbb C}\,h = h`),
-        ". Therefore",
+        ". Therefore, by ",
+        ref("def_zero_mode_P0"),
+        " and ",
+        ref("def_zero_mode_R0"),
+        ",",
       ]),
       displayMath(String.raw`P_0 = \begin{pmatrix} i\,h & (-i)\,h \\ h & h \end{pmatrix},
 \qquad
@@ -10702,7 +10801,7 @@ R_0 = \begin{pmatrix} (-i)\,\sigma & \sigma \\ i\,\sigma & \sigma \end{pmatrix}`
 &= (i\,h)\,E_{+} + \bigl((-i)\,h\bigr)0_{\mathbb C}
 &&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= (P_0D_0)_{11}
-&&(\because\ \blkref{mat_mult}\ \text{and the entries of}\ D_0\ \text{}),\\[4pt]
+&&(\because\ \blkref{mat_mult}\ \text{and}\ \blkref{def_zero_mode_D0}),\\[4pt]
 (AP_0)_{21}
 &= \bigl(-(i\,S)\bigr)(i\,h) + C\,h
 &&(\because\ \blkref{mat_mult}\ \text{and the form of}\ A\ \text{in the Preparation})\\
@@ -10729,7 +10828,7 @@ R_0 = \begin{pmatrix} (-i)\,\sigma & \sigma \\ i\,\sigma & \sigma \end{pmatrix}`
 &= h\,E_{+} + h\,0_{\mathbb C}
 &&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= (P_0D_0)_{21}
-&&(\because\ \blkref{mat_mult}\ \text{and the entries of}\ D_0\ \text{}),\\[4pt]
+&&(\because\ \blkref{mat_mult}\ \text{and}\ \blkref{def_zero_mode_D0}),\\[4pt]
 (AP_0)_{12}
 &= C\,\bigl((-i)\,h\bigr) + (i\,S)\,h
 &&(\because\ \blkref{mat_mult}\ \text{and the form of}\ A\ \text{in the Preparation})\\
@@ -10752,7 +10851,7 @@ R_0 = \begin{pmatrix} (-i)\,\sigma & \sigma \\ i\,\sigma & \sigma \end{pmatrix}`
 &= (i\,h)\,0_{\mathbb C} + \bigl((-i)\,h\bigr)E_{-}
 &&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= (P_0D_0)_{12}
-&&(\because\ \blkref{mat_mult}\ \text{and the entries of}\ D_0\ \text{}),\\[4pt]
+&&(\because\ \blkref{mat_mult}\ \text{and}\ \blkref{def_zero_mode_D0}),\\[4pt]
 (AP_0)_{22}
 &= \bigl(-(i\,S)\bigr)\bigl((-i)\,h\bigr) + C\,h
 &&(\because\ \blkref{mat_mult}\ \text{and the form of}\ A\ \text{in the Preparation})\\
@@ -10779,7 +10878,7 @@ R_0 = \begin{pmatrix} (-i)\,\sigma & \sigma \\ i\,\sigma & \sigma \end{pmatrix}`
 &= h\,0_{\mathbb C} + h\,E_{-}
 &&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= (P_0D_0)_{22}
-&&(\because\ \blkref{mat_mult}\ \text{and the entries of}\ D_0\ \text{})
+&&(\because\ \blkref{mat_mult}\ \text{and}\ \blkref{def_zero_mode_D0})
 \end{aligned}`),
       paragraph(["Step 3 (the right equality of the claim). By Step 1 and Step 2, starting from the left-hand side of the claim,"]),
       displayMath(String.raw`\begin{aligned}
@@ -10842,13 +10941,13 @@ P_0 & (\mu = M_{\mathrm{col}})
         "(",
         math(String.raw`P_A(\theta)`),
         " is ",
-        ref("diagonalization_P_D_general_theta"),
+        ref("def_P_A_general_theta"),
         " read with ",
         math(String.raw`\theta \to \theta_\mu`),
         ", and ",
         math(String.raw`P_0`),
         " is the one of ",
-        ref("diagonalization_of_A_theta_zero_mode_signed"),
+        ref("def_zero_mode_P0"),
         "). ",
         "**This definition makes sense for all ",
         math(String.raw`\mu \in \hat{\mathcal{M}}`),
@@ -10859,7 +10958,7 @@ P_0 & (\mu = M_{\mathrm{col}})
         " we have ",
         math(String.raw`\gamma_2(\theta_\mu) \neq 0_{\mathbb{C}}`),
         ", so the assumption of ",
-        ref("diagonalization_P_D_general_theta"),
+        ref("def_P_A_general_theta"),
         " is satisfied. For ",
         math(String.raw`\mu = M_{\mathrm{col}}`),
         ", the ",
@@ -10979,18 +11078,20 @@ P_0 & (\mu = M_{\mathrm{col}})
         math(String.raw`2\sqrt{M_{\mathrm{col}}}\,b`),
         " and ",
         math(String.raw`2\sqrt{M_{\mathrm{col}}}`),
-        " are exactly the elements ",
-        math(String.raw`d := u\,b`),
+        " are exactly the denominators ",
+        math(String.raw`\bigl(2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}\bigr)\,b`),
         " and ",
-        math(String.raw`u := 2_{\mathbb{C}}\,s`),
+        math(String.raw`2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}`),
+        " of the entries of ",
+        math(String.raw`P_A(\theta_\mu)`),
+        " of ",
+        ref("def_P_A_general_theta"),
         " (",
-        math(String.raw`s := (\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}`),
-        ") set in the preamble of the proof of ",
-        ref("diagonalization_P_D_general_theta"),
-        ", and Step 1 of the same proof shows ",
-        math(String.raw`u, d \in \mathbb{C}^{\times}`),
+        math(String.raw`\theta \to \theta_\mu`),
+        "), and the same definition shows that both are elements of ",
+        math(String.raw`\mathbb{C}^{\times}`),
         " (",
-        ref("multiplicative_group_of_cc"),
+        ref("def_nonzero_complex_numbers"),
         "). The numerators ",
         math(String.raw`-r`),
         ", ",
@@ -11010,12 +11111,14 @@ P_0 & (\mu = M_{\mathrm{col}})
         ", the coefficients are exactly the entries of the ",
         math(String.raw`P_0`),
         " of ",
-        ref("diagonalization_of_A_theta_zero_mode_signed"),
+        ref("def_zero_mode_P0"),
         ", and the denominator ",
         math(String.raw`2\sqrt{M_{\mathrm{col}}}`),
-        " is the element ",
-        math(String.raw`t \in \mathbb{C}^{\times}`),
-        " of the Preparation in the proof of the same claim. Hence all coefficients of ",
+        " is ",
+        math(String.raw`2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}`),
+        ", which the same definition shows to be an element of ",
+        math(String.raw`\mathbb{C}^{\times}`),
+        ". Hence all coefficients of ",
         math(String.raw`\hat\psi_\mu^\dagger`),
         " and ",
         math(String.raw`\hat\psi_\mu`),
@@ -11316,11 +11419,7 @@ P_0 & (\mu = M_{\mathrm{col}})
         ref("def_hat_fermi"),
         ", ",
         math(String.raw`t \neq 0_{\mathbb C}`),
-        " (the same element as the ",
-        math(String.raw`t`),
-        " of the Preparation in the proof of ",
-        ref("diagonalization_of_A_theta_zero_mode_signed"),
-        "). For ",
+        ". For ",
         math(String.raw`w \in \mathbb{C}`),
         " with ",
         math(String.raw`w \neq 0_{\mathbb C}`),
@@ -12443,10 +12542,14 @@ T\!\left(\mathrm{pr}_2\!\left(\begin{pmatrix}X_1, & X_2\end{pmatrix}G\right)\rig
         ", so the matrix ",
         math(String.raw`Q_\mu`),
         " of ",
-        ref("diagonalization_of_A_theta_integer_momentum"),
+        ref("def_Q_mu_integer_momentum"),
         " is ",
         math(String.raw`P_A(\theta_\mu) = \hat{P}_\mu`),
-        ", and its diagonal matrix is the ",
+        " of ",
+        ref("def_P_A_general_theta"),
+        ", and the diagonal matrix of ",
+        ref("diagonalization_of_A_theta_integer_momentum"),
+        " is the ",
         math(String.raw`\hat{D}_\mu`),
         " for ",
         math(String.raw`\hat\varepsilon_\mu = \gamma(\theta_\mu)`),
@@ -12467,16 +12570,24 @@ T\!\left(\mathrm{pr}_2\!\left(\begin{pmatrix}X_1, & X_2\end{pmatrix}G\right)\rig
         ", we take ",
         math(String.raw`P_0 = \hat{P}_{M_{\mathrm{col}}}`),
         " of ",
-        ref("diagonalization_of_A_theta_zero_mode_signed"),
+        ref("def_zero_mode_P0"),
         ", and ",
         math(String.raw`D_0`),
+        " of ",
+        ref("def_zero_mode_D0"),
         " is the ",
         math(String.raw`\hat{D}_{M_{\mathrm{col}}}`),
         " for ",
         math(String.raw`\hat\varepsilon_{M_{\mathrm{col}}} = e(0)`),
         " (",
         ref("def_hat_epsilon"),
-        "), and the same claim gives ",
+        "), and ",
+        ref("diagonalization_of_A_theta_zero_mode_signed"),
+        " gives, for ",
+        math(String.raw`R_0`),
+        " of ",
+        ref("def_zero_mode_R0"),
+        ", ",
         math(String.raw`P_0^{-1} = R_0`),
         " and ",
         math(String.raw`R_0P_0 = I_2`),
@@ -12715,21 +12826,6 @@ T(\hat\psi_\mu)
           math(String.raw`M \to M_{\mathrm{col}}`),
           ") is defined.",
         ],
-        [
-          "(3) Splitting into the terms for ",
-          math(String.raw`\hat{\mathcal{M}}^{\circ}`),
-          " and the term for the zero mode, ",
-          math(String.raw`\hat{X} = \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}}
-\left(\hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu} - \left(\tfrac12\right)_{\mathbb{C}} I\right)
-+ \left(e(0)\right)_{\mathbb{C}}\left(\hat\psi_{M_{\mathrm{col}}}^\dagger\,\hat\psi_{M_{\mathrm{col}}} - \left(\tfrac12\right)_{\mathbb{C}} I\right)`),
-          ". The coefficient of the zero-mode term is the signed ",
-          math(String.raw`e(0)`),
-          ", not ",
-          math(String.raw`\gamma(\theta_{M_{\mathrm{col}}}) = |e(0)|`),
-          " (",
-          ref("gamma_at_zero_mode"),
-          ").",
-        ],
       ]),
     ],
     proof: [
@@ -12815,54 +12911,13 @@ T(\hat\psi_\mu)
 &T_{(\hat{V}')}:R\to R,\ W\mapsto \hat{V}'\,W\,\left(\hat{V}'\right)^{-1}\ \text{is defined}
    &&\bigl(\because\ \blkref{def_T_g}\ (M\to M_{\mathrm{col}},\ g\to \hat{V}')\bigr)
 \end{aligned}`),
-      paragraph([
-        "(3) Since ",
-        math(String.raw`M_{\mathrm{col}} - 1 \in \mathbb{Z}_{\geq 1}`),
-        ", the formula for ",
-        math(String.raw`r+1`),
-        " of ",
-        ref("def_finite_sum_of_matrices"),
-        " can be used with ",
-        math(String.raw`r \to M_{\mathrm{col}}-1`),
-        ". For ",
-        math(String.raw`\mu \in \hat{\mathcal{M}}`),
-        ", we write ",
-        math(String.raw`B_\mu := \hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu} - \left(\tfrac12\right)_{\mathbb{C}} I \in R`),
-        " ((1)).",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\hat{X}
-&= \sum_{\mu=1}^{M_{\mathrm{col}}} \left(\hat\varepsilon_\mu\right)_{\mathbb{C}} B_\mu
-&&\bigl(\because\ \hat{X}\ \text{: definition, and}\ \blkref{def_hat_index_set}\ \text{:}\ \hat{\mathcal{M}} = \{1,\dots,M_{\mathrm{col}}\}\bigr)\\
-&= \sum_{\mu=1}^{M_{\mathrm{col}}-1} \left(\hat\varepsilon_\mu\right)_{\mathbb{C}} B_\mu
- + \left(\hat\varepsilon_{M_{\mathrm{col}}}\right)_{\mathbb{C}} B_{M_{\mathrm{col}}}
-&&\bigl(\because\ \blkref{def_finite_sum_of_matrices}\ \text{: the formula for}\ r+1\ \text{}\ (r \to M_{\mathrm{col}}-1)\bigr)\\
-&= \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\hat\varepsilon_\mu\right)_{\mathbb{C}} B_\mu
- + \left(\hat\varepsilon_{M_{\mathrm{col}}}\right)_{\mathbb{C}} B_{M_{\mathrm{col}}}
-&&\bigl(\because\ \blkref{def_hat_index_set}\ \text{:}\ \hat{\mathcal{M}}^{\circ} = \{1,\dots,M_{\mathrm{col}}-1\}\bigr)\\
-&= \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}} B_\mu
- + \left(\hat\varepsilon_{M_{\mathrm{col}}}\right)_{\mathbb{C}} B_{M_{\mathrm{col}}}
-&&\bigl(\because\ \blkref{def_hat_epsilon}\ \text{: the case}\ \mu \in \hat{\mathcal{M}}^{\circ}\ \text{, applied to each term of the sum simultaneously}\bigr)\\
-&= \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}} B_\mu
- + \left(e(0)\right)_{\mathbb{C}} B_{M_{\mathrm{col}}}
-&&\bigl(\because\ \blkref{def_hat_epsilon}\ \text{: the case}\ \mu = M_{\mathrm{col}}\ \text{}\bigr)\\
-&= \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}} B_\mu
- + \left(e(0)\right)_{\mathbb{C}}\left(\hat\psi_{M_{\mathrm{col}}}^\dagger\,\hat\psi_{\overline{M_{\mathrm{col}}}} - \left(\tfrac12\right)_{\mathbb{C}} I\right)
-&&\bigl(\because\ B_\mu\ \text{as defined}\ (\mu \to M_{\mathrm{col}})\bigr)\\
-&= \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}} B_\mu
- + \left(e(0)\right)_{\mathbb{C}}\left(\hat\psi_{M_{\mathrm{col}}}^\dagger\,\hat\psi_{M_{\mathrm{col}}} - \left(\tfrac12\right)_{\mathbb{C}} I\right)
-&&\bigl(\because\ \blkref{def_hat_index_set}\ \text{: definition of the conjugate index, case}\ \mu = M_{\mathrm{col}}\ \text{:}\ \overline{M_{\mathrm{col}}} = M_{\mathrm{col}}\bigr)\\
-&= \sum_{\mu \in \hat{\mathcal{M}}^{\circ}} \left(\gamma(\theta_\mu)\right)_{\mathbb{C}}
-\left(\hat\psi_\mu^\dagger\,\hat\psi_{\bar\mu} - \left(\tfrac12\right)_{\mathbb{C}} I\right)
- + \left(e(0)\right)_{\mathbb{C}}\left(\hat\psi_{M_{\mathrm{col}}}^\dagger\,\hat\psi_{M_{\mathrm{col}}} - \left(\tfrac12\right)_{\mathbb{C}} I\right)
-&&\bigl(\because\ B_\mu\ \text{as defined, applied to each term of the sum simultaneously}\bigr)
-\end{aligned}`),
     ],
     conversion: {
       status: "added",
       notes: [
         MOVED_FROM_INTEGER_NOTE +
           " (+) の側の def_check_Vprime と同じ形で、Ž_μ・Y̌_μ・ψ̌・共役添字 M+1−μ・γ(θ̃_μ) を Ẑ_μ・Ŷ_μ・ψ̂・𝓜̂ の μ̄・ε̂_μ に替えた。ノートの V' := exp(Σ γ(θ_μ)(ψ_μ^†ψ_{−μ} − ½I)) は零モードを除いて和をとっていたが、零モードの項を符号つきの e(0) を係数として含め、和を 𝓜̂ の全体に渡らせた（(+) の側の和が 𝓜̌ の全体に渡るのと同じ）。e(0) < 0 では零モードの項が T_{(V̂')}(ψ̂_M^†) = e^{e(0)}ψ̂_M^† を与え、commutation_V_minus_hat_psi の零モードの固有値と一致する。",
+        "2026-12-13: どのブロックも使わない (3)（X̂ を 𝓜̂° の項と零モードの項に分けた表示）とその証明の段を、参照用ノート note_minus_sector_definition_hat_Vprime_unused_item_split_sum へ移した。(1)（X̂ が R の元として定まること）は定めた対象の前提なので残した。(1)(2) の番号は変えていない。",
       ],
     },
   },
@@ -13869,9 +13924,11 @@ T_{(V^{(-)})}\!\left(\hat{Y}_\mu\right) = T_{(\hat{V}')}\!\left(\hat{Y}_\mu\righ
         math(String.raw`P_0^{-1} = R_0`),
         " of ",
         ref("diagonalization_of_A_theta_zero_mode_signed"),
-        "; it is the same as in Preparation 4 of ",
-        ref("commutation_V_minus_hat_psi"),
-        "), and it satisfies ",
+        " (",
+        math(String.raw`R_0`),
+        " is ",
+        ref("def_zero_mode_R0"),
+        ")), and it satisfies ",
         math(String.raw`\hat{P}_\mu\hat{P}_\mu^{-1} = I_{\mathrm{Mat}(2,\mathbb{C})}`),
         ". For a pair ",
         math(String.raw`(W_1, W_2) \in R \times R`),
@@ -14146,7 +14203,7 @@ T_{(V^{(-)})}\!\left(X_l\right)
         ", for the map obtained by taking ",
         math(String.raw`n`),
         " in ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         " to be ",
         math(String.raw`2^{M_{\mathrm{col}}}`),
         " and its variable ",
@@ -14168,14 +14225,10 @@ T_{(V^{(-)})}\!\left(X_l\right)
         ", ",
         math(String.raw`g`),
         " is invertible in the sense of ",
-        ref("mat_conj"),
-        " and ",
-        ref("conjugation_is_ring_homomorphism"),
+        ref("def_invertible_matrix"),
         ", and ",
         math(String.raw`g^{-1}`),
-        " is also the inverse matrix there. As in the proof of ",
-        ref("linearity_of_T"),
-        ", ",
+        " is also the inverse matrix there. ",
         math(String.raw`g \cdot h \cdot g^{-1}`),
         " of ",
         ref("def_T_g"),
@@ -14191,7 +14244,7 @@ T_{(V^{(-)})}\!\left(X_l\right)
       ]),
       paragraph([
         "Preparation 1 (reading the two maps as conjugations of ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         "). For every ",
         math(String.raw`X \in R`),
         ",",
@@ -14403,7 +14456,7 @@ T_{(V^{(-)})}(I)
         " by Step 1, ",
         math(String.raw`\mathcal{E}`),
         " is closed in the sense of ",
-        ref("Z_Y_generate_algebra"),
+        ref("def_closed_subset_containing_Z_Y"),
         " ((i) is Step 1, (ii) is ",
         math(String.raw`I \in \mathcal{E}`),
         ", (iii) is ",
@@ -14416,7 +14469,7 @@ T_{(V^{(-)})}(I)
         "Step 3 (conclusion). The ",
         math(String.raw`\mathcal{A}`),
         " of ",
-        ref("Z_Y_generate_algebra"),
+        ref("def_algebra_generated_by_Z_Y"),
         " is the smallest closed subset, so by Step 2, ",
         math(String.raw`\mathcal{A} \subseteq \mathcal{E}`),
         ". By ",
@@ -14481,7 +14534,9 @@ T_{(V^{(-)})}(I)
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
         ". Then there exists ",
         math(String.raw`c \in \mathbb{C}^\times`),
-        " such that",
+        " (",
+        ref("def_nonzero_complex_numbers"),
+        ") such that",
       ]),
       displayMath(String.raw`V^{(-)} = c\,\hat{V}'`),
       paragraph([
@@ -15143,6 +15198,12 @@ V^{(-)}
         math(String.raw`(\nu,\bar\mu)`),
         ", and ",
         math(String.raw`(\bar\mu,\bar\nu)`),
+        ". Below, ",
+        math(String.raw`I`),
+        " is the identity matrix ",
+        math(String.raw`I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        " of ",
+        ref("def_identity_matrix"),
         ". First we look at the condition on the pairs:",
       ]),
       displayMath(
@@ -15839,14 +15900,28 @@ w
           " ノートの note_evenEigen_004_…_007_claim_trace_of_number_operator_product を、(+) の側の trace_of_check_number_operator_product と同じ帰納法で書いた。ノートでは添字が 𝓘 を走り、臨界点では M_col − 1 個までしか取れなかったが、def_hat_fermi が零モードを含めて全 μ ∈ 𝓜̂ で定義されるので k は M_col まで走る。"] },
   },
   {
-    id: "minus_sector_claim_hat_joint_eigenspace_decomposition",
-    kind: "claim",
-    title: { tex: String.raw`\hat{n}_\mu \text{: joint eigenspace decomposition (each space is 1-dimensional)}` },
-    labels: ["hat_joint_eigenspace_decomposition"],
-    lean: ["Ising2D.HatFermiSetup.hat_joint_eigenspace_decomposition", "Ising2D.HatFermiSetup.Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Qproj_of_ne", "Ising2D.HatFermiSetup.Qproj_mul_self", "Ising2D.HatFermiSetup.Qproj_sq_step1", "Ising2D.HatFermiSetup.sum_Qproj", "Ising2D.HatFermiSetup.nOp_mul_Qproj_of_mem", "Ising2D.HatFermiSetup.nOp_mul_Qproj_of_not_mem", "Ising2D.HatFermiSetup.commute_nOp_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_nOp_of_mem", "Ising2D.HatFermiSetup.Qproj_mul_nOp_of_not_mem", "Ising2D.HatFermiSetup.trace_Qproj", "Ising2D.HatFermiSetup.finrank_range_Qproj"],
+    id: "minus_sector_definition_hat_joint_eigenprojector",
+    kind: "definition",
+    title: { tex: String.raw`\hat{n}_\mu \text{: the projection onto a joint eigenspace, } \hat{Q}_\epsilon` },
+    labels: ["def_hat_joint_eigenprojector"],
+    lean: ["Ising2D.HatFermiSetup.Qproj"],
     statement: [
       paragraph([
-        "For ",
+        "Let ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        " and ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        ", and use the ",
+        math(String.raw`\hat{n}_\mu \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " (",
+        math(String.raw`\mu \in \hat{\mathcal{M}}`),
+        ", ",
+        ref("def_hat_index_set"),
+        ") of ",
+        ref("def_hat_number_operator"),
+        " and the identity matrix ",
+        math(String.raw`I`),
+        " of the same definition. For ",
         math(String.raw`\epsilon = (\epsilon_\mu)_{\mu=1}^{M_{\mathrm{col}}} \in \{0,1\}^{\hat{\mathcal{M}}}`),
         ", define",
       ]),
@@ -15860,7 +15935,27 @@ w
         ref("def_finite_product_of_matrices"),
         " (",
         math(String.raw`n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ A_\mu \to \epsilon_\mu\,\hat{n}_\mu + (1-\epsilon_\mu)\left(I - \hat{n}_\mu\right)`),
-        ")). Then the following hold:",
+        ")).",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 hat_joint_eigenspace_decomposition の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "minus_sector_claim_hat_joint_eigenspace_decomposition",
+    kind: "claim",
+    title: { tex: String.raw`\hat{n}_\mu \text{: joint eigenspace decomposition (each space is 1-dimensional)}` },
+    labels: ["hat_joint_eigenspace_decomposition"],
+    lean: ["Ising2D.HatFermiSetup.hat_joint_eigenspace_decomposition", "Ising2D.HatFermiSetup.Qproj_mul_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Qproj_of_ne", "Ising2D.HatFermiSetup.Qproj_mul_self", "Ising2D.HatFermiSetup.Qproj_sq_step1", "Ising2D.HatFermiSetup.sum_Qproj", "Ising2D.HatFermiSetup.nOp_mul_Qproj_of_mem", "Ising2D.HatFermiSetup.nOp_mul_Qproj_of_not_mem", "Ising2D.HatFermiSetup.commute_nOp_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_nOp_of_mem", "Ising2D.HatFermiSetup.Qproj_mul_nOp_of_not_mem", "Ising2D.HatFermiSetup.trace_Qproj", "Ising2D.HatFermiSetup.finrank_range_Qproj"],
+    statement: [
+      paragraph([
+        "For the ",
+        math(String.raw`\hat{Q}_\epsilon \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " of ",
+        ref("def_hat_joint_eigenprojector"),
+        " for ",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        ", the following hold:",
       ]),
       list([
         [
@@ -15892,6 +15987,12 @@ w
         math(String.raw`\hat{\mathcal{M}} = \{1,\dots,M_{\mathrm{col}}\}`),
         ", so ",
         math(String.raw`\{0,1\}^{\hat{\mathcal{M}}} = \{0,1\}^{M_{\mathrm{col}}}`),
+        "). The image ",
+        math(String.raw`\mathrm{im}`),
+        " is that of ",
+        ref("def_matrix_image"),
+        " (",
+        math(String.raw`n \to 2^{M_{\mathrm{col}}}`),
         ").",
       ]),
     ],
@@ -15987,7 +16088,7 @@ w
 \hat{Q}_\epsilon
 &= \prod_{\mu=1}^{M_{\mathrm{col}}}
 \Bigl(\epsilon_\mu\,\hat{n}_\mu + (1-\epsilon_\mu)\left(I - \hat{n}_\mu\right)\Bigr)
-  \quad (\because \hat{Q}_\epsilon \text{: its definition (in the claim)}) \\
+  \quad (\because \blkref{def_hat_joint_eigenprojector}) \\
 &= \prod_{\mu=1}^{M_{\mathrm{col}}} R_\mu^{(\epsilon_\mu)}
   \quad (\because \text{the preceding two cases, applied to each factor simultaneously})
 \end{aligned}`,
@@ -16583,16 +16684,16 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
     conversion: { status: "added", notes: [ADDED_FOR_MINUS_SECTOR + " (+) の側の def_check_number_operator の (2)（X̌・V̌' の ň_μ による表示）に当たる主張を、def_hat_Vprime と def_hat_number_operator から独立させた。和は零モード μ = M_col を含めて 𝓜̂ 全体を走り、零モードの係数は符号つきの e(0) である。"] },
   },
   {
-    id: "minus_sector_claim_eigenvalues_of_hat_Vprime",
-    kind: "claim",
-    title: { tex: String.raw`\hat{V}' \text{: eigenvalues}` },
-    labels: ["eigenvalues_of_hat_Vprime"],
-    lean: ["Ising2D.HatFermiSetup.eigenvalues_of_hat_Vprime", "Ising2D.HatFermiSetup.gval", "Ising2D.HatFermiSetup.Vprime_mulVec_of_mem_range", "Ising2D.HatFermiSetup.Vprime_mul_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Vprime"],
+    id: "minus_sector_definition_hat_g_epsilon",
+    kind: "definition",
+    title: { tex: String.raw`\hat{g}(\epsilon)` },
+    labels: ["def_hat_g_epsilon"],
+    lean: ["Ising2D.HatFermiSetup.gval"],
     statement: [
       paragraph([
         "For ",
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
-        ", let",
+        ", we define",
       ]),
       displayMath(
         String.raw`\hat{g}(\epsilon) := \sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu
@@ -16611,14 +16712,38 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
         math(String.raw`\mathbb{R}`),
         " of ",
         ref("def_finite_sum_of_real_numbers"),
-        "). Then",
+        ").",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 eigenvalues_of_hat_Vprime の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "minus_sector_claim_eigenvalues_of_hat_Vprime",
+    kind: "claim",
+    title: { tex: String.raw`\hat{V}' \text{: eigenvalues}` },
+    labels: ["eigenvalues_of_hat_Vprime"],
+    lean: ["Ising2D.HatFermiSetup.eigenvalues_of_hat_Vprime", "Ising2D.HatFermiSetup.Vprime_mulVec_of_mem_range", "Ising2D.HatFermiSetup.Vprime_mul_Qproj", "Ising2D.HatFermiSetup.Qproj_mul_Vprime"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        ". For ",
+        math(String.raw`\hat{g}(\epsilon) \in \mathbb{R}`),
+        " of ",
+        ref("def_hat_g_epsilon"),
+        " and ",
+        math(String.raw`\hat{Q}_\epsilon`),
+        " of ",
+        ref("def_hat_joint_eigenprojector"),
+        ", we have",
       ]),
       displayMath(
         String.raw`\hat{V}'\,\hat{Q}_\epsilon = \hat{Q}_\epsilon\,\hat{V}'
 = \exp(\hat{g}(\epsilon))\,\hat{Q}_\epsilon`,
       ),
       paragraph([
-        "holds. The right-hand side is the matrix obtained by turning the real number ",
+        "The right-hand side is the matrix obtained by turning the real number ",
         math(String.raw`\exp(\hat{g}(\epsilon))`),
         " into the element ",
         math(String.raw`(\exp(\hat{g}(\epsilon)))_{\mathbb{C}}`),
@@ -16628,7 +16753,9 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
         ref("inclusion_rr_to_cc"),
         " and multiplying by it. That is, every nonzero element of ",
         math(String.raw`\mathrm{im}\,\hat{Q}_\epsilon`),
-        " is an eigenvector of ",
+        " (the image of ",
+        ref("def_matrix_image"),
+        ") is an eigenvector of ",
         math(String.raw`\hat{V}'`),
         " for the eigenvalue ",
         math(String.raw`(\exp(\hat{g}(\epsilon)))_{\mathbb{C}}`),
@@ -16651,6 +16778,12 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
         math(String.raw`\sum_{\mu=1}^{M_{\mathrm{col}}}`),
         " of ",
         ref("def_finite_sum_of_matrices"),
+        ". ",
+        math(String.raw`I`),
+        " is the identity matrix ",
+        math(String.raw`I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+        " of ",
+        ref("def_identity_matrix"),
         ". In the chains below, a line that applies the same claim simultaneously to each term of the sum is marked \"applied to each term\".",
       ]),
       displayMath(
@@ -16683,7 +16816,7 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
 &= \left(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\hat{Q}_\epsilon
    \quad \left(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ (c_1,\dots,c_r) \to (\hat\varepsilon_1(\epsilon_1 - \tfrac12),\dots,\hat\varepsilon_{M_{\mathrm{col}}}(\epsilon_{M_{\mathrm{col}}} - \tfrac12)),\ A \to \hat{Q}_\epsilon)\right) \\
 &= \hat{g}(\epsilon)\,\hat{Q}_\epsilon
-   \quad (\because \hat{g} \text{: definition})
+   \quad (\because \blkref{def_hat_g_epsilon})
 \end{aligned}`,
       ),
       paragraph([
@@ -16725,7 +16858,7 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
 &= \left(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\hat{Q}_\epsilon
    \quad \left(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (m,n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ (c_1,\dots,c_r) \to (\hat\varepsilon_1(\epsilon_1 - \tfrac12),\dots,\hat\varepsilon_{M_{\mathrm{col}}}(\epsilon_{M_{\mathrm{col}}} - \tfrac12)),\ A \to \hat{Q}_\epsilon)\right) \\
 &= \hat{g}(\epsilon)\,\hat{Q}_\epsilon
-   \quad (\because \hat{g} \text{: definition})
+   \quad (\because \blkref{def_hat_g_epsilon})
 \end{aligned}`,
       ),
       paragraph([
@@ -17043,11 +17176,11 @@ E_K \hat{Q}_\epsilon
         ", let ",
         math(String.raw`\hat{g}(\epsilon) \in \mathbb{R}`),
         " be that of ",
-        ref("eigenvalues_of_hat_Vprime"),
+        ref("def_hat_g_epsilon"),
         ", let ",
         math(String.raw`\hat{Q}_\epsilon`),
         " be that of ",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         ", and let ",
         math(String.raw`\left(\hat{V}'\right)^{-1}`),
         " be the inverse of ",
@@ -17248,7 +17381,7 @@ E_K \hat{Q}_\epsilon
         String.raw`\begin{aligned}
 \exp(\hat{g}(\epsilon))
 &= \exp\!\left(\sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)
-&&\bigl(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{: the definition of}\ \hat{g}\ \text{given there}\bigr)\\
+&&\bigl(\because\ \blkref{def_hat_g_epsilon}\ \text{: the definition of}\ \hat{g}\ \text{given there}\bigr)\\
 &= \prod_{\mu=1}^{M_{\mathrm{col}}}
 \exp\!\left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)
 &&\bigl(\because\ \blkref{real_exp_of_finite_sum}\ (m \to M_{\mathrm{col}},\ j \to \mu,\ x_j \to \hat\varepsilon_\mu(\epsilon_\mu - \tfrac12))\bigr)
@@ -17309,7 +17442,7 @@ E_K \hat{Q}_\epsilon
         String.raw`\begin{aligned}
 \exp(-\hat{g}(\epsilon))
 &= \exp\!\left(-\sum_{\mu=1}^{M_{\mathrm{col}}}\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)
-&&\bigl(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{: the definition of}\ \hat{g}\ \text{given there}\bigr)\\
+&&\bigl(\because\ \blkref{def_hat_g_epsilon}\ \text{: the definition of}\ \hat{g}\ \text{given there}\bigr)\\
 &= \exp\!\left(\sum_{\mu=1}^{M_{\mathrm{col}}}\left(-\left(\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\right)\right)\right)
 &&\bigl(\because\ \blkref{finite_sum_of_negated_real_numbers}\ (m \to M_{\mathrm{col}},\ j \to \mu,\ x_j \to \hat\varepsilon_\mu(\epsilon_\mu - \tfrac12))\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= \exp\!\left(\sum_{\mu=1}^{M_{\mathrm{col}}}\left(-\hat\varepsilon_\mu\right)\left(\epsilon_\mu - \tfrac12\right)\right)
@@ -17437,11 +17570,10 @@ E_K \hat{Q}_\epsilon
     conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの note_evenEigen_007_…_010_claim_trace_of_Vprime を、(+) の側の trace_of_check_Vprime と同じ証明で書いた。cosh_is_even と cosh_at_least_one は ε̂_μ ∈ ℝ だけを使うので、e(0) < 0 でも e(0) = 0 でも通る（ノートが使っていた γ(θ_μ) ≥ 0 は使わない）。積は零モードを含む M_col 個の因子で、零モードの因子は 2cosh(e(0)/2) = 2cosh(|e(0)|/2) である。"] },
   },
   {
-    id: "minus_sector_claim_iH_minus_is_real_symmetric",
-    kind: "claim",
-    title: { tex: String.raw`i (K_1)_{\mathbb{C}} H_1^{(-)} \text{ is real symmetric}` },
-    labels: ["iH_minus_is_real_symmetric"],
-    lean: ["Ising2D.S1minus_isRealSymmetric", "Ising2D.S1minus_isRealSymmetric_and_isHermitian", "Ising2D.S1minus_eq_K1_smul_add", "Ising2D.S1minus_transpose_by_pauli_form", "Ising2D.S1minus_hasRealEntries"],
+    id: "minus_sector_definition_S1_minus",
+    kind: "definition",
+    title: { tex: String.raw`S_1^{(-)}\ \text{(definition)}` },
+    labels: ["def_S1_minus"],
     statement: [
       paragraph([
         "With the notation of ",
@@ -17464,12 +17596,44 @@ E_K \hat{Q}_\epsilon
         math(String.raw`H_1^{(-)}`),
         " of ",
         ref("def_H1_minus"),
-        ", set",
+        ", we define",
       ]),
       displayMath(
         String.raw`S_1^{(-)} := i (K_1)_{\mathbb{C}} H_1^{(-)}`,
       ),
-      paragraph(["With these definitions,"]),
+      paragraph([
+        "The right-hand side is the scalar multiple of ",
+        ref("def_matrix_scalar_multiple"),
+        " with coefficient the product ",
+        math(String.raw`i (K_1)_{\mathbb{C}} \in \mathbb{C}`),
+        " in ",
+        math(String.raw`\mathbb{C}`),
+        ".",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 iH_minus_is_real_symmetric の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "minus_sector_claim_iH_minus_is_real_symmetric",
+    kind: "claim",
+    title: { tex: String.raw`i (K_1)_{\mathbb{C}} H_1^{(-)} \text{ is real symmetric}` },
+    labels: ["iH_minus_is_real_symmetric"],
+    lean: ["Ising2D.S1minus_isRealSymmetric", "Ising2D.S1minus_isRealSymmetric_and_isHermitian", "Ising2D.S1minus_eq_K1_smul_add", "Ising2D.S1minus_transpose_by_pauli_form", "Ising2D.S1minus_hasRealEntries"],
+    statement: [
+      paragraph([
+        "With the notation of ",
+        ref("def_transfer_matrix_symbols"),
+        ", let ",
+        math(String.raw`(K_1)_{\mathbb{C}} \in \mathbb{C}`),
+        " be the shorthand from ",
+        ref("inclusion_rr_to_cc"),
+        ". Then ",
+        math(String.raw`S_1^{(-)}`),
+        " of ",
+        ref("def_S1_minus"),
+        " satisfies",
+      ]),
       displayMath(
         String.raw`S_1^{(-)} = (K_1)_{\mathbb{C}}\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\sigma_m^z\sigma_{m+1}^z\right)
   + (K_1)_{\mathbb{C}}\, G, \qquad
@@ -17484,9 +17648,7 @@ G := \prod_{j=1}^{M_{\mathrm{col}}} F_j^{(G)}`,
         ref("def_H1_minus"),
         "), and ",
         math(String.raw`G`),
-        " is, as in ",
-        ref("iH_is_real_symmetric"),
-        ", the finite product of ",
+        " is the finite product of ",
         ref("def_finite_product_of_matrices"),
         " (",
         math(String.raw`n\to 2^{M_{\mathrm{col}}},\ r\to M_{\mathrm{col}},\ A_j\to F_j^{(G)}`),
@@ -17506,13 +17668,7 @@ G := \prod_{j=1}^{M_{\mathrm{col}}} F_j^{(G)}`,
         math(String.raw`\sigma^x`),
         ", and ",
         math(String.raw`G = \sigma_1^y\sigma_2^y`),
-        "). The only difference from ",
-        math(String.raw`S_1^{(+)}`),
-        " of ",
-        ref("iH_is_real_symmetric"),
-        " is the sign of the term ",
-        math(String.raw`(K_1)_{\mathbb{C}}G`),
-        ". Then ",
+"). Then ",
         math(String.raw`S_1^{(-)}`),
         " has all entries real and is symmetric with respect to the transpose. In particular, it is Hermitian in the sense of ",
         ref("def_hermitian_positive_definite"),
@@ -17975,7 +18131,7 @@ Y_{M_{\mathrm{col}}} Z_1
         String.raw`\begin{aligned}
 S_1^{(-)}
 &= (i(K_1)_{\mathbb{C}})H_1^{(-)}
-   \quad (\because S_1^{(-)} \text{: definition (scalar multiple with coefficient } i(K_1)_{\mathbb{C}} \in \mathbb{C} \text{)}) \\
+   \quad (\because \blkref{def_S1_minus}\ \text{(scalar multiple with coefficient } i(K_1)_{\mathbb{C}} \in \mathbb{C} \text{)}) \\
 &= (i(K_1)_{\mathbb{C}})\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1} + Y_{M_{\mathrm{col}}}Z_1\right)
    \quad (\because\ \blkref{def_H1_minus}) \\
 &= (i(K_1)_{\mathbb{C}})\left(\sum_{m=1}^{M_{\mathrm{col}}-1}\left((-i)\sigma_m^z\sigma_{m+1}^z\right) + Y_{M_{\mathrm{col}}}Z_1\right)
@@ -18235,34 +18391,11 @@ G
       paragraph([
         "Let ",
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
-        ". Using the Pauli matrices of order 2 ",
-        math(String.raw`\sigma^x, \sigma^z`),
+        ". For ",
+        math(String.raw`U \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
         " of ",
-        ref("def_pauli_matrices"),
-        ", for ",
-        math(String.raw`1 \leq m \leq M_{\mathrm{col}}`),
-        ", let",
-      ]),
-      displayMath(
-        String.raw`E_m := \begin{cases}
-  \sigma^x & (m\ \text{odd}) \\
-  I_{\mathrm{Mat}(2,\mathbb{C})} & (m\ \text{even})
-\end{cases}
-\in \mathrm{Mat}(2,\mathbb{C})`,
-      ),
-      paragraph([
-        "and, using the Kronecker product of ",
-        ref("def_kronecker"),
-        ", let",
-      ]),
-      displayMath(
-        String.raw`E := E_1 \boxtimes \cdots \boxtimes E_{M_{\mathrm{col}}}, \qquad
-F := \underbrace{\sigma^z \boxtimes \cdots \boxtimes \sigma^z}_{M_{\mathrm{col}}\ \text{factors}}, \qquad
-U := E F
-\qquad \left(E, F, U \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})\right)`,
-      ),
-      paragraph([
-        "Then ",
+        ref("def_sign_flip_U"),
+        ", ",
         math(String.raw`U`),
         " is invertible, and",
       ]),
@@ -18271,22 +18404,16 @@ U := E F
       ),
       paragraph([
         "holds (",
-        math(String.raw`S_1^{(-)} := i(K_1)_{\mathbb{C}}H_1^{(-)}`),
+        math(String.raw`S_1^{(-)} = i(K_1)_{\mathbb{C}}H_1^{(-)}`),
         " is as in ",
-        ref("iH_minus_is_real_symmetric"),
+        ref("def_S1_minus"),
         "). That is, ",
         math(String.raw`U H_1^{(-)} U^{-1} = -H_1^{(-)}`),
         " (",
         math(String.raw`H_1^{(-)}`),
         " is as in ",
         ref("def_H1_minus"),
-        "). ",
-        math(String.raw`U`),
-        " is the same matrix as ",
-        math(String.raw`U`),
-        " of ",
-        ref("sign_flip_conjugation"),
-        ".",
+        ").",
       ]),
     ],
     proof: [
@@ -18329,13 +18456,13 @@ U := E F
         String.raw`\begin{aligned}
 E_mE_m
 &= \sigma^x\sigma^x
-   \quad (\because\ E_m\ \text{: definition, }m\ \text{odd}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{:}\ E_m\text{, }m\ \text{odd}) \\
 &= I_{\mathrm{Mat}(2,\mathbb{C})}
    \quad \left(\because\ \blkref{pauli_matrix_products}\text{: }\sigma^x\sigma^x = I\right)
    \qquad (m\ \text{odd}), \\
 E_mE_m
 &= I_{\mathrm{Mat}(2,\mathbb{C})}\,I_{\mathrm{Mat}(2,\mathbb{C})}
-   \quad (\because\ E_m\ \text{: definition, }m\ \text{even}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{:}\ E_m\text{, }m\ \text{even}) \\
 &= I_{\mathrm{Mat}(2,\mathbb{C})}
    \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\right)
    \qquad (m\ \text{even})
@@ -18350,7 +18477,7 @@ E_mE_m
         String.raw`\begin{aligned}
 FF
 &= \left(\sigma^z\boxtimes\cdots\boxtimes\sigma^z\right)\left(\sigma^z\boxtimes\cdots\boxtimes\sigma^z\right)
-   \quad (\because\ F\ \text{: definition}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{:}\ F) \\
 &= (\sigma^z\sigma^z)\boxtimes\cdots\boxtimes(\sigma^z\sigma^z)
    \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (1)}\right) \\
 &= I\boxtimes\cdots\boxtimes I
@@ -18359,7 +18486,7 @@ FF
    \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (2)}\right), \\
 EE
 &= \left(E_1\boxtimes\cdots\boxtimes E_{M_{\mathrm{col}}}\right)\left(E_1\boxtimes\cdots\boxtimes E_{M_{\mathrm{col}}}\right)
-   \quad (\because\ E\ \text{: definition}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{:}\ E) \\
 &= (E_1E_1)\boxtimes\cdots\boxtimes(E_{M_{\mathrm{col}}}E_{M_{\mathrm{col}}})
    \quad \left(\because\ \blkref{kronecker_product_rule}\text{ (1)}\right) \\
 &= I\boxtimes\cdots\boxtimes I
@@ -18401,7 +18528,7 @@ EE
         String.raw`\begin{aligned}
 U^{-1}
 &= (EF)^{-1}
-   \quad (\because\ U\ \text{: definition}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{:}\ U) \\
 &= F^{-1}E^{-1}
    \quad \left(\because\ \blkref{def_invertible_elements_of_R}\text{ (ii)}\right) \\
 &= FE^{-1}
@@ -18510,7 +18637,7 @@ I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^p\sigma^a)\sigma^p\right)}^{k\
         String.raw`\begin{aligned}
 I\boxtimes\cdots\boxtimes\overbrace{\left((E_k\sigma^a)E_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((I\sigma^a)I\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
-   \quad (\because\ E_k\ \text{: definition, }k\ \text{even}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{:}\ E_k\text{, }k\ \text{even}) \\
 &= I\boxtimes\cdots\boxtimes\overbrace{\left(\sigma^aI\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
    \quad \left(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\right) \\
 &= I\boxtimes\cdots\boxtimes\overbrace{\sigma^a}^{k\text{th}}\boxtimes\cdots\boxtimes I
@@ -18659,7 +18786,7 @@ E\sigma_k^xE^{-1}
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((E_k\sigma^x)E_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
    \quad (\because\ \text{the above }W\sigma_k^aW^{-1}\text{ chain with }W = E\text{, }a = x\text{})\\
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^x\sigma^x)\sigma^x\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
-   \quad (\because\ E_k\ \text{: definition, }k\ \text{odd})\\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{:}\ E_k\text{, }k\ \text{odd})\\
 &= \left(\sigma_k^x\sigma_k^x\right)\sigma_k^x
    \quad (\because\ \text{the above }(\sigma_k^p\sigma_k^a)\sigma_k^p\text{ chain with }p = x\text{, }a = x\text{})\\
 &= I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,\sigma_k^x
@@ -18670,7 +18797,7 @@ E\sigma_k^yE^{-1}
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((E_k\sigma^y)E_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
    \quad (\because\ \text{the above }W\sigma_k^aW^{-1}\text{ chain with }W = E\text{, }a = y\text{})\\
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^x\sigma^y)\sigma^x\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
-   \quad (\because\ E_k\ \text{: definition, }k\ \text{odd})\\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{:}\ E_k\text{, }k\ \text{odd})\\
 &= \left(\sigma_k^x\sigma_k^y\right)\sigma_k^x
    \quad (\because\ \text{the above }(\sigma_k^p\sigma_k^a)\sigma_k^p\text{ chain with }p = x\text{, }a = y\text{})\\
 &= \sigma_k^x\left(\sigma_k^y\sigma_k^x\right)
@@ -18689,7 +18816,7 @@ E\sigma_k^zE^{-1}
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((E_k\sigma^z)E_k\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
    \quad (\because\ \text{the above }W\sigma_k^aW^{-1}\text{ chain with }W = E\text{, }a = z\text{})\\
 &= I\boxtimes\cdots\boxtimes\overbrace{\left((\sigma^x\sigma^z)\sigma^x\right)}^{k\text{th}}\boxtimes\cdots\boxtimes I
-   \quad (\because\ E_k\ \text{: definition, }k\ \text{odd})\\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{:}\ E_k\text{, }k\ \text{odd})\\
 &= \left(\sigma_k^x\sigma_k^z\right)\sigma_k^x
    \quad (\because\ \text{the above }(\sigma_k^p\sigma_k^a)\sigma_k^p\text{ chain with }p = x\text{, }a = z\text{})\\
 &= \sigma_k^x\left(\sigma_k^z\sigma_k^x\right)
@@ -18715,7 +18842,7 @@ E\sigma_k^zE^{-1}
         String.raw`\begin{aligned}
 UXU^{-1}
 &= \left((EF)X\right)U^{-1}
-   \quad (\because\ U\ \text{: definition}) \\
+   \quad (\because\ \blkref{def_sign_flip_U}\ \text{:}\ U) \\
 &= \left((EF)X\right)(FE)
    \quad (\because\ \text{Step 0: }U^{-1} = FE) \\
 &= \left(E(FX)\right)(FE)
@@ -18864,7 +18991,7 @@ UP_0U^{-1}
 &= U\,I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\,U^{-1}
    \quad (\because\ P_0\ \text{: definition}) \\
 &= T_U\left(I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
 &= I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}
    \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: unitality}\right) \\
 &= P_0
@@ -18886,11 +19013,11 @@ UP_{r+1}U^{-1}
 &= U\left(P_r\sigma_{r+1}^x\right)U^{-1}
    \quad (\because\ P_{r+1}\ \text{: definition}) \\
 &= T_U\left(P_r\sigma_{r+1}^x\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
 &= T_U(P_r)\,T_U\left(\sigma_{r+1}^x\right)
    \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: multiplicativity}\right) \\
 &= \left(UP_rU^{-1}\right)\left(U\sigma_{r+1}^xU^{-1}\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
 &= \left(UP_rU^{-1}\right)\left(-\sigma_{r+1}^x\right)
    \quad (\because\ \text{Step 1: }U\sigma_k^xU^{-1} = -\sigma_k^x\text{ with }k = r+1\text{}) \\
 &= -\left(\left(UP_rU^{-1}\right)\sigma_{r+1}^x\right)
@@ -18936,11 +19063,11 @@ U Z_m U^{-1}
 &= U\left(P_{m-1}\sigma_m^z\right)U^{-1}
    \quad \left(\because\ \blkref{def_jordan_wigner_Z_matrices}\text{ and }P_{m-1}\ \text{: definition}\right) \\
 &= T_U\left(P_{m-1}\sigma_m^z\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
 &= T_U(P_{m-1})\,T_U\left(\sigma_m^z\right)
    \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: multiplicativity}\right) \\
 &= \left(UP_{m-1}U^{-1}\right)\left(U\sigma_m^zU^{-1}\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
 &= \begin{cases}P_{m-1}\left(U\sigma_m^zU^{-1}\right) & (m\ \text{odd}) \\ \left(-P_{m-1}\right)\left(U\sigma_m^zU^{-1}\right) & (m\ \text{even})\end{cases}
    \quad (\because\ \text{the above }UP_rU^{-1}\text{ with }r = m-1\text{}) \\
 &= \begin{cases}P_{m-1}\left(-\sigma_m^z\right) & (m\ \text{odd}) \\ \left(-P_{m-1}\right)\sigma_m^z & (m\ \text{even})\end{cases}
@@ -18955,11 +19082,11 @@ U Y_m U^{-1}
 &= U\left(P_{m-1}\sigma_m^y\right)U^{-1}
    \quad \left(\because\ \blkref{def_jordan_wigner_Y_matrices}\text{ and }P_{m-1}\ \text{: definition}\right) \\
 &= T_U\left(P_{m-1}\sigma_m^y\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
 &= T_U(P_{m-1})\,T_U\left(\sigma_m^y\right)
    \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: multiplicativity}\right) \\
 &= \left(UP_{m-1}U^{-1}\right)\left(U\sigma_m^yU^{-1}\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{: definition of }T_B\text{ (}B=U\text{)}\right) \\
 &= \begin{cases}P_{m-1}\left(U\sigma_m^yU^{-1}\right) & (m\ \text{odd}) \\ \left(-P_{m-1}\right)\left(U\sigma_m^yU^{-1}\right) & (m\ \text{even})\end{cases}
    \quad (\because\ \text{the above }UP_rU^{-1}\text{ with }r = m-1\text{}) \\
 &= \begin{cases}P_{m-1}\sigma_m^y & (m\ \text{odd}) \\ \left(-P_{m-1}\right)\left(-\sigma_m^y\right) & (m\ \text{even})\end{cases}
@@ -18997,11 +19124,11 @@ U Y_m U^{-1}
         String.raw`\begin{aligned}
 U\left(Y_j Z_k\right)U^{-1}
 &= T_U\left(Y_j Z_k\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: definition of }T_B\text{}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{: definition of }T_B\text{}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
 &= T_U(Y_j)\,T_U(Z_k)
    \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: multiplicativity}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
 &= \left(U Y_j U^{-1}\right)\left(U Z_k U^{-1}\right)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: definition of }T_B\text{}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{: definition of }T_B\text{}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
 &= Y_j(-Z_k)
    \quad (\because\ \text{Step 2: }UY_mU^{-1}=Y_m\text{ with }m = j\text{, and }UZ_mU^{-1}=-\,Z_m\text{ with }m = k\text{}) \\
 &= -\,(Y_j Z_k)
@@ -19021,13 +19148,13 @@ U H_1^{(-)} U^{-1}
 &= U\Bigl(\Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\Bigr) + Y_{M_{\mathrm{col}}}Z_1\Bigr)U^{-1}
    \quad \left(\because\ \blkref{def_H1_minus}\right) \\
 &= T_U\Bigl(\Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\Bigr) + Y_{M_{\mathrm{col}}}Z_1\Bigr)
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: definition of }T_B\text{}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{: definition of }T_B\text{}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\right) \\
 &= T_U\Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\Bigr) + T_U\left(Y_{M_{\mathrm{col}}}Z_1\right)
    \quad \left(\because\ \blkref{mat_conj}\ \text{: preservation of sums}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U,\ A \to \textstyle\sum_{\ell=1}^{M_{\mathrm{col}}-1} Y_\ell Z_{\ell+1},\ C \to Y_{M_{\mathrm{col}}}Z_1)\right) \\
 &= \Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} T_U\left(Y_mZ_{m+1}\right)\Bigr) + T_U\left(Y_{M_{\mathrm{col}}}Z_1\right)
    \quad \left(\because\ \blkref{matrix_conjugation_preserves_finite_sum}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U,\ r \to M_{\mathrm{col}}-1,\ (X_1,\dots,X_r) \to (Y_1Z_2,\dots,Y_{M_{\mathrm{col}}-1}Z_{M_{\mathrm{col}}}))\right) \\
 &= \Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} U\left(Y_mZ_{m+1}\right)U^{-1}\Bigr) + U\left(Y_{M_{\mathrm{col}}}Z_1\right)U^{-1}
-   \quad \left(\because\ \blkref{conjugation_is_ring_homomorphism}\text{: definition of }T_B\text{}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\text{ applied to each term and to the added term}\right) \\
+   \quad \left(\because\ \blkref{def_matrix_conjugation}\text{: definition of }T_B\text{}\ (n \to 2^{M_{\mathrm{col}}},\ B \to U)\text{ applied to each term and to the added term}\right) \\
 &= \Bigl(\sum_{m=1}^{M_{\mathrm{col}}-1} \left(-\,(Y_mZ_{m+1})\right)\Bigr) + \left(-\,(Y_{M_{\mathrm{col}}}Z_1)\right)
    \quad (\because\ \text{the above }U(Y_jZ_k)U^{-1} = -\,(Y_jZ_k)\text{ applied to each term with }j = m\text{, }k = m+1\text{, and to the added term with }j = M_{\mathrm{col}}\text{, }k = 1\text{}) \\
 &= \Bigl(-\sum_{m=1}^{M_{\mathrm{col}}-1} Y_mZ_{m+1}\Bigr) + \left(-\,(Y_{M_{\mathrm{col}}}Z_1)\right)
@@ -19045,7 +19172,7 @@ U H_1^{(-)} U^{-1}
         "). We have ",
         math(String.raw`S_1^{(-)} = i(K_1)_{\mathbb{C}}H_1^{(-)}`),
         " (",
-        ref("iH_minus_is_real_symmetric"),
+        ref("def_S1_minus"),
         "). ",
         math(String.raw`i(K_1)_{\mathbb{C}} \in \mathbb{C}`),
         " is a scalar. From Step 3,",
@@ -19054,7 +19181,7 @@ U H_1^{(-)} U^{-1}
         String.raw`\begin{aligned}
 U S_1^{(-)} U^{-1}
 &= \bigl(U\,(i(K_1)_{\mathbb{C}}H_1^{(-)})\bigr)U^{-1}
-   \quad \left(\because\ \blkref{iH_minus_is_real_symmetric}\text{: }S_1^{(-)}:=i(K_1)_{\mathbb{C}}H_1^{(-)}\right) \\
+   \quad \left(\because\ \blkref{def_S1_minus}\right) \\
 &= \bigl((i(K_1)_{\mathbb{C}})(UH_1^{(-)})\bigr)U^{-1}
    \quad \left(\because\ \blkref{scalar_multiple_factors_out_of_right_factor}\right) \\
 &= (i(K_1)_{\mathbb{C}})\bigl((UH_1^{(-)})U^{-1}\bigr)
@@ -19064,7 +19191,7 @@ U S_1^{(-)} U^{-1}
 &= -\bigl((i(K_1)_{\mathbb{C}})H_1^{(-)}\bigr)
    \quad \left(\because\ \blkref{scalar_multiple_of_negated_matrix}\right) \\
 &= -\,S_1^{(-)}
-   \quad \left(\because\ \blkref{iH_minus_is_real_symmetric}\text{: }S_1^{(-)}:=i(K_1)_{\mathbb{C}}H_1^{(-)}\right)
+   \quad \left(\because\ \blkref{def_S1_minus}\right)
 \end{aligned}`,
       ),
     ],
@@ -19081,13 +19208,13 @@ U S_1^{(-)} U^{-1}
     statement: [
       paragraph([
         "For ",
-        math(String.raw`S_1^{(-)} := i(K_1)_{\mathbb{C}}H_1^{(-)}`),
+        math(String.raw`S_1^{(-)} = i(K_1)_{\mathbb{C}}H_1^{(-)}`),
         " of ",
-        ref("iH_minus_is_real_symmetric"),
+        ref("def_S1_minus"),
         " and ",
-        math(String.raw`S_2 := i(K_2^*)_{\mathbb{C}}H_2`),
+        math(String.raw`S_2 = i(K_2^*)_{\mathbb{C}}H_2`),
         " of ",
-        ref("iH_is_real_symmetric"),
+        ref("def_S2"),
         ", ",
         math(String.raw`V^{(-)} = \left(V_1^{(-)}\right)^{1/2}V_2\left(V_1^{(-)}\right)^{1/2}`),
         " of ",
@@ -19143,9 +19270,9 @@ U S_1^{(-)} U^{-1}
         ", ",
         ref("def_transfer_matrix_symbols"),
         ", ",
-        ref("iH_minus_is_real_symmetric"),
+        ref("def_S1_minus"),
         ", ",
-        ref("iH_is_real_symmetric"),
+        ref("def_S2"),
         ").",
       ]),
       displayMath(
@@ -19166,7 +19293,7 @@ U S_1^{(-)} U^{-1}
 &= \exp\!\left(\bigl(\tfrac12\bigr)_{\mathbb{C}}\Bigl(\bigl(i(K_1)_{\mathbb{C}}\bigr)H_1^{(-)}\Bigr)\right)
    \quad (\because \blkref{scalar_multiple_is_associative}\text{ (}m,n \to 2^{M_{\mathrm{col}}},\ a \to \bigl(\tfrac12\bigr)_{\mathbb{C}},\ b \to i(K_1)_{\mathbb{C}},\ A \to H_1^{(-)}\text{; from the right-hand side to the left-hand side)}) \\
 &= \exp\!\left(\bigl(\tfrac12\bigr)_{\mathbb{C}}S_1^{(-)}\right)
-   \quad (\because S_1^{(-)} = i(K_1)_{\mathbb{C}}H_1^{(-)}) \\
+   \quad (\because \blkref{def_S1_minus}\text{: }S_1^{(-)} = i(K_1)_{\mathbb{C}}H_1^{(-)}) \\
 &= \exp\!\left(\tfrac12 S_1^{(-)}\right)
    \quad (\because \text{the shorthand of the claim }\tfrac12 S_1^{(-)} = \bigl(\tfrac12\bigr)_{\mathbb{C}}S_1^{(-)})
 \end{aligned}`,
@@ -19181,7 +19308,7 @@ V_2
 &= \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\exp\!\left(i(K_2^*)_{\mathbb{C}}H_2\right)
    \quad (\because \blkref{V2_exponential_representation}\text{: its }K_2^*\in\mathbb{R}_{>0}\subset\mathbb{C}\text{ is via the inclusion of }\blkref{inclusion_rr_to_cc}\text{}) \\
 &= \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\exp(S_2)
-   \quad (\because S_2 = i(K_2^*)_{\mathbb{C}}H_2)
+   \quad (\because \blkref{def_S2}\text{: }S_2 = i(K_2^*)_{\mathbb{C}}H_2)
 \end{aligned}`,
       ),
       paragraph([
@@ -19259,6 +19386,13 @@ V^{(-)}
           math(String.raw`B' := \exp\!\left(-\tfrac12 S_1^{(-)}\right)`),
           " satisfies ",
           math(String.raw`B'B = I`),
+          " (",
+          math(String.raw`I`),
+          " is the identity matrix ",
+          math(String.raw`I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
+          " of ",
+          ref("def_identity_matrix"),
+          ")",
         ],
         [math(String.raw`A`), " is positive definite"],
       ]),
@@ -19304,13 +19438,70 @@ V^{(-)}
     conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの note_evenEigen_008_…_015_claim_V_is_positive_definite を、(+) の側の V_plus_is_positive_definite と同じ証明（def_V_plus → def_V_minus、def_V1_plus_square_root → def_V1_minus_square_root、S_1^{(+)} の実対称性 → iH_minus_is_real_symmetric）で書いた。S_2 と V_2 は (+) の側と共通である。"] },
   },
   {
+    id: "minus_sector_definition_R_minus",
+    kind: "definition",
+    title: { tex: String.raw`R^{(-)}\ \text{(definition)}` },
+    labels: ["def_R_minus"],
+    lean: ["Ising2D.VMinusExplicitInv"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        ". For ",
+        math(String.raw`S_1^{(-)}`),
+        " of ",
+        ref("def_S1_minus"),
+        ", ",
+        math(String.raw`S_2`),
+        " of ",
+        ref("def_S2"),
+        ", and ",
+        math(String.raw`(2s_2)^{-M_{\mathrm{col}}/2} \in \mathbb{R}`),
+        " of ",
+        ref("def_inverse_of_second_transfer_matrix_prefactor"),
+        ", we define",
+      ]),
+      displayMath(
+        String.raw`R^{(-)} := \bigl((2s_2)^{-M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\,
+\exp\!\left(-\tfrac12 S_1^{(-)}\right)\exp(-S_2)
+\exp\!\left(-\tfrac12 S_1^{(-)}\right)
+\in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`,
+      ),
+      paragraph([
+        "(where ",
+        math(String.raw`r_{\mathbb{C}}`),
+        " is the shorthand from ",
+        ref("inclusion_rr_to_cc"),
+        ", ",
+        math(String.raw`\tfrac12 S_1^{(-)}`),
+        " is the shorthand for ",
+        math(String.raw`\bigl(\tfrac12\bigr)_{\mathbb{C}}S_1^{(-)}`),
+        " (",
+        ref("def_matrix_scalar_multiple"),
+        "), ",
+        math(String.raw`-\tfrac12 S_1^{(-)} := -\bigl(\tfrac12 S_1^{(-)}\bigr)`),
+        " and ",
+        math(String.raw`-S_2`),
+        " are negations as in ",
+        ref("def_matrix_negation"),
+        ", and ",
+        math(String.raw`\exp`),
+        " is that of ",
+        ref("def_exp"),
+        ").",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 V_minus_is_invertible の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
     id: "minus_sector_claim_V_minus_is_invertible",
     kind: "claim",
     title: {
       tex: String.raw`V^{(-)} \text{ is invertible, and its two-sided inverse can be written explicitly}`,
     },
     labels: ["V_minus_is_invertible"],
-    lean: ["Ising2D.VMinus_isUnit_and_inv_eq", "Ising2D.VMinusExplicitInv", "Ising2D.VMinusExplicitInv_eq_smul", "Ising2D.VMinus_mul_explicitInv", "Ising2D.explicitInv_mul_VMinus"],
+    lean: ["Ising2D.VMinus_isUnit_and_inv_eq", "Ising2D.VMinusExplicitInv_eq_smul", "Ising2D.VMinus_mul_explicitInv", "Ising2D.explicitInv_mul_VMinus"],
     statement: [
       paragraph([
         "We use ",
@@ -19329,36 +19520,15 @@ V^{(-)}
         math(String.raw`R^{(-)}`),
         " below is a symbol different from this ",
         math(String.raw`R`),
-        "). For the representation of ",
+        "). For ",
+        math(String.raw`V^{(-)}`),
+        " in the representation of ",
         ref("V_minus_is_positive_definite"),
-        ", we set",
-      ]),
-      displayMath(
-        String.raw`R^{(-)} := \bigl((2s_2)^{-M_{\mathrm{col}}/2}\bigr)_{\mathbb{C}}\,
-\exp\!\left(-\tfrac12 S_1^{(-)}\right)\exp(-S_2)
-\exp\!\left(-\tfrac12 S_1^{(-)}\right)
-\in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`,
-      ),
-      paragraph([
-        "(where ",
-        math(String.raw`(2s_2)^{-M_{\mathrm{col}}/2} := \bigl((2s_2)^{M_{\mathrm{col}}/2}\bigr)^{-1} \in \mathbb{R}`),
-        " is the reciprocal in ",
-        math(String.raw`\mathbb{R}`),
-        " of the positive real number ",
-        math(String.raw`(2s_2)^{M_{\mathrm{col}}/2}`),
-        " of ",
-        ref("def_second_transfer_matrix_prefactor"),
-        ", ",
-        math(String.raw`r_{\mathbb{C}}`),
-        " is the shorthand from ",
-        ref("inclusion_rr_to_cc"),
-        ", and ",
-        math(String.raw`-\tfrac12 S_1^{(-)} := -\bigl(\tfrac12 S_1^{(-)}\bigr)`),
         " and ",
-        math(String.raw`-S_2`),
-        " are negations as in ",
-        ref("def_matrix_negation"),
-        "). Then the products on the two sides are",
+        math(String.raw`R^{(-)}`),
+        " of ",
+        ref("def_R_minus"),
+        ", the products on the two sides are",
       ]),
       displayMath(
         String.raw`V^{(-)}R^{(-)}=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})},
@@ -19448,9 +19618,11 @@ A_-A_+
         math(String.raw`a^{-1}=(2s_2)^{-M_{\mathrm{col}}/2} \in \mathbb{R}`),
         " in ",
         math(String.raw`\mathbb{R}`),
-        " (the equality is how ",
+        " (the equality is the definition of ",
         math(String.raw`(2s_2)^{-M_{\mathrm{col}}/2}`),
-        " was set in the claim). Since the scalar multiple of ",
+        " in ",
+        ref("def_inverse_of_second_transfer_matrix_prefactor"),
+        "). Since the scalar multiple of ",
         ref("def_matrix_scalar_multiple"),
         " takes its coefficient in ",
         math(String.raw`\mathbb{C}`),
@@ -19484,7 +19656,7 @@ A_-A_+
         String.raw`\begin{aligned}
 V^{(-)}R^{(-)}
 &=(a_{\mathbb{C}}((E_+A_+)E_+))((a^{-1})_{\mathbb{C}}((E_-A_-)E_-))
-&&(\because\ V^{(-)}\text{ and }R^{(-)}\text{: their representations})\\
+&&(\because\ V^{(-)}\text{: its representation, and }\blkref{def_R_minus})\\
 &=a_{\mathbb{C}}\bigl(((E_+A_+)E_+)((a^{-1})_{\mathbb{C}}((E_-A_-)E_-))\bigr)
 &&\left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\right)\\
 &=a_{\mathbb{C}}\bigl((a^{-1})_{\mathbb{C}}\bigl(((E_+A_+)E_+)((E_-A_-)E_-)\bigr)\bigr)
@@ -19524,7 +19696,7 @@ V^{(-)}R^{(-)}
         String.raw`\begin{aligned}
 R^{(-)}V^{(-)}
 &=((a^{-1})_{\mathbb{C}}((E_-A_-)E_-))(a_{\mathbb{C}}((E_+A_+)E_+))
-&&(\because\ R^{(-)}\text{ and }V^{(-)}\text{: their representations})\\
+&&(\because\ \blkref{def_R_minus}\text{ and }V^{(-)}\text{: its representation})\\
 &=(a^{-1})_{\mathbb{C}}\bigl(((E_-A_-)E_-)(a_{\mathbb{C}}((E_+A_+)E_+))\bigr)
 &&\left(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\right)\\
 &=(a^{-1})_{\mathbb{C}}\bigl(a_{\mathbb{C}}\bigl(((E_-A_-)E_-)((E_+A_+)E_+)\bigr)\bigr)
@@ -19696,10 +19868,12 @@ R^{(-)}V^{(-)}
         ref("power_of_two_in_integers_is_at_least_one"),
         ". We use ",
         math(String.raw`S_1 := S_1^{(-)}`),
+        " of ",
+        ref("def_S1_minus"),
         " and ",
         math(String.raw`S_2`),
         " of ",
-        ref("iH_is_real_symmetric"),
+        ref("def_S2"),
         ", and write ",
         math(String.raw`\tfrac12 S_1^{(-)}`),
         " in the representation of ",
@@ -19711,7 +19885,7 @@ R^{(-)}V^{(-)}
         "). The ",
         math(String.raw`-\tfrac12 S_1^{(-)} := -\bigl(\tfrac12 S_1^{(-)}\bigr)`),
         " of ",
-        ref("V_minus_is_invertible"),
+        ref("def_R_minus"),
         " is the negation ",
         math(String.raw`-H`),
         " (",
@@ -19729,7 +19903,7 @@ R^{(-)}V^{(-)}
         " (the ",
         math(String.raw`(2s_2)^{-M_{\mathrm{col}}/2}`),
         " of ",
-        ref("V_minus_is_invertible"),
+        ref("def_inverse_of_second_transfer_matrix_prefactor"),
         "). The square ",
         math(String.raw`a^2 \in \mathbb{R}`),
         " is the power of ",
@@ -19879,16 +20053,16 @@ R^{(-)}V^{(-)}
       paragraph([
         "Step 2 (",
         math(String.raw`\tau' = \tau`),
-        "). We use the invertible ",
+        "). We use ",
         math(String.raw`U \in \mathrm{Mat}(n,\mathbb{C})`),
-        " common to ",
-        ref("sign_flip_conjugation"),
-        " and ",
+        " of ",
+        ref("def_sign_flip_U"),
+        " (invertible by ",
         ref("sign_flip_conjugation_minus"),
-        ", and the conjugation map ",
+        "), and the conjugation map ",
         math(String.raw`T_U(A) := (UA)U^{-1}`),
         " of ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         ".",
       ]),
       displayMath(
@@ -19903,7 +20077,7 @@ R^{(-)}V^{(-)}
 &= \mathrm{tr}\Bigl(T_U\bigl(\exp(S_1)\exp(S_2)\bigr)\Bigr)
    &&(\because\ \blkref{conjugation_is_ring_homomorphism}\ \text{: multiplicativity}\ (B \to U,\ A \to \exp(S_1),\ C \to \exp(S_2))\ \text{from the right-hand side to the left-hand side}) \\
 &= \mathrm{tr}\Bigl(\bigl(U(\exp(S_1)\exp(S_2))\bigr)U^{-1}\Bigr)
-   &&(\because\ \blkref{mat_conj}\ \text{: the definition of}\ T_U\ \text{}) \\
+   &&(\because\ \blkref{def_matrix_conjugation}\ \text{: the definition of}\ T_U\ \text{}) \\
 &= \mathrm{tr}\Bigl(U\bigl((\exp(S_1)\exp(S_2))U^{-1}\bigr)\Bigr)
    &&(\because\ \blkref{mat_mult_associative}) \\
 &= \mathrm{tr}\bigl(\exp(S_1)\exp(S_2)\bigr)
@@ -20227,17 +20401,15 @@ V^{(-)}
     conversion: { status: "added", notes: [MOVED_FROM_INTEGER_NOTE + " ノートの note_evenEigen_009_…_017_claim_constant_c_value を、(+) の側の constant_c_value_even_sector と同じ証明（tr(V)・tr(V^{-1}) を τ・τ′ で表し、符号反転共役 U で τ′ = τ を示して c^2 = (a^2)_C を出し、tr(V^{(-)}) > 0 と tr(V̂') > 0 から符号を決める）で書いた。U による S_1^{(-)} の符号反転は sign_flip_conjugation_minus、S_2 の符号反転は sign_flip_conjugation を引く。証明は θ̃_μ・θ_μ の個別の値も ε̂_μ の符号も使わず、trace_of_hat_Vprime の t = Π_μ 2cosh(ε̂_μ/2) > 0 だけを使うので、e(0) の符号によらず、臨界点 e(0) = 0 でも通る。"] },
   },
   {
-    id: "minus_sector_theorem_eigenvalues_of_V_minus",
-    kind: "theorem",
-    standing: "mainTheorem",
-    title: { tex: String.raw`V^{(-)} \text{: eigenvalues}` },
-    labels: ["eigenvalues_of_V_minus"],
-    lean: ["Ising2D.HatFermiSetup.eigenvalues_VMinus", "Ising2D.HatFermiSetup.minusLambda_eq_explicit_sum", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_prefactor", "Ising2D.HatFermiSetup.minusLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.HatFermiSetup.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.HatFermiSetup.colVec_eq_Qproj_mul_of_zero", "Ising2D.HatFermiSetup.exists_minusLambda_eq_of_eigenvalue", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_setup"],
+    id: "minus_sector_definition_hat_Lambda_epsilon",
+    kind: "definition",
+    title: { tex: String.raw`\hat\Lambda_\epsilon` },
+    labels: ["def_hat_Lambda_epsilon"],
     statement: [
       paragraph([
         "For ",
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
-        " we set",
+        " we define",
       ]),
       displayMath(
         String.raw`\hat\Lambda_\epsilon := (2\sinh 2K_2)^{M_{\mathrm{col}}/2}
@@ -20246,18 +20418,43 @@ V^{(-)}
       ),
       paragraph([
         "(here ",
+        math(String.raw`(2\sinh 2K_2)^{M_{\mathrm{col}}/2} \in \mathbb{R}_{>0}`),
+        " is that of ",
+        ref("def_second_transfer_matrix_prefactor"),
+        ", and ",
         math(String.raw`\hat\varepsilon_\mu \in \mathbb{R}`),
         " is the signed value of ",
         ref("def_hat_Vprime"),
-        ", and at the zero mode ",
+        ", which at the zero mode ",
         math(String.raw`\mu = M_{\mathrm{col}}`),
-        " it is ",
+        " is ",
         math(String.raw`e(0)`),
-        "; ",
+        ").",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 eigenvalues_of_V_minus の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "minus_sector_theorem_eigenvalues_of_V_minus",
+    kind: "theorem",
+    standing: "mainTheorem",
+    title: { tex: String.raw`V^{(-)} \text{: eigenvalues}` },
+    labels: ["eigenvalues_of_V_minus"],
+    lean: ["Ising2D.HatFermiSetup.eigenvalues_VMinus", "Ising2D.HatFermiSetup.minusLambda_eq_explicit_sum", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_prefactor", "Ising2D.HatFermiSetup.minusLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.HatFermiSetup.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.HatFermiSetup.colVec_eq_Qproj_mul_of_zero", "Ising2D.HatFermiSetup.exists_minusLambda_eq_of_eigenvalue", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_setup"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
+        ". For ",
+        math(String.raw`\hat\Lambda_\epsilon \in \mathbb{R}`),
+        " of ",
+        ref("def_hat_Lambda_epsilon"),
+        " and ",
         math(String.raw`\hat{Q}_\epsilon`),
-        " is as in ",
-        ref("hat_joint_eigenspace_decomposition"),
-        "). Then",
+        " of ",
+        ref("def_hat_joint_eigenprojector"),
+        ", we have",
       ]),
       displayMath(
         String.raw`V^{(-)}\hat{Q}_\epsilon
@@ -20265,7 +20462,7 @@ V^{(-)}
 = \hat\Lambda_\epsilon \hat{Q}_\epsilon`,
       ),
       paragraph([
-        "holds (the result is the same whether we multiply from the left or from the right; the right-hand side is the matrix obtained by turning the real number ",
+        "(the result is the same whether we multiply from the left or from the right; the right-hand side is the matrix obtained by turning the real number ",
         math(String.raw`\hat\Lambda_\epsilon`),
         " into the element ",
         math(String.raw`(\hat\Lambda_\epsilon)_{\mathbb{C}}`),
@@ -20320,11 +20517,11 @@ V^{(-)}\hat{Q}_\epsilon
 &= \bigl((2s_2)^{M_{\mathrm{col}}/2}\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\hat{Q}_\epsilon
    &&(\because\ a\ \text{as set}) \\
 &= \Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)\Bigr)_{\mathbb{C}}\hat{Q}_\epsilon
-   &&(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{: definition of}\ \hat{g}(\epsilon)\ \text{}) \\
+   &&(\because\ \blkref{def_hat_g_epsilon}\ \text{: definition of}\ \hat{g}(\epsilon)\ \text{}) \\
 &= \Bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)\Bigr)_{\mathbb{C}}\hat{Q}_\epsilon
    &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ (i \to 2)\ \text{:}\ s_2 = \sinh 2K_2) \\
 &= (\hat\Lambda_\epsilon)_{\mathbb{C}}\hat{Q}_\epsilon
-   &&(\because\ \hat\Lambda_\epsilon\ \text{: definition})
+   &&(\because\ \blkref{def_hat_Lambda_epsilon}\ \text{: definition of}\ \hat\Lambda_\epsilon\ \text{})
 \end{aligned}`,
       ),
       displayMath(
@@ -20343,11 +20540,11 @@ V^{(-)}\hat{Q}_\epsilon
 &= \bigl((2s_2)^{M_{\mathrm{col}}/2}\exp(\hat{g}(\epsilon))\bigr)_{\mathbb{C}}\hat{Q}_\epsilon
    &&(\because\ a\ \text{as set}) \\
 &= \Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)\Bigr)_{\mathbb{C}}\hat{Q}_\epsilon
-   &&(\because\ \blkref{eigenvalues_of_hat_Vprime}\ \text{: definition of}\ \hat{g}(\epsilon)\ \text{}) \\
+   &&(\because\ \blkref{def_hat_g_epsilon}\ \text{: definition of}\ \hat{g}(\epsilon)\ \text{}) \\
 &= \Bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}} \hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac{1}{2}\right)\Bigr)\Bigr)_{\mathbb{C}}\hat{Q}_\epsilon
    &&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ (i \to 2)\ \text{:}\ s_2 = \sinh 2K_2) \\
 &= (\hat\Lambda_\epsilon)_{\mathbb{C}}\hat{Q}_\epsilon
-   &&(\because\ \hat\Lambda_\epsilon\ \text{: definition})
+   &&(\because\ \blkref{def_hat_Lambda_epsilon}\ \text{: definition of}\ \hat\Lambda_\epsilon\ \text{})
 \end{aligned}`,
       ),
       paragraph([

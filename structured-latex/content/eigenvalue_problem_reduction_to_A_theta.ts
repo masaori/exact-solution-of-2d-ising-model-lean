@@ -1310,23 +1310,12 @@ Y_\nu Y_\mu
     ],
     proof: [
       paragraph([
-        "本主張は行列環 ",
-        math(String.raw`\mathrm{Mat}(d,\mathbb{C})`),
-        " 上の主張であり、Lie 群・Lie 環の理論を使わずに証明できる。",
         ref("matrix_exp_conjugation"),
         " を ",
         math(String.raw`K:=\mathbb{C}`),
         "、",
         math(String.raw`n:=d`),
-        " として適用する。同ブロックは ",
-        ref("ad_binomial"),
-        "（純代数的な ad 展開公式）と ",
-        ref("real_exp_series_converges"),
-        "・",
-        ref("matrix_norm_submultiplicativity"),
-        "・",
-        ref("matrix_exp_series_converges"),
-        "（指数級数の絶対収束と行列ノルムの劣乗法性）だけから証明されており、Lie 群論には依存しない。",
+        " として適用する。",
       ]),
       paragraph([
         "Step 1: ",
@@ -1348,7 +1337,7 @@ Y_\nu Y_\mu
       ),
       paragraph([
         "Step 2: ",
-        ref("ad_binomial"),
+        ref("def_iterated_commutator"),
         " の再帰の定義 ",
         math(String.raw`\mathrm{ad}_X^{0}(Y)=Y`),
         "、",
@@ -1365,7 +1354,7 @@ Y_\nu Y_\mu
 &&\left(\because\ \mathrm{ad}_X\text{ の反復の定義}\right), \\
 \mathrm{ad}_X^{m}(Y)
 &= \underbrace{[X,[X,\dots,[X,Y]\dots]]}_{m}
-&&\left(\because\ m\in\mathbb{Z}_{\ge 0}\text{ について }\blkref{ad_binomial}\text{ の再帰を反復}\right)
+&&\left(\because\ m\in\mathbb{Z}_{\ge 0}\text{ について }\blkref{def_iterated_commutator}\text{ の再帰を反復}\right)
 \end{aligned}`,
       ),
       paragraph([
@@ -1394,15 +1383,7 @@ Y_\nu Y_\mu
 \end{aligned}`,
       ),
       paragraph([
-        "以上より主張のすべての等号が成り立つ。なお、本証明で非可算集合 ",
-        math(String.raw`\mathbb{R}/\mathbb{C}`),
-        " の解析（極限）を使うのは ",
-        ref("matrix_exp_conjugation"),
-        " の内部の収束議論だけであり、その根拠は ",
-        ref("matrix_completeness"),
-        "（",
-        math(String.raw`\mathbb{R}`),
-        " の完備性）である。",
+        "以上より主張のすべての等号が成り立つ。",
       ]),
     ],
     conversion: {
@@ -2601,263 +2582,6 @@ k
     },
   },
   {
-    id: "evensector_claim_half_integer_phase_periodicity",
-    kind: "claim",
-    title: { tex: String.raw`\tilde\theta_\mu \text{ の添字をずらした位相 } \exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C}) = \exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})` },
-    labels: ["half_integer_phase_periodicity"],
-    lean: ["Ising2D.checkPhase_period_for_checkZY", "Ising2D.thetaTilde_period_for_checkZY"],
-    statement: [
-      paragraph([
-        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
-        "、",
-        math(String.raw`\mu\in\mathbb Z`),
-        "、",
-        math(String.raw`j\in\mathbb Z`),
-        " とする。",
-        ref("def_theta_tilde"),
-        " の ",
-        math(String.raw`\tilde\theta_\mu\in\mathbb R`),
-        " と像の記号 ",
-        math(String.raw`a_{\mathbb R}`),
-        "（",
-        math(String.raw`a\in\mathbb Z`),
-        "）、",
-        ref("inclusion_rr_to_cc"),
-        " の ",
-        math(String.raw`r_{\mathbb C}`),
-        "（",
-        math(String.raw`r\in\mathbb R`),
-        "）を用いる。主張の ",
-        math(String.raw`-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C},\ -i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}`),
-        " は、",
-        math(String.raw`-i := (-1_{\mathbb C})\,i`),
-        "（",
-        ref("multiply_by_minus_one"),
-        "）を掛けた ",
-        math(String.raw`(-i)\,(\cdot)_{\mathbb C}`),
-        " の意味である（",
-        ref("def_half_integer_checkZ"),
-        "・",
-        ref("def_half_integer_checkY"),
-        " の係数と同じ読み）。このとき",
-      ]),
-      displayMath(String.raw`\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C}) = \exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})`),
-      paragraph([
-        "が成り立つ。証明は全実数上の ",
-        math(String.raw`\cos,\sin`),
-        " の ",
-        math(String.raw`2\pi`),
-        " 周期性（",
-        math(String.raw`x\in\mathbb R`),
-        "、",
-        math(String.raw`n\in\mathbb Z`),
-        " について ",
-        math(String.raw`\cos(x+2\pi n_{\mathbb R})=\cos x`),
-        "、",
-        math(String.raw`\sin(x+2\pi n_{\mathbb R})=\sin x`),
-        "）を使う。全実数への拡張は ",
-        ref("euler_formula_cos_sin"),
-        " の前置きのとおり未整備なので、この主張はその拡張を前提とする。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "添字をずらした角度を求める。",
-        ref("def_theta_tilde"),
-        " より ",
-        math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}`),
-        " である。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\tilde\theta_{\mu+M_{\mathrm{col}}}
-&=\frac{2\pi\left((\mu+M_{\mathrm{col}})_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \tilde\theta\text{ の定義を }\mu+M_{\mathrm{col}}\in\mathbb Z\text{ で。}\blkref{def_theta_tilde}\bigr)\\
-&=\frac{2\pi\left((\mu_{\mathbb R}+(M_{\mathrm{col}})_{\mathbb R})-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a \to \mu,\ b \to M_{\mathrm{col}})\bigr)\\
-&=\frac{2\pi\left(\left((M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の加法の交換律}\bigr)\\
-&=\frac{2\pi\left(\left((M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R}\right)+\left(-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\bigr)\\
-&=\frac{2\pi\left((M_{\mathrm{col}})_{\mathbb R}+\left(\mu_{\mathbb R}+\left(-\tfrac12\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の加法の結合律}\bigr)\\
-&=\frac{2\pi\left((M_{\mathrm{col}})_{\mathbb R}+\left(\mu_{\mathbb R}-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\text{ を右辺から左辺へ}\bigr)\\
-&=\frac{2\pi\left(\left(\mu_{\mathbb R}-\tfrac12\right)+(M_{\mathrm{col}})_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の加法の交換律}\bigr)\\
-&=\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)+2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の分配法則}\bigr)\\
-&=\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}+\frac{2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ を分母とする分数の和}\bigr)\\
-&=\tilde\theta_\mu+\frac{2\pi(M_{\mathrm{col}})_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \tilde\theta_\mu\text{ の定義。}\blkref{def_theta_tilde}\bigr)\\
-&=\tilde\theta_\mu+2\pi
-&&\bigl(\because\ (M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ による約分}\bigr)
-\end{aligned}`),
-      paragraph(["これに ", math(String.raw`j_{\mathbb R}`), " を掛けると"]),
-      displayMath(String.raw`\begin{aligned}
-j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
-&=j_{\mathbb R}\left(\tilde\theta_\mu+2\pi\right)
-&&\bigl(\because\ \text{上の鎖}\bigr)\\
-&=j_{\mathbb R}\tilde\theta_\mu+j_{\mathbb R}\cdot2\pi
-&&\bigl(\because\ \mathbb R\text{ の分配法則}\bigr)\\
-&=j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}
-&&\bigl(\because\ \mathbb R\text{ の積の交換律}\bigr)
-\end{aligned}`),
-      paragraph(["となる。これを使って、主張の左辺から"]),
-      displayMath(
-        String.raw`\begin{aligned}
-\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})
-&=\exp\bigl(-\bigl(i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C}\bigr)\bigr)
-&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z\to(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})\bigr) \\
-&=(\cos(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}))_{\mathbb C}
-&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\text{ を }\theta=j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}\text{ で}\bigr) \\
-&=(\cos(j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}))_{\mathbb C}
-&&\bigl(\because\ \text{上の鎖を 2 箇所へ同時代入}\bigr) \\
-&=(\cos(j_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_\mu+2\pi j_{\mathbb R}))_{\mathbb C}
-&&\bigl(\because\ j\in\mathbb Z\text{ と }\cos\text{ の }2\pi\text{ 周期性}\ (x\to j_{\mathbb R}\tilde\theta_\mu,\ n\to j)\bigr) \\
-&=(\cos(j_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}-i(\sin(j_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}
-&&\bigl(\because\ j\in\mathbb Z\text{ と }\sin\text{ の }2\pi\text{ 周期性}\ (x\to j_{\mathbb R}\tilde\theta_\mu,\ n\to j)\bigr) \\
-&=\exp\bigl(-\bigl(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\bigr)\bigr)
-&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\text{ を }\theta=j_{\mathbb R}\tilde\theta_\mu\text{ で（右辺から左辺へ）}\bigr) \\
-&=\exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
-&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z\to(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})\text{ を右辺から左辺へ}\bigr)
-\end{aligned}`,
-      ),
-      paragraph(["となる。"]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-02（全証明の SageMath 検算）: half_integer_checkZ_periodicity と half_integer_checkY_periodicity の証明が同じ二つの鎖（添字をずらした角度と係数の一致）を重複して持っていたので、係数の一致を一つの主張に切り出した。",
-        "2026-11-09（Lean の通しの証明）: 主張の -i(·)_C の読みが書かれていなかった。def_half_integer_checkZ・def_half_integer_checkY の係数と同じ (-i)(·)_C の読みを主張に書き、exp_of_negative_i_real_as_cos_minus_i_sin（-iθ_C は -(iθ_C)）を当てる 1 行目の前と末尾の行の後に negative_i_times_complex_is_negation_of_i_times の行を 1 行ずつ足した（4 等号 → 6 等号）。ほかの行は変えていない。",
-        "2026-11-10（Lean の通しの証明）: 1 行に 2 つの事実を当てていた 2 行を割った。角度の鎖の「ℝ の加法の結合律と交換律」を、交換律・差の定義（def_real_difference）・結合律・差の定義（右辺から左辺へ）・交換律の 5 行に（7 等号 → 11 等号）、主鎖の「cos,sin の 2π 周期性を 2 箇所へ同時適用」を、cos の周期性と sin の周期性の 2 行に（6 等号 → 7 等号）した。主張の中身は不変。",
-        "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49b2)。ℤ 全体で和を保つ主張の件）: 準備の鎖の 2 行目の名前だけの根拠「ι_{ℤ→ℝ} は和を保つ」を、新しく足した inclusion_zz_to_rr_preserves_sum（a → μ、b → M_col。μ ∈ ℤ は符号が決まっていない）の参照にした。主張・鎖・段数は不変。Lean の thetaTilde_period_for_checkZY の対応する段の Int.cast_add を Ising2D.inclusion_zz_to_rr_preserves_sum に替えた。",
-      ],
-    },
-  },
-  {
-    id: "evensector_003_claim_half_integer_checkZ_periodicity",
-    kind: "claim",
-    origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 5 },
-    title: { tex: String.raw`\check{Z}_\mu \text{ の添字周期性 } \check{Z}_{\mu+M_{\mathrm{col}}} = \check{Z}_\mu` },
-    labels: ["half_integer_checkZ_periodicity"],
-    lean: ["Ising2D.checkZ_period"],
-    statement: [
-      paragraph([
-        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
-        "、",
-        math(String.raw`\mu\in\mathbb Z`),
-        " とする。",
-        ref("def_theta_tilde"),
-        " の ",
-        math(String.raw`\tilde\theta_\mu`),
-        " と、",
-        ref("def_half_integer_checkZ"),
-        " の Fourier 行列について、",
-        math(String.raw`\check{Z}_{\mu+M_{\mathrm{col}}} = \check{Z}_\mu`),
-        " が成り立つ。この主張は ",
-        ref("half_integer_phase_periodicity"),
-        " を通じて、全実数上の ",
-        math(String.raw`\cos,\sin`),
-        " の ",
-        math(String.raw`2\pi`),
-        " 周期性（未整備）を前提とする。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        math(String.raw`j\in\{1,\dots,(M_{\mathrm{col}})_{\mathbb N}\}`),
-        " について ",
-        math(String.raw`j_{\mathbb Z}\in\mathbb Z`),
-        " であり、",
-        ref("def_theta_tilde"),
-        " の記号で ",
-        math(String.raw`(j_{\mathbb Z})_{\mathbb R}=j_{\mathbb R}`),
-        " である。主張の左辺から",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\check{Z}_{\mu+M_{\mathrm{col}}}
-&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})Z_{j_{\mathbb Z}}
-&&\left(\because\ \blkref{def_half_integer_checkZ}\text{ を }\mu+M_{\mathrm{col}}\in\mathbb Z\text{ で}\right)\\
-&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu})_{\mathbb C})Z_{j_{\mathbb Z}}
-&&\left(\because\ \blkref{half_integer_phase_periodicity}\text{ を整数 }j_{\mathbb Z}\text{ で全項へ同時適用}\right)\\
-&=\check{Z}_{\mu}
-&&\left(\because\ \blkref{def_half_integer_checkZ}\text{ を }\mu\text{ で}\right)
-\end{aligned}`,
-      ),
-      paragraph(["となる。"]),
-    ],
-    conversion: {
-      status: "converted",
-      notes: [
-        "旧複合ラベル def_half_integer_modes の (2) から、半整数運動量 Fourier Z 行列の添字周期性だけを独立した主張へ分離した。",
-        "2026-11-02（全証明の SageMath 検算）: 係数の一致の二つの鎖を half_integer_phase_periodicity へ切り出し、ここではそれを引く。",
-      ],
-    },
-  },
-  {
-    id: "evensector_003_claim_half_integer_checkY_periodicity",
-    kind: "claim",
-    origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 5 },
-    title: { tex: String.raw`\check{Y}_\mu \text{ の添字周期性 } \check{Y}_{\mu+M_{\mathrm{col}}} = \check{Y}_\mu` },
-    labels: ["half_integer_checkY_periodicity"],
-    lean: ["Ising2D.checkY_period"],
-    statement: [
-      paragraph([
-        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
-        "、",
-        math(String.raw`\mu\in\mathbb Z`),
-        " とする。",
-        ref("def_theta_tilde"),
-        " の ",
-        math(String.raw`\tilde\theta_\mu`),
-        " と、",
-        ref("def_half_integer_checkY"),
-        " の Fourier 行列について、",
-        math(String.raw`\check{Y}_{\mu+M_{\mathrm{col}}} = \check{Y}_\mu`),
-        " が成り立つ。この主張は ",
-        ref("half_integer_phase_periodicity"),
-        " を通じて、全実数上の ",
-        math(String.raw`\cos,\sin`),
-        " の ",
-        math(String.raw`2\pi`),
-        " 周期性（未整備）を前提とする。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        math(String.raw`j\in\{1,\dots,(M_{\mathrm{col}})_{\mathbb N}\}`),
-        " について ",
-        math(String.raw`j_{\mathbb Z}\in\mathbb Z`),
-        " であり、",
-        ref("def_theta_tilde"),
-        " の記号で ",
-        math(String.raw`(j_{\mathbb Z})_{\mathbb R}=j_{\mathbb R}`),
-        " である。主張の左辺から",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\check{Y}_{\mu+M_{\mathrm{col}}}
-&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}})_{\mathbb C})Y_{j_{\mathbb Z}}
-&&\left(\because\ \blkref{def_half_integer_checkY}\text{ を }\mu+M_{\mathrm{col}}\in\mathbb Z\text{ で}\right)\\
-&=\sum_{j=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(-i(j_{\mathbb R}\tilde\theta_{\mu})_{\mathbb C})Y_{j_{\mathbb Z}}
-&&\left(\because\ \blkref{half_integer_phase_periodicity}\text{ を整数 }j_{\mathbb Z}\text{ で全項へ同時適用}\right)\\
-&=\check{Y}_{\mu}
-&&\left(\because\ \blkref{def_half_integer_checkY}\text{ を }\mu\text{ で}\right)
-\end{aligned}`,
-      ),
-      paragraph(["となる。"]),
-    ],
-    conversion: {
-      status: "converted",
-      notes: [
-        "旧複合ラベル def_half_integer_modes の (2) から、半整数運動量 Fourier Y 行列の添字周期性だけを独立した主張へ分離した。",
-        "2026-11-02（全証明の SageMath 検算）: 係数の一致の二つの鎖を half_integer_phase_periodicity へ切り出し、ここではそれを引く。",
-      ],
-    },
-  },
-  {
     id: "evensector_003a_definition_check_index_set",
     kind: "definition",
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 6 },
@@ -2884,67 +2608,14 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
       paragraph([
         "**以降の主張は、とくに断らない限り ",
         math(String.raw`\mu, \nu \in \check{\mathcal{M}}`),
-        " について述べる。** この章で ",
-        math(String.raw`\mu \in \mathbb{Z}`),
-        " 全体について定める記号は、",
-        ref("def_delta_M"),
-        " の ",
-        math(String.raw`\delta^{(M_{\mathrm{col}})}_{(\mu,\nu)}`),
-        "（",
-        math(String.raw`\mu, \nu \in \mathbb{Z}`),
-        "）、",
-        ref("def_theta_tilde"),
-        " の ",
-        math(String.raw`\tilde\theta_\mu`),
-        "、",
-        ref("def_half_integer_checkZ"),
-        " の ",
-        math(String.raw`\check Z_\mu`),
-        "、",
-        ref("def_half_integer_checkY"),
-        " の ",
-        math(String.raw`\check Y_\mu`),
-        " である。この章で添字の周期性を述べる主張は ",
-        ref("half_integer_checkZ_periodicity"),
-        " と ",
-        ref("half_integer_checkY_periodicity"),
-        " である。これらは、計算の途中で ",
-        math(String.raw`\check{\mathcal{M}}`),
-        " の外に現れた添字を ",
-        math(String.raw`\check{\mathcal{M}}`),
-        " の中へ引き戻すための橋渡しなので、",
-        math(String.raw`\mathbb{Z}`),
-        " で述べる必要がある。",
+        " について述べる。**",
       ]),
-      paragraph(["次の 5 つの性質を後で繰り返し使う。"]),
+      paragraph(["次の性質を後で繰り返し使う。"]),
       list([
-        [
-          math(
-            String.raw`\text{(1) 相異なる } M_{\mathrm{col}} \text{ 個の運動量：}\quad
-\mu, \nu \in \check{\mathcal{M}},\ \mu \neq \nu \implies \tilde\theta_\mu \neq \tilde\theta_\nu,
-\qquad 0 < \tilde\theta_\mu < 2\pi`,
-          ),
-        ],
         [
           math(
             String.raw`\text{(2) 共役添字の閉性：}\quad \mu \in \check{\mathcal{M}} \implies M_{\mathrm{col}}+1-\mu \in \check{\mathcal{M}}`,
           ),
-        ],
-        [
-          math(
-            String.raw`\text{(3) 共役添字の言い換え：}\quad \left(M_{\mathrm{col}}+1-\mu\right) - \left(1-\mu\right) = M_{\mathrm{col}},
-\quad \text{すなわち } 1-\mu \equiv M_{\mathrm{col}}+1-\mu \pmod M_{\mathrm{col}}`,
-          ),
-        ],
-        [
-          math(
-            String.raw`\text{(4) 自己共役点：}\quad
-\mu \in \check{\mathcal{M}},\ M_{\mathrm{col}}+1-\mu = \mu
-\iff M_{\mathrm{col}} \text{ が奇数かつ } \mu = \tfrac{M_{\mathrm{col}}+1}{2}`,
-          ),
-          "。このとき ",
-          math(String.raw`\tilde\theta_\mu = \pi`),
-          "。",
         ],
         [
           math(
@@ -2965,96 +2636,8 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
           "）。",
         ],
       ]),
-      paragraph([
-        "(5) は、",
-        math(String.raw`\check{\mathcal{M}}`),
-        " へ範囲を絞ったことで**合同式が消える**ことを述べている。このため、以降の主張で対 ",
-        math(String.raw`(\mu,\ M_{\mathrm{col}}+1-\mu)`),
-        " を指定するのに合同式は要らない。",
-      ]),
     ],
     proof: [
-      paragraph([
-        "(1) ",
-        ref("def_theta_tilde"),
-        " より ",
-        math(String.raw`\tilde\theta_\mu = \dfrac{2\pi\left(\mu-\frac12\right)}{M_{\mathrm{col}}}`),
-        " である。",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\tilde\theta_\nu - \tilde\theta_\mu
-&= \frac{2\pi\left(\nu-\frac12\right)}{M_{\mathrm{col}}} - \frac{2\pi\left(\mu-\frac12\right)}{M_{\mathrm{col}}}
-&&\bigl(\because \blkref{def_theta_tilde}\text{ の } \tilde\theta \text{ の定義}\bigr) \\
-&= \frac{2\pi}{M_{\mathrm{col}}}\left(\nu - \mu\right)
-&&\bigl(\because \text{通分と分配法則}\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "である。",
-        ref("pi_is_positive"),
-        " の ",
-        math(String.raw`0 < \pi`),
-        " と ",
-        math(String.raw`0 < 2`),
-        " から、",
-        math(String.raw`\mathbb{R}`),
-        " で正の数どうしの積は正（",
-        math(String.raw`\mathbb{R}`),
-        " は順序体 ",
-        ref("set_and_algebra_notation"),
-        "）なので ",
-        math(String.raw`0 < 2\pi`),
-        " である。",
-        math(String.raw`M_{\mathrm{col}} \geq 2 > 0`),
-        " と、",
-        math(String.raw`\mathbb{R}`),
-        " で正の数の逆数は正（同じく順序体）であることから ",
-        math(String.raw`0 < \frac{1}{M_{\mathrm{col}}}`),
-        "、これと ",
-        math(String.raw`0 < 2\pi`),
-        " の積で ",
-        math(String.raw`\frac{2\pi}{M_{\mathrm{col}}} > 0`),
-        " なので、",
-        math(String.raw`\mu \neq \nu`),
-        " なら ",
-        math(String.raw`\tilde\theta_\mu \neq \tilde\theta_\nu`),
-        "。また同じ式は ",
-        math(String.raw`\mu \mapsto \tilde\theta_\mu`),
-        " が狭義単調増加であることを与えるので、",
-        math(String.raw`1 \leq \mu \leq M_{\mathrm{col}}`),
-        " では",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\tilde\theta_1
-&=\frac{2\pi\left(1-\frac12\right)}{M_{\mathrm{col}}}
-&&\left(\because\ \blkref{def_theta_tilde}\text{ の }\tilde\theta\text{ の定義}\right)\\
-&=\frac{\pi}{M_{\mathrm{col}}}
-&&\left(\because\ \mathbb R\text{ の四則}\right)\\
-&\leq\tilde\theta_\mu
-&&\left(\because\ 1\leq\mu\text{ と }\mu\mapsto\tilde\theta_\mu\text{ の単調増加}\right)\\
-&\leq\tilde\theta_{M_{\mathrm{col}}}
-&&\left(\because\ \mu\leq M_{\mathrm{col}}\text{ と }\mu\mapsto\tilde\theta_\mu\text{ の単調増加}\right)\\
-&=\frac{2\pi\left(M_{\mathrm{col}}-\frac12\right)}{M_{\mathrm{col}}}
-&&\left(\because\ \blkref{def_theta_tilde}\text{ の }\tilde\theta\text{ の定義}\right)\\
-&=2\pi-\frac{\pi}{M_{\mathrm{col}}}
-&&\left(\because\ \mathbb R\text{ の四則}\right)
-\end{aligned}`,
-      ),
-      paragraph([
-        "であり、",
-        math(String.raw`0 < \pi`),
-        " と上の ",
-        math(String.raw`0 < \frac{1}{M_{\mathrm{col}}}`),
-        " の積で ",
-        math(String.raw`0 < \frac{\pi}{M_{\mathrm{col}}}`),
-        " かつ ",
-        math(String.raw`2\pi - \frac{\pi}{M_{\mathrm{col}}} < 2\pi`),
-        " なので ",
-        math(String.raw`0 < \tilde\theta_\mu < 2\pi`),
-        "。",
-      ]),
       paragraph([
         "(2) ",
         math(String.raw`1 \leq \mu \leq M_{\mathrm{col}}`),
@@ -3072,55 +2655,6 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
         math(String.raw`M_{\mathrm{col}}+1-\mu \in \check{\mathcal{M}}`),
         "。",
       ]),
-      paragraph([
-        "(3) ",
-        math(String.raw`(M_{\mathrm{col}}+1-\mu) - (1-\mu) = M_{\mathrm{col}}`),
-        " は展開するだけである。",
-        ref("def_delta_M"),
-        " の合同の意味により、差が ",
-        math(String.raw`M_{\mathrm{col}}`),
-        " の倍数であることが ",
-        math(String.raw`1-\mu \equiv M_{\mathrm{col}}+1-\mu \pmod M_{\mathrm{col}}`),
-        " である。",
-      ]),
-      paragraph([
-        "(4) ",
-        math(String.raw`M_{\mathrm{col}}+1-\mu = \mu`),
-        " は ",
-        math(String.raw`M_{\mathrm{col}}+1 = 2\mu`),
-        " と同値であり、これは ",
-        math(String.raw`\mu = \frac{M_{\mathrm{col}}+1}{2}`),
-        " と同値である。",
-        math(String.raw`\mu \in \mathbb{Z}`),
-        " なので ",
-        math(String.raw`M_{\mathrm{col}}+1`),
-        " は偶数、すなわち ",
-        math(String.raw`M_{\mathrm{col}}`),
-        " は奇数でなければならない。逆に ",
-        math(String.raw`M_{\mathrm{col}}`),
-        " が奇数なら ",
-        math(String.raw`\frac{M_{\mathrm{col}}+1}{2} \in \mathbb{Z}`),
-        " であり、",
-        math(String.raw`M_{\mathrm{col}} \geq 2`),
-        " と併せて ",
-        math(String.raw`1 \leq \frac{M_{\mathrm{col}}+1}{2} \leq M_{\mathrm{col}}`),
-        "（右の不等式は ",
-        math(String.raw`M_{\mathrm{col}}+1 \leq 2M_{\mathrm{col}} \iff 1 \leq M_{\mathrm{col}}`),
-        "）なので ",
-        math(String.raw`\frac{M_{\mathrm{col}}+1}{2} \in \check{\mathcal{M}}`),
-        "。このとき",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\tilde\theta_{\frac{M_{\mathrm{col}}+1}{2}}
-&= \frac{2\pi\left(\frac{M_{\mathrm{col}}+1}{2}-\frac12\right)}{M_{\mathrm{col}}}
-&&\bigl(\because \blkref{def_theta_tilde}\text{ の } \tilde\theta \text{ の定義}\bigr) \\
-&= \frac{2\pi\cdot\frac{M_{\mathrm{col}}}{2}}{M_{\mathrm{col}}}
-&&\bigl(\because \tfrac{M_{\mathrm{col}}+1}{2}-\tfrac12 = \tfrac{M_{\mathrm{col}}}{2}\bigr) \\
-&= \pi
-&&\bigl(\because \text{約分}\bigr)
-\end{aligned}`,
-      ),
       paragraph([
         "(5) ",
         math(String.raw`(\Leftarrow)`),
@@ -3194,6 +2728,7 @@ j_{\mathbb R}\tilde\theta_{\mu+M_{\mathrm{col}}}
         "𝓜̌ = {1,…,M} はこれ以上減らせない: θ~_μ (μ = 1..M) は (0,2π) 内の相異なる M 個であり ((1))、共役 μ ↦ M+1−μ について閉じている ((2))。008 章の 𝓜 = {−M,…,−1,1,…,M} が μ ↦ −μ について閉じていたのと同じ構造である。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認）: (1) の 2π/M_col > 0 と 0 < π/M_col を、pi_is_positive の 0 < π から正の数どうしの積と正の数の逆数は正（ℝ は順序体 set_and_algebra_notation）の段を書いて導く形にした。値と主張は不変。",
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",
+        "2026-12-13: どのブロックも使わない (1)（相異なる M_col 個の運動量と 0 < θ̃_μ < 2π）・(3)（共役添字の言い換え）・(4)（自己共役点）とその証明の段、(5) の言い換えの文を、参照用ノート note_evensector_003a_definition_check_index_set_unused_items へ移した。ほかの主張の紹介の文（μ ∈ ℤ 全体で定める記号と添字の周期性の主張の紹介）を、参照用ノート note_evensector_003a_definition_check_index_set_non_ground_citation へ移した。(2)(5) の番号は変えていない。",
       ],
     },
   },
@@ -3998,13 +3533,7 @@ A\!\left(\tilde\theta_\mu\right) = B_1\!\left(\tilde\theta_\mu\right) B_2 B_1\!\
         ref("def_half_integer_checkY"),
         " は ",
         math(String.raw`\mu \in \mathbb{Z}`),
-        " について定義されているが、",
-        ref("half_integer_checkZ_periodicity"),
-        " の添字周期性 ",
-        math(String.raw`\check{Z}_{\mu+M_{\mathrm{col}}} = \check{Z}_\mu`),
-        " により本質的に相異なる添字は ",
-        math(String.raw`M_{\mathrm{col}}`),
-        " 個である。**以下の主張はすべて ",
+        " について定義されているが、**以下の主張はすべて ",
         ref("def_check_index_set"),
         " の ",
         math(String.raw`\mu \in \check{\mathcal{M}} = \{1,\dots,M_{\mathrm{col}}\}`),
@@ -4106,6 +3635,82 @@ h\left(V_1^{(+)}\right)^{1/2}
     conversion: { status: "added" },
   },
   {
+    id: "evensectorT_definition_second_transfer_matrix_prefactor_abbreviation",
+    kind: "definition",
+    title: { tex: String.raw`V_2 \text{ の係数の略記 } a` },
+    labels: ["def_second_transfer_matrix_prefactor_abbreviation"],
+    statement: [
+      paragraph([
+        math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`),
+        " とする。",
+        ref("def_second_transfer_matrix_prefactor"),
+        " の ",
+        math(String.raw`(2\sinh 2K_2)^{M_{\mathrm{col}}/2}\in\mathbb{R}_{>0}`),
+        " を、",
+        ref("def_indexed_hyperbolic_abbreviations"),
+        " の ",
+        math(String.raw`s_2=\sinh 2K_2`),
+        " を用いて",
+      ]),
+      displayMath(String.raw`a:=(2s_2)^{M_{\mathrm{col}}/2}\in\mathbb{R}_{>0}`),
+      paragraph(["と書く。"]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 V2_invertible の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "evensectorT_definition_exponent_of_second_transfer_matrix",
+    kind: "definition",
+    title: { tex: String.raw`V_2 \text{ の指数の肩 } Y` },
+    labels: ["def_exponent_of_second_transfer_matrix"],
+    statement: [
+      paragraph([
+        math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`),
+        " とし、",
+        ref("def_invertible_elements_of_R"),
+        " の ",
+        math(String.raw`M`),
+        " を ",
+        math(String.raw`M_{\mathrm{col}}`),
+        " に取った ",
+        math(String.raw`R=\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " を用いる。",
+        ref("def_transfer_matrix_symbols"),
+        " で定めた ",
+        math(String.raw`K_2^*\in\mathbb{R}_{>0}`),
+        "、",
+        ref("def_H2"),
+        " の ",
+        math(String.raw`H_2\in R`),
+        "、",
+        ref("def_imaginary_unit"),
+        " の虚数単位 ",
+        math(String.raw`i\in\mathbb{C}`),
+        " を用い、",
+        math(String.raw`(K_2^*)_{\mathbb{C}}\in\mathbb{C}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " による像とする。",
+      ]),
+      displayMath(String.raw`Y:=\bigl(i(K_2^*)_{\mathbb{C}}\bigr)H_2\in R`),
+      paragraph([
+        "と定める（スカラー倍は ",
+        ref("def_matrix_scalar_multiple"),
+        "）。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 V2_invertible の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "evensectorT_claim_V2_invertible",
     kind: "claim",
     origin: { path: "structured-latex/content/014_even_sector_T_action.ts", ordinal: 3 },
@@ -4127,32 +3732,21 @@ h\left(V_1^{(+)}\right)^{1/2}
         ref("def_transfer_matrix_symbols"),
         " で定めた ",
         math(String.raw`V_2\in R`),
-        " と ",
-        math(String.raw`K_2^*\in\mathbb{R}_{>0}`),
         "、",
-        ref("def_H2"),
+        ref("def_second_transfer_matrix_prefactor_abbreviation"),
         " の ",
-        math(String.raw`H_2\in R`),
-        "、",
-        ref("def_second_transfer_matrix_prefactor"),
-        " の ",
-        math(String.raw`a:=(2s_2)^{M_{\mathrm{col}}/2}\in\mathbb{R}_{>0}`),
-        "（",
-        math(String.raw`s_2`),
-        " は ",
-        ref("def_indexed_hyperbolic_abbreviations"),
-        "）",
+        math(String.raw`a\in\mathbb{R}_{>0}`),
         " とその逆数 ",
         math(String.raw`a^{-1}\in\mathbb{R}`),
         " を用い、",
-        math(String.raw`(K_2^*)_{\mathbb{C}}, (a^{-1})_{\mathbb{C}}\in\mathbb{C}`),
+        math(String.raw`(a^{-1})_{\mathbb{C}}\in\mathbb{C}`),
         " は ",
         ref("inclusion_rr_to_cc"),
         " による像、",
-        math(String.raw`Y:=\bigl(i(K_2^*)_{\mathbb{C}}\bigr)H_2\in R`),
-        "（スカラー倍は ",
-        ref("def_matrix_scalar_multiple"),
-        "、",
+        math(String.raw`Y\in R`),
+        " は ",
+        ref("def_exponent_of_second_transfer_matrix"),
+        " のもの（",
         math(String.raw`-Y`),
         " は ",
         ref("def_matrix_negation"),
@@ -4169,7 +3763,8 @@ h\left(V_1^{(+)}\right)^{1/2}
     ],
     proof: [
       paragraph([
-        "主張の ",
+        ref("def_exponent_of_second_transfer_matrix"),
+        " の ",
         math(String.raw`Y`),
         " を使う（",
         ref("V2_exponential_representation"),
@@ -4183,7 +3778,9 @@ h\left(V_1^{(+)}\right)^{1/2}
         math(String.raw`(K_2^*)_{\mathbb{C}}`),
         " と下の ",
         math(String.raw`a_{\mathbb{C}}`),
-        " である）。主張の ",
+        " である）。",
+        ref("def_second_transfer_matrix_prefactor_abbreviation"),
+        " の ",
         math(String.raw`a`),
         " について",
       ]),
@@ -4238,9 +3835,9 @@ V_2h
 &=\Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\left(iK_2^*H_2\right)\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{V2_exponential_representation}\bigr)\\
 &=\Bigl(a_{\mathbb{C}}\exp\!\left(iK_2^*H_2\right)\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ a\ \text{の置き方}\ (\text{係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ a_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_second_transfer_matrix_prefactor_abbreviation}\ \text{の}\ a\ \text{の定め方}\ (\text{係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ a_{\mathbb{C}})\bigr)\\
 &=\bigl(a_{\mathbb{C}}\exp(Y)\bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ Y\ \text{の置き方}\ (K_2^*\ \text{は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ (K_2^*)_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_exponent_of_second_transfer_matrix}\ \text{の}\ Y\ \text{の定め方}\ (K_2^*\ \text{は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ (K_2^*)_{\mathbb{C}})\bigr)\\
 &=a_{\mathbb{C}}\Bigl(\exp(Y)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\Bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\bigr)\\
 &=a_{\mathbb{C}}\Bigl((a^{-1})_{\mathbb{C}}\bigl(\exp(Y)\exp(-Y)\bigr)\Bigr)
@@ -4265,9 +3862,9 @@ hV_2
 &=\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\left(iK_2^*H_2\right)\Bigr)
 &&\bigl(\because\ \blkref{V2_exponential_representation}\bigr)\\
 &=\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\Bigl(a_{\mathbb{C}}\exp\!\left(iK_2^*H_2\right)\Bigr)
-&&\bigl(\because\ a\ \text{の置き方}\ (\text{係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ a_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_second_transfer_matrix_prefactor_abbreviation}\ \text{の}\ a\ \text{の定め方}\ (\text{係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ a_{\mathbb{C}})\bigr)\\
 &=\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\bigl(a_{\mathbb{C}}\exp(Y)\bigr)
-&&\bigl(\because\ Y\ \text{の置き方}\ (K_2^*\ \text{は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ (K_2^*)_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_exponent_of_second_transfer_matrix}\ \text{の}\ Y\ \text{の定め方}\ (K_2^*\ \text{は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ (K_2^*)_{\mathbb{C}})\bigr)\\
 &=(a^{-1})_{\mathbb{C}}\Bigl(\exp(-Y)\bigl(a_{\mathbb{C}}\exp(Y)\bigr)\Bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\bigr)\\
 &=(a^{-1})_{\mathbb{C}}\Bigl(a_{\mathbb{C}}\bigl(\exp(-Y)\exp(Y)\bigr)\Bigr)
@@ -4433,7 +4030,7 @@ V^{(+)}
       paragraph([
         math(String.raw`g\in R^\times`),
         " について、",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         " の ",
         math(String.raw`n`),
         " を ",
@@ -4447,7 +4044,7 @@ V^{(+)}
         "、",
         math(String.raw`T'_g(X):=(gX)g^{-1}`),
         " と書く（",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         " の ",
         math(String.raw`T_B`),
         " と ",
@@ -4465,7 +4062,7 @@ V^{(+)}
         " を満たすので、",
         math(String.raw`g`),
         " は ",
-        ref("conjugation_is_ring_homomorphism"),
+        ref("def_invertible_matrix"),
         " の意味で正則であり、",
         math(String.raw`g^{-1}`),
         " はそこでの逆行列でもある。",
@@ -4611,7 +4208,7 @@ T_{(V^{(+)})}(X)
         " の冪と ",
         math(String.raw`\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}`),
         " などの冪は ",
-        ref("scalar_exp_is_limit_of_partial_sums"),
+        ref("def_power_of_complex_number"),
         " の約束 ",
         math(String.raw`x^{0} := 1`),
         "、",
@@ -4725,7 +4322,7 @@ C_0
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\check{Z}_\mu
 &&\bigl(\because\ 1_{\mathbb{C}}\text{ は }\mathbb{C}\text{ の積の単位元}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{0}\bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{0} := 1\text{ を二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{冪の約束 }x^{0} := 1\text{ を二か所へ。}\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["帰納段階（", math(String.raw`n`), " が偶数）。", math(String.raw`C_n = \bigl((-1)^{n/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigr)\check{Z}_\mu`), " を仮定する。"]),
       displayMath(String.raw`\begin{aligned}
@@ -4751,7 +4348,7 @@ C_{n+1}
 &= \bigl(\bigl((-1)^{n/2}\bigl(\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_1)_{\mathbb{C}}\bigr)\bigr)\bigr)\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\check{Y}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の結合律}\bigr)\\
 &= \bigl((-1)^{n/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{((n+1)-1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\check{Y}_\mu
 &&\bigl(\because\ \tfrac{n}{2} = \tfrac{(n+1)-1}{2}\bigr)
 \end{aligned}`),
@@ -4793,7 +4390,7 @@ C_{n+1}
 &= \bigl(\bigl(\bigl((-1)^{(n-1)/2}(-1)\bigr)\bigl(\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_1)_{\mathbb{C}}\bigr)\bigr)\bigr)\bigl(\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Z}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の可換律}\bigr)\\
 &= \bigl(\bigl((-1)^{(n-1)/2+1}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)\bigl(\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を }-1\text{ と }2(K_1)_{\mathbb{C}}\text{ の二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を }-1\text{ と }2(K_1)_{\mathbb{C}}\text{ の二か所へ。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl(\bigl((-1)^{(n-1)/2+1}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)1_{\mathbb{C}}\bigr)\check{Z}_\mu
 &&\bigl(\because\ \text{準備の }\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr) = 1_{\mathbb{C}}\bigr)\\
 &= \bigl((-1)^{(n-1)/2+1}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Z}_\mu
@@ -4812,7 +4409,7 @@ D_0
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\check{Y}_\mu
 &&\bigl(\because\ 1_{\mathbb{C}}\text{ は }\mathbb{C}\text{ の積の単位元}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{0}\bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{0} := 1\text{ を二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{冪の約束 }x^{0} := 1\text{ を二か所へ。}\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["帰納段階（", math(String.raw`n`), " が偶数）。", math(String.raw`D_n = \bigl((-1)^{n/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigr)\check{Y}_\mu`), " を仮定する。"]),
       displayMath(String.raw`\begin{aligned}
@@ -4846,7 +4443,7 @@ D_{n+1}
 &= \bigl(\bigl(\bigl((-1)^{n/2}(-1)\bigr)\bigl(\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_1)_{\mathbb{C}}\bigr)\bigr)\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\check{Z}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の可換律}\bigr)\\
 &= \bigl((-1)^{n/2+1}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を }-1\text{ と }2(K_1)_{\mathbb{C}}\text{ の二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を }-1\text{ と }2(K_1)_{\mathbb{C}}\text{ の二か所へ。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{((n+1)+1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\check{Z}_\mu
 &&\bigl(\because\ \tfrac{n}{2}+1 = \tfrac{(n+1)+1}{2}\bigr)
 \end{aligned}`),
@@ -4880,7 +4477,7 @@ D_{n+1}
 &= \bigl(\bigl((-1)^{(n+1)/2}\bigl(\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_1)_{\mathbb{C}}\bigr)\bigr)\bigr)\bigl(\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Y}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の可換律}\bigr)\\
 &= \bigl(\bigl((-1)^{(n+1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)\bigl(\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl(\bigl((-1)^{(n+1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)1_{\mathbb{C}}\bigr)\check{Y}_\mu
 &&\bigl(\because\ \text{準備の }\exp\bigl(-i(\tilde\theta)_{\mathbb{C}}\bigr)\exp\bigl(i(\tilde\theta)_{\mathbb{C}}\bigr) = 1_{\mathbb{C}}\bigr)\\
 &= \bigl((-1)^{(n+1)/2}\bigl(2(K_1)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Y}_\mu
@@ -4897,7 +4494,7 @@ E_0
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\check{Z}_\mu
 &&\bigl(\because\ 1_{\mathbb{C}}\text{ は }\mathbb{C}\text{ の積の単位元}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{0}\bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{0} := 1\text{ を二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{冪の約束 }x^{0} := 1\text{ を二か所へ。}\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["帰納段階（", math(String.raw`n`), " が偶数）。", math(String.raw`E_n = \bigl((-1)^{n/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigr)\check{Z}_\mu`), " を仮定する。"]),
       displayMath(String.raw`\begin{aligned}
@@ -4929,7 +4526,7 @@ E_{n+1}
 &= \bigl(\bigl((-1)^{n/2}(-1)\bigr)\bigl(\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Y}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の可換律}\bigr)\\
 &= \bigl((-1)^{n/2+1}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を }-1\text{ と }2(K_2^*)_{\mathbb{C}}\text{ の二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を }-1\text{ と }2(K_2^*)_{\mathbb{C}}\text{ の二か所へ。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{((n+1)+1)/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Y}_\mu
 &&\bigl(\because\ \tfrac{n}{2}+1 = \tfrac{(n+1)+1}{2}\bigr)
 \end{aligned}`),
@@ -4955,7 +4552,7 @@ E_{n+1}
 &= \bigl((-1)^{(n+1)/2}\bigl(\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Z}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の結合律}\bigr)\\
 &= \bigl((-1)^{(n+1)/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["最後の行は、", math(String.raw`n+1`), " の偶奇に応じた主張の右辺である。以上で (h2.z) が成り立つ。"]),
       paragraph(["(h2.y) の証明。", math(String.raw`F_n := \underbrace{\left[(K_2^*)_{\mathbb{C}} H_2,\dots,\left[(K_2^*)_{\mathbb{C}} H_2, \check{Y}_\mu\right]\dots\right]}_{n}\in R`), "（", math(String.raw`n\in\mathbb{Z}_{\geq 0}`), "）とおき、", math(String.raw`n`), " についての帰納法で示す。基底段階（", math(String.raw`n = 0`), "）。"]),
@@ -4968,7 +4565,7 @@ F_0
 &= \bigl(1_{\mathbb{C}}1_{\mathbb{C}}\bigr)\check{Y}_\mu
 &&\bigl(\because\ 1_{\mathbb{C}}\text{ は }\mathbb{C}\text{ の積の単位元}\bigr)\\
 &= \bigl((-1)^{0}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{0}\bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{0} := 1\text{ を二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{冪の約束 }x^{0} := 1\text{ を二か所へ。}\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["帰納段階（", math(String.raw`n`), " が偶数）。", math(String.raw`F_n = \bigl((-1)^{n/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigr)\check{Y}_\mu`), " を仮定する。"]),
       displayMath(String.raw`\begin{aligned}
@@ -4992,7 +4589,7 @@ F_{n+1}
 &= \bigl((-1)^{n/2}\bigl(\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Z}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の結合律}\bigr)\\
 &= \bigl((-1)^{n/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{((n+1)-1)/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Z}_\mu
 &&\bigl(\because\ \tfrac{n}{2} = \tfrac{(n+1)-1}{2}\bigr)
 \end{aligned}`),
@@ -5026,7 +4623,7 @@ F_{n+1}
 &= \bigl(\bigl((-1)^{(n-1)/2}(-1)\bigr)\bigl(\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)\bigr)\bigr)\check{Y}_\mu
 &&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の可換律}\bigr)\\
 &= \bigl((-1)^{(n-1)/2+1}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を }-1\text{ と }2(K_2^*)_{\mathbb{C}}\text{ の二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を }-1\text{ と }2(K_2^*)_{\mathbb{C}}\text{ の二か所へ。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl((-1)^{(n+1)/2}\bigl(2(K_2^*)_{\mathbb{C}}\bigr)^{n+1}\bigr)\check{Y}_\mu
 &&\bigl(\because\ \tfrac{n-1}{2}+1 = \tfrac{n+1}{2}\bigr)
 \end{aligned}`),
@@ -5102,7 +4699,7 @@ F_{n+1}
         "）なので ",
         math(String.raw`2_{\mathbb{C}}\in\mathbb{C}^{\times}`),
         "（",
-        ref("multiplicative_group_of_cc"),
+        ref("def_nonzero_complex_numbers"),
         "）であり、",
         math(String.raw`\tfrac{i}{2} \in \mathbb{C}`),
         " は ",
@@ -5112,7 +4709,7 @@ F_{n+1}
         "）",
         math(String.raw`\tfrac{i}{2} = i\,2_{\mathbb{C}}^{-1}`),
         " である。冪は ",
-        ref("scalar_exp_is_limit_of_partial_sums"),
+        ref("def_power_of_complex_number"),
         " の約束 ",
         math(String.raw`x^{0} := 1_{\mathbb{C}}`),
         "、",
@@ -5179,7 +4776,7 @@ F_{n+1}
 &= 1_{\mathbb{C}}\,W
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\bigr)\\
 &= \alpha^{0}\,W
-&&\bigl(\because\ \text{冪の約束 }x^{0} := 1_{\mathbb{C}}\text{。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{0} := 1_{\mathbb{C}}\text{。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \alpha^{0}\,\mathrm{ad}^{0}_{X}(W)
 &&\bigl(\because\ \mathrm{ad}^{0}_X(W) = W\text{。}\blkref{def_ad_X_matrix}\bigr)
 \end{aligned}`),
@@ -5195,7 +4792,7 @@ F_{n+1}
 &= \bigl(\alpha^{m}\,\alpha\bigr)\left[X,\ \mathrm{ad}^{m}_{X}(W)\right]
 &&\bigl(\because\ \mathbb{C}\text{ の積の可換律。}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \alpha^{m+1}\left[X,\ \mathrm{ad}^{m}_{X}(W)\right]
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \alpha^{m+1}\,\mathrm{ad}^{m+1}_{X}(W)
 &&\bigl(\because\ \mathrm{ad}^{m+1}_X(W) = [X,\mathrm{ad}^{m}_X(W)]\text{ の再帰。}\blkref{def_ad_X_matrix}\bigr)
 \end{aligned}`),
@@ -5246,15 +4843,15 @@ i\,i
       displayMath(String.raw`\begin{aligned}
 \left(\tfrac{i}{2}\right)^{0}(2k)^{0}
 &= 1_{\mathbb{C}}\,1_{\mathbb{C}}
-&&\bigl(\because\ \text{冪の約束 }x^{0} := 1_{\mathbb{C}}\text{ を二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{0} := 1_{\mathbb{C}}\text{ を二か所へ。}\blkref{def_power_of_complex_number}\bigr)\\
 &= i^{0}k^{0}
-&&\bigl(\because\ \text{冪の約束 }x^{0} := 1_{\mathbb{C}}\text{ を二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{冪の約束 }x^{0} := 1_{\mathbb{C}}\text{ を二か所へ。}\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph(["帰納段階。", math(String.raw`m`), " で (", math(String.raw`\dagger`), ") を仮定する。"]),
       displayMath(String.raw`\begin{aligned}
 \left(\tfrac{i}{2}\right)^{m+1}(2k)^{m+1}
 &= \Bigl(\left(\tfrac{i}{2}\right)^{m}\tfrac{i}{2}\Bigr)\bigl((2k)^{m}(2k)\bigr)
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を二か所へ。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\left(\tfrac{i}{2}\right)^{m}(2k)^{m}\Bigr)\Bigl(\tfrac{i}{2}(2k)\Bigr)
 &&\bigl(\because\ \mathbb{C}\text{ の積の可換律・結合律。}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl(i^{m}k^{m}\bigr)\Bigl(\tfrac{i}{2}(2k)\Bigr)
@@ -5270,7 +4867,7 @@ i\,i
 &= \bigl(i^{m}i\bigr)\bigl(k^{m}k\bigr)
 &&\bigl(\because\ \mathbb{C}\text{ の積の可換律・結合律。}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= i^{m+1}k^{m+1}
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を二か所へ。}\blkref{def_power_of_complex_number}\bigr)
 \end{aligned}`),
       paragraph([
         "準備（係数の冪その二）。",
@@ -5284,7 +4881,7 @@ i^{2\cdot 0}(-1_{\mathbb{C}})^{0}
 &= i^{0}(-1_{\mathbb{C}})^{0}
 &&\bigl(\because\ 2\cdot 0 = 0\ (\mathbb{Z})\bigr)\\
 &= 1_{\mathbb{C}}\,1_{\mathbb{C}}
-&&\bigl(\because\ \text{冪の約束 }x^{0} := 1_{\mathbb{C}}\text{ を二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{0} := 1_{\mathbb{C}}\text{ を二か所へ。}\blkref{def_power_of_complex_number}\bigr)\\
 &= 1_{\mathbb{C}}
 &&\bigl(\because\ \mathbb{C}\text{ の積の単位元。}\blkref{complex_numbers_form_a_field}\bigr)
 \end{aligned}`),
@@ -5294,7 +4891,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= i^{(2l+1)+1}(-1_{\mathbb{C}})^{l+1}
 &&\bigl(\because\ 2(l+1) = (2l+1)+1\ (\mathbb{Z})\bigr)\\
 &= \bigl(\bigl(i^{2l}\,i\bigr)i\bigr)\bigl((-1_{\mathbb{C}})^{l}(-1_{\mathbb{C}})\bigr)
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を三か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を三か所へ。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl((i\,i)(-1_{\mathbb{C}})\bigr)
 &&\bigl(\because\ \mathbb{C}\text{ の積の可換律・結合律。}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= 1_{\mathbb{C}}\bigl((i\,i)(-1_{\mathbb{C}})\bigr)
@@ -5345,7 +4942,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= \Bigl(\bigl(i^{2l+1}k_1^{\,n}\bigr)\bigl((-1_{\mathbb{C}})^{l}e_{-}\bigr)\Bigr)\check{Y}_\mu
 &&\bigl(\because\ n = 2l+1\bigr)\\
 &= \Bigl(\bigl(\bigl(i^{2l}\,i\bigr)k_1^{\,n}\bigr)\bigl((-1_{\mathbb{C}})^{l}e_{-}\bigr)\Bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl(i\,k_1^{\,n}e_{-}\bigr)\Bigr)\check{Y}_\mu
 &&\bigl(\because\ \mathbb{C}\text{ の積の可換律・結合律。}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl(1_{\mathbb{C}}\bigl(i\,k_1^{\,n}e_{-}\bigr)\bigr)\check{Y}_\mu
@@ -5405,7 +5002,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= \Bigl(\bigl(i^{2l+1}k_1^{\,n}\bigr)\bigl((-1_{\mathbb{C}})^{l+1}e_{+}\bigr)\Bigr)\check{Z}_\mu
 &&\bigl(\because\ n = 2l+1\bigr)\\
 &= \Bigl(\bigl(\bigl(i^{2l}\,i\bigr)k_1^{\,n}\bigr)\bigl(\bigl((-1_{\mathbb{C}})^{l}(-1_{\mathbb{C}})\bigr)e_{+}\bigr)\Bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を二か所へ。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl(\bigl((-1_{\mathbb{C}})\,i\bigr)k_1^{\,n}e_{+}\bigr)\Bigr)\check{Z}_\mu
 &&\bigl(\because\ \mathbb{C}\text{ の積の可換律・結合律。}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \Bigl(1_{\mathbb{C}}\bigl(\bigl((-1_{\mathbb{C}})\,i\bigr)k_1^{\,n}e_{+}\bigr)\Bigr)\check{Z}_\mu
@@ -5429,7 +5026,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= \Bigl(i^{2l+1}\bigl((-1_{\mathbb{C}})^{l+1}(2k_2)^{n}\bigr)\Bigr)\check{Y}_\mu
 &&\bigl(\because\ n = 2l+1\bigr)\\
 &= \Bigl(\bigl(i^{2l}\,i\bigr)\bigl(\bigl((-1_{\mathbb{C}})^{l}(-1_{\mathbb{C}})\bigr)(2k_2)^{n}\bigr)\Bigr)\check{Y}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を二か所へ。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{ を二か所へ。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl(\bigl((-1_{\mathbb{C}})\,i\bigr)(2k_2)^{n}\bigr)\Bigr)\check{Y}_\mu
 &&\bigl(\because\ \mathbb{C}\text{ の積の可換律・結合律。}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \Bigl(1_{\mathbb{C}}\bigl(\bigl((-1_{\mathbb{C}})\,i\bigr)(2k_2)^{n}\bigr)\Bigr)\check{Y}_\mu
@@ -5453,7 +5050,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
 &= \Bigl(i^{2l+1}\bigl((-1_{\mathbb{C}})^{l}(2k_2)^{n}\bigr)\Bigr)\check{Z}_\mu
 &&\bigl(\because\ n = 2l+1\bigr)\\
 &= \Bigl(\bigl(i^{2l}\,i\bigr)\bigl((-1_{\mathbb{C}})^{l}(2k_2)^{n}\bigr)\Bigr)\check{Z}_\mu
-&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{scalar_exp_is_limit_of_partial_sums}\bigr)\\
+&&\bigl(\because\ \text{冪の約束 }x^{m+1} := x^{m}x\text{。}\blkref{def_power_of_complex_number}\bigr)\\
 &= \Bigl(\bigl(i^{2l}(-1_{\mathbb{C}})^{l}\bigr)\bigl(i\,(2k_2)^{n}\bigr)\Bigr)\check{Z}_\mu
 &&\bigl(\because\ \mathbb{C}\text{ の積の可換律・結合律。}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \Bigl(1_{\mathbb{C}}\bigl(i\,(2k_2)^{n}\bigr)\Bigr)\check{Z}_\mu
@@ -5531,13 +5128,7 @@ i^{2(l+1)}(-1_{\mathbb{C}})^{l+1}
         math(String.raw`\mathbb{C}`),
         " では ",
         ref("def_power_of_complex_number"),
-        " による（どちらも ",
-        ref("scalar_exp_is_limit_of_partial_sums"),
-        " の約束 ",
-        math(String.raw`y^{0} := 1`),
-        "、",
-        math(String.raw`y^{m+1} := y^{m}y`),
-        " と同じ式で定まる）、係数と行列の積はスカラー倍（",
+        " による。係数と行列の積はスカラー倍（",
         ref("def_matrix_scalar_multiple"),
         "）、",
         math(String.raw`\cosh, \sinh`),
@@ -5953,24 +5544,48 @@ b_n
       paragraph([
         math(String.raw`\mu \in \check{\mathcal{M}}`), "（", ref("def_check_index_set"), "）",
         " とし、",
-        math(String.raw`R`),
+        math(String.raw`R = \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        "（",
+        ref("def_invertible_elements_of_R"),
+        " の ",
+        math(String.raw`M`),
+        " を ",
+        math(String.raw`M_{\mathrm{col}}`),
+        " に取ったもの）、",
+        math(String.raw`\tilde\theta := \tilde\theta_\mu \in \mathbb{R}`),
+        "（",
+        ref("def_theta_tilde"),
+        "）とその ",
+        ref("inclusion_rr_to_cc"),
+        " による像 ",
+        math(String.raw`(\tilde\theta)_{\mathbb{C}}`),
         "、",
+        math(String.raw`-i = (-1_{\mathbb{C}})\,i`),
+        "（",
+        ref("multiply_by_minus_one"),
+        "）とする。",
         math(String.raw`H_1^{(+)}, H_2, \check{Z}_\mu, \check{Y}_\mu \in R`),
         "、",
         math(String.raw`K_1, K_2^* \in \mathbb{R}`),
         " とその像 ",
         math(String.raw`(K_1)_{\mathbb{C}}, (K_2^*)_{\mathbb{C}}`),
         "、",
-        math(String.raw`\tilde\theta := \tilde\theta_\mu`),
-        " とその像 ",
-        math(String.raw`(\tilde\theta)_{\mathbb{C}}`),
-        "、",
-        math(String.raw`i, -i, \tfrac{i}{2} \in \mathbb{C}`),
-        "、冪の約束、",
-        math(String.raw`n`),
-        " 重交換子の記法は ",
+        math(String.raw`i, \tfrac{i}{2} \in \mathbb{C}`),
+        " は ",
         ref("cosh_sinh_coefficient_conversion_for_check"),
-        " のものとする。",
+        " のものとする。冪は ",
+        ref("def_power_of_complex_number"),
+        " の約束 ",
+        math(String.raw`x^{0} := 1_{\mathbb{C}}`),
+        "、",
+        math(String.raw`x^{m+1} := x^{m}x`),
+        " により、",
+        math(String.raw`n`),
+        " 重交換子の記法 ",
+        math(String.raw`\underbrace{[X,\dots,[X, W]\dots]}_{n} := \mathrm{ad}^{n}_X(W)`),
+        "（",
+        ref("def_ad_X_matrix"),
+        "）を用いる。",
         math(String.raw`2K_2^* \in \mathbb{R}`),
         " は実数の積、",
         math(String.raw`(1/n!)_{\mathbb{C}}`),
@@ -6046,7 +5661,7 @@ b_n
         String.raw`\begin{aligned}
 2\,(K_2^*)_{\mathbb{C}}
 &= (2_{\mathbb{R}})_{\mathbb{C}}\,(K_2^*)_{\mathbb{C}}
-&&(\because \blkref{cosh_sinh_coefficient_conversion_for_check}\ \text{の}\ 2 = 2_{\mathbb{C}} := (2_{\mathbb{R}})_{\mathbb{C}}) \\
+&&(\because \blkref{cosh_sinh_coefficient_conversion_for_check}\ \text{の式の}\ 2\ \text{は}\ 2_{\mathbb{C}} := (2_{\mathbb{R}})_{\mathbb{C}}\ \text{（}\blkref{inclusion_rr_to_cc}\text{）を表す}) \\
 &= (2K_2^*)_{\mathbb{C}}
 &&(\because \blkref{real_inclusion_preserves_product})
 \end{aligned}`,
@@ -6371,8 +5986,6 @@ T_{V_2}(\check{Y}_\mu)
       paragraph([
         math(String.raw`S := \left(V_1^{(+)}\right)^{1/2}`),
         "、",
-        ref("extract_taylor_coefficient_of_check_Z_Y"),
-        " の証明と同じく ",
         math(String.raw`G_1 := \tfrac{i}{2}\bigl((K_1)_{\mathbb{C}} H_1^{(+)}\bigr)`),
         "、",
         math(String.raw`G_2 := i\bigl((K_2^*)_{\mathbb{C}} H_2\bigr)`),
@@ -6383,8 +5996,6 @@ T_{V_2}(\check{Y}_\mu)
         "（",
         ref("def_ad_X_matrix"),
         "）と書き、",
-        ref("V1_plus_half_invertible"),
-        " の証明と同じく ",
         math(String.raw`X := \bigl(\tfrac{i}{2}(K_1)_{\mathbb{C}}\bigr)H_1^{(+)}\in R`),
         " と置く（",
         ref("def_V1_plus_square_root"),
@@ -6397,14 +6008,16 @@ T_{V_2}(\check{Y}_\mu)
         " の像 ",
         math(String.raw`(K_1)_{\mathbb{C}}`),
         " である）。",
-        math(String.raw`a`),
-        "・",
-        math(String.raw`a^{-1}`),
-        "・",
-        math(String.raw`Y`),
+        math(String.raw`a\in\mathbb{R}_{>0}`),
         " は ",
-        ref("V2_invertible"),
-        " の主張のものとする（",
+        ref("def_second_transfer_matrix_prefactor_abbreviation"),
+        " のもの、",
+        math(String.raw`a^{-1}\in\mathbb{R}`),
+        " はその逆数、",
+        math(String.raw`Y\in R`),
+        " は ",
+        ref("def_exponent_of_second_transfer_matrix"),
+        " のものとする（",
         ref("V2_exponential_representation"),
         " が ",
         math(String.raw`\mathbb{R}_{>0}\subset\mathbb{C}`),
@@ -6437,7 +6050,7 @@ X
 &&(\because\ G_1\ \text{の置き方}),\\[2mm]
 Y
 &= \bigl(i(K_2^*)_{\mathbb{C}}\bigr)H_2
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{の}\ Y\bigr)\\
+&&\bigl(\because\ \blkref{def_exponent_of_second_transfer_matrix}\ \text{の}\ Y\bigr)\\
 &= i\bigl((K_2^*)_{\mathbb{C}}H_2\bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_is_associative}\ (a\to i,\ b\to(K_2^*)_{\mathbb{C}},\ A\to H_2)\bigr)\\
 &= G_2
@@ -6514,9 +6127,9 @@ T_{V_2}(\check{Z}_\mu)
 &= \Bigl(\Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\left(iK_2^*H_2\right)\Bigr)\check{Z}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{V2_exponential_representation}\bigr)\\
 &= \Bigl(\Bigl(a_{\mathbb{C}}\exp\!\left(iK_2^*H_2\right)\Bigr)\check{Z}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{の}\ a\ (\text{係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ a_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_second_transfer_matrix_prefactor_abbreviation}\ \text{の}\ a\ (\text{係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ a_{\mathbb{C}})\bigr)\\
 &= \Bigl(\bigl(a_{\mathbb{C}}\exp(Y)\bigr)\check{Z}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{の}\ Y\ (K_2^*\ \text{は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ (K_2^*)_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_exponent_of_second_transfer_matrix}\ \text{の}\ Y\ (K_2^*\ \text{は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ (K_2^*)_{\mathbb{C}})\bigr)\\
 &= \Bigl(a_{\mathbb{C}}\bigl(\exp(Y)\check{Z}_\mu\bigr)\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (a\to a_{\mathbb{C}},\ A\to\exp(Y),\ B\to \check{Z}_\mu)\bigr)\\
 &= a_{\mathbb{C}}\Bigl(\bigl(\exp(Y)\check{Z}_\mu\bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\Bigr)
@@ -6555,9 +6168,9 @@ T_{V_2}(\check{Y}_\mu)
 &= \Bigl(\Bigl((2s_2)^{M_{\mathrm{col}}/2}\exp\!\left(iK_2^*H_2\right)\Bigr)\check{Y}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{V2_exponential_representation}\bigr)\\
 &= \Bigl(\Bigl(a_{\mathbb{C}}\exp\!\left(iK_2^*H_2\right)\Bigr)\check{Y}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{の}\ a\ (\text{係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ a_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_second_transfer_matrix_prefactor_abbreviation}\ \text{の}\ a\ (\text{係数は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ a_{\mathbb{C}})\bigr)\\
 &= \Bigl(\bigl(a_{\mathbb{C}}\exp(Y)\bigr)\check{Y}_\mu\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
-&&\bigl(\because\ \blkref{V2_invertible}\ \text{の}\ Y\ (K_2^*\ \text{は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ (K_2^*)_{\mathbb{C}})\bigr)\\
+&&\bigl(\because\ \blkref{def_exponent_of_second_transfer_matrix}\ \text{の}\ Y\ (K_2^*\ \text{は}\ \blkref{inclusion_rr_to_cc}\ \text{の}\ (K_2^*)_{\mathbb{C}})\bigr)\\
 &= \Bigl(a_{\mathbb{C}}\bigl(\exp(Y)\check{Y}_\mu\bigr)\Bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\ (a\to a_{\mathbb{C}},\ A\to\exp(Y),\ B\to \check{Y}_\mu)\bigr)\\
 &= a_{\mathbb{C}}\Bigl(\bigl(\exp(Y)\check{Y}_\mu\bigr)\bigl((a^{-1})_{\mathbb{C}}\exp(-Y)\bigr)\Bigr)
@@ -6980,10 +6593,14 @@ B_2 := \begin{pmatrix}
         " に取ったもの）、",
         math(String.raw`\mu \in \check{\mathcal{M}}`), "（", ref("def_check_index_set"), "）",
         "、",
-        math(String.raw`\tilde\theta = \tilde\theta_\mu \in \mathbb{R}`),
-        " とその像 ",
+        math(String.raw`\tilde\theta := \tilde\theta_\mu \in \mathbb{R}`),
+        "（",
+        ref("def_theta_tilde"),
+        "）とその ",
+        ref("inclusion_rr_to_cc"),
+        " による像 ",
         math(String.raw`(\tilde\theta)_{\mathbb{C}}`),
-        "、",
+        " とする。",
         math(String.raw`\check{Z}_\mu, \check{Y}_\mu \in R`),
         "、共役 ",
         math(String.raw`T_{\left(V_1^{(+)}\right)^{1/2}}, T_{V_2}: R\to R`),

@@ -37,8 +37,13 @@ try {
     { id: "m", kind: "claim", labels: ["block_m_label"], statement: [{ type: "math", tex: "T := A + B" }], lean: ["Ising2D.mMain", "Ising2D.mDef"] },
     // 一覧に載せたが、式が主張に無い（認めない）。
     { id: "n", kind: "claim", labels: ["block_n_label"], statement: [{ type: "math", tex: "U = A" }], lean: ["Ising2D.nMain", "Ising2D.nDef"] },
+    // 演算律の章の名前のファイルの主張 law を、o は本文で引くのに具体版が使わず、p は具体版が使うのに本文が引かない（どちらも比べる）。
+    { id: "o", kind: "claim", labels: ["block_o_label"], proof: [{ type: "ref", target: "block_law_label" }], lean: ["Ising2D.oMain"] },
+    { id: "p", kind: "claim", labels: ["block_p_label"], statement: [], lean: ["Ising2D.pMain"] },
   ];
   writeFileSync(join(content, "blocks.ts"), `export default ${JSON.stringify(blocks)};\n`);
+  const lawBlocks = [{ id: "law", kind: "claim", labels: ["block_law_label"], statement: [], lean: ["Ising2D.lawMain"] }];
+  writeFileSync(join(content, "000_calculation_formulae_test.ts"), `export default ${JSON.stringify(lawBlocks)};\n`);
   const tsv = [
     ["DECL", "Ising2D.shared", "Ising2D.M", "theorem", "1", ""],
     ["DECL", "Ising2D.NecSuf.x", "Ising2D.NecSuf.M", "theorem", "0", ""],
@@ -61,6 +66,10 @@ try {
     ["DECL", "Ising2D.mDef", "Ising2D.M", "other", "1", ""],
     ["DECL", "Ising2D.nMain", "Ising2D.M", "theorem", "1", ""],
     ["DECL", "Ising2D.nDef", "Ising2D.M", "other", "1", ""],
+    ["DECL", "Ising2D.oMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.pMain", "Ising2D.M", "theorem", "1", ""],
+    ["DECL", "Ising2D.lawMain", "Ising2D.M", "theorem", "1", ""],
+    ["USES", "Ising2D.pMain", "Ising2D.lawMain"],
     ["USES", "Ising2D.kMain", "Ising2D.kHelperDef"],
     ["USES", "Ising2D.kHelperDef", "Ising2D.lMain"],
     ["USES", "Ising2D.fMain", "Ising2D.helper"],
@@ -97,6 +106,9 @@ try {
     "LEAN_FIELD_CLAIM_NOT_THEOREM\tblock_n_label\tIsing2D.nDef",
     // 補助の定義の本体の中へ進み、l を使ったと数える。
     "USED_ONLY_IN_LEAN\tblock_k_label\tblock_l_label",
+    // 演算律の章の主張も比べる。
+    "CITED_ONLY_IN_TEXT\tblock_o_label\tblock_law_label",
+    "USED_ONLY_IN_LEAN\tblock_p_label\tblock_law_label",
   ];
   // 同じ補題を経た g は使ったと数え、必要十分版を経た h は数えない。
   // 主張そのものが定める記号の定義で、一覧に正しく載せた m の mDef は出さない。

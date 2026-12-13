@@ -65,7 +65,7 @@ export default defineBlocks([
         ", and ",
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
         " is the index of ",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         ". **Note that these are different objects that differ only in typeface**).",
       ]),
       list([
@@ -196,7 +196,7 @@ export default defineBlocks([
         ", and ",
         math(String.raw`\check{Q}_\epsilon`),
         " is from ",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         ".)",
       ]),
     ],
@@ -340,7 +340,7 @@ export default defineBlocks([
         " for the factor in the definition of ",
         math(String.raw`\check{Q}_\epsilon`),
         " in ",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         " (",
         math(String.raw`\epsilon_\nu`),
         " and ",
@@ -402,11 +402,11 @@ export default defineBlocks([
         String.raw`\begin{aligned}
 \varepsilon\,\check{Q}_\epsilon
 &= \varepsilon\prod_{\nu=1}^{M_{\mathrm{col}}}A_\nu
-&&\bigl(\because\ \blkref{check_joint_eigenspace_decomposition}\text{: the definition of }\check{Q}_\epsilon\text{, and }A_\nu\text{ as set}\bigr)\\
+&&\bigl(\because\ \blkref{def_check_Q_epsilon}\text{ and }A_\nu\text{ as set}\bigr)\\
 &= \Bigl(\prod_{\nu=1}^{M_{\mathrm{col}}}A_\nu\Bigr)\varepsilon
 &&\bigl(\because\ \blkref{matrix_commuting_with_each_factor_commutes_with_finite_product}\ (n \to 2^{M_{\mathrm{col}}},\ r \to M_{\mathrm{col}},\ X \to \varepsilon,\ A_j \to A_\nu)\bigr)\\
 &= \check{Q}_\epsilon\,\varepsilon
-&&\bigl(\because\ \blkref{check_joint_eigenspace_decomposition}\text{: the definition of }\check{Q}_\epsilon\text{, and }A_\nu\text{ as set}\bigr)
+&&\bigl(\because\ \blkref{def_check_Q_epsilon}\text{ and }A_\nu\text{ as set}\bigr)
 \end{aligned}`,
       ),
     ],
@@ -416,6 +416,29 @@ export default defineBlocks([
         "ε が Z_j, Y_j と反可換であることは epsilon_anticommutes_with_jordan_wigner_Z・epsilon_anticommutes_with_jordan_wigner_Y（σ_k^x とは可換、σ_k^y, σ_k^z とは反可換から従う）である。ε が V_1, V_2 と可換であることと、Z_j, Y_j と反可換であることは矛盾しない（V_1, V_2 の指数の中身は Z, Y の 2 次式である）。",
         "2026-11-04（全証明の SageMath 検算）: (1) の鎖が引いていた「epsilon_commutes_with_transfer_matrices の Step 1」は本文に無いブロックの段だった（その内容は 2026-11-02 に epsilon_anticommutes_with_jordan_wigner_Z・_Y へ切り出されている）。(1) をその二つの主張の引用にした。(2) の鎖が引いていた def_half_integer_modes は θ̃_{1−μ} = −θ̃_μ の主張で Ž の定義ではなかったので、def_half_integer_checkZ・def_half_integer_checkY に直し、項の順序を定義どおり exp(…)Z_{j_Z} にした。(2)(3) の「積の ℂ 線型性」の行を finite_sum_of_matrices_distributes_in_left/right_factor・scalar_multiple_factors_out_of_left/right_factor・scalar_multiple_of_negated_matrix・finite_sum_of_negated_matrices・negation_distributes_over_matrix_sum の一行ずつに分け、散文の「Y̌_μ も同じ計算」を (W̌_μ, W) ∈ {(Ž_μ, Z), (Y̌_μ, Y)} の一本の鎖に、(3) の ψ̌_μ を (Ψ, p, q) の一本の鎖に含めた。(4) の ň_μ の鎖を product_of_anticommuting_matrices_commutes の引用に、Q̌_ε の散文を εI = Iε の鎖、commuting_with_difference・commuting_with_scalar_multiple を引く 3 式、分配則の鎖と matrix_commuting_with_each_factor_commutes_with_finite_product の鎖にした。主張は変えていない。",
         "数値検証: sagemath/check/epsilon_anticommutes_with_check_Z_Y/（厳密計算）。旧い浮動小数点の検算 sagemath/check/053_claim_even_sector_closing/check_01 も残っている。",
+      ],
+    },
+  },
+  {
+    id: "closing_definition_check_epsilon_weight",
+    kind: "definition",
+    title: { tex: String.raw`|\epsilon|\ \text{(definition)}` },
+    labels: ["def_check_epsilon_weight"],
+    statement: [
+      paragraph([
+        "For ",
+        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
+        " (",
+        ref("def_check_index_set"),
+        "), define ",
+        math(String.raw`|\epsilon| := \#\{\mu \in \check{\mathcal{M}} \mid \epsilon_\mu = 1\}`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 epsilon_eigenvalue_on_check_Q の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
       ],
     },
   },
@@ -431,9 +454,15 @@ export default defineBlocks([
       paragraph([
         "For ",
         math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
-        ", set ",
-        math(String.raw`|\epsilon| := \#\{\mu \in \check{\mathcal{M}} \mid \epsilon_\mu = 1\}`),
-        ". Then the following hold.",
+        ", with ",
+        math(String.raw`\check{Q}_\epsilon`),
+        " of ",
+        ref("def_check_Q_epsilon"),
+        " and ",
+        math(String.raw`|\epsilon|`),
+        " of ",
+        ref("def_check_epsilon_weight"),
+        ", the following hold.",
       ]),
       list([
         [
@@ -457,10 +486,6 @@ export default defineBlocks([
           math(String.raw`\text{(3)}\quad \eta_\epsilon
 = \eta_{(1,\dots,1)}\,(-1)^{M_{\mathrm{col}}-|\epsilon|}`),
         ],
-        [
-          math(String.raw`\text{(4)}\quad \varepsilon
-= \eta_{(1,\dots,1)}\,(-1)^{M_{\mathrm{col}}}\prod_{\mu=1}^{M_{\mathrm{col}}}\left(I - 2\check{n}_\mu\right)`),
-        ],
       ]),
     ],
     proof: [
@@ -475,7 +500,9 @@ export default defineBlocks([
         math(String.raw`q \neq 0`),
         ". Since ",
         math(String.raw`q \in \mathrm{im}\,\check{Q}_\epsilon`),
-        ", we have ",
+        ", by the definition of the image in ",
+        ref("def_matrix_image"),
+        " we have ",
         math(String.raw`q = \check{Q}_\epsilon x`),
         " for some ",
         math(String.raw`x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
@@ -904,7 +931,7 @@ q
         ". By the definition of ",
         math(String.raw`\check{Q}_\delta`),
         " in ",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         ", ",
         math(String.raw`\check{Q}_\delta = \prod_{\nu=1}^{M_{\mathrm{col}}}A_\nu^{\delta}`),
         ". For ",
@@ -1078,7 +1105,7 @@ A_\mu^{\epsilon}q
 &= \left(\prod_{\nu=1}^{M_{\mathrm{col}}}A_\nu^{\epsilon}\right)q
    \quad (\because \blkref{moving_one_factor_of_finite_product_to_the_end}\text{ and the commutativity of the factors}) \\
 &= \check{Q}_\epsilon q
-   \quad (\because \check{Q}_\epsilon\text{: definition}) \\
+   \quad (\because \blkref{def_check_Q_epsilon}) \\
 &= q
    \quad (\because \check{Q}_\epsilon q = q)
 \end{aligned}`,
@@ -1087,7 +1114,7 @@ A_\mu^{\epsilon}q
         String.raw`\begin{aligned}
 \check{Q}_{\epsilon'}\left(\check\psi_\mu^\dagger q\right)
 &= \left(\prod_{\nu=1}^{M_{\mathrm{col}}}A_\nu^{\epsilon'}\right)\left(\check\psi_\mu^\dagger q\right)
-   \quad (\because \check{Q}_{\epsilon'}\text{: definition}) \\
+   \quad (\because \blkref{def_check_Q_epsilon}\ (\epsilon \to \epsilon')) \\
 &= \left(\Pi' A_\mu^{\epsilon'}\right)\left(\check\psi_\mu^\dagger q\right)
    \quad (\because \blkref{moving_one_factor_of_finite_product_to_the_end}\text{ and the commutativity of the factors; for } \nu\neq\mu\text{, } A_\nu^{\epsilon'} = A_\nu) \\
 &= \left(\Pi'\check{n}_\mu\right)\left(\check\psi_\mu^\dagger q\right)
@@ -1229,165 +1256,6 @@ A_\mu^{\epsilon}q
         math(String.raw`k`),
         ".",
       ]),
-      paragraph([
-        "(4) First, for each ",
-        math(String.raw`\mu \in \check{\mathcal{M}}`),
-        ",",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\left(I - 2\check{n}_\mu\right)\check{Q}_\epsilon
-&= \left(I + \left(-\left(2\check{n}_\mu\right)\right)\right)\check{Q}_\epsilon
-   \quad (\because \blkref{matrix_difference_is_sum_with_negation}) \\
-&= I\check{Q}_\epsilon + \left(-\left(2\check{n}_\mu\right)\right)\check{Q}_\epsilon
-   \quad (\because \blkref{mat_mult_distributes_over_sum_in_left_factor}) \\
-&= I\check{Q}_\epsilon + \left(-\left(\left(2\check{n}_\mu\right)\check{Q}_\epsilon\right)\right)
-   \quad (\because \blkref{negation_factors_out_of_left_factor}) \\
-&= I\check{Q}_\epsilon - \left(2\check{n}_\mu\right)\check{Q}_\epsilon
-   \quad (\because \blkref{matrix_difference_is_sum_with_negation}) \\
-&= \check{Q}_\epsilon - \left(2\check{n}_\mu\right)\check{Q}_\epsilon
-   \quad (\because \blkref{identity_matrix_is_left_unit_of_mat_mult}) \\
-&= \check{Q}_\epsilon - 2\left(\check{n}_\mu\check{Q}_\epsilon\right)
-   \quad (\because \blkref{scalar_multiple_factors_out_of_left_factor}) \\
-&= \check{Q}_\epsilon - 2\left(\epsilon_\mu\check{Q}_\epsilon\right)
-   \quad (\because \blkref{check_joint_eigenspace_decomposition}\text{ (3)}) \\
-&= 1\check{Q}_\epsilon - 2\left(\epsilon_\mu\check{Q}_\epsilon\right)
-   \quad (\because \blkref{scalar_multiple_by_one}) \\
-&= 1\check{Q}_\epsilon - \left(2\epsilon_\mu\right)\check{Q}_\epsilon
-   \quad (\because \blkref{scalar_multiple_is_associative}) \\
-&= \left(1 - 2\epsilon_\mu\right)\check{Q}_\epsilon
-   \quad (\because \blkref{difference_of_scalar_multiples_of_one_matrix})
-\end{aligned}`,
-      ),
-      paragraph([
-        "We set ",
-        math(String.raw`P_k := \prod_{\mu=1}^{k}\left(I - 2\check{n}_\mu\right)`),
-        ", ",
-        math(String.raw`p_k := \prod_{\mu=1}^{k}\left(1 - 2\epsilon_\mu\right) \in \mathbb{C}`),
-        " (",
-        ref("def_finite_product_of_matrices"),
-        ", ",
-        ref("def_finite_product_of_complex_numbers"),
-        "; ",
-        math(String.raw`k \in \{1,\dots,M_{\mathrm{col}}\}`),
-        "), and prove ",
-        math(String.raw`P_k\check{Q}_\epsilon = p_k\check{Q}_\epsilon`),
-        " by induction on ",
-        math(String.raw`k`),
-        ". The case ",
-        math(String.raw`k = 1`),
-        " is the above formula (with ",
-        math(String.raw`\mu \to 1`),
-        "). Assume it holds for some ",
-        math(String.raw`k < M_{\mathrm{col}}`),
-        "; then",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-P_{k+1}\check{Q}_\epsilon
-&= \left(P_k\left(I - 2\check{n}_{k+1}\right)\right)\check{Q}_\epsilon
-   \quad (\because \blkref{def_finite_product_of_matrices}) \\
-&= P_k\left(\left(I - 2\check{n}_{k+1}\right)\check{Q}_\epsilon\right)
-   \quad (\because \blkref{mat_mult_associative}) \\
-&= P_k\left(\left(1 - 2\epsilon_{k+1}\right)\check{Q}_\epsilon\right)
-   \quad (\because \text{the above formula } (\mu \to k+1)) \\
-&= \left(1 - 2\epsilon_{k+1}\right)\left(P_k\check{Q}_\epsilon\right)
-   \quad (\because \blkref{scalar_multiple_factors_out_of_right_factor}) \\
-&= \left(1 - 2\epsilon_{k+1}\right)\left(p_k\check{Q}_\epsilon\right)
-   \quad (\because \text{induction hypothesis}) \\
-&= \left(\left(1 - 2\epsilon_{k+1}\right)p_k\right)\check{Q}_\epsilon
-   \quad (\because \blkref{scalar_multiple_is_associative}) \\
-&= \left(p_k\left(1 - 2\epsilon_{k+1}\right)\right)\check{Q}_\epsilon
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}) \\
-&= p_{k+1}\check{Q}_\epsilon
-   \quad (\because \blkref{def_finite_product_of_complex_numbers})
-\end{aligned}`,
-      ),
-      paragraph([
-        "so it also holds for ",
-        math(String.raw`k+1`),
-        ". Since ",
-        math(String.raw`1 - 2\epsilon_\mu`),
-        " equals ",
-        math(String.raw`-1`),
-        " if ",
-        math(String.raw`\epsilon_\mu = 1`),
-        " and ",
-        math(String.raw`+1`),
-        " if ",
-        math(String.raw`\epsilon_\mu = 0`),
-        ", ",
-        math(String.raw`p_{M_{\mathrm{col}}}`),
-        " is the product of ",
-        math(String.raw`-1`),
-        " taken ",
-        math(String.raw`|\epsilon|`),
-        " times and ",
-        math(String.raw`+1`),
-        " taken the remaining number of times, and hence ",
-        math(String.raw`p_{M_{\mathrm{col}}} = (-1)^{|\epsilon|}`),
-        ". Below we set ",
-        math(String.raw`P := P_{M_{\mathrm{col}}}`),
-        " and ",
-        math(String.raw`c := \eta_{(1,\dots,1)}(-1)^{M_{\mathrm{col}}} \in \{+1,-1\}`),
-        ". By (1) and (3),",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\varepsilon\check{Q}_\epsilon
-&= \eta_\epsilon\check{Q}_\epsilon
-   \quad (\because \text{(1)}) \\
-&= \left(\eta_{(1,\dots,1)}(-1)^{M_{\mathrm{col}}-|\epsilon|}\right)\check{Q}_\epsilon
-   \quad (\because \text{(3)}) \\
-&= \left(\eta_{(1,\dots,1)}(-1)^{M_{\mathrm{col}}-|\epsilon|}\left((-1)^{|\epsilon|}(-1)^{|\epsilon|}\right)\right)\check{Q}_\epsilon
-   \quad (\because (-1)^{|\epsilon|}(-1)^{|\epsilon|} = \left((-1)(-1)\right)^{|\epsilon|} = 1^{|\epsilon|} = 1) \\
-&= \left(\eta_{(1,\dots,1)}\left((-1)^{M_{\mathrm{col}}-|\epsilon|}(-1)^{|\epsilon|}\right)(-1)^{|\epsilon|}\right)\check{Q}_\epsilon
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: associativity of multiplication}) \\
-&= \left(\eta_{(1,\dots,1)}(-1)^{M_{\mathrm{col}}}(-1)^{|\epsilon|}\right)\check{Q}_\epsilon
-   \quad (\because \text{law of exponents for nonnegative exponents } z^{a}z^{b} = z^{a+b}\text{ (from }\blkref{def_power_of_complex_number}\text{ by induction on } b \text{)}) \\
-&= c\left((-1)^{|\epsilon|}\check{Q}_\epsilon\right)
-   \quad (\because c\text{ as set, and }\blkref{scalar_multiple_is_associative}) \\
-&= c\left(P\check{Q}_\epsilon\right)
-   \quad (\because \text{the above } P\check{Q}_\epsilon = p_{M_{\mathrm{col}}}\check{Q}_\epsilon = (-1)^{|\epsilon|}\check{Q}_\epsilon)
-\end{aligned}`,
-      ),
-      paragraph([
-        "The sum ",
-        math(String.raw`\sum_\epsilon`),
-        " is taken as in ",
-        ref("def_sum_over_binary_words"),
-        ". Using ",
-        ref("check_joint_eigenspace_decomposition"),
-        " (2), namely ",
-        math(String.raw`\sum_\epsilon\check{Q}_\epsilon = I`),
-        ", we get",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\varepsilon
-&= \varepsilon I
-   \quad (\because \blkref{identity_matrix_is_right_unit_of_mat_mult}) \\
-&= \varepsilon\sum_{\epsilon}\check{Q}_\epsilon
-   \quad (\because \blkref{check_joint_eigenspace_decomposition}\text{ (2)}) \\
-&= \sum_{\epsilon}\varepsilon\check{Q}_\epsilon
-   \quad (\because \blkref{sum_over_binary_words_distributes_in_right_factor}) \\
-&= \sum_{\epsilon}c\left(P\check{Q}_\epsilon\right)
-   \quad (\because \text{the above formula applied at } 2^{M_{\mathrm{col}}} \text{ places simultaneously}) \\
-&= \sum_{\epsilon}\left(cP\right)\check{Q}_\epsilon
-   \quad (\because \blkref{scalar_multiple_factors_out_of_left_factor}) \\
-&= \left(cP\right)\sum_{\epsilon}\check{Q}_\epsilon
-   \quad (\because \blkref{sum_over_binary_words_distributes_in_right_factor}) \\
-&= \left(cP\right)I
-   \quad (\because \blkref{check_joint_eigenspace_decomposition}\text{ (2)}) \\
-&= cP
-   \quad (\because \blkref{identity_matrix_is_right_unit_of_mat_mult}) \\
-&= \eta_{(1,\dots,1)}(-1)^{M_{\mathrm{col}}}\prod_{\mu=1}^{M_{\mathrm{col}}}\left(I - 2\check{n}_\mu\right)
-   \quad (\because c,\ P\text{ as set})
-\end{aligned}`,
-      ),
-      paragraph([
-        "which gives (4).",
-      ]),
     ],
     conversion: {
       status: "added",
@@ -1398,6 +1266,7 @@ P_{k+1}\check{Q}_\epsilon
         "数値検証: sagemath/check/epsilon_eigenvalue_on_check_Q/（厳密計算。本文の ψ̌ で M_col = 2, 3、結合定数 3 組）。旧い浮動小数点の検算 sagemath/check/053_claim_even_sector_closing/check_02 も残っている。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: (1) の (η − 1)(η + 1) の鎖の (ηη − η) + (η − 1) = ηη − 1 を、complex_numbers_form_a_field の「加法の結合則と逆元」の 1 行で当てていた（差の定義・和の結合律 2 回・左から足す逆元・左から足す 0_C を束ねており、後の 2 つは体の公理に無い）。def_complex_difference（2 か所へ同時適用）・和の結合律・和の結合律（右辺から左辺へ）・negation_plus_self_is_zero_in_cc・complex_zero_plus_is_original・def_complex_difference（右辺から左辺へ）を 1 行に 1 つずつ当てる 6 行に割った（鎖は 4 行から 9 行）。式の両端と主張は不変。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: (1) の (η − 1)(η + 1) の鎖の 2 行目 (η − 1)η + (η − 1)·1 = (ηη − η) + (η − 1) を、complex_numbers_form_a_field の「分配則と乗法の単位元」の 1 行で当てていた（差についての右からの分配と、積の単位元の 2 か所を束ねていた。差についての分配律は本文に無い）。積の単位元（z·1_C = z）・def_complex_difference（2 か所へ同時適用）・右からの分配律・negation_times_complex_is_negation_of_product_in_cc（z → 1, w → η）・積の単位元（1_C·z = z）を 1 行に 1 つずつ当てる 5 行に割り、続く def_complex_difference の行はこの中へ入った（鎖は 9 行から 12 行）。1 行目の根拠の書き方を「左からの分配律」に揃えた。式の両端と主張は不変。",
+        "2026-12-13: どのブロックも使わない (4)（ε = η_{(1,…,1)}(−1)^{M_col} Π(I − 2ň_μ)）とその証明の段を、参照用ノート note_closing_002_claim_epsilon_eigenvalue_on_check_Q_unused_item_parity_form へ移した（ゴール台帳の本文の段のルール「本文に置くもの」）。(4) を引いていた max_eigenvector_in_even_sector の (3) は先に参照用ノートへ移してある。(1)(2)(3) の番号は変えていない。",
       ],
     },
   },
@@ -1511,7 +1380,7 @@ P_{k+1}\check{Q}_\epsilon
         " by ",
         math(String.raw`\check\Lambda_\epsilon \in \mathbb{R}`),
         " from ",
-        ref("eigenvalues_of_V_plus"),
+        ref("def_check_Lambda_epsilon"),
         " is read as ",
         math(String.raw`\left(\check\Lambda_\epsilon\right)_{\mathbb{C}}\check{Q}_\epsilon`),
         " (",
@@ -1550,7 +1419,11 @@ P_{k+1}\check{Q}_\epsilon
         math(String.raw`|\epsilon|_{k+1} = |\epsilon|_k + \epsilon_{k+1}`),
         ", and ",
         math(String.raw`0 \le |\epsilon|_k \le k`),
-        " hold (by the definition of the count).",
+        " hold (by ",
+        math(String.raw`|\epsilon|`),
+        " of ",
+        ref("def_check_epsilon_weight"),
+        " and the definition of the count).",
       ]),
       paragraph([
         "Step 1 (decomposition of the trace).",
@@ -1757,7 +1630,7 @@ P_{k+1}\check{Q}_\epsilon
 &&\bigl(\because\ \check{t}_\epsilon\ \text{as set}\bigr)\\
 &= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}}\check{u}^{(\epsilon_\mu)}\Bigr)
    \Bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\Bigl(\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)
-&&\bigl(\because\ \blkref{eigenvalues_of_V_plus}\ \text{: the definition of}\ \check\Lambda_\epsilon\ \text{}\bigr)\\
+&&\bigl(\because\ \blkref{def_check_Lambda_epsilon}\ \text{: the definition of}\ \check\Lambda_\epsilon\ \text{}\bigr)\\
 &= \Bigl(\prod_{\mu=1}^{M_{\mathrm{col}}}\check{u}^{(\epsilon_\mu)}\Bigr)
    \Bigl((2\sinh 2K_2)^{M_{\mathrm{col}}/2}\prod_{\mu=1}^{M_{\mathrm{col}}}\exp\!\left(\gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\right)\Bigr)
 &&\bigl(\because\ \blkref{real_exp_of_finite_sum}\ (m \to M_{\mathrm{col}},\ j \to \mu,\ x_j \to \gamma(\tilde\theta_\mu)(\epsilon_\mu - \tfrac12))\bigr)\\
@@ -2810,6 +2683,118 @@ D_0G
     },
   },
   {
+    id: "closing_005_claim_open_chain_bond_map_is_bijective",
+    kind: "claim",
+    title: { text: "The map sending an open-chain configuration to its end spin and the products of neighbouring spins is a bijection" },
+    labels: ["open_chain_bond_map_is_bijective"],
+    statement: [
+      paragraph([
+        "Use the notation of ",
+        ref("def_open_chain_spin_energy"),
+        " (",
+        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq 2}`),
+        ", ",
+        math(String.raw`\mathfrak M`),
+        "). The map",
+      ]),
+      displayMath(
+        String.raw`\Phi : \mathfrak{M} \longrightarrow \{-1,1\}\times\{-1,1\}^{M_{\mathrm{col}}-1},
+\qquad
+\Phi(s) := \left(s(1);\ t_1(s),\dots,t_{M_{\mathrm{col}}-1}(s)\right), \quad t_m(s) := s(m)s(m+1)\in\{-1,1\}`,
+      ),
+      paragraph([
+        "is a bijection.",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "Given ",
+        math(String.raw`(u; \tau_1,\dots,\tau_{M_{\mathrm{col}}-1})\in\{-1,1\}\times\{-1,1\}^{M_{\mathrm{col}}-1}`),
+        ", the rules ",
+        math(String.raw`s(1) := u`),
+        " and ",
+        math(String.raw`s(m+1) := s(m)\tau_m`),
+        " determine ",
+        math(String.raw`s(2),\dots,s(M_{\mathrm{col}})`),
+        " uniquely in this order (since ",
+        math(String.raw`s(m)s(m) = 1`),
+        ", ",
+        math(String.raw`s(m+1) = s(m)\tau_m`),
+        " is equivalent to ",
+        math(String.raw`\tau_m = s(m)s(m+1)`),
+        "), and conversely the ",
+        math(String.raw`s`),
+        " built by this procedure gives back the original tuple as ",
+        math(String.raw`\Phi(s)`),
+        ". Hence ",
+        math(String.raw`\Phi`),
+        " is a bijection. Both sets have ",
+        math(String.raw`2^{M_{\mathrm{col}}}`),
+        " elements.",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: open_chain_partition_sum の証明の中の Φ が全単射であること（Step 1）を、open_chain_endpoint_product_sum が使うので主張にした。",
+      ],
+    },
+  },
+  {
+    id: "closing_005_claim_binary_word_to_sign_word_is_bijective",
+    kind: "claim",
+    title: { text: "The componentwise map from words in 0 and 1 to words in ±1 is a bijection" },
+    labels: ["binary_word_to_sign_word_is_bijective"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`r \in \mathbb{Z}_{\geq 1}`),
+        " and use ",
+        math(String.raw`\{0,1\}^{r}`),
+        " of ",
+        ref("def_sum_over_binary_words"),
+        ". Define the map ",
+        math(String.raw`\varsigma : \{0,1\} \to \{-1,1\}`),
+        " by ",
+        math(String.raw`\varsigma(e) := 2e - 1`),
+        " (",
+        math(String.raw`\varsigma(1) = 1`),
+        ", ",
+        math(String.raw`\varsigma(0) = -1`),
+        "). Then the map ",
+        math(String.raw`\epsilon \mapsto (\varsigma(\epsilon_1),\dots,\varsigma(\epsilon_{r}))`),
+        " from ",
+        math(String.raw`\{0,1\}^{r}`),
+        " to ",
+        math(String.raw`\{-1,1\}^{r}`),
+        " is a bijection.",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "Since ",
+        math(String.raw`\varsigma`),
+        " is a bijection, the map ",
+        math(String.raw`\epsilon \mapsto (\varsigma(\epsilon_1),\dots,\varsigma(\epsilon_{r}))`),
+        " from ",
+        math(String.raw`\{0,1\}^{r}`),
+        " to ",
+        math(String.raw`\{-1,1\}^{r}`),
+        " is also a bijection (its inverse map is obtained by applying the inverse map ",
+        math(String.raw`\tau \mapsto (\tau+1)/2`),
+        " of ",
+        math(String.raw`\varsigma`),
+        " componentwise).",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: open_chain_partition_sum の証明の中の写像 ε ↦ (ς(ε_1),…,ς(ε_{M_col−1})) が全単射であること（Step 1）を、open_chain_endpoint_product_sum が使うので主張にした。",
+      ],
+    },
+  },
+  {
     id: "closing_005_claim_open_chain_partition_sum",
     kind: "claim",
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 7 },
@@ -2866,27 +2851,9 @@ D_0G
 \Phi(s) := \left(s(1);\ t_1(s),\dots,t_{M_{\mathrm{col}}-1}(s)\right), \quad t_m(s) := s(m)s(m+1)\in\{-1,1\}`,
       ),
       paragraph([
-        "is a bijection. Indeed, given ",
-        math(String.raw`(u; \tau_1,\dots,\tau_{M_{\mathrm{col}}-1})\in\{-1,1\}\times\{-1,1\}^{M_{\mathrm{col}}-1}`),
-        ", the rules ",
-        math(String.raw`s(1) := u`),
-        " and ",
-        math(String.raw`s(m+1) := s(m)\tau_m`),
-        " determine ",
-        math(String.raw`s(2),\dots,s(M_{\mathrm{col}})`),
-        " uniquely in this order (since ",
-        math(String.raw`s(m)s(m) = 1`),
-        ", ",
-        math(String.raw`s(m+1) = s(m)\tau_m`),
-        " is equivalent to ",
-        math(String.raw`\tau_m = s(m)s(m+1)`),
-        "), and conversely the ",
-        math(String.raw`s`),
-        " built by this procedure gives back the original tuple as ",
-        math(String.raw`\Phi(s)`),
-        ". Both sets have ",
-        math(String.raw`2^{M_{\mathrm{col}}}`),
-        " elements.",
+        "is a bijection by ",
+        ref("open_chain_bond_map_is_bijective"),
+        ".",
       ]),
       paragraph([
         "Further, define the map ",
@@ -2897,9 +2864,11 @@ D_0G
         math(String.raw`\varsigma(1) = 1`),
         ", ",
         math(String.raw`\varsigma(0) = -1`),
-        "). Since ",
-        math(String.raw`\varsigma`),
-        " is a bijection, the map ",
+        "). By ",
+        ref("binary_word_to_sign_word_is_bijective"),
+        " (",
+        math(String.raw`r \to M_{\mathrm{col}}-1`),
+        "), the map ",
         math(String.raw`\epsilon \mapsto (\varsigma(\epsilon_1),\dots,\varsigma(\epsilon_{M_{\mathrm{col}}-1}))`),
         " from ",
         math(String.raw`\{0,1\}^{M_{\mathrm{col}}-1}`),
@@ -2907,11 +2876,7 @@ D_0G
         ref("def_sum_over_binary_words"),
         " to ",
         math(String.raw`\{-1,1\}^{M_{\mathrm{col}}-1}`),
-        " is also a bijection (its inverse map is obtained by applying the inverse map ",
-        math(String.raw`\tau \mapsto (\tau+1)/2`),
-        " of ",
-        math(String.raw`\varsigma`),
-        " componentwise).",
+        " is a bijection.",
       ]),
       paragraph([
         "Step 2 (computation of the spin sum). As a preparation, for each ",
@@ -2969,6 +2934,7 @@ D_0G
       status: "added",
       notes: [
         "数値検証: sagemath/check/open_chain_partition_sum/（旧: sagemath/check/053_claim_even_sector_closing/check_03 の M=2,…,8 の全配置の直接列挙）。",
+        "2026-12-13: Step 1 の Φ が全単射であることと、ε ↦ (ς(ε_1),…,ς(ε_{M_col−1})) が全単射であることの議論を、主張 open_chain_bond_map_is_bijective・binary_word_to_sign_word_is_bijective へ移し、Step 1 はそれらを引く形にした（open_chain_endpoint_product_sum がこの証明の Step 1 を引いていたため。同じ議論を二か所に置かない）。主張は変えていない。",
         "2026-11-04: SageMath の検算を付けるときに、exp(KE(s)) = Π_m exp(Kt_m) の根拠が theorem_exp_product（二つの行列の主張）の n = 1 を指していた誤りを real_exp_of_finite_sum に直し、E(s) の書き替え・分配則・指数法則を準備の鎖に分けた。和の付け替えの行が準備の等式の適用も兼ねていたので二行に分けた。付け替えた後の和の添字を s(1)・t_m と同じ記号で書いていたのを u・τ_m にし、Step 1 の t_m を s の関数 t_m(s) と書いた。名前だけだった「有限個の因子の積の展開」は、写像 ς(e) := 2e − 1 で {0,1}^{M_col−1} の和へ付け替えて expansion_of_finite_product_of_two_term_sums_of_real_numbers を引く行にし、「二元集合上の二つの有限和」を ς の値・a·1 = a・a(−1) = −a・c + c = 2c の行に分けた。cosh の定義の行の前に置いていた文を行末のラベル参照にし、主張文に M_col ∈ ℤ_{≥2}・exp・cosh・冪の定義を書いた。主張は変えていない。",
         "2026-11-18（Lean の通しの証明のゴールラインの確認）: 最後の鎖の「ℝ で a·(−1) = −a を各因子へ」の行を、ℝ の乗法の可換則（set_and_algebra_notation）を各因子へ当てる行と real_minus_one_times_is_negation（a → K）を各因子へ当てる行の 2 行に割った。鎖の両端と主張は不変。",
         "2026-11-18（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w13)。単位元・交換律の名前だけの根拠の件）: 最後の鎖の名前だけの根拠「ℝ で a·1 = a を各因子へ」を、set_and_algebra_notation の乗法の単位元 p·1 = p（p → K）の参照にした。主張・鎖・段数は不変。",
@@ -3031,9 +2997,7 @@ D_0G
     ],
     proof: [
       paragraph([
-        "Step 1 (change of variables). We use the bijection from Step 1 of the proof of ",
-        ref("open_chain_partition_sum"),
-        ",",
+        "Step 1 (change of variables). The map",
       ]),
       displayMath(
         String.raw`\Phi : \mathfrak{M} \longrightarrow \{-1,1\}\times\{-1,1\}^{M_{\mathrm{col}}-1},
@@ -3041,23 +3005,19 @@ D_0G
 \Phi(s) := \left(s(1);\ t_1(s),\dots,t_{M_{\mathrm{col}}-1}(s)\right), \quad t_m(s) := s(m)s(m+1)\in\{-1,1\}`,
       ),
       paragraph([
-        "From ",
-        math(String.raw`(u;\tau_1,\dots,\tau_{M_{\mathrm{col}}-1})`),
-        ", setting ",
-        math(String.raw`s(1):=u`),
-        " and using the recurrence ",
-        math(String.raw`s(m+1):=s(m)\tau_m`),
-        ", the values ",
-        math(String.raw`s(2),\dots,s(M_{\mathrm{col}})`),
-        " are uniquely recovered, and this recovery is the inverse map of ",
-        math(String.raw`\Phi`),
-        ". We also use ",
+        "is a bijection by ",
+        ref("open_chain_bond_map_is_bijective"),
+        ". Also, setting ",
         math(String.raw`\varsigma(e) := 2e-1`),
-        " and the bijection ",
+        ", the map ",
         math(String.raw`\epsilon \mapsto (\varsigma(\epsilon_1),\dots,\varsigma(\epsilon_{M_{\mathrm{col}}-1}))`),
         " (",
         math(String.raw`\{0,1\}^{M_{\mathrm{col}}-1}\to\{-1,1\}^{M_{\mathrm{col}}-1}`),
-        ") from Step 1 of the same proof.",
+        ") is a bijection by ",
+        ref("binary_word_to_sign_word_is_bijective"),
+        " (",
+        math(String.raw`r \to M_{\mathrm{col}}-1`),
+        ").",
       ]),
       paragraph([
         "Step 2 (rewriting the endpoint factor). For each ",
@@ -3197,6 +3157,7 @@ s(M_{\mathrm{col}})s(1)\exp(KE(s))
       status: "added",
       notes: [
         "数値検証: sagemath/check/open_chain_endpoint_product_sum/（旧: sagemath/check/053_claim_even_sector_closing/check_03 の M=2,…,8 の全配置の直接列挙）。",
+        "2026-12-13: Step 1 は open_chain_partition_sum の証明の Step 1 の全単射 Φ・ς を引いていた。ほかの証明の中の事実は根拠にならないので、Φ を自分で置いて主張 open_chain_bond_map_is_bijective を、ς を自分で置いて主張 binary_word_to_sign_word_is_bijective（r → M_col−1）を引く形にした。逆写像の構成の説明は主張の証明に移った。主張は変えていない。",
         "2026-11-04: SageMath の検算を付けるときに、exp(KE(s)) = Π_m exp(Kt_m) の根拠が theorem_exp_product（二つの行列の主張）の n = 1 を指していた誤りを、open_chain_partition_sum の準備の等式（real_exp_of_finite_sum）に直した。Step 2 の Π_{m=2}^{M_col−1} は M_col = 2 で因子が無く def_finite_product_of_real_numbers が定めない積だったので、M_col = 2 を別の鎖にした。主張の左辺の因子 s(M_col)s(1) を Step 2 の s(1)s(M_col) へ移す可換性の行と、二つの有限積の因子を対にする行（finite_product_of_real_products）を、名前だけの「Step 1 の全単射と直前の等式」から分けた。別のブロックの証明の途中の等式を引かないよう、exp(KE(s)) の鎖をこの証明にも置いた。付け替えた後の和の添字を u・τ_m にし、積の展開を open_chain_partition_sum と同じく ς で expansion_of_finite_product_of_two_term_sums_of_real_numbers を引く行にした。主張文に M_col ∈ ℤ_{≥2}・exp・sinh・冪の定義を書いた。主張は変えていない。",
         "2026-11-18（Lean の通しの証明のゴールラインの確認）: 最後の鎖の「ℝ で a·(−1) = −a を各因子へ」の行を、ℝ の乗法の可換則（set_and_algebra_notation）を各因子へ当てる行と real_minus_one_times_is_negation（a → K）を各因子へ当てる行の 2 行に割った。続く「ℝ で a + (−1)b = a − b を各因子へ」の行も、real_minus_one_times_is_negation（a → exp(−K)）を各因子へ当てる行と def_real_difference（y → exp(K)、z → exp(−K)）を右辺から左辺へ当てる行の 2 行に割った。鎖の両端と主張は不変。",
         "2026-11-18（Lean の通しの証明のゴールラインの確認）: Step 2 の M_col ≥ 3 の鎖の 2 行目の名前だけの根拠「ℝ の乗法の可換性と結合性」と、被加数の鎖の 1 行目の「ℝ の乗法の可換性」を、set_and_algebra_notation（ℝ は順序体）の参照にした（1 行目は p → s(M_col)、q → s(1) の代入つき）。鎖と主張は不変。",
@@ -4259,7 +4220,7 @@ V_1^{(+)}
 \mathrm{im}\,\check{Q}_{(1,\dots,1)} \subseteq \mathcal{F}^{(+)}`,
     },
     labels: ["max_eigenvector_in_even_sector"],
-    lean: ["Ising2D.max_eigenvector_in_even_sector", "Ising2D.vPlusDataOf_eta_univ_eq_one", "Ising2D.neg_one_pow_mul_neg_one_pow", "Ising2D.card_le_of_finset", "Ising2D.CheckFermi.eta_eq_neg_one_pow_sub_card", "Ising2D.CheckFermi.eta_eq_neg_one_pow_add_card", "Ising2D.CheckFermi.epsilon_mul_Qproj_eq_neg_one_pow_add_card", "Ising2D.CheckFermi.epsilon_eq_neg_one_pow_smul_parityProd", "Ising2D.eigenspace_VPlus_max_subset_evenSector", "Ising2D.CheckFermi.epsilon_mul_Qproj_univ_of_eta", "Ising2D.CheckFermi.Qproj_univ_mulVec_of_mem_range", "Ising2D.CheckFermi.epsilon_mulVec_of_mem_range_univ"],
+    lean: ["Ising2D.max_eigenvector_in_even_sector", "Ising2D.vPlusDataOf_eta_univ_eq_one", "Ising2D.neg_one_pow_mul_neg_one_pow", "Ising2D.card_le_of_finset", "Ising2D.CheckFermi.eta_eq_neg_one_pow_sub_card", "Ising2D.CheckFermi.eta_eq_neg_one_pow_add_card", "Ising2D.CheckFermi.epsilon_mul_Qproj_eq_neg_one_pow_add_card", "Ising2D.eigenspace_VPlus_max_subset_evenSector", "Ising2D.CheckFermi.epsilon_mul_Qproj_univ_of_eta", "Ising2D.CheckFermi.Qproj_univ_mulVec_of_mem_range", "Ising2D.CheckFermi.epsilon_mulVec_of_mem_range_univ"],
     statement: [
       paragraph([
         "Let ",
@@ -4270,6 +4231,14 @@ V_1^{(+)}
         math(String.raw`\eta_\epsilon`),
         " of ",
         ref("epsilon_eigenvalue_on_check_Q"),
+        ", the ",
+        math(String.raw`\check{Q}_\epsilon`),
+        " of ",
+        ref("def_check_Q_epsilon"),
+        ", and the ",
+        math(String.raw`|\epsilon|`),
+        " of ",
+        ref("def_check_epsilon_weight"),
         ", the following hold.",
       ]),
       list([
@@ -4283,13 +4252,13 @@ V_1^{(+)}
           ".",
         ],
         [
-          math(String.raw`\text{(3)}\quad \varepsilon
-= (-1)^{M_{\mathrm{col}}}\prod_{\mu=1}^{M_{\mathrm{col}}}\left(I - 2\check{n}_\mu\right)`),
-        ],
-        [
           math(String.raw`\text{(4)}\quad \mathrm{im}\,\check{Q}_{(1,\dots,1)}
 \subseteq \mathcal{F}^{(+)}`),
-          " (the ",
+          " (the image ",
+          math(String.raw`\mathrm{im}`),
+          " of ",
+          ref("def_matrix_image"),
+          " and the ",
           math(String.raw`\mathcal{F}^{(+)}`),
           " of ",
           ref("def_even_eigenvectors_of_epsilon"),
@@ -4299,7 +4268,11 @@ V_1^{(+)}
           math(String.raw`\check\Lambda_{\max}`),
           " belong to ",
           math(String.raw`\mathcal{F}^{(+)}`),
-          "**.",
+          "** (",
+          math(String.raw`\check\Lambda_{\max}`),
+          " is that of ",
+          ref("def_check_Lambda_max"),
+          ").",
         ],
       ]),
     ],
@@ -4371,7 +4344,7 @@ V_1^{(+)}
         String.raw`\begin{aligned}
 |\epsilon|
 &= \#\{\mu \in \check{\mathcal{M}} \mid \epsilon_\mu = 1\}
-&&(\because\ \blkref{epsilon_eigenvalue_on_check_Q}\text{: } |\epsilon| \text{ as set}) \\
+&&(\because\ \blkref{def_check_epsilon_weight}) \\
 &\leq \#\check{\mathcal{M}}
 &&(\because\ \text{the number of elements of a subset of a finite set is at most the number of elements of the whole set}) \\
 &= M_{\mathrm{col}}
@@ -4457,18 +4430,6 @@ V_1^{(+)}
 &&(\because\ \text{the chain above: } \eta_\epsilon = (-1)^{M_{\mathrm{col}}+|\epsilon|})
 \end{aligned}`,
       ),
-      paragraph(["(3)"]),
-      displayMath(
-        String.raw`\begin{aligned}
-\varepsilon
-&= \left(\eta_{(1,\dots,1)}(-1)^{M_{\mathrm{col}}}\right)\prod_{\mu=1}^{M_{\mathrm{col}}}\left(I - 2\check{n}_\mu\right)
-&&(\because\ \blkref{epsilon_eigenvalue_on_check_Q}\ \text{(4)}) \\
-&= \left(1_{\mathbb{C}}(-1)^{M_{\mathrm{col}}}\right)\prod_{\mu=1}^{M_{\mathrm{col}}}\left(I - 2\check{n}_\mu\right)
-&&(\because\ \text{(1)}) \\
-&= (-1)^{M_{\mathrm{col}}}\prod_{\mu=1}^{M_{\mathrm{col}}}\left(I - 2\check{n}_\mu\right)
-&&(\because\ 1_{\mathbb{C}}\ \text{is the multiplicative identity; }\blkref{complex_numbers_form_a_field})
-\end{aligned}`,
-      ),
       paragraph([
         "(4) First we show ",
         math(String.raw`\varepsilon\check{Q}_{(1,\dots,1)} = \check{Q}_{(1,\dots,1)}`),
@@ -4488,7 +4449,9 @@ V_1^{(+)}
       paragraph([
         "Take ",
         math(String.raw`y \in \mathrm{im}\,\check{Q}_{(1,\dots,1)}`),
-        "; then we can take ",
+        "; then, by the definition of the image in ",
+        ref("def_matrix_image"),
+        ", we can take ",
         math(String.raw`x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}`),
         " with ",
         math(String.raw`y = \check{Q}_{(1,\dots,1)}x`),
@@ -4558,6 +4521,7 @@ V_1^{(+)}
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。",
         "2026-11-04（全証明の SageMath 検算）: 散文の推論を (∵) 付きの鎖にした。主張は変えていない。(1) は trace_of_epsilon_V_plus の読み方（左辺が右辺の像 r_ℂ、r ∈ ℝ_{>0}）と trace_of_epsilon_V_plus_via_check_eigenvalues の z > 0 の定め方をつなぐ行を足した 3 行の含意の鎖に、(2) の「(1) を代入して」と定義の無い負の冪 (−1)^{−|ϵ|} を、準備 (P1) (−1)^k(−1)^k = 1_ℂ・(P2) |ϵ| ≤ M_col と非負の冪だけの 8 行の鎖に、(3) を 3 行の鎖に、(4) の εQ̌_{(1,…,1)} = Q̌_{(1,…,1)} を、Lean の具体版の epsilon_mul_Qproj_univ と同じ η_{(1,…,1)} = +1 を代入する 3 行の鎖に、「冪等性より y = Q̌y」を y = Q̌x からの 4 行の鎖に、言い換えを max_eigenvalue_of_V_plus_simple (3) を引く 2 行の鎖にした。計算の誤りは無かった。",
         "数値検証: sagemath/check/max_eigenvector_in_even_sector/（厳密計算。本文の ψ̌ と実際の V^{(+)} で M_col = 2, 3、結合定数 3 組）。旧い浮動小数点の検算 sagemath/check/053_claim_even_sector_closing/check_02 も残っている。",
+        "2026-12-13: どのブロックも使わない (3)（ε = (−1)^{M_col} Π(I − 2ň_μ)）とその証明の段を、参照用ノート note_closing_007_theorem_max_eigenvector_in_even_sector_parity_form へ移した（ゴール台帳の本文の段のルール「本文に置くもの」）。(1) は (2)(4) の証明が使うので残した。(1)(2)(4) の番号は変えていない。",
       ],
     },
   },

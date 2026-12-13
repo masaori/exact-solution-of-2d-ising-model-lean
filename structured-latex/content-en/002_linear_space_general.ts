@@ -7020,12 +7020,10 @@ I_{st}
     },
   },
   {
-    id: "linear_space_general_001_theorem_tensor_product_basis",
-    kind: "theorem",
-    origin: { path: "_old/typst/parts/002_線型空間の一般論/000_theorem_テンソル積の基底は基底のテンソル積.typ", ordinal: 1 },
-    title: { text: "Bases formed by Kronecker products" },
-    labels: ["tensor_basis"],
-    lean: ["Ising2D.tensor_basis", "Ising2D.vecKron_single_apply", "Ising2D.E_eq_siteProd_single"],
+    id: "linear_space_general_001_definition_kronecker_matrix_units",
+    kind: "definition",
+    title: { text: "Kronecker products of matrix units" },
+    labels: ["def_kronecker_matrix_units"],
     statement: [
       paragraph([
         "Let ",
@@ -7044,18 +7042,51 @@ I_{st}
         math(String.raw`0`),
         "; ",
         math(String.raw`i,j\in\{1,2\}`),
-        "), and let ",
+        "). For ",
+        math(String.raw`I=(i_1,\dots,i_M),\ J=(j_1,\dots,j_M)\in\mathcal{I}_M`),
+        " define",
+      ]),
+      displayMath(
+        String.raw`E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\mathbb{C})`,
+      ),
+      paragraph(["."]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 tensor_basis の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_001_theorem_tensor_product_basis",
+    kind: "theorem",
+    origin: { path: "_old/typst/parts/002_線型空間の一般論/000_theorem_テンソル積の基底は基底のテンソル積.typ", ordinal: 1 },
+    title: { text: "Bases formed by Kronecker products" },
+    labels: ["tensor_basis"],
+    lean: ["Ising2D.tensor_basis", "Ising2D.vecKron_single_apply", "Ising2D.E_eq_siteProd_single"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`M \in \mathbb{Z}_{\geq 1}`),
+        ", with the notation of ",
+        ref("def_kronecker"),
+        ". Use ",
+        math(String.raw`E_{I,J} \in \mathrm{Mat}(2^M,\mathbb{C})`),
+        " (",
+        math(String.raw`I,J\in\mathcal{I}_M`),
+        ") of ",
+        ref("def_kronecker_matrix_units"),
+        ". Let ",
         math(String.raw`e_1=(1,0),\ e_2=(0,1)`),
         " be the standard basis of ",
         math(String.raw`\mathbb{C}^2`),
         ". For ",
-        math(String.raw`I=(i_1,\dots,i_M),\ J=(j_1,\dots,j_M)\in\mathcal{I}_M`),
+        math(String.raw`I=(i_1,\dots,i_M)\in\mathcal{I}_M`),
         " put",
       ]),
       displayMath(
-        String.raw`E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\mathbb{C}),
-\qquad
-f_I := e_{i_1}\boxtimes\cdots\boxtimes e_{i_M} \in \mathbb{C}^{2^M}`,
+        String.raw`f_I := e_{i_1}\boxtimes\cdots\boxtimes e_{i_M} \in \mathbb{C}^{2^M}`,
       ),
       paragraph([". Then the following hold."]),
       list([
@@ -7150,9 +7181,9 @@ I\neq K \text{ gives } i_k\neq k_k \text{ for some } k \text{, and that factor i
         String.raw`\begin{aligned}
 \left(E_{I,J}\right)_{\nu(K),\nu(L)}
 &= \prod_{k=1}^{M}(E_{i_kj_k})_{k_kl_k}
-&&(\because \blkref{def_kronecker} \text{: how the entries of the Kronecker product are defined}) \\
+&&(\because \blkref{def_kronecker_matrix_units} \text{: definition of } E_{I,J} \text{, and } \blkref{def_kronecker} \text{: how the entries of the Kronecker product are defined}) \\
 &= \prod_{k=1}^{M}\delta_{i_kk_k}\delta_{j_kl_k}
-&&(\because (E_{ij})_{st}=\delta_{is}\delta_{jt}) \\
+&&(\because (E_{ij})_{st}=\delta_{is}\delta_{jt}\text{, by }\blkref{def_kronecker_matrix_units} \text{: definition of } E_{ij} \text{ there}) \\
 &= \begin{cases}1 & (I=K \text{ and } J=L)\\ 0 & (\text{otherwise})\end{cases}
 &&(\because I=K \text{ and } J=L \text{ make every factor } 1\text{; }
 \text{otherwise some factor equals } 0 \text{})
@@ -7223,6 +7254,51 @@ I\neq K \text{ gives } i_k\neq k_k \text{ for some } k \text{, and that factor i
     },
   },
   {
+    id: "linear_space_general_definition_kronecker_family_of_four_matrices",
+    kind: "definition",
+    title: { text: "The family of Kronecker products made from four matrices of order 2" },
+    labels: ["def_kronecker_family_of_four_matrices"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`M \in \mathbb{Z}_{\geq 1}`),
+        ", with the notation of ",
+        ref("def_kronecker"),
+        ". Let ",
+        math(String.raw`b_1,b_2,b_3,b_4 \in \mathrm{Mat}(2,\mathbb{C})`),
+        ". Let ",
+        math(String.raw`\mathcal{P} := \{1,2,3,4\}^M`),
+        " and ",
+        math(String.raw`N := 4^M`),
+        ", and let ",
+        math(String.raw`\pi : \{1,\dots,N\} \to \mathcal{P}`),
+        " be a bijection (it exists since ",
+        math(String.raw`\#\mathcal{P} = 4^M`),
+        "; ",
+        math(String.raw`\#\mathcal{P} = 4^M`),
+        " holds because each element of ",
+        math(String.raw`\mathcal{P}`),
+        " is an ",
+        math(String.raw`M`),
+        "-tuple with 4 choices for each entry). For ",
+        math(String.raw`q \in \{1,\dots,N\}`),
+        " write ",
+        math(String.raw`\pi(q) = (\pi(q)_1,\dots,\pi(q)_M)`),
+        " and define",
+      ]),
+      displayMath(
+        String.raw`F_q := b_{\pi(q)_1}\boxtimes\cdots\boxtimes b_{\pi(q)_M} \in \mathrm{Mat}(2^M,\mathbb{C})`,
+      ),
+      paragraph(["."]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 kronecker_family_of_spanning_family_spans の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "linear_space_general_claim_kronecker_family_of_spanning_family_spans",
     kind: "claim",
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 1 },
@@ -7247,31 +7323,26 @@ I\neq K \text{ gives } i_k\neq k_k \text{ for some } k \text{, and that factor i
         math(String.raw`c_1,c_2,c_3,c_4 \in \mathbb{C}`),
         " such that ",
         math(String.raw`A = \sum_{a=1}^{4} c_a b_a`),
-        ". Let ",
-        math(String.raw`\mathcal{P} := \{1,2,3,4\}^M`),
-        " and ",
-        math(String.raw`N := 4^M`),
-        ", and let ",
-        math(String.raw`\pi : \{1,\dots,N\} \to \mathcal{P}`),
-        " be a bijection (it exists since ",
-        math(String.raw`\#\mathcal{P} = 4^M`),
-        "; ",
-        math(String.raw`\#\mathcal{P} = 4^M`),
-        " holds because each element of ",
-        math(String.raw`\mathcal{P}`),
-        " is an ",
+        ". For this ",
         math(String.raw`M`),
-        "-tuple with 4 choices for each entry). For ",
+        " and ",
+        math(String.raw`b_1,b_2,b_3,b_4`),
+        ", use ",
+        math(String.raw`\mathcal{P}`),
+        ", ",
+        math(String.raw`N`),
+        ", ",
+        math(String.raw`\pi`),
+        " and ",
+        math(String.raw`F_q \in \mathrm{Mat}(2^M,\mathbb{C})`),
+        " (",
         math(String.raw`q \in \{1,\dots,N\}`),
-        " write ",
-        math(String.raw`\pi(q) = (\pi(q)_1,\dots,\pi(q)_M)`),
-        " and put",
+        ") of ",
+        ref("def_kronecker_family_of_four_matrices"),
+        ".",
       ]),
-      displayMath(
-        String.raw`F_q := b_{\pi(q)_1}\boxtimes\cdots\boxtimes b_{\pi(q)_M} \in \mathrm{Mat}(2^M,\mathbb{C})`,
-      ),
       paragraph([
-        ". Then the family ",
+        "Then the family ",
         math(String.raw`(F_q)_{q\in\{1,\dots,N\}}`),
         " (",
         math(String.raw`\left(b_{a_1}\boxtimes\cdots\boxtimes b_{a_M}\right)_{(a_1,\dots,a_M)\in\mathcal{P}}`),
@@ -7400,7 +7471,7 @@ A_1\boxtimes\cdots\boxtimes A_M
 &= b_{a_1}\boxtimes\cdots\boxtimes b_{a_M}
 &&(\because\ A_k = b_{a_k})\\
 &= F_{q_0}
-&&(\because\ q_0\ \text{and}\ F_{q_0}\ \text{: definitions})\\
+&&(\because\ q_0\ \text{as chosen, and }\blkref{def_kronecker_family_of_four_matrices}\ \text{:}\ F_{q_0}\ \text{by definition})\\
 &= 1_{\mathbb{C}}F_{q_0}
 &&\bigl(\because\ \blkref{scalar_multiple_by_one}\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= \delta_{q_0q_0}F_{q_0}
@@ -7496,7 +7567,7 @@ A_1\boxtimes\cdots\boxtimes A_M
         " (",
         math(String.raw`\kappa_1,\dots,\kappa_N \in \mathbb{C}`),
         "). By the definition in ",
-        ref("tensor_basis"),
+        ref("def_kronecker_matrix_units"),
         ", each ",
         math(String.raw`E_{I_t,J_t}`),
         " is a Kronecker product of ",
@@ -7989,6 +8060,229 @@ W
     },
   },
   {
+    id: "linear_space_general_claim_nonnegative_real_square_is_monotone",
+    kind: "claim",
+    title: { text: "Monotonicity of squaring on nonnegative real numbers" },
+    labels: ["nonnegative_real_square_is_monotone"],
+    statement: [
+      paragraph([
+        "If ",
+        math(String.raw`u,v\in\mathbb{R}_{\ge 0}`),
+        " satisfy ",
+        math(String.raw`u\le v`),
+        ", then ",
+        math(String.raw`u^2\le v^2`),
+        ".",
+      ]),
+    ],
+    proof: [
+      displayMath(String.raw`\begin{aligned}
+u^2&=u\cdot u &&(\because\ \text{definition of the square})\\
+&\le v\cdot u &&(\because\ u\le v,\ u\ge0)\\
+&\le v\cdot v &&(\because\ u\le v,\ v\ge0)\\
+&=v^2 &&(\because\ \text{definition of the square})
+\end{aligned}`),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: matrix_norm_triangle_inequality の証明の中の Step 0 の前半（u ≤ v ⇒ u² ≤ v²）を、matrix_norm_triangle_inequality・matrix_norm_submultiplicativity・matrix_completeness が使うので主張にした。逆向き（u² ≤ v² ⇒ u ≤ v）は既存の主張 nonnegative_real_order_from_squares が持つ。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_absolute_value_of_real_or_complex_basic_properties",
+    kind: "claim",
+    title: { text: "Multiplicativity, triangle inequality, and nondegeneracy of the absolute value on real and complex numbers" },
+    labels: ["absolute_value_of_real_or_complex_basic_properties"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`K := \mathbb{R}`),
+        " or ",
+        math(String.raw`K := \mathbb{C}`),
+        ", and let ",
+        math(String.raw`|\cdot| : K \to \mathbb{R}_{\geq 0}`),
+        " be the absolute value of ",
+        ref("def_matrix_norm"),
+        " (the one of ",
+        ref("def_real_absolute_value"),
+        " when ",
+        math(String.raw`K=\mathbb{R}`),
+        ", and the one of ",
+        ref("def_abs_arg"),
+        " when ",
+        math(String.raw`K=\mathbb{C}`),
+        "). For ",
+        math(String.raw`z,w\in K`),
+        ", the following hold.",
+      ]),
+      list([
+        ["(1) ", math(String.raw`|zw|=|z|\,|w|`), "."],
+        ["(2) ", math(String.raw`|z+w|\le|z|+|w|`), "."],
+        ["(3) ", math(String.raw`|z|=0\iff z=0`), "."],
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "The case ",
+        math(String.raw`K=\mathbb{R}`),
+        ". (1) follows from ",
+        ref("real_abs_of_product"),
+        " (",
+        math(String.raw`a \to z,\ b \to w`),
+        "), and (2) from ",
+        ref("real_abs_triangle_inequality"),
+        " (",
+        math(String.raw`a \to z,\ b \to w`),
+        "). For (3) we split into cases by the sign of ",
+        math(String.raw`z`),
+        ". When ",
+        math(String.raw`z\ge 0`),
+        ",",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+|z|&=z &&\bigl(\because\ \blkref{def_real_absolute_value}\ (z \geq 0)\bigr)
+\end{aligned}`),
+      paragraph([
+        "so ",
+        math(String.raw`|z|=0`),
+        " and ",
+        math(String.raw`z=0`),
+        " are equivalent. When ",
+        math(String.raw`z<0`),
+        ",",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+|z|&=-z &&\bigl(\because\ \blkref{def_real_absolute_value}\ (z < 0)\bigr)\\
+&>0 &&\bigl(\because\ z<0\ \text{: reversing the signs of both sides}\bigr)
+\end{aligned}`),
+      paragraph([
+        "so ",
+        math(String.raw`|z|\ne 0`),
+        ", and also ",
+        math(String.raw`z\ne 0`),
+        " since ",
+        math(String.raw`z<0`),
+        ". Hence neither ",
+        math(String.raw`|z|=0`),
+        " nor ",
+        math(String.raw`z=0`),
+        " holds, and they are equivalent.",
+      ]),
+      paragraph([
+        "The case ",
+        math(String.raw`K=\mathbb{C}`),
+        ". (1), (2), (3) follow from ",
+        ref("abs_basic_properties"),
+        " (4), (5), (3) respectively (",
+        math(String.raw`z_1 \to z,\ z_2 \to w`),
+        "; the ",
+        math(String.raw`0`),
+        " in (3) is ",
+        math(String.raw`0_{\mathbb{C}}`),
+        ").",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: matrix_norm_triangle_inequality の証明の中の Step 1（K = ℝ・ℂ の絶対値の性質）を、matrix_norm_triangle_inequality・matrix_norm_submultiplicativity が使うので主張にした。もとの Step 1 は K = ℝ の場合を ι_{ℝ→ℂ} で ℂ へ送って abs_basic_properties (6) から導いていたが、ここでは K = ℝ の場合を本文の実数の絶対値の主張（real_abs_of_product・real_abs_triangle_inequality・def_real_absolute_value）で示した。数学の内容（四つの性質が K = ℝ・ℂ で成り立つこと）は同じである。もとの Step 1 の非負性 |z| ≥ 0 は、引く箇所が無く、def_matrix_norm の |·| : K → ℝ_{≥0} が与えるので主張に入れなかった。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_real_finite_sequence_cauchy_schwarz",
+    kind: "claim",
+    title: { text: "The Cauchy--Schwarz inequality for finite sequences" },
+    labels: ["real_finite_sequence_cauchy_schwarz"],
+    statement: [
+      paragraph([
+        "For ",
+        math(String.raw`m\in\mathbb{Z}_{\ge 1}`),
+        " and ",
+        math(String.raw`u_1,\dots,u_m,v_1,\dots,v_m\in\mathbb{R}`),
+        ",",
+      ]),
+      displayMath(
+        String.raw`\left(\sum_{k=1}^{m}u_kv_k\right)^2
+\le \left(\sum_{k=1}^{m}u_k^2\right)\left(\sum_{k=1}^{m}v_k^2\right)`,
+      ),
+      paragraph(["holds."]),
+    ],
+    proof: [
+      paragraph([
+        "Set ",
+        math(String.raw`P:=\sum_k u_k^2,\ Q:=\sum_k v_k^2,\ R:=\sum_k u_kv_k`),
+        ". When ",
+        math(String.raw`Q=0`),
+        ", since a finite sum of nonnegative numbers is ",
+        math(String.raw`0`),
+        ", each ",
+        math(String.raw`v_k^2=0`),
+        ", that is, ",
+        math(String.raw`v_k=0`),
+        ", so ",
+        math(String.raw`R=0`),
+        " and hence ",
+        math(String.raw`R^2=0=PQ`),
+        ". When ",
+        math(String.raw`Q>0`),
+        ", for any ",
+        math(String.raw`t\in\mathbb{R}`),
+        ",",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+0
+&\le\sum_{k=1}^{m}(u_k-tv_k)^2
+&&(\because \text{the square of a real number is nonnegative, and a finite sum of nonnegative numbers is nonnegative}) \\
+&= \sum_{k=1}^{m}\left(u_k^2-2tu_kv_k+t^2v_k^2\right)
+&&(\because \text{distributivity}) \\
+&= P-2tR+t^2Q
+&&(\because P,\ Q,\ R \text{: their definitions, and splitting of the finite sum})
+\end{aligned}`,
+      ),
+      paragraph([
+        "so, setting ",
+        math(String.raw`t:=R/Q`),
+        ", we get",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+0
+&\le P-2\frac{R}{Q}R+\left(\frac{R}{Q}\right)^2Q
+&&(\because \text{substituting } t=R/Q \text{ into the inequality above}) \\
+&= P-2\frac{R^2}{Q}+\frac{R^2}{Q}
+&&(\because Q>0 \text{ permits the cancellation}) \\
+&= P-\frac{R^2}{Q}
+&&(\because \text{collecting like terms})
+\end{aligned}`,
+      ),
+      paragraph(["Therefore"]),
+      displayMath(
+        String.raw`\begin{aligned}
+R^2
+&= \frac{R^2}{Q}\cdot Q
+&&(\because Q>0 \text{ and the arithmetic operations of } \mathbb{R} \text{}) \\
+&\le P\cdot Q
+&&(\because \text{the preceding } 0\le P-R^2/Q \text{ gives, by moving a term to the other side, } R^2/Q\le P \text{; and multiplying both sides by the positive number } Q \text{ preserves the order})
+\end{aligned}`,
+      ),
+      paragraph([
+        "That is, ",
+        math(String.raw`R^2\le PQ`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: matrix_norm_triangle_inequality の証明の中の Step 4（有限列に対する Cauchy--Schwarz の不等式）を、matrix_norm_triangle_inequality・matrix_norm_submultiplicativity・exp_converges が使うので主張にした。証明は Step 4 の段をそのまま写した。",
+      ],
+    },
+  },
+  {
     id: "linear_space_general_002c_claim_matrix_norm_triangle_inequality",
     kind: "claim",
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
@@ -8046,35 +8340,30 @@ W
         ".",
       ]),
       paragraph([
-        "Step 0: a lemma (monotonicity of squaring on nonnegative real numbers). For ",
+        "Step 0: monotonicity of squaring on nonnegative real numbers. For ",
         math(String.raw`u,v\in\mathbb{R}_{\ge 0}`),
-        ",",
-      ]),
-      displayMath(String.raw`u\le v \iff u^2\le v^2`),
-      paragraph([
-        "holds. Indeed, if ", math(String.raw`u\le v`), ", then",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-u^2&=u\cdot u &&(\because\ \text{definition of the square})\\
-&\le v\cdot u &&(\because\ u\le v,\ u\ge0)\\
-&\le v\cdot v &&(\because\ u\le v,\ v\ge0)\\
-&=v^2 &&(\because\ \text{definition of the square})
-\end{aligned}`),
-      paragraph([
-        "Conversely, if ", math(String.raw`u>v\ (\ge 0)`), ", then ",
-        math(String.raw`u>0`), ", and",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-u^2&=u\cdot u &&(\because\ \text{definition of the square})\\
-&>v\cdot u &&(\because\ u>v,\ u>0)\\
-&\ge v\cdot v &&(\because\ u>v,\ v\ge0)\\
-&=v^2 &&(\because\ \text{definition of the square})
-\end{aligned}`),
-      paragraph([
-        "so by contraposition ",
+        ", ",
+        math(String.raw`u\le v\Rightarrow u^2\le v^2`),
+        " is ",
+        ref("nonnegative_real_square_is_monotone"),
+        ", and ",
         math(String.raw`u^2\le v^2\Rightarrow u\le v`),
-        ". In particular, ",
-        math(String.raw`u^2=v^2\Rightarrow u=v`),
+        " is ",
+        ref("nonnegative_real_order_from_squares"),
+        ". In particular, if ",
+        math(String.raw`u^2=v^2`),
+        ", applying ",
+        ref("nonnegative_real_order_from_squares"),
+        " to ",
+        math(String.raw`u^2\le v^2`),
+        " and to ",
+        math(String.raw`v^2\le u^2`),
+        " gives ",
+        math(String.raw`u\le v`),
+        " and ",
+        math(String.raw`v\le u`),
+        ", that is, ",
+        math(String.raw`u=v`),
         ".",
       ]),
       paragraph([
@@ -8083,58 +8372,13 @@ u^2&=u\cdot u &&(\because\ \text{definition of the square})\\
         ",",
       ]),
       displayMath(
-        String.raw`|z|\ge 0, \qquad |zw|=|z|\,|w|, \qquad |z+w|\le|z|+|w|,
+        String.raw`|zw|=|z|\,|w|, \qquad |z+w|\le|z|+|w|,
 \qquad \left(|z|=0\iff z=0\right)`,
       ),
       paragraph([
-        "hold. When ",
-        math(String.raw`K=\mathbb{C}`),
-        ", they follow from ",
-        ref("abs_basic_properties"),
-        " (3)(4)(5) and ",
-        ref("def_abs_arg"),
-        " (whose range is ",
-        math(String.raw`\mathbb{R}_{\ge 0}`),
-        "). When ",
-        math(String.raw`K=\mathbb{R}`),
-        ", for ",
-        math(String.raw`x,y\in\mathbb{R}`),
-        ", the fact that ",
-        math(String.raw`\iota_{\mathbb{R}\to\mathbb{C}}`),
-        " of ",
-        ref("inclusion_rr_to_cc"),
-        " preserves sums and products (the ",
-        math(String.raw`r_{\mathbb{C}}`),
-        " in ",
-        ref("real_inclusion_preserves_sum"),
-        " and ",
-        ref("real_inclusion_preserves_product"),
-        " is the shorthand ",
-        math(String.raw`r_{\mathbb{C}}:=\iota_{\mathbb{R}\to\mathbb{C}}(r)`),
-        " of ",
-        ref("inclusion_rr_to_cc"),
-        "),",
-      ]),
-      displayMath(
-        String.raw`\iota_{\mathbb{R}\to\mathbb{C}}(x)+\iota_{\mathbb{R}\to\mathbb{C}}(y)
-= \iota_{\mathbb{R}\to\mathbb{C}}(x+y)
-\quad (\because\ \blkref{real_inclusion_preserves_sum}\ (a \to x,\ b \to y))`,
-      ),
-      displayMath(
-        String.raw`\iota_{\mathbb{R}\to\mathbb{C}}(x)\,\iota_{\mathbb{R}\to\mathbb{C}}(y)
-= \iota_{\mathbb{R}\to\mathbb{C}}(xy)
-\quad (\because\ \blkref{real_inclusion_preserves_product}\ (a \to x,\ b \to y))`,
-      ),
-      paragraph([
-        "combined with ",
-        ref("abs_basic_properties"),
-        " (6), yields the same 4 properties. For example, for ",
-        math(String.raw`x,y\in\mathbb{R}`),
-        ", ",
-        math(String.raw`|x+y|=\left|\iota_{\mathbb{R}\to\mathbb{C}}(x+y)\right|
-=\left|\iota_{\mathbb{R}\to\mathbb{C}}(x)+\iota_{\mathbb{R}\to\mathbb{C}}(y)\right|
-\le\left|\iota_{\mathbb{R}\to\mathbb{C}}(x)\right|+\left|\iota_{\mathbb{R}\to\mathbb{C}}(y)\right|=|x|+|y|`),
-        ", and multiplicativity, nonnegativity, and nondegeneracy are obtained in the same way.",
+        "hold (",
+        ref("absolute_value_of_real_or_complex_basic_properties"),
+        " (1)(2)(3)).",
       ]),
       paragraph([
         "Step 2: (1). By ",
@@ -8206,67 +8450,9 @@ u^2&=u\cdot u &&(\because\ \text{definition of the square})\\
 \le \left(\sum_{k=1}^{m}u_k^2\right)\left(\sum_{k=1}^{m}v_k^2\right)`,
       ),
       paragraph([
-        "holds. Indeed, set ",
-        math(String.raw`P:=\sum_k u_k^2,\ Q:=\sum_k v_k^2,\ R:=\sum_k u_kv_k`),
-        ". When ",
-        math(String.raw`Q=0`),
-        ", since a finite sum of nonnegative numbers is ",
-        math(String.raw`0`),
-        ", each ",
-        math(String.raw`v_k^2=0`),
-        ", that is, ",
-        math(String.raw`v_k=0`),
-        ", so ",
-        math(String.raw`R=0`),
-        " and hence ",
-        math(String.raw`R^2=0=PQ`),
-        ". When ",
-        math(String.raw`Q>0`),
-        ", for any ",
-        math(String.raw`t\in\mathbb{R}`),
-        ",",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-0
-&\le\sum_{k=1}^{m}(u_k-tv_k)^2
-&&(\because \text{the square of a real number is nonnegative, and a finite sum of nonnegative numbers is nonnegative}) \\
-&= \sum_{k=1}^{m}\left(u_k^2-2tu_kv_k+t^2v_k^2\right)
-&&(\because \text{distributivity}) \\
-&= P-2tR+t^2Q
-&&(\because P,\ Q,\ R \text{: their definitions, and splitting of the finite sum})
-\end{aligned}`,
-      ),
-      paragraph([
-        "so, setting ",
-        math(String.raw`t:=R/Q`),
-        ", we get",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-0
-&\le P-2\frac{R}{Q}R+\left(\frac{R}{Q}\right)^2Q
-&&(\because \text{substituting } t=R/Q \text{ into the inequality above}) \\
-&= P-2\frac{R^2}{Q}+\frac{R^2}{Q}
-&&(\because Q>0 \text{ permits the cancellation}) \\
-&= P-\frac{R^2}{Q}
-&&(\because \text{collecting like terms})
-\end{aligned}`,
-      ),
-      paragraph(["Therefore"]),
-      displayMath(
-        String.raw`\begin{aligned}
-R^2
-&= \frac{R^2}{Q}\cdot Q
-&&(\because Q>0 \text{ and the arithmetic operations of } \mathbb{R} \text{}) \\
-&\le P\cdot Q
-&&(\because \text{the preceding } 0\le P-R^2/Q \text{ gives, by moving a term to the other side, } R^2/Q\le P \text{; and multiplying both sides by the positive number } Q \text{ preserves the order})
-\end{aligned}`,
-      ),
-      paragraph([
-        "That is, ",
-        math(String.raw`R^2\le PQ`),
-        ".",
+        "holds (",
+        ref("real_finite_sequence_cauchy_schwarz"),
+        ").",
       ]),
       paragraph([
         "Step 5: (3). We use the triangle inequality in Step 1 and Step 0. For each ",
@@ -8490,15 +8676,15 @@ R^2
         math(String.raw`|z_1|`),
         " and equality holds. Assuming it holds for ",
         math(String.raw`m`),
-        ", by Step 1 of ",
-        ref("matrix_norm_triangle_inequality"),
-        " (the triangle inequality for the absolute value),",
+        ", by ",
+        ref("absolute_value_of_real_or_complex_basic_properties"),
+        " (2) (the triangle inequality for the absolute value),",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \left|\sum_{k=1}^{m+1}z_k\right|
 &= \left|\left(\sum_{k=1}^{m}z_k\right)+z_{m+1}\right| \\
-&\le \left|\sum_{k=1}^{m}z_k\right|+|z_{m+1}| &&(\because\ \blkref{matrix_norm_triangle_inequality}\text{, Step 1}) \\
+&\le \left|\sum_{k=1}^{m}z_k\right|+|z_{m+1}| &&(\because\ \blkref{absolute_value_of_real_or_complex_basic_properties}\ (2)) \\
 &\le \sum_{k=1}^{m}|z_k|+|z_{m+1}| &&(\because\ \text{induction hypothesis}) \\
 &= \sum_{k=1}^{m+1}|z_k| &&(\because\ \text{absorbing the last term into the finite sum})
 \end{aligned}`,
@@ -8506,9 +8692,9 @@ R^2
       paragraph([
         "Step 2: estimate of each entry. Fix ",
         math(String.raw`1\le i,j\le n`),
-        ". By Step 1 and the multiplicativity of the absolute value (Step 1 of ",
-        ref("matrix_norm_triangle_inequality"),
-        "),",
+        ". By Step 1 and the multiplicativity of the absolute value (",
+        ref("absolute_value_of_real_or_complex_basic_properties"),
+        " (1)),",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -8519,15 +8705,17 @@ R^2
 \end{aligned}`,
       ),
       paragraph([
-        "From this, by Step 0 (monotonicity of squaring on nonnegative real numbers) and Step 4 (the Cauchy--Schwarz inequality) of ",
-        ref("matrix_norm_triangle_inequality"),
-        ",",
+        "From this, by ",
+        ref("nonnegative_real_square_is_monotone"),
+        " (monotonicity of squaring on nonnegative real numbers) and ",
+        ref("real_finite_sequence_cauchy_schwarz"),
+        " (the Cauchy--Schwarz inequality),",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \left|(AB)_{ij}\right|^2
-&\le \left(\sum_{k=1}^{n}|a_{ik}|\,|b_{kj}|\right)^2 &&(\because\ \text{the preceding estimate and }\blkref{matrix_norm_triangle_inequality}\text{, Step 0}) \\
-&\le \left(\sum_{k=1}^{n}|a_{ik}|^2\right)\left(\sum_{k=1}^{n}|b_{kj}|^2\right) &&(\because\ \blkref{matrix_norm_triangle_inequality}\text{, Step 4, applied with } u_k=|a_{ik}|,\ v_k=|b_{kj}| \text{}) \\
+&\le \left(\sum_{k=1}^{n}|a_{ik}|\,|b_{kj}|\right)^2 &&(\because\ \text{the preceding estimate and }\blkref{nonnegative_real_square_is_monotone}) \\
+&\le \left(\sum_{k=1}^{n}|a_{ik}|^2\right)\left(\sum_{k=1}^{n}|b_{kj}|^2\right) &&(\because\ \blkref{real_finite_sequence_cauchy_schwarz}\text{ applied with } u_k=|a_{ik}|,\ v_k=|b_{kj}| \text{}) \\
 &= \left(\sum_{k=1}^{n}|a_{ik}|^2\right)\left(\sum_{l=1}^{n}|b_{lj}|^2\right) &&(\because\ \text{renaming the summation index of the second factor})
 \end{aligned}`,
       ),
@@ -8557,12 +8745,12 @@ R^2
         math(String.raw`\|AB\|\ge 0`),
         " and ",
         math(String.raw`\|A\|\cdot\|B\|\ge 0`),
-        ", by Step 0 of ",
-        ref("matrix_norm_triangle_inequality"),
+        ", by ",
+        ref("nonnegative_real_order_from_squares"),
         ",",
       ]),
       displayMath(String.raw`\|AB\|\le\|A\|\cdot\|B\|
-\qquad(\because\ \blkref{matrix_norm_triangle_inequality}\text{, Step 0, applied to the inequality of squares in Step 3})`),
+\qquad(\because\ \blkref{nonnegative_real_order_from_squares}\text{ applied to the inequality of squares in Step 3})`),
     ],
     conversion: {
       status: "converted",
@@ -8600,7 +8788,7 @@ R^2
     labels: ["matrix_norm_vector_bound"],
     lean: ["Ising2D.matrix_norm_vector_bound", "Ising2D.mul_vectorAsFirstColumn_apply", "Ising2D.norm_mul_vectorAsFirstColumn", "Ising2D.norm_vectorAsFirstColumn"],
     statement: [
-      paragraph(["The product of a matrix and a column vector is as in ", ref("mat_mult"), ", the absolute value of a zero entry is as in the beginning of the proof of ", ref("matrix_norm_triangle_inequality"), ", finite sums of real numbers with the terms equal to 0 dropped are as in ", ref("finite_sum_of_real_numbers_with_single_nonzero_term"), ", and the estimate of the norm of a product is as in ", ref("matrix_norm_submultiplicativity"), "."]),
+      paragraph(["The product of a matrix and a column vector is as in ", ref("mat_mult"), ", the absolute value of a zero entry is as in ", ref("def_real_absolute_value"), " (", math(String.raw`K=\mathbb{R}`), ") and ", ref("abs_basic_properties"), " (3) (", math(String.raw`K=\mathbb{C}`), "), finite sums of real numbers with the terms equal to 0 dropped are as in ", ref("finite_sum_of_real_numbers_with_single_nonzero_term"), ", and the estimate of the norm of a product is as in ", ref("matrix_norm_submultiplicativity"), "."]),
       paragraph([
         "For ",
         math(String.raw`K := \mathbb{R}`),
@@ -8723,7 +8911,7 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
 &=\left|0\right|^2
 &&(\because\ \text{the above}\ (AW)_{ij}=0)\\
 &=0^2
-&&(\because\ \blkref{matrix_norm_triangle_inequality}\ \text{: Step 1 of the proof,}\ |z|=0 \iff z=0\ (z \to 0))\\
+&&(\because\ K=\mathbb{R}\ \text{: }\ \blkref{def_real_absolute_value}\ \text{, the case}\ q \geq 0\ \text{}\ (q \to 0)\text{; }K=\mathbb{C}\ \text{: }\ \blkref{abs_basic_properties}\ (3)\ (z \to 0_{\mathbb{C}}))\\
 &=0\cdot 0
 &&(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0))\\
 &=0
@@ -8735,7 +8923,7 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
 &=\left|0\right|^2
 &&(\because\ W\ \text{: definition of the second and later columns})\\
 &=0^2
-&&(\because\ \blkref{matrix_norm_triangle_inequality}\ \text{: Step 1 of the proof,}\ |z|=0 \iff z=0\ (z \to 0))\\
+&&(\because\ K=\mathbb{R}\ \text{: }\ \blkref{def_real_absolute_value}\ \text{, the case}\ q \geq 0\ \text{}\ (q \to 0)\text{; }K=\mathbb{C}\ \text{: }\ \blkref{abs_basic_properties}\ (3)\ (z \to 0_{\mathbb{C}}))\\
 &=0\cdot 0
 &&(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0))\\
 &=0
@@ -8896,8 +9084,8 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
         math(String.raw`|a_{ij}|\ge 0`),
         " and ",
         math(String.raw`\|A\|\ge 0`),
-        ", Step 0 of ",
-        ref("matrix_norm_triangle_inequality"),
+        ", ",
+        ref("nonnegative_real_order_from_squares"),
         " ",
         "gives the following single step.",
       ]),
@@ -8930,8 +9118,8 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
       paragraph([
         "The last equality follows from the definition of the absolute value of a real number, ",
         math(String.raw`|x|\in\{x,-x\}`),
-        ". By Step 0 of ",
-        ref("matrix_norm_triangle_inequality"),
+        ". By ",
+        ref("nonnegative_real_order_from_squares"),
         ", ",
         math(String.raw`|x|\le|z|`),
         ", and likewise ",
@@ -8993,9 +9181,11 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
         math(String.raw`N`),
         " with ",
         math(String.raw`u_N^2<\varepsilon^2`),
-        " onward, Step 0 of ",
-        ref("matrix_norm_triangle_inequality"),
-        " gives ",
+        " onward, the contrapositive of ",
+        ref("nonnegative_real_square_is_monotone"),
+        " (",
+        math(String.raw`u \to \varepsilon,\ v \to u_N`),
+        ") gives ",
         math(String.raw`u_N<\varepsilon`),
         ").",
       ]),

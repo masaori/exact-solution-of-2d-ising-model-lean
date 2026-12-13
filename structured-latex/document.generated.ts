@@ -55,6 +55,7 @@ import notes_008_TV1_hatZ_hatY from './notes/008_TV1_hatZ_hatY.ts'
 import notes_008_group_theory_general from './notes/008_group_theory_general.ts'
 import notes_009_clifford_algebra from './notes/009_clifford_algebra.ts'
 import notes_blocks_unreached_from_final_theorems from './notes/blocks_unreached_from_final_theorems.ts'
+import notes_claim_items_unused_by_final_theorems from './notes/claim_items_unused_by_final_theorems.ts'
 import notes_claims_unused_by_chapter_goals_not_adopted from './notes/claims_unused_by_chapter_goals_not_adopted.ts'
 import notes_critical_point_physical_specific_heat_not_adopted from './notes/critical_point_physical_specific_heat_not_adopted.ts'
 import notes_eigenvalue_problem_full_spectrum_of_transfer_matrix_remarks from './notes/eigenvalue_problem_full_spectrum_of_transfer_matrix_remarks.ts'
@@ -110,6 +111,7 @@ export type AllNotes = [
   ...typeof notes_008_group_theory_general,
   ...typeof notes_009_clifford_algebra,
   ...typeof notes_blocks_unreached_from_final_theorems,
+  ...typeof notes_claim_items_unused_by_final_theorems,
   ...typeof notes_claims_unused_by_chapter_goals_not_adopted,
   ...typeof notes_critical_point_physical_specific_heat_not_adopted,
   ...typeof notes_eigenvalue_problem_full_spectrum_of_transfer_matrix_remarks,

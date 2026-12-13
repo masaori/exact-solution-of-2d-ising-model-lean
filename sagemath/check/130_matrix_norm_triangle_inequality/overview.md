@@ -16,7 +16,7 @@
 |---|---------|---------|-------|------------|-----------|
 | 01 | `check_01_norm_axioms.sage` | ノルムの公理と等号条件 | 415 | 3.320e-16 | **PASS** |
 | 02 | `check_02_limit_uniqueness.sage` | (4) 極限の一意性（証明の骨格 ‖A−A'‖ ≤ ‖A_N−A‖+‖A_N−A'‖） | 70 | 0.000e+00 | **PASS** |
-| 03 | `check_03_real_inclusion_preserves_sum_and_product.sage` | Step 1 の ι_{ℝ→ℂ} が和と積を保つ 2 つの等式（real_inclusion_preserves_sum・real_inclusion_preserves_product を a → x, b → y で引く行）の両辺が等しいこと。QQ[x, y] の厳密計算。否定コントロール付き | 2 | 厳密 | **PASS** |
+| 03 | `check_03_real_inclusion_preserves_sum_and_product.sage` | Step 1 の ι_{ℝ→ℂ} が和と積を保つ 2 つの等式（real_inclusion_preserves_sum・real_inclusion_preserves_product を a → x, b → y で引く行）の両辺が等しいこと。QQ[x, y] の厳密計算。否定コントロール付き。2026-12-13: この段は主張 absolute_value_of_real_or_complex_basic_properties へ移した（新しい主張は K = ℝ を実数の絶対値の主張で示し、この 2 つの等式を使わない） | 2 | 厳密 | **PASS** |
 
 許容誤差は既定の相対誤差 `1.0e-09`（成分の最大絶対値で正規化）。既定から変更していない。
 

@@ -214,6 +214,35 @@ export default defineBlocks([
     },
   },
   {
+    id: "full_spectrum_definition_signs_and_weight_of_binary_word",
+    kind: "definition",
+    title: { tex: String.raw`\text{The signs } u^{(e)} \text{ and the weight of a binary word } |\epsilon|` },
+    labels: ["def_signs_and_weight_of_binary_word"],
+    statement: [
+      paragraph([
+        "For ",
+        math(String.raw`e \in \{0,1\}`),
+        " set ",
+        math(String.raw`u^{(1)} := 1,\ u^{(0)} := -1 \in \mathbb{R}`),
+        ". Let ",
+        math(String.raw`r \in \mathbb{Z}_{\geq 1}`),
+        ", and for ",
+        math(String.raw`\epsilon \in \{0,1\}^{r}`),
+        " (the notation of ",
+        ref("def_sum_over_binary_words"),
+        ") set ",
+        math(String.raw`|\epsilon| := \#\{j \in \{1,\dots,r\} \mid \epsilon_j = 1\}`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 sign_product_over_binary_word_is_parity の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "full_spectrum_claim_sign_product_over_binary_word_is_parity",
     kind: "claim",
     title: { tex: String.raw`\prod_{j=1}^{r} u^{(\epsilon_j)} = (-1)^{r-|\epsilon|}` },
@@ -223,17 +252,15 @@ export default defineBlocks([
       paragraph([
         "Let ",
         math(String.raw`r \in \mathbb{Z}_{\geq 1}`),
-        ", and for ",
-        math(String.raw`e \in \{0,1\}`),
-        " set ",
-        math(String.raw`u^{(1)} := 1,\ u^{(0)} := -1 \in \mathbb{R}`),
-        ". For ",
+        ", and use ",
+        math(String.raw`u^{(1)}, u^{(0)} \in \mathbb{R}`),
+        " of ",
+        ref("def_signs_and_weight_of_binary_word"),
+        " and ",
+        math(String.raw`|\epsilon|`),
+        " for ",
         math(String.raw`\epsilon \in \{0,1\}^{r}`),
-        " (the notation of ",
-        ref("def_sum_over_binary_words"),
-        "), set ",
-        math(String.raw`|\epsilon| := \#\{j \in \{1,\dots,r\} \mid \epsilon_j = 1\}`),
-        ". Then, since ",
+        ". Since ",
         math(String.raw`0 \leq |\epsilon| \leq r`),
         ", we have ",
         math(String.raw`r - |\epsilon| \in \mathbb{Z}_{\geq 0}`),
@@ -254,7 +281,13 @@ export default defineBlocks([
         math(String.raw`k \in \{1,\dots,r\}`),
         " set ",
         math(String.raw`|\epsilon|_k := \#\{j \in \{1,\dots,k\} \mid \epsilon_j = 1\}`),
-        ". By the definition of the count, ",
+        ". By the definitions of the counts ",
+        math(String.raw`|\epsilon|_k`),
+        " and ",
+        math(String.raw`|\epsilon|`),
+        " of ",
+        ref("def_signs_and_weight_of_binary_word"),
+        ", ",
         math(String.raw`|\epsilon|_r = |\epsilon|`),
         ", ",
         math(String.raw`|\epsilon|_1 = \epsilon_1`),
@@ -281,7 +314,7 @@ export default defineBlocks([
 &= u^{(1)}
 &&(\because\ \epsilon_1 = 1) \\
 &= 1
-&&(\because\ u^{(1)}\ \text{as set}) \\
+&&(\because\ \blkref{def_signs_and_weight_of_binary_word}\ \text{:}\ u^{(1)}\ \text{as set}) \\
 &= (-1)^{0}
 &&(\because\ \blkref{def_power_of_real_number}\ \text{:}\ a^0 := 1\ \text{from the right-hand side to the left-hand side}) \\
 &= (-1)^{1-|\epsilon|_1}
@@ -301,7 +334,7 @@ export default defineBlocks([
 &= u^{(0)}
 &&(\because\ \epsilon_1 = 0) \\
 &= -1
-&&(\because\ u^{(0)}\ \text{as set}) \\
+&&(\because\ \blkref{def_signs_and_weight_of_binary_word}\ \text{:}\ u^{(0)}\ \text{as set}) \\
 &= 1\cdot(-1)
 &&(\because\ \mathbb{R}\ \text{: multiplicative identity}) \\
 &= (-1)^{0}(-1)
@@ -329,7 +362,7 @@ export default defineBlocks([
 &= (-1)^{k-|\epsilon|_k}\,u^{(1)}
 &&(\because\ \epsilon_{k+1} = 1) \\
 &= (-1)^{k-|\epsilon|_k}\cdot 1
-&&(\because\ u^{(1)}\ \text{as set}) \\
+&&(\because\ \blkref{def_signs_and_weight_of_binary_word}\ \text{:}\ u^{(1)}\ \text{as set}) \\
 &= (-1)^{k-|\epsilon|_k}
 &&(\because\ \mathbb{R}\ \text{: multiplicative identity}) \\
 &= (-1)^{(k+1)-|\epsilon|_{k+1}}
@@ -351,7 +384,7 @@ export default defineBlocks([
 &= (-1)^{k-|\epsilon|_k}\,u^{(0)}
 &&(\because\ \epsilon_{k+1} = 0) \\
 &= (-1)^{k-|\epsilon|_k}(-1)
-&&(\because\ u^{(0)}\ \text{as set}) \\
+&&(\because\ \blkref{def_signs_and_weight_of_binary_word}\ \text{:}\ u^{(0)}\ \text{as set}) \\
 &= (-1)^{(k-|\epsilon|_k)+1}
 &&(\because\ \blkref{def_power_of_real_number}\ \text{:}\ a^{m+1} := a^m a\ (m \to k-|\epsilon|_k)\ \text{from the right-hand side to the left-hand side}) \\
 &= (-1)^{(k+1)-|\epsilon|_{k+1}}
@@ -653,7 +686,7 @@ export default defineBlocks([
         ", and let ",
         math(String.raw`|\epsilon|`),
         " be as in ",
-        ref("sign_product_over_binary_word_is_parity"),
+        ref("def_signs_and_weight_of_binary_word"),
         ". Then",
       ]),
       displayMath(String.raw`\sum_{\epsilon \in \{0,1\}^{r}} (-1)^{r-|\epsilon|}\exp\!\Bigl(\sum_{j=1}^{r} a_j\left(\epsilon_j - \tfrac12\right)\Bigr)
@@ -683,7 +716,7 @@ export default defineBlocks([
         "Let ",
         math(String.raw`u^{(e)}`),
         " be as in ",
-        ref("sign_product_over_binary_word_is_parity"),
+        ref("def_signs_and_weight_of_binary_word"),
         ", and for ",
         math(String.raw`j \in \{1,\dots,r\}`),
         " and ",
@@ -1240,7 +1273,7 @@ QP^{(-)}
         ", ",
         math(String.raw`\check{Q}_\epsilon`),
         " of ",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         ", and ",
         math(String.raw`\chi^{(+)}_\epsilon`),
         " of ",
@@ -1329,7 +1362,7 @@ P^{(+)}
         ", ",
         math(String.raw`\hat{Q}_\epsilon`),
         " of ",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         ", and ",
         math(String.raw`\chi^{(-)}_\epsilon`),
         " of ",
@@ -1418,9 +1451,9 @@ P^{(-)}
         " and ",
         ref("minus_projector_as_weighted_sum_of_hat_Q"),
         ", using the projections onto the joint eigenspaces of ",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         " and ",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         ",",
       ]),
       displayMath(String.raw`I = \sum_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \chi^{(+)}_\epsilon\check{Q}_\epsilon + \sum_{\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}} \chi^{(-)}_\epsilon\hat{Q}_\epsilon`),
@@ -1465,11 +1498,11 @@ I
         ", the eigenprojector ",
         math(String.raw`\check{Q}_\epsilon`),
         " of ",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         ", ",
         math(String.raw`\check\Lambda_\epsilon \in \mathbb{R}`),
         " of ",
-        ref("eigenvalues_of_V_plus"),
+        ref("def_check_Lambda_epsilon"),
         ", and the notation of ",
         ref("plus_projector_as_weighted_sum_of_check_Q"),
         ",",
@@ -1590,11 +1623,11 @@ W\left(\chi\check{Q}_\epsilon\right)
         ", the eigenprojector ",
         math(String.raw`\hat{Q}_\epsilon`),
         " of ",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         ", ",
         math(String.raw`\hat\Lambda_\epsilon \in \mathbb{R}`),
         " of ",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         ", and the notation of ",
         ref("minus_projector_as_weighted_sum_of_hat_Q"),
         ",",
@@ -1911,19 +1944,19 @@ W\left(\chi\hat{Q}_\epsilon\right)
         ", and use ",
         math(String.raw`\check{Q}_\epsilon`),
         " of ",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         ", ",
         math(String.raw`\check\Lambda_\epsilon \in \mathbb{R}`),
         " of ",
-        ref("eigenvalues_of_V_plus"),
+        ref("def_check_Lambda_epsilon"),
         ", ",
         math(String.raw`\hat{Q}_\epsilon`),
         " of ",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         ", ",
         math(String.raw`\hat\Lambda_\epsilon \in \mathbb{R}`),
         " of ",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         ", the weights ",
         math(String.raw`\chi^{(\pm)}_\epsilon`),
         " of ",
@@ -2112,7 +2145,7 @@ W\left((\chi\delta)Q\right)
         " and the eigenprojector ",
         math(String.raw`\check{Q}_\epsilon`),
         " of ",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         ", the equality ",
         math(String.raw`W\left(\chi^{(+)}_\epsilon\check{Q}_\epsilon\right) = \left(\chi^{(+)}_\epsilon\check\lambda_\epsilon\right)\check{Q}_\epsilon`),
         " of ",
@@ -2128,7 +2161,7 @@ W\left((\chi\delta)Q\right)
         " and the eigenprojector ",
         math(String.raw`\hat{Q}_\epsilon`),
         " of ",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         ", the equality ",
         math(String.raw`W\left(\chi^{(-)}_\epsilon\hat{Q}_\epsilon\right) = \left(\chi^{(-)}_\epsilon\hat\lambda_\epsilon\right)\hat{Q}_\epsilon`),
         " of ",
@@ -2360,7 +2393,7 @@ v
         " and the eigenprojector ",
         math(String.raw`\check{Q}_\epsilon`),
         " of ",
-        ref("check_joint_eigenspace_decomposition"),
+        ref("def_check_Q_epsilon"),
         ", the equality ",
         math(String.raw`\left(\chi^{(+)}_\epsilon\check{Q}_\epsilon\right)W = \left(\chi^{(+)}_\epsilon\check\lambda_\epsilon\right)\check{Q}_\epsilon`),
         " of ",
@@ -2376,7 +2409,7 @@ v
         " and the eigenprojector ",
         math(String.raw`\hat{Q}_\epsilon`),
         " of ",
-        ref("hat_joint_eigenspace_decomposition"),
+        ref("def_hat_joint_eigenprojector"),
         ", the equality ",
         math(String.raw`\left(\chi^{(-)}_\epsilon\hat{Q}_\epsilon\right)W = \left(\chi^{(-)}_\epsilon\hat\lambda_\epsilon\right)\hat{Q}_\epsilon`),
         " of ",
@@ -2434,9 +2467,13 @@ x
         math(String.raw`\lambda \in \mathbb{C}`),
         ", and use the notation of ",
         ref("W_times_eigenprojector_is_lambda_times_eigenprojector"),
-        ". With ",
-        math(String.raw`\mathrm{im}\,\Pi_\lambda := \left\{\Pi_\lambda x \;\middle|\; x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}\right\}`),
-        ",",
+        ". For the image ",
+        math(String.raw`\mathrm{im}\,\Pi_\lambda = \left\{\Pi_\lambda x \;\middle|\; x \in \mathbb{C}^{2^{M_{\mathrm{col}}}}\right\}`),
+        " of ",
+        ref("def_matrix_image"),
+        " (",
+        math(String.raw`n \to 2^{M_{\mathrm{col}}},\ Q \to \Pi_\lambda`),
+        "),",
       ]),
       displayMath(String.raw`\left\{x \in \mathbb{C}^{2^{M_{\mathrm{col}}}} \;\middle|\; Wx = \lambda x\right\} = \mathrm{im}\,\Pi_\lambda`),
       paragraph(["holds."]),
@@ -3638,9 +3675,9 @@ v
         ", and the eigenvalues ",
         math(String.raw`\check\Lambda_\epsilon,\hat\Lambda_\epsilon`),
         " of ",
-        ref("eigenvalues_of_V_plus"),
+        ref("def_check_Lambda_epsilon"),
         " and ",
-        ref("eigenvalues_of_V_minus"),
+        ref("def_hat_Lambda_epsilon"),
         ", we have, for every ",
         math(String.raw`n \in \mathbb{Z}_{\geq 0}`),
         ",",
@@ -4018,7 +4055,7 @@ S_- &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{
       displayMath(String.raw`\begin{aligned}
 \check\Lambda_\epsilon^{\,n}
 &= \Bigl((2\sinh 2K_2)^{M/2}\exp\Bigl(\sum_{\mu=1}^{M}\gamma(\tilde\theta_\mu)\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)^{n}
-&&(\because\ \check\Lambda_\epsilon\ \text{: definition}) \\
+&&(\because\ \blkref{def_check_Lambda_epsilon}\ \text{: definition of}\ \check\Lambda_\epsilon\ \text{}) \\
 &= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}\left(n\gamma(\tilde\theta_\mu)\right)\left(\epsilon_\mu - \tfrac12\right)\Bigr)
 &&(\because\ \text{Step 1}\ (x_\mu \to \gamma(\tilde\theta_\mu))) \\
 &= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}a_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)
@@ -4027,7 +4064,7 @@ S_- &:= \left((2\sinh 2K_2)^{M/2}\right)^{n}\prod_{\mu=1}^{M}2\sinh\frac{b_\mu}{
       displayMath(String.raw`\begin{aligned}
 \hat\Lambda_\epsilon^{\,n}
 &= \Bigl((2\sinh 2K_2)^{M/2}\exp\Bigl(\sum_{\mu=1}^{M}\hat\varepsilon_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)\Bigr)^{n}
-&&(\because\ \blkref{eigenvalues_of_V_minus}\ \text{:}\ \hat\Lambda_\epsilon\ \text{as set there}) \\
+&&(\because\ \blkref{def_hat_Lambda_epsilon}\ \text{:}\ \hat\Lambda_\epsilon\ \text{as set there}) \\
 &= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}\left(n\hat\varepsilon_\mu\right)\left(\epsilon_\mu - \tfrac12\right)\Bigr)
 &&(\because\ \text{Step 1}\ (x_\mu \to \hat\varepsilon_\mu)) \\
 &= \left((2\sinh 2K_2)^{M/2}\right)^{n}\exp\Bigl(\sum_{\mu=1}^{M}b_\mu\left(\epsilon_\mu - \tfrac12\right)\Bigr)

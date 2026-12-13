@@ -46,6 +46,10 @@
 | 主張の鎖 13 行目（冪の定義） | 厳密と球 |
 | 主張 | 球。右辺は Sage の cosh |
 
+2026-12-13: この段は主張 open_chain_bond_map_is_bijective へ移した（Step 1 の Φ が全単射であること。検算は `sagemath/check/open_chain_bond_map_is_bijective/`）。
+2026-12-13: この段は主張 binary_word_to_sign_word_is_bijective へ移した（Step 1 の ς と成分ごとの写像が全単射であること。検算は `sagemath/check/binary_word_to_sign_word_is_bijective/`）。
+上の表の Step 1 の二行は、移した後も `check_chain.sage` に残して同じ値を確かめている。
+
 否定コントロール（種類ごとに外れる件数を確かめる）: 準備 3 行目を「exp の和」に壊すと M_col = 3..7 の全ての配置と K で外れる（1984 件）、主張の冪を M_col にすると外れる（7 件）、cosh を sinh にすると外れる（厳密 7 件、球 42 件）。
 
 浮動小数点（球）を使うのは exp の値を含む行だけである（ℝ への脱出）。証明は M_col ∈ ℤ_{≥2}・K ∈ ℝ の全てについてのものだが、検算は上の範囲に限る。

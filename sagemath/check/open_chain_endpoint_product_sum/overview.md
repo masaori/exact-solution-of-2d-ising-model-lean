@@ -40,6 +40,8 @@
 | 主張の鎖 12〜16 行目（u に依らない c の二元集合 {−1,1} 上の和は c + c・real_sum_of_two_equal_terms_is_twice（a → Π_m(exp(K) − exp(−K))）・real_twice_quotient_by_two_is_original（b → exp(K) − exp(−K)）を右辺から左辺へ・def_cosh_sinh の sinh を右辺から左辺へ・冪の定義） | 厳密と球 |
 | 主張 | 球。右辺は Sage の sinh |
 
+2026-12-13: この段は主張 open_chain_bond_map_is_bijective・binary_word_to_sign_word_is_bijective へ移した（Step 1 は Φ と ς の全単射をこの二つの主張から引く。検算は `sagemath/check/open_chain_bond_map_is_bijective/`・`sagemath/check/binary_word_to_sign_word_is_bijective/`）。上の表の Step 1 の行は `check_chain.sage` に残して同じ値を確かめている。
+
 否定コントロール（種類ごとに外れる件数を確かめる）: 端点の対にならない因子 s(2) を一つ残すと s(2) = −1 の配置で外れる（252 件）、端点因子を落とすと cosh の側の値になって外れる（7 件）、
 二元集合の和で符号を落とすと外れる（7 件）、右辺を cosh にすると外れる（42 件）、
 Step 2（M_col ≥ 3）の可換律を使う 2 行目・8 行目は自由代数では隣の行と一致しない（M_col = 4..8 で 10 件。M_col = 3 では因子の並びが変わらない）。

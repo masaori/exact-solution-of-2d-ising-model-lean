@@ -498,11 +498,11 @@ A &= s_1 s_2^*
         " is used because the values of cosh, sinh, cos, sin, arccosh, and arcsinh are real numbers determined as limits of partial sums, square roots, and real logarithms.",
         " Below we write ",
         math(String.raw`\sinh^2(a) := (\sinh a)^2`),
-        " (",
-        ref("cosh_half_angle_formula"),
-        ") and ",
+        " and ",
         math(String.raw`\sin^2(a) := (\sin a)^2`),
-        ".",
+        " (the square is the power of ",
+        ref("def_power_of_real_number"),
+        ").",
       ]),
       paragraph([
         "Step 1 (rewriting ",
@@ -1766,15 +1766,13 @@ h(b) - h(a)
     },
   },
   {
-    id: "critical_007_claim_gamma_derivatives_in_kappa",
-    kind: "claim",
-    origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 9 },
-    title: { tex: String.raw`\frac{\partial\gamma}{\partial\kappa} = \frac{\sinh\kappa}{\sinh\gamma},\quad \left|\frac{\partial\gamma}{\partial\kappa}\right| \leq 1` },
-    labels: ["gamma_derivatives_in_kappa"],
-    lean: ["Ising2D.hasDerivAt_gammaK", "Ising2D.hasDerivAt_dgammaK", "Ising2D.abs_dgammaK_le_one", "Ising2D.continuousOn_dgammaK", "Ising2D.continuousOn_d2gammaK", "Ising2D.sinh_half_gammaK", "Ising2D.cosh_half_gammaK", "Ising2D.sinh_gammaK", "Ising2D.cosh_gammaK", "Ising2D.Sfun_pos_of_ne_zero", "Ising2D.continuous_gammaK", "Ising2D.gammaK_def"],
+    id: "critical_007_definition_S_and_gamma_of_theta_kappa",
+    kind: "definition",
+    title: { tex: String.raw`S(\theta,\kappa) \text{ and } \gamma(\theta,\kappa)` },
+    labels: ["def_S_and_gamma_of_theta_kappa"],
     statement: [
       paragraph([
-        "Consider the following functions of ",
+        "Define the following functions of ",
         math(String.raw`(\theta,\kappa) \in \mathbb{R}\times\mathbb{R}`),
         ":",
       ]),
@@ -1792,13 +1790,46 @@ h(b) - h(a)
         math(String.raw`\sqrt{\cdot}^{(\mathbb{R}_{\ge 0})}`),
         " is the square root of ",
         ref("definition_of_sqrt_r_positive"),
-        ". Below, when ",
+        ". When ",
         math(String.raw`\theta`),
         " is fixed, we write ",
         math(String.raw`S := S(\theta,\kappa)`),
         " and ",
         math(String.raw`\gamma := \gamma(\theta,\kappa)`),
-        ". Then the following hold.",
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 gamma_derivatives_in_kappa の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "critical_007_claim_gamma_derivatives_in_kappa",
+    kind: "claim",
+    origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 9 },
+    title: { tex: String.raw`\frac{\partial\gamma}{\partial\kappa} = \frac{\sinh\kappa}{\sinh\gamma},\quad \left|\frac{\partial\gamma}{\partial\kappa}\right| \leq 1` },
+    labels: ["gamma_derivatives_in_kappa"],
+    lean: ["Ising2D.hasDerivAt_gammaK", "Ising2D.hasDerivAt_dgammaK", "Ising2D.abs_dgammaK_le_one", "Ising2D.continuousOn_dgammaK", "Ising2D.continuousOn_d2gammaK", "Ising2D.sinh_half_gammaK", "Ising2D.cosh_half_gammaK", "Ising2D.sinh_gammaK", "Ising2D.cosh_gammaK", "Ising2D.Sfun_pos_of_ne_zero", "Ising2D.continuous_gammaK", "Ising2D.gammaK_def"],
+    statement: [
+      paragraph([
+        "Use the functions ",
+        math(String.raw`S(\theta,\kappa)`),
+        " and ",
+        math(String.raw`\gamma(\theta,\kappa)`),
+        " of ",
+        math(String.raw`(\theta,\kappa) \in \mathbb{R}\times\mathbb{R}`),
+        " of ",
+        ref("def_S_and_gamma_of_theta_kappa"),
+        ", and the abbreviations ",
+        math(String.raw`S`),
+        " and ",
+        math(String.raw`\gamma`),
+        " when ",
+        math(String.raw`\theta`),
+        " is fixed. Then the following hold.",
       ]),
       list([
         [
@@ -1904,7 +1935,7 @@ t < 1
         String.raw`\begin{aligned}
 \sinh\!\left(\frac{\gamma}{2}\right)
 &= \sinh\!\left(\frac{2\,\mathrm{arcsinh}(r)}{2}\right)
-   &&(\because\ \gamma\text{ and }r\text{: definitions}) \\
+   &&(\because\ \gamma\text{ (}\blkref{def_S_and_gamma_of_theta_kappa}\text{) and }r\text{: definitions}) \\
 &= \sinh\bigl(\mathrm{arcsinh}(r)\bigr)
    &&(\because\ \mathbb R\text{: arithmetic operations}) \\
 &= r
@@ -1979,7 +2010,7 @@ t < 1
         String.raw`\begin{aligned}
 S
 &= \sinh^2\!\left(\frac{\kappa}{2}\right) + \sin^2\!\left(\frac{\theta}{2}\right)
-   &&(\because\ S\text{: definition}) \\
+   &&(\because\ \blkref{def_S_and_gamma_of_theta_kappa}\text{: }S\text{ by definition}) \\
 &\geq \sinh^2\!\left(\frac{\kappa}{2}\right)
    &&(\because\ \text{the square of a real number is nonnegative}) \\
 &> 0
@@ -2034,7 +2065,7 @@ S > 0
         String.raw`\begin{aligned}
 \frac{\partial S}{\partial\kappa}
 &= \frac{d}{d\kappa}\left(\sinh^2\!\left(\frac{\kappa}{2}\right) + \sin^2\!\left(\frac{\theta}{2}\right)\right)
-   &&(\because\ S\text{: definition}) \\
+   &&(\because\ \blkref{def_S_and_gamma_of_theta_kappa}\text{: }S\text{ by definition}) \\
 &= \frac{d}{d\kappa}\sinh^2\!\left(\frac{\kappa}{2}\right) + \frac{d}{d\kappa}\sin^2\!\left(\frac{\theta}{2}\right)
    &&(\because\ \text{the rule for derivatives for sums}) \\
 &= \frac{d}{d\kappa}\sinh^2\!\left(\frac{\kappa}{2}\right) + 0
@@ -2060,7 +2091,7 @@ S > 0
         String.raw`\begin{aligned}
 \frac{\partial\gamma}{\partial\kappa}
 &= \frac{d}{d\kappa}\Bigl(2\,\mathrm{arcsinh}\bigl(r\bigr)\Bigr)
-   &&(\because\ \gamma\text{ and }r\text{: definitions}) \\
+   &&(\because\ \gamma\text{ (}\blkref{def_S_and_gamma_of_theta_kappa}\text{) and }r\text{: definitions}) \\
 &= 2\cdot\frac{d}{d\kappa}\mathrm{arcsinh}\bigl(r\bigr)
    &&(\because\ \text{the constant multiple rule for derivatives}) \\
 &= 2\cdot\mathrm{arcsinh}'(r)\cdot\frac{d}{d\kappa}\sqrt{S}^{(\mathbb{R}_{\ge 0})}
@@ -2152,7 +2183,7 @@ S > 0
 &= 4\left(S - \sinh^2\tfrac{\kappa}{2}\right)\left(1 + S + \sinh^2\tfrac{\kappa}{2}\right)
    &&(\because\ \text{factorization }S(1+S) - a(1+a) = (S-a)(1+S+a)) \\
 &= 4\sin^2\tfrac{\theta}{2}\left(1 + S + \sinh^2\tfrac{\kappa}{2}\right)
-   &&(\because\ S\text{: definition}) \\
+   &&(\because\ \blkref{def_S_and_gamma_of_theta_kappa}\text{: }S\text{ by definition}) \\
 &\geq 0
    &&(\because\ \text{the square of a real number is nonnegative},\ S \geq 0)
 \end{aligned}`,
@@ -2222,7 +2253,7 @@ S > 0
         String.raw`\begin{aligned}
 S
 &\geq \sinh^2\!\left(\frac{\kappa}{2}\right)
-   &&(\because\ S\text{: definition, and the square of a real number is nonnegative}) \\
+   &&(\because\ \blkref{def_S_and_gamma_of_theta_kappa}\text{: }S\text{ by definition, and the square of a real number is nonnegative}) \\
 &\geq \sinh^2\!\left(\frac{\kappa_1}{2}\right)
    &&(\because\ \sinh\tfrac{\kappa}{2} \geq \sinh\tfrac{\kappa_1}{2} > 0) \\
 &> 0
@@ -2257,6 +2288,31 @@ S
     },
   },
   {
+    id: "critical_011_definition_integral_of_gamma_G",
+    kind: "definition",
+    title: { tex: String.raw`\gamma \text{: its integral } G(\kappa)` },
+    labels: ["def_integral_of_gamma_G"],
+    statement: [
+      paragraph([
+        "For the ",
+        math(String.raw`\gamma(\theta,\kappa)`),
+        " of ",
+        ref("def_S_and_gamma_of_theta_kappa"),
+        ", the function",
+      ]),
+      displayMath(
+        String.raw`G(\kappa) := \frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta,\kappa)\,d\theta`,
+      ),
+      paragraph(["is defined."]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 second_derivative_log_divergence の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
     id: "critical_011_theorem_second_derivative_log_divergence",
     kind: "theorem",
     origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 13 },
@@ -2265,17 +2321,11 @@ S
     lean: ["Ising2D.second_derivative_log_divergence", "Ising2D.second_derivative_log_divergence_pos", "Ising2D.abs_Gfirst_le", "Ising2D.Gfun_eq_integral_gammaK", "Ising2D.Gfun_kappaK_is_integral_term_of_free_energy", "Ising2D.hasDerivAt_Gfun", "Ising2D.hasDerivAt_Gfirst"],
     statement: [
       paragraph([
-        "For the ",
-        math(String.raw`\gamma(\theta,\kappa)`),
+        "Use ",
+        math(String.raw`G`),
         " of ",
-        ref("gamma_derivatives_in_kappa"),
-        ", set",
-      ]),
-      displayMath(
-        String.raw`G(\kappa) := \frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta,\kappa)\,d\theta`,
-      ),
-      paragraph([
-        "(this is exactly the integral term of the free energy of ",
+        ref("def_integral_of_gamma_G"),
+        " (this is exactly the integral term of the free energy of ",
         ref("onsager_exact_solution"),
         ", and in the isotropic case, by ",
         ref("isotropic_gamma_in_kappa"),
@@ -2395,11 +2445,11 @@ S
       displayMath(String.raw`\begin{aligned}
 G(-\kappa)
 &=\frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta,-\kappa)\,d\theta
-&& (\because\ G\text{: definition})\\
+&& (\because\ \blkref{def_integral_of_gamma_G}\ \text{:}\ G\text{ by definition})\\
 &=\frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta,\kappa)\,d\theta
 && (\because\ \blkref{gamma_kappa_identity})\\
 &=G(\kappa)
-&& (\because\ G\text{: definition}).
+&& (\because\ \blkref{def_integral_of_gamma_G}\ \text{:}\ G\text{ by definition}).
 \end{aligned}`),
       paragraph([
         "From this, we make explicit, by the chain rule, that the case ",
@@ -2532,6 +2582,8 @@ G''(\kappa)
         math(String.raw`S = \delta^2 + \sin^2\!\left(\tfrac\theta2\right)`),
         " (the definition of ",
         math(String.raw`S`),
+        " in ",
+        ref("def_S_and_gamma_of_theta_kappa"),
         " and the definition of ",
         math(String.raw`\delta`),
         "). Setting ",
@@ -3125,7 +3177,7 @@ G''(\kappa)
         "(the ",
         math(String.raw`G`),
         " of ",
-        ref("second_derivative_log_divergence"),
+        ref("def_integral_of_gamma_G"),
         " and the ",
         math(String.raw`\kappa(K)`),
         " of ",
@@ -3191,7 +3243,7 @@ G''(\kappa)
         ", ",
         math(String.raw`\gamma(\theta) = \gamma(\theta,\kappa(K))`),
         " (the notation of ",
-        ref("gamma_derivatives_in_kappa"),
+        ref("def_S_and_gamma_of_theta_kappa"),
         "), so the integral term equals ",
         math(String.raw`G(\kappa(K))`),
         ".",
@@ -3566,7 +3618,7 @@ K_c
         ", and ",
         math(String.raw`G`),
         " the one of ",
-        ref("second_derivative_log_divergence"),
+        ref("def_integral_of_gamma_G"),
         ". ",
         math(String.raw`f`),
         " coincides with the ",
@@ -3581,9 +3633,9 @@ f(K)
 &= \frac{1}{2}\log\left(2\sinh 2K\right) + \frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta)\,d\theta
 &&\bigl(\because\ f\text{: definition}\bigr)\\
 &= \frac{1}{2}\log\left(2\sinh 2K\right) + \frac{1}{4\pi}\int_0^{2\pi}\gamma\!\left(\theta,\kappa(K)\right)d\theta
-&&\bigl(\because\ \blkref{isotropic_gamma_in_kappa}\text{ and the notation of }\blkref{gamma_derivatives_in_kappa}\text{}\bigr)\\
+&&\bigl(\because\ \blkref{isotropic_gamma_in_kappa}\text{ and the notation of }\blkref{def_S_and_gamma_of_theta_kappa}\text{}\bigr)\\
 &= \frac{1}{2}\log\left(2\sinh 2K\right) + G\!\left(\kappa(K)\right)
-&&\bigl(\because\ \blkref{second_derivative_log_divergence}\text{: the definition of }G\text{}\bigr)
+&&\bigl(\because\ \blkref{def_integral_of_gamma_G}\text{: the definition of }G\text{}\bigr)
 \end{aligned}`,
       ),
       paragraph([

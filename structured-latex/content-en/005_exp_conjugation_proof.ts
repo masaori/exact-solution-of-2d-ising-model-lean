@@ -346,7 +346,7 @@ export default defineBlocks([
         "For ",
         math(String.raw`w \in \mathbb{C}^{\times}`),
         " (",
-        ref("multiplicative_group_of_cc"),
+        ref("def_nonzero_complex_numbers"),
         "), we have ",
         math(String.raw`\overline{w} \in \mathbb{C}^{\times}`),
         " (hence the inverse on the right-hand side is defined), and",
@@ -402,7 +402,9 @@ y
         math(String.raw`w = (0,0)`),
         ". This contradicts ",
         math(String.raw`w \in \mathbb{C}^{\times} = \mathbb{C}\setminus\{(0,0)\}`),
-        ". Therefore ",
+        " (",
+        ref("def_nonzero_complex_numbers"),
+        "). Therefore ",
         math(String.raw`\overline{w} \in \mathbb{C}^{\times}`),
         ", and the inverse ",
         math(String.raw`\bigl(\overline{w}\bigr)^{-1}`),
@@ -503,55 +505,190 @@ y
     },
   },
   {
-    id: "exp_conjugation_proof_003_definition_M_n_C_convergence",
+    id: "exp_conjugation_proof_004_definition_iterated_commutator",
     kind: "definition",
-    origin: {
-      path: "_old/typst/parts/005_exp(X)Yexp(-X)=exp(ad(X))(Y)の証明/002_式変形アプローチの概要と行列空間の内積ノルム収束の定義.typ",
-      ordinal: 3,
-    },
-    title: { tex: String.raw`M(n;\mathbb{C}) \text{: the Frobenius inner product}` },
-    labels: ["def_frobenius_inner_product"],
-    lean: ["Ising2D.frobeniusInnerProduct"],
+    title: { text: "The commutator and the m-fold nested commutator" },
+    labels: ["def_iterated_commutator"],
     statement: [
+      paragraph(["The product of matrices is given by the entrywise computation of ", ref("mat_mult"), "."]),
       paragraph([
         "Let ",
-        math(String.raw`n \in \mathbb{Z}_{\ge 1}`),
-        ", and identify ",
-        math(String.raw`M(n;\mathbb{C}) := \mathrm{Mat}(n,\mathbb{C})`),
-        " with ",
-        math(String.raw`\mathbb{C}^{n\times n}`),
-        " (the set of all ",
-        math(String.raw`n\times n`),
-        " arrays whose entries belong to ",
-        math(String.raw`\mathbb{C}`),
-        " of ",
-        ref("definition_of_cc"),
-        "). In what follows, let ",
-        math(String.raw`A=(a_{ij})_{1\le i,j\le n},\ B=(b_{ij})_{1\le i,j\le n}\in M(n;\mathbb{C})`),
-        ".",
+        math(String.raw`K := \mathbb{R}`),
+        " or ",
+        math(String.raw`K := \mathbb{C}`),
+        ", ",
+        math(String.raw`d \in \mathbb{Z}_{\geq 1}`),
+        ", and ",
+        math(String.raw`X, Y \in M(K,d) := \mathrm{Mat}(d,K)`),
+        ". Define the commutator by ",
+        math(String.raw`[P,Q] := PQ-QP \in \mathrm{Mat}(d,K)`),
+        " (",
+        math(String.raw`P, Q \in \mathrm{Mat}(d,K)`),
+        "), and define the ",
+        math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
+        "-fold nested commutator ",
+        math(String.raw`\mathrm{ad}_X^{m}(Y)\in\mathrm{Mat}(d,K)`),
+        " by recursion on ",
+        math(String.raw`m`),
+        " as",
       ]),
+      displayMath(
+        String.raw`\mathrm{ad}_X^{0}(Y) := Y,
+\qquad
+\mathrm{ad}_X^{m+1}(Y) := \left[X,\ \mathrm{ad}_X^{m}(Y)\right]
+\quad (m\in\mathbb{Z}_{\ge 0})`,
+      ),
       paragraph([
-        "Using the conjugate transpose of ", ref("def_hermitian_positive_definite"), ", the matrix product of ", ref("mat_mult"), ", and the trace of ", ref("def_trace"), ", define the Frobenius inner product ",
-        math(String.raw`\langle\cdot,\cdot\rangle : M(n;\mathbb{C})\times M(n;\mathbb{C})\to\mathbb{C}`),
-        " by",
-      ]),
-      displayMath(String.raw`\langle A, B\rangle := \mathrm{tr}\!\left(A^{*}B\right)`),
-      paragraph([
-        "The entrywise expression and the basic properties of the inner product are shown by entrywise computation in the subsequent claim on the properties of the inner product. For the norm of this ",
-        math(String.raw`\langle\cdot,\cdot\rangle`),
-        ", we use the entrywise formula ",
-        ref("def_matrix_norm"),
-        " given earlier. The subsequent claim on the properties of the inner product shows that it equals the length obtained from this inner product.",
+        "(that is, ",
+        math(String.raw`\mathrm{ad}_X^{m}(Y)=\underbrace{[X,[X,\dots,[X,Y]\dots]]}_{m\text{ times}}`),
+        ", and for ",
+        math(String.raw`m=0`),
+        " the convention is that it is ",
+        math(String.raw`Y`),
+        " itself, without brackets).",
       ]),
     ],
     conversion: {
-      status: "converted",
+      status: "added",
       notes: [
-        "原文（Typst）は内積・ノルム・収束の3つとも本文が TODO だった。" +
-          "ノルムと収束は既に labels: def_matrix_norm / matrix_norm_triangle_inequality / " +
-          "matrix_norm_submultiplicativity / matrix_completeness として 002 章で定義・証明済みなので、" +
-          "重複定義を避けて参照で結び、原文が意図していた内積（Frobenius 内積 tr(A^*B)）を" +
-          "ここで新たに定義した。",
+        "2026-12-13: 主張 ad_binomial の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "exp_conjugation_proof_004_definition_binomial_coefficient",
+    kind: "definition",
+    title: { text: "Binomial coefficients" },
+    labels: ["def_binomial_coefficient"],
+    statement: [
+      paragraph([
+        "For ",
+        math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
+        " and ",
+        math(String.raw`k\in\mathbb{Z}`),
+        ", we adopt the conventions ",
+        math(String.raw`\binom{m}{k} := \dfrac{m!}{k!\,(m-k)!}\in\mathbb{Z}_{\ge 1}`),
+        " (",
+        math(String.raw`0\le k\le m`),
+        "), and ",
+        math(String.raw`\binom{m}{k} := 0`),
+        " for ",
+        math(String.raw`k<0`),
+        " or ",
+        math(String.raw`k>m`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 ad_binomial の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "exp_conjugation_proof_claim_binomial_coefficient_pascal_rule",
+    kind: "claim",
+    title: { text: "Pascal's rule for binomial coefficients" },
+    labels: ["binomial_coefficient_pascal_rule"],
+    statement: [
+      paragraph([
+        "For the binomial coefficients of ",
+        ref("def_binomial_coefficient"),
+        ", if ",
+        math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
+        " and ",
+        math(String.raw`k\in\mathbb{Z}`),
+        ", then",
+      ]),
+      displayMath(
+        String.raw`\binom{m}{k-1}+\binom{m}{k}=\binom{m+1}{k}`,
+      ),
+      paragraph(["holds."]),
+    ],
+    proof: [
+      paragraph([
+        "For ",
+        math(String.raw`1\le k\le m`),
+        ",",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\binom{m}{k-1}+\binom{m}{k}
+&= \frac{m!}{(k-1)!\,(m-k+1)!}+\frac{m!}{k!\,(m-k)!}
+   \quad (\because \blkref{def_binomial_coefficient}) \\
+&= \frac{m!\cdot k}{k!\,(m+1-k)!}+\frac{m!\cdot (m+1-k)}{k!\,(m+1-k)!}
+   \quad \left(\because k!=k\cdot(k-1)!,\ (m+1-k)!=(m+1-k)\cdot(m-k)!\right) \\
+&= \frac{m!\left(k+(m+1-k)\right)}{k!\,(m+1-k)!}
+   \quad (\because \text{distributivity}) \\
+&= \frac{m!\,(m+1)}{k!\,(m+1-k)!}
+   \quad (\because k+(m+1-k)=m+1) \\
+&= \frac{(m+1)!}{k!\,(m+1-k)!}
+   \quad (\because (m+1)!=(m+1)\cdot m!) \\
+&= \binom{m+1}{k}
+   \quad (\because \blkref{def_binomial_coefficient})
+\end{aligned}`,
+      ),
+      paragraph([
+        "For ",
+        math(String.raw`k=0`),
+        ",",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\binom{m}{-1}+\binom{m}{0}
+&= 0+\binom{m}{0}
+   \quad (\because k<0 \text{, and by convention } \binom{m}{k}:=0 \text{ in that case; }\blkref{def_binomial_coefficient}) \\
+&= \binom{m}{0}
+   \quad (\because \text{sum with the zero element}) \\
+&= 1
+   \quad (\because \blkref{def_binomial_coefficient}\text{ and } 0!=1) \\
+&= \binom{m+1}{0}
+   \quad (\because \blkref{def_binomial_coefficient}\text{ and } 0!=1)
+\end{aligned}`,
+      ),
+      paragraph([
+        "For ",
+        math(String.raw`k=m+1`),
+        ",",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\binom{m}{m}+\binom{m}{m+1}
+&= \binom{m}{m}+0
+   \quad (\because k>m \text{, and by convention } \binom{m}{k}:=0 \text{ in that case; }\blkref{def_binomial_coefficient}) \\
+&= \binom{m}{m}
+   \quad (\because \text{sum with the zero element}) \\
+&= 1
+   \quad (\because \blkref{def_binomial_coefficient}\text{ and } 0!=1) \\
+&= \binom{m+1}{m+1}
+   \quad (\because \blkref{def_binomial_coefficient}\text{ and } 0!=1)
+\end{aligned}`,
+      ),
+      paragraph([
+        "For ",
+        math(String.raw`k<0`),
+        " or ",
+        math(String.raw`k>m+1`),
+        ", each of ",
+        math(String.raw`\binom{m}{k-1}`),
+        ", ",
+        math(String.raw`\binom{m}{k}`),
+        ", and ",
+        math(String.raw`\binom{m+1}{k}`),
+        " is ",
+        math(String.raw`0`),
+        " by the conventions of ",
+        ref("def_binomial_coefficient"),
+        ", so both sides are ",
+        math(String.raw`0`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: ad_binomial の証明の中の Pascal の法則（Step 1）を、theorem_exp_product が使うので主張にした。",
       ],
     },
   },
@@ -576,41 +713,20 @@ y
         math(String.raw`d \in \mathbb{Z}_{\geq 1}`),
         ", and ",
         math(String.raw`X, Y \in M(K,d) := \mathrm{Mat}(d,K)`),
-        ". Define the commutator by ",
-        math(String.raw`[P,Q] := PQ-QP \in \mathrm{Mat}(d,K)`),
-        ", and define the ",
+        ", and let the commutator ",
+        math(String.raw`[P,Q]`),
+        " and the ",
         math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
         "-fold nested commutator ",
         math(String.raw`\mathrm{ad}_X^{m}(Y)\in\mathrm{Mat}(d,K)`),
-        " by recursion on ",
-        math(String.raw`m`),
-        " as",
-      ]),
-      displayMath(
-        String.raw`\mathrm{ad}_X^{0}(Y) := Y,
-\qquad
-\mathrm{ad}_X^{m+1}(Y) := \left[X,\ \mathrm{ad}_X^{m}(Y)\right]
-\quad (m\in\mathbb{Z}_{\ge 0})`,
-      ),
-      paragraph([
-        "(that is, ",
-        math(String.raw`\mathrm{ad}_X^{m}(Y)=\underbrace{[X,[X,\dots,[X,Y]\dots]]}_{m\text{ times}}`),
-        ", and for ",
-        math(String.raw`m=0`),
-        " the convention is that it is ",
-        math(String.raw`Y`),
-        " itself, without brackets). We also adopt the conventions ",
+        " be those of ",
+        ref("def_iterated_commutator"),
+        ". Also put ",
         math(String.raw`P^0 := I`),
-        " (the identity matrix), ",
-        math(String.raw`\binom{m}{k} := \dfrac{m!}{k!\,(m-k)!}\in\mathbb{Z}_{\ge 1}`),
-        " (",
-        math(String.raw`0\le k\le m`),
-        "), and ",
-        math(String.raw`\binom{m}{k} := 0`),
-        " for ",
-        math(String.raw`k<0`),
-        " or ",
-        math(String.raw`k>m`),
+        " (the identity matrix), and let the binomial coefficients ",
+        math(String.raw`\binom{m}{k}`),
+        " be those of ",
+        ref("def_binomial_coefficient"),
         ". Then the following holds.",
       ]),
       displayMath(
@@ -659,92 +775,7 @@ y
 \end{aligned}`,
       ),
       paragraph([
-        "Step 1: Preparation (Pascal's rule). For ",
-        math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
-        " and ",
-        math(String.raw`k\in\mathbb{Z}`),
-        ",",
-      ]),
-      displayMath(
-        String.raw`\binom{m}{k-1}+\binom{m}{k}=\binom{m+1}{k}`,
-      ),
-      paragraph([
-        "holds. Indeed, for ",
-        math(String.raw`1\le k\le m`),
-        ",",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\binom{m}{k-1}+\binom{m}{k}
-&= \frac{m!}{(k-1)!\,(m-k+1)!}+\frac{m!}{k!\,(m-k)!}
-   \quad (\because \text{definition of binomial coefficients}) \\
-&= \frac{m!\cdot k}{k!\,(m+1-k)!}+\frac{m!\cdot (m+1-k)}{k!\,(m+1-k)!}
-   \quad \left(\because k!=k\cdot(k-1)!,\ (m+1-k)!=(m+1-k)\cdot(m-k)!\right) \\
-&= \frac{m!\left(k+(m+1-k)\right)}{k!\,(m+1-k)!}
-   \quad (\because \text{distributivity}) \\
-&= \frac{m!\,(m+1)}{k!\,(m+1-k)!}
-   \quad (\because k+(m+1-k)=m+1) \\
-&= \frac{(m+1)!}{k!\,(m+1-k)!}
-   \quad (\because (m+1)!=(m+1)\cdot m!) \\
-&= \binom{m+1}{k}
-   \quad (\because \text{definition of binomial coefficients})
-\end{aligned}`,
-      ),
-      paragraph([
-        "For ",
-        math(String.raw`k=0`),
-        ",",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\binom{m}{-1}+\binom{m}{0}
-&= 0+\binom{m}{0}
-   \quad (\because k<0 \text{, and by convention } \binom{m}{k}:=0 \text{ in that case}) \\
-&= \binom{m}{0}
-   \quad (\because \text{sum with the zero element}) \\
-&= 1
-   \quad (\because \text{definition of binomial coefficients and } 0!=1) \\
-&= \binom{m+1}{0}
-   \quad (\because \text{definition of binomial coefficients and } 0!=1)
-\end{aligned}`,
-      ),
-      paragraph([
-        "For ",
-        math(String.raw`k=m+1`),
-        ",",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\binom{m}{m}+\binom{m}{m+1}
-&= \binom{m}{m}+0
-   \quad (\because k>m \text{, and by convention } \binom{m}{k}:=0 \text{ in that case}) \\
-&= \binom{m}{m}
-   \quad (\because \text{sum with the zero element}) \\
-&= 1
-   \quad (\because \text{definition of binomial coefficients and } 0!=1) \\
-&= \binom{m+1}{m+1}
-   \quad (\because \text{definition of binomial coefficients and } 0!=1)
-\end{aligned}`,
-      ),
-      paragraph([
-        "For ",
-        math(String.raw`k<0`),
-        " or ",
-        math(String.raw`k>m+1`),
-        ", each of ",
-        math(String.raw`\binom{m}{k-1}`),
-        ", ",
-        math(String.raw`\binom{m}{k}`),
-        ", and ",
-        math(String.raw`\binom{m+1}{k}`),
-        " is ",
-        math(String.raw`0`),
-        " by the conventions, so both sides are ",
-        math(String.raw`0`),
-        ".",
-      ]),
-      paragraph([
-        "Step 2: the case ",
+        "Step 1: the case ",
         math(String.raw`m=0`),
         ".",
       ]),
@@ -760,11 +791,11 @@ y
 &= Y
    \quad (\because \text{product with the identity matrix and multiplication by the scalar } 1 \text{}) \\
 &= \mathrm{ad}_X^{0}(Y)
-   \quad (\because \mathrm{ad}_X^{0} \text{: definition})
+   \quad (\because \mathrm{ad}_X^{0} \text{: definition; }\blkref{def_iterated_commutator})
 \end{aligned}`,
       ),
       paragraph([
-        "Step 3: induction step. Assume that for some ",
+        "Step 2: induction step. Assume that for some ",
         math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
         ",",
       ]),
@@ -772,15 +803,17 @@ y
         String.raw`\mathrm{ad}_X^{m}(Y)=\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}`,
       ),
       paragraph([
-        "holds (induction hypothesis). By the definition and distributivity,",
+        "holds (induction hypothesis). By the definition of ",
+        ref("def_iterated_commutator"),
+        " and distributivity,",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \mathrm{ad}_X^{m+1}(Y)
 &= \left[X,\ \mathrm{ad}_X^{m}(Y)\right]
-   \quad (\because \mathrm{ad}_X^{m+1} \text{: definition}) \\
+   \quad (\because \mathrm{ad}_X^{m+1} \text{: definition; }\blkref{def_iterated_commutator}) \\
 &= X\,\mathrm{ad}_X^{m}(Y)-\mathrm{ad}_X^{m}(Y)\,X
-   \quad (\because [P,Q]=PQ-QP) \\
+   \quad (\because [P,Q]=PQ-QP\text{; }\blkref{def_iterated_commutator}) \\
 &= X\left(\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}\right)
    -\left(\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}\right)X
    \quad (\because \text{induction hypothesis}) \\
@@ -822,7 +855,9 @@ y
         math(String.raw`\binom{m}{-1}=0`),
         " and ",
         math(String.raw`\binom{m}{m+1}=0`),
-        ", aligning the ranges of both sums to ",
+        " (of ",
+        ref("def_binomial_coefficient"),
+        "), aligning the ranges of both sums to ",
         math(String.raw`j=0,\dots,m+1`),
         ",",
       ]),
@@ -831,11 +866,11 @@ y
 \mathrm{ad}_X^{m+1}(Y)
 &= \sum_{j=0}^{m+1}\binom{m}{j-1}X^{j}Y(-X)^{m+1-j}
    +\sum_{j=0}^{m+1}\binom{m}{j}X^{j}Y(-X)^{m+1-j}
-   \quad (\because \binom{m}{-1}=0,\ \binom{m}{m+1}=0 \text{ by convention, so the added terms are } 0 \text{}) \\
+   \quad (\because \binom{m}{-1}=0,\ \binom{m}{m+1}=0 \text{ by convention, so the added terms are } 0 \text{; }\blkref{def_binomial_coefficient}) \\
 &= \sum_{j=0}^{m+1}\left(\binom{m}{j-1}+\binom{m}{j}\right)X^{j}Y(-X)^{m+1-j}
    \quad (\because \text{distributivity}) \\
 &= \sum_{j=0}^{m+1}\binom{m+1}{j}X^{j}Y(-X)^{m+1-j}
-   \quad (\because \text{Step 1: Pascal's rule})
+   \quad (\because \text{Pascal's rule; }\blkref{binomial_coefficient_pascal_rule}\ (k \to j))
 \end{aligned}`,
       ),
       paragraph([
@@ -854,6 +889,7 @@ y
           "本ブロックで m についての帰納法（Pascal の法則を明示）により証明を完成させたので、" +
           "その使用禁止の注記は撤回した。labels: ad_binomial を付け、" +
           "labels: matrix_exp_conjugation の証明から参照している。",
+        "2026-12-13: 証明の Step 1（Pascal の法則）を、theorem_exp_product も使うので主張 binomial_coefficient_pascal_rule へ移し、帰納段階はその主張を引く形にした。残りの段を Step 1（m = 0 の場合）・Step 2（帰納段階）と呼び直した。",
       ],
     },
   },
@@ -871,17 +907,21 @@ y
         math(String.raw`n\in\mathbb{Z}_{\ge 1}`),
         ", and let ",
         math(String.raw`\mathrm{M}(n,\mathbb{C}) := \mathrm{Mat}(n,\mathbb{C})`),
-        " be that of ",
-        ref("def_frobenius_inner_product"),
-        " (the set of all ",
+        " (",
+        math(String.raw`\mathrm{Mat}(n,\mathbb{C})`),
+        " is the notation of ",
+        ref("mat_mult"),
+        ", the set of all ",
         math(String.raw`n\times n`),
         " matrices whose entries belong to ",
         math(String.raw`\mathbb{C}`),
         " of ",
         ref("definition_of_cc"),
         "). As in ",
-        ref("ad_binomial"),
-        ", the commutator is ",
+        ref("def_iterated_commutator"),
+        " (",
+        math(String.raw`K \to \mathbb{C},\ d \to n`),
+        "), the commutator is ",
         math(String.raw`[P,Q] := PQ-QP\in\mathrm{M}(n,\mathbb{C})`),
         ".",
       ]),
@@ -908,25 +948,17 @@ y
         " is given by the recursion ",
         math(String.raw`\mathrm{ad}_X^{0}(Y)=Y,\ \mathrm{ad}_X^{m+1}(Y)=[X,\mathrm{ad}_X^{m}(Y)]`),
         " of ",
-        ref("ad_binomial"),
+        ref("def_iterated_commutator"),
         ".",
       ]),
       paragraph([
         "(2) When ",
         math(String.raw`g\in\mathrm{M}(n,\mathbb{C})`),
-        " is invertible (that is, with ",
-        math(String.raw`I := I_{\mathrm{Mat}(n,\mathbb{C})}`),
-        " (",
-        ref("def_identity_matrix"),
-        "), there exists ",
-        math(String.raw`h\in\mathrm{M}(n,\mathbb{C})`),
-        " satisfying ",
-        math(String.raw`gh=hg=I`),
-        ", and this ",
-        math(String.raw`h`),
-        " is written ",
+        " is invertible in the sense of ",
+        ref("def_invertible_matrix"),
+        ", using its inverse matrix ",
         math(String.raw`g^{-1}`),
-        "), define the map ",
+        ", define the map ",
         math(String.raw`\mathrm{Ad}_g`),
         " by",
       ]),
@@ -934,33 +966,7 @@ y
         String.raw`\mathrm{Ad}_g : \mathrm{M}(n,\mathbb{C}) \to \mathrm{M}(n,\mathbb{C}),
 \quad Y \mapsto g\,Y\,g^{-1}`,
       ),
-      paragraph([
-        "(",
-        math(String.raw`g^{-1}`),
-        " is unique if it exists. Indeed, if ",
-        math(String.raw`h,h'`),
-        " are both inverse matrices, then",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-h
-&=hI
-  \quad (\because \blkref{identity_matrix_is_right_unit_of_mat_mult}) \\
-&=h(gh')
-  \quad (\because gh'=I) \\
-&=(hg)h'
-  \quad (\because \blkref{mat_mult_associative}) \\
-&=Ih'
-  \quad (\because hg=I) \\
-&=h'
-  \quad (\because \blkref{identity_matrix_is_left_unit_of_mat_mult})
-\end{aligned}`,
-      ),
-      paragraph([
-        "Hence the right-hand side is uniquely determined by the product in ",
-        math(String.raw`\mathrm{M}(n,\mathbb{C})`),
-        " alone).",
-      ]),
+      paragraph(["This defines the map."]),
       paragraph([
         "No Lie groups or Lie algebras appear in this definition. All that is needed is the sum and product in ",
         math(String.raw`\mathrm{M}(n,\mathbb{C})`),
@@ -976,6 +982,7 @@ h
           "複素行列だけを使う具体版へ置き換えた。旧ブロックは " +
           "structured-latex/notes/005_exp_conjugation_lie_route.ts に原文のまま退避してある。",
         "2026-11-02: 逆行列の一意性の鎖で、名前だけの根拠「単位行列との右からの積」「単位行列との左からの積」を identity_matrix_is_right_unit_of_mat_mult・identity_matrix_is_left_unit_of_mat_mult へのラベル参照に、「行列積の結合律」を mat_mult_associative へのラベル参照に替え、正則の定義の I が I_{Mat(n,C)}（def_identity_matrix）であることを書いた。",
+        "2026-12-13: (2) の中で書いていた正則の意味と逆行列の一意性の鎖を、ほかのブロックも使うので定義 def_invertible_matrix と主張 inverse_of_matrix_is_unique へ移し、ここはそれを引く形にした。",
       ],
     },
   },
@@ -1072,7 +1079,7 @@ h
         " is the ",
         math(String.raw`m`),
         "-fold nested commutator of ",
-        ref("ad_binomial"),
+        ref("def_iterated_commutator"),
         ". Then the following hold.",
       ]),
       list([
@@ -1093,10 +1100,16 @@ h
         [
           "(3) Moreover, since ",
           math(String.raw`\exp(X)`),
-          " is invertible and ",
+          " is invertible (",
+          ref("def_invertible_matrix"),
+          ") with ",
           math(String.raw`\exp(X)^{-1}=\exp(-X)`),
-          ", we have ",
-          math(String.raw`\mathrm{Ad}_{\exp(X)}(Y):=\exp(X)\,Y\,\exp(X)^{-1}=\exp(\mathrm{ad}_X)(Y)`),
+          ", and for ",
+          math(String.raw`\mathrm{Ad}`),
+          " of ",
+          ref("def_ad_X_matrix"),
+          ", ",
+          math(String.raw`\mathrm{Ad}_{\exp(X)}(Y)=\exp(X)\,Y\,\exp(X)^{-1}=\exp(\mathrm{ad}_X)(Y)`),
           ".",
         ],
       ]),
@@ -1112,7 +1125,7 @@ h
         ", ",
         math(String.raw`R_N(a)=E(a)-E_N(a)`),
         " of ",
-        ref("real_exp_series_converges"),
+        ref("def_real_exp_series"),
         ". Also, for ",
         math(String.raw`N\in\mathbb{Z}_{\ge 0}`),
         " and ",
@@ -1276,9 +1289,7 @@ P_N := \sum_{m=0}^{N}\frac{1}{m!}\,\mathrm{ad}_X^{m}(Y)`,
         math(String.raw`Q_N`),
         " and ",
         math(String.raw`P_N`),
-        ". First, noting that ",
-        math(String.raw`(-X)^q=(-1)^qX^q`),
-        ", by distributivity of finite sums,",
+        ". By distributivity of finite sums,",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -1288,7 +1299,7 @@ Q_N
 &= \left(\sum_{p=0}^{N}\frac{1}{p!}X^{p}\right)Y\left(\sum_{q=0}^{N}\frac{1}{q!}(-X)^{q}\right)
    \quad (\because \text{the partial sum } S_N \text{: definition}) \\
 &= \sum_{p=0}^{N}\sum_{q=0}^{N}\frac{1}{p!}\,\frac{1}{q!}\,X^{p}\,Y\,(-X)^{q}
-   \quad (\because \text{distributivity of finite sums, twice; Step 0 of the proof of }\blkref{ad_binomial}\text{}) \\
+   \quad (\because \text{distributivity of finite sums, twice; }\blkref{finite_sum_of_matrices_distributes_in_left_factor}\text{, }\blkref{finite_sum_of_matrices_distributes_in_right_factor}) \\
 &= \sum_{p=0}^{N}\sum_{q=0}^{N}\frac{1}{p!\,q!}\,X^{p}\,Y\,(-X)^{q}
    \quad (\because \text{product of scalars})
 \end{aligned}`,
@@ -1304,7 +1315,7 @@ Q_N
         String.raw`\begin{aligned}
 \dfrac{1}{m!}\binom{m}{k}
 &= \dfrac{1}{m!}\cdot\dfrac{m!}{k!\,(m-k)!}
-   \quad (\because \text{definition of binomial coefficients}) \\
+   \quad (\because \blkref{def_binomial_coefficient}) \\
 &= \dfrac{1}{k!\,(m-k)!}
    \quad (\because \text{cancellation (}m!\ne0\text{)})
 \end{aligned}`,
@@ -1366,65 +1377,41 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
       paragraph([
         "holds. As a preparation, we show ",
         math(String.raw`\|X^{l}\|\le a^{l}`),
+        " and ",
+        math(String.raw`\|(-X)^{l}\|\le a^{l}`),
         " for ",
         math(String.raw`l\in\mathbb{Z}_{\ge 1}`),
-        " by induction on ",
-        math(String.raw`l`),
-        ". For ",
-        math(String.raw`l=1`),
-        ",",
+        ".",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-\left\|X^{1}\right\|
-&= \|X\|
-   \quad (\because X^{1}=X\ \text{ (definition of matrix powers)}) \\
-&= a
-   \quad (\because a \text{: definition}) \\
-&= a^{1}
-   \quad (\because a^{1}=a\ \text{ (law of exponents)})
+\left\|X^{l}\right\|
+&\le \|X\|^{l}
+   \quad (\because \blkref{matrix_power_norm_bound}\ (A=X)) \\
+&= a^{l}
+   \quad (\because a \text{: definition})
 \end{aligned}`,
       ),
       paragraph([
-        "holds. Assuming ",
-        math(String.raw`\|X^{l}\|\le a^{l}`),
-        " for ",
-        math(String.raw`l`),
-        ",",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\left\|X^{l+1}\right\|
-&= \left\|X^{l}X\right\|
-   \quad (\because \text{definition of matrix powers}) \\
-&\le \left\|X^{l}\right\|\,\|X\|
-   \quad (\because \text{submultiplicativity of the norm; }\blkref{matrix_norm_submultiplicativity}) \\
-&\le a^{l}\,\|X\|
-   \quad (\because \text{induction hypothesis}) \\
-&= a^{l}\,a
-   \quad (\because a \text{: definition}) \\
-&= a^{l+1}
-   \quad (\because \text{law of exponents})
-\end{aligned}`,
-      ),
-      paragraph([
-        "hence ",
-        math(String.raw`\|X^{l}\|\le a^{l}`),
-        " holds for every ",
-        math(String.raw`l\in\mathbb{Z}_{\ge 1}`),
-        ". The same estimate also holds with the sign attached.",
+        "holds. With the sign attached, using ",
+        math(String.raw`-X=(-1)X`),
+        " (the entries ",
+        math(String.raw`(-X)_{ik}=-X_{ik}`),
+        " of ",
+        ref("def_matrix_negation"),
+        " and ",
+        ref("multiply_by_minus_one"),
+        "),",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \left\|(-X)^{l}\right\|
-&= \left\|(-1)^{l}X^{l}\right\|
-   \quad (\because (-X)^{l}=(-1)^{l}X^{l}) \\
-&= \left|(-1)^{l}\right|\,\left\|X^{l}\right\|
-   \quad (\because \text{homogeneity of the norm; }\blkref{matrix_norm_triangle_inequality}) \\
-&= \left\|X^{l}\right\|
-   \quad (\because \left|(-1)^{l}\right|=1) \\
-&\le a^{l}
-   \quad (\because \text{the preceding induction})
+&\le \|-X\|^{l}
+   \quad (\because \blkref{matrix_power_norm_bound}\ (A=-X)) \\
+&= \left(|-1|\,\|X\|\right)^{l}
+   \quad (\because -X=(-1)X,\ \blkref{matrix_norm_triangle_inequality}\ \text{(2)}\ (c=-1)) \\
+&= a^{l}
+   \quad (\because |-1|=1\ \text{(by}\ \blkref{abs_basic_properties}\ \text{(6),}\ |-1_{\mathbb{C}}|=|-1|=1\text{) and}\ a \text{: definition})
 \end{aligned}`,
       ),
       paragraph([
@@ -1587,7 +1574,7 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
 &\le R_{L}(a)\left(\sum_{q=0}^{N}\frac{a^{q}}{q!}\right)
    &&(\because\ \sum_{p=L+1}^{N}\tfrac{a^{p}}{p!}\le R_{L}(a)\ \text{and}\ \sum_{q=0}^{N}\tfrac{a^{q}}{q!}\ge 0\text{; }\blkref{real_exp_series_converges}) \\
 &= R_{L}(a)\,E_N(a)
-   &&(\because\ E_N(a)\ \text{: definition}) \\
+   &&(\because\ \blkref{def_real_exp_series}\ \text{:}\ E_N(a)\ \text{: definition}) \\
 &\le R_{L}(a)\,E(a)
    &&(\because\ E_N(a)\le E(a)\ \text{and}\ R_{L}(a)\ge 0\text{; }\blkref{real_exp_series_converges})
 \end{aligned}`,
@@ -1601,7 +1588,7 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
 &\le \left(\sum_{p=0}^{N}\frac{a^{p}}{p!}\right)R_{L}(a)
    &&(\because\ \sum_{q=L+1}^{N}\tfrac{a^{q}}{q!}\le R_{L}(a)\ \text{and}\ \sum_{p=0}^{N}\tfrac{a^{p}}{p!}\ge 0\text{; }\blkref{real_exp_series_converges}) \\
 &= E_N(a)\,R_{L}(a)
-   &&(\because\ E_N(a)\ \text{: definition}) \\
+   &&(\because\ \blkref{def_real_exp_series}\ \text{:}\ E_N(a)\ \text{: definition}) \\
 &\le E(a)\,R_{L}(a)
    &&(\because\ E_N(a)\le E(a)\ \text{and}\ R_{L}(a)\ge 0\text{; }\blkref{real_exp_series_converges})
 \end{aligned}`,
@@ -1725,7 +1712,9 @@ X(-X)
       paragraph([
         "Since both products are ",
         math(String.raw`I`),
-        ", by the definition of the inverse matrix ",
+        ", by ",
+        ref("def_invertible_matrix"),
+        " ",
         math(String.raw`\exp(X)`),
         " is invertible and ",
         math(String.raw`\exp(X)^{-1}=\exp(-X)`),

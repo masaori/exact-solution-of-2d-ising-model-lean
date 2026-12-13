@@ -1,0 +1,40 @@
+第 1 成分（+） 第 1 行 = 第 2 行 (def_gamma1_gamma2_of_theta と行列とベクトルの積): PASS
+第 1 成分（+） 第 2 行 = 第 3 行 (relation_of_gamma_2_theta_tilde (b = -conj a)): PASS
+第 1 成分（+） 第 3 行 = 第 4 行 (abs_basic_properties (a conj a = r^2)): PASS
+  対照: r^2 = |a|^2 を使わなければ等しくない: PASS
+第 1 成分（+） 第 4 行 = 第 5 行 (分配律): PASS
+第 1 成分（+） 第 5 行 = 第 6 行 (def_lambda_pm_theta_tilde (λ = g_1 ± r)、(v)_1 = ∓r): PASS
+第 2 成分（+） 第 1 行 = 第 2 行 (def_gamma1_gamma2_of_theta と行列とベクトルの積): PASS
+第 2 成分（+） 第 2 行 = 第 3 行 (ℂ の四則): PASS
+第 2 成分（+） 第 3 行 = 第 4 行 (積の可換律): PASS
+第 2 成分（+） 第 4 行 = 第 5 行 (分配律): PASS
+第 2 成分（+） 第 5 行 = 第 6 行 (加法の交換律): PASS
+第 2 成分（+） 第 6 行 = 第 7 行 (def_lambda_pm_theta_tilde (λ = g_1 ± r)、(v)_2 = b): PASS
+c 倍の第 1 成分（+） 第 1 行 = 第 2 行 (スカラー倍は積の外へ出る): PASS
+c 倍の第 1 成分（+） 第 2 行 = 第 3 行 (上で示した A v = λ v): PASS
+c 倍の第 1 成分（+） 第 3 行 = 第 4 行 (積の可換性と結合): PASS
+c 倍の第 2 成分（+） 第 1 行 = 第 2 行 (スカラー倍は積の外へ出る): PASS
+c 倍の第 2 成分（+） 第 2 行 = 第 3 行 (上で示した A v = λ v): PASS
+c 倍の第 2 成分（+） 第 3 行 = 第 4 行 (積の可換性と結合): PASS
+第 1 成分（-） 第 1 行 = 第 2 行 (def_gamma1_gamma2_of_theta と行列とベクトルの積): PASS
+第 1 成分（-） 第 2 行 = 第 3 行 (relation_of_gamma_2_theta_tilde (b = -conj a)): PASS
+第 1 成分（-） 第 3 行 = 第 4 行 (abs_basic_properties (a conj a = r^2)): PASS
+  対照: r^2 = |a|^2 を使わなければ等しくない: PASS
+第 1 成分（-） 第 4 行 = 第 5 行 (分配律): PASS
+第 1 成分（-） 第 5 行 = 第 6 行 (def_lambda_pm_theta_tilde (λ = g_1 ± r)、(v)_1 = ∓r): PASS
+第 2 成分（-） 第 1 行 = 第 2 行 (def_gamma1_gamma2_of_theta と行列とベクトルの積): PASS
+第 2 成分（-） 第 2 行 = 第 3 行 (ℂ の四則): PASS
+第 2 成分（-） 第 3 行 = 第 4 行 (積の可換律): PASS
+第 2 成分（-） 第 4 行 = 第 5 行 (分配律): PASS
+第 2 成分（-） 第 5 行 = 第 6 行 (加法の交換律): PASS
+第 2 成分（-） 第 6 行 = 第 7 行 (def_lambda_pm_theta_tilde (λ = g_1 ± r)、(v)_2 = b): PASS
+c 倍の第 1 成分（-） 第 1 行 = 第 2 行 (スカラー倍は積の外へ出る): PASS
+c 倍の第 1 成分（-） 第 2 行 = 第 3 行 (上で示した A v = λ v): PASS
+c 倍の第 1 成分（-） 第 3 行 = 第 4 行 (積の可換性と結合): PASS
+c 倍の第 2 成分（-） 第 1 行 = 第 2 行 (スカラー倍は積の外へ出る): PASS
+c 倍の第 2 成分（-） 第 2 行 = 第 3 行 (上で示した A v = λ v): PASS
+c 倍の第 2 成分（-） 第 3 行 = 第 4 行 (積の可換性と結合): PASS
+否定の対照（λ を取り違える, s = 1）: PASS
+否定の対照（λ を取り違える, s = -1）: PASS
+b conj(b) = r^2（よって a ≠ 0 なら v ≠ 0）: PASS
+ALL PASS

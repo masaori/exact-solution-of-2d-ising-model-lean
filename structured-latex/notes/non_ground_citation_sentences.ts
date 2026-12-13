@@ -13,6 +13,15 @@ const MOVED = paragraph<Label>([
 
 export default defineNotes([
   {
+    id: "note_minus_sector_claim_commutator_of_H_minus_and_hat_Z_Y_antiperiodic_comparison",
+    targets: ["commutator_of_H_minus_and_hat_Z_Y"],
+    title: { text: "(+) の側の延長との比較" },
+    body: [
+      MOVED,
+      paragraph(["周期的な延長 ", math(String.raw`Y_0^{\sharp},\ Z_{M_{\mathrm{col}}+1}^{\sharp}`), " の断りに続けていた比較（ブロックの名前を文字で書いていた）: (+) の側の 〔commutator_of_H_and_check_Z_Y〕 の反周期的な延長とは、境界の符号だけが違う。"]),
+    ],
+  },
+  {
     id: "note_evensectorT_claim_T_V_plus_is_conjugation_non_ground_citation",
     targets: ["T_V_plus_is_conjugation"],
     title: { text: "積の読み方の出どころ" },
@@ -176,6 +185,322 @@ export default defineNotes([
         " の混在を許しているのが要点である。これにより 〔check_joint_eigenspace_decomposition〕 の ", math(String.raw`\mathrm{tr}\!\left(\check{Q}_\epsilon\right) = 1`),
         " が、", math(String.raw`\prod_{\mu \notin T}\left(I - \check{n}_\mu\right)`), " を部分集合の和へ展開して二項定理で足し上げる、という手順を経ずに直接得られる（",
         math(String.raw`k = M_{\mathrm{col}}`), " の場合）。",
+      ]),
+    ],
+  },
+  {
+    id: "note_Athetatilde_004_claim_eigenvector_non_ground_citation",
+    targets: ["eigenvector_of_A_theta_tilde"],
+    title: { text: "場合分けが要らないことの断り" },
+    body: [
+      MOVED,
+      paragraph(["主張の末尾にあった断り: 〔gamma_2_theta_tilde_nonzero〕 により ", math(String.raw`\gamma_2(\tilde\theta_\mu) \neq 0`), " なので、場合分けは要らない。"]),
+    ],
+  },
+  {
+    id: "note_evenfermi_008_claim_T_eq_non_ground_citation",
+    targets: ["T_V_plus_eq_T_check_Vprime"],
+    title: { text: "積の読み方の出どころ" },
+    body: [
+      MOVED,
+      paragraph(["証明の「", math(String.raw`g \cdot h \cdot g^{-1}`), " と ", math(String.raw`\check{V}'\,W\,(\check{V}')^{-1}`), " は、左から順に ", math(String.raw`(gh)g^{-1}`), "・", math(String.raw`(\check{V}'W)(\check{V}')^{-1}`), " と読む」から外した句: 〔linearity_of_T〕 の証明と同じく。"]),
+    ],
+  },
+  {
+    id: "note_minus_sector_claim_T_V_minus_eq_T_hat_Vprime_non_ground_citation",
+    targets: ["T_V_minus_eq_T_hat_Vprime"],
+    title: { text: "積の読み方の出どころ" },
+    body: [
+      MOVED,
+      paragraph(["証明の「", math(String.raw`g \cdot h \cdot g^{-1}`), " と ", math(String.raw`\hat{V}'\,W\,(\hat{V}')^{-1}`), " は、左から順に ", math(String.raw`(gh)g^{-1}`), "・", math(String.raw`(\hat{V}'W)(\hat{V}')^{-1}`), " と読む」から外した句: 〔linearity_of_T〕 の証明と同じく。"]),
+    ],
+  },
+  {
+    id: "note_evensectorT_005_claim_T_actions_non_ground_citation",
+    targets: ["T_actions_on_check_Z_Y"],
+    title: { text: "記号の置き方の出どころ" },
+    body: [
+      MOVED,
+      paragraph([
+        "証明の冒頭の記号の置き方から外した句: ", math(String.raw`G_1`), "・", math(String.raw`G_2`), " の前の「〔extract_taylor_coefficient_of_check_Z_Y〕 の証明と同じく」と、",
+        math(String.raw`X`), " の前の「〔V1_plus_half_invertible〕 の証明と同じく」。",
+      ]),
+    ],
+  },
+  {
+    id: "note_minus_sector_claim_T_actions_on_hat_Z_Y_non_ground_citation",
+    targets: ["T_actions_on_hat_Z_Y"],
+    title: { text: "記号の置き方の出どころ" },
+    body: [
+      MOVED,
+      paragraph([
+        "証明の冒頭の記号の置き方から外した句: ", math(String.raw`G_1`), "・", math(String.raw`G_2`), " の前の「〔extract_taylor_coefficient_of_hat_Z_Y〕 の証明と同じく」と、",
+        math(String.raw`X`), " の前の「〔V1_minus_half_invertible〕 の証明と同じく」。",
+      ]),
+    ],
+  },
+  {
+    id: "note_minus_sector_claim_anticommutator_of_hat_psi_non_ground_citation",
+    targets: ["anticommutator_of_hat_psi"],
+    title: { text: "記号 t の出どころ" },
+    body: [
+      MOVED,
+      paragraph(["証明の準備の ", math(String.raw`t \neq 0_{\mathbb C}`), " に続けていた断り: （〔diagonalization_of_A_theta_zero_mode_signed〕 の証明の準備の ", math(String.raw`t`), " と同じ元）。"]),
+    ],
+  },
+  {
+    id: "note_minus_sector_selection_rule_theorem_value_of_max_odd_sector_eigenvalue_of_V_minus_non_ground_citation",
+    targets: ["value_of_max_odd_sector_eigenvalue_of_V_minus"],
+    title: { text: "準備の出どころ" },
+    body: [
+      MOVED,
+      paragraph(["証明の準備の ", math(String.raw`\hat\Lambda_{\epsilon^{\circ}} = P\exp(\hat{g}(\epsilon^{\circ}))`), " の前から外した句: 〔max_odd_sector_eigenvalue_of_V_minus〕 の証明の準備と同じく。"]),
+    ],
+  },
+  {
+    id: "note_minus_sector_claim_iH_minus_is_real_symmetric_non_ground_citation",
+    targets: ["iH_minus_is_real_symmetric"],
+    title: { text: "G の置き方の出どころと、S_1^{(+)} との比較" },
+    body: [
+      MOVED,
+      paragraph(["主張の ", math(String.raw`G`), " の置き方から外した句: 〔iH_is_real_symmetric〕 と同じく。"]),
+      paragraph([
+        "主張の ", math(String.raw`G`), " の置き方の後に置いていた、ほかの定義との比較の文: 〔def_S1_plus〕 の ",
+        math(String.raw`S_1^{(+)}`), " との違いは ", math(String.raw`(K_1)_{\mathbb{C}}G`), " の項の符号だけである。",
+      ]),
+    ],
+  },
+  {
+    id: "note_calc_formulae_claim_inclusion_zz_to_rr_preserves_product_non_ground_citation",
+    targets: ["inclusion_zz_to_rr_preserves_product"],
+    title: { text: "帰納法の組み立ての出どころ" },
+    body: [
+      MOVED,
+      paragraph(["証明の帰納法の組み立てに添えていた句: 〔inclusion_zz_to_rr_preserves_sum〕 の証明と同じく。"]),
+    ],
+  },
+  {
+    id: "note_calc_formulae_claim_arcsin_of_one_is_half_pi_non_ground_citation",
+    targets: ["arcsin_of_one_is_half_pi"],
+    title: { text: "外部文献に委ねる二点の出どころ" },
+    body: [
+      MOVED,
+      paragraph(["証明の準備の「外部文献に委ねるのはこの二点だけ」に続けていた句: 〔arcsin_is_bijection〕 の証明の準備と同じものである。"]),
+    ],
+  },
+  {
+    id: "note_calculation_formulae_claim_cos_of_negated_real_non_ground_citation",
+    targets: ["cos_of_negated_real"],
+    title: { text: "偶性・奇性を導き直す理由" },
+    body: [
+      MOVED,
+      paragraph([
+        "主張の後に置いていた文: 〔euler_formula_cos_sin〕 の証明は ", math(String.raw`\cos`), " の偶性と ", math(String.raw`\sin`),
+        " の奇性を名前だけで使っており、この主張はそれを 〔euler_formula_cos_sin〕 の主張から導き直したものである（偶性・奇性を前提から外すものではない）。",
+      ]),
+    ],
+  },
+  {
+    id: "note_calculation_formulae_claim_sin_of_negated_real_non_ground_citation",
+    targets: ["sin_of_negated_real"],
+    title: { text: "偶性・奇性を導き直す理由" },
+    body: [
+      MOVED,
+      paragraph([
+        "主張の後に置いていた文: 〔euler_formula_cos_sin〕 の証明は ", math(String.raw`\cos`), " の偶性と ", math(String.raw`\sin`),
+        " の奇性を名前だけで使っており、この主張はそれを 〔euler_formula_cos_sin〕 の主張から導き直したものである（偶性・奇性を前提から外すものではない）。",
+      ]),
+    ],
+  },
+  {
+    id: "note_critical_claim_sinh_at_most_argument_times_cosh_non_ground_citation",
+    targets: ["sinh_at_most_argument_times_cosh"],
+    title: { text: "cosh の連続性の出どころ" },
+    body: [
+      MOVED,
+      paragraph([
+        "証明の ", math(String.raw`\cosh`), " の連続性に添えていた句: 〔sinh_at_least_argument〕 の証明と同じく。本文では、",
+        math(String.raw`\cosh`), " の微分可能性（〔cosh_derivative〕）と微分の公式（〔remark_real_analysis_facts_R3_R4〕）を引く文に替えた。",
+      ]),
+    ],
+  },
+  {
+    id: "note_exp_conjugation_proof_005_definition_ad_X_Ad_g_matrix_non_ground_citation",
+    targets: ["def_ad_X_matrix"],
+    title: { text: "記号の出どころ" },
+    body: [
+      MOVED,
+      paragraph([
+        "定義の ", math(String.raw`\mathrm{M}(n,\mathbb{C}) := \mathrm{Mat}(n,\mathbb{C})`),
+        " に添えていた句: 〔def_frobenius_inner_product〕 のもの。本文では、記号 ", math(String.raw`\mathrm{Mat}(n,\mathbb{C})`),
+        " を定める 〔mat_mult〕 を引く文に替えた。",
+      ]),
+    ],
+  },
+  {
+    id: "note_exp_conjugation_proof_010_theorem_matrix_exp_conjugation_non_ground_citation",
+    targets: ["matrix_exp_conjugation"],
+    title: { text: "有限和の分配律の出どころ" },
+    body: [
+      MOVED,
+      paragraph([
+        "証明の Step 3 の ", math(String.raw`Q_N`), " の展開の行の根拠に添えていた引用: 〔ad_binomial〕 の証明 Step 0。この行は有限和の分配律だけを使うので、本文では ",
+        "〔finite_sum_of_matrices_distributes_in_left_factor〕・〔finite_sum_of_matrices_distributes_in_right_factor〕 を引く形に替えた。",
+      ]),
+    ],
+  },
+  {
+    id: "note_TV1_hatZ_hatY_006_claim_exp_conjugation_non_ground_citation",
+    targets: ["exp_X_Y_exp_-X"],
+    title: { text: "Lie 群論に依らないことと、実数の解析を使う箇所" },
+    body: [
+      MOVED,
+      paragraph([
+        "証明の冒頭に置いていた文: 本主張は行列環 ", math(String.raw`\mathrm{Mat}(d,\mathbb{C})`),
+        " 上の主張であり、Lie 群・Lie 環の理論を使わずに証明できる。〔matrix_exp_conjugation〕 は 〔ad_binomial〕（純代数的な ad 展開公式）と 〔real_exp_series_converges〕・〔matrix_norm_submultiplicativity〕・〔matrix_exp_series_converges〕（指数級数の絶対収束と行列ノルムの劣乗法性）だけから証明されており、Lie 群論には依存しない。",
+      ]),
+      paragraph([
+        "証明の最後に置いていた文: なお、本証明で非可算集合 ", math(String.raw`\mathbb{R}/\mathbb{C}`),
+        " の解析（極限）を使うのは 〔matrix_exp_conjugation〕 の内部の収束議論だけであり、その根拠は 〔matrix_completeness〕（",
+        math(String.raw`\mathbb{R}`), " の完備性）である。",
+      ]),
+    ],
+  },
+  {
+    id: "note_transfer_matrix_001_definition_symbols_non_ground_citation",
+    targets: ["def_transfer_matrix_symbols"],
+    title: { text: "Jordan--Wigner 表示と双対関係の出典" },
+    body: [
+      MOVED,
+      paragraph([
+        "定義の先頭段落で記号の出典として挙げていた句: 〔global_spin_flip_jordan_wigner_representation〕 で示した全スピン反転行列の Jordan--Wigner 表示（本文では、",
+        math(String.raw`Z_m, Y_m, \varepsilon`),
+        " を定めた定義 〔def_jordan_wigner_Z_matrices〕・〔def_jordan_wigner_Y_matrices〕・〔def_global_spin_flip_matrix〕 を挙げる形に替えた）。",
+      ]),
+      paragraph(["第一の双対結合定数の出典に続けていた文: 第一の双対関係は 〔first_dual_coupling_relation〕 で示したものを用いる。"]),
+      paragraph(["第二の双対結合定数の出典に続けていた句: 第二の双対関係は 〔second_dual_coupling_relation〕 で示したものに加え、"]),
+      paragraph([
+        "記号の一覧から外した句（記号を定めるのに使わない主張の紹介）: 〔first_transfer_matrix_pauli_form〕 で示した V_1 のパウリ行列表示、〔second_transfer_matrix_pauli_form〕 で示した V_2 のパウリ行列表示、" +
+          "〔kronecker_product_rule〕 の (2) で示した二次の単位行列のクロネッカー積、（双曲線関数の添字つき略記の）その正値性は 〔indexed_hyperbolic_abbreviations_positive〕 で示したものを用いる。",
+      ]),
+    ],
+  },
+  {
+    id: "note_bridge_definition_V1_pm_square_root_non_ground_citation",
+    targets: ["def_V1_plus_square_root"],
+    title: { text: "i/2 の読みの比較" },
+    body: [
+      MOVED,
+      paragraph([
+        "定義の ", math(String.raw`\tfrac{i}{2} = i\,2_{\mathbb{C}}^{-1} \in \mathbb{C}`),
+        " に添えていた比較の句: （〔cosh_sinh_coefficient_conversion_for_check〕 の ", math(String.raw`\tfrac{i}{2}`), " と同じ）",
+      ]),
+    ],
+  },
+  {
+    id: "note_evensector_003a_definition_check_index_set_non_ground_citation",
+    targets: ["def_check_index_set"],
+    title: { text: "ℤ 全体で定める記号と添字の周期性の主張の紹介" },
+    body: [
+      MOVED,
+      paragraph([
+        "「以降の主張は、とくに断らない限り ", math(String.raw`\mu, \nu \in \check{\mathcal{M}}`),
+        " について述べる」に続けていた文: この章で ", math(String.raw`\mu \in \mathbb{Z}`),
+        " 全体について定める記号は、〔def_delta_M〕 の ", math(String.raw`\delta^{(M_{\mathrm{col}})}_{(\mu,\nu)}`),
+        "（", math(String.raw`\mu, \nu \in \mathbb{Z}`), "）、〔def_theta_tilde〕 の ", math(String.raw`\tilde\theta_\mu`),
+        "、〔def_half_integer_checkZ〕 の ", math(String.raw`\check Z_\mu`),
+        "、〔def_half_integer_checkY〕 の ", math(String.raw`\check Y_\mu`),
+        " である。この章で添字の周期性を述べる主張は 〔half_integer_checkZ_periodicity〕 と 〔half_integer_checkY_periodicity〕 である。これらは、計算の途中で ",
+        math(String.raw`\check{\mathcal{M}}`), " の外に現れた添字を ", math(String.raw`\check{\mathcal{M}}`),
+        " の中へ引き戻すための橋渡しなので、", math(String.raw`\mathbb{Z}`), " で述べる必要がある。",
+      ]),
+    ],
+  },
+  {
+    id: "note_minus_sector_definition_hat_index_set_non_ground_citation",
+    targets: ["def_hat_index_set"],
+    title: { text: "ℤ 全体で定めた記号の紹介" },
+    body: [
+      MOVED,
+      paragraph([
+        "「この章のここから後の主張は、とくに断らない限り ", math(String.raw`\mu, \nu \in \hat{\mathcal{M}}`),
+        " について述べる」に続けていた文: ", math(String.raw`\mu \in \mathbb{Z}`),
+        " 全体について定めた記号は、〔def_delta_M〕 の ", math(String.raw`\delta^{(M_{\mathrm{col}})}_{(\mu,\nu)}`),
+        "、〔def_theta_integer_momentum〕 の ", math(String.raw`\theta_\mu`),
+        "、〔def_integer_momentum_hatZ〕 の ", math(String.raw`\hat Z_\mu`),
+        "、〔def_integer_momentum_hatY〕 の ", math(String.raw`\hat Y_\mu`), " である。",
+      ]),
+    ],
+  },
+  {
+    id: "note_maxeig_W_is_real_symmetric_positive_definite_non_ground_citation",
+    targets: ["W_is_real_symmetric_positive_definite"],
+    title: { text: "iH_is_real_symmetric の Step 3 との比較" },
+    body: [
+      MOVED,
+      paragraph([
+        "Step 1 の冒頭の I の置き方に添えていた句: 〔iH_is_real_symmetric〕 の Step 3 と同じく",
+      ]),
+      paragraph(["S_2 の実対称性の文に添えていた括弧: （実対称性を示すのはその Step 3）"]),
+    ],
+  },
+  {
+    id: "note_evensectorT_000_remark_overview_non_ground_citation",
+    targets: ["def_check_index_set"],
+    title: { text: "Ž・Y̌ の添字の周期性の紹介" },
+    body: [
+      MOVED,
+      paragraph([
+        "偶セクターの T の章の概観の「添字の量化について」から外した句（以下の主張が使わない周期性の紹介）: 〔half_integer_checkZ_periodicity〕 の添字周期性 ",
+        math(String.raw`\check{Z}_{\mu+M_{\mathrm{col}}} = \check{Z}_\mu`),
+        " により本質的に相異なる添字は ",
+        math(String.raw`M_{\mathrm{col}}`),
+        " 個である。",
+      ]),
+    ],
+  },
+  {
+    id: "note_minus_sector_claim_T_V_minus_eq_T_hat_Vprime_on_hat_Z_Y_non_ground_citation",
+    targets: ["T_V_minus_eq_T_hat_Vprime_on_hat_Z_Y"],
+    title: { text: "P̂_μ^{-1} の置き方の比較" },
+    body: [
+      MOVED,
+      paragraph(["P̂_μ^{-1} の説明の括弧の終わりに添えていた句: 〔commutation_V_minus_hat_psi〕 の準備 4 と同じもの"]),
+    ],
+  },
+  {
+    id: "note_Athetatilde_000_remark_overview_eigenvalue_separation",
+    targets: ["lambda_eq_exp_gamma_theta_tilde"],
+    title: { text: "A(θ̃_μ) の 2 つの固有値の分離" },
+    body: [
+      MOVED,
+      paragraph([
+        "A(θ̃_μ) の章の概観から外した文（引いていた主張の分離の文は、最終定理が使わないので参照用ノート claim_items_unused_by_final_theorems.ts へ移した）: また ",
+        math(String.raw`\gamma_2(\tilde\theta_\mu) \neq 0`),
+        " の帰結として ",
+        math(String.raw`\gamma(\tilde\theta_\mu) > 0`),
+        " が常に成り立ち、2 つの固有値は必ず分離する（〔lambda_eq_exp_gamma_theta_tilde〕）。",
+      ]),
+    ],
+  },
+  {
+    id: "note_chapter_organization_momentum_pi_mode",
+    targets: ["def_hat_index_set"],
+    title: { text: "SML の q = π のモード" },
+    body: [
+      MOVED,
+      paragraph([
+        "章の構成の SML との対応から外した句（θ_{M/2} = π を述べた項目は、最終定理が使わないので参照用ノートへ移した）: ",
+        math(String.raw`q=\pi`),
+        " は ",
+        math(String.raw`M`),
+        " が偶数のときの ",
+        math(String.raw`\mu=M/2`),
+        " に当たり、自分自身と対になる（〔integer_momentum_special_values〕・〔def_hat_index_set〕）。",
+        math(String.raw`M`),
+        " が奇数のとき、周期側の波数に ",
+        math(String.raw`\pi`),
+        " は入らない。",
       ]),
     ],
   },

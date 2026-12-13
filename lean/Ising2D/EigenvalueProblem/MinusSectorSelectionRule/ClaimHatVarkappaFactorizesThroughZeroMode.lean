@@ -32,7 +32,7 @@ namespace HatFermiSetup
 
 variable {M : ℕ}
 
-/-- **本文 `hat_varkappa_factorizes_through_zero_mode`** の主張の
+/-- **本文 `def_hat_varkappa_circ`** の
 `ϰ̂° := (2 sinh 2K_2)^{M_col/2} Π_{μ=1}^{M_col−1} 2 sinh(γ(θ_μ)/2) ∈ ℝ`（`μ` は写像の像 `finIndexToZZ (M_col − 1) j`）。 -/
 noncomputable def hatTraceFactorNonzero (F : HatFermiSetup M) : ℝ :=
   (2 * Real.sinh (2 * F.P.K2)) ^ ((M : ℝ) / 2)

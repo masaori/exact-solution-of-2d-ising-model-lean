@@ -293,12 +293,41 @@ export default defineBlocks([
   },
 
   {
+    id: "eigenvalues_of_V_003_definition_matrix_image",
+    kind: "definition",
+    title: { text: "行列の像" },
+    labels: ["def_matrix_image"],
+    lean: ["Ising2D.matImage"],
+    statement: [
+      paragraph([
+        "行列と数ベクトルの積は ", ref("mat_mult"), " のもの（数ベクトルは ", math(String.raw`n`), " 行 1 列の行列）とする。",
+      ]),
+      paragraph([
+        math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`Q \in \mathrm{Mat}(n,\mathbb{C})`),
+        " について、",
+        math(String.raw`Q`),
+        " の像を",
+      ]),
+      displayMath(String.raw`\mathrm{im}\,Q := \{Qx \mid x \in \mathbb{C}^n\} \subseteq \mathbb{C}^n`),
+      paragraph(["と定める。"]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 trace_of_idempotent の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+
+  {
     id: "eigenvalues_of_V_003_claim_trace_of_idempotent",
     kind: "claim",
     origin: { path: SRC, ordinal: 5 },
     title: { text: "冪等行列のトレースは像の次元" },
     labels: ["trace_of_idempotent"],
-    lean: ["Ising2D.trace_of_idempotent", "Ising2D.matImage", "Ising2D.isCompl_range_ker_of_idempotent", "Ising2D.idempotent_sq_eq_mul_self", "Ising2D.idempotent_decomposition_apply", "Ising2D.idempotent_mulVec_of_eq_mulVec", "Ising2D.idempotent_mul_columns_eq", "Ising2D.idempotent_mul_self_of_sq", "Ising2D.idempotent_decomposition", "Ising2D.idempotent_sub_mem_ker", "Ising2D.idempotent_range_inter_ker_eq_zero", "Ising2D.idempotentAdaptedBasis_mem_range", "Ising2D.idempotentAdaptedBasis_mem_ker"],
+    lean: ["Ising2D.trace_of_idempotent", "Ising2D.isCompl_range_ker_of_idempotent", "Ising2D.idempotent_sq_eq_mul_self", "Ising2D.idempotent_decomposition_apply", "Ising2D.idempotent_mulVec_of_eq_mulVec", "Ising2D.idempotent_mul_columns_eq", "Ising2D.idempotent_mul_self_of_sq", "Ising2D.idempotent_decomposition", "Ising2D.idempotent_sub_mem_ker", "Ising2D.idempotent_range_inter_ker_eq_zero", "Ising2D.idempotentAdaptedBasis_mem_range", "Ising2D.idempotentAdaptedBasis_mem_ker"],
     statement: [
       paragraph([
         "トレースは ", ref("def_trace"), "、行列の積は ", ref("mat_mult"), "、行列の冪 ",
@@ -318,8 +347,12 @@ export default defineBlocks([
 \mathrm{tr}(Q) = \dim_{\mathbb{C}} \mathrm{im}\,Q`),
       paragraph([
         "が成り立つ。ここで ",
-        math(String.raw`\mathrm{im}\,Q := \{Qx \mid x \in \mathbb{C}^n\}`),
-        "、",
+        math(String.raw`\mathrm{im}\,Q`),
+        " は ",
+        ref("def_matrix_image"),
+        " の ",
+        math(String.raw`Q`),
+        " の像、",
         math(String.raw`\ker Q := \{x \in \mathbb{C}^n \mid Qx = 0\}`),
         " である。右辺の自然数 ",
         math(String.raw`\dim_{\mathbb{C}} \mathrm{im}\,Q`),
@@ -392,6 +425,8 @@ Q^2
         " であり、",
         math(String.raw`Qx \in \mathrm{im}\,Q`),
         "（",
+        ref("def_matrix_image"),
+        " の ",
         math(String.raw`\mathrm{im}\,Q`),
         " の定め方）である。",
         math(String.raw`x - Qx \in \ker Q`),
@@ -417,7 +452,11 @@ Q(x - Qx)
         math(String.raw`y = Qx`),
         " なる ",
         math(String.raw`x \in \mathbb{C}^n`),
-        " が取れて",
+        " が取れて（",
+        ref("def_matrix_image"),
+        " の ",
+        math(String.raw`\mathrm{im}\,Q`),
+        " の定め方）",
       ]),
       displayMath(String.raw`\begin{aligned}
 y
@@ -462,7 +501,11 @@ y
         math(String.raw`v_j = Qx_j`),
         " なる ",
         math(String.raw`x_j \in \mathbb{C}^n`),
-        " が取れて",
+        " が取れて（",
+        ref("def_matrix_image"),
+        " の ",
+        math(String.raw`\mathrm{im}\,Q`),
+        " の定め方）",
       ]),
       displayMath(String.raw`\begin{aligned}
 Qv_j

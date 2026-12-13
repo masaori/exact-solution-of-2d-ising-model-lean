@@ -10,6 +10,7 @@
   (3) `lim_{M→∞} lim_{N→∞} (1/(MN)) log Z = (1/2) log(2 sinh 2K_2) + (1/4π)∫_0^{2π} γ(θ) dθ`
 - 範囲: proof の (1)（`c_plus_equals_Lambda_half_integer`）、(2)（`c_between_Lambda_half_and_twice_Lambda_half`）、
   (3)（`onsager_exact_solution`。`N → ∞` の評価と、`M → ∞` の側の有限 `M` での評価と極限値への接近）
+- 2026-12-13: この項目は参照用ノートへ移した（(1) `c_+(M) = Λ^{(1/2)}_M` と (2) `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M` と、その証明の段。ノート `note_column_limit_and_closed_form_claim_c_plus_sandwich_and_double_limit_unused_items_c_plus_and_sandwich`）。
 
 ## チェック一覧
 

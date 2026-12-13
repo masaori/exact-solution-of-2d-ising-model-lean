@@ -157,9 +157,7 @@ export default defineBlocks([
         math(String.raw`K_1D`),
         " and ",
         math(String.raw`S_2`),
-        " are real symmetric). As in Step 3 of ",
-        ref("iH_is_real_symmetric"),
-        ", we write ",
+        " are real symmetric). We write ",
         math(String.raw`I := I_{\mathrm{Mat}(2,\mathbb{C})}`),
         ". Here ",
         math(String.raw`D`),
@@ -358,12 +356,12 @@ export default defineBlocks([
         ref("iH_is_real_symmetric"),
         ", ",
         math(String.raw`S_2`),
-        " is also real symmetric (the real symmetry is shown in its Step 3). Its expression is",
+        " is also real symmetric. Its expression is",
       ]),
       displayMath(String.raw`\begin{aligned}
 S_2
 &=iK_2^*H_2
-  &&\bigl(\because\ S_2\ \text{: its definition}\bigr)\\
+  &&\bigl(\because\ \blkref{def_S2}\bigr)\\
 &=K_2^*\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x
   &&\bigl(\because\ \blkref{iH_is_real_symmetric}\bigr)
 \end{aligned}`),
@@ -464,7 +462,7 @@ S_2
         " (with ",
         math(String.raw`S_2 := iK_2^*H_2`),
         " as set in ",
-        ref("iH_is_real_symmetric"),
+        ref("def_S2"),
         " and ",
         math(String.raw`A := \exp(S_2)`),
         " as set in Step 2), and for ",

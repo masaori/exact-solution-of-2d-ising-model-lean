@@ -36,3 +36,5 @@ bash sagemath/tools/run-all-checks.sh half_integer_phase_periodicity
 ```
 
 実行ログは `logs/` に保存する。
+
+- 2026-12-13: 対象のブロックが最終定理から届かなくなったので、本文から参照用ノート structured-latex/notes/blocks_unreached_from_final_theorems.ts へ移した。この検算はここへ移して残す。

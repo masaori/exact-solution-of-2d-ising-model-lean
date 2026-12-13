@@ -156,8 +156,6 @@ export default defineBlocks([
         " と ",
         math(String.raw`S_2`),
         " は実対称）。",
-        ref("iH_is_real_symmetric"),
-        " の Step 3 と同じく ",
         math(String.raw`I := I_{\mathrm{Mat}(2,\mathbb{C})}`),
         " と書く。",
         math(String.raw`D`),
@@ -355,12 +353,12 @@ export default defineBlocks([
         ref("iH_is_real_symmetric"),
         " より ",
         math(String.raw`S_2`),
-        " も実対称である（実対称性を示すのはその Step 3）。その表示は",
+        " も実対称である。その表示は",
       ]),
       displayMath(String.raw`\begin{aligned}
 S_2
 &=iK_2^*H_2
-  &&\bigl(\because\ S_2\ \text{の定義}\bigr)\\
+  &&\bigl(\because\ \blkref{def_S2}\bigr)\\
 &=K_2^*\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x
   &&\bigl(\because\ \blkref{iH_is_real_symmetric}\bigr)
 \end{aligned}`),
@@ -459,7 +457,7 @@ S_2
         " より ",
         math(String.raw`V_2 = (2s_2)^{M_{\mathrm{col}}/2}\exp(iK_2^*H_2) = (2s_2)^{M_{\mathrm{col}}/2}A`),
         "（",
-        ref("iH_is_real_symmetric"),
+        ref("def_S2"),
         " の ",
         math(String.raw`S_2 := iK_2^*H_2`),
         " と Step 2 の ",

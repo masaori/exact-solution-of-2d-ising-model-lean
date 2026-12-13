@@ -837,431 +837,6 @@ v_iu_i
     },
   },
   {
-    id: "transfer_matrix_000f_claim_global_spin_flip_jordan_wigner_representation",
-    kind: "claim",
-    origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 7 },
-    title: { text: "全スピン反転行列の Jordan–Wigner 表示" },
-    labels: ["global_spin_flip_jordan_wigner_representation"],
-    lean: ["Ising2D.epsilon_eq_i_pow_smul_zyPrefixProduct", "Ising2D.zyPrefixProduct_eq_neg_i_pow_smul_xString"],
-    statement: [
-      paragraph([
-        math(String.raw`M_{\mathrm{col}}\in\mathbb{Z}_{\geq 1}`),
-        " とする。",
-        ref("def_jordan_wigner_Z_matrices"),
-        " の ",
-        math(String.raw`Z_1,\dots,Z_{M_{\mathrm{col}}}`),
-        "、",
-        ref("def_jordan_wigner_Y_matrices"),
-        " の ",
-        math(String.raw`Y_1,\dots,Y_{M_{\mathrm{col}}}`),
-        "、および ",
-        ref("def_global_spin_flip_matrix"),
-        " の全スピン反転行列 ",
-        math(String.raw`\varepsilon`),
-        " について、",
-      ]),
-      displayMath(
-        String.raw`\varepsilon=i^{M_{\mathrm{col}}}(Z_1Y_1)(Z_2Y_2)\cdots(Z_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}})\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`,
-      ),
-      paragraph([
-        "が成り立つ。右辺は ",
-        math(String.raw`Z_mY_m`),
-        " の積であって、和ではない。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        ref("def_pauli_matrices"),
-        " の Pauli 行列の成分表示、",
-        ref("mat_mult"),
-        " の行列積、および ",
-        ref("complex_numbers_form_a_field"),
-        " の複素数の四則から、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\sigma^z\sigma^y
-&=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}
-&&(\because\ \blkref{def_pauli_matrices})\\
-&=\begin{pmatrix}0&-i\\-i&0\end{pmatrix}
-&&(\because\ 2\times2\text{ 行列の積の定義。}\blkref{mat_mult})\\
-&=-i\begin{pmatrix}0&1\\1&0\end{pmatrix}
-&&(\because\ \mathbb{C}\text{ の四則})\\
-&=-i\,\sigma^x
-&&(\because\ \blkref{def_pauli_matrices})
-\end{aligned}`),
-      paragraph([
-        "を得る。次に任意の ",
-        math(String.raw`m\in\{1,\dots,M_{\mathrm{col}}\}`),
-        " を固定する。まず ",
-        math(String.raw`r\in\{0,1,\dots,M_{\mathrm{col}}\}`),
-        " に対して ",
-        math(String.raw`P_r:=\sigma_1^x\cdots\sigma_r^x\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)`),
-        " と置き、",
-        math(String.raw`P_0:=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}`),
-        " とする。",
-        ref("def_site_pauli_matrices"),
-        " と ",
-        ref("kronecker_product_rule"),
-        " を用いる有限帰納法で、次の表示を示す。後で一因子の複素スカラーを外へ出すときは ",
-        ref("kronecker_multilinear"),
-        " の各因子についての線型性を用いる。",
-      ]),
-      displayMath(String.raw`P_r=
-\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{r}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r}
-\qquad(0\leq r\leq M_{\mathrm{col}})`),
-      paragraph(["を示す。初項では"]),
-      displayMath(String.raw`\begin{aligned}
-P_0
-&=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}
-&&(\because\ P_0\text{ の定義})\\
-&=\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}}
-&&(\because\ \text{単位因子のクロネッカー積。}\blkref{kronecker_product_rule})
-\end{aligned}`),
-      paragraph([
-        "である。",
-        math(String.raw`0\leq r<M_{\mathrm{col}}`),
-        " で帰納法の仮定が成り立つとする。このとき",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-P_{r+1}
-&=P_r\sigma_{r+1}^x
-&&(\because\ P_{r+1}\text{ の定義})\\
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{r}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r}\right)\sigma_{r+1}^x
-&&(\because\ \text{帰納法の仮定})\\
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{r}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r}\right)
-\left(\overbrace{I\boxtimes\cdots\boxtimes I}^{r}
-\boxtimes\sigma^x\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r-1}\right)
-&&(\because\ \text{サイト行列の定義。}\blkref{def_site_pauli_matrices})\\
-&=\overbrace{(\sigma^xI)\boxtimes\cdots\boxtimes(\sigma^xI)}^{r}
-\boxtimes(I\sigma^x)\boxtimes
-\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-r-1}
-&&(\because\ \text{クロネッカー積の積の規則。}\blkref{kronecker_product_rule})\\
-&=\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{r+1}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r-1}
-&&(\because\ AI=IA=A)
-\end{aligned}`),
-      paragraph([
-        "となる。よって有限帰納法により上の ",
-        math(String.raw`P_r`),
-        " の表示がすべての ",
-        math(String.raw`0\leq r\leq M_{\mathrm{col}}`),
-        " で成り立つ。特に ",
-        ref("def_jordan_wigner_Z_matrices"),
-        " と ",
-        ref("def_jordan_wigner_Y_matrices"),
-        " から、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-Z_m
-&=P_{m-1}\sigma_m^z
-&&(\because\ Z_m\text{ の定義。}\blkref{def_jordan_wigner_Z_matrices})\\
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m+1}\right)\sigma_m^z
-&&(\because\ P_{m-1}\text{ の表示})\\
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m+1}\right)
-\left(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
-\boxtimes\sigma^z\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
-&&(\because\ \text{サイト行列の定義。}\blkref{def_site_pauli_matrices})\\
-&=\overbrace{(\sigma^xI)\boxtimes\cdots\boxtimes(\sigma^xI)}^{m-1}
-\boxtimes(I\sigma^z)\boxtimes\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m}
-&&(\because\ \text{クロネッカー積の積の規則。}\blkref{kronecker_product_rule})\\
-&=\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\sigma^z\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
-&&(\because\ AI=IA=A)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-Y_m
-&=P_{m-1}\sigma_m^y
-&&(\because\ Y_m\text{ の定義。}\blkref{def_jordan_wigner_Y_matrices})\\
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m+1}\right)\sigma_m^y
-&&(\because\ P_{m-1}\text{ の表示})\\
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m+1}\right)
-\left(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
-\boxtimes\sigma^y\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
-&&(\because\ \text{サイト行列の定義。}\blkref{def_site_pauli_matrices})\\
-&=\overbrace{(\sigma^xI)\boxtimes\cdots\boxtimes(\sigma^xI)}^{m-1}
-\boxtimes(I\sigma^y)\boxtimes\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m}
-&&(\because\ \text{クロネッカー積の積の規則。}\blkref{kronecker_product_rule})\\
-&=\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\sigma^y\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
-&&(\because\ AI=IA=A)
-\end{aligned}`),
-      paragraph(["を得る。したがって"]),
-      displayMath(String.raw`\begin{aligned}
-Z_mY_m
-&=\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\sigma^z\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
-\left(\overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
-\boxtimes\sigma^y\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
-&&(\because\ \text{直前の }Z_m,Y_m\text{ のクロネッカー積表示})\\
-&=\overbrace{(\sigma^x\sigma^x)\boxtimes\cdots\boxtimes(\sigma^x\sigma^x)}^{m-1}
-\boxtimes(\sigma^z\sigma^y)\boxtimes
-\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m}
-&&(\because\ \text{クロネッカー積の積の規則。}\blkref{kronecker_product_rule})\\
-&=\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
-\boxtimes(\sigma^z\sigma^y)\boxtimes
-\overbrace{(II)\boxtimes\cdots\boxtimes(II)}^{M_{\mathrm{col}}-m}
-&&(\because\ \sigma^x\sigma^x=I.\ \blkref{pauli_matrix_products})\\
-&=\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
-\boxtimes(\sigma^z\sigma^y)\boxtimes
-\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
-&&(\because\ II=I)\\
-&=\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
-\boxtimes(-i\,\sigma^x)\boxtimes
-\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
-&&(\because\ \text{上の }\sigma^z\sigma^y=-i\sigma^x)\\
-&=-i\left(\overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}
-\boxtimes\sigma^x\boxtimes
-\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}\right)
-&&(\because\ \text{クロネッカー積の線型性。}\blkref{kronecker_multilinear})\\
-&=-i\,\sigma_m^x
-&&(\because\ \text{サイト行列の定義。}\blkref{def_site_pauli_matrices})
-\end{aligned}`),
-      paragraph([
-        math(String.raw`m=1`),
-        " では先頭の ",
-        math(String.raw`m-1`),
-        " 因子を空積、",
-        math(String.raw`m=M_{\mathrm{col}}`),
-        " では末尾の ",
-        math(String.raw`M_{\mathrm{col}}-m`),
-        " 因子を空積と読む。ここで ",
-        math(String.raw`Q_0:=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}`),
-        "、",
-        math(String.raw`Q_r:=(Z_1Y_1)\cdots(Z_rY_r)\in\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)`),
-        " と置く。",
-        math(String.raw`Q_r=(-i)^rP_r`),
-        " を ",
-        math(String.raw`r=0,\dots,M_{\mathrm{col}}`),
-        " について有限帰納法で示す。初項は",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-Q_0
-&=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}
-&&(\because\ Q_0\text{ の定義})\\
-&=(-i)^0I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb C)}
-&&(\because\ (-i)^0=1)\\
-&=(-i)^0P_0
-&&(\because\ P_0\text{ の定義})
-\end{aligned}`),
-      paragraph([
-        "である。",
-        math(String.raw`0\leq r<M_{\mathrm{col}}`),
-        " で帰納法の仮定が成り立つとすると、因子を並べ替えずに",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-Q_{r+1}
-&=Q_r(Z_{r+1}Y_{r+1})
-&&(\because\ Q_{r+1}\text{ の定義})\\
-&=(-i)^rP_r(Z_{r+1}Y_{r+1})
-&&(\because\ \text{帰納法の仮定})\\
-&=(-i)^rP_r(-i\,\sigma_{r+1}^x)
-&&(\because\ Z_{r+1}Y_{r+1}=-i\sigma_{r+1}^x)\\
-&=(-i)^r\bigl(P_r(-i\,\sigma_{r+1}^x)\bigr)
-&&(\because\ \text{左側のスカラー倍と行列積の両立})\\
-&=(-i)^r\bigl((-i)(P_r\sigma_{r+1}^x)\bigr)
-&&(\because\ \text{右側のスカラー倍と行列積の両立})\\
-&=\bigl((-i)^r(-i)\bigr)(P_r\sigma_{r+1}^x)
-&&(\because\ \text{スカラー倍の結合律})\\
-&=(-i)^{r+1}P_r\sigma_{r+1}^x
-&&(\because\ \text{冪の再帰})\\
-&=(-i)^{r+1}P_{r+1}
-&&(\because\ P_{r+1}\text{ の定義})
-\end{aligned}`),
-      paragraph([
-        "となる。したがって有限帰納法の終端 ",
-        math(String.raw`r=M_{\mathrm{col}}`),
-        " で ",
-        math(String.raw`Q_{M_{\mathrm{col}}}=(-i)^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}`),
-        " を得る。ゆえに",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\varepsilon
-&=\sigma_1^x\sigma_2^x\cdots\sigma_{M_{\mathrm{col}}}^x
-&&(\because\ \text{全スピン反転行列の定義。}\blkref{def_global_spin_flip_matrix})\\
-&=P_{M_{\mathrm{col}}}
-&&(\because\ P_{M_{\mathrm{col}}}\text{ の定義})\\
-&=1^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}
-&&(\because\ 1^{M_{\mathrm{col}}}=1)\\
-&=(i(-i))^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}
-&&(\because\ i(-i)=1)\\
-&=i^{M_{\mathrm{col}}}(-i)^{M_{\mathrm{col}}}P_{M_{\mathrm{col}}}
-&&(\because\ \mathbb{C}\text{ の乗法の可換律と冪の法則})\\
-&=i^{M_{\mathrm{col}}}Q_{M_{\mathrm{col}}}
-&&(\because\ \text{有限帰納法の終端})\\
-&=i^{M_{\mathrm{col}}}(Z_1Y_1)(Z_2Y_2)\cdots(Z_{M_{\mathrm{col}}}Y_{M_{\mathrm{col}}})
-&&(\because\ Q_{M_{\mathrm{col}}}\text{ の定義})
-\end{aligned}`),
-      paragraph(["ゆえに主張が示された。"]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "旧来の複合定義から、全スピン反転行列の Jordan--Wigner 表示だけを独立した主張として分離した。各サイトの積 Z_mY_m=-i sigma_m^x と昇順の有限積を明示し、右辺が和でないことを保持した。Lean の zyPrefixProduct_eq_neg_i_pow_smul_xString と epsilon_eq_i_pow_smul_zyPrefixProduct が本文の向きの第二の有限帰納法と終端に対応し、NecSuf.prefix_eq_pow_smul_of_local_smul が同じ手順の必要十分版を担う。SageMath は同じ各行を global_spin_flip_jordan_wigner_representation で検算する。",
-        "2026-11-13（Lean の通しの証明のゴールラインの確認）: 証明の冒頭で Pauli 行列の成分表示を引く出典を、pauli_matrix_products（Pauli 行列の積の主張）から Pauli 行列の定義 def_pauli_matrices に替えた（Pauli 行列の定義を主張から分けたため）。式は不変。",
-      ],
-    },
-  },
-  {
-    id: "transfer_matrix_000j_claim_first_dual_coupling_relation",
-    kind: "claim",
-    origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 1 },
-    title: { text: "第一の結合定数と双対結合定数の双対関係" },
-    labels: ["first_dual_coupling_relation"],
-    lean: ["Ising2D.first_dual_coupling_relation"],
-    statement: [
-      paragraph([
-        ref("def_first_dual_coupling_constant"),
-        " の ",
-        math(String.raw`K_1,K_1^*\in\mathbb{R}_{>0}`),
-        " に対して、",
-      ]),
-      displayMath(String.raw`\sinh(2K_1)\sinh(2K_1^*)=1`),
-      paragraph(["が成り立つ。"]),
-    ],
-    proof: [
-      paragraph([
-        "（実対数による ",
-        math(String.raw`\mathbb{R}`),
-        " 脱出）この証明では、",
-        ref("def_positive_coupling_tanh"),
-        " の実数値の双曲線正接、",
-        ref("def_real_logarithm_positive"),
-        " の実対数、",
-        ref("def_cosh_sinh"),
-        " の双曲線関数の定義、および ",
-        ref("cosh_sinh_basic_properties"),
-        " の実双曲線関数の基本性質を用いる。まず、各分母が零でないことを確認する。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-K_1\in\mathbb{R}_{>0}
-&\Longrightarrow \cosh K_1>\sinh K_1>0
-&&\left(\because\ \blkref{cosh_sinh_basic_properties}\text{ の (3)}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\cosh K_1>\sinh K_1>0
-&\Longrightarrow \sinh K_1\ne0\ \land\ \cosh K_1\ne0
-&&\left(\because\ \mathbb{R}\text{ の正の元は零でない}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\sinh K_1\ne0\ \land\ \cosh K_1\ne0
-&\Longrightarrow \sinh K_1\cosh K_1\ne0
-&&\left(\because\ \mathbb{R}\text{ は体である}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-K_1\in\mathbb{R}_{>0}
-&\Longrightarrow 0<\tanh K_1<1
-&&\left(\because\ \blkref{def_positive_coupling_tanh}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-0<\tanh K_1
-&\Longrightarrow \tanh K_1\in\mathbb{R}_{>0}
-&&\left(\because\ \mathbb{R}_{>0}\text{ の定義}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\tanh K_1\in\mathbb{R}_{>0}
-&\Longrightarrow \tanh K_1\ne0
-&&\left(\because\ \mathbb{R}\text{ の正の元は零でない}\right)
-\end{aligned}`),
-      paragraph(["双対結合定数の定義を指数関数へ戻すと、"]),
-      displayMath(String.raw`\begin{aligned}
-K_1^*&=-\frac12\log(\tanh K_1)
-&&\left(\because\ \blkref{def_first_dual_coupling_constant}\right)\\
-2K_1^*&=-\log(\tanh K_1)
-&&\left(\because\ \mathbb{R}\text{ の等式の両辺を }2\text{ 倍}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-&\exp\!\left(-\log(\tanh K_1)\right)\tanh K_1\\
-&\qquad=\exp\!\left(-\log(\tanh K_1)\right)\exp\!\left(\log(\tanh K_1)\right)
-&&\left(\because\ \blkref{def_real_logarithm_positive}\text{ の }\exp(\log y)=y\right)\\
-&\qquad=\exp\!\left(-\log(\tanh K_1)+\log(\tanh K_1)\right)
-&&\left(\because\ \exp(x)\exp(y)=\exp(x+y)\ \blkref{scalar_exp_product}\right)\\
-&\qquad=\exp(0)
-&&\left(\because\ \mathbb{R}\text{ の加法逆元}\right)\\
-&\qquad=1
-&&\left(\because\ \exp(0)=1\ \blkref{scalar_exp_zero}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\exp\!\left(-\log(\tanh K_1)\right)
-&=\frac1{\tanh K_1}
-&&\left(\because\ \text{直前の等式の両辺を }\tanh K_1\ne0\text{ で割る}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\exp(2K_1^*)
-&=\exp\!\left(-\log(\tanh K_1)\right)
-&&\left(\because\ 2K_1^*=-\log(\tanh K_1)\right)\\
-&=\frac{1}{\tanh K_1}
-&&\left(\because\ \text{直前の等式}\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
--2K_1^*&=\log(\tanh K_1)
-&&\left(\because\ 2K_1^*=-\log(\tanh K_1)\text{ の両辺を符号反転}\right)\\
-\exp(-2K_1^*)&=\exp(\log(\tanh K_1))
-&&\left(\because\ \text{等しい実数への指数関数の適用}\right)\\
-&=\tanh K_1
-&&\left(\because\ \blkref{def_real_logarithm_positive}\text{ の }\exp(\log y)=y\right)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\sinh(2K_1^*)
-&=\frac{\exp(2K_1^*)-\exp(-2K_1^*)}{2}
-&&\left(\because\ \blkref{def_cosh_sinh}\right)\\
-&=\frac{\frac1{\tanh K_1}-\exp(-2K_1^*)}{2}
-&&\left(\because\ \exp(2K_1^*)=\frac1{\tanh K_1}\right)\\
-&=\frac{\frac1{\tanh K_1}-\tanh K_1}{2}
-&&\left(\because\ \exp(-2K_1^*)=\tanh K_1\right)\\
-&=\frac12\left(\frac1{\tanh K_1}-\tanh K_1\right)
-&&\left(\because\ \mathbb{R}\text{ の分配法則}\right)
-\end{aligned}`),
-      paragraph(["一方、倍角の双曲線正弦は定義から"]),
-      displayMath(String.raw`\begin{aligned}
-2\sinh K_1\cosh K_1
-&=2\frac{\exp(K_1)-\exp(-K_1)}2\frac{\exp(K_1)+\exp(-K_1)}2
-&&\left(\because\ \blkref{def_cosh_sinh}\right)\\
-&=\frac12\left(\exp(K_1)-\exp(-K_1)\right)\left(\exp(K_1)+\exp(-K_1)\right)
-&&\left(\because\ 2\cdot\frac12\cdot\frac12=\frac12\right)\\
-&=\frac{\exp(K_1)^2-\exp(-K_1)^2}{2}
-&&\left(\because\ (a-b)(a+b)=a^2-b^2\right)\\
-&=\frac{\exp(2K_1)-\exp(-2K_1)}2
-&&\left(\because\ \exp(x)\exp(y)=\exp(x+y)\ \blkref{scalar_exp_product}\right)\\
-&=\sinh(2K_1)
-&&\left(\because\ \blkref{def_cosh_sinh}\right)
-\end{aligned}`),
-      paragraph(["したがって、"]),
-      displayMath(String.raw`\begin{aligned}
-\sinh(2K_1)\sinh(2K_1^*)
-&=2\sinh K_1\cosh K_1\sinh(2K_1^*)
-&&\left(\because\ \sinh(2K_1)=2\sinh K_1\cosh K_1\right)\\
-&=2\sinh K_1\cosh K_1\cdot\frac12\left(\frac1{\tanh K_1}-\tanh K_1\right)
-&&\left(\because\ \sinh(2K_1^*)=\frac12\left(\frac1{\tanh K_1}-\tanh K_1\right)\right)\\
-&=\sinh K_1\cosh K_1\left(\frac1{\tanh K_1}-\tanh K_1\right)
-&&\left(\because\ 2\cdot\frac12=1\right)\\
-&=\sinh K_1\cosh K_1\left(\frac1{\sinh K_1/\cosh K_1}-\frac{\sinh K_1}{\cosh K_1}\right)
-&&\left(\because\ \blkref{def_positive_coupling_tanh}\right)\\
-&=\sinh K_1\cosh K_1\left(\frac{\cosh K_1}{\sinh K_1}-\frac{\sinh K_1}{\cosh K_1}\right)
-&&\left(\because\ \sinh K_1\ne0\ \land\ \cosh K_1\ne0\right)\\
-&=\sinh K_1\cosh K_1\frac{(\cosh K_1)^2-(\sinh K_1)^2}{\sinh K_1\cosh K_1}
-&&\left(\because\ \mathbb{R}\text{ の分数の通分}\right)\\
-&=(\cosh K_1)^2-(\sinh K_1)^2
-&&\left(\because\ \sinh K_1\cosh K_1\ne0\right)\\
-&=1
-&&\left(\because\ \blkref{cosh_sinh_basic_properties}\text{ の (2)}\right)
-\end{aligned}`),
-      paragraph(["ゆえに第一の結合定数と双対結合定数の双対関係が示された。"]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "残余複合定義から第一の双対関係だけを独立した主張として分離した。第一の双対結合定数、双曲線正接、実対数、および双曲線関数の基本性質を先行入力とし、指数関数へ戻す計算から双対関係を一段ずつ示した。第二の双対結合定数、第二の双対関係、双曲線関数の略記、および残る正値性には進んでいない。",
-      ],
-    },
-  },
-  {
     id: "transfer_matrix_000l_claim_second_dual_coupling_relation",
     kind: "claim",
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 1 },
@@ -1497,14 +1072,6 @@ c_i^*&>0
         " で成分により定めた転送行列 ",
         math(String.raw`V_1, V_2`),
         " と、",
-        ref("first_transfer_matrix_pauli_form"),
-        " で示した ",
-        math(String.raw`V_1`),
-        " のパウリ行列表示、",
-        ref("second_transfer_matrix_pauli_form"),
-        " で示した ",
-        math(String.raw`V_2`),
-        " のパウリ行列表示、",
         ref("def_site_pauli_periodic_extension"),
         " で定めた周期的な延長 ",
         math(String.raw`\sigma_{M_{\mathrm{col}}+1}^z=\sigma_1^z`),
@@ -1517,12 +1084,18 @@ c_i^*&>0
         " とした二次の単位行列 ",
         math(String.raw`I_{\mathrm{Mat}(2,\mathbb{C})}`),
         "、",
-        ref("kronecker_product_rule"),
-        " の (2) で示した二次の単位行列のクロネッカー積、",
         ref("def_site_pauli_matrices"),
         " で定めたサイトごとの Pauli 行列族、",
-        ref("global_spin_flip_jordan_wigner_representation"),
-        " で示した全スピン反転行列の Jordan--Wigner 表示、および ",
+        ref("def_jordan_wigner_Z_matrices"),
+        "・",
+        ref("def_jordan_wigner_Y_matrices"),
+        " で定めた Jordan--Wigner 行列族 ",
+        math(String.raw`Z_m, Y_m`),
+        "、",
+        ref("def_global_spin_flip_matrix"),
+        " で定めた全スピン反転行列 ",
+        math(String.raw`\varepsilon`),
+        "、および ",
         ref("def_cosh_sinh"),
         " で定めた双曲線余弦・双曲線正弦を用いる。また、双対結合定数の式に現れる双曲線正接は ",
         ref("def_positive_coupling_tanh"),
@@ -1530,17 +1103,11 @@ c_i^*&>0
         ref("def_real_logarithm_positive"),
         " で定めたものを用いる。第一の双対結合定数は ",
         ref("def_first_dual_coupling_constant"),
-        " で定めたものを用いる。第一の双対関係は ",
-        ref("first_dual_coupling_relation"),
-        " で示したものを用いる。第二の双対結合定数は ",
+        " で定めたものを用いる。第二の双対結合定数は ",
         ref("def_second_dual_coupling_constant"),
-        " で定めたものを用いる。第二の双対関係は ",
-        ref("second_dual_coupling_relation"),
-        " で示したものに加え、双曲線関数の添字つき略記は ",
+        " で定めたものを用いる。双曲線関数の添字つき略記は ",
         ref("def_indexed_hyperbolic_abbreviations"),
-        " で定めたものを用い、その正値性は ",
-        ref("indexed_hyperbolic_abbreviations_positive"),
-        " で示したものを用いる。",
+        " で定めたものを用いる。",
       ]),
       paragraph([
         "ここで ",
@@ -1581,6 +1148,7 @@ c_i^*&>0
         "2026-11-13（Lean の通しの証明のゴールラインの確認）: 先頭段落で二次の Pauli 行列と単位行列を引く出典を、pauli_matrix_products（Pauli 行列の積の主張）から、Pauli 行列は定義 def_pauli_matrices、I_{Mat(2,C)} は def_identity_matrix（n = 2）に替えた（Pauli 行列の定義を主張から分けたため）。定めた記号は不変。",
         "2026-12-07（Lean の点検の直し）: 本文のどの証明からも根拠として引かれない global_spin_flip_jordan_wigner_representation と first_dual_coupling_relation を参照用ノート claims_unused_by_chapter_goals_not_adopted.ts へ移した。先頭段落の Z_m, Y_m, ε の出典は、移した表示の主張から、その主張が引いていた定義 def_jordan_wigner_Z_matrices・def_jordan_wigner_Y_matrices・def_global_spin_flip_matrix に替え、第一の双対関係を用いるとした文を外した。定めた記号は不変。",
         "2026-12-11（代表の答え「戻して良いです」）: 2026-12-07 の書き換えを戻し、先頭段落の Z_m, Y_m, ε の出典を global_spin_flip_jordan_wigner_representation に、第一の双対関係を用いるとした文を first_dual_coupling_relation の引用ごと元の文言に戻した。二つの主張は主張と証明ごと本文の元の位置へ戻した。定めた記号は不変。",
+        "2026-12-13: 先頭段落の Z_m, Y_m, ε の出典を、表示の主張 global_spin_flip_jordan_wigner_representation から定義 def_jordan_wigner_Z_matrices・def_jordan_wigner_Y_matrices・def_global_spin_flip_matrix に替えた。第一・第二の双対関係 first_dual_coupling_relation・second_dual_coupling_relation を用いるとした文は、この定義が定める記号に使われないので、参照用ノート non_ground_citation_sentences.ts へ移した（ゴール台帳の本文の段のルール「根拠」）。定めた記号は不変。",
       ],
     },
   },
@@ -1805,10 +1373,6 @@ c_i^*&>0
         ref("def_jordan_wigner_Y_matrices"),
         " の ",
         math(String.raw`Y_m = \sigma_1^x\cdots\sigma_{m-1}^x\sigma_m^y`),
-        "、",
-        ref("def_transfer_matrix_symbols"),
-        " の ",
-        math(String.raw`\varepsilon = \sigma_1^x\cdots\sigma_{M_{\mathrm{col}}}^x`),
         " に適用すると（",
         math(String.raw`m=1`),
         " のときは、",
@@ -1838,7 +1402,7 @@ Y_m &= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
 \boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}
 &&(\because \text{上の一般式と } Y_m \text{ の定義 }\blkref{def_jordan_wigner_Y_matrices}) \\
 \varepsilon &= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}}
-&&(\because \text{上の一般式（} r=M_{\mathrm{col}} \text{）と } \varepsilon \text{ の定義})
+&&(\because \blkref{global_spin_flip_kronecker_form})
 \end{aligned}`,
       ),
       paragraph([
@@ -2028,6 +1592,7 @@ V_1
         "2026-11-01: Step 0 の 3 本の鎖で、2 つの事実を 1 段に束ねていた「行列のスカラー倍の定義」の段を、def_matrix_scalar_multiple を引く段と、ℂ の事実（0·z = 0、加法の単位元、z·0 = 0、積の単位元・可換律・結合律、multiply_by_minus_one、(-1)·(-1) = 1）を 1 段に 1 つずつ使う段に割った。「ℂ の四則」で複数の事実を束ねていた段も同じく割り、「2×2 行列の積の成分計算」「Pauli 行列の定義」を mat_mult・pauli_matrix_products へのラベル参照に替えた。主張は変えていない。",
         "2026-11-13（Lean の通しの証明のゴールラインの確認）: 証明の冒頭で σ^x, σ^y, σ^z と I を置く段落の出典と、Step 0 の 3 本の鎖の 1 行目（σ の成分）と最後の行（= ∓iσ^a）の根拠 6 行を、pauli_matrix_products（Pauli 行列の積の主張）から Pauli 行列の定義 def_pauli_matrices に替え、I := I_{Mat(2,C)} は def_identity_matrix（n = 2）から引く形にした（Pauli 行列の定義を主張から分けたため）。σ^xσ^x = I を引く行は積の公式なので替えていない。式は不変。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: Step 0 の 3 本の鎖で、左から足す 0_C と右から足す 0_C を「0_C は加法の単位元」の 1 行でまとめて消していた行を、左から足す 0_C（complex_zero_plus_is_original を 2 か所へ）と右から足す 0_C（complex_numbers_form_a_field の加法の単位元を 2 か所へ）の 2 行に分けた。complex_numbers_form_a_field が示すのは z + 0_C = z だけであるため。式の両端は不変。",
+        "2026-12-13: Step 1 の ε のクロネッカー積による表示の根拠を、一般式と ε の定義から、主張 global_spin_flip_kronecker_form に替えた（V1_restriction_to_eigenspaces・epsilon_is_real_symmetric・def_sector_rayleigh_sup がこの証明の中の表示を引いていたため、表示を主張から引く形にそろえた）。",
       ],
     },
   },
@@ -2313,71 +1878,12 @@ V_2
     ],
     proof: [
       paragraph([
-        "まず ",
-        math(String.raw`I:=I_{\mathrm{Mat}(2,\mathbb{C})}`),
-        " と略記し、",
-        math(String.raw`P_0:=I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
-        "、",
-        math(String.raw`P_r:=\sigma_1^x\cdots\sigma_r^x\ (1\leq r\leq M_{\mathrm{col}})`),
-        " と置く。各 ",
-        math(String.raw`r\in\{0,\dots,M_{\mathrm{col}}\}`),
-        " について、",
-      ]),
-      displayMath(
-        String.raw`P_r
-=\underbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}_{r}
- \boxtimes
- \underbrace{I\boxtimes\cdots\boxtimes I}_{M_{\mathrm{col}}-r}`,
-      ),
-      paragraph([
-        "を示す。ただし、因子が零個の部分は書かない。",
-        math(String.raw`r=0`),
-        " の場合は、",
-        ref("kronecker_product_rule"),
-        " (2) を繰り返し使うと、右辺は ",
-        math(String.raw`I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}=P_0`),
-        " である。ある ",
-        math(String.raw`r\in\{0,\dots,M_{\mathrm{col}}-1\}`),
-        " についてこの式が成り立つと仮定する。このとき ",
-        math(String.raw`r+1\leq M_{\mathrm{col}}`),
-        " なので、サイト作用素の定義と ",
-        ref("kronecker_product_rule"),
-        " (1)(2) より、",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-P_{r+1}=P_r\sigma_{r+1}^x
-&=\left(
-   \underbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}_{r}
-   \boxtimes
-   \underbrace{I\boxtimes\cdots\boxtimes I}_{M_{\mathrm{col}}-r}
-  \right)
-  \left(
-   \underbrace{I\boxtimes\cdots\boxtimes I}_{r}
-   \boxtimes\sigma^x\boxtimes
-   \underbrace{I\boxtimes\cdots\boxtimes I}_{M_{\mathrm{col}}-r-1}
-  \right)
-&&(\because\ \text{帰納法の仮定と}\ \sigma_{r+1}^x\ \text{の定義})\\
-&=\underbrace{(\sigma^x I)\boxtimes\cdots\boxtimes(\sigma^x I)}_{r}
-  \boxtimes(I\sigma^x)\boxtimes
-  \underbrace{(II)\boxtimes\cdots\boxtimes(II)}_{M_{\mathrm{col}}-r-1}
-&&(\because\ \text{クロネッカー積の積の規則})\\
-&=\underbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}_{r+1}
-  \boxtimes
-  \underbrace{I\boxtimes\cdots\boxtimes I}_{M_{\mathrm{col}}-r-1}
-&&(\because\ \sigma^x I=I\sigma^x=\sigma^x\ \text{と}\ II=I).
-\end{aligned}`,
-      ),
-      paragraph([
-        "よって有限帰納法により一般式が成り立つ。",
-        math(String.raw`r=M_{\mathrm{col}}`),
-        " と ",
-        ref("def_transfer_matrix_symbols"),
-        " の ",
-        math(String.raw`\varepsilon=\sigma_1^x\cdots\sigma_{M_{\mathrm{col}}}^x`),
-        " の定義から ",
+        ref("global_spin_flip_kronecker_form"),
+        " より ",
         math(String.raw`\varepsilon=\sigma^x\boxtimes\cdots\boxtimes\sigma^x`),
-        " を得る。したがって、",
+        "（",
+        math(String.raw`M_{\mathrm{col}}`),
+        " 個の因子）である。したがって、",
         ref("pauli_matrix_products"),
         " の ",
         math(String.raw`\sigma^x\sigma^x = I_{\mathrm{Mat}(2,\mathbb{C})}`),
@@ -2389,7 +1895,7 @@ P_{r+1}=P_r\sigma_{r+1}^x
         String.raw`\begin{aligned}
 \varepsilon^2
 &= (\sigma^x\boxtimes\cdots\boxtimes\sigma^x)(\sigma^x\boxtimes\cdots\boxtimes\sigma^x)
-&&(\because\ \varepsilon=\sigma^x\boxtimes\cdots\boxtimes\sigma^x)\\
+&&(\because\ \blkref{global_spin_flip_kronecker_form})\\
 &= (\sigma^x\sigma^x)\boxtimes\cdots\boxtimes(\sigma^x\sigma^x)
 &&(\because\ \text{クロネッカー積の積の規則})\\
 &= \underbrace{I_{\mathrm{Mat}(2,\mathbb{C})}\boxtimes\cdots\boxtimes I_{\mathrm{Mat}(2,\mathbb{C})}}_{M_{\mathrm{col}}}
@@ -2401,7 +1907,10 @@ P_{r+1}=P_r\sigma_{r+1}^x
     ],
     conversion: {
       status: "added",
-      notes: ["全スピン反転行列の二乗と固有値候補を、一ブロック一主張になるよう分離した。"],
+      notes: [
+        "全スピン反転行列の二乗と固有値候補を、一ブロック一主張になるよう分離した。",
+        "2026-12-13: 証明の冒頭で帰納法により ε = σ^x⊠⋯⊠σ^x を導いていた段を、同じ結論の主張 global_spin_flip_kronecker_form の引用に替えた（V1_restriction_to_eigenspaces・epsilon_is_real_symmetric・def_sector_rayleigh_sup がこの証明の中の表示を引いていたため、表示を主張から引く形にそろえた。同じ議論を二か所に置かない）。",
+      ],
     },
   },
   {
@@ -2490,75 +1999,11 @@ G^{(+)} &:= i K_1\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_m Z_{m+1} - W\right) \ 
         String.raw`\varepsilon Z_m = -\,Z_m\varepsilon, \qquad \varepsilon Y_m = -\,Y_m\varepsilon`,
       ),
       paragraph([
-        ref("V1_in_Z_Y_epsilon"),
-        " の証明 Step 1 と同じクロネッカー積による表示",
-      ]),
-      displayMath(
-        String.raw`\varepsilon = \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{M_{\mathrm{col}}},\qquad
-Z_m = \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\overbrace{\sigma^z}^{m\text{th}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m},\qquad
-Y_m = \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}\boxtimes\overbrace{\sigma^y}^{m\text{th}}\boxtimes\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-m}`,
-      ),
-      paragraph([
-        "のもとで ",
-        ref("tensor_anticommutation_from_single_site"),
-        " を ",
-        math(String.raw`X=\varepsilon`),
-        "、",
-        math(String.raw`Y=Z_m`),
-        " に適用する。第 ",
-        math(String.raw`k`),
-        " 因子の組 ",
-        math(String.raw`(x_k,y_k)`),
-        " は",
-      ]),
-      list([
-        [
-          math(String.raw`k<m`),
-          " のとき ",
-          math(String.raw`(\sigma^x,\sigma^x)`),
-          "。",
-          math(String.raw`\sigma^x\sigma^x = \sigma^x\sigma^x`),
-          " より可換。",
-        ],
-        [
-          math(String.raw`k=m`),
-          " のとき ",
-          math(String.raw`(\sigma^x,\sigma^z)`),
-          "。",
-          ref("pauli_matrix_products"),
-          " の ",
-          math(String.raw`\sigma^z\sigma^x = -\,\sigma^x\sigma^z`),
-          " より反可換。",
-        ],
-        [
-          math(String.raw`k>m`),
-          " のとき ",
-          math(String.raw`(\sigma^x,I)`),
-          "。",
-          math(String.raw`I\sigma^x = \sigma^x I`),
-          " より可換。",
-        ],
-      ]),
-      paragraph([
-        "であり、反可換なサイトはちょうど 1 つ（",
-        math(String.raw`k=m`),
-        "）だから ",
-        math(String.raw`[\varepsilon, Z_m]_+ = \varepsilon Z_m + Z_m\varepsilon = 0`),
-        "、すなわち ",
-        math(String.raw`\varepsilon Z_m = -Z_m\varepsilon`),
-        "。",
-        math(String.raw`Y_m`),
-        " についても、",
-        math(String.raw`k=m`),
-        " の組が ",
-        math(String.raw`(\sigma^x,\sigma^y)`),
-        " で ",
-        ref("pauli_matrix_products"),
-        " の ",
-        math(String.raw`\sigma^y\sigma^x = -\,\sigma^x\sigma^y`),
-        " より反可換、他のサイトは同じく可換であるから ",
-        math(String.raw`\varepsilon Y_m = -Y_m\varepsilon`),
-        "。",
+        "前者は ",
+        ref("epsilon_anticommutes_with_jordan_wigner_Z"),
+        "、後者は ",
+        ref("epsilon_anticommutes_with_jordan_wigner_Y"),
+        " である。",
       ]),
       paragraph([
         "Step 2: ",
@@ -2906,6 +2351,7 @@ S_N := \sum_{n=0}^{N}\frac{1}{n!}\hat{G}^{\,n}f
           "三角不等式・二つの収束・ノルム零からの一致を一行ずつ根拠付きで示す鎖へ開いた。内容は変えていない。",
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。",
         "2026-12-06: F^{(+)} に入ることと \\hat{ε}g = g を行き来する 3 か所（Step 3 の鎖の 2 行目と結論、Step 4 の Step 3 を引く行）に end_agrees_with_matrix_vector_product の参照を足した（F^{(+)} は行列とベクトルの積で定めた集合で、end の値との一致はこの主張による）。式は不変。",
+        "2026-12-13: Step 1 は V1_in_Z_Y_epsilon の証明 Step 1 の中のクロネッカー積による表示を引いて tensor_anticommutation_from_single_site を当てていた。ほかの証明の中の表示は根拠にならないので、Step 1 の結論 εZ_m = −Z_mε・εY_m = −Y_mε そのものを結論とする主張 epsilon_anticommutes_with_jordan_wigner_Z・epsilon_anticommutes_with_jordan_wigner_Y の引用に替えた。Step 1 の結論は不変。",
       ],
     },
   },
@@ -3204,7 +2650,14 @@ V_2
       list([
         [math(String.raw`\text{(1)}\quad \left(P^{(+)}\right)^2 = P^{(+)}`)],
         [
-          math(String.raw`\text{(2)}\quad \mathrm{im}\,P^{(+)} := \left\{P^{(+)}x \;\middle|\; x\in\mathbb{C}^{2^{M_{\mathrm{col}}}}\right\} = \mathcal{F}^{(+)}`),
+          math(String.raw`\text{(2)}\quad \mathrm{im}\,P^{(+)} = \left\{P^{(+)}x \;\middle|\; x\in\mathbb{C}^{2^{M_{\mathrm{col}}}}\right\} = \mathcal{F}^{(+)}`),
+          "（",
+          math(String.raw`\mathrm{im}\,P^{(+)}`),
+          " は ",
+          ref("def_matrix_image"),
+          "（",
+          math(String.raw`n \to 2^{M_{\mathrm{col}}},\ Q \to P^{(+)}`),
+          "）の像）",
         ],
       ]),
     ],
@@ -3376,6 +2829,8 @@ P^{(+)} f
         "となる。よって ",
         math(String.raw`f = P^{(+)}f`),
         " であり、",
+        ref("def_matrix_image"),
+        " の ",
         math(String.raw`\mathrm{im}\,P^{(+)}`),
         " の定義（",
         math(String.raw`x := f`),
@@ -3433,7 +2888,7 @@ P^{(+)} f
         "）なので ",
         math(String.raw`2_{\mathbb{C}}\in\mathbb{C}^{\times}`),
         "（",
-        ref("multiplicative_group_of_cc"),
+        ref("def_nonzero_complex_numbers"),
         "）であり、",
         math(String.raw`\tfrac{i}{2}`),
         " は ",
@@ -3442,11 +2897,7 @@ P^{(+)} f
         math(String.raw`z\to i,\ w\to2_{\mathbb{C}}`),
         "）",
         math(String.raw`\tfrac{i}{2} = i\,2_{\mathbb{C}}^{-1} \in \mathbb{C}`),
-        " である（",
-        ref("cosh_sinh_coefficient_conversion_for_check"),
-        " の ",
-        math(String.raw`\tfrac{i}{2}`),
-        " と同じ）。",
+        " である。",
         math(String.raw`r_{\mathbb{C}}`),
         " を ",
         ref("inclusion_rr_to_cc"),
@@ -3470,6 +2921,7 @@ P^{(+)} f
         "2026-11-04（Lean の通しの証明のゴールラインの確認）: i/2 の読み（i·2_C^{-1}。cosh_sinh_coefficient_conversion_for_check と同じ）と、(i/2)K_1H_1^{(+)} を ℂ の元 (i/2)(K_1)_C によるスカラー倍と読むことを書いた（V_plus_is_positive_definite の鎖が引く）。定めた行列は変えていない。",
         "もとの可換性の主張で未定義のまま使われていた (V_1^{(\pm)})^{1/2} を、1 ブロック 1 定義に従って独立させた。二乗が V_1^{(\pm)} に等しいことは後続の平方根の主張で証明する。",
         "2026-09-26: (−) セクターを本文から外し、(+) セクターだけで述べる形にした。偶セクターの章にあった同じ行列の重複定義（exp((i/2)K_1H_1^{(+)}) の形）を削除してこのブロックを唯一の定義とし、式をその形にそろえた。ラベルを <def_V1_pm_square_root> から <def_V1_plus_square_root> に改めた。",
+        "2026-12-13: i/2 の読みに添えていた比較の句「cosh_sinh_coefficient_conversion_for_check の i/2 と同じ」は、この定義が引用先の内容を使わないので、参照用ノート non_ground_citation_sentences.ts へ移した。定めた行列は変えていない。",
       ],
     },
   },

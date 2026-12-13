@@ -199,7 +199,7 @@ theorem defFactor_of_notMem' {T : Finset (Fin M)} {ν : Fin M} (h : ν ∉ T) : 
 noncomputable def coefFactor (T : Finset (Fin M)) (μ : Fin M) : TensorPow M :=
   epsC T μ • F.nOp μ + (1 - epsC T μ) • (1 - F.nOp μ)
 
-/-- **`check_joint_eigenspace_decomposition`** の `Q̌_ε := ∏_{μ=1}^{M_col}(ε_μň_μ + (1 − ε_μ)(I − ň_μ))`
+/-- **本文 `def_check_Q_epsilon`** の `Q̌_ε := ∏_{μ=1}^{M_col}(ε_μň_μ + (1 − ε_μ)(I − ň_μ))`
 （`def_finite_product_of_matrices`。人手の `M_col` が Lean の `r + 1`）。
 人手の範囲の外の `M = 0` は空の積として `I` と置く（下流が `M` を限らないため）。 -/
 noncomputable def Qproj : {M : ℕ} → CheckFermi M → Finset (Fin M) → TensorPow M

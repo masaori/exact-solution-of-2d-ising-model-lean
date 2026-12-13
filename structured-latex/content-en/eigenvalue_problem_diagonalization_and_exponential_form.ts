@@ -357,12 +357,10 @@ t
     },
   },
   {
-    id: "transfer_matrix_015_claim_Z_Y_generate_algebra",
-    kind: "claim",
-    origin: { path: "_old/typst/parts/004_転送行列/014_claim_Z_YはMat2C^Mを環として生成する.typ", ordinal: 15 },
-    title: { tex: String.raw`\text{From the matrices }Z, Y\text{, all complex matrices of order }2^M\text{ are obtained by sums, scalar multiples, and products alone}` },
-    labels: ["Z_Y_generate_algebra"],
-    lean: ["Ising2D.Z_Y_generate_algebra"],
+    id: "transfer_matrix_015_definition_closed_subset_containing_Z_Y",
+    kind: "definition",
+    title: { tex: String.raw`Z, Y\text{: subsets containing them and closed under sums, scalar multiples, and products}` },
+    labels: ["def_closed_subset_containing_Z_Y"],
     statement: [
       paragraph([
         "For ",
@@ -412,31 +410,82 @@ t
           " (closed under matrix products).",
         ],
       ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 Z_Y_generate_algebra の主張の中の := の S と「閉じている」の定義を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "transfer_matrix_015_definition_algebra_generated_by_Z_Y",
+    kind: "definition",
+    title: { tex: String.raw`Z, Y\text{: the smallest closed subset containing them, }\mathcal{A}` },
+    labels: ["def_algebra_generated_by_Z_Y"],
+    statement: [
       paragraph([
-        "Since ",
+        "\"Closed\" is meant in the sense of ",
+        ref("def_closed_subset_containing_Z_Y"),
+        ". Since ",
         math(String.raw`\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        " itself is closed, at least one such ",
+        " itself is closed, at least one closed subset ",
         math(String.raw`T`),
         " exists, and the intersection of all closed subsets also satisfies (i)-(iv)",
         " (the elements of the intersection belong to each ",
         math(String.raw`T`),
         ", so their sums, scalar multiples, and products also belong to each ",
         math(String.raw`T`),
-        ", and hence to the intersection). Therefore a smallest closed subset exists. Denote it by ",
+        ", and hence to the intersection). Therefore a smallest closed subset exists. Define ",
         math(String.raw`\mathcal{A}`),
-        ".",
+        " to be it.",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 Z_Y_generate_algebra の主張の中で定めていた 𝒜（閉じている部分集合のうち最小のもの）を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "transfer_matrix_015_claim_Z_Y_generate_algebra",
+    kind: "claim",
+    origin: { path: "_old/typst/parts/004_転送行列/014_claim_Z_YはMat2C^Mを環として生成する.typ", ordinal: 15 },
+    title: { tex: String.raw`\text{From the matrices }Z, Y\text{, all complex matrices of order }2^M\text{ are obtained by sums, scalar multiples, and products alone}` },
+    labels: ["Z_Y_generate_algebra"],
+    lean: ["Ising2D.Z_Y_generate_algebra"],
+    statement: [
+      paragraph([
+        "For ",
+        ref("def_algebra_generated_by_Z_Y"),
+        "'s ",
+        math(String.raw`\mathcal{A} \subseteq \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
+        " (the smallest subset that is closed in the sense of ",
+        ref("def_closed_subset_containing_Z_Y"),
+        "),",
       ]),
       paragraph([
-        "Then ",
         math(String.raw`\mathcal{A} = \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
         ". That is, starting from ",
         math(String.raw`Z_1,\dots,Z_{M_{\mathrm{col}}},Y_1,\dots,Y_{M_{\mathrm{col}}}`),
-        " and the identity matrix, all complex matrices of order ",
+        " defined in ",
+        ref("def_transfer_matrix_symbols"),
+        " (the definition of the symbols at the beginning of chapter 004) and the identity matrix, all complex matrices of order ",
         math(String.raw`2^{M_{\mathrm{col}}}`),
         " are obtained merely by repeating sums, scalar multiples, and matrix products finitely many times.",
       ]),
     ],
     proof: [
+      paragraph([
+        "In this proof, (i)-(iv) are the conditions of being \"closed\" in ",
+        ref("def_closed_subset_containing_Z_Y"),
+        ", and ",
+        math(String.raw`\mathcal{A}`),
+        " satisfies (i)-(iv) since it is closed by ",
+        ref("def_algebra_generated_by_Z_Y"),
+        ".",
+      ]),
       paragraph([
         "In what follows, ",
         math(String.raw`\sigma^x, \sigma^y, \sigma^z \in \mathrm{Mat}(2,\mathbb{C})`),
@@ -941,7 +990,7 @@ P_{m-1}Y_m
         "), we have ",
         math(String.raw`2_{\mathbb{C}}\in\mathbb{C}^{\times}`),
         " (",
-        ref("multiplicative_group_of_cc"),
+        ref("def_nonzero_complex_numbers"),
         "); the 4 fractions are quotients of ",
         ref("def_complex_quotient"),
         " (",
@@ -1308,8 +1357,10 @@ Q_{s+1}
         " of ",
         math(String.raw`\mathcal{B}^{\boxtimes M_{\mathrm{col}}}`),
         " (the notation of ",
-        ref("kronecker_family_of_spanning_family_spans"),
-        ", ",
+        ref("def_kronecker_family_of_four_matrices"),
+        " taken with the same ",
+        math(String.raw`M \to M_{\mathrm{col}},\ b_1 \to I_{\mathrm{Mat}(2,\mathbb{C})},\ b_2 \to \sigma^x,\ b_3 \to \sigma^y,\ b_4 \to \sigma^z`),
+        " as above, ",
         math(String.raw`N = 4^{M_{\mathrm{col}}}`),
         "), and since each ",
         math(String.raw`F_q\in\mathcal{A}`),
@@ -1326,7 +1377,9 @@ Q_{s+1}
       paragraph([
         "On the other hand, ",
         math(String.raw`\mathcal{A}\subseteq\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        " is clear from the definition, so ",
+        " is clear from the definition in ",
+        ref("def_algebra_generated_by_Z_Y"),
+        ", so ",
         math(String.raw`\mathcal{A} = \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
         ".",
       ]),
@@ -1376,12 +1429,6 @@ Q_{s+1}
           math(
             String.raw`\text{(2)}\quad \exp(-i(j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu})_{\mathbb C}) = \exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
 \qquad (j \in \mathbb{Z})`,
-          ),
-        ],
-        [
-          math(
-            String.raw`\text{(3)}\quad \check{Z}_{M_{\mathrm{col}}+1-\mu} = \check{Z}_{1-\mu},
-\qquad \check{Y}_{M_{\mathrm{col}}+1-\mu} = \check{Y}_{1-\mu}`,
           ),
         ],
       ]),
@@ -1584,39 +1631,11 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
 \end{aligned}`,
       ),
       paragraph(["This completes the computation."]),
-      paragraph([
-        "(3) Applying ",
-        ref("half_integer_checkZ_periodicity"),
-        " and ",
-        ref("half_integer_checkY_periodicity"),
-        " (periodicity in the index) to the index ",
-        math(String.raw`1-\mu \in \mathbb{Z}`),
-        ", we get",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\check{Z}_{M_{\mathrm{col}}+1-\mu}
-&=\check{Z}_{(1-\mu)+M_{\mathrm{col}}}
-&&\bigl(\because (1-\mu)+M_{\mathrm{col}}=M_{\mathrm{col}}+1-\mu\bigr)\\
-&=\check{Z}_{1-\mu}
-&&\bigl(\because \blkref{half_integer_checkZ_periodicity}\bigr),\\[2pt]
-\check{Y}_{M_{\mathrm{col}}+1-\mu}
-&=\check{Y}_{(1-\mu)+M_{\mathrm{col}}}
-&&\bigl(\because (1-\mu)+M_{\mathrm{col}}=M_{\mathrm{col}}+1-\mu\bigr)\\
-&=\check{Y}_{1-\mu}
-&&\bigl(\because \blkref{half_integer_checkY_periodicity}\bigr).
-\end{aligned}`,
-      ),
-      paragraph([
-        "In this application, the periodicity in the index is used for the index ", math(String.raw`1-\mu`),
-        " outside ", math(String.raw`\check{\mathcal{M}}`),
-        ". Stating the periodicity in the index for ", math(String.raw`\mu\in\mathbb Z`),
-        " is what makes this bridging possible.",
-      ]),
     ],
     conversion: {
       status: "added",
       notes: [
+        "2026-12-13: どのブロックも使わない (3)（Ž・Y̌ の添字 M_col+1-μ と 1-μ が同じ行列を与えること）とその証明の段を、参照用ノート note_evensector_003b_claim_conjugate_index_of_check_Z_Y_unused_item_conjugate_index_matrices へ移した。(1)(2) の番号は変えていない。",
         "2026-09-01 の式変形統一で、二本の式変形鎖の行中にあった根拠 7 行を行末の根拠列（aligned の &&）へ揃え、添字の周期性の二本の等式を同じ形へ開いた。内容・式変形・根拠・ラベル参照は不変である。",
         "2026-11-03（全証明の SageMath 検算）: (2) の主張を像の記号 j_R・(·)_C で書き、全実数上の cos・sin の値を前提とすることを主張に書いた。(2) の証明は、主張と違う式を述べる euler_formula_cos_sin と行列の theorem_exp_product (n=1) を引いていたので、exp_of_negative_i_real_as_cos_minus_i_sin と scalar_exp_product に付け替え、包含の和・積の保存と符号の鎖を置いた。(1) の根拠「ℂ の四則」は実数の計算なので ℝ に直し、像の記号で書き直した。",
         "2026-11-09（Lean の通しの証明）: (2) の鎖は exp((-i)(2πj_R)_C) に exp_of_negative_i_real_as_cos_minus_i_sin を直接当てていたが、その主張の -iθ_C は euler_formula_cos_sin の読みどおり -(iθ_C) である。" +
@@ -2096,7 +2115,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
         " for all ",
         math(String.raw`\mu \in \{1,\dots,N\}`),
         " and satisfies (ii) to (iv) of ",
-        ref("Z_Y_generate_algebra"),
+        ref("def_closed_subset_containing_Z_Y"),
         " (it contains the identity matrix and is closed under sums, scalar multiples and matrix products), then ",
         math(String.raw`T = \mathrm{Mat}(2^{N},\mathbb{C})`),
         ". That is, ",
@@ -2108,7 +2127,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
         "-algebra (the ",
         math(String.raw`\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
         " of ",
-        ref("Z_Y_generate_algebra"),
+        ref("def_closed_subset_containing_Z_Y"),
         " is this ",
         math(String.raw`\mathrm{Mat}(2^{N},\mathbb{C})`),
         ").",
@@ -2288,7 +2307,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Y}_{\mu_{\mathbb Z}}
         " be the subset in the claim, and take ",
         math(String.raw`j \in \{1,\dots,N\}`),
         ". By the closure under scalar multiples in (iii) of ",
-        ref("Z_Y_generate_algebra"),
+        ref("def_closed_subset_containing_Z_Y"),
         ", ",
         math(String.raw`f_{j,\mu}\check{Z}_{\mu_{\mathbb Z}} \in T`),
         "; by applying the closure under sums in (iii) to each step of the induction in ",
@@ -2316,13 +2335,13 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Y}_{\mu_{\mathbb Z}}
         " for the ",
         math(String.raw`S`),
         " of ",
-        ref("Z_Y_generate_algebra"),
+        ref("def_closed_subset_containing_Z_Y"),
         "; that is, ",
         math(String.raw`T`),
         " also satisfies (i) and is closed. Since the ",
         math(String.raw`\mathcal{A}`),
         " of ",
-        ref("Z_Y_generate_algebra"),
+        ref("def_algebra_generated_by_Z_Y"),
         " is the smallest closed subset, ",
         math(String.raw`\mathcal{A} \subseteq T`),
         "; and since ",
@@ -2388,14 +2407,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Y}_{\mu_{\mathbb Z}}
         math(String.raw`\left|\gamma_2(\tilde\theta_\mu)\right|`),
         " (",
         ref("relation_of_gamma_2_theta_tilde"),
-        "). Hence there is no need to discuss branches of the complex square root, and the eigenvalues and eigenvectors are obtained simply by substituting them and checking. ",
-        "Also, as a consequence of ",
-        math(String.raw`\gamma_2(\tilde\theta_\mu) \neq 0`),
-        ", ",
-        math(String.raw`\gamma(\tilde\theta_\mu) > 0`),
-        " always holds, and the two eigenvalues are always distinct (",
-        ref("lambda_eq_exp_gamma_theta_tilde"),
-        ").",
+        "). Hence there is no need to discuss branches of the complex square root, and the eigenvalues and eigenvectors are obtained simply by substituting them and checking.",
       ]),
     ],
     conversion: {
@@ -3279,9 +3291,7 @@ s_1c_2
         ", and",
       ]),
       displayMath(
-        String.raw`\text{(3)}\quad \arg^{[0,2\pi)}\!\left(\gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu)\right) = \pi,
-\qquad
-\text{(4)}\quad \sqrt{-\gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu)}
+        String.raw`\text{(4)}\quad \sqrt{-\gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu)}
 = \left|\gamma_2(\tilde\theta_\mu)\right| > 0`,
       ),
       displayMath(
@@ -3674,7 +3684,7 @@ s_1c_2
         ".",
       ]),
       paragraph([
-        "(3) From here on we set ",
+        "Preparation for (4)(5). From here on we set ",
         math(String.raw`r := |\gamma_2(\theta)|^2 \in \mathbb{R}_{>0}`),
         " (",
         math(String.raw`r > 0`),
@@ -3708,36 +3718,6 @@ s_1c_2
 &&(\because\ \blkref{arctan_zero})\\
 &= \left[\left(r,\ \pi\right)\right]_{\sim}
 &&\bigl(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{in the form}\ 0 + x = x\ (x \to \pi)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)
-\end{aligned}`),
-      paragraph([
-        "The integer of ",
-        ref("angle_section_existence_uniqueness"),
-        " for the angle ",
-        math(String.raw`\pi`),
-        " is ",
-        math(String.raw`0`),
-        " by ",
-        ref("angle_section_integer_of_pi_is_zero"),
-        ". We start from the left-hand side of Claim (3).",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\arg^{[0,2\pi)}\!\left(\gamma_2(\theta)\gamma_2(-\theta)\right)
-&= \arg^{[0,2\pi)}\!\left((-r)_{\mathbb{C}}\right)
-&&(\because\ (2))\\
-&= s_{[0,2\pi)}\!\left(\mathrm{pr}_2\bigl(\phi_{\mathrm{polar}}((-r)_{\mathbb{C}})\bigr)\right)
-&&(\because\ \blkref{def_abs_arg})\\
-&= s_{[0,2\pi)}\!\left(\mathrm{pr}_2\bigl([(r,\pi)]_{\sim}\bigr)\right)
-&&(\because\ \text{the value of}\ \phi_{\mathrm{polar}}((-r)_{\mathbb{C}})\ \text{above})\\
-&= s_{[0,2\pi)}\!\left([\pi]_{\sim_{\mathrm{angle}}}\right)
-&&(\because\ \blkref{first_and_second_projections}\ \text{, the case}\ r \neq 0\ \text{})\\
-&= \pi - 2\cdot 0\cdot\pi
-&&\bigl(\because\ \blkref{section_of_angle_representation}\ \text{with}\ \theta \to \pi\ \text{and the integer}\ n \to 0\ \text{(}\blkref{angle_section_integer_of_pi_is_zero}\text{)}\bigr)\\
-&= \pi - 0\cdot\pi
-&&\bigl(\because\ \blkref{real_times_zero_is_zero}\ (x \to 2)\bigr)\\
-&= \pi - 0
-&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to \pi)\bigr)\\
-&= \pi
-&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to \pi)\bigr)
 \end{aligned}`),
       paragraph([
         "(4) First we compute ",
@@ -3913,29 +3893,33 @@ s_1c_2
         "2026-11-16（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p23)。cos(π/2)・sin(π/2) を主張にする件）: (5) の主の鎖の根拠「準備の cos(π/2) = 0」「準備の sin(π/2) = 1」が証明の中の準備を指していたので、準備の第五の 2 本の鎖を主張 sine_of_half_pi_is_one・cosine_of_half_pi_is_zero（020_critical_point.ts）へ移し、2 行の根拠をその参照にした。準備の第五は 2 本の鎖だけだったので段落ごと外した。式の両端と主張は不変。",
         "2026-11-17（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38i4)。加法の単位元の形と代入の件）: 「第二に」の \\bar i の鎖の 4 行目 (−1)·1 = (−1)·1 + 0 で、ℝ の加法の単位元を set_and_algebra_notation で引く根拠に使った形と代入が書かれていなかったので、009_eigenvalues_of_V.ts の同じ鎖と同じ「0 は ℝ の加法の単位元 形 (代入)（参照）」の並びにした（x + 0 = x の x → (−1)·1 を右辺から左辺へ）。式・鎖の両端・段数は不変。",
         "2026-11-18（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38q)。体の公理の単位元・逆元の名前だけの根拠の件）: 「第一に」の cos θ + i sin θ の鎖で complex_numbers_form_a_field を名前だけで引いていた 4 行（加法逆元・零元・積の単位元を 2 箇所へ右辺から左辺へ・最後の積の単位元）に、形と代入を書いた（z + (−z) = 0_ℂ の z → exp(−iθ)、z + 0_ℂ = z の z → exp(iθ)、1_ℂ·w = w の w → exp(iθ) を 2 箇所へ右辺から左辺へ、w·1_ℂ = w の w → exp(iθ)）。(3) の φ_polar((−r)_C) の鎖と (4) の φ_polar(r_C) の鎖の「ℝ で a + 0 = a（ℝ は体）の a → r²」2 行を、「第二に」の \\bar i の鎖の 4 行目と同じ「0 は ℝ の加法の単位元 x + 0 = x（x → r²）（set_and_algebra_notation）」の形に揃えた。同じ趣旨で、(3) の φ_polar((−r)_C) の鎖の最後の行と (5) の主の鎖の (0 + 1·|γ_2(θ)|) の行の「ℝ で 0 + a = a（ℝ は体）」2 行を「0 は ℝ の加法の単位元 0 + x = x」の形に、(4) の −γ_2γ_2' の鎖の最後の行と (4) の主の鎖の (|γ_2(θ)|·1, …) の行の「ℝ で 1·x = x」「ℝ で x·1 = x」（ℝ は体）2 行を「1 は ℝ の乗法の単位元」の形に揃え、「第一に」の鎖の 2_ℂ 2_ℂ^{-1} = 1_ℂ の行の multiplicative_group_of_cc の逆元に形 z z^{-1} = 1_ℂ（z → 2_ℂ）を書いた。式と主張は不変。",
+        "2026-12-13: どのブロックも使わない (3)（arg^{[0,2π)}(γ_2(θ̃_μ)γ_2(−θ̃_μ)) = π）と、その証明の段（角度 π の整数の文と (3) の主の鎖）を、参照用ノート note_Athetatilde_relation_of_gamma_2_theta_tilde_unused_item_arg_pi へ移した（ゴール台帳の本文の段のルール「本文に置くもの」）。r の置き方と φ_polar((−r)_C) の鎖は (4)(5) が使うので残し、段の見出しを「(4)(5) の準備」にした。(1)(2)(4)(5) の番号は変えていない。",
       ],
     },
   },
   {
-    id: "Athetatilde_004_claim_eigenvector",
-    kind: "claim",
-    origin: { path: "structured-latex/content/015_A_theta_tilde_diagonalization.ts", ordinal: 6 },
-    title: { tex: String.raw`A(\tilde\theta_\mu) \text{: eigenvalues and eigenvectors}` },
-    labels: ["eigenvector_of_A_theta_tilde"],
-    lean: ["Ising2D.eigenvalue_AMat_iff", "Ising2D.isEigenvector_smul_eigen_pos", "Ising2D.isEigenvector_smul_eigen_neg", "Ising2D.lambdaPlusR_ne_lambdaMinusR", "Ising2D.lambdaPlusR_eq_gamma1R_add_absGamma2", "Ising2D.lambdaMinusR_eq_gamma1R_sub_absGamma2", "Ising2D.charPoly_factor_thetaTilde", "Ising2D.factor_identity_thetaTilde", "Ising2D.det_AMat_sub_smul_eq_zero_iff", "Ising2D.AMat_mulVec_eigen_pos", "Ising2D.AMat_mulVec_eigen_neg", "Ising2D.eigenvector_pos_ne_zero", "Ising2D.eigenvector_neg_ne_zero", "Ising2D.AMat_mulVec_smul_eigen_pos", "Ising2D.AMat_mulVec_smul_eigen_neg"],
+    id: "Athetatilde_definition_lambda_pm_theta_tilde",
+    kind: "definition",
+    title: { tex: String.raw`\lambda_{\pm,\mu} \text{ (definition)}` },
+    labels: ["def_lambda_pm_theta_tilde"],
+    lean: ["Ising2D.lambdaPlusR", "Ising2D.lambdaMinusR", "Ising2D.lambdaPlusR_eq_gamma1R_add_absGamma2", "Ising2D.lambdaMinusR_eq_gamma1R_sub_absGamma2"],
     statement: [
       paragraph([
-        "For ",
+        "Let ",
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
         ", ",
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
         ", and ",
         math(String.raw`\mu \in \check{\mathcal{M}}`), " (", ref("def_check_index_set"), ")",
-        ", the eigenvalues (",
-        ref("def_eigenvalue"),
-        ") of ",
-        math(String.raw`A(\tilde\theta_\mu)`),
-        " are the two numbers",
+        ", let ",
+        math(String.raw`\tilde\theta_\mu`),
+        " be as in ",
+        ref("def_theta_tilde"),
+        ", and let ",
+        math(String.raw`\gamma_1, \gamma_2`),
+        " be as in ",
+        ref("def_gamma1_gamma2_of_theta"),
+        ". Define",
       ]),
       displayMath(
         String.raw`\lambda_{\pm,\mu}
@@ -3943,31 +3927,87 @@ s_1c_2
  = \gamma_1(\tilde\theta_\mu) \pm \left|\gamma_2(\tilde\theta_\mu)\right| \in \mathbb{R}`,
       ),
       paragraph([
-        "(by ",
+        "That the two expressions agree and that the square root is a positive real number follow from ",
         ref("relation_of_gamma_2_theta_tilde"),
-        " (4), the square root is a positive real number, and hence ",
-        math(String.raw`\lambda_{+,\mu} \neq \lambda_{-,\mu}`),
-        "), and for ",
+        " (4).",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 eigenvector_of_A_theta_tilde の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "Athetatilde_definition_v_pm_theta_tilde",
+    kind: "definition",
+    title: { tex: String.raw`v_{\pm,\mu} \text{ (definition)}` },
+    labels: ["def_v_pm_theta_tilde"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        ", ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        ", and ",
+        math(String.raw`\mu \in \check{\mathcal{M}}`), " (", ref("def_check_index_set"), ")",
+        ", let ",
+        math(String.raw`\tilde\theta_\mu`),
+        " be as in ",
+        ref("def_theta_tilde"),
+        ", and let ",
+        math(String.raw`\gamma_2`),
+        " be as in ",
+        ref("def_gamma1_gamma2_of_theta"),
+        ". For ",
         math(String.raw`c \in \mathbb{C}^\times`),
-        ",",
+        " (",
+        ref("def_nonzero_complex_numbers"),
+        "), define",
       ]),
       displayMath(
         String.raw`v_{\pm,\mu}
 := c\begin{pmatrix} \pm i\,\sqrt{\gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu)} \\ \gamma_2(-\tilde\theta_\mu) \end{pmatrix}
-= c\begin{pmatrix} \mp\left|\gamma_2(\tilde\theta_\mu)\right| \\ \gamma_2(-\tilde\theta_\mu) \end{pmatrix}`,
+= c\begin{pmatrix} \mp\left|\gamma_2(\tilde\theta_\mu)\right| \\ \gamma_2(-\tilde\theta_\mu) \end{pmatrix}
+\in \mathrm{Mat}(2,1,\mathbb{C})`,
       ),
       paragraph([
-        "is an eigenvector (",
+        "That the two expressions agree follows from ",
+        ref("relation_of_gamma_2_theta_tilde"),
+        " (5).",
+      ]),
+    ],
+    proof: [],
+    conversion: { status: "added", notes: ["2026-12-13: 主張 eigenvector_of_A_theta_tilde の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+  },
+  {
+    id: "Athetatilde_004_claim_eigenvector",
+    kind: "claim",
+    origin: { path: "structured-latex/content/015_A_theta_tilde_diagonalization.ts", ordinal: 6 },
+    title: { tex: String.raw`A(\tilde\theta_\mu) \text{: eigenvalues and eigenvectors}` },
+    labels: ["eigenvector_of_A_theta_tilde"],
+    lean: ["Ising2D.isEigenvector_smul_eigen_pos", "Ising2D.isEigenvector_smul_eigen_neg", "Ising2D.AMat_mulVec_eigen_pos", "Ising2D.AMat_mulVec_eigen_neg", "Ising2D.eigenvector_pos_ne_zero", "Ising2D.eigenvector_neg_ne_zero", "Ising2D.AMat_mulVec_smul_eigen_pos", "Ising2D.AMat_mulVec_smul_eigen_neg"],
+    statement: [
+      paragraph([
+        "For ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        ", ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        ", ",
+        math(String.raw`\mu \in \check{\mathcal{M}}`), " (", ref("def_check_index_set"), ")",
+        ", and ",
+        math(String.raw`c \in \mathbb{C}^\times`),
+        " (", ref("def_nonzero_complex_numbers"), ")",
+        ", the vector ",
+        math(String.raw`v_{\pm,\mu}`),
+        " of ",
+        ref("def_v_pm_theta_tilde"),
+        " is an eigenvector (",
         ref("def_eigenvector"),
         ") of ",
         math(String.raw`A(\tilde\theta_\mu)`),
         " for ",
         math(String.raw`\lambda_{\pm,\mu}`),
-        ". By ",
-        ref("gamma_2_theta_tilde_nonzero"),
-        ", ",
-        math(String.raw`\gamma_2(\tilde\theta_\mu) \neq 0`),
-        ", so no case distinction is needed.",
+        " of ",
+        ref("def_lambda_pm_theta_tilde"),
+        ".",
       ]),
     ],
     proof: [
@@ -4020,304 +4060,10 @@ s_1c_2
         ").",
       ]),
       paragraph([
-        "Step 1 (there are no eigenvalues other than these two). By ",
-        ref("def_gamma1_gamma2_of_theta"),
-        ", ",
-        math(String.raw`A(\theta) = \begin{pmatrix} g_1 & a \\ -b & g_1\end{pmatrix}`),
-        ". Set ",
-        math(String.raw`I := I_{\mathrm{Mat}(2,\mathbb{C})}`),
-        " (",
-        ref("def_identity_matrix"),
-        "). For ",
-        math(String.raw`\lambda \in \mathbb{C}`),
-        ",",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-&\lambda \text{ is an eigenvalue of } A(\theta) \text{} \\
-&\iff \exists\, v \in \mathbb{C}^2,\ v \neq 0 \ \text{and}\ A(\theta)v = \lambda v
-   &&\bigl(\because \blkref{def_eigenvalue}\bigr) \\
-&\iff \exists\, v \in \mathbb{C}^2,\ v \neq 0 \ \text{and}\ A(\theta)v - \lambda v = 0
-   &&\bigl(\because \blkref{matrix_difference_zero_iff_equal}\text{ applied to the } 2 \text{-row, } 1 \text{-column matrices } A(\theta)v,\ \lambda v \text{}\bigr) \\
-&\iff \exists\, v \in \mathbb{C}^2,\ v \neq 0 \ \text{and}\ A(\theta)v - \lambda (Iv) = 0
-   &&\bigl(\because \blkref{identity_matrix_is_left_unit_of_mat_mult}\text{ applied to the } 2 \text{-row, } 1 \text{-column matrix } v \text{}\bigr) \\
-&\iff \exists\, v \in \mathbb{C}^2,\ v \neq 0 \ \text{and}\ A(\theta)v - (\lambda I)v = 0
-   &&\bigl(\because \blkref{scalar_multiple_factors_out_of_left_factor}\text{ applied with } a := \lambda,\ A := I,\ B := v \text{, from the right-hand side to the left-hand side}\bigr) \\
-&\iff \exists\, v \in \mathbb{C}^2,\ v \neq 0 \ \text{and}\ \left(A(\theta) - \lambda I\right)v = 0
-   &&\bigl(\because \blkref{matrix_difference_mul_vector}\bigr) \\
-&\iff \det\left(A(\theta) - \lambda I\right) = 0
-   &&\bigl(\because \blkref{nonzero_kernel_iff_det_zero_two_by_two}\text{ applied with } B := A(\theta) - \lambda I \text{}\bigr)
-\end{aligned}`,
-      ),
-      paragraph([
-        "As a preparation, we verify a factorization identity for ",
-        math(String.raw`\lambda, x, y \in \mathbb{C}`),
-        ". The difference is the difference of ",
-        ref("def_complex_difference"),
-        ", ",
-        math(String.raw`-z`),
-        " is the negation of ",
-        ref("multiply_by_minus_one"),
-        " (",
-        math(String.raw`-1_{\mathbb{C}}`),
-        " is the shorthand ",
-        math(String.raw`r_{\mathbb{C}}`),
-        " from ",
-        ref("inclusion_rr_to_cc"),
-        " with ",
-        math(String.raw`r = -1`),
-        "), ",
-        math(String.raw`z^2`),
-        " is the square of ",
-        ref("square_of_complex_number_is_product"),
-        ", ",
-        math(String.raw`2_{\mathbb{C}}`),
-        " is the shorthand ",
-        math(String.raw`r_{\mathbb{C}}`),
-        " from ",
-        ref("inclusion_rr_to_cc"),
-        " with ",
-        math(String.raw`r = 2`),
-        ", and ",
-        math(String.raw`0_{\mathbb{C}}`),
-        " is the additive identity of ",
-        ref("complex_numbers_form_a_field"),
-        ".",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-(\lambda - (x+y))(\lambda - (x-y))
-&= \left(\lambda + \left(-\left(x+y\right)\right)\right)\left(\lambda + \left(-\left(x-y\right)\right)\right)
-   \quad (\because \blkref{def_complex_difference}\ (z \to \lambda,\ w \to x+y\text{ and } z \to \lambda,\ w \to x-y\text{, at 2 places})) \\
-&= \lambda\left(\lambda + \left(-\left(x-y\right)\right)\right) + \left(-\left(x+y\right)\right)\left(\lambda + \left(-\left(x-y\right)\right)\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: right distributivity}) \\
-&= \left(\lambda\lambda + \lambda\left(-\left(x-y\right)\right)\right) + \left(\left(-\left(x+y\right)\right)\lambda + \left(-\left(x+y\right)\right)\left(-\left(x-y\right)\right)\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: left distributivity, applied at 2 places}) \\
-&= \left(\left(\lambda\lambda + \lambda\left(-\left(x-y\right)\right)\right) + \left(-\left(x+y\right)\right)\lambda\right) + \left(-\left(x+y\right)\right)\left(-\left(x-y\right)\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: associativity of addition, from the right-hand side to the left-hand side}) \\
-&= \left(\lambda\lambda + \left(\lambda\left(-\left(x-y\right)\right) + \left(-\left(x+y\right)\right)\lambda\right)\right) + \left(-\left(x+y\right)\right)\left(-\left(x-y\right)\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: associativity of addition}) \\
-&= \left(\lambda\lambda + \left(\left(-\left(x-y\right)\right)\lambda + \left(-\left(x+y\right)\right)\lambda\right)\right) + \left(-\left(x+y\right)\right)\left(-\left(x-y\right)\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}) \\
-&= \left(\lambda\lambda + \left(\left(-\left(x-y\right)\right) + \left(-\left(x+y\right)\right)\right)\lambda\right) + \left(-\left(x+y\right)\right)\left(-\left(x-y\right)\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: right distributivity, from the right-hand side to the left-hand side}) \\
-&= \left(\lambda\lambda + \left(\left(-1_{\mathbb{C}}\right)\left(x-y\right) + \left(-1_{\mathbb{C}}\right)\left(x+y\right)\right)\lambda\right) + \left(-\left(x+y\right)\right)\left(-\left(x-y\right)\right)
-   \quad (\because \blkref{multiply_by_minus_one}\ (z \to x-y\text{ and } z \to x+y\text{, at 2 places})) \\
-&= \left(\lambda\lambda + \left(\left(-1_{\mathbb{C}}\right)\left(\left(x-y\right) + \left(x+y\right)\right)\right)\lambda\right) + \left(-\left(x+y\right)\right)\left(-\left(x-y\right)\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: left distributivity, from the right-hand side to the left-hand side}) \\
-&= \left(\lambda\lambda + \left(-\left(\left(x-y\right) + \left(x+y\right)\right)\right)\lambda\right) + \left(-\left(x+y\right)\right)\left(-\left(x-y\right)\right)
-   \quad (\because \blkref{multiply_by_minus_one}\ (z \to (x-y)+(x+y))\text{ from the right-hand side to the left-hand side}) \\
-&= \left(\lambda\lambda + \left(-\left(\left(x+y\right) + \left(x-y\right)\right)\right)\lambda\right) + \left(-\left(x+y\right)\right)\left(-\left(x-y\right)\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: commutativity of addition}) \\
-&= \left(\lambda\lambda + \left(-\left(2_{\mathbb{C}}x\right)\right)\lambda\right) + \left(-\left(x+y\right)\right)\left(-\left(x-y\right)\right)
-   \quad (\because \blkref{sum_plus_difference_is_twice_first_in_cc}\ (a \to x,\ b \to y)) \\
-&= \left(\lambda\lambda + \left(-\left(\left(2_{\mathbb{C}}x\right)\lambda\right)\right)\right) + \left(-\left(x+y\right)\right)\left(-\left(x-y\right)\right)
-   \quad (\because \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to 2_{\mathbb{C}}x,\ w \to \lambda)) \\
-&= \left(\lambda\lambda - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(-\left(x+y\right)\right)\left(-\left(x-y\right)\right)
-   \quad (\because \blkref{def_complex_difference}\ (z \to \lambda\lambda,\ w \to (2_{\mathbb{C}}x)\lambda)\text{ from the right-hand side to the left-hand side}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(-\left(x+y\right)\right)\left(-\left(x-y\right)\right)
-   \quad (\because \blkref{square_of_complex_number_is_product}\ (z \to \lambda)\text{ from the right-hand side to the left-hand side}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(-\left(\left(x+y\right)\left(-\left(x-y\right)\right)\right)\right)
-   \quad (\because \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to x+y,\ w \to -(x-y))) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(-\left(-\left(\left(x+y\right)\left(x-y\right)\right)\right)\right)
-   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to x+y,\ w \to x-y)) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(x+y\right)\left(x-y\right)
-   \quad (\because \blkref{double_negation_in_cc}\ (z \to (x+y)(x-y))) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(x\left(x-y\right) + y\left(x-y\right)\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: right distributivity}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(x\left(x+\left(-y\right)\right) + y\left(x+\left(-y\right)\right)\right)
-   \quad (\because \blkref{def_complex_difference}\ (z \to x,\ w \to y)\text{ applied at 2 places}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(\left(xx + x\left(-y\right)\right) + \left(yx + y\left(-y\right)\right)\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: left distributivity, applied at 2 places}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(\left(xx + \left(-\left(xy\right)\right)\right) + \left(yx + \left(-\left(yy\right)\right)\right)\right)
-   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to x,\ w \to y\text{ and } z \to y,\ w \to y\text{, at 2 places})) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(\left(\left(xx + \left(-\left(xy\right)\right)\right) + yx\right) + \left(-\left(yy\right)\right)\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: associativity of addition, from the right-hand side to the left-hand side}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(\left(\left(xx - xy\right) + yx\right) - yy\right)
-   \quad (\because \blkref{def_complex_difference}\ (z \to xx,\ w \to xy\text{ and } z \to (xx - xy) + yx,\ w \to yy\text{, at 2 places})\text{ from the right-hand side to the left-hand side}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(\left(\left(x^2 - xy\right) + yx\right) - y^2\right)
-   \quad (\because \blkref{square_of_complex_number_is_product}\ (z \to x\text{ and } z \to y\text{, at 2 places})\text{ from the right-hand side to the left-hand side}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(\left(\left(x^2 - xy\right) + xy\right) - y^2\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(\left(\left(x^2 + \left(-\left(xy\right)\right)\right) + xy\right) - y^2\right)
-   \quad (\because \blkref{def_complex_difference}\ (z \to x^2,\ w \to xy)) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(\left(x^2 + \left(\left(-\left(xy\right)\right) + xy\right)\right) - y^2\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: associativity of addition}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(\left(x^2 + 0_{\mathbb{C}}\right) - y^2\right)
-   \quad (\because \blkref{negation_plus_self_is_zero_in_cc}\ (\text{the claim's } x \to xy)) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}x\right)\lambda\right) + \left(x^2 - y^2\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: additive identity})
-\end{aligned}`,
-      ),
-      paragraph([
-        math(String.raw`1_{\mathbb{C}}`),
-        " is the shorthand ",
-        math(String.raw`r_{\mathbb{C}}`),
-        " from ",
-        ref("inclusion_rr_to_cc"),
-        " with ",
-        math(String.raw`r = 1`),
-        " (the multiplicative identity of ",
-        ref("complex_numbers_form_a_field"),
-        "). Then",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\det\left(A(\theta) - \lambda I\right)
-&= \det\begin{pmatrix}
-     A(\theta)_{11} - (\lambda I)_{11} & A(\theta)_{12} - (\lambda I)_{12} \\
-     A(\theta)_{21} - (\lambda I)_{21} & A(\theta)_{22} - (\lambda I)_{22}
-   \end{pmatrix}
-   \quad (\because \blkref{def_matrix_difference}) \\
-&= \det\begin{pmatrix}
-     A(\theta)_{11} - \lambda I_{11} & A(\theta)_{12} - \lambda I_{12} \\
-     A(\theta)_{21} - \lambda I_{21} & A(\theta)_{22} - \lambda I_{22}
-   \end{pmatrix}
-   \quad (\because \blkref{def_matrix_scalar_multiple}) \\
-&= \det\begin{pmatrix}
-     A(\theta)_{11} - \lambda \delta_{11} & A(\theta)_{12} - \lambda \delta_{12} \\
-     A(\theta)_{21} - \lambda \delta_{21} & A(\theta)_{22} - \lambda \delta_{22}
-   \end{pmatrix}
-   \quad (\because \blkref{def_identity_matrix}) \\
-&= \det\begin{pmatrix}
-     A(\theta)_{11} - \lambda \cdot 1_{\mathbb{C}} & A(\theta)_{12} - \lambda \cdot 0_{\mathbb{C}} \\
-     A(\theta)_{21} - \lambda \cdot 0_{\mathbb{C}} & A(\theta)_{22} - \lambda \cdot 1_{\mathbb{C}}
-   \end{pmatrix}
-   \quad (\because \blkref{def_kronecker_delta}) \\
-&= \det\begin{pmatrix}
-     A(\theta)_{11} - \lambda & A(\theta)_{12} - \lambda \cdot 0_{\mathbb{C}} \\
-     A(\theta)_{21} - \lambda \cdot 0_{\mathbb{C}} & A(\theta)_{22} - \lambda
-   \end{pmatrix}
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: multiplicative identity }\lambda\cdot 1_{\mathbb{C}} = \lambda\text{, applied simultaneously to 2 entries}) \\
-&= \det\begin{pmatrix}
-     A(\theta)_{11} - \lambda & A(\theta)_{12} - 0_{\mathbb{C}} \\
-     A(\theta)_{21} - 0_{\mathbb{C}} & A(\theta)_{22} - \lambda
-   \end{pmatrix}
-   \quad (\because \blkref{complex_times_zero_is_zero}\ (z \to \lambda)\text{ applied simultaneously to 2 entries}) \\
-&= \det\begin{pmatrix}
-     A(\theta)_{11} - \lambda & A(\theta)_{12} + \left(-0_{\mathbb{C}}\right) \\
-     A(\theta)_{21} + \left(-0_{\mathbb{C}}\right) & A(\theta)_{22} - \lambda
-   \end{pmatrix}
-   \quad (\because \blkref{def_complex_difference}\ (z \to A(\theta)_{12},\ w \to 0_{\mathbb{C}}\text{ and }z \to A(\theta)_{21},\ w \to 0_{\mathbb{C}}\text{, applied simultaneously to the 2 entries})) \\
-&= \det\begin{pmatrix}
-     A(\theta)_{11} - \lambda & A(\theta)_{12} + \left(-1_{\mathbb{C}}\right)0_{\mathbb{C}} \\
-     A(\theta)_{21} + \left(-1_{\mathbb{C}}\right)0_{\mathbb{C}} & A(\theta)_{22} - \lambda
-   \end{pmatrix}
-   \quad (\because \blkref{multiply_by_minus_one}\ (z \to 0_{\mathbb{C}})\text{ applied simultaneously to 2 entries}) \\
-&= \det\begin{pmatrix}
-     A(\theta)_{11} - \lambda & A(\theta)_{12} + 0_{\mathbb{C}} \\
-     A(\theta)_{21} + 0_{\mathbb{C}} & A(\theta)_{22} - \lambda
-   \end{pmatrix}
-   \quad (\because \blkref{complex_times_zero_is_zero}\ (z \to -1_{\mathbb{C}})\text{ applied simultaneously to 2 entries}) \\
-&= \det\begin{pmatrix}
-     A(\theta)_{11} - \lambda & A(\theta)_{12} \\
-     A(\theta)_{21} & A(\theta)_{22} - \lambda
-   \end{pmatrix}
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: additive identity }z + 0_{\mathbb{C}} = z\ (z \to A(\theta)_{12}\text{ and }z \to A(\theta)_{21}\text{, applied simultaneously to the 2 entries})) \\
-&= \det\begin{pmatrix} g_1-\lambda & a \\ -b & g_1-\lambda\end{pmatrix}
-   \quad (\because \blkref{def_gamma1_gamma2_of_theta}) \\
-&= (g_1-\lambda)(g_1-\lambda) - a\cdot(-b)
-   \quad (\because \blkref{def_det_two_by_two}) \\
-&= (g_1-\lambda)(g_1-\lambda) + \left(-\left(a(-b)\right)\right)
-   \quad (\because \blkref{def_complex_difference}\ (z \to (g_1-\lambda)(g_1-\lambda),\ w \to a(-b))) \\
-&= (g_1-\lambda)(g_1-\lambda) + \left(-\left(-\left(ab\right)\right)\right)
-   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to a,\ w \to b)) \\
-&= (g_1-\lambda)(g_1-\lambda) + ab
-   \quad (\because \blkref{double_negation_in_cc}\ (z \to ab)) \\
-&= \left(g_1+(-\lambda)\right)\left(g_1+(-\lambda)\right) + ab
-   \quad (\because \blkref{def_complex_difference}\ (z \to g_1,\ w \to \lambda)\text{ applied at 2 places}) \\
-&= \left(g_1\left(g_1+(-\lambda)\right) + (-\lambda)\left(g_1+(-\lambda)\right)\right) + ab
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: right distributivity}) \\
-&= \left(\left(g_1g_1 + g_1(-\lambda)\right) + \left((-\lambda)g_1 + (-\lambda)(-\lambda)\right)\right) + ab
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: left distributivity, applied at 2 places}) \\
-&= \left(\left(g_1g_1 + \left(-\left(g_1\lambda\right)\right)\right) + \left((-\lambda)g_1 + (-\lambda)(-\lambda)\right)\right) + ab
-   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to g_1,\ w \to \lambda)) \\
-&= \left(\left(g_1g_1 + \left(-\left(g_1\lambda\right)\right)\right) + \left(\left(-\left(\lambda g_1\right)\right) + \left(-\left(\lambda(-\lambda)\right)\right)\right)\right) + ab
-   \quad (\because \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to \lambda,\ w \to g_1\text{ and } z \to \lambda,\ w \to -\lambda\text{, at 2 places})) \\
-&= \left(\left(g_1g_1 + \left(-\left(g_1\lambda\right)\right)\right) + \left(\left(-\left(\lambda g_1\right)\right) + \left(-\left(-\left(\lambda\lambda\right)\right)\right)\right)\right) + ab
-   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to \lambda,\ w \to \lambda)) \\
-&= \left(\left(g_1g_1 + \left(-\left(g_1\lambda\right)\right)\right) + \left(\left(-\left(\lambda g_1\right)\right) + \lambda\lambda\right)\right) + ab
-   \quad (\because \blkref{double_negation_in_cc}\ (z \to \lambda\lambda)) \\
-&= \left(\left(g_1g_1 + \left(-\left(g_1\lambda\right)\right)\right) + \left(\left(-\left(g_1\lambda\right)\right) + \lambda\lambda\right)\right) + ab
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}\ (\lambda g_1 = g_1\lambda)) \\
-&= \left(\left(\left(g_1g_1 + \left(-\left(g_1\lambda\right)\right)\right) + \left(-\left(g_1\lambda\right)\right)\right) + \lambda\lambda\right) + ab
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: associativity of addition, from the right-hand side to the left-hand side}) \\
-&= \left(\left(g_1g_1 + \left(\left(-\left(g_1\lambda\right)\right) + \left(-\left(g_1\lambda\right)\right)\right)\right) + \lambda\lambda\right) + ab
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: associativity of addition}) \\
-&= \left(\left(g_1g_1 + \left(\left(-1_{\mathbb{C}}\right)\left(g_1\lambda\right) + \left(-1_{\mathbb{C}}\right)\left(g_1\lambda\right)\right)\right) + \lambda\lambda\right) + ab
-   \quad (\because \blkref{multiply_by_minus_one}\ (z \to g_1\lambda)\text{ applied at 2 places}) \\
-&= \left(\left(g_1g_1 + \left(-1_{\mathbb{C}}\right)\left(g_1\lambda + g_1\lambda\right)\right) + \lambda\lambda\right) + ab
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: left distributivity, from the right-hand side to the left-hand side}) \\
-&= \left(\left(g_1g_1 + \left(-1_{\mathbb{C}}\right)\left(1_{\mathbb{C}}\left(g_1\lambda\right) + 1_{\mathbb{C}}\left(g_1\lambda\right)\right)\right) + \lambda\lambda\right) + ab
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: multiplicative identity, applied at 2 places from the right-hand side to the left-hand side}) \\
-&= \left(\left(g_1g_1 + \left(-1_{\mathbb{C}}\right)\left(\left(1_{\mathbb{C}} + 1_{\mathbb{C}}\right)\left(g_1\lambda\right)\right)\right) + \lambda\lambda\right) + ab
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: right distributivity, from the right-hand side to the left-hand side}) \\
-&= \left(\left(g_1g_1 + \left(-1_{\mathbb{C}}\right)\left(2_{\mathbb{C}}\left(g_1\lambda\right)\right)\right) + \lambda\lambda\right) + ab
-   \quad (\because \blkref{one_plus_one_is_two_in_cc}) \\
-&= \left(\left(g_1g_1 + \left(-1_{\mathbb{C}}\right)\left(\left(2_{\mathbb{C}}g_1\right)\lambda\right)\right) + \lambda\lambda\right) + ab
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: associativity of multiplication, from the right-hand side to the left-hand side}) \\
-&= \left(\left(g_1g_1 + \left(-\left(\left(2_{\mathbb{C}}g_1\right)\lambda\right)\right)\right) + \lambda\lambda\right) + ab
-   \quad (\because \blkref{multiply_by_minus_one}\ (z \to (2_{\mathbb{C}}g_1)\lambda)\text{ from the right-hand side to the left-hand side}) \\
-&= \left(\lambda\lambda + \left(g_1g_1 + \left(-\left(\left(2_{\mathbb{C}}g_1\right)\lambda\right)\right)\right)\right) + ab
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: commutativity of addition}) \\
-&= \left(\lambda\lambda + \left(\left(-\left(\left(2_{\mathbb{C}}g_1\right)\lambda\right)\right) + g_1g_1\right)\right) + ab
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: commutativity of addition}) \\
-&= \left(\left(\lambda\lambda + \left(-\left(\left(2_{\mathbb{C}}g_1\right)\lambda\right)\right)\right) + g_1g_1\right) + ab
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: associativity of addition, from the right-hand side to the left-hand side}) \\
-&= \left(\lambda\lambda + \left(-\left(\left(2_{\mathbb{C}}g_1\right)\lambda\right)\right)\right) + \left(g_1g_1 + ab\right)
-   \quad (\because \blkref{complex_numbers_form_a_field}\text{: associativity of addition}) \\
-&= \left(\lambda\lambda - \left(2_{\mathbb{C}}g_1\right)\lambda\right) + \left(g_1g_1 + ab\right)
-   \quad (\because \blkref{def_complex_difference}\ (z \to \lambda\lambda,\ w \to (2_{\mathbb{C}}g_1)\lambda)\text{ from the right-hand side to the left-hand side}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}g_1\right)\lambda\right) + \left(g_1^2 + ab\right)
-   \quad (\because \blkref{square_of_complex_number_is_product}\ (z \to \lambda\text{ and } z \to g_1\text{, at 2 places})\text{ from the right-hand side to the left-hand side}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}g_1\right)\lambda\right) + \left(g_1^2 + \left(-r^2\right)_{\mathbb{C}}\right)
-   \quad (\because \blkref{relation_of_gamma_2_theta_tilde}\ (2)\ (ab = (-|a|^2)_{\mathbb{C}},\ r = |a|)) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}g_1\right)\lambda\right) + \left(g_1^2 + \left((-1)\,r^2\right)_{\mathbb{C}}\right)
-   \quad (\because \mathbb{R}\ \text{satisfies}\ (-1)x = -x\ \text{(}\mathbb{R}\ \text{is a field }\blkref{set_and_algebra_notation}\text{)}\text{, with}\ x \to r^2\ \text{from the right-hand side to the left-hand side}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}g_1\right)\lambda\right) + \left(g_1^2 + (-1)_{\mathbb{C}}\left(r^2\right)_{\mathbb{C}}\right)
-   \quad (\because \blkref{real_inclusion_preserves_product}\ (a \to -1,\ b \to r^2)\ \text{from the right-hand side to the left-hand side}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}g_1\right)\lambda\right) + \left(g_1^2 + \left(-1_{\mathbb{C}}\right)\left(r^2\right)_{\mathbb{C}}\right)
-   \quad (\because \blkref{inclusion_rr_to_cc}\ \text{, namely}\ -1_{\mathbb{C}} = \iota_{\mathbb{R}\to\mathbb{C}}(-1) = (-1)_{\mathbb{C}}\ \text{, from the right-hand side to the left-hand side}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}g_1\right)\lambda\right) + \left(g_1^2 + \left(-1_{\mathbb{C}}\right)\left(r_{\mathbb{C}}\right)^2\right)
-   \quad (\because \blkref{real_inclusion_preserves_power}\ (r \to r,\ m \to 2)) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}g_1\right)\lambda\right) + \left(g_1^2 + \left(-\left(r_{\mathbb{C}}\right)^2\right)\right)
-   \quad (\because \blkref{multiply_by_minus_one}\ (z \to (r_{\mathbb{C}})^2)\ \text{from the right-hand side to the left-hand side}) \\
-&= \left(\lambda^2 - \left(2_{\mathbb{C}}g_1\right)\lambda\right) + \left(g_1^2 - \left(r_{\mathbb{C}}\right)^2\right)
-   \quad (\because \blkref{def_complex_difference}\ (z \to g_1^2,\ w \to (r_{\mathbb{C}})^2)\ \text{from the right-hand side to the left-hand side}) \\
-&= (\lambda - (g_1+r))(\lambda - (g_1-r))
-   \quad (\because \text{the factorization identity of the preparation}\ (x \to (g_1)_{\mathbb{C}},\ y \to r_{\mathbb{C}})\text{ from the right-hand side to the left-hand side})
-\end{aligned}`,
-      ),
-      paragraph([
-        "holds. Since ",
-        math(String.raw`\mathbb{C}`),
-        " is a field (",
-        ref("complex_numbers_form_a_field"),
-        ") and hence has no zero divisors, this product is ",
-        math(String.raw`0`),
-        " only when ",
-        math(String.raw`\lambda = g_1 \pm r`),
-        ". By ",
-        math(String.raw`\sqrt{-ab} = r`),
-        " in ",
-        ref("relation_of_gamma_2_theta_tilde"),
-        " (4), these agree with ",
-        math(String.raw`\lambda_{\pm,\mu}`),
-        " in the statement. Since ",
-        math(String.raw`r > 0`),
-        ", ",
-        math(String.raw`\lambda_{+,\mu} - \lambda_{-,\mu} = 2r \neq 0`),
-        ".",
-      ]),
-      paragraph([
-        "Step 2 (",
-        math(String.raw`v_{\pm,\mu}`),
-        " are eigenvectors). By ",
-        ref("relation_of_gamma_2_theta_tilde"),
-        " (5), ",
-        math(String.raw`\pm i\sqrt{ab} = \pm i\cdot ir = \mp r`),
-        ", so the two expressions in the statement agree. Taking ",
+        "Taking ",
         math(String.raw`c = 1`),
+        " in the second expression of ",
+        ref("def_v_pm_theta_tilde"),
         " and substituting ",
         math(String.raw`v_\pm := (\mp r,\ b)^{\mathsf{T}}`),
         ", by ",
@@ -4338,7 +4084,7 @@ s_1c_2
 &= \left(g_1 \pm r\right)\left(\mp r\right)
    \quad (\because \text{distributivity}\ (\left(g_1 \pm r\right)\left(\mp r\right) = \mp g_1 r - r^2)) \\
 &= \lambda_{\pm,\mu}\,\left(v_\pm\right)_1
-   \quad (\because \lambda_{\pm,\mu} = g_1 \pm r,\ \left(v_\pm\right)_1 = \mp r)
+   \quad (\because \blkref{def_lambda_pm_theta_tilde}\ (\lambda_{\pm,\mu} = g_1 \pm r),\ \left(v_\pm\right)_1 = \mp r)
 \end{aligned}`,
       ),
       paragraph(["The second entry is"]),
@@ -4356,7 +4102,7 @@ s_1c_2
 &= \left(g_1 \pm r\right)b
    \quad (\because \mathbb{C}\text{: commutativity of addition (for the lower sign we write } g_1 + (-r) = g_1 - r \text{)}) \\
 &= \lambda_{\pm,\mu}\,\left(v_\pm\right)_2
-   \quad (\because \lambda_{\pm,\mu} = g_1 \pm r,\ \left(v_\pm\right)_2 = b)
+   \quad (\because \blkref{def_lambda_pm_theta_tilde}\ (\lambda_{\pm,\mu} = g_1 \pm r),\ \left(v_\pm\right)_2 = b)
 \end{aligned}`,
       ),
       paragraph([
@@ -4450,6 +4196,157 @@ A(\theta)(cv)
           "係数の 2_ℂ g_1 λ を準備の恒等式の (2_ℂ x)λ と同じく (2_ℂ g_1)λ と書き、1_ℂ の読みを鎖の前に書いた。式の両端と主張は不変。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: Step 1 の det(A(θ) − λI) の鎖の「(g_1^2 + ab) = (g_1^2 − r^2)（∵ relation_of_gamma_2_theta_tilde (ab = −r^2)）」1 行が、(2) の代入・実数の符号反転の像への読み替え・差の定義を束ねていたので、relation_of_gamma_2_theta_tilde (2)（ab = (−|a|^2)_ℂ）、ℝ で (−1)x = −x、real_inclusion_preserves_product、inclusion_rr_to_cc の −1_ℂ = (−1)_ℂ、real_inclusion_preserves_power（m → 2）、multiply_by_minus_one、def_complex_difference を 1 行に 1 つずつ当てる 7 行に割った（新しい主張なし。式の両端と主張は不変）。",
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: 固有ベクトルの第 1・第 2 成分の鎖の後に置いていた、引いたブロックを挙げる段落 2 個を削った。各行は既に \\blkref で根拠を引いており、段落は重複だった（docs/context/証明の書き方.md の「証明の末尾に参照の一覧を置かない」）。式・鎖の両端・段数は不変。",
+        "2026-12-13: 主張の中の λ_{±,μ}・v_{±,μ} の := を、ほかのブロック（det_A_theta_tilde・lambda_eq_exp_gamma_theta_tilde・diagonalization_check_P_D）が使うので定義のブロック def_lambda_pm_theta_tilde・def_v_pm_theta_tilde へ移し、主張を v_{±,μ} が λ_{±,μ} に属する固有ベクトルであることだけにした。「固有値はこの 2 つに限り λ_{+,μ} ≠ λ_{-,μ}」の項とその証明（Step 1）はどのブロックも使わないので、参照用ノートへ移した（ゴール台帳の本文の段のルール「本文に置くもの」）。主張の末尾の「γ_2(θ̃_μ) ≠ 0 なので場合分けは要らない」は根拠でない引用なのでノートへ移した。Step 2 の λ_{±,μ} = g_1 ± r の行は定義を引く形にした。",
+      ],
+    },
+  },
+  {
+    id: "Athetatilde_definition_check_P_mu",
+    kind: "definition",
+    title: { tex: String.raw`\check{P}_\mu\ \text{(definition)}` },
+    labels: ["def_check_P_mu"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        ", ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        ", and ",
+        math(String.raw`\mu \in \check{\mathcal{M}}`),
+        " (",
+        ref("def_check_index_set"),
+        "). Using ",
+        math(String.raw`\gamma_2`),
+        " of ",
+        ref("def_gamma1_gamma2_of_theta"),
+        " and ",
+        math(String.raw`\tilde\theta_\mu \in \mathbb{R}`),
+        " of ",
+        ref("def_theta_tilde"),
+        ", define",
+      ]),
+      displayMath(
+        String.raw`\check{P}_\mu
+:= \begin{pmatrix}
+\dfrac{-\left|\gamma_2(\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\mu)}
+& \dfrac{+\left|\gamma_2(\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\mu)} \\[8pt]
+\dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
+\end{pmatrix}
+\ \in\ \mathrm{Mat}(2,\mathbb{C})`,
+      ),
+      paragraph([
+        "The fractions in the entries are the quotients ",
+        math(String.raw`z/w = z\,w^{-1}`),
+        " of ",
+        ref("def_complex_quotient"),
+        ". The denominators ",
+        math(String.raw`2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\mu)`),
+        " and ",
+        math(String.raw`2\sqrt{M_{\mathrm{col}}}`),
+        " are ",
+        math(String.raw`\bigl(2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}\bigr)\,\gamma_2(-\tilde\theta_\mu)`),
+        " and ",
+        math(String.raw`2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}`),
+        " (",
+        math(String.raw`\sqrt{M_{\mathrm{col}}} \in \mathbb{R}`),
+        " is the square root in the sense of ",
+        ref("definition_of_sqrt_r_positive"),
+        " (",
+        ref("sqrt_nonnegative_existence_uniqueness"),
+        "), of ",
+        math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}(M_{\mathrm{col}}) \in \mathbb{R}_{\geq 0}`),
+        " (",
+        ref("inclusion_zz_to_rr"),
+        "; by ",
+        ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
+        ", it is ",
+        math(String.raw`\geq 1`),
+        "), ",
+        math(String.raw`x_{\mathbb{C}}`),
+        " is the shorthand from ",
+        ref("inclusion_rr_to_cc"),
+        ", and ",
+        math(String.raw`2_{\mathbb{C}} = (2_{\mathbb{R}})_{\mathbb{C}}`),
+        "), and the numerators ",
+        math(String.raw`-\left|\gamma_2(\tilde\theta_\mu)\right|`),
+        ", ",
+        math(String.raw`+\left|\gamma_2(\tilde\theta_\mu)\right|`),
+        ", and ",
+        math(String.raw`1`),
+        " are ",
+        math(String.raw`-\left(\left|\gamma_2(\tilde\theta_\mu)\right|_{\mathbb{C}}\right)`),
+        " (",
+        ref("multiply_by_minus_one"),
+        "), ",
+        math(String.raw`\left|\gamma_2(\tilde\theta_\mu)\right|_{\mathbb{C}}`),
+        ", and ",
+        math(String.raw`1_{\mathbb{C}}`),
+        ".",
+      ]),
+      paragraph([
+        "The denominators belong to ",
+        math(String.raw`\mathbb{C}^{\times}`),
+        ", so the quotients are defined. Indeed, by ",
+        ref("gamma_2_theta_tilde_nonzero"),
+        " and ",
+        ref("relation_of_gamma_2_theta_tilde"),
+        ", ",
+        math(String.raw`\gamma_2(-\tilde\theta_\mu) \neq 0_{\mathbb{C}}`),
+        "; by ",
+        ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
+        " and ",
+        ref("sqrt_of_positive_real_is_positive"),
+        ", ",
+        math(String.raw`\sqrt{M_{\mathrm{col}}} > 0`),
+        ", so ",
+        math(String.raw`(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}} \neq 0_{\mathbb{C}}`),
+        "; and ",
+        math(String.raw`2_{\mathbb{C}} \neq 0_{\mathbb{C}}`),
+        " (",
+        ref("inclusion_rr_to_cc"),
+        "). Hence, as products in the group of ",
+        ref("multiplicative_group_of_cc"),
+        ", both denominators are elements of ",
+        math(String.raw`\mathbb{C}^{\times}`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 diagonalization_check_P_D の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+      ],
+    },
+  },
+  {
+    id: "Athetatilde_definition_check_D_mu",
+    kind: "definition",
+    title: { tex: String.raw`\check{D}_\mu\ \text{(definition)}` },
+    labels: ["def_check_D_mu"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
+        ", ",
+        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
+        ", and ",
+        math(String.raw`\mu \in \check{\mathcal{M}}`),
+        " (",
+        ref("def_check_index_set"),
+        "). Using ",
+        math(String.raw`\lambda_{\pm,\mu}`),
+        " of ",
+        ref("def_lambda_pm_theta_tilde"),
+        ", define as follows.",
+      ]),
+      displayMath(
+        String.raw`\check{D}_\mu := \begin{pmatrix} \lambda_{+,\mu} & 0 \\ 0 & \lambda_{-,\mu}\end{pmatrix}`,
+      ),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 主張 diagonalization_check_P_D の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
       ],
     },
   },
@@ -4470,21 +4367,19 @@ A(\theta)(cv)
         ", and ",
         math(String.raw`\mu \in \check{\mathcal{M}}`), " (", ref("def_check_index_set"), ")",
         ", we choose the arbitrary constant of ",
-        ref("eigenvector_of_A_theta_tilde"),
+        ref("def_v_pm_theta_tilde"),
         " to be ",
         math(String.raw`c = \dfrac{1}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\mu)}`),
-        " and set",
+        ", and consider ",
+        math(String.raw`\check{P}_\mu`),
+        " of ",
+        ref("def_check_P_mu"),
+        " and ",
+        math(String.raw`\check{D}_\mu`),
+        " of ",
+        ref("def_check_D_mu"),
+        ".",
       ]),
-      displayMath(
-        String.raw`\check{P}_\mu
-:= \begin{pmatrix}
-\dfrac{-\left|\gamma_2(\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\mu)}
-& \dfrac{+\left|\gamma_2(\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\mu)} \\[8pt]
-\dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
-\end{pmatrix},
-\qquad
-\check{D}_\mu := \begin{pmatrix} \lambda_{+,\mu} & 0 \\ 0 & \lambda_{-,\mu}\end{pmatrix}`,
-      ),
       paragraph([
         "The fractions in ",
         math(String.raw`c`),
@@ -4583,20 +4478,18 @@ A(\tilde\theta_\mu) = \check{P}_\mu\,\check{D}_\mu\,\check{P}_\mu^{-1}`,
         " (the same reading as ",
         math(String.raw`BAB^{-1}`),
         " in ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         ").",
       ]),
     ],
     proof: [
       paragraph([
-        "We use the notation ",
+        "We use the shorthand ",
         math(String.raw`a := \gamma_2(\tilde\theta_\mu)`),
         ", ",
         math(String.raw`b := \gamma_2(-\tilde\theta_\mu)`),
         ", and ",
         math(String.raw`r := |a|`),
-        " of ",
-        ref("eigenvector_of_A_theta_tilde"),
         " (the numerators ",
         math(String.raw`\mp r`),
         " in the entries of ",
@@ -4703,7 +4596,7 @@ c
         " in ",
         math(String.raw`v_{\pm,\mu} = c(\mp r,\ b)^{\mathsf{T}}`),
         " of ",
-        ref("eigenvector_of_A_theta_tilde"),
+        ref("def_v_pm_theta_tilde"),
         " is ",
         math(String.raw`\mp r_{\mathbb{C}}`),
         " (",
@@ -4784,6 +4677,8 @@ c\,b
         math(String.raw`v_{+,\mu}, v_{-,\mu}`),
         " agree with the first and second columns of ",
         math(String.raw`\check{P}_\mu`),
+        " of ",
+        ref("def_check_P_mu"),
         ", respectively. That is, in the notation of ",
         ref("mat_columnwise"),
         " for a matrix formed by arranging columns, ",
@@ -4792,6 +4687,8 @@ c\,b
         math(String.raw`(j,k)`),
         " entries of both sides agree by the two chains above). Also, ",
         math(String.raw`\check{D}_\mu`),
+        " of ",
+        ref("def_check_D_mu"),
         " is a diagonal matrix (",
         ref("def_diagonal_matrix"),
         "; its off-diagonal entries are ",
@@ -4822,7 +4719,7 @@ A(\tilde\theta_\mu)\,\check{P}_\mu
 &= \left[\,\lambda_{+,\mu}v_{+,\mu}\ \ \lambda_{-,\mu}v_{-,\mu}\,\right]
    &&(\because\ \blkref{eigenvector_of_A_theta_tilde}\ \text{applied simultaneously to the 2 columns})\\
 &= \left[\,(\check{D}_\mu)_{11}\,v_{+,\mu}\ \ (\check{D}_\mu)_{22}\,v_{-,\mu}\,\right]
-   &&(\because\ \check{D}_\mu\ \text{: definition (statement), from the right-hand side to the left-hand side, applied simultaneously at 2 places})\\
+   &&(\because\ \blkref{def_check_D_mu}\ \text{from the right-hand side to the left-hand side, applied simultaneously at 2 places})\\
 &= \left[\,v_{+,\mu}\ \ v_{-,\mu}\,\right]\check{D}_\mu
    &&\bigl(\because\ \blkref{column_matrix_times_diagonal_matrix_scales_columns}\ (n, p \to 2,\ b_1 \to v_{+,\mu},\ b_2 \to v_{-,\mu},\ D \to \check{D}_\mu)\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= \check{P}_\mu\,\check{D}_\mu
@@ -5123,7 +5020,7 @@ A(\tilde\theta_\mu)
     id: "Athetatilde_006_claim_det_A",
     kind: "claim",
     origin: { path: "structured-latex/content/015_A_theta_tilde_diagonalization.ts", ordinal: 8 },
-    title: { tex: String.raw`\det A(\tilde\theta_\mu) = 1` },
+    title: { tex: String.raw`\gamma_1(\tilde\theta_\mu)^2 = 1 + \left|\gamma_2(\tilde\theta_\mu)\right|^2` },
     labels: ["det_A_theta_tilde"],
     lean: ["Ising2D.det_AMat_thetaTilde_eq_one", "Ising2D.gamma1_sq_add_gamma2_mul_thetaTilde", "Ising2D.lambda_mul_lambda_thetaTilde", "Ising2D.gamma1R_sq_thetaTilde", "Ising2D.det_AMat_eq_gamma1_sq_add", "Ising2D.gamma1_sq_add_gamma2_mul_chain_first_half", "Ising2D.gamma1_sq_add_gamma2_mul_chain_second_half", "Ising2D.gamma2_a0_form", "Ising2D.gamma2_neg_a0_form", "Ising2D.gamma2_mul_gamma2_neg_sin_form", "Ising2D.exp_I_mul_exp_neg_I_mul", "Ising2D.complex_neg_neg_chain", "Ising2D.complex_I_mul_I_chain", "Ising2D.complex_sub_I_mul_mul_add_I_mul", "Ising2D.complex_sub_sq_chain", "Ising2D.complex_cos_add_I_mul_sin_chain", "Ising2D.cos_sq_add_sin_sq_complex_chain"],
     statement: [
@@ -5137,32 +5034,6 @@ A(\tilde\theta_\mu)
         ", and ",
         math(String.raw`\mu \in \check{\mathcal{M}}`), " (", ref("def_check_index_set"), ")",
         ",",
-      ]),
-      displayMath(
-        String.raw`\det A(\tilde\theta_\mu) = 1,
-\qquad
-\gamma_1(\tilde\theta_\mu)^2 + \gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu) = 1,
-\qquad
-\lambda_{+,\mu}\,\lambda_{-,\mu} = 1`,
-      ),
-      paragraph([
-        "hold (the first and second equalities are equalities in ",
-        math(String.raw`\mathbb{C}`),
-        ", where the real numbers ",
-        math(String.raw`\gamma_1(\tilde\theta_\mu)`),
-        " and ",
-        math(String.raw`1`),
-        " are read as their images under ",
-        ref("inclusion_rr_to_cc"),
-        "; since ",
-        math(String.raw`\lambda_{\pm,\mu} \in \mathbb{R}`),
-        " (",
-        ref("eigenvector_of_A_theta_tilde"),
-        "), the third equality is an equality in ",
-        math(String.raw`\mathbb{R}`),
-        "). In particular, combined with ",
-        ref("relation_of_gamma_2_theta_tilde"),
-        " (2),",
       ]),
       displayMath(
         String.raw`\gamma_1(\tilde\theta_\mu)^2 = 1 + \left|\gamma_2(\tilde\theta_\mu)\right|^2`,
@@ -5588,9 +5459,11 @@ c_2s_2^*
 &&(\because\ \blkref{duality_c2_star_eq_s2_star_c2})
 \end{aligned}`),
       paragraph([
-        "The second equality follows from the left-hand side of the claim as below (an equality in ",
+        "Fourth, we show the equality ",
+        math(String.raw`\gamma_1(\theta)^2 + \gamma_2(\theta)\gamma_2(-\theta) = 1`),
+        " in ",
         math(String.raw`\mathbb{C}`),
-        ").",
+        ", starting from its left-hand side as below.",
       ]),
       displayMath(String.raw`\begin{aligned}
 &\gamma_1(\theta)^2 + \gamma_2(\theta)\gamma_2(-\theta) \\
@@ -5748,115 +5621,7 @@ c_2s_2^*
 &\quad= 1
 &&(\because\ \text{the above}\ (c_2^*)^2 - (s_2^*)^2 = 1)
 \end{aligned}`),
-      paragraph(["The first equality follows from the left-hand side of the claim as below."]),
-      displayMath(String.raw`\begin{aligned}
-\det A(\theta)
-&= \det\begin{pmatrix}
-   \gamma_1(\theta) & \gamma_2(\theta) \\
-   -\gamma_2(-\theta) & \gamma_1(\theta)
-   \end{pmatrix}
-&&(\because\ \blkref{def_gamma1_gamma2_of_theta})\\
-&= \gamma_1(\theta)\gamma_1(\theta) - \gamma_2(\theta)\bigl(-\gamma_2(-\theta)\bigr)
-&&(\because\ \blkref{def_det_two_by_two})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \Bigl(-\bigl(\gamma_2(\theta)(-\gamma_2(-\theta))\bigr)\Bigr)
-&&(\because\ \blkref{def_complex_difference})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + (-1_{\mathbb{C}})\Bigl(\gamma_2(\theta)\bigl((-1_{\mathbb{C}})\gamma_2(-\theta)\bigr)\Bigr)
-&&(\because\ \blkref{multiply_by_minus_one}\ \text{applied at 2 places})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \bigl((-1_{\mathbb{C}})(-1_{\mathbb{C}})\bigr)\bigl(\gamma_2(\theta)\gamma_2(-\theta)\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity and commutativity of multiplication})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + 1_{\mathbb{C}}\bigl(\gamma_2(\theta)\gamma_2(-\theta)\bigr)
-&&(\because\ \blkref{minus_one_times_minus_one_is_one_in_cc})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \gamma_2(\theta)\gamma_2(-\theta)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity})\\
-&= \gamma_1(\theta)^2 + \gamma_2(\theta)\gamma_2(-\theta)
-&&(\because\ \blkref{square_of_complex_number_is_product}\ \text{in the form}\ z^2 = zz\ \text{from the right-hand side to the left-hand side})\\
-&= 1
-&&(\because\ \text{the chain above for the second equality})
-\end{aligned}`),
-      paragraph([
-        "The third equality. By ",
-        ref("eigenvector_of_A_theta_tilde"),
-        ", ",
-        math(String.raw`\lambda_{\pm,\mu} = \gamma_1(\theta) \pm r \in \mathbb{R}`),
-        ", and by ",
-        ref("relation_of_gamma_2_theta_tilde"),
-        " (2), ",
-        math(String.raw`\gamma_2(\theta)\gamma_2(-\theta) = (-r^2)_{\mathbb{C}}`),
-        ". First, in ",
-        math(String.raw`\mathbb{C}`),
-        ",",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-(\lambda_{+,\mu}\lambda_{-,\mu})_{\mathbb{C}}
-&= (\lambda_{+,\mu})_{\mathbb{C}}\,(\lambda_{-,\mu})_{\mathbb{C}}
-&&(\because\ \blkref{real_inclusion_preserves_product}\ \text{from the right-hand side to the left-hand side})\\
-&= \bigl(\gamma_1(\theta) + r\bigr)_{\mathbb{C}}\,\bigl(\gamma_1(\theta) - r\bigr)_{\mathbb{C}}
-&&(\because\ \blkref{eigenvector_of_A_theta_tilde})\\
-&= \bigl(\gamma_1(\theta)_{\mathbb{C}} + r_{\mathbb{C}}\bigr)\bigl(\gamma_1(\theta) - r\bigr)_{\mathbb{C}}
-&&\bigl(\because\ \blkref{real_inclusion_preserves_sum}\ (a \to \gamma_1(\theta),\ b \to r)\ \text{from the right-hand side to the left-hand side}\bigr)\\
-&= \bigl(\gamma_1(\theta) + r\bigr)\bigl(\gamma_1(\theta) - r\bigr)
-&&\bigl(\because\ \blkref{real_inclusion_preserves_difference}\ (y \to \gamma_1(\theta),\ z \to r)\ \text{from the right-hand side to the left-hand side. From this line on, we omit the symbol for the image of}\ \gamma_1(\theta)\ \text{, and omit the symbol for the image of}\ r\ \text{until the line just before the one where it is written back}\bigr)\\
-&= \bigl(\gamma_1(\theta) + r\bigr)\bigl(\gamma_1(\theta) + (-r)\bigr)
-&&(\because\ \blkref{def_complex_difference})\\
-&= \bigl(\gamma_1(\theta) + r\bigr)\gamma_1(\theta) + \bigl(\gamma_1(\theta) + r\bigr)(-r)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: distributivity (applied to the outer product)})\\
-&= \bigl(\gamma_1(\theta)\gamma_1(\theta) + r\gamma_1(\theta)\bigr) + \bigl(\gamma_1(\theta)(-r) + r(-r)\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: distributivity, applied at 2 places (to the inner products)})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \Bigl(r\gamma_1(\theta) + \bigl(\gamma_1(\theta)(-r) + r(-r)\bigr)\Bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of addition})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \Bigl(\bigl(r\gamma_1(\theta) + \gamma_1(\theta)(-r)\bigr) + r(-r)\Bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of addition, from the right-hand side to the left-hand side})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \Bigl(\bigl(r\gamma_1(\theta) + \gamma_1(\theta)\bigl((-1_{\mathbb{C}})r\bigr)\bigr) + r\bigl((-1_{\mathbb{C}})r\bigr)\Bigr)
-&&(\because\ \blkref{multiply_by_minus_one}\ \text{applied at 2 places})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \Bigl(\bigl(r\gamma_1(\theta) + (-1_{\mathbb{C}})\bigl(r\gamma_1(\theta)\bigr)\bigr) + (-1_{\mathbb{C}})(rr)\Bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity and commutativity of multiplication})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \Bigl(\Bigl(r\gamma_1(\theta) + \bigl(-\bigl(r\gamma_1(\theta)\bigr)\bigr)\Bigr) + \bigl(-(rr)\bigr)\Bigr)
-&&(\because\ \blkref{multiply_by_minus_one}\ \text{applied at 2 places, from the right-hand side to the left-hand side})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \bigl(0_{\mathbb{C}} + (-(rr))\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: additive inverse})\\
-&= \bigl(\gamma_1(\theta)\gamma_1(\theta) + 0_{\mathbb{C}}\bigr) + \bigl(-(rr)\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of addition, from the right-hand side to the left-hand side})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \bigl(-(rr)\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: zero element})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \Bigl(-\bigl((rr)_{\mathbb{C}}\bigr)\Bigr)
-&&(\because\ \blkref{real_inclusion_preserves_product}\ \text{. From this line on, we write back the symbol for the image of}\ r\ \text{})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \Bigl(-\bigl((r^2)_{\mathbb{C}}\bigr)\Bigr)
-&&(\because\ \blkref{square_of_real_number_is_product}\ \text{from the right-hand side to the left-hand side})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + (-1_{\mathbb{C}})(r^2)_{\mathbb{C}}
-&&(\because\ \blkref{multiply_by_minus_one})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \bigl((-1)r^2\bigr)_{\mathbb{C}}
-&&(\because\ \blkref{real_inclusion_preserves_product}\ \text{(}-1_{\mathbb{C}}\ \text{is shorthand for}\ (-1)_{\mathbb{C}}\text{)})\\
-&= \gamma_1(\theta)\gamma_1(\theta) + \bigl(-r^2\bigr)_{\mathbb{C}}
-&&(\because\ \mathbb{R}\ \text{: arithmetic operations}\ (-1)x = -x)\\
-&= \gamma_1(\theta)^2 + \bigl(-r^2\bigr)_{\mathbb{C}}
-&&(\because\ \blkref{square_of_complex_number_is_product}\ \text{in the form}\ z^2 = zz\ \text{from the right-hand side to the left-hand side})\\
-&= \gamma_1(\theta)^2 + \gamma_2(\theta)\gamma_2(-\theta)
-&&(\because\ \blkref{relation_of_gamma_2_theta_tilde}\ (2)\ \text{from the right-hand side to the left-hand side})\\
-&= 1_{\mathbb{C}}
-&&(\because\ \text{the chain above for the second equality})
-\end{aligned}`),
-      paragraph(["and reading this as a pair of real numbers, we get"]),
-      displayMath(String.raw`\begin{aligned}
-(\lambda_{+,\mu}\lambda_{-,\mu},\ 0)
-&= (\lambda_{+,\mu}\lambda_{-,\mu})_{\mathbb{C}}
-&&(\because\ \blkref{inclusion_rr_to_cc})\\
-&= 1_{\mathbb{C}}
-&&(\because\ \text{the preceding chain})\\
-&= (1,\ 0)
-&&(\because\ \blkref{inclusion_rr_to_cc})
-\end{aligned}`),
-      paragraph([
-        "Since, in ",
-        ref("definition_of_cc"),
-        ", elements of the underlying set ",
-        math(String.raw`\mathbb{R}^2`),
-        " are equal if and only if all their components are equal, comparing the first components gives ",
-        math(String.raw`\lambda_{+,\mu}\lambda_{-,\mu} = 1`),
-        " (an equality in ",
-        math(String.raw`\mathbb{R}`),
-        ").",
-      ]),
-      paragraph(["The last equality. First, in ", math(String.raw`\mathbb{C}`), ","]),
+      paragraph(["The equality of the claim. First, in ", math(String.raw`\mathbb{C}`), ","]),
       displayMath(String.raw`\begin{aligned}
 \bigl(\gamma_1(\theta)^2\bigr)_{\mathbb{C}}
 &= \bigl(\gamma_1(\theta)\gamma_1(\theta)\bigr)_{\mathbb{C}}
@@ -5878,14 +5643,26 @@ c_2s_2^*
 &= \bigl(\gamma_1(\theta)^2 + \gamma_2(\theta)\gamma_2(-\theta)\bigr) + (r^2)_{\mathbb{C}}
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of addition, from the right-hand side to the left-hand side})\\
 &= 1_{\mathbb{C}} + (r^2)_{\mathbb{C}}
-&&(\because\ \text{the chain above for the second equality})\\
+&&(\because\ \text{the equality shown in the fourth step})\\
 &= \bigl(1 + r^2\bigr)_{\mathbb{C}}
 &&\bigl(\because\ \blkref{real_inclusion_preserves_sum}\ (a \to 1,\ b \to r^2)\text{; }1_{\mathbb{C}}\ \text{is the shorthand from}\ \blkref{inclusion_rr_to_cc}\ \text{for}\ (1)_{\mathbb{C}}\bigr)
 \end{aligned}`),
+      paragraph(["and reading this as a pair of real numbers, we get"]),
+      displayMath(String.raw`\begin{aligned}
+\bigl(\gamma_1(\theta)^2,\ 0\bigr)
+&= \bigl(\gamma_1(\theta)^2\bigr)_{\mathbb{C}}
+&&(\because\ \blkref{inclusion_rr_to_cc})\\
+&= \bigl(1 + r^2\bigr)_{\mathbb{C}}
+&&(\because\ \text{the preceding chain})\\
+&= \bigl(1 + r^2,\ 0\bigr)
+&&(\because\ \blkref{inclusion_rr_to_cc})
+\end{aligned}`),
       paragraph([
-        "and, as for the third equality, comparing the first components of the pairs in ",
-        ref("inclusion_rr_to_cc"),
-        " gives ",
+        "Since, in ",
+        ref("definition_of_cc"),
+        ", elements of the underlying set ",
+        math(String.raw`\mathbb{R}^2`),
+        " are equal if and only if all their components are equal, comparing the first components gives ",
         math(String.raw`\gamma_1(\theta)^2 = 1 + r^2 = 1 + \left|\gamma_2(\theta)\right|^2`),
         " (an equality in ",
         math(String.raw`\mathbb{R}`),
@@ -5895,6 +5672,7 @@ c_2s_2^*
     conversion: {
       status: "added",
       notes: [
+        "2026-12-13: どのブロックも使わない主張の等式 det A(θ̃_μ) = 1・γ_1(θ̃_μ)^2 + γ_2(θ̃_μ)γ_2(−θ̃_μ) = 1・λ_{+,μ}λ_{−,μ} = 1 と、det A と λ_{+,μ}λ_{−,μ} の証明の段を、参照用ノート note_Athetatilde_006_claim_det_A_unused_equalities へ移した。gamma1_gt_1_theta_tilde と lambda_eq_exp_gamma_theta_tilde が使うのは γ_1(θ̃_μ)^2 = 1 + |γ_2(θ̃_μ)|^2 だけである。γ_1^2 + γ_2γ_2' = 1 の鎖はこの等式の証明が使うので「第四に」の段として残し、最後の段が「第 3 の等式と同じく」で借りていた対の成分の比較を、その段の形のまま書いた。",
         "2026-11-11（Lean の通しの証明）: 前置きで各自に置いていた商 z/w := zw^{-1} と、u + iv の鎖の 2 行目の根拠「準備の商」を、def_complex_quotient の参照（置換つき）に替えた。",
         "det_A_theta（008 章）の Step 0〜Step 6 と同じ計算である。θ_μ 固有の性質は使われておらず、" +
           "θ ∈ R の恒等式として成立することを本文で明示した。",
@@ -6229,21 +6007,13 @@ g
       paragraph([
         "hold. Here ",
         math(String.raw`\lambda_{\pm,\mu}`),
-        " are the eigenvalues of ",
-        ref("eigenvector_of_A_theta_tilde"),
+        " are the real numbers of ",
+        ref("def_lambda_pm_theta_tilde"),
         ", ",
         math(String.raw`\gamma`),
         " is the function of ",
         ref("def_gamma_theta"),
-        ", and exp is the real exp. In particular, since ",
-        math(String.raw`\gamma(\tilde\theta_\mu) > 0`),
-        " (",
-        ref("gamma_theta_tilde_mu_positive"),
-        "),",
-      ]),
-      displayMath(String.raw`\lambda_{+,\mu} > 1 > \lambda_{-,\mu} > 0`),
-      paragraph([
-        "holds, so the 2 eigenvalues are **always separated**.",
+        ", and exp is the real exp.",
       ]),
     ],
     proof: [
@@ -6315,7 +6085,7 @@ g
         ],
         [
           "(e) ",
-          ref("eigenvector_of_A_theta_tilde"),
+          ref("def_lambda_pm_theta_tilde"),
           " gives ",
           math(String.raw`\lambda_{+,\mu} = g + r`),
           " and ",
@@ -6410,67 +6180,13 @@ g
       paragraph([
         "Since ",
         math(String.raw`t = \gamma(\tilde\theta_\mu)`),
-        ", this is the first half of the claim.",
-      ]),
-      paragraph([
-        "Step 3 (separation). First we show ",
-        math(String.raw`-t < 0`),
-        ".",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-&0 < t
-&&(\because\ \text{Preparation (b)})\\
-&\Longrightarrow\ 0 + (-t) < t + (-t)
-&&(\because\ \mathbb{R}\ \text{: the order is preserved by adding the same number to both sides})\\
-&\Longrightarrow\ -t < 0
-&&(\because\ \mathbb{R}\ \text{: arithmetic operations})
-\end{aligned}`,
-      ),
-      displayMath(
-        String.raw`\begin{aligned}
-\lambda_{+,\mu}
-&= \exp(t)
-&&(\because\ \text{Step 2})\\
-&> \exp(0)
-&&(\because\ \blkref{real_exp_strictly_increasing}\ \text{applied to}\ 0 < t\ \text{})\\
-&= 1
-&&(\because\ \blkref{scalar_exp_zero}\ (K = \mathbb{R}))
-\end{aligned}`,
-      ),
-      displayMath(
-        String.raw`\begin{aligned}
-1
-&= \exp(0)
-&&(\because\ \blkref{scalar_exp_zero}\ (K = \mathbb{R}))\\
-&> \exp(-t)
-&&(\because\ \blkref{real_exp_strictly_increasing}\ \text{applied to}\ -t < 0\ \text{})\\
-&= \lambda_{-,\mu}
-&&(\because\ \text{Step 2})
-\end{aligned}`,
-      ),
-      displayMath(
-        String.raw`\begin{aligned}
-\lambda_{-,\mu}
-&= \exp(-t)
-&&(\because\ \text{Step 2})\\
-&> 0
-&&(\because\ \blkref{real_exp_positive}\ \text{with}\ x = -t\ \text{})
-\end{aligned}`,
-      ),
-      paragraph([
-        "Combining the three, ",
-        math(String.raw`\lambda_{+,\mu} > 1 > \lambda_{-,\mu} > 0`),
-        " holds, and by the transitivity of the order of ",
-        math(String.raw`\mathbb{R}`),
-        ", ",
-        math(String.raw`\lambda_{+,\mu} > \lambda_{-,\mu}`),
-        ", that is, the 2 eigenvalues are separated.",
+        ", this is the claim.",
       ]),
     ],
     conversion: {
       status: "added",
       notes: [
+        "2026-12-13: どのブロックも使わない主張の後半（λ_{+,μ} > 1 > λ_{−,μ} > 0 と、2 つの固有値の分離）と、その証明の Step 3 を、参照用ノート note_Athetatilde_009_claim_lambda_eq_exp_gamma_unused_separation へ移した。commutation_V_plus_check_psi が使うのは λ_{±,μ} = exp(±γ(θ̃_μ)) だけである。Step 2 の末尾の「主張の前半」を「主張」にした。",
         "008 章の lambda_eq_exp_gamma は「λ_+λ_- = 1 かつ λ_+ + λ_- = 2γ_1 ≥ 2 > 0 なので両固有値は正」" +
           "という筋で書かれていたが、ここでは sinh γ = |γ_2| を経由して e^{±γ} = cosh γ ± sinh γ から直接出した" +
           "（半整数運動量では γ > 0 が確定しているので分離まで一気に言える）。",
@@ -6555,7 +6271,7 @@ g
         ", so the entries of ",
         math(String.raw`\check{P}_\mu`),
         " in ",
-        ref("diagonalization_check_P_D"),
+        ref("def_check_P_mu"),
         " are written only with real absolute values, and no branch problem arises when we compute the anticommutation relations among the ",
         math(String.raw`\check\psi`),
         ".",
@@ -6612,7 +6328,7 @@ g
         "). Using the ",
         math(String.raw`\check{P}_\mu`),
         " of ",
-        ref("diagonalization_check_P_D"),
+        ref("def_check_P_mu"),
         ", we define ",
         math(String.raw`\check\psi_\mu^\dagger, \check\psi_\mu \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
         " by",
@@ -6662,7 +6378,7 @@ g
         ", and, as for the entries of ",
         math(String.raw`\check{P}_\mu`),
         " in ",
-        ref("diagonalization_check_P_D"),
+        ref("def_check_P_mu"),
         ", the denominators ",
         math(String.raw`2\sqrt{M_{\mathrm{col}}}\,b`),
         " and ",
@@ -6689,18 +6405,22 @@ g
         math(String.raw`r_{\mathbb{C}}`),
         ", ",
         math(String.raw`1_{\mathbb{C}}`),
-        ". The two denominators are exactly ",
-        math(String.raw`d := u\,b`),
+        ". The two denominators are exactly the denominators of the entries of ",
+        math(String.raw`\check{P}_\mu`),
+        " in ",
+        ref("def_check_P_mu"),
+        ", namely ",
+        math(String.raw`\bigl(2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}\bigr)\,\gamma_2(-\tilde\theta_\mu)`),
         " and ",
-        math(String.raw`u := 2_{\mathbb{C}}\,s`),
+        math(String.raw`2_{\mathbb{C}}\,(\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}`),
         " (",
-        math(String.raw`s := (\sqrt{M_{\mathrm{col}}})_{\mathbb{C}}`),
-        ") in the preamble of the proof of ",
-        ref("diagonalization_check_P_D"),
-        ", and Step 1 of the same proof shows ",
-        math(String.raw`u, d \in \mathbb{C}^{\times}`),
+        math(String.raw`b = \gamma_2(-\tilde\theta_\mu)`),
+        "), and ",
+        ref("def_check_P_mu"),
+        " shows that both belong to ",
+        math(String.raw`\mathbb{C}^{\times}`),
         " (",
-        ref("multiplicative_group_of_cc"),
+        ref("def_nonzero_complex_numbers"),
         "). Therefore all 4 coefficients of ",
         math(String.raw`\check\psi_\mu^\dagger`),
         " and ",
@@ -6724,6 +6444,7 @@ g
         "数値検証: sagemath/check/049_claim_even_sector_fermions/check_01（定義式と P̌_μ の列の一致、および ψ̌ の M 周期性）。",
         "2026-11-11（Lean の通しの証明のゴールラインの確認）: 「定義が意味をもつ」段落で、係数の分数を def_complex_quotient の商と読み、分母を diagonalization_check_P_D の d・u（(2_C (√M_col)_C) b・2_C (√M_col)_C）、分子を −(r_C)・r_C・1_C と書いた。分母 ≠ 0 の根拠を散文の「√M_col > 0 なので」から diagonalization_check_P_D の Step 1 の u, d ∈ ℂ^× の参照に替えた。r > 0 の根拠は略記を置く段落に relation_of_gamma_2_theta_tilde (4) と書いた。定義式は不変。",
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",
+        "2026-12-13: 分母が ℂ^× に属する根拠を、diagonalization_check_P_D の証明の前置きの略記 d・u と Step 1（ほかの証明の中）から、定義 def_check_P_mu が示す P̌_μ の成分の分母が ℂ^× に属することへ替えた（ゴール台帳の本文の段のゴール「引用」）。",
       ],
     },
   },
@@ -6837,6 +6558,8 @@ g
         ref("def_gamma1_gamma2_of_theta"),
         "), and it does not mention ",
         math(String.raw`\check{P}_\mu`),
+        " of ",
+        ref("def_check_P_mu"),
         " or ",
         math(String.raw`\check\psi_\mu`),
         " (these are defined only on ",
@@ -8248,7 +7971,7 @@ T\!\left(\mathrm{pr}_2\!\left(\begin{pmatrix}X_1, & X_2\end{pmatrix}G\right)\rig
         math(String.raw`\check{P}_\mu\check{D}_\mu\check{P}_\mu^{-1}`),
         " is read as ",
         math(String.raw`(\check{P}_\mu\check{D}_\mu)\check{P}_\mu^{-1}`),
-        " (the fourth formula of the chain in Step 4 of the proof of ",
+        " (the reading stated in the statement of ",
         ref("diagonalization_check_P_D"),
         "). The real entries ",
         math(String.raw`\lambda_{\pm,\mu} \in \mathbb{R}`),
@@ -8265,7 +7988,7 @@ T\!\left(\mathrm{pr}_2\!\left(\begin{pmatrix}X_1, & X_2\end{pmatrix}G\right)\rig
         ", and ",
         math(String.raw`(\check{D}_\mu)_{22} = (\lambda_{-,\mu})_{\mathbb{C}}`),
         " (the 0 that ",
-        ref("diagonalization_check_P_D"),
+        ref("def_check_D_mu"),
         " writes off the diagonal is read as ",
         math(String.raw`0_{\mathbb{C}}`),
         "). The ",
@@ -8321,7 +8044,7 @@ T\!\left(\mathrm{pr}_2\!\left(\begin{pmatrix}X_1, & X_2\end{pmatrix}G\right)\rig
 &&\bigl(\because\ \text{Preparation 1, from the first formula to the fourth formula, applied at the 2 places }l = 1, 2\text{ simultaneously}\ (X_1 \to \check\psi_\mu^\dagger,\ X_2 \to \check\psi_\mu,\ G \to \check{D}_\mu)\bigr)\\
 &= \left((\lambda_{+,\mu})_{\mathbb{C}}\check\psi_\mu^\dagger + 0_{\mathbb{C}}\check\psi_\mu,\
    0_{\mathbb{C}}\check\psi_\mu^\dagger + (\lambda_{-,\mu})_{\mathbb{C}}\check\psi_\mu\right)
-&&\bigl(\because\ \blkref{diagonalization_check_P_D}\text{: }\check{D}_\mu\text{, and Preparation 4}\bigr)\\
+&&\bigl(\because\ \blkref{def_check_D_mu}\text{: }\check{D}_\mu\text{, and Preparation 4}\bigr)\\
 &= \left((\lambda_{+,\mu})_{\mathbb{C}}\check\psi_\mu^\dagger + O,\
    O + (\lambda_{-,\mu})_{\mathbb{C}}\check\psi_\mu\right)
 &&\bigl(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}\ (m, n \to 2^{M_{\mathrm{col}}})\text{ applied at 2 places simultaneously}\bigr)\\
@@ -8380,6 +8103,7 @@ T(\check\psi_\mu)
           "転送行列作用の鎖の機械識別子を人間可読な根拠へ直し、末尾の二等号と固有値の指数表示への代入を各列の一続きの鎖へ開いた。内容と参照は変えていない。",
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",
         "2026-11-03（全証明の SageMath 検算）: 証明を書き直した。冒頭の結合律の散文を、組と 2×2 行列の積の成分（準備 1）から finite_sum_of_scalar_multiples・scalar_multiple_is_associative・finite_double_sum_of_matrices_interchange・finite_sum_of_scalar_multiples_of_one_matrix・mat_mult を引く鎖（準備 2）に、定義の無い「行ベクトルへの作用の定め方」を使っていた Step 1 を、射影 pr_l で成分ごとに T_V_plus_is_conjugation・linearity_of_T を引く鎖（準備 3）に直した。P̌^{-1} を def_invertible_elements_of_R（M → 1）の逆元と、P̌ĎP̌^{-1} を (P̌Ď)P̌^{-1} と、Ď の実数の成分を包含の像と読むことを準備 4 に書き、本体の鎖の P̌^{-1}P̌ = I・単位行列・Ď の成分・零行列の行に根拠のラベルを付けた。主張の右辺の実数 exp(±γ(θ̃_μ)) を包含の像 (·)_C と書いた（中身は不変）。検算は sagemath/check/commutation_V_plus_check_psi/。",
+        "2026-12-13: 準備 4 の (P̌Ď)P̌^{-1} の読み方の出どころを、diagonalization_check_P_D の証明の Step 4 の鎖の第 4 式（ほかの証明の中）から、同じ主張の文が書く読み方へ替えた（ゴール台帳の本文の段のゴール「引用」）。",
       ],
     },
   },
@@ -9719,7 +9443,7 @@ T_{(V^{(+)})}\!\left(X_l\right)
         " and ",
         math(String.raw`\sqrt{M_{\mathrm{col}}}`),
         " from ",
-        ref("diagonalization_check_P_D"),
+        ref("def_check_P_mu"),
         " and ",
         ref("def_check_fermi"),
         "; ",
@@ -9813,7 +9537,7 @@ T_{(V^{(+)})}\!\left(X_l\right)
         ", ",
         math(String.raw`T'_g(X) := (gX)g^{-1}`),
         ", for the map obtained from ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         " by taking its ",
         math(String.raw`n`),
         " to be ",
@@ -9837,14 +9561,10 @@ T_{(V^{(+)})}\!\left(X_l\right)
         ", ",
         math(String.raw`g`),
         " is invertible in the sense of ",
-        ref("mat_conj"),
-        " and ",
-        ref("conjugation_is_ring_homomorphism"),
+        ref("def_invertible_matrix"),
         ", and ",
         math(String.raw`g^{-1}`),
-        " is also the inverse matrix there. As in the proof of ",
-        ref("linearity_of_T"),
-        ", we read ",
+        " is also the inverse matrix there. We read ",
         math(String.raw`g \cdot h \cdot g^{-1}`),
         " of ",
         ref("def_T_g"),
@@ -9860,7 +9580,7 @@ T_{(V^{(+)})}\!\left(X_l\right)
       ]),
       paragraph([
         "Preparation 1 (reading the two maps as conjugations of ",
-        ref("mat_conj"),
+        ref("def_matrix_conjugation"),
         "). For every ",
         math(String.raw`X \in R`),
         ",",
@@ -10072,7 +9792,7 @@ T_{(V^{(+)})}(I)
         ", so ",
         math(String.raw`\mathcal{E}`),
         " is closed in the sense of ",
-        ref("Z_Y_generate_algebra"),
+        ref("def_closed_subset_containing_Z_Y"),
         " ((i) by Step 1, (ii) by ",
         math(String.raw`I \in \mathcal{E}`),
         ", (iii) by ",
@@ -10085,7 +9805,7 @@ T_{(V^{(+)})}(I)
         "Step 3 (conclusion). Since ",
         math(String.raw`\mathcal{A}`),
         " of ",
-        ref("Z_Y_generate_algebra"),
+        ref("def_algebra_generated_by_Z_Y"),
         " is the smallest of the closed subsets, Step 2 gives ",
         math(String.raw`\mathcal{A} \subseteq \mathcal{E}`),
         ". By ",
@@ -10158,7 +9878,9 @@ T_{(V^{(+)})}(I)
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
         ". There exists ",
         math(String.raw`c \in \mathbb{C}^\times`),
-        " such that",
+        " (",
+        ref("def_nonzero_complex_numbers"),
+        ") such that",
       ]),
       displayMath(String.raw`V^{(+)} = c\,\check{V}'`),
       paragraph([
