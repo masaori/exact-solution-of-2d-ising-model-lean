@@ -1,3 +1,5 @@
+2026-12-13: 公開用リポジトリの CI の定義（`publication/overlay/.github/workflows/lean.yml`）に `permissions: contents: read` を足し、ジョブのトークンを読み取りだけにした。未解決: このリポジトリ（masaori/exact-solution-of-2d-ising-model-lean）と submodule の masaori/structured-latex は GitHub 上で public になっている。`publication/README.md` は「このリポジトリそのものは公開しない」「structured-latex は非公開」を前提にしており、`Ising(自著).typst` の共著者のメールアドレスと作業の記録が誰でも読める。非公開に戻すか公開のままにするかは代表の判断を待つ。
+
 2026-12-12: Lean の点検の件数の記録に 23:15 の行を足した。分離 0・繋がり 71・一般論 0・一対一 21。残る 92 行は Lean で消せない理由を状態台帳に記録している。一対一で比べない範囲の判断はまだ出ていない。
 
 2026-12-12: Lean の点検の件数の記録に 19:14 の行を足した。分離 0・繋がり 71・一般論 0・一対一 21 で、前回から変わらない。残る 92 行は状態台帳に Lean で消せない理由を記録した行である。点検の表は一対一で比べない範囲への判断を待つ 1 行だけで、Kaufman・SML の段と英訳の段は達成済みである。
