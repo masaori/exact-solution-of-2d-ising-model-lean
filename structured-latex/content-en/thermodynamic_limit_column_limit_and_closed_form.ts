@@ -1592,10 +1592,6 @@ w
         math(String.raw`x_k = 0`),
         " for all ",
         math(String.raw`k \in \{1,\dots,d\}`),
-        "; the same as in ",
-        ref("def_rayleigh_sup"),
-        " and ",
-        ref("W_real_is_positive_definite"),
         "). Define ",
         math(String.raw`v \in \mathbb{R}^{d}`),
         " entrywise by",
@@ -5553,14 +5549,6 @@ c(M_{\mathrm{col}})
 &&\bigl(\because\ \blkref{onsager_free_energy_expression}\text{ with }\delta=\tfrac12\text{ substituted}\bigr).
 \end{aligned}`,
       ),
-      paragraph([
-        "**Real analysis (Riemann integration) is used only in the last equality, which goes through ",
-        ref("riemann_sum_to_integral"),
-        "** (",
-        ref("remark_real_analysis_escape_point"),
-        "). All the other steps are written in terms of products, sums, and traces of finite-size complex matrices, ",
-        "and inequalities among finitely many real numbers.",
-      ]),
     ],
     conversion: {
       status: "added",
@@ -5699,9 +5687,7 @@ c(M_{\mathrm{col}})
       paragraph([
         "(3) This is exactly ",
         ref("onsager_exact_solution"),
-        " (its proof uses the sandwich bounds in (2) together with ",
-        ref("onsager_free_energy_expression"),
-        ").",
+        ".",
       ]),
     ],
     conversion: {

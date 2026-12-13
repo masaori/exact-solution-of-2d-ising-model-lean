@@ -4,6 +4,8 @@
 
 **対象ラベル**: `real_inclusion_preserves_inverse` （structured-latex 側の安定識別子）
 
+- 2026-12-13: 本文の最終定理から引用をたどって届かないので、主張と証明を参照用ノート `structured-latex/notes/blocks_unreached_from_final_theorems.ts` へ移した。この検算は、移したノートの証明の検算として残す。
+
 - ファイル: `structured-latex/content/000_calculation_formulae_20_29.ts`
 - ブロック: `calc_formulae_claim_real_inclusion_preserves_inverse`（`r ≠ 0` なら (r^{-1})_ℂ = (r_ℂ)^{-1}）
 - 範囲: 準備の `r_ℂ ∈ ℂ^×` と、証明の七つの等号（八つの項）の鎖

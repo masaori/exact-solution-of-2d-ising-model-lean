@@ -1567,11 +1567,7 @@ w
         math(String.raw`k \in \{1,\dots,d\}`),
         " で ",
         math(String.raw`x_k = 0`),
-        " であることを表す。",
-        ref("def_rayleigh_sup"),
-        "・",
-        ref("W_real_is_positive_definite"),
-        " と同じ）。",
+        " であることを表す）。",
         math(String.raw`v \in \mathbb{R}^{d}`),
         " を、成分ごとに",
       ]),
@@ -5440,14 +5436,6 @@ c(M_{\mathrm{col}})
 &&\bigl(\because\ \blkref{onsager_free_energy_expression}\text{ に }\delta=\tfrac12\text{ を代入}\bigr).
 \end{aligned}`,
       ),
-      paragraph([
-        "**実数解析（Riemann 積分）を使ったのは ",
-        ref("riemann_sum_to_integral"),
-        " を経由する最後の等号だけである**（",
-        ref("remark_real_analysis_escape_point"),
-        "）。それ以外の段はすべて有限サイズの複素行列の積・和・トレースと、",
-        "有限個の実数の不等式で書かれている。",
-      ]),
     ],
     conversion: {
       status: "added",
@@ -5584,9 +5572,7 @@ c(M_{\mathrm{col}})
       paragraph([
         "(3) ",
         ref("onsager_exact_solution"),
-        " そのものである（その証明は (2) の挟み込みを ",
-        ref("onsager_free_energy_expression"),
-        " と合わせて使う）。",
+        " そのものである。",
       ]),
     ],
     conversion: {

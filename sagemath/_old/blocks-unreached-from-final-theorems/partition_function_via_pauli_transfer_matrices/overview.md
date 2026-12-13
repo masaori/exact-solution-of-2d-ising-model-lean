@@ -4,6 +4,8 @@
 
 **対象ラベル**: `partition_function_via_pauli_transfer_matrices` （structured-latex 側の安定識別子）
 
+- 2026-12-13: 本文の最終定理から引用をたどって届かないので、主張と証明を参照用ノート `structured-latex/notes/blocks_unreached_from_final_theorems.ts` へ移した。この検算は、移したノートの証明の検算として残す。
+
 - ファイル: `structured-latex/content/partition_function_transfer_matrix_representation.ts`
   （ブロック `transfer_matrix_representation_claim_partition_function_via_pauli_transfer_matrices`）
 - 主張: `K_1, K_2 > 0` のとき
@@ -31,7 +33,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/partition_function_via_pauli_transfer_matrices
+cd sagemath/_old/blocks-unreached-from-final-theorems/partition_function_via_pauli_transfer_matrices
 sage check_substitution_chain_exact.sage
 ```
 

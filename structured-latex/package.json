@@ -24,7 +24,7 @@
     "verify:no-notes": "node tools/build-latex.ts && node tools/verify-no-notes-in-output.ts",
     "verify:translation": "node tools/verify-translation.ts",
     "test:translation": "node tools/translation-test.ts",
-    "check": "npm run check:generated && npm run typecheck && npm run validate && npm run verify:text-changes-judged && npm run check:exp-notation && npm run verify:proofs && npm run verify:no-notes && npm run test:types && npm run test:runtime && npm run verify:translation && npm run test:translation",
+    "check": "npm run check:generated && npm run typecheck && npm run validate && npm run verify:text-changes-judged && npm run verify:reaches-final-theorems && npm run check:exp-notation && npm run verify:proofs && npm run verify:no-notes && npm run test:types && npm run test:runtime && npm run verify:translation && npm run test:translation",
     "verify:text-changes-judged": "node tools/verify-text-changes-are-judged.ts"
   },
   "dependencies": {

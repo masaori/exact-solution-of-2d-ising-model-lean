@@ -4,9 +4,10 @@
 
 **対象ラベル**: `def_half_integer_modes`
 
-- ファイル: `structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts`
+- ファイル: もとは `structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts`
 - ブロック: `evensector_003_definition_half_integer_modes`（θ̃ の共役添字の恒等式 `θ̃_{1-μ} = -θ̃_μ`）
 - 範囲: 証明の 14 等号の鎖と主張
+- 2026-12-13: 本文の最終定理から引用をたどって届かないので、主張と証明を参照用ノート `structured-latex/notes/blocks_unreached_from_final_theorems.ts` へ移した。この検算は、移したノートの証明の検算として残す。
 
 ## 証明の行との対応
 

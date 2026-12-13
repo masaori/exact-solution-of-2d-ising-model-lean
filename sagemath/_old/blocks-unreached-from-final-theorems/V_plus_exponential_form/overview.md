@@ -4,6 +4,8 @@
 
 **対象ラベル**: `V_plus_exponential_form` （structured-latex 側の安定識別子）
 
+- 2026-12-13: 本文の最終定理から引用をたどって届かないので、主張と証明を参照用ノート `structured-latex/notes/blocks_unreached_from_final_theorems.ts` へ移した。この検算は、移したノートの証明の検算として残す。
+
 - ファイル: `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`
   （ブロック `projection_and_jordan_wigner_claim_V_plus_exponential_form`）
 - 主張: `M_col ≥ 2`、`K_1, K_2 > 0` のとき
@@ -30,7 +32,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/V_plus_exponential_form
+cd sagemath/_old/blocks-unreached-from-final-theorems/V_plus_exponential_form
 sage check_chain.sage
 ```
 

@@ -1756,8 +1756,6 @@ h(b) - h(a)
     lean: ["Ising2D.hasDerivAt_gammaK", "Ising2D.hasDerivAt_dgammaK", "Ising2D.abs_dgammaK_le_one", "Ising2D.continuousOn_dgammaK", "Ising2D.continuousOn_d2gammaK", "Ising2D.sinh_half_gammaK", "Ising2D.cosh_half_gammaK", "Ising2D.sinh_gammaK", "Ising2D.cosh_gammaK", "Ising2D.Sfun_pos_of_ne_zero", "Ising2D.continuous_gammaK", "Ising2D.gammaK_def"],
     statement: [
       paragraph([
-        ref("isotropic_gamma_in_kappa"),
-        " の等方な場合について、",
         math(String.raw`(\theta,\kappa) \in \mathbb{R}\times\mathbb{R}`),
         " の関数",
       ]),

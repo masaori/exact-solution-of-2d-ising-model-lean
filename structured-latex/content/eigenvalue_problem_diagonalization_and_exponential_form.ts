@@ -1344,82 +1344,6 @@ Q_{s+1}
     },
   },
   {
-    id: "evensector_003_definition_half_integer_modes",
-    kind: "claim",
-    origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 5 },
-    title: { tex: String.raw`\tilde\theta_\mu \text{ の共役添字恒等式 } \tilde\theta_{1-\mu} = -\tilde\theta_\mu` },
-    labels: ["def_half_integer_modes"],
-    lean: ["Ising2D.thetaTilde_one_sub"],
-    statement: [
-      paragraph([
-        math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
-        "、",
-        math(String.raw`\mu\in\mathbb Z`),
-        " とする。",
-        ref("def_theta_tilde"),
-        " の ",
-        math(String.raw`\tilde\theta_\mu`),
-        " について、旧複合主張の番号を保った次の恒等式が成り立つ。",
-      ]),
-      displayMath(String.raw`\text{(3) 共役添字：}\quad \tilde\theta_{1-\mu} = -\tilde\theta_\mu`),
-    ],
-    proof: [
-      paragraph([
-        "(3) 共役添字について示す。",
-        ref("def_theta_tilde"),
-        " より ",
-        math(String.raw`(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}`),
-        " である。主張の左辺から",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\tilde\theta_{1-\mu}
-&=\frac{2\pi\left((1-\mu)_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \tilde\theta\text{ の定義を }1-\mu\in\mathbb Z\text{ で。}\blkref{def_theta_tilde}\bigr)\\
-&=\frac{2\pi\left((\iota_{\mathbb Z\to\mathbb R}(1)-\mu_{\mathbb R})-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a \to 1_{\mathbb Z},\ b \to \mu)\text{。}\blkref{def_theta_tilde}\bigr)\\
-&=\frac{2\pi\left((1_{\mathbb R}-\mu_{\mathbb R})-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\ \text{の}\ \iota_{\mathbb Z\to\mathbb R}(1_{\mathbb Z}) = 1_{\mathbb R}\bigr)\\
-&=\frac{2\pi\left(\left(1_{\mathbb R}+(-\mu_{\mathbb R})\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 1_{\mathbb R},\ z \to \mu_{\mathbb R})\bigr)\\
-&=\frac{2\pi\left(\left(1_{\mathbb R}+(-\mu_{\mathbb R})\right)+\left(-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 1_{\mathbb R}+(-\mu_{\mathbb R}),\ z \to \tfrac12)\bigr)\\
-&=\frac{2\pi\left(1_{\mathbb R}+\left((-\mu_{\mathbb R})+\left(-\tfrac12\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の加法の結合律}\bigr)\\
-&=\frac{2\pi\left(1_{\mathbb R}+\left(\left(-\tfrac12\right)+(-\mu_{\mathbb R})\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の加法の交換律}\bigr)\\
-&=\frac{2\pi\left(\left(1_{\mathbb R}+\left(-\tfrac12\right)\right)+(-\mu_{\mathbb R})\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の加法の結合律を右辺から左辺へ}\bigr)\\
-&=\frac{2\pi\left(\left(1_{\mathbb R}-\tfrac12\right)+(-\mu_{\mathbb R})\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 1_{\mathbb R},\ z \to \tfrac12)\text{ を右辺から左辺へ}\bigr)\\
-&=\frac{2\pi\left((1_{\mathbb R}-\tfrac12)-\mu_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to 1_{\mathbb R}-\tfrac12,\ z \to \mu_{\mathbb R})\text{ を右辺から左辺へ}\bigr)\\
-&=\frac{2\pi\left(\tfrac12-\mu_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ 1_{\mathbb R}-\tfrac12=\tfrac12\bigr)\\
-&=\frac{2\pi\left(-\left(\mu_{\mathbb R}-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ で }\tfrac12-\mu_{\mathbb R}=-\left(\mu_{\mathbb R}-\tfrac12\right)\bigr)\\
-&=-\frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb R\text{ の積と }(M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R}\text{ を分母とする分数から }-1\text{ をくくり出す}\bigr)\\
-&=-\tilde\theta_\mu
-&&\bigl(\because\ \tilde\theta_\mu\text{ の定義。}\blkref{def_theta_tilde}\bigr)
-\end{aligned}`,
-      ),
-      paragraph(["となる。"]),
-    ],
-    conversion: {
-      status: "converted",
-      notes: [
-        "旧複合ラベルは、後続参照の意味を保つため、共役添字恒等式だけを述べる残余主張に残した。",
-        "2026-11-03（全証明の SageMath 検算）: 鎖を antiperiodic_exp_sum の像の記号 μ_R・(M_col)_R で書き直し、整数から実数への包含が差と単位元を保つ行を分けた（主張は不変）。",
-        "2026-11-10（Lean の通しの証明）: 1 行に 2 つの事実を当てていた「ℝ の加法の結合律と交換律」の行を、差の定義（def_real_difference）2 行・結合律・交換律・結合律（右辺から左辺へ）・差の定義（右辺から左辺へ）2 行の 7 行に割った（8 等号 → 14 等号）。主張の中身は不変。",
-        "(3) により、整数運動量の場合に -μ が果たしていた「共役添字」の役割を、半整数運動量では 1-μ が果たす。反交換関係の対が μ+ν ≡ 1 (mod M) になるのはこのためである。",
-        "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w44)。差の定義の代入の件）: (3) の鎖で def_real_difference を引く 4 行（左辺から右辺へ 2 行、右辺から左辺へ 2 行）に代入 (y → …, z → …) を書いた。鎖の式・段数・主張は変えていない。",
-        "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49a)。整数 1 の実数の像についての名前だけの根拠の件）: (3) の鎖の 3 行目の名前だけの根拠「ι_{ℤ→ℝ} は単位元を保つ」を、inclusion_zz_to_rr_of_one（ι_{ℤ→ℝ}(1_ℤ) = 1_ℝ）を左辺から右辺へ当てる参照にした。主張・鎖・段数は不変。",
-        "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49b4)。ℤ 全体で差を保つ主張の件）: (3) の鎖の 2 行目の名前だけの根拠「ι_{ℤ→ℝ} は和と零を保つので差を保つ」を、新しく足した inclusion_zz_to_rr_preserves_difference（a → 1_ℤ、b → μ。μ は符号が決まっていない）の参照にした。主張・鎖・段数は不変。Lean の thetaTilde_one_sub の対応する段の Int.cast_sub を Ising2D.inclusion_zz_to_rr_preserves_difference に替えた。",
-      ],
-    },
-  },
-  {
     id: "evensector_003b_claim_conjugate_index_of_check_Z_Y",
     kind: "claim",
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 7 },
@@ -1449,19 +1373,7 @@ Q_{s+1}
         ],
       ]),
       paragraph([
-        "が成り立つ。とくに (3) により、",
-        ref("def_half_integer_modes"),
-        " (3) の共役添字 ",
-        math(String.raw`1-\mu`),
-        "（これは ",
-        math(String.raw`\mu \geq 2`),
-        " では ",
-        math(String.raw`\check{\mathcal{M}}`),
-        " の外に出る）を、つねに ",
-        math(String.raw`\check{\mathcal{M}}`),
-        " の元である ",
-        math(String.raw`M_{\mathrm{col}}+1-\mu`),
-        " で置き換えてよい。**以降つねにそうする。**",
+        "が成り立つ。",
       ]),
       paragraph([
         "ここで ",
@@ -1493,21 +1405,6 @@ Q_{s+1}
         "）を使う。全実数への拡張は ",
         ref("euler_formula_cos_sin"),
         " の前置きのとおり未整備なので、(2) はその拡張を前提とする。",
-      ]),
-      paragraph([
-        "(2) は ",
-        ref("def_half_integer_modes"),
-        " (3) の ",
-        math(String.raw`\tilde\theta_{1-\mu} = -\tilde\theta_\mu`),
-        " が果たしていた役割を、",
-        math(String.raw`\check{\mathcal{M}}`),
-        " の内側で果たす（位相としては ",
-        math(String.raw`\tilde\theta_{M_{\mathrm{col}}+1-\mu}`),
-        " は ",
-        math(String.raw`-\tilde\theta_\mu`),
-        " と ",
-        math(String.raw`2\pi`),
-        " しか違わない）。",
       ]),
     ],
     proof: [
@@ -2729,11 +2626,7 @@ A(\theta)_{2,1}
         math(String.raw`\cos`),
         " の性質 ",
         math(String.raw`\cos\theta \leq 1\ (\theta \in \mathbb{R})`),
-        " を前提とする（本文の ",
-        ref("cosine_at_most_one"),
-        " は ",
-        math(String.raw`\theta \in [-\pi/2, \pi/2]`),
-        " に限る）。",
+        " を前提とする。",
       ]),
     ],
     proof: [
@@ -6897,13 +6790,7 @@ g
       paragraph([
         "**この主張の (2) だけは ",
         math(String.raw`\mu \in \mathbb{Z}`),
-        " で量化する。** ",
-        math(String.raw`\check{\mathcal{M}}`),
-        " の外の添字を扱う主張には、この (2) のほかに ",
-        ref("half_integer_checkZ_periodicity"),
-        " と ",
-        ref("half_integer_checkY_periodicity"),
-        " がある。(2) は ",
+        " で量化する。** (2) は ",
         math(String.raw`\gamma_1, \gamma_2`),
         " が ",
         math(String.raw`\theta \in \mathbb{R}`),
@@ -10633,264 +10520,5 @@ V^{(+)}
       ],
     },
   },
-  {
-    id: "diagonalization_and_exponential_form_claim_V_plus_eq_c_exp_check_number_operators",
-    kind: "claim",
-    standing: "mainTheorem",
-    title: { tex: String.raw`V^{(+)} = c\,\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)` },
-    labels: ["V_plus_eq_c_exp_sum_gamma_check_number_operator"],
-    lean: ["Ising2D.V_plus_eq_c_exp_sum_gamma_check_number_operator"],
-    statement: [
-      paragraph([
-        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
-        "、",
-        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
-        " とする。",
-        ref("def_V_plus"),
-        " の ",
-        math(String.raw`V^{(+)} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        "、",
-        ref("def_gamma_theta"),
-        " の ",
-        math(String.raw`\gamma(\tilde\theta_\mu) \in \mathbb{R}`),
-        "（",
-        math(String.raw`\mathbb{R}`),
-        " に住むのは、",
-        ref("def_arccosh"),
-        " が逆双曲線余弦を実対数で定めるため）、",
-        ref("def_check_number_operator"),
-        " の ",
-        math(String.raw`\check{n}_\mu \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        "（",
-        math(String.raw`\mu \in \check{\mathcal{M}}`),
-        "、",
-        ref("def_check_index_set"),
-        "）と ",
-        math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
-        " について、ある ",
-        math(String.raw`c \in \mathbb{C}^\times`),
-        " が存在して",
-      ]),
-      displayMath(
-        String.raw`V^{(+)} = c\,\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)`,
-      ),
-      paragraph([
-        "が成り立つ。",
-        math(String.raw`c`),
-        " の値の決定はここでは行わない。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        ref("V_plus_eq_c_check_Vprime"),
-        " により、",
-        math(String.raw`V^{(+)} = c\,\check{V}'`),
-        " を満たす ",
-        math(String.raw`c \in \mathbb{C}^\times`),
-        " を取る（",
-        math(String.raw`\check{V}'`),
-        " は ",
-        ref("def_check_Vprime"),
-        "）。この ",
-        math(String.raw`c`),
-        " について",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-V^{(+)}
-&= c\,\check{V}'
-&&(\because\ \blkref{V_plus_eq_c_check_Vprime}) \\
-&= c\,\exp\!\left(\check{X}\right)
-&&(\because\ \blkref{def_check_Vprime}\ \text{の}\ \check{V}' := \exp(\check{X})) \\
-&= c\,\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check\psi_\mu^\dagger\,\check\psi_{M_{\mathrm{col}}+1-\mu} - \tfrac12 I\right)\right)
-&&(\because\ \blkref{def_check_Vprime}\ \text{の}\ \check{X}\ \text{の定義}) \\
-&= c\,\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)
-&&(\because\ \blkref{def_check_number_operator}\ \text{の}\ \check{n}_\mu := \check\psi_\mu^\dagger\,\check\psi_{M_{\mathrm{col}}+1-\mu})
-\end{aligned}`,
-      ),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-10-31: 章立ての組み直しで、A(θ̃_μ) の対角化と V^{(+)} の指数表示の章のゴールの式を一つの主張として立てた。既存の主張 V_plus_eq_c_check_Vprime に、V̌'・X̌・ň_μ の定義を順に代入するだけで、新しい証明は無い。",
-      ],
-    },
-  },
-  {
-    id: "diagonalization_and_exponential_form_claim_A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form",
-    kind: "claim",
-    standing: "mainTheorem",
-    title: { tex: String.raw`A(\tilde\theta_\mu)\text{ の対角化、}\lambda_{\pm,\mu} = \exp(\pm\gamma(\tilde\theta_\mu))\text{ と }V^{(+)}\text{ の指数表示}` },
-    labels: ["A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form"],
-    lean: ["Ising2D.A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form"],
-    statement: [
-      paragraph([
-        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
-        "、",
-        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
-        " とする。",
-        ref("def_A_theta"),
-        " の ",
-        math(String.raw`A(\theta) \in \mathrm{Mat}(2,\mathbb{C})`),
-        "（",
-        math(String.raw`\theta \in \mathbb{R}`),
-        "）、",
-        ref("eigenvector_of_A_theta_tilde"),
-        " の ",
-        math(String.raw`\lambda_{\pm,\mu} \in \mathbb{R}`),
-        "（",
-        math(String.raw`\mathbb{R}`),
-        " に住むのは、",
-        ref("eigenvector_of_A_theta_tilde"),
-        " が ",
-        math(String.raw`\lambda_{\pm,\mu}`),
-        " を実数の ",
-        math(String.raw`\gamma_1(\tilde\theta_\mu)`),
-        " と絶対値 ",
-        math(String.raw`\left|\gamma_2(\tilde\theta_\mu)\right|`),
-        " の和・差で与えるため）、",
-        ref("diagonalization_check_P_D"),
-        " の ",
-        math(String.raw`\check{P}_\mu \in \mathrm{Mat}(2,\mathbb{C})`),
-        "、",
-        ref("def_gamma_theta"),
-        " の ",
-        math(String.raw`\gamma(\theta) \in \mathbb{R}_{\geq 0}`),
-        "（",
-        math(String.raw`\mathbb{R}`),
-        " に住むのは、",
-        ref("def_arccosh"),
-        " が逆双曲線余弦を実対数で定めるため）、",
-        ref("def_second_dual_coupling_constant"),
-        " の ",
-        math(String.raw`K_2^* \in \mathbb{R}_{>0}`),
-        "（",
-        math(String.raw`\mathbb{R}`),
-        " に住むのは、",
-        ref("def_second_dual_coupling_constant"),
-        " が ",
-        math(String.raw`K_2^*`),
-        " を実対数で定めるため）、",
-        ref("def_half_integer_checkZ"),
-        "・",
-        ref("def_half_integer_checkY"),
-        " の ",
-        math(String.raw`\check{Z}_\mu, \check{Y}_\mu`),
-        "、",
-        ref("def_check_fermi"),
-        " の ",
-        math(String.raw`\check\psi_\mu^\dagger, \check\psi_\mu`),
-        "、",
-        ref("def_check_number_operator"),
-        " の ",
-        math(String.raw`\check{n}_\mu`),
-        "、",
-        ref("def_V_plus"),
-        " の ",
-        math(String.raw`V^{(+)}`),
-        "（",
-        math(String.raw`\check{Z}_\mu`),
-        " 以下はいずれも ",
-        math(String.raw`\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        " の元）と ",
-        math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
-        " について、次の五つが成り立つ。(1)(2)(4) は任意の ",
-        math(String.raw`\mu \in \check{\mathcal{M}}`),
-        "（",
-        ref("def_check_index_set"),
-        "）について、(3) は任意の ",
-        math(String.raw`\theta \in \mathbb{R}`),
-        " について述べる。(4) は二つの定義の再掲である。",
-      ]),
-      list([
-        [
-          math(String.raw`\text{(1)}\quad A(\tilde\theta_\mu) = \check{P}_\mu \begin{pmatrix} \lambda_{+,\mu} & 0 \\ 0 & \lambda_{-,\mu} \end{pmatrix} \check{P}_\mu^{-1}`),
-          "（",
-          math(String.raw`\check{P}_\mu`),
-          " は可逆）",
-        ],
-        [math(String.raw`\text{(2)}\quad \lambda_{\pm,\mu} = \exp\left(\pm\gamma(\tilde\theta_\mu)\right)`)],
-        [
-          math(String.raw`\text{(3)}\quad \gamma(\theta) = \mathrm{arccosh}\left(\cosh 2K_1 \cosh 2K_2^* - \sinh 2K_1 \sinh 2K_2^* \cos\theta\right)`),
-        ],
-        [
-          math(String.raw`\text{(4)}\quad \begin{pmatrix}\check\psi_\mu^\dagger, & \check\psi_\mu\end{pmatrix} = \begin{pmatrix}\check{Z}_\mu, & \check{Y}_\mu\end{pmatrix}\check{P}_\mu,\qquad \check{n}_\mu = \check\psi_\mu^\dagger\,\check\psi_{M_{\mathrm{col}}+1-\mu}`),
-        ],
-        [
-          math(String.raw`\text{(5)}\quad`),
-          " ある ",
-          math(String.raw`c \in \mathbb{C}^\times`),
-          " が存在して ",
-          math(String.raw`V^{(+)} = c\,\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)`),
-        ],
-      ]),
-      paragraph([
-        math(String.raw`c`),
-        " の値の決定はここでは行わない。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "(1) ",
-        ref("diagonalization_check_P_D"),
-        " により ",
-        math(String.raw`\det\check{P}_\mu \neq 0_{\mathbb{C}}`),
-        " であり、",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-A(\tilde\theta_\mu)
-&= \check{P}_\mu\,\check{D}_\mu\,\check{P}_\mu^{-1}
-&&(\because\ \blkref{diagonalization_check_P_D}) \\
-&= \check{P}_\mu \begin{pmatrix} \lambda_{+,\mu} & 0 \\ 0 & \lambda_{-,\mu} \end{pmatrix} \check{P}_\mu^{-1}
-&&(\because\ \blkref{diagonalization_check_P_D}\ \text{の}\ \check{D}_\mu\ \text{の定義})
-\end{aligned}`,
-      ),
-      paragraph([
-        "(2) ",
-        ref("lambda_eq_exp_gamma_theta_tilde"),
-        " の ",
-        math(String.raw`\lambda_{+,\mu} = \exp(+\gamma(\tilde\theta_\mu))`),
-        " と ",
-        math(String.raw`\lambda_{-,\mu} = \exp(-\gamma(\tilde\theta_\mu))`),
-        " そのものである。",
-      ]),
-      paragraph(["(3) ", math(String.raw`\theta \in \mathbb{R}`), " について"]),
-      displayMath(
-        String.raw`\begin{aligned}
-\gamma(\theta)
-&= \mathrm{arccosh}\left(\gamma_1(\theta)\right)
-&&(\because\ \blkref{def_gamma_theta}) \\
-&= \mathrm{arccosh}\left(c_1 c_2^* - s_1 s_2^* \cos\theta\right)
-&&(\because\ \blkref{def_gamma1_gamma2_of_theta}\ \text{の}\ \gamma_1(\theta)\ \text{の定義}) \\
-&= \mathrm{arccosh}\left(\cosh 2K_1 \cosh 2K_2^* - \sinh 2K_1 \sinh 2K_2^* \cos\theta\right)
-&&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ \text{の}\ c_i, s_i, c_i^*, s_i^*\ \text{の定義})
-\end{aligned}`,
-      ),
-      paragraph([
-        "(4) 一つ目の式は ",
-        ref("def_check_fermi"),
-        " の ",
-        math(String.raw`\check\psi_\mu^\dagger, \check\psi_\mu`),
-        " の定義、二つ目の式は ",
-        ref("def_check_number_operator"),
-        " の ",
-        math(String.raw`\check{n}_\mu`),
-        " の定義そのものである。",
-      ]),
-      paragraph([
-        "(5) ",
-        ref("V_plus_eq_c_exp_sum_gamma_check_number_operator"),
-        " そのものである。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-10-31: 章立ての組み直しで、章立て案のこの章のゴールの式（A(θ̃_μ) の対角化、λ_{±,μ} = exp(±γ(θ̃_μ))、γ(θ) の明示形、ψ̌_μ と ň_μ の定義、V^{(+)} の指数表示）を一つの主張として立てた。既存の主張と定義を挙げるだけで、新しい証明は無い。",
-      ],
-    },
-  },
-
 
 ]);

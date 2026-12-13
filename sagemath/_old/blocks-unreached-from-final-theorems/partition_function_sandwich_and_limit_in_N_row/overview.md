@@ -4,6 +4,8 @@
 
 **対象ラベル**: `partition_function_sandwich_and_limit_in_N_row` （structured-latex 側の安定識別子）
 
+- 2026-12-13: 本文の最終定理から引用をたどって届かないので、主張と証明を参照用ノート `structured-latex/notes/blocks_unreached_from_final_theorems.ts` へ移した。この検算は、移したノートの証明の検算として残す。
+
 - ファイル: `structured-latex/content/thermodynamic_limit_row_limit_and_max_eigenvalue.ts`
   （ブロック `row_limit_and_max_eigenvalue_claim_sandwich_and_limit_in_N_row`）
 - 主張: `W = V_1^{1/2}V_2V_1^{1/2}`、`c(M) = sup{x^⊤Wx | ‖x‖ = 1} > 0` のもとで
@@ -32,7 +34,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/partition_function_sandwich_and_limit_in_N_row
+cd sagemath/_old/blocks-unreached-from-final-theorems/partition_function_sandwich_and_limit_in_N_row
 sage check_goal_chain.sage
 ```
 

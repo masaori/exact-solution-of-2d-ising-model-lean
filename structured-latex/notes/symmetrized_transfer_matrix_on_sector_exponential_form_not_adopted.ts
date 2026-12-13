@@ -13,7 +13,7 @@ import { defineNotes, paragraph, math, displayMath, ref } from "../schema.ts";
 export default defineNotes([
   {
     id: "note_projection_and_jordan_wigner_claim_V_plus_exponential_form_W_P_plus_exponential_form_not_adopted",
-    targets: ["V_plus_exponential_form", "symmetrized_transfer_matrix_on_sectors"],
+    targets: ["def_V_plus", "symmetrized_transfer_matrix_on_sectors"],
     title: { tex: String.raw`W P^{(+)} \text{ の } H_1^{(+)},\ H_2 \text{ による指数表示}` },
     body: [
       paragraph([

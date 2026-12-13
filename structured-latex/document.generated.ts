@@ -54,6 +54,7 @@ import notes_005_exp_conjugation_lie_route from './notes/005_exp_conjugation_lie
 import notes_008_TV1_hatZ_hatY from './notes/008_TV1_hatZ_hatY.ts'
 import notes_008_group_theory_general from './notes/008_group_theory_general.ts'
 import notes_009_clifford_algebra from './notes/009_clifford_algebra.ts'
+import notes_blocks_unreached_from_final_theorems from './notes/blocks_unreached_from_final_theorems.ts'
 import notes_claims_unused_by_chapter_goals_not_adopted from './notes/claims_unused_by_chapter_goals_not_adopted.ts'
 import notes_critical_point_physical_specific_heat_not_adopted from './notes/critical_point_physical_specific_heat_not_adopted.ts'
 import notes_eigenvalue_problem_full_spectrum_of_transfer_matrix_remarks from './notes/eigenvalue_problem_full_spectrum_of_transfer_matrix_remarks.ts'
@@ -61,6 +62,7 @@ import notes_eigenvalue_problem_minus_sector_diagonalization_remarks from './not
 import notes_eigenvalue_problem_minus_sector_selection_rule_remarks from './notes/eigenvalue_problem_minus_sector_selection_rule_remarks.ts'
 import notes_integer_momentum_route_not_adopted from './notes/integer_momentum_route_not_adopted.ts'
 import notes_minus_sector_not_adopted from './notes/minus_sector_not_adopted.ts'
+import notes_non_ground_citation_sentences from './notes/non_ground_citation_sentences.ts'
 import notes_symmetrized_transfer_matrix_on_sector_exponential_form_not_adopted from './notes/symmetrized_transfer_matrix_on_sector_exponential_form_not_adopted.ts'
 import notes_thermodynamic_limit_column_limit_and_closed_form_remarks from './notes/thermodynamic_limit_column_limit_and_closed_form_remarks.ts'
 
@@ -107,6 +109,7 @@ export type AllNotes = [
   ...typeof notes_008_TV1_hatZ_hatY,
   ...typeof notes_008_group_theory_general,
   ...typeof notes_009_clifford_algebra,
+  ...typeof notes_blocks_unreached_from_final_theorems,
   ...typeof notes_claims_unused_by_chapter_goals_not_adopted,
   ...typeof notes_critical_point_physical_specific_heat_not_adopted,
   ...typeof notes_eigenvalue_problem_full_spectrum_of_transfer_matrix_remarks,
@@ -114,6 +117,7 @@ export type AllNotes = [
   ...typeof notes_eigenvalue_problem_minus_sector_selection_rule_remarks,
   ...typeof notes_integer_momentum_route_not_adopted,
   ...typeof notes_minus_sector_not_adopted,
+  ...typeof notes_non_ground_citation_sentences,
   ...typeof notes_symmetrized_transfer_matrix_on_sector_exponential_form_not_adopted,
   ...typeof notes_thermodynamic_limit_column_limit_and_closed_form_remarks,
 ]

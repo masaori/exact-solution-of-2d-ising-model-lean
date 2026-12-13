@@ -1726,9 +1726,23 @@ i_m := \begin{cases} 1 & (\mu(m) = +1) \\ 2 & (\mu(m) = -1) \end{cases}
       ]),
       displayMath(String.raw`(\sigma_m^z\sigma_{m'}^z)_{kk} = \mu(m)_{\mathbb{C}}\,\mu(m')_{\mathbb{C}}`),
       paragraph([
-        "が成り立つ。記号は ",
-        ref("sigma_z_diagonal_action"),
-        " のものである。",
+      "が成り立つ。ここで ",
+      math(String.raw`\sigma_m^z`),
+      " は ",
+      ref("def_site_pauli_matrices"),
+      " のサイトの Pauli 行列、",
+      math(String.raw`\mathfrak{M}`),
+      " は ",
+      ref("def_row_configurations"),
+      " の行の配置の集合、",
+      math(String.raw`\mu(m)_{\mathbb{C}}`),
+      " は ",
+      math(String.raw`\mu(m)\in\{-1,1\}\subset\mathbb{R}`),
+      " の ",
+      ref("inclusion_rr_to_cc"),
+      " による像、左辺の積は ",
+      ref("mat_mult"),
+      " の行列の積である。",
       ]),
     ],
     proof: [
@@ -3509,106 +3523,6 @@ V_2
         "V_2 の exp の意味（どの代数のどの位相での級数か）が書かれていなかったため、<def_exp> の exp であることを明示した（定義が意味をもつために必要な事項）。",
         "M=2,3,4 と複数の K_2 について、成分定義の V_2 とパウリ表示の V_2 が残差 1e-14 以下で一致することを確認した（sagemath/check/043_claim_transfer_matrix_bridge/check_02_V2_bridge.sage）。2×2 の恒等式も同ファイルで確認している。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認）: 実数の値の包含の段を、一ステップ一定理で式に出した。「V_2 を A のクロネッカー冪で書く」の鎖は、def_transfer_matrix の成分を (exp(…))_ℂ と書き、theorem_exp_product の行のあとに real_inclusion_preserves_finite_product（m → M_col）の 1 行を足した。A の成分は two_by_two_transfer_identity の略記で (exp(K_2ς_iς_j))_ℂ と読むので、包含を因子ごとに出した行から A の成分の行へ直接進む（K_2μ(m)μ'(m) は K_2(μ(m)μ'(m)) と括弧を明示した）。「結論」の鎖は、スカラー ((2s_2)^{1/2})_ℂ を前へ出した行のあとに real_inclusion_preserves_power（r → (2s_2)^{1/2}、m → M_col）の行を足し、前係数を ((2 sinh 2K_2)^{M_col/2})_ℂ と書いた。主張の実数と行列の積 aX は a_ℂX の略記であること（証明でも略記で書き、包含を式の外へ出す行だけ a_ℂ と明示すること）を主張の本文に書いた。Lean は Complex.ofReal_prod・Complex.ofReal_pow・push_cast をやめ、具体版 real_inclusion_preserves_finite_product（M_col = 0 も含む版）・real_inclusion_of_power を同じ行の単位で引き、A の成分の略記の読み方を補題 twoByTwo_apply_eq_real_inclusion（real_inclusion_mul・Complex.ofReal_exp）で置く。",
-      ],
-    },
-  },
-  {
-    id: "transfer_matrix_representation_claim_partition_function_via_pauli_transfer_matrices",
-    kind: "claim",
-    standing: "mainTheorem",
-    title: { text: "Pauli 行列で書いた転送行列による分配関数の表式" },
-    labels: ["partition_function_via_pauli_transfer_matrices"],
-    lean: ["Ising2D.partition_function_via_pauli_transfer_matrices"],
-    statement: [
-      paragraph([
-        "行列の大きさ ",
-        math(String.raw`2^{M_{\mathrm{col}}}`),
-        " は ",
-        ref("def_power_of_integer"),
-        " の整数の冪 ",
-        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
-        " で、",
-        ref("power_of_two_in_integers_is_at_least_one"),
-        " より ",
-        math(String.raw`2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
-        " である。以下のトレース ",
-        math(String.raw`\mathrm{tr}`),
-        " は ",
-        ref("def_trace"),
-        "（",
-        math(String.raw`n \to 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}}`),
-        "）のものである。",
-      ]),
-      paragraph([
-        ref("def_partition_function_2d_ising"),
-        " の ",
-        math(String.raw`Z`),
-        "、",
-        ref("def_site_pauli_matrices"),
-        " のサイトごとの Pauli 行列族 ",
-        math(String.raw`\sigma_m^x, \sigma_m^z \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        " と ",
-        ref("def_site_pauli_periodic_extension"),
-        " の周期的な延長、",
-        ref("def_second_dual_coupling_constant"),
-        " の ",
-        math(String.raw`K_2^*\in\mathbb{R}_{>0}`),
-        "、",
-        ref("def_second_transfer_matrix_prefactor"),
-        " の前係数 ",
-        math(String.raw`(2\sinh 2K_2)^{M_{\mathrm{col}}/2}\in\mathbb{R}_{>0}`),
-        " について、",
-        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
-        " のとき",
-      ]),
-      displayMath(
-        String.raw`\bigl(Z(K_1, K_2)\bigr)_{\mathbb{C}} = \mathrm{tr}\!\left(\left(
-  \exp\!\left(K_1 \sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^z\sigma_{m+1}^z\right)
-  (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(K_2^*\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x\right)
-\right)^{N_{\mathrm{row}}}\right)`,
-      ),
-      paragraph([
-        "が成り立つ。ここに現れる ",
-        math(String.raw`\exp`),
-        " は、",
-        ref("def_exp"),
-        " で成分級数として定めた行列の指数関数、",
-        math(String.raw`r_{\mathbb{C}}`),
-        " は ",
-        ref("inclusion_rr_to_cc"),
-        " の略記である。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        ref("def_transfer_matrix"),
-        " の ",
-        math(String.raw`V_1, V_2 \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        " を用いる。",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\bigl(Z(K_1, K_2)\bigr)_{\mathbb{C}}
-&= \mathrm{tr}\!\left((V_1 V_2)^{N_{\mathrm{row}}}\right)
-&&(\because\ \blkref{partition_function_via_transfer_matrix}) \\
-&= \mathrm{tr}\!\left(\left(
-  \exp\!\left(K_1 \sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^z\sigma_{m+1}^z\right)
-  V_2
-\right)^{N_{\mathrm{row}}}\right)
-&&(\because\ \blkref{first_transfer_matrix_pauli_form}) \\
-&= \mathrm{tr}\!\left(\left(
-  \exp\!\left(K_1 \sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^z\sigma_{m+1}^z\right)
-  (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(K_2^*\sum_{m=1}^{M_{\mathrm{col}}}\sigma_m^x\right)
-\right)^{N_{\mathrm{row}}}\right)
-&&(\because\ \blkref{second_transfer_matrix_pauli_form})
-\end{aligned}`,
-      ),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-10-31: 章立ての組み直しで、転送行列による表示の章のゴールの式を一つの主張として立てた。既存の三つの主張を代入するだけで、新しい証明は無い。",
-        "2026-11-06（Lean の通しの証明のゴールラインの確認）: partition_function_via_transfer_matrix の左辺を (Z(K_1,K_2))_ℂ と書き直したのに合わせ、主張と鎖の左辺を (Z(K_1,K_2))_ℂ にした。",
       ],
     },
   },

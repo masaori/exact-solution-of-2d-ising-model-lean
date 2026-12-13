@@ -4475,7 +4475,7 @@ u
         " で正の数どうしの積は正）なので ",
         math(String.raw`\beta\neq 0`),
         " であり、",
-        ref("real_inclusion_preserves_inverse"),
+        "〔real_inclusion_preserves_inverse〕",
         "（",
         math(String.raw`r \to \beta`),
         "）により ",
@@ -4526,7 +4526,7 @@ u
 &= \bigl(|u|^2\bigr)_{\mathbb{C}}\,\bigl(\beta_{\mathbb{C}}\bigr)^{-1}
 &&(\because\ \blkref{complex_conjugate_times_self}\ (z \to u))\\
 &= \bigl(|u|^2\bigr)_{\mathbb{C}}\,\bigl(\beta^{-1}\bigr)_{\mathbb{C}}
-&&(\because\ \blkref{real_inclusion_preserves_inverse}\ (r \to \beta)\ \text{を右辺から左辺へ})\\
+&&(\because\ \text{〔real_inclusion_preserves_inverse〕}\ (r \to \beta)\ \text{を右辺から左辺へ})\\
 &= \bigl(|u|^2\,\beta^{-1}\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{real_inclusion_preserves_product}\ (a \to |u|^2,\ b \to \beta^{-1}))\\
 &= \bigl(|u|^2\,(\|B\|^2)^{-1}\bigr)_{\mathbb{C}}

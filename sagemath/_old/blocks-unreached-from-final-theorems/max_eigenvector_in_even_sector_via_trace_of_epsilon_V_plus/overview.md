@@ -4,6 +4,8 @@
 
 **対象ラベル**: `max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus` （structured-latex 側の安定識別子）
 
+- 2026-12-13: 本文の最終定理から引用をたどって届かないので、主張と証明を参照用ノート `structured-latex/notes/blocks_unreached_from_final_theorems.ts` へ移した。この検算は、移したノートの証明の検算として残す。
+
 - ファイル: `structured-latex/content/eigenvalue_problem_eigenvector_of_max_eigenvalue.ts`
   （ブロック `eigenvector_of_max_eigenvalue_claim_trace_positive_implies_even_eigenvector`）
 - 主張: (1) `tr(εV^{(+)}) = (2e^{−K_2} cosh K_1)^M + (2e^{K_2} sinh K_1)^M ∈ ℝ_{>0}`、(2) `im Q̌_{(1,…,1)} ⊆ F^{(+)}`
@@ -31,7 +33,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus
+cd sagemath/_old/blocks-unreached-from-final-theorems/max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus
 sage check_goal_chain.sage
 sage check_part2_chains_exact.sage   # 引数で M_col を指定できる（既定は 2 3）
 ```

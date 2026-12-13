@@ -442,9 +442,7 @@ export default defineBlocks([
       paragraph([
         "The symbols ",
         math(String.raw`E_{x}, E_{-x}, E_{y}, E_{-y} \in \mathbb{R}`),
-        " denote, as in the proof of ",
-        ref("cosh_addition_formula"),
-        ", the values ",
+        " denote the values ",
         math(String.raw`\exp(x), \exp(-x), \exp(y), \exp(-y)`),
         " of the real exp of ",
         ref("def_scalar_exp"),

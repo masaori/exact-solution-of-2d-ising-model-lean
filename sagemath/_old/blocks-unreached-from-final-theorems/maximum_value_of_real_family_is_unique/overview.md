@@ -4,6 +4,8 @@
 
 **対象ラベル**: `maximum_value_of_real_family_is_unique` （structured-latex 側の安定識別子）
 
+- 2026-12-13: 本文の最終定理から引用をたどって届かないので、主張と証明を参照用ノート `structured-latex/notes/blocks_unreached_from_final_theorems.ts` へ移した。この検算は、移したノートの証明の検算として残す。
+
 - ファイル: `structured-latex/content/000_calculation_formulae_00_09.ts`
 - ブロック: `calc_formulae_claim_maximum_value_of_real_family_is_unique`（実数の族の最大値は一つしかない）
 - 範囲: 主張と、証明の 2 本の 2 行の鎖（`m = x_{i_0} ≤ m'`・`m' = x_{i_0'} ≤ m`）と反対称律の結論

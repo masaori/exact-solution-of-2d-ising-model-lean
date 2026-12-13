@@ -2671,21 +2671,6 @@ X\,\check{n}_\nu
         "。",
       ]),
       paragraph([
-        "**因子として ",
-        math(String.raw`\check{n}_\mu`),
-        " と ",
-        math(String.raw`I - \check{n}_\mu`),
-        " の混在を許しているのが要点である。** これにより ",
-        ref("check_joint_eigenspace_decomposition"),
-        " の ",
-        math(String.raw`\mathrm{tr}\!\left(\check{Q}_\epsilon\right) = 1`),
-        " が、",
-        math(String.raw`\prod_{\mu \notin T}\left(I - \check{n}_\mu\right)`),
-        " を部分集合の和へ展開して二項定理で足し上げる、という手順を経ずに直接得られる（",
-        math(String.raw`k = M_{\mathrm{col}}`),
-        " の場合）。",
-      ]),
-      paragraph([
         "行列の大きさ ",
         math(String.raw`2^{M_{\mathrm{col}}}`),
         " は ",
@@ -4196,11 +4181,7 @@ E_K \check{Q}_\epsilon
 \end{aligned}`,
       ),
       paragraph([
-        "を得る。**この左からの形（",
-        math(String.raw`\check{Q}_\epsilon`),
-        " を固有方程式の両辺に左から掛ける使い方）が ",
-        ref("max_eigenvalue_of_V_plus_simple"),
-        " (3) で必要になる。**",
+        "を得る。",
       ]),
       paragraph([
         "Step 4（固有値の言い換え）。",
@@ -4656,10 +4637,7 @@ E_K \check{Q}_\epsilon
       ),
       paragraph([
         "Step 4（正値性）。",
-        ref("gamma_theta_tilde_mu_positive"),
-        " より ",
-        math(String.raw`\gamma(\tilde\theta_\mu) \in \mathbb{R}_{>0}`),
-        " であり、各 ", math(String.raw`\mu`), " について次の鎖を得る。",
+        "各 ", math(String.raw`\mu`), " について次の鎖を得る。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -7213,207 +7191,6 @@ V^{(+)}y
         "2026-11-03: (3) の後半の名前だけの根拠を鎖にした。「0 でない複素数なので割ることができて」を、d := (Λ̌_{ε'})_ℂ − (Λ̌_max)_ℂ の置き方（d ≠ 0 と d^{-1} は (2)・inclusion_rr_to_cc・complex_numbers_form_a_field から鎖の前に置いた）、difference_of_scalar_multiples_of_one_matrix・matrix_difference_zero_iff_equal の 4 行と、scalar_multiple_by_one・d^{-1}d = 1_ℂ・scalar_multiple_is_associative・scalar_multiple_of_zero_matrix の 5 行にした。x = Σ_ε Q̌_ε x から ε ≠ (1,…,1) の項を消す行を、identity_matrix_is_left_unit_of_mat_mult・check_joint_eigenspace_decomposition (2)・sum_over_binary_words_distributes_in_left_factor・sum_over_binary_words_with_one_nonzero_term の 4 行にした。逆向きの「eigenvalues_of_V_plus (1) と eigenvalues_of_check_Vprime の Step 4 と同じ計算で従う」を、Q̌_{(1,…,1)}y = y の 8 行（eigenvalues_of_check_Vprime の Step 4 と同じ行）と V^{(+)}y = Λ̌_max y の 6 行にした。主張は変えていない。Lean の Ising2D.Qproj_mulVec_eq_zero_of_eigen（差と割り算の鎖）・Ising2D.colVec_eq_Qproj_mul_of_zero（項を消す鎖。Ising2D.eq_Qproj_univ_mulVec_of_eigen が数ベクトルへ運ぶ）・Ising2D.VPlus_mulVec_of_mem_range_Qproj_univ（逆向きの鎖）は同じ行の calc である。数値検証: sagemath/check/050_claim_even_sector_eigenvalues/check_max_eigenvalue_simple_step3_eigenspace_chains.sage。",
         "2026-11-03: (1) の散文（Θ^{(1/2)}_{M_col} = {θ~_μ}、M_col 個の値が相異なるので集合の上の和を Σ_{μ=1}^{M_col} へ付け替える、eigenvalues_of_V_plus の表式と比べる）を、eigenvalues_of_V_plus (2)・θ~_μ の定義・def_Theta_delta_M（δ → 1/2）・def_Lambda_delta_M（δ → 1/2）の 4 行の鎖にした。def_Theta_delta_M を集合から添字 μ の族 θ^{(δ)}_{M_col,μ} へ、def_Lambda_delta_M の和を添字の和へ改めたので、元が相異なることの証明と和の付け替えは要らなくなった（主張は不変）。",
         "2026-11-04: 全証明の SageMath 検算として、(2) の散文「左辺を移項して」「real_exp_strictly_increasing より」「s_2 > 0 より 2s_2 > 0 であり、その実数冪として (2s_2)^{M_col/2} > 0」を、移項と real_exp_strictly_increasing を引く 2 行の含意の鎖と、def_indexed_hyperbolic_abbreviations の s_2 = sinh 2K_2・def_second_transfer_matrix_prefactor の (2 sinh 2K_2)^{M_col/2} ∈ ℝ_{>0} を引く 2 行の鎖にした（主張は不変）。数値検証: sagemath/check/max_eigenvalue_of_V_plus_simple/（050 の check_26・check_max_eigenvalue_simple_step1〜3 を移したもの、実際の V^{(+)} と本文の ψ̌ で主張 (1)(2)(3) と鎖を厳密に確かめる check_claim_with_actual_V_plus.sage）。",
-      ],
-    },
-  },
-  {
-    id: "eigenvalues_of_V_plus_claim_c_value_eigenvalues_and_strict_maximum",
-    kind: "claim",
-    standing: "mainTheorem",
-    title: {
-      tex: String.raw`V^{(+)}\check{Q}_\epsilon = \check\Lambda_\epsilon\check{Q}_\epsilon \text{ と } \max_\epsilon \check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)} = \Lambda^{(1/2)}_{M_{\mathrm{col}}}`,
-    },
-    labels: ["V_plus_eigenvalues_with_c_value_and_strict_maximum"],
-    lean: ["Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum"],
-    statement: [
-      paragraph([
-        math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
-        "、",
-        math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
-        " とする。",
-        ref("def_V_plus"),
-        " の ",
-        math(String.raw`V^{(+)} \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        "、",
-        ref("def_check_number_operator"),
-        " の ",
-        math(String.raw`\check{n}_\mu \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        "（",
-        math(String.raw`\mu \in \check{\mathcal{M}}`),
-        "、",
-        ref("def_check_index_set"),
-        "）、",
-        ref("def_gamma_theta"),
-        " の ",
-        math(String.raw`\gamma(\tilde\theta_\mu) \in \mathbb{R}`),
-        "（",
-        math(String.raw`\mathbb{R}`),
-        " に住むのは、",
-        ref("def_arccosh"),
-        " が逆双曲線余弦を実対数で定めるため）、",
-        math(String.raw`I := I_{\mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})}`),
-        "、",
-        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
-        " に対する ",
-        ref("check_joint_eigenspace_decomposition"),
-        " の ",
-        math(String.raw`\check{Q}_\epsilon \in \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})`),
-        " と ",
-        ref("eigenvalues_of_V_plus"),
-        " の ",
-        math(String.raw`\check\Lambda_\epsilon \in \mathbb{R}`),
-        "、",
-        ref("def_Lambda_delta_M"),
-        " の ",
-        math(String.raw`\Lambda^{(1/2)}_{M_{\mathrm{col}}} \in \mathbb{R}`),
-        "（この二つが ",
-        math(String.raw`\mathbb{R}`),
-        " に住むのは、実数 ",
-        math(String.raw`\gamma(\tilde\theta_\mu)`),
-        " の和を実数の指数関数に入れ、",
-        math(String.raw`2\sinh 2K_2 > 0`),
-        " の実数冪を掛けた値だから）について、次が成り立つ。",
-      ]),
-      list([
-        [
-          math(String.raw`\text{(1)}\quad V^{(+)} = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)`),
-          "。すなわち ",
-          ref("V_plus_eq_c_exp_sum_gamma_check_number_operator"),
-          " の式は ",
-          math(String.raw`c = (2\sinh 2K_2)^{M_{\mathrm{col}}/2}`),
-          " で成り立つ。",
-        ],
-        [
-          math(String.raw`\text{(2)}\quad V^{(+)}\check{Q}_\epsilon = \check\Lambda_\epsilon\check{Q}_\epsilon
-\quad \left(\epsilon \in \{0,1\}^{\check{\mathcal{M}}}\right)`),
-        ],
-        [
-          math(String.raw`\text{(3)}\quad \Lambda^{(1/2)}_{M_{\mathrm{col}}} = \check\Lambda_{(1,\dots,1)}
-= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\right)`),
-        ],
-        [
-          math(String.raw`\text{(4)}\quad \epsilon \neq (1,\dots,1) \ \Longrightarrow\ \check\Lambda_\epsilon < \check\Lambda_{(1,\dots,1)}`),
-          "。とくに ",
-          math(String.raw`\check\Lambda_{(1,\dots,1)}`),
-          " は族 ",
-          math(String.raw`(\check\Lambda_\epsilon)_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}}`),
-          " の ",
-          ref("def_maximum_value_of_real_family"),
-          " の意味の最大値であり、",
-          ref("def_max_of_real_family"),
-          " の記号で ",
-          math(String.raw`\max_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)}`),
-          " である。",
-        ],
-      ]),
-    ],
-    proof: [
-      paragraph(["(1)"]),
-      displayMath(
-        String.raw`\begin{aligned}
-V^{(+)}
-&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\,\check{V}'
-&&(\because\ \blkref{constant_c_value_even_sector}) \\
-&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\check{X}\right)
-&&(\because\ \blkref{def_check_Vprime}\ \text{の}\ \check{V}' := \exp(\check{X})) \\
-&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check\psi_\mu^\dagger\,\check\psi_{M_{\mathrm{col}}+1-\mu} - \tfrac12 I\right)\right)
-&&(\because\ \blkref{def_check_Vprime}\ \text{の}\ \check{X}\ \text{の定義}) \\
-&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\sum_{\mu \in \check{\mathcal{M}}} \gamma(\tilde\theta_\mu)\left(\check{n}_\mu - \tfrac12 I\right)\right)
-&&(\because\ \blkref{def_check_number_operator}\ \text{の}\ \check{n}_\mu := \check\psi_\mu^\dagger\,\check\psi_{M_{\mathrm{col}}+1-\mu})
-\end{aligned}`,
-      ),
-      paragraph(["(2)"]),
-      displayMath(
-        String.raw`V^{(+)}\check{Q}_\epsilon = \check\Lambda_\epsilon\check{Q}_\epsilon
-\qquad (\because\ \blkref{eigenvalues_of_V_plus}\ \text{(1)})`,
-      ),
-      paragraph(["(3)"]),
-      displayMath(
-        String.raw`\begin{aligned}
-\Lambda^{(1/2)}_{M_{\mathrm{col}}}
-&= \check\Lambda_{\max}
-&&(\because\ \blkref{max_eigenvalue_of_V_plus_simple}\ \text{(1) を右辺から左辺へ}) \\
-&= \check\Lambda_{(1,\dots,1)}
-&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{(2) の}\ \check\Lambda_{\max} := \check\Lambda_{(1,\dots,1)})
-\end{aligned}`,
-      ),
-      paragraph(["であり、"]),
-      displayMath(
-        String.raw`\begin{aligned}
-\check\Lambda_{(1,\dots,1)}
-&= \check\Lambda_{\max}
-&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{(2) の}\ \check\Lambda_{\max} := \check\Lambda_{(1,\dots,1)}\ \text{を右辺から左辺へ}) \\
-&= (2\sinh 2K_2)^{M_{\mathrm{col}}/2}\exp\!\left(\frac12\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma(\tilde\theta_\mu)\right)
-&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{(2) の}\ \check\Lambda_{\max}\ \text{の値})
-\end{aligned}`,
-      ),
-      paragraph(["である。"]),
-      paragraph([
-        "(4) ",
-        math(String.raw`\epsilon \neq (1,\dots,1)`),
-        " とする。",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\check\Lambda_\epsilon
-&< \check\Lambda_{\max}
-&&(\because\ \blkref{max_eigenvalue_of_V_plus_simple}\ \text{(2)}) \\
-&= \check\Lambda_{(1,\dots,1)}
-&&(\because\ \blkref{eigenvalues_of_V_plus}\ \text{(2) の}\ \check\Lambda_{\max} := \check\Lambda_{(1,\dots,1)})
-\end{aligned}`,
-      ),
-      paragraph([
-        math(String.raw`\check\Lambda_{(1,\dots,1)}`),
-        " が族 ",
-        math(String.raw`(\check\Lambda_\epsilon)_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}}`),
-        " の最大値であることを、",
-        ref("def_maximum_value_of_real_family"),
-        " の (1)(2) で示す。(1) ",
-        math(String.raw`(1,\dots,1) \in \{0,1\}^{\check{\mathcal{M}}}`),
-        " について ",
-        math(String.raw`\check\Lambda_{(1,\dots,1)} = \check\Lambda_{(1,\dots,1)}`),
-        " である。(2) ",
-        math(String.raw`\epsilon \in \{0,1\}^{\check{\mathcal{M}}}`),
-        " を取る。",
-        math(String.raw`\epsilon = (1,\dots,1)`),
-        " のとき",
-      ]),
-      displayMath(
-        String.raw`\check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)}
-\qquad (\because\ \epsilon = (1,\dots,1))`,
-      ),
-      paragraph([
-        "なので ",
-        math(String.raw`\check\Lambda_\epsilon \leq \check\Lambda_{(1,\dots,1)}`),
-        " である。",
-        math(String.raw`\epsilon \neq (1,\dots,1)`),
-        " のとき",
-      ]),
-      displayMath(
-        String.raw`\check\Lambda_\epsilon < \check\Lambda_{(1,\dots,1)}
-\qquad (\because\ \text{(4) の前半の鎖})`,
-      ),
-      paragraph([
-        "なので ",
-        math(String.raw`\check\Lambda_\epsilon \leq \check\Lambda_{(1,\dots,1)}`),
-        " である。よって ",
-        math(String.raw`\check\Lambda_{(1,\dots,1)}`),
-        " は族 ",
-        math(String.raw`(\check\Lambda_\epsilon)_{\epsilon}`),
-        " の最大値であり、",
-      ]),
-      displayMath(
-        String.raw`\max_{\epsilon \in \{0,1\}^{\check{\mathcal{M}}}} \check\Lambda_\epsilon = \check\Lambda_{(1,\dots,1)}
-\qquad (\because\ \blkref{def_max_of_real_family}\ \text{と}\ \blkref{maximum_value_of_real_family_is_unique})`,
-      ),
-      paragraph(["である。"]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-10-31: 章立ての組み直しで、V^{(+)} の固有値の章のゴールの式を一つの主張として立てた。既存の主張 constant_c_value_even_sector・eigenvalues_of_V_plus・max_eigenvalue_of_V_plus_simple を並べ、V̌'・X̌・ň_μ・Λ̌_ε の定義を代入するだけで、新しい証明は無い。",
-        "2026-11-04: (3) の 5 行の鎖の名前だけの根拠（「eigenvalues_of_V_plus (2)：最大のものは全ての ε_μ = 1 を取ったとき」「Λ̌_ε の定義に ε_μ = 1 を代入」「1 − ½ = ½」「分配法則」）を、主張の二つの等号ごとの 2 本の鎖にした。Λ^{(1/2)}_{M_col} = Λ̌_max（max_eigenvalue_of_V_plus_simple (1) を右辺から左辺へ）= Λ̌_{(1,…,1)}（eigenvalues_of_V_plus (2) の Λ̌_max := Λ̌_{(1,…,1)}）と、Λ̌_{(1,…,1)} = Λ̌_max = (2 sinh 2K_2)^{M_col/2} exp(½Σγ(θ~_μ))（同じ置き方を右辺から左辺へ、eigenvalues_of_V_plus (2) の Λ̌_max の値）である。値の計算（ǧ(1,…,1) = ½Σγ）は eigenvalues_of_V_plus の証明が一ステップ一定理で済ませているので繰り返さない。この置き方は eigenvalues_of_V_plus の証明の中でしか書かれていなかったので、その主張 (2) に Λ̌_max := Λ̌_{(1,…,1)}、Λ̌_min := Λ̌_{(0,…,0)} を書き足した（内容は不変）。(4) の 2 行目の根拠も同じ置き方にした。Lean の Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum の (3) は同じ行の calc 二本で、値の行は Ising2D.checkBigLambda_max_eq。数値検証: sagemath/check/V_plus_eigenvalues_with_c_value_and_strict_maximum/check_goal_chain.sage。",
-        "2026-11-04: (4) の後半の散文「集合 {Λ̌_ε} は有限集合で Λ̌_{(1,…,1)} を含み、他の元は小さいので最大元が存在して max = Λ̌_{(1,…,1)}」が最大値と max を定義せずに使っていたので、定義 def_maximum_value_of_real_family（族の最大値: ある i_0 で x_{i_0} = m、すべての i で x_i ≤ m）・主張 maximum_value_of_real_family_is_unique・記号の定義 def_max_of_real_family を 000_calculation_formulae_00_09.ts に足し、(4) の後半を、Λ̌_{(1,…,1)} が最大値の定義の (1)(2) を満たすこと（(2) は ε = (1,…,1) と ε ≠ (1,…,1) の場合分け。後者は前半の鎖）と、記号の定義で max_ε Λ̌_ε = Λ̌_{(1,…,1)} とする行に書き下した。主張の文にも、最大値と記号 max の定義を引く形で書いた（内容は不変）。有限性は使わないので外した。Lean の Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum に同じ内容の 6 つ目の連言（IsMaxValueOfRealFamily と maxOfRealFamily）を足した。",
       ],
     },
   },

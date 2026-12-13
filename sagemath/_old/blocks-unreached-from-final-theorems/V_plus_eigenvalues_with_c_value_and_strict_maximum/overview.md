@@ -4,6 +4,8 @@
 
 **対象ラベル**: `V_plus_eigenvalues_with_c_value_and_strict_maximum` （structured-latex 側の安定識別子）
 
+- 2026-12-13: 本文の最終定理から引用をたどって届かないので、主張と証明を参照用ノート `structured-latex/notes/blocks_unreached_from_final_theorems.ts` へ移した。この検算は、移したノートの証明の検算として残す。
+
 - ファイル: `structured-latex/content/eigenvalue_problem_eigenvalues_of_V_plus.ts`
   （ブロック `eigenvalues_of_V_plus_claim_c_value_eigenvalues_and_strict_maximum`）
 - 主張: (1) `V^{(+)} = (2 sinh 2K_2)^{M/2} exp(Σ_{μ ∈ 𝓜̌} γ(θ̃_μ)(ň_μ − ½I))`、(2) `V^{(+)} Q̌_ε = Λ̌_ε Q̌_ε`、
@@ -36,7 +38,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/V_plus_eigenvalues_with_c_value_and_strict_maximum
+cd sagemath/_old/blocks-unreached-from-final-theorems/V_plus_eigenvalues_with_c_value_and_strict_maximum
 sage check_goal_chain.sage
 ```
 

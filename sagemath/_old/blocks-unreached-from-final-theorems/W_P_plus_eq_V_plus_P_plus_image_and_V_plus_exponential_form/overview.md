@@ -4,6 +4,8 @@
 
 **対象ラベル**: `W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form` （structured-latex 側の安定識別子）
 
+- 2026-12-13: 本文の最終定理から引用をたどって届かないので、主張と証明を参照用ノート `structured-latex/notes/blocks_unreached_from_final_theorems.ts` へ移した。この検算は、移したノートの証明の検算として残す。
+
 - ファイル: `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`
   （ブロック `projection_and_jordan_wigner_claim_W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`）
 - 主張（`ε` の固有値 `+1` の固有空間への射影と Jordan–Wigner 表示の章の章末の主張）: `M_col ≥ 2`、`K_1, K_2 > 0` のとき
@@ -29,7 +31,7 @@
 ## 実行方法
 
 ```bash
-cd sagemath/check/W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form
+cd sagemath/_old/blocks-unreached-from-final-theorems/W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form
 sage check_goal.sage
 ```
 
