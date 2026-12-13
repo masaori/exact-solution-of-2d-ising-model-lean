@@ -4997,14 +4997,4 @@ y_{\mathbb{C}} - z_{\mathbb{C}}
       ],
     },
   },
-  {
-    id: "calc_formulae_009_sqrt_minus_one",
-    kind: "definition",
-    origin: { path: "_old/typst/parts/000_計算公式/009_definition_sqrt_minus_1.typ", ordinal: 10 },
-    title: { tex: "\\sqrt{-1}" },
-    labels: [],
-    statement: [
-      displayMath("\\sqrt{-1}:=\\sqrt{-1_{\\mathbb{C}}}"),
-    ],
-  },
 ]);

@@ -1454,17 +1454,7 @@ Q_{s+1}
         math(String.raw`-i := (-1_{\mathbb C})\,i`),
         " (",
         ref("multiply_by_minus_one"),
-        "). The proof of (2) uses the values ",
-        math(String.raw`\cos(2\pi n_{\mathbb R})=1_{\mathbb R}`),
-        ", ",
-        math(String.raw`\sin(2\pi n_{\mathbb R})=0_{\mathbb R}`),
-        " (",
-        math(String.raw`n\in\mathbb Z`),
-        ") of ",
-        math(String.raw`\cos,\sin`),
-        " on all real numbers. As stated in the preamble of ",
-        ref("euler_formula_cos_sin"),
-        ", the extension to all real numbers is not yet developed in this paper, so (2) presupposes that extension.",
+        ").",
       ]),
     ],
     proof: [
@@ -1561,16 +1551,6 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
         math(String.raw`-i(\cdot)_{\mathbb C}`),
         " in the claim is the product with this ",
         math(String.raw`-i`),
-        ". On the other hand, ",
-        math(String.raw`-i\theta_{\mathbb C}`),
-        " in ",
-        ref("exp_of_negative_i_real_as_cos_minus_i_sin"),
-        " means ",
-        math(String.raw`-(i\theta_{\mathbb C})`),
-        ", following the reading in ",
-        ref("euler_formula_cos_sin"),
-        ", so before citing it we rewrite using ",
-        ref("negative_i_times_complex_is_negation_of_i_times"),
         ".",
       ]),
       displayMath(
@@ -1592,6 +1572,24 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
    &&(\because\ 1_{\mathbb C}\text{ is the multiplicative identity}\ (\blkref{complex_numbers_form_a_field}))
 \end{aligned}`,
       ),
+      paragraph([
+        "Further, we rewrite the image in the real numbers of the integer ",
+        math(String.raw`0_{\mathbb Z}-j`),
+        ".",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-j)
+&= \iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z})-\iota_{\mathbb Z\to\mathbb R}(j)
+   &&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a \to 0_{\mathbb Z},\ b \to j)\bigr) \\
+&= 0_{\mathbb R}-j_{\mathbb R}
+   &&\bigl(\because\ \blkref{inclusion_zz_to_rr}\text{: }\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}):=0_{\mathbb R}\text{ and }\blkref{def_theta_tilde}\text{: }j_{\mathbb R}:=\iota_{\mathbb Z\to\mathbb R}(j)\bigr) \\
+&= 0_{\mathbb R}+(-j_{\mathbb R})
+   &&\bigl(\because\ \blkref{def_real_difference}\ (y \to 0_{\mathbb R},\ z \to j_{\mathbb R})\bigr) \\
+&= -j_{\mathbb R}
+   &&\bigl(\because\ 0_{\mathbb R}\text{ is the }\mathbb R\text{ additive identity}\ (\blkref{set_and_algebra_notation})\bigr)
+\end{aligned}`,
+      ),
       paragraph(["Using these, starting from the left-hand side of the claim,"]),
       displayMath(
         String.raw`\begin{aligned}
@@ -1608,24 +1606,14 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
    &&(\because\ \blkref{scalar_exp_product}\text{ with }K=\mathbb C\text{}) \\
 &= \exp\!\left(-\left(i(2\pi j_{\mathbb R})_{\mathbb C}\right)\right)\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
    &&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to (2\pi j_{\mathbb R})_{\mathbb C})\bigr) \\
-&= \left((\cos(2\pi j_{\mathbb R}))_{\mathbb C} - i(\sin(2\pi j_{\mathbb R}))_{\mathbb C}\right)\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
-   &&(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\text{ with }\theta=2\pi j_{\mathbb R}\text{}) \\
-&= \left((1_{\mathbb R})_{\mathbb C} - i(\sin(2\pi j_{\mathbb R}))_{\mathbb C}\right)\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
-   &&(\because\ j\in\mathbb Z\text{ and, on all real numbers, }\cos(2\pi n_{\mathbb R})=1_{\mathbb R}) \\
-&= \left((1_{\mathbb R})_{\mathbb C} - i(0_{\mathbb R})_{\mathbb C}\right)\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
-   &&(\because\ j\in\mathbb Z\text{ and, on all real numbers, }\sin(2\pi n_{\mathbb R})=0_{\mathbb R}) \\
-&= \left(1_{\mathbb C} - i\cdot0_{\mathbb C}\right)\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
-   &&\bigl(\because\ (1_{\mathbb R})_{\mathbb C}=(1_{\mathbb R},0_{\mathbb R})=1_{\mathbb C},\ (0_{\mathbb R})_{\mathbb C}=(0_{\mathbb R},0_{\mathbb R})=0_{\mathbb C}\ (\blkref{inclusion_rr_to_cc},\ \blkref{complex_numbers_form_a_field}\text{: identity element and zero element})\bigr) \\
-&= \left(1_{\mathbb C} - 0_{\mathbb C}\right)\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
-   &&(\because\ \blkref{complex_times_zero_is_zero}) \\
-&= \left(1_{\mathbb C} + (-0_{\mathbb C})\right)\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
-   &&(\because\ \blkref{def_complex_difference}) \\
-&= \left(1_{\mathbb C} + (-1_{\mathbb C})\,0_{\mathbb C}\right)\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
-   &&(\because\ \blkref{multiply_by_minus_one}) \\
-&= \left(1_{\mathbb C} + 0_{\mathbb C}\right)\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
-   &&(\because\ \blkref{complex_times_zero_is_zero}) \\
+&= \exp\!\left(i\left(-(2\pi j_{\mathbb R})\right)_{\mathbb C}\right)\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
+   &&\bigl(\because\ \blkref{i_times_negated_real_is_negation_of_i_times}\ (\theta \to 2\pi j_{\mathbb R})\text{ from right to left}\bigr) \\
+&= \exp\!\left(i\left(2\pi(-j_{\mathbb R})\right)_{\mathbb C}\right)\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
+   &&\bigl(\because\ \blkref{real_times_negation_is_negation_of_product}\ (x \to 2\pi,\ t \to j_{\mathbb R})\text{ from right to left}\bigr) \\
+&= \exp\!\left(i\left(2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-j)\right)_{\mathbb C}\right)\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
+   &&(\because\ \text{the third chain of the preparation, from right to left}) \\
 &= 1_{\mathbb C}\exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
-   &&(\because\ 0_{\mathbb C}\text{ is the additive identity}\ (\blkref{complex_numbers_form_a_field})) \\
+   &&\bigl(\because\ \blkref{exp_of_i_two_pi_integer_is_one}\ (n \to 0_{\mathbb Z}-j)\bigr) \\
 &= \exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
    &&(\because\ 1_{\mathbb C}\text{ is the multiplicative identity}\ (\blkref{complex_numbers_form_a_field}))
 \end{aligned}`,
@@ -1648,6 +1636,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
         "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49a)。整数 1 の実数の像についての名前だけの根拠の件）: (1) の鎖の 4 行目の名前だけの根拠「ι_{ℤ→ℝ} は単位元を保つ」を、inclusion_zz_to_rr_of_one（ι_{ℤ→ℝ}(1_ℤ) = 1_ℝ）を左辺から右辺へ当てる参照にした。主張・鎖・段数は不変。",
         "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49b1)。整数の実数の像の和と零についての名前だけの根拠の件）: (1) の鎖の 3 行目の名前だけの根拠「ι_{ℤ→ℝ} は和を保つ」を、inclusion_zz_to_rr_preserves_sum_of_nonnegatives（a → M_col, b → 1_ℤ。M_col ∈ ℤ_{≥2} と 1_ℤ はともに ℤ_{≥0} の元）の参照にした。主張・鎖・段数は不変。",
         "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49b4)。ℤ 全体で差を保つ主張の件）: (1) の鎖の 2 行目の名前だけの根拠「ι_{ℤ→ℝ} は和と零を保つので差を保つ」を、新しく足した inclusion_zz_to_rr_preserves_difference（a → M_col + 1、b → μ）の参照にした。主張・鎖・段数は不変。Lean の thetaTilde_conj の対応する段の Int.cast_sub を Ising2D.inclusion_zz_to_rr_preserves_difference に替えた。",
+        "2026-12-13: 実数の cos・sin・π を real_cos_sin_and_pi_used_without_proof から持ち込むことにしたので、主張の「全実数上の cos(2πn)=1・sin(2πn)=0 の拡張は未整備なので (2) はそれを前提とする」を消した。(2) の主鎖は exp_of_negative_i_real_as_cos_minus_i_sin と名前だけの cos(2πn)=1・sin(2πn)=0 の行を使わず、i_times_negated_real_is_negation_of_i_times・real_times_negation_is_negation_of_product で exp(i(2π ι(0_ℤ - j))_ℂ) へ運び、exp_of_i_two_pi_integer_is_one で 1_ℂ にする鎖にした。そのため準備に ι(0_ℤ - j) = -j_ℝ の第三の鎖を足し、準備の文から exp_of_negative_i_real_as_cos_minus_i_sin・euler_formula_cos_sin の読みの説明を外した。(1) と主張の式は不変。",
       ],
     },
   },
@@ -2400,21 +2389,13 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Y}_{\mu_{\mathbb Z}}
         math(String.raw`\sinh 2K_1 \sinh 2K_2 = 1`),
         "). Hence all the claims below are stated **without case distinction**.",
       ]),
-      paragraph([
-        "Moreover, the square root ",
-        math(String.raw`\sqrt{-\gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu)}`),
-        " appearing in the eigenvalues is determined to be the positive real number ",
-        math(String.raw`\left|\gamma_2(\tilde\theta_\mu)\right|`),
-        " (",
-        ref("relation_of_gamma_2_theta_tilde"),
-        "). Hence there is no need to discuss branches of the complex square root, and the eigenvalues and eigenvectors are obtained simply by substituting them and checking.",
-      ]),
     ],
     conversion: {
       status: "added",
       notes: [
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",
         "2026-10-31: 章立ての組み直しで、旧い章「A(θ̃_μ) の対角化」の案内文をこの章の対角化の前へ移した。題を式で指すものにし、「この章」を「以下」に直し、「半整数運動量」の語と、ψ̌ の導入へ進まないとする段落（組み直した章では ψ̌ の導入まで続くので事実に合わない）を外した。",
+        "2026-12-13: 複素平方根を本文から外し、固有値を γ_1(θ̃_μ) ± |γ_2(θ̃_μ)| と直接定めることにしたので、根号 √(-γ_2γ_2(-)) が |γ_2| に確定するので複素平方根の分枝を論じる必要がない、とする段落を消した。",
       ],
     },
   },
@@ -2560,8 +2541,6 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Y}_{\mu_{\mathbb Z}}
         math(String.raw`-(i\theta)`),
         " of ",
         ref("multiply_by_minus_one"),
-        ", following the reading in ",
-        ref("euler_formula_cos_sin"),
         ". The ",
         math(String.raw`(2,1)`),
         " entry of ",
@@ -2582,11 +2561,11 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Y}_{\mu_{\mathbb Z}}
 &= i\,\exp(-i\theta)s_2^*\bigl(c_1\cos(-\theta) - i\sin(-\theta) - s_1c_2\bigr)
    &&(\because \blkref{i_times_negated_real_is_negation_of_i_times}) \\
 &= i\,\exp(-i\theta)s_2^*\bigl(c_1\cos\theta - i\sin(-\theta) - s_1c_2\bigr)
-   &&(\because \blkref{cos_of_negated_real}) \\
+   &&\bigl(\because \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: parity}\ \cos(-\theta)=\cos\theta\bigr) \\
 &= i\,\exp(-i\theta)s_2^*\bigl(c_1\cos\theta - i(-\sin\theta) - s_1c_2\bigr)
-   &&(\because \blkref{sin_of_negated_real}) \\
+   &&\bigl(\because \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: parity}\ \sin(-\theta)=-\sin\theta\bigr) \\
 &= i\,\exp(-i\theta)s_2^*\Bigl(c_1\cos\theta - \bigl(-(i\sin\theta)\bigr) - s_1c_2\Bigr)
-   &&\bigl(\because\ \mathbb{C}\ \text{:}\ x(-y) = -(xy)\ \text{(}\mathbb{C}\ \text{is a field, }\blkref{complex_numbers_form_a_field}\text{)}\text{ with}\ x \to i,\ y \to \sin\theta\bigr) \\
+   &&\bigl(\because\ \blkref{i_times_negated_real_is_negation_of_i_times}\ (\theta \to \sin\theta)\bigr) \\
 &= i\,\exp(-i\theta)s_2^*\bigl(c_1\cos\theta + i\sin\theta - s_1c_2\bigr)
    &&\bigl(\because\ \mathbb{C}\ \text{:}\ a - (-b) = a + b\ \text{(}\mathbb{C}\ \text{is a field, }\blkref{complex_numbers_form_a_field}\text{)}\text{ with}\ a \to c_1\cos\theta,\ b \to i\sin\theta\bigr)
 \end{aligned}`,
@@ -2629,6 +2608,7 @@ A(\theta)_{2,1}
           "negative_i_times_complex_is_negation_of_i_times と (-x)y = -(xy) の 2 回で -γ_2(-θ) へ着く 5 行にした（以前は「直前の式」の 1 行）。主張は変えていない。",
         "2026-11-09（Lean の通しの証明）: def_A_theta の (2,1) 成分の先頭の -i の読みと積の括り方を def_A_theta の定義に移し、この証明ではその読みを引くだけにした。鎖は変えていない。",
         "2026-11-10（Lean の通しの証明）: 主張の行列の (1,1)・(2,2) 成分を実数 γ_1(θ) のまま書いていたので、def_A_theta の読みと同じく γ_1(θ) の inclusion_rr_to_cc による像であることを主張に書き、γ_1・γ_2 の定義式の読みを def_A_theta の (1,1) 成分の実数・(1,2) 成分の式の読みへの参照にした。証明の 1 段落目も同じ読みで書いた。主張は変えていない。",
+        "2026-12-13: 実数の cos・sin を real_cos_sin_and_pi_used_without_proof から持ち込むことにしたので、(2,1) 成分の γ_2(-θ) の鎖の cos_of_negated_real・sin_of_negated_real の 2 行を real_cos_sin_and_pi_used_without_proof の偶奇性に替え、続く「ℂ で x(-y) = -(xy)」の行を i_times_negated_real_is_negation_of_i_times（θ → sin θ）の参照にした。-iθ の読みから euler_formula_cos_sin の参照を外した。主張と鎖の段数は不変。",
       ],
     },
   },
@@ -2654,11 +2634,7 @@ A(\theta)_{2,1}
 \qquad (\forall \theta \in \mathbb{R})`,
       ),
       paragraph([
-        "holds. The proof takes as a premise the property ",
-        math(String.raw`\cos\theta \leq 1\ (\theta \in \mathbb{R})`),
-        " of ",
-        math(String.raw`\cos`),
-        " on all real numbers.",
+        "holds.",
       ]),
     ],
     proof: [
@@ -2706,7 +2682,9 @@ s_1s_2^* &> 0\cdot s_2^*
       paragraph([
         "where the leftmost ",
         math(String.raw`\cos\theta \leq 1`),
-        " is the premise of the claim. We use ",
+        " is the upper bound of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        ". We use ",
         math(String.raw`\mathbb{R}`),
         " below because the values of ",
         math(String.raw`\cosh`),
@@ -2714,7 +2692,11 @@ s_1s_2^* &> 0\cdot s_2^*
         math(String.raw`\sinh`),
         " are values of the real exp, that is, limits of partial sums, and because ",
         math(String.raw`\cos\theta`),
-        " is a value of a real-valued function on all real numbers.",
+        " is a value of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        "'s ",
+        math(String.raw`\cos : \mathbb{R} \to \mathbb{R}`),
+        ".",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -2750,6 +2732,7 @@ s_1s_2^* &> 0\cdot s_2^*
           "略記を双曲線関数へ戻す行を def_indexed_hyperbolic_abbreviations で足し、名前だけの「加法定理」「cosh は 1 以上」を " +
           "cosh_addition_formula・cosh_at_least_one への参照にし、末尾の参照の一覧を外した。cos θ ≤ 1 による評価を準備の一操作ずつの含意に分け、" +
           "全実数上の cos の性質 cos θ ≤ 1 を前提とすることを主張に書いた（不等式の中身は変えていない）。",
+        "2026-12-13: 実数の cos を real_cos_sin_and_pi_used_without_proof から持ち込むことにしたので、主張の「全実数上の cos の性質 cos θ ≤ 1 を前提とする」を消し、証明の「左端の cos θ ≤ 1 は主張の前提である」を real_cos_sin_and_pi_used_without_proof の上界の参照に、「cos θ が全実数上の実数値関数の値」を real_cos_sin_and_pi_used_without_proof の cos : ℝ → ℝ の値に替えた。不等式と鎖は不変。",
       ],
     },
   },
@@ -3112,28 +3095,26 @@ c_1\cos\theta - s_1c_2
         math(String.raw`\sin\tilde\theta_\mu = 0`),
         " requires). Let ",
         math(String.raw`\theta = \tilde\theta_\mu`),
-        ". From ",
-        math(String.raw`\sin t = 0 \iff \exists k\in\mathbb{Z}: t = k\pi`),
-        " for a real number ",
-        math(String.raw`t`),
-        " and ",
-        math(String.raw`\tilde\theta_\mu = \dfrac{2\pi(\mu-\frac12)}{M_{\mathrm{col}}}`),
-        " of ",
+        ". From the points where the sine equals 0 in ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " and, from ",
         ref("def_theta_tilde"),
+        ", ",
+        math(String.raw`\tilde\theta_\mu = \dfrac{2\pi(\mu-\frac12)}{M_{\mathrm{col}}}`),
         ",",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \sin\tilde\theta_\mu = 0
-&\iff \exists k \in \mathbb{Z}:\ \tilde\theta_\mu = k\pi
-   \quad (\because \sin t = 0 \iff \exists k \in \mathbb{Z}:\ t = k\pi) \\
-&\iff \exists k \in \mathbb{Z}:\ \frac{2\pi\left(\mu-\frac12\right)}{M_{\mathrm{col}}} = k\pi
+&\Longrightarrow \exists k \in \mathbb{Z}:\ \tilde\theta_\mu = k\pi
+   \quad (\because \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: points where the sine equals 0}\ (\theta \to \tilde\theta_\mu)\text{ (}k\pi\ \text{is}\ \iota_{\mathbb{Z}\to\mathbb{R}}(k)\,\pi\text{)}) \\
+&\Longrightarrow \exists k \in \mathbb{Z}:\ \frac{2\pi\left(\mu-\frac12\right)}{M_{\mathrm{col}}} = k\pi
    \quad (\because \blkref{def_theta_tilde}\text{: its definition}) \\
-&\iff \exists k \in \mathbb{Z}:\ \frac{2\left(\mu-\frac12\right)}{M_{\mathrm{col}}} = k
+&\Longrightarrow \exists k \in \mathbb{Z}:\ \frac{2\left(\mu-\frac12\right)}{M_{\mathrm{col}}} = k
    \quad (\because \text{dividing both sides by } \pi > 0\ (\blkref{pi_is_positive}) \text{}) \\
-&\iff \exists k \in \mathbb{Z}:\ 2\left(\mu - \tfrac12\right) = kM_{\mathrm{col}}
+&\Longrightarrow \exists k \in \mathbb{Z}:\ 2\left(\mu - \tfrac12\right) = kM_{\mathrm{col}}
    \quad (\because \text{multiplying both sides by } M_{\mathrm{col}} \neq 0 \text{}) \\
-&\iff \exists k \in \mathbb{Z}:\ 2\mu - 1 = kM_{\mathrm{col}}
+&\Longrightarrow \exists k \in \mathbb{Z}:\ 2\mu - 1 = kM_{\mathrm{col}}
    \quad (\because \text{distributivity } 2\left(\mu-\tfrac12\right) = 2\mu - 1)
 \end{aligned}`,
       ),
@@ -3160,17 +3141,39 @@ c_1\cos\theta - s_1c_2
         math(String.raw`\tilde\theta_\mu = k\pi`),
         " of Step 2 and the fact that ",
         math(String.raw`k`),
-        " is odd,",
+        " is odd, taking ",
+        math(String.raw`l \in \mathbb{Z}`),
+        " with ",
+        math(String.raw`k = 2l + 1`),
+        ",",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \cos\tilde\theta_\mu
 &= \cos(k\pi)
    \quad (\because \text{Step 2: } \tilde\theta_\mu = k\pi) \\
-&= (-1)^{k}
-   \quad (\because k \in \mathbb{Z} \text{, for which } \cos(k\pi) = (-1)^k) \\
+&= \cos\bigl(\iota_{\mathbb{Z}\to\mathbb{R}}(2l + 1)\,\pi\bigr)
+   \quad (\because k = 2l + 1\text{; }k\pi\text{ is }\iota_{\mathbb{Z}\to\mathbb{R}}(k)\,\pi) \\
+&= \cos\bigl((\iota_{\mathbb{Z}\to\mathbb{R}}(2l) + \iota_{\mathbb{Z}\to\mathbb{R}}(1))\,\pi\bigr)
+   \quad (\because \blkref{inclusion_zz_to_rr_preserves_sum}\ (a \to 2l,\ b \to 1)) \\
+&= \cos\bigl((\iota_{\mathbb{Z}\to\mathbb{R}}(2)\,\iota_{\mathbb{Z}\to\mathbb{R}}(l) + \iota_{\mathbb{Z}\to\mathbb{R}}(1))\,\pi\bigr)
+   \quad (\because \blkref{inclusion_zz_to_rr_preserves_product}\ (a \to 2,\ b \to l)) \\
+&= \cos\bigl((\iota_{\mathbb{Z}\to\mathbb{R}}(2)\,\iota_{\mathbb{Z}\to\mathbb{R}}(l) + 1)\,\pi\bigr)
+   \quad (\because \blkref{inclusion_zz_to_rr_of_one}) \\
+&= \cos\bigl((\iota_{\mathbb{Z}\to\mathbb{R}}(1 + 1)\,\iota_{\mathbb{Z}\to\mathbb{R}}(l) + 1)\,\pi\bigr)
+   \quad (\because \mathbb{Z}\ \text{:}\ 2 = 1 + 1) \\
+&= \cos\bigl(((\iota_{\mathbb{Z}\to\mathbb{R}}(1) + \iota_{\mathbb{Z}\to\mathbb{R}}(1))\,\iota_{\mathbb{Z}\to\mathbb{R}}(l) + 1)\,\pi\bigr)
+   \quad (\because \blkref{inclusion_zz_to_rr_preserves_sum}\ (a \to 1,\ b \to 1)) \\
+&= \cos\bigl(((1 + 1)\,\iota_{\mathbb{Z}\to\mathbb{R}}(l) + 1)\,\pi\bigr)
+   \quad (\because \blkref{inclusion_zz_to_rr_of_one}\ \text{applied at 2 places}) \\
+&= \cos\bigl((2\,\iota_{\mathbb{Z}\to\mathbb{R}}(l) + 1)\,\pi\bigr)
+   \quad (\because \blkref{def_real_two}\ \text{, from right to left}) \\
+&= \cos\bigl(\pi + 2\pi\,\iota_{\mathbb{Z}\to\mathbb{R}}(l)\bigr)
+   \quad (\because \mathbb{R}\ \text{: distributivity, commutativity and the multiplicative identity;}\ \blkref{set_and_algebra_notation}) \\
+&= \cos\pi
+   \quad (\because \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{:}\ 2\pi\ \text{-periodicity}\ (\theta \to \pi,\ k \to l)) \\
 &= -1
-   \quad (\because \text{by Step 2, } k \text{ is odd})
+   \quad (\because \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: values at $0$ and $\pi$})
 \end{aligned}`,
       ),
       paragraph([
@@ -3230,6 +3233,8 @@ s_1c_2
         "2026-11-18（Lean の通しの証明のゴールラインの確認）: Step 4 の s_1c_2 の鎖の最後の行が根拠「ℝ の積の符号規則 a·(−1) = −a」を名前だけで引いていたので、ℝ の乗法の可換則（set_and_algebra_notation）の行と real_minus_one_times_is_negation（a → c_1）の行の 2 行に割った。鎖の両端と主張は不変。",
         "2026-11-18（Lean の通しの証明のゴールラインの確認）: Step 1 の同値の鎖の最終行の名前だけの根拠「第 2 式の両辺を −1 倍する」を、−sin θ = 0 と sin θ = 0 の同値を示す二つの鎖（前者から後者は real_double_negation（a → sin θ）を右辺から左辺へ・仮定・real_negation_of_zero_is_zero、後者から前者は仮定・real_negation_of_zero_is_zero）の参照にした。二つの鎖を挟んだので、2 行目の根拠「直前の二つの鎖」を「a(θ)w(θ) = 0_ℂ と w(θ) = 0_ℂ の同値を示した二つの鎖」と内容で指す形にした。主張と同値の鎖の両端は不変。",
         "2026-11-19（Lean の通しの証明のゴールラインの確認）: Step 1 の同値の鎖の 5 行目の名前だけの根拠「第 1 式の両辺に s_1c_2 を加える」（加える向きと引く向きを 1 行で済ませていた）を、c_1cos θ − s_1c_2 = 0 と c_1cos θ = s_1c_2 の同値を示す二つの鎖（前者から後者へ: ℝ の加法の単位元を右辺から左辺へ・加法の逆元を右辺から左辺へ・加法の交換律・加法の結合律を右辺から左辺へ・def_real_difference を右辺から左辺へ・仮定・加法の交換律・加法の単位元の 8 行。後者から前者へ: def_real_difference・仮定・加法の逆元の 3 行）の参照にした。主張と鎖の両端は不変。",
+        "2026-12-13: 実数の cos・sin・π を real_cos_sin_and_pi_used_without_proof から持ち込むことにしたので、Step 2 の名前だけの根拠「sin t = 0 ⟺ ∃k: t = kπ」を real_cos_sin_and_pi_used_without_proof の正弦が 0 になる点（θ → θ̃_μ）の参照にした。持ち込む性質は向きが ⟹ だけなので、Step 2 の鎖の ⟺ を ⟹ にした（後段は ⟹ しか使わない）。Step 3 の名前だけの根拠「cos(kπ) = (-1)^k」を、k = 2l + 1 と置いて cos((2l+1)π) = cos(π + 2πl) = cos π = -1 と、2π 周期性（θ → π、k → l）と 0 と π での値を引く鎖にした。Step 2・3 の鎖は従来どおり整数の実数への像の記号を省いている。主張は不変。",
+        "2026-12-13: Step 3 の (2l+1)π = π + 2πl の行が整数 l とその実数への像を区別していなかったので、gamma_2_theta_integer_momentum_nonzero と同じく、kπ を ι_{ℤ→ℝ}(k)π と読み、ι_{ℤ→ℝ}(2l+1) = 2ι_{ℤ→ℝ}(l) + 1 を inclusion_zz_to_rr_preserves_sum・inclusion_zz_to_rr_preserves_product・inclusion_zz_to_rr_of_one・def_real_two で 1 行 1 根拠に書いた。Step 2 の正弦が 0 になる点の行にも kπ の読みを書いた。",
       ],
     },
   },
@@ -3256,14 +3261,13 @@ s_1c_2
         String.raw`\text{(1)}\quad \gamma_2(-\tilde\theta_\mu) = -\overline{\gamma_2(\tilde\theta_\mu)},
 \qquad
 \text{(2)}\quad \gamma_2(\tilde\theta_\mu)\,\gamma_2(-\tilde\theta_\mu)
-= \left(-\left|\gamma_2(\tilde\theta_\mu)\right|^2\right)_{\mathbb{C}},
-\quad -\left|\gamma_2(\tilde\theta_\mu)\right|^2 < 0`,
+= \left(-\left|\gamma_2(\tilde\theta_\mu)\right|^2\right)_{\mathbb{C}}`,
       ),
       paragraph([
         "hold (",
         math(String.raw`\left|\gamma_2(\tilde\theta_\mu)\right| \in \mathbb{R}_{\geq 0}`),
         " is the absolute value of ",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         ", the square ",
         math(String.raw`\left|\gamma_2(\tilde\theta_\mu)\right|^2`),
         " is the power of ",
@@ -3278,34 +3282,13 @@ s_1c_2
         math(String.raw`r_{\mathbb{C}}`),
         " is the image under ",
         ref("inclusion_rr_to_cc"),
-        ", and ",
-        math(String.raw`< 0`),
-        " is the order of ",
-        math(String.raw`\mathbb{R}`),
-        "). In particular, ",
-        math(String.raw`\gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu)`),
-        " is the image under ",
-        ref("inclusion_rr_to_cc"),
-        " of the **negative real number** ",
-        math(String.raw`-\left|\gamma_2(\tilde\theta_\mu)\right|^2`),
-        ", and",
+        "). Further,",
       ]),
       displayMath(
-        String.raw`\text{(4)}\quad \sqrt{-\gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu)}
-= \left|\gamma_2(\tilde\theta_\mu)\right| > 0`,
-      ),
-      displayMath(
-        String.raw`\text{(5)}\quad \sqrt{\gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu)}
-= i\left|\gamma_2(\tilde\theta_\mu)\right|`,
+        String.raw`\text{(3)}\quad \left|\gamma_2(\tilde\theta_\mu)\right| > 0`,
       ),
       paragraph([
-        "also hold (",
-        math(String.raw`\sqrt{\ }`),
-        " is the single-valued map of ",
-        ref("def_sqrt_cc"),
-        " that takes the argument in ",
-        math(String.raw`[0,2\pi)`),
-        "). Moreover, ",
+        "also holds. Moreover, ",
         math(String.raw`\gamma_2(-\tilde\theta_\mu) \neq 0`),
         ".",
       ]),
@@ -3324,11 +3307,11 @@ s_1c_2
         ref("def_transfer_matrix_symbols"),
         ", and ",
         math(String.raw`\cos\theta, \sin\theta, \cos(-\theta), \sin(-\theta) \in \mathbb{R}`),
-        " are, as in the preamble of ",
-        ref("euler_formula_cos_sin"),
-        ", the values of ",
+        " are the values of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        "'s ",
         math(String.raw`\cos, \sin`),
-        " on all real numbers (the extension to all real numbers is not yet developed in this paper). When these real numbers appear in expressions in ",
+        ". When these real numbers appear in expressions in ",
         math(String.raw`\mathbb{C}`),
         ", we follow the notation of ",
         ref("def_gamma1_gamma2_of_theta"),
@@ -3354,110 +3337,18 @@ s_1c_2
         ref("multiply_by_minus_one"),
         ", and the difference is that of ",
         ref("def_complex_difference"),
-        ".",
-      ]),
-      paragraph([
-        "First, we write ",
-        math(String.raw`\exp(i\theta)`),
-        " in terms of ",
-        math(String.raw`\cos\theta`),
-        " and ",
-        math(String.raw`\sin\theta`),
-        ". As read in ",
-        ref("euler_formula_cos_sin"),
+        ". In ",
+        math(String.raw`\exp(-i\theta)`),
         ", ",
         math(String.raw`-i\theta`),
         " is the ",
         math(String.raw`-(i\theta)`),
         " of ",
         ref("multiply_by_minus_one"),
-        ". The denominators ",
-        math(String.raw`2`), " and ", math(String.raw`2i`),
-        " below are, as read in ",
-        ref("euler_formula_cos_sin"),
-        ", ",
-        math(String.raw`2_{\mathbb{C}}`), " and ", math(String.raw`2_{\mathbb{C}}i`),
-        ", and ",
-        math(String.raw`2_{\mathbb{C}},\ i,\ 2_{\mathbb{C}}i \in \mathbb{C}^{\times}`),
-        " (by the comparison of components written in the claim of ",
-        ref("euler_formula_cos_sin"),
-        " and the group product of ",
-        ref("multiplicative_group_of_cc"),
-        "); the two fractions are the quotient of ",
-        ref("def_complex_quotient"),
-        ", ",
-        math(String.raw`z/w = z\,w^{-1}`),
-        ". Here ",
-        math(String.raw`w^{-1}`),
-        " is the inverse of ",
-        ref("multiplicative_group_of_cc"),
-        ". The values obtained by replacing ",
-        math(String.raw`\theta`),
-        " with ",
-        math(String.raw`-\theta`),
-        ", namely ",
-        math(String.raw`i(-\theta) = -i\theta`),
-        ", ",
-        math(String.raw`\cos(-\theta) = \cos\theta`),
-        ", and ",
-        math(String.raw`\sin(-\theta) = -\sin\theta`),
-        ", are cited in the third computation from Claims ",
-        ref("i_times_negated_real_is_negation_of_i_times"),
-        ", ",
-        ref("cos_of_negated_real"),
-        ", and ",
-        ref("sin_of_negated_real"),
         ".",
       ]),
-      displayMath(String.raw`\begin{aligned}
-\cos\theta + i\sin\theta
-&= \frac{\exp(i\theta) + \exp(-i\theta)}{2} + i\,\frac{\exp(i\theta) - \exp(-i\theta)}{2i}
-&&(\because\ \blkref{euler_formula_cos_sin})\\
-&= \bigl(\exp(i\theta) + \exp(-i\theta)\bigr)\,2_{\mathbb{C}}^{-1} + i\Bigl(\bigl(\exp(i\theta) - \exp(-i\theta)\bigr)\,(2_{\mathbb{C}}i)^{-1}\Bigr)
-&&\bigl(\because\ \blkref{def_complex_quotient}\ (z \to \exp(i\theta) + \exp(-i\theta),\ w \to 2_{\mathbb{C}}),\ (z \to \exp(i\theta) - \exp(-i\theta),\ w \to 2_{\mathbb{C}}i)\bigr)\\
-&= \bigl(\exp(i\theta) + \exp(-i\theta)\bigr)\,2_{\mathbb{C}}^{-1} + \bigl(i\bigl(\exp(i\theta) - \exp(-i\theta)\bigr)\bigr)\,(2_{\mathbb{C}}i)^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of multiplication, from the right-hand side to the left-hand side})\\
-&= \bigl(\exp(i\theta) + \exp(-i\theta)\bigr)\,2_{\mathbb{C}}^{-1} + \bigl(\bigl(\exp(i\theta) - \exp(-i\theta)\bigr)\,i\bigr)\,(2_{\mathbb{C}}i)^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: commutativity of multiplication})\\
-&= \bigl(\exp(i\theta) + \exp(-i\theta)\bigr)\,2_{\mathbb{C}}^{-1} + \bigl(\exp(i\theta) - \exp(-i\theta)\bigr)\bigl(i\,(2_{\mathbb{C}}i)^{-1}\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of multiplication})\\
-&= \bigl(\exp(i\theta) + \exp(-i\theta)\bigr)\,2_{\mathbb{C}}^{-1} + \bigl(\exp(i\theta) - \exp(-i\theta)\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{i_times_inverse_of_two_i_is_inverse_of_two_in_cc})\\
-&= \Bigl(\bigl(\exp(i\theta) + \exp(-i\theta)\bigr) + \bigl(\exp(i\theta) - \exp(-i\theta)\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: right distributivity, from the right-hand side to the left-hand side})\\
-&= \Bigl(\bigl(\exp(i\theta) + \exp(-i\theta)\bigr) + \bigl(\exp(i\theta) + (-\exp(-i\theta))\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{def_complex_difference})\\
-&= \Bigl(\exp(i\theta) + \bigl(\exp(-i\theta) + (\exp(i\theta) + (-\exp(-i\theta)))\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of addition})\\
-&= \Bigl(\exp(i\theta) + \bigl((\exp(-i\theta) + \exp(i\theta)) + (-\exp(-i\theta))\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of addition, from the right-hand side to the left-hand side})\\
-&= \Bigl(\exp(i\theta) + \bigl((\exp(i\theta) + \exp(-i\theta)) + (-\exp(-i\theta))\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: commutativity of addition})\\
-&= \Bigl(\exp(i\theta) + \bigl(\exp(i\theta) + (\exp(-i\theta) + (-\exp(-i\theta)))\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of addition})\\
-&= \bigl(\exp(i\theta) + (\exp(i\theta) + 0_{\mathbb{C}})\bigr)\,2_{\mathbb{C}}^{-1}
-&&\bigl(\because\ \mathbb{C}\ \text{: additive inverse}\ z + (-z) = 0_{\mathbb{C}}\ (z \to \exp(-i\theta))\ \text{(}\blkref{complex_numbers_form_a_field}\text{)}\bigr)\\
-&= \bigl(\exp(i\theta) + \exp(i\theta)\bigr)\,2_{\mathbb{C}}^{-1}
-&&\bigl(\because\ 0_{\mathbb{C}}\ \text{is the additive identity of}\ \mathbb{C}\ \text{in the form}\ z + 0_{\mathbb{C}} = z\ (z \to \exp(i\theta))\ \text{(}\blkref{complex_numbers_form_a_field}\text{)}\bigr)\\
-&= \bigl(1_{\mathbb{C}}\exp(i\theta) + 1_{\mathbb{C}}\exp(i\theta)\bigr)\,2_{\mathbb{C}}^{-1}
-&&\bigl(\because\ 1_{\mathbb{C}}\ \text{is the multiplicative identity of}\ \mathbb{C}\ \text{in the form}\ 1_{\mathbb{C}}\cdot w = w\ (w \to \exp(i\theta))\ \text{(}\blkref{complex_numbers_form_a_field}\text{)}\text{ applied at 2 places from the right-hand side to the left-hand side}\bigr)\\
-&= \bigl((1_{\mathbb{C}} + 1_{\mathbb{C}})\exp(i\theta)\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: right distributivity, from the right-hand side to the left-hand side})\\
-&= \bigl((1 + 1)_{\mathbb{C}}\,\exp(i\theta)\bigr)\,2_{\mathbb{C}}^{-1}
-&&\bigl(\because\ \blkref{real_inclusion_preserves_sum}\ (a \to 1,\ b \to 1)\bigr)\\
-&= \bigl(2_{\mathbb{C}}\,\exp(i\theta)\bigr)\,2_{\mathbb{C}}^{-1}
-&&\bigl(\because\ \blkref{def_real_two}\ \text{from the right-hand side to the left-hand side (}2_{\mathbb{C}}\ \text{is the shorthand from}\ \blkref{inclusion_rr_to_cc}\ \text{for}\ (2)_{\mathbb{C}}\text{)}\bigr)\\
-&= \bigl(\exp(i\theta)\,2_{\mathbb{C}}\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: commutativity of multiplication})\\
-&= \exp(i\theta)\bigl(2_{\mathbb{C}}\,2_{\mathbb{C}}^{-1}\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of multiplication})\\
-&= \exp(i\theta)\,1_{\mathbb{C}}
-&&\bigl(\because\ \blkref{multiplicative_group_of_cc}\ \text{: inverse}\ z\,z^{-1} = 1_{\mathbb{C}}\ (z \to 2_{\mathbb{C}},\ 2_{\mathbb{C}}\in\mathbb{C}^{\times})\bigr)\\
-&= \exp(i\theta)
-&&\bigl(\because\ 1_{\mathbb{C}}\ \text{is the multiplicative identity of}\ \mathbb{C}\ \text{in the form}\ w\cdot 1_{\mathbb{C}} = w\ (w \to \exp(i\theta))\ \text{(}\blkref{complex_numbers_form_a_field}\text{)}\bigr)
-\end{aligned}`),
       paragraph([
-        "Second, we compute the complex conjugate of ",
+        "First, we compute the complex conjugate of ",
         math(String.raw`i = (0,1)`),
         " (",
         ref("def_imaginary_unit"),
@@ -3493,7 +3384,7 @@ s_1c_2
       displayMath(String.raw`\begin{aligned}
 \overline{\exp(i\theta)}
 &= \overline{\cos\theta + i\sin\theta}
-&&(\because\ \text{the expression of}\ \exp(i\theta)\ \text{above})\\
+&&(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: Euler's formula})\\
 &= \overline{\cos\theta} + \overline{i\sin\theta}
 &&(\because\ \blkref{complex_conjugate_of_sum}\ \text{with}\ m = 2\ \text{})\\
 &= \overline{\cos\theta} + \bar i\;\overline{\sin\theta}
@@ -3507,10 +3398,10 @@ s_1c_2
 &= \cos\theta - i\sin\theta
 &&(\because\ \blkref{def_complex_difference}\ \text{from the right-hand side to the left-hand side})\\
 &= \exp(-i\theta)
-&&(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin})
+&&(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\ \text{from right to left})
 \end{aligned}`),
       paragraph([
-        "Third, we write ",
+        "Second, we write ",
         math(String.raw`\gamma_2(-\theta)`),
         " in terms of quantities at ",
         math(String.raw`\theta`),
@@ -3523,16 +3414,16 @@ s_1c_2
 &= i\,\exp(-i\theta)\,s_2^*\bigl(c_1\cos(-\theta) - i\sin(-\theta) - s_1c_2\bigr)
 &&(\because\ \blkref{i_times_negated_real_is_negation_of_i_times})\\
 &= i\,\exp(-i\theta)\,s_2^*\bigl(c_1\cos\theta - i\sin(-\theta) - s_1c_2\bigr)
-&&(\because\ \blkref{cos_of_negated_real})\\
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: parity}\ \cos(-\theta)=\cos\theta\bigr)\\
 &= i\,\exp(-i\theta)\,s_2^*\bigl(c_1\cos\theta - i(-\sin\theta) - s_1c_2\bigr)
-&&(\because\ \blkref{sin_of_negated_real})\\
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: parity}\ \sin(-\theta)=-\sin\theta\bigr)\\
 &= i\,\exp(-i\theta)\,s_2^*\bigl(c_1\cos\theta - \bigl(-(i\sin\theta)\bigr) - s_1c_2\bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{satisfies}\ x(-y) = -(xy)\ \text{(}\mathbb{C}\ \text{is a field }\blkref{complex_numbers_form_a_field}\text{)}\text{ with}\ x \to i,\ y \to \sin\theta\bigr)\\
+&&\bigl(\because\ \blkref{i_times_negated_real_is_negation_of_i_times}\ (\theta \to \sin\theta)\bigr)\\
 &= i\,\exp(-i\theta)\,s_2^*\bigl(c_1\cos\theta + i\sin\theta - s_1c_2\bigr)
 &&\bigl(\because\ \mathbb{C}\ \text{satisfies}\ a - (-b) = a + b\ \text{(}\mathbb{C}\ \text{is a field }\blkref{complex_numbers_form_a_field}\text{)}\text{ with}\ a \to c_1\cos\theta,\ b \to i\sin\theta\bigr)
 \end{aligned}`),
       paragraph([
-        "Fourth, we compute ",
+        "Third, we compute ",
         math(String.raw`\overline{\gamma_2(\theta)}`),
         " one step at a time.",
       ]),
@@ -3609,41 +3500,7 @@ s_1c_2
 &= \left(-\left|\gamma_2(\theta)\right|^2\right)_{\mathbb{C}}
 &&\bigl(\because\ \mathbb{R}\ \text{satisfies}\ (-1)a = -a\ \text{(}\mathbb{R}\ \text{is a field }\blkref{set_and_algebra_notation}\text{)}\text{ with}\ a \to \left|\gamma_2(\theta)\right|^2\bigr)
 \end{aligned}`),
-      paragraph([
-        "This is the equality of Claim (2). Next we show the inequality of Claim (2), that is, that the real number ",
-        math(String.raw`-|\gamma_2(\theta)|^2`),
-        " is negative. By ",
-        ref("def_abs_arg"),
-        ", ",
-        math(String.raw`|\gamma_2(\theta)| \in \mathbb{R}_{\geq 0}`),
-        ", and by ",
-        math(String.raw`\gamma_2(\theta) \neq 0_{\mathbb{C}}`),
-        " of ",
-        ref("gamma_2_theta_tilde_nonzero"),
-        " and ",
-        ref("abs_basic_properties"),
-        " (3), ",
-        math(String.raw`|\gamma_2(\theta)| \neq 0`),
-        "; hence ",
-        math(String.raw`|\gamma_2(\theta)| > 0`),
-        ".",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0
-&= 0\cdot\left|\gamma_2(\theta)\right|
-&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to \left|\gamma_2(\theta)\right|)\ \text{from the right-hand side to the left-hand side}\bigr)\\
-&< \left|\gamma_2(\theta)\right|\left|\gamma_2(\theta)\right|
-&&(\because\ 0 < \left|\gamma_2(\theta)\right|\ \text{with both sides multiplied by the positive real number}\ \left|\gamma_2(\theta)\right|\ \text{; }\mathbb{R}\ \text{is an ordered field }\blkref{set_and_algebra_notation})\\
-&= \left|\gamma_2(\theta)\right|^2
-&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to \left|\gamma_2(\theta)\right|)\ \text{from the right-hand side to the left-hand side}\bigr)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
--\left|\gamma_2(\theta)\right|^2
-&< -0
-&&(\because\ \text{negating both sides of the}\ 0 < \left|\gamma_2(\theta)\right|^2\ \text{of the preceding chain reverses the direction of the inequality; }\mathbb{R}\ \text{is an ordered field }\blkref{set_and_algebra_notation})\\
-&= 0
-&&\bigl(\because\ \blkref{real_negation_of_zero_is_zero}\bigr)
-\end{aligned}`),
+      paragraph(["This is claim (2)."]),
       paragraph([
         "We show ",
         math(String.raw`\gamma_2(-\theta) \neq 0_{\mathbb{C}}`),
@@ -3684,177 +3541,22 @@ s_1c_2
         ".",
       ]),
       paragraph([
-        "Preparation for (4)(5). From here on we set ",
-        math(String.raw`r := |\gamma_2(\theta)|^2 \in \mathbb{R}_{>0}`),
-        " (",
-        math(String.raw`r > 0`),
-        " was shown in (2)). First we compute ",
-        math(String.raw`\phi_{\mathrm{polar}}((-r)_{\mathbb{C}})`),
-        ".",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\phi_{\mathrm{polar}}\bigl((-r)_{\mathbb{C}}\bigr)
-&= \phi_{\mathrm{polar}}\bigl((-r,0)\bigr)
-&&(\because\ \blkref{inclusion_rr_to_cc})\\
-&= \left[\left(\sqrt{(-r)^2+0^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
-&&(\because\ \blkref{def_phi_polar}\ \text{, the case}\ x = -r < 0,\ y = 0 \geq 0\ \text{})\\
-&= \left[\left(\sqrt{(-r)(-r)+0^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
-&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to -r)\bigr)\\
-&= \left[\left(\sqrt{r\,r+0^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
-&&\bigl(\because\ \mathbb{R}\ \text{satisfies}\ (-a)(-b) = ab\ \text{(}\mathbb{R}\ \text{is a field }\blkref{set_and_algebra_notation}\text{)}\text{ with}\ a, b \to r\bigr)\\
-&= \left[\left(\sqrt{r^2+0^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
-&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to r)\ \text{from the right-hand side to the left-hand side}\bigr)\\
-&= \left[\left(\sqrt{r^2+0\cdot 0}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
-&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0)\bigr)\\
-&= \left[\left(\sqrt{r^2+0}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
-&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0)\bigr)\\
-&= \left[\left(\sqrt{r^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
-&&\bigl(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{in the form}\ x + 0 = x\ (x \to r^2)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)\\
-&= \left[\left(\sqrt{r^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan 0+\pi\right)\right]_{\sim}
-&&\bigl(\because\ \blkref{real_zero_divided_is_zero}\ (x \to -r,\ -r \neq 0\ \text{(since }-r < 0\ \text{)})\bigr)\\
-&= \left[\left(r,\ \arctan 0+\pi\right)\right]_{\sim}
-&&(\because\ r \geq 0\ \text{and}\ r^2 = r^2\ \text{, so the unique element of }\blkref{definition_of_sqrt_r_positive}\ \text{is}\ r)\\
-&= \left[\left(r,\ 0+\pi\right)\right]_{\sim}
-&&(\because\ \blkref{arctan_zero})\\
-&= \left[\left(r,\ \pi\right)\right]_{\sim}
-&&\bigl(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{in the form}\ 0 + x = x\ (x \to \pi)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)
-\end{aligned}`),
-      paragraph([
-        "(4) First we compute ",
-        math(String.raw`-\gamma_2(\theta)\gamma_2(-\theta)`),
+        "(3) By ",
+        ref("def_complex_absolute_value"),
+        ", ",
+        math(String.raw`|\gamma_2(\theta)| \in \mathbb{R}_{\geq 0}`),
+        ", and by ",
+        math(String.raw`\gamma_2(\theta) \neq 0_{\mathbb{C}}`),
+        " of ",
+        ref("gamma_2_theta_tilde_nonzero"),
         " and ",
-        math(String.raw`\phi_{\mathrm{polar}}(r_{\mathbb{C}})`),
+        ref("abs_basic_properties"),
+        " (2), ",
+        math(String.raw`|\gamma_2(\theta)| \neq 0`),
+        "; hence ",
+        math(String.raw`|\gamma_2(\theta)| > 0`),
         ".",
       ]),
-      displayMath(String.raw`\begin{aligned}
--\gamma_2(\theta)\gamma_2(-\theta)
-&= (-1_{\mathbb{C}})\bigl(\gamma_2(\theta)\gamma_2(-\theta)\bigr)
-&&(\because\ \blkref{multiply_by_minus_one})\\
-&= (-1_{\mathbb{C}})\,(-r)_{\mathbb{C}}
-&&(\because\ (2))\\
-&= \bigl((-1)(-r)\bigr)_{\mathbb{C}}
-&&(\because\ \blkref{real_inclusion_preserves_product})\\
-&= \bigl(1\cdot r\bigr)_{\mathbb{C}}
-&&\bigl(\because\ \mathbb{R}\ \text{satisfies}\ (-a)(-b) = ab\ \text{(}\mathbb{R}\ \text{is a field }\blkref{set_and_algebra_notation}\text{)}\text{ with}\ a \to 1,\ b \to r\bigr)\\
-&= r_{\mathbb{C}}
-&&\bigl(\because\ 1\ \text{is the multiplicative identity of}\ \mathbb{R}\ \text{in the form}\ 1\cdot x = x\ (x \to r)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\phi_{\mathrm{polar}}\bigl(r_{\mathbb{C}}\bigr)
-&= \phi_{\mathrm{polar}}\bigl((r,0)\bigr)
-&&(\because\ \blkref{inclusion_rr_to_cc})\\
-&= \left[\left(\sqrt{r^2+0^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan(0/r)\right)\right]_{\sim}
-&&(\because\ \blkref{def_phi_polar}\ \text{, the case}\ x = r > 0\ \text{})\\
-&= \left[\left(\sqrt{r^2+0\cdot 0}^{\,\mathbb{R}_{\ge 0}},\ \arctan(0/r)\right)\right]_{\sim}
-&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0)\bigr)\\
-&= \left[\left(\sqrt{r^2+0}^{\,\mathbb{R}_{\ge 0}},\ \arctan(0/r)\right)\right]_{\sim}
-&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0)\bigr)\\
-&= \left[\left(\sqrt{r^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan(0/r)\right)\right]_{\sim}
-&&\bigl(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{in the form}\ x + 0 = x\ (x \to r^2)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)\\
-&= \left[\left(\sqrt{r^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan 0\right)\right]_{\sim}
-&&\bigl(\because\ \blkref{real_zero_divided_is_zero}\ (x \to r,\ r \neq 0\ \text{(since }r > 0\ \text{)})\bigr)\\
-&= \left[\left(r,\ \arctan 0\right)\right]_{\sim}
-&&(\because\ r \geq 0\ \text{and}\ r^2 = r^2\ \text{, so the unique element of }\blkref{definition_of_sqrt_r_positive}\ \text{is}\ r)\\
-&= \left[\left(r,\ 0\right)\right]_{\sim}
-&&(\because\ \blkref{arctan_zero})
-\end{aligned}`),
-      paragraph([
-        "The integer of ",
-        ref("angle_section_existence_uniqueness"),
-        " for the angle ",
-        math(String.raw`0`),
-        " of the representative ",
-        math(String.raw`(r,0)`),
-        " is ",
-        math(String.raw`0`),
-        " by ",
-        ref("angle_section_integer_of_zero_is_zero"),
-        ". We start from the left-hand side of Claim (4).",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\sqrt{-\gamma_2(\theta)\gamma_2(-\theta)}
-&= \sqrt{r_{\mathbb{C}}}
-&&(\because\ \text{the above}\ -\gamma_2(\theta)\gamma_2(-\theta) = r_{\mathbb{C}})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{0}{2}-0\cdot\pi\right)\right]_{\sim}\right)
-&&(\because\ \blkref{sqrt_expansion_via_polar}\ \text{with the representative}\ (r,0)\ \text{and the integer}\ 0\ \text{}\ \text{(}\blkref{angle_section_integer_of_zero_is_zero}\text{)})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ \tfrac{0}{2}-0\cdot\pi\right)\right]_{\sim}\right)
-&&(\because\ \left|\gamma_2(\theta)\right| \geq 0\ \text{and}\ \left|\gamma_2(\theta)\right|^2 = r\ \text{, so by }\blkref{definition_of_sqrt_r_positive})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ 0-0\cdot\pi\right)\right]_{\sim}\right)
-&&\bigl(\because\ \blkref{real_zero_divided_is_zero}\ (x \to 2\text{; }2\ \text{is defined in}\ \blkref{def_real_two}\ \text{as}\ 1 + 1\text{, and }2 \neq 0\ \text{by}\ \blkref{real_two_is_nonzero})\bigr)\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ 0-0\right)\right]_{\sim}\right)
-&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to \pi)\bigr)\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ 0\right)\right]_{\sim}\right)
-&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to 0)\bigr)\\
-&= \bigl(\left|\gamma_2(\theta)\right|\cos 0,\ \left|\gamma_2(\theta)\right|\sin 0\bigr)
-&&(\because\ \blkref{def_phi_cartesian})\\
-&= \bigl(\left|\gamma_2(\theta)\right|\cdot 1,\ \left|\gamma_2(\theta)\right|\sin 0\bigr)
-&&(\because\ \blkref{cosine_zero})\\
-&= \bigl(\left|\gamma_2(\theta)\right|\cdot 1,\ \left|\gamma_2(\theta)\right|\cdot 0\bigr)
-&&(\because\ \blkref{sine_zero})\\
-&= \bigl(\left|\gamma_2(\theta)\right|,\ \left|\gamma_2(\theta)\right|\cdot 0\bigr)
-&&\bigl(\because\ 1\ \text{is the multiplicative identity of}\ \mathbb{R}\ \text{in the form}\ x\cdot 1 = x\ (x \to \left|\gamma_2(\theta)\right|)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)\\
-&= \bigl(\left|\gamma_2(\theta)\right|,\ 0\bigr)
-&&\bigl(\because\ \blkref{real_times_zero_is_zero}\ (x \to \left|\gamma_2(\theta)\right|)\bigr)\\
-&= \left|\gamma_2(\theta)\right|_{\mathbb{C}}
-&&(\because\ \blkref{inclusion_rr_to_cc})
-\end{aligned}`),
-      paragraph([
-        "The right-hand side ",
-        math(String.raw`|\gamma_2(\theta)|`),
-        " of Claim (4) is read as the image of this real number, and ",
-        math(String.raw`|\gamma_2(\theta)| > 0`),
-        " was shown in (2).",
-      ]),
-      paragraph([
-        "(5) For the representative ",
-        math(String.raw`(r,\pi)`),
-        " in the above ",
-        math(String.raw`\phi_{\mathrm{polar}}((-r)_{\mathbb{C}}) = [(r,\pi)]_{\sim}`),
-        ", the integer of ",
-        ref("angle_section_existence_uniqueness"),
-        " for its angle ",
-        math(String.raw`\pi`),
-        " is ",
-        math(String.raw`0`),
-        " by ",
-        ref("angle_section_integer_of_pi_is_zero"),
-        ". We start from the left-hand side of Claim (5).",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\sqrt{\gamma_2(\theta)\gamma_2(-\theta)}
-&= \sqrt{(-r)_{\mathbb{C}}}
-&&(\because\ (2))\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{\pi}{2}-0\cdot\pi\right)\right]_{\sim}\right)
-&&(\because\ \blkref{sqrt_expansion_via_polar}\ \text{with the representative}\ (r,\pi)\ \text{and the integer}\ 0\ \text{}\ \text{(}\blkref{angle_section_integer_of_pi_is_zero}\text{)})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ \tfrac{\pi}{2}-0\cdot\pi\right)\right]_{\sim}\right)
-&&(\because\ \left|\gamma_2(\theta)\right| \geq 0\ \text{and}\ \left|\gamma_2(\theta)\right|^2 = r\ \text{, so by }\blkref{definition_of_sqrt_r_positive})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ \tfrac{\pi}{2}-0\right)\right]_{\sim}\right)
-&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to \pi)\bigr)\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ \tfrac{\pi}{2}\right)\right]_{\sim}\right)
-&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to \tfrac{\pi}{2})\bigr)\\
-&= \bigl(\left|\gamma_2(\theta)\right|\cos\tfrac{\pi}{2},\ \left|\gamma_2(\theta)\right|\sin\tfrac{\pi}{2}\bigr)
-&&(\because\ \blkref{def_phi_cartesian})\\
-&= \bigl(\left|\gamma_2(\theta)\right|\cdot 0,\ \left|\gamma_2(\theta)\right|\sin\tfrac{\pi}{2}\bigr)
-&&(\because\ \blkref{cosine_of_half_pi_is_zero})\\
-&= \bigl(\left|\gamma_2(\theta)\right|\cdot 0,\ \left|\gamma_2(\theta)\right|\cdot 1\bigr)
-&&(\because\ \blkref{sine_of_half_pi_is_one})\\
-&= \bigl(0\cdot \left|\gamma_2(\theta)\right|,\ 1\cdot \left|\gamma_2(\theta)\right|\bigr)
-&&\bigl(\because\ \mathbb{R}\ \text{satisfies}\ xy = yx\ \text{(}\mathbb{R}\ \text{is a field }\blkref{set_and_algebra_notation}\text{)}\text{ with}\ x \to \left|\gamma_2(\theta)\right|\ \text{and}\ y \to 0,\ y \to 1\ \text{in the 2 components}\bigr)\\
-&= \bigl(0\cdot \left|\gamma_2(\theta)\right| - 0,\ 1\cdot \left|\gamma_2(\theta)\right|\bigr)
-&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to 0\cdot \left|\gamma_2(\theta)\right|)\ \text{from the right-hand side to the left-hand side}\bigr)\\
-&= \bigl(0\cdot \left|\gamma_2(\theta)\right| - 1\cdot 0,\ 1\cdot \left|\gamma_2(\theta)\right|\bigr)
-&&\bigl(\because\ \blkref{real_times_zero_is_zero}\ (x \to 1)\ \text{applied to the subtracted}\ 0\ \text{in the first component, from the right-hand side to the left-hand side}\bigr)\\
-&= \bigl(0\cdot \left|\gamma_2(\theta)\right| - 1\cdot 0,\ 0 + 1\cdot \left|\gamma_2(\theta)\right|\bigr)
-&&\bigl(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{in the form}\ 0 + x = x\ (x \to 1\cdot \left|\gamma_2(\theta)\right|)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\text{ from the right-hand side to the left-hand side}\bigr)\\
-&= \bigl(0\cdot \left|\gamma_2(\theta)\right| - 1\cdot 0,\ 0\cdot 0 + 1\cdot \left|\gamma_2(\theta)\right|\bigr)
-&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0)\ \text{applied to the added}\ 0\ \text{in the second component, from the right-hand side to the left-hand side}\bigr)\\
-&= (0,1)\bigl(\left|\gamma_2(\theta)\right|,\ 0\bigr)
-&&(\because\ \blkref{definition_of_cc}\ \text{: product, from the right-hand side to the left-hand side})\\
-&= i\bigl(\left|\gamma_2(\theta)\right|,\ 0\bigr)
-&&(\because\ \blkref{def_imaginary_unit})\\
-&= i\left|\gamma_2(\theta)\right|_{\mathbb{C}}
-&&(\because\ \blkref{inclusion_rr_to_cc})
-\end{aligned}`),
     ],
     conversion: {
       status: "added",
@@ -3894,6 +3596,8 @@ s_1c_2
         "2026-11-17（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38i4)。加法の単位元の形と代入の件）: 「第二に」の \\bar i の鎖の 4 行目 (−1)·1 = (−1)·1 + 0 で、ℝ の加法の単位元を set_and_algebra_notation で引く根拠に使った形と代入が書かれていなかったので、009_eigenvalues_of_V.ts の同じ鎖と同じ「0 は ℝ の加法の単位元 形 (代入)（参照）」の並びにした（x + 0 = x の x → (−1)·1 を右辺から左辺へ）。式・鎖の両端・段数は不変。",
         "2026-11-18（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38q)。体の公理の単位元・逆元の名前だけの根拠の件）: 「第一に」の cos θ + i sin θ の鎖で complex_numbers_form_a_field を名前だけで引いていた 4 行（加法逆元・零元・積の単位元を 2 箇所へ右辺から左辺へ・最後の積の単位元）に、形と代入を書いた（z + (−z) = 0_ℂ の z → exp(−iθ)、z + 0_ℂ = z の z → exp(iθ)、1_ℂ·w = w の w → exp(iθ) を 2 箇所へ右辺から左辺へ、w·1_ℂ = w の w → exp(iθ)）。(3) の φ_polar((−r)_C) の鎖と (4) の φ_polar(r_C) の鎖の「ℝ で a + 0 = a（ℝ は体）の a → r²」2 行を、「第二に」の \\bar i の鎖の 4 行目と同じ「0 は ℝ の加法の単位元 x + 0 = x（x → r²）（set_and_algebra_notation）」の形に揃えた。同じ趣旨で、(3) の φ_polar((−r)_C) の鎖の最後の行と (5) の主の鎖の (0 + 1·|γ_2(θ)|) の行の「ℝ で 0 + a = a（ℝ は体）」2 行を「0 は ℝ の加法の単位元 0 + x = x」の形に、(4) の −γ_2γ_2' の鎖の最後の行と (4) の主の鎖の (|γ_2(θ)|·1, …) の行の「ℝ で 1·x = x」「ℝ で x·1 = x」（ℝ は体）2 行を「1 は ℝ の乗法の単位元」の形に揃え、「第一に」の鎖の 2_ℂ 2_ℂ^{-1} = 1_ℂ の行の multiplicative_group_of_cc の逆元に形 z z^{-1} = 1_ℂ（z → 2_ℂ）を書いた。式と主張は不変。",
         "2026-12-13: どのブロックも使わない (3)（arg^{[0,2π)}(γ_2(θ̃_μ)γ_2(−θ̃_μ)) = π）と、その証明の段（角度 π の整数の文と (3) の主の鎖）を、参照用ノート note_Athetatilde_relation_of_gamma_2_theta_tilde_unused_item_arg_pi へ移した（ゴール台帳の本文の段のルール「本文に置くもの」）。r の置き方と φ_polar((−r)_C) の鎖は (4)(5) が使うので残し、段の見出しを「(4)(5) の準備」にした。(1)(2)(4)(5) の番号は変えていない。",
+        "2026-12-13: 代表の指示で複素平方根を本文から外し、固有値・固有ベクトルを |γ_2(θ̃_μ)| で直接書くことにしたので、(4) を √(-γ_2γ_2(-)) = |γ_2| > 0 から |γ_2(θ̃_μ)| > 0 に替え、(5) √(γ_2γ_2(-)) = i|γ_2| と def_sqrt_cc の文を消した。証明では「(4)(5) の準備」（φ_polar((−r)_ℂ) の鎖）と (4)(5) の鎖（def_phi_polar・arctan_zero・angle_section_*・sqrt_expansion_via_polar・def_phi_cartesian・cosine_zero・sine_zero・cosine_of_half_pi_is_zero・sine_of_half_pi_is_one）を消し、(4) は (2) の不等式の段落で得た |γ_2(θ)| > 0 を指す段落にした。実数の cos・sin を real_cos_sin_and_pi_used_without_proof から持ち込むことにしたので、準備の「全実数上への拡張は未整備」を消し、euler_formula_cos_sin から cos θ + i sin θ = exp(iθ) を作っていた旧「第一に」の段落と鎖を消した（以後の「第二に」〜「第四に」を「第一に」〜「第三に」にした）。共役の鎖の exp(iθ) = cos θ + i sin θ は real_cos_sin_and_pi_used_without_proof の Euler の公式を引き、最後の行に exp_of_negative_i_real_as_cos_minus_i_sin を右辺から左辺へ当てることを書いた。γ_2(−θ) の鎖の cos_of_negated_real・sin_of_negated_real を偶奇性に、「ℂ で x(−y) = −(xy)」を i_times_negated_real_is_negation_of_i_times（θ → sin θ）に替えた。-iθ の読みを準備へ移した。(1)(2) と γ_2(−θ̃_μ) ≠ 0 は不変。",
+        "2026-12-13: 項目が (1)(2)(4) と飛んでいたので (4) を (3) にした。(2) の不等式 −|γ_2(θ̃_μ)|^2 < 0 と「とくに〜負の実数の像」の文はどのブロックも使わない（(2) を引く箇所は等式だけを使う）ので、ゴール台帳の「本文に置くもの」により主張と証明から除き、参照用ノート claim_items_unused_by_final_theorems へ移した。(3) の |γ_2(θ̃_μ)| > 0 はその不等式の段落で得ていたので、(3) の段落に自分の証明を置いた。",
       ],
     },
   },
@@ -3923,17 +3627,24 @@ s_1c_2
       ]),
       displayMath(
         String.raw`\lambda_{\pm,\mu}
-:= \gamma_1(\tilde\theta_\mu) \pm \sqrt{-\gamma_2(\tilde\theta_\mu)\,\gamma_2(-\tilde\theta_\mu)}
- = \gamma_1(\tilde\theta_\mu) \pm \left|\gamma_2(\tilde\theta_\mu)\right| \in \mathbb{R}`,
+:= \gamma_1(\tilde\theta_\mu) \pm \left|\gamma_2(\tilde\theta_\mu)\right| \in \mathbb{R}`,
       ),
       paragraph([
-        "That the two expressions agree and that the square root is a positive real number follow from ",
-        ref("relation_of_gamma_2_theta_tilde"),
-        " (4).",
+        "Here ",
+        math(String.raw`\left|\gamma_2(\tilde\theta_\mu)\right| \in \mathbb{R}_{\geq 0}`),
+        " is the absolute value of ",
+        ref("def_complex_absolute_value"),
+        ", and ",
+        math(String.raw`\pm`),
+        " are the sum and the difference in ",
+        math(String.raw`\mathbb{R}`),
+        " (",
+        ref("def_real_difference"),
+        ").",
       ]),
     ],
     proof: [],
-    conversion: { status: "added", notes: ["2026-12-13: 主張 eigenvector_of_A_theta_tilde の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+    conversion: { status: "added", notes: ["2026-12-13: 主張 eigenvector_of_A_theta_tilde の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。", "2026-12-13: 代表の指示で複素平方根を本文から外したので、定義を γ_1(θ̃_μ) ± √(-γ_2γ_2(-)) = γ_1(θ̃_μ) ± |γ_2(θ̃_μ)| の二つの表示から γ_1(θ̃_μ) ± |γ_2(θ̃_μ)| だけにし、二つの表示の一致を relation_of_gamma_2_theta_tilde (4) に頼る文を、|γ_2| と ± の読みの文に替えた。"] },
   },
   {
     id: "Athetatilde_definition_v_pm_theta_tilde",
@@ -3964,18 +3675,23 @@ s_1c_2
       ]),
       displayMath(
         String.raw`v_{\pm,\mu}
-:= c\begin{pmatrix} \pm i\,\sqrt{\gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu)} \\ \gamma_2(-\tilde\theta_\mu) \end{pmatrix}
-= c\begin{pmatrix} \mp\left|\gamma_2(\tilde\theta_\mu)\right| \\ \gamma_2(-\tilde\theta_\mu) \end{pmatrix}
+:= c\begin{pmatrix} \mp\left|\gamma_2(\tilde\theta_\mu)\right| \\ \gamma_2(-\tilde\theta_\mu) \end{pmatrix}
 \in \mathrm{Mat}(2,1,\mathbb{C})`,
       ),
       paragraph([
-        "That the two expressions agree follows from ",
-        ref("relation_of_gamma_2_theta_tilde"),
-        " (5).",
+        "The first entry is read as the image under ",
+        ref("inclusion_rr_to_cc"),
+        " of the real number ",
+        math(String.raw`\mp\left|\gamma_2(\tilde\theta_\mu)\right|`),
+        " formed from the absolute value ",
+        math(String.raw`\left|\gamma_2(\tilde\theta_\mu)\right| \in \mathbb{R}_{\geq 0}`),
+        " of ",
+        ref("def_complex_absolute_value"),
+        ", and the symbol for the image is omitted.",
       ]),
     ],
     proof: [],
-    conversion: { status: "added", notes: ["2026-12-13: 主張 eigenvector_of_A_theta_tilde の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。"] },
+    conversion: { status: "added", notes: ["2026-12-13: 主張 eigenvector_of_A_theta_tilde の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。", "2026-12-13: 代表の指示で複素平方根を本文から外したので、定義を c(±i√(γ_2γ_2(-)), γ_2(-θ̃_μ))^T = c(∓|γ_2|, γ_2(-θ̃_μ))^T の二つの表示から c(∓|γ_2(θ̃_μ)|, γ_2(-θ̃_μ))^T だけにし、二つの表示の一致を relation_of_gamma_2_theta_tilde (5) に頼る文を、第 1 成分の読みの文に替えた。"] },
   },
   {
     id: "Athetatilde_004_claim_eigenvector",
@@ -4026,18 +3742,20 @@ s_1c_2
         ref("gamma_2_theta_tilde_nonzero"),
         ", ",
         math(String.raw`a \neq 0`),
-        ", so ",
+        ", so by ",
+        ref("abs_basic_properties"),
+        " (2), ",
+        math(String.raw`r \neq 0`),
+        "; since ",
+        ref("def_complex_absolute_value"),
+        " gives ",
+        math(String.raw`r \geq 0`),
+        ", we get ",
         math(String.raw`r > 0`),
         "). By ",
         ref("relation_of_gamma_2_theta_tilde"),
-        ", ",
+        " (1), ",
         math(String.raw`b = -\bar a`),
-        ", ",
-        math(String.raw`ab = (-r^2)_{\mathbb{C}}`),
-        ", ",
-        math(String.raw`\sqrt{-ab} = r`),
-        ", and ",
-        math(String.raw`\sqrt{ab} = ir`),
         ". The real numbers ",
         math(String.raw`g_1, r`),
         " appearing in expressions in ",
@@ -4054,22 +3772,18 @@ s_1c_2
         " is read as an expression in ",
         math(String.raw`\mathbb{R}`),
         " (for example, ",
-        math(String.raw`(-r^2)_{\mathbb{C}}`),
+        math(String.raw`(r\,r)_{\mathbb{C}}`),
         " is the image of the real number ",
-        math(String.raw`-r^2`),
+        math(String.raw`r\,r`),
         ").",
       ]),
       paragraph([
         "Taking ",
         math(String.raw`c = 1`),
-        " in the second expression of ",
+        " in ",
         ref("def_v_pm_theta_tilde"),
         " and substituting ",
         math(String.raw`v_\pm := (\mp r,\ b)^{\mathsf{T}}`),
-        ", by ",
-        math(String.raw`b = -\bar a`),
-        " and ",
-        math(String.raw`a\bar a = r^2`),
         ", the first entry is",
       ]),
       displayMath(
@@ -4077,12 +3791,26 @@ s_1c_2
 \left(A(\theta)v_\pm\right)_1
 &= g_1(\mp r) + a\,b
    \quad (\because \blkref{def_gamma1_gamma2_of_theta}\text{ and the definition of the product of a matrix and a vector}) \\
-&= \mp g_1 r + a\left(-\bar a\right)
+&= g_1(\mp r) + a\left(-\bar a\right)
    \quad (\because \blkref{relation_of_gamma_2_theta_tilde}\ (b = -\bar a)) \\
-&= \mp g_1 r - r^2
-   \quad (\because \blkref{abs_basic_properties}\ (a\bar a = |a|^2 = r^2)) \\
+&= \mp g_1 r + a\left(-\bar a\right)
+   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to g_1,\ w \to r)\ \text{for the upper sign; for the lower sign both sides are the same}) \\
+&= \mp g_1 r + \bigl(-(a\bar a)\bigr)
+   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to a,\ w \to \bar a)) \\
+&= \mp g_1 r + \bigl(-(\bar a a)\bigr)
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{: commutativity of the product}) \\
+&= \mp g_1 r + \bigl(-(|a|^2)_{\mathbb{C}}\bigr)
+   \quad (\because \blkref{complex_conjugate_times_self}\ (z \to a)) \\
+&= \mp g_1 r + \bigl(-(r^2)_{\mathbb{C}}\bigr)
+   \quad (\because r = |a|\text{ substituted}) \\
+&= \mp g_1 r + \bigl(-(r\,r)_{\mathbb{C}}\bigr)
+   \quad (\because \blkref{square_of_real_number_is_product}\ (r \to r)) \\
+&= \mp g_1 r + \bigl(-(r_{\mathbb{C}}\,r_{\mathbb{C}})\bigr)
+   \quad (\because \blkref{real_inclusion_preserves_product}\ (a \to r,\ b \to r)\text{, from right to left}) \\
+&= \mp g_1 r - r\,r
+   \quad (\because \blkref{def_complex_difference}\text{, from right to left}) \\
 &= \left(g_1 \pm r\right)\left(\mp r\right)
-   \quad (\because \text{distributivity}\ (\left(g_1 \pm r\right)\left(\mp r\right) = \mp g_1 r - r^2)) \\
+   \quad (\because \text{distributivity}\ (\left(g_1 \pm r\right)\left(\mp r\right) = \mp g_1 r - r\,r)) \\
 &= \lambda_{\pm,\mu}\,\left(v_\pm\right)_1
    \quad (\because \blkref{def_lambda_pm_theta_tilde}\ (\lambda_{\pm,\mu} = g_1 \pm r),\ \left(v_\pm\right)_1 = \mp r)
 \end{aligned}`,
@@ -4197,6 +3925,9 @@ A(\theta)(cv)
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: Step 1 の det(A(θ) − λI) の鎖の「(g_1^2 + ab) = (g_1^2 − r^2)（∵ relation_of_gamma_2_theta_tilde (ab = −r^2)）」1 行が、(2) の代入・実数の符号反転の像への読み替え・差の定義を束ねていたので、relation_of_gamma_2_theta_tilde (2)（ab = (−|a|^2)_ℂ）、ℝ で (−1)x = −x、real_inclusion_preserves_product、inclusion_rr_to_cc の −1_ℂ = (−1)_ℂ、real_inclusion_preserves_power（m → 2）、multiply_by_minus_one、def_complex_difference を 1 行に 1 つずつ当てる 7 行に割った（新しい主張なし。式の両端と主張は不変）。",
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: 固有ベクトルの第 1・第 2 成分の鎖の後に置いていた、引いたブロックを挙げる段落 2 個を削った。各行は既に \\blkref で根拠を引いており、段落は重複だった（docs/context/証明の書き方.md の「証明の末尾に参照の一覧を置かない」）。式・鎖の両端・段数は不変。",
         "2026-12-13: 主張の中の λ_{±,μ}・v_{±,μ} の := を、ほかのブロック（det_A_theta_tilde・lambda_eq_exp_gamma_theta_tilde・diagonalization_check_P_D）が使うので定義のブロック def_lambda_pm_theta_tilde・def_v_pm_theta_tilde へ移し、主張を v_{±,μ} が λ_{±,μ} に属する固有ベクトルであることだけにした。「固有値はこの 2 つに限り λ_{+,μ} ≠ λ_{-,μ}」の項とその証明（Step 1）はどのブロックも使わないので、参照用ノートへ移した（ゴール台帳の本文の段のルール「本文に置くもの」）。主張の末尾の「γ_2(θ̃_μ) ≠ 0 なので場合分けは要らない」は根拠でない引用なのでノートへ移した。Step 2 の λ_{±,μ} = g_1 ± r の行は定義を引く形にした。",
+        "2026-12-13: 代表の指示で複素平方根を本文から外し、def_v_pm_theta_tilde を c(∓|γ_2|, γ_2(-θ̃_μ))^T の一つの表示にしたので、略記の段落から relation_of_gamma_2_theta_tilde の √(-ab) = r・√(ab) = ir を消し、「def_v_pm_theta_tilde の第 2 の表示で」を「def_v_pm_theta_tilde で」にした。鎖は不変。",
+        "2026-12-13: 第 1 成分の鎖の「aā = |a|^2 = r^2（∵ abs_basic_properties）」の行が abs_basic_properties に無い事実を引いていたので、a(−ā) = −(aā)（complex_times_negation_is_negation_of_product_in_cc）、積の可換律、āa = (|a|^2)_ℂ（complex_conjugate_times_self）、r = |a| の代入、r^2 = rr（square_of_real_number_is_product）、(rr)_ℂ = r_ℂ r_ℂ（real_inclusion_preserves_product）、差の定義の 1 行 1 根拠に分けた。略記の段落の r > 0 に abs_basic_properties (2) と def_complex_absolute_value の根拠を書き、使っていなかった ab = (−r^2)_ℂ の文を除いて b = −ā を (1) の引用にした。",
+        "2026-12-13: 第 1 成分の鎖で b = −ā の代入と g_1(∓r) = ∓g_1 r の書き換えを一行で行っていたので、b = −ā の代入の行と、complex_times_negation_is_negation_of_product_in_cc（z → g_1、w → r。上の符号）の行に分けた。",
       ],
     },
   },
@@ -4334,19 +4065,33 @@ A(\theta)(cv)
         " (",
         ref("def_check_index_set"),
         "). Using ",
-        math(String.raw`\lambda_{\pm,\mu}`),
+        math(String.raw`\lambda_{\pm,\mu} \in \mathbb{R}`),
         " of ",
         ref("def_lambda_pm_theta_tilde"),
-        ", define as follows.",
+        ", we define ",
+        math(String.raw`\check{D}_\mu \in \mathrm{Mat}(2,\mathbb{C})`),
+        " by",
       ]),
       displayMath(
         String.raw`\check{D}_\mu := \begin{pmatrix} \lambda_{+,\mu} & 0 \\ 0 & \lambda_{-,\mu}\end{pmatrix}`,
       ),
+      paragraph([
+        "The diagonal entries are the images ",
+        math(String.raw`(\lambda_{\pm,\mu})_{\mathbb{C}}`),
+        " under ",
+        ref("inclusion_rr_to_cc"),
+        ", and the off-diagonal ",
+        math(String.raw`0`),
+        " is ",
+        math(String.raw`0_{\mathbb{C}}`),
+        ".",
+      ]),
     ],
     conversion: {
       status: "added",
       notes: [
         "2026-12-13: 主張 diagonalization_check_P_D の主張の中の := を、ほかのブロックが使うので定義のブロックへ移した。",
+        "2026-12-13: 実数 λ_{±,μ} を複素行列の成分に置く読みが無かったので、def_D_A_general_theta と同じく、Ď_μ ∈ Mat(2,ℂ)、対角成分は inclusion_rr_to_cc の像 (λ_{±,μ})_ℂ、非対角の 0 は 0_ℂ であると書いた。",
       ],
     },
   },
@@ -4911,7 +4656,7 @@ d\,u
         math(String.raw`r = \left|\gamma_2(\tilde\theta_\mu)\right| > 0`),
         " in ",
         ref("relation_of_gamma_2_theta_tilde"),
-        " (4), ",
+        " (3), ",
         math(String.raw`\rho = (r,0) \neq (0,0)`),
         ", and ",
         math(String.raw`-1_{\mathbb{C}} = (-1,0) \neq (0,0)`),
@@ -5013,6 +4758,7 @@ A(\tilde\theta_\mu)
         "2026-11-11（Lean の通しの証明、続き）: Step 4 冒頭の「det P̌_μ ≠ 0 より P̌_μ は可逆」の根拠が本文に無かったので、主張 two_sided_inverse_of_two_by_two_with_nonzero_det（det ≠ 0 なら (det)^{-1} adj が両側逆元）を足して引き、def_invertible_elements_of_R の可逆の定義と逆元の一意性で P̌_μ ∈ R^× と P̌_μ^{-1} = (det P̌_μ)^{-1} adj P̌_μ を出した。値と主張は不変。",
         "2026-11-11（Lean の通しの証明、続き）: Step 2 の A P̌ = P̌ Ď の 3 行（根拠「行列の積を列ごとに見た」「Ď の右乗が列ごとのスカラー倍」がラベルを引いていなかった）を、P̌ = [v_+ v_-]（mat_columnwise の記法）と Ď が対角行列（def_diagonal_matrix）であることを前置きに書き、mat_columnwise・eigenvector_of_A_theta_tilde・新しく足した主張 column_matrix_times_diagonal_matrix_scales_columns を引く 6 行の鎖にした（λ_± を (Ď)_kk へ書き換える行を独立させた）。値と主張は不変。",
         "2026-11-15（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p51d)。「ℝ で 1 + 1 = 2」の名前だけの根拠の件）: 前置き (c) の 1_ℂ + 1_ℂ = 2_ℂ の鎖の 3 行目 (1 + 1)_ℂ = (2)_ℂ の根拠「ℝ で 1 + 1 = 2」は名前だけだったので、def_real_two を右辺から左辺へ当てる参照に替えた（式の両端と主張は不変）。",
+        "2026-12-13: relation_of_gamma_2_theta_tilde の項目の番号を (1)(2)(3) に詰めたので、(4) の引用を (3) にした。",
       ],
     },
   },
@@ -5044,7 +4790,7 @@ A(\tilde\theta_\mu)
         "; ",
         math(String.raw`\left|\gamma_2(\tilde\theta_\mu)\right|`),
         " is the absolute value of ",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         ", and the squares ",
         math(String.raw`\gamma_1(\tilde\theta_\mu)^2`),
         " and ",
@@ -5072,16 +4818,16 @@ A(\tilde\theta_\mu)
         math(String.raw`u := \cos\theta \in \mathbb{R}`),
         " and ",
         math(String.raw`v := \sin\theta \in \mathbb{R}`),
-        " are, as in the preamble of ",
-        ref("euler_formula_cos_sin"),
-        ", the values of ",
+        " are the values of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        "'s ",
         math(String.raw`\cos, \sin`),
-        " on all real numbers (the extension to all real numbers is not yet developed in this paper); and we set ",
+        "; and we set ",
         math(String.raw`a_0 := c_1u - s_1c_2 \in \mathbb{R}`),
         " and ",
         math(String.raw`r := \left|\gamma_2(\theta)\right| \in \mathbb{R}`),
         " (",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         "). ",
         math(String.raw`i = (0_{\mathbb{R}}, 1_{\mathbb{R}})`),
         " is the imaginary unit of ",
@@ -5095,10 +4841,6 @@ A(\tilde\theta_\mu)
         ", the ",
         math(String.raw`-i\theta`),
         " is, following the reading in ",
-        ref("euler_formula_cos_sin"),
-        ", ",
-        ref("exp_of_negative_i_real_as_cos_minus_i_sin"),
-        ", and ",
         ref("def_A_theta"),
         ", the one given by ",
         ref("multiply_by_minus_one"),
@@ -5130,29 +4872,7 @@ A(\tilde\theta_\mu)
         math(String.raw`\mathbb{C}`),
         ", associativity, commutativity, and distributivity of addition and multiplication, the identity elements, the zero element, the additive inverse, and the multiplicative inverse are those of ",
         ref("complex_numbers_form_a_field"),
-        ". For ",
-        math(String.raw`w \neq 0_{\mathbb{C}}`),
-        ", ",
-        math(String.raw`w^{-1}`),
-        " is its multiplicative inverse (the same element as the inverse in ",
-        ref("multiplicative_group_of_cc"),
-        "), and the quotient is that of ",
-        ref("def_complex_quotient"),
-        ", ",
-        math(String.raw`z/w = z\,w^{-1}`),
-        ". ",
-        math(String.raw`2_{\mathbb{C}} = (2,0)`),
-        ", ",
-        math(String.raw`i = (0,1)`),
-        ", and ",
-        math(String.raw`2_{\mathbb{C}}\,i = (2\cdot 0 - 0\cdot 1,\ 2\cdot 1 + 0\cdot 0) = (0,2)`),
-        " (the product of ",
-        ref("definition_of_cc"),
-        ") each have a component different from ",
-        math(String.raw`0`),
-        ", so they differ from ",
-        math(String.raw`0_{\mathbb{C}} = (0,0)`),
-        " and have inverses.",
+        ".",
       ]),
       paragraph([
         "First, we show ",
@@ -5284,44 +5004,10 @@ e_+e_-
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 u + iv
-&= \frac{e_+ + e_-}{2} + i\,\frac{e_+ - e_-}{2i}
-&&(\because\ \blkref{euler_formula_cos_sin}\ \text{applied at 2 places})\\
-&= (e_+ + e_-)\,2_{\mathbb{C}}^{-1} + i\bigl((e_+ - e_-)(2_{\mathbb{C}}i)^{-1}\bigr)
-&&(\because\ \blkref{def_complex_quotient}\ (z\to e_+ + e_-,\ w\to2_{\mathbb{C}}),\ (z\to e_+ - e_-,\ w\to2_{\mathbb{C}}i))\\
-&= (e_+ + e_-)\,2_{\mathbb{C}}^{-1} + (e_+ - e_-)\bigl(i\,(2_{\mathbb{C}}i)^{-1}\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity and commutativity of multiplication})\\
-&= (e_+ + e_-)\,2_{\mathbb{C}}^{-1} + (e_+ - e_-)\bigl(i\,(2_{\mathbb{C}}^{-1}i^{-1})\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: uniqueness of the multiplicative inverse gives}\ (2_{\mathbb{C}}i)^{-1} = 2_{\mathbb{C}}^{-1}i^{-1})\\
-&= (e_+ + e_-)\,2_{\mathbb{C}}^{-1} + (e_+ - e_-)\bigl(2_{\mathbb{C}}^{-1}(i\,i^{-1})\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity and commutativity of multiplication})\\
-&= (e_+ + e_-)\,2_{\mathbb{C}}^{-1} + (e_+ - e_-)\bigl(2_{\mathbb{C}}^{-1}1_{\mathbb{C}}\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative inverse})\\
-&= (e_+ + e_-)\,2_{\mathbb{C}}^{-1} + (e_+ - e_-)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity})\\
-&= \bigl((e_+ + e_-) + (e_+ - e_-)\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: distributivity}\ \text{from the right-hand side to the left-hand side})\\
-&= \Bigl((e_+ + e_-) + \bigl(e_+ + (-e_-)\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{def_complex_difference})\\
-&= \Bigl(e_+ + e_+ + \bigl(e_- + (-e_-)\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity and commutativity of addition})\\
-&= \bigl(e_+ + e_+ + 0_{\mathbb{C}}\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: additive inverse})\\
-&= \bigl(e_+ + e_+\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: zero element})\\
-&= \bigl(1_{\mathbb{C}}e_+ + 1_{\mathbb{C}}e_+\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity}\ \text{from the right-hand side to the left-hand side})\\
-&= \bigl((1_{\mathbb{C}} + 1_{\mathbb{C}})e_+\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: distributivity}\ \text{from the right-hand side to the left-hand side})\\
-&= \bigl((1 + 1)_{\mathbb{C}}e_+\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{real_inclusion_preserves_finite_sum}\ \text{with}\ m = 2\ \text{})\\
-&= \bigl(2_{\mathbb{C}}e_+\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{def_real_two}\ \text{from the right-hand side to the left-hand side (}2_{\mathbb{C}}\ \text{is the shorthand from}\ \blkref{inclusion_rr_to_cc}\ \text{for}\ (2)_{\mathbb{C}}\text{)})\\
-&= e_+\bigl(2_{\mathbb{C}}\,2_{\mathbb{C}}^{-1}\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity and commutativity of multiplication})\\
-&= e_+\,1_{\mathbb{C}}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative inverse})\\
+&= \exp(i\theta)
+&&(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: Euler's formula, from right to left})\\
 &= e_+
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity})
+&&(\because\ e_+\ \text{: its definition})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 u^2 + v^2
@@ -5694,6 +5380,7 @@ c_2s_2^*
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: 主張 (1) の鎖で -(2_C c_1c_2^*s_1s_2^*u) + 2_C c_1c_2^*s_1s_2^*u を 0_C にする行の根拠を、complex_numbers_form_a_field の加法逆元（右から足す z + (-z) = 0_C しか示していない）から negation_plus_self_is_zero_in_cc (x → 2_C c_1c_2^*s_1s_2^*u) に替えた。式は不変。",
         "2026-11-15（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p51d)。「ℝ で 1 + 1 = 2」の名前だけの根拠の件）: 「第一に」の u + iv = e_+ の鎖の (1 + 1)_ℂ → 2_ℂ の行の根拠「ℝ の四則 1 + 1 = 2」は名前だけだったので、def_real_two を右辺から左辺へ当てる参照（2_ℂ は inclusion_rr_to_cc の略記 (2)_ℂ）に替えた（式の両端と主張は不変）。",
         "2026-11-19（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w30)。体の法則の式と名前を並べる件）: 「ℝ の加法逆元 −a + a = 0（ℝ は体）」の行を、set_and_algebra_notation に並べた名前と形「加法の逆元 (−x) + x = 0」で引く形に書き直した。式は不変。",
+        "2026-12-13: 実数の cos・sin を real_cos_sin_and_pi_used_without_proof から持ち込むことにしたので、準備の u := cos θ・v := sin θ の出典を「euler_formula_cos_sin の前置きのとおり全実数上の cos, sin の値（全実数上への拡張は未整備）」から real_cos_sin_and_pi_used_without_proof の cos, sin の値にし、-iθ の読みは def_A_theta だけを引くようにした。「第一に」の u + iv = e_+ の鎖（euler_formula_cos_sin の二つの式から商と逆元で戻す 18 行）を、real_cos_sin_and_pi_used_without_proof の Euler の公式を右辺から左辺へ当てる 2 行にした。そのため使わなくなった準備の文（w^{-1}・商 z/w・2_ℂ, i, 2_ℂi が逆元を持つこと）を消した。主張は不変。",
       ],
     },
   },
@@ -5722,13 +5409,7 @@ c_2s_2^*
       ]),
       displayMath(String.raw`\gamma_1(\tilde\theta_\mu) \geq 1, \qquad \text{and moreover} \qquad \gamma_1(\tilde\theta_\mu) > 1`),
       paragraph([
-        "hold. Through ",
-        ref("gamma1_lower_bound_all_theta"),
-        ", the proof assumes the property of ",
-        math(String.raw`\cos`),
-        " on all real numbers that ",
-        math(String.raw`\cos\theta \leq 1\ (\theta \in \mathbb{R})`),
-        " holds. The strict inequality comes from ",
+        "hold. The strict inequality comes from ",
         ref("gamma_2_theta_tilde_nonzero"),
         ".",
       ]),
@@ -5746,7 +5427,7 @@ c_2s_2^*
         "), and ",
         math(String.raw`r := \left|\gamma_2(\theta)\right| \in \mathbb{R}_{\geq 0}`),
         " (",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         "). The squares ",
         math(String.raw`g^2`),
         " and ",
@@ -5766,8 +5447,10 @@ c_2s_2^*
         ", ",
         math(String.raw`g`),
         " is built from values of the real exp and of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        "'s ",
         math(String.raw`\cos`),
-        " on all real numbers, and ",
+        ", and ",
         math(String.raw`r`),
         " from a nonnegative square root, so all of them depend on the completeness of ",
         math(String.raw`\mathbb{R}`),
@@ -5788,9 +5471,9 @@ c_2s_2^*
 &\gamma_2(\theta) \neq 0_{\mathbb{C}}
 &&(\because\ \blkref{gamma_2_theta_tilde_nonzero})\\
 &\Longrightarrow\ r \neq 0
-&&(\because\ \blkref{abs_basic_properties}\ (3)\ \text{: contrapositive})\\
+&&(\because\ \blkref{abs_basic_properties}\ (2)\ \text{: contrapositive})\\
 &\Longrightarrow\ r > 0
-&&(\because\ \blkref{def_abs_arg}\ \text{gives}\ r \geq 0\ \text{, and}\ r \neq 0)\\
+&&(\because\ \blkref{def_complex_absolute_value}\ \text{gives}\ r \geq 0\ \text{, and}\ r \neq 0)\\
 &\Longrightarrow\ r \cdot r > 0 \cdot r
 &&(\because\ r > 0\ \text{with both sides multiplied by}\ 0 < r\ \text{})\\
 &\Longrightarrow\ r \cdot r > 0
@@ -5869,6 +5552,7 @@ g^2
         "2026-11-03: SageMath の検算（sagemath/check/gamma1_gt_1_theta_tilde/）を付けるときに証明を直した。Step 1 の γ_1 > 0 は、根拠の無い cos θ~_μ ≤ 1 と c_1 > s_1 > 0 を使っていたのを、gamma1_lower_bound_all_theta の γ_1(θ) ≥ cosh(2K_1 − 2K_2^*) ≥ 1 から g ≥ 1 と g > 0 を出す準備に替えた（第 1 の不等式 γ_1 ≥ 1 は狭義の不等式から従うと書いていたのを、この準備で直接示した）。" +
           "Step 2 の根拠「det A = 1 と固有値の積」を det_A_theta_tilde の γ_1^2 = 1 + |γ_2|^2 に、「γ_2 ≠ 0 より |γ_2|^2 > 0」を gamma_2_theta_tilde_nonzero・abs_basic_properties (3) からの含意の鎖にした。cos θ ≤ 1（全実数）を前提とすることを主張に書き、主張の中の「後段で最大固有値の一意性に使う」の一文は使い道の説明なので除いた（中身は不変）。",
         "2026-11-08（Lean の通しの証明のゴールラインの確認）: 準備に二乗 g^2・r^2 が def_power_of_real_number の冪（m = 2）であることを書き、準備の r·r > 0 ⇒ r^2 > 0 の行と背理の鎖の g^2 = g·g の行の名前だけの根拠「平方の定義」を square_of_real_number_is_product（r → |γ_2(θ)| を右辺から左辺へ、r → g）の参照にした（中身は不変）。",
+        "2026-12-13: 実数の cos を real_cos_sin_and_pi_used_without_proof から持ち込むことにしたので、主張の「証明は gamma1_lower_bound_all_theta を通じて全実数上の cos の性質 cos θ ≤ 1 を前提とする」を消し、準備の「全実数上の cos」を real_cos_sin_and_pi_used_without_proof の cos にした。主張と鎖は不変。",
       ],
     },
   },
@@ -6029,7 +5713,7 @@ g
         "), ",
         math(String.raw`r := \left|\gamma_2(\tilde\theta_\mu)\right| \in \mathbb{R}_{\geq 0}`),
         " (",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         "; the value of a nonnegative square root), ",
         math(String.raw`t := \gamma(\tilde\theta_\mu) \in \mathbb{R}`),
         " (",
@@ -6098,9 +5782,9 @@ g
 &\gamma_2(\tilde\theta_\mu) \neq 0_{\mathbb{C}}
 &&(\because\ \blkref{gamma_2_theta_tilde_nonzero})\\
 &\Longrightarrow\ r \neq 0
-&&(\because\ \blkref{abs_basic_properties}\ (3)\ \text{: contrapositive})\\
+&&(\because\ \blkref{abs_basic_properties}\ (2)\ \text{: contrapositive})\\
 &\Longrightarrow\ r > 0
-&&(\because\ \blkref{def_abs_arg}\ \text{gives}\ r \geq 0\ \text{, and}\ r \neq 0)
+&&(\because\ \blkref{def_complex_absolute_value}\ \text{gives}\ r \geq 0\ \text{, and}\ r \neq 0)
 \end{aligned}`,
       ),
       paragraph([
@@ -6262,21 +5946,6 @@ g
         ".",
       ]),
       paragraph([
-        "**No discussion of the branches of the square root is needed either.** By ",
-        ref("relation_of_gamma_2_theta_tilde"),
-        " (4)(5), the square roots are determined to be ",
-        math(String.raw`\left|\gamma_2(\tilde\theta_\mu)\right| \in \mathbb{R}_{>0}`),
-        " and ",
-        math(String.raw`i\left|\gamma_2(\tilde\theta_\mu)\right|`),
-        ", so the entries of ",
-        math(String.raw`\check{P}_\mu`),
-        " in ",
-        ref("def_check_P_mu"),
-        " are written only with real absolute values, and no branch problem arises when we compute the anticommutation relations among the ",
-        math(String.raw`\check\psi`),
-        ".",
-      ]),
-      paragraph([
         "**The paired indices are ",
         math(String.raw`\mu`),
         " and ",
@@ -6305,6 +5974,7 @@ g
       notes: [
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",
         "2026-10-31: 章立ての組み直しで、旧い章「ψ̌_μ, ψ̌_μ^† と V^{(+)} = c V̌'」の案内文をこの章の ψ̌ の定義の前へ移した。題を式で指すものにし、「この章」を「以下」に、「次章」を「次の章」に直し、「半整数運動量のフェルミオン」「フェルミオン」の語を外し、章の最後で ň_μ による書き直しを置くことを書き足した。",
+        "2026-12-13: 複素平方根を本文から外したので、relation_of_gamma_2_theta_tilde (4)(5) で根号が |γ_2| と i|γ_2| に確定するので分枝の問題が生じない、とする段落を消した。",
       ],
     },
   },
@@ -6350,7 +6020,7 @@ g
         math(String.raw`\left|\gamma_2(\tilde\theta_\mu)\right| > 0`),
         " in ",
         ref("relation_of_gamma_2_theta_tilde"),
-        " (4)),",
+        " (3)),",
       ]),
       displayMath(
         String.raw`\check\psi_\mu^\dagger := \frac{-r}{2\sqrt{M_{\mathrm{col}}}\,b}\,\check{Z}_\mu + \frac{1}{2\sqrt{M_{\mathrm{col}}}}\,\check{Y}_\mu,
@@ -6445,6 +6115,7 @@ g
         "2026-11-11（Lean の通しの証明のゴールラインの確認）: 「定義が意味をもつ」段落で、係数の分数を def_complex_quotient の商と読み、分母を diagonalization_check_P_D の d・u（(2_C (√M_col)_C) b・2_C (√M_col)_C）、分子を −(r_C)・r_C・1_C と書いた。分母 ≠ 0 の根拠を散文の「√M_col > 0 なので」から diagonalization_check_P_D の Step 1 の u, d ∈ ℂ^× の参照に替えた。r > 0 の根拠は略記を置く段落に relation_of_gamma_2_theta_tilde (4) と書いた。定義式は不変。",
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",
         "2026-12-13: 分母が ℂ^× に属する根拠を、diagonalization_check_P_D の証明の前置きの略記 d・u と Step 1（ほかの証明の中）から、定義 def_check_P_mu が示す P̌_μ の成分の分母が ℂ^× に属することへ替えた（ゴール台帳の本文の段のゴール「引用」）。",
+        "2026-12-13: relation_of_gamma_2_theta_tilde の項目の番号を (1)(2)(3) に詰めたので、(4) の引用を (3) にした。",
       ],
     },
   },
@@ -6519,35 +6190,6 @@ g
         ],
       ]),
       paragraph([
-        "**This claim presupposes ",
-        math(String.raw`\cos, \sin`),
-        " on all real numbers.** The ",
-        math(String.raw`\gamma_1, \gamma_2`),
-        " of ",
-        ref("def_gamma1_gamma2_of_theta"),
-        " are written in terms of the values of ",
-        math(String.raw`\cos, \sin`),
-        " on all real numbers, and the proof uses the two equalities of ",
-        ref("euler_formula_cos_sin"),
-        ", ",
-        ref("cos_of_negated_real"),
-        " (which also depends on ",
-        ref("euler_formula_cos_sin"),
-        "), and the ",
-        math(String.raw`2\pi`),
-        "-periodicity (",
-        math(String.raw`\cos(x+2\pi n_{\mathbb R}) = \cos x`),
-        " and ",
-        math(String.raw`\sin(x+2\pi n_{\mathbb R}) = \sin x`),
-        " for ",
-        math(String.raw`x \in \mathbb{R}`),
-        " and ",
-        math(String.raw`n \in \mathbb{Z}`),
-        "). As stated in the preamble of ",
-        ref("euler_formula_cos_sin"),
-        ", the extension to all real numbers is not yet developed in this paper.",
-      ]),
-      paragraph([
         "**Only (2) of this claim is quantified over ",
         math(String.raw`\mu \in \mathbb{Z}`),
         ".** (2) is a claim that makes sense because ",
@@ -6578,8 +6220,10 @@ g
         ", ",
         math(String.raw`\cos x, \sin x \in \mathbb{R}`),
         " are the values of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        "'s ",
         math(String.raw`\cos, \sin`),
-        " on all real numbers (the extension to all real numbers is not yet developed in this paper). When these real numbers appear in expressions in ",
+        ". When these real numbers appear in expressions in ",
         math(String.raw`\mathbb{C}`),
         ", we follow the notation of ",
         ref("def_gamma1_gamma2_of_theta"),
@@ -6599,88 +6243,6 @@ g
       ]),
       paragraph([
         "First, for ",
-        math(String.raw`x \in \mathbb{R}`),
-        ", we express ",
-        math(String.raw`\exp(ix)`),
-        ". As read in ",
-        ref("euler_formula_cos_sin"),
-        ", ",
-        math(String.raw`-ix`),
-        " is the ",
-        math(String.raw`-(ix)`),
-        " of ",
-        ref("multiply_by_minus_one"),
-        ". The denominators ",
-        math(String.raw`2`), " and ", math(String.raw`2i`),
-        " below are, as read in ",
-        ref("euler_formula_cos_sin"),
-        ", ",
-        math(String.raw`2_{\mathbb{C}}`), " and ", math(String.raw`2_{\mathbb{C}}i`),
-        ", with ",
-        math(String.raw`2_{\mathbb{C}},\ i,\ 2_{\mathbb{C}}i \in \mathbb{C}^{\times}`),
-        " (by the comparison of components written in the claim of ",
-        ref("euler_formula_cos_sin"),
-        " and the group product of ",
-        ref("multiplicative_group_of_cc"),
-        "), and the two fractions are the quotients ",
-        math(String.raw`z/w = z\,w^{-1}`),
-        " of ",
-        ref("def_complex_quotient"),
-        ". ",
-        math(String.raw`w^{-1}`),
-        " is the inverse in ",
-        ref("multiplicative_group_of_cc"),
-        ".",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\cos x + i\sin x
-&= \frac{\exp(ix) + \exp(-ix)}{2} + i\,\frac{\exp(ix) - \exp(-ix)}{2i}
-&&(\because\ \blkref{euler_formula_cos_sin})\\
-&= \bigl(\exp(ix) + \exp(-ix)\bigr)\,2_{\mathbb{C}}^{-1} + i\Bigl(\bigl(\exp(ix) - \exp(-ix)\bigr)\,(2_{\mathbb{C}}i)^{-1}\Bigr)
-&&\bigl(\because\ \blkref{def_complex_quotient}\ (z \to \exp(ix) + \exp(-ix),\ w \to 2_{\mathbb{C}}),\ (z \to \exp(ix) - \exp(-ix),\ w \to 2_{\mathbb{C}}i)\bigr)\\
-&= \bigl(\exp(ix) + \exp(-ix)\bigr)\,2_{\mathbb{C}}^{-1} + \bigl(i\bigl(\exp(ix) - \exp(-ix)\bigr)\bigr)\,(2_{\mathbb{C}}i)^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of multiplication, from the right-hand side to the left-hand side})\\
-&= \bigl(\exp(ix) + \exp(-ix)\bigr)\,2_{\mathbb{C}}^{-1} + \bigl(\bigl(\exp(ix) - \exp(-ix)\bigr)\,i\bigr)\,(2_{\mathbb{C}}i)^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: commutativity of multiplication})\\
-&= \bigl(\exp(ix) + \exp(-ix)\bigr)\,2_{\mathbb{C}}^{-1} + \bigl(\exp(ix) - \exp(-ix)\bigr)\bigl(i\,(2_{\mathbb{C}}i)^{-1}\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of multiplication})\\
-&= \bigl(\exp(ix) + \exp(-ix)\bigr)\,2_{\mathbb{C}}^{-1} + \bigl(\exp(ix) - \exp(-ix)\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{i_times_inverse_of_two_i_is_inverse_of_two_in_cc})\\
-&= \Bigl(\bigl(\exp(ix) + \exp(-ix)\bigr) + \bigl(\exp(ix) - \exp(-ix)\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: right distributivity, from the right-hand side to the left-hand side})\\
-&= \Bigl(\bigl(\exp(ix) + \exp(-ix)\bigr) + \bigl(\exp(ix) + (-\exp(-ix))\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{def_complex_difference})\\
-&= \Bigl(\exp(ix) + \bigl(\exp(-ix) + (\exp(ix) + (-\exp(-ix)))\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of addition})\\
-&= \Bigl(\exp(ix) + \bigl((\exp(-ix) + \exp(ix)) + (-\exp(-ix))\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of addition, from the right-hand side to the left-hand side})\\
-&= \Bigl(\exp(ix) + \bigl((\exp(ix) + \exp(-ix)) + (-\exp(-ix))\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: commutativity of addition})\\
-&= \Bigl(\exp(ix) + \bigl(\exp(ix) + (\exp(-ix) + (-\exp(-ix)))\bigr)\Bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of addition})\\
-&= \bigl(\exp(ix) + (\exp(ix) + 0_{\mathbb{C}})\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: additive inverse})\\
-&= \bigl(\exp(ix) + \exp(ix)\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: zero element})\\
-&= \bigl(1_{\mathbb{C}}\exp(ix) + 1_{\mathbb{C}}\exp(ix)\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity, applied at 2 places from the right-hand side to the left-hand side})\\
-&= \bigl((1_{\mathbb{C}} + 1_{\mathbb{C}})\exp(ix)\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: right distributivity, from the right-hand side to the left-hand side})\\
-&= \bigl((1 + 1)_{\mathbb{C}}\,\exp(ix)\bigr)\,2_{\mathbb{C}}^{-1}
-&&\bigl(\because\ \blkref{real_inclusion_preserves_sum}\ (a \to 1,\ b \to 1)\bigr)\\
-&= \bigl(2_{\mathbb{C}}\,\exp(ix)\bigr)\,2_{\mathbb{C}}^{-1}
-&&\bigl(\because\ \blkref{def_real_two}\ \text{from the right-hand side to the left-hand side (}2_{\mathbb{C}}\ \text{is the shorthand from}\ \blkref{inclusion_rr_to_cc}\ \text{for}\ (2)_{\mathbb{C}}\text{)}\bigr)\\
-&= \bigl(\exp(ix)\,2_{\mathbb{C}}\bigr)\,2_{\mathbb{C}}^{-1}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: commutativity of multiplication})\\
-&= \exp(ix)\bigl(2_{\mathbb{C}}\,2_{\mathbb{C}}^{-1}\bigr)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of multiplication})\\
-&= \exp(ix)\,1_{\mathbb{C}}
-&&\bigl(\because\ \blkref{multiplicative_group_of_cc}\ \text{: inverse}\ (2_{\mathbb{C}}\in\mathbb{C}^{\times})\bigr)\\
-&= \exp(ix)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity})
-\end{aligned}`),
-      paragraph([
-        "Second, for ",
         math(String.raw`k \in \mathbb{Z}`),
         ", we have ",
         math(String.raw`(-k)_{\mathbb R} = -k_{\mathbb R}`),
@@ -6704,27 +6266,6 @@ g
 &&(\because\ 0_{\mathbb R}\ \text{is the additive identity of}\ \mathbb{R}\ \text{})
 \end{aligned}`),
       paragraph([
-        "Third, for ",
-        math(String.raw`x \in \mathbb{R}`),
-        ", we derive the equality ",
-        math(String.raw`\cos(-x) = \cos x`),
-        " in ",
-        math(String.raw`\mathbb{R}`),
-        ". By ",
-        ref("cos_of_negated_real"),
-        " (",
-        math(String.raw`\theta \to x`),
-        "), ",
-        math(String.raw`(\cos(-x))_{\mathbb{C}} = (\cos x)_{\mathbb{C}}`),
-        ", so by ",
-        ref("inclusion_rr_to_cc_is_injective"),
-        " (",
-        math(String.raw`a \to \cos(-x),\ b \to \cos x`),
-        "), ",
-        math(String.raw`\cos(-x) = \cos x`),
-        ".",
-      ]),
-      paragraph([
         "(1) Let ",
         math(String.raw`\theta \in \mathbb{R}`),
         " and ",
@@ -6740,7 +6281,7 @@ g
 &= c_1c_2^* - s_1s_2^*\cos(\theta + 2\pi k_{\mathbb R})
 &&(\because\ \blkref{def_gamma1_gamma2_of_theta}\ \text{applied to}\ \theta + 2\pi k_{\mathbb R}\ \text{})\\
 &= c_1c_2^* - s_1s_2^*\cos\theta
-&&(\because\ \cos\ \text{: the}\ 2\pi\ \text{periodicity with}\ n = k\ \text{})\\
+&&(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{:}\ 2\pi\ \text{-periodicity})\\
 &= \gamma_1(\theta)
 &&(\because\ \blkref{def_gamma1_gamma2_of_theta})
 \end{aligned}`),
@@ -6749,13 +6290,13 @@ g
 &= i\,\exp(i(\theta + 2\pi k_{\mathbb R}))\,s_2^*\bigl(c_1\cos(\theta + 2\pi k_{\mathbb R}) - i\sin(\theta + 2\pi k_{\mathbb R}) - s_1c_2\bigr)
 &&(\because\ \blkref{def_gamma1_gamma2_of_theta}\ \text{applied to}\ \theta + 2\pi k_{\mathbb R}\ \text{})\\
 &= i\,\bigl(\cos(\theta + 2\pi k_{\mathbb R}) + i\sin(\theta + 2\pi k_{\mathbb R})\bigr)\,s_2^*\bigl(c_1\cos(\theta + 2\pi k_{\mathbb R}) - i\sin(\theta + 2\pi k_{\mathbb R}) - s_1c_2\bigr)
-&&(\because\ \text{the expression of}\ \exp(ix)\ \text{from the Preparation, with}\ x = \theta + 2\pi k_{\mathbb R}\ \text{})\\
+&&(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: Euler's formula}\ (\theta \to \theta + 2\pi k_{\mathbb R}))\\
 &= i\,\bigl(\cos\theta + i\sin(\theta + 2\pi k_{\mathbb R})\bigr)\,s_2^*\bigl(c_1\cos\theta - i\sin(\theta + 2\pi k_{\mathbb R}) - s_1c_2\bigr)
-&&(\because\ \cos\ \text{: the}\ 2\pi\ \text{periodicity with}\ n = k\ \text{, applied at 2 places simultaneously})\\
+&&(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{:}\ 2\pi\ \text{-periodicity, the formula for}\ \cos\ \text{, applied at 2 places simultaneously})\\
 &= i\,\bigl(\cos\theta + i\sin\theta\bigr)\,s_2^*\bigl(c_1\cos\theta - i\sin\theta - s_1c_2\bigr)
-&&(\because\ \sin\ \text{: the}\ 2\pi\ \text{periodicity with}\ n = k\ \text{, applied at 2 places simultaneously})\\
+&&(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{:}\ 2\pi\ \text{-periodicity, the formula for}\ \sin\ \text{, applied at 2 places simultaneously})\\
 &= i\,\exp(i\theta)\,s_2^*\bigl(c_1\cos\theta - i\sin\theta - s_1c_2\bigr)
-&&(\because\ \text{the expression of}\ \exp(ix)\ \text{from the Preparation, with}\ x = \theta\ \text{})\\
+&&(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: Euler's formula, from right to left})\\
 &= \gamma_2(\theta)
 &&(\because\ \blkref{def_gamma1_gamma2_of_theta})
 \end{aligned}`),
@@ -6814,7 +6355,7 @@ g
 &= \left(-\tilde\theta_\mu\right)+2\pi\left(-k_{\mathbb R}\right)
 &&\bigl(\because\ \blkref{real_times_negation_is_negation_of_product}\ (x \to 2\pi,\ t \to k_{\mathbb R})\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= \left(-\tilde\theta_\mu\right)+2\pi(-k)_{\mathbb R}
-&&(\because\ \text{the second part of the Preparation})
+&&(\because\ \text{the first part of the Preparation})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 \gamma_1(\tilde\theta_{\mu+kM_{\mathrm{col}}})
@@ -6876,7 +6417,7 @@ g
 &= \tilde\theta_\mu + 2\pi\left(-(1)_{\mathbb R}\right)
 &&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\ \text{:}\ \iota_{\mathbb Z\to\mathbb R}(1_{\mathbb Z}) = 1_{\mathbb R}\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= \tilde\theta_\mu + 2\pi\,(-1)_{\mathbb R}
-&&(\because\ \text{the second part of the Preparation with}\ k = 1\ \text{})
+&&(\because\ \text{the first part of the Preparation with}\ k = 1\ \text{})
 \end{aligned}`),
       paragraph(["Using these, we start from the left-hand side of the claim."]),
       displayMath(String.raw`\begin{aligned}
@@ -6898,7 +6439,7 @@ g
 &= c_1c_2^* - s_1s_2^*\cos(-\tilde\theta_\mu)
 &&(\because\ \blkref{def_gamma1_gamma2_of_theta}\ \text{applied to}\ -\tilde\theta_\mu\ \text{})\\
 &= c_1c_2^* - s_1s_2^*\cos\tilde\theta_\mu
-&&(\because\ \text{the equality}\ \cos(-x) = \cos x\ \text{of the third part of the Preparation, with}\ x = \tilde\theta_\mu\ \text{})\\
+&&(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: parity}\ \cos(-\theta) = \cos\theta\ (\theta \to \tilde\theta_\mu))\\
 &= \gamma_1(\tilde\theta_\mu)
 &&(\because\ \blkref{def_gamma1_gamma2_of_theta}),\\[4pt]
 \gamma(\tilde\theta_\nu)
@@ -6947,6 +6488,7 @@ g
         "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49b2)。ℤ 全体で和を保つ主張の件）: 準備の第二の 4 行目と (2) の θ̃_{μ+kM_col} の鎖の 2 行目の名前だけの根拠「ι_{ℤ→ℝ} は和を保つ」を、新しく足した inclusion_zz_to_rr_preserves_sum の参照にした（準備の第二は a → −k、b → k を右辺から左辺へ、(2) は a → μ、b → kM_col。−k・k・μ・kM_col は符号が決まっていないので inclusion_zz_to_rr_preserves_sum_of_nonnegatives は引けない）。主張・鎖・段数は不変。Lean の periodicity_prep_int_cast_neg・thetaTilde_add_int_mul の対応する段の Int.cast_add を Ising2D.inclusion_zz_to_rr_preserves_sum に替えた。",
         "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49b3)。ℤ 全体で積を保つ主張の件）: (2) の θ̃_{μ+kM_col} の鎖の 3 行目の名前だけの根拠「ι_{ℤ→ℝ} は積を保つ」を、新しく足した inclusion_zz_to_rr_preserves_product（a → k、b → M_col。k は符号が決まっていない）の参照にした。主張・鎖・段数は不変。Lean の thetaTilde_add_int_mul の対応する段の Int.cast_mul を Ising2D.inclusion_zz_to_rr_preserves_product に替えた。",
         "2026-12-06（代表の承認）: (3) のうち P̌_{M_col+1−μ} の式とその分母が ℂ^× に属することを述べた部分と、証明の最後の段落（u・d_ν を置いて分母を示す段落と P̌_ν の 3 行の鎖）を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts の note_evenfermi_002_claim_check_P_conjugate_index_unused_by_chapter_goals へ退避した。理由: 本文でこのブロックを引く箇所は (3) の γ_2・γ の関係だけを使い、P̌_{M_col+1−μ} の式はどこからも使われない。(1)(2) と (3) の γ_2・γ_1・γ の関係とその証明は変えていない。",
+        "2026-12-13: 実数の cos・sin・π を real_cos_sin_and_pi_used_without_proof から持ち込むことにしたので、主張の「この主張は全実数上の cos, sin を前提とする（全実数への拡張は未整備）」の段落を消し、準備の「全実数上への拡張は未整備」を real_cos_sin_and_pi_used_without_proof の cos, sin の値にした。euler_formula_cos_sin から exp(ix) = cos x + i sin x を作っていた準備の第一（前置きと 22 行の鎖）と、cos_of_negated_real と inclusion_rr_to_cc_is_injective から cos(-x) = cos x を作っていた準備の第三を消し、準備の第二 (-k)_ℝ = -k_ℝ を準備の第一と呼び直した（(2)(3) の「準備の第二」2 か所も直した）。(1) の鎖の名前だけの「cos・sin の 2π 周期性」3 行を real_cos_sin_and_pi_used_without_proof の 2π 周期性に、「準備の exp(ix) の表示」2 行を Euler の公式に、(3) の γ_1 の鎖の「準備の第三の cos(-x) = cos x」を偶奇性（θ → θ̃_μ）に替えた。主張は不変。",
       ],
     },
   },
@@ -7398,7 +6940,7 @@ r_\nu
 &= \left|(-x,\ y)\right|
 &&\bigl(\because\ \blkref{definition_of_cc}\text{: the product, }\bigl((-1_{\mathbb R})x - 0_{\mathbb R}(-y),\ (-1_{\mathbb R})(-y) + 0_{\mathbb R}x\bigr) = (-x, y)\bigr)\\
 &= \sqrt{(-x)^2 + y^2}^{(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ \blkref{abs_basic_properties}\ (1)\bigr)\\
+&&\bigl(\because\ \blkref{def_complex_absolute_value}\bigr)\\
 &= \sqrt{(-x)(-x) + y^2}^{(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to -x)\bigr)\\
 &= \sqrt{x\,x + y^2}^{(\mathbb{R}_{\ge 0})}
@@ -7406,7 +6948,7 @@ r_\nu
 &= \sqrt{x^2 + y^2}^{(\mathbb{R}_{\ge 0})}
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to x)\bigr)\\
 &= |a_\mu|
-&&\bigl(\because\ \blkref{abs_basic_properties}\ (1)\bigr)\\
+&&\bigl(\because\ \blkref{def_complex_absolute_value}\bigr)\\
 &= r_\mu
 &&(\because\ r_\mu\text{: its definition})
 \end{aligned}`,

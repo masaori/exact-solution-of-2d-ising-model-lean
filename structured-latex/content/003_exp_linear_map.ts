@@ -850,7 +850,7 @@ s_i
         math(String.raw`K = \mathbb{C}`),
         " のとき、",
         ref("abs_basic_properties"),
-        " (3) の ",
+        " (2) の ",
         math(String.raw`z = 0_{\mathbb{C}} \Rightarrow |z| = 0`),
         " の向き（",
         math(String.raw`z \to 0_{\mathbb{C}}`),
@@ -863,7 +863,7 @@ s_i
 &= |\iota_{\mathbb{R}\to\mathbb{C}}(1_{\mathbb{R}})|
 &&\bigl(\because\ 1_{\mathbb{C}}\ \text{は}\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\ (1_{\mathbb{R}})_{\mathbb{C}} = \iota_{\mathbb{R}\to\mathbb{C}}(1_{\mathbb{R}})\bigr)\\
 &= |1_{\mathbb{R}}|
-&&\bigl(\because\ \blkref{abs_basic_properties}\ (6)\ (x \to 1_{\mathbb{R}})\bigr)\\
+&&\bigl(\because\ \blkref{abs_basic_properties}\ (5)\ (x \to 1_{\mathbb{R}})\bigr)\\
 &= 1
 &&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{の}\ 1 \geq 0\ \text{の場合}\bigr)
 \end{aligned}`),
@@ -2258,10 +2258,8 @@ O^k
         " に入り（",
         math(String.raw`K = \mathbb{C}`),
         " では ",
-        ref("def_abs_arg"),
-        " の絶対値で、",
-        ref("abs_basic_properties"),
-        " (1) により実数の平方根、",
+        ref("def_complex_absolute_value"),
+        " の絶対値で実数の平方根、",
         math(String.raw`K = \mathbb{R}`),
         " では実数の絶対値）、収束は実数列の収束なので（理由: 極限）、ここで ",
         math(String.raw`\mathbb{R}`),
@@ -3388,7 +3386,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
 &= \left|\left(E_N - \exp(x)\right)_{\mathbb{C}}\right|
    \quad (\because \text{上の差の鎖}) \\
 &= \left|E_N - \exp(x)\right|
-   \quad (\because \blkref{abs_basic_properties}\text{ (6)}) \\
+   \quad (\because \blkref{abs_basic_properties}\text{ (5)}) \\
 &= \left|\sum_{m=0}^{N}\frac{x^m}{m!} - \exp(x)\right|
    \quad (\because E_N \text{ の定義}) \\
 &\to 0 \quad (N \to \infty)

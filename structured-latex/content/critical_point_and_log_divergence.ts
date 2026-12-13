@@ -33,14 +33,17 @@ export default defineBlocks([
         ref("onsager_exact_solution"),
         " を得るまでに実数解析へ移行する箇所が ",
         ref("riemann_sum_to_integral"),
-        " 1 つだけであり、外部から持ち込む事実が (R1) Heine–Cantor と ",
-        "(R2) 連続関数の Riemann 可積分性の 2 つだけであることを述べた。",
+        " 1 つだけであることと、そこまでに外部から持ち込む実数解析の事実を述べた。",
       ]),
       paragraph([
         "**この章は、その表式を出発点として積分の微分を扱うので、外部事実を追加で持ち込む。**",
-        "積分の線型性と単調性 (R3) と微分積分学の基本定理 (R4) は、",
+        "積分の線型性と単調性 (R3)、微分積分学の基本定理 (R4)、微分の公式、1 変数と 2 変数の関数の連続性は ",
         ref("remark_real_analysis_facts_R3_R4"),
-        " で持ち込んだものをそのまま使う。この章で新たに追加するのは次の 2 つと、この注記の末尾に挙げる数値の評価だけであり、他では使わない。",
+        " で持ち込んだものを、積分の区間についての加法性は ",
+        ref("remark_real_analysis_escape_point"),
+        " の (R2) で持ち込んだものを、実数の余弦・正弦・円周率の性質は ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " で持ち込んだものを、そのまま使う。この章で新たに追加するのは次の 2 つと、この注記の末尾に挙げる数値の評価だけであり、他では使わない。",
       ]),
       list([
         [
@@ -50,7 +53,9 @@ export default defineBlocks([
           math(String.raw`\dfrac{\partial g}{\partial x}(t,x)`),
           " が ",
           math(String.raw`[a,b]\times[x_1,x_2]`),
-          " 上で（2 変数の関数として）連続なら、",
+          " 上で（2 変数の関数として。",
+          ref("remark_real_analysis_facts_R3_R4"),
+          " の 2 変数の関数の連続性の意味で）連続なら、",
           math(String.raw`x \mapsto \int_a^b g(t,x)\,dt`),
           " は ",
           math(String.raw`[x_1,x_2]`),
@@ -69,7 +74,11 @@ export default defineBlocks([
           math(String.raw`u([a,b])`),
           " を含む区間上で連続なら ",
           math(String.raw`\int_a^b g(u(t))u'(t)\,dt = \int_{u(a)}^{u(b)} g(s)\,ds`),
-          "。",
+          "。ここで ",
+          math(String.raw`u(a) > u(b)`),
+          " のときの右辺は ",
+          math(String.raw`-\int_{u(b)}^{u(a)} g(s)\,ds`),
+          " と読む。",
         ],
       ]),
       paragraph(["どの段でどれを使うかは次のとおりである。"]),
@@ -107,8 +116,40 @@ export default defineBlocks([
           " による折り返し）とする段でだけ使う。",
         ],
         [
+          ref("remark_real_analysis_escape_point"),
+          " の (R2) の積分の区間についての加法性は、",
+          ref("second_derivative_log_divergence"),
+          " で ",
+          math(String.raw`\int_0^{2\pi} = \int_0^{\pi} + \int_{\pi}^{2\pi}`),
+          " とする段で使う。",
+        ],
+        [
+          ref("remark_real_analysis_facts_R3_R4"),
+          " の 2 変数の関数の連続性は、",
+          ref("gamma_derivatives_in_kappa"),
+          " (4) で ",
+          math(String.raw`\gamma`),
+          " とその ",
+          math(String.raw`\kappa`),
+          " についての導関数が ",
+          math(String.raw`[0,2\pi]\times[\kappa_1,\kappa_2]`),
+          " 上連続であることを言う段と、",
+          ref("second_derivative_log_divergence"),
+          " で (R5) を当てる段と ",
+          math(String.raw`\kappa`),
+          " を固定した ",
+          math(String.raw`\theta`),
+          " の関数の連続性を言う段で使う。",
+        ],
+        [
           ref("remark_real_analysis_facts_R3_R4"),
           " の微分の公式は、",
+          ref("gamma_derivatives_in_kappa"),
+          " (2) で ",
+          math(String.raw`\gamma`),
+          " が ",
+          math(String.raw`\kappa`),
+          " について 2 回微分可能であることを言う段とその 1 階と 2 階の導関数を求める段で、(4) で 1 変数の関数の連続性を言う段で使う。",
           ref("kappa_of_K_basic"),
           " でも、",
           math(String.raw`\tanh`),
@@ -130,7 +171,17 @@ export default defineBlocks([
           math(String.raw`G''`),
           " の偶奇を合成関数の微分で言う段と、",
           math(String.raw`F(s) = -s^2\log s`),
-          " の導関数とその連続性を言う段で使う。",
+          " の導関数とその連続性を言う段と、積分する ",
+          math(String.raw`\theta`),
+          " の関数の連続性と ",
+          math(String.raw`u(s) = 2\pi - s`),
+          " の微分可能性を言う段で使う。",
+          ref("specific_heat_log_divergence"),
+          " でも、",
+          math(String.raw`\tfrac12\log(2\sinh 2K)`),
+          " と ",
+          math(String.raw`G(\kappa(K))`),
+          " の 2 階導関数を求める段で使う。",
         ],
       ]),
       paragraph([
@@ -174,6 +225,9 @@ export default defineBlocks([
       status: "added",
       notes: [
         "2026-10-31: 章立ての組み直しで、臨界点の章の冒頭へ移した。(R3)(R4) は数学的道具立ての章に残った積分の評価（cosh_addition_and_half_angle・elementary_sine_bounds・closed_form_log_integral・sine_integral_two_sided）も使うので、その宣言を数学的道具立ての章の注記 remark_real_analysis_facts_R3_R4 へ移し、ここはそれを引いて (R5)(R6) を足す形にした。使い道の一覧から数学的道具立ての項を外し、kappa_of_K_basic・second_derivative_log_divergence が (R3)(R4) を使う箇所を補った。数学の中身は変えていない。",
+        "2026-12-13: 代表の指示で実数の cos・sin・π を real_cos_sin_and_pi_used_without_proof が持ち込むようにしたのに合わせ、remark_real_analysis_escape_point の要約の「外部から持ち込む事実が (R1)(R2) の 2 つだけ」（その注記は (R0) も挙げており、要約が食い違っていた）を、移行する箇所が一つであることと持ち込む事実を述べた、という形に直した。",
+        "2026-12-13: (R5) の「2 変数の関数として連続」の意味を remark_real_analysis_facts_R3_R4 に足した 2 変数の関数の連続性で読むと書き、(R6) に u(a) > u(b) のときの右辺の読み方（−∫_{u(b)}^{u(a)}）を足した（second_derivative_log_divergence の折り返し u(s) = 2π − s がこの場合で、読み方が書かれていなかった）。second_derivative_log_divergence が ∫_0^{2π} = ∫_0^π + ∫_π^{2π} に (R3) を引いていたが (R3) は区間の加法性を含まないので、remark_real_analysis_escape_point の (R2) の区間についての加法性を使うことを一覧に書いた。specific_heat_log_divergence が 2 階導関数を求める段で微分の公式を使うことを一覧に足した。second_derivative_log_divergence が積分する θ の関数の連続性と u(s) = 2π − s の微分可能性に微分の公式を使うことも一覧に足した。",
+        "2026-12-13: 冒頭の文が、この章が使う持ち込みを (R3)(R4) だけと書いていたが、この章は remark_real_analysis_facts_R3_R4 の微分の公式と 1 変数・2 変数の関数の連続性、remark_real_analysis_escape_point の (R2) の区間についての加法性、real_cos_sin_and_pi_used_without_proof の性質も使うので、それらをそのまま使うと書いた。使う段の一覧に、2 変数の関数の連続性の項（gamma_derivatives_in_kappa (4)・second_derivative_log_divergence）と、微分の公式を gamma_derivatives_in_kappa (2)(4) で使うことを足した。",
       ],
     },
   },
@@ -400,7 +454,7 @@ s_1c_2>0\ \land\ c_1>0\ \land\ (s_1c_2)^2=c_1^2
 A &= s_1 s_2^*
 &&(\because\ A \text{ の定義}) \\
   &= \sinh 2K_1\,\sinh 2K_2^*
-&&(\because\ \text{def\_transfer\_matrix\_symbols の } s_1 = \sinh 2K_1,\ s_2^* = \sinh 2K_2^*)
+&&(\because\ \blkref{def_indexed_hyperbolic_abbreviations}\ \text{の}\ s_1 = \sinh 2K_1,\ s_2^* = \sinh 2K_2^*)
 \end{aligned}`),
       paragraph([
         "さらに ",
@@ -418,7 +472,12 @@ A &= s_1 s_2^*
         " であり、正の実数の積は正だからである。",
       ]),
     ],
-    conversion: { status: "added" },
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13（臨界点の章の根拠の欠けの点検）: 式鎖の 2 行目の根拠が文字だけで def_transfer_matrix_symbols を書いており参照になっていなかったので、s_1・s_2^* を定める def_indexed_hyperbolic_abbreviations のラベル参照にした。",
+      ],
+    },
   },
   {
     id: "critical_003_claim_gamma_kappa_identity",
@@ -487,7 +546,9 @@ A &= s_1 s_2^*
         math(String.raw`\gamma_1(\theta), \gamma(\theta) \in \mathbb{R}`),
         " である。",
         math(String.raw`\mathbb{R}`),
-        " を使うのは、cosh・sinh・cos・sin・arccosh・arcsinh の値が部分和の極限・平方根・実対数として定まる実数だからである。",
+        " を使うのは、cosh・sinh・arccosh・arcsinh の値が部分和の極限・平方根・実対数として定まる実数であり、cos・sin が ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の実数値の関数だからである。",
         "以下 ",
         math(String.raw`\sinh^2(a) := (\sinh a)^2`),
         "、",
@@ -516,8 +577,10 @@ A &= s_1 s_2^*
    &&(\because \blkref{def_kappa}) \\
 &= \cosh\kappa + A\left(1-\cos\theta\right)
    &&(\because \blkref{def_critical_sinh_product_A}) \\
+&= \cosh\kappa + A\left(1-\left(1 - 2\sin^2\!\left(\frac{\theta}{2}\right)\right)\right)
+   &&(\because \blkref{real_cos_sin_and_pi_used_without_proof}\text{ の半角の公式}) \\
 &= \cosh\kappa + 2A\sin^2\!\left(\frac{\theta}{2}\right)
-   &&(\because \text{倍角公式 } \cos 2t = 1 - 2\sin^2 t \text{ を } t = \tfrac{\theta}{2} \text{ に適用})
+   &&(\because \mathbb R\text{ の四則})
 \end{aligned}`,
       ),
       displayMath(
@@ -647,6 +710,7 @@ S
       status: "added",
       notes: [
         "2026-11-05（全証明の SageMath 検算）: Step 2 の「両辺から 1 を引いて 2 で割る」を、主張の左辺 sinh^2(γ/2) から始まる一続きの鎖にした。Step 1 の記号の代入・加法定理・κ と A の定義を一行ずつに分け、cosh γ = γ_1 を def_gamma_theta と arccosh_properties (2) の鎖にした。γ_1 ≥ 1 の根拠に gamma1_lower_bound_all_theta を引いた。Step 3 で S ≥ 0 を Step 2 から導き、sinh(γ/2) ≥ 0 の根拠に sinh_zero を引き、散文の平方根の一意性と arcsinh の適用を γ(θ) から始まる鎖の行にし、平方根を本文の実数の平方根の記法 √·^(ℝ≥0) にした。偶関数性に sinh_is_odd を引いた。主張の中身は不変。倍角公式 cos 2t = 1 − 2 sin^2 t は全実数上の cos・sin とともに本文に未整備のまま引いている。検算は sagemath/check/gamma_kappa_identity/。",
+        "2026-12-13: 代表の指示で cos・sin を real_cos_sin_and_pi_used_without_proof が定義せずに用いるものにしたので、Step 1 の最後の行の根拠（本文に無かった倍角公式 cos 2t = 1 − 2 sin² t）を、そのブロックの半角の公式 cos θ = 1 − 2 sin²(θ/2) の行と ℝ の四則の行にし、記号の帰属の cos・sin の説明をそのブロックの関数に直した。主張は不変。",
       ],
     },
   },
@@ -1008,7 +1072,9 @@ K_2^*
         math(String.raw`K, \kappa, \kappa(K), A, \theta, \gamma(\theta) \in \mathbb{R}`),
         " である。",
         math(String.raw`\mathbb{R}`),
-        " を使うのは、sinh・sin・arcsinh の値が部分和の極限・平方根・実対数として定まる実数だからである。",
+        " を使うのは、sinh・arcsinh の値が部分和の極限・平方根・実対数として定まる実数であり、sin が ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の実数値の関数だからである。",
         math(String.raw`\theta \in \mathbb{R}`),
         " を任意にとる。",
       ]),
@@ -1036,6 +1102,7 @@ K_2^*
       status: "added",
       notes: [
         "2026-11-05（全証明の SageMath 検算）: 旧い isotropic_A_equals_one の主張の後半（γ の式）を独立の主張にした（1 ブロック 1 主張）。平方根を gamma_kappa_identity と同じ √·^(ℝ≥0) の記法にし、κ = κ(K) を isotropic_kappa_equals_kappa_of_K から引いて κ(K) の形で述べた。検算は sagemath/check/isotropic_gamma_in_kappa/。",
+        "2026-12-13: 代表の指示で sin を real_cos_sin_and_pi_used_without_proof が定義せずに用いるものにしたので、記号の帰属の sin の説明（部分和の極限などとして定まる）をそのブロックの実数値の関数に直した。",
       ],
     },
   },
@@ -1864,7 +1931,9 @@ h(b) - h(a)
       ]),
       paragraph([
         math(String.raw`\mathbb{R}`),
-        " を使うのは、sinh・cosh・arcsinh の値が部分和の極限・平方根・実対数として、sin の値が弧の長さで定めた arcsin の逆関数の値として定まる実数であり、微分が実数の極限で定まるからである（",
+        " を使うのは、sinh・cosh・arcsinh の値が部分和の極限・平方根・実対数として定まる実数であり、sin が ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の実数値の関数であり、微分が実数の極限で定まるからである（",
         ref("remark_real_analysis_facts_R3_R4"),
         " の微分の公式）。",
       ]),
@@ -2240,29 +2309,117 @@ S
 \end{aligned}`,
       ),
       paragraph([
-        "である。",
-        math(String.raw`S`),
+        "である。以下の連続性は、",
+        ref("remark_real_analysis_facts_R3_R4"),
+        " の 2 変数の関数の連続性（射影、和・定数倍・積・商、1 変数の連続な関数との合成）と、同じ注記の微分の公式（微分可能な関数は連続、連続な関数の合成は連続）による。",
+      ]),
+      paragraph([
+        "1 変数の関数。",
+        math(String.raw`\sin`),
         " は ",
-        math(String.raw`\sinh, \sin`),
-        " の連続関数の和・積として連続、",
-        math(String.raw`\sqrt{\cdot}^{(\mathbb{R}_{\ge 0})}`),
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の連続性より連続である。",
+        math(String.raw`\sinh`),
+        "・",
+        math(String.raw`\cosh`),
         " は ",
-        math(String.raw`[\sinh^2(\tfrac{\kappa_1}{2}),\infty)`),
-        " 上連続、",
+        ref("sinh_derivative"),
+        "・",
+        ref("cosh_derivative"),
+        " より、",
         math(String.raw`\mathrm{arcsinh}`),
-        " は連続なので ",
+        " は ",
+        ref("arcsinh_derivative"),
+        " より、平方根は微分の公式より ",
+        math(String.raw`\mathbb{R}_{>0}`),
+        " 上で、",
+        math(String.raw`u \mapsto \tfrac{u}{2}`),
+        " は微分の公式の定数倍と恒等関数より微分可能なので、いずれも連続である。とくに ",
+        math(String.raw`u \mapsto \sin\tfrac{u}{2}`),
+        "・",
+        math(String.raw`u \mapsto \sinh\tfrac{u}{2}`),
+        " は連続な関数の合成として ",
+        math(String.raw`\mathbb{R}`),
+        " 上連続である。",
+      ]),
+      paragraph([
+        math(String.raw`S`),
+        " と ",
         math(String.raw`\gamma`),
-        " は連続。(2) の 2 つの式は、",
-        math(String.raw`\sinh\gamma = 2rt \geq 2r > 0`),
+        "。射影 ",
+        math(String.raw`(\theta,\kappa) \mapsto \theta`),
+        "・",
+        math(String.raw`(\theta,\kappa) \mapsto \kappa`),
+        " は連続なので、それと 1 変数の連続な関数の合成 ",
+        math(String.raw`(\theta,\kappa) \mapsto \sin\tfrac{\theta}{2}`),
+        "・",
+        math(String.raw`(\theta,\kappa) \mapsto \sinh\tfrac{\kappa}{2}`),
+        " は連続であり、それぞれの 2 乗（積）の和である ",
+        math(String.raw`S`),
         "（",
-        math(String.raw`t \geq 1`),
-        "）を分母にもつ連続関数の四則で書けているので連続である。",
+        ref("def_S_and_gamma_of_theta_kappa"),
+        "）は ",
+        math(String.raw`[0,2\pi]\times[\kappa_1,\kappa_2]`),
+        " 上連続である。上の鎖より ",
+        math(String.raw`S`),
+        " の値は区間 ",
+        math(String.raw`[\sinh^2(\tfrac{\kappa_1}{2}),\infty) \subset \mathbb{R}_{>0}`),
+        " に入り、平方根はこの区間上で連続なので、",
+        math(String.raw`(\theta,\kappa) \mapsto \sqrt{S}^{(\mathbb{R}_{\ge 0})}`),
+        " は連続である。",
+        math(String.raw`\mathrm{arcsinh}`),
+        " は ",
+        math(String.raw`\mathbb{R}`),
+        " 上連続なので ",
+        math(String.raw`(\theta,\kappa) \mapsto \mathrm{arcsinh}\bigl(\sqrt{S}^{(\mathbb{R}_{\ge 0})}\bigr)`),
+        " は連続であり、その定数倍である ",
+        math(String.raw`\gamma`),
+        "（",
+        ref("def_S_and_gamma_of_theta_kappa"),
+        "）は連続である。",
+      ]),
+      paragraph([
+        "導関数。",
+        math(String.raw`(\theta,\kappa) \mapsto \sinh\kappa`),
+        "・",
+        math(String.raw`(\theta,\kappa) \mapsto \cosh\kappa`),
+        " は射影と ",
+        math(String.raw`\sinh`),
+        "・",
+        math(String.raw`\cosh`),
+        " の合成、",
+        math(String.raw`(\theta,\kappa) \mapsto \sinh\gamma`),
+        "・",
+        math(String.raw`(\theta,\kappa) \mapsto \cosh\gamma`),
+        " は ",
+        math(String.raw`\gamma`),
+        " と ",
+        math(String.raw`\sinh`),
+        "・",
+        math(String.raw`\cosh`),
+        " の合成なので連続である。",
+        math(String.raw`\kappa \geq \kappa_1 > 0`),
+        " より ",
+        math(String.raw`\kappa \neq 0`),
+        " なので、(2) より ",
+        math(String.raw`\sinh\gamma > 0`),
+        " である。したがって (2) の ",
+        math(String.raw`\dfrac{\partial\gamma}{\partial\kappa} = \dfrac{\sinh\kappa}{\sinh\gamma}`),
+        " と ",
+        math(String.raw`\dfrac{\partial^2\gamma}{\partial\kappa^2} = \dfrac{\cosh\kappa}{\sinh\gamma} - \dfrac{\sinh^2\kappa\,\cosh\gamma}{\sinh^3\gamma}`),
+        " は、分母が 0 でない連続な関数の積・商と、",
+        math(String.raw`-1`),
+        " 倍との和なので、",
+        math(String.raw`[0,2\pi]\times[\kappa_1,\kappa_2]`),
+        " 上連続である。",
       ]),
     ],
     conversion: {
       status: "added",
       notes: [
         "2026-11-05（全証明の SageMath 検算）: 平方根を isotropic_gamma_in_kappa と同じ √·^(ℝ≥0) の記法にし、S ≥ 0（√S が定まること）を主張に書いた。(1) の sinh(γ/2) = √S を gamma_kappa_identity の Step 3 の流用から sinh_of_arcsinh の 3 行の鎖に、cosh(γ/2) = √(1+S) を平方根の一意性の鎖にした（r := √S、t := √(1+S) と置いた）。(2) の S > 0 を、κ > 0 にしか使えない cosh_sinh_basic_properties (3) から sinh_is_injective・sinh_zero の含意の鎖にし、sinh γ > 0 を主張に足した。∂S/∂κ・∂γ/∂κ・∂²γ/∂κ² の鎖を微分の公式 1 行 1 つにし、∂γ/∂κ の最後は平方根の積を経ず sinh γ = 2rt で結んだ。(3) を平方根の単調性を使わず sinh²γ − sinh²κ = 4 sin²(θ/2)(1 + S + sinh²(κ/2)) ≥ 0 の鎖にした。(4) の S ≥ sinh²(κ_1/2) に sinh_strictly_increasing を引いた。主張の式は不変。検算は sagemath/check/gamma_derivatives_in_kappa/。",
+        "2026-12-13: 代表の指示で sin を real_cos_sin_and_pi_used_without_proof が定義せずに用いるものにしたので、主張の ℝ を使う理由の「sin の値が弧の長さで定めた arcsin の逆関数の値」をそのブロックの実数値の関数に直し、証明の S の連続性に、sin の連続性（そのブロックの連続性）と連続な関数の和・積・合成の連続性（remark_real_analysis_facts_R3_R4）の根拠を書いた。",
+        "2026-12-13: (4) の証明が [0,2π]×[κ_1,κ_2] 上の 2 変数の関数の連続性を、1 変数の連続な関数の和・積・合成から言うだけで、射影を経ることも 2 変数の連続性の根拠も書いていなかったので、remark_real_analysis_facts_R3_R4 に足した 2 変数の関数の連続性（射影、和・定数倍・積・商、1 変数の連続な関数との合成）を引き、1 変数の関数（sin・sinh・cosh・arcsinh・平方根・u ↦ u/2）の連続性の根拠、S・√S・γ の連続性、∂γ/∂κ・∂²γ/∂κ² の分子と分母の連続性と分母が正であること（(2) の sinh γ > 0）を段ごとに書いた。主張は不変。",
       ],
     },
   },
@@ -2330,6 +2487,21 @@ S
         math(String.raw`\dfrac{1}{2\pi}\log\dfrac{1}{|\kappa|}`),
         " と有界な差しかもたない**対数発散**である。",
       ]),
+      paragraph([
+        "ここで ",
+        math(String.raw`G''(\kappa) \to +\infty`),
+        "（",
+        math(String.raw`\kappa \to 0`),
+        "）は、任意の ",
+        math(String.raw`M \in \mathbb{R}`),
+        " に対して ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        " があって、",
+        math(String.raw`0 < |\kappa| \leq \eta`),
+        " ならば ",
+        math(String.raw`G''(\kappa) \geq M`),
+        " となることを意味する。",
+      ]),
     ],
     proof: [
       paragraph([
@@ -2348,8 +2520,8 @@ S
         "、",
         math(String.raw`\log(2\pi) \leq 1.8380`),
         "。円周率は ",
-        ref("remark_real_analysis_facts_R3_R4"),
-        " の ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の円周率の数値 ",
         math(String.raw`3.141592 \leq \pi \leq 3.141593`),
         " を使い、有理数の大小比較から ",
         math(String.raw`\pi \leq 3.1416`),
@@ -2414,17 +2586,38 @@ S
         math(String.raw`\kappa > 0`),
         " としてよいこと）。",
         "すべての実数 ",
-        math(String.raw`\kappa`),
+        math(String.raw`\theta, \kappa`),
         " について、",
-        ref("gamma_kappa_identity"),
+        ref("def_S_and_gamma_of_theta_kappa"),
+        " と ",
+        ref("sinh_is_odd"),
         " から次の式を得る。",
       ]),
+      displayMath(String.raw`\begin{aligned}
+S(\theta,-\kappa)
+&=\sinh^2\!\left(-\frac{\kappa}{2}\right)+\sin^2\!\left(\frac{\theta}{2}\right)
+&& (\because\ \blkref{def_S_and_gamma_of_theta_kappa}\ \text{の}\ S\text{ の定義})\\
+&=\left(-\sinh\frac{\kappa}{2}\right)^2+\sin^2\!\left(\frac{\theta}{2}\right)
+&& (\because\ \blkref{sinh_is_odd})\\
+&=\sinh^2\!\left(\frac{\kappa}{2}\right)+\sin^2\!\left(\frac{\theta}{2}\right)
+&& (\because\ \mathbb R\text{ の四則})\\
+&=S(\theta,\kappa)
+&& (\because\ \blkref{def_S_and_gamma_of_theta_kappa}\ \text{の}\ S\text{ の定義}),\\[2pt]
+\gamma(\theta,-\kappa)
+&=2\,\mathrm{arcsinh}\!\left(\sqrt{S(\theta,-\kappa)}^{(\mathbb{R}_{\ge 0})}\right)
+&& (\because\ \blkref{def_S_and_gamma_of_theta_kappa}\ \text{の}\ \gamma\text{ の定義})\\
+&=2\,\mathrm{arcsinh}\!\left(\sqrt{S(\theta,\kappa)}^{(\mathbb{R}_{\ge 0})}\right)
+&& (\because\ \text{直前の}\ S(\theta,-\kappa)=S(\theta,\kappa))\\
+&=\gamma(\theta,\kappa)
+&& (\because\ \blkref{def_S_and_gamma_of_theta_kappa}\ \text{の}\ \gamma\text{ の定義}).
+\end{aligned}`),
+      paragraph(["これを使うと"]),
       displayMath(String.raw`\begin{aligned}
 G(-\kappa)
 &=\frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta,-\kappa)\,d\theta
 && (\because\ \blkref{def_integral_of_gamma_G}\ \text{の}\ G\text{ の定義})\\
 &=\frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta,\kappa)\,d\theta
-&& (\because\ \blkref{gamma_kappa_identity})\\
+&& (\because\ \text{直前の}\ \gamma(\theta,-\kappa)=\gamma(\theta,\kappa))\\
 &=G(\kappa)
 && (\because\ \blkref{def_integral_of_gamma_G}\ \text{の}\ G\text{ の定義}).
 \end{aligned}`),
@@ -2477,6 +2670,18 @@ G(-\kappa)
       ]),
       paragraph([
         "Step 1（微分と積分の交換）。",
+        math(String.raw`\kappa_1 := \tfrac{\kappa}{2}`),
+        "、",
+        math(String.raw`\kappa_2 := 1`),
+        " とおく。",
+        math(String.raw`0 < \kappa \leq \tfrac12`),
+        " より ",
+        math(String.raw`0 < \kappa_1 < \kappa < \kappa_2`),
+        " であり、",
+        math(String.raw`\kappa`),
+        " は区間 ",
+        math(String.raw`[\kappa_1,\kappa_2]`),
+        " の端点でない。",
         ref("gamma_derivatives_in_kappa"),
         " (4) より ",
         math(String.raw`\gamma`),
@@ -2486,9 +2691,11 @@ G(-\kappa)
         math(String.raw`\partial_\kappa^2\gamma`),
         " は ",
         math(String.raw`[0,2\pi]\times[\kappa_1,\kappa_2]`),
-        "（",
-        math(String.raw`0<\kappa_1\leq\kappa\leq\kappa_2`),
-        "）上連続なので、(R5) を 2 回適用して",
+        " 上連続なので、(R5) を 2 回適用して、",
+        math(String.raw`[\kappa_1,\kappa_2]`),
+        " の内部の点 ",
+        math(String.raw`\kappa`),
+        " で",
       ]),
       displayMath(
         String.raw`G'(\kappa) = \frac{1}{4\pi}\int_0^{2\pi}\frac{\partial\gamma}{\partial\kappa}\,d\theta,
@@ -2497,48 +2704,140 @@ G''(\kappa) = \frac{1}{4\pi}\int_0^{2\pi}\frac{\partial^2\gamma}{\partial\kappa^
       ),
       paragraph([
         ref("gamma_derivatives_in_kappa"),
+        " (4) と ",
+        ref("remark_real_analysis_facts_R3_R4"),
+        " の 2 変数の関数の連続性（一方の変数を固定した関数）より、",
+        math(String.raw`\theta \mapsto \partial_\kappa\gamma(\theta,\kappa)`),
+        " は ",
+        math(String.raw`[0,2\pi]`),
+        " 上連続である。",
+        ref("gamma_derivatives_in_kappa"),
         " (3) の ",
         math(String.raw`|\partial_\kappa\gamma| \leq 1`),
-        " と (R3) より、次の式鎖を得る。",
+        " と ",
+        ref("def_real_absolute_value"),
+        " より、各点で ",
+        math(String.raw`\partial_\kappa\gamma \leq 1`),
+        " かつ ",
+        math(String.raw`-\partial_\kappa\gamma \leq 1`),
+        " である。(R3) より、次の 2 つの式鎖を得る。",
       ]),
       displayMath(String.raw`\begin{aligned}
-|G'(\kappa)|
-&=\left|\frac{1}{4\pi}\int_0^{2\pi}\frac{\partial\gamma}{\partial\kappa}\,d\theta\right|
-&& (\because\ \blkref{gamma_derivatives_in_kappa}\text{ と微分積分交換 (R5)})\\
-&\leq\frac{1}{4\pi}\int_0^{2\pi}\left|\frac{\partial\gamma}{\partial\kappa}\right|\,d\theta
-&& (\because\ \text{積分の三角不等式 (R3) と準備の}\ 0<\tfrac{1}{4\pi})\\
+G'(\kappa)
+&=\frac{1}{4\pi}\int_0^{2\pi}\frac{\partial\gamma}{\partial\kappa}\,d\theta
+&& (\because\ \text{直前の}\ G'\text{ の表示})\\
 &\leq\frac{1}{4\pi}\int_0^{2\pi}1\,d\theta
-&& (\because\ \blkref{gamma_derivatives_in_kappa}\ \text{と準備の}\ 0<\tfrac{1}{4\pi})\\
+&& (\because\ \tfrac{\partial\gamma}{\partial\kappa}\leq1\text{、積分の単調性 (R3)、準備の}\ 0<\tfrac{1}{4\pi})\\
+&=\frac{1}{4\pi}\cdot 2\pi
+&& (\because\ \text{定数関数の積分 (R4)})\\
+&=\frac12
+&& (\because\ \mathbb R\text{ の四則}),\\[2pt]
+-G'(\kappa)
+&=\frac{1}{4\pi}\int_0^{2\pi}\left(-\frac{\partial\gamma}{\partial\kappa}\right)d\theta
+&& (\because\ \text{直前の}\ G'\text{ の表示と積分の線型性 (R3)})\\
+&\leq\frac{1}{4\pi}\int_0^{2\pi}1\,d\theta
+&& (\because\ -\tfrac{\partial\gamma}{\partial\kappa}\leq1\text{、積分の単調性 (R3)、準備の}\ 0<\tfrac{1}{4\pi})\\
 &=\frac{1}{4\pi}\cdot 2\pi
 && (\because\ \text{定数関数の積分 (R4)})\\
 &=\frac12
 && (\because\ \mathbb R\text{ の四則}).
 \end{aligned}`),
       paragraph([
+        "したがって ",
+        ref("def_real_absolute_value"),
+        " より ",
+        math(String.raw`|G'(\kappa)| \leq \tfrac12`),
+        " である。",
+      ]),
+      paragraph([
         "Step 2（半区間への折り返し）。",
-        math(String.raw`\sin\!\left(\tfrac{2\pi-\theta}{2}\right) = \sin\!\left(\pi - \tfrac\theta2\right) = \sin\tfrac\theta2`),
-        " なので、",
-        math(String.raw`\partial_\kappa^2\gamma`),
+        math(String.raw`\kappa`),
+        " を固定し、",
+        math(String.raw`g(\theta) := \dfrac{\partial^2\gamma}{\partial\kappa^2}(\theta,\kappa)`),
+        " とおく。",
+        ref("gamma_derivatives_in_kappa"),
+        " (4) と ",
+        ref("remark_real_analysis_facts_R3_R4"),
+        " の 2 変数の関数の連続性（一方の変数を固定した関数）より、",
+        math(String.raw`g`),
         " は ",
-        math(String.raw`\theta \mapsto 2\pi-\theta`),
-        " で不変である。(R6) を ",
-        math(String.raw`u(s) = 2\pi - s`),
-        " に適用すると ",
-        math(String.raw`\int_\pi^{2\pi} = \int_0^{\pi}`),
-        " となるので",
+        math(String.raw`[0,2\pi]`),
+        " 上連続である。",
+        math(String.raw`\theta \in [0,\pi]`),
+        " について次の式を得る。",
       ]),
       displayMath(String.raw`\begin{aligned}
+S(2\pi-\theta,\kappa)
+&=\sinh^2\!\left(\frac{\kappa}{2}\right)+\sin^2\!\left(\frac{2\pi-\theta}{2}\right)
+&& (\because\ \blkref{def_S_and_gamma_of_theta_kappa}\ \text{の}\ S\text{ の定義})\\
+&=\sinh^2\!\left(\frac{\kappa}{2}\right)+\sin^2\!\left(\pi-\frac{\theta}{2}\right)
+&& (\because\ \mathbb R\text{ の四則})\\
+&=\sinh^2\!\left(\frac{\kappa}{2}\right)+\sin^2\!\left(\frac{\theta}{2}\right)
+&& (\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{の π から引いた角の正弦})\\
+&=S(\theta,\kappa)
+&& (\because\ \blkref{def_S_and_gamma_of_theta_kappa}\ \text{の}\ S\text{ の定義}).
+\end{aligned}`),
+      paragraph([
+        "したがって ",
+        ref("def_S_and_gamma_of_theta_kappa"),
+        " の ",
+        math(String.raw`\gamma`),
+        " の定義より ",
+        math(String.raw`\gamma(2\pi-\theta,\kappa) = \gamma(\theta,\kappa)`),
+        " である。",
+        ref("gamma_derivatives_in_kappa"),
+        " (2) より ",
+        math(String.raw`g(\theta)`),
+        " は ",
+        math(String.raw`\kappa`),
+        " と ",
+        math(String.raw`\gamma(\theta,\kappa)`),
+        " だけで書けるので、",
+        math(String.raw`g(2\pi-\theta) = g(\theta)`),
+        " である。",
+        math(String.raw`u(s) := 2\pi - s`),
+        "（",
+        math(String.raw`s \in [0,\pi]`),
+        "）は ",
+        ref("remark_real_analysis_facts_R3_R4"),
+        " の微分の公式（定数関数と恒等関数の差）より微分可能で、",
+        math(String.raw`u'(s) = -1`),
+        " は連続であり、",
+        math(String.raw`u(s) \in [\pi,2\pi] \subset [0,2\pi]`),
+        " である。",
+        math(String.raw`t \mapsto g(2\pi-t)`),
+        " は連続な関数の合成として ",
+        math(String.raw`[0,\pi]`),
+        " 上連続である。",
+        ref("remark_real_analysis_escape_chapter_E"),
+        " の (R6) を ",
+        math(String.raw`u`),
+        " に適用すると",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\int_{\pi}^{2\pi}g(s)\,ds
+&=-\int_{u(0)}^{u(\pi)}g(s)\,ds
+&& (\because\ u(0)=2\pi>\pi=u(\pi)\ \text{と (R6) の }u(a)>u(b)\text{ のときの読み方})\\
+&=-\int_0^{\pi}g(u(t))\,u'(t)\,dt
+&& (\because\ \text{置換積分 (R6)})\\
+&=-\int_0^{\pi}g(2\pi-t)\cdot(-1)\,dt
+&& (\because\ u\ \text{の定義と}\ u'=-1)\\
+&=\int_0^{\pi}g(2\pi-t)\,dt
+&& (\because\ \text{積分の線型性 (R3)})\\
+&=\int_0^{\pi}g(t)\,dt
+&& (\because\ \text{直前の}\ g(2\pi-t)=g(t)).
+\end{aligned}`),
+      paragraph(["これを使うと"]),
+      displayMath(String.raw`\begin{aligned}
 G''(\kappa)
-&=\frac{1}{4\pi}\int_0^{2\pi}\frac{\partial^2\gamma}{\partial\kappa^2}\,d\theta
-&& (\because\ \blkref{gamma_derivatives_in_kappa}\text{ と微分積分交換 (R5)})\\
-&=\frac{1}{4\pi}\left(\int_0^{\pi}+\int_{\pi}^{2\pi}\right)
-  \frac{\partial^2\gamma}{\partial\kappa^2}\,d\theta
-&& (\because\ \text{積分区間の分割 (R3)})\\
-&=\frac{1}{4\pi}\left(\int_0^{\pi}+\int_0^{\pi}\right)
-  \frac{\partial^2\gamma}{\partial\kappa^2}\,d\theta
-&& (\because\ \theta\mapsto2\pi-\theta\text{ の置換積分 (R6)})\\
+&=\frac{1}{4\pi}\int_0^{2\pi}g(\theta)\,d\theta
+&& (\because\ \text{Step 1 で得た}\ G'')\\
+&=\frac{1}{4\pi}\left(\int_0^{\pi}g(\theta)\,d\theta+\int_{\pi}^{2\pi}g(\theta)\,d\theta\right)
+&& (\because\ \blkref{remark_real_analysis_escape_point}\ \text{の (R2) の区間についての加法性})\\
+&=\frac{1}{4\pi}\left(\int_0^{\pi}g(\theta)\,d\theta+\int_0^{\pi}g(\theta)\,d\theta\right)
+&& (\because\ \text{直前の折り返し})\\
 &=\frac{1}{2\pi}\int_0^{\pi}\frac{\partial^2\gamma}{\partial\kappa^2}\,d\theta
-&& (\because\ \mathbb R\text{ の四則と積分の線型性 (R3)}).
+&& (\because\ \mathbb R\text{ の四則と}\ g\text{ の定義}).
 \end{aligned}`),
       paragraph([
         "Step 3（2 つの項に分ける）。",
@@ -2600,7 +2899,51 @@ G''(\kappa)
         math(String.raw`\cosh(\tfrac\gamma2) = t`),
         " より ",
         math(String.raw`\sinh\gamma = 2\sinh(\tfrac\gamma2)\cosh(\tfrac\gamma2) = 2rt`),
-        " である。さらに ",
+        " である。",
+      ]),
+      paragraph([
+        "連続性。",
+        math(String.raw`\kappa`),
+        " を固定した ",
+        math(String.raw`\theta`),
+        " の関数として、",
+        math(String.raw`\theta \mapsto S = \delta^2 + \sin^2\!\left(\tfrac\theta2\right)`),
+        " は、",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の連続性による ",
+        math(String.raw`\sin`),
+        " の連続性と ",
+        ref("remark_real_analysis_facts_R3_R4"),
+        " の微分の公式（連続な関数の和・定数倍・積・合成は連続）より連続であり、値は ",
+        math(String.raw`\mathbb{R}_{>0}`),
+        " に入る。平方根は同じ微分の公式より ",
+        math(String.raw`\mathbb{R}_{>0}`),
+        " 上微分可能なので連続であり、",
+        math(String.raw`r`),
+        " と ",
+        math(String.raw`t`),
+        " は ",
+        math(String.raw`\theta`),
+        " の連続な関数である。したがって、以下で積分する ",
+        math(String.raw`\theta`),
+        " の関数 ",
+        math(String.raw`\tfrac{1}{r}`),
+        "、",
+        math(String.raw`\tfrac{1}{rt}`),
+        "、",
+        math(String.raw`\tfrac{\cosh\kappa}{2rt}`),
+        "、",
+        math(String.raw`\tfrac{\sinh^2\kappa\,\cosh\gamma}{\sinh^3\gamma} = \tfrac{\sinh^2\kappa\,(1+2S)}{(2rt)^3}`),
+        "、Step 5 の ",
+        math(String.raw`\tfrac{1}{S^{3/2}} = \tfrac{1}{S\,r}`),
+        " は、分母が正の連続な関数の積・商として ",
+        math(String.raw`[0,\pi]`),
+        " 上連続である（",
+        math(String.raw`r > 0`),
+        "、",
+        math(String.raw`t \geq 1`),
+        "）。",
+        "さらに ",
         math(String.raw`J := \int_0^{\pi}\frac{d\theta}{rt}`),
         "、",
         math(String.raw`T := \int_0^{\pi}\frac{\sinh^2\kappa\,\cosh\gamma}{\sinh^3\gamma}\,d\theta`),
@@ -2628,16 +2971,8 @@ G''(\kappa)
         "Step 4（",
         math(String.raw`J`),
         " の評価）。準備として、",
-        math(String.raw`\theta \in [0,\pi]`),
-        " なら ",
-        math(String.raw`\tfrac\theta2 \in [0,\tfrac\pi2]`),
-        " なので ",
-        ref("def_sin"),
-        " と ",
-        ref("arcsin_is_bijection"),
-        " より ",
-        math(String.raw`0 \leq \sin\tfrac\theta2 \leq 1`),
-        "、したがって ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の上界より ",
         math(String.raw`\sin^2\tfrac\theta2 \leq 1`),
         " である。これと ",
         ref("cosh_sinh_basic_properties"),
@@ -2841,6 +3176,18 @@ T
         " なので、両辺を 2 乗して ",
         math(String.raw`S \geq w := \delta^2 + \dfrac{c_0^2\theta^2}{4} \geq \delta^2 > 0`),
         "。",
+        math(String.raw`w`),
+        " は ",
+        math(String.raw`\theta`),
+        " の多項式なので連続であり、",
+        math(String.raw`\dfrac{1}{w^{3/2}} = \dfrac{1}{w\sqrt{w}^{(\mathbb{R}_{\ge 0})}}`),
+        "（",
+        ref("def_three_halves_power"),
+        "）も、分母が正の連続な関数の積・商として ",
+        math(String.raw`[0,\pi]`),
+        " 上連続である（",
+        ref("remark_real_analysis_facts_R3_R4"),
+        " の微分の公式）。",
         math(String.raw`\sqrt{w}^{(\mathbb{R}_{\ge 0})} \leq r`),
         "（逆なら両辺が 0 以上なので ",
         math(String.raw`w > r^2 = S`),
@@ -2888,22 +3235,35 @@ T
         math(String.raw`\tfrac\kappa2 \in \mathbb{R}_{\geq 0}`),
         " に適用すると ",
         math(String.raw`\tfrac\kappa2 \leq \delta \leq \tfrac\kappa2\cosh\tfrac\kappa2`),
-        " となる。正の数の逆数の順序と対数の単調性を順に使う。",
+        " となる。これから次を得る。",
       ]),
+      displayMath(String.raw`\frac{1}{\frac\kappa2\cosh\!\left(\frac\kappa2\right)}\leq\frac{1}{\delta}
+\qquad (\because\ 0<\delta\leq\frac\kappa2\cosh\!\left(\frac\kappa2\right)\ \text{と正の数の逆数の順序（}\mathbb R\ \text{は順序体}\ \blkref{set_and_algebra_notation}\text{）})`),
+      displayMath(String.raw`\frac{1}{\delta}\leq\frac{1}{\frac\kappa2}
+\qquad (\because\ 0<\frac\kappa2\leq\delta\ \text{と正の数の逆数の順序（}\mathbb R\ \text{は順序体}\ \blkref{set_and_algebra_notation}\text{）})`),
       displayMath(
         String.raw`\begin{aligned}
 \frac{2}{\cosh\!\left(\frac{\kappa}{2}\right)}
-&\leq\frac{\kappa}{\delta}
-&& (\because\ \delta\leq\frac\kappa2\cosh\!\left(\frac\kappa2\right),\ \kappa,\delta>0)\\
-&\leq 2
-&& (\because\ \frac\kappa2\leq\delta),\\[2pt]
+&=\kappa\cdot\frac{1}{\frac\kappa2\cosh\!\left(\frac\kappa2\right)}
+&& (\because\ \mathbb R\text{ の四則},\ \kappa\neq0)\\
+&\leq\kappa\cdot\frac{1}{\delta}
+&& (\because\ \text{準備の}\ \tfrac{1}{\frac\kappa2\cosh(\frac\kappa2)}\leq\tfrac1\delta\ \text{の両辺に}\ \kappa>0\ \text{を掛ける})\\
+&=\frac{\kappa}{\delta}
+&& (\because\ \mathbb R\text{ の四則}),\\[2pt]
+\frac{\kappa}{\delta}
+&=\kappa\cdot\frac{1}{\delta}
+&& (\because\ \mathbb R\text{ の四則})\\
+&\leq\kappa\cdot\frac{1}{\frac\kappa2}
+&& (\because\ \text{準備の}\ \tfrac1\delta\leq\tfrac{1}{\frac\kappa2}\ \text{の両辺に}\ \kappa>0\ \text{を掛ける})\\
+&=2
+&& (\because\ \mathbb R\text{ の四則}),\\[2pt]
 -\log\cosh\!\left(\frac{\kappa}{2}\right)
 &=\log\frac{2}{\cosh\!\left(\frac{\kappa}{2}\right)}-\log 2
 && (\because\ \blkref{real_log_of_product})\\
 &\leq\log\frac{\kappa}{\delta}-\log 2
-&& (\because\ \text{直前の左辺の評価と }\blkref{real_log_strictly_increasing})\\
+&& (\because\ \text{直前の一つ目の鎖の}\ \tfrac{2}{\cosh(\frac\kappa2)}\leq\tfrac\kappa\delta\ \text{と }\blkref{real_log_strictly_increasing})\\
 &\leq\log 2-\log 2
-&& (\because\ \text{直前の右辺の評価と }\blkref{real_log_strictly_increasing})\\
+&& (\because\ \text{直前の二つ目の鎖の}\ \tfrac\kappa\delta\leq2\ \text{と }\blkref{real_log_strictly_increasing})\\
 &=0
 && (\because\ \mathbb R\text{ の四則}).
 \end{aligned}`,
@@ -3042,8 +3402,12 @@ T
       ]),
       displayMath(String.raw`\begin{aligned}
 \left|\cosh\kappa\left(\log(2\pi)+\rho\right)\right|
+&=\left|\cosh\kappa\right|\left|\log(2\pi)+\rho\right|
+&&\bigl(\because\ \blkref{real_abs_of_product}\bigr)\\
+&=\cosh\kappa\left|\log(2\pi)+\rho\right|
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{と}\ \blkref{cosh_sinh_basic_properties}\ \text{(1) の}\ \cosh\kappa>0\bigr)\\
 &\leq\cosh\kappa\left(\left|\log(2\pi)\right|+|\rho|\right)
-&&\bigl(\because\ \cosh\kappa>0\text{ と三角不等式}\bigr)\\
+&&\bigl(\because\ \blkref{real_abs_triangle_inequality}\ \text{の両辺に}\ \cosh\kappa>0\ \text{を掛ける}\bigr)\\
 &\leq1.1277\left(1.8380+0.0310\right)
 &&\bigl(\because\ 0<\log(2\pi)\leq1.8380,\ \cosh\kappa\leq1.1277,\ |\rho|\leq0.0310\bigr)\\
 &\leq2.108
@@ -3053,8 +3417,14 @@ T
       displayMath(
         String.raw`\begin{aligned}
 \left|\cosh\kappa\,\log\frac{\pi}{\delta} - \log\frac{1}{\kappa}\right|
+&=\left|\left(\cosh\kappa - 1\right)\log\frac{1}{\kappa} + \cosh\kappa\left(\log(2\pi) + \rho\right)\right|
+&&\bigl(\because\ \text{上の}\ \cosh\kappa\,\log\tfrac{\pi}{\delta} - \log\tfrac{1}{\kappa}\ \text{の表示}\bigr)\\
+&\leq\left|\left(\cosh\kappa - 1\right)\log\frac{1}{\kappa}\right| + \left|\cosh\kappa\left(\log(2\pi) + \rho\right)\right|
+&&\bigl(\because\ \blkref{real_abs_triangle_inequality}\bigr)\\
+&=\left(\cosh\kappa - 1\right)\log\frac{1}{\kappa} + \left|\cosh\kappa\left(\log(2\pi) + \rho\right)\right|
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{と上の}\ 0\leq(\cosh\kappa-1)\log\tfrac1\kappa\bigr)\\
 &\leq 0.093+2.108
-&&\bigl(\because\ \text{直前の二項の上界と三角不等式}\bigr)\\
+&&\bigl(\because\ \text{直前の二項の上界}\bigr)\\
 &=2.201
 &&\bigl(\because\ \text{有理数の加法}\bigr).
 \end{aligned}`,
@@ -3075,11 +3445,23 @@ T
       displayMath(
         String.raw`\begin{aligned}
 \left|2\pi\,G''(\kappa) - \log\frac{1}{\kappa}\right|
+&= \left|\left(\cosh\kappa\,\log\frac{\pi}{\delta} - \log\frac{1}{\kappa}\right)
+ + \frac{\cosh\kappa}{2}R + (-T)\right|
+&&\bigl(\because\ \text{直前の }G''\text{ の表示と}\ \mathbb R\text{ の四則}\bigr) \\
 &\leq \left|\cosh\kappa\,\log\frac{\pi}{\delta} - \log\frac{1}{\kappa}\right|
- + \frac{\cosh\kappa}{2}|R| + |T|
-&&\bigl(\because\ \text{直前の }G''\text{ の表示と三角不等式}\bigr) \\
+ + \left|\frac{\cosh\kappa}{2}R\right| + |-T|
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_triangle_inequality}\ \text{を}\ m=3\ \text{に}\bigr) \\
+&= \left|\cosh\kappa\,\log\frac{\pi}{\delta} - \log\frac{1}{\kappa}\right|
+ + \left|\frac{\cosh\kappa}{2}\right||R| + |-T|
+&&\bigl(\because\ \blkref{real_abs_of_product}\bigr) \\
+&= \left|\cosh\kappa\,\log\frac{\pi}{\delta} - \log\frac{1}{\kappa}\right|
+ + \frac{\cosh\kappa}{2}|R| + |-T|
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{と}\ \blkref{cosh_sinh_basic_properties}\ \text{(1) の}\ \cosh\kappa>0\ \text{から}\ \tfrac{\cosh\kappa}{2}>0\bigr) \\
+&= \left|\cosh\kappa\,\log\frac{\pi}{\delta} - \log\frac{1}{\kappa}\right|
+ + \frac{\cosh\kappa}{2}|R| + T
+&&\bigl(\because\ \blkref{real_absolute_value_of_nonpositive}\ \text{を Step 5 の}\ T\geq0\ \text{による}\ -T\leq0\ \text{に当てた}\ |-T|=-(-T)=T\bigr) \\
 &\leq 2.201 + \frac{1.1277}{2}\cdot 1.621 + 3.615
-&&\bigl(\because\ \text{Step 4、Step 5（}T\geq0\text{ より }|T|=T\text{）、Step 6 の上界}\bigr) \\
+&&\bigl(\because\ \text{Step 6 の}\ 2.201\ \text{と}\ \cosh\kappa\leq1.1277\text{、Step 4 の}\ |R|\leq1.621\text{、Step 5 の}\ T\leq3.615\bigr) \\
 &\leq 2.201 + 0.915 + 3.615
 &&\bigl(\because\ \tfrac{1.1277}{2}\cdot1.621\leq0.915\bigr) \\
 &= 6.731
@@ -3105,15 +3487,65 @@ T
 &&\bigl(\because\ \text{有理数の大小比較}\bigr).
 \end{aligned}`,
       ),
-      paragraph(["上の評価と ", math(String.raw`\log(1/|\kappa|)\to+\infty`), "（", math(String.raw`\kappa\to0`), "）から" ]),
+      paragraph([
+        "最後に ",
+        math(String.raw`G''(\kappa) \to +\infty`),
+        "（",
+        math(String.raw`\kappa \to 0`),
+        "）を、主張に書いた意味で示す。",
+        math(String.raw`M \in \mathbb{R}`),
+        " を任意にとり、",
+        math(String.raw`a := 2\pi\left(M+\tfrac65\right)`),
+        "、",
+        math(String.raw`\eta := \min\left\{\tfrac12,\ \exp(-a)\right\}`),
+        " とおく。",
+        ref("real_exp_positive"),
+        " より ",
+        math(String.raw`\exp(-a) > 0`),
+        " なので ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        " である。",
+        math(String.raw`0 < |\kappa| \leq \eta`),
+        " とする。",
+        ref("scalar_exp_product"),
+        " と ",
+        ref("scalar_exp_zero"),
+        " より ",
+        math(String.raw`\exp(a)\exp(-a) = \exp(0) = 1`),
+        " であり、",
+        math(String.raw`|\kappa| \leq \exp(-a)`),
+        " の両辺に正の数 ",
+        math(String.raw`\tfrac{\exp(a)}{|\kappa|}`),
+        " を掛けて ",
+        math(String.raw`\exp(a) \leq \tfrac{1}{|\kappa|}`),
+        " を得る（",
+        ref("real_exp_positive"),
+        "）。したがって",
+      ]),
       displayMath(String.raw`\begin{aligned}
+\log\frac{1}{|\kappa|}
+&\geq\log\exp(a)
+&&\bigl(\because\ \exp(a)\leq\tfrac{1}{|\kappa|}\ \text{と}\ \blkref{real_log_strictly_increasing}\text{（等しいときは両辺が等しい）}\bigr)\\
+&=a
+&&\bigl(\because\ \blkref{def_real_logarithm_positive}\bigr)\\
+&=2\pi\left(M+\frac65\right)
+&&\bigl(\because\ a\ \text{の定義}\bigr),\\[2pt]
 G''(\kappa)
 &\geq\frac{1}{2\pi}\log\frac{1}{|\kappa|}-\frac65
-&&\bigl(\because\ \text{直前の絶対値評価}\bigr),\\
-\frac{1}{2\pi}\log\frac{1}{|\kappa|}-\frac65
-&\longrightarrow+\infty
-&&\bigl(\because\ \log(1/|\kappa|)\to+\infty,\ \text{準備の}\ 0<\tfrac{1}{2\pi}\bigr).
+&&\bigl(\because\ \text{Step 0 と直前の絶対値評価と}\ \blkref{def_real_absolute_value}\text{。}\ 0<|\kappa|\leq\eta\leq\tfrac12\bigr)\\
+&\geq\frac{1}{2\pi}\cdot2\pi\left(M+\frac65\right)-\frac65
+&&\bigl(\because\ \text{直前の評価と準備の}\ 0<\tfrac{1}{2\pi}\bigr)\\
+&=M
+&&\bigl(\because\ \mathbb R\text{ の四則}\bigr).
 \end{aligned}`),
+      paragraph([
+        math(String.raw`M`),
+        " は任意だったので、",
+        math(String.raw`G''(\kappa) \to +\infty`),
+        "（",
+        math(String.raw`\kappa \to 0`),
+        "）である。",
+      ]),
     ],
     conversion: {
       status: "added",
@@ -3122,6 +3554,10 @@ G''(\kappa)
         "2026-11-09（Lean の通しの証明のゴールラインの確認）: 準備に pi_is_positive の 0 < π と 0 < 2（ℝ は順序体で、正の数どうしの積は正）から 0 < 2π を出す文を置き、根拠「2π > 0」の 2 か所をその参照にした。値と主張は不変。",
         "定数 6/5 は最適化していない（証明中の各段の評価をそのまま足した結果 1.08 以下）。数値では実際の |G'' - (1/2π)log(1/|κ|)| の上限は 0.13 程度である（sagemath/check/055_claim_critical_point/check_04）。",
         "2026-11-05（全証明の SageMath 検算）: 平方根を √·^(ℝ≥0) の記法にそろえ、Step 3 で r := √S、t := √(1+S) と置いて r > 0・t ≥ 1 を示し、sinh γ = 2rt（sinh_double_angle_formula と gamma_derivatives_in_kappa (1)）で書き直した（以前の Step 4 は 1/√(S(1+S)) = (1/√S)(1/√(1+S)) を「ℝ の四則」としていた）。Step 4 の各点評価を r, t の鎖に、Step 5 の (S(1+S))^{3/2} = S^{3/2}(1+S)^{3/2}（本文に無い冪法則）を r³t³ の鎖にし、w^{3/2} ≤ S^{3/2} の理由を書いた。T ≥ 0 を示していなかった（Step 7 で |T| ≤ 3.615 に使う）ので足した。Step 6 の κ² log(1/κ) の単調増加は導関数の正から言っており平均値の定理（remark_real_analysis_escape_chapter_E が使わないとした道具）に当たるので、F(s) := −s² log s に (R4)・(R3) を当てる鎖にした。初等関数の値の数値の評価（sinh(1/4)・cosh(1/4)・log cosh(1/4)・cosh(1/2)・log 2・log(2π) の上界）を remark_real_analysis_escape_chapter_E が持ち込むものとして明記し（π ≤ 3.1416・2π ≥ 6.2831 は remark_real_analysis_facts_R3_R4 の π の評価から、log(2π) > 0 は対数の単調性から導いた）、Step 4 の r ≤ cosh(κ/2) と sin²(θ/2) ≤ 1 を根拠付きの準備にし、Step 5・6 の複数の根拠を 1 行で使っていた行を割り、F' の連続性・log(1/κ) > 0・cosh κ ≥ 1 の根拠を書き、cosh の単調性・対数の積の法則・対数の単調性をラベルで引いた。主張と定数は不変。検算は sagemath/check/second_derivative_log_divergence/。",
+        "2026-12-13: 代表の指示で sin・π を real_cos_sin_and_pi_used_without_proof が定義せずに用いるものにしたので、準備の円周率の数値の根拠を remark_real_analysis_facts_R3_R4 からそのブロックの円周率の数値に、Step 2 の sin(π − θ/2) = sin(θ/2) に根拠（そのブロックの π から引いた角の正弦）を書き、Step 4 の sin²(θ/2) ≤ 1 の根拠を移した def_sin・arcsin_is_bijection からそのブロックの上界に替えた（θ/2 ∈ [0, π/2] の段は要らなくなった）。",
+        "2026-12-13（臨界点の章の根拠の欠けの点検）: 主張に G''(κ) → +∞（κ → 0）の意味（任意の M に対し、0 < |κ| ≤ η なら G''(κ) ≥ M となる η がある）を書き、末尾の「log(1/|κ|) → +∞ から」を η := min{1/2, exp(−2π(M+6/5))} をとる証明に替えた。Step 0 が def_S_and_gamma_of_theta_kappa の γ(θ, −κ) = γ(θ, κ) の根拠に別の γ についての gamma_kappa_identity を引いていたので、S の定義と sinh_is_odd からの鎖にした。Step 1 が |G'| の評価に (R3) に無い積分の三角不等式を引いていたので、G' ≤ 1/2 と −G' ≤ 1/2 を (R3) の単調性と線型性で別々に出し、def_real_absolute_value で合わせた。Step 2 の区間の分割の根拠を (R3) から remark_real_analysis_escape_point の (R2) の区間についての加法性に替え、折り返しを g(2π − θ) = g(θ) の導出と (R6)（u(s) = 2π − s、u(a) > u(b) のときの読み方）の鎖で書いた。(R3) を当てる θ の関数の連続性（Step 1・2 は gamma_derivatives_in_kappa (4) と一方の変数を固定した関数の連続性、Step 3・5 は sin・平方根の連続性と積・商）を書いた。主張の不等式と定数は不変。",
+        "2026-12-13: Step 1 が 0 < κ_1 ≤ κ ≤ κ_2 と書き、κ が区間の端点（(R5) が片側の導関数しか与えない点）になることを許していたので、κ_1 := κ/2、κ_2 := 1 と定めて 0 < κ_1 < κ < κ_2 を示した。Step 6 の |cosh κ (log(2π) + ρ)| の評価と |cosh κ log(π/δ) − log(1/κ)| の評価、Step 7 の |2πG'' − log(1/κ)| の評価が、三角不等式と絶対値の積を名前だけで 1 行にまとめて使っていたので、real_abs_of_product・def_real_absolute_value（cosh_sinh_basic_properties (1) の cosh κ > 0）・real_abs_triangle_inequality・finite_sum_of_real_numbers_triangle_inequality（m = 3）・real_absolute_value_of_nonpositive をそれぞれ 1 行で引く鎖にした。定数は不変。",
+        "2026-12-13: Step 6 の前置きが「正の数の逆数の順序と対数の単調性を順に使う」と名前だけで書き、2/cosh(κ/2) ≤ κ/δ ≤ 2 の 2 行が逆数の順序と κ > 0 を掛けることを 1 行で使っていたので、1/((κ/2) cosh(κ/2)) ≤ 1/δ と 1/δ ≤ 1/(κ/2) を正の数の逆数の順序（ℝ は順序体 set_and_algebra_notation）で準備の不等式に出し、2/cosh(κ/2) ≤ κ/δ と κ/δ ≤ 2 をそれぞれ ℝ の四則の行と準備の不等式に κ > 0 を掛ける行の鎖にした。対数の鎖の根拠をその二つの鎖で引くようにした。定数は不変。",
       ],
     },
   },
@@ -3197,6 +3633,29 @@ G''(\kappa)
       displayMath(
         String.raw`\lim_{K\to K_c}\ \frac{\dfrac{d^2f}{dK^2}(K)}{\log\dfrac{1}{\left|K-K_c\right|}} = \frac{8}{\pi}`,
       ),
+      paragraph([
+        "ここで極限の式は、任意の ",
+        math(String.raw`\epsilon \in \mathbb{R}_{>0}`),
+        " に対して ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        " があって、",
+        math(String.raw`0 < |K-K_c| \leq \eta`),
+        " ならば分母 ",
+        math(String.raw`\log\frac{1}{|K-K_c|}`),
+        " が正で ",
+        math(String.raw`\left|\dfrac{d^2f}{dK^2}(K)\Big/\log\dfrac{1}{|K-K_c|} - \dfrac{8}{\pi}\right| \leq \epsilon`),
+        " となることを意味する。",
+        math(String.raw`\dfrac{d^2f}{dK^2} \to +\infty`),
+        " は、任意の ",
+        math(String.raw`M \in \mathbb{R}`),
+        " に対して ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        " があって、",
+        math(String.raw`0 < |K-K_c| \leq \eta`),
+        " ならば ",
+        math(String.raw`\dfrac{d^2f}{dK^2}(K) \geq M`),
+        " となることを意味する。",
+      ]),
     ],
     proof: [
       paragraph([
@@ -3230,25 +3689,30 @@ G''(\kappa)
       displayMath(
         String.raw`\begin{aligned}
 \frac{d}{dK}\left(\frac12\log\left(2\sinh 2K\right)\right)
-&= \frac12\cdot\frac{2\cosh 2K}{\sinh 2K}
-   \quad (\because \log \text{ の微分と } (\sinh)'=\cosh) \\
+&= \frac12\cdot\frac{1}{2\sinh 2K}\cdot\left(2\cosh 2K\cdot 2\right)
+&& (\because\ \blkref{remark_real_analysis_facts_R3_R4}\ \text{の微分の公式（}\log'(w)=\tfrac1w\text{、定数倍、合成）と}\ \blkref{sinh_derivative})\\
 &= \frac{\cosh 2K}{\sinh 2K}
-   \quad (\because \mathbb R\text{ の四則}) \\
+&& (\because\ \mathbb R\text{ の四則}),\\[2pt]
 \frac{d^2}{dK^2}\left(\frac12\log\left(2\sinh 2K\right)\right)
-&= \frac{2\sinh 2K\cdot\sinh 2K - \cosh 2K\cdot 2\cosh 2K}{\sinh^2 2K}
-   \quad (\because \text{商の微分}) \\
+&= \frac{\left(\sinh 2K\cdot 2\right)\sinh 2K - \cosh 2K\left(\cosh 2K\cdot 2\right)}{\sinh^2 2K}
+&& (\because\ \blkref{remark_real_analysis_facts_R3_R4}\ \text{の商と合成の微分の公式と}\ \blkref{cosh_derivative}\text{・}\blkref{sinh_derivative})\\
 &= \frac{2\left(\sinh^2 2K - \cosh^2 2K\right)}{\sinh^2 2K}
-   \quad (\because \mathbb R\text{ の分配律}) \\
+&& (\because\ \mathbb R\text{ の分配律})\\
 &= -\frac{2}{\sinh^2 2K}
-   \quad (\because \blkref{cosh_sinh_basic_properties}\text{ の (2)})
+&& (\because\ \blkref{cosh_sinh_basic_properties}\ \text{(2)}).
 \end{aligned}`,
       ),
       paragraph([
         ref("kappa_of_K_basic"),
         " (4) の ",
         math(String.raw`\sinh 2K \geq 0.7353`),
-        " より",
+        " より次を得る。",
       ]),
+      displayMath(String.raw`\sinh^2 2K\geq0.7353^2
+\qquad (\because\ \blkref{nonnegative_real_square_is_monotone}\ \text{を}\ 0\leq0.7353\leq\sinh 2K\ \text{に})`),
+      displayMath(String.raw`\frac{1}{\sinh^2 2K}\leq\frac{1}{0.7353^2}
+\qquad (\because\ \text{直前の不等式、}\ 0<0.7353^2\ \text{と正の数の逆数の順序（}\mathbb R\ \text{は順序体}\ \blkref{set_and_algebra_notation}\text{）})`),
+      paragraph(["これを使うと"]),
       displayMath(
         String.raw`\begin{aligned}
 \left|\frac{d^2}{dK^2}\left(\frac12\log\left(2\sinh 2K\right)\right)\right|
@@ -3256,8 +3720,12 @@ G''(\kappa)
    \quad (\because \text{直前の二階微分の等式}) \\
 &=\frac{2}{\sinh^2 2K}
    \quad (\because \sinh 2K>0) \\
-&\leq\frac{2}{0.7353^2}
-   \quad (\because \sinh 2K\geq 0.7353\text{ と正数の逆数の単調性}) \\
+&=2\cdot\frac{1}{\sinh^2 2K}
+   \quad (\because \mathbb R\text{ の四則}) \\
+&\leq2\cdot\frac{1}{0.7353^2}
+   \quad (\because\ \text{準備の}\ \tfrac{1}{\sinh^2 2K}\leq\tfrac{1}{0.7353^2}\ \text{の両辺に}\ 2>0\ \text{を掛ける}) \\
+&=\frac{2}{0.7353^2}
+   \quad (\because \mathbb R\text{ の四則}) \\
 &\leq 3.70
    \quad (\because \mathbb R\text{ の有理数計算})
 \end{aligned}`,
@@ -3265,18 +3733,47 @@ G''(\kappa)
       paragraph([
         "Step 3（第 2 項の 2 階微分）。",
         math(String.raw`0<|K-K_c|\leq\tfrac1{10}`),
-        " のとき ",
+        " とする。",
         ref("kappa_of_K_basic"),
-        " (2)(5) より ",
-        math(String.raw`0 < |\kappa(K)| \leq 0.472 \leq \tfrac12`),
-        " なので、",
+        " (4) より ",
+        math(String.raw`K > 0`),
+        "、(2) より ",
+        math(String.raw`\kappa(K) \neq 0`),
+        "、(5) より ",
+        math(String.raw`|\kappa(K)| \leq 0.472`),
+        " なので ",
+        math(String.raw`0 < |\kappa(K)| \leq 0.472 < \tfrac12`),
+        " であり、",
         ref("second_derivative_log_divergence"),
-        " が適用できる。合成関数の微分より",
+        " が適用できる。とくに ",
+        math(String.raw`G`),
+        " は ",
+        math(String.raw`0 < |\kappa| \leq \tfrac12`),
+        " で 2 回微分可能であり、",
+        math(String.raw`\kappa(K)`),
+        " はこの範囲の内側にある。",
+        ref("kappa_of_K_basic"),
+        " (1)(3) より ",
+        math(String.raw`\kappa`),
+        " と ",
+        math(String.raw`\kappa'`),
+        " は ",
+        math(String.raw`\mathbb{R}_{>0}`),
+        " 上微分可能なので、",
+        ref("remark_real_analysis_facts_R3_R4"),
+        " の微分の公式（合成と積）より次の式を得る。",
       ]),
       displayMath(
-        String.raw`\frac{d^2}{dK^2}G\!\left(\kappa(K)\right)
-= G''\!\left(\kappa(K)\right)\kappa'(K)^2 + G'\!\left(\kappa(K)\right)\kappa''(K)
-\qquad(\because\ \text{合成関数の微分を二度適用})`,
+        String.raw`\begin{aligned}
+\frac{d}{dK}G\!\left(\kappa(K)\right)
+&= G'\!\left(\kappa(K)\right)\kappa'(K)
+&& (\because\ \text{合成の微分の公式}),\\[2pt]
+\frac{d^2}{dK^2}G\!\left(\kappa(K)\right)
+&= G''\!\left(\kappa(K)\right)\kappa'(K)\cdot\kappa'(K) + G'\!\left(\kappa(K)\right)\kappa''(K)
+&& (\because\ \text{積と合成の微分の公式})\\
+&= G''\!\left(\kappa(K)\right)\kappa'(K)^2 + G'\!\left(\kappa(K)\right)\kappa''(K)
+&& (\because\ \mathbb R\text{ の四則}).
+\end{aligned}`,
       ),
       paragraph([
         "第 2 項は ",
@@ -3293,9 +3790,9 @@ G''(\kappa)
         String.raw`\begin{aligned}
 \left|G'\!\left(\kappa(K)\right)\kappa''(K)\right|
 &=\left|G'\!\left(\kappa(K)\right)\right|\left|\kappa''(K)\right|
-   \qquad(\because\ \text{絶対値の積の性質})\\
+   \qquad(\because\ \blkref{real_abs_of_product})\\
 &\leq\frac12\cdot9.19
-   \qquad(\because\ \text{second\_derivative\_log\_divergence と kappa\_of\_K\_basic (4)})\\
+   \qquad(\because\ \blkref{second_derivative_log_divergence}\ \text{と}\ \blkref{kappa_of_K_basic}\ \text{(4)})\\
 &\leq4.60
    \qquad(\because\ \mathbb R\text{ の有理数計算}).
 \end{aligned}`,
@@ -3305,46 +3802,124 @@ G''(\kappa)
         math(String.raw`\kappa'^2`),
         " を ",
         math(String.raw`16`),
-        " に置き換える誤差）。",
+        " に置き換える誤差）。以下 ",
+        math(String.raw`\kappa`),
+        " は ",
+        math(String.raw`\kappa(K)`),
+        " を表す。Step 3 より ",
+        math(String.raw`0 < |\kappa| \leq 0.472 < 1`),
+        " なので ",
+        math(String.raw`\tfrac{1}{|\kappa|} > 1`),
+        " である。",
+        ref("scalar_exp_zero"),
+        " と ",
+        ref("def_real_logarithm_positive"),
+        " より ",
+        math(String.raw`\log 1 = \log\exp(0) = 0`),
+        " であり、",
+        ref("real_log_strictly_increasing"),
+        " より ",
+        math(String.raw`\log\tfrac{1}{|\kappa|} > \log 1 = 0`),
+        " である。",
+        ref("pi_is_positive"),
+        " と、",
+        math(String.raw`\mathbb{R}`),
+        " で正の数どうしの積と正の数の逆数は正であること（",
+        math(String.raw`\mathbb{R}`),
+        " は順序体 ",
+        ref("set_and_algebra_notation"),
+        "）から ",
+        math(String.raw`0 < \tfrac{1}{2\pi}`),
+        "、",
+        math(String.raw`0 < \tfrac{8}{\pi}`),
+        " である。",
+        ref("second_derivative_log_divergence"),
+        " より",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+|G''(\kappa)|
+&=\left|\left(G''(\kappa)-\frac{1}{2\pi}\log\frac{1}{|\kappa|}\right)+\frac{1}{2\pi}\log\frac{1}{|\kappa|}\right|
+&& (\because\ \mathbb R\text{ の四則})\\
+&\leq\left|G''(\kappa)-\frac{1}{2\pi}\log\frac{1}{|\kappa|}\right|+\left|\frac{1}{2\pi}\log\frac{1}{|\kappa|}\right|
+&& (\because\ \blkref{real_abs_triangle_inequality})\\
+&=\left|G''(\kappa)-\frac{1}{2\pi}\log\frac{1}{|\kappa|}\right|+\frac{1}{2\pi}\log\frac{1}{|\kappa|}
+&& (\because\ \blkref{def_real_absolute_value}\ \text{と}\ \tfrac{1}{2\pi}\log\tfrac{1}{|\kappa|}>0)\\
+&\leq\frac65+\frac{1}{2\pi}\log\frac{1}{|\kappa|}
+&& (\because\ \blkref{second_derivative_log_divergence}).
+\end{aligned}`),
+      paragraph([
+        "次に ",
+        math(String.raw`|\kappa|\log\frac{1}{|\kappa|} \leq \frac12`),
+        " を示す。",
+        math(String.raw`q := \sqrt{|\kappa|}^{(\mathbb{R}_{\ge 0})}`),
+        " とおくと、",
+        ref("definition_of_sqrt_r_positive"),
+        " より ",
+        math(String.raw`q \geq 0`),
+        "、",
+        math(String.raw`q^2 = |\kappa|`),
+        " であり、",
+        math(String.raw`|\kappa| > 0`),
+        " より ",
+        math(String.raw`q > 0`),
+        " である。",
+        math(String.raw`q^2 = |\kappa| \leq 1 = 1^2`),
+        " と ",
+        ref("nonnegative_real_order_from_squares"),
+        " より ",
+        math(String.raw`q \leq 1`),
+        " なので ",
+        math(String.raw`\tfrac1q - 1 \geq 0`),
+        " である。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\log\frac{1}{|\kappa|}
+&=\log\left(\frac1q\cdot\frac1q\right)
+&& (\because\ q^2=|\kappa|)\\
+&=\log\frac1q+\log\frac1q
+&& (\because\ \blkref{real_log_of_product})\\
+&=2\log\left(1+\left(\frac1q-1\right)\right)
+&& (\because\ \mathbb R\text{ の四則})\\
+&\leq2\left(\frac1q-1\right)
+&& (\because\ \blkref{log_one_plus_at_most_argument}\ \text{を}\ \tfrac1q-1\geq0\text{ に当てる}),\\[2pt]
+|\kappa|\log\frac{1}{|\kappa|}
+&\leq q^2\cdot2\left(\frac1q-1\right)
+&& (\because\ |\kappa|=q^2>0\ \text{と直前の評価})\\
+&=2q-2q^2
+&& (\because\ \mathbb R\text{ の四則})\\
+&=\frac12-2\left(q-\frac12\right)^2
+&& (\because\ \mathbb R\text{ の四則})\\
+&\leq\frac12
+&& (\because\ 2\left(q-\tfrac12\right)^2\geq0).
+\end{aligned}`),
+      paragraph([
+        "これらと ",
         ref("kappa_of_K_basic"),
         " (5) の ",
         math(String.raw`\left|\kappa'(K)^2-16\right| \leq 24.7|\kappa|`),
-        " と ",
-        ref("second_derivative_log_divergence"),
         " より",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \left|\left(\kappa'(K)^2 - 16\right)G''\!\left(\kappa\right)\right|
+&=\left|\kappa'(K)^2 - 16\right|\left|G''\!\left(\kappa\right)\right|
+&& (\because\ \blkref{real_abs_of_product})\\
 &\leq 24.7\,|\kappa|\left(\frac{1}{2\pi}\log\frac{1}{|\kappa|} + \frac65\right)
-   \quad (\because \blkref{kappa_of_K_basic}\text{ (5) と }\blkref{second_derivative_log_divergence}) \\
+&& (\because\ \blkref{kappa_of_K_basic}\ \text{(5) と }|G''|\ \text{の直前の上界})\\
 &= 24.7\left(\frac{1}{2\pi}\,|\kappa|\log\frac{1}{|\kappa|} + \frac65|\kappa|\right)
-   \quad (\because \mathbb R\text{ の分配律}) \\
-&\leq 24.7\left(\frac{1}{2\pi}\cdot\frac1e + \frac65\cdot 0.472\right)
-   \quad (\because |\kappa| \leq 0.472\text{ と下記の } |\kappa|\log\tfrac1{|\kappa|}\leq \tfrac1e) \\
-&\leq 24.7\left(0.0586 + 0.5664\right)
-   \quad (\because \mathbb R\text{ の有理数評価}) \\
-&\leq 15.44
-   \quad (\because \mathbb R\text{ の有理数計算})
+&& (\because\ \mathbb R\text{ の分配律})\\
+&\leq 24.7\left(\frac{1}{2\pi}\cdot\frac12 + \frac65\cdot 0.472\right)
+&& (\because\ |\kappa|\log\tfrac1{|\kappa|}\leq\tfrac12,\ |\kappa|\leq0.472,\ 0<\tfrac{1}{2\pi})\\
+&= 24.7\left(\frac{1}{4\pi} + 0.5664\right)
+&& (\because\ \mathbb R\text{ の四則})\\
+&\leq 24.7\left(0.0796 + 0.5664\right)
+&& (\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{の円周率の数値}\ \pi\geq3.141592\ \text{と}\ \tfrac{1}{4\cdot3.141592}\leq0.0796)\\
+&= 24.7\cdot0.646
+&& (\because\ \text{有理数の加法})\\
+&\leq 15.96
+&& (\because\ \text{有理数の計算}).
 \end{aligned}`,
       ),
-      paragraph([
-        "ここで ",
-        math(String.raw`x\log\frac1x`),
-        " は ",
-        math(String.raw`(0,1]`),
-        " 上 ",
-        math(String.raw`x = \tfrac1e`),
-        " で最大値 ",
-        math(String.raw`\tfrac1e`),
-        " をとる（導関数 ",
-        math(String.raw`\log\frac1x - 1`),
-        " の符号。符号は ",
-        ref("real_exp_positive"),
-        " と ",
-        ref("real_log_strictly_increasing"),
-        " で決まる）。",
-      ]),
       paragraph([
         "Step 5（主要項）。",
         ref("second_derivative_log_divergence"),
@@ -3353,15 +3928,19 @@ G''(\kappa)
       displayMath(
         String.raw`\begin{aligned}
 \left|16\,G''(\kappa) - \frac{8}{\pi}\log\frac{1}{|\kappa|}\right|
+&=\left|16\left(G''(\kappa) - \frac{1}{2\pi}\log\frac{1}{|\kappa|}\right)\right|
+&&\bigl(\because\ \mathbb R\text{ の分配律}\bigr)\\
+&=|16|\left|G''(\kappa) - \frac{1}{2\pi}\log\frac{1}{|\kappa|}\right|
+&&\bigl(\because\ \blkref{real_abs_of_product}\bigr)\\
 &=16\left|G''(\kappa) - \frac{1}{2\pi}\log\frac{1}{|\kappa|}\right|
-&&\bigl(\because\ \mathbb R\text{ の分配律と絶対値の積の性質}\bigr)\\
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{と}\ 16>0\bigr)\\
 &\leq16\cdot\frac65
 &&\bigl(\because\ \blkref{second_derivative_log_divergence}\bigr)\\
 &=19.2
 &&\bigl(\because\ \mathbb R\text{ の有理数計算}\bigr).
 \end{aligned}`,
       ),
-      paragraph(["Step 6（総合）。Step 2〜5 と三角不等式より"]),
+      paragraph(["Step 6（総合）。Step 2〜5 より"]),
       displayMath(
         String.raw`\begin{aligned}
 \left|\frac{d^2f}{dK^2} - \frac{8}{\pi}\log\frac{1}{|\kappa|}\right|
@@ -3372,10 +3951,10 @@ G''(\kappa)
  + \left|G'\kappa''\right|
  + \left|\left(\kappa'^2-16\right)G''\right|
  + \left|16G'' - \frac{8}{\pi}\log\frac{1}{|\kappa|}\right|
-&&\bigl(\because\ \mathbb R\text{ の三角不等式}\bigr)\\
-&\leq 3.70 + 4.60 + 15.44 + 19.2
+&&\bigl(\because\ \blkref{finite_sum_of_real_numbers_triangle_inequality}\ \text{を}\ m=4\ \text{に}\bigr)\\
+&\leq 3.70 + 4.60 + 15.96 + 19.2
 &&\bigl(\because\ \text{Step 2、Step 3、Step 4、Step 5 の評価}\bigr)\\
-&= 42.94
+&= 43.46
 &&\bigl(\because\ \mathbb R\text{ の有理数計算}\bigr)\\
 &\leq 45
 &&\bigl(\because\ \mathbb R\text{ の有理数の順序}\bigr)
@@ -3385,70 +3964,181 @@ G''(\kappa)
         "Step 7（",
         math(String.raw`|K-K_c|`),
         " による表示）。",
+        math(String.raw`\rho := \dfrac{|\kappa|}{|K-K_c|}`),
+        " とおく。",
         ref("kappa_of_K_basic"),
-        " (5) より ",
-        math(String.raw`3.53 \leq \dfrac{|\kappa|}{|K-K_c|} \leq 4.72`),
-        " なので、",
-        math(String.raw`\log`),
-        " の単調性より",
+        " (5) の各辺を ",
+        math(String.raw`|K-K_c| > 0`),
+        " で割って ",
+        math(String.raw`3.53 \leq \rho \leq 4.72`),
+        " であり、",
+        math(String.raw`\tfrac{1}{|\kappa|}\cdot\rho = \tfrac{1}{|K-K_c|}`),
+        " である。",
+        math(String.raw`\rho \geq 3.53 > 1`),
+        " と ",
+        ref("real_log_strictly_increasing"),
+        " と Step 4 の ",
+        math(String.raw`\log 1 = 0`),
+        " より ",
+        math(String.raw`\log\rho > 0`),
+        " である。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 \left|\log\frac{1}{|\kappa|} - \log\frac{1}{|K-K_c|}\right|
-&= \left|\log\frac{|K-K_c|}{|\kappa|}\right|
-&&\bigl(\because\ \log A-\log B=\log(A/B)\bigr)\\
-&= \left|\log\frac{|\kappa|}{|K-K_c|}\right|
-&&\bigl(\because\ \log(1/r)=-\log r\bigr)\\
-&= \log\frac{|\kappa|}{|K-K_c|}
-&&\bigl(\because\ 3.53\leq |\kappa|/|K-K_c|\bigr)\\
+&= \left|\log\frac{1}{|\kappa|} - \left(\log\frac{1}{|\kappa|}+\log\rho\right)\right|
+&&\bigl(\because\ \blkref{real_log_of_product}\ \text{を}\ \tfrac{1}{|\kappa|}\cdot\rho=\tfrac{1}{|K-K_c|}\text{ に当てる}\bigr)\\
+&= \left|-\log\rho\right|
+&&\bigl(\because\ \mathbb R\text{ の四則}\bigr)\\
+&= \log\rho
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{と}\ \log\rho>0\bigr)\\
 &\leq \log 4.72
-&&\bigl(\because\ \blkref{kappa_of_K_basic}\text{ (5) と対数の単調性}\bigr)\\
-&\leq 1.5519
-&&\bigl(\because\ \log 4.72\leq1.5519\bigr).
+&&\bigl(\because\ \rho\leq4.72\ \text{と}\ \blkref{real_log_strictly_increasing}\text{（等しいときは両辺が等しい）}\bigr)\\
+&\leq \log\left(1.474^4\right)
+&&\bigl(\because\ 4.72\leq1.474^4=4.720521\ldots\ \text{（有理数の計算）と}\ \blkref{real_log_strictly_increasing}\bigr)\\
+&= \iota_{\mathbb{Z}\to\mathbb{R}}(4)\log 1.474
+&&\bigl(\because\ \blkref{real_log_of_power}\bigr)\\
+&= 4\log\left(1+0.474\right)
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr}\ \text{の定義から}\ \iota_{\mathbb{Z}\to\mathbb{R}}(4)=4\bigr)\\
+&\leq 4\cdot0.474
+&&\bigl(\because\ \blkref{log_one_plus_at_most_argument}\ \text{を}\ 0.474\geq0\text{ に当てる},\ 4>0\bigr)\\
+&= 1.896
+&&\bigl(\because\ \text{有理数の計算}\bigr).
 \end{aligned}`,
       ),
       paragraph(["したがって"]),
       displayMath(
         String.raw`\begin{aligned}
 \left|\frac{d^2f}{dK^2} - \frac{8}{\pi}\log\frac{1}{|K-K_c|}\right|
+&= \left|\left(\frac{d^2f}{dK^2} - \frac{8}{\pi}\log\frac{1}{|\kappa|}\right)
++\frac{8}{\pi}\left(\log\frac{1}{|\kappa|}-\log\frac{1}{|K-K_c|}\right)\right|
+&&\bigl(\because\ \mathbb R\text{ の分配律}\bigr)\\
 &\leq \left|\frac{d^2f}{dK^2} - \frac{8}{\pi}\log\frac{1}{|\kappa|}\right|
++\left|\frac{8}{\pi}\left(\log\frac{1}{|\kappa|}-\log\frac{1}{|K-K_c|}\right)\right|
+&&\bigl(\because\ \blkref{real_abs_triangle_inequality}\bigr)\\
+&= \left|\frac{d^2f}{dK^2} - \frac{8}{\pi}\log\frac{1}{|\kappa|}\right|
++\left|\frac{8}{\pi}\right|\left|\log\frac{1}{|\kappa|}-\log\frac{1}{|K-K_c|}\right|
+&&\bigl(\because\ \blkref{real_abs_of_product}\bigr)\\
+&= \left|\frac{d^2f}{dK^2} - \frac{8}{\pi}\log\frac{1}{|\kappa|}\right|
 +\frac{8}{\pi}\left|\log\frac{1}{|\kappa|}-\log\frac{1}{|K-K_c|}\right|
-&&\bigl(\because\ \mathbb R\text{ の三角不等式}\bigr)\\
-&\leq 45+\frac{8}{\pi}\cdot1.5519
-&&\bigl(\because\ \text{Step 6 と直前の評価}\bigr)\\
-&\leq 45+3.96
-&&\bigl(\because\ 8\cdot1.5519/\pi\leq3.96\bigr)\\
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{と Step 4 の}\ 0<\tfrac8\pi\bigr)\\
+&\leq 43.46+\frac{8}{\pi}\cdot1.896
+&&\bigl(\because\ \text{Step 6 の鎖の}\ 43.46\ \text{と直前の評価}\bigr)\\
+&\leq 43.46+4.83
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{の円周率の数値}\ \pi\geq3.141592\ \text{から}\ \tfrac{8\cdot1.896}{3.141592}\leq4.83\bigr)\\
+&= 48.29
+&&\bigl(\because\ \text{有理数の加法}\bigr)\\
 &\leq49
 &&\bigl(\because\ \mathbb R\text{ の有理数の順序}\bigr).
 \end{aligned}`,
       ),
       paragraph([
-        "Step 8（極限）。",
-        math(String.raw`K \to K_c`),
-        " のとき ",
-        math(String.raw`\log\frac{1}{|K-K_c|} \to +\infty`),
-        " なので、Step 7 の評価の各辺を ",
-        math(String.raw`\log\frac{1}{|K-K_c|} > 0`),
-        " で割ると",
+        "Step 8（極限）。主張に書いた意味で 2 つの極限を示す。",
+        math(String.raw`0 < |K-K_c| \leq \tfrac{1}{10}`),
+        " のもとで ",
+        math(String.raw`L := \log\frac{1}{|K-K_c|}`),
+        " とおく。",
+        math(String.raw`\tfrac{1}{|K-K_c|} \geq 10 > 1`),
+        " と ",
+        ref("real_log_strictly_increasing"),
+        " と Step 4 の ",
+        math(String.raw`\log 1 = 0`),
+        " より ",
+        math(String.raw`L > 0`),
+        " である。まず、",
+        math(String.raw`b \in \mathbb{R}`),
+        " について ",
+        math(String.raw`|K-K_c| \leq \exp(-b)`),
+        " なら ",
+        math(String.raw`L \geq b`),
+        " であることを示す。",
+        ref("scalar_exp_product"),
+        " と ",
+        ref("scalar_exp_zero"),
+        " より ",
+        math(String.raw`\exp(b)\exp(-b) = \exp(0) = 1`),
+        " であり、",
+        math(String.raw`|K-K_c| \leq \exp(-b)`),
+        " の両辺に正の数 ",
+        math(String.raw`\tfrac{\exp(b)}{|K-K_c|}`),
+        " を掛けて（",
+        ref("real_exp_positive"),
+        "）",
+        math(String.raw`\exp(b) \leq \tfrac{1}{|K-K_c|}`),
+        " を得るので、",
       ]),
-      displayMath(
-        String.raw`\begin{aligned}
-0
-&\leq\left|\frac{\dfrac{d^2f}{dK^2}}{\log\dfrac{1}{|K-K_c|}} - \frac{8}{\pi}\right|
-&&\bigl(\because\ \text{絶対値の非負性}\bigr)\\
-&\leq\frac{49}{\log\dfrac{1}{|K-K_c|}}
-&&\bigl(\because\ \text{Step 7 の評価を正の分母で割る}\bigr),\\
-\frac{49}{\log\dfrac{1}{|K-K_c|}}
-&\xrightarrow[K\to K_c]{}0
-&&\bigl(\because\ \log(1/|K-K_c|)\to+\infty\bigr).
-\end{aligned}`,
-      ),
+      displayMath(String.raw`\begin{aligned}
+L
+&\geq\log\exp(b)
+&&\bigl(\because\ \exp(b)\leq\tfrac{1}{|K-K_c|}\ \text{と}\ \blkref{real_log_strictly_increasing}\text{（等しいときは両辺が等しい）}\bigr)\\
+&=b
+&&\bigl(\because\ \blkref{def_real_logarithm_positive}\bigr).
+\end{aligned}`),
       paragraph([
-        "（",
-        math(String.raw`|K-K_c| < \exp(-1)`),
-        " なら分母は正である。）これが主張の極限であり、同時に ",
-        math(String.raw`\dfrac{d^2f}{dK^2} \to +\infty`),
-        " を与える。",
+        "極限の式。",
+        math(String.raw`\epsilon \in \mathbb{R}_{>0}`),
+        " を任意にとり、",
+        math(String.raw`\eta := \min\left\{\tfrac{1}{10},\ \exp\!\left(-\tfrac{49}{\epsilon}\right)\right\}`),
+        " とおくと、",
+        ref("real_exp_positive"),
+        " より ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        " である。",
+        math(String.raw`0 < |K-K_c| \leq \eta`),
+        " とすると、分母 ",
+        math(String.raw`L`),
+        " は正であり、上の ",
+        math(String.raw`b = \tfrac{49}{\epsilon}`),
+        " の場合より ",
+        math(String.raw`L \geq \tfrac{49}{\epsilon} > 0`),
+        " なので、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\left|\frac{\dfrac{d^2f}{dK^2}(K)}{L} - \frac{8}{\pi}\right|
+&=\left|\frac{1}{L}\left(\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}L\right)\right|
+&&\bigl(\because\ L\neq0\ \text{と}\ \mathbb R\text{ の分配律}\bigr)\\
+&=\left|\frac{1}{L}\right|\left|\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}L\right|
+&&\bigl(\because\ \blkref{real_abs_of_product}\bigr)\\
+&=\frac{1}{L}\left|\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}L\right|
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{と}\ L>0\ \text{に}\ \blkref{real_inverse_of_positive_is_positive}\ \text{を当てた}\ \tfrac1L>0\bigr)\\
+&\leq\frac{49}{L}
+&&\bigl(\because\ \text{Step 7 の評価と}\ 0<\tfrac1L\bigr)\\
+&\leq\frac{49}{49/\epsilon}
+&&\bigl(\because\ L\geq\tfrac{49}{\epsilon}>0\ \text{と正の数の逆数の順序（}\mathbb R\ \text{は順序体}\ \blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&=\epsilon
+&&\bigl(\because\ \mathbb R\text{ の四則}\bigr).
+\end{aligned}`),
+      paragraph([
+        "発散。",
+        math(String.raw`M \in \mathbb{R}`),
+        " を任意にとり、",
+        math(String.raw`\eta := \min\left\{\tfrac{1}{10},\ \exp\!\left(-\tfrac{\pi(M+49)}{8}\right)\right\}`),
+        " とおくと、",
+        ref("real_exp_positive"),
+        " より ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        " である。",
+        math(String.raw`0 < |K-K_c| \leq \eta`),
+        " とすると、上の ",
+        math(String.raw`b = \tfrac{\pi(M+49)}{8}`),
+        " の場合より ",
+        math(String.raw`L \geq \tfrac{\pi(M+49)}{8}`),
+        " なので、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\frac{d^2f}{dK^2}(K)
+&\geq\frac{8}{\pi}L-49
+&&\bigl(\because\ \text{Step 7 の評価と}\ \blkref{def_real_absolute_value}\bigr)\\
+&\geq\frac{8}{\pi}\cdot\frac{\pi(M+49)}{8}-49
+&&\bigl(\because\ L\geq\tfrac{\pi(M+49)}{8}\ \text{と}\ 0<\tfrac8\pi\bigr)\\
+&=M
+&&\bigl(\because\ \mathbb R\text{ の四則}\bigr).
+\end{aligned}`),
+      paragraph([
+        math(String.raw`\epsilon`),
+        " と ",
+        math(String.raw`M`),
+        " は任意だったので、主張の 2 つの極限が成り立つ。",
       ]),
     ],
     conversion: {
@@ -3456,6 +4146,10 @@ G''(\kappa)
       notes: [
         "2026-12-07（Lean の点検の直し）: Step 4 の x log(1/x) ≤ 1/e の「導関数 log(1/x) − 1 の符号」が実指数関数の正値性と実対数の狭義単調増加を使うのに根拠を書いていなかったので、real_exp_positive と real_log_strictly_increasing を引いた。式と主張は不変。",
         "定数 45 / 49 は最適化していない（証明の各段の評価をそのまま足した結果 42.94 以下）。数値では実際の |f'' − (8/π)log(1/|κ|)| の上限は 1.6 程度である（sagemath/check/055_claim_critical_point/check_05）。",
+        "2026-12-13: 代表の指示で π を real_cos_sin_and_pi_used_without_proof が定義せずに用いる実数にしたので、根拠を書かずに π の数値を使っていた Step 4 の 1/(2π)·(1/e) ≤ 0.0586 の行と Step 6 の 8·1.5519/π ≤ 3.96 の行に、そのブロックの円周率の数値を根拠として書いた。",
+        "2026-12-13（臨界点の章の根拠の欠けの点検）: Step 4 が |κ| log(1/|κ|) ≤ 1/e と 1/(2π)·(1/e) ≤ 0.0586 に、本文が持たない e の値と、導関数の符号から最大値を言う議論（remark_real_analysis_escape_chapter_E が使わないとした平均値の定理に当たる）を使っていたので、q := √|κ| と log_one_plus_at_most_argument から |κ| log(1/|κ|) ≤ 2q − 2q² ≤ 1/2 を導く鎖に替え、Step 4 の上界を 15.44 から 15.96 に、Step 6 の和を 42.94 から 43.46 にした（45 は不変。上の注記の「42.94 以下」はこの直しの前の値）。|G''| ≤ (1/2π) log(1/|κ|) + 6/5 を導く段（log(1/|κ|) > 0）を書いた。Step 7 が根拠なしに使っていた log 4.72 ≤ 1.5519 を、4.72 ≤ 1.474⁴・real_log_of_power・log_one_plus_at_most_argument による log 4.72 ≤ 1.896 に替え、log の差の変形に real_log_of_product と def_real_absolute_value を引き、最後の和を Step 6 の鎖の 43.46 から 43.46 + 4.83 = 48.29 ≤ 49 とした（49 は不変）。Step 2 の 2 階導関数に微分の公式・sinh_derivative・cosh_derivative を、Step 3 に G が κ(K) の近くで 2 回微分可能であること（0 < |κ(K)| ≤ 0.472 < 1/2）・kappa_of_K_basic (1)(3)・微分の公式を引き、文字だけで書いていた根拠をラベル参照にした。主張に極限の式と d²f/dK² → +∞ の意味を書き、Step 8 を η をとる証明に替えた。",
+        "2026-12-13: Step 3〜8 が、証明済みの事実を名前だけ（「ℝ の三角不等式」「絶対値の積の性質」「正の数の逆数の順序」）で、ほかの操作と同じ行で使っていたので、行を分けて real_abs_triangle_inequality・real_abs_of_product・def_real_absolute_value・finite_sum_of_real_numbers_triangle_inequality（Step 6 の 4 項、m = 4）・real_inverse_of_positive_is_positive を引き、ブロックの無い正の数の逆数の順序は順序体の公理（set_and_algebra_notation）を引いた。Step 6 の前置きの名前だけの「三角不等式」を消した。定数は不変。",
+        "2026-12-13: Step 2 の 2/sinh²2K ≤ 2/0.7353² の行が、平方の単調性と正の数の逆数の単調性を名前だけで 1 行で使っていたので、sinh²2K ≥ 0.7353²（nonnegative_real_square_is_monotone）と 1/sinh²2K ≤ 1/0.7353²（正の数の逆数の順序。ℝ は順序体 set_and_algebra_notation）を準備の不等式に出し、鎖を ℝ の四則の行と準備の不等式に 2 > 0 を掛ける行に分けた。定数は不変。",
       ],
     },
   },
@@ -3561,15 +4255,31 @@ G''(\kappa)
         math(String.raw`u = 2K`),
         " に当てはめると次を得る。",
       ]),
+      paragraph([
+        ref("definition_of_sqrt_r_positive"),
+        " より ",
+        math(String.raw`\sqrt2 \geq 0`),
+        " かつ ",
+        math(String.raw`(\sqrt2)^2 = 2 \neq 0 = 0^2`),
+        " なので ",
+        math(String.raw`\sqrt2 \neq 0`),
+        "、したがって ",
+        math(String.raw`\sqrt2 > 0`),
+        " であり、",
+        math(String.raw`1+\sqrt2 > 1`),
+        " である。",
+      ]),
       displayMath(
         String.raw`\begin{aligned}
 K_c
 &= \frac{1}{2}\log\left(1+\sqrt{2}\right)
 &&\bigl(\because\ \sinh 2K_c = 1\text{ と直前の同値}\bigr)\\
 &> \frac{1}{2}\log 1
-&&\bigl(\because\ 1+\sqrt2 > 1\text{ と実対数の狭義単調性}\bigr)\\
+&&\bigl(\because\ 1+\sqrt2 > 1\text{ と }\blkref{real_log_strictly_increasing}\text{ と }0<\tfrac12\bigr)\\
+&= \frac{1}{2}\log\exp(0)
+&&\bigl(\because\ \blkref{scalar_exp_zero}\bigr)\\
 &= 0
-&&\bigl(\because\ \log 1 = 0\bigr),\\
+&&\bigl(\because\ \blkref{def_real_logarithm_positive}\bigr),\\
 \sinh 2K = 1
 &\iff 2K = \log\left(1+\sqrt{2}\right)
 &&\bigl(\because\ \text{直前の同値}\bigr)\\
@@ -3619,6 +4329,7 @@ f(K)
       status: "added",
       notes: [
         "2026-10-31: 章立ての組み直しで、臨界点の章のゴールの式（sinh 2K_c = 1 と |f''(K) − (8/π)log(1/|K−K_c|)| ≤ 49）を一つの主張として立てた。既存の主張 kappa_of_K_basic・specific_heat_log_divergence を並べ、f を M→∞ の極限と閉形式の章のゴールの主張の右辺で書き直しただけで、新しい評価は無い。",
+        "2026-12-13（臨界点の章の根拠の欠けの点検）: (1) の K_c > 0 の鎖が根拠を書かずに使っていた √2 > 0 を definition_of_sqrt_r_positive から導き、「実対数の狭義単調性」「log 1 = 0」を real_log_strictly_increasing と、scalar_exp_zero・def_real_logarithm_positive による log 1 = log exp(0) = 0 の行に替えた。",
       ],
     },
   },

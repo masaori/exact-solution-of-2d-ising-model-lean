@@ -248,7 +248,7 @@ export default defineBlocks([
         " holds. The complex conjugate is that of ",
         ref("def_complex_conjugate"),
         ", and the absolute value is the absolute value of ",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         ".",
       ]),
     ],
@@ -271,11 +271,11 @@ export default defineBlocks([
 &= |(x,-y)|
 &&(\because\ \blkref{def_complex_conjugate})\\
 &= \sqrt{x^2 + (-y)^2}^{\,(\mathbb{R}_{\ge 0})}
-&&(\because\ \blkref{abs_basic_properties}\ (1))\\
+&&(\because\ \blkref{def_complex_absolute_value})\\
 &= \sqrt{x^2 + y^2}^{\,(\mathbb{R}_{\ge 0})}
 &&(\because\ \mathbb{R}\ \text{satisfies}\ (-y)^2 = y^2)\\
 &= |z|
-&&(\because\ \blkref{abs_basic_properties}\ (1))
+&&(\because\ \blkref{def_complex_absolute_value})
 \end{aligned}`),
     ],
     conversion: {
@@ -465,7 +465,7 @@ y
         " holds. The complex conjugate is that of ",
         ref("def_complex_conjugate"),
         ", the absolute value is that of ",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         ", the product is that of ",
         ref("definition_of_cc"),
         ", and ",
@@ -492,7 +492,7 @@ y
 &= \bigl(x^2 + y^2,\ 0\bigr)
 &&(\because\ \mathbb{R}\ \text{: the arithmetic operations})\\
 &= \bigl(|z|^2,\ 0\bigr)
-&&(\because\ \blkref{abs_basic_properties}\ (2))\\
+&&(\because\ \blkref{abs_basic_properties}\ (1))\\
 &= \bigl(|z|^2\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{inclusion_rr_to_cc})
 \end{aligned}`),
@@ -1411,7 +1411,7 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
 &= \left(|-1|\,\|X\|\right)^{l}
    \quad (\because -X=(-1)X,\ \blkref{matrix_norm_triangle_inequality}\ \text{(2)}\ (c=-1)) \\
 &= a^{l}
-   \quad (\because |-1|=1\ \text{(by}\ \blkref{abs_basic_properties}\ \text{(6),}\ |-1_{\mathbb{C}}|=|-1|=1\text{) and}\ a \text{: definition})
+   \quad (\because |-1|=1\ \text{(by}\ \blkref{abs_basic_properties}\ \text{(5),}\ |-1_{\mathbb{C}}|=|-1|=1\text{) and}\ a \text{: definition})
 \end{aligned}`,
       ),
       paragraph([

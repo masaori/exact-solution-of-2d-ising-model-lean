@@ -4846,25 +4846,7 @@ g(\epsilon^\sharp)
         math(String.raw`|\cdot|`),
         " is the real absolute value of ",
         ref("def_real_absolute_value"),
-        "). The proof takes as a premise the following property of ",
-        math(String.raw`\cos`),
-        " on all real numbers: “for ",
-        math(String.raw`t \in \mathbb{R}`),
-        ", ",
-        math(String.raw`\cos t \leq 1`),
-        ", and ",
-        math(String.raw`\cos t = 1`),
-        " holds only when ",
-        math(String.raw`t = 2\pi k_{\mathbb{R}}`),
-        " for some ",
-        math(String.raw`k \in \mathbb{Z}`),
-        "” (",
-        math(String.raw`k_{\mathbb{R}}`),
-        " is the notation for the inclusion in ",
-        ref("def_theta_integer_momentum"),
-        "; as stated in the preamble of ",
-        ref("euler_formula_cos_sin"),
-        ", the extension to all real numbers is not yet developed in this paper).",
+        ").",
       ]),
     ],
     proof: [
@@ -4918,15 +4900,23 @@ g(\epsilon^\sharp)
       paragraph([
         "Step 1 (",
         math(String.raw`\cos\theta_\mu < 1`),
-        "). By the premise, ",
+        "). By ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        ": upper bounds, ",
         math(String.raw`\cos\theta_\mu \leq 1`),
         ". Assume ",
         math(String.raw`\cos\theta_\mu = 1`),
-        ". Then by the premise there exists ",
+        ". Then by ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        ": points where the cosine equals 1, we have ",
+        math(String.raw`\theta_\mu = 2\pi\,\iota_{\mathbb{Z}\to\mathbb{R}}(k) = 2\pi k_{\mathbb{R}}`),
+        " for some ",
         math(String.raw`k \in \mathbb{Z}`),
-        " satisfying ",
-        math(String.raw`\theta_\mu = 2\pi k_{\mathbb{R}}`),
-        ", and we obtain",
+        " (",
+        math(String.raw`k_{\mathbb{R}}`),
+        " is the notation for the inclusion in ",
+        ref("def_theta_integer_momentum"),
+        "), and we obtain",
       ]),
       displayMath(String.raw`\begin{aligned}
 &\frac{2\pi\,\mu_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}} = 2\pi\,k_{\mathbb R}
@@ -5016,7 +5006,7 @@ g(\epsilon^\sharp)
 &= c_1c_2^* - s_1s_2^*\cos 0
 &&\bigl(\because\ \blkref{def_gamma1_gamma2_of_theta}\ (\theta \to 0)\bigr)\\
 &= c_1c_2^* - s_1s_2^*\cdot 1
-&&\bigl(\because\ \blkref{cosine_zero}\bigr)\\
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: values at 0 and}\ \pi\ \text{}\bigr)\\
 &< c_1c_2^* - s_1s_2^*\cos\theta_\mu
 &&\bigl(\because\ \text{the chain of implications above}\bigr)\\
 &= \gamma_1(\theta_\mu)
@@ -5068,6 +5058,7 @@ g(\epsilon^\sharp)
       status: "added",
       notes: [
         "2026-12-10: F^{(−)} の側の最大固有値（max_odd_sector_eigenvalue_of_V_minus）で、零モード以外の成分を 0 にすると零モードの成分を 0 にするより固有値が小さくなることを示すために置いた。γ_1(θ) − γ_1(0) = s_1s_2^*(1 − cos θ) と cosh γ(0) = γ_1(0)、cosh の [0,∞) 上の単調性（cosh_monotone_on_nonnegative）による。等号が外れるのは cos θ_μ < 1 のためで、零モード θ_{M_col} = 2π では γ(θ_{M_col}) = |e(0)|（gamma_at_zero_mode）になる。数値検証: sagemath/check/gamma_theta_integer_momentum_exceeds_abs_zero_mode_energy/。",
+        "2026-12-13（実数の cos・sin・π を定義せずに用いることにした直し）: 全実数上の cos の性質を前提とする文を除き、Step 1 の cos θ_μ ≤ 1 と θ_μ = 2πι(k) を real_cos_sin_and_pi_used_without_proof の上界と余弦が 1 になる点で、Step 2 の cos 0 = 1 を 0 と π での値で引いた。",
       ],
     },
   },

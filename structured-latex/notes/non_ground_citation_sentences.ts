@@ -281,7 +281,7 @@ export default defineNotes([
   },
   {
     id: "note_calc_formulae_claim_arcsin_of_one_is_half_pi_non_ground_citation",
-    targets: ["arcsin_of_one_is_half_pi"],
+    targets: ["real_cos_sin_and_pi_used_without_proof"],
     title: { text: "外部文献に委ねる二点の出どころ" },
     body: [
       MOVED,
@@ -290,7 +290,7 @@ export default defineNotes([
   },
   {
     id: "note_calculation_formulae_claim_cos_of_negated_real_non_ground_citation",
-    targets: ["cos_of_negated_real"],
+    targets: ["real_cos_sin_and_pi_used_without_proof"],
     title: { text: "偶性・奇性を導き直す理由" },
     body: [
       MOVED,
@@ -302,7 +302,7 @@ export default defineNotes([
   },
   {
     id: "note_calculation_formulae_claim_sin_of_negated_real_non_ground_citation",
-    targets: ["sin_of_negated_real"],
+    targets: ["real_cos_sin_and_pi_used_without_proof"],
     title: { text: "偶性・奇性を導き直す理由" },
     body: [
       MOVED,

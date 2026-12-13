@@ -1165,7 +1165,7 @@ j_{\mathbb R}\theta_{\bar\mu}
 &= \arg^{[0,2\pi)}\!\left((-r)_{\mathbb{C}}\right)
 &&(\because\ (2))\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2\bigl(\phi_{\mathrm{polar}}((-r)_{\mathbb{C}})\bigr)\right)
-&&(\because\ \text{〔def_abs_arg〕})\\
+&&(\because\ \text{〔def_complex_absolute_value〕})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2\bigl([(r,\pi)]_{\sim}\bigr)\right)
 &&(\because\ \text{上の}\ \phi_{\mathrm{polar}}((-r)_{\mathbb{C}})\ \text{の値})\\
 &= s_{[0,2\pi)}\!\left([\pi]_{\sim_{\mathrm{angle}}}\right)
@@ -1178,6 +1178,58 @@ j_{\mathbb R}\theta_{\bar\mu}
 &&\bigl(\because\ \text{〔real_zero_times_is_zero〕}\ (x \to \pi)\bigr)\\
 &= \pi
 &&\bigl(\because\ \text{〔real_minus_zero_is_self〕}\ (a \to \pi)\bigr)
+\end{aligned}`),
+    ],
+  },
+  {
+    id: "note_Athetatilde_relation_of_gamma_2_theta_tilde_unused_item_negative_real",
+    targets: ["relation_of_gamma_2_theta_tilde"],
+    title: { text: "γ_2(θ̃_μ)γ_2(−θ̃_μ) が負の実数の像であること" },
+    body: [
+      UNUSED,
+      paragraph([
+        "主張 relation_of_gamma_2_theta_tilde の (2) にあった不等式と文: ",
+        math(String.raw`-\left|\gamma_2(\tilde\theta_\mu)\right|^2 < 0`),
+        "（",
+        math(String.raw`< 0`),
+        " は ",
+        math(String.raw`\mathbb{R}`),
+        " の順序）。とくに ",
+        math(String.raw`\gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu)`),
+        " は**負の実数** ",
+        math(String.raw`-\left|\gamma_2(\tilde\theta_\mu)\right|^2`),
+        " の 〔inclusion_rr_to_cc〕 による像である。(2) を引くブロックは等式 ",
+        math(String.raw`\gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu) = \left(-\left|\gamma_2(\tilde\theta_\mu)\right|^2\right)_{\mathbb{C}}`),
+        " だけを使う。以下はその証明（もとの証明の (2) の不等式の段。記号 ",
+        math(String.raw`\theta := \tilde\theta_\mu`),
+        " はもとの証明の冒頭の略記）。",
+      ]),
+      paragraph([
+        "〔def_complex_absolute_value〕 より ",
+        math(String.raw`|\gamma_2(\theta)| \in \mathbb{R}_{\geq 0}`),
+        "、〔gamma_2_theta_tilde_nonzero〕 の ",
+        math(String.raw`\gamma_2(\theta) \neq 0_{\mathbb{C}}`),
+        " と 〔abs_basic_properties〕 (2) より ",
+        math(String.raw`|\gamma_2(\theta)| \neq 0`),
+        " なので、",
+        math(String.raw`|\gamma_2(\theta)| > 0`),
+        " である。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+0
+&= 0\cdot\left|\gamma_2(\theta)\right|
+&&\bigl(\because\ \text{〔real_zero_times_is_zero〕}\ (x \to \left|\gamma_2(\theta)\right|)\ \text{を右辺から左辺へ}\bigr)\\
+&< \left|\gamma_2(\theta)\right|\left|\gamma_2(\theta)\right|
+&&(\because\ 0 < \left|\gamma_2(\theta)\right|\ \text{の両辺に正の実数}\ \left|\gamma_2(\theta)\right|\ \text{を掛ける。}\mathbb{R}\ \text{は順序体 〔set_and_algebra_notation〕})\\
+&= \left|\gamma_2(\theta)\right|^2
+&&\bigl(\because\ \text{〔square_of_real_number_is_product〕}\ (r \to \left|\gamma_2(\theta)\right|)\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+-\left|\gamma_2(\theta)\right|^2
+&< -0
+&&(\because\ \text{直前の鎖の}\ 0 < \left|\gamma_2(\theta)\right|^2\ \text{の両辺の符号を反転すると向きが変わる。}\mathbb{R}\ \text{は順序体 〔set_and_algebra_notation〕})\\
+&= 0
+&&\bigl(\because\ \text{〔real_negation_of_zero_is_zero〕}\bigr)
 \end{aligned}`),
     ],
   },
@@ -1208,7 +1260,7 @@ j_{\mathbb R}\theta_{\bar\mu}
 &= \arg^{[0,2\pi)}\!\left((-r)_{\mathbb{C}}\right)
 &&(\because\ \text{〔relation_of_gamma_2_general_theta〕}\ (2))\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2\bigl(\phi_{\mathrm{polar}}((-r)_{\mathbb{C}})\bigr)\right)
-&&(\because\ \text{〔def_abs_arg〕})\\
+&&(\because\ \text{〔def_complex_absolute_value〕})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2\bigl([(r,\pi)]_{\sim}\bigr)\right)
 &&(\because\ \text{上の}\ \phi_{\mathrm{polar}}((-r)_{\mathbb{C}})\ \text{の値})\\
 &= s_{[0,2\pi)}\!\left([\pi]_{\sim_{\mathrm{angle}}}\right)

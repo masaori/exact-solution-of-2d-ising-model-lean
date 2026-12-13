@@ -241,7 +241,7 @@ export default defineBlocks([
         " が成り立つ。複素共役は ",
         ref("def_complex_conjugate"),
         "、絶対値は ",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         " の絶対値である。",
       ]),
     ],
@@ -263,11 +263,11 @@ export default defineBlocks([
 &= |(x,-y)|
 &&(\because\ \blkref{def_complex_conjugate})\\
 &= \sqrt{x^2 + (-y)^2}^{\,(\mathbb{R}_{\ge 0})}
-&&(\because\ \blkref{abs_basic_properties}\ (1))\\
+&&(\because\ \blkref{def_complex_absolute_value})\\
 &= \sqrt{x^2 + y^2}^{\,(\mathbb{R}_{\ge 0})}
 &&(\because\ \mathbb{R}\ \text{で}\ (-y)^2 = y^2)\\
 &= |z|
-&&(\because\ \blkref{abs_basic_properties}\ (1))
+&&(\because\ \blkref{def_complex_absolute_value})
 \end{aligned}`),
     ],
     conversion: {
@@ -454,7 +454,7 @@ y
         " が成り立つ。複素共役は ",
         ref("def_complex_conjugate"),
         "、絶対値は ",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         "、積は ",
         ref("definition_of_cc"),
         "、",
@@ -480,7 +480,7 @@ y
 &= \bigl(x^2 + y^2,\ 0\bigr)
 &&(\because\ \mathbb{R}\ \text{の四則})\\
 &= \bigl(|z|^2,\ 0\bigr)
-&&(\because\ \blkref{abs_basic_properties}\ (2))\\
+&&(\because\ \blkref{abs_basic_properties}\ (1))\\
 &= \bigl(|z|^2\bigr)_{\mathbb{C}}
 &&(\because\ \blkref{inclusion_rr_to_cc})
 \end{aligned}`),
@@ -1388,7 +1388,7 @@ D_N := \left\{(p,q) \;\middle|\; 0\le p,q\le N,\ p+q>N\right\}
 &= \left(|-1|\,\|X\|\right)^{l}
    \quad (\because -X=(-1)X,\ \blkref{matrix_norm_triangle_inequality}\ \text{(2)}\ (c=-1)) \\
 &= a^{l}
-   \quad (\because |-1|=1\ \text{（}\ \blkref{abs_basic_properties}\ \text{(6) より}\ |-1_{\mathbb{C}}|=|-1|=1\text{）と}\ a \text{ の定義})
+   \quad (\because |-1|=1\ \text{（}\ \blkref{abs_basic_properties}\ \text{(5) より}\ |-1_{\mathbb{C}}|=|-1|=1\text{）と}\ a \text{ の定義})
 \end{aligned}`,
       ),
       paragraph([

@@ -2950,7 +2950,7 @@ B_\tau^{\,2p+2}
 &= \Bigl|\Bigl(\frac{E_N(\tau) + E_N(-\tau)}{2} - \cosh\tau\Bigr)_{\mathbb{C}}\Bigr|
 &&(\because \text{準備の}\ x_{\mathbb{C}} - y_{\mathbb{C}} = (x - y)_{\mathbb{C}}) \\
 &= \Bigl|\frac{E_N(\tau) + E_N(-\tau)}{2} - \cosh\tau\Bigr|
-&&(\because \blkref{abs_basic_properties}\ (6)) \\
+&&(\because \blkref{abs_basic_properties}\ (5)) \\
 &= \Bigl|\frac{E_N(\tau) + E_N(-\tau)}{2} - \frac{\exp(\tau) + \exp(-\tau)}{2}\Bigr|
 &&(\because \blkref{def_cosh_sinh}) \\
 &= \Bigl|\frac{\bigl(E_N(\tau) - \exp(\tau)\bigr) + \bigl(E_N(-\tau) - \exp(-\tau)\bigr)}{2}\Bigr|
@@ -2972,7 +2972,7 @@ B_\tau^{\,2p+2}
 &= \Bigl|\Bigl(\frac{E_N(\tau) - E_N(-\tau)}{2} - \sinh\tau\Bigr)_{\mathbb{C}}\Bigr|
 &&(\because \text{準備の}\ x_{\mathbb{C}} - y_{\mathbb{C}} = (x - y)_{\mathbb{C}}) \\
 &= \Bigl|\frac{E_N(\tau) - E_N(-\tau)}{2} - \sinh\tau\Bigr|
-&&(\because \blkref{abs_basic_properties}\ (6)) \\
+&&(\because \blkref{abs_basic_properties}\ (5)) \\
 &= \Bigl|\frac{E_N(\tau) - E_N(-\tau)}{2} - \frac{\exp(\tau) - \exp(-\tau)}{2}\Bigr|
 &&(\because \blkref{def_cosh_sinh}) \\
 &= \Bigl|\frac{\bigl(E_N(\tau) - \exp(\tau)\bigr) - \bigl(E_N(-\tau) - \exp(-\tau)\bigr)}{2}\Bigr|

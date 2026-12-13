@@ -168,15 +168,15 @@
 
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
-| `Ising2D.zero_in_closed_interval_from_minus_half_pi_to_half_pi`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimZeroInClosedIntervalFromMinusHalfPiToHalfPi.lean`） | `0 ∈ [−π/2, π/2]`（π は `Real.pi` で読む） | `zero_in_closed_interval_from_minus_half_pi_to_half_pi` |
-| `Ising2D.sine_zero`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimSineZero.lean`） | `sin 0 = 0`（本文と同じく arcsin を経る場合分け） | `sine_zero` |
-| `Ising2D.cosine_zero`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimCosineZero.lean`） | `cos 0 = 1` | `cosine_zero` |
-| `Ising2D.sine_of_half_pi_is_one`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimSineOfHalfPiIsOne.lean`） | `sin(π/2) = 1`（本文と同じく `arcsin(1) = π/2` と `def_sin` の一意性を経る） | `sine_of_half_pi_is_one` |
-| `Ising2D.cosine_of_half_pi_is_zero`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimCosineOfHalfPiIsZero.lean`） | `cos(π/2) = 0` | `cosine_of_half_pi_is_zero` |
-| `Ising2D.cosine_at_most_one`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimCosineAtMostOne.lean`） | `cos v ≤ 1`（`−π/2 ≤ v ≤ π/2`） | `cosine_at_most_one` |
-| `Ising2D.argument_minus_sine_nonnegative`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimArgumentMinusSineNonnegative.lean`） | `t − sin t ≥ 0`（`0 ≤ t ≤ π/2`。本文の積分の鎖） | `argument_minus_sine_nonnegative` |
-| `Ising2D.cosine_quadratic_lower_bound`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimCosineQuadraticLowerBound.lean`） | `cos t ≥ 1 − t²/2`（`0 ≤ t ≤ π/2`。本文の積分の鎖） | `cosine_quadratic_lower_bound` |
-| `Ising2D.sine_cubic_lower_bound`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimSineCubicLowerBound.lean`） | `sin t ≥ t − t³/6`（`0 ≤ t ≤ π/2`。本文の積分の鎖） | `sine_cubic_lower_bound` |
+| `Ising2D.zero_in_closed_interval_from_minus_half_pi_to_half_pi`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimZeroInClosedIntervalFromMinusHalfPiToHalfPi.lean`） | `0 ∈ [−π/2, π/2]`（π は `Real.pi` で読む） | `zero_in_closed_interval_from_minus_half_pi_to_half_pi` （本文から参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` へ移した） |
+| `Ising2D.sine_zero`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimSineZero.lean`） | `sin 0 = 0`（本文と同じく arcsin を経る場合分け） | `sine_zero` （本文から参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` へ移した） |
+| `Ising2D.cosine_zero`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimCosineZero.lean`） | `cos 0 = 1` | `cosine_zero` （本文から参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` へ移した） |
+| `Ising2D.sine_of_half_pi_is_one`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimSineOfHalfPiIsOne.lean`） | `sin(π/2) = 1`（本文と同じく `arcsin(1) = π/2` と `def_sin` の一意性を経る） | `sine_of_half_pi_is_one` （本文から参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` へ移した） |
+| `Ising2D.cosine_of_half_pi_is_zero`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimCosineOfHalfPiIsZero.lean`） | `cos(π/2) = 0` | `cosine_of_half_pi_is_zero` （本文から参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` へ移した） |
+| `Ising2D.cosine_at_most_one`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimCosineAtMostOne.lean`） | `cos v ≤ 1`（`−π/2 ≤ v ≤ π/2`） | `cosine_at_most_one` （本文から参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` へ移した） |
+| `Ising2D.argument_minus_sine_nonnegative`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimArgumentMinusSineNonnegative.lean`） | `t − sin t ≥ 0`（`0 ≤ t ≤ π/2`。本文の積分の鎖） | `argument_minus_sine_nonnegative` （本文から参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` へ移した） |
+| `Ising2D.cosine_quadratic_lower_bound`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimCosineQuadraticLowerBound.lean`） | `cos t ≥ 1 − t²/2`（`0 ≤ t ≤ π/2`。本文の積分の鎖） | `cosine_quadratic_lower_bound` （本文から参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` へ移した） |
+| `Ising2D.sine_cubic_lower_bound`（`MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimSineCubicLowerBound.lean`） | `sin t ≥ t − t³/6`（`0 ≤ t ≤ π/2`。本文の積分の鎖） | `sine_cubic_lower_bound` （本文から参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` へ移した） |
 
 ### 1.6 `MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimClosedFormLogIntegral.lean`（ラベル `closed_form_log_integral`・`arcsinh_two_sided_log_bounds`・`log_integral_two_sided_bounds`・`three_halves_power_integral_bound`）
 

@@ -317,7 +317,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         "; both are quantities determined by limits. Moreover, the values of the absolute values in the proof lie in ",
         math(String.raw`\mathbb{R}_{\ge 0}`),
         " (",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         "), and convergence of sequences in ",
         math(String.raw`\mathbb{C}`),
         " is convergence of sequences of real numbers. For these reasons (limits), we escape to ",
@@ -519,7 +519,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
 &= |0|
    \quad (\because \blkref{complex_minus_zero_is_self}\ (z \to 0_{\mathbb{C}})) \\
 &= 0
-   \quad (\because \blkref{abs_basic_properties}\text{ (3)}) \\
+   \quad (\because \blkref{abs_basic_properties}\text{ (2)}) \\
 &\to 0 \quad (N \to \infty)
    \quad (\because \text{a sequence of real numbers each of whose terms is } 0 \text{ })
 \end{aligned}`,

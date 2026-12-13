@@ -68,8 +68,8 @@ export default defineNotes([
     targets: ["relation_of_gamma_2_nonzero_general_theta"],
     title: { text: "一般角度の式の番号" },
     body: [paragraph([
-      "(3)〜(5) の番号は ", ref("relation_of_gamma_2_theta_tilde"),
-      " の番号に合わせた。",
+      "番号は (1) から振った。(1) の |γ_2(θ)| > 0 は ", ref("relation_of_gamma_2_theta_tilde"),
+      " の (3) にあたる。",
     ])],
   },
   {
@@ -107,7 +107,7 @@ export default defineNotes([
         math(String.raw`\gamma_2(\theta) \neq 0_{\mathbb C}`),
         " なら ",
         ref("abs_basic_properties"),
-        " (3) より ",
+        " (2) より ",
         math(String.raw`|\gamma_2(\theta)| > 0`),
         " なので、",
         ref("relation_of_gamma_2_general_theta"),

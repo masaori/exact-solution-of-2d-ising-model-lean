@@ -67,64 +67,392 @@ export default defineBlocks([
       displayMath(
         String.raw`\sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(\frac{2\pi i j k}{M_{\mathrm{col}}}\right) = M_{\mathrm{col}}\,\delta^{(M_{\mathrm{col}})}_{(k,0)}`,
       ),
+      paragraph([
+        "この式は像の記号を省いて書いている。和の変数 ",
+        math(String.raw`j`),
+        " は ",
+        math(String.raw`1`),
+        " から ",
+        math(String.raw`M_{\mathrm{col}}`),
+        " までの自然数を走る。",
+        ref("def_theta_tilde"),
+        " の自然数を整数へ送る標準包含を ",
+        math(String.raw`\iota_{\mathbb N\to\mathbb Z}`),
+        "、",
+        ref("inclusion_zz_to_rr"),
+        " の包含を ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}`),
+        "、",
+        ref("inclusion_rr_to_cc"),
+        " の像を ",
+        math(String.raw`r_{\mathbb C}`),
+        "（",
+        math(String.raw`r\in\mathbb R`),
+        "）として、",
+        math(String.raw`j_{\mathbb Z} := \iota_{\mathbb N\to\mathbb Z}(j)`),
+        "、",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb Z} := \iota_{\mathbb N\to\mathbb Z}(M_{\mathrm{col}})`),
+        "、",
+        math(String.raw`j_{\mathbb R} := \iota_{\mathbb Z\to\mathbb R}(j_{\mathbb Z})`),
+        "、",
+        math(String.raw`k_{\mathbb R} := \iota_{\mathbb Z\to\mathbb R}(k)`),
+        "、",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb R} := \iota_{\mathbb Z\to\mathbb R}((M_{\mathrm{col}})_{\mathbb Z})`),
+        "、",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb C} := ((M_{\mathrm{col}})_{\mathbb R})_{\mathbb C}`),
+        " と書くと、左辺の項は ",
+        math(String.raw`\exp\bigl(i\,(2\pi j_{\mathbb R}k_{\mathbb R}/(M_{\mathrm{col}})_{\mathbb R})_{\mathbb C}\bigr)`),
+        "、右辺は ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb C}\,\delta^{(M_{\mathrm{col}})}_{(k,0)}`),
+        " を表す。",
+        math(String.raw`\pi\in\mathbb R`),
+        " は ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の円周率、",
+        math(String.raw`2\in\mathbb R`),
+        " は ",
+        ref("def_real_two"),
+        " で定めた実数、",
+        math(String.raw`i`),
+        " は ",
+        ref("def_imaginary_unit"),
+        " の虚数単位、",
+        math(String.raw`\exp`),
+        " は ",
+        ref("def_scalar_exp"),
+        " の複素数の exp、",
+        math(String.raw`\delta^{(M_{\mathrm{col}})}_{(k,0)}\in\mathbb C`),
+        " は ",
+        ref("def_delta_M"),
+        " の値、右辺の積と左辺の和は ",
+        math(String.raw`\mathbb C`),
+        " のものである。",
+      ]),
     ],
     proof: [
       paragraph([
+        "準備。",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb Z} \in \mathbb{Z}_{\geq 1}`),
+        " なので、",
+        ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
+        " より ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb R} \geq 1_{\mathbb R} > 0_{\mathbb R}`),
+        "、したがって ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb R} \neq 0_{\mathbb R}`),
+        " である。分数 ",
+        math(String.raw`y/z`),
+        " は ",
+        ref("def_real_quotient"),
+        " の ",
+        math(String.raw`y\,z^{-1}`),
+        " である。",
         math(String.raw`k \equiv 0 \pmod{M_{\mathrm{col}}}`),
         " であるか否かで場合を分ける。",
       ]),
       paragraph([
         math(String.raw`(a)\; k \equiv 0 \pmod{M_{\mathrm{col}}}`),
         " のとき。",
-        math(String.raw`k = lM_{\mathrm{col}}`),
+        math(String.raw`k = l\,(M_{\mathrm{col}})_{\mathbb Z}`),
         " を満たす ",
         math(String.raw`l \in \mathbb{Z}`),
-        " を 1 つ取る。",
+        " を 1 つ取り、",
+        math(String.raw`l_{\mathbb R} := \iota_{\mathbb Z\to\mathbb R}(l)`),
+        " と書く。各 ",
+        math(String.raw`j`),
+        " について、指数の中の実数は",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-\sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(\frac{2\pi i j k}{M_{\mathrm{col}}}\right)
-&= \sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(\frac{2\pi i j \cdot lM_{\mathrm{col}}}{M_{\mathrm{col}}}\right)
-&&(\because\ k = lM_{\mathrm{col}}) \\
-&= \sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(2\pi i\, l j\right)
-&&(\because\ M_{\mathrm{col}}\geq1\ \text{より}\ M_{\mathrm{col}}\neq0\ \text{なので約分した}) \\
-&= \sum_{j=1}^{M_{\mathrm{col}}} \left(\cos 2\pi l j + i \sin 2\pi l j\right)
-&&(\because\ \text{オイラーの公式、}\blkref{euler_formula_cos_sin}) \\
-&= \sum_{j=1}^{M_{\mathrm{col}}} \left(1 + i \cdot 0\right)
-&&(\because\ lj \in \mathbb{Z}\ \text{なので}\ \cos 2\pi lj = 1,\ \sin 2\pi lj = 0) \\
-&= \sum_{j=1}^{M_{\mathrm{col}}} 1
-&&(\because\ 1 + i \cdot 0 = 1) \\
-&= M_{\mathrm{col}}
-&&(\because\ \text{項数が}\ M_{\mathrm{col}}\ \text{である}) \\
-&= M_{\mathrm{col}}\,\delta^{(M_{\mathrm{col}})}_{(k,0)}
-&&(\because\ k \equiv 0 \pmod{M_{\mathrm{col}}}\ \text{なので}\ \delta^{(M_{\mathrm{col}})}_{(k,0)} = 1\ \text{である、}\blkref{def_delta_M})
+\frac{2\pi j_{\mathbb R}k_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
+&= \frac{2\pi j_{\mathbb R}\,\iota_{\mathbb Z\to\mathbb R}\bigl(l\,(M_{\mathrm{col}})_{\mathbb Z}\bigr)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ k = l\,(M_{\mathrm{col}})_{\mathbb Z}\bigr) \\
+&= \frac{2\pi j_{\mathbb R}\bigl(l_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\bigr)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_product}\ (a \to l,\ b \to (M_{\mathrm{col}})_{\mathbb Z})\bigr) \\
+&= \Bigl(2\pi j_{\mathbb R}\bigl(l_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\bigr)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
+&&\bigl(\because\ \blkref{def_real_quotient}\bigr) \\
+&= \bigl(2\pi\,(l_{\mathbb R}j_{\mathbb R})\bigr)\bigl((M_{\mathrm{col}})_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}^{-1}\bigr)
+&&(\because\ \mathbb R\ \text{の積の結合律・交換律}) \\
+&= \bigl(2\pi\,(l_{\mathbb R}j_{\mathbb R})\bigr)\,1_{\mathbb R}
+&&\bigl(\because\ \blkref{def_real_quotient}\ \text{の乗法の逆元}\ ((M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R})\bigr) \\
+&= 2\pi\,(l_{\mathbb R}j_{\mathbb R})
+&&(\because\ 1_{\mathbb R}\ \text{は}\ \mathbb R\ \text{の乗法の単位元}) \\
+&= 2\pi\,\iota_{\mathbb Z\to\mathbb R}(l\,j_{\mathbb Z})
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_product}\ (a \to l,\ b \to j_{\mathbb Z})\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`,
+      ),
+      paragraph(["である。これを使って"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(i\left(\frac{2\pi j_{\mathbb R}k_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C}\right)
+&= \sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(i\bigl(2\pi\,\iota_{\mathbb Z\to\mathbb R}(l\,j_{\mathbb Z})\bigr)_{\mathbb C}\right)
+&&(\because\ \text{上の鎖を各項へ}) \\
+&= \sum_{j=1}^{M_{\mathrm{col}}} 1_{\mathbb C}
+&&\bigl(\because\ \blkref{exp_of_i_two_pi_integer_is_one}\ (n \to l\,j_{\mathbb Z})\ \text{を各項へ}\bigr) \\
+&= \sum_{j=1}^{M_{\mathrm{col}}} (1_{\mathbb R})_{\mathbb C}
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{の略記}\ 1_{\mathbb C} = (1_{\mathbb R})_{\mathbb C}\bigr) \\
+&= \sum_{j'=1}^{(M_{\mathrm{col}})_{\mathbb Z}} (1_{\mathbb R})_{\mathbb C}
+&&\bigl(\because\ \text{和の添字を}\ j' := j_{\mathbb Z}\ \text{と付け替える。}\blkref{def_theta_tilde}\ \text{の}\ \iota_{\mathbb N\to\mathbb Z}\ \text{は単位元と和を保つので}\ j = 1, \dots, M_{\mathrm{col}}\ \text{を}\ j' = 1, \dots, (M_{\mathrm{col}})_{\mathbb Z}\ \text{へ順に送る}\bigr) \\
+&= \Bigl(\sum_{j'=1}^{(M_{\mathrm{col}})_{\mathbb Z}} 1_{\mathbb R}\Bigr)_{\mathbb C}
+&&\bigl(\because\ \blkref{real_inclusion_preserves_finite_sum}\ (m \to (M_{\mathrm{col}})_{\mathbb Z},\ j \to j',\ r_{j'} \to 1_{\mathbb R})\bigr) \\
+&= \bigl((M_{\mathrm{col}})_{\mathbb R}\,1_{\mathbb R}\bigr)_{\mathbb C}
+&&\bigl(\because\ \blkref{finite_sum_of_constant_real_number}\ (m \to (M_{\mathrm{col}})_{\mathbb Z},\ r \to 1_{\mathbb R})\bigr) \\
+&= \bigl((M_{\mathrm{col}})_{\mathbb R}\bigr)_{\mathbb C}
+&&(\because\ 1_{\mathbb R}\ \text{は}\ \mathbb R\ \text{の乗法の単位元}) \\
+&= (M_{\mathrm{col}})_{\mathbb C}\,1_{\mathbb C}
+&&\bigl(\because\ 1_{\mathbb C}\ \text{は}\ \mathbb C\ \text{の積の単位元}\ (\blkref{complex_numbers_form_a_field})\ \text{を右辺から左辺へ}\bigr) \\
+&= (M_{\mathrm{col}})_{\mathbb C}\,\delta^{(M_{\mathrm{col}})}_{(k,0)}
+&&(\because\ k \equiv 0 \pmod{M_{\mathrm{col}}}\ \text{なので}\ \delta^{(M_{\mathrm{col}})}_{(k,0)} = 1_{\mathbb C}\ \text{である、}\blkref{def_delta_M})
 \end{aligned}`,
       ),
       paragraph([
         math(String.raw`(b)\; k \not\equiv 0 \pmod{M_{\mathrm{col}}}`),
         " のとき。",
-        math(String.raw`r := \exp\!\left(\frac{2\pi i k}{M_{\mathrm{col}}}\right) \in \mathbb{C}`),
-        " と置く。",
-        math(String.raw`k \not\equiv 0 \pmod{M_{\mathrm{col}}}`),
-        " なので ",
-        math(String.raw`r \neq 1`),
-        " である。",
+        math(String.raw`x := 2\pi k_{\mathbb R}/(M_{\mathrm{col}})_{\mathbb R} \in \mathbb{R}`),
+        "、",
+        math(String.raw`r := \exp(i\,x_{\mathbb C}) \in \mathbb{C}`),
+        " と置く。第一に、",
+        math(String.raw`j`),
+        " ごとの項を ",
+        math(String.raw`r`),
+        " の冪（",
+        ref("def_power_of_complex_number"),
+        "）で書く。",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-\sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(\frac{2\pi i j k}{M_{\mathrm{col}}}\right)
-&= \sum_{j=1}^{M_{\mathrm{col}}} r^{\,j}
-&&(\because\ r\ \text{の定義と}\ \exp(a)^{j} = \exp(ja)) \\
-&= r \cdot \frac{1 - r^{M_{\mathrm{col}}}}{1 - r}
-&&(\because\ \text{等比数列の和の公式（}r \neq 1\text{）}) \\
-&= r \cdot \frac{1 - \exp\!\left(2\pi i k\right)}{1 - r}
-&&(\because\ r^{M_{\mathrm{col}}} = \exp\!\left(2\pi i k\right)) \\
-&= r \cdot \frac{1 - 1}{1 - r}
-&&(\because\ k \in \mathbb{Z}\ \text{なので}\ \exp(2\pi i k) = 1) \\
-&= 0
-&&(\because\ 1 - 1 = 0\ \text{であり、分子が}\ 0\ \text{の分数は}\ 0\ \text{である（}1 - r \neq 0\text{）}) \\
-&= M_{\mathrm{col}}\,\delta^{(M_{\mathrm{col}})}_{(k,0)}
-&&(\because\ k \not\equiv 0 \pmod{M_{\mathrm{col}}}\ \text{なので}\ \delta^{(M_{\mathrm{col}})}_{(k,0)} = 0\ \text{である、}\blkref{def_delta_M})
+j_{\mathbb R}\,x
+&= j_{\mathbb R}\bigl((2\pi k_{\mathbb R})(M_{\mathrm{col}})_{\mathbb R}^{-1}\bigr)
+&&\bigl(\because\ x\ \text{の定義と}\ \blkref{def_real_quotient}\bigr) \\
+&= (2\pi j_{\mathbb R}k_{\mathbb R})(M_{\mathrm{col}})_{\mathbb R}^{-1}
+&&(\because\ \mathbb R\ \text{の積の結合律・交換律}) \\
+&= \frac{2\pi j_{\mathbb R}k_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{def_real_quotient}\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+\exp\!\left(i\left(\frac{2\pi j_{\mathbb R}k_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C}\right)
+&= \exp\bigl(i\,(j_{\mathbb R}\,x)_{\mathbb C}\bigr)
+&&(\because\ \text{直前の鎖}) \\
+&= \exp\bigl(i\,\bigl((j_{\mathbb R})_{\mathbb C}\,x_{\mathbb C}\bigr)\bigr)
+&&\bigl(\because\ \blkref{real_inclusion_preserves_product}\ (a \to j_{\mathbb R},\ b \to x)\ \text{を右辺から左辺へ}\bigr) \\
+&= \exp\bigl((j_{\mathbb R})_{\mathbb C}\,(i\,x_{\mathbb C})\bigr)
+&&\bigl(\because\ \mathbb C\ \text{の積の結合律・交換律}\ (\blkref{complex_numbers_form_a_field})\bigr) \\
+&= \exp(i\,x_{\mathbb C})^{\,j_{\mathbb Z}}
+&&\bigl(\because\ \blkref{complex_exp_of_natural_number_multiple_is_power}\ (n \to j_{\mathbb Z},\ z \to i\,x_{\mathbb C})\bigr) \\
+&= r^{\,j_{\mathbb Z}}
+&&(\because\ r\ \text{の定義})
+\end{aligned}`,
+      ),
+      paragraph([
+        "第二に、",
+        math(String.raw`r^{(M_{\mathrm{col}})_{\mathbb Z}} = 1_{\mathbb C}`),
+        " を示す。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(M_{\mathrm{col}})_{\mathbb R}\,x
+&= (M_{\mathrm{col}})_{\mathbb R}\bigl((2\pi k_{\mathbb R})(M_{\mathrm{col}})_{\mathbb R}^{-1}\bigr)
+&&\bigl(\because\ x\ \text{の定義と}\ \blkref{def_real_quotient}\bigr) \\
+&= (2\pi k_{\mathbb R})\bigl((M_{\mathrm{col}})_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}^{-1}\bigr)
+&&(\because\ \mathbb R\ \text{の積の結合律・交換律}) \\
+&= (2\pi k_{\mathbb R})\,1_{\mathbb R}
+&&\bigl(\because\ \blkref{def_real_quotient}\ \text{の乗法の逆元}\ ((M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R})\bigr) \\
+&= 2\pi k_{\mathbb R}
+&&(\because\ 1_{\mathbb R}\ \text{は}\ \mathbb R\ \text{の乗法の単位元})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+r^{(M_{\mathrm{col}})_{\mathbb Z}}
+&= \exp(i\,x_{\mathbb C})^{(M_{\mathrm{col}})_{\mathbb Z}}
+&&(\because\ r\ \text{の定義}) \\
+&= \exp\bigl(((M_{\mathrm{col}})_{\mathbb R})_{\mathbb C}\,(i\,x_{\mathbb C})\bigr)
+&&\bigl(\because\ \blkref{complex_exp_of_natural_number_multiple_is_power}\ (n \to (M_{\mathrm{col}})_{\mathbb Z},\ z \to i\,x_{\mathbb C})\ \text{を右辺から左辺へ}\bigr) \\
+&= \exp\bigl(i\,\bigl(((M_{\mathrm{col}})_{\mathbb R})_{\mathbb C}\,x_{\mathbb C}\bigr)\bigr)
+&&\bigl(\because\ \mathbb C\ \text{の積の結合律・交換律}\ (\blkref{complex_numbers_form_a_field})\bigr) \\
+&= \exp\bigl(i\,((M_{\mathrm{col}})_{\mathbb R}\,x)_{\mathbb C}\bigr)
+&&\bigl(\because\ \blkref{real_inclusion_preserves_product}\ (a \to (M_{\mathrm{col}})_{\mathbb R},\ b \to x)\bigr) \\
+&= \exp\bigl(i\,(2\pi k_{\mathbb R})_{\mathbb C}\bigr)
+&&(\because\ \text{直前の鎖}) \\
+&= 1_{\mathbb C}
+&&\bigl(\because\ \blkref{exp_of_i_two_pi_integer_is_one}\ (n \to k)\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "第三に、",
+        math(String.raw`r \neq 1_{\mathbb C}`),
+        " を背理法で示す。",
+        math(String.raw`r = 1_{\mathbb C}`),
+        " と仮定する。",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の Euler の公式と ",
+        ref("inclusion_rr_to_cc"),
+        "・",
+        ref("def_imaginary_unit"),
+        "・",
+        ref("definition_of_cc"),
+        " の積と和により",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(1_{\mathbb R},\ 0_{\mathbb R})
+&= 1_{\mathbb C}
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\bigr) \\
+&= r
+&&(\because\ \text{仮定}) \\
+&= \exp(i\,x_{\mathbb C})
+&&(\because\ r\ \text{の定義}) \\
+&= (\cos x)_{\mathbb C} + i\,(\sin x)_{\mathbb C}
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{の Euler の公式}\ (\theta \to x)\bigr) \\
+&= (\cos x,\ 0_{\mathbb R}) + (0_{\mathbb R},\ 1_{\mathbb R})(\sin x,\ 0_{\mathbb R})
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{を 2 箇所へ、}\blkref{def_imaginary_unit}\bigr) \\
+&= (\cos x,\ 0_{\mathbb R}) + \bigl(0_{\mathbb R}\sin x - 1_{\mathbb R}0_{\mathbb R},\ 0_{\mathbb R}0_{\mathbb R} + 1_{\mathbb R}\sin x\bigr)
+&&\bigl(\because\ \blkref{definition_of_cc}\ \text{の積}\bigr) \\
+&= \bigl(\cos x + (0_{\mathbb R}\sin x - 1_{\mathbb R}0_{\mathbb R}),\ 0_{\mathbb R} + (0_{\mathbb R}0_{\mathbb R} + 1_{\mathbb R}\sin x)\bigr)
+&&\bigl(\because\ \blkref{definition_of_cc}\ \text{の和}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "であり、",
+        ref("definition_of_cc"),
+        " の台集合 ",
+        math(String.raw`\mathbf{C} = \mathbf{R}^2`),
+        " の元が等しいことは成分ごとに等しいことなので、第 1 成分を比べて",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\cos x
+&= \cos x + 0_{\mathbb R}
+&&(\because\ 0_{\mathbb R}\ \text{は}\ \mathbb R\ \text{の加法の単位元}\ (\blkref{set_and_algebra_notation})\ \text{を右辺から左辺へ}) \\
+&= \cos x + (0_{\mathbb R} - 0_{\mathbb R})
+&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to 0_{\mathbb R})\ \text{を右辺から左辺へ}\bigr) \\
+&= \cos x + (0_{\mathbb R} - 1_{\mathbb R}0_{\mathbb R})
+&&\bigl(\because\ \blkref{real_times_zero_is_zero}\ (x \to 1_{\mathbb R})\ \text{を右辺から左辺へ}\bigr) \\
+&= \cos x + (0_{\mathbb R}\sin x - 1_{\mathbb R}0_{\mathbb R})
+&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to \sin x)\ \text{を右辺から左辺へ}\bigr) \\
+&= 1_{\mathbb R}
+&&(\because\ \text{直前の鎖の第 1 成分})
+\end{aligned}`,
+      ),
+      paragraph([
+        "を得る。",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の余弦が 1 になる点（",
+        math(String.raw`\theta \to x`),
+        "）より、",
+        math(String.raw`x = 2\pi\,m_{\mathbb R}`),
+        " となる ",
+        math(String.raw`m \in \mathbb{Z}`),
+        " がある（",
+        math(String.raw`m_{\mathbb R} := \iota_{\mathbb Z\to\mathbb R}(m)`),
+        "）。すると",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+2\pi k_{\mathbb R}
+&= (M_{\mathrm{col}})_{\mathbb R}\,x
+&&(\because\ \text{第二の実数の鎖を右辺から左辺へ}) \\
+&= (M_{\mathrm{col}})_{\mathbb R}\,(2\pi\,m_{\mathbb R})
+&&(\because\ x = 2\pi\,m_{\mathbb R}) \\
+&= 2\pi\,\bigl(m_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\bigr)
+&&(\because\ \mathbb R\ \text{の積の結合律・交換律}) \\
+&= 2\pi\,\iota_{\mathbb Z\to\mathbb R}\bigl(m\,(M_{\mathrm{col}})_{\mathbb Z}\bigr)
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_product}\ (a \to m,\ b \to (M_{\mathrm{col}})_{\mathbb Z})\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "であり、",
+        ref("pi_is_positive"),
+        " の ",
+        math(String.raw`0 < \pi`),
+        " と、",
+        ref("def_real_two"),
+        " の ",
+        math(String.raw`2 = 1 + 1`),
+        " および ",
+        ref("set_and_algebra_notation"),
+        " の順序体 ",
+        math(String.raw`\mathbb R`),
+        " の ",
+        math(String.raw`0 < 1`),
+        " から従う ",
+        math(String.raw`0 < 2`),
+        " より ",
+        math(String.raw`0 < 2\pi`),
+        "、したがって ",
+        math(String.raw`2\pi \neq 0`),
+        " なので、両辺に ",
+        math(String.raw`(2\pi)^{-1}`),
+        " を掛けて ",
+        math(String.raw`k_{\mathbb R} = \iota_{\mathbb Z\to\mathbb R}(m\,(M_{\mathrm{col}})_{\mathbb Z})`),
+        " である。",
+        math(String.raw`a := k - m\,(M_{\mathrm{col}})_{\mathbb Z} \in \mathbb{Z}`),
+        " と置くと、",
+        ref("inclusion_zz_to_rr_preserves_difference"),
+        " より ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}(a) = k_{\mathbb R} - \iota_{\mathbb Z\to\mathbb R}(m\,(M_{\mathrm{col}})_{\mathbb Z}) = 0_{\mathbb R}`),
+        " である。",
+        math(String.raw`a \geq 1`),
+        " なら ",
+        ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
+        " より ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}(a) \geq 1_{\mathbb R} > 0_{\mathbb R}`),
+        " となり矛盾する。",
+        math(String.raw`a \leq -1`),
+        " なら ",
+        math(String.raw`0 - a \geq 1`),
+        " なので、同じ主張より ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}(0 - a) \geq 1_{\mathbb R}`),
+        " であるが、",
+        ref("inclusion_zz_to_rr_preserves_difference"),
+        " と ",
+        ref("inclusion_zz_to_rr"),
+        " の ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}) = 0_{\mathbb R}`),
+        " より ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}(0 - a) = 0_{\mathbb R} - 0_{\mathbb R} = 0_{\mathbb R}`),
+        "（",
+        ref("real_minus_zero_is_self"),
+        "）となり矛盾する。よって ",
+        math(String.raw`a = 0`),
+        "、すなわち ",
+        math(String.raw`k = m\,(M_{\mathrm{col}})_{\mathbb Z}`),
+        " であり、",
+        math(String.raw`k \not\equiv 0 \pmod{M_{\mathrm{col}}}`),
+        " に反する。ゆえに ",
+        math(String.raw`r \neq 1_{\mathbb C}`),
+        " であり、",
+        ref("finite_geometric_sum_in_cc"),
+        " より ",
+        math(String.raw`1_{\mathbb C} - r \in \mathbb{C}^{\times}`),
+        " である。以上を使って",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(i\left(\frac{2\pi j_{\mathbb R}k_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C}\right)
+&= \sum_{j=1}^{M_{\mathrm{col}}} r^{\,j_{\mathbb Z}}
+&&(\because\ \text{第一の鎖を各項へ}) \\
+&= \sum_{j'=1}^{(M_{\mathrm{col}})_{\mathbb Z}} r^{\,j'}
+&&\bigl(\because\ \text{和の添字を}\ j' := j_{\mathbb Z}\ \text{と付け替える。}\blkref{def_theta_tilde}\ \text{の}\ \iota_{\mathbb N\to\mathbb Z}\ \text{は単位元と和を保つので}\ j = 1, \dots, M_{\mathrm{col}}\ \text{を}\ j' = 1, \dots, (M_{\mathrm{col}})_{\mathbb Z}\ \text{へ順に送る}\bigr) \\
+&= \frac{r\,\bigl(1_{\mathbb C} - r^{(M_{\mathrm{col}})_{\mathbb Z}}\bigr)}{1_{\mathbb C} - r}
+&&\bigl(\because\ \blkref{finite_geometric_sum_in_cc}\ (n \to (M_{\mathrm{col}})_{\mathbb Z},\ j \to j'\text{。第三の}\ r \neq 1_{\mathbb C})\bigr) \\
+&= \frac{r\,(1_{\mathbb C} - 1_{\mathbb C})}{1_{\mathbb C} - r}
+&&(\because\ \text{第二の}\ r^{(M_{\mathrm{col}})_{\mathbb Z}} = 1_{\mathbb C}) \\
+&= \frac{r\,\bigl(1_{\mathbb C} + (-1_{\mathbb C})\bigr)}{1_{\mathbb C} - r}
+&&\bigl(\because\ \blkref{def_complex_difference}\bigr) \\
+&= \frac{r\,0_{\mathbb C}}{1_{\mathbb C} - r}
+&&\bigl(\because\ \mathbb C\ \text{の加法の逆元}\ (\blkref{complex_numbers_form_a_field})\bigr) \\
+&= \frac{0_{\mathbb C}}{1_{\mathbb C} - r}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z \to r)\bigr) \\
+&= 0_{\mathbb C}\,(1_{\mathbb C} - r)^{-1}
+&&\bigl(\because\ \blkref{def_complex_quotient}\ (z \to 0_{\mathbb C},\ w \to 1_{\mathbb C} - r)\bigr) \\
+&= 0_{\mathbb C}
+&&\bigl(\because\ \blkref{complex_zero_times_is_zero}\ (z \to (1_{\mathbb C} - r)^{-1})\bigr) \\
+&= (M_{\mathrm{col}})_{\mathbb C}\,0_{\mathbb C}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z \to (M_{\mathrm{col}})_{\mathbb C})\ \text{を右辺から左辺へ}\bigr) \\
+&= (M_{\mathrm{col}})_{\mathbb C}\,\delta^{(M_{\mathrm{col}})}_{(k,0)}
+&&(\because\ k \not\equiv 0 \pmod{M_{\mathrm{col}}}\ \text{なので}\ \delta^{(M_{\mathrm{col}})}_{(k,0)} = 0_{\mathbb C}\ \text{である、}\blkref{def_delta_M})
 \end{aligned}`,
       ),
     ],
@@ -132,6 +460,9 @@ export default defineBlocks([
       status: "converted",
       notes: [
         "2026-09-20: M を正の自然数として明記し、約分に使う M≠0 の根拠を補った。Lean の M : ℕ, hM : M ≠ 0 および SageMath の M = 1,...,12 という検査範囲に仮定を同期した。主張の数学的内容は変えていない。",
+        "2026-12-13: 代表の指示（実数の cos・sin・π は real_cos_sin_and_pi_used_without_proof の性質を持ち込み、複素数の exp の性質は代数的に導く）で証明を組み直した。像の記号の読みを主張に書いた（式は不変）。(a) は cos 2πlj = 1・sin 2πlj = 0 の行を exp_of_i_two_pi_integer_is_one に、(b) は r ≠ 1 を Euler の公式の第 1 成分と余弦が 1 になる点からの背理法に、r^j = exp(…) を complex_exp_of_natural_number_multiple_is_power に、等比数列の和を finite_geometric_sum_in_cc に、r^M = 1 を exp_of_i_two_pi_integer_is_one に替えた。",
+        "2026-12-13: 主張の像の記号の読みに、π が real_cos_sin_and_pi_used_without_proof の円周率、2 が def_real_two の実数であること、ι_{ℕ→ℤ} が def_theta_tilde の標準包含であることを書いた。(b) の finite_geometric_sum_in_cc を引く前に、自然数の添字 j を整数の添字 j' := j_ℤ（1 から (M_col)_ℤ まで）へ付け替える行を足した。",
+        "2026-12-13: (a) の鎖でも、real_inclusion_preserves_finite_sum（m → (M_col)_ℤ）を引く前に、自然数の添字 j を整数の添字 j' := j_ℤ（1 から (M_col)_ℤ まで）へ付け替える行を (b) と同じく足した。",
       ],
     },
   },
@@ -1580,8 +1911,6 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
         " の積、",
         math(String.raw`-i\theta`),
         " は ",
-        ref("euler_formula_cos_sin"),
-        " の読みのとおり ",
         ref("multiply_by_minus_one"),
         " の ",
         math(String.raw`-(i\theta)`),
@@ -1637,19 +1966,11 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
         math(String.raw`\mathbb{R}`),
         " に取るのは、成分の ",
         math(String.raw`\cos\theta, \sin\theta`),
-        " が実数の引数を取る ",
-        ref("def_cos"),
-        "・",
-        ref("def_sin"),
-        " の値だからである（",
-        ref("def_cos"),
-        "・",
-        ref("def_sin"),
-        " はいま ",
-        math(String.raw`[-\pi/2, \pi/2]`),
-        " の上だけで定めてあり、全実数の引数への拡張が未整備であることは ",
-        ref("euler_formula_cos_sin"),
-        " の冒頭のとおりである）。",
+        " が ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の ",
+        math(String.raw`\cos, \sin : \mathbb{R} \to \mathbb{R}`),
+        " の値だからである。",
       ]),
     ],
     conversion: {
@@ -1662,6 +1983,7 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
           "factorization_of_A_theta_general の証明は (1,1)・(2,2) 成分を ℂ の式として読んでおり、この定義の読みに合わせる作業が残っている。行列の式は変えていない。",
         "2026-11-10（Lean の通しの証明）: (1,1)・(2,2) 成分の実数の積と差の括り方、(1,2)・(2,1) 成分の第四の因子の括り方と、その差・和・積・exp の出典（def_complex_difference・definition_of_cc・def_scalar_exp の係数を ℂ としたもの）を定義に書いた。行列の式は変えていない。",
         "2026-11-10（Lean の通しの証明のゴールラインの確認）: (1,1)・(2,2) 成分の実数の差の出典を、新しく足した def_real_difference にした。",
+        "2026-12-13: 実数の cos・sin を定義せずに用いる real_cos_sin_and_pi_used_without_proof にしたので、cos θ・sin θ の出典を def_cos・def_sin（[-π/2, π/2] の上だけの定義と未整備の注記）から real_cos_sin_and_pi_used_without_proof の cos, sin : ℝ → ℝ に替え、-iθ の読みから euler_formula_cos_sin の参照を外した（multiply_by_minus_one の -(iθ) だけで定まる）。行列の式は変えていない。",
       ],
     },
   },
@@ -1810,7 +2132,9 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
       ]),
       paragraph([
         math(String.raw`\pi\in\mathbb R`),
-        " を円周率とする。",
+        " を ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の円周率とし、",
         math(String.raw`\mu \in \mathbb{Z}`),
         " について",
       ]),
@@ -1827,6 +2151,7 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
       status: "added",
       notes: [
         "2026-12-06（代表の承認）: 原文（Typst）に対応ブロックは無い。主張 antiperiodic_exp_sum の前置きが、整数・実数・複素数への像の略記、(M_col)_N、(M_col)_R ≠ 0_R と θ~_μ の定義を持ち、定義と主張の二つを一つのブロックに含んでいたので、前置きと θ~_μ の定義をこのブロックへ分けた。式は不変。",
+        "2026-12-13: π を「円周率」とだけ書いていたので、def_theta_integer_momentum と同じく real_cos_sin_and_pi_used_without_proof の円周率と書いた。",
       ],
     },
   },
@@ -2334,9 +2659,15 @@ k
         ref("def_jordan_wigner_Z_matrices"),
         " から ",
         math(String.raw`Z_{j_{\mathbb Z}}\in\mathrm{Mat}(2^{(M_{\mathrm{col}})_{\mathbb N}},\mathbb C)`),
-        " である。複素指数の定義と所属は現行本文では未整備なので、以下では ",
+        " である。",
+        math(String.raw`\exp`),
+        " は ",
+        ref("def_scalar_exp"),
+        " の複素数の exp ",
+        math(String.raw`\exp:\mathbb C\to\mathbb C`),
+        " なので、",
         math(String.raw`\exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})\in\mathbb C`),
-        " を仮定する。指数の ",
+        " である。指数の ",
         math(String.raw`-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}`),
         " は、",
         math(String.raw`-i := (-1_{\mathbb C})\,i`),
@@ -2360,6 +2691,7 @@ k
         "旧複合ブロックから、半整数運動量で Fourier 変換した Z 行列の定義だけを分離した。旧複合ラベルは性質の残余ブロックに残し、本定義には新しいラベル def_half_integer_checkZ を割り当てた。",
         "hat Z との係数の比較は意味上の前提ではないため、依存辺には含めていない。複素指数の先行定義と所属証明は現行本文に無く、その所属を仮定した条件付きの定義である。",
         "2026-11-09（Lean の通しの証明）: 指数の -i(j_Rθ̃_μ)_C の読みが書かれていなかった。これを開いて使う anticommutator_of_check_psi・conjugate_index_of_check_Z_Y の読みと同じ (-i)(j_Rθ̃_μ)_C であることを書いた。定義の中身は変えていない。",
+        "2026-12-13: 「複素指数の定義と所属は現行本文では未整備なので exp(-i(j_Rθ̃_μ)_ℂ) ∈ ℂ を仮定する」を、exp が def_scalar_exp の複素数の exp : ℂ → ℂ なので exp(-i(j_Rθ̃_μ)_ℂ) ∈ ℂ である、に替えた。定義の式は変えていない。",
       ],
     },
   },
@@ -2403,9 +2735,15 @@ k
         ref("def_jordan_wigner_Y_matrices"),
         " から ",
         math(String.raw`Y_{j_{\mathbb Z}}\in\mathrm{Mat}(2^{(M_{\mathrm{col}})_{\mathbb N}},\mathbb C)`),
-        " である。複素指数の定義と所属は現行本文では未整備なので、以下では ",
+        " である。",
+        math(String.raw`\exp`),
+        " は ",
+        ref("def_scalar_exp"),
+        " の複素数の exp ",
+        math(String.raw`\exp:\mathbb C\to\mathbb C`),
+        " なので、",
         math(String.raw`\exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})\in\mathbb C`),
-        " を仮定する。指数の ",
+        " である。指数の ",
         math(String.raw`-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}`),
         " は、",
         math(String.raw`-i := (-1_{\mathbb C})\,i`),
@@ -2429,6 +2767,7 @@ k
         "旧複合ブロックから、半整数運動量で Fourier 変換した Y 行列の定義だけを分離した。旧複合ラベルは性質の残余ブロックに残し、本定義には新しいラベル def_half_integer_checkY を割り当てた。",
         "複素指数の先行定義と所属証明は現行本文に無く、その所属を仮定した条件付きの定義である。",
         "2026-11-09（Lean の通しの証明）: 指数の -i(j_Rθ̃_μ)_C の読みが書かれていなかった。これを開いて使う anticommutator_of_check_psi・conjugate_index_of_check_Z_Y の読みと同じ (-i)(j_Rθ̃_μ)_C であることを書いた。定義の中身は変えていない。",
+        "2026-12-13: 「複素指数の定義と所属は現行本文では未整備なので exp(-i(j_Rθ̃_μ)_ℂ) ∈ ℂ を仮定する」を、exp が def_scalar_exp の複素数の exp : ℂ → ℂ なので exp(-i(j_Rθ̃_μ)_ℂ) ∈ ℂ である、に替えた。定義の式は変えていない。",
       ],
     },
   },
@@ -2473,31 +2812,7 @@ k
         " の係数と同じ読み）。このとき",
       ]),
       displayMath(String.raw`\exp(-i((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}) = -1_{\mathbb C}`),
-      paragraph([
-        "が成り立つ。証明は全実数上の ",
-        math(String.raw`\cos,\sin`),
-        " の性質（",
-        math(String.raw`2\pi`),
-        " 周期性、",
-        math(String.raw`\cos\pi=-1_{\mathbb R}`),
-        "、",
-        math(String.raw`\sin\pi=0_{\mathbb R}`),
-        "）と、",
-        ref("cos_of_negated_real"),
-        "・",
-        ref("sin_of_negated_real"),
-        "（これらも全実数上の ",
-        math(String.raw`\cos,\sin`),
-        " に依る）を使う。",
-        ref("def_sin"),
-        "・",
-        ref("def_cos"),
-        " は ",
-        math(String.raw`[-\pi/2,\pi/2]`),
-        " 上でしか定めておらず、全実数への拡張は ",
-        ref("euler_formula_cos_sin"),
-        " の前置きのとおり未整備なので、この主張はその拡張を前提とする。",
-      ]),
+      paragraph(["が成り立つ。"]),
     ],
     proof: [
       paragraph([
@@ -2520,9 +2835,29 @@ k
 &=2\pi\mu_{\mathbb R}-\pi\left(2\cdot\tfrac12\right)
 &&\bigl(\because\ \mathbb R\text{ の積の結合律}\bigr)\\
 &=2\pi\mu_{\mathbb R}-\pi
-&&\bigl(\because\ 2\cdot\tfrac12=1\bigr)\\
-&=-\pi+2\pi\mu_{\mathbb R}
-&&\bigl(\because\ \mathbb R\text{ の加法の交換律}\bigr)
+&&\bigl(\because\ 2\cdot\tfrac12=1\bigr)
+\end{aligned}`),
+      paragraph(["である。その符号反転は"]),
+      displayMath(String.raw`\begin{aligned}
+-\bigl((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu\bigr)
+&=-\bigl(2\pi\mu_{\mathbb R}-\pi\bigr)
+&&\bigl(\because\ \text{上の鎖}\bigr)\\
+&=-\bigl(2\pi\mu_{\mathbb R}+(-\pi)\bigr)
+&&\bigl(\because\ \blkref{def_real_difference}\ (y\to2\pi\mu_{\mathbb R},\ z\to\pi)\bigr)\\
+&=\bigl(-(2\pi\mu_{\mathbb R})\bigr)+\bigl(-(-\pi)\bigr)
+&&\bigl(\because\ \blkref{real_negation_of_sum_is_sum_of_negations}\ (x\to2\pi\mu_{\mathbb R},\ y\to-\pi)\bigr)\\
+&=\bigl(-(2\pi\mu_{\mathbb R})\bigr)+\pi
+&&\bigl(\because\ \blkref{real_double_negation}\ (a\to\pi)\bigr)\\
+&=2\pi(-\mu_{\mathbb R})+\pi
+&&\bigl(\because\ \blkref{real_times_negation_is_negation_of_product}\ (x\to2\pi,\ t\to\mu_{\mathbb R})\text{ を右辺から左辺へ}\bigr)\\
+&=2\pi\bigl(0_{\mathbb R}+(-\mu_{\mathbb R})\bigr)+\pi
+&&\bigl(\because\ 0_{\mathbb R}\text{ は }\mathbb R\text{ の加法の単位元}\ (\blkref{set_and_algebra_notation})\text{ を右辺から左辺へ}\bigr)\\
+&=2\pi\bigl(0_{\mathbb R}-\mu_{\mathbb R}\bigr)+\pi
+&&\bigl(\because\ \blkref{def_real_difference}\ (y\to0_{\mathbb R},\ z\to\mu_{\mathbb R})\text{ を右辺から左辺へ}\bigr)\\
+&=2\pi\bigl(\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z})-\iota_{\mathbb Z\to\mathbb R}(\mu)\bigr)+\pi
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr}\text{ の }\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}):=0_{\mathbb R}\text{ と }\blkref{def_theta_tilde}\text{ の }\mu_{\mathbb R}:=\iota_{\mathbb Z\to\mathbb R}(\mu)\bigr)\\
+&=2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu)+\pi
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a\to0_{\mathbb Z},\ b\to\mu)\text{ を右辺から左辺へ}\bigr)
 \end{aligned}`),
       paragraph(["これを使って、主張の左辺から"]),
       displayMath(
@@ -2530,40 +2865,22 @@ k
 \exp(-i((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
 &=\exp\bigl(-\bigl(i((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\bigr)\bigr)
 &&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z\to((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})\bigr) \\
-&=(\cos((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}-i(\sin((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}
-&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\text{ を }\theta=(M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu\text{ で}\bigr) \\
-&=(\cos(-\pi+2\pi\mu_{\mathbb R}))_{\mathbb C}-i(\sin(-\pi+2\pi\mu_{\mathbb R}))_{\mathbb C}
-&&\bigl(\because\ \text{上の鎖を 2 箇所へ同時代入}\bigr) \\
-&=(\cos(-\pi))_{\mathbb C}-i(\sin(-\pi+2\pi\mu_{\mathbb R}))_{\mathbb C}
-&&\bigl(\because\ \mu\in\mathbb Z\text{ と }\cos\text{ の }2\pi\text{ 周期性}\ (x\to-\pi,\ n\to\mu)\bigr) \\
-&=(\cos(-\pi))_{\mathbb C}-i(\sin(-\pi))_{\mathbb C}
-&&\bigl(\because\ \mu\in\mathbb Z\text{ と }\sin\text{ の }2\pi\text{ 周期性}\ (x\to-\pi,\ n\to\mu)\bigr) \\
-&=(\cos\pi)_{\mathbb C}-i(\sin(-\pi))_{\mathbb C}
-&&\bigl(\because\ \blkref{cos_of_negated_real}\ (\theta\to\pi)\bigr) \\
-&=(\cos\pi)_{\mathbb C}-i\bigl(-(\sin\pi)_{\mathbb C}\bigr)
-&&\bigl(\because\ \blkref{sin_of_negated_real}\ (\theta\to\pi)\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}-i\bigl(-(\sin\pi)_{\mathbb C}\bigr)
-&&\bigl(\because\ \cos\pi=-1_{\mathbb R}\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}-i\bigl(-(0_{\mathbb R})_{\mathbb C}\bigr)
-&&\bigl(\because\ \sin\pi=0_{\mathbb R}\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}-i(-0_{\mathbb C})
-&&\bigl(\because\ (0_{\mathbb R})_{\mathbb C}=(0_{\mathbb R},0_{\mathbb R})=0_{\mathbb C}\ (\blkref{inclusion_rr_to_cc},\ \blkref{complex_numbers_form_a_field}\text{ の零元})\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}-i\bigl((-1_{\mathbb C})\cdot0_{\mathbb C}\bigr)
-&&\bigl(\because\ \blkref{multiply_by_minus_one}\ (z\to0_{\mathbb C})\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}-i\cdot0_{\mathbb C}
-&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z\to-1_{\mathbb C})\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}-0_{\mathbb C}
-&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z\to i)\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}+(-0_{\mathbb C})
-&&\bigl(\because\ \blkref{def_complex_difference}\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}+(-1_{\mathbb C})\cdot0_{\mathbb C}
-&&\bigl(\because\ \blkref{multiply_by_minus_one}\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}+0_{\mathbb C}
-&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z\to-1_{\mathbb C})\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}
-&&\bigl(\because\ 0_{\mathbb C}\text{ は和の単位元}\ (\blkref{complex_numbers_form_a_field})\bigr) \\
+&=\exp\bigl(i\bigl(-((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu)\bigr)_{\mathbb C}\bigr)
+&&\bigl(\because\ \blkref{i_times_negated_real_is_negation_of_i_times}\ (\theta\to(M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu)\text{ を右辺から左辺へ}\bigr) \\
+&=\exp\bigl(i\bigl(2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu)+\pi\bigr)_{\mathbb C}\bigr)
+&&\bigl(\because\ \text{上の符号反転の鎖}\bigr) \\
+&=\exp\bigl(i\bigl((2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu))_{\mathbb C}+\pi_{\mathbb C}\bigr)\bigr)
+&&\bigl(\because\ \blkref{real_inclusion_preserves_sum}\ (a\to2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu),\ b\to\pi)\text{ を右辺から左辺へ}\bigr) \\
+&=\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu))_{\mathbb C}+i\pi_{\mathbb C}\bigr)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{ の分配律}\bigr) \\
+&=\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu))_{\mathbb C}\bigr)\exp(i\pi_{\mathbb C})
+&&\bigl(\because\ \blkref{scalar_exp_product}\ (K\to\mathbb C,\ x\to i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu))_{\mathbb C},\ y\to i\pi_{\mathbb C})\text{ を右辺から左辺へ}\bigr) \\
+&=1_{\mathbb C}\exp(i\pi_{\mathbb C})
+&&\bigl(\because\ \blkref{exp_of_i_two_pi_integer_is_one}\ (n\to0_{\mathbb Z}-\mu)\bigr) \\
+&=1_{\mathbb C}(-1_{\mathbb C})
+&&\bigl(\because\ \blkref{exp_of_i_pi_is_minus_one}\bigr) \\
 &=-1_{\mathbb C}
-&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\text{ と }\blkref{definition_of_cc}\text{ の和により }(1_{\mathbb R},0_{\mathbb R})+(-1_{\mathbb R},0_{\mathbb R})=(0_{\mathbb R},0_{\mathbb R})=0_{\mathbb C}\text{ なので、}(-1_{\mathbb R})_{\mathbb C}=(-1_{\mathbb R},0_{\mathbb R})\text{ は }1_{\mathbb C}\text{ の加法の逆元 }-1_{\mathbb C}\ (\blkref{complex_numbers_form_a_field})\bigr)
+&&\bigl(\because\ 1_{\mathbb C}\text{ は積の単位元}\ (\blkref{complex_numbers_form_a_field})\bigr)
 \end{aligned}`,
       ),
       paragraph(["となる。"]),
@@ -2578,6 +2895,7 @@ k
         "2026-11-09（Lean の通しの証明）: 主張の -i(·)_C の読みが書かれていなかった。def_half_integer_checkZ・def_half_integer_checkY の係数と同じ (-i)(·)_C の読みを主張に書き、exp_of_negative_i_real_as_cos_minus_i_sin（-iθ_C は euler_formula_cos_sin の読みどおり -(iθ_C)）を引く前に negative_i_times_complex_is_negation_of_i_times で -(i(·)_C) へ書き換える 1 行を足した（16 等号 → 17 等号）。ほかの行は変えていない。",
         "2026-11-10（Lean の通しの証明）: 1 行に 2 つの事実を当てていた 2 行を割った。角度の鎖の「ℝ の積の結合律と交換律」を、積の交換律（2π = π·2）と積の結合律の 2 行に（6 等号 → 7 等号）、主鎖の「cos,sin の 2π 周期性を 2 箇所へ同時適用」を、cos の周期性と sin の周期性の 2 行に（17 等号 → 18 等号）した。主張の中身は不変。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: 鎖の (−1_C)·0_C = 0_C の 2 行と i·0_C = 0_C の 1 行の根拠を、complex_numbers_form_a_field（体の公理は z·0 = 0 を含まない）から complex_times_zero_is_zero（z → −1_C、z → i）に替えた。式は不変。",
+        "2026-12-13: 実数の cos・sin・π を real_cos_sin_and_pi_used_without_proof から持ち込むことにしたので、主張の「全実数上の cos・sin の拡張は未整備なので前提とする」段落を消した。証明は cos・sin を経ずに、指数の実数の符号反転を 2π ι(0_ℤ - μ) + π と書き、exp_of_i_two_pi_integer_is_one と exp_of_i_pi_is_minus_one で exp の値を出す鎖にした（cos_of_negated_real・sin_of_negated_real・exp_of_negative_i_real_as_cos_minus_i_sin と名前だけの 2π 周期性の行を使わない）。角度の鎖の最後の加法の交換律の行は使わなくなったので消した。主張は不変。",
       ],
     },
   },
@@ -5432,7 +5750,7 @@ b_n
         " とおく（",
         ref("def_matrix_norm"),
         "、",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         "）。",
       ]),
       displayMath(
@@ -5445,9 +5763,9 @@ b_n
 &= \bigl|(\alpha_N - \cosh x)_{\mathbb{C}}\bigr|\,\|A\| + \bigl|c\,(\beta_N - \sinh x)_{\mathbb{C}}\bigr|\,\|B\|
 &&(\because \blkref{matrix_norm_triangle_inequality}\ (2)\ \text{を 2 項へ同時適用}) \\
 &= \bigl|(\alpha_N - \cosh x)_{\mathbb{C}}\bigr|\,\|A\| + \Bigl(|c|\,\bigl|(\beta_N - \sinh x)_{\mathbb{C}}\bigr|\Bigr)\|B\|
-&&(\because \blkref{abs_basic_properties}\ (4)) \\
+&&(\because \blkref{abs_basic_properties}\ (3)) \\
 &= \bigl|\alpha_N - \cosh x\bigr|\,\|A\| + \Bigl(|c|\,\bigl|\beta_N - \sinh x\bigr|\Bigr)\|B\|
-&&(\because \blkref{abs_basic_properties}\ (6)\ \text{を 2 箇所へ同時適用}) \\
+&&(\because \blkref{abs_basic_properties}\ (5)\ \text{を 2 箇所へ同時適用}) \\
 &\leq \frac{u_N + v_N}{2}\,\|A\| + \Bigl(|c|\,\frac{u_N + v_N}{2}\Bigr)\|B\|
 &&(\because \text{実数の評価の中間目標と}\ \|A\| \geq 0,\ |c| \geq 0,\ \|B\| \geq 0) \\
 &= \frac{u_N + v_N}{2}\bigl(\|A\| + |c|\,\|B\|\bigr)
@@ -6874,29 +7192,19 @@ e_+ + e_-
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 e_+
-&= \frac{e_+ + e_-}{(2)_{\mathbb{C}}} + i\,\frac{e_+ - e_-}{(2)_{\mathbb{C}}\,i}
-&&(\because\ (2)_{\mathbb{C}} \neq 0_{\mathbb{C}},\ (2)_{\mathbb{C}}\,i \neq 0_{\mathbb{C}}\ \text{と}\ \mathbb{C}\ \text{の四則})\\
-&= \frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) + \exp\bigl((-i)(\theta)_{\mathbb{C}}\bigr)}{(2)_{\mathbb{C}}}
-  + i\,\frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) - \exp\bigl((-i)(\theta)_{\mathbb{C}}\bigr)}{(2)_{\mathbb{C}}\,i}
-&&(\because\ e_\pm\ \text{の定義})\\
-&= \frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) + \exp\bigl(-(i(\theta)_{\mathbb{C}})\bigr)}{(2)_{\mathbb{C}}}
-  + i\,\frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) - \exp\bigl(-(i(\theta)_{\mathbb{C}})\bigr)}{(2)_{\mathbb{C}}\,i}
-&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to (\theta)_{\mathbb{C}})\ \text{を 2 箇所へ}\bigr)\\
+&= \exp\bigl(i(\theta)_{\mathbb{C}}\bigr)
+&&(\because\ e_+\ \text{の定義})\\
 &= (\cos\theta)_{\mathbb{C}} + i(\sin\theta)_{\mathbb{C}}
-&&(\because\ \blkref{euler_formula_cos_sin}\ \text{の第 1 式と第 2 式})
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{の Euler の公式}\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 e_-
-&= \frac{e_+ + e_-}{(2)_{\mathbb{C}}} - i\,\frac{e_+ - e_-}{(2)_{\mathbb{C}}\,i}
-&&(\because\ (2)_{\mathbb{C}} \neq 0_{\mathbb{C}},\ (2)_{\mathbb{C}}\,i \neq 0_{\mathbb{C}}\ \text{と}\ \mathbb{C}\ \text{の四則})\\
-&= \frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) + \exp\bigl((-i)(\theta)_{\mathbb{C}}\bigr)}{(2)_{\mathbb{C}}}
-  - i\,\frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) - \exp\bigl((-i)(\theta)_{\mathbb{C}}\bigr)}{(2)_{\mathbb{C}}\,i}
-&&(\because\ e_\pm\ \text{の定義})\\
-&= \frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) + \exp\bigl(-(i(\theta)_{\mathbb{C}})\bigr)}{(2)_{\mathbb{C}}}
-  - i\,\frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) - \exp\bigl(-(i(\theta)_{\mathbb{C}})\bigr)}{(2)_{\mathbb{C}}\,i}
-&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to (\theta)_{\mathbb{C}})\ \text{を 2 箇所へ}\bigr)\\
+&= \exp\bigl((-i)(\theta)_{\mathbb{C}}\bigr)
+&&(\because\ e_-\ \text{の定義})\\
+&= \exp\bigl(-(i(\theta)_{\mathbb{C}})\bigr)
+&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to (\theta)_{\mathbb{C}})\bigr)\\
 &= (\cos\theta)_{\mathbb{C}} - i(\sin\theta)_{\mathbb{C}}
-&&(\because\ \blkref{euler_formula_cos_sin}\ \text{の第 1 式と第 2 式})
+&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\bigr)
 \end{aligned}`),
       paragraph(["さらに、これらから次の二本の補助的な等式を置く。"]),
       displayMath(String.raw`\begin{aligned}
@@ -7159,6 +7467,7 @@ P_{21}
         "2026-11-02（全証明の SageMath 検算）: a, b, C, S と e_± := exp(±i(θ)_C) を ℂ の元として置き直し、A(θ) の実数の成分を包含の像として読んだ。本文に無かった「cosh_sinh_basic_properties の倍角公式」の参照を cosh_addition_formula・sinh_double_angle_formula と包含の積・和の保存に、行列の theorem_exp_product (n=1) を scalar_exp_product・scalar_exp_zero に付け替え、e_± = cos θ ± i sin θ を euler_formula_cos_sin から導く行を置いた。Step 4・5 の exp(±2iθ) を e_±e_± のまま扱い、Step 6 に積の結合律を引いた。主張の中身は不変。検算は sagemath/check/factorization_of_A_theta_general/。",
         "2026-11-09（Lean の通しの証明）: euler_formula_cos_sin は -iθ を -(iθ) と読む。e_- := exp((-i)(θ)_ℂ) と置いたまま引いていた準備の 5〜7 本目に、e_± の定義を展開する行と、negative_i_times_complex_is_negation_of_i_times で exp((-i)(θ)_ℂ) を exp(-(i(θ)_ℂ)) へ書き換える行を 1 行ずつ足した。主張と記号の置き方は変えていない。",
         "2026-11-10（Lean の通しの証明）: Step 2・3 の鎖は ℂ の式 (c_1)_ℂ(c_2^*)_ℂ - (s_1)_ℂ(s_2^*)_ℂ(cos θ)_ℂ で止めて def_A_theta の (1,1)・(2,2) 成分（実数の像）だと言っていたので、real_inclusion_preserves_product を 2 行、real_inclusion_preserves_difference を 1 行足して実数の像まで運んだ。証明冒頭の「A(θ) の成分に現れる実数は像として ℂ の演算にかける」を def_A_theta の読みへの参照にし、末尾の 3 行の三つの因子の積を左から括ることを書いた。主張は不変。",
+        "2026-12-13: 実数の cos・sin を real_cos_sin_and_pi_used_without_proof から持ち込むことにしたので、準備の 6 本目 e_+ = (cos θ)_ℂ + i(sin θ)_ℂ を、euler_formula_cos_sin の第 1 式と第 2 式から四則で戻す鎖から、real_cos_sin_and_pi_used_without_proof の Euler の公式の 1 行に替えた。7 本目 e_- = (cos θ)_ℂ - i(sin θ)_ℂ は、e_- の定義と negative_i_times_complex_is_negation_of_i_times の後に exp_of_negative_i_real_as_cos_minus_i_sin を引く鎖にした。5 本目 e_+ + e_- = 2 cos θ は euler_formula_cos_sin の第 1 式のまま。主張は不変。",
       ],
     },
   },

@@ -333,26 +333,13 @@ Kaufman・SML の段が足す三章（`eigenvalue_problem_minus_sector_diagonali
 | `def_real_absolute_value` | 実数の絶対値 | Absolute value of a real number |
 | `def_maximum_value_of_real_family` | 実数の族の最大値 | Maximum of a family of real numbers |
 | `def_max_of_real_family` | 実数の族の最大値の記号 max | The symbol max for the maximum of a family of real numbers |
-| （ラベル無し） | $\sqrt{-1}$ | $\sqrt{-1}$ |
 | `def_real_imag_parts` | $\mathbb{C}$ の実部/虚部 | $\mathbb{C}$: real and imaginary parts |
-| `def_unit_circle` | 単位円 | Unit circle |
-| `def_arc_length` | 円弧の定義 | Arc |
-| `def_arcsin` | $\arcsin$ の定義 | $\arcsin$ |
-| `def_sin` | sin の定義 | sin |
-| `def_arctan` | arctan の定義 | arctan |
-| `def_cos` | cos の定義 | cos |
-| `angle_equivalence_class` | 角度表現の同値類 | Equivalence classes of angle representations |
-| `section_of_angle_representation` | 角度表現の切断 | Section of the angle representation |
-| `polar_equivalence_class` | 極座標表現の同値類 | Equivalence classes of polar representations |
+| `real_cos_sin_and_pi_used_without_proof` | 本文で証明せずに持ち込む実数の余弦・正弦・円周率の性質 | Properties of the real cosine, sine and pi brought in without proof |
 | `def_complex_quotient` | 複素数の商 | Quotient of complex numbers |
 | `def_finite_product_of_complex_numbers` | 複素数の有限積 | Finite product of complex numbers |
 | `def_finite_product_of_real_numbers` | 実数の有限積 | Finite product of real numbers |
 | `def_power_of_complex_number` | 複素数の冪 | Powers of a complex number |
-| `def_phi_polar` | 複素数から極座標同値類への写像 | Map from complex numbers to polar equivalence classes |
-| `def_phi_cartesian` | 極座標同値類から複素数への写像 | Map from polar equivalence classes to complex numbers |
-| `first_and_second_projections` | 第1座標, 第2座標 | First coordinate, second coordinate |
-| `def_abs_arg` | 絶対値, 偏角 | Absolute value, argument |
-| `def_sqrt_cc` | $\mathbb{C}$ の $\sqrt{\cdot}$ | $\mathbb{C}$: $\sqrt{\cdot}$ |
+| `def_complex_absolute_value` | 複素数の絶対値 | Absolute value of a complex number |
 | `def_matrix_difference` | 行列の差 | Difference of matrices |
 | `def_zero_matrix` | 零行列 | Zero matrix |
 | `def_matrix_negation` | 行列の符号反転 | Negation of a matrix |

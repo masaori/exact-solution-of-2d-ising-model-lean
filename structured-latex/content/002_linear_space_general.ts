@@ -7788,10 +7788,10 @@ W
         " のときは実数の絶対値、",
         math(String.raw`K=\mathbb{C}`),
         " のときは ",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         " の絶対値とする（",
         ref("abs_basic_properties"),
-        " (6) より、",
+        " (5) より、",
         math(String.raw`\mathbb{R}`),
         " を ",
         math(String.raw`\iota_{\mathbb{R}\to\mathbb{C}}`),
@@ -7933,7 +7933,7 @@ u^2&=u\cdot u &&(\because\ \text{平方の定義})\\
         "、",
         math(String.raw`K=\mathbb{C}`),
         " のときは ",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         " のもの）とする。",
         math(String.raw`z,w\in K`),
         " について次が成り立つ。",
@@ -7994,7 +7994,7 @@ u^2&=u\cdot u &&(\because\ \text{平方の定義})\\
         math(String.raw`K=\mathbb{C}`),
         " のとき。(1)(2)(3) はそれぞれ ",
         ref("abs_basic_properties"),
-        " (4)(5)(3)（",
+        " (3)(4)(2)（",
         math(String.raw`z_1 \to z,\ z_2 \to w`),
         "。(3) の ",
         math(String.raw`0`),
@@ -8372,7 +8372,7 @@ R^2
 &\le\|A-A_N\|+\|A_N-A'\|
 &&(\because \text{Step 5 を } A-A'=(A-A_N)+(A_N-A') \text{ に当てた}) \\
 &= \|A_N-A\|+\|A_N-A'\|
-&&(\because\ A-A_N=(-1)(A_N-A) \text{ と Step 3（} c=-1 \text{）、および } |-1|=1 \text{（} K=\mathbb{C} \text{ のときは } \blkref{abs_basic_properties} \text{ (6) より } |-1_{\mathbb{C}}|=|-1|=1 \text{）})
+&&(\because\ A-A_N=(-1)(A_N-A) \text{ と Step 3（} c=-1 \text{）、および } |-1|=1 \text{（} K=\mathbb{C} \text{ のときは } \blkref{abs_basic_properties} \text{ (5) より } |-1_{\mathbb{C}}|=|-1|=1 \text{）})
 \end{aligned}`,
       ),
       paragraph([
@@ -8600,7 +8600,7 @@ R^2
     labels: ["matrix_norm_vector_bound"],
     lean: ["Ising2D.matrix_norm_vector_bound", "Ising2D.mul_vectorAsFirstColumn_apply", "Ising2D.norm_mul_vectorAsFirstColumn", "Ising2D.norm_vectorAsFirstColumn"],
     statement: [
-      paragraph(["行列と数ベクトルの積は ", ref("mat_mult"), "、零成分の絶対値は ", ref("def_real_absolute_value"), "（", math(String.raw`K=\mathbb{R}`), "）と ", ref("abs_basic_properties"), " (3)（", math(String.raw`K=\mathbb{C}`), "）、0 の項を落とす実数の有限和は ", ref("finite_sum_of_real_numbers_with_single_nonzero_term"), "、積のノルムの評価は ", ref("matrix_norm_submultiplicativity"), " による。"]),
+      paragraph(["行列と数ベクトルの積は ", ref("mat_mult"), "、零成分の絶対値は ", ref("def_real_absolute_value"), "（", math(String.raw`K=\mathbb{R}`), "）と ", ref("abs_basic_properties"), " (2)（", math(String.raw`K=\mathbb{C}`), "）、0 の項を落とす実数の有限和は ", ref("finite_sum_of_real_numbers_with_single_nonzero_term"), "、積のノルムの評価は ", ref("matrix_norm_submultiplicativity"), " による。"]),
       paragraph([
         math(String.raw`K := \mathbb{R}`),
         " または ",
@@ -8721,7 +8721,7 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
 &=\left|0\right|^2
 &&(\because\ \text{上の}\ (AW)_{ij}=0)\\
 &=0^2
-&&(\because\ K=\mathbb{R}\ \text{なら}\ \blkref{def_real_absolute_value}\ \text{の}\ q \geq 0\ \text{の場合}\ (q \to 0)\text{、}K=\mathbb{C}\ \text{なら}\ \blkref{abs_basic_properties}\ (3)\ (z \to 0_{\mathbb{C}}))\\
+&&(\because\ K=\mathbb{R}\ \text{なら}\ \blkref{def_real_absolute_value}\ \text{の}\ q \geq 0\ \text{の場合}\ (q \to 0)\text{、}K=\mathbb{C}\ \text{なら}\ \blkref{abs_basic_properties}\ (2)\ (z \to 0_{\mathbb{C}}))\\
 &=0\cdot 0
 &&(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0))\\
 &=0
@@ -8733,7 +8733,7 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
 &=\left|0\right|^2
 &&(\because\ W\ \text{の第 2 列以降の定め方})\\
 &=0^2
-&&(\because\ K=\mathbb{R}\ \text{なら}\ \blkref{def_real_absolute_value}\ \text{の}\ q \geq 0\ \text{の場合}\ (q \to 0)\text{、}K=\mathbb{C}\ \text{なら}\ \blkref{abs_basic_properties}\ (3)\ (z \to 0_{\mathbb{C}}))\\
+&&(\because\ K=\mathbb{R}\ \text{なら}\ \blkref{def_real_absolute_value}\ \text{の}\ q \geq 0\ \text{の場合}\ (q \to 0)\text{、}K=\mathbb{C}\ \text{なら}\ \blkref{abs_basic_properties}\ (2)\ (z \to 0_{\mathbb{C}}))\\
 &=0\cdot 0
 &&(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0))\\
 &=0
@@ -8913,7 +8913,7 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
         math(String.raw`z=(x,y)\in\mathbb{C}`),
         " について ",
         ref("abs_basic_properties"),
-        " (2) より、次の一続きの評価を得る。",
+        " (1) より、次の一続きの評価を得る。",
       ]),
       displayMath(String.raw`\begin{aligned}
 |z|^2
@@ -8968,7 +8968,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
         math(String.raw`x,y\in\mathbb{R}`),
         " が存在する。このとき ",
         ref("abs_basic_properties"),
-        " (2) より",
+        " (1) より",
       ]),
       displayMath(
         String.raw`\begin{aligned}

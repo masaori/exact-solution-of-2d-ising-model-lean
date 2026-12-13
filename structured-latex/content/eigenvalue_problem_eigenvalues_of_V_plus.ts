@@ -2246,7 +2246,9 @@ U S_2 U^{-1}
         math(String.raw`\delta \in [0,1) \subset \mathbb{R}`),
         " であり、",
         math(String.raw`\pi \in \mathbb{R}`),
-        " を含むので、値は ",
+        "（",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の円周率）を含むので、値は ",
         math(String.raw`\mathbb{R}`),
         " に住む。",
         math(String.raw`\mu`),
@@ -2260,6 +2262,7 @@ U S_2 U^{-1}
       notes: [
         "2026-10-31: もとは onsager_free_energy_expression の statement の中で Λ^{(δ)}_M と一緒に定義していた。Λ の定義とは別に、定理の証明と max_eigenvalue_of_V_plus_simple の証明がこの集合を使うので、独立した定義へ分けた。",
         "2026-11-03: 集合 Θ^{(δ)}_{M_col} = {2π(μ−δ)/M_col | μ = 1,…,M_col} の定義から、μ で添字づけた実数の族 θ^{(δ)}_{M_col,μ} の定義へ改めた。Λ^{(δ)}_{M_col} が集合 Θ の上の和を使っていたが、本文に有限集合の上の和を定めるブロックが無く、使う側（max_eigenvalue_of_V_plus_simple (1)・onsager_free_energy_expression）は元が相異なることを示して添字 μ の和へ付け替えていた。Λ を添字の和（def_finite_sum_of_real_numbers）で定めれば付け替えが要らず、Lean の LambdaM（tagPoint δ M μ の Finset.Icc 1 M の上の和）とも一致する。Λ の値は変わらない（元が相異なるので）。",
+        "2026-12-13（実数の cos・sin・π を定義せずに用いることにした直し）: π を real_cos_sin_and_pi_used_without_proof の円周率と書いた。",
       ],
     },
   },

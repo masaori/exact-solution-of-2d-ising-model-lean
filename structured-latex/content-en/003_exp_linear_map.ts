@@ -860,7 +860,7 @@ s_i
         math(String.raw`z = 0_{\mathbb{C}} \Rightarrow |z| = 0`),
         " of ",
         ref("abs_basic_properties"),
-        " (3) (",
+        " (2) (",
         math(String.raw`z \to 0_{\mathbb{C}}`),
         ") gives ",
         math(String.raw`|0_{\mathbb{C}}| = 0`),
@@ -871,7 +871,7 @@ s_i
 &= |\iota_{\mathbb{R}\to\mathbb{C}}(1_{\mathbb{R}})|
 &&\bigl(\because\ 1_{\mathbb{C}}\ \text{is the shorthand from}\ \blkref{inclusion_rr_to_cc}\ \text{:}\ (1_{\mathbb{R}})_{\mathbb{C}} = \iota_{\mathbb{R}\to\mathbb{C}}(1_{\mathbb{R}})\bigr)\\
 &= |1_{\mathbb{R}}|
-&&\bigl(\because\ \blkref{abs_basic_properties}\ (6)\ (x \to 1_{\mathbb{R}})\bigr)\\
+&&\bigl(\because\ \blkref{abs_basic_properties}\ (5)\ (x \to 1_{\mathbb{R}})\bigr)\\
 &= 1
 &&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{, the case}\ 1 \geq 0\ \text{}\bigr)
 \end{aligned}`),
@@ -2286,10 +2286,8 @@ O^k
         " (for ",
         math(String.raw`K = \mathbb{C}`),
         " it is the absolute value of ",
-        ref("def_abs_arg"),
-        ", a square root of a real number by ",
-        ref("abs_basic_properties"),
-        " (1); for ",
+        ref("def_complex_absolute_value"),
+        ", a square root of a real number; for ",
         math(String.raw`K = \mathbb{R}`),
         " it is the absolute value of a real number), and convergence is convergence of a sequence of real numbers (reason: limit), so here we escape to ",
         math(String.raw`\mathbb{R}`),
@@ -3430,7 +3428,7 @@ a_{\mathbb{C}} - b_{\mathbb{C}}
 &= \left|\left(E_N - \exp(x)\right)_{\mathbb{C}}\right|
    \quad (\because \text{the difference chain above}) \\
 &= \left|E_N - \exp(x)\right|
-   \quad (\because \blkref{abs_basic_properties}\text{ (6)}) \\
+   \quad (\because \blkref{abs_basic_properties}\text{ (5)}) \\
 &= \left|\sum_{m=0}^{N}\frac{x^m}{m!} - \exp(x)\right|
    \quad (\because E_N \text{: definition}) \\
 &\to 0 \quad (N \to \infty)

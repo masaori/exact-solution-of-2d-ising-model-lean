@@ -15,17 +15,11 @@ export default defineBlocks([
   {
     id: "critical_remark_real_analysis_facts_R3_R4",
     kind: "remark",
-    title: { text: "積分の評価で持ち込む実数解析の事実（(R3)・(R4)・微分の公式・円周率の数値）" },
+    title: { text: "積分の評価で持ち込む実数解析の事実（(R3)・(R4)・微分の公式・2 変数の関数の連続性）" },
     labels: ["remark_real_analysis_facts_R3_R4"],
     statement: [
       paragraph([
-        "以下の双曲線関数の主張と、正弦・余弦の評価（",
-        ref("argument_minus_sine_nonnegative"),
-        "・",
-        ref("cosine_quadratic_lower_bound"),
-        "・",
-        ref("sine_cubic_lower_bound"),
-        "）と、",
+        "以下の双曲線関数の主張と、",
         ref("log_one_plus_at_most_argument"),
         "・",
         ref("closed_form_log_integral"),
@@ -35,13 +29,36 @@ export default defineBlocks([
         ref("three_halves_power_integral_bound"),
         "・",
         ref("sine_integral_two_sided"),
-        " は、実数の区間上の関数の微分と積分を扱うので、次の事実を外部から持ち込む。(R3)(R4) と微分の公式は実数解析の一般の事実であり、正弦・余弦の導関数と円周率の数値の評価は本文の正弦・余弦・円周率についての主張である。円周率の数値の評価は、",
-        ref("pi_squared_numerical_bounds"),
-        "・",
+        " は、実数の区間上の関数の微分と積分を扱うので、次の事実を外部から持ち込む。また臨界点の章の ",
+        ref("gamma_derivatives_in_kappa"),
+        " と ",
         ref("second_derivative_log_divergence"),
-        " が使う。",
+        " は、2 変数の関数の連続性を外部から持ち込む。(R3)(R4)・微分の公式・2 変数の関数の連続性は実数解析の一般の事実であり、本文では証明しない。",
       ]),
       list([
+        [
+          "**1 変数の関数の連続性**：区間 ",
+          math(String.raw`I \subset \mathbb{R}`),
+          " 上の関数 ",
+          math(String.raw`g`),
+          " が点 ",
+          math(String.raw`x \in I`),
+          " で連続であるとは、任意の ",
+          math(String.raw`\epsilon \in \mathbb{R}_{>0}`),
+          " に対して、",
+          math(String.raw`x' \in I`),
+          " が ",
+          math(String.raw`|x'-x| < \delta`),
+          " を満たせば ",
+          math(String.raw`|g(x')-g(x)| < \epsilon`),
+          " となる ",
+          math(String.raw`\delta \in \mathbb{R}_{>0}`),
+          " があることであり、",
+          math(String.raw`I`),
+          " の各点で連続なとき ",
+          math(String.raw`I`),
+          " 上連続という。以下の 1 変数の関数の「連続」はこの意味である。",
+        ],
         [
           "(R3) **積分の線型性と単調性**：",
           math(String.raw`[a,b]`),
@@ -95,55 +112,66 @@ export default defineBlocks([
           math(String.raw`0`),
           " と ",
           math(String.raw`1`),
-          "。微分可能な関数の和・定数倍・積・商（分母が 0 でないところ）・合成は微分可能で、導関数は和・定数倍・積・商・合成の微分の公式で与えられる。微分可能な関数は連続である。",
+          "。微分可能な関数の和・定数倍・積・商（分母が 0 でないところ）・合成は微分可能で、導関数は和・定数倍・積・商・合成の微分の公式で与えられる。微分可能な関数は連続である。連続な関数の和・定数倍・積・商（分母が 0 でないところ）・合成は連続である。",
         ],
         [
-          "**正弦・余弦の導関数**（本文の正弦・余弦についての主張で、本文では証明しない）：",
-          ref("def_sin"),
-          " の ",
-          math(String.raw`\sin`),
-          "（",
-          ref("def_arcsin"),
-          " の弧の長さで定めた ",
-          math(String.raw`\arcsin`),
-          " の逆関数）と ",
-          ref("def_cos"),
-          " の ",
-          math(String.raw`\cos`),
+          "**2 変数の関数の連続性**：区間 ",
+          math(String.raw`I, J \subset \mathbb{R}`),
+          " の直積 ",
+          math(String.raw`I\times J`),
+          " 上の関数 ",
+          math(String.raw`g`),
+          " が点 ",
+          math(String.raw`(x,y) \in I\times J`),
+          " で連続であるとは、任意の ",
+          math(String.raw`\epsilon \in \mathbb{R}_{>0}`),
+          " に対して、",
+          math(String.raw`(x',y') \in I\times J`),
+          " が ",
+          math(String.raw`|x'-x| < \delta`),
+          " かつ ",
+          math(String.raw`|y'-y| < \delta`),
+          " を満たせば ",
+          math(String.raw`|g(x',y')-g(x,y)| < \epsilon`),
+          " となる ",
+          math(String.raw`\delta \in \mathbb{R}_{>0}`),
+          " があることであり、",
+          math(String.raw`I\times J`),
+          " の各点で連続なとき ",
+          math(String.raw`I\times J`),
+          " 上連続という。射影 ",
+          math(String.raw`(x,y) \mapsto x`),
+          " と ",
+          math(String.raw`(x,y) \mapsto y`),
           " は ",
-          math(String.raw`[-\pi/2,\pi/2]`),
-          " 上微分可能で（端点では片側の微分）、",
-          math(String.raw`\sin' = \cos`),
-          "、",
-          math(String.raw`\cos' = -\sin`),
-          "。これは、本文の ",
-          math(String.raw`\sin`),
-          "・",
-          math(String.raw`\cos`),
-          " が、弧の長さで定める正弦・余弦として齋藤微積分（",
-          ref("def_arc_length"),
-          "・",
-          ref("arcsin_is_bijection"),
-          " が引く文献）で扱われているものと一致することを前提にしている。",
-        ],
-        [
-          "**円周率の数値の評価**（本文の ",
-          math(String.raw`\pi`),
-          " についての主張で、本文では証明しない）：",
-          ref("arcsin_is_bijection"),
-          " が齋藤微積分から持ち込んだ ",
-          math(String.raw`\pi \in \mathbb{R}`),
-          "（",
-          ref("arcsin_of_one_is_half_pi"),
-          " により ",
-          math(String.raw`\arcsin(1) = \pi/2`),
-          " となる実数、すなわち単位円の弧 ",
-          math(String.raw`(1,0)`),
-          " から ",
-          math(String.raw`(0,1)`),
-          " までの長さの 2 倍）について ",
-          math(String.raw`3.141592 \leq \pi \leq 3.141593`),
-          "。",
+          math(String.raw`I\times J`),
+          " 上連続である。",
+          math(String.raw`I\times J`),
+          " 上の連続な関数の和・定数倍・積・商（分母が 0 でないところ）は連続である。",
+          math(String.raw`I\times J`),
+          " 上の連続な関数 ",
+          math(String.raw`g`),
+          " の値が全て区間 ",
+          math(String.raw`L \subset \mathbb{R}`),
+          " に入り、",
+          math(String.raw`h`),
+          " が ",
+          math(String.raw`L`),
+          " 上の連続な 1 変数の関数なら、",
+          math(String.raw`h\circ g`),
+          " は ",
+          math(String.raw`I\times J`),
+          " 上連続である。",
+          math(String.raw`I\times J`),
+          " 上の連続な関数 ",
+          math(String.raw`g`),
+          " と ",
+          math(String.raw`y \in J`),
+          " について、",
+          math(String.raw`x \mapsto g(x,y)`),
+          " は ",
+          math(String.raw`I`),
+          " 上連続である。",
         ],
       ]),
       paragraph(["どの段でどれを使うかは次のとおりである。"]),
@@ -153,12 +181,6 @@ export default defineBlocks([
           ref("sinh_at_least_argument"),
           "、",
           ref("sinh_at_most_argument_times_cosh"),
-          "、",
-          ref("argument_minus_sine_nonnegative"),
-          "、",
-          ref("cosine_quadratic_lower_bound"),
-          "、",
-          ref("sine_cubic_lower_bound"),
           "、",
           ref("log_one_plus_at_most_argument"),
           "、",
@@ -170,12 +192,6 @@ export default defineBlocks([
           ref("sinh_at_least_argument"),
           "、",
           ref("sinh_at_most_argument_times_cosh"),
-          "、",
-          ref("argument_minus_sine_nonnegative"),
-          "、",
-          ref("cosine_quadratic_lower_bound"),
-          "、",
-          ref("sine_cubic_lower_bound"),
           "、",
           ref("log_one_plus_at_most_argument"),
           "、",
@@ -198,12 +214,6 @@ export default defineBlocks([
           "、",
           ref("sinh_at_most_argument_times_cosh"),
           "、",
-          ref("argument_minus_sine_nonnegative"),
-          "、",
-          ref("cosine_quadratic_lower_bound"),
-          "、",
-          ref("sine_cubic_lower_bound"),
-          "、",
           ref("log_one_plus_at_most_argument"),
           "、",
           ref("closed_form_log_integral"),
@@ -211,15 +221,36 @@ export default defineBlocks([
           ref("three_halves_power_integral_bound"),
           "、",
           ref("sine_integral_two_sided"),
-          " で、(R4) に渡す導関数を求める段と、被積分関数の連続性を言う段に使う。正弦・余弦の導関数は、そのうち ",
-          ref("argument_minus_sine_nonnegative"),
-          "、",
-          ref("cosine_quadratic_lower_bound"),
-          "、",
-          ref("sine_cubic_lower_bound"),
-          "、",
+          " で、(R4) に渡す導関数を求める段と、被積分関数の連続性を言う段に使う。臨界点の章の ",
+          ref("gamma_derivatives_in_kappa"),
+          " (2) でも、",
+          math(String.raw`\gamma`),
+          " が ",
+          math(String.raw`\kappa`),
+          " について 2 回微分可能であることを言う段と、その 1 階と 2 階の導関数を求める段に使う。連続な関数の和・定数倍・積・商・合成が連続であることは、そのうち ",
           ref("sine_integral_two_sided"),
+          " と、臨界点の章の ",
+          ref("gamma_derivatives_in_kappa"),
+          "・",
+          ref("second_derivative_log_divergence"),
           " で使う。",
+        ],
+        [
+          "2 変数の関数の連続性は ",
+          ref("gamma_derivatives_in_kappa"),
+          " (4) で ",
+          math(String.raw`\gamma`),
+          " とその ",
+          math(String.raw`\kappa`),
+          " についての導関数が ",
+          math(String.raw`[0,2\pi]\times[\kappa_1,\kappa_2]`),
+          " 上連続であることを言う段と、",
+          ref("second_derivative_log_divergence"),
+          " で ",
+          math(String.raw`\kappa`),
+          " を固定した ",
+          math(String.raw`\theta`),
+          " の関数の連続性を言う段で使う。",
         ],
       ]),
       paragraph([
@@ -233,6 +264,9 @@ export default defineBlocks([
         "2026-10-31: 章立ての組み直しで、臨界点の章の注記 remark_real_analysis_escape_chapter_E から、数学的道具立ての章に残った 4 項が使う (R3)(R4) の宣言を、その文面のまま分けて置いた。",
         "2026-11-02: elementary_sine_bounds を分けるときに、証明が使っていた sin・cos の導関数と、根拠なしで使っていた π の数値を、外部から持ち込む事実として足した。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認）: 円周率の項の arcsin(1) = π/2 を、数学的道具立てに足した arcsin_of_one_is_half_pi の参照にした（π の正は数学的道具立てへ移した pi_is_positive が持つ）。円周率の数値の評価を使うブロックの一覧を、いま実際に使う pi_squared_numerical_bounds・second_derivative_log_divergence に直した（three_halves_power_integral_bound・sine_integral_two_sided・log_integral_two_sided_bounds は π > 0 だけを使い、それは pi_is_positive から引く）。",
+        "2026-12-13: 代表の指示で実数の cos・sin・π を real_cos_sin_and_pi_used_without_proof が定義せずに用いるものにしたので、正弦・余弦の導関数の項と円周率の数値の評価の項を消し（円周率の数値はそのブロックへ移った）、本文から参照用ノートへ移した argument_minus_sine_nonnegative・cosine_quadratic_lower_bound・sine_cubic_lower_bound を前置きと使う段の一覧から除いた。sine_integral_two_sided が被積分関数の連続性を正弦の導関数ではなく正弦の連続性から言うようになったので、微分の公式の項に連続な関数の和・定数倍・積・商・合成の連続性を足した。",
+        "2026-12-13: gamma_derivatives_in_kappa (4) が [0,2π]×[κ_1,κ_2] 上の 2 変数の関数の連続性を、1 変数の連続な関数の和・積・合成から根拠なしに言っていた（射影も 2 変数の連続性の意味も書いていなかった）ので、2 変数の関数の連続性（定義・射影・和・定数倍・積・商・1 変数の連続な関数との合成・一方の変数を固定した関数）を本文では証明しない一般の事実として足し、題・前置き・使う段の一覧に gamma_derivatives_in_kappa と second_derivative_log_divergence を書いた。",
+        "2026-12-13: 1 変数の関数の連続性を定めていなかったので、real_cos_sin_and_pi_used_without_proof の連続性と同じ ε-δ の形（|x′ − x| < δ ならば |g(x′) − g(x)| < ε）で定める項を足し、2 変数の関数の連続性の定義も同じ狭義の不等号にそろえた。微分の公式を使う段の一覧に、gamma_derivatives_in_kappa (2) の γ の 2 回微分可能性と導関数を求める段を足した。",
       ],
     },
   },
@@ -1574,690 +1608,6 @@ t
   },
 
   {
-    id: "critical_claim_zero_in_closed_interval_from_minus_half_pi_to_half_pi",
-    kind: "claim",
-    title: { tex: String.raw`0 \in [-\pi/2,\pi/2]` },
-    labels: ["zero_in_closed_interval_from_minus_half_pi_to_half_pi"],
-    lean: ["Ising2D.zero_in_closed_interval_from_minus_half_pi_to_half_pi"],
-    statement: [
-      paragraph([
-        ref("arcsin_is_bijection"),
-        " の ",
-        math(String.raw`\pi \in \mathbb{R}`),
-        "（",
-        ref("arcsin_of_one_is_half_pi"),
-        " により ",
-        math(String.raw`\arcsin(1) = \pi/2`),
-        "）について ",
-        math(String.raw`0 \in [-\pi/2,\pi/2]`),
-        "、すなわち ",
-        math(String.raw`-\pi/2 \leq 0 \leq \pi/2`),
-        " である（",
-        math(String.raw`\mathbb{R}`),
-        " を使うのは、",
-        math(String.raw`\pi`),
-        " が弧の長さで定まる実数だからである）。ここで ",
-        math(String.raw`-\pi/2`),
-        " は ",
-        math(String.raw`-(\pi/2)`),
-        " を表す。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "準備。",
-        math(String.raw`2`),
-        " は ",
-        ref("def_real_two"),
-        " の ",
-        math(String.raw`2 = 1 + 1 \in \mathbb{R}`),
-        " である。",
-        math(String.raw`2^{-1} \in \mathbb{R}`),
-        " は ",
-        math(String.raw`2`),
-        " の乗法の逆元（",
-        ref("real_two_is_nonzero"),
-        " の ",
-        math(String.raw`2 \neq 0`),
-        " により ",
-        ref("set_and_algebra_notation"),
-        " の体 ",
-        math(String.raw`\mathbb{R}`),
-        " に在る）である。",
-        ref("real_zero_less_than_two"),
-        " の ",
-        math(String.raw`0 < 2`),
-        " に ",
-        ref("real_inverse_of_positive_is_positive"),
-        "（",
-        math(String.raw`a \to 2`),
-        "）を当てて ",
-        math(String.raw`0 < 2^{-1}`),
-        " である。",
-      ]),
-      paragraph(["主張の右側の不等号 ", math(String.raw`0 \leq \pi/2`), " を示す。"]),
-      displayMath(String.raw`\begin{aligned}
-0
-&< \pi\cdot 2^{-1}
-&&\bigl(\because\ \blkref{pi_is_positive}\ \text{の}\ 0 < \pi\ \text{と準備の}\ 0 < 2^{-1}\ \text{と、}\mathbb{R}\ \text{で正の数どうしの積は正（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \pi/2
-&&\bigl(\because\ \blkref{def_real_quotient}\ (y \to \pi,\ z \to 2)\ \text{を右辺から左辺へ}\bigr)
-\end{aligned}`),
-      paragraph(["主張の左側の不等号 ", math(String.raw`-\pi/2 \leq 0`), " を示す。"]),
-      displayMath(String.raw`\begin{aligned}
--\pi/2
-&= -\pi/2 + 0
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ x + 0 = x\ (x \to -\pi/2)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
-&< -\pi/2 + \pi/2
-&&\bigl(\because\ \text{上の}\ 0 < \pi/2\ \text{と、}\mathbb{R}\ \text{の順序と加法の両立}\ x < y \Rightarrow c + x < c + y\ \text{（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）の}\ x \to 0,\ y \to \pi/2,\ c \to -\pi/2\bigr)\\
-&= \pi/2 + (-\pi/2)
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の可換律}\ a + b = b + a\ \text{（}\blkref{set_and_algebra_notation}\text{）の}\ a \to -\pi/2,\ b \to \pi/2\bigr)\\
-&= 0
-&&\bigl(\because\ \blkref{def_real_difference}\ \text{の加法の逆元}\ z + (-z) = 0\ (z \to \pi/2)\bigr)
-\end{aligned}`),
-      paragraph([
-        "狭義の不等号は等号を含まない不等号を含意するので ",
-        math(String.raw`-\pi/2 \leq 0`),
-        " と ",
-        math(String.raw`0 \leq \pi/2`),
-        " が成り立ち、",
-        math(String.raw`0 \in [-\pi/2,\pi/2]`),
-        " である。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-08: sine_zero（sin 0 の定義域）・arctan_zero の最後の行・relation_of_gamma_2_theta_tilde の準備の第五の arcsin(0) = 0 の鎖（この鎖は後で外した）が、0 ∈ [−π/2,π/2] を根拠なしに使っていたので足した。arcsin(0) を経ずに arcsin(−1) < arcsin(1) から示すので、sine_zero との循環は無い。cosine_zero の 1 行目（def_cos の定義域）も同じ。",
-        "2026-11-08: 証明の準備にあった arcsin(−1) = −π/2・−π/2 < π/2・0 < π の 3 本の鎖を独立の主張 pi_is_positive へ移し、0 < π/2 の鎖の根拠をその参照にした。",
-        "2026-11-09: 主張の π の説明を、remark_real_analysis_facts_R3_R4 の円周率の項から、arcsin_is_bijection の π と arcsin_of_one_is_half_pi の参照にした（pi_is_positive と揃えた）。値と主張は不変。",
-        "四層のうち記述と SageMath まで。Lean は置かない: 本文の π は弧の長さで定めた実数（arcsin(1) = π/2）で、Lean の Real.pi は定義が違い、本文の arcsin・sin・弧の長さの具体版も Lean に無いので、人手と 1 対 1 の具体版を置けない。",
-        "2026-12-06: Lean の具体版 zero_in_closed_interval_from_minus_half_pi_to_half_pi を置いた。π は Lean の Real.pi で読む（pi_squared_numerical_bounds の具体版と同じ読み方）。sine_zero・cosine_zero の具体版がこの主張を引くため。直前の「Lean は置かない」はこの日までの扱いである。",
-        "2026-11-15（Lean の通しの証明のゴールラインの確認）: 0 < π/2 の鎖の 1 行目 0 = 0/2 の名前だけの根拠「ℝ で 0/x = 0（x ≠ 0）」を real_zero_divided_is_zero（x → 2）を右辺から左辺へ当てる参照に替えた。式は不変。",
-        "2026-11-15（Lean の通しの証明のゴールラインの確認）: 0 < π/2 の鎖の根拠「x < y, c > 0 ⇒ x/c < y/c」は順序体の公理ではなく導いた事実だったので、準備に 0 < 2^{-1}（正の数の逆数は正）を置き、鎖を 0 < π·2^{-1}（正の数どうしの積は正）= π/2（def_real_quotient を右辺から左辺へ）の 2 行に替えた（1 行目の 0 = 0/2 は要らなくなったので外した）。−π/2 < 0 の鎖の a + 0 = a・順序と加法の両立に set_and_algebra_notation の参照を付け、「−a + a = 0」の 1 行を加法の可換則と def_real_difference の加法の逆元の 2 行に割った。鎖の両端と主張は不変。",
-        "2026-11-15（Lean の通しの証明のゴールラインの確認）: 準備の 2 ≠ 0・0 < 2 と「ℝ で正の数の逆数は正」の名前だけの根拠を、2 を def_real_two の 1 + 1 と明記したうえで real_two_is_nonzero・real_zero_less_than_two・新しく足した主張 real_inverse_of_positive_is_positive（a → 2）の参照に替えた。準備の結論 0 < 2^{-1} と鎖・主張は不変。",
-        "2026-11-17（Lean の通しの証明のゴールラインの確認）: −π/2 < 0 の鎖の 1 行目で、ℝ の加法の単位元を set_and_algebra_notation で引く根拠が、使った式 −π/2 + 0 = −π/2 を参照の後ろに置き、形と代入を書いていなかったので、000_calculation_formulae_20_29.ts の同じ行と同じ「0 は ℝ の加法の単位元 形 (代入)（参照）」の並びにした（x + 0 = x の x → −π/2 を右辺から左辺へ）。式・鎖の両端・段数は不変。SageMath の検算 check_unit_rows_cite_set_and_algebra_notation.sage を足した。",
-      ],
-    },
-  },
-
-  {
-    id: "critical_claim_sine_zero",
-    kind: "claim",
-    title: { tex: String.raw`\sin 0 = 0` },
-    labels: ["sine_zero"],
-    lean: ["Ising2D.sine_zero"],
-    statement: [
-      paragraph([
-        ref("def_sin"),
-        " の ",
-        math(String.raw`\sin`),
-        " について ",
-        math(String.raw`\sin 0 = 0`),
-        "。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        math(String.raw`y_0 := \sin 0 \in [-1,1]`),
-        " とおく（",
-        ref("zero_in_closed_interval_from_minus_half_pi_to_half_pi"),
-        " より ",
-        math(String.raw`0`),
-        " は ",
-        ref("def_sin"),
-        " の ",
-        math(String.raw`\sin`),
-        " の定義域 ",
-        math(String.raw`[-\pi/2,\pi/2]`),
-        " に入る）。",
-        ref("def_sin"),
-        " より ",
-        math(String.raw`\arcsin(y_0) = 0`),
-        " である。",
-        math(String.raw`y_0 > 0`),
-        " と仮定すると ",
-        math(String.raw`-y_0 \in [-1,0)`),
-        " であり、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\arcsin(-y_0)
-&= -\arcsin(-(-y_0))
-&&(\because\ \blkref{def_arcsin}\ \text{の第二の式。}-1 \leq -y_0 < 0)\\
-&= -\arcsin(y_0)
-&&(\because\ -(-y_0) = y_0)\\
-&= -0
-&&(\because\ \arcsin(y_0) = 0)\\
-&= 0
-\end{aligned}`),
-      paragraph([
-        "となる。一方 ",
-        math(String.raw`-y_0 < y_0`),
-        " なので ",
-        ref("arcsin_is_bijection"),
-        " の狭義単調増加より ",
-        math(String.raw`\arcsin(-y_0) < \arcsin(y_0) = 0`),
-        " であり、矛盾する。",
-        math(String.raw`y_0 < 0`),
-        " と仮定すると ",
-        math(String.raw`y_0 \in [-1,0)`),
-        " であり、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\arcsin(-y_0)
-&= -(-\arcsin(-y_0))
-&&(\because\ \mathbb{R}\ \text{の四則})\\
-&= -\arcsin(y_0)
-&&(\because\ \blkref{def_arcsin}\ \text{の第二の式。}-1 \leq y_0 < 0)\\
-&= -0
-&&(\because\ \arcsin(y_0) = 0)\\
-&= 0
-\end{aligned}`),
-      paragraph([
-        "となる。一方 ",
-        math(String.raw`y_0 < -y_0`),
-        " なので ",
-        ref("arcsin_is_bijection"),
-        " の狭義単調増加より ",
-        math(String.raw`0 = \arcsin(y_0) < \arcsin(-y_0)`),
-        " であり、矛盾する。よって ",
-        math(String.raw`y_0 = 0`),
-        "、すなわち ",
-        math(String.raw`\sin 0 = 0`),
-        " である。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-02: elementary_sine_bounds を分けるときに、積分の端点 0 での値に要るので足した。",
-      ],
-    },
-  },
-
-  {
-    id: "critical_claim_arctan_zero",
-    kind: "claim",
-    title: { tex: String.raw`\arctan 0 = 0` },
-    labels: ["arctan_zero"],
-    lean: ["Ising2D.arctan_zero"],
-    statement: [
-      paragraph([
-        ref("def_arctan"),
-        " の ",
-        math(String.raw`\arctan`),
-        " について、",
-        math(String.raw`0 \in \mathbb{R}`),
-        " での値は ",
-        math(String.raw`\arctan 0 = 0`),
-        " である（",
-        math(String.raw`\mathbb{R}`),
-        " を使うのは、",
-        math(String.raw`\arctan`),
-        " の定義域と値域が実数だからである）。",
-      ]),
-    ],
-    proof: [
-      displayMath(String.raw`\begin{aligned}
-\arctan 0
-&= \arcsin\!\left(\frac{0}{\sqrt{1+0^2}^{(\mathbb{R}_{\geq 0})}}\right)
-&&(\because\ \blkref{def_arctan}\ \text{の}\ x \to 0)\\
-&= \arcsin\!\left(\frac{0}{\sqrt{1+0\cdot 0}^{(\mathbb{R}_{\geq 0})}}\right)
-&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ \text{の}\ r \to 0\bigr)\\
-&= \arcsin\!\left(\frac{0}{\sqrt{1+0}^{(\mathbb{R}_{\geq 0})}}\right)
-&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0)\bigr)\\
-&= \arcsin\!\left(\frac{0}{\sqrt{1}^{(\mathbb{R}_{\geq 0})}}\right)
-&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ x + 0 = x\ (x \to 1)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \arcsin\!\left(\frac{0}{1}\right)
-&&\bigl(\because\ \blkref{sqrt_of_real_one_is_one}\bigr)\\
-&= \arcsin(0)
-&&\bigl(\because\ \blkref{real_zero_divided_is_zero}\ (x \to 1\text{。}1 \neq 0\ \text{は体 }\mathbb{R}\ (\blkref{set_and_algebra_notation})\ \text{の公理}\ 0 \neq 1)\bigr)\\
-&= \arcsin(\sin 0)
-&&(\because\ \blkref{sine_zero})\\
-&= 0
-&&\bigl(\because\ \blkref{def_sin}\ \text{を}\ 0 \in [-\pi/2,\pi/2]\ (\blkref{zero_in_closed_interval_from_minus_half_pi_to_half_pi})\ \text{で}\bigr)
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-08: relation_of_gamma_2_theta_tilde の準備の第五にあった arctan 0 の鎖を独立の主張にした。inverse_of_sqrt_cc の φ_polar(1_C) の鎖と relation_of_gamma_2_theta_tilde の (3)(4) の鎖が引く。",
-        "2026-11-14（Lean の通しの証明のゴールラインの確認）: 3 行目 0·0 = 0 の名前だけの根拠「ℝ で 0·x = 0（ℝ は体）」を real_zero_times_is_zero（x → 0）の参照に替えた。式は不変。",
-        "2026-11-15（Lean の通しの証明のゴールラインの確認）: 6 行目 0/1 = 0 の名前だけの根拠「ℝ で 0/x = 0（x ≠ 0）（ℝ は体）」を real_zero_divided_is_zero（x → 1）の参照に替えた。式は不変。",
-        "2026-11-15（Lean の通しの証明のゴールラインの確認）: 4 行目の名前だけの根拠「ℝ で a + 0 = a」を set_and_algebra_notation の加法の単位元の参照に替え、6 行目の 1 ≠ 0 に体の公理 0 ≠ 1（set_and_algebra_notation）の根拠を付けた。式は不変。",
-        "2026-11-17（Lean の通しの証明のゴールラインの確認）: 4 行目で、ℝ の加法の単位元を set_and_algebra_notation で引く根拠が、使った式 1 + 0 = 1 を参照の後ろに置き、形と代入を書いていなかったので、000_calculation_formulae_20_29.ts の同じ行と同じ「0 は ℝ の加法の単位元 形 (代入)（参照）」の並びにした（x + 0 = x の x → 1）。式・鎖の両端・段数は不変。SageMath の検算 check_unit_rows_cite_set_and_algebra_notation.sage を足した。",
-      ],
-    },
-  },
-
-  {
-    id: "critical_claim_cosine_zero",
-    kind: "claim",
-    title: { tex: String.raw`\cos 0 = 1` },
-    labels: ["cosine_zero"],
-    lean: ["Ising2D.cosine_zero"],
-    statement: [
-      paragraph([
-        ref("def_cos"),
-        " の ",
-        math(String.raw`\cos`),
-        " について ",
-        math(String.raw`\cos 0 = 1`),
-        "。",
-      ]),
-    ],
-    proof: [
-      displayMath(String.raw`\begin{aligned}
-\cos 0
-&= \sqrt{1-(\sin 0)^2}^{(\mathbb{R}_{\geq 0})}
-&&\bigl(\because\ \blkref{def_cos}\ \text{の}\ \theta \to 0\text{。}0 \in [-\pi/2,\pi/2]\ \text{は}\ \blkref{zero_in_closed_interval_from_minus_half_pi_to_half_pi}\bigr)\\
-&= \sqrt{1-0^2}^{(\mathbb{R}_{\geq 0})}
-&&(\because\ \blkref{sine_zero})\\
-&= \sqrt{1-0\cdot 0}^{(\mathbb{R}_{\geq 0})}
-&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0)\bigr)\\
-&= \sqrt{1-0}^{(\mathbb{R}_{\geq 0})}
-&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0)\bigr)\\
-&= \sqrt{1}^{(\mathbb{R}_{\geq 0})}
-&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to 1)\bigr)\\
-&= 1
-&&(\because\ \blkref{sqrt_of_real_one_is_one})
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-02: elementary_sine_bounds を分けるときに、積分の端点 0 での値に要るので足した。",
-        "2026-11-08（Lean の通しの証明のゴールラインの確認）: 鎖の最後の行 √1 = 1 が 1 ≥ 0・1^2 = 1・definition_of_sqrt_r_positive の一意性を 1 行で使っていたので、sqrt_of_real_one_is_one の参照にした。値と主張は不変。",
-        "2026-11-08（Lean の通しの証明のゴールラインの確認）: 「ℝ の四則」1 行（0^2 = 0・1 − 0 = 1 を 1 行で使っていた）を、square_of_real_number_is_product（r → 0）、ℝ で 0·x = 0（x → 0）、ℝ で a − 0 = a（a → 1）の 3 行に割った。値と主張は不変。",
-        "2026-11-14（Lean の通しの証明のゴールラインの確認）: 4 行目 0·0 = 0 の名前だけの根拠「ℝ で 0·x = 0（ℝ は体）」を real_zero_times_is_zero（x → 0）の参照に替えた。式は不変。",
-        "2026-11-15（Lean の通しの証明のゴールラインの確認）: 5 行目 1 − 0 = 1 の名前だけの根拠「ℝ で a − 0 = a（ℝ は体）」を real_minus_zero_is_self（a → 1）の参照に替えた。式は不変。",
-      ],
-    },
-  },
-
-  {
-    id: "critical_claim_sine_of_half_pi_is_one",
-    kind: "claim",
-    title: { tex: String.raw`\sin(\pi/2) = 1` },
-    labels: ["sine_of_half_pi_is_one"],
-    lean: ["Ising2D.sine_of_half_pi_is_one"],
-    statement: [
-      paragraph([
-        ref("def_sin"),
-        " の ",
-        math(String.raw`\sin`),
-        " と ",
-        ref("arcsin_is_bijection"),
-        " の ",
-        math(String.raw`\pi \in \mathbb{R}`),
-        " について ",
-        math(String.raw`\sin(\pi/2) = 1`),
-        " である（",
-        math(String.raw`\mathbb{R}`),
-        " を使うのは、",
-        math(String.raw`\sin`),
-        " の定義域と ",
-        math(String.raw`\pi`),
-        " が実数だからである）。",
-      ]),
-    ],
-    proof: [
-      displayMath(String.raw`\begin{aligned}
-\sin(\pi/2)
-&= \sin(\arcsin(1))
-&&(\because\ \blkref{arcsin_of_one_is_half_pi}\ \text{を右辺から左辺へ})\\
-&= 1
-&&(\because\ \pi/2 = \arcsin(1) \in [-\pi/2,\pi/2]\ (\blkref{arcsin_is_bijection}\ \text{の値域})\ \text{で}\ \blkref{def_sin}\ \text{の}\ y\ \text{はただ一つ。}\arcsin(1) = \pi/2\ \text{なので}\ y = 1)
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-16（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p23)。cos(π/2)・sin(π/2) を主張にする件）: relation_of_gamma_2_theta_tilde の準備の第五にあった sin(π/2) = 1 の鎖を独立の主張にした。1 行目の根拠に「右辺から左辺へ」を添えた（式は不変）。(5) の主の鎖が引く。",
-        "四層のうち記述と SageMath まで。Lean は置かない: 本文の sin は弧の長さで定めた arcsin の逆で、Lean の Real.sin・Real.pi とは定義が違い、本文の弧の長さの具体版も Lean に無いので、人手と 1 対 1 の具体版を置けない（arcsin_of_one_is_half_pi と同じ理由）。",
-        "2026-12-06: 直前の注の理由は、この日の扱いと食い違う。この日に sine_zero・cosine_zero・cosine_at_most_one・zero_in_closed_interval_from_minus_half_pi_to_half_pi などの具体版を、本文の sin・cos・π を Lean の Real.sin・Real.cos・Real.pi で、def_sin・def_arcsin・arcsin_is_bijection を mathlib の Real.arcsin の性質（Real.arcsin_sin・Real.arcsin_neg・Real.strictMonoOn_arcsin）で読んで置いた。同じ読み方なら、この主張の鎖も arcsin_of_one_is_half_pi を Real.arcsin_one で、def_sin を Real.sin_arcsin で読んで写せるので、「定義が違うので置けない」はこの主張だけを区別する理由にならない。この主張に具体版が無いことに、数学上の理由は無い。",
-      ],
-    },
-  },
-
-  {
-    id: "critical_claim_cosine_of_half_pi_is_zero",
-    kind: "claim",
-    title: { tex: String.raw`\cos(\pi/2) = 0` },
-    labels: ["cosine_of_half_pi_is_zero"],
-    lean: ["Ising2D.cosine_of_half_pi_is_zero"],
-    statement: [
-      paragraph([
-        ref("def_cos"),
-        " の ",
-        math(String.raw`\cos`),
-        " と ",
-        ref("arcsin_is_bijection"),
-        " の ",
-        math(String.raw`\pi \in \mathbb{R}`),
-        " について ",
-        math(String.raw`\cos(\pi/2) = 0`),
-        " である（",
-        math(String.raw`\mathbb{R}`),
-        " を使うのは、",
-        math(String.raw`\cos`),
-        " の定義域と ",
-        math(String.raw`\pi`),
-        " が実数だからである）。",
-      ]),
-    ],
-    proof: [
-      displayMath(String.raw`\begin{aligned}
-\cos(\pi/2)
-&= \sqrt{1-(\sin(\pi/2))^2}^{(\mathbb{R}_{\geq 0})}
-&&\bigl(\because\ \blkref{def_cos}\ \text{の}\ \theta \to \pi/2\text{。}\pi/2 = \arcsin(1) \in [-\pi/2,\pi/2]\ \text{は}\ \blkref{arcsin_of_one_is_half_pi}\ \text{と}\ \blkref{arcsin_is_bijection}\ \text{の値域}\bigr)\\
-&= \sqrt{1-1^2}^{(\mathbb{R}_{\geq 0})}
-&&(\because\ \blkref{sine_of_half_pi_is_one})\\
-&= \sqrt{1-1}^{(\mathbb{R}_{\geq 0})}
-&&\bigl(\because\ \blkref{power_of_real_one_is_one}\ \text{の}\ m \to 2\bigr)\\
-&= \sqrt{0}^{(\mathbb{R}_{\geq 0})}
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ a - a = 0\ \text{（}\mathbb{R}\ \text{は体 }\blkref{set_and_algebra_notation}\text{）の}\ a \to 1\bigr)\\
-&= 0
-&&\bigl(\because\ \blkref{sqrt_of_real_zero_is_zero}\bigr)
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-16（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p23)。cos(π/2)・sin(π/2) を主張にする件）: relation_of_gamma_2_theta_tilde の準備の第五にあった cos(π/2) = 0 の鎖を独立の主張にした。1 行目の根拠に、def_cos の定義域に π/2 が入る理由（arcsin_of_one_is_half_pi と arcsin_is_bijection の値域）を足し、2 行目の「上の sin(π/2) = 1」を sine_of_half_pi_is_one の参照にした。値と鎖の式は不変。",
-        "四層のうち記述と SageMath まで。Lean は置かない（sine_of_half_pi_is_one と同じ理由）。",
-        "2026-12-06: 直前の注の理由は、この日の扱いと食い違う（sine_of_half_pi_is_one の 2026-12-06 の注と同じ）。この主張の鎖も、def_cos を Real.cos_eq_sqrt_one_sub_sin_sq（cosine_at_most_one の具体版と同じ読み方）で読めば写せる。この主張に具体版が無いことに、数学上の理由は無い。",
-      ],
-    },
-  },
-
-  {
-    id: "critical_claim_cosine_at_most_one",
-    kind: "claim",
-    title: { tex: String.raw`\cos v \leq 1` },
-    labels: ["cosine_at_most_one"],
-    lean: ["Ising2D.cosine_at_most_one"],
-    statement: [
-      paragraph([
-        ref("def_cos"),
-        " の ",
-        math(String.raw`\cos`),
-        " について、",
-        math(String.raw`v \in [-\pi/2,\pi/2]`),
-        " ならば ",
-        math(String.raw`\cos v \leq 1`),
-        "。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        math(String.raw`c := \cos v \in \mathbb{R}`),
-        " とおく。",
-        ref("def_cos"),
-        " と ",
-        ref("definition_of_sqrt_r_positive"),
-        " より ",
-        math(String.raw`c \geq 0`),
-        " であり、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-c^2
-&= \left(\sqrt{1-(\sin v)^2}^{(\mathbb{R}_{\geq 0})}\right)^2
-&&(\because\ \blkref{def_cos})\\
-&= 1-(\sin v)^2
-&&(\because\ \blkref{definition_of_sqrt_r_positive})\\
-&\leq 1
-&&(\because\ (\sin v)^2 \geq 0)
-\end{aligned}`),
-      paragraph([
-        "である。",
-        math(String.raw`1 < c`),
-        " と仮定すると ",
-        math(String.raw`c > 1 > 0`),
-        " であり、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-c^2
-&= c \cdot c\\
-&> 1 \cdot c
-&&(\because\ 1 < c\ \text{の両辺に}\ c > 0\ \text{を掛ける})\\
-&> 1 \cdot 1
-&&(\because\ 1 < c\ \text{の両辺に}\ 1 > 0\ \text{を掛ける})\\
-&= 1
-\end{aligned}`),
-      paragraph([
-        "となって ",
-        math(String.raw`c^2 \leq 1`),
-        " に反する。よって ",
-        math(String.raw`c \leq 1`),
-        " である。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-02: elementary_sine_bounds を分けるときに、被積分関数 1 - cos v の符号に要るので足した。",
-      ],
-    },
-  },
-
-  {
-    id: "critical_claim_argument_minus_sine_nonnegative",
-    kind: "claim",
-    title: { tex: String.raw`t - \sin t \geq 0 \quad (0 \leq t \leq \pi/2)` },
-    labels: ["argument_minus_sine_nonnegative"],
-    lean: ["Ising2D.argument_minus_sine_nonnegative"],
-    statement: [
-      paragraph([
-        ref("def_sin"),
-        " の ",
-        math(String.raw`\sin`),
-        " について、",
-        math(String.raw`t \in [0,\pi/2]`),
-        " ならば ",
-        math(String.raw`t - \sin t \geq 0`),
-        "。",
-        math(String.raw`\mathbb{R}`),
-        " を使うのは、証明で区間 ",
-        math(String.raw`[0,t]`),
-        " 上の積分を使うからである（",
-        ref("remark_real_analysis_facts_R3_R4"),
-        " の (R3)(R4)）。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        math(String.raw`t = 0`),
-        " なら ",
-        ref("sine_zero"),
-        " より ",
-        math(String.raw`t - \sin t = 0 - 0 = 0`),
-        "。以下 ",
-        math(String.raw`t > 0`),
-        " とする。",
-        math(String.raw`[0,t] \subset [-\pi/2,\pi/2]`),
-        " なので、",
-        ref("remark_real_analysis_facts_R3_R4"),
-        " の微分の公式と正弦・余弦の導関数より ",
-        math(String.raw`F(u) := u - \sin u`),
-        " は ",
-        math(String.raw`[0,t]`),
-        " 上微分可能で ",
-        math(String.raw`F'(u) = 1 - \cos u`),
-        " であり、",
-        math(String.raw`\cos`),
-        " は微分可能なので ",
-        math(String.raw`F'`),
-        " は連続である。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-t - \sin t
-&= (t - \sin t) - (0 - \sin 0)
-&&(\because\ \blkref{sine_zero}\ \text{より}\ 0 - \sin 0 = 0)\\
-&= \int_0^t (1 - \cos u)\,du
-&&(\because\ \text{(R4) を}\ F\ \text{に})\\
-&\geq \int_0^t 0\,du
-&&(\because\ \text{(R3) の単調性と、}u \in [0,t]\ \text{で}\ 1 - \cos u \geq 0\text{。}\blkref{cosine_at_most_one})\\
-&= 0 - 0
-&&(\because\ \text{(R4) を定数関数}\ 0\ \text{に。微分の公式で導関数は}\ 0)\\
-&= 0
-&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to 0)\bigr)
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-02: 旧 elementary_sine_bounds の Step 1 を独立の主張にした。sin の定義域が [-π/2, π/2] なので t の範囲を t ≥ 0 から [0, π/2] に改め、端点 0 での値と 1 - cos u ≥ 0 の根拠を足した。",
-        "2026-11-16（Lean の通しの証明のゴールラインの確認）: 鎖の最後の行 0 − 0 = 0 に根拠が無かったので、real_minus_zero_is_self（a → 0）の参照を付けた。式は不変。",
-      ],
-    },
-  },
-
-  {
-    id: "critical_claim_cosine_quadratic_lower_bound",
-    kind: "claim",
-    title: { tex: String.raw`\cos t - 1 + \tfrac{t^2}{2} \geq 0 \quad (0 \leq t \leq \pi/2)` },
-    labels: ["cosine_quadratic_lower_bound"],
-    lean: ["Ising2D.cosine_quadratic_lower_bound"],
-    statement: [
-      paragraph([
-        ref("def_cos"),
-        " の ",
-        math(String.raw`\cos`),
-        " について、",
-        math(String.raw`t \in [0,\pi/2]`),
-        " ならば ",
-        math(String.raw`\cos t - 1 + \tfrac{t^2}{2} \geq 0`),
-        "。",
-        math(String.raw`\mathbb{R}`),
-        " を使うのは、証明で区間 ",
-        math(String.raw`[0,t]`),
-        " 上の積分を使うからである（",
-        ref("remark_real_analysis_facts_R3_R4"),
-        " の (R3)(R4)）。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        math(String.raw`t = 0`),
-        " なら ",
-        ref("cosine_zero"),
-        " より ",
-        math(String.raw`\cos t - 1 + \tfrac{t^2}{2} = 1 - 1 + 0 = 0`),
-        "。以下 ",
-        math(String.raw`t > 0`),
-        " とする。",
-        math(String.raw`[0,t] \subset [-\pi/2,\pi/2]`),
-        " なので、",
-        ref("remark_real_analysis_facts_R3_R4"),
-        " の微分の公式と正弦・余弦の導関数より ",
-        math(String.raw`G(u) := \cos u - 1 + \tfrac{u^2}{2}`),
-        " は ",
-        math(String.raw`[0,t]`),
-        " 上微分可能で ",
-        math(String.raw`G'(u) = -\sin u + u = u - \sin u`),
-        " であり、",
-        math(String.raw`\sin`),
-        " は微分可能なので ",
-        math(String.raw`G'`),
-        " は連続である。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\cos t - 1 + \frac{t^2}{2}
-&= \left(\cos t - 1 + \frac{t^2}{2}\right) - \left(\cos 0 - 1 + \frac{0^2}{2}\right)
-&&(\because\ \blkref{cosine_zero}\ \text{より}\ \cos 0 - 1 + \tfrac{0^2}{2} = 0)\\
-&= \int_0^t (u - \sin u)\,du
-&&(\because\ \text{(R4) を}\ G\ \text{に})\\
-&\geq \int_0^t 0\,du
-&&(\because\ \text{(R3) の単調性と、}u \in [0,t]\ \text{で}\ u - \sin u \geq 0\text{。}\blkref{argument_minus_sine_nonnegative})\\
-&= 0 - 0
-&&(\because\ \text{(R4) を定数関数}\ 0\ \text{に。微分の公式で導関数は}\ 0)\\
-&= 0
-&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to 0)\bigr)
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-02: 旧 elementary_sine_bounds の Step 2 の前半を独立の主張にした。t の範囲を [0, π/2] に改め、端点 0 での値と導関数の根拠を足した。",
-        "2026-11-16（Lean の通しの証明のゴールラインの確認）: 鎖の最後の行 0 − 0 = 0 に根拠が無かったので、real_minus_zero_is_self（a → 0）の参照を付けた。式は不変。",
-      ],
-    },
-  },
-
-  {
-    id: "critical_claim_sine_cubic_lower_bound",
-    kind: "claim",
-    title: { tex: String.raw`\sin t - t + \tfrac{t^3}{6} \geq 0 \quad (0 \leq t \leq \pi/2)` },
-    labels: ["sine_cubic_lower_bound"],
-    lean: ["Ising2D.sine_cubic_lower_bound"],
-    statement: [
-      paragraph([
-        ref("def_sin"),
-        " の ",
-        math(String.raw`\sin`),
-        " について、",
-        math(String.raw`t \in [0,\pi/2]`),
-        " ならば ",
-        math(String.raw`\sin t - t + \tfrac{t^3}{6} \geq 0`),
-        "。",
-        math(String.raw`\mathbb{R}`),
-        " を使うのは、証明で区間 ",
-        math(String.raw`[0,t]`),
-        " 上の積分を使うからである（",
-        ref("remark_real_analysis_facts_R3_R4"),
-        " の (R3)(R4)）。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        math(String.raw`t = 0`),
-        " なら ",
-        ref("sine_zero"),
-        " より ",
-        math(String.raw`\sin t - t + \tfrac{t^3}{6} = 0 - 0 + 0 = 0`),
-        "。以下 ",
-        math(String.raw`t > 0`),
-        " とする。",
-        math(String.raw`[0,t] \subset [-\pi/2,\pi/2]`),
-        " なので、",
-        ref("remark_real_analysis_facts_R3_R4"),
-        " の微分の公式と正弦・余弦の導関数より ",
-        math(String.raw`H(v) := \sin v - v + \tfrac{v^3}{6}`),
-        " は ",
-        math(String.raw`[0,t]`),
-        " 上微分可能で ",
-        math(String.raw`H'(v) = \cos v - 1 + \tfrac{v^2}{2}`),
-        " であり、",
-        math(String.raw`\cos`),
-        " は微分可能なので ",
-        math(String.raw`H'`),
-        " は連続である。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\sin t - t + \frac{t^3}{6}
-&= \left(\sin t - t + \frac{t^3}{6}\right) - \left(\sin 0 - 0 + \frac{0^3}{6}\right)
-&&(\because\ \blkref{sine_zero}\ \text{より}\ \sin 0 - 0 + \tfrac{0^3}{6} = 0)\\
-&= \int_0^t \left(\cos v - 1 + \frac{v^2}{2}\right)dv
-&&(\because\ \text{(R4) を}\ H\ \text{に})\\
-&\geq \int_0^t 0\,dv
-&&(\because\ \text{(R3) の単調性と、}v \in [0,t]\ \text{で}\ \cos v - 1 + \tfrac{v^2}{2} \geq 0\text{。}\blkref{cosine_quadratic_lower_bound})\\
-&= 0 - 0
-&&(\because\ \text{(R4) を定数関数}\ 0\ \text{に。微分の公式で導関数は}\ 0)\\
-&= 0
-&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to 0)\bigr)
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-02: 旧 elementary_sine_bounds の Step 2 の後半を独立の主張にした。t の範囲を [0, π/2] に改め、端点 0 での値と導関数の根拠を足した。",
-        "2026-11-16（Lean の通しの証明のゴールラインの確認）: 鎖の最後の行 0 − 0 = 0 に根拠が無かったので、real_minus_zero_is_self（a → 0）の参照を付けた。式は不変。",
-      ],
-    },
-  },
-
-  {
     id: "critical_claim_pi_squared_numerical_bounds",
     kind: "claim",
     title: { tex: String.raw`9.8696 \leq \pi^2 \leq 9.8697` },
@@ -2265,18 +1615,18 @@ t - \sin t
     lean: ["Ising2D.pi_squared_numerical_bounds"],
     statement: [
       paragraph([
-        ref("remark_real_analysis_facts_R3_R4"),
-        " の円周率の数値の評価の下で、",
-        math(String.raw`9.8696 \leq \pi^2 \leq 9.8697`),
-        "（",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の ",
         math(String.raw`\pi \in \mathbb{R}`),
-        "）。",
+        " について ",
+        math(String.raw`9.8696 \leq \pi^2 \leq 9.8697`),
+        "。",
       ]),
     ],
     proof: [
       paragraph([
-        ref("remark_real_analysis_facts_R3_R4"),
-        " の円周率の数値の評価より ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の円周率の数値より ",
         math(String.raw`0 < 3.141592 \leq \pi \leq 3.141593`),
         " である。",
       ]),
@@ -2311,6 +1661,7 @@ t - \sin t
         "2026-11-09（Lean の通しの証明のゴールラインの確認、二回目）: 準備の「円周率の数値の評価より」を remark_real_analysis_facts_R3_R4 の参照にした。値と主張は不変。",
         "2026-11-09（Lean の通しの証明のゴールラインの確認）: 根拠「π > 0」の 2 行を pi_is_positive の参照にした。値と主張は不変。",
         "2026-11-02: 旧 elementary_sine_bounds が根拠なしで使っていた 9.8696 ≤ π² ≤ 9.8697 を、外部から持ち込む円周率の数値の評価から導く主張にした。",
+        "2026-12-13: 代表の指示で π を real_cos_sin_and_pi_used_without_proof が定義せずに用いる実数にし、円周率の数値をそのブロックへ移したので、主張と準備の円周率の数値の根拠を remark_real_analysis_facts_R3_R4 からそのブロックの円周率の数値に替えた。鎖は不変。",
       ],
     },
   },
@@ -2412,7 +1763,7 @@ c_0
     lean: ["Ising2D.elementary_sine_bounds_cube"],
     statement: [
       paragraph([
-        ref("def_sin"),
+        ref("real_cos_sin_and_pi_used_without_proof"),
         " の ",
         math(String.raw`\sin`),
         " について、",
@@ -2429,16 +1780,16 @@ c_0
         math(String.raw`2 > 0`),
         " で割って ",
         math(String.raw`\tfrac{\theta}{2} \in [0,\tfrac{\pi}{2}]`),
-        " である。",
+        " である。これから次を得る。",
       ]),
+      displayMath(String.raw`\frac{\theta}{2} - \frac{1}{6}\left(\frac{\theta}{2}\right)^3 \leq \sin\frac{\theta}{2}
+\qquad (\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{の原点の近くの正弦の評価の下からの評価を}\ t = \tfrac{\theta}{2} \in [0,\tfrac{\pi}{2}]\ \text{に})`),
       displayMath(String.raw`\begin{aligned}
 \frac{\theta}{2} - \sin\frac{\theta}{2}
-&= \frac{1}{6}\left(\frac{\theta}{2}\right)^3 - \left(\sin\frac{\theta}{2} - \frac{\theta}{2} + \frac{1}{6}\left(\frac{\theta}{2}\right)^3\right)
-&&(\because\ \mathbb{R}\ \text{の四則})\\
-&\leq \frac{1}{6}\left(\frac{\theta}{2}\right)^3 - 0
-&&(\because\ \blkref{sine_cubic_lower_bound}\ \text{を}\ t = \tfrac{\theta}{2}\ \text{に})\\
+&\leq \frac{\theta}{2} - \left(\frac{\theta}{2} - \frac{1}{6}\left(\frac{\theta}{2}\right)^3\right)
+&&(\because\ \text{準備の不等式の両辺を}\ \tfrac{\theta}{2}\ \text{から引く})\\
 &= \frac{1}{6}\left(\frac{\theta}{2}\right)^3
-&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to \tfrac{1}{6}(\tfrac{\theta}{2})^3)\bigr)\\
+&&(\because\ \mathbb{R}\ \text{の四則})\\
 &= \frac{\theta^3}{48}
 &&(\because\ \mathbb{R}\ \text{の四則})
 \end{aligned}`),
@@ -2449,6 +1800,8 @@ c_0
         "2026-11-02: 1 ブロック 1 主張にするため、一般の t の三つの評価（argument_minus_sine_nonnegative・cosine_quadratic_lower_bound・sine_cubic_lower_bound）、c_0 の定義と数値評価、c_0 θ/2 ≤ sin(θ/2) ≤ θ/2（sine_half_angle_linear_bounds）を別のブロックへ分け、このブロックには上側の θ³/48 の評価だけを残した（下側 0 ≤ θ/2 - sin(θ/2) は argument_minus_sine_nonnegative の当てはめなので主張から外した）。",
         "2026-11-16（Lean の通しの証明のゴールラインの確認）: 第 1 式の上からの評価の最後の行 (1/6)(θ/2)³ − 0 = θ³/48（a − 0 = a と (1/6)(θ/2)³ = θ³/48 の 2 つを「ℝ の四則」1 つで使っていた）を、real_minus_zero_is_self（a → (1/6)(θ/2)³）の行と「ℝ の四則」の行の 2 行に割った。鎖の両端は不変。Lean の具体版 elementary_sine_bounds_cube は鎖の行を一つずつ写していない（linarith で閉じる）ので変えていない。",
         "2026-12-06: Lean の具体版 elementary_sine_bounds_cube を、第 1 式の上からの評価の鎖どおりに書き直した（sine_cubic_lower_bound を t = θ/2 に当てる行、real_minus_zero_is_self の行、ℝ の四則の行）。直前の注の「鎖の行を一つずつ写していない」はこの日までの扱いである。本文は変えていない。",
+        "2026-12-13: 代表の指示で sin を real_cos_sin_and_pi_used_without_proof が定義せずに用いるものにし、sine_cubic_lower_bound を参照用ノートへ移したので、sin をそのブロックの sin にし、鎖を、そのブロックの原点の近くの正弦の評価の下からの評価 t − t³/6 ≤ sin t（t = θ/2 ∈ [0, π/2]）を θ/2 から引く行と ℝ の四則の行にした。主張は不変。",
+        "2026-12-13: 鎖の 1 行目が、原点の近くの正弦の評価を t = θ/2 に当てることと両辺を θ/2 から引くことの 2 つを 1 行で行っていたので、θ/2 − (θ/2)³/6 ≤ sin(θ/2)（t = θ/2 ∈ [0, π/2]）を準備の不等式に出し、鎖の 1 行目をその両辺を θ/2 から引く行にした。主張は不変。",
       ],
     },
   },
@@ -2461,7 +1814,7 @@ c_0
     lean: ["Ising2D.elementary_sine_bounds_linear"],
     statement: [
       paragraph([
-        ref("def_sin"),
+        ref("real_cos_sin_and_pi_used_without_proof"),
         " の ",
         math(String.raw`\sin`),
         " と ",
@@ -2514,22 +1867,13 @@ c_0
       displayMath(String.raw`1 - \frac{1}{6}\left(\frac{\theta}{2}\right)^2 \geq 1 - \frac{1}{6}\cdot\frac{\pi^2}{4}
 \qquad (\because\ \text{直前の不等式の両辺に}\ 1\ \text{を足す})`),
       paragraph(["上からの評価は次のとおりである。"]),
-      displayMath(String.raw`\begin{aligned}
-\sin\frac{\theta}{2}
-&= \frac{\theta}{2} - \left(\frac{\theta}{2} - \sin\frac{\theta}{2}\right)
-&&(\because\ \mathbb{R}\ \text{の四則})\\
-&\leq \frac{\theta}{2} - 0
-&&(\because\ \blkref{argument_minus_sine_nonnegative}\ \text{を}\ t = \tfrac{\theta}{2}\ \text{に})\\
-&= \frac{\theta}{2}
-&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to \tfrac{\theta}{2})\bigr)
-\end{aligned}`),
+      displayMath(String.raw`\sin\frac{\theta}{2} \leq \frac{\theta}{2}
+\qquad (\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{の原点の近くの正弦の評価の上からの評価を}\ t = \tfrac{\theta}{2}\ \text{に})`),
       paragraph(["下からの評価は次のとおりである。"]),
       displayMath(String.raw`\begin{aligned}
 \sin\frac{\theta}{2}
-&= \left(\frac{\theta}{2} - \frac{1}{6}\left(\frac{\theta}{2}\right)^3\right) + \left(\sin\frac{\theta}{2} - \frac{\theta}{2} + \frac{1}{6}\left(\frac{\theta}{2}\right)^3\right)
-&&(\because\ \mathbb{R}\ \text{の四則})\\
-&\geq \frac{\theta}{2} - \frac{1}{6}\left(\frac{\theta}{2}\right)^3 + 0
-&&(\because\ \blkref{sine_cubic_lower_bound}\ \text{を}\ t = \tfrac{\theta}{2}\ \text{に})\\
+&\geq \frac{\theta}{2} - \frac{1}{6}\left(\frac{\theta}{2}\right)^3
+&&(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{の原点の近くの正弦の評価の下からの評価を}\ t = \tfrac{\theta}{2}\ \text{に})\\
 &= \frac{\theta}{2}\left(1 - \frac{1}{6}\left(\frac{\theta}{2}\right)^2\right)
 &&(\because\ \mathbb{R}\ \text{の分配律})\\
 &\geq \frac{\theta}{2}\left(1 - \frac{1}{6}\cdot\frac{\pi^2}{4}\right)
@@ -2546,6 +1890,7 @@ c_0
         "2026-11-09（Lean の通しの証明のゴールラインの確認）: 準備に pi_is_positive の 0 < π と 0 < 1/2（正の数どうしの積は正。ℝ は順序体 set_and_algebra_notation）から 0 < π/2 を出す文を置き、鎖の根拠「π/2 > 0」をその参照にした。値と主張は不変。",
         "2026-11-02: 旧 elementary_sine_bounds の主張の第二の行を独立の主張にした。(θ/2)² ≤ π²/4 を準備の鎖にした。",
         "2026-11-16（Lean の通しの証明のゴールラインの確認）: 上からの評価の鎖の最後の行 θ/2 − 0 = θ/2 に根拠が無かったので、real_minus_zero_is_self（a → θ/2）の参照を付けた。式は不変。",
+        "2026-12-13: 代表の指示で sin を real_cos_sin_and_pi_used_without_proof が定義せずに用いるものにし、argument_minus_sine_nonnegative・sine_cubic_lower_bound を参照用ノートへ移したので、sin をそのブロックの sin にし、上からの評価をそのブロックの原点の近くの正弦の評価の上からの評価 sin t ≤ t の当てはめ一行に、下からの評価の始めを下からの評価 t − t³/6 ≤ sin t の当てはめにした（t = θ/2 ∈ [0, π/2]）。主張は不変。",
       ],
     },
   },
@@ -3934,7 +3279,7 @@ B
         "平方根は ",
         ref("definition_of_sqrt_r_positive"),
         "、正弦は ",
-        ref("def_sin"),
+        ref("real_cos_sin_and_pi_used_without_proof"),
         "、",
         math(String.raw`\log`),
         " は ",
@@ -3953,14 +3298,9 @@ B
 \ \leq\ 2\log\frac{\pi}{\delta} + \frac{2\delta^2}{\pi^2} + B`,
       ),
       paragraph([
-        math(String.raw`\theta \in [0,\pi]`),
-        " なら ",
-        math(String.raw`\tfrac{\theta}{2} \in [0,\tfrac{\pi}{2}]`),
-        " なので ",
-        math(String.raw`\sin\tfrac{\theta}{2}`),
-        " は定まり、平方根の中身は ",
+        "平方根の中身は ",
         math(String.raw`\delta^2 > 0`),
-        " 以上なので平方根も定まる。",
+        " 以上なので平方根は定まる。",
         math(String.raw`\mathbb{R}`),
         " を使うのは、区間 ",
         math(String.raw`[0,\pi]`),
@@ -4021,17 +3361,35 @@ B
 \qquad (\because\ \blkref{nonnegative_real_order_from_squares}\ \text{を}\ (u,v) = (\delta, D_1), (\delta, D_2)\ \text{に})`),
       paragraph([
         ref("remark_real_analysis_facts_R3_R4"),
-        " の微分の公式（定数関数・恒等関数・定数倍・積・和・平方根・合成・商）と正弦の導関数より、",
+        " の微分の公式（定数関数・恒等関数・定数倍・積・和・平方根・合成・商）より、",
         math(String.raw`\theta \mapsto \tfrac{1}{D_1}`),
-        "、",
-        math(String.raw`\theta \mapsto \tfrac{1}{D_2}`),
         " は ",
         math(String.raw`[0,\pi]`),
         " 上微分可能（平方根の中身は ",
         math(String.raw`\delta^2 > 0`),
         " 以上、分母は ",
         math(String.raw`\delta > 0`),
-        " 以上）、したがって連続であり、その差も連続である。",
+        " 以上）、したがって連続である。",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の連続性より ",
+        math(String.raw`\sin`),
+        " は連続であり、同じ微分の公式より ",
+        math(String.raw`\theta \mapsto \tfrac{\theta}{2}`),
+        " は微分可能なので連続、平方根は ",
+        math(String.raw`\mathbb{R}_{>0}`),
+        " 上微分可能なので連続である。",
+        ref("remark_real_analysis_facts_R3_R4"),
+        " の連続な関数の和・定数倍・積・商・合成の連続性より、",
+        math(String.raw`\theta \mapsto \tfrac{1}{D_2}`),
+        " は ",
+        math(String.raw`[0,\pi]`),
+        " 上連続（平方根の中身は ",
+        math(String.raw`\delta^2 > 0`),
+        " 以上、分母は ",
+        math(String.raw`\delta > 0`),
+        " 以上）であり、",
+        math(String.raw`\theta \mapsto \tfrac{1}{D_2} - \tfrac{1}{D_1}`),
+        " も連続である。",
       ]),
       paragraph(["各点の大小。"]),
       displayMath(String.raw`\begin{aligned}
@@ -4167,8 +3525,8 @@ D_1D_2\left(D_1+D_2\right)
       paragraph([
         math(String.raw`p = 0`),
         " のとき、",
-        ref("sine_zero"),
-        " より ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の 0 と π での値より ",
         math(String.raw`s = \sin 0 = 0 = p`),
         " なので ",
         math(String.raw`D_2 = D_1`),
@@ -4228,6 +3586,7 @@ D_1D_2\left(D_1+D_2\right)
       status: "added",
       notes: [
         "2026-11-02: 1 ブロック 1 主張にするため、B の定義を def_sine_integral_constant へ、B ≤ 0.88 を sine_integral_constant_numerical_bound へ分けた。平方根どうしの大小を nonnegative_real_order_from_squares から、0 ≤ c_0 p ≤ s・D_1, D_2 ≥ δ > 0・被積分関数の連続性・F(θ) = θ²/2 の導関数を準備に書き、各点の大小と差の各点評価を 1 行 1 操作の鎖にした。「これが対数発散の源である」の段落は解釈なので注記 note_critical_010_claim_sine_integral_two_sided_log_divergence_source へ移した。",
+        "2026-12-13: 代表の指示で sin を real_cos_sin_and_pi_used_without_proof が定義せずに用いるものにしたので、正弦の参照をそのブロックにし、主張の「θ/2 ∈ [0, π/2] なので sin(θ/2) は定まり」を消した（sin は ℝ 上で定まる）。1/D_2 の連続性を、移した正弦の導関数ではなく、そのブロックの連続性と remark_real_analysis_facts_R3_R4 の連続な関数の和・積・合成・商の連続性から言うようにし、p = 0 の段の sin 0 = 0 の根拠を移した sine_zero からそのブロックの 0 と π での値に替えた。",
       ],
     },
   },

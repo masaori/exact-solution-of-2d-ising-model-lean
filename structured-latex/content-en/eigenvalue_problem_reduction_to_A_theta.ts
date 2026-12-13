@@ -60,76 +60,400 @@ export default defineBlocks([
     lean: ["Ising2D.expPhase_sum"],
     statement: [
       paragraph([
-        "Let ",
         math(String.raw`M_{\mathrm{col}} \in \mathbb{N}_{\geq 1}`),
-        "; for ",
+        " is fixed; for ",
         math(String.raw`k \in \mathbb{Z}`),
         ",",
       ]),
       displayMath(
         String.raw`\sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(\frac{2\pi i j k}{M_{\mathrm{col}}}\right) = M_{\mathrm{col}}\,\delta^{(M_{\mathrm{col}})}_{(k,0)}`,
       ),
+      paragraph([
+        "This formula omits the symbols of the images. The summation variable ",
+        math(String.raw`j`),
+        " runs over the natural numbers from ",
+        math(String.raw`1`),
+        " to ",
+        math(String.raw`M_{\mathrm{col}}`),
+        ". Write the standard inclusion of the natural numbers into the integers of ",
+        ref("def_theta_tilde"),
+        " as ",
+        math(String.raw`\iota_{\mathbb N\to\mathbb Z}`),
+        ", the inclusion of ",
+        ref("inclusion_zz_to_rr"),
+        " as ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}`),
+        ", and the image under ",
+        ref("inclusion_rr_to_cc"),
+        " as ",
+        math(String.raw`r_{\mathbb C}`),
+        " (",
+        math(String.raw`r\in\mathbb R`),
+        "). With ",
+        math(String.raw`j_{\mathbb Z} := \iota_{\mathbb N\to\mathbb Z}(j)`),
+        ", ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb Z} := \iota_{\mathbb N\to\mathbb Z}(M_{\mathrm{col}})`),
+        ", ",
+        math(String.raw`j_{\mathbb R} := \iota_{\mathbb Z\to\mathbb R}(j_{\mathbb Z})`),
+        ", ",
+        math(String.raw`k_{\mathbb R} := \iota_{\mathbb Z\to\mathbb R}(k)`),
+        ", ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb R} := \iota_{\mathbb Z\to\mathbb R}((M_{\mathrm{col}})_{\mathbb Z})`),
+        " and ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb C} := ((M_{\mathrm{col}})_{\mathbb R})_{\mathbb C}`),
+        ", the term on the left-hand side stands for ",
+        math(String.raw`\exp\bigl(i\,(2\pi j_{\mathbb R}k_{\mathbb R}/(M_{\mathrm{col}})_{\mathbb R})_{\mathbb C}\bigr)`),
+        " and the right-hand side stands for ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb C}\,\delta^{(M_{\mathrm{col}})}_{(k,0)}`),
+        ". Here ",
+        math(String.raw`\pi\in\mathbb R`),
+        " is the number pi of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        ", ",
+        math(String.raw`2\in\mathbb R`),
+        " is the real number defined in ",
+        ref("def_real_two"),
+        ", ",
+        math(String.raw`i`),
+        " is the imaginary unit of ",
+        ref("def_imaginary_unit"),
+        ", ",
+        math(String.raw`\exp`),
+        " is the complex exp of ",
+        ref("def_scalar_exp"),
+        ", ",
+        math(String.raw`\delta^{(M_{\mathrm{col}})}_{(k,0)}\in\mathbb C`),
+        " is the value of ",
+        ref("def_delta_M"),
+        ", and the product on the right-hand side and the sum on the left-hand side are those of ",
+        math(String.raw`\mathbb C`),
+        ".",
+      ]),
     ],
     proof: [
       paragraph([
-        "We distinguish cases according to whether ",
+        "Preparation. Since ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb Z} \in \mathbb{Z}_{\geq 1}`),
+        ", ",
+        ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
+        " gives ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb R} \geq 1_{\mathbb R} > 0_{\mathbb R}`),
+        ", and hence ",
+        math(String.raw`(M_{\mathrm{col}})_{\mathbb R} \neq 0_{\mathbb R}`),
+        ". A fraction ",
+        math(String.raw`y/z`),
+        " is, by ",
+        ref("def_real_quotient"),
+        ", ",
+        math(String.raw`y\,z^{-1}`),
+        ".",
         math(String.raw`k \equiv 0 \pmod{M_{\mathrm{col}}}`),
-        " holds or not.",
+        ": we distinguish cases according to whether this holds or not.",
       ]),
       paragraph([
-        "Case ",
         math(String.raw`(a)\; k \equiv 0 \pmod{M_{\mathrm{col}}}`),
-        ". Take one ",
+        ". We have ",
+        math(String.raw`k = l\,(M_{\mathrm{col}})_{\mathbb Z}`),
+        " for some ",
         math(String.raw`l \in \mathbb{Z}`),
-        " satisfying ",
-        math(String.raw`k = lM_{\mathrm{col}}`),
-        ".",
+        "; fix it and write ",
+        math(String.raw`l_{\mathbb R} := \iota_{\mathbb Z\to\mathbb R}(l)`),
+        ". For each ",
+        math(String.raw`j`),
+        ", the real number in the exponent is",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-\sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(\frac{2\pi i j k}{M_{\mathrm{col}}}\right)
-&= \sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(\frac{2\pi i j \cdot lM_{\mathrm{col}}}{M_{\mathrm{col}}}\right)
-&&(\because\ k = lM_{\mathrm{col}}) \\
-&= \sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(2\pi i\, l j\right)
-&&(\because\ M_{\mathrm{col}}\geq1\ \text{implies}\ M_{\mathrm{col}}\neq0\ \text{, so we cancel}) \\
-&= \sum_{j=1}^{M_{\mathrm{col}}} \left(\cos 2\pi l j + i \sin 2\pi l j\right)
-&&(\because\ \text{Euler's formula, }\blkref{euler_formula_cos_sin}) \\
-&= \sum_{j=1}^{M_{\mathrm{col}}} \left(1 + i \cdot 0\right)
-&&(\because\ lj \in \mathbb{Z}\ \text{, so}\ \cos 2\pi lj = 1,\ \sin 2\pi lj = 0) \\
-&= \sum_{j=1}^{M_{\mathrm{col}}} 1
-&&(\because\ 1 + i \cdot 0 = 1) \\
-&= M_{\mathrm{col}}
-&&(\because\ \text{the number of terms is}\ M_{\mathrm{col}}\ \text{}) \\
-&= M_{\mathrm{col}}\,\delta^{(M_{\mathrm{col}})}_{(k,0)}
-&&(\because\ k \equiv 0 \pmod{M_{\mathrm{col}}}\ \text{, so}\ \delta^{(M_{\mathrm{col}})}_{(k,0)} = 1\ \text{, }\blkref{def_delta_M})
+\frac{2\pi j_{\mathbb R}k_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
+&= \frac{2\pi j_{\mathbb R}\,\iota_{\mathbb Z\to\mathbb R}\bigl(l\,(M_{\mathrm{col}})_{\mathbb Z}\bigr)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ k = l\,(M_{\mathrm{col}})_{\mathbb Z}\bigr) \\
+&= \frac{2\pi j_{\mathbb R}\bigl(l_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\bigr)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_product}\ (a \to l,\ b \to (M_{\mathrm{col}})_{\mathbb Z})\bigr) \\
+&= \Bigl(2\pi j_{\mathbb R}\bigl(l_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\bigr)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
+&&\bigl(\because\ \blkref{def_real_quotient}\bigr) \\
+&= \bigl(2\pi\,(l_{\mathbb R}j_{\mathbb R})\bigr)\bigl((M_{\mathrm{col}})_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}^{-1}\bigr)
+&&(\because\ \mathbb R\ \text{: associativity and commutativity of the product}) \\
+&= \bigl(2\pi\,(l_{\mathbb R}j_{\mathbb R})\bigr)\,1_{\mathbb R}
+&&\bigl(\because\ \blkref{def_real_quotient}\ \text{: multiplicative inverse}\ ((M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R})\bigr) \\
+&= 2\pi\,(l_{\mathbb R}j_{\mathbb R})
+&&(\because\ 1_{\mathbb R}\ \text{is the multiplicative identity of}\ \mathbb R\ \text{}) \\
+&= 2\pi\,\iota_{\mathbb Z\to\mathbb R}(l\,j_{\mathbb Z})
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_product}\ (a \to l,\ b \to j_{\mathbb Z})\ \text{from right to left}\bigr)
+\end{aligned}`,
+      ),
+      paragraph(["Using this,"]),
+      displayMath(
+        String.raw`\begin{aligned}
+\sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(i\left(\frac{2\pi j_{\mathbb R}k_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C}\right)
+&= \sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(i\bigl(2\pi\,\iota_{\mathbb Z\to\mathbb R}(l\,j_{\mathbb Z})\bigr)_{\mathbb C}\right)
+&&(\because\ \text{the chain above, applied to each term}) \\
+&= \sum_{j=1}^{M_{\mathrm{col}}} 1_{\mathbb C}
+&&\bigl(\because\ \blkref{exp_of_i_two_pi_integer_is_one}\ (n \to l\,j_{\mathbb Z})\ \text{applied to each term}\bigr) \\
+&= \sum_{j=1}^{M_{\mathrm{col}}} (1_{\mathbb R})_{\mathbb C}
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{: abbreviation}\ 1_{\mathbb C} = (1_{\mathbb R})_{\mathbb C}\bigr) \\
+&= \sum_{j'=1}^{(M_{\mathrm{col}})_{\mathbb Z}} (1_{\mathbb R})_{\mathbb C}
+&&\bigl(\because\ \text{reindex the sum by}\ j' := j_{\mathbb Z}\ \text{; }\blkref{def_theta_tilde}\ \text{: since}\ \iota_{\mathbb N\to\mathbb Z}\ \text{preserves the unit and sums, it sends}\ j = 1, \dots, M_{\mathrm{col}}\ \text{to}\ j' = 1, \dots, (M_{\mathrm{col}})_{\mathbb Z}\ \text{in order}\bigr) \\
+&= \Bigl(\sum_{j'=1}^{(M_{\mathrm{col}})_{\mathbb Z}} 1_{\mathbb R}\Bigr)_{\mathbb C}
+&&\bigl(\because\ \blkref{real_inclusion_preserves_finite_sum}\ (m \to (M_{\mathrm{col}})_{\mathbb Z},\ j \to j',\ r_{j'} \to 1_{\mathbb R})\bigr) \\
+&= \bigl((M_{\mathrm{col}})_{\mathbb R}\,1_{\mathbb R}\bigr)_{\mathbb C}
+&&\bigl(\because\ \blkref{finite_sum_of_constant_real_number}\ (m \to (M_{\mathrm{col}})_{\mathbb Z},\ r \to 1_{\mathbb R})\bigr) \\
+&= \bigl((M_{\mathrm{col}})_{\mathbb R}\bigr)_{\mathbb C}
+&&(\because\ 1_{\mathbb R}\ \text{is the multiplicative identity of}\ \mathbb R\ \text{}) \\
+&= (M_{\mathrm{col}})_{\mathbb C}\,1_{\mathbb C}
+&&\bigl(\because\ 1_{\mathbb C}\ \text{is the multiplicative identity of}\ \mathbb C\ \text{}\ (\blkref{complex_numbers_form_a_field})\ \text{, from right to left}\bigr) \\
+&= (M_{\mathrm{col}})_{\mathbb C}\,\delta^{(M_{\mathrm{col}})}_{(k,0)}
+&&(\because\ k \equiv 0 \pmod{M_{\mathrm{col}}}\ \text{, so}\ \delta^{(M_{\mathrm{col}})}_{(k,0)} = 1_{\mathbb C}\ \text{, }\blkref{def_delta_M})
 \end{aligned}`,
       ),
       paragraph([
-        "Case ",
         math(String.raw`(b)\; k \not\equiv 0 \pmod{M_{\mathrm{col}}}`),
         ". Set ",
-        math(String.raw`r := \exp\!\left(\frac{2\pi i k}{M_{\mathrm{col}}}\right) \in \mathbb{C}`),
-        ". Since ",
-        math(String.raw`k \not\equiv 0 \pmod{M_{\mathrm{col}}}`),
-        ", we have ",
-        math(String.raw`r \neq 1`),
+        math(String.raw`x := 2\pi k_{\mathbb R}/(M_{\mathrm{col}})_{\mathbb R} \in \mathbb{R}`),
+        " and ",
+        math(String.raw`r := \exp(i\,x_{\mathbb C}) \in \mathbb{C}`),
+        ". First, we write the term for each ",
+        math(String.raw`j`),
+        " as a power of ",
+        math(String.raw`r`),
+        " (",
+        ref("def_power_of_complex_number"),
+        ").",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+j_{\mathbb R}\,x
+&= j_{\mathbb R}\bigl((2\pi k_{\mathbb R})(M_{\mathrm{col}})_{\mathbb R}^{-1}\bigr)
+&&\bigl(\because\ x\ \text{: its definition, and}\ \blkref{def_real_quotient}\bigr) \\
+&= (2\pi j_{\mathbb R}k_{\mathbb R})(M_{\mathrm{col}})_{\mathbb R}^{-1}
+&&(\because\ \mathbb R\ \text{: associativity and commutativity of the product}) \\
+&= \frac{2\pi j_{\mathbb R}k_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{def_real_quotient}\ \text{from right to left}\bigr)
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+\exp\!\left(i\left(\frac{2\pi j_{\mathbb R}k_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C}\right)
+&= \exp\bigl(i\,(j_{\mathbb R}\,x)_{\mathbb C}\bigr)
+&&(\because\ \text{the preceding chain}) \\
+&= \exp\bigl(i\,\bigl((j_{\mathbb R})_{\mathbb C}\,x_{\mathbb C}\bigr)\bigr)
+&&\bigl(\because\ \blkref{real_inclusion_preserves_product}\ (a \to j_{\mathbb R},\ b \to x)\ \text{from right to left}\bigr) \\
+&= \exp\bigl((j_{\mathbb R})_{\mathbb C}\,(i\,x_{\mathbb C})\bigr)
+&&\bigl(\because\ \mathbb C\ \text{: associativity and commutativity of the product}\ (\blkref{complex_numbers_form_a_field})\bigr) \\
+&= \exp(i\,x_{\mathbb C})^{\,j_{\mathbb Z}}
+&&\bigl(\because\ \blkref{complex_exp_of_natural_number_multiple_is_power}\ (n \to j_{\mathbb Z},\ z \to i\,x_{\mathbb C})\bigr) \\
+&= r^{\,j_{\mathbb Z}}
+&&(\because\ r\ \text{: its definition})
+\end{aligned}`,
+      ),
+      paragraph([
+        "Second, we show ",
+        math(String.raw`r^{(M_{\mathrm{col}})_{\mathbb Z}} = 1_{\mathbb C}`),
         ".",
       ]),
       displayMath(
         String.raw`\begin{aligned}
-\sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(\frac{2\pi i j k}{M_{\mathrm{col}}}\right)
-&= \sum_{j=1}^{M_{\mathrm{col}}} r^{\,j}
-&&(\because\ r\ \text{: its definition, and}\ \exp(a)^{j} = \exp(ja)) \\
-&= r \cdot \frac{1 - r^{M_{\mathrm{col}}}}{1 - r}
-&&(\because\ \text{the formula for the sum of a geometric sequence (}r \neq 1\text{)}) \\
-&= r \cdot \frac{1 - \exp\!\left(2\pi i k\right)}{1 - r}
-&&(\because\ r^{M_{\mathrm{col}}} = \exp\!\left(2\pi i k\right)) \\
-&= r \cdot \frac{1 - 1}{1 - r}
-&&(\because\ k \in \mathbb{Z}\ \text{, so}\ \exp(2\pi i k) = 1) \\
-&= 0
-&&(\because\ 1 - 1 = 0\ \text{, and a fraction whose numerator is}\ 0\ \text{is}\ 0\ \text{(}1 - r \neq 0\text{)}) \\
-&= M_{\mathrm{col}}\,\delta^{(M_{\mathrm{col}})}_{(k,0)}
-&&(\because\ k \not\equiv 0 \pmod{M_{\mathrm{col}}}\ \text{, so}\ \delta^{(M_{\mathrm{col}})}_{(k,0)} = 0\ \text{, }\blkref{def_delta_M})
+(M_{\mathrm{col}})_{\mathbb R}\,x
+&= (M_{\mathrm{col}})_{\mathbb R}\bigl((2\pi k_{\mathbb R})(M_{\mathrm{col}})_{\mathbb R}^{-1}\bigr)
+&&\bigl(\because\ x\ \text{: its definition, and}\ \blkref{def_real_quotient}\bigr) \\
+&= (2\pi k_{\mathbb R})\bigl((M_{\mathrm{col}})_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}^{-1}\bigr)
+&&(\because\ \mathbb R\ \text{: associativity and commutativity of the product}) \\
+&= (2\pi k_{\mathbb R})\,1_{\mathbb R}
+&&\bigl(\because\ \blkref{def_real_quotient}\ \text{: multiplicative inverse}\ ((M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R})\bigr) \\
+&= 2\pi k_{\mathbb R}
+&&(\because\ 1_{\mathbb R}\ \text{is the multiplicative identity of}\ \mathbb R\ \text{})
+\end{aligned}`,
+      ),
+      displayMath(
+        String.raw`\begin{aligned}
+r^{(M_{\mathrm{col}})_{\mathbb Z}}
+&= \exp(i\,x_{\mathbb C})^{(M_{\mathrm{col}})_{\mathbb Z}}
+&&(\because\ r\ \text{: its definition}) \\
+&= \exp\bigl(((M_{\mathrm{col}})_{\mathbb R})_{\mathbb C}\,(i\,x_{\mathbb C})\bigr)
+&&\bigl(\because\ \blkref{complex_exp_of_natural_number_multiple_is_power}\ (n \to (M_{\mathrm{col}})_{\mathbb Z},\ z \to i\,x_{\mathbb C})\ \text{from right to left}\bigr) \\
+&= \exp\bigl(i\,\bigl(((M_{\mathrm{col}})_{\mathbb R})_{\mathbb C}\,x_{\mathbb C}\bigr)\bigr)
+&&\bigl(\because\ \mathbb C\ \text{: associativity and commutativity of the product}\ (\blkref{complex_numbers_form_a_field})\bigr) \\
+&= \exp\bigl(i\,((M_{\mathrm{col}})_{\mathbb R}\,x)_{\mathbb C}\bigr)
+&&\bigl(\because\ \blkref{real_inclusion_preserves_product}\ (a \to (M_{\mathrm{col}})_{\mathbb R},\ b \to x)\bigr) \\
+&= \exp\bigl(i\,(2\pi k_{\mathbb R})_{\mathbb C}\bigr)
+&&(\because\ \text{the preceding chain}) \\
+&= 1_{\mathbb C}
+&&\bigl(\because\ \blkref{exp_of_i_two_pi_integer_is_one}\ (n \to k)\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "Third, we show ",
+        math(String.raw`r \neq 1_{\mathbb C}`),
+        " by contradiction. Assume ",
+        math(String.raw`r = 1_{\mathbb C}`),
+        ". By Euler's formula of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " and the product and sum of ",
+        ref("inclusion_rr_to_cc"),
+        ", ",
+        ref("def_imaginary_unit"),
+        ", and ",
+        ref("definition_of_cc"),
+        ",",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(1_{\mathbb R},\ 0_{\mathbb R})
+&= 1_{\mathbb C}
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\bigr) \\
+&= r
+&&(\because\ \text{assumption}) \\
+&= \exp(i\,x_{\mathbb C})
+&&(\because\ r\ \text{: its definition}) \\
+&= (\cos x)_{\mathbb C} + i\,(\sin x)_{\mathbb C}
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: Euler's formula}\ (\theta \to x)\bigr) \\
+&= (\cos x,\ 0_{\mathbb R}) + (0_{\mathbb R},\ 1_{\mathbb R})(\sin x,\ 0_{\mathbb R})
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{at two places, }\blkref{def_imaginary_unit}\bigr) \\
+&= (\cos x,\ 0_{\mathbb R}) + \bigl(0_{\mathbb R}\sin x - 1_{\mathbb R}0_{\mathbb R},\ 0_{\mathbb R}0_{\mathbb R} + 1_{\mathbb R}\sin x\bigr)
+&&\bigl(\because\ \blkref{definition_of_cc}\ \text{: product}\bigr) \\
+&= \bigl(\cos x + (0_{\mathbb R}\sin x - 1_{\mathbb R}0_{\mathbb R}),\ 0_{\mathbb R} + (0_{\mathbb R}0_{\mathbb R} + 1_{\mathbb R}\sin x)\bigr)
+&&\bigl(\because\ \blkref{definition_of_cc}\ \text{: sum}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "and, since two elements of the underlying set of ",
+        ref("definition_of_cc"),
+        ", ",
+        math(String.raw`\mathbf{C} = \mathbf{R}^2`),
+        ", are equal exactly when their components are equal, comparing the first components gives",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\cos x
+&= \cos x + 0_{\mathbb R}
+&&(\because\ 0_{\mathbb R}\ \text{is the additive identity of}\ \mathbb R\ \text{}\ (\blkref{set_and_algebra_notation})\ \text{, from right to left}) \\
+&= \cos x + (0_{\mathbb R} - 0_{\mathbb R})
+&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to 0_{\mathbb R})\ \text{from right to left}\bigr) \\
+&= \cos x + (0_{\mathbb R} - 1_{\mathbb R}0_{\mathbb R})
+&&\bigl(\because\ \blkref{real_times_zero_is_zero}\ (x \to 1_{\mathbb R})\ \text{from right to left}\bigr) \\
+&= \cos x + (0_{\mathbb R}\sin x - 1_{\mathbb R}0_{\mathbb R})
+&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to \sin x)\ \text{from right to left}\bigr) \\
+&= 1_{\mathbb R}
+&&(\because\ \text{first component of the preceding chain})
+\end{aligned}`,
+      ),
+      paragraph([
+        "follows. By the points where the cosine equals 1 of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " (",
+        math(String.raw`\theta \to x`),
+        "), we have ",
+        math(String.raw`x = 2\pi\,m_{\mathbb R}`),
+        " for some ",
+        math(String.raw`m \in \mathbb{Z}`),
+        " (",
+        math(String.raw`m_{\mathbb R} := \iota_{\mathbb Z\to\mathbb R}(m)`),
+        "). Then",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+2\pi k_{\mathbb R}
+&= (M_{\mathrm{col}})_{\mathbb R}\,x
+&&(\because\ \text{the second real chain, from right to left}) \\
+&= (M_{\mathrm{col}})_{\mathbb R}\,(2\pi\,m_{\mathbb R})
+&&(\because\ x = 2\pi\,m_{\mathbb R}) \\
+&= 2\pi\,\bigl(m_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\bigr)
+&&(\because\ \mathbb R\ \text{: associativity and commutativity of the product}) \\
+&= 2\pi\,\iota_{\mathbb Z\to\mathbb R}\bigl(m\,(M_{\mathrm{col}})_{\mathbb Z}\bigr)
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_product}\ (a \to m,\ b \to (M_{\mathrm{col}})_{\mathbb Z})\ \text{from right to left}\bigr)
+\end{aligned}`,
+      ),
+      paragraph([
+        "Here ",
+        ref("pi_is_positive"),
+        " gives ",
+        math(String.raw`0 < \pi`),
+        "; ",
+        ref("def_real_two"),
+        " gives ",
+        math(String.raw`2 = 1 + 1`),
+        ", and ",
+        ref("set_and_algebra_notation"),
+        " gives, in the ordered field ",
+        math(String.raw`\mathbb R`),
+        ", ",
+        math(String.raw`0 < 1`),
+        ", from which ",
+        math(String.raw`0 < 2`),
+        " follows. Hence ",
+        math(String.raw`0 < 2\pi`),
+        " and therefore ",
+        math(String.raw`2\pi \neq 0`),
+        ", so multiplying both sides by ",
+        math(String.raw`(2\pi)^{-1}`),
+        " gives ",
+        math(String.raw`k_{\mathbb R} = \iota_{\mathbb Z\to\mathbb R}(m\,(M_{\mathrm{col}})_{\mathbb Z})`),
+        ". Setting ",
+        math(String.raw`a := k - m\,(M_{\mathrm{col}})_{\mathbb Z} \in \mathbb{Z}`),
+        ", ",
+        ref("inclusion_zz_to_rr_preserves_difference"),
+        " gives ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}(a) = k_{\mathbb R} - \iota_{\mathbb Z\to\mathbb R}(m\,(M_{\mathrm{col}})_{\mathbb Z}) = 0_{\mathbb R}`),
+        ". If ",
+        math(String.raw`a \geq 1`),
+        ", then ",
+        ref("inclusion_zz_to_rr_of_positive_is_at_least_one"),
+        " gives ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}(a) \geq 1_{\mathbb R} > 0_{\mathbb R}`),
+        ", a contradiction. If ",
+        math(String.raw`a \leq -1`),
+        ", then ",
+        math(String.raw`0 - a \geq 1`),
+        ", so the same claim gives ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}(0 - a) \geq 1_{\mathbb R}`),
+        "; but ",
+        ref("inclusion_zz_to_rr_preserves_difference"),
+        " and ",
+        ref("inclusion_zz_to_rr"),
+        " with ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}) = 0_{\mathbb R}`),
+        " give ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}(0 - a) = 0_{\mathbb R} - 0_{\mathbb R} = 0_{\mathbb R}`),
+        " (",
+        ref("real_minus_zero_is_self"),
+        "), a contradiction. Hence ",
+        math(String.raw`a = 0`),
+        ", that is, ",
+        math(String.raw`k = m\,(M_{\mathrm{col}})_{\mathbb Z}`),
+        ", which contradicts ",
+        math(String.raw`k \not\equiv 0 \pmod{M_{\mathrm{col}}}`),
+        ". Therefore ",
+        math(String.raw`r \neq 1_{\mathbb C}`),
+        ", and ",
+        ref("finite_geometric_sum_in_cc"),
+        " gives ",
+        math(String.raw`1_{\mathbb C} - r \in \mathbb{C}^{\times}`),
+        ". Using these,",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\sum_{j=1}^{M_{\mathrm{col}}} \exp\!\left(i\left(\frac{2\pi j_{\mathbb R}k_{\mathbb R}}{(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C}\right)
+&= \sum_{j=1}^{M_{\mathrm{col}}} r^{\,j_{\mathbb Z}}
+&&(\because\ \text{the first chain, applied to each term}) \\
+&= \sum_{j'=1}^{(M_{\mathrm{col}})_{\mathbb Z}} r^{\,j'}
+&&\bigl(\because\ \text{reindex the sum by}\ j' := j_{\mathbb Z}\ \text{; }\blkref{def_theta_tilde}\ \text{: since}\ \iota_{\mathbb N\to\mathbb Z}\ \text{preserves the unit and sums, it sends}\ j = 1, \dots, M_{\mathrm{col}}\ \text{to}\ j' = 1, \dots, (M_{\mathrm{col}})_{\mathbb Z}\ \text{in order}\bigr) \\
+&= \frac{r\,\bigl(1_{\mathbb C} - r^{(M_{\mathrm{col}})_{\mathbb Z}}\bigr)}{1_{\mathbb C} - r}
+&&\bigl(\because\ \blkref{finite_geometric_sum_in_cc}\ (n \to (M_{\mathrm{col}})_{\mathbb Z},\ j \to j'\text{; the third step gives}\ r \neq 1_{\mathbb C})\bigr) \\
+&= \frac{r\,(1_{\mathbb C} - 1_{\mathbb C})}{1_{\mathbb C} - r}
+&&(\because\ \text{the second step gives}\ r^{(M_{\mathrm{col}})_{\mathbb Z}} = 1_{\mathbb C}) \\
+&= \frac{r\,\bigl(1_{\mathbb C} + (-1_{\mathbb C})\bigr)}{1_{\mathbb C} - r}
+&&\bigl(\because\ \blkref{def_complex_difference}\bigr) \\
+&= \frac{r\,0_{\mathbb C}}{1_{\mathbb C} - r}
+&&\bigl(\because\ \mathbb C\ \text{: additive inverse}\ (\blkref{complex_numbers_form_a_field})\bigr) \\
+&= \frac{0_{\mathbb C}}{1_{\mathbb C} - r}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z \to r)\bigr) \\
+&= 0_{\mathbb C}\,(1_{\mathbb C} - r)^{-1}
+&&\bigl(\because\ \blkref{def_complex_quotient}\ (z \to 0_{\mathbb C},\ w \to 1_{\mathbb C} - r)\bigr) \\
+&= 0_{\mathbb C}
+&&\bigl(\because\ \blkref{complex_zero_times_is_zero}\ (z \to (1_{\mathbb C} - r)^{-1})\bigr) \\
+&= (M_{\mathrm{col}})_{\mathbb C}\,0_{\mathbb C}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z \to (M_{\mathrm{col}})_{\mathbb C})\ \text{from right to left}\bigr) \\
+&= (M_{\mathrm{col}})_{\mathbb C}\,\delta^{(M_{\mathrm{col}})}_{(k,0)}
+&&(\because\ k \not\equiv 0 \pmod{M_{\mathrm{col}}}\ \text{, so}\ \delta^{(M_{\mathrm{col}})}_{(k,0)} = 0_{\mathbb C}\ \text{, }\blkref{def_delta_M})
 \end{aligned}`,
       ),
     ],
@@ -137,6 +461,9 @@ export default defineBlocks([
       status: "converted",
       notes: [
         "2026-09-20: M を正の自然数として明記し、約分に使う M≠0 の根拠を補った。Lean の M : ℕ, hM : M ≠ 0 および SageMath の M = 1,...,12 という検査範囲に仮定を同期した。主張の数学的内容は変えていない。",
+        "2026-12-13: 代表の指示（実数の cos・sin・π は real_cos_sin_and_pi_used_without_proof の性質を持ち込み、複素数の exp の性質は代数的に導く）で証明を組み直した。像の記号の読みを主張に書いた（式は不変）。(a) は cos 2πlj = 1・sin 2πlj = 0 の行を exp_of_i_two_pi_integer_is_one に、(b) は r ≠ 1 を Euler の公式の第 1 成分と余弦が 1 になる点からの背理法に、r^j = exp(…) を complex_exp_of_natural_number_multiple_is_power に、等比数列の和を finite_geometric_sum_in_cc に、r^M = 1 を exp_of_i_two_pi_integer_is_one に替えた。",
+        "2026-12-13: 主張の像の記号の読みに、π が real_cos_sin_and_pi_used_without_proof の円周率、2 が def_real_two の実数であること、ι_{ℕ→ℤ} が def_theta_tilde の標準包含であることを書いた。(b) の finite_geometric_sum_in_cc を引く前に、自然数の添字 j を整数の添字 j' := j_ℤ（1 から (M_col)_ℤ まで）へ付け替える行を足した。",
+        "2026-12-13: (a) の鎖でも、real_inclusion_preserves_finite_sum（m → (M_col)_ℤ）を引く前に、自然数の添字 j を整数の添字 j' := j_ℤ（1 から (M_col)_ℤ まで）へ付け替える行を (b) と同じく足した。",
       ],
     },
   },
@@ -1629,8 +1956,6 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
         math(String.raw`-(i\theta)`),
         " of ",
         ref("multiply_by_minus_one"),
-        ", following the reading in ",
-        ref("euler_formula_cos_sin"),
         ". The leading ",
         math(String.raw`-i`),
         " of the ",
@@ -1684,18 +2009,10 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
         " because ",
         math(String.raw`\cos\theta, \sin\theta`),
         " in the entries are values of ",
-        ref("def_cos"),
-        " and ",
-        ref("def_sin"),
-        ", which take real arguments (",
-        ref("def_cos"),
-        " and ",
-        ref("def_sin"),
-        " are at present defined only on ",
-        math(String.raw`[-\pi/2, \pi/2]`),
-        ", and their extension to all real arguments is not yet developed in this paper, as stated at the beginning of ",
-        ref("euler_formula_cos_sin"),
-        ").",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        "'s ",
+        math(String.raw`\cos, \sin : \mathbb{R} \to \mathbb{R}`),
+        ".",
       ]),
     ],
     conversion: {
@@ -1708,6 +2025,7 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
           "factorization_of_A_theta_general の証明は (1,1)・(2,2) 成分を ℂ の式として読んでおり、この定義の読みに合わせる作業が残っている。行列の式は変えていない。",
         "2026-11-10（Lean の通しの証明）: (1,1)・(2,2) 成分の実数の積と差の括り方、(1,2)・(2,1) 成分の第四の因子の括り方と、その差・和・積・exp の出典（def_complex_difference・definition_of_cc・def_scalar_exp の係数を ℂ としたもの）を定義に書いた。行列の式は変えていない。",
         "2026-11-10（Lean の通しの証明のゴールラインの確認）: (1,1)・(2,2) 成分の実数の差の出典を、新しく足した def_real_difference にした。",
+        "2026-12-13: 実数の cos・sin を定義せずに用いる real_cos_sin_and_pi_used_without_proof にしたので、cos θ・sin θ の出典を def_cos・def_sin（[-π/2, π/2] の上だけの定義と未整備の注記）から real_cos_sin_and_pi_used_without_proof の cos, sin : ℝ → ℝ に替え、-iθ の読みから euler_formula_cos_sin の参照を外した（multiply_by_minus_one の -(iθ) だけで定まる）。行列の式は変えていない。",
       ],
     },
   },
@@ -1859,7 +2177,9 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
       paragraph([
         "Let ",
         math(String.raw`\pi\in\mathbb R`),
-        " be the number pi. For ",
+        " be the number pi of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        ". For ",
         math(String.raw`\mu \in \mathbb{Z}`),
         ", define",
       ]),
@@ -1876,6 +2196,7 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
       status: "added",
       notes: [
         "2026-12-06（代表の承認）: 原文（Typst）に対応ブロックは無い。主張 antiperiodic_exp_sum の前置きが、整数・実数・複素数への像の略記、(M_col)_N、(M_col)_R ≠ 0_R と θ~_μ の定義を持ち、定義と主張の二つを一つのブロックに含んでいたので、前置きと θ~_μ の定義をこのブロックへ分けた。式は不変。",
+        "2026-12-13: π を「円周率」とだけ書いていたので、def_theta_integer_momentum と同じく real_cos_sin_and_pi_used_without_proof の円周率と書いた。",
       ],
     },
   },
@@ -2392,7 +2713,13 @@ k
         ref("def_jordan_wigner_Z_matrices"),
         " we have ",
         math(String.raw`Z_{j_{\mathbb Z}}\in\mathrm{Mat}(2^{(M_{\mathrm{col}})_{\mathbb N}},\mathbb C)`),
-        ". The definition of the complex exponential and its membership are not yet developed in this paper, so below we assume ",
+        ". Since ",
+        math(String.raw`\exp`),
+        " is the complex exp ",
+        math(String.raw`\exp:\mathbb C\to\mathbb C`),
+        " of ",
+        ref("def_scalar_exp"),
+        ", we have ",
         math(String.raw`\exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})\in\mathbb C`),
         ". The exponent ",
         math(String.raw`-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}`),
@@ -2418,6 +2745,7 @@ k
         "旧複合ブロックから、半整数運動量で Fourier 変換した Z 行列の定義だけを分離した。旧複合ラベルは性質の残余ブロックに残し、本定義には新しいラベル def_half_integer_checkZ を割り当てた。",
         "hat Z との係数の比較は意味上の前提ではないため、依存辺には含めていない。複素指数の先行定義と所属証明は現行本文に無く、その所属を仮定した条件付きの定義である。",
         "2026-11-09（Lean の通しの証明）: 指数の -i(j_Rθ̃_μ)_C の読みが書かれていなかった。これを開いて使う anticommutator_of_check_psi・conjugate_index_of_check_Z_Y の読みと同じ (-i)(j_Rθ̃_μ)_C であることを書いた。定義の中身は変えていない。",
+        "2026-12-13: 「複素指数の定義と所属は現行本文では未整備なので exp(-i(j_Rθ̃_μ)_ℂ) ∈ ℂ を仮定する」を、exp が def_scalar_exp の複素数の exp : ℂ → ℂ なので exp(-i(j_Rθ̃_μ)_ℂ) ∈ ℂ である、に替えた。定義の式は変えていない。",
       ],
     },
   },
@@ -2463,7 +2791,13 @@ k
         ref("def_jordan_wigner_Y_matrices"),
         " we have ",
         math(String.raw`Y_{j_{\mathbb Z}}\in\mathrm{Mat}(2^{(M_{\mathrm{col}})_{\mathbb N}},\mathbb C)`),
-        ". The definition of the complex exponential and its membership are not yet developed in this paper, so below we assume ",
+        ". Since ",
+        math(String.raw`\exp`),
+        " is the complex exp ",
+        math(String.raw`\exp:\mathbb C\to\mathbb C`),
+        " of ",
+        ref("def_scalar_exp"),
+        ", we have ",
         math(String.raw`\exp(-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})\in\mathbb C`),
         ". The exponent ",
         math(String.raw`-i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}`),
@@ -2489,6 +2823,7 @@ k
         "旧複合ブロックから、半整数運動量で Fourier 変換した Y 行列の定義だけを分離した。旧複合ラベルは性質の残余ブロックに残し、本定義には新しいラベル def_half_integer_checkY を割り当てた。",
         "複素指数の先行定義と所属証明は現行本文に無く、その所属を仮定した条件付きの定義である。",
         "2026-11-09（Lean の通しの証明）: 指数の -i(j_Rθ̃_μ)_C の読みが書かれていなかった。これを開いて使う anticommutator_of_check_psi・conjugate_index_of_check_Z_Y の読みと同じ (-i)(j_Rθ̃_μ)_C であることを書いた。定義の中身は変えていない。",
+        "2026-12-13: 「複素指数の定義と所属は現行本文では未整備なので exp(-i(j_Rθ̃_μ)_ℂ) ∈ ℂ を仮定する」を、exp が def_scalar_exp の複素数の exp : ℂ → ℂ なので exp(-i(j_Rθ̃_μ)_ℂ) ∈ ℂ である、に替えた。定義の式は変えていない。",
       ],
     },
   },
@@ -2501,64 +2836,39 @@ k
     lean: ["Ising2D.checkPhase_antiperiodic", "Ising2D.checkPhase_M"],
     statement: [
       paragraph([
-        "Let ",
         math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),
         " and ",
         math(String.raw`\mu\in\mathbb Z`),
-        ". We use ",
-        math(String.raw`\tilde\theta_\mu\in\mathbb R`),
-        " of ",
+        " are given. We use, from ",
         ref("def_theta_tilde"),
-        " together with its notation for images ",
+        ", the number ",
+        math(String.raw`\tilde\theta_\mu\in\mathbb R`),
+        " and its notation for images ",
         math(String.raw`a_{\mathbb R}`),
         " (",
         math(String.raw`a\in\mathbb Z`),
-        "), and ",
+        "), and, from ",
+        ref("inclusion_rr_to_cc"),
+        ", the notation ",
         math(String.raw`r_{\mathbb C}`),
         " (",
         math(String.raw`r\in\mathbb R`),
-        ") of ",
-        ref("inclusion_rr_to_cc"),
-        ". The expression ",
+        "). The expression ",
         math(String.raw`-i((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}`),
-        " in the claim means ",
-        math(String.raw`(-i)\,(\cdot)_{\mathbb C}`),
-        ", the product with ",
+        " in the claim means the product with ",
         math(String.raw`-i := (-1_{\mathbb C})\,i`),
         " (",
         ref("multiply_by_minus_one"),
-        ") (the same reading as for the coefficients in ",
+        "), that is, ",
+        math(String.raw`(-i)\,(\cdot)_{\mathbb C}`),
+        " (the same reading as for the coefficients in ",
         ref("def_half_integer_checkZ"),
         " and ",
         ref("def_half_integer_checkY"),
         "). Then",
       ]),
       displayMath(String.raw`\exp(-i((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}) = -1_{\mathbb C}`),
-      paragraph([
-        "holds. The proof uses properties of ",
-        math(String.raw`\cos,\sin`),
-        " on all real numbers (periodicity with period ",
-        math(String.raw`2\pi`),
-        ", ",
-        math(String.raw`\cos\pi=-1_{\mathbb R}`),
-        ", and ",
-        math(String.raw`\sin\pi=0_{\mathbb R}`),
-        "), together with ",
-        ref("cos_of_negated_real"),
-        " and ",
-        ref("sin_of_negated_real"),
-        " (which also depend on ",
-        math(String.raw`\cos,\sin`),
-        " on all real numbers). ",
-        ref("def_sin"),
-        " and ",
-        ref("def_cos"),
-        " define them only on ",
-        math(String.raw`[-\pi/2,\pi/2]`),
-        ", and, as stated in the preamble of ",
-        ref("euler_formula_cos_sin"),
-        ", their extension to all real numbers is not yet developed in this paper, so this claim presupposes that extension.",
-      ]),
+      paragraph(["holds."]),
     ],
     proof: [
       paragraph([
@@ -2581,9 +2891,29 @@ k
 &=2\pi\mu_{\mathbb R}-\pi\left(2\cdot\tfrac12\right)
 &&\bigl(\because\ \mathbb R\text{: associativity of multiplication}\bigr)\\
 &=2\pi\mu_{\mathbb R}-\pi
-&&\bigl(\because\ 2\cdot\tfrac12=1\bigr)\\
-&=-\pi+2\pi\mu_{\mathbb R}
-&&\bigl(\because\ \mathbb R\text{: commutativity of addition}\bigr)
+&&\bigl(\because\ 2\cdot\tfrac12=1\bigr)
+\end{aligned}`),
+      paragraph(["Its negation is"]),
+      displayMath(String.raw`\begin{aligned}
+-\bigl((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu\bigr)
+&=-\bigl(2\pi\mu_{\mathbb R}-\pi\bigr)
+&&\bigl(\because\ \text{the chain above}\bigr)\\
+&=-\bigl(2\pi\mu_{\mathbb R}+(-\pi)\bigr)
+&&\bigl(\because\ \blkref{def_real_difference}\ (y\to2\pi\mu_{\mathbb R},\ z\to\pi)\bigr)\\
+&=\bigl(-(2\pi\mu_{\mathbb R})\bigr)+\bigl(-(-\pi)\bigr)
+&&\bigl(\because\ \blkref{real_negation_of_sum_is_sum_of_negations}\ (x\to2\pi\mu_{\mathbb R},\ y\to-\pi)\bigr)\\
+&=\bigl(-(2\pi\mu_{\mathbb R})\bigr)+\pi
+&&\bigl(\because\ \blkref{real_double_negation}\ (a\to\pi)\bigr)\\
+&=2\pi(-\mu_{\mathbb R})+\pi
+&&\bigl(\because\ \blkref{real_times_negation_is_negation_of_product}\ (x\to2\pi,\ t\to\mu_{\mathbb R})\text{ from right to left}\bigr)\\
+&=2\pi\bigl(0_{\mathbb R}+(-\mu_{\mathbb R})\bigr)+\pi
+&&\bigl(\because\ 0_{\mathbb R}\text{ is the }\mathbb R\text{ additive identity}\ (\blkref{set_and_algebra_notation})\text{, from right to left}\bigr)\\
+&=2\pi\bigl(0_{\mathbb R}-\mu_{\mathbb R}\bigr)+\pi
+&&\bigl(\because\ \blkref{def_real_difference}\ (y\to0_{\mathbb R},\ z\to\mu_{\mathbb R})\text{ from right to left}\bigr)\\
+&=2\pi\bigl(\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z})-\iota_{\mathbb Z\to\mathbb R}(\mu)\bigr)+\pi
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr}\text{: }\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}):=0_{\mathbb R}\text{ and }\blkref{def_theta_tilde}\text{: }\mu_{\mathbb R}:=\iota_{\mathbb Z\to\mathbb R}(\mu)\bigr)\\
+&=2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu)+\pi
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a\to0_{\mathbb Z},\ b\to\mu)\text{ from right to left}\bigr)
 \end{aligned}`),
       paragraph(["Using this, starting from the left-hand side of the claim,"]),
       displayMath(
@@ -2591,40 +2921,22 @@ k
 \exp(-i((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})
 &=\exp\bigl(-\bigl(i((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu)_{\mathbb C}\bigr)\bigr)
 &&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z\to((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})\bigr) \\
-&=(\cos((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}-i(\sin((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu))_{\mathbb C}
-&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\text{ with }\theta=(M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu\text{ substituted}\bigr) \\
-&=(\cos(-\pi+2\pi\mu_{\mathbb R}))_{\mathbb C}-i(\sin(-\pi+2\pi\mu_{\mathbb R}))_{\mathbb C}
-&&\bigl(\because\ \text{substituting the chain above at 2 places simultaneously}\bigr) \\
-&=(\cos(-\pi))_{\mathbb C}-i(\sin(-\pi+2\pi\mu_{\mathbb R}))_{\mathbb C}
-&&\bigl(\because\ \mu\in\mathbb Z\text{ and the periodicity of }\cos\text{ with period }2\pi\text{ applied}\ (x\to-\pi,\ n\to\mu)\bigr) \\
-&=(\cos(-\pi))_{\mathbb C}-i(\sin(-\pi))_{\mathbb C}
-&&\bigl(\because\ \mu\in\mathbb Z\text{ and the periodicity of }\sin\text{ with period }2\pi\text{ applied}\ (x\to-\pi,\ n\to\mu)\bigr) \\
-&=(\cos\pi)_{\mathbb C}-i(\sin(-\pi))_{\mathbb C}
-&&\bigl(\because\ \blkref{cos_of_negated_real}\ (\theta\to\pi)\bigr) \\
-&=(\cos\pi)_{\mathbb C}-i\bigl(-(\sin\pi)_{\mathbb C}\bigr)
-&&\bigl(\because\ \blkref{sin_of_negated_real}\ (\theta\to\pi)\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}-i\bigl(-(\sin\pi)_{\mathbb C}\bigr)
-&&\bigl(\because\ \cos\pi=-1_{\mathbb R}\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}-i\bigl(-(0_{\mathbb R})_{\mathbb C}\bigr)
-&&\bigl(\because\ \sin\pi=0_{\mathbb R}\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}-i(-0_{\mathbb C})
-&&\bigl(\because\ (0_{\mathbb R})_{\mathbb C}=(0_{\mathbb R},0_{\mathbb R})=0_{\mathbb C}\ (\blkref{inclusion_rr_to_cc},\ \blkref{complex_numbers_form_a_field}\text{: zero element})\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}-i\bigl((-1_{\mathbb C})\cdot0_{\mathbb C}\bigr)
-&&\bigl(\because\ \blkref{multiply_by_minus_one}\ (z\to0_{\mathbb C})\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}-i\cdot0_{\mathbb C}
-&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z\to-1_{\mathbb C})\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}-0_{\mathbb C}
-&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z\to i)\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}+(-0_{\mathbb C})
-&&\bigl(\because\ \blkref{def_complex_difference}\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}+(-1_{\mathbb C})\cdot0_{\mathbb C}
-&&\bigl(\because\ \blkref{multiply_by_minus_one}\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}+0_{\mathbb C}
-&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ (z\to-1_{\mathbb C})\bigr) \\
-&=(-1_{\mathbb R})_{\mathbb C}
-&&\bigl(\because\ 0_{\mathbb C}\text{ is the additive identity}\ (\blkref{complex_numbers_form_a_field})\bigr) \\
+&=\exp\bigl(i\bigl(-((M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu)\bigr)_{\mathbb C}\bigr)
+&&\bigl(\because\ \blkref{i_times_negated_real_is_negation_of_i_times}\ (\theta\to(M_{\mathrm{col}})_{\mathbb R}\tilde\theta_\mu)\text{ from right to left}\bigr) \\
+&=\exp\bigl(i\bigl(2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu)+\pi\bigr)_{\mathbb C}\bigr)
+&&\bigl(\because\ \text{the negation chain above}\bigr) \\
+&=\exp\bigl(i\bigl((2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu))_{\mathbb C}+\pi_{\mathbb C}\bigr)\bigr)
+&&\bigl(\because\ \blkref{real_inclusion_preserves_sum}\ (a\to2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu),\ b\to\pi)\text{ from right to left}\bigr) \\
+&=\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu))_{\mathbb C}+i\pi_{\mathbb C}\bigr)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: distributivity}\bigr) \\
+&=\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu))_{\mathbb C}\bigr)\exp(i\pi_{\mathbb C})
+&&\bigl(\because\ \blkref{scalar_exp_product}\ (K\to\mathbb C,\ x\to i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}-\mu))_{\mathbb C},\ y\to i\pi_{\mathbb C})\text{ from right to left}\bigr) \\
+&=1_{\mathbb C}\exp(i\pi_{\mathbb C})
+&&\bigl(\because\ \blkref{exp_of_i_two_pi_integer_is_one}\ (n\to0_{\mathbb Z}-\mu)\bigr) \\
+&=1_{\mathbb C}(-1_{\mathbb C})
+&&\bigl(\because\ \blkref{exp_of_i_pi_is_minus_one}\bigr) \\
 &=-1_{\mathbb C}
-&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\text{ and the addition of }\blkref{definition_of_cc}\text{ give }(1_{\mathbb R},0_{\mathbb R})+(-1_{\mathbb R},0_{\mathbb R})=(0_{\mathbb R},0_{\mathbb R})=0_{\mathbb C}\text{, so }(-1_{\mathbb R})_{\mathbb C}=(-1_{\mathbb R},0_{\mathbb R})\text{ is the additive inverse of }1_{\mathbb C}\text{, namely }-1_{\mathbb C}\ (\blkref{complex_numbers_form_a_field})\bigr)
+&&\bigl(\because\ 1_{\mathbb C}\text{ is the multiplicative identity}\ (\blkref{complex_numbers_form_a_field})\bigr)
 \end{aligned}`,
       ),
       paragraph(["holds."]),
@@ -2639,6 +2951,7 @@ k
         "2026-11-09（Lean の通しの証明）: 主張の -i(·)_C の読みが書かれていなかった。def_half_integer_checkZ・def_half_integer_checkY の係数と同じ (-i)(·)_C の読みを主張に書き、exp_of_negative_i_real_as_cos_minus_i_sin（-iθ_C は euler_formula_cos_sin の読みどおり -(iθ_C)）を引く前に negative_i_times_complex_is_negation_of_i_times で -(i(·)_C) へ書き換える 1 行を足した（16 等号 → 17 等号）。ほかの行は変えていない。",
         "2026-11-10（Lean の通しの証明）: 1 行に 2 つの事実を当てていた 2 行を割った。角度の鎖の「ℝ の積の結合律と交換律」を、積の交換律（2π = π·2）と積の結合律の 2 行に（6 等号 → 7 等号）、主鎖の「cos,sin の 2π 周期性を 2 箇所へ同時適用」を、cos の周期性と sin の周期性の 2 行に（17 等号 → 18 等号）した。主張の中身は不変。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: 鎖の (−1_C)·0_C = 0_C の 2 行と i·0_C = 0_C の 1 行の根拠を、complex_numbers_form_a_field（体の公理は z·0 = 0 を含まない）から complex_times_zero_is_zero（z → −1_C、z → i）に替えた。式は不変。",
+        "2026-12-13: 実数の cos・sin・π を real_cos_sin_and_pi_used_without_proof から持ち込むことにしたので、主張の「全実数上の cos・sin の拡張は未整備なので前提とする」段落を消した。証明は cos・sin を経ずに、指数の実数の符号反転を 2π ι(0_ℤ - μ) + π と書き、exp_of_i_two_pi_integer_is_one と exp_of_i_pi_is_minus_one で exp の値を出す鎖にした（cos_of_negated_real・sin_of_negated_real・exp_of_negative_i_real_as_cos_minus_i_sin と名前だけの 2π 周期性の行を使わない）。角度の鎖の最後の加法の交換律の行は使わなくなったので消した。主張は不変。",
       ],
     },
   },
@@ -5516,7 +5829,7 @@ b_n
         " (",
         ref("def_matrix_norm"),
         ", ",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         ").",
       ]),
       displayMath(
@@ -5529,9 +5842,9 @@ b_n
 &= \bigl|(\alpha_N - \cosh x)_{\mathbb{C}}\bigr|\,\|A\| + \bigl|c\,(\beta_N - \sinh x)_{\mathbb{C}}\bigr|\,\|B\|
 &&(\because \blkref{matrix_norm_triangle_inequality}\ (2)\ \text{applied to 2 terms simultaneously}) \\
 &= \bigl|(\alpha_N - \cosh x)_{\mathbb{C}}\bigr|\,\|A\| + \Bigl(|c|\,\bigl|(\beta_N - \sinh x)_{\mathbb{C}}\bigr|\Bigr)\|B\|
-&&(\because \blkref{abs_basic_properties}\ (4)) \\
+&&(\because \blkref{abs_basic_properties}\ (3)) \\
 &= \bigl|\alpha_N - \cosh x\bigr|\,\|A\| + \Bigl(|c|\,\bigl|\beta_N - \sinh x\bigr|\Bigr)\|B\|
-&&(\because \blkref{abs_basic_properties}\ (6)\ \text{applied at 2 places simultaneously}) \\
+&&(\because \blkref{abs_basic_properties}\ (5)\ \text{applied at 2 places simultaneously}) \\
 &\leq \frac{u_N + v_N}{2}\,\|A\| + \Bigl(|c|\,\frac{u_N + v_N}{2}\Bigr)\|B\|
 &&(\because \text{intermediate goal for the real estimates, and}\ \|A\| \geq 0,\ |c| \geq 0,\ \|B\| \geq 0) \\
 &= \frac{u_N + v_N}{2}\bigl(\|A\| + |c|\,\|B\|\bigr)
@@ -6973,29 +7286,19 @@ e_+ + e_-
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 e_+
-&= \frac{e_+ + e_-}{(2)_{\mathbb{C}}} + i\,\frac{e_+ - e_-}{(2)_{\mathbb{C}}\,i}
-&&(\because\ (2)_{\mathbb{C}} \neq 0_{\mathbb{C}},\ (2)_{\mathbb{C}}\,i \neq 0_{\mathbb{C}}\ \text{and}\ \mathbb{C}\ \text{: the arithmetic operations})\\
-&= \frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) + \exp\bigl((-i)(\theta)_{\mathbb{C}}\bigr)}{(2)_{\mathbb{C}}}
-  + i\,\frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) - \exp\bigl((-i)(\theta)_{\mathbb{C}}\bigr)}{(2)_{\mathbb{C}}\,i}
-&&(\because\ e_\pm\ \text{: definitions})\\
-&= \frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) + \exp\bigl(-(i(\theta)_{\mathbb{C}})\bigr)}{(2)_{\mathbb{C}}}
-  + i\,\frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) - \exp\bigl(-(i(\theta)_{\mathbb{C}})\bigr)}{(2)_{\mathbb{C}}\,i}
-&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to (\theta)_{\mathbb{C}})\ \text{at 2 places}\bigr)\\
+&= \exp\bigl(i(\theta)_{\mathbb{C}}\bigr)
+&&(\because\ e_+\ \text{: its definition})\\
 &= (\cos\theta)_{\mathbb{C}} + i(\sin\theta)_{\mathbb{C}}
-&&(\because\ \blkref{euler_formula_cos_sin}\ \text{, first and second formulas})
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: Euler's formula}\bigr)
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 e_-
-&= \frac{e_+ + e_-}{(2)_{\mathbb{C}}} - i\,\frac{e_+ - e_-}{(2)_{\mathbb{C}}\,i}
-&&(\because\ (2)_{\mathbb{C}} \neq 0_{\mathbb{C}},\ (2)_{\mathbb{C}}\,i \neq 0_{\mathbb{C}}\ \text{and}\ \mathbb{C}\ \text{: the arithmetic operations})\\
-&= \frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) + \exp\bigl((-i)(\theta)_{\mathbb{C}}\bigr)}{(2)_{\mathbb{C}}}
-  - i\,\frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) - \exp\bigl((-i)(\theta)_{\mathbb{C}}\bigr)}{(2)_{\mathbb{C}}\,i}
-&&(\because\ e_\pm\ \text{: definitions})\\
-&= \frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) + \exp\bigl(-(i(\theta)_{\mathbb{C}})\bigr)}{(2)_{\mathbb{C}}}
-  - i\,\frac{\exp\bigl(i(\theta)_{\mathbb{C}}\bigr) - \exp\bigl(-(i(\theta)_{\mathbb{C}})\bigr)}{(2)_{\mathbb{C}}\,i}
-&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to (\theta)_{\mathbb{C}})\ \text{at 2 places}\bigr)\\
+&= \exp\bigl((-i)(\theta)_{\mathbb{C}}\bigr)
+&&(\because\ e_-\ \text{: its definition})\\
+&= \exp\bigl(-(i(\theta)_{\mathbb{C}})\bigr)
+&&\bigl(\because\ \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to (\theta)_{\mathbb{C}})\bigr)\\
 &= (\cos\theta)_{\mathbb{C}} - i(\sin\theta)_{\mathbb{C}}
-&&(\because\ \blkref{euler_formula_cos_sin}\ \text{, first and second formulas})
+&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\bigr)
 \end{aligned}`),
       paragraph(["Further, from these we set up the following two auxiliary equalities."]),
       displayMath(String.raw`\begin{aligned}
@@ -7258,6 +7561,7 @@ P_{21}
         "2026-11-02（全証明の SageMath 検算）: a, b, C, S と e_± := exp(±i(θ)_C) を ℂ の元として置き直し、A(θ) の実数の成分を包含の像として読んだ。本文に無かった「cosh_sinh_basic_properties の倍角公式」の参照を cosh_addition_formula・sinh_double_angle_formula と包含の積・和の保存に、行列の theorem_exp_product (n=1) を scalar_exp_product・scalar_exp_zero に付け替え、e_± = cos θ ± i sin θ を euler_formula_cos_sin から導く行を置いた。Step 4・5 の exp(±2iθ) を e_±e_± のまま扱い、Step 6 に積の結合律を引いた。主張の中身は不変。検算は sagemath/check/factorization_of_A_theta_general/。",
         "2026-11-09（Lean の通しの証明）: euler_formula_cos_sin は -iθ を -(iθ) と読む。e_- := exp((-i)(θ)_ℂ) と置いたまま引いていた準備の 5〜7 本目に、e_± の定義を展開する行と、negative_i_times_complex_is_negation_of_i_times で exp((-i)(θ)_ℂ) を exp(-(i(θ)_ℂ)) へ書き換える行を 1 行ずつ足した。主張と記号の置き方は変えていない。",
         "2026-11-10（Lean の通しの証明）: Step 2・3 の鎖は ℂ の式 (c_1)_ℂ(c_2^*)_ℂ - (s_1)_ℂ(s_2^*)_ℂ(cos θ)_ℂ で止めて def_A_theta の (1,1)・(2,2) 成分（実数の像）だと言っていたので、real_inclusion_preserves_product を 2 行、real_inclusion_preserves_difference を 1 行足して実数の像まで運んだ。証明冒頭の「A(θ) の成分に現れる実数は像として ℂ の演算にかける」を def_A_theta の読みへの参照にし、末尾の 3 行の三つの因子の積を左から括ることを書いた。主張は不変。",
+        "2026-12-13: 実数の cos・sin を real_cos_sin_and_pi_used_without_proof から持ち込むことにしたので、準備の 6 本目 e_+ = (cos θ)_ℂ + i(sin θ)_ℂ を、euler_formula_cos_sin の第 1 式と第 2 式から四則で戻す鎖から、real_cos_sin_and_pi_used_without_proof の Euler の公式の 1 行に替えた。7 本目 e_- = (cos θ)_ℂ - i(sin θ)_ℂ は、e_- の定義と negative_i_times_complex_is_negation_of_i_times の後に exp_of_negative_i_real_as_cos_minus_i_sin を引く鎖にした。5 本目 e_+ + e_- = 2 cos θ は euler_formula_cos_sin の第 1 式のまま。主張は不変。",
       ],
     },
   },

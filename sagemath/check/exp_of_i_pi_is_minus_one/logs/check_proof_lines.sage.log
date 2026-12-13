@@ -1,0 +1,6 @@
+2〜5 行目: cos π・sin π を不定元にした QQ[c,s] の対で、代入と ℂ の計算が厳密に成り立つ（等号 4 個）。SR で cos π = -1・sin π = 0
+1 行目: 本文の exp(iπ_C) のボールと (cos π)_C + i(sin π)_C のボールが重なり、鎖の全行のボールが隣と重なる
+主張: 本文の exp(iπ_C) のボールが -1 を含む。Arb の cos π ∋ -1・sin π ∋ 0
+確かめた行: 5 行（厳密 4 個・ボール 1 個）
+negative controls (broken lines detected): 5
+RESULT: PASS

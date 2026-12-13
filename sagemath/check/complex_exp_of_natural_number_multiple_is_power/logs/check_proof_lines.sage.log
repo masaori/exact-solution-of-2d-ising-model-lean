@@ -1,0 +1,4 @@
+(引数・形式) n = 0 の鎖 4 行と、n = 0..7 の n → n+1 の鎖 7 行を、QQ[a,b] と t^13 を法とする QQ[a,b][t] の対で厳密に確かめた（等号 60 個）
+(ボール) z を 5 個、n = 0..7 で、隣り合う行の値のボールが重なる（300 組）
+negative controls (broken lines detected): 5
+RESULT: PASS

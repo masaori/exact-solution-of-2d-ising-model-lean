@@ -7960,12 +7960,12 @@ W
         " be the absolute value of real numbers when ",
         math(String.raw`K=\mathbb{R}`),
         ", and the absolute value of ",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         " when ",
         math(String.raw`K=\mathbb{C}`),
         " (by ",
         ref("abs_basic_properties"),
-        " (6), the two agree when ",
+        " (5), the two agree when ",
         math(String.raw`\mathbb{R}`),
         " is embedded in ",
         math(String.raw`\mathbb{C}`),
@@ -8110,7 +8110,7 @@ u^2&=u\cdot u &&(\because\ \text{definition of the square})\\
         " when ",
         math(String.raw`K=\mathbb{R}`),
         ", and the one of ",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         " when ",
         math(String.raw`K=\mathbb{C}`),
         "). For ",
@@ -8175,7 +8175,7 @@ u^2&=u\cdot u &&(\because\ \text{definition of the square})\\
         math(String.raw`K=\mathbb{C}`),
         ". (1), (2), (3) follow from ",
         ref("abs_basic_properties"),
-        " (4), (5), (3) respectively (",
+        " (3), (5), (3) respectively (",
         math(String.raw`z_1 \to z,\ z_2 \to w`),
         "; the ",
         math(String.raw`0`),
@@ -8558,7 +8558,7 @@ R^2
 &\le\|A-A_N\|+\|A_N-A'\|
 &&(\because \text{applying Step 5 to } A-A'=(A-A_N)+(A_N-A') \text{}) \\
 &= \|A_N-A\|+\|A_N-A'\|
-&&(\because\ A-A_N=(-1)(A_N-A) \text{ and Step 3 (} c=-1 \text{), and } |-1|=1 \text{ (when } K=\mathbb{C} \text{, } \blkref{abs_basic_properties} \text{ (6) gives } |-1_{\mathbb{C}}|=|-1|=1 \text{)})
+&&(\because\ A-A_N=(-1)(A_N-A) \text{ and Step 3 (} c=-1 \text{), and } |-1|=1 \text{ (when } K=\mathbb{C} \text{, } \blkref{abs_basic_properties} \text{ (5) gives } |-1_{\mathbb{C}}|=|-1|=1 \text{)})
 \end{aligned}`,
       ),
       paragraph([
@@ -8788,7 +8788,7 @@ R^2
     labels: ["matrix_norm_vector_bound"],
     lean: ["Ising2D.matrix_norm_vector_bound", "Ising2D.mul_vectorAsFirstColumn_apply", "Ising2D.norm_mul_vectorAsFirstColumn", "Ising2D.norm_vectorAsFirstColumn"],
     statement: [
-      paragraph(["The product of a matrix and a column vector is as in ", ref("mat_mult"), ", the absolute value of a zero entry is as in ", ref("def_real_absolute_value"), " (", math(String.raw`K=\mathbb{R}`), ") and ", ref("abs_basic_properties"), " (3) (", math(String.raw`K=\mathbb{C}`), "), finite sums of real numbers with the terms equal to 0 dropped are as in ", ref("finite_sum_of_real_numbers_with_single_nonzero_term"), ", and the estimate of the norm of a product is as in ", ref("matrix_norm_submultiplicativity"), "."]),
+      paragraph(["The product of a matrix and a column vector is as in ", ref("mat_mult"), ", the absolute value of a zero entry is as in ", ref("def_real_absolute_value"), " (", math(String.raw`K=\mathbb{R}`), ") and ", ref("abs_basic_properties"), " (2) (", math(String.raw`K=\mathbb{C}`), "), finite sums of real numbers with the terms equal to 0 dropped are as in ", ref("finite_sum_of_real_numbers_with_single_nonzero_term"), ", and the estimate of the norm of a product is as in ", ref("matrix_norm_submultiplicativity"), "."]),
       paragraph([
         "For ",
         math(String.raw`K := \mathbb{R}`),
@@ -8911,7 +8911,7 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
 &=\left|0\right|^2
 &&(\because\ \text{the above}\ (AW)_{ij}=0)\\
 &=0^2
-&&(\because\ K=\mathbb{R}\ \text{: }\ \blkref{def_real_absolute_value}\ \text{, the case}\ q \geq 0\ \text{}\ (q \to 0)\text{; }K=\mathbb{C}\ \text{: }\ \blkref{abs_basic_properties}\ (3)\ (z \to 0_{\mathbb{C}}))\\
+&&(\because\ K=\mathbb{R}\ \text{: }\ \blkref{def_real_absolute_value}\ \text{, the case}\ q \geq 0\ \text{}\ (q \to 0)\text{; }K=\mathbb{C}\ \text{: }\ \blkref{abs_basic_properties}\ (2)\ (z \to 0_{\mathbb{C}}))\\
 &=0\cdot 0
 &&(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0))\\
 &=0
@@ -8923,7 +8923,7 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
 &=\left|0\right|^2
 &&(\because\ W\ \text{: definition of the second and later columns})\\
 &=0^2
-&&(\because\ K=\mathbb{R}\ \text{: }\ \blkref{def_real_absolute_value}\ \text{, the case}\ q \geq 0\ \text{}\ (q \to 0)\text{; }K=\mathbb{C}\ \text{: }\ \blkref{abs_basic_properties}\ (3)\ (z \to 0_{\mathbb{C}}))\\
+&&(\because\ K=\mathbb{R}\ \text{: }\ \blkref{def_real_absolute_value}\ \text{, the case}\ q \geq 0\ \text{}\ (q \to 0)\text{; }K=\mathbb{C}\ \text{: }\ \blkref{abs_basic_properties}\ (2)\ (z \to 0_{\mathbb{C}}))\\
 &=0\cdot 0
 &&(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0))\\
 &=0
@@ -9104,7 +9104,7 @@ W_{ij} := 0 \quad (1\le i\le n,\ 2\le j\le n)`,
         math(String.raw`z=(x,y)\in\mathbb{C}`),
         ", ",
         ref("abs_basic_properties"),
-        " (2) gives the following single chain of estimates.",
+        " (1) gives the following single chain of estimates.",
       ]),
       displayMath(String.raw`\begin{aligned}
 |z|^2
@@ -9159,7 +9159,7 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
         math(String.raw`y_N\to y`),
         ". Then, by ",
         ref("abs_basic_properties"),
-        " (2),",
+        " (1),",
       ]),
       displayMath(
         String.raw`\begin{aligned}

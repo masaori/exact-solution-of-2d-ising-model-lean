@@ -27,263 +27,178 @@ export default defineBlocks([
     },
   },
   {
-    id: "calc_formulae_011_definition_unit_circle",
-    kind: "definition",
-    origin: { path: "_old/typst/parts/000_計算公式/011_definition_単位円.typ", ordinal: 12 },
-    title: { text: "単位円" },
-    labels: ["def_unit_circle"],
-    lean: ["Ising2D.unitCircleSet"],
+    id: "calc_formulae_theorem_real_cos_sin_and_pi_properties_used_without_proof",
+    kind: "theorem",
+    title: { text: "本文で証明せずに持ち込む実数の余弦・正弦・円周率の性質" },
+    labels: ["real_cos_sin_and_pi_used_without_proof"],
     statement: [
-      paragraph([ref("definition_of_cc"), " の台集合上で"]),
-      displayMath("C_{\\mathrm{unit}}:=\\{(x,y)\\in\\mathbb{C}\\mid x^2+y^2=1\\}"),
-      paragraph([math("C_{\\mathrm{unit}}"), " を単位円と呼ぶ。"]),
-    ],
-    conversion: {
-      status: "converted",
-    },
-  },
-  {
-    id: "calc_formulae_012_definition_arc_length",
-    kind: "definition",
-    origin: { path: "_old/typst/parts/000_計算公式/012_definition_円弧の定義.typ", ordinal: 13 },
-    title: { text: "円弧の定義" },
-    labels: ["def_arc_length"],
-    lean: ["Ising2D.arcLength"],
-    statement: [
-      paragraph([ref("def_unit_circle"), " の点について、"]),
-      displayMath("P:=(x,y),\\ Q:=(x',y')\\in C_{\\mathrm{unit}}"),
       paragraph([
-        "について、齋藤微積分 命題 2.1.3 (1) を満たす実数 ",
-        math("l(PQ)"),
-        " がただ一つ存在し、それを弧 ",
-        math("PQ"),
-        " の長さと呼ぶ。",
+        "実数の余弦 ",
+        math(String.raw`\cos:\mathbb{R}\to\mathbb{R}`),
+        "、正弦 ",
+        math(String.raw`\sin:\mathbb{R}\to\mathbb{R}`),
+        " と円周率 ",
+        math(String.raw`\pi\in\mathbb{R}`),
+        " は、本文では定義せずに用いる。これらについて、本文の証明が使う次の性質を、本文では証明せずに持ち込む。本文が ",
+        math(String.raw`\cos`),
+        "・",
+        math(String.raw`\sin`),
+        "・",
+        math(String.raw`\pi`),
+        " について使うのは、ここに挙げた性質だけである。以下 ",
+        math(String.raw`\theta\in\mathbb{R}`),
+        " とし、",
+        math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}`),
+        " は ",
+        ref("inclusion_zz_to_rr"),
+        " の包含、",
+        math(String.raw`\sin^2\theta`),
+        " は ",
+        ref("def_power_of_real_number"),
+        " の冪 ",
+        math(String.raw`(\sin\theta)^2`),
+        "（半角の公式の ",
+        math(String.raw`\sin^2\!\left(\tfrac{\theta}{2}\right)`),
+        " も同じく ",
+        math(String.raw`\left(\sin\tfrac{\theta}{2}\right)^2`),
+        "）、",
+        math(String.raw`|\cdot|`),
+        " は ",
+        ref("def_real_absolute_value"),
+        " の実数の絶対値である。",
       ]),
-    ],
-    conversion: {
-      status: "converted",
-    },
-  },
-  {
-    id: "calc_formulae_014_definition_inverse_trig_functions",
-    kind: "definition",
-    origin: { path: "_old/typst/parts/000_計算公式/014_definition_CCの逆三角関数の定義.typ", ordinal: 15 },
-    title: { tex: "\\arcsin\\text{ の定義}" },
-    labels: ["def_arcsin", "def_inverse_trig_functions"],
-    lean: ["Ising2D.arcsinPoint", "Ising2D.real_arcsin_eq_arcLength", "Ising2D.real_arcsin_of_negative"],
-    statement: [
-      paragraph([ref("definition_of_cc"), "、", ref("def_unit_circle"), "、", ref("def_arc_length"), "、", ref("definition_of_sqrt_r_positive"), " の記号を用いる。"]),
-      displayMath("A:=(1,0)\\in\\mathbb{C}"),
       list([
         [
-          paragraph([
-            "i) ",
-            math("\\arcsin:\\{y\\in\\mathbb{R}\\mid -1\\le y\\le 1\\}\\to\\mathbb{R}"),
-            " を以下のように定める。",
-          ]),
-          paragraph([
-            math("y\\in\\mathbb{R},\\ 0\\le y\\le 1"),
-            " について、",
-            math("P:=(\\sqrt{1-y^2}^{(\\mathbb{R}_{\\ge 0})},y)\\in C_{\\mathrm{unit}}"),
-            " とおき、",
-          ]),
-          displayMath("\\arcsin(y):=l(AP)"),
-          paragraph(["と定める。"]),
-          paragraph([math("y'\\in\\mathbb{R},\\ -1\\le y'<0"), " について、"]),
-          displayMath("\\arcsin(y'):=-\\arcsin(-y')"),
-          paragraph(["と定める。"]),
+          "**Euler の公式**：",
+          math(String.raw`\exp(i\,\theta_{\mathbb{C}}) = (\cos\theta)_{\mathbb{C}} + i\,(\sin\theta)_{\mathbb{C}}`),
+          "。左辺の ",
+          math(String.raw`\exp`),
+          " は ",
+          ref("def_scalar_exp"),
+          " の複素数の exp、",
+          math(String.raw`r_{\mathbb{C}}`),
+          "（",
+          math(String.raw`r\in\mathbb{R}`),
+          "）は ",
+          ref("inclusion_rr_to_cc"),
+          " の像、",
+          math(String.raw`i`),
+          " は ",
+          ref("def_imaginary_unit"),
+          " の虚数単位で、和と積は ",
+          ref("definition_of_cc"),
+          " のものである。",
+        ],
+        [
+          "**偶奇性**：",
+          math(String.raw`\cos(-\theta) = \cos\theta`),
+          "、",
+          math(String.raw`\sin(-\theta) = -\sin\theta`),
+          "。",
+        ],
+        [
+          "**",
+          math(String.raw`2\pi`),
+          " 周期性**：",
+          math(String.raw`k\in\mathbb{Z}`),
+          " について ",
+          math(String.raw`\cos\bigl(\theta + 2\pi\,\iota_{\mathbb{Z}\to\mathbb{R}}(k)\bigr) = \cos\theta`),
+          "、",
+          math(String.raw`\sin\bigl(\theta + 2\pi\,\iota_{\mathbb{Z}\to\mathbb{R}}(k)\bigr) = \sin\theta`),
+          "。",
+        ],
+        [
+          "**",
+          math(String.raw`0`),
+          " と ",
+          math(String.raw`\pi`),
+          " での値**：",
+          math(String.raw`\cos 0 = 1`),
+          "、",
+          math(String.raw`\sin 0 = 0`),
+          "、",
+          math(String.raw`\cos\pi = -1`),
+          "、",
+          math(String.raw`\sin\pi = 0`),
+          "。",
+        ],
+        [
+          "**",
+          math(String.raw`\pi`),
+          " から引いた角の正弦**：",
+          math(String.raw`\sin(\pi - \theta) = \sin\theta`),
+          "。",
+        ],
+        [
+          "**半角の公式**：",
+          math(String.raw`\cos\theta = 1 - 2\sin^2\!\left(\tfrac{\theta}{2}\right)`),
+          "。",
+        ],
+        [
+          "**上界**：",
+          math(String.raw`\cos\theta \leq 1`),
+          "、",
+          math(String.raw`\sin^2\theta \leq 1`),
+          "。",
+        ],
+        [
+          "**余弦が ",
+          math(String.raw`1`),
+          " になる点**：",
+          math(String.raw`\cos\theta = 1`),
+          " ならば、",
+          math(String.raw`\theta = 2\pi\,\iota_{\mathbb{Z}\to\mathbb{R}}(k)`),
+          " となる ",
+          math(String.raw`k\in\mathbb{Z}`),
+          " がある。",
+        ],
+        [
+          "**正弦が ",
+          math(String.raw`0`),
+          " になる点**：",
+          math(String.raw`\sin\theta = 0`),
+          " ならば、",
+          math(String.raw`\theta = \iota_{\mathbb{Z}\to\mathbb{R}}(k)\,\pi`),
+          " となる ",
+          math(String.raw`k\in\mathbb{Z}`),
+          " がある。",
+        ],
+        [
+          "**連続性**：各 ",
+          math(String.raw`\theta_0\in\mathbb{R}`),
+          " と ",
+          math(String.raw`\varepsilon\in\mathbb{R}_{>0}`),
+          " について、ある ",
+          math(String.raw`\delta\in\mathbb{R}_{>0}`),
+          " があって、",
+          math(String.raw`|\theta-\theta_0|<\delta`),
+          " ならば ",
+          math(String.raw`|\cos\theta-\cos\theta_0|<\varepsilon`),
+          " かつ ",
+          math(String.raw`|\sin\theta-\sin\theta_0|<\varepsilon`),
+          " である。",
+        ],
+        [
+          "**原点の近くの正弦の評価**：",
+          math(String.raw`t\in\mathbb{R}`),
+          " が ",
+          math(String.raw`t\in[0,\pi/2]`),
+          " を満たすならば ",
+          math(String.raw`t - \tfrac{t^3}{6} \leq \sin t \leq t`),
+          "。",
+        ],
+        [
+          "**円周率の数値**：",
+          math(String.raw`3.141592 \leq \pi \leq 3.141593`),
+          "。",
         ],
       ]),
     ],
     conversion: {
-      status: "converted",
-    },
-  },
-  {
-    id: "calc_formulae_014b_claim_arcsin_bijection",
-    kind: "claim",
-    origin: { path: "structured-latex/content/000_calculation_formulae_10_19.ts", ordinal: 15 },
-    title: { text: "arcsin の値域・狭義単調増加・全単射・連続" },
-    labels: ["arcsin_is_bijection"],
-    lean: ["Ising2D.arcsin_is_bijection"],
-    statement: [
-      paragraph([ref("def_arcsin"), " の ", math(String.raw`\arcsin:[-1,1]\to\mathbb R`), " について次が成り立つ（", math(String.raw`\mathbb R`), " を使うのは、弧の長さ ", math(String.raw`l(AP)`), " と ", math(String.raw`\pi`), " が実数だからである）。"]),
-      list([
-        [paragraph(["値域: 任意の ", math(String.raw`y\in[-1,1]`), " について ", math(String.raw`-\pi/2\le\arcsin(y)\le\pi/2`), "。"])],
-        [paragraph(["狭義単調増加: ", math(String.raw`y_1,y_2\in[-1,1]`), "、", math(String.raw`y_1<y_2`), " ならば ", math(String.raw`\arcsin(y_1)<\arcsin(y_2)`), "。"])],
-        [paragraph(["全単射: 任意の ", math(String.raw`\theta\in[-\pi/2,\pi/2]`), " について、", math(String.raw`\arcsin(y)=\theta`), " を満たす ", math(String.raw`y\in[-1,1]`), " がただ一つ存在する。"])],
-        [paragraph(["連続: 任意の ", math(String.raw`y_0\in[-1,1]`), " と ", math(String.raw`\varepsilon\in\mathbb R_{>0}`), " に対し、", math(String.raw`\delta\in\mathbb R_{>0}`), " が存在して、", math(String.raw`|y-y_0|<\delta`), " を満たす任意の ", math(String.raw`y\in[-1,1]`), " について ", math(String.raw`|\arcsin(y)-\arcsin(y_0)|<\varepsilon`), "。"])],
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "準備。", math(String.raw`f:[0,1]\to\mathbb R`), " を ", ref("def_arcsin"), " の第一の式 ", math(String.raw`f(y):=l(AP)`), " とおく。",
-        "齋藤微積分 命題 2.1.5 を ", math("f"), " に適用すると、", math("f"), " は狭義単調増加で、", math(String.raw`f([0,1])=[0,\pi/2]`), " である（外部文献に委ねるのはこの二点だけである）。",
-        "像が ", math(String.raw`[0,\pi/2]`), " なので ", math(String.raw`f(0)\ge0`), " であり、", math(String.raw`f(y_\ast)=0`), " を満たす ", math(String.raw`y_\ast\in[0,1]`), " がある。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-f(0)
-&\le f(y_\ast)
-&&(\because\ 0\le y_\ast\ \text{と}\ f\ \text{の単調増加})\\
-&= 0
-&&(\because\ y_\ast\ \text{の取り方})
-\end{aligned}`),
-      paragraph(["と ", math(String.raw`f(0)\ge0`), " より ", math(String.raw`f(0)=0`), " である。"]),
-      paragraph([
-        "値域。", math(String.raw`0\le y\le1`), " なら ", math(String.raw`\arcsin(y)=f(y)\in[0,\pi/2]`), "（", ref("def_arcsin"), " の第一の式）。",
-        math(String.raw`-1\le y'<0`), " なら ", math(String.raw`0<-y'\le1`), " であり、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\arcsin(y')
-&= -f(-y')
-&&(\because\ \blkref{def_arcsin}\ \text{の第二の式と第一の式})\\
-&< -f(0)
-&&(\because\ 0<-y'\ \text{と}\ f\ \text{の狭義単調増加})\\
-&= 0
-&&(\because\ f(0)=0)
-\end{aligned}`),
-      paragraph([
-        "かつ ", math(String.raw`\arcsin(y')=-f(-y')\ge-\pi/2`), "（", math(String.raw`f(-y')\le\pi/2`), "）。よって ", math(String.raw`\arcsin(y')\in[-\pi/2,0)`), " で、値域の主張を得る。",
-      ]),
-      paragraph([
-        "狭義単調増加。", math(String.raw`y_1<y_2`), " とする。", math(String.raw`0\le y_1`), " なら ", math(String.raw`\arcsin(y_1)=f(y_1)<f(y_2)=\arcsin(y_2)`), "（", math("f"), " の狭義単調増加）。",
-        math(String.raw`y_1<0\le y_2`), " なら値域の段落より ", math(String.raw`\arcsin(y_1)<0\le\arcsin(y_2)`), "。",
-        math(String.raw`y_1<y_2<0`), " なら ", math(String.raw`0<-y_2<-y_1\le1`), " であり、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\arcsin(y_1)
-&= -f(-y_1)
-&&(\because\ \blkref{def_arcsin}\ \text{の第二の式と第一の式})\\
-&< -f(-y_2)
-&&(\because\ -y_2<-y_1\ \text{と}\ f\ \text{の狭義単調増加})\\
-&= \arcsin(y_2)
-&&(\because\ \blkref{def_arcsin}\ \text{の第二の式と第一の式})
-\end{aligned}`),
-      paragraph([
-        "全単射。存在: ", math(String.raw`\theta\in[0,\pi/2]`), " なら ", math(String.raw`f([0,1])=[0,\pi/2]`), " より ", math(String.raw`f(y)=\theta`), " となる ", math(String.raw`y\in[0,1]`), " があり、", math(String.raw`\arcsin(y)=f(y)=\theta`), "。",
-        math(String.raw`\theta\in[-\pi/2,0)`), " なら ", math(String.raw`-\theta\in(0,\pi/2]`), " なので ", math(String.raw`f(y_\theta)=-\theta`), " となる ", math(String.raw`y_\theta\in[0,1]`), " があり、",
-        math(String.raw`f(0)=0\ne-\theta`), " より ", math(String.raw`y_\theta\in(0,1]`), "、すなわち ", math(String.raw`y':=-y_\theta\in[-1,0)`), " である。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\arcsin(y')
-&= -f(-y')
-&&(\because\ \blkref{def_arcsin}\ \text{の第二の式と第一の式})\\
-&= -f(y_\theta)
-&&(\because\ -y'=y_\theta)\\
-&= \theta
-&&(\because\ y_\theta\ \text{の取り方})
-\end{aligned}`),
-      paragraph([
-        "一意性: ", math(String.raw`y_1\ne y_2`), " なら、小さい方を ", math(String.raw`y_1`), " とすれば狭義単調増加の段落より ", math(String.raw`\arcsin(y_1)<\arcsin(y_2)`), " なので、値は異なる。",
-      ]),
-      paragraph([
-        "連続。", math(String.raw`\theta_0:=\arcsin(y_0)`), "、", math(String.raw`\theta_-:=\max(\theta_0-\varepsilon/2,-\pi/2)`), "、", math(String.raw`\theta_+:=\min(\theta_0+\varepsilon/2,\pi/2)`), " とおく。",
-        "値域の段落より ", math(String.raw`\theta_0\in[-\pi/2,\pi/2]`), " なので、", math(String.raw`\max`), "・", math(String.raw`\min`), " の定義より ", math(String.raw`-\pi/2\le\theta_-\le\theta_0\le\theta_+\le\pi/2`), " である。よって、全単射の段落より ", math(String.raw`\arcsin(y_\pm)=\theta_\pm`), " となる ", math(String.raw`y_\pm\in[-1,1]`), " がある。",
-        "この不等式と狭義単調増加の段落（の対偶）より ", math(String.raw`y_-\le y_0\le y_+`), " である。",
-        math(String.raw`\delta`), " を、", math(String.raw`y_-<y_0`), " なら ", math(String.raw`y_0-y_-`), "、", math(String.raw`y_0<y_+`), " なら ", math(String.raw`y_+-y_0`), "、および ", math("1"), " のうちの最小値とおくと ", math(String.raw`\delta>0`), " である。",
-        math(String.raw`|y-y_0|<\delta`), " とする。下側: ", math(String.raw`y_-<y_0`), " なら ", math(String.raw`y>y_0-\delta\ge y_-`), " なので ", math(String.raw`\arcsin(y)>\theta_-`), "（狭義単調増加）。",
-        math(String.raw`y_-=y_0`), " なら ", math(String.raw`\theta_-=\theta_0`), " なので ", math(String.raw`\theta_-=-\pi/2`), "（", math(String.raw`\theta_0-\varepsilon/2<\theta_0`), "）であり、値域の段落より ", math(String.raw`\arcsin(y)\ge\theta_-`), "。",
-        "上側: ", math(String.raw`y_0<y_+`), " なら ", math(String.raw`y<y_0+\delta\le y_+`), " なので ", math(String.raw`\arcsin(y)<\theta_+`), "（狭義単調増加）。",
-        math(String.raw`y_+=y_0`), " なら ", math(String.raw`\theta_+=\theta_0`), " なので ", math(String.raw`\theta_+=\pi/2`), "（", math(String.raw`\theta_0<\theta_0+\varepsilon/2`), "）であり、値域の段落より ", math(String.raw`\arcsin(y)\le\theta_+`), "。",
-        "よって ", math(String.raw`\theta_0-\varepsilon/2\le\theta_-\le\arcsin(y)\le\theta_+\le\theta_0+\varepsilon/2`), " であり、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-|\arcsin(y)-\arcsin(y_0)|
-&= |\arcsin(y)-\theta_0|
-&&(\because\ \theta_0\ \text{の定義})\\
-&\le \varepsilon/2
-&&(\because\ \theta_0-\varepsilon/2\le\arcsin(y)\le\theta_0+\varepsilon/2)\\
-&< \varepsilon
-&&(\because\ \varepsilon>0)
-\end{aligned}`),
-    ],
-    conversion: { status: "added", notes: ["sin の定義に混在していた外部主張を独立させた。"] },
-  },
-  {
-    id: "calc_formulae_claim_arcsin_of_one_is_half_pi",
-    kind: "claim",
-    title: { tex: String.raw`\arcsin(1) = \pi/2` },
-    labels: ["arcsin_of_one_is_half_pi"],
-    lean: ["Ising2D.arcsin_of_one_is_half_pi"],
-    statement: [
-      paragraph([
-        ref("def_arcsin"),
-        " の ",
-        math(String.raw`\arcsin`),
-        " と ",
-        ref("arcsin_is_bijection"),
-        " の ",
-        math(String.raw`\pi \in \mathbb{R}`),
-        " について ",
-        math(String.raw`\arcsin(1) = \pi/2`),
-        " である（",
-        math(String.raw`\mathbb{R}`),
-        " を使うのは、",
-        ref("def_arcsin"),
-        " の弧の長さと ",
-        math(String.raw`\pi`),
-        " が実数だからである）。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "準備。",
-        math(String.raw`f:[0,1]\to\mathbb R`),
-        " を ",
-        ref("def_arcsin"),
-        " の第一の式 ",
-        math(String.raw`f(y):=l(AP)`),
-        " とおく。齋藤微積分 命題 2.1.5 を ",
-        math("f"),
-        " に適用すると、",
-        math("f"),
-        " は狭義単調増加で、",
-        math(String.raw`f([0,1])=[0,\pi/2]`),
-        " である（外部文献に委ねるのはこの二点だけである）。",
-        math(String.raw`1\in[0,1]`),
-        " なので ",
-        math(String.raw`f(1)\in f([0,1])=[0,\pi/2]`),
-        "、すなわち ",
-        math(String.raw`0\le f(1)`),
-        " かつ ",
-        math(String.raw`f(1)\le\pi/2`),
-        " である。",
-        math(String.raw`\mathbb R`),
-        " の順序の推移律（",
-        math(String.raw`\mathbb R`),
-        " は順序体 ",
-        ref("set_and_algebra_notation"),
-        "）より ",
-        math(String.raw`0\le\pi/2`),
-        " なので ",
-        math(String.raw`\pi/2\in[0,\pi/2]=f([0,1])`),
-        " であり、",
-        math(String.raw`f(y_1)=\pi/2`),
-        " を満たす ",
-        math(String.raw`y_1\in[0,1]`),
-        " がある。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\pi/2
-&= f(y_1)
-&&(\because\ y_1\ \text{の取り方})\\
-&\le f(1)
-&&(\because\ y_1 \le 1\ \text{と}\ f\ \text{の狭義単調増加（}y_1 = 1\ \text{なら等号、}y_1 < 1\ \text{なら狭義の不等号）})
-\end{aligned}`),
-      paragraph(["本体。主張の左辺から始める。"]),
-      displayMath(String.raw`\begin{aligned}
-\arcsin(1)
-&= f(1)
-&&(\because\ \blkref{def_arcsin}\ \text{の第一の式の}\ y \to 1\text{。}0 \le 1 \le 1)\\
-&= \pi/2
-&&\bigl(\because\ \text{準備の}\ f(1) \le \pi/2\ \text{と}\ \pi/2 \le f(1)\ \text{、}\mathbb{R}\ \text{の順序の反対称律（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）}\bigr)
-\end{aligned}`),
-    ],
-    conversion: {
       status: "added",
       notes: [
-        "2026-11-09: remark_real_analysis_facts_R3_R4 の円周率の項が「arcsin(1) = π/2 となる実数」として前提にしていた事実を、arcsin_is_bijection と同じ齋藤微積分 命題 2.1.5 から示す主張として数学的道具立てに置いた。pi_is_positive を数学的道具立てへ移すために要る。",
-        "四層のうち記述と SageMath まで。Lean は置かない: 本文の arcsin は弧の長さで定めた関数で、Lean の Real.arcsin・Real.pi とは定義が違い、本文の弧の長さの具体版も Lean に無いので、人手と 1 対 1 の具体版を置けない。",
+        "2026-12-13: 代表の指示「この論文に関しては、実数上の cos sin の諸性質については、定理として一通り記述した上で全て証明は省き、lean側の証明は、mathlibの同じものと同値とするように定義することとする。ただし、上記のような複素数のexpの性質は代数的性質とした方が流れとして自然なイメージなのでちょっと整理し直して」「前提、必要のない性質は定義も定理として記述もしない」で置いた。弧の長さで arcsin・sin・cos・π を作る段と、[-π/2, π/2] の上の値と評価の主張を、このブロックに置き換えた。挙げた性質は、最終定理の証明が実際に使うものだけである。",
+        "2026-12-13: k を冒頭で k∈ℤ と固定しながら余弦が 1 になる点・正弦が 0 になる点で k∈ℤ を改めて存在で束縛していたので、冒頭の k を外し、2π 周期性に「k∈ℤ について」と書いた。冒頭の sin^2 x の x が定まっていなかったので θ に直し、半角の公式の sin^2(θ/2) の読みを添えた。原点の近くの正弦の評価に t∈ℝ を書いた。",
       ],
     },
   },
@@ -295,61 +210,21 @@ f(0)
     lean: ["Ising2D.pi_is_positive"],
     statement: [
       paragraph([
-        ref("arcsin_is_bijection"),
+        ref("real_cos_sin_and_pi_used_without_proof"),
         " の ",
         math(String.raw`\pi \in \mathbb{R}`),
-        "（",
-        ref("arcsin_of_one_is_half_pi"),
-        " により ",
-        math(String.raw`\arcsin(1) = \pi/2`),
-        "）について ",
+        " について ",
         math(String.raw`0 < \pi`),
-        " である（",
-        math(String.raw`\mathbb{R}`),
-        " を使うのは、",
-        math(String.raw`\pi`),
-        " が弧の長さで定まる実数だからである）。",
+        " である。",
       ]),
     ],
     proof: [
-      paragraph([
-        "準備。以下 ",
-        math(String.raw`-\pi/2`),
-        " は ",
-        math(String.raw`-(\pi/2)`),
-        " を表す。",
-        math(String.raw`-1 \in [-1,0)`),
-        " なので ",
-        ref("def_arcsin"),
-        " の第二の式が使え、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\arcsin(-1)
-&= -\arcsin(-(-1))
-&&(\because\ \blkref{def_arcsin}\ \text{の第二の式の}\ y' \to -1\text{。}-1 \leq -1 < 0)\\
-&= -\arcsin(1)
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ -(-a) = a\ \text{（}\mathbb{R}\ \text{は体 }\blkref{set_and_algebra_notation}\text{）の}\ a \to 1\bigr)\\
-&= -\pi/2
-&&(\because\ \blkref{arcsin_of_one_is_half_pi})
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
--\pi/2
-&= \arcsin(-1)
-&&(\because\ \text{上の}\ \arcsin(-1)\ \text{の鎖})\\
-&< \arcsin(1)
-&&(\because\ -1 < 1\ \text{と}\ \blkref{arcsin_is_bijection}\ \text{の狭義単調増加の}\ y_1 \to -1,\ y_2 \to 1)\\
-&= \pi/2
-&&(\because\ \blkref{arcsin_of_one_is_half_pi})
-\end{aligned}`),
-      paragraph(["本体。主張の左辺から始める。"]),
       displayMath(String.raw`\begin{aligned}
 0
-&= -\pi/2 + \pi/2
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ -a + a = 0\ \text{（}\mathbb{R}\ \text{は体 }\blkref{set_and_algebra_notation}\text{）の}\ a \to \pi/2\bigr)\\
-&< \pi/2 + \pi/2
-&&\bigl(\because\ \text{上の}\ -\pi/2 < \pi/2\ \text{と、}\mathbb{R}\ \text{の順序と加法の両立}\ x < y \Rightarrow x + c < y + c\ \text{（}\mathbb{R}\ \text{は順序体 }\blkref{set_and_algebra_notation}\text{）の}\ c \to \pi/2\bigr)\\
-&= \pi
-&&\bigl(\because\ \mathbb{R}\ \text{で}\ a/2 + a/2 = a\ \text{の}\ a \to \pi\bigr)
+&< 3.141592
+&&(\because\ \text{有理数の大小比較})\\
+&\leq \pi
+&&(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{の円周率の数値})
 \end{aligned}`),
     ],
     conversion: {
@@ -358,463 +233,8 @@ f(0)
         "2026-11-08: zero_in_closed_interval_from_minus_half_pi_to_half_pi の証明の中の 0 < π の鎖と、relation_of_gamma_2_theta_tilde の準備の第五の 0 < π の鎖（arcsin(0) = 0 を経ていた）が同じ事実を別の道筋で示していたので、前者の鎖を独立の主張にして両方から引く。arcsin(0) を経ずに arcsin(−1) < arcsin(1) から示すので、sine_zero との循環は無い。",
         "2026-11-09: 数学的道具立ての angle_section_existence_uniqueness・sine_integral_two_sided から引けるよう、臨界点の章の冒頭（020_critical_point.ts）から arcsin_is_bijection の直後へ移した。arcsin(1) = π/2 の根拠を remark_real_analysis_facts_R3_R4 の円周率の項から、齋藤微積分 命題 2.1.5 で示す arcsin_of_one_is_half_pi に替えた。鎖の式は不変。",
         "四層のうち記述と SageMath まで。Lean は置かない: 本文の π は弧の長さで定めた実数（arcsin(1) = π/2）で、Lean の Real.pi は定義が違い、本文の arcsin・弧の長さの具体版も Lean に無いので、人手と 1 対 1 の具体版を置けない。",
+        "2026-12-13: 代表の指示で π を real_cos_sin_and_pi_used_without_proof が定義せずに用いる実数にしたので、0 < π をその円周率の数値から示す証明に替えた（弧の長さの段は参照用ノートへ移した）。",
       ],
-    },
-  },
-  {
-    id: "calc_formulae_014c_definition_sin",
-    kind: "definition",
-    origin: { path: "structured-latex/content/000_calculation_formulae_10_19.ts", ordinal: 15 },
-    title: { text: "sin の定義" },
-    labels: ["def_sin"],
-    lean: ["Ising2D.real_sin_mem_and_arcsin_sin"],
-    statement: [paragraph([ref("arcsin_is_bijection"), " の全単射の項により、各 ", math(String.raw`\theta\in[-\pi/2,\pi/2]`), " について ", math(String.raw`\arcsin(y)=\theta`), " を満たす ", math(String.raw`y\in[-1,1]`), " がただ一つ存在する。その ", math("y"), " を ", math(String.raw`\sin(\theta)`), " と書き、", math(String.raw`\sin:[-\pi/2,\pi/2]\to[-1,1]`), " を ", ref("def_arcsin"), " の逆関数と呼ぶ。"])],
-    conversion: { status: "added" },
-  },
-  {
-    id: "calc_formulae_014c_claim_arctan_argument_in_unit_interval",
-    kind: "claim",
-    origin: { path: "structured-latex/content/000_calculation_formulae_10_19.ts", ordinal: 15 },
-    title: { text: "arctan の引数は arcsin の定義域に入る" },
-    labels: ["arctan_argument_in_unit_interval"],
-    lean: ["Ising2D.arctan_argument_in_unit_interval"],
-    statement: [
-      paragraph([
-        ref("definition_of_sqrt_r_positive"), " を用いる。任意の ", math(String.raw`x\in\mathbb R`),
-        "（", math(String.raw`\mathbb R`), " を使うのは、この主張を使う arctan の定義域が実数全体であるため）について、",
-        math(String.raw`1+x^2\in\mathbb R_{\ge0}`), " であって平方根 ", math(String.raw`\sqrt{1+x^2}^{(\mathbb R_{\ge0})}`), " が定まり、",
-      ]),
-      displayMath(String.raw`-1\le\frac{x}{\sqrt{1+x^2}^{(\mathbb R_{\ge0})}}\le1`),
-      paragraph(["が成り立つ。"]),
-    ],
-    proof: [
-      paragraph(["まず平方根の中身が平方根の定義域に入ることを示す。"]),
-      displayMath(String.raw`\begin{aligned}
-1+x^2
-&\ge 1
-&&(\because\ x^2\ge0\ \text{と両辺への}\ 1\ \text{の加法})\\
-&> 0
-&&(\because\ 0<1)
-\end{aligned}`),
-      paragraph([
-        "よって ", math(String.raw`1+x^2\in\mathbb R_{\ge0}`), " で、",
-        math(String.raw`s:=\sqrt{1+x^2}^{(\mathbb R_{\ge0})}\in\mathbb R`), " が定まり、非負平方根の定義（",
-        ref("definition_of_sqrt_r_positive"), "）から ", math(String.raw`s\ge0`), " かつ ",
-        math(String.raw`s^2=1+x^2`), " である。次に ", math(String.raw`s>0`), " を示す。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-s^2
-&= 1+x^2
-&&(\because\ \text{非負平方根の定義。}\blkref{definition_of_sqrt_r_positive})\\
-&> 0
-&&(\because\ \text{上の鎖})\\
-&= 0^2
-\end{aligned}`),
-      paragraph([
-        "なので ", math(String.raw`s\ne0`), "（", math(String.raw`s=0`), " なら ",
-        math(String.raw`s^2=0^2`), " となる）であり、", math(String.raw`s\ge0`), " と合わせて ",
-        math(String.raw`s>0`), " である。次に ", math(String.raw`|x|^2\le s^2`), " を示す。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-|x|^2
-&=x^2
-&&(\because\ \text{実数の絶対値の二乗})\\
-&\le 1+x^2
-&&(\because\ 0\le1\ \text{と両辺への}\ x^2\ \text{の加法})\\
-&=s^2
-&&(\because\ \text{非負平方根の定義。}\blkref{definition_of_sqrt_r_positive})
-\end{aligned}`),
-      paragraph([
-        "これから ", math(String.raw`|x|\le s`), " が従う。仮に ", math(String.raw`s<|x|`),
-        " とすると、", math(String.raw`|x|>s\ge0`), " なので",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-s^2
-&= s\cdot s\\
-&\le s\cdot|x|
-&&(\because\ s\ge0\ \text{と}\ s<|x|\ \text{の両辺に}\ s\ \text{を掛ける})\\
-&< |x|\cdot|x|
-&&(\because\ |x|>0\ \text{と}\ s<|x|\ \text{の両辺に}\ |x|\ \text{を掛ける})\\
-&= |x|^2
-\end{aligned}`),
-      paragraph([
-        "となり、", math(String.raw`|x|^2\le s^2`), " に反する。よって ", math(String.raw`|x|\le s`),
-        " である。以上を使って、",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\left|\frac{x}{s}\right|
-&= \frac{|x|}{|s|}
-&&(\because\ s\ne0\ \text{と実数の絶対値の商})\\
-&= \frac{|x|}{s}
-&&(\because\ s>0\ \text{なので}\ |s|=s)\\
-&\le \frac{s}{s}
-&&(\because\ |x|\le s\ \text{の両辺を正の数}\ s\ \text{で割る})\\
-&= 1
-&&(\because\ s\ne0\ \text{による約分})
-\end{aligned}`),
-      paragraph(["これを使って主張の二つの不等式を得る。"]),
-      displayMath(String.raw`\begin{aligned}
-\frac{x}{s}
-&\le \left|\frac{x}{s}\right|
-&&(\because\ \text{実数の絶対値の定義}\ |q|=\max(q,-q))\\
-&\le 1
-&&(\because\ \text{上の鎖})\\
--\frac{x}{s}
-&\le \left|\frac{x}{s}\right|
-&&(\because\ \text{実数の絶対値の定義}\ |q|=\max(q,-q))\\
-&\le 1
-&&(\because\ \text{上の鎖})
-\end{aligned}`),
-      paragraph(["二つ目の不等式から次を得る。"]),
-      displayMath(String.raw`\begin{aligned}
--1
-&\le -\left(-\frac{x}{s}\right)
-&&(\because\ -\frac{x}{s}\le1\ \text{の両辺に}\ -1\ \text{を掛けると向きが反転する})\\
-&= \frac{x}{s}
-&&(\because\ \text{加法の逆元の逆元はもとの元})
-\end{aligned}`),
-      paragraph(["一つ目の不等式と合わせて ", math(String.raw`-1\le x/s\le1`), " である。"]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-01、SageMath の検算を付けるときのレビューで直した: 平方根を取る前に 1+x^2 ≥ 1 > 0 を 1+x^2 起点の鎖で示し（以前は s を定めた後に s^2 起点で導いていた）、主張にも平方根が定まることを書いた。s>0 の推論、|x|≤s を背理法の鎖で示す段、絶対値の商と |s|=s の二行への分割、最後の同値を必要な向きの二つの鎖にした。x∈ℝ の理由を書いた。",
-        "式変形の書き方の統一（2026-09-03）。散文で述べていた証明を、分母の正値性の鎖と" +
-          "絶対値の商の鎖の 2 本＋行末の (∵ …) へ書き換えた。非負平方根の定義への参照は" +
-          "実際に使う行の行末 blkref へ置いた。根拠（分母の正値性・x²≤1+x² と単調性・" +
-          "正の分母で割る・二つの不等式との同値）は全て残し、中身は変えていない。",
-        "2026-09-03 の次の作業の前進前レビューで、x²≤1+x²=s² と分母の非零性を散文の中で" +
-          "まとめていた箇所を、一行一操作の鎖へ開いた。s>0 を直接得て後続の約分根拠も揃えた。",
-      ],
-    },
-  },
-  {
-    id: "calc_formulae_014d_definition_arctan",
-    kind: "definition",
-    origin: { path: "structured-latex/content/000_calculation_formulae_10_19.ts", ordinal: 15 },
-    title: { text: "arctan の定義" },
-    labels: ["def_arctan"],
-    lean: ["Ising2D.real_arctan_eq_arcsin_div_sqrt"],
-    statement: [paragraph([ref("def_arcsin"), "、", ref("definition_of_sqrt_r_positive"), "、", ref("arctan_argument_in_unit_interval"), " を使い、", math(String.raw`x\in\mathbb R`), " に対して"]), displayMath(String.raw`\arctan(x):=\arcsin\!\left(\frac{x}{\sqrt{1+x^2}^{(\mathbb R_{\ge0})}}\right)`), paragraph(["と定める。"])],
-    conversion: { status: "added" },
-  },
-  {
-    id: "calc_formulae_014e_definition_cos",
-    kind: "definition",
-    origin: { path: "structured-latex/content/000_calculation_formulae_10_19.ts", ordinal: 15 },
-    title: { text: "cos の定義" },
-    labels: ["def_cos"],
-    lean: ["Ising2D.real_cos_eq_sqrt_one_sub_sin_sq"],
-    statement: [paragraph([ref("def_sin"), " と ", ref("definition_of_sqrt_r_positive"), " を使い、", math(String.raw`-\pi/2\le\theta\le\pi/2`), " に対して"]), displayMath(String.raw`\cos(\theta):=\sqrt{1-(\sin\theta)^2}^{(\mathbb R_{\ge0})}`), paragraph(["と定める。"])],
-    conversion: { status: "added" },
-  },
-  {
-    id: "calc_formulae_016_definition_angle_equivalence_class",
-    kind: "definition",
-    origin: { path: "_old/typst/parts/000_計算公式/016_definition_角度表現の同値類.typ", ordinal: 17 },
-    title: { text: "角度表現の同値類" },
-    labels: ["angle_equivalence_class"],
-    lean: ["Ising2D.angleRel", "Ising2D.angleRel_equivalence", "Ising2D.angleSetoid", "Ising2D.AngleRep", "Ising2D.angleClass"],
-    statement: [
-      paragraph([
-        math("\\mathbb{R}"),
-        " の同値関係 ",
-        math("\\sim_{\\mathrm{angle}}"),
-        " を ",
-        math("\\theta,\\theta'\\in\\mathbb{R}"),
-        " に対して、",
-      ]),
-      displayMath(
-        "\\theta\\sim_{\\mathrm{angle}}\\theta'\\overset{\\mathrm{def}}{\\Longleftrightarrow}\\exists n\\in\\mathbb{Z}\\ \\text{s.t.}\\ (\\theta-\\theta')=2n\\pi",
-      ),
-      paragraph(["と定めると、商集合 ", math("\\mathbb{R}/\\sim_{\\mathrm{angle}}"), " が定まる。"]),
-      paragraph([math("\\theta\\in\\mathbb{R}"), " の ", math("\\mathbb{R}/\\sim_{\\mathrm{angle}}"), " における同値類を"]),
-      displayMath("[\\theta]_{\\sim_{\\mathrm{angle}}}\\in\\mathbb{R}/\\sim_{\\mathrm{angle}}"),
-      paragraph(["と書く。"]),
-    ],
-    conversion: {
-      status: "converted",
-    },
-  },
-  {
-    id: "calc_formulae_016b_claim_angle_section_existence_uniqueness",
-    kind: "claim",
-    origin: { path: "structured-latex/content/000_calculation_formulae_10_19.ts", ordinal: 17 },
-    title: { tex: String.raw`0\le\theta-2n\pi<2\pi \text{ なる } n\in\mathbb{Z} \text{ の存在と一意性}` },
-    labels: ["angle_section_existence_uniqueness"],
-    lean: ["Ising2D.angle_section_existence_uniqueness"],
-    statement: [
-      paragraph([
-        math(String.raw`\theta\in\mathbb{R}`),
-        " について、",
-      ]),
-      displayMath(String.raw`0\le\theta-2n\pi<2\pi`),
-      paragraph([
-        "を満たす ",
-        math(String.raw`n\in\mathbb{Z}`),
-        " がただ一つ存在する。",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "以下では非可算集合 ",
-        math(String.raw`\mathbb{R}`),
-        " の順序体としての構造と、そのアルキメデス性",
-      ]),
-      displayMath(
-        String.raw`\forall a\in\mathbb{R}\ \exists N\in\mathbb{Z}\ \text{s.t.}\ N>a`,
-      ),
-      paragraph([
-        "を使う（アルキメデス性は ",
-        math(String.raw`\mathbb{R}`),
-        " の完備性から従う。ここが有理数体の代数だけでは閉じない箇所である）。極限・連続性は使わない。",
-      ]),
-      paragraph([
-        "存在。証明の中で使う記号を先に置く。",
-        ref("pi_is_positive"),
-        " の ",
-        math(String.raw`0<\pi`),
-        " と ",
-        math(String.raw`0<2`),
-        " から、",
-        math(String.raw`\mathbb{R}`),
-        " で正の数どうしの積は正（",
-        math(String.raw`\mathbb{R}`),
-        " は順序体 ",
-        ref("set_and_algebra_notation"),
-        "）なので ",
-        math(String.raw`0<2\pi`),
-        " であるから ",
-        math(String.raw`t:=\dfrac{\theta}{2\pi}\in\mathbb{R}`),
-        " が定まる。アルキメデス性を ",
-        math(String.raw`a=t`),
-        " に適用して ",
-        math(String.raw`N>t`),
-        " なる ",
-        math(String.raw`N\in\mathbb{Z}`),
-        " を、",
-        math(String.raw`a=-t`),
-        " に適用して ",
-        math(String.raw`M>-t`),
-        " なる ",
-        math(String.raw`M\in\mathbb{Z}`),
-        " をとり、集合",
-      ]),
-      displayMath(String.raw`S:=\{\,m\in\mathbb{Z} \mid -M\le m\le N \ \wedge\ m\le t\,\}`),
-      paragraph([
-        "を置く。",
-      ]),
-      paragraph([
-        "準備の第一は ",
-        math(String.raw`-M<t`),
-        " である。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
--M
-&<-(-t)
-&&(\because\ M>-t\ \text{の両辺に}\ -1\ \text{を掛けると不等号の向きが変わる})\\
-&=t
-&&(\because\ -(-t)=t)
-\end{aligned}`),
-      paragraph([
-        "準備の第二は ",
-        math(String.raw`n:=\max S\in\mathbb{Z}`),
-        " が定まることである。",
-        math(String.raw`-M<t`),
-        " と ",
-        math(String.raw`-M<t<N`),
-        " より ",
-        math(String.raw`-M\in S`),
-        " なので ",
-        math(String.raw`S`),
-        " は空でなく、",
-        math(String.raw`\{m\in\mathbb{Z}\mid -M\le m\le N\}`),
-        " の部分集合として有限である。有限かつ空でない整数の集合は最大元をもつ。",
-      ]),
-      paragraph([
-        "準備の第三は ",
-        math(String.raw`n\le t`),
-        " である。これは ",
-        math(String.raw`n\in S`),
-        " と ",
-        math(String.raw`S`),
-        " の定め方から出る。",
-      ]),
-      paragraph([
-        "準備の第四は ",
-        math(String.raw`t<n+1`),
-        " である。",
-        math(String.raw`n+1\le t`),
-        " と仮定すると ",
-        math(String.raw`n+1\le t<N`),
-        " かつ ",
-        math(String.raw`-M\le n<n+1`),
-        " より ",
-        math(String.raw`n+1\in S`),
-        " となり、",
-        math(String.raw`n=\max S`),
-        " に矛盾する。",
-      ]),
-      paragraph([
-        "以上のもとで、下界は",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-0
-&=2\pi\cdot0
-&&(\because\ 0\ \text{との積は}\ 0)\\
-&\le2\pi(t-n)
-&&(\because\ \text{準備の第三の}\ n\le t\ \text{より}\ 0\le t-n\ \text{、および準備の}\ 0<2\pi)\\
-&=2\pi t-2n\pi
-&&(\because\ \text{分配律})\\
-&=\theta-2n\pi
-&&(\because\ t\ \text{の定め方より}\ \theta=2\pi t)
-\end{aligned}`),
-      paragraph([
-        "であり、上界は",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\theta-2n\pi
-&=2\pi t-2n\pi
-&&(\because\ t\ \text{の定め方より}\ \theta=2\pi t)\\
-&=2\pi(t-n)
-&&(\because\ \text{分配律})\\
-&<2\pi\cdot1
-&&(\because\ \text{準備の第四の}\ t<n+1\ \text{より}\ t-n<1\ \text{、および準備の}\ 0<2\pi)\\
-&=2\pi
-&&(\because\ 1\ \text{との積は変わらない})
-\end{aligned}`),
-      paragraph([
-        "である。すなわち ",
-        math(String.raw`0\le\theta-2n\pi<2\pi`),
-        " を満たす ",
-        math(String.raw`n\in\mathbb{Z}`),
-        " が存在する。",
-      ]),
-      paragraph([
-        "一意性。",
-        math(String.raw`n,n'\in\mathbb{Z}`),
-        " がともに ",
-        math(String.raw`0\le\theta-2n\pi<2\pi`),
-        "、",
-        math(String.raw`0\le\theta-2n'\pi<2\pi`),
-        " を満たすとする。下から評価すると",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-2(n'-n)\pi
-&=(\theta-2n\pi)-(\theta-2n'\pi)
-&&(\because\ \text{右辺を展開すると}\ 2n'\pi-2n\pi\ \text{になる})\\
-&>0-2\pi
-&&(\because\ 0\le\theta-2n\pi\ \text{と}\ \theta-2n'\pi<2\pi)\\
-&=-2\pi
-&&(\because\ 0\ \text{から引くと符号が変わる})
-\end{aligned}`),
-      paragraph([
-        "であり、上から評価すると",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-2(n'-n)\pi
-&=(\theta-2n\pi)-(\theta-2n'\pi)
-&&(\because\ \text{右辺を展開すると}\ 2n'\pi-2n\pi\ \text{になる})\\
-&<2\pi-0
-&&(\because\ \theta-2n\pi<2\pi\ \text{と}\ 0\le\theta-2n'\pi)\\
-&=2\pi
-&&(\because\ 0\ \text{を引いても変わらない})
-\end{aligned}`),
-      paragraph([
-        "である。各辺を正の数 ",
-        math(String.raw`2\pi`),
-        "（存在の準備の ",
-        math(String.raw`0<2\pi`),
-        "）で割って ",
-        math(String.raw`-1<n'-n<1`),
-        " を得る。",
-        math(String.raw`n'-n\in\mathbb{Z}`),
-        " であり、この範囲にある整数は ",
-        math(String.raw`0`),
-        " のみであるから ",
-        math(String.raw`n'=n`),
-        "。",
-      ]),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "原文（Typst）の角度表現の切断の定義（labels: section_of_angle_representation）は" +
-          "この存在と一意性を「証明略」としており、実際の証明は" +
-          "labels: sqrt_expansion_via_polar の proof の Step 1 に書かれていた" +
-          "（定義が依存する事実を、その定義を使う側の主張の中で証明するという依存の逆転）。" +
-          "これを解消するため、独立した claim として切り出し、文書順で" +
-          "section_of_angle_representation より前に置いた。証明内容は Step 1 と同一である。",
-        "2026-08-08: 式変形の書き方の統一。存在の側は、記号を置く部分（t・N・M・S）を冒頭にまとめ、" +
-          "そこから使う 4 つの事実（-M<t、max S が定まること、n≤t、t<n+1）を準備として名前で並べ、" +
-          "そのうえで下界と上界をそれぞれ一続きの式にした。原文は 0≤t-n<1 を出してから" +
-          "「2π>0 を掛けて」と日本語で継いで結論の不等式を 1 行で置いており、" +
-          "分配則と θ=2πt の代入がどこで効いたのかが式に書かれていなかった。" +
-          "一意性の側は、原文が 2 つの不等式を辺々引いて -2π<…<2π を 1 行で書いていたのを、" +
-          "下からの評価と上からの評価の 2 つの鎖へ分けた（1 行では、どちらの端がどちらの仮定から" +
-          "出たのかが書かれない）。各行の末尾へ (∵ …) を付けた。ステップは減らしていない。",
-        "2026-11-09（Lean の通しの証明のゴールラインの確認）: 存在の準備の「π>0 より 2π>0」を pi_is_positive の 0<π と ℝ の正の数どうしの積は正（set_and_algebra_notation）から 0<2π を出す形にし、下界・上界の鎖の根拠「2π>0」の 2 か所を「準備の 0<2π」に、一意性の「2π>0 で割って」を存在の準備の 0<2π を引く形にした。値と主張は不変。",
-      ],
-    },
-  },
-  {
-    id: "calc_formulae_017_definition_section_of_angle_representation",
-    kind: "definition",
-    origin: { path: "_old/typst/parts/000_計算公式/017_definition_角度表現の切断.typ", ordinal: 18 },
-    title: { text: "角度表現の切断" },
-    labels: ["section_of_angle_representation"],
-    lean: ["Ising2D.angleSection", "Ising2D.angleSectionInt", "Ising2D.angleSectionInt_spec", "Ising2D.angleSectionInt_eq", "Ising2D.angleSection_wd", "Ising2D.angleSection_mk"],
-    statement: [
-      paragraph([math("s_{[0,2\\pi)}:\\mathbb{R}/\\sim_{\\mathrm{angle}}\\to[0,2\\pi)"), " を以下のように定める。"]),
-      paragraph([math("[\\theta]_{\\sim_{\\mathrm{angle}}}\\in\\mathbb{R}/\\sim_{\\mathrm{angle}}"), " に対して、"]),
-      paragraph([
-        math("n\\in\\mathbb{Z}"),
-        " で ",
-        math("0\\le\\theta-2n\\pi<2\\pi"),
-        " を満たすようなものがただ一つ存在して（",
-        ref("angle_section_existence_uniqueness"),
-        "）、",
-      ]),
-      paragraph(["この ", math("n"), " を用いて、"]),
-      displayMath("s_{[0,2\\pi)}([\\theta]_{\\sim_{\\mathrm{angle}}}):=\\theta-2n\\pi"),
-      paragraph(["と定める。"]),
-    ],
-    conversion: {
-      status: "converted",
-    },
-  },
-  {
-    id: "calc_formulae_019_definition_polar_equivalence_class",
-    kind: "definition",
-    origin: { path: "_old/typst/parts/000_計算公式/019_definition_極座標表現の同値類.typ", ordinal: 20 },
-    title: { text: "極座標表現の同値類" },
-    labels: ["polar_equivalence_class"],
-    lean: ["Ising2D.polarRel", "Ising2D.PolarPair", "Ising2D.polarRel_equivalence", "Ising2D.polarSetoid", "Ising2D.PolarRep", "Ising2D.polarClass"],
-    statement: [
-      paragraph(["角度の同値関係は ", ref("angle_equivalence_class"), " で定めたものを使う。半径が零の対は角度によらず同じ同値類に属するとし、正の半径の対は半径が等しく角度が同値な場合に同じ同値類に属するとする。"]),
-      paragraph([
-        math("\\mathbb{R}_{\\ge 0}\\times\\mathbb{R}"),
-        " の同値関係 ",
-        math("\\sim"),
-        " を ",
-        math("(r,\\theta),(r',\\theta')\\in\\mathbb{R}_{\\ge 0}\\times\\mathbb{R}"),
-        " に対して、",
-      ]),
-      displayMath(
-        "(r,\\theta)\\sim(r',\\theta')\\overset{\\mathrm{def}}{\\Longleftrightarrow}r=r'=0\\lor\\left(r=r'\\land\\theta\\sim_{\\mathrm{angle}}\\theta'\\right)",
-      ),
-      paragraph(["と定めると、商集合 ", math("(\\mathbb{R}_{\\ge 0}\\times\\mathbb{R})/\\sim"), " が定まる。"]),
-      paragraph([
-        math("(r,\\theta)\\in\\mathbb{R}_{\\ge 0}\\times\\mathbb{R}"),
-        " の ",
-        math("(\\mathbb{R}_{\\ge 0}\\times\\mathbb{R})/\\sim"),
-        " における同値類を",
-      ]),
-      displayMath("[(r,\\theta)]_{\\sim}\\in(\\mathbb{R}_{\\ge 0}\\times\\mathbb{R})/\\sim"),
-      paragraph(["と書く。"]),
-    ],
-    conversion: {
-      status: "converted",
     },
   },
 ]);

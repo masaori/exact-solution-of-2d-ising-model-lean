@@ -1,4 +1,4 @@
-import { defineBlocks, paragraph, math, displayMath } from "../schema.ts";
+import { defineBlocks, paragraph, math, displayMath, ref } from "../schema.ts";
 
 const SRC = "structured-latex/content/012_free_energy.ts";
 
@@ -61,6 +61,10 @@ export default defineBlocks([
         " を連続関数とし、",
         math(String.raw`\delta \in [0,1]`),
         " を固定する（**周期性は仮定しない**）。",
+        math(String.raw`\pi \in \mathbb{R}`),
+        " は ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の円周率である。",
         math(String.raw`M \in \mathbb{Z}_{\geq 1}`),
         " に対して",
       ]),
@@ -161,7 +165,11 @@ x_\mu-x_{\mu-1}&=\frac{2\pi\mu}{M}-\frac{2\pi(\mu-1)}{M}
         math(String.raw`\operatorname{len}(I_\mu) := x_\mu - x_{\mu-1}`),
         " と書く。したがって ",
         math(String.raw`\operatorname{len}(I_\mu) = 2\pi/M > 0`),
-        " であり、",
+        "（",
+        math(String.raw`0 < \pi`),
+        " は ",
+        ref("pi_is_positive"),
+        "）であり、",
         math(String.raw`I_\mu`),
         " の右端 ",
         math(String.raw`x_\mu`),
@@ -626,6 +634,7 @@ M&\geq\left\lfloor\frac{2\pi}{\eta_0}\right\rfloor+1
         "delta ∈ [0,1] を許すことで、整数点（delta = 0、V^{(-)} セクター）と半整数点（delta = 1/2、V^{(+)} セクター）の両方を 1 つの主張で扱える。どちらでも極限が同じであることが、熱力学極限でセクターの区別が消える理由である。",
         "2026-11-01: SageMath の検算（sagemath/check/riemann_sum_to_integral/）を付けるにあたり、ω(h) が実数として定まること（定義の集合が上に有界）を一様連続性から示す段を足し、I_μ ⊂ [0,2π]、t ∈ I_μ と代表点の距離、主張の評価（2π で割る段）を (∵) 付きの鎖にした。現れる数が ℝ の元であること（積分・上限・極限のための ℝ への脱出）を主張に書いた。",
         "収束の速さは γ の連続度に支配される。臨界点（sinh 2K_1 sinh 2K_2 = 1）では γ(θ) が θ = 0 の近くで |θ| のオーダーでしか小さくならず、連続度が Lipschitz より悪くなるため収束が遅い。数値でも臨界点だけ収束が遅いことを確認している（sagemath/check/045_claim_free_energy/check_02_riemann_sum.sage）。",
+        "2026-12-13（実数の cos・sin・π を定義せずに用いることにした直し）: π を real_cos_sin_and_pi_used_without_proof の円周率と書き、len(I_μ) = 2π/M > 0 の根拠に pi_is_positive を足した。",
       ],
     },
   },

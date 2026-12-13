@@ -4165,7 +4165,7 @@ d_\nu
           "(4)（Cauchy--Schwarz の不等式）",
           math(String.raw`|\langle A,B\rangle|\le\|A\|\,\|B\|`),
           "（左辺は ",
-          ref("def_abs_arg"),
+          ref("def_complex_absolute_value"),
           " の絶対値）。",
         ],
         [
@@ -5000,12 +5000,12 @@ u+\overline{u}
   },
   {
     id: "note_calc_formulae_012b_claim_radial_normalization_exists_unique_unused_by_chapter_goals",
-    targets: ["def_unit_circle"],
+    targets: ["real_cos_sin_and_pi_used_without_proof"],
     title: { text: "非零実数対の単位円への正規化" },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_10_19.ts の主張ブロック calc_formulae_012b_claim_radial_normalization_exists_unique。labels: radial_normalization_exists_unique。主張文と証明を保存する。）"]),
-      paragraph([ref("def_unit_circle"), " と ", ref("definition_of_sqrt_r_positive"), " を用いる。任意の ", math(String.raw`(x,y)\in\mathbb R^2\setminus\{(0,0)\}`), " に対し、"]),
+      paragraph(["〔def_unit_circle〕", " と ", ref("definition_of_sqrt_r_positive"), " を用いる。任意の ", math(String.raw`(x,y)\in\mathbb R^2\setminus\{(0,0)\}`), " に対し、"]),
       displayMath(String.raw`rx_c=x,\quad ry_c=y,\quad r\in\mathbb R_{>0},\quad(x_c,y_c)\in C_{\mathrm{unit}}`),
       paragraph(["を満たす ", math(String.raw`r\in\mathbb R_{>0}`), " と ", math(String.raw`(x_c,y_c)\in\mathbb R^2`), " が一意に存在する。"]),
       paragraph(["証明"]),
@@ -5061,7 +5061,7 @@ x_c^2+y_c^2
 &=1
  &&\left(\because\ x^2+y^2>0\text{ なので約分できる}\right)
 \end{aligned}`),
-      paragraph(["であり、", ref("def_unit_circle"), " より ", math(String.raw`(x_c,y_c)\in C_{\mathrm{unit}}`), " だから存在する。別の ", math(String.raw`r'\in\mathbb R_{>0}`), " と ", math(String.raw`(x_c',y_c')\in C_{\mathrm{unit}}`), " が条件を満たすなら"]),
+      paragraph(["であり、", "〔def_unit_circle〕", " より ", math(String.raw`(x_c,y_c)\in C_{\mathrm{unit}}`), " だから存在する。別の ", math(String.raw`r'\in\mathbb R_{>0}`), " と ", math(String.raw`(x_c',y_c')\in C_{\mathrm{unit}}`), " が条件を満たすなら"]),
       displayMath(String.raw`\begin{aligned}
 x^2+y^2
 &=(r'x_c')^2+(r'y_c')^2
@@ -5069,7 +5069,7 @@ x^2+y^2
 &=(r')^2\bigl((x_c')^2+(y_c')^2\bigr)
  &&\left(\because\ \mathbb R\text{ の四則}\right)\\
 &=(r')^2
- &&\left(\because\ (x_c',y_c')\in C_{\mathrm{unit}}\text{ の定義式 }(x_c')^2+(y_c')^2=1\text{。}\blkref{def_unit_circle}\right)
+ &&\left(\because\ (x_c',y_c')\in C_{\mathrm{unit}}\text{ の定義式 }(x_c')^2+(y_c')^2=1\text{。}\text{〔def_unit_circle〕}\right)
 \end{aligned}`),
       paragraph(["である。したがって"]),
       displayMath(String.raw`\begin{aligned}
@@ -5102,13 +5102,13 @@ y_c'
   },
   {
     id: "note_calc_formulae_013_definition_map_cc_to_c_unit_unused_by_chapter_goals",
-    targets: ["def_unit_circle"],
+    targets: ["real_cos_sin_and_pi_used_without_proof"],
     title: { tex: "\\mathbb{C}\\to C_{\\mathrm{unit}}" },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_10_19.ts の定義ブロック calc_formulae_013_definition_map_cc_to_c_unit。labels: def_complex_to_unit_circle。定義文を保存する。）"]),
       paragraph([
-        ref("definition_of_cc"), " と ", ref("def_unit_circle"), "、", "〔radial_normalization_exists_unique〕", " を用いる。",
+        ref("definition_of_cc"), " と ", "〔def_unit_circle〕", "、", "〔radial_normalization_exists_unique〕", " を用いる。",
         math("c_{\\mathrm{unit}}:\\mathbb{C}\\setminus\\{(0,0)\\}\\to C_{\\mathrm{unit}}"),
         " を以下のように定める。",
       ]),
@@ -5120,13 +5120,13 @@ y_c'
   },
   {
     id: "note_calc_formulae_015_claim_cos_arctan_sin_arctan_unused_by_chapter_goals",
-    targets: ["def_arctan"],
+    targets: ["real_cos_sin_and_pi_used_without_proof"],
     title: { tex: "\\cos(\\arctan(x)),\\ \\sin(\\arctan(x))" },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_10_19.ts の主張ブロック calc_formulae_015_claim_cos_arctan_sin_arctan。labels: cos_arctan_sin_arctan。主張文を保存する。もとのブロックに別の証明の欄は無い。）"]),
-      paragraph([ref("arctan_argument_in_unit_interval"), " の引数の範囲を用いる。"]),
-      paragraph([ref("def_arctan"), "、", ref("def_sin"), "、", ref("def_cos"), "、", ref("definition_of_sqrt_r_positive"), " の定義を用いる。"]),
+      paragraph(["〔arctan_argument_in_unit_interval〕", " の引数の範囲を用いる。"]),
+      paragraph(["〔def_arctan〕", "、", "〔def_sin〕", "、", "〔def_cos〕", "、", ref("definition_of_sqrt_r_positive"), " の定義を用いる。"]),
       paragraph([
         math("x\\in\\mathbb{R}"),
         " について、",
@@ -5193,7 +5193,7 @@ x/\sqrt{1+x^2}^{(\mathbb{R}_{\ge 0})}
   },
   {
     id: "note_calc_formulae_018_definition_angle_representation_of_rr_unused_by_chapter_goals",
-    targets: ["angle_equivalence_class", "section_of_angle_representation"],
+    targets: ["real_cos_sin_and_pi_used_without_proof"],
     title: { tex: "\\mathbb{R}\\text{の角度表現}" },
     body: [
       NOT_ADOPTED,
@@ -5201,7 +5201,7 @@ x/\sqrt{1+x^2}^{(\mathbb{R}_{\ge 0})}
       paragraph([
         math("\\mathbb{R}"),
         " の（角度表現）を、",
-        ref("angle_equivalence_class"),
+        "〔angle_equivalence_class〕",
         " の同値関係 ",
         math("\\sim_{\\mathrm{angle}}"),
         " による商集合 ",
@@ -5222,14 +5222,14 @@ x/\sqrt{1+x^2}^{(\mathbb{R}_{\ge 0})}
         "を入れたものとして定める。ここで ",
         math("s_{[0,2\\pi)}"),
         " は ",
-        ref("section_of_angle_representation"),
+        "〔section_of_angle_representation〕",
         " の切断である。",
       ]),
     ],
   },
   {
     id: "note_calculation_formulae_claim_polar_multiplication_well_defined_unused_by_chapter_goals",
-    targets: ["polar_equivalence_class"],
+    targets: ["def_complex_absolute_value"],
     title: {
       text: "極座標表現の積は代表元の取り方によらない",
     },
@@ -5239,7 +5239,7 @@ x/\sqrt{1+x^2}^{(\mathbb{R}_{\ge 0})}
       paragraph([
         math(String.raw`\sim`),
         " を ",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の同値関係とする。",
         math(String.raw`(r,\theta),(\tilde r,\tilde\theta),(r',\theta'),(\tilde r',\tilde\theta')\in\mathbb{R}_{\ge 0}\times\mathbb{R}`),
         " が",
@@ -5251,21 +5251,21 @@ x/\sqrt{1+x^2}^{(\mathbb{R}_{\ge 0})}
       paragraph(["証明"]),
       paragraph([
         "以下、",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の同値関係 ",
         math(String.raw`\sim`),
         " と ",
-        ref("angle_equivalence_class"),
+        "〔angle_equivalence_class〕",
         " の同値関係 ",
         math(String.raw`\sim_{\mathrm{angle}}`),
         " を用いる。",
         math(String.raw`\mathbb{R}`),
         " は ",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の台集合から受け継いだもので、この証明が使うのは ",
         math(String.raw`\mathbb{R}`),
         " の四則だけである（極限・完備性は使わない）。",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の定義（",
         math(String.raw`(s,\varphi),(s',\varphi')\in\mathbb{R}_{\ge 0}\times\mathbb{R}`),
         " に対して）",
@@ -5321,7 +5321,7 @@ rr'
         " は第 1 成分がともに ",
         math(String.raw`0`),
         " であり、",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の第 1 の選言により ",
         math(String.raw`(rr',\theta+\theta')\sim(\tilde r\tilde r',\tilde\theta+\tilde\theta')`),
         "。",
@@ -5342,7 +5342,7 @@ rr'
         "。",
       ]),
       paragraph([
-        ref("angle_equivalence_class"),
+        "〔angle_equivalence_class〕",
         " より ",
         math(String.raw`n,n'\in\mathbb{Z}`),
         " が存在して ",
@@ -5368,7 +5368,7 @@ rr'
         " であるから ",
         math(String.raw`\theta+\theta'\sim_{\mathrm{angle}}\tilde\theta+\tilde\theta'`),
         "（",
-        ref("angle_equivalence_class"),
+        "〔angle_equivalence_class〕",
         "）。また",
       ]),
       displayMath(String.raw`\begin{aligned}
@@ -5387,14 +5387,14 @@ rr'
   },
   {
     id: "note_calculation_formulae_022_definition_operations_on_polar_representation_unused_by_chapter_goals",
-    targets: ["polar_equivalence_class"],
+    targets: ["def_complex_absolute_value"],
     title: {
       text: "極座標表現の演算",
     },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_20_29.ts の定義ブロック calculation_formulae_022_definition_operations_on_polar_representation。labels: operations_on_polar_representation。定義文を保存する。）"]),
-      paragraph([ref("polar_equivalence_class"), " の同値類に対して演算を定める。"]),
+      paragraph(["〔polar_equivalence_class〕", " の同値類に対して演算を定める。"]),
       paragraph([
         math(String.raw`\left((\mathbb{R}_{\ge 0}\times\mathbb{R})/\sim\right)`),
         " に二項演算 ",
@@ -5417,7 +5417,7 @@ rr'
   },
   {
     id: "note_calculation_formulae_claim_monoid_of_polar_representation_unused_by_chapter_goals",
-    targets: ["polar_equivalence_class"],
+    targets: ["def_complex_absolute_value"],
     title: {
       text: "極座標表現は積についてモノイドをなす",
     },
@@ -5430,7 +5430,7 @@ rr'
         "（",
         math(String.raw`\sim`),
         " は ",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の同値関係）は、",
         "〔operations_on_polar_representation〕",
         " の二項演算 ",
@@ -5452,7 +5452,7 @@ rr'
         " により代表元の取り方によらない。",
         math(String.raw`\mathbb{R}`),
         " は ",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の台集合から受け継いだもので、この証明が使うのは ",
         math(String.raw`\mathbb{R}`),
         " の積と和の結合律・単位元と、非負の数の積が非負であることだけである。",
@@ -5531,7 +5531,7 @@ e\cdot[(r,\theta)]_{\sim}
   },
   {
     id: "note_calculation_formulae_claim_polar_zero_class_criterion_unused_by_chapter_goals",
-    targets: ["polar_equivalence_class"],
+    targets: ["def_complex_absolute_value"],
     title: {
       text: "極座標表現の元が半径零の類に等しいことの判定",
     },
@@ -5541,14 +5541,14 @@ e\cdot[(r,\theta)]_{\sim}
       paragraph([
         math(String.raw`\sim`),
         " を ",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の同値関係とする。",
       ]),
       paragraph([math(String.raw`(r,\theta)\in\mathbb{R}_{\ge 0}\times\mathbb{R}`), " に対して"]),
       displayMath(String.raw`[(r,\theta)]_{\sim}=[(0,0)]_{\sim}\iff r=0`),
       paragraph(["証明"]),
       paragraph([
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の同値関係 ",
         math(String.raw`\sim`),
         " を用いる。両向きに分けて示す。",
@@ -5565,7 +5565,7 @@ e\cdot[(r,\theta)]_{\sim}
         " は第 1 成分がともに ",
         math(String.raw`0`),
         " であるから、",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の第 1 の選言により ",
         math(String.raw`(0,\theta)\sim(0,0)`),
         "、すなわち ",
@@ -5580,7 +5580,7 @@ e\cdot[(r,\theta)]_{\sim}
         " すなわち ",
         math(String.raw`(r,\theta)\sim(0,0)`),
         " のとき、",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の第 1 の選言が成り立つならば ",
         math(String.raw`r=0`),
         "、第 2 の選言が成り立つならば ",
@@ -5595,7 +5595,7 @@ e\cdot[(r,\theta)]_{\sim}
   },
   {
     id: "note_calculation_formulae_claim_inverse_in_polar_representation_unused_by_chapter_goals",
-    targets: ["polar_equivalence_class"],
+    targets: ["def_complex_absolute_value"],
     title: {
       text: "極座標表現の半径が正の元は両側の逆元をもつ",
     },
@@ -5605,7 +5605,7 @@ e\cdot[(r,\theta)]_{\sim}
       paragraph([
         math(String.raw`\sim`),
         " を ",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の同値関係、",
         math(String.raw`\cdot`),
         " を ",
@@ -5640,7 +5640,7 @@ e\cdot[(r,\theta)]_{\sim}
         " を用いる。",
         math(String.raw`\mathbb{R}`),
         " は ",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の台集合から受け継いだもので、この証明が使うのは ",
         math(String.raw`\mathbb{R}`),
         " の四則と順序だけである（極限・完備性は使わない）。",
@@ -5685,7 +5685,7 @@ e\cdot[(r,\theta)]_{\sim}
   },
   {
     id: "note_calculation_formulae_claim_right_inverse_in_polar_representation_is_unique_unused_by_chapter_goals",
-    targets: ["polar_equivalence_class"],
+    targets: ["def_complex_absolute_value"],
     title: {
       text: "極座標表現の半径が正の元に右から掛けて単位元になる元はただ一つ",
     },
@@ -5695,7 +5695,7 @@ e\cdot[(r,\theta)]_{\sim}
       paragraph([
         math(String.raw`\sim`),
         " を ",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の同値関係、",
         math(String.raw`\cdot`),
         " を ",
@@ -5765,7 +5765,7 @@ b
   },
   {
     id: "note_calculation_formulae_023_claim_multiplicative_group_of_polar_representation_unused_by_chapter_goals",
-    targets: ["polar_equivalence_class"],
+    targets: ["def_complex_absolute_value"],
     title: {
       text: "（極座標表現）の乗法群",
     },
@@ -5775,7 +5775,7 @@ b
       paragraph([
         math(String.raw`\sim`),
         " を ",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の同値関係、",
         math(String.raw`\cdot`),
         " を ",
@@ -5800,7 +5800,7 @@ b
         " を用いる。",
         math(String.raw`\mathbb{R}`),
         " は ",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         " の台集合から受け継いだもので、この証明が使うのは ",
         math(String.raw`\mathbb{R}`),
         " の四則と順序だけである（極限・完備性は使わない）。",
@@ -5899,14 +5899,14 @@ b
   },
   {
     id: "note_calculation_formulae_claim_phi_cartesian_after_phi_polar_is_identity_unused_by_chapter_goals",
-    targets: ["def_phi_polar", "def_phi_cartesian"],
+    targets: ["def_complex_absolute_value"],
     title: {
       tex: "\\phi_{\\mathrm{cartesian}}\\circ\\phi_{\\mathrm{polar}}=\\mathrm{id}_{\\mathbb{C}}",
     },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_20_29.ts の主張ブロック calculation_formulae_claim_phi_cartesian_after_phi_polar_is_identity。labels: phi_cartesian_after_phi_polar_is_identity。主張文と証明を保存する。）"]),
-      paragraph([ref("def_phi_polar"), " と ", ref("def_phi_cartesian"), " の写像を用いる。", ref("def_phi_cartesian"), " は正弦・余弦が主値区間でしか定まっていないため未完であり（", math(String.raw`x<0`), " の場合は主値区間の外の角を使う）、この主張もそれが整うまで未完である。"]),
+      paragraph(["〔def_phi_polar〕", " と ", "〔def_phi_cartesian〕", " の写像を用いる。", "〔def_phi_cartesian〕", " は正弦・余弦が主値区間でしか定まっていないため未完であり（", math(String.raw`x<0`), " の場合は主値区間の外の角を使う）、この主張もそれが整うまで未完である。"]),
       paragraph([
         math(String.raw`(x,y)\in\mathbb{C}`),
         " について、",
@@ -5917,7 +5917,7 @@ b
       ]),
       paragraph(["証明"]),
       paragraph([
-        ref("def_phi_polar"),
+        "〔def_phi_polar〕",
         " の場合分けに沿って場合ごとに示す。",
         "場合分けなので全体を 1 つの式変形にはできないが、各場合の中の計算はそれぞれ一続きにする。",
       ]),
@@ -5931,9 +5931,9 @@ b
 &= \phi_{\mathrm{cartesian}}\bigl(\phi_{\mathrm{polar}}(x,y)\bigr)
 &&(\because\ \text{写像の合成の定義})\\
 &= \phi_{\mathrm{cartesian}}\Bigl(\bigl[\bigl(\sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}},\ \arctan(y/x)\bigr)\bigr]_{\sim}\Bigr)
-&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x>0\ \text{の場合。}\blkref{def_phi_polar})\\
+&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x>0\ \text{の場合。}\text{〔def_phi_polar〕})\\
 &= \Bigl(\sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}}\cos(\arctan(y/x)),\ \sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}}\sin(\arctan(y/x))\Bigr)
-&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\blkref{def_phi_cartesian})\\
+&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\text{〔def_phi_cartesian〕})\\
 &= \left(\frac{\sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}}}{\sqrt{1+(y/x)^2}^{\,\mathbb{R}_{\geq 0}}},\
 \frac{\sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}}\,(y/x)}{\sqrt{1+(y/x)^2}^{\,\mathbb{R}_{\geq 0}}}\right)
 &&(\because\ \arctan\ \text{の}\ \cos,\sin\text{。}\text{〔cos\_arctan\_sin\_arctan〕})\\
@@ -5971,9 +5971,9 @@ b
 &= \phi_{\mathrm{cartesian}}\bigl(\phi_{\mathrm{polar}}(x,y)\bigr)
 &&(\because\ \text{写像の合成の定義})\\
 &= \phi_{\mathrm{cartesian}}\Bigl(\bigl[\bigl(\sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}},\ \arctan(y/x)+\pi\bigr)\bigr]_{\sim}\Bigr)
-&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x<0,\ y\geq0\ \text{の場合。}\blkref{def_phi_polar})\\
+&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x<0,\ y\geq0\ \text{の場合。}\text{〔def_phi_polar〕})\\
 &= \Bigl(\sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}}\cos\bigl(\arctan(y/x)+\pi\bigr),\ \sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}}\sin\bigl(\arctan(y/x)+\pi\bigr)\Bigr)
-&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\blkref{def_phi_cartesian})\\
+&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\text{〔def_phi_cartesian〕})\\
 &= \Bigl(-\sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}}\cos(\arctan(y/x)),\ -\sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}}\sin(\arctan(y/x))\Bigr)
 &&(\because\ \cos(\theta+\pi)=-\cos\theta,\ \sin(\theta+\pi)=-\sin\theta)
 \end{aligned}`,
@@ -5989,9 +5989,9 @@ b
 &= \phi_{\mathrm{cartesian}}\bigl(\phi_{\mathrm{polar}}(x,y)\bigr)
 &&(\because\ \text{写像の合成の定義})\\
 &= \phi_{\mathrm{cartesian}}\Bigl(\bigl[\bigl(\sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}},\ \arctan(y/x)-\pi\bigr)\bigr]_{\sim}\Bigr)
-&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x<0,\ y<0\ \text{の場合。}\blkref{def_phi_polar})\\
+&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x<0,\ y<0\ \text{の場合。}\text{〔def_phi_polar〕})\\
 &= \Bigl(\sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}}\cos\bigl(\arctan(y/x)-\pi\bigr),\ \sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}}\sin\bigl(\arctan(y/x)-\pi\bigr)\Bigr)
-&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\blkref{def_phi_cartesian})\\
+&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\text{〔def_phi_cartesian〕})\\
 &= \Bigl(-\sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}}\cos(\arctan(y/x)),\ -\sqrt{x^2+y^2}^{\,\mathbb{R}_{\geq 0}}\sin(\arctan(y/x))\Bigr)
 &&(\because\ \cos(\theta-\pi)=-\cos\theta,\ \sin(\theta-\pi)=-\sin\theta)
 \end{aligned}`,
@@ -6039,9 +6039,9 @@ b
 &= \phi_{\mathrm{cartesian}}\bigl(\phi_{\mathrm{polar}}(x,y)\bigr)
 &&(\because\ \text{写像の合成の定義})\\
 &= \phi_{\mathrm{cartesian}}\bigl([(y,\ \pi/2)]_{\sim}\bigr)
-&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x=0,\ y>0\ \text{の場合。}\blkref{def_phi_polar})\\
+&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x=0,\ y>0\ \text{の場合。}\text{〔def_phi_polar〕})\\
 &= \bigl(y\cos(\pi/2),\ y\sin(\pi/2)\bigr)
-&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\blkref{def_phi_cartesian})\\
+&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\text{〔def_phi_cartesian〕})\\
 &= (y\cdot 0,\ y\cdot 1)
 &&(\because\ \cos(\pi/2)=0,\ \sin(\pi/2)=1)\\
 &= (0,\ y\cdot 1)
@@ -6064,9 +6064,9 @@ b
 &= \phi_{\mathrm{cartesian}}\bigl(\phi_{\mathrm{polar}}(x,y)\bigr)
 &&(\because\ \text{写像の合成の定義})\\
 &= \phi_{\mathrm{cartesian}}\bigl([(-y,\ -\pi/2)]_{\sim}\bigr)
-&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x=0,\ y<0\ \text{の場合。}\blkref{def_phi_polar})\\
+&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x=0,\ y<0\ \text{の場合。}\text{〔def_phi_polar〕})\\
 &= \bigl((-y)\cos(-\pi/2),\ (-y)\sin(-\pi/2)\bigr)
-&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\blkref{def_phi_cartesian})\\
+&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\text{〔def_phi_cartesian〕})\\
 &= \bigl((-y)\cdot 0,\ (-y)\cdot(-1)\bigr)
 &&(\because\ \cos(-\pi/2)=0,\ \sin(-\pi/2)=-1)\\
 &= \bigl(0,\ (-y)\cdot(-1)\bigr)
@@ -6093,9 +6093,9 @@ b
 &= \phi_{\mathrm{cartesian}}\bigl(\phi_{\mathrm{polar}}(x,y)\bigr)
 &&(\because\ \text{写像の合成の定義})\\
 &= \phi_{\mathrm{cartesian}}\bigl([(0,\ 0)]_{\sim}\bigr)
-&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x=0,\ y=0\ \text{の場合。}\blkref{def_phi_polar})\\
+&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x=0,\ y=0\ \text{の場合。}\text{〔def_phi_polar〕})\\
 &= (0\cdot\cos 0,\ 0\cdot\sin 0)
-&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\blkref{def_phi_cartesian})\\
+&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\text{〔def_phi_cartesian〕})\\
 &= (0,\ 0)
 &&(\because\ \blkref{real_zero_times_is_zero}\ (x\to\cos 0,\ x\to\sin 0)\ \text{を 2 箇所へ適用})\\
 &= (x,\ y)
@@ -6115,7 +6115,7 @@ b
   },
   {
     id: "note_calculation_formulae_029_claim_isomorphism_of_phi_cartesian_unused_by_chapter_goals",
-    targets: ["def_phi_cartesian"],
+    targets: ["def_complex_absolute_value"],
     title: {
       tex: "\\phi_{\\mathrm{cartesian}}\\text{の同型性}",
     },
@@ -6148,7 +6148,7 @@ b
 &= \phi_{\mathrm{cartesian}}\bigl([(rr',\theta+\theta')]_{\sim}\bigr)
 &&(\because\ \text{〔operations\_on\_polar\_representation〕})\\
 &= \bigl(rr'\cos(\theta+\theta'),\ rr'\sin(\theta+\theta')\bigr)
-&&(\because\ \blkref{def_phi_cartesian})\\
+&&(\because\ \text{〔def_phi_cartesian〕})\\
 &= \bigl(rr'(\cos\theta\cos\theta'-\sin\theta\sin\theta'),\ rr'(\cos\theta\sin\theta'+\sin\theta\cos\theta')\bigr)
 &&(\because\ \text{三角関数の加法定理})\\
 &= \bigl(rr'\cos\theta\cos\theta'-rr'\sin\theta\sin\theta',\ rr'\cos\theta\sin\theta'+rr'\sin\theta\cos\theta'\bigr)
@@ -6158,7 +6158,7 @@ b
 &= (r\cos\theta,\ r\sin\theta)\cdot(r'\cos\theta',\ r'\sin\theta')
 &&(\because\ \blkref{definition_of_cc}\ \text{の積})\\
 &= \phi_{\mathrm{cartesian}}\bigl([(r,\theta)]_{\sim}\bigr)\cdot\phi_{\mathrm{cartesian}}\bigl([(r',\theta')]_{\sim}\bigr)
-&&(\because\ \blkref{def_phi_cartesian})
+&&(\because\ \text{〔def_phi_cartesian〕})
 \end{aligned}`,
       ),
       paragraph(["である。"]),
@@ -6175,12 +6175,12 @@ b
   },
   {
     id: "note_calculation_formulae_032_claim_arg_of_product_unused_by_chapter_goals",
-    targets: ["def_abs_arg"],
+    targets: ["def_complex_absolute_value"],
     title: { text: "複素数の積の偏角" },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_30_44.ts の主張ブロック calculation_formulae_032_claim_arg_of_product。labels: arg_of_product_of_complex_numbers。主張文と証明を保存する。）"]),
-      paragraph([ref("def_phi_polar"), " と ", ref("section_of_angle_representation"), " を使う。非零性との同値には ", ref("abs_basic_properties"), "、積の計算には ", "〔operations_on_polar_representation〕", " を用いる。"]),
+      paragraph(["〔def_phi_polar〕", " と ", "〔section_of_angle_representation〕", " を使う。非零性との同値には ", ref("abs_basic_properties"), "、積の計算には ", "〔operations_on_polar_representation〕", " を用いる。"]),
       paragraph([
         math(String.raw`z_1, z_2 \in \mathbb{C}`),
         " について、",
@@ -6198,9 +6198,9 @@ b
         " かつ ",
         math(String.raw`r_2 \neq 0`),
         " とする（",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         " と ",
-        ref("first_and_second_projections"),
+        "〔first_and_second_projections〕",
         " により ",
         math(String.raw`r_i = |z_i|`),
         " なので、これは ",
@@ -6272,7 +6272,7 @@ b
         String.raw`\begin{aligned}
 \arg^{[0,2\pi)}(z_1 z_2)
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z_1 z_2))\right)
-&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義。}\blkref{def_abs_arg})\\
+&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義。}\blkref{def_complex_absolute_value})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z_1)\cdot\phi_{\mathrm{polar}}(z_2))\right)
 &&(\because\ \phi_{\mathrm{polar}}\ \text{が積を保つこと})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2([(r_1,\theta_1)]_{\sim}\cdot[(r_2,\theta_2)]_{\sim})\right)
@@ -6280,7 +6280,7 @@ b
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2([(r_1 r_2,\theta_1+\theta_2)]_{\sim})\right)
 &&(\because\ \text{極座標表現の演算。}\text{〔operations\_on\_polar\_representation〕})\\
 &= s_{[0,2\pi)}\!\left([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}}\right)
-&&(\because\ \text{第1座標, 第2座標 の}\ r\neq0\ \text{の場合（}\blkref{first_and_second_projections}\text{）と}\ r_1 r_2\neq0)
+&&(\because\ \text{第1座標, 第2座標 の}\ r\neq0\ \text{の場合（}\text{〔first_and_second_projections〕}\text{）と}\ r_1 r_2\neq0)
 \end{aligned}`,
       ),
       paragraph([
@@ -6294,7 +6294,7 @@ b
       paragraph([
         math(String.raw`0 \leq \theta_1+\theta_2-2(n_1+n_2)\pi < 2\pi`),
         " のとき。この不等式は ",
-        ref("angle_section_existence_uniqueness"),
+        "〔angle_section_existence_uniqueness〕",
         " が一意に定める整数が ",
         math(String.raw`n_1+n_2`),
         " であることを言っているので、",
@@ -6303,7 +6303,7 @@ b
         String.raw`\begin{aligned}
 s_{[0,2\pi)}\!\left([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}}\right)
 &= \theta_1+\theta_2-2(n_1+n_2)\pi
-&&(\because\ \text{角度表現の切断 の定義（}\blkref{section_of_angle_representation}\text{）と、この場合の不等式（}\blkref{angle_section_existence_uniqueness}\text{）})\\
+&&(\because\ \text{角度表現の切断 の定義（}\text{〔section_of_angle_representation〕}\text{）と、この場合の不等式（}\text{〔angle_section_existence_uniqueness〕}\text{）})\\
 &= (\theta_1-2n_1\pi)+(\theta_2-2n_2\pi)
 &&(\because\ \mathbb{R}\ \text{の加法の結合律・交換律と分配律})\\
 &= \arg^{[0,2\pi)}(z_1)+(\theta_2-2n_2\pi)
@@ -6322,7 +6322,7 @@ s_{[0,2\pi)}\!\left([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}}\right)
         " を引けば ",
         math(String.raw`0 \leq \theta_1+\theta_2-2(n_1+n_2+1)\pi < 2\pi`),
         " なので、",
-        ref("angle_section_existence_uniqueness"),
+        "〔angle_section_existence_uniqueness〕",
         " が一意に定める整数は ",
         math(String.raw`n_1+n_2+1`),
         " である。したがって",
@@ -6331,7 +6331,7 @@ s_{[0,2\pi)}\!\left([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}}\right)
         String.raw`\begin{aligned}
 s_{[0,2\pi)}\!\left([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}}\right)
 &= \theta_1+\theta_2-2(n_1+n_2+1)\pi
-&&(\because\ \text{角度表現の切断 の定義（}\blkref{section_of_angle_representation}\text{）と、いま見た不等式（}\blkref{angle_section_existence_uniqueness}\text{）})\\
+&&(\because\ \text{角度表現の切断 の定義（}\text{〔section_of_angle_representation〕}\text{）と、いま見た不等式（}\text{〔angle_section_existence_uniqueness〕}\text{）})\\
 &= (\theta_1+\theta_2-2(n_1+n_2)\pi)-2\pi
 &&(\because\ 2(n_1+n_2+1)\pi=2(n_1+n_2)\pi+2\pi)\\
 &= (\theta_1-2n_1\pi)+(\theta_2-2n_2\pi)-2\pi
@@ -6349,12 +6349,12 @@ s_{[0,2\pi)}\!\left([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}}\right)
   },
   {
     id: "note_calculation_formulae_033_claim_arg_of_quotient_unused_by_chapter_goals",
-    targets: ["def_abs_arg"],
+    targets: ["def_complex_absolute_value"],
     title: { text: "複素数の商の偏角" },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_30_44.ts の主張ブロック calculation_formulae_033_claim_arg_of_quotient。labels: arg_of_quotient_of_complex_numbers。主張文と証明を保存する。）"]),
-      paragraph([ref("def_phi_polar"), " と ", ref("section_of_angle_representation"), " を使う。非零性との同値には ", ref("abs_basic_properties"), "、積の計算には ", "〔operations_on_polar_representation〕", " を用いる。"]),
+      paragraph(["〔def_phi_polar〕", " と ", "〔section_of_angle_representation〕", " を使う。非零性との同値には ", ref("abs_basic_properties"), "、積の計算には ", "〔operations_on_polar_representation〕", " を用いる。"]),
       paragraph([
         math(String.raw`z_1, z_2 \in \mathbb{C}`),
         " について、",
@@ -6372,9 +6372,9 @@ s_{[0,2\pi)}\!\left([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}}\right)
         " かつ ",
         math(String.raw`r_2 \neq 0`),
         " とする（",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         " と ",
-        ref("first_and_second_projections"),
+        "〔first_and_second_projections〕",
         " により ",
         math(String.raw`r_i = |z_i|`),
         " なので、これは ",
@@ -6504,7 +6504,7 @@ s_{[0,2\pi)}\!\left([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}}\right)
         " はどちらも ",
         math(String.raw`[0,2\pi)`),
         " の元なので（",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         "）、その差について",
       ]),
       displayMath(
@@ -6519,7 +6519,7 @@ s_{[0,2\pi)}\!\left([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}}\right)
 &= \arg^{[0,2\pi)}(z_1 z_2^{-1})
 &&(\because\ \blkref{def_complex_quotient}\ (z\to z_1,\ w\to z_2))\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z_1 z_2^{-1}))\right)
-&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義。}\blkref{def_abs_arg})\\
+&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義。}\blkref{def_complex_absolute_value})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z_1)\cdot\phi_{\mathrm{polar}}(z_2^{-1}))\right)
 &&(\because\ \phi_{\mathrm{polar}}\ \text{が積を保つこと})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2([(r_1,\theta_1)]_{\sim}\cdot[(1/r_2,-\theta_2)]_{\sim})\right)
@@ -6529,7 +6529,7 @@ s_{[0,2\pi)}\!\left([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}}\right)
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2([(r_1/r_2,\ \theta_1-\theta_2)]_{\sim})\right)
 &&(\because\ \mathbb{R}\ \text{の商と差の定義})\\
 &= s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
-&&(\because\ \text{第1座標, 第2座標 の}\ r\neq0\ \text{の場合（}\blkref{first_and_second_projections}\text{）と}\ r_1/r_2\neq0)
+&&(\because\ \text{第1座標, 第2座標 の}\ r\neq0\ \text{の場合（}\text{〔first_and_second_projections〕}\text{）と}\ r_1/r_2\neq0)
 \end{aligned}`,
       ),
       paragraph([
@@ -6545,7 +6545,7 @@ s_{[0,2\pi)}\!\left([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}}\right)
       paragraph([
         math(String.raw`0 \leq \theta_1-\theta_2-2(n_1-n_2)\pi < 2\pi`),
         " のとき。この不等式は ",
-        ref("angle_section_existence_uniqueness"),
+        "〔angle_section_existence_uniqueness〕",
         " が一意に定める整数が ",
         math(String.raw`n_1-n_2`),
         " であることを言っているので、",
@@ -6554,7 +6554,7 @@ s_{[0,2\pi)}\!\left([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}}\right)
         String.raw`\begin{aligned}
 s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
 &= \theta_1-\theta_2-2(n_1-n_2)\pi
-&&(\because\ \text{角度表現の切断 の定義（}\blkref{section_of_angle_representation}\text{）と、この場合の不等式（}\blkref{angle_section_existence_uniqueness}\text{）})\\
+&&(\because\ \text{角度表現の切断 の定義（}\text{〔section_of_angle_representation〕}\text{）と、この場合の不等式（}\text{〔angle_section_existence_uniqueness〕}\text{）})\\
 &= (\theta_1-2n_1\pi)-(\theta_2-2n_2\pi)
 &&(\because\ \mathbb{R}\ \text{の加法の結合律・交換律と分配律})\\
 &= \arg^{[0,2\pi)}(z_1)-(\theta_2-2n_2\pi)
@@ -6573,7 +6573,7 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
         " を足せば ",
         math(String.raw`0 < \theta_1-\theta_2-2(n_1-n_2-1)\pi < 2\pi`),
         " なので、",
-        ref("angle_section_existence_uniqueness"),
+        "〔angle_section_existence_uniqueness〕",
         " が一意に定める整数は ",
         math(String.raw`n_1-n_2-1`),
         " である。したがって",
@@ -6582,7 +6582,7 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
         String.raw`\begin{aligned}
 s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
 &= \theta_1-\theta_2-2(n_1-n_2-1)\pi
-&&(\because\ \text{角度表現の切断 の定義（}\blkref{section_of_angle_representation}\text{）と、いま見た不等式（}\blkref{angle_section_existence_uniqueness}\text{）})\\
+&&(\because\ \text{角度表現の切断 の定義（}\text{〔section_of_angle_representation〕}\text{）と、いま見た不等式（}\text{〔angle_section_existence_uniqueness〕}\text{）})\\
 &= (\theta_1-\theta_2-2(n_1-n_2)\pi)+2\pi
 &&(\because\ 2(n_1-n_2-1)\pi=2(n_1-n_2)\pi-2\pi)\\
 &= (\theta_1-2n_1\pi)-(\theta_2-2n_2\pi)+2\pi
@@ -6600,12 +6600,12 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
   },
   {
     id: "note_calculation_formulae_034_claim_range_of_args_when_product_arg_is_pi_unused_by_chapter_goals",
-    targets: ["def_abs_arg"],
+    targets: ["def_complex_absolute_value"],
     title: { text: "複素数の積の偏角が π のときの偏角どうしの関係" },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_30_44.ts の主張ブロック calculation_formulae_034_claim_range_of_args_when_product_arg_is_pi。labels: range_of_args_of_multiple_of_complex_numbers。主張文と証明を保存する。）"]),
-      paragraph([ref("def_phi_polar"), "、", ref("def_abs_arg"), " を使い、半径の非零性と複素数の非零性の同値には ", ref("abs_basic_properties"), " を用いる。"]),
+      paragraph(["〔def_phi_polar〕", "、", ref("def_complex_absolute_value"), " を使い、半径の非零性と複素数の非零性の同値には ", ref("abs_basic_properties"), " を用いる。"]),
       paragraph([
         math(String.raw`z_1, z_2 \in \mathbb{C}`),
         " について、",
@@ -6642,7 +6642,7 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
         " であって、条件を満たす整数が存在すること（",
         math(String.raw`\exists m\in\mathbb{Z}`),
         "）ではない。",
-        ref("angle_section_existence_uniqueness"),
+        "〔angle_section_existence_uniqueness〕",
         " により ",
         math(String.raw`0 \leq \theta_1+\theta_2-2m\pi < 2\pi`),
         " を満たす整数 ",
@@ -6744,12 +6744,12 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
   },
   {
     id: "note_calculation_formulae_035_claim_arg_of_square_unused_by_chapter_goals",
-    targets: ["def_abs_arg"],
+    targets: ["def_complex_absolute_value"],
     title: { tex: String.raw`\mathbb{C}\text{の自乗の}\arg` },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_30_44.ts の主張ブロック calculation_formulae_035_claim_arg_of_square。labels: range_of_args_of_square_of_complex_numbers。主張文と証明を保存する。）"]),
-      paragraph([ref("def_phi_polar"), "、", "〔operations_on_polar_representation〕", "、", ref("section_of_angle_representation"), " を用いる。"]),
+      paragraph(["〔def_phi_polar〕", "、", "〔operations_on_polar_representation〕", "、", "〔section_of_angle_representation〕", " を用いる。"]),
       paragraph([
         math(String.raw`z \in \mathbb{C}`),
         " について、",
@@ -6773,7 +6773,7 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
       ),
       paragraph([
         "が成り立つ。",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         " より ",
         math(String.raw`\arg^{[0,2\pi)}(z) \in [0,2\pi)`),
         " なので、2 つの場合はちょうど一方だけが成り立つ。",
@@ -6808,7 +6808,7 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
         " が ",
         math(String.raw`0`),
         " かどうかで分かれる。",
-        ref("first_and_second_projections"),
+        "〔first_and_second_projections〕",
         " の ",
         math(String.raw`\mathrm{pr}_2`),
         " が ",
@@ -6825,13 +6825,13 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
         String.raw`\begin{aligned}
 \arg^{[0,2\pi)}(z)
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z))\right)
-&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義（}\blkref{def_abs_arg}\text{）})\\
+&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義（}\blkref{def_complex_absolute_value}\text{）})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2([(0,\theta)]_{\sim})\right)
 &&(\because\ r=0\ \text{という、この場合の仮定})\\
 &= s_{[0,2\pi)}\!\left([0]_{\sim_{\mathrm{angle}}}\right)
-&&(\because\ \text{第1座標, 第2座標 の}\ r=0\ \text{の場合（}\blkref{first_and_second_projections}\text{）})\\
+&&(\because\ \text{第1座標, 第2座標 の}\ r=0\ \text{の場合（}\text{〔first_and_second_projections〕}\text{）})\\
 &= 0
-&&(\because\ \blkref{angle_section_of_zero_is_zero})
+&&(\because\ \text{〔angle_section_of_zero_is_zero〕})
 \end{aligned}`,
       ),
       paragraph([
@@ -6853,7 +6853,7 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
         String.raw`\begin{aligned}
 \arg^{[0,2\pi)}(z^2)
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z^2))\right)
-&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義（}\blkref{def_abs_arg}\text{）})\\
+&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義（}\blkref{def_complex_absolute_value}\text{）})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z)\cdot\phi_{\mathrm{polar}}(z))\right)
 &&(\because\ \phi_{\mathrm{polar}}\ \text{が積を保つこと（}\text{〔isomorphism\_of\_phi\_cartesian〕}\text{）})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2([(0,\theta)]_{\sim}\cdot[(0,\theta)]_{\sim})\right)
@@ -6863,9 +6863,9 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2([(0,\theta+\theta)]_{\sim})\right)
 &&(\because\ \blkref{real_zero_times_is_zero}\ (x\to 0))\\
 &= s_{[0,2\pi)}\!\left([0]_{\sim_{\mathrm{angle}}}\right)
-&&(\because\ \text{第1座標, 第2座標 の}\ r=0\ \text{の場合（}\blkref{first_and_second_projections}\text{）})\\
+&&(\because\ \text{第1座標, 第2座標 の}\ r=0\ \text{の場合（}\text{〔first_and_second_projections〕}\text{）})\\
 &= 0
-&&(\because\ \blkref{angle_section_of_zero_is_zero})\\
+&&(\because\ \text{〔angle_section_of_zero_is_zero〕})\\
 &= 2\cdot 0
 &&(\because\ \blkref{real_times_zero_is_zero}\ (x\to 2)\ \text{を右辺から左辺へ})\\
 &= 2\arg^{[0,2\pi)}(z)
@@ -6891,7 +6891,7 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
         String.raw`\begin{aligned}
 \arg^{[0,2\pi)}(z^2)
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z^2))\right)
-&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義（}\blkref{def_abs_arg}\text{）})\\
+&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義（}\blkref{def_complex_absolute_value}\text{）})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z)\cdot\phi_{\mathrm{polar}}(z))\right)
 &&(\because\ \phi_{\mathrm{polar}}\ \text{が積を保つこと（}\text{〔isomorphism\_of\_phi\_cartesian〕}\text{）})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2([(r,\theta)]_{\sim}\cdot[(r,\theta)]_{\sim})\right)
@@ -6899,7 +6899,7 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2([(r\cdot r,\theta+\theta)]_{\sim})\right)
 &&(\because\ \text{極座標表現の演算（}\text{〔operations\_on\_polar\_representation〕}\text{）})\\
 &= s_{[0,2\pi)}\!\left([\theta+\theta]_{\sim_{\mathrm{angle}}}\right)
-&&(\because\ \text{第1座標, 第2座標 の}\ r\neq0\ \text{の場合（}\blkref{first_and_second_projections}\text{）と}\ r\cdot r\neq0)
+&&(\because\ \text{第1座標, 第2座標 の}\ r\neq0\ \text{の場合（}\text{〔first_and_second_projections〕}\text{）と}\ r\cdot r\neq0)
 \end{aligned}`,
       ),
       paragraph([
@@ -6922,7 +6922,7 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
       ),
       paragraph([
         "なので、",
-        ref("angle_section_existence_uniqueness"),
+        "〔angle_section_existence_uniqueness〕",
         " が一意に定める整数は ",
         math(String.raw`2n`),
         " である。したがって",
@@ -6931,7 +6931,7 @@ s_{[0,2\pi)}\!\left([\theta_1-\theta_2]_{\sim_{\mathrm{angle}}}\right)
         String.raw`\begin{aligned}
 s_{[0,2\pi)}\!\left([\theta+\theta]_{\sim_{\mathrm{angle}}}\right)
 &= (\theta+\theta)-2(2n)\pi
-&&(\because\ \text{角度表現の切断 の定義（}\blkref{section_of_angle_representation}\text{）と、いま見た不等式（}\blkref{angle_section_existence_uniqueness}\text{）})\\
+&&(\because\ \text{角度表現の切断 の定義（}\text{〔section_of_angle_representation〕}\text{）と、いま見た不等式（}\text{〔angle_section_existence_uniqueness〕}\text{）})\\
 &= (\theta-2n\pi)+(\theta-2n\pi)
 &&(\because\ \mathbb{R}\ \text{の加法の結合律・交換律と分配律})\\
 &= \arg^{[0,2\pi)}(z)+(\theta-2n\pi)
@@ -6974,7 +6974,7 @@ s_{[0,2\pi)}\!\left([\theta+\theta]_{\sim_{\mathrm{angle}}}\right)
       ),
       paragraph([
         "なので、",
-        ref("angle_section_existence_uniqueness"),
+        "〔angle_section_existence_uniqueness〕",
         " が一意に定める整数は ",
         math(String.raw`2n+1`),
         " である。したがって",
@@ -6983,7 +6983,7 @@ s_{[0,2\pi)}\!\left([\theta+\theta]_{\sim_{\mathrm{angle}}}\right)
         String.raw`\begin{aligned}
 s_{[0,2\pi)}\!\left([\theta+\theta]_{\sim_{\mathrm{angle}}}\right)
 &= (\theta+\theta)-2(2n+1)\pi
-&&(\because\ \text{角度表現の切断 の定義（}\blkref{section_of_angle_representation}\text{）と、いま見た不等式（}\blkref{angle_section_existence_uniqueness}\text{）})\\
+&&(\because\ \text{角度表現の切断 の定義（}\text{〔section_of_angle_representation〕}\text{）と、いま見た不等式（}\text{〔angle_section_existence_uniqueness〕}\text{）})\\
 &= \left((\theta+\theta)-2(2n)\pi\right)-2\pi
 &&(\because\ 2(2n+1)\pi=2(2n)\pi+2\pi)\\
 &= (\theta-2n\pi)+(\theta-2n\pi)-2\pi
@@ -7011,12 +7011,12 @@ s_{[0,2\pi)}\!\left([\theta+\theta]_{\sim_{\mathrm{angle}}}\right)
   },
   {
     id: "note_calculation_formulae_036_claim_arg_of_reciprocal_unused_by_chapter_goals",
-    targets: ["def_abs_arg"],
+    targets: ["def_complex_absolute_value"],
     title: { tex: String.raw`\mathbb{C}\text{の逆数の}\arg` },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_30_44.ts の主張ブロック calculation_formulae_036_claim_arg_of_reciprocal。labels: range_of_args_of_reciprocal_of_complex_numbers。主張文と証明を保存する。）"]),
-      paragraph([ref("def_phi_polar"), " と ", ref("section_of_angle_representation"), " を使い、半径の非零性と複素数の非零性の同値には ", ref("abs_basic_properties"), " を用いる。"]),
+      paragraph(["〔def_phi_polar〕", " と ", "〔section_of_angle_representation〕", " を使い、半径の非零性と複素数の非零性の同値には ", ref("abs_basic_properties"), " を用いる。"]),
       paragraph([
         math(String.raw`z \in \mathbb{C}`),
         " について、",
@@ -7032,9 +7032,9 @@ s_{[0,2\pi)}\!\left([\theta+\theta]_{\sim_{\mathrm{angle}}}\right)
         "）とする。さらに ",
         math(String.raw`r \neq 0`),
         " とする（",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         " と ",
-        ref("first_and_second_projections"),
+        "〔first_and_second_projections〕",
         " により ",
         math(String.raw`r = |z|`),
         " なので、これは ",
@@ -7056,7 +7056,7 @@ s_{[0,2\pi)}\!\left([\theta+\theta]_{\sim_{\mathrm{angle}}}\right)
         " が定まるために要る（",
         ref("multiplicative_group_of_cc"),
         "）。",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         " より ",
         math(String.raw`\arg^{[0,2\pi)}(z) \in [0,2\pi)`),
         " なので、2 つの場合はちょうど一方だけが成り立つ。",
@@ -7153,11 +7153,11 @@ s_{[0,2\pi)}\!\left([\theta+\theta]_{\sim_{\mathrm{angle}}}\right)
 &= \arg^{[0,2\pi)}(z^{-1})
 &&(\because\ \mathbb{C}\text{の乗法群 の}\ z^{-1}=1/z\text{。}\blkref{multiplicative_group_of_cc})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z^{-1}))\right)
-&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義。}\blkref{def_abs_arg})\\
+&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義。}\blkref{def_complex_absolute_value})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2([(1/r,-\theta)]_{\sim})\right)
 &&(\because\ \text{上で見た}\ \phi_{\mathrm{polar}}(z^{-1})\ \text{の形})\\
 &= s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
-&&(\because\ \text{第1座標, 第2座標 の}\ r\neq0\ \text{の場合と}\ 1/r\neq0\text{。}\blkref{first_and_second_projections})
+&&(\because\ \text{第1座標, 第2座標 の}\ r\neq0\ \text{の場合と}\ 1/r\neq0\text{。}\text{〔first_and_second_projections〕})
 \end{aligned}`,
       ),
       paragraph([
@@ -7167,7 +7167,7 @@ s_{[0,2\pi)}\!\left([\theta+\theta]_{\sim_{\mathrm{angle}}}\right)
         "ここから先は ",
         math(String.raw`\arg^{[0,2\pi)}(z)=\theta-2n\pi`),
         " の値で 2 つに分かれる。",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         " よりこの値は ",
         math(String.raw`[0,2\pi)`),
         " にあるので、この 2 つで尽きている。",
@@ -7189,7 +7189,7 @@ s_{[0,2\pi)}\!\left([\theta+\theta]_{\sim_{\mathrm{angle}}}\right)
         "であり ",
         math(String.raw`0 \leq 0 < 2\pi`),
         " なので、",
-        ref("angle_section_existence_uniqueness"),
+        "〔angle_section_existence_uniqueness〕",
         " が一意に定める整数は ",
         math(String.raw`-n`),
         " である。したがって",
@@ -7198,7 +7198,7 @@ s_{[0,2\pi)}\!\left([\theta+\theta]_{\sim_{\mathrm{angle}}}\right)
         String.raw`\begin{aligned}
 s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
 &= -\theta-2(-n)\pi
-&&(\because\ \text{角度表現の切断 の定義と、いま見た不等式。}\blkref{section_of_angle_representation}\ \blkref{angle_section_existence_uniqueness})\\
+&&(\because\ \text{角度表現の切断 の定義と、いま見た不等式。}\text{〔section_of_angle_representation〕}\ \text{〔angle_section_existence_uniqueness〕})\\
 &= -(\theta-2n\pi)
 &&(\because\ \mathbb{R}\ \text{の加法の結合律・交換律と分配律})\\
 &= -\arg^{[0,2\pi)}(z)
@@ -7229,7 +7229,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
         " を足せば ",
         math(String.raw`0 < -\theta-2(-n-1)\pi < 2\pi`),
         " なので、",
-        ref("angle_section_existence_uniqueness"),
+        "〔angle_section_existence_uniqueness〕",
         " が一意に定める整数は ",
         math(String.raw`-n-1`),
         " である。したがって",
@@ -7238,7 +7238,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
         String.raw`\begin{aligned}
 s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
 &= -\theta-2(-n-1)\pi
-&&(\because\ \text{角度表現の切断 の定義と、いま見た不等式。}\blkref{section_of_angle_representation}\ \blkref{angle_section_existence_uniqueness})\\
+&&(\because\ \text{角度表現の切断 の定義と、いま見た不等式。}\text{〔section_of_angle_representation〕}\ \text{〔angle_section_existence_uniqueness〕})\\
 &= \left(-\theta-2(-n)\pi\right)+2\pi
 &&(\because\ 2(-n-1)\pi=2(-n)\pi-2\pi)\\
 &= -(\theta-2n\pi)+2\pi
@@ -7260,12 +7260,12 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
   },
   {
     id: "note_calculation_formulae_040_claim_sqrt_commutativity_condition_unused_by_chapter_goals",
-    targets: ["def_sqrt_cc"],
+    targets: ["def_complex_absolute_value"],
     title: { text: "sqrt と積が可換になる条件" },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_30_44.ts の主張ブロック calculation_formulae_040_claim_sqrt_commutativity_condition。labels: condition_of_commutativity_of_sqrt_and_product。主張文と証明を保存する。）"]),
-      paragraph([ref("def_sqrt_cc"), "、", ref("sqrt_expansion_via_polar"), "、", ref("definition_of_sqrt_r_positive"), "、", ref("def_phi_polar"), "、", ref("def_phi_cartesian"), " を用いる。"]),
+      paragraph(["〔def_sqrt_cc〕", "、", "〔sqrt_expansion_via_polar〕", "、", ref("definition_of_sqrt_r_positive"), "、", "〔def_phi_polar〕", "、", "〔def_phi_cartesian〕", " を用いる。"]),
       paragraph([
         math(String.raw`z_1, z_2 \in \mathbb{C}`),
         " について、",
@@ -7313,7 +7313,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
       ]),
       paragraph([
         "第三に、",
-        ref("angle_section_existence_uniqueness"),
+        "〔angle_section_existence_uniqueness〕",
         " より、各 ",
         math(String.raw`\theta\in\mathbb{R}`),
         " に対して ",
@@ -7321,7 +7321,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
         " を満たす ",
         math(String.raw`n\in\mathbb{Z}`),
         " がただ一つ存在する。この一意性により、",
-        ref("section_of_angle_representation"),
+        "〔section_of_angle_representation〕",
         " の ",
         math(String.raw`s_{[0,2\pi)}`),
         " について ",
@@ -7334,7 +7334,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
         " が ",
         math(String.raw`0`),
         " かどうかで分かれる。",
-        ref("first_and_second_projections"),
+        "〔first_and_second_projections〕",
         " の ",
         math(String.raw`\mathrm{pr}_2`),
         " が ",
@@ -7356,7 +7356,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
       displayMath(String.raw`\begin{aligned}
 \sqrt{z_1 z_2}
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{\mathrm{pr}_1(\phi_{\mathrm{polar}}(z_1 z_2))}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z_1 z_2)))\right)\right]_{\sim}\right)
-&&(\because\ \text{複素数の}\ \sqrt{\cdot}\ \text{の定義。}\blkref{def_sqrt_cc})\\
+&&(\because\ \text{複素数の}\ \sqrt{\cdot}\ \text{の定義。}\text{〔def_sqrt_cc〕})\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{\mathrm{pr}_1(\phi_{\mathrm{polar}}(z_1)\cdot\phi_{\mathrm{polar}}(z_2))}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z_1)\cdot\phi_{\mathrm{polar}}(z_2)))\right)\right]_{\sim}\right)
 &&(\because\ \phi_{\mathrm{polar}}\ \text{が積を保つこと。}\text{〔isomorphism\_of\_phi\_cartesian〕})\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{\mathrm{pr}_1([(r_1,\theta_1)]_{\sim}\cdot[(r_2,\theta_2)]_{\sim})}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}(\mathrm{pr}_2([(r_1,\theta_1)]_{\sim}\cdot[(r_2,\theta_2)]_{\sim}))\right)\right]_{\sim}\right)
@@ -7364,11 +7364,11 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{\mathrm{pr}_1([(r_1 r_2,\theta_1+\theta_2)]_{\sim})}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}(\mathrm{pr}_2([(r_1 r_2,\theta_1+\theta_2)]_{\sim}))\right)\right]_{\sim}\right)
 &&(\because\ \text{極座標表現の積。}\text{〔operations\_on\_polar\_representation〕})\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r_1 r_2}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}([0]_{\sim_{\mathrm{angle}}})\right)\right]_{\sim}\right)
-&&(\because\ \text{第1座標, 第2座標 の定義と}\ r_1 r_2=0\ \blkref{first_and_second_projections})\\
+&&(\because\ \text{第1座標, 第2座標 の定義と}\ r_1 r_2=0\ \text{〔first_and_second_projections〕})\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(0,\ \tfrac{1}{2}\cdot s_{[0,2\pi)}([0]_{\sim_{\mathrm{angle}}})\right)\right]_{\sim}\right)
 &&(\because\ r_1 r_2=0\ \text{と非負実数の}\ \sqrt{\cdot}\ \text{の定義。}\blkref{definition_of_sqrt_r_positive})\\
 &= \left(0\cdot\cos\tfrac{1}{2}s_{[0,2\pi)}([0]_{\sim_{\mathrm{angle}}}),\ 0\cdot\sin\tfrac{1}{2}s_{[0,2\pi)}([0]_{\sim_{\mathrm{angle}}})\right)
-&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\blkref{def_phi_cartesian})\\
+&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\text{〔def_phi_cartesian〕})\\
 &= (0,0)
 &&(\because\ \blkref{real_zero_times_is_zero}\ \text{を 2 箇所へ}\ (x \to \cos\tfrac{1}{2}s_{[0,2\pi)}([0]_{\sim_{\mathrm{angle}}}),\ x \to \sin\tfrac{1}{2}s_{[0,2\pi)}([0]_{\sim_{\mathrm{angle}}})))
 \end{aligned}`),
@@ -7380,11 +7380,11 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
       displayMath(String.raw`\begin{aligned}
 \sqrt{z_1}
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r_1}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{\theta_1}{2}-n_1\pi\right)\right]_{\sim}\right)
-&&(\because\ \text{複素数の}\ \sqrt{\cdot}\ \text{の極座標表現による展開。}\blkref{sqrt_expansion_via_polar})\\
+&&(\because\ \text{複素数の}\ \sqrt{\cdot}\ \text{の極座標表現による展開。}\text{〔sqrt_expansion_via_polar〕})\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(0,\ \tfrac{\theta_1}{2}-n_1\pi\right)\right]_{\sim}\right)
 &&(\because\ r_1=0\ \text{と非負実数の}\ \sqrt{\cdot}\ \text{の定義。}\blkref{definition_of_sqrt_r_positive})\\
 &= \left(0\cdot\cos\left(\tfrac{\theta_1}{2}-n_1\pi\right),\ 0\cdot\sin\left(\tfrac{\theta_1}{2}-n_1\pi\right)\right)
-&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\blkref{def_phi_cartesian})\\
+&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\text{〔def_phi_cartesian〕})\\
 &= (0,0)
 &&(\because\ \blkref{real_zero_times_is_zero}\ \text{を 2 箇所へ}\ (x \to \cos\left(\tfrac{\theta_1}{2}-n_1\pi\right),\ x \to \sin\left(\tfrac{\theta_1}{2}-n_1\pi\right)))
 \end{aligned}`),
@@ -7425,17 +7425,17 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
       displayMath(String.raw`\begin{aligned}
 \arg^{[0,2\pi)}(z_1)
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z_1))\right)
-&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義。}\blkref{def_abs_arg})\\
+&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義。}\blkref{def_complex_absolute_value})\\
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2([(0,\theta_1)]_{\sim})\right)
 &&(\because\ r_1=0\ \text{という、この場合の仮定})\\
 &= s_{[0,2\pi)}\!\left([0]_{\sim_{\mathrm{angle}}}\right)
-&&(\because\ \text{第1座標, 第2座標 の定義。}\blkref{first_and_second_projections})\\
+&&(\because\ \text{第1座標, 第2座標 の定義。}\text{〔first_and_second_projections〕})\\
 &= 0
-&&(\because\ \blkref{angle_section_of_zero_is_zero})
+&&(\because\ \text{〔angle_section_of_zero_is_zero〕})
 \end{aligned}`),
       paragraph([
         "であり、",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         " より ",
         math(String.raw`\arg^{[0,2\pi)}(z_2)\in[0,2\pi)`),
         " なので ",
@@ -7465,7 +7465,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
       displayMath(String.raw`\begin{aligned}
 \sqrt{z_1 z_2}
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{\mathrm{pr}_1(\phi_{\mathrm{polar}}(z_1 z_2))}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z_1 z_2)))\right)\right]_{\sim}\right)
-&&(\because\ \text{複素数の}\ \sqrt{\cdot}\ \text{の定義。}\blkref{def_sqrt_cc})\\
+&&(\because\ \text{複素数の}\ \sqrt{\cdot}\ \text{の定義。}\text{〔def_sqrt_cc〕})\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{\mathrm{pr}_1(\phi_{\mathrm{polar}}(z_1)\cdot\phi_{\mathrm{polar}}(z_2))}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z_1)\cdot\phi_{\mathrm{polar}}(z_2)))\right)\right]_{\sim}\right)
 &&(\because\ \phi_{\mathrm{polar}}\ \text{が積を保つこと。}\text{〔isomorphism\_of\_phi\_cartesian〕})\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{\mathrm{pr}_1([(r_1,\theta_1)]_{\sim}\cdot[(r_2,\theta_2)]_{\sim})}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}(\mathrm{pr}_2([(r_1,\theta_1)]_{\sim}\cdot[(r_2,\theta_2)]_{\sim}))\right)\right]_{\sim}\right)
@@ -7473,9 +7473,9 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{\mathrm{pr}_1([(r_1 r_2,\theta_1+\theta_2)]_{\sim})}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}(\mathrm{pr}_2([(r_1 r_2,\theta_1+\theta_2)]_{\sim}))\right)\right]_{\sim}\right)
 &&(\because\ \text{極座標表現の積。}\text{〔operations\_on\_polar\_representation〕})\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r_1 r_2}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}})\right)\right]_{\sim}\right)
-&&(\because\ \text{第1座標, 第2座標 の定義と}\ r_1 r_2\neq 0\ \blkref{first_and_second_projections})\\
+&&(\because\ \text{第1座標, 第2座標 の定義と}\ r_1 r_2\neq 0\ \text{〔first_and_second_projections〕})\\
 &= \left(\sqrt{r_1 r_2}^{\,\mathbb{R}_{\geq 0}}\cos\tfrac{1}{2}s_{[0,2\pi)}([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}}),\ \sqrt{r_1 r_2}^{\,\mathbb{R}_{\geq 0}}\sin\tfrac{1}{2}s_{[0,2\pi)}([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}})\right)
-&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\blkref{def_phi_cartesian})
+&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\text{〔def_phi_cartesian〕})
 \end{aligned}`),
       paragraph([
         "である。次に右辺は",
@@ -7484,10 +7484,10 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
 \sqrt{z_1}\sqrt{z_2}
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r_1}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{1}{2}s_{[0,2\pi)}([\theta_1]_{\sim_{\mathrm{angle}}})\right)\right]_{\sim}\right)\cdot
 \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r_2}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{1}{2}s_{[0,2\pi)}([\theta_2]_{\sim_{\mathrm{angle}}})\right)\right]_{\sim}\right)
-&&(\because\ \text{複素数の}\ \sqrt{\cdot}\ \text{と第1座標, 第2座標 の定義を}\ r_1,r_2\neq 0\ \text{へ当てた。}\blkref{def_sqrt_cc}\blkref{first_and_second_projections})\\
+&&(\because\ \text{複素数の}\ \sqrt{\cdot}\ \text{と第1座標, 第2座標 の定義を}\ r_1,r_2\neq 0\ \text{へ当てた。}\text{〔def_sqrt_cc〕}\text{〔first_and_second_projections〕})\\
 &= \left(\sqrt{r_1}^{\,\mathbb{R}_{\geq 0}}\cos\tfrac{1}{2}s_{[0,2\pi)}([\theta_1]_{\sim_{\mathrm{angle}}}),\ \sqrt{r_1}^{\,\mathbb{R}_{\geq 0}}\sin\tfrac{1}{2}s_{[0,2\pi)}([\theta_1]_{\sim_{\mathrm{angle}}})\right)\cdot
 \left(\sqrt{r_2}^{\,\mathbb{R}_{\geq 0}}\cos\tfrac{1}{2}s_{[0,2\pi)}([\theta_2]_{\sim_{\mathrm{angle}}}),\ \sqrt{r_2}^{\,\mathbb{R}_{\geq 0}}\sin\tfrac{1}{2}s_{[0,2\pi)}([\theta_2]_{\sim_{\mathrm{angle}}})\right)
-&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\blkref{def_phi_cartesian})\\
+&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\text{〔def_phi_cartesian〕})\\
 &= \left(\sqrt{r_1 r_2}^{\,\mathbb{R}_{\geq 0}}\!\left(\cos\tfrac{1}{2}s_{[0,2\pi)}([\theta_1]_{\sim_{\mathrm{angle}}})\cos\tfrac{1}{2}s_{[0,2\pi)}([\theta_2]_{\sim_{\mathrm{angle}}})-\sin\tfrac{1}{2}s_{[0,2\pi)}([\theta_1]_{\sim_{\mathrm{angle}}})\sin\tfrac{1}{2}s_{[0,2\pi)}([\theta_2]_{\sim_{\mathrm{angle}}})\right),\right.\\
 &\qquad\left.\sqrt{r_1 r_2}^{\,\mathbb{R}_{\geq 0}}\!\left(\cos\tfrac{1}{2}s_{[0,2\pi)}([\theta_1]_{\sim_{\mathrm{angle}}})\sin\tfrac{1}{2}s_{[0,2\pi)}([\theta_2]_{\sim_{\mathrm{angle}}})+\sin\tfrac{1}{2}s_{[0,2\pi)}([\theta_1]_{\sim_{\mathrm{angle}}})\cos\tfrac{1}{2}s_{[0,2\pi)}([\theta_2]_{\sim_{\mathrm{angle}}})\right)\right)
 &&(\because\ \mathbb{C}\ \text{の積の定義と}\ \sqrt{r_1}^{\,\mathbb{R}_{\geq 0}}\sqrt{r_2}^{\,\mathbb{R}_{\geq 0}}=\sqrt{r_1 r_2}^{\,\mathbb{R}_{\geq 0}})\\
@@ -7500,7 +7500,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
       displayMath(String.raw`\begin{aligned}
 \tfrac{1}{2}\!\left(s_{[0,2\pi)}([\theta_1]_{\sim_{\mathrm{angle}}})+s_{[0,2\pi)}([\theta_2]_{\sim_{\mathrm{angle}}})\right)
 &= \tfrac{1}{2}\!\left((\theta_1-2n_1\pi)+(\theta_2-2n_2\pi)\right)
-&&(\because\ \text{角度切断の一意性を}\ \theta_1,\theta_2\ \text{へ当てた。}\blkref{angle_section_existence_uniqueness})\\
+&&(\because\ \text{角度切断の一意性を}\ \theta_1,\theta_2\ \text{へ当てた。}\text{〔angle_section_existence_uniqueness〕})\\
 &= \tfrac{1}{2}\!\left(\theta_1+\theta_2-2(n_1+n_2)\pi\right)
 &&(\because\ \text{実数の加法の交換律・結合律と分配律})\\
 &= \tfrac{\theta_1+\theta_2}{2}-(n_1+n_2)\pi
@@ -7524,7 +7524,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
       displayMath(String.raw`\begin{aligned}
 \tfrac{1}{2}s_{[0,2\pi)}([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}})
 &= \tfrac{1}{2}\!\left(\theta_1+\theta_2-2(n_1+n_2)\pi\right)
-&&(\because\ \text{角度切断の一意性を}\ \theta=\theta_1+\theta_2,\ n=n_1+n_2\ \text{へ当てた。いまの場合分けがその範囲の条件である。}\blkref{angle_section_existence_uniqueness})\\
+&&(\because\ \text{角度切断の一意性を}\ \theta=\theta_1+\theta_2,\ n=n_1+n_2\ \text{へ当てた。いまの場合分けがその範囲の条件である。}\text{〔angle_section_existence_uniqueness〕})\\
 &= \tfrac{\theta_1+\theta_2}{2}-(n_1+n_2)\pi
 &&(\because\ \text{実数の分配律})
 \end{aligned}`),
@@ -7542,7 +7542,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
       displayMath(String.raw`\begin{aligned}
 \tfrac{1}{2}s_{[0,2\pi)}([\theta_1+\theta_2]_{\sim_{\mathrm{angle}}})
 &= \tfrac{1}{2}\!\left(\theta_1+\theta_2-2(n_1+n_2+1)\pi\right)
-&&(\because\ \text{角度切断の一意性を}\ \theta=\theta_1+\theta_2,\ n=n_1+n_2+1\ \text{へ当てた。}\blkref{angle_section_existence_uniqueness})\\
+&&(\because\ \text{角度切断の一意性を}\ \theta=\theta_1+\theta_2,\ n=n_1+n_2+1\ \text{へ当てた。}\text{〔angle_section_existence_uniqueness〕})\\
 &= \tfrac{\theta_1+\theta_2}{2}-(n_1+n_2)\pi-\pi
 &&(\because\ \text{実数の分配律})
 \end{aligned}`),
@@ -7585,11 +7585,11 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
       displayMath(String.raw`\begin{aligned}
 \arg^{[0,2\pi)}(z_1)+\arg^{[0,2\pi)}(z_2)
 &= s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z_1))\right)+s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z_2))\right)
-&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義。}\blkref{def_abs_arg})\\
+&&(\because\ \text{絶対値, 偏角 の}\ \arg^{[0,2\pi)}\ \text{の定義。}\blkref{def_complex_absolute_value})\\
 &= s_{[0,2\pi)}\!\left([\theta_1]_{\sim_{\mathrm{angle}}}\right)+s_{[0,2\pi)}\!\left([\theta_2]_{\sim_{\mathrm{angle}}}\right)
-&&(\because\ \text{第1座標, 第2座標 の定義と}\ r_1,r_2\neq 0\ \blkref{first_and_second_projections})\\
+&&(\because\ \text{第1座標, 第2座標 の定義と}\ r_1,r_2\neq 0\ \text{〔first_and_second_projections〕})\\
 &= (\theta_1-2n_1\pi)+(\theta_2-2n_2\pi)
-&&(\because\ \text{角度切断の一意性。}\blkref{angle_section_existence_uniqueness})\\
+&&(\because\ \text{角度切断の一意性。}\text{〔angle_section_existence_uniqueness〕})\\
 &= \theta_1+\theta_2-2(n_1+n_2)\pi
 &&(\because\ \text{実数の加法の交換律・結合律と分配律})
 \end{aligned}`),
@@ -7598,12 +7598,12 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
   },
   {
     id: "note_calculation_formulae_041_claim_sqrt_squared_is_original_unused_by_chapter_goals",
-    targets: ["def_sqrt_cc"],
+    targets: ["def_complex_absolute_value"],
     title: { text: "sqrt の2乗は元に戻る" },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_30_44.ts の主張ブロック calculation_formulae_041_claim_sqrt_squared_is_original。labels: sqrt_squared_is_original。主張文と証明を保存する。）"]),
-      paragraph([ref("sqrt_expansion_via_polar"), "、", "〔operations_on_polar_representation〕", "、", ref("definition_of_sqrt_r_positive"), "、", ref("square_of_real_number_is_product"), " を用いる。", ref("def_sqrt_cc"), " と ", ref("def_phi_cartesian"), " は正弦・余弦が主値区間でしか定まっていないため未完であり、この主張もそれらが整うまで未完である。"]),
+      paragraph(["〔sqrt_expansion_via_polar〕", "、", "〔operations_on_polar_representation〕", "、", ref("definition_of_sqrt_r_positive"), "、", ref("square_of_real_number_is_product"), " を用いる。", "〔def_sqrt_cc〕", " と ", "〔def_phi_cartesian〕", " は正弦・余弦が主値区間でしか定まっていないため未完であり、この主張もそれらが整うまで未完である。"]),
       paragraph([math(String.raw`z \in \mathbb{C}`), " について、", math(String.raw`\sqrt{z}\sqrt{z}=z`)]),
       paragraph(["証明"]),
       paragraph([
@@ -7611,15 +7611,15 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
         " を ",
         math(String.raw`\phi_{\mathrm{polar}}(z)=[(r,\theta)]_{\sim}`),
         " なる代表元とし（",
-        ref("def_phi_polar"),
+        "〔def_phi_polar〕",
         "、",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         "）、",
         math(String.raw`n\in\mathbb{Z}`),
         " を ",
         math(String.raw`0\leq\theta-2n\pi<2\pi`),
         " を満たすものとする（",
-        ref("angle_section_existence_uniqueness"),
+        "〔angle_section_existence_uniqueness〕",
         " により各 ",
         math(String.raw`\theta\in\mathbb{R}`),
         " に対してただ一つ存在する）。",
@@ -7631,7 +7631,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
 \sqrt{z}\sqrt{z}
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{\theta}{2}-n\pi\right)\right]_{\sim}\right)
    \cdot\phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{\theta}{2}-n\pi\right)\right]_{\sim}\right)
-&&(\because\ \text{複素数の}\ \sqrt{\cdot}\ \text{の極座標表現による展開。}\blkref{sqrt_expansion_via_polar})\\
+&&(\because\ \text{複素数の}\ \sqrt{\cdot}\ \text{の極座標表現による展開。}\text{〔sqrt_expansion_via_polar〕})\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{\theta}{2}-n\pi\right)\right]_{\sim}
    \cdot\left[\left(\sqrt{r}^{\,\mathbb{R}_{\geq 0}},\ \tfrac{\theta}{2}-n\pi\right)\right]_{\sim}\right)
 &&(\because\ \phi_{\mathrm{cartesian}}\ \text{が積を保つこと。}\text{〔isomorphism\_of\_phi\_cartesian〕})\\
@@ -7646,9 +7646,9 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(r,\ \theta-2n\pi\right)\right]_{\sim}\right)
 &&(\because\ \tfrac{\theta}{2}+\tfrac{\theta}{2}=\theta,\ n\pi+n\pi=2n\pi)\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(r,\ \theta\right)\right]_{\sim}\right)
-&&(\because\ (r,\theta-2n\pi)\sim(r,\theta)\ \text{である。}(\theta-2n\pi)-\theta=2(-n)\pi,\ -n\in\mathbb{Z}\ \blkref{angle_equivalence_class}\ \blkref{polar_equivalence_class})\\
+&&(\because\ (r,\theta-2n\pi)\sim(r,\theta)\ \text{である。}(\theta-2n\pi)-\theta=2(-n)\pi,\ -n\in\mathbb{Z}\ \text{〔angle_equivalence_class〕}\ \text{〔polar_equivalence_class〕})\\
 &= \phi_{\mathrm{cartesian}}\!\left(\phi_{\mathrm{polar}}(z)\right)
-&&(\because\ r,\theta\ \text{の取り方。}\blkref{def_phi_polar}\ \blkref{polar_equivalence_class})\\
+&&(\because\ r,\theta\ \text{の取り方。}\text{〔def_phi_polar〕}\ \text{〔polar_equivalence_class〕})\\
 &= z
 &&(\because\ \phi_{\mathrm{cartesian}}\circ\phi_{\mathrm{polar}}=\mathrm{id}_{\mathbb{C}}\ \text{〔phi\_cartesian\_after\_phi\_polar\_is\_identity〕})
 \end{aligned}`),
@@ -7656,7 +7656,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
   },
   {
     id: "note_calculation_formulae_042_claim_square_of_sqrt_unused_by_chapter_goals",
-    targets: ["def_sqrt_cc"],
+    targets: ["def_complex_absolute_value"],
     title: { tex: String.raw`z = \pm\sqrt{z^2}` },
     body: [
       NOT_ADOPTED,
@@ -7673,7 +7673,7 @@ s_{[0,2\pi)}\!\left([-\theta]_{\sim_{\mathrm{angle}}}\right)
         "証明の中で使う記号を先に置く。",
         math(String.raw`\alpha:=\arg^{[0,2\pi)}(z)\in\mathbb{R}`),
         " と書く（",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         "）。主張の場合分けは ",
         math(String.raw`\alpha`),
         " の値によるものである。",
@@ -7729,12 +7729,12 @@ z
   },
   {
     id: "note_calculation_formulae_043_claim_sqrt_of_reciprocal_unused_by_chapter_goals",
-    targets: ["def_sqrt_cc"],
+    targets: ["def_complex_absolute_value"],
     title: { tex: String.raw`\mathbb{C}\text{の逆数の}\sqrt{\cdot}` },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_30_44.ts の主張ブロック calculation_formulae_043_claim_sqrt_of_reciprocal。labels: inverse_of_sqrt_cc。主張文と証明を保存する。）"]),
-      paragraph([ref("def_sqrt_cc"), "、", "〔sqrt_squared_is_original〕", "、", ref("sqrt_expansion_via_polar"), "、", ref("definition_of_sqrt_r_positive"), "、", ref("def_phi_cartesian"), "、", ref("inclusion_rr_to_cc"), "、", "〔range_of_args_of_reciprocal_of_complex_numbers〕", " を用いる。零での値の計算には ", ref("def_arctan"), "、", ref("def_sin"), "、", ref("def_cos"), " の関数が現れ、その値に ", ref("arctan_zero"), "、", ref("cosine_zero"), "、", ref("sine_zero"), " を用いる。"]),
+      paragraph(["〔def_sqrt_cc〕", "、", "〔sqrt_squared_is_original〕", "、", "〔sqrt_expansion_via_polar〕", "、", ref("definition_of_sqrt_r_positive"), "、", "〔def_phi_cartesian〕", "、", ref("inclusion_rr_to_cc"), "、", "〔range_of_args_of_reciprocal_of_complex_numbers〕", " を用いる。零での値の計算には ", "〔def_arctan〕", "、", "〔def_sin〕", "、", "〔def_cos〕", " の関数が現れ、その値に ", "〔arctan_zero〕", "、", "〔cosine_zero〕", "、", "〔sine_zero〕", " を用いる。"]),
       paragraph([math(String.raw`z \in \mathbb{C},\ z \neq 0`), " について、"]),
       displayMath(
         String.raw`\sqrt{\frac{1}{z}} =
@@ -7753,19 +7753,19 @@ z
         " を ",
         math(String.raw`\phi_{\mathrm{polar}}(z)=[(r,\theta)]_{\sim}`),
         " なる代表元とし（",
-        ref("def_phi_polar"),
+        "〔def_phi_polar〕",
         "、",
-        ref("polar_equivalence_class"),
+        "〔polar_equivalence_class〕",
         "）、",
         math(String.raw`n\in\mathbb{Z}`),
         " を ",
         math(String.raw`0\leq\theta-2n\pi<2\pi`),
         " を満たすものとする（",
-        ref("angle_section_existence_uniqueness"),
+        "〔angle_section_existence_uniqueness〕",
         "）。このとき ",
         math(String.raw`\arg^{[0,2\pi)}(z)=\theta-2n\pi`),
         " である（",
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         "）。",
       ]),
       paragraph([
@@ -7814,7 +7814,7 @@ z
 &= \phi_{\mathrm{polar}}((1,0))
 &&(\because\ 1_{\mathbb{C}}=(1,0),\ \blkref{definition_of_cc}\ \blkref{inclusion_rr_to_cc})\\
 &= \left[\left(\sqrt{1^2+0^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan(0/1)\right)\right]_{\sim}
-&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x>0\ \text{の場合。}\blkref{def_phi_polar})\\
+&&(\because\ \phi_{\mathrm{polar}}\ \text{の定義の}\ x>0\ \text{の場合。}\text{〔def_phi_polar〕})\\
 &= \left[\left(\sqrt{1+0^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan(0/1)\right)\right]_{\sim}
 &&\bigl(\because\ \blkref{power_of_real_one_is_one}\ \text{の}\ m \to 2\bigr)\\
 &= \left[\left(\sqrt{1+0\cdot 0}^{\,\mathbb{R}_{\ge 0}},\ \arctan(0/1)\right)\right]_{\sim}
@@ -7826,19 +7826,19 @@ z
 &= \left[\left(1,\ \arctan(0/1)\right)\right]_{\sim}
 &&(\because\ \blkref{sqrt_of_real_one_is_one})\\
 &= \left[\left(1,\ \arctan 0\right)\right]_{\sim}
-&&\bigl(\because\ \blkref{real_zero_divided_is_zero}\ (x \to 1\text{。}1 \neq 0\ \text{は体 }\mathbb{R}\ (\blkref{set_and_algebra_notation})\ \text{の公理}\ 0 \neq 1)\bigr)\\
+&&\bigl(\because\ \text{〔real_zero_divided_is_zero〕}\ (x \to 1\text{。}1 \neq 0\ \text{は体 }\mathbb{R}\ (\blkref{set_and_algebra_notation})\ \text{の公理}\ 0 \neq 1)\bigr)\\
 &= \left[\left(1,\ 0\right)\right]_{\sim}
-&&(\because\ \blkref{arctan_zero})
+&&(\because\ \text{〔arctan_zero〕})
 \end{aligned}`),
       paragraph([
         "である。この代表元の偏角 ",
         math(String.raw`0`),
         " に対する整数（",
-        ref("angle_section_existence_uniqueness"),
+        "〔angle_section_existence_uniqueness〕",
         " が ",
         math(String.raw`\theta\to 0`),
         " について一意に定めるもの）は、",
-        ref("angle_section_integer_of_zero_is_zero"),
+        "〔angle_section_integer_of_zero_is_zero〕",
         " より ",
         math(String.raw`0`),
         " である。したがって",
@@ -7846,21 +7846,21 @@ z
       displayMath(String.raw`\begin{aligned}
 \sqrt{1_{\mathbb{C}}}
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{1}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{0}{2}-0\cdot\pi\right)\right]_{\sim}\right)
-&&(\because\ \text{複素数の}\ \sqrt{\cdot}\ \text{の極座標表現による展開。}\blkref{sqrt_expansion_via_polar})\\
+&&(\because\ \text{複素数の}\ \sqrt{\cdot}\ \text{の極座標表現による展開。}\text{〔sqrt_expansion_via_polar〕})\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(1,\ \tfrac{0}{2}-0\cdot\pi\right)\right]_{\sim}\right)
 &&(\because\ \blkref{sqrt_of_real_one_is_one})\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(1,\ 0-0\cdot\pi\right)\right]_{\sim}\right)
-&&\bigl(\because\ \blkref{real_zero_divided_is_zero}\ (x \to 2\text{。}2\ \text{は}\ \blkref{def_real_two}\ \text{の}\ 1 + 1\text{、}2 \neq 0\ \text{は}\ \blkref{real_two_is_nonzero})\bigr)\\
+&&\bigl(\because\ \text{〔real_zero_divided_is_zero〕}\ (x \to 2\text{。}2\ \text{は}\ \blkref{def_real_two}\ \text{の}\ 1 + 1\text{、}2 \neq 0\ \text{は}\ \blkref{real_two_is_nonzero})\bigr)\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(1,\ 0-0\right)\right]_{\sim}\right)
 &&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to \pi)\bigr)\\
 &= \phi_{\mathrm{cartesian}}\!\left(\left[\left(1,\ 0\right)\right]_{\sim}\right)
 &&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to 0)\bigr)\\
 &= (1\cdot\cos 0,\ 1\cdot\sin 0)
-&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\blkref{def_phi_cartesian})\\
+&&(\because\ \phi_{\mathrm{cartesian}}\ \text{の定義。}\text{〔def_phi_cartesian〕})\\
 &= (1\cdot 1,\ 1\cdot\sin 0)
-&&(\because\ \blkref{cosine_zero})\\
+&&(\because\ \text{〔cosine_zero〕})\\
 &= (1\cdot 1,\ 1\cdot 0)
-&&(\because\ \blkref{sine_zero})\\
+&&(\because\ \text{〔sine_zero〕})\\
 &= (1,\ 0)
 &&\bigl(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元}\ 1\cdot x = x\ (x \to 1\text{、}x \to 0)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\text{を 2 箇所へ}\bigr)\\
 &= 1_{\mathbb{C}}
@@ -7957,12 +7957,12 @@ z
   },
   {
     id: "note_calculation_formulae_044_claim_reciprocal_of_sqrt_unused_by_chapter_goals",
-    targets: ["def_sqrt_cc"],
+    targets: ["def_complex_absolute_value"],
     title: { tex: String.raw`\mathbb{C}\text{の}\sqrt{\cdot}\text{の逆数}` },
     body: [
       NOT_ADOPTED,
       paragraph(["（もと content/000_calculation_formulae_30_44.ts の主張ブロック calculation_formulae_044_claim_reciprocal_of_sqrt。labels: sqrt_cc_of_inverse。主張文と証明を保存する。）"]),
-      paragraph(["偏角は ", ref("def_abs_arg"), " のものとする。"]),
+      paragraph(["偏角は ", ref("def_complex_absolute_value"), " のものとする。"]),
       paragraph([
         math(String.raw`z \in \mathbb{C},\ z \neq 0`),
         " について、",

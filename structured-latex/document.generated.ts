@@ -66,6 +66,7 @@ import notes_minus_sector_not_adopted from './notes/minus_sector_not_adopted.ts'
 import notes_non_ground_citation_sentences from './notes/non_ground_citation_sentences.ts'
 import notes_symmetrized_transfer_matrix_on_sector_exponential_form_not_adopted from './notes/symmetrized_transfer_matrix_on_sector_exponential_form_not_adopted.ts'
 import notes_thermodynamic_limit_column_limit_and_closed_form_remarks from './notes/thermodynamic_limit_column_limit_and_closed_form_remarks.ts'
+import notes_trigonometry_and_polar_form_replaced_by_imported_properties from './notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts'
 
 
 /** All blocks, concatenated in document order (ascending key × array order). */
@@ -122,6 +123,7 @@ export type AllNotes = [
   ...typeof notes_non_ground_citation_sentences,
   ...typeof notes_symmetrized_transfer_matrix_on_sector_exponential_form_not_adopted,
   ...typeof notes_thermodynamic_limit_column_limit_and_closed_form_remarks,
+  ...typeof notes_trigonometry_and_polar_form_replaced_by_imported_properties,
 ]
 
 type AllBlockIds = BlockIdsOf<AllBlocks>

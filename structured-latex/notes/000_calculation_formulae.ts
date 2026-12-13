@@ -5,7 +5,7 @@ import { defineNotes, paragraph, math, displayMath } from "../schema.ts";
 export default defineNotes([
   {
     id: "note_calc_formulae_018_real_scalar_multiple_is_not_scalar_action",
-    targets: ["angle_equivalence_class", "section_of_angle_representation"],
+    targets: ["real_cos_sin_and_pi_used_without_proof"],
     title: { text: "積 ·_real がスカラー積にならない反例" },
     origin: { path: "_old/typst/parts/000_計算公式/018_definition_RRの角度表現.typ", ordinal: 1 },
     body: [
@@ -48,7 +48,7 @@ export default defineNotes([
   },
   {
     id: "note_calculation_formulae_021_polar_equivalence_class_properties",
-    targets: ["polar_equivalence_class"],
+    targets: ["def_complex_absolute_value"],
     title: { text: "極座標表現の同値類の性質（原文の remark）" },
     origin: { path: "_old/typst/parts/000_計算公式/020_remark_極座標表現の同値類の性質.typ", ordinal: 2 },
     body: [
@@ -60,7 +60,7 @@ export default defineNotes([
   },
   {
     id: "note_calculation_formulae_029_supplementary_computation",
-    targets: ["def_phi_polar", "def_phi_cartesian"],
+    targets: ["def_complex_absolute_value"],
     title: { text: "原文 note の補足計算（x<0 のときの sin(arctan(y/x)) と符号の根拠、具体例）" },
     origin: { path: "parts/000_計算公式/028_claim_phi_cartesianの同型性_モノイド準同型と全単射.typ", ordinal: 3 },
     body: [
@@ -109,7 +109,7 @@ export default defineNotes([
   },
   {
     id: "note_calculation_formulae_037_arg_calculation_tip",
-    targets: ["def_abs_arg"],
+    targets: ["def_complex_absolute_value"],
     title: { text: "arg 計算のコツ（原文の note）" },
     origin: {
       path: "_old/typst/parts/000_計算公式/036_note_arg計算のコツ_極座標表現を使った偏角の計算方法.typ",
@@ -140,7 +140,7 @@ export default defineNotes([
   },
   {
     id: "note_calculation_formulae_042_negative_real_case",
-    targets: ["def_sqrt_cc"],
+    targets: ["def_complex_absolute_value"],
     title: { text: "負の実数の場合（原文の remark）" },
     origin: { path: "_old/typst/parts/000_計算公式/041_claim_自乗のsqrtとremark_負の実数の場合.typ", ordinal: 5 },
     body: [
@@ -157,7 +157,7 @@ export default defineNotes([
   },
   {
     id: "note_calculation_formulae_043_condition_for_naive_identity",
-    targets: ["def_sqrt_cc"],
+    targets: ["def_complex_absolute_value"],
     title: { text: "素朴な等式が成り立つ必要十分条件（原文の remark）" },
     origin: { path: "_old/typst/parts/000_計算公式/042_claim_CCの逆数のsqrtとremark.typ", ordinal: 6 },
     body: [
@@ -174,7 +174,7 @@ export default defineNotes([
   },
   {
     id: "note_calculation_formulae_044_condition_for_naive_identity",
-    targets: ["def_sqrt_cc"],
+    targets: ["def_complex_absolute_value"],
     title: { text: "素朴な等式が成り立つ必要十分条件（原文の remark）" },
     origin: { path: "_old/typst/parts/000_計算公式/043_claim_CCのsqrtの逆数とremark.typ", ordinal: 7 },
     body: [

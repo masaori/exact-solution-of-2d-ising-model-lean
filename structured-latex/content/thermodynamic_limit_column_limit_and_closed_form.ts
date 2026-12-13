@@ -3012,8 +3012,6 @@ v^\top W_{\mathbb{R}}v
       list([
         [
           "(R0) **初等関数の連続性**：",
-          math(String.raw`\cos : \mathbb{R}\to\mathbb{R}`),
-          " は連続、",
           math(String.raw`\sqrt{\ \cdot\ } : \mathbb{R}_{\geq 0}\to\mathbb{R}`),
           " は連続、",
           math(String.raw`\log : \mathbb{R}_{>0}\to\mathbb{R}`),
@@ -3023,7 +3021,13 @@ v^\top W_{\mathbb{R}}v
       paragraph([
         "(R0) は Riemann 積分とは独立の事実であり、(R1)(R2) には含まれない。",
         "これも有限の代数計算では代用できないので、外部事実として明示的に数える。",
-        "自由エネルギーの表式を得るまでに持ち込む実数解析の事実は (R0)(R1)(R2) の 3 種類でちょうど尽きている。",
+        "自由エネルギーの表式を得るまでに持ち込む実数解析の事実は、(R0)(R1)(R2) の 3 種類と、",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " で持ち込む実数の余弦・正弦・円周率の性質と、",
+        ref("def_real_logarithm_positive"),
+        " で持ち込む実数の exp の全射性（連続性と中間値の定理）で尽きている（余弦の連続性は ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の連続性に含まれる）。",
       ]),
       paragraph([
         "移行が必要になる理由も明示しておく。",
@@ -3057,6 +3061,8 @@ v^\top W_{\mathbb{R}}v
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",
         "2026-10-31: 章立ての組み直しで、M→∞ の極限と閉形式の章へ移した。「章 E（臨界点と比熱の対数発散）」を「臨界点の章」に直し、riemann_sum_to_integral が前の章（012）に残ったので、「この章の」「ここまでの章」を、移行する箇所（onsager_free_energy_expression の証明が riemann_sum_to_integral を引く箇所）と範囲（分配関数の部から N→∞ の極限の章まで）で書き直し、題を「実数解析（Riemann 積分）へ移行する箇所」にした。数学の中身は変えていない。",
         "2026-10-31: 臨界点の章を組み直し、remark_real_analysis_escape_chapter_E がこの章より後ろの臨界点の章の冒頭へ移ったので、それを指す参照を外し、(R3)(R4) は数学的道具立ての章の注記 remark_real_analysis_facts_R3_R4 を引き、(R5)(R6) は「臨界点の章の冒頭に列挙し」と書いた。",
+        "2026-12-13（実数の cos・sin・π を定義せずに用いることにした直し）: (R0) から cos の連続性を除き（real_cos_sin_and_pi_used_without_proof の連続性で持ち込む）、持ち込む実数解析の事実が (R0)(R1)(R2) と同じ定理の性質で尽きると書き直した。",
+        "2026-12-13: def_real_logarithm_positive が実数の exp の全射性を実解析の標準的な事実（連続性と中間値の定理）として持ち込んでいるのに、持ち込む事実が (R0)(R1)(R2) と real_cos_sin_and_pi_used_without_proof の性質で尽きると書いていたので、その全射性を尽きる事実に足した。",
       ],
     },
   },
@@ -3073,15 +3079,7 @@ v^\top W_{\mathbb{R}}v
         ref("def_gamma_theta"),
         " の ",
         math(String.raw`\gamma : \mathbb{R} \to \mathbb{R}_{\geq 0}`),
-        " は連続である。証明は全実数上の ",
-        math(String.raw`\cos`),
-        " とその連続性（",
-        ref("remark_real_analysis_escape_point"),
-        " の (R0)）を前提とする（本文の ",
-        ref("def_cos"),
-        " は ",
-        math(String.raw`[-\pi/2, \pi/2]`),
-        " に限る）。",
+        " は連続である。",
       ]),
     ],
     proof: [
@@ -3107,7 +3105,9 @@ v^\top W_{\mathbb{R}}v
         math(String.raw`\delta`),
         " を任意に取れる）。",
         math(String.raw`\cos : \mathbb{R} \to \mathbb{R}`),
-        " は連続、連続関数の積と差は連続である（",
+        " は連続（",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        " の連続性）、連続関数の積と差は連続である（",
         ref("remark_real_analysis_escape_point"),
         " の (R0)）。よって ",
         math(String.raw`\gamma_1 : \mathbb{R} \to \mathbb{R}`),
@@ -3213,6 +3213,7 @@ v^\top W_{\mathbb{R}}v
       notes: [
         "2026-08-18: 式変形の書き方を統一した。arccosh の表示を確かめる e^u・e^{-u}・cosh u の計算が散文中に連結されていたのを、準備と一続きの式変形へ開き、根拠を各行末の (∵ …) へ移した。連続性・周期性の論法と参照は変更していない。",
         "2026-11-05: SageMath の検算（sagemath/check/gamma_is_continuous/）のレビューの指摘で直した。(a) 主張が連続性と周期 2π の二つを持っていた（1 ブロック 1 主張の違反）。本文で引かれるのは連続性だけなので、周期性とその証明を参照用ノート notes/claims_unused_by_chapter_goals_not_adopted.ts へ移した。(b) このブロックは cos の 2π 周期性を前提として宣言していなかった（本文では定義も証明もされておらず、half_integer_phase_antiperiodicity は前提として宣言して使っている。周期性ごと移したので解消）。全実数上の cos を前提とすることを主張に書いた。(c) Step 2 の準備（u := log(y+√(y²-1)) と exp(u)・exp(-u)・cosh u = y・u ≥ 0 の計算）は連続性の結論に使われておらず、arccosh(y) = u = log(…) は定義へ戻るだけだったので除き、Step 2 を def_arccosh の式と (R0) による合成だけにした（除いた計算は arccosh_properties が示している）。(d) def_gamma1_gamma2_of_theta・def_arccosh・def_gamma_theta への blkref と、各段の (R0) への参照を足した。(R0) に無い定数関数・恒等写像・制限の連続性は、連続の定義から直ちに従うことを書いて分けた。Step 3 は γ_1 の値域を書き換えず、値が arccosh の定義域に入ることで合成した。",
+        "2026-12-13（実数の cos・sin・π を定義せずに用いることにした直し）: 全実数上の cos と def_cos を前提とする文を除き、Step 1 の cos の連続性を real_cos_sin_and_pi_used_without_proof の連続性で引いた。",
       ],
     },
   },
@@ -3379,7 +3380,7 @@ v^\top W_{\mathbb{R}}v
 &&\left(\because\ \text{上の収束（等間隔点の平均は積分に収束する）}\right)\\
 &=\frac{1}{2}\log\left(2\sinh 2K_2\right)
 +\frac{1}{4\pi}\int_0^{2\pi}\gamma(\theta)\,d\theta
-&&\left(\because\ \mathbb{R}\text{ の四則 }\frac12\cdot\frac1{2\pi}=\frac1{4\pi}\right)
+&&\left(\because\ \mathbb{R}\text{ の四則 }\frac12\cdot\frac1{2\pi}=\frac1{4\pi}\text{。}\ \pi \neq 0\ \text{は}\ \blkref{pi_is_positive}\right)
 \end{aligned}`,
       ),
       paragraph([
@@ -3399,6 +3400,7 @@ v^\top W_{\mathbb{R}}v
       notes: [
         "2026-09-26: 整数運動量の経路を本文から外したため、それとの比較・依存を除いた。",
         "2026-11-03: def_Theta_delta_M を集合 Θ^{(δ)}_{M_col} から添字 μ の族 θ^{(δ)}_{M_col,μ} へ、def_Lambda_delta_M の和を添字の和へ改めたのに合わせ、集合の上の和を添字の和に替え、写像 μ ↦ 2π(μ−δ)/M_col の単射性と集合の上の和の付け替えの段落を、θ^{(δ)}_{M_col,μ} の展開の 1 行に替えた。主張から集合 Θ への言及を外した（主張は不変）。",
+        "2026-12-13（実数の cos・sin・π を定義せずに用いることにした直し）: 1/2 · 1/(2π) = 1/(4π) の根拠に π ≠ 0（pi_is_positive）を足した。",
       ],
     },
   },
@@ -3682,7 +3684,39 @@ Z_j^*
         " に替える）。",
       ]),
       paragraph([
-        "(2) ",
+        "(2) まず ",
+        math(String.raw`i = (0,1)`),
+        "（",
+        ref("def_imaginary_unit"),
+        "）の複素共役を求める。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\bar i
+&= \overline{(0,1)}
+&&(\because\ \blkref{def_imaginary_unit})\\
+&= (0,-1)
+&&(\because\ \blkref{def_complex_conjugate})\\
+&= \bigl(0,\ (-1)\cdot 1\bigr)
+&&\bigl(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元}\ x\cdot 1 = x\ (x \to -1)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
+&= \bigl(0,\ (-1)\cdot 1 + 0\bigr)
+&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ x + 0 = x\ (x \to (-1)\cdot 1)\ \text{（}\blkref{set_and_algebra_notation}\text{）を右辺から左辺へ}\bigr)\\
+&= \bigl(0 - 0,\ (-1)\cdot 1 + 0\bigr)
+&&\bigl(\because\ \blkref{real_minus_zero_is_self}\ (a \to 0)\ \text{を右辺から左辺へ}\bigr)\\
+&= \bigl((-1)\cdot 0 - 0,\ (-1)\cdot 1 + 0\cdot 0\bigr)
+&&\bigl(\because\ \blkref{real_times_zero_is_zero}\ \text{を 2 箇所へ}\ (x \to -1,\ x \to 0)\ \text{右辺から左辺へ}\bigr)\\
+&= \bigl((-1)\cdot 0 - 0\cdot 1,\ (-1)\cdot 1 + 0\cdot 0\bigr)
+&&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 1)\ \text{を右辺から左辺へ}\bigr)\\
+&= (-1,0)(0,1)
+&&(\because\ \blkref{definition_of_cc}\ \text{の積})\\
+&= (-1_{\mathbb{C}})(0,1)
+&&(\because\ \blkref{inclusion_rr_to_cc}\ \text{の}\ (-1)_{\mathbb{C}} = (-1,0))\\
+&= (-1_{\mathbb{C}})\,i
+&&(\because\ \blkref{def_imaginary_unit})\\
+&= -i
+&&(\because\ \blkref{multiply_by_minus_one})
+\end{aligned}`),
+      paragraph([
+        "次に、",
         ref("conjugate_index_of_check_Z_Y"),
         " (2) より ",
         math(String.raw`\exp(-i(j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu})_{\mathbb C}) = \exp(i(j_{\mathbb R}\tilde\theta_\mu)_{\mathbb C})`),
@@ -3693,8 +3727,36 @@ Z_j^*
         " の略記である）。",
         math(String.raw`\tilde\theta_\mu \in \mathbb{R}`),
         " なので ",
-        ref("euler_formula_cos_sin"),
-        " より ",
+        math(String.raw`x := j_{\mathbb R}\tilde\theta_\mu \in \mathbb{R}`),
+        " と置くと（指数の ",
+        math(String.raw`-ix_{\mathbb C}`),
+        " は、",
+        ref("def_half_integer_checkZ"),
+        " と同じく ",
+        math(String.raw`(-i)\,x_{\mathbb C}`),
+        " の意味である）",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\overline{\exp(-ix_{\mathbb C})}
+&= \overline{\exp\bigl(-(ix_{\mathbb C})\bigr)}
+   \quad (\because \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to x_{\mathbb C})) \\
+&= \overline{(\cos x)_{\mathbb C} - i(\sin x)_{\mathbb C}}
+   \quad (\because \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\ (\theta \to x)) \\
+&= \overline{(\cos x)_{\mathbb C}} - \overline{i(\sin x)_{\mathbb C}}
+   \quad (\because \blkref{complex_conjugate_of_difference}) \\
+&= \overline{(\cos x)_{\mathbb C}} - \bar i\;\overline{(\sin x)_{\mathbb C}}
+   \quad (\because \blkref{complex_conjugate_of_product}) \\
+&= (\cos x)_{\mathbb C} - \bar i\,(\sin x)_{\mathbb C}
+   \quad (\because \blkref{complex_conjugate_of_real_inclusion}\ \text{を 2 箇所へ}) \\
+&= (\cos x)_{\mathbb C} - (-i)(\sin x)_{\mathbb C}
+   \quad (\because \text{上の}\ \bar i = -i) \\
+&= (\cos x)_{\mathbb C} + i(\sin x)_{\mathbb C}
+   \quad (\because \mathbb{C}\ \text{で}\ a - (-b)c = a + bc\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}) \\
+&= \exp(ix_{\mathbb C})
+   \quad (\because \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{の Euler の公式}\ (\theta \to x)\ \text{を右辺から左辺へ})
+\end{aligned}`),
+      paragraph([
+        "すなわち ",
         math(String.raw`\overline{\exp(-ij\tilde\theta_\mu)} = \exp(ij\tilde\theta_\mu)`),
         " であり、",
       ]),
@@ -4236,6 +4298,9 @@ x^*\check{Q}_\epsilon x
         "2026-11-12（Lean の通しの証明のゴールラインの確認）: (3) の前置きの β := 1/(2√M_col) ∈ ℝ_{>0} と、def_check_fermi の Y̌ の係数（def_complex_quotient の商 1_ℂ/u）の一致が書かれておらず、(ψ̌_μ^†)^* の鎖の 4 行目は β を実数として complex_conjugate_of_real_inclusion（r → β）で動かさなかった。β の所属を外し、α_μ・α_ν と同じ読みで β = 1_ℂ/u と書き、準備 (f)（\\overline{β} = β。def_complex_quotient・complex_conjugate_of_product・complex_conjugate_of_real_inclusion（r → 1）・complex_conjugate_of_inverse（w → u）・準備 (b) の 8 行）を足して、4 行目の根拠を準備 (f) にした。計算と主張は不変。",
         "2026-11-05: 全証明の SageMath 検算（sagemath/check/check_number_operator_is_hermitian/）を付けたときに根拠を直した（計算と主張は不変）。Pauli 行列の成分の出典を pauli_matrix_products に、(A_1⊠⋯⊠A_M)^* = A_1^*⊠⋯⊠A_M^* の出典を kronecker_product_rule (2)（I⊠⋯⊠I = I の主張）から def_kronecker (2) の成分の鎖に、(σ_k^a)^* = σ_k^a を def_site_pauli_matrices の鎖に、相異なるサイトの因子の可換性を kronecker_product_rule (1) から distinct_site_pauli_matrices_commute に、Z_j・Y_j の定義を def_transfer_matrix_symbols から def_jordan_wigner_Z_matrices・def_jordan_wigner_Y_matrices に、Ž_μ・Y̌_μ の定義を def_half_integer_modes（θ̃ の共役添字恒等式のラベル）から def_half_integer_checkZ・def_half_integer_checkY に、ň_μ の定義を def_check_fermi から def_check_number_operator に直した。(XW)^* = W^*X^* と転置共役の線型性を star_preserves_norm_and_limits (1) で、結びの鎖を、数ベクトルの共役転置（本文に定義が無い）を経ない成分の鎖に書き直した（def_conjugate_bilinear_value・mat_mult・complex_conjugate_of_product・complex_conjugate_of_sum・complex_conjugate_times_self・real_inclusion_preserves_finite_sum・definition_of_sqrt_r_positive・def_matrix_norm）。Q̌_ε の鎖の (I−ň_μ)^* と因子の可換性の根拠を足した。名前だけの根拠（\\text{…}）を \\blkref に直した。",
         "2026-11-10（Lean の通しの証明のゴールラインの確認）: (1) の証明で Pauli 行列と 2 次の単位行列の共役転置を文で述べていた箇所（「Pauli 行列の成分より」「σ^y は転置で (1,2) 成分 -i と (2,1) 成分 i が入れ替わり、複素共役でさらに符号が戻る」「δ_{kl} は実数で δ_{lk} = δ_{kl}」）を外し、(σ_k^a)^* の鎖の 3 行目（σ^a と I の共役転置を 1 行で当てていた）を、成分の鎖で示す主張 conjugate_transpose_of_identity_matrix_of_order_two（I の因子へ同時に）の行と conjugate_transpose_of_pauli_x・conjugate_transpose_of_pauli_y・conjugate_transpose_of_pauli_z（009_eigenvalues_of_V.ts）の行に割った（4 → 5 等号）。計算と主張は不変。",
+        "2026-12-13（実数の cos・sin・π を定義せずに用いることにした直し）: (2) の conj(exp(−ijθ̃_μ)) = exp(ijθ̃_μ) を euler_formula_cos_sin の一言で済ませていたので、exp_of_negative_i_real_as_cos_minus_i_sin・共役の性質・real_cos_sin_and_pi_used_without_proof の Euler の公式による鎖にした。",
+        "2026-12-13: (2) の鎖が exp((−i)x_ℂ) に exp_of_negative_i_real_as_cos_minus_i_sin（指数は −(ix_ℂ)）を直接当てていたので、先頭に negative_i_times_complex_is_negation_of_i_times（z → x_ℂ）で −(ix_ℂ) に書き直す行を足し、指数の読みを def_half_integer_checkZ と同じく (−i)x_ℂ と書いた。complex_conjugate_of_difference と complex_conjugate_of_product を一行で引いていた行を二行に分けた。",
+        "2026-12-13: (2) の鎖の ī = −i の行が def_complex_conjugate・def_imaginary_unit・definition_of_cc・multiply_by_minus_one を一行で引いていたので、(2) の冒頭に relation_of_gamma_2_theta_tilde と同じ 1 行 1 根拠の ī = −i の鎖を置き、その行は「上の ī = −i」を引く形にした。",
       ],
     },
   },
@@ -4414,7 +4479,7 @@ u^*Au
 &= \sum_{k=1}^{n}\left|(x_k)_{\mathbb{C}}\right|^2
  &&\left(\because\ \blkref{def_matrix_norm}\ \text{と}\ \blkref{definition_of_sqrt_r_positive}\ \text{の}\ y^2 = x\right)\\
 &= \sum_{k=1}^{n}|x_k|^2
- &&\left(\because\ \blkref{abs_basic_properties}\ \text{(6)}\right)\\
+ &&\left(\because\ \blkref{abs_basic_properties}\ \text{(5)}\right)\\
 &= \|x\|^2
  &&\left(\because\ \blkref{def_matrix_norm}\ \text{と}\ \blkref{definition_of_sqrt_r_positive}\ \text{の}\ y^2 = x\right)
 \end{aligned}`,

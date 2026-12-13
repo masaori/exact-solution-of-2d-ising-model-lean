@@ -5,28 +5,56 @@ export default defineBlocks([
     id: "calculation_formulae_031_definition_abs_arg",
     kind: "definition",
     origin: { path: "_old/typst/parts/000_計算公式/030_definition_絶対値と偏角_abs_arg.typ", ordinal: 31 },
-    title: { text: "Absolute value, argument" },
-    labels: ["def_abs_arg"],
+    title: { text: "Absolute value" },
+    labels: ["def_complex_absolute_value"],
     lean: ["Ising2D.complex_norm_mk_eq_first_component_of_phi_polar"],
     statement: [
-      paragraph(["We use ", ref("def_phi_polar"), ", ", ref("first_and_second_projections"), ", and ", ref("section_of_angle_representation"), "."]),
-      paragraph(["For ", math(String.raw`z \in \mathbb{C}`), ","]),
       paragraph([
+        "Let ",
+        math(String.raw`z=(x,y)\in\mathbb{C}`),
+        " (",
+        ref("definition_of_cc"),
+        "; ",
+        math(String.raw`x,y\in\mathbb{R}`),
+        "). Here ",
+        math(String.raw`x^2,y^2`),
+        " are powers of ",
+        ref("def_power_of_real_number"),
+        " (with ",
+        math(String.raw`m=2`),
+        ").",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+x^2+y^2
+&\ge 0+y^2
+&&(\because\ \text{the square of a real number is nonnegative (}x^2\ge 0\text{), and addition preserves the order})\\
+&\ge 0+0
+&&(\because\ \text{the square of a real number is nonnegative (}y^2\ge 0\text{), and addition preserves the order})\\
+&= 0
+&&\bigl(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{in the form}\ 0 + p = p\ (p \to 0)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)
+\end{aligned}`),
+      paragraph([
+        "Hence ",
+        math(String.raw`x^2+y^2\in\mathbb{R}_{\ge 0}`),
+        ". We define ",
         math(String.raw`|\cdot| : \mathbb{C} \to \mathbb{R}_{\geq 0}`),
-        " is defined by",
+        " by",
       ]),
-      displayMath(String.raw`|z| := \mathrm{pr}_1(\phi_{\mathrm{polar}}(z))`),
-      paragraph(["and we call it the absolute value of ", math(String.raw`z`), "."]),
+      displayMath(String.raw`|z| := \sqrt{x^2+y^2}^{(\mathbb{R}_{\ge 0})}`),
       paragraph([
-        math(String.raw`\arg^{[0,2\pi)} : \mathbb{C} \to \mathbb{R}`),
-        " is defined by",
+        "and call it the absolute value of ",
+        math(String.raw`z`),
+        ". The right-hand side is the square root of ",
+        ref("definition_of_sqrt_r_positive"),
+        ".",
       ]),
-      displayMath(
-        String.raw`\arg^{[0,2\pi)}(z) := s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z))\right)`,
-      ),
-      paragraph(["and we call it the argument of ", math(String.raw`z`), "."]),
     ],
-    conversion: { status: "converted" },
+    conversion: {
+      status: "converted",
+      notes: [
+        "2026-12-13: 代表の指示で実数の cos・sin・π を real_cos_sin_and_pi_used_without_proof の持ち込みにし、偏角と極形式（def_phi_polar・first_and_second_projections・section_of_angle_representation）を参照用ノートへ移したので、絶対値を成分から |z| := √(x²+y²) と定める形にし、x²+y² ≥ 0 の根拠を書いた。偏角は本文のどこも使わないので定めない（「前提、必要のない性質は定義も定理として記述もしない」）。題を「絶対値」にした。",
+      ],
+    },
   },
   {
     id: "calculation_formulae_031b_claim_abs_basic_properties",
@@ -37,7 +65,7 @@ export default defineBlocks([
     lean: ["Ising2D.abs_basic_properties", "Ising2D.abs_basic_properties_sqrt_zero_sq_add_zero_sq", "Ising2D.abs_basic_properties_component", "Ising2D.abs_basic_properties_sq", "Ising2D.abs_basic_properties_eq_zero_iff", "Ising2D.abs_basic_properties_nonneg_eq_of_sq_eq", "Ising2D.abs_basic_properties_nonneg_le_of_sq_le", "Ising2D.abs_basic_properties_mul", "Ising2D.abs_basic_properties_lagrange_identity", "Ising2D.abs_basic_properties_cauchy_schwarz", "Ising2D.abs_basic_properties_add_le", "Ising2D.abs_basic_properties_ofReal"],
     statement: [
       paragraph([
-        ref("def_abs_arg"),
+        ref("def_complex_absolute_value"),
         " defines the absolute value ",
         math(String.raw`|\cdot| : \mathbb{C}\to\mathbb{R}_{\ge 0}`),
         ", and the following hold for it.",
@@ -47,41 +75,38 @@ export default defineBlocks([
           "(1) For ",
           math(String.raw`z=(x,y)\in\mathbb{C}`),
           ", ",
-          math(String.raw`|z|=\sqrt{x^2+y^2}^{(\mathbb{R}_{\ge 0})}`),
-          ".",
-        ],
-        [
-          "(2) For ",
-          math(String.raw`z=(x,y)\in\mathbb{C}`),
-          ", ",
           math(String.raw`|z|^2=x^2+y^2`),
           ".",
         ],
         [
-          "(3) ",
+          "(2) For ",
+          math(String.raw`z\in\mathbb{C}`),
+          ", ",
           math(String.raw`|z|=0\iff z=0_{\mathbb{C}}`),
           ".",
         ],
         [
-          "(4) For ",
+          "(3) For ",
           math(String.raw`z_1,z_2\in\mathbb{C}`),
           ", ",
           math(String.raw`|z_1z_2|=|z_1|\,|z_2|`),
           ".",
         ],
         [
-          "(5) For ",
+          "(4) For ",
           math(String.raw`z_1,z_2\in\mathbb{C}`),
           ", ",
           math(String.raw`|z_1+z_2|\le|z_1|+|z_2|`),
           ".",
         ],
         [
-          "(6) For ",
+          "(5) For ",
           math(String.raw`x\in\mathbb{R}`),
           ", ",
           math(String.raw`|\iota_{\mathbb{R}\to\mathbb{C}}(x)|=|x|`),
-          " (the right-hand side is the absolute value of a real number).",
+          " (the right-hand side is the absolute value of a real number of ",
+          ref("def_real_absolute_value"),
+          ").",
         ],
       ]),
       paragraph([
@@ -107,22 +132,25 @@ export default defineBlocks([
         ").",
       ]),
       paragraph([
-        math(String.raw`\operatorname{pr}_1`),
-        " is well-defined. ",
-        ref("first_and_second_projections"),
-        " defines ",
-        math(String.raw`\operatorname{pr}_1([(r,\theta)]_{\sim}):=r`),
-        " using a representative. Suppose ",
-        math(String.raw`(r,\theta)\sim(r',\theta')`),
-        "; then by ",
-        ref("polar_equivalence_class"),
-        ", either ",
-        math(String.raw`r=r'=0`),
-        " or ",
-        math(String.raw`r=r'`),
-        "; in either case ",
-        math(String.raw`r=r'`),
-        ". Hence the value does not depend on the representative.",
+        "Rewriting the square root. To distinguish them from the ",
+        math(String.raw`x,y`),
+        " of this proof, we write the letters ",
+        math(String.raw`x,y`),
+        " of ",
+        ref("definition_of_sqrt_r_positive"),
+        " as ",
+        math(String.raw`s,u`),
+        ". That is, for ",
+        math(String.raw`s\in\mathbb{R}_{\ge 0}`),
+        ", ",
+        math(String.raw`\sqrt{s}^{(\mathbb{R}_{\ge 0})}`),
+        " is the unique ",
+        math(String.raw`u`),
+        " satisfying ",
+        math(String.raw`u\ge 0`),
+        " and ",
+        math(String.raw`u^2=s`),
+        ".",
       ]),
       paragraph([
         "Comparison of squares of nonnegative real numbers. For ",
@@ -166,129 +194,22 @@ u^2
         ".",
       ]),
       paragraph([
-        "Below we prove the 6 claims in order.",
+        "Below we prove the 5 claims in order.",
       ]),
       paragraph([
-        "(1) Expression in components. By ",
-        ref("def_abs_arg"),
-        ", we have ",
-        math(String.raw`|z|=\operatorname{pr}_1(\phi_{\mathrm{polar}}(z))`),
-        ", so we compute following the case distinction of ",
-        ref("def_phi_polar"),
-        ".",
-      ]),
-      displayMath(
-        String.raw`\operatorname{pr}_1(\phi_{\mathrm{polar}}(x,y))=
-\begin{cases}
-\sqrt{x^2+y^2}^{(\mathbb{R}_{\ge 0})} & (x>0),\\
-\sqrt{x^2+y^2}^{(\mathbb{R}_{\ge 0})} & (x<0,\ y\ge 0),\\
-\sqrt{x^2+y^2}^{(\mathbb{R}_{\ge 0})} & (x<0,\ y<0),\\
-y & (x=0,\ y>0),\\
--y & (x=0,\ y<0),\\
-0 & (x=0,\ y=0).
-\end{cases}`,
-      ),
-      paragraph([
-        "The first 3 cases already have the form of the claim. We check the remaining 3 cases. Below we use that, by ",
-        ref("definition_of_sqrt_r_positive"),
-        ", ",
-        math(String.raw`\sqrt{s}^{(\mathbb{R}_{\ge 0})}`),
-        " is the unique ",
-        math(String.raw`u`),
-        " satisfying ",
-        math(String.raw`u\ge 0`),
-        " and ",
-        math(String.raw`u^2=s`),
-        ".",
-      ]),
-      paragraph([
-        "If ", math(String.raw`x=0,\ y>0`),
-        ", then",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\sqrt{x^2+y^2}^{(\mathbb{R}_{\ge 0})}
-&= \sqrt{0^2+y^2}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ x=0)\\
-&= \sqrt{0\cdot 0+y^2}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ \blkref{square_of_real_number_is_product}\ (r\to 0))\\
-&= \sqrt{0+y^2}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ \blkref{real_zero_times_is_zero}\ (x\to 0))\\
-&= \sqrt{y^2}^{(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{in the form}\ 0 + p = p\ (p \to y^2)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)\\
-&= y
-&&(\because\ y>0\ \text{so}\ y\ge 0\ \text{and}\ y^2=y^2\text{; in }\blkref{definition_of_sqrt_r_positive}\ (s \to y^2)\ \text{the unique element}\ u\ \text{is}\ y\ \text{(uniqueness in }\blkref{sqrt_nonnegative_existence_uniqueness}\text{)})\\
-&= \operatorname{pr}_1(\phi_{\mathrm{polar}}(x,y))
-&&(\because\ \phi_{\mathrm{polar}}\ \text{in the case}\ x=0,\ y>0\ \text{of its definition})
-\end{aligned}`,
-      ),
-      paragraph([
-        "If ", math(String.raw`x=0,\ y<0`),
-        ", then",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\sqrt{x^2+y^2}^{(\mathbb{R}_{\ge 0})}
-&= \sqrt{0^2+y^2}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ x=0)\\
-&= \sqrt{0\cdot 0+y^2}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ \blkref{square_of_real_number_is_product}\ (r\to 0))\\
-&= \sqrt{0+y^2}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ \blkref{real_zero_times_is_zero}\ (x\to 0))\\
-&= \sqrt{y^2}^{(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{in the form}\ 0 + p = p\ (p \to y^2)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)\\
-&= \sqrt{y\cdot y}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ \blkref{square_of_real_number_is_product}\ (r\to y))\\
-&= \sqrt{(-y)\cdot(-y)}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ \blkref{real_negation_times_negation_is_product}\ (a\to y,\ b\to y)\ \text{from right to left})\\
-&= \sqrt{(-y)^2}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ \blkref{square_of_real_number_is_product}\ (r\to -y)\ \text{from right to left})\\
-&= -y
-&&(\because\ y<0\ \text{so}\ -y\ge 0\ \text{and}\ (-y)^2=(-y)^2\text{; in }\blkref{definition_of_sqrt_r_positive}\ (s \to (-y)^2)\ \text{the unique element}\ u\ \text{is}\ -y\ \text{(uniqueness in }\blkref{sqrt_nonnegative_existence_uniqueness}\text{)})\\
-&= \operatorname{pr}_1(\phi_{\mathrm{polar}}(x,y))
-&&(\because\ \phi_{\mathrm{polar}}\ \text{in the case}\ x=0,\ y<0\ \text{of its definition})
-\end{aligned}`,
-      ),
-      paragraph([
-        "If ", math(String.raw`x=0,\ y=0`),
-        ", then",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\sqrt{x^2+y^2}^{(\mathbb{R}_{\ge 0})}
-&= \sqrt{0^2+0^2}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ x=0\ \text{and}\ y=0)\\
-&= \sqrt{0\cdot 0+0\cdot 0}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ \blkref{square_of_real_number_is_product}\ (r\to 0)\ \text{applied at 2 places})\\
-&= \sqrt{0+0}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ \blkref{real_zero_times_is_zero}\ (x\to 0)\ \text{applied at 2 places})\\
-&= \sqrt{0}^{(\mathbb{R}_{\ge 0})}
-&&\bigl(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{in the form}\ 0 + p = p\ (p \to 0)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)\\
-&= 0
-&&(\because\ \blkref{sqrt_of_real_zero_is_zero})\\
-&= \operatorname{pr}_1(\phi_{\mathrm{polar}}(x,y))
-&&(\because\ \phi_{\mathrm{polar}}\ \text{in the case}\ x=0,\ y=0\ \text{of its definition})
-\end{aligned}`,
-      ),
-      paragraph([
-        "Hence, in all cases, ",
-        math(String.raw`|z|=\sqrt{x^2+y^2}^{(\mathbb{R}_{\ge 0})}`),
-        ".",
-      ]),
-      paragraph([
-        "(2) Square of the absolute value.",
+        "(1) Square of the absolute value.",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 |z|^2
 &= \left(\sqrt{x^2+y^2}^{(\mathbb{R}_{\ge 0})}\right)^2
-&&(\because\ \text{the expression in components shown above})\\
+&&(\because\ \blkref{def_complex_absolute_value})\\
 &= x^2+y^2
-&&(\because\ x^2+y^2\ge 0\ \text{so}\ \blkref{definition_of_sqrt_r_positive}\ \text{gives}\ u^2 = s\ (s \to x^2+y^2,\ u \to \sqrt{x^2+y^2}^{(\mathbb{R}_{\ge 0})}))
+&&(\because\ x^2+y^2\ge 0\ \text{(}\blkref{def_complex_absolute_value}\text{), so}\ \blkref{definition_of_sqrt_r_positive}\ \text{gives}\ u^2 = s\ (s \to x^2+y^2,\ u \to \sqrt{x^2+y^2}^{(\mathbb{R}_{\ge 0})}))
 \end{aligned}`,
       ),
       paragraph([
-        "(3) Equivalence of the absolute value being ",
+        "(2) Equivalence of the absolute value being ",
         math(String.raw`0`),
         " and ",
         math(String.raw`z=0_{\mathbb{C}}`),
@@ -302,7 +223,7 @@ y & (x=0,\ y>0),\\
         String.raw`\begin{aligned}
 x^2+y^2
 &= |z|^2
-&&(\because\ \text{the square of the absolute value shown above})\\
+&&(\because\ \text{the square of the absolute value in (1) shown above})\\
 &= 0^2
 &&(\because\ \text{assumption}\ |z|=0)\\
 &= 0\cdot 0
@@ -312,27 +233,77 @@ x^2+y^2
 \end{aligned}`,
       ),
       paragraph([
-        "holds. As shown in ",
-        ref("multiplicative_group_of_cc"),
-        " (the equivalence of being nonzero and the sum of squares being positive), ",
-        math(String.raw`x^2+y^2=0\iff(x,y)=(0,0)`),
+        "holds. Using this,",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+x^2
+&= x^2+0
+&&\bigl(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{in the form}\ p + 0 = p\ (p \to x^2)\ \text{(}\blkref{set_and_algebra_notation}\text{), from right to left}\bigr)\\
+&\le x^2+y^2
+&&(\because\ \text{the square of a real number is nonnegative (}y^2\ge 0\text{), and addition preserves the order})\\
+&= 0
+&&(\because\ \text{the chain above})
+\end{aligned}`,
+      ),
+      paragraph([
+        "and since the square of a real number is nonnegative, also ",
+        math(String.raw`0\le x^2`),
         ", so ",
-        math(String.raw`z=0_{\mathbb{C}}`),
-        ". Conversely, if ",
-        math(String.raw`z=0_{\mathbb{C}}=(0,0)`),
+        math(String.raw`x^2=0`),
+        ". Now if ",
+        math(String.raw`x\neq 0`),
         ", then",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+x^2
+&= x\cdot x
+&&(\because\ \blkref{square_of_real_number_is_product}\ (r\to x))\\
+&\neq 0
+&&(\because\ \blkref{real_product_of_nonzero_is_nonzero}\ (a\to x,\ b\to x))
+\end{aligned}`,
+      ),
+      paragraph([
+        "which contradicts ",
+        math(String.raw`x^2=0`),
+        "; hence ",
+        math(String.raw`x=0`),
+        ". Exchanging the roles of ",
+        math(String.raw`x`),
+        " and ",
+        math(String.raw`y`),
+        " in the same argument (using ",
+        math(String.raw`y^2=0+y^2\le x^2+y^2`),
+        ") gives ",
+        math(String.raw`y=0`),
+        ". Therefore ",
+        math(String.raw`z=(0,0)=0_{\mathbb{C}}`),
+        " (",
+        ref("inclusion_rr_to_cc"),
+        "). Conversely, if ",
+        math(String.raw`z=0_{\mathbb{C}}=(0,0)`),
+        " (",
+        ref("inclusion_rr_to_cc"),
+        "), then",
       ]),
       displayMath(
         String.raw`\begin{aligned}
 |z|
 &= \sqrt{0^2+0^2}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ \text{the expression in components shown above and}\ z=(0,0))\\
+&&(\because\ \blkref{def_complex_absolute_value}\ \text{and}\ z=(0,0))\\
+&= \sqrt{0\cdot 0+0\cdot 0}^{(\mathbb{R}_{\ge 0})}
+&&(\because\ \blkref{square_of_real_number_is_product}\ (r\to 0)\ \text{applied at 2 places})\\
+&= \sqrt{0+0}^{(\mathbb{R}_{\ge 0})}
+&&(\because\ \blkref{real_zero_times_is_zero}\ (x\to 0)\ \text{applied at 2 places})\\
+&= \sqrt{0}^{(\mathbb{R}_{\ge 0})}
+&&\bigl(\because\ 0\ \text{is the additive identity of}\ \mathbb{R}\ \text{in the form}\ 0 + p = p\ (p \to 0)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)\\
 &= 0
-&&(\because\ \text{the case}\ x=0,\ y=0\ \text{computed above})
+&&(\because\ \blkref{sqrt_of_real_zero_is_zero})
 \end{aligned}`,
       ),
       paragraph([
-        "(4) Absolute value of a product.",
+        "(3) Absolute value of a product.",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -412,7 +383,7 @@ x^2+y^2
         "holds.",
       ]),
       paragraph([
-        "(5) Triangle inequality.",
+        "(4) Triangle inequality.",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -440,7 +411,7 @@ x^2+y^2
         ".",
       ]),
       paragraph([
-        "(6) Agreement with the absolute value of a real number.",
+        "(5) Agreement with the absolute value of a real number.",
       ]),
       displayMath(
         String.raw`\begin{aligned}
@@ -448,7 +419,7 @@ x^2+y^2
 &= \left|(x,0)\right|
 &&(\because\ \blkref{inclusion_rr_to_cc})\\
 &= \sqrt{x^2+0^2}^{(\mathbb{R}_{\ge 0})}
-&&(\because\ \text{the expression in components shown above})\\
+&&(\because\ \blkref{def_complex_absolute_value})\\
 &= \sqrt{x^2+0\cdot 0}^{(\mathbb{R}_{\ge 0})}
 &&(\because\ \blkref{square_of_real_number_is_product}\ (r\to 0))\\
 &= \sqrt{x^2+0}^{(\mathbb{R}_{\ge 0})}
@@ -460,16 +431,6 @@ x^2+y^2
       paragraph([
         "It remains to distinguish cases by the sign of ",
         math(String.raw`x`),
-        ". As in (1), we use that, by ",
-        ref("definition_of_sqrt_r_positive"),
-        ", ",
-        math(String.raw`\sqrt{s}^{(\mathbb{R}_{\ge 0})}`),
-        " is the unique ",
-        math(String.raw`u`),
-        " satisfying ",
-        math(String.raw`u\ge 0`),
-        " and ",
-        math(String.raw`u^2=s`),
         ". If ",
         math(String.raw`x\ge 0`),
         ",",
@@ -480,7 +441,7 @@ x^2+y^2
 &= x
 &&(\because\ x\ge 0\ \text{and}\ x^2=x^2\text{; in }\blkref{definition_of_sqrt_r_positive}\ (s \to x^2)\ \text{the unique element}\ u\ \text{is}\ x\ \text{(uniqueness in }\blkref{sqrt_nonnegative_existence_uniqueness}\text{)})\\
 &= |x|
-&&(\because\ x\ge 0\ \text{: the definition of the absolute value of a real number in this case})
+&&(\because\ \blkref{def_real_absolute_value}\ \text{in the case}\ x\ge 0\ \text{, from right to left})
 \end{aligned}`,
       ),
       paragraph([
@@ -500,7 +461,7 @@ x^2+y^2
 &= -x
 &&(\because\ x<0\ \text{so}\ -x\ge 0\ \text{and}\ (-x)^2=(-x)^2\text{; in }\blkref{definition_of_sqrt_r_positive}\ (s \to (-x)^2)\ \text{the unique element}\ u\ \text{is}\ -x\ \text{(uniqueness in }\blkref{sqrt_nonnegative_existence_uniqueness}\text{)})\\
 &= |x|
-&&(\because\ x<0\ \text{: the definition of the absolute value of a real number in this case})
+&&(\because\ \blkref{def_real_absolute_value}\ \text{in the case}\ x<0\ \text{, from right to left})
 \end{aligned}`,
       ),
       paragraph([
@@ -522,7 +483,7 @@ x^2+y^2
         "2026-11-08（Lean の通しの証明のゴールラインの確認）: (1) の x = 0, y = 0 の場合の鎖の √0 = 0 の行の根拠（0 ≥ 0・0^2 = 0・平方根の一意性を 1 行で使っていた）を sqrt_of_real_zero_is_zero の参照にした（値は不変）。",
         "原文（Typst）に対応ブロックは無い。行列ノルムの劣乗法性（labels: matrix_norm_submultiplicativity）の" +
           "証明が K=CC の場合に必要とする絶対値の性質（成分表示・乗法性・三角不等式）を、" +
-          "絶対値の定義（labels: def_abs_arg）の直後にまとめて置いた。",
+          "絶対値の定義（labels: def_complex_absolute_value）の直後にまとめて置いた。",
         "2026-08-09: 証明を「一続きの式変形＋行末の (∵ …)」の形へ書き換えた。" +
           "もっとも大きく直したのは 3 点である。第一に、(1) の残り 3 つの場合は" +
           "「x^2+y^2=y^2 であり y>0 すなわち y>=0 かつ y^2=y^2 であるから」のように" +
@@ -540,309 +501,12 @@ x^2+y^2
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: 式変形の後に置いていた、引いたブロックを挙げる段落を削り、その行の (∵ …) で名前だけで書いていた根拠を \\blkref{<ラベル>} に替えた（docs/context/証明の書き方.md の「根拠は式変形の各行から引く。証明の末尾に参照の一覧を置かない」）。式・鎖の両端・段数は不変。",
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: 上の 2026-08-09 の記録にある「この生成器は \\blkref を定義していない」は当時の状態で、いまとは合わない。いまの生成器は \\blkref を定義しており（tools/build-latex.ts は \\cref に、tools/build-html.ts はブロックへのリンクに展開する）、本文のブロックは式の行の (∵ …) の中から \\blkref で引ける。",
         "2026-11-17（Lean の通しの証明のゴールラインの確認）: 主張の最後の段落の「ℂ の加法は complex_numbers_form_a_field で定めた成分ごとの加法」は、その主張が加法を定めておらず（体であることを示すだけ）、加法を定めているのは definition_of_cc の和（成分ごと）なので、definition_of_cc を引く形に直した。加法そのものは同じなので証明・SageMath・Lean は不変。",
+        "2026-12-13: 代表の指示で偏角と極形式を参照用ノートへ移し、def_complex_absolute_value を |z| := √(x²+y²) と成分から定める形にしたので、旧 (1)「|z| = √(x²+y²)」は定義そのものになった。旧 (1) を消して旧 (2)〜(6) を (1)〜(5) に振り直し、証明から pr_1 の well-defined 性と φ_polar の場合分けの段を除き、各項を定義から直接示す形にした。(2) の |z| = 0 ⇒ z = 0_ℂ は multiplicative_group_of_cc の証明の中の段（零でないことと平方和が正であることの同値）を引いていたので、x² ≤ x²+y² = 0 と real_product_of_nonzero_is_nonzero から直接示した。逆向きの √(0²+0²) = 0 は旧 (1) の x = y = 0 の場合の計算を引いていたので、その鎖をここへ置いた。(5) の実数の絶対値の行は def_real_absolute_value を引く形にした。",
       ],
     },
   },
   // The former calculation_formulae_037 (tips for computing arg) is advice on how to proceed with a computation, not a claim, so it was
   // moved to notes/000_calculation_formulae.ts (targets: arg_of_product_of_complex_numbers).
-  {
-    id: "calculation_formulae_038_definition_sqrt_of_complex_number",
-    kind: "definition",
-    origin: {
-      path: "_old/typst/parts/000_計算公式/037_definition_CCのsqrt_複素数の平方根の定義.typ",
-      ordinal: 38,
-    },
-    title: { tex: String.raw`\mathbb{C}\text{: }\sqrt{\cdot}` },
-    labels: ["def_sqrt_cc"],
-    lean: ["Ising2D.sqrtCC"],
-    statement: [
-      paragraph(["We use ", ref("definition_of_sqrt_r_positive"), ", ", ref("def_phi_polar"), ", ", ref("def_phi_cartesian"), ", ", ref("first_and_second_projections"), ", ", ref("section_of_angle_representation"), ", and ", ref("polar_equivalence_class"), ". The range of the half angle is ", math(String.raw`[0,\pi)`), ", which exceeds the domain of the current sine and cosine. Since the inverse map is incomplete, the definition of the square root map below is also incomplete."]),
-      paragraph([
-        math(String.raw`\sqrt{\cdot} : \mathbb{C} \to \mathbb{C}`),
-        " is defined as follows.",
-      ]),
-      paragraph(["For ", math(String.raw`z \in \mathbb{C}`), ","]),
-      displayMath(
-        String.raw`\sqrt{z} := \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{\mathrm{pr}_1(\phi_{\mathrm{polar}}(z))}^{\,\mathbb{R}_{\geq 0}},\; \frac{1}{2}\cdot s_{[0,2\pi)}\!\left(\mathrm{pr}_2(\phi_{\mathrm{polar}}(z))\right)\right)\right]_{\sim}\right)`,
-      ),
-    ],
-    conversion: { status: "converted" },
-  },
-  {
-    id: "calculation_formulae_039_claim_sqrt_expansion_via_polar",
-    kind: "claim",
-    origin: { path: "_old/typst/parts/000_計算公式/038_claim_CCのsqrtの極座標表現による展開.typ", ordinal: 39 },
-    title: null,
-    labels: ["sqrt_expansion_via_polar"],
-    lean: ["Ising2D.sqrt_expansion_via_polar"],
-    statement: [
-      paragraph(["We use the projections of ", ref("first_and_second_projections"), "."]),
-      paragraph([
-        "Let ", math(String.raw`z \in \mathbb{C}`),
-        ", and let ",
-        math(String.raw`(r,\theta)\in\mathbb{R}_{\ge 0}\times\mathbb{R}`),
-        " be a representative with ",
-        math(String.raw`\phi_{\mathrm{polar}}(z)=[(r,\theta)]_{\sim}`),
-        " (",
-        ref("def_phi_polar"),
-        ", ",
-        ref("polar_equivalence_class"),
-        "). Let ",
-        math(String.raw`n\in\mathbb{Z}`),
-        " satisfy ",
-        math(String.raw`0\leq\theta-2n\pi<2\pi`),
-        " (such an ",
-        math(String.raw`n`),
-        " exists uniquely for each ",
-        math(String.raw`\theta\in\mathbb{R}`),
-        "; ",
-        ref("angle_section_existence_uniqueness"),
-        "). Then",
-      ]),
-      displayMath(
-        String.raw`\sqrt{z}
-= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r}^{\,\mathbb{R}_{\geq 0}},\; \frac{\theta}{2}-n\pi\right)\right]_{\sim}\right)`,
-      ),
-      paragraph([
-        "Here ",
-        math(String.raw`\sqrt{\cdot}:\mathbb{C}\to\mathbb{C}`),
-        " is the square root of complex numbers in ",
-        ref("def_sqrt_cc"),
-        ", ",
-        math(String.raw`\sqrt{\cdot}^{\,\mathbb{R}_{\ge 0}}:\mathbb{R}_{\ge 0}\to\mathbb{R}_{\ge 0}`),
-        " is the square root of nonnegative real numbers in ",
-        ref("definition_of_sqrt_r_positive"),
-        ", and ",
-        math(String.raw`\phi_{\mathrm{cartesian}}`),
-        " is the map in ",
-        ref("def_phi_cartesian"),
-        ". The expression ",
-        math(String.raw`\theta/2-n\pi`),
-        " on the right-hand side is an operation in the field of real numbers ",
-        math(String.raw`\mathbb{R}`),
-        " (the product of ",
-        math(String.raw`\theta`),
-        " and ",
-        math(String.raw`1/2`),
-        ", and the difference with ",
-        math(String.raw`n\pi`),
-        ").",
-      ]),
-    ],
-    proof: [
-      paragraph(["We first set up 2 things used in the proof."]),
-      paragraph([
-        "First, there is exactly one ",
-        math(String.raw`n\in\mathbb{Z}`),
-        " satisfying ",
-        math(String.raw`0\le\theta-2n\pi<2\pi`),
-        " for each ",
-        math(String.raw`\theta\in\mathbb{R}`),
-        " (",
-        ref("angle_section_existence_uniqueness"),
-        "). By this uniqueness, for the map ",
-        math(String.raw`s_{[0,2\pi)}`),
-        " of ",
-        ref("section_of_angle_representation"),
-        ",",
-      ]),
-      displayMath(
-        String.raw`s_{[0,2\pi)}\!\left([\theta]_{\sim_{\mathrm{angle}}}\right)=\theta-2n\pi`,
-      ),
-      paragraph(["holds."]),
-      paragraph([
-        "Second, by ",
-        ref("sqrt_of_real_zero_is_zero"),
-        ", ",
-        math(String.raw`\sqrt{0}^{\,\mathbb{R}_{\ge 0}}=0`),
-        ".",
-      ]),
-      paragraph([
-        "We first check that the right-hand side of the claim does not depend on the choice of the representative ",
-        math(String.raw`(r,\theta)`),
-        ". Let ",
-        math(String.raw`(r,\theta)\sim(r',\theta')`),
-        ", and let ",
-        math(String.raw`n,n'\in\mathbb{Z}`),
-        " be the integers satisfying ",
-        math(String.raw`0\le\theta-2n\pi<2\pi`),
-        " and ",
-        math(String.raw`0\le\theta'-2n'\pi<2\pi`),
-        ", respectively (unique by the first item of the preparation). By ",
-        ref("polar_equivalence_class"),
-        ", there are the following 2 cases.",
-      ]),
-      paragraph([
-        "The case ", math(String.raw`r=r'=0`),
-        ". By the second item of the preparation, the inner pairs on the two sides are ",
-        math(String.raw`(0,\theta/2-n\pi)`),
-        " and ",
-        math(String.raw`(0,\theta'/2-n'\pi)`),
-        ", respectively; their first components are both ",
-        math(String.raw`0`),
-        ", so by ",
-        ref("polar_equivalence_class"),
-        " (the case ",
-        math(String.raw`r=r'=0`),
-        ") they are equivalent, that is, they define the same equivalence class.",
-      ]),
-      paragraph([
-        "The case ", math(String.raw`r=r'`),
-        " and ",
-        math(String.raw`\theta\sim_{\mathrm{angle}}\theta'`),
-        ". By ",
-        ref("angle_equivalence_class"),
-        ", there exists ",
-        math(String.raw`k\in\mathbb{Z}`),
-        " with ",
-        math(String.raw`\theta-\theta'=2k\pi`),
-        ". Then ",
-        math(String.raw`\theta-2(n'+k)\pi=\theta'-2n'\pi\in[0,2\pi)`),
-        " and ",
-        math(String.raw`n'+k\in\mathbb{Z}`),
-        ", so by the uniqueness in the first item of the preparation, ",
-        math(String.raw`n=n'+k`),
-        ". Therefore",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\frac{\theta}{2}-n\pi
-&= \frac{\theta'+2k\pi}{2}-(n'+k)\pi
-&&(\because\ \theta=\theta'+2k\pi\ \text{(}\blkref{angle_equivalence_class}\text{) and}\ n=n'+k\ \text{(}\blkref{angle_section_existence_uniqueness}\text{)})\\
-&= \frac{\theta'}{2}+k\pi-(n'+k)\pi
-&&(\because\ \mathbb{R}\ \text{satisfies distributivity})\\
-&= \frac{\theta'}{2}+k\pi-n'\pi-k\pi
-&&(\because\ \mathbb{R}\ \text{satisfies distributivity})\\
-&= \frac{\theta'}{2}-n'\pi
-&&(\because\ \mathbb{R}\ \text{satisfies associativity and commutativity of addition})
-\end{aligned}`,
-      ),
-      paragraph([
-        "and the first components also agree, ",
-        math(String.raw`\sqrt{r}^{\,\mathbb{R}_{\ge 0}}=\sqrt{r'}^{\,\mathbb{R}_{\ge 0}}`),
-        ", so the two are the same pair and define the same equivalence class. In either case, the right-hand side does not depend on the representative.",
-      ]),
-      paragraph([
-        "From here on, we split into 2 cases according to the value of ",
-        math(String.raw`r`),
-        ".",
-      ]),
-      paragraph([
-        "The case ", math(String.raw`r\ne 0`),
-        ".",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\sqrt{z}
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{\operatorname{pr}_1(\phi_{\mathrm{polar}}(z))}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}\!\left(\operatorname{pr}_2(\phi_{\mathrm{polar}}(z))\right)\right)\right]_{\sim}\right)
-&&(\because\ \mathbb{C}\ \text{: the definition of}\ \sqrt{\cdot}\ \text{on it; }\blkref{def_sqrt_cc})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}\!\left(\operatorname{pr}_2(\phi_{\mathrm{polar}}(z))\right)\right)\right]_{\sim}\right)
-&&(\because\ \text{the definition of the first and second coordinates:}\ \operatorname{pr}_1\ \text{and}\ \phi_{\mathrm{polar}}(z)=[(r,\theta)]_{\sim}\text{; }\blkref{first_and_second_projections})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}\!\left([\theta]_{\sim_{\mathrm{angle}}}\right)\right)\right]_{\sim}\right)
-&&(\because\ \text{the definition of the first and second coordinates:}\ \operatorname{pr}_2\ \text{in the case}\ r\ne0\ \text{; }\blkref{first_and_second_projections})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{1}{2}(\theta-2n\pi)\right)\right]_{\sim}\right)
-&&(\because\ \text{the first item of the preparation; }\blkref{angle_section_existence_uniqueness})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{\theta}{2}-n\pi\right)\right]_{\sim}\right)
-&&(\because\ \mathbb{R}\ \text{satisfies distributivity})
-\end{aligned}`,
-      ),
-      paragraph([
-        "which is exactly the right-hand side of the claim.",
-      ]),
-      paragraph([
-        "The case ", math(String.raw`r=0`),
-        ". First we compute the left-hand side.",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\sqrt{z}
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{\operatorname{pr}_1(\phi_{\mathrm{polar}}(z))}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}\!\left(\operatorname{pr}_2(\phi_{\mathrm{polar}}(z))\right)\right)\right]_{\sim}\right)
-&&(\because\ \mathbb{C}\ \text{: the definition of}\ \sqrt{\cdot}\ \text{on it; }\blkref{def_sqrt_cc})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{0}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{1}{2}\cdot s_{[0,2\pi)}\!\left([0]_{\sim_{\mathrm{angle}}}\right)\right)\right]_{\sim}\right)
-&&(\because\ \text{the definition of the first and second coordinates, in the case}\ r=0\ \text{; }\blkref{first_and_second_projections})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(0,\ \tfrac{1}{2}\cdot s_{[0,2\pi)}\!\left([0]_{\sim_{\mathrm{angle}}}\right)\right)\right]_{\sim}\right)
-&&(\because\ \text{the second item of the preparation; }\blkref{sqrt_of_real_zero_is_zero})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(0,\ \tfrac{1}{2}\cdot 0\right)\right]_{\sim}\right)
-&&(\because\ \blkref{angle_section_of_zero_is_zero})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[(0,0)\right]_{\sim}\right)
-&&(\because\ \blkref{real_times_zero_is_zero}\ (x \to \tfrac{1}{2}))\\
-&= (0\cdot\cos 0,\ 0\cdot\sin 0)
-&&(\because\ \phi_{\mathrm{cartesian}}\ \text{by definition; }\blkref{def_phi_cartesian})\\
-&= (0,0)
-&&(\because\ \blkref{real_zero_times_is_zero}\ \text{at 2 places}\ (x \to \cos 0,\ x \to \sin 0))\\
-&= 0_{\mathbb{C}}
-&&(\because\ \blkref{inclusion_rr_to_cc}\ \text{with}\ 0_{\mathbb{C}}=\iota_{\mathbb{R}\to\mathbb{C}}(0)=(0,0)\ \text{from right to left})
-\end{aligned}`,
-      ),
-      paragraph(["Next we compute the right-hand side."]),
-      displayMath(
-        String.raw`\begin{aligned}
-\phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{\theta}{2}-n\pi\right)\right]_{\sim}\right)
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{0}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{\theta}{2}-n\pi\right)\right]_{\sim}\right)
-&&(\because\ r=0\ \text{(the condition of this case)})\\
-&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(0,\ \tfrac{\theta}{2}-n\pi\right)\right]_{\sim}\right)
-&&(\because\ \text{the second item of the preparation; }\blkref{sqrt_of_real_zero_is_zero})\\
-&= \left(0\cdot\cos\!\left(\tfrac{\theta}{2}-n\pi\right),\ 0\cdot\sin\!\left(\tfrac{\theta}{2}-n\pi\right)\right)
-&&(\because\ \phi_{\mathrm{cartesian}}\ \text{by definition; }\blkref{def_phi_cartesian})\\
-&= (0,0)
-&&(\because\ \blkref{real_zero_times_is_zero}\ \text{at 2 places}\ (x \to \cos\!\left(\tfrac{\theta}{2}-n\pi\right),\ x \to \sin\!\left(\tfrac{\theta}{2}-n\pi\right)))\\
-&= 0_{\mathbb{C}}
-&&(\because\ \blkref{inclusion_rr_to_cc}\ \text{with}\ 0_{\mathbb{C}}=\iota_{\mathbb{R}\to\mathbb{C}}(0)=(0,0)\ \text{from right to left})
-\end{aligned}`,
-      ),
-      paragraph([
-        "so the two sides agree. Since the values of ",
-        math(String.raw`\cos,\sin`),
-        " are elements of ",
-        math(String.raw`\mathbb{R}`),
-        ", the steps that multiply by ",
-        math(String.raw`0`),
-        " to reach ",
-        math(String.raw`(0,0)`),
-        " are computations in ",
-        math(String.raw`\mathbb{R}`),
-        ".",
-      ]),
-      paragraph([
-        "Hence the equality of the claim holds in both cases ",
-        math(String.raw`r\ne 0`),
-        " and ",
-        math(String.raw`r=0`),
-        ". Since the right-hand side does not depend on the choice of the representative, the claim holds for every representative ",
-        math(String.raw`(r,\theta)`),
-        " with ",
-        math(String.raw`\phi_{\mathrm{polar}}(z)=[(r,\theta)]_{\sim}`),
-        ".",
-      ]),
-    ],
-    conversion: {
-      status: "converted",
-      notes: [
-        "2026-11-08（Lean の通しの証明のゴールラインの確認）: 準備の第二の √0 = 0 の根拠と、それを使う r = 0 の場合の左辺・右辺の鎖の 2 行の参照を、definition_of_sqrt_r_positive から sqrt_of_real_zero_is_zero に替えた（値は不変）。",
-        "2026-11-14（Lean の通しの証明のゴールラインの確認）: r = 0 の場合の左辺・右辺の鎖の最後の行「(0,0) = 0_ℂ」は、名前だけの根拠「ℝ で 0·a = 0」に 0_ℂ = (0,0) を黙って束ねていたので、real_zero_times_is_zero を 2 箇所へ（左辺は x → cos 0・x → sin 0、右辺は x → cos(θ/2 − nπ)・x → sin(θ/2 − nπ)）当てて (0,0) へ移る行と、inclusion_rr_to_cc の 0_ℂ = ι(0) = (0,0) を右辺から左辺へ使う行の 2 行に割った（左辺 8 段・右辺 5 段になった）。式の両端は変えていない。",
-        "2026-11-14（Lean の通しの証明のゴールラインの確認）: r = 0 の場合の左辺の鎖の (0, ½·0) から (0,0) への行の名前だけの根拠「ℝ で a·0 = 0」を、足した主張 real_times_zero_is_zero（x → ½）の参照に替えた（式は不変）。",
-        "式変形を一続きにし、根拠を行末の (∵ …) へ移した。原文は Step 1 から Step 5 までの " +
-          "5 段構成で、式と式の間に日本語の説明が挟まっていた。準備（n の一意性から出る " +
-          "s_{[0,2π)}([θ]) = θ-2nπ と、√0 = 0）を冒頭にまとめ、そのうえで代表元によらないこと・" +
-          "r ≠ 0 の場合・r = 0 の場合の計算をそれぞれ一続きの鎖にした。" +
-          "段は増えており、減った段は無い（r = 0 の場合は左辺 7 段・右辺 4 段へ、" +
-          "代表元によらないことの計算は 4 段へ、それぞれ書き下した）。",
-        "原文が Step 番号で並べていた「準備」と「本体」を分けた。Step 1（n の一意性）と " +
-          "√0 = 0 は式変形ではなく準備なので冒頭へ移し、Step 2（代表元によらないこと）・" +
-          "Step 3（r ≠ 0）・Step 4（r = 0）・Step 5（結論）は、独立した中間目標なので " +
-          "そのまま順に置いた（番号は外し、条件で呼ぶ形にした）。",
-        "原文が 1 本の式に 3 つの等号を並べていた θ/2 - nπ の計算を、1 行 1 等号の 4 段へ割った。" +
-          "原文は θ = θ'+2kπ と n = n'+k をどちらの段で使ったのかが式に書かれていなかった。",
-        "主張と仮定は変えていない（r ≠ 0 の仮定を足す必要はない。r = 0 でも主張は成り立ち、" +
-          "原文もその場合を Step 4 で扱っている）。",
-        "2026-11-15（Lean の通しの証明のゴールラインの確認）: r = 0 の場合の左辺の鎖の 4 行目の根拠「0 ≤ 0 − 2·0·π < 2π と準備の第一」が、2·0 = 0・0·π = 0・0 − 0 = 0 を書かずに s_{[0,2π)}([0]) から 0 へ移っていた。" +
-          "そこで 0 − 2·0·π = 0 の 3 行の鎖（real_times_zero_is_zero（x → 2）・real_zero_times_is_zero（x → π）・ℝ で a − 0 = a）と 0 ≤ 0 < 2π（0 < 2π は pi_is_positive と順序体の正の数どうしの積）を r = 0 の場合の冒頭に置いて s_{[0,2π)}([0]) = 0 − 2·0·π を先に述べ、左辺の鎖の 4 行目をその値の代入とその計算の 2 行に割った（左辺は 9 段になった）。鎖の両端と主張は不変。" +
-          "数値検証: sagemath/check/108_sqrt_expansion_via_polar/check_02_zero_radius_rows.sage。",
-        "2026-11-15（Lean の通しの証明のゴールラインの確認）: r = 0 の場合の準備の 0 − 2·0·π = 0 の鎖の 3 行目 0 − 0 = 0 の名前だけの根拠「ℝ で a − 0 = a」を real_minus_zero_is_self（a → 0）の参照に替えた。式は不変。",
-        "2026-11-15（Lean の通しの証明のゴールラインの確認）: r = 0 の場合の冒頭の準備（0 − 2·0·π = 0 の 3 行の鎖、0 ≤ 0 < 2π、準備の第一の整数を 0 と定めて s([0]) = 0 − 2·0·π とする地の文）を、000_calculation_formulae_20_29.ts に足した主張 angle_section_integer_of_zero_is_zero・angle_section_of_zero_is_zero へ移した。左辺の鎖の s([0]) を 0 − 2·0·π に替える行とそれを 0 にする行の 2 行を、angle_section_of_zero_is_zero を引く 1 行にした。鎖の両端と主張は不変。",
-      ],
-    },
-  },
   {
     id: "calculation_formulae_claim_double_negation_in_cc",
     kind: "claim",
@@ -1397,6 +1061,78 @@ i(-\theta)_{\mathbb C}
     },
   },
   {
+    id: "calculation_formulae_claim_exp_of_negative_i_real_as_cos_minus_i_sin",
+    kind: "claim",
+    title: { tex: String.raw`\exp(-i\theta_{\mathbb C})=(\cos\theta)_{\mathbb C}-i(\sin\theta)_{\mathbb C}` },
+    labels: ["exp_of_negative_i_real_as_cos_minus_i_sin"],
+    lean: ["Ising2D.exp_neg_I_mul_real_eq_cos_sub_I_mul_sin"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`\theta\in\mathbb R`),
+        ". Here ",
+        math(String.raw`\cos,\sin`),
+        " are the cosine and sine of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        "; for ",
+        math(String.raw`r\in\mathbb R`),
+        ", ",
+        math(String.raw`r_{\mathbb C}`),
+        " is the image under ",
+        ref("inclusion_rr_to_cc"),
+        "; ",
+        math(String.raw`i`),
+        " is the imaginary unit of ",
+        ref("def_imaginary_unit"),
+        "; ",
+        math(String.raw`\exp`),
+        " is the exp of a complex number of ",
+        ref("def_scalar_exp"),
+        "; ",
+        math(String.raw`-i\theta_{\mathbb C}`),
+        " is ",
+        ref("multiply_by_minus_one"),
+        "'s ",
+        math(String.raw`-(i\theta_{\mathbb C})`),
+        "; and the difference on the right-hand side is the difference of ",
+        ref("def_complex_difference"),
+        ". Then",
+      ]),
+      displayMath(String.raw`\exp(-i\theta_{\mathbb C})=(\cos\theta)_{\mathbb C}-i(\sin\theta)_{\mathbb C}`),
+      paragraph(["holds."]),
+    ],
+    proof: [
+      displayMath(String.raw`\begin{aligned}
+\exp(-i\theta_{\mathbb C})
+&=\exp\bigl(i(-\theta)_{\mathbb C}\bigr)
+&&\bigl(\because\ \blkref{i_times_negated_real_is_negation_of_i_times}\ \text{from right to left}\bigr)\\
+&=\bigl(\cos(-\theta)\bigr)_{\mathbb C}+i\bigl(\sin(-\theta)\bigr)_{\mathbb C}
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: Euler's formula}\ (\theta\to-\theta)\bigr)\\
+&=(\cos\theta)_{\mathbb C}+i\bigl(\sin(-\theta)\bigr)_{\mathbb C}
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: parity}\ \cos(-\theta)=\cos\theta\bigr)\\
+&=(\cos\theta)_{\mathbb C}+i(-\sin\theta)_{\mathbb C}
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: parity}\ \sin(-\theta)=-\sin\theta\bigr)\\
+&=(\cos\theta)_{\mathbb C}+\bigl(-\bigl(i(\sin\theta)_{\mathbb C}\bigr)\bigr)
+&&\bigl(\because\ \blkref{i_times_negated_real_is_negation_of_i_times}\ (\theta\to\sin\theta)\bigr)\\
+&=(\cos\theta)_{\mathbb C}-i(\sin\theta)_{\mathbb C}
+&&\bigl(\because\ \blkref{def_complex_difference}\ (z\to(\cos\theta)_{\mathbb C},\ w\to i(\sin\theta)_{\mathbb C})\ \text{from right to left}\bigr)
+\end{aligned}`),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-02（全証明の SageMath 検算）: 半整数運動量の位相の主張が「euler_formula_cos_sin の証明冒頭で導いた exp(-ix) = cos x - i sin x」を根拠にしていた。証明の中の式はラベルで引けないので、euler_formula_cos_sin の主張から導く形で独立した主張にした。",
+        "2026-11-10（Lean の通しの証明）: 2 行目の根拠「ℂ の四則」は 2_ℂb = (a+b)-(a-b) を 1 行で述べていたので、一ステップ一定理により準備の二つの鎖（1_ℂ+1_ℂ = 2_ℂ の 4 行、(a+b)-(a-b) = 2_ℂb の 17 行）に割り、主鎖の 2 行目はその参照にした。主鎖のほかの行は変えていない。",
+        "2026-11-10（Lean の通しの証明）: 主鎖の 1 行目（2_C ≠ 0_C による分数）・3 行目（分配法則）・5 行目（i ≠ 0_C による分数）が複数の操作を 1 行で当てていたので、一ステップ一定理により、商の定義 def_complex_quotient（このとき足した）・乗法群の逆元・体の公理を 1 行に 1 つずつ当てる行に割った（主鎖は 22 行）。5 行目の i(2_C i)^{-1} = 2_C^{-1} は準備の第三の鎖（6 行）にした。前置きの 2_C, i ≠ 0_C に理由を書いた。",
+        "2026-11-10（Lean の通しの証明）: 準備の第一の鎖（1_ℂ+1_ℂ = 2_ℂ の 4 行）をほかの証明の準備と同じ鎖なので主張 one_plus_one_is_two_in_cc にし、ここではその参照にした。準備の鎖はこれで二つになり、(a+b)-(a-b) = 2_ℂb を第一の鎖、i(2_ℂi)^{-1} = 2_ℂ^{-1} を第二の鎖と呼ぶ。",
+        "2026-11-11（Lean の通しの証明）: 準備の第一の鎖（(a+b)-(a-b) = 2_ℂb の 17 行）を、euler_formula_cos_sin の第 2 の等式の鎖も同じ等式を要るので主張 sum_minus_difference_is_twice_second_in_cc へ移し、主鎖の 6 行目をその参照（右辺から左辺へ）にした。準備の鎖は i(2_ℂi)^{-1} = 2_ℂ^{-1} の一つになり、前置きから 0_ℂ の文を除いた。主鎖のほかの行は変えていない。準備の鎖の 4 行目と主鎖の 18 行目は積の結合律を右辺から左辺へ当てているので、根拠にその向きを書き添えた。",
+        "2026-11-11（Lean の通しの証明）: 前置きの 2_ℂ = (2,0) に、inclusion_rr_to_cc の像 (2_ℝ)_ℂ であることとその参照を書き添えた（euler_formula_cos_sin・cos_of_negated_real・sin_of_negated_real と揃えた）。",
+        "2026-11-11（Lean の通しの証明のゴールラインの確認）: 準備の鎖 i(2_ℂi)^{-1} = 2_ℂ^{-1}（6 行）を、relation_of_gamma_2_theta_tilde・periodicity_of_check_fermi の準備の第一にも同じ鎖があるので主張 i_times_inverse_of_two_i_is_inverse_of_two_in_cc へ移し、主鎖の 17 行目の根拠をその参照（右辺から左辺へ）にした。主鎖の式は変えていない。",
+        "2026-12-13: 代表の指示で実数の cos・sin を real_cos_sin_and_pi_used_without_proof の持ち込みにし、複素数の exp の性質を Euler の公式・偶奇性から代数的に導く形に組み直したので、この主張を Euler の公式（θ → −θ）と偶奇性から直接示す 6 行の鎖にした（euler_formula_cos_sin の二つの等式を逆にたどる 22 行の鎖をやめた）。euler_formula_cos_sin がこの主張を引くので、euler_formula_cos_sin の前へ移した。主張の「未整備」の断りを消し、記号の出どころを書いた。証明の前置き（2_ℂ・2_ℂ i ∈ ℂ^×）は使わなくなったので消した。",
+      ],
+    },
+  },
+  {
     id: "calculation_formulae_045_theorem_euler_formula_cos_sin",
     kind: "theorem",
     origin: { path: "_old/typst/parts/000_計算公式/044_theorem_cos_sinのEuler表示.typ", ordinal: 45 },
@@ -1404,7 +1140,17 @@ i(-\theta)_{\mathbb C}
     labels: ["euler_formula_cos_sin"],
     lean: ["Ising2D.euler_formula_cos_sin", "Ising2D.euler_cos_real_inclusion", "Ising2D.euler_sin_real_inclusion"],
     statement: [
-      paragraph(["The current sine and cosine are defined in ", ref("def_sin"), " and ", ref("def_cos"), ", and complex numbers in ", ref("definition_of_cc"), ". The exp of a complex number is defined in the chapter on the exp of matrices as the exp of a matrix with 1 row and 1 column. The extension to all real numbers and the derivation of Euler's formula used below are not yet developed in this paper."]),
+      paragraph([
+        "Here ",
+        math(String.raw`\cos,\sin`),
+        " are the cosine and sine of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        ", and ",
+        math(String.raw`\exp`),
+        " is the exp of a complex number of ",
+        ref("def_scalar_exp"),
+        ".",
+      ]),
       paragraph([math(String.raw`\forall \theta \in \mathbb{R}`)]),
       displayMath(
         String.raw`\cos\theta = \frac{\exp(i\theta) + \exp(-i\theta)}{2}`,
@@ -1477,26 +1223,6 @@ i(-\theta)_{\mathbb C}
       ]),
     ],
     proof: [
-      paragraph([
-        "As a preparation, we write down Euler's formula ",
-        math(String.raw`\exp(i\varphi) = \cos\varphi + i\sin\varphi`),
-        " in the form used with ",
-        math(String.raw`\varphi=-\theta`),
-        ".",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\exp(-i\theta)
-&=\exp\bigl(i(-\theta)_{\mathbb{C}}\bigr)
-&&\bigl(\because\ \blkref{i_times_negated_real_is_negation_of_i_times}\ \text{from right to left}\bigr)\\
-&=\cos(-\theta) + i\sin(-\theta)
-&&(\because\ \text{Euler's formula})\\
-&=\cos\theta + i\,(-\sin\theta)
-&&(\because\ \cos\ \text{is an even function and }\sin\ \text{is an odd function})\\
-&=\cos\theta + \bigl(-(i\sin\theta)\bigr)
-&&\bigl(\because\ \blkref{i_times_negated_real_is_negation_of_i_times}\ (\theta\to\sin\theta)\bigr)\\
-&=\cos\theta - i\sin\theta
-&&\bigl(\because\ \blkref{def_complex_difference}\ (z\to\cos\theta,\ w\to i\sin\theta)\ \text{from right to left}\bigr)
-\end{aligned}`),
       paragraph(["We prove the first equality."]),
       displayMath(String.raw`\begin{aligned}
 \cos\theta
@@ -1513,9 +1239,9 @@ i(-\theta)_{\mathbb C}
 &=\frac{(\cos\theta + i\sin\theta) + (\cos\theta - i\sin\theta)}{2_{\mathbb C}}
 &&\bigl(\because\ \blkref{sum_plus_difference_is_twice_first_in_cc}\ (a\to\cos\theta,\ b\to i\sin\theta)\ \text{from right to left}\bigr)\\
 &=\frac{\exp(i\theta) + (\cos\theta - i\sin\theta)}{2_{\mathbb C}}
-&&(\because\ \text{Euler's formula})\\
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: Euler's formula, from right to left}\bigr)\\
 &=\frac{\exp(i\theta) + \exp(-i\theta)}{2_{\mathbb C}}
-&&(\because\ \text{the preparation above})
+&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\ \text{from right to left}\bigr)
 \end{aligned}`),
       paragraph(["We prove the second equality."]),
       displayMath(String.raw`\begin{aligned}
@@ -1535,9 +1261,9 @@ i(-\theta)_{\mathbb C}
 &=\frac{(\cos\theta + i\sin\theta) - (\cos\theta - i\sin\theta)}{2_{\mathbb C}i}
 &&\bigl(\because\ \blkref{sum_minus_difference_is_twice_second_in_cc}\ (a\to\cos\theta,\ b\to i\sin\theta)\ \text{from right to left}\bigr)\\
 &=\frac{\exp(i\theta) - (\cos\theta - i\sin\theta)}{2_{\mathbb C}i}
-&&(\because\ \text{Euler's formula})\\
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: Euler's formula, from right to left}\bigr)\\
 &=\frac{\exp(i\theta) - \exp(-i\theta)}{2_{\mathbb C}i}
-&&(\because\ \text{the preparation above})
+&&\bigl(\because\ \blkref{exp_of_negative_i_real_as_cos_minus_i_sin}\ \text{from right to left}\bigr)
 \end{aligned}`),
     ],
     conversion: {
@@ -1560,6 +1286,7 @@ i(-\theta)_{\mathbb C}
           "第 1 の等式の鎖の「i sin θ を足して引いた」の行を主張 sum_plus_difference_is_twice_first_in_cc（a → cos θ、b → i sin θ）を右辺から左辺へ引く行にし、" +
           "第 2 の等式の鎖の「cos θ を足して引いた」の行を、積の結合律で (2_ℂ i)sin θ を 2_ℂ(i sin θ) にする行と、主張 sum_minus_difference_is_twice_second_in_cc（同じ置き換え）を右辺から左辺へ引く行の 2 行に割った。" +
           "cos の偶性・sin の奇性と Euler の公式を名前だけで引く行は、全実数上の cos・sin が未整備なので変えていない。",
+        "2026-12-13: 代表の指示で実数の cos・sin を real_cos_sin_and_pi_used_without_proof の持ち込みにしたので、主張の前置き（def_sin・def_cos の [−π/2, π/2] の上の定義と「全実数上への拡張と Euler 公式の導出は未整備」の断り）を、cos・sin・exp の出どころを書く文に替えた。証明の準備（exp(−iθ) を Euler の公式と偶奇性で cos θ − i sin θ にする鎖）を消し、その事実は exp_of_negative_i_real_as_cos_minus_i_sin（このブロックの前へ移した）を引く形にした。名前だけで引いていた「Eulerの公式」は持ち込みのブロックの Euler の公式を引く形にした。",
       ],
     },
   },
@@ -1751,414 +1478,548 @@ i\,i
     },
   },
   {
-    id: "calculation_formulae_claim_cos_of_negated_real",
+    id: "calculation_formulae_claim_complex_exp_of_natural_number_multiple_is_power",
     kind: "claim",
-    title: { tex: String.raw`(\cos(-\theta))_{\mathbb C}=(\cos\theta)_{\mathbb C}` },
-    labels: ["cos_of_negated_real"],
-    lean: ["Ising2D.real_inclusion_cos_neg"],
+    title: { tex: String.raw`\exp\bigl((\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\,z\bigr)=\exp(z)^n` },
+    labels: ["complex_exp_of_natural_number_multiple_is_power"],
     statement: [
       paragraph([
-        "Let ", math(String.raw`\theta\in\mathbb R`),
+        "Let ",
+        math(String.raw`z\in\mathbb C`),
+        " and ",
+        math(String.raw`n\in\mathbb Z_{\ge 0}`),
         ". Here ",
-        math(String.raw`\cos(-\theta),\cos\theta\in\mathbb R`),
-        " are, as in the preamble of ",
-        ref("euler_formula_cos_sin"),
-        ", values of ",
-        math(String.raw`\cos`),
-        " on all real numbers, and ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}`),
+        " is the inclusion of ",
+        ref("inclusion_zz_to_rr"),
+        "; for ",
+        math(String.raw`r\in\mathbb R`),
+        ", ",
         math(String.raw`r_{\mathbb C}`),
         " is the image under ",
         ref("inclusion_rr_to_cc"),
+        "; ",
+        math(String.raw`\exp`),
+        " is the exp of a complex number of ",
+        ref("def_scalar_exp"),
+        "; the power on the right-hand side is the power of ",
+        ref("def_power_of_complex_number"),
+        "; and the product is the product of ",
+        ref("definition_of_cc"),
         ". Then",
       ]),
-      displayMath(String.raw`(\cos(-\theta))_{\mathbb C}=(\cos\theta)_{\mathbb C}`),
-      paragraph([
-        "holds. This claim presupposes ",
-        ref("euler_formula_cos_sin"),
-        " and therefore depends on the extension of ",
-        math(String.raw`\cos,\sin`),
-        " to all real numbers (not yet developed in this paper).",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "The ",
-        math(String.raw`2`),
-        " in the denominator is, following the reading in ",
-        ref("euler_formula_cos_sin"),
-        ", ",
-        math(String.raw`2_{\mathbb C}`),
-        ". ",
-        math(String.raw`2_{\mathbb C}=(2_{\mathbb R})_{\mathbb C}=(2,0)\neq(0,0)=0_{\mathbb C}`),
-        " (",
-        ref("inclusion_rr_to_cc"),
-        "; the first component is ",
-        math(String.raw`2\neq0`),
-        "), so ",
-        math(String.raw`2_{\mathbb C}\in\mathbb C^{\times}`),
-        " (",
-        ref("def_nonzero_complex_numbers"),
-        "), and the fraction is defined as the quotient of ",
-        ref("def_complex_quotient"),
-        " (",
-        math(String.raw`w\to2_{\mathbb C}`),
-        "). Since ",
-        math(String.raw`-\theta\in\mathbb R`),
-        ", ",
-        ref("euler_formula_cos_sin"),
-        " can also be applied to ",
-        math(String.raw`-\theta`),
-        ".",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-(\cos(-\theta))_{\mathbb C}
-&= \frac{\exp\bigl(i(-\theta)_{\mathbb C}\bigr) + \exp\bigl(-(i(-\theta)_{\mathbb C})\bigr)}{2}
-&&(\because\ \blkref{euler_formula_cos_sin}\ \text{applied to}\ -\theta\ \text{})\\
-&= \frac{\exp\bigl(-(i\theta_{\mathbb C})\bigr) + \exp\bigl(-(i(-\theta)_{\mathbb C})\bigr)}{2}
-&&(\because\ \blkref{i_times_negated_real_is_negation_of_i_times})\\
-&= \frac{\exp\bigl(-(i\theta_{\mathbb C})\bigr) + \exp(i\theta_{\mathbb C})}{2}
-&&(\because\ \blkref{negation_of_i_times_negated_real_is_i_times})\\
-&= \frac{\exp(i\theta_{\mathbb C}) + \exp\bigl(-(i\theta_{\mathbb C})\bigr)}{2}
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{(commutativity of addition)})\\
-&= (\cos\theta)_{\mathbb C}
-&&(\because\ \blkref{euler_formula_cos_sin})
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-09（Lean の通しの証明）: relation_of_gamma_2_theta_tilde の準備の第一の cos(-θ) の 5 行の鎖を、i_times_negated_real_is_negation_of_i_times と同じ理由でこの主張へ移した。鎖の中身は変えていない（実数の包含の像と -(iθ) の括弧を明示した）。",
-        "2026-11-11（Lean の通しの証明）: 前置きの「体で 2_ℂ ≠ 0_ℂ なので分数は定まる」を、2_ℂ = (2_ℝ)_ℂ = (2,0) ≠ (0,0)（inclusion_rr_to_cc）の成分の比較と def_complex_quotient の商（w → 2_ℂ）の参照に替えた。鎖は変えていない。",
-      ],
-    },
-  },
-  {
-    id: "calculation_formulae_claim_sin_of_negated_real",
-    kind: "claim",
-    title: { tex: String.raw`(\sin(-\theta))_{\mathbb C}=-(\sin\theta)_{\mathbb C}` },
-    labels: ["sin_of_negated_real"],
-    lean: ["Ising2D.real_inclusion_sin_neg"],
-    statement: [
-      paragraph([
-        "Let ", math(String.raw`\theta\in\mathbb R`),
-        ". Here ",
-        math(String.raw`\sin(-\theta),\sin\theta\in\mathbb R`),
-        " are, as in the preamble of ",
-        ref("euler_formula_cos_sin"),
-        ", values of ",
-        math(String.raw`\sin`),
-        " on all real numbers, ",
-        math(String.raw`r_{\mathbb C}`),
-        " is the image under ",
-        ref("inclusion_rr_to_cc"),
-        ", and ",
-        math(String.raw`-(\sin\theta)_{\mathbb C}`),
-        " is the negation of ",
-        ref("multiply_by_minus_one"),
-        ". Then",
-      ]),
-      displayMath(String.raw`(\sin(-\theta))_{\mathbb C}=-(\sin\theta)_{\mathbb C}`),
-      paragraph([
-        "holds. This claim presupposes ",
-        ref("euler_formula_cos_sin"),
-        " and therefore depends on the extension of ",
-        math(String.raw`\cos,\sin`),
-        " to all real numbers (not yet developed in this paper).",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "The ",
-        math(String.raw`2`),
-        " in the denominator is, following the reading in ",
-        ref("euler_formula_cos_sin"),
-        ", ",
-        math(String.raw`2_{\mathbb C}`),
-        ". ",
-        math(String.raw`2_{\mathbb C}=(2_{\mathbb R})_{\mathbb C}=(2,0)\neq(0,0)=0_{\mathbb C}`),
-        " (",
-        ref("inclusion_rr_to_cc"),
-        "; the first component is ",
-        math(String.raw`2\neq0`),
-        "), and ",
-        math(String.raw`i=(0,1)\neq0_{\mathbb C}`),
-        " (",
-        ref("def_imaginary_unit"),
-        "; the second component is ",
-        math(String.raw`1\neq0`),
-        "), so ",
-        math(String.raw`2_{\mathbb C},i\in\mathbb C^{\times}`),
-        " (",
-        ref("def_nonzero_complex_numbers"),
-        "), and by the group product of ",
-        ref("multiplicative_group_of_cc"),
-        ", ",
-        math(String.raw`2_{\mathbb C}i\in\mathbb C^{\times}`),
-        ", that is, ",
-        math(String.raw`2_{\mathbb C}i\neq0_{\mathbb C}`),
-        ". Hence the fraction is defined as the quotient of ",
-        ref("def_complex_quotient"),
-        " (",
-        math(String.raw`w\to2_{\mathbb C}i`),
-        "). Since ",
-        math(String.raw`-\theta\in\mathbb R`),
-        ", ",
-        ref("euler_formula_cos_sin"),
-        " can also be applied to ",
-        math(String.raw`-\theta`),
-        ".",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-(\sin(-\theta))_{\mathbb C}
-&= \frac{\exp\bigl(i(-\theta)_{\mathbb C}\bigr) - \exp\bigl(-(i(-\theta)_{\mathbb C})\bigr)}{2i}
-&&(\because\ \blkref{euler_formula_cos_sin}\ \text{applied to}\ -\theta\ \text{})\\
-&= \frac{\exp\bigl(-(i\theta_{\mathbb C})\bigr) - \exp\bigl(-(i(-\theta)_{\mathbb C})\bigr)}{2i}
-&&(\because\ \blkref{i_times_negated_real_is_negation_of_i_times})\\
-&= \frac{\exp\bigl(-(i\theta_{\mathbb C})\bigr) - \exp(i\theta_{\mathbb C})}{2i}
-&&(\because\ \blkref{negation_of_i_times_negated_real_is_i_times})\\
-&= \frac{-\Bigl(\exp(i\theta_{\mathbb C}) - \exp\bigl(-(i\theta_{\mathbb C})\bigr)\Bigr)}{2i}
-&&\bigl(\because\ \blkref{reversed_difference_is_negation_of_difference_in_cc}\ (a \to \exp(i\theta_{\mathbb C}),\ b \to \exp(-(i\theta_{\mathbb C})))\bigr)\\
-&= \Bigl(-\Bigl(\exp(i\theta_{\mathbb C}) - \exp\bigl(-(i\theta_{\mathbb C})\bigr)\Bigr)\Bigr)(2i)^{-1}
-&&\bigl(\because\ \blkref{def_complex_quotient}\ (z\to-(\exp(i\theta_{\mathbb C}) - \exp(-(i\theta_{\mathbb C}))),\ w\to2i)\bigr)\\
-&= \Bigl((-1_{\mathbb C})\Bigl(\exp(i\theta_{\mathbb C}) - \exp\bigl(-(i\theta_{\mathbb C})\bigr)\Bigr)\Bigr)(2i)^{-1}
-&&\bigl(\because\ \blkref{multiply_by_minus_one}\ (z\to\exp(i\theta_{\mathbb C}) - \exp(-(i\theta_{\mathbb C})))\bigr)\\
-&= (-1_{\mathbb C})\Bigl(\Bigl(\exp(i\theta_{\mathbb C}) - \exp\bigl(-(i\theta_{\mathbb C})\bigr)\Bigr)(2i)^{-1}\Bigr)
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{(associativity of multiplication)}\bigr)\\
-&= -\Bigl(\Bigl(\exp(i\theta_{\mathbb C}) - \exp\bigl(-(i\theta_{\mathbb C})\bigr)\Bigr)(2i)^{-1}\Bigr)
-&&\bigl(\because\ \blkref{multiply_by_minus_one}\ (z\to(\exp(i\theta_{\mathbb C}) - \exp(-(i\theta_{\mathbb C})))(2i)^{-1})\ \text{from right to left}\bigr)\\
-&= -\frac{\exp(i\theta_{\mathbb C}) - \exp\bigl(-(i\theta_{\mathbb C})\bigr)}{2i}
-&&\bigl(\because\ \blkref{def_complex_quotient}\ (z\to\exp(i\theta_{\mathbb C}) - \exp(-(i\theta_{\mathbb C})),\ w\to2i)\ \text{from right to left}\bigr)\\
-&= -(\sin\theta)_{\mathbb C}
-&&(\because\ \blkref{euler_formula_cos_sin})
-\end{aligned}`),
-    ],
-    conversion: {
-      status: "added",
-      notes: [
-        "2026-11-09（Lean の通しの証明）: relation_of_gamma_2_theta_tilde の準備の第一の sin(-θ) の 6 行の鎖を、i_times_negated_real_is_negation_of_i_times と同じ理由でこの主張へ移した。鎖の中身は変えていない（実数の包含の像と -(iθ) の括弧を明示した）。",
-        "2026-11-11（Lean の通しの証明）: 前置きの「分数は定まる」に def_complex_quotient の商（w → 2_ℂ i）の参照を足した。鎖の 5 行目「ℂ は体なので (-x)/y = -(x/y)」を、def_complex_quotient・multiply_by_minus_one・積の結合律・multiply_by_minus_one（右辺から左辺へ）・def_complex_quotient（右辺から左辺へ）の 5 行に割った（鎖は 10 行になった）。前置きの 2_ℂ = (2,0) に inclusion_rr_to_cc の像であることを書き添えた。ほかの行は変えていない。",
-        "2026-11-11（Lean の通しの証明）: 4 行目の根拠「ℂ で b - a = -(a - b)（ℂ は体）」を主張 reversed_difference_is_negation_of_difference_in_cc（a → exp(iθ_ℂ)、b → exp(-(iθ_ℂ))）の参照に替えた。鎖の式は変えていない。",
-      ],
-    },
-  },
-  {
-    id: "calculation_formulae_claim_i_times_inverse_of_two_i_is_inverse_of_two_in_cc",
-    kind: "claim",
-    title: { tex: String.raw`i\,(2_{\mathbb C}i)^{-1}=2_{\mathbb C}^{-1}` },
-    labels: ["i_times_inverse_of_two_i_is_inverse_of_two_in_cc"],
-    lean: ["Ising2D.complex_I_mul_inv_two_mul_I", "Ising2D.complex_I_ne_zero_by_im", "Ising2D.complex_two_mul_I_ne_zero"],
-    statement: [
-      paragraph([
-        math(String.raw`i`),
-        " is the imaginary unit of ",
-        ref("def_imaginary_unit"),
-        ", and ",
-        math(String.raw`2_{\mathbb C}`),
-        " is, in the shorthand of ",
-        ref("inclusion_rr_to_cc"),
-        ", ",
-        math(String.raw`r_{\mathbb C}`),
-        " with ",
-        math(String.raw`r=2`),
-        ". ",
-        math(String.raw`2_{\mathbb C}=(2_{\mathbb R})_{\mathbb C}=(2,0)\neq(0,0)=0_{\mathbb C}`),
-        " (",
-        ref("inclusion_rr_to_cc"),
-        "; the first component is ",
-        math(String.raw`2\neq0`),
-        "), and ",
-        math(String.raw`i=(0,1)\neq0_{\mathbb C}`),
-        " (",
-        ref("def_imaginary_unit"),
-        "; the second component is ",
-        math(String.raw`1\neq0`),
-        "), so ",
-        math(String.raw`2_{\mathbb C},i\in\mathbb C^{\times}`),
-        " (",
-        ref("def_nonzero_complex_numbers"),
-        "), and by the group product of ",
-        ref("multiplicative_group_of_cc"),
-        ", ",
-        math(String.raw`2_{\mathbb C}i\in\mathbb C^{\times}`),
-        ". ",
-        math(String.raw`2_{\mathbb C}^{-1},(2_{\mathbb C}i)^{-1}\in\mathbb C`),
-        " are the inverses in ",
-        ref("multiplicative_group_of_cc"),
-        ". Then",
-      ]),
-      displayMath(String.raw`i\,(2_{\mathbb C}i)^{-1}=2_{\mathbb C}^{-1}`),
+      displayMath(String.raw`\exp\bigl((\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\,z\bigr)=\exp(z)^n`),
       paragraph(["holds."]),
     ],
     proof: [
       paragraph([
-        math(String.raw`1_{\mathbb C}`),
-        " is the multiplicative identity of ",
-        ref("complex_numbers_form_a_field"),
-        ". Starting from the left-hand side of the claim, we have",
+        "We prove this by induction on ",
+        math(String.raw`n`),
+        ". For ",
+        math(String.raw`n=0`),
+        ",",
       ]),
       displayMath(String.raw`\begin{aligned}
-i\,(2_{\mathbb C}i)^{-1}
-&=1_{\mathbb C}\bigl(i\,(2_{\mathbb C}i)^{-1}\bigr)
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{(multiplicative identity) from right to left}\bigr)\\
-&=\bigl(2_{\mathbb C}^{-1}2_{\mathbb C}\bigr)\bigl(i\,(2_{\mathbb C}i)^{-1}\bigr)
-&&\bigl(\because\ \blkref{multiplicative_group_of_cc}\ \text{(inverse)}\ (2_{\mathbb C}\in\mathbb C^{\times})\ \text{from right to left}\bigr)\\
-&=2_{\mathbb C}^{-1}\Bigl(2_{\mathbb C}\bigl(i\,(2_{\mathbb C}i)^{-1}\bigr)\Bigr)
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{(associativity of multiplication)}\bigr)\\
-&=2_{\mathbb C}^{-1}\bigl((2_{\mathbb C}i)(2_{\mathbb C}i)^{-1}\bigr)
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{(associativity of multiplication) from right to left}\bigr)\\
-&=2_{\mathbb C}^{-1}1_{\mathbb C}
-&&\bigl(\because\ \blkref{multiplicative_group_of_cc}\ \text{(inverse)}\ (2_{\mathbb C}i\in\mathbb C^{\times})\bigr)\\
-&=2_{\mathbb C}^{-1}
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{(multiplicative identity)}\bigr)
+\exp\bigl((\iota_{\mathbb Z\to\mathbb R}(0))_{\mathbb C}\,z\bigr)
+&=\exp\bigl((0_{\mathbb R})_{\mathbb C}\,z\bigr)
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr}\ \text{:}\ \iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}):=0_{\mathbb R}\bigr)\\
+&=\exp(0_{\mathbb C}\,z)
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{: the shorthand}\ 0_{\mathbb C}=(0_{\mathbb R})_{\mathbb C}\bigr)\\
+&=\exp(0_{\mathbb C})
+&&(\because\ \blkref{complex_zero_times_is_zero})\\
+&=1_{\mathbb C}
+&&(\because\ \blkref{scalar_exp_zero}\ (K\to\mathbb C))\\
+&=\exp(z)^0
+&&\bigl(\because\ \blkref{def_power_of_complex_number}\ \text{:}\ z^0:=1_{\mathbb C}\ (z\to\exp(z))\ \text{from right to left}\bigr)
 \end{aligned}`),
-      paragraph(["This completes the computation."]),
+      paragraph([
+        "Assuming the claim for ",
+        math(String.raw`n\in\mathbb Z_{\ge 0}`),
+        ", we have",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\exp\bigl((\iota_{\mathbb Z\to\mathbb R}(n+1))_{\mathbb C}\,z\bigr)
+&=\exp\bigl((\iota_{\mathbb Z\to\mathbb R}(n)+1)_{\mathbb C}\,z\bigr)
+&&(\because\ \blkref{inclusion_zz_to_rr_of_successor})\\
+&=\exp\bigl(\bigl((\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}+1_{\mathbb C}\bigr)z\bigr)
+&&\bigl(\because\ \blkref{real_inclusion_preserves_sum}\ (a\to\iota_{\mathbb Z\to\mathbb R}(n),\ b\to 1)\ \text{from right to left}\bigr)\\
+&=\exp\bigl((\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\,z+1_{\mathbb C}\,z\bigr)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: right distributivity})\\
+&=\exp\bigl((\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\,z+z\bigr)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity})\\
+&=\exp\bigl((\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\,z\bigr)\exp(z)
+&&\bigl(\because\ \blkref{scalar_exp_product}\ (K\to\mathbb C,\ x\to(\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\,z,\ y\to z)\ \text{from right to left}\bigr)\\
+&=\exp(z)^n\exp(z)
+&&(\because\ \text{the induction hypothesis})\\
+&=\exp(z)^{n+1}
+&&\bigl(\because\ \blkref{def_power_of_complex_number}\ \text{:}\ z^{m+1}:=z^m\,z\ (z\to\exp(z),\ m\to n)\ \text{from right to left}\bigr)
+\end{aligned}`),
+      paragraph([
+        "so the claim also holds for ",
+        math(String.raw`n+1`),
+        ".",
+      ]),
     ],
     conversion: {
       status: "added",
       notes: [
-        "2026-11-11（Lean の通しの証明のゴールラインの確認）: 原文（Typst）に対応ブロックは無い。同じ 6 行の鎖が exp_of_negative_i_real_as_cos_minus_i_sin の準備の鎖と、relation_of_gamma_2_theta_tilde・periodicity_of_check_fermi の準備の第一の cos + i sin の鎖の中に重複していたので、主張にして 3 か所から引くようにした（one_plus_one_is_two_in_cc・sum_minus_difference_is_twice_second_in_cc と同じ扱い）。鎖の行と根拠は exp_of_negative_i_real_as_cos_minus_i_sin の準備の鎖のまま運んだ。",
+        "2026-12-13: 代表の指示「上記のような複素数のexpの性質は代数的性質とした方が流れとして自然なイメージなのでちょっと整理し直して」で置いた。exp_sum の r^j = exp(…) の段が、根拠を書かずに exp(a)^j = exp(ja) を使っていたので、scalar_exp_zero・scalar_exp_product と冪の定義から帰納法で示す主張にした。",
+        "2026-12-13: n = 0 の鎖の ι_{ℤ→ℝ}(0) を 0_ℂ に書き換える行が inclusion_zz_to_rr と inclusion_rr_to_cc の二つの根拠を一行で使っていたので、(0_ℝ)_ℂ を経る二行に分けた。",
       ],
     },
   },
   {
-    id: "calculation_formulae_claim_exp_of_negative_i_real_as_cos_minus_i_sin",
+    id: "calculation_formulae_claim_exp_of_i_pi_is_minus_one",
     kind: "claim",
-    title: { tex: String.raw`\exp(-i\theta_{\mathbb C})=(\cos\theta)_{\mathbb C}-i(\sin\theta)_{\mathbb C}` },
-    labels: ["exp_of_negative_i_real_as_cos_minus_i_sin"],
-    lean: ["Ising2D.exp_neg_I_mul_real_eq_cos_sub_I_mul_sin"],
+    title: { tex: String.raw`\exp(i\pi_{\mathbb C})=-1_{\mathbb C}` },
+    labels: ["exp_of_i_pi_is_minus_one"],
     statement: [
       paragraph([
-        "Let ", math(String.raw`\theta\in\mathbb R`),
-        ". As in ",
-        ref("euler_formula_cos_sin"),
-        ", the real numbers ",
-        math(String.raw`\cos\theta,\sin\theta`),
-        " are read, via the inclusion of ",
-        ref("inclusion_rr_to_cc"),
-        ", as elements of ",
-        math(String.raw`\mathbb C`),
-        ", namely ",
-        math(String.raw`(\cos\theta)_{\mathbb C},(\sin\theta)_{\mathbb C}`),
-        ", and we write the expressions in ",
-        ref("euler_formula_cos_sin"),
-        ", ",
-        math(String.raw`\exp(\pm i\theta)`),
-        ", as ",
-        math(String.raw`\exp(\pm i\theta_{\mathbb C})`),
-        ". Then",
-      ]),
-      displayMath(String.raw`\exp(-i\theta_{\mathbb C})=(\cos\theta)_{\mathbb C}-i(\sin\theta)_{\mathbb C}`),
-      paragraph([
-        "holds. The functions ",
-        math(String.raw`\cos,\sin`),
-        " on all real numbers are, as in the preamble of ",
-        ref("euler_formula_cos_sin"),
-        ", not yet developed in this paper. This claim presupposes ",
-        ref("euler_formula_cos_sin"),
-        " and therefore depends on the extension of ",
-        math(String.raw`\cos,\sin`),
-        " to all real numbers (not yet developed in this paper).",
-      ]),
-    ],
-    proof: [
-      paragraph([
-        "Set ", math(String.raw`a:=\exp(i\theta_{\mathbb C})\in\mathbb C`),
+        "Here ",
+        math(String.raw`\pi`),
+        " is the pi of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        "; ",
+        math(String.raw`\pi_{\mathbb C}`),
         " and ",
-        math(String.raw`b:=\exp(-i\theta_{\mathbb C})\in\mathbb C`),
-        ". ",
-        math(String.raw`2_{\mathbb C}=(2_{\mathbb R})_{\mathbb C}=(2,0)\neq(0,0)=0_{\mathbb C}`),
-        " (",
-        ref("inclusion_rr_to_cc"),
-        "; the first component is ",
-        math(String.raw`2\neq0`),
-        "), and ",
-        math(String.raw`i=(0,1)\neq0_{\mathbb C}`),
-        " (",
-        ref("def_imaginary_unit"),
-        "; the second component is ",
-        math(String.raw`1\neq0`),
-        "), so ",
-        math(String.raw`2_{\mathbb C},i\in\mathbb C^{\times}`),
-        " (",
-        ref("def_nonzero_complex_numbers"),
-        "), and by the group product of ",
-        ref("multiplicative_group_of_cc"),
-        ", ",
-        math(String.raw`2_{\mathbb C}i\in\mathbb C^{\times}`),
-        ". Hence the inverses ",
-        math(String.raw`2_{\mathbb C}^{-1},(2_{\mathbb C}i)^{-1}\in\mathbb C`),
-        " and the quotients of ",
-        ref("def_complex_quotient"),
-        " below are defined. ",
-        math(String.raw`1_{\mathbb C},2_{\mathbb C},-1_{\mathbb C}`),
-        " are, in the shorthand of ",
+        math(String.raw`-1_{\mathbb C}`),
+        " are the abbreviation of ",
         ref("inclusion_rr_to_cc"),
         ", ",
         math(String.raw`r_{\mathbb C}`),
         " with ",
-        math(String.raw`r=1,2,-1`),
-        ".",
+        math(String.raw`r=\pi`),
+        " and ",
+        math(String.raw`r=-1`),
+        "; ",
+        math(String.raw`i`),
+        " is the imaginary unit of ",
+        ref("def_imaginary_unit"),
+        "; and ",
+        math(String.raw`\exp`),
+        " is the exp of a complex number of ",
+        ref("def_scalar_exp"),
+        ". Then",
       ]),
-      paragraph(["Starting from the left-hand side of the claim, we have"]),
+      displayMath(String.raw`\exp(i\pi_{\mathbb C})=-1_{\mathbb C}`),
+      paragraph(["holds."]),
+    ],
+    proof: [
       displayMath(String.raw`\begin{aligned}
-b
-&=1_{\mathbb C}b
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{(multiplicative identity) from right to left}\bigr)\\
-&=\bigl(2_{\mathbb C}^{-1}2_{\mathbb C}\bigr)b
-&&\bigl(\because\ \blkref{multiplicative_group_of_cc}\ \text{(inverse)}\ (2_{\mathbb C}\in\mathbb C^{\times})\ \text{from right to left}\bigr)\\
-&=2_{\mathbb C}^{-1}\bigl(2_{\mathbb C}b\bigr)
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{(associativity of multiplication)}\bigr)\\
-&=\bigl(2_{\mathbb C}b\bigr)2_{\mathbb C}^{-1}
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{(commutativity of multiplication)}\bigr)\\
-&=\frac{2_{\mathbb C}b}{2_{\mathbb C}}
-&&\bigl(\because\ \blkref{def_complex_quotient}\ (z\to2_{\mathbb C}b,\ w\to2_{\mathbb C})\ \text{from right to left}\bigr)\\
-&=\frac{(a+b)-(a-b)}{2_{\mathbb C}}
-&&\bigl(\because\ \blkref{sum_minus_difference_is_twice_second_in_cc}\ \text{from right to left}\bigr)\\
-&=\bigl((a+b)-(a-b)\bigr)2_{\mathbb C}^{-1}
-&&\bigl(\because\ \blkref{def_complex_quotient}\ (z\to(a+b)-(a-b),\ w\to2_{\mathbb C})\bigr)\\
-&=\Bigl((a+b)+\bigl(-(a-b)\bigr)\Bigr)2_{\mathbb C}^{-1}
-&&\bigl(\because\ \blkref{def_complex_difference}\ (z\to a+b,\ w\to a-b)\bigr)\\
-&=(a+b)\,2_{\mathbb C}^{-1}+\bigl(-(a-b)\bigr)2_{\mathbb C}^{-1}
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{(right distributivity)}\bigr)\\
-&=(a+b)\,2_{\mathbb C}^{-1}+\bigl((-1_{\mathbb C})(a-b)\bigr)2_{\mathbb C}^{-1}
-&&\bigl(\because\ \blkref{multiply_by_minus_one}\ (z\to a-b)\bigr)\\
-&=(a+b)\,2_{\mathbb C}^{-1}+(-1_{\mathbb C})\bigl((a-b)\,2_{\mathbb C}^{-1}\bigr)
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{(associativity of multiplication)}\bigr)\\
-&=(a+b)\,2_{\mathbb C}^{-1}+\Bigl(-\bigl((a-b)\,2_{\mathbb C}^{-1}\bigr)\Bigr)
-&&\bigl(\because\ \blkref{multiply_by_minus_one}\ (z\to(a-b)\,2_{\mathbb C}^{-1})\ \text{from right to left}\bigr)\\
-&=(a+b)\,2_{\mathbb C}^{-1}-(a-b)\,2_{\mathbb C}^{-1}
-&&\bigl(\because\ \blkref{def_complex_difference}\ (z\to(a+b)\,2_{\mathbb C}^{-1},\ w\to(a-b)\,2_{\mathbb C}^{-1})\ \text{from right to left}\bigr)\\
-&=\frac{a+b}{2_{\mathbb C}}-\frac{a-b}{2_{\mathbb C}}
-&&\bigl(\because\ \blkref{def_complex_quotient}\ \text{at 2 places from right to left}\bigr)\\
-&=(\cos\theta)_{\mathbb C}-\frac{a-b}{2_{\mathbb C}}
-&&\bigl(\because\ \blkref{euler_formula_cos_sin}\text{, first equality, from right to left}\bigr)\\
-&=(\cos\theta)_{\mathbb C}-(a-b)\,2_{\mathbb C}^{-1}
-&&\bigl(\because\ \blkref{def_complex_quotient}\ (z\to a-b,\ w\to2_{\mathbb C})\bigr)\\
-&=(\cos\theta)_{\mathbb C}-(a-b)\bigl(i\,(2_{\mathbb C}i)^{-1}\bigr)
-&&\bigl(\because\ \blkref{i_times_inverse_of_two_i_is_inverse_of_two_in_cc}\ \text{from right to left}\bigr)\\
-&=(\cos\theta)_{\mathbb C}-\bigl((a-b)\,i\bigr)(2_{\mathbb C}i)^{-1}
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{(associativity of multiplication) from right to left}\bigr)\\
-&=(\cos\theta)_{\mathbb C}-\bigl(i\,(a-b)\bigr)(2_{\mathbb C}i)^{-1}
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{(commutativity of multiplication)}\bigr)\\
-&=(\cos\theta)_{\mathbb C}-i\bigl((a-b)(2_{\mathbb C}i)^{-1}\bigr)
-&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{(associativity of multiplication)}\bigr)\\
-&=(\cos\theta)_{\mathbb C}-i\cdot\frac{a-b}{2_{\mathbb C}i}
-&&\bigl(\because\ \blkref{def_complex_quotient}\ (z\to a-b,\ w\to2_{\mathbb C}i)\ \text{from right to left}\bigr)\\
-&=(\cos\theta)_{\mathbb C}-i(\sin\theta)_{\mathbb C}
-&&\bigl(\because\ \blkref{euler_formula_cos_sin}\text{, second equality, from right to left}\bigr)
+\exp(i\pi_{\mathbb C})
+&=(\cos\pi)_{\mathbb C}+i(\sin\pi)_{\mathbb C}
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: Euler's formula}\ (\theta\to\pi)\bigr)\\
+&=-1_{\mathbb C}+i(\sin\pi)_{\mathbb C}
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: values at $0$ and $\pi$}\ \cos\pi=-1\bigr)\\
+&=-1_{\mathbb C}+i\,0_{\mathbb C}
+&&\bigl(\because\ \blkref{real_cos_sin_and_pi_used_without_proof}\ \text{: values at $0$ and $\pi$}\ \sin\pi=0\bigr)\\
+&=-1_{\mathbb C}+0_{\mathbb C}
+&&(\because\ \blkref{complex_times_zero_is_zero}\ (z\to i))\\
+&=-1_{\mathbb C}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: additive identity})
 \end{aligned}`),
-      paragraph(["This completes the computation."]),
     ],
     conversion: {
       status: "added",
       notes: [
-        "2026-11-02（全証明の SageMath 検算）: 半整数運動量の位相の主張が「euler_formula_cos_sin の証明冒頭で導いた exp(-ix) = cos x - i sin x」を根拠にしていた。証明の中の式はラベルで引けないので、euler_formula_cos_sin の主張から導く形で独立した主張にした。",
-        "2026-11-10（Lean の通しの証明）: 2 行目の根拠「ℂ の四則」は 2_ℂb = (a+b)-(a-b) を 1 行で述べていたので、一ステップ一定理により準備の二つの鎖（1_ℂ+1_ℂ = 2_ℂ の 4 行、(a+b)-(a-b) = 2_ℂb の 17 行）に割り、主鎖の 2 行目はその参照にした。主鎖のほかの行は変えていない。",
-        "2026-11-10（Lean の通しの証明）: 主鎖の 1 行目（2_C ≠ 0_C による分数）・3 行目（分配法則）・5 行目（i ≠ 0_C による分数）が複数の操作を 1 行で当てていたので、一ステップ一定理により、商の定義 def_complex_quotient（このとき足した）・乗法群の逆元・体の公理を 1 行に 1 つずつ当てる行に割った（主鎖は 22 行）。5 行目の i(2_C i)^{-1} = 2_C^{-1} は準備の第三の鎖（6 行）にした。前置きの 2_C, i ≠ 0_C に理由を書いた。",
-        "2026-11-10（Lean の通しの証明）: 準備の第一の鎖（1_ℂ+1_ℂ = 2_ℂ の 4 行）をほかの証明の準備と同じ鎖なので主張 one_plus_one_is_two_in_cc にし、ここではその参照にした。準備の鎖はこれで二つになり、(a+b)-(a-b) = 2_ℂb を第一の鎖、i(2_ℂi)^{-1} = 2_ℂ^{-1} を第二の鎖と呼ぶ。",
-        "2026-11-11（Lean の通しの証明）: 準備の第一の鎖（(a+b)-(a-b) = 2_ℂb の 17 行）を、euler_formula_cos_sin の第 2 の等式の鎖も同じ等式を要るので主張 sum_minus_difference_is_twice_second_in_cc へ移し、主鎖の 6 行目をその参照（右辺から左辺へ）にした。準備の鎖は i(2_ℂi)^{-1} = 2_ℂ^{-1} の一つになり、前置きから 0_ℂ の文を除いた。主鎖のほかの行は変えていない。準備の鎖の 4 行目と主鎖の 18 行目は積の結合律を右辺から左辺へ当てているので、根拠にその向きを書き添えた。",
-        "2026-11-11（Lean の通しの証明）: 前置きの 2_ℂ = (2,0) に、inclusion_rr_to_cc の像 (2_ℝ)_ℂ であることとその参照を書き添えた（euler_formula_cos_sin・cos_of_negated_real・sin_of_negated_real と揃えた）。",
-        "2026-11-11（Lean の通しの証明のゴールラインの確認）: 準備の鎖 i(2_ℂi)^{-1} = 2_ℂ^{-1}（6 行）を、relation_of_gamma_2_theta_tilde・periodicity_of_check_fermi の準備の第一にも同じ鎖があるので主張 i_times_inverse_of_two_i_is_inverse_of_two_in_cc へ移し、主鎖の 17 行目の根拠をその参照（右辺から左辺へ）にした。主鎖の式は変えていない。",
+        "2026-12-13: 代表の指示「上記のような複素数のexpの性質は代数的性質とした方が流れとして自然なイメージなのでちょっと整理し直して」で置いた。運動量の係数の exp(−iMθ̃_μ) = −1 を、cos・sin の周期性ではなく exp の積の公式とこの値から導けるようにするため、Euler の公式と cos π = −1・sin π = 0 から示す主張にした。",
+      ],
+    },
+  },
+  {
+    id: "calculation_formulae_claim_exp_of_i_two_pi_integer_is_one",
+    kind: "claim",
+    title: { tex: String.raw`\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\bigr)=1_{\mathbb C}` },
+    labels: ["exp_of_i_two_pi_integer_is_one"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`n\in\mathbb Z`),
+        ". Here ",
+        math(String.raw`\pi`),
+        " is the pi of ",
+        ref("real_cos_sin_and_pi_used_without_proof"),
+        "; ",
+        math(String.raw`\iota_{\mathbb Z\to\mathbb R}`),
+        " is the inclusion of ",
+        ref("inclusion_zz_to_rr"),
+        "; ",
+        math(String.raw`2`),
+        " is ",
+        ref("def_real_two"),
+        "'s ",
+        math(String.raw`2\in\mathbb R`),
+        "; ",
+        math(String.raw`2\pi\,\iota_{\mathbb Z\to\mathbb R}(n)\in\mathbb R`),
+        " is the product in ",
+        math(String.raw`\mathbb R`),
+        ", ",
+        math(String.raw`(2\cdot\pi)\cdot\iota_{\mathbb Z\to\mathbb R}(n)`),
+        "; for ",
+        math(String.raw`r\in\mathbb R`),
+        ", ",
+        math(String.raw`r_{\mathbb C}`),
+        " is the image under ",
+        ref("inclusion_rr_to_cc"),
+        "; ",
+        math(String.raw`i`),
+        " is the imaginary unit of ",
+        ref("def_imaginary_unit"),
+        "; and ",
+        math(String.raw`\exp`),
+        " is the exp of a complex number of ",
+        ref("def_scalar_exp"),
+        ". Then",
+      ]),
+      displayMath(String.raw`\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\bigr)=1_{\mathbb C}`),
+      paragraph(["holds."]),
+    ],
+    proof: [
+      paragraph([
+        "As a preparation, we show ",
+        math(String.raw`\exp\bigl(i(2\pi)_{\mathbb C}\bigr)=1_{\mathbb C}`),
+        ".",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\exp\bigl(i(2\pi)_{\mathbb C}\bigr)
+&=\exp\bigl(i(\pi+\pi)_{\mathbb C}\bigr)
+&&\bigl(\because\ \blkref{real_sum_of_two_equal_terms_is_twice}\ (a\to\pi)\ \text{from right to left}\bigr)\\
+&=\exp\bigl(i(\pi_{\mathbb C}+\pi_{\mathbb C})\bigr)
+&&\bigl(\because\ \blkref{real_inclusion_preserves_sum}\ (a\to\pi,\ b\to\pi)\ \text{from right to left}\bigr)\\
+&=\exp(i\pi_{\mathbb C}+i\pi_{\mathbb C})
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: distributivity})\\
+&=\exp(i\pi_{\mathbb C})\exp(i\pi_{\mathbb C})
+&&\bigl(\because\ \blkref{scalar_exp_product}\ (K\to\mathbb C,\ x\to i\pi_{\mathbb C},\ y\to i\pi_{\mathbb C})\ \text{from right to left}\bigr)\\
+&=(-1_{\mathbb C})(-1_{\mathbb C})
+&&(\because\ \blkref{exp_of_i_pi_is_minus_one}\ \text{applied at 2 places})\\
+&=1_{\mathbb C}
+&&(\because\ \blkref{minus_one_times_minus_one_is_one_in_cc})
+\end{aligned}`),
+      paragraph([
+        "First we prove the case ",
+        math(String.raw`n\in\mathbb Z_{\ge 0}`),
+        " by induction on ",
+        math(String.raw`n`),
+        ". For ",
+        math(String.raw`n=0`),
+        ",",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(0))_{\mathbb C}\bigr)
+&=\exp\bigl(i(2\pi\cdot 0)_{\mathbb C}\bigr)
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr}\ \text{:}\ \iota_{\mathbb Z\to\mathbb R}(0_{\mathbb Z}):=0_{\mathbb R}\bigr)\\
+&=\exp\bigl(i(0)_{\mathbb C}\bigr)
+&&(\because\ \blkref{real_times_zero_is_zero}\ (x\to 2\pi))\\
+&=\exp(i\,0_{\mathbb C})
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{: the shorthand}\ 0_{\mathbb C}=(0)_{\mathbb C}\bigr)\\
+&=\exp(0_{\mathbb C})
+&&(\because\ \blkref{complex_times_zero_is_zero}\ (z\to i))\\
+&=1_{\mathbb C}
+&&(\because\ \blkref{scalar_exp_zero}\ (K\to\mathbb C))
+\end{aligned}`),
+      paragraph([
+        "Assuming the claim for ",
+        math(String.raw`n\in\mathbb Z_{\ge 0}`),
+        ", we have",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n+1))_{\mathbb C}\bigr)
+&=\exp\bigl(i\bigl(2\pi\,(\iota_{\mathbb Z\to\mathbb R}(n)+1)\bigr)_{\mathbb C}\bigr)
+&&(\because\ \blkref{inclusion_zz_to_rr_of_successor})\\
+&=\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n)+2\pi\cdot 1)_{\mathbb C}\bigr)
+&&\bigl(\because\ \mathbb{R}\ \text{: distributivity (}\blkref{set_and_algebra_notation}\text{)}\bigr)\\
+&=\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n)+2\pi)_{\mathbb C}\bigr)
+&&\bigl(\because\ 1\ \text{is the multiplicative identity of}\ \mathbb{R}\ \text{in the form}\ x\cdot 1 = x\ (x \to 2\pi)\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)\\
+&=\exp\bigl(i\bigl((2\pi\,\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}+(2\pi)_{\mathbb C}\bigr)\bigr)
+&&\bigl(\because\ \blkref{real_inclusion_preserves_sum}\ (a\to 2\pi\,\iota_{\mathbb Z\to\mathbb R}(n),\ b\to 2\pi)\ \text{from right to left}\bigr)\\
+&=\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}+i(2\pi)_{\mathbb C}\bigr)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: distributivity})\\
+&=\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\bigr)\exp\bigl(i(2\pi)_{\mathbb C}\bigr)
+&&\bigl(\because\ \blkref{scalar_exp_product}\ (K\to\mathbb C,\ x\to i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C},\ y\to i(2\pi)_{\mathbb C})\ \text{from right to left}\bigr)\\
+&=1_{\mathbb C}\exp\bigl(i(2\pi)_{\mathbb C}\bigr)
+&&(\because\ \text{the induction hypothesis})\\
+&=1_{\mathbb C}\,1_{\mathbb C}
+&&(\because\ \text{the preparation above})\\
+&=1_{\mathbb C}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity})
+\end{aligned}`),
+      paragraph([
+        "so the claim also holds for ",
+        math(String.raw`n+1`),
+        ".",
+      ]),
+      paragraph([
+        "Next we prove the case ",
+        math(String.raw`n<0`),
+        ". Take ",
+        math(String.raw`n=-m`),
+        " with ",
+        math(String.raw`m\in\mathbb Z_{\ge 1}`),
+        ", and set ",
+        math(String.raw`u:=i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\in\mathbb C`),
+        " and ",
+        math(String.raw`v:=i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(m))_{\mathbb C}\in\mathbb C`),
+        ". Since ",
+        math(String.raw`m\in\mathbb Z_{\ge 0}`),
+        ", the case shown above gives ",
+        math(String.raw`\exp(v)=1_{\mathbb C}`),
+        ". Moreover,",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+u+v
+&=i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}+i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(m))_{\mathbb C}
+&&(\because\ u,\ v\ \text{by definition})\\
+&=i\bigl((2\pi\,\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}+(2\pi\,\iota_{\mathbb Z\to\mathbb R}(m))_{\mathbb C}\bigr)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: distributivity, from right to left})\\
+&=i\bigl(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n)+2\pi\,\iota_{\mathbb Z\to\mathbb R}(m)\bigr)_{\mathbb C}
+&&\bigl(\because\ \blkref{real_inclusion_preserves_sum}\ (a\to 2\pi\,\iota_{\mathbb Z\to\mathbb R}(n),\ b\to 2\pi\,\iota_{\mathbb Z\to\mathbb R}(m))\bigr)\\
+&=i\bigl(2\pi\,(\iota_{\mathbb Z\to\mathbb R}(n)+\iota_{\mathbb Z\to\mathbb R}(m))\bigr)_{\mathbb C}
+&&\bigl(\because\ \mathbb{R}\ \text{: distributivity (}\blkref{set_and_algebra_notation}\text{), from right to left}\bigr)\\
+&=i\bigl(2\pi\,(-\iota_{\mathbb Z\to\mathbb R}(m)+\iota_{\mathbb Z\to\mathbb R}(m))\bigr)_{\mathbb C}
+&&\bigl(\because\ n=-m\ \text{and}\ \blkref{inclusion_zz_to_rr}\ \text{:}\ \iota_{\mathbb Z\to\mathbb R}(-m):=-\iota_{\mathbb Z\to\mathbb R}(m)\bigr)\\
+&=i(2\pi\cdot 0)_{\mathbb C}
+&&\bigl(\because\ \mathbb{R}\ \text{: additive inverse}\ (-x)+x=0\ (x\to\iota_{\mathbb Z\to\mathbb R}(m))\ \text{(}\blkref{set_and_algebra_notation}\text{)}\bigr)\\
+&=i(0)_{\mathbb C}
+&&(\because\ \blkref{real_times_zero_is_zero}\ (x\to 2\pi))\\
+&=i\,0_{\mathbb C}
+&&\bigl(\because\ \blkref{inclusion_rr_to_cc}\ \text{: the shorthand}\ 0_{\mathbb C}=(0)_{\mathbb C}\bigr)\\
+&=0_{\mathbb C}
+&&(\because\ \blkref{complex_times_zero_is_zero}\ (z\to i))
+\end{aligned}`),
+      paragraph(["holds. Using these,"]),
+      displayMath(String.raw`\begin{aligned}
+\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\bigr)
+&=\exp(u)
+&&(\because\ u\ \text{by definition})\\
+&=\exp(u)\,1_{\mathbb C}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity, from right to left})\\
+&=\exp(u)\exp(v)
+&&(\because\ \text{the above}\ \exp(v)=1_{\mathbb C}\ \text{from right to left})\\
+&=\exp(u+v)
+&&\bigl(\because\ \blkref{scalar_exp_product}\ (K\to\mathbb C,\ x\to u,\ y\to v)\bigr)\\
+&=\exp(0_{\mathbb C})
+&&(\because\ \text{the chain above})\\
+&=1_{\mathbb C}
+&&(\because\ \blkref{scalar_exp_zero}\ (K\to\mathbb C))
+\end{aligned}`),
+      paragraph([
+        "holds. Since each element of ",
+        math(String.raw`\mathbb Z`),
+        " either lies in ",
+        math(String.raw`\mathbb Z_{\ge 0}`),
+        " or satisfies ",
+        math(String.raw`n<0`),
+        ", the claim holds for all ",
+        math(String.raw`n\in\mathbb Z`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 代表の指示「上記のような複素数のexpの性質は代数的性質とした方が流れとして自然なイメージなのでちょっと整理し直して」で置いた。exp(2πin) = 1 を、cos・sin の周期性ではなく、exp(iπ) = −1 と exp の積の公式 scalar_exp_product から示す主張にした。n ≥ 0 は n についての帰納法、n < 0 は exp(u)exp(v) = exp(u+v) = exp(0) で n ≥ 0 の場合へ帰着させた。",
+        "2026-12-13: n = 0 の鎖と n < 0 の u + v の鎖で、real_times_zero_is_zero と (0)_ℂ = 0_ℂ（inclusion_rr_to_cc）を一行で使っていた行を、(0)_ℂ を経る二行に分けた。",
+      ],
+    },
+  },
+  {
+    id: "calculation_formulae_claim_finite_geometric_sum_in_cc",
+    kind: "claim",
+    title: { tex: String.raw`\sum_{j=1}^{n}r^j=\frac{r\,(1_{\mathbb C}-r^n)}{1_{\mathbb C}-r}` },
+    labels: ["finite_geometric_sum_in_cc"],
+    statement: [
+      paragraph([
+        "Let ",
+        math(String.raw`r\in\mathbb C`),
+        " with ",
+        math(String.raw`r\neq 1_{\mathbb C}`),
+        ", and let ",
+        math(String.raw`n\in\mathbb Z_{\ge 1}`),
+        ". Here ",
+        math(String.raw`1_{\mathbb C}=(1,0)`),
+        " and ",
+        math(String.raw`0_{\mathbb C}=(0,0)`),
+        " are the images under ",
+        ref("inclusion_rr_to_cc"),
+        " of ",
+        math(String.raw`1,0\in\mathbb R`),
+        "; the powers ",
+        math(String.raw`r^j`),
+        " and ",
+        math(String.raw`r^n`),
+        " are powers of ",
+        ref("def_power_of_complex_number"),
+        "; the sum on the left-hand side is the finite sum of ",
+        ref("def_finite_sum_of_complex_numbers"),
+        "; the difference is the difference of ",
+        ref("def_complex_difference"),
+        "; and the product is the product of ",
+        ref("definition_of_cc"),
+        ". Then ",
+        math(String.raw`1_{\mathbb C}-r\in\mathbb C^{\times}`),
+        " (",
+        ref("def_nonzero_complex_numbers"),
+        "), and",
+      ]),
+      displayMath(String.raw`\sum_{j=1}^{n}r^j=\frac{r\,(1_{\mathbb C}-r^n)}{1_{\mathbb C}-r}`),
+      paragraph([
+        "holds. The right-hand side is the quotient of ",
+        ref("def_complex_quotient"),
+        " (",
+        math(String.raw`z\to r\,(1_{\mathbb C}-r^n)`),
+        ", ",
+        math(String.raw`w\to 1_{\mathbb C}-r`),
+        ").",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "First we show ",
+        math(String.raw`1_{\mathbb C}-r\in\mathbb C^{\times}`),
+        ". Suppose ",
+        math(String.raw`1_{\mathbb C}-r=0_{\mathbb C}`),
+        "; then",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+r
+&=0_{\mathbb C}+r
+&&(\because\ \blkref{complex_zero_plus_is_original}\ (z\to r)\ \text{from right to left})\\
+&=(1_{\mathbb C}-r)+r
+&&(\because\ \text{assumption}\ 1_{\mathbb C}-r=0_{\mathbb C})\\
+&=\bigl(1_{\mathbb C}+(-r)\bigr)+r
+&&\bigl(\because\ \blkref{def_complex_difference}\ (z\to 1_{\mathbb C},\ w\to r)\bigr)\\
+&=1_{\mathbb C}+\bigl((-r)+r\bigr)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of addition})\\
+&=1_{\mathbb C}+0_{\mathbb C}
+&&(\because\ \blkref{negation_plus_self_is_zero_in_cc}\ (x\to r))\\
+&=1_{\mathbb C}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: additive identity})
+\end{aligned}`),
+      paragraph([
+        "which contradicts ",
+        math(String.raw`r\neq 1_{\mathbb C}`),
+        ". Hence ",
+        math(String.raw`1_{\mathbb C}-r\neq 0_{\mathbb C}=(0,0)`),
+        " (",
+        ref("inclusion_rr_to_cc"),
+        "), and by ",
+        ref("def_nonzero_complex_numbers"),
+        ", ",
+        math(String.raw`1_{\mathbb C}-r\in\mathbb C^{\times}`),
+        ". In particular, the inverse in ",
+        ref("multiplicative_group_of_cc"),
+        ", ",
+        math(String.raw`(1_{\mathbb C}-r)^{-1}`),
+        ", and the quotient on the right-hand side of the claim are defined.",
+      ]),
+      paragraph([
+        "Next we note ",
+        math(String.raw`r^1=r`),
+        ".",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+r^1
+&=r^0\,r
+&&\bigl(\because\ \blkref{def_power_of_complex_number}\ \text{:}\ z^{m+1}:=z^m\,z\ (z\to r,\ m\to 0)\bigr)\\
+&=1_{\mathbb C}\,r
+&&\bigl(\because\ \blkref{def_power_of_complex_number}\ \text{:}\ z^0:=1_{\mathbb C}\ (z\to r)\bigr)\\
+&=r
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity})
+\end{aligned}`),
+      paragraph([
+        "We prove the equality of the claim by induction on ",
+        math(String.raw`n`),
+        ". For ",
+        math(String.raw`n=1`),
+        ",",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{j=1}^{1}r^j
+&=r^1
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ \text{:}\ \textstyle\sum_{j=1}^{1}z_j:=z_1\ (z_j\to r^j)\bigr)\\
+&=r
+&&(\because\ \text{the above}\ r^1=r)\\
+&=r\,1_{\mathbb C}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity, from right to left})\\
+&=r\bigl((1_{\mathbb C}-r)(1_{\mathbb C}-r)^{-1}\bigr)
+&&\bigl(\because\ \blkref{multiplicative_group_of_cc}\ \text{: inverse}\ (1_{\mathbb C}-r\in\mathbb C^{\times})\ \text{from right to left}\bigr)\\
+&=\bigl(r\,(1_{\mathbb C}-r)\bigr)(1_{\mathbb C}-r)^{-1}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of multiplication, from right to left})\\
+&=\bigl(r\,(1_{\mathbb C}-r^1)\bigr)(1_{\mathbb C}-r)^{-1}
+&&(\because\ \text{the above}\ r^1=r\ \text{applied inside}\ 1_{\mathbb C}-r\ \text{to its}\ r\ \text{, from right to left})\\
+&=\frac{r\,(1_{\mathbb C}-r^1)}{1_{\mathbb C}-r}
+&&\bigl(\because\ \blkref{def_complex_quotient}\ (z\to r\,(1_{\mathbb C}-r^1),\ w\to 1_{\mathbb C}-r)\ \text{from right to left}\bigr)
+\end{aligned}`),
+      paragraph([
+        "holds. Assume the equality of the claim for ",
+        math(String.raw`n\in\mathbb Z_{\ge 1}`),
+        ". First we simplify the numerator.",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+r\,(1_{\mathbb C}-r^n)+r^{n+1}(1_{\mathbb C}-r)
+&=r\bigl(1_{\mathbb C}+(-r^n)\bigr)+r^{n+1}\bigl(1_{\mathbb C}+(-r)\bigr)
+&&\bigl(\because\ \blkref{def_complex_difference}\ \text{applied at 2 places}\bigr)\\
+&=\bigl(r\,1_{\mathbb C}+r(-r^n)\bigr)+\bigl(r^{n+1}1_{\mathbb C}+r^{n+1}(-r)\bigr)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: distributivity, applied at 2 places})\\
+&=\bigl(r+r(-r^n)\bigr)+\bigl(r^{n+1}+r^{n+1}(-r)\bigr)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity, applied at 2 places})\\
+&=\bigl(r+(-(r\,r^n))\bigr)+\bigl(r^{n+1}+(-(r^{n+1}r))\bigr)
+&&(\because\ \blkref{complex_times_negation_is_negation_of_product_in_cc}\ \text{applied at 2 places})\\
+&=\bigl(r+(-(r^n\,r))\bigr)+\bigl(r^{n+1}+(-(r^{n+1}r))\bigr)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: commutativity of multiplication})\\
+&=\bigl(r+(-r^{n+1})\bigr)+\bigl(r^{n+1}+(-(r^{n+1}r))\bigr)
+&&\bigl(\because\ \blkref{def_power_of_complex_number}\ \text{:}\ z^{m+1}:=z^m\,z\ (z\to r,\ m\to n)\ \text{from right to left}\bigr)\\
+&=r+\Bigl((-r^{n+1})+\bigl(r^{n+1}+(-(r^{n+1}r))\bigr)\Bigr)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of addition})\\
+&=r+\Bigl(\bigl((-r^{n+1})+r^{n+1}\bigr)+(-(r^{n+1}r))\Bigr)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of addition, from right to left})\\
+&=r+\bigl(0_{\mathbb C}+(-(r^{n+1}r))\bigr)
+&&(\because\ \blkref{negation_plus_self_is_zero_in_cc}\ (x\to r^{n+1}))\\
+&=r+(-(r^{n+1}r))
+&&(\because\ \blkref{complex_zero_plus_is_original}\ (z\to-(r^{n+1}r)))\\
+&=r+(-(r\,r^{n+1}))
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: commutativity of multiplication})\\
+&=r\,1_{\mathbb C}+(-(r\,r^{n+1}))
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity, from right to left})\\
+&=r\,1_{\mathbb C}+r(-r^{n+1})
+&&\bigl(\because\ \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z\to r,\ w\to r^{n+1})\ \text{from right to left}\bigr)\\
+&=r\bigl(1_{\mathbb C}+(-r^{n+1})\bigr)
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: distributivity, from right to left})\\
+&=r\,(1_{\mathbb C}-r^{n+1})
+&&\bigl(\because\ \blkref{def_complex_difference}\ (z\to 1_{\mathbb C},\ w\to r^{n+1})\ \text{from right to left}\bigr)
+\end{aligned}`),
+      paragraph(["Using this,"]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{j=1}^{n+1}r^j
+&=\Bigl(\sum_{j=1}^{n}r^j\Bigr)+r^{n+1}
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ (z_j\to r^j,\ m\to n)\bigr)\\
+&=\frac{r\,(1_{\mathbb C}-r^n)}{1_{\mathbb C}-r}+r^{n+1}
+&&(\because\ \text{the induction hypothesis})\\
+&=\bigl(r\,(1_{\mathbb C}-r^n)\bigr)(1_{\mathbb C}-r)^{-1}+r^{n+1}
+&&\bigl(\because\ \blkref{def_complex_quotient}\ (z\to r\,(1_{\mathbb C}-r^n),\ w\to 1_{\mathbb C}-r)\bigr)\\
+&=\bigl(r\,(1_{\mathbb C}-r^n)\bigr)(1_{\mathbb C}-r)^{-1}+r^{n+1}1_{\mathbb C}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity, from right to left})\\
+&=\bigl(r\,(1_{\mathbb C}-r^n)\bigr)(1_{\mathbb C}-r)^{-1}+r^{n+1}\bigl((1_{\mathbb C}-r)(1_{\mathbb C}-r)^{-1}\bigr)
+&&\bigl(\because\ \blkref{multiplicative_group_of_cc}\ \text{: inverse}\ (1_{\mathbb C}-r\in\mathbb C^{\times})\ \text{from right to left}\bigr)\\
+&=\bigl(r\,(1_{\mathbb C}-r^n)\bigr)(1_{\mathbb C}-r)^{-1}+\bigl(r^{n+1}(1_{\mathbb C}-r)\bigr)(1_{\mathbb C}-r)^{-1}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of multiplication, from right to left})\\
+&=\bigl(r\,(1_{\mathbb C}-r^n)+r^{n+1}(1_{\mathbb C}-r)\bigr)(1_{\mathbb C}-r)^{-1}
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: right distributivity, from right to left})\\
+&=\bigl(r\,(1_{\mathbb C}-r^{n+1})\bigr)(1_{\mathbb C}-r)^{-1}
+&&(\because\ \text{the simplification of the numerator above})\\
+&=\frac{r\,(1_{\mathbb C}-r^{n+1})}{1_{\mathbb C}-r}
+&&\bigl(\because\ \blkref{def_complex_quotient}\ (z\to r\,(1_{\mathbb C}-r^{n+1}),\ w\to 1_{\mathbb C}-r)\ \text{from right to left}\bigr)
+\end{aligned}`),
+      paragraph([
+        "so the claim also holds for ",
+        math(String.raw`n+1`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-12-13: 代表の指示「上記のような複素数のexpの性質は代数的性質とした方が流れとして自然なイメージなのでちょっと整理し直して」で置いた。exp_sum の (b) が「等比数列の和の公式（r ≠ 1）」を根拠のブロック無しに使っていたので、ℂ の有限和・冪・商の定義と体の公理から帰納法で示す主張にした。商が定まるための 1_ℂ − r ∈ ℂ^× も主張に含め、証明の最初に示した。",
       ],
     },
   },
