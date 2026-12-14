@@ -16,7 +16,7 @@
 (2) の `ab = (-|a|^2)_ℂ` は (2) の形式化 `gamma2_mul_gamma2_neg_eq_neg_absSq`（Step 1 の det の鎖は人手どおりこれを代入し、
 実数の符号反転と冪の像を `-(r_ℂ)^2` へ書き換える 6 段を踏む）、その `-(r_ℂ)^2` の形の言い換え
 `gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq` は必要十分版からの導出で引く、
-`abs_basic_properties` の `a ā = r^2` は `gamma2_mul_conj_eq_absGamma2_sq` である。
+`complex_conjugate_times_self` の `ā a = (|a|^2)_ℂ` は `gamma2_mul_conj_eq_absGamma2_sq` と成分の鎖で用いる。
 
 各箇条の［］内は、同じ段の必要十分版（`Ising2D.NecSuf.` を省く）である。
 
@@ -73,6 +73,7 @@
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateTimesSelf
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealTwo
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRelationGamma2TildeAllParts
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGamma1Gamma2OfThetaTilde
@@ -86,11 +87,13 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimColumnMatrixTimesDiagonalMatrix
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimSumPlusAndMinusDifferenceInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfComplexNumberIsProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
@@ -128,10 +131,14 @@ theorem lambdaMinusR_ofReal :
 
 /-! ## 固有ベクトル（人手証明 `eigenvector_of_A_theta_tilde` Step 1・Step 2） -/
 
-/-- `abs_basic_properties` の `a ā = |a|^2`（`a := γ_2(θ)`、`r := |a|`）。 -/
+/-- `complex_conjugate_times_self` に積の可換律を当てた `a ā = |a|^2`（`a := γ_2(θ)`）。 -/
 theorem gamma2_mul_conj_eq_absGamma2_sq :
     gamma2 K θ * star (gamma2 K θ) = ((absGamma2 K θ : ℝ) : ℂ) ^ 2 := by
-  rw [← starRingEnd_apply, Complex.mul_conj, ← Complex.ofReal_pow, absGamma2_sq]
+  calc
+    gamma2 K θ * star (gamma2 K θ)
+        = star (gamma2 K θ) * gamma2 K θ := complex_numbers_form_a_field_mul_comm _ _
+    _ = ((‖gamma2 K θ‖ ^ 2 : ℝ) : ℂ) := complex_conjugate_times_self _
+    _ = ((absGamma2 K θ : ℝ) : ℂ) ^ 2 := by rw [Complex.norm_def, Complex.ofReal_pow]; rfl
 
 /-- `relation_of_gamma_2_theta_tilde` (2) を `ab = -r^2` の形で書いたもの。 -/
 theorem gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq :
@@ -402,7 +409,7 @@ theorem AMat_mulVec_eigen_pos (M : ℕ) (μ : ℤ) :
   set b := gamma2 K (-thetaTilde M μ) with hb₀
   set r : ℂ := ((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ)
   have hb : b = -star a := gamma2_neg_thetaTilde_eq K M μ
-  have haa : a * star a = r ^ 2 := gamma2_mul_conj_eq_absGamma2_sq K (thetaTilde M μ)
+  have hr_norm : ‖a‖ = absGamma2 K (thetaTilde M μ) := by rw [ha, Complex.norm_def]; rfl
   rw [lambdaPlusR_ofReal]
   ext i
   fin_cases i
@@ -411,8 +418,16 @@ theorem AMat_mulVec_eigen_pos (M : ℕ) (μ : ℤ) :
         = g₁ * (-r) + a * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
           rw [AMat_thetaTilde_eq K M μ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
-      _ = -(g₁ * r) + a * (-star a) := by rw [hb, mul_neg]           -- `b = -ā`
-      _ = -(g₁ * r) - r ^ 2 := by rw [mul_neg, haa, ← sub_eq_add_neg]          -- `a ā = r^2`
+      _ = g₁ * (-r) + a * (-star a) := by rw [hb]  -- `relation_of_gamma_2_theta_tilde` (1)
+      _ = -(g₁ * r) + a * (-star a) := by rw [mul_neg_eq_neg_mul_complex]
+      _ = -(g₁ * r) + -(a * star a) := by rw [mul_neg_eq_neg_mul_complex]
+      _ = -(g₁ * r) + -(star a * a) := by rw [complex_numbers_form_a_field_mul_comm a (star a)]
+      _ = -(g₁ * r) + -(((‖a‖ ^ 2 : ℝ) : ℂ)) := by rw [complex_conjugate_times_self a]
+      _ = -(g₁ * r) + -(((absGamma2 K (thetaTilde M μ)) ^ 2 : ℝ) : ℂ) := by rw [hr_norm]
+      _ = -(g₁ * r) + -(((absGamma2 K (thetaTilde M μ)) * absGamma2 K (thetaTilde M μ) : ℝ) : ℂ) := by
+            rw [square_of_real_number_is_product]
+      _ = -(g₁ * r) + -(r * r) := by rw [← real_inclusion_mul]
+      _ = -(g₁ * r) - r * r := by rw [← sub_eq_add_neg]
       _ = (g₁ + r) * (-r) := by ring                                          -- 分配律
       _ = ((g₁ + r) • ![-r, b]) 0 := by simp                                   -- `(v_+)_1 = -r`
   · -- 第 2 成分（`b = -ā` を使わない）
@@ -435,7 +450,7 @@ theorem AMat_mulVec_eigen_neg (M : ℕ) (μ : ℤ) :
   set b := gamma2 K (-thetaTilde M μ) with hb₀
   set r : ℂ := ((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ)
   have hb : b = -star a := gamma2_neg_thetaTilde_eq K M μ
-  have haa : a * star a = r ^ 2 := gamma2_mul_conj_eq_absGamma2_sq K (thetaTilde M μ)
+  have hr_norm : ‖a‖ = absGamma2 K (thetaTilde M μ) := by rw [ha, Complex.norm_def]; rfl
   rw [lambdaMinusR_ofReal]
   ext i
   fin_cases i
@@ -445,7 +460,14 @@ theorem AMat_mulVec_eigen_neg (M : ℕ) (μ : ℤ) :
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
           rw [AMat_thetaTilde_eq K M μ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
       _ = g₁ * r + a * (-star a) := by rw [hb]                      -- `b = -ā`
-      _ = g₁ * r - r ^ 2 := by rw [mul_neg, haa, ← sub_eq_add_neg]             -- `a ā = r^2`
+      _ = g₁ * r + -(a * star a) := by rw [mul_neg_eq_neg_mul_complex]
+      _ = g₁ * r + -(star a * a) := by rw [complex_numbers_form_a_field_mul_comm a (star a)]
+      _ = g₁ * r + -(((‖a‖ ^ 2 : ℝ) : ℂ)) := by rw [complex_conjugate_times_self a]
+      _ = g₁ * r + -(((absGamma2 K (thetaTilde M μ)) ^ 2 : ℝ) : ℂ) := by rw [hr_norm]
+      _ = g₁ * r + -(((absGamma2 K (thetaTilde M μ)) * absGamma2 K (thetaTilde M μ) : ℝ) : ℂ) := by
+            rw [square_of_real_number_is_product]
+      _ = g₁ * r + -(r * r) := by rw [← real_inclusion_mul]
+      _ = g₁ * r - r * r := by rw [← sub_eq_add_neg]
       _ = (g₁ - r) * r := by ring                                             -- 分配律
       _ = ((g₁ - r) • ![r, b]) 0 := by simp                                    -- `(v_-)_1 = +r`
   · -- 第 2 成分（`b = -ā` を使わない）
@@ -459,31 +481,17 @@ theorem AMat_mulVec_eigen_neg (M : ℕ) (μ : ℤ) :
       _ = (g₁ - r) * b := by rw [add_comm, ← sub_eq_add_neg]       -- ℂ の加法の交換律（`g_1 + (-r) = g_1 - r`）
       _ = ((g₁ - r) • ![r, b]) 1 := by simp                        -- `λ_- = g_1 - r`、`(v_-)_2 = b`
 
-/- `a = γ₂(θ̃) ≠ 0` と `b = γ₂(-θ̃) = -conj(a)` から `b ≠ 0` を得る。 -/
-private theorem gamma2_neg_ne_zero_of_gamma2_ne_zero (P : IsingParam) (M : ℕ) (μ : ℤ)
-    (ha : gamma2 P.const (thetaTilde M μ) ≠ 0) :
-    gamma2 P.const (-thetaTilde M μ) ≠ 0 := by
-  intro hb
-  have hrel := gamma2_neg_thetaTilde_eq P.const M μ
-  rw [hb] at hrel
-  have hstar : star (gamma2 P.const (thetaTilde M μ)) = 0 := by
-    simpa using hrel.symm
-  apply ha
-  simpa using congrArg star hstar
-
 /-- **人手証明 Step 2**: `b ≠ 0` より `v_{+,μ} = (-r, b) ≠ 0`。 -/
 theorem eigenvector_pos_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     ![-((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ), gamma2 P.const (-thetaTilde M μ)] ≠ 0 := by
   intro h
-  exact gamma2_neg_ne_zero_of_gamma2_ne_zero P M μ
-    (gamma2_thetaTilde_ne_zero P hM μ) (by simpa using congrFun h 1)
+  exact gamma2_neg_thetaTilde_ne_zero P hM μ (by simpa using congrFun h 1)
 
 /-- **人手証明 Step 2**: `b ≠ 0` より `v_{-,μ} = (+r, b) ≠ 0`。 -/
 theorem eigenvector_neg_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     ![((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ), gamma2 P.const (-thetaTilde M μ)] ≠ 0 := by
   intro h
-  exact gamma2_neg_ne_zero_of_gamma2_ne_zero P M μ
-    (gamma2_thetaTilde_ne_zero P hM μ) (by simpa using congrFun h 1)
+  exact gamma2_neg_thetaTilde_ne_zero P hM μ (by simpa using congrFun h 1)
 
 /-- **人手証明 Step 2**: `c` 倍しても固有ベクトルである（`v_{+,μ}` の側）。 -/
 theorem AMat_mulVec_smul_eigen_pos (M : ℕ) (μ : ℤ) (c : ℂ) :
@@ -559,7 +567,7 @@ theorem checkU_ne_zero {M : ℕ} (hM : M ≠ 0) : (2 : ℂ) * sqrtM M ≠ 0 :=
 theorem checkD_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     (2 : ℂ) * sqrtM M * gamma2 P.const (-thetaTilde M μ) ≠ 0 :=
   mul_ne_zero (checkU_ne_zero hM)
-    (gamma2_neg_ne_zero_of_gamma2_ne_zero P M μ (gamma2_thetaTilde_ne_zero P hM μ))
+    (gamma2_neg_thetaTilde_ne_zero P hM μ)
 
 /-- **人手証明 Step 1**: `c = 1_ℂ/d = 1_ℂ d^{-1} = d^{-1}`（3 行）。仮定 `hdne` は同じ Step 1 の `d ∈ ℂ^×`（`checkD_ne_zero`）である。 -/
 theorem checkC_eq_inv (K : IsingConst) (M : ℕ) (μ : ℤ)
@@ -744,7 +752,7 @@ theorem checkM_ne_zero {M : ℕ} (hM : M ≠ 0) : (M : ℂ) ≠ 0 := by
 theorem checkW_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     2 * (M : ℂ) * gamma2 P.const (-thetaTilde M μ) ≠ 0 :=
   mul_ne_zero (mul_ne_zero complex_two_ne_zero_by_re (checkM_ne_zero hM))
-    (gamma2_neg_ne_zero_of_gamma2_ne_zero P M μ (gamma2_thetaTilde_ne_zero P hM μ))
+    (gamma2_neg_thetaTilde_ne_zero P hM μ)
 
 /-- **人手証明 Step 3 の前置き (c)**: `1_ℂ + 1_ℂ = 2_ℂ`（4 行）。 -/
 theorem one_add_one_eq_two_complex : (1 : ℂ) + 1 = 2 := by
