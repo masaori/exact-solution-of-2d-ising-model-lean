@@ -12,7 +12,7 @@
   （`μ ∈ 𝓜̂°`）と `hatPsiDag_zero_mode`・`hatPsi_zero_mode`（`μ = M_col`）に、段落「この定義は意味をもつ」の
   `r > 0` を `hatFermi_r_pos`、分母が `ℂ^×` に属することを `hatFermi_two_sqrt_ne_zero`・`hatFermi_two_sqrt_mul_b_ne_zero` に立てる。
 * `aGeneralPmat` の第 2 行は `c γ_2(-θ)`（`c = 1/(2√M_col γ_2(-θ))`）の形で持つので、本文の `1/(2√M_col)` との一致には
-  `γ_2(-θ_μ) ≠ 0_ℂ`（`relation_of_gamma_2_nonzero_general_theta` の最後の成分）を使う。
+  `γ_2(-θ_μ) ≠ 0_ℂ`（`relation_of_gamma_2_nonzero_general_theta` (2)）を使う。
 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimDiagonalizationPDGeneralTheta
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimZeroModeSignedDiagonalization
@@ -91,12 +91,12 @@ theorem hatPmat_diagonalizes_zero_mode (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
 /-! ## `def_hat_fermi` の「この定義は意味をもつ」と係数の式 -/
 
 /-- 本文 `def_hat_fermi` の「この定義は意味をもつ」: `μ ∈ 𝓜̂°` で `r = |γ_2(θ_μ)| > 0`
-（`relation_of_gamma_2_nonzero_general_theta` (4)、`θ → θ_μ`）。 -/
+（`relation_of_gamma_2_nonzero_general_theta` (1)、`θ → θ_μ`）。 -/
 theorem hatFermi_r_pos (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ}
     (hμ : IntegerMomentumNonzeroIndex M μ) :
     0 < absGamma2 P.const (thetaInteger M μ) :=
   (relation_of_gamma_2_nonzero_general_theta P (thetaInteger M μ)
-    (hatPmat_diagonalizes_of_nonzero P hM hμ).1).2.2.2.1
+    (hatPmat_diagonalizes_of_nonzero P hM hμ).1).1
 
 /-- 本文 `def_hat_fermi` の「この定義は意味をもつ」: 分母 `2√M_col = 2_ℂ (√M_col)_ℂ ∈ ℂ^×`。 -/
 theorem hatFermi_two_sqrt_ne_zero {M : ℕ} (hM : 2 ≤ M) :
@@ -110,7 +110,7 @@ theorem hatFermi_two_sqrt_mul_b_ne_zero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M
     ((2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ)) * gamma2 P.const (-thetaInteger M μ) ≠ 0 :=
   mul_ne_zero (hatFermi_two_sqrt_ne_zero hM)
     (relation_of_gamma_2_nonzero_general_theta P (thetaInteger M μ)
-      (hatPmat_diagonalizes_of_nonzero P hM hμ).1).2.2.2.2.2
+      (hatPmat_diagonalizes_of_nonzero P hM hμ).1).2
 
 /-- `aGeneralPmat` の成分を本文の `P_A(θ_μ)` の分数で読む（`μ ∈ 𝓜̂°`）。 -/
 theorem hatPmat_entries_of_nonzero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ}

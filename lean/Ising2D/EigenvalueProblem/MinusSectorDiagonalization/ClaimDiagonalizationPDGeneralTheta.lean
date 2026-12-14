@@ -43,7 +43,7 @@ private theorem aGeneralD_ne_zero (P : IsingParam) {M : ℤ} (hM : 2 ≤ M) (θ 
     (hγ : gamma2 P.const θ ≠ 0) :
     (2 : ℂ) * sqrtMInt M * gamma2 P.const (-θ) ≠ 0 :=
   multiplicative_group_of_cc_chain_mul_ne_zero _ _ (aGeneralU_ne_zero hM)
-    (relation_of_gamma_2_nonzero_general_theta P θ hγ).2.2.2.2.2
+    (relation_of_gamma_2_nonzero_general_theta P θ hγ).2
 
 private theorem aGeneralC_mul (K : IsingConst) (M : ℤ) (θ : ℝ) (x : ℂ)
     (hd : 2 * sqrtMInt M * gamma2 K (-θ) ≠ 0) :
@@ -149,7 +149,7 @@ private theorem aGeneralW_ne_zero (P : IsingParam) {M : ℤ} (hM : 2 ≤ M)
       (sqrtMInt_ne_zero hM) (sqrtMInt_ne_zero hM)
   exact multiplicative_group_of_cc_chain_mul_ne_zero _ _
     (multiplicative_group_of_cc_chain_mul_ne_zero _ _ complex_two_ne_zero_by_re hm)
-    (relation_of_gamma_2_nonzero_general_theta P θ hγ).2.2.2.2.2
+    (relation_of_gamma_2_nonzero_general_theta P θ hγ).2
 
 private theorem aGeneral_one_add_one_eq_two_complex : (1 : ℂ) + 1 = 2 := by
   calc (1 : ℂ) + 1
@@ -268,7 +268,7 @@ private theorem aGeneralPmat_det_formula (P : IsingParam) {M : ℤ} (hM : 2 ≤ 
 private theorem aGeneralPmat_det_ne_zero (P : IsingParam) {M : ℤ} (hM : 2 ≤ M)
     (θ : ℝ) (hγ : gamma2 P.const θ ≠ 0) :
     (aGeneralPmat P.const M θ).det ≠ 0 := by
-  have hr := (relation_of_gamma_2_nonzero_general_theta P θ hγ).2.2.2.1
+  have hr := (relation_of_gamma_2_nonzero_general_theta P θ hγ).1
   have hρ : ((absGamma2 P.const θ : ℝ) : ℂ) ≠ 0 := by
     intro h
     have hre := congrArg Complex.re h

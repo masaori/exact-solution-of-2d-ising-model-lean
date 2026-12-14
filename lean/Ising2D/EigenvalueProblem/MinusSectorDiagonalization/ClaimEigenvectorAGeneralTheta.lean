@@ -106,7 +106,7 @@ theorem eigenvector_of_A_general_theta (P : IsingParam) (θ : ℝ)
     IsEigenvector (AMat P.const θ) ((lambdaMinusR P.const θ : ℝ) : ℂ)
       (c • ![((absGamma2 P.const θ : ℝ) : ℂ), gamma2 P.const (-θ)]) := by
   have hb : gamma2 P.const (-θ) ≠ 0 :=
-    (relation_of_gamma_2_nonzero_general_theta P θ hγ).2.2.2.2.2
+    (relation_of_gamma_2_nonzero_general_theta P θ hγ).2
   have hvplus : ![-((absGamma2 P.const θ : ℝ) : ℂ), gamma2 P.const (-θ)] ≠ 0 := by
     intro h
     exact hb (by simpa using congrFun h 1)
