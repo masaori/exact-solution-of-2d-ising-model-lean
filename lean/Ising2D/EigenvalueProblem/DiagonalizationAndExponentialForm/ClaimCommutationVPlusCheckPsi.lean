@@ -43,6 +43,11 @@ import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndCon
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrixFromNecSuf
 
 namespace Ising2D
 
@@ -77,8 +82,8 @@ end RowVector
 /-! ## 人手 proof の準備 1・準備 2（`R = Mat(2,ℂ)^{⊗M}` の元の組） -/
 
 /-- **人手 proof の準備 2（結合律）**: `((X_1, X_2)G)H = (X_1, X_2)(GH)`。人手の第 `l` 成分の鎖と 1 段ずつ対応する。
-`finite_sum_of_scalar_multiples`・`finite_sum_of_scalar_multiples_of_one_matrix` の行は `TensorPow M` に当てられる具体版が無く、
-mathlib の `Finset.smul_sum`・`Finset.sum_smul` で表す。積の可換律は主張 `complex_numbers_form_a_field` から取り出した `complex_numbers_form_a_field_mul_comm`。 -/
+有限和の二つのスカラー倍の行は、`TensorPow M` の具体版を引く。積の可換律は主張
+`complex_numbers_form_a_field` から取り出した `complex_numbers_form_a_field_mul_comm`。 -/
 theorem rowMul_rowMul (p : TensorPow M × TensorPow M) (G H : Matrix (Fin 2) (Fin 2) ℂ) :
     rowMul (rowMul p G) H = rowMul p (G * H) := by
   -- 人手の組の第 `l` 成分 `pr_l`（人手の `l = 1, 2` は Lean の `l : Fin 2` の `0, 1`）
@@ -93,13 +98,19 @@ theorem rowMul_rowMul (p : TensorPow M × TensorPow M) (G H : Matrix (Fin 2) (Fi
         = ∑ k, H k l • rowPr (rowMul p G) k := rowPr_rowMul _ _ _          -- 準備 1
       _ = ∑ k, H k l • ∑ i, G i k • rowPr p i := by simp_rw [rowPr_rowMul] -- 準備 1 を `k = 1, 2` の 2 か所へ
       _ = ∑ k, ∑ i, H k l • (G i k • rowPr p i) := by
-          simp_rw [Finset.smul_sum]                -- `finite_sum_of_scalar_multiples` を右辺から左辺へ、2 か所
+          refine Finset.sum_congr rfl fun k _ => ?_
+          exact (finite_sum_smul_tensorPow (H k l) 1
+            (fun i : Fin 2 => G i k • rowPr p i)).symm
+                                                        -- `finite_sum_of_scalar_multiples` を右辺から左辺へ、2 か所
       _ = ∑ k, ∑ i, (H k l * G i k) • rowPr p i := by
           simp_rw [scalar_multiple_is_associative_tensorPow]  -- `scalar_multiple_is_associative` を 4 か所へ
       _ = ∑ i, ∑ k, (H k l * G i k) • rowPr p i :=
           finite_double_sum_of_matrices_interchange _  -- `finite_double_sum_of_matrices_interchange`
       _ = ∑ i, (∑ k, H k l * G i k) • rowPr p i := by
-          simp_rw [Finset.sum_smul]                -- `finite_sum_of_scalar_multiples_of_one_matrix` を 2 か所へ
+          refine Finset.sum_congr rfl fun i _ => ?_
+          exact (finite_sum_smul_one_tensorPow 1
+            (fun k : Fin 2 => H k l * G i k) (rowPr p i))
+                                                        -- `finite_sum_of_scalar_multiples_of_one_matrix` を 2 か所へ
       _ = ∑ i, (∑ k, G i k * H k l) • rowPr p i := by
           refine Finset.sum_congr rfl fun i _ => ?_
           congr 1
@@ -177,14 +188,28 @@ theorem rowApply_checkPsi_row (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : �
         rw [← AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv P hM μ] -- `A = P̌ Ď P̌^{-1}`
     _ = rowMul (checkZ M μ, checkY M μ) (checkPmat P.const M μ * checkDmat P.const M μ) := by
         rw [mat_mult_associative (checkPmat P.const M μ * checkDmat P.const M μ),
-          Matrix.nonsing_inv_mul _ hdet, Matrix.mul_one]                -- `mat_mult_associative`（`m, n, p, q → 2`）と `P̌^{-1} P̌ = I`
+          Matrix.nonsing_inv_mul _ hdet, mul_identity_matrix]         -- `mat_mult_associative`、`P̌^{-1} P̌ = I`、右単位元
     _ = rowMul (rowMul (checkZ M μ, checkY M μ) (checkPmat P.const M μ)) (checkDmat P.const M μ) :=
         (rowMul_rowMul _ _ _).symm                                      -- 準備 2（結合律）
     _ = rowMul (checkPsiDag P.const M μ, checkPsi P.const M μ) (checkDmat P.const M μ) := by
         rw [hrow]                                                       -- `ψ̌_μ, ψ̌_μ^†` の定義
+    _ = (((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsiDag P.const M μ
+          + (0 : ℂ) • checkPsi P.const M μ,
+         (0 : ℂ) • checkPsiDag P.const M μ
+          + ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsi P.const M μ) := rfl
+                                                        -- 対角行列の成分と行ベクトル積の定義
+    _ = (((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsiDag P.const M μ + 0,
+         0 + ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsi P.const M μ) := by
+        rw [zero_smul_tensorPow, zero_smul_tensorPow]
+                                                        -- `zero_scalar_multiple_is_zero_matrix` を 2 か所へ
+    _ = (((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsiDag P.const M μ,
+         0 + ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsi P.const M μ) := by
+        rw [matrix_add_zero_matrix_tensorPow]
+                                                        -- `matrix_plus_zero_matrix`
     _ = (((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsiDag P.const M μ,
          ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsi P.const M μ) := by
-        simp [rowMul, checkDmat]                                        -- `Ď_μ` は対角行列
+        rw [zero_matrix_add_matrix_tensorPow]
+                                                        -- `zero_matrix_plus_matrix`
 
 /-! ## 第 1 列・第 2 列を比べ、`λ_{±,μ} = e^{±γ(θ̃_μ)}` を代入する -/
 
