@@ -42,6 +42,7 @@ import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimTensorP
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixMultiplicationContinuityInRightFactor
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimTensorPowScalarSequenceTimesMatrixConverges
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixAndComplexSequenceConvergence
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfRealArgument
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpIsLimitOfPartialSums
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
@@ -554,8 +555,8 @@ set_option backward.isDefEq.respectTransparency false in
 具体版が使う Frobenius ノルムへ `Matrix.frobenius_norm_def` で読み替える）・`complex_sequence_tendsto_iff`（ℂ）を通す。
 具体版の結論（Frobenius ノルムの形）を `Tendsto … (𝓝 A)` へ戻す向きは、mathlib の `tendsto_iff_norm_sub_tendsto_zero` を
 Frobenius ノルムのまま使う（どちらも人手の行ではない。収束の定義の読み替え）。
-`limUnder` の値を極限の値に置き換える段（`Filter.Tendsto.limUnder_eq`）は、人手の `matrix_norm_triangle_inequality` (4)
-（極限の一意性。`lim` が一意に定まる極限を表すこと）に当たる。(4) の Lean の具体版は無く、mathlib の `Filter.Tendsto.limUnder_eq` で閉じる。
+`limUnder` は収束先の表記として `Filter.Tendsto.limUnder_eq` で読み替え、二つの収束先が一致することには
+`matrix_norm_triangle_inequality` (4) の具体版 `matrix_limit_unique` を使う。
 - 1 行目: `partialExpSum_tendsto`（`def_exp` と `matrix_exp_series_converges` (1)）。
 - 2 行目: `matrix_multiplication_continuity`（`n → 2^{M_col}`。Lean は `TensorPow M` の具体版 `mul_right_tendsto_tensorPow`）。
 - 3 行目: 部分和の鎖 `partialExpSum_mul_Qproj` を各 `K` へ。
@@ -588,6 +589,15 @@ theorem Vprime_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
       (𝓝 (Complex.exp G • Q)) :=
     tendsto_iff_norm_sub_tendsto_zero.2
       (smul_tendsto_tensorPow _ _ Q ((complex_sequence_tendsto_iff _ _).1 ((complex_exp_partial_sum_tendsto G).1)))
+  have hsame (K : ℕ) : F.partialExpSum g K * Q =
+      (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q := by
+    rw [F.partialExpSum_mul_Qproj g T K]
+    congr 1
+    exact Finset.sum_congr rfl fun k _ => by rw [mul_comm, mul_one_div]
+  have hunique : F.Vprime g * Q = Complex.exp G • Q :=
+    matrix_limit_unique (fun K => F.partialExpSum g K * Q) _ _
+      (tendsto_iff_norm_sub_tendsto_zero.1 hEQ)
+      ((tendsto_iff_norm_sub_tendsto_zero.1 hcQ).congr fun K => by rw [hsame K])
   calc F.Vprime g * Q
       = (limUnder atTop (fun K => F.partialExpSum g K)) * Q := by rw [hE.limUnder_eq]
                                                         -- `V̌' = exp(X̌)` は部分和 `E_K` の極限（`def_exp`、`matrix_exp_series_converges` (1)）
@@ -603,7 +613,12 @@ theorem Vprime_mul_Qproj (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
           congr 1; funext K; congr 1
           exact Finset.sum_congr rfl fun k _ => by rw [mul_comm, mul_one_div]
                                                         -- `(1/k!) z = z (1/k!) =: z/k!` を各項へ
-    _ = Complex.exp G • Q := hcQ.limUnder_eq
+    _ = Complex.exp G • Q := by
+          calc (limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q))
+              = limUnder atTop (fun K => F.partialExpSum g K * Q) := by
+                  congr 1; funext K; exact (hsame K).symm
+            _ = F.Vprime g * Q := hEQ.limUnder_eq
+            _ = Complex.exp G • Q := hunique
                                                         -- `scalar_exp_is_limit_of_partial_sums`（`x → ǧ(ε)_ℂ`）の極限を仮定に置いた
                                                         -- `scalar_sequence_times_matrix_converges` と `matrix_norm_triangle_inequality` (4)
     _ = ((Real.exp (F.gval g T) : ℝ) : ℂ) • Q := by rw [← complex_exp_of_real_argument]
@@ -647,6 +662,15 @@ theorem Qproj_mul_Vprime (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
       (𝓝 (Complex.exp G • Q)) :=
     tendsto_iff_norm_sub_tendsto_zero.2
       (smul_tendsto_tensorPow _ _ Q ((complex_sequence_tendsto_iff _ _).1 ((complex_exp_partial_sum_tendsto G).1)))
+  have hsame (K : ℕ) : Q * F.partialExpSum g K =
+      (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q := by
+    rw [F.Qproj_mul_partialExpSum g T K]
+    congr 1
+    exact Finset.sum_congr rfl fun k _ => by rw [mul_comm, mul_one_div]
+  have hunique : Q * F.Vprime g = Complex.exp G • Q :=
+    matrix_limit_unique (fun K => Q * F.partialExpSum g K) _ _
+      (tendsto_iff_norm_sub_tendsto_zero.1 hQE)
+      ((tendsto_iff_norm_sub_tendsto_zero.1 hcQ).congr fun K => by rw [hsame K])
   calc Q * F.Vprime g
       = Q * (limUnder atTop (fun K => F.partialExpSum g K)) := by rw [hE.limUnder_eq]
                                                         -- `V̌' = exp(X̌)` は部分和 `E_K` の極限（Step 3 の級数表示）
@@ -662,7 +686,12 @@ theorem Qproj_mul_Vprime (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
           congr 1; funext K; congr 1
           exact Finset.sum_congr rfl fun k _ => by rw [mul_comm, mul_one_div]
                                                         -- `(1/k!) z = z (1/k!) =: z/k!` を各項へ
-    _ = Complex.exp G • Q := hcQ.limUnder_eq
+    _ = Complex.exp G • Q := by
+          calc (limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q))
+              = limUnder atTop (fun K => Q * F.partialExpSum g K) := by
+                  congr 1; funext K; exact (hsame K).symm
+            _ = Q * F.Vprime g := hQE.limUnder_eq
+            _ = Complex.exp G • Q := hunique
                                                         -- `scalar_exp_is_limit_of_partial_sums` の極限を仮定に置いた
                                                         -- `scalar_sequence_times_matrix_converges` と `matrix_norm_triangle_inequality` (4)
     _ = ((Real.exp (F.gval g T) : ℝ) : ℂ) • Q := by rw [← complex_exp_of_real_argument]

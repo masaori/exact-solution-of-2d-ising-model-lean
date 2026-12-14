@@ -4107,6 +4107,28 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
         math(String.raw`\sum_{\mu=1}^{M_{\mathrm{col}}}`),
         " である。以下の鎖で、和の各項へ同じ主張を同時に適用する行は「各項へ」と書く。",
       ]),
+      paragraph([
+        math(String.raw`\epsilon_\mu=0`),
+        " の場合、",
+        ref("check_joint_eigenspace_decomposition"),
+        " (3) の ",
+        math(String.raw`\check n_\mu\check Q_\epsilon=O`),
+        " を ",
+        ref("zero_scalar_multiple_is_zero_matrix"),
+        " で ",
+        math(String.raw`\check n_\mu\check Q_\epsilon=0_{\mathbb C}\check Q_\epsilon`),
+        " と書く。",
+        math(String.raw`\epsilon_\mu=1`),
+        " の場合の ",
+        math(String.raw`1-\tfrac12=\tfrac12`),
+        " は ",
+        ref("real_one_minus_half_is_half"),
+        " による。したがっていずれの場合も ",
+        math(String.raw`\epsilon_\mu-\tfrac12=h(\epsilon_\mu)`),
+        " である（",
+        ref("def_half_sign_of_binary_value"),
+        "）。",
+      ]),
       displayMath(
         String.raw`\begin{aligned}
 \check{X}\check{Q}_\epsilon
