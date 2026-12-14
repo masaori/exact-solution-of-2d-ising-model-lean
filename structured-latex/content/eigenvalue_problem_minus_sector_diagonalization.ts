@@ -2104,7 +2104,7 @@ X^{k+1}P
     kind: "claim",
     title: { tex: String.raw`\theta_{M_{\mathrm{col}}} = 2\pi\text{ と零モードの位相}` },
     labels: ["integer_momentum_special_values"],
-    lean: ["Ising2D.integerMomentum_theta_zero_mode", "Ising2D.integerMomentum_theta_pi_mode", "Ising2D.integerMomentum_zero_mode_negative_phase", "Ising2D.integerMomentum_zero_mode_positive_phase"],
+    lean: ["Ising2D.integerMomentum_theta_zero_mode", "Ising2D.integerMomentum_zero_mode_negative_phase", "Ising2D.integerMomentum_zero_mode_positive_phase"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),

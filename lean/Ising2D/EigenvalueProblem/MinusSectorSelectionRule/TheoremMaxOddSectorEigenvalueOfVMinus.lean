@@ -150,12 +150,12 @@ theorem hatGval_eq_sum_fin (T : Finset (HatIdx M)) :
   exact (Fintype.sum_bijective hatIdxOfFin ⟨hatIdxOfFin_injective, hatIdxOfFin_surjective⟩ _ _ (fun _ => rfl)).symm
                                                         -- 和の添字 `μ ∈ 𝓜̂` を `μ = 1,…,M_col` と読む（`def_hat_index_set`）
 
-/-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の準備: `ĝ`（`eigenvalues_of_hat_Vprime`）と `Λ̂_δ`（`eigenvalues_of_V_minus`）の定義より、
+/-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の準備: `ĝ`（`eigenvalues_of_hat_Vprime`）と `Λ̂_δ`（`def_hat_Lambda_epsilon`）の定義より、
 全ての `δ ∈ {0,1}^{𝓜̂}` で `Λ̂_δ = P exp(ĝ(δ))`（`P := (2 sinh 2K_2)^{M_col/2}`）。 -/
 theorem minusLambda_eq_prefactor_mul_exp_gval (K2 : ℝ) (T : Finset (HatIdx M)) :
     F.minusLambda K2 T = (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) * Real.exp (F.gval T) := by
-  rw [F.minusLambda_eq_explicit_sum K2 T]               -- `eigenvalues_of_V_minus` の `Λ̂_δ` の定義
   rw [F.hatGval_eq_sum_fin T]                           -- `eigenvalues_of_hat_Vprime` の `ĝ` の定義
+  rfl                                                     -- `def_hat_Lambda_epsilon` の `Λ̂_δ` の定義
 
 /-- **本文 `max_odd_sector_eigenvalue_of_V_minus`** の準備: `s_2 = sinh 2K_2`（`def_indexed_hyperbolic_abbreviations`（`i → 2`））と
 `def_second_transfer_matrix_prefactor` より `P := (2 sinh 2K_2)^{M_col/2} ∈ ℝ_{>0}`。 -/

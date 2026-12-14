@@ -5,6 +5,10 @@
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimV1RestrictionToOddEigenspace
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimMinusProjectorCommutesWithVMinus
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.PhysicalSymTransferBridge
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionOfOneHalfIsInverseOfTwo
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
 
 namespace Ising2D
 
@@ -23,9 +27,11 @@ theorem symmetrized_transfer_matrix_on_minus_sector (r : ℕ) (K1 : ℝ)
     ∑ m : Fin (r + 2), sigmaZ m * sigmaZ (nextSite m)
   have hreal : (((K1 / 2 : ℝ) : ℂ)) =
       ((1 / 2 : ℝ) : ℂ) * (K1 : ℂ) := by
-    rw [← Complex.ofReal_mul]
-    congr 1
-    ring
+    calc
+      (((K1 / 2 : ℝ) : ℂ)) = (((1 / 2 : ℝ) * K1 : ℝ) : ℂ) := by
+        congr 1
+        ring
+      _ = ((1 / 2 : ℝ) : ℂ) * (K1 : ℂ) := (real_inclusion_mul _ _).symm
   have hBf : ∀ f : Conf (r + 2) → ℂ,
       f ∈ oddEigenvectors (r + 2) (by omega) → B *ᵥ f = C *ᵥ f := by
     intro f hf
@@ -40,11 +46,13 @@ theorem symmetrized_transfer_matrix_on_minus_sector (r : ℕ) (K1 : ℝ)
       _ = (matExp ((Complex.I * (((1 / 2 : ℝ) : ℂ) * (K1 : ℂ))) •
           H1minus (r + 2))) *ᵥ f := by rw [hreal]
       _ = (matExp (((Complex.I * ((1 / 2 : ℝ) : ℂ)) * (K1 : ℂ)) •
-          H1minus (r + 2))) *ᵥ f := by rw [mul_assoc]
+          H1minus (r + 2))) *ᵥ f := by rw [complex_numbers_form_a_field_mul_assoc]
       _ = (matExp (((Complex.I * (2 : ℂ)⁻¹) * (K1 : ℂ)) •
-          H1minus (r + 2))) *ᵥ f := by norm_num
+          H1minus (r + 2))) *ᵥ f := by
+        rw [real_inclusion_half_eq_inv_two]
+        norm_num
       _ = (matExp (((Complex.I / 2) * (K1 : ℂ)) • H1minus (r + 2))) *ᵥ f := by
-        rw [div_eq_mul_inv]
+        rw [complex_div_eq_mul_inv Complex.I 2 (by norm_num : (2 : ℂ) ≠ 0)]
       _ = V1minusHalf (r + 2) K1 *ᵥ f := rfl
       _ = C *ᵥ f := rfl
   have hBP : B * P = C * P := by

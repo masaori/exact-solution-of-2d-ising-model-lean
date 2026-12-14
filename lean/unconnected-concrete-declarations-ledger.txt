@@ -34,7 +34,6 @@ Ising2D.gamma2_neg_thetaTilde_add_int_mul
 Ising2D.gamma2_thetaTilde_add_int_mul
 Ising2D.integerHatZ_integerHatY_generate_algebra
 Ising2D.integerMomentum_self_conjugate_iff
-Ising2D.integerMomentum_theta_pi_mode
 Ising2D.integer_conjugate_exponent_real
 Ising2D.integer_conjugate_neg_I_neg
 Ising2D.integer_conjugate_phase

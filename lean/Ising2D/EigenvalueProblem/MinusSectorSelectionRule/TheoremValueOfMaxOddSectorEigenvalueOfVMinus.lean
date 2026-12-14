@@ -64,13 +64,13 @@ namespace HatFermiSetup
 
 variable {r : ℕ} (F : HatFermiSetup (r + 2))
 
-/-- **本文 `value_of_max_odd_sector_eigenvalue_of_V_minus`** の準備: `ĝ`（`eigenvalues_of_hat_Vprime`）と `Λ̂_δ`（`eigenvalues_of_V_minus`）の定義より
+/-- **本文 `value_of_max_odd_sector_eigenvalue_of_V_minus`** の準備: `ĝ`（`eigenvalues_of_hat_Vprime`）と `Λ̂_δ`（`def_hat_Lambda_epsilon`）の定義より
 `Λ̂_{ε°} = P exp(ĝ(ε°))`（`P := (2 sinh 2K_2)^{M_col/2}`）。 -/
 theorem minusLambda_hatOddSectorMaxWord_eq_prefactor_mul_exp_gval :
     F.minusLambda F.P.K2 (hatOddSectorMaxWord (r + 2))
       = (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) * Real.exp (F.gval (hatOddSectorMaxWord (r + 2))) := by
-  rw [F.minusLambda_eq_explicit_sum F.P.K2 _]           -- `eigenvalues_of_V_minus` の `Λ̂_δ` の定義（`δ → ε°`）
   rw [F.hatGval_eq_sum_fin _]                           -- `eigenvalues_of_hat_Vprime` の `ĝ` の定義（`ε → ε°`）
+  rfl                                                     -- `def_hat_Lambda_epsilon` の `Λ̂_δ` の定義
 
 /-- **本文 `value_of_max_odd_sector_eigenvalue_of_V_minus`** の Step 1: `ĝ(ε°) = ½S° − ½e(0)`（13 行の鎖）。 -/
 theorem gval_hatOddSectorMaxWord_eq :

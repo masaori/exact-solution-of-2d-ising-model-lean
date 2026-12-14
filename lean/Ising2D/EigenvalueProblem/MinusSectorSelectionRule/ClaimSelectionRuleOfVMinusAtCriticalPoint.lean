@@ -10,7 +10,7 @@
 人手の `Λ̂_ε`（`eigenvalues_of_V_minus`）は `minusLambda K2 T`、`η̂_ε`（`epsilon_eigenvalue_on_hat_Q`）は `eta T`、
 `im Q̂_ε` は `{y | ∃ x, y = Q̂_ε x}`、`𝓕^{(−)}`（`def_odd_eigenvectors_of_epsilon`）は `oddEigenvectors`、`e(0)`（`def_zero_mode_energy`）は
 `zeroModeEnergy P` である。前置きの `K_1, K_2 ∈ ℝ_{>0}` は `IsingParam` が、`M_col ≥ 2` は `HatFermiSetup` が持つ。
-人手の和 `Σ_{μ=1}^{M_col}` の添字 `μ` は写像の像 `hatIdxOfFin j`（`j : Fin M`）であり、`minusLambda_eq_explicit_sum` がこの形で `Λ̂_ε` を述べる。
+人手の和 `Σ_{μ=1}^{M_col}` の添字 `μ` は写像の像 `hatIdxOfFin j`（`j : Fin M`）であり、`minusLambda` の定義がこの形で `Λ̂_ε` を述べる。
 (3) の「ちょうど一方が成り立つ」は `Xor`、(4) の「`ε'` と第 `M_col` 成分だけが違うか `ε'` 自身」は
 「`M_col` 以外の全ての `μ` で `ε''_μ = ε'_μ`」である。
 
@@ -161,13 +161,13 @@ theorem minusLambda_insert_zeroIdx_eq (h0 : zeroModeEnergy F.P = 0) (K2 : ℝ) {
       = (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) *
           Real.exp (∑ j : Fin M, hatEpsilon F.P M (hatIdxOfFin j).1 *
             ((if hatIdxOfFin j ∈ insert F.zeroIdx T then (1 : ℝ) else 0) - 1 / 2)) :=
-          F.minusLambda_eq_explicit_sum K2 _           -- `eigenvalues_of_V_minus` の `Λ̂_δ` と `g` の置き方（`δ → ε^♯`）
+          rfl                                               -- `def_hat_Lambda_epsilon` の `Λ̂_δ` と `g` の置き方（`δ → ε^♯`）
     _ = (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) *
           Real.exp (∑ j : Fin M, hatEpsilon F.P M (hatIdxOfFin j).1 *
             ((if hatIdxOfFin j ∈ T then (1 : ℝ) else 0) - 1 / 2)) := by
           rw [F.explicit_sum_insert_zeroIdx_eq h0 hT]  -- 直前の鎖
-    _ = F.minusLambda K2 T := (F.minusLambda_eq_explicit_sum K2 T).symm
-                                                        -- `eigenvalues_of_V_minus` の `Λ̂_δ` と `g` の置き方（`δ → ε`）を右辺から左辺へ
+    _ = F.minusLambda K2 T := rfl
+                                                        -- `def_hat_Lambda_epsilon` の `Λ̂_δ` と `g` の置き方（`δ → ε`）を右辺から左辺へ
 
 /-- **本文 `selection_rule_of_V_minus_at_critical_point` (2)**: `η̂_{ε^♯} = −η̂_ε`
 （`epsilon_eigenvalue_on_hat_Q` (2) に `μ → M_col` と仮定 `ε_{M_col} = 0` を当てる）。 -/

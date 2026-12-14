@@ -448,6 +448,7 @@ cd lean
 | 一般の角度での固有値関係 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimRelationGamma2GeneralTheta.lean` |
 | 一般の角度での行列式・固有ベクトル・対角化 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimDetAGeneralThetaPreparations.lean`・`ClaimDetAGeneralTheta.lean`・`ClaimEigenvectorAGeneralTheta.lean`・`ClaimDiagonalizationPDGeneralTheta.lean` |
 | 整数運動量の特殊値と位相 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimIntegerMomentumSpecialValues.lean` |
+| 本文が使わない偶数列幅の π モード（参照用） | `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimIntegerMomentumPiMode.lean` |
 | 整数運動量の共役添字と交換子 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimConjugateIndexOfHatZY.lean`・`ClaimCommutatorOfHMinusAndHatZY.lean` |
 | 零モードの非零性と行列 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeConsequences.lean` |
 | 整数運動量での固有値係数の非零性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGamma2IntegerMomentumNonzero.lean` |
