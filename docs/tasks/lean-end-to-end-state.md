@@ -1351,13 +1351,11 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 本文の 12/13 の変更に具体版を合わせる: 複素数の exp の四つの主張 | 未着手 | なし | `exp_of_i_pi_is_minus_one`・`exp_of_i_two_pi_integer_is_one`・`complex_exp_of_natural_number_multiple_is_power`・`finite_geometric_sum_in_cc` の具体版を、本文と同じく Euler の公式と指数法則から導く形で置く。主に `MathematicalTools/MatrixExponentialAndCommutators` と `RealSquareRootExponentialAndHyperbolicFunctions`。これらを引く章の具体版の付け替えは、その章の行で行う |
 | 一対一 | 数学的道具立ての章の残りの一対一（計算公式・線型空間の一般論・行列の指数関数など） | 進行中（指数級数、クロネッカー積、複素指数、行列ノルム、列行列、中心化子、逆元の共役、指数関数の零、零行列の積、トレース、基底と次元、双曲線関数の評価、対数積分、正の実数の有限積を本文へ接続） | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` のうち、上の繋がりの行で扱うファイルを除く残りのフォルダ |
 | 繋がり・一対一 | 固有値問題の (+) セクターで最終定理へ繋がらない具体版を整理する | 進行中（最終定理に使わない固有値分離の具体版を参照用へ移した） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue` の繋がりの台帳の 42 宣言を、本文の最終定理への依存と照合する。使う宣言は本文の引用に沿って繋ぎ、使わない宣言は参照用へ移す。同じファイルの一対一の行もまとめて扱う |
+| 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 未着手 | なし | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない。表は本文のラベルと mathlib の補題の名前の組で持つ。検査は `lean/scripts/` に足し、ゴール台帳の検査の表に載せる |
 | 一対一 | 固有値問題の (+) セクターの章の残りの一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル） | 進行中（共役・逆元・最大固有値・固有ベクトル・反交換関係、重ねた交換子の単位律を本文へ接続） | 使う三角関数の性質の具体版（行全体の完了は待たない） | 上の繋がりの行で扱うファイルを除く `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue` のファイル。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
 | 一対一 | 熱力学極限の最大固有値と半整数運動量の積の一対一 | 進行中（有限和の複素包含と非負性、スカラー倍の結合則、単位行列・行列和の作用、単位係数、二進語の行列和の分配律を本文の具体補題へ接続） | なし | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean` と `TheoremCPlusEqualsLambda.lean` を、本文 `c_plus_equals_Lambda_half_integer` の残る一対一の行へ合わせる |
 | 一対一 | 比熱の対数発散の一対一 | 進行中（本文の数値境界と誤差49の評価を具体版へ接続し、最終定理が使わない極限と発散を参照用へ移した。定義と等方ガンマの対応を修正し、三角関数の引用差 1 行が残る） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean` と本文 `specific_heat_log_divergence` の残る引用を合わせる |
 | 一対一 | 二階導関数の対数発散の一対一 | 進行中（本文どおり二階導関数の発散を最終結論へ加え、絶対値・有限和・指数関数の具体補題へ接続。正の積の根拠を揃え、残る 4 行は上流の実数解析の対応） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSecondDerivativeLogDivergence.lean` と本文 `second_derivative_log_divergence` の引用を合わせる |
-| 一対一 | 臨界結合の正値性を本文の対数の鎖に合わせる | 済 | なし | `CriticalPoint/CriticalPointAndLogDivergence/ClaimCriticalPointSinhKcAndSecondDerivativeLogDivergence.lean` の `K_c>0` を本文が引く対数の単調性と指数関数の零から示し、引用差2行を解消する |
-| 一対一 | 分配関数の二重極限の結論を本文に合わせる | 済 | なし | `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimCPlusValueCSandwichAndDoubleLimitOfLogZ.lean` と、その下流の `CriticalPoint/CriticalPointAndLogDivergence/TheoremOnsagerExactSolutionEndToEnd.lean` を、本文が残した二重極限だけの主張に合わせる。旧二結論の引用差3行を解消する |
-| 一対一 | 正規化した実ベクトルのノルムを本文に合わせる | 済 | 平方根・ノルムの具体補題との対応 | `ThermodynamicLimit/RowLimitAndMaxEigenvalue/ClaimNormOfNormalizedRealVectorIsOne.lean` の引用差4行を本文の証明経路に合わせる |
 | 一対一 | 正規化した実ベクトルの二次形式を本文に合わせる | 進行中（平方根の存在の引用1行が残る） | 平方根の具体補題との対応 | `ThermodynamicLimit/RowLimitAndMaxEigenvalue/ClaimRealBilinearValueOfNormalizedVector.lean` の引用差2行を本文の証明経路に合わせる |
 | 一対一 | 熱力学極限と臨界点の章の残りの一対一 | 進行中（ε の複素数体、W の非零項、偶セクターの行列和を具体版へ接続） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `ThermodynamicLimit/`・`CriticalPoint/` のうち上の個別行と二階導関数のファイルを除く。12/13 に書き直した臨界点の章の段と実数解析の具体版を合わせる |
 | 一対一 | 分配関数の転送行列記号の一対一 | 依存待ち（全スピン反転行列の二乗と V₂ の表示は接続済み） | 数学的道具立てのクロネッカー積の積の具体版を本文の六行に合わせ、対応欄へ登録する | V₂ の証明は具体版 `siteProd_mul` を使うが、その証明と本文 `kronecker_product_rule` (1) の対応が未整備 |
@@ -1372,14 +1370,10 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 負セクターの零モードの帰結を本文に合わせる | 進行中（10行を解消し、三角関数の引用1行が残る） | 三角関数と整数の実数包含の具体版（該当する2行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeConsequences.lean` の余弦の零角の値を本文の前提に合わせ、引用差11行を照合する |
 | 一対一 | 負セクターの符号反転共役を本文に合わせる | 進行中（2行を解消し、クロネッカー積の引用1行が残る） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimSignFlipConjugationMinus.lean` の共役の証明を本文の Step 0〜4 に合わせ、引用差 3 行を解消する |
 | 一対一 | 負セクターの零モードにおけるガンマ係数を本文に合わせる | 進行中（4行を解消し、三角関数の引用1行が残る） | 三角関数の具体版（該当する1行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimGamma2AtZeroModeIsISinhZeroModeEnergy.lean` の整数運動量と零角の三角関数値を本文の鎖に合わせ、引用差5行を照合する |
-| 一対一 | 負セクター射影と転送行列の可換性を本文に合わせる | 済 | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutesWithVMinus.lean` の行列積の結合律を本文の具体補題へ接続し、引用差1行を解消する |
-| 一対一 | 負セクター射影の可換性を本文に合わせる | 済 | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutes.lean` の行列積の結合律を本文の具体補題へ接続し、引用差1行を解消する |
 | 一対一 | (−) セクターの対角化の章のさらに残るファイルの一対一 | 進行中（零モードの計算、一般角の指数、奇セクターの零行列を具体版へ接続） | 各ファイルの引用先の具体版 | `EigenvalueProblem/MinusSectorDiagonalization` のうち上の個別行と `ClaimEveryEigenvalueVMinus.lean` を除く残りを、着手前にファイル単位へ分ける |
 | 一対一 | 負セクターの第1転送行列の Pauli 表示を本文に合わせる | 未着手 | 本文のクロネッカー積の規則と `siteProd_mul` の対応 | `MinusSectorSelectionRule/ClaimH1MinusInSigmaZForm.lean`。上流の対応欄に行列積の定理を登録した後に確かめる |
 | 一対一 | 負セクター射影の ε 固有値を本文に合わせる | 進行中（4 行が残る） | 像の次元から生成元を取る上流の補題の本文での位置づけ | `MinusSectorSelectionRule/ClaimEpsilonEigenvalueOnHatQ.lean`。残る行は上流の `matDim_spec` と `subspace_has_basis` の内部依存 |
 | 一対一 | 整数運動量のガンマ係数の下界を本文に合わせる | 進行中（余弦の零角の値を本文の前提に合わせ、1 行が残る） | 三角関数と円周率の具体版（該当する 1 行だけ） | `MinusSectorSelectionRule/ClaimGammaThetaIntegerMomentumExceedsAbsZeroModeEnergy.lean`。残る 1 行 |
-| 一対一 | 全固有値の ε 射影を本文に合わせる | 済 | 負セクター射影の ε 固有値 | `FullSpectrumOfTransferMatrix/ClaimEpsilonProjectorsOnEigenmatrix.lean`。残る 5 行 |
-| 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 未着手 | なし | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない。表は本文のラベルと mathlib の補題の名前の組で持つ。検査は `lean/scripts/` に足し、ゴール台帳の検査の表に載せる |
 
 
 2026-12-14: 最終定理から届かない最大値・内積・実数逆数などの具体版を参照用へ移し、指数の共役の主張を本文の三つの等号へ揃えた。本文で使わない正則性と級数収束の主張も参照用へ移し、証明で必要な箇所は本文の引用を明示した。この変更で一対一の台帳を 13 行、繋がりの台帳を 5 行減らした。
