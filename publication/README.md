@@ -17,9 +17,13 @@ Lean の形式化を、次の5段階で公開する。
 
 ## 公開する形
 
-**このリポジトリそのものは公開しない。** 履歴と作業ツリーに、作業の記録（`MEMORY.md`、`docs/tasks/`）、
-管理の台帳、元の原稿の共著者の連絡先が入っているためである。公開用のリポジトリを別に作り、
-`export.sh` が組み立てた中身だけを入れる。履歴は写さない。
+**このリポジトリは、作業のリポジトリとして public にしている。** 作業の記録（`MEMORY.md`、`docs/tasks/`）と
+管理の台帳も、誰でも読める。人手証明の正本（`structured-latex/`）と、それを組む道具（submodule `structured-latex-system/`、
+masaori/structured-latex。MIT の OSS）も public である。
+
+引用と Zenodo の保存の対象には、公開用のリポジトリを別に作り、`export.sh` が組み立てた中身だけを入れる。履歴は写さない。
+Zenodo は Release の時点のリポジトリの中身をそのまま保存するので、保存する版を、主定理の検証に要るものと
+人手証明の PDF だけにするためである。
 
 ```sh
 bash publication/export.sh <出力先>          # 公開に使う。未確定の欄が残っていれば失敗する
@@ -47,16 +51,18 @@ Zenodo は `.zenodo.json` があるとそちらだけを読み、`CITATION.cff` 
   git が追跡しない組み上がりなので、`export.sh` が `structured-latex/build/` の `document.pdf`・`document-en.pdf` を写す。
   書き出す前に、同じ中身から `structured-latex` で `npm run build:pdf` と `npm run build:pdf:en` を打って組む。
 
-### 公開しない範囲と理由
+### 公開用のリポジトリへ写さない範囲と理由
+
+どれもこのリポジトリでは読める。公開用のリポジトリへ写さない理由は次のとおりである。
+
 
 - `MEMORY.md`、`docs/`: 作業の記録と手順書である。
 - `lean/*ledger*.txt`、`lean/mathlib-symbols-*.txt` と、それを読む検査のスクリプト: 改修の管理の台帳である。
   主定理の正しさは `check-end-to-end.sh` と `check-no-sorry.sh` で確かめられる。
 - `lean/README.md`、`lean/docs/`: 元のリポジトリ（masaori/math）の道筋を指していて、このリポジトリ単独では辿れない。
-- `structured-latex/`（人手証明の正本）: PDF を組む道具は submodule `structured-latex-system/`（masaori/structured-latex。非公開）を
-  読むので、公開用リポジトリでは組めない。PDF は組んだものを公開に足す（上の「公開する範囲」）。
+- `structured-latex/`（人手証明の正本）: 組むには submodule `structured-latex-system/` と tectonic・和文フォントが要り、
+  主定理の検証には要らない。PDF は組んだものを公開に足す（上の「公開する範囲」）。
 - `Ising(自著).typst`、`_old/`、`sage/`、`sagemath/` ほか直下のメモ: 元の原稿と途中の検討である。
-  `Ising(自著).typst` には共著者の連絡先が書いてある。
 
 ## 公開の手順
 
