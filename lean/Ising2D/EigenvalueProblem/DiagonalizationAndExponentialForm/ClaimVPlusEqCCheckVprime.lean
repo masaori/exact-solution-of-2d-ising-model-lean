@@ -18,10 +18,23 @@
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimTVPlusEqTCheckVprime
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.LemmaCentralizerIsScalar
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarIdentityCommutes
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixDifferenceZeroIffEqual
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimTensorPowConjugationIsRingHom
 
 namespace Ising2D
 
 variable {M : ℕ}
+
+private theorem TConj_comp_tensorPow (g h : (TensorPow M)ˣ) (x : TensorPow M) :
+    TConj (g * h) x = TConj g (TConj h x) := by
+  rw [TConj_apply, TConj_apply, TConj_apply,
+    show (g * h)⁻¹ = h⁻¹ * g⁻¹ by simp]
+  simp only [Units.val_mul]
+  exact (Conjugation.conj_comp_tensorPow (g : TensorPow M) ((g⁻¹ : (TensorPow M)ˣ) : TensorPow M)
+    (h : TensorPow M) ((h⁻¹ : (TensorPow M)ˣ) : TensorPow M)
+    g.mul_inv g.inv_mul h.mul_inv h.inv_mul x).symm
 
 /-- `T_1 = id`（`TConj` の単位性）。 -/
 theorem TConj_one_apply {A : Type*} [Ring A] (x : A) : TConj (1 : Aˣ) x = x := by
@@ -35,11 +48,12 @@ theorem commute_of_TConj_eq (u v : (TensorPow M)ˣ)
     ((v⁻¹ * u : (TensorPow M)ˣ) : TensorPow M) * x
       = x * ((v⁻¹ * u : (TensorPow M)ˣ) : TensorPow M) := by
   have hWx : TConj (v⁻¹ * u) x = x := by
-    rw [← TConj_trans]
+    rw [TConj_comp_tensorPow]
     show TConj v⁻¹ (TConj u x) = x
     rw [h x]
     show (TConj v⁻¹ ∘ TConj v) x = x
-    rw [TConj_trans, inv_mul_cancel, TConj_one_apply]
+    change TConj v⁻¹ (TConj v x) = x
+    rw [← TConj_comp_tensorPow, inv_mul_cancel, TConj_one_apply]
   rw [TConj_apply] at hWx
   calc ((v⁻¹ * u : (TensorPow M)ˣ) : TensorPow M) * x
       = (((v⁻¹ * u : (TensorPow M)ˣ) : TensorPow M) * x
@@ -69,6 +83,15 @@ theorem exists_smul_of_TConj_eq (u v : (TensorPow M)ˣ)
   refine ⟨c, hc0, ?_⟩
   have huv : (u : TensorPow M) = (v : TensorPow M) * (W : TensorPow M) := by
     rw [hWdef, Units.val_mul, ← mul_assoc, Units.mul_inv, one_mul]
-  rw [huv, hc, mul_smul_comm, mul_one]
+  have hcomm : (v : TensorPow M) * (c • (1 : TensorPow M)) =
+      (c • (1 : TensorPow M)) * (v : TensorPow M) := by
+    exact ((matrix_sub_eq_zero_iff_tensorPow _ _).mp
+      (scalar_identity_commutes_tensorPow c (v : TensorPow M))).symm
+  calc (u : TensorPow M)
+      = (v : TensorPow M) * (W : TensorPow M) := huv
+    _ = (v : TensorPow M) * (c • (1 : TensorPow M)) := by rw [hc]
+    _ = (c • (1 : TensorPow M)) * (v : TensorPow M) := hcomm
+    _ = c • ((1 : TensorPow M) * (v : TensorPow M)) := smul_mul_matrix_tensorPow _ _ _
+    _ = c • (v : TensorPow M) := by rw [identity_matrix_mul_tensorPow]
 
 end Ising2D
