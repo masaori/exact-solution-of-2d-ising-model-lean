@@ -42,6 +42,10 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionFirstDualCouplingConstant
@@ -66,8 +70,8 @@ theorem IsingParam.c2_pos : 0 < P.const.c2 :=
 ここで使うのは左から右への向きだけである。
 必要十分版 `NecSuf.cos_eq_neg_one_of_sin_eq_zero_of_odd` との対応: 1 行目は同じ、2〜5 行目は必要十分版の `N·k = m` の段、
 `k` が奇数であることの鎖と Step 3 の鎖は同じである。
-`sin t = 0 ⟹ ∃k ∈ ℤ, t = kπ` と `cos(kπ) = (−1)^k` は人手が名前で引く ℝ の三角関数の性質で、mathlib の
-`Real.sin_eq_zero_iff`・`Real.cos_int_mul_pi` で受け取る。
+`sin t = 0 ⟹ ∃k ∈ ℤ, t = kπ` と `cos` の `2π` 周期性・`cos π = -1` は人手が持ち込む ℝ の三角関数の性質で、
+mathlib の `Real.sin_eq_zero_iff`・`Real.cos_add_int_mul_two_pi`・`Real.cos_pi` で受け取る。
 `thetaTilde_mul_M` を必要十分版 `NecSuf.cos_eq_neg_one_of_sin_eq_zero_of_odd` に渡す導出は
 `ClaimGamma2TildeNonzeroFromNecSuf.lean` の `cos_thetaTilde_eq_neg_one_of_sin_eq_zero_of_necSuf`。 -/
 theorem cos_thetaTilde_eq_neg_one_of_sin_eq_zero {M : ℕ} (hM : M ≠ 0) (μ : ℤ)
@@ -76,7 +80,7 @@ theorem cos_thetaTilde_eq_neg_one_of_sin_eq_zero {M : ℕ} (hM : M ≠ 0) (μ : 
   have hMR : ((inclusionNNtoZZ M : ℤ) : ℝ) ≠ 0 := by
     rw [inclusionNNtoZZ_eq_natCast]
     exact_mod_cast hM
-  have hpi : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
+  have hpi : Real.pi ≠ 0 := ne_of_gt pi_is_positive
     -- `pi_is_positive`
   -- Step 2 の鎖の 1 行目: `sin θ~_μ = 0 ⟹ ∃k ∈ ℤ, θ~_μ = kπ`
   obtain ⟨k, hk⟩ : ∃ k : ℤ, thetaTilde M μ = (k : ℝ) * Real.pi := by
@@ -121,13 +125,29 @@ theorem cos_thetaTilde_eq_neg_one_of_sin_eq_zero {M : ℕ} (hM : M ≠ 0) (μ : 
       -- `k = 2l` なら `kM_col = 2(lM_col)` は偶数で、整数は偶数か奇数のどちらか一方
       -- （mathlib の `Even k` は `k = l + l` の形で与えられる）
     · exact h
+  obtain ⟨l, hl⟩ := hkodd
   -- Step 3 の鎖
   calc Real.cos (thetaTilde M μ)
       = Real.cos ((k : ℝ) * Real.pi) := by rw [hk]
                                         -- Step 2 の `θ~_μ = kπ`
-    _ = (-1 : ℝ) ^ k := Real.cos_int_mul_pi k
-                                        -- `k ∈ ℤ` に対し `cos(kπ) = (−1)^k`
-    _ = -1 := hkodd.neg_one_zpow        -- Step 2 より `k` は奇数
+    _ = Real.cos (((2 * l + 1 : ℤ) : ℝ) * Real.pi) := by rw [hl]
+    _ = Real.cos (((((2 * l : ℤ) : ℝ) + ((1 : ℤ) : ℝ))) * Real.pi) := by
+        rw [inclusion_zz_to_rr_preserves_sum (2 * l) 1]
+    _ = Real.cos (((((2 : ℤ) : ℝ) * (l : ℝ) + ((1 : ℤ) : ℝ))) * Real.pi) := by
+        rw [inclusion_zz_to_rr_preserves_product 2 l]
+    _ = Real.cos (((((2 : ℤ) : ℝ) * (l : ℝ) + 1)) * Real.pi) := by
+        rw [inclusion_zz_to_rr_of_one_intCast]
+    _ = Real.cos (((((1 + 1 : ℤ) : ℝ) * (l : ℝ) + 1)) * Real.pi) := by norm_num
+    _ = Real.cos ((((((1 : ℤ) : ℝ) + ((1 : ℤ) : ℝ)) * (l : ℝ) + 1)) * Real.pi) := by
+        rw [inclusion_zz_to_rr_preserves_sum 1 1]
+    _ = Real.cos (((((1 + 1 : ℝ) * (l : ℝ) + 1)) * Real.pi)) := by
+        rw [inclusion_zz_to_rr_of_one_intCast]
+    _ = Real.cos (((2 * (l : ℝ) + 1)) * Real.pi) := by norm_num
+    _ = Real.cos (Real.pi + 2 * Real.pi * (l : ℝ)) := by ring
+    _ = Real.cos Real.pi := by
+        rw [mul_comm (2 * Real.pi) (l : ℝ)]
+        exact Real.cos_add_int_mul_two_pi Real.pi l
+    _ = -1 := Real.cos_pi
 
 /-- **人手証明 `gamma_2_theta_tilde_nonzero` の Step 1**: `c_1 cos θ − s_1c_2 = 0` と `c_1 cos θ = s_1c_2` の
 同値を示す二つの鎖（同値の鎖の 5 行目の根拠）。人手の 8 行と 3 行に 1 段ずつ対応する。
@@ -190,7 +210,9 @@ theorem gamma2_step1_a_mul_b (θ : ℝ) :
     _ = 1 * 1 * r := by
         rw [complex_scalar_exp_zero]                     -- `scalar_exp_zero` を `K = ℂ` で
     _ = 1 * 1 * ((P.const.s2star * P.const.s2star⁻¹ : ℝ) : ℂ) := by
-        rw [Complex.ofReal_mul]                          -- `real_inclusion_preserves_product`
+        simpa only [r] using congrArg (fun z : ℂ => 1 * 1 * z)
+          (real_inclusion_mul P.const.s2star P.const.s2star⁻¹)
+                                                        -- `real_inclusion_preserves_product`
     _ = 1 * 1 * ((1 : ℝ) : ℂ) := by
         rw [mul_inv_cancel₀ hs]                          -- `s_2^*(s_2^*)^{-1} = 1`
     _ = 1 * 1 * 1 := by
@@ -217,13 +239,13 @@ theorem gamma2_step1_zero (θ : ℝ) (h : gamma2 P.const θ = 0) :
           = a * b := (gamma2_step1_a_mul_b P θ).symm   -- 直前の鎖
         _ = 0 * b := by rw [ha0]                       -- 仮定 `a(θ) = 0_ℂ`
         _ = 0 := complex_zero_times_is_zero _          -- `complex_zero_times_is_zero`
-    exact one_ne_zero h10                              -- `1_ℂ ≠ 0_ℂ`（`complex_numbers_form_a_field`）
+    exact complex_numbers_form_a_field_chain_one_ne_zero h10
   -- 1 段目: `γ_2(θ) = a(θ)w(θ)`（`def_gamma1_gamma2_of_theta` の定義式を積の結合律で括り直す）
   have haw : a * w = 0 := h
   -- 2 段目: `a(θ)w(θ) = 0_ℂ` から `w(θ) = 0_ℂ`（人手の 6 行）
   have hw0 : w = 0 :=
     calc w
-        = 1 * w := (one_mul w).symm                    -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
+        = 1 * w := (complex_numbers_form_a_field_one_mul w).symm
       _ = (b * a) * w := by rw [mul_comm b a, gamma2_step1_a_mul_b P θ]
                                                        -- 逆元の鎖と積の可換律（`complex_numbers_form_a_field`）
       _ = b * (a * w) := mul_assoc _ _ _               -- 積の結合律（`complex_numbers_form_a_field`）
