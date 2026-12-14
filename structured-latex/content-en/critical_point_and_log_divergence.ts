@@ -1018,7 +1018,7 @@ K_2^*
     kind: "claim",
     title: { tex: String.raw`\text{In the isotropic case, } \gamma(\theta) = 2\,\mathrm{arcsinh}\sqrt{\sinh^2(\kappa(K)/2) + \sin^2(\theta/2)}` },
     labels: ["isotropic_gamma_in_kappa"],
-    lean: ["Ising2D.gammaFn_isoParam"],
+    lean: ["Ising2D.gammaFn_isoParam", "Ising2D.gammaFn_isoParam_eq_gammaK"],
     statement: [
       paragraph([
         "**In the isotropic case** ",
@@ -1807,6 +1807,7 @@ h(b) - h(a)
     kind: "definition",
     title: { tex: String.raw`S(\theta,\kappa) \text{ and } \gamma(\theta,\kappa)` },
     labels: ["def_S_and_gamma_of_theta_kappa"],
+    lean: ["Ising2D.Sfun", "Ising2D.gammaK", "Ising2D.gammaK_def"],
     statement: [
       paragraph([
         "Define the following functions of ",
@@ -1849,7 +1850,7 @@ h(b) - h(a)
     origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 9 },
     title: { tex: String.raw`\frac{\partial\gamma}{\partial\kappa} = \frac{\sinh\kappa}{\sinh\gamma},\quad \left|\frac{\partial\gamma}{\partial\kappa}\right| \leq 1` },
     labels: ["gamma_derivatives_in_kappa"],
-    lean: ["Ising2D.hasDerivAt_gammaK", "Ising2D.hasDerivAt_dgammaK", "Ising2D.abs_dgammaK_le_one", "Ising2D.continuousOn_dgammaK", "Ising2D.continuousOn_d2gammaK", "Ising2D.sinh_half_gammaK", "Ising2D.cosh_half_gammaK", "Ising2D.sinh_gammaK", "Ising2D.cosh_gammaK", "Ising2D.Sfun_pos_of_ne_zero", "Ising2D.continuous_gammaK", "Ising2D.gammaK_def"],
+    lean: ["Ising2D.hasDerivAt_gammaK", "Ising2D.hasDerivAt_dgammaK", "Ising2D.abs_dgammaK_le_one", "Ising2D.continuousOn_dgammaK", "Ising2D.continuousOn_d2gammaK", "Ising2D.sinh_half_gammaK", "Ising2D.cosh_half_gammaK", "Ising2D.sinh_gammaK", "Ising2D.cosh_gammaK", "Ising2D.Sfun_pos_of_ne_zero", "Ising2D.continuous_gammaK"],
     statement: [
       paragraph([
         "Use the functions ",

@@ -167,8 +167,8 @@ theorem cosh_abs_zeroModeEnergy_lt_cosh_gammaFn_thetaInteger (P : IsingParam) (M
                                           -- `arccosh_properties` (2)（`y → γ_1(0)`）
     _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star * Real.cos 0 := rfl
                                           -- `def_gamma1_gamma2_of_theta`（`θ → 0`）
-    _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star * 1 := by rw [cosine_zero]
-                                          -- `cosine_zero`
+    _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star * 1 := by rw [Real.cos_zero]
+                                          -- `real_cos_sin_and_pi_used_without_proof` の 0 と π での値
     _ < P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star * Real.cos (thetaInteger M μ) := i3
                                           -- 上の含意の鎖
     _ = gamma1R P.const (thetaInteger M μ) := rfl

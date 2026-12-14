@@ -25,7 +25,6 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimRealLogOfProduct
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhStrictlyIncreasing
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRealLogStrictlyIncreasing
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanOne
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
@@ -156,16 +155,16 @@ theorem abs_Gfirst_le_pos {κ : ℝ} (hκ : 0 < κ) : |Gfirst κ| ≤ 1 / 2 := b
     simpa [Real.norm_eq_abs] using abs_dgammaK_le_one t (ne_of_gt hκ)
   simp only [Real.norm_eq_abs] at hbound
   -- 本文の準備の `0 < 4π` と `0 < 1/(4π)` の鎖
-  have h4pi : (0:ℝ) < 4 * Real.pi := real_product_of_positives_is_positive 4 Real.pi (by norm_num) hpi
-                                        -- 有理数の大小比較の `0 < 4` と `pi_is_positive` に `real_product_of_positives_is_positive`（`a → 4, b → π`）
+  have h4pi : (0:ℝ) < 4 * Real.pi := mul_pos (by norm_num) hpi
+                                        -- `pi_is_positive` と ℝ の順序体公理
   have h4pine : 4 * Real.pi ≠ 0 := fun h => ((real_lt_iff_le_and_ne 0 _).1 h4pi).2 h.symm
                                         -- `def_real_strict_order` の `≠` の側（`x → 0, y → 4π`）と等号の対称律
   have hinv4pi : 0 < (4 * Real.pi)⁻¹ := real_inverse_of_positive_is_positive _ h4pi
                                         -- `real_inverse_of_positive_is_positive`（`a → 4π`）
   have h1div4pi : 0 < 1 / (4 * Real.pi) := by
     have h : 0 < 1 * (4 * Real.pi)⁻¹ :=
-      real_product_of_positives_is_positive _ _ real_zero_less_than_one hinv4pi
-                                        -- `real_zero_less_than_one` と `real_product_of_positives_is_positive`（`a → 1, b → (4π)^{-1}`）
+      mul_pos real_zero_less_than_one hinv4pi
+                                        -- `real_zero_less_than_one` と ℝ の順序体公理
     rwa [← real_div_eq_mul_inv 1 _ h4pine] at h
                                         -- `def_real_quotient`（`y → 1, z → 4π`）を右辺から左辺へ
   rw [Gfirst, real_abs_of_product, abs_of_nonneg h1div4pi.le]
@@ -842,16 +841,16 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
       _ = 6.731 := by norm_num
   -- 本文の準備の `0 < 2π` と `0 < 1/(2π)` の鎖
   have h2pipos : (0:ℝ) < 2 * Real.pi :=
-    real_product_of_positives_is_positive 2 Real.pi real_zero_less_than_two hpi
-                                        -- `real_zero_less_than_two` と `pi_is_positive` に `real_product_of_positives_is_positive`（`a → 2, b → π`）
+    mul_pos real_zero_less_than_two hpi
+                                        -- `real_zero_less_than_two` と `pi_is_positive` と ℝ の順序体公理
   have h2pine : 2 * Real.pi ≠ 0 := fun h => ((real_lt_iff_le_and_ne 0 _).1 h2pipos).2 h.symm
                                         -- `def_real_strict_order` の `≠` の側（`x → 0, y → 2π`）と等号の対称律
   have hinv2pi : 0 < (2 * Real.pi)⁻¹ := real_inverse_of_positive_is_positive _ h2pipos
                                         -- `real_inverse_of_positive_is_positive`（`a → 2π`）
   have h1div2pi : 0 < 1 / (2 * Real.pi) := by
     have h : 0 < 1 * (2 * Real.pi)⁻¹ :=
-      real_product_of_positives_is_positive _ _ real_zero_less_than_one hinv2pi
-                                        -- `real_zero_less_than_one` と `real_product_of_positives_is_positive`（`a → 1, b → (2π)^{-1}`）
+      mul_pos real_zero_less_than_one hinv2pi
+                                        -- `real_zero_less_than_one` と ℝ の順序体公理
     rwa [← real_div_eq_mul_inv 1 _ h2pine] at h
                                         -- `def_real_quotient`（`y → 1, z → 2π`）を右辺から左辺へ
   -- 本文 Step 7 の最後の鎖の 1 行目（準備の `0 < 2π`（`2π ≠ 0`）と `0 < 1/(2π)`）
