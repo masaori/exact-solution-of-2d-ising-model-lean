@@ -25,12 +25,12 @@
 
 * `Complex.isPrimitiveRoot_exp M hM : IsPrimitiveRoot (exp (2π√-1/M)) M`
 * `IsPrimitiveRoot.zpow_eq_one_iff_dvd`（`ζ^l = 1 ↔ M ∣ l`）── 原文 (a)(b) の場合分けの根拠
-* `geom_sum_eq`（等比数列の和 `∑_{i<n} r^i = (r^n - 1)/(r - 1)`）── 原文 (b) そのもの
+* `finite_geometric_sum_in_cc`（本文で帰納法により証明した複素数の等比和）
 -/
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Field.GeomSum
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionExpPhase
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionIndexSetFromOneToN
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteGeometricSumInCC
 
 namespace Ising2D
 
@@ -79,10 +79,13 @@ theorem expPhase_sum {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
     have hrM : expPhase M k ^ M = 1 := by
       rw [← expPhase_natCast_mul]
       exact (expPhase_eq_one_iff hM _).2 ⟨k, rfl⟩
-    have hsplit : ∑ j : Fin M, expPhase M k ^ ((j : ℕ) + 1)
-        = expPhase M k * ∑ j ∈ Finset.range M, expPhase M k ^ j := by
-      rw [Finset.mul_sum, Fin.sum_univ_eq_sum_range (fun j => expPhase M k ^ (j + 1)) M]
-      exact Finset.sum_congr rfl fun j _ => by rw [pow_succ, mul_comm]
-    rw [hsplit, geom_sum_eq hr1, hrM, sub_self, zero_div, mul_zero]
+    obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero hM
+    have hgeom : ∑ j : Fin M, expPhase M k ^ ((j : ℕ) + 1) =
+        expPhase M k * (1 - expPhase M k ^ M) / (1 - expPhase M k) := by
+      rw [Fin.sum_univ_eq_sum_range (fun j => expPhase M k ^ (j + 1)) M]
+      have h := finite_geometric_sum_in_cc (expPhase M k) hr1 n
+      rw [← Nat.succ_eq_add_one, ← hn] at h
+      exact h
+    rw [hgeom, hrM, sub_self, mul_zero, zero_div]
 
 end Ising2D
