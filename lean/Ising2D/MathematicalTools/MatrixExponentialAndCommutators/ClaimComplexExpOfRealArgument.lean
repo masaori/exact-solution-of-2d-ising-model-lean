@@ -23,9 +23,9 @@
 人手は `ℂ` の列の収束を `def_matrix_norm` の 1 行 1 列の行列の収束として読み、1 行 1 列の行列の差とノルムの鎖
 （`[u]_ℂ − [v]_ℂ = [u − v]_ℂ`、`‖[w]_ℂ‖ = |w|`）で数の差の絶対値へ移す。Lean の `ℂ` の列の収束は
 `‖a_N − a‖ → 0`（`tendsto_iff_norm_sub_tendsto_zero`）で、`ℂ` のノルムは絶対値なので、この読み替えの段は無い。
-極限の一意性 `matrix_norm_triangle_inequality` (4) は具体版が無く、mathlib の `tendsto_nhds_unique` で閉じる。
-人手が引く演算律（`real_zero_times_is_zero`・`real_times_zero_is_zero`・`real_minus_zero_is_self`・`multiply_by_minus_one`）は
-その具体版で、`abs_basic_properties` (6)（`|a_ℂ| = |a|`）は具体版が無く mathlib の `Complex.norm_real` で引く。
+極限の一意性 `matrix_norm_triangle_inequality` (4) は具体版 `matrix_limit_unique` を引く。
+人手が引く演算律（`real_zero_times_is_zero`・`real_times_zero_is_zero`・`real_minus_zero_is_self`・`multiply_by_minus_one`）と
+`abs_basic_properties` (6)（`|a_ℂ| = |a|`）はそれぞれの具体版を引く。
 -/
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpIsLimitOfPartialSums
@@ -34,10 +34,34 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixNorm
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
 
 namespace Ising2D
 
 open Filter Topology
+
+attribute [local instance] Matrix.frobeniusNormedAddCommGroup
+
+private def expOneByOne (w : ℂ) : Matrix (Fin 1) (Fin 1) ℂ := Matrix.of fun _ _ => w
+
+private theorem expOneByOne_sub (u v : ℂ) :
+    expOneByOne u - expOneByOne v = expOneByOne (u - v) := by
+  ext i j
+  rfl
+
+private theorem norm_expOneByOne (w : ℂ) : ‖expOneByOne w‖ = ‖w‖ := by
+  calc ‖expOneByOne w‖
+      = Real.sqrt (∑ i, ∑ j, ‖expOneByOne w i j‖ ^ 2) :=
+        matrix_frobenius_norm_eq_sqrt_sum_sq _
+    _ = Real.sqrt (‖expOneByOne w 0 0‖ ^ 2) := by
+        rw [Fin.sum_univ_one, Fin.sum_univ_one]
+    _ = Real.sqrt (‖w‖ ^ 2) := rfl
+    _ = ‖w‖ := (sqrt_nonnegative_existence_uniqueness _ (sq_nonneg _)).unique
+        (real_sqrt_nonneg_and_sq _ (sq_nonneg _)) ⟨norm_nonneg w, rfl⟩
 
 /-- **`complex_exp_of_real_argument` の準備の和の鎖**: `a_ℂ + b_ℂ = (a+b)_ℂ`。 -/
 theorem complex_exp_of_real_argument_add (a b : ℝ) : (a : ℂ) + (b : ℂ) = ((a + b : ℝ) : ℂ) :=
@@ -163,8 +187,8 @@ theorem complex_exp_of_real_argument_tendsto_real (x : ℝ) :
                                         -- `scalar_exp_is_limit_of_partial_sums` を `K = ℝ` で
   refine hR.congr fun N => ?_
   calc ‖∑ m ∈ Finset.range (N + 1), x ^ m / (m.factorial : ℝ) - Real.exp x‖
-      = ‖((∑ m ∈ Finset.range (N + 1), x ^ m / (m.factorial : ℝ) - Real.exp x : ℝ) : ℂ)‖ :=
-        (Complex.norm_real _).symm
+      = ‖((∑ m ∈ Finset.range (N + 1), x ^ m / (m.factorial : ℝ) - Real.exp x : ℝ) : ℂ)‖ := by
+        rw [Real.norm_eq_abs, abs_basic_properties_ofReal]
                                         -- `abs_basic_properties` (6) を右辺から左辺へ
     _ = ‖((∑ m ∈ Finset.range (N + 1), x ^ m / (m.factorial : ℝ) : ℝ) : ℂ) - ((Real.exp x : ℝ) : ℂ)‖ := by
         rw [complex_exp_of_real_argument_sub]
@@ -181,8 +205,18 @@ theorem complex_exp_of_real_argument_tendsto_complex (x : ℝ) :
 /-- **`complex_exp_of_real_argument`**: `x ∈ ℝ` について `exp(x_ℂ) = (exp(x))_ℂ`。
 左辺は複素数の exp、右辺の内側は実数の exp である（`def_scalar_exp`）。 -/
 theorem complex_exp_of_real_argument (x : ℝ) : Complex.exp (x : ℂ) = ((Real.exp x : ℝ) : ℂ) :=
-  tendsto_nhds_unique (complex_exp_of_real_argument_tendsto_complex x)
-    (complex_exp_of_real_argument_tendsto_real x)
-                                        -- 同じ列 `(E_N)_ℂ` の二つの極限は等しい（`matrix_norm_triangle_inequality` (4)）
+  by
+    let E : ℕ → ℂ := fun N => ((∑ m ∈ Finset.range (N + 1), x ^ m / (m.factorial : ℝ) : ℝ) : ℂ)
+    have hnorm (z : ℂ) (hz : Tendsto E atTop (𝓝 z)) :
+        Tendsto (fun N => ‖expOneByOne (E N) - expOneByOne z‖) atTop (𝓝 0) := by
+      have hz0 := tendsto_iff_norm_sub_tendsto_zero.mp hz
+      convert hz0 using 1
+      ext N
+      rw [expOneByOne_sub, norm_expOneByOne]
+    have hmat := matrix_limit_unique (fun N => expOneByOne (E N))
+      (expOneByOne (Complex.exp (x : ℂ))) (expOneByOne ((Real.exp x : ℝ) : ℂ))
+      (hnorm _ (complex_exp_of_real_argument_tendsto_complex x))
+      (hnorm _ (complex_exp_of_real_argument_tendsto_real x))
+    exact congrArg (fun A : Matrix (Fin 1) (Fin 1) ℂ => A 0 0) hmat
 
 end Ising2D

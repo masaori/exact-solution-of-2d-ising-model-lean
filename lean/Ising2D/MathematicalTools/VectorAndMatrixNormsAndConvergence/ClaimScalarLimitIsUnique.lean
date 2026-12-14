@@ -24,11 +24,14 @@
 行列のノルムは `DefinitionMatrixNorm.lean` と同じく mathlib の `Matrix.frobeniusNormedAddCommGroup` を局所的なインスタンスにして書く。
 人手の `|·|` は `K = ℝ` では実数の絶対値（Lean の `|·|`、`‖·‖` と `Real.norm_eq_abs` で一致する）、`K = ℂ` では
 `def_abs_arg` の絶対値（Lean の `‖·‖`）である。
-`matrix_norm_triangle_inequality`・`sqrt_nonnegative_existence_uniqueness` は具体版を持たないので、mathlib の
-`tendsto_nhds_unique`・`Real.sqrt_sq` を引く。
+`matrix_norm_triangle_inequality`・`sqrt_nonnegative_existence_uniqueness` は、それぞれの具体版
+`matrix_limit_unique`・`sqrt_nonnegative_existence_uniqueness` を引く。
 主張は列の極限の一意性だけで、主張に固有の構造は 1 行 1 列の行列の計算だけなので、必要十分版は置かない。
 -/
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixNorm
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Complex.Basic
@@ -61,7 +64,8 @@ theorem norm_oneByOneReal (w : ℝ) : ‖oneByOneReal w‖ = |w| := by
     _ = Real.sqrt (|w| ^ 2) := by
         rw [Real.norm_eq_abs]
         rfl                                           -- `def_one_by_one_matrix`
-    _ = |w| := Real.sqrt_sq (abs_nonneg w)            -- `|w| ≥ 0` と根号の値の一意性（`sqrt_nonnegative_existence_uniqueness`）
+    _ = |w| := (sqrt_nonnegative_existence_uniqueness _ (sq_nonneg _)).unique
+        (real_sqrt_nonneg_and_sq _ (sq_nonneg _)) ⟨abs_nonneg w, rfl⟩
 
 /-- **人手 `scalar_limit_is_unique`**（`K = ℝ`）: 実数の列 `(a_N)` が `def_matrix_norm` の `ℝ` の列の収束の意味で
 `a_N → b` かつ `a_N → b'` なら `b = b'`。 -/
@@ -79,7 +83,9 @@ theorem real_scalar_limit_is_unique {a : ℕ → ℝ} {b b' : ℝ}
     have hc' := tendsto_iff_norm_sub_tendsto_zero.1 hc  -- 仮定 `a_N → c`（`def_matrix_norm` の `ℝ` の列の収束）
     simpa only [Real.norm_eq_abs] using hc'
   have hmat : oneByOneReal b = oneByOneReal b' :=
-    tendsto_nhds_unique (hconv b h) (hconv b' h')     -- `matrix_norm_triangle_inequality` (4) を `n = 1` で
+    matrix_limit_unique _ _ _
+      (tendsto_iff_norm_sub_tendsto_zero.mp (hconv b h))
+      (tendsto_iff_norm_sub_tendsto_zero.mp (hconv b' h'))
   calc b = oneByOneReal b 0 0 := rfl                  -- `def_one_by_one_matrix`
     _ = oneByOneReal b' 0 0 := by rw [hmat]           -- `[b]_ℝ = [b']_ℝ`
     _ = b' := rfl                                     -- `def_one_by_one_matrix`
@@ -104,7 +110,8 @@ theorem norm_oneByOneComplex (w : ℂ) : ‖oneByOneComplex w‖ = ‖w‖ := by
     _ = Real.sqrt (‖oneByOneComplex w 0 0‖ ^ 2) := by
         rw [Fin.sum_univ_one, Fin.sum_univ_one]       -- 和は `i = j = 1` の 1 項だけ
     _ = Real.sqrt (‖w‖ ^ 2) := rfl                    -- `def_one_by_one_matrix`
-    _ = ‖w‖ := Real.sqrt_sq (norm_nonneg w)           -- `|w| ≥ 0` と根号の値の一意性（`sqrt_nonnegative_existence_uniqueness`）
+    _ = ‖w‖ := (sqrt_nonnegative_existence_uniqueness _ (sq_nonneg _)).unique
+        (real_sqrt_nonneg_and_sq _ (sq_nonneg _)) ⟨norm_nonneg w, rfl⟩
 
 /-- **人手 `scalar_limit_is_unique`**（`K = ℂ`）: 複素数の列 `(a_N)` が `def_matrix_norm` の `ℂ` の列の収束の意味で
 `a_N → b` かつ `a_N → b'` なら `b = b'`。 -/
@@ -121,7 +128,9 @@ theorem complex_scalar_limit_is_unique {a : ℕ → ℂ} {b b' : ℂ}
     rw [hrw]
     exact tendsto_iff_norm_sub_tendsto_zero.1 hc      -- 仮定 `a_N → c`（`def_matrix_norm` の `ℂ` の列の収束）
   have hmat : oneByOneComplex b = oneByOneComplex b' :=
-    tendsto_nhds_unique (hconv b h) (hconv b' h')     -- `matrix_norm_triangle_inequality` (4) を `n = 1` で
+    matrix_limit_unique _ _ _
+      (tendsto_iff_norm_sub_tendsto_zero.mp (hconv b h))
+      (tendsto_iff_norm_sub_tendsto_zero.mp (hconv b' h'))
   calc b = oneByOneComplex b 0 0 := rfl               -- `def_one_by_one_matrix`
     _ = oneByOneComplex b' 0 0 := by rw [hmat]        -- `[b]_ℂ = [b']_ℂ`
     _ = b' := rfl                                     -- `def_one_by_one_matrix`

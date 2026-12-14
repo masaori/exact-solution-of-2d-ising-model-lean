@@ -29,10 +29,49 @@ Step 3 の `tensor_basis` (1) の展開 `X = Σ_t κ_t E_{I_t,J_t}` は、`tenso
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.TheoremTensorBasis
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesWithSingleNonzeroTerm
+import Mathlib.Data.Fintype.EquivFin
 
 namespace Ising2D
 
 variable {M : ℕ}
+
+private theorem sum_smul_tensorPow_fintype {ι : Type*} [Fintype ι] (c : ℂ)
+    (X : ι → TensorPow M) : ∑ i, c • X i = c • ∑ i, X i := by
+  classical
+  by_cases h : Fintype.card ι = 0
+  · have : IsEmpty ι := Fintype.card_eq_zero_iff.mp h
+    simp
+  · let r := Fintype.card ι - 1
+    have hr : Fintype.card ι = r + 1 := by
+      dsimp [r]
+      omega
+    let e : ι ≃ Fin (r + 1) := Fintype.equivFinOfCardEq hr
+    calc
+      ∑ i, c • X i = ∑ j, c • X (e.symm j) := (Equiv.sum_comp e.symm _).symm
+      _ = c • ∑ j, X (e.symm j) := finite_sum_smul_tensorPow c r _
+      _ = c • ∑ i, X i := congrArg (c • ·) (Equiv.sum_comp e.symm _)
+
+private theorem sum_smul_one_tensorPow_fintype {ι : Type*} [Fintype ι]
+    (c : ι → ℂ) (A : TensorPow M) : ∑ i, c i • A = (∑ i, c i) • A := by
+  classical
+  by_cases h : Fintype.card ι = 0
+  · have : IsEmpty ι := Fintype.card_eq_zero_iff.mp h
+    simp
+  · let r := Fintype.card ι - 1
+    have hr : Fintype.card ι = r + 1 := by
+      dsimp [r]
+      omega
+    let e : ι ≃ Fin (r + 1) := Fintype.equivFinOfCardEq hr
+    calc
+      ∑ i, c i • A = ∑ j, c (e.symm j) • A := (Equiv.sum_comp e.symm _).symm
+      _ = (∑ j, c (e.symm j)) • A := finite_sum_smul_one_tensorPow r _ A
+      _ = (∑ i, c i) • A := congrArg (· • A) (Equiv.sum_comp e.symm _)
 
 /-- 人手の `F_q := b_{π(q)_1} ⊠ ⋯ ⊠ b_{π(q)_M}`（`p` は人手の `π(q)`）。 -/
 noncomputable def kroneckerFamily (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ) (p : Fin M → Fin 4) :
@@ -55,13 +94,22 @@ theorem linComb_mem_kroneckerFamilyCombinations (b : Fin 4 → Matrix (Fin 2) (F
       = ∑ a ∈ t, κ a • ∑ p, d a p • kroneckerFamily b p :=
         Finset.sum_congr rfl fun a ha => by rw [← hd a ha]               -- `X_a` の表示
     _ = ∑ a ∈ t, ∑ p, κ a • (d a p • kroneckerFamily b p) := by
-        simp_rw [Finset.smul_sum]                                         -- `finite_sum_of_scalar_multiples` を右辺から左辺へ、各 `a` へ
+        apply Finset.sum_congr rfl
+        intro a _
+        exact (sum_smul_tensorPow_fintype (κ a) (fun p => d a p • kroneckerFamily b p)).symm
     _ = ∑ a ∈ t, ∑ p, (κ a * d a p) • kroneckerFamily b p := by
         simp_rw [scalar_multiple_is_associative_tensorPow]                -- `scalar_multiple_is_associative` を各項へ
-    _ = ∑ p, ∑ a ∈ t, (κ a * d a p) • kroneckerFamily b p :=
-        Finset.sum_comm                                                   -- `finite_double_sum_of_matrices_interchange`
+    _ = ∑ p, ∑ a ∈ t, (κ a * d a p) • kroneckerFamily b p := by
+        simp_rw [← Finset.sum_attach t, Finset.attach_eq_univ]
+        exact finite_double_sum_of_matrices_interchange
+          (fun a : {a // a ∈ t} => fun p =>
+            (κ a * d a p) • kroneckerFamily b p)
     _ = ∑ p, (∑ a ∈ t, κ a * d a p) • kroneckerFamily b p := by
-        simp_rw [Finset.sum_smul]                                         -- `finite_sum_of_scalar_multiples_of_one_matrix` を各 `q` へ
+        apply Finset.sum_congr rfl
+        intro p _
+        simp_rw [← Finset.sum_attach t, Finset.attach_eq_univ]
+        exact sum_smul_one_tensorPow_fintype
+          (fun a : {a // a ∈ t} => κ a * d a p) (kroneckerFamily b p)
 
 /-- 人手 Step 2: `s ∈ {0, …, M}` についての帰納法で示す `C(s)`:
 `s < k ≤ M` のすべての `k` で `X_k ∈ {b_1, …, b_4}` ならば `X_1 ⊠ ⋯ ⊠ X_M ∈ 𝒮`。
@@ -79,13 +127,14 @@ theorem siteProd_mem_kroneckerFamilyCombinations (b : Fin 4 → Matrix (Fin 2) (
         = siteProd M (fun k => b (p k)) := by
           congr 1; funext k; exact (hp k).symm                            -- `X_k = b_{a_k}`
       _ = kroneckerFamily b p := rfl                                      -- `q_0` と `F_{q_0}` の定義
-      _ = (1 : ℂ) • kroneckerFamily b p := (one_smul ℂ _).symm            -- `scalar_multiple_by_one` を右辺から左辺へ
+      _ = (1 : ℂ) • kroneckerFamily b p := (one_smul_tensorPow _).symm      -- `scalar_multiple_by_one` を右辺から左辺へ
       _ = (if p = p then (1 : ℂ) else 0) • kroneckerFamily b p := by
           rw [if_pos rfl]                                                 -- `def_kronecker_delta`
       _ = ∑ q, (if q = p then (1 : ℂ) else 0) • kroneckerFamily b q := by
-          rw [Finset.sum_eq_single p
-            (fun q _ hq => by rw [if_neg hq, zero_smul])                  -- `def_kronecker_delta` と `zero_scalar_multiple_is_zero_matrix`
-            (fun h => absurd (Finset.mem_univ p) h)]                      -- `finite_sum_of_matrices_with_single_nonzero_term` を右辺から左辺へ
+          apply (finite_sum_of_matrices_with_single_nonzero_term
+            (fun q => (if q = p then (1 : ℂ) else 0) • kroneckerFamily b q) p ?_).symm
+          intro q hq
+          rw [if_neg hq, zero_smul_tensorPow]                             -- `def_kronecker_delta` と `zero_scalar_multiple_is_zero_matrix`
   | s + 1, hs, x, hx => by
     have hsM : s < M := hs
     obtain ⟨c, hc⟩ := hb (x ⟨s, hsM⟩)                                     -- 仮定: `X_{s+1} = Σ_a c_a b_a`
