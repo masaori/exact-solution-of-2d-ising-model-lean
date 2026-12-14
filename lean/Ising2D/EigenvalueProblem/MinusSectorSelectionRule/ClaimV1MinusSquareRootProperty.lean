@@ -10,7 +10,7 @@
 | --- | --- |
 | 準備の `κ := (K_1)_ℂ`、`c := (i/2)κ = (i·2_ℂ^{-1})κ`、`X := cH_1^{(-)}` | `V1_minus_square_root_property` の冒頭の `obtain`（`κ` は Lean の `(K1 : ℂ)`）と、`i/2 = i·2_ℂ^{-1}` の読みの補題 `V1minusHalf_coeff_eq` |
 | 準備の `XX = XX`（等号の反射律） | `rfl` |
-| 準備の `c + c = iκ` の 10 行 | (+) の側の `c_add_c_eq_I_mul`（`PartitionFunction/ProjectionAndJordanWigner/DefinitionV1PlusSquareRoot.lean`。人手の (−) の準備の 10 行は (+) の側の 10 行と同じ鎖で、`κ`・`c` だけが違う。補題は `κ, c : ℂ` について述べてある） |
+| 準備の `c + c = iκ` の 10 行 | `c_add_c_eq_I_mul_for_minus`（本文の 10 行をそのまま置く） |
 | 主張の 9 行 `((V_1^{(-)})^{1/2})^2 = ⋯ = V_1^{(-)}` | `V1_minus_square_root_property` の `calc` の 9 段 |
 
 - 人手の `c`・`X`・`c_1, c_2` は、`c = (i·2_ℂ^{-1})κ`・`X = cH_1^{(-)}` の等式を持つ変数として置き、「`c` の定義」「`X` の定義」の行を
@@ -33,6 +33,7 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionV1PlusSquar
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1MinusSquareRoot
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1Minus
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 
 namespace Ising2D
 
@@ -48,6 +49,38 @@ theorem V1minusHalf_coeff_eq (K1 : ℝ) :
     _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (K1 : ℂ) := by
         rw [complex_div_eq_mul_inv Complex.I ((2 : ℝ) : ℂ) real_inclusion_two_ne_zero]
                                                         -- `def_complex_quotient`（`z → i`、`w → 2_ℂ`）
+
+/-- **`c := (i·2_ℂ^{-1})κ` について `c + c = iκ` の 10 行**: 本文 `V1_minus_square_root_property` の準備。 -/
+theorem c_add_c_eq_I_mul_for_minus (κ c : ℂ) (hc : c = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * κ) :
+    c + c = Complex.I * κ :=
+  calc c + c
+      = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * κ + (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * κ := by
+        rw [hc]                                         -- `c` の定義を 2 箇所へ
+    _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (κ + κ) := (complex_numbers_form_a_field_mul_add _ _ _).symm
+                                                        -- 分配律
+    _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (κ * 1 + κ * 1) := by
+        rw [complex_numbers_form_a_field_mul_one]       -- `1_ℂ` は積の単位元。2 箇所へ
+    _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (κ * (1 + 1)) := by
+        rw [complex_numbers_form_a_field_mul_add κ]     -- 分配律
+    _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (κ * ((2 : ℝ) : ℂ)) := by
+        rw [complex_one_add_one_eq_ofReal_two]          -- `one_plus_one_is_two_in_cc`（`2_ℂ` は `def_V1_plus_square_root` の `(2_ℝ)_ℂ`）
+    _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (((2 : ℝ) : ℂ) * κ) := by
+        rw [complex_numbers_form_a_field_mul_comm κ]    -- 積の可換律
+    _ = Complex.I * (((2 : ℝ) : ℂ)⁻¹ * (((2 : ℝ) : ℂ) * κ)) := complex_numbers_form_a_field_mul_assoc _ _ _
+                                                        -- 積の結合律
+    _ = Complex.I * ((((2 : ℝ) : ℂ)⁻¹ * ((2 : ℝ) : ℂ)) * κ) := by
+        rw [complex_numbers_form_a_field_mul_assoc]     -- 積の結合律
+    _ = Complex.I * (1 * κ) := by
+        have hz : (⟨(2 : ℝ), 0⟩ : ℂ) ≠ 0 := by
+          simpa only [complex_ofReal_eq_mk] using real_inclusion_two_ne_zero
+        have h : ((2 : ℝ) : ℂ)⁻¹ * ((2 : ℝ) : ℂ) = 1 := by
+          have hgroup := (multiplicative_group_of_cc_chain_inverse 2 0 hz).2.1
+          rw [← multiplicative_group_of_cc_chain_inv_eq 2 0 hz] at hgroup
+          simpa only [complex_ofReal_eq_mk] using hgroup
+        rw [h]
+                                                        -- `multiplicative_group_of_cc` の逆元の存在とその式
+    _ = Complex.I * κ := by
+        rw [complex_numbers_form_a_field_one_mul]       -- `1_ℂ` は積の単位元
 
 /-- **人手本文 `V1_minus_square_root_property`**: `((V_1^{(-)})^{1/2})^2 = V_1^{(-)}`（`A^2 := AA`）。
 人手の主張の 9 行と 1 対 1 の `calc`（対応はファイル冒頭の表）。 -/
@@ -80,7 +113,7 @@ theorem V1_minus_square_root_property (K1 : ℝ) :
           finset_sum_fin_complex_eq_finite_sum_of_complex_numbers.2.1 _ 0 rfl]; rfl
                                                         -- `def_finite_sum_of_complex_numbers`（`m → 1`、`z_j → c_j`）の `m = 1` と `m + 1 = 2` の段と `c_1 = c_2 = c`
     _ = matExp ((Complex.I * (K1 : ℂ)) • H1minus M) := by
-        rw [c_add_c_eq_I_mul (K1 : ℂ) c hc]             -- 準備の `c + c = iκ`
+        rw [c_add_c_eq_I_mul_for_minus (K1 : ℂ) c hc]             -- 準備の `c + c = iκ`
     _ = V1minus M K1 := rfl                             -- `def_V1_minus`
 
 end Ising2D

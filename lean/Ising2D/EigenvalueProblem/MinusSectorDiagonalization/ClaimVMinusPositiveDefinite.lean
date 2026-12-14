@@ -8,10 +8,122 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1MinusSqu
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimSumsOfRealEntryMatricesHaveRealEntries
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionOfOneHalfIsInverseOfTwo
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowTransposeOfMatrixSumsProductsAndScalarMultiples
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixSumsAndScalarMultiples
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 
 namespace Ising2D
 
 open Matrix
+
+/-- 本文の `iH_minus_is_real_symmetric` で使う `σʸσˣ = (-i)σᶻ` の成分計算。 -/
+theorem pauliY_mul_pauliX_eq_minus : pauliY * pauliX = (-Complex.I) • pauliZ := by
+  have hminusOneSquare : (-1 : ℂ) * (-1 : ℂ) = 1 := by
+    have hminusOne : (-1 : ℂ) = (⟨-1, 0⟩ : ℂ) := by
+      apply Complex.ext <;> simp
+    calc
+      (-1 : ℂ) * (-1 : ℂ) = (⟨-1, 0⟩ : ℂ) * ⟨-1, 0⟩ := by rw [hminusOne]
+      _ = ⟨(-1 : ℝ) * (-1) - 0 * 0, (-1) * 0 + 0 * (-1)⟩ :=
+        complex_mk_mul_mk (-1) 0 (-1) 0
+      _ = (⟨1, 0⟩ : ℂ) := by congr 1 <;> norm_num
+      _ = 1 := by apply Complex.ext <;> simp
+  have hnegI : (-1 : ℂ) * Complex.I = -Complex.I := by
+    calc
+      (-1 : ℂ) * Complex.I = (((-1 : ℝ) : ℂ)) * Complex.I := by
+        congr 1
+        apply Complex.ext <;> simp
+      _ = -Complex.I := (complex_neg_eq_ofReal_neg_one_mul Complex.I).symm
+  calc
+    pauliY * pauliX = !![0, -Complex.I; Complex.I, 0] * !![0, 1; 1, 0] := rfl
+    _ = !![0 * 0 + (-Complex.I) * 1, 0 * 1 + (-Complex.I) * 0;
+          Complex.I * 0 + 0 * 1, Complex.I * 1 + 0 * 0] := by
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
+    _ = !![0 + (-Complex.I) * 1, 0 + (-Complex.I) * 0;
+          Complex.I * 0 + 0, Complex.I * 1 + 0] := by
+      simp only [complex_zero_times_is_zero]
+    _ = !![(-Complex.I) * 1, (-Complex.I) * 0;
+          Complex.I * 0 + 0, Complex.I * 1 + 0] := by
+      rw [complex_zero_plus_is_original, complex_zero_plus_is_original]
+    _ = !![(-Complex.I) * 1, (-Complex.I) * 0;
+          Complex.I * 0, Complex.I * 1] := by
+      rw [complex_numbers_form_a_field_add_zero, complex_numbers_form_a_field_add_zero]
+    _ = !![(-Complex.I) * 1, (-Complex.I) * 0; 0, Complex.I * 1] := by
+      simp only [complex_times_zero_is_zero]
+    _ = !![(-Complex.I) * 1, (-Complex.I) * 0;
+          (-Complex.I) * 0, Complex.I * 1] := by
+      rw [complex_times_zero_is_zero]
+    _ = !![(-Complex.I) * 1, (-Complex.I) * 0;
+          (-Complex.I) * 0, Complex.I * ((-1) * (-1))] := by
+      rw [hminusOneSquare]
+    _ = !![(-Complex.I) * 1, (-Complex.I) * 0;
+          (-Complex.I) * 0, (Complex.I * (-1)) * (-1)] := by
+      rw [complex_numbers_form_a_field_mul_assoc Complex.I]
+    _ = !![(-Complex.I) * 1, (-Complex.I) * 0;
+          (-Complex.I) * 0, ((-1) * Complex.I) * (-1)] := by
+      rw [complex_numbers_form_a_field_mul_comm Complex.I (-1)]
+    _ = !![(-Complex.I) * 1, (-Complex.I) * 0;
+          (-Complex.I) * 0, (-Complex.I) * (-1)] := by
+      rw [hnegI]
+    _ = (-Complex.I) • !![1, 0; 0, -1] := by
+      ext i j
+      rw [matrix_smul_apply]
+      fin_cases i <;> fin_cases j <;> rfl
+    _ = (-Complex.I) • pauliZ := rfl
+
+/-- 本文の `iH_minus_is_real_symmetric` で使う隣接する二つの σᶻ の表示。 -/
+theorem sigmaZ_castSucc_mul_sigmaZ_succ_kronecker_minus {r : ℕ} (m : Fin (r + 1)) :
+    sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m)
+      = siteProd (r + 2) (Function.update (Function.update (1 : Fin (r + 2) → Matrix (Fin 2) (Fin 2) ℂ)
+          (Fin.succ m) pauliZ) (Fin.castSucc m) pauliZ) := by
+  -- 人手の `m` と `m+1` の添字（`finIndexToZZ` の像）は `1_ℤ` だけ違う（`def_index_set_from_one_to_n`）。
+  -- `succ m` の像 `ι_{ℕ→ℤ}(m.val + 1_ℕ) + 1_ℤ` は、`inclusion_nn_to_zz` の再帰の式 `ι(k + 1_ℕ) := ι(k) + 1_ℤ`（と Lean の `Fin` の値の定義）により定義どおり
+  have hsuccZ : finIndexToZZ (r + 2) (Fin.succ m) = finIndexToZZ (r + 2) (Fin.castSucc m) + 1 := rfl
+  have hab : (Fin.castSucc m : Fin (r + 2)) ≠ Fin.succ m := fun h => by
+    have := congrArg (finIndexToZZ (r + 2)) h
+    omega
+  calc
+    sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m)
+        = siteProd (r + 2) (Function.update 1 (Fin.castSucc m) pauliZ) * sigmaZ (Fin.succ m) := rfl
+                                                        -- `def_site_pauli_matrices`（`k → m`, `a → z`）
+    _ = siteProd (r + 2) (Function.update 1 (Fin.castSucc m) pauliZ)
+          * siteProd (r + 2) (Function.update 1 (Fin.succ m) pauliZ) := rfl
+                                                        -- `def_site_pauli_matrices`（`k → m+1`, `a → z`）
+    _ = siteProd (r + 2) (fun i =>
+          if i = Fin.castSucc m then pauliZ * 1
+          else if i = Fin.succ m then 1 * pauliZ else 1 * 1) := by
+      rw [← siteProd_mul]                               -- `kronecker_product_rule` (1)（`M → M_col`）
+      congr 1
+      funext i
+      simp only [Pi.mul_apply]
+      by_cases ha : i = Fin.castSucc m
+      · rw [ha, Function.update_self, Function.update_of_ne hab, if_pos rfl]; rfl
+      · by_cases hb : i = Fin.succ m
+        · rw [hb, Function.update_self, Function.update_of_ne hab.symm, if_neg hab.symm, if_pos rfl]; rfl
+        · rw [Function.update_of_ne ha, Function.update_of_ne hb, if_neg ha, if_neg hb]; rfl
+    _ = siteProd (r + 2) (fun i =>
+          if i = Fin.castSucc m then pauliZ
+          else if i = Fin.succ m then 1 * pauliZ else 1 * 1) := by
+      rw [mul_identity_matrix pauliZ]                   -- `identity_matrix_is_right_unit_of_mat_mult`（`m, n → 2`, `A → σ^z`。第 `m` 因子へ）
+    _ = siteProd (r + 2) (fun i =>
+          if i = Fin.castSucc m then pauliZ
+          else if i = Fin.succ m then pauliZ else 1 * 1) := by
+      rw [identity_matrix_mul pauliZ]                   -- `identity_matrix_is_left_unit_of_mat_mult`（`m, n → 2`, `A → σ^z`。第 `m+1` 因子へ）
+    _ = siteProd (r + 2) (Function.update (Function.update (1 : Fin (r + 2) → Matrix (Fin 2) (Fin 2) ℂ)
+          (Fin.succ m) pauliZ) (Fin.castSucc m) pauliZ) := by
+      rw [identity_matrix_mul (1 : Matrix (Fin 2) (Fin 2) ℂ)]
+                                                        -- `identity_matrix_is_left_unit_of_mat_mult`（`m, n → 2`, `A → I`。第 `m`・第 `m+1` 因子以外へ同時に適用）
+      congr 1                                           -- 両辺は同じ因子の並び（`Function.update` は `ite` の書き方の違いだけ）
+      funext i
+      by_cases ha : i = Fin.castSucc m
+      · rw [ha, Function.update_self, if_pos rfl]
+      · rw [Function.update_of_ne ha, if_neg ha]
+        by_cases hb : i = Fin.succ m
+        · rw [hb, Function.update_self, if_pos rfl]
+        · rw [Function.update_of_ne hb, if_neg hb]; rfl
+
 
 theorem boundaryG_kronecker_form_minus (r : ℕ) :
     finiteMatrixProduct (r + 1) (boundaryGFactor r)
@@ -115,13 +227,13 @@ theorem Y_castSucc_mul_Z_succ_minus {r : ℕ} (m : Fin (r + 1)) :
           · rw [if_neg hlt]; rfl
     _ = siteProd (r + 2) (Function.update (Function.update (1 : Fin (r + 2) → Matrix (Fin 2) (Fin 2) ℂ)
           (Fin.succ m) pauliZ) (Fin.castSucc m) ((-Complex.I) • pauliZ)) := by
-      rw [pauliY_mul_pauliX_eq]                         -- Step 0 の `σ^yσ^x = (-i)σ^z`
+      rw [pauliY_mul_pauliX_eq_minus]                   -- Step 0 の `σ^yσ^x = (-i)σ^z`
     _ = (-Complex.I) • siteProd (r + 2) (Function.update (Function.update (1 : Fin (r + 2) → Matrix (Fin 2) (Fin 2) ℂ)
           (Fin.succ m) pauliZ) (Fin.castSucc m) pauliZ) :=
       siteProd_update_smul _ (Fin.castSucc m) (-Complex.I) pauliZ
                                                         -- `kronecker_multilinear` の `r = 1` の場合（`j → m`, `c → -i`, `A_m → σ^z`, `A_{m+1} → σ^z`, `A_k → I`）。具体版 `siteProd_update_smul`
     _ = (-Complex.I) • (sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m)) := by
-      rw [sigmaZ_castSucc_mul_sigmaZ_succ_kronecker]    -- 準備の `σ^z_mσ^z_{m+1}` の表示
+      rw [sigmaZ_castSucc_mul_sigmaZ_succ_kronecker_minus]    -- 準備の `σ^z_mσ^z_{m+1}` の表示
 
 theorem boundaryYXY_transpose_minus (r : ℕ) :
     (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)))ᵀ
@@ -275,7 +387,7 @@ theorem sigmaZ_castSucc_mul_sigmaZ_succ_transpose_minus {r : ℕ} (m : Fin (r + 
     (sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m))ᵀ
         = (siteProd (r + 2) (Function.update (Function.update (1 : Fin (r + 2) → Matrix (Fin 2) (Fin 2) ℂ)
             (Fin.succ m) pauliZ) (Fin.castSucc m) pauliZ))ᵀ := by
-      rw [sigmaZ_castSucc_mul_sigmaZ_succ_kronecker]    -- Step 2 の準備の `σ^z_mσ^z_{m+1}` の表示
+      rw [sigmaZ_castSucc_mul_sigmaZ_succ_kronecker_minus]    -- Step 2 の準備の `σ^z_mσ^z_{m+1}` の表示
     _ = siteProd (r + 2) (fun i => if i = Fin.castSucc m then pauliZᵀ
           else if i = Fin.succ m then pauliZᵀ else (1 : Matrix (Fin 2) (Fin 2) ℂ)ᵀ) := by
       rw [siteProd_transpose, hform]                    -- `kronecker_transpose`（`M → M_col`, `A_m, A_{m+1} → σ^z`, `A_k → I`（`k ≠ m, m+1`））
@@ -295,13 +407,13 @@ theorem sigmaZ_castSucc_mul_sigmaZ_succ_transpose_minus {r : ℕ} (m : Fin (r + 
           else if i = Fin.succ m then pauliZ else 1) := by
       rw [pauliZ_transpose]                             -- `transpose_of_pauli_z`（第 `m` 因子と第 `m+1` 因子へ同時に適用）
     _ = sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m) := by
-      rw [sigmaZ_castSucc_mul_sigmaZ_succ_kronecker, hform]   -- Step 2 の準備の `σ^z_mσ^z_{m+1}` の表示
+      rw [sigmaZ_castSucc_mul_sigmaZ_succ_kronecker_minus, hform]   -- Step 2 の準備の `σ^z_mσ^z_{m+1}` の表示
 
 
 theorem sigmaZ_castSucc_mul_sigmaZ_succ_hasRealEntries_minus {r : ℕ} (m : Fin (r + 1)) :
     MatrixHasRealEntries (card_conf_is_at_least_one (r + 2)) (card_conf_is_at_least_one (r + 2))
       (sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m)) := by
-  rw [sigmaZ_castSucc_mul_sigmaZ_succ_kronecker]        -- Step 2 の準備の `σ^z_mσ^z_{m+1}` の表示
+  rw [sigmaZ_castSucc_mul_sigmaZ_succ_kronecker_minus]        -- Step 2 の準備の `σ^z_mσ^z_{m+1}` の表示
   refine siteProd_hasRealEntries _ (card_conf_is_at_least_one _) fun k => ?_          -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_m, A_{m+1} → σ^z`, `A_k → I`（`k ≠ m, m+1`））
   by_cases ha : k = Fin.castSucc m
   · rw [ha, Function.update_self]
@@ -372,6 +484,20 @@ theorem S1minus_eq_K1_smul_add (K1 : ℂ) (r : ℕ) :
 theorem S1minus_transpose_by_pauli_form (K1 : ℂ) (r : ℕ) :
     ((Complex.I * K1) • H1minus (r + 2))ᵀ =
       (Complex.I * K1) • H1minus (r + 2) := by
+  have htransposeAdd (A B : TensorPow (r + 2)) : (A + B)ᵀ = Aᵀ + Bᵀ := by
+    obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering (r + 2)
+    apply numberedMatrix_injective hord hσ
+    calc
+      numberedMatrix σ ((A + B)ᵀ) = (numberedMatrix σ (A + B))ᵀ := by
+        ext i k
+        rfl
+      _ = (numberedMatrix σ A + numberedMatrix σ B)ᵀ := by
+        rw [numberedMatrix_add]
+      _ = (numberedMatrix σ A)ᵀ + (numberedMatrix σ B)ᵀ :=
+        matrix_transpose_add _ _
+      _ = numberedMatrix σ (Aᵀ + Bᵀ) := by
+        rw [numberedMatrix_add]
+        congr 1
   calc
     ((Complex.I * K1) • H1minus (r + 2))ᵀ =
         (K1 • (∑ m : Fin (r + 1), sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m)) +
@@ -379,7 +505,7 @@ theorem S1minus_transpose_by_pauli_form (K1 : ℂ) (r : ℕ) :
             rw [S1minus_eq_K1_smul_add]
     _ = (K1 • (∑ m : Fin (r + 1), sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m)))ᵀ +
           (K1 • siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)))ᵀ := by
-            rw [Matrix.transpose_add]
+            exact htransposeAdd _ _
     _ = K1 • (∑ m : Fin (r + 1), sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m))ᵀ +
           K1 • (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)))ᵀ := by
             rw [transpose_smul_tensorPow, transpose_smul_tensorPow]

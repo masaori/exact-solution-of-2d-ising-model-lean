@@ -9378,7 +9378,7 @@ j_{\mathbb R}\theta_\mu + j_{\mathbb R}\theta_\nu
     kind: "claim",
     title: { tex: String.raw`\hat{Z}, \hat{Y} \text{ から } Z_j, Y_j \text{ を復元する}` },
     labels: ["recover_Z_Y_from_hat_Z_Y"],
-    lean: ["Ising2D.Z_eq_inverse_dft_integer", "Ising2D.Y_eq_inverse_dft_integer", "Ising2D.recover_integerHatZ", "Ising2D.recover_integerHatY", "Ising2D.integerHatZ_integerHatY_generate_algebra"],
+    lean: ["Ising2D.Z_eq_inverse_dft_integer", "Ising2D.Y_eq_inverse_dft_integer", "Ising2D.recover_integerHatZ", "Ising2D.recover_integerHatY"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}}\in\mathbb Z_{\geq2}`),

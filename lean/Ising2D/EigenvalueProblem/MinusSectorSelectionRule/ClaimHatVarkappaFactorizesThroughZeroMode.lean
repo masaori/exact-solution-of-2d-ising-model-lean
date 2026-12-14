@@ -5,7 +5,7 @@
 （`minus_sector_selection_rule_claim_hat_varkappa_factorizes_through_zero_mode`、
 ラベル **`hat_varkappa_factorizes_through_zero_mode`**）
 
-`ϰ̂` は `trace_of_epsilon_V_minus_via_hat_eigenvalues` の具体版 `HatFermiSetup.hatTraceFactor`、`ε̂_μ` は `hatEpsilon F.P M μ`、
+`ϰ̂` は `def_hat_varkappa` の具体版 `HatFermiSetup.hatTraceFactor`、`ε̂_μ` は `hatEpsilon F.P M μ`、
 `e(0)` は `zeroModeEnergy F.P`、`γ(θ_μ)` は `gammaFn F.P (thetaInteger M μ)` である。人手の `M_col` は Lean の `r + 2` で、
 人手の `μ ∈ 𝓜̂° = {1,…,M_col−1}` は写像の像 `finIndexToZZ (M_col − 1) j`（`j : Fin (M_col − 1)`。`ϰ̂` の積の側では
 `hatIdxOfFin (Fin.castSucc j)` と同じ整数）、零モード `μ = M_col` は `hatIdxOfFin (Fin.last _)` である。
@@ -74,7 +74,7 @@ theorem hatTraceFactor_eq_mul_zero_mode_step1 {r : ℕ} (F : HatFermiSetup (r + 
   calc F.hatTraceFactor
       = (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)
           * ∏ j : Fin (r + 2), 2 * Real.sinh (hatEpsilon F.P (r + 2) (hatIdxOfFin j).1 / 2) :=
-        F.hatTraceFactor_def                            -- `ϰ̂` の置き方（`trace_of_epsilon_V_minus_via_hat_eigenvalues`）と `P` の置き方
+        rfl                                                     -- `def_hat_varkappa` の `ϰ̂` と `P` の置き方
     _ = (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)
           * ((∏ j : Fin (r + 1), 2 * Real.sinh (hatEpsilon F.P (r + 2) (hatIdxOfFin (Fin.castSucc j)).1 / 2))
             * (2 * Real.sinh (hatEpsilon F.P (r + 2) (hatIdxOfFin (Fin.last (r + 1))).1 / 2))) := by

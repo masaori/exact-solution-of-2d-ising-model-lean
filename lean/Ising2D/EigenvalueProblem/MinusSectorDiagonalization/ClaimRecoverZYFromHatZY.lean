@@ -10,9 +10,6 @@
   `(M_col)_ℂ^{-1} ∑_{μ=1}^{N} exp(i(j_ℝ θ_{μ_ℤ})_ℂ) Ẑ_{μ_ℤ} = Z_{j_ℤ}`,
   `(M_col)_ℂ^{-1} ∑_{μ=1}^{N} exp(i(j_ℝ θ_{μ_ℤ})_ℂ) Ŷ_{μ_ℤ} = Y_{j_ℤ}`
 
-とくに `Ẑ_{1_ℤ},…,Ẑ_{N_ℤ}, Ŷ_{1_ℤ},…,Ŷ_{N_ℤ}` を含み `Z_Y_generate_algebra` の (ii)〜(iv) を満たす部分集合は
-`Mat(2^N, ℂ)` 全体である。
-
 ## 形式化の方針
 
 (+) の側の具体版 `DiagonalizationAndExponentialForm/ClaimRecoverZYFromCheckZY.lean` と同じ構成である。
@@ -36,23 +33,26 @@
   `integer_recover_exponent_real_chain`・`integer_recover_exponent_complex_chain` である。
   `M_col` が `j_ℤ - k_ℤ` を割り切らないことは、`j_ℤ - k_ℤ ≠ 0` と `|j_ℤ - k_ℤ| < M_col` から ℤ の算術で出す。
 * 指数法則 `scalar_exp_product` の行は具体版 `complex_scalar_exp_product` で引く。
-  `finite_sum_of_scalar_multiples`・`finite_sum_of_scalar_multiples_of_one_matrix` の行は mathlib の `Finset.smul_sum`・
-  `Finset.sum_smul` で表す。
-* 生成の「とくに」は手本の `checkZ_checkY_generate_algebra` と同じく、`Z_Y_generate_algebra` の閉性の構造
-  `MatrixClosed`・`ZYClosed` と生成された集合 `ZYGenerated` で述べ、最後に `Z_Y_generate_algebra` を当てる。
+  `finite_sum_of_scalar_multiples`・`finite_sum_of_scalar_multiples_of_one_matrix` の行は
+  `finite_sum_smul_tensorPow`・`finite_sum_smul_one_tensorPow` を使う。添字 `Fin M` は `M ≠ 0` から
+  `M = r + 1` と読んで、本文の有限和の形へ合わせる。
 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionIntegerMomentumFourier
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSum
-import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimZYGenerateAlgebra
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesWithSingleNonzeroTerm
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesNegatedRealIsNegationOfITimes
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesIsNegationOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 
 namespace Ising2D
@@ -147,8 +147,8 @@ theorem integer_recover_off_diagonal_term (hM : M ≠ 0) {j k : Fin M} (hkj : k 
     _ = ((M : ℂ) * 0) • A := by
         rw [deltaMod, if_neg hndvd]
                                 -- `M_col` は `j_ℤ - k_ℤ` を割り切らない。`def_delta_M`
-    _ = (0 : ℂ) • A := by rw [mul_zero]     -- `complex_times_zero_is_zero`
-    _ = 0 := zero_smul _ A                   -- `zero_scalar_multiple_is_zero_matrix`
+    _ = (0 : ℂ) • A := by rw [complex_times_zero_is_zero] -- `complex_times_zero_is_zero`
+    _ = 0 := zero_smul_tensorPow A           -- `zero_scalar_multiple_is_zero_matrix`
 
 /-- **整数運動量の離散フーリエ逆変換（人手の第 1・2 式の鎖の骨格）**。
 
@@ -162,7 +162,17 @@ theorem inverse_dft_integer (hM : M ≠ 0) (x : Fin M → TensorPow M) (m : Fin 
           * thetaInteger M (finIndexToZZ M μ) : ℝ) : ℂ)) •
         (∑ j : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ)
           * thetaInteger M (finIndexToZZ M μ) : ℝ) : ℂ)) • x j)
-      = (M : ℂ) • x m :=
+      = (M : ℂ) • x m := by
+  have hsum (c : ℂ) (X : Fin M → TensorPow M) :
+      (∑ j, c • X j) = c • ∑ j, X j := by
+    cases M with
+    | zero => exact False.elim (hM rfl)
+    | succ r => exact finite_sum_smul_tensorPow c r X
+  have hsumOne (c : Fin M → ℂ) (A : TensorPow M) :
+      (∑ j, c j • A) = (∑ j, c j) • A := by
+    cases M with
+    | zero => exact False.elim (hM rfl)
+    | succ r => exact finite_sum_smul_one_tensorPow r c A
   calc ∑ μ : Fin M, Complex.exp (Complex.I * ((((finIndexToZZ M m : ℤ) : ℝ)
           * thetaInteger M (finIndexToZZ M μ) : ℝ) : ℂ)) •
         (∑ j : Fin M, Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ)
@@ -172,7 +182,8 @@ theorem inverse_dft_integer (hM : M ≠ 0) (x : Fin M → TensorPow M) (m : Fin 
             * thetaInteger M (finIndexToZZ M μ) : ℝ) : ℂ)) •
           (Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ)
             * thetaInteger M (finIndexToZZ M μ) : ℝ) : ℂ)) • x j) := by
-        simp_rw [Finset.smul_sum]
+        refine Finset.sum_congr rfl fun μ _ => ?_
+        exact (hsum _ _).symm
       -- (∵ scalar_multiple_is_associative を N^2 個の項へ同時適用)
     _ = ∑ μ : Fin M, ∑ j : Fin M, (Complex.exp (Complex.I * ((((finIndexToZZ M m : ℤ) : ℝ)
             * thetaInteger M (finIndexToZZ M μ) : ℝ) : ℂ))
@@ -190,7 +201,8 @@ theorem inverse_dft_integer (hM : M ≠ 0) (x : Fin M → TensorPow M) (m : Fin 
             * thetaInteger M (finIndexToZZ M μ) : ℝ) : ℂ))
           * Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ)
             * thetaInteger M (finIndexToZZ M μ) : ℝ) : ℂ))) • x j := by
-        simp_rw [Finset.sum_smul]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        exact hsumOne _ (x j)
       -- (∵ scalar_exp_product を K = ℂ で N^2 個の項へ同時適用)
     _ = ∑ j : Fin M, (∑ μ : Fin M,
           Complex.exp (Complex.I * ((((finIndexToZZ M m : ℤ) : ℝ)
@@ -225,7 +237,7 @@ theorem inverse_dft_integer (hM : M ≠ 0) (x : Fin M → TensorPow M) (m : Fin 
         rw [deltaMod, sub_zero, if_pos (dvd_zero _)]
       -- (∵ 1_ℂ は積の単位元。complex_numbers_form_a_field)
     _ = (M : ℂ) • x m := by
-        rw [mul_one]
+        rw [complex_numbers_form_a_field_mul_one]
 
 /-- **`recover_Z_Y_from_hat_Z_Y` の第 1 式（`c` を掛ける前）**:
 `∑_{μ=1}^{N} exp(i(j_ℝ θ_{μ_ℤ})_ℂ) Ẑ_{μ_ℤ} = (M_col)_ℂ Z_{j_ℤ}`。 -/
@@ -255,7 +267,7 @@ theorem Z_eq_inverse_dft_integer (hM : 2 ≤ M) (m : Fin M) :
         integerHatZ M (finIndexToZZ M μ)
       = Z m := by
   rw [recover_integerHatZ hM, scalar_multiple_is_associative_tensorPow,
-    inv_mul_cancel₀ (Nat.cast_ne_zero.2 (by omega : M ≠ 0)), one_smul]
+    inv_mul_cancel₀ (Nat.cast_ne_zero.2 (by omega : M ≠ 0)), one_smul_tensorPow]
                                     -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
 /-- **`recover_Z_Y_from_hat_Z_Y` の第 2 式**:
@@ -266,40 +278,7 @@ theorem Y_eq_inverse_dft_integer (hM : 2 ≤ M) (m : Fin M) :
         integerHatY M (finIndexToZZ M μ)
       = Y m := by
   rw [recover_integerHatY hM, scalar_multiple_is_associative_tensorPow,
-    inv_mul_cancel₀ (Nat.cast_ne_zero.2 (by omega : M ≠ 0)), one_smul]
+    inv_mul_cancel₀ (Nat.cast_ne_zero.2 (by omega : M ≠ 0)), one_smul_tensorPow]
                                     -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
-
-/-! ## 生成 -/
-
-/-- **`recover_Z_Y_from_hat_Z_Y` の「とくに」（生成）**: `Ẑ_{μ_ℤ}, Ŷ_{μ_ℤ}` を全て含み、
-単位行列を含み和・スカラー倍・行列の積で閉じる部分集合 `T` は `Mat(2^N, ℂ)` 全体である。 -/
-theorem integerHatZ_integerHatY_generate_algebra (hM : 2 ≤ M)
-    (T : Set (TensorPow M)) (hT : MatrixClosed M T)
-    (hHatZ : ∀ μ : Fin M, integerHatZ M (finIndexToZZ M μ) ∈ T)
-    (hHatY : ∀ μ : Fin M, integerHatY M (finIndexToZZ M μ) ∈ T) :
-    T = Set.univ := by
-  -- 第 1 式と (iii) のスカラー倍・和で `Z_{j_ℤ} ∈ T`
-  have hZ : ∀ m : Fin M, Z m ∈ T := by
-    intro m
-    rw [← Z_eq_inverse_dft_integer hM m]
-    apply hT.closedSmul
-    apply hT.sum_mem
-    intro μ _
-    exact hT.closedSmul _ (hHatZ μ)
-  -- 第 2 式で同じく `Y_{j_ℤ} ∈ T`
-  have hY : ∀ m : Fin M, Y m ∈ T := by
-    intro m
-    rw [← Y_eq_inverse_dft_integer hM m]
-    apply hT.closedSmul
-    apply hT.sum_mem
-    intro μ _
-    exact hT.closedSmul _ (hHatY μ)
-  -- `S ⊆ T`、すなわち `T` は (i) も満たして閉じている
-  have hZY : ZYClosed M T := { hT with containsZ := hZ, containsY := hY }
-  -- `𝒜 ⊆ T` と `𝒜 = Mat(2^N, ℂ)`（`Z_Y_generate_algebra`）
-  apply Set.eq_univ_of_forall
-  intro X
-  have hX : X ∈ ZYGenerated M := by rw [Z_Y_generate_algebra]; trivial
-  exact hX T hZY
 
 end Ising2D
