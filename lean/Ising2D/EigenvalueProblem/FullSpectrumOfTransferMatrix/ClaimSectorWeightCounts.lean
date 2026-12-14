@@ -39,6 +39,9 @@ private theorem plus_weight_pair {r : ℕ} (F : CheckFermi (r + 2))
         = (1 / 2 : ℂ) * (1 + F.eta (CheckFermi.finsetOfWord (Fin.snoc (α := fun _ => Fin 2) ε' 1))) +
           (1 / 2 : ℂ) * (1 + F.eta T0) := rfl
     _ = (1 / 2 : ℂ) * (1 + -F.eta T0) + (1 / 2 : ℂ) * (1 + F.eta T0) := by rw [heta]
+    _ = (1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * (-F.eta T0) +
+          ((1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * F.eta T0) := by
+      rw [complex_numbers_form_a_field_mul_add, complex_numbers_form_a_field_mul_add]
     _ = 1 := by ring
 
 private theorem minus_weight_pair {r : ℕ} (F : HatFermiSetup (r + 2))
@@ -61,6 +64,10 @@ private theorem minus_weight_pair {r : ℕ} (F : HatFermiSetup (r + 2))
         = (1 / 2 : ℂ) * (1 - F.eta (HatFermiSetup.finsetOfBinWord (Fin.snoc (α := fun _ => Fin 2) ε' 1))) +
           (1 / 2 : ℂ) * (1 - F.eta T0) := rfl
     _ = (1 / 2 : ℂ) * (1 - -F.eta T0) + (1 / 2 : ℂ) * (1 - F.eta T0) := by rw [heta]
+    _ = (1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * F.eta T0 +
+          ((1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * (-F.eta T0)) := by
+      simp only [sub_eq_add_neg, neg_neg]
+      rw [complex_numbers_form_a_field_mul_add, complex_numbers_form_a_field_mul_add]
     _ = 1 := by ring
 
 /-- **本文 `count_of_plus_sector_weights`**。 -/
