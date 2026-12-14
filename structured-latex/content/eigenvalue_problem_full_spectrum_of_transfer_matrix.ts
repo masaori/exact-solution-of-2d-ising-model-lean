@@ -217,6 +217,7 @@ export default defineBlocks([
     kind: "definition",
     title: { tex: String.raw`\text{符号 } u^{(e)} \text{ と 2 進語の重み } |\epsilon|` },
     labels: ["def_signs_and_weight_of_binary_word"],
+    lean: ["Ising2D.binaryWordSign", "Ising2D.binaryWordWeight"],
     statement: [
       paragraph([
         math(String.raw`e \in \{0,1\}`),

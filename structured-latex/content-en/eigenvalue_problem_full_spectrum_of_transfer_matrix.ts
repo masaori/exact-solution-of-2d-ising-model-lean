@@ -218,6 +218,7 @@ export default defineBlocks([
     kind: "definition",
     title: { tex: String.raw`\text{The signs } u^{(e)} \text{ and the weight of a binary word } |\epsilon|` },
     labels: ["def_signs_and_weight_of_binary_word"],
+    lean: ["Ising2D.binaryWordSign", "Ising2D.binaryWordWeight"],
     statement: [
       paragraph([
         "For ",

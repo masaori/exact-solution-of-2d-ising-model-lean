@@ -8,10 +8,16 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwiceQuotientByTwoIsOriginal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
-private def binaryWordSign (e : Fin 2) : ℝ := if e = 1 then 1 else -1
+/-- 本文 `def_signs_and_weight_of_binary_word` の符号。 -/
+def binaryWordSign (e : Fin 2) : ℝ := if e = 1 then 1 else -1
+
+/-- 本文 `def_signs_and_weight_of_binary_word` の重み。 -/
+def binaryWordWeight (r : ℕ) (_hr : 1 ≤ r) (ε : Fin r → Fin 2) : ℕ :=
+  (CheckFermi.finsetOfWord ε).card
 
 private theorem binaryWordSign_cases (e : Fin 2) : e = 1 ∨ e = 0 := by
   fin_cases e <;> simp
@@ -20,7 +26,7 @@ private theorem binaryWordSign_cases (e : Fin 2) : e = 1 ∨ e = 0 := by
 theorem sign_product_over_binary_word_is_parity :
     ∀ (r : ℕ) (ε : Fin (r + 1) → Fin 2),
       (∏ j, binaryWordSign (ε j) : ℝ) =
-        (-1 : ℝ) ^ ((r + 1) - (CheckFermi.finsetOfWord ε).card)
+        (-1 : ℝ) ^ ((r + 1) - binaryWordWeight (r + 1) (by omega) ε)
   | 0, ε => by
       rcases binaryWordSign_cases (ε 0) with he | he
       · have hc : (CheckFermi.finsetOfWord ε).card = 1 := by
@@ -44,6 +50,7 @@ theorem sign_product_over_binary_word_is_parity :
   | r + 1, ε => by
       let ε' : Fin (r + 1) → Fin 2 := fun j => ε (Fin.castSucc j)
       have ih := sign_product_over_binary_word_is_parity r ε'
+      simp only [binaryWordWeight] at ih
       have hcount := card_finsetOfWord_castSucc ε
       have hle := card_finsetOfWord_le ε'
       rcases binaryWordSign_cases (ε (Fin.last (r + 1))) with he | he
@@ -103,12 +110,18 @@ private theorem complex_two_term_linear_rearrangement
     (a * z1 + b * w1) + (a * z0 + b * w0) =
       a * (z1 + z0) + b * (w1 + w0) := by
   calc (a * z1 + b * w1) + (a * z0 + b * w0)
-      = a * z1 + (b * w1 + (a * z0 + b * w0)) := add_assoc _ _ _
-    _ = a * z1 + ((b * w1 + a * z0) + b * w0) := by rw [← add_assoc (b * w1)]
-    _ = a * z1 + ((a * z0 + b * w1) + b * w0) := by rw [add_comm (b * w1) (a * z0)]
-    _ = a * z1 + (a * z0 + (b * w1 + b * w0)) := by rw [add_assoc (a * z0)]
-    _ = (a * z1 + a * z0) + (b * w1 + b * w0) := (add_assoc _ _ _).symm
-    _ = a * (z1 + z0) + b * (w1 + w0) := by rw [mul_add, mul_add]
+      = a * z1 + (b * w1 + (a * z0 + b * w0)) :=
+        complex_numbers_form_a_field_add_assoc _ _ _
+    _ = a * z1 + ((b * w1 + a * z0) + b * w0) := by
+        rw [← complex_numbers_form_a_field_add_assoc (b * w1)]
+    _ = a * z1 + ((a * z0 + b * w1) + b * w0) := by
+        rw [complex_numbers_form_a_field_add_comm (b * w1) (a * z0)]
+    _ = a * z1 + (a * z0 + (b * w1 + b * w0)) := by
+        rw [complex_numbers_form_a_field_add_assoc (a * z0)]
+    _ = (a * z1 + a * z0) + (b * w1 + b * w0) :=
+        (complex_numbers_form_a_field_add_assoc _ _ _).symm
+    _ = a * (z1 + z0) + b * (w1 + w0) := by
+        rw [complex_numbers_form_a_field_mul_add, complex_numbers_form_a_field_mul_add]
 
 /-- **人手 `linearity_of_sum_over_binary_words_of_complex_numbers`**: 複素数の二進語の和の線形性。 -/
 theorem linearity_of_sum_over_binary_words_of_complex_numbers :
@@ -137,22 +150,22 @@ theorem linearity_of_sum_over_binary_words_of_complex_numbers :
             binaryWordComplexSum_succ r _
         _ = binaryWordComplexSum r (fun ε' =>
               a * z1 ε' + (b * w1 ε' + (a * z0 ε' + b * w0 ε'))) := by
-            congr 1; funext ε'; exact add_assoc _ _ _
+            congr 1; funext ε'; exact complex_numbers_form_a_field_add_assoc _ _ _
         _ = binaryWordComplexSum r (fun ε' =>
               a * z1 ε' + ((b * w1 ε' + a * z0 ε') + b * w0 ε')) := by
-            congr 1; funext ε'; rw [← add_assoc (b * w1 ε')]
+            congr 1; funext ε'; rw [← complex_numbers_form_a_field_add_assoc (b * w1 ε')]
         _ = binaryWordComplexSum r (fun ε' =>
               a * z1 ε' + ((a * z0 ε' + b * w1 ε') + b * w0 ε')) := by
-            congr 1; funext ε'; rw [add_comm (b * w1 ε') (a * z0 ε')]
+            congr 1; funext ε'; rw [complex_numbers_form_a_field_add_comm (b * w1 ε') (a * z0 ε')]
         _ = binaryWordComplexSum r (fun ε' =>
               a * z1 ε' + (a * z0 ε' + (b * w1 ε' + b * w0 ε'))) := by
-            congr 1; funext ε'; rw [add_assoc (a * z0 ε')]
+            congr 1; funext ε'; rw [complex_numbers_form_a_field_add_assoc (a * z0 ε')]
         _ = binaryWordComplexSum r (fun ε' =>
               (a * z1 ε' + a * z0 ε') + (b * w1 ε' + b * w0 ε')) := by
-            congr 1; funext ε'; exact (add_assoc _ _ _).symm
+            congr 1; funext ε'; exact (complex_numbers_form_a_field_add_assoc _ _ _).symm
         _ = binaryWordComplexSum r (fun ε' =>
               a * (z1 ε' + z0 ε') + b * (w1 ε' + w0 ε')) := by
-            congr 1; funext ε'; rw [mul_add, mul_add]
+            congr 1; funext ε'; rw [complex_numbers_form_a_field_mul_add, complex_numbers_form_a_field_mul_add]
         _ = binaryWordComplexSum r (fun ε' => a * z' ε' + b * w' ε') := rfl
         _ = a * binaryWordComplexSum r z' + b * binaryWordComplexSum r w' :=
             linearity_of_sum_over_binary_words_of_complex_numbers r a b z' w'
@@ -243,6 +256,7 @@ theorem signed_sum_over_binary_words_of_exponentials_is_product_of_sinh
         = (∏ j, binaryWordSign (ε j) : ℝ) *
             Real.exp (∑ j, a j * (((ε j : Fin 2).val : ℝ) - 1 / 2)) := by
               rw [sign_product_over_binary_word_is_parity r ε]
+              simp only [binaryWordWeight]
       _ = (∏ j, binaryWordSign (ε j) : ℝ) *
             (∏ j, Real.exp (a j * (((ε j : Fin 2).val : ℝ) - 1 / 2))) := by
               rw [real_exp_of_finite_sum r]
