@@ -434,6 +434,8 @@
 
 ## 現在地
 
+- 2026-12-14: 本文から参照用ノートへ移した分配関数と行の極限の六つの主張に合わせ、具体版を採らなかった経路へ移した。行の極限の具体版は本文の一つの結論を述べる形に分けた。一対一の台帳は 1,211 行から 1,205 行、繋がりの台帳は 71 行から 63 行になった。分配関数の章の残りは「次の一歩」の行で扱う。
+
 - 2026-12-11: 一対一の検査の書き出し（`Dependencies.lean`）が、`Classical.choose`・`Exists.choose`（と `choose_spec`）に直接渡した述語の引数をたどらないようにした。述語は存在の証明の型（主張）で、`η_ε` のように存在から選んで定める記号の定義の本体が、述語の中で射影 `Qproj` に触れるだけで、本文が `Qproj` の構成を引かない箇所に「Lean だけが使う」が出ていた（Kaufman・SML の段の三章で 12 行）。存在の証明はたどる。origin/main の台帳の件数は変わらない（分離 0・繋がり 64・一般論 0・一対一 22）。
 - 2026-12-11: 行「大きさが 1 以上の前提つきの定義 `tensorPowTrace`・`realBilinearValue` を、本文が `def_trace`・`def_real_bilinear_value` を当てる残りの段にも当てる」を済ませ、表から消した。二つの定義を添字が一般の有限型の定義（`1 ≤ Fintype.card n` を前提に取る）にし、一般の有限型の x^⊤Py の主張と `trace_of_idempotent` に当てた。本文の c(M_col)・c_+(M_col) の具体版 `physicalRayleighSup`・`physicalEvenSectorRayleighSup` を置いた。`epsilon_eigenvalue_on_check_Q` (2) の「`im Q̌_ε` の 0 でない元を取る」は、`tr Q̌_ε = 1` から `Q̌_ε ≠ 0` を出す Lean だけの段（トレースを開いて `Matrix.trace_zero` を当てていた）をやめ、(1) の冒頭と同じく `dim_ℂ im Q̌_ε = 1` から取る形にした。トレースを開く段で残るのは、本文の主張の外の場合 `M = 0` の `trace_Qproj` だけである。
 
@@ -1279,7 +1281,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 未着手 | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
 | 一対一 | 本文の 12/13 の変更に具体版を合わせる: 複素数の exp の四つの主張 | 未着手 | なし | `exp_of_i_pi_is_minus_one`・`exp_of_i_two_pi_integer_is_one`・`complex_exp_of_natural_number_multiple_is_power`・`finite_geometric_sum_in_cc` の具体版を、本文と同じく Euler の公式と指数法則から導く形で置く。主に `MathematicalTools/MatrixExponentialAndCommutators` と `RealSquareRootExponentialAndHyperbolicFunctions`。これらを引く章の具体版の付け替えは、その章の行で行う |
 | 一対一 | 数学的道具立ての章の一対一（計算公式・線型空間の一般論・行列の指数関数など。約 160 行） | 未着手 | 三角関数・極形式・平方根の行、exp の四つの主張の行 | `MathematicalTools/` の残りのフォルダ |
-| 一対一 | 分配関数の章の一対一（約 80 行） | 未着手 | なし | `PartitionFunction/` |
+| 一対一 | 分配関数の章の一対一 | 進行中 | なし | `PartitionFunction/` の本文との対応を直す |
 | 一対一 | 固有値問題の (+) セクターの章の一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル。約 300 行） | 未着手 | 三角関数・極形式・平方根の行（λ±・v± と γ₂ の関係の項目） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue`。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
 | 一対一 | (−) セクターの対角化の章の一対一（約 310 行） | 未着手 | exp の四つの主張の行（それを引く行だけ） | `EigenvalueProblem/MinusSectorDiagonalization` |
 | 一対一 | (−) セクターの選択則と転送行列の全固有値の章の一対一（約 160 行） | 未着手 | exp の四つの主張の行（それを引く行だけ） | `EigenvalueProblem/MinusSectorSelectionRule`・`FullSpectrumOfTransferMatrix` |

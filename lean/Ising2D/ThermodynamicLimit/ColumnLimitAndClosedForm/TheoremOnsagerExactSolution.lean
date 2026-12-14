@@ -12,7 +12,7 @@
 
 | 人手証明 | 本ファイル |
 | --- | --- |
-| Step 1（`N_row → ∞`） | `onsager_limit_in_N_row_physical`（`ThermodynamicLimit/RowLimitAndMaxEigenvalue/ClaimPartitionFunctionSandwichAndLimitInNRow.lean`、人手 `limit_of_log_Z_in_N_row`） |
+| Step 1（`N_row → ∞`） | `onsager_limit_in_N_row_physical`（`ThermodynamicLimit/RowLimitAndMaxEigenvalue/PhysicalLimitInNRow.lean`、人手 `limit_of_log_Z_in_N_row`） |
 | Step 2（`c_between_Lambda_half_and_twice_Lambda_half` を引く `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M`） | 通しの定理では `rayleighSup_sandwich_LambdaM_physical`（`TheoremOnsagerUnconditional.lean`。下の 2 行の組で、Step 2 は `c_le_twice_c_plus_physical`） |
 | `c_between_Lambda_half_and_twice_Lambda_half` Step 1（`c(M) ≥ c_+(M) = Λ^{(1/2)}_M`） | `rayleighSup_sandwich_LambdaM_physical` の前半の 2 段（`c_plus_equals_Lambda_half_integer`（`c_plus_eq_LambdaM_half_physical`）と `c_plus_le_c`） |
 | `c_between_Lambda_half_and_twice_Lambda_half` Step 2（`c(M) ≤ 2c_+(M) = 2Λ^{(1/2)}_M`） | `c_le_twice_c_plus_physical`（準備の各行と 3 つの鎖と 1 対 1。通しの定理はこれを `rayleighSup_sandwich_LambdaM_physical` から引く） |

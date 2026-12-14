@@ -1,12 +1,12 @@
 /-
 # 全スピン反転行列の Jordan--Wigner 表示
 
-対応する人手証明（正本は `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`）:
+対応する人手証明（正本は `structured-latex/notes/blocks_unreached_from_final_theorems.ts`。2026-12-13 に、二つの最終定理の証明が使わないので本文から参照用ノートへ移した）:
 
 * `transfer_matrix_000f_claim_global_spin_flip_jordan_wigner_representation`
   （ラベル **`global_spin_flip_jordan_wigner_representation`**）
 
-本文でこの主張を引くのは記号の一覧 `def_transfer_matrix_symbols`（記号の出典）だけで、どの証明も根拠として引かない。
+本文でこの主張を引いていたのは記号の一覧 `def_transfer_matrix_symbols`（記号の出典）だけで、どの証明も根拠として引かなかった。
 
 人手の証明の第二の有限帰納法 `Q_m = (-√-1)^m P_m` は `zyPrefixProduct_eq_neg_i_pow_smul_xString`、
 終端 `ε = (√-1)^M Q_M` は `epsilon_eq_i_pow_smul_zyPrefixProduct` が、各段を `calc` の 1 段ずつで追う。

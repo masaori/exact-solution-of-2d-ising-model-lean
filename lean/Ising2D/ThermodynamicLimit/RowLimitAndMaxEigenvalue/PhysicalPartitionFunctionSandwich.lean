@@ -679,7 +679,7 @@ theorem W_real_is_positive_definite (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Co
   exact hρ
 
 /-- 人手 `W_real_is_positive_definite` を、実成分で組んだ `physicalSymTransferR` で読む
-（`physicalSymTransferR_eq_realMatrixOfRealEntries`。`ClaimPartitionFunctionSandwichAndLimitInNRow.lean`・`TheoremOnsagerUnconditional.lean` が使う形）。 -/
+（`physicalSymTransferR_eq_realMatrixOfRealEntries`。`PhysicalLimitInNRow.lean`・`TheoremOnsagerUnconditional.lean` が使う形）。 -/
 theorem physicalSymTransferR_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) (x : Conf M → ℝ) (hx : x ≠ 0) :
     0 < realBilinearValue (card_conf_is_at_least_one M) x (physicalSymTransferR M K1 K2) x := by
   rw [physicalSymTransferR_eq_realMatrixOfRealEntries K1 hK2]

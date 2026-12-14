@@ -1,12 +1,12 @@
 /-
 # 第一の結合定数と双対結合定数の双対関係
 
-対応する人手証明（正本は `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`）:
+対応する人手証明（正本は `structured-latex/notes/blocks_unreached_from_final_theorems.ts`。2026-12-13 に、二つの最終定理の証明が使わないので本文から参照用ノートへ移した）:
 
 * `transfer_matrix_000j_claim_first_dual_coupling_relation`
   （ラベル **`first_dual_coupling_relation`**）
 
-本文でこの主張を引くのは記号の一覧 `def_transfer_matrix_symbols`（記号の出典）だけで、どの証明も根拠として引かない。
+本文でこの主張を引いていたのは記号の一覧 `def_transfer_matrix_symbols`（記号の出典）だけで、どの証明も根拠として引かなかった。
 
 ## 人手証明との対応
 

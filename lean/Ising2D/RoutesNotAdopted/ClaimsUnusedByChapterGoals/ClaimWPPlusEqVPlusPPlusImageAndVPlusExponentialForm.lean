@@ -1,7 +1,7 @@
 /-
 # `ε` の固有値 `+1` の固有空間への射影と Jordan–Wigner 表示の章の章末の主張
 
-対応する人手証明（正本は `structured-latex/content/partition_function_projection_and_jordan_wigner.ts`）:
+対応する人手証明（正本は `structured-latex/notes/blocks_unreached_from_final_theorems.ts`。2026-12-13 に、二つの最終定理の証明が使わないので本文から参照用ノートへ移した）:
 
 * `projection_and_jordan_wigner_claim_W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`
   （ラベル **`W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form`**）
@@ -23,7 +23,7 @@
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.PhysicalSymTransferBridge
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonProjectors
-import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimVPlusExponentialForm
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimVPlusExponentialForm
 
 namespace Ising2D
 

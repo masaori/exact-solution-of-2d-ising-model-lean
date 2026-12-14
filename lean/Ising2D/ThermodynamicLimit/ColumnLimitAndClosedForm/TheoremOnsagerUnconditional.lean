@@ -48,7 +48,7 @@ import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimVPlusDataFromEigenvalue
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.TheoremMaxEigenvalueSimple
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPlusClosedForm
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerExactSolution
-import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimPartitionFunctionSandwichAndLimitInNRow
+import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.PhysicalLimitInNRow
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimWEqVPlusOnEvenSector
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealFixedVectorIffInclusionInEvenEigenvectors
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.TheoremMaxEigenvectorInEvenSector
@@ -500,7 +500,7 @@ theorem rayleighSup_sandwich_LambdaM_physical (P : IsingParam) (hM2 : 2 ≤ M) :
 /-! ## Step 1: `N_row → ∞` の極限
 
 人手 `limit_of_log_Z_in_N_row` を具体的な `Z` と `c(M)` に適用したもの `onsager_limit_in_N_row_physical` は、
-本文の章「N→∞ の極限と最大固有値」のファイル `ThermodynamicLimit/RowLimitAndMaxEigenvalue/ClaimPartitionFunctionSandwichAndLimitInNRow.lean` にある。 -/
+本文の章「N→∞ の極限と最大固有値」のファイル `ThermodynamicLimit/RowLimitAndMaxEigenvalue/PhysicalLimitInNRow.lean` にある。 -/
 
 /-! ## Onsager の厳密解 -/
 
@@ -519,7 +519,7 @@ theorem onsager_exact_solution_unconditional (P : IsingParam) :
           atTop
           (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
             + 1 / (4 * Real.pi) * ∫ θ in (0 : ℝ)..(2 * Real.pi), gammaFn P θ)) :=
-  ⟨fun _ hm => (onsager_limit_in_N_row_physical P.K1_pos P.K2_pos hm).1,
+  ⟨fun _ hm => onsager_limit_in_N_row_physical P.K1_pos P.K2_pos hm,
     onsager_limit_in_M P (cM := fun m => physicalRayleighSup m P.K1 P.K2)
       (fun _ hm => rayleighSup_sandwich_LambdaM_physical P hm)⟩
 

@@ -1,7 +1,7 @@
 /-
 # スカラー倍された因子から作る接頭積（必要十分版）
 
-対応する人手証明のラベル: `<global_spin_flip_jordan_wigner_representation>`。
+対応する人手証明のラベル: `<global_spin_flip_jordan_wigner_representation>`（2026-12-13 に、二つの最終定理の証明が使わないので本文から参照用ノート `blocks_unreached_from_final_theorems.ts` へ移した）。
 
 ## 本文との段対応
 

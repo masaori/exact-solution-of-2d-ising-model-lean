@@ -11,7 +11,7 @@
 およびスカラー作用と行列積の左右の両立だけである。
 -/
 import Ising2D.NecSuf.ScalarPrefixProduct
-import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimGlobalSpinFlipJordanWignerRepresentation
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimGlobalSpinFlipJordanWignerRepresentation
 
 namespace Ising2D
 
