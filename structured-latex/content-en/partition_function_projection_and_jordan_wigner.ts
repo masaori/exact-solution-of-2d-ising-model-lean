@@ -1855,7 +1855,7 @@ V_2
     origin: { path: "structured-latex/content/004_transfer_matrix.ts", ordinal: 4 },
     title: { tex: String.raw`\varepsilon\text{ squared}` },
     labels: ["epsilon_square_and_eigenvalues", "epsilon_square_identity"],
-    lean: ["Ising2D.epsilon_mul_self", "Ising2D.epsilon_square_and_eigenvalues_kronecker_form"],
+    lean: ["Ising2D.epsilon_mul_self"],
     statement: [
       paragraph([
         "Let ",
