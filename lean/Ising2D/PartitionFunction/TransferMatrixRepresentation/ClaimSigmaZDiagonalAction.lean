@@ -22,8 +22,10 @@ Lean の定理との対応:
 * `sigmaZ_mul_sigmaZ_apply_of_ne` ↔ `site_sigma_z_product_is_diagonal`（成分で述べた形。人手の準備と 3 行と同じ順）
 * `sigmaZ_mul_sigmaZ_apply_configBasisIso_self` ↔ `site_sigma_z_product_diagonal_entry`（人手の 8 行と同じ順）
 * `sigmaZ_mul_sigmaZ_mulVec_basisVec` ↔ `sigma_z_product_action`（人手の 6 行と同じ順:
-  `mat_mult_associative_mulVec_tensorPow`（`mat_mult_associative`）→ 作用 → `mulVec_smul` → 作用 →
-  `scalar_multiple_is_associative_confVec`（`scalar_multiple_is_associative`）→ `mul_comm`）
+  `mat_mult_associative_mulVec_tensorPow`（`mat_mult_associative`）→ 作用 →
+  `mulVec_smul_from_matrix`（`scalar_multiple_factors_out_of_right_factor`）→ 作用 →
+  `scalar_multiple_is_associative_confVec`（`scalar_multiple_is_associative`）→
+  `complex_numbers_form_a_field_mul_comm`）
 
 人手と 1 対 1 でないのは `sigmaZ_eq_diagonal` である（`site_sigma_z_product_is_diagonal`・`site_sigma_z_product_diagonal_entry` の具体版は `sigmaZ_mul_sigmaZ_apply_of_ne`・`sigmaZ_mul_sigmaZ_apply_configBasisIso_self` に置いた）。
 人手は、場合分け（`σ^z e_{i_m} = μ(m)_ℂ e_{i_m}`）から固有ベクトルの等式を示し、対角性はクロネッカー積の成分の 0 の因子
@@ -43,6 +45,7 @@ import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBa
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerProductRuleOnVectors
@@ -232,10 +235,37 @@ theorem sigmaZ_mulVec_basisVec (m : Fin M) (I : Conf M) :
     _ = sgnC (I m) • basisVec I := by
         rw [Function.update_eq_self, he, basisVec_eq_vecKron] -- `def_config_basis_iso`
 
+private theorem mulVec_smul_from_matrix (a : ℂ) (A : TensorPow M) (v : Conf M → ℂ) :
+    A *ᵥ (a • v) = a • (A *ᵥ v) := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  let Aν : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i j => A (σ i) (σ j)
+  let vν : Matrix (Fin n) (Fin 1) ℂ := vecToColumn (fun j => v (σ j))
+  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
+  calc (A *ᵥ (a • v)) (σ i)
+      = (Aν * (a • vν)) i 0 := by
+        rw [tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ, matrix_mul_apply_sum]
+        simp only [Aν, vν, Matrix.smul_apply, Matrix.of_apply, vecToColumn,
+          Pi.smul_apply]
+    _ = (a • (Aν * vν)) i 0 := congrArg (fun B => B i 0) (mul_smul_matrix a Aν vν)
+    _ = (a • (A *ᵥ v)) (σ i) := by
+        simp only [matrix_smul_apply, matrix_mul_apply_sum, Pi.smul_apply, smul_eq_mul,
+          Aν, vν, Matrix.of_apply, vecToColumn,
+          tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ]
+
 theorem sigmaZ_mul_sigmaZ_mulVec_basisVec (m m' : Fin M) (I : Conf M) :
     (sigmaZ m * sigmaZ m') *ᵥ basisVec I = (sgnC (I m) * sgnC (I m')) • basisVec I := by
-  rw [mat_mult_associative_mulVec_tensorPow, sigmaZ_mulVec_basisVec, Matrix.mulVec_smul,
-    sigmaZ_mulVec_basisVec, scalar_multiple_is_associative_confVec, mul_comm]
+  calc
+    (sigmaZ m * sigmaZ m') *ᵥ basisVec I
+        = sigmaZ m *ᵥ (sigmaZ m' *ᵥ basisVec I) :=
+          mat_mult_associative_mulVec_tensorPow _ _ _
+    _ = sigmaZ m *ᵥ (sgnC (I m') • basisVec I) := by rw [sigmaZ_mulVec_basisVec]
+    _ = sgnC (I m') • (sigmaZ m *ᵥ basisVec I) :=
+          mulVec_smul_from_matrix _ _ _
+    _ = sgnC (I m') • (sgnC (I m) • basisVec I) := by rw [sigmaZ_mulVec_basisVec]
+    _ = (sgnC (I m') * sgnC (I m)) • basisVec I :=
+          scalar_multiple_is_associative_confVec _ _ _
+    _ = (sgnC (I m) * sgnC (I m')) • basisVec I := by
+          rw [complex_numbers_form_a_field_mul_comm (sgnC (I m')) (sgnC (I m))]
 
 /-- **人手 `site_sigma_z_product_is_diagonal`**（`def_diagonal_matrix` に沿って成分で述べた形）:
 `k ≠ l` なら `(σ^z_m σ^z_{m'})_{kl} = 0_ℂ`。
