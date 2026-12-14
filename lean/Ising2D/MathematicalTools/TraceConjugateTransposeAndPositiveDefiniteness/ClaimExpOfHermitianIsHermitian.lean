@@ -16,7 +16,7 @@
 | 準備 `(S^m)^* = S^m` の `m = 0` の 3 行と `m → m+1` の 6 行（`star_preserves_norm_and_limits` (1) の第 1 式） | `tensorPow_pow_conjTranspose_of_conjTranspose_eq` の 2 つの `calc` |
 | 部分和 `E_N := Σ_{m=0}^{N}(1/m!)S^m` と成分の式 `(E_N)_{kl} = Σ_{m=0}^{N}(1/m!)_ℂ(S^m)_{kl}` | `expPartialSum`、`expPartialSum_apply`（`ClaimExpOfSymmetricIsSymmetric.lean`） |
 | `((E_N)^*)_{kl}` の 8 行と「すべての `N` で `E_N^* = E_N`」 | `expPartialSum_conjTranspose_apply` の `calc` の 8 段、`expPartialSum_conjTranspose` |
-| `def_exp` (1) の `E_N → exp(S)`、`star_preserves_norm_and_limits` (3) の `E_N^* → exp(S)^*`、`E_N^* = E_N` による書き換え、`matrix_norm_triangle_inequality` (4)（極限の一意性） | `matExp_conjTranspose_of_conjTranspose_eq` の `hE`・`hT`・書き換え・`tendsto_nhds_unique` |
+| `def_exp` (1) の `E_N → exp(S)`、`star_preserves_norm_and_limits` (3) の `E_N^* → exp(S)^*`、`E_N^* = E_N` による書き換え、`matrix_norm_triangle_inequality` (4)（極限の一意性） | `matExp_conjTranspose_of_conjTranspose_eq` の `hE`・`hT`・書き換え・`matrix_limit_unique` |
 
 * 行列は `TensorPow M`（添字 `Conf M`）で述べる。使う側（`exp_hermitian_is_positive_definite`・`W_is_real_symmetric_positive_definite` の Step 2）が
   `TensorPow M` の `matExp` だからである。人手の `n` は `2^{M_col}` にあたる。添字が `Conf M` なので、
@@ -36,9 +36,9 @@
   読み替えた `complex_conjugate_star_sum_range`（`N → N + 1`。`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifferenceStarForm.lean`）と、積の具体版 `complex_conjugate_of_product_eq`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifference.lean`）を引く。
 * `def_exp` (1) の「部分和 `Σ_{m=0}^{N}` が `exp(S)` へ収束する」は、`def_exp` の具体版 `matrix_exp_eq_limit_of_partial_sums` で引く。ノルムは mathlib の Frobenius ノルムで、
   `def_matrix_norm` の行列ノルムと値が一致する。極限の段で `ℝ` へ脱出する（人手の主張に書いてある）。
-* 極限の一意性（人手 `matrix_norm_triangle_inequality` (4)）は、本文に Lean の具体版が無く、
-  `ClaimExpOfSymmetricIsSymmetric.lean` と同じく mathlib の `tendsto_nhds_unique` を引く。
+* 極限の一意性（人手 `matrix_norm_triangle_inequality` (4)）は、具体版 `matrix_limit_unique` を引く。
 -/
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifferenceStarForm
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimExpOfSymmetricIsSymmetric
@@ -147,6 +147,6 @@ theorem matExp_conjTranspose_of_conjTranspose_eq (hd : 1 ≤ Fintype.card (Conf 
   -- `E_N^* = E_N` なので `E_N → exp(S)^*`
   simp only [expPartialSum_conjTranspose hd S hS] at hT
   -- `matrix_norm_triangle_inequality` (4)（極限の一意性）
-  exact tendsto_nhds_unique (tendsto_iff_norm_sub_tendsto_zero.2 hT) hE
+  exact matrix_limit_unique _ _ _ hT (tendsto_iff_norm_sub_tendsto_zero.1 hE)
 
 end Ising2D

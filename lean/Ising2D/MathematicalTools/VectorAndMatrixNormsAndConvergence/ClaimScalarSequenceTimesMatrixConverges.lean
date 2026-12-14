@@ -6,12 +6,13 @@
 
 人手の 3 行の鎖 `‖c_NA − cA‖ = ‖(c_N − c)A‖ = |c_N − c|‖A‖ → 0` と 1 対 1 に対応する。
 1 行目は具体版 `smul_sub_smul_matrix`（人手 `difference_of_scalar_multiples_of_one_matrix`）、2 行目は Frobenius ノルムの
-`norm_smul`（人手 `matrix_norm_triangle_inequality` (2)。値が `def_matrix_norm` の行列ノルムと一致するノルムでの同じ主張）、
+具体版 `matrix_norm_smul`（人手 `matrix_norm_triangle_inequality` (2)）、
 3 行目は実数列 `|c_N − c|` に定数 `‖A‖` を掛けた列の極限（`Filter.Tendsto.mul_const`）である。
 
 必要十分版は `Ising2D/NecSuf/ContinuityOfProductsAndScalarMultiples.lean` の `NecSuf.smul_tendsto'`、
 この具体版をその特殊化として導くのは `ClaimContinuityOfProductsAndScalarMultiplesFromNecSuf.lean`。
 -/
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Complex.Basic
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrix
@@ -30,7 +31,7 @@ theorem smul_matrix_tendsto {n : ℕ} (c : ℕ → ℂ) (clim : ℂ) (A : Matrix
     calc ‖c N • A - clim • A‖
         = ‖(c N - clim) • A‖ := by rw [smul_sub_smul_matrix]
                                                         -- `difference_of_scalar_multiples_of_one_matrix`（`m → n`、`a → c_N`、`b → c`）
-      _ = ‖c N - clim‖ * ‖A‖ := norm_smul _ _
+      _ = ‖c N - clim‖ * ‖A‖ := matrix_norm_smul _ _
                                                         -- `matrix_norm_triangle_inequality` (2)（`c → c_N − c`）
   -- `|c_N − c| → 0` と、収束する実数列に定数を掛けた列の極限
   simp_rw [heq]

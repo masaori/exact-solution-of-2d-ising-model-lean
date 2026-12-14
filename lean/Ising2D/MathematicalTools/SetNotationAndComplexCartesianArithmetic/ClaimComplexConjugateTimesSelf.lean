@@ -13,8 +13,7 @@
 - 人手の `z = (x,y)` は Lean の `⟨z.re, z.im⟩ : ℂ`、複素共役 `def_complex_conjugate` は `star`（具体版 `complex_star_mk` の段で受ける）、
   `definition_of_cc` の積は mathlib の ℂ の積の定義と同じ式なので、それを開く段は `rfl` である。
 - 人手の絶対値 `def_abs_arg` は Lean の `‖z‖`（`DefinitionComplexAbsoluteValue.lean`）である。
-  `abs_basic_properties` (2)（`|z|^2 = x^2 + y^2`）は具体版の宣言が無く、mathlib の `Complex.sq_norm`（`‖z‖^2 = normSq z`）と
-  `Complex.normSq_apply`（`normSq z = x x + y y`）で受ける。
+  `abs_basic_properties` (1)（`|z|^2 = x^2 + y^2`）は具体版 `abs_basic_properties_sq` で受ける。
 - `inclusion_rr_to_cc` の `r_ℂ = (r, 0)` は具体版 `complex_ofReal_eq_mk` で受ける。
 
 ## 必要十分版
@@ -25,6 +24,7 @@
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexConjugate
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionComplexAbsoluteValue
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
 import Mathlib.Tactic.Ring
 
 namespace Ising2D
@@ -39,11 +39,11 @@ theorem complex_conjugate_times_self (z : ℂ) :
                                                   -- 1 行目: `def_complex_conjugate`
     _ = (⟨z.re * z.re - (-z.im) * z.im, z.re * z.im + (-z.im) * z.re⟩ : ℂ) := rfl
                                                   -- 2 行目: `definition_of_cc` の積
-    _ = (⟨z.re * z.re + z.im * z.im, 0⟩ : ℂ) := by
+    _ = (⟨z.re ^ 2 + z.im ^ 2, 0⟩ : ℂ) := by
         congr 1 <;> ring                          -- 3 行目: ℝ の四則
     _ = (⟨‖z‖ ^ 2, 0⟩ : ℂ) := by
-        rw [Complex.sq_norm, Complex.normSq_apply]
-                                                  -- 4 行目: `abs_basic_properties` (2)
+        rw [abs_basic_properties_sq]
+                                                  -- 4 行目: `abs_basic_properties` (1)
     _ = ((‖z‖ ^ 2 : ℝ) : ℂ) := (complex_ofReal_eq_mk _).symm
                                                   -- 5 行目: `inclusion_rr_to_cc`
 

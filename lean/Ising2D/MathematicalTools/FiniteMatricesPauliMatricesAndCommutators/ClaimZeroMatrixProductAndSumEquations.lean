@@ -17,7 +17,7 @@
   具体版 `finite_sum_of_complex_zeros` で出す（`n = 0` は空の和）。
 * `matrix_sum_with_itself_zero_implies_zero` の準備の `2_ℂ = ι(2)` は `complexTwo`、成分の鎖の 4 行目が引く `one_plus_one_is_two_in_cc`
   は、具体版 `complex_one_add_one` を `complexTwo` の書き方へ読む `one_add_one_eq_complexTwo`、
-  `2_ℂ ≠ 0_ℂ` の鎖は `complexTwo_ne_zero`、逆元 `2_ℂ^{-1}` の取り方（`complex_numbers_form_a_field` の逆元の存在）は `inv_mul_cancel₀` である。
+  `2_ℂ ≠ 0_ℂ` の鎖は `complexTwo_ne_zero`、逆元 `2_ℂ^{-1}` は `complex_numbers_form_a_field` の存在主張から取る。
   成分の鎖の 11 行は `matrix_eq_zero_of_add_self_eq_zero_apply` の 11 段と 1 対 1 である。
 * `matrix_summand_from_sum_equation` の成分の鎖の 8 行は `matrix_eq_sub_of_add_eq_apply` の 8 段と 1 対 1 である。
   `0_ℂ + z = z`（`complex_zero_plus_is_original`）は具体版 `complex_zero_plus_is_original`、
@@ -35,6 +35,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -76,18 +77,19 @@ theorem complexTwo_ne_zero : complexTwo ≠ 0 := by
 
 /-- **`matrix_sum_with_itself_zero_implies_zero`** の成分の鎖: `X + X = O` なら `X_{ik} = O_{ik}`。 -/
 theorem matrix_eq_zero_of_add_self_eq_zero_apply {m p : ℕ} (X : Matrix (Fin m) (Fin p) ℂ)
-    (h : X + X = 0) (i : Fin m) (k : Fin p) : X i k = (0 : Matrix (Fin m) (Fin p) ℂ) i k :=
+    (h : X + X = 0) (i : Fin m) (k : Fin p) : X i k = (0 : Matrix (Fin m) (Fin p) ℂ) i k := by
+  obtain ⟨twoInv, _, hleft⟩ :=
+    complex_numbers_form_a_field.2.2.2.2 complexTwo complexTwo_ne_zero
   calc X i k
-      = 1 * X i k := (one_mul _).symm                                              -- `1_ℂ` は積の単位元
-    _ = (complexTwo⁻¹ * complexTwo) * X i k := by
-          rw [inv_mul_cancel₀ complexTwo_ne_zero]                                  -- `2_ℂ^{-1}` の取り方
-    _ = complexTwo⁻¹ * (complexTwo * X i k) := mul_assoc _ _ _                     -- 積の結合律
-    _ = complexTwo⁻¹ * ((1 + 1) * X i k) := by rw [one_add_one_eq_complexTwo]     -- `one_plus_one_is_two_in_cc` を右辺から左辺へ
-    _ = complexTwo⁻¹ * (1 * X i k + 1 * X i k) := by rw [add_mul]                 -- 分配律
-    _ = complexTwo⁻¹ * (X i k + X i k) := by rw [one_mul]                          -- `1_ℂ` は積の単位元（2 か所）
-    _ = complexTwo⁻¹ * (X + X) i k := by rw [matrix_sum_apply]                     -- `def_matrix_sum`
-    _ = complexTwo⁻¹ * (0 : Matrix (Fin m) (Fin p) ℂ) i k := by rw [h]            -- 仮定 `X + X = O`
-    _ = complexTwo⁻¹ * 0 := by rw [matrix_zero_apply]                              -- `def_zero_matrix`
+      = 1 * X i k := (complex_numbers_form_a_field_one_mul _).symm                 -- `complex_numbers_form_a_field` の積の単位元
+    _ = (twoInv * complexTwo) * X i k := by rw [hleft]                           -- `2_ℂ^{-1}` の取り方
+    _ = twoInv * (complexTwo * X i k) := complex_numbers_form_a_field_mul_assoc _ _ _ -- 積の結合律
+    _ = twoInv * ((1 + 1) * X i k) := by rw [one_add_one_eq_complexTwo]          -- `one_plus_one_is_two_in_cc` を右辺から左辺へ
+    _ = twoInv * (1 * X i k + 1 * X i k) := by rw [complex_numbers_form_a_field_add_mul] -- 分配律
+    _ = twoInv * (X i k + X i k) := by rw [complex_numbers_form_a_field_one_mul] -- `1_ℂ` は積の単位元（2 か所）
+    _ = twoInv * (X + X) i k := by rw [matrix_sum_apply]                          -- `def_matrix_sum`
+    _ = twoInv * (0 : Matrix (Fin m) (Fin p) ℂ) i k := by rw [h]                 -- 仮定 `X + X = O`
+    _ = twoInv * 0 := by rw [matrix_zero_apply]                                   -- `def_zero_matrix`
     _ = 0 := complex_times_zero_is_zero _                                          -- `complex_times_zero_is_zero`
     _ = (0 : Matrix (Fin m) (Fin p) ℂ) i k := (matrix_zero_apply _ _).symm        -- `def_zero_matrix`
 

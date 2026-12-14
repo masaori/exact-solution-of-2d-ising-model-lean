@@ -16,7 +16,7 @@
 | 準備 `(S^m)^⊤ = S^m` の `m = 0` の 3 行と `m → m+1` の 6 行（`transpose_of_matrix_product`） | `tensorPow_pow_transpose_of_transpose_eq` の 2 つの `calc` |
 | 部分和 `E_N := Σ_{m=0}^{N}(1/m!)S^m` と成分の式 `(E_N)_{kl} = Σ_{m=0}^{N}(1/m!)_ℂ(S^m)_{kl}` | `expPartialSum`、`expPartialSum_apply` |
 | `((E_N)^⊤)_{kl}` の 5 行と「すべての `N` で `E_N^⊤ = E_N`」 | `expPartialSum_transpose_apply` の `calc` の 5 段、`expPartialSum_transpose` |
-| `def_exp` (1) の `E_N → exp(S)`、`transpose_preserves_matrix_limits` の `E_N^⊤ → exp(S)^⊤`、`E_N^⊤ = E_N` による書き換え、`matrix_norm_triangle_inequality` (4)（極限の一意性） | `matExp_transpose_of_transpose_eq` の `hE`・`hT`・書き換え・`tendsto_nhds_unique` |
+| `def_exp` (1) の `E_N → exp(S)`、`transpose_preserves_matrix_limits` の `E_N^⊤ → exp(S)^⊤`、`E_N^⊤ = E_N` による書き換え、`matrix_norm_triangle_inequality` (4)（極限の一意性） | `matExp_transpose_of_transpose_eq` の `hE`・`hT`・書き換え・`matrix_limit_unique` |
 
 * 行列は `TensorPow M`（添字 `Conf M`）で述べる。使う側（`W_is_real_symmetric_positive_definite` の Step 2 の `B = exp(½K_1D)`・`A = exp(S_2)`）が
   `TensorPow M` の `matExp` だからである。人手の `n` は `2^{M_col}` にあたる。添字が `Conf M` なので、
@@ -33,9 +33,9 @@
 * `def_exp` (1) の「部分和 `Σ_{m=0}^{N}` が `exp(S)` へ収束する」は、`def_exp` の具体版 `matrix_exp_eq_limit_of_partial_sums` で引く。
   ノルムは mathlib の Frobenius ノルムで、`def_matrix_norm` の行列ノルムと値が一致する（`ClaimTransposePreservesMatrixNormAndLimits.lean` と同じ入れ方）。
   極限の段で `ℝ` へ脱出する（人手の主張に書いてある）。
-* 極限の一意性（人手 `matrix_norm_triangle_inequality` (4)）は、本文に Lean の具体版が無く、`ClaimSignFlipConjugation.lean` の
-  `Uflip_conj_matExp` と同じく mathlib の `tendsto_nhds_unique` を引く。
+* 極限の一意性（人手 `matrix_norm_triangle_inequality` (4)）は、具体版 `matrix_limit_unique` を引く。
 -/
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTransposeOfMatrixProduct
@@ -194,6 +194,6 @@ theorem matExp_transpose_of_transpose_eq (S : TensorPow M) (hS : Sᵀ = S) :
   -- `E_N^⊤ = E_N` なので `E_N → exp(S)^⊤`
   simp only [expPartialSum_transpose S hS] at hT
   -- `matrix_norm_triangle_inequality` (4)（極限の一意性）
-  exact tendsto_nhds_unique (tendsto_iff_norm_sub_tendsto_zero.2 hT) hE
+  exact matrix_limit_unique _ _ _ hT (tendsto_iff_norm_sub_tendsto_zero.1 hE)
 
 end Ising2D

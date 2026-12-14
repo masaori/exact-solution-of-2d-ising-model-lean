@@ -24,7 +24,7 @@
 - 結合律の 4 行目・8 行目の `finite_sum_of_real_scalar_multiples` は、有限型の添字の版 `finite_sum_of_real_scalar_multiples_fintype` を引く。
   7 行目の `finite_double_sum_of_real_numbers_interchange` は、有限型の添字の版 `finite_double_sum_of_real_numbers_interchange_fintype` を引く。
   乗法の交換律・結合律は `mul_comm`・`mul_assoc` である。
-- 左単位の 5 行目の `finite_sum_with_single_nonzero_term` は具体版が無いので、既存の慣行どおり mathlib の `Finset.sum_eq_single` を引く
+- 左単位の 5 行目は `finite_sum_with_single_nonzero_term_fintype` を引く
   （仮定の「`j ≠ i` のとき `0_ℂ`」は `hoff` で人手どおりに示す）。3 行目の `real_inclusion_preserves_finite_sum` は
   具体版 `real_inclusion_of_finite_sum_fintype`（`i ∈ ι` なので添字の型は空でない）、`0_ℂ = (0)_ℂ` の略記は `Complex.ofReal_zero` である。`j ≠ i` の 3 行目の `0·x_j = 0` は具体版 `real_zero_times_is_zero` を引き、`ℝ` の `1·a = a` は `one_mul` である。
 
@@ -36,6 +36,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionR
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
 import Mathlib.Data.Complex.BigOperators
 import Mathlib.Data.Matrix.Mul
 
@@ -97,8 +98,8 @@ theorem real_identity_matrix_is_left_unit_of_real_matrix_vector_product
     _ = ((∑ j, r j : ℝ) : ℂ) := rfl                                           -- `r_j := I_ijx_j` を `n` 個の項へ
     _ = ∑ j, ((r j : ℝ) : ℂ) := (real_inclusion_of_finite_sum_fintype _).symm -- `real_inclusion_preserves_finite_sum` を右辺から左辺へ
     _ = ((r i : ℝ) : ℂ) :=
-        Finset.sum_eq_single i (fun j _ hj => hoff j hj)
-          (fun h => absurd (Finset.mem_univ i) h)                             -- `finite_sum_with_single_nonzero_term`（`n → i`）
+        finite_sum_with_single_nonzero_term_fintype (fun j => ((r j : ℝ) : ℂ)) i
+          (fun j hj => hoff j hj)                                             -- `finite_sum_with_single_nonzero_term`（`n → i`）
     _ = ((x i : ℝ) : ℂ) := by rw [hon]                                        -- `r_i = x_i`
 
 end Ising2D
