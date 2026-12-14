@@ -147,7 +147,7 @@ theorem exists_Qproj_mulVec_ne_zero {x : Conf (r + 2) → ℂ} (hx0 : x ≠ 0) :
     calc C = (1 : TensorPow (r + 2)) * C := (identity_matrix_mul_tensorPow C).symm
       _ = binaryWordMatrixSum_tensorPow (r + 1)
             (fun ε => F.Qproj (finsetOfBinWord ε)) * C := by
-            rw [← (F.hat_joint_eigenspace_decomposition.2.1),
+            rw [← F.sum_Qproj,
               sum_Qproj_eq_binWordSum F]
       _ = 0 := hsum
   funext i

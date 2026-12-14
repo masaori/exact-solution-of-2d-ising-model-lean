@@ -22,6 +22,7 @@ import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMa
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimTensorPowMatrixMultiplicationContinuity
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimTensorPowScalarSequenceTimesMatrixConverges
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixMultiplicationContinuityInRightFactor
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 
 namespace Ising2D
 
@@ -346,12 +347,25 @@ theorem Vprime_mul_Qproj (T : Finset (HatIdx M)) :
       (𝓝 (Complex.exp G • Q)) :=
     tendsto_iff_norm_sub_tendsto_zero.2
       (smul_tendsto_tensorPow _ _ Q ((complex_sequence_tendsto_iff _ _).1 ((CheckFermiSetup.complex_exp_partial_sum_tendsto G).1)))
+  have hsame : (fun K => F.partialExpSum K * Q) =
+      (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) := by
+    funext K
+    exact F.partialExpSum_mul_Qproj T K
+  have hright : Tendsto (fun K => F.partialExpSum K * Q) atTop (𝓝 (Complex.exp G • Q)) := by
+    rw [hsame]
+    exact hcQ
+  have hunique : F.Vprime * Q = Complex.exp G • Q :=
+    matrix_limit_unique (fun K => F.partialExpSum K * Q) _ _
+      (tendsto_iff_norm_sub_tendsto_zero.1 hEQ)
+      (tendsto_iff_norm_sub_tendsto_zero.1 hright)
   calc F.Vprime * Q
       = (limUnder atTop (fun K => F.partialExpSum K)) * Q := by rw [hE.limUnder_eq]
     _ = limUnder atTop (fun K => F.partialExpSum K * Q) := by rw [hE.limUnder_eq, hEQ.limUnder_eq]
-    _ = limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) := by
-          congr 1; funext K; exact F.partialExpSum_mul_Qproj T K
-    _ = Complex.exp G • Q := hcQ.limUnder_eq
+    _ = limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) :=
+          congrArg (limUnder atTop) hsame
+    _ = Complex.exp G • Q := by
+          rw [← hsame, hEQ.limUnder_eq]
+          exact hunique
     _ = ((Real.exp (F.gval T) : ℝ) : ℂ) • Q := by rw [← complex_exp_of_real_argument]
 
 /-- 本文 Step 3' の左右を入れ替えた極限の鎖。 -/
@@ -380,12 +394,25 @@ theorem Qproj_mul_Vprime (T : Finset (HatIdx M)) :
       (𝓝 (Complex.exp G • Q)) :=
     tendsto_iff_norm_sub_tendsto_zero.2
       (smul_tendsto_tensorPow _ _ Q ((complex_sequence_tendsto_iff _ _).1 ((CheckFermiSetup.complex_exp_partial_sum_tendsto G).1)))
+  have hsame : (fun K => Q * F.partialExpSum K) =
+      (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) := by
+    funext K
+    exact F.Qproj_mul_partialExpSum T K
+  have hright : Tendsto (fun K => Q * F.partialExpSum K) atTop (𝓝 (Complex.exp G • Q)) := by
+    rw [hsame]
+    exact hcQ
+  have hunique : Q * F.Vprime = Complex.exp G • Q :=
+    matrix_limit_unique (fun K => Q * F.partialExpSum K) _ _
+      (tendsto_iff_norm_sub_tendsto_zero.1 hQE)
+      (tendsto_iff_norm_sub_tendsto_zero.1 hright)
   calc Q * F.Vprime
       = Q * (limUnder atTop (fun K => F.partialExpSum K)) := by rw [hE.limUnder_eq]
     _ = limUnder atTop (fun K => Q * F.partialExpSum K) := by rw [hE.limUnder_eq, hQE.limUnder_eq]
-    _ = limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) := by
-          congr 1; funext K; exact F.Qproj_mul_partialExpSum T K
-    _ = Complex.exp G • Q := hcQ.limUnder_eq
+    _ = limUnder atTop (fun K => (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q) :=
+          congrArg (limUnder atTop) hsame
+    _ = Complex.exp G • Q := by
+          rw [← hsame, hQE.limUnder_eq]
+          exact hunique
     _ = ((Real.exp (F.gval T) : ℝ) : ℂ) • Q := by rw [← complex_exp_of_real_argument]
 
 /-- 本文 Step 4: `im Q̂_ε` の元は固有値 `exp ĝ(ε)` の固有ベクトルである。 -/

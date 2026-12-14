@@ -29,11 +29,12 @@ open Matrix
 noncomputable def eigenprojectorOfW (r : ℕ) (Fminus : HatFermiSetup (r + 2)) (lam : ℂ) :
     TensorPow (r + 2) :=
   let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
-  let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)
+  let C : ℝ := (2 * Real.sinh (2 * Fminus.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)
+  let gam := checkGam Fminus.P (r + 2)
   binaryWordMatrixSum_tensorPow (r + 1) (fun ε =>
     (plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) *
       indicatorComplexValue lam
-        ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)) •
+        ((checkLambda C gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)) •
       Fplus.Qproj (CheckFermi.finsetOfWord ε)) +
   binaryWordMatrixSum_tensorPow (r + 1) (fun ε =>
     (minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε) *
@@ -82,12 +83,13 @@ theorem W_times_eigenprojector_is_lambda_times_eigenprojector (r : ℕ)
     physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2 *
         eigenprojectorOfW r Fminus lam = lam • eigenprojectorOfW r Fminus lam := by
   let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
-  let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)
+  let C : ℝ := (2 * Real.sinh (2 * Fminus.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)
+  let gam := checkGam Fminus.P (r + 2)
   let W := physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2
   let plusTerm : (Fin (r + 2) → Fin 2) → TensorPow (r + 2) := fun ε =>
     (plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) *
       indicatorComplexValue lam
-        ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)) •
+        ((checkLambda C gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)) •
       Fplus.Qproj (CheckFermi.finsetOfWord ε)
   let minusTerm : (Fin (r + 2) → Fin 2) → TensorPow (r + 2) := fun ε =>
     (minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε) *
@@ -146,17 +148,18 @@ theorem trace_of_eigenprojector_of_W_is_multiplicity (r : ℕ)
       multiplicityOfWEigenvalueBySectorWeights
         (checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)) Fminus
         (fun ε => checkLambda
-          (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).C
-          (vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)).gam
+          ((2 * Real.sinh (2 * Fminus.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2))
+          (checkGam Fminus.P (r + 2))
           (CheckFermi.finsetOfWord ε))
         (fun ε => Fminus.minusLambda Fminus.P.K2 (HatFermiSetup.finsetOfBinWord ε))
         lam := by
   let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
-  let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)
+  let C : ℝ := (2 * Real.sinh (2 * Fminus.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)
+  let gam := checkGam Fminus.P (r + 2)
   let plusCoef : (Fin (r + 2) → Fin 2) → ℂ := fun ε =>
     plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) *
       indicatorComplexValue lam
-        ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
+        ((checkLambda C gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
   let minusCoef : (Fin (r + 2) → Fin 2) → ℂ := fun ε =>
     minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε) *
       indicatorComplexValue lam
@@ -377,7 +380,8 @@ theorem eigenprojector_fixes_eigenvectors_of_W (r : ℕ)
     (hWx : physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2 *ᵥ x = lam • x) :
     x = eigenprojectorOfW r Fminus lam *ᵥ x := by
   let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
-  let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)
+  let C : ℝ := (2 * Real.sinh (2 * Fminus.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)
+  let gam := checkGam Fminus.P (r + 2)
   let W := physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2
   let plusWeight : (Fin (r + 2) → Fin 2) → TensorPow (r + 2) := fun ε =>
     plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) •
@@ -388,7 +392,7 @@ theorem eigenprojector_fixes_eigenvectors_of_W (r : ℕ)
   let plusTerm : (Fin (r + 2) → Fin 2) → TensorPow (r + 2) := fun ε =>
     (plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) *
       indicatorComplexValue lam
-        ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)) •
+        ((checkLambda C gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)) •
       Fplus.Qproj (CheckFermi.finsetOfWord ε)
   let minusTerm : (Fin (r + 2) → Fin 2) → TensorPow (r + 2) := fun ε =>
     (minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε) *
