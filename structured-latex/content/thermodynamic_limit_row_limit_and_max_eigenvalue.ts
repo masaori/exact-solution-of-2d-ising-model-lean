@@ -1165,7 +1165,7 @@ u^\top W_{\mathbb{R}} u
     origin: { path: "structured-latex/content/011_max_eigenvalue.ts", ordinal: 8 },
     title: { tex: String.raw`c(M_{\mathrm{col}}) := \sup_{\|x\|=1} x^\top W_{\mathbb{R}} x` },
     labels: ["def_rayleigh_sup"],
-    lean: ["Ising2D.rayleighSup", "Ising2D.physicalRayleighSup", "Ising2D.rayleighSet", "Ising2D.rayleighSet_bddAbove", "Ising2D.rayleighSup_pos", "Ising2D.rayleighSup_physicalSymTransferR_pos", "Ising2D.rayleighSet_physicalSymTransferR_pos"],
+    lean: ["Ising2D.rayleighSup", "Ising2D.physicalRayleighSup", "Ising2D.rayleighSet", "Ising2D.rayleighSet_bddAbove", "Ising2D.vecNorm_single", "Ising2D.rayleighSet_nonempty", "Ising2D.rayleighSup_pos", "Ising2D.rayleighSup_physicalSymTransferR_pos", "Ising2D.rayleighSet_physicalSymTransferR_pos"],
     statement: [
       paragraph([
         math(String.raw`d := 2_{\mathbb{Z}}^{\,M_{\mathrm{col}}} \in \mathbb{Z}_{\geq 1}`),
@@ -2027,7 +2027,7 @@ e_k^\top (W_{\mathbb{R}})^{2a}e_k
 &=\sum_{l=1}^{d}u_l\,u_l
 &&\bigl(\because\ \text{【}(W_{\mathbb{R}})^ae_k\text{ の成分とノルム】の}\ u_l = ((W_{\mathbb{R}})^a)_{lk}\bigr)\\
 &=\sum_{l=1}^{d}|u_l|^2
-&&\bigl(\because\ u_l \in \mathbb{R}\ \text{なので}\ \blkref{def_real_absolute_value}\ \text{より}\ u_lu_l = |u_l|^2\bigr)\\
+&&\bigl(\because\ u_l \in \mathbb{R}\ \text{なので}\ \blkref{square_of_real_absolute_value}\ (q \to u_l)\ \text{より}\ u_lu_l = |u_l|^2\bigr)\\
 &=\|u\|^2
 &&\bigl(\because\ \blkref{def_matrix_norm}\ \text{と}\ \blkref{definition_of_sqrt_r_positive}\ \text{の}\ \bigl(\sqrt{b}\bigr)^2 = b\bigr)\\
 &\leq c^{2a}
@@ -2063,12 +2063,14 @@ W^{2a+1}
 \end{aligned}`),
       paragraph([
         "である。",
+        ref("product_of_real_entry_matrices_has_real_entries"),
+        " から ",
+        math(String.raw`WW^a \in \mathrm{Mat}^{\mathrm{re}}(d,d,\mathbb{C})`),
+        " であり、",
         ref("real_matrix_of_real_entry_matrix_preserves_product"),
         "（",
         math(String.raw`m, n, p \to d,\ A \to W,\ B \to W^a`),
         "）より ",
-        math(String.raw`WW^a \in \mathrm{Mat}^{\mathrm{re}}(d,d,\mathbb{C})`),
-        " で ",
         math(String.raw`(WW^a)_{\mathbb{R}} = W_{\mathbb{R}}(W^a)_{\mathbb{R}}`),
         " なので、",
       ]),
@@ -2107,7 +2109,7 @@ e_k^\top (W_{\mathbb{R}})^{2a+1}e_k
 &=\sum_{l=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{kl}\sum_{r=1}^{d}(W_{\mathbb{R}})_{lr}\,\bigl((W_{\mathbb{R}})^a\bigr)_{rk}
 &&\bigl(\because\ \blkref{def_real_matrix_product}\ (m, n, p \to d,\ P \to W_{\mathbb{R}},\ Q \to (W_{\mathbb{R}})^a,\ i \to l,\ j \to r,\ k \to k)\bigr)\\
 &=\sum_{l=1}^{d}\sum_{r=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{kl}\,(W_{\mathbb{R}})_{lr}\,\bigl((W_{\mathbb{R}})^a\bigr)_{rk}
-&&\bigl(\because\ \text{分配律と乗法の結合律}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_scalar_multiples}\ \text{を各}\ l\ \text{の内側の和へ、乗法の結合律}\bigr)\\
 &=\sum_{l=1}^{d}\sum_{r=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{lk}\,(W_{\mathbb{R}})_{lr}\,\bigl((W_{\mathbb{R}})^a\bigr)_{rk}
 &&\bigl(\because\ \text{【冪の対称性】の}\ ((W_{\mathbb{R}})^a)_{kl} = ((W_{\mathbb{R}})^a)_{lk}\bigr)\\
 &=\sum_{l=1}^{d}\sum_{r=1}^{d}u_l\,(W_{\mathbb{R}})_{lr}\,u_r

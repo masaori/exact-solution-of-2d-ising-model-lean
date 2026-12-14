@@ -2093,7 +2093,7 @@ k
     origin: { path: "structured-latex/content/011_max_eigenvalue.ts", ordinal: 12 },
     title: { tex: String.raw`c_+(M_{\mathrm{col}}) := \sup \mathcal{R}_+ \text{（}\varepsilon_{\mathbb{R}}x = x\text{ を満たす単位ベクトルでの上限）}` },
     labels: ["def_sector_rayleigh_sup"],
-    lean: ["Ising2D.evenSectorRayleighSup", "Ising2D.evenSectorSet", "Ising2D.evenSectorSet_epsilonR_nonempty", "Ising2D.evenSectorSet_bddAbove", "Ising2D.evenSectorSet_subset"],
+    lean: ["Ising2D.evenSectorRayleighSup", "Ising2D.evenSectorSet", "Ising2D.evenSectorSet_epsilonR_nonempty", "Ising2D.vecNorm_sq_evenUnit_succ", "Ising2D.evenSectorSet_bddAbove", "Ising2D.evenSectorSet_subset"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),

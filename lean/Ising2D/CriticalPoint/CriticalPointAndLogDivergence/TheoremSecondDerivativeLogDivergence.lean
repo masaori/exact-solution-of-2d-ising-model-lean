@@ -162,11 +162,8 @@ theorem abs_Gfirst_le_pos {κ : ℝ} (hκ : 0 < κ) : |Gfirst κ| ≤ 1 / 2 := b
   have hinv4pi : 0 < (4 * Real.pi)⁻¹ := real_inverse_of_positive_is_positive _ h4pi
                                         -- `real_inverse_of_positive_is_positive`（`a → 4π`）
   have h1div4pi : 0 < 1 / (4 * Real.pi) := by
-    have h : 0 < 1 * (4 * Real.pi)⁻¹ :=
-      mul_pos real_zero_less_than_one hinv4pi
-                                        -- `real_zero_less_than_one` と ℝ の順序体公理
-    rwa [← real_div_eq_mul_inv 1 _ h4pine] at h
-                                        -- `def_real_quotient`（`y → 1, z → 4π`）を右辺から左辺へ
+    simpa only [one_div] using hinv4pi
+                                        -- `def_real_quotient`（`y → 1, z → 4π`）の表示
   rw [Gfirst, real_abs_of_product, abs_of_nonneg h1div4pi.le]
   rw [abs_of_nonneg (by linarith [pi_is_positive] : (0:ℝ) ≤ 2 * Real.pi - 0)] at hbound
   rw [div_mul_eq_mul_div, div_le_div_iff₀ h4pi (by norm_num)]
@@ -848,11 +845,8 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
   have hinv2pi : 0 < (2 * Real.pi)⁻¹ := real_inverse_of_positive_is_positive _ h2pipos
                                         -- `real_inverse_of_positive_is_positive`（`a → 2π`）
   have h1div2pi : 0 < 1 / (2 * Real.pi) := by
-    have h : 0 < 1 * (2 * Real.pi)⁻¹ :=
-      mul_pos real_zero_less_than_one hinv2pi
-                                        -- `real_zero_less_than_one` と ℝ の順序体公理
-    rwa [← real_div_eq_mul_inv 1 _ h2pine] at h
-                                        -- `def_real_quotient`（`y → 1, z → 2π`）を右辺から左辺へ
+    simpa only [one_div] using hinv2pi
+                                        -- `def_real_quotient`（`y → 1, z → 2π`）の表示
   -- 本文 Step 7 の最後の鎖の 1 行目（準備の `0 < 2π`（`2π ≠ 0`）と `0 < 1/(2π)`）
   have hscale : Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / κ)
       = (1 / (2 * Real.pi)) * (2 * Real.pi * Gsecond κ - Real.log (1 / κ)) := by
