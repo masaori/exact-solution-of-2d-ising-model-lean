@@ -1,7 +1,7 @@
 /-
 # 極座標表現の同値類（**具体版**）
 
-正本: `structured-latex/content/000_calculation_formulae_10_19.ts`
+参照用ノート: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`calc_formulae_019_definition_polar_equivalence_class`、ラベル **`polar_equivalence_class`**）
 
 人手は `(r,θ),(r',θ') ∈ ℝ_{≥0} × ℝ` について `(r,θ) ∼ (r',θ') :⟺ r = r' = 0 ∨ (r = r' ∧ θ ∼_angle θ')` と定め、
@@ -13,7 +13,7 @@ Lean では `ℝ_{≥0} × ℝ` を部分型 `PolarPair := {p : ℝ × ℝ // 0 
 
 定義であり、主張に固有の構造は定義の式だけなので、必要十分版は置かない。
 -/
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.DefinitionAngleEquivalenceClass
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionAngleEquivalenceClass
 
 namespace Ising2D
 

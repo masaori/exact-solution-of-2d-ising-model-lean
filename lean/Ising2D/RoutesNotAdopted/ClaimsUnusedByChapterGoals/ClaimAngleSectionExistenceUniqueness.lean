@@ -1,7 +1,7 @@
 /-
 # `0 ≤ θ − 2nπ < 2π` なる `n ∈ ℤ` の存在と一意性（**具体版**）
 
-正本: `structured-latex/content/000_calculation_formulae_10_19.ts`
+参照用ノート: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`calc_formulae_016b_claim_angle_section_existence_uniqueness`、ラベル **`angle_section_existence_uniqueness`**）
 
 人手の証明の段に 1 対 1 に対応させる。

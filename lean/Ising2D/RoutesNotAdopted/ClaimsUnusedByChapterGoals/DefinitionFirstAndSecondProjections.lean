@@ -1,7 +1,7 @@
 /-
 # 第1座標, 第2座標（**具体版**）
 
-正本: `structured-latex/content/000_calculation_formulae_20_29.ts`
+参照用ノート: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`calculation_formulae_030_definition_first_and_second_projections`、ラベル **`first_and_second_projections`**）
 
 人手は `pr_1([(r,θ)]_∼) := r`、`pr_2([(r,θ)]_∼) := [0]_{∼_angle}（r = 0）、[θ]_{∼_angle}（r ≠ 0）` と定める。
@@ -11,7 +11,7 @@ Lean の持ち上げはそれを要するので `polarPr1_wd`・`polarPr2_wd` �
 
 定義であり、主張に固有の構造は定義の式だけなので、必要十分版は置かない。
 -/
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.DefinitionPolarEquivalenceClass
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionPolarEquivalenceClass
 
 namespace Ising2D
 

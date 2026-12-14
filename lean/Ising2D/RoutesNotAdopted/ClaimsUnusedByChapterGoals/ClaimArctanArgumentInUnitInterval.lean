@@ -1,7 +1,7 @@
 /-
 # arctan の引数は arcsin の定義域に入る（**具体版**）
 
-正本: `structured-latex/content/000_calculation_formulae_10_19.ts`
+参照用ノート: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`calc_formulae_014c_claim_arctan_argument_in_unit_interval`、ラベル **`arctan_argument_in_unit_interval`**）
 
 - 人手の `√·`（`definition_of_sqrt_r_positive`）は Lean の `Real.sqrt` で読み、人手が非負平方根の定義の `s ≥ 0`・`s^2 = 1+x^2` を

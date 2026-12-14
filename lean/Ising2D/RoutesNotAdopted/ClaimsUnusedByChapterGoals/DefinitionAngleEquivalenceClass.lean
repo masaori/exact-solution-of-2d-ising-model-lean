@@ -1,7 +1,7 @@
 /-
 # 角度表現の同値類（**具体版**）
 
-正本: `structured-latex/content/000_calculation_formulae_10_19.ts`
+参照用ノート: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`calc_formulae_016_definition_angle_equivalence_class`、ラベル **`angle_equivalence_class`**）
 
 人手は `θ, θ' ∈ ℝ` について `θ ∼_angle θ' :⟺ ∃ n ∈ ℤ, θ − θ' = 2nπ` と定め、商集合 `ℝ/∼_angle` と同値類 `[θ]_{∼_angle}` を置く。

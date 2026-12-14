@@ -15,10 +15,10 @@ Lean では `cos`・`sin` を全実数上の `Real.cos`・`Real.sin` で読む�
 
 定義であり、主張に固有の構造は定義の式だけなので、必要十分版は置かない。
 -/
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.DefinitionPhiPolar
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.DefinitionPhiCartesian
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.DefinitionFirstAndSecondProjections
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.DefinitionSectionOfAngleRepresentation
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionPhiPolar
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionPhiCartesian
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionFirstAndSecondProjections
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionSectionOfAngleRepresentation
 
 namespace Ising2D
 

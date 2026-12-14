@@ -1,7 +1,7 @@
 /-
 # 角度表現の切断は 0 の同値類を 0 へ送る（**具体版**）
 
-正本: `structured-latex/content/000_calculation_formulae_20_29.ts`
+参照用ノート: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`calculation_formulae_claim_angle_section_of_zero_is_zero`、ラベル **`angle_section_of_zero_is_zero`**）
 
 人手の 5 行の鎖を `calc` で写す（`section_of_angle_representation` の `θ → 0, n → n_0`、`angle_section_integer_of_zero_is_zero` の
@@ -9,8 +9,8 @@
 
 必要十分版は置かない。主張は特定の同値類での値である。
 -/
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.DefinitionSectionOfAngleRepresentation
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.ClaimAngleSectionIntegerOfZeroIsZero
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionSectionOfAngleRepresentation
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimAngleSectionIntegerOfZeroIsZero
 
 namespace Ising2D
 

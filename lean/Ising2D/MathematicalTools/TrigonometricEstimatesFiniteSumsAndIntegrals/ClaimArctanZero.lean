@@ -9,7 +9,7 @@
 
 必要十分版は置かない。主張は特定の関数 `arctan` の特定の点での値である。
 -/
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.DefinitionArctan
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionArctan
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSineZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSin
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct

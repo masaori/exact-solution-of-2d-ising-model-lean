@@ -1,7 +1,7 @@
 /-
 # 極座標同値類から複素数への写像（**具体版**）
 
-正本: `structured-latex/content/000_calculation_formulae_20_29.ts`
+参照用ノート: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`calculation_formulae_028_definition_phi_cartesian`、ラベル **`def_phi_cartesian`**）
 
 人手は `φ_cartesian([(r,θ)]_∼) := (r cos θ, r sin θ)` と定め、代表元によらないことを
@@ -13,7 +13,7 @@
 
 定義であり、主張に固有の構造は定義の式だけなので、必要十分版は置かない。
 -/
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.DefinitionPolarEquivalenceClass
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionPolarEquivalenceClass
 
 namespace Ising2D
 

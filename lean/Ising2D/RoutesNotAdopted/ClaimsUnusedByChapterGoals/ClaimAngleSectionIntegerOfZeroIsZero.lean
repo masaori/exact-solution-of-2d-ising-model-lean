@@ -1,7 +1,7 @@
 /-
 # 角度 0 に対する切断の整数は 0（**具体版**）
 
-正本: `structured-latex/content/000_calculation_formulae_20_29.ts`
+参照用ノート: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`calculation_formulae_claim_angle_section_integer_of_zero_is_zero`、ラベル **`angle_section_integer_of_zero_is_zero`**）
 
 人手の証明の段に対応させる: `0 − 2·0·π = 0` の 3 行の鎖（`real_times_zero_is_zero`・`real_zero_times_is_zero`・
@@ -11,7 +11,7 @@
 
 必要十分版は置かない。主張は特定の数についての値である。
 -/
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.ClaimAngleSectionExistenceUniqueness
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimAngleSectionExistenceUniqueness
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
