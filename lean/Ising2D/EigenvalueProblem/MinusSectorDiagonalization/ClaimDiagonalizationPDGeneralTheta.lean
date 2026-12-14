@@ -1,5 +1,11 @@
 /- 本文 `diagonalization_P_D_general_theta` の具体版。 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimEigenvectorAGeneralTheta
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfPositiveRealIsPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 
 namespace Ising2D
 open Matrix
@@ -7,8 +13,14 @@ open Matrix
 noncomputable def sqrtMInt (M : ℤ) : ℂ := ((Real.sqrt (M : ℝ) : ℝ) : ℂ)
 
 private theorem sqrtMInt_ne_zero {M : ℤ} (hM : 2 ≤ M) : sqrtMInt M ≠ 0 := by
-  have hpos : (0 : ℝ) < (M : ℝ) := by exact_mod_cast (lt_of_lt_of_le (by norm_num : (0 : ℤ) < 2) hM)
-  simpa [sqrtMInt] using (Real.sqrt_pos.2 hpos).ne'
+  have hMn : 1 ≤ M.toNat := by omega
+  have hcast : ((M.toNat : ℕ) : ℝ) = (M : ℝ) := by
+    exact_mod_cast Int.toNat_of_nonneg (by omega : 0 ≤ M)
+  have hpos : (0 : ℝ) < (M : ℝ) := by
+    rw [← hcast]
+    exact lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1)
+      (inclusion_zz_to_rr_of_positive_is_at_least_one M.toNat hMn)
+  simpa [sqrtMInt] using (sqrt_of_positive_real_is_positive _ hpos).ne'
 
 noncomputable def aGeneralC (K : IsingConst) (M : ℤ) (θ : ℝ) : ℂ :=
   1 / (2 * sqrtMInt M * gamma2 K (-θ))
@@ -24,12 +36,13 @@ noncomputable def aGeneralDmat (K : IsingConst) (θ : ℝ) : Matrix (Fin 2) (Fin
   !![((lambdaPlusR K θ : ℝ) : ℂ), 0; 0, ((lambdaMinusR K θ : ℝ) : ℂ)]
 
 private theorem aGeneralU_ne_zero {M : ℤ} (hM : 2 ≤ M) : (2 : ℂ) * sqrtMInt M ≠ 0 :=
-  mul_ne_zero complex_two_ne_zero_by_re (sqrtMInt_ne_zero hM)
+  multiplicative_group_of_cc_chain_mul_ne_zero _ _
+    complex_two_ne_zero_by_re (sqrtMInt_ne_zero hM)
 
 private theorem aGeneralD_ne_zero (P : IsingParam) {M : ℤ} (hM : 2 ≤ M) (θ : ℝ)
     (hγ : gamma2 P.const θ ≠ 0) :
     (2 : ℂ) * sqrtMInt M * gamma2 P.const (-θ) ≠ 0 :=
-  mul_ne_zero (aGeneralU_ne_zero hM)
+  multiplicative_group_of_cc_chain_mul_ne_zero _ _ (aGeneralU_ne_zero hM)
     (relation_of_gamma_2_nonzero_general_theta P θ hγ).2.2.2.2.2
 
 private theorem aGeneralC_mul (K : IsingConst) (M : ℤ) (θ : ℝ) (x : ℂ)
@@ -122,8 +135,8 @@ private theorem sqrtMInt_mul_sqrtMInt (M : ℤ) (hM : 2 ≤ M) :
   calc sqrtMInt M * sqrtMInt M
       = ((Real.sqrt (M : ℝ) : ℝ) : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ) := rfl
     _ = ((Real.sqrt (M : ℝ) * Real.sqrt (M : ℝ) : ℝ) : ℂ) :=
-        (Complex.ofReal_mul _ _).symm
-    _ = ((Real.sqrt (M : ℝ) ^ 2 : ℝ) : ℂ) := by rw [sq]
+        real_inclusion_mul _ _
+    _ = ((Real.sqrt (M : ℝ) ^ 2 : ℝ) : ℂ) := by rw [square_of_real_number_is_product]
     _ = (((M : ℝ)) : ℂ) := by rw [(real_sqrt_nonneg_and_sq _ hnonneg).2]
     _ = (M : ℂ) := by norm_num
 
@@ -132,14 +145,16 @@ private theorem aGeneralW_ne_zero (P : IsingParam) {M : ℤ} (hM : 2 ≤ M)
     2 * (M : ℂ) * gamma2 P.const (-θ) ≠ 0 := by
   have hm : (M : ℂ) ≠ 0 := by
     rw [← sqrtMInt_mul_sqrtMInt M hM]
-    exact mul_ne_zero (sqrtMInt_ne_zero hM) (sqrtMInt_ne_zero hM)
-  exact mul_ne_zero (mul_ne_zero complex_two_ne_zero_by_re hm)
+    exact multiplicative_group_of_cc_chain_mul_ne_zero _ _
+      (sqrtMInt_ne_zero hM) (sqrtMInt_ne_zero hM)
+  exact multiplicative_group_of_cc_chain_mul_ne_zero _ _
+    (multiplicative_group_of_cc_chain_mul_ne_zero _ _ complex_two_ne_zero_by_re hm)
     (relation_of_gamma_2_nonzero_general_theta P θ hγ).2.2.2.2.2
 
 private theorem aGeneral_one_add_one_eq_two_complex : (1 : ℂ) + 1 = 2 := by
   calc (1 : ℂ) + 1
       = ((1 : ℝ) : ℂ) + ((1 : ℝ) : ℂ) := by rw [Complex.ofReal_one]
-    _ = ((1 + 1 : ℝ) : ℂ) := (Complex.ofReal_add 1 1).symm
+    _ = ((1 + 1 : ℝ) : ℂ) := real_inclusion_add 1 1
     _ = ((2 : ℝ) : ℂ) := by rw [← real_two_eq_one_add_one]
     _ = 2 := complex_two_eq_ofReal_two.symm
 

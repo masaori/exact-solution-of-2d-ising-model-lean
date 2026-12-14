@@ -26,9 +26,8 @@
 | (1) の `⊆`（Step 1〜4 をまとめる） | `exists_hatLambda_eq_of_mem_oddSectorEigenvalues` |
 | (1)(2)(3) | `Ising2D.HatFermiSetup.odd_sector_eigenvalues_of_V_minus`（主の宣言） |
 
-- Step 2 の鎖の 3〜4 行目（`sum_over_binary_words_distributes_in_left_factor` と `sum_over_binary_words_with_one_nonzero_term`）は、
-  Lean では `Σ_T` を `Finset (HatIdx (r + 2))` の上の有限和（`hat_joint_eigenspace_decomposition` (2) の具体版の形）で取り、
-  mathlib の `Matrix.sum_mulVec` と `Finset.sum_eq_zero`（全ての項が `O` の和は `O`）で受ける（演算律の章の主張）。
+- Step 2 の鎖の 3〜4 行目は、数ベクトルを列が全て等しい行列 `C` として読み、`numberedMatrix` で有限行列へ写す。
+  `binaryWordMatrixSum_mul` と `binaryWordMatrixSum_eq_of_eq_zero` を順に当て、等しい列を読み戻す。
 - (3) が引く `selection_rule_of_V_minus_at_critical_point` (4) は、その具体版の欄の宣言 `exists_odd_image_with_same_minusLambda`
   （(4) を述べた宣言）を使う。
 
@@ -38,6 +37,9 @@ import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.DefinitionOddSectorEig
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimEachHatLambdaIsEigenvalueOfVMinus
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.TheoremSelectionRuleOfVMinusOffCriticalPoint
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimSelectionRuleOfVMinusAtCriticalPoint
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWords
 
 namespace Ising2D
 
@@ -96,7 +98,12 @@ theorem hatLambda_smul_Qproj_mulVec_of_eigen {lam : ℂ} {x : Conf (r + 2) → �
     _ = F.Qproj T *ᵥ (VMinusOfTransfer (r + 2) F.P.K1 F.P.K2 *ᵥ x) := mat_mult_associative_mulVec_tensorPow _ _ _
                                                         -- `mat_mult_associative`
     _ = F.Qproj T *ᵥ (lam • x) := by rw [hx]            -- `V^{(−)}x = λx`
-    _ = lam • (F.Qproj T *ᵥ x) := Matrix.mulVec_smul _ _ _
+    _ = lam • (F.Qproj T *ᵥ x) := by
+          funext i
+          have hi := congrArg (fun A : TensorPow (r + 2) => A i i)
+            (mul_smul_matrix_tensorPow lam (F.Qproj T) (fun a _ => x a))
+          simpa only [Matrix.mulVec_apply, dotProduct, Pi.smul_apply, smul_eq_mul,
+            Matrix.mul_apply, Matrix.smul_apply, Matrix.row_apply] using hi
                                                         -- `scalar_multiple_factors_out_of_right_factor`（`a → λ, A → Q̂_ε, B → x`）
 
 /-- **本文 `odd_sector_eigenvalues_of_V_minus` (1) の `⊆` の Step 2**: `x ≠ O` なら `Q̂_{ε_0}x ≠ O` を満たす `ε_0` がある。
@@ -106,13 +113,46 @@ theorem exists_Qproj_mulVec_ne_zero {x : Conf (r + 2) → ℂ} (hx0 : x ≠ 0) :
   by_contra hc
   push Not at hc                                        -- 全ての `ε` で `Q̂_εx = O` と仮定する
   apply hx0
-  calc x = (1 : TensorPow (r + 2)) *ᵥ x := (identity_matrix_mulVec_tensorPow x).symm
-                                                        -- `identity_matrix_is_left_unit_of_mat_mult`（`A → x`）を右辺から左辺へ
-    _ = (∑ T : Finset (HatIdx (r + 2)), F.Qproj T) *ᵥ x := by
-          rw [F.hat_joint_eigenspace_decomposition.2.1] -- `hat_joint_eigenspace_decomposition` (2) を右辺から左辺へ
-    _ = ∑ T : Finset (HatIdx (r + 2)), F.Qproj T *ᵥ x := Matrix.sum_mulVec _ _ _
-                                                        -- `sum_over_binary_words_distributes_in_left_factor`（`X_ε → Q̂_ε, C → x`）
-    _ = 0 := Finset.sum_eq_zero (fun T _ => hc T)       -- `sum_over_binary_words_with_one_nonzero_term` と仮定の `Q̂_εx = O`
+  let C : TensorPow (r + 2) := fun i _ => x i
+  have hQC (T : Finset (HatIdx (r + 2))) : F.Qproj T * C = 0 := by
+    ext i j
+    have hi := congrFun (hc T) i
+    simpa only [Matrix.mul_apply, Matrix.mulVec_apply, dotProduct,
+      Matrix.row_apply, Matrix.zero_apply, Pi.zero_apply, C] using hi
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering (r + 2)
+  have hsum : binaryWordMatrixSum_tensorPow (r + 1)
+      (fun ε => F.Qproj (finsetOfBinWord ε)) * C = 0 := by
+    apply numberedMatrix_injective hord hσ
+    calc numberedMatrix σ
+          (binaryWordMatrixSum_tensorPow (r + 1)
+            (fun ε => F.Qproj (finsetOfBinWord ε)) * C)
+        = binaryWordMatrixSum (r + 1)
+            (fun ε => numberedMatrix σ (F.Qproj (finsetOfBinWord ε))) * numberedMatrix σ C := by
+              rw [numberedMatrix_mul hord hσ, numberedMatrix_binaryWordMatrixSum]
+      _ = binaryWordMatrixSum (r + 1)
+            (fun ε => numberedMatrix σ (F.Qproj (finsetOfBinWord ε)) * numberedMatrix σ C) :=
+            binaryWordMatrixSum_mul (r + 1) _ _
+      _ = binaryWordMatrixSum (r + 1)
+            (fun ε => numberedMatrix σ (F.Qproj (finsetOfBinWord ε) * C)) := by
+              congr 1; funext ε; rw [numberedMatrix_mul hord hσ]
+      _ = binaryWordMatrixSum (r + 1) (fun _ => (0 : Matrix (Fin n) (Fin n) ℂ)) := by
+              congr 1; funext ε; rw [hQC]; rfl
+      _ = 0 := by
+            have hsingle := binaryWordMatrixSum_eq_of_eq_zero (r + 1)
+              (fun _ => 1) (fun _ => (0 : Matrix (Fin n) (Fin n) ℂ))
+              (by intros; rfl)
+            simpa using hsingle
+      _ = numberedMatrix σ (0 : TensorPow (r + 2)) := rfl
+  have hC0 : C = 0 := by
+    calc C = (1 : TensorPow (r + 2)) * C := (identity_matrix_mul_tensorPow C).symm
+      _ = binaryWordMatrixSum_tensorPow (r + 1)
+            (fun ε => F.Qproj (finsetOfBinWord ε)) * C := by
+            rw [← (F.hat_joint_eigenspace_decomposition.2.1),
+              sum_Qproj_eq_binWordSum F]
+      _ = 0 := hsum
+  funext i
+  have hi := congrArg (fun A : TensorPow (r + 2) => A i i) hC0
+  simpa only [C, Matrix.zero_apply, Pi.zero_apply] using hi
 
 /-- **本文 `odd_sector_eigenvalues_of_V_minus` (1) の `⊆` の Step 4**: `x ∈ 𝓕^{(−)}`、`y := Q̂_{ε_0}x ≠ O` なら `η̂_{ε_0} = −1`。
 `εy` を二通りに計算した鎖（`ε` と `Q̂_{ε_0}` の可換性で `(−1_ℂ)y`、`epsilon_eigenvalue_on_hat_Q` (1) で `η̂_{ε_0}y`）と準備による。 -/
@@ -129,9 +169,19 @@ theorem eta_eq_neg_one_of_Qproj_mulVec_of_odd {x : Conf (r + 2) → ℂ}
                                                         -- `mat_mult_associative`
       _ = F.Qproj T *ᵥ (-x) := by rw [show epsilon (r + 2) *ᵥ x = -x from hxodd]
                                                         -- `x ∈ 𝓕^{(−)}` と `def_odd_eigenvectors_of_epsilon`
-      _ = F.Qproj T *ᵥ ((-1 : ℂ) • x) := by rw [neg_one_smul]
+      _ = F.Qproj T *ᵥ ((-1 : ℂ) • x) := by
+            congr 1
+            funext i
+            have hi := congrArg (fun A : TensorPow (r + 2) => A i i)
+              (neg_eq_neg_one_smul_tensorPow (fun a _ => x a))
+            simpa only [Pi.neg_apply, Pi.smul_apply, Matrix.neg_apply, Matrix.smul_apply, smul_eq_mul] using hi
                                                         -- `negation_is_scalar_multiple_by_minus_one`（`A → x`）
-      _ = (-1 : ℂ) • (F.Qproj T *ᵥ x) := Matrix.mulVec_smul _ _ _
+      _ = (-1 : ℂ) • (F.Qproj T *ᵥ x) := by
+            funext i
+            have hi := congrArg (fun A : TensorPow (r + 2) => A i i)
+              (mul_smul_matrix_tensorPow (-1 : ℂ) (F.Qproj T) (fun a _ => x a))
+            simpa only [Matrix.mulVec_apply, dotProduct, Pi.smul_apply, smul_eq_mul,
+              Matrix.mul_apply, Matrix.smul_apply, Matrix.row_apply] using hi
                                                         -- `scalar_multiple_factors_out_of_right_factor`（`a → −1_ℂ, A → Q̂_{ε_0}, B → x`）
   have h2 : epsilon (r + 2) *ᵥ (F.Qproj T *ᵥ x) = F.eta T • (F.Qproj T *ᵥ x) :=
     calc epsilon (r + 2) *ᵥ (F.Qproj T *ᵥ x)

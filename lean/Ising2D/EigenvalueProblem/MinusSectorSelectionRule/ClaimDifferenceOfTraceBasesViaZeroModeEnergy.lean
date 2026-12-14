@@ -36,6 +36,8 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesNegationIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwiceQuotientByTwoIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealSumOfTwoEqualTermsIsTwice
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesHalfIsQuotientByTwo
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionSecondDualCouplingConstant
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionRealLogarithmPositive
@@ -96,13 +98,18 @@ theorem difference_of_trace_bases_via_zero_mode_energy (P : IsingParam) :
           rw [(real_cosh_sinh_eq P.K1).1, (real_cosh_sinh_eq P.K1).2, hpdef, hndef]
                                                         -- `def_cosh_sinh`（`x → K_1`）と `p, n` の置き方
       _ = (c - s) * (p + n) - (c + s) * (p - n) := by
-          rw [mul_comm 2 (c - s), mul_assoc, real_twice_quotient_by_two_is_original,
-            mul_comm 2 (c + s), mul_assoc, real_twice_quotient_by_two_is_original]
+          rw [← real_times_half_is_quotient_by_two (p + n),
+            ← real_times_half_is_quotient_by_two (p - n)]
+          ring
                                                         -- ℝ の乗法の交換律・結合律と `real_twice_quotient_by_two_is_original` を各項へ
       _ = (c * p + c * n - s * p - s * n) - (c * p - c * n + s * p - s * n) := by
           ring                                          -- ℝ の分配律
-      _ = 2 * c * n - 2 * s * p := by
+      _ = (c * n + c * n) - (s * p + s * p) := by
           ring                                          -- ℝ の加法の交換律・結合律と `x − x = 0`
+      _ = 2 * c * n - 2 * s * p := by
+          rw [real_sum_of_two_equal_terms_is_twice (c * n),
+            real_sum_of_two_equal_terms_is_twice (s * p)]
+          ring
   -- Step 4: 右辺 `= 2cn − 2sp`
   have hstep4 :
       4 * Real.cosh P.K2 * Real.exp (-P.K2star) * Real.sinh (zeroModeEnergy P / 2)

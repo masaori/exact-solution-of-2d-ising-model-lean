@@ -434,6 +434,8 @@
 
 ## 現在地
 
+2026-12-14: 負セクターの選択則、交換関係、一般角の対角化を本文の根拠に合わせ、本文から参照用へ移った偶奇形式の具体版も分離した。一対一の台帳を 28 行削除した。固有空間の射影と零モードのトレースの差は本文との対応を終え、残る行はファイルごとの行で進める。
+
 2026-12-14: 負セクターの転送作用・固有値、射影の重み付き和、二進語の有限和の具体版を本文の根拠に合わせ、一対一の台帳を 44 行削除した。残る行は「次の一歩」のファイルごとの行で進める。
 
 2026-12-14: 分配関数の反交換、転送行列のパウリ表示と固有空間への制限を、本文が引用する具体補題へ接続した。固有空間制限の証明は本文と同じ等号鎖にし、根拠の引用を本文にも明示した。一対一の台帳を30行減らし、残りは1,098行となった。
@@ -1307,12 +1309,10 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 固有値によるトレース公式の具体版を本文に合わせる | 進行中（対応する本文のみ 5 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/TraceFormula.lean`。同じファイルの残る行を進める |
 | 一対一 | 転送行列の固有射影の具体版を本文に合わせる | 進行中（本文のみ 15 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimEigenprojectorOfW.lean`。冪等性の本文のみ 1 行などが残る |
 | 一対一 | 負セクター射影の重み付き和の具体版を本文に合わせる | 進行中（本文のみ 10 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimWeightedProjectorSums.lean`。残る行を同じファイルの単位で進める |
-| 一対一 | 負セクターの固有空間と射影の具体版を本文に合わせる | 進行中 | なし | `EigenvalueProblem/MinusSectorSelectionRule/ClaimHatQImageSectorByEta.lean`。本文との引用の差 4 行 |
-| 一対一 | 零モードのエネルギーによるトレースの差の具体版を本文に合わせる | 進行中 | なし | `EigenvalueProblem/MinusSectorSelectionRule/ClaimDifferenceOfTraceBasesViaZeroModeEnergy.lean`。本文との引用の差 2 行 |
 | 一対一 | 負セクターの ε と転送行列のトレースの具体版を本文に合わせる | 未着手 | 別章の共通補題に畳まれた計算を本文の段へ戻す | `EigenvalueProblem/MinusSectorSelectionRule/ClaimTraceOfEpsilonVMinus.lean`。本文との引用の差 4 行 |
 | 一対一 | 二進語の有限和の具体版を本文に合わせる | 進行中（本文のみ 9 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimBinaryWordFiniteSums.lean`。残る行を同じファイルの単位で進める |
 | 一対一 | 重み付き同時固有射影における転送行列の作用の具体版を本文に合わせる | 進行中（本文のみ 4 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimWOnWeightedJointEigenprojectors.lean`。残る行を同じファイルの単位で進める |
-| 一対一 | 負セクターの固有値全体の具体版を本文に合わせる | 進行中 | 引用先の補題の内部依存を本文の経路に合わせる | `EigenvalueProblem/MinusSectorSelectionRule/ClaimOddSectorEigenvaluesOfVMinus.lean`。本文との引用の差 10 行のうち 6 行は別の補題と共通する内部依存 |
+| 一対一 | 負セクターの固有値全体の具体版を本文に合わせる | 進行中（4 行は済み、6 行が残る） | 引用先の補題の内部依存を本文の経路に合わせる | `EigenvalueProblem/MinusSectorSelectionRule/ClaimOddSectorEigenvaluesOfVMinus.lean`。残る 6 行は別の補題と共通する内部依存 |
 | 一対一 | (−) セクターの選択則と転送行列の全固有値の残るファイルの一対一 | 未着手 | exp の四つの主張の行（それを引く行だけ） | `EigenvalueProblem/MinusSectorSelectionRule`・`FullSpectrumOfTransferMatrix`。着手前に対象ファイルを行として分ける |
 | 一対一 | 熱力学極限と臨界点の章の一対一（約 160 行） | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `ThermodynamicLimit/`・`CriticalPoint/`。12/13 に書き直した臨界点の章の段（`specific_heat_log_divergence` の Step 4・7 など）と、三つの注記が明示した実数解析の事実の具体版をここで合わせる |
 | 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 未着手 | なし | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない。表は本文のラベルと mathlib の補題の名前の組で持つ。検査は `lean/scripts/` に足し、ゴール台帳の検査の表に載せる |

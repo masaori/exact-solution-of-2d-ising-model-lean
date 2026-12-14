@@ -12,10 +12,66 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimTActionsOnInteg
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimGammaPositiveGeneralTheta
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimDiagonalizationIntegerMomentum
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCommutationVPlusCheckPsi
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 
 namespace Ising2D
 
 open Matrix
+
+private theorem zero_matrix_add_tensorPow {M : ℕ} (X : TensorPow M) :
+    (0 : TensorPow M) + X = X := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  apply numberedMatrix_injective hord hσ
+  have hzero : numberedMatrix σ (0 : TensorPow M) = 0 := Matrix.ext fun _ _ => rfl
+  calc
+    numberedMatrix σ ((0 : TensorPow M) + X)
+        = (0 : Matrix (Fin n) (Fin n) ℂ) + numberedMatrix σ X := by
+            rw [numberedMatrix_add, hzero]
+    _ = numberedMatrix σ X := zero_matrix_add_matrix _
+
+private theorem rowMul_rowMul_minus {M : ℕ} (p : TensorPow M × TensorPow M)
+    (G H : Matrix (Fin 2) (Fin 2) ℂ) :
+    rowMul (rowMul p G) H = rowMul p (G * H) := by
+  let rowPr : TensorPow M × TensorPow M → Fin 2 → TensorPow M := fun q => ![q.1, q.2]
+  have rowPr_rowMul : ∀ (q : TensorPow M × TensorPow M)
+      (G' : Matrix (Fin 2) (Fin 2) ℂ) (l : Fin 2),
+      rowPr (rowMul q G') l = ∑ i, G' i l • rowPr q i := by
+    intro q G' l
+    fin_cases l <;> simp [rowPr, rowMul, Fin.sum_univ_two]
+  have hcol : ∀ l : Fin 2,
+      rowPr (rowMul (rowMul p G) H) l = rowPr (rowMul p (G * H)) l := fun l =>
+    calc
+      rowPr (rowMul (rowMul p G) H) l
+          = ∑ k, H k l • rowPr (rowMul p G) k := rowPr_rowMul _ _ _
+      _ = ∑ k, H k l • ∑ i, G i k • rowPr p i := by simp_rw [rowPr_rowMul]
+      _ = ∑ k, ∑ i, H k l • (G i k • rowPr p i) := by
+            apply Finset.sum_congr rfl
+            intro k _
+            exact (finite_sum_smul_tensorPow (H k l) 1
+              (fun i : Fin 2 => G i k • rowPr p i)).symm
+      _ = ∑ k, ∑ i, (H k l * G i k) • rowPr p i := by
+            simp_rw [scalar_multiple_is_associative_tensorPow]
+      _ = ∑ i, ∑ k, (H k l * G i k) • rowPr p i :=
+            finite_double_sum_of_matrices_interchange _
+      _ = ∑ i, (∑ k, H k l * G i k) • rowPr p i := by
+            apply Finset.sum_congr rfl
+            intro i _
+            exact finite_sum_smul_one_tensorPow 1
+              (fun k : Fin 2 => H k l * G i k) (rowPr p i)
+      _ = ∑ i, (∑ k, G i k * H k l) • rowPr p i := by
+            refine Finset.sum_congr rfl fun i _ => ?_
+            congr 1
+            exact Finset.sum_congr rfl fun k _ => complex_numbers_form_a_field_mul_comm _ _
+      _ = ∑ i, (G * H) i l • rowPr p i := by
+            refine Finset.sum_congr rfl fun i _ => ?_
+            rw [matrix_mul_apply_sum]
+      _ = rowPr (rowMul p (G * H)) l := (rowPr_rowMul _ _ _).symm
+  exact Prod.ext (by simpa [rowPr] using hcol 0) (by simpa [rowPr] using hcol 1)
 
 /-- 本文の準備 4 の対角行列 `D̂_μ`。 -/
 noncomputable def hatDmat (P : IsingParam) (M : ℕ) (μ : ℤ) : Matrix (Fin 2) (Fin 2) ℂ :=
@@ -85,9 +141,9 @@ theorem AMat_hatPmat_eq_hatPmat_hatDmat (P : IsingParam) {M : ℕ} (hM : 2 ≤ M
   · exact hfactor
   calc
     AMat P.const (thetaInteger M μ) * Q = ((Q * D) * Q⁻¹) * Q := hfactor
-    _ = (Q * D) * (Q⁻¹ * Q) := Matrix.mul_assoc _ _ _
+    _ = (Q * D) * (Q⁻¹ * Q) := mat_mult_associative _ _ _
     _ = (Q * D) * 1 := by rw [hatPmat_inv_mul_hatPmat P hM hμ]
-    _ = Q * D := Matrix.mul_one _
+    _ = Q * D := mul_identity_matrix _
 
 /-- 本文 `commutation_V_minus_hat_psi` の二式。`T_{(V^{(-)})}` は `TVMinus`。 -/
 theorem TVMinus_hatPsi_pair (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
@@ -115,18 +171,35 @@ theorem TVMinus_hatPsi_pair (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
       _ = rowMul (rowApply T p) Q := rowApply_rowMul T hlin p Q
       _ = rowMul (rowMul p (AMat P.const (thetaInteger M μ))) Q := by
         rw [(actsBy_iff_rowApply_eq_rowMul).1 hT]
-      _ = rowMul p (AMat P.const (thetaInteger M μ) * Q) := rowMul_rowMul p _ _
+      _ = rowMul p (AMat P.const (thetaInteger M μ) * Q) := rowMul_rowMul_minus p _ _
       _ = rowMul p (((Q * D) * Q⁻¹) * Q) := by
         rw [(AMat_hatPmat_eq_hatPmat_hatDmat P hM hμ).1]
-      _ = rowMul p ((Q * D) * (Q⁻¹ * Q)) := by rw [Matrix.mul_assoc]
+      _ = rowMul p ((Q * D) * (Q⁻¹ * Q)) := by rw [mat_mult_associative]
       _ = rowMul p ((Q * D) * 1) := by rw [hatPmat_inv_mul_hatPmat P hM hμ]
-      _ = rowMul p (Q * D) := by rw [Matrix.mul_one]
-      _ = rowMul (rowMul p Q) D := (rowMul_rowMul p Q D).symm
+      _ = rowMul p (Q * D) := by rw [mul_identity_matrix]
+      _ = rowMul (rowMul p Q) D := (rowMul_rowMul_minus p Q D).symm
       _ = rowMul (hatPsiDag P.const M μ, hatPsi P.const M μ) D := by rw [hrow]
   have hresult : rowMul (hatPsiDag P.const M μ, hatPsi P.const M μ) D =
       (((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M μ,
        ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M μ) := by
-    simp [D, hatDmat, rowMul]
+    apply Prod.ext
+    · calc
+        (rowMul (hatPsiDag P.const M μ, hatPsi P.const M μ) D).1
+            = ((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M μ +
+                (0 : ℂ) • hatPsi P.const M μ := rfl
+        _ = ((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M μ +
+              (0 : TensorPow M) := by rw [zero_smul_tensorPow]
+        _ = ((Real.exp (hatEpsilon P M μ) : ℝ) : ℂ) • hatPsiDag P.const M μ :=
+              matrix_add_zero_matrix_tensorPow _
+    · calc
+        (rowMul (hatPsiDag P.const M μ, hatPsi P.const M μ) D).2
+            = (0 : ℂ) • hatPsiDag P.const M μ +
+                ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M μ := rfl
+        _ = (0 : TensorPow M) +
+              ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M μ := by
+                rw [zero_smul_tensorPow]
+        _ = ((Real.exp (-hatEpsilon P M μ) : ℝ) : ℂ) • hatPsi P.const M μ :=
+              zero_matrix_add_tensorPow _
   constructor
   · exact congrArg Prod.fst (hpair.trans hresult)
   · exact congrArg Prod.snd (hpair.trans hresult)

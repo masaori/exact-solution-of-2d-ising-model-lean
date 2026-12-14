@@ -22,6 +22,10 @@ import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimHatQHasNonzeroFix
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionOddEigenvectors
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.EvenEigenvectors
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwoIsNonzero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 
 namespace Ising2D
@@ -33,8 +37,11 @@ theorem two_ne_zero_complex_of_real : (2 : ℂ) ≠ 0 := by
   intro h
   apply real_two_is_nonzero
   apply inclusion_rr_to_cc_is_injective
-  rw [Complex.ofReal_zero, ← h]
-  norm_num
+  have htwo : (2 : ℂ) = ((2 : ℝ) : ℂ) := calc
+    (2 : ℂ) = (1 : ℂ) + 1 := by norm_num
+    _ = (((1 : ℝ) + 1 : ℝ) : ℂ) := real_inclusion_add 1 1
+    _ = ((2 : ℝ) : ℂ) := by norm_num
+  simpa only [Complex.ofReal_zero] using htwo.symm.trans h
 
 /-- **本文 `hat_Q_image_sector_by_eta`** の「`𝓕^{(+)} ∩ 𝓕^{(−)}` の元 `y` は零ベクトル」。各成分で `y_i = −y_i`
 （`def_matrix_negation`）、`2_ℂ y_i = y_i + y_i = (−y_i) + y_i = 0_ℂ`、`2_ℂ ≠ 0_ℂ` と体 `ℂ` で `y_i = 0_ℂ`。 -/
@@ -54,8 +61,11 @@ theorem eq_zero_of_mem_even_of_mem_odd {M : ℕ} (hM : 1 ≤ M) {y : Conf M → 
       _ = (-y i) + y i := by
           conv_lhs => arg 1; rw [hi]                    -- `y_i = −y_i` を第 1 項へ
       _ = 0 := neg_add_self_complex (y i)               -- `negation_plus_self_is_zero_in_cc`（`x → y_i`）
-  exact (mul_eq_zero.1 h2).resolve_left two_ne_zero_complex_of_real
-                                                        -- 体 `ℂ` で `2_ℂ` の逆元を掛ける（`complex_numbers_form_a_field`）
+  calc y i = (1 : ℂ) * y i := (complex_numbers_form_a_field_one_mul _).symm
+    _ = ((2 : ℂ)⁻¹ * 2) * y i := by rw [complex_inv_mul_cancel 2 two_ne_zero_complex_of_real]
+    _ = (2 : ℂ)⁻¹ * ((2 : ℂ) * y i) := complex_numbers_form_a_field_mul_assoc _ _ _
+    _ = (2 : ℂ)⁻¹ * 0 := by rw [h2]
+    _ = 0 := complex_times_zero_is_zero _
 
 namespace HatFermiSetup
 
@@ -100,7 +110,10 @@ theorem image_subset_odd_of_eta_eq_neg_one {T : Finset (HatIdx M)} (h : F.eta T 
   show epsilon M *ᵥ y = -y
   rw [F.epsilon_mulVec_of_mem_image hσ hy]
   push_cast
-  exact neg_one_smul ℂ y                                -- `negation_is_scalar_multiple_by_minus_one` を右辺から左辺へ
+  funext i
+  have hi := congrArg (fun A : TensorPow M => A i i)
+    (neg_eq_neg_one_smul_tensorPow (fun a _ => y a))
+  simpa only [Pi.neg_apply, Pi.smul_apply, Matrix.neg_apply, Matrix.smul_apply, smul_eq_mul] using hi.symm
 
 /-- **本文 `hat_Q_image_sector_by_eta` (2) の `⇐`**: `η̂_ε = 1` なら `im Q̂_ε ⊆ 𝓕^{(+)}`（準備の `σ → 1` と `scalar_multiple_by_one`）。 -/
 theorem image_subset_even_of_eta_eq_one {T : Finset (HatIdx M)} (h : F.eta T = 1) :
@@ -110,7 +123,10 @@ theorem image_subset_even_of_eta_eq_one {T : Finset (HatIdx M)} (h : F.eta T = 1
   show epsilon M *ᵥ y = y
   rw [F.epsilon_mulVec_of_mem_image hσ hy]
   push_cast
-  exact one_smul ℂ y                                    -- `scalar_multiple_by_one`
+  funext i
+  have hi := congrArg (fun A : TensorPow M => A i i)
+    (one_smul_tensorPow (fun a _ => y a))
+  simpa only [Pi.smul_apply, Matrix.smul_apply, smul_eq_mul] using hi
 
 /-- **本文 `hat_Q_image_sector_by_eta` (1) の `⇒`**: `im Q̂_ε ⊆ 𝓕^{(−)}` なら `η̂_ε = −1`。
 `hat_Q_has_nonzero_fixed_column` で零ベクトルでなく `Q̂_ε q = q` を満たす `q` を取り（`q = Q̂_ε q` なので `q ∈ im Q̂_ε`）、
