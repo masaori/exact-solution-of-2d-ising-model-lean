@@ -864,16 +864,6 @@ theorem epsilon_eq_siteProd_pauliX_by_induction :
       rw [if_pos ((finIndexToZZ_le_inclusion_iff_val_lt M i M).1
         ((finIndexToZZ_bijective_onto_index_set M).2.1 i).2)]
 
-/-- **`<epsilon_square_identity>` の人手証明と一対一に対応する具体版**:
-有限帰納法でサイト積を全 `σˣ` 因子へ直し、クロネッカー積の積、`(σˣ)²=I₂`、
-単位因子のクロネッカー積を順に適用する。 -/
-theorem epsilon_mul_self : epsilon M * epsilon M = 1 := by
-  rw [epsilon_eq_siteProd_pauliX_by_induction, ← siteProd_mul]
-  have h : (fun _ : Fin M => pauliX) * (fun _ : Fin M => pauliX) = 1 := by
-    funext i
-    simp [Pi.mul_apply]
-  rw [h, siteProd_one]
-
 end JordanWigner
 
 end Ising2D

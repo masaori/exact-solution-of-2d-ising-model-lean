@@ -23,8 +23,9 @@
 * 「部分和の成分」→ `real_smul_pauliX_partial_sum_apply`（`(-τ)^m = (-1)^m τ^m` で `E_N(τ) ± E_N(-τ)` にまとめる）。
 * 「部分和の成分の極限」とその結論 → `exp_real_smul_pauliX`。部分和の成分の極限は `scalar_exp_is_limit_of_partial_sums` の具体版
   `real_exp_partial_sum_tendsto` を `x = τ`、`x = -τ` へ当て、`exp(B_τ)` の側は `exp_converges` (1b)、四つの成分へ
-  `scalar_limit_is_unique`（`complex_scalar_limit_is_unique`）を当てる。人手の `ε` の議論（三角不等式で `(u_N + v_N)/2` を抑える）は、
-  Lean では実数列の極限の和と定数倍（mathlib の `Tendsto.add`・`Tendsto.const_mul`・`Tendsto.div_const`）と包含の連続性で書く。
+  `scalar_limit_is_unique`（`complex_scalar_limit_is_unique`）を当てる。人手の `ε` の議論は、
+  `abs_basic_properties` (5) の具体版 `abs_basic_properties_ofReal` で複素数のノルムを実数の絶対値に戻し、
+  二つの実数部分和の誤差を実数の絶対値の三角不等式で `(u_N + v_N)/2` に抑える。
 * 「`τ = K_2^*` として」の鎖の 2〜4 行（`q_ℂ exp(B_{K_2^*})` の成分を `(q cosh K_2^*)_ℂ` などにする）→
   `sqrt_two_s2_smul_exp_Kstar_pauliX` の `calc` の 3 段。1 行目（`q` の定義と主張の記法の約束）は Lean では書き方そのもので段は無い。
   `q_ℂ(cosh K_2^*)_ℂ = (q cosh K_2^*)_ℂ` は `real_inclusion_preserves_product` の具体版 `real_inclusion_mul`。
@@ -39,10 +40,8 @@
 
 人手と 1 対 1 でない段（Lean 独自の手順。状態台帳の残りの件）:
 
-* 「`exp(±K_2^*)` を `r` で書く」→ `exp_neg_Kstar`（`e^{-K_2^*} = r`）・`exp_Kstar`（`e^{K_2^*} = 1/r`）。
-  `exp_neg_Kstar` は人手の `exp(-2K_2^*) = t` と平方根の一意性の段ではなく、`Real.rpow_def_of_pos` と `ring_nf` で閉じる。
-  `exp_Kstar` は人手の鎖 `exp(K_2^*) r = exp(K_2^*)exp(-K_2^*) = exp(0) = 1` を `scalar_exp_product`・`scalar_exp_zero` の
-  具体版で引く。
+* 「`exp(±K_2^*)` を `r` で書く」の `exp_Kstar` は、人手の鎖 `exp(K_2^*)r = exp(K_2^*)exp(-K_2^*) = exp(0) = 1`
+  を `scalar_exp_product`・`scalar_exp_zero` の具体版で引く。
 
 ## 双対関係が効いていること
 
@@ -62,12 +61,21 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMat
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionSecondDualCouplingConstant
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimScalarLimitIsUnique
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConverges
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpIsLimitOfPartialSums
@@ -91,24 +99,42 @@ theorem real_smul_pauliX_pow (τ : ℝ) (p : ℕ) :
   have hodd : ∀ p : ℕ, ((τ : ℂ) • pauliX) ^ (2 * p) = ((τ ^ (2 * p) : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) →
       ((τ : ℂ) • pauliX) ^ (2 * p + 1) = ((τ ^ (2 * p + 1) : ℝ) : ℂ) • pauliX := by
     intro p hp
-    rw [pow_succ, hp,                                 -- `def_exp` (1) の `A^{m+1} := A^m A`
-      smul_mul_smul_comm,                             -- `scalar_multiple_factors_out_of_left_factor`・`scalar_multiple_is_associative`
-      one_mul,                                        -- `identity_matrix_is_left_unit_of_mat_mult`
-      real_inclusion_mul, ← pow_succ]                 -- `real_inclusion_preserves_product`
+    calc ((τ : ℂ) • pauliX) ^ (2 * p + 1)
+        = (((τ ^ (2 * p) : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) * ((τ : ℂ) • pauliX) := by
+          rw [pow_succ, hp]                            -- `def_exp` (1) の `A^{m+1} := A^m A`
+      _ = ((τ ^ (2 * p) : ℝ) : ℂ) • ((1 : Matrix (Fin 2) (Fin 2) ℂ) * ((τ : ℂ) • pauliX)) :=
+          smul_mul_matrix _ _ _                        -- `scalar_multiple_factors_out_of_left_factor`
+      _ = ((τ ^ (2 * p) : ℝ) : ℂ) • ((τ : ℂ) • pauliX) := by
+          rw [identity_matrix_mul]                     -- `identity_matrix_is_left_unit_of_mat_mult`
+      _ = (((τ ^ (2 * p) : ℝ) : ℂ) * (τ : ℂ)) • pauliX :=
+          scalar_multiple_is_associative _ _ _         -- `scalar_multiple_is_associative`
+      _ = ((τ ^ (2 * p + 1) : ℝ) : ℂ) • pauliX := by
+          rw [real_inclusion_mul, ← pow_succ]          -- `real_inclusion_preserves_product`
   induction p with
   | zero =>
     have h0 : ((τ : ℂ) • pauliX) ^ (2 * 0) = ((τ ^ (2 * 0) : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
-      rw [Nat.mul_zero, pow_zero, pow_zero, Complex.ofReal_one, one_smul]
+      rw [Nat.mul_zero, pow_zero, pow_zero, Complex.ofReal_one, matrix_one_smul]
                                                       -- `def_exp` (1) の `A^0 := I` と `scalar_multiple_by_one`
     exact ⟨h0, hodd 0 h0⟩
   | succ p ih =>
     -- 奇数の冪から次の偶数の冪: `B^{2p+2} = B^{2p+1}B = ((τ^{2p+1})_ℂ σ^x)(τ_ℂ σ^x) = (τ^{2p+1}τ)_ℂ (σ^xσ^x) = (τ^{2p+2})_ℂ I`
     have heven : ((τ : ℂ) • pauliX) ^ (2 * (p + 1))
         = ((τ ^ (2 * (p + 1)) : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
-      rw [show 2 * (p + 1) = 2 * p + 1 + 1 by ring, pow_succ, ih.2, -- `def_exp` (1) の `A^{m+1} := A^m A`
-        smul_mul_smul_comm,                           -- `scalar_multiple_factors_out_of_left_factor`・`…_right_factor`
-        ← sq, pauliX_sq,                              -- `pauli_matrix_products` の `σ^xσ^x = I`
-        real_inclusion_mul, ← pow_succ]               -- `scalar_multiple_is_associative`・`real_inclusion_preserves_product`
+      calc ((τ : ℂ) • pauliX) ^ (2 * (p + 1))
+          = (((τ ^ (2 * p + 1) : ℝ) : ℂ) • pauliX) * ((τ : ℂ) • pauliX) := by
+            rw [show 2 * (p + 1) = 2 * p + 1 + 1 by ring, pow_succ, ih.2]
+                                                       -- `def_exp` (1) の `A^{m+1} := A^m A`
+        _ = ((τ ^ (2 * p + 1) : ℝ) : ℂ) • (pauliX * ((τ : ℂ) • pauliX)) :=
+            smul_mul_matrix _ _ _                      -- `scalar_multiple_factors_out_of_left_factor`
+        _ = ((τ ^ (2 * p + 1) : ℝ) : ℂ) • ((τ : ℂ) • (pauliX * pauliX)) := by
+            rw [mul_smul_matrix]                       -- `scalar_multiple_factors_out_of_right_factor`
+        _ = ((τ ^ (2 * p + 1) : ℝ) : ℂ) • ((τ : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) := by
+            rw [← sq, pauliX_sq]                       -- `pauli_matrix_products` の `σ^xσ^x = I`
+        _ = (((τ ^ (2 * p + 1) : ℝ) : ℂ) * (τ : ℂ)) • (1 : Matrix (Fin 2) (Fin 2) ℂ) :=
+            scalar_multiple_is_associative _ _ _       -- `scalar_multiple_is_associative`
+        _ = ((τ ^ (2 * (p + 1)) : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+            rw [real_inclusion_mul, ← pow_succ, show 2 * p + 1 + 1 = 2 * (p + 1) by ring]
+                                                       -- `real_inclusion_preserves_product`
     exact ⟨heven, hodd (p + 1) heven⟩
 
 /-- 人手の `β^{(m)}_{ij}`: `β^{(m)}_{11} = β^{(m)}_{22} = (1 + (-1)^m)/2`、`β^{(m)}_{12} = β^{(m)}_{21} = (1 - (-1)^m)/2`。 -/
@@ -135,14 +161,26 @@ theorem real_smul_pauliX_partial_sum_apply (τ : ℝ) (N : ℕ) (i j : Fin 2) :
     matrixExpPartialSum ((τ : ℂ) • pauliX) N i j
       = ((((∑ m ∈ Finset.range (N + 1), τ ^ m / (m.factorial : ℝ))
           + (if i = j then 1 else -1) * (∑ m ∈ Finset.range (N + 1), (-τ) ^ m / (m.factorial : ℝ))) / 2 : ℝ) : ℂ) := by
-  rw [matrixExpPartialSum, Matrix.sum_apply]         -- `finite_sum_of_matrices_entrywise`
-  simp_rw [real_smul_pauliX_exp_term_apply]          -- 各項の成分の中間目標
-  rw [← Complex.ofReal_sum]                          -- `real_inclusion_preserves_finite_sum`
-  congr 1
-  rw [Finset.mul_sum, ← Finset.sum_add_distrib, Finset.sum_div]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  rw [neg_pow]
-  by_cases h : i = j <;> simp [pauliXPowerCoefficient, h] <;> ring
+  calc matrixExpPartialSum ((τ : ℂ) • pauliX) N i j
+      = (∑ m : Fin (N + 1), (((m.val.factorial : ℂ))⁻¹ • ((τ : ℂ) • pauliX) ^ m.val)) i j := by
+          rw [matrixExpPartialSum, Finset.sum_range]
+    _ = ∑ m : Fin (N + 1), (((m.val.factorial : ℂ))⁻¹ • ((τ : ℂ) • pauliX) ^ m.val) i j :=
+          finite_sum_of_matrices_entrywise N _ i j -- `finite_sum_of_matrices_entrywise`
+    _ = ∑ m : Fin (N + 1),
+          ((τ ^ m.val / (m.val.factorial : ℝ) * pauliXPowerCoefficient m.val i j : ℝ) : ℂ) := by
+          simp_rw [real_smul_pauliX_exp_term_apply] -- 各項の成分の中間目標
+    _ = ((∑ m : Fin (N + 1),
+          τ ^ m.val / (m.val.factorial : ℝ) * pauliXPowerCoefficient m.val i j : ℝ) : ℂ) :=
+          real_inclusion_of_finite_sum (N + 1) _   -- `real_inclusion_preserves_finite_sum`
+    _ = ((((∑ m ∈ Finset.range (N + 1), τ ^ m / (m.factorial : ℝ))
+          + (if i = j then 1 else -1) * (∑ m ∈ Finset.range (N + 1), (-τ) ^ m / (m.factorial : ℝ))) / 2 : ℝ) : ℂ) := by
+      congr 1
+      rw [Fin.sum_univ_eq_sum_range (fun m : ℕ =>
+        τ ^ m / (m.factorial : ℝ) * pauliXPowerCoefficient m i j) (N + 1),
+        Finset.mul_sum, ← Finset.sum_add_distrib, Finset.sum_div]
+      refine Finset.sum_congr rfl fun m _ => ?_
+      rw [neg_pow]
+      by_cases h : i = j <;> simp [pauliXPowerCoefficient, h] <;> ring
 
 /-- 人手の中間目標「部分和の成分の極限」の結論: `exp(τσ^x) = !![(cosh τ)_ℂ, (sinh τ)_ℂ; (sinh τ)_ℂ, (cosh τ)_ℂ]`（`τ ∈ ℝ`）。
 部分和の成分は `scalar_exp_is_limit_of_partial_sums`（`K = ℝ`、`x = τ` と `x = -τ`）により
@@ -156,11 +194,66 @@ theorem exp_real_smul_pauliX (τ : ℝ) :
   -- 部分和の成分の極限: `(E_N(τ) ± E_N(-τ))/2 → (exp τ ± exp(-τ))/2`
   have hlim : Tendsto (fun N => matrixExpPartialSum ((τ : ℂ) • pauliX) N i j) atTop
       (𝓝 (((Real.exp τ + (if i = j then 1 else -1) * Real.exp (-τ)) / 2 : ℝ) : ℂ)) := by
-    simp_rw [real_smul_pauliX_partial_sum_apply]
-    exact (Complex.continuous_ofReal.tendsto _).comp
-      (((real_exp_partial_sum_tendsto τ).add
-        ((real_exp_partial_sum_tendsto (-τ)).const_mul _)).div_const 2)
-                                                     -- `scalar_exp_is_limit_of_partial_sums`（`x = τ`、`x = -τ`）
+    let E (x : ℝ) (N : ℕ) := ∑ m ∈ Finset.range (N + 1), x ^ m / (m.factorial : ℝ)
+    have hτ : Tendsto (E τ) atTop (𝓝 (Real.exp τ)) := real_exp_partial_sum_tendsto τ
+    have hneg : Tendsto (E (-τ)) atTop (𝓝 (Real.exp (-τ))) := real_exp_partial_sum_tendsto (-τ)
+    refine Metric.tendsto_atTop.mpr ?_
+    intro ε hε
+    obtain ⟨N₁, hN₁⟩ := Metric.tendsto_atTop.mp hτ ε hε
+    obtain ⟨N₂, hN₂⟩ := Metric.tendsto_atTop.mp hneg ε hε
+    refine ⟨max N₁ N₂, ?_⟩
+    intro N hN
+    have hu : |E τ N - Real.exp τ| < ε := by
+      simpa only [Real.dist_eq] using hN₁ N (le_trans (le_max_left N₁ N₂) hN)
+    have hv : |E (-τ) N - Real.exp (-τ)| < ε := by
+      simpa only [Real.dist_eq] using hN₂ N (le_trans (le_max_right N₁ N₂) hN)
+    let s : ℝ := if i = j then 1 else -1
+    have hs : |s| = 1 := by
+      unfold s
+      split_ifs <;> norm_num
+    have hbound :
+        |(E τ N + s * E (-τ) N) / 2 - (Real.exp τ + s * Real.exp (-τ)) / 2|
+          ≤ (|E τ N - Real.exp τ| + |E (-τ) N - Real.exp (-τ)|) / 2 := by
+      have heq : (E τ N + s * E (-τ) N) / 2 -
+          (Real.exp τ + s * Real.exp (-τ)) / 2
+            = ((E τ N - Real.exp τ) + s * (E (-τ) N - Real.exp (-τ))) / 2 := by ring
+      rw [heq, abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+      have htri :
+          |(E τ N - Real.exp τ) + s * (E (-τ) N - Real.exp (-τ))|
+            ≤ |E τ N - Real.exp τ| + |s * (E (-τ) N - Real.exp (-τ))| :=
+        abs_add_le _ _                                -- 実数の絶対値の三角不等式
+      rw [abs_mul, hs, one_mul] at htri
+      exact div_le_div_of_nonneg_right htri (by norm_num)
+    have hsmall : (|E τ N - Real.exp τ| + |E (-τ) N - Real.exp (-τ)|) / 2 < ε := by
+      linarith
+    have hrealSub (x y : ℝ) : (x : ℂ) - (y : ℂ) = ((x - y : ℝ) : ℂ) :=
+      calc (x : ℂ) - (y : ℂ)
+          = (x : ℂ) + -(y : ℂ) := complex_sub_eq_add_neg _ _ -- `def_complex_difference`
+        _ = (x : ℂ) + (-1 : ℂ) * (y : ℂ) := by
+            rw [complex_neg_eq_ofReal_neg_one_mul, Complex.ofReal_neg, Complex.ofReal_one]
+                                                     -- `multiply_by_minus_one`
+        _ = (x : ℂ) + ((-1 : ℝ) : ℂ) * (y : ℂ) := by
+            rw [Complex.ofReal_neg, Complex.ofReal_one] -- `inclusion_rr_to_cc`
+        _ = (x : ℂ) + (((-1) * y : ℝ) : ℂ) := by
+            rw [real_inclusion_mul]                 -- `real_inclusion_preserves_product`
+        _ = ((x + (-1) * y : ℝ) : ℂ) := by
+            have hsum := real_inclusion_of_finite_sum 2
+              (fun j : Fin 2 => if j = 0 then x else (-1) * y)
+            simpa only [Fin.sum_univ_two, if_pos rfl, if_true,
+              if_neg (show (1 : Fin 2) ≠ 0 by decide)] using hsum
+                                                     -- `real_inclusion_preserves_finite_sum` を二項へ
+        _ = ((x + -y : ℝ) : ℂ) := by rw [neg_one_mul] -- 実数の四則
+        _ = ((x - y : ℝ) : ℂ) := by rw [← sub_eq_add_neg] -- `def_real_difference`
+    calc dist (matrixExpPartialSum ((τ : ℂ) • pauliX) N i j)
+          (((Real.exp τ + s * Real.exp (-τ)) / 2 : ℝ) : ℂ)
+        = |(E τ N + s * E (-τ) N) / 2 -
+            (Real.exp τ + s * Real.exp (-τ)) / 2| := by
+            rw [real_smul_pauliX_partial_sum_apply]
+            simp only [Complex.dist_eq, hrealSub,
+              abs_basic_properties_ofReal]
+            rfl
+      _ ≤ (|E τ N - Real.exp τ| + |E (-τ) N - Real.exp (-τ)|) / 2 := hbound
+      _ < ε := hsmall
   have h := complex_scalar_limit_is_unique ((exp_converges ((τ : ℂ) • pauliX)).2.1 i j) hlim
                                                      -- `exp_converges` (1b) と `scalar_limit_is_unique`
   rw [h]
@@ -170,7 +263,8 @@ theorem exp_real_smul_pauliX (τ : ℝ) :
 /-! ## `cosh K_2^*, sinh K_2^*` を `K_2` で書く -/
 
 /-- 人手の中間目標「`exp(±K_2^*)` を `r` で書く」の `e^{-K_2^*} = r = (tanh K_2)^{1/2}`。
-人手の 2 本の鎖（`exp(-2K_2^*) = t`、`(exp(-K_2^*))^2 = t`）と、`real_exp_positive` による非負性と平方根の一意性の段に対応する。 -/
+人手の 2 本の鎖（`exp(-2K_2^*) = t`、`(exp(-K_2^*))^2 = t`）と、`real_exp_positive` による非負性、
+`sqrt_nonnegative_existence_uniqueness` の一意性の段に対応する。 -/
 theorem exp_neg_Kstar {K2 : ℝ} (h : 0 < K2) :
     Real.exp (-(Kstar K2)) = Real.sqrt (Real.tanh K2) := by
   have ht := tanh_pos h
@@ -194,7 +288,8 @@ theorem exp_neg_Kstar {K2 : ℝ} (h : 0 < K2) :
       _ = Real.tanh K2 := h2                        -- 直前の式
   -- `real_exp_positive` より `exp(-K_2^*) ≥ 0` で、その二乗は `t` なので、
   -- `sqrt_nonnegative_existence_uniqueness` の一意性と `definition_of_sqrt_r_positive` より `exp(-K_2^*) = r`
-  rw [← hsq, Real.sqrt_sq (real_exp_positive _).le]
+  exact (sqrt_nonnegative_existence_uniqueness (Real.tanh K2) ht.le).unique
+    ⟨(real_exp_positive _).le, hsq⟩ (real_sqrt_nonneg_and_sq _ ht.le)
 
 /-- 同じ中間目標の `e^{K_2^*} = 1/r`。人手の鎖 `exp(K_2^*) r = exp(K_2^*)exp(-K_2^*) = exp(0) = 1` と 1 対 1
 （`exp(K_2^*)exp(-K_2^*) = exp(0)` の行は、Lean では `scalar_exp_product` の段と `K_2^* + (-K_2^*) = 0` の段に分かれる）。

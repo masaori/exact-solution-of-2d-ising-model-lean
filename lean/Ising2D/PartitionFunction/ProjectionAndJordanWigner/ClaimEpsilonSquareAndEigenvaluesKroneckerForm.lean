@@ -13,7 +13,7 @@
 
 必要十分版は置かない。表示を述べ直すだけである。
 -/
-import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols
+import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
 
 namespace Ising2D
 
@@ -22,5 +22,28 @@ namespace Ising2D
 theorem epsilon_square_and_eigenvalues_kronecker_form (n : ℕ) :
     epsilon (n + 1) = siteProd (n + 1) (fun _ => pauliX) :=
   epsilon_eq_siteProd_pauliX_by_induction
+
+/-- **人手 `epsilon_square_and_eigenvalues`**: `ε²=I`。正のサイト数では、
+`global_spin_flip_kronecker_form`、クロネッカー積の積、`σˣσˣ=I₂`、単位因子の積を順に用いる。 -/
+theorem epsilon_mul_self {M : ℕ} : epsilon M * epsilon M = 1 := by
+  cases M with
+  | zero =>
+      rw [epsilon_eq_siteProd_pauliX_by_induction, ← siteProd_mul]
+      have h : (fun _ : Fin 0 => pauliX) * (fun _ : Fin 0 => pauliX) = 1 := by
+        funext i
+        exact i.elim0
+      rw [h, siteProd_one]
+  | succ n =>
+      calc
+        epsilon (n + 1) * epsilon (n + 1) =
+            siteProd (n + 1) (fun _ => pauliX) * siteProd (n + 1) (fun _ => pauliX) := by
+              rw [global_spin_flip_kronecker_form]
+        _ = siteProd (n + 1) ((fun _ : Fin (n + 1) => pauliX) * (fun _ => pauliX)) :=
+          (siteProd_mul (n + 1) _ _).symm
+        _ = siteProd (n + 1) (1 : Fin (n + 1) → Matrix (Fin 2) (Fin 2) ℂ) := by
+          congr 1
+          funext i
+          exact pauliX_mul_pauliX
+        _ = 1 := siteProd_one (n + 1)
 
 end Ising2D

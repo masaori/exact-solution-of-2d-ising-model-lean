@@ -4,7 +4,7 @@
 対応する人手証明のラベル: `<epsilon_square_identity>`。
 
 具体版 `Ising2D.epsilon_mul_self` は
-`Ising2D/PartitionFunction/ProjectionAndJordanWigner/DefinitionTransferMatrixSymbols.lean` にあり、必要十分版
+`Ising2D/PartitionFunction/ProjectionAndJordanWigner/ClaimEpsilonSquareAndEigenvaluesKroneckerForm.lean` にあり、必要十分版
 `Ising2D.NecSuf.prefix_terminal_mul_self` は
 `Ising2D/NecSuf/EpsilonSquare.lean` にある。
 

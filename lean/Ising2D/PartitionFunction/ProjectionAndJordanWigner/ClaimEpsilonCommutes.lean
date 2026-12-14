@@ -59,6 +59,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixEqualsNegationIfSumIsZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowProductOfAnticommutingMatricesCommutes
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithDifference
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithScalarMultiple
 
 namespace Ising2D
 
@@ -209,14 +210,18 @@ theorem epsilon_commute_sum_sigmaX (M : ℕ) :
 /-- 人手 Step 3 の `ε exp(K_1 D) = exp(K_1 D) ε`（右辺の式 `V1PauliForm` について）。 -/
 theorem epsilon_commute_V1PauliForm (K1 : ℂ) : Commute (epsilon M) (V1PauliForm M K1) :=
   commuting_matrix_commutes_with_exp                        -- `commuting_matrix_commutes_with_exp`（`A → ε`、`B → K_1D`）
-    ((epsilon_commute_sum_sigmaZ_sigmaZ M).smul_right K1)   -- `epsilon_commutes_with_bond_sum` を `K_1` 倍（`commuting_with_scalar_multiple`）
+    (mul_smul_comm_of_commute_tensorPow K1 _ _
+      (epsilon_commute_sum_sigmaZ_sigmaZ M).eq)             -- `epsilon_commutes_with_bond_sum` と `commuting_with_scalar_multiple`
 
 /-- 人手 Step 2 の `ε (2s_2)^{M/2}exp(R) = (2s_2)^{M/2}exp(R) ε`（右辺の式 `V2PauliForm` について）。 -/
 theorem epsilon_commute_V2PauliForm (s2 : ℝ) (K2star : ℂ) :
     Commute (epsilon M) (V2PauliForm M s2 K2star) := by
   rw [V2PauliForm]
-  exact (commuting_matrix_commutes_with_exp                 -- `commuting_matrix_commutes_with_exp`（`A → ε`、`B → K_2^*∑σ^x`）
-    ((epsilon_commute_sum_sigmaX M).smul_right K2star)).smul_right _
+  have hR : Commute (epsilon M) (K2star • ∑ m : Fin M, sigmaX m) :=
+    mul_smul_comm_of_commute_tensorPow K2star _ _ (epsilon_commute_sum_sigmaX M).eq
+  have hExp : Commute (epsilon M) (NormedSpace.exp (K2star • ∑ m : Fin M, sigmaX m)) :=
+    commuting_matrix_commutes_with_exp hR
+  exact mul_smul_comm_of_commute_tensorPow _ _ _ hExp.eq
 
 /-- **人手 Step 2: `ε V_2 = V_2 ε`**（`V_2` は `def_transfer_matrix` の `V_2`、`K_2 > 0`）。 -/
 theorem epsilon_commute_V2 {K2 : ℝ} (hK2 : 0 < K2) : Commute (epsilon M) (V2 M K2) := by
@@ -255,12 +260,14 @@ theorem epsilon_commute_H1plus : Commute (epsilon M) (H1plus M) := by
 `V_1^{(+)} = exp(iK_1H_1^{(+)})` と書いてから、Step 2 と同じ「可換なら `exp` とも可換」）。 -/
 theorem epsilon_commute_V1plus (K1 : ℂ) : Commute (epsilon M) (V1plus M K1) := by
   rw [V1plus_exponential_representation]
-  exact commuting_matrix_commutes_with_exp (epsilon_commute_H1plus.smul_right _)  -- `commuting_matrix_commutes_with_exp`
+  exact commuting_matrix_commutes_with_exp
+    (mul_smul_comm_of_commute_tensorPow _ _ _ epsilon_commute_H1plus.eq)
 
 /-- **人手 Step 4: `ε (V_1^{(+)})^{1/2} = (V_1^{(+)})^{1/2} ε`**（`def_V1_plus_square_root`）。 -/
 theorem epsilon_commute_V1plusHalf (K1 : ℂ) : Commute (epsilon M) (V1plusHalf M K1) := by
   rw [V1plusHalf]
-  exact commuting_matrix_commutes_with_exp (epsilon_commute_H1plus.smul_right _)  -- `commuting_matrix_commutes_with_exp`
+  exact commuting_matrix_commutes_with_exp
+    (mul_smul_comm_of_commute_tensorPow _ _ _ epsilon_commute_H1plus.eq)
 
 /-! ## 射影子との可換性 -/
 

@@ -1308,9 +1308,9 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 未着手 | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
 | 一対一 | 本文の 12/13 の変更に具体版を合わせる: 複素数の exp の四つの主張 | 未着手 | なし | `exp_of_i_pi_is_minus_one`・`exp_of_i_two_pi_integer_is_one`・`complex_exp_of_natural_number_multiple_is_power`・`finite_geometric_sum_in_cc` の具体版を、本文と同じく Euler の公式と指数法則から導く形で置く。主に `MathematicalTools/MatrixExponentialAndCommutators` と `RealSquareRootExponentialAndHyperbolicFunctions`。これらを引く章の具体版の付け替えは、その章の行で行う |
 | 一対一 | 数学的道具立ての章の一対一（計算公式・線型空間の一般論・行列の指数関数など。約 160 行） | 未着手 | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` の残りのフォルダ |
-| 一対一 | 分配関数の転送行列記号の一対一 | 未着手 | なし | `DefinitionTransferMatrixSymbols.lean` に残る V₂ と ε² の本文との対応を直す |
-| 一対一 | 分配関数の射影と Jordan–Wigner の残りの一対一 | 未着手 | なし | `ProjectionAndJordanWigner/` に残る本文との対応をファイルごとに直す |
-| 一対一 | 分配関数の転送行列表示の残りの一対一 | 未着手 | なし | `TransferMatrixRepresentation/` に残る本文との対応をファイルごとに直す |
+| 一対一 | 分配関数の転送行列記号の一対一 | 進行中（全スピン反転行列の二乗の一行を接続） | なし | V₂ の表示と、クロネッカー積の積の引用を本文へ合わせる |
+| 一対一 | 分配関数の射影と Jordan–Wigner の残りの一対一 | 進行中（可換性と平方根の六行を接続） | なし | `ProjectionAndJordanWigner/` に残る本文との対応をファイルごとに直す |
+| 一対一 | 分配関数の転送行列表示の残りの一対一 | 進行中（二行二列の転送行列の九行を接続） | なし | `TransferMatrixRepresentation/` に残る本文との対応をファイルごとに直す |
 | 一対一 | 固有値問題の (+) セクターの章の一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル。約 300 行） | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue`。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
 | 一対一 | 負セクターの実対称性と正定値性の具体版を本文に合わせる | 進行中（境界項の因子表示を含む 4 行は済み） | 本文のクロネッカー積の規則と `siteProd_mul` の対応 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimVMinusPositiveDefinite.lean`。行列積の定理を上流の対応欄へ入れた後、残る 1 行を確かめる |
 | 一対一 | 負セクターの零モード対角化の具体版を本文に合わせる | 進行中（本文のみ 12 行は済み） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeSignedDiagonalization.lean`。Lean のみ 7 行が残る |
@@ -1335,6 +1335,8 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 
 
 2026-12-14: 最終定理から届かない最大値・内積・実数逆数などの具体版を参照用へ移し、指数の共役の主張を本文の三つの等号へ揃えた。本文で使わない正則性と級数収束の主張も参照用へ移し、証明で必要な箇所は本文の引用を明示した。この変更で一対一の台帳を 13 行、繋がりの台帳を 5 行減らした。
+
+2026-12-14: 分配関数の全スピン反転行列の二乗、射影の可換性と平方根、二行二列の転送行列の具体版を本文の引用へ接続した。一対一の台帳を 16 行減らして 901 行とし、繋がりの台帳は 56 行のままである。
 
 **Lean の点検で見つかった直し（2026-11-21、代表の指示（複素行列版イジングの Lean を全て直すこと）。最優先。runbook「Lean の点検で見つかった直し」）。** 上から、依存の済んだ行を一つずつ進める。済んだ行は消し、下の「現在地」へ一行で書く。
 
