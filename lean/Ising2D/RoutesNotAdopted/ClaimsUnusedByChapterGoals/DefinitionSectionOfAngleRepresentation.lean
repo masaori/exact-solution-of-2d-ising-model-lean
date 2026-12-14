@@ -1,7 +1,7 @@
 /-
 # 角度表現の切断（**具体版**）
 
-正本: `structured-latex/content/000_calculation_formulae_10_19.ts`
+参照用ノート: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`calc_formulae_017_definition_section_of_angle_representation`、ラベル **`section_of_angle_representation`**）
 
 人手は `[θ]_{∼_angle}` に対し、`0 ≤ θ − 2nπ < 2π` を満たすただ一つの `n ∈ ℤ`（`angle_section_existence_uniqueness`）を用いて
@@ -15,8 +15,8 @@ Lean では、`angle_section_existence_uniqueness θ` の存在の側から選�
 
 定義であり、主張に固有の構造は定義の式だけなので、必要十分版は置かない。
 -/
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.DefinitionAngleEquivalenceClass
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.ClaimAngleSectionExistenceUniqueness
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionAngleEquivalenceClass
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimAngleSectionExistenceUniqueness
 
 namespace Ising2D
 

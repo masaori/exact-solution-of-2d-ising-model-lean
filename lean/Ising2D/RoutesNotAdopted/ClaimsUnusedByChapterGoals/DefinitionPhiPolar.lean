@@ -1,7 +1,7 @@
 /-
 # 複素数から極座標同値類への写像（**具体版**）
 
-正本: `structured-latex/content/000_calculation_formulae_20_29.ts`
+参照用ノート: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`calculation_formulae_027_definition_phi_polar`、ラベル **`def_phi_polar`**）
 
 人手は `(x, y) ∈ ℂ` を六つの場合（`x > 0`／`x < 0, y ≥ 0`／`x < 0, y < 0`／`x = 0, y > 0`／`x = 0, y < 0`／`x = y = 0`）に分けて
@@ -12,8 +12,8 @@
 
 定義であり、主張に固有の構造は定義の式だけなので、必要十分版は置かない。
 -/
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.DefinitionPolarEquivalenceClass
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.DefinitionArctan
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionPolarEquivalenceClass
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionArctan
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 namespace Ising2D
