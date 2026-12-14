@@ -9,25 +9,24 @@
 | 人手 | Lean |
 | --- | --- |
 | 準備: `(f_K)_{ν(L)} = δ_{K,L}` | `endBasisVec_apply`（`DefinitionEndIsomorphism.lean`）。主張の式変形の `(f_I)_{ν(L)} = δ_{I,L}` の段で使う |
-| 準備: `(E_{I,J})_{ν(K),ν(L)} = δ_{I,K}δ_{J,L}` | `endBasisMat_apply`（同）。この証明では使わない（下の注） |
-| 準備: 基底による展開 `A = Σ A_{ν(I),ν(J)}E_{I,J}`、`v = Σ v_{ν(K)}f_K` | `sum_smul_endBasisMat`・`sum_smul_endBasisVec`（同）。この証明では使わない（下の注） |
-| 主張の式変形の 1〜6 行（`A` の基底による展開、`end` の定義、線型写像の和とスカラー倍の値、`v` の基底による展開、`Θ_{I,J}` の線型性、`Θ_{I,J}(f_K) = δ_{J,K}f_I`） | `end_agrees_with_matrix_vector_product` の `calc` の 1 段目（`endMap` の定義を開く）と 2 段目（`endTheta` の定義を開く。`rfl`） |
-| 7 行目（`δ_{J,K}` は `K = J` のときだけ `1`） | `calc` の 3 段目 |
-| 8〜9 行目（`finite_sum_of_matrices_entrywise`、`def_matrix_scalar_multiple`） | `calc` の 4 段目 |
-| 10 行目（`(f_I)_{ν(L)} = δ_{I,L}`） | `calc` の 5 段目（`endBasisVec_apply`） |
-| 11 行目（`δ_{I,L}` は `I = L` のときだけ `1`） | `calc` の 6 段目 |
+| 準備: `(E_{I,J})_{ν(K),ν(L)} = δ_{I,K}δ_{J,L}` | `endBasisMat_apply`（同）。この証明の行列の基底展開で使う |
+| 準備: 基底による展開 `A = Σ A_{ν(I),ν(J)}E_{I,J}`、`v = Σ v_{ν(K)}f_K` | `end_basis_matrix_expansion`・`end_basis_vector_expansion`。両方とも `finite_sum_of_matrices_entrywise` の具体版を使い、主鎖の行列・数ベクトルの展開に当てる |
+| 主張の式変形の 1〜6 行（`A` の基底による展開、`end` の定義、線型写像の和とスカラー倍の値、`v` の基底による展開、`Θ_{I,J}` の線型性、`Θ_{I,J}(f_K) = δ_{J,K}f_I`） | `end_agrees_with_matrix_vector_product` の `calc` の基底による二つの展開、`endMap` と `endTheta` の線型性、`endTheta_endBasisVec` の段 |
+| 7 行目（`δ_{J,K}` は `K = J` のときだけ `1`） | 対応する `calc` の段 |
+| 8〜9 行目（`finite_sum_of_matrices_entrywise`、`def_matrix_scalar_multiple`） | 対応する `calc` の段 |
+| 10 行目（`(f_I)_{ν(L)} = δ_{I,L}`） | 対応する `calc` の段（`endBasisVec_apply`） |
+| 11 行目（`δ_{I,L}` は `I = L` のときだけ `1`） | 対応する `calc` の最後の段 |
 | 12 行目（和の添字を `l = ν(J)` と付け替える） | 段にならない（下の注） |
 | 「`Av := (end(A))(v)` と `mat_mult` の積 `Av` は同じ数ベクトル」 | `endMap_eq_mulVec`（Lean の `mat_mult` の行列と数ベクトルの積は `*ᵥ`） |
 
-**注（人手との違い）**: 人手は `end` を基底の値 `end(E_{I,J}) := Θ_{I,J}` から線型に拡張したものとして定義するので、
-準備の基底による展開と線型性の 5 行を経て `(end(A))(v) = Σ_{I,J} A_{I,J} Σ_K v_K Θ_{I,J}(f_K)` に着く。
-Lean の `def_end_iso`（`endMap`・`endTheta`）は、この到達点 `endMap A v := Σ_{I,J} A_{I,J} • Θ_{I,J}(v)`、
-`Θ_{I,J}(v) := Σ_K v_K • Θ_{I,J}(f_K)` をそのまま定義として置いている（`DefinitionEndIsomorphism.lean` の冒頭）。
-そのため Lean の証明は 1〜6 行目を定義を開くだけで済ませ、準備の基底による展開（`sum_smul_endBasisMat`・`sum_smul_endBasisVec`）と
-`(E_{I,J})` の成分（`endBasisMat_apply`）を使わない。人手の番号 `ν : 𝓘 → {1,…,2^M}` は、Lean ではベクトルと行列の添字が
-`I : Conf M` そのものなので現れない（`def_kronecker` の Lean と同じ）。
+**注（人手との違い）**: 人手は `end` を基底上の値から線型に拡張する。Lean の `endMap` は
+`Σ_{I,J} A_{I,J} • Θ_{I,J}(v)` を定義とし、行列の基底による展開と定義から得る線型性を当てる。
+数ベクトルの基底による展開後は `endTheta` の線型性と基底上の値を当てる。人手の番号 `ν : 𝓘 → {1,…,2^M}` は、
+Lean では数ベクトルと行列の添字が `I : Conf M` なので現れない。
 -/
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.DefinitionEndIsomorphism
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndIsAlgebraIsomorphism
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
 
 namespace Ising2D
 
@@ -35,17 +34,63 @@ open Matrix
 
 variable {M : ℕ}
 
+/-- 本文の行列の基底展開を、有限和の成分の具体版から示す。 -/
+private theorem end_basis_matrix_expansion (A : TensorPow M) :
+    ∑ I : Conf M, ∑ J : Conf M, A I J • endBasisMat I J = A := by
+  ext K L
+  rw [finite_sum_of_matrices_entrywise_fintype, Finset.sum_eq_single K]
+  · rw [finite_sum_of_matrices_entrywise_fintype, Finset.sum_eq_single L]
+    · rw [Matrix.smul_apply, endBasisMat_apply, if_pos ⟨rfl, rfl⟩, smul_eq_mul, mul_one]
+    · intro J _ hJ
+      rw [Matrix.smul_apply, endBasisMat_apply, if_neg (fun h => hJ h.2), smul_zero]
+    · intro hL
+      exact absurd (Finset.mem_univ L) hL
+  · intro I _ hI
+    rw [finite_sum_of_matrices_entrywise_fintype]
+    exact Finset.sum_eq_zero fun J _ => by
+      rw [Matrix.smul_apply, endBasisMat_apply, if_neg (fun h => hI h.1), smul_zero]
+  · intro hK
+    exact absurd (Finset.mem_univ K) hK
+
+/-- 本文の数ベクトルの基底展開を、一列行列の有限和の成分の具体版から示す。 -/
+private theorem end_basis_vector_expansion (v : Conf M → ℂ) :
+    ∑ K : Conf M, v K • endBasisVec K = v := by
+  funext L
+  rw [vector_sum_apply_from_matrix, Finset.sum_eq_single L]
+  · rw [Pi.smul_apply, endBasisVec_apply, if_pos rfl, smul_eq_mul, mul_one]
+  · intro K _ hK
+    rw [Pi.smul_apply, endBasisVec_apply, if_neg hK, smul_zero]
+  · intro hL
+    exact absurd (Finset.mem_univ L) hL
+
+/-- `Θ_{I,J}` の線型性を有限和へ繰り返す。 -/
+private theorem endTheta_sum {ι : Type*} (s : Finset ι) (x : ι → Conf M → ℂ)
+    (I J : Conf M) :
+    endTheta I J (∑ k ∈ s, x k) = ∑ k ∈ s, endTheta I J (x k) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [endTheta]
+  | insert a t ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, endTheta_add, ih]
+
 /-- **人手 `end_agrees_with_matrix_vector_product`**: `((end(A))(v))_k = Σ_l A_{kl} v_l`。 -/
 theorem end_agrees_with_matrix_vector_product (A : TensorPow M) (v : Conf M → ℂ) (L : Conf M) :
     endMap A v L = ∑ J : Conf M, A L J * v J := by
   calc endMap A v L
-      = (∑ I : Conf M, ∑ J : Conf M, A I J • endTheta I J v) L := by
-        -- 人手の 1〜3 行目の到達点 `Σ A_{I,J}Θ_{I,J}(v)`: Lean の `end` の定義（`def_end_iso`）を開く
-        rw [endMap]
+      = endMap (∑ I : Conf M, ∑ J : Conf M, A I J • endBasisMat I J) v L := by
+        rw [end_basis_matrix_expansion A]
+    _ = (∑ I : Conf M, ∑ J : Conf M, A I J • endTheta I J) v L := by
+        simp only [endMap_sum, endMap_smul, endMap_endBasisMat]
+    _ = (∑ I : Conf M, ∑ J : Conf M, A I J • endTheta I J v) L := by
+        simp only [Finset.sum_apply, Pi.smul_apply]
+    _ = (∑ I : Conf M, ∑ J : Conf M,
+          A I J • endTheta I J (∑ K : Conf M, v K • endBasisVec K)) L := by
+        rw [end_basis_vector_expansion v]
+    _ = (∑ I : Conf M, ∑ J : Conf M,
+          A I J • ∑ K : Conf M, v K • endTheta I J (endBasisVec K)) L := by
+        simp only [endTheta_sum, endTheta_smul]
     _ = (∑ I : Conf M, ∑ J : Conf M,
           A I J • ∑ K : Conf M, v K • (if K = J then endBasisVec I else (0 : Conf M → ℂ))) L := by
-        -- 人手の 4〜6 行目の到達点 `Σ_K v_K δ_{J,K} f_I`: Lean の `Θ_{I,J}` の定義（`def_end_iso`）を開く
-        rfl
+        simp only [endTheta_endBasisVec]
     _ = (∑ I : Conf M, ∑ J : Conf M, (A I J * v J) • endBasisVec I) L := by
         -- `δ_{J,K}` は `K = J` のときだけ `1` で他は `0`
         refine congrFun (?_ : (_ : Conf M → ℂ) = _) L
@@ -55,8 +100,8 @@ theorem end_agrees_with_matrix_vector_product (A : TensorPow M) (v : Conf M → 
         · intro K _ hK; rw [if_neg hK, smul_zero]
         · intro hJ; exact absurd (Finset.mem_univ J) hJ
     _ = ∑ I : Conf M, ∑ J : Conf M, (A I J * v J) * endBasisVec I L := by
-        -- `finite_sum_of_matrices_entrywise`、`def_matrix_scalar_multiple` を各項へ同時に適用
-        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+        -- 一列行列の有限和として `finite_sum_of_matrices_entrywise` を二重の和へ適用
+        simp only [vector_sum_apply_from_matrix, Pi.smul_apply, smul_eq_mul]
     _ = ∑ I : Conf M, ∑ J : Conf M, (A I J * v J) * (if I = L then 1 else 0) := by
         -- 上の `(f_I)_{ν(L)} = δ_{I,L}`
         simp only [endBasisVec_apply]

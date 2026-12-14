@@ -245,10 +245,10 @@ theorem V1_mulVec_eq_V1pm {K1 : ℝ} {ηsign η : ℂ} (hM : 2 ≤ M)
     ∑ n ∈ Finset.range (N + 1), ((Nat.factorial n : ℂ))⁻¹ • (endMap A)^[n] f
   -- `end_preserves_matrix_exponential`（`A = G`）: `‖S_N − α‖ → 0`
   have hα : Tendsto (fun N => ‖WithLp.toLp 2 (S N - α)‖) atTop (𝓝 0) :=
-    end_preserves_matrix_exponential A f
+    (end_preserves_matrix_exponential A f).1
   -- `end_preserves_matrix_exponential`（`A = G^{(+)}`）と Step 5 の `S_N^{(+)} = S_N`: `‖S_N − β‖ → 0`
   have hβ : Tendsto (fun N => ‖WithLp.toLp 2 (S N - β)‖) atTop (𝓝 0) :=
-    (end_preserves_matrix_exponential B f).congr fun N => by
+    (end_preserves_matrix_exponential B f).1.congr fun N => by
       simp only [S]
       rw [V1_generator_partialSums_mulVec_eq hM hηsign hf N]
   -- `0 ≤ ‖α−β‖ ≤ ‖α−S_N‖ + ‖S_N−β‖ → 0`

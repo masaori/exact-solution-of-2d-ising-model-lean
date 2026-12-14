@@ -228,9 +228,9 @@ theorem V1_restriction_to_odd_eigenspace (r : ℕ) (K1 : ℝ)
   set T : ℕ → (Conf (r + 2) → ℂ) := fun N =>
     ∑ k ∈ Finset.range (N + 1), ((Nat.factorial k : ℂ))⁻¹ • (endMap A)^[k] f
   have hα : Tendsto (fun N => ‖WithLp.toLp 2 (T N - α)‖) atTop (𝓝 0) :=
-    end_preserves_matrix_exponential A f
+    (end_preserves_matrix_exponential A f).1
   have hβ : Tendsto (fun N => ‖WithLp.toLp 2 (T N - β)‖) atTop (𝓝 0) :=
-    (end_preserves_matrix_exponential B f).congr fun N => by
+    (end_preserves_matrix_exponential B f).1.congr fun N => by
       simp only [T, A, B]
       rw [minus_generator_partial_sums_agree_on_odd r K1 hf N]
   have hle : ∀ N, ‖WithLp.toLp 2 (α - β)‖ ≤

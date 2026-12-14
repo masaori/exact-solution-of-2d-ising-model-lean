@@ -28,7 +28,7 @@
 | 同 Step 1 の `P_N` | `Ising2D.adPartialSum` |
 | 同 Step 2（積の同時収束。三角不等式と劣乗法性による評価を 2 回） | `Ising2D.tendsto_norm_mul_sub_of_tendsto` / `matExpPartialSum_conj_tendsto_of_series` |
 | 同 Step 3（`Q_N` と `P_N` の有限和表示、`Q_N - P_N` を `D_N` 上の和へ） | `Ising2D.matExpPartialSum_conj_eq` / `adPartialSum_eq` / `matExpPartialSum_conj_sub_adPartialSum` |
-| 同 Step 4（項ごとのノルム評価 `‖X^p Y (-X)^q‖ ≤ a^{p+q} ‖Y‖`） | `Ising2D.norm_pow_le_of_pos` / `norm_neg_pow` / `norm_pow_mul_le` / `norm_mul_neg_pow_le` / `norm_pow_mul_mul_neg_pow_le` |
+| 同 Step 4（項ごとのノルム評価 `‖X^p Y (-X)^q‖ ≤ a^{p+q} ‖Y‖`） | `Ising2D.norm_matrix_pow_le` / `norm_neg_pow_le` / `norm_pow_mul_le` / `norm_mul_neg_pow_le` / `norm_pow_mul_mul_neg_pow_le` |
 | 同 Step 5（`D_N ⊂ A_N ∪ B_N` と `‖Q_N - P_N‖ ≤ 2‖Y‖E(a)R_L(a) → 0`。`real_exp_series_converges` (2)(3)） | `Ising2D.matrix_norm_finset_sum_le` / `sum_corner_le` / `matExpPartialSum_conj_sub_adPartialSum_tendsto_zero_of_tail` |
 | 同 Step 6（`P_N → exp(X) Y exp(-X)`、極限の一意性で `= exp(ad_X)(Y)`） | `Ising2D.adPartialSum_tendsto` と `matrix_exp_conjugation` |
 | 同 Step 7（`exp(X) exp(-X) = I = exp(-X) exp(X)`。`theorem_exp_product` と `theorem_exp_zero`） | `Ising2D.matExp_mul_matExp_neg` |
@@ -54,6 +54,12 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConve
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpZero
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormSubmultiplicativity
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixDifference
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfMatricesDistributes
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -202,13 +208,30 @@ theorem matExpPartialSum_conj_tendsto_of_series (X Y : TensorPow M)
 
 /-- 本文 Step 3 の `Q_N` の有限和表示:
 `Q_N = Σ_{p=0}^{N} Σ_{q=0}^{N} (1/(p! q!)) X^p Y (-X)^q`（有限和の分配律を 2 度）。 -/
+private theorem finite_sum_mul_range_tensorPow (C : TensorPow M) (N : ℕ) (X : ℕ → TensorPow M) :
+    (∑ p ∈ Finset.range (N + 1), X p) * C = ∑ p ∈ Finset.range (N + 1), X p * C := by
+  calc (∑ p ∈ Finset.range (N + 1), X p) * C
+      = (∑ p : Fin (N + 1), X p) * C := by rw [Fin.sum_univ_eq_sum_range]
+    _ = ∑ p : Fin (N + 1), X p * C := finite_sum_mul_of_matrices_tensorPow C N _
+    _ = ∑ p ∈ Finset.range (N + 1), X p * C :=
+      Fin.sum_univ_eq_sum_range (fun p => X p * C) (N + 1)
+
+private theorem mul_finite_sum_range_tensorPow (C : TensorPow M) (N : ℕ) (X : ℕ → TensorPow M) :
+    C * (∑ p ∈ Finset.range (N + 1), X p) = ∑ p ∈ Finset.range (N + 1), C * X p := by
+  calc C * (∑ p ∈ Finset.range (N + 1), X p)
+      = C * (∑ p : Fin (N + 1), X p) := by rw [Fin.sum_univ_eq_sum_range]
+    _ = ∑ p : Fin (N + 1), C * X p := mul_finite_sum_of_matrices_tensorPow C N _
+    _ = ∑ p ∈ Finset.range (N + 1), C * X p :=
+      Fin.sum_univ_eq_sum_range (fun p => C * X p) (N + 1)
+
 theorem matExpPartialSum_conj_eq (X Y : TensorPow M) (N : ℕ) :
     matExpPartialSum X N * Y * matExpPartialSum (-X) N
       = ∑ pq ∈ Finset.range (N + 1) ×ˢ Finset.range (N + 1),
           (((pq.1 ! : ℂ))⁻¹ * ((pq.2 ! : ℂ))⁻¹) • (X ^ pq.1 * Y * (-X) ^ pq.2) := by
-  rw [Finset.sum_product, matExpPartialSum, matExpPartialSum, Finset.sum_mul, Finset.sum_mul]
+  rw [Finset.sum_product, matExpPartialSum, matExpPartialSum,
+    finite_sum_mul_range_tensorPow, finite_sum_mul_range_tensorPow]
   refine Finset.sum_congr rfl fun p _ => ?_
-  rw [Finset.mul_sum]
+  rw [mul_finite_sum_range_tensorPow]
   refine Finset.sum_congr rfl fun q _ => ?_
   rw [smul_mul_assoc, smul_mul_smul_comm]
 
@@ -236,8 +259,13 @@ theorem adPartialSum_eq (X Y : TensorPow M) (N : ℕ) :
     have hm0 : ((m ! : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero m)
     have hfacC : ((m.choose k : ℕ) : ℂ) * (k ! : ℂ) * ((m - k) ! : ℂ) = (m ! : ℂ) := by
       exact_mod_cast Nat.choose_mul_factorial_mul_factorial hkm
+    have hfacC' : ((m.choose k : ℕ) : ℂ) * ((k ! : ℂ) * ((m - k) ! : ℂ)) = (m ! : ℂ) :=
+      calc
+        _ = (((m.choose k : ℕ) : ℂ) * (k ! : ℂ)) * ((m - k) ! : ℂ) :=
+          (complex_numbers_form_a_field_mul_assoc _ _ _).symm
+        _ = (m ! : ℂ) := hfacC
     field_simp
-    linear_combination hfacC
+    linear_combination hfacC'
   rw [h1, Finset.sum_sigma']
   -- 添字の全単射 `(m,k) ↦ (k, m-k)`
   refine Finset.sum_nbij' (fun mk => (mk.2, mk.1 - mk.2)) (fun pq => ⟨pq.1 + pq.2, pq.1⟩)
@@ -270,36 +298,32 @@ theorem matExpPartialSum_conj_sub_adPartialSum (X Y : TensorPow M) (N : ℕ) :
   rw [matExpPartialSum_conj_eq, adPartialSum_eq, ← Finset.sum_filter_add_sum_filter_not _
     (fun pq : ℕ × ℕ => pq.1 + pq.2 ≤ N), add_sub_cancel_left]
 
-/-- 本文 Step 4 の準備: `l ≥ 1` について `‖X^l‖ ≤ ‖X‖^l`（`l` についての帰納法と劣乗法性）。 -/
-theorem norm_pow_le_of_pos (X : TensorPow M) : ∀ l : ℕ, 1 ≤ l → ‖X ^ l‖ ≤ ‖X‖ ^ l
-  | 0, h => absurd h (by norm_num)
-  | 1, _ => by rw [pow_one, pow_one]
-  | l + 2, _ => by
-      calc ‖X ^ (l + 2)‖ = ‖X ^ (l + 1) * X‖ := by rw [_root_.pow_succ]   -- 行列の冪の定義
-        _ ≤ ‖X ^ (l + 1)‖ * ‖X‖ := matrix_norm_submultiplicativity _ _   -- 劣乗法性
-        _ ≤ ‖X‖ ^ (l + 1) * ‖X‖ :=
-            mul_le_mul_of_nonneg_right (norm_pow_le_of_pos X (l + 1) (by omega)) (norm_nonneg _)
-                                                             -- 帰納法の仮定
-        _ = ‖X‖ ^ (l + 2) := by ring                         -- 指数法則
-
-/-- 本文 Step 4 の準備: `‖(-X)^l‖ = ‖X^l‖`（`(-X)^l = (-1)^l X^l` とノルムの斉次性、`|(-1)^l| = 1`）。 -/
-theorem norm_neg_pow (X : TensorPow M) (l : ℕ) : ‖(-X) ^ l‖ = ‖X ^ l‖ := by
-  rw [← neg_one_smul ℂ X, smul_pow, matrix_norm_smul, norm_pow, norm_neg, norm_one, one_pow, one_mul]
+/-- 本文 Step 4 の準備: `‖(-X)^l‖ ≤ ‖-X‖^l = ‖X‖^l`。 -/
+theorem norm_neg_pow_le (X : TensorPow M) (l : ℕ) (hl : 1 ≤ l) :
+    ‖(-X) ^ l‖ ≤ ‖X‖ ^ l := by
+  have habs : ‖(-1 : ℂ)‖ = 1 := by
+    have hcast : (-1 : ℂ) = ((-1 : ℝ) : ℂ) := by norm_num
+    rw [hcast, abs_basic_properties_ofReal]
+    norm_num
+  have hneg : ‖-X‖ = ‖(-1 : ℂ)‖ * ‖X‖ := by
+    rw [← neg_one_smul ℂ X, matrix_norm_smul]
+  calc ‖(-X) ^ l‖ ≤ ‖-X‖ ^ l := norm_matrix_pow_le (-X) l hl
+    _ = (‖(-1 : ℂ)‖ * ‖X‖) ^ l := by rw [hneg]
+    _ = ‖X‖ ^ l := by rw [habs, one_mul]
 
 /-- 本文 Step 4 の `p = 0` と `p ≥ 1` の場合: `‖X^p Z‖ ≤ ‖X‖^p ‖Z‖`。 -/
 theorem norm_pow_mul_le (X Z : TensorPow M) (p : ℕ) : ‖X ^ p * Z‖ ≤ ‖X‖ ^ p * ‖Z‖ := by
   rcases Nat.eq_zero_or_pos p with rfl | hp
   · rw [pow_zero, one_mul, pow_zero, one_mul]
   · calc ‖X ^ p * Z‖ ≤ ‖X ^ p‖ * ‖Z‖ := matrix_norm_submultiplicativity _ _   -- 劣乗法性
-      _ ≤ ‖X‖ ^ p * ‖Z‖ := mul_le_mul_of_nonneg_right (norm_pow_le_of_pos X p hp) (norm_nonneg _)
+      _ ≤ ‖X‖ ^ p * ‖Z‖ := mul_le_mul_of_nonneg_right (norm_matrix_pow_le X p hp) (norm_nonneg _)
 
 /-- 本文 Step 4 の `q = 0` と `q ≥ 1` の場合: `‖Z (-X)^q‖ ≤ ‖Z‖ ‖X‖^q`。 -/
 theorem norm_mul_neg_pow_le (X Z : TensorPow M) (q : ℕ) : ‖Z * (-X) ^ q‖ ≤ ‖Z‖ * ‖X‖ ^ q := by
   rcases Nat.eq_zero_or_pos q with rfl | hq
   · rw [pow_zero, mul_one, pow_zero, mul_one]
   · calc ‖Z * (-X) ^ q‖ ≤ ‖Z‖ * ‖(-X) ^ q‖ := matrix_norm_submultiplicativity _ _  -- 劣乗法性
-      _ = ‖Z‖ * ‖X ^ q‖ := by rw [norm_neg_pow]
-      _ ≤ ‖Z‖ * ‖X‖ ^ q := mul_le_mul_of_nonneg_left (norm_pow_le_of_pos X q hq) (norm_nonneg _)
+      _ ≤ ‖Z‖ * ‖X‖ ^ q := mul_le_mul_of_nonneg_left (norm_neg_pow_le X q hq) (norm_nonneg _)
 
 /-- 本文 Step 4: `‖X^p Y (-X)^q‖ ≤ a^p a^q ‖Y‖`（`a = ‖X‖`）。 -/
 theorem norm_pow_mul_mul_neg_pow_le (X Y : TensorPow M) (p q : ℕ) :
@@ -447,7 +471,8 @@ theorem adPartialSum_tendsto (X Y : TensorPow M) :
 （`theorem_exp_product` と `theorem_exp_zero`）。 -/
 theorem matExp_mul_matExp_neg (X : TensorPow M) :
     matExp X * matExp (-X) = 1 ∧ matExp (-X) * matExp X = 1 := by
-  have hcomm : X * (-X) = (-X) * X := by rw [mul_neg, neg_mul]   -- `X(-X) = -(XX) = (-X)X`
+  have hcomm : X * (-X) = (-X) * X := by
+    rw [mul_neg_matrix_tensorPow, neg_mul_matrix_tensorPow]
   constructor
   · calc matExp X * matExp (-X)
         = NormedSpace.exp (X + -X) := matrix_exp_product X (-X) hcomm   -- `theorem_exp_product`
@@ -483,7 +508,8 @@ theorem matrix_exp_conjugation (X Y : TensorPow M) :
       X * (Z + W) - (Z + W) * X = (X * Z - Z * X) + (X * W - W * X) := fun Z W => by
     rw [mul_add, add_mul]; abel                              -- 行列の積の分配律、加法の交換律と結合律
   have hsmul : ∀ (c : ℂ) (Z : TensorPow M), X * (c • Z) - (c • Z) * X = c • (X * Z - Z * X) :=
-    fun c Z => by rw [mul_smul_comm, smul_mul_assoc, smul_sub]
+    fun c Z => by
+      rw [mul_smul_matrix_tensorPow, smul_mul_matrix_tensorPow, smul_sub_tensorPow]
   -- `exp_converges` (2c): `T_N(Y) → exp(ad_X)(Y)`、`T_N(Y) = P_N`（`ad_binomial` の第 1 の等号）
   have hT := ((exp_converges X).2.2 (fun Z => X * Z - Z * X) hadd hsmul).2.2.1 Y
   have hP : linMapExpPartialSum (fun Z => X * Z - Z * X) Y = adPartialSum X Y := by
