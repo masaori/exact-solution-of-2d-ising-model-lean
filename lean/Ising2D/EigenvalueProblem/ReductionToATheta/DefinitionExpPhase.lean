@@ -13,6 +13,7 @@
 -/
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 
 namespace Ising2D
 
@@ -25,7 +26,8 @@ noncomputable def expPhase (M : ℕ) (k : ℤ) : ℂ :=
 
 @[simp]
 theorem expPhase_zero (M : ℕ) : expPhase M 0 = 1 := by
-  simp [expPhase]
+  simp only [expPhase, Int.cast_zero, mul_zero, neg_zero, zero_div]
+  exact complex_scalar_exp_zero
 
 /-- 人手 `theorem_exp_product` の複素数の場合を使う指数法則
 `exp(-2π√-1(k+l)/M) = exp(-2π√-1 k/M) exp(-2π√-1 l/M)`。 -/
