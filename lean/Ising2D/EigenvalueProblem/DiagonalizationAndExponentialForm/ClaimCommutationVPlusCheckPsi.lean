@@ -31,7 +31,7 @@
   `P̌^{-1} P̌ = I` に使う `det_checkPmat_ne_zero`（`ClaimEigenATildeDiag.lean`）。どちらも `P : IsingParam` を取るので、
   人手の statement の `K_1, K_2 ∈ ℝ_{>0}` を `P` で受け取る。
 * `lambda_eq_exp_gamma_theta_tilde`: 仮定 `hlamPlus` / `hlamMinus`（`λ_{±,μ} = e^{±g}`）として受け取る。
-  `TVPlus_checkPsiDag_checkPsi` が `lambdaPlusR_eq_exp_gammaTildeC`・`lambdaMinusR_eq_exp_gammaTildeC` で埋める。
+  `TVPlus_checkPsiDag_checkPsi` が実指数の具体版 `lambdaPlusR_eq_exp`・`lambdaMinusR_eq_exp` で埋める。
 * `V_plus_factors_invertible`・`T_V_plus_is_conjugation`・`linearity_of_T`（人手の Step 1 が `T_{(V^{(+)})}` の線型性を得るのに引く）:
   `T` を任意の `ℂ` 線型写像として受け取るので、このファイルでは引かない。`TVPlus_checkPsiDag_checkPsi` が
   可逆元 `V^{(+)}` による共役 `TConj` の線型写像を渡す。
