@@ -1706,42 +1706,12 @@ V_1
       paragraph([
         "Step 1: representation of ",
         math(String.raw`Z_m,Y_m,\sigma_m^x`),
-        " by Kronecker products. First, for ",
-        math(String.raw`1\le r\le M_{\mathrm{col}}`),
-        " and ",
-        math(String.raw`a_1,\dots,a_r\in\{x,y,z\}`),
-        ",",
+        " by Kronecker products. Apply ",
+        ref("site_pauli_prefix_product_kronecker_form"),
+        " with ",
+        math(String.raw`r=m`),
+        " to the finite products defining the Jordan–Wigner matrices. Together with the definition of the site operators, this gives",
       ]),
-      displayMath(
-        String.raw`\sigma_1^{a_1}\cdots\sigma_r^{a_r}
-= \sigma^{a_1}\boxtimes\cdots\boxtimes\sigma^{a_r}\boxtimes
-\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r}`,
-      ),
-      paragraph([
-        "holds. The case ",
-        math(String.raw`r=1`),
-        " is the definition in ",
-        ref("def_transfer_matrix_symbols"),
-        ". Assuming that it holds for ",
-        math(String.raw`r`),
-        " and multiplying by ",
-        math(String.raw`\sigma_{r+1}^{a_{r+1}}`),
-        " from the right, we get",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\sigma_1^{a_1}\cdots\sigma_r^{a_r}\sigma_{r+1}^{a_{r+1}}
-&= \left(\sigma^{a_1}\boxtimes\cdots\boxtimes\sigma^{a_r}\boxtimes I\boxtimes\cdots\boxtimes I\right)
-   \left(I\boxtimes\cdots\boxtimes I\boxtimes\overbrace{\sigma^{a_{r+1}}}^{(r+1)\text{th}}\boxtimes I\boxtimes\cdots\boxtimes I\right)
-&& (\because \text{induction hypothesis and the definition of the site operators}) \\
-&= (\sigma^{a_1}I)\boxtimes\cdots\boxtimes(\sigma^{a_r}I)\boxtimes(I\sigma^{a_{r+1}})\boxtimes(II)\boxtimes\cdots\boxtimes(II)
-&& (\because \text{multiplication rule for Kronecker products}) \\
-&= \sigma^{a_1}\boxtimes\cdots\boxtimes\sigma^{a_{r+1}}\boxtimes
-   \overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-(r+1)}
-&& (\because AI=IA=A)
-\end{aligned}`,
-      ),
-      paragraph(["Hence the general formula holds by induction. Applying it to the definitions gives"]),
       displayMath(
         String.raw`\begin{aligned}
 Z_m &= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
@@ -1772,7 +1742,7 @@ Z_mY_m
 &= \overbrace{(\sigma^x\sigma^x)\boxtimes\cdots\boxtimes(\sigma^x\sigma^x)}^{m-1}\boxtimes(\sigma^z\sigma^y)\boxtimes(II)\boxtimes\cdots\boxtimes(II)
 && (\because \text{multiplication rule for Kronecker products}) \\
 &= \overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes(-i\,\sigma^x)\boxtimes I\boxtimes\cdots\boxtimes I
-&& (\because \sigma^x\sigma^x=I\ \text{(}\blkref{pauli_matrix_products}\text{) and Step 0}) \\
+&& (\because \sigma^x\sigma^x=I\ \text{(}\blkref{pauli_matrix_products}\text{),}\ I I=I\ \text{(}\blkref{identity_matrix_is_left_unit_of_mat_mult}\text{), and Step 0}) \\
 &= -i\,\sigma_m^x
 && (\because \text{complex linearity in the }m\text{-th factor and Step 1})
 \end{aligned}`,

@@ -9565,8 +9565,10 @@ Wx
         ".",
       ]),
       paragraph([
-        "Step 5 (conclusion). By Step 1, Step 3, and the commutativity of products with scalar matrices (",
-        ref("scalar_identity_commutes"),
+        "Step 5 (conclusion). By Step 1, Step 3, factoring a scalar out of the right factor (",
+        ref("scalar_multiple_factors_out_of_right_factor"),
+        "), and the right identity law for matrix multiplication (",
+        ref("identity_matrix_is_right_unit_of_mat_mult"),
         "),",
       ]),
       displayMath(
@@ -9577,7 +9579,7 @@ V^{(+)}
 &= \check{V}'\left(c\,I\right)
    \quad (\because \text{Step 3}) \\
 &= c\left(\check{V}'I\right)
-   \quad (\because \text{commutativity of products with scalar matrices}) \\
+   \quad (\because \text{factoring a scalar out of the right factor}) \\
 &= c\,\check{V}'
    \quad (\because \text{the identity element of matrix multiplication, } \check{V}'I = \check{V}')
 \end{aligned}`,

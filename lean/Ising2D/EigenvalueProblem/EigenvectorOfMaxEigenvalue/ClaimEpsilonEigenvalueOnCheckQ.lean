@@ -461,8 +461,8 @@ theorem defFactor_insert_of_ne (T : Finset (Fin M)) {μ ν : Fin M} (hν : ν �
                                                         -- `ε'(ν) = ε(ν)`（`def_binary_assignment_with_one_value_set_to_one`）
   simp only [defFactor, epsVal, h]
 
-/-- **原文 (2) Step 2** の可換性: `Xň_ν = ň_νX` なら `XR_ν^{(δ(ν))} = R_ν^{(δ(ν))}X`。前置きの `X(I − ň_ν) = (I − ň_ν)X`
-（`have` の `h1`。`XI = X = IX` は `hI`）と、`δ(ν) = 1`（Lean の `ν ∈ T`）・`δ(ν) = 0`（`ν ∉ T`）の場合の 5 行ずつの鎖である。 -/
+/-- **原文 (2) Step 2** の可換性: `Xň_ν = ň_νX` なら `XA_ν^δ = A_ν^δX`。
+本文の `A_ν^δ = δ_νň_ν + (1-δ_ν)(I-ň_ν)` を使い、二つのスカラー倍の可換性を示す。 -/
 theorem commute_defFactor_of_commute (T : Finset (Fin M)) (ν : Fin M) {X : TensorPow M}
     (hn : X * F.nOp ν = F.nOp ν * X) : X * F.defFactor T ν = F.defFactor T ν * X := by
   have hI : X * 1 = 1 * X :=
@@ -472,23 +472,16 @@ theorem commute_defFactor_of_commute (T : Finset (Fin M)) (ν : Fin M) {X : Tens
   have h1 : X * (1 - F.nOp ν) = (1 - F.nOp ν) * X :=
     mul_sub_eq_sub_mul_of_commute_tensorPow _ _ _ hI hn
                                                         -- `commuting_with_difference`
-  by_cases hν : ν ∈ T
-  · calc X * F.defFactor T ν
-        = X * F.rFactor ν 1 := by rw [defFactor, epsVal_of_mem hν]
-                                                        -- `δ(ν) = 1`
-      _ = X * F.nOp ν := by rw [rFactor_one]            -- `def_check_R_factor`
-      _ = F.nOp ν * X := hn                             -- `Xň_ν = ň_νX` の仮定
-      _ = F.rFactor ν 1 * X := by rw [rFactor_one]      -- `def_check_R_factor` を右辺から左辺へ
-      _ = F.defFactor T ν * X := by rw [defFactor, epsVal_of_mem hν]
-                                                        -- `δ(ν) = 1`
-  · calc X * F.defFactor T ν
-        = X * F.rFactor ν 0 := by rw [defFactor, epsVal_of_notMem hν]
-                                                        -- `δ(ν) = 0`
-      _ = X * (1 - F.nOp ν) := by rw [rFactor_zero]     -- `def_check_R_factor`
-      _ = (1 - F.nOp ν) * X := h1                       -- 上の `X(I − ň_ν) = (I − ň_ν)X`
-      _ = F.rFactor ν 0 * X := by rw [rFactor_zero]     -- `def_check_R_factor` を右辺から左辺へ
-      _ = F.defFactor T ν * X := by rw [defFactor, epsVal_of_notMem hν]
-                                                        -- `δ(ν) = 0`
+  have h2 := mul_smul_comm_of_commute_tensorPow (epsC T ν) X (F.nOp ν) hn
+  have h3 := mul_smul_comm_of_commute_tensorPow (1 - epsC T ν) X (1 - F.nOp ν) h1
+  calc X * F.defFactor T ν
+      = X * (epsC T ν • F.nOp ν + (1 - epsC T ν) • (1 - F.nOp ν)) := by rw [F.defFactor_eq_weighted_sum]
+    _ = X * (epsC T ν • F.nOp ν) + X * ((1 - epsC T ν) • (1 - F.nOp ν)) :=
+      mul_add_matrix_tensorPow _ _ _
+    _ = (epsC T ν • F.nOp ν) * X + ((1 - epsC T ν) • (1 - F.nOp ν)) * X := by rw [h2, h3]
+    _ = (epsC T ν • F.nOp ν + (1 - epsC T ν) • (1 - F.nOp ν)) * X :=
+      (add_mul_matrix_tensorPow _ _ _).symm
+    _ = F.defFactor T ν * X := by rw [F.defFactor_eq_weighted_sum]
 
 /-- **原文 (2) Step 2**: 可換性を `X → ň_κ` に使う（`check_number_operators_commute` (2)。`κ = ν` では両辺が同じ積 `ň_νň_ν`）。 -/
 theorem nOp_mul_defFactor (T : Finset (Fin M)) (κ ν : Fin M) :

@@ -90,7 +90,9 @@ theorem c_add_c_eq_I_mul (κ c : ℂ) (hc : c = (Complex.I * ((2 : ℝ) : ℂ)�
     _ = Complex.I * (1 * κ) := by
         have htwo : (((2 : ℝ) : ℂ))⁻¹ * ((2 : ℝ) : ℂ) = 1 := by
           have hn : (⟨2, 0⟩ : ℂ) ≠ 0 := by
-            simpa only [complex_ofReal_eq_mk] using real_inclusion_two_ne_zero
+            intro h
+            have hre := congrArg Complex.re h
+            norm_num at hre
           change (⟨2, 0⟩ : ℂ)⁻¹ * (⟨2, 0⟩ : ℂ) = 1
           rw [multiplicative_group_of_cc_chain_inv_eq 2 0 hn]
           exact (multiplicative_group_of_cc_chain_inverse 2 0 hn).2.1

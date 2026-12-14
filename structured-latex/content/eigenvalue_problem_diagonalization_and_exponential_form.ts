@@ -9502,8 +9502,10 @@ Wx
         "。",
       ]),
       paragraph([
-        "Step 5（結論）。Step 1 と Step 3、およびスカラー行列との積の可換性（",
-        ref("scalar_identity_commutes"),
+        "Step 5（結論）。Step 1 と Step 3、および右因子のスカラー倍を積の外に出す公式（",
+        ref("scalar_multiple_factors_out_of_right_factor"),
+        "）と行列積の右単位元（",
+        ref("identity_matrix_is_right_unit_of_mat_mult"),
         "）より",
       ]),
       displayMath(
@@ -9514,7 +9516,7 @@ V^{(+)}
 &= \check{V}'\left(c\,I\right)
    \quad (\because \text{Step 3}) \\
 &= c\left(\check{V}'I\right)
-   \quad (\because \text{スカラー行列との積の可換性}) \\
+   \quad (\because \text{右因子のスカラー倍を積の外に出す公式}) \\
 &= c\,\check{V}'
    \quad (\because \text{行列積の単位元 } \check{V}'I = \check{V}')
 \end{aligned}`,

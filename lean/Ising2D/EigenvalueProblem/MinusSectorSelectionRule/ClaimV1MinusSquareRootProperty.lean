@@ -40,14 +40,18 @@ namespace Ising2D
 variable {M : ℕ}
 
 /-- `def_V1_minus_square_root` の `i/2` の読み `i·2_ℂ^{-1}`: Lean の定義の係数 `(i/2)·(K_1)_ℂ` を人手の `(i·2_ℂ^{-1})κ`（`κ := (K_1)_ℂ`）へ直す。
-`2_ℂ := (2_ℝ)_ℂ`（`complex_two_eq_ofReal_two`）と、`def_complex_quotient` の商（`z→i, w→2_ℂ`。`2_ℂ ≠ 0_ℂ` は `real_inclusion_two_ne_zero`）を引く。 -/
+`2_ℂ := (2_ℝ)_ℂ`（`complex_two_eq_ofReal_two`）と、`def_complex_quotient` の商（`z→i, w→2_ℂ`）を引く。 -/
 theorem V1minusHalf_coeff_eq (K1 : ℝ) :
     Complex.I / 2 * (K1 : ℂ) = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (K1 : ℂ) :=
   calc Complex.I / 2 * (K1 : ℂ)
       = Complex.I / ((2 : ℝ) : ℂ) * (K1 : ℂ) := by
         rw [complex_two_eq_ofReal_two]                  -- `2_ℂ := (2_ℝ)_ℂ`（`def_V1_plus_square_root`）
     _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (K1 : ℂ) := by
-        rw [complex_div_eq_mul_inv Complex.I ((2 : ℝ) : ℂ) real_inclusion_two_ne_zero]
+        have h2 : ((2 : ℝ) : ℂ) ≠ 0 := by
+          intro h
+          have hre := congrArg Complex.re h
+          norm_num at hre
+        rw [complex_div_eq_mul_inv Complex.I ((2 : ℝ) : ℂ) h2]
                                                         -- `def_complex_quotient`（`z → i`、`w → 2_ℂ`）
 
 /-- **`c := (i·2_ℂ^{-1})κ` について `c + c = iκ` の 10 行**: 本文 `V1_minus_square_root_property` の準備。 -/
@@ -72,7 +76,9 @@ theorem c_add_c_eq_I_mul_for_minus (κ c : ℂ) (hc : c = (Complex.I * ((2 : ℝ
         rw [complex_numbers_form_a_field_mul_assoc]     -- 積の結合律
     _ = Complex.I * (1 * κ) := by
         have hz : (⟨(2 : ℝ), 0⟩ : ℂ) ≠ 0 := by
-          simpa only [complex_ofReal_eq_mk] using real_inclusion_two_ne_zero
+          intro h
+          have hre := congrArg Complex.re h
+          norm_num at hre
         have h : ((2 : ℝ) : ℂ)⁻¹ * ((2 : ℝ) : ℂ) = 1 := by
           have hgroup := (multiplicative_group_of_cc_chain_inverse 2 0 hz).2.1
           rw [← multiplicative_group_of_cc_chain_inv_eq 2 0 hz] at hgroup

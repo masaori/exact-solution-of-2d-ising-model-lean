@@ -1212,7 +1212,7 @@ Lean の `A (ι μ) (ι μ')` である。したがって人手の証明中の�
 | `Ising2D.H1JordanWigner` / `sum_sigmaZ_sigmaZ_eq_jordanWigner` / `V1PauliForm_eq_jordanWigner` / `V1_in_Z_Y_epsilon` | `V_1 = exp(iK_1(Y_1Z_2+⋯+Y_{M-1}Z_M-εY_MZ_1))`（最後が `def_transfer_matrix` の `V_1` について） | `V1_in_Z_Y_epsilon` |
 | `Ising2D.TConj` | `T_g : X ↦ g X g⁻¹`（写像 `A → A`） | `def_T_g` |
 | `Ising2D.linearity_of_T_on_check` | `T_g` の ℂ-線型性（`Mat(2^M, ℂ)` の単元 `g`、人手の 6 行の鎖と 1 対 1） | `linearity_of_T` |
-| `Ising2D.TConj_trans` | `T_g ∘ T_h = T_{gh}` | `conjugation_is_ring_homomorphism` (3) |
+| `Ising2D.TConj_trans`（参照用） | 一般の環での共役写像の合成則 | `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimGenericConjugationComposition.lean` |
 | `Ising2D.TV` | `T_{(V)}(X) = T_{g_1}(T_{g_2}(T_{g_1}(X)))` | `def_T_V_minus` |
 | `Ising2D.ActsBy` | 行ベクトル記法 `(T z, T y) = (z, y) B` | `T_V_minus_hat_Z_Y` の記法 |
 | `Ising2D.rowMul` / `rowApply` / `actsBy_iff_rowApply_eq_rowMul` | 行ベクトルと `2×2` 行列の積 `(z,y)G`、行ベクトルへの作用 `(Tz,Ty)`、`ActsBy` との同値 | `calc_of_TxT_check_Z_Y` の記法（`commutation_V_plus_check_psi` の結合律と Step 1 が使う） |

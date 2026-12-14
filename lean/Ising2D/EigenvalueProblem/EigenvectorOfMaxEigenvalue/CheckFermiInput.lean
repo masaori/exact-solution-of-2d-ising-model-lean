@@ -40,6 +40,7 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimPositiveDefinite
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowProductOfAnticommutingMatricesCommutes
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithDifference
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithScalarMultiple
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionFiniteProductOfMatrices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteProductsOfCommutingMatrices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMovingOneFactorOfFiniteProductToTheEnd
@@ -188,6 +189,13 @@ theorem rFactor_zero (ν : Fin M) : F.rFactor ν 0 = 1 - F.nOp ν := if_neg (by 
 
 /-- 人手の `Q̌_ε = ∏_{μ=1}^{M_col} R_μ^{(ε_μ)}`（証明の冒頭）の因子 `R_ν^{(ε_ν)}`。 -/
 noncomputable def defFactor (T : Finset (Fin M)) (ν : Fin M) : TensorPow M := F.rFactor ν (epsVal T ν)
+
+/-- 本文の因子 `A_ν = ε_ν ň_ν + (1-ε_ν)(I-ň_ν)`。 -/
+theorem defFactor_eq_weighted_sum (T : Finset (Fin M)) (ν : Fin M) :
+    F.defFactor T ν = epsC T ν • F.nOp ν + (1 - epsC T ν) • (1 - F.nOp ν) := by
+  by_cases h : ν ∈ T
+  · simp [defFactor, rFactor, epsVal, epsC, h]
+  · simp [defFactor, rFactor, epsVal, epsC, h]
 
 theorem defFactor_of_mem' {T : Finset (Fin M)} {ν : Fin M} (h : ν ∈ T) : F.defFactor T ν = F.nOp ν := by
   rw [defFactor, epsVal_of_mem h, rFactor_one]
@@ -1027,8 +1035,7 @@ theorem epsilon_mul_identity_eq_identity_mul_epsilon (M : ℕ) : epsilon M * 1 =
     _ = 1 * epsilon M := (identity_matrix_mul_tensorPow _).symm
                                                         -- `identity_matrix_is_left_unit_of_mat_mult`
 
-/-- **原文 (4)** の `εR_ν^{(ε(ν))} = R_ν^{(ε(ν))}ε`。前置きの 1 式 `ε(I − ň_ν) = (I − ň_ν)ε`（`have` の `h1`）と、
-`ε(ν) = 1`（Lean の `ν ∈ T`）の場合の 5 行・`ε(ν) = 0`（`ν ∉ T`）の場合の 5 行の鎖である。 -/
+/-- **原文 (4)** の `εA_ν = A_νε`。本文の二つのスカラー倍の可換性を使う。 -/
 theorem commute_epsilon_defFactor (T : Finset (Fin M)) (ν : Fin M) :
     epsilon M * F.defFactor T ν = F.defFactor T ν * epsilon M := by
   have hn : epsilon M * F.nOp ν = F.nOp ν * epsilon M := F.commute_epsilon_nOp ν
@@ -1037,26 +1044,16 @@ theorem commute_epsilon_defFactor (T : Finset (Fin M)) (ν : Fin M) :
     mul_sub_eq_sub_mul_of_commute_tensorPow _ _ _ (epsilon_mul_identity_eq_identity_mul_epsilon M) hn
                                                         -- `commuting_with_difference`
                                                         -- （`G → ε`、`X → I`、`W → ň_ν`。仮定は `εI = Iε` と `εň_ν = ň_νε`）
-  by_cases hν : ν ∈ T
-  · calc epsilon M * F.defFactor T ν
-        = epsilon M * F.rFactor ν 1 := by rw [defFactor, epsVal_of_mem hν]
-                                                        -- `ε(ν) = 1`
-      _ = epsilon M * F.nOp ν := by rw [rFactor_one]    -- `def_check_R_factor` の `R_ν^{(1)} := ň_ν`
-      _ = F.nOp ν * epsilon M := hn                     -- 上の `εň_μ = ň_με`（`μ → ν`）
-      _ = F.rFactor ν 1 * epsilon M := by rw [rFactor_one]
-                                                        -- `def_check_R_factor` を右辺から左辺へ
-      _ = F.defFactor T ν * epsilon M := by rw [defFactor, epsVal_of_mem hν]
-                                                        -- `ε(ν) = 1`
-  · calc epsilon M * F.defFactor T ν
-        = epsilon M * F.rFactor ν 0 := by rw [defFactor, epsVal_of_notMem hν]
-                                                        -- `ε(ν) = 0`
-      _ = epsilon M * (1 - F.nOp ν) := by rw [rFactor_zero]
-                                                        -- `def_check_R_factor` の `R_ν^{(0)} := I − ň_ν`
-      _ = (1 - F.nOp ν) * epsilon M := h1               -- 上の `ε(I − ň_ν) = (I − ň_ν)ε`
-      _ = F.rFactor ν 0 * epsilon M := by rw [rFactor_zero]
-                                                        -- `def_check_R_factor` を右辺から左辺へ
-      _ = F.defFactor T ν * epsilon M := by rw [defFactor, epsVal_of_notMem hν]
-                                                        -- `ε(ν) = 0`
+  have h2 := mul_smul_comm_of_commute_tensorPow (epsC T ν) (epsilon M) (F.nOp ν) hn
+  have h3 := mul_smul_comm_of_commute_tensorPow (1 - epsC T ν) (epsilon M) (1 - F.nOp ν) h1
+  calc epsilon M * F.defFactor T ν
+      = epsilon M * (epsC T ν • F.nOp ν + (1 - epsC T ν) • (1 - F.nOp ν)) := by rw [F.defFactor_eq_weighted_sum]
+    _ = epsilon M * (epsC T ν • F.nOp ν) + epsilon M * ((1 - epsC T ν) • (1 - F.nOp ν)) :=
+      mul_add_matrix_tensorPow _ _ _
+    _ = (epsC T ν • F.nOp ν) * epsilon M + ((1 - epsC T ν) • (1 - F.nOp ν)) * epsilon M := by rw [h2, h3]
+    _ = (epsC T ν • F.nOp ν + (1 - epsC T ν) • (1 - F.nOp ν)) * epsilon M :=
+      (add_mul_matrix_tensorPow _ _ _).symm
+    _ = F.defFactor T ν * epsilon M := by rw [F.defFactor_eq_weighted_sum]
 
 /-- **原文 (4) 後半**の `Q̌_ε` の鎖（人手の `M_col` が Lean の `r + 1`）。 -/
 theorem commute_epsilon_Qproj_succ {r : ℕ} (F : CheckFermi (r + 1)) (T : Finset (Fin (r + 1))) :

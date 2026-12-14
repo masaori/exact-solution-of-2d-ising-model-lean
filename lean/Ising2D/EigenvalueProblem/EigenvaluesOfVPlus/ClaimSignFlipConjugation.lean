@@ -56,20 +56,20 @@ section SignFlip
 
 variable {M : ℕ}
 
-/-! ## `E`・`F`・`U` とその逆（人手の主張の定義と Step 0 の可逆性） -/
+/-! ## `E`・`F`・`U` とその逆（`def_sign_flip_U` と Step 0 の可逆性） -/
 
-/-- 人手の `E_m`（`m` が奇数なら `σ^x`、偶数なら `I_{Mat(2,ℂ)}`）。Lean の添字 `i` は 0 始まりなので、
+/-- `def_sign_flip_U` の `E_m`（`m` が奇数なら `σ^x`、偶数なら `I_{Mat(2,ℂ)}`）。Lean の添字 `i` は 0 始まりなので、
 人手の「`m = i+1` が奇数」は `(i : ℕ)` が偶数にあたる。 -/
 noncomputable def eFlipFam (M : ℕ) : Fin M → Matrix (Fin 2) (Fin 2) ℂ :=
   fun i => if Even (i : ℕ) then pauliX else 1
 
-/-- 人手の `E := E_1 ⊠ ⋯ ⊠ E_{M_col}`。 -/
+/-- `def_sign_flip_U` の `E := E_1 ⊠ ⋯ ⊠ E_{M_col}`。 -/
 noncomputable def Eflip (M : ℕ) : TensorPow M := siteProd M (eFlipFam M)
 
-/-- 人手の `F := σ^z ⊠ ⋯ ⊠ σ^z`。 -/
+/-- `def_sign_flip_U` の `F := σ^z ⊠ ⋯ ⊠ σ^z`。 -/
 noncomputable def Fflip (M : ℕ) : TensorPow M := siteProd M (fun _ => pauliZ)
 
-/-- **人手の `U := E F`**。 -/
+/-- **`def_sign_flip_U` の `U := E F`**。 -/
 noncomputable def Uflip (M : ℕ) : TensorPow M := Eflip M * Fflip M
 
 /-- 人手 Step 0 の `U^{-1} = F^{-1}E^{-1} = FE`。 -/

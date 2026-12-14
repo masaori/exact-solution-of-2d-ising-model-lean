@@ -1015,7 +1015,7 @@ t
     kind: "claim",
     title: { tex: String.raw`\bigl(\tfrac12\bigr)_{\mathbb{C}} = 2_{\mathbb{C}}^{-1}` },
     labels: ["real_inclusion_of_one_half_is_inverse_of_two"],
-    lean: ["Ising2D.real_inclusion_half_eq_inv_two"],
+    lean: ["Ising2D.real_inclusion_two_ne_zero", "Ising2D.real_inclusion_half_eq_inv_two"],
     statement: [
       paragraph(["Let ",
         math(String.raw`r_{\mathbb{C}}`),

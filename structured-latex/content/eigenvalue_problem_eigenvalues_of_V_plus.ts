@@ -1255,6 +1255,7 @@ G
     kind: "definition",
     title: { tex: String.raw`\text{符号反転の行列 } U \text{ の定義}` },
     labels: ["def_sign_flip_U"],
+    lean: ["Ising2D.eFlipFam", "Ising2D.Eflip", "Ising2D.Fflip", "Ising2D.Uflip"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -5222,6 +5223,7 @@ V^{(+)}
     kind: "definition",
     title: { tex: String.raw`R^{(+)}\ \text{の定義}` },
     labels: ["def_R_plus"],
+    lean: ["Ising2D.VPlusInv"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -6435,6 +6437,7 @@ V^{(+)}
     kind: "definition",
     title: { tex: String.raw`\check\Lambda_\epsilon\ \text{の定義}` },
     labels: ["def_check_Lambda_epsilon"],
+    lean: ["Ising2D.checkBigLambda"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -6479,6 +6482,7 @@ V^{(+)}
     kind: "definition",
     title: { tex: String.raw`\check\Lambda_{\max}\ \text{の定義}` },
     labels: ["def_check_Lambda_max"],
+    lean: ["Ising2D.checkBigLambdaMax"],
     statement: [
       paragraph([
         ref("def_check_Lambda_epsilon"),

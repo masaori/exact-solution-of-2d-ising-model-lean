@@ -1264,6 +1264,7 @@ G
     kind: "definition",
     title: { tex: String.raw`\text{The sign-flip matrix } U \text{ (definition)}` },
     labels: ["def_sign_flip_U"],
+    lean: ["Ising2D.eFlipFam", "Ising2D.Eflip", "Ising2D.Fflip", "Ising2D.Uflip"],
     statement: [
       paragraph([
         "Let ",
@@ -5267,6 +5268,7 @@ V^{(+)}
     kind: "definition",
     title: { tex: String.raw`R^{(+)}\ \text{(definition)}` },
     labels: ["def_R_plus"],
+    lean: ["Ising2D.VPlusInv"],
     statement: [
       paragraph([
         "Let ",
@@ -6487,6 +6489,7 @@ V^{(+)}
     kind: "definition",
     title: { tex: String.raw`\check\Lambda_\epsilon\ \text{(definition)}` },
     labels: ["def_check_Lambda_epsilon"],
+    lean: ["Ising2D.checkBigLambda"],
     statement: [
       paragraph([
         "Let ",
@@ -6532,6 +6535,7 @@ V^{(+)}
     kind: "definition",
     title: { tex: String.raw`\check\Lambda_{\max}\ \text{(definition)}` },
     labels: ["def_check_Lambda_max"],
+    lean: ["Ising2D.checkBigLambdaMax"],
     statement: [
       paragraph([
         "For ",

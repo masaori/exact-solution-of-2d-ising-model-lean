@@ -57,7 +57,6 @@
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimConjugationIsRingHom
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
-import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.LinearAlgebra.Matrix.Notation
@@ -79,16 +78,6 @@ def TConj (g : Aˣ) : A → A := fun h => (g : A) * h * ((g⁻¹ : Aˣ) : A)
 
 @[simp]
 theorem TConj_apply (g : Aˣ) (x : A) : TConj g x = (g : A) * x * ((g⁻¹ : Aˣ) : A) := rfl
-
-/-- 合成則 `T_g ∘ T_h = T_{g h}`（原文 `conjugation_is_ring_homomorphism` (3) の言い換え）。
-`(gh)^{-1} = h^{-1}g^{-1}` と行列の積の結合律による。 -/
-theorem TConj_trans (g h : Aˣ) : TConj g ∘ TConj h = TConj (g * h) := by
-  funext x
-  change TConj g (TConj h x) = TConj (g * h) x
-  rw [TConj_apply, TConj_apply, TConj_apply]
-  rw [show (g * h)⁻¹ = h⁻¹ * g⁻¹ by simp]
-  simp only [Units.val_mul]
-  noncomm_ring
 
 /-- 本文にブロックの無い補助（共役 `T_g` を三つ合成した写像 `T_{(V)}` の定義）: `T_{(V)}(X) := T_{g_1}(T_{g_2}(T_{g_1}(X)))`
 （`g_1 = (V_1^{(±)})^{1/2}`, `g_2 = V_2`）。 -/
