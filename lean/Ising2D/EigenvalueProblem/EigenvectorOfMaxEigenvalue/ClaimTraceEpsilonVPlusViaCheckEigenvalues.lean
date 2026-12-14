@@ -38,13 +38,13 @@ Step 7 の `⟹` の 2 行目と `η_{(1,…,1)} = ȟ_ℂ = 1_ℂ` の 2 行目�
 | Step 2 の `(Π_{μ≤k}ǔ^{(ε(μ))})_ℂ = (−1_ℂ)^{k−\|ε\|_k}` の `k` の帰納法（`k = 1` の 5 行・7 行、`k → k+1` の 6 行・6 行）、最後の 3 行の鎖 `(Π_{μ∈𝓜̌}ǔ^{(ε(μ))})_ℂ = … = (−1_ℂ)^{M_col−\|ε\|}` と準備の `ǔ^{(e)}`・`\|ε\|_k` の数え上げ | `checkU_prod_eq_neg_one_pow`（同じ行の calc。人手の `k` が `n + 1`）・`checkU_prod_univ_eq_neg_one_pow`（最後の 3 行）・`checkU`・数え上げの `ite_eq_one_eq_val`・`card_finsetOfWord_one`・`card_finsetOfWord_castSucc`・`card_finsetOfWord_le`（この 4 つは `ClaimEpsilonEigenvalueOnCheckQ.lean`）（必要十分版の特殊化は `checkU_prod_eq_neg_one_pow_of_necSuf`。必要十分版は `NecSuf/PowerFromProductOfTwoValuedFactors.lean`） |
 | Step 3 の `η_ε(Λ̌_ε)_ℂ = … = (ť_εȟ)_ℂ` の 7 行と準備の `ȟ`・`ť_ε` | `VPlusData.eta_mul_checkLambda_eq_checkT_mul_checkH`（同じ行の calc。人手の `M_col` が `r + 1`）・`CheckFermi.checkH`・`CheckFermi.checkH_mem`・`CheckFermi.checkH_ofReal`・`VPlusData.checkT`（必要十分版の特殊化は `eta_mul_checkLambda_eq_checkT_mul_checkH_of_necSuf`。必要十分版は `NecSuf/SignedTermAsImageOfReorderedProduct.lean`） |
 | Step 4 の 1 本目の 9 行の鎖 `ť_ε = … = (Π_μw̌_μ^{(ε(μ))})(2sinh 2K_2)^{M_col/2}` と `w̌_μ^{(e)}`・`h` の置き方 | `VPlusData.checkT_eq_prod_checkW_mul`（同じ行の calc。人手の `M_col` が `r + 1`。`Π_{μ∈𝓜̌}`・`Σ_{μ∈𝓜̌}` を開く 2 行は `rfl` の段）・`VPlusData.checkW`・`CheckFermi.halfSign`・`checkLambda_finsetOfWord`（`Λ̌_ε` の定義を語の値 `h(ε(μ))` で読む運ぶ段）。必要十分版は置かない（効くのは、引いた `real_exp_of_finite_sum`・`finite_product_of_real_products`（それぞれ必要十分版あり）と ℝ の `a(bc) = b(ac)`・`ab = ba` だけで、この鎖に固有の取り払える構造が無い） |
-| 主張の `ϰ` の置き方と Step 4 の 2 本目の和の鎖 `Σ_εť_ε = … = ϰ` | `VPlusData.traceFactor`・`VPlusData.sum_checkT_eq_traceFactor`（同じ行の calc。人手の `M_col` が `r + 1`、和は `binaryWordRealSum r`。`h(1) := 1/2`・`h(0) := −(1/2)` の行は `CheckFermi.halfSign_one`・`halfSign_zero`。必要十分版は置かない） |
+| 主張の `ϰ` の置き方と Step 4 の 2 本目の和の鎖 `Σ_εť_ε = … = ϰ` | `VPlusData.traceFactor`・`VPlusData.sum_checkT_eq_traceFactor`（同じ行の calc。人手の `M_col` が `r + 1`、和は `binaryWordRealSum r`。`h(1) = 1 − 1/2`・`h(0) = 0 − 1/2` の行は `CheckFermi.halfSign_one_sub_half`・`halfSign_zero_sub_half`。必要十分版は置かない） |
 | Step 5 の 8 行の鎖 `tr(εV^{(+)}) = Σ_εη_ε(Λ̌_ε)_ℂ = … = η_{(1,…,1)}ϰ_ℂ`（(1) の等式） | `VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six`（1〜6 行目。Step 7 の `⟸` が引く）・`VPlusData.trace_epsilon_mul_V_step5`（それに 7・8 行目を続けた全体。同じ行の calc。人手の `M_col` が `r + 1`。必要十分版は置かない）。`M` を一般に取る形が `VPlusData.trace_epsilon_mul_V`（人手の範囲外の `M = 0` は mathlib の `simp`） |
 | Step 6 の 5 本の鎖（(2) の不等号）`γ(θ̃_μ)/2 > 0`、`sinh(γ(θ̃_μ)/2) > 0`、`2sinh(γ(θ̃_μ)/2) > 0`、`Π_μ2sinh(γ(θ̃_μ)/2) > 0`、`ϰ > 0` | `VPlusData.gam_half_pos`・`VPlusData.sinh_gam_half_pos`・`VPlusData.two_sinh_gam_half_pos`・`VPlusData.prod_two_sinh_gam_half_pos`・`VPlusData.traceFactor_pos_step6`（1・3・5 本目は同じ行の calc（3 本目は 1 段）、2 本目は `cosh_sinh_basic_properties` (3) の適用 1 つ、4 本目は `finite_product_of_positive_reals_is_positive` の適用 1 つ（どちらも人手で 1 行）。人手の `M_col` が `r + 1`。必要十分版は置かない）。`M` を一般に取る形が `VPlusData.traceFactor_pos`（人手の範囲外の `M = 0` は mathlib の `simp`） |
 | Step 7 の同値（(3)）: `⟹` の 2 行の鎖 `tr(εV^{(+)}) = 1_ℂϰ_ℂ = ϰ_ℂ`、`⟸` の 2 行の鎖 `r_ℂ = tr(εV^{(+)}) = (ȟϰ)_ℂ`、`ȟ = −1` の背理の 4 行（1 行目は `inclusion_rr_to_cc_is_injective`）と `real_less_than_is_asymmetric` による矛盾、`η_{(1,…,1)} = ȟ_ℂ = 1_ℂ` の 2 行 | `VPlusData.trace_pos_of_eta_univ_eq_one_step7`・`VPlusData.eta_univ_eq_one_of_trace_pos_step7`・`VPlusData.eta_univ_eq_one_iff_trace_pos_step7`（各鎖は同じ行の calc。人手の `M_col` が `r + 1`、人手の `r` が `s`。`⟸` の 2 行目が引く Step 5 の鎖の 1〜6 行目は `VPlusData.trace_epsilon_mul_V_step5_rows_one_to_six`。必要十分版は置かない）。`M` を一般に取る形が `VPlusData.eta_univ_eq_one_iff_trace_pos`（人手の範囲外の `M = 0` は `Complex.ofReal_injective` と `linarith`） |
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonEigenvalueOnCheckQ
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGammaThetaTildeMuPositive
@@ -396,12 +396,18 @@ end VPlusData
 
 namespace CheckFermi
 
-/-- 本文にブロックの無い補助（二値 `{0,1}` の元に `±½` を割り当てる写像）: `h : {0,1} → ℝ`、`h(1) := 1/2`、`h(0) := −(1/2)`（`{0,1}` は Lean の `Fin 2`）。 -/
-noncomputable def halfSign (e : Fin 2) : ℝ := if e = 1 then 1 / 2 else -(1 / 2)
+/-- 二値 `{0,1}` の元に `e − 1/2` を割り当てる写像（`{0,1}` は Lean の `Fin 2`）。 -/
+noncomputable def halfSign (e : Fin 2) : ℝ := if e = 1 then 1 - 1 / 2 else 0 - 1 / 2
 
-theorem halfSign_one : halfSign 1 = 1 / 2 := if_pos rfl
+theorem halfSign_one_sub_half : halfSign 1 = 1 - 1 / 2 := if_pos rfl
 
-theorem halfSign_zero : halfSign 0 = -(1 / 2) := if_neg (by decide)
+theorem halfSign_zero_sub_half : halfSign 0 = 0 - 1 / 2 := if_neg (by decide)
+
+theorem halfSign_one : halfSign 1 = 1 / 2 := by
+  rw [halfSign_one_sub_half, real_one_minus_half_is_half]
+
+theorem halfSign_zero : halfSign 0 = -(1 / 2) := by
+  rw [halfSign_zero_sub_half, zero_sub]
 
 end CheckFermi
 
@@ -495,34 +501,37 @@ theorem sum_checkT_eq_traceFactor {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusD
         rw [expansion_of_finite_product_of_two_term_sums_of_real r (fun μ e => D.checkW μ e)]
                                                         -- `expansion_of_finite_product_of_two_term_sums_of_real_numbers`
                                                         -- （`r → M_col`、`j → μ`、`a_j^{(e)} → w̌_μ^{(e)}`）を右辺から左辺へ
-    _ = (∏ μ, (checkU 1 * Real.exp (D.gam μ * CheckFermi.halfSign 1)
-          + checkU 0 * Real.exp (D.gam μ * CheckFermi.halfSign 0))) * D.C := rfl
+    _ = (∏ μ, (checkU 1 * Real.exp (D.gam μ * (1 - 1 / 2))
+          + checkU 0 * Real.exp (D.gam μ * (0 - 1 / 2)))) * D.C := by
+        simp only [checkW, CheckFermi.halfSign_one_sub_half, CheckFermi.halfSign_zero_sub_half]
                                                         -- `w̌_μ^{(e)}` の置き方（`e → 1`、`e → 0`）を各因子へ同時に
-    _ = (∏ μ, (1 * Real.exp (D.gam μ * CheckFermi.halfSign 1)
-          + (-1) * Real.exp (D.gam μ * CheckFermi.halfSign 0))) * D.C := by
+    _ = (∏ μ, (1 * Real.exp (D.gam μ * (1 - 1 / 2))
+          + (-1) * Real.exp (D.gam μ * (0 - 1 / 2)))) * D.C := by
         rw [checkU_one, checkU_zero]                    -- `ǔ^{(1)} := 1`、`ǔ^{(0)} := −1` を各因子へ同時に
-    _ = (∏ μ, (Real.exp (D.gam μ * CheckFermi.halfSign 1)
-          + (-1) * Real.exp (D.gam μ * CheckFermi.halfSign 0))) * D.C := by
+    _ = (∏ μ, (Real.exp (D.gam μ * (1 - 1 / 2))
+          + (-1) * Real.exp (D.gam μ * (0 - 1 / 2)))) * D.C := by
         congr 1; refine Finset.prod_congr rfl fun μ _ => ?_
-        rw [one_mul (Real.exp (D.gam μ * CheckFermi.halfSign 1))]
+        rw [one_mul (Real.exp (D.gam μ * (1 - 1 / 2)))]
                                                         -- ℝ の乗法の単位元 `1·x = x`（`x → exp(γ(θ̃_μ)h(1))`）
                                                         -- （`set_and_algebra_notation`）を各因子へ同時に
-    _ = (∏ μ, (Real.exp (D.gam μ * CheckFermi.halfSign 1)
-          + -Real.exp (D.gam μ * CheckFermi.halfSign 0))) * D.C := by
+    _ = (∏ μ, (Real.exp (D.gam μ * (1 - 1 / 2))
+          + -Real.exp (D.gam μ * (0 - 1 / 2)))) * D.C := by
         congr 1; refine Finset.prod_congr rfl fun μ _ => ?_
-        rw [real_minus_one_times_is_negation (Real.exp (D.gam μ * CheckFermi.halfSign 0))]
+        rw [real_minus_one_times_is_negation (Real.exp (D.gam μ * (0 - 1 / 2)))]
                                                         -- `real_minus_one_times_is_negation`（`a → exp(γ(θ̃_μ)h(0))`）を各因子へ同時に
-    _ = (∏ μ, (Real.exp (D.gam μ * CheckFermi.halfSign 1)
-          - Real.exp (D.gam μ * CheckFermi.halfSign 0))) * D.C :=
+    _ = (∏ μ, (Real.exp (D.gam μ * (1 - 1 / 2))
+          - Real.exp (D.gam μ * (0 - 1 / 2)))) * D.C :=
         congrArg (· * D.C) (Finset.prod_congr rfl fun μ _ =>
-          (sub_eq_add_neg (Real.exp (D.gam μ * CheckFermi.halfSign 1))
-            (Real.exp (D.gam μ * CheckFermi.halfSign 0))).symm)
+          (sub_eq_add_neg (Real.exp (D.gam μ * (1 - 1 / 2)))
+            (Real.exp (D.gam μ * (0 - 1 / 2)))).symm)
                                                         -- `def_real_difference`（`y → exp(γ(θ̃_μ)h(1))`、`z → exp(γ(θ̃_μ)h(0))`）を
                                                         -- 右辺から左辺へ、各因子へ同時に
     _ = (∏ μ, (Real.exp (D.gam μ * (1 / 2))
+          - Real.exp (D.gam μ * (0 - 1 / 2)))) * D.C := by
+        rw [real_one_minus_half_is_half]                -- `real_one_minus_half_is_half` を各因子へ同時に
+    _ = (∏ μ, (Real.exp (D.gam μ * (1 / 2))
           - Real.exp (D.gam μ * (-(1 / 2))))) * D.C := by
-        rw [CheckFermi.halfSign_one, CheckFermi.halfSign_zero]
-                                                        -- `def_half_sign_of_binary_value` の `h(1) := 1/2`、`h(0) := −(1/2)` を各因子へ同時に
+        rw [zero_sub]                                   -- ℝ で `0 − a = −a` を各因子へ同時に
     _ = (∏ μ, (Real.exp (D.gam μ * (1 / 2))
           - Real.exp (-(D.gam μ * (1 / 2))))) * D.C := by
         congr 1; refine Finset.prod_congr rfl fun μ _ => ?_
@@ -635,8 +644,7 @@ theorem gam_half_pos (μ : Fin M) : D.gam μ / 2 > 0 :=
     real_inverse_of_positive_is_positive 2 real_zero_less_than_two     -- 準備: `real_inverse_of_positive_is_positive`（`a → 2`）
   calc D.gam μ / 2
       = D.gam μ * 2⁻¹ := real_div_eq_mul_inv _ _ h2     -- `def_real_quotient`（`y → γ(θ̃_μ)`、`z → 2`）
-    _ > 0 := real_product_of_positives_is_positive _ _ hγ h2inv  -- `real_product_of_positives_is_positive`（`a → γ(θ̃_μ), b → 2^{-1}`）に、
-                                                        -- `γ(θ̃_μ) > 0` と `0 < 2^{-1}` を当てる
+    _ > 0 := mul_pos hγ h2inv                           -- ℝ の積の正値性
 
 /-- **原文 Step 6** の 2 本目の鎖: `sinh(γ(θ̃_μ)/2) > 0`（`γ(θ̃_μ)` が `D.gam μ`）。 -/
 theorem sinh_gam_half_pos (μ : Fin M) : Real.sinh (D.gam μ / 2) > 0 :=
@@ -646,9 +654,8 @@ theorem sinh_gam_half_pos (μ : Fin M) : Real.sinh (D.gam μ / 2) > 0 :=
 /-- **原文 Step 6** の 3 本目の鎖: `2sinh(γ(θ̃_μ)/2) > 0`。 -/
 theorem two_sinh_gam_half_pos (μ : Fin M) : 2 * Real.sinh (D.gam μ / 2) > 0 :=
   calc 2 * Real.sinh (D.gam μ / 2)
-      > 0 := real_product_of_positives_is_positive _ _ real_zero_less_than_two (D.sinh_gam_half_pos μ)
-                                                        -- `real_product_of_positives_is_positive`（`a → 2, b → sinh(γ(θ̃_μ)/2)`）に、
-                                                        -- `real_zero_less_than_two` の `0 < 2` と直前の鎖を当てる
+      > 0 := mul_pos real_zero_less_than_two (D.sinh_gam_half_pos μ)
+                                                        -- ℝ の積の正値性
 
 end VPlusData
 
@@ -668,15 +675,14 @@ theorem prod_two_sinh_gam_half_pos {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlus
 `VPlusData.C_pos`）。必要十分版は置かない（Step 6 の 5 本の鎖が効かせるのは、引いた
 `cosh_sinh_basic_properties` (3)・`finite_product_of_positive_reals_is_positive`・`def_real_quotient`・
 `real_two_is_nonzero`・`real_inverse_of_positive_is_positive`・`real_zero_less_than_two`
-（それぞれ必要十分版あり。`def_real_quotient` は定義）と `real_product_of_positives_is_positive`（必要十分版なし）だけで、
+（それぞれ必要十分版あり。`def_real_quotient` は定義）と ℝ の積の正値性だけで、
 鎖に固有の取り払える構造が無い）。 -/
 theorem traceFactor_pos_step6 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusData (r + 1) F) :
     D.traceFactor > 0 :=
   calc D.traceFactor
       = D.C * ∏ μ, 2 * Real.sinh (D.gam μ / 2) := rfl  -- `ϰ` の置き方
-    _ > 0 := real_product_of_positives_is_positive _ _ D.C_pos D.prod_two_sinh_gam_half_pos
-                                                        -- `real_product_of_positives_is_positive`（`a → (2sinh 2K_2)^{M_col/2}, b → Π…`）に、
-                                                        -- `D.C_pos` の `(2sinh 2K_2)^{M_col/2} > 0` と直前の鎖を当てる
+    _ > 0 := mul_pos D.C_pos D.prod_two_sinh_gam_half_pos
+                                                        -- ℝ の積の正値性
 
 end VPlusData
 
