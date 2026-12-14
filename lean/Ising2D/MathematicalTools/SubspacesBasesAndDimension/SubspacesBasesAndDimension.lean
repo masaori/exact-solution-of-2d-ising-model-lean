@@ -29,16 +29,22 @@ import Mathlib.Data.Complex.Basic
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWords
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMultiplicationIsCommutative
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMultiplicationIsAssociative
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 
 namespace Ising2D
 
 open Finset
+
+private theorem field_mul_neg (a b : ℂ) : a * -b = -(a * b) := by
+  apply eq_neg_of_add_eq_zero_left
+  calc
+    a * -b + a * b = a * (-b + b) := (complex_numbers_form_a_field_mul_add a (-b) b).symm
+    _ = a * 0 := by rw [complex_numbers_form_a_field_add_comm (-b) b,
+      complex_numbers_form_a_field_add_neg b]
+    _ = 0 := complex_times_zero_is_zero a
+
+private theorem field_zero_mul (a : ℂ) : (0 : ℂ) * a = 0 := by
+  rw [complex_numbers_form_a_field_mul_comm 0 a, complex_times_zero_is_zero a]
 
 section Definitions
 
@@ -166,8 +172,8 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
     · -- 場合 1
       refine ⟨Fin.snoc (α := fun _ => ℂ) (fun _ => 0) 1, ⟨Fin.last p', by simp⟩, fun j => ?_⟩
       rw [Fin.sum_univ_castSucc]                             -- `def_finite_sum_of_complex_numbers`（`m → p-1`）
-      simp only [Fin.snoc_castSucc, Fin.snoc_last, complex_zero_times_is_zero,  -- `c_i` の置き方・`complex_zero_times_is_zero`
-        Finset.sum_const_zero, complex_zero_plus_is_original, complex_one_is_multiplicative_identity_left] -- `finite_sum_of_complex_zeros`・`complex_zero_plus_is_original`・`complex_one_is_multiplicative_identity`
+      simp only [Fin.snoc_castSucc, Fin.snoc_last, field_zero_mul,  -- `c_i` の置き方・`complex_numbers_form_a_field` の交換律・`complex_times_zero_is_zero`
+        Finset.sum_const_zero, complex_zero_plus_is_original, complex_numbers_form_a_field_one_mul] -- `finite_sum_of_complex_zeros`・`complex_zero_plus_is_original`・`complex_numbers_form_a_field`
       exact hcase j                                           -- 場合 1 の仮定
     · -- 場合 2
       push_neg at hcase
@@ -179,9 +185,9 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
       have hg₀ : ∀ k, g k j₀ = 0 := fun k => by
         show a k.castSucc j₀ + a k.castSucc j₀ * (-(α * a (Fin.last p') j₀)) = 0
         rw [hαa,                                              -- `α a_{pj_0} = 1_ℂ`
-          mul_neg,                                            -- `complex_times_negation_is_negation_of_product_in_cc`
-          complex_one_is_multiplicative_identity_right,       -- `complex_one_is_multiplicative_identity`
-          add_neg_cancel]                                     -- `complex_numbers_form_a_field` の加法の逆元
+          field_mul_neg,                                            -- `complex_numbers_form_a_field`
+          complex_numbers_form_a_field_mul_one,       -- `complex_numbers_form_a_field`
+          complex_numbers_form_a_field_add_neg]             -- `complex_numbers_form_a_field` の加法の逆元
       obtain ⟨c', ⟨k₀, hk₀⟩, hc'⟩ :=
         homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution q p' (by omega)
           (fun k l => g k (j₀.succAbove l))                   -- 帰納法の仮定（`b_{kl} := g_{k δ^{q}_{j_0}(l)}`）
@@ -191,13 +197,13 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
         rw [Fin.sum_univ_castSucc]                            -- `def_finite_sum_of_complex_numbers`（`m → p-1`）
         simp only [Fin.snoc_castSucc, Fin.snoc_last]          -- `c_i` の置き方
         rw [neg_mul,                                          -- `negation_times_complex_is_negation_of_product_in_cc`
-          complex_multiplication_is_associative,              -- `complex_multiplication_is_associative`
-          ← mul_neg]                                          -- `complex_times_negation_is_negation_of_product_in_cc` を右辺から左辺へ
+          complex_numbers_form_a_field_mul_assoc,              -- `complex_numbers_form_a_field` の積の結合律
+          ← field_mul_neg]                                          -- `complex_numbers_form_a_field` を右辺から左辺へ
         show _ + S * τ j = _                                  -- `τ_j` の置き方
         rw [hS, ← finite_sum_of_complex_numbers_times_complex_number' (fun k => c' k * a k.castSucc j₀) (τ j),
           ← Finset.sum_add_distrib]                           -- `finite_sum_of_complex_sums` を右辺から左辺へ
         refine Finset.sum_congr rfl fun k _ => ?_
-        rw [complex_multiplication_is_associative, ← mul_add] -- `complex_multiplication_is_associative`・分配律を右辺から左辺へ
+        rw [complex_numbers_form_a_field_mul_assoc, ← mul_add] -- `complex_numbers_form_a_field` の積の結合律・分配律を右辺から左辺へ
       rw [hchain]
       by_cases hj : j = j₀
       · subst hj
@@ -252,8 +258,8 @@ theorem extending_independent_family_by_element_outside_span {p : ℕ} {u : Fin 
       _ = β • (-L) := by rw [hneg]                            -- `c_{p+1}x = -L`
       _ = β • ((-1 : ℂ) • L) := by rw [neg_one_smul]          -- `negation_is_scalar_multiple_by_minus_one`（`A → L`）
       _ = (β * (-1 : ℂ)) • L := (mul_smul _ _ _).symm         -- `scalar_multiple_is_associative`
-      _ = (-(β * 1)) • L := by rw [mul_neg_eq_neg_mul_complex β 1]  -- `complex_times_negation_is_negation_of_product_in_cc`（`z → β, w → 1_ℂ`）
-      _ = (-β) • L := by rw [complex_one_is_multiplicative_identity_right β]  -- `complex_one_is_multiplicative_identity`
+      _ = (-(β * 1)) • L := by rw [field_mul_neg β 1]  -- `complex_numbers_form_a_field`（`z → β, w → 1_ℂ`）
+      _ = (-β) • L := by rw [complex_numbers_form_a_field_mul_one β]  -- `complex_numbers_form_a_field`
       _ = matLinComb (fun t => -β * c t.castSucc) u := by
         rw [hL]; unfold matLinComb
         rw [Finset.smul_sum]                                  -- `finite_sum_of_scalar_multiples`
@@ -283,8 +289,8 @@ theorem matUnit_linComb_apply {N : ℕ} (π : Fin N ≃ ι × κ) (b : Fin N →
   simp only [Matrix.smul_apply, matUnit, Matrix.of_apply, smul_eq_mul]  -- `def_matrix_scalar_multiple`
   rw [Finset.sum_eq_single (π.symm (k, l))]                  -- `finite_sum_with_single_nonzero_term`
   · simp only [Equiv.apply_symm_apply, ↓reduceIte]          -- `π(t_0) = (k, l)`・`δ_{kk} δ_{ll} = 1_ℂ 1_ℂ`
-    rw [complex_one_is_multiplicative_identity_right,
-      complex_one_is_multiplicative_identity_right]           -- `complex_one_is_multiplicative_identity` を二回
+    rw [complex_numbers_form_a_field_mul_one,
+      complex_numbers_form_a_field_mul_one]           -- `complex_numbers_form_a_field` を二回
   · intro t _ ht
     have hne : π t ≠ (k, l) := fun h => ht (by rw [← h, Equiv.symm_apply_apply])
     by_cases h1 : (π t).1 = k
@@ -293,7 +299,7 @@ theorem matUnit_linComb_apply {N : ℕ} (π : Fin N ≃ ι × κ) (b : Fin N →
         complex_times_zero_is_zero,                           -- `δ_{π_1(t)k} 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
         complex_times_zero_is_zero]                           -- `b_t 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
     · rw [if_neg h1,                                          -- `δ_{π_1(t)k} = 0_ℂ`（`def_kronecker_delta`）
-        complex_zero_times_is_zero,                           -- `0_ℂ δ_{π_2(t)l} = 0_ℂ`（`complex_zero_times_is_zero`）
+        field_zero_mul,                           -- `0_ℂ δ_{π_2(t)l} = 0_ℂ`（`complex_numbers_form_a_field` の交換律・`complex_times_zero_is_zero`）
         complex_times_zero_is_zero]                           -- `b_t 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
   · intro h; exact absurd (Finset.mem_univ _) h
 
@@ -402,7 +408,7 @@ theorem eigenvalue_equation_solution_set_is_subspace (A : Matrix κ κ ℂ) (lam
     intro a x hx
     show A * (a • x) = lam • (a • x)
     rw [Matrix.mul_smul, hx,                                  -- `scalar_multiple_factors_out_of_right_factor`
-      smul_smul, complex_multiplication_is_commutative, ← smul_smul]  -- `scalar_multiple_is_associative`・`complex_multiplication_is_commutative`
+      smul_smul, complex_numbers_form_a_field_mul_comm, ← smul_smul]  -- `scalar_multiple_is_associative`・`complex_numbers_form_a_field` の積の交換律
 
 end ImageKernel
 
@@ -448,7 +454,8 @@ end DirectSum
 /-- 本文にブロックの無い補助（基底を列に並べた行列が逆行列を持つこと）: 基底 `v_1, …, v_N` を列に並べた `P` は両側逆行列を持つ。
 数ベクトルの添字は一般の有限型 `n`、基底の番号は `Fin N` に取る（`trace_of_idempotent` の Step 3 で、数ベクトルの添字が `Conf M` の行列と、
 `im Q`・`ker Q` の基底をつないだ番号 `Fin (r + s)` へ当てるため。`N` が `n` の元の個数に等しいことは使わず、仮定もしない）。
-`mat_mult_associative` の具体版は添字が `Fin m` に限るので、mathlib の `Matrix.mul_assoc`。 -/
+この補助定理では添字が一般の有限型 `n` なので、積の結合には `Matrix.mul_assoc` を使う。
+複素係数の積の交換律と単位元は `complex_numbers_form_a_field` から取る。 -/
 theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [DecidableEq n] {N : ℕ}
     (v : Fin N → Matrix n (Fin 1) ℂ) (hv : MatIsBasis Set.univ v) :
     ∃ P' : Matrix (Fin N) n ℂ,
@@ -463,8 +470,8 @@ theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [DecidableEq
     unfold matLinComb
     rw [Matrix.sum_apply]                                     -- `finite_sum_of_matrices_entrywise` を右辺から左辺へ
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [hP, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, complex_multiplication_is_commutative]
-      -- `mat_columnwise` の成分・`complex_multiplication_is_commutative`・`def_matrix_scalar_multiple`
+    rw [hP, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul, complex_numbers_form_a_field_mul_comm]
+      -- `mat_columnwise` の成分・`complex_numbers_form_a_field` の積の交換律・`def_matrix_scalar_multiple`
   -- 標準基底 `e_k`（`(e_k)_i = δ_{ik}`、`k ∈ n`）
   let e : n → Matrix n (Fin 1) ℂ := fun k => Matrix.of fun i _ => if k = i then 1 else 0
   -- Step 1: `PC = I`
@@ -490,7 +497,7 @@ theorem matrix_of_basis_columns_has_inverse {n : Type*} [Fintype n] [DecidableEq
     have hy : ∀ t, y t 0 = 0 := hv.2 _ (by rw [← hL]; exact hPy)   -- (L) と線型独立性
     have hcol : ((C * P) * e' l) j 0 = (C * P) j l := by       -- `finite_sum_with_single_nonzero_term`
       rw [Matrix.mul_apply]
-      simp only [e', Matrix.of_apply, mul_ite, complex_one_is_multiplicative_identity_right, complex_times_zero_is_zero]  -- `k ≠ l` の項は `(CP)_{jk} 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
+      simp only [e', Matrix.of_apply, mul_ite, complex_numbers_form_a_field_mul_one, complex_times_zero_is_zero]  -- `k ≠ l` の項は `(CP)_{jk} 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
       rw [Finset.sum_ite_eq]
       simp
     have h := hy j

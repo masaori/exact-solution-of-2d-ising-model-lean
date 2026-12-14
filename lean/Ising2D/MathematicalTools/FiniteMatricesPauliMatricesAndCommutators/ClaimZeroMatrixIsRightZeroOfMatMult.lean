@@ -11,12 +11,13 @@
 
 * 成分の鎖の 5 行は、`matrix_mul_zero_matrix_apply` の `calc` の 5 段と 1 対 1 である。
   `z 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）は具体版 `complex_times_zero_is_zero` で、`Σ_{j=1}^{n} 0_ℂ = 0_ℂ`（`finite_sum_of_complex_zeros`）は
-  `Finset.sum_const_zero` で出す（後者は人手の主張に Lean の具体版が無い。`zero_matrix_mul_apply` と同じ扱い）。
+  具体版 `finite_sum_of_complex_zeros` で出す（`n = 0` は空の和）。
 * 最後の「全ての成分が一致する」は `Matrix.ext`。人手の `m, n, p ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
 
 namespace Ising2D
 
@@ -29,7 +30,10 @@ theorem matrix_mul_zero_matrix_apply {m n p : ℕ} (A : Matrix (Fin m) (Fin n) �
       = ∑ j, A i j * (0 : Matrix (Fin n) (Fin p) ℂ) j k := matrix_mul_apply_sum _ _ _ _  -- `mat_mult`
     _ = ∑ j, A i j * (0 : ℂ) := by simp only [matrix_zero_apply]                      -- `def_zero_matrix` を各項へ
     _ = ∑ _j : Fin n, (0 : ℂ) := by simp only [complex_times_zero_is_zero]             -- `complex_times_zero_is_zero` を各項へ
-    _ = 0 := Finset.sum_const_zero                                                      -- `finite_sum_of_complex_zeros`
+    _ = 0 := by
+      cases n with
+      | zero => simp
+      | succ n => exact finite_sum_of_complex_zeros n                                 -- `finite_sum_of_complex_zeros`
     _ = (0 : Matrix (Fin m) (Fin p) ℂ) i k := (matrix_zero_apply _ _).symm             -- `def_zero_matrix`
 
 /-- **`zero_matrix_is_right_zero_of_mat_mult`**: `A O_{n,p} = O_{m,p}`。 -/

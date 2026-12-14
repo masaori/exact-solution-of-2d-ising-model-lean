@@ -37,6 +37,8 @@ import Ising2D.Basic
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimMatMultVectorDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatColumnwise
 
 namespace Ising2D
 
@@ -109,6 +111,95 @@ section TraceIdempotent
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
+omit [DecidableEq n] in
+private theorem mat_mult_associative_fintype {α β γ δ : Type*}
+    [Fintype α] [Fintype β] [Fintype γ] [Fintype δ]
+    (A : Matrix α β ℂ) (B : Matrix β γ ℂ) (C : Matrix γ δ ℂ) :
+    (A * B) * C = A * (B * C) := by
+  let ea : α ≃ Fin (Fintype.card α) := Fintype.equivFin α
+  let eb : β ≃ Fin (Fintype.card β) := Fintype.equivFin β
+  let ec : γ ≃ Fin (Fintype.card γ) := Fintype.equivFin γ
+  let ed : δ ≃ Fin (Fintype.card δ) := Fintype.equivFin δ
+  apply (Matrix.reindex ea ed).injective
+  have h := mat_mult_associative (Matrix.reindex ea eb A) (Matrix.reindex eb ec B)
+    (Matrix.reindex ec ed C)
+  simpa only [Matrix.reindex_apply, Matrix.submatrix_mul_equiv] using h
+
+private theorem identity_matrix_mul_fintype {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α]
+    (A : Matrix α β ℂ) : (1 : Matrix α α ℂ) * A = A := by
+  classical
+  let ea : α ≃ Fin (Fintype.card α) := Fintype.equivFin α
+  let eb : β ≃ Fin (Fintype.card β) := Fintype.equivFin β
+  apply (Matrix.reindex ea eb).injective
+  have h := identity_matrix_mul (Matrix.reindex ea eb A)
+  calc Matrix.reindex ea eb ((1 : Matrix α α ℂ) * A)
+      = Matrix.reindex ea ea (1 : Matrix α α ℂ) * Matrix.reindex ea eb A := by
+          exact (Matrix.submatrix_mul_equiv (1 : Matrix α α ℂ) A
+            ea.symm ea.symm eb.symm).symm
+    _ = (1 : Matrix (Fin (Fintype.card α)) (Fin (Fintype.card α)) ℂ) * Matrix.reindex ea eb A := by
+          rw [Matrix.reindex_apply, Matrix.submatrix_one_equiv]
+    _ = Matrix.reindex ea eb A := h
+
+private theorem rectangular_trace_cyclic {α β : Type*} [Fintype α] [Fintype β]
+    (hα : 1 ≤ Fintype.card α) (hβ : 1 ≤ Fintype.card β)
+    (X : Matrix α β ℂ) (Y : Matrix β α ℂ) :
+    tensorPowTrace hα (X * Y) = tensorPowTrace hβ (Y * X) :=
+  calc tensorPowTrace hα (X * Y)
+      = ∑ i, (X * Y) i i := rfl
+    _ = ∑ i, ∑ j, X i j * Y j i := by simp only [Matrix.mul_apply]
+    _ = ∑ i, ∑ j, Y j i * X i j :=
+        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
+          complex_numbers_form_a_field_mul_comm _ _
+    _ = ∑ j, ∑ i, Y j i * X i j := Finset.sum_comm
+    _ = ∑ j, (Y * X) j j := by simp only [Matrix.mul_apply]
+    _ = tensorPowTrace hβ (Y * X) := rfl
+
+omit [DecidableEq n] in
+private theorem matrix_sub_eq_zero_iff_fintype (A B : Matrix n (Fin 1) ℂ) : A - B = 0 ↔ A = B := by
+  let e : n ≃ Fin (Fintype.card n) := Fintype.equivFin n
+  constructor
+  · intro h
+    apply (Matrix.reindex e (Equiv.refl (Fin 1))).injective
+    apply (matrix_sub_eq_zero_iff (Matrix.reindex e (Equiv.refl (Fin 1)) A)
+      (Matrix.reindex e (Equiv.refl (Fin 1)) B)).1
+    ext i j
+    have hij := congrArg (fun C : Matrix n (Fin 1) ℂ => C (e.symm i) j) h
+    simpa [Matrix.sub_apply, Matrix.zero_apply, Matrix.reindex_apply,
+      Matrix.submatrix_apply] using hij
+  · intro h
+    subst B
+    apply (Matrix.reindex e (Equiv.refl (Fin 1))).injective
+    have h' := (matrix_sub_eq_zero_iff (Matrix.reindex e (Equiv.refl (Fin 1)) A)
+      (Matrix.reindex e (Equiv.refl (Fin 1)) A)).2 rfl
+    ext i j
+    simpa only [Matrix.reindex_apply, Matrix.sub_apply, Matrix.zero_apply,
+      Matrix.submatrix_apply] using congrArg (fun C : Matrix (Fin (Fintype.card n)) (Fin 1) ℂ => C i j) h'
+
+omit [DecidableEq n] in
+private theorem matrix_mul_columns_fintype {p : ℕ} (A : Matrix n n ℂ)
+    (b : Fin p → Matrix n (Fin 1) ℂ) :
+    A * Matrix.of (fun i l => b l i 0) = Matrix.of (fun i l => (A * b l) i 0) := by
+  let e : n ≃ Fin (Fintype.card n) := Fintype.equivFin n
+  apply (Matrix.reindex e (Equiv.refl (Fin p))).injective
+  have h := matrix_mul_columns (Matrix.reindex e e A) (fun l j => b l (e.symm j) 0)
+  have hP : Matrix.reindex e (Equiv.refl (Fin p)) (Matrix.of (fun i l => b l i 0))
+      = Matrix.of (fun j l => b l (e.symm j) 0) := by
+    ext j l
+    simp [Matrix.reindex_apply, Matrix.submatrix_apply]
+  calc Matrix.reindex e (Equiv.refl (Fin p)) (A * Matrix.of (fun i l => b l i 0))
+      = Matrix.reindex e e A * Matrix.reindex e (Equiv.refl (Fin p))
+          (Matrix.of (fun i l => b l i 0)) := by
+            exact (Matrix.submatrix_mul_equiv A (Matrix.of (fun i l => b l i 0))
+              e.symm e.symm (Equiv.refl (Fin p))).symm
+    _ = Matrix.reindex e e A * Matrix.of (fun j l => b l (e.symm j) 0) := by rw [hP]
+    _ = Matrix.of (fun i l => (Matrix.reindex e e A *ᵥ fun j => b l (e.symm j) 0) i) := h
+    _ = Matrix.reindex e (Equiv.refl (Fin p)) (Matrix.of (fun i l => (A * b l) i 0)) := by
+        ext i l
+        simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply,
+          Equiv.refl_symm, Equiv.refl_apply]
+        rw [Matrix.submatrix_mulVec_equiv]
+        simpa [Function.comp_def, Matrix.mulVec, Matrix.mul_apply, dotProduct]
+
 /-! 人手の数ベクトル `x ∈ ℂ^n` は、本文の主張の冒頭の約束（数ベクトルの和は `def_matrix_sum`、差は `def_matrix_difference`、
 零ベクトルは `def_zero_matrix` のもの）どおり、`n` 行 1 列の行列 `Matrix n (Fin 1) ℂ` で持つ。`Qx` は行列の積 `Q * x`。
 人手の `im Q := {Qx | x ∈ ℂ^n}`・`ker Q := {x | Qx = 0}`・`dim_ℂ`・基底・直和は、`SubspacesBasesAndDimension.lean` の
@@ -117,13 +208,13 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- **人手 `trace_of_idempotent` の準備**: `Q^2 = QQ`。人手の 4 行と 1 対 1 の `calc`
 （`def_matrix_power` の冪 `A^{m+1} := A^m A` は mathlib の `pow_succ`、`A^0 := I` は `pow_zero`。
-`identity_matrix_is_left_unit_of_mat_mult` は具体版 `identity_matrix_mul` の添字が `Fin m` に限るので、mathlib の `Matrix.one_mul`）。 -/
+`identity_matrix_is_left_unit_of_mat_mult` は添字を有限添字へ付け替えた具体版 `identity_matrix_mul` を使う）。 -/
 theorem idempotent_sq_eq_mul_self (Q : Matrix n n ℂ) : Q ^ 2 = Q * Q :=
   calc Q ^ 2
       = Q ^ 1 * Q := pow_succ Q 1                          -- `def_matrix_power` の `A^{m+1} := A^m A` を `m = 1` に
     _ = (Q ^ 0 * Q) * Q := by rw [pow_succ Q 0]            -- `def_matrix_power` の `A^{m+1} := A^m A` を `m = 0` に
     _ = (1 * Q) * Q := by rw [pow_zero]                    -- `def_matrix_power` の `A^0 := I`
-    _ = Q * Q := by rw [Matrix.one_mul]                    -- `identity_matrix_is_left_unit_of_mat_mult`
+    _ = Q * Q := by rw [identity_matrix_mul_fintype]       -- `identity_matrix_is_left_unit_of_mat_mult`
 
 /-- 人手の準備の結び: 仮定 `Q^2 = Q` から `QQ = Q`。 -/
 theorem idempotent_mul_self_of_sq (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) : Q * Q = Q :=
@@ -153,16 +244,16 @@ theorem idempotent_decomposition (Q : Matrix n n ℂ) (x : Matrix n (Fin 1) ℂ)
   (Matrix.ext (idempotent_decomposition_apply Q x)).symm
 
 omit [DecidableEq n] in
-/-- **人手 Step 1 の 2 本目の鎖**: `QQ = Q` なら `Q(x − Qx) = 0`（`x − Qx ∈ ker Q`）。人手の 4 行と 1 対 1 の `calc`。
-`mat_mult_vector_difference` は具体版 `mat_mult_vector_difference` を引く。`mat_mult_associative` の Lean の具体版は添字が
-`Fin m` に限るので、mathlib の `Matrix.mul_assoc` を使う。`matrix_difference_zero_iff_equal` の `⇐` は `sub_self`。 -/
+/-- **人手 Step 1 の 2 本目の鎖**: `QQ = Q` なら `Q(x − Qx) = 0`（`x − Qx ∈ ker Q`）。
+`n` の添字を `Fin (Fintype.card n)` に付け替えて、本文が引用する `mat_mult_associative` と
+`matrix_difference_zero_iff_equal` の具体版を使う。 -/
 theorem idempotent_sub_mem_ker (Q : Matrix n n ℂ) (hQQ : Q * Q = Q) (x : Matrix n (Fin 1) ℂ) :
     Q * (x - Q * x) = 0 :=
   calc Q * (x - Q * x)
       = Q * x - Q * (Q * x) := mat_mult_vector_difference _ _ _         -- `mat_mult_vector_difference`
-    _ = Q * x - (Q * Q) * x := by rw [Matrix.mul_assoc]                 -- `mat_mult_associative`
+    _ = Q * x - (Q * Q) * x := by rw [mat_mult_associative_fintype]    -- `mat_mult_associative`
     _ = Q * x - Q * x := by rw [hQQ]                                     -- 準備の `QQ = Q`
-    _ = 0 := sub_self _                                                  -- `matrix_difference_zero_iff_equal` の `⇐` を `A = B = Qx` に
+    _ = 0 := (matrix_sub_eq_zero_iff_fintype _ _).2 rfl                -- `matrix_difference_zero_iff_equal` の `⇐` を `A = B = Qx` に
 
 omit [DecidableEq n] in
 /-- **人手 Step 1 の 3 本目の鎖**: `y = Qx` かつ `Qy = 0` なら `y = 0`（`im Q ∩ ker Q = {0}`）。人手の 5 行と 1 対 1 の `calc`。 -/
@@ -171,7 +262,7 @@ theorem idempotent_range_inter_ker_eq_zero (Q : Matrix n n ℂ) (hQQ : Q * Q = Q
   calc y
       = Q * x := hx                                         -- `x` の取り方
     _ = (Q * Q) * x := by rw [hQQ]                          -- 準備の `QQ = Q`
-    _ = Q * (Q * x) := Matrix.mul_assoc _ _ _               -- `mat_mult_associative`
+    _ = Q * (Q * x) := mat_mult_associative_fintype Q Q x  -- `mat_mult_associative`
     _ = Q * y := by rw [← hx]                               -- `Qx = y`
     _ = 0 := hy                                             -- `y ∈ ker Q`
 
@@ -190,12 +281,12 @@ theorem isCompl_range_ker_of_idempotent (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
 
 omit [DecidableEq n] in
 /-- **人手 `trace_of_idempotent` の Step 2 の `Qv_j = v_j`**（`v_j ∈ im Q`）: `QQ = Q` かつ `v = Qx` なら `Qv = v`。
-人手の 4 行と 1 対 1 の `calc`（`mat_mult_associative` は上の `idempotent_sub_mem_ker` と同じく `Matrix.mul_assoc`）。 -/
+積の結合律には、添字を `Fin (Fintype.card n)` に付け替えた `mat_mult_associative` の具体版を使う。 -/
 theorem idempotent_mulVec_of_eq_mulVec (Q : Matrix n n ℂ) (hQQ : Q * Q = Q) (x v : Matrix n (Fin 1) ℂ)
     (hv : v = Q * x) : Q * v = v :=
   calc Q * v
       = Q * (Q * x) := by rw [hv]                           -- `v_j = Qx_j`
-    _ = (Q * Q) * x := (Matrix.mul_assoc _ _ _).symm        -- `mat_mult_associative`
+    _ = (Q * Q) * x := (mat_mult_associative_fintype Q Q x).symm -- `mat_mult_associative`
     _ = Q * x := by rw [hQQ]                                -- 準備の `QQ = Q`
     _ = v := hv.symm                                        -- `v_j = Qx_j`
 
@@ -248,8 +339,8 @@ def idempotentDiag (r s : ℕ) : Matrix (Fin (r + s)) (Fin (r + s)) ℂ :=
   fun k l => if k = l ∧ (k : ℕ) < r then 1 else 0
 
 /-- **人手 `trace_of_idempotent` の Step 2**: `P := [v_1 ⋯ v_n]`（`mat_columnwise` の列に並べた行列。`P_{il} := (v_l)_i`）について
-`QP = PD`。成分 `(i, l)` ごとに人手の 11 行と 1 対 1 の `calc`。`mat_columnwise` の具体版 `matrix_mul_columns` は添字が
-`Fin m` に限るので、列に並べた行列の成分の定め方と行列の積の定義そのもの（`rfl`）で読む。`k = l` の項を分ける段は
+`QP = PD`。成分 `(i, l)` ごとに人手の 11 行と 1 対 1 の `calc`。`mat_columnwise` の具体版 `matrix_mul_columns` は、
+`n` の添字を `Fin (Fintype.card n)` に付け替えて使う。`k = l` の項を分ける段は
 `Finset.add_sum_erase`（人手の「加法の結合律・交換律」）、`0_ℂ` の和を消す段は `Finset.sum_const_zero`（人手は根拠を書いていない）。 -/
 theorem idempotent_mul_columns_eq (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
     Q * Matrix.of (fun j l => idempotentAdaptedBasis Q l j 0)
@@ -293,24 +384,27 @@ theorem idempotent_mul_columns_eq (Q : Matrix n n ℂ) (hQ : Q ^ 2 = Q) :
         · rw [if_pos hl, hQv l hl]
         · rw [if_neg hl, hQv0 l hl, Matrix.zero_apply]                          -- `def_zero_matrix`
     _ = Matrix.of (fun i l => (Q * v l) i 0) i l := rfl                          -- `mat_columnwise` の、列に並べた行列の成分の定め方
-    _ = (Q * P) i l := rfl                                                       -- `mat_columnwise`
+    _ = (Q * P) i l := congrArg (fun C : Matrix n (Fin (r + s)) ℂ => C i l)
+        (matrix_mul_columns_fintype Q v).symm                                      -- `mat_columnwise`
 
 /-- **人手 `trace_basic_properties` (4)** を、行と列の添字の型が違う行列 `P : ι × n`、`P' : n × ι` へ当てる形:
 `P'P = I` なら `tr(P(AP')) = tr(A)`。人手 Step 3 の `P`（行が `ℂ^n` の添字 `n`、列が基底の添字 `Fin (r + s)` の長方行列。`idempotentAdaptedBasis` の注を見よ）と `P'` へ、`P → P'`・`P' → P` と入れ替えて当てる。
 トレースは **`def_trace`** の具体版 `tensorPowTrace` で、本文の前提 `n ∈ ℤ_{≥1}` を、`P(AP')` の添字 `ι` の個数について `hdι`、
 `A` の添字 `n` の個数について `hdn` に取る（本文では二つの行列の大きさがどちらも `n` である）。
-手順は `trace_similarity_invariant_tensorPow`（`ClaimTensorPowTraceSimilarityInvariant.lean`）の 5 行と同じで、(2) の巡回性だけは `P`・`P'` が行と列の添字の型の違う長方行列で、`trace_cyclic`（添字 `Fin n` の正方行列）を当てられないので
-mathlib の `Matrix.trace_mul_comm` を引く。`identity_matrix_is_left_unit_of_mat_mult` は添字が一般の型なので mathlib の `Matrix.one_mul`。 -/
+手順は `trace_similarity_invariant_tensorPow`（`ClaimTensorPowTraceSimilarityInvariant.lean`）の 5 行と同じ。
+巡回性は長方行列の成分について、本文の `trace_basic_properties` (2) と同じ有限和の順序交換と複素数の積の交換律から示す。
+積の結合律と左単位元は各添字を有限添字へ付け替えて `mat_mult_associative` と
+`identity_matrix_is_left_unit_of_mat_mult` の具体版を使う。 -/
 theorem trace_similarity_invariant_of_columns {ι : Type*} [Fintype ι]
     (hdι : 1 ≤ Fintype.card ι) (hdn : 1 ≤ Fintype.card n)
     (P : Matrix ι n ℂ) (P' : Matrix n ι ℂ) (A : Matrix n n ℂ) (h : P' * P = 1) :
     tensorPowTrace hdι (P * (A * P')) = tensorPowTrace hdn A :=
   calc tensorPowTrace hdι (P * (A * P'))
-      = tensorPowTrace hdι ((P * A) * P') := by rw [Matrix.mul_assoc]   -- `mat_mult_associative`
-    _ = tensorPowTrace hdn (P' * (P * A)) := Matrix.trace_mul_comm _ _  -- (2) を `A → PA`、`B → P'` に適用
-    _ = tensorPowTrace hdn ((P' * P) * A) := by rw [Matrix.mul_assoc]   -- `mat_mult_associative`
+      = tensorPowTrace hdι ((P * A) * P') := by rw [mat_mult_associative_fintype]   -- `mat_mult_associative`
+    _ = tensorPowTrace hdn (P' * (P * A)) := rectangular_trace_cyclic hdι hdn _ _ -- (2) の成分計算
+    _ = tensorPowTrace hdn ((P' * P) * A) := by rw [mat_mult_associative_fintype]   -- `mat_mult_associative`
     _ = tensorPowTrace hdn ((1 : Matrix n n ℂ) * A) := by rw [h]        -- `P'P = I`
-    _ = tensorPowTrace hdn A := by rw [Matrix.one_mul]                  -- `identity_matrix_is_left_unit_of_mat_mult`
+    _ = tensorPowTrace hdn A := by rw [identity_matrix_mul_fintype]     -- `identity_matrix_is_left_unit_of_mat_mult`
 
 omit [DecidableEq n] in
 /-- 本文にブロックの無い補助（Lean だけの段）: `P : n × ι`、`P' : ι × n` が `PP' = I` を満たし、`n` の個数が 1 以上なら、`ι` の個数も 1 以上。
@@ -353,7 +447,7 @@ theorem trace_of_idempotent (hd : 1 ≤ Fintype.card n) (Q : Matrix n n ℂ) (hQ
       = tensorPowTrace hdD (P' * (Q * P)) := (trace_similarity_invariant_of_columns hdD hd P' P Q hPP').symm
                                                             -- `trace_basic_properties` (4) を `P → P'`、`P' → P`、`A → Q` に。`PP' = I`
     _ = tensorPowTrace hdD (P' * (P * D)) := by rw [hQP]                 -- Step 2 の `QP = PD`
-    _ = tensorPowTrace hdD ((P' * P) * D) := by rw [Matrix.mul_assoc]    -- `mat_mult_associative`
+    _ = tensorPowTrace hdD ((P' * P) * D) := by rw [mat_mult_associative_fintype]    -- `mat_mult_associative`
     _ = tensorPowTrace hdD ((1 : Matrix (Fin (r + s)) (Fin (r + s)) ℂ) * D) := by rw [hP'P]   -- `P'P = I`
     _ = tensorPowTrace hdD D := by rw [identity_matrix_mul D]            -- `identity_matrix_is_left_unit_of_mat_mult`（`m → r + s`、`n → r + s`、`A → D`）
     _ = ∑ k, D k k := trace_eq_sum_diag hdD D               -- `def_trace`
