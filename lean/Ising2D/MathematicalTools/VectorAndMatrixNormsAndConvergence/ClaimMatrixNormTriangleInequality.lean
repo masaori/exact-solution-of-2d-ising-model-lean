@@ -12,7 +12,7 @@
 | `def_matrix_norm` の `‖A‖² = Σ_i Σ_j |a_{ij}|²`（`(√t)² = t`） | `matrix_norm_sq_eq_sum_sq`・`matrix_norm_eq_sqrt_sum_sq` |
 | Step 2 (1) `‖A‖ ≥ 0`、`‖A‖ = 0 ⟺ A = O` | `matrix_norm_nonneg_and_eq_zero_iff` |
 | Step 3 (2) `‖cA‖ = |c| ‖A‖` | `matrix_norm_smul` |
-| Step 4 有限列に対する Cauchy--Schwarz の不等式 | `real_finite_sum_cauchy_schwarz` |
+| Step 4 有限列に対する Cauchy--Schwarz の不等式 | `real_finite_sequence_cauchy_schwarz` の具体版 `real_finite_sum_cauchy_schwarz` |
 | Step 5 (3) `‖A + B‖ ≤ ‖A‖ + ‖B‖` | `matrix_norm_add_le` |
 | Step 6 (4) 極限の一意性 | `matrix_limit_unique` |
 | `def_matrix_norm` の数ベクトルのノルム `‖w‖ = √(Σ_i |w_i|²)`、`‖w‖² = Σ_i |w_i|²` | `vector_norm_eq_sqrt_sum_sq`・`vector_norm_sq_eq_sum_sq` |
@@ -31,6 +31,7 @@
 必要十分版は置かない。主張はこのノルムの式についての評価で、取り払える構造は無い。
 -/
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixNorm
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimRealFiniteSequenceCauchySchwarz
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
@@ -56,42 +57,6 @@ theorem nonneg_real_le_iff_sq_le {u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) : u �
         _ < u * u := mul_lt_mul_of_pos_right hvu hu0        -- `u > v`、`u > 0`
         _ = u ^ 2 := (sq u).symm                            -- 平方の定義
     exact absurd h (not_le.2 hlt2)                          -- 対偶
-
-/-- 人手 `matrix_norm_triangle_inequality` の Step 4: 有限列に対する Cauchy--Schwarz の不等式
-`(Σ_k u_k v_k)² ≤ (Σ_k u_k²)(Σ_k v_k²)`。 -/
-theorem real_finite_sum_cauchy_schwarz {α : Type*} (s : Finset α) (u v : α → ℝ) :
-    (∑ k ∈ s, u k * v k) ^ 2 ≤ (∑ k ∈ s, u k ^ 2) * (∑ k ∈ s, v k ^ 2) := by
-  have hQ0 : 0 ≤ ∑ k ∈ s, v k ^ 2 := Finset.sum_nonneg fun k _ => sq_nonneg _
-  rcases hQ0.eq_or_lt with hQ | hQ
-  · -- `Q = 0`: 非負数の有限和が `0` なので各 `v_k² = 0`、すなわち `v_k = 0`、よって `R = 0`
-    have hv : ∀ k ∈ s, v k = 0 := fun k hk =>
-      pow_eq_zero_iff (two_ne_zero) |>.1
-        ((Finset.sum_eq_zero_iff_of_nonneg (fun k _ => sq_nonneg (v k))).1 hQ.symm k hk)
-    have hR : ∑ k ∈ s, u k * v k = 0 := Finset.sum_eq_zero fun k hk => by rw [hv k hk, mul_zero]
-    rw [hR, ← hQ]
-    norm_num
-  · -- `Q > 0`
-    set P := ∑ k ∈ s, u k ^ 2
-    set Q := ∑ k ∈ s, v k ^ 2
-    set R := ∑ k ∈ s, u k * v k
-    have hquad : ∀ t : ℝ, 0 ≤ P - 2 * t * R + t ^ 2 * Q := fun t =>
-      calc (0 : ℝ)
-          ≤ ∑ k ∈ s, (u k - t * v k) ^ 2 := Finset.sum_nonneg fun k _ => sq_nonneg _
-                                                           -- 実数の平方は非負、非負数の有限和は非負
-        _ = ∑ k ∈ s, (u k ^ 2 - 2 * t * (u k * v k) + t ^ 2 * v k ^ 2) :=
-            Finset.sum_congr rfl fun k _ => by ring        -- 分配律
-        _ = P - 2 * t * R + t ^ 2 * Q := by                 -- `P, Q, R` の置き方と有限和の分解
-            rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
-    have hQne : Q ≠ 0 := hQ.ne'
-    have h1 : 0 ≤ P - R ^ 2 / Q :=
-      calc (0 : ℝ)
-          ≤ P - 2 * (R / Q) * R + (R / Q) ^ 2 * Q := hquad (R / Q)  -- `t = R/Q` を代入
-        _ = P - 2 * (R ^ 2 / Q) + R ^ 2 / Q := by field_simp      -- `Q > 0` による約分
-        _ = P - R ^ 2 / Q := by ring                              -- 同類項をまとめる
-    calc R ^ 2
-        = R ^ 2 / Q * Q := by field_simp                    -- `Q > 0` と `ℝ` の四則
-      _ ≤ P * Q := mul_le_mul_of_nonneg_right (by linarith) hQ.le
-                                                           -- `R²/Q ≤ P` と、正の数 `Q` を掛けても順序が保たれる
 
 variable {𝕂 : Type*} [RCLike 𝕂] {n : Type*} [Fintype n]
 

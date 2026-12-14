@@ -31,12 +31,12 @@
 * 添字は一般の有限型 `ι` で、人手の `{1,…,n}` に当たる。`mat_mult`・`def_identity_matrix`・`def_matrix_scalar_multiple` の
   Lean の具体版は添字が `Fin n` か `Conf M` に限るので、添字 `ι` の行列では定義そのもの（`Matrix.mul_apply`・`Matrix.one_apply`・
   `Matrix.smul_apply`）で開く。`def_kronecker_delta` の値は `if` の `if_neg`・`if_pos` である。
-  `finite_sum_of_matrices_entrywise` は Lean の具体版が無く、mathlib の `Matrix.sum_apply` を引く。
+  `finite_sum_of_matrices_entrywise` は同じ帰納法を有限添字型で述べた具体版を引く。
 * 行列の冪 `D^0 := I`・`D^{p+1} := D^p D`（`def_matrix_power`）は、具体版 `matrix_conf_pow_zero_and_succ` の添字が `Conf M` に
   限るので、mathlib の `pow_zero`・`pow_succ` で開く。数の冪 `d_k^0 := 1`・`d_k^{p+1} := d_k^p d_k` も `pow_zero`・`pow_succ` である。部分和の係数は、本文の実数 `1/p!` の ℂ への包含（`inclusion_rr_to_cc`）を、Lean では `(p! : ℂ)⁻¹` と読み替えて置く
   （`Representation.lean` の `matExp_hasSum` の係数と同じ形。両者が等しいことはここでは示していない）。
 * `complex_minus_zero_is_self` は具体版 `complex_minus_zero_is_self` を引く。`exp_converges` (1b) は具体版 `exp_converges` を引く。
-  `abs_basic_properties` は Lean の具体版が無く、`|0| = 0` は `norm_zero` から得る。極限の一意性 `scalar_limit_is_unique` は、その `K = ℂ` の具体版
+  `|0| = 0` は `abs_basic_properties_eq_zero_iff` から得る。極限の一意性 `scalar_limit_is_unique` は、その `K = ℂ` の具体版
   `complex_scalar_limit_is_unique` を引く。
   `scalar_exp_is_limit_of_partial_sums` は具体版 `CheckFermiSetup.complex_exp_partial_sum_tendsto`
   （`MathematicalTools/MatrixExponentialAndCommutators/ClaimScalarExpIsLimitOfPartialSums.lean`）を引く。
@@ -49,6 +49,9 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpI
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConverges
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimScalarLimitIsUnique
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMinusZeroIsSelf
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Topology.Instances.Matrix
@@ -120,21 +123,28 @@ theorem matrixExp_diagonal_apply (d : ι → ℂ) (k l : ι) :
     calc S N i i
         = (∑ p ∈ Finset.range (N + 1), ((p.factorial : ℂ))⁻¹ • D ^ p) i i := rfl   -- `S_N` の定義
       _ = ∑ p ∈ Finset.range (N + 1), (((p.factorial : ℂ))⁻¹ • D ^ p) i i := by
-          rw [Matrix.sum_apply]                                              -- `finite_sum_of_matrices_entrywise`
+          simpa only [Finset.sum_range] using
+            (finite_sum_of_matrices_entrywise N
+              (fun p : Fin (N + 1) => ((p.val.factorial : ℂ))⁻¹ • D ^ p.val) i i)
       _ = ∑ p ∈ Finset.range (N + 1), ((p.factorial : ℂ))⁻¹ * (D ^ p) i i := by
           simp only [Matrix.smul_apply, smul_eq_mul]     -- `def_matrix_scalar_multiple` を各項へ同時に
       _ = ∑ p ∈ Finset.range (N + 1), ((p.factorial : ℂ))⁻¹ * d i ^ p := by
           refine Finset.sum_congr rfl fun p _ => ?_
           rw [(hpow p).2 i]                              -- 上の対角行列の冪を各項へ
       _ = ∑ p ∈ Finset.range (N + 1), d i ^ p / (p.factorial : ℂ) := by
-          simp only [inv_mul_eq_div]                     -- `(1/p!) d_k^p = d_k^p/p!` を各項へ（本文は四則の書き換えとして省いている）
+          refine Finset.sum_congr rfl fun p _ => ?_
+          calc ((p.factorial : ℂ))⁻¹ * d i ^ p
+              = d i ^ p * ((p.factorial : ℂ))⁻¹ := complex_numbers_form_a_field_mul_comm _ _
+            _ = d i ^ p / (p.factorial : ℂ) := (div_eq_mul_inv ..).symm
   -- 中間目標: 指数級数の部分和の成分（`k ≠ l`）
   have hS_ne : ∀ (N : ℕ) (i j : ι), i ≠ j → S N i j = 0 := by
     intro N i j hij
     calc S N i j
         = (∑ p ∈ Finset.range (N + 1), ((p.factorial : ℂ))⁻¹ • D ^ p) i j := rfl   -- `S_N` の定義
       _ = ∑ p ∈ Finset.range (N + 1), (((p.factorial : ℂ))⁻¹ • D ^ p) i j := by
-          rw [Matrix.sum_apply]                                              -- `finite_sum_of_matrices_entrywise`
+          simpa only [Finset.sum_range] using
+            (finite_sum_of_matrices_entrywise N
+              (fun p : Fin (N + 1) => ((p.val.factorial : ℂ))⁻¹ • D ^ p.val) i j)
       _ = ∑ p ∈ Finset.range (N + 1), ((p.factorial : ℂ))⁻¹ * (D ^ p) i j := by
           simp only [Matrix.smul_apply, smul_eq_mul]     -- `def_matrix_scalar_multiple` を各項へ同時に
       _ = ∑ p ∈ Finset.range (N + 1), ((p.factorial : ℂ))⁻¹ * 0 := by
@@ -163,7 +173,7 @@ theorem matrixExp_diagonal_apply (d : ι → ℂ) (k l : ι) :
       calc ‖S N k l - 0‖
           = ‖(0 : ℂ) - 0‖ := by rw [hS_ne N k l hkl]    -- 上の部分和の成分 `(S_N)_{kl} = 0`
         _ = ‖(0 : ℂ)‖ := by rw [complex_minus_zero_is_self]  -- `complex_minus_zero_is_self`（`z → 0_ℂ`）
-        _ = 0 := norm_zero                               -- `abs_basic_properties` (3)
+        _ = 0 := (abs_basic_properties_eq_zero_iff 0).mpr rfl -- `abs_basic_properties` (3)
     -- 各項が 0 の実数列なので `|(S_N)_{kl} − 0| → 0`。これが `def_matrix_norm` の `ℂ` の列の収束 `(S_N)_{kl} → 0` である
     have hs_ne : Tendsto (fun N => S N k l) atTop (𝓝 0) := by
       rw [tendsto_iff_norm_sub_tendsto_zero]

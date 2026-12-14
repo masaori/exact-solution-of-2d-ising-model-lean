@@ -8015,6 +8015,7 @@ u^2&=u\cdot u &&(\because\ \text{平方の定義})\\
     kind: "claim",
     title: { text: "有限列に対する Cauchy--Schwarz の不等式" },
     labels: ["real_finite_sequence_cauchy_schwarz"],
+    lean: ["Ising2D.real_finite_sum_cauchy_schwarz"],
     statement: [
       paragraph([
         math(String.raw`m\in\mathbb{Z}_{\ge 1}`),
@@ -8105,7 +8106,7 @@ R^2
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
     title: { text: "ノルムの基本性質（非退化性・斉次性・三角不等式）" },
     labels: ["matrix_norm_triangle_inequality"],
-    lean: ["Ising2D.matrix_norm_add_le", "Ising2D.matrix_norm_nonneg_and_eq_zero_iff", "Ising2D.matrix_norm_smul", "Ising2D.matrix_limit_unique", "Ising2D.nonneg_real_le_iff_sq_le", "Ising2D.real_finite_sum_cauchy_schwarz", "Ising2D.vector_norm_nonneg_and_eq_zero_iff", "Ising2D.vector_norm_smul", "Ising2D.vector_norm_add_le"],
+    lean: ["Ising2D.matrix_norm_add_le", "Ising2D.matrix_norm_nonneg_and_eq_zero_iff", "Ising2D.matrix_norm_smul", "Ising2D.matrix_limit_unique", "Ising2D.nonneg_real_le_iff_sq_le", "Ising2D.vector_norm_nonneg_and_eq_zero_iff", "Ising2D.vector_norm_smul", "Ising2D.vector_norm_add_le"],
     statement: [
       paragraph([
         ref("def_matrix_norm"),

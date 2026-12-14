@@ -4,7 +4,7 @@
 # 鎖: |0_K|・|1_K| の準備（K = ℂ の |0_C| は 1 行、|1_C| は 3 行）→ (i,j) ≠ (k,l) の |E_ij|^2 の 4 行 → (k,l) の 3 行
 # → i ≠ k の行ごとの和の 2 行 → i = k の行の和の 3 行 → ノルムの 5 行。
 # 和は def_finite_sum_of_real_numbers のとおり左から順に足す。
-load("../../_shared/operators.sage")
+load("../../../_shared/operators.sage")
 rep = CheckReport("exp_converges: Step 4 の行列単位のノルムの鎖")
 
 

@@ -1311,7 +1311,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 |---|---|---|---|---|
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 未着手 | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
 | 一対一 | 本文の 12/13 の変更に具体版を合わせる: 複素数の exp の四つの主張 | 未着手 | なし | `exp_of_i_pi_is_minus_one`・`exp_of_i_two_pi_integer_is_one`・`complex_exp_of_natural_number_multiple_is_power`・`finite_geometric_sum_in_cc` の具体版を、本文と同じく Euler の公式と指数法則から導く形で置く。主に `MathematicalTools/MatrixExponentialAndCommutators` と `RealSquareRootExponentialAndHyperbolicFunctions`。これらを引く章の具体版の付け替えは、その章の行で行う |
-| 一対一 | 数学的道具立ての章の一対一（計算公式・線型空間の一般論・行列の指数関数など。約 160 行） | 未着手 | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` の残りのフォルダ |
+| 一対一 | 数学的道具立ての章の一対一（計算公式・線型空間の一般論・行列の指数関数など。約 160 行） | 進行中（指数級数の収束と対角行列の指数を具体版へ接続） | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` の残りのフォルダ |
 | 一対一 | 分配関数の転送行列記号の一対一 | 進行中（全スピン反転行列の二乗の一行を接続） | なし | V₂ の表示と、クロネッカー積の積の引用を本文へ合わせる |
 | 一対一 | 分配関数の射影と Jordan–Wigner の残りの一対一 | 進行中（可換性と平方根の六行を接続） | なし | `ProjectionAndJordanWigner/` に残る本文との対応をファイルごとに直す |
 | 一対一 | 分配関数の転送行列表示の残りの一対一 | 進行中（二行二列の転送行列の九行を接続） | なし | `TransferMatrixRepresentation/` に残る本文との対応をファイルごとに直す |

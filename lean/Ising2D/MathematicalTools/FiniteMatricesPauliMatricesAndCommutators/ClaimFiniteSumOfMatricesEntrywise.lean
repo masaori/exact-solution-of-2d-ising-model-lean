@@ -10,8 +10,8 @@
   `finite_sum_of_matrices_entrywise` の 2 つの節の `calc` と 1 対 1 である。
 * 行列の有限和 `def_finite_sum_of_matrices` と複素数の有限和 `def_finite_sum_of_complex_numbers` の 2 つの式は、
   `Fin` の上の `Finset.sum` の `Fin.sum_univ_one`（`Σ_{j=1}^{1} := 1 項目`）と `Fin.sum_univ_castSucc`（`Σ_{j=1}^{r+1} := (Σ_{j=1}^{r}) + (r+1) 項目`）
-  で引く（`numberedMatrix_finite_sum` と同じ読み方）。`def_matrix_sum` は `matrix_sum_apply`。
-* 人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は `ℕ` で `0` も許す（成分が無いだけで、主張はそのまま成り立つ）。
+  で引く（`numberedMatrix_finite_sum` と同じ読み方）。`def_matrix_sum` は `Matrix.add_apply` で成分の定義を開く。
+* 人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は任意の有限添字型を許す（成分が無い場合も主張はそのまま成り立つ）。
 
 必要十分版は置かない。有限和と和の定義を開いて帰納法を回すだけで、取り除ける構造が無い。
 -/
@@ -23,8 +23,9 @@ namespace Ising2D
 open Matrix
 
 /-- **`finite_sum_of_matrices_entrywise`**: `(Σ_{j=1}^{r+1} X_j)_{ik} = Σ_{j=1}^{r+1} (X_j)_{ik}`（人手の `r` は Lean の `r + 1`）。 -/
-theorem finite_sum_of_matrices_entrywise {m n : ℕ} :
-    ∀ (r : ℕ) (X : Fin (r + 1) → Matrix (Fin m) (Fin n) ℂ) (i : Fin m) (k : Fin n),
+theorem finite_sum_of_matrices_entrywise {m n : Type*} [Fintype m] [Fintype n]
+    [DecidableEq m] [DecidableEq n] :
+    ∀ (r : ℕ) (X : Fin (r + 1) → Matrix m n ℂ) (i : m) (k : n),
       (∑ j, X j) i k = ∑ j, X j i k
   | 0, X, i, k =>
     calc (∑ j, X j) i k
@@ -36,7 +37,7 @@ theorem finite_sum_of_matrices_entrywise {m n : ℕ} :
         = ((∑ j : Fin (r + 1), X (Fin.castSucc j)) + X (Fin.last (r + 1))) i k := by
           rw [Fin.sum_univ_castSucc]                          -- `def_finite_sum_of_matrices`
       _ = (∑ j : Fin (r + 1), X (Fin.castSucc j)) i k + X (Fin.last (r + 1)) i k :=
-          matrix_sum_apply _ _ _ _                            -- `def_matrix_sum`
+          Matrix.add_apply _ _ _ _                            -- `def_matrix_sum`
       _ = (∑ j : Fin (r + 1), X (Fin.castSucc j) i k) + X (Fin.last (r + 1)) i k := by
           rw [finite_sum_of_matrices_entrywise r (fun j => X (Fin.castSucc j)) i k]
                                                               -- 帰納法の仮定

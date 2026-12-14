@@ -26,17 +26,19 @@
 - 人手の `Φ` の `K`-線型性は、和を保つことと定数倍を保つことの 2 つの仮定で置く（線型写像の一般論の型を使わない）。
   `Φ^0 := id`、`Φ^{m+1} := Φ ∘ Φ^m` は Lean の `Φ^[m]`（`Function.iterate_succ'`）である。
 - 行列単位 `E^{(k,l)}` は Lean の `Matrix.single k l 1`（成分は `(i,j) = (k,l)` なら `1`、それ以外 `0`。`Matrix.single_apply`）。
-- 人手の Step 4 の後半の `‖E^{(k,l)}‖ = 1` は、Step 5〜8 のどこも使わないので Lean には置かない。
+- 行列単位のノルム `‖E^{(k,l)}‖ = 1` の計算は、Step 5〜8 で使わないため参照用ノートに置く。
 - 人手の `T(Y) := Σ_{m=0}^{∞}(1/m!)Φ^m(Y)` は、Step 7 の絶対収束から得る和 `∑'`（`linMapExpSum`）で、部分和の極限であることを
   Step 7 で示す。`E(c_Φ)` は `real_exp_series_converges` の `realExpSeriesSum`。
 - 有限列に対する Cauchy--Schwarz の不等式（`matrix_norm_triangle_inequality` の Step 4）は mathlib の
-  `Finset.sum_mul_sq_le_sq_mul_sq`、二重和の 1 重の和への並べ替え（人手の全単射 `σ`）は添字の組 `n × n` の上の和
+  `real_finite_sum_cauchy_schwarz`、二重和の 1 重の和への並べ替え（人手の全単射 `σ`）は添字の組 `n × n` の上の和
   （`Fintype.sum_prod_type'`）である。三角不等式・スカラー倍のノルム・極限の一意性（`matrix_norm_triangle_inequality` (2)(3)(4)）は
-  `norm_sum_le`・`norm_smul`・`tendsto_nhds_unique`、`matrix_completeness` (2) は具体版 `matrix_completeness` である。
+  `norm_sum_le`・`norm_smul`・`matrix_limit_unique`、`matrix_completeness` (2) は具体版 `matrix_completeness` である。
 -/
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpSeriesConverges
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormVectorBound
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
 
 namespace Ising2D
 
@@ -77,8 +79,8 @@ theorem exp_converges_entry_norm_le (B : Matrix n n 𝕂) (i j : n) : ‖B i j�
           Finset.single_le_sum (f := fun k => ∑ l, ‖B k l‖ ^ 2)
             (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ i)
       _ = ‖B‖ ^ 2 := hdef.symm                        -- ノルムの定義と `(√a)² = a`
-  -- `matrix_norm_triangle_inequality` の Step 0（非負実数の平方の単調性）
-  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 hsq
+  -- `nonnegative_real_order_from_squares` を平方の評価へ適用する
+  exact nonnegative_real_order_from_squares (norm_nonneg _) (norm_nonneg _) hsq
 
 /-- 人手 `exp_converges` Step 2 の (1b)。`S` は部分和 `S_N` の極限（`matrix_exp_series_converges` (1) が与える `S`）として仮定に置く:
 `(S_N)_{ij} → S_{ij}`（すなわち `|(S_N)_{ij} − S_{ij}| → 0`）。 -/
@@ -153,13 +155,13 @@ theorem exp_converges_linear_map_bound (Φ : Matrix n n 𝕂 → Matrix n n 𝕂
   have hCS : (∑ p : n × n, u p * w p) ^ 2 ≤ (expConvergesConstant Φ * ‖Y‖) ^ 2 :=
     calc (∑ p : n × n, u p * w p) ^ 2
         ≤ (∑ p : n × n, u p ^ 2) * (∑ p : n × n, w p ^ 2) :=
-          Finset.sum_mul_sq_le_sq_mul_sq _ _ _          -- 有限列に対する Cauchy--Schwarz の不等式
+          real_finite_sum_cauchy_schwarz _ _ _          -- 有限列に対する Cauchy--Schwarz の不等式
       _ = ‖Y‖ ^ 2 * expConvergesConstant Φ ^ 2 := by rw [hYsq, hcsq]  -- `(√a)² = a` を両方の和に用いる
       _ = (expConvergesConstant Φ * ‖Y‖) ^ 2 := by ring  -- 非負実数の積の平方
   -- `matrix_norm_triangle_inequality` の Step 0
   have hle : ∑ p : n × n, u p * w p ≤ expConvergesConstant Φ * ‖Y‖ :=
-    (pow_le_pow_iff_left₀ (Finset.sum_nonneg fun p _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
-      (mul_nonneg hc0 (norm_nonneg _)) two_ne_zero).1 hCS
+    (nonneg_real_le_iff_sq_le (Finset.sum_nonneg fun p _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))
+      (mul_nonneg hc0 (norm_nonneg _))).2 hCS
   calc ‖Φ Y‖
       = ‖∑ k : n, ∑ l : n, Y k l • Φ (Matrix.single k l (1 : 𝕂))‖ := by rw [← hexpand]  -- 直前の等式
     _ ≤ ∑ k : n, ∑ l : n, ‖Y k l • Φ (Matrix.single k l (1 : 𝕂))‖ :=
@@ -253,7 +255,9 @@ theorem exp_converges_linear_map_series_add (Φ : Matrix n n 𝕂 → Matrix n n
       _ ≤ ‖linMapExpPartialSum Φ Y N - linMapExpSum Φ Y‖ + ‖linMapExpPartialSum Φ Z N - linMapExpSum Φ Z‖ :=
           norm_add_le _ _                                 -- 三角不等式
   -- 極限の一意性（`matrix_norm_triangle_inequality` (4)）
-  exact tendsto_nhds_unique (exp_converges_linear_map_series_tendsto Φ hadd hsmul (Y + Z)) hlim
+  exact matrix_limit_unique _ _ _
+    (tendsto_iff_norm_sub_tendsto_zero.1 (exp_converges_linear_map_series_tendsto Φ hadd hsmul (Y + Z)))
+    (tendsto_iff_norm_sub_tendsto_zero.1 hlim)
 
 /-- 人手 `exp_converges` Step 8 の (2d) の後半: `T(cY) = c T(Y)`。 -/
 theorem exp_converges_linear_map_series_smul (Φ : Matrix n n 𝕂 → Matrix n n 𝕂)
@@ -272,7 +276,9 @@ theorem exp_converges_linear_map_series_smul (Φ : Matrix n n 𝕂 → Matrix n 
         = ‖c • (linMapExpPartialSum Φ Y N - linMapExpSum Φ Y)‖ := by rw [hTN, smul_sub]  -- `T_N` の線型性
       _ = ‖c‖ * ‖linMapExpPartialSum Φ Y N - linMapExpSum Φ Y‖ := norm_smul _ _  -- スカラー倍のノルム
   -- 極限の一意性
-  exact tendsto_nhds_unique (exp_converges_linear_map_series_tendsto Φ hadd hsmul (c • Y)) hlim
+  exact matrix_limit_unique _ _ _
+    (tendsto_iff_norm_sub_tendsto_zero.1 (exp_converges_linear_map_series_tendsto Φ hadd hsmul (c • Y)))
+    (tendsto_iff_norm_sub_tendsto_zero.1 hlim)
 
 /-- **`exp_converges`**（`K = ℝ` または `ℂ`、添字の有限集合 `n`）。`S_N := Σ_{m=0}^{N}(1/m!)A^m`、`S := exp(A)` とする。
 - `S_N → S`（主張の `S` の存在。`matrix_exp_series_converges` (1)）。

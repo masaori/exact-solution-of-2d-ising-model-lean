@@ -8196,6 +8196,7 @@ u^2&=u\cdot u &&(\because\ \text{definition of the square})\\
     kind: "claim",
     title: { text: "The Cauchy--Schwarz inequality for finite sequences" },
     labels: ["real_finite_sequence_cauchy_schwarz"],
+    lean: ["Ising2D.real_finite_sum_cauchy_schwarz"],
     statement: [
       paragraph([
         "For ",
@@ -8288,7 +8289,7 @@ R^2
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 3 },
     title: { text: "Basic properties of the norm (nondegeneracy, homogeneity, triangle inequality)" },
     labels: ["matrix_norm_triangle_inequality"],
-    lean: ["Ising2D.matrix_norm_add_le", "Ising2D.matrix_norm_nonneg_and_eq_zero_iff", "Ising2D.matrix_norm_smul", "Ising2D.matrix_limit_unique", "Ising2D.nonneg_real_le_iff_sq_le", "Ising2D.real_finite_sum_cauchy_schwarz", "Ising2D.vector_norm_nonneg_and_eq_zero_iff", "Ising2D.vector_norm_smul", "Ising2D.vector_norm_add_le"],
+    lean: ["Ising2D.matrix_norm_add_le", "Ising2D.matrix_norm_nonneg_and_eq_zero_iff", "Ising2D.matrix_norm_smul", "Ising2D.matrix_limit_unique", "Ising2D.nonneg_real_le_iff_sq_le", "Ising2D.vector_norm_nonneg_and_eq_zero_iff", "Ising2D.vector_norm_smul", "Ising2D.vector_norm_add_le"],
     statement: [
       paragraph([
         "For the norm of ",

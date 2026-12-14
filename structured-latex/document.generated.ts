@@ -61,6 +61,7 @@ import notes_critical_point_physical_specific_heat_not_adopted from './notes/cri
 import notes_eigenvalue_problem_full_spectrum_of_transfer_matrix_remarks from './notes/eigenvalue_problem_full_spectrum_of_transfer_matrix_remarks.ts'
 import notes_eigenvalue_problem_minus_sector_diagonalization_remarks from './notes/eigenvalue_problem_minus_sector_diagonalization_remarks.ts'
 import notes_eigenvalue_problem_minus_sector_selection_rule_remarks from './notes/eigenvalue_problem_minus_sector_selection_rule_remarks.ts'
+import notes_exp_matrix_unit_norm_unused from './notes/exp_matrix_unit_norm_unused.ts'
 import notes_integer_momentum_route_not_adopted from './notes/integer_momentum_route_not_adopted.ts'
 import notes_minus_sector_not_adopted from './notes/minus_sector_not_adopted.ts'
 import notes_non_ground_citation_sentences from './notes/non_ground_citation_sentences.ts'
@@ -118,6 +119,7 @@ export type AllNotes = [
   ...typeof notes_eigenvalue_problem_full_spectrum_of_transfer_matrix_remarks,
   ...typeof notes_eigenvalue_problem_minus_sector_diagonalization_remarks,
   ...typeof notes_eigenvalue_problem_minus_sector_selection_rule_remarks,
+  ...typeof notes_exp_matrix_unit_norm_unused,
   ...typeof notes_integer_momentum_route_not_adopted,
   ...typeof notes_minus_sector_not_adopted,
   ...typeof notes_non_ground_citation_sentences,
