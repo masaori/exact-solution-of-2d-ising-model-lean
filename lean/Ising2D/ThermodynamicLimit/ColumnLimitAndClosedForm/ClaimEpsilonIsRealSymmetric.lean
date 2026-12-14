@@ -10,8 +10,8 @@
 
 | 人手証明 | 本ファイル |
 | --- | --- |
-| 成分の実性: `ε = σ^x⊠⋯⊠σ^x`（`epsilon_square_and_eigenvalues` の証明の表示）、`pauli_x_has_real_entries`、`kronecker_of_real_entry_matrices_has_real_entries`（`A_k → σ^x`） | `epsilon_hasRealEntries`（`epsilon_square_and_eigenvalues_kronecker_form` → `siteProd_hasRealEntries` → `pauliX_hasRealEntries`） |
-| `ε^⊤ = (σ^x⊠⋯⊠σ^x)^⊤ = (σ^x)^⊤⊠⋯⊠(σ^x)^⊤ = σ^x⊠⋯⊠σ^x = ε` | `epsilon_transpose`（`epsilon_square_and_eigenvalues_kronecker_form` → `siteProd_transpose`（`kronecker_transpose`）→ `pauliX_transpose`（`transpose_of_pauli_x` を各因子へ）） |
+| 成分の実性: `ε = σ^x⊠⋯⊠σ^x`（`global_spin_flip_kronecker_form`）、`pauli_x_has_real_entries`、`kronecker_of_real_entry_matrices_has_real_entries`（`A_k → σ^x`） | `epsilon_hasRealEntries`（`global_spin_flip_kronecker_form` → `siteProd_hasRealEntries` → `pauliX_hasRealEntries`） |
+| `ε^⊤ = (σ^x⊠⋯⊠σ^x)^⊤ = (σ^x)^⊤⊠⋯⊠(σ^x)^⊤ = σ^x⊠⋯⊠σ^x = ε` | `epsilon_transpose`（`global_spin_flip_kronecker_form` → `siteProd_transpose`（`kronecker_transpose`）→ `pauliX_transpose`（`transpose_of_pauli_x` を各因子へ）） |
 | 主張 | `epsilon_is_real_symmetric`（人手の `M_col` は Lean の `n + 1`） |
 
 ## 実行列としての `ε`（`epsilonR`）を置く理由
@@ -47,7 +47,7 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerOfRealEntryMatricesHasRealEntries
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimPauliMatricesHaveRealEntries
-import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonSquareAndEigenvaluesKroneckerForm
+import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
 
 set_option linter.unusedSectionVars false
 
@@ -214,19 +214,19 @@ theorem epsilon_mulVec_basisVec (I : Conf M) :
 theorem epsilon_transpose (n : ℕ) : (epsilon (n + 1))ᵀ = epsilon (n + 1) :=
   calc (epsilon (n + 1))ᵀ
       = (siteProd (n + 1) (fun _ => pauliX))ᵀ := by
-        rw [epsilon_square_and_eigenvalues_kronecker_form n]  -- `epsilon_square_and_eigenvalues` の証明で得た表示
+        rw [global_spin_flip_kronecker_form n]  -- `global_spin_flip_kronecker_form`
     _ = siteProd (n + 1) (fun _ => pauliXᵀ) := siteProd_transpose _
                                                               -- `kronecker_transpose`
     _ = siteProd (n + 1) (fun _ => pauliX) := by
         simp only [pauliX_transpose]                          -- `transpose_of_pauli_x` を各因子へ同時に
-    _ = epsilon (n + 1) := (epsilon_square_and_eigenvalues_kronecker_form n).symm
-                                                              -- `epsilon_square_and_eigenvalues` の証明で得た表示
+    _ = epsilon (n + 1) := (global_spin_flip_kronecker_form n).symm
+                                                              -- `global_spin_flip_kronecker_form`
 
 /-- **人手証明の成分の実性**: `ε = σ^x⊠⋯⊠σ^x`（`M_col = n + 1` 個の因子）の因子 `σ^x` の成分はすべて実数なので、
 `kronecker_of_real_entry_matrices_has_real_entries`（`A_k → σ^x`）より `ε` の成分はすべて実数。 -/
 theorem epsilon_hasRealEntries (n : ℕ) :
     MatrixHasRealEntries (card_conf_is_at_least_one (n + 1)) (card_conf_is_at_least_one (n + 1)) (epsilon (n + 1)) := by
-  rw [epsilon_square_and_eigenvalues_kronecker_form n]  -- `epsilon_square_and_eigenvalues` の証明で得た表示
+  rw [global_spin_flip_kronecker_form n]  -- `global_spin_flip_kronecker_form`
   exact siteProd_hasRealEntries _ (card_conf_is_at_least_one (n + 1)) fun _ => pauliX_hasRealEntries
                                                         -- `kronecker_of_real_entry_matrices_has_real_entries`（`M → M_col`, `A_k → σ^x`）と `pauli_x_has_real_entries`
 
