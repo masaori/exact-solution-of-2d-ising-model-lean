@@ -25,6 +25,8 @@
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimGammaContinuous
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRiemannSumToIntegral
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimRealLogOfProduct
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 
 namespace Ising2D
 
@@ -65,7 +67,7 @@ theorem log_LambdaM (P : IsingParam) (δ : ℝ) (M : ℕ) :
     -- 第 2 行（∵ 積の対数 `log(ab) = log a + log b`。`a > 0`（`hA` と冪の正値性）、`b > 0`（`exp` の正値性））
     _ = Real.log ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2))
           + Real.log (Real.exp (1 / 2 * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ))) :=
-        Real.log_mul (Real.rpow_pos_of_pos hA _).ne' (Real.exp_pos _).ne'
+        (real_log_of_product (Real.rpow_pos_of_pos hA _) (real_exp_positive _)).2
     -- 第 3 行（∵ 冪の対数 `log(x^r) = r log x`。`x > 0`）
     _ = (M : ℝ) / 2 * Real.log (2 * Real.sinh (2 * P.K2))
           + Real.log (Real.exp (1 / 2 * ∑ μ ∈ Finset.Icc 1 M, gammaFn P (tagPoint δ M μ))) := by

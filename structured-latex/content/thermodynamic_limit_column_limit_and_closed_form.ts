@@ -3271,7 +3271,9 @@ v^\top W_{\mathbb{R}}v
         ref("cosh_sinh_basic_properties"),
         " の (3)）と ",
         math(String.raw`\exp`),
-        " の正値性より ",
+        " の正値性（",
+        ref("real_exp_positive"),
+        "）より ",
         math(String.raw`\Lambda > 0`),
         " なので ",
         math(String.raw`\log\Lambda`),
@@ -3285,7 +3287,7 @@ v^\top W_{\mathbb{R}}v
 &&\left(\because\ \Lambda^{(\delta)}_{M_{\mathrm{col}}}\text{ の定義。}\blkref{def_Lambda_delta_M}\right)\\
 &=\log\left(\left(2\sinh 2K_2\right)^{M_{\mathrm{col}}/2}\right)
 +\log\left(\exp\left(\frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(\delta)}_{M_{\mathrm{col}},\mu}\bigr)\right)\right)
-&&\left(\because\ \text{積の対数 }\log(ab)=\log a+\log b\right)\\
+&&\left(\because\ \text{積の対数 }\log(ab)=\log a+\log b\ (\blkref{real_log_of_product})\right)\\
 &=\frac{M_{\mathrm{col}}}{2}\log\left(2\sinh 2K_2\right)
 +\log\left(\exp\left(\frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(\delta)}_{M_{\mathrm{col}},\mu}\bigr)\right)\right)
 &&\left(\because\ \text{冪の対数 }\log(x^{r})=r\log x\right)\\
