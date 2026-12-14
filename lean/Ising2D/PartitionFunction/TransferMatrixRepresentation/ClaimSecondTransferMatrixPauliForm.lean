@@ -37,7 +37,7 @@
   人手の「冪の等式 `(σ^x_m)^p = I⊠⋯⊠(σ^x)^p⊠⋯⊠I` を指数級数の部分和へ適用し、成分ごとの極限を取る」を、
   冪の等式 `siteOp_pow`、部分和の像（`kronecker_multilinear` の具体版 `siteProd_update_sum_smul`・`siteProd_update_smul`）、
   成分ごとの極限と極限の一意性の 3 段で書く。部分和が `exp` へ収束することは `def_exp` (1)
-  （具体版 `matrix_exp_eq_limit_of_partial_sums`）、成分ごとの収束は `exp_of_diagonal_matrix` の極限の段 `matrix_tendsto_entry`。
+  （具体版 `matrix_exp_eq_limit_of_partial_sums`）、成分ごとの収束は `exp_converges` (1b)。
 * 中間目標「積にまとめる」→ `exp_smul_sum_sigmaX`。
   互いに可換な `K_2^* σ^x_m` の有限和の指数関数が積になること（`theorem_exp_product` の繰り返し適用）は
   `matExp_finset_sum_of_exp_product`（`theorem_exp_product` の具体版 `matrix_exp_product` を有限集合の元の数についての帰納法で繰り返し当てる。
@@ -63,7 +63,7 @@ import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
-import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConverges
 
 namespace Ising2D
 
@@ -149,7 +149,15 @@ theorem siteOp_pow (m : Fin M) (B : Matrix (Fin 2) (Fin 2) ℂ) (p : ℕ) :
     siteOp m (B ^ p) = (siteOp m B) ^ p := by
   induction p with
   | zero => rw [pow_zero, pow_zero, siteOp_one]
-  | succ p ih => rw [pow_succ, pow_succ, ← siteOp_mul_same, ih]
+  | succ p ih =>
+    rw [pow_succ, pow_succ, ← ih, siteOp_apply, siteOp_apply, siteOp_apply, ← siteProd_mul]
+    congr 1
+    funext i
+    by_cases hi : i = m
+    · subst hi
+      simp only [Pi.mul_apply, Function.update_self]
+    · simp only [Pi.mul_apply, Function.update_of_ne hi, Pi.one_apply]
+      exact (identity_matrix_mul (1 : Matrix (Fin 2) (Fin 2) ℂ)).symm
 
 /-- **人手の中間目標**: `exp(t σ^x_m) = I⊠⋯⊠exp(t σ^x)⊠⋯⊠I`（`t = K_2^*`）。 -/
 theorem exp_smul_sigmaX (t : ℂ) (m : Fin M) :
@@ -161,18 +169,14 @@ theorem exp_smul_sigmaX (t : ℂ) (m : Fin M) :
     refine Finset.sum_congr rfl fun p _ => ?_
     rw [smul_pow, smul_pow, siteProd_update_smul, ← siteOp_apply, siteOp_pow]
     rfl
-  -- `def_exp` (1) の `exp(t σ^x) = lim S_N(t σ^x)`（`matrix_exp_eq_limit_of_partial_sums`）
-  have h0 : Filter.Tendsto (matrixExpPartialSum (t • pauliX)) Filter.atTop
-      (nhds (exp (t • pauliX))) :=
-    matrix_exp_eq_limit_of_partial_sums (t • pauliX)
   -- 成分ごとの極限: `(I⊠⋯⊠A⊠⋯⊠I)_{s,u} = (∏_{k≠m} I_{s_k u_k}) · A_{s_m u_m}` なので、
   -- 部分和の各成分に定数を掛けた列の極限をとる
   have hL : Filter.Tendsto (matrixExpPartialSum (t • sigmaX m)) Filter.atTop
       (nhds (siteOp m (exp (t • pauliX)))) := by
     refine tendsto_pi_nhds.mpr fun s => tendsto_pi_nhds.mpr fun u => ?_
     simp only [← hpart, siteOp_apply, siteProd_update_apply]
-    -- 成分ごとの収束（`exp_of_diagonal_matrix` の極限の段 `matrix_tendsto_entry`）に定数を掛ける
-    exact (matrix_tendsto_entry h0 (s m) (u m)).const_mul _
+    -- `exp_converges` (1b) の成分ごとの収束に定数を掛ける
+    exact ((exp_converges (t • pauliX)).2.1 (s m) (u m)).const_mul _
   -- `def_exp` (1) の `exp(t σ^x_m) = lim S_N(t σ^x_m)`（`matrix_exp_eq_limit_of_partial_sums`）と極限の一意性
   have hR : Filter.Tendsto (matrixExpPartialSum (t • sigmaX m)) Filter.atTop
       (nhds (exp (t • sigmaX m))) :=

@@ -3475,7 +3475,9 @@ A
       paragraph([
         "であり（",
         math(String.raw`I \cdot I = I`),
-        " なので他の因子は ",
+        " は ",
+        ref("identity_matrix_is_left_unit_of_mat_mult"),
+        " を両因子に単位行列を代入して得るので、他の因子は ",
         math(String.raw`I`),
         " のまま）、部分和と ",
         ref("kronecker_multilinear"),

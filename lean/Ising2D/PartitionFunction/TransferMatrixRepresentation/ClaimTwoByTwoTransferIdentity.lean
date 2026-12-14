@@ -187,8 +187,10 @@ theorem exp_neg_Kstar {K2 : ℝ} (h : 0 < K2) :
     calc Real.exp (-(Kstar K2)) ^ 2
         = Real.exp (-(Kstar K2)) * Real.exp (-(Kstar K2)) := sq _
                                                     -- 実数の二乗
-      _ = Real.exp (-2 * Kstar K2) := by rw [← Real.exp_add]; ring_nf
-                                                    -- `scalar_exp_product`（Lean は mathlib の `Real.exp_add`）
+      _ = Real.exp (-(Kstar K2) + -(Kstar K2)) := real_scalar_exp_product _ _
+                                                    -- `scalar_exp_product`
+      _ = Real.exp (-2 * Kstar K2) := by congr 1; ring
+                                                    -- 実数の四則
       _ = Real.tanh K2 := h2                        -- 直前の式
   -- `real_exp_positive` より `exp(-K_2^*) ≥ 0` で、その二乗は `t` なので、
   -- `sqrt_nonnegative_existence_uniqueness` の一意性と `definition_of_sqrt_r_positive` より `exp(-K_2^*) = r`

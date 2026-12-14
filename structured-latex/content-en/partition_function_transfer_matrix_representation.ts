@@ -3522,7 +3522,9 @@ A
       paragraph([
         " (since ",
         math(String.raw`I \cdot I = I`),
-        ", the other factors remain ",
+        " follows from ",
+        ref("identity_matrix_is_left_unit_of_mat_mult"),
+        " with identity matrices in both factors, the other factors remain ",
         math(String.raw`I`),
         "), and from the partial sums, the linearity of ",
         ref("kronecker_multilinear"),

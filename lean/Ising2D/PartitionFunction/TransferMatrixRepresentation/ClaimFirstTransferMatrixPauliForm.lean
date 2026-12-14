@@ -60,6 +60,8 @@ import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimSigmaZDiagona
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimExpOfDiagonalMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfRealArgument
 
 namespace Ising2D
@@ -92,21 +94,50 @@ noncomputable def adjacentSpinProductSum (μ : SpinConf M) : ℝ :=
 
 /-! ## 中間目標「`D` は対角行列」 -/
 
+/-- `Conf M` の添字を有限番号へ付け替え、本文の `finite_sum_of_matrices_entrywise` を適用する。 -/
+theorem sum_sigmaZ_sigmaZ_apply_entry (p q : Conf M) :
+    (∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) p q
+      = ∑ m : Fin M, (sigmaZ m * sigmaZ (nextSite m)) p q := by
+  cases M with
+  | zero => simp
+  | succ n =>
+    let e := Fintype.equivFin (Conf (n + 1))
+    let L (A : Matrix (Conf (n + 1)) (Conf (n + 1)) ℂ) := Matrix.reindex e e A
+    have hsum := finite_sum_of_matrices_entrywise n
+      (fun m : Fin (n + 1) => L (sigmaZ m * sigmaZ (nextSite m))) (e p) (e q)
+    have hmap : L (∑ m : Fin (n + 1), sigmaZ m * sigmaZ (nextSite m))
+        = ∑ m : Fin (n + 1), L (sigmaZ m * sigmaZ (nextSite m)) := by
+      ext i j
+      simp [L, Matrix.sum_apply]
+    calc (∑ m : Fin (n + 1), sigmaZ m * sigmaZ (nextSite m)) p q
+        = (L (∑ m : Fin (n + 1), sigmaZ m * sigmaZ (nextSite m))) (e p) (e q) := by
+            simp only [L, Matrix.reindex_apply,
+              Matrix.submatrix_apply, e.symm_apply_apply]
+      _ = (∑ m : Fin (n + 1), L (sigmaZ m * sigmaZ (nextSite m))) (e p) (e q) := by rw [hmap]
+      _ = ∑ m : Fin (n + 1), (L (sigmaZ m * sigmaZ (nextSite m))) (e p) (e q) := hsum
+      _ = ∑ m : Fin (n + 1), (sigmaZ m * sigmaZ (nextSite m)) p q := by
+            simp only [L, Matrix.reindex_apply,
+              Matrix.submatrix_apply, e.symm_apply_apply]
+
 /-- **人手の中間目標「`D` は対角行列」の鎖**（`p ≠ q`）: `D = ∑_m σ^z_mσ^z_{m+1}` について `D_{pq} = 0_ℂ`。
 
 人手の 4 行のうち 2 行目（`σ^z_{m+1} = σ^z_{m^+}` を各項へ）は、Lean では `σ^z_{m+1}` を最初から
 `sigmaZ (nextSite m)`（`= σ^z_{m^+}`、`def_site_pauli_periodic_extension`）と書くので、添字の読み方であって段は無い。
-`finite_sum_of_matrices_entrywise` は具体版が無く `Matrix.sum_apply`、`finite_sum_of_complex_zeros` は
-`Finset.sum_const_zero`（既存の慣行どおり）。人手 `W_has_positive_entries` の Step 1 の `D_{pq}` の 4 行も同じ鎖である。 -/
+`finite_sum_of_matrices_entrywise` と `finite_sum_of_complex_zeros` の具体版を使う。
+人手 `W_has_positive_entries` の Step 1 の `D_{pq}` の 4 行も同じ鎖である。 -/
 theorem sum_sigmaZ_sigmaZ_apply_of_ne {p q : Conf M} (hpq : p ≠ q) :
-    (∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) p q = 0 :=
-  calc (∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) p q
-      = ∑ m : Fin M, (sigmaZ m * sigmaZ (nextSite m)) p q :=
-        Matrix.sum_apply _ _ _ _                              -- `finite_sum_of_matrices_entrywise`
-    _ = ∑ _m : Fin M, (0 : ℂ) :=
-        Finset.sum_congr rfl fun m _ =>
-          sigmaZ_mul_sigmaZ_apply_of_ne m (nextSite m) hpq     -- `site_sigma_z_product_is_diagonal` を各 `(m, m^+)` へ
-    _ = 0 := Finset.sum_const_zero                            -- `finite_sum_of_complex_zeros`
+    (∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) p q = 0 := by
+  cases M with
+  | zero => exact (hpq (Subsingleton.elim p q)).elim
+  | succ n =>
+    calc (∑ m : Fin (n + 1), sigmaZ m * sigmaZ (nextSite m)) p q
+        = ∑ m : Fin (n + 1), (sigmaZ m * sigmaZ (nextSite m)) p q :=
+          sum_sigmaZ_sigmaZ_apply_entry p q
+                                                               -- `finite_sum_of_matrices_entrywise`
+      _ = ∑ _m : Fin (n + 1), (0 : ℂ) :=
+          Finset.sum_congr rfl fun m _ =>
+            sigmaZ_mul_sigmaZ_apply_of_ne m (nextSite m) hpq   -- `site_sigma_z_product_is_diagonal`
+      _ = 0 := finite_sum_of_complex_zeros n                  -- `finite_sum_of_complex_zeros`
 
 /-! ## 中間目標「`D` の対角成分」 -/
 
@@ -122,7 +153,7 @@ theorem sum_sigmaZ_sigmaZ_apply_configBasisIso_self (μ : SpinConf M) :
       = ((adjacentSpinProductSum μ : ℝ) : ℂ) :=
   calc (∑ m : Fin M, sigmaZ m * sigmaZ (nextSite m)) (configBasisIso M μ) (configBasisIso M μ)
       = ∑ m : Fin M, (sigmaZ m * sigmaZ (nextSite m)) (configBasisIso M μ) (configBasisIso M μ) :=
-        Matrix.sum_apply _ _ _ _                              -- `finite_sum_of_matrices_entrywise`
+        sum_sigmaZ_sigmaZ_apply_entry _ _                    -- `finite_sum_of_matrices_entrywise`
     _ = ∑ m : Fin M, ((μ m : ℝ) : ℂ) * ((μ (nextSite m) : ℝ) : ℂ) :=
         Finset.sum_congr rfl fun m _ =>
           sigmaZ_mul_sigmaZ_apply_configBasisIso_self μ m (nextSite m)

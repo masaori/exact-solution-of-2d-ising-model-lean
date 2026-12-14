@@ -32,6 +32,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
 
 namespace Ising2D
 
@@ -153,12 +154,18 @@ theorem epsProjPlus_mulVec_mem (x : Conf M → ℂ) :
     _ = epsProjPlus M *ᵥ y := rfl                                 -- `def_epsilon_projectors`
     _ = y := hPy                                                  -- 上の等式 `P^{(+)}y = y`
 
-/-- **人手本文 `epsilon_projector_properties` (2) の `(⊇)`**: `ε f = f` なら `P^{(+)} f = f`。 -/
+/-- **人手本文 `epsilon_projector_properties` (2) の `(⊇)`**: `ε f = f` なら `P^{(+)} f = f`。
+最後の `1_ℂ f = f` は `scalar_multiple_by_one` の成分の具体版を一成分の行列へ適用する。 -/
 theorem epsProjPlus_mulVec_eq_self {f : Conf M → ℂ} (hf : epsilon M *ᵥ f = f) :
     epsProjPlus M *ᵥ f = f := by
   rw [epsProjPlus, Matrix.smul_mulVec, Matrix.add_mulVec, Matrix.one_mulVec, hf,
     ← two_smul ℂ f, smul_smul]
-  norm_num
+  have hhalf : (1 / 2 : ℂ) * 2 = 1 := by norm_num
+  rw [hhalf]
+  funext i
+  have h := matrix_one_smul_apply
+    (fun _ : Fin 1 => fun _ : Fin 1 => f i) (0 : Fin 1) (0 : Fin 1)
+  exact h
 
 /-- **人手本文 `epsilon_projector_properties` (2)**: `im P^{(+)} = 𝓕^{(+)}`
 （`𝓕^{(+)}` は `def_even_eigenvectors_of_epsilon` の `{f | ε f = f}`）。 -/

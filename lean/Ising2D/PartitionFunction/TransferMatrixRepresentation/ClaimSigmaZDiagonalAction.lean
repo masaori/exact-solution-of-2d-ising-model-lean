@@ -42,10 +42,20 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMat
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerProductRuleOnVectors
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteProductsOfComplexOnesAndWithZeroFactor
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationIsScalarMultipleByMinusOne
 
 namespace Ising2D
 
@@ -58,7 +68,7 @@ variable {M : ℕ}
 非対角成分は人手 `site_sigma_z_is_diagonal` の証明と同じ段で示す: `s ≠ t` なら `s n ≠ t n` となる
 サイト `n` があり（`K ≠ L` から `k_n ≠ l_n`）、成分は因子の成分の積（`def_kronecker` (2)、`siteProd_apply`）で、
 第 `n` 因子の成分は対角性より `0_ℂ`、積は `finite_product_with_zero_factor_is_zero`
-（具体版が無く、Lean は `Finset.prod_eq_zero`。`ClaimTraceEpsilonVPlusMatrixEntries.lean` と同じ扱い）。 -/
+（具体版 `finite_product_with_zero_factor_is_zero`）。 -/
 theorem siteProd_diagonal (d : Fin M → Fin 2 → ℂ) :
     siteProd M (fun i => Matrix.diagonal (d i)) =
       Matrix.diagonal (fun I : Conf M => ∏ i : Fin M, d i (I i)) := by
@@ -76,7 +86,8 @@ theorem siteProd_diagonal (d : Fin M → Fin 2 → ℂ) :
     -- `K ≠ L` より `k_n ≠ l_n` となる `n` がある
     obtain ⟨n, hn⟩ := Function.ne_iff.mp h
     -- `finite_product_with_zero_factor_is_zero`（第 `n` 因子は対角性より `0_ℂ`）
-    exact Finset.prod_eq_zero (Finset.mem_univ n) (Matrix.diagonal_apply_ne _ hn)
+    exact finite_product_with_zero_factor_is_zero M (by have := n.pos; omega)
+      _ n (Matrix.diagonal_apply_ne _ hn)
 
 /-- `σ^z = diagonal (sgn)`。原文の `σ^z e_1 = e_1`, `σ^z e_2 = -e_2` にあたる。 -/
 theorem pauliZ_eq_diagonal : pauliZ = Matrix.diagonal sgnC := by
@@ -101,12 +112,65 @@ theorem sigmaZ_eq_diagonal (m : Fin M) :
 
 /-- 人手 `sigma_z_diagonal_action` の証明の準備と場合分け: `σ^z e_i = sgn(i)_ℂ e_i`
 （`e_1 = (1,0)`, `e_2 = (0,1)` は Lean の `Pi.single 0 1`, `Pi.single 1 1`、`sgn(i)_ℂ` は `μ(m) = ±1` の `μ(m)_ℂ`）。
-人手の `σ^z e_1 = e_1`・`σ^z e_2 = -e_2` の成分の計算は、`fin_cases` で開いた各成分の `simp` である。 -/
+人手の `σ^z e_1 = e_1`・`σ^z e_2 = -e_2` を成分ごとに計算し、零との積・和、体の単位元を
+それぞれ本文の具体補題で示す。`1 e_1 = e_1` と `-e_2 = (-1)e_2` は列行列として本文の行列の補題を引く。 -/
 theorem pauliZ_mulVec_single (i : Fin 2) :
     pauliZ *ᵥ (Pi.single i (1 : ℂ) : Fin 2 → ℂ) = sgnC i • (Pi.single i (1 : ℂ) : Fin 2 → ℂ) := by
-  funext j
-  fin_cases i <;> fin_cases j <;>
-    simp [pauliZ, Matrix.mulVec, dotProduct, Fin.sum_univ_two, sgnC, sgn]
+  fin_cases i
+  · let e : Fin 2 → ℂ := Pi.single 0 1
+    have h : pauliZ *ᵥ e = e := by
+      funext j
+      fin_cases j
+      · calc (pauliZ *ᵥ e) 0
+            = pauliZ 0 0 * e 0 + pauliZ 0 1 * e 1 := by rw [mulVec_apply_sum, Fin.sum_univ_two]
+          _ = 1 * 1 + 0 * 0 := rfl
+          _ = 1 + 0 := by rw [complex_numbers_form_a_field_one_mul, complex_zero_times_is_zero]
+          _ = 1 := complex_numbers_form_a_field_add_zero 1
+          _ = e 0 := rfl
+      · calc (pauliZ *ᵥ e) 1
+            = pauliZ 1 0 * e 0 + pauliZ 1 1 * e 1 := by rw [mulVec_apply_sum, Fin.sum_univ_two]
+          _ = 0 * 1 + (-1) * 0 := rfl
+          _ = 0 + 0 := by rw [complex_zero_times_is_zero, complex_times_zero_is_zero]
+          _ = 0 := complex_zero_plus_is_original 0
+          _ = e 1 := rfl
+    have hv : pauliZ *ᵥ e = (1 : ℂ) • e :=
+      h.trans (by
+        funext j
+        exact (matrix_one_smul_apply (vecToColumn e) j 0).symm)
+    simpa [sgnC, sgn, e] using hv
+  · let e : Fin 2 → ℂ := Pi.single 1 1
+    have hnegCast : (((-1 : ℝ) : ℂ)) = (-1 : ℂ) := by norm_num
+    have h : pauliZ *ᵥ e = -e := by
+      funext j
+      fin_cases j
+      · calc (pauliZ *ᵥ e) 0
+            = pauliZ 0 0 * e 0 + pauliZ 0 1 * e 1 := by rw [mulVec_apply_sum, Fin.sum_univ_two]
+          _ = 1 * 0 + 0 * 1 := rfl
+          _ = 0 + 0 := by rw [complex_times_zero_is_zero, complex_zero_times_is_zero]
+          _ = 0 := complex_zero_plus_is_original 0
+          _ = (-1 : ℂ) * 0 := (complex_times_zero_is_zero _).symm
+          _ = (((-1 : ℝ) : ℂ)) * e 0 := by rw [hnegCast]; rfl
+          _ = -(e 0) := (complex_neg_eq_ofReal_neg_one_mul (e 0)).symm
+                                                              -- `multiply_by_minus_one`
+          _ = (-e) 0 := (matrix_neg_apply (vecToColumn e) 0 0).symm
+                                                              -- `def_matrix_negation`（列行列の成分）
+      · calc (pauliZ *ᵥ e) 1
+            = pauliZ 1 0 * e 0 + pauliZ 1 1 * e 1 := by rw [mulVec_apply_sum, Fin.sum_univ_two]
+          _ = 0 * 0 + (-1) * 1 := rfl
+          _ = 0 + (-1) := by rw [complex_zero_times_is_zero, complex_numbers_form_a_field_mul_one]
+          _ = -1 := complex_zero_plus_is_original _
+          _ = (-1 : ℂ) * 1 := (complex_numbers_form_a_field_mul_one _).symm
+          _ = (((-1 : ℝ) : ℂ)) * e 1 := by rw [hnegCast]; rfl
+          _ = -(e 1) := (complex_neg_eq_ofReal_neg_one_mul (e 1)).symm
+                                                              -- `multiply_by_minus_one`
+          _ = (-e) 1 := (matrix_neg_apply (vecToColumn e) 1 0).symm
+                                                              -- `def_matrix_negation`（列行列の成分）
+    have hv : pauliZ *ᵥ e = (-1 : ℂ) • e :=
+      h.trans (by
+        funext j
+        exact congrArg (fun A : Matrix (Fin 2) (Fin 1) ℂ => A j 0)
+          (neg_eq_neg_one_smul_matrix (vecToColumn e)))
+    simpa [sgnC, sgn, e] using hv
 
 /-- `f_I = e_{i_1} ⊠ ⋯ ⊠ e_{i_M}`（`def_end_iso` と `def_kronecker` (1)）。Lean の `basisVec I` は `Pi.single I 1` で
 定義してあるので、これは Lean の定義を人手の定義の形へ読み替える段である。 -/
@@ -118,7 +182,8 @@ theorem basisVec_eq_vecKron (I : Conf M) :
   simp only [Finset.mem_univ, true_implies, funext_iff]
 
 /-- **人手 `config_basis_vector_own_component`**: `(f_I)_{ν(I)} = 1_ℂ`。人手の 4 行と同じ順の `calc` である。
-Lean のベクトルの添字は `I` そのものなので、人手の `ν(I)` は添字の読み方である。 -/
+Lean のベクトルの添字は `I` そのものなので、人手の `ν(I)` は添字の読み方である。
+人手の範囲外の `M = 0` では空積の定義で示す。 -/
 theorem basisVec_apply_self (I : Conf M) : basisVec I I = 1 :=
   calc basisVec I I
       = vecKron M (fun k => (Pi.single (I k) (1 : ℂ) : Fin 2 → ℂ)) I := by
@@ -128,13 +193,18 @@ theorem basisVec_apply_self (I : Conf M) : basisVec I I = 1 :=
     _ = ∏ _k : Fin M, (1 : ℂ) :=
         Finset.prod_congr rfl fun k _ => Pi.single_eq_same _ _
                                                              -- `(e_1)_1 = (e_2)_2 = 1_ℂ` を各因子へ同時に
-    _ = 1 := Finset.prod_const_one                           -- `finite_product_of_complex_ones`
+    _ = 1 := by
+      by_cases hM : 1 ≤ M
+      · exact finite_product_of_complex_ones M hM           -- `finite_product_of_complex_ones`
+      · have hzero : M = 0 := by omega
+        subst M
+        simp
 
 /-- **人手 `sigma_z_diagonal_action`** を `I := ι(μ)` の番号で述べた形: `σ^z_m f_I = sgn(i_m)_ℂ f_I`。
 
 人手の最後の 6 行の鎖と同じ順の `calc` である（人手の `M_col ∈ ℤ_{≥1}` は、`m : Fin M` があることから `M = n + 1`）:
 `def_site_pauli_matrices` と `def_config_basis_iso`（`basisVec_eq_vecKron`）→ `kronecker_product_rule` (3)（`kronecker_product_rule_mulVec`）→
-`identity_matrix_is_left_unit_of_mat_mult` を第 `m` 因子以外へ（`Matrix.one_mulVec`）→ 場合分けの `σ^z e_{i_m} = μ(m)_ℂ e_{i_m}`（`pauliZ_mulVec_single`）→
+`identity_matrix_is_left_unit_of_mat_mult` を第 `m` 因子以外へ（`identity_matrix_mulVec`）→ 場合分けの `σ^z e_{i_m} = μ(m)_ℂ e_{i_m}`（`pauliZ_mulVec_single`）→
 `kronecker_multilinear` の数ベクトルの場合（`vecKron_update_smul`）→ `def_config_basis_iso`。 -/
 theorem sigmaZ_mulVec_basisVec (m : Fin M) (I : Conf M) :
     sigmaZ m *ᵥ basisVec I = sgnC (I m) • basisVec I := by
@@ -154,7 +224,7 @@ theorem sigmaZ_mulVec_basisVec (m : Fin M) (I : Conf M) :
         · subst hk
           rw [Function.update_self, Function.update_self]
         · rw [Function.update_of_ne hk, Function.update_of_ne hk, Pi.one_apply]
-          exact Matrix.one_mulVec _                          -- `identity_matrix_is_left_unit_of_mat_mult` を第 `m` 因子以外へ同時に
+          exact identity_matrix_mulVec _                     -- `identity_matrix_is_left_unit_of_mat_mult` を第 `m` 因子以外へ同時に
     _ = vecKron (n + 1) (Function.update e m (sgnC (I m) • e m)) := by
         rw [he, pauliZ_mulVec_single]                        -- 上の `σ^z e_{i_m} = μ(m)_ℂ e_{i_m}`
     _ = sgnC (I m) • vecKron (n + 1) (Function.update e m (e m)) :=
@@ -173,7 +243,7 @@ theorem sigmaZ_mul_sigmaZ_mulVec_basisVec (m m' : Fin M) (I : Conf M) :
 人手の準備（各 `q` で `(σ^z_m)_{kq}(σ^z_{m'})_{ql} = 0_ℂ`。`q ≠ k` なら `site_sigma_z_is_diagonal` と
 `complex_zero_times_is_zero`、`q = k` なら `site_sigma_z_is_diagonal` を `m'` で使い `complex_times_zero_is_zero`）は `hterm`、
 3 行の鎖は同じ順の `calc` である。`site_sigma_z_is_diagonal` は `sigmaZ_eq_diagonal` の非対角成分
-（`Matrix.diagonal_apply_ne`）、`finite_sum_of_complex_zeros` は具体版が無く `Finset.sum_const_zero`（既存の慣行どおり）。 -/
+（`Matrix.diagonal_apply_ne`）、`finite_sum_of_complex_zeros` は `Conf M` に番号を付けて具体版を引く。 -/
 theorem sigmaZ_mul_sigmaZ_apply_of_ne (m m' : Fin M) {k l : Conf M} (hkl : k ≠ l) :
     (sigmaZ m * sigmaZ m') k l = 0 := by
   have hterm : ∀ q : Conf M, sigmaZ m k q * sigmaZ m' q l = 0 := fun q => by
@@ -190,15 +260,23 @@ theorem sigmaZ_mul_sigmaZ_apply_of_ne (m m' : Fin M) {k l : Conf M} (hkl : k ≠
       = ∑ q : Conf M, sigmaZ m k q * sigmaZ m' q l := Matrix.mul_apply  -- `mat_mult`
     _ = ∑ _q : Conf M, (0 : ℂ) := Finset.sum_congr rfl fun q _ => hterm q
                                                               -- 準備の各項が `0_ℂ` であることを各 `q` へ
-    _ = 0 := Finset.sum_const_zero                            -- `finite_sum_of_complex_zeros`
+    _ = 0 := by
+      haveI : Nonempty (Conf M) := ⟨fun _ => 0⟩
+      obtain ⟨r, hr⟩ : ∃ r, Fintype.card (Conf M) = r + 1 :=
+        Nat.exists_eq_succ_of_ne_zero Fintype.card_ne_zero
+      let e : Conf M ≃ Fin (r + 1) := (Fintype.equivFin (Conf M)).trans (finCongr hr)
+      calc
+        (∑ _q : Conf M, (0 : ℂ)) = ∑ _j : Fin (r + 1), (0 : ℂ) :=
+          (e.symm.sum_comp (fun _ : Conf M => (0 : ℂ))).symm
+        _ = 0 := finite_sum_of_complex_zeros r               -- `finite_sum_of_complex_zeros`
 
 /-- **人手 `site_sigma_z_product_diagonal_entry`**: `k := ι(μ)` について
 `(σ^z_m σ^z_{m'})_{kk} = μ(m)_ℂ μ(m')_ℂ`。
 
 人手の 8 行と同じ順の `calc` である。準備の「`l ≠ k` なら `(σ^z_mσ^z_{m'})_{kl}(f_{ι(μ)})_l = 0_ℂ`」は `hoff`
 （`site_sigma_z_product_is_diagonal` は `sigmaZ_mul_sigmaZ_apply_of_ne`、`complex_zero_times_is_zero` は具体版 `complex_zero_times_is_zero`）。
-`config_basis_vector_own_component`（`(f_I)_{ν(I)} = 1_ℂ`）は具体版 `basisVec_apply_self`、`finite_sum_with_single_nonzero_term` は `Finset.sum_eq_single`、`complex_numbers_form_a_field` の
-積の単位元は `mul_one` である（いずれも既存の慣行どおり）。`sigma_z_product_action` は
+`config_basis_vector_own_component`（`(f_I)_{ν(I)} = 1_ℂ`）は具体版 `basisVec_apply_self`、`finite_sum_with_single_nonzero_term` は有限型の具体版、`complex_numbers_form_a_field` の
+積の単位元はその具体版を引く。`sigma_z_product_action` は
 `sigmaZ_mul_sigmaZ_mulVec_basisVec` を `sgnC_configBasisIso`（`sgn(ι(μ)(m)) = μ(m)`）で `μ` の言葉に読んだもの。
 Lean のベクトルの添字は `ι(μ)` そのものなので、人手の `k = ν(ι(μ))` の `ν` は添字の読み方である。 -/
 theorem sigmaZ_mul_sigmaZ_apply_configBasisIso_self (μ : SpinConf M) (m m' : Fin M) :
@@ -210,12 +288,13 @@ theorem sigmaZ_mul_sigmaZ_apply_configBasisIso_self (μ : SpinConf M) (m m' : Fi
       rw [sigmaZ_mul_sigmaZ_apply_of_ne m m' (Ne.symm hl)]   -- `site_sigma_z_product_is_diagonal`
       exact complex_zero_times_is_zero _                      -- `complex_zero_times_is_zero`
   calc (sigmaZ m * sigmaZ m') k k
-      = (sigmaZ m * sigmaZ m') k k * 1 := (mul_one _).symm   -- `complex_numbers_form_a_field` の積の単位元
+      = (sigmaZ m * sigmaZ m') k k * 1 := (complex_numbers_form_a_field_mul_one _).symm
+                                                              -- `complex_numbers_form_a_field` の積の単位元
     _ = (sigmaZ m * sigmaZ m') k k * basisVec k k := by
         rw [basisVec_apply_self]                             -- `config_basis_vector_own_component`（`I → ι(μ)`）
     _ = ∑ l : Conf M, (sigmaZ m * sigmaZ m') k l * basisVec k l :=
-        (Finset.sum_eq_single k (fun l _ hl => hoff l hl)
-          (fun h => absurd (Finset.mem_univ _) h)).symm      -- `finite_sum_with_single_nonzero_term`（準備の `hoff`）
+        (finite_sum_with_single_nonzero_term_fintype _ k hoff).symm
+                                                              -- `finite_sum_with_single_nonzero_term`（準備の `hoff`）
     _ = ((sigmaZ m * sigmaZ m') *ᵥ basisVec k) k := rfl      -- `mat_mult`
     _ = ((((μ m : ℝ) : ℂ) * ((μ m' : ℝ) : ℂ)) • basisVec k) k := by
         rw [sigmaZ_mul_sigmaZ_mulVec_basisVec, sgnC_configBasisIso, sgnC_configBasisIso]
@@ -224,7 +303,8 @@ theorem sigmaZ_mul_sigmaZ_apply_configBasisIso_self (μ : SpinConf M) (m m' : Fi
         rw [Pi.smul_apply, smul_eq_mul]                      -- `def_matrix_scalar_multiple`
     _ = ((μ m : ℝ) : ℂ) * ((μ m' : ℝ) : ℂ) * 1 := by
         rw [basisVec_apply_self]                             -- `config_basis_vector_own_component`（`I → ι(μ)`）
-    _ = ((μ m : ℝ) : ℂ) * ((μ m' : ℝ) : ℂ) := mul_one _       -- `complex_numbers_form_a_field` の積の単位元
+    _ = ((μ m : ℝ) : ℂ) * ((μ m' : ℝ) : ℂ) := complex_numbers_form_a_field_mul_one _
+                                                              -- `complex_numbers_form_a_field` の積の単位元
 
 /-- 原文の主張をスピン配置 `μ ∈ 𝔐` の言葉で書いた形
 （`sgn(ι(μ)(m)) = μ(m)` を代入したもの）。 -/
