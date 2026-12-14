@@ -1287,6 +1287,10 @@
 - 2026-11-26: 先頭の表の行「行列とその演算を、本文の定義と mathlib の構成が一致することを確かめて許可の一覧に載せる」の三単位目のうち、`Matrix (Conf M) (Conf M) ℂ` と書いた（略記 `TensorPow M` でない）単位行列・積・冪を済ませた。`DefinitionMatrixOperationsOverMultiIndices.lean` で、単位行列と積の一致の補題を `Matrix (Conf M) (Conf M) ℂ` の形 `matrix_conf_one_apply_eq_identity_matrix`・`matrix_conf_mul_apply_eq_mat_mult` を本体にし（`tensorPow_*` はそれを略記で書き直したもので、通しの定理には `tensorPow_*` を通して繋がる）、冪の一致の補題 `matrix_conf_pow_zero_and_succ`（`rfl`）を足した。三本を `def_identity_matrix`・`mat_mult`・`def_matrix_power` の欄 `lean` に載せ、許可の一覧に三つの鍵を載せた。冪の補題は通しの定理に繋がる `Uflip_conj_pow` の (USU^{-1})^k の段で使い、同じ証明の S^k の段も `tensorPow_pow_zero_and_succ` に替えた。底と値の書き方が違う冪の 2 行（`Qproj_sq_eq_mul_self_step1`・`epsilon_mul_boundaryG_sq`）は主張の型の書き方を揃えて鍵から外し（数学的内容は同じ）、`Qproj_sq_eq_mul_self_step1` の `pow_succ`・`pow_zero` の 3 段を `tensorPow_pow_zero_and_succ` に替えた。未定義の記号の台帳は 6,292→6,281 行、ほかの台帳は不変。本文の主張・証明・SageMath は不変。残り: `partition_function_via_transfer_matrix` の中間の主張が `pow_one`・`pow_succ` を使う段は、本文が `def_matrix_power` を引かずに「行列の 1 乗はその行列自身」「A^{r+1} = A^rA」と名前だけで書くので、一対一の直しの候補（今回より前から）。`Uflip_conj_pow` の docstring が指す `constant_c_value_even_sector` Step 2 の行はいまの本文に無い（今回より前から）。レビュー 2 回（1 回目の必須 1 件＝`Qproj_sq_eq_mul_self_step1` の段の置き換えと任意 2 件を直した）。
 - 2026-12-07: 先頭の表の行「固有値問題の部の章「対角化と指数関数の形」と「$A_\theta$ への帰着」の具体版が使う mathlib の線型代数の一般論を…直す」を済ませた。`74235cb` の一般論の台帳に、`EigenvalueProblem/DiagonalizationAndExponentialForm/` と `EigenvalueProblem/ReductionToATheta/` の宣言の行は残っていない。
 
+- 2026-12-14: 行の極限に使う全スピン反転行列の実対称性を本文の行列積の経路へ接続し、一対一の台帳を 2 行減らした。
+- 2026-12-14: パウリ行列の二重否定を本文の複素数の符号計算へ接続し、一対一の台帳を 1 行減らした。
+- 2026-12-14: 最大固有値の単純性と射影による列ベクトルの固定を本文の有限行列の具体版へ接続し、一対一の台帳を 9 行減らした。
+
 ## 次の一歩
 
 runbook のゴールラインの確認を続ける。先頭の一つだけを行う。
