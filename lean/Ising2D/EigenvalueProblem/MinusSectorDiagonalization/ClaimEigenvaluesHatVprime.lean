@@ -8,6 +8,13 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfMatricesDistributes
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpIsLimitOfPartialSums
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfRealArgument
@@ -24,6 +31,97 @@ namespace HatFermiSetup
 
 variable {M : ℕ} (F : HatFermiSetup M)
 
+private theorem hat_sum_mul (W : TensorPow M) (X : HatIdx M → TensorPow M)
+    (hM : 2 ≤ M) : (∑ i : HatIdx M, X i) * W = ∑ i : HatIdx M, X i * W := by
+  have hcard : Fintype.card (HatIdx M) ≠ 0 := by rw [HatIdx.card]; omega
+  obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hcard
+  let e : HatIdx M ≃ Fin (m + 1) := (Fintype.equivFin _).trans (finCongr hm)
+  calc
+    (∑ i : HatIdx M, X i) * W
+        = (∑ j : Fin (m + 1), X (e.symm j)) * W := by
+            rw [(e.symm.sum_comp X).symm]
+    _ = ∑ j : Fin (m + 1), X (e.symm j) * W :=
+          finite_sum_mul_of_matrices_tensorPow W m _
+    _ = ∑ i : HatIdx M, X i * W := e.symm.sum_comp (fun i => X i * W)
+
+private theorem hat_mul_sum (W : TensorPow M) (X : HatIdx M → TensorPow M)
+    (hM : 2 ≤ M) : W * (∑ i : HatIdx M, X i) = ∑ i : HatIdx M, W * X i := by
+  have hcard : Fintype.card (HatIdx M) ≠ 0 := by rw [HatIdx.card]; omega
+  obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hcard
+  let e : HatIdx M ≃ Fin (m + 1) := (Fintype.equivFin _).trans (finCongr hm)
+  calc
+    W * (∑ i : HatIdx M, X i)
+        = W * (∑ j : Fin (m + 1), X (e.symm j)) := by
+            rw [(e.symm.sum_comp X).symm]
+    _ = ∑ j : Fin (m + 1), W * X (e.symm j) :=
+          mul_finite_sum_of_matrices_tensorPow W m _
+    _ = ∑ i : HatIdx M, W * X i := e.symm.sum_comp (fun i => W * X i)
+
+private theorem hat_sum_smul (Q : TensorPow M) (c : HatIdx M → ℂ)
+    (hM : 2 ≤ M) : (∑ i : HatIdx M, c i • Q) = (∑ i : HatIdx M, c i) • Q := by
+  have hcard : Fintype.card (HatIdx M) ≠ 0 := by rw [HatIdx.card]; omega
+  obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hcard
+  let e : HatIdx M ≃ Fin (m + 1) := (Fintype.equivFin _).trans (finCongr hm)
+  calc
+    (∑ i : HatIdx M, c i • Q)
+        = ∑ j : Fin (m + 1), c (e.symm j) • Q :=
+          (e.symm.sum_comp (fun i => c i • Q)).symm
+    _ = (∑ j : Fin (m + 1), c (e.symm j)) • Q :=
+          finite_sum_smul_one_tensorPow m _ Q
+    _ = (∑ i : HatIdx M, c i) • Q := by rw [e.symm.sum_comp]
+
+private theorem range_sum_mul (K : ℕ) (X : ℕ → TensorPow M) (Q : TensorPow M) :
+    (∑ k ∈ Finset.range (K + 1), X k) * Q =
+      ∑ k ∈ Finset.range (K + 1), X k * Q := by
+  calc
+    (∑ k ∈ Finset.range (K + 1), X k) * Q
+        = (∑ j : Fin (K + 1), X j) * Q := by
+            rw [Fin.sum_univ_eq_sum_range]
+    _ = ∑ j : Fin (K + 1), X j * Q :=
+          finite_sum_mul_of_matrices_tensorPow Q K _
+    _ = ∑ k ∈ Finset.range (K + 1), X k * Q :=
+          Fin.sum_univ_eq_sum_range (fun k => X k * Q) _
+
+private theorem mul_range_sum (K : ℕ) (X : ℕ → TensorPow M) (Q : TensorPow M) :
+    Q * (∑ k ∈ Finset.range (K + 1), X k) =
+      ∑ k ∈ Finset.range (K + 1), Q * X k := by
+  calc
+    Q * (∑ k ∈ Finset.range (K + 1), X k)
+        = Q * (∑ j : Fin (K + 1), X j) := by
+            rw [Fin.sum_univ_eq_sum_range]
+    _ = ∑ j : Fin (K + 1), Q * X j :=
+          mul_finite_sum_of_matrices_tensorPow Q K _
+    _ = ∑ k ∈ Finset.range (K + 1), Q * X k :=
+          Fin.sum_univ_eq_sum_range (fun k => Q * X k) _
+
+private theorem range_sum_smul (K : ℕ) (c : ℕ → ℂ) (Q : TensorPow M) :
+    (∑ k ∈ Finset.range (K + 1), c k • Q) =
+      (∑ k ∈ Finset.range (K + 1), c k) • Q := by
+  calc
+    (∑ k ∈ Finset.range (K + 1), c k • Q)
+        = ∑ j : Fin (K + 1), c j • Q := by
+            exact (Fin.sum_univ_eq_sum_range (fun k => c k • Q) (K + 1)).symm
+    _ = (∑ j : Fin (K + 1), c j) • Q :=
+          finite_sum_smul_one_tensorPow K _ Q
+    _ = (∑ k ∈ Finset.range (K + 1), c k) • Q := by
+          rw [Fin.sum_univ_eq_sum_range]
+
+private theorem sub_mul_matrix (A B C : TensorPow M) :
+    (A - B) * C = A * C - B * C := by
+  calc
+    (A - B) * C = (A + -B) * C := by rw [sub_eq_add_neg_tensorPow]
+    _ = A * C + (-B) * C := add_mul_matrix_tensorPow _ _ _
+    _ = A * C + -(B * C) := by rw [neg_mul_matrix_tensorPow]
+    _ = A * C - B * C := (sub_eq_add_neg_tensorPow _ _).symm
+
+private theorem mul_sub_matrix (A B C : TensorPow M) :
+    C * (A - B) = C * A - C * B := by
+  calc
+    C * (A - B) = C * (A + -B) := by rw [sub_eq_add_neg_tensorPow]
+    _ = C * A + C * (-B) := mul_add_matrix_tensorPow _ _ _
+    _ = C * A + -(C * B) := by rw [mul_neg_matrix_tensorPow]
+    _ = C * A - C * B := (sub_eq_add_neg_tensorPow _ _).symm
+
 /-- 本文 `eigenvalues_of_hat_Vprime` の `ĝ(ε)`。
 二進語 `ε` は、値が 1 である添字の集合 `T` で表す。 -/
 noncomputable def gval (T : Finset (HatIdx M)) : ℝ :=
@@ -33,49 +131,94 @@ noncomputable def gval (T : Finset (HatIdx M)) : ℝ :=
 theorem nOp_sub_half_mul_Qproj (i : HatIdx M) (T : Finset (HatIdx M)) :
     (F.nOp i - (1 / 2 : ℂ) • (1 : TensorPow M)) * F.Qproj T
       = (((if i ∈ T then (1 : ℝ) else 0) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by
-  rw [sub_mul, smul_mul_assoc, one_mul]
+  rw [sub_mul_matrix, smul_mul_matrix_tensorPow, identity_matrix_mul_tensorPow]
   by_cases hi : i ∈ T
   · rw [F.nOp_mul_Qproj_of_mem hi]
     simp only [if_pos hi]
-    simp [sub_smul, one_smul]
+    calc
+      F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
+          = (1 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T := by
+              rw [one_smul_tensorPow]
+      _ = ((1 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
+      _ = (((1 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by norm_num
   · rw [F.nOp_mul_Qproj_of_not_mem hi]
     simp only [if_neg hi]
-    simp
+    calc
+      (0 : TensorPow M) - (1 / 2 : ℂ) • F.Qproj T
+          = (0 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T := by rw [zero_smul]
+      _ = ((0 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
+      _ = (((0 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by norm_num
 
 /-- 本文 Step 1 の左の和: `X̂Q̂_ε = ĝ(ε)Q̂_ε`。 -/
 theorem Xop_mul_Qproj (T : Finset (HatIdx M)) :
     F.Xop * F.Qproj T = ((F.gval T : ℝ) : ℂ) • F.Qproj T := by
-  rw [F.Xop_eq_sum_nOp, Finset.sum_mul, gval]
-  simp only [Finset.sum_smul, Complex.ofReal_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [smul_mul_assoc, F.nOp_sub_half_mul_Qproj, smul_smul]
-  push_cast
-  rfl
+  rw [F.Xop_eq_sum_nOp, hat_sum_mul _ _ F.hM, gval]
+  calc
+    (∑ i : HatIdx M, ((hatEpsilon F.P M i.1 : ℝ) : ℂ) •
+        (F.nOp i - (1 / 2 : ℂ) • (1 : TensorPow M)) * F.Qproj T)
+        = ∑ i : HatIdx M,
+            (((hatEpsilon F.P M i.1 *
+              ((if i ∈ T then (1 : ℝ) else 0) - 1 / 2) : ℝ) : ℂ)) • F.Qproj T := by
+              apply Finset.sum_congr rfl
+              intro i _
+              rw [smul_mul_matrix_tensorPow, F.nOp_sub_half_mul_Qproj,
+                scalar_multiple_is_associative_tensorPow]
+              push_cast
+              rfl
+    _ = (∑ i : HatIdx M,
+          (((hatEpsilon F.P M i.1 *
+            ((if i ∈ T then (1 : ℝ) else 0) - 1 / 2) : ℝ) : ℂ))) • F.Qproj T :=
+          hat_sum_smul _ _ F.hM
+    _ = ((∑ i : HatIdx M, hatEpsilon F.P M i.1 *
+          ((if i ∈ T then (1 : ℝ) else 0) - 1 / 2) : ℝ) : ℂ) • F.Qproj T := by
+          rw [Complex.ofReal_sum]
 
 /-- 本文 Step 1 の右の各項: `Q̂_ε(n̂_μ − ½I) = (ε_μ − ½)Q̂_ε`。 -/
 theorem Qproj_mul_nOp_sub_half (i : HatIdx M) (T : Finset (HatIdx M)) :
     F.Qproj T * (F.nOp i - (1 / 2 : ℂ) • (1 : TensorPow M))
       = (((if i ∈ T then (1 : ℝ) else 0) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by
-  rw [mul_sub, mul_smul_comm, mul_one]
+  rw [mul_sub_matrix, mul_smul_matrix_tensorPow, mul_identity_matrix_tensorPow]
   by_cases hi : i ∈ T
   · rw [F.Qproj_mul_nOp_of_mem hi]
     simp only [if_pos hi]
-    simp [sub_smul, one_smul]
+    calc
+      F.Qproj T - (1 / 2 : ℂ) • F.Qproj T
+          = (1 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T := by
+              rw [one_smul_tensorPow]
+      _ = ((1 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
+      _ = (((1 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by norm_num
   · rw [F.Qproj_mul_nOp_of_not_mem hi]
     simp only [if_neg hi]
-    simp
+    calc
+      (0 : TensorPow M) - (1 / 2 : ℂ) • F.Qproj T
+          = (0 : ℂ) • F.Qproj T - (1 / 2 : ℂ) • F.Qproj T := by rw [zero_smul]
+      _ = ((0 : ℂ) - 1 / 2) • F.Qproj T := smul_sub_smul_tensorPow _ _ _
+      _ = (((0 : ℝ) - 1 / 2 : ℝ) : ℂ) • F.Qproj T := by norm_num
 
 /-- 本文 Step 1 の右の和: `Q̂_εX̂ = ĝ(ε)Q̂_ε`。 -/
 theorem Qproj_mul_Xop (T : Finset (HatIdx M)) :
     F.Qproj T * F.Xop = ((F.gval T : ℝ) : ℂ) • F.Qproj T := by
-  rw [F.Xop_eq_sum_nOp, Finset.mul_sum, gval]
-  simp only [Finset.sum_smul, Complex.ofReal_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [mul_smul_comm, F.Qproj_mul_nOp_sub_half, smul_smul]
-  push_cast
-  rfl
+  rw [F.Xop_eq_sum_nOp, hat_mul_sum _ _ F.hM, gval]
+  calc
+    (∑ i : HatIdx M, F.Qproj T *
+        (((hatEpsilon F.P M i.1 : ℝ) : ℂ) •
+          (F.nOp i - (1 / 2 : ℂ) • (1 : TensorPow M))))
+        = ∑ i : HatIdx M,
+            (((hatEpsilon F.P M i.1 *
+              ((if i ∈ T then (1 : ℝ) else 0) - 1 / 2) : ℝ) : ℂ)) • F.Qproj T := by
+              apply Finset.sum_congr rfl
+              intro i _
+              rw [mul_smul_matrix_tensorPow, F.Qproj_mul_nOp_sub_half,
+                scalar_multiple_is_associative_tensorPow]
+              push_cast
+              rfl
+    _ = (∑ i : HatIdx M,
+          (((hatEpsilon F.P M i.1 *
+            ((if i ∈ T then (1 : ℝ) else 0) - 1 / 2) : ℝ) : ℂ))) • F.Qproj T :=
+          hat_sum_smul _ _ F.hM
+    _ = ((∑ i : HatIdx M, hatEpsilon F.P M i.1 *
+          ((if i ∈ T then (1 : ℝ) else 0) - 1 / 2) : ℝ) : ℂ) • F.Qproj T := by
+          rw [Complex.ofReal_sum]
 
 /-- 本文 Step 2 の左の鎖: `X̂^k Q̂_ε = ĝ(ε)^k Q̂_ε`。 -/
 theorem Xop_pow_mul_Qproj (T : Finset (HatIdx M)) (k : ℕ) :
@@ -87,7 +230,7 @@ theorem Xop_pow_mul_Qproj (T : Finset (HatIdx M)) (k : ℕ) :
   | zero =>
     calc X ^ 0 * Q = 1 * Q := by rw [pow_zero]
       _ = Q := identity_matrix_mul_tensorPow Q
-      _ = (1 : ℂ) • Q := (one_smul ℂ Q).symm
+      _ = (1 : ℂ) • Q := (one_smul_tensorPow Q).symm
       _ = G ^ 0 • Q := by rw [pow_zero]
   | succ k ih =>
     calc X ^ (k + 1) * Q = (X * X ^ k) * Q := by rw [pow_succ']
@@ -108,7 +251,7 @@ theorem Qproj_mul_Xop_pow (T : Finset (HatIdx M)) (k : ℕ) :
   | zero =>
     calc Q * X ^ 0 = Q * 1 := by rw [pow_zero]
       _ = Q := mul_identity_matrix_tensorPow Q
-      _ = (1 : ℂ) • Q := (one_smul ℂ Q).symm
+      _ = (1 : ℂ) • Q := (one_smul_tensorPow Q).symm
       _ = G ^ 0 • Q := by rw [pow_zero]
   | succ k ih =>
     calc Q * X ^ (k + 1) = Q * (X ^ k * X) := by rw [pow_succ]
@@ -131,17 +274,24 @@ theorem partialExpSum_mul_Qproj (T : Finset (HatIdx M)) (K : ℕ) :
   set X := F.Xop
   set G : ℂ := ((F.gval T : ℝ) : ℂ)
   calc F.partialExpSum K * Q
-      = ∑ k ∈ Finset.range (K + 1), ((1 / (k.factorial : ℂ)) • X ^ k) * Q := Finset.sum_mul _ _ _
+      = ∑ k ∈ Finset.range (K + 1), ((1 / (k.factorial : ℂ)) • X ^ k) * Q :=
+          range_sum_mul K _ Q
     _ = ∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) • (X ^ k * Q) :=
           Finset.sum_congr rfl fun k _ => smul_mul_matrix_tensorPow _ _ _
     _ = ∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) • (G ^ k • Q) :=
           Finset.sum_congr rfl fun k _ => by rw [F.Xop_pow_mul_Qproj T k]
     _ = ∑ k ∈ Finset.range (K + 1), ((1 / (k.factorial : ℂ)) * G ^ k) • Q :=
           Finset.sum_congr rfl fun k _ => scalar_multiple_is_associative_tensorPow _ _ _
-    _ = (∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) * G ^ k) • Q := Finset.sum_smul.symm
+    _ = (∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) * G ^ k) • Q :=
+          range_sum_smul K _ Q
     _ = (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q := by
           congr 1
-          exact Finset.sum_congr rfl fun k _ => one_div_mul_eq_div _ _
+          exact Finset.sum_congr rfl fun k _ => by
+            calc
+              (1 / (k.factorial : ℂ)) * G ^ k
+                  = G ^ k * (1 / (k.factorial : ℂ)) :=
+                    complex_numbers_form_a_field_mul_comm _ _
+              _ = G ^ k / (k.factorial : ℂ) := by simp only [div_eq_mul_inv, one_mul]
 
 /-- 本文 Step 3 の右の部分和の鎖。 -/
 theorem Qproj_mul_partialExpSum (T : Finset (HatIdx M)) (K : ℕ) :
@@ -151,17 +301,24 @@ theorem Qproj_mul_partialExpSum (T : Finset (HatIdx M)) (K : ℕ) :
   set X := F.Xop
   set G : ℂ := ((F.gval T : ℝ) : ℂ)
   calc Q * F.partialExpSum K
-      = ∑ k ∈ Finset.range (K + 1), Q * ((1 / (k.factorial : ℂ)) • X ^ k) := Finset.mul_sum _ _ _
+      = ∑ k ∈ Finset.range (K + 1), Q * ((1 / (k.factorial : ℂ)) • X ^ k) :=
+          mul_range_sum K _ Q
     _ = ∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) • (Q * X ^ k) :=
           Finset.sum_congr rfl fun k _ => mul_smul_matrix_tensorPow _ _ _
     _ = ∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) • (G ^ k • Q) :=
           Finset.sum_congr rfl fun k _ => by rw [F.Qproj_mul_Xop_pow T k]
     _ = ∑ k ∈ Finset.range (K + 1), ((1 / (k.factorial : ℂ)) * G ^ k) • Q :=
           Finset.sum_congr rfl fun k _ => scalar_multiple_is_associative_tensorPow _ _ _
-    _ = (∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) * G ^ k) • Q := Finset.sum_smul.symm
+    _ = (∑ k ∈ Finset.range (K + 1), (1 / (k.factorial : ℂ)) * G ^ k) • Q :=
+          range_sum_smul K _ Q
     _ = (∑ k ∈ Finset.range (K + 1), G ^ k / (k.factorial : ℂ)) • Q := by
           congr 1
-          exact Finset.sum_congr rfl fun k _ => one_div_mul_eq_div _ _
+          exact Finset.sum_congr rfl fun k _ => by
+            calc
+              (1 / (k.factorial : ℂ)) * G ^ k
+                  = G ^ k * (1 / (k.factorial : ℂ)) :=
+                    complex_numbers_form_a_field_mul_comm _ _
+              _ = G ^ k / (k.factorial : ℂ) := by simp only [div_eq_mul_inv, one_mul]
 
 /-- 本文 Step 3 の準備: 指数行列の部分和は `V̂'` へ収束する。 -/
 theorem partialExpSum_tendsto : Tendsto (fun K => F.partialExpSum K) atTop (𝓝 F.Vprime) := by

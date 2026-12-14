@@ -6,6 +6,8 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimMinusProjectorC
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimMinusProjectorCommutes
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonCommutesWithW
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.PhysicalSymTransferBridge
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 
 set_option maxHeartbeats 1000000
 
@@ -79,7 +81,7 @@ theorem W_on_weighted_check_Q (P : IsingParam) (r : ℕ)
   intro hχ
   change χ = 1 at hχ
   change W * F.Qproj T = lam • F.Qproj T ∧ F.Qproj T * W = lam • F.Qproj T
-  simp only [hχ, one_smul, one_mul] at hleft hright
+  simp only [hχ, one_smul_tensorPow, complex_numbers_form_a_field_one_mul] at hleft hright
   exact ⟨hleft, hright⟩
 
 /-- **本文 `W_on_weighted_hat_Q`**。 -/
@@ -133,7 +135,7 @@ theorem W_on_weighted_hat_Q (r : ℕ) (F : HatFermiSetup (r + 2))
   intro hχ
   change χ = 1 at hχ
   change W * F.Qproj T = lam • F.Qproj T ∧ F.Qproj T * W = lam • F.Qproj T
-  simp only [hχ, one_smul, one_mul] at hleft hright
+  simp only [hχ, one_smul_tensorPow, complex_numbers_form_a_field_one_mul] at hleft hright
   exact ⟨hleft, hright⟩
 
 

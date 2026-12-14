@@ -10,11 +10,84 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimActionTCheckVprime
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimPeriodicityOfHatFermi
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfRealArgument
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarIdentityCommutes
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfMatricesDistributes
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixDifference
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixDifferenceZeroIffEqual
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 
 namespace Ising2D
 namespace HatFermiSetup
 
 variable {M : ℕ} (F : HatFermiSetup M)
+
+private theorem sum_mul_right_hat (W : TensorPow M) (X : HatIdx M → TensorPow M)
+    (hM : 2 ≤ M) : (∑ i : HatIdx M, X i) * W = ∑ i : HatIdx M, X i * W := by
+  have hcard : Fintype.card (HatIdx M) ≠ 0 := by rw [HatIdx.card]; omega
+  obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hcard
+  let e : HatIdx M ≃ Fin (m + 1) := (Fintype.equivFin _).trans (finCongr hm)
+  calc
+    (∑ i : HatIdx M, X i) * W
+        = (∑ j : Fin (m + 1), X (e.symm j)) * W := by
+            rw [(e.symm.sum_comp X).symm]
+    _ = ∑ j : Fin (m + 1), X (e.symm j) * W :=
+          finite_sum_mul_of_matrices_tensorPow W m _
+    _ = ∑ i : HatIdx M, X i * W := e.symm.sum_comp (fun i => X i * W)
+
+private theorem mul_sum_right_hat (W : TensorPow M) (X : HatIdx M → TensorPow M)
+    (hM : 2 ≤ M) : W * (∑ i : HatIdx M, X i) = ∑ i : HatIdx M, W * X i := by
+  have hcard : Fintype.card (HatIdx M) ≠ 0 := by rw [HatIdx.card]; omega
+  obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hcard
+  let e : HatIdx M ≃ Fin (m + 1) := (Fintype.equivFin _).trans (finCongr hm)
+  calc
+    W * (∑ i : HatIdx M, X i)
+        = W * (∑ j : Fin (m + 1), X (e.symm j)) := by
+            rw [(e.symm.sum_comp X).symm]
+    _ = ∑ j : Fin (m + 1), W * X (e.symm j) :=
+          mul_finite_sum_of_matrices_tensorPow W m _
+    _ = ∑ i : HatIdx M, W * X i := e.symm.sum_comp (fun i => W * X i)
+
+private theorem sub_mul_right (A B C : TensorPow M) :
+    (A - B) * C = A * C - B * C := by
+  calc
+    (A - B) * C = (A + -B) * C := by rw [sub_eq_add_neg_tensorPow]
+    _ = A * C + (-B) * C := add_mul_matrix_tensorPow _ _ _
+    _ = A * C + -(B * C) := by rw [neg_mul_matrix_tensorPow]
+    _ = A * C - B * C := (sub_eq_add_neg_tensorPow _ _).symm
+
+private theorem mul_sub_right (A B C : TensorPow M) :
+    C * (A - B) = C * A - C * B := by
+  calc
+    C * (A - B) = C * (A + -B) := by rw [sub_eq_add_neg_tensorPow]
+    _ = C * A + C * (-B) := mul_add_matrix_tensorPow _ _ _
+    _ = C * A + -(C * B) := by rw [mul_neg_matrix_tensorPow]
+    _ = C * A - C * B := (sub_eq_add_neg_tensorPow _ _).symm
+
+private theorem sub_sub_cancel_right (A B C : TensorPow M) :
+    (A - B) - (C - B) = A - C := by
+  ext k l
+  simp only [Matrix.sub_apply]
+  calc
+    (A k l - B k l) - (C k l - B k l)
+        = (A k l - B k l) + -(C k l - B k l) := sub_eq_add_neg _ _
+    _ = (A k l - B k l) + (B k l - C k l) := by
+          rw [complex_reversed_difference (C k l) (B k l)]
+    _ = (A k l + -B k l) + (B k l + -C k l) := by simp only [sub_eq_add_neg]
+    _ = A k l + (-B k l + (B k l + -C k l)) :=
+          complex_numbers_form_a_field_add_assoc _ _ _
+    _ = A k l + ((-B k l + B k l) + -C k l) := by
+          exact congrArg (fun z : ℂ => A k l + z)
+            (complex_numbers_form_a_field_add_assoc _ _ _).symm
+    _ = A k l + (0 + -C k l) := by rw [neg_add_self_complex]
+    _ = A k l + -C k l := by rw [complex_zero_plus_is_original]
+    _ = A k l - C k l := by rw [sub_eq_add_neg]
 
 /-- 本文の準備 5: `[X̂,W]` を各数演算子との交換子の和へ展開する。 -/
 theorem lie_Xop_eq_sum (W : TensorPow M) :
@@ -23,14 +96,22 @@ theorem lie_Xop_eq_sum (W : TensorPow M) :
         ((F.nOp i * W) - (W * F.nOp i)) := by
   let U : TensorPow M := (1 / 2 : ℂ) • 1
   have hUW : U * W = W * U := by
-    simp [U]
+    exact (matrix_sub_eq_zero_iff_tensorPow _ _).1
+      (scalar_identity_commutes_tensorPow (1 / 2 : ℂ) W)
   have hterm (c : ℂ) (A : TensorPow M) :
       (c • (A - U)) * W - W * (c • (A - U)) = c • (A * W - W * A) := by
-    simp only [smul_mul_assoc, mul_smul_comm, sub_mul, mul_sub, smul_sub]
-    rw [hUW]
-    abel
+    calc
+      (c • (A - U)) * W - W * (c • (A - U))
+          = c • ((A - U) * W) - c • (W * (A - U)) := by
+              rw [smul_mul_matrix_tensorPow, mul_smul_matrix_tensorPow]
+      _ = c • (((A - U) * W) - (W * (A - U))) := (smul_sub_tensorPow c _ _).symm
+      _ = c • ((A * W - U * W) - (W * A - W * U)) := by
+            rw [sub_mul_right, mul_sub_right]
+      _ = c • ((A * W - U * W) - (W * A - U * W)) := by rw [hUW]
+      _ = c • (A * W - W * A) := by rw [sub_sub_cancel_right]
   unfold Xop
-  rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  rw [sum_mul_right_hat W _ F.hM, mul_sum_right_hat W _ F.hM,
+    ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro i _
   exact hterm _ _
@@ -99,12 +180,12 @@ theorem lie_Xop_psiDag (k : HatIdx M) :
       ((hatEpsilon F.P M k.1 : ℝ) : ℂ) • F.cre k := by
   rw [F.lie_Xop_eq_sum]
   simp_rw [F.lie_nOp_psiDag]
-  rw [Finset.sum_eq_single k]
-  · simp
-  · intro i _ hik
-    simp [hik]
-  · intro h
-    exact absurd (Finset.mem_univ k) h
+  have hsingle := finite_sum_of_matrices_with_single_nonzero_term
+    (fun i : HatIdx M => ((hatEpsilon F.P M i.1 : ℝ) : ℂ) •
+      ((if i = k then (1 : ℂ) else 0) • F.cre i)) k
+    (by intro i hik; simp [hik])
+  rw [hsingle]
+  simp
 
 /-- `periodicity_of_hat_fermi` から得る `ε̂_{μ̄} = ε̂_μ`。 -/
 theorem hatEpsilon_conj (k : HatIdx M) :

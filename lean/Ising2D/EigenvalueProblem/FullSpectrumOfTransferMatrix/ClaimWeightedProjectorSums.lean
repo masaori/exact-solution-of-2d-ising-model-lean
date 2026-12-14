@@ -60,7 +60,8 @@ theorem minus_projector_as_weighted_sum_of_hat_Q {r : ℕ} (F : HatFermiSetup (r
     epsProjMinus (r + 1) = epsProjMinus (r + 1) * 1 :=
       (mul_identity_matrix_tensorPow _).symm
     _ = epsProjMinus (r + 1) * binaryWordMatrixSum_tensorPow r
-      (fun ε => F.Qproj (HatFermiSetup.finsetOfBinWord ε)) := by rw [F.sum_Qproj_step2]
+      (fun ε => F.Qproj (HatFermiSetup.finsetOfBinWord ε)) := by
+        rw [← F.sum_Qproj_eq_binWordSum, F.sum_Qproj]
     _ = binaryWordMatrixSum_tensorPow r
       (fun ε => epsProjMinus (r + 1) * F.Qproj (HatFermiSetup.finsetOfBinWord ε)) :=
         mul_binaryWordMatrixSum_tensorPow r _ _

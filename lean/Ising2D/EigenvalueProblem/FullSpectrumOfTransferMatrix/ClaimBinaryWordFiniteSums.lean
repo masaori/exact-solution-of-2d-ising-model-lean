@@ -3,6 +3,11 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpOfFiniteSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfRealProducts
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimTraceOfEpsilonVMinusViaHatEigenvalues
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesHalfIsQuotientByTwo
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTwiceQuotientByTwoIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 
 namespace Ising2D
 
@@ -169,11 +174,15 @@ theorem sum_over_binary_words_of_exponentials_is_product_of_cosh
     calc v j 1 + v j 0
         = Real.exp (a j * ((1 : ℝ) - 1 / 2)) +
             Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by simp [v]
-      _ = Real.exp (a j * (1 / 2)) + Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by norm_num
+      _ = Real.exp (a j * (1 / 2)) + Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by
+        rw [real_one_minus_half_is_half]
       _ = Real.exp (a j * (1 / 2)) + Real.exp (a j * (-(1 / 2))) := by norm_num
-      _ = Real.exp (a j * (1 / 2)) + Real.exp (-(a j * (1 / 2))) := by rw [mul_neg]
-      _ = Real.exp (a j / 2) + Real.exp (-(a j / 2)) := by rw [mul_one_div]
-      _ = 2 * ((Real.exp (a j / 2) + Real.exp (-(a j / 2))) / 2) := by ring
+      _ = Real.exp (a j * (1 / 2)) + Real.exp (-(a j * (1 / 2))) := by
+        rw [real_times_negation_is_negation_of_product]
+      _ = Real.exp (a j / 2) + Real.exp (-(a j / 2)) := by
+        rw [real_times_half_is_quotient_by_two]
+      _ = 2 * ((Real.exp (a j / 2) + Real.exp (-(a j / 2))) / 2) :=
+        (real_twice_quotient_by_two_is_original _).symm
       _ = 2 * Real.cosh (a j / 2) := by rw [Real.cosh_eq]
   calc binaryWordRealSum r (fun ε =>
         Real.exp (∑ j, a j * (((ε j : Fin 2).val : ℝ) - 1 / 2)))
@@ -207,18 +216,23 @@ theorem signed_sum_over_binary_words_of_exponentials_is_product_of_sinh
       _ = Real.exp (a j * ((1 : ℝ) - 1 / 2)) +
             (-1 : ℝ) * Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by rw [one_mul]
       _ = Real.exp (a j * ((1 : ℝ) - 1 / 2)) +
-            (-Real.exp (a j * ((0 : ℝ) - 1 / 2))) := by rw [neg_one_mul]
+            (-Real.exp (a j * ((0 : ℝ) - 1 / 2))) := by
+        rw [real_minus_one_times_is_negation]
       _ = Real.exp (a j * ((1 : ℝ) - 1 / 2)) -
             Real.exp (a j * ((0 : ℝ) - 1 / 2)) :=
           (sub_eq_add_neg _ _).symm
       _ = Real.exp (a j * (1 / 2)) -
-            Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by norm_num
+            Real.exp (a j * ((0 : ℝ) - 1 / 2)) := by
+        rw [real_one_minus_half_is_half]
       _ = Real.exp (a j * (1 / 2)) -
             Real.exp (a j * (-(1 / 2))) := by norm_num
       _ = Real.exp (a j * (1 / 2)) -
-            Real.exp (-(a j * (1 / 2))) := by rw [mul_neg]
-      _ = Real.exp (a j / 2) - Real.exp (-(a j / 2)) := by rw [mul_one_div]
-      _ = 2 * ((Real.exp (a j / 2) - Real.exp (-(a j / 2))) / 2) := by ring
+            Real.exp (-(a j * (1 / 2))) := by
+        rw [real_times_negation_is_negation_of_product]
+      _ = Real.exp (a j / 2) - Real.exp (-(a j / 2)) := by
+        rw [real_times_half_is_quotient_by_two]
+      _ = 2 * ((Real.exp (a j / 2) - Real.exp (-(a j / 2))) / 2) :=
+        (real_twice_quotient_by_two_is_original _).symm
       _ = 2 * Real.sinh (a j / 2) := by rw [Real.sinh_eq]
   have hword (ε : Fin (r + 1) → Fin 2) :
       (-1 : ℝ) ^ ((r + 1) - (CheckFermi.finsetOfWord ε).card) *
