@@ -434,6 +434,8 @@
 
 ## 現在地
 
+2026-12-14: 負セクターの境界項・転送作用、二進語の重み、全固有値の重み計算と固有射影を本文の引用に合わせた。一対一の台帳から 13 行を削除した。二進語の有限和のファイルは本文との対応を終えた。
+
 2026-12-14: 分配関数の σᶻ の作用、二次元転送行列、第一・第二転送行列の有限和、対称化転送行列、射影子の具体版を本文の引用に合わせた。一対一の台帳から 23 行を削除した。
 
 2026-12-14: 転送行列の指数の成分ごとの収束は、本文が引用する `exp_converges` の具体版から得る。使われなくなった補助定理は `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimMatrixTendstoEntry.lean` へ移した。
@@ -1306,18 +1308,17 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 分配関数の射影と Jordan–Wigner の残りの一対一 | 未着手 | なし | `ProjectionAndJordanWigner/` に残る本文との対応をファイルごとに直す |
 | 一対一 | 分配関数の転送行列表示の残りの一対一 | 未着手 | なし | `TransferMatrixRepresentation/` に残る本文との対応をファイルごとに直す |
 | 一対一 | 固有値問題の (+) セクターの章の一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル。約 300 行） | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue`。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
-| 一対一 | 負セクターの実対称性と正定値性の具体版を本文に合わせる | 進行中（複素数の体と実数の 1/2 の包含に関する 3 行は済み） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimVMinusPositiveDefinite.lean`。残る行を同じファイルの単位で進める |
+| 一対一 | 負セクターの実対称性と正定値性の具体版を本文に合わせる | 進行中（境界項の因子表示を含む 4 行は済み） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimVMinusPositiveDefinite.lean`。残る行を同じファイルの単位で進める |
 | 一対一 | 負セクターの零モード対角化の具体版を本文に合わせる | 進行中（本文のみ 12 行は済み） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeSignedDiagonalization.lean`。Lean のみ 7 行が残る |
 | 一対一 | 負セクターの固有値の具体版を本文に合わせる | 進行中（本文のみ 11 行は済み） | 本文が引く有限和の補題の添字を合わせる | `EigenvalueProblem/MinusSectorDiagonalization/ClaimEigenvaluesHatVprime.lean`。残る行を同じファイルの単位で進める |
-| 一対一 | 負セクターの転送行列の作用の具体版を本文に合わせる | 進行中（本文のみ 23 行は済み、3 行が残る） | 指数共役と複素指数の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimActionTHatVprime.lean`。残る 3 行は別章の証明経路を揃えてから進める |
+| 一対一 | 負セクターの転送行列の作用の具体版を本文に合わせる | 進行中（実数の複素包含を合わせ、2 行が残る） | 指数共役と複素指数の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimActionTHatVprime.lean`。残る行は別章の証明経路を揃えてから進める |
 | 一対一 | (−) セクターの対角化の章の残るファイルの一対一 | 未着手 | exp の四つの主張の行（それを引く行だけ） | `EigenvalueProblem/MinusSectorDiagonalization`。着手前に対象ファイルを行として分ける |
-| 一対一 | 全固有値の重み計算の具体版を本文に合わせる | 進行中（重みの値と総数の 11 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimEpsilonProjectorsOnEigenmatrix.lean`・`ClaimSectorWeightCounts.lean`。残る行をファイルごとに進める |
+| 一対一 | 全固有値の重み計算の具体版を本文に合わせる | 進行中（重みの値と総数に関する 13 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimEpsilonProjectorsOnEigenmatrix.lean`・`ClaimSectorWeightCounts.lean`。残る行をファイルごとに進める |
 | 一対一 | 転送行列の全固有値定理の具体版を本文に合わせる | 進行中（主定理の本文のみ 6 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/TheoremFullSpectrumOfSymmetrizedTransferMatrix.lean`。同じファイルの残る行を進める |
 | 一対一 | 固有値によるトレース公式の具体版を本文に合わせる | 進行中（対応する本文のみ 5 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/TraceFormula.lean`。同じファイルの残る行を進める |
-| 一対一 | 転送行列の固有射影の具体版を本文に合わせる | 進行中（本文のみ 15 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimEigenprojectorOfW.lean`。冪等性の本文のみ 1 行などが残る |
+| 一対一 | 転送行列の固有射影の具体版を本文に合わせる | 進行中（本文の引用 7 行を接続） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimEigenprojectorOfW.lean`。冪等性の本文のみ 1 行などが残る |
 | 一対一 | 負セクター射影の重み付き和の具体版を本文に合わせる | 進行中（本文のみ 10 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimWeightedProjectorSums.lean`。残る行を同じファイルの単位で進める |
 | 一対一 | 負セクターの ε と転送行列のトレースの具体版を本文に合わせる | 未着手 | 別章の共通補題に畳まれた計算を本文の段へ戻す | `EigenvalueProblem/MinusSectorSelectionRule/ClaimTraceOfEpsilonVMinus.lean`。本文との引用の差 4 行 |
-| 一対一 | 二進語の有限和の具体版を本文に合わせる | 進行中（本文のみ 9 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimBinaryWordFiniteSums.lean`。残る行を同じファイルの単位で進める |
 | 一対一 | 重み付き同時固有射影における転送行列の作用の具体版を本文に合わせる | 進行中（本文のみ 4 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimWOnWeightedJointEigenprojectors.lean`。残る行を同じファイルの単位で進める |
 | 一対一 | 負セクターの固有値全体の具体版を本文に合わせる | 進行中（4 行は済み、6 行が残る） | 引用先の補題の内部依存を本文の経路に合わせる | `EigenvalueProblem/MinusSectorSelectionRule/ClaimOddSectorEigenvaluesOfVMinus.lean`。残る 6 行は別の補題と共通する内部依存 |
 | 一対一 | (−) セクターの選択則と転送行列の全固有値の残るファイルの一対一 | 未着手 | exp の四つの主張の行（それを引く行だけ） | `EigenvalueProblem/MinusSectorSelectionRule`・`FullSpectrumOfTransferMatrix`。着手前に対象ファイルを行として分ける |

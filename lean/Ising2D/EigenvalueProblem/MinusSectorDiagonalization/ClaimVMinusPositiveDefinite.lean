@@ -466,6 +466,102 @@ theorem boundaryYXY_hasRealEntries_minus (r : ℕ) :
       exact pauliX_hasRealEntries                       -- `pauli_x_has_real_entries`（第 `2` から第 `M_col-1` 因子）
 
 
+/-- 本文 `iH_minus_is_real_symmetric` の境界項 `Y_{M_col} Z_1 = (-i)G` の鎖。 -/
+theorem Y_last_mul_Z_zero_minus (r : ℕ) :
+    Y (Fin.last (r + 1)) * Z (0 : Fin (r + 2))
+      = (-Complex.I) • finiteMatrixProduct (r + 1) (boundaryGFactor r) := by
+  have hinj := (finIndexToZZ_bijective_onto_index_set (r + 2)).1
+  have hrange := (finIndexToZZ_bijective_onto_index_set (r + 2)).2.1
+  -- `0` の像 `ι_{ℕ→ℤ}(0_ℕ) + 1_ℤ` は、`inclusion_nn_to_zz` の `ι(0_ℕ) := 0_ℤ`（と Lean の `Fin` の値の定義）どおりに `0_ℤ + 1_ℤ`、ℤ の `0 + 1 = 1`
+  have hzeroZ : finIndexToZZ (r + 2) (0 : Fin (r + 2)) = 1 := zero_add (1 : ℤ)
+  -- `Fin.last (r + 1)` の像 `ι_{ℕ→ℤ}(r + 1) + 1_ℤ` は、`inclusion_nn_to_zz` の再帰の式 `ι(k + 1_ℕ) := ι(k) + 1_ℤ`（と Lean の `Fin` の値・ℕ の和の定義）により定義どおり `ι_{ℕ→ℤ}(r + 2)`
+  have hlastZ : finIndexToZZ (r + 2) (Fin.last (r + 1)) = inclusionNNtoZZ (r + 2) := rfl
+  have hM2 : 2 ≤ inclusionNNtoZZ (r + 2) := by rw [inclusionNNtoZZ_eq_natCast]; omega
+  -- 人手の第 `1` 因子と第 `M_col` 因子は異なる（人手の添字 `1_ℤ` と `ι_{ℕ→ℤ}(M_col)`。`def_index_set_from_one_to_n`）
+  have h0l : (0 : Fin (r + 2)) ≠ Fin.last (r + 1) := by
+    intro h
+    have := congrArg (finIndexToZZ (r + 2)) h
+    rw [hzeroZ, hlastZ] at this
+    omega
+  calc
+    Y (Fin.last (r + 1)) * Z (0 : Fin (r + 2))
+        = siteProd (r + 2) (jwFamily (Fin.last (r + 1)) pauliY) * Z (0 : Fin (r + 2)) := by
+          rw [Y_prefix_kronecker_form (Fin.last (r + 1))]      -- 準備の `Y_{M_col}` の表示（Step 1 の準備の `Y_m` の表示（`m → M_col`）。第 1 因子を分けて書く人手の 2 行目は因子の並びの書き方だけで、Lean の段は無い）
+    _ = siteProd (r + 2) (jwFamily (Fin.last (r + 1)) pauliY)
+          * siteProd (r + 2) (jwFamily (0 : Fin (r + 2)) pauliZ) := by
+          rw [Z_prefix_kronecker_form (0 : Fin (r + 2))]       -- 準備の `Z_1` の表示（Step 1 の準備の `Z_m` の表示（`m → 1`）。最後の因子を分けて書く人手の 2 行目は Lean の段が無い）
+    _ = siteProd (r + 2) (fun i =>
+          if i = 0 then pauliX * pauliZ
+          else if i = Fin.last (r + 1) then pauliY * 1 else pauliX * 1) := by
+      rw [← siteProd_mul]                               -- `kronecker_product_rule` (1)（`M → M_col`）
+      congr 1
+      funext i
+      simp only [Pi.mul_apply]
+      -- 人手の添字 `finIndexToZZ (r + 2) i ∈ {1,…,M_col}` を、第 `1` 因子の `1_ℤ`（`hzeroZ`）と第 `M_col` 因子の `ι_{ℕ→ℤ}(M_col)`（`hlastZ`）と比べる。
+      -- Lean の定義 `jwFamily` は `Fin` の元の値（ℕ）で比べるので、`finIndexToZZ_lt_iff_val_lt` で移す
+      by_cases h0 : i = 0
+      · rw [h0, jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt (r + 2) _ _).1 (by rw [hzeroZ, hlastZ]; omega)),
+          jwFamily_self, if_pos rfl]
+      · have hgt : finIndexToZZ (r + 2) (0 : Fin (r + 2)) < finIndexToZZ (r + 2) i := by
+          have := (hrange i).1
+          have : finIndexToZZ (r + 2) i ≠ finIndexToZZ (r + 2) (0 : Fin (r + 2)) := fun h => h0 (hinj _ _ h)
+          omega
+        rw [jwFamily_of_gt (A := pauliZ) ((finIndexToZZ_lt_iff_val_lt (r + 2) _ _).1 hgt), if_neg h0]
+        by_cases hl : i = Fin.last (r + 1)
+        · rw [hl, jwFamily_self, if_pos rfl]
+        · have hlt : finIndexToZZ (r + 2) i < finIndexToZZ (r + 2) (Fin.last (r + 1)) := by
+            have := (hrange i).2
+            have : finIndexToZZ (r + 2) i ≠ finIndexToZZ (r + 2) (Fin.last (r + 1)) := fun h => hl (hinj _ _ h)
+            omega
+          rw [jwFamily_of_lt ((finIndexToZZ_lt_iff_val_lt (r + 2) _ _).1 hlt), if_neg hl]
+    _ = siteProd (r + 2) (fun i =>
+          if i = 0 then pauliX * pauliZ
+          else if i = Fin.last (r + 1) then pauliY * 1 else pauliX) := by
+      rw [mul_identity_matrix pauliX]                   -- `identity_matrix_is_right_unit_of_mat_mult`（`m, n → 2`, `A → σ^x`。第 `2` から第 `M_col-1` 因子へ同時に適用）
+    _ = siteProd (r + 2) (fun i =>
+          if i = 0 then pauliX * pauliZ
+          else if i = Fin.last (r + 1) then pauliY else pauliX) := by
+      rw [mul_identity_matrix pauliY]                   -- `identity_matrix_is_right_unit_of_mat_mult`（`m, n → 2`, `A → σ^y`。第 `M_col` 因子へ）
+    _ = siteProd (r + 2) (fun i =>
+          if i = 0 then (-Complex.I) • pauliY
+          else if i = Fin.last (r + 1) then pauliY else pauliX) := by
+      rw [pauliX_mul_pauliZ_eq]                         -- Step 0 の `σ^xσ^z = (-i)σ^y`
+    _ = (-Complex.I) • siteProd (r + 2) (fun i =>
+          if i = 0 then pauliY
+          else if i = Fin.last (r + 1) then pauliY else pauliX) := by
+      -- 両辺の因子の並びを `Function.update`（第 `1` 因子だけを置き換えた並び）で書く。`ite` と `Function.update` の書き方の違いだけ
+      have hupd : ∀ A : Matrix (Fin 2) (Fin 2) ℂ,
+          (fun i : Fin (r + 2) => if i = 0 then A
+            else if i = Fin.last (r + 1) then pauliY else pauliX)
+            = Function.update (fun i : Fin (r + 2) => if i = 0 then pauliY
+                else if i = Fin.last (r + 1) then pauliY else pauliX) 0 A := by
+        intro A
+        funext i
+        by_cases h0 : i = 0
+        · rw [h0, Function.update_self, if_pos rfl]
+        · rw [Function.update_of_ne h0, if_neg h0, if_neg h0]
+      rw [hupd ((-Complex.I) • pauliY)]
+      conv_rhs => rw [hupd pauliY]
+      exact siteProd_update_smul _ 0 (-Complex.I) pauliY
+                                                        -- `kronecker_multilinear` の `r = 1` の場合（`M → M_col`, `j → 1`, `c → -i`, `A_1 → σ^y`, `A_k → σ^x`（`2 ≤ k ≤ M_col-1`）, `A_{M_col} → σ^y`）。具体版 `siteProd_update_smul`
+    _ = (-Complex.I) • siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)) := by
+      congr 2                                           -- 準備の `G` の表示（`boundaryYXYFamily` の `∨` と `ite` の書き方の違いだけ）
+      funext i
+      -- 人手のサイト `1`・`M_col` の添字は `1_ℤ`・`ι_{ℕ→ℤ}(M_col)`（`def_index_set_from_one_to_n`）で、`0`・`Fin.last (r + 1)` の像（`hzeroZ`・`hlastZ`）も同じ値
+      have hf : firstSite (r + 2) (by omega) = (0 : Fin (r + 2)) :=
+        hinj _ _ (by rw [finIndexToZZ_firstSite, hzeroZ])
+      have hl : lastSite (r + 2) (by omega) = Fin.last (r + 1) :=
+        hinj _ _ (by rw [finIndexToZZ_lastSite, hlastZ])
+      simp only [boundaryYXYFamily, hf, hl]
+      by_cases h0 : i = 0
+      · rw [if_pos h0, if_pos (Or.inl h0)]
+      · rw [if_neg h0]
+        by_cases hl' : i = Fin.last (r + 1)
+        · rw [if_pos hl', if_pos (Or.inr hl')]
+        · rw [if_neg hl', if_neg (by tauto)]
+    _ = (-Complex.I) • finiteMatrixProduct (r + 1) (boundaryGFactor r) := by
+      rw [boundaryG_kronecker_form_minus]                     -- 準備の `G` の表示（主張の `G` の有限積から因子の並びまでの 4 行。`boundaryG_kronecker_form` を右辺から左辺へ）
+
 /-- 本文 `iH_minus_is_real_symmetric` の Pauli 表示。境界項は正符号で入る。 -/
 theorem S1minus_eq_K1_smul_add (K1 : ℂ) (r : ℕ) :
     (Complex.I * K1) • H1minus (r + 2) =
@@ -485,7 +581,7 @@ theorem S1minus_eq_K1_smul_add (K1 : ℂ) (r : ℕ) :
     _ = (Complex.I * K1) • ((∑ m : Fin (r + 1),
           (-Complex.I) • (sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m))) +
           (-Complex.I) • G) := by
-            rw [Y_last_mul_Z_zero, boundaryG_kronecker_form_minus]
+            rw [Y_last_mul_Z_zero_minus, boundaryG_kronecker_form_minus]
     _ = (Complex.I * K1) • ((-Complex.I) • D + (-Complex.I) • G) := by
           rw [finite_sum_smul_tensorPow (-Complex.I) r]
     _ = (Complex.I * K1) • ((-Complex.I) • (D + G)) := by
