@@ -55,7 +55,7 @@ Lean 側の `factorization_of_A_theta_general` は `K_2^*` を任意の実数と
 | --- | --- |
 | `e_+e_-` の 3 行 | `factorization_prep_exp_mul_exp_neg` |
 | `e_+ + e_-` の 4 行（2 行目の定義の展開は段を置かない） | `factorization_prep_exp_add_exp_neg` |
-| `e_+` の 4 行（2 行目の定義の展開は段を置かない） | `factorization_prep_exp_eq_cos_add_sin` |
+| `e_+` の 2 行（定義の展開は段を置かない） | `factorization_prep_exp_eq_cos_add_sin` |
 | `e_-` の 4 行（2 行目の定義の展開は段を置かない） | `factorization_prep_exp_neg_eq_cos_sub_sin` |
 | `a^2 + b^2e_+e_+` の 7 行 | `factorization_aux_plus`（`(c_1)_ℂ` は準備の 1 本目と同じく `(cosh 2K_1)_ℂ` のまま置く） |
 | `a^2 + b^2e_-e_-` の 7 行 | `factorization_aux_minus`（同上） |
@@ -65,7 +65,8 @@ Lean 側の `factorization_of_A_theta_general` は `K_2^*` を任意の実数と
 （`ClaimScalarExpProductAndZero.lean`）で引く。
 `euler_formula_cos_sin` の第 1・2 式は、主張の読み（`-iθ` は `-(iθ)`、分母の `2` は `2_ℂ`）のまま
 `euler_cos_real_inclusion`・`euler_sin_real_inclusion`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimEulerFormulaCosSin.lean`）で引く。
-人手は `e_- := exp((-i)(θ)_ℂ)` と置くので、準備の 5〜7 本目は人手どおり `negative_i_times_complex_is_negation_of_i_times`
+準備の 6 本目は `imported_real_euler` で引く。
+人手は `e_- := exp((-i)(θ)_ℂ)` と置くので、準備の 5・7 本目は人手どおり `negative_i_times_complex_is_negation_of_i_times`
 （`neg_I_mul_eq_neg_of_I_mul`）で `exp(-(i(θ)_ℂ))` へ書き換える行を挟む。
 「`(2)_ℂ ≠ 0_ℂ`・`(2)_ℂ i ≠ 0_ℂ` と ℂ の四則」「ℂ の分配律と積の交換律・結合律」の行は `field_simp`・`ring` で閉じる。
 
@@ -106,6 +107,7 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionB1B2
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
@@ -212,26 +214,12 @@ theorem factorization_prep_exp_add_exp_neg (θ : ℝ) :
         rw [← euler_cos_real_inclusion]                            -- 4 行目: `euler_formula_cos_sin` の第 1 式
 
 /-- **人手 `factorization_of_A_theta_general` の準備の 6 本目**:
-`e_+ = (cos θ)_ℂ + i(sin θ)_ℂ`。人手の 4 行と calc の 4 段が対応する: 人手の 1・3・4 行目と
-calc の 1・2・4 段が 1 対 1 で、人手の 2 行目（`e_±` の定義の展開）は Lean では `e_±` を展開した式で書くので段を置かない。
-calc の 3 段目は人手の行の無い略記の読み替え（`(2)_ℂ` を `euler_formula_cos_sin` の `2_ℂ` と書く）である。 -/
+`e_+ = (cos θ)_ℂ + i(sin θ)_ℂ`。本文が持ち込む Euler の公式を当てる。 -/
 theorem factorization_prep_exp_eq_cos_add_sin (θ : ℝ) :
     Complex.exp (Complex.I * (θ : ℂ)) = ((Real.cos θ : ℝ) : ℂ) + Complex.I * ((Real.sin θ : ℝ) : ℂ) :=
   calc Complex.exp (Complex.I * (θ : ℂ))
-      = (Complex.exp (Complex.I * (θ : ℂ)) + Complex.exp ((-Complex.I) * (θ : ℂ))) / ((2 : ℝ) : ℂ)
-          + Complex.I * ((Complex.exp (Complex.I * (θ : ℂ)) - Complex.exp ((-Complex.I) * (θ : ℂ)))
-              / (((2 : ℝ) : ℂ) * Complex.I)) := by
-        have h2 : ((2 : ℝ) : ℂ) ≠ 0 := by norm_num
-        field_simp; rw [← complex_two_eq_ofReal_two]; ring                -- 1 行目: `(2)_ℂ ≠ 0_ℂ`・`(2)_ℂ i ≠ 0_ℂ` と ℂ の四則
-    _ = (Complex.exp (Complex.I * (θ : ℂ)) + Complex.exp (-(Complex.I * (θ : ℂ)))) / ((2 : ℝ) : ℂ)
-          + Complex.I * ((Complex.exp (Complex.I * (θ : ℂ)) - Complex.exp (-(Complex.I * (θ : ℂ))))
-              / (((2 : ℝ) : ℂ) * Complex.I)) := by
-        rw [neg_I_mul_eq_neg_of_I_mul]                             -- 3 行目: `negative_i_times_complex_is_negation_of_i_times`（`z → (θ)_ℂ`）を 2 箇所へ
-    _ = (Complex.exp (Complex.I * (θ : ℂ)) + Complex.exp (-(Complex.I * (θ : ℂ)))) / 2
-          + Complex.I * ((Complex.exp (Complex.I * (θ : ℂ)) - Complex.exp (-(Complex.I * (θ : ℂ)))) / (2 * Complex.I)) := by
-        rw [← complex_two_eq_ofReal_two]                                  -- `(2)_ℂ` を `2_ℂ` と書く（`inclusion_rr_to_cc` の略記）
-    _ = ((Real.cos θ : ℝ) : ℂ) + Complex.I * ((Real.sin θ : ℝ) : ℂ) := by
-        rw [← euler_cos_real_inclusion, ← euler_sin_real_inclusion] -- 4 行目: `euler_formula_cos_sin` の第 1 式と第 2 式
+      = ((Real.cos θ : ℝ) : ℂ) + Complex.I * ((Real.sin θ : ℝ) : ℂ) :=
+        imported_real_euler θ
 
 /-- **人手 `factorization_of_A_theta_general` の準備の 7 本目**:
 `e_- = (cos θ)_ℂ - i(sin θ)_ℂ`。人手の 4 行と calc の 4 段が対応する: 人手の 1・3・4 行目と
