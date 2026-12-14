@@ -3,6 +3,12 @@ import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.ClaimBinaryWordsFo
 import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.ClaimSectorWeightCounts
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimIdempotentWithTraceOneHasNonzeroFixedColumn
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNonzeroKernelIffDetZeroTwoByTwo
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixProductAndSumEquations
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 
 namespace Ising2D
 
@@ -66,18 +72,20 @@ theorem full_spectrum_of_symmetrized_transfer_matrix (r : ℕ)
         have hne : checkMu ε ≠ lam := by
           intro heq
           exact (hnone.1 ε hχ) heq.symm
-        rw [indicatorComplexValue_eq_zero hne, mul_zero]
-      · rw [(plus_sector_weight_by_value_of_eta Fplus _).2 he, zero_mul]
+        rw [indicatorComplexValue_eq_zero hne, complex_times_zero_is_zero]
+      · rw [(plus_sector_weight_by_value_of_eta Fplus _).2 he,
+          complex_zero_times_is_zero]
     have hm (ε : Fin (r + 2) → Fin 2) :
         (minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε) *
           indicatorComplexValue lam (hatMu ε)) = 0 := by
       rcases Fminus.eta_mem (HatFermiSetup.finsetOfBinWord ε) with he | he
-      · rw [(minus_sector_weight_by_value_of_hat_eta Fminus _).2 he, zero_mul]
+      · rw [(minus_sector_weight_by_value_of_hat_eta Fminus _).2 he,
+          complex_zero_times_is_zero]
       · have hχ := (minus_sector_weight_by_value_of_hat_eta Fminus _).1 he
         have hne : hatMu ε ≠ lam := by
           intro heq
           exact (hnone.2 ε hχ) heq.symm
-        rw [indicatorComplexValue_eq_zero hne, mul_zero]
+        rw [indicatorComplexValue_eq_zero hne, complex_times_zero_is_zero]
     have hPi : eigenprojectorOfW r Fminus lam = 0 := by
       let Qplus (ε : Fin (r + 2) → Fin 2) : TensorPow (r + 2) :=
         Fplus.Qproj (CheckFermi.finsetOfWord ε)
@@ -95,7 +103,7 @@ theorem full_spectrum_of_symmetrized_transfer_matrix (r : ℕ)
           ((0 : ℂ) • (1 : TensorPow (r + 2))) * Q =
               (0 : ℂ) • ((1 : TensorPow (r + 2)) * Q) :=
             smul_mul_matrix_tensorPow _ _ _
-          _ = (0 : ℂ) • Q := by rw [one_mul]
+          _ = (0 : ℂ) • Q := by rw [identity_matrix_mul_tensorPow]
       change binaryWordMatrixSum_tensorPow (r + 1) (fun ε => cp ε • Qplus ε) +
         binaryWordMatrixSum_tensorPow (r + 1) (fun ε => cm ε • Qminus ε) = 0
       calc
@@ -116,9 +124,10 @@ theorem full_spectrum_of_symmetrized_transfer_matrix (r : ℕ)
             rw [mul_binaryWordMatrixSum_tensorPow, mul_binaryWordMatrixSum_tensorPow]
         _ = (0 : TensorPow (r + 2)) * binaryWordMatrixSum_tensorPow (r + 1) Qplus +
             (0 : TensorPow (r + 2)) * binaryWordMatrixSum_tensorPow (r + 1) Qminus := by
-            rw [zero_smul]
-        _ = (0 : TensorPow (r + 2)) + 0 := by rw [zero_mul, zero_mul]
-        _ = 0 := zero_add 0
+            rw [zero_smul_tensorPow]
+        _ = (0 : TensorPow (r + 2)) + 0 := by
+            rw [zero_matrix_mul_tensorPow, zero_matrix_mul_tensorPow]
+        _ = 0 := matrix_add_zero_matrix_tensorPow 0
     have hxzero : x = 0 := by
       calc
         x = eigenprojectorOfW r Fminus lam *ᵥ y := hfix

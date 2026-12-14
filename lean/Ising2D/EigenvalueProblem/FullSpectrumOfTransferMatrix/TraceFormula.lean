@@ -9,6 +9,11 @@ import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimSelectionRuleOfVM
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfConstantRealIsPower
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteProductsOfComplexOnesAndWithZeroFactor
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfSumOverBinaryWords
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimRealInclusionPreservesSumOverBinaryWords
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.PhysicalPartitionFunctionSandwich
@@ -25,20 +30,20 @@ theorem power_mul_eigenprojector {M : ℕ} (V Q : TensorPow M) (lam : ℝ)
   | zero =>
     calc
       V ^ 0 * Q = (1 : TensorPow M) * Q := by rw [pow_zero]
-      _ = Q := one_mul Q
-      _ = (1 : ℂ) • Q := (one_smul ℂ Q).symm
+      _ = Q := identity_matrix_mul_tensorPow Q
+      _ = (1 : ℂ) • Q := (one_smul_tensorPow Q).symm
       _ = (((1 : ℝ) : ℂ)) • Q := rfl
       _ = (((lam ^ 0 : ℝ) : ℂ)) • Q := by rw [pow_zero]
   | succ n ih =>
     calc
       V ^ (n + 1) * Q = (V ^ n * V) * Q := by rw [pow_succ]
-      _ = V ^ n * (V * Q) := by rw [mul_assoc]
+      _ = V ^ n * (V * Q) := mat_mult_associative_tensorPow _ _ _
       _ = V ^ n * ((lam : ℂ) • Q) := by rw [hVQ]
       _ = (lam : ℂ) • (V ^ n * Q) := mul_smul_matrix_tensorPow _ _ _
       _ = (lam : ℂ) • (((lam ^ n : ℝ) : ℂ) • Q) := by rw [ih]
       _ = ((lam : ℂ) * ((lam ^ n : ℝ) : ℂ)) • Q := by
             rw [scalar_multiple_is_associative_tensorPow]
-      _ = ((lam * lam ^ n : ℝ) : ℂ) • Q := by norm_cast
+      _ = ((lam * lam ^ n : ℝ) : ℂ) • Q := by rw [real_inclusion_mul]
       _ = ((lam ^ n * lam : ℝ) : ℂ) • Q := by rw [mul_comm lam]
       _ = (((lam ^ (n + 1) : ℝ) : ℂ)) • Q := by rw [pow_succ]
 
@@ -67,7 +72,7 @@ theorem trace_power_weighted_eigenprojectors {M : ℕ} (r : ℕ)
     _ = binaryWordComplexSum r (fun e => (chi e * ((lam e ^ n : ℝ) : ℂ)) * (Q e).trace) := by
           congr 1; funext e; exact trace_smul_tensorPow (card_conf_is_at_least_one M) _ _
     _ = binaryWordComplexSum r (fun e => chi e * ((lam e ^ n : ℝ) : ℂ)) := by
-          congr 1; funext e; rw [htrace e, mul_one]
+          congr 1; funext e; rw [htrace e, complex_numbers_form_a_field_mul_one]
 
 /-- 本文 `trace_of_W_power_via_full_spectrum` の Step 3 と Step 4。
 二つの射影の重み付き分解をそれぞれ代入する。 -/

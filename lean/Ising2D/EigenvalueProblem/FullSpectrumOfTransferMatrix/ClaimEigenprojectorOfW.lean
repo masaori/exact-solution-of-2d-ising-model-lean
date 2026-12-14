@@ -2,6 +2,18 @@ import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.ClaimWOnWeightedJo
 import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.ClaimMultiplicityBySectorWeights
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfSumOverBinaryWords
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixProductAndSumEquations
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 
 set_option maxHeartbeats 200000
 
@@ -195,6 +207,113 @@ theorem trace_of_eigenprojector_of_W_is_multiplicity (r : ℕ)
         binaryWordComplexSum (r + 1) minusCoef := by
           simp only [mul_one]
 
+private def constantColumns {M : ℕ} (v : Conf M → ℂ) : TensorPow M :=
+  fun i _ => v i
+
+private theorem product_column {M : ℕ} (A : TensorPow M) (v : Conf M → ℂ)
+    (i : Conf M) :
+    (A * constantColumns v) i default = (A *ᵥ v) i := by
+  simp [Matrix.mul_apply, Matrix.mulVec, constantColumns, dotProduct]
+
+private theorem matrix_mulVec_smul {M : ℕ} (a : ℂ) (A : TensorPow M)
+    (v : Conf M → ℂ) : A *ᵥ (a • v) = a • (A *ᵥ v) := by
+  have hcol : constantColumns (a • v) = a • constantColumns v := by
+    ext i j
+    rfl
+  have h := mul_smul_matrix_tensorPow a A (constantColumns v)
+  funext i
+  calc
+    (A *ᵥ (a • v)) i = (A * constantColumns (a • v)) i default :=
+      (product_column A (a • v) i).symm
+    _ = (A * (a • constantColumns v)) i default := by rw [hcol]
+    _ = (a • (A * constantColumns v)) i default := by rw [h]
+    _ = a * (A * constantColumns v) i default := rfl
+    _ = a * (A *ᵥ v) i := by rw [product_column]
+    _ = (a • (A *ᵥ v)) i := rfl
+
+private theorem matrix_add_mulVec {M : ℕ} (A B : TensorPow M)
+    (v : Conf M → ℂ) : (A + B) *ᵥ v = A *ᵥ v + B *ᵥ v := by
+  have h := add_mul_matrix_tensorPow A B (constantColumns v)
+  funext i
+  calc
+    ((A + B) *ᵥ v) i = ((A + B) * constantColumns v) i default :=
+      (product_column (A + B) v i).symm
+    _ = ((A * constantColumns v) + (B * constantColumns v)) i default :=
+      congrArg (fun T : TensorPow M => T i default) h
+    _ = (A *ᵥ v) i + (B *ᵥ v) i := by
+      rw [Matrix.add_apply, product_column, product_column]
+    _ = (A *ᵥ v + B *ᵥ v) i := rfl
+
+private theorem binaryWordMatrixSum_mul_tensorPow {M : ℕ} (r : ℕ)
+    (X : (Fin (r + 1) → Fin 2) → TensorPow M) (C : TensorPow M) :
+    binaryWordMatrixSum_tensorPow r X * C =
+      binaryWordMatrixSum_tensorPow r (fun ε => X ε * C) := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  apply numberedMatrix_injective hord hσ
+  calc
+    numberedMatrix σ (binaryWordMatrixSum_tensorPow r X * C) =
+        binaryWordMatrixSum r (fun ε => numberedMatrix σ (X ε)) * numberedMatrix σ C := by
+          rw [numberedMatrix_mul hord hσ, numberedMatrix_binaryWordMatrixSum]
+    _ = binaryWordMatrixSum r (fun ε => numberedMatrix σ (X ε) * numberedMatrix σ C) :=
+      binaryWordMatrixSum_mul r _ _
+    _ = numberedMatrix σ (binaryWordMatrixSum_tensorPow r (fun ε => X ε * C)) := by
+      rw [numberedMatrix_binaryWordMatrixSum]
+      simp only [numberedMatrix_mul hord hσ]
+
+private theorem binaryWordMatrixSum_mulVec_tensorPow {M : ℕ} (r : ℕ)
+    (X : (Fin (r + 1) → Fin 2) → TensorPow M) (v : Conf M → ℂ) :
+    (binaryWordMatrixSum_tensorPow r X) *ᵥ v = ∑ ε, X ε *ᵥ v := by
+  have h := binaryWordMatrixSum_mul_tensorPow r X (constantColumns v)
+  funext i
+  calc
+    (binaryWordMatrixSum_tensorPow r X *ᵥ v) i =
+        (binaryWordMatrixSum_tensorPow r X * constantColumns v) i default :=
+      (product_column _ v i).symm
+    _ = (binaryWordMatrixSum_tensorPow r (fun ε => X ε * constantColumns v)) i default :=
+      congrArg (fun T : TensorPow M => T i default) h
+    _ = ∑ ε, (X ε * constantColumns v) i default := by
+      rw [binaryWordMatrixSum_tensorPow_eq_sum, Matrix.sum_apply]
+    _ = ∑ ε, (X ε *ᵥ v) i := by
+      apply Finset.sum_congr rfl
+      intro ε _
+      exact product_column (X ε) v i
+    _ = (∑ ε, X ε *ᵥ v) i := by rw [Finset.sum_apply]
+
+private theorem zero_matrix_mulVec {M : ℕ} (v : Conf M → ℂ) :
+    (0 : TensorPow M) *ᵥ v = 0 := by
+  have h := zero_matrix_mul_tensorPow (constantColumns v)
+  funext i
+  have hi := congrArg (fun T : TensorPow M => T i (default : Conf M)) h
+  simpa [product_column] using hi
+
+private theorem vector_smul_zero {M : ℕ} (a : ℂ) :
+    a • (0 : Conf M → ℂ) = 0 := by
+  have h := matrix_smul_zero_matrix (m := 1) (n := 1) a
+  have h00 := congrArg (fun A : Matrix (Fin 1) (Fin 1) ℂ => A 0 0) h
+  funext i
+  simpa [Pi.smul_apply] using h00
+
+private theorem vector_smul_sub_smul {M : ℕ} (a b : ℂ) (v : Conf M → ℂ) :
+    a • v - b • v = (a - b) • v := by
+  have h := smul_sub_smul_tensorPow a b (constantColumns v)
+  funext i
+  have hi := congrArg (fun A : TensorPow M => A i (default : Conf M)) h
+  simpa [constantColumns, Pi.smul_apply, Pi.sub_apply] using hi
+
+private theorem vector_one_smul {M : ℕ} (v : Conf M → ℂ) :
+    (1 : ℂ) • v = v := by
+  have h := one_smul_tensorPow (constantColumns v)
+  funext i
+  have hi := congrArg (fun A : TensorPow M => A i (default : Conf M)) h
+  simpa [constantColumns, Pi.smul_apply] using hi
+
+private theorem vector_smul_assoc {M : ℕ} (a b : ℂ) (v : Conf M → ℂ) :
+    (a * b) • v = a • (b • v) := by
+  have h := scalar_multiple_is_associative_tensorPow a b (constantColumns v)
+  funext i
+  have hi := congrArg (fun A : TensorPow M => A i (default : Conf M)) h
+  simpa [constantColumns, Pi.smul_apply] using hi.symm
+
 private theorem weighted_eigen_term_fixes {M : ℕ} (W Q : TensorPow M)
     (χ μ lam : ℂ) (x : Conf M → ℂ)
     (hWx : W *ᵥ x = lam • x)
@@ -205,38 +324,40 @@ private theorem weighted_eigen_term_fixes {M : ℕ} (W Q : TensorPow M)
   have hv : μ • v = lam • v := by
     calc
       μ • v = (μ • (χ • Q)) *ᵥ x := (smul_mulVec_tensorPow _ _ _).symm
-      _ = ((μ * χ) • Q) *ᵥ x := by rw [smul_smul]
+      _ = ((μ * χ) • Q) *ᵥ x := by rw [scalar_multiple_is_associative_tensorPow]
       _ = ((χ * μ) • Q) *ᵥ x := by
         congr 2
-        exact mul_comm μ χ
+        exact complex_multiplication_is_commutative χ μ
       _ = ((χ • Q) * W) *ᵥ x := by rw [hQW]
       _ = (χ • Q) *ᵥ (W *ᵥ x) := mat_mult_associative_mulVec_tensorPow _ _ _
       _ = (χ • Q) *ᵥ (lam • x) := by rw [hWx]
       _ = lam • v := by
         change (χ • Q) *ᵥ (lam • x) = lam • ((χ • Q) *ᵥ x)
-        exact Matrix.mulVec_smul _ _ _
+        exact matrix_mulVec_smul lam (χ • Q) x
   by_cases hμ : μ = lam
   · calc
-      (χ • Q) *ᵥ x = ((χ * 1) • Q) *ᵥ x := by rw [mul_one]
+      (χ • Q) *ᵥ x = ((χ * 1) • Q) *ᵥ x := by
+        rw [complex_one_is_multiplicative_identity_right]
       _ = ((χ * indicatorComplexValue lam μ) • Q) *ᵥ x := by rw [indicatorComplexValue_eq_one hμ]
   · have hdiff : (μ - lam) • v = 0 := by
       calc
-        (μ - lam) • v = μ • v - lam • v := sub_smul μ lam v
-        _ = 0 := sub_eq_zero.mpr hv
+        (μ - lam) • v = μ • v - lam • v := (vector_smul_sub_smul μ lam v).symm
+        _ = 0 := (vec_sub_eq_zero_iff_tensorPow _ _).2 hv
     have hv0 : v = 0 := by
       have hne : μ - lam ≠ 0 := sub_ne_zero.mpr hμ
+      obtain ⟨invd, _, hinvd⟩ := complex_numbers_form_a_field.2.2.2.2 (μ - lam) hne
       calc
-        v = (1 : ℂ) • v := (one_smul ℂ v).symm
-        _ = ((μ - lam)⁻¹ * (μ - lam)) • v := by rw [inv_mul_cancel₀ hne]
-        _ = (μ - lam)⁻¹ • ((μ - lam) • v) := (smul_smul _ _ _).symm
-        _ = (μ - lam)⁻¹ • (0 : Conf M → ℂ) := by rw [hdiff]
-        _ = 0 := smul_zero _
+        v = (1 : ℂ) • v := (vector_one_smul v).symm
+        _ = (invd * (μ - lam)) • v := by rw [hinvd]
+        _ = invd • ((μ - lam) • v) := vector_smul_assoc invd (μ - lam) v
+        _ = invd • (0 : Conf M → ℂ) := by rw [hdiff]
+        _ = 0 := vector_smul_zero invd
     calc
       (χ • Q) *ᵥ x = v := rfl
       _ = 0 := hv0
-      _ = (0 : TensorPow M) *ᵥ x := by rw [Matrix.zero_mulVec]
-      _ = ((0 : ℂ) • Q) *ᵥ x := by rw [zero_smul]
-      _ = ((χ * 0) • Q) *ᵥ x := by rw [mul_zero]
+      _ = (0 : TensorPow M) *ᵥ x := (zero_matrix_mulVec x).symm
+      _ = ((0 : ℂ) • Q) *ᵥ x := by rw [zero_smul_tensorPow]
+      _ = ((χ * 0) • Q) *ᵥ x := by rw [complex_times_zero_is_zero]
       _ = ((χ * indicatorComplexValue lam μ) • Q) *ᵥ x := by rw [indicatorComplexValue_eq_zero hμ]
 
 /-- **本文 `eigenprojector_fixes_eigenvectors_of_W`**。 -/
@@ -276,24 +397,25 @@ theorem eigenprojector_fixes_eigenvectors_of_W (r : ℕ)
   change x = (binaryWordMatrixSum_tensorPow (r + 1) plusTerm +
     binaryWordMatrixSum_tensorPow (r + 1) minusTerm) *ᵥ x
   calc
-    x = (1 : TensorPow (r + 2)) *ᵥ x := by simp
+    x = (1 : TensorPow (r + 2)) *ᵥ x :=
+      (identity_matrix_mulVec_tensorPow x).symm
     _ = (binaryWordMatrixSum_tensorPow (r + 1) plusWeight +
           binaryWordMatrixSum_tensorPow (r + 1) minusWeight) *ᵥ x := by rw [hidentity]
     _ = (binaryWordMatrixSum_tensorPow (r + 1) plusWeight) *ᵥ x +
-          (binaryWordMatrixSum_tensorPow (r + 1) minusWeight) *ᵥ x := Matrix.add_mulVec _ _ _
+          (binaryWordMatrixSum_tensorPow (r + 1) minusWeight) *ᵥ x := matrix_add_mulVec _ _ _
     _ = (∑ ε, plusWeight ε *ᵥ x) + (∑ ε, minusWeight ε *ᵥ x) := by
-          rw [binaryWordMatrixSum_tensorPow_eq_sum, binaryWordMatrixSum_tensorPow_eq_sum,
-            Matrix.sum_mulVec, Matrix.sum_mulVec]
+          rw [binaryWordMatrixSum_mulVec_tensorPow,
+            binaryWordMatrixSum_mulVec_tensorPow]
     _ = (∑ ε, plusTerm ε *ᵥ x) + (∑ ε, minusWeight ε *ᵥ x) := by
           simp only [hp]
     _ = (∑ ε, plusTerm ε *ᵥ x) + (∑ ε, minusTerm ε *ᵥ x) := by
           simp only [hm]
     _ = (binaryWordMatrixSum_tensorPow (r + 1) plusTerm) *ᵥ x +
           (binaryWordMatrixSum_tensorPow (r + 1) minusTerm) *ᵥ x := by
-          rw [binaryWordMatrixSum_tensorPow_eq_sum, binaryWordMatrixSum_tensorPow_eq_sum,
-            Matrix.sum_mulVec, Matrix.sum_mulVec]
+          rw [binaryWordMatrixSum_mulVec_tensorPow,
+            binaryWordMatrixSum_mulVec_tensorPow]
     _ = (binaryWordMatrixSum_tensorPow (r + 1) plusTerm +
-          binaryWordMatrixSum_tensorPow (r + 1) minusTerm) *ᵥ x := (Matrix.add_mulVec _ _ _).symm
+          binaryWordMatrixSum_tensorPow (r + 1) minusTerm) *ᵥ x := (matrix_add_mulVec _ _ _).symm
 
 /-- **本文 `eigenspace_of_W_is_image_of_eigenprojector`**。 -/
 theorem eigenspace_of_W_is_image_of_eigenprojector (r : ℕ)

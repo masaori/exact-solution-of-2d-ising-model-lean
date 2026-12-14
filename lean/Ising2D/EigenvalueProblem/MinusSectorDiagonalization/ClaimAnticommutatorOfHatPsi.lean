@@ -38,6 +38,16 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 
 namespace Ising2D
 
@@ -166,11 +176,17 @@ theorem hatPsiCar_acomm_lincomb {M : ℕ} (hM : 2 ≤ M) {μ ν : ℤ}
     _ = ((u * u') * ω) • (1 : TensorPow M) + ((h * h) * ω) • (1 : TensorPow M) := by
         rw [scalar_multiple_is_associative_tensorPow, scalar_multiple_is_associative_tensorPow]
                                       -- (∵ scalar_multiple_is_associative を 2 箇所へ同時適用)
-    _ = ((u * u') * ω + (h * h) * ω) • (1 : TensorPow M) := (add_smul _ _ _).symm
-                                      -- (∵ def_finite_sum_of_matrices・finite_sum_of_scalar_multiples_of_one_matrix (r = 2)・
-                                      --    def_finite_sum_of_complex_numbers)
+    _ = (∑ j : Fin 2, ![(u * u') * ω, (h * h) * ω] j • (1 : TensorPow M)) := by
+        simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+                                      -- (∵ def_finite_sum_of_matrices (r = 2))
+    _ = (∑ j : Fin 2, ![(u * u') * ω, (h * h) * ω] j) • (1 : TensorPow M) :=
+        finite_sum_smul_one_tensorPow 1 _ _
+                                      -- (∵ finite_sum_of_scalar_multiples_of_one_matrix (r = 2))
+    _ = ((u * u') * ω + (h * h) * ω) • (1 : TensorPow M) := by
+        simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+                                      -- (∵ def_finite_sum_of_complex_numbers)
     _ = ((u * u' + h * h) * ω) • (1 : TensorPow M) := by
-        rw [add_mul]                  -- (∵ ℂ の分配法則。complex_numbers_form_a_field)
+        rw [complex_numbers_form_a_field_add_mul]                  -- (∵ ℂ の分配法則。complex_numbers_form_a_field)
 
 /-! ## 準備 3 -/
 
@@ -182,8 +198,8 @@ theorem hatPsiCar_prep3 {M : ℕ} {μ ν : ℤ} (h : ¬ ν = integerMomentumConj
   rw [if_neg h]                       -- (∵ def_kronecker_delta: δ = 0_ℂ)
   constructor
   · calc (w * (2 * (M : ℂ) * 0)) • (1 : TensorPow M)
-        = (w * 0) • (1 : TensorPow M) := by rw [mul_zero]   -- (∵ complex_times_zero_is_zero)
-      _ = (0 : ℂ) • (1 : TensorPow M) := by rw [mul_zero]   -- (∵ complex_times_zero_is_zero)
+        = (w * 0) • (1 : TensorPow M) := by rw [complex_times_zero_is_zero]   -- (∵ complex_times_zero_is_zero)
+      _ = (0 : ℂ) • (1 : TensorPow M) := by rw [complex_times_zero_is_zero]   -- (∵ complex_times_zero_is_zero)
       _ = 0 := zero_smul_tensorPow _                        -- (∵ zero_scalar_multiple_is_zero_matrix)
   · exact zero_smul_tensorPow _                             -- (∵ zero_scalar_multiple_is_zero_matrix)
 
@@ -192,7 +208,7 @@ theorem hatPsiCar_prep3 {M : ℕ} {μ ν : ℤ} (h : ¬ ν = integerMomentumConj
 /-- 本文の準備 5 の `t t = 4_ℂ (M_col)_ℂ`（場合 (a) の仮定を使わない）。 -/
 theorem hatPsiCar_t_mul_t (M : ℕ) : hatPsiCarT M * hatPsiCarT M = 4 * (M : ℂ) := by
   have hss : ((Real.sqrt (M : ℝ) : ℝ) : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ) = (M : ℂ) := by
-    rw [← Complex.ofReal_mul, Real.mul_self_sqrt (Nat.cast_nonneg M)]   -- (∵ definition_of_sqrt_r_positive の y² = x)
+    rw [real_inclusion_mul, Real.mul_self_sqrt (Nat.cast_nonneg M)]   -- (∵ definition_of_sqrt_r_positive の y² = x)
     push_cast; rfl
   calc hatPsiCarT M * hatPsiCarT M
       = ((2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ)) * ((2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ)) := rfl
@@ -247,7 +263,7 @@ theorem hatPsiCar_b_mul_b_conj (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : �
     _ = ((-(absGamma2 P.const (thetaInteger M μ) ^ 2) : ℝ) : ℂ) := hab
                                                       -- (∵ relation_of_gamma_2_general_theta (2))
     _ = ((-(absGamma2 P.const (thetaInteger M μ) * absGamma2 P.const (thetaInteger M μ)) : ℝ) : ℂ) := by
-        rw [sq]                                       -- (∵ square_of_real_number_is_product)
+        rw [square_of_real_number_is_product]                                       -- (∵ square_of_real_number_is_product)
     _ = -(hatPsiCarRho P.const M μ * hatPsiCarRho P.const M μ) := by
         rw [hatPsiCarRho]; push_cast; rfl             -- (∵ inclusion_rr_to_cc・multiply_by_minus_one・
                                                       --    real_inclusion_preserves_product)
@@ -282,7 +298,7 @@ theorem hatPsiCar_prep5_nonzero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : 
                                                       -- (∵ ℂ の積の結合律と交換律)
       _ = (t * t) * (-(ρ * ρ)) := by rw [hatPsiCar_b_mul_b_conj P hM hμI]
                                                       -- (∵ 上の b_μ b_ν = -(ρρ))
-      _ = -((t * t) * (ρ * ρ)) := mul_neg _ _         -- (∵ 準備 4 (i))
+      _ = -((t * t) * (ρ * ρ)) := mul_neg_eq_neg_mul_complex _ _         -- (∵ 準備 4 (i))
   -- d_μ^{-1} d_ν^{-1} = -((t t)^{-1} (ρρ)^{-1})
   have hdinv : (t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹
       = -((t * t)⁻¹ * (ρ * ρ)⁻¹) :=
@@ -298,11 +314,12 @@ theorem hatPsiCar_prep5_nonzero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : 
     calc (ρ * ρ) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹)
         = (ρ * ρ) * (-((t * t)⁻¹ * (ρ * ρ)⁻¹)) := by rw [hdinv]
                                                       -- (∵ 上の d_μ^{-1} d_ν^{-1} の鎖)
-      _ = -((ρ * ρ) * ((t * t)⁻¹ * (ρ * ρ)⁻¹)) := mul_neg _ _
+      _ = -((ρ * ρ) * ((t * t)⁻¹ * (ρ * ρ)⁻¹)) := mul_neg_eq_neg_mul_complex _ _
                                                       -- (∵ 準備 4 (i))
       _ = -((t * t)⁻¹ * ((ρ * ρ) * (ρ * ρ)⁻¹)) := by ring
                                                       -- (∵ ℂ の積の結合律と交換律)
-      _ = -((t * t)⁻¹ * 1) := by rw [mul_inv_cancel₀ (mul_ne_zero hρ hρ)]
+      _ = -((t * t)⁻¹ * 1) := by
+        rw [mul_inv_cancel₀ (multiplicative_group_of_cc_chain_mul_ne_zero ρ ρ hρ hρ)]
                                                       -- (∵ 逆元。complex_numbers_form_a_field)
       _ = -((t * t)⁻¹) := by rw [mul_one]             -- (∵ 1_ℂ は積の単位元)
   have hUm : ∀ lam, lam ≠ (M : ℤ) → hatPsiCarUMinus P.const M lam
@@ -332,11 +349,11 @@ theorem hatPsiCar_prep5_nonzero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : 
       _ = ((-ρ) * ρ) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹) := by ring
                                                       -- (∵ ℂ の積の結合律と交換律)
       _ = (-(ρ * ρ)) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹) := by
-          rw [neg_mul]                                -- (∵ 準備 4 (ii))
-      _ = -((ρ * ρ) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹)) := neg_mul _ _
+          rw [neg_mul_eq_neg_mul_complex]                                -- (∵ 準備 4 (ii))
+      _ = -((ρ * ρ) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹)) := neg_mul_eq_neg_mul_complex _ _
                                                       -- (∵ 準備 4 (ii))
       _ = -(-((t * t)⁻¹)) := by rw [hρd]              -- (∵ u^+_μ u^+_ν の鎖の第 2 行から最後の行までの等号)
-      _ = (t * t)⁻¹ := neg_neg _                      -- (∵ 準備 4 (iii))
+      _ = (t * t)⁻¹ := complex_double_negation _                      -- (∵ 準備 4 (iii))
 
 /-- 本文の準備 5 場合 (b): `μ = ν = M_col` で
 `u^-_μ u^-_ν = u^+_μ u^+_ν = -((t t)^{-1})`、`u^-_μ u^+_ν = (t t)^{-1}`。 -/
@@ -351,7 +368,7 @@ theorem hatPsiCar_prep5_zero_mode (K : IsingConst) (M : ℕ) :
     calc hatPsiCarUMinus K M (M : ℤ) * hatPsiCarUMinus K M (M : ℤ)
         = (Complex.I * t⁻¹) * (Complex.I * t⁻¹) := by rw [hm]   -- (∵ u^-_{M_col} の定義)
       _ = (Complex.I * Complex.I) * (t⁻¹ * t⁻¹) := by ring       -- (∵ ℂ の積の結合律と交換律)
-      _ = (-1) * (t⁻¹ * t⁻¹) := by rw [Complex.I_mul_I]        -- (∵ i_times_i_is_minus_one_in_cc)
+      _ = (-1) * (t⁻¹ * t⁻¹) := by rw [complex_I_mul_I]; norm_num        -- (∵ i_times_i_is_minus_one_in_cc)
       _ = (-1) * (t * t)⁻¹ := by rw [mul_inv]                    -- (∵ 準備 4 (vii) を右辺から左辺へ)
       _ = -((t * t)⁻¹) := neg_one_mul _                          -- (∵ multiply_by_minus_one を右辺から左辺へ)
   refine ⟨hmm, ?_, ?_⟩
@@ -364,9 +381,10 @@ theorem hatPsiCar_prep5_zero_mode (K : IsingConst) (M : ℕ) :
   · calc hatPsiCarUMinus K M (M : ℤ) * hatPsiCarUPlus K M (M : ℤ)
         = (Complex.I * t⁻¹) * ((-Complex.I) * t⁻¹) := by rw [hm, hp]  -- (∵ u^∓_{M_col} の定義)
       _ = (Complex.I * (-Complex.I)) * (t⁻¹ * t⁻¹) := by ring          -- (∵ ℂ の積の結合律と交換律)
-      _ = (-(Complex.I * Complex.I)) * (t⁻¹ * t⁻¹) := by rw [mul_neg]  -- (∵ 準備 4 (i) を z, w → i で)
-      _ = (-(-1)) * (t⁻¹ * t⁻¹) := by rw [Complex.I_mul_I]           -- (∵ i_times_i_is_minus_one_in_cc)
-      _ = 1 * (t⁻¹ * t⁻¹) := by rw [neg_neg]                         -- (∵ 準備 4 (iii) を z → 1_ℂ で)
+      _ = (-(Complex.I * Complex.I)) * (t⁻¹ * t⁻¹) := by
+        rw [mul_neg_eq_neg_mul_complex]  -- (∵ 準備 4 (i) を z, w → i で)
+      _ = (-(-1)) * (t⁻¹ * t⁻¹) := by rw [complex_I_mul_I]; norm_num           -- (∵ i_times_i_is_minus_one_in_cc)
+      _ = 1 * (t⁻¹ * t⁻¹) := by rw [complex_double_negation]                         -- (∵ 準備 4 (iii) を z → 1_ℂ で)
       _ = t⁻¹ * t⁻¹ := one_mul _                                     -- (∵ 1_ℂ は積の単位元)
       _ = (t * t)⁻¹ := (mul_inv _ _).symm                            -- (∵ 準備 4 (vii) を右辺から左辺へ)
 
@@ -402,11 +420,11 @@ theorem hatPsiCar_prep5_sums (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ
   · calc hatPsiCarUMinus P.const M μ * hatPsiCarUMinus P.const M (integerMomentumConjugateIndex M μ)
           + hatPsiCarH M * hatPsiCarH M
         = -((t * t)⁻¹) + (t * t)⁻¹ := by rw [hmm, hhh]   -- (∵ 上の段落でまとめた等式)
-      _ = 0 := neg_add_cancel _                          -- (∵ negation_plus_self_is_zero_in_cc (x → (tt)^{-1}))
+      _ = 0 := neg_add_self_complex _                          -- (∵ negation_plus_self_is_zero_in_cc (x → (tt)^{-1}))
   · calc hatPsiCarUPlus P.const M μ * hatPsiCarUPlus P.const M (integerMomentumConjugateIndex M μ)
           + hatPsiCarH M * hatPsiCarH M
         = -((t * t)⁻¹) + (t * t)⁻¹ := by rw [hpp, hhh]   -- (∵ 上の段落でまとめた等式)
-      _ = 0 := neg_add_cancel _                          -- (∵ negation_plus_self_is_zero_in_cc (x → (tt)^{-1}))
+      _ = 0 := neg_add_self_complex _                          -- (∵ negation_plus_self_is_zero_in_cc (x → (tt)^{-1}))
   · calc (hatPsiCarUMinus P.const M μ * hatPsiCarUPlus P.const M (integerMomentumConjugateIndex M μ)
           + hatPsiCarH M * hatPsiCarH M) * (2 * (M : ℂ) * 1)
         = ((t * t)⁻¹ + (t * t)⁻¹) * (2 * (M : ℂ) * 1) := by rw [hmp, hhh]
@@ -445,7 +463,7 @@ theorem anticommutator_of_hat_psi (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ 
             calc ((hatPsiCarUMinus P.const M μ * hatPsiCarUMinus P.const M (integerMomentumConjugateIndex M μ) + hatPsiCarH M * hatPsiCarH M) * (2 * (M : ℂ) * δ)) • (1 : TensorPow M)
                 = ((0 : ℂ) * (2 * (M : ℂ) * δ)) • (1 : TensorPow M) := by
                   rw [(hatPsiCar_prep5_sums P hM hμ).1]   -- (∵ 準備 5 の u^-_μ u^-_ν + hh = 0_ℂ)
-              _ = (0 : ℂ) • (1 : TensorPow M) := by rw [zero_mul]   -- (∵ complex_zero_times_is_zero)
+              _ = (0 : ℂ) • (1 : TensorPow M) := by rw [complex_zero_times_is_zero]   -- (∵ complex_zero_times_is_zero)
               _ = 0 := zero_smul_tensorPow _          -- (∵ zero_scalar_multiple_is_zero_matrix)
           · exact (hatPsiCar_prep3 hc _).1            -- ν ≠ μ̄ のとき (∵ 準備 3 を w = u^-_μ u^-_ν + hh で)
   · -- 第 2 式
@@ -480,7 +498,7 @@ theorem anticommutator_of_hat_psi (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ 
             calc ((hatPsiCarUPlus P.const M μ * hatPsiCarUPlus P.const M (integerMomentumConjugateIndex M μ) + hatPsiCarH M * hatPsiCarH M) * (2 * (M : ℂ) * δ)) • (1 : TensorPow M)
                 = ((0 : ℂ) * (2 * (M : ℂ) * δ)) • (1 : TensorPow M) := by
                   rw [(hatPsiCar_prep5_sums P hM hμ).2.1]   -- (∵ 準備 5 の u^+_μ u^+_ν + hh = 0_ℂ)
-              _ = (0 : ℂ) • (1 : TensorPow M) := by rw [zero_mul]   -- (∵ complex_zero_times_is_zero)
+              _ = (0 : ℂ) • (1 : TensorPow M) := by rw [complex_zero_times_is_zero]   -- (∵ complex_zero_times_is_zero)
               _ = 0 := zero_smul_tensorPow _          -- (∵ zero_scalar_multiple_is_zero_matrix)
           · exact (hatPsiCar_prep3 hc _).1            -- ν ≠ μ̄ のとき (∵ 準備 3 を w = u^+_μ u^+_ν + hh で)
 
