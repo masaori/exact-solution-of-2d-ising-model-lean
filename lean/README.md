@@ -278,7 +278,7 @@ cd lean
   | 参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` の `<def_phi_polar>` | `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/DefinitionPhiPolar.lean`（`phiPolar`。定義なので必要十分版は無い） |
   | 参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` の `<def_sqrt_cc>` | `Ising2D/RoutesNotAdopted/TrigonometryAndPolarForm/DefinitionSqrtOfComplexNumber.lean`（`sqrtCC`。定義なので必要十分版は無い） |
   | 参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` の `<sqrt_expansion_via_polar>` | `Ising2D/RoutesNotAdopted/TrigonometryAndPolarForm/ClaimSqrtExpansionViaPolar.lean`（必要十分版は無い） |
-  | `020_critical_point.ts` の `<arctan_zero>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimArctanZero.lean`（必要十分版は無い） |
+  | 参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` の `<arctan_zero>` | `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimArctanZero.lean`（必要十分版は無い） |
   | `000_calculation_formulae_30_44.ts` の `<def_complex_absolute_value>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionComplexAbsoluteValue.lean`（`complex_norm_mk_eq_sqrt_sq_add_sq` が `|(x,y)|=√(x²+y²)` と非負性を示す。定義なので必要十分版は無い） |
   | `020_critical_point.ts` の `<def_derivative_of_real_function>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionDerivativeOfRealFunction.lean`（補題 `real_deriv_eq_of_hasDerivAt`。定義なので必要十分版は無い） |
   | `020_critical_point.ts` の `<def_second_derivative_of_real_function>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionSecondDerivativeOfRealFunction.lean`（補題 `real_second_deriv_eq_of_hasDerivAt`。定義なので必要十分版は無い） |
