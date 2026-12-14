@@ -8,6 +8,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 
 namespace Ising2D
 
@@ -18,7 +19,7 @@ private theorem scalar_add_on_matrix (M : ℕ) (Q : TensorPow M) (a b : ℂ) :
   calc
     (a • Q + b • Q) i j = (a • Q) i j + (b • Q) i j := Matrix.add_apply _ _ _ _
     _ = a * Q i j + b * Q i j := by simp only [Matrix.smul_apply, smul_eq_mul]
-    _ = (a + b) * Q i j := (add_mul a b (Q i j)).symm
+    _ = (a + b) * Q i j := (complex_numbers_form_a_field_add_mul a b (Q i j)).symm
     _ = ((a + b) • Q) i j := by simp only [Matrix.smul_apply, smul_eq_mul]
 
 /-- **本文 `epsilon_projectors_on_epsilon_eigen_matrix`**。 -/
@@ -33,7 +34,7 @@ theorem epsilon_projectors_on_epsilon_eigen_matrix (M : ℕ) (Q : TensorPow M) (
       _ = (1 / 2 : ℂ) • (1 * Q + epsilon M * Q) := by rw [add_mul_matrix_tensorPow]
       _ = (1 / 2 : ℂ) • (Q + epsilon M * Q) := by rw [identity_matrix_mul_tensorPow]
       _ = (1 / 2 : ℂ) • (Q + η • Q) := by rw [hleft]
-      _ = (1 / 2 : ℂ) • ((1 : ℂ) • Q + η • Q) := by rw [one_smul]
+      _ = (1 / 2 : ℂ) • ((1 : ℂ) • Q + η • Q) := by rw [one_smul_tensorPow]
       _ = (1 / 2 : ℂ) • ((1 + η) • Q) := by rw [scalar_add_on_matrix]
       _ = ((1 / 2 : ℂ) * (1 + η)) • Q :=
         scalar_multiple_is_associative_tensorPow _ _ _
@@ -43,7 +44,7 @@ theorem epsilon_projectors_on_epsilon_eigen_matrix (M : ℕ) (Q : TensorPow M) (
       _ = (1 / 2 : ℂ) • (Q * 1 + Q * epsilon M) := by rw [mul_add_matrix_tensorPow]
       _ = (1 / 2 : ℂ) • (Q + Q * epsilon M) := by rw [mul_identity_matrix_tensorPow]
       _ = (1 / 2 : ℂ) • (Q + η • Q) := by rw [hright]
-      _ = (1 / 2 : ℂ) • ((1 : ℂ) • Q + η • Q) := by rw [one_smul]
+      _ = (1 / 2 : ℂ) • ((1 : ℂ) • Q + η • Q) := by rw [one_smul_tensorPow]
       _ = (1 / 2 : ℂ) • ((1 + η) • Q) := by rw [scalar_add_on_matrix]
       _ = ((1 / 2 : ℂ) * (1 + η)) • Q :=
         scalar_multiple_is_associative_tensorPow _ _ _

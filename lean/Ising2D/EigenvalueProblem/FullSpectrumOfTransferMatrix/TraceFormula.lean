@@ -7,10 +7,17 @@ import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.TheoremMaxEigenvecto
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.TheoremSelectionRuleOfVMinusOffCriticalPoint
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimSelectionRuleOfVMinusAtCriticalPoint
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfConstantRealIsPower
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimProductOfRealPowersIsPowerOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteProductsOfComplexOnesAndWithZeroFactor
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesPower
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
@@ -191,13 +198,15 @@ theorem signed_eigenvalue_sum_vanishes_at_zero_mode (r n : ℕ)
     _ = binaryWordComplexSum r (fun e => -h e + h e) := rfl
     _ = binaryWordComplexSum r (fun _ => (0 : ℂ)) := by
           congr 1; funext e; exact neg_add_cancel (h e)
-    _ = binaryWordComplexSum r (fun _ => (0 : ℂ) + 0) := by simp
-    _ = binaryWordComplexSum r (fun _ => (0 : ℂ) * 0 + 0 * 0) := by simp
+    _ = binaryWordComplexSum r (fun _ => (0 : ℂ) + 0) := by
+          congr 1; funext _; exact (complex_zero_plus_is_original 0).symm
+    _ = binaryWordComplexSum r (fun _ => (0 : ℂ) * 0 + 0 * 0) := by
+          congr 1; funext _; rw [complex_zero_times_is_zero]
     _ = (0 : ℂ) * binaryWordComplexSum r (fun _ => (0 : ℂ)) +
           (0 : ℂ) * binaryWordComplexSum r (fun _ => (0 : ℂ)) := by
             exact linearity_of_sum_over_binary_words_of_complex_numbers r 0 0 _ _
-    _ = (0 : ℂ) + 0 := by simp
-    _ = 0 := zero_add 0
+    _ = (0 : ℂ) + 0 := by rw [complex_zero_times_is_zero]
+    _ = 0 := complex_zero_plus_is_original 0
 
 /-- 本文 `trace_of_W_power_four_term_formula` の Step 7。
 `sigma = 1` が正の側、`sigma = -1` が負の側の射影重みである。 -/
@@ -221,17 +230,17 @@ theorem weighted_eigenvalue_sum_from_unsigned_and_signed (r n : ℕ)
     calc
       chi e * z = ((1 / 2 : ℂ) * (1 + sigma * eta e)) * z := by rw [hChi e]
       _ = (((1 / 2 : ℂ) * 1) + (1 / 2 : ℂ) * (sigma * eta e)) * z := by
-            rw [mul_add]
+            rw [complex_numbers_form_a_field_mul_add]
       _ = ((1 / 2 : ℂ) * 1) * z + ((1 / 2 : ℂ) * (sigma * eta e)) * z := by
-            rw [add_mul]
+            rw [complex_numbers_form_a_field_add_mul]
       _ = (1 / 2 : ℂ) * (1 * z) + ((1 / 2 : ℂ) * sigma) * (eta e * z) := by
-            simp only [mul_assoc]
+            simp only [complex_multiplication_is_associative]
       _ = (1 / 2 : ℂ) * z + ((1 / 2 : ℂ) * sigma) * (eta e * z) := by
-            rw [one_mul]
+            rw [complex_one_is_multiplicative_identity_left]
       _ = (1 / 2 : ℂ) * z + ((1 / 2 : ℂ) * sigma) *
           (((sign e * lam e ^ n : ℝ) : ℂ)) := by
             rw [hEta e]
-            simp only [z, Complex.ofReal_mul]
+            simp only [z, real_inclusion_mul]
   calc
     binaryWordComplexSum r (fun e => chi e * ((lam e ^ n : ℝ) : ℂ))
         = binaryWordComplexSum r (fun e =>
@@ -273,13 +282,13 @@ theorem weighted_eigenvalue_sum_at_zero_mode (r n : ℕ)
     calc
       chi e * z = ((1 / 2 : ℂ) * (1 - eta e)) * z := by rw [hChi e]
       _ = ((1 / 2 : ℂ) * (1 + (-eta e))) * z := by rw [sub_eq_add_neg]
-      _ = (((1 / 2 : ℂ) * 1) + (1 / 2 : ℂ) * (-eta e)) * z := by rw [mul_add]
-      _ = ((1 / 2 : ℂ) * 1) * z + ((1 / 2 : ℂ) * (-eta e)) * z := by rw [add_mul]
+      _ = (((1 / 2 : ℂ) * 1) + (1 / 2 : ℂ) * (-eta e)) * z := by rw [complex_numbers_form_a_field_mul_add]
+      _ = ((1 / 2 : ℂ) * 1) * z + ((1 / 2 : ℂ) * (-eta e)) * z := by rw [complex_numbers_form_a_field_add_mul]
       _ = (1 / 2 : ℂ) * (1 * z) + ((1 / 2 : ℂ) * (-eta e)) * z := by
-            rw [mul_assoc]
-      _ = (1 / 2 : ℂ) * z + ((1 / 2 : ℂ) * (-eta e)) * z := by rw [one_mul]
+            rw [complex_multiplication_is_associative]
+      _ = (1 / 2 : ℂ) * z + ((1 / 2 : ℂ) * (-eta e)) * z := by rw [complex_one_is_multiplicative_identity_left]
       _ = (1 / 2 : ℂ) * z + ((-1 / 2 : ℂ) * eta e) * z := by ring
-      _ = (1 / 2 : ℂ) * z + (-1 / 2 : ℂ) * (eta e * z) := by rw [mul_assoc]
+      _ = (1 / 2 : ℂ) * z + (-1 / 2 : ℂ) * (eta e * z) := by rw [complex_multiplication_is_associative]
   calc
     binaryWordComplexSum r (fun e => chi e * ((lam e ^ n : ℝ) : ℂ))
         = binaryWordComplexSum r (fun e =>
@@ -297,7 +306,7 @@ theorem weighted_eigenvalue_sum_at_zero_mode (r n : ℕ)
     _ = (1 / 2 : ℂ) * (C : ℂ) + (-1 / 2 : ℂ) * binaryWordComplexSum r
           (fun e => eta e * ((lam e ^ n : ℝ) : ℂ)) := by rw [hUnsigned]
     _ = (1 / 2 : ℂ) * (C : ℂ) + (-1 / 2 : ℂ) * 0 := by rw [hEtaSum]
-    _ = (1 / 2 : ℂ) * (C : ℂ) + 0 := by rw [mul_zero]
+    _ = (1 / 2 : ℂ) * (C : ℂ) + 0 := by rw [complex_times_zero_is_zero]
     _ = (1 / 2 : ℂ) * (C : ℂ) := by rw [add_zero]
 
 /-- 本文の臨界点での Step 6。符号つき零モードが零なら、sinh の積も零になる。 -/
@@ -318,8 +327,8 @@ theorem sinh_product_vanishes_at_zero_mode (r n : ℕ)
   apply Complex.ofReal_injective
   calc
     (((∏ i : Fin (r + 2), 2 * Real.sinh ((n : ℝ) * b i / 2)) : ℝ) : ℂ) =
-        ∏ i : Fin (r + 2), ((2 * Real.sinh ((n : ℝ) * b i / 2) : ℝ) : ℂ) := by
-          norm_cast
+        ∏ i : Fin (r + 2), ((2 * Real.sinh ((n : ℝ) * b i / 2) : ℝ) : ℂ) :=
+          (real_inclusion_preserves_finite_product (r + 1) _).symm
     _ = 0 := finite_product_with_zero_factor_is_zero (r + 2) (by omega)
           (fun i => ((2 * Real.sinh ((n : ℝ) * b i / 2) : ℝ) : ℂ))
           (Fin.last (r + 1)) (by rw [hfactor]; rfl)
@@ -335,7 +344,8 @@ theorem eigenvalue_power_from_exponential (r n : ℕ) (c : ℝ)
   let g : ℝ := ∑ j, a j * (((e j).val : ℝ) - 1 / 2)
   calc
     (c * Real.exp (∑ j, a j * (((e j).val : ℝ) - 1 / 2))) ^ n =
-        c ^ n * (Real.exp g) ^ n := by rw [mul_pow]
+        c ^ n * (Real.exp g) ^ n :=
+          (product_of_real_powers_is_power_of_product n c (Real.exp g)).symm
     _ = c ^ n * (∏ _j : Fin n, Real.exp g) := by
           congr 1
           cases n with
@@ -466,7 +476,10 @@ theorem trace_four_term_of_sector_sums (M n : ℕ) (K1 K2 c : ℝ)
     _ = ((1 / 2 : ℂ) * (Cp : ℂ) + (1 / 2 : ℂ) * (Sp : ℂ)) +
         ((1 / 2 : ℂ) * (Cm : ℂ) + (-1 / 2 : ℂ) * (Sm : ℂ)) := by ring
     _ = ((((1 / 2 : ℝ) * Cp + (1 / 2 : ℝ) * Sp) +
-        ((1 / 2 : ℝ) * Cm + (-1 / 2 : ℝ) * Sm) : ℝ) : ℂ) := by push_cast; ring
+        ((1 / 2 : ℝ) * Cm + (-1 / 2 : ℝ) * Sm) : ℝ) : ℂ) := by
+          have hhalf : (1 / 2 : ℂ) = (((1 / 2 : ℝ) : ℂ)) := by norm_num
+          have hminusHalf : (-1 / 2 : ℂ) = (((-1 / 2 : ℝ) : ℂ)) := by norm_num
+          simp only [hhalf, hminusHalf, real_inclusion_mul, real_inclusion_add]
     _ = ((((1 / 2 : ℝ) * Cp + (1 / 2 : ℝ) * Sp +
         (1 / 2 : ℝ) * Cm) + (-1 / 2 : ℝ) * Sm : ℝ) : ℂ) := by
           congr 1; ring
@@ -486,7 +499,7 @@ theorem trace_four_term_of_sector_sums (M n : ℕ) (K1 K2 c : ℝ)
     _ = (((1 / 2 : ℝ) * (c ^ n * A + c ^ n * B + c ^ n * C + -(c ^ n * D)) : ℝ) : ℂ) := by
           rw [sub_eq_add_neg]
     _ = (((1 / 2 : ℝ) * (c ^ n * A + c ^ n * B + c ^ n * C + c ^ n * (-D)) : ℝ) : ℂ) := by
-          congr 1; ring
+          congr 1; rw [real_times_negation_is_negation_of_product]
     _ = (((1 / 2 : ℝ) * c ^ n * (A + B + C + (-D)) : ℝ) : ℂ) := by
           congr 1; ring
     _ = (((1 / 2 : ℝ) * c ^ n * (A + B + C - D) : ℝ) : ℂ) := by
@@ -622,7 +635,7 @@ theorem trace_four_term_of_eigenvalue_data_at_critical_point (r n : ℕ)
       _ = ((c ^ n : ℝ) : ℂ) * 0 := by
             rw [sinh_product_vanishes_at_zero_mode r n b hZero]
             simp
-      _ = 0 := by rw [mul_zero]
+      _ = 0 := by rw [complex_times_zero_is_zero]
   have hSectorTrace : (physicalSymTransferC (r + 2) K1 K2 ^ n).trace =
       (1 / 2 : ℂ) * ((Cp : ℂ) + (Sp : ℂ)) +
       (1 / 2 : ℂ) * ((Cm : ℂ) - (Sm : ℂ)) := by
@@ -685,7 +698,7 @@ theorem minusLambda_word_explicit (r : ℕ) (P : IsingParam)
         Real.exp (∑ j : Fin (r + 2),
           hatEpsilon P (r + 2) (HatFermiSetup.hatIdxOfFin j).1 *
             (((e j).val : ℝ) - 1 / 2)) := by
-  rw [HatFermiSetup.minusLambda_eq_explicit_sum]
+  unfold HatFermiSetup.minusLambda
   congr 2
   apply Finset.sum_congr rfl
   intro j _

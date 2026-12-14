@@ -18,34 +18,85 @@ theorem W_on_weighted_check_Q (P : IsingParam) (r : ℕ)
     (T : Finset (Fin (r + 2))) :
     let M := r + 2
     let F := checkFermiOf P (by omega : M ≠ 0)
-    let D := vPlusDataOf P (by omega : M ≠ 0)
+    let C : ℝ := (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2)
+    let gam := checkGam P M
     let W := physicalSymTransferC M P.K1 P.K2
     let χ := plusSectorWeight F T
-    let lam := ((checkLambda D.C D.gam T : ℝ) : ℂ)
+    let lam := ((checkLambda C gam T : ℝ) : ℂ)
     W * (χ • F.Qproj T) = (χ * lam) • F.Qproj T ∧
       (χ • F.Qproj T) * W = (χ * lam) • F.Qproj T ∧
       (χ = 1 → W * F.Qproj T = lam • F.Qproj T ∧ F.Qproj T * W = lam • F.Qproj T) := by
   dsimp only
   let M := r + 2
   let F := checkFermiOf P (by omega : M ≠ 0)
-  let D := vPlusDataOf P (by omega : M ≠ 0)
+  let C : ℝ := (2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2)
+  let gam := checkGam P M
+  let Fs := checkFermiSetupOf P (by omega : M ≠ 0)
   let W := physicalSymTransferC M P.K1 P.K2
   let χ := plusSectorWeight F T
-  let lam := ((checkLambda D.C D.gam T : ℝ) : ℂ)
-  have hV : D.V = VPlusOfTransfer M (P.K1 : ℂ) P.K2 := by
-    change VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) = _
+  let lam := ((checkLambda C gam T : ℝ) : ℂ)
+  have hV : VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) = VPlusOfTransfer M (P.K1 : ℂ) P.K2 := by
     rw [IsingParam.K2star, ← VPlusOfTransfer_eq_VPlus P.K2_pos]
-  have hrightEigen : F.Qproj T * D.V = lam • F.Qproj T := by
+  have hQ : F.Qproj T = Fs.Qproj (T.map (finCheckIdxEquiv M).toEmbedding) := by
+    change finiteMatrixProduct (r + 1) (F.coefFactor T) =
+      finiteMatrixProduct (r + 1) (fun j =>
+        Fs.coefFactor (T.map (finCheckIdxEquiv M).toEmbedding)
+          (CheckFermiSetup.checkIdxOfFin j))
+    congr 1
+    funext j
+    have hn : Fs.nOp (CheckFermiSetup.checkIdxOfFin j) = F.nOp j := rfl
+    have hm : j ∈ T ↔ CheckFermiSetup.checkIdxOfFin j ∈
+        T.map (finCheckIdxEquiv M).toEmbedding := by
+      change j ∈ T ↔ finCheckIdxEquiv M j ∈ T.map (finCheckIdxEquiv M).toEmbedding
+      simp
+    simp only [CheckFermi.coefFactor, CheckFermiSetup.coefFactor, CheckFermi.epsC,
+      CheckFermiSetup.epsC, hn]
+    split_ifs with h1 h2 <;> simp_all
+  have hLam : checkBigLambda Fs (fun i => gammaTilde P M i.1)
+      (Real.sinh (2 * P.K2)) (T.map (finCheckIdxEquiv M).toEmbedding) =
+      checkLambda C gam T := by
+    change checkBigLambda Fs (fun i => gammaTilde P M i.1)
+      (Real.sinh (2 * P.K2)) (T.map (finCheckIdxEquiv M).toEmbedding) =
+      checkLambda ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2))
+        (checkGam P M) T
+    unfold checkBigLambda checkLambda
+    rw [gval_eq_sum_fin_real]
+    congr 2
+    refine Finset.sum_congr rfl fun j _ => ?_
+    have hj : CheckFermiSetup.checkIdxOfFin j = finCheckIdxEquiv M j := rfl
+    rw [hj]
+    congr 1
+    by_cases hT : j ∈ T
+    · rw [binOfMem_of_mem (Finset.mem_map_equiv.2 (by simpa using hT)),
+        halfSign_one, if_pos hT]
+      norm_num
+    · rw [binOfMem_of_not_mem (fun h => hT (by simpa using Finset.mem_map_equiv.1 h)),
+        halfSign_zero, if_neg hT]
+      norm_num
+  have hleftEigen : VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) *
+      F.Qproj T = lam • F.Qproj T := by
     let U := T.map (finCheckIdxEquiv M).toEmbedding
     calc
-      F.Qproj T * D.V = D.Fs.Qproj U *
-          VPlus M (Real.sinh (2 * D.P.K2)) (D.P.K1 : ℂ) (D.P.K2star : ℂ) := by
-            rw [D.hQ T, D.hVdef]
-      _ = ((checkBigLambda D.Fs (fun i => gammaTilde D.P M i.1)
-          (Real.sinh (2 * D.P.K2)) U : ℝ) : ℂ) • D.Fs.Qproj U := by
-            rw [D.hFs]
-            exact (VPlus_mul_Qproj_checkFermiSetupOf D.P D.hM U).2
-      _ = lam • F.Qproj T := by rw [D.checkBigLambda_eq_checkLambda T, ← D.hQ T]
+      VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) *
+          F.Qproj T =
+          VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) *
+            Fs.Qproj U := by rw [hQ]
+      _ = ((checkBigLambda Fs (fun i => gammaTilde P M i.1)
+          (Real.sinh (2 * P.K2)) U : ℝ) : ℂ) • Fs.Qproj U := by
+            exact (VPlus_mul_Qproj_checkFermiSetupOf P (by omega) U).1
+      _ = lam • F.Qproj T := by rw [hLam, ← hQ]
+  have hrightEigen : F.Qproj T *
+      VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) =
+      lam • F.Qproj T := by
+    let U := T.map (finCheckIdxEquiv M).toEmbedding
+    calc
+      F.Qproj T * VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) =
+          Fs.Qproj U *
+          VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) := by rw [hQ]
+      _ = ((checkBigLambda Fs (fun i => gammaTilde P M i.1)
+          (Real.sinh (2 * P.K2)) U : ℝ) : ℂ) • Fs.Qproj U := by
+            exact (VPlus_mul_Qproj_checkFermiSetupOf P (by omega) U).2
+      _ = lam • F.Qproj T := by rw [hLam, ← hQ]
   have hWP : W * epsProjPlus M = VPlusOfTransfer M (P.K1 : ℂ) P.K2 * epsProjPlus M :=
     symmetrized_transfer_matrix_on_sectors P.K1 (by omega) P.K2_pos
   have hPW : epsProjPlus M * W = W * epsProjPlus M :=
@@ -63,7 +114,7 @@ theorem W_on_weighted_check_Q (P : IsingParam) (r : ℕ)
       _ = VPlusOfTransfer M (P.K1 : ℂ) P.K2 * (epsProjPlus M * F.Qproj T) := mat_mult_associative_tensorPow _ _ _
       _ = VPlusOfTransfer M (P.K1 : ℂ) P.K2 * (χ • F.Qproj T) := by rw [hweighted.1]
       _ = χ • (VPlusOfTransfer M (P.K1 : ℂ) P.K2 * F.Qproj T) := mul_smul_matrix_tensorPow _ _ _
-      _ = χ • (lam • F.Qproj T) := by rw [← hV, D.V_mul_Qproj T]
+      _ = χ • (lam • F.Qproj T) := by rw [← hV, hleftEigen]
       _ = (χ * lam) • F.Qproj T := scalar_multiple_is_associative_tensorPow _ _ _
   have hright : (χ • F.Qproj T) * W = (χ * lam) • F.Qproj T := by
     calc

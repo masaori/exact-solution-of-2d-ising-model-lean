@@ -9,6 +9,13 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixProductAndSumEquations
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 
 namespace Ising2D
 
@@ -209,6 +216,21 @@ private theorem binaryWordComplexSum_zero_terms :
           intro ε'
           rw [hz, hz, zero_add])
 
+private theorem complex_zero_sum_over_finite_eigenvalues (s : Finset ℂ)
+    (hsne : s.Nonempty) : (∑ _j ∈ s, (0 : ℂ)) = 0 := by
+  obtain ⟨k, hk⟩ := hsne
+  letI : Nonempty {z : ℂ // z ∈ s} := ⟨⟨k, hk⟩⟩
+  obtain ⟨m, hm⟩ : ∃ m, Fintype.card {z : ℂ // z ∈ s} = m + 1 :=
+    Nat.exists_eq_succ_of_ne_zero Fintype.card_ne_zero
+  let e : {z : ℂ // z ∈ s} ≃ Fin (m + 1) :=
+    (Fintype.equivFin _).trans (finCongr hm)
+  calc
+    (∑ _j ∈ s, (0 : ℂ)) = ∑ _j : {z : ℂ // z ∈ s}, (0 : ℂ) :=
+      Finset.sum_subtype s (fun _ => Iff.rfl) (fun _ => (0 : ℂ))
+    _ = ∑ _j : Fin (m + 1), (0 : ℂ) :=
+      (e.symm.sum_comp (fun _ : {z : ℂ // z ∈ s} => (0 : ℂ))).symm
+    _ = 0 := finite_sum_of_complex_zeros m
+
 /-- **本文 `set_of_eigenvalues_of_W_is_nonempty`**。 -/
 theorem set_of_eigenvalues_of_W_is_nonempty (r : ℕ)
     (Fminus : HatFermiSetup (r + 2)) :
@@ -222,7 +244,7 @@ theorem set_of_eigenvalues_of_W_is_nonempty (r : ℕ)
     intro hzero
     have hcast : (((2 : ℝ) ^ (r + 1) : ℝ) : ℂ) = ((0 : ℝ) : ℂ) := by
       simpa using hzero
-    have hreal : (2 : ℝ) ^ (r + 1) = 0 := Complex.ofReal_injective hcast
+    have hreal : (2 : ℝ) ^ (r + 1) = 0 := inclusion_rr_to_cc_is_injective hcast
     exact (ne_of_gt hpositive) hreal
   have hex : ∃ ε : Fin (r + 2) → Fin 2,
       plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) = 1 := by
@@ -244,12 +266,12 @@ theorem set_of_eigenvalues_of_W_is_nonempty (r : ℕ)
           congr 1; funext ε; rw [zero_add]
         _ = binaryWordComplexSum (r + 1) (fun _ =>
             (0 : ℂ) * 0 + (0 : ℂ) * 0) := by
-          congr 1; funext ε; simp only [zero_mul]
+          congr 1; funext ε; simp only [complex_zero_times_is_zero]
         _ = (0 : ℂ) * binaryWordComplexSum (r + 1) (fun _ => 0) +
             (0 : ℂ) * binaryWordComplexSum (r + 1) (fun _ => 0) :=
           linearity_of_sum_over_binary_words_of_complex_numbers (r + 1) 0 0 _ _
-        _ = (0 : ℂ) + 0 := by simp only [zero_mul]
-        _ = 0 := zero_add 0
+        _ = (0 : ℂ) + 0 := by simp only [complex_zero_times_is_zero]
+        _ = 0 := complex_zero_plus_is_original 0
     exact hnonzero (hcount ▸ hsum)
   obtain ⟨ε, hχ⟩ := hex
   refine ⟨((checkLambda
@@ -300,11 +322,16 @@ private theorem finite_sum_binaryWordComplexSum_interchange (r : ℕ) (s : Finse
               binaryWordComplexSum r (fun ε => ∑ lam ∈ s, w lam ε)) := by
               change (A + B) + (C + D) = (A + C) + (B + D)
               calc
-                (A + B) + (C + D) = A + (B + (C + D)) := add_assoc _ _ _
-                _ = A + ((B + C) + D) := by rw [← add_assoc B C D]
-                _ = A + ((C + B) + D) := by rw [add_comm B C]
-                _ = A + (C + (B + D)) := by rw [add_assoc C B D]
-                _ = (A + C) + (B + D) := by rw [← add_assoc A C (B + D)]
+                (A + B) + (C + D) = A + (B + (C + D)) :=
+                  complex_numbers_form_a_field_add_assoc _ _ _
+                _ = A + ((B + C) + D) := by
+                  rw [← complex_numbers_form_a_field_add_assoc B C D]
+                _ = A + ((C + B) + D) := by
+                  rw [complex_numbers_form_a_field_add_comm B C]
+                _ = A + (C + (B + D)) := by
+                  rw [complex_numbers_form_a_field_add_assoc C B D]
+                _ = (A + C) + (B + D) := by
+                  rw [← complex_numbers_form_a_field_add_assoc A C (B + D)]
         _ = binaryWordComplexSum r (fun ε => z a ε + ∑ lam ∈ s, z lam ε) +
             binaryWordComplexSum r (fun ε => w a ε + ∑ lam ∈ s, w lam ε) := by
               rw [binaryWordComplexSum_add_terms, binaryWordComplexSum_add_terms]
@@ -315,55 +342,47 @@ private theorem finite_sum_binaryWordComplexSum_interchange (r : ℕ) (s : Finse
 private theorem finite_real_sum_single (s : Finset ℂ) (v : ℂ → ℝ) (k : ℂ)
     (hk : k ∈ s) (hv : ∀ j ∈ s, j ≠ k → v j = 0) :
     (∑ j ∈ s, v j) = v k := by
-  induction s using Finset.induction_on with
-  | empty => simp at hk
-  | @insert a s ha ih =>
-      by_cases heq : a = k
-      · subst a
-        have hz : (∑ j ∈ s, v j) = 0 := by
-          apply Finset.sum_eq_zero
-          intro j hj
-          exact hv j (Finset.mem_insert_of_mem hj) (by
-            intro h
-            subst j
-            exact ha hj)
-        calc
-          (∑ j ∈ insert k s, v j) = v k + ∑ j ∈ s, v j := Finset.sum_insert ha
-          _ = v k + 0 := by rw [hz]
-          _ = v k := add_zero _
-      · have hk' : k ∈ s := by
-          rcases Finset.mem_insert.mp hk with h | h
-          · exact False.elim (heq h.symm)
-          · exact h
-        calc
-          (∑ j ∈ insert a s, v j) = v a + ∑ j ∈ s, v j := Finset.sum_insert ha
-          _ = 0 + ∑ j ∈ s, v j := by rw [hv a (Finset.mem_insert_self _ _) heq]
-          _ = ∑ j ∈ s, v j := zero_add _
-          _ = v k := ih hk' (by
-            intro j hj hne
-            exact hv j (Finset.mem_insert_of_mem hj) hne)
+  letI : Nonempty {z : ℂ // z ∈ s} := ⟨⟨k, hk⟩⟩
+  obtain ⟨m, hm⟩ : ∃ m, Fintype.card {z : ℂ // z ∈ s} = m + 1 :=
+    Nat.exists_eq_succ_of_ne_zero Fintype.card_ne_zero
+  let e : {z : ℂ // z ∈ s} ≃ Fin (m + 1) :=
+    (Fintype.equivFin _).trans (finCongr hm)
+  let k' : Fin (m + 1) := e ⟨k, hk⟩
+  have hzero (j : Fin (m + 1)) (hj : j ≠ k') : v (e.symm j) = 0 := by
+    apply hv (e.symm j) (e.symm j).property
+    intro h
+    apply hj
+    simpa [k'] using congrArg e (Subtype.ext h : e.symm j = ⟨k, hk⟩)
+  calc
+    (∑ j ∈ s, v j) = ∑ j : {z : ℂ // z ∈ s}, v j :=
+      Finset.sum_subtype s (fun _ => Iff.rfl) v
+    _ = ∑ j : Fin (m + 1), v (e.symm j) :=
+      (e.symm.sum_comp (fun j : {z : ℂ // z ∈ s} => v j)).symm
+    _ = v (e.symm k') :=
+      finite_sum_of_real_numbers_with_single_nonzero_term_succ m (fun j => v (e.symm j)) k' hzero
+    _ = v k := by simp [k']
 
 private theorem real_finite_sum_inclusion (s : Finset ℂ) (v : ℂ → ℝ) :
     (∑ j ∈ s, ((v j : ℝ) : ℂ)) = ((∑ j ∈ s, v j : ℝ) : ℂ) := by
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert a s ha ih =>
-      calc
-        (∑ j ∈ insert a s, ((v j : ℝ) : ℂ)) =
-            (v a : ℂ) + ∑ j ∈ s, ((v j : ℝ) : ℂ) := Finset.sum_insert ha
-        _ = (v a : ℂ) + ((∑ j ∈ s, v j : ℝ) : ℂ) := by rw [ih]
-        _ = ((v a + ∑ j ∈ s, v j : ℝ) : ℂ) := by norm_cast
-        _ = ((∑ j ∈ insert a s, v j : ℝ) : ℂ) := by rw [Finset.sum_insert ha]
+  calc
+    (∑ j ∈ s, ((v j : ℝ) : ℂ)) =
+        ∑ j : {z : ℂ // z ∈ s}, ((v j : ℝ) : ℂ) :=
+          Finset.sum_subtype s (fun _ => Iff.rfl) (fun j => ((v j : ℝ) : ℂ))
+    _ = ((∑ j : {z : ℂ // z ∈ s}, v j : ℝ) : ℂ) :=
+      real_inclusion_of_finite_sum_fintype_or_empty (fun j : {z : ℂ // z ∈ s} => v j)
+    _ = ((∑ j ∈ s, v j : ℝ) : ℂ) := by
+      rw [Finset.sum_subtype s (fun _ => Iff.rfl) v]
 
 private theorem weighted_indicator_sum (s : Finset ℂ) (chi mu : ℂ)
-    (hchi : chi = 0 ∨ chi = 1) (hmu : chi = 1 → mu ∈ s) :
+    (hsne : s.Nonempty) (hchi : chi = 0 ∨ chi = 1)
+    (hmu : chi = 1 → mu ∈ s) :
     (∑ lam ∈ s, chi * indicatorComplexValue lam mu) = chi := by
   rcases hchi with hz | ho
   · calc
       (∑ lam ∈ s, chi * indicatorComplexValue lam mu) =
           ∑ lam ∈ s, (0 : ℂ) * indicatorComplexValue lam mu := by rw [hz]
-      _ = ∑ _lam ∈ s, (0 : ℂ) := by simp only [zero_mul]
-      _ = 0 := by simp
+      _ = ∑ _lam ∈ s, (0 : ℂ) := by simp only [complex_zero_times_is_zero]
+      _ = 0 := complex_zero_sum_over_finite_eigenvalues s hsne
       _ = chi := hz.symm
   · have hmem : mu ∈ s := hmu ho
     let v (lam : ℂ) : ℝ := if lam = mu then 1 else 0
@@ -381,7 +400,8 @@ private theorem weighted_indicator_sum (s : Finset ℂ) (chi mu : ℂ)
     calc
       (∑ lam ∈ s, chi * indicatorComplexValue lam mu) =
           ∑ lam ∈ s, (1 : ℂ) * indicatorComplexValue lam mu := by rw [ho]
-      _ = ∑ lam ∈ s, indicatorComplexValue lam mu := by simp only [one_mul]
+      _ = ∑ lam ∈ s, indicatorComplexValue lam mu := by
+        simp only [complex_one_is_multiplicative_identity_left]
       _ = ∑ lam ∈ s, ((v lam : ℝ) : ℂ) := by simp only [hv]
       _ = ((∑ lam ∈ s, v lam : ℝ) : ℂ) := real_finite_sum_inclusion s v
       _ = (v mu : ℂ) := by rw [hsingle]
@@ -416,10 +436,13 @@ private theorem sum_of_multiplicities_over_distinct_eigenvalues_of_W_of_finset (
     plusSectorWeight Fplus (CheckFermi.finsetOfWord ε)
   let minusWeight (ε : Fin (r + 2) → Fin 2) : ℂ :=
     minusSectorWeight Fminus (HatFermiSetup.finsetOfBinWord ε)
+  have hsne : s.Nonempty := by
+    obtain ⟨lam, hlam⟩ := set_of_eigenvalues_of_W_is_nonempty r Fminus
+    exact ⟨lam, (hs lam).2 hlam⟩
   have hplus (ε : Fin (r + 2) → Fin 2) :
       (∑ lam ∈ s, plusWeight ε * indicatorComplexValue lam (checkMu ε)) =
         plusWeight ε := by
-    apply weighted_indicator_sum
+    apply weighted_indicator_sum s _ _ hsne
     · rcases Fplus.eta_mem (CheckFermi.finsetOfWord ε) with he | he
       · exact Or.inr ((plus_sector_weight_by_value_of_eta Fplus _).1 he)
       · exact Or.inl ((plus_sector_weight_by_value_of_eta Fplus _).2 he)
@@ -430,7 +453,7 @@ private theorem sum_of_multiplicities_over_distinct_eigenvalues_of_W_of_finset (
   have hminus (ε : Fin (r + 2) → Fin 2) :
       (∑ lam ∈ s, minusWeight ε * indicatorComplexValue lam (hatMu ε)) =
         minusWeight ε := by
-    apply weighted_indicator_sum
+    apply weighted_indicator_sum s _ _ hsne
     · rcases Fminus.eta_mem (HatFermiSetup.finsetOfBinWord ε) with he | he
       · exact Or.inl ((minus_sector_weight_by_value_of_hat_eta Fminus _).2 he)
       · exact Or.inr ((minus_sector_weight_by_value_of_hat_eta Fminus _).1 he)
