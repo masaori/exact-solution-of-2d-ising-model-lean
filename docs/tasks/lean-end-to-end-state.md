@@ -434,6 +434,8 @@
 
 ## 現在地
 
+2026-12-14: 奇固有空間への制限、負セクターの転送作用の二重和と零項、冪等行列の非零固定列、零モードを通る係数分解を本文の証明経路へ合わせ、一対一の台帳から 12 行を削除した。転送作用の残る 3 行は二行二列の逆元と単位行列の作用に関わる。
+
 2026-12-14: 零モードの逆元の一意性、負セクターの同時固有空間と固有値のトレースを本文の証明経路に合わせ、一対一の台帳から 11 行を削除した。
 
 2026-12-14: 負セクターの固有値、奇固有値、ε と転送行列のトレース、転送行列の固有射影を本文の証明経路に合わせ、一対一の台帳から 13 行を削除した。
@@ -1318,8 +1320,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 負セクターの零モード対角化の具体版を本文に合わせる | 進行中（逆元の一意性の 2 行は済み、5 行が残る） | 三角関数・複素指数を含む上流の表示 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeSignedDiagonalization.lean`。残る行は上流の具体版と照合する |
 | 一対一 | 負セクターの転送行列の作用の具体版を本文に合わせる | 進行中（実数の複素包含を合わせ、2 行が残る） | 指数共役と複素指数の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimActionTHatVprime.lean`。残る行は別章の証明経路を揃えてから進める |
 | 一対一 | 負セクターの同時固有空間の具体版を本文に合わせる | 進行中（スカラー倍の 1 行は済み、5 行が残る） | 引用先の証明をたどる依存の特定 | `MinusSectorDiagonalization/ClaimHatJointEigenspace.lean`。残る行はこのファイルから直接使わない主張 |
-| 一対一 | 負セクターの奇固有空間への制限を本文に合わせる | 未着手 | なし | `MinusSectorDiagonalization/ClaimV1RestrictionToOddEigenspace.lean`。残る 5 行 |
-| 一対一 | 負セクターの転送作用の同値を本文に合わせる | 未着手 | なし | `MinusSectorDiagonalization/ClaimTVMinusEqTHatVprimeOnHatZY.lean`。残る 8 行 |
+| 一対一 | 負セクターの転送作用の同値を本文に合わせる | 進行中（二重和と零項の 5 行は済み、3 行が残る） | 二行二列の逆元と単位行列の作用の本文への接続 | `MinusSectorDiagonalization/ClaimTVMinusEqTHatVprimeOnHatZY.lean`。残る行は逆元と単位行列の具体版の引用 |
 | 一対一 | 負セクターの反交換関係を本文に合わせる | 未着手 | なし | `MinusSectorDiagonalization/ClaimAnticommutatorOfHatZY.lean`。残る 5 行 |
 | 一対一 | 負セクター射影の可換性を本文に合わせる | 未着手 | なし | `MinusSectorDiagonalization/ClaimMinusProjectorCommutes.lean`。残る 4 行 |
 | 一対一 | 整数 Fourier 成分への転送作用を本文に合わせる | 未着手 | なし | `MinusSectorDiagonalization/ClaimTActionsOnIntegerFourier.lean`。残る 1 行 |
@@ -1327,10 +1328,8 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | (−) セクターの対角化の章のさらに残るファイルの一対一 | 未着手 | 各ファイルの引用先の具体版 | `EigenvalueProblem/MinusSectorDiagonalization`。上の個別行を除く残りを、着手前にファイル単位へ分ける |
 | 一対一 | 負セクターの第1転送行列の Pauli 表示を本文に合わせる | 未着手 | 本文のクロネッカー積の規則と `siteProd_mul` の対応 | `MinusSectorSelectionRule/ClaimH1MinusInSigmaZForm.lean`。上流の対応欄に行列積の定理を登録した後に確かめる |
 | 一対一 | 複素数の 1 と −1 の不一致を本文に合わせる | 未着手 | なし | `MinusSectorSelectionRule/ClaimComplexOneNeNegativeComplexOne.lean`。残る 1 行 |
-| 一対一 | 冪等行列の非零固定列を本文に合わせる | 未着手 | なし | `MinusSectorSelectionRule/ClaimIdempotentWithTraceOneHasNonzeroFixedColumn.lean`。残る 1 行 |
 | 一対一 | 負セクター射影の非零固定列を本文に合わせる | 未着手 | 冪等行列の非零固定列 | `MinusSectorSelectionRule/ClaimHatQHasNonzeroFixedColumn.lean`。残る 6 行 |
 | 一対一 | 負セクター射影の ε 固有値を本文に合わせる | 未着手 | 負セクター射影の非零固定列 | `MinusSectorSelectionRule/ClaimEpsilonEigenvalueOnHatQ.lean`。残る 4 行 |
-| 一対一 | 零モードを通る係数分解を本文に合わせる | 未着手 | なし | `MinusSectorSelectionRule/ClaimHatVarkappaFactorizesThroughZeroMode.lean`。残る 1 行 |
 | 一対一 | 非臨界点の選択則を本文に合わせる | 未着手 | 零モードを通る係数分解 | `MinusSectorSelectionRule/TheoremSelectionRuleOfVMinusOffCriticalPoint.lean`。残る 1 行 |
 | 一対一 | 整数運動量のガンマ係数の下界を本文に合わせる | 未着手 | 三角関数と円周率の具体版（該当する 1 行だけ） | `MinusSectorSelectionRule/ClaimGammaThetaIntegerMomentumExceedsAbsZeroModeEnergy.lean`。残る 8 行 |
 | 一対一 | 全固有値の ε 射影を本文に合わせる | 未着手 | 負セクター射影の ε 固有値 | `FullSpectrumOfTransferMatrix/ClaimEpsilonProjectorsOnEigenmatrix.lean`。残る 5 行 |

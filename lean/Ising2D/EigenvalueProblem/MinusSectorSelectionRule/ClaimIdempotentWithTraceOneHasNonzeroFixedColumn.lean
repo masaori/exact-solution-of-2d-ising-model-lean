@@ -22,7 +22,7 @@ Lean では成分の定め方そのもの（`rfl`）である。
 
 - 本文が引く主張は `mat_columnwise`・`finite_sum_of_complex_zeros`・`complex_numbers_form_a_field` で、どれも演算律の章の主張である。
   `mat_columnwise` は `TensorPow M` での具体版 `mul_columns_tensorPow`、`complex_numbers_form_a_field` の `1_ℂ ≠ 0_ℂ` は
-  `complex_numbers_form_a_field_chain_one_ne_zero` を呼ぶ。`finite_sum_of_complex_zeros`（`Σ 0_ℂ = 0_ℂ`）は mathlib の `Finset.sum_const_zero` で受ける。
+  `complex_numbers_form_a_field_chain_one_ne_zero` を呼ぶ。`finite_sum_of_complex_zeros` は `Conf M` に番号を付けて具体版を引く。
 - 仮定 `1 ≤ M` は本文の前置き `M_col ∈ ℤ_{≥1}` をそのまま写したもので、証明は使わない。
 
 必要十分版は置かない。
@@ -30,6 +30,7 @@ Lean では成分の定め方そのもの（`rfl`）である。
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatColumnwise
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
 
 namespace Ising2D
@@ -47,7 +48,15 @@ theorem tensorPow_trace_eq_zero_of_columns_eq_zero {M : ℕ} {Q : TensorPow M}
       = ∑ i : Conf M, Q i i := tensorPow_trace_apply (card_conf_is_at_least_one M) _  -- `def_trace`
     _ = ∑ _i : Conf M, (0 : ℂ) := Finset.sum_congr rfl (fun i _ => hdiag i)
                                                         -- `Q_{ii} = 0_ℂ` を各項へ同時に
-    _ = 0 := Finset.sum_const_zero                      -- `finite_sum_of_complex_zeros`
+    _ = 0 := by
+      haveI : Nonempty (Conf M) := ⟨fun _ => 0⟩
+      obtain ⟨r, hr⟩ : ∃ r, Fintype.card (Conf M) = r + 1 :=
+        Nat.exists_eq_succ_of_ne_zero Fintype.card_ne_zero
+      let e : Conf M ≃ Fin (r + 1) := (Fintype.equivFin (Conf M)).trans (finCongr hr)
+      calc
+        (∑ _i : Conf M, (0 : ℂ)) = ∑ _j : Fin (r + 1), (0 : ℂ) :=
+          (e.symm.sum_comp (fun _ : Conf M => (0 : ℂ))).symm
+        _ = 0 := finite_sum_of_complex_zeros r          -- `finite_sum_of_complex_zeros`
 
 /-- **本文 `idempotent_with_trace_one_has_nonzero_fixed_column`**: `tr(Q) = 1_ℂ` なら `q_k ≠ O` を満たす `k` がある。
 全ての `k` で `q_k = O` なら `tr(Q) = 0_ℂ` となり、仮定の `tr(Q) = 1_ℂ` と `1_ℂ ≠ 0_ℂ`（`complex_numbers_form_a_field`）に反する。 -/

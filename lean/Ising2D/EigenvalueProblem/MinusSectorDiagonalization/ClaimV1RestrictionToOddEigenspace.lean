@@ -8,10 +8,62 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimEpsilonCommutes
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimV1RestrictionToEigenspaces
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithDifference
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithScalarMultiple
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
 
 namespace Ising2D
 
 open Matrix Filter Topology
+
+private def oddConstantColumns {M : ℕ} (v : Conf M → ℂ) : TensorPow M :=
+  fun i _ => v i
+
+private theorem oddProductColumn {M : ℕ} (A : TensorPow M) (v : Conf M → ℂ)
+    (i : Conf M) : (A * oddConstantColumns v) i default = (A *ᵥ v) i := by
+  simp [Matrix.mul_apply, Matrix.mulVec, oddConstantColumns, dotProduct]
+
+private theorem oddMulVecNeg {M : ℕ} (A : TensorPow M) (v : Conf M → ℂ) :
+    A *ᵥ (-v) = -(A *ᵥ v) := by
+  have hcol : oddConstantColumns (-v) = -oddConstantColumns v := by ext i j; rfl
+  funext i
+  calc
+    (A *ᵥ (-v)) i = (A * oddConstantColumns (-v)) i default :=
+      (oddProductColumn A (-v) i).symm
+    _ = (A * (-oddConstantColumns v)) i default := by rw [hcol]
+    _ = (-(A * oddConstantColumns v)) i default :=
+      congrArg (fun X : TensorPow M => X i default) (mul_neg_matrix_tensorPow A (oddConstantColumns v))
+    _ = -((A *ᵥ v) i) := by rw [Matrix.neg_apply, oddProductColumn]
+    _ = (-(A *ᵥ v)) i := rfl
+
+private theorem oddVecSubEqAddNeg {M : ℕ} (u v : Conf M → ℂ) :
+    u - v = u + -v := by
+  funext i
+  have h := congrArg (fun X : TensorPow M => X i default)
+    (sub_eq_add_neg_tensorPow (oddConstantColumns u) (oddConstantColumns v))
+  simpa only [Matrix.sub_apply, Matrix.add_apply, Matrix.neg_apply,
+    oddConstantColumns, Pi.sub_apply, Pi.add_apply, Pi.neg_apply] using h
+
+private theorem oddVecDoubleNeg {M : ℕ} (v : Conf M → ℂ) : -(-v) = v := by
+  funext i
+  have h := congrArg (fun X : TensorPow M => X i default)
+    (neg_neg_tensorPow (oddConstantColumns v))
+  simpa only [Matrix.neg_apply, oddConstantColumns, Pi.neg_apply] using h
+
+private theorem oddAddMulVec {M : ℕ} (A B : TensorPow M) (v : Conf M → ℂ) :
+    (A + B) *ᵥ v = A *ᵥ v + B *ᵥ v := by
+  funext i
+  calc
+    ((A + B) *ᵥ v) i = ((A + B) * oddConstantColumns v) i default :=
+      (oddProductColumn (A + B) v i).symm
+    _ = (A * oddConstantColumns v + B * oddConstantColumns v) i default :=
+      congrArg (fun X : TensorPow M => X i default)
+        (add_mul_matrix_tensorPow A B (oddConstantColumns v))
+    _ = (A *ᵥ v) i + (B *ᵥ v) i := by
+      rw [Matrix.add_apply, oddProductColumn, oddProductColumn]
+    _ = (A *ᵥ v + B *ᵥ v) i := rfl
 
 /-- 本文の `S - εR` と巡回和による表示の一致。 -/
 theorem H1JordanWigner_eq_sub (r : ℕ) :
@@ -87,8 +139,10 @@ theorem odd_eigenspace_invariant_of_commute (r : ℕ) {A : TensorPow (r + 2)}
     _ = endMap A (endMap (epsilon (r + 2)) f) :=
       (by simp only [endMap_eq_mulVec, mat_mult_associative_mulVec_tensorPow])
     _ = endMap A ((-1 : ℂ) • f) := by rw [hfε]
-    _ = (-1 : ℂ) • endMap A f := endMap_apply_smul _ _ _
-    _ = -(endMap A f) := neg_one_smul ℂ _
+    _ = endMap A (-f) := by rw [neg_one_smul]
+    _ = -(endMap A f) := by
+      simp only [endMap_eq_mulVec]
+      exact oddMulVecNeg A f
     _ = -(A *ᵥ f) := by rw [endMap_eq_mulVec]
 
 /-- 本文 Step 3: 奇固有ベクトル上で二つの指数生成子の作用は一致する。 -/
@@ -108,22 +162,26 @@ theorem minus_generators_agree_on_odd (r : ℕ) (K1 : ℝ)
     endMap (minusGenerator r K1) f
         = endMap (c • (S - epsilon (r + 2) * R)) f := by
           rw [minusGenerator, H1JordanWigner_eq_sub]
-    _ = c • endMap (S - epsilon (r + 2) * R) f :=
-      (by simp only [endMap_eq_mulVec, Matrix.smul_mulVec])
+    _ = c • endMap (S - epsilon (r + 2) * R) f := by
+      simp only [endMap_eq_mulVec]
+      exact smul_mulVec_tensorPow c (S - epsilon (r + 2) * R) f
     _ = c • (endMap S f - endMap (epsilon (r + 2) * R) f) := by
       rw [endMap_eq_mulVec, endMap_eq_mulVec, endMap_eq_mulVec]
       rw [← sub_mulVec_tensorPow]
     _ = c • (endMap S f - endMap (epsilon (r + 2)) (endMap R f)) := by
       simp only [endMap_eq_mulVec, mat_mult_associative_mulVec_tensorPow]
     _ = c • (endMap S f - -(endMap R f)) := by rw [hRf]
-    _ = c • (endMap S f + -(-(endMap R f))) := by rw [sub_eq_add_neg]
-    _ = c • (endMap S f + endMap R f) := by rw [neg_neg]
+    _ = c • (endMap S f + -(-(endMap R f))) := by
+      rw [oddVecSubEqAddNeg]
+    _ = c • (endMap S f + endMap R f) := by rw [oddVecDoubleNeg]
     _ = c • endMap (S + R) f := by
-      simp only [endMap_eq_mulVec, Matrix.add_mulVec]
+      simp only [endMap_eq_mulVec]
+      rw [oddAddMulVec]
     _ = c • endMap (H1minus (r + 2)) f := by rw [H1minus_eq_add]
     _ = endMap (minusFixedGenerator r K1) f := by
       rw [minusFixedGenerator]
-      simp only [endMap_eq_mulVec, Matrix.smul_mulVec, c]
+      simp only [endMap_eq_mulVec, c]
+      rw [smul_mulVec_tensorPow]
 
 /-- 本文 Step 4: 生成子の一致と奇固有空間の不変性から、全ての冪の作用が一致する。 -/
 theorem minus_generator_powers_agree_on_odd (r : ℕ) (K1 : ℝ)

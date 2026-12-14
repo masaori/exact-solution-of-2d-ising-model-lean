@@ -7,6 +7,11 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimActionTHatVprim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesWithSingleNonzeroTerm
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -52,8 +57,15 @@ theorem hatZY_component_eq_inv_sum (P : IsingParam) (hM : 2 ≤ M)
         _ = (∑ i ∈ ({0} : Finset (Fin 2)), Q i 1 • X i) + Q 1 1 • X 1 := by simp
         _ = ∑ i : Fin 2, Q i 1 • X i := by simp [Fin.sum_univ_two]
   calc
-    X l = ∑ i : Fin 2, (1 : Matrix (Fin 2) (Fin 2) ℂ) i l • X i := by
-      fin_cases l <;> simp [Matrix.one_apply]
+    X l = (1 : ℂ) • X l := (one_smul_tensorPow (X l)).symm
+    _ = (1 : Matrix (Fin 2) (Fin 2) ℂ) l l • X l := by rw [Matrix.one_apply_eq]
+    _ = ∑ i : Fin 2, (1 : Matrix (Fin 2) (Fin 2) ℂ) i l • X i := by
+      symm
+      exact finite_sum_of_matrices_with_single_nonzero_term
+        (fun i : Fin 2 => (1 : Matrix (Fin 2) (Fin 2) ℂ) i l • X i) l
+        (by
+          intro i hi
+          rw [Matrix.one_apply_ne hi, zero_smul_tensorPow])
     _ = ∑ i : Fin 2, (Q * q) i l • X i := by
       rw [show Q * q = 1 from hatPmat_mul_inv P hM j]
     _ = ∑ i : Fin 2, (∑ k : Fin 2, Q i k * q k l) • X i := by
@@ -64,7 +76,7 @@ theorem hatZY_component_eq_inv_sum (P : IsingParam) (hM : 2 ≤ M)
       congr 1
       apply Finset.sum_congr rfl
       intro k _
-      rw [mul_comm]
+      rw [complex_numbers_form_a_field_mul_comm]
     _ = ∑ i : Fin 2, ∑ k : Fin 2, (q k l * Q i k) • X i := by
       apply Finset.sum_congr rfl
       intro i _
@@ -75,7 +87,8 @@ theorem hatZY_component_eq_inv_sum (P : IsingParam) (hM : 2 ≤ M)
       apply Finset.sum_congr rfl
       intro k _
       exact (scalar_multiple_is_associative_tensorPow _ _ _).symm
-    _ = ∑ k : Fin 2, ∑ i : Fin 2, q k l • (Q i k • X i) := Finset.sum_comm
+    _ = ∑ k : Fin 2, ∑ i : Fin 2, q k l • (Q i k • X i) :=
+      finite_double_sum_of_matrices_interchange (fun i k => q k l • (Q i k • X i))
     _ = ∑ k : Fin 2, q k l • (∑ i : Fin 2, Q i k • X i) := by
       apply Finset.sum_congr rfl
       intro k _
