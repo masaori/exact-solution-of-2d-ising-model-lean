@@ -12,6 +12,7 @@
 本文の節境界が確定したとは扱わない。
 -/
 import Mathlib.RingTheory.RootsOfUnity.Complex
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 
 namespace Ising2D
 
@@ -29,7 +30,7 @@ theorem expPhase_zero (M : ℕ) : expPhase M 0 = 1 := by
 /-- 指数法則 `exp(-2π√-1(k+l)/M) = exp(-2π√-1 k/M) exp(-2π√-1 l/M)`。 -/
 theorem expPhase_add (M : ℕ) (k l : ℤ) :
     expPhase M (k + l) = expPhase M k * expPhase M l := by
-  rw [expPhase, expPhase, expPhase, ← Complex.exp_add]
+  rw [expPhase, expPhase, expPhase, complex_scalar_exp_product]
   congr 1
   push_cast
   ring
