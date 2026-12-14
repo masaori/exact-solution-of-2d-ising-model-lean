@@ -612,6 +612,7 @@
 #let authors = (
   (
     name: "Takeru Asaka",
+    email: "asakatakeru@gmail.com",
     affiliation: "Graduate School of Information Sciences, Tohoku University"
   ),
 )

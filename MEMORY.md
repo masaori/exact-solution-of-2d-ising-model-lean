@@ -1,3 +1,5 @@
+2026-12-14: 代表の指示（論文に書くので消さなくてよい）で、`Ising(自著).typst` の共著者のメールアドレスを戻し、`publication/forbidden-patterns.txt` から `@gmail\.com` を外した。著者のメールアドレスは公開してよい。
+
 2026-12-14: 代表の判断で、このリポジトリ（論文）と masaori/structured-latex（OSS）は public のままにし、作業のリポジトリの masaori/math を private にした。`Ising(自著).typst` から共著者のメールアドレスを消し（履歴には残る）、`publication/README.md` を「このリポジトリは public の作業のリポジトリで、引用と Zenodo の対象は書き出した公開用のリポジトリ」という前提に直した。12-13 の未解決（公開状態の判断待ち）はこれで済んだ。masaori/math の GitHub Pages（https://masaori.github.io/math/、12/5 の版の PDF）は private にした後も公開されたままである。
 
 2026-12-13: ゴール台帳の「検査との対応」の表の見出しから、検査を打つ場所の指定を外した（「全て一度に打つ」だけを残した）。

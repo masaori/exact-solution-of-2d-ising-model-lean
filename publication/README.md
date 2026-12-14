@@ -33,7 +33,7 @@ bash publication/export.sh <出力先> --draft  # 中身の確認用
 | ファイル | 役割 |
 | --- | --- |
 | `public-files.txt` | 公開するパスの許可の一覧。ここに無いものは写らない |
-| `forbidden-patterns.txt` | 出力に現れたら失敗させる語（作業の記録の名前、連絡先、鍵の形） |
+| `forbidden-patterns.txt` | 出力に現れたら失敗させる語（作業の記録の名前、鍵の形） |
 | `overlay/README.md` | 公開用の README（英語）。主定理・検証手順・構成 |
 | `overlay/CITATION.cff` | 引用情報。GitHub の「Cite this repository」と Zenodo の記録の元になる |
 | `overlay/LICENSE` | Apache License 2.0（mathlib と同じ） |
