@@ -58,6 +58,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
 
 namespace Ising2D
 
@@ -82,7 +83,7 @@ private theorem checkZY_finite_sum_of_zero_matrices (M n : ℕ) :
       (fun A : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ =>
         A (finFunctionFinEquiv i) (finFunctionFinEquiv k))
       (finite_sum_of_zero_matrices (m := 2 ^ M) (n := 2 ^ M) r)
-    simpa only [Matrix.sum_apply, Matrix.zero_apply] using h
+    simpa only [finite_sum_of_matrices_entrywise_fintype, Matrix.zero_apply] using h
 
 /-- 原文の行「`1 ≤ j, k ≤ M` では `δ^M_{(j,k)} = 1 ⟺ j = k`」:
 二重和 `∑_j ∑_k c_j d_k · 2I δ^M_{(j,k)}` は `j = k` の項だけが残り `2I ∑_j c_j d_j` になる。 -/
