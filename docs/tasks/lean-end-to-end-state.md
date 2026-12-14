@@ -1270,12 +1270,22 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 **2026-12-13 に固定した前提・ゴール・ルールでやり直す（正本は [ゴール台帳](../ゴール台帳.md) の節「本文が最終定理の証明に要るものだけから成り、Lean の具体版がそれと一対一に対応している」）。**
 下の 2026-11-21 からの表は、例外を足して件数を減らす形だったので 2026-12-13 に打ち切った。行が進まないときは例外を足さず、ゴール台帳の節のどの前提・ゴール・ルールが原因かを書いて代表に変更を提案する。
 
-| ゴール | 行 | 状態 | 備考 |
-|---|---|---|---|
-| 本文・引用 | 最終定理から届かない本文のブロック（丸ごと約 20 件）と主張の使われない部分（14 件）を参照用ノートへ移し、根拠でない引用 21 箇所を直す。具体版・検算も移す | 進行中（2026-12-13、章ごとの五つに分けた） | 対象は origin/main で、最終定理に繋がらない具体版 71 宣言と、本文の届き方の検査の 13 件から決めた |
-| 本文・引用 | 主張の中で `:=` で定めた記号 11 件（`lean/claim-statement-definitions.txt`）を定義のブロックへ移し、一覧を消す | 未着手 | |
-| 一対一・迂回しない | 演算律の章を比べると出る 866 組（2026-12-13 に origin/main で測った。本文が引くのに具体版が使わない 641、具体版が使うのに本文が引かない 225）を、具体版が本文の主張の具体版を使う形に直す。検査の例外を外す変更と台帳を同じ回に入れる | 未着手（本文の行の後） | 多いのは負セクターの対角化 229・全固有値 97・対角化と指数の形 91 |
-| 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 未着手 | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない |
+**本文と一対一に合わせる行**（2026-12-14 に、本文の段の終わりの origin/main（ef0a6852）の台帳で作り直した。一対一 1,211 行・繋がり 71 行・分離 0・一般論 0）。
+行は章（`lean/Ising2D/` のフォルダ）ごとに分け、触るファイルが重ならないようにした。各章の行は、その章の本文のブロックの一対一の行（台帳の二列目のブロックがその章のもの）と、その章のフォルダの宣言の繋がりの行・docstring の行を、同じ行の中で消す。
+一つの組で消す行は、台帳の三列目（引く主張）ごとにまとめる。章の行が一回に収まらなければ、章の中のファイルの単位で割って表に足す。済んだ行は消し、上の「現在地」へ一行で書く。
+
+| ゴール | 行 | 状態 | 依存 | 備考 |
+|---|---|---|---|---|
+| 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 未着手 | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
+| 一対一 | 本文の 12/13 の変更に具体版を合わせる: 複素数の exp の四つの主張 | 未着手 | なし | `exp_of_i_pi_is_minus_one`・`exp_of_i_two_pi_integer_is_one`・`complex_exp_of_natural_number_multiple_is_power`・`finite_geometric_sum_in_cc` の具体版を、本文と同じく Euler の公式と指数法則から導く形で置く。主に `MathematicalTools/MatrixExponentialAndCommutators` と `RealSquareRootExponentialAndHyperbolicFunctions`。これらを引く章の具体版の付け替えは、その章の行で行う |
+| 一対一 | 数学的道具立ての章の一対一（計算公式・線型空間の一般論・行列の指数関数など。約 160 行） | 未着手 | 三角関数・極形式・平方根の行、exp の四つの主張の行 | `MathematicalTools/` の残りのフォルダ |
+| 一対一 | 分配関数の章の一対一（約 80 行） | 未着手 | なし | `PartitionFunction/` |
+| 一対一 | 固有値問題の (+) セクターの章の一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル。約 300 行） | 未着手 | 三角関数・極形式・平方根の行（λ±・v± と γ₂ の関係の項目） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue`。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
+| 一対一 | (−) セクターの対角化の章の一対一（約 310 行） | 未着手 | exp の四つの主張の行（それを引く行だけ） | `EigenvalueProblem/MinusSectorDiagonalization` |
+| 一対一 | (−) セクターの選択則と転送行列の全固有値の章の一対一（約 160 行） | 未着手 | exp の四つの主張の行（それを引く行だけ） | `EigenvalueProblem/MinusSectorSelectionRule`・`FullSpectrumOfTransferMatrix` |
+| 一対一 | 熱力学極限と臨界点の章の一対一（約 160 行） | 未着手 | 三角関数・極形式・平方根の行 | `ThermodynamicLimit/`・`CriticalPoint/`。12/13 に書き直した臨界点の章の段（`specific_heat_log_divergence` の Step 4・7 など）と、三つの注記が明示した実数解析の事実の具体版をここで合わせる |
+| 本文・引用 | 主張の中の定義の一覧 `lean/claim-statement-definitions.txt` を消す（行は空）。一対一の検査がこの一覧を読む箇所も外す | 未着手 | なし | `lean/scripts/text-and-concrete-one-to-one/` |
+| 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 未着手 | なし | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない。表は本文のラベルと mathlib の補題の名前の組で持つ。検査は `lean/scripts/` に足し、ゴール台帳の検査の表に載せる |
 
 **Lean の点検で見つかった直し（2026-11-21、代表の指示（複素行列版イジングの Lean を全て直すこと）。最優先。runbook「Lean の点検で見つかった直し」）。** 上から、依存の済んだ行を一つずつ進める。済んだ行は消し、下の「現在地」へ一行で書く。
 
