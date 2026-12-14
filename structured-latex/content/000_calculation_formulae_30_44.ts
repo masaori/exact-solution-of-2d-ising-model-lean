@@ -1632,10 +1632,8 @@ i\,i
       paragraph([
         math(String.raw`n\in\mathbb Z`),
         " とする。",
-        math(String.raw`\pi`),
-        " は ",
-        ref("real_cos_sin_and_pi_used_without_proof"),
-        " の円周率、",
+        math(String.raw`\pi\in\mathbb R`),
+        " は本文で定義せずに用いる円周率、",
         math(String.raw`\iota_{\mathbb Z\to\mathbb R}`),
         " は ",
         ref("inclusion_zz_to_rr"),
