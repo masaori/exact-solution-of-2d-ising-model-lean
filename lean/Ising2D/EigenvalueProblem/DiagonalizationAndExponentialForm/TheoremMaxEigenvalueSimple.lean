@@ -422,8 +422,8 @@ theorem eq_Qproj_univ_mulVec_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M �
 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の逆向きの鎖**: `im Q̌_{(1,…,1)}` の各元は固有値 `Λ̌_max` の固有ベクトル。
 人手の `V^{(+)}y = Λ̌_max y` の 6 行と 1 対 1 の calc。`Q̌_{(1,…,1)}y = y` の 8 行は、人手と同じ行の
-`CheckFermiSetup.Qproj_mulVec_Qproj_mulVec`（`eigenvalues_of_check_Vprime` Step 4 の鎖、`ε → (1,…,1)`）である。
-人手の範囲 `M_col ≥ 2` を含む `M = r + 1` で述べる（`Qproj_mulVec_Qproj_mulVec` がこの形）。
+`check_joint_eigenspace_decomposition` (1) の `Qproj_sq_step1` を使ってこの鎖を直接書く。
+人手の範囲 `M_col ≥ 2` を含む `M = r + 1` で述べる。
 Lean の `Λ̌_max` は `checkBigLambda F g s2 univ` そのもの（`Λ̌_{(1,…,1)}` と同じ項）なので、
 `eigenvalues_of_V_plus` (2) の行は `rfl` である。`mat_mult_associative`（`q → 1`）は具体版 `mat_mult_associative_mulVec_tensorPow` で受ける。
 必要十分版 `NecSuf.act_eq_smul_of_proj_fixed` の特殊化は `TheoremMaxEigenvalueSimpleFromNecSuf.lean` の `VPlus_mulVec_of_mem_range_Qproj_univ_of_necSuf`。 -/
@@ -437,8 +437,22 @@ theorem VPlus_mulVec_of_mem_range_Qproj_univ {r : ℕ} (F : CheckFermiSetup (r +
       = ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • y := by
   obtain ⟨z, rfl⟩ := hy                                -- `y = Q̌_{(1,…,1)}z` を満たす `z` を取る（`im` の定義）
   set y := (F.Qproj Finset.univ).mulVec z
-  have hQy : (F.Qproj Finset.univ).mulVec y = y := CheckFermiSetup.Qproj_mulVec_Qproj_mulVec F Finset.univ z
-                                                        -- `Q̌_{(1,…,1)}y = y` の 8 行
+  have hQy : (F.Qproj Finset.univ).mulVec y = y :=
+    calc (F.Qproj Finset.univ).mulVec y
+        = (F.Qproj Finset.univ).mulVec ((F.Qproj Finset.univ).mulVec z) := rfl
+      _ = (F.Qproj Finset.univ * F.Qproj Finset.univ).mulVec z :=
+        (mat_mult_associative_mulVec_tensorPow _ _ _).symm
+      _ = ((1 * F.Qproj Finset.univ) * F.Qproj Finset.univ).mulVec z := by
+        rw [identity_matrix_mul_tensorPow]
+      _ = ((F.Qproj Finset.univ ^ 0 * F.Qproj Finset.univ) * F.Qproj Finset.univ).mulVec z := by
+        rw [pow_zero]
+      _ = (F.Qproj Finset.univ ^ 1 * F.Qproj Finset.univ).mulVec z := by
+        rw [← pow_succ]
+      _ = (F.Qproj Finset.univ ^ 2).mulVec z := by
+        rw [← pow_succ]
+      _ = (F.Qproj Finset.univ).mulVec z := by
+        rw [CheckFermiSetup.Qproj_sq_step1]
+      _ = y := rfl
   calc (VPlus (r + 1) s2 K1 K2star).mulVec y
       = (VPlus (r + 1) s2 K1 K2star).mulVec ((F.Qproj Finset.univ).mulVec y) := by rw [hQy]
                                                         -- 上の等式 `Q̌_{(1,…,1)}y = y` を右辺から左辺へ
