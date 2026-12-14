@@ -6,6 +6,8 @@ scalar_exp_product	Complex.exp_add
 scalar_exp_zero	Real.exp_zero
 scalar_exp_zero	Complex.exp_zero
 finite_sum_with_single_nonzero_term	Finset.sum_eq_single
+antiperiodic_exp_sum	Even.neg_one_zpow
+antiperiodic_exp_sum	Odd.neg_one_zpow
 real_exp_positive	Real.exp_pos
 real_exp_strictly_increasing	Real.exp_lt_exp
 cosh_addition_formula	Real.cosh_add

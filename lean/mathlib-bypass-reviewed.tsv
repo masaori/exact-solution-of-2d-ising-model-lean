@@ -3,6 +3,10 @@
 Real.cos_neg	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む余弦の偶性 cos(-θ)=cos θ。
 Real.sin_neg	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む正弦の奇性 sin(-θ)=-sin θ。
 Real.cos_le_one	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む余弦の上界 cos θ≤1。
+Real.sin_sq_le_one	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む正弦の平方の上界 (sin θ)²≤1。
+Real.sin_pi_sub	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む sin(π−θ)=sin θ。
+Real.sin_add_int_mul_two_pi	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む正弦の 2π 整数周期性であり、実数の積の交換で式の順序を合わせる。
+Real.cos_add_int_mul_two_pi	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む余弦の 2π 整数周期性であり、実数の積の交換で式の順序を合わせる。
 Matrix.add_apply	PREMISE	def_matrix_sum	本文が定める行列和の各成分の式であり、定理として証明する主張ではない。
 Matrix.mul_apply	PREMISE	mat_mult	本文が定める行列積の各成分の有限和の式である。
 Matrix.smul_apply	PREMISE	def_matrix_scalar_multiple	本文が定める行列のスカラー倍の各成分の式である。
