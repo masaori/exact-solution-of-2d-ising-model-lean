@@ -1,14 +1,12 @@
 /-
-# `γ_2(-θ~_μ) = -\overline{γ_2(θ~_μ)}` とその帰結の主張の全部（**具体版**の主の宣言）
+# `γ_2(-θ~_μ) = -\overline{γ_2(θ~_μ)}` とその帰結（**具体版**の主の宣言）
 
 対応する人手証明のラベル: `relation_of_gamma_2_theta_tilde`
 （`structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts` の `Athetatilde_003_claim_relation_of_gamma2`）
 
-(1)(2) と `|γ_2(θ~_μ)| > 0` は `ClaimRelationGamma2Tilde.lean` にある。このファイルは、そこで形式化していなかった
-(3) の偏角と (4)(5) の複素平方根を、本文の鎖どおり `def_phi_polar`・`def_abs_arg`・`first_and_second_projections`・
-`section_of_angle_representation`・`angle_section_integer_of_pi_is_zero`・`angle_section_integer_of_zero_is_zero`・
-`sqrt_expansion_via_polar`・`def_phi_cartesian` の具体版で述べ、(1)〜(5) と `γ_2(-θ~_μ) ≠ 0` を束ねた主の宣言
-`relation_of_gamma_2_theta_tilde` を置く。本文で `relation_of_gamma_2_theta_tilde` を引く証明の具体版は、この宣言から要る部分を取り出す。
+本文の (1)(2)(3) と `γ_2(-θ~_μ) ≠ 0` を束ねた主の宣言 `relation_of_gamma_2_theta_tilde` を置く。
+各成分の証明は `ClaimRelationGamma2Tilde.lean` にある。
+偏角と複素平方根についての下記の補助定理は、参照用ノートへ移した証明に対応する。
 
 - 人手の `r := |γ_2(θ)|^2` は Lean の `absGamma2 K θ ^ 2`、`r > 0` は (2) で示した `absGamma2_thetaTilde_sq_pos`。
 - (3) の `arg^{[0,2π)}(z)` は `def_abs_arg` の定義 `s_{[0,2π)}(pr_2(φ_polar(z)))` を展開した形 `angleSection (polarPr2 (phiPolar z))` で述べる
@@ -17,7 +15,7 @@
 - 人手の「`r ≥ 0` かつ `r^2 = r^2` なので、`definition_of_sqrt_r_positive` のただ一つの元は `r`」は、
   `sqrt_nonnegative_existence_uniqueness` の一意性と `real_sqrt_nonneg_and_sq` で受ける（`sqrt_sq_eq_self_of_nonneg_for_relation_of_gamma2`）。
 
-必要十分版は置かない。(3)(4)(5) は特定の複素数の偏角と平方根の値で、抽象度を上げる対象の構造を持たない。
+偏角と複素平方根の補助定理に必要十分版は置かない。特定の複素数の値を述べる定理である。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRelationGamma2Tilde
 import Ising2D.MathematicalTools.AbsoluteValueArgumentAndComplexSquareRoot.ClaimSqrtExpansionViaPolar
@@ -180,28 +178,15 @@ theorem sqrtCC_gamma2_mul_gamma2_neg (hr : 0 < absGamma2 K θ ^ 2) :
     _ = Complex.I * ⟨absGamma2 K θ, 0⟩ := rfl                      -- `def_imaginary_unit`
     _ = Complex.I * ((absGamma2 K θ : ℝ) : ℂ) := rfl               -- `inclusion_rr_to_cc`
 
-/-- **原文 `relation_of_gamma_2_theta_tilde` の主張の全部**（主の宣言。人手の `μ ∈ 𝓜̌`・`M_col ≥ 2` を Lean は `μ ∈ ℤ`・`M ≠ 0` で受ける）:
-(1) `γ_2(-θ~_μ) = -\overline{γ_2(θ~_μ)}`、(2) `γ_2(θ~_μ)γ_2(-θ~_μ) = (-|γ_2(θ~_μ)|^2)_ℂ` かつ `-|γ_2(θ~_μ)|^2 < 0`、
-(3) `arg^{[0,2π)}(γ_2(θ~_μ)γ_2(-θ~_μ)) = π`、(4) `√(-γ_2(θ~_μ)γ_2(-θ~_μ)) = |γ_2(θ~_μ)| > 0`、
-(5) `√(γ_2(θ~_μ)γ_2(-θ~_μ)) = i|γ_2(θ~_μ)|`、`γ_2(-θ~_μ) ≠ 0`。 -/
+/-- 本文 `relation_of_gamma_2_theta_tilde` の (1) 共役、(2) 積、(3) 絶対値の正値と、負角での非零性。 -/
 theorem relation_of_gamma_2_theta_tilde (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     gamma2 P.const (-thetaTilde M μ) = -star (gamma2 P.const (thetaTilde M μ)) ∧
     gamma2 P.const (thetaTilde M μ) * gamma2 P.const (-thetaTilde M μ)
       = ((-(absGamma2 P.const (thetaTilde M μ) ^ 2) : ℝ) : ℂ) ∧
-    -(absGamma2 P.const (thetaTilde M μ) ^ 2) < 0 ∧
-    angleSection (polarPr2 (phiPolar
-      (gamma2 P.const (thetaTilde M μ) * gamma2 P.const (-thetaTilde M μ)))) = π ∧
-    sqrtCC (-(gamma2 P.const (thetaTilde M μ) * gamma2 P.const (-thetaTilde M μ)))
-      = ((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ) ∧
     0 < absGamma2 P.const (thetaTilde M μ) ∧
-    sqrtCC (gamma2 P.const (thetaTilde M μ) * gamma2 P.const (-thetaTilde M μ))
-      = Complex.I * ((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ) ∧
     gamma2 P.const (-thetaTilde M μ) ≠ 0 := by
   have hpos := absGamma2_thetaTilde_pos P hM μ
-  have hr := absGamma2_thetaTilde_sq_pos P hM μ                   -- (2) の `r > 0`
   exact ⟨gamma2_neg_thetaTilde_eq P.const M μ, gamma2_mul_gamma2_neg_eq_neg_absSq P.const (thetaTilde M μ),
-    neg_absGamma2_thetaTilde_sq_neg P hM μ, arg_gamma2_mul_gamma2_neg P.const (thetaTilde M μ) hr,
-    sqrtCC_neg_gamma2_mul_gamma2_neg P.const (thetaTilde M μ) hr, hpos,
-    sqrtCC_gamma2_mul_gamma2_neg P.const (thetaTilde M μ) hr, gamma2_neg_thetaTilde_ne_zero P hM μ⟩
+    hpos, gamma2_neg_thetaTilde_ne_zero P hM μ⟩
 
 end Ising2D
