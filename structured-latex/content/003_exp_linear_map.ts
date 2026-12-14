@@ -266,6 +266,7 @@ export default defineBlocks([
     kind: "claim",
     title: { text: "行列の冪のノルムはノルムの冪以下" },
     labels: ["matrix_power_norm_bound"],
+    lean: ["Ising2D.norm_matrix_pow_le"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),

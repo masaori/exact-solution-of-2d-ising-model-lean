@@ -80,7 +80,7 @@ theorem norm_matrix_pow_le (A : Matrix n n 𝕂) : ∀ m : ℕ, 1 ≤ m → ‖A
 /-- 人手 Step 2 の項の等式: `‖(1/m!)A^m‖ = (1/m!)‖A^m‖`（`matrix_norm_triangle_inequality` (2)、`|1/m!| = 1/m!`）。 -/
 theorem norm_matrix_exp_term (A : Matrix n n 𝕂) (m : ℕ) :
     ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ = ‖A ^ m‖ / (Nat.factorial m : ℝ) := by
-  rw [norm_smul, norm_inv, RCLike.norm_natCast, inv_mul_eq_div]
+  rw [matrix_norm_smul, norm_inv, RCLike.norm_natCast, inv_mul_eq_div]
 
 /-- 人手 Step 2 の 6 行の鎖: `∑_{m=0}^{N}‖(1/m!)A^m‖ ≤ ‖I‖ + E(‖A‖) = M_A`。 -/
 theorem sum_norm_matrix_exp_term_le (A : Matrix n n 𝕂) (N : ℕ) :
@@ -135,8 +135,19 @@ theorem matrix_exp_series_converges (A : Matrix n n 𝕂) :
     rw [hexp]
     exact hsum.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)
   · -- Step 4 の有限和: `matrix_norm_triangle_inequality` (3) を繰り返し用いる、と Step 2 の評価
+    have hfinite (s : Finset ℕ) :
+        ‖∑ m ∈ s, ((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖
+          ≤ ∑ m ∈ s, ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := by
+      classical
+      induction s using Finset.induction_on with
+      | empty => simp
+      | @insert m s hm ih =>
+          simp only [Finset.sum_insert hm]
+          exact (matrix_norm_add_le _ _).trans (add_le_add_right ih _)
     calc ‖matrixExpPartialSum A N‖
-        ≤ ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := norm_sum_le _ _
+        ≤ ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖ := by
+          rw [matrixExpPartialSum]
+          exact hfinite (Finset.range (N + 1))
       _ ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ := sum_norm_matrix_exp_term_le A N
   · -- Step 4 の無限和: `matrix_completeness` (2) の後半と Step 2 の評価
     calc ‖NormedSpace.exp A‖

@@ -269,6 +269,7 @@ export default defineBlocks([
     kind: "claim",
     title: { text: "The norm of a matrix power is at most the power of the norm" },
     labels: ["matrix_power_norm_bound"],
+    lean: ["Ising2D.norm_matrix_pow_le"],
     statement: [
       paragraph([
         "Let ",

@@ -21,11 +21,12 @@
   `mat_mult_associative`・単位行列・スカラー倍の出し入れ・分配律は `TensorPow M` での具体版
   （`mat_mult_associative_tensorPow` など）を引く。
 - Step 3 の評価は人手の `η` の議論を、実数列 `‖A‖‖S_N − E‖ → 0` で上から抑える形（`squeeze_zero`）で書く。
-  劣乗法性の行は `matrix_norm_submultiplicativity` の具体版を引く。
+  差の書き換えには `matrix_difference_is_sum_with_negation` と `negation_factors_out_of_right_factor` の
+  `TensorPow M` での具体版を引き、劣乗法性の行は `matrix_norm_submultiplicativity` の具体版を引く。
   Step 4 の `matrix_multiplication_continuity`（`A_N → S_N`、`A → E`、`B → A`）は、その `Mat(2^M, ℂ)` の場合の具体版
   `mul_right_tendsto_tensorPow`（`ClaimTensorPowMatrixMultiplicationContinuity.lean`）を引く。
-  ノルムは `def_matrix_norm` の行列のノルム（Lean の Frobenius ノルム）、極限の一意性（`matrix_norm_triangle_inequality` (4)）は
-  `tendsto_nhds_unique` である。
+  ノルムは `def_matrix_norm` の行列のノルム（Lean の Frobenius ノルム）、ノルムの非負性と極限の一意性は
+  `matrix_norm_triangle_inequality` の具体版を引く。
 
 必要十分版は置かない。Step 1・2 は結合律・分配律・スカラー倍の出し入れだけの帰納法、Step 3・4 は劣乗法的なノルムでの
 積の連続性で、`Mat(2^M, ℂ)` から取り払える構造を外しても証明の手順は変わらず、新しい情報を与えない。
@@ -36,6 +37,9 @@ import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimTensorP
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 
 namespace Ising2D
 
@@ -111,22 +115,36 @@ theorem commuting_matrix_commutes_with_exp {A B : TensorPow M} (h : Commute A B)
   -- Step 3: `AS_N → AE`
   have hL : Tendsto (fun N => A * matrixExpPartialSum B N) atTop (𝓝 (A * matExp B)) := by
     refine tendsto_iff_norm_sub_tendsto_zero.mpr ?_
+    have hdiff (N : ℕ) :
+        A * matrixExpPartialSum B N - A * matExp B = A * (matrixExpPartialSum B N - matExp B) := by
+      calc A * matrixExpPartialSum B N - A * matExp B
+          = A * matrixExpPartialSum B N + (-(A * matExp B)) :=
+            sub_eq_add_neg_tensorPow _ _
+        _ = A * matrixExpPartialSum B N + A * (-matExp B) := by
+            rw [mul_neg_matrix_tensorPow]
+        _ = A * (matrixExpPartialSum B N + (-matExp B)) :=
+            (mul_add_matrix_tensorPow _ _ _).symm
+        _ = A * (matrixExpPartialSum B N - matExp B) := by
+            rw [sub_eq_add_neg_tensorPow]
     have hle : ∀ N, ‖A * matrixExpPartialSum B N - A * matExp B‖ ≤ ‖A‖ * ‖matrixExpPartialSum B N - matExp B‖ :=
       fun N =>
         calc ‖A * matrixExpPartialSum B N - A * matExp B‖
-            = ‖A * (matrixExpPartialSum B N - matExp B)‖ := by rw [Matrix.mul_sub]  -- `AS_N − AE = A(S_N − E)` の鎖
+            = ‖A * (matrixExpPartialSum B N - matExp B)‖ := by rw [hdiff N]  -- `AS_N − AE = A(S_N − E)` の鎖
           _ ≤ ‖A‖ * ‖matrixExpPartialSum B N - matExp B‖ := matrix_norm_submultiplicativity _ _
                                                                       -- `matrix_norm_submultiplicativity`
     have h0 : Tendsto (fun N => ‖A‖ * ‖matrixExpPartialSum B N - matExp B‖) atTop (𝓝 0) := by
       simpa using hSE0.const_mul ‖A‖
-    exact squeeze_zero (fun _ => norm_nonneg _) hle h0
+    exact squeeze_zero (fun N => (matrix_norm_nonneg_and_eq_zero_iff
+      (A * matrixExpPartialSum B N - A * matExp B)).1) hle h0
   -- Step 4: `S_NA → EA`（`matrix_multiplication_continuity` を `A_N → S_N`、`A → E`、`B → A` で）
   have hR : Tendsto (fun N => matrixExpPartialSum B N * A) atTop (𝓝 (matExp B * A)) :=
     tendsto_iff_norm_sub_tendsto_zero.mpr (mul_right_tendsto_tensorPow A (matrixExpPartialSum B) (matExp B) hSE0)
   -- 結論: `C_N := AS_N` は Step 3 より `AE` に、Step 2 より `C_N = S_NA` なので `EA` にも収束する
   have hR' : Tendsto (fun N => A * matrixExpPartialSum B N) atTop (𝓝 (matExp B * A)) := by
     simpa only [commuting_matrix_commutes_with_exp_partial_sum h.eq] using hR
-  exact tendsto_nhds_unique hL hR'                                -- 極限の一意性（`matrix_norm_triangle_inequality` (4)）
+  exact matrix_limit_unique _ _ _
+    (tendsto_iff_norm_sub_tendsto_zero.mp hL)
+    (tendsto_iff_norm_sub_tendsto_zero.mp hR')                    -- 極限の一意性（`matrix_norm_triangle_inequality` (4)）
 
 end Frobenius
 
