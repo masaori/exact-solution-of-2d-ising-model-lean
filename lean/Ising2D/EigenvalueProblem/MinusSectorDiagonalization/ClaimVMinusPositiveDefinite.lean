@@ -235,6 +235,29 @@ theorem Y_castSucc_mul_Z_succ_minus {r : ℕ} (m : Fin (r + 1)) :
     _ = (-Complex.I) • (sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m)) := by
       rw [sigmaZ_castSucc_mul_sigmaZ_succ_kronecker_minus]    -- 準備の `σ^z_mσ^z_{m+1}` の表示
 
+theorem boundaryYXYFamily_eq_ite_minus (r : ℕ) :
+    boundaryYXYFamily (r + 2) (by omega)
+      = fun i : Fin (r + 2) => if i = 0 then pauliY else if i = Fin.last (r + 1) then pauliY else pauliX := by
+  funext i
+  -- 人手のサイト `1`・`M_col` の添字は `1_ℤ`・`ι_{ℕ→ℤ}(M_col)`（`def_index_set_from_one_to_n`）で、`0`・`Fin.last (r + 1)` の像も同じ値
+  have hinj := (finIndexToZZ_bijective_onto_index_set (r + 2)).1
+  -- `0` の像 `ι_{ℕ→ℤ}(0_ℕ) + 1_ℤ` は、`inclusion_nn_to_zz` の `ι(0_ℕ) := 0_ℤ`（と Lean の `Fin` の値の定義）どおりに `0_ℤ + 1_ℤ`、ℤ の `0 + 1 = 1`
+  have hzeroZ : finIndexToZZ (r + 2) (0 : Fin (r + 2)) = 1 := zero_add (1 : ℤ)
+  -- `Fin.last (r + 1)` の像 `ι_{ℕ→ℤ}(r + 1) + 1_ℤ` は、`inclusion_nn_to_zz` の再帰の式 `ι(k + 1_ℕ) := ι(k) + 1_ℤ`（と Lean の `Fin` の値・ℕ の和の定義）により定義どおり `ι_{ℕ→ℤ}(r + 2)`
+  have hlastZ : finIndexToZZ (r + 2) (Fin.last (r + 1)) = inclusionNNtoZZ (r + 2) := rfl
+  have hf : firstSite (r + 2) (by omega) = (0 : Fin (r + 2)) :=
+    hinj _ _ (by rw [finIndexToZZ_firstSite, hzeroZ])
+  have hl : lastSite (r + 2) (by omega) = Fin.last (r + 1) :=
+    hinj _ _ (by rw [finIndexToZZ_lastSite, hlastZ])
+  simp only [boundaryYXYFamily, hf, hl]
+  by_cases h0 : i = 0
+  · rw [if_pos (Or.inl h0), if_pos h0]
+  · rw [if_neg h0]
+    by_cases hl' : i = Fin.last (r + 1)
+    · rw [if_pos (Or.inr hl'), if_pos hl']
+    · rw [if_neg (by tauto), if_neg hl']
+
+/-- 本文 `iH_minus_is_real_symmetric` の G の転置。 -/
 theorem boundaryYXY_transpose_minus (r : ℕ) :
     (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)))ᵀ
       = siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)) := by
@@ -269,7 +292,7 @@ theorem boundaryYXY_transpose_minus (r : ℕ) :
   calc
     (siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)))ᵀ
         = (siteProd (r + 2) (F pauliY pauliY))ᵀ := by
-      rw [boundaryYXYFamily_eq_ite]                     -- Step 2 の準備の `G` の表示
+      rw [boundaryYXYFamily_eq_ite_minus]                     -- Step 2 の準備の `G` の表示
     _ = siteProd (r + 2) (fun i => if i = 0 then pauliYᵀ
           else if i = Fin.last (r + 1) then pauliYᵀ else pauliXᵀ) := by
       rw [siteProd_transpose]                           -- `kronecker_transpose`（`M → M_col`, `A_1, A_{M_col} → σ^y`, `A_k → σ^x`（`2 ≤ k ≤ M_col-1`））
@@ -307,7 +330,7 @@ theorem boundaryYXY_transpose_minus (r : ℕ) :
     _ = siteProd (r + 2) (F pauliY pauliY) :=
       one_smul_tensorPow _                              -- `scalar_multiple_by_one`（`TensorPow M` の具体版 `one_smul_tensorPow`）
     _ = siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega)) := by
-      rw [boundaryYXYFamily_eq_ite]                     -- Step 2 の準備の `G` の表示
+      rw [boundaryYXYFamily_eq_ite_minus]                     -- Step 2 の準備の `G` の表示
 
 
 theorem boundaryYXY_eq_neg_one_smul_real_minus (r : ℕ) :
@@ -343,7 +366,7 @@ theorem boundaryYXY_eq_neg_one_smul_real_minus (r : ℕ) :
   calc
     siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega))
         = siteProd (r + 2) (F pauliY pauliY) := by
-      rw [boundaryYXYFamily_eq_ite]                     -- Step 2 の準備の `G` の表示
+      rw [boundaryYXYFamily_eq_ite_minus]                     -- Step 2 の準備の `G` の表示
     _ = siteProd (r + 2) (F (Complex.I • pauliYReal) (Complex.I • pauliYReal)) := by
       rw [pauliY_eq_I_smul_pauliYReal]                  -- `pauli_y_is_i_times_real_factor`（第 `1` 因子と第 `M_col` 因子へ同時に適用）
     _ = Complex.I • siteProd (r + 2) (F pauliYReal (Complex.I • pauliYReal)) := by
