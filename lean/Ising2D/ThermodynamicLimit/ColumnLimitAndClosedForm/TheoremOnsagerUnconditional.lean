@@ -56,6 +56,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimColVecEqQprojMulOfZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimSumOverBinaryWordsEntrywise
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 
 namespace Ising2D
 
@@ -265,7 +266,7 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
                                       -- 準備 4 の `∑_k \overline{u_k}u_k = (‖u‖²)_ℂ`
         _ = ((vecNormSq x : ℝ) : ℂ) := by
             simp only [cvec, Complex.normSq_ofReal]; rfl
-    exact_mod_cast hC
+    exact inclusion_rr_to_cc_is_injective hC
   -- `(x^⊤W_ℝx)_ℂ = u^*Wu = u^*V^{(+)}u = ∑_ε Λ̌_ε ‖Q̌_εu‖²`（準備 2 と実数の埋め込みの単射性）
   have hquad : x ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ x
       = ∑ T : Finset (Fin (r + 1)),
@@ -288,7 +289,10 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
               ((L T : ℝ) : ℂ) * (star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) :=
             Finset.sum_congr rfl fun k _ => by
               rw [Finset.mul_sum]
-              exact Finset.sum_congr rfl fun T _ => by ring
+              exact Finset.sum_congr rfl fun T _ => by
+                rw [← complex_numbers_form_a_field_mul_assoc,
+                  complex_numbers_form_a_field_mul_comm (star (cvec x) k) ((L T : ℝ) : ℂ),
+                  complex_numbers_form_a_field_mul_assoc]
                                       -- `ℂ` の分配律・交換律・結合律
         _ = ∑ T : Finset (Fin (r + 1)), ∑ k,
               ((L T : ℝ) : ℂ) * (star (cvec x) k * ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k) :=
@@ -313,7 +317,7 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
               L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) :=
             (Complex.ofReal_sum _ _).symm
                                       -- `real_inclusion_preserves_sum_over_binary_words`
-    exact_mod_cast hC
+    exact inclusion_rr_to_cc_is_injective hC
   rw [hquad]
   -- `Λ̌_ε ≤ Λ̌_max`（`eigenvalues_of_V_plus` (2)）
   calc ∑ T : Finset (Fin (r + 1)),

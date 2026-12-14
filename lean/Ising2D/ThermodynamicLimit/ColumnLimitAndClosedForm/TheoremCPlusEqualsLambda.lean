@@ -17,6 +17,7 @@
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.TheoremMaxEigenvectorInEvenSector
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.DefinitionSectorRayleighSup
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealVectorInclusion
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateTimesSelf
@@ -60,7 +61,7 @@ theorem star_dotProduct_self {n : Type*} [Fintype n] (v : n → ℂ) :
     _ = ∑ k, ((‖v k‖ ^ 2 : ℝ) : ℂ) :=
         Finset.sum_congr rfl fun k _ => complex_conjugate_times_self (v k)
                                       -- 1 行目: `complex_conjugate_times_self` を各項へ
-    _ = ((∑ k, ‖v k‖ ^ 2 : ℝ) : ℂ) := (Complex.ofReal_sum _ _).symm
+    _ = ((∑ k, ‖v k‖ ^ 2 : ℝ) : ℂ) := real_inclusion_of_finite_sum_fintype_or_empty _
                                       -- 2 行目: `real_inclusion_preserves_finite_sum`
     _ = ((∑ k, Complex.normSq (v k) : ℝ) : ℂ) := by simp only [Complex.normSq_eq_norm_sq]
                                       -- `|u_k|²` の Lean の二つの書き方の読み替え
