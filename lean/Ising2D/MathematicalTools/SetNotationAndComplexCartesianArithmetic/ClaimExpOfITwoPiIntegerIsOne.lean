@@ -79,7 +79,7 @@ theorem exp_of_i_two_pi_integer_is_one (n : ℤ) :
           ((Int.negSucc m : ℤ) : ℝ) = ((-((m + 1 : ℕ) : ℤ) : ℤ) : ℝ) := by
             congr 1
           _ = -((((m + 1 : ℕ) : ℤ) : ℝ)) :=
-            inclusion_zz_to_rr_preserves_negation _
+            inclusion_zz_to_rr_neg _ (by omega)
           _ = -((m + 1 : ℕ) : ℝ) := by norm_cast
       have huv : u + v = 0 := by
         calc
