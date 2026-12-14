@@ -27,11 +27,12 @@ Lean のサイト添字は 0 始まりなので、最後のサイトは
 
 必要十分版は置かない。この主張に固有なのは、同じ具体的な `V_1` の Pauli 表示と
 Jordan--Wigner 表示を突き合わせることだからである。証明が使う一般的な内容は、
-既に `siteProd_mul` と `siteProd_smul_family` が表す「サイトごとの積」と
-「各サイトについての複素線型性」に分離されている。
+既に `siteProd_mul` と `siteProd_update_smul` が表す「サイトごとの積」と
+「一つのサイト因子についての複素線型性」に分離されている。
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimFirstTransferMatrixPauliForm
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
@@ -49,12 +50,16 @@ private theorem epsilon_eq_siteProd_for_jordanWigner :
   | 0 => epsilon_eq_siteProd_pauliX_by_induction
   | n + 1 => global_spin_flip_kronecker_form n
 
-private theorem siteProd_smul_family_for_jordanWigner (c : Fin M → ℂ)
-    (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
-    siteProd M (fun i => c i • x i) = (∏ i, c i) • siteProd M x := by
-  -- 成分ごとに、`(c_i A_i)` の成分の積を `∏ c_i` と `∏ (A_i)` の成分の積に分ける（`def_kronecker` (2)）
-  ext s t
-  simp only [siteProd_apply, Matrix.smul_apply, smul_eq_mul, Finset.prod_mul_distrib]
+private theorem siteProd_smul_at_for_jordanWigner (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ)
+    (j : Fin M) (c : ℂ) :
+    siteProd M (fun i => (Function.update (fun _ : Fin M => (1 : ℂ)) j c) i • x i) =
+      c • siteProd M x := by
+  -- 人手 Step 1 の「第 j 因子についての ℂ-線型性」を、スカラーが付く唯一の因子に適用する。
+  convert siteProd_update_smul x j c (x j) using 1
+  · congr 1
+    funext i
+    by_cases h : i = j <;> simp [h]
+  · simp
 
 /-! ## 単一サイトの Pauli 行列の積 -/
 
@@ -193,10 +198,10 @@ theorem Y_mul_Z_next_of_not_last (m : Fin M) (hm : (m : ℕ) + 1 ≠ M) :
         rw [jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M m i).1 hi),
           jwFamily_of_gt ((finIndexToZZ_lt_iff_val_lt M (nextSite m) i).1 hin), one_mul]
         simp [c, base, him, hin']
-  rw [hfamily, siteProd_smul_family_for_jordanWigner]
-  have hprod : (∏ i, c i) = -Complex.I := by
-    simp [c, Finset.prod_update_of_mem]
-  rw [hprod]
+  rw [hfamily]
+  change siteProd M (fun i => (Function.update (fun _ : Fin M => (1 : ℂ)) m (-Complex.I)) i • base i) =
+    (-Complex.I) • siteProd M base
+  exact siteProd_smul_at_for_jordanWigner base m (-Complex.I)
 
 /-- 人手証明 Step 3 の `ε Y_M Z_1 = i σᶻ_M σᶻ_1`。
 `ε` を掛けると、周期境界で一周した Jordan--Wigner 文字列が全サイトで消え、
@@ -248,10 +253,10 @@ theorem epsilon_mul_Y_mul_Z_next_of_last (hM : 2 ≤ M) (m : Fin M)
     · -- 人手の添字は `M` を超えない（`finIndexToZZ_bijective_onto_index_set` の値の範囲）
       have := (hrange i).2
       omega
-  rw [hfamily, siteProd_smul_family_for_jordanWigner]
-  have hprod : (∏ i, c i) = Complex.I := by
-    simp [c, Finset.prod_update_of_mem]
-  rw [hprod]
+  rw [hfamily]
+  change siteProd M (fun i => (Function.update (fun _ : Fin M => (1 : ℂ)) m Complex.I) i • base i) =
+    Complex.I • siteProd M base
+  exact siteProd_smul_at_for_jordanWigner base m Complex.I
 
 /-! ## 指数の肩と `V_1` の行列等式 -/
 
