@@ -146,10 +146,23 @@ partial def finiteSumUseTypesAux (e : Expr) : StateM (Std.HashSet Expr × Std.Ha
           return
     let fn := e.getAppFn
     let args := e.getAppArgs
-    if fn.isConst &&
-        ((fn.constName! == ``Finset.sum_range_one && args.size >= 3) ||
-         (fn.constName! == ``Finset.sum_range_succ && args.size >= 4)) then
-      let valueType := args[0]!
+    let valueType? := if fn.isConst then
+      if (fn.constName! == ``Finset.sum_range_one && args.size >= 3) ||
+         (fn.constName! == ``Finset.sum_range_succ && args.size >= 4) then
+        some args[0]!
+      else if [``Finset.sum_add_distrib, ``Finset.sum_eq_zero, ``Finset.sum_const_zero,
+          ``Finset.sum_eq_single, ``Finset.sum_eq_single_of_mem,
+          ``Finset.sum_comm, ``Finset.sum_le_sum, ``Finset.sum_const,
+          ``Finset.prod_const, ``Finset.prod_const_one, ``Finset.prod_eq_one,
+          ``Finset.prod_mul_distrib, ``Finset.sum_mul, ``Finset.mul_sum,
+          ``Finset.smul_sum, ``Finset.sum_sub_distrib, ``Finset.sum_neg_distrib,
+          ``Finset.abs_sum_le_sum_abs, ``Finset.prod_pos,
+          ``Finset.prod_univ_sum, ``Finset.prod_add].contains fn.constName! &&
+          args.size >= 2 then
+        some args[1]!
+      else none
+    else none
+    if let some valueType := valueType? then
       let kind := if valueType.getAppFn.constName? == some ``Complex then "Complex"
         else if valueType.getAppFn.constName? == some ``Real then "Real"
         else if valueType.getAppFn.constName? == some ``Matrix then
@@ -160,6 +173,25 @@ partial def finiteSumUseTypesAux (e : Expr) : StateM (Std.HashSet Expr × Std.Ha
         else if valueType.getAppFn.constName? == some ``Int then "Int"
         else if valueType.getAppFn.constName? == some ``Nat then "Nat"
         else "OTHER"
+      modify fun (v, s) => (v, s.insert s!"{fn.constName!}\t{kind}")
+    if fn.isConst &&
+        ((fn.constName! == ``Matrix.sum_apply && args.size >= 3) ||
+         (fn.constName! == ``Matrix.mulVec_smul && args.size >= 4)) then
+      let scalar := if fn.constName! == ``Matrix.sum_apply then args[2]! else args[3]!
+      let kind := if scalar.getAppFn.constName? == some ``Complex then "Matrix.Complex"
+        else if scalar.getAppFn.constName? == some ``Real then "Matrix.Real"
+        else "Matrix.Other"
+      modify fun (v, s) => (v, s.insert s!"{fn.constName!}\t{kind}")
+    if fn.isConst && fn.constName! == ``Matrix.conjTranspose_one && args.size >= 2 then
+      let dimension := args[0]!
+      let scalar := args[1]!
+      let isFin2 := dimension.getAppFn.constName? == some ``Fin &&
+        (match dimension.getAppArgs[0]! with
+         | .lit (.natVal 2) => true
+         | _ => false)
+      let kind := if isFin2 && scalar.getAppFn.constName? == some ``Complex then
+        "Matrix.Fin2.Complex"
+      else "Matrix.Other"
       modify fun (v, s) => (v, s.insert s!"{fn.constName!}\t{kind}")
     finiteSumUseTypesAux f
     finiteSumUseTypesAux a
@@ -185,7 +217,7 @@ def finiteSumUseTypes (e : Expr) : Array String :=
   for line in (table ++ "\n" ++ reviewed).splitOn "\n" do
     if line.isEmpty || line.startsWith "#" then continue
     match line.splitOn "\t" with
-    | [_label, target] =>
+    | [_label, target] | [_label, target, _type] =>
       let name := dottedName target
       let some (.thmInfo _) := env.find? name
         | throwError "表の対象は Lean の定理ではない: {target}"

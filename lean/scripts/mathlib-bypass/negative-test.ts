@@ -103,6 +103,58 @@ try {
   if (missingType.status !== 1 || !missingType.stdout.includes("UNREVIEWED_USE\tFinset.sum_range_succ\tIsing2D.other\tIsing2D.other\t?")) {
     throw new Error(`型の記録がない利用を許した: ${missingType.stdout} ${missingType.stderr}`);
   }
+  writeFileSync(join(content, "typed.ts"), `export const typed = ${JSON.stringify([
+    { id: "real_sum", kind: "claim", labels: ["finite_sum_of_real_sums"], lean: [], proof: ["step"] },
+    { id: "complex_sum", kind: "claim", labels: ["finite_sum_of_complex_sums"], lean: [], proof: ["step"] },
+  ])};\n`);
+  writeFileSync(pairs,
+    "finite_sum_of_real_sums\tFinset.sum_add_distrib\tReal\n" +
+    "finite_sum_of_complex_sums\tFinset.sum_add_distrib\tComplex\n");
+  writeFileSync(reviewed, "");
+  writeFileSync(deps, [
+    "CONCRETE\tIsing2D.other",
+    "EXTERNAL\tIsing2D.other\tFinset.sum_add_distrib",
+    "MATHLIB_THEOREM\tFinset.sum_add_distrib",
+    "TYPE_USE\tIsing2D.other\tFinset.sum_add_distrib\tReal",
+  ].join("\n") + "\n");
+  const realPair = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (realPair.status !== 1 || !realPair.stdout.includes("BYPASS\tfinite_sum_of_real_sums") ||
+      realPair.stdout.includes("BYPASS\tfinite_sum_of_complex_sums")) {
+    throw new Error(`実数の和を複素数の主張へ誤って対応させた: ${realPair.stdout} ${realPair.stderr}`);
+  }
+  writeFileSync(deps, [
+    "CONCRETE\tIsing2D.other",
+    "EXTERNAL\tIsing2D.other\tFinset.sum_add_distrib",
+    "MATHLIB_THEOREM\tFinset.sum_add_distrib",
+    "TYPE_USE\tIsing2D.other\tFinset.sum_add_distrib\tMatrix.Complex",
+  ].join("\n") + "\n");
+  const otherPair = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (otherPair.status !== 1 || !otherPair.stdout.includes("UNREVIEWED_USE\tFinset.sum_add_distrib\tIsing2D.other\tIsing2D.other\tMatrix.Complex") ||
+      otherPair.stdout.includes("BYPASS\t")) {
+    throw new Error(`表にない型の有限和を許した: ${otherPair.stdout} ${otherPair.stderr}`);
+  }
+  writeFileSync(pairs, "other_claim\tMatrix.conjTranspose_one\tMatrix.Fin2.Complex\n");
+  writeFileSync(deps, [
+    "CONCRETE\tIsing2D.other",
+    "EXTERNAL\tIsing2D.other\tMatrix.conjTranspose_one",
+    "MATHLIB_THEOREM\tMatrix.conjTranspose_one",
+    "TYPE_USE\tIsing2D.other\tMatrix.conjTranspose_one\tMatrix.Other",
+  ].join("\n") + "\n");
+  const otherDimension = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (otherDimension.status !== 1 || !otherDimension.stdout.includes("UNREVIEWED_USE\tMatrix.conjTranspose_one") ||
+      otherDimension.stdout.includes("BYPASS\t")) {
+    throw new Error(`2 次でない行列を本文の 2 次行列の主張に対応させた: ${otherDimension.stdout} ${otherDimension.stderr}`);
+  }
+  writeFileSync(deps, [
+    "CONCRETE\tIsing2D.other",
+    "EXTERNAL\tIsing2D.other\tMatrix.conjTranspose_one",
+    "MATHLIB_THEOREM\tMatrix.conjTranspose_one",
+    "TYPE_USE\tIsing2D.other\tMatrix.conjTranspose_one\tMatrix.Fin2.Complex",
+  ].join("\n") + "\n");
+  const exactDimension = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (exactDimension.status !== 1 || !exactDimension.stdout.includes("BYPASS\tother_claim\tMatrix.conjTranspose_one")) {
+    throw new Error(`2 次の複素行列を検出しなかった: ${exactDimension.stdout} ${exactDimension.stderr}`);
+  }
   console.log("OK: mathlib 迂回の検査の境界・補助宣言・未分類の定理・網羅性の未確認");
 } finally {
   rmSync(work, { recursive: true, force: true });

@@ -38,15 +38,18 @@ for (const file of readdirSync(contentDir).filter((x) => x.endsWith(".ts")).sort
 }
 
 const pairs = new Map<string, Set<string>>();
+const pairTypes = new Map<string, Map<string, string>>();
 const pairLines = readFileSync(pairsPath, "utf8").split("\n");
 const incompleteInventory = pairLines.some((line) => line.startsWith("# INVENTORY_INCOMPLETE:"));
 for (const [index, line] of pairLines.entries()) {
   if (!line || line.startsWith("#")) continue;
   const parts = line.split("\t");
-  if (parts.length !== 2 || !parts[0] || !parts[1] || !/^[A-Za-z0-9_.]+$/.test(parts[1])) {
+  if (![2, 3].includes(parts.length) || !parts.every(Boolean) ||
+      !/^[A-Za-z0-9_.]+$/.test(parts[1]) ||
+      (parts[2] && !["Complex", "Real", "Matrix.Complex", "Matrix.Fin2.Complex", "Matrix.Real", "Matrix.Other", "Int", "Nat"].includes(parts[2]))) {
     throw new Error(`主張と補題の表の形式が違う: ${index + 1} 行目`);
   }
-  const [label, theorem] = parts;
+  const [label, theorem, type] = parts;
   const block = blocks.get(label);
   if (!block || !["claim", "theorem"].includes(block.kind) || !block.hasProof) {
     throw new Error(`証明を持つ本文の主張ではない: ${label}`);
@@ -55,6 +58,11 @@ for (const [index, line] of pairLines.entries()) {
   if (set.has(theorem)) throw new Error(`主張と補題の組が重複: ${label} ${theorem}`);
   set.add(theorem);
   pairs.set(label, set);
+  if (type) {
+    const types = pairTypes.get(label) ?? new Map<string, string>();
+    types.set(theorem, type);
+    pairTypes.set(label, types);
+  }
 }
 if (pairs.size === 0) throw new Error("主張と補題の表が空");
 const labelsByTheorem = new Map<string, Set<string>>();
@@ -147,6 +155,21 @@ for (const start of concrete) {
         }
       }
       for (const label of labelsByTheorem.get(theorem) ?? []) {
+        const requiredType = pairTypes.get(label)?.get(theorem);
+        if (requiredType) {
+          const actualTypes = typeUses.get(current)?.get(theorem);
+          if (!actualTypes?.size) {
+            unreviewedUses.add([theorem, start, current, "?"].join("\t"));
+            continue;
+          }
+          for (const actual of actualTypes) {
+            if (actual !== requiredType &&
+                ![...(labelsByTheorem.get(theorem) ?? [])].some((candidate) =>
+                  pairTypes.get(candidate)?.get(theorem) === actual))
+              unreviewedUses.add([theorem, start, current, actual].join("\t"));
+          }
+          if (!actualTypes.has(requiredType)) continue;
+        }
         violations.add([label, theorem, start, current,
           modules.get(start) ?? "?", modules.get(current) ?? "?"].join("\t"));
       }
@@ -160,7 +183,7 @@ const unreviewed = [...usedMathlibTheorems].filter((name) =>
   !labelsByTheorem.has(name) && !reviewed.has(name)).sort();
 for (const name of unreviewed) console.log(`UNREVIEWED\t${name}`);
 const violatingDeclarations = new Set([...violations].map((row) => row.split("\t")[2]));
-console.error(`具体版 ${concrete.size} 宣言、表 ${[...pairs.values()].reduce((n, s) => n + s.size, 0)} 組、迂回する具体版 ${violatingDeclarations.size} 宣言（組 ${violations.size}）、型が前提と合わない利用 ${unreviewedUses.size} 件、未分類の mathlib 定理 ${unreviewed.length} 件`);
+console.error(`具体版 ${concrete.size} 宣言、表 ${[...pairs.values()].reduce((n, s) => n + s.size, 0)} 組、迂回する具体版 ${violatingDeclarations.size} 宣言（組 ${violations.size}）、型が表の分類と合わない利用 ${unreviewedUses.size} 件、未分類の mathlib 定理 ${unreviewed.length} 件`);
 if (violations.size || unreviewedUses.size || unreviewed.length) process.exit(1);
 if (incompleteInventory) {
   console.error("NG: 本文の主張と mathlib 補題の対応表の網羅性が未確認");
