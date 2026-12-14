@@ -14,17 +14,21 @@
 - 行列は添字の有限集合 `m` の上の複素行列 `Matrix m m ℂ` で述べる（人手の `Mat(d, ℂ)` の `d` 個の添字。`Mat(2^M, ℂ)` の
   `TensorPow M` もそのまま受ける）。人手の `d ≥ 1` は証明に使わないので仮定に置かない。
 - 行列の `exp` は `def_exp` (1) の級数で、Lean は mathlib の `NormedSpace.exp`。鎖の 1 行目の「exp の定義」は
-  `NormedSpace.exp_eq_tsum`（級数 `Σ (n!)⁻¹ Oⁿ` の和）で、2 行目の「収束級数」の収束は `matrix_exp_series_converges` の
-  Step 2 の結論 `summable_norm_matrix_exp_term`（項のノルムの級数の収束）から絶対収束判定で受ける。ノルムは `def_matrix_norm` の Frobenius ノルム（`Matrix.frobeniusNormedRing`）で、完備性は成分ごとの位相の積のもの
-  （`ClaimMatrixExpSeriesConverges.lean` と同じく明示する）。
+  `NormedSpace.exp_eq_tsum`（級数 `Σ (n!)⁻¹ Oⁿ` の和）で、2 行目の「収束級数」は、準備の `O^k = O` と
+  `scalar_multiple_of_zero_matrix` により第 0 項以外が零であることから示す。ノルムは `def_matrix_norm` の Frobenius ノルム
+  （`Matrix.frobeniusNormedRing`）である。
 - 鎖の 6 行目の実数の級数 `Σ_{n≥1} 1/n!` の収束は、本文の主張の指示どおり `real_exp_series_converges` を引数 `1` に当てた
   (2) の `E_N(1) ≤ E(1)` から、非負の項の部分和が上に有界であることで受ける（`summable_inv_factorial_succ`）。
-- 零行列の積・スカラー倍・和（演算律の章の `zero_matrix_is_right_zero_of_mat_mult`・`scalar_multiple_of_zero_matrix`・
-  `matrix_plus_zero_matrix`）は、具体版が添字 `Fin n` に限るので、mathlib の `mul_zero`・`smul_zero`・`add_zero` で受ける。
+- 零行列の積は添字 `m` を `Fin (Fintype.card m)` へ読み替えて `matrix_mul_zero_matrix` を引く。
+  スカラー倍と和は、各成分で `matrix_smul_zero_matrix_apply`・`matrix_add_zero_matrix_apply` を引く。
 -/
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.Matrix.Normed
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroMatrixIsRightZeroOfMatMult
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
+import Mathlib.LinearAlgebra.Matrix.Reindex
 
 namespace Ising2D
 
@@ -37,7 +41,11 @@ variable {m : Type*} [Fintype m] [DecidableEq m]
 theorem zero_matrix_pow_succ (j : ℕ) : (0 : Matrix m m ℂ) ^ (j + 1) = 0 :=
   calc (0 : Matrix m m ℂ) ^ (j + 1)
       = (0 : Matrix m m ℂ) ^ j * 0 := pow_succ _ _                      -- `def_exp` (1) の `A^{m+1} := A^m A`
-    _ = 0 := mul_zero _                                                 -- `zero_matrix_is_right_zero_of_mat_mult`
+    _ = 0 := by
+      let e := Matrix.reindexRingEquiv ℂ (Fintype.equivFin m)
+      apply e.injective
+      rw [map_mul, map_zero]
+      exact matrix_mul_zero_matrix (e ((0 : Matrix m m ℂ) ^ j))          -- `zero_matrix_is_right_zero_of_mat_mult`
 
 /-- **`theorem_exp_zero`** の鎖の 6 行目の実数の級数 `Σ_{n≥1} 1/n!` は収束する（`real_exp_series_converges` を引数 `1` に当てた
 (2) の `E_N(1) ≤ E(1)` で、非負の項の部分和は上に有界）。 -/
@@ -59,9 +67,18 @@ theorem matrix_exp_zero : NormedSpace.exp (0 : Matrix m m ℂ) = 1 := by
   -- 収束は `def_matrix_norm` の行列ノルム（Frobenius ノルム）で述べる
   letI : NormedRing (Matrix m m ℂ) := Matrix.frobeniusNormedRing
   letI : NormedAlgebra ℂ (Matrix m m ℂ) := Matrix.frobeniusNormedAlgebra
-  have hsum : Summable fun n : ℕ => ((n ! : ℂ)⁻¹) • (0 : Matrix m m ℂ) ^ n :=
-    @Summable.of_norm ℕ (Matrix m m ℂ) _ (Pi.complete fun _ : m => m → ℂ) _
-      (summable_norm_matrix_exp_term 0)
+  have hzero_smul (a : ℂ) : a • (0 : Matrix m m ℂ) = 0 := by
+    apply Matrix.ext
+    intro i j
+    simpa only [Matrix.smul_apply, Matrix.zero_apply] using
+      (matrix_smul_zero_matrix_apply a (Fintype.equivFin m i) (Fintype.equivFin m j))
+  have hsum : Summable fun n : ℕ => ((n ! : ℂ)⁻¹) • (0 : Matrix m m ℂ) ^ n := by
+    apply (summable_nat_add_iff 1).1
+    have htail : (fun n : ℕ => (((n + 1) ! : ℂ)⁻¹) • (0 : Matrix m m ℂ) ^ (n + 1)) =
+        fun _ => 0 := by
+      funext n
+      rw [zero_matrix_pow_succ, hzero_smul]
+    simpa only [htail] using (summable_zero : Summable fun _ : ℕ => (0 : Matrix m m ℂ))
   have hr := summable_inv_factorial_succ
   calc NormedSpace.exp (0 : Matrix m m ℂ)
       = ∑' n, ((n ! : ℂ)⁻¹) • (0 : Matrix m m ℂ) ^ n := by
@@ -86,7 +103,13 @@ theorem matrix_exp_zero : NormedSpace.exp (0 : Matrix m m ℂ) = 1 := by
         funext n
         push_cast
         rfl
-    _ = 1 + 0 := by rw [smul_zero]                                      -- `scalar_multiple_of_zero_matrix`
-    _ = 1 := add_zero _                                                 -- `matrix_plus_zero_matrix`
+    _ = 1 + 0 := by rw [hzero_smul]                                      -- `scalar_multiple_of_zero_matrix`
+    _ = 1 := by
+        apply Matrix.ext
+        intro i j
+        simpa only [Matrix.add_apply, Matrix.zero_apply] using
+          (matrix_add_zero_matrix_apply
+            (fun _ _ => (1 : Matrix m m ℂ) i j : Matrix (Fin (Fintype.card m)) (Fin (Fintype.card m)) ℂ)
+            (Fintype.equivFin m i) (Fintype.equivFin m j))              -- `matrix_plus_zero_matrix`
 
 end Ising2D

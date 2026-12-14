@@ -19,7 +19,8 @@
 | Step 8 (2d)（`T_N` の線型性と極限の一意性） | `exp_converges_linear_map_series_add`・`exp_converges_linear_map_series_smul` |
 
 - 行列は添字の有限集合 `n` の上の行列 `Matrix n n 𝕂`、人手の `K = ℝ` または `ℂ` は `RCLike 𝕂` である
-  （`matrix_exp_series_converges` と同じ）。人手の `n ≥ 1` は証明に使わないので仮定に置かない。
+  （`matrix_exp_series_converges` と同じ）。Step 4 は ℝ・ℂ の具体版を環同型で移し、
+  複素数の有限和を `Fin (m+1)` から任意の有限添字型へ番号付けで移す。人手の `n ≥ 1` は、空の添字型を別に処理する。
 - 行列のノルムは `def_matrix_norm` の行列のノルムで、Lean の Frobenius ノルム（局所インスタンス）。数ベクトル `v ∈ K^n` の
   `def_matrix_norm` のノルム `√(Σ_i |v_i|²)` は、Lean では `‖WithLp.toLp 2 v‖`（成分の平方和の平方根。`PiLp.norm_eq_of_L2`）である。
   人手の「`K^n` において `S_N v → S v`」は、そのノルムで `‖S_N v − S v‖ → 0` と述べる。
@@ -39,6 +40,10 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpSer
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormVectorBound
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
 
 namespace Ising2D
 
@@ -113,31 +118,132 @@ theorem exp_converges_mulVec_of_tendsto (A S : Matrix n n 𝕂)
     _ ≤ ‖matrixExpPartialSum A N - S‖ * ‖WithLp.toLp 2 v‖ := hbound _  -- 行列のノルムによる数ベクトルの評価
 
 /-- 人手 `exp_converges` Step 4: 行列単位による展開 `Y = Σ_k Σ_l y_{kl}E^{(k,l)}`（両辺の `(i,j)` 成分が一致する）。 -/
-theorem exp_converges_matrix_unit_expansion (Y : Matrix n n 𝕂) :
-    Y = ∑ k : n, ∑ l : n, Y k l • Matrix.single k l (1 : 𝕂) := by
+private theorem exp_converges_matrix_unit_expansion_complex_fin (m : ℕ)
+    (Y : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ) :
+    Y = ∑ k : Fin (m + 1), ∑ l : Fin (m + 1), Y k l • Matrix.single k l (1 : ℂ) := by
+  ext i j
+  have hzero (k l : Fin (m + 1)) (h : k ≠ i ∨ l ≠ j) :
+      Y k l * (if k = i ∧ l = j then (1 : ℂ) else 0) = 0 := by
+    rw [if_neg (by rintro ⟨hki, hlj⟩; exact h.elim (· hki) (· hlj))]
+    exact complex_times_zero_is_zero _
+  have hrow (k : Fin (m + 1)) (hk : k ≠ i) :
+      (∑ l : Fin (m + 1), Y k l * (if k = i ∧ l = j then (1 : ℂ) else 0)) = 0 := by
+    calc
+      (∑ l : Fin (m + 1), Y k l * (if k = i ∧ l = j then (1 : ℂ) else 0))
+          = ∑ _l : Fin (m + 1), (0 : ℂ) := by
+              apply Finset.sum_congr rfl
+              intro l _
+              exact hzero k l (Or.inl hk)
+      _ = 0 := finite_sum_of_complex_zeros m
+  have hi : (∑ l : Fin (m + 1), Y i l * (if i = i ∧ l = j then (1 : ℂ) else 0)) = Y i j := by
+    calc
+      (∑ l : Fin (m + 1), Y i l * (if i = i ∧ l = j then (1 : ℂ) else 0))
+          = Y i j * (if i = i ∧ j = j then (1 : ℂ) else 0) :=
+            finite_sum_with_single_nonzero_term_fintype _ j (by
+              intro l hlj
+              exact hzero i l (Or.inr hlj))
+      _ = Y i j * 1 := by rw [if_pos ⟨rfl, rfl⟩]
+      _ = Y i j := complex_numbers_form_a_field_mul_one _
+  calc
+    Y i j = ∑ k : Fin (m + 1), ∑ l : Fin (m + 1),
+        Y k l * (if k = i ∧ l = j then (1 : ℂ) else 0) :=
+      (finite_sum_with_single_nonzero_term_fintype _ i (by intro k hki; exact hrow k hki) |>.trans hi).symm
+    _ = (∑ k : Fin (m + 1), ∑ l : Fin (m + 1),
+        Y k l • Matrix.single k l (1 : ℂ)) i j := by
+      rw [finite_sum_of_matrices_entrywise m]
+      apply Finset.sum_congr rfl
+      intro k _
+      rw [finite_sum_of_matrices_entrywise m]
+      simp only [Matrix.smul_apply, Matrix.single_apply, smul_eq_mul]
+
+private theorem exp_converges_matrix_unit_expansion_complex
+    {ν : Type*} [Fintype ν] [DecidableEq ν] (Y : Matrix ν ν ℂ) :
+    Y = ∑ k : ν, ∑ l : ν, Y k l • Matrix.single k l (1 : ℂ) := by
+  classical
+  by_cases hn : Nonempty ν
+  · letI := hn
+    obtain ⟨m, hm⟩ : ∃ m, Fintype.card ν = m + 1 :=
+      Nat.exists_eq_succ_of_ne_zero Fintype.card_ne_zero
+    let e : ν ≃ Fin (m + 1) := (Fintype.equivFin ν).trans (finCongr hm)
+    apply (Matrix.reindex e e).injective
+    convert exp_converges_matrix_unit_expansion_complex_fin m (Matrix.reindex e e Y) using 1
+    ext i j
+    simp only [Matrix.reindex_apply, Matrix.sum_apply, Matrix.smul_apply, Matrix.single_apply, smul_eq_mul]
+    rw [← e.symm.sum_comp]
+    simp only [Matrix.submatrix_apply, Matrix.sum_apply, Matrix.smul_apply, Matrix.single_apply, smul_eq_mul]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [← e.symm.sum_comp]
+    simp
+  · ext i j
+    exact (hn ⟨i⟩).elim
+
+private theorem exp_converges_matrix_unit_expansion_real
+    {ν : Type*} [Fintype ν] [DecidableEq ν] (Y : Matrix ν ν ℝ) :
+    Y = ∑ k : ν, ∑ l : ν, Y k l • Matrix.single k l (1 : ℝ) := by
   ext i j
   calc Y i j
-      = ∑ k : n, ∑ l : n, Y k l * (if k = i ∧ l = j then 1 else 0) := by
-        rw [Finset.sum_eq_single i]                       -- `k ≠ i` なら `s_k = 0`
-        · rw [Finset.sum_eq_single j]                     -- `l ≠ j` なら `t_{il} = 0`
-          · rw [if_pos ⟨rfl, rfl⟩, mul_one]               -- `t_{ij} = y_{ij}·1 = y_{ij}`
-          · intro l _ hl; rw [if_neg (fun h => hl h.2), mul_zero]
-          · intro h; exact absurd (Finset.mem_univ j) h
+      = ∑ k : ν, ∑ l : ν, Y k l * (if k = i ∧ l = j then 1 else 0) := by
+        rw [Finset.sum_eq_single i]
+        · rw [Finset.sum_eq_single j]
+          · rw [if_pos ⟨rfl, rfl⟩, mul_one]
+          · intro l _ hl
+            rw [if_neg (fun h => hl h.2), real_times_zero_is_zero]
+          · intro h
+            exact absurd (Finset.mem_univ j) h
         · intro k _ hk
-          exact Finset.sum_eq_zero fun l _ => by rw [if_neg (fun h => hk h.1), mul_zero]  -- `t_{kl} = y_{kl}·0 = 0`
-        · intro h; exact absurd (Finset.mem_univ i) h
-    _ = (∑ k : n, ∑ l : n, Y k l • Matrix.single k l (1 : 𝕂)) i j := by
+          exact Finset.sum_eq_zero fun l _ => by
+            rw [if_neg (fun h => hk h.1), real_times_zero_is_zero]
+        · intro h
+          exact absurd (Finset.mem_univ i) h
+    _ = (∑ k : ν, ∑ l : ν, Y k l • Matrix.single k l (1 : ℝ)) i j := by
         simp only [Matrix.sum_apply, Matrix.smul_apply, Matrix.single_apply, smul_eq_mul]
-                                                          -- 行列の有限和の成分は成分の有限和、スカラー倍は成分ごと
+
+theorem exp_converges_matrix_unit_expansion (Y : Matrix n n 𝕂) :
+    Y = ∑ k : n, ∑ l : n, Y k l • Matrix.single k l (1 : 𝕂) := by
+  classical
+  obtain hR | hC := RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂)
+  · let e := RCLike.realRingEquiv hR
+    have h := exp_converges_matrix_unit_expansion_real (Y.map e)
+    ext i j
+    apply e.injective
+    calc
+      e (Y i j) = (Y.map e) i j := rfl
+      _ = (∑ k : n, ∑ l : n, (Y.map e) k l • Matrix.single k l (1 : ℝ)) i j :=
+        congrArg (fun M : Matrix n n ℝ => M i j) h
+      _ = e ((∑ k : n, ∑ l : n, Y k l • Matrix.single k l (1 : 𝕂)) i j) := by
+        simp only [Matrix.map_apply, Matrix.sum_apply, map_sum]
+        apply Finset.sum_congr rfl
+        intro k _
+        apply Finset.sum_congr rfl
+        intro l _
+        by_cases h : k = i ∧ l = j <;> simp [h]
+  · let e := RCLike.complexRingEquiv hC
+    have h := exp_converges_matrix_unit_expansion_complex (Y.map e)
+    ext i j
+    apply e.injective
+    calc
+      e (Y i j) = (Y.map e) i j := rfl
+      _ = (∑ k : n, ∑ l : n, (Y.map e) k l • Matrix.single k l (1 : ℂ)) i j :=
+        congrArg (fun M : Matrix n n ℂ => M i j) h
+      _ = e ((∑ k : n, ∑ l : n, Y k l • Matrix.single k l (1 : 𝕂)) i j) := by
+        simp only [Matrix.map_apply, Matrix.sum_apply, map_sum]
+        apply Finset.sum_congr rfl
+        intro k _
+        apply Finset.sum_congr rfl
+        intro l _
+        by_cases h : k = i ∧ l = j <;> simp [h]
 
 /-- 人手 `exp_converges` Step 5 の (2a): `‖Φ(Y)‖ ≤ c_Φ ‖Y‖`。 -/
-theorem exp_converges_linear_map_bound (Φ : Matrix n n 𝕂 → Matrix n n 𝕂)
+private theorem exp_converges_linear_map_bound_of_expansion
+    (hexp : ∀ Y : Matrix n n 𝕂, Y = ∑ k : n, ∑ l : n, Y k l • Matrix.single k l (1 : 𝕂))
+    (Φ : Matrix n n 𝕂 → Matrix n n 𝕂)
     (hadd : ∀ Y Z, Φ (Y + Z) = Φ Y + Φ Z) (hsmul : ∀ (c : 𝕂) Y, Φ (c • Y) = c • Φ Y) (Y : Matrix n n 𝕂) :
     ‖Φ Y‖ ≤ expConvergesConstant Φ * ‖Y‖ := by
   let Φh : Matrix n n 𝕂 →+ Matrix n n 𝕂 := AddMonoidHom.mk' Φ hadd
   -- `Φ` の線型性を Step 4 の有限和に繰り返し適用する
   have hexpand : Φ Y = ∑ k : n, ∑ l : n, Y k l • Φ (Matrix.single k l (1 : 𝕂)) := by
-    conv_lhs => rw [exp_converges_matrix_unit_expansion Y]
+    conv_lhs => rw [hexp Y]
     change Φh _ = _
     simp only [map_sum]
     exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => hsmul _ _
@@ -170,6 +276,12 @@ theorem exp_converges_linear_map_bound (Φ : Matrix n n 𝕂 → Matrix n n 𝕂
         simp only [norm_smul]                             -- スカラー倍のノルム
     _ = ∑ p : n × n, u p * w p := (Fintype.sum_prod_type' _).symm  -- 二重和を添字の組の上の 1 重の和へ並べ替える
     _ ≤ expConvergesConstant Φ * ‖Y‖ := hle
+
+/-- 人手 `exp_converges` Step 5 の (2a): 行列単位による展開から得る評価。 -/
+theorem exp_converges_linear_map_bound (Φ : Matrix n n 𝕂 → Matrix n n 𝕂)
+    (hadd : ∀ Y Z, Φ (Y + Z) = Φ Y + Φ Z) (hsmul : ∀ (c : 𝕂) Y, Φ (c • Y) = c • Φ Y) (Y : Matrix n n 𝕂) :
+    ‖Φ Y‖ ≤ expConvergesConstant Φ * ‖Y‖ :=
+  exp_converges_linear_map_bound_of_expansion exp_converges_matrix_unit_expansion Φ hadd hsmul Y
 
 /-- 人手 `exp_converges` Step 6 の (2b): `Φ^m` は和と定数倍を保ち、`‖Φ^m(Y)‖ ≤ c_Φ^m ‖Y‖`。 -/
 theorem exp_converges_linear_map_iterate (Φ : Matrix n n 𝕂 → Matrix n n 𝕂)
