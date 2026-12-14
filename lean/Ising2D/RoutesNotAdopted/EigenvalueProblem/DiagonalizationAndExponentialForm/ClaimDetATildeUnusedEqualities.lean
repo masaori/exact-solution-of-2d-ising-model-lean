@@ -4,8 +4,7 @@
 `det_A_theta_tilde` の主張に残るのは `γ₁² = 1 + |γ₂|²` である。
 このファイルは参照用ノート `note_Athetatilde_006_claim_det_A_unused_equalities` に対応する。
 -/
-import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimDetATildeFromNecSuf
-import Ising2D.NecSuf.GammaDetIdentity
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimDetATilde
 
 namespace Ising2D
 
@@ -191,25 +190,5 @@ theorem lambda_mul_lambda_thetaTilde (M : ℕ) (μ : ℤ) :
   exact Complex.ofReal_injective hC
                           -- `definition_of_cc` の台集合 `ℝ^2` の元の第 1 成分の比較
 
-/-- **必要十分版からの導出**（同じ主張の別証明）: `det A(θ~_μ) = 1` は
-`NecSuf.gamma_det_identity`（任意の可換環の多項式恒等式）を ℂ に特殊化したものである。 -/
-theorem det_AMat_thetaTilde_eq_one_of_necSuf
-    (hdual : P.const.c2 * P.const.s2star = P.const.c2star) (M : ℕ) (μ : ℤ) :
-    (AMat P.const (thetaTilde M μ)).det = 1 := by
-  set θ := thetaTilde M μ with hθ
-  have H1 : (P.const.c1 : ℂ) ^ 2 - (P.const.s1 : ℂ) ^ 2 = 1 := P.c1_sq_sub_s1_sq_inclusion
-  have H2 : (P.const.c2star : ℂ) ^ 2 - (P.const.s2star : ℂ) ^ 2 = 1 :=
-    P.c2star_sq_sub_s2star_sq_inclusion
-  have H3 : (P.const.c2 : ℂ) * (P.const.s2star : ℂ) = (P.const.c2star : ℂ) :=
-    c2_mul_s2star_inclusion P.const hdual
-  have HPy : (Real.cos θ : ℂ) ^ 2 + (Real.sin θ : ℂ) ^ 2 = 1 := by
-    rw [real_inclusion_sq_via_product, real_inclusion_sq_via_product, real_inclusion_add,
-      Real.cos_sq_add_sin_sq, Complex.ofReal_one]
-      -- 準備の像の読み方の和: `real_inclusion_preserves_sum`
-  rw [det_AMat_eq_gamma1_sq_add, gamma2_mul_gamma2_neg_sin_form P.const θ _ rfl, gamma1_eq_inclusion_form]
-  linear_combination
-    NecSuf.gamma_det_identity (P.const.c1 : ℂ) (P.const.s1 : ℂ) (P.const.c2 : ℂ)
-      (P.const.c2star : ℂ) (P.const.s2star : ℂ) (Real.cos θ : ℂ) (Real.sin θ : ℂ)
-      HPy H1 H2 H3
 
 end Ising2D

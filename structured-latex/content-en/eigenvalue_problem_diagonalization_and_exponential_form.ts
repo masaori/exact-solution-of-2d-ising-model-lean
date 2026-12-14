@@ -2335,7 +2335,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Y}_{\mu_{\mathbb Z}}
     origin: { path: "structured-latex/content/015_A_theta_tilde_diagonalization.ts", ordinal: 3 },
     title: { tex: String.raw`\gamma_1(\theta), \gamma_2(\theta)\ (\theta \in \mathbb{R})` },
     labels: ["def_gamma1_gamma2_of_theta"],
-    lean: ["Ising2D.gamma1R", "Ising2D.gamma2", "Ising2D.gamma1", "Ising2D.AMat_thetaTilde_eq"],
+    lean: ["Ising2D.gamma1R", "Ising2D.gamma2", "Ising2D.gamma1", "Ising2D.gamma2_neg", "Ising2D.AMat_two_one_eq_neg_gamma2_neg", "Ising2D.AMat_eq", "Ising2D.AMat_thetaTilde_eq"],
     statement: [
       paragraph([
         "With the notation of ",
