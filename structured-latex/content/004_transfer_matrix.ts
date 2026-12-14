@@ -208,7 +208,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         "）とする。",
         math(String.raw`\left[\,b_1\ \cdots\ b_p\,\right] \in \mathrm{Mat}(n,p,\mathbb{C})`),
         " は ",
-        ref("mat_columnwise"),
+        ref("def_column_matrix"),
         " の列に並べた行列（第 ",
         math(String.raw`k`),
         " 列の第 ",
@@ -254,7 +254,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
 &= \sum_{j=1}^{p} \Bigl(\left[\,b_1\ \cdots\ b_p\,\right]\Bigr)_{ij}\,D_{jk}
 &&\bigl(\because\ \blkref{mat_mult}\ (m \to n,\ n \to p,\ p \to p,\ A \to \left[\,b_1\ \cdots\ b_p\,\right],\ B \to D)\ \text{の積の成分}\bigr)\\
 &= \sum_{j=1}^{p} (b_j)_i\,D_{jk}
-&&\bigl(\because\ \blkref{mat_columnwise}\ \text{の列に並べた行列の成分の定め方を各項へ}\bigr)\\
+&&\bigl(\because\ \blkref{def_column_matrix}\ \text{の列に並べた行列の成分の定め方を各項へ}\bigr)\\
 &= (b_k)_i\,D_{kk}
 &&\bigl(\because\ \blkref{finite_sum_with_single_nonzero_term}\ (m \to p,\ n \to k,\ z_j \to (b_j)_i\,D_{jk})\ \text{と上の}\ j \neq k\ \text{の項}\bigr)\\
 &= D_{kk}\,(b_k)_i
@@ -262,7 +262,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
 &= \bigl(D_{kk}\,b_k\bigr)_i
 &&\bigl(\because\ \blkref{def_matrix_scalar_multiple}\ (m \to n,\ n \to 1,\ a \to D_{kk},\ A \to b_k,\ (i, j) \to (i, 1))\ \text{を右辺から左辺へ}\bigr)\\
 &= \Bigl(\left[\,D_{11}\,b_1\ \cdots\ D_{pp}\,b_p\,\right]\Bigr)_{ik}
-&&\bigl(\because\ \blkref{mat_columnwise}\ \text{の列に並べた行列の成分の定め方を右辺から左辺へ}\bigr)
+&&\bigl(\because\ \blkref{def_column_matrix}\ \text{の列に並べた行列の成分の定め方を右辺から左辺へ}\bigr)
 \end{aligned}`),
       paragraph(["よって全ての成分が一致し、主張を得る。"]),
     ],
@@ -1192,9 +1192,7 @@ I_{\mathrm{Mat}(2^M,\mathbb{C})}
         math(String.raw`K:=\mathbb{C}`),
         "、",
         math(String.raw`d:=2^M`),
-        "）、その極限は ",
-        ref("matrix_norm_triangle_inequality"),
-        " (4) により一意なので ",
+        "）、その収束を ",
         math(String.raw`w=\lim_{N\to\infty}w_N`),
         " と書く。この極限はノルムの値（",
         math(String.raw`\mathbb{R}_{\geq 0}`),
