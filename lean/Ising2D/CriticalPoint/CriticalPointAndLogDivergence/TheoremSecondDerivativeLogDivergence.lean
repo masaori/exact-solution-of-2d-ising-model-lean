@@ -23,7 +23,9 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAtLeastOne
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhAtMostArgumentTimesCosh
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimRealLogOfProduct
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhStrictlyIncreasing
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhIsOdd
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRealLogStrictlyIncreasing
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
@@ -510,7 +512,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
   have hcosh14' : Real.cosh (1/4) ≤ 1.03142 := by
     rw [Real.cosh_eq, Real.exp_neg]
     have : (Real.exp (1/4))⁻¹ ≤ 0.778806 := by
-      rw [inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
+      rw [inv_le_comm₀ (real_exp_positive _) (by norm_num)]
       exact le_trans (show (0.778806:ℝ)⁻¹ ≤ 1.2840169 by norm_num) hE14l
     linarith
   have hcosh14 : Real.cosh (1/4) ≤ 1.0315 := by linarith
@@ -530,7 +532,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
       linarith
     rw [Real.cosh_eq, Real.exp_neg]
     have : (Real.exp (1/2))⁻¹ ≤ 0.6065314 := by
-      rw [inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
+      rw [inv_le_comm₀ (real_exp_positive _) (by norm_num)]
       exact le_trans (show (0.6065314:ℝ)⁻¹ ≤ 1.6487196 by norm_num) hE12l
     linarith
   have hlog2u : Real.log 2 ≤ 0.6932 := by have := Real.log_two_lt_d9; linarith
@@ -719,13 +721,13 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
   have hcosh14 : Real.cosh (1/4) ≤ 1.0315 := by
     rw [Real.cosh_eq, Real.exp_neg]
     have : (Real.exp (1/4))⁻¹ ≤ 0.778806 := by
-      rw [inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
+      rw [inv_le_comm₀ (real_exp_positive _) (by norm_num)]
       exact le_trans (show (0.778806:ℝ)⁻¹ ≤ 1.2840169 by norm_num) hE14l
     linarith
   have hsinh14 : Real.sinh (1/4) ≤ 0.2527 := by
     rw [Real.sinh_eq, Real.exp_neg]
     have : 0.7787991 ≤ (Real.exp (1/4))⁻¹ := by
-      rw [le_inv_comm₀ (by norm_num) (Real.exp_pos _)]
+      rw [le_inv_comm₀ (by norm_num) (real_exp_positive _)]
       exact le_trans hE14u (show (1.2840267:ℝ) ≤ 0.7787991⁻¹ by norm_num)
     linarith
   have hcosh12 : Real.cosh (1/2) ≤ 1.1277 := by
@@ -739,7 +741,7 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
       linarith
     rw [Real.cosh_eq, Real.exp_neg]
     have : (Real.exp (1/2))⁻¹ ≤ 0.6065314 := by
-      rw [inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
+      rw [inv_le_comm₀ (real_exp_positive _) (by norm_num)]
       exact le_trans (show (0.6065314:ℝ)⁻¹ ≤ 1.6487196 by norm_num) hE12l
     linarith
   have hpi_le : Real.pi ≤ 3.1416 := by linarith
@@ -876,12 +878,12 @@ theorem Gfun_neg (κ : ℝ) : Gfun (-κ) = Gfun κ :=
 
 /-- `∂γ/∂κ` の式は `κ` について奇関数（`sinh` の奇関数性と `gammaK_neg`）。`Gfirst_eq_neg_Gfirst_neg` のための Lean だけの段。 -/
 theorem dgammaK_neg (θ κ : ℝ) : dgammaK θ (-κ) = -dgammaK θ κ := by
-  simp only [dgammaK, gammaK_neg, Real.sinh_neg, neg_div]
+  simp only [dgammaK, gammaK_neg, sinh_is_odd, neg_div]
 
 /-- `∂²γ/∂κ²` の式は `κ` について偶関数（`sinh` の奇関数性・`cosh` の偶関数性と `gammaK_neg`）。
 `Gsecond_eq_Gsecond_neg` のための Lean だけの段。 -/
 theorem d2gammaK_neg (θ κ : ℝ) : d2gammaK θ (-κ) = d2gammaK θ κ := by
-  simp only [d2gammaK, gammaK_neg, Real.sinh_neg, Real.cosh_neg, neg_sq]
+  simp only [d2gammaK, gammaK_neg, sinh_is_odd, Real.cosh_neg, neg_sq]
 
 /-- Lean の `G'` の積分の式は奇関数: `Gfirst κ = −Gfirst (−κ)`。
 人手の `G'` は `G` の微分で、`κ < 0` での値は Step 0 の合成関数の微分が `−G'(−κ)` と定める。Lean の `Gfirst` は

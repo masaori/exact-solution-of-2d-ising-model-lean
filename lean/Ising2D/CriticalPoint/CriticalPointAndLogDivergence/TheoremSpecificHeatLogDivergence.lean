@@ -33,6 +33,8 @@ import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.TheoremSecondDerivati
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerExactSolution
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerUnconditional
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimRealLogOfProduct
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimRealLogOfPower
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSecondDerivativeOfRealFunction
 
 namespace Ising2D
@@ -416,11 +418,17 @@ theorem specific_heat_log_divergence {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ K
 theorem log_474_le : Real.log 4.74 ≤ 1.5636 := by
   have hfac : (4.74 : ℝ) = 4 * (11/10) * (237/220) := by norm_num
   have h4 : Real.log (4:ℝ) = 2 * Real.log 2 := by
-    rw [show (4:ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
-    push_cast; ring
+    calc
+      Real.log (4:ℝ) = Real.log ((2:ℝ) ^ 2) := by norm_num
+      _ = 2 * Real.log 2 := by
+        simpa using (real_log_of_power (a := (2:ℝ)) (by norm_num) 2 (by norm_num)).2
   have hsplit : Real.log (4.74 : ℝ)
       = Real.log 4 + Real.log (11/10) + Real.log (237/220) := by
-    rw [hfac, Real.log_mul (by norm_num) (by norm_num), Real.log_mul (by norm_num) (by norm_num)]
+    rw [hfac,
+      (real_log_of_product (a := (4:ℝ) * (11/10)) (b := (237:ℝ)/220)
+        (by norm_num) (by norm_num)).2,
+      (real_log_of_product (a := (4:ℝ)) (b := (11:ℝ)/10)
+        (by norm_num) (by norm_num)).2]
   have h1 : Real.log ((11:ℝ)/10) ≤ 1/10 := by
     have := Real.log_le_sub_one_of_pos (show (0:ℝ) < 11/10 by norm_num)
     linarith
