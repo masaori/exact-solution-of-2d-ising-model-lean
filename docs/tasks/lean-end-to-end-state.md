@@ -1355,6 +1355,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 熱力学極限の最大固有値と半整数運動量の積の一対一 | 進行中（有限和の複素包含と非負性、スカラー倍の結合則、単位行列・行列和の作用、単位係数、二進語の行列和の分配律を本文の具体補題へ接続） | なし | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean` と `TheoremCPlusEqualsLambda.lean` を、本文 `c_plus_equals_Lambda_half_integer` の残る一対一の行へ合わせる |
 | 一対一 | 比熱の対数発散の一対一 | 進行中（本文の数値境界と誤差49の評価を具体版へ接続し、最終定理が使わない極限と発散を参照用へ移した。定義と等方ガンマの対応を修正し、三角関数の引用差 1 行が残る） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean` と本文 `specific_heat_log_divergence` の残る引用を合わせる |
 | 一対一 | 二階導関数の対数発散の一対一 | 進行中（本文どおり二階導関数の発散を最終結論へ加え、絶対値・有限和・指数関数の具体補題へ接続。正の積の根拠を揃え、残る 4 行は上流の実数解析の対応） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSecondDerivativeLogDivergence.lean` と本文 `second_derivative_log_divergence` の引用を合わせる |
+| 一対一 | 臨界結合の正値性を本文の対数の鎖に合わせる | 済 | なし | `CriticalPoint/CriticalPointAndLogDivergence/ClaimCriticalPointSinhKcAndSecondDerivativeLogDivergence.lean` の `K_c>0` を本文が引く対数の単調性と指数関数の零から示し、引用差2行を解消する |
 | 一対一 | 熱力学極限と臨界点の章の残りの一対一 | 進行中（ε の複素数体、W の非零項、偶セクターの行列和を具体版へ接続） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `ThermodynamicLimit/`・`CriticalPoint/` のうち上の個別行と二階導関数のファイルを除く。12/13 に書き直した臨界点の章の段と実数解析の具体版を合わせる |
 | 一対一 | 分配関数の転送行列記号の一対一 | 依存待ち（全スピン反転行列の二乗と V₂ の表示は接続済み） | 数学的道具立てのクロネッカー積の積の具体版を本文の六行に合わせ、対応欄へ登録する | V₂ の証明は具体版 `siteProd_mul` を使うが、その証明と本文 `kronecker_product_rule` (1) の対応が未整備 |
 | 一対一 | 分配関数の射影と Jordan–Wigner の残りの一対一 | 依存待ち（可換性・平方根・スカラー倍の引用は接続済み） | 数学的道具立てのクロネッカー積の積の具体版を本文の六行に合わせ、対応欄へ登録する | `site_pauli_prefix_product_kronecker_form` と `V1_in_Z_Y_epsilon` の引用差は、Lean の `siteProd_mul` と本文 `kronecker_product_rule` (1) の対応が未整備なため残る |
@@ -1367,11 +1368,12 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 負セクターの零モードのエネルギーを本文に合わせる | 進行中（9行を解消し、三角関数の引用1行が残る） | 三角関数の具体版（該当する1行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeEnergy.lean` の余弦の零角の値を本文の前提に合わせ、引用差10行を照合する |
 | 一対一 | 負セクターの零モードの帰結を本文に合わせる | 進行中（10行を解消し、三角関数の引用1行が残る） | 三角関数と整数の実数包含の具体版（該当する2行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeConsequences.lean` の余弦の零角の値を本文の前提に合わせ、引用差11行を照合する |
 | 一対一 | 負セクターの符号反転共役を本文に合わせる | 進行中（2行を解消し、クロネッカー積の引用1行が残る） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimSignFlipConjugationMinus.lean` の共役の証明を本文の Step 0〜4 に合わせ、引用差 3 行を解消する |
+| 一対一 | 負セクターの零モードにおけるガンマ係数を本文に合わせる | 進行中（4行を解消し、三角関数の引用1行が残る） | 三角関数の具体版（該当する1行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimGamma2AtZeroModeIsISinhZeroModeEnergy.lean` の整数運動量と零角の三角関数値を本文の鎖に合わせ、引用差5行を照合する |
 | 一対一 | (−) セクターの対角化の章のさらに残るファイルの一対一 | 進行中（零モードの計算、一般角の指数、奇セクターの零行列を具体版へ接続） | 各ファイルの引用先の具体版 | `EigenvalueProblem/MinusSectorDiagonalization` のうち上の個別行と `ClaimEveryEigenvalueVMinus.lean` を除く残りを、着手前にファイル単位へ分ける |
 | 一対一 | 負セクターの第1転送行列の Pauli 表示を本文に合わせる | 未着手 | 本文のクロネッカー積の規則と `siteProd_mul` の対応 | `MinusSectorSelectionRule/ClaimH1MinusInSigmaZForm.lean`。上流の対応欄に行列積の定理を登録した後に確かめる |
 | 一対一 | 負セクター射影の ε 固有値を本文に合わせる | 進行中（4 行が残る） | 像の次元から生成元を取る上流の補題の本文での位置づけ | `MinusSectorSelectionRule/ClaimEpsilonEigenvalueOnHatQ.lean`。残る行は上流の `matDim_spec` と `subspace_has_basis` の内部依存 |
 | 一対一 | 整数運動量のガンマ係数の下界を本文に合わせる | 進行中（余弦の零角の値を本文の前提に合わせ、1 行が残る） | 三角関数と円周率の具体版（該当する 1 行だけ） | `MinusSectorSelectionRule/ClaimGammaThetaIntegerMomentumExceedsAbsZeroModeEnergy.lean`。残る 1 行 |
-| 一対一 | 全固有値の ε 射影を本文に合わせる | 未着手 | 負セクター射影の ε 固有値 | `FullSpectrumOfTransferMatrix/ClaimEpsilonProjectorsOnEigenmatrix.lean`。残る 5 行 |
+| 一対一 | 全固有値の ε 射影を本文に合わせる | 済 | 負セクター射影の ε 固有値 | `FullSpectrumOfTransferMatrix/ClaimEpsilonProjectorsOnEigenmatrix.lean`。残る 5 行 |
 | 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 未着手 | なし | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない。表は本文のラベルと mathlib の補題の名前の組で持つ。検査は `lean/scripts/` に足し、ゴール台帳の検査の表に載せる |
 
 
@@ -1389,6 +1391,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 2026-12-14: 対角化の複素数・実数の具体補題と共役添字の有限和を本文の引用へ接続した。最終定理から届かない角度添字の周期性は、主張・証明・具体版・検算を参照用へ移し、現行の引用番号を揃えた。一対一の台帳は 8 行、繋がりの台帳は 5 宣言減った。
 
 2026-12-14: 負セクターの零モードのエネルギーと帰結、符号反転の共役、半整数運動量の積で用いる絶対値の具体版を本文の証明に合わせ、一対一の台帳を22行減らした。各ファイルに上流の具体版を待つ引用が残る。
+2026-12-14: 全固有値の ε 射影、零モードのガンマ係数、臨界結合の正値性を本文の具体版へ接続し、一対一の台帳を11行減らした。零モードのガンマ係数には三角関数の引用1行が残る。
 
 **Lean の点検で見つかった直し（2026-11-21、代表の指示（複素行列版イジングの Lean を全て直すこと）。最優先。runbook「Lean の点検で見つかった直し」）。** 上から、依存の済んだ行を一つずつ進める。済んだ行は消し、下の「現在地」へ一行で書く。
 

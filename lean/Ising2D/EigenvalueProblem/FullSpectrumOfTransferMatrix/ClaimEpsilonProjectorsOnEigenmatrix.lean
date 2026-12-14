@@ -9,6 +9,9 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixProductAndSumEquations
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealOneMinusHalfIsHalf
 
 namespace Ising2D
 
@@ -58,21 +61,26 @@ theorem epsilon_minus_projector_on_epsilon_eigen_matrix (M : ℕ) (Q : TensorPow
   have hscalar : (1 : ℂ) - (1 / 2 : ℂ) * (1 + η) = (1 / 2 : ℂ) * (1 - η) := by
     calc
       (1 : ℂ) - (1 / 2 : ℂ) * (1 + η)
-          = 1 - ((1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * η) := by rw [mul_add]
+          = 1 - ((1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * η) := by
+            rw [complex_numbers_form_a_field_mul_add]
       _ = 1 + -((1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * η) := by rw [sub_eq_add_neg]
       _ = 1 + (-((1 / 2 : ℂ) * 1) + -((1 / 2 : ℂ) * η)) := by
         rw [neg_add_rev]
         congr 1
         exact add_comm (-((1 / 2 : ℂ) * η)) (-((1 / 2 : ℂ) * 1))
-      _ = (1 + -((1 / 2 : ℂ) * 1)) + -((1 / 2 : ℂ) * η) := by rw [← add_assoc]
+      _ = (1 + -((1 / 2 : ℂ) * 1)) + -((1 / 2 : ℂ) * η) := by
+        rw [complex_numbers_form_a_field_add_assoc]
       _ = (1 - (1 / 2 : ℂ) * 1) - (1 / 2 : ℂ) * η := by rw [sub_eq_add_neg, sub_eq_add_neg]
-      _ = (1 - (1 / 2 : ℂ)) - (1 / 2 : ℂ) * η := by rw [mul_one]
+      _ = (1 - (1 / 2 : ℂ)) - (1 / 2 : ℂ) * η := by
+        rw [complex_numbers_form_a_field_mul_one]
       _ = (((1 : ℝ) : ℂ) - ((1 / 2 : ℝ) : ℂ)) - (1 / 2 : ℂ) * η := by norm_num
       _ = (((1 : ℝ) - (1 / 2 : ℝ) : ℝ) : ℂ) - (1 / 2 : ℂ) * η := by
-        norm_cast
-      _ = ((1 / 2 : ℝ) : ℂ) - (1 / 2 : ℂ) * η := by norm_num
+        rw [real_inclusion_sub]
+      _ = ((1 / 2 : ℝ) : ℂ) - (1 / 2 : ℂ) * η := by
+        rw [real_one_minus_half_is_half]
       _ = (1 / 2 : ℂ) - (1 / 2 : ℂ) * η := by norm_num
-      _ = (1 / 2 : ℂ) * 1 - (1 / 2 : ℂ) * η := by rw [mul_one]
+      _ = (1 / 2 : ℂ) * 1 - (1 / 2 : ℂ) * η := by
+        rw [complex_numbers_form_a_field_mul_one]
       _ = (1 / 2 : ℂ) * (1 - η) := by rw [mul_sub]
   constructor
   · have hsum : epsProjPlus M * Q + epsProjMinus M * Q = Q := by
@@ -83,11 +91,10 @@ theorem epsilon_minus_projector_on_epsilon_eigen_matrix (M : ℕ) (Q : TensorPow
         _ = (1 : TensorPow M) * Q := by rw [epsilon_projectors_sum_to_identity]
         _ = Q := identity_matrix_mul_tensorPow _
     have hminus : epsProjMinus M * Q = Q - epsProjPlus M * Q := by
-      apply eq_sub_of_add_eq'
-      exact hsum
+      exact eq_sub_of_add_eq_tensorPow _ _ _ hsum
     calc
       epsProjMinus M * Q = Q - epsProjPlus M * Q := hminus
-      _ = (1 : ℂ) • Q - epsProjPlus M * Q := by rw [one_smul]
+      _ = (1 : ℂ) • Q - epsProjPlus M * Q := by rw [one_smul_tensorPow]
       _ = (1 : ℂ) • Q - ((1 / 2 : ℂ) * (1 + η)) • Q := by rw [hplus.1]
       _ = ((1 : ℂ) - (1 / 2 : ℂ) * (1 + η)) • Q := by rw [smul_sub_smul_tensorPow]
       _ = ((1 / 2 : ℂ) * (1 - η)) • Q := by rw [hscalar]
@@ -99,11 +106,10 @@ theorem epsilon_minus_projector_on_epsilon_eigen_matrix (M : ℕ) (Q : TensorPow
         _ = Q * (1 : TensorPow M) := by rw [epsilon_projectors_sum_to_identity]
         _ = Q := mul_identity_matrix_tensorPow _
     have hminus : Q * epsProjMinus M = Q - Q * epsProjPlus M := by
-      apply eq_sub_of_add_eq'
-      exact hsum
+      exact eq_sub_of_add_eq_tensorPow _ _ _ hsum
     calc
       Q * epsProjMinus M = Q - Q * epsProjPlus M := hminus
-      _ = (1 : ℂ) • Q - Q * epsProjPlus M := by rw [one_smul]
+      _ = (1 : ℂ) • Q - Q * epsProjPlus M := by rw [one_smul_tensorPow]
       _ = (1 : ℂ) • Q - ((1 / 2 : ℂ) * (1 + η)) • Q := by rw [hplus.2]
       _ = ((1 : ℂ) - (1 / 2 : ℂ) * (1 + η)) • Q := by rw [smul_sub_smul_tensorPow]
       _ = ((1 / 2 : ℂ) * (1 - η)) • Q := by rw [hscalar]

@@ -19,7 +19,8 @@
 
 - (1): 人手 `kappa_of_K_basic` の `K_c` の定義（`sinh_two_Kc`）と、`sinh_equation_solved_by_arcsinh`（`sinh_eq_iff_eq_arsinh`）と
   `def_arcsinh` の `arcsinh(y) = log(y + √(y²+1))`（`arsinh_eq_log_form`）による同値の鎖。
-  正であることは `Kc_pos`。
+  正であることは `definition_of_sqrt_r_positive`、`real_log_strictly_increasing`、`scalar_exp_zero` と
+  `def_real_logarithm_positive` の鎖による。
 - (2) の式変形 `f(K) = (1/2)log(2 sinh 2K) + G(κ(K))`: 人手 `isotropic_gamma_in_kappa` と `gamma_derivatives_in_kappa` の記法
   （`gammaFn_isoParam_eq_gammaK`）、`second_derivative_log_divergence` の `G` の定義（`Gfun_eq_integral_gammaK`）。`f` が 2 重極限の値であることは人手の主張に含まれない
   （人手は `f` を `c_plus_value_c_sandwich_and_double_limit_of_log_Z` (3) の右辺として定義するだけ）ので、ここでは述べない。
@@ -36,6 +37,8 @@
 `Ising2D/NecSuf/DiffUnderIntegral.lean` が持つ）。
 -/
 import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.TheoremSpecificHeatLogDivergence
+import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRealLogStrictlyIncreasing
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 
 namespace Ising2D
 
@@ -55,7 +58,18 @@ theorem Kc_eq_half_log_and_unique :
   have hKc : Kc = Real.log (1 + Real.sqrt 2) / 2 := by
     have h := (hiff (2 * Kc)).1 sinh_two_Kc
     linarith
-  refine ⟨hKc, Kc_pos, sinh_two_Kc, ?_⟩
+  have hsqrt : 0 < Real.sqrt 2 := by
+    obtain ⟨hzero, hsquare⟩ := real_sqrt_nonneg_and_sq 2 (by norm_num)
+    nlinarith
+  have hlog : Real.log 1 < Real.log (1 + Real.sqrt 2) :=
+    real_log_strictly_increasing (by norm_num) (by linarith) (by linarith)
+  have hKcpos : 0 < Kc := by
+    calc
+      Kc = Real.log (1 + Real.sqrt 2) / 2 := hKc
+      _ > Real.log 1 / 2 := by linarith
+      _ = Real.log (Real.exp 0) / 2 := by rw [real_scalar_exp_zero]
+      _ = 0 := by rw [real_exp_log_and_log_exp.2 0]; norm_num
+  refine ⟨hKc, hKcpos, sinh_two_Kc, ?_⟩
   -- `sinh 2K = 1 ⟺ 2K = log(1+√2)`（直前の同値を `u = 2K` に）`⟺ K = K_c`（`K_c = (1/2)log(1+√2)`）
   intro K _ hK
   have h := (hiff (2 * K)).1 hK

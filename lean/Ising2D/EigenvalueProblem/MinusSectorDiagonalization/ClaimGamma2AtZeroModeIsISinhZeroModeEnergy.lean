@@ -6,7 +6,7 @@
 
 * 零モードの角は、既にある具体版（`integerMomentum_theta_zero_mode` など）と同じく `θ_{M_col}` を
   `thetaInteger M (inclusionNNtoZZ M)` で書く。
-* 本文の準備は、位相の二つの鎖・実数の鎖・`cos θ_{M_col} = 1`・`sin θ_{M_col} = 0` をそれぞれ定理に立てる。
+* 本文の準備は、位相の二つの鎖・実数の鎖・`cos(±θ_{M_col}) = 1`・`sin(±θ_{M_col}) = 0` をそれぞれ定理に立てる。
 * (2) の最後の行「(1) の鎖の第 4 式から最後の式までの等号」は、(1) の鎖の第 4 式から最後までを
   定理 `gamma2_zero_mode_tail_eq_I_sinh_zeroModeEnergy` に立て、(1) と (2) の両方がそれを使う。
 -/
@@ -14,9 +14,8 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimZeroModeEnergy
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimIntegerMomentumSpecialValues
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimCosSinAndITimesAtNegatedReal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesNegatedRealIsNegationOfITimes
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMinusZeroIsSelf
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
@@ -28,13 +27,16 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 namespace Ising2D
 
 /-- 本文 `gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy` の準備: `cos θ_{M_col} = 1`。
-本文は `integer_momentum_special_values` (1) の `θ_{M_col} = 2π` と、全実数上の `cos 2π = 1` から得る。 -/
+零モードの角、整数の実数への包含、余弦の周期性と零角の値を本文の鎖の順に使う。 -/
 theorem cos_thetaInteger_zero_mode (M : ℕ) (hM : 2 ≤ M) :
     Real.cos (thetaInteger M (inclusionNNtoZZ M)) = 1 :=
   calc Real.cos (thetaInteger M (inclusionNNtoZZ M))
       = Real.cos (2 * Real.pi) := by
         rw [integerMomentum_theta_zero_mode M hM]  -- `integer_momentum_special_values` (1)
-    _ = 1 := Real.cos_two_pi                        -- 全実数上の `cos(2π n_ℝ) = 1`（`n = 1`）
+    _ = Real.cos (0 + 2 * Real.pi * ((1 : ℤ) : ℝ)) := by
+        rw [inclusion_zz_to_rr_of_one_intCast, mul_one, zero_add]
+    _ = Real.cos 0 := real_cos_add_two_pi_mul_int 0 1
+    _ = 1 := Real.cos_zero
 
 /-- 本文 `gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy` の準備: `sin θ_{M_col} = 0`。 -/
 theorem sin_thetaInteger_zero_mode (M : ℕ) (hM : 2 ≤ M) :
@@ -42,7 +44,25 @@ theorem sin_thetaInteger_zero_mode (M : ℕ) (hM : 2 ≤ M) :
   calc Real.sin (thetaInteger M (inclusionNNtoZZ M))
       = Real.sin (2 * Real.pi) := by
         rw [integerMomentum_theta_zero_mode M hM]  -- `integer_momentum_special_values` (1)
-    _ = 0 := Real.sin_two_pi                        -- 全実数上の `sin(2π n_ℝ) = 0`（`n = 1`）
+    _ = Real.sin (0 + 2 * Real.pi * ((1 : ℤ) : ℝ)) := by
+        rw [inclusion_zz_to_rr_of_one_intCast, mul_one, zero_add]
+    _ = Real.sin 0 := real_sin_add_two_pi_mul_int 0 1
+    _ = 0 := Real.sin_zero
+
+/-- 本文の準備の第三の鎖: `cos(-θ_{M_col}) = 1`。 -/
+theorem cos_neg_thetaInteger_zero_mode (M : ℕ) (hM : 2 ≤ M) :
+    Real.cos (-thetaInteger M (inclusionNNtoZZ M)) = 1 :=
+  calc Real.cos (-thetaInteger M (inclusionNNtoZZ M))
+      = Real.cos (thetaInteger M (inclusionNNtoZZ M)) := Real.cos_neg _
+    _ = 1 := cos_thetaInteger_zero_mode M hM
+
+/-- 本文の準備の第四の鎖: `sin(-θ_{M_col}) = 0`。 -/
+theorem sin_neg_thetaInteger_zero_mode (M : ℕ) (hM : 2 ≤ M) :
+    Real.sin (-thetaInteger M (inclusionNNtoZZ M)) = 0 :=
+  calc Real.sin (-thetaInteger M (inclusionNNtoZZ M))
+      = -Real.sin (thetaInteger M (inclusionNNtoZZ M)) := Real.sin_neg _
+    _ = -(0 : ℝ) := by rw [sin_thetaInteger_zero_mode M hM]
+    _ = 0 := real_negation_of_zero_is_zero
 
 /-- 本文 `gamma_2_at_zero_mode_is_i_sinh_zero_mode_energy` の準備の位相の第一の鎖:
 `exp(i(θ_{M_col})_ℂ) = 1_ℂ`（本文の 2 行）。 -/
@@ -107,7 +127,8 @@ theorem gamma2_zero_mode_tail_eq_I_sinh_zeroModeEnergy (P : IsingParam) :
         ((P.const.c1 : ℂ) * 1 - Complex.I * 0 - (P.const.s1 : ℂ) * (P.const.c2 : ℂ))
       = Complex.I * (P.const.s2star : ℂ) *
           ((P.const.c1 : ℂ) - Complex.I * 0 - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [mul_one Complex.I, mul_one (P.const.c1 : ℂ)]
+        rw [complex_numbers_form_a_field_mul_one Complex.I,
+          complex_numbers_form_a_field_mul_one (P.const.c1 : ℂ)]
         -- 5 行目: `1_ℂ` は積の単位元を 2 か所へ同時適用（`complex_numbers_form_a_field`）
     _ = Complex.I * (P.const.s2star : ℂ) *
           ((P.const.c1 : ℂ) - 0 - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
@@ -195,41 +216,13 @@ theorem gamma2_neg_integer_zero_mode_eq_I_sinh (P : IsingParam) (M : ℕ) (hM : 
         rw [exp_neg_I_thetaInteger_zero_mode M hM]
         -- 4 行目: 準備の `exp(-i(θ_{M_col})_ℂ) = 1_ℂ`
     _ = Complex.I * 1 * (P.const.s2star : ℂ) *
-          ((P.const.c1 : ℂ) * ((Real.cos (thetaInteger M (inclusionNNtoZZ M)) : ℝ) : ℂ)
-            - Complex.I * ((Real.sin (-thetaInteger M (inclusionNNtoZZ M)) : ℝ) : ℂ)
-            - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [real_inclusion_cos_neg (thetaInteger M (inclusionNNtoZZ M))]
-        -- 5 行目: `cos_of_negated_real`（`θ → θ_{M_col}`）
-    _ = Complex.I * 1 * (P.const.s2star : ℂ) *
-          ((P.const.c1 : ℂ) * ((Real.cos (thetaInteger M (inclusionNNtoZZ M)) : ℝ) : ℂ)
-            - Complex.I * (-((Real.sin (thetaInteger M (inclusionNNtoZZ M)) : ℝ) : ℂ))
-            - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [real_inclusion_sin_neg (thetaInteger M (inclusionNNtoZZ M))]
-        -- 6 行目: `sin_of_negated_real`（`θ → θ_{M_col}`）
-    _ = Complex.I * 1 * (P.const.s2star : ℂ) *
-          ((P.const.c1 : ℂ) * ((Real.cos (thetaInteger M (inclusionNNtoZZ M)) : ℝ) : ℂ)
-            - Complex.I * (-0)
-            - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [sin_thetaInteger_zero_mode M hM, ← complex_zero_eq_ofReal_zero]
-        -- 7 行目: 準備の `sin θ_{M_col} = 0` と `0_ℂ = (0)_ℂ`（`inclusion_rr_to_cc`）
-    _ = Complex.I * 1 * (P.const.s2star : ℂ) *
-          ((P.const.c1 : ℂ) * ((Real.cos (thetaInteger M (inclusionNNtoZZ M)) : ℝ) : ℂ)
-            - Complex.I * (((-1 : ℝ) : ℂ) * 0)
-            - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [complex_neg_eq_ofReal_neg_one_mul (0 : ℂ)]
-        -- 8 行目: `multiply_by_minus_one`（`z → 0_ℂ`）
-    _ = Complex.I * 1 * (P.const.s2star : ℂ) *
-          ((P.const.c1 : ℂ) * ((Real.cos (thetaInteger M (inclusionNNtoZZ M)) : ℝ) : ℂ)
-            - Complex.I * 0
-            - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [complex_times_zero_is_zero ((-1 : ℝ) : ℂ)]
-        -- 9 行目: `complex_times_zero_is_zero`（`z → -1_ℂ`）
-    _ = Complex.I * 1 * (P.const.s2star : ℂ) *
           ((P.const.c1 : ℂ) * 1 - Complex.I * 0 - (P.const.s1 : ℂ) * (P.const.c2 : ℂ)) := by
-        rw [cos_thetaInteger_zero_mode M hM, ← complex_one_eq_ofReal_one]
-        -- 10 行目: 準備の `cos θ_{M_col} = 1` と `1_ℂ = (1)_ℂ`（`inclusion_rr_to_cc`）
+        rw [cos_neg_thetaInteger_zero_mode M hM,
+          sin_neg_thetaInteger_zero_mode M hM,
+          ← complex_one_eq_ofReal_one, ← complex_zero_eq_ofReal_zero]
+        -- 5 行目: 準備の負角における余弦・正弦の値と `inclusion_rr_to_cc`
     _ = Complex.I * ((Real.sinh (zeroModeEnergy P) : ℝ) : ℂ) :=
         gamma2_zero_mode_tail_eq_I_sinh_zeroModeEnergy P
-        -- 11 行目: (1) の鎖の第 4 式から最後の式までの等号
+        -- 6 行目: (1) の鎖の第 4 式から最後の式までの等号
 
 end Ising2D
