@@ -117,7 +117,7 @@ theorem two_mul_real_inclusion (y : ℝ) : (2 : ℂ) * (y : ℂ) = ((2 * y : ℝ
 
 /-- **人手 (h1.z) の `n` 偶数の場合**: `ad^n_{G_1}(check(Z)_μ) = (K_1)_ℂ^n check(Z)_μ`。 -/
 theorem adPow_G1_checkZ_of_even (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) {n : ℕ} (hn : Even n) :
-    adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) n (checkZ M μ)
+    adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkZ M μ)
       = (K1 : ℂ) ^ n • checkZ M μ := by
   obtain ⟨k, rfl⟩ := hn
   rw [← two_mul]
@@ -126,9 +126,9 @@ theorem adPow_G1_checkZ_of_even (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) {n : ℕ} (
 /-- **人手 (h1.z) の `n` 奇数の場合**: `ad^n_{G_1}(check(Z)_μ) = ((ie_-)(K_1)_ℂ^n)check(Y)_μ`。
 人手の 4 行と calc の 4 段が 1 対 1 である。 -/
 theorem adPow_G1_checkZ_of_odd (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) {n : ℕ} (hn : Odd n) :
-    adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) n (checkZ M μ)
+    adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkZ M μ)
       = ((Complex.I * checkPhase M 1 μ) * (K1 : ℂ) ^ n) • checkY M μ :=
-  calc adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) n (checkZ M μ)
+  calc adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkZ M μ)
       = (Complex.I * (K1 : ℂ) ^ n * checkPhase M 1 μ) • checkY M μ := by
         obtain ⟨k, rfl⟩ := hn
         exact conversion_H1Plus_checkZ_odd hM (K1 : ℂ) μ k   -- 人手 1: (h1.z) の奇数の場合
@@ -141,7 +141,7 @@ theorem adPow_G1_checkZ_of_odd (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) {n : ℕ} (h
 
 /-- **人手 (h1.y) の `n` 偶数の場合**: `ad^n_{G_1}(check(Y)_μ) = (K_1)_ℂ^n check(Y)_μ`。 -/
 theorem adPow_G1_checkY_of_even (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) {n : ℕ} (hn : Even n) :
-    adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) n (checkY M μ)
+    adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkY M μ)
       = (K1 : ℂ) ^ n • checkY M μ := by
   obtain ⟨k, rfl⟩ := hn
   rw [← two_mul]
@@ -150,9 +150,9 @@ theorem adPow_G1_checkY_of_even (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) {n : ℕ} (
 /-- **人手 (h1.y) の `n` 奇数の場合**: `ad^n_{G_1}(check(Y)_μ) = (((-i)e_+)(K_1)_ℂ^n)check(Z)_μ`。
 人手の 4 行と calc の 4 段が 1 対 1 である。 -/
 theorem adPow_G1_checkY_of_odd (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) {n : ℕ} (hn : Odd n) :
-    adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) n (checkY M μ)
+    adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkY M μ)
       = ((-Complex.I * checkPhase M (-1) μ) * (K1 : ℂ) ^ n) • checkZ M μ :=
-  calc adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) n (checkY M μ)
+  calc adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkY M μ)
       = (-Complex.I * (K1 : ℂ) ^ n * checkPhase M (-1) μ) • checkZ M μ := by
         obtain ⟨k, rfl⟩ := hn
         exact conversion_H1Plus_checkY_odd hM (K1 : ℂ) μ k   -- 人手 1: (h1.y) の奇数の場合
@@ -219,14 +219,14 @@ theorem adPow_G2_checkY_of_odd (K2star : ℝ) (μ : ℤ) {n : ℕ} (hn : Odd n) 
 1 つ目は `Φ` で移した部分和の収束、2 つ目は級数の和の値である。印 `人手` の段が人手の 1 行に当たる。 -/
 theorem extract_taylor_H1Plus_checkZ (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
     Tendsto (fun N => evenOddPartialSum (fun n => finReindex M
-          (adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) n (checkZ M μ))) N) atTop
+          (adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkZ M μ))) N) atTop
         (𝓝 (finReindex M (((Real.cosh K1 : ℝ) : ℂ) • checkZ M μ
           + ((Complex.I * checkPhase M 1 μ) * ((Real.sinh K1 : ℝ) : ℂ)) • checkY M μ)))
       ∧ ∑' n : ℕ, ((n ! : ℂ))⁻¹ •
-          adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) n (checkZ M μ)
+          adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkZ M μ)
         = ((Real.cosh K1 : ℝ) : ℂ) • checkZ M μ
           + ((Complex.I * checkPhase M 1 μ) * ((Real.sinh K1 : ℝ) : ℂ)) • checkY M μ := by
-  set G := ((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M with hG
+  set G := (Complex.I / 2 * (K1 : ℂ)) • H1plus M with hG
   set Φ := finReindex M with hΦ
   -- `exponential_series_of_even_odd_power_terms` を `A = Φ(check(Z)_μ)`、`B = Φ(check(Y)_μ)`、`x = K_1`、`c = ie_-`、
   -- `T_n := Φ(ad^n_{G_1}(check(Z)_μ))` で当てる（仮定は各項の 2 つの場合。続く `finReindex_smul` は `Φ` をスカラー倍の内側へ移す段で、人手の行ではない）
@@ -254,14 +254,14 @@ theorem extract_taylor_H1Plus_checkZ (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
 印 `人手 1`・`人手 2` の段が人手の 2 行に当たる。 -/
 theorem extract_taylor_H1Plus_checkY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
     Tendsto (fun N => evenOddPartialSum (fun n => finReindex M
-          (adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) n (checkY M μ))) N) atTop
+          (adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkY M μ))) N) atTop
         (𝓝 (finReindex M (((-Complex.I * checkPhase M (-1) μ) * ((Real.sinh K1 : ℝ) : ℂ)) • checkZ M μ
           + ((Real.cosh K1 : ℝ) : ℂ) • checkY M μ)))
       ∧ ∑' n : ℕ, ((n ! : ℂ))⁻¹ •
-          adPow (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) n (checkY M μ)
+          adPow ((Complex.I / 2 * (K1 : ℂ)) • H1plus M) n (checkY M μ)
         = ((-Complex.I * checkPhase M (-1) μ) * ((Real.sinh K1 : ℝ) : ℂ)) • checkZ M μ
           + ((Real.cosh K1 : ℝ) : ℂ) • checkY M μ := by
-  set G := ((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M with hG
+  set G := (Complex.I / 2 * (K1 : ℂ)) • H1plus M with hG
   set Φ := finReindex M with hΦ
   -- `A = Φ(check(Y)_μ)`、`B = Φ(check(Z)_μ)`、`x = K_1`、`c = (-i)e_+` で当てる
   have h := exponential_series_of_even_odd_power_terms (Φ (checkY M μ)) (Φ (checkZ M μ)) K1

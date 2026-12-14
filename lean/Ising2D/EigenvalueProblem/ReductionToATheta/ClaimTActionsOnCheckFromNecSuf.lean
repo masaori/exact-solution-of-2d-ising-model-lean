@@ -135,16 +135,16 @@ theorem actsBy_TConj_smulUnits {c : ℂ} (hc : c ≠ 0) {u : (TensorPow M)ˣ}
 
 /-- `ad((i/2)K_1H_1^{(+)})` が `span{check(Z)_μ, check(Y)_μ}` を保つこと（係数を `e^{-iθ~_μ}` の指数表示で）。 -/
 theorem ad_V1plusHalf_checkZ_exp (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) :
-    (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkZ M μ -
-        checkZ M μ * (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)
+    ((Complex.I / 2 * K1) • H1plus M) * checkZ M μ -
+        checkZ M μ * ((Complex.I / 2 * K1) • H1plus M)
       = (Complex.I * K1 * Complex.exp (-((thetaTilde M μ : ℝ) : ℂ) * Complex.I)) •
           checkY M μ := by
   rw [ad_V1plusHalf_checkZ hM K1 μ, checkPhase_one_eq_exp hM μ]
 
 /-- 同上（`y` 側）。 -/
 theorem ad_V1plusHalf_checkY_exp (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) :
-    (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkY M μ -
-        checkY M μ * (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)
+    ((Complex.I / 2 * K1) • H1plus M) * checkY M μ -
+        checkY M μ * ((Complex.I / 2 * K1) • H1plus M)
       = (-Complex.I * K1 * Complex.exp (((thetaTilde M μ : ℝ) : ℂ) * Complex.I)) •
           checkZ M μ := by
   rw [ad_V1plusHalf_checkY hM K1 μ, checkPhase_neg_one_eq_exp hM μ]

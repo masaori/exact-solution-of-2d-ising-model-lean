@@ -101,20 +101,21 @@ theorem TConj_V1plusHalf_checkZ (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
             rw [hunit_eq]
             exact TConj_apply _ _
       -- `def_V1_plus_square_root`
-    _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkZ M μ *
+    _ = matExp ((Complex.I / 2 * K1) • H1plus M) * checkZ M μ *
           (((V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := by
             rw [hunit_eq, V1plusHalfUnits_val, V1plusHalf]
       -- `matrix_exp_conjugation` (3): `exp(X)^{-1} = exp(-X)`（`exp(X) exp(-X) = I` から逆元が `exp(-X)`。
       -- 単元 `V1plusHalfUnits` の値は `exp(X)`）
-    _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkZ M μ *
-          matExp (-(((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)) := by
+    _ = matExp ((Complex.I / 2 * K1) • H1plus M) * checkZ M μ *
+          matExp (-((Complex.I / 2 * K1) • H1plus M)) := by
             have h : ((V1plusHalfUnits M (K1 : ℂ) : (TensorPow M)ˣ) : TensorPow M)
-                * matExp (-(((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)) = 1 :=
-              (matExp_mul_matExp_neg (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)).1
+                * matExp (-((Complex.I / 2 * K1) • H1plus M)) = 1 := by
+              rw [V1plusHalfUnits_val, V1plusHalf]
+              exact (matExp_mul_matExp_neg ((Complex.I / 2 * K1) • H1plus M)).1
             rw [Units.inv_eq_of_mul_eq_one_right h]
       -- `exp_X_Y_exp_-X`
     _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ •
-          adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) n (checkZ M μ) :=
+          adPow ((Complex.I / 2 * K1) • H1plus M) n (checkZ M μ) :=
         matExp_conj_eq_tsum _ _
       -- `extract_taylor_coefficient_of_check_Z_Y` (h1.z)
     _ = Complex.cosh K1 • checkZ M μ
@@ -134,20 +135,21 @@ theorem TConj_V1plusHalf_checkY (hM : M ≠ 0) (K1 : ℝ) (μ : ℤ) :
       = ((V1plusHalfUnits M K1 : (TensorPow M)ˣ) : TensorPow M) * checkY M μ *
           (((V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := TConj_apply _ _
       -- `def_V1_plus_square_root`
-    _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkY M μ *
+    _ = matExp ((Complex.I / 2 * K1) • H1plus M) * checkY M μ *
           (((V1plusHalfUnits M K1)⁻¹ : (TensorPow M)ˣ) : TensorPow M) := by
             rw [V1plusHalfUnits_val, V1plusHalf]
       -- `matrix_exp_conjugation` (3): `exp(X)^{-1} = exp(-X)`（`exp(X) exp(-X) = I` から逆元が `exp(-X)`。
       -- 単元 `V1plusHalfUnits` の値は `exp(X)`）
-    _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkY M μ *
-          matExp (-(((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)) := by
+    _ = matExp ((Complex.I / 2 * K1) • H1plus M) * checkY M μ *
+          matExp (-((Complex.I / 2 * K1) • H1plus M)) := by
             have h : ((V1plusHalfUnits M (K1 : ℂ) : (TensorPow M)ˣ) : TensorPow M)
-                * matExp (-(((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)) = 1 :=
-              (matExp_mul_matExp_neg (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)).1
+                * matExp (-((Complex.I / 2 * K1) • H1plus M)) = 1 := by
+              rw [V1plusHalfUnits_val, V1plusHalf]
+              exact (matExp_mul_matExp_neg ((Complex.I / 2 * K1) • H1plus M)).1
             rw [Units.inv_eq_of_mul_eq_one_right h]
       -- `exp_X_Y_exp_-X`
     _ = ∑' n : ℕ, ((n.factorial : ℂ))⁻¹ •
-          adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) n (checkY M μ) :=
+          adPow ((Complex.I / 2 * K1) • H1plus M) n (checkY M μ) :=
         matExp_conj_eq_tsum _ _
       -- `extract_taylor_coefficient_of_check_Z_Y` (h1.y)
     _ = (-Complex.I * checkPhase M (-1) μ * Complex.sinh K1) • checkZ M μ

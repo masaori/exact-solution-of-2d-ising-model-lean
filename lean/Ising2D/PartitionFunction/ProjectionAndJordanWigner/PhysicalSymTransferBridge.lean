@@ -146,7 +146,7 @@ theorem symmetrized_transfer_matrix_on_sectors {K2 : ℝ} (K1 : ℝ)
             (complex_numbers_form_a_field_mul_assoc _ _ _).symm -- `complex_numbers_form_a_field`
       _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (K1 : ℂ) := by
             rw [real_inclusion_half_eq_inv_two]            -- `real_inclusion_of_one_half_is_inverse_of_two`
-      _ = (1 / 2 : ℂ) * Complex.I * (K1 : ℂ) :=
+      _ = (Complex.I / 2) * (K1 : ℂ) :=
             (V1plusHalf_coeff_eq (K1 : ℂ)).symm
   -- 本文の第一の鎖: 任意の `f ∈ 𝓕^{(+)}`（`def_even_eigenvectors_of_epsilon` の `εf = f`）について `Bf = Cf`
   have hBf : ∀ f : Conf M → ℂ, epsilon M *ᵥ f = f → B *ᵥ f = C *ᵥ f := by

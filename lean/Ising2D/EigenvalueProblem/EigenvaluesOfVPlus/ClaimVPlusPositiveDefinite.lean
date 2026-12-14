@@ -27,12 +27,15 @@
 Step 2〜3 は両者に共通の `posDef_smul_expHalfS1plus_expS2_expHalfS1plus` である。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesInverseOfTwoIIsInverseOfTwoInCC
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimPositiveDefinite
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimIHPauliForm
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionVPlus
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimTraceCheckVprime
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionOfOneHalfIsInverseOfTwo
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimTensorPowExpOfNegativeIsLeftInverse
@@ -52,15 +55,10 @@ variable {M : ℕ}
 
 /-- **原文 `V_plus_is_positive_definite` の statement の表示（Step 1）**:
 `V^{(+)} = ((2s_2)^{M/2})_ℂ exp(½S_1^{(+)}) exp(S_2) exp(½S_1^{(+)})`。
-`calc` の 1 段目が人手の最後の鎖の 1 行目（`def_V_plus`）、2〜4 段目が `(V_1^{(+)})^{1/2}` の鎖の 9 行、5 段目が `V_2` の鎖の 4 行、
-6・7 段目が最後の鎖の 3・4 行目である。人手の最後の鎖の 2 行目（上の二つの鎖の代入）は、2〜5 段目に分かれて入っている。`(V_1^{(+)})^{1/2}` の鎖の 9 行のうち、Lean で書き換えが要るのは
-1 行目（`def_V1_plus_square_root`）・6 行目（ℂ の積の結合律）・7 行目（`scalar_multiple_is_associative`）だけである。ほかの行は次の理由で要らないが、
-3〜5 行目は Lean と 1 対 1 でない（下の 2 つ目の項目。状態台帳の `V1plusHalf` の係数の書き方の件）。
+`calc` は人手の最後の鎖で `def_V_plus` を使った後、`(V_1^{(+)})^{1/2}` と `V_2` の鎖を代入する。
+`(V_1^{(+)})^{1/2}` の係数では `i/2 = i·2_ℂ⁻¹`、`real_inclusion_of_one_half_is_inverse_of_two`、
+ℂ の積の交換律と結合律、`scalar_multiple_is_associative` を順に使う。
 - 2 行目（`K_1` の包含 `(K_1)_ℂ`）: Lean の `K1 : ℂ` がはじめから複素数である。
-- 3〜5 行目（`i/2 = i·2_ℂ^{-1}` の読み、`real_inclusion_of_one_half_is_inverse_of_two` で `i(1/2)_ℂ`、交換律で `(1/2)_ℂ i`）:
-  `V1plusHalf` の定義がはじめから人手の 5 行目の形 `((1/2)_ℂ i)K_1` で書いてある。ただし Lean の `(1 / 2 : ℂ)` は ℂ の数値リテラルの割り算で、
-  型の上では `((2 : ℝ) : ℂ)⁻¹`（人手の `2_ℂ^{-1}`）とも `((1 / 2 : ℝ) : ℂ)`（人手の `(1/2)_ℂ`）とも別の式であり、
-  `real_inclusion_half_eq_inv_two` をこの `calc` に通していない。並びも人手の `i·2_ℂ^{-1}` と交換律の分だけずれている。
 - 8・9 行目（`S_1^{(+)}` の置き方、主張の略記）: Lean は `(1 / 2 : ℂ) • ((Complex.I * K1) • H1plus M)` をそのまま書く。
 - `V_2` の鎖の 2 つの包含の行: 2 行目と同じ理由。
 人手の括弧の省略（`mat_mult_associative`）は、Lean の積が左結合なので要らない。 -/
@@ -74,10 +72,26 @@ theorem VPlus_eq_smul (s2 : ℝ) (K1 K2star : ℂ) :
       = V1plusHalf M K1 * V2H2Form M s2 K2star * V1plusHalf M K1 := by
         -- `def_V_plus`
         rw [VPlus]
+    _ = matExp (((Complex.I / 2) * K1) • H1plus M) * V2H2Form M s2 K2star
+          * matExp (((Complex.I / 2) * K1) • H1plus M) := by
+        -- `(V_1^{(+)})^{1/2}` の鎖の 1 行目（`def_V1_plus_square_root`）
+        rw [V1plusHalf]
+    _ = matExp (((Complex.I * (2 : ℂ)⁻¹) * K1) • H1plus M) * V2H2Form M s2 K2star
+          * matExp (((Complex.I * (2 : ℂ)⁻¹) * K1) • H1plus M) := by
+        rw [complex_div_eq_mul_inv Complex.I 2 complex_two_ne_zero_by_re] -- `def_complex_quotient` の `i/2 = i·2_ℂ⁻¹`
+    _ = matExp (((Complex.I * ((1 / 2 : ℝ) : ℂ)) * K1) • H1plus M) * V2H2Form M s2 K2star
+          * matExp (((Complex.I * ((1 / 2 : ℝ) : ℂ)) * K1) • H1plus M) := by
+        exact congrArg
+          (fun z : ℂ => matExp (((Complex.I * z) * K1) • H1plus M) * V2H2Form M s2 K2star
+            * matExp (((Complex.I * z) * K1) • H1plus M))
+          real_inclusion_half_eq_inv_two.symm -- `real_inclusion_of_one_half_is_inverse_of_two`
+    _ = matExp (((((1 / 2 : ℝ) : ℂ) * Complex.I) * K1) • H1plus M) * V2H2Form M s2 K2star
+          * matExp (((((1 / 2 : ℝ) : ℂ) * Complex.I) * K1) • H1plus M) := by
+        rw [mul_comm Complex.I ((1 / 2 : ℝ) : ℂ)]       -- ℂ の積の交換律
     _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * V2H2Form M s2 K2star
           * matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) := by
-        -- `(V_1^{(+)})^{1/2}` の鎖の 1 行目（`def_V1_plus_square_root`）。2〜5 行目は Lean では書き換えが要らない（上の説明）
-        rw [V1plusHalf]
+        push_cast
+        rfl
     _ = matExp (((1 / 2 : ℂ) * (Complex.I * K1)) • H1plus M) * V2H2Form M s2 K2star
           * matExp (((1 / 2 : ℂ) * (Complex.I * K1)) • H1plus M) := by
         -- `(V_1^{(+)})^{1/2}` の鎖の 6 行目（ℂ の積の結合律 `((1/2)_ℂ i)K_1 = (1/2)_ℂ(iK_1)`）
@@ -121,10 +135,26 @@ theorem VPlusOfTransfer_eq_smul {K2 : ℝ} (hK2 : 0 < K2) (K1 : ℂ) :
       = V1plusHalf M K1 * V2 M K2 * V1plusHalf M K1 := by
         -- `def_V_plus`
         rw [VPlusOfTransfer]
-    _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * V2 M K2
-          * matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) := by
+    _ = matExp (((Complex.I / 2) * K1) • H1plus M) * V2 M K2
+          * matExp (((Complex.I / 2) * K1) • H1plus M) := by
         -- `(V_1^{(+)})^{1/2}` の鎖の 1 行目（`def_V1_plus_square_root`）
         rw [V1plusHalf]
+    _ = matExp (((Complex.I * (2 : ℂ)⁻¹) * K1) • H1plus M) * V2 M K2
+          * matExp (((Complex.I * (2 : ℂ)⁻¹) * K1) • H1plus M) := by
+        rw [complex_div_eq_mul_inv Complex.I 2 complex_two_ne_zero_by_re] -- `def_complex_quotient` の `i/2 = i·2_ℂ⁻¹`
+    _ = matExp (((Complex.I * ((1 / 2 : ℝ) : ℂ)) * K1) • H1plus M) * V2 M K2
+          * matExp (((Complex.I * ((1 / 2 : ℝ) : ℂ)) * K1) • H1plus M) := by
+        exact congrArg
+          (fun z : ℂ => matExp (((Complex.I * z) * K1) • H1plus M) * V2 M K2
+            * matExp (((Complex.I * z) * K1) • H1plus M))
+          real_inclusion_half_eq_inv_two.symm -- `real_inclusion_of_one_half_is_inverse_of_two`
+    _ = matExp (((((1 / 2 : ℝ) : ℂ) * Complex.I) * K1) • H1plus M) * V2 M K2
+          * matExp (((((1 / 2 : ℝ) : ℂ) * Complex.I) * K1) • H1plus M) := by
+        rw [mul_comm Complex.I ((1 / 2 : ℝ) : ℂ)]       -- ℂ の積の交換律
+    _ = matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * V2 M K2
+          * matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) := by
+        push_cast
+        rfl
     _ = matExp (((1 / 2 : ℂ) * (Complex.I * K1)) • H1plus M) * V2 M K2
           * matExp (((1 / 2 : ℂ) * (Complex.I * K1)) • H1plus M) := by
         -- `(V_1^{(+)})^{1/2}` の鎖の 6 行目（ℂ の積の結合律 `((1/2)_ℂ i)K_1 = (1/2)_ℂ(iK_1)`）

@@ -39,10 +39,10 @@ theorem W_P_plus_eq_V_plus_P_plus_image_and_V_plus_exponential_form {K2 : ℝ} (
       ∧ {f : Conf M → ℂ | epsilon M *ᵥ f = f}
         = Set.range (fun x : Conf M → ℂ => epsProjPlus M *ᵥ x)
       ∧ VPlusOfTransfer M K1 K2
-        = matExp (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M)
+        = matExp (((Complex.I / 2) * (K1 : ℂ)) • H1plus M)
           * (((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ))
               • matExp ((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M))
-          * matExp (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) :=
+          * matExp (((Complex.I / 2) * (K1 : ℂ)) • H1plus M) :=
   ⟨symmetrized_transfer_matrix_on_sectors K1 hM hK2,   -- 人手の (1)
     epsilon_projector_properties_image.symm,           -- 人手の (2)
     V_plus_exponential_form K1 hK2⟩                    -- 人手の (3)

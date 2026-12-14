@@ -12,7 +12,7 @@
   — `V^{(+)} := (V_1^{(+)})^{1/2} V_2 (V_1^{(+)})^{1/2}`（`Ising2D.VPlusOfTransfer`。
   `V_2` は `def_transfer_matrix` の `V_2`）
 
-`(i/2) K_1` は Lean では `(1/2) * √-1 * K_1` と書く。一般の行列の平方根は一意でないので、
+`(i/2) K_1` は Lean でも `(i/2) * K_1` と書く。一般の行列の平方根は一意でないので、
 人手と同じく最初から `exp(X/2)` を定義に採る。
 
 章 014〜018 の `VPlus M s2 K1 K2star`（`EigenvalueProblem/ReductionToATheta/DefinitionVPlus.lean`）は、`V_2` を
@@ -33,7 +33,7 @@
 - 準備の `XX = XX`（等号の反射律）は `rfl`。
 - 主張の 2 行目の `def_V1_plus_square_root` は、Lean の定義の係数 `(1/2 : ℂ) * √-1 * K_1` を人手の読み
   `i/2 = i·2_ℂ^{-1}`（`def_complex_quotient`、`z→i, w→2_ℂ`）へ直す
-  `V1plusHalf_coeff_eq` を通す。複素数の商 `1/2 = 2⁻¹` と積の可換律で `i·2_ℂ^{-1}` にする。
+  `V1plusHalf_coeff_eq` を通し、複素数の商 `i/2 = i·2_ℂ^{-1}` と読む。
 - `theorem_exp_product` はその具体版 `matrix_exp_product` を引く。
 - `def_finite_sum_of_complex_numbers` の `m = 1` と `m + 1 = 2` の段は、Lean の `Fin 2` の上の和が本文の一項の式と帰納の式を満たす補題
   `finset_sum_fin_complex_eq_finite_sum_of_complex_numbers` で出す（人手の添字 `1, 2` は Lean の `0, 1`）。
@@ -49,6 +49,8 @@
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionTransferMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimOnePlusOneIsTwoInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesInverseOfTwoIIsInverseOfTwoInCC
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionOfOneHalfIsInverseOfTwo
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
@@ -62,9 +64,9 @@ variable {M : ℕ}
 
 /-- **人手本文 `def_V1_plus_square_root`**: `(V_1^{(+)})^{1/2} := exp((i/2) K_1 H_1^{(+)})`。
 人手は `i/2` を `def_complex_quotient` の商 `i·2_ℂ^{-1}`（`z→i, w→2_ℂ`）と読み、`(i/2)K_1H_1^{(+)}` を `ℂ` の元 `(i/2)(K_1)_ℂ` によるスカラー倍と読む。
-Lean は係数を `(1 / 2 : ℂ) * Complex.I * K1` と書き、`K1 : ℂ` なので包含は書かない。複素数の商 `1/2 = 2⁻¹` を使い、積の順を交換する。 -/
+Lean の `K1 : ℂ` には包含を書かない。 -/
 noncomputable def V1plusHalf (M : ℕ) (K1 : ℂ) : TensorPow M :=
-  matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)
+  matExp (((Complex.I / 2) * K1) • H1plus M)
 
 /-- **`c := (i·2_ℂ^{-1})κ` について `c + c = iκ` の 10 行**: 人手 `V1_plus_square_root_property` と `V1_minus_square_root_property` の準備（両者で同じ鎖）。
 どのブロックの欄 `lean` にも書かず、両者の主の宣言の証明の中の補題としてたどられる。 -/
@@ -100,14 +102,11 @@ theorem c_add_c_eq_I_mul (κ c : ℂ) (hc : c = (Complex.I * ((2 : ℝ) : ℂ)�
     _ = Complex.I * κ := by
         rw [complex_numbers_form_a_field_one_mul]       -- `1_ℂ` は積の単位元
 
-/-- `def_V1_plus_square_root` の `i/2` の読み `i·2_ℂ^{-1}`: 複素数の商 `1/2 = 2⁻¹` と積の可換律で係数を並べ替える。 -/
+/-- `def_V1_plus_square_root` の `i/2` の読み `i·2_ℂ^{-1}`。 -/
 theorem V1plusHalf_coeff_eq (K1 : ℂ) :
-    (1 / 2 : ℂ) * Complex.I * K1 = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * K1 :=
-  calc (1 / 2 : ℂ) * Complex.I * K1
-      = ((2 : ℝ) : ℂ)⁻¹ * Complex.I * K1 := by
-        norm_num [one_div]                              -- `def_complex_quotient` の商 `1/2 = 2⁻¹`
-    _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * K1 := by
-        rw [mul_comm ((2 : ℝ) : ℂ)⁻¹ Complex.I]         -- 積の可換律
+    (Complex.I / 2) * K1 = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * K1 := by
+  rw [complex_div_eq_mul_inv Complex.I 2 complex_two_ne_zero_by_re]
+  norm_num
 
 /-- **人手本文 `V1_plus_square_root_property`**: `((V_1^{(+)})^{1/2})^2 = V_1^{(+)}`（`A^2 := AA`）。
 人手の主張の 9 行と 1 対 1 の `calc`（対応はファイル冒頭の表）。 -/
@@ -146,7 +145,7 @@ theorem V1_plus_square_root_property (K1 : ℂ) :
 
 /-- `(V_1^{(+)})^{1/2}` を単元として（逆元は `exp(-(i/2)K_1H_1^{(+)})`）。 -/
 noncomputable def V1plusHalfUnits (M : ℕ) (K1 : ℂ) : (TensorPow M)ˣ :=
-  matExpUnits (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)
+  matExpUnits (((Complex.I / 2) * K1) • H1plus M)
 
 @[simp]
 theorem V1plusHalfUnits_val (K1 : ℂ) :

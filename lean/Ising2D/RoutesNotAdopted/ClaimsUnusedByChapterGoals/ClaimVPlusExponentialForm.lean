@@ -19,7 +19,7 @@
 
 Lean の `V2_exponential_representation` の右辺 `V2H2Form M (sinh 2K_2) K_2^*` は、引数 `s2` に
 `sinh 2K_2` を入れてあるので、4 行目は `V2H2Form` を展開するだけで済む。
-`(i/2)K_1` は Lean では `(1/2) * √-1 * K_1` と書く。
+`(i/2)K_1` は Lean でも `(i/2) * K_1` と書く。
 
 人手の主張は `M_col ≥ 2` を置くが（`def_H1_plus` が `M_col ≥ 2` で定義されるため）、Lean の `H1plus M` は
 任意の `M` で定まり、この代入の鎖は `M` の大きさを使わないので、仮定に置かない。
@@ -38,10 +38,10 @@ variable {M : ℕ}
 /-- **人手 `V_plus_exponential_form`**: `V^{(+)}` の `H_1^{(+)}`, `H_2` による指数表示。 -/
 theorem V_plus_exponential_form {K2 : ℝ} (K1 : ℝ) (hK2 : 0 < K2) :
     VPlusOfTransfer M K1 K2
-      = matExp (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M)
+      = matExp (((Complex.I / 2) * (K1 : ℂ)) • H1plus M)
         * (((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ))
             • matExp ((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M))
-        * matExp (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) := by
+        * matExp (((Complex.I / 2) * (K1 : ℂ)) • H1plus M) := by
   rw [VPlusOfTransfer,                                   -- 人手の 1 行目
     V1plusHalf,                                          -- 人手の 2 行目
     V2_exponential_representation hK2,                   -- 人手の 3 行目

@@ -27,9 +27,7 @@
 `calc` の最初の行は、人手が `[\tfrac{i}{2}K_1H_1^{(+)}, …]` と書く生成子を `α = i/2`、`X = K_1H_1^{(+)}` に
 分ける書き直し（`((1/2)·i·K_1)H = (i/2)(K_1H)`）で、人手では記法の読み方に当たる（人手の行は無い）。
 この段が使うスカラー倍の結合律も、本文の鎖の行と同じ具体版 `scalar_multiple_is_associative_tensorPow` で受ける。
-人手の `i/2` は `def_complex_quotient` の商 `i·2_ℂ^{-1}`（`z→i, w→2_ℂ`）で、Lean は `(1/2 : ℂ) * i` と書く。
-Lean の `1/2 : ℂ` は同じ定義の商（`z→1_ℂ, w→2_ℂ`）で、`one_div` が定義に書いてある `1_ℂ/w = w^{-1}` に当たる。
-人手の `i·2_ℂ^{-1}` と Lean の `2⁻¹·i` の並びの違いは、準備 `(†)` の積の可換律で吸収する。
+人手の `i/2` は `def_complex_quotient` の商 `i·2_ℂ^{-1}`（`z→i, w→2_ℂ`）で、Lean でも `Complex.I / 2` と書く。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimNestedCommutator
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
@@ -42,6 +40,8 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesInverseOfTwoIIsInverseOfTwoInCC
 
 namespace Ising2D
 
@@ -82,27 +82,26 @@ theorem adPow_smul_left (α : ℂ) (X W : TensorPow M) :
 
 /-- 人手の準備 (†): `(i/2)^m (2k)^m = i^m k^m`。冪の再帰で示す。 -/
 theorem coefficient_power_induction (k : ℂ) : ∀ m : ℕ,
-    (((1 / 2 : ℂ) * Complex.I) ^ m) * (2 * k) ^ m = Complex.I ^ m * k ^ m
+    ((Complex.I / 2) ^ m) * (2 * k) ^ m = Complex.I ^ m * k ^ m
   | 0 => by
-      rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto ((1 / 2 : ℂ) * Complex.I)).2.1,
+      rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto (Complex.I / 2)).2.1,
         (CheckFermiSetup.complex_exp_partial_sum_tendsto (2 * k)).2.1,
         (CheckFermiSetup.complex_exp_partial_sum_tendsto Complex.I).2.1,
         (CheckFermiSetup.complex_exp_partial_sum_tendsto k).2.1]
   | m + 1 => by
     calc
-      (((1 / 2 : ℂ) * Complex.I) ^ (m + 1)) * (2 * k) ^ (m + 1)
-          = (((1 / 2 : ℂ) * Complex.I) ^ m * ((1 / 2 : ℂ) * Complex.I)) *
+      ((Complex.I / 2) ^ (m + 1)) * (2 * k) ^ (m + 1)
+          = ((Complex.I / 2) ^ m * (Complex.I / 2)) *
               ((2 * k) ^ m * (2 * k)) := by
-                rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto ((1 / 2 : ℂ) * Complex.I)).2.2,
+                rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto (Complex.I / 2)).2.2,
                   (CheckFermiSetup.complex_exp_partial_sum_tendsto (2 * k)).2.2]
-      _ = ((((1 / 2 : ℂ) * Complex.I) ^ m) * (2 * k) ^ m) *
-            (((1 / 2 : ℂ) * Complex.I) * (2 * k)) := by ring
-      _ = (Complex.I ^ m * k ^ m) * (((1 / 2 : ℂ) * Complex.I) * (2 * k)) := by
+      _ = (((Complex.I / 2) ^ m) * (2 * k) ^ m) *
+            ((Complex.I / 2) * (2 * k)) := by ring
+      _ = (Complex.I ^ m * k ^ m) * ((Complex.I / 2) * (2 * k)) := by
             rw [coefficient_power_induction k m]
       _ = (Complex.I ^ m * k ^ m) *
             ((Complex.I * (2 : ℂ)⁻¹) * ((2 : ℂ) * k)) := by
-              rw [one_div]
-              ring
+              rw [complex_div_eq_mul_inv Complex.I 2 complex_two_ne_zero_by_re]
       _ = (Complex.I ^ m * k ^ m) *
             ((Complex.I * ((2 : ℂ)⁻¹ * (2 : ℂ))) * k) := by ring
       _ = (Complex.I ^ m * k ^ m) * ((Complex.I * 1) * k) := by
@@ -186,20 +185,20 @@ theorem imaginary_even_power_induction : ∀ l : ℕ,
 
 /-- **人手 (h1.z) 偶数側**: `n = 2k` のとき `K_1^{2k} check(Z)_μ`（符号が消える）。 -/
 theorem conversion_H1Plus_checkZ_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
-    adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k) (checkZ M μ)
+    adPow ((Complex.I / 2 * K1) • H1plus M) (2 * k) (checkZ M μ)
       = (K1 ^ (2 * k)) • checkZ M μ := by
-  calc adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k) (checkZ M μ)
-      = adPow (((1 / 2 : ℂ) * Complex.I) • (K1 • H1plus M)) (2 * k) (checkZ M μ) := by
+  calc adPow ((Complex.I / 2 * K1) • H1plus M) (2 * k) (checkZ M μ)
+      = adPow ((Complex.I / 2) • (K1 • H1plus M)) (2 * k) (checkZ M μ) := by
         rw [scalar_multiple_is_associative_tensorPow]
     -- 準備（生成子のスカラー倍）
-    _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k) • adPow (K1 • H1plus M) (2 * k) (checkZ M μ) :=
+    _ = (Complex.I / 2) ^ (2 * k) • adPow (K1 • H1plus M) (2 * k) (checkZ M μ) :=
         adPow_smul_left _ _ _ _
     -- `nesting_of_commutator_of_H_and_check_Z` (h1.z)
-    _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k)
+    _ = (Complex.I / 2) ^ (2 * k)
           • (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k)) • checkZ M μ) := by
         rw [nesting_H1Plus_checkZ_even hM K1 μ k]
     -- 積をまとめ、準備 (†) を当てる。
-    _ = ((((1 / 2 : ℂ) * Complex.I) ^ (2 * k) * (2 * K1) ^ (2 * k)) *
+    _ = (((Complex.I / 2) ^ (2 * k) * (2 * K1) ^ (2 * k)) *
           ((-1 : ℂ) ^ k)) • checkZ M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
@@ -214,21 +213,21 @@ theorem conversion_H1Plus_checkZ_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : 
 
 /-- **人手 (h1.z) 奇数側**: `n = 2k+1` のとき `i K_1^{2k+1} e^{-iθ~_μ} check(Y)_μ`。 -/
 theorem conversion_H1Plus_checkZ_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
-    adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k + 1) (checkZ M μ)
+    adPow ((Complex.I / 2 * K1) • H1plus M) (2 * k + 1) (checkZ M μ)
       = (Complex.I * K1 ^ (2 * k + 1) * checkPhase M 1 μ) • checkY M μ := by
-  calc adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k + 1) (checkZ M μ)
-      = adPow (((1 / 2 : ℂ) * Complex.I) • (K1 • H1plus M)) (2 * k + 1) (checkZ M μ) := by
+  calc adPow ((Complex.I / 2 * K1) • H1plus M) (2 * k + 1) (checkZ M μ)
+      = adPow ((Complex.I / 2) • (K1 • H1plus M)) (2 * k + 1) (checkZ M μ) := by
         rw [scalar_multiple_is_associative_tensorPow]
     -- 準備（生成子のスカラー倍）
-    _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1)
+    _ = (Complex.I / 2) ^ (2 * k + 1)
           • adPow (K1 • H1plus M) (2 * k + 1) (checkZ M μ) :=
         adPow_smul_left _ _ _ _
     -- `nesting_of_commutator_of_H_and_check_Z` (h1.z)
-    _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1)
+    _ = (Complex.I / 2) ^ (2 * k + 1)
           • (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1) * checkPhase M 1 μ) • checkY M μ) := by
         rw [nesting_H1Plus_checkZ_odd hM K1 μ k]
     -- 積をまとめ、準備 (†) を当てる。
-    _ = ((((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1) * (2 * K1) ^ (2 * k + 1)) *
+    _ = (((Complex.I / 2) ^ (2 * k + 1) * (2 * K1) ^ (2 * k + 1)) *
           ((-1 : ℂ) ^ k * checkPhase M 1 μ)) • checkY M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
@@ -249,20 +248,20 @@ theorem conversion_H1Plus_checkZ_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
 
 /-- **人手 (h1.y) 偶数側**: `n = 2k` のとき `K_1^{2k} check(Y)_μ`。 -/
 theorem conversion_H1Plus_checkY_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
-    adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k) (checkY M μ)
+    adPow ((Complex.I / 2 * K1) • H1plus M) (2 * k) (checkY M μ)
       = (K1 ^ (2 * k)) • checkY M μ := by
-  calc adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k) (checkY M μ)
-      = adPow (((1 / 2 : ℂ) * Complex.I) • (K1 • H1plus M)) (2 * k) (checkY M μ) := by
+  calc adPow ((Complex.I / 2 * K1) • H1plus M) (2 * k) (checkY M μ)
+      = adPow ((Complex.I / 2) • (K1 • H1plus M)) (2 * k) (checkY M μ) := by
         rw [scalar_multiple_is_associative_tensorPow]
     -- 準備（生成子のスカラー倍）
-    _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k) • adPow (K1 • H1plus M) (2 * k) (checkY M μ) :=
+    _ = (Complex.I / 2) ^ (2 * k) • adPow (K1 • H1plus M) (2 * k) (checkY M μ) :=
         adPow_smul_left _ _ _ _
     -- `nesting_of_commutator_of_H_and_check_Z` (h1.y)
-    _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k)
+    _ = (Complex.I / 2) ^ (2 * k)
           • (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k)) • checkY M μ) := by
         rw [nesting_H1Plus_checkY_even hM K1 μ k]
     -- 積をまとめ、準備 (†) を当てる。
-    _ = ((((1 / 2 : ℂ) * Complex.I) ^ (2 * k) * (2 * K1) ^ (2 * k)) *
+    _ = (((Complex.I / 2) ^ (2 * k) * (2 * K1) ^ (2 * k)) *
           ((-1 : ℂ) ^ k)) • checkY M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1
@@ -277,22 +276,22 @@ theorem conversion_H1Plus_checkY_even (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : 
 
 /-- **人手 (h1.y) 奇数側**: `n = 2k+1` のとき `-i K_1^{2k+1} e^{iθ~_μ} check(Z)_μ`。 -/
 theorem conversion_H1Plus_checkY_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
-    adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k + 1) (checkY M μ)
+    adPow ((Complex.I / 2 * K1) • H1plus M) (2 * k + 1) (checkY M μ)
       = (-Complex.I * K1 ^ (2 * k + 1) * checkPhase M (-1) μ) • checkZ M μ := by
-  calc adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k + 1) (checkY M μ)
-      = adPow (((1 / 2 : ℂ) * Complex.I) • (K1 • H1plus M)) (2 * k + 1) (checkY M μ) := by
+  calc adPow ((Complex.I / 2 * K1) • H1plus M) (2 * k + 1) (checkY M μ)
+      = adPow ((Complex.I / 2) • (K1 • H1plus M)) (2 * k + 1) (checkY M μ) := by
         rw [scalar_multiple_is_associative_tensorPow]
     -- 準備（生成子のスカラー倍）
-    _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1)
+    _ = (Complex.I / 2) ^ (2 * k + 1)
           • adPow (K1 • H1plus M) (2 * k + 1) (checkY M μ) :=
         adPow_smul_left _ _ _ _
     -- `nesting_of_commutator_of_H_and_check_Z` (h1.y)
-    _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1)
+    _ = (Complex.I / 2) ^ (2 * k + 1)
           • (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1) * checkPhase M (-1) μ)
             • checkZ M μ) := by
         rw [nesting_H1Plus_checkY_odd hM K1 μ k]
     -- 積をまとめ、準備 (†) を当てる。
-    _ = ((((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1) * (2 * K1) ^ (2 * k + 1)) *
+    _ = (((Complex.I / 2) ^ (2 * k + 1) * (2 * K1) ^ (2 * k + 1)) *
           ((-1 : ℂ) ^ (k + 1) * checkPhase M (-1) μ)) • checkZ M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
         congr 1

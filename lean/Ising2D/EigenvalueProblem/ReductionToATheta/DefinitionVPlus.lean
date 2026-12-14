@@ -71,7 +71,7 @@ noncomputable def VPlus (M : ℕ) (s2 : ℝ) (K1 K2star : ℂ) : TensorPow M :=
 /-- **原文 `V1_plus_half_invertible`**: `(V_1^{(+)})^{1/2}` は可逆。
 `exp_of_negative_is_left_inverse` を指数の引数とその負に適用し、左右の逆の等式から単元を作る。 -/
 theorem isUnit_V1plusHalf (K1 : ℂ) : IsUnit (V1plusHalf M K1) := by
-  let X : TensorPow M := ((1 / 2 : ℂ) * Complex.I * K1) • H1plus M
+  let X : TensorPow M := ((Complex.I / 2) * K1) • H1plus M
   have hright : matExp X * matExp (-X) = 1 := by
     have h := matExp_neg_mul_matExp_tensorPow (-X)
     rw [neg_neg_tensorPow] at h

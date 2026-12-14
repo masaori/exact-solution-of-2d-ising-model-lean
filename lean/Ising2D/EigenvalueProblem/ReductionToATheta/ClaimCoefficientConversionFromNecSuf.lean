@@ -54,8 +54,8 @@ theorem I_pow_odd (k : ℕ) : Complex.I ^ (2 * k + 1) = Complex.I * (-1 : ℂ) ^
 
 /-- `(i/2)^n = i^n 2^{-n}`。 -/
 theorem half_I_pow (n : ℕ) :
-    ((1 / 2 : ℂ) * Complex.I) ^ n = Complex.I ^ n * ((2 : ℂ) ^ n)⁻¹ := by
-  rw [mul_pow, one_div, inv_pow, mul_comm]
+    (Complex.I / 2) ^ n = Complex.I ^ n * ((2 : ℂ) ^ n)⁻¹ := by
+  rw [div_pow, div_eq_mul_inv]
 
 /-- `2^{-n} 2^n = 1`。 -/
 theorem two_pow_inv_mul (n : ℕ) : ((2 : ℂ) ^ n)⁻¹ * (2 : ℂ) ^ n = 1 :=
@@ -74,7 +74,7 @@ private theorem neg_one_pow_mul_succ (k : ℕ) : (-1 : ℂ) ^ k * (-1 : ℂ) ^ (
 
 /-- 人手 (h1.z) 偶数側を必要十分版の特殊化から得たもの。 -/
 theorem conversion_H1Plus_checkZ_even_of_necSuf (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
-    adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k) (checkZ M μ)
+    adPow ((Complex.I / 2 * K1) • H1plus M) (2 * k) (checkZ M μ)
       = (K1 ^ (2 * k)) • checkZ M μ := by
   rw [← smul_smul, adPow_smul_left_of_necSuf, nesting_H1Plus_checkZ_even_of_necSuf hM K1 μ k,
     smul_smul]
@@ -85,7 +85,7 @@ theorem conversion_H1Plus_checkZ_even_of_necSuf (hM : M ≠ 0) (K1 : ℂ) (μ : 
 
 /-- 人手 (h1.z) 奇数側を必要十分版の特殊化から得たもの。 -/
 theorem conversion_H1Plus_checkZ_odd_of_necSuf (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
-    adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k + 1) (checkZ M μ)
+    adPow ((Complex.I / 2 * K1) • H1plus M) (2 * k + 1) (checkZ M μ)
       = (Complex.I * K1 ^ (2 * k + 1) * checkPhase M 1 μ) • checkY M μ := by
   rw [← smul_smul, adPow_smul_left_of_necSuf, nesting_H1Plus_checkZ_odd_of_necSuf hM K1 μ k,
     smul_smul]
@@ -98,7 +98,7 @@ theorem conversion_H1Plus_checkZ_odd_of_necSuf (hM : M ≠ 0) (K1 : ℂ) (μ : �
 
 /-- 人手 (h1.y) 偶数側を必要十分版の特殊化から得たもの。 -/
 theorem conversion_H1Plus_checkY_even_of_necSuf (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
-    adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k) (checkY M μ)
+    adPow ((Complex.I / 2 * K1) • H1plus M) (2 * k) (checkY M μ)
       = (K1 ^ (2 * k)) • checkY M μ := by
   rw [← smul_smul, adPow_smul_left_of_necSuf, nesting_H1Plus_checkY_even_of_necSuf hM K1 μ k,
     smul_smul]
@@ -109,7 +109,7 @@ theorem conversion_H1Plus_checkY_even_of_necSuf (hM : M ≠ 0) (K1 : ℂ) (μ : 
 
 /-- 人手 (h1.y) 奇数側を必要十分版の特殊化から得たもの。 -/
 theorem conversion_H1Plus_checkY_odd_of_necSuf (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
-    adPow (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) (2 * k + 1) (checkY M μ)
+    adPow ((Complex.I / 2 * K1) • H1plus M) (2 * k + 1) (checkY M μ)
       = (-Complex.I * K1 ^ (2 * k + 1) * checkPhase M (-1) μ) • checkZ M μ := by
   rw [← smul_smul, adPow_smul_left_of_necSuf, nesting_H1Plus_checkY_odd_of_necSuf hM K1 μ k,
     smul_smul]
@@ -164,8 +164,8 @@ theorem conversion_H2_checkY_odd_of_necSuf (K2star : ℂ) (μ : ℤ) (k : ℕ) :
 
 /-- 人手 (A) を `(i/2)K_1` 倍したもの。 -/
 theorem ad_V1plusHalf_checkZ (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) :
-    (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkZ M μ -
-        checkZ M μ * (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)
+    ((Complex.I / 2 * K1) • H1plus M) * checkZ M μ -
+        checkZ M μ * ((Complex.I / 2 * K1) • H1plus M)
       = (Complex.I * K1 * checkPhase M 1 μ) • checkY M μ := by
   rw [smul_mul_assoc, mul_smul_comm, ← smul_sub, ← Ring.lie_def, lie_H1Plus_checkZ hM μ,
     smul_smul]
@@ -174,8 +174,8 @@ theorem ad_V1plusHalf_checkZ (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) :
 
 /-- 人手 (B) を `(i/2)K_1` 倍したもの。 -/
 theorem ad_V1plusHalf_checkY (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) :
-    (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M) * checkY M μ -
-        checkY M μ * (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)
+    ((Complex.I / 2 * K1) • H1plus M) * checkY M μ -
+        checkY M μ * ((Complex.I / 2 * K1) • H1plus M)
       = (-Complex.I * K1 * checkPhase M (-1) μ) • checkZ M μ := by
   rw [smul_mul_assoc, mul_smul_comm, ← smul_sub, ← Ring.lie_def, lie_H1Plus_checkY hM μ,
     smul_smul]

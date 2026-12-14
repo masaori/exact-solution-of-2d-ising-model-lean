@@ -23,9 +23,7 @@
 
 Lean の `V2_exponential_representation` の右辺 `V2H2Form M (sinh 2K_2) K_2^*` は、引数 `s2` に
 `sinh 2K_2` を入れてあるので、5 行目は `V2H2Form` を展開するだけで済む。
-`(i/2)K_1` は Lean では `(1/2) * √-1 * K_1` と書く。人手の `i/2` は `def_complex_quotient` の商 `i·2_ℂ^{-1}`
-（`z→i, w→2_ℂ`）である。Lean の `1/2 : ℂ` は同じ定義の商（`z→1_ℂ, w→2_ℂ`）で `one_div` により `2⁻¹` になり、
-`2⁻¹·i` と人手の `i·2_ℂ^{-1}` は積の可換律だけ違う。
+`(i/2)K_1` は Lean でも `(i/2) * K_1` と書く。人手の `i/2` は `def_complex_quotient` の商 `i·2_ℂ^{-1}`（`z→i, w→2_ℂ`）である。
 
 人手の主張は既存の主張と定義の代入だけなので、必要十分版は置かない（代入の鎖で使う構造の必要十分版は
 1 行目の `Ising2D.NecSuf.sandwich_mul_proj_eq` が持つ）。
@@ -43,10 +41,10 @@ variable {M : ℕ}
 theorem symmetrized_transfer_matrix_on_sector_exponential_form {K2 : ℝ} (K1 : ℝ)
     (hM : 2 ≤ M) (hK2 : 0 < K2) :
     physicalSymTransferC M K1 K2 * epsProjPlus M
-      = matExp (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M)
+      = matExp (((Complex.I / 2) * (K1 : ℂ)) • H1plus M)
         * (((((2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ))
             • matExp ((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M))
-        * matExp (((1 / 2 : ℂ) * Complex.I * (K1 : ℂ)) • H1plus M) * epsProjPlus M := by
+        * matExp (((Complex.I / 2) * (K1 : ℂ)) • H1plus M) * epsProjPlus M := by
   rw [symmetrized_transfer_matrix_on_sectors K1 hM hK2,  -- 人手の 1 行目
     VPlusOfTransfer,                                     -- 人手の 2 行目
     V1plusHalf,                                          -- 人手の 3 行目
