@@ -3,3 +3,10 @@
 Real.cos_neg	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む余弦の偶性 cos(-θ)=cos θ。
 Real.sin_neg	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む正弦の奇性 sin(-θ)=-sin θ。
 Real.cos_le_one	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む余弦の上界 cos θ≤1。
+Matrix.add_apply	PREMISE	def_matrix_sum	本文が定める行列和の各成分の式であり、定理として証明する主張ではない。
+Matrix.mul_apply	PREMISE	mat_mult	本文が定める行列積の各成分の有限和の式である。
+Matrix.smul_apply	PREMISE	def_matrix_scalar_multiple	本文が定める行列のスカラー倍の各成分の式である。
+Matrix.transpose_apply	PREMISE	def_matrix_transpose	本文が定める転置行列の各成分の式である。
+Matrix.one_apply	PREMISE	def_identity_matrix	本文が定める単位行列の対角成分と非対角成分の式である。
+Matrix.zero_apply	PREMISE	def_zero_matrix	本文が定める零行列の各成分が零となる式である。
+Matrix.diagonal_apply	PREMISE	def_diagonal_matrix	本文が定める対角行列の対角成分と非対角成分の式である。
