@@ -5598,7 +5598,7 @@ g
     origin: { path: "structured-latex/content/015_A_theta_tilde_diagonalization.ts", ordinal: 11 },
     title: { tex: String.raw`\lambda_{\pm,\mu} = \exp(\pm\gamma(\tilde\theta_\mu))` },
     labels: ["lambda_eq_exp_gamma_theta_tilde"],
-    lean: ["Ising2D.lambdaPlusR_eq_exp", "Ising2D.lambdaMinusR_eq_exp", "Ising2D.sinh_gammaTilde", "Ising2D.lambda_separation", "Ising2D.lambdaPlusR_eq_exp_gammaTildeC", "Ising2D.lambdaMinusR_eq_exp_gammaTildeC"],
+    lean: ["Ising2D.lambdaPlusR_eq_exp", "Ising2D.lambdaMinusR_eq_exp", "Ising2D.sinh_gammaTilde", "Ising2D.lambdaPlusR_eq_exp_gammaTildeC", "Ising2D.lambdaMinusR_eq_exp_gammaTildeC"],
     statement: [
       paragraph([
         "Let ",

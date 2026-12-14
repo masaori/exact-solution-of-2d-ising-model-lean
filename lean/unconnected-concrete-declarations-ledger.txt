@@ -32,7 +32,6 @@ Ising2D.gamma2_integer_step1_a_ne_zero
 Ising2D.integerMomentum_self_conjugate_iff
 Ising2D.lambdaPlusR_ne_lambdaMinusR
 Ising2D.lambda_mul_lambda_thetaTilde
-Ising2D.lambda_separation
 Ising2D.max_eigenvector_in_even_sector
 Ising2D.max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus
 Ising2D.mulVec_row0_ne_zero
