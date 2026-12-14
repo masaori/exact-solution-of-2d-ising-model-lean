@@ -216,6 +216,12 @@ partial def finiteSumUseTypesAux (e : Expr) : StateM (Std.HashSet Expr × Std.Ha
       let kind := if args[0]!.getAppFn.constName? == some ``Complex then
         "Matrix.Fin2.Complex" else "Matrix.Other"
       modify fun (v, s) => (v, s.insert s!"{fn.constName!}\t{kind}")
+    if fn.isConst && fn.constName! == ``Matrix.mulVec_mulVec && args.size >= 4 then
+      let scalar := args[3]!
+      let kind := if scalar.getAppFn.constName? == some ``Real then "Matrix.Real"
+        else if scalar.getAppFn.constName? == some ``Complex then "Matrix.Complex"
+        else "Matrix.Other"
+      modify fun (v, s) => (v, s.insert s!"{fn.constName!}\t{kind}")
     finiteSumUseTypesAux f
     finiteSumUseTypesAux a
   | .letE _ t v b _ =>

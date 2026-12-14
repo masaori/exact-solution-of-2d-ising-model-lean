@@ -47,3 +47,7 @@ Matrix.diagonal_apply_ne	DIFFERENT	-	mathlib は構成子 Matrix.diagonal の非
 Complex.ofReal_re	PREMISE	inclusion_rr_to_cc	包含写像を r↦(r,0) と定めたとき、その実部を取り出す定義上の式である。
 Complex.ofReal_zero	PREMISE	inclusion_rr_to_cc	本文の略記 0_C=(0_R)_C に対応する、実数の零元の包含の式である。
 Complex.ofReal_one	PREMISE	inclusion_rr_to_cc	本文の略記 1_C=(1_R)_C に対応する、実数の単位元の包含の式である。
+Complex.zero_re	PREMISE	inclusion_rr_to_cc	本文の略記 0_C=(0_R)_C と r_C=(r,0) による零元の実部の式である。
+Complex.zero_im	PREMISE	inclusion_rr_to_cc	本文の略記 0_C=(0_R)_C と r_C=(r,0) による零元の虚部の式である。
+Complex.one_re	PREMISE	inclusion_rr_to_cc	本文の略記 1_C=(1_R)_C と r_C=(r,0) による単位元の実部の式である。
+Complex.one_im	PREMISE	inclusion_rr_to_cc	本文の略記 1_C=(1_R)_C と r_C=(r,0) による単位元の虚部の式である。
