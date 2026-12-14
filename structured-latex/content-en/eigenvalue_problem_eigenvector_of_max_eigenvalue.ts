@@ -2687,6 +2687,7 @@ D_0G
     kind: "claim",
     title: { text: "The map sending an open-chain configuration to its end spin and the products of neighbouring spins is a bijection" },
     labels: ["open_chain_bond_map_is_bijective"],
+    lean: ["Ising2D.openChainPhi_bijective"],
     statement: [
       paragraph([
         "Use the notation of ",
@@ -2718,6 +2719,9 @@ D_0G
         math(String.raw`s(2),\dots,s(M_{\mathrm{col}})`),
         " uniquely in this order (since ",
         math(String.raw`s(m)s(m) = 1`),
+        " (",
+        ref("real_plus_or_minus_one_times_itself_is_one"),
+        ")",
         ", ",
         math(String.raw`s(m+1) = s(m)\tau_m`),
         " is equivalent to ",
@@ -2745,6 +2749,7 @@ D_0G
     kind: "claim",
     title: { text: "The componentwise map from words in 0 and 1 to words in ±1 is a bijection" },
     labels: ["binary_word_to_sign_word_is_bijective"],
+    lean: ["Ising2D.varsigmaWord_bijective"],
     statement: [
       paragraph([
         "Let ",
@@ -2800,7 +2805,7 @@ D_0G
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 7 },
     title: { text: "Spin sum of the one-dimensional open chain without endpoint factors" },
     labels: ["open_chain_partition_sum"],
-    lean: ["Ising2D.open_chain_partition_sum", "Ising2D.openChainPhi_bijective", "Ising2D.varsigmaWord_bijective"],
+    lean: ["Ising2D.open_chain_partition_sum"],
     statement: [
       paragraph([
         "We use the notation (",
