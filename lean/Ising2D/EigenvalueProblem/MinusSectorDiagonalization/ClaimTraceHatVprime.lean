@@ -19,6 +19,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfPositiveRealsIsPositive
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAtLeastOne
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshIsEven
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -35,7 +36,7 @@ theorem trace_Vprime_step1 {r : ℕ} (F : HatFermiSetup (r + 1)) :
   calc F.Vprime.trace
       = (F.Vprime * 1).trace := by rw [mul_identity_matrix_tensorPow]
     _ = (F.Vprime * binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfBinWord ε))).trace := by
-          rw [F.sum_Qproj_step2]
+          rw [← F.sum_Qproj_eq_binWordSum, F.sum_Qproj]
     _ = (binaryWordMatrixSum_tensorPow r (fun ε => F.Vprime * F.Qproj (finsetOfBinWord ε))).trace := by
           rw [mul_binaryWordMatrixSum_tensorPow]
     _ = binaryWordComplexSum r (fun ε => (F.Vprime * F.Qproj (finsetOfBinWord ε)).trace) :=
@@ -49,7 +50,7 @@ theorem trace_Vprime_step1 {r : ℕ} (F : HatFermiSetup (r + 1)) :
     _ = binaryWordComplexSum r (fun ε => ((Real.exp (F.gval (finsetOfBinWord ε)) : ℝ) : ℂ) * 1) := by
           congr 1; funext ε; rw [F.trace_Qproj]
     _ = binaryWordComplexSum r (fun ε => ((Real.exp (F.gval (finsetOfBinWord ε)) : ℝ) : ℂ)) := by
-          congr 1; funext ε; ring
+          congr 1; funext ε; exact complex_numbers_form_a_field_mul_one _
 
 /-- 本文 Step 2 の各語の指数を有限積へ変える鎖。 -/
 theorem exp_gval_step2_product {r : ℕ} (F : HatFermiSetup (r + 1))
@@ -190,7 +191,7 @@ theorem trace_Vprime_inv_step3 {r : ℕ} (F : HatFermiSetup (r + 1)) :
           rw [mul_identity_matrix_tensorPow]
     _ = ((((F.VprimeUnits)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1)) *
           binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (finsetOfBinWord ε))).trace := by
-          rw [F.sum_Qproj_step2]
+          rw [← F.sum_Qproj_eq_binWordSum, F.sum_Qproj]
     _ = (binaryWordMatrixSum_tensorPow r (fun ε =>
           (((F.VprimeUnits)⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1)) *
             F.Qproj (finsetOfBinWord ε))).trace := by
@@ -211,7 +212,7 @@ theorem trace_Vprime_inv_step3 {r : ℕ} (F : HatFermiSetup (r + 1)) :
           congr 1; funext ε; rw [F.trace_Qproj]
     _ = binaryWordComplexSum r (fun ε =>
           ((Real.exp (-(F.gval (finsetOfBinWord ε))) : ℝ) : ℂ)) := by
-          congr 1; funext ε; ring
+          congr 1; funext ε; exact complex_numbers_form_a_field_mul_one _
     _ = ((binaryWordRealSum r (fun ε => Real.exp (-(F.gval (finsetOfBinWord ε)))) : ℝ) : ℂ) :=
           binaryWordComplexSum_ofReal r _
 

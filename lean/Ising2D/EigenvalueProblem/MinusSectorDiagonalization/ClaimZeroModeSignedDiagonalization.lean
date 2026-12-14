@@ -2,7 +2,6 @@
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimGamma2AtZeroModeIsISinhZeroModeEnergy
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimZeroModeConsequences
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTwoSidedInverseOfTwoByTwo
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
@@ -167,34 +166,11 @@ private theorem zeroModeSignedP_R (M : ℕ) (hM : 2 ≤ M) :
         _ = 2 * (h * σ) := by ring
         _ = 1 := f6
 
-private theorem zeroModeSignedP_det_ne_zero (M : ℕ) (hM : 2 ≤ M) :
-    (zeroModeSignedP M).det ≠ 0 := by
-  have hh := zeroModeH_sigma M hM
-  have hH : zeroModeH M ≠ 0 := by
-    intro hz
-    simp [hz] at hh
-  have hdet : (zeroModeSignedP M).det =
-      (2 : ℂ) * Complex.I * zeroModeH M * zeroModeH M := by
-    rw [det_two_by_two_def]
-    simp [zeroModeSignedP]
-    ring
-  rw [hdet]
-  exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) Complex.I_ne_zero) hH) hH
-
 /-- 本文の逆元の一意性: `P₀⁻¹=R₀`。 -/
 theorem zeroModeSignedP_inv (M : ℕ) (hM : 2 ≤ M) :
-    (zeroModeSignedP M)⁻¹ = zeroModeSignedR M := by
-  have hPR := (zeroModeSignedP_R M hM).1
-  have hdet := zeroModeSignedP_det_ne_zero M hM
-  calc
-    (zeroModeSignedP M)⁻¹
-        = (zeroModeSignedP M)⁻¹ * 1 := (mul_identity_matrix _).symm
-    _ = (zeroModeSignedP M)⁻¹ * (zeroModeSignedP M * zeroModeSignedR M) := by rw [hPR]
-    _ = ((zeroModeSignedP M)⁻¹ * zeroModeSignedP M) * zeroModeSignedR M :=
-          (mat_mult_associative _ _ _).symm
-    _ = 1 * zeroModeSignedR M := by
-          rw [inv_eq_detInv_smul_adjTwo _ hdet, detInv_smul_adjTwo_mul _ hdet]
-    _ = zeroModeSignedR M := identity_matrix_mul _
+    (zeroModeSignedP M)⁻¹ = zeroModeSignedR M :=
+  Matrix.inv_eq_left_inv (zeroModeSignedP_R M hM).2
+
 private theorem zeroModeSigned_A_form (P : IsingParam) (M : ℕ) (hM : 2 ≤ M) :
     AMat P.const (thetaInteger M (inclusionNNtoZZ M)) =
       !![((Real.cosh (zeroModeEnergy P) : ℝ) : ℂ),

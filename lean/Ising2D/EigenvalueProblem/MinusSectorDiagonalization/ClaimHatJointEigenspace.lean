@@ -18,7 +18,7 @@ Step 0 は `nOp_mul_nOp_of_sq`・`nOp_mul_one_sub_nOp`・`one_sub_nOp_mul_nOp`�
 `projFactor_mul_comm_step0`、Step 1 は `Qproj_sq_eq_mul_self_step1`・`Qproj_mul_self_step1`・`Qproj_sq_step1`・`projFactor_mul_self_step0`・
 `projFactor_mul_projFactor_eq_zero_step1`・`projFactor_comm_factor_step1`・`Qproj_mul_Qproj_of_ne_step1`、Step 2 は `sum_Qproj_step2`、
 Step 3 は `nOp_mul_projFactor_comm_step3`・`nOp_mul_projFactor_of_mem`・`nOp_mul_projFactor_of_not_mem`・`nOp_mul_Qproj_common_step3`・
-`nOp_mul_Qproj_of_mem_step3`・`nOp_mul_Qproj_of_not_mem_step3`・`Qproj_mul_nOp_eq_nOp_mul_Qproj_step3`、Step 4 は `trace_Qproj_step4` と
+`nOp_mul_Qproj_scalar_step3`・`Qproj_mul_nOp_eq_nOp_mul_Qproj_step3`、Step 4 は `trace_Qproj_step4` と
 `finrank_range_Qproj`（`trace_of_idempotent`）に置く。
 
 `𝓜̂ = {1,…,M_col}` は零モードを含むので、`trace_of_hat_number_operator_product` を `k = M_col` で使えて `tr(Q̂_ε) = 1` になる。
@@ -680,12 +680,11 @@ theorem nOp_mul_Qproj_common_step3 {r : ℕ} (F : HatFermiSetup (r + 2)) (ν : F
           (F.nOp_mul_projFactor_comm_step3 (hatIdxOfFin ν) (hatIdxOfFin ν) T).symm
                                                         -- 最初の三つの場合のうち `μ = ν` の二つを右辺から左辺へ
 
-/-- **本文 Step 3** の `ε(ν) = 1` の場合の鎖（6 行）: `n̂_ν Q̂_ε = Q̂_ε`（人手の `ε(ν) = 1` は Lean の `hatIdxOfFin ν ∈ T`）。
-人手の「場合の仮定 `ε(ν) = 1`」の行（`R_ν^{(ε(ν))}` を `R_ν^{(1)}` に読む行と、その逆）は、Lean では `projFactor` が `ν ∈ T` の下で
-既に `R_ν^{(1)}` を表すので項が変わらず、`n̂_ν R_ν^{(1)} = R_ν^{(1)}` の段がそれを含む。 -/
-theorem nOp_mul_Qproj_of_mem_step3 {r : ℕ} (F : HatFermiSetup (r + 2)) (ν : Fin (r + 2))
-    {T : Finset (HatIdx (r + 2))} (hν : hatIdxOfFin ν ∈ T) :
-    F.nOp (hatIdxOfFin ν) * F.Qproj T = F.Qproj T :=
+/-- **本文 Step 3** の両場合をまとめた鎖: `n̂_ν Q̂_ε = ε_ν Q̂_ε`。
+`n̂_ν R_ν^{(ε_ν)} = ε_ν R_ν^{(ε_ν)}` は直前の二つの場合から得る。 -/
+theorem nOp_mul_Qproj_scalar_step3 {r : ℕ} (F : HatFermiSetup (r + 2)) (ν : Fin (r + 2))
+    (T : Finset (HatIdx (r + 2))) :
+    F.nOp (hatIdxOfFin ν) * F.Qproj T = epsC T (hatIdxOfFin ν) • F.Qproj T :=
   have hstep0 : ∀ j : Fin (r + 2), ν < j →
       F.projFactor T (hatIdxOfFin ν) * F.projFactor T (hatIdxOfFin j)
         = F.projFactor T (hatIdxOfFin j) * F.projFactor T (hatIdxOfFin ν) :=
@@ -695,25 +694,23 @@ theorem nOp_mul_Qproj_of_mem_step3 {r : ℕ} (F : HatFermiSetup (r + 2)) (ν : F
           * (F.nOp (hatIdxOfFin ν) * F.projFactor T (hatIdxOfFin ν)) :=
         nOp_mul_Qproj_common_step3 F ν T                -- 直前の鎖
     _ = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (hatIdxOfFin j))
-          * F.projFactor T (hatIdxOfFin ν) := by
-        rw [F.nOp_mul_projFactor_of_mem hν]             -- 場合の仮定 `ε(ν) = 1`、上の `n̂_ν R_ν^{(1)} = R_ν^{(1)}` の鎖、
-                                                        -- 場合の仮定を右辺から左辺へ
-    _ = finiteMatrixProduct (r + 1) (fun j => F.projFactor T (hatIdxOfFin j)) :=
-        (moving_one_factor_of_finite_product_to_the_end_tensorPow r ν (fun j => F.projFactor T (hatIdxOfFin j)) hstep0).symm
+          * (epsC T (hatIdxOfFin ν) • F.projFactor T (hatIdxOfFin ν)) := by
+        congr 1
+        by_cases hν : hatIdxOfFin ν ∈ T
+        · rw [epsC_of_mem hν, one_smul_tensorPow, F.nOp_mul_projFactor_of_mem hν]
+        · rw [epsC_of_notMem hν, zero_smul_tensorPow, F.nOp_mul_projFactor_of_not_mem hν]
+                                                        -- 直前の二つの場合
+    _ = epsC T (hatIdxOfFin ν) •
+          (finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (hatIdxOfFin j))
+            * F.projFactor T (hatIdxOfFin ν)) :=
+        mul_smul_matrix_tensorPow _ _ _                 -- `scalar_multiple_factors_out_of_right_factor`
+    _ = epsC T (hatIdxOfFin ν) •
+          finiteMatrixProduct (r + 1) (fun j => F.projFactor T (hatIdxOfFin j)) := by
+        rw [(moving_one_factor_of_finite_product_to_the_end_tensorPow r ν
+          (fun j => F.projFactor T (hatIdxOfFin j)) hstep0).symm]
                                                         -- `moving_one_factor_of_finite_product_to_the_end` を右辺から左辺へ
-    _ = F.Qproj T := (Qproj_eq_finProdLeft F T).symm    -- `Q̂_ε` の定義（冒頭）
-
-/-- **本文 Step 3** の `ε(ν) = 0` の場合の鎖（4 行）: `n̂_ν Q̂_ε = 0`（人手の `ε(ν) = 0` は Lean の `hatIdxOfFin ν ∉ T`）。 -/
-theorem nOp_mul_Qproj_of_not_mem_step3 {r : ℕ} (F : HatFermiSetup (r + 2)) (ν : Fin (r + 2))
-    {T : Finset (HatIdx (r + 2))} (hν : hatIdxOfFin ν ∉ T) :
-    F.nOp (hatIdxOfFin ν) * F.Qproj T = 0 :=
-  calc F.nOp (hatIdxOfFin ν) * F.Qproj T
-      = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (hatIdxOfFin j))
-          * (F.nOp (hatIdxOfFin ν) * F.projFactor T (hatIdxOfFin ν)) :=
-        nOp_mul_Qproj_common_step3 F ν T                -- 直前の鎖
-    _ = finiteMatrixProductOmitting_tensorPow r ν (fun j => F.projFactor T (hatIdxOfFin j)) * 0 := by
-        rw [F.nOp_mul_projFactor_of_not_mem hν]         -- 場合の仮定 `ε(ν) = 0`、上の `n̂_ν R_ν^{(0)} = 0` の鎖
-    _ = 0 := zero_matrix_is_right_zero_tensorPow _         -- `zero_matrix_is_right_zero_of_mat_mult`
+    _ = epsC T (hatIdxOfFin ν) • F.Qproj T := by
+        rw [Qproj_eq_finProdLeft F T]                   -- `Q̂_ε` の定義（冒頭）
 
 /-- **本文 Step 3** の右から掛けた側の鎖（3 行）: `Q̂_ε n̂_ν = n̂_ν Q̂_ε`（`M_col = r + 2`）。 -/
 theorem Qproj_mul_nOp_eq_nOp_mul_Qproj_step3 {r : ℕ} (F : HatFermiSetup (r + 2)) (ν : Fin (r + 2))
@@ -734,7 +731,7 @@ theorem Qproj_mul_nOp_eq_nOp_mul_Qproj_step3 {r : ℕ} (F : HatFermiSetup (r + 2
         rw [Qproj_eq_finProdLeft F T]                   -- `Q̂_ε` の定義（冒頭）
 
 /-- **本文 (3)** の `ε(ν) = 1` の場合の `n̂_ν Q̂_ε = Q̂_ε`（人手の `ε(ν) = 1` は Lean の `ν ∈ T`）。
-人手の範囲 `M_col ≥ 2`（`M = r + 2`）では Step 3 の鎖 `nOp_mul_Qproj_of_mem_step3` で示す（人手の `ν` は `hatIdxOfFin` の像）。
+人手の範囲 `M_col ≥ 2`（`M = r + 2`）では Step 3 のスカラーの鎖に `ε(ν) = 1` を代入する（人手の `ν` は `hatIdxOfFin` の像）。
 `M = 0, 1` は `M_col ≥ 2` に反する。 -/
 theorem nOp_mul_Qproj_of_mem {ν : HatIdx M} {T : Finset (HatIdx M)} (hν : ν ∈ T) :
     F.nOp ν * F.Qproj T = F.Qproj T := by
@@ -743,10 +740,10 @@ theorem nOp_mul_Qproj_of_mem {ν : HatIdx M} {T : Finset (HatIdx M)} (hν : ν �
   | 1, F, _, _, _ => exact absurd F.hM (by omega)                        -- `M_col ≥ 2`（`HatFermiSetup.hM`）
   | r + 2, F, ν, T, hν =>
     obtain ⟨j, rfl⟩ := hatIdxOfFin_surjective ν       -- 人手の `ν = finIndexToZZ M j`
-    exact nOp_mul_Qproj_of_mem_step3 F j hν
+    rw [nOp_mul_Qproj_scalar_step3 F j T, epsC_of_mem hν, one_smul_tensorPow]
 
 /-- **本文 (3)** の `ε(ν) = 0` の場合の `n̂_ν Q̂_ε = O`（人手の `ε(ν) = 0` は Lean の `ν ∉ T`）。
-人手の範囲 `M_col ≥ 2` では Step 3 の鎖 `nOp_mul_Qproj_of_not_mem_step3` で示す。`M = 0, 1` は `M_col ≥ 2` に反する。 -/
+人手の範囲 `M_col ≥ 2` では Step 3 のスカラーの鎖に `ε(ν) = 0` を代入する。`M = 0, 1` は `M_col ≥ 2` に反する。 -/
 theorem nOp_mul_Qproj_of_not_mem {ν : HatIdx M} {T : Finset (HatIdx M)} (hν : ν ∉ T) :
     F.nOp ν * F.Qproj T = 0 := by
   match M, F, ν, T, hν with
@@ -754,7 +751,7 @@ theorem nOp_mul_Qproj_of_not_mem {ν : HatIdx M} {T : Finset (HatIdx M)} (hν : 
   | 1, F, _, _, _ => exact absurd F.hM (by omega)                        -- `M_col ≥ 2`（`HatFermiSetup.hM`）
   | r + 2, F, ν, T, hν =>
     obtain ⟨j, rfl⟩ := hatIdxOfFin_surjective ν       -- 人手の `ν = finIndexToZZ M j`
-    exact nOp_mul_Qproj_of_not_mem_step3 F j hν
+    rw [nOp_mul_Qproj_scalar_step3 F j T, epsC_of_notMem hν, zero_smul_tensorPow]
 
 /-- **本文 (3)** の `n̂_ν Q̂_ε = Q̂_ε n̂_ν`。
 人手の範囲 `M_col ≥ 2`（`M = r + 2`）では Step 3 の右から掛けた側の鎖 `Qproj_mul_nOp_eq_nOp_mul_Qproj_step3` を右辺から左辺へ使う。
