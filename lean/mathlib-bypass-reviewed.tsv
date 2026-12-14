@@ -7,6 +7,9 @@ Real.sin_sq_le_one	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証�
 Real.sin_pi_sub	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む sin(π−θ)=sin θ。
 Real.sin_add_int_mul_two_pi	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む正弦の 2π 整数周期性であり、実数の積の交換で式の順序を合わせる。
 Real.cos_add_int_mul_two_pi	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む余弦の 2π 整数周期性であり、実数の積の交換で式の順序を合わせる。
+Real.cos_int_mul_two_pi	PREMISE	real_cos_sin_and_pi_used_without_proof	本文の余弦の 2π 整数周期性に θ=0 を入れ、cos 0=1 を使った式である。
+Real.cos_two_pi	PREMISE	real_cos_sin_and_pi_used_without_proof	本文の余弦の 2π 整数周期性に θ=0 と k=1 を入れ、cos 0=1 を使った式である。
+Real.sin_two_pi	PREMISE	real_cos_sin_and_pi_used_without_proof	本文の正弦の 2π 整数周期性に θ=0 と k=1 を入れ、sin 0=0 を使った式である。
 Real.sin_zero	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む sin 0=0。
 Real.cos_zero	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む cos 0=1。
 Real.sin_pi	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む sin π=0。
