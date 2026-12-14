@@ -12,6 +12,7 @@
 本文の節境界が確定したとは扱わない。
 -/
 import Mathlib.RingTheory.RootsOfUnity.Complex
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfNaturalNumberMultipleIsPower
 
 namespace Ising2D
 
@@ -38,11 +39,13 @@ theorem expPhase_add (M : ℕ) (k l : ℤ) :
 /-- `expPhase M (n k) = (expPhase M k)^n`（`n : ℕ`）。 -/
 theorem expPhase_natCast_mul (M : ℕ) (n : ℕ) (k : ℤ) :
     expPhase M ((n : ℤ) * k) = expPhase M k ^ n := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      have h : ((n + 1 : ℕ) : ℤ) * k = (n : ℤ) * k + k := by push_cast; ring
-      rw [h, expPhase_add, ih, pow_succ]
+  unfold expPhase
+  have harg : -(2 * (Real.pi : ℂ) * Complex.I * (((n : ℤ) * k : ℤ) : ℂ)) / (M : ℂ) =
+      (((((n : ℤ) : ℝ) : ℂ)) * (-(2 * (Real.pi : ℂ) * Complex.I * (k : ℂ)) / (M : ℂ))) := by
+    push_cast
+    ring
+  rw [harg]
+  exact complex_exp_of_natural_number_multiple_is_power n _
 
 /-- `expPhase` を `M` 次の原始単位根のべきとして書く。 -/
 theorem expPhase_eq_zpow (M : ℕ) (k : ℤ) :
