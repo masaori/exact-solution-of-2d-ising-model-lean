@@ -16,12 +16,11 @@
 - 人手の有限積（`def_finite_product_of_real_numbers`）は Lean の `∏ j, r j`（`Finset.prod`）で、定義の 2 つの式は
   定義の具体版 `finset_prod_fin_real_eq_finite_product_of_real_numbers`（`DefinitionFiniteProductOverIndexSet.lean`）の二つの式で受ける。
   人手の添字 `1`・`m+1` に当たる Lean の添字が `0 : Fin 1`・`Fin.last (m + 1)` であることは `finIndexToZZ_one_zero_of_positive_reals`・`finIndexToZZ_last_of_positive_reals`。
-- 人手が引く `real_product_of_positives_is_positive` は同じ名前の具体版で読む。mathlib の `Finset.prod_pos` は使わない。
+- 人手の「正の実数どうしの積は正」は `mul_pos` で読む。mathlib の `Finset.prod_pos` は使わない。
 
 必要十分版は `Ising2D/NecSuf/FiniteProductOfPositiveElementsIsPositive.lean`、具体版をその系として導くのは
 `ClaimFiniteProductOfPositiveRealsIsPositiveFromNecSuf.lean`。
 -/
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Data.Real.Basic
@@ -59,7 +58,7 @@ theorem finite_product_of_positive_reals_is_positive :
               simp only [finIndexToZZ, inclusionNNtoZZ_eq_natCast] at hij
               simp only [Fin.val_castSucc]; omega)))
             (Fin.last (m + 1)) (finIndexToZZ_last_of_positive_reals (m + 1))                    -- `def_finite_product_of_real_numbers`
-      _ > 0 := real_product_of_positives_is_positive _ _ hprod hlast  -- `real_product_of_positives_is_positive`
-                                                                              -- （`a → Π_{j=1}^{m} r_j`、`b → r_{m+1}`）
+      _ > 0 := mul_pos hprod hlast  -- 正の実数どうしの積は正
+                                      -- （`a → Π_{j=1}^{m} r_j`、`b → r_{m+1}`）
 
 end Ising2D

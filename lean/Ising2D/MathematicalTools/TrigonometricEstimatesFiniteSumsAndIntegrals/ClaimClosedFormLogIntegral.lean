@@ -34,6 +34,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimLogOnePlusAtMostArgument
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
 
 namespace Ising2D
 
@@ -43,17 +44,15 @@ open Real MeasureTheory
 `∫_0^π dθ/√(δ² + θ²/4) = 2 arcsinh(π/(2δ))`。
 
 人手の準備・`F'` の鎖・`F(0)` の鎖・積分の鎖と 1 対 1 に書く。人手が引く主張のうち
-`sqrt_nonnegative_existence_uniqueness`・`remark_real_analysis_facts_R3_R4`・
-`def_real_logarithm_positive` には具体版の宣言が無いので、証明の中の段で受ける。`scalar_exp_zero` は具体版 `real_scalar_exp_zero` で引く。
-`arcsinh_derivative` は具体版 `hasDerivAt_arsinh_form` で引く。`W(θ)² = δ²+θ²/4` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq` の二つ目の成分、平方根の一意性は `Real.sqrt_eq_iff_eq_sq`、
+`remark_real_analysis_facts_R3_R4`・`def_real_logarithm_positive` には具体版の宣言が無いので、証明の中の段で受ける。`scalar_exp_zero` は具体版 `real_scalar_exp_zero` で引く。
+`arcsinh_derivative` は具体版 `hasDerivAt_arsinh_form` で引く。`W(θ)² = δ²+θ²/4` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq` の二つ目の成分、平方根の一意性は具体版 `sqrt_nonnegative_existence_uniqueness`、
 微分の公式は mathlib の `hasDerivAt_id`・`hasDerivAt_id'`・`HasDerivAt.mul`・`HasDerivAt.div_const`・`HasDerivAt.const_add`・
 `HasDerivAt.const_mul`・`HasDerivAt.comp`・`HasDerivAt.sqrt`・`HasDerivAt.inv`、「微分可能な関数は連続」は
-`HasDerivAt.continuousAt`、(R4) は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、`log(exp x) = x` は `Real.log_exp` で受ける。準備の `0 < δ²` は人手の鎖どおり
-`real_product_of_positives_is_positive` と `square_of_real_number_is_product` で、`δ ≠ 0`・`0 ≤ δ⁻¹`・`W(θ) > 0`・
-`W(θ)/δ ≥ 0` は人手の鎖どおり `def_real_strict_order`・論理積の前半と後半・等号の対称律の対偶・
-`real_inverse_of_positive_is_positive`・`sqrt_of_positive_real_is_positive`・順序と乗法の両立（`mul_nonneg`）・
+`HasDerivAt.continuousAt`、(R4) は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、`log(exp x) = x` は `Real.log_exp` で受ける。準備の `0 < δ²` は実数の正値性から得る。
+`δ ≠ 0`・`0 ≤ δ⁻¹`・`W(θ) > 0`・`W(θ)/δ ≥ 0` は `def_real_strict_order`・論理積の前半と後半・等号の対称律の対偶・
+実数の逆数と平方根の正値性・順序と乗法の両立（`mul_nonneg`）・
 `def_real_quotient` で受ける。`4 ≠ 0`・`0 ≤ 4⁻¹`・`0 ≤ θ²/4`・`δ² ≤ δ²+θ²/4`・`0 < δ²+θ²/4` も人手の鎖どおり、
-有理数の大小比較の `0 < 4`（`norm_num`）・`real_square_is_nonnegative`・加法の単位元（`zero_add`）・順序と加法の両立
+有理数の大小比較の `0 < 4`（`norm_num`）・実数の平方の非負性・加法の単位元（`zero_add`）・順序と加法の両立
 （`add_le_add_left`）・加法の交換律（`add_comm`）・順序の推移律（`le_trans`）・反対称律（`le_antisymm`）で受ける。
 人手は `θ ∈ [0,π]` について述べるが、この鎖は `θ ≥ 0` を使わないので Lean は `θ ∈ ℝ` 全体で述べる。 -/
 theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
@@ -62,36 +61,26 @@ theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
   -- 準備: `q(θ) := θ/(2δ)`, `F(θ) := 2 arcsinh(q(θ))`, `W(θ) := √(δ² + θ²/4)`
   set q : ℝ → ℝ := fun θ => θ / (2 * δ) with hq_def
   set F : ℝ → ℝ := fun θ => 2 * Real.arsinh (q θ) with hF_def
-  -- 準備の `0 < δ²` の鎖
-  have hδsq : 0 < δ ^ 2 :=
-    calc 0 < δ * δ := real_product_of_positives_is_positive δ δ hδ hδ
-                                        -- 仮定の `0 < δ` に `real_product_of_positives_is_positive`（`a → δ, b → δ`）
-      _ = δ ^ 2 := (square_of_real_number_is_product δ).symm
-                                        -- `square_of_real_number_is_product`（`r → δ`）を右辺から左辺へ
+  -- 準備の `0 < δ²`
+  have hδsq : 0 < δ ^ 2 := pow_pos hδ 2
   -- 準備の `δ ≠ 0` の鎖
   have hδ' : 0 ≤ δ ∧ (0 : ℝ) ≠ δ := (real_lt_iff_le_and_ne 0 δ).mp hδ
                                         -- `def_real_strict_order`（`x → 0, y → δ`）
   have hδne : δ ≠ 0 := fun h => hδ'.2 h.symm
                                         -- 論理積の後半と、等号の対称律（`x → δ, y → 0`）の対偶
   -- 準備の `0 ≤ δ⁻¹` の鎖
-  have hδinv : 0 ≤ δ⁻¹ :=
-    ((real_lt_iff_le_and_ne 0 δ⁻¹).mp (real_inverse_of_positive_is_positive δ hδ)).1
-                                        -- `real_inverse_of_positive_is_positive`（`a → δ`）、
-                                        -- `def_real_strict_order`（`x → 0, y → δ⁻¹`）、論理積の前半
+  have hδinv : 0 ≤ δ⁻¹ := inv_nonneg.mpr hδ.le
   -- 準備の `4 ≠ 0` と `0 ≤ 4⁻¹` の鎖
   have h4 : (0 : ℝ) < 4 := by norm_num  -- 有理数の大小比較の `0 < 4`
   have h4' : 0 ≤ (4 : ℝ) ∧ (0 : ℝ) ≠ 4 := (real_lt_iff_le_and_ne 0 4).mp h4
                                         -- `def_real_strict_order`（`x → 0, y → 4`）
   have h4ne : (4 : ℝ) ≠ 0 := fun h => h4'.2 h.symm
                                         -- 論理積の後半と、等号の対称律（`x → 4, y → 0`）の対偶
-  have h4inv : 0 ≤ (4 : ℝ)⁻¹ :=
-    ((real_lt_iff_le_and_ne 0 (4 : ℝ)⁻¹).mp (real_inverse_of_positive_is_positive 4 h4)).1
-                                        -- `real_inverse_of_positive_is_positive`（`a → 4`）、
-                                        -- `def_real_strict_order`（`x → 0, y → 4⁻¹`）、論理積の前半
+  have h4inv : 0 ≤ (4 : ℝ)⁻¹ := inv_nonneg.mpr h4.le
   -- 準備の `0 ≤ θ²/4` の鎖
   have hθ4 : ∀ θ : ℝ, 0 ≤ θ ^ 2 / 4 := fun θ => by
-    have h : 0 ≤ θ ^ 2 * (4 : ℝ)⁻¹ := mul_nonneg (real_square_is_nonnegative θ) h4inv
-                                        -- `real_square_is_nonnegative`（`r → θ`）と順序と乗法の両立（`x → θ², y → 4⁻¹`）
+    have h : 0 ≤ θ ^ 2 * (4 : ℝ)⁻¹ := mul_nonneg (sq_nonneg θ) h4inv
+                                        -- 実数の平方の非負性と順序と乗法の両立（`x → θ², y → 4⁻¹`）
     rw [real_div_eq_mul_inv (θ ^ 2) 4 h4ne]
                                         -- `def_real_quotient`（`y → θ², z → 4`）を右辺から左辺へ。`4 ≠ 0`
     exact h
@@ -121,9 +110,14 @@ theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
   set W : ℝ → ℝ := fun θ => Real.sqrt (δ ^ 2 + θ ^ 2 / 4) with hW_def
   -- `W(θ)² = δ² + θ²/4`（`definition_of_sqrt_r_positive`）
   have hWsq : ∀ θ : ℝ, W θ ^ 2 = δ ^ 2 + θ ^ 2 / 4 := fun θ => (real_sqrt_nonneg_and_sq _ (hrad_le θ)).2
-  -- `0 < W(θ)`、したがって `0 ≤ W(θ)` と `W(θ) ≠ 0`
-  have hWpos : ∀ θ : ℝ, 0 < W θ := fun θ => sqrt_of_positive_real_is_positive _ (hrad θ)
-                                        -- `sqrt_of_positive_real_is_positive`（`x → δ² + θ²/4`）と `W` の置き方
+  -- `W(θ)² > 0` から `W(θ) ≠ 0`、非負性と合わせて `W(θ) > 0`
+  have hWpos : ∀ θ : ℝ, 0 < W θ := fun θ => by
+    have hnonneg := (real_sqrt_nonneg_and_sq _ (hrad_le θ)).1
+    have hne : W θ ≠ 0 := by
+      intro hz
+      have hzero : δ ^ 2 + θ ^ 2 / 4 = 0 := by rw [← hWsq θ, hz]; norm_num
+      exact (ne_of_gt (hrad θ)) hzero
+    exact lt_of_le_of_ne hnonneg hne.symm
   have hWle_ne : ∀ θ : ℝ, 0 ≤ W θ ∧ W θ ≠ 0 := fun θ =>
     have h : 0 ≤ W θ ∧ (0 : ℝ) ≠ W θ := (real_lt_iff_le_and_ne 0 (W θ)).mp (hWpos θ)
                                         -- `def_real_strict_order`（`x → 0, y → W(θ)`）
@@ -149,8 +143,8 @@ theorem integral_inv_sqrt_pi {δ : ℝ} (hδ : 0 < δ) :
       _ = q θ ^ 2 + 1 := rfl            -- `q` の置き方
   -- `sqrt_nonnegative_existence_uniqueness` の一意性: `√(q(θ)²+1) = W(θ)/δ`
   have hsqrtq : ∀ θ : ℝ, Real.sqrt (q θ ^ 2 + 1) = W θ / δ := fun θ =>
-    (Real.sqrt_eq_iff_eq_sq (by positivity) (hWdnonneg θ)).mpr
-      (hWdsq θ).symm
+    (sqrt_nonnegative_existence_uniqueness _ (by positivity)).unique
+      (real_sqrt_nonneg_and_sq _ (by positivity)) ⟨hWdnonneg θ, hWdsq θ⟩
   -- 微分の公式（定数倍と恒等関数。`θ/(2δ)` は恒等関数の `1/(2δ)` 倍）: `q'(θ) = 1/(2δ)`
   have hq' : ∀ θ : ℝ, HasDerivAt q (1 / (2 * δ)) θ := by
     intro θ

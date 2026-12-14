@@ -1,30 +1,4 @@
-/-
-# 複素数の偶数個の有限和は、隣り合う二項の和の有限和に等しい（具体版）
-
-正本: `structured-latex/content/002_linear_space_general.ts`
-（`linear_space_general_000_claim_finite_sum_of_complex_numbers_in_consecutive_pairs`、
-ラベル **`finite_sum_of_complex_numbers_in_consecutive_pairs`**）
-
-## 人手証明との対応
-
-| 人手 | Lean |
-| --- | --- |
-| `n = 0` の 2 行（空の和の式を左辺と右辺へ） | `finite_sum_of_complex_numbers_in_consecutive_pairs` の証明の `hall` の `zero` の節の `calc` の 2 段 |
-| `n = 1` の 3 行（帰納の式 `m → 1`、`Σ_{j=1}^{1} z_j := z_1`、同じ式を右辺から左辺へ） | 同じく `hsucc` の `zero` の節の `calc` の 3 段 |
-| `n → n+1` の 7 行（`ℤ` の分配律、帰納の式 `m → 2n+1`・`m → 2n`、成分ごとの和と ℝ の加法の結合律、帰納法の仮定、`ℤ` の分配律、帰納の式 `m → n`） | 同じく `hsucc` の `succ` の節の `calc` の 7 段 |
-
-- 人手の添字 `j ∈ {1,…,2n}` は Lean の `j : Fin (2 * n)` を写像 `finIndexToZZ` で送った値で、人手の `z_{2k-1}`・`z_{2k}`（`k ∈ {1,…,n}`）は
-  Lean の `k : Fin n` について `z ⟨2k, _⟩`・`z ⟨2k+1, _⟩` である（Lean の添字は 0 始まりで、人手の `k` は `k.val + 1`）。
-- 人手の `n ∈ ℤ_{≥1}` の帰納法は、Lean では `n + 1` 個の組（`Fin (2 * (n + 1))` の上の和）について `n` の帰納法で書く（証明の中の `hsucc`）。
-- 主張の型には `Fin` の元の構成（`Fin.mk`・`Fin.castSucc`・`Fin.last`）と `ℤ` の数字 `2` を出さない（本文が定めていない記号なので）。
-  人手の `z_{2k-1}`・`z_{2k}` は、像の添字の条件で定まる `p k`・`q k` として述べ、証明の中で `⟨2k, _⟩`・`⟨2k+1, _⟩` へ移す（`hpk`・`hqk`）。
-- `def_finite_sum_of_complex_numbers` の三つの式は、`finset_sum_fin_complex_eq_finite_sum_of_complex_numbers` の三つの式から引く
-  （帰納の式は、`Fin (m + 1)` の最後の元 `Fin.last m` と、`Fin m` の元 `i` を値を変えずに送った `Fin.castSucc i` で当てる。証明の中の `hstep`）。
-- 人手の `ℤ` の分配律の行（`2(n+1) = 2n + 2` など）は、Lean では添字の型と値の等号が定義として成り立つので `rfl` である。
-
-必要十分版は置かない。和の結合律と、左から足す和の帰納の式だけを使う添字の付け替えで、取り払える構造が無い
-（人手の主張そのものが添字の並びについての主張である）。
--/
+/- 参照用。複素数の偶数個の有限和を隣接二項ずつにまとめる補題は現行本文の証明経路で使われない。 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 
 namespace Ising2D

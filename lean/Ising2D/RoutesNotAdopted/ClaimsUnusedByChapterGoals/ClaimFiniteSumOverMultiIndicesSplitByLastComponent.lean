@@ -1,40 +1,6 @@
-/-
-# 多重添字の集合の上の有限和を、最後の成分で分ける（具体版）
-
-正本: `structured-latex/content/002_linear_space_general.ts`
-（`linear_space_general_000_claim_finite_sum_over_multi_indices_split_by_last_component`、
-ラベル **`finite_sum_over_multi_indices_split_by_last_component`**）
-
-## 人手証明との対応
-
-| 人手 | Lean |
-| --- | --- |
-| 準備 `ν(K,t) = 2(ν(K) − 1) + t` の 6 行 | 証明の中の `kronecker_numbering_snoc` の `calc` の 6 段 |
-| 準備 `ν^{-1}(2(k−1)+t) = (ν^{-1}(k),t)` の `ν((ν^{-1}(k),t)) = 2(k−1)+t` の 2 行 | 証明の `σ₂` の定義と `hσ₂`（`kronecker_numbering_snoc` と `hσ`） |
-| 同じく「`ν(I) = 2(k−1)+t` を満たす `I` はただ一つ」 | 一致の補題 `finset_sum_conf_complex_eq_finite_sum_over_multi_indices` の中の `ν` の単射性（`σ₂` 自体は一意性を使わない） |
-| 本体 1 行目の `𝓘_{M+1}` の `ν` の値域（`def_kronecker` の `ν` が `{1,…,2^{M+1}}` へ写ること） | `hord₂`。人手は `def_kronecker` の Step 2 を引くだけだが、Lean は値域を `Fin.snoc_init_self` による分解と準備から示し直す（人手に無い段） |
-| 本体の 9 行 | `finite_sum_over_multi_indices_split_by_last_component` の `calc` の 9 段 |
-
-- 主張の型には `Fin.snoc` と `ℤ` の数字 `2` を出さない（本文が定めていない記号なので）。人手の `a(K,t)` を `b K t` とし、
-  「`I` の成分が `(K,t)` のとおりなら `a(I) = b K t`」を成分の添字の像で述べた仮定 `hab` を置く。証明の中で `(K,t)` を `Fin.snoc K t` に取る（`hsnoc`）。
-- 人手の `M ∈ ℤ_{≥1}` は Lean の `M + 1` で、人手の `𝓘_M`・`𝓘_{M+1}` は Lean の `Conf (M + 1)`・`Conf (M + 2)` である。
-  人手の `(K,t)`（`K ∈ 𝓘_M`、`t ∈ {1,2}`）は Lean の `Fin.snoc K t` で、人手の `t` は Lean の `t : Fin 2` を写像 `finIndexToZZ 2` で送った値である。
-- 人手の `ν^{-1}`（`def_inverse_of_kronecker_numbering`）は Lean では `exists_inverse_of_kronecker_numbering` が与える
-  `σ : Fin n → Conf (M + 1)`（`ν(σ(k)) = finIndexToZZ n k`）である。`𝓘_{M+1}` の `ν^{-1}` は、人手の準備が
-  「`(ν^{-1}(k),t)` の `ν` の値は `2(k−1)+t` だから、それが `ν^{-1}(2(k−1)+t)` である」と決めるとおり、
-  Lean では `σ₂(2k+t) := Fin.snoc (σ k) t`（0 始まりの添字）と置き、`ν(σ₂(j)) = finIndexToZZ (2n) j`（`hσ₂`）を準備の式から示す。
-  `def_finite_sum_of_complex_numbers_over_multi_indices` の一致の補題は、`ν(σ(k)) = k` を満たす任意の `σ` について述べてあるので、
-  この `σ₂` に当てられる（`ν` は単射なので、`ν(σ(k)) = k` を満たす `σ` は一つしかない）。
-- 人手の `2^{M+1} = 2·2^M` の行は、Lean では `𝓘_{M+1}` の添字の個数を初めから `2 * n` と置くので、定義として成り立つ（`rfl`）。
-  人手の `2k − 1 = 2(k−1)+1`・`2k = 2(k−1)+2` の行も、Lean の添字 `⟨2k, _⟩`・`⟨2k+1, _⟩` では同じく `rfl` である。
-- 準備の `ν(K,t)` の鎖のうち、「和の最後の項を分ける」段は `Fin.sum_univ_castSucc`、「共通の因子 2 をくくり出す」段は `Finset.mul_sum` で読む。
-  本文は `ℤ` の有限和を定めるブロックを持たず、`def_kronecker` の証明も `ν` の和を名前で扱うので、その書き方に合わせた
-  （`ℤ` の有限和の定義と、その最後の項の分割・定数倍の主張を本文に立てることは状態台帳の行「有限和と有限集合の記号」の残り）。
-
-必要十分版は置かない。`ν` による添字の付け替えという具体的な主張であり、取り払える構造が無い。
--/
+/- 参照用。多重添字の有限和を最後の成分で分ける補題は現行本文の証明経路で使われない。 -/
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionFiniteSumOverMultiIndices
-import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimFiniteSumOfComplexNumbersInConsecutivePairs
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimFiniteSumOfComplexNumbersInConsecutivePairs
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
 import Mathlib.Data.Fin.Tuple.Basic
 

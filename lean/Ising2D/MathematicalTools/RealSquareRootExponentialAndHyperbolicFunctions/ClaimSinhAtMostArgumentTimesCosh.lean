@@ -5,8 +5,7 @@
 - `critical_claim_sinh_at_most_argument_times_cosh`（ラベル `sinh_at_most_argument_times_cosh`）
 
 人手の `t = 0` の場合と、`t > 0` の準備と 7 行の鎖に 1 対 1 に書く。
-- 準備の「`sinh_at_least_argument` の証明と同じく `cosh` は連続」は、その証明の準備の宣言
-  `cosh_continuous_by_derivative_formulas`（`ClaimSinhAtLeastArgument.lean`）で引く。
+- 準備の `cosh` の連続性は、本文のとおり `cosh_derivative` の微分可能性から得る。
 - `sinh_zero` は具体版 `real_sinh_zero`、`sinh_derivative` は具体版 `sinh_derivative`、`cosh_monotone_on_nonnegative` は
   具体版 `cosh_monotone_on_nonnegative`、`real_zero_times_is_zero`・`real_minus_zero_is_self` はそれぞれの具体版で引く。
 - (R4) は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、(R3) の単調性は `intervalIntegral.integral_mono_on` である。
@@ -14,9 +13,12 @@
 必要十分版は `Ising2D/NecSuf/HyperbolicBounds.lean` の `NecSuf.sinh_le_mul_cosh` にあり、同じ主張をその特殊化として
 得ることは `ClaimCoshAdditionAndHalfAngleFromNecSuf.lean` の `sinh_le_mul_cosh_of_nonneg_of_necSuf` が述べる。
 -/
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhZero
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhAtLeastArgument
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhCoshDerivative
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshMonotoneOnNonnegative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
 
 namespace Ising2D
 
@@ -26,8 +28,9 @@ theorem sinh_at_most_argument_times_cosh {t : ℝ} (ht : 0 ≤ t) :
   rcases ht.eq_or_lt with h0 | hpos
   · -- `t = 0`: `sinh_zero` より `sinh t = 0 = t cosh t`
     rw [← h0, real_sinh_zero, real_zero_times_is_zero]
-  · -- `t > 0`。準備: `sinh_at_least_argument` の証明と同じく `cosh` は連続
-    have hcont : Continuous Real.cosh := cosh_continuous_by_derivative_formulas
+  · -- `t > 0`。`cosh_derivative` より微分可能なので `cosh` は連続
+    have hcont : Continuous Real.cosh :=
+      continuous_iff_continuousAt.mpr (fun u => (cosh_derivative u).continuousAt)
     calc Real.sinh t
         = Real.sinh t - 0 := (real_minus_zero_is_self (Real.sinh t)).symm
                                   -- `real_minus_zero_is_self`（`a → sinh t`）を右辺から左辺へ
