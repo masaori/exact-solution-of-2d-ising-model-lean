@@ -33,15 +33,14 @@
 - 準備の `XX = XX`（等号の反射律）は `rfl`。
 - 主張の 2 行目の `def_V1_plus_square_root` は、Lean の定義の係数 `(1/2 : ℂ) * √-1 * K_1` を人手の読み
   `i/2 = i·2_ℂ^{-1}`（`def_complex_quotient`、`z→i, w→2_ℂ`）へ直す
-  `V1plusHalf_coeff_eq` を通す（Lean の `(1 / 2 : ℂ)` を `((1/2 : ℝ) : ℂ)` と読み、`real_inclusion_of_one_half_is_inverse_of_two`
-  と積の可換律で `i·2_ℂ^{-1}` にする）。定義の係数を人手の形に替えるのは状態台帳の別の件である。
+  `V1plusHalf_coeff_eq` を通す。複素数の商 `1/2 = 2⁻¹` と積の可換律で `i·2_ℂ^{-1}` にする。
 - `theorem_exp_product` はその具体版 `matrix_exp_product` を引く。
 - `def_finite_sum_of_complex_numbers` の `m = 1` と `m + 1 = 2` の段は、Lean の `Fin 2` の上の和が本文の一項の式と帰納の式を満たす補題
   `finset_sum_fin_complex_eq_finite_sum_of_complex_numbers` で出す（人手の添字 `1, 2` は Lean の `0, 1`）。
   `def_finite_sum_of_matrices` の `r = 1` と `r + 1 = 2` の段は `Fin.sum_univ_castSucc`・`Fin.sum_univ_one` で出す。`finite_sum_of_scalar_multiples_of_one_matrix`（`r → 2`）は
   `Mat(2^M, ℂ)` の場合の具体版 `finite_sum_smul_one_tensorPow`（人手の `r` は Lean の `r + 1`）。
 - `ℂ` の体の公理（`complex_numbers_form_a_field`）は取り出し補題 `complex_numbers_form_a_field_mul_add`・`_mul_one`・`_mul_comm`・`_mul_assoc`・`_one_mul`。
-  `2_ℂ ∈ ℂ^×` の逆元の性質 `2_ℂ^{-1}2_ℂ = 1_ℂ`（`multiplicative_group_of_cc`）は `def_complex_inverse` の具体版 `complex_inv_mul_cancel`、`2_ℂ ≠ 0_ℂ` は `real_inclusion_two_ne_zero`。
+  `2_ℂ ∈ ℂ^×` の逆元の性質 `2_ℂ^{-1}2_ℂ = 1_ℂ`（`multiplicative_group_of_cc`）は具体版 `multiplicative_group_of_cc_chain_inv_eq` と `multiplicative_group_of_cc_chain_inverse`、`2_ℂ ≠ 0_ℂ` は `real_inclusion_two_ne_zero`。
 - 人手の主張の前置き `M_col ≥ 2` は証明で使わないので、Lean の主張は `M` に条件を付けない。
 
 必要十分版は置かない。平方根性の核「可換な `X, X` について `exp X exp X = exp(X+X)`」は
@@ -53,6 +52,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionOfOneHalfIsInverseOfTwo
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionFiniteSumOverIndexSet
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 
@@ -62,8 +62,7 @@ variable {M : ℕ}
 
 /-- **人手本文 `def_V1_plus_square_root`**: `(V_1^{(+)})^{1/2} := exp((i/2) K_1 H_1^{(+)})`。
 人手は `i/2` を `def_complex_quotient` の商 `i·2_ℂ^{-1}`（`z→i, w→2_ℂ`）と読み、`(i/2)K_1H_1^{(+)}` を `ℂ` の元 `(i/2)(K_1)_ℂ` によるスカラー倍と読む。
-Lean は係数を `(1 / 2 : ℂ) * Complex.I * K1` と書き、`K1 : ℂ` なので包含は書かない。Lean の `(1 / 2 : ℂ)` は人手の
-`(1/2)_ℂ = 2_ℂ^{-1}`（`real_inclusion_of_one_half_is_inverse_of_two`）に当たり、並びは `((1/2)_ℂ i)K_1` で人手と交換律の分だけ違う。 -/
+Lean は係数を `(1 / 2 : ℂ) * Complex.I * K1` と書き、`K1 : ℂ` なので包含は書かない。複素数の商 `1/2 = 2⁻¹` を使い、積の順を交換する。 -/
 noncomputable def V1plusHalf (M : ℕ) (K1 : ℂ) : TensorPow M :=
   matExp (((1 / 2 : ℂ) * Complex.I * K1) • H1plus M)
 
@@ -89,21 +88,22 @@ theorem c_add_c_eq_I_mul (κ c : ℂ) (hc : c = (Complex.I * ((2 : ℝ) : ℂ)�
     _ = Complex.I * ((((2 : ℝ) : ℂ)⁻¹ * ((2 : ℝ) : ℂ)) * κ) := by
         rw [complex_numbers_form_a_field_mul_assoc]     -- 積の結合律
     _ = Complex.I * (1 * κ) := by
-        rw [complex_inv_mul_cancel _ real_inclusion_two_ne_zero] -- `2_ℂ^{-1}` は `2_ℂ ∈ ℂ^×` の逆元（`multiplicative_group_of_cc`）
+        have htwo : (((2 : ℝ) : ℂ))⁻¹ * ((2 : ℝ) : ℂ) = 1 := by
+          have hn : (⟨2, 0⟩ : ℂ) ≠ 0 := by
+            simpa only [complex_ofReal_eq_mk] using real_inclusion_two_ne_zero
+          change (⟨2, 0⟩ : ℂ)⁻¹ * (⟨2, 0⟩ : ℂ) = 1
+          rw [multiplicative_group_of_cc_chain_inv_eq 2 0 hn]
+          exact (multiplicative_group_of_cc_chain_inverse 2 0 hn).2.1
+        rw [htwo]                                       -- `multiplicative_group_of_cc` の逆元の式を `2_ℂ` に適用
     _ = Complex.I * κ := by
         rw [complex_numbers_form_a_field_one_mul]       -- `1_ℂ` は積の単位元
 
-/-- `def_V1_plus_square_root` の `i/2` の読み `i·2_ℂ^{-1}`: Lean の定義の係数 `(1/2 : ℂ) * √-1` を人手の `i·2_ℂ^{-1}` へ直す。
-Lean の `(1 / 2 : ℂ)` を `((1/2 : ℝ) : ℂ)` と読み（包含が商・`1`・`2` を保つ mathlib の `Complex.ofReal_div`・`Complex.ofReal_one` と、`2_ℂ := (2_ℝ)_ℂ` の `complex_two_eq_ofReal_two`）、
-`real_inclusion_of_one_half_is_inverse_of_two` と積の可換律を引く。 -/
+/-- `def_V1_plus_square_root` の `i/2` の読み `i·2_ℂ^{-1}`: 複素数の商 `1/2 = 2⁻¹` と積の可換律で係数を並べ替える。 -/
 theorem V1plusHalf_coeff_eq (K1 : ℂ) :
     (1 / 2 : ℂ) * Complex.I * K1 = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * K1 :=
   calc (1 / 2 : ℂ) * Complex.I * K1
-      = ((1 / 2 : ℝ) : ℂ) * Complex.I * K1 := by
-        rw [Complex.ofReal_div, Complex.ofReal_one, ← complex_two_eq_ofReal_two]
-                                                        -- Lean の `(1/2 : ℂ)` を `(1/2)_ℂ` と読む
-    _ = ((2 : ℝ) : ℂ)⁻¹ * Complex.I * K1 := by
-        rw [real_inclusion_half_eq_inv_two]             -- `real_inclusion_of_one_half_is_inverse_of_two`
+      = ((2 : ℝ) : ℂ)⁻¹ * Complex.I * K1 := by
+        norm_num [one_div]                              -- `def_complex_quotient` の商 `1/2 = 2⁻¹`
     _ = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * K1 := by
         rw [mul_comm ((2 : ℝ) : ℂ)⁻¹ Complex.I]         -- 積の可換律
 
