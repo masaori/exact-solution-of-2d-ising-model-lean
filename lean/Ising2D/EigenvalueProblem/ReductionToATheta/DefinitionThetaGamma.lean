@@ -73,6 +73,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 
 namespace Ising2D
 
@@ -145,14 +146,19 @@ theorem gamma2_neg :
         rw [real_inclusion_sin_neg]               -- 4 行目: `sin_of_negated_real`
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) - (-(Complex.I * (Real.sin θ : ℂ))) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
-        rw [mul_neg]                              -- 5 行目: ℂ で `x(-y) = -(xy)`（`x → i`, `y → sin θ`）
+        simpa only [Complex.ofReal_neg] using
+          congrArg (fun z : ℂ =>
+            Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
+              ((K.c1 : ℂ) * (Real.cos θ : ℂ) - z - (K.s1 : ℂ) * (K.c2 : ℂ)))
+            (I_mul_real_neg_eq_neg_I_mul (Real.sin θ))
+                                                   -- 5 行目: `i_times_negated_real_is_negation_of_i_times`（`θ → sin θ`）
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
         rw [sub_neg_eq_add]                       -- 6 行目: ℂ で `a - (-b) = a + b`（`a → c_1cos θ`, `b → i sin θ`）
 
 /-- 人手 `def_gamma1_gamma2_of_theta` の `A(θ)_{2,1}` の 5 行の鎖。`def_A_theta` の定義に書いた読みのとおり、先頭の `-i` は
 `multiply_by_minus_one` の `-i`、積は左から括る（Lean の `-Complex.I * e * s * P` は `(((-I) * e) * s) * P` と読まれる）。
-人手の `(-x)y = -(xy)`（ℂ は体）は具体版が Lean に無く、mathlib の `neg_mul` で 1 回ずつ受ける。 -/
+人手の `(-x)y = -(xy)` は具体版 `neg_mul_eq_neg_mul_complex` を各段で引く。 -/
 theorem AMat_two_one_eq_neg_gamma2_neg : AMat K θ 1 0 = -gamma2 K (-θ) :=
   calc AMat K θ 1 0
       = (-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
@@ -163,10 +169,10 @@ theorem AMat_two_one_eq_neg_gamma2_neg : AMat K θ 1 0 = -gamma2 K (-θ) :=
         rw [neg_I_mul_eq_neg_of_I_mul]            -- 2 行目: `negative_i_times_complex_is_negation_of_i_times`（`z → exp(-iθ)`）
     _ = (-(Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ))) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
-        rw [neg_mul]                              -- 3 行目: ℂ で `(-x)y = -(xy)`（`x → i exp(-iθ)`, `y → s_2^*`）
+        rw [neg_mul_eq_neg_mul_complex]                              -- 3 行目: ℂ で `(-x)y = -(xy)`（`x → i exp(-iθ)`, `y → s_2^*`）
     _ = -(Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ))) := by
-        rw [neg_mul]                              -- 4 行目: ℂ で `(-x)y = -(xy)`（`x → (i exp(-iθ))s_2^*`, `y → P`）
+        rw [neg_mul_eq_neg_mul_complex]                              -- 4 行目: ℂ で `(-x)y = -(xy)`（`x → (i exp(-iθ))s_2^*`, `y → P`）
     _ = -gamma2 K (-θ) := by
         rw [gamma2_neg]                           -- 5 行目: 上の `γ_2(-θ)` の鎖を右辺から左辺へ
 
@@ -312,7 +318,7 @@ theorem conj_exp_I_mul_real (θ : ℝ) :
     _ = ((Real.cos θ : ℝ) : ℂ) + (-Complex.I) * ((Real.sin θ : ℝ) : ℂ) := by
         rw [conj_I_eq_neg_I]                      -- 5 行目: 上の `\bar i = -i`
     _ = ((Real.cos θ : ℝ) : ℂ) + -(Complex.I * ((Real.sin θ : ℝ) : ℂ)) := by
-        rw [neg_mul]                              -- 6 行目: ℂ で `(-x)y = -(xy)`（`x → i`, `y → sin θ`）
+        rw [neg_mul_eq_neg_mul_complex]                              -- 6 行目: ℂ で `(-x)y = -(xy)`（`x → i`, `y → sin θ`）
     _ = ((Real.cos θ : ℝ) : ℂ) - Complex.I * ((Real.sin θ : ℝ) : ℂ) := by
         rw [← sub_eq_add_neg]                     -- 7 行目: `def_complex_difference` を右辺から左辺へ
     _ = Complex.exp (-(Complex.I * (θ : ℂ))) :=
@@ -379,21 +385,21 @@ theorem conj_gamma2_eq_neg_gamma2_neg :
         rw [conj_I_eq_neg_I]                      -- 12 行目: 上の `\bar i = -i`
     _ = (-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) - (-(Complex.I * (Real.sin θ : ℂ))) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
-        rw [neg_mul Complex.I (Real.sin θ : ℂ)]   -- 13 行目: ℂ で `(-x)y = -(xy)`（`x → i`, `y → sin θ`）
+        rw [neg_mul_eq_neg_mul_complex Complex.I (Real.sin θ : ℂ)]   -- 13 行目: ℂ で `(-x)y = -(xy)`（`x → i`, `y → sin θ`）
     _ = (-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
         rw [sub_neg_eq_add]                       -- 14 行目: ℂ で `a - (-b) = a + b`（`a → c_1cos θ`, `b → i sin θ`）
     _ = (-(Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))))) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
-        rw [neg_mul Complex.I (Complex.exp (-(Complex.I * (θ : ℂ))))]
+        rw [neg_mul_eq_neg_mul_complex Complex.I (Complex.exp (-(Complex.I * (θ : ℂ))))]
                                                   -- 15 行目: ℂ で `(-x)y = -(xy)`（`x → i`, `y → exp(-iθ)`）
     _ = (-(Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ))) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
-        rw [neg_mul (Complex.I * Complex.exp (-(Complex.I * (θ : ℂ)))) (K.s2star : ℂ)]
+        rw [neg_mul_eq_neg_mul_complex (Complex.I * Complex.exp (-(Complex.I * (θ : ℂ)))) (K.s2star : ℂ)]
                                                   -- 16 行目: ℂ で `(-x)y = -(xy)`（`x → i exp(-iθ)`, `y → s_2^*`）
     _ = -(Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ))) := by
-        rw [neg_mul]                              -- 17 行目: ℂ で `(-x)y = -(xy)`（`x → i exp(-iθ) s_2^*`）
+        rw [neg_mul_eq_neg_mul_complex]                              -- 17 行目: ℂ で `(-x)y = -(xy)`（`x → i exp(-iθ) s_2^*`）
     _ = -gamma2 K (-θ) := by
         rw [gamma2_neg]                           -- 18 行目: 上の `γ_2(-θ)` の表示（「第三に」）
 
@@ -409,7 +415,7 @@ theorem gamma2_neg_eq_neg_conj :
 
 /-! ## `γ_2` の周期性
 
-人手 `periodicity_of_check_fermi` の (1) の `γ_2` 側。後段（`DefinitionCheckFermi.lean` の (2)、
+人手 `periodicity_of_check_fermi` の (1) の `γ_2` 側。後段（`DefinitionCheckFermi.lean` の (2)・(3)、
 整数運動量の経路の `δ^M_{μ+ν,0}` の場面）で使う。 -/
 
 /-- 人手 `periodicity_of_check_fermi` が前提とする全実数上の `cos` の `2π` 周期性

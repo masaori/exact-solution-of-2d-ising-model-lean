@@ -2498,9 +2498,9 @@ A(\theta)_{2,1}
 &= \Bigl(\bigl(-(i\exp(-i\theta))\bigr)s_2^*\Bigr)P
    &&\bigl(\because \blkref{negative_i_times_complex_is_negation_of_i_times}\ (z \to \exp(-i\theta))\bigr) \\
 &= \Bigl(-\bigl((i\exp(-i\theta))s_2^*\bigr)\Bigr)P
-   &&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to i\exp(-i\theta),\ y \to s_2^*\bigr) \\
+   &&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\text{の}\ x \to i\exp(-i\theta),\ y \to s_2^*\bigr) \\
 &= -\Bigl(\bigl((i\exp(-i\theta))s_2^*\bigr)P\Bigr)
-   &&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to (i\exp(-i\theta))s_2^*,\ y \to P\bigr) \\
+   &&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\text{の}\ x \to (i\exp(-i\theta))s_2^*,\ y \to P\bigr) \\
 &= -\gamma_2(-\theta)
    &&(\because \text{上の } \gamma_2(-\theta) \text{ の鎖を右辺から左辺へ})
 \end{aligned}`,
@@ -3300,7 +3300,7 @@ s_1c_2
 &= \cos\theta + (-i)\sin\theta
 &&(\because\ \text{上の}\ \bar i = -i)\\
 &= \cos\theta + \bigl(-(i\sin\theta)\bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to i,\ y \to \sin\theta\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\text{の}\ x \to i,\ y \to \sin\theta\bigr)\\
 &= \cos\theta - i\sin\theta
 &&(\because\ \blkref{def_complex_difference}\ \text{を右辺から左辺へ})\\
 &= \exp(-i\theta)
@@ -3360,15 +3360,15 @@ s_1c_2
 &= (-i)\,\exp(-i\theta)\,s_2^*\bigl(c_1\cos\theta - (-i)\sin\theta - s_1c_2\bigr)
 &&(\because\ \text{上の}\ \bar i = -i)\\
 &= (-i)\,\exp(-i\theta)\,s_2^*\bigl(c_1\cos\theta - \bigl(-(i\sin\theta)\bigr) - s_1c_2\bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to i,\ y \to \sin\theta\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\text{の}\ x \to i,\ y \to \sin\theta\bigr)\\
 &= (-i)\,\exp(-i\theta)\,s_2^*\bigl(c_1\cos\theta + i\sin\theta - s_1c_2\bigr)
 &&\bigl(\because\ \mathbb{C}\ \text{で}\ a - (-b) = a + b\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ a \to c_1\cos\theta,\ b \to i\sin\theta\bigr)\\
 &= \bigl(-(i\,\exp(-i\theta))\bigr)\,s_2^*\bigl(c_1\cos\theta + i\sin\theta - s_1c_2\bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to i,\ y \to \exp(-i\theta)\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\text{の}\ x \to i,\ y \to \exp(-i\theta)\bigr)\\
 &= \bigl(-(i\,\exp(-i\theta)\,s_2^*)\bigr)\bigl(c_1\cos\theta + i\sin\theta - s_1c_2\bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to i\,\exp(-i\theta),\ y \to s_2^*\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\text{の}\ x \to i\,\exp(-i\theta),\ y \to s_2^*\bigr)\\
 &= -\Bigl(i\,\exp(-i\theta)\,s_2^*\bigl(c_1\cos\theta + i\sin\theta - s_1c_2\bigr)\Bigr)
-&&\bigl(\because\ \mathbb{C}\ \text{で}\ (-x)y = -(xy)\ \text{（}\mathbb{C}\ \text{は体 }\blkref{complex_numbers_form_a_field}\text{）}\text{の}\ x \to i\,\exp(-i\theta)\,s_2^*,\ y \to c_1\cos\theta + i\sin\theta - s_1c_2\bigr)\\
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\text{の}\ x \to i\,\exp(-i\theta)\,s_2^*,\ y \to c_1\cos\theta + i\sin\theta - s_1c_2\bigr)\\
 &= -\gamma_2(-\theta)
 &&(\because\ \text{上の}\ \gamma_2(-\theta)\ \text{の表示})
 \end{aligned}`),
