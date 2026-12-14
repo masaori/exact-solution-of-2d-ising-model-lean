@@ -33,6 +33,12 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealStrictOrder
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerUnconditional
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhIsOdd
 
 namespace Ising2D
 
@@ -142,7 +148,7 @@ theorem hasDerivAt_Gfirst_pos {κ : ℝ} (hκ : 0 < κ) : HasDerivAt Gfirst (Gse
 /-- **人手証明 Step 1 の帰結**: `|G'(κ)| ≤ 1/2`（`0 < κ`。人手の Step 1 は Step 0 で `κ > 0` に帰着した後の段）。
 `κ < 0` へは Step 0 の `|G'(−κ)| = |G'(κ)|`（`abs_Gfirst_neg`）で広げる（`abs_Gfirst_le`）。 -/
 theorem abs_Gfirst_le_pos {κ : ℝ} (hκ : 0 < κ) : |Gfirst κ| ≤ 1 / 2 := by
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hpi : (0:ℝ) < Real.pi := pi_is_positive
   have hbound : ‖∫ θ in (0:ℝ)..(2 * Real.pi), dgammaK θ κ‖ ≤ 1 * |2 * Real.pi - 0| := by
     refine intervalIntegral.norm_integral_le_of_norm_le_const ?_
     intro t _
@@ -162,8 +168,8 @@ theorem abs_Gfirst_le_pos {κ : ℝ} (hκ : 0 < κ) : |Gfirst κ| ≤ 1 / 2 := b
                                         -- `real_zero_less_than_one` と `real_product_of_positives_is_positive`（`a → 1, b → (4π)^{-1}`）
     rwa [← real_div_eq_mul_inv 1 _ h4pine] at h
                                         -- `def_real_quotient`（`y → 1, z → 4π`）を右辺から左辺へ
-  rw [Gfirst, abs_mul, abs_of_nonneg h1div4pi.le]
-  rw [abs_of_nonneg (by linarith [Real.pi_pos] : (0:ℝ) ≤ 2 * Real.pi - 0)] at hbound
+  rw [Gfirst, real_abs_of_product, abs_of_nonneg h1div4pi.le]
+  rw [abs_of_nonneg (by linarith [pi_is_positive] : (0:ℝ) ≤ 2 * Real.pi - 0)] at hbound
   rw [div_mul_eq_mul_div, div_le_div_iff₀ h4pi (by norm_num)]
   nlinarith [hbound, hpi]
 
@@ -309,7 +315,7 @@ theorem inv_sqrt_diff_S_Q {θ κ : ℝ} (hκ : κ ≠ 0) :
 /-- **人手証明 Step 4**: `|J - I| ≤ π cosh(κ/2)/2`。 -/
 theorem abs_Jint_sub_Iint {κ : ℝ} (hκ : κ ≠ 0) :
     0 ≤ Iint κ - Jint κ ∧ Iint κ - Jint κ ≤ Real.pi * Real.cosh (κ / 2) / 2 := by
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hpi : (0:ℝ) < Real.pi := pi_is_positive
   have hiI : IntervalIntegrable (fun θ : ℝ => (Real.sqrt (Sfun θ κ))⁻¹) volume 0 Real.pi :=
     (continuous_Iintegrand hκ).intervalIntegrable _ _
   have hiJ : IntervalIntegrable (fun θ : ℝ => (Real.sqrt (Qfun θ κ))⁻¹) volume 0 Real.pi :=
@@ -382,7 +388,7 @@ theorem Tint_le {κ : ℝ} (hκ : 0 < κ) :
   have hκ0 : κ ≠ 0 := ne_of_gt hκ
   have hδ : 0 < Real.sinh (κ / 2) := real_sinh_pos_of_pos (by linarith)
   have hc0 : 0 < c0 := c0_pos
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hpi : (0:ℝ) < Real.pi := pi_is_positive
   have hiT : IntervalIntegrable (fun θ : ℝ =>
       Real.sinh κ ^ 2 * (1 + 2 * Sfun θ κ) / (8 * Qfun θ κ * Real.sqrt (Qfun θ κ)))
       volume 0 Real.pi := (continuous_Tintegrand hκ0).intervalIntegrable _ _
@@ -470,7 +476,7 @@ open Real MeasureTheory intervalIntegral
 
 theorem two_pi_mul_Gsecond {κ : ℝ} (hκ : κ ≠ 0) :
     2 * Real.pi * Gsecond κ = Real.cosh κ / 2 * Jint κ - Tint κ := by
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hpi : (0:ℝ) < Real.pi := pi_is_positive
   rw [Gsecond, integral_fold hκ, integral_d2gammaK_eq hκ]
   field_simp
   ring
@@ -486,7 +492,7 @@ set_option maxHeartbeats 1000000 in
 `cosh_monotone_on_nonnegative` で引く。 -/
 theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
     |Real.cosh κ * Real.log (Real.pi / Real.sinh (κ / 2)) - Real.log (1 / κ)| ≤ 2.201 := by
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hpi : (0:ℝ) < Real.pi := pi_is_positive
   have hpil : (3.141592:ℝ) < Real.pi := Real.pi_gt_d6
   have hpiu : Real.pi < 3.141593 := Real.pi_lt_d6
   -- 対数の単調性（`real_log_strictly_increasing`。等号のときは両辺が等しい）
@@ -510,7 +516,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
   have hcosh14' : Real.cosh (1/4) ≤ 1.03142 := by
     rw [Real.cosh_eq, Real.exp_neg]
     have : (Real.exp (1/4))⁻¹ ≤ 0.778806 := by
-      rw [inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
+      rw [inv_le_comm₀ (real_exp_positive _) (by norm_num)]
       exact le_trans (show (0.778806:ℝ)⁻¹ ≤ 1.2840169 by norm_num) hE14l
     linarith
   have hcosh14 : Real.cosh (1/4) ≤ 1.0315 := by linarith
@@ -530,7 +536,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
       linarith
     rw [Real.cosh_eq, Real.exp_neg]
     have : (Real.exp (1/2))⁻¹ ≤ 0.6065314 := by
-      rw [inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
+      rw [inv_le_comm₀ (real_exp_positive _) (by norm_num)]
       exact le_trans (show (0.6065314:ℝ)⁻¹ ≤ 1.6487196 by norm_num) hE12l
     linarith
   have hlog2u : Real.log 2 ≤ 0.6932 := by have := Real.log_two_lt_d9; linarith
@@ -541,7 +547,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
       norm_num [Finset.sum_range_succ, Nat.factorial] at h
       linarith
     have h2 : Real.exp 1.8380 = Real.exp 0.919 * Real.exp 0.919 := by
-      rw [← Real.exp_add]; norm_num
+      rw [real_scalar_exp_product]; norm_num
     have : 2 * Real.pi ≤ Real.exp 1.8380 := by rw [h2]; nlinarith
     calc Real.log (2 * Real.pi) ≤ Real.log (Real.exp 1.8380) := hlogle _ _ (by positivity) this
       _ = 1.8380 := Real.log_exp _
@@ -681,8 +687,8 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
   have hterm2 : |Real.cosh κ * (Real.log (2 * Real.pi) + ρ)| ≤ 2.108 :=
     calc |Real.cosh κ * (Real.log (2 * Real.pi) + ρ)|
         ≤ Real.cosh κ * (|Real.log (2 * Real.pi)| + |ρ|) := by
-          rw [abs_mul, abs_of_pos hcoshκpos]
-          exact mul_le_mul_of_nonneg_left (abs_add_le _ _) hcoshκpos.le
+          rw [real_abs_of_product, abs_of_pos hcoshκpos]
+          exact mul_le_mul_of_nonneg_left (real_abs_triangle_inequality _ _) hcoshκpos.le
       _ ≤ 1.1277 * (1.8380 + 0.0310) := by
           rw [abs_of_nonneg hlog2pi_nn]
           apply mul_le_mul (by linarith) (by linarith) (by positivity) (by norm_num)
@@ -691,7 +697,7 @@ theorem step6_bound {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
       = |(Real.cosh κ - 1) * Real.log (1 / κ) + Real.cosh κ * (Real.log (2 * Real.pi) + ρ)| := by
         rw [hdecomp]
     _ ≤ |(Real.cosh κ - 1) * Real.log (1 / κ)| + |Real.cosh κ * (Real.log (2 * Real.pi) + ρ)| :=
-        abs_add_le _ _
+        real_abs_triangle_inequality _ _
     _ ≤ 0.093 + 2.108 := by rw [abs_of_nonneg hterm1.1]; linarith [hterm1.2]
     _ = 2.201 := by norm_num
 
@@ -704,7 +710,7 @@ set_option maxHeartbeats 1000000 in
 theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ ≤ 1/2) :
     |Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / κ)| ≤ 6/5 := by
   have hκ0 : κ ≠ 0 := ne_of_gt h0
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hpi : (0:ℝ) < Real.pi := pi_is_positive
   have hpiu : Real.pi < 3.141593 := Real.pi_lt_d6
   have hpil : (3.141592:ℝ) < Real.pi := Real.pi_gt_d6
   -- 数値の評価（`remark_real_analysis_escape_chapter_E` が持ち込むもの）
@@ -719,13 +725,13 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
   have hcosh14 : Real.cosh (1/4) ≤ 1.0315 := by
     rw [Real.cosh_eq, Real.exp_neg]
     have : (Real.exp (1/4))⁻¹ ≤ 0.778806 := by
-      rw [inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
+      rw [inv_le_comm₀ (real_exp_positive _) (by norm_num)]
       exact le_trans (show (0.778806:ℝ)⁻¹ ≤ 1.2840169 by norm_num) hE14l
     linarith
   have hsinh14 : Real.sinh (1/4) ≤ 0.2527 := by
     rw [Real.sinh_eq, Real.exp_neg]
     have : 0.7787991 ≤ (Real.exp (1/4))⁻¹ := by
-      rw [le_inv_comm₀ (by norm_num) (Real.exp_pos _)]
+      rw [le_inv_comm₀ (by norm_num) (real_exp_positive _)]
       exact le_trans hE14u (show (1.2840267:ℝ) ≤ 0.7787991⁻¹ by norm_num)
     linarith
   have hcosh12 : Real.cosh (1/2) ≤ 1.1277 := by
@@ -739,7 +745,7 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
       linarith
     rw [Real.cosh_eq, Real.exp_neg]
     have : (Real.exp (1/2))⁻¹ ≤ 0.6065314 := by
-      rw [inv_le_comm₀ (Real.exp_pos _) (by norm_num)]
+      rw [inv_le_comm₀ (real_exp_positive _) (by norm_num)]
       exact le_trans (show (0.6065314:ℝ)⁻¹ ≤ 1.6487196 by norm_num) hE12l
     linarith
   have hpi_le : Real.pi ≤ 3.1416 := by linarith
@@ -806,26 +812,32 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
     rw [hGs]; ring
   have hmid : |Real.cosh κ / 2 * (Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2)))|
       ≤ 0.915 := by
-    rw [abs_mul, abs_of_nonneg (by positivity : (0:ℝ) ≤ Real.cosh κ / 2)]
+    rw [real_abs_of_product, abs_of_nonneg (by positivity : (0:ℝ) ≤ Real.cosh κ / 2)]
     calc Real.cosh κ / 2 * |Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2))|
         ≤ 1.1277 / 2 * 1.621 := by gcongr
       _ ≤ 0.915 := by norm_num
   have htot : |2 * Real.pi * Gsecond κ - Real.log (1 / κ)| ≤ 6.731 := by
     rw [hdecomp]
-    have hTabs : |Tint κ| = Tint κ := abs_of_nonneg hT.1
+    have hTabs : |-Tint κ| = Tint κ := by
+      rw [real_absolute_value_of_nonpositive (neg_nonpos.mpr hT.1)]
+      ring
     calc |(Real.cosh κ * Real.log (Real.pi / Real.sinh (κ / 2)) - Real.log (1 / κ))
             + Real.cosh κ / 2 * (Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2)))
             - Tint κ|
         ≤ |Real.cosh κ * Real.log (Real.pi / Real.sinh (κ / 2)) - Real.log (1 / κ)|
             + |Real.cosh κ / 2 * (Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2)))|
-            + |Tint κ| := by
-          have h1' := abs_sub
-            ((Real.cosh κ * Real.log (Real.pi / Real.sinh (κ / 2)) - Real.log (1 / κ))
-              + Real.cosh κ / 2 * (Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2)))) (Tint κ)
-          have h2' := abs_add_le
-            (Real.cosh κ * Real.log (Real.pi / Real.sinh (κ / 2)) - Real.log (1 / κ))
-            (Real.cosh κ / 2 * (Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2))))
-          linarith
+            + |-Tint κ| := by
+          have hfin := finite_sum_of_real_numbers_triangle_inequality 3 ![
+            Real.cosh κ * Real.log (Real.pi / Real.sinh (κ / 2)) - Real.log (1 / κ),
+            Real.cosh κ / 2 * (Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2))),
+            -Tint κ]
+          have htri : |(Real.cosh κ * Real.log (Real.pi / Real.sinh (κ / 2)) - Real.log (1 / κ))
+                + Real.cosh κ / 2 * (Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2))) - Tint κ|
+              ≤ |Real.cosh κ * Real.log (Real.pi / Real.sinh (κ / 2)) - Real.log (1 / κ)|
+                + |Real.cosh κ / 2 * (Jint κ - 2 * Real.log (Real.pi / Real.sinh (κ / 2)))|
+                + |-Tint κ| := by
+            simpa [Fin.sum_univ_three, sub_eq_add_neg, add_assoc] using hfin
+          exact htri
       _ ≤ 2.201 + 0.915 + 3.615 := by rw [hTabs]; linarith [hstep6, hmid, hTub]
       _ = 6.731 := by norm_num
   -- 本文の準備の `0 < 2π` と `0 < 1/(2π)` の鎖
@@ -848,21 +860,20 @@ theorem second_derivative_log_divergence_pos {κ : ℝ} (h0 : 0 < κ) (h1 : κ �
     field_simp [h2pine]
   calc |Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / κ)|
       = 1 / (2 * Real.pi) * |2 * Real.pi * Gsecond κ - Real.log (1 / κ)| := by
-        rw [hscale, abs_mul, abs_of_pos h1div2pi]
+        rw [hscale, real_abs_of_product, abs_of_pos h1div2pi]
     _ ≤ 1 / (2 * Real.pi) * 6.731 := mul_le_mul_of_nonneg_left htot h1div2pi.le
     _ = 6.731 / (2 * Real.pi) := by ring
     _ ≤ 6.731 / 6.2831 := by gcongr
     _ ≤ 1.08 := by norm_num
     _ ≤ 6/5 := by norm_num
 
-/-- 人手 `gamma_kappa_identity` の偶関数性（`Sparam_even`）を、等方な場合（`A = 1`）の `Sfun` に当てたもの。 -/
+/-- `sinh_is_odd` から `Sfun` が `κ` について偶関数であることを示す。 -/
 theorem Sfun_neg (θ κ : ℝ) : Sfun θ (-κ) = Sfun θ κ := by
-  have h := Sparam_even κ 1 θ  -- gamma_kappa_identity の偶関数性（`A → 1`）
-  simp only [one_mul] at h
-  simpa only [Sfun] using h
+  have hneg : (-κ) / 2 = -(κ / 2) := by ring
+  rw [Sfun, Sfun, hneg, sinh_is_odd]
+  ring
 
-/-- 人手 `gamma_kappa_identity` の「`γ(θ)` は `κ` について偶関数」を、`gamma_derivatives_in_kappa` の
-`γ(θ,κ) = 2 arcsinh √S`（`gammaK`）について書いたもの。 -/
+/-- `Sfun` の偶関数性から `gammaK` の偶関数性を示す。 -/
 theorem gammaK_neg (θ κ : ℝ) : gammaK θ (-κ) = gammaK θ κ := by
   simp only [gammaK, Sfun_neg]
 
@@ -871,7 +882,7 @@ theorem Gfun_neg (κ : ℝ) : Gfun (-κ) = Gfun κ :=
   calc Gfun (-κ)
       = (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaK θ (-κ) := rfl  -- G の定義
     _ = (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaK θ κ := by
-        simp only [gammaK_neg]  -- gamma_kappa_identity
+        simp only [gammaK_neg]
     _ = Gfun κ := rfl  -- G の定義
 
 /-- `∂γ/∂κ` の式は `κ` について奇関数（`sinh` の奇関数性と `gammaK_neg`）。`Gfirst_eq_neg_Gfirst_neg` のための Lean だけの段。 -/
@@ -996,17 +1007,59 @@ theorem Gfun_kappaK_is_integral_term_of_free_energy (K : ℝ) (hK : 0 < K) :
   rw [integral_gammaFn_isoParam K hK] at h
   exact h
 
+/-- 本文末尾の `G''(κ) → +∞` を、任意の下界 `M` に対する近傍の幅で述べたもの。 -/
+theorem Gsecond_diverges_to_infinity :
+    ∀ M : ℝ, ∃ η : ℝ, 0 < η ∧ ∀ κ : ℝ, 0 < |κ| → |κ| ≤ η → M ≤ Gsecond κ := by
+  intro M
+  let a : ℝ := 2 * Real.pi * (M + 6 / 5)
+  let η : ℝ := min (1 / 2) (Real.exp (-a))
+  have hpi : 0 < Real.pi := pi_is_positive
+  have h2pi : 0 < 2 * Real.pi := by positivity
+  have hη : 0 < η := lt_min (by norm_num) (real_exp_positive (-a))
+  refine ⟨η, hη, ?_⟩
+  intro κ hκ hκη
+  have hhalf : |κ| ≤ 1 / 2 := hκη.trans (min_le_left _ _)
+  have hexp : Real.exp a * Real.exp (-a) = 1 := by
+    rw [real_scalar_exp_product]
+    have hsum : a + -a = 0 := add_neg_cancel a
+    rw [hsum, real_scalar_exp_zero]
+  have hκexp : |κ| ≤ Real.exp (-a) := hκη.trans (min_le_right _ _)
+  have hprod : Real.exp a * |κ| ≤ 1 :=
+    calc Real.exp a * |κ| ≤ Real.exp a * Real.exp (-a) :=
+          mul_le_mul_of_nonneg_left hκexp (real_exp_positive a).le
+      _ = 1 := hexp
+  have hinv : Real.exp a ≤ 1 / |κ| := by
+    rw [le_div_iff₀ hκ]
+    exact hprod
+  have hlog : a ≤ Real.log (1 / |κ|) := by
+    have hmono : Real.log (Real.exp a) ≤ Real.log (1 / |κ|) :=
+      hinv.eq_or_lt.elim (fun heq => heq ▸ le_rfl)
+        (fun hlt => (real_log_strictly_increasing (real_exp_positive a)
+          ((real_exp_positive a).trans hlt) hlt).le)
+    rwa [Real.log_exp] at hmono
+  have hlow : (1 / (2 * Real.pi)) * Real.log (1 / |κ|) - 6 / 5 ≤ Gsecond κ := by
+    have h := second_derivative_log_divergence_abs (abs_pos.mp hκ) hhalf
+    linarith [(abs_le.1 h).1]
+  have hscale : (1 / (2 * Real.pi)) * a = M + 6 / 5 := by
+    dsimp [a]
+    field_simp
+  have hcoef : 0 ≤ (1 / (2 * Real.pi) : ℝ) := by positivity
+  have hlogscaled := mul_le_mul_of_nonneg_left hlog hcoef
+  linarith
+
 /-- **人手証明 `second_derivative_log_divergence` そのもの**: 主張の括弧の中（`G` は `onsager_exact_solution` の自由エネルギーの
 積分項そのもので、等方な場合 `isotropic_gamma_in_kappa` により `κ` だけの関数になる。`Gfun_kappaK_is_integral_term_of_free_energy`）と、
 `0 < |κ| ≤ 1/2` で `|G''(κ) - (1/2π)log(1/|κ|)| ≤ 6/5`（`second_derivative_log_divergence_abs`）。
 `|G'(κ)| ≤ 1/2` は `abs_Gfirst_le`。 -/
 theorem second_derivative_log_divergence :
-    (∀ K : ℝ, 0 < K →
+    ((∀ K : ℝ, 0 < K →
         Tendsto (fun M : ℕ => 1 / (M : ℝ) * Real.log (physicalRayleighSup M K K))
-          atTop (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * K)) + Gfun (kappaK K))))
+          atTop (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * K)) + Gfun (kappaK K)))) ∧
+      ∀ M : ℝ, ∃ η : ℝ, 0 < η ∧ ∀ κ : ℝ, 0 < |κ| → |κ| ≤ η → M ≤ Gsecond κ)
       ∧ ∀ {κ : ℝ}, κ ≠ 0 → |κ| ≤ 1/2 →
         |Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|)| ≤ 6/5 :=
-  ⟨Gfun_kappaK_is_integral_term_of_free_energy, fun h0 h1 => second_derivative_log_divergence_abs h0 h1⟩
+  ⟨⟨Gfun_kappaK_is_integral_term_of_free_energy, Gsecond_diverges_to_infinity⟩,
+    fun h0 h1 => second_derivative_log_divergence_abs h0 h1⟩
 
 end FreeEnergyIntegralTerm
 

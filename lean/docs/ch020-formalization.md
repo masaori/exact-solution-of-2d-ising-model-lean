@@ -105,7 +105,8 @@
 | `Ising2D.AP` | **`A := sinh 2K_1 sinh 2K_2^*`** | `def_critical_sinh_product_A` |
 | `Ising2D.one_sub_cos_eq` | `1 - cos θ = 2 sin²(θ/2)` | `gamma_kappa_identity` の途中 |
 | `Ising2D.gamma1R_eq_cosh_kappa_add` | **`γ_1(θ) = cosh κ + 2A sin²(θ/2)`** | `gamma_kappa_identity` (1) |
-| `Ising2D.Sparam` / `Sparam_nonneg` / `Sparam_even` | `S(θ) := sinh²(κ/2) + A sin²(θ/2)`、Step 3 の準備 `S ≥ 0`（Step 2 から）、κ についての偶関数性 | `gamma_kappa_identity` |
+| `Ising2D.Sparam` / `Sparam_nonneg` | `S(θ) := sinh²(κ/2) + A sin²(θ/2)`、Step 3 の準備 `S ≥ 0`（Step 2 から） | `gamma_kappa_identity` |
+| `Ising2D.Sparam_even` | `S` の κ に関する偶関数性。最終定理では使わないため `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSparamEven.lean` に置く | 参照用ノートの「sinh²(κ/2) の偶関数性」 |
 | `Ising2D.sinh_half_gammaFn_sq` | **`sinh²(γ(θ)/2) = sinh²(κ/2) + A sin²(θ/2)`** | `gamma_kappa_identity` (2) |
 | `Ising2D.gammaFn_eq_two_arsinh` | **`γ(θ) = 2 arcsinh √S`** | `gamma_kappa_identity` (3) |
 | `Ising2D.isoParam_K2star` | 等方な場合の `K_2^*` は `Kstar K`（定義から `rfl`） | `isotropic_kappa_equals_kappa_of_K` の準備の `K_2^* = K^*` |
@@ -220,7 +221,7 @@
 | `Ising2D.two_pi_mul_Gsecond` | `2πG'' = cosh κ·log(π/sinh(κ/2)) + (cosh κ/2)(J - 2log(π/sinh(κ/2))) - T` | Step 6 の分解 |
 | `Ising2D.step6_bound` | **Step 6**: `\|cosh κ·log(π/sinh(κ/2)) - log(1/κ)\| ≤ 2.201` | Step 6 |
 | `Ising2D.second_derivative_log_divergence_pos` | **`\|G''(κ) - (1/2π)log(1/κ)\| ≤ 6/5`**（`0 < κ ≤ 1/2`） | 主張（`κ>0` の場合） |
-| `Ising2D.Sfun_neg` / `gammaK_neg` / `Gfun_neg` | `S(θ,−κ) = S(θ,κ)`、`γ(θ,−κ) = γ(θ,κ)` と **`G(−κ) = G(κ)`** | Step 0 の鎖（`gamma_kappa_identity`） |
+| `Ising2D.Sfun_neg` / `gammaK_neg` / `Gfun_neg` | `S(θ,−κ) = S(θ,κ)`、`γ(θ,−κ) = γ(θ,κ)` と **`G(−κ) = G(κ)`** | Step 0 の鎖（`sinh_is_odd`） |
 | `Ising2D.dgammaK_neg` / `d2gammaK_neg` / `Gfirst_eq_neg_Gfirst_neg` / `Gsecond_eq_Gsecond_neg` | Lean の積分の式 `Gfirst`・`Gsecond` が `κ` について奇・偶関数であること（人手の `G'`・`G''` は微分なので、`κ < 0` でも積分の式が微分に一致することを示す Lean だけの段） | Step 0 の補助 |
 | `Ising2D.hasDerivAt_Gfun` / `hasDerivAt_Gfirst` | **`G` は `κ ≠ 0` で 2 回微分可能**。`κ > 0` は Step 1、`κ < 0` は合成関数の微分で **`G'(κ) = −G'(−κ)`、`G''(κ) = G''(−κ)`** | 主張の「2 回微分可能」（Step 0 と Step 1） |
 | `Ising2D.abs_Gfirst_neg` / `Gsecond_neg` | **`\|G'(−κ)\| = \|G'(κ)\|`、`G''(−κ) = G''(κ)`** | Step 0（主張の `\|κ\|` への一般化） |

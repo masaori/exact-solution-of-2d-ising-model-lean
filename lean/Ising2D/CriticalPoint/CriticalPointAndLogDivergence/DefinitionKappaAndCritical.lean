@@ -112,14 +112,6 @@ theorem gammaFn_eq_two_arsinh (P : IsingParam) (θ : ℝ) :
           rw [← (sinh_eq_iff_eq_arsinh (gammaFn P θ / 2) (Real.sinh (gammaFn P θ / 2))).1 rfl]
     _ = 2 * Real.arsinh (Real.sqrt (Sparam P θ)) := by rw [hval]
 
-/-- `κ` についての偶関数性（原文の「`κ` を `-κ` に置き換えても値が変わらない」）。
-`Sparam` が `sinh²(κ/2)` を通してしか `κ` に依存しないことの明示。
-人手 `gamma_kappa_identity` の偶関数性の鎖の `−κ/2 = −(κ/2)`、`sinh_is_odd`（`x → κ/2`）、`(−a)² = a²` に当たる。 -/
-theorem Sparam_even (κ A θ : ℝ) :
-    Real.sinh (-κ / 2) ^ 2 + A * Real.sin (θ / 2) ^ 2
-      = Real.sinh (κ / 2) ^ 2 + A * Real.sin (θ / 2) ^ 2 := by
-  rw [show -κ / 2 = -(κ / 2) by ring, sinh_is_odd (κ / 2), neg_sq]
-
 /-! ## 臨界条件 -/
 
 /-- **人手証明 `critical_condition_c1_eq_s1_c2`**:

@@ -494,7 +494,7 @@ A &= s_1 s_2^*
     origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 5 },
     title: { tex: String.raw`\sinh^2\!\left(\tfrac{\gamma(\theta)}{2}\right) = \sinh^2\!\left(\tfrac{\kappa}{2}\right) + A\sin^2\!\left(\tfrac{\theta}{2}\right)` },
     labels: ["gamma_kappa_identity"],
-    lean: ["Ising2D.sinh_half_gammaFn_sq", "Ising2D.gamma1R_eq_cosh_kappa_add", "Ising2D.gammaFn_eq_two_arsinh", "Ising2D.Sparam_even"],
+    lean: ["Ising2D.sinh_half_gammaFn_sq", "Ising2D.gamma1R_eq_cosh_kappa_add", "Ising2D.gammaFn_eq_two_arsinh"],
     statement: [
       paragraph([
         "For ",
@@ -535,13 +535,7 @@ A &= s_1 s_2^*
         math(String.raw`\kappa`),
         " and ",
         math(String.raw`A`),
-        " alone, and it is an even function of ",
-        math(String.raw`\kappa`),
-        " (replacing ",
-        math(String.raw`\kappa`),
-        " by ",
-        math(String.raw`-\kappa`),
-        " does not change its value).",
+        " alone.",
       ]),
     ],
     proof: [
@@ -688,32 +682,6 @@ S
      \sqrt{\sinh^2\!\left(\frac{\kappa}{2}\right) + A\sin^2\!\left(\frac{\theta}{2}\right)}^{(\mathbb{R}_{\ge 0})}
    \right)
    &&(\because S \text{: definition})
-\end{aligned}`,
-      ),
-      paragraph([
-        "Evenness. The right-hand side of the third formula contains ",
-        math(String.raw`\kappa`),
-        " only through ",
-        math(String.raw`\sinh^2(\tfrac{\kappa}{2})`),
-        ", and replacing ",
-        math(String.raw`\kappa`),
-        " by ",
-        math(String.raw`-\kappa`),
-        " does not change its value, by the following chain.",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\sinh^2\!\left(\frac{-\kappa}{2}\right)
-&= \left(\sinh\frac{-\kappa}{2}\right)^2
-   &&(\because \sinh^2 \text{ notation}) \\
-&= \left(\sinh\left(-\frac{\kappa}{2}\right)\right)^2
-   &&(\because \mathbb R\text{: the arithmetic operations, }\tfrac{-\kappa}{2} = -\tfrac{\kappa}{2}) \\
-&= \left(-\sinh\frac{\kappa}{2}\right)^2
-   &&(\because \blkref{sinh_is_odd}\text{ applied to }x = \tfrac{\kappa}{2}\text{}) \\
-&= \left(\sinh\frac{\kappa}{2}\right)^2
-   &&(\because \mathbb R\text{: the arithmetic operations, }(-a)^2 = a^2) \\
-&= \sinh^2\!\left(\frac{\kappa}{2}\right)
-   &&(\because \sinh^2 \text{ notation})
 \end{aligned}`,
       ),
     ],

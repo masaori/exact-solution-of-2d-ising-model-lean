@@ -1341,7 +1341,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 固有値問題の (+) セクターの章の一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル。約 300 行） | 進行中（共役・逆元・最大固有値の証明を接続） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue`。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
 | 一対一 | 熱力学極限の最大固有値と半整数運動量の積の一対一 | 進行中（実数有限和・二進語の和の複素包含、包含の単射性、非負有限和、複素数の体、スカラー倍の結合則を具体版へ接続） | なし | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean` と `TheoremCPlusEqualsLambda.lean` を、本文 `c_plus_equals_Lambda_half_integer` の残る一対一の行へ合わせる |
 | 一対一 | 比熱の対数発散の一対一 | 進行中（微分・絶対値・有限和・対数の具体補題へ接続。本文と異なる数値評価・極限の結論が残る） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean` と本文 `specific_heat_log_divergence` の残る引用を合わせる |
-| 一対一 | 二階導関数の対数発散の一対一 | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSecondDerivativeLogDivergence.lean` と本文 `second_derivative_log_divergence` の引用を合わせる |
+| 一対一 | 二階導関数の対数発散の一対一 | 進行中（本文どおり二階導関数の発散を最終結論へ加え、絶対値・有限和・指数関数の具体補題へ接続。残る 5 行は上流の実数解析の対応） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSecondDerivativeLogDivergence.lean` と本文 `second_derivative_log_divergence` の引用を合わせる |
 | 一対一 | 熱力学極限と臨界点の章の残りの一対一 | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `ThermodynamicLimit/`・`CriticalPoint/` のうち上の個別行と二階導関数のファイルを除く。12/13 に書き直した臨界点の章の段と実数解析の具体版を合わせる |
 | 一対一 | 分配関数の転送行列記号の一対一 | 進行中（全スピン反転行列の二乗と V₂ の表示を接続） | なし | V₂ の表示と、クロネッカー積の積の引用を本文へ合わせる |
 | 一対一 | 分配関数の射影と Jordan–Wigner の残りの一対一 | 進行中（可換性・平方根・スカラー倍の引用を接続） | なし | `ProjectionAndJordanWigner/` に残る本文との対応をファイルごとに直す |

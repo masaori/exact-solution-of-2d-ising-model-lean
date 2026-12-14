@@ -12,6 +12,31 @@ const UNUSED = paragraph<Label>([
 
 export default defineNotes([
   {
+    id: "note_gamma_kappa_identity_evenness",
+    targets: ["gamma_kappa_identity"],
+    title: { text: "γ の κ に関する偶関数性" },
+    body: [
+      UNUSED,
+      paragraph([
+        "もとの主張 gamma_kappa_identity の三番目の式は κ を sinh²(κ/2) を通してだけ含むため、κ を −κ に置き換えても値が変わらない。",
+        "この偶関数性は最終定理の証明では引用しない。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sinh^2\!\left(\frac{-\kappa}{2}\right)
+&= \left(\sinh\frac{-\kappa}{2}\right)^2
+   &&(\because \sinh^2 \text{ の記法}) \\
+&= \left(\sinh\left(-\frac{\kappa}{2}\right)\right)^2
+   &&(\because \mathbb R\text{ の四則 }\tfrac{-\kappa}{2} = -\tfrac{\kappa}{2}) \\
+&= \left(-\sinh\frac{\kappa}{2}\right)^2
+   &&(\because \text{〔sinh_is_odd〕を }x=\tfrac{\kappa}{2}\text{ に適用}) \\
+&= \left(\sinh\frac{\kappa}{2}\right)^2
+   &&(\because \mathbb R\text{ の四則 }(-a)^2 = a^2) \\
+&= \sinh^2\!\left(\frac{\kappa}{2}\right)
+   &&(\because \sinh^2 \text{ の記法})
+\end{aligned}`),
+    ],
+  },
+  {
     id: "note_Athetatilde_004_claim_eigenvector_only_two_eigenvalues",
     targets: ["eigenvector_of_A_theta_tilde"],
     title: { text: "A(θ̃_μ) の固有値が λ_{±,μ} の二つに限ること" },

@@ -485,7 +485,7 @@ A &= s_1 s_2^*
     origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 5 },
     title: { tex: String.raw`\sinh^2\!\left(\tfrac{\gamma(\theta)}{2}\right) = \sinh^2\!\left(\tfrac{\kappa}{2}\right) + A\sin^2\!\left(\tfrac{\theta}{2}\right)` },
     labels: ["gamma_kappa_identity"],
-    lean: ["Ising2D.sinh_half_gammaFn_sq", "Ising2D.gamma1R_eq_cosh_kappa_add", "Ising2D.gammaFn_eq_two_arsinh", "Ising2D.Sparam_even"],
+    lean: ["Ising2D.sinh_half_gammaFn_sq", "Ising2D.gamma1R_eq_cosh_kappa_add", "Ising2D.gammaFn_eq_two_arsinh"],
     statement: [
       paragraph([
         ref("def_kappa"),
@@ -525,13 +525,7 @@ A &= s_1 s_2^*
         math(String.raw`\kappa`),
         " と ",
         math(String.raw`A`),
-        " だけで決まり、",
-        math(String.raw`\kappa`),
-        " については偶関数である（",
-        math(String.raw`\kappa`),
-        " を ",
-        math(String.raw`-\kappa`),
-        " に置き換えても値が変わらない）。",
+        " だけで決まる。",
       ]),
     ],
     proof: [
@@ -677,32 +671,6 @@ S
      \sqrt{\sinh^2\!\left(\frac{\kappa}{2}\right) + A\sin^2\!\left(\frac{\theta}{2}\right)}^{(\mathbb{R}_{\ge 0})}
    \right)
    &&(\because S \text{ の定義})
-\end{aligned}`,
-      ),
-      paragraph([
-        "偶関数性。3 番目の式の右辺は ",
-        math(String.raw`\kappa`),
-        " を ",
-        math(String.raw`\sinh^2(\tfrac{\kappa}{2})`),
-        " を通してだけ含み、",
-        math(String.raw`\kappa`),
-        " を ",
-        math(String.raw`-\kappa`),
-        " に置き換えても次の鎖により値が変わらない。",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\sinh^2\!\left(\frac{-\kappa}{2}\right)
-&= \left(\sinh\frac{-\kappa}{2}\right)^2
-   &&(\because \sinh^2 \text{ の記法}) \\
-&= \left(\sinh\left(-\frac{\kappa}{2}\right)\right)^2
-   &&(\because \mathbb R\text{ の四則 }\tfrac{-\kappa}{2} = -\tfrac{\kappa}{2}) \\
-&= \left(-\sinh\frac{\kappa}{2}\right)^2
-   &&(\because \blkref{sinh_is_odd}\text{ を }x = \tfrac{\kappa}{2}\text{ に適用}) \\
-&= \left(\sinh\frac{\kappa}{2}\right)^2
-   &&(\because \mathbb R\text{ の四則 }(-a)^2 = a^2) \\
-&= \sinh^2\!\left(\frac{\kappa}{2}\right)
-   &&(\because \sinh^2 \text{ の記法})
 \end{aligned}`,
       ),
     ],
