@@ -1182,6 +1182,192 @@ j_{\mathbb R}\theta_{\bar\mu}
     ],
   },
   {
+    id: "note_Athetatilde_relation_of_gamma_2_theta_tilde_unused_square_roots",
+    targets: ["relation_of_gamma_2_theta_tilde"],
+    title: { text: "γ₂(θ̃) の積の二つの複素平方根" },
+    body: [
+      UNUSED,
+      paragraph([
+        "主張 relation_of_gamma_2_theta_tilde にあった項 (4)(5) とその証明。",
+        "記号 ", math(String.raw`\theta := \tilde\theta_\mu`),
+        " はもとの証明の略記である。",
+      ]),
+      displayMath(String.raw`\text{(4)}\quad \sqrt{-\gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu)} = |\gamma_2(\tilde\theta_\mu)|_{\mathbb C},\qquad \text{(5)}\quad \sqrt{\gamma_2(\tilde\theta_\mu)\gamma_2(-\tilde\theta_\mu)} = i|\gamma_2(\tilde\theta_\mu)|_{\mathbb C}`),
+      paragraph([
+        "(4)(5) の準備。以下 ",
+        math(String.raw`r := |\gamma_2(\theta)|^2 \in \mathbb{R}_{>0}`),
+        " と置く（",
+        math(String.raw`r > 0`),
+        " は (2) で示した）。まず ",
+        math(String.raw`\phi_{\mathrm{polar}}((-r)_{\mathbb{C}})`),
+        " を求める。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\phi_{\mathrm{polar}}\bigl((-r)_{\mathbb{C}}\bigr)
+&= \phi_{\mathrm{polar}}\bigl((-r,0)\bigr)
+&&(\because\ 〔inclusion_rr_to_cc〕)\\
+&= \left[\left(\sqrt{(-r)^2+0^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
+&&(\because\ 〔def_phi_polar〕\ \text{の}\ x = -r < 0,\ y = 0 \geq 0\ \text{の場合})\\
+&= \left[\left(\sqrt{(-r)(-r)+0^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
+&&\bigl(\because\ 〔square_of_real_number_is_product〕\ (r \to -r)\bigr)\\
+&= \left[\left(\sqrt{r\,r+0^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
+&&\bigl(\because\ \mathbb{R}\ \text{で}\ (-a)(-b) = ab\ \text{（}\mathbb{R}\ \text{は体 }〔set_and_algebra_notation〕\text{）}\text{の}\ a, b \to r\bigr)\\
+&= \left[\left(\sqrt{r^2+0^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
+&&\bigl(\because\ 〔square_of_real_number_is_product〕\ (r \to r)\ \text{を右辺から左辺へ}\bigr)\\
+&= \left[\left(\sqrt{r^2+0\cdot 0}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
+&&\bigl(\because\ 〔square_of_real_number_is_product〕\ (r \to 0)\bigr)\\
+&= \left[\left(\sqrt{r^2+0}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
+&&\bigl(\because\ 〔real_zero_times_is_zero〕\ (x \to 0)\bigr)\\
+&= \left[\left(\sqrt{r^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan\bigl(0/(-r)\bigr)+\pi\right)\right]_{\sim}
+&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ x + 0 = x\ (x \to r^2)\ \text{（}〔set_and_algebra_notation〕\text{）}\bigr)\\
+&= \left[\left(\sqrt{r^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan 0+\pi\right)\right]_{\sim}
+&&\bigl(\because\ 〔real_zero_divided_is_zero〕\ (x \to -r,\ -r \neq 0\ \text{（}-r < 0\ \text{より）})\bigr)\\
+&= \left[\left(r,\ \arctan 0+\pi\right)\right]_{\sim}
+&&(\because\ r \geq 0\ \text{かつ}\ r^2 = r^2\ \text{なので、}〔definition_of_sqrt_r_positive〕\ \text{のただ一つの元は}\ r)\\
+&= \left[\left(r,\ 0+\pi\right)\right]_{\sim}
+&&(\because\ 〔arctan_zero〕)\\
+&= \left[\left(r,\ \pi\right)\right]_{\sim}
+&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to \pi)\ \text{（}〔set_and_algebra_notation〕\text{）}\bigr)
+\end{aligned}`),
+      paragraph([
+        "(4) まず ",
+        math(String.raw`-\gamma_2(\theta)\gamma_2(-\theta)`),
+        " と ",
+        math(String.raw`\phi_{\mathrm{polar}}(r_{\mathbb{C}})`),
+        " を求める。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+-\gamma_2(\theta)\gamma_2(-\theta)
+&= (-1_{\mathbb{C}})\bigl(\gamma_2(\theta)\gamma_2(-\theta)\bigr)
+&&(\because\ 〔multiply_by_minus_one〕)\\
+&= (-1_{\mathbb{C}})\,(-r)_{\mathbb{C}}
+&&(\because\ (2))\\
+&= \bigl((-1)(-r)\bigr)_{\mathbb{C}}
+&&(\because\ 〔real_inclusion_preserves_product〕)\\
+&= \bigl(1\cdot r\bigr)_{\mathbb{C}}
+&&\bigl(\because\ \mathbb{R}\ \text{で}\ (-a)(-b) = ab\ \text{（}\mathbb{R}\ \text{は体 }〔set_and_algebra_notation〕\text{）}\text{の}\ a \to 1,\ b \to r\bigr)\\
+&= r_{\mathbb{C}}
+&&\bigl(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元}\ 1\cdot x = x\ (x \to r)\ \text{（}〔set_and_algebra_notation〕\text{）}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+\phi_{\mathrm{polar}}\bigl(r_{\mathbb{C}}\bigr)
+&= \phi_{\mathrm{polar}}\bigl((r,0)\bigr)
+&&(\because\ 〔inclusion_rr_to_cc〕)\\
+&= \left[\left(\sqrt{r^2+0^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan(0/r)\right)\right]_{\sim}
+&&(\because\ 〔def_phi_polar〕\ \text{の}\ x = r > 0\ \text{の場合})\\
+&= \left[\left(\sqrt{r^2+0\cdot 0}^{\,\mathbb{R}_{\ge 0}},\ \arctan(0/r)\right)\right]_{\sim}
+&&\bigl(\because\ 〔square_of_real_number_is_product〕\ (r \to 0)\bigr)\\
+&= \left[\left(\sqrt{r^2+0}^{\,\mathbb{R}_{\ge 0}},\ \arctan(0/r)\right)\right]_{\sim}
+&&\bigl(\because\ 〔real_zero_times_is_zero〕\ (x \to 0)\bigr)\\
+&= \left[\left(\sqrt{r^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan(0/r)\right)\right]_{\sim}
+&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ x + 0 = x\ (x \to r^2)\ \text{（}〔set_and_algebra_notation〕\text{）}\bigr)\\
+&= \left[\left(\sqrt{r^2}^{\,\mathbb{R}_{\ge 0}},\ \arctan 0\right)\right]_{\sim}
+&&\bigl(\because\ 〔real_zero_divided_is_zero〕\ (x \to r,\ r \neq 0\ \text{（}r > 0\ \text{より）})\bigr)\\
+&= \left[\left(r,\ \arctan 0\right)\right]_{\sim}
+&&(\because\ r \geq 0\ \text{かつ}\ r^2 = r^2\ \text{なので、}〔definition_of_sqrt_r_positive〕\ \text{のただ一つの元は}\ r)\\
+&= \left[\left(r,\ 0\right)\right]_{\sim}
+&&(\because\ 〔arctan_zero〕)
+\end{aligned}`),
+      paragraph([
+        "代表元 ",
+        math(String.raw`(r,0)`),
+        " の角度 ",
+        math(String.raw`0`),
+        " の ",
+        "〔angle_section_existence_uniqueness〕",
+        " の整数は ",
+        "〔angle_section_integer_of_zero_is_zero〕",
+        " より ",
+        math(String.raw`0`),
+        " である。主張 (4) の左辺から始める。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sqrt{-\gamma_2(\theta)\gamma_2(-\theta)}
+&= \sqrt{r_{\mathbb{C}}}
+&&(\because\ \text{上の}\ -\gamma_2(\theta)\gamma_2(-\theta) = r_{\mathbb{C}})\\
+&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{0}{2}-0\cdot\pi\right)\right]_{\sim}\right)
+&&(\because\ 〔sqrt_expansion_via_polar〕\ \text{を代表元}\ (r,0)\ \text{と整数}\ 0\ \text{で}\ \text{（}〔angle_section_integer_of_zero_is_zero〕\text{）})\\
+&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ \tfrac{0}{2}-0\cdot\pi\right)\right]_{\sim}\right)
+&&(\because\ \left|\gamma_2(\theta)\right| \geq 0\ \text{かつ}\ \left|\gamma_2(\theta)\right|^2 = r\ \text{なので、}〔definition_of_sqrt_r_positive〕)\\
+&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ 0-0\cdot\pi\right)\right]_{\sim}\right)
+&&\bigl(\because\ 〔real_zero_divided_is_zero〕\ (x \to 2\text{。}2\ \text{は}\ 〔def_real_two〕\ \text{の}\ 1 + 1\text{、}2 \neq 0\ \text{は}\ 〔real_two_is_nonzero〕)\bigr)\\
+&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ 0-0\right)\right]_{\sim}\right)
+&&\bigl(\because\ 〔real_zero_times_is_zero〕\ (x \to \pi)\bigr)\\
+&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ 0\right)\right]_{\sim}\right)
+&&\bigl(\because\ 〔real_minus_zero_is_self〕\ (a \to 0)\bigr)\\
+&= \bigl(\left|\gamma_2(\theta)\right|\cos 0,\ \left|\gamma_2(\theta)\right|\sin 0\bigr)
+&&(\because\ 〔def_phi_cartesian〕)\\
+&= \bigl(\left|\gamma_2(\theta)\right|\cdot 1,\ \left|\gamma_2(\theta)\right|\sin 0\bigr)
+&&(\because\ 〔cosine_zero〕)\\
+&= \bigl(\left|\gamma_2(\theta)\right|\cdot 1,\ \left|\gamma_2(\theta)\right|\cdot 0\bigr)
+&&(\because\ 〔sine_zero〕)\\
+&= \bigl(\left|\gamma_2(\theta)\right|,\ \left|\gamma_2(\theta)\right|\cdot 0\bigr)
+&&\bigl(\because\ 1\ \text{は}\ \mathbb{R}\ \text{の乗法の単位元}\ x\cdot 1 = x\ (x \to \left|\gamma_2(\theta)\right|)\ \text{（}〔set_and_algebra_notation〕\text{）}\bigr)\\
+&= \bigl(\left|\gamma_2(\theta)\right|,\ 0\bigr)
+&&\bigl(\because\ 〔real_times_zero_is_zero〕\ (x \to \left|\gamma_2(\theta)\right|)\bigr)\\
+&= \left|\gamma_2(\theta)\right|_{\mathbb{C}}
+&&(\because\ 〔inclusion_rr_to_cc〕)
+\end{aligned}`),
+      paragraph([
+        "主張 (4) の右辺 ",
+        math(String.raw`|\gamma_2(\theta)|`),
+        " はこの実数の像として読み、",
+        math(String.raw`|\gamma_2(\theta)| > 0`),
+        " は (2) で示した。",
+      ]),
+      paragraph([
+        "(5) 上の ",
+        math(String.raw`\phi_{\mathrm{polar}}((-r)_{\mathbb{C}}) = [(r,\pi)]_{\sim}`),
+        " の代表元 ",
+        math(String.raw`(r,\pi)`),
+        " の角度 ",
+        math(String.raw`\pi`),
+        " の ",
+        "〔angle_section_existence_uniqueness〕",
+        " の整数は ",
+        "〔angle_section_integer_of_pi_is_zero〕",
+        " より ",
+        math(String.raw`0`),
+        " である。主張 (5) の左辺から始める。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sqrt{\gamma_2(\theta)\gamma_2(-\theta)}
+&= \sqrt{(-r)_{\mathbb{C}}}
+&&(\because\ (2))\\
+&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\sqrt{r}^{\,\mathbb{R}_{\ge 0}},\ \tfrac{\pi}{2}-0\cdot\pi\right)\right]_{\sim}\right)
+&&(\because\ 〔sqrt_expansion_via_polar〕\ \text{を代表元}\ (r,\pi)\ \text{と整数}\ 0\ \text{で}\ \text{（}〔angle_section_integer_of_pi_is_zero〕\text{）})\\
+&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ \tfrac{\pi}{2}-0\cdot\pi\right)\right]_{\sim}\right)
+&&(\because\ \left|\gamma_2(\theta)\right| \geq 0\ \text{かつ}\ \left|\gamma_2(\theta)\right|^2 = r\ \text{なので、}〔definition_of_sqrt_r_positive〕)\\
+&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ \tfrac{\pi}{2}-0\right)\right]_{\sim}\right)
+&&\bigl(\because\ 〔real_zero_times_is_zero〕\ (x \to \pi)\bigr)\\
+&= \phi_{\mathrm{cartesian}}\!\left(\left[\left(\left|\gamma_2(\theta)\right|,\ \tfrac{\pi}{2}\right)\right]_{\sim}\right)
+&&\bigl(\because\ 〔real_minus_zero_is_self〕\ (a \to \tfrac{\pi}{2})\bigr)\\
+&= \bigl(\left|\gamma_2(\theta)\right|\cos\tfrac{\pi}{2},\ \left|\gamma_2(\theta)\right|\sin\tfrac{\pi}{2}\bigr)
+&&(\because\ 〔def_phi_cartesian〕)\\
+&= \bigl(\left|\gamma_2(\theta)\right|\cdot 0,\ \left|\gamma_2(\theta)\right|\sin\tfrac{\pi}{2}\bigr)
+&&(\because\ 〔cosine_of_half_pi_is_zero〕)\\
+&= \bigl(\left|\gamma_2(\theta)\right|\cdot 0,\ \left|\gamma_2(\theta)\right|\cdot 1\bigr)
+&&(\because\ 〔sine_of_half_pi_is_one〕)\\
+&= \bigl(0\cdot \left|\gamma_2(\theta)\right|,\ 1\cdot \left|\gamma_2(\theta)\right|\bigr)
+&&\bigl(\because\ \mathbb{R}\ \text{で}\ xy = yx\ \text{（}\mathbb{R}\ \text{は体 }〔set_and_algebra_notation〕\text{）}\text{の}\ x \to \left|\gamma_2(\theta)\right|\ \text{と}\ y \to 0,\ y \to 1\ \text{を 2 成分へ}\bigr)\\
+&= \bigl(0\cdot \left|\gamma_2(\theta)\right| - 0,\ 1\cdot \left|\gamma_2(\theta)\right|\bigr)
+&&\bigl(\because\ 〔real_minus_zero_is_self〕\ (a \to 0\cdot \left|\gamma_2(\theta)\right|)\ \text{を右辺から左辺へ}\bigr)\\
+&= \bigl(0\cdot \left|\gamma_2(\theta)\right| - 1\cdot 0,\ 1\cdot \left|\gamma_2(\theta)\right|\bigr)
+&&\bigl(\because\ 〔real_times_zero_is_zero〕\ (x \to 1)\ \text{を第 1 成分の引く側の}\ 0\ \text{へ右辺から左辺へ}\bigr)\\
+&= \bigl(0\cdot \left|\gamma_2(\theta)\right| - 1\cdot 0,\ 0 + 1\cdot \left|\gamma_2(\theta)\right|\bigr)
+&&\bigl(\because\ 0\ \text{は}\ \mathbb{R}\ \text{の加法の単位元}\ 0 + x = x\ (x \to 1\cdot \left|\gamma_2(\theta)\right|)\ \text{（}〔set_and_algebra_notation〕\text{）}\text{を右辺から左辺へ}\bigr)\\
+&= \bigl(0\cdot \left|\gamma_2(\theta)\right| - 1\cdot 0,\ 0\cdot 0 + 1\cdot \left|\gamma_2(\theta)\right|\bigr)
+&&\bigl(\because\ 〔real_zero_times_is_zero〕\ (x \to 0)\ \text{を第 2 成分の足す側の}\ 0\ \text{へ右辺から左辺へ}\bigr)\\
+&= (0,1)\bigl(\left|\gamma_2(\theta)\right|,\ 0\bigr)
+&&(\because\ 〔definition_of_cc〕\ \text{の積を右辺から左辺へ})\\
+&= i\bigl(\left|\gamma_2(\theta)\right|,\ 0\bigr)
+&&(\because\ 〔def_imaginary_unit〕)\\
+&= i\left|\gamma_2(\theta)\right|_{\mathbb{C}}
+&&(\because\ 〔inclusion_rr_to_cc〕)
+\end{aligned}`),
+    ],
+  },
+  {
     id: "note_Athetatilde_relation_of_gamma_2_theta_tilde_unused_item_negative_real",
     targets: ["relation_of_gamma_2_theta_tilde"],
     title: { text: "γ_2(θ̃_μ)γ_2(−θ̃_μ) が負の実数の像であること" },

@@ -17,15 +17,7 @@
   `θ` が実数でありさえすれば成り立つ」と書いている）。
 * 人手証明の `|γ_2(θ~_μ)|` は `Ising2D.absGamma2 K θ := √(normSq(γ_2(θ)))` として置く
   （`Complex.normSq` は既存ファイルで使われている API）。
-* (3)(4)(5) の偏角と複素平方根 `√`（`def_sqrt_cc`）の本文どおりの形と、(1)〜(5) を束ねた主の宣言 `relation_of_gamma_2_theta_tilde` は
-  `ClaimRelationGamma2TildeAllParts.lean` にある。このファイルの `sq_absGamma2` は (4) の最初の鎖 `-γ_2γ_2(-θ) = (|γ_2|^2)_ℂ` で、
-  (4) の本体の鎖 `sqrtCC_neg_gamma2_mul_gamma2_neg` がこれを引く。
-* (2) の狭義の負は、人手の `0 < |γ_2(θ)|^2` の 3 行の鎖と `-|γ_2(θ)|^2 < 0` の 2 行の鎖を
-  `absGamma2_thetaTilde_sq_pos`・`neg_absGamma2_thetaTilde_sq_neg` の `calc` と 1 対 1 に置く。
-  人手の二乗は `def_power_of_real_number` の冪（`m = 2`）で、Lean の `r ^ 2`（`Monoid.npow`）である。
-  積 `|γ_2||γ_2|` との行き来は `square_of_real_number_is_product` を右辺から左辺へ引く。
-  必要十分版は `NecSuf.sq_pos_of_pos_chain`・`NecSuf.neg_neg_of_pos_chain`（`NecSuf/NegConjPair.lean`）、
-  具体版をその系として導くのは `ClaimRelationGamma2TildeFromNecSuf.lean`。
+* 本文の (3) `|γ_2(θ~_μ)| > 0` は、複素絶対値の非零性から示す。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
@@ -85,67 +77,25 @@ theorem gamma2_mul_gamma2_neg_eq_neg_absSq :
     _ = ((-(absGamma2 K θ ^ 2) : ℝ) : ℂ) := by
         rw [neg_one_mul]                                                     -- ℝ で `(-1)a = -a`（`set_and_algebra_notation` の ℝ の体。`a → |γ_2(θ)|^2`）
 
-/-- **人手証明 (4) の最初の鎖**: `-γ_2(θ)γ_2(-θ) = r_ℂ`（`r := |γ_2(θ)|^2`）。
-人手の (4) の最初の鎖 `-γ_2(θ)γ_2(-θ) = (-1_ℂ)(γ_2(θ)γ_2(-θ)) = (-1_ℂ)(-r)_ℂ = ((-1)(-r))_ℂ = (1·r)_ℂ = r_ℂ` の 5 行に
-1 段ずつ対応する。(4) の本体の鎖（`ClaimRelationGamma2TildeAllParts.lean` の `sqrtCC_neg_gamma2_mul_gamma2_neg`）の
-1 行目「上の `-γ_2(θ)γ_2(-θ) = r_ℂ`」がこれを引く。`(-a)(-b) = ab`・`1·x = x` は `set_and_algebra_notation` の ℝ の体の性質。 -/
-theorem sq_absGamma2 :
-    -(gamma2 K θ * gamma2 K (-θ)) = ((absGamma2 K θ ^ 2 : ℝ) : ℂ) :=
-  calc -(gamma2 K θ * gamma2 K (-θ))
-      = ((-1 : ℝ) : ℂ) * (gamma2 K θ * gamma2 K (-θ)) :=
-        complex_neg_eq_ofReal_neg_one_mul _                                  -- `multiply_by_minus_one`
-    _ = ((-1 : ℝ) : ℂ) * ((-(absGamma2 K θ ^ 2) : ℝ) : ℂ) := by
-        rw [gamma2_mul_gamma2_neg_eq_neg_absSq K θ]                          -- (2)
-    _ = (((-1) * (-(absGamma2 K θ ^ 2)) : ℝ) : ℂ) :=
-        real_inclusion_mul _ _                                               -- `real_inclusion_preserves_product`
-    _ = ((1 * absGamma2 K θ ^ 2 : ℝ) : ℂ) := by
-        rw [neg_mul_neg]                                                     -- ℝ で `(-a)(-b) = ab`（`a → 1`, `b → r`）
-    _ = ((absGamma2 K θ ^ 2 : ℝ) : ℂ) := by
-        rw [one_mul]                                                         -- ℝ で `1·x = x`（`x → r`）
-
-/-- **人手証明 (4) の `|γ_2(θ)| > 0`**（人手はこれを (2) の狭義部分の前置きで示す）: `γ_2(θ) ≠ 0_ℂ` なら `|γ_2(θ)| > 0`。
+/-- **人手証明 (3) の `|γ_2(θ)| > 0`**（人手はこれを (2) の狭義部分の前置きで示す）: `γ_2(θ) ≠ 0_ℂ` なら `|γ_2(θ)| > 0`。
 人手の 3 段に 1 段ずつ対応させる。
-1. `|γ_2(θ)| ∈ ℝ_{≥0}`（`def_abs_arg`）: `absGamma2_nonneg`。
-2. `γ_2(θ) ≠ 0_ℂ` と `abs_basic_properties` (3)（`|z| = 0 ⟺ z = 0_ℂ`）より `|γ_2(θ)| ≠ 0`。Lean の `|γ_2(θ)|` は `√(normSq γ_2(θ))` で、
+1. `|γ_2(θ)| ∈ ℝ_{≥0}`（`def_complex_absolute_value`）: `absGamma2_nonneg`。
+2. `γ_2(θ) ≠ 0_ℂ` と `abs_basic_properties` (2)（`|z| = 0 ⟺ z = 0_ℂ`）より `|γ_2(θ)| ≠ 0`。Lean の `|γ_2(θ)|` は `√(normSq γ_2(θ))` で、
    これは `‖γ_2(θ)‖` そのもの（`Complex.norm_def`）なので、(3) を `abs_basic_properties` の三つ目の成分で受ける。
 3. `≥ 0` かつ `≠ 0` なので `> 0`（ℝ の順序）。
 必要十分版 `NecSuf.absOf_pos`（`NecSuf/NegConjPair.lean`）も同じ 3 段である。 -/
 theorem absGamma2_pos_of_ne_zero (hga : gamma2 K θ ≠ 0) : 0 < absGamma2 K θ := by
-  have h0 : 0 ≤ absGamma2 K θ := absGamma2_nonneg K θ        -- 段 1: `def_abs_arg`
-  have hne : absGamma2 K θ ≠ 0 := by                          -- 段 2: `abs_basic_properties` (3)
+  have h0 : 0 ≤ absGamma2 K θ := absGamma2_nonneg K θ        -- 段 1: `def_complex_absolute_value`
+  have hne : absGamma2 K θ ≠ 0 := by                          -- 段 2: `abs_basic_properties` (2)
     intro h
     apply hga
     have hn : ‖gamma2 K θ‖ = 0 := by rw [Complex.norm_def]; exact h   -- `|γ_2(θ)|` は `‖γ_2(θ)‖`
     exact (abs_basic_properties.2.2.1 (gamma2 K θ)).1 hn
   exact lt_of_le_of_ne h0 (Ne.symm hne)                       -- 段 3: ℝ の順序
 
-/-- **人手証明 (4) の `|γ_2(θ~_μ)| > 0`**: `gamma_2_theta_tilde_nonzero` の `γ_2(θ~_μ) ≠ 0` に `absGamma2_pos_of_ne_zero` を当てる。 -/
+/-- **人手証明 (3) の `|γ_2(θ~_μ)| > 0`**: `gamma_2_theta_tilde_nonzero` の `γ_2(θ~_μ) ≠ 0` に `absGamma2_pos_of_ne_zero` を当てる。 -/
 theorem absGamma2_thetaTilde_pos (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     0 < absGamma2 P.const (thetaTilde M μ) :=
   absGamma2_pos_of_ne_zero P.const (thetaTilde M μ) (gamma2_thetaTilde_ne_zero P hM μ)
-
-/-- **人手証明 (2) の狭義部分の第一の鎖**: `0 < |γ_2(θ~_μ)|^2`（人手の 3 行の鎖と 1 対 1 の `calc`）。 -/
-theorem absGamma2_thetaTilde_sq_pos (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
-    0 < absGamma2 P.const (thetaTilde M μ) ^ 2 := by
-  have h := absGamma2_thetaTilde_pos P hM μ
-  calc (0 : ℝ)
-      = 0 * absGamma2 P.const (thetaTilde M μ) :=
-        (real_zero_times_is_zero (absGamma2 P.const (thetaTilde M μ))).symm
-                          -- `real_zero_times_is_zero`（`x → |γ_2(θ)|`）を右辺から左辺へ
-    _ < absGamma2 P.const (thetaTilde M μ) * absGamma2 P.const (thetaTilde M μ) :=
-        mul_lt_mul_of_pos_right h h
-                          -- `0 < |γ_2(θ)|` の両辺に正の実数 `|γ_2(θ)|` を掛ける
-    _ = absGamma2 P.const (thetaTilde M μ) ^ 2 :=
-        (square_of_real_number_is_product _).symm
-                          -- `square_of_real_number_is_product`（`r → |γ_2(θ)|`）を右辺から左辺へ
-
-/-- **人手証明 (2) の狭義部分の第二の鎖**: `-|γ_2(θ~_μ)|^2 < 0`（人手の 2 行の鎖と 1 対 1 の `calc`）。 -/
-theorem neg_absGamma2_thetaTilde_sq_neg (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
-    -(absGamma2 P.const (thetaTilde M μ) ^ 2) < 0 :=
-  calc -(absGamma2 P.const (thetaTilde M μ) ^ 2)
-      < -0 := neg_lt_neg (absGamma2_thetaTilde_sq_pos P hM μ)
-                          -- 直前の鎖の `0 < |γ_2(θ)|^2` の両辺の符号を反転すると向きが変わる
-    _ = 0 := real_negation_of_zero_is_zero
-                          -- `real_negation_of_zero_is_zero`
 
 end Ising2D
