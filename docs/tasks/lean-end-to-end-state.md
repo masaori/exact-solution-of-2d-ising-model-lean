@@ -434,6 +434,8 @@
 
 ## 現在地
 
+2026-12-14: 複素数の −1 の読み、負セクターの反復交換子と係数変換の帰納法、転送行列の共役作用を本文の証明経路へ合わせ、一対一の台帳から 11 行を削除した。係数変換に残る 1 行は、上流の反復交換子のスカラー倍補題の内部依存に関わる。
+
 2026-12-14: 負セクターの反交換関係と射影の可換性、整数 Fourier 成分への転送作用を本文の有限和・行列計算に合わせ、一対一の台帳から 11 行を削除した。反交換関係の本文には、実際に使う整数包含の和と差の根拠を明示した。
 
 2026-12-14: 負セクター射影の非零固定列、非臨界点の選択則、射影による冪のトレース分解、射影の和を本文の証明経路へ合わせ、一対一の台帳から 10 行を削除した。ε 固有値の残りは、像の次元から生成元を取る上流の補題の内部依存に関わる。
@@ -1329,7 +1331,6 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 負セクターの粒子数のトレースを本文に合わせる | 未着手 | なし | `MinusSectorDiagonalization/ClaimTraceOfHatNumberOperatorProduct.lean`。残る 1 行 |
 | 一対一 | (−) セクターの対角化の章のさらに残るファイルの一対一 | 未着手 | 各ファイルの引用先の具体版 | `EigenvalueProblem/MinusSectorDiagonalization`。上の個別行を除く残りを、着手前にファイル単位へ分ける |
 | 一対一 | 負セクターの第1転送行列の Pauli 表示を本文に合わせる | 未着手 | 本文のクロネッカー積の規則と `siteProd_mul` の対応 | `MinusSectorSelectionRule/ClaimH1MinusInSigmaZForm.lean`。上流の対応欄に行列積の定理を登録した後に確かめる |
-| 一対一 | 複素数の 1 と −1 の不一致を本文に合わせる | 未着手 | なし | `MinusSectorSelectionRule/ClaimComplexOneNeNegativeComplexOne.lean`。残る 1 行 |
 | 一対一 | 負セクター射影の ε 固有値を本文に合わせる | 進行中（4 行が残る） | 像の次元から生成元を取る上流の補題の本文での位置づけ | `MinusSectorSelectionRule/ClaimEpsilonEigenvalueOnHatQ.lean`。残る行は上流の `matDim_spec` と `subspace_has_basis` の内部依存 |
 | 一対一 | 整数運動量のガンマ係数の下界を本文に合わせる | 未着手 | 三角関数と円周率の具体版（該当する 1 行だけ） | `MinusSectorSelectionRule/ClaimGammaThetaIntegerMomentumExceedsAbsZeroModeEnergy.lean`。残る 8 行 |
 | 一対一 | 全固有値の ε 射影を本文に合わせる | 未着手 | 負セクター射影の ε 固有値 | `FullSpectrumOfTransferMatrix/ClaimEpsilonProjectorsOnEigenmatrix.lean`。残る 5 行 |

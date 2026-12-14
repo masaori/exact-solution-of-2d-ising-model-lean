@@ -3,15 +3,24 @@
 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimCommutatorOfHMinusAndHatZY
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimNestedCommutator
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
 variable {M : ℕ}
 
-/-- 本文で指数級数の係数として定めた複素冪の再帰。 -/
+/-- 本文の `def_power_of_complex_number` で定めた複素冪の再帰。 -/
 private theorem complex_power_succ_integer (z : ℂ) (m : ℕ) :
     z ^ (m + 1) = z ^ m * z :=
-  (CheckFermiSetup.complex_exp_partial_sum_tendsto z).2.2 m
+  (complex_pow_zero_and_succ z).2 m
+
+/-- 本文の冪の再帰を複素数の積の可換律で並べ替えた形。 -/
+private theorem complex_power_succ_left_integer (z : ℂ) (m : ℕ) :
+    z ^ (m + 1) = z * z ^ m := by
+  rw [complex_power_succ_integer, complex_numbers_form_a_field_mul_comm]
 
 /-! ## 本文 (h1.z): `C_n := [K_1H_1^{(±)}, …, [K_1H_1^{(±)}, hat(Z)_μ^{(±)}]…]` -/
 
@@ -36,14 +45,14 @@ theorem nesting_H1_hatZ_step_even_to_odd_integer (hM : 2 ≤ M) (K1 : ℂ) (μ :
         rw [commutator_H1minus_integerHatZ M hM μ]
     -- `2K_1·(2K_1)^n = (2K_1)^{n+1}` とスカラーの積の可換性
     _ = ((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) • integerHatY M μ := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         calc
-          _ = ((K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k)) * 2) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
-          _ = (2 * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [mul_comm (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) 2]
-          _ = (((2 * K1) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
-          _ = (((((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k)) * (2 * K1)) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [mul_comm (2 * K1) (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))]
-          _ = ((((-1 : ℂ) ^ k) * ((2 * K1) ^ (2 * k) * (2 * K1))) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
+          _ = ((K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k)) * 2) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = (2 * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [complex_numbers_form_a_field_mul_comm (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) 2]
+          _ = (((2 * K1) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = (((((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k)) * (2 * K1)) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [complex_numbers_form_a_field_mul_comm (2 * K1) (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))]
+          _ = ((((-1 : ℂ) ^ k) * ((2 * K1) ^ (2 * k) * (2 * K1))) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
           _ = (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [complex_power_succ_integer]
 /-- 本文 (h1.z) の帰納段階 2（`n = 2k+1` 奇数 → `n+1` 偶数）。 -/
 theorem nesting_H1_hatZ_step_odd_to_even_integer (hM : 2 ≤ M) (K1 : ℂ) (μ : ℤ)
@@ -69,20 +78,20 @@ theorem nesting_H1_hatZ_step_odd_to_even_integer (hM : 2 ≤ M) (K1 : ℂ) (μ :
     -- `2K_1·(2K_1)^n = (2K_1)^{n+1}` とスカラーの積の可換性
     _ = ((-1 : ℂ) * (-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1 + 1)
           * (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) • integerHatZ M μ := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         calc
           _ = (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) * (((-1 : ℂ) * 2) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by ring]
-          _ = ((K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) * ((-1 : ℂ) * 2)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
-          _ = ((((-1 : ℂ) * 2) * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [mul_comm (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) ((-1 : ℂ) * 2)]
-          _ = (((-1 : ℂ) * (2 * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
-          _ = (((-1 : ℂ) * ((2 * K1) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
-          _ = (((-1 : ℂ) * (((2 * K1) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1))) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
-          _ = (((-1 : ℂ) * ((2 * K1) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1)))) * (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by simp only [mul_assoc]
-          _ = (((-1 : ℂ) * ((((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1)) * (2 * K1))) * (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [mul_comm (2 * K1) (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1))]
-          _ = (((-1 : ℂ) * (((-1 : ℂ) ^ k) * ((2 * K1) ^ (2 * k + 1) * (2 * K1)))) * (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by simp only [mul_assoc]
-          _ = (((-1 : ℂ) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1 + 1))) * (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [pow_succ (2 * K1) (2 * k + 1)]
-          _ = ((-1 : ℂ) * ((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1 + 1) * (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by simp only [mul_assoc]
+          _ = ((K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) * ((-1 : ℂ) * 2)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((((-1 : ℂ) * 2) * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [complex_numbers_form_a_field_mul_comm (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) ((-1 : ℂ) * 2)]
+          _ = (((-1 : ℂ) * (2 * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = (((-1 : ℂ) * ((2 * K1) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = (((-1 : ℂ) * (((2 * K1) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1))) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = (((-1 : ℂ) * ((2 * K1) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1)))) * (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = (((-1 : ℂ) * ((((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1)) * (2 * K1))) * (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [complex_numbers_form_a_field_mul_comm (2 * K1) (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1))]
+          _ = (((-1 : ℂ) * (((-1 : ℂ) ^ k) * ((2 * K1) ^ (2 * k + 1) * (2 * K1)))) * (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = (((-1 : ℂ) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1 + 1))) * (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [complex_power_succ_integer (2 * K1) (2 * k + 1)]
+          _ = ((-1 : ℂ) * ((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1 + 1) * (Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by simp only [complex_numbers_form_a_field_mul_assoc]
     -- 複素指数関数の積公式と `-iθ + iθ = 0`
     _ = ((-1 : ℂ) * (-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1 + 1)) • integerHatZ M μ := by
       calc
@@ -94,7 +103,7 @@ theorem nesting_H1_hatZ_step_odd_to_even_integer (hM : 2 ≤ M) (K1 : ℂ) (μ :
     -- `(-1)·(-1)^k = (-1)^{k+1}`。続く `(n-1)/2+1 = (n+1)/2` は `n = 2k+1` で両辺とも `k+1`、
     -- `(2K_1)^{n+1}` の指数 `n+1` は `2(k+1)`
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * (k + 1))) • integerHatZ M μ := by
-        rw [← pow_succ', show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
+        rw [← complex_power_succ_left_integer, show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
 
 /-- **本文 (h1.z) の偶数側**: `n = 2k` のとき `(-1)^k (2K_1)^{2k} hat(Z)_μ^{(±)}`。 -/
 theorem nesting_H1_hatZ_even_integer (hM : 2 ≤ M) (K1 : ℂ) (μ : ℤ) (k : ℕ) :
@@ -107,10 +116,10 @@ theorem nesting_H1_hatZ_even_integer (hM : 2 ≤ M) (K1 : ℂ) (μ : ℤ) (k : �
         -- `0` 重の交換子の規約
         = integerHatZ M μ := by rw [Nat.mul_zero, adPow_zero]
       -- `1` はスカラー倍の単位元
-      _ = ((1 : ℂ) * 1) • integerHatZ M μ := by rw [mul_one, one_smul]
+      _ = ((1 : ℂ) * 1) • integerHatZ M μ := by rw [complex_numbers_form_a_field_mul_one, one_smul_tensorPow]
       -- `α^0 = 1` を `α = -1` と `α = 2K_1` へ
       _ = ((-1 : ℂ) ^ 0 * (2 * K1) ^ (2 * 0)) • integerHatZ M μ := by
-          rw [pow_zero, Nat.mul_zero, pow_zero]
+          rw [Nat.mul_zero, (complex_pow_zero_and_succ (-1 : ℂ)).1, (complex_pow_zero_and_succ (2 * K1)).1]
   | succ k ih =>
     exact nesting_H1_hatZ_step_odd_to_even_integer hM K1 μ k
       (nesting_H1_hatZ_step_even_to_odd_integer hM K1 μ k ih)
@@ -144,21 +153,21 @@ theorem nesting_H1_hatY_step_even_to_odd_integer (hM : 2 ≤ M) (K1 : ℂ) (μ :
         rw [commutator_H1minus_integerHatY M hM μ]
     -- `2K_1·(2K_1)^n = (2K_1)^{n+1}` とスカラーの積の可換性
     _ = ((-1 : ℂ) * (-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) • integerHatZ M μ := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         calc
           _ = (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k)) * ((-1 : ℂ) * 2 * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by ring]
-          _ = (((K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) * ((-1 : ℂ) * 2)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
-          _ = ((((-1 : ℂ) * 2) * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k)))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [mul_comm (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) ((-1 : ℂ) * 2)]
-          _ = (((-1 : ℂ) * (2 * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
-          _ = ((-1 : ℂ) * ((2 * K1) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
-          _ = ((-1 : ℂ) * ((((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k)) * (2 * K1)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [mul_comm (2 * K1) (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))]
-          _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k) * ((2 * K1) ^ (2 * k) * (2 * K1))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
-          _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [pow_succ (2 * K1) (2 * k)]
-          _ = ((-1 : ℂ) * ((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
+          _ = (((K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) * ((-1 : ℂ) * 2)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((((-1 : ℂ) * 2) * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k)))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [complex_numbers_form_a_field_mul_comm (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) ((-1 : ℂ) * 2)]
+          _ = (((-1 : ℂ) * (2 * (K1 * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((-1 : ℂ) * ((2 * K1) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((-1 : ℂ) * ((((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k)) * (2 * K1)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [complex_numbers_form_a_field_mul_comm (2 * K1) (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k))]
+          _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k) * ((2 * K1) ^ (2 * k) * (2 * K1))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1)) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [complex_power_succ_integer (2 * K1) (2 * k)]
+          _ = ((-1 : ℂ) * ((-1 : ℂ) ^ k) * (2 * K1) ^ (2 * k + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
     -- `(-1)·(-1)^k = (-1)^{k+1}`。続く `((n+1)+1)/2 = n/2+1` は `n = 2k` で両辺とも `k+1`
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) • integerHatZ M μ := by
-        rw [← pow_succ']
+        rw [← complex_power_succ_left_integer]
 
 /-- 本文 (h1.y) の帰納段階 2（`n = 2k+1` 奇数 → `n+1` 偶数）。 -/
 theorem nesting_H1_hatY_step_odd_to_even_integer (hM : 2 ≤ M) (K1 : ℂ) (μ : ℤ)
@@ -186,17 +195,17 @@ theorem nesting_H1_hatY_step_odd_to_even_integer (hM : 2 ≤ M) (K1 : ℂ) (μ :
     -- `2K_1·(2K_1)^n = (2K_1)^{n+1}` とスカラーの積の可換性
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1 + 1)
           * (Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) • integerHatY M μ := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         calc
-          _ = ((K1 * (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) * 2) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
-          _ = (2 * (K1 * (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [mul_comm (K1 * (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) 2]
-          _ = ((2 * K1) * (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
-          _ = (((2 * K1) * (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [mul_assoc]
-          _ = (((2 * K1) * (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1))) * (Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) := by simp only [mul_assoc]
-          _ = (((((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1)) * (2 * K1)) * (Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [mul_comm (2 * K1) (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1))]
-          _ = ((((-1 : ℂ) ^ (k + 1)) * ((2 * K1) ^ (2 * k + 1) * (2 * K1))) * (Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) := by simp only [mul_assoc]
-          _ = ((((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1 + 1)) * (Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [pow_succ (2 * K1) (2 * k + 1)]
+          _ = ((K1 * (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) * 2) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = (2 * (K1 * (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by rw [complex_numbers_form_a_field_mul_comm (K1 * (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))) 2]
+          _ = ((2 * K1) * (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ))) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = (((2 * K1) * (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1))) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = (((2 * K1) * (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1))) * (Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = (((((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1)) * (2 * K1)) * (Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [complex_numbers_form_a_field_mul_comm (2 * K1) (((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1))]
+          _ = ((((-1 : ℂ) ^ (k + 1)) * ((2 * K1) ^ (2 * k + 1) * (2 * K1))) * (Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((((-1 : ℂ) ^ (k + 1)) * (2 * K1) ^ (2 * k + 1 + 1)) * (Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ)))) := by rw [complex_power_succ_integer (2 * K1) (2 * k + 1)]
     -- `exp(iθ)exp(-iθ) = exp(0) = 1`（複素指数関数の積公式、`iθ + (-iθ) = 0`、`exp(0) = 1`）。
     -- `(2K_1)^{n+1}` の指数 `n+1` は `n = 2k+1` で `2(k+1)`
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1 + 1)) • integerHatY M μ := by
@@ -221,10 +230,10 @@ theorem nesting_H1_hatY_even_integer (hM : 2 ≤ M) (K1 : ℂ) (μ : ℤ) (k : �
         -- `0` 重の交換子の規約
         = integerHatY M μ := by rw [Nat.mul_zero, adPow_zero]
       -- `1` はスカラー倍の単位元
-      _ = ((1 : ℂ) * 1) • integerHatY M μ := by rw [mul_one, one_smul]
+      _ = ((1 : ℂ) * 1) • integerHatY M μ := by rw [complex_numbers_form_a_field_mul_one, one_smul_tensorPow]
       -- `α^0 = 1` を `α = -1` と `α = 2K_1` へ
       _ = ((-1 : ℂ) ^ 0 * (2 * K1) ^ (2 * 0)) • integerHatY M μ := by
-          rw [pow_zero, Nat.mul_zero, pow_zero]
+          rw [Nat.mul_zero, (complex_pow_zero_and_succ (-1 : ℂ)).1, (complex_pow_zero_and_succ (2 * K1)).1]
   | succ k ih =>
     exact nesting_H1_hatY_step_odd_to_even_integer hM K1 μ k
       (nesting_H1_hatY_step_even_to_odd_integer hM K1 μ k ih)
@@ -257,21 +266,21 @@ theorem nesting_H2_hatZMinus_step_even_to_odd_integer (hM : 2 ≤ M) (K2star : �
         rw [commutator_H2_integerHatZ μ]
     -- `2K_2^*·(2K_2^*)^n = (2K_2^*)^{n+1}` とスカラーの積の可換性
     _ = ((-1 : ℂ) * (-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)) • integerHatY M μ := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         calc
           _ = (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)) * ((-1 : ℂ) * 2)) := by rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by ring]
-          _ = (((K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))) * ((-1 : ℂ) * 2))) := by simp only [mul_assoc]
-          _ = ((((-1 : ℂ) * 2) * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))))) := by rw [mul_comm (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))) ((-1 : ℂ) * 2)]
-          _ = (((-1 : ℂ) * (2 * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)))))) := by simp only [mul_assoc]
-          _ = ((-1 : ℂ) * ((2 * K2star) * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)))) := by simp only [mul_assoc]
-          _ = ((-1 : ℂ) * ((((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)) * (2 * K2star))) := by rw [mul_comm (2 * K2star) (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))]
-          _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k) * ((2 * K2star) ^ (2 * k) * (2 * K2star)))) := by simp only [mul_assoc]
-          _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))) := by rw [pow_succ (2 * K2star) (2 * k)]
-          _ = ((-1 : ℂ) * ((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1)) := by simp only [mul_assoc]
+          _ = (((K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))) * ((-1 : ℂ) * 2))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((((-1 : ℂ) * 2) * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))))) := by rw [complex_numbers_form_a_field_mul_comm (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))) ((-1 : ℂ) * 2)]
+          _ = (((-1 : ℂ) * (2 * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)))))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((-1 : ℂ) * ((2 * K2star) * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((-1 : ℂ) * ((((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)) * (2 * K2star))) := by rw [complex_numbers_form_a_field_mul_comm (2 * K2star) (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))]
+          _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k) * ((2 * K2star) ^ (2 * k) * (2 * K2star)))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))) := by rw [complex_power_succ_integer (2 * K2star) (2 * k)]
+          _ = ((-1 : ℂ) * ((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1)) := by simp only [complex_numbers_form_a_field_mul_assoc]
     -- `(-1)·(-1)^k = (-1)^{k+1}`。続く `((n+1)+1)/2 = n/2+1` は `n = 2k` で両辺とも `k+1`
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1)) • integerHatY M μ := by
-        rw [← pow_succ']
+        rw [← complex_power_succ_left_integer]
 
 /-- 本文 (h2.z−) の帰納段階 2（`n = 2k+1` 奇数 → `n+1` 偶数）。 -/
 theorem nesting_H2_hatZMinus_step_odd_to_even_integer (hM : 2 ≤ M) (K2star : ℂ) (μ : ℤ) (k : ℕ)
@@ -295,15 +304,15 @@ theorem nesting_H2_hatZMinus_step_odd_to_even_integer (hM : 2 ≤ M) (K2star : �
     -- `2K_2^*·(2K_2^*)^n = (2K_2^*)^{n+1}` とスカラーの積の可換性。
     -- `(2K_2^*)^{n+1}` の指数 `n+1` は `n = 2k+1` で `2(k+1)`
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * (k + 1))) • integerHatZ M μ := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         calc
-          _ = ((K2star * (((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * k + 1)) * 2)) := by simp only [mul_assoc]
-          _ = ((2 * (K2star * (((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * k + 1))))) := by rw [mul_comm (K2star * (((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * k + 1))) 2]
-          _ = (((2 * K2star) * (((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * k + 1)))) := by simp only [mul_assoc]
-          _ = (((((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * k + 1)) * (2 * K2star))) := by rw [mul_comm (2 * K2star) (((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * k + 1))]
-          _ = ((((-1 : ℂ) ^ (k + 1)) * ((2 * K2star) ^ (2 * k + 1) * (2 * K2star)))) := by simp only [mul_assoc]
-          _ = ((((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * (k + 1)))) := by rw [show 2 * (k + 1) = (2 * k + 1) + 1 by omega, pow_succ (2 * K2star) (2 * k + 1)]
+          _ = ((K2star * (((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * k + 1)) * 2)) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((2 * (K2star * (((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * k + 1))))) := by rw [complex_numbers_form_a_field_mul_comm (K2star * (((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * k + 1))) 2]
+          _ = (((2 * K2star) * (((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * k + 1)))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = (((((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * k + 1)) * (2 * K2star))) := by rw [complex_numbers_form_a_field_mul_comm (2 * K2star) (((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * k + 1))]
+          _ = ((((-1 : ℂ) ^ (k + 1)) * ((2 * K2star) ^ (2 * k + 1) * (2 * K2star)))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((((-1 : ℂ) ^ (k + 1)) * (2 * K2star) ^ (2 * (k + 1)))) := by rw [show 2 * (k + 1) = (2 * k + 1) + 1 by omega, complex_power_succ_integer (2 * K2star) (2 * k + 1)]
 /-- **本文 (h2.z−) の偶数側**: `n = 2k` のとき `(-1)^k (2K_2^*)^{2k} hat(Z)_μ^{(-)}`。 -/
 theorem nesting_H2_hatZMinus_even_integer (hM : 2 ≤ M) (K2star : ℂ) (μ : ℤ) (k : ℕ) :
     adPow (K2star • H2 M) (2 * k) (integerHatZ M μ)
@@ -315,10 +324,10 @@ theorem nesting_H2_hatZMinus_even_integer (hM : 2 ≤ M) (K2star : ℂ) (μ : �
         -- `0` 重の交換子の規約
         = integerHatZ M μ := by rw [Nat.mul_zero, adPow_zero]
       -- `1` はスカラー倍の単位元
-      _ = ((1 : ℂ) * 1) • integerHatZ M μ := by rw [mul_one, one_smul]
+      _ = ((1 : ℂ) * 1) • integerHatZ M μ := by rw [complex_numbers_form_a_field_mul_one, one_smul_tensorPow]
       -- `α^0 = 1` を `α = -1` と `α = 2K_2^*` へ
       _ = ((-1 : ℂ) ^ 0 * (2 * K2star) ^ (2 * 0)) • integerHatZ M μ := by
-          rw [pow_zero, Nat.mul_zero, pow_zero]
+          rw [Nat.mul_zero, (complex_pow_zero_and_succ (-1 : ℂ)).1, (complex_pow_zero_and_succ (2 * K2star)).1]
   | succ k ih =>
     exact nesting_H2_hatZMinus_step_odd_to_even_integer hM K2star μ k
       (nesting_H2_hatZMinus_step_even_to_odd_integer hM K2star μ k ih)
@@ -352,15 +361,15 @@ theorem nesting_H2_hatY_step_even_to_odd_integer (hM : 2 ≤ M) (K2star : ℂ) (
     -- `2K_2^*·(2K_2^*)^n = (2K_2^*)^{n+1}` とスカラーの積の可換性。
     -- 続く `((n+1)-1)/2 = n/2` は `n = 2k` で両辺とも `k`
     _ = ((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)) • integerHatZ M μ := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         calc
-          _ = ((K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)) * 2)) := by simp only [mul_assoc]
-          _ = ((2 * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))))) := by rw [mul_comm (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))) 2]
-          _ = (((2 * K2star) * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)))) := by simp only [mul_assoc]
-          _ = (((((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)) * (2 * K2star))) := by rw [mul_comm (2 * K2star) (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))]
-          _ = ((((-1 : ℂ) ^ k) * ((2 * K2star) ^ (2 * k) * (2 * K2star)))) := by simp only [mul_assoc]
-          _ = ((((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))) := by rw [pow_succ]
+          _ = ((K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)) * 2)) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((2 * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))))) := by rw [complex_numbers_form_a_field_mul_comm (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))) 2]
+          _ = (((2 * K2star) * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = (((((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k)) * (2 * K2star))) := by rw [complex_numbers_form_a_field_mul_comm (2 * K2star) (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k))]
+          _ = ((((-1 : ℂ) ^ k) * ((2 * K2star) ^ (2 * k) * (2 * K2star)))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))) := by rw [complex_power_succ_integer]
 /-- 本文 (h2.y) の帰納段階 2（`n = 2k+1` 奇数 → `n+1` 偶数）。 -/
 theorem nesting_H2_hatY_step_odd_to_even_integer (hM : 2 ≤ M) (K2star : ℂ) (μ : ℤ) (k : ℕ)
     (ih : adPow (K2star • H2 M) (2 * k + 1) (integerHatY M μ)
@@ -381,22 +390,22 @@ theorem nesting_H2_hatY_step_odd_to_even_integer (hM : 2 ≤ M) (K2star : ℂ) (
         rw [commutator_H2_integerHatZ μ]
     -- `2K_2^*·(2K_2^*)^n = (2K_2^*)^{n+1}` とスカラーの積の可換性
     _ = ((-1 : ℂ) * (-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1 + 1)) • integerHatY M μ := by
-        rw [smul_smul]
+        rw [scalar_multiple_is_associative_tensorPow]
         congr 1
         calc
           _ = (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1)) * ((-1 : ℂ) * 2)) := by rw [show (-2 : ℂ) = (-1 : ℂ) * 2 by ring]
-          _ = (((K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))) * ((-1 : ℂ) * 2))) := by simp only [mul_assoc]
-          _ = ((((-1 : ℂ) * 2) * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))))) := by rw [mul_comm (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))) ((-1 : ℂ) * 2)]
-          _ = (((-1 : ℂ) * (2 * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1)))))) := by simp only [mul_assoc]
-          _ = ((-1 : ℂ) * ((2 * K2star) * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1)))) := by simp only [mul_assoc]
-          _ = ((-1 : ℂ) * ((((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1)) * (2 * K2star))) := by rw [mul_comm (2 * K2star) (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))]
-          _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k) * ((2 * K2star) ^ (2 * k + 1) * (2 * K2star)))) := by simp only [mul_assoc]
-          _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1 + 1))) := by rw [pow_succ (2 * K2star) (2 * k + 1)]
-          _ = ((-1 : ℂ) * ((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1 + 1)) := by simp only [mul_assoc]
+          _ = (((K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))) * ((-1 : ℂ) * 2))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((((-1 : ℂ) * 2) * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))))) := by rw [complex_numbers_form_a_field_mul_comm (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))) ((-1 : ℂ) * 2)]
+          _ = (((-1 : ℂ) * (2 * (K2star * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1)))))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((-1 : ℂ) * ((2 * K2star) * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1)))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((-1 : ℂ) * ((((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1)) * (2 * K2star))) := by rw [complex_numbers_form_a_field_mul_comm (2 * K2star) (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1))]
+          _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k) * ((2 * K2star) ^ (2 * k + 1) * (2 * K2star)))) := by simp only [complex_numbers_form_a_field_mul_assoc]
+          _ = ((-1 : ℂ) * (((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1 + 1))) := by rw [complex_power_succ_integer (2 * K2star) (2 * k + 1)]
+          _ = ((-1 : ℂ) * ((-1 : ℂ) ^ k) * (2 * K2star) ^ (2 * k + 1 + 1)) := by simp only [complex_numbers_form_a_field_mul_assoc]
     -- `(-1)·(-1)^k = (-1)^{k+1}`。続く `(n-1)/2+1 = (n+1)/2` は `n = 2k+1` で両辺とも `k+1`、
     -- `(2K_2^*)^{n+1}` の指数 `n+1` は `2(k+1)`
     _ = ((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * (k + 1))) • integerHatY M μ := by
-        rw [← pow_succ', show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
+        rw [← complex_power_succ_left_integer, show 2 * k + 1 + 1 = 2 * (k + 1) by ring]
 
 /-- **本文 (h2.y) の偶数側**: `n = 2k` のとき `(-1)^k (2K_2^*)^{2k} hat(Y)_μ`。 -/
 theorem nesting_H2_hatY_even_integer (hM : 2 ≤ M) (K2star : ℂ) (μ : ℤ) (k : ℕ) :
@@ -409,10 +418,10 @@ theorem nesting_H2_hatY_even_integer (hM : 2 ≤ M) (K2star : ℂ) (μ : ℤ) (k
         -- `0` 重の交換子の規約
         = integerHatY M μ := by rw [Nat.mul_zero, adPow_zero]
       -- `1` はスカラー倍の単位元
-      _ = ((1 : ℂ) * 1) • integerHatY M μ := by rw [mul_one, one_smul]
+      _ = ((1 : ℂ) * 1) • integerHatY M μ := by rw [complex_numbers_form_a_field_mul_one, one_smul_tensorPow]
       -- `α^0 = 1` を `α = -1` と `α = 2K_2^*` へ
       _ = ((-1 : ℂ) ^ 0 * (2 * K2star) ^ (2 * 0)) • integerHatY M μ := by
-          rw [pow_zero, Nat.mul_zero, pow_zero]
+          rw [Nat.mul_zero, (complex_pow_zero_and_succ (-1 : ℂ)).1, (complex_pow_zero_and_succ (2 * K2star)).1]
   | succ k ih =>
     exact nesting_H2_hatY_step_odd_to_even_integer hM K2star μ k
       (nesting_H2_hatY_step_even_to_odd_integer hM K2star μ k ih)

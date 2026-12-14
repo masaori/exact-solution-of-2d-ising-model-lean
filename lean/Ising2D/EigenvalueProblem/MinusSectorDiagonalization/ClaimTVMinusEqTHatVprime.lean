@@ -75,8 +75,10 @@ theorem TVMinus_eq_TVprime (x : TensorPow M) :
         (Units.mul_inv w) (Units.inv_mul w) a b)
   have hsmul (w : (TensorPow M)ˣ) (c : ℂ) (a : TensorPow M) :
       TConj w (c • a) = c • TConj w a := by
-    simpa only [TConj_apply, TConjMatrix, zero_smul, add_zero] using
-      (linearity_of_T_on_check w c 0 a 0)
+    simpa only [TConj_apply] using
+      (conj_smul_tensorPow (w : TensorPow M)
+        (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M))
+        (Units.mul_inv w) (Units.inv_mul w) c a)
   have hmul (w : (TensorPow M)ˣ) (a b : TensorPow M) :
       TConj w (a * b) = TConj w a * TConj w b := by
     exact Conjugation.conj_mul_tensorPow (w : TensorPow M)
