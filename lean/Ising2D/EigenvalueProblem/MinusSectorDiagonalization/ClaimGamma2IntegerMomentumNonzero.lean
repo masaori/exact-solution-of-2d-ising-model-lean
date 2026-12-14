@@ -3,7 +3,6 @@
 零点の必要条件は本文の複素成分計算からこのファイル内で示す。
 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionIntegerMomentumIndexSet
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGamma1Gamma2OfThetaTilde
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusOneTimesIsNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
@@ -13,6 +12,10 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionFirstDualCouplingConstant
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 
 namespace Ising2D
 
@@ -61,13 +64,30 @@ theorem gamma2_integer_step1_a_mul_b (θ : ℝ) :
   set e₁ := Complex.exp (Complex.I * (θ : ℂ))
   set e₂ := Complex.exp (-(Complex.I * (θ : ℂ)))
   set r : ℂ := (P.const.s2star : ℂ) * ((P.const.s2star⁻¹ : ℝ) : ℂ)
+  have swap_adjacent (x y z : ℂ) : x * (y * z) = y * (x * z) := by
+    calc
+      x * (y * z) = (x * y) * z := (complex_numbers_form_a_field_mul_assoc x y z).symm
+      _ = (y * x) * z := by rw [complex_numbers_form_a_field_mul_comm x y]
+      _ = y * (x * z) := complex_numbers_form_a_field_mul_assoc y x z
+  have regroup (a b c d e f : ℂ) :
+      (a * b * c) * (d * e * f) = (a * d) * (b * e) * (c * f) := by
+    calc
+      (a * b * c) * (d * e * f) = a * (b * (c * (d * (e * f)))) := by
+        simp only [complex_numbers_form_a_field_mul_assoc]
+      _ = a * (d * (b * (e * (c * f)))) := by
+        rw [swap_adjacent c d (e * f)]
+        rw [swap_adjacent b d (c * (e * f))]
+        rw [swap_adjacent c e f]
+      _ = (a * d) * (b * e) * (c * f) := by
+        simp only [complex_numbers_form_a_field_mul_assoc]
   calc (Complex.I * e₁ * (P.const.s2star : ℂ)) * ((-Complex.I) * e₂ * ((P.const.s2star⁻¹ : ℝ) : ℂ))
       = (Complex.I * (-Complex.I)) * (e₁ * e₂) * r := by
-        simp only [r]; ring                              -- ℂ の積の結合律と可換律（`complex_numbers_form_a_field`）
+        simpa only [r] using regroup Complex.I e₁ (P.const.s2star : ℂ)
+          (-Complex.I) e₂ ((P.const.s2star⁻¹ : ℝ) : ℂ)
     _ = (Complex.I * ((-1) * Complex.I)) * (e₁ * e₂) * r := by
         rw [neg_one_mul]                                 -- `multiply_by_minus_one` の `-i := (-1_ℂ)i`
     _ = ((-1) * (Complex.I * Complex.I)) * (e₁ * e₂) * r := by
-        ring                                             -- ℂ の積の結合律と可換律（`complex_numbers_form_a_field`）
+        rw [swap_adjacent Complex.I (-1 : ℂ) Complex.I]
     _ = ((-1) * (-1)) * (e₁ * e₂) * r := by
         rw [Complex.I_mul_I]                             -- `definition_of_cc` の積で `(0,1)(0,1) = (-1,0)`
     _ = 1 * (e₁ * e₂) * r := by
@@ -79,13 +99,14 @@ theorem gamma2_integer_step1_a_mul_b (θ : ℝ) :
     _ = 1 * 1 * r := by
         rw [complex_scalar_exp_zero]                     -- `scalar_exp_zero` を `K = ℂ` で
     _ = 1 * 1 * ((P.const.s2star * P.const.s2star⁻¹ : ℝ) : ℂ) := by
-        rw [Complex.ofReal_mul]                          -- `real_inclusion_preserves_product`
+        rw [← real_inclusion_mul]                         -- `real_inclusion_preserves_product`
     _ = 1 * 1 * ((1 : ℝ) : ℂ) := by
         rw [mul_inv_cancel₀ hs]                          -- `s_2^*(s_2^*)^{-1} = 1`
     _ = 1 * 1 * 1 := by
         rw [Complex.ofReal_one]                          -- `inclusion_rr_to_cc` の略記 `1_ℂ = (1)_ℂ`
     _ = 1 := by
-        rw [mul_one, mul_one]                            -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
+        rw [complex_numbers_form_a_field_mul_one, complex_numbers_form_a_field_mul_one]
+                                                       -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
 
 /-- **人手証明 `gamma_2_theta_integer_momentum_nonzero` の Step 1**: `a(θ) ≠ 0_ℂ`。 -/
 theorem gamma2_integer_step1_a_ne_zero (θ : ℝ) :
@@ -99,7 +120,7 @@ theorem gamma2_integer_step1_a_ne_zero (θ : ℝ) :
       _ = 0 * ((-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * ((P.const.s2star⁻¹ : ℝ) : ℂ)) := by
           rw [ha]
       _ = 0 := complex_zero_times_is_zero _
-  exact one_ne_zero h10
+  exact complex_numbers_form_a_field_chain_one_ne_zero h10
 
 /-- **人手証明 `gamma_2_theta_integer_momentum_nonzero` の Step 1**（零点の必要条件）: `γ_2(θ) = 0_ℂ` なら
 `c_1cos θ = s_1c_2` かつ `sin θ = 0`。本文の同値の鎖の左から右への向き（6 段）で、`w(θ)` の成分の鎖と、
@@ -115,12 +136,13 @@ theorem gamma2_integer_step1_zero (θ : ℝ) (h : gamma2 P.const θ = 0) :
   -- 2 段目: `a(θ)w(θ) = 0_ℂ` から `w(θ) = 0_ℂ`（本文の 6 行）
   have hw0 : w = 0 :=
     calc w
-        = 1 * w := (one_mul w).symm                    -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
-      _ = (b * a) * w := by rw [mul_comm b a, gamma2_integer_step1_a_mul_b P θ]
+        = 1 * w := (complex_numbers_form_a_field_one_mul w).symm
+                                                       -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
+      _ = (b * a) * w := by rw [complex_numbers_form_a_field_mul_comm b a, gamma2_integer_step1_a_mul_b P θ]
                                                        -- 逆元の鎖と積の可換律（`complex_numbers_form_a_field`）
-      _ = b * (a * w) := mul_assoc _ _ _               -- 積の結合律（`complex_numbers_form_a_field`）
+      _ = b * (a * w) := complex_numbers_form_a_field_mul_assoc _ _ _
       _ = b * 0 := by rw [haw]                         -- 仮定 `a(θ)w(θ) = 0_ℂ`
-      _ = 0 * b := mul_comm _ _                        -- 積の可換律（`complex_numbers_form_a_field`）
+      _ = 0 * b := complex_numbers_form_a_field_mul_comm _ _
       _ = 0 := complex_zero_times_is_zero _            -- `complex_zero_times_is_zero`
   -- 本文の四行の鎖: 複素数の差を和に直し、三つの積を成分ごとに計算する
   have hw_components :
@@ -166,7 +188,7 @@ theorem cos_thetaInteger_eq_neg_one_of_sin_eq_zero
   have hMR : (((inclusionNNtoZZ M : ℤ) : ℝ)) ≠ 0 := by
     rw [inclusionNNtoZZ_eq_natCast]
     exact Nat.cast_ne_zero.mpr (by omega)
-  have hpi : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
+  have hpi : Real.pi ≠ 0 := ne_of_gt pi_is_positive
   obtain ⟨k, hk⟩ : ∃ k : ℤ, thetaInteger M μ = (k : ℝ) * Real.pi := by
     obtain ⟨n, hn⟩ := Real.sin_eq_zero_iff.1 hsin
     exact ⟨n, hn.symm⟩
@@ -202,10 +224,26 @@ theorem cos_thetaInteger_eq_neg_one_of_sin_eq_zero
           simpa only [one_mul] using h
         omega
     · exact hodd
+  obtain ⟨l, hl⟩ := hkodd
+  have hkcast : (k : ℝ) = 2 * (l : ℝ) + 1 := by
+    calc (k : ℝ) = (((2 * l + 1 : ℤ)) : ℝ) := by rw [hl]
+      _ = (((2 * l : ℤ)) : ℝ) + ((1 : ℤ) : ℝ) := inclusion_zz_to_rr_preserves_sum _ _
+      _ = ((2 : ℤ) : ℝ) * (l : ℝ) + ((1 : ℤ) : ℝ) := by
+        rw [inclusion_zz_to_rr_preserves_product]
+      _ = ((2 : ℤ) : ℝ) * (l : ℝ) + 1 := by
+        rw [inclusion_zz_to_rr_of_one_intCast]
+      _ = (((1 + 1 : ℤ) : ℝ) * (l : ℝ)) + 1 := by norm_num
+      _ = (((1 : ℤ) : ℝ) + ((1 : ℤ) : ℝ)) * (l : ℝ) + 1 := by
+        rw [inclusion_zz_to_rr_preserves_sum 1 1]
+      _ = (1 + 1 : ℝ) * (l : ℝ) + 1 := by
+        rw [inclusion_zz_to_rr_of_one_intCast]
+      _ = 2 * (l : ℝ) + 1 := by rw [← real_two_eq_one_add_one]
   calc
     Real.cos (thetaInteger M μ) = Real.cos ((k : ℝ) * Real.pi) := by rw [hk]
-    _ = (-1 : ℝ) ^ k := Real.cos_int_mul_pi k
-    _ = -1 := hkodd.neg_one_zpow
+    _ = Real.cos ((2 * (l : ℝ) + 1) * Real.pi) := by rw [hkcast]
+    _ = Real.cos (Real.pi + (l : ℝ) * (2 * Real.pi)) := by congr 1; ring
+    _ = Real.cos Real.pi := Real.cos_add_int_mul_two_pi Real.pi l
+    _ = -1 := Real.cos_pi
 
 /-- 本文 `gamma_2_theta_integer_momentum_nonzero`。 -/
 theorem gamma2_thetaInteger_ne_zero
@@ -231,7 +269,7 @@ theorem gamma2_thetaInteger_ne_zero
   have hlt : (0 : ℝ) < 0 := by
     calc
       (0 : ℝ) < P.const.s1 * P.const.c2 :=
-          real_product_of_positives_is_positive _ _ P.s1_pos hc2_pos
+          mul_pos P.s1_pos hc2_pos  -- `set_and_algebra_notation` の ℝ の順序体公理
       _ = -P.const.c1 := hchain
       _ < 0 := neg_neg_of_pos hc1_pos
   exact lt_irrefl 0 hlt

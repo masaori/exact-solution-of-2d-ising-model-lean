@@ -8232,7 +8232,7 @@ s_1c_2
         String.raw`\begin{aligned}
 0
 &< s_1c_2
-   \quad (\because \text{Step 0 の } s_1 > 0,\ c_2 > 0 \text{ と正数の積}) \\
+   \quad (\because \text{Step 0 の } s_1 > 0,\ c_2 > 0 \text{ と }\mathbb R\text{ の順序体公理。}\blkref{set_and_algebra_notation}) \\
 &= -c_1
    \quad (\because \text{直前の鎖}) \\
 &< 0
@@ -15584,7 +15584,7 @@ w
 &= 1_{\mathbb{C}}\,\hat{n}_\mu + \left(1_{\mathbb{C}}+\left(-1_{\mathbb{C}}\right)\cdot 1_{\mathbb{C}}\right)\left(I - \hat{n}_\mu\right)
   \quad \left(\because\ \blkref{multiply_by_minus_one}\ (z \to 1_{\mathbb{C}})\right) \\
 &= 1_{\mathbb{C}}\,\hat{n}_\mu + \left(1_{\mathbb{C}}+\left(-1_{\mathbb{C}}\right)\right)\left(I - \hat{n}_\mu\right)
-  \quad \left(\because\ \blkref{complex_numbers_form_a_field}\ \text{の乗法の単位元}\right) \\
+  \quad \left(\because\ \blkref{complex_one_is_multiplicative_identity}\ \text{の乗法の単位元}\right) \\
 &= 1_{\mathbb{C}}\,\hat{n}_\mu + 0_{\mathbb{C}}\left(I - \hat{n}_\mu\right)
   \quad \left(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の逆元}\right) \\
 &= \hat{n}_\mu + 0_{\mathbb{C}}\left(I - \hat{n}_\mu\right)

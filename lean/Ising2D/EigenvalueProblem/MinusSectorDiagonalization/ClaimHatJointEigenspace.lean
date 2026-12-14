@@ -40,6 +40,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
@@ -257,9 +258,9 @@ theorem coefFactor_of_mem {T : Finset (HatIdx M)} {μ : HatIdx M} (h : μ ∈ T)
                                                         -- `def_complex_difference`（`z → 1_ℂ`、`w → 1_ℂ`）
     _ = (1 : ℂ) • F.nOp μ + (1 + (-1 : ℂ) * 1) • (1 - F.nOp μ) := by rw [neg_one_mul]
                                                         -- `multiply_by_minus_one`（`z → 1_ℂ`）
-    _ = (1 : ℂ) • F.nOp μ + (1 + (-1 : ℂ)) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_mul_one]
+    _ = (1 : ℂ) • F.nOp μ + (1 + (-1 : ℂ)) • (1 - F.nOp μ) := by rw [complex_one_is_multiplicative_identity_right]
                                                         -- `complex_numbers_form_a_field` の乗法の単位元
-    _ = (1 : ℂ) • F.nOp μ + (0 : ℂ) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_add_neg]
+    _ = (1 : ℂ) • F.nOp μ + (0 : ℂ) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_chain_add_neg]
                                                         -- `complex_numbers_form_a_field` の加法の逆元
     _ = F.nOp μ + (0 : ℂ) • (1 - F.nOp μ) := by rw [one_smul_tensorPow]
                                                         -- `scalar_multiple_by_one`（`A → n̂_μ`）
@@ -281,7 +282,7 @@ theorem coefFactor_of_notMem {T : Finset (HatIdx M)} {μ : HatIdx M} (h : μ ∉
                                                         -- `multiply_by_minus_one`（`z → 0_ℂ`）
     _ = (0 : ℂ) • F.nOp μ + (1 + 0 : ℂ) • (1 - F.nOp μ) := by rw [complex_times_zero_is_zero]
                                                         -- `complex_times_zero_is_zero`（`z → −1_ℂ`）
-    _ = (0 : ℂ) • F.nOp μ + (1 : ℂ) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_add_zero]
+    _ = (0 : ℂ) • F.nOp μ + (1 : ℂ) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_chain_add_zero]
                                                         -- `complex_numbers_form_a_field` の加法の単位元
     _ = 0 + (1 : ℂ) • (1 - F.nOp μ) := by rw [zero_smul_tensorPow]
                                                         -- `zero_scalar_multiple_is_zero_matrix`（`A → n̂_μ`）
