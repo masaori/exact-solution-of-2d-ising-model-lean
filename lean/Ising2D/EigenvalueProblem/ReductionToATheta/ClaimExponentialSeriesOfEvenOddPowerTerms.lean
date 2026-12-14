@@ -54,11 +54,11 @@
 - 中間目標「各項」の偶数の 5 行目と奇数の 8 行目は、準備の `a_n = x^n/n!`（`b_n = x^n/n!`）を `(1/n!)x^n` の位置に当てる。
   `x^n/n! = (1/n!)x^n` は実数の四則で、人手はこの並べ替えを書いていない。Lean は同じ段の中で `ring` で埋める。
 - `def_matrix_sum`・`def_matrix_scalar_multiple`・`def_matrix_difference` は `matrix_sum_apply`・`matrix_smul_apply`・`matrix_sub_apply`、
-  `finite_sum_of_complex_sums` は `finite_sum_of_complex_sums`、人手 8 行目の「実数の有限和の分配律」のうち
-  共通の因子 `1/2` を外へ出すことと差を分けることは `finite_sum_of_real_scalar_multiples`・`finite_sum_of_real_differences`（いずれも具体版）。
+  `finite_sum_of_complex_sums` は `finite_sum_of_complex_sums`。人手 8 行目の「実数の有限和の分配律」は
+  `Finset.mul_sum`・`Finset.sum_add_distrib`・`Finset.sum_sub_distrib` である。
 - `finite_sum_of_matrices_entrywise` は具体版 `finite_sum_of_matrices_entrywise`（添字 `Fin (N + 1)`）。
   多項の `real_inclusion_preserves_finite_sum` は具体版 `real_inclusion_of_finite_sum_fintype`（添字 `Fin (N + 1)`）。名前だけの根拠「ℂ の有限和の分配律」は `Finset.sum_mul`・`Finset.mul_sum`、
-  「実数の有限和の分配律」のうち ℝ の和の有限和を分けることは `Finset.sum_add_distrib`（人手のラベルが無い）。
+  「実数の有限和の分配律」は本文でラベルを引かない実数の演算律である。
   `def_cosh_sinh` は Lean で定義し直していないので mathlib の `Real.cosh`・`Real.sinh`。
 - 中間目標「部分和」の 9 行目は、人手 8 行目の `(1/2)(…)` を定義の `(…)/2` へ並べ替える `1/2·y = y/2`（実数の四則）を含む。
   人手はこの並べ替えを書いていない。Lean は同じ段の中で `one_div_mul_eq_div` で埋める。
@@ -87,6 +87,8 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionFactorial
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Data.Matrix.Basic
@@ -283,8 +285,7 @@ theorem evenOddPartialSum_apply (A B : Matrix (Fin d) (Fin d) ℂ) (x : ℝ) (c 
           + (c * ((1 / 2 * (∑ n : Fin (N + 1), x ^ (n : ℕ) / ((n : ℕ) ! : ℝ)
             - ∑ n : Fin (N + 1), (-x) ^ (n : ℕ) / ((n : ℕ) ! : ℝ)) : ℝ) : ℂ)) * B p q := by
         -- 人手 8: 実数の有限和の分配律。各項を `a_n = (1/2)(x^n/n! + (-x)^n/n!)`・`b_n = (1/2)(x^n/n! - (-x)^n/n!)` と
-        -- 書き直し（ℝ の四則）、`finite_sum_of_real_scalar_multiples` で `1/2` を外へ、`Finset.sum_add_distrib`（ℝ の和の有限和。
-        -- Lean の具体版は無い）と `finite_sum_of_real_differences` で和を分ける
+        -- 書き直し（ℝ の四則）、実数の有限和の分配律で `1/2` を外へ出し、和と差を分ける
         have ha : ∀ n : Fin (N + 1), evenOddCoeffA x n
             = 1 / 2 * (x ^ (n : ℕ) / ((n : ℕ) ! : ℝ) + (-x) ^ (n : ℕ) / ((n : ℕ) ! : ℝ)) := fun n => by
           rw [evenOddCoeffA]; ring
@@ -292,8 +293,7 @@ theorem evenOddPartialSum_apply (A B : Matrix (Fin d) (Fin d) ℂ) (x : ℝ) (c 
             = 1 / 2 * (x ^ (n : ℕ) / ((n : ℕ) ! : ℝ) - (-x) ^ (n : ℕ) / ((n : ℕ) ! : ℝ)) := fun n => by
           rw [evenOddCoeffB]; ring
         simp only [ha, hb]
-        rw [finite_sum_of_real_scalar_multiples, finite_sum_of_real_scalar_multiples, Finset.sum_add_distrib,
-          finite_sum_of_real_differences]
+        rw [← Finset.mul_sum, ← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_sub_distrib]
     _ = ((evenOddAlpha x N : ℝ) : ℂ) * A p q + (c * ((evenOddBeta x N : ℝ) : ℂ)) * B p q := by
         -- 人手 9: `E_N, α_N, β_N` の定義（人手 8 行目の `(1/2)(…)` と定義の `(…)/2` の並べ替え `1/2·y = y/2` は ℝ の四則）
         rw [evenOddAlpha, evenOddBeta, expPartialSumReal, expPartialSumReal, one_div_mul_eq_div, one_div_mul_eq_div]
@@ -409,8 +409,8 @@ theorem evenOddBeta_sub_sinh_abs_le (x : ℝ) (N : ℕ) :
 ノルムは `def_matrix_norm` の行列ノルム（成分の絶対値の二乗和の平方根）と値が一致する mathlib の Frobenius ノルムである
 （一致は `matrix_frobenius_norm_eq_sqrt_sum_sq`。`ClaimScalarSequenceTimesMatrixConverges.lean` と同じ入れ方）。
 `‖A‖ ≥ 0`・`|c| ≥ 0` は `matrix_frobenius_norm_nonneg`・`complex_norm_mk_eq_sqrt_sq_add_sq` の最後の成分で引く。人手 `matrix_norm_triangle_inequality` (2)・(3) は
-このノルムでの `norm_smul`・`norm_add_le`、`abs_basic_properties` (4)・(6) は `norm_mul`・`Complex.norm_real` と
-`Real.norm_eq_abs`（Lean の具体版は無い）。 -/
+このノルムでの具体版 `matrix_norm_smul`・`matrix_norm_add_le`、`abs_basic_properties` (3)・(5) は具体版
+`abs_basic_properties_mul`・`abs_basic_properties_ofReal` である。 -/
 
 section Norm
 
@@ -433,17 +433,17 @@ theorem evenOddPartialSum_sub_limit_norm_le (A B : Matrix (Fin d) (Fin d) ℂ) (
         rw [evenOddPartialSum_sub_limit A B x c T hTe hTo N] -- 人手 1: 差の中間目標
     _ ≤ ‖((evenOddAlpha x N - Real.cosh x : ℝ) : ℂ) • A‖
           + ‖(c * ((evenOddBeta x N - Real.sinh x : ℝ) : ℂ)) • B‖ :=
-        norm_add_le _ _                                       -- 人手 2: `matrix_norm_triangle_inequality` (3)
+        matrix_norm_add_le _ _                                -- 人手 2: `matrix_norm_triangle_inequality` (3)
     _ = ‖((evenOddAlpha x N - Real.cosh x : ℝ) : ℂ)‖ * ‖A‖
           + ‖c * ((evenOddBeta x N - Real.sinh x : ℝ) : ℂ)‖ * ‖B‖ := by
-        rw [norm_smul, norm_smul]                             -- 人手 3: `matrix_norm_triangle_inequality` (2) を 2 項へ同時適用
+        rw [matrix_norm_smul, matrix_norm_smul]               -- 人手 3: `matrix_norm_triangle_inequality` (2) を 2 項へ同時適用
     _ = ‖((evenOddAlpha x N - Real.cosh x : ℝ) : ℂ)‖ * ‖A‖
           + (‖c‖ * ‖((evenOddBeta x N - Real.sinh x : ℝ) : ℂ)‖) * ‖B‖ := by
-        rw [norm_mul]                                         -- 人手 4: `abs_basic_properties` (4)
+        rw [abs_basic_properties_mul]                         -- 人手 4: `abs_basic_properties` (3)
     _ = |evenOddAlpha x N - Real.cosh x| * ‖A‖
           + (‖c‖ * |evenOddBeta x N - Real.sinh x|) * ‖B‖ := by
-        rw [Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs]
-                                                              -- 人手 5: `abs_basic_properties` (6) を 2 箇所へ同時適用
+        rw [abs_basic_properties_ofReal, abs_basic_properties_ofReal]
+                                                              -- 人手 5: `abs_basic_properties` (5) を 2 箇所へ同時適用
     _ ≤ (evenOddErrPlus x N + evenOddErrMinus x N) / 2 * ‖A‖
           + (‖c‖ * ((evenOddErrPlus x N + evenOddErrMinus x N) / 2)) * ‖B‖ := by
         have hA : ‖A‖ ≥ 0 := matrix_frobenius_norm_nonneg A    -- `def_matrix_norm` の `‖A‖ ∈ ℝ_{≥0}`

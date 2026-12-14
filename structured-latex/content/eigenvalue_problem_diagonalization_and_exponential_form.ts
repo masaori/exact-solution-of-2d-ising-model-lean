@@ -4046,9 +4046,7 @@ A(\theta)(cv)
         math(String.raw`\geq 1`),
         "）の ",
         ref("definition_of_sqrt_r_positive"),
-        " の平方根（",
-        ref("sqrt_nonnegative_existence_uniqueness"),
-        "）、",
+        " の平方根、",
         math(String.raw`x_{\mathbb{C}}`),
         " は ",
         ref("inclusion_rr_to_cc"),
@@ -4597,9 +4595,23 @@ d\,u
         math(String.raw`g \to \check{P}_\mu`),
         "）から ",
         math(String.raw`\check{P}_\mu \in R^{\times}`),
-        " であり、",
-        ref("def_invertible_elements_of_R"),
-        " の逆元の一意性から ",
+        " である。逆元の一意性は次の鎖で示す。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\check{P}_\mu^{-1}
+&= \check{P}_\mu^{-1}I
+&&\bigl(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\ \text{を右辺から左辺へ}\bigr)\\
+&= \check{P}_\mu^{-1}(\check{P}_\mu h)
+&&\bigl(\because\ \blkref{two_sided_inverse_of_two_by_two_with_nonzero_det}\ \text{の}\ \check{P}_\mu h=I\bigr)\\
+&= (\check{P}_\mu^{-1}\check{P}_\mu)h
+&&\bigl(\because\ \blkref{mat_mult_associative}\ \text{を右辺から左辺へ}\bigr)\\
+&= Ih
+&&\bigl(\because\ \blkref{def_invertible_elements_of_R}\ \text{の}\ g^{-1}g=I\bigr)\\
+&= h
+&&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\bigr)
+\end{aligned}`),
+      paragraph([
+        "よって ",
         math(String.raw`\check{P}_\mu^{-1} = h`),
         "、特に ",
         math(String.raw`\check{P}_\mu\check{P}_\mu^{-1} = I_{\mathrm{Mat}(2,\mathbb{C})}`),

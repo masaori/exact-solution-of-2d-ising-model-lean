@@ -4071,9 +4071,7 @@ A(\theta)(cv)
         math(String.raw`\sqrt{M_{\mathrm{col}}} \in \mathbb{R}`),
         " is the square root in the sense of ",
         ref("definition_of_sqrt_r_positive"),
-        " (",
-        ref("sqrt_nonnegative_existence_uniqueness"),
-        "), of ",
+        " of ",
         math(String.raw`\iota_{\mathbb{Z}\to\mathbb{R}}(M_{\mathrm{col}}) \in \mathbb{R}_{\geq 0}`),
         " (",
         ref("inclusion_zz_to_rr"),
@@ -4632,9 +4630,23 @@ d\,u
         math(String.raw`g \to \check{P}_\mu`),
         ") gives ",
         math(String.raw`\check{P}_\mu \in R^{\times}`),
-        ", and the uniqueness of the inverse in ",
-        ref("def_invertible_elements_of_R"),
-        " gives ",
+        ". The uniqueness of the inverse follows from the chain",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\check{P}_\mu^{-1}
+&= \check{P}_\mu^{-1}I
+&&\bigl(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\ \text{from right to left}\bigr)\\
+&= \check{P}_\mu^{-1}(\check{P}_\mu h)
+&&\bigl(\because\ \blkref{two_sided_inverse_of_two_by_two_with_nonzero_det}\ \text{gives}\ \check{P}_\mu h=I\bigr)\\
+&= (\check{P}_\mu^{-1}\check{P}_\mu)h
+&&\bigl(\because\ \blkref{mat_mult_associative}\ \text{from right to left}\bigr)\\
+&= Ih
+&&\bigl(\because\ \blkref{def_invertible_elements_of_R}\ \text{gives}\ g^{-1}g=I\bigr)\\
+&= h
+&&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\bigr)
+\end{aligned}`),
+      paragraph([
+        "Thus ",
         math(String.raw`\check{P}_\mu^{-1} = h`),
         "; in particular, ",
         math(String.raw`\check{P}_\mu\check{P}_\mu^{-1} = I_{\mathrm{Mat}(2,\mathbb{C})}`),
