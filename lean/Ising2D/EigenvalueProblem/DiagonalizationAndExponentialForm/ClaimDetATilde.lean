@@ -1,20 +1,18 @@
 /-
-# `det A(θ~_μ) = 1` と `γ_1(θ~_μ) > 1`（**具体版**）
+# `γ_1(θ~_μ)^2 = 1 + |γ_2(θ~_μ)|^2` と `γ_1(θ~_μ) > 1`（**具体版**）
 
 対応する人手証明のラベル: `det_A_theta_tilde`, `gamma1_gt_1_theta_tilde`
 （`structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts` の
 `Athetatilde_006_claim_det_A`, `Athetatilde_007_claim_gamma1_gt_1`）
 
-**必要十分版**: `Ising2D/NecSuf/GammaDetIdentity.lean`（`Ising2D.NecSuf.gamma_det_identity`。
-`det A = 1` は可換環の多項式恒等式である）と
-`Ising2D/NecSuf/ArcoshExp.lean`（`gamma1_gt_1_theta_tilde` の準備・背理の鎖・結論の段の
+**必要十分版**: `Ising2D/NecSuf/ArcoshExp.lean`（`gamma1_gt_1_theta_tilde` の準備・背理の鎖・結論の段の
 `Ising2D.NecSuf.sq_pos_of_pos_implication_chain`・`sq_le_one_of_le_one_chain`・`one_lt_of_sq_gt_one`）。
 導出は `ClaimDetATildeFromNecSuf.lean`。
 
 ## 形式化の方針
 
 * 人手証明は、準備（像の読み方）、第一の準備の 7 本の鎖、第二の準備の 3 本の鎖、第三の準備（三つの双曲線の関係）、
-  主張の左辺から始まる 4 本の鎖（第 2・第 1・第 3・最後の等式）から成る。鎖ごとに、人手の行と 1 段ずつの `calc` を置く。
+  主張の左辺から始まる 2 本の鎖（第 2・最後の等式）から成る。鎖ごとに、人手の行と 1 段ずつの `calc` を置く。
   `θ := θ~_μ`、`u := cos θ`、`v := sin θ` は `ℂ` へ埋めた `(Real.cos θ : ℂ)`・`(Real.sin θ : ℂ)` で書く
   （`γ_1, γ_2` が `ℂ` の元として定義されているため）。
   * 第三の準備の三つの双曲線の関係: `c_1^2 - s_1^2 = 1` は `IsingParam.c1_sq_sub_s1_sq`（`ℂ` の式として `IsingParam.c1_sq_sub_s1_sq_inclusion`）、
@@ -28,10 +26,8 @@
   * 第 2 の等式の鎖: 1〜29 行（展開と `c_2s_2^* = c_2^*` による `c_2` の消去）は `gamma1_sq_add_gamma2_mul_chain_first_half`、
     30〜57 行（`u` の 1 次の項の相殺、くくり出し、双曲線の関係の代入）は `gamma1_sq_add_gamma2_mul_chain_second_half`、
     鎖全体は `gamma1_sq_add_gamma2_mul_thetaTilde` である。
-  * 第 1 の等式の鎖: 1〜9 行は `det_AMat_eq_gamma1_sq_add`、10 行目（上の第 2 の等式の鎖）を当てた主張は `det_AMat_thetaTilde_eq_one`。
-  * 第 3 の等式の鎖と対の比較は `lambda_mul_lambda_thetaTilde`。
   * 最後の等式 `γ_1^2 = 1 + r^2` は `gamma1R_sq_thetaTilde`。
-* **双対関係が要る。** `det A(θ) = 1` は `A(θ)` の定義だけからは出ず、
+* **双対関係が要る。** 最後の等式に使う `γ_1(θ)^2 + γ_2(θ)γ_2(-θ) = 1` には、
   (iii) `c_2 s_2^* = c_2^*`（双対関係 `sinh 2K_2 · sinh 2K_2^* = 1` の帰結）が要る。
   人手証明の第三の準備は (iii) を `duality_c2_star_eq_s2_star_c2` として引用している。
   `IsingConst` の上の補助定理（`c2_mul_s2star_inclusion`・`gamma1_sq_add_gamma2_mul_chain_first_half`）では (iii) を引数 `hdual` に取り、
@@ -123,32 +119,6 @@ theorem gamma1_eq_inclusion_form (K : IsingConst) (θ : ℝ) :
     _ = (K.c1 : ℂ) * (K.c2star : ℂ) - (K.s1 : ℂ) * (K.s2star : ℂ) * (Real.cos θ : ℂ) := by
         rw [← real_inclusion_mul, ← real_inclusion_mul, ← real_inclusion_mul]
                           -- `real_inclusion_preserves_product` を 3 箇所へ右辺から左辺へ
-
-/-- **人手証明 `det_A_theta_tilde` の第 1 の等式の鎖の 1〜9 行**（人手の 10 行のうち、最後の「上の第 2 の等式の鎖」の行を除く）:
-`det A(θ) = γ_1(θ)^2 + γ_2(θ)γ_2(-θ)`。最後の行は `det_AMat_thetaTilde_eq_one` で `gamma1_sq_add_gamma2_mul_thetaTilde` を当てる。 -/
-theorem det_AMat_eq_gamma1_sq_add (K : IsingConst) (θ : ℝ) :
-    (AMat K θ).det = gamma1 K θ ^ 2 + gamma2 K θ * gamma2 K (-θ) :=
-  calc (AMat K θ).det
-      = (!![gamma1 K θ, gamma2 K θ; -gamma2 K (-θ), gamma1 K θ]
-          : Matrix (Fin 2) (Fin 2) ℂ).det := by rw [AMat_eq]
-                          -- 2 行目: `def_gamma1_gamma2_of_theta`
-    _ = gamma1 K θ * gamma1 K θ - gamma2 K θ * (-gamma2 K (-θ)) := det_two_by_two_def _
-                          -- 3 行目: `def_det_two_by_two`
-    _ = gamma1 K θ * gamma1 K θ + (-(gamma2 K θ * (-gamma2 K (-θ)))) := complex_sub_eq_add_neg _ _
-                          -- 4 行目: `def_complex_difference`
-    _ = gamma1 K θ * gamma1 K θ + ((-1 : ℝ) : ℂ) * (gamma2 K θ * (((-1 : ℝ) : ℂ) * gamma2 K (-θ))) := by
-        rw [complex_neg_eq_ofReal_neg_one_mul, complex_neg_eq_ofReal_neg_one_mul]
-                          -- 5 行目: `multiply_by_minus_one` を 2 箇所へ
-    _ = gamma1 K θ * gamma1 K θ + (((-1 : ℝ) : ℂ) * ((-1 : ℝ) : ℂ)) * (gamma2 K θ * gamma2 K (-θ)) := by
-        rw [← complex_numbers_form_a_field_mul_assoc (gamma2 K θ) ((-1 : ℝ) : ℂ), complex_numbers_form_a_field_mul_comm (gamma2 K θ) ((-1 : ℝ) : ℂ), complex_numbers_form_a_field_mul_assoc ((-1 : ℝ) : ℂ) (gamma2 K θ), ← complex_numbers_form_a_field_mul_assoc]
-                          -- 6 行目: `complex_numbers_form_a_field` の積の結合律・可換律
-    _ = gamma1 K θ * gamma1 K θ + 1 * (gamma2 K θ * gamma2 K (-θ)) := by
-        rw [complex_minus_one_mul_minus_one]
-                          -- 7 行目: `minus_one_times_minus_one_is_one_in_cc`
-    _ = gamma1 K θ * gamma1 K θ + gamma2 K θ * gamma2 K (-θ) := by rw [complex_numbers_form_a_field_one_mul]
-                          -- 8 行目: `complex_numbers_form_a_field` の積の単位元
-    _ = gamma1 K θ ^ 2 + gamma2 K θ * gamma2 K (-θ) := by rw [square_of_complex_number_is_product]
-                          -- 9 行目: `square_of_complex_number_is_product` の `z^2 = zz` を右辺から左辺へ
 
 /-- **人手証明 `det_A_theta_tilde` の第一の準備の `e_+e_- = 1_ℂ`**（人手の 4 行）。
 人手の準備の `e_- := exp(-iθ)` の `-iθ` は `multiply_by_minus_one` の `-(iθ)` で、ここの `-(I * θ)` と同じ読みである。 -/
@@ -299,73 +269,14 @@ theorem complex_sub_sq_chain (x y : ℂ) :
     _ = x ^ 2 - 2 * (x * y) + y ^ 2 := by rw [square_of_complex_number_is_product x, square_of_complex_number_is_product y]
                           -- 18 行目: `square_of_complex_number_is_product` の `z^2 = zz` を 2 箇所へ右辺から左辺へ
 
-/-- 人手証明 `det_A_theta_tilde` の前置きの `2_ℂ i = (2·0 − 0·1, 2·1 + 0·0) = (0, 2) ≠ 0_ℂ`
-（`definition_of_cc` の積で成分を出し、第 2 成分が `0` でないので `0_ℂ = (0, 0)` と異なる）。 -/
-theorem det_prep_two_mul_I_ne_zero : (2 : ℂ) * Complex.I ≠ 0 := by
-  intro h
-  have hmk : (2 : ℂ) * Complex.I = ⟨2 * 0 - 0 * 1, 2 * 1 + 0 * 0⟩ := by
-    rw [complex_two_eq_ofReal_two, complex_ofReal_eq_mk, complex_I_eq_mk, complex_mk_mul_mk]
-                          -- `2_ℂ = (2, 0)`（`inclusion_rr_to_cc`）・`i = (0, 1)`（`def_imaginary_unit`）と `definition_of_cc` の積
-  have him : (2 * 1 + 0 * 0 : ℝ) = 0 := congrArg Complex.im (hmk.symm.trans h)
-                          -- 仮定 `2_ℂ i = 0_ℂ` の第 2 成分（`0_ℂ = (0, 0)`）
-  rw [mul_one, mul_zero, add_zero] at him
-                          -- 第 2 成分 `2·1 + 0·0 = 2`（`ℝ` の計算）
-  exact two_ne_zero him   -- `ℝ` で `2 ≠ 0`
-
-/-- **人手証明 `det_A_theta_tilde` の第一の準備の `u + iv = e_+`**（`u = (cos θ)_ℂ`、`v = (sin θ)_ℂ`、
-`e_+ = exp(iθ)`、人手の 19 行）。`e_- = exp(-iθ)` の `-iθ` は `-(iθ)`（Lean の `-(Complex.I * (θ : ℂ))`）。 -/
+/-- **人手証明 `det_A_theta_tilde` の第一の準備の `u + iv = e_+`**。
+`real_cos_sin_and_pi_used_without_proof` の Euler の公式を右辺から左辺へ用いる。 -/
 theorem complex_cos_add_I_mul_sin_chain (θ : ℝ) :
     (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) = Complex.exp (Complex.I * (θ : ℂ)) := by
-  set ep : ℂ := Complex.exp (Complex.I * (θ : ℂ))
-  set em : ℂ := Complex.exp (-(Complex.I * (θ : ℂ)))
-  have h2 : (2 : ℂ) ≠ 0 := two_ne_zero
   calc (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ)
-      = (ep + em) / 2 + Complex.I * ((ep - em) / (2 * Complex.I)) := by
-        rw [euler_cos_real_inclusion θ, euler_sin_real_inclusion θ]
-                          -- 1 行目: `euler_formula_cos_sin` を 2 箇所へ
-    _ = (ep + em) * (2 : ℂ)⁻¹ + Complex.I * ((ep - em) * (2 * Complex.I)⁻¹) := by
-        rw [complex_div_eq_mul_inv _ _ h2, complex_div_eq_mul_inv _ _ det_prep_two_mul_I_ne_zero]
-                          -- 2 行目: `def_complex_quotient`（`z/w := zw^{-1}`）を 2 箇所へ（具体版 `complex_div_eq_mul_inv`。前置きの `2_ℂ ≠ 0_ℂ`・`2_ℂ i ≠ 0_ℂ` を渡す）
-    _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * (Complex.I * (2 * Complex.I)⁻¹) := by
-        rw [← complex_numbers_form_a_field_mul_assoc Complex.I (ep - em), complex_numbers_form_a_field_mul_comm Complex.I (ep - em), complex_numbers_form_a_field_mul_assoc (ep - em) Complex.I]
-                          -- 3 行目: `complex_numbers_form_a_field` の積の結合律・可換律
-    _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * (Complex.I * ((2 : ℂ)⁻¹ * Complex.I⁻¹)) := by
-        rw [mul_inv (2 : ℂ) Complex.I]
-                          -- 4 行目: `complex_numbers_form_a_field` の乗法の逆元の一意性より `(2i)^{-1} = 2^{-1}i^{-1}`
-    _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * ((2 : ℂ)⁻¹ * (Complex.I * Complex.I⁻¹)) := by
-        rw [← complex_numbers_form_a_field_mul_assoc Complex.I (2 : ℂ)⁻¹, complex_numbers_form_a_field_mul_comm Complex.I (2 : ℂ)⁻¹, complex_numbers_form_a_field_mul_assoc (2 : ℂ)⁻¹ Complex.I]
-                          -- 5 行目: `complex_numbers_form_a_field` の積の結合律・可換律
-    _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * ((2 : ℂ)⁻¹ * 1) := by
-        rw [mul_inv_cancel₀ Complex.I_ne_zero]
-                          -- 6 行目: `complex_numbers_form_a_field` の逆元の存在
-    _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_mul_one]
-                          -- 7 行目: `complex_numbers_form_a_field` の積の単位元
-    _ = ((ep + em) + (ep - em)) * (2 : ℂ)⁻¹ := (complex_numbers_form_a_field_add_mul _ _ _).symm
-                          -- 8 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ
-    _ = ((ep + em) + (ep + (-em))) * (2 : ℂ)⁻¹ := by rw [sub_eq_add_neg ep em]
-                          -- 9 行目: `def_complex_difference`
-    _ = (ep + ep + (em + (-em))) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_add_assoc ep em (ep + (-em)), ← complex_numbers_form_a_field_add_assoc em ep (-em), complex_numbers_form_a_field_add_comm em ep, complex_numbers_form_a_field_add_assoc ep em (-em), ← complex_numbers_form_a_field_add_assoc ep ep (em + (-em))]
-                          -- 10 行目: `complex_numbers_form_a_field` の和の結合律・可換律
-    _ = (ep + ep + 0) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_add_neg em]
-                          -- 11 行目: `complex_numbers_form_a_field` の加法の逆元
-    _ = (ep + ep) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_add_zero]
-                          -- 12 行目: `complex_numbers_form_a_field` の零元
-    _ = (1 * ep + 1 * ep) * (2 : ℂ)⁻¹ := by rw [complex_numbers_form_a_field_one_mul ep]
-                          -- 13 行目: `complex_numbers_form_a_field` の積の単位元（右辺から左辺へ）
-    _ = ((1 + 1) * ep) * (2 : ℂ)⁻¹ := by rw [← complex_numbers_form_a_field_add_mul (1 : ℂ) 1 ep]
-                          -- 14 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ
-    _ = ((((1 + 1 : ℝ)) : ℂ) * ep) * (2 : ℂ)⁻¹ := by
-        rw [← real_inclusion_add, Complex.ofReal_one]
-                          -- 15 行目: `real_inclusion_preserves_finite_sum` を `m = 2` で（`1_ℂ` は略記 `(1)_ℂ`）
-    _ = ((2 : ℂ) * ep) * (2 : ℂ)⁻¹ := by
-        rw [← real_two_eq_one_add_one, ← complex_two_eq_ofReal_two]
-                          -- 16 行目: `def_real_two` を右辺から左辺へ（`2_ℂ` は略記 `(2)_ℂ`）
-    _ = ep * ((2 : ℂ) * (2 : ℂ)⁻¹) := by rw [complex_numbers_form_a_field_mul_comm (2 : ℂ) ep, complex_numbers_form_a_field_mul_assoc]
-                          -- 17 行目: `complex_numbers_form_a_field` の積の結合律・可換律
-    _ = ep * 1 := by rw [mul_inv_cancel₀ h2]
-                          -- 18 行目: `complex_numbers_form_a_field` の逆元の存在
-    _ = ep := complex_numbers_form_a_field_mul_one ep
-                          -- 19 行目: `complex_numbers_form_a_field` の積の単位元
+      = Complex.exp (Complex.I * (θ : ℂ)) := by
+        simpa only [mul_comm, Complex.ofReal_cos, Complex.ofReal_sin] using (Complex.exp_mul_I θ).symm
+                          -- `real_cos_sin_and_pi_used_without_proof` の Euler の公式を右辺から左辺へ
 
 /-- **人手証明 `det_A_theta_tilde` の第一の準備の `u^2 + v^2 = 1_ℂ`**（人手の 5 行）。 -/
 theorem cos_sq_add_sin_sq_complex_chain (θ : ℝ) :
@@ -789,91 +700,6 @@ theorem gamma1_sq_add_gamma2_mul_thetaTilde (M : ℕ) (μ : ℤ) :
           P.c2_mul_s2star_eq_c2star _ rfl   -- 人手の 1〜29 行（第三の準備の `c_2s_2^* = c_2^*` は `duality_c2_star_eq_s2_star_c2`）
     _ = 1 :=
         gamma1_sq_add_gamma2_mul_chain_second_half _ _ _ _ _ H1 H2          -- 人手の 30〜57 行
-
-/-- **人手証明 `det_A_theta_tilde` の第 1 式**: `det A(θ~_μ) = 1`（第 1 の等式の鎖の 1〜9 行 `det_AMat_eq_gamma1_sq_add` と、
-10 行目「上の第 2 の等式の鎖」`gamma1_sq_add_gamma2_mul_thetaTilde`）。
-第三の準備の `c_2 s_2^* = c_2^*` は `duality_c2_star_eq_s2_star_c2` の具体版から得る。 -/
-theorem det_AMat_thetaTilde_eq_one (M : ℕ) (μ : ℤ) :
-    (AMat P.const (thetaTilde M μ)).det = 1 := by
-  rw [det_AMat_eq_gamma1_sq_add,
-    gamma1_sq_add_gamma2_mul_thetaTilde P M μ]
-
-/-- **人手証明 `det_A_theta_tilde` の第 3 式**: `λ_{+,μ} λ_{-,μ} = 1`。
-人手の「まず ℂ の中で」の 24 行の鎖（左辺だけの行を 1 行目と数える）と 1 段ずつの `calc` で `((λ_+λ_- : ℝ) : ℂ) = ((1 : ℝ) : ℂ)` を示し、
-`inclusion_rr_to_cc` の対の第 1 成分の比較（`Complex.ofReal_injective`）で ℝ の等式に戻す。
-`A := |γ_2(θ)|`（人手の `r`）とし、人手が像の記号を省く `γ_1(θ)`（5 行目以降）・`r`（5〜16 行）は `gamma1 P.const θ`・`(A : ℂ)` である。
-23 行目で引く (2) の Lean の形 `gamma2_mul_gamma2_neg_eq_neg_absSq` の右辺は人手と同じ `(-A^2)_ℂ` である。 -/
-theorem lambda_mul_lambda_thetaTilde (M : ℕ) (μ : ℤ) :
-    lambdaPlusR P.const (thetaTilde M μ) * lambdaMinusR P.const (thetaTilde M μ) = 1 := by
-  set θ := thetaTilde M μ
-  set A : ℝ := absGamma2 P.const θ with hA
-  set g : ℂ := gamma1 P.const θ with hg
-  have hC : ((lambdaPlusR P.const θ * lambdaMinusR P.const θ : ℝ) : ℂ) = ((1 : ℝ) : ℂ) :=
-    calc ((lambdaPlusR P.const θ * lambdaMinusR P.const θ : ℝ) : ℂ)
-        = ((lambdaPlusR P.const θ : ℝ) : ℂ) * ((lambdaMinusR P.const θ : ℝ) : ℂ) :=
-          (real_inclusion_mul _ _).symm
-                          -- 2 行目: `real_inclusion_preserves_product` を右辺から左辺へ
-      _ = ((gamma1R P.const θ + A : ℝ) : ℂ) * ((gamma1R P.const θ - A : ℝ) : ℂ) := by
-          rw [lambdaPlusR_eq_gamma1R_add_absGamma2, lambdaMinusR_eq_gamma1R_sub_absGamma2]
-                          -- 3 行目: `eigenvector_of_A_theta_tilde`
-      _ = ((gamma1R P.const θ : ℂ) + (A : ℂ)) * ((gamma1R P.const θ - A : ℝ) : ℂ) := by
-          rw [← real_inclusion_add]
-                          -- 4 行目: `real_inclusion_preserves_sum`（`a → γ_1(θ)`、`b → r`）を右辺から左辺へ
-      _ = (g + (A : ℂ)) * (g - (A : ℂ)) := by
-          rw [← real_inclusion_sub, hg, ← gamma1_eq_ofReal]
-                          -- 5 行目: `real_inclusion_preserves_difference`（`y → γ_1(θ)`、`z → r`）を右辺から左辺へ。
-                          -- この行から `γ_1(θ)` の像 `(gamma1R : ℂ)` を `g`（`gamma1_eq_ofReal`）と書く
-      _ = (g + (A : ℂ)) * (g + (-(A : ℂ))) := by rw [sub_eq_add_neg]
-                          -- 6 行目: `def_complex_difference`
-      _ = (g + (A : ℂ)) * g + (g + (A : ℂ)) * (-(A : ℂ)) := by
-          rw [complex_numbers_form_a_field_mul_add]
-                          -- 7 行目: `complex_numbers_form_a_field` の分配律（外側の積へ）
-      _ = (g * g + (A : ℂ) * g) + (g * (-(A : ℂ)) + (A : ℂ) * (-(A : ℂ))) := by
-          rw [complex_numbers_form_a_field_add_mul, complex_numbers_form_a_field_add_mul]
-                          -- 8 行目: `complex_numbers_form_a_field` の分配律を 2 箇所へ（内側の積へ）
-      _ = g * g + ((A : ℂ) * g + (g * (-(A : ℂ)) + (A : ℂ) * (-(A : ℂ)))) := complex_numbers_form_a_field_add_assoc _ _ _
-                          -- 9 行目: `complex_numbers_form_a_field` の和の結合律
-      _ = g * g + (((A : ℂ) * g + g * (-(A : ℂ))) + (A : ℂ) * (-(A : ℂ))) := by
-          rw [← complex_numbers_form_a_field_add_assoc ((A : ℂ) * g)]
-                          -- 10 行目: `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
-      _ = g * g + (((A : ℂ) * g + g * ((-1) * (A : ℂ))) + (A : ℂ) * ((-1) * (A : ℂ))) := by
-          rw [neg_one_mul]
-                          -- 11 行目: `multiply_by_minus_one` を 2 箇所へ
-      _ = g * g + (((A : ℂ) * g + (-1) * ((A : ℂ) * g)) + (-1) * ((A : ℂ) * (A : ℂ))) := by
-          rw [← complex_numbers_form_a_field_mul_assoc g (-1 : ℂ) (A : ℂ), complex_numbers_form_a_field_mul_comm g (-1 : ℂ), complex_numbers_form_a_field_mul_assoc (-1 : ℂ) g (A : ℂ), complex_numbers_form_a_field_mul_comm g (A : ℂ),
-            ← complex_numbers_form_a_field_mul_assoc (A : ℂ) (-1 : ℂ) (A : ℂ), complex_numbers_form_a_field_mul_comm (A : ℂ) (-1 : ℂ), complex_numbers_form_a_field_mul_assoc (-1 : ℂ) (A : ℂ) (A : ℂ)]
-                          -- 12 行目: `complex_numbers_form_a_field` の積の結合律・可換律
-      _ = g * g + (((A : ℂ) * g + (-((A : ℂ) * g))) + (-((A : ℂ) * (A : ℂ)))) := by
-          rw [neg_one_mul, neg_one_mul]
-                          -- 13 行目: `multiply_by_minus_one` を 2 箇所へ右辺から左辺へ
-      _ = g * g + (0 + (-((A : ℂ) * (A : ℂ)))) := by rw [complex_numbers_form_a_field_add_neg]
-                          -- 14 行目: `complex_numbers_form_a_field` の加法の逆元
-      _ = (g * g + 0) + (-((A : ℂ) * (A : ℂ))) := (complex_numbers_form_a_field_add_assoc _ _ _).symm
-                          -- 15 行目: `complex_numbers_form_a_field` の和の結合律を右辺から左辺へ
-      _ = g * g + (-((A : ℂ) * (A : ℂ))) := by rw [complex_numbers_form_a_field_add_zero]
-                          -- 16 行目: `complex_numbers_form_a_field` の零元
-      _ = g * g + (-((A * A : ℝ) : ℂ)) := by rw [real_inclusion_mul]
-                          -- 17 行目: `real_inclusion_preserves_product`
-      _ = g * g + (-((A ^ 2 : ℝ) : ℂ)) := by rw [square_of_real_number_is_product A]
-                          -- 18 行目: `square_of_real_number_is_product` を右辺から左辺へ
-      _ = g * g + (-1) * ((A ^ 2 : ℝ) : ℂ) := by rw [neg_one_mul]
-                          -- 19 行目: `multiply_by_minus_one`
-      _ = g * g + (((-1) * A ^ 2 : ℝ) : ℂ) := by
-          rw [← real_inclusion_mul, Complex.ofReal_neg, Complex.ofReal_one]
-                          -- 20 行目: `real_inclusion_preserves_product`（`-1_ℂ` は略記 `(-1)_ℂ`）
-      _ = g * g + ((-(A ^ 2) : ℝ) : ℂ) := by rw [neg_one_mul]
-                          -- 21 行目: ℝ の四則 `(-1)x = -x`
-      _ = g ^ 2 + ((-(A ^ 2) : ℝ) : ℂ) := by rw [square_of_complex_number_is_product g]
-                          -- 22 行目: `square_of_complex_number_is_product` の `z^2 = zz` を右辺から左辺へ
-      _ = g ^ 2 + gamma2 P.const θ * gamma2 P.const (-θ) := by
-          rw [gamma2_mul_gamma2_neg_eq_neg_absSq]
-                          -- 23 行目: `relation_of_gamma_2_theta_tilde` (2) を右辺から左辺へ
-      _ = 1 := gamma1_sq_add_gamma2_mul_thetaTilde P M μ
-                          -- 24 行目: 上の第 2 の等式の鎖
-      _ = ((1 : ℝ) : ℂ) := Complex.ofReal_one.symm
-                          -- `1_ℂ` は `inclusion_rr_to_cc` の略記 `(1)_ℂ`（対の比較の 3・4 行目への橋渡し）
-  exact Complex.ofReal_injective hC
-                          -- `definition_of_cc` の台集合 `ℝ^2` の元の第 1 成分の比較
 
 /-- **人手証明 `det_A_theta_tilde` の最後の式**: `γ_1(θ~_μ)^2 = 1 + |γ_2(θ~_μ)|^2`（実数の等式）。
 
