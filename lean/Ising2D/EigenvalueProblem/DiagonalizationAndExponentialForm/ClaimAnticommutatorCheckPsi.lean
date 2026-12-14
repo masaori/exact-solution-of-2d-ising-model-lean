@@ -40,10 +40,39 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 
 namespace Ising2D
 
 variable {M : ℕ}
+
+/-- `Mat(2^M, ℂ)` について、人手の零行列のスカラー倍を番号付けした成分で使う。 -/
+private theorem scalar_smul_zero_tensorPow {M : ℕ} (a : ℂ) : a • (0 : TensorPow M) = 0 := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  refine ((tensorPow_entries_by_kronecker_numbering M n hord σ hσ).1 _ _).2 fun i k => ?_
+  calc (a • (0 : TensorPow M)) (σ i) (σ k)
+      = a * (0 : ℂ) := by rw [tensorPow_smul_apply, tensorPow_zero_apply]
+    _ = (a • (0 : Matrix (Fin n) (Fin n) ℂ)) i k := by
+        rw [matrix_smul_apply, matrix_zero_apply]
+    _ = (0 : Matrix (Fin n) (Fin n) ℂ) i k := by rw [matrix_smul_zero_matrix a]
+    _ = (0 : TensorPow M) (σ i) (σ k) := by rw [matrix_zero_apply, tensorPow_zero_apply]
+
+/-- 人手の準備 1: 行列和の可換律で反交換子の二項を交換する。 -/
+private theorem acomm_checkY_checkZ_by_matrix_sum_comm (μ ν : ℤ) :
+    acomm (checkY M μ) (checkZ M ν) = (0 : TensorPow M) := by
+  calc acomm (checkY M μ) (checkZ M ν)
+      = checkY M μ * checkZ M ν + checkZ M ν * checkY M μ := rfl
+    _ = checkZ M ν * checkY M μ + checkY M μ * checkZ M ν :=
+        add_comm_tensorPow _ _
+    _ = acomm (checkZ M ν) (checkY M μ) := rfl
+    _ = 0 := acomm_checkZ_checkY ν μ
 
 /-! ## 準備 5: 係数についてのスカラー恒等式 -/
 
@@ -64,7 +93,10 @@ theorem checkP_mul_checkP_conj (K : IsingConst) (hM : M ≠ 0) {μ : ℤ}
     (hr : 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0) :
     checkP K M μ * checkP K M ((M : ℤ) + 1 - μ) = -(1 / (4 * (M : ℂ))) := by
   have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM
-  have hs : sqrtM M ≠ 0 := right_ne_zero_of_mul ht          -- 前置きの `t = 2_ℂ σ ≠ 0_ℂ` から `σ ≠ 0_ℂ`
+  have hs : sqrtM M ≠ 0 := by
+    intro hs0
+    apply ht
+    rw [hs0, complex_times_zero_is_zero]
   have hs2 : sqrtM M ^ 2 = (M : ℂ) := sqrtM_sq M
   have hρ : ((checkR K M μ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hr.ne'
                                                             -- 準備 5: `r ≠ 0_ℝ` より `ρ ≠ 0_ℂ`（`inclusion_rr_to_cc`）
@@ -72,11 +104,22 @@ theorem checkP_mul_checkP_conj (K : IsingConst) (hM : M ≠ 0) {μ : ℤ}
       = -(gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ)) := checkR_sq K M μ
   have hab : gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ)
       = -(((checkR K M μ : ℝ) : ℂ) ^ 2) := by rw [hr2, neg_neg]
+  have hρρ : (((checkR K M μ : ℝ) : ℂ) * ((checkR K M μ : ℝ) : ℂ)) ≠ 0 :=
+    multiplicative_group_of_cc_chain_mul_ne_zero _ _ hρ hρ
+  have hρreal : (((checkR K M μ : ℝ) * checkR K M μ : ℝ) : ℂ) ≠ 0 := by
+    rw [← real_inclusion_mul]
+    exact hρρ
   have hprod : gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ) ≠ 0 := by
-    rw [hab]
-    exact neg_ne_zero.mpr (pow_ne_zero 2 hρ)        -- `a_μ b_μ = -(ρρ)` と `ρ ≠ 0_ℂ`（準備 4 (vii)(viii)）
-  have hga : gamma2 K (thetaTilde M μ) ≠ 0 := left_ne_zero_of_mul hprod
-  have hgb : gamma2 K (-thetaTilde M μ) ≠ 0 := right_ne_zero_of_mul hprod
+    rw [hab, pow_two, real_inclusion_mul]
+    exact neg_ne_zero.mpr hρreal
+  have hga : gamma2 K (thetaTilde M μ) ≠ 0 := by
+    intro ha
+    apply hprod
+    rw [ha, complex_zero_times_is_zero]
+  have hgb : gamma2 K (-thetaTilde M μ) ≠ 0 := by
+    intro hb
+    apply hprod
+    rw [hb, complex_times_zero_is_zero]
   rw [checkP, checkP, gamma2_neg_thetaTilde_conj K hM μ, checkR_conj K hM μ]
   rw [div_mul_div_comm]
   rw [show (-((checkR K M μ : ℝ) : ℂ)) * (-((checkR K M μ : ℝ) : ℂ))
@@ -115,9 +158,10 @@ theorem acomm_checkZY_lincomb (hM : M ≠ 0) {μ ν : ℤ}
                                       -- `anticommutator_of_check_Z_Y` を 3 箇所へ同時適用
     _ = ((u * u') • (ω • (1 : TensorPow M)) + (u * h) • (0 : TensorPow M))
           + ((h * u') • (0 : TensorPow M) + (h * h) • (ω • (1 : TensorPow M))) := by
-        rw [acomm_checkY_checkZ μ ν]  -- 準備 1
+        rw [acomm_checkY_checkZ_by_matrix_sum_comm μ ν]  -- 準備 1
     _ = ((u * u') • (ω • (1 : TensorPow M)) + 0) + (0 + (h * h) • (ω • (1 : TensorPow M))) := by
-        rw [smul_zero, smul_zero]     -- `scalar_multiple_of_zero_matrix` を 2 箇所へ同時適用
+        rw [scalar_smul_zero_tensorPow, scalar_smul_zero_tensorPow]
+                                      -- `scalar_multiple_of_zero_matrix` を 2 箇所へ同時適用
     _ = (u * u') • (ω • (1 : TensorPow M)) + (0 + (h * h) • (ω • (1 : TensorPow M))) := by
         rw [matrix_add_zero_matrix_tensorPow]        -- `matrix_plus_zero_matrix`
     _ = (u * u') • (ω • (1 : TensorPow M)) + (h * h) • (ω • (1 : TensorPow M)) := by
@@ -125,10 +169,13 @@ theorem acomm_checkZY_lincomb (hM : M ≠ 0) {μ ν : ℤ}
     _ = ((u * u') * ω) • (1 : TensorPow M) + ((h * h) * ω) • (1 : TensorPow M) := by
         rw [scalar_multiple_is_associative_tensorPow, scalar_multiple_is_associative_tensorPow]
                                       -- `scalar_multiple_is_associative` を 2 箇所へ同時適用
-    _ = ((u * u') * ω + (h * h) * ω) • (1 : TensorPow M) := (add_smul _ _ _).symm
+    _ = ((u * u') * ω + (h * h) * ω) • (1 : TensorPow M) := by
+        let c : Fin 2 → ℂ := ![(u * u') * ω, (h * h) * ω]
+        have hc := finite_sum_smul_one_tensorPow 1 c (1 : TensorPow M)
+        simpa [c, Fin.sum_univ_two] using hc
                                       -- `finite_sum_of_scalar_multiples_of_one_matrix`（`r = 2`）
     _ = ((u * u' + h * h) * ω) • (1 : TensorPow M) := by
-        rw [add_mul]                  -- ℂ の分配法則
+        rw [complex_numbers_form_a_field_add_mul] -- ℂ の分配法則
 
 /-! ## CAR（原文 `anticommutator_of_check_psi`） -/
 
@@ -147,18 +194,18 @@ theorem checkPsi_car (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
     by_cases h : ν = (M : ℤ) + 1 - μ
     · subst h
       rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hr ht, checkQ_mul_checkQ hM]
-      ring
-    · rw [hδ, if_neg h]; ring
+      rw [neg_add_self_complex, complex_zero_times_is_zero]
+    · rw [hδ, if_neg h, complex_times_zero_is_zero, complex_times_zero_is_zero]
   -- 準備 3 と準備 5: `(u^-_μ u^+_ν + h h) ω = δ`
   have hdp : (checkP K M μ * checkPPlus K M ν + checkQ M * checkQ M) * (2 * (M : ℂ) * δ) = δ := by
-    rw [checkPPlus_eq_neg_checkP, mul_neg]
+    rw [checkPPlus_eq_neg_checkP, mul_neg_eq_neg_mul_complex]
     by_cases h : ν = (M : ℤ) + 1 - μ
     · subst h
       have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM
       rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hr ht, checkQ_mul_checkQ hM]
       field_simp
       norm_num
-    · rw [hδ, if_neg h]; ring
+    · rw [hδ, if_neg h, complex_times_zero_is_zero, complex_times_zero_is_zero]
   -- 準備 3 と準備 5: `(u^+_μ u^+_ν + h h) ω = 0`
   have hpp : (checkPPlus K M μ * checkPPlus K M ν + checkQ M * checkQ M) * (2 * (M : ℂ) * δ) = 0 := by
     rw [checkPPlus_eq_neg_checkP, checkPPlus_eq_neg_checkP, neg_mul_neg]
