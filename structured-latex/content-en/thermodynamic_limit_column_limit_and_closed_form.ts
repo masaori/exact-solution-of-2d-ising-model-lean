@@ -2124,7 +2124,7 @@ k
     origin: { path: "structured-latex/content/011_max_eigenvalue.ts", ordinal: 12 },
     title: { tex: String.raw`c_+(M_{\mathrm{col}}) := \sup \mathcal{R}_+ \text{ (supremum over unit vectors with }\varepsilon_{\mathbb{R}}x = x\text{)}` },
     labels: ["def_sector_rayleigh_sup"],
-    lean: ["Ising2D.evenSectorRayleighSup", "Ising2D.physicalEvenSectorRayleighSup", "Ising2D.evenSectorSet", "Ising2D.evenSectorSet_epsilonR_nonempty", "Ising2D.evenSectorSet_bddAbove", "Ising2D.evenSectorSet_subset"],
+    lean: ["Ising2D.evenSectorRayleighSup", "Ising2D.evenSectorSet", "Ising2D.evenSectorSet_epsilonR_nonempty", "Ising2D.evenSectorSet_bddAbove", "Ising2D.evenSectorSet_subset"],
     statement: [
       paragraph([
         "Let ",
@@ -5543,7 +5543,7 @@ c(M_{\mathrm{col}})
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 12 },
     title: { text: "Exact solution of the two-dimensional Ising model (Onsager's free energy)" },
     labels: ["onsager_exact_solution"],
-    lean: ["Ising2D.onsager_exact_solution_with_c_plus_value", "Ising2D.onsager_exact_solution_unconditional"],
+    lean: ["Ising2D.onsager_exact_solution_unconditional"],
     statement: [
       paragraph([
         "Fix the coupling constants ",
@@ -5578,15 +5578,6 @@ c(M_{\mathrm{col}})
         "(",
         ref("def_gamma_theta"),
         "), and this is Onsager's expression for the free energy.",
-      ]),
-      paragraph([
-        "In particular, ",
-        math(String.raw`c_+(M_{\mathrm{col}}) = \Lambda^{(1/2)}_{M_{\mathrm{col}}}`),
-        ", which ",
-        ref("remark_remaining_input_even_sector"),
-        " listed as “the remaining input,” has been proved in ",
-        ref("c_plus_equals_Lambda_half_integer"),
-        ".",
       ]),
     ],
     proof: [

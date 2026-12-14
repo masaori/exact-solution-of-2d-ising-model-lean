@@ -607,8 +607,7 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
     rw [hn, Complex.ofReal_one, mul_one]
   exact_mod_cast hC
 
-/-- **人手 `c_plus_equals_Lambda_half_integer`**（`c_between_Lambda_half_and_twice_Lambda_half` の Step 1 と
-`c_plus_value_c_sandwich_and_double_limit_of_log_Z` の (1) が引く）:
+/-- **人手 `c_plus_equals_Lambda_half_integer`**（`c_between_Lambda_half_and_twice_Lambda_half` の Step 1 が引く）:
 `c_+(M_col) = Λ^{(1/2)}_{M_col}`。仮定は `M_col ≥ 2` だけ。`Λ̌_max` は `Λ̌_{(1,…,1)}`（`checkBigLambda … Finset.univ`）。 -/
 theorem c_plus_eq_LambdaM_half_physical (P : IsingParam) {M : ℕ} (hM2 : 2 ≤ M) :
     evenSectorRayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M P.K1 P.K2) (epsilonR M) = LambdaM P (1 / 2) M := by
@@ -682,21 +681,5 @@ theorem onsager_exact_solution_unconditional (P : IsingParam) :
     onsager_limit_in_M P (cM := fun m => physicalRayleighSup m P.K1 P.K2)
       (fun _ hm => rayleighSup_sandwich_LambdaM_physical P hm)⟩
 
-/-- **人手 `onsager_exact_solution`**（主張の全部）: 2 重極限が Onsager の表式に等しいこと
-（`onsager_exact_solution_unconditional`）と、主張の最後の文「`c_+(M_col) = Λ^{(1/2)}_{M_col}` は
-`c_plus_equals_Lambda_half_integer` で証明された」（`c_plus_eq_LambdaM_half_physical`）。 -/
-theorem onsager_exact_solution_with_c_plus_value (P : IsingParam) :
-    (∀ m : ℕ, 2 ≤ m → physicalEvenSectorRayleighSup m P.K1 P.K2 = LambdaM P (1 / 2) m)
-      ∧ (∀ m : ℕ, 2 ≤ m →
-          Tendsto (fun N : ℕ => 1 / ((m : ℝ) * N) * Real.log (partitionFunction N m P.K1 P.K2))
-            atTop (𝓝 (1 / (m : ℝ) * Real.log (physicalRayleighSup m P.K1 P.K2))))
-      ∧ Tendsto (fun m : ℕ => 1 / (m : ℝ) * Real.log (physicalRayleighSup m P.K1 P.K2))
-          atTop
-          (𝓝 (1 / 2 * Real.log (2 * Real.sinh (2 * P.K2))
-            + 1 / (4 * Real.pi) * ∫ θ in (0 : ℝ)..(2 * Real.pi), gammaFn P θ)) :=
-  -- 主張の最後の文: `c_+(M_col) = Λ^{(1/2)}_{M_col}`（`c_plus_equals_Lambda_half_integer`）
-  ⟨fun _ hm => c_plus_eq_LambdaM_half_physical P hm,
-  -- 主張の 2 重極限
-    onsager_exact_solution_unconditional P⟩
 
 end Ising2D

@@ -12,6 +12,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -220,16 +221,17 @@ theorem epsProjPlus_commute_VPlusOfTransfer (K1 : ℂ) {K2 : ℝ} (hK2 : 0 < K2)
   calc P * VPlusOfTransfer M K1 K2
       = P * ((C * V2 M K2) * C) := rfl
     _ = (P * (C * V2 M K2)) * C :=
-          (mul_assoc P (C * V2 M K2) C).symm
+          (mat_mult_associative_tensorPow P (C * V2 M K2) C).symm
     _ = ((P * C) * V2 M K2) * C :=
-          congrArg (fun Z : TensorPow M => Z * C) ((mul_assoc P C (V2 M K2)).symm)
+          congrArg (fun Z : TensorPow M => Z * C)
+            ((mat_mult_associative_tensorPow P C (V2 M K2)).symm)
     _ = ((C * P) * V2 M K2) * C := by rw [hCP.eq]
-    _ = (C * (P * V2 M K2)) * C := by rw [← mul_assoc]
+    _ = (C * (P * V2 M K2)) * C := by rw [← mat_mult_associative_tensorPow]
     _ = (C * (V2 M K2 * P)) * C := by rw [hVP.eq]
-    _ = ((C * V2 M K2) * P) * C := by rw [← mul_assoc]
-    _ = (C * V2 M K2) * (P * C) := by rw [mul_assoc]
+    _ = ((C * V2 M K2) * P) * C := by rw [← mat_mult_associative_tensorPow]
+    _ = (C * V2 M K2) * (P * C) := by rw [mat_mult_associative_tensorPow]
     _ = (C * V2 M K2) * (C * P) := by rw [hCP.eq]
-    _ = ((C * V2 M K2) * C) * P := by rw [← mul_assoc]
+    _ = ((C * V2 M K2) * C) * P := by rw [← mat_mult_associative_tensorPow]
     _ = VPlusOfTransfer M K1 K2 * P := rfl
 
 end Ising2D

@@ -331,11 +331,5 @@ theorem evenSectorSet_epsilonR_nonempty (W : Matrix (Conf M) (Conf M) ℝ) :
   | zero => exact ⟨_, evenUnit 0, epsilonR_zero_mulVec_evenUnit, vecNorm_evenUnit, rfl⟩
   | succ n => exact ⟨_, evenUnit (n + 1), epsilonR_mulVec_evenUnit n, vecNorm_evenUnit, rfl⟩
 
-/-- **人手 `def_sector_rayleigh_sup` の `c_+(M_col)`**（本文の `W_ℝ`（`def_W_real`）と `ε_ℝ`（`def_epsilon_real`）についての上限）:
-`c_+(M_col) := sup{x^⊤W_ℝx | x ∈ ℝ^{2^{M_col}}, ε_ℝx = x, ‖x‖ = 1}`。本文の定義は、`2_ℤ^{M_col} ∈ ℤ_{≥1}` を定義の中で
-`power_of_two_in_integers_is_at_least_one` で満たす。Lean でも前提 `hd` を `card_conf_is_at_least_one` で定義の中で満たすので、
-`c_+(M_col)` を使う主張は前提を引かない。 -/
-noncomputable def physicalEvenSectorRayleighSup (M : ℕ) (K1 K2 : ℝ) : ℝ :=
-  evenSectorRayleighSup (card_conf_is_at_least_one M) (physicalSymTransferR M K1 K2) (epsilonR M)
 
 end Ising2D

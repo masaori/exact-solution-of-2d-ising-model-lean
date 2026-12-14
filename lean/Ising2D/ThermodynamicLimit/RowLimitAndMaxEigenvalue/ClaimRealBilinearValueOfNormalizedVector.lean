@@ -9,7 +9,7 @@
 
 | 人手 | Lean |
 | --- | --- |
-| 準備: `norm_of_normalized_real_vector_is_one` の `‖v‖ ∈ ℝ_{>0}` から `‖v‖ ≠ 0`、準備の `‖v‖^2 = ‖v‖‖v‖`（`square_of_real_number_is_product`）`> 0` から `‖v‖^2 ≠ 0` | `vecNorm_pos_of_ne_zero` からの `hN`・`hN2` |
+| 準備: `norm_of_normalized_real_vector_is_one` の `‖v‖ ∈ ℝ_{>0}` から `‖v‖ ≠ 0`、`‖v‖^2 = ‖v‖‖v‖`（`square_of_real_number_is_product`）から `‖v‖^2 ≠ 0` | `hN`・`hN2` |
 | 準備: `v̂_k = v_k/‖v‖ = (1/‖v‖)v_k` の 2 行 | `hscal` の `calc` の 2 段 |
 | 主張の 4 行の鎖 | `real_bilinear_value_of_normalized_vector` の `calc` の 4 段 |
 
@@ -25,7 +25,6 @@
 `NecSuf/BilinearValueNonnegativeAndScalarMultiple.lean`）を `c → 1/‖v‖` で 1 回当て、`ℝ` の四則演算で整えることに尽きる。
 ノルムであることは効いていない（`v̂` が `v` の実数倍であることと、分母 `‖v‖` が 0 でないことだけを使う）。
 -/
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.ClaimNormOfNormalizedRealVectorIsOne
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealBilinearValueWithNonnegativeEntriesAndScalarMultiple
 
@@ -43,11 +42,10 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 theorem real_bilinear_value_of_normalized_vector (hd : 1 ≤ Fintype.card n) (P : Matrix n n ℝ) (v vhat : n → ℝ)
     (hv0 : v ≠ 0) (hvhat : ∀ k, vhat k = v k / vecNorm v) :
     realBilinearValue hd vhat P vhat = (realBilinearValue hd v P v) / vecNorm v ^ 2 := by
-  have hN : vecNorm v ≠ 0 := (vecNorm_pos_of_ne_zero hv0).ne'      -- `norm_of_normalized_real_vector_is_one` の `‖v‖ > 0` から `‖v‖ ≠ 0`
+  have hN : vecNorm v ≠ 0 := (vecNorm_pos_of_ne_zero hv0).ne'
   have hN2 : vecNorm v ^ 2 ≠ 0 := by
     rw [square_of_real_number_is_product (vecNorm v)]               -- `‖v‖^2 = ‖v‖‖v‖`（`square_of_real_number_is_product`, `r → ‖v‖`）
-    exact (real_product_of_positives_is_positive _ _ (vecNorm_pos_of_ne_zero hv0)
-      (vecNorm_pos_of_ne_zero hv0)).ne'                             -- `> 0`（`real_product_of_positives_is_positive`、`a, b → ‖v‖`）から `‖v‖^2 ≠ 0`
+    exact (mul_pos (vecNorm_pos_of_ne_zero hv0) (vecNorm_pos_of_ne_zero hv0)).ne'
   have hscal : ∀ k, vhat k = 1 / vecNorm v * v k := fun k =>
     calc vhat k
         = v k / vecNorm v := hvhat k                                -- `v̂` の定義

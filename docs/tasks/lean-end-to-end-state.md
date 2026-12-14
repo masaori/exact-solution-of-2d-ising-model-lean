@@ -1356,6 +1356,9 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 比熱の対数発散の一対一 | 進行中（本文の数値境界と誤差49の評価を具体版へ接続し、最終定理が使わない極限と発散を参照用へ移した。定義と等方ガンマの対応を修正し、三角関数の引用差 1 行が残る） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean` と本文 `specific_heat_log_divergence` の残る引用を合わせる |
 | 一対一 | 二階導関数の対数発散の一対一 | 進行中（本文どおり二階導関数の発散を最終結論へ加え、絶対値・有限和・指数関数の具体補題へ接続。正の積の根拠を揃え、残る 4 行は上流の実数解析の対応） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSecondDerivativeLogDivergence.lean` と本文 `second_derivative_log_divergence` の引用を合わせる |
 | 一対一 | 臨界結合の正値性を本文の対数の鎖に合わせる | 済 | なし | `CriticalPoint/CriticalPointAndLogDivergence/ClaimCriticalPointSinhKcAndSecondDerivativeLogDivergence.lean` の `K_c>0` を本文が引く対数の単調性と指数関数の零から示し、引用差2行を解消する |
+| 一対一 | 分配関数の二重極限の結論を本文に合わせる | 済 | なし | `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimCPlusValueCSandwichAndDoubleLimitOfLogZ.lean` と、その下流の `CriticalPoint/CriticalPointAndLogDivergence/TheoremOnsagerExactSolutionEndToEnd.lean` を、本文が残した二重極限だけの主張に合わせる。旧二結論の引用差3行を解消する |
+| 一対一 | 正規化した実ベクトルのノルムを本文に合わせる | 済 | 平方根・ノルムの具体補題との対応 | `ThermodynamicLimit/RowLimitAndMaxEigenvalue/ClaimNormOfNormalizedRealVectorIsOne.lean` の引用差4行を本文の証明経路に合わせる |
+| 一対一 | 正規化した実ベクトルの二次形式を本文に合わせる | 進行中（平方根の存在の引用1行が残る） | 平方根の具体補題との対応 | `ThermodynamicLimit/RowLimitAndMaxEigenvalue/ClaimRealBilinearValueOfNormalizedVector.lean` の引用差2行を本文の証明経路に合わせる |
 | 一対一 | 熱力学極限と臨界点の章の残りの一対一 | 進行中（ε の複素数体、W の非零項、偶セクターの行列和を具体版へ接続） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `ThermodynamicLimit/`・`CriticalPoint/` のうち上の個別行と二階導関数のファイルを除く。12/13 に書き直した臨界点の章の段と実数解析の具体版を合わせる |
 | 一対一 | 分配関数の転送行列記号の一対一 | 依存待ち（全スピン反転行列の二乗と V₂ の表示は接続済み） | 数学的道具立てのクロネッカー積の積の具体版を本文の六行に合わせ、対応欄へ登録する | V₂ の証明は具体版 `siteProd_mul` を使うが、その証明と本文 `kronecker_product_rule` (1) の対応が未整備 |
 | 一対一 | 分配関数の射影と Jordan–Wigner の残りの一対一 | 依存待ち（可換性・平方根・スカラー倍の引用は接続済み） | 数学的道具立てのクロネッカー積の積の具体版を本文の六行に合わせ、対応欄へ登録する | `site_pauli_prefix_product_kronecker_form` と `V1_in_Z_Y_epsilon` の引用差は、Lean の `siteProd_mul` と本文 `kronecker_product_rule` (1) の対応が未整備なため残る |
@@ -1369,6 +1372,8 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 負セクターの零モードの帰結を本文に合わせる | 進行中（10行を解消し、三角関数の引用1行が残る） | 三角関数と整数の実数包含の具体版（該当する2行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeConsequences.lean` の余弦の零角の値を本文の前提に合わせ、引用差11行を照合する |
 | 一対一 | 負セクターの符号反転共役を本文に合わせる | 進行中（2行を解消し、クロネッカー積の引用1行が残る） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimSignFlipConjugationMinus.lean` の共役の証明を本文の Step 0〜4 に合わせ、引用差 3 行を解消する |
 | 一対一 | 負セクターの零モードにおけるガンマ係数を本文に合わせる | 進行中（4行を解消し、三角関数の引用1行が残る） | 三角関数の具体版（該当する1行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimGamma2AtZeroModeIsISinhZeroModeEnergy.lean` の整数運動量と零角の三角関数値を本文の鎖に合わせ、引用差5行を照合する |
+| 一対一 | 負セクター射影と転送行列の可換性を本文に合わせる | 済 | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutesWithVMinus.lean` の行列積の結合律を本文の具体補題へ接続し、引用差1行を解消する |
+| 一対一 | 負セクター射影の可換性を本文に合わせる | 済 | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimMinusProjectorCommutes.lean` の行列積の結合律を本文の具体補題へ接続し、引用差1行を解消する |
 | 一対一 | (−) セクターの対角化の章のさらに残るファイルの一対一 | 進行中（零モードの計算、一般角の指数、奇セクターの零行列を具体版へ接続） | 各ファイルの引用先の具体版 | `EigenvalueProblem/MinusSectorDiagonalization` のうち上の個別行と `ClaimEveryEigenvalueVMinus.lean` を除く残りを、着手前にファイル単位へ分ける |
 | 一対一 | 負セクターの第1転送行列の Pauli 表示を本文に合わせる | 未着手 | 本文のクロネッカー積の規則と `siteProd_mul` の対応 | `MinusSectorSelectionRule/ClaimH1MinusInSigmaZForm.lean`。上流の対応欄に行列積の定理を登録した後に確かめる |
 | 一対一 | 負セクター射影の ε 固有値を本文に合わせる | 進行中（4 行が残る） | 像の次元から生成元を取る上流の補題の本文での位置づけ | `MinusSectorSelectionRule/ClaimEpsilonEigenvalueOnHatQ.lean`。残る行は上流の `matDim_spec` と `subspace_has_basis` の内部依存 |
@@ -1392,6 +1397,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 
 2026-12-14: 負セクターの零モードのエネルギーと帰結、符号反転の共役、半整数運動量の積で用いる絶対値の具体版を本文の証明に合わせ、一対一の台帳を22行減らした。各ファイルに上流の具体版を待つ引用が残る。
 2026-12-14: 全固有値の ε 射影、零モードのガンマ係数、臨界結合の正値性を本文の具体版へ接続し、一対一の台帳を11行減らした。零モードのガンマ係数には三角関数の引用1行が残る。
+2026-12-14: 分配関数の二重極限の結論を本文に残る二項へ揃え、最終定理から届かなくなった偶セクター上限の物理版と追加結論を参照用へ移した。正規化ベクトルのノルムと二次形式、負セクター射影の二つの可換性を本文の具体補題へ接続した。一対一の台帳を10行減らした。二次形式の平方根の存在の引用1行は残る。
 
 **Lean の点検で見つかった直し（2026-11-21、代表の指示（複素行列版イジングの Lean を全て直すこと）。最優先。runbook「Lean の点検で見つかった直し」）。** 上から、依存の済んだ行を一つずつ進める。済んだ行は消し、下の「現在地」へ一行で書く。
 

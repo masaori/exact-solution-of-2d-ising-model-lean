@@ -17,8 +17,8 @@
 - 人手の `def_matrix_norm` の `‖w‖ = √(Σ|w_k|^2)` は、Lean の `vecNorm w = √(w ⬝ᵥ w)` を `vecNormSq_eq_sum` で `√(Σ w_k^2)` に開き、
   `square_of_real_absolute_value` で `√(Σ|w_k|^2)` に書いたものである（この `square_of_real_absolute_value` は人手の行ではなく、二つの書き方の差を埋める段。
   `ClaimNormOfVectorOfAbsoluteValuesEqualsNorm.lean` と同じ）。
-- 人手の `matrix_norm_triangle_inequality` (1) の `K^n` の非退化性（`‖x‖ = 0 ⟺ x = 0`）は、Lean では `vecNormSq_eq_zero_iff`（`‖x‖^2 = 0 ⟺ x = 0`）と
-  `Real.sqrt_eq_zero` を合わせたものである（`matrix_norm_triangle_inequality` の `K^n` の具体版は Lean に無い）。
+- 人手の `matrix_norm_triangle_inequality` (1) の `K^n` の非退化性（`‖x‖ = 0 ⟺ x = 0`）は、
+  `vecNorm_eq_sqrt_sum_abs_sq` で同じ値と確かめて `vector_norm_nonneg_and_eq_zero_iff` を使う。
 - 人手の二乗は `def_power_of_real_number` の冪で、Lean の `^ 2`（`Monoid.npow`）である。積の形との行き来は `square_of_real_number_is_product` で引き、
   mathlib の `sq`・`pow_two`・`div_pow` は使わない。
 - 人手の `definition_of_sqrt_r_positive`（`√x` は `y ≥ 0, y^2 = x` を満たす `y`）は Lean では `Real.sqrt` で、その `y^2 = x` の行は `real_sqrt_nonneg_and_sq`（`DefinitionSqrtOfNonnegativeReal.lean`）の二つ目の成分、
@@ -30,12 +30,12 @@
 必要十分版は置かない。主張は `def_matrix_norm` を開いて `square_of_real_absolute_value`・`finite_sum_of_real_scalar_multiples`
 （必要十分版はそれぞれ `NecSuf/SquareOfAbsoluteValueAndOfSum.lean`・`NecSuf/FiniteSums.lean`）を当て、`ℝ` の四則演算で `1` にすることに尽きる。
 -/
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.RealMatrixBilinearFormAndNorm
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealAbsoluteValueAndOfRealSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfRealOneIsOne
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 
 set_option linter.unusedSectionVars false
 
@@ -57,10 +57,14 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- 人手の証明の準備: `v ≠ 0` なら `‖v‖ > 0`（`matrix_norm_triangle_inequality` (1) の `K^n`）。 -/
 theorem vecNorm_pos_of_ne_zero {v : n → ℝ} (hv0 : v ≠ 0) : 0 < vecNorm v := by
-  have hge : 0 ≤ vecNorm v := vecNorm_nonneg v                       -- `‖v‖ ≥ 0`
+  have heq : vecNorm v = ‖WithLp.toLp 2 v‖ := by
+    rw [vecNorm_eq_sqrt_sum_abs_sq, vector_norm_eq_sqrt_sum_sq]
+    congr 1
+  have hnorm := vector_norm_nonneg_and_eq_zero_iff v
+  have hge : 0 ≤ vecNorm v := heq ▸ hnorm.1
   have hne : vecNorm v ≠ 0 := by                                     -- `‖v‖ = 0` なら `v = 0` で仮定に反する
     intro h
-    exact hv0 (vecNormSq_eq_zero_iff.mp ((Real.sqrt_eq_zero (vecNormSq_nonneg v)).mp h))
+    exact hv0 (hnorm.2.mp (heq.symm ▸ h))
   exact lt_of_le_of_ne hge (Ne.symm hne)                             -- よって `‖v‖ > 0`
 
 /-- **人手 `norm_of_normalized_real_vector_is_one`**: `v ≠ 0`、すべての `k` で `v̂_k = v_k/‖v‖` なら `‖v̂‖ = 1`
@@ -71,7 +75,7 @@ theorem norm_of_normalized_real_vector_is_one (v vhat : n → ℝ) (hv0 : v ≠ 
   have hN : vecNorm v ≠ 0 := (vecNorm_pos_of_ne_zero hv0).ne'
   have hN2pos : 0 < vecNorm v ^ 2 := by
     rw [square_of_real_number_is_product (vecNorm v)]               -- `‖v‖^2 = ‖v‖‖v‖`（`square_of_real_number_is_product`, `r → ‖v‖`）
-    exact real_product_of_positives_is_positive _ _ (vecNorm_pos_of_ne_zero hv0) (vecNorm_pos_of_ne_zero hv0)  -- `> 0`（`real_product_of_positives_is_positive`、`a, b → ‖v‖`）
+    exact mul_pos (vecNorm_pos_of_ne_zero hv0) (vecNorm_pos_of_ne_zero hv0)
   have hN2 : vecNorm v ^ 2 ≠ 0 := hN2pos.ne'                       -- よって `‖v‖^2 ≠ 0`
   calc vecNorm vhat
       = Real.sqrt (∑ k, |vhat k| ^ 2) := by

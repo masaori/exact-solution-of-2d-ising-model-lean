@@ -3,6 +3,7 @@
 正本: `structured-latex/content/eigenvalue_problem_minus_sector_diagonalization.ts`。
 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimMinusProjectorCommutes
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1MinusSquareRoot
 
 namespace Ising2D
@@ -29,17 +30,21 @@ theorem epsProjMinus_commute_VMinusOfTransfer (r : ℕ) (K1 : ℝ)
     P * VMinusOfTransfer (r + 2) K1 K2
         = P * ((C * V2 (r + 2) K2) * C) := rfl
     _ = (P * (C * V2 (r + 2) K2)) * C :=
-      (mul_assoc P (C * V2 (r + 2) K2) C).symm
+      (mat_mult_associative_tensorPow P (C * V2 (r + 2) K2) C).symm
     _ = ((P * C) * V2 (r + 2) K2) * C :=
       congrArg (fun Z : TensorPow (r + 2) => Z * C)
-        ((mul_assoc P C (V2 (r + 2) K2)).symm)
+        ((mat_mult_associative_tensorPow P C (V2 (r + 2) K2)).symm)
     _ = ((C * P) * V2 (r + 2) K2) * C := by rw [hPC.eq]
-    _ = (C * (P * V2 (r + 2) K2)) * C := by rw [← mul_assoc]
+    _ = (C * (P * V2 (r + 2) K2)) * C := by
+      rw [mat_mult_associative_tensorPow C P (V2 (r + 2) K2)]
     _ = (C * (V2 (r + 2) K2 * P)) * C := by rw [hPV.eq]
-    _ = ((C * V2 (r + 2) K2) * P) * C := by rw [← mul_assoc]
-    _ = (C * V2 (r + 2) K2) * (P * C) := by rw [mul_assoc]
+    _ = ((C * V2 (r + 2) K2) * P) * C := by
+      rw [← mat_mult_associative_tensorPow C (V2 (r + 2) K2) P]
+    _ = (C * V2 (r + 2) K2) * (P * C) :=
+      mat_mult_associative_tensorPow (C * V2 (r + 2) K2) P C
     _ = (C * V2 (r + 2) K2) * (C * P) := by rw [hPC.eq]
-    _ = ((C * V2 (r + 2) K2) * C) * P := by rw [← mul_assoc]
+    _ = ((C * V2 (r + 2) K2) * C) * P :=
+      (mat_mult_associative_tensorPow (C * V2 (r + 2) K2) C P).symm
     _ = VMinusOfTransfer (r + 2) K1 K2 * P := rfl
 
 end Ising2D

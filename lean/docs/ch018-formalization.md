@@ -198,14 +198,13 @@
 | `Ising2D.onsager_limit_in_N_row_physical`（`ThermodynamicLimit/RowLimitAndMaxEigenvalue/PhysicalLimitInNRow.lean`） | 具体的な `Z` と `c(M)` について、`N_row → ∞` の極限は `(1/M) log c(M)` | Step 1（`limit_of_log_Z_in_N_row`） |
 | `Ising2D.onsager_limit_in_M` | 挟み撃ち `(1/M)log Λ ≤ (1/M)log c(M) ≤ (1/M)log Λ + (log 2)/M` から、`M → ∞` の極限が Onsager の表式になる | Step 3（`log` の単調性、`(log 2)/M → 0`、章 012 の `onsager_free_energy_expression` を `δ = 1/2` で適用） |
 | **`Ising2D.onsager_exact_solution_unconditional`**（`TheoremOnsagerUnconditional.lean`） | **`lim_{M→∞} lim_{N_row→∞} (1/(M N_row)) log Z = (1/2)log(2 sinh 2K_2) + (1/4π)∫₀^{2π} γ(θ)dθ`** | **定理本体** |
-| `Ising2D.onsager_exact_solution_with_c_plus_value`（`TheoremOnsagerUnconditional.lean`） | 主張の全部: 上の 2 重極限と、主張の最後の文「`c_+(M_col) = Λ^{(1/2)}_{M_col}` は `c_plus_equals_Lambda_half_integer` で証明された」（`c_plus_eq_LambdaM_half_physical`）。`c_plus_value_c_sandwich_and_double_limit_of_log_Z` の (3) はこの主の宣言から 2 重極限の部分を取り出す | `onsager_exact_solution` の主張 |
+| `Ising2D.onsager_exact_solution_with_c_plus_value`（`ClaimEvenSectorRayleighSupAndOnsagerWithCPlus.lean`、参照用） | 自由エネルギーの二重極限に偶セクターの上限値を併記する拡張 | 最終定理には使わない |
 
 #### `ThermodynamicLimit/ColumnLimitAndClosedForm/ClaimCPlusValueCSandwichAndDoubleLimitOfLogZ.lean`（ラベル `c_plus_value_c_sandwich_and_double_limit_of_log_Z`）
 
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
-| `Ising2D.c_plus_eq_LambdaM_half_physical` | 具体的な `W` について、`M ≥ 2` で `c_+(M) = Λ^{(1/2)}_M` | 章末の主張の (1)（`c_plus_equals_Lambda_half_integer`） |
-| `Ising2D.c_plus_value_c_sandwich_and_double_limit_of_log_Z` | (1) `c_+(M) = Λ^{(1/2)}_M`、(2) `Λ^{(1/2)}_M ≤ c(M) ≤ 2Λ^{(1/2)}_M`、(3) 2 重極限が Onsager の表式（仮定は `K_1, K_2 > 0` だけ） | 章末の主張 |
+| `Ising2D.c_plus_value_c_sandwich_and_double_limit_of_log_Z` | 2 重極限が Onsager の表式に等しい（仮定は `K_1, K_2 > 0`） | 章末の主張 (3) |
 
 #### `EigenvalueProblem/EigenvectorOfMaxEigenvalue/DefinitionOpenChainAndBoundaryOperators.lean`・`ClaimH1PlusInSigmaZForm.lean`（ラベル `def_D0_open_chain_operator`・`def_G_boundary_operator`・`H1_plus_in_sigma_z_form`）
 

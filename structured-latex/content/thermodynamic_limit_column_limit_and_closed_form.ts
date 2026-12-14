@@ -2093,7 +2093,7 @@ k
     origin: { path: "structured-latex/content/011_max_eigenvalue.ts", ordinal: 12 },
     title: { tex: String.raw`c_+(M_{\mathrm{col}}) := \sup \mathcal{R}_+ \text{（}\varepsilon_{\mathbb{R}}x = x\text{ を満たす単位ベクトルでの上限）}` },
     labels: ["def_sector_rayleigh_sup"],
-    lean: ["Ising2D.evenSectorRayleighSup", "Ising2D.physicalEvenSectorRayleighSup", "Ising2D.evenSectorSet", "Ising2D.evenSectorSet_epsilonR_nonempty", "Ising2D.evenSectorSet_bddAbove", "Ising2D.evenSectorSet_subset"],
+    lean: ["Ising2D.evenSectorRayleighSup", "Ising2D.evenSectorSet", "Ising2D.evenSectorSet_epsilonR_nonempty", "Ising2D.evenSectorSet_bddAbove", "Ising2D.evenSectorSet_subset"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 1}`),
@@ -5431,7 +5431,7 @@ c(M_{\mathrm{col}})
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 12 },
     title: { text: "2 次元 Ising 模型の厳密解（Onsager の自由エネルギー）" },
     labels: ["onsager_exact_solution"],
-    lean: ["Ising2D.onsager_exact_solution_with_c_plus_value", "Ising2D.onsager_exact_solution_unconditional"],
+    lean: ["Ising2D.onsager_exact_solution_unconditional"],
     statement: [
       paragraph([
         "結合定数 ",
@@ -5466,15 +5466,6 @@ c(M_{\mathrm{col}})
         "であり（",
         ref("def_gamma_theta"),
         "）、これが Onsager の自由エネルギーの表式である。",
-      ]),
-      paragraph([
-        "とくに ",
-        ref("remark_remaining_input_even_sector"),
-        " が「残っている入力」として挙げていた ",
-        math(String.raw`c_+(M_{\mathrm{col}}) = \Lambda^{(1/2)}_{M_{\mathrm{col}}}`),
-        " は ",
-        ref("c_plus_equals_Lambda_half_integer"),
-        " で証明された。",
       ]),
     ],
     proof: [

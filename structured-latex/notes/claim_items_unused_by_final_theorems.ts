@@ -1998,4 +1998,17 @@ P_{k+1}\hat{Q}_\epsilon
       paragraph(["(2) 〔c_between_Lambda_half_and_twice_Lambda_half〕 そのものである。"]),
     ],
   },
+  {
+    id: "note_onsager_exact_solution_even_sector_value",
+    targets: ["onsager_exact_solution"],
+    title: { text: "Onsager の自由エネルギーの式に添えていた偶セクターの値" },
+    body: [
+      UNUSED,
+      paragraph([
+        "主張 onsager_exact_solution の末尾に添えていた文: 〔remark_remaining_input_even_sector〕 が残る入力として挙げた ",
+        math(String.raw`c_+(M_{\mathrm{col}}) = \Lambda^{(1/2)}_{M_{\mathrm{col}}}`),
+        " は 〔c_plus_equals_Lambda_half_integer〕 で証明された。自由エネルギーの二重極限の結論には使わない。",
+      ]),
+    ],
+  },
 ]);
