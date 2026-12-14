@@ -72,6 +72,7 @@
 （`Ising2D.gamma2_thetaTilde_ne_zero`）が無条件だからである。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateTimesSelf
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealTwo
@@ -561,7 +562,7 @@ noncomputable def checkC (K : IsingConst) (M : ℕ) (μ : ℤ) : ℂ :=
 
 /-- **人手証明 Step 1**: `u = 2_ℂ s ∈ ℂ^×`（`2_ℂ = (2,0) ≠ 0_ℂ`・`s ≠ 0_ℂ` と `multiplicative_group_of_cc` の群の積）。 -/
 theorem checkU_ne_zero {M : ℕ} (hM : M ≠ 0) : (2 : ℂ) * sqrtM M ≠ 0 :=
-  mul_ne_zero complex_two_ne_zero_by_re (sqrtM_ne_zero hM)
+  multiplicative_group_of_cc_chain_mul_ne_zero _ _ complex_two_ne_zero_by_re (sqrtM_ne_zero hM)
 
 /-- **人手証明 Step 1**: `d = u b ∈ ℂ^×`（`b ≠ 0_ℂ` と `multiplicative_group_of_cc` の群の積）。 -/
 theorem checkD_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
@@ -570,7 +571,7 @@ theorem checkD_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
   have hb : gamma2 P.const (-thetaTilde M μ) ≠ 0 := by
     rw [gamma2_neg_thetaTilde_eq]
     simpa using ha
-  exact mul_ne_zero (checkU_ne_zero hM) hb
+  exact multiplicative_group_of_cc_chain_mul_ne_zero _ _ (checkU_ne_zero hM) hb
 
 /-- **人手証明 Step 1**: `c = 1_ℂ/d = 1_ℂ d^{-1} = d^{-1}`（3 行）。仮定 `hdne` は同じ Step 1 の `d ∈ ℂ^×`（`checkD_ne_zero`）である。 -/
 theorem checkC_eq_inv (K : IsingConst) (M : ℕ) (μ : ℤ)
@@ -582,11 +583,17 @@ theorem checkC_eq_inv (K : IsingConst) (M : ℕ) (μ : ℤ)
     _ = 1 * d⁻¹ := complex_div_eq_mul_inv 1 d hdne -- 2 行目: `def_complex_quotient`（`z → 1_ℂ`, `w → d`）
     _ = d⁻¹ := complex_numbers_form_a_field_one_mul _                -- 3 行目: `complex_numbers_form_a_field` の積の単位元
 
+/-- `multiplicative_group_of_cc` の逆元の存在と表示から、`z ∈ ℂˣ` なら `z⁻¹ ∈ ℂˣ`。 -/
+private theorem complex_inv_ne_zero_from_mul_group (z : ℂ) (hz : z ≠ 0) : z⁻¹ ≠ 0 := by
+  obtain ⟨a, b⟩ := z
+  rw [multiplicative_group_of_cc_chain_inv_eq a b hz]
+  exact (multiplicative_group_of_cc_chain_inverse a b hz).2.2
+
 /-- **人手証明 Step 1**: `c ∈ ℂ^×`（`c = d^{-1}` は `multiplicative_group_of_cc` の逆元）。 -/
 theorem checkC_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     checkC P.const M μ ≠ 0 := by
   rw [checkC_eq_inv _ _ _ (checkD_ne_zero P hM μ)]
-  exact inv_ne_zero (checkD_ne_zero P hM μ)
+  exact complex_inv_ne_zero_from_mul_group _ (checkD_ne_zero P hM μ)
 
 /-- **人手証明 Step 2 の第 1 成分の鎖**: `x ∈ ℂ` について `c x = x/d`（5 行）。
 仮定 `hdne` は Step 1 の `d ∈ ℂ^×`（商 `1_ℂ/d`・`x/d` の定義域。`checkD_ne_zero`）である。 -/
@@ -737,9 +744,9 @@ theorem sqrtM_mul_sqrtM (M : ℕ) : sqrtM M * sqrtM M = (M : ℂ) := by
   calc sqrtM M * sqrtM M
       = ((Real.sqrt M : ℝ) : ℂ) * ((Real.sqrt M : ℝ) : ℂ) := rfl
                                         -- 1 行目: `s` の定義
-    _ = ((Real.sqrt M * Real.sqrt M : ℝ) : ℂ) := (Complex.ofReal_mul _ _).symm
+    _ = ((Real.sqrt M * Real.sqrt M : ℝ) : ℂ) := real_inclusion_mul _ _
                                         -- 2 行目: `real_inclusion_preserves_product`（`a, b → √M`）
-    _ = ((Real.sqrt M ^ 2 : ℝ) : ℂ) := by rw [sq]
+    _ = ((Real.sqrt M ^ 2 : ℝ) : ℂ) := by rw [square_of_real_number_is_product]
                                         -- 3 行目: `square_of_real_number_is_product`（`r → √M`）を右辺から左辺へ
     _ = (((M : ℝ)) : ℂ) := by rw [(real_sqrt_nonneg_and_sq _ (Nat.cast_nonneg M)).2]
                                         -- 4 行目: `definition_of_sqrt_r_positive` の `y^2 = x`
@@ -749,12 +756,13 @@ theorem sqrtM_mul_sqrtM (M : ℕ) : sqrtM M * sqrtM M = (M : ℂ) := by
 /-- **人手証明 Step 3 の前置き (b)**: `ℓ ∈ ℂ^×`（(a) の `ℓ = s s` と `s ∈ ℂ^×`、`multiplicative_group_of_cc` の群の積）。 -/
 theorem checkM_ne_zero {M : ℕ} (hM : M ≠ 0) : (M : ℂ) ≠ 0 := by
   rw [← sqrtM_mul_sqrtM M]
-  exact mul_ne_zero (sqrtM_ne_zero hM) (sqrtM_ne_zero hM)
+  exact multiplicative_group_of_cc_chain_mul_ne_zero _ _ (sqrtM_ne_zero hM) (sqrtM_ne_zero hM)
 
 /-- **人手証明 Step 3 の前置き (b)**: `q := (2_ℂ ℓ) b ∈ ℂ^×`（`multiplicative_group_of_cc` の群の積）。 -/
 theorem checkW_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
     2 * (M : ℂ) * gamma2 P.const (-thetaTilde M μ) ≠ 0 :=
-  mul_ne_zero (mul_ne_zero complex_two_ne_zero_by_re (checkM_ne_zero hM))
+  multiplicative_group_of_cc_chain_mul_ne_zero _ _
+    (multiplicative_group_of_cc_chain_mul_ne_zero _ _ complex_two_ne_zero_by_re (checkM_ne_zero hM))
     (gamma2_neg_thetaTilde_ne_zero P hM μ)
 
 /-- **人手証明 Step 3 の前置き (c)**: `1_ℂ + 1_ℂ = 2_ℂ`（4 行）。 -/
@@ -762,7 +770,7 @@ theorem one_add_one_eq_two_complex : (1 : ℂ) + 1 = 2 := by
   calc (1 : ℂ) + 1
       = ((1 : ℝ) : ℂ) + ((1 : ℝ) : ℂ) := by rw [Complex.ofReal_one]
                                         -- 1 行目: `inclusion_rr_to_cc` の略記 `1_ℂ = (1)_ℂ` を 2 か所へ
-    _ = ((1 + 1 : ℝ) : ℂ) := (Complex.ofReal_add 1 1).symm
+    _ = ((1 + 1 : ℝ) : ℂ) := real_inclusion_add 1 1
                                         -- 2 行目: `real_inclusion_preserves_sum`（`a, b → 1`）
     _ = ((2 : ℝ) : ℂ) := by rw [← real_two_eq_one_add_one]
                                         -- 3 行目: `def_real_two` を右辺から左辺へ
@@ -906,10 +914,11 @@ theorem det_checkPmat_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : �
     exact absurd hre (by norm_num)      -- 第 1 成分が `ℝ` で `-1 ≠ 0`
   have hnegρ : -((absGamma2 P.const (thetaTilde M μ) : ℝ) : ℂ) ≠ 0 := by
     rw [← neg_one_mul]                  -- `multiply_by_minus_one`: `-ρ = (-1_ℂ) ρ`
-    exact mul_ne_zero hm1 hρ            -- 群の積
+    exact multiplicative_group_of_cc_chain_mul_ne_zero _ _ hm1 hρ -- 群の積
   rw [det_checkPmat_eq_mul_inv P hM μ]
                                         -- Step 3 の鎖の最後から 2 行目 `(-ρ) q⁻¹`
-  exact mul_ne_zero hnegρ (inv_ne_zero (checkW_ne_zero P hM μ))
+  exact multiplicative_group_of_cc_chain_mul_ne_zero _ _ hnegρ
+    (complex_inv_ne_zero_from_mul_group _ (checkW_ne_zero P hM μ))
                                         -- `q^{-1} ∈ ℂ^×`（逆元）と群の積
 
 /-- **人手証明 `diagonalization_check_P_D`**（Step 4）: `A(θ~_μ) = P̌_μ Ď_μ P̌_μ⁻¹`（**場合分けなし**）。

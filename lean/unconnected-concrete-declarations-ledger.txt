@@ -27,11 +27,8 @@ Ising2D.det_mul_v1_eq_zero
 Ising2D.eigenvalue_AMat_iff
 Ising2D.exists_ne_zero_mulVec_eq_zero_iff_det_fin_two
 Ising2D.factor_identity_thetaTilde
-Ising2D.gamma1R_thetaTilde_add_int_mul
 Ising2D.gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq
 Ising2D.gamma2_integer_step1_a_ne_zero
-Ising2D.gamma2_neg_thetaTilde_add_int_mul
-Ising2D.gamma2_thetaTilde_add_int_mul
 Ising2D.integerMomentum_self_conjugate_iff
 Ising2D.lambdaPlusR_ne_lambdaMinusR
 Ising2D.lambda_mul_lambda_thetaTilde
@@ -44,8 +41,6 @@ Ising2D.mulVec_rows_zero
 Ising2D.mulVec_two_one
 Ising2D.mulVec_two_zero
 Ising2D.neg_one_pow_mul_neg_one_pow
-Ising2D.neg_thetaTilde_add_int_mul
-Ising2D.thetaTilde_add_int_mul
 Ising2D.thetaTilde_lt_two_pi
 Ising2D.thetaTilde_ne
 Ising2D.thetaTilde_of_self_conj

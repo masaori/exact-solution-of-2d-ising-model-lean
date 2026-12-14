@@ -105,7 +105,7 @@ theorem star_gamma2_neg_thetaTilde (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
   calc star (gamma2 K (-thetaTilde M μ))
       = star (gamma2 K (thetaTilde M ((M : ℤ) + 1 - μ))) := by
         rw [gamma2_thetaTilde_conj K hM μ]
-                                      -- 2 行目: `periodicity_of_check_fermi` (3) の `γ_2(θ̃_ν) = γ_2(-θ̃_μ)` を右辺から左辺へ
+                                      -- 2 行目: `periodicity_of_check_fermi` (2) の `γ_2(θ̃_ν) = γ_2(-θ̃_μ)` を右辺から左辺へ
                                       -- （1 行目の `b_μ` の定義は `rfl`）
     _ = 1 * star (gamma2 K (thetaTilde M ((M : ℤ) + 1 - μ))) := (one_mul _).symm
                                       -- 3 行目: `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
@@ -124,7 +124,7 @@ theorem star_gamma2_neg_thetaTilde (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
         rw [gamma2_neg_thetaTilde_eq K M ((M : ℤ) + 1 - μ)]
                                       -- 7 行目: `relation_of_gamma_2_theta_tilde` (1)（`μ → ν`）を右辺から左辺へ
     _ = (-1) * gamma2 K (thetaTilde M μ) := by rw [gamma2_neg_thetaTilde_conj K hM μ]
-                                      -- 8 行目: `periodicity_of_check_fermi` (3) の `γ_2(-θ̃_ν) = γ_2(θ̃_μ)`
+                                      -- 8 行目: `periodicity_of_check_fermi` (2) の `γ_2(-θ̃_ν) = γ_2(θ̃_μ)`
 
 /-- 人手 `check_number_operator_is_hermitian` (3) の準備 (c): `\overline{d_μ} = (-1_ℂ)d_ν`
 （`d_μ := u b_μ`、`d_ν := u b_ν`、`u := 2_ℂ s`。人手の 10 行）。 -/
@@ -147,7 +147,7 @@ theorem star_checkD (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
                                       -- 7 行目: `complex_numbers_form_a_field` の積の結合律
     _ = (-1) * (2 * sqrtM M * gamma2 K (-thetaTilde M ((M : ℤ) + 1 - μ))) := by
         rw [gamma2_neg_thetaTilde_conj K hM μ]
-                                      -- 8 行目: `periodicity_of_check_fermi` (3) の `γ_2(-θ̃_ν) = γ_2(θ̃_μ)` を右辺から左辺へ
+                                      -- 8 行目: `periodicity_of_check_fermi` (2) の `γ_2(-θ̃_ν) = γ_2(θ̃_μ)` を右辺から左辺へ
                                       -- （9・10 行目の `b_ν`・`d_ν` の定義は `rfl`）
 
 /-- 人手 `check_number_operator_is_hermitian` (3) の準備 (d) の前置き: `-1_ℂ = (-1,0) ≠ (0,0)`（`inclusion_rr_to_cc`。第 1 成分が `0` でない）。 -/

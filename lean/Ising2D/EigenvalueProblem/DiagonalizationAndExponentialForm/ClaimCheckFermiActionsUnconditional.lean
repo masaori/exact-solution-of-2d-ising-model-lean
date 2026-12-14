@@ -22,7 +22,7 @@ variable (P : IsingParam)
 noncomputable def gammaTildeC (P : IsingParam) (M : ℕ) : ℤ → ℂ :=
   fun μ => ((gammaTilde P M μ : ℝ) : ℂ)
 
-/-- **原文 `periodicity_of_check_fermi` (3) の `γ` 版**: `γ(θ̃_{M+1-μ}) = γ(θ̃_μ)`。
+/-- **原文 `periodicity_of_check_fermi` (2) の `γ` 版**: `γ(θ̃_{M+1-μ}) = γ(θ̃_μ)`。
 
 `γ = arcosh ∘ γ_1` は `γ_1` の値だけで決まるので、`γ_1` の共役添字不変性から従う。 -/
 theorem gammaTilde_conj (hM : M ≠ 0) (μ : ℤ) :

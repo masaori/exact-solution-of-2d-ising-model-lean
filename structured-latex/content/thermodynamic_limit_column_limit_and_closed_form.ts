@@ -3964,7 +3964,7 @@ Z_j^*
 &= \overline{\gamma_2(-\tilde\theta_\mu)}
    &&(\because\ b_\mu\ \text{の定義})\\
 &= \overline{\gamma_2(\tilde\theta_\nu)}
-   &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ \text{(3) の}\ \gamma_2(\tilde\theta_\nu) = \gamma_2(-\tilde\theta_\mu)\ \text{を右辺から左辺へ}\bigr)\\
+   &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ \text{(2) の}\ \gamma_2(\tilde\theta_\nu) = \gamma_2(-\tilde\theta_\mu)\ \text{を右辺から左辺へ}\bigr)\\
 &= 1_{\mathbb{C}}\,\overline{\gamma_2(\tilde\theta_\nu)}
    &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の単位元を右辺から左辺へ})\\
 &= \bigl((-1_{\mathbb{C}})(-1_{\mathbb{C}})\bigr)\,\overline{\gamma_2(\tilde\theta_\nu)}
@@ -3976,7 +3976,7 @@ Z_j^*
 &= (-1_{\mathbb{C}})\,\gamma_2(-\tilde\theta_\nu)
    &&\bigl(\because\ \blkref{relation_of_gamma_2_theta_tilde}\ \text{(1)}\ (\mu \to \nu)\ \text{を右辺から左辺へ}\bigr)\\
 &= (-1_{\mathbb{C}})\,\gamma_2(\tilde\theta_\mu)
-   &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ \text{(3) の}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\bigr)
+   &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ \text{(2) の}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\bigr)
 \end{aligned}`,
       ),
       paragraph(["これを使うと"]),
@@ -3998,7 +3998,7 @@ Z_j^*
 &= (-1_{\mathbb{C}})\bigl(u\,\gamma_2(\tilde\theta_\mu)\bigr)
    &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律})\\
 &= (-1_{\mathbb{C}})\bigl(u\,\gamma_2(-\tilde\theta_\nu)\bigr)
-   &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ \text{(3) の}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\ \text{を右辺から左辺へ}\bigr)\\
+   &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ \text{(2) の}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\ \text{を右辺から左辺へ}\bigr)\\
 &= (-1_{\mathbb{C}})\,(u\,b_\nu)
    &&(\because\ b_\nu\ \text{の定義を右辺から左辺へ})\\
 &= (-1_{\mathbb{C}})\,d_\nu

@@ -110,7 +110,7 @@ theorem lie_carHam_cre (g : ι → S) (d e : ι → A) (σ : ι → ι) (κ : S)
 /-- **人手証明 Step 2' の必要十分版**: `[X̌, e μ] = -(g μ · e μ)`。
 
 `σ` が対合（`σ (σ μ) = μ`）であることと、重みが対合で不変（`g (σ μ) = g μ`）であることを使う。
-これは原文の `periodicity_of_check_fermi` (3)（`γ(θ̃_{M+1-μ}) = γ(θ̃_μ)`）にあたる。 -/
+これは原文の `periodicity_of_check_fermi` (2)（`γ(θ̃_{M+1-μ}) = γ(θ̃_μ)`）にあたる。 -/
 theorem lie_carHam_ann (g : ι → S) (d e : ι → A) (σ : ι → ι) (κ : S) (μ : ι)
     (hσ : σ (σ μ) = μ) (hg : g (σ μ) = g μ)
     (hee : ∀ ν : ι, acomm' (e (σ ν)) (e μ) = 0)

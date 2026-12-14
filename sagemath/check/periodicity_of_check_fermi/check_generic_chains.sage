@@ -1,5 +1,5 @@
 # 対象ラベル: periodicity_of_check_fermi
-# 準備の第一（exp(ix) の表示）、第三（cos(-x) = cos x）を使う行、(1) の γ_1・γ_2 の鎖、(3) の γ_1・γ・P̌ の鎖を、一般の点（不定元）で一行ずつ確かめる。
+# 準備の第一（exp(ix) の表示）、第三（cos(-x) = cos x）を使う行、(1) の γ_1・γ_2 の鎖、(2) の γ_1・γ・P̌ の鎖を、一般の点（不定元）で一行ずつ確かめる。
 # 各行は本文に書かれた式から別々に組み、隣り合う行の差が「その行の根拠の関係だけ」で生成したイデアルに入ることを見る。
 # 関係を使う行では、その関係を外すとイデアルに入らないこと（対照）も見る。浮動小数点なし。
 load("_prelude.sage")
@@ -98,34 +98,34 @@ chain("(1) γ_2(θ+2πk) の鎖", g2_lines, [EXPF_s, PER_cos, PER_sin, EXPF_x, [
 rep.check(in_ideal(2 * (Es - (Cs + I0 * Ss)), EUL_s) and in_ideal(2 * (E - (C + I0 * S)), EUL_x),
           "(1) の EXPF の関係は euler_formula_cos_sin の関係のイデアルに入る")
 
-# ---- (3) γ_1(θ~_ν) の鎖（θ = -θ~_μ を x = -θ~_μ と読むと、-θ~_μ + 2π の値は Cs、-θ~_μ の値は Cm、θ~_μ の値は C） ----
-chain("(3) γ_1(θ~_ν) の鎖", [g1(Cs), g1(Cm), g1(Cm), g1(C), g1(C)],
+# ---- (2) γ_1(θ~_ν) の鎖（θ = -θ~_μ を x = -θ~_μ と読むと、-θ~_μ + 2π の値は Cs、-θ~_μ の値は Cm、θ~_μ の値は C） ----
+chain("(2) γ_1(θ~_ν) の鎖", [g1(Cs), g1(Cm), g1(Cm), g1(C), g1(C)],
       [[Cs - Cm], [], [Cm - C], []])
 # 第 1 → 2 行の根拠は (1)（cos の周期性）、第 3 → 4 行は準備の第三の ℝ の等式 cos(-x) = cos x
 # （本文は cos_of_negated_real と inclusion_rr_to_cc_is_injective から作る。cos_of_negated_real の鎖は sagemath/check/cos_of_negated_real/ が確かめる）
 
-# ---- (3) γ(θ~_ν): arccosh は値 γ_1 だけの関数。arccosh を未解釈の関数記号として不定元の上で ----
+# ---- (2) γ(θ~_ν): arccosh は値 γ_1 だけの関数。arccosh を未解釈の関数記号として不定元の上で ----
 Ac = function('arccosh_sym')
 G1 = SR.var('G1nu'); G1m = SR.var('G1mu')
 gam_chain = [Ac(G1), Ac(G1m), Ac(G1m)]
-rep.check(bool(gam_chain[0].subs({G1: G1m}) == gam_chain[1]), "(3) γ(θ~_ν) の鎖 第 1 → 2 行: γ_1(θ~_ν) = γ_1(θ~_μ) を代入")
-rep.check(bool(gam_chain[0] != gam_chain[1]), "(3) γ(θ~_ν) の鎖の対照: 代入なしでは別の式")
+rep.check(bool(gam_chain[0].subs({G1: G1m}) == gam_chain[1]), "(2) γ(θ~_ν) の鎖 第 1 → 2 行: γ_1(θ~_ν) = γ_1(θ~_μ) を代入")
+rep.check(bool(gam_chain[0] != gam_chain[1]), "(2) γ(θ~_ν) の鎖の対照: 代入なしでは別の式")
 
-# ---- (3) P̌_ν の鎖: 成分を不定元 A = γ_2(θ~_ν), B = γ_2(-θ~_ν), a = γ_2(θ~_μ), b = γ_2(-θ~_μ)、絶対値は |·| の記号のまま ----
+# ---- (2) P̌_ν の鎖: 成分を不定元 A = γ_2(θ~_ν), B = γ_2(-θ~_ν), a = γ_2(θ~_μ), b = γ_2(-θ~_μ)、絶対値は |·| の記号のまま ----
 S2.<A, B, a, b, absA, absb, rM> = PolynomialRing(QQ)
 F2 = S2.fraction_field()
 def P_of(absTop, bottom):
     return matrix(F2, [[-absTop / (2 * rM * bottom), absTop / (2 * rM * bottom)], [1 / (2 * rM), 1 / (2 * rM)]])
 P_lines = [P_of(absA, B), P_of(absb, B), P_of(absb, a)]
-rep.check(P_lines[0].subs({absA: absb}) == P_lines[1], "(3) P̌_ν の鎖 第 1 → 2 行: |γ_2(θ~_ν)| = |γ_2(-θ~_μ)| を 2 箇所へ代入")
-rep.check(P_lines[1].subs({B: a}) == P_lines[2], "(3) P̌_ν の鎖 第 2 → 3 行: γ_2(-θ~_ν) = γ_2(θ~_μ) を 2 箇所へ代入")
-rep.check(P_lines[0] != P_lines[1] and P_lines[1] != P_lines[2], "(3) P̌_ν の鎖の対照: 代入なしでは別の行列")
+rep.check(P_lines[0].subs({absA: absb}) == P_lines[1], "(2) P̌_ν の鎖 第 1 → 2 行: |γ_2(θ~_ν)| = |γ_2(-θ~_μ)| を 2 箇所へ代入")
+rep.check(P_lines[1].subs({B: a}) == P_lines[2], "(2) P̌_ν の鎖 第 2 → 3 行: γ_2(-θ~_ν) = γ_2(θ~_μ) を 2 箇所へ代入")
+rep.check(P_lines[0] != P_lines[1] and P_lines[1] != P_lines[2], "(2) P̌_ν の鎖の対照: 代入なしでは別の行列")
 S3.<aa, bb, abs_a, abs_b, sM3> = PolynomialRing(QQ)
 F3 = S3.fraction_field()
 P_mu_formula = matrix(F3, [[-abs_a / (2 * sM3 * bb), abs_a / (2 * sM3 * bb)], [1 / (2 * sM3), 1 / (2 * sM3)]])
 swapped = P_mu_formula.subs({aa: bb, bb: aa, abs_a: abs_b, abs_b: abs_a})
 to_F2 = {aa: a, bb: b, abs_a: absA, abs_b: absb, sM3: rM}
 claim_matrix = matrix(F2, 2, 2, [F2(e.numerator().subs(to_F2)) / F2(e.denominator().subs(to_F2)) for e in swapped.list()])
-rep.check(claim_matrix == P_lines[2], "(3) P̌_ν の最終行は、P̌_μ の式で γ_2(θ~_μ) ↔ γ_2(-θ~_μ)（|·| も）を入れ替えた行列に等しい")
+rep.check(claim_matrix == P_lines[2], "(2) P̌_ν の最終行は、P̌_μ の式で γ_2(θ~_μ) ↔ γ_2(-θ~_μ)（|·| も）を入れ替えた行列に等しい")
 
 rep.finish()

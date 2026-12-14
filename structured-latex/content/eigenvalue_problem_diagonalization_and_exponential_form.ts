@@ -6041,20 +6041,7 @@ g
           "。",
         ],
         [
-          "(2) **添字の ",
-          math(String.raw`M_{\mathrm{col}}`),
-          " 周期性**（",
-          math(String.raw`\mu, k \in \mathbb{Z}`),
-          "）：",
-          math(String.raw`\tilde\theta_{\mu+kM_{\mathrm{col}}} = \tilde\theta_\mu + 2\pi k_{\mathbb R}`),
-          "、したがって ",
-          math(String.raw`\gamma_1(\tilde\theta_{\mu+kM_{\mathrm{col}}}) = \gamma_1(\tilde\theta_\mu)`),
-          "、",
-          math(String.raw`\gamma_2(\pm\tilde\theta_{\mu+kM_{\mathrm{col}}}) = \gamma_2(\pm\tilde\theta_\mu)`),
-          "（複号同順）。",
-        ],
-        [
-          "(3) **共役添字**（",
+          "(2) **共役添字**（",
           math(String.raw`\mu \in \check{\mathcal{M}}`),
           "）：",
           math(String.raw`\gamma_2(\tilde\theta_{M_{\mathrm{col}}+1-\mu}) = \gamma_2(-\tilde\theta_\mu)`),
@@ -6068,25 +6055,6 @@ g
           ref("def_gamma_theta"),
           "）。",
         ],
-      ]),
-      paragraph([
-        "**この主張の (2) だけは ",
-        math(String.raw`\mu \in \mathbb{Z}`),
-        " で量化する。** (2) は ",
-        math(String.raw`\gamma_1, \gamma_2`),
-        " が ",
-        math(String.raw`\theta \in \mathbb{R}`),
-        " の関数（",
-        ref("def_gamma1_gamma2_of_theta"),
-        "）であることによって意味をもつ主張であり、",
-        ref("def_check_P_mu"),
-        " の ",
-        math(String.raw`\check{P}_\mu`),
-        " や ",
-        math(String.raw`\check\psi_\mu`),
-        "（これらは ",
-        math(String.raw`\check{\mathcal{M}}`),
-        " 上でしか定義していない）には言及していない。",
       ]),
     ],
     proof: [
@@ -6182,80 +6150,6 @@ g
 \end{aligned}`),
       paragraph([
         "(2) ",
-        math(String.raw`\mu, k \in \mathbb{Z}`),
-        " とする。",
-        math(String.raw`\mu + kM_{\mathrm{col}} \in \mathbb{Z}`),
-        " なので ",
-        math(String.raw`\tilde\theta`),
-        " の定義をこの添字に適用できる。",
-      ]),
-      displayMath(String.raw`\begin{aligned}
-\tilde\theta_{\mu+kM_{\mathrm{col}}}
-&= \frac{2\pi\left((\mu+kM_{\mathrm{col}})_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&(\because\ \tilde\theta\ \text{の定義を}\ \mu+kM_{\mathrm{col}}\ \text{で。}\blkref{def_theta_tilde})\\
-&= \frac{2\pi\left(\left(\mu_{\mathbb R}+(kM_{\mathrm{col}})_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a \to \mu,\ b \to kM_{\mathrm{col}})\bigr)\\
-&= \frac{2\pi\left(\left(\mu_{\mathbb R}+k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_product}\ (a \to k,\ b \to M_{\mathrm{col}})\bigr)\\
-&= \frac{2\pi\left(\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R}\right)-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ p + q = q + p\ (p \to \mu_{\mathbb R},\ q \to k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R})\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \frac{2\pi\left(\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R}\right)+\left(-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}+\mu_{\mathbb R},\ z \to \tfrac12)\bigr)\\
-&= \frac{2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}+\left(\mu_{\mathbb R}+\left(-\tfrac12\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の結合律}\ (p + q) + s = p + (q + s)\ (p \to k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R},\ q \to \mu_{\mathbb R},\ s \to -\tfrac12)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \frac{2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}+\left(\mu_{\mathbb R}-\tfrac12\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{def_real_difference}\ (y \to \mu_{\mathbb R},\ z \to \tfrac12)\ \text{を右辺から左辺へ}\bigr)\\
-&= \frac{2\pi\left(\left(\mu_{\mathbb R}-\tfrac12\right)+k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \mathbb{R}\ \text{の加法の交換律}\ p + q = q + p\ (p \to k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R},\ q \to \mu_{\mathbb R}-\tfrac12)\ \text{（}\blkref{set_and_algebra_notation}\text{）}\bigr)\\
-&= \frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)+2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&(\because\ \mathbb{R}\ \text{の分配法則})\\
-&= \Bigl(2\pi\left(\mu_{\mathbb R}-\tfrac12\right)+2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
-&&\bigl(\because\ \blkref{def_real_quotient}\bigr)\\
-&= \Bigl(2\pi\left(\mu_{\mathbb R}-\tfrac12\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}+\Bigl(2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
-&&(\because\ \mathbb{R}\ \text{の右からの分配律})\\
-&= \frac{2\pi\left(\mu_{\mathbb R}-\tfrac12\right)}{(M_{\mathrm{col}})_{\mathbb R}}+\Bigl(2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
-&&\bigl(\because\ \blkref{def_real_quotient}\ \text{を右辺から左辺へ}\bigr)\\
-&= \tilde\theta_\mu+\Bigl(2\pi\left(k_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}\right)\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
-&&(\because\ \tilde\theta_\mu\ \text{の定義。}\blkref{def_theta_tilde})\\
-&= \tilde\theta_\mu+\Bigl(\left(2\pi k_{\mathbb R}\right)(M_{\mathrm{col}})_{\mathbb R}\Bigr)(M_{\mathrm{col}})_{\mathbb R}^{-1}
-&&(\because\ \mathbb{R}\ \text{の乗法の結合律を右辺から左辺へ})\\
-&= \tilde\theta_\mu+\left(2\pi k_{\mathbb R}\right)\Bigl((M_{\mathrm{col}})_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}^{-1}\Bigr)
-&&(\because\ \mathbb{R}\ \text{の乗法の結合律})\\
-&= \tilde\theta_\mu+\left(2\pi k_{\mathbb R}\right)1_{\mathbb R}
-&&\bigl(\because\ \blkref{def_real_quotient}\ \text{の乗法の逆元}\ ((M_{\mathrm{col}})_{\mathbb R}\neq0_{\mathbb R})\bigr)\\
-&= \tilde\theta_\mu+2\pi k_{\mathbb R}
-&&(\because\ \mathbb{R}\ \text{の乗法の単位元})
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
--\tilde\theta_{\mu+kM_{\mathrm{col}}}
-&= -\left(\tilde\theta_\mu+2\pi k_{\mathbb R}\right)
-&&(\because\ \text{上の鎖})\\
-&= \left(-\tilde\theta_\mu\right)+\left(-\left(2\pi k_{\mathbb R}\right)\right)
-&&\bigl(\because\ \blkref{real_negation_of_sum_is_sum_of_negations}\ (x \to \tilde\theta_\mu,\ y \to 2\pi k_{\mathbb R})\bigr)\\
-&= \left(-\tilde\theta_\mu\right)+2\pi\left(-k_{\mathbb R}\right)
-&&\bigl(\because\ \blkref{real_times_negation_is_negation_of_product}\ (x \to 2\pi,\ t \to k_{\mathbb R})\ \text{を右辺から左辺へ}\bigr)\\
-&= \left(-\tilde\theta_\mu\right)+2\pi(-k)_{\mathbb R}
-&&(\because\ \text{準備の第一})
-\end{aligned}`),
-      displayMath(String.raw`\begin{aligned}
-\gamma_1(\tilde\theta_{\mu+kM_{\mathrm{col}}})
-&= \gamma_1(\tilde\theta_\mu+2\pi k_{\mathbb R})
-&&(\because\ \text{上の第一の鎖})\\
-&= \gamma_1(\tilde\theta_\mu)
-&&(\because\ \text{本ブロックの (1) を}\ \theta = \tilde\theta_\mu\ \text{で}),\\[4pt]
-\gamma_2(\tilde\theta_{\mu+kM_{\mathrm{col}}})
-&= \gamma_2(\tilde\theta_\mu+2\pi k_{\mathbb R})
-&&(\because\ \text{上の第一の鎖})\\
-&= \gamma_2(\tilde\theta_\mu)
-&&(\because\ \text{本ブロックの (1) を}\ \theta = \tilde\theta_\mu\ \text{で}),\\[4pt]
-\gamma_2(-\tilde\theta_{\mu+kM_{\mathrm{col}}})
-&= \gamma_2\bigl(\left(-\tilde\theta_\mu\right)+2\pi(-k)_{\mathbb R}\bigr)
-&&(\because\ \text{上の第二の鎖})\\
-&= \gamma_2(-\tilde\theta_\mu)
-&&(\because\ \text{本ブロックの (1) を}\ \theta = -\tilde\theta_\mu,\ -k \in \mathbb{Z}\ \text{で})
-\end{aligned}`),
-      paragraph([
-        "(3) ",
         math(String.raw`\mu \in \check{\mathcal{M}}`),
         " とし、",
         math(String.raw`\nu := M_{\mathrm{col}}+1-\mu`),
@@ -6369,6 +6263,7 @@ g
         "2026-11-20（Lean の通しの証明のゴールラインの確認、状態台帳の (d4c44p15f15p38w49b3)。ℤ 全体で積を保つ主張の件）: (2) の θ̃_{μ+kM_col} の鎖の 3 行目の名前だけの根拠「ι_{ℤ→ℝ} は積を保つ」を、新しく足した inclusion_zz_to_rr_preserves_product（a → k、b → M_col。k は符号が決まっていない）の参照にした。主張・鎖・段数は不変。Lean の thetaTilde_add_int_mul の対応する段の Int.cast_mul を Ising2D.inclusion_zz_to_rr_preserves_product に替えた。",
         "2026-12-06（代表の承認）: (3) のうち P̌_{M_col+1−μ} の式とその分母が ℂ^× に属することを述べた部分と、証明の最後の段落（u・d_ν を置いて分母を示す段落と P̌_ν の 3 行の鎖）を、参照用ノート claims_unused_by_chapter_goals_not_adopted.ts の note_evenfermi_002_claim_check_P_conjugate_index_unused_by_chapter_goals へ退避した。理由: 本文でこのブロックを引く箇所は (3) の γ_2・γ の関係だけを使い、P̌_{M_col+1−μ} の式はどこからも使われない。(1)(2) と (3) の γ_2・γ_1・γ の関係とその証明は変えていない。",
         "2026-12-13: 実数の cos・sin・π を real_cos_sin_and_pi_used_without_proof から持ち込むことにしたので、主張の「この主張は全実数上の cos, sin を前提とする（全実数への拡張は未整備）」の段落を消し、準備の「全実数上への拡張は未整備」を real_cos_sin_and_pi_used_without_proof の cos, sin の値にした。euler_formula_cos_sin から exp(ix) = cos x + i sin x を作っていた準備の第一（前置きと 22 行の鎖）と、cos_of_negated_real と inclusion_rr_to_cc_is_injective から cos(-x) = cos x を作っていた準備の第三を消し、準備の第二 (-k)_ℝ = -k_ℝ を準備の第一と呼び直した（(2)(3) の「準備の第二」2 か所も直した）。(1) の鎖の名前だけの「cos・sin の 2π 周期性」3 行を real_cos_sin_and_pi_used_without_proof の 2π 周期性に、「準備の exp(ix) の表示」2 行を Euler の公式に、(3) の γ_1 の鎖の「準備の第三の cos(-x) = cos x」を偶奇性（θ → θ̃_μ）に替えた。主張は不変。",
+        "2026-12-14: 最終定理の証明で引用しない添字の M 周期性とその証明を参照用ノートへ移した。共役添字を (2) として引用箇所を直した。",
       ],
     },
   },
@@ -6793,14 +6688,14 @@ a_\nu
 &= \gamma_2(\tilde\theta_{M_{\mathrm{col}}+1-\mu})
 &&(\because\ a_\nu := \gamma_2(\tilde\theta_\nu),\ \nu = M_{\mathrm{col}}+1-\mu)\\
 &= \gamma_2(-\tilde\theta_\mu)
-&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (3)\bigr)\\
+&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (2)\bigr)\\
 &= b_\mu
 &&(\because\ b_\mu\text{ の定義}),\\[4pt]
 b_\nu
 &= \gamma_2(-\tilde\theta_{M_{\mathrm{col}}+1-\mu})
 &&(\because\ b_\nu := \gamma_2(-\tilde\theta_\nu),\ \nu = M_{\mathrm{col}}+1-\mu)\\
 &= \gamma_2(\tilde\theta_\mu)
-&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (3)\bigr)\\
+&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (2)\bigr)\\
 &= a_\mu
 &&(\because\ a_\mu\text{ の定義}),\\[4pt]
 r_\nu
@@ -8336,7 +8231,7 @@ g_\nu\left(-\left(\delta_{\mu,\,M_{\mathrm{col}}+1-\nu}\,\check\psi_{M_{\mathrm{
 &= -\left(g_{M_{\mathrm{col}}+1-\mu}\,\check\psi_\mu\right)
 &&\bigl(\because\ \blkref{scalar_multiple_of_negated_matrix}\bigr)\\
 &= -\left(g_\mu\,\check\psi_\mu\right)
-&&\bigl(\because\ g_\nu\ \text{の定め方と}\ \blkref{periodicity_of_check_fermi}\ (3)\ \text{の}\ \gamma(\tilde\theta_{M_{\mathrm{col}}+1-\mu}) = \gamma(\tilde\theta_\mu)\ \text{から}\ g_{M_{\mathrm{col}}+1-\mu} = g_\mu\bigr)\\
+&&\bigl(\because\ g_\nu\ \text{の定め方と}\ \blkref{periodicity_of_check_fermi}\ (2)\ \text{の}\ \gamma(\tilde\theta_{M_{\mathrm{col}}+1-\mu}) = \gamma(\tilde\theta_\mu)\ \text{から}\ g_{M_{\mathrm{col}}+1-\mu} = g_\mu\bigr)\\
 &= (-1_{\mathbb{C}})\left(g_\mu\,\check\psi_\mu\right)
 &&\bigl(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}\bigr)\\
 &= \left((-1_{\mathbb{C}})\,g_\mu\right)\check\psi_\mu

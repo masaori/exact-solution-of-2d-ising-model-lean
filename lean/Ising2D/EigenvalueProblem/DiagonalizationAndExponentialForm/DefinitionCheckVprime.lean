@@ -16,7 +16,7 @@
 * 重み `γ(θ̃_μ)`（章「A(θ~_μ) の対角化と V^{(+)} の指数表示」の `def_gamma_theta` の `θ = θ̃_μ` での値）は本セッションの担当範囲外なので、
   **任意の関数 `g : ℤ → ℂ` として持つ**。015 章が `γ` を用意したら `g := fun μ => γ(θ̃_μ)`
   と置くだけでよい。原文が使う `γ` の性質は
-  `periodicity_of_check_fermi` (3) の `γ(θ̃_{M+1-μ}) = γ(θ̃_μ)` ただ 1 つで、
+  `periodicity_of_check_fermi` (2) の `γ(θ̃_{M+1-μ}) = γ(θ̃_μ)` ただ 1 つで、
   これは `Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimActionTCheckVprime` の仮定 `hgconj` として明示する。
 * 原文 (1)（和の範囲に例外が要らないこと）は、`Ising2D.checkIdx_rev`
   （`M+1-finIndexToZZ M j = finIndexToZZ M (Fin.rev j)`、`Fin.rev` は `Fin M` 上の対合）と

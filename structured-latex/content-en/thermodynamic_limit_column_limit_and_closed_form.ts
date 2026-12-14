@@ -4021,7 +4021,7 @@ Z_j^*
 &= \overline{\gamma_2(-\tilde\theta_\mu)}
    &&(\because\ b_\mu\ \text{: definition})\\
 &= \overline{\gamma_2(\tilde\theta_\nu)}
-   &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ \text{(3):}\ \gamma_2(\tilde\theta_\nu) = \gamma_2(-\tilde\theta_\mu)\ \text{from the right-hand side to the left-hand side}\bigr)\\
+   &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ \text{(2):}\ \gamma_2(\tilde\theta_\nu) = \gamma_2(-\tilde\theta_\mu)\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= 1_{\mathbb{C}}\,\overline{\gamma_2(\tilde\theta_\nu)}
    &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: multiplicative identity, from the right-hand side to the left-hand side})\\
 &= \bigl((-1_{\mathbb{C}})(-1_{\mathbb{C}})\bigr)\,\overline{\gamma_2(\tilde\theta_\nu)}
@@ -4033,7 +4033,7 @@ Z_j^*
 &= (-1_{\mathbb{C}})\,\gamma_2(-\tilde\theta_\nu)
    &&\bigl(\because\ \blkref{relation_of_gamma_2_theta_tilde}\ \text{(1)}\ (\mu \to \nu)\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= (-1_{\mathbb{C}})\,\gamma_2(\tilde\theta_\mu)
-   &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ \text{(3):}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\bigr)
+   &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ \text{(2):}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\bigr)
 \end{aligned}`,
       ),
       paragraph(["Using this,"]),
@@ -4055,7 +4055,7 @@ Z_j^*
 &= (-1_{\mathbb{C}})\bigl(u\,\gamma_2(\tilde\theta_\mu)\bigr)
    &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of multiplication})\\
 &= (-1_{\mathbb{C}})\bigl(u\,\gamma_2(-\tilde\theta_\nu)\bigr)
-   &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ \text{(3):}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\ \text{from the right-hand side to the left-hand side}\bigr)\\
+   &&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ \text{(2):}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= (-1_{\mathbb{C}})\,(u\,b_\nu)
    &&(\because\ b_\nu\ \text{: definition, from the right-hand side to the left-hand side})\\
 &= (-1_{\mathbb{C}})\,d_\nu

@@ -409,7 +409,7 @@ theorem gamma2_neg_eq_neg_conj :
 
 /-! ## `γ_2` の周期性
 
-人手 `periodicity_of_check_fermi` の (1) の `γ_2` 側。後段（`DefinitionCheckFermi.lean` の (2)・(3)、
+人手 `periodicity_of_check_fermi` の (1) の `γ_2` 側。後段（`DefinitionCheckFermi.lean` の (2)、
 整数運動量の経路の `δ^M_{μ+ν,0}` の場面）で使う。 -/
 
 /-- 人手 `periodicity_of_check_fermi` が前提とする全実数上の `cos` の `2π` 周期性

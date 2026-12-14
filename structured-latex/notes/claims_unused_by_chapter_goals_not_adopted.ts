@@ -3724,7 +3724,7 @@ d_\nu
 &= u\,\gamma_2(-\tilde\theta_\nu)
 &&(\because\ d_\nu\ \text{の定義})\\
 &= u\,\gamma_2(\tilde\theta_\mu)
-&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (3)\ \text{の}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\bigr)
+&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (2)\ \text{の}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\bigr)
 \end{aligned}`),
       paragraph(["分母が ", math(String.raw`\mathbb{C}^{\times}`), " に属するので下の鎖の成分の分数はすべて定まり、"]),
       displayMath(String.raw`\begin{aligned}
@@ -3740,13 +3740,13 @@ d_\nu
 & \dfrac{+\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(-\tilde\theta_\nu)} \\[8pt]
 \dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
 \end{pmatrix}
-&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (3)\ \text{の}\ \gamma_2(\tilde\theta_\nu) = \gamma_2(-\tilde\theta_\mu)\ \text{を 2 箇所へ同時代入}\bigr)\\
+&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (2)\ \text{の}\ \gamma_2(\tilde\theta_\nu) = \gamma_2(-\tilde\theta_\mu)\ \text{を 2 箇所へ同時代入}\bigr)\\
 &= \begin{pmatrix}
 \dfrac{-\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(\tilde\theta_\mu)}
 & \dfrac{+\left|\gamma_2(-\tilde\theta_\mu)\right|}{2\sqrt{M_{\mathrm{col}}}\,\gamma_2(\tilde\theta_\mu)} \\[8pt]
 \dfrac{1}{2\sqrt{M_{\mathrm{col}}}} & \dfrac{1}{2\sqrt{M_{\mathrm{col}}}}
 \end{pmatrix}
-&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (3)\ \text{の}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\ \text{を 2 箇所へ同時代入}\bigr)
+&&\bigl(\because\ \blkref{periodicity_of_check_fermi}\ (2)\ \text{の}\ \gamma_2(-\tilde\theta_\nu) = \gamma_2(\tilde\theta_\mu)\ \text{を 2 箇所へ同時代入}\bigr)
 \end{aligned}`),
       paragraph(["となる。"]),
     ],

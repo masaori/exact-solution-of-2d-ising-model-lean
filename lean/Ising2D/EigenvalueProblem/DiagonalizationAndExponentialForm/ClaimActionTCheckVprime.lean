@@ -39,7 +39,7 @@ Step 5 の積の極限は、本文が引く `matrix_multiplication_continuity`�
 ## 反交換関係の受け渡し
 
 * 重み `γ(θ̃_μ)` は任意の `g : ℤ → ℂ` として持つ（`Ising2D.checkX` の引数）。
-* 人手証明が使う `γ` の性質は `periodicity_of_check_fermi` (3) の
+* 人手証明が使う `γ` の性質は `periodicity_of_check_fermi` (2) の
   `γ(θ̃_{M+1-μ}) = γ(θ̃_μ)` ただ 1 つで、仮定 `hgconj` として明示する。
 * `anticommutator_of_check_psi` の三式を仮定 `hcar` として受け取り、Step 1・1′ で直接使う。
 -/
@@ -522,7 +522,7 @@ theorem lie_checkX_checkPsiDag
 
 /-- **人手証明の準備 5 と Step 2'**: `[X̌, ψ̌_μ] = -γ(θ̃_μ) ψ̌_μ`（`μ = finIndexToZZ M j₀ ∈ 𝓜̌`）。
 
-`γ(θ̃_{M+1-μ}) = γ(θ̃_μ)`（人手証明の `periodicity_of_check_fermi` (3)）を仮定 `hgconj` として使う。 -/
+`γ(θ̃_{M+1-μ}) = γ(θ̃_μ)`（人手証明の `periodicity_of_check_fermi` (2)）を仮定 `hgconj` として使う。 -/
 theorem lie_checkX_checkPsi
     (hcar : CheckPsiCAR K M)
     (hgconj : ∀ μ : ℤ, CheckIndex M μ → g ((M : ℤ) + 1 - μ) = g μ) (j₀ : Fin M) :
@@ -566,7 +566,7 @@ theorem lie_checkX_checkPsi
     _ = -(g (finIndexToZZ M (Fin.rev j₀)) • checkPsi K M (finIndexToZZ M j₀)) := by
         rw [smul_neg_matrix_tensorPow]                    -- `scalar_multiple_of_negated_matrix`
     _ = -(g (finIndexToZZ M j₀) • checkPsi K M (finIndexToZZ M j₀)) := by
-        rw [hg]                                           -- `periodicity_of_check_fermi` (3)
+        rw [hg]                                           -- `periodicity_of_check_fermi` (2)
     _ = (-1 : ℂ) • (g (finIndexToZZ M j₀) • checkPsi K M (finIndexToZZ M j₀)) := by
         rw [neg_eq_neg_one_smul_tensorPow]                -- `negation_is_scalar_multiple_by_minus_one`
     _ = ((-1 : ℂ) * g (finIndexToZZ M j₀)) • checkPsi K M (finIndexToZZ M j₀) := by

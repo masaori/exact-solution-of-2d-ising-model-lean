@@ -10994,7 +10994,7 @@ P_0 & (\mu = M_{\mathrm{col}})
       status: "added",
       notes: [
         ADDED_FOR_MINUS_SECTOR +
-          " (+) の側の periodicity_of_check_fermi (3) と同じ筋で、共役添字を M_col+1−μ から 𝓜̂ の μ̄ に替えた。μ ∈ 𝓜̂° では θ_{μ̄} = 2π − θ_μ（conjugate_index_of_hat_Z_Y (1)）と periodicity_of_check_fermi (1) の 2π 周期性（一般の実数 θ について述べている）を使い、(+) の側が −θ̃_ν を θ̃_μ + 2π(−1)_ℝ と書いた箇所は、同じ鎖を (ν, μ) で使って k = 1 だけで済ませた。零モード μ = M_col では μ̄ = μ で、γ_2(θ_M) = γ_2(−θ_M) = i (sinh e(0))_ℂ による。",
+          " (+) の側の periodicity_of_check_fermi (2) と同じ筋で、共役添字を M_col+1−μ から 𝓜̂ の μ̄ に替えた。μ ∈ 𝓜̂° では θ_{μ̄} = 2π − θ_μ（conjugate_index_of_hat_Z_Y (1)）と periodicity_of_check_fermi (1) の 2π 周期性（一般の実数 θ について述べている）を使い、(+) の側が −θ̃_ν を θ̃_μ + 2π(−1)_ℝ と書いた箇所は、同じ鎖を (ν, μ) で使って k = 1 だけで済ませた。零モード μ = M_col では μ̄ = μ で、γ_2(θ_M) = γ_2(−θ_M) = i (sinh e(0))_ℂ による。",
         "2026-12-08（本文3a・本文3b のレビューの直し）: μ ∈ 𝓜̂° の鎖の 1 行目が ν := μ̄ の置き換えと角度の鎖を一行で使い、置き方を鎖の後の段落で補っていたので、置き換えを独立の行にし、角度の鎖と記号の所属を準備に移した。零モードの γ_1・γ の等式を文で済ませていたのを鎖の行にした。主張にあった (+) の側との比較の文（periodicity_of_check_fermi (3) の整数運動量版であること）を参照用ノートへ移した。",
         "2026-12-13（実数の cos・sin・π を定義せずに用いることにした直し）: 全実数上の cos, sin を前提とする文を除き、cos_of_negated_real と inclusion_rr_to_cc_is_injective の参照を real_cos_sin_and_pi_used_without_proof の偶奇性に替えた（γ_1 は実数値）。",
       ],

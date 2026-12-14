@@ -57,7 +57,7 @@ theorem lie_checkX_checkPsiDag_of_necSuf (hM : M ≠ 0)
 
 /-- 必要十分版 `NecSuf.lie_carHam_ann` の特殊化としての `[X̌, ψ̌_μ] = -γ(θ̃_μ) ψ̌_μ`（`μ = finIndexToZZ M j₀ ∈ 𝓜̌`）。
 
-`γ(θ̃_{M+1-μ}) = γ(θ̃_μ)`（人手証明の `periodicity_of_check_fermi` (3)）を仮定 `hgconj` として使う。 -/
+`γ(θ̃_{M+1-μ}) = γ(θ̃_μ)`（人手証明の `periodicity_of_check_fermi` (2)）を仮定 `hgconj` として使う。 -/
 theorem lie_checkX_checkPsi_of_necSuf (hM : M ≠ 0)
     (hr : ∀ μ : ℤ, CheckIndex M μ → 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0)
     (hgconj : ∀ μ : ℤ, CheckIndex M μ → g ((M : ℤ) + 1 - μ) = g μ) (j₀ : Fin M) :

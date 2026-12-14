@@ -26,7 +26,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionCheckIndexSet
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
-import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimExpOfNegativeIRealAsCosMinusISin
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesIsNegationOfProduct
@@ -193,7 +193,20 @@ theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
       -- (∵ real_inclusion_preserves_finite_sum を m = 2 で。2 項の場合の real_inclusion_add を右辺から左辺へ)
     _ = Complex.exp ((-Complex.I)
           * (((2 * Real.pi * (k : ℝ) : ℝ) : ℂ) + ((-((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ))) := by
-        rw [real_inclusion_add]
+        have hcast :
+            ((2 * Real.pi * (k : ℝ) + -((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ) =
+              ((2 * Real.pi * (k : ℝ) : ℝ) : ℂ) +
+                ((-((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ) := by
+          let r : Fin 2 → ℝ := fun j =>
+            if j = 0 then 2 * Real.pi * (k : ℝ) else -((k : ℝ) * thetaTilde M μ)
+          calc
+            ((2 * Real.pi * (k : ℝ) + -((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ)
+                = ((∑ j, r j : ℝ) : ℂ) := by simp [r, Fin.sum_univ_two]
+            _ = ∑ j, ((r j : ℝ) : ℂ) := (real_inclusion_of_finite_sum_succ 1 r).symm
+            _ = ((2 * Real.pi * (k : ℝ) : ℝ) : ℂ) +
+                ((-((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ) := by
+                  simp [r, Fin.sum_univ_two]
+        rw [hcast]
       -- (∵ ℂ の分配律)
     _ = Complex.exp ((-Complex.I) * ((2 * Real.pi * (k : ℝ) : ℝ) : ℂ)
           + (-Complex.I) * ((-((k : ℝ) * thetaTilde M μ) : ℝ) : ℂ)) := by
