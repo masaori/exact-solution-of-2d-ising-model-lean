@@ -11,8 +11,11 @@
 本文では複素指数関数そのものの先行定義が未整備なので、この Lean 上の分離だけで
 本文の節境界が確定したとは扱わない。
 -/
-import Mathlib.RingTheory.RootsOfUnity.Complex
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfNaturalNumberMultipleIsPower
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimExpOfITwoPiIntegerIsOne
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 
 namespace Ising2D
 
@@ -47,17 +50,69 @@ theorem expPhase_natCast_mul (M : ℕ) (n : ℕ) (k : ℤ) :
   rw [harg]
   exact complex_exp_of_natural_number_multiple_is_power n _
 
-/-- `expPhase` を `M` 次の原始単位根のべきとして書く。 -/
-theorem expPhase_eq_zpow (M : ℕ) (k : ℤ) :
-    expPhase M k = (Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (M : ℂ))) ^ (-k) := by
-  rw [← Complex.exp_int_mul, expPhase]
-  congr 1
-  push_cast
-  ring
-
 /-- `exp(-2π√-1 k/M) = 1 ⟺ M ∣ k`。 -/
 theorem expPhase_eq_one_iff {M : ℕ} (hM : M ≠ 0) (k : ℤ) :
     expPhase M k = 1 ↔ (M : ℤ) ∣ k := by
-  rw [expPhase_eq_zpow, (Complex.isPrimitiveRoot_exp M hM).zpow_eq_one_iff_dvd, dvd_neg]
+  let x : ℝ := -(2 * Real.pi * (k : ℝ)) / (M : ℝ)
+  have hMreal : (M : ℝ) ≠ 0 := by exact_mod_cast hM
+  have hphase : expPhase M k = Complex.exp (Complex.I * (x : ℂ)) := by
+    unfold expPhase
+    dsimp [x]
+    congr 1
+    push_cast
+    ring
+  have integer_of_real_zero (a : ℤ) (ha : (a : ℝ) = 0) : a = 0 := by
+    by_contra hne
+    by_cases hpositive : 0 < a
+    · have hnat : 1 ≤ a.toNat := by omega
+      have hbound := inclusion_zz_to_rr_of_positive_is_at_least_one a.toNat hnat
+      have hcast : ((a.toNat : ℕ) : ℝ) = (a : ℝ) := by
+        exact_mod_cast Int.toNat_of_nonneg (le_of_lt hpositive)
+      rw [hcast, ha] at hbound
+      norm_num at hbound
+    · have hnegative : 0 < -a := by omega
+      have hnat : 1 ≤ (-a).toNat := by omega
+      have hbound := inclusion_zz_to_rr_of_positive_is_at_least_one (-a).toNat hnat
+      have hcast : (((-a).toNat : ℕ) : ℝ) = ((-a : ℤ) : ℝ) := by
+        exact_mod_cast Int.toNat_of_nonneg (le_of_lt hnegative)
+      have hdiff : ((-a : ℤ) : ℝ) = 0 := by
+        have h := inclusion_zz_to_rr_preserves_difference 0 a
+        simpa [ha] using h
+      rw [hcast, hdiff] at hbound
+      norm_num at hbound
+  constructor
+  · intro heq
+    have hre := congrArg Complex.re (hphase.symm.trans heq)
+    rw [imported_real_euler] at hre
+    have hcos : Real.cos x = 1 := by
+      simpa only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+        Complex.I_re, Complex.I_im, Complex.one_re, zero_mul, mul_zero,
+        zero_add, add_zero, one_mul, sub_zero] using hre
+    obtain ⟨m, hm⟩ := imported_real_cos_eq_one x hcos
+    have hpi : (2 : ℝ) * Real.pi ≠ 0 :=
+      mul_ne_zero (by norm_num) (ne_of_gt pi_is_positive)
+    have hkR : (k : ℝ) = -(m : ℝ) * (M : ℝ) := by
+      have hxmul := congrArg (fun t : ℝ => t * (M : ℝ)) hm
+      dsimp [x] at hxmul
+      field_simp [hMreal] at hxmul
+      nlinarith [hxmul]
+    have hkZ : k = (-m) * (M : ℤ) := by
+      have hproduct := inclusion_zz_to_rr_preserves_product (-m) (M : ℤ)
+      have hdiff : ((k - (-m) * (M : ℤ) : ℤ) : ℝ) = 0 := by
+        calc
+          ((k - (-m) * (M : ℤ) : ℤ) : ℝ) = (k : ℝ) - (((-m) * (M : ℤ) : ℤ) : ℝ) :=
+            inclusion_zz_to_rr_preserves_difference k ((-m) * (M : ℤ))
+          _ = (k : ℝ) - (((-m : ℤ) : ℝ) * ((M : ℤ) : ℝ)) := by rw [hproduct]
+          _ = 0 := by rw [hkR]; push_cast; ring
+      have hzero := integer_of_real_zero (k - (-m) * (M : ℤ)) hdiff
+      omega
+    exact ⟨-m, by simpa [mul_comm] using hkZ⟩
+  · rintro ⟨n, rfl⟩
+    have harg : x = 2 * Real.pi * ((-n : ℤ) : ℝ) := by
+      dsimp [x]
+      push_cast
+      field_simp [hMreal]
+    rw [hphase, harg]
+    exact exp_of_i_two_pi_integer_is_one (-n)
 
 end Ising2D

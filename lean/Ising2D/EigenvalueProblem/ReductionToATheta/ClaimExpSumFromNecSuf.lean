@@ -24,6 +24,7 @@
 「1 の原始 `M` 乗根であること」と「割り算ができること」だけで、
 指数関数・円周率の解析的性質は効いていない。
 -/
+import Mathlib.RingTheory.RootsOfUnity.Complex
 import Ising2D.NecSuf.RootOfUnitySum
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSum
 
@@ -34,6 +35,14 @@ noncomputable def zetaM (M : ℕ) : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Co
 
 theorem isPrimitiveRoot_zetaM {M : ℕ} (hM : M ≠ 0) : IsPrimitiveRoot (zetaM M) M :=
   Complex.isPrimitiveRoot_exp M hM
+
+/-- 導出に使う、位相因子の整数冪表示。 -/
+theorem expPhase_eq_zpow (M : ℕ) (k : ℤ) :
+    expPhase M k = (Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (M : ℂ))) ^ (-k) := by
+  rw [← Complex.exp_int_mul, expPhase]
+  congr 1
+  push_cast
+  ring
 
 /-- 原文の位相因子は `zetaM M` の整数べき: `exp(-2π√-1 k/M) = zetaM M ^ (-k)`。 -/
 theorem expPhase_eq_zetaM_zpow (M : ℕ) (k : ℤ) : expPhase M k = zetaM M ^ (-k) :=

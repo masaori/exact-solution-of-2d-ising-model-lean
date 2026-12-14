@@ -21,11 +21,8 @@
 `finIndexToZZ M j = ι_{ℕ→ℤ}(j.val) + 1_ℤ` である。本ファイルの和はこの写像を通して
 `∑ j : Fin M, expPhase M (finIndexToZZ M j * k)` と書く（原文の `∑_{j=1}^{M}` と 1 対 1 に対応する）。
 
-## 使う mathlib の道具
-
-* `Complex.isPrimitiveRoot_exp M hM : IsPrimitiveRoot (exp (2π√-1/M)) M`
-* `IsPrimitiveRoot.zpow_eq_one_iff_dvd`（`ζ^l = 1 ↔ M ∣ l`）── 原文 (a)(b) の場合分けの根拠
-* `finite_geometric_sum_in_cc`（本文で帰納法により証明した複素数の等比和）
+原文 (a)(b) の場合分けは `DefinitionExpPhase.lean` の Euler 公式と余弦による判定に従う。
+等比和は本文で帰納法により示した `finite_geometric_sum_in_cc` を使う。
 -/
 import Mathlib.Algebra.BigOperators.Fin
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionExpPhase

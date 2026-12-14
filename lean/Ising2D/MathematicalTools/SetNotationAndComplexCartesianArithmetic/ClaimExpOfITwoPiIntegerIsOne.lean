@@ -75,8 +75,12 @@ theorem exp_of_i_two_pi_integer_is_one (n : ℤ) :
       let v : ℂ := Complex.I * (((2 : ℝ) * Real.pi * ((m + 1 : ℕ) : ℝ) : ℝ) : ℂ)
       have hv : Complex.exp v = 1 := hnonneg (m + 1)
       have hneg : ((Int.negSucc m : ℤ) : ℝ) = -((m + 1 : ℕ) : ℝ) := by
-        rw [Int.negSucc_eq]
-        norm_cast
+        calc
+          ((Int.negSucc m : ℤ) : ℝ) = ((-((m + 1 : ℕ) : ℤ) : ℤ) : ℝ) := by
+            congr 1
+          _ = -((((m + 1 : ℕ) : ℤ) : ℝ)) :=
+            inclusion_zz_to_rr_preserves_negation _
+          _ = -((m + 1 : ℕ) : ℝ) := by norm_cast
       have huv : u + v = 0 := by
         calc
           u + v = Complex.I * (((2 : ℝ) * Real.pi * ((Int.negSucc m : ℤ) : ℝ) : ℝ) : ℂ) +
