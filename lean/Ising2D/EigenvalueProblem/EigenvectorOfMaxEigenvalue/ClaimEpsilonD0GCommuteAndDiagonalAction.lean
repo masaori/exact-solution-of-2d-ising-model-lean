@@ -282,7 +282,7 @@ private theorem mulVec_as_repeatedColumn (A : TensorPow M) (v : Conf M → ℂ) 
     (A *ᵥ v) i = (A * repeatedColumn v) i j := by
   simp [Matrix.mulVec, Matrix.mul_apply, repeatedColumn, dotProduct]
 
-private theorem mulVec_smul_from_matrix (A : TensorPow M) (v : Conf M → ℂ) (c : ℂ) :
+private theorem mulVec_smul_from_matrix_for_D0G (A : TensorPow M) (v : Conf M → ℂ) (c : ℂ) :
     A *ᵥ (c • v) = c • (A *ᵥ v) := by
   funext i
   let B := repeatedColumn v
@@ -329,7 +329,7 @@ theorem sigmaZ_mul_sigmaZ_mulVec_basisVec_spin (a b : Fin M) (s : SpinConf M) :
     _ = sigmaZ a *ᵥ ((((s b : ℝ)) : ℂ) • basisVec (configBasisIso M s)) := by
         rw [sigmaZ_mulVec_basisVec_spin b s]            -- `sigma_z_diagonal_action`（`μ → s`、`m → b`）
     _ = (((s b : ℝ)) : ℂ) • (sigmaZ a *ᵥ basisVec (configBasisIso M s)) :=
-        mulVec_smul_from_matrix _ _ _                   -- `scalar_multiple_factors_out_of_right_factor`
+        mulVec_smul_from_matrix_for_D0G _ _ _                   -- `scalar_multiple_factors_out_of_right_factor`
     _ = (((s b : ℝ)) : ℂ) • ((((s a : ℝ)) : ℂ) • basisVec (configBasisIso M s)) := by
         rw [sigmaZ_mulVec_basisVec_spin a s]            -- `sigma_z_diagonal_action`（`μ → s`、`m → a`）
     _ = ((((s b : ℝ)) : ℂ) * (((s a : ℝ)) : ℂ)) • basisVec (configBasisIso M s) :=
@@ -392,7 +392,7 @@ theorem boundaryG_mulVec_basisVec (hM : M ≠ 0) (s : SpinConf M) :
         rw [sigmaZ_mulVec_basisVec_spin (firstSite M hM) s]
                                                         -- `sigma_z_diagonal_action`（`μ → s`、`m → 1`）
     _ = (((s (firstSite M hM) : ℝ)) : ℂ) • (sigmaZ (lastSite M hM) *ᵥ basisVec (configBasisIso M s)) :=
-        mulVec_smul_from_matrix _ _ _                   -- `scalar_multiple_factors_out_of_right_factor`
+        mulVec_smul_from_matrix_for_D0G _ _ _                   -- `scalar_multiple_factors_out_of_right_factor`
     _ = (((s (firstSite M hM) : ℝ)) : ℂ)
           • ((((s (lastSite M hM) : ℝ)) : ℂ) • basisVec (configBasisIso M s)) := by
         rw [sigmaZ_mulVec_basisVec_spin (lastSite M hM) s]
