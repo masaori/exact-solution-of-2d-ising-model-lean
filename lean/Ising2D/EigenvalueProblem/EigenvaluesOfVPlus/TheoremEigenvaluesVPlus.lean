@@ -39,7 +39,7 @@ section EigenVPlus
 
 variable {M : ℕ}
 
-/-- **原文の `Λ̌_ε`**（`eigenvalues_of_V_plus` の主張で定める）:
+/-- **原文 `def_check_Lambda_epsilon` の `Λ̌_ε`**:
 `Λ̌_ε = (2 sinh 2K_2)^{M/2} exp(Σ_{μ∈𝓜̌} γ(θ~_μ) h(ε(μ)))`（指数の中は `ǧ(ε)`、Lean の `F.gval g T`）。 -/
 noncomputable def checkBigLambda (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) (s2 : ℝ)
     (T : Finset (CheckIdx M)) : ℝ :=
@@ -317,16 +317,21 @@ theorem gval_empty_eq_neg_half_sum (F : CheckFermiSetup M) (g : CheckIdx M → �
                                                         -- `real_negation_times_is_negation_of_product`（`x → 1/2`、`t → Σγ(θ~_μ)`）
 
 open CheckFermiSetup in
+/-- **原文 `def_check_Lambda_max`**: `Λ̌_max := Λ̌_{(1,…,1)}`。全ての成分が 1 の語は `T = Finset.univ`。 -/
+noncomputable def checkBigLambdaMax (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) (s2 : ℝ) : ℝ :=
+  checkBigLambda F g s2 Finset.univ
+
+open CheckFermiSetup in
 /-- **原文 `eigenvalues_of_V_plus` (2) の `Λ̌_max` の鎖**: `Λ̌_max := Λ̌_{(1,…,1)} = (2s_2)^{M_col/2} exp(½ Σ γ(θ~_μ))`。人手の 4 行と 1 対 1 の calc。
-Lean には `Λ̌_max` の名前を置かず、`checkBigLambda F g s2 Finset.univ`（`ε = (1,…,1)` は `T = univ`）と書く。人手の 1〜3 行目
-（`Λ̌_max` の置き方、`Λ̌_ε` の定義、`ǧ` の定義を右辺から左辺へ）は `checkBigLambda` の定義の展開 `rfl` の 1 段が受け持つ。
+人手の 1〜3 行目（`Λ̌_max` の置き方、`Λ̌_ε` の定義、`ǧ` の定義を右辺から左辺へ）は、それぞれ最初の 3 段である。
 人手の `(2 sinh 2K_2)^{M_col/2}` は、Lean では `s2` を引数に取る `(2 s2)^{M/2}` である（`VPlus_mul_Qproj` の 8 行目と同じ）。 -/
 theorem checkBigLambda_max_eq (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) (s2 : ℝ) :
     checkBigLambda F g s2 Finset.univ
       = (2 * s2) ^ ((M : ℝ) / 2) * Real.exp ((1 / 2) * ∑ j : Fin M, g (checkIdxOfFin j)) :=
   calc checkBigLambda F g s2 Finset.univ
-      = (2 * s2) ^ ((M : ℝ) / 2) * Real.exp (F.gval g Finset.univ) := rfl
-                                                        -- 1〜3 行目（`Λ̌_max` の置き方、`Λ̌_ε` と `ǧ` の定義（`ε → (1,…,1)`））
+      = checkBigLambdaMax F g s2 := rfl                 -- `def_check_Lambda_max` を右辺から左辺へ
+    _ = (2 * s2) ^ ((M : ℝ) / 2) * Real.exp (F.gval g Finset.univ) := rfl
+                                                        -- `def_check_Lambda_epsilon`（`ε → (1,…,1)`）と `ǧ` の定義
     _ = (2 * s2) ^ ((M : ℝ) / 2) * Real.exp ((1 / 2) * ∑ j : Fin M, g (checkIdxOfFin j)) := by
         rw [gval_univ_eq_half_sum F g]
                                                         -- 上の `ǧ(1,…,1)` の鎖
