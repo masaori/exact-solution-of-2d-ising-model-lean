@@ -3,13 +3,69 @@
 サイトの交換関係を Fourier 和の各項へ適用する。
 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimConjugateIndexOfHatZY
+import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimIntegerMomentumPhasePeriodicity
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionH1Minus
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimCommutatorHCheckZY
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
 
 namespace Ising2D
 
 variable {M : ℕ}
+
+private theorem zero_matrix_sum_fin (M n : ℕ) :
+    ∑ _j : Fin n, (0 : TensorPow M) = 0 := by
+  cases n with
+  | zero => simp
+  | succ r =>
+    apply Matrix.ext
+    intro i k
+    have h := congrArg
+      (fun A : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ =>
+        A (finFunctionFinEquiv i) (finFunctionFinEquiv k))
+      (finite_sum_of_zero_matrices (m := 2 ^ M) (n := 2 ^ M) r)
+    simpa only [Matrix.sum_apply, Matrix.zero_apply] using h
+
+private theorem zero_matrix_sum_finset (s : Finset (Fin M)) :
+    ∑ j ∈ s, (0 : TensorPow M) = 0 := by
+  let e := Fintype.equivFin {j // j ∈ s}
+  calc
+    ∑ j ∈ s, (0 : TensorPow M)
+        = ∑ j : {j // j ∈ s}, (0 : TensorPow M) := by
+            rw [← Finset.sum_attach, Finset.attach_eq_univ]
+    _ = ∑ j : Fin (Fintype.card {j // j ∈ s}), (0 : TensorPow M) :=
+          (e.symm.sum_comp (fun _ => (0 : TensorPow M))).symm
+    _ = 0 := zero_matrix_sum_fin M _
+
+private theorem sum_eq_single_with_right_zero (f : Fin M → TensorPow M) (p : Fin M)
+    (h : ∀ m, m ≠ p → f m = 0) :
+    (∑ m, f m) = f p := by
+  calc
+    (∑ m, f m) = f p + ∑ m ∈ Finset.univ.erase p, f m :=
+      (Finset.add_sum_erase Finset.univ f (Finset.mem_univ p)).symm
+    _ = f p + ∑ m ∈ Finset.univ.erase p, (0 : TensorPow M) := by
+      congr 1
+      apply Finset.sum_congr rfl
+      intro m hm
+      exact h m (Finset.mem_erase.mp hm).1
+    _ = f p + 0 := by rw [zero_matrix_sum_finset]
+    _ = f p := matrix_add_zero_matrix_tensorPow _
+
+private theorem sum_eq_single_with_left_zero (f : Fin M → TensorPow M) (p : Fin M)
+    (h : ∀ m, m ≠ p → f m = 0) :
+    (∑ m, f m) = f p := by
+  calc
+    (∑ m, f m) = (∑ m ∈ Finset.univ.erase p, f m) + f p :=
+      (Finset.sum_erase_add Finset.univ f (Finset.mem_univ p)).symm
+    _ = (∑ m ∈ Finset.univ.erase p, (0 : TensorPow M)) + f p := by
+      congr 1
+      apply Finset.sum_congr rfl
+      intro m hm
+      exact h m (Finset.mem_erase.mp hm).1
+    _ = 0 + f p := by rw [zero_matrix_sum_finset]
+    _ = f p := zero_matrix_plus_matrix_tensorPow _
 
 /-- `Fin M` による本文の周期的な `j-1`。 -/
 def previousSite (M : ℕ) (hM : 2 ≤ M) (j : Fin M) : Fin M :=
@@ -181,15 +237,17 @@ theorem commutator_H1minus_Z_site (hM : 2 ≤ M) (j : Fin M) :
         = ⁅∑ m : Fin M, lastSign 1 m • (Y m * Z (nextSite m)), Z j⁆ := rfl
     _ = ∑ m : Fin M, lastSign 1 m • ⁅Y m * Z (nextSite m), Z j⁆ :=
           lie_sum_smul_left' _ _ _
-    _ = lastSign 1 p • ⁅Y p * Z (nextSite p), Z j⁆ :=
-          Finset.sum_eq_single p
-            (fun m _ hm => by
-              have hne : nextSite m ≠ j := by
-                intro he
-                apply hm
-                exact nextSite_injective hM (he.trans hp.symm)
-              rw [lie_YZ_Z_of_ne _ hne, smul_zero])
-            (fun h => absurd (Finset.mem_univ p) h)
+    _ = lastSign 1 p • ⁅Y p * Z (nextSite p), Z j⁆ := by
+          have hzero (m : Fin M) (hm : m ≠ p) :
+              lastSign 1 m • ⁅Y m * Z (nextSite m), Z j⁆ = 0 := by
+            have hne : nextSite m ≠ j := by
+              intro he
+              apply hm
+              exact nextSite_injective hM (he.trans hp.symm)
+            rw [lie_YZ_Z_of_ne _ hne, smul_zero]
+          by_cases hj : (j : ℕ) = 0
+          · exact sum_eq_single_with_left_zero _ p hzero
+          · exact sum_eq_single_with_right_zero _ p hzero
     _ = (1 : ℂ) • ((2 : ℂ) • Y p) := by
           rw [show lastSign 1 p = 1 by simp [lastSign], hp, lie_YZ_Z_right]
     _ = (2 : ℂ) • Y (previousSite M hM j) := by simp [p]
@@ -200,8 +258,8 @@ theorem commutator_H2_integer_Z_site (j : Fin M) :
   calc
     ⁅H2 M, Z j⁆ = ⁅∑ a : Fin M, Z a * Y a, Z j⁆ := rfl
     _ = ∑ a : Fin M, ⁅Z a * Y a, Z j⁆ := sum_lie' _ _
-    _ = ⁅Z j * Y j, Z j⁆ := Finset.sum_eq_single j
-      (fun a _ ha => lie_ZY_Z_of_ne ha) (fun h => absurd (Finset.mem_univ j) h)
+    _ = ⁅Z j * Y j, Z j⁆ := by
+      exact sum_eq_single_with_right_zero _ j (fun a ha => lie_ZY_Z_of_ne ha)
     _ = (-2 : ℂ) • Y j := lie_ZY_Z_self j
 
 /-- 本文 Step 1 の第二式。 -/
@@ -210,8 +268,8 @@ theorem commutator_H2_integer_Y_site (j : Fin M) :
   calc
     ⁅H2 M, Y j⁆ = ⁅∑ a : Fin M, Z a * Y a, Y j⁆ := rfl
     _ = ∑ a : Fin M, ⁅Z a * Y a, Y j⁆ := sum_lie' _ _
-    _ = ⁅Z j * Y j, Y j⁆ := Finset.sum_eq_single j
-      (fun a _ ha => lie_ZY_Y_of_ne ha) (fun h => absurd (Finset.mem_univ j) h)
+    _ = ⁅Z j * Y j, Y j⁆ := by
+      exact sum_eq_single_with_right_zero _ j (fun a ha => lie_ZY_Y_of_ne ha)
     _ = (2 : ℂ) • Z j := lie_ZY_Y_self j
 
 /-- 本文 Step 1 の第四式。`nextSite` は境界でサイト一へ戻る。 -/
@@ -222,10 +280,13 @@ theorem commutator_H1minus_Y_site (j : Fin M) :
         = ⁅∑ m : Fin M, lastSign 1 m • (Y m * Z (nextSite m)), Y j⁆ := rfl
     _ = ∑ m : Fin M, lastSign 1 m • ⁅Y m * Z (nextSite m), Y j⁆ :=
           lie_sum_smul_left' _ _ _
-    _ = lastSign 1 j • ⁅Y j * Z (nextSite j), Y j⁆ :=
-          Finset.sum_eq_single j
-            (fun m _ hm => by rw [lie_YZ_Y_of_ne _ hm, smul_zero])
-            (fun h => absurd (Finset.mem_univ j) h)
+    _ = lastSign 1 j • ⁅Y j * Z (nextSite j), Y j⁆ := by
+          have hzero (m : Fin M) (hm : m ≠ j) :
+              lastSign 1 m • ⁅Y m * Z (nextSite m), Y j⁆ = 0 := by
+            rw [lie_YZ_Y_of_ne _ hm, smul_zero]
+          by_cases hj : (j : ℕ) + 1 = M
+          · exact sum_eq_single_with_left_zero _ j hzero
+          · exact sum_eq_single_with_right_zero _ j hzero
     _ = (1 : ℂ) • ((-2 : ℂ) • Z (nextSite j)) := by
           rw [show lastSign 1 j = 1 by simp [lastSign], lie_YZ_Y_left]
     _ = (-2 : ℂ) • Z (nextSite j) := by rw [one_smul]

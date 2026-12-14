@@ -63,8 +63,13 @@ theorem diagonalization_of_A_integer_momentum
     · simp only [integerDiagonalP, if_pos hγ]
       rw [hzero.1, hzero.2]
       rw [real_negation_of_zero_is_zero, real_scalar_exp_zero]
-      ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      have hdiag :
+          !![((1 : ℝ) : ℂ), 0; 0, ((1 : ℝ) : ℂ)] =
+            (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+        ext i j
+        fin_cases i <;> fin_cases j <;> simp
+      rw [hdiag, inv_one]
+      rw [mul_identity_matrix, mul_identity_matrix]
   · have hMint : (2 : ℤ) ≤ (M : ℤ) := by exact_mod_cast hM
     have hdiag := diagonalization_P_D_general_theta P hMint
       (thetaInteger M μ) hγ

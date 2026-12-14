@@ -451,6 +451,7 @@ cd lean
 | 本文が使わない偶数列幅の π モード（参照用） | `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimIntegerMomentumPiMode.lean` |
 | 本文が使わない整数運動量の逆変換からの生成（参照用） | `Ising2D/RoutesNotAdopted/IntegerMomentum/ClaimIntegerHatZYGenerateAlgebra.lean` |
 | 整数運動量の共役添字と交換子 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimConjugateIndexOfHatZY.lean`・`ClaimCommutatorOfHMinusAndHatZY.lean` |
+| 本文が使わない共役添字の位相（参照用） | `Ising2D/RoutesNotAdopted/ClaimConjugateIndexOfHatZYPhase.lean` |
 | 零モードの非零性と行列 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeConsequences.lean` |
 | 整数運動量での固有値係数の非零性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGamma2IntegerMomentumNonzero.lean` |
 | 負セクターの半指数・転送行列の可逆性と共役作用 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimVMinusInvertibilityAndConjugation.lean` |

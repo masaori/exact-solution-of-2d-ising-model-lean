@@ -33,9 +33,6 @@ Ising2D.gamma2_integer_step1_a_ne_zero
 Ising2D.gamma2_neg_thetaTilde_add_int_mul
 Ising2D.gamma2_thetaTilde_add_int_mul
 Ising2D.integerMomentum_self_conjugate_iff
-Ising2D.integer_conjugate_exponent_real
-Ising2D.integer_conjugate_neg_I_neg
-Ising2D.integer_conjugate_phase
 Ising2D.lambdaPlusR_ne_lambdaMinusR
 Ising2D.lambda_mul_lambda_thetaTilde
 Ising2D.lambda_separation

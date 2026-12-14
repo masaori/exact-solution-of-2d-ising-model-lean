@@ -2510,7 +2510,7 @@ X^{k+1}P
     kind: "claim",
     title: { tex: String.raw`\hat{\mathcal{M}} \text{: conjugate indices}` },
     labels: ["conjugate_index_of_hat_Z_Y"],
-    lean: ["Ising2D.thetaInteger_conjugate", "Ising2D.integer_conjugate_exponent_real", "Ising2D.integer_conjugate_neg_I_neg", "Ising2D.integer_conjugate_phase"],
+    lean: ["Ising2D.thetaInteger_conjugate"],
     statement: [
       paragraph([
         "Let ",

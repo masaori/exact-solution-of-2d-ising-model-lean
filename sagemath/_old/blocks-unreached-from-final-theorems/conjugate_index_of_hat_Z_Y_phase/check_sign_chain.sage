@@ -6,7 +6,7 @@
 #   1_C が積の単位元（第 6 等号）は一般の対で見る。
 # 第 1 等号（-x = (-1_R)x。多項式環では同じ元）の比較は作り方で自明で、中身を持つのは第 2〜6 等号である。
 # 対照: x の符号を落とした (-i)(x)_C は i(x)_C と一致しない。
-load("../../_shared/complex_as_real_pairs.sage")
+load("../../../_shared/complex_as_real_pairs.sage")
 R.<x, a, b> = PolynomialRing(QQ)
 iC = (R(0), R(1))
 oneC = iota(1, R)
