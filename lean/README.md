@@ -262,6 +262,10 @@ cd lean
   | `000_calculation_formulae_10_19.ts` の `<arcsin_of_one_is_half_pi>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimArcsinOfOneIsHalfPi.lean`（必要十分版は無い） |
   | `000_calculation_formulae_10_19.ts` の `<pi_is_positive>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimPiIsPositive.lean`（必要十分版は無い） |
   | `000_calculation_formulae_10_19.ts` の `<real_cos_sin_and_pi_used_without_proof>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/TheoremRealCosSinAndPiUsedWithoutProof.lean`（本文が証明なしで使う実数三角関数と円周率の性質） |
+  | `000_calculation_formulae_30_44.ts` の `<finite_geometric_sum_in_cc>` | `Ising2D/MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimFiniteGeometricSumInCC.lean`（本文の帰納法に対応） |
+  | `000_calculation_formulae_30_44.ts` の `<complex_exp_of_natural_number_multiple_is_power>` | `Ising2D/MathematicalTools/MatrixExponentialAndCommutators/ClaimComplexExpOfNaturalNumberMultipleIsPower.lean`（本文の帰納法に対応） |
+  | `000_calculation_formulae_30_44.ts` の `<exp_of_i_pi_is_minus_one>` | `Ising2D/MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimExpOfIPiIsMinusOne.lean`（Euler の公式と cos・sin の特殊値から示す） |
+  | `000_calculation_formulae_30_44.ts` の `<exp_of_i_two_pi_integer_is_one>` | `Ising2D/MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimExpOfITwoPiIntegerIsOne.lean`（非負整数の帰納法と負整数の相殺から示す） |
   | `000_calculation_formulae_10_19.ts` の `<def_sin>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionSin.lean`（補題 `real_sin_mem_and_arcsin_sin`。定義なので必要十分版は無い） |
   | `000_calculation_formulae_10_19.ts` の `<def_cos>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionCos.lean`（補題 `real_cos_eq_sqrt_one_sub_sin_sq`。定義なので必要十分版は無い） |
   | `000_calculation_formulae_10_19.ts` の `<angle_equivalence_class>` | `Ising2D/MathematicalTools/AnglesPolarCoordinatesComplexProductsAndQuotients/DefinitionAngleEquivalenceClass.lean`（同値類 `angleClass`。定義なので必要十分版は無い） |
