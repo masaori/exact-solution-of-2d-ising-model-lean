@@ -7,6 +7,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 
 namespace Ising2D
 
@@ -69,7 +70,8 @@ theorem exp_of_i_two_pi_integer_is_one (n : ℤ) :
       let v : ℂ := Complex.I * (((2 : ℝ) * Real.pi * ((m + 1 : ℕ) : ℝ) : ℝ) : ℂ)
       have hv : Complex.exp v = 1 := hnonneg (m + 1)
       have hneg : ((Int.negSucc m : ℤ) : ℝ) = -((m + 1 : ℕ) : ℝ) := by
-        simp [Int.negSucc_eq]
+        rw [Int.negSucc_eq]
+        exact inclusion_zz_to_rr_preserves_negation _
       have huv : u + v = 0 := by
         calc
           u + v = Complex.I * (((2 : ℝ) * Real.pi * ((Int.negSucc m : ℤ) : ℝ) : ℝ) : ℂ) +
