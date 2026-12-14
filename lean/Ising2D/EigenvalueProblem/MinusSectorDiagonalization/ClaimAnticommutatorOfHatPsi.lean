@@ -10,7 +10,7 @@
 | 人手証明 | 本ファイル |
 | --- | --- |
 | 準備（記号 `t`・`ρ_λ`・`b_λ`・`d_λ = t b_λ`・`u^∓_λ`・`h`） | `hatPsiCarT`・`hatPsiCarRho`・`hatPsiCarB`・`hatPsiCarUMinus`・`hatPsiCarUPlus`・`hatPsiCarH` |
-| 準備（`t ≠ 0_ℂ`。`diagonalization_of_A_theta_zero_mode_signed` の証明の準備の `t`） | `hatPsiCar_t_ne_zero` |
+| 準備（`t ≠ 0_ℂ`。`def_hat_fermi` の分母が非零） | `hatPsiCar_t_ne_zero` |
 | 準備（`ψ̂_λ^† = u^-_λ Ẑ_λ + h Ŷ_λ`、`ψ̂_λ = u^+_λ Ẑ_λ + h Ŷ_λ`） | `hatPsiCar_hatPsiDag_eq`・`hatPsiCar_hatPsi_eq` |
 | 準備 1（`[Ŷ_μ, Ẑ_ν]₊ = O`） | `hatPsiCar_acomm_Y_Z` |
 | 準備 2（係数を残した展開） | `hatPsiCar_acomm_lincomb` |
@@ -38,6 +38,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
@@ -77,21 +78,9 @@ noncomputable def hatPsiCarUPlus (K : IsingConst) (M : ℕ) (lam : ℤ) : ℂ :=
 /-- 本文の準備の `h := 1_ℂ t^{-1}`。 -/
 noncomputable def hatPsiCarH (M : ℕ) : ℂ := 1 * (hatPsiCarT M)⁻¹
 
-/-- 本文の準備の `t ≠ 0_ℂ`（`diagonalization_of_A_theta_zero_mode_signed` の証明の準備の `t` と同じ元）。
-その主張の `P_0 R_0 = I_2` の `(2,2)` 成分 `t^{-1} σ + t^{-1} σ = 1_ℂ` から、`t = 0_ℂ` なら `0_ℂ = 1_ℂ` となる。 -/
-theorem hatPsiCar_t_ne_zero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) : hatPsiCarT M ≠ 0 := by
-  have hPR := (diagonalization_A_zero_mode_signed P M hM).1   -- (∵ diagonalization_of_A_theta_zero_mode_signed の P_0 R_0 = I_2)
-  have hR : zeroModeSignedR M =
-      !![-Complex.I * ((Real.sqrt (M : ℝ) : ℝ) : ℂ), ((Real.sqrt (M : ℝ) : ℝ) : ℂ);
-         Complex.I * ((Real.sqrt (M : ℝ) : ℝ) : ℂ), ((Real.sqrt (M : ℝ) : ℝ) : ℂ)] := rfl
-  rw [hatPmat_zero_mode_entries, hR] at hPR
-  have h11 := congrFun (congrFun hPR 1) 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_one,
-    Matrix.cons_val_zero, Matrix.one_apply_eq] at h11
-  intro ht
-  rw [hatPsiCarT] at ht
-  simp only [ht, inv_zero, zero_mul, add_zero] at h11
-  exact zero_ne_one h11
+/-- 本文の準備の `t ≠ 0_ℂ`（`def_hat_fermi` の分母の非零性）。 -/
+theorem hatPsiCar_t_ne_zero {M : ℕ} (hM : 2 ≤ M) : hatPsiCarT M ≠ 0 :=
+  hatFermi_two_sqrt_ne_zero hM
 
 /-- 本文の準備: `λ ∈ 𝓜̂` について `ψ̂_λ^† = u^-_λ Ẑ_λ + h Ŷ_λ`（∵ `def_hat_fermi`）。 -/
 theorem hatPsiCar_hatPsiDag_eq (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {lam : ℤ}
@@ -168,7 +157,17 @@ theorem hatPsiCar_acomm_lincomb {M : ℕ} (hM : 2 ≤ M) {μ ν : ℤ}
           + ((h * u') • (0 : TensorPow M) + (h * h) • (ω • (1 : TensorPow M))) := by
         rw [hatPsiCar_acomm_Y_Z μ ν]  -- (∵ 準備 1)
     _ = ((u * u') • (ω • (1 : TensorPow M)) + 0) + (0 + (h * h) • (ω • (1 : TensorPow M))) := by
-        rw [smul_zero, smul_zero]     -- (∵ scalar_multiple_of_zero_matrix を 2 箇所へ同時適用)
+        have hsmulzero (a : ℂ) : a • (0 : TensorPow M) = 0 := by
+          obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+          refine ((tensorPow_entries_by_kronecker_numbering M n hord σ hσ).1 _ _).2 fun i k => ?_
+          calc (a • (0 : TensorPow M)) (σ i) (σ k)
+              = (a • (0 : Matrix (Fin n) (Fin n) ℂ)) i k := by
+                  simp only [tensorPow_smul_apply, tensorPow_zero_apply,
+                    matrix_smul_apply, matrix_zero_apply]
+            _ = (0 : Matrix (Fin n) (Fin n) ℂ) i k := matrix_smul_zero_matrix_apply a i k
+            _ = (0 : TensorPow M) (σ i) (σ k) := by
+                  simp only [matrix_zero_apply, tensorPow_zero_apply]
+        rw [hsmulzero, hsmulzero]     -- (∵ scalar_multiple_of_zero_matrix を 2 箇所へ同時適用)
     _ = (u * u') • (ω • (1 : TensorPow M)) + (0 + (h * h) • (ω • (1 : TensorPow M))) := by
         rw [matrix_add_zero_matrix_tensorPow]        -- (∵ matrix_plus_zero_matrix)
     _ = (u * u') • (ω • (1 : TensorPow M)) + (h * h) • (ω • (1 : TensorPow M)) := by
@@ -286,7 +285,7 @@ theorem hatPsiCar_prep5_nonzero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : 
   set ν := integerMomentumConjugateIndex M μ with hνdef
   set t := hatPsiCarT M with htdef
   set ρ := hatPsiCarRho P.const M μ with hρdef
-  have ht : t ≠ 0 := hatPsiCar_t_ne_zero P hM         -- 準備: t ≠ 0_ℂ
+  have ht : t ≠ 0 := hatPsiCar_t_ne_zero hM         -- 準備: t ≠ 0_ℂ
   have hρ : ρ ≠ 0 := Complex.ofReal_ne_zero.mpr (hatFermi_r_pos P hM hμ).ne'
                                                       -- r ≠ 0_ℝ より ρ = (r, 0_ℝ) ≠ 0_ℂ（inclusion_rr_to_cc。r > 0 は def_hat_fermi）
   have hρν : hatPsiCarRho P.const M ν = ρ := by
@@ -399,7 +398,7 @@ theorem hatPsiCar_prep5_sums (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ
       ∧ (hatPsiCarUMinus P.const M μ * hatPsiCarUPlus P.const M (integerMomentumConjugateIndex M μ)
         + hatPsiCarH M * hatPsiCarH M) * (2 * (M : ℂ) * 1) = 1 := by
   set t := hatPsiCarT M with htdef
-  have ht : t ≠ 0 := hatPsiCar_t_ne_zero P hM
+  have ht : t ≠ 0 := hatPsiCar_t_ne_zero hM
   -- どちらの場合も u^-_μ u^-_ν = u^+_μ u^+_ν = -((tt)^{-1})、u^-_μ u^+_ν = (tt)^{-1}
   have hcoef :
       hatPsiCarUMinus P.const M μ * hatPsiCarUMinus P.const M (integerMomentumConjugateIndex M μ)

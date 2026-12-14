@@ -4057,7 +4057,7 @@ ct
     standing: "mainTheorem",
     title: { tex: String.raw`e(0) \neq 0 \text{: the selection rule on the } (-) \text{ side}` },
     labels: ["selection_rule_of_V_minus_off_critical_point"],
-    lean: ["Ising2D.HatFermiSetup.selection_rule_of_V_minus_off_critical_point", "Ising2D.zeroModeEnergy_half_ne_zero", "Ising2D.sinh_zeroModeEnergy_half_ne_zero", "Ising2D.traceBaseCosh_pos", "Ising2D.traceBaseSinh_pos", "Ising2D.traceDifferenceFactor_pos", "Ising2D.trace_bases_power_difference_eq_mul_sinh", "Ising2D.HatFermiSetup.traceDifferenceFactor_mul_sinh_ofReal_eq", "Ising2D.HatFermiSetup.traceDifferenceFactor_eq_two_hatH_mul", "Ising2D.HatFermiSetup.eta_univ_eq_one_of_zeroModeEnergy_ne_zero", "Ising2D.HatFermiSetup.eta_eq_neg_one_pow_of_eta_univ", "Ising2D.HatFermiSetup.image_sector_iff_neg_one_pow_of_eta_univ"],
+    lean: ["Ising2D.HatFermiSetup.selection_rule_of_V_minus_off_critical_point", "Ising2D.zeroModeEnergy_half_ne_zero", "Ising2D.sinh_zeroModeEnergy_half_ne_zero", "Ising2D.traceBaseCosh_pos", "Ising2D.traceBaseSinh_pos", "Ising2D.traceDifferenceFactor_pos", "Ising2D.trace_bases_power_difference_eq_mul_sinh", "Ising2D.HatFermiSetup.traceDifferenceFactor_mul_sinh_ofReal_eq", "Ising2D.HatFermiSetup.traceDifferenceFactor_eq_two_hatH_mul", "Ising2D.HatFermiSetup.eta_univ_eq_one_of_zeroModeEnergy_ne_zero", "Ising2D.HatFermiSetup.eta_eq_neg_one_pow_of_eta_univ"],
     statement: [
       paragraph([
         "Let ",

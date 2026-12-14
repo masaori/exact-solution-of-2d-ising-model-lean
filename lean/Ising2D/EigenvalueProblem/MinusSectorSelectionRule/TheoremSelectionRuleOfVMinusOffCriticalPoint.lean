@@ -6,8 +6,8 @@
 ラベル **`selection_rule_of_V_minus_off_critical_point`**）
 
 人手の `ϵ ∈ {0,1}^{𝓜̂}` は Lean では `T : Finset (HatIdx M)`（`ϵ_μ = 1` の `μ` の集合）で、`|ϵ|` は `T.card`、
-`(1,…,1)` は `Finset.univ` である。`η̂_ϵ` は `F.eta T`、`Q̂_ϵ` は `F.Qproj T`、`im Q̂_ϵ` は `{y | ∃ x, y = Q̂_ϵ x}`、
-`𝓕^{(−)}`・`𝓕^{(+)}` は `oddEigenvectors`・`evenEigenvectors` である。`K_1, K_2 > 0` は `IsingParam` が、`M_col ≥ 2` は
+`(1,…,1)` は `Finset.univ` である。`η̂_ϵ` は `F.eta T`、
+`K_1, K_2 > 0` は `IsingParam` が、`M_col ≥ 2` は
 `HatFermiSetup` が持つ。`ϰ̂`・`ϰ̂°` は `HatFermiSetup.hatTraceFactor`・`hatTraceFactorNonzero`、`ĥ` は
 `trace_of_epsilon_V_minus_via_hat_eigenvalues` の具体版の `HatFermiSetup.hatH`（取り方 `ĥ_ℂ = η̂_{(1,…,1)}` と `ĥ ∈ {1,−1}` も
 同じ具体版の `hatH_ofReal`・`hatH_mem`）である。人手の `M_col` は Step 1〜4 では Lean の `r + 2` である
@@ -26,8 +26,7 @@
 | Step 3 の「両端に単射」と 7 行の鎖 | `HatFermiSetup.traceDifferenceFactor_eq_two_hatH_mul` |
 | Step 4 の 5 行の鎖と 2 行の鎖、`ĥ = 1` と `η̂_{(1,…,1)} = 1_ℂ` | `HatFermiSetup.eta_univ_eq_one_of_zeroModeEnergy_ne_zero` |
 | Step 5 の 3 行の鎖 | `HatFermiSetup.eta_eq_neg_one_pow_of_eta_univ` |
-| Step 6 | `HatFermiSetup.image_sector_iff_neg_one_pow_of_eta_univ` |
-| 主張 (1)〜(3)（`M_col` を一般に取る形） | `HatFermiSetup.selection_rule_of_V_minus_off_critical_point`（主の宣言） |
+| 主張 (1)(2)（`M_col` を一般に取る形） | `HatFermiSetup.selection_rule_of_V_minus_off_critical_point`（主の宣言） |
 -/
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimHatVarkappaFactorizesThroughZeroMode
 
@@ -223,7 +222,7 @@ theorem eta_univ_eq_one_of_zeroModeEnergy_ne_zero {r : ℕ} (F : HatFermiSetup (
                                                         -- `real_negation_of_positive_is_negative`（`a → 2ϰ̂°`）に `2ϰ̂° > 0` を当てる
     exact real_less_than_is_asymmetric 0 _ hqpos hneg   -- `real_less_than_is_asymmetric`（`a → 0, b → q`）の「`q < 0` は成り立たない」に反する
 
-/-! ## Step 5・Step 6（(1) の結論 `η̂_{(1,…,1)} = 1` を仮定 `heta` で受け取る） -/
+/-! ## Step 5（(1) の結論 `η̂_{(1,…,1)} = 1` を仮定 `heta` で受け取る） -/
 
 /-- 原文 Step 5 の 3 行の鎖（主張 (2)）: `η̂_ϵ = (−1)^{M_col−|ϵ|}`。 -/
 theorem eta_eq_neg_one_pow_of_eta_univ (F : HatFermiSetup M) (heta : F.eta Finset.univ = 1)
@@ -235,37 +234,22 @@ theorem eta_eq_neg_one_pow_of_eta_univ (F : HatFermiSetup M) (heta : F.eta Finse
     _ = (-1 : ℂ) ^ (M - T.card) := complex_numbers_form_a_field_one_mul _
                                                         -- `1_ℂ` は乗法の単位元（`complex_numbers_form_a_field`）
 
-/-- 原文 Step 6（主張 (3)）: `im Q̂_ϵ ⊆ 𝓕^{(−)} ⟺ (−1)^{M_col−|ϵ|} = −1`、`im Q̂_ϵ ⊆ 𝓕^{(+)} ⟺ (−1)^{M_col−|ϵ|} = +1`。 -/
-theorem image_sector_iff_neg_one_pow_of_eta_univ (F : HatFermiSetup M) (heta : F.eta Finset.univ = 1)
-    (T : Finset (HatIdx M)) :
-    ({y : Conf M → ℂ | ∃ x, y = F.Qproj T *ᵥ x} ⊆ oddEigenvectors M F.one_le ↔ (-1 : ℂ) ^ (M - T.card) = -1) ∧
-    ({y : Conf M → ℂ | ∃ x, y = F.Qproj T *ᵥ x} ⊆ evenEigenvectors M F.one_le ↔ (-1 : ℂ) ^ (M - T.card) = 1) := by
-  rw [← F.eta_eq_neg_one_pow_of_eta_univ heta T]        -- (2) で右辺を `η̂_ϵ` に戻す
-  exact F.hat_Q_image_sector_by_eta T                   -- `hat_Q_image_sector_by_eta` (1)(2)
-
 /-! ## 主張 -/
 
 /-- **本文 `selection_rule_of_V_minus_off_critical_point`**（`K_1, K_2 > 0` は `IsingParam`、`M_col ≥ 2` は `HatFermiSetup` が持つ。
-`e(0) ≠ 0`）: (1) `η̂_{(1,…,1)} = +1`、(2) `η̂_ϵ = (−1)^{M_col−|ϵ|}`、
-(3) `im Q̂_ϵ ⊆ 𝓕^{(−)} ⟺ (−1)^{M_col−|ϵ|} = −1`、`im Q̂_ϵ ⊆ 𝓕^{(+)} ⟺ (−1)^{M_col−|ϵ|} = +1`。
+`e(0) ≠ 0`）: (1) `η̂_{(1,…,1)} = +1`、(2) `η̂_ϵ = (−1)^{M_col−|ϵ|}`。
 `M_col = r + 2` の (1) は Step 1〜4（`eta_univ_eq_one_of_zeroModeEnergy_ne_zero`）、`M_col = 0, 1` は `HatFermiSetup` の
 `M_col ≥ 2`（`F.hM`）に反する。 -/
 theorem selection_rule_of_V_minus_off_critical_point (F : HatFermiSetup M)
     (h0 : zeroModeEnergy F.P ≠ 0) :
     F.eta Finset.univ = 1
-    ∧ (∀ T : Finset (HatIdx M), F.eta T = (-1 : ℂ) ^ (M - T.card))
-    ∧ (∀ T : Finset (HatIdx M),
-        ({y : Conf M → ℂ | ∃ x, y = F.Qproj T *ᵥ x} ⊆ oddEigenvectors M F.one_le
-          ↔ (-1 : ℂ) ^ (M - T.card) = -1) ∧
-        ({y : Conf M → ℂ | ∃ x, y = F.Qproj T *ᵥ x} ⊆ evenEigenvectors M F.one_le
-          ↔ (-1 : ℂ) ^ (M - T.card) = 1)) := by
+    ∧ (∀ T : Finset (HatIdx M), F.eta T = (-1 : ℂ) ^ (M - T.card)) := by
   have heta : F.eta Finset.univ = 1 := by
     match M, F with
     | 0, F => exact absurd F.hM (by omega)
     | 1, F => exact absurd F.hM (by omega)
     | r + 2, F => exact F.eta_univ_eq_one_of_zeroModeEnergy_ne_zero h0
-  exact ⟨heta, fun T => F.eta_eq_neg_one_pow_of_eta_univ heta T,
-    fun T => F.image_sector_iff_neg_one_pow_of_eta_univ heta T⟩
+  exact ⟨heta, fun T => F.eta_eq_neg_one_pow_of_eta_univ heta T⟩
 
 end HatFermiSetup
 

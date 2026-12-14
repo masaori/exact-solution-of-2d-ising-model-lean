@@ -434,6 +434,8 @@
 
 ## 現在地
 
+2026-12-14: 負セクターの転送作用と反交換関係を本文の有限和・零行列の計算へ接続し、非臨界点の選択則で使わない像の所属を参照用へ移した。一対一の台帳を 16 行削除した。転送作用の残る 3 行は別章の指数共役と複素指数の具体版が関わる。
+
 2026-12-14: 負セクターの Ž・Y̌ の復元、零モード係数、V₁⁻ の平方根性質、実対称性の残る段を本文の具体計算に合わせた。使わない生成の主張は参照用へ移し、一対一の台帳を 10 行、繋がりの台帳を 1 行削除した。
 
 2026-12-14: 整数運動量の特別値と対称化転送行列を本文の複素数計算に合わせ、最大奇固有値と臨界点の選択則を本文が使う定義へつないだ。使わない π モードの具体版は参照用へ移し、一対一の台帳を 10 行、繋がりの台帳を 1 行削除した。
@@ -1303,10 +1305,9 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 分配関数の転送行列表示の残りの一対一 | 未着手 | なし | `TransferMatrixRepresentation/` に残る本文との対応をファイルごとに直す |
 | 一対一 | 固有値問題の (+) セクターの章の一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル。約 300 行） | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue`。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
 | 一対一 | 負セクターの実対称性と正定値性の具体版を本文に合わせる | 進行中（複素数の体と実数の 1/2 の包含に関する 3 行は済み） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimVMinusPositiveDefinite.lean`。残る行を同じファイルの単位で進める |
-| 一対一 | 負セクターのフェルミオン反交換関係の具体版を本文に合わせる | 進行中（本文のみ 12 行は済み） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatPsi.lean`。本文のみ・Lean のみが各 1 行残る |
 | 一対一 | 負セクターの零モード対角化の具体版を本文に合わせる | 進行中（本文のみ 12 行は済み） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeSignedDiagonalization.lean`。Lean のみ 7 行が残る |
 | 一対一 | 負セクターの固有値の具体版を本文に合わせる | 進行中（本文のみ 11 行は済み） | 本文が引く有限和の補題の添字を合わせる | `EigenvalueProblem/MinusSectorDiagonalization/ClaimEigenvaluesHatVprime.lean`。残る行を同じファイルの単位で進める |
-| 一対一 | 負セクターの転送行列の作用の具体版を本文に合わせる | 進行中（本文のみ 10 行は済み） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimActionTHatVprime.lean`。残る行を同じファイルの単位で進める |
+| 一対一 | 負セクターの転送行列の作用の具体版を本文に合わせる | 進行中（本文のみ 23 行は済み、3 行が残る） | 指数共役と複素指数の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimActionTHatVprime.lean`。残る 3 行は別章の証明経路を揃えてから進める |
 | 一対一 | (−) セクターの対角化の章の残るファイルの一対一 | 未着手 | exp の四つの主張の行（それを引く行だけ） | `EigenvalueProblem/MinusSectorDiagonalization`。着手前に対象ファイルを行として分ける |
 | 一対一 | 全固有値の重み計算の具体版を本文に合わせる | 進行中（重みの値と総数の 11 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimEpsilonProjectorsOnEigenmatrix.lean`・`ClaimSectorWeightCounts.lean`。残る行をファイルごとに進める |
 | 一対一 | 転送行列の全固有値定理の具体版を本文に合わせる | 進行中（主定理の本文のみ 6 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/TheoremFullSpectrumOfSymmetrizedTransferMatrix.lean`。同じファイルの残る行を進める |

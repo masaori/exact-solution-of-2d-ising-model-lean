@@ -234,7 +234,7 @@ theorem odd_sector_eigenvalues_of_V_minus :
     intro h0
     rw [h1]
     ext lam
-    simp only [Set.mem_setOf_eq, (F.selection_rule_of_V_minus_off_critical_point h0).2.1]
+    simp only [Set.mem_setOf_eq, (F.selection_rule_of_V_minus_off_critical_point h0).2]
   · -- (3): `⊆` は (1) から従う。`⊇` は `selection_rule_of_V_minus_at_critical_point` (4) と `hat_Q_image_sector_by_eta` (1)
     intro h0
     rw [h1]

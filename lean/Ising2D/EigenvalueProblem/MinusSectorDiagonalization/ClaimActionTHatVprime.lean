@@ -22,6 +22,17 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleOfNegatedMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfNegatedMatrices
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
 
 namespace Ising2D
 namespace HatFermiSetup
@@ -89,6 +100,60 @@ private theorem sub_sub_cancel_right (A B C : TensorPow M) :
     _ = A k l + -C k l := by rw [complex_zero_plus_is_original]
     _ = A k l - C k l := by rw [sub_eq_add_neg]
 
+private theorem sum_add_fin_tensorPow (r : ℕ)
+    (X Y : Fin (r + 1) → TensorPow M) :
+    (∑ j : Fin (r + 1), (X j + Y j : TensorPow M)) =
+      (∑ j : Fin (r + 1), X j) + (∑ j : Fin (r + 1), Y j) := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  apply numberedMatrix_injective hord hσ
+  rw [numberedMatrix_finite_sum, numberedMatrix_add,
+    numberedMatrix_finite_sum, numberedMatrix_finite_sum]
+  apply Matrix.ext
+  intro i k
+  calc (∑ j : Fin (r + 1), numberedMatrix σ (X j + Y j)) i k
+      = ∑ j, (numberedMatrix σ (X j + Y j)) i k :=
+        finite_sum_of_matrices_entrywise r _ i k
+    _ = ∑ j : Fin (r + 1),
+        ((numberedMatrix σ (X j)) i k + (numberedMatrix σ (Y j)) i k : ℂ) := by
+        simp only [numberedMatrix_add, matrix_sum_apply]
+    _ = (∑ j, (numberedMatrix σ (X j)) i k) +
+        (∑ j, (numberedMatrix σ (Y j)) i k) :=
+          finite_sum_of_complex_sums (r + 1) _ _
+    _ = (∑ j, numberedMatrix σ (X j)) i k +
+        (∑ j, numberedMatrix σ (Y j)) i k := by
+          rw [finite_sum_of_matrices_entrywise r, finite_sum_of_matrices_entrywise r]
+    _ = ((∑ j, numberedMatrix σ (X j)) +
+        (∑ j, numberedMatrix σ (Y j))) i k :=
+          (matrix_sum_apply _ _ _ _).symm
+
+private theorem sum_sub_hat (X Y : HatIdx M → TensorPow M) (hM : 2 ≤ M) :
+    (∑ i : HatIdx M, (X i - Y i : TensorPow M)) = (∑ i, X i) - (∑ i, Y i) := by
+  have hcard : Fintype.card (HatIdx M) ≠ 0 := by rw [HatIdx.card]; omega
+  obtain ⟨r, hr⟩ := Nat.exists_eq_succ_of_ne_zero hcard
+  let e : HatIdx M ≃ Fin (r + 1) := (Fintype.equivFin _).trans (finCongr hr)
+  calc (∑ i : HatIdx M, (X i - Y i : TensorPow M))
+      = ∑ j : Fin (r + 1), (X (e.symm j) - Y (e.symm j) : TensorPow M) := by
+          rw [(e.symm.sum_comp (fun i => X i - Y i)).symm]
+    _ = ∑ j : Fin (r + 1), (X (e.symm j) + -Y (e.symm j) : TensorPow M) := by
+          simp_rw [sub_eq_add_neg_tensorPow]
+    _ = (∑ j : Fin (r + 1), X (e.symm j)) +
+        (∑ j : Fin (r + 1), -Y (e.symm j)) :=
+          sum_add_fin_tensorPow r _ _
+    _ = (∑ j : Fin (r + 1), X (e.symm j)) -
+        (∑ j : Fin (r + 1), Y (e.symm j)) := by
+          rw [neg_finite_sum_tensorPow r]
+          exact (sub_eq_add_neg_tensorPow _ _).symm
+    _ = (∑ i, X i) - (∑ i, Y i) := by
+          rw [e.symm.sum_comp X, e.symm.sum_comp Y]
+
+private theorem smul_zero_tensorPow_from_matrix (a : ℂ) :
+    a • (0 : TensorPow M) = 0 := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  apply numberedMatrix_injective hord hσ
+  rw [numberedMatrix_smul]
+  change a • (0 : Matrix (Fin n) (Fin n) ℂ) = 0
+  exact matrix_smul_zero_matrix a
+
 /-- 本文の準備 5: `[X̂,W]` を各数演算子との交換子の和へ展開する。 -/
 theorem lie_Xop_eq_sum (W : TensorPow M) :
     F.Xop * W - W * F.Xop =
@@ -111,7 +176,7 @@ theorem lie_Xop_eq_sum (W : TensorPow M) :
       _ = c • (A * W - W * A) := by rw [sub_sub_cancel_right]
   unfold Xop
   rw [sum_mul_right_hat W _ F.hM, mul_sum_right_hat W _ F.hM,
-    ← Finset.sum_sub_distrib]
+    ← sum_sub_hat _ _ F.hM]
   apply Finset.sum_congr rfl
   intro i _
   exact hterm _ _
@@ -141,7 +206,9 @@ theorem lie_nOp_psiDag (i k : HatIdx M) :
             exact matComm_mul_eq_matAcomm_sub_matAcomm_tensorPow _ _ _
     _ = F.cre i * ((if i = k then (1 : ℂ) else 0) • (1 : TensorPow M)) - 0 * F.ann i := by
           rw [hca, hcc]
-    _ = (if i = k then (1 : ℂ) else 0) • F.cre i := by simp
+    _ = (if i = k then (1 : ℂ) else 0) • F.cre i := by
+          rw [zero_matrix_mul_tensorPow, matrix_sub_zero_matrix_tensorPow,
+            mul_smul_matrix_tensorPow, mul_identity_matrix_tensorPow]
 
 /-- 本文 Step 1′: `[ψ̂_ν† ψ̂_{ν̄}, ψ̂_μ] = -δ_{ν,μ̄} ψ̂_{ν̄}`。 -/
 theorem lie_nOp_psi (i k : HatIdx M) :
@@ -172,7 +239,9 @@ theorem lie_nOp_psi (i k : HatIdx M) :
     _ = F.cre i * 0 - ((if i = hatConjIdx M k then (1 : ℂ) else 0) • (1 : TensorPow M)) * F.ann i := by
           rw [haa, hca]
     _ = -((if i = hatConjIdx M k then (1 : ℂ) else 0) • F.ann i) := by
-          simp
+          rw [zero_matrix_is_right_zero_tensorPow, smul_mul_matrix_tensorPow,
+            identity_matrix_mul_tensorPow]
+          rw [sub_eq_add_neg_tensorPow, zero_matrix_plus_matrix_tensorPow]
 
 /-- 本文 Step 2: `[X̂, ψ̂_μ†] = ε̂_μ ψ̂_μ†`。 -/
 theorem lie_Xop_psiDag (k : HatIdx M) :
@@ -183,9 +252,11 @@ theorem lie_Xop_psiDag (k : HatIdx M) :
   have hsingle := finite_sum_of_matrices_with_single_nonzero_term
     (fun i : HatIdx M => ((hatEpsilon F.P M i.1 : ℝ) : ℂ) •
       ((if i = k then (1 : ℂ) else 0) • F.cre i)) k
-    (by intro i hik; simp [hik])
+    (by
+      intro i hik
+      rw [if_neg hik, zero_smul_tensorPow, smul_zero_tensorPow_from_matrix])
   rw [hsingle]
-  simp
+  rw [if_pos rfl, one_smul_tensorPow]
 
 /-- `periodicity_of_hat_fermi` から得る `ε̂_{μ̄} = ε̂_μ`。 -/
 theorem hatEpsilon_conj (k : HatIdx M) :
@@ -208,14 +279,40 @@ theorem lie_Xop_psi (k : HatIdx M) :
       (-((hatEpsilon F.P M k.1 : ℝ) : ℂ)) • F.psi k.1 := by
   rw [F.lie_Xop_eq_sum]
   simp_rw [F.lie_nOp_psi]
-  rw [Finset.sum_eq_single (hatConjIdx M k)]
-  · simp only [↓reduceIte, one_smul, ann, neg_smul]
-    rw [F.hatEpsilon_conj k, hatConjIdx_involutive M k]
-    simp
-  · intro i _ hik
-    simp [hik]
-  · intro h
-    exact absurd (Finset.mem_univ (hatConjIdx M k)) h
+  have hsingle := finite_sum_of_matrices_with_single_nonzero_term
+    (fun i : HatIdx M => ((hatEpsilon F.P M i.1 : ℝ) : ℂ) •
+      (-((if i = hatConjIdx M k then (1 : ℂ) else 0) • F.ann i)))
+    (hatConjIdx M k)
+    (by
+      intro i hik
+      calc ((hatEpsilon F.P M i.1 : ℝ) : ℂ) •
+            (-((if i = hatConjIdx M k then (1 : ℂ) else 0) • F.ann i))
+          = ((hatEpsilon F.P M i.1 : ℝ) : ℂ) •
+              (-((0 : ℂ) • F.ann i)) := by rw [if_neg hik]
+        _ = ((hatEpsilon F.P M i.1 : ℝ) : ℂ) • (-(0 : TensorPow M)) := by
+              rw [zero_smul_tensorPow]
+        _ = ((hatEpsilon F.P M i.1 : ℝ) : ℂ) •
+              ((-1 : ℂ) • (0 : TensorPow M)) := by
+              rw [← neg_eq_neg_one_smul_tensorPow]
+        _ = ((hatEpsilon F.P M i.1 : ℝ) : ℂ) • (0 : TensorPow M) := by
+              rw [smul_zero_tensorPow_from_matrix]
+        _ = 0 := smul_zero_tensorPow_from_matrix _)
+  rw [hsingle, if_pos rfl, one_smul_tensorPow]
+  simp only [ann]
+  rw [F.hatEpsilon_conj k, hatConjIdx_involutive M k]
+  calc ((hatEpsilon F.P M k.1 : ℝ) : ℂ) • (-F.psi k.1)
+      = -(((hatEpsilon F.P M k.1 : ℝ) : ℂ) • F.psi k.1) :=
+        smul_neg_matrix_tensorPow _ _
+    _ = (-1 : ℂ) • (((hatEpsilon F.P M k.1 : ℝ) : ℂ) • F.psi k.1) :=
+        neg_eq_neg_one_smul_tensorPow _
+    _ = ((-1 : ℂ) * ((hatEpsilon F.P M k.1 : ℝ) : ℂ)) • F.psi k.1 :=
+        scalar_multiple_is_associative_tensorPow _ _ _
+    _ = (-((hatEpsilon F.P M k.1 : ℝ) : ℂ)) • F.psi k.1 := by
+        have hneg : (-1 : ℂ) * ((hatEpsilon F.P M k.1 : ℝ) : ℂ) =
+            -((hatEpsilon F.P M k.1 : ℝ) : ℂ) := by
+          simpa using (complex_neg_eq_ofReal_neg_one_mul
+            ((hatEpsilon F.P M k.1 : ℝ) : ℂ)).symm
+        rw [hneg]
 
 /-- 本文の結論: `T_{(V̂′)}` の二つの作用を符号つき `ε̂_μ` で表す。 -/
 theorem TVprime_psi_pair (k : HatIdx M) :

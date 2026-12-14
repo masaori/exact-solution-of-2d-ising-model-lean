@@ -32,9 +32,8 @@
 
 - (2) の Step 2 の第 3 の場合の `1_ℂ ≠ −1_ℂ` は、本文どおり `complex_one_ne_negative_complex_one` を引く。
 - 準備の `ĝ` は `eigenvalues_of_hat_Vprime` の主張の中で定める記号で、Lean では `ClaimEigenvaluesHatVprime.lean` の定義 `gval` である。
-- (2) の Step 2 の第 3 の場合が引く `selection_rule_of_V_minus_off_critical_point` (1) は、その欄の宣言のうち (1) だけを述べる
-  `eta_univ_eq_one_of_zeroModeEnergy_ne_zero` を使う（主の宣言から (1) を取り出すと、証明の項に (3) の `Q̂_ε`・`𝓕^{(±)}` が入り、
-  本文がこの主張で引かない `hat_joint_eigenspace_decomposition`・`hat_Q_image_sector_by_eta` を使ったことになるため）。
+- (2) の Step 2 の第 3 の場合が引く `selection_rule_of_V_minus_off_critical_point` (1) は、
+  `eta_univ_eq_one_of_zeroModeEnergy_ne_zero` を使う。
 
 必要十分版は置かない。
 -/
