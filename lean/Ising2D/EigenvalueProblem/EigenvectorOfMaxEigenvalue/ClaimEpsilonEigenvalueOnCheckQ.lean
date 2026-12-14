@@ -18,7 +18,7 @@
 | (1) の鎖: `Q̌_ε q = q`（4 行）・`Q̌_ε(εq) = εq`（4 行）・`q = (ηη)q`（7 行）・`(ηη − 1)q = O`（4 行）・`(η − 1)(η + 1) = 0`（12 行）・`(εQ̌_ε)x = (ηQ̌_ε)x`（9 行）・列ごとの `εQ̌_ε = ηQ̌_ε`（7 行）・一意性（6 行） | `exists_eta_with_generator`・`Qproj_mulVec_generator`・`Qproj_mulVec_epsilon_mulVec_generator`・`generator_eq_eta_mul_eta_smul`・`eta_mul_eta_sub_one_smul_generator`・`eta_mem_of_mul_self_sub_one`・`epsilon_mul_Qproj_mulVec`・`epsilon_mul_Qproj_eq_smul_of_mulVec`・`smul_generator_eq_eta_smul`（各 calc が人手の鎖と同じ行。`mat_mult_associative` の行は、Lean の数ベクトルが 1 列の行列でないので `Conf M` の数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow`。ただし `Qproj_mulVec_generator` の行は mathlib の `Matrix.mulVec_mulVec` で、理由はその証明の注にある） |
 | (2) の冒頭: `im Q̌_ε` の `0` でない元 `q` を取り、冪等性で `Q̌_ε q = q`、5 行の鎖で `εq = η_ε q` | `eta_insert` の冒頭（`q` は `exists_Qproj_spanning_vector` の `q = Q̌_ε x`）・`Qproj_mulVec_generator`・`epsilon_mulVec_generator_eq_eta_smul` |
 | (2) Step 1: `ň_μ q = 0`（4 行）・`ψ̌_{M+1−μ}(ψ̌_μ^† q) = q`（6 行）・背理法（3 行）で `ψ̌_μ^† q ≠ 0` | `nOp_mulVec_generator_eq_zero`・`ann_mulVec_cre_mulVec_generator`・`cre_mulVec_generator_ne_zero` |
-| (2) Step 2 の前半: `ň_μψ̌_μ^† = ψ̌_μ^†`（13 行）・`R_μ^{(ε(μ))} = I − ň_μ`・`R_μ^{(ε'(μ))} = ň_μ`（2 行ずつ）・`ν ≠ μ` で `R_ν^{(ε'(ν))} = R_ν^{(ε(ν))}`・`XR_ν^{(δ(ν))} = R_ν^{(δ(ν))}X`（`X(I − ň_ν) = (I − ň_ν)X` と `δ(ν) = 1`・`δ(ν) = 0` の 5 行ずつ）と、その `X → ň_κ`・`X → R_κ^{(δ(κ))}`・`X → ψ̌_μ^†`（`R_ν^{(e)}` は `rFactor`、`ε(ν)` は `epsVal`、`R_ν^{(ε(ν))}` は `defFactor`。`CheckFermiInput.lean`） | `nOp_mul_cre`・`defFactor_of_notMem`・`defFactor_of_mem`・`defFactor_insert_of_ne`・`commute_defFactor_of_commute`・`nOp_mul_defFactor`・`defFactor_mul_defFactor`・`cre_mul_defFactor_of_ne`（必要十分版の特殊化は `nOp_mul_cre_of_necSuf`（`NecSuf.num_mul_cre'`）・`commute_defFactor_of_commute_of_necSuf`（`NecSuf.commute_defFactor_of_commute'`）） |
+| (2) Step 2 の前半: `ň_μψ̌_μ^† = ψ̌_μ^†`（13 行）・`A_μ^{ε} = I − ň_μ`・`A_μ^{ε'} = ň_μ`（各行の根拠を展開した鎖）・`ν ≠ μ` で `R_ν^{(ε'(ν))} = R_ν^{(ε(ν))}`・`XR_ν^{(δ(ν))} = R_ν^{(δ(ν))}X`（`X(I − ň_ν) = (I − ň_ν)X` と `δ(ν) = 1`・`δ(ν) = 0` の 5 行ずつ）と、その `X → ň_κ`・`X → R_κ^{(δ(κ))}`・`X → ψ̌_μ^†`（`R_ν^{(e)}` は `rFactor`、`ε(ν)` は `epsVal`、`R_ν^{(ε(ν))}` は `defFactor`。`CheckFermiInput.lean`） | `nOp_mul_cre`・`defFactor_of_notMem`・`defFactor_of_mem`・`defFactor_insert_of_ne`・`commute_defFactor_of_commute`・`nOp_mul_defFactor`・`defFactor_mul_defFactor`・`cre_mul_defFactor_of_ne`（必要十分版の特殊化は `nOp_mul_cre_of_necSuf`（`NecSuf.num_mul_cre'`）・`commute_defFactor_of_commute_of_necSuf`（`NecSuf.commute_defFactor_of_commute'`）） |
 | (2) Step 2 の後半: `Π' := ∏_{ν≠μ}R_ν^{(ε(ν))}` と `ψ̌_μ^†Π' = Π'ψ̌_μ^†`、`R_μ^{(ε(μ))} q = q`（5 行）・`Π'q = q`（6 行）・`Q̌_{ε'}(ψ̌_μ^† q) = ψ̌_μ^† q`（11 行）の 3 本の鎖（`def_product_over_check_index_set` の行は `rfl` の段） | `cre_mul_omittingDefFactor`・`defFactor_mulVec_generator_of_notMem`・`omittingDefFactor_mulVec_generator`・`omittingDefFactor_insert`・`Qproj_insert_mulVec_cre_mulVec_generator`（`Π'` は `def_finite_product_of_matrices_omitting_one_index` の `Mat(2^M, ℂ)` の場合 `finiteMatrixProductOmitting_tensorPow r μ (F.defFactor T)`、人手の `M_col` が Lean の `r + 2`。`ψ̌_μ^†Π' = Π'ψ̌_μ^†` は `matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow`、因子を末尾へ運ぶ行は `moving_one_factor_of_finite_product_to_the_end_tensorPow`。必要十分版の特殊化は `*_of_necSuf`） |
 | (2) Step 3 の前半: `ε(ψ̌_μ^† q) = (−η_ε)(ψ̌_μ^† q)`（9 行） | `epsilon_mulVec_cre_mulVec_generator` |
 | (2) Step 3 の後半: `η_{ε'}(ψ̌_μ^† q) = (−η_ε)(ψ̌_μ^† q)`（6 行） | `eta_insert_smul_cre_mulVec_generator` |
@@ -47,6 +47,8 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceOfScalarMultiplesOfOneMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMovingOneFactorOfFiniteProductToTheEnd
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteProductsOfCommutingMatrices
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
@@ -60,6 +62,25 @@ namespace Ising2D
 open Matrix
 
 variable {M : ℕ}
+
+/-- 数ベクトルの零列を零行列の一列として読み、具体版 `A O = O` を使う。 -/
+private theorem mulVec_zero_from_concrete (A : TensorPow M) :
+    A *ᵥ (0 : Conf M → ℂ) = 0 := by
+  have h := zero_matrix_is_right_zero_tensorPow A
+  funext i
+  have hi := congrArg (fun B : TensorPow M => B i (fun _ => 0)) h
+  change (A *ᵥ (0 : Conf M → ℂ)) i = 0 at hi
+  exact hi
+
+/-- 数ベクトルを同じ列が並ぶ行列として読み、具体版 `-A = (-1)A` を使う。 -/
+private theorem neg_vec_eq_neg_one_smul_from_concrete (v : Conf M → ℂ) :
+    -v = (-1 : ℂ) • v := by
+  let B : TensorPow M := fun i _ => v i
+  have h := neg_eq_neg_one_smul_tensorPow B
+  funext i
+  have hi := congrArg (fun C : TensorPow M => C i i) h
+  change (-v) i = ((-1 : ℂ) • v) i at hi
+  exact hi
 
 private theorem matrix_sub_zero_tensorPow_from_concrete (A : TensorPow M) : A - 0 = A := by
   let B : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ :=
@@ -343,9 +364,9 @@ theorem eta_unique {T : Finset (Fin M)} {η : ℂ} (h : epsilon M * F.Qproj T = 
 /-! 人手の (2) は `im Q̌_ε` の `0` でない元 `q`（`Q̌_ε q = q`、`εq = η_ε q`。下の `eta_insert` の冒頭で取る）の上で計算する。
 以下の 4 つは人手の Step 1 の 3 本の鎖と Step 3 の前半の鎖で、calc の各行が人手の各行に当たる。
 数ベクトルの上の行のうち、`mat_mult_associative` は数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow` で受け、`Matrix.mulVec_smul`
-（`scalar_multiple_factors_out_of_right_factor`）は mathlib の定理で受け、`Oq = 0`・`A0 = 0`・`(−A)q = −(Aq)`・
-`v − 0 = v`・`−v = (−1)v` も数ベクトルの版が本文の具体版に無いので mathlib の `Matrix.zero_mulVec`・`Matrix.mulVec_zero`・
-`Matrix.neg_mulVec`・`sub_zero`・`neg_one_smul` で受ける。必要十分版は `Ising2D/NecSuf/SignReversalOnGeneratorVector.lean` で、
+（`scalar_multiple_factors_out_of_right_factor`）は mathlib の定理で受ける。`A0 = 0`・`−v = (−1)v` は数ベクトルを行列の一列として読み、
+それぞれ `zero_matrix_is_right_zero_tensorPow`・`neg_eq_neg_one_smul_tensorPow` の具体版で示す。`Oq = 0`・`(−A)q = −(Aq)`・
+`v − 0 = v` は `Matrix.zero_mulVec`・`Matrix.neg_mulVec`・`sub_zero` で受ける。必要十分版は `Ising2D/NecSuf/SignReversalOnGeneratorVector.lean` で、
 同じ行の calc である。 -/
 
 /-- **原文 (2) Step 1** の `ň_μ q = 0` の 4 行の鎖（`ε(μ) = 0`、すなわち `μ ∉ T`）。 -/
@@ -382,7 +403,7 @@ theorem cre_mulVec_generator_ne_zero {T : Finset (Fin M)} {μ : Fin M} (hμ : μ
   calc q
       = F.ann μ *ᵥ (F.cre μ *ᵥ q) := h.symm              -- 上の式変形
     _ = F.ann μ *ᵥ 0 := by rw [h0]                      -- 仮定 `ψ̌_μ^† q = 0`
-    _ = 0 := Matrix.mulVec_zero _                       -- `zero_matrix_is_right_zero_of_mat_mult`（右の因子が数ベクトル）
+    _ = 0 := mulVec_zero_from_concrete _                -- `zero_matrix_is_right_zero_of_mat_mult`（零列への適用）
 
 /-- **原文 (2) Step 3** の前半: `ε(ψ̌_μ^† q) = (−η)(ψ̌_μ^† q)` の 9 行の鎖（`η` は `εq = ηq` の `η`）。 -/
 theorem epsilon_mulVec_cre_mulVec_generator {μ : Fin M} {q : Conf M → ℂ} {η : ℂ}
@@ -400,7 +421,7 @@ theorem epsilon_mulVec_cre_mulVec_generator {μ : Fin M} {q : Conf M → ℂ} {�
     _ = -(F.cre μ *ᵥ (η • q)) := by rw [hεq]            -- (2) の冒頭の `εq = η_ε q`
     _ = -(η • (F.cre μ *ᵥ q)) := by rw [Matrix.mulVec_smul]
                                                         -- `scalar_multiple_factors_out_of_right_factor`
-    _ = (-1 : ℂ) • (η • (F.cre μ *ᵥ q)) := (neg_one_smul ℂ _).symm
+    _ = (-1 : ℂ) • (η • (F.cre μ *ᵥ q)) := neg_vec_eq_neg_one_smul_from_concrete _
                                                         -- `negation_is_scalar_multiple_by_minus_one`
     _ = ((-1 : ℂ) * η) • (F.cre μ *ᵥ q) := scalar_multiple_is_associative_confVec _ _ _
                                                         -- `scalar_multiple_is_associative`
@@ -438,21 +459,37 @@ theorem nOp_mul_cre (μ : Fin M) : F.nOp μ * F.cre μ = F.cre μ :=
                                                         -- `zero_matrix_is_left_zero_of_mat_mult`
     _ = F.cre μ := matrix_sub_zero_tensorPow_from_concrete _ -- `matrix_minus_zero_matrix`
 
-/-- **原文 (2) Step 2** の `R_μ^{(ε(μ))} = I − ň_μ` の 2 行の鎖（`ε(μ) = 0`、すなわち `μ ∉ T`）。 -/
+/-- **原文 (2) Step 2** の `A_μ^{ε} = I − ň_μ` の鎖（`ε(μ) = 0`、すなわち `μ ∉ T`）。 -/
 theorem defFactor_of_notMem {T : Finset (Fin M)} {μ : Fin M} (hμ : μ ∉ T) :
     F.defFactor T μ = 1 - F.nOp μ :=
   calc F.defFactor T μ
-      = F.rFactor μ 0 := by rw [defFactor, epsVal_of_notMem hμ]
-                                                        -- `ε(μ) = 0`
-    _ = 1 - F.nOp μ := F.rFactor_zero μ                 -- `def_check_R_factor`
+      = epsC T μ • F.nOp μ + (1 - epsC T μ) • (1 - F.nOp μ) := F.defFactor_eq_weighted_sum T μ
+    _ = (0 : ℂ) • F.nOp μ + (1 - 0 : ℂ) • (1 - F.nOp μ) := by rw [epsC_of_notMem hμ]
+    _ = (0 : ℂ) • F.nOp μ + (1 + -(0 : ℂ)) • (1 - F.nOp μ) := by rw [complex_sub_eq_add_neg]
+    _ = (0 : ℂ) • F.nOp μ + (1 + (-1 : ℂ) * 0) • (1 - F.nOp μ) := by rw [neg_one_mul]
+    _ = (0 : ℂ) • F.nOp μ + (1 + 0 : ℂ) • (1 - F.nOp μ) := by rw [complex_times_zero_is_zero]
+    _ = (0 : ℂ) • F.nOp μ + (1 : ℂ) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_add_zero]
+    _ = 0 + (1 : ℂ) • (1 - F.nOp μ) := by rw [zero_smul_tensorPow]
+                                                        -- `zero_scalar_multiple_is_zero_matrix`
+    _ = 0 + (1 - F.nOp μ) := by rw [one_smul_tensorPow]
+    _ = 1 - F.nOp μ := zero_matrix_plus_matrix_tensorPow _
+                                                        -- `zero_matrix_plus_matrix`
 
-/-- **原文 (2) Step 2** の `R_μ^{(ε'(μ))} = ň_μ` の 2 行の鎖（`ε'(μ) = 1`、すなわち `μ ∈ T'`。使うのは `T' = insert μ T`）。 -/
+/-- **原文 (2) Step 2** の `A_μ^{ε'} = ň_μ` の鎖（`ε'(μ) = 1`、すなわち `μ ∈ T'`。使うのは `T' = insert μ T`）。 -/
 theorem defFactor_of_mem {T : Finset (Fin M)} {μ : Fin M} (hμ : μ ∈ T) :
     F.defFactor T μ = F.nOp μ :=
   calc F.defFactor T μ
-      = F.rFactor μ 1 := by rw [defFactor, epsVal_of_mem hμ]
-                                                        -- `ε'(μ) = 1`（`def_binary_assignment_with_one_value_set_to_one`）
-    _ = F.nOp μ := F.rFactor_one μ                      -- `def_check_R_factor`
+      = epsC T μ • F.nOp μ + (1 - epsC T μ) • (1 - F.nOp μ) := F.defFactor_eq_weighted_sum T μ
+    _ = (1 : ℂ) • F.nOp μ + (1 - 1 : ℂ) • (1 - F.nOp μ) := by rw [epsC_of_mem hμ]
+    _ = (1 : ℂ) • F.nOp μ + (1 + -(1 : ℂ)) • (1 - F.nOp μ) := by rw [complex_sub_eq_add_neg]
+    _ = (1 : ℂ) • F.nOp μ + (1 + (-1 : ℂ) * 1) • (1 - F.nOp μ) := by rw [neg_one_mul]
+    _ = (1 : ℂ) • F.nOp μ + (1 + (-1 : ℂ)) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_mul_one]
+    _ = (1 : ℂ) • F.nOp μ + (0 : ℂ) • (1 - F.nOp μ) := by rw [complex_numbers_form_a_field_add_neg]
+    _ = F.nOp μ + (0 : ℂ) • (1 - F.nOp μ) := by rw [one_smul_tensorPow]
+    _ = F.nOp μ + 0 := by rw [zero_smul_tensorPow]
+                                                        -- `zero_scalar_multiple_is_zero_matrix`
+    _ = F.nOp μ := matrix_add_zero_matrix_tensorPow _
+                                                        -- `matrix_plus_zero_matrix`
 
 /-- **原文 (2) Step 2** の「`ν ≠ μ` では `ε'(ν) = ε(ν)` なので `R_ν^{(ε'(ν))} = R_ν^{(ε(ν))}`」（`ε' = ε[μ→1]` は `insert μ T`）。 -/
 theorem defFactor_insert_of_ne (T : Finset (Fin M)) {μ ν : Fin M} (hν : ν ≠ μ) :
