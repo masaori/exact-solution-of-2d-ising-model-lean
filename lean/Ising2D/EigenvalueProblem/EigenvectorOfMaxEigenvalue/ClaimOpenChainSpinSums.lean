@@ -6,15 +6,15 @@
 | 人手 | Lean |
 | --- | --- |
 | `def_open_chain_spin_energy` の `E(s) = ∑_{m=1}^{M_col-1}s(m)s(m+1)` | `openChainEnergy` |
-| `open_chain_partition_sum` の Step 1 の `t_m(s) := s(m)s(m+1)` と `Φ(s) = (s(1); t_1(s),…,t_{M_col-1}(s))` | `bondSpin`・`openChainPhi` |
-| 同 Step 1 の逆向きの手続き `s(1) := u`、`s(m+1) := s(m)τ_m` | `openChainPhiInv`・`openChainPhiInv_zero`・`openChainPhiInv_succ` |
-| 同 Step 1 の「`Φ` は全単射」（`s(m)s(m) = 1` による同値と、手続きで作った `s` が元の組を与えること） | `openChainPhiEquiv` の `left_inv`・`right_inv` と、それを主張にした `openChainPhi_bijective` |
-| 同 Step 1 の「両側の集合はともに `2^{M_col}` 個の元をもつ」 | 対応する補題は無い（全単射を逆写像で示すので、この文は使わない） |
-| 同 Step 1 の `ς(e) := 2e - 1`、`ς(1) = 1`、`ς(0) = -1`、`ς` と `ε ↦ (ς(ε_1),…)` は全単射 | `varsigma`・`coe_varsigma_one`・`coe_varsigma_zero`・`varsigmaEquiv`・`varsigmaWordEquiv`・`varsigmaWord_bijective` |
+| `open_chain_bond_map_is_bijective` の `t_m(s) := s(m)s(m+1)` と `Φ(s) = (s(1); t_1(s),…,t_{M_col-1}(s))` | `bondSpin`・`openChainPhi` |
+| 同主張の逆向きの手続き `s(1) := u`、`s(m+1) := s(m)τ_m` | `openChainPhiInv`・`openChainPhiInv_zero`・`openChainPhiInv_succ` |
+| 同主張の「`Φ` は全単射」（`s(m)s(m) = 1` による同値と、手続きで作った `s` が元の組を与えること） | `openChainPhiEquiv` の `left_inv`・`right_inv` と、それを主張にした `openChainPhi_bijective` |
+| 同主張の「両側の集合はともに `2^{M_col}` 個の元をもつ」 | 対応する補題は無い（全単射を逆写像で示すので、この文は使わない） |
+| `binary_word_to_sign_word_is_bijective` の `ς(e) := 2e - 1`、`ς(1) = 1`、`ς(0) = -1`、`ς` と `ε ↦ (ς(ε_1),…)` は全単射 | `varsigma`・`coe_varsigma_one`・`coe_varsigma_zero`・`varsigmaEquiv`・`varsigmaWordEquiv`・`varsigmaWord_bijective` |
 | 同 Step 2 の準備の鎖（3 行）`exp(KE(s)) = … = Π_m exp(Kt_m(s))` | `exp_openChainEnergy_eq_prod_bondSpin`（同じ 3 段の calc） |
 | 同 Step 2 の鎖（左辺と 13 行） | `open_chain_partition_sum`（印 `人手 1`〜`人手 13` の calc） |
 | （運ぶ段。人手の行は無い）`{0,1}^r` の上の和を全体の上の `∑` で読む、`E(s)` を添字 `Fin (n + 1)` の和で読む | `binaryWordRealSum_eq_sum_univ`・`openChainEnergy_eq_sum_fin` |
-| `open_chain_endpoint_product_sum` の Step 1（`open_chain_partition_sum` の Step 1 の `Φ` と `ς` を使う） | `openChainPhi_bijective`・`varsigmaWord_bijective`（`open_chain_partition_sum` の欄の宣言） |
+| `open_chain_endpoint_product_sum` の Step 1（全単射 `Φ` と `ς` を使う） | `openChainPhi_bijective`・`varsigmaWord_bijective` |
 | 同 Step 2 の `M_col = 2` の鎖（3 行）`Π_{m=1}^{1}t_m(s) = t_1(s) = s(1)s(2) = s(1)s(M_col)` | `prod_bondSpin_of_two`（同じ 3 段の calc） |
 | 同 Step 2 の `M_col ≥ 3` の鎖（11 行）`Π_{m=1}^{M_col-1}t_m(s) = ⋯ = s(1)s(M_col)` | `prod_bondSpin_of_ge_three`（印 `人手 1`〜`人手 11` の calc）・二つの鎖をまとめた `prod_bondSpin_eq_first_mul_last` |
 | 同 Step 2 の `exp(KE(s))` の鎖（3 行） | `exp_openChainEnergy_eq_prod_bondSpin`（`open_chain_partition_sum` の準備の鎖と同じ行） |
@@ -49,7 +49,7 @@
 `ς(1) = 1`・`ς(0) = -1`、`{-1,1}` の上の和）と、Step 2 の `M_col = 2`・`M_col ≥ 3` の鎖を、この具体版と同じ並びで踏む。
 重みに固有の行と冪の行は、導出のファイルに具体版と同じ根拠で置く。
 -/
-import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfPositiveRealsIsPositive
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRowConfigurationNumberingBijective
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionConfigBasisIso
@@ -198,12 +198,12 @@ noncomputable def varsigmaEquiv : Fin 2 ≃ SpinVal where
 noncomputable def varsigmaWordEquiv : (Fin (n + 1) → Fin 2) ≃ (Fin (n + 1) → SpinVal) :=
   Equiv.piCongrRight fun _ => varsigmaEquiv
 
-/-- **人手 `open_chain_partition_sum` の Step 1 の「`Φ` は全単射」**（逆写像は `openChainPhiEquiv` の `s(1) := u`、`s(m+1) := s(m)τ_m`）。
+/-- **人手 `open_chain_bond_map_is_bijective`**: `Φ` は全単射（逆写像は `openChainPhiEquiv` の `s(1) := u`、`s(m+1) := s(m)τ_m`）。
 二つの開鎖のスピン和の Step 2 の和の添字の付け替えは、この主張を引く。 -/
 theorem openChainPhi_bijective : Function.Bijective (openChainPhi (n := n)) :=
   openChainPhiEquiv.bijective
 
-/-- **人手 `open_chain_partition_sum` の Step 1 の「`ε ↦ (ς(ε_1),…,ς(ε_{M_col-1}))` は全単射」**
+/-- **人手 `binary_word_to_sign_word_is_bijective`**: `ε ↦ (ς(ε_1),…,ς(ε_{M_col-1}))` は全単射
 （成分ごとに `ς` の逆写像を当てたものが逆写像。`varsigmaWordEquiv`）。 -/
 theorem varsigmaWord_bijective :
     Function.Bijective (fun (ε : Fin (n + 1) → Fin 2) (m : Fin (n + 1)) => varsigma (ε m)) :=
@@ -459,15 +459,29 @@ theorem open_chain_endpoint_product_sum (hM : 2 ≤ M) (K : ℝ) :
 theorem open_chain_partition_sum_pos (hM : 2 ≤ M) {K : ℝ} (_hK : 0 < K) :
     0 < ∑ s : SpinConf M, Real.exp (K * openChainEnergy s) := by
   rw [open_chain_partition_sum hM K]
-  exact real_product_of_positives_is_positive _ _ two_pos (pow_pos (real_product_of_positives_is_positive _ _ two_pos (cosh_pos_of_two_cosh_pos K)) _)
-                                                        -- 準備の `2cosh K > 0` と本体の `> 0`: `real_product_of_positives_is_positive`（`a → 2`）
+  have hfactor : 0 < 2 * Real.cosh K :=
+    mul_pos two_pos (cosh_pos_of_two_cosh_pos K)
+  have hprod : 0 < (2 * Real.cosh K) ^ (M - 1) := by
+    obtain ⟨n, rfl⟩ : ∃ n, M = n + 2 := ⟨M - 2, by omega⟩
+    have hp := finite_product_of_positive_reals_is_positive n
+      (fun _ : Fin (n + 1) => 2 * Real.cosh K) (fun _ => hfactor)
+    simpa [Fin.prod_const] using hp
+  exact mul_pos two_pos hprod
+                                                        -- 準備の `2cosh K > 0` と本体の `> 0` は正の実数どうしの積として示す
 
 /-- **人手 `open_chain_spin_sums_positive`** の二つ目: `∑_{s∈𝔐} s(M_col)s(1) exp(KE(s)) > 0`。 -/
 theorem open_chain_endpoint_product_sum_pos (hM : 2 ≤ M) {K : ℝ} (hK : 0 < K) :
     0 < ∑ s : SpinConf M, (s (lastSite M (by omega)) : ℝ) * (s (firstSite M (by omega)) : ℝ)
         * Real.exp (K * openChainEnergy s) := by
   rw [open_chain_endpoint_product_sum hM K]
-  exact real_product_of_positives_is_positive _ _ two_pos (pow_pos (real_product_of_positives_is_positive _ _ two_pos (real_sinh_pos_of_pos hK)) _)
-                                                        -- 準備の `2sinh K > 0` と本体の `> 0`: `real_product_of_positives_is_positive`（`a → 2`）
+  have hfactor : 0 < 2 * Real.sinh K :=
+    mul_pos two_pos (real_sinh_pos_of_pos hK)
+  have hprod : 0 < (2 * Real.sinh K) ^ (M - 1) := by
+    obtain ⟨n, rfl⟩ : ∃ n, M = n + 2 := ⟨M - 2, by omega⟩
+    have hp := finite_product_of_positive_reals_is_positive n
+      (fun _ : Fin (n + 1) => 2 * Real.sinh K) (fun _ => hfactor)
+    simpa [Fin.prod_const] using hp
+  exact mul_pos two_pos hprod
+                                                        -- 準備の `2sinh K > 0` と本体の `> 0` は正の実数どうしの積として示す
 
 end Ising2D
