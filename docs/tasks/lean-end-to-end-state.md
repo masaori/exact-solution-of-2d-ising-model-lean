@@ -1331,9 +1331,10 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 本文の 12/13 の変更に具体版を合わせる: 複素数の exp の四つの主張 | 未着手 | なし | `exp_of_i_pi_is_minus_one`・`exp_of_i_two_pi_integer_is_one`・`complex_exp_of_natural_number_multiple_is_power`・`finite_geometric_sum_in_cc` の具体版を、本文と同じく Euler の公式と指数法則から導く形で置く。主に `MathematicalTools/MatrixExponentialAndCommutators` と `RealSquareRootExponentialAndHyperbolicFunctions`。これらを引く章の具体版の付け替えは、その章の行で行う |
 | 一対一 | 数学的道具立ての章の一対一（計算公式・線型空間の一般論・行列の指数関数など。約 160 行） | 進行中（指数級数、クロネッカー積、複素指数、行列ノルム、列行列と行列の有限和の具体版を本文へ接続） | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` の残りのフォルダ |
 | 一対一 | 固有値問題の (+) セクターの章の一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル。約 300 行） | 進行中（共役・逆元・最大固有値の証明を接続） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue`。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
-| 一対一 | 熱力学極限の最大固有値と半整数運動量の積の一対一 | 進行中（実数有限和の複素包含、実数包含の単射性、複素数の体の性質を具体版へ接続） | なし | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean` と `TheoremCPlusEqualsLambda.lean` を、本文 `c_plus_equals_Lambda_half_integer` の残る一対一の行へ合わせる |
-| 一対一 | 比熱の対数発散の一対一 | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean` と本文 `specific_heat_log_divergence` の残る引用を合わせる |
-| 一対一 | 熱力学極限と臨界点の章の残りの一対一 | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `ThermodynamicLimit/`・`CriticalPoint/` のうち上の個別行のファイルを除く。12/13 に書き直した臨界点の章の段と実数解析の具体版を合わせる |
+| 一対一 | 熱力学極限の最大固有値と半整数運動量の積の一対一 | 進行中（実数有限和・二進語の和の複素包含、包含の単射性、非負有限和、複素数の体、スカラー倍の結合則を具体版へ接続） | なし | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean` と `TheoremCPlusEqualsLambda.lean` を、本文 `c_plus_equals_Lambda_half_integer` の残る一対一の行へ合わせる |
+| 一対一 | 比熱の対数発散の一対一 | 進行中（微分・絶対値・有限和・対数の具体補題へ接続。本文と異なる数値評価・極限の結論が残る） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean` と本文 `specific_heat_log_divergence` の残る引用を合わせる |
+| 一対一 | 二階導関数の対数発散の一対一 | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSecondDerivativeLogDivergence.lean` と本文 `second_derivative_log_divergence` の引用を合わせる |
+| 一対一 | 熱力学極限と臨界点の章の残りの一対一 | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `ThermodynamicLimit/`・`CriticalPoint/` のうち上の個別行と二階導関数のファイルを除く。12/13 に書き直した臨界点の章の段と実数解析の具体版を合わせる |
 | 一対一 | 分配関数の転送行列記号の一対一 | 進行中（全スピン反転行列の二乗と V₂ の表示を接続） | なし | V₂ の表示と、クロネッカー積の積の引用を本文へ合わせる |
 | 一対一 | 分配関数の射影と Jordan–Wigner の残りの一対一 | 進行中（可換性・平方根・スカラー倍の引用を接続） | なし | `ProjectionAndJordanWigner/` に残る本文との対応をファイルごとに直す |
 | 一対一 | 分配関数の転送行列表示の残りの一対一 | 進行中（二行二列の転送行列の九行を接続） | なし | `TransferMatrixRepresentation/` に残る本文との対応をファイルごとに直す |

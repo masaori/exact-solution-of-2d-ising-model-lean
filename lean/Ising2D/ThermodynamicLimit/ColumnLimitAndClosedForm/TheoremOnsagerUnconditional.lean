@@ -57,6 +57,10 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimColVecEqQprojMulOfZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimSumOverBinaryWordsEntrywise
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimRealInclusionPreservesSumOverBinaryWords
+import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimOpenChainSpinSums
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 
 namespace Ising2D
 
@@ -315,7 +319,24 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
                                       -- `real_inclusion_preserves_product`
         _ = ((∑ T : Finset (Fin (r + 1)),
               L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k)) : ℝ) : ℂ) :=
-            (Complex.ofReal_sum _ _).symm
+            by
+              let f : Finset (Fin (r + 1)) → ℝ := fun T =>
+                L T * (∑ k, Complex.normSq (((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k))
+              change (∑ T, (f T : ℂ)) = ((∑ T, f T : ℝ) : ℂ)
+              calc
+                (∑ T, (f T : ℂ))
+                    = ∑ ε : Fin (r + 1) → Fin 2, (f (CheckFermi.wordFinset ε) : ℂ) := by
+                        symm
+                        exact Fintype.sum_bijective _ CheckFermi.wordFinset_bijective _ _ (fun _ => rfl)
+                _ = binaryWordComplexSum r (fun ε => (f (CheckFermi.wordFinset ε) : ℂ)) :=
+                      (binaryWordComplexSum_eq_sum r _).symm
+                _ = ((binaryWordRealSum r (fun ε => f (CheckFermi.wordFinset ε)) : ℝ) : ℂ) :=
+                      binaryWordComplexSum_ofReal r _
+                _ = ((∑ ε : Fin (r + 1) → Fin 2, f (CheckFermi.wordFinset ε) : ℝ) : ℂ) := by
+                      rw [binaryWordRealSum_eq_sum_univ]
+                _ = ((∑ T, f T : ℝ) : ℂ) := by
+                      congr 1
+                      exact Fintype.sum_bijective _ CheckFermi.wordFinset_bijective _ _ (fun _ => rfl)
                                       -- `real_inclusion_preserves_sum_over_binary_words`
     exact inclusion_rr_to_cc_is_injective hC
   rw [hquad]
@@ -400,7 +421,9 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
     exact hmemIm _
   have hp'Im : ∃ z, Complex.I • (q - star q) = F.Qproj Finset.univ *ᵥ z := by
     rw [hqbar, show Complex.I • (q - zc • q) = (Complex.I * (1 - zc)) • q by
-      rw [mul_smul, sub_smul, one_smul]]
+      calc Complex.I • (q - zc • q)
+          = Complex.I • ((1 - zc) • q) := by rw [sub_smul, one_smul]
+        _ = (Complex.I * (1 - zc)) • q := scalar_multiple_is_associative_confVec _ _ _]
     exact hmemIm _
   have hw : ∃ w : Conf (r + 1) → ℂ, w ≠ 0 ∧ star w = w ∧ ∃ z, w = F.Qproj Finset.univ *ᵥ z := by
     by_cases h1 : q + star q = 0
@@ -424,7 +447,21 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
     rw [← hv]
     funext k
     simp [cvec]
-  have ha : 0 < vecNormSq v := vecNormSq_pos hv0
+  have ⟨k, hk⟩ : ∃ k, v k ≠ 0 := by
+    by_contra h
+    apply hv0
+    funext j
+    exact not_ne_iff.mp (not_exists.mp h j)
+  have ha : 0 < vecNormSq v := by
+    calc vecNormSq v
+        = ∑ j, v j ^ 2 := vecNormSq_eq_sum v
+      _ = ∑ j, |v j| ^ 2 :=
+          Finset.sum_congr rfl fun j _ => by
+            simpa [abs_basic_properties_ofReal] using (abs_basic_properties_sq (v j) 0).symm
+      _ ≥ |v k| ^ 2 :=
+          finite_sum_of_nonnegative_reals_ge_term_fintype (fun j => |v j| ^ 2)
+            (fun j => sq_nonneg _) k
+      _ > 0 := sq_pos_of_ne_zero (abs_ne_zero.mpr hk)
   set c : ℝ := (Real.sqrt (vecNormSq v))⁻¹ with hcdef
   have hsq : Real.sqrt (vecNormSq v) ^ 2 = vecNormSq v := (real_sqrt_nonneg_and_sq _ ha.le).2
                                       -- `definition_of_sqrt_r_positive` の `y^2 = x`

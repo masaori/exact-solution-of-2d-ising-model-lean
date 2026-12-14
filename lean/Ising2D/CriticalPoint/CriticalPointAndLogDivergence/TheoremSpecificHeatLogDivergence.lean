@@ -34,6 +34,11 @@ import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerExactSo
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerUnconditional
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSecondDerivativeOfRealFunction
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhCoshDerivative
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimRealLogOfProduct
 
 namespace Ising2D
 
@@ -64,7 +69,8 @@ theorem hasDerivAt_logTerm {K : ℝ} (hK : 0 < K) :
   have hs : 0 < Real.sinh (2 * K) := real_sinh_pos_of_pos (by linarith)
   have h2 : HasDerivAt (fun x : ℝ => 2 * x) 2 K := by
     simpa using (hasDerivAt_id K).const_mul (2 : ℝ)
-  have hsin : HasDerivAt (fun x : ℝ => Real.sinh (2 * x)) (Real.cosh (2 * K) * 2) K := h2.sinh
+  have hsin : HasDerivAt (fun x : ℝ => Real.sinh (2 * x)) (Real.cosh (2 * K) * 2) K :=
+    (sinh_derivative (2 * K)).comp K h2
   have hmul : HasDerivAt (fun x : ℝ => 2 * Real.sinh (2 * x))
       (2 * (Real.cosh (2 * K) * 2)) K := hsin.const_mul (2 : ℝ)
   have hlog := hmul.log (by positivity)
@@ -81,8 +87,10 @@ theorem hasDerivAt_logTermDeriv {K : ℝ} (hK : 0 < K) :
   have hs : 0 < Real.sinh (2 * K) := real_sinh_pos_of_pos (by linarith)
   have h2 : HasDerivAt (fun x : ℝ => 2 * x) 2 K := by
     simpa using (hasDerivAt_id K).const_mul (2 : ℝ)
-  have hsin : HasDerivAt (fun x : ℝ => Real.sinh (2 * x)) (Real.cosh (2 * K) * 2) K := h2.sinh
-  have hcos : HasDerivAt (fun x : ℝ => Real.cosh (2 * x)) (Real.sinh (2 * K) * 2) K := h2.cosh
+  have hsin : HasDerivAt (fun x : ℝ => Real.sinh (2 * x)) (Real.cosh (2 * K) * 2) K :=
+    (sinh_derivative (2 * K)).comp K h2
+  have hcos : HasDerivAt (fun x : ℝ => Real.cosh (2 * x)) (Real.sinh (2 * K) * 2) K :=
+    (cosh_derivative (2 * K)).comp K h2
   have hdiv := hcos.div hsin (ne_of_gt hs)
   have hv : (Real.sinh (2 * K) * 2 * Real.sinh (2 * K)
         - Real.cosh (2 * K) * (Real.cosh (2 * K) * 2)) / Real.sinh (2 * K) ^ 2
@@ -152,7 +160,7 @@ theorem abs_logTerm_second_le {K : ℝ} (hK : K ∈ Dnbhd) :
 /-- **人手証明 Step 3**: `|G'(κ)κ''| ≤ 4.65`（原文は `4.60`）。 -/
 theorem abs_Gfirst_mul_kappaSecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : kappaK K ≠ 0) :
     |Gfirst (kappaK K) * kappaSecond K| ≤ 4.65 := by
-  rw [abs_mul]
+  rw [real_abs_of_product]
   have h1 := abs_Gfirst_le hκ
   have h2 := abs_kappaSecond_le hK
   nlinarith [abs_nonneg (Gfirst (kappaK K)), abs_nonneg (kappaSecond K), h1, h2]
@@ -308,7 +316,7 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
   rw [← hLdef] at hGa
   have hq := abs_kappaDerivSq_sub_le hK
   calc |(kappaDeriv K ^ 2 - 16) * Gsecond (kappaK K)|
-      = |kappaDeriv K ^ 2 - 16| * |Gsecond (kappaK K)| := abs_mul _ _
+      = |kappaDeriv K ^ 2 - 16| * |Gsecond (kappaK K)| := real_abs_of_product _ _
     -- (∵ kappa_of_K_basic (5) と second_derivative_log_divergence)
     _ ≤ (25.1 * |kappaK K|) * ((1 / (2 * Real.pi)) * L + 6/5) :=
         mul_le_mul hq hGa (abs_nonneg _) (by positivity)
@@ -330,7 +338,7 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
 /-- **人手証明 Step 5**: `|16 G''(κ) - (8/π)log(1/|κ|)| ≤ 19.2`。 -/
 theorem abs_sixteen_Gsecond_sub_le {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
     |16 * (Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|))| ≤ 19.2 := by
-  rw [abs_mul, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 16)]
+  rw [real_abs_of_product, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 16)]
   have h := second_derivative_log_divergence.2 h0 h1
   linarith [h]
 
@@ -344,7 +352,7 @@ theorem abs_fSecond_sub_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
   have hκ : kappaK K ≠ 0 := fun h => hKc ((kappaK_eq_zero_iff hKpos).1 h)
   have hka : |kappaK K| ≤ 0.474 := (abs_kappaK_bounds hK).2.2
   have hhalf : |kappaK K| ≤ 1/2 := by linarith
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hpi : (0:ℝ) < Real.pi := pi_is_positive
   have hpiq : (8:ℝ) / Real.pi = 16 * (1 / (2 * Real.pi)) := by field_simp; ring
   set a1 : ℝ := -(2 / Real.sinh (2 * K) ^ 2) with ha1
   set a2 : ℝ := Gfirst (kappaK K) * kappaSecond K with ha2
@@ -363,9 +371,10 @@ theorem abs_fSecond_sub_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
   rw [← ha2] at h2
   rw [← ha3] at h3
   rw [← ha4] at h4
-  calc |a1 + a2 + a3 + a4| ≤ |a1 + a2 + a3| + |a4| := abs_add_le _ _
-    _ ≤ (|a1 + a2| + |a3|) + |a4| := by linarith [abs_add_le (a1 + a2) a3]
-    _ ≤ ((|a1| + |a2|) + |a3|) + |a4| := by linarith [abs_add_le a1 a2]
+  have htriangle : |a1 + a2 + a3 + a4| ≤ |a1| + |a2| + |a3| + |a4| := by
+    have h := finite_sum_of_real_numbers_triangle_inequality 4 ![a1, a2, a3, a4]
+    simpa [Fin.sum_univ_four] using h
+  calc |a1 + a2 + a3 + a4| ≤ |a1| + |a2| + |a3| + |a4| := htriangle
     _ ≤ ((3.74 + 4.65) + 15.75) + 19.2 := by linarith
     _ ≤ 45 := by norm_num
 
@@ -439,9 +448,12 @@ theorem abs_log_kappa_sub_log_dist_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ 
   have hkpos : 0 < |kappaK K| := by nlinarith [ht, hlo]
   have hratio : Real.log (1 / |kappaK K|) - Real.log (1 / |K - Kc|)
       = -Real.log (|kappaK K| / |K - Kc|) := by
-    rw [Real.log_div (ne_of_gt hkpos) (ne_of_gt ht), Real.log_div one_ne_zero (ne_of_gt hkpos),
-      Real.log_div one_ne_zero (ne_of_gt ht), Real.log_one]
-    ring
+    have hfactor : (1 / |kappaK K|) * (|kappaK K| / |K - Kc|)
+        = (1 : ℝ) / |K - Kc| := by
+      field_simp
+    have hprod := (real_log_of_product (one_div_pos.2 hkpos) (div_pos hkpos ht)).2
+    rw [hfactor] at hprod
+    linarith
   rw [hratio, abs_neg]
   have hq1 : (3.52:ℝ) ≤ |kappaK K| / |K - Kc| := by rw [le_div_iff₀ ht]; linarith
   have hq2 : |kappaK K| / |K - Kc| ≤ 4.74 := by rw [div_le_iff₀ ht]; linarith
@@ -456,7 +468,7 @@ theorem abs_log_kappa_sub_log_dist_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ 
 theorem specific_heat_log_divergence_dist {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
     |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |K - Kc|)| ≤ 49 := by
   have hpil : (3.141592:ℝ) < Real.pi := Real.pi_gt_d6
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hpi : (0:ℝ) < Real.pi := pi_is_positive
   have h45 := (specific_heat_log_divergence hK hKc).2.2.2.2.2
   have hlog := abs_log_kappa_sub_log_dist_le hK hKc
   have hcoef : (8:ℝ) / Real.pi ≤ 2.5465 := by
@@ -467,14 +479,14 @@ theorem specific_heat_log_divergence_dist {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K 
     rw [show (8 / Real.pi) * Real.log (1 / |kappaK K|)
         - (8 / Real.pi) * Real.log (1 / |K - Kc|)
         = (8 / Real.pi) * (Real.log (1 / |kappaK K|) - Real.log (1 / |K - Kc|)) by ring,
-      abs_mul, abs_of_nonneg hcoefnn]
+      real_abs_of_product, abs_of_nonneg hcoefnn]
     nlinarith [hlog, hcoef, hcoefnn, abs_nonneg (Real.log (1 / |kappaK K|)
       - Real.log (1 / |K - Kc|))]
   calc |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |K - Kc|)|
       ≤ |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |kappaK K|)|
         + |(8 / Real.pi) * Real.log (1 / |kappaK K|)
           - (8 / Real.pi) * Real.log (1 / |K - Kc|)| := by
-        have := abs_add_le (deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |kappaK K|))
+        have := real_abs_triangle_inequality (deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |kappaK K|))
           ((8 / Real.pi) * Real.log (1 / |kappaK K|)
             - (8 / Real.pi) * Real.log (1 / |K - Kc|))
         simpa using this
