@@ -34,6 +34,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhOfArcsinh
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhStrictlyIncreasing
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 
@@ -103,19 +104,47 @@ theorem sinh_half_gammaK (θ κ : ℝ) :
 /-- 人手証明 (1): `cosh(γ/2) = √(1+S)`。 -/
 theorem cosh_half_gammaK (θ κ : ℝ) :
     Real.cosh (gammaK θ κ / 2) = Real.sqrt (1 + Sfun θ κ) := by
-  simp only [gammaK]
-  rw [show 2 * Real.arsinh (Real.sqrt (Sfun θ κ)) / 2
-      = Real.arsinh (Real.sqrt (Sfun θ κ)) by ring, Real.cosh_arsinh]
-  congr 1
-  rw [(real_sqrt_nonneg_and_sq _ (Sfun_nonneg θ κ)).2]
+  have hpos := (cosh_sinh_basic_properties_1 (gammaK θ κ / 2)).2.2.1
+  have hsq : Real.cosh (gammaK θ κ / 2) ^ 2 =
+      1 + Real.sinh (gammaK θ κ / 2) ^ 2 := by
+    linarith [cosh_sinh_basic_properties_2 (gammaK θ κ / 2)]
+  calc Real.cosh (gammaK θ κ / 2)
+      = Real.sqrt (Real.cosh (gammaK θ κ / 2) ^ 2) :=
+        (sqrt_nonnegative_existence_uniqueness _ (sq_nonneg _)).unique
+          ⟨hpos.le, rfl⟩ (real_sqrt_nonneg_and_sq _ (sq_nonneg _))
+    _ = Real.sqrt (1 + Real.sinh (gammaK θ κ / 2) ^ 2) := by rw [hsq]
+    _ = Real.sqrt (1 + Real.sqrt (Sfun θ κ) ^ 2) := by rw [sinh_half_gammaK]
+    _ = Real.sqrt (1 + Sfun θ κ) := by
+          rw [(real_sqrt_nonneg_and_sq _ (Sfun_nonneg θ κ)).2]
 
 /-- 人手証明 (1): `sinh γ = 2√(S(1+S))`。 -/
 theorem sinh_gammaK (θ κ : ℝ) : Real.sinh (gammaK θ κ) = 2 * Real.sqrt (Qfun θ κ) := by
-  have h2rt : Real.sinh (gammaK θ κ) = 2 * Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ) := by
-    -- 人手証明 (1) の証明の `sinh γ = 2rt`（`r := √S`、`t := √(1+S)`）
-    rw [sinh_eq_two_sinh_half_mul_cosh_half (gammaK θ κ), sinh_half_gammaK, cosh_half_gammaK]
-  rw [h2rt, Qfun, Real.sqrt_mul (Sfun_nonneg θ κ)]
-  ring
+  have hS : 0 ≤ Sfun θ κ := Sfun_nonneg θ κ
+  have h1S : 0 ≤ 1 + Sfun θ κ := by linarith
+  have hrt : 0 ≤ Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ) :=
+    mul_nonneg (real_sqrt_nonneg_and_sq _ hS).1 (real_sqrt_nonneg_and_sq _ h1S).1
+  have hrt_root : Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ) =
+      Real.sqrt ((Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ)) ^ 2) :=
+    (sqrt_nonnegative_existence_uniqueness _ (sq_nonneg _)).unique
+      ⟨hrt, rfl⟩ (real_sqrt_nonneg_and_sq _ (sq_nonneg _))
+  calc Real.sinh (gammaK θ κ)
+      = 2 * Real.sinh (gammaK θ κ / 2) * Real.cosh (gammaK θ κ / 2) :=
+        sinh_eq_two_sinh_half_mul_cosh_half _
+    _ = 2 * Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ) := by
+          rw [sinh_half_gammaK, cosh_half_gammaK]
+    _ = 2 * Real.sqrt ((Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ)) ^ 2) := by
+          calc
+            2 * Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ)
+                = 2 * (Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ)) := by ring
+            _ = 2 * Real.sqrt ((Real.sqrt (Sfun θ κ) * Real.sqrt (1 + Sfun θ κ)) ^ 2) :=
+              congrArg (fun x : ℝ => 2 * x) hrt_root
+    _ = 2 * Real.sqrt (Real.sqrt (Sfun θ κ) ^ 2 * Real.sqrt (1 + Sfun θ κ) ^ 2) := by
+          rw [mul_pow]
+    _ = 2 * Real.sqrt (Sfun θ κ * Real.sqrt (1 + Sfun θ κ) ^ 2) := by
+          rw [(real_sqrt_nonneg_and_sq _ hS).2]
+    _ = 2 * Real.sqrt (Sfun θ κ * (1 + Sfun θ κ)) := by
+          rw [(real_sqrt_nonneg_and_sq _ h1S).2]
+    _ = 2 * Real.sqrt (Qfun θ κ) := rfl
 
 /-- 人手証明 (1): `cosh γ = 1 + 2S`。 -/
 theorem cosh_gammaK (θ κ : ℝ) : Real.cosh (gammaK θ κ) = 1 + 2 * Sfun θ κ := by
@@ -227,6 +256,9 @@ theorem abs_dgammaK_le_one {κ : ℝ} (θ : ℝ) (hκ : κ ≠ 0) : |dgammaK θ 
 
 /-! ## 原文 (4): 連続性 -/
 
+private theorem continuous_cosh_from_derivative : Continuous Real.cosh :=
+  continuous_iff_continuousAt.mpr (fun x => (cosh_derivative x).continuousAt)
+
 theorem continuous_Sfun : Continuous fun p : ℝ × ℝ => Sfun p.1 p.2 := by
   unfold Sfun; fun_prop
 
@@ -272,13 +304,13 @@ theorem continuousOn_d2gammaK {κ₁ κ₂ : ℝ} (h₁ : 0 < κ₁) :
   unfold d2gammaK
   apply ContinuousOn.sub
   · apply ContinuousOn.div
-    · exact (Real.continuous_cosh.comp continuous_snd).continuousOn
+    · exact (continuous_cosh_from_derivative.comp continuous_snd).continuousOn
     · exact (Real.continuous_sinh.comp continuous_gammaK).continuousOn
     · rintro ⟨θ, κ⟩ hp
       exact ne_of_gt ((show 0 < Real.sinh (gammaK θ κ) by rw [sinh_eq_two_sinh_half_mul_cosh_half, sinh_half_gammaK, cosh_half_gammaK]; exact mul_pos (mul_pos two_pos (Real.sqrt_pos.2 (Sfun_pos_of_mem_rect θ h₁ hp.2.1))) (Real.sqrt_pos.2 (by linarith [Sfun_nonneg θ κ]))))
   · apply ContinuousOn.div
     · exact (((Real.continuous_sinh.comp continuous_snd).pow 2).mul
-        (Real.continuous_cosh.comp continuous_gammaK)).continuousOn
+        (continuous_cosh_from_derivative.comp continuous_gammaK)).continuousOn
     · exact ((Real.continuous_sinh.comp continuous_gammaK).pow 3).continuousOn
     · rintro ⟨θ, κ⟩ hp
       have := (show 0 < Real.sinh (gammaK θ κ) by rw [sinh_eq_two_sinh_half_mul_cosh_half, sinh_half_gammaK, cosh_half_gammaK]; exact mul_pos (mul_pos two_pos (Real.sqrt_pos.2 (Sfun_pos_of_mem_rect θ h₁ hp.2.1))) (Real.sqrt_pos.2 (by linarith [Sfun_nonneg θ κ])))
