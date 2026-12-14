@@ -18,8 +18,6 @@
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimTVPlusEqTCheckVprime
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.LemmaCentralizerIsScalar
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarIdentityCommutes
-import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixDifferenceZeroIffEqual
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimTensorPowConjugationIsRingHom
 
@@ -27,10 +25,36 @@ namespace Ising2D
 
 variable {M : ℕ}
 
+private theorem tensorPow_units_mul_inv_rev (g h : (TensorPow M)ˣ) :
+    (((g * h)⁻¹ : (TensorPow M)ˣ) : TensorPow M) =
+      (((h⁻¹ : (TensorPow M)ˣ) : TensorPow M) *
+        ((g⁻¹ : (TensorPow M)ˣ) : TensorPow M)) := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  let G : (Matrix (Fin n) (Fin n) ℂ)ˣ :=
+    ⟨numberedMatrix σ (g : TensorPow M), numberedMatrix σ ((g⁻¹ : (TensorPow M)ˣ) : TensorPow M),
+      by rw [← numberedMatrix_mul hord hσ, g.mul_inv, numberedMatrix_one hσ],
+      by rw [← numberedMatrix_mul hord hσ, g.inv_mul, numberedMatrix_one hσ]⟩
+  let H : (Matrix (Fin n) (Fin n) ℂ)ˣ :=
+    ⟨numberedMatrix σ (h : TensorPow M), numberedMatrix σ ((h⁻¹ : (TensorPow M)ˣ) : TensorPow M),
+      by rw [← numberedMatrix_mul hord hσ, h.mul_inv, numberedMatrix_one hσ],
+      by rw [← numberedMatrix_mul hord hσ, h.inv_mul, numberedMatrix_one hσ]⟩
+  let U : (Matrix (Fin n) (Fin n) ℂ)ˣ :=
+    ⟨numberedMatrix σ ((g * h : (TensorPow M)ˣ) : TensorPow M),
+      numberedMatrix σ (((g * h)⁻¹ : (TensorPow M)ˣ) : TensorPow M),
+      by rw [← numberedMatrix_mul hord hσ, (g * h).mul_inv, numberedMatrix_one hσ],
+      by rw [← numberedMatrix_mul hord hσ, (g * h).inv_mul, numberedMatrix_one hσ]⟩
+  have hU : (U : Matrix (Fin n) (Fin n) ℂ) =
+      (G : Matrix (Fin n) (Fin n) ℂ) * (H : Matrix (Fin n) (Fin n) ℂ) := by
+    change numberedMatrix σ (((g * h : (TensorPow M)ˣ) : TensorPow M)) =
+      numberedMatrix σ (g : TensorPow M) * numberedMatrix σ (h : TensorPow M)
+    rw [Units.val_mul, numberedMatrix_mul hord hσ]
+  apply numberedMatrix_injective hord hσ
+  rw [numberedMatrix_mul hord hσ]
+  exact Conjugation.units_mul_inv_rev_matrix G H U hU
+
 private theorem TConj_comp_tensorPow (g h : (TensorPow M)ˣ) (x : TensorPow M) :
     TConj (g * h) x = TConj g (TConj h x) := by
-  rw [TConj_apply, TConj_apply, TConj_apply,
-    show (g * h)⁻¹ = h⁻¹ * g⁻¹ by simp]
+  rw [TConj_apply, TConj_apply, TConj_apply, tensorPow_units_mul_inv_rev]
   simp only [Units.val_mul]
   exact (Conjugation.conj_comp_tensorPow (g : TensorPow M) ((g⁻¹ : (TensorPow M)ˣ) : TensorPow M)
     (h : TensorPow M) ((h⁻¹ : (TensorPow M)ˣ) : TensorPow M)
@@ -83,15 +107,10 @@ theorem exists_smul_of_TConj_eq (u v : (TensorPow M)ˣ)
   refine ⟨c, hc0, ?_⟩
   have huv : (u : TensorPow M) = (v : TensorPow M) * (W : TensorPow M) := by
     rw [hWdef, Units.val_mul, ← mul_assoc, Units.mul_inv, one_mul]
-  have hcomm : (v : TensorPow M) * (c • (1 : TensorPow M)) =
-      (c • (1 : TensorPow M)) * (v : TensorPow M) := by
-    exact ((matrix_sub_eq_zero_iff_tensorPow _ _).mp
-      (scalar_identity_commutes_tensorPow c (v : TensorPow M))).symm
   calc (u : TensorPow M)
       = (v : TensorPow M) * (W : TensorPow M) := huv
     _ = (v : TensorPow M) * (c • (1 : TensorPow M)) := by rw [hc]
-    _ = (c • (1 : TensorPow M)) * (v : TensorPow M) := hcomm
-    _ = c • ((1 : TensorPow M) * (v : TensorPow M)) := smul_mul_matrix_tensorPow _ _ _
-    _ = c • (v : TensorPow M) := by rw [identity_matrix_mul_tensorPow]
+    _ = c • ((v : TensorPow M) * (1 : TensorPow M)) := mul_smul_matrix_tensorPow _ _ _
+    _ = c • (v : TensorPow M) := by rw [mul_identity_matrix_tensorPow]
 
 end Ising2D
