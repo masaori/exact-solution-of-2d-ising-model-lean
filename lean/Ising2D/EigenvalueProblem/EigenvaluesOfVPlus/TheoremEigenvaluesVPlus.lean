@@ -323,18 +323,30 @@ noncomputable def checkBigLambdaMax (F : CheckFermiSetup M) (g : CheckIdx M → 
 
 open CheckFermiSetup in
 /-- **原文 `eigenvalues_of_V_plus` (2) の `Λ̌_max` の鎖**: `Λ̌_max := Λ̌_{(1,…,1)} = (2s_2)^{M_col/2} exp(½ Σ γ(θ~_μ))`。人手の 4 行と 1 対 1 の calc。
-人手の 1〜3 行目（`Λ̌_max` の置き方、`Λ̌_ε` の定義、`ǧ` の定義を右辺から左辺へ）は、それぞれ最初の 3 段である。
+人手の `Λ̌_ε` の定義で現れる和は、`hsum` で `ǧ(1,…,1)` と結び、2・3 段目にそれぞれ明示する。
 人手の `(2 sinh 2K_2)^{M_col/2}` は、Lean では `s2` を引数に取る `(2 s2)^{M/2}` である（`VPlus_mul_Qproj` の 8 行目と同じ）。 -/
 theorem checkBigLambda_max_eq (F : CheckFermiSetup M) (g : CheckIdx M → ℝ) (s2 : ℝ) :
-    checkBigLambda F g s2 Finset.univ
-      = (2 * s2) ^ ((M : ℝ) / 2) * Real.exp ((1 / 2) * ∑ j : Fin M, g (checkIdxOfFin j)) :=
-  calc checkBigLambda F g s2 Finset.univ
-      = checkBigLambdaMax F g s2 := rfl                 -- `def_check_Lambda_max` を右辺から左辺へ
-    _ = (2 * s2) ^ ((M : ℝ) / 2) * Real.exp (F.gval g Finset.univ) := rfl
-                                                        -- `def_check_Lambda_epsilon`（`ε → (1,…,1)`）と `ǧ` の定義
+    checkBigLambdaMax F g s2
+      = (2 * s2) ^ ((M : ℝ) / 2) * Real.exp ((1 / 2) * ∑ j : Fin M, g (checkIdxOfFin j)) := by
+  have hsum : F.gval g Finset.univ =
+      ∑ j : Fin M, g (checkIdxOfFin j) * ((1 : ℝ) - 1 / 2) := by
+    calc F.gval g Finset.univ
+        = ∑ i : CheckIdx M, g i * halfSign (binOfMem Finset.univ i) := rfl
+      _ = ∑ j : Fin M, g (checkIdxOfFin j) * halfSign (binOfMem Finset.univ (checkIdxOfFin j)) :=
+          sum_checkIdx_eq_sum_fin_real _
+      _ = ∑ j : Fin M, g (checkIdxOfFin j) * ((1 : ℝ) - 1 / 2) := by
+          apply Finset.sum_congr rfl
+          intro j _
+          rw [binOfMem_of_mem (Finset.mem_univ _), halfSign_one, real_one_minus_half_is_half]
+  calc checkBigLambdaMax F g s2
+      = checkBigLambda F g s2 Finset.univ := rfl         -- `def_check_Lambda_max`
+    _ = (2 * s2) ^ ((M : ℝ) / 2) *
+        Real.exp (∑ j : Fin M, g (checkIdxOfFin j) * ((1 : ℝ) - 1 / 2)) := by
+          rw [checkBigLambda, hsum]                      -- `def_check_Lambda_epsilon` の和
+    _ = (2 * s2) ^ ((M : ℝ) / 2) * Real.exp (F.gval g Finset.univ) := by
+          rw [hsum]                                      -- `def_check_g` を右辺から左辺へ
     _ = (2 * s2) ^ ((M : ℝ) / 2) * Real.exp ((1 / 2) * ∑ j : Fin M, g (checkIdxOfFin j)) := by
-        rw [gval_univ_eq_half_sum F g]
-                                                        -- 上の `ǧ(1,…,1)` の鎖
+          rw [gval_univ_eq_half_sum F g]                -- 上の `ǧ(1,…,1)` の鎖
 
 open CheckFermiSetup in
 /-- **原文 `eigenvalues_of_V_plus` (2) の `Λ̌_min` の鎖**: `Λ̌_min := Λ̌_{(0,…,0)} = (2s_2)^{M_col/2} exp(−(½ Σ γ(θ~_μ)))`。人手の 4 行と 1 対 1 の calc
@@ -362,7 +374,8 @@ theorem checkBigLambda_max_mul_min_eq_sq_prefactor (F : CheckFermiSetup M) (g : 
   calc checkBigLambda F g s2 Finset.univ * checkBigLambda F g s2 (∅ : Finset (CheckIdx M))
       = ((2 * s2) ^ ((M : ℝ) / 2) * Real.exp ((1 / 2) * ∑ j : Fin M, g (checkIdxOfFin j)))
           * checkBigLambda F g s2 (∅ : Finset (CheckIdx M)) := by
-        rw [checkBigLambda_max_eq]                      -- 1 行目: 上の `Λ̌_max` の鎖
+        exact congrArg (fun z : ℝ => z * checkBigLambda F g s2 ∅) (checkBigLambda_max_eq F g s2)
+                                                        -- 1 行目: 上の `Λ̌_max` の鎖
     _ = ((2 * s2) ^ ((M : ℝ) / 2) * Real.exp ((1 / 2) * ∑ j : Fin M, g (checkIdxOfFin j)))
           * ((2 * s2) ^ ((M : ℝ) / 2) * Real.exp (-((1 / 2) * ∑ j : Fin M, g (checkIdxOfFin j)))) := by
         rw [checkBigLambda_min_eq]                      -- 2 行目: 上の `Λ̌_min` の鎖

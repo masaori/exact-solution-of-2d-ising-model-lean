@@ -181,7 +181,12 @@ theorem trace_mul_nOp_chain (P : TensorPow M) (ν : CheckIdx M) (hP : F.ann ν *
 theorem inv_two_mul_two_prep4 : (2 : ℂ)⁻¹ * 2 = 1 :=
   calc (2 : ℂ)⁻¹ * 2
       = 2 * (2 : ℂ)⁻¹ := complex_numbers_form_a_field_mul_comm _ _                                -- `complex_numbers_form_a_field` の積の可換律
-    _ = 1 := mul_inv_cancel₀ real_inclusion_two_ne_zero                -- `real_inclusion_of_one_half_is_inverse_of_two` の前置きと `complex_numbers_form_a_field` の逆元の存在
+    _ = 1 := by
+      obtain ⟨y, hy, _⟩ := complex_numbers_form_a_field_chain_exists_inv 2 real_inclusion_two_ne_zero
+      calc (2 : ℂ) * (2 : ℂ)⁻¹
+          = 2 * y := by rw [eq_inv_of_mul_eq_one_right hy]
+        _ = 1 := hy
+                                                              -- `complex_numbers_form_a_field` の逆元の存在と、Lean の逆元記号への読み替え
 
 /-- **人手の準備 4** の第 2 の鎖（3 行）: `2_ℂ w = (1_ℂ + 1_ℂ) w = 1_ℂ w + 1_ℂ w = w + w`。 -/
 theorem two_mul_eq_add_prep4 (w : ℂ) : 2 * w = w + w :=
