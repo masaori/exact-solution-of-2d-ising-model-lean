@@ -4,6 +4,9 @@ def_complex_absolute_value	Complex.normSq_nonneg
 abs_of_complex_conjugate	Complex.normSq_conj
 abs_basic_properties	Complex.sq_norm
 abs_basic_properties	Complex.normSq_eq_norm_sq
+zero_matrix_is_right_zero_of_mat_mult	Matrix.mulVec_zero	Matrix.Complex
+zero_matrix_is_left_zero_of_mat_mult	Matrix.zero_mulVec	Matrix.Complex
+negation_factors_out_of_left_factor	Matrix.neg_mulVec	Matrix.Complex
 mat_mult_associative	Matrix.mul_assoc
 scalar_exp_product	Real.exp_add
 scalar_exp_product	Complex.exp_add

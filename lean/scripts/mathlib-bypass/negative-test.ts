@@ -171,6 +171,28 @@ try {
   if (exactDimension.status !== 1 || !exactDimension.stdout.includes("BYPASS\tother_claim\tMatrix.conjTranspose_one")) {
     throw new Error(`2 次の複素行列を検出しなかった: ${exactDimension.stdout} ${exactDimension.stderr}`);
   }
+  writeFileSync(pairs, "other_claim\tMatrix.mulVec_zero\tMatrix.Complex\n");
+  writeFileSync(deps, [
+    "CONCRETE\tIsing2D.other",
+    "EXTERNAL\tIsing2D.other\tMatrix.mulVec_zero",
+    "MATHLIB_THEOREM\tMatrix.mulVec_zero",
+    "TYPE_USE\tIsing2D.other\tMatrix.mulVec_zero\tMatrix.Real",
+  ].join("\n") + "\n");
+  const realZeroColumn = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (realZeroColumn.status !== 1 || !realZeroColumn.stdout.includes("UNREVIEWED_USE\tMatrix.mulVec_zero") ||
+      realZeroColumn.stdout.includes("BYPASS\t")) {
+    throw new Error(`実行列の零列を複素行列の主張で許した: ${realZeroColumn.stdout} ${realZeroColumn.stderr}`);
+  }
+  writeFileSync(deps, [
+    "CONCRETE\tIsing2D.other",
+    "EXTERNAL\tIsing2D.other\tMatrix.mulVec_zero",
+    "MATHLIB_THEOREM\tMatrix.mulVec_zero",
+    "TYPE_USE\tIsing2D.other\tMatrix.mulVec_zero\tMatrix.Complex",
+  ].join("\n") + "\n");
+  const complexZeroColumn = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (complexZeroColumn.status !== 1 || !complexZeroColumn.stdout.includes("BYPASS\tother_claim\tMatrix.mulVec_zero")) {
+    throw new Error(`複素行列の零列への作用を検出しなかった: ${complexZeroColumn.stdout} ${complexZeroColumn.stderr}`);
+  }
   writeFileSync(pairs, "mat_mult_associative\tMatrix.mul_assoc\n");
   writeFileSync(reviewed,
     "Matrix.det_fin_two\tPREMISE\ttrigonometric_premise\t2 次複素行列の行列式の定義\tMatrix.Fin2.Complex\n");

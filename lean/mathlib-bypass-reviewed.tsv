@@ -11,6 +11,8 @@ Complex.normSq_mk	PREMISE	def_complex_absolute_value	mathlib の normSq を成�
 Complex.normSq_apply	PREMISE	def_complex_absolute_value	mathlib の補助量 normSq の値を実部・虚部の積の和として開く定義上の式であり、本文の絶対値の平方和の成分表示へ移す前提である。
 Real.cos_eq_one_iff	PREMISE	real_cos_sin_and_pi_used_without_proof	具体版は左から右への向きだけを使い、本文が無証明で持ち込む cos θ=1 なら θ は 2π の整数倍という性質に一致する。
 Real.sin_eq_zero_iff	PREMISE	real_cos_sin_and_pi_used_without_proof	具体版は左から右への向きだけを使い、本文が無証明で持ち込む sin θ=0 なら θ は π の整数倍という性質に一致する。
+Real.sqrt_nonneg	PREMISE	definition_of_sqrt_r_positive	本文は非負実数の平方根を非負の値を取るものとして定める。mathlib の平方根がこの値域を満たすことを読む式である。
+Real.sq_sqrt	PREMISE	definition_of_sqrt_r_positive	本文が定める非負実数の平方根の条件 y²=x を、mathlib の平方根について読む式である。
 Real.cos_neg	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む余弦の偶性 cos(-θ)=cos θ。
 Real.sin_neg	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む正弦の奇性 sin(-θ)=-sin θ。
 Real.cos_le_one	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む余弦の上界 cos θ≤1。
