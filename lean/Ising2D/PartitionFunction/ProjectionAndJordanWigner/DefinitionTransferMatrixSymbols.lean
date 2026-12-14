@@ -73,6 +73,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 
 namespace Ising2D
 
@@ -303,7 +304,8 @@ theorem pauliY_mul_pauliZ : pauliY * pauliZ = Complex.I • pauliX := by
     -- `multiply_by_minus_one`（`z → -i`）を右辺から左辺へ
     _ = !![0, -(-Complex.I); Complex.I * 1, Complex.I * 0] := by rw [neg_one_mul]
     -- `double_negation_in_cc`（`z → i`）
-    _ = !![0, Complex.I; Complex.I * 1, Complex.I * 0] := by rw [neg_neg]
+    _ = !![0, Complex.I; Complex.I * 1, Complex.I * 0] := by
+      rw [complex_double_negation Complex.I]
     -- `complex_zero_times_is_zero`（`z → i`）を右辺から左辺へ
     _ = !![0 * Complex.I, Complex.I; Complex.I * 1, Complex.I * 0] := by rw [complex_zero_times_is_zero]
     -- 積の可換律
