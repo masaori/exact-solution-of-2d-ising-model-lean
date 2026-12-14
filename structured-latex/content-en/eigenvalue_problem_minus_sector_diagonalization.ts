@@ -1042,7 +1042,7 @@ P^{(-)} f
 &= \tfrac12\left(I_{kl} + I_{kl}\right)
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity and commutativity of addition, and}\ \varepsilon_{kl} - \varepsilon_{kl} = 0)\\
 &= \tfrac12\left(2I_{kl}\right)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: distributivity, and}\ 1 + 1 = 2)\\
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: distributivity, and}\ \blkref{one_plus_one_is_two_in_cc})\\
 &= \left(\tfrac12\cdot 2\right)I_{kl}
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{: associativity of multiplication})\\
 &= I_{kl}

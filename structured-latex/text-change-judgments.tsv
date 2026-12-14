@@ -95,7 +95,7 @@ epsilon_commutes_with_H1_minus	追加	a4876e1ecad511ee	指示	Kaufman・SML の�
 V1_restriction_to_odd_eigenspace	追加	e24accbd6e6f43b9	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
 def_epsilon_minus_projector	追加	042b71363f07e06c	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
 epsilon_minus_projector_properties	追加	5141e9e1f2bcd5c2	指示・記号	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。 im を定義のブロック def_matrix_image から得る形にした（2026-12-13）。
-epsilon_projectors_sum_to_identity	追加	faefb363d67a574a	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
+epsilon_projectors_sum_to_identity	追加	6929af94d8f16ca9	指示・欠け	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。 2026-12-14: 射影の和の成分計算で使う複素数の 1+1=2 の根拠を明示した。
 epsilon_minus_projector_commutes_with_epsilon_commuting_matrix	追加	6226b2ad3fdf8de1	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
 def_V1_minus_square_root	追加	45ffc3b26e362a89	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。
 def_V_minus	追加	46a930084980b3c8	指示	Kaufman・SML の段の章として足した（2026-12-05 の代表の指示「V(-)の対角化および転送行列の全固有をもとめ、KaufmanとSchultz–Mattis–Liebの方法と我々の論文が対応するようにする」）。

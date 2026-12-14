@@ -1028,7 +1028,7 @@ P^{(-)} f
 &= \tfrac12\left(I_{kl} + I_{kl}\right)
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の結合律・可換律と}\ \varepsilon_{kl} - \varepsilon_{kl} = 0)\\
 &= \tfrac12\left(2I_{kl}\right)
-&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の分配律と}\ 1 + 1 = 2)\\
+&&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の分配律と}\ \blkref{one_plus_one_is_two_in_cc})\\
 &= \left(\tfrac12\cdot 2\right)I_{kl}
 &&(\because\ \blkref{complex_numbers_form_a_field}\ \text{の積の結合律})\\
 &= I_{kl}

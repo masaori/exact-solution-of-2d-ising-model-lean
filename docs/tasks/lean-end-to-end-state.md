@@ -436,6 +436,8 @@
 
 2026-12-14: 負セクターの反交換関係と射影の可換性、整数 Fourier 成分への転送作用を本文の有限和・行列計算に合わせ、一対一の台帳から 11 行を削除した。反交換関係の本文には、実際に使う整数包含の和と差の根拠を明示した。
 
+2026-12-14: 負セクター射影の非零固定列、非臨界点の選択則、射影による冪のトレース分解、射影の和を本文の証明経路へ合わせ、一対一の台帳から 10 行を削除した。ε 固有値の残りは、像の次元から生成元を取る上流の補題の内部依存に関わる。
+
 2026-12-14: 奇固有空間への制限、負セクターの転送作用の二重和と零項、冪等行列の非零固定列、零モードを通る係数分解を本文の証明経路へ合わせ、一対一の台帳から 12 行を削除した。転送作用の残る 3 行は二行二列の逆元と単位行列の作用に関わる。
 
 2026-12-14: 零モードの逆元の一意性、負セクターの同時固有空間と固有値のトレースを本文の証明経路に合わせ、一対一の台帳から 11 行を削除した。
@@ -1328,12 +1330,10 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | (−) セクターの対角化の章のさらに残るファイルの一対一 | 未着手 | 各ファイルの引用先の具体版 | `EigenvalueProblem/MinusSectorDiagonalization`。上の個別行を除く残りを、着手前にファイル単位へ分ける |
 | 一対一 | 負セクターの第1転送行列の Pauli 表示を本文に合わせる | 未着手 | 本文のクロネッカー積の規則と `siteProd_mul` の対応 | `MinusSectorSelectionRule/ClaimH1MinusInSigmaZForm.lean`。上流の対応欄に行列積の定理を登録した後に確かめる |
 | 一対一 | 複素数の 1 と −1 の不一致を本文に合わせる | 未着手 | なし | `MinusSectorSelectionRule/ClaimComplexOneNeNegativeComplexOne.lean`。残る 1 行 |
-| 一対一 | 負セクター射影の非零固定列を本文に合わせる | 未着手 | 冪等行列の非零固定列 | `MinusSectorSelectionRule/ClaimHatQHasNonzeroFixedColumn.lean`。残る 6 行 |
-| 一対一 | 負セクター射影の ε 固有値を本文に合わせる | 未着手 | 負セクター射影の非零固定列 | `MinusSectorSelectionRule/ClaimEpsilonEigenvalueOnHatQ.lean`。残る 4 行 |
-| 一対一 | 非臨界点の選択則を本文に合わせる | 未着手 | 零モードを通る係数分解 | `MinusSectorSelectionRule/TheoremSelectionRuleOfVMinusOffCriticalPoint.lean`。残る 1 行 |
+| 一対一 | 負セクター射影の ε 固有値を本文に合わせる | 進行中（4 行が残る） | 像の次元から生成元を取る上流の補題の本文での位置づけ | `MinusSectorSelectionRule/ClaimEpsilonEigenvalueOnHatQ.lean`。残る行は上流の `matDim_spec` と `subspace_has_basis` の内部依存 |
 | 一対一 | 整数運動量のガンマ係数の下界を本文に合わせる | 未着手 | 三角関数と円周率の具体版（該当する 1 行だけ） | `MinusSectorSelectionRule/ClaimGammaThetaIntegerMomentumExceedsAbsZeroModeEnergy.lean`。残る 8 行 |
 | 一対一 | 全固有値の ε 射影を本文に合わせる | 未着手 | 負セクター射影の ε 固有値 | `FullSpectrumOfTransferMatrix/ClaimEpsilonProjectorsOnEigenmatrix.lean`。残る 5 行 |
-| 一対一 | トレース公式の残る引用を本文に合わせる | 未着手 | 非臨界点の選択則 | `FullSpectrumOfTransferMatrix/TraceFormula.lean`。残る 1 行 |
+| 一対一 | 熱力学極限と臨界点の章の一対一（約 160 行） | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `ThermodynamicLimit/`・`CriticalPoint/`。12/13 に書き直した臨界点の章の段（`specific_heat_log_divergence` の Step 4・7 など）と、三つの注記が明示した実数解析の事実の具体版をここで合わせる |
 | 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 未着手 | なし | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない。表は本文のラベルと mathlib の補題の名前の組で持つ。検査は `lean/scripts/` に足し、ゴール台帳の検査の表に載せる |
 
 

@@ -73,15 +73,15 @@ theorem sinh_zeroModeEnergy_half_ne_zero (P : IsingParam) (h0 : zeroModeEnergy P
 /-- 準備の `A := 2exp(−K_2)cosh K_1 > 0`（`real_exp_positive`、`cosh_sinh_basic_properties` (1)（`x → K_1`）、
 `real_zero_less_than_two` と、ℝ で正の数どうしの積は正（`set_and_algebra_notation`））。 -/
 theorem traceBaseCosh_pos (P : IsingParam) : 0 < 2 * Real.exp (-P.K2) * Real.cosh P.K1 :=
-  real_product_of_positives_is_positive _ _
-    (real_product_of_positives_is_positive _ _ real_zero_less_than_two (real_exp_positive (-P.K2)))
+  mul_pos
+    (mul_pos real_zero_less_than_two (real_exp_positive (-P.K2)))
     (cosh_sinh_basic_properties_1 P.K1).2.2.1
 
 /-- 準備の `B := 2exp(K_2)sinh K_1 > 0`（`real_exp_positive`、`cosh_sinh_basic_properties` (3)（`x → K_1`）に `K_1 > 0` を当てる、
 `real_zero_less_than_two` と、ℝ で正の数どうしの積は正（`set_and_algebra_notation`））。 -/
 theorem traceBaseSinh_pos (P : IsingParam) : 0 < 2 * Real.exp P.K2 * Real.sinh P.K1 :=
-  real_product_of_positives_is_positive _ _
-    (real_product_of_positives_is_positive _ _ real_zero_less_than_two (real_exp_positive P.K2))
+  mul_pos
+    (mul_pos real_zero_less_than_two (real_exp_positive P.K2))
     (cosh_sinh_basic_properties_3 P.K1_pos).2
 
 /-- 準備の `q := 4cosh K_2 exp(−K_2^*) S > 0`（`4 = 2·2 > 0`、`cosh K_2 > 0` は `cosh_sinh_basic_properties` (1)、
@@ -89,11 +89,11 @@ theorem traceBaseSinh_pos (P : IsingParam) : 0 < 2 * Real.exp P.K2 * Real.sinh P
 theorem traceDifferenceFactor_pos (P : IsingParam) {S : ℝ} (hS : 0 < S) :
     0 < 4 * Real.cosh P.K2 * Real.exp (-P.K2star) * S :=
   have h4 : (0 : ℝ) < 4 :=
-    calc (0 : ℝ) < 2 * 2 := real_product_of_positives_is_positive _ _ real_zero_less_than_two real_zero_less_than_two
+    calc (0 : ℝ) < 2 * 2 := mul_pos real_zero_less_than_two real_zero_less_than_two
       _ = 4 := by norm_num                              -- `4 = 2·2`
-  real_product_of_positives_is_positive _ _
-    (real_product_of_positives_is_positive _ _
-      (real_product_of_positives_is_positive _ _ h4 (cosh_sinh_basic_properties_1 P.K2).2.2.1)
+  mul_pos
+    (mul_pos
+      (mul_pos h4 (cosh_sinh_basic_properties_1 P.K2).2.2.1)
       (real_exp_positive (-P.K2star)))
     hS
 
@@ -207,7 +207,7 @@ theorem eta_univ_eq_one_of_zeroModeEnergy_ne_zero {r : ℕ} (F : HatFermiSetup (
   · -- `ĥ = −1` と仮定すると `q < 0` となって `q > 0` に反する
     exfalso
     have h2k : 2 * F.hatTraceFactorNonzero > 0 :=
-      real_product_of_positives_is_positive _ _ real_zero_less_than_two hk
+      mul_pos real_zero_less_than_two hk
                                                         -- 2 本目の鎖: `0 < 2`（`real_zero_less_than_two`）と `ϰ̂° > 0` に、
                                                         -- ℝ で正の数どうしの積は正（`set_and_algebra_notation`）を当てる
     have hneg : 4 * Real.cosh F.P.K2 * Real.exp (-F.P.K2star) * S < 0 :=

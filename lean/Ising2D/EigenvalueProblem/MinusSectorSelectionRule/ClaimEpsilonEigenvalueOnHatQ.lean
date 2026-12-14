@@ -121,7 +121,7 @@ theorem exists_Qproj_spanning_vector (T : Finset (HatIdx M)) :
   let U : Set (Matrix (Conf M) (Fin 1) ℂ) :=
     {y | ∃ x : Matrix (Conf M) (Fin 1) ℂ, y = F.Qproj T * x}
   have hU : IsSubspaceMat U := image_of_matrix_is_subspace (F.Qproj T)
-  have hdim : matDim U hU = 1 := F.finrank_range_Qproj T
+  have hdim : matDim U hU = 1 := (F.hat_joint_eigenspace_decomposition.2.2.2 T).2
                                                         -- `hat_joint_eigenspace_decomposition` (4)
   have hspec := matDim_spec U hU
   rw [hdim] at hspec
