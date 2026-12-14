@@ -450,32 +450,19 @@ theorem sqrt_two_s2_mul_sinh_Kstar {K2 : ℝ} (h : 0 < K2) :
 
 /-! ## 2×2 の転送行列 -/
 
-/-- 原文の `A_{ij} = exp(K_2 ς_i ς_j)`（`ς_1 = +1, ς_2 = -1`）。 -/
-noncomputable def twoByTwo (K2 : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  Matrix.of fun i j => Complex.exp (K2 * sgnC i * sgnC j)
+/-- 原文の `A_{ij} = (exp(K_2 ς_i ς_j))_ℂ`（`ς_1 = +1, ς_2 = -1`）。 -/
+noncomputable def twoByTwo (K2 : ℝ) (_hK2 : 0 < K2) : Matrix (Fin 2) (Fin 2) ℂ :=
+  Matrix.of fun i j => ((Real.exp (K2 * (sgn i * sgn j)) : ℝ) : ℂ)
 
-/-- 人手 `two_by_two_transfer_identity` の略記の取り決めでの `A` の成分 `A_{ij} = (exp(K_2(ς_iς_j)))_ℂ`
-（複素行列の成分に書いた実数 `a` は `a_ℂ`）。Lean の `twoByTwo` は成分を `exp((K_2)_ℂ ς_i ς_j)`（`ς` は `sgnC`）と書くので、
-その読み替え: `complex_exp_of_real_argument`（本文のこのブロックはこの主張を引かず、読み替えは本文の行ではないので、具体版 `complex_exp_of_real_argument` ではなく mathlib の `Complex.ofReal_exp` で受ける）と `real_inclusion_preserves_product`
-（`real_inclusion_mul` を 2 回）。積の並べ方 `((K_2)_ℂ ς_i)ς_j = (K_2)_ℂ(ς_iς_j)` は ℂ の積の結合律。 -/
-theorem twoByTwo_apply_eq_real_inclusion (K2 : ℝ) (i j : Fin 2) :
-    twoByTwo (K2 : ℂ) i j = ((Real.exp (K2 * (sgn i * sgn j)) : ℝ) : ℂ) :=
-  calc twoByTwo (K2 : ℂ) i j
-      = Complex.exp ((K2 : ℂ) * ((sgn i : ℝ) : ℂ) * ((sgn j : ℝ) : ℂ)) := rfl -- `A` の成分（`ς` は `sgnC`）
-    _ = Complex.exp ((K2 : ℂ) * (((sgn i : ℝ) : ℂ) * ((sgn j : ℝ) : ℂ))) := by
-        rw [mul_assoc]                                                      -- ℂ の積の結合律
-    _ = Complex.exp ((K2 : ℂ) * ((sgn i * sgn j : ℝ) : ℂ)) := by
-        rw [real_inclusion_mul]                                             -- `real_inclusion_preserves_product`
-    _ = Complex.exp (((K2 * (sgn i * sgn j) : ℝ) : ℂ)) := by
-        rw [real_inclusion_mul]                                             -- `real_inclusion_preserves_product`
-    _ = ((Real.exp (K2 * (sgn i * sgn j)) : ℝ) : ℂ) :=
-        (Complex.ofReal_exp _).symm                                         -- `complex_exp_of_real_argument`
+/-- 人手 `def_two_by_two_transfer_matrix` の略記を開いた成分の式。 -/
+theorem twoByTwo_apply_eq_real_inclusion (K2 : ℝ) (hK2 : 0 < K2) (i j : Fin 2) :
+    twoByTwo K2 hK2 i j = ((Real.exp (K2 * (sgn i * sgn j)) : ℝ) : ℂ) := rfl
 
 /-- 人手の中間目標「結論」の 1 行目: `A = !![(exp K_2)_ℂ, (exp(-K_2))_ℂ; (exp(-K_2))_ℂ, (exp K_2)_ℂ]`
 （`A` の定義と主張の記法の約束）。成分の読み方は `twoByTwo_apply_eq_real_inclusion`、`ς_1ς_1 = ς_2ς_2 = 1`・
 `ς_1ς_2 = ς_2ς_1 = -1` は実数の積。 -/
-theorem twoByTwo_eq_real_inclusion (K2 : ℝ) :
-    twoByTwo (K2 : ℂ)
+theorem twoByTwo_eq_real_inclusion (K2 : ℝ) (hK2 : 0 < K2) :
+    twoByTwo K2 hK2
       = !![((Real.exp K2 : ℝ) : ℂ), ((Real.exp (-K2) : ℝ) : ℂ);
            ((Real.exp (-K2) : ℝ) : ℂ), ((Real.exp K2 : ℝ) : ℂ)] := by
   ext i j
@@ -510,12 +497,12 @@ theorem sqrt_two_s2_smul_exp_Kstar_pauliX (K2 : ℝ) :
 
 /-- **原文 `two_by_two_transfer_identity`。** 人手の中間目標「結論」の 3 行の鎖と 1 対 1 である。 -/
 theorem two_by_two_transfer_identity {K2 : ℝ} (h : 0 < K2) :
-    twoByTwo (K2 : ℂ)
+    twoByTwo K2 h
       = ((Real.sqrt (2 * Real.sinh (2 * K2)) : ℝ) : ℂ) • exp (((Kstar K2 : ℝ) : ℂ) • pauliX) :=
-  calc twoByTwo (K2 : ℂ)
+  calc twoByTwo K2 h
       = !![((Real.exp K2 : ℝ) : ℂ), ((Real.exp (-K2) : ℝ) : ℂ);
            ((Real.exp (-K2) : ℝ) : ℂ), ((Real.exp K2 : ℝ) : ℂ)] :=
-        twoByTwo_eq_real_inclusion K2                 -- `A` の定義と主張の記法の約束
+        twoByTwo_eq_real_inclusion K2 h               -- `A` の定義と主張の記法の約束
     _ = !![((Real.sqrt (2 * Real.sinh (2 * K2)) * Real.cosh (Kstar K2) : ℝ) : ℂ),
            ((Real.sqrt (2 * Real.sinh (2 * K2)) * Real.sinh (Kstar K2) : ℝ) : ℂ);
            ((Real.sqrt (2 * Real.sinh (2 * K2)) * Real.sinh (Kstar K2) : ℝ) : ℂ),

@@ -2514,6 +2514,7 @@ K_2^*\in\mathbb{R}\ \land\ K_2^*>0
     kind: "definition",
     title: { tex: String.raw`2\times 2 \text{ の転送行列 } A` },
     labels: ["def_two_by_two_transfer_matrix"],
+    lean: ["Ising2D.twoByTwo"],
     statement: [
       paragraph([
         math(String.raw`K_2 \in \mathbb{R}_{>0}`),

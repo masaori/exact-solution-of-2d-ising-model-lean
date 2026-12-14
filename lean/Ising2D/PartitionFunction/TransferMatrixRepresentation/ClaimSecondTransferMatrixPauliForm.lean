@@ -112,9 +112,9 @@ noncomputable def V2PauliForm (M : ℕ) (s2 : ℝ) (K2star : ℂ) : TensorPow M 
 `real_exp_finset_sum_of_exp_product`。5 行目の `A` の成分は、`two_by_two_transfer_identity` の略記の取り決めで
 `A_{ij} = (exp(K_2(ς_iς_j)))_ℂ` と読む `twoByTwo_apply_eq_real_inclusion` と、`ς_{i_m} = μ(m)`（`sgn_configBasisIso`）。
 7 行目（`config_numbering_equals_kronecker_numbering`、`ν(ι(μ))` と `ord(μ)` の読み替え）は、Lean では行列の添字が `ι(μ)` そのものなので段は無い。 -/
-theorem V2_apply_configBasisIso_eq_siteProd (K2 : ℝ) (μ μ' : SpinConf M) :
+theorem V2_apply_configBasisIso_eq_siteProd (K2 : ℝ) (hK2 : 0 < K2) (μ μ' : SpinConf M) :
     V2 M K2 (configBasisIso M μ) (configBasisIso M μ')
-      = siteProd M (fun _ => twoByTwo (K2 : ℂ)) (configBasisIso M μ) (configBasisIso M μ') :=
+      = siteProd M (fun _ => twoByTwo K2 hK2) (configBasisIso M μ) (configBasisIso M μ') :=
   calc V2 M K2 (configBasisIso M μ) (configBasisIso M μ')
       = ((Real.exp (K2 * ∑ m : Fin M, (μ m : ℝ) * (μ' m : ℝ)) : ℝ) : ℂ) :=
         V2_apply_configBasisIso K2 μ μ'                                     -- `def_transfer_matrix`
@@ -124,22 +124,22 @@ theorem V2_apply_configBasisIso_eq_siteProd (K2 : ℝ) (μ μ' : SpinConf M) :
         rw [real_exp_finset_sum_of_exp_product]                             -- `theorem_exp_product` を有限和へ繰り返し適用
     _ = ∏ m : Fin M, ((Real.exp (K2 * ((μ m : ℝ) * (μ' m : ℝ))) : ℝ) : ℂ) :=
         (real_inclusion_preserves_finite_product_or_empty M _).symm         -- `real_inclusion_preserves_finite_product`
-    _ = ∏ m : Fin M, twoByTwo (K2 : ℂ) (configBasisIso M μ m) (configBasisIso M μ' m) :=
+    _ = ∏ m : Fin M, twoByTwo K2 hK2 (configBasisIso M μ m) (configBasisIso M μ' m) :=
         Finset.prod_congr rfl fun m _ => by
           rw [twoByTwo_apply_eq_real_inclusion, sgn_configBasisIso, sgn_configBasisIso]
                                                                             -- `A` の成分と `ς_{i_m} = μ(m)`, `ς_{j_m} = μ'(m)` を全因子へ
-    _ = siteProd M (fun _ => twoByTwo (K2 : ℂ)) (configBasisIso M μ) (configBasisIso M μ') :=
+    _ = siteProd M (fun _ => twoByTwo K2 hK2) (configBasisIso M μ) (configBasisIso M μ') :=
         (siteProd_apply _ _ _ _).symm                                       -- `def_kronecker` (2) のクロネッカー積の成分
 
 /-- **中間目標**: 成分定義の `V_2` は `A` のクロネッカー冪 `A ⊠ ⋯ ⊠ A`（`M_col` 個）。 -/
-theorem V2_eq_siteProd_twoByTwo (K2 : ℝ) :
-    V2 M K2 = siteProd M (fun _ => twoByTwo (K2 : ℂ)) := by
+theorem V2_eq_siteProd_twoByTwo (K2 : ℝ) (hK2 : 0 < K2) :
+    V2 M K2 = siteProd M (fun _ => twoByTwo K2 hK2) := by
   ext I J
   -- `row_configuration_numbering_bijective` の全射性より、すべての行・列番号の組は `(ι(μ), ι(μ'))` の形に書ける
   -- （添字の番号を `ord(μ)` と書き、`config_numbering_equals_kronecker_numbering` で `ν(ι(μ))` と読む）
   obtain ⟨μ, rfl⟩ := configBasisIso_surjective_via_numbering I
   obtain ⟨μ', rfl⟩ := configBasisIso_surjective_via_numbering J
-  exact V2_apply_configBasisIso_eq_siteProd K2 μ μ'
+  exact V2_apply_configBasisIso_eq_siteProd K2 hK2 μ μ'
 
 /-! ## 中間目標「1 因子の `exp` をサイト演算子の `exp` にする」 -/
 
@@ -306,14 +306,14 @@ theorem siteProd_smul_const (c : ℂ) (B : Matrix (Fin 2) (Fin 2) ℂ) :
 theorem second_transfer_matrix_pauli_form_prefactor {K2 : ℝ} (h : 0 < K2) :
     V2 M K2 = ((secondTransferPrefactor M K2 : ℝ) : ℂ) •
       exp (((Kstar K2 : ℝ) : ℂ) • ∑ m : Fin M, sigmaX m) := by
-  have hA : (fun _ : Fin M => twoByTwo (K2 : ℂ))
+  have hA : (fun _ : Fin M => twoByTwo K2 h)
       = fun _ : Fin M => ((Real.sqrt (2 * Real.sinh (2 * K2)) : ℝ) : ℂ) •
           exp (((Kstar K2 : ℝ) : ℂ) • pauliX) := by
     funext _
     exact two_by_two_transfer_identity h
   calc V2 M K2
       -- `V_2` を `A` のクロネッカー冪で書いた式
-      = siteProd M (fun _ => twoByTwo (K2 : ℂ)) := V2_eq_siteProd_twoByTwo K2
+      = siteProd M (fun _ => twoByTwo K2 h) := V2_eq_siteProd_twoByTwo K2 h
       -- `two_by_two_transfer_identity` を全因子へ同時適用
     _ = siteProd M (fun _ => ((Real.sqrt (2 * Real.sinh (2 * K2)) : ℝ) : ℂ) •
           exp (((Kstar K2 : ℝ) : ℂ) • pauliX)) := by rw [hA]
