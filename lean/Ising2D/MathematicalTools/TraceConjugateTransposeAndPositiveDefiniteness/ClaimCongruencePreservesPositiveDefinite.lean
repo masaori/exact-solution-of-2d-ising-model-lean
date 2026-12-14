@@ -39,6 +39,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifferenceStarForm
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTraceOfPositiveDefiniteIsPositive
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimStarPreservesNormAndLimits
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
 
 namespace Ising2D
 
@@ -106,7 +107,10 @@ theorem mulVec_zero_apply {n : ℕ} (B' : Matrix (Fin n) (Fin n) ℂ) (k : Fin n
       = ∑ j, B' k j * (0 : Fin n → ℂ) j := mulVec_apply_sum B' 0 k              -- `mat_mult`
     _ = ∑ j, B' k j * (0 : ℂ) := by simp only [vec_zero_apply]                   -- `def_zero_matrix` を各項へ
     _ = ∑ _j : Fin n, (0 : ℂ) := by simp only [complex_times_zero_is_zero]       -- `complex_times_zero_is_zero` を各項へ
-    _ = 0 := Finset.sum_const_zero                                                -- `finite_sum_of_complex_zeros`
+    _ = 0 := by                                                                 -- `finite_sum_of_complex_zeros`
+      cases n with
+      | zero => simp
+      | succ m => exact finite_sum_of_complex_zeros m
     _ = (0 : Fin n → ℂ) k := (vec_zero_apply k).symm                              -- `def_zero_matrix`
 
 /-- 人手の準備の `B'0 = 0`（全ての成分が等しい）。 -/

@@ -18,8 +18,8 @@
   添字 `{1,…,n}` の行列の正定値は、`trace_of_positive_definite_is_positive` と同じく主張の中に条件を書き下す。
 - 人手の `n ∈ ℤ_{≥1}` は仮定 `1 ≤ n` で受け取る。使うのは `real_inclusion_preserves_finite_sum` の具体版
   `real_inclusion_of_finite_sum_fintype` が添字の集合が空でないことを要るところだけである。
-- 人手の `|x_k|` は Lean の `‖x k‖`（`def_abs_arg`。`DefinitionComplexAbsoluteValue.lean`）。`abs_basic_properties` (3)
-  （`|z| = 0 ⟺ z = 0_ℂ`）は具体版の宣言が無く、mathlib の `norm_ne_zero_iff` で受ける。
+- 人手の `|x_k|` は Lean の `‖x k‖`（`def_abs_arg`。`DefinitionComplexAbsoluteValue.lean`）。`abs_basic_properties` の
+  `|z| = 0 ⟺ z = 0_ℂ` は具体版 `abs_basic_properties_eq_zero_iff` を引く。
 - 人手の「`k ≠ k_0` の項は実数の二乗で `≥ 0`」は本文にブロックの参照が無く、mathlib の `Finset.single_le_sum` と `sq_nonneg` で受ける。
   「非零の実数の二乗は正」は `pow_pos`（`|x_{k_0}| ≥ 0` と `|x_{k_0}| ≠ 0` から `|x_{k_0}| > 0`）で受ける。
 - `Mat(2^M, ℂ)` の場合（`TensorPow M`）は `identity_matrix_is_positive_definite_tensorPow` で、`congruence_preserves_positive_definite_tensorPow`
@@ -35,6 +35,7 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateTimesSelf
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
 
 namespace Ising2D
 
@@ -78,7 +79,9 @@ theorem identity_matrix_is_positive_definite {n : ℕ} (hn : 1 ≤ n) :
     by_contra h
     exact hx (funext fun k => (not_not.1 fun hk => h ⟨k, hk⟩).trans (vec_zero_apply k).symm)
   -- `abs_basic_properties` (3) より `|x_{k_0}| ≠ 0`。`|x_{k_0}| ∈ ℝ_{≥0}`（`def_abs_arg`）
-  have habs : ‖x k₀‖ ≠ 0 := norm_ne_zero_iff.2 hk₀
+  have habs : ‖x k₀‖ ≠ 0 := by
+    intro h
+    exact hk₀ ((abs_basic_properties_eq_zero_iff (x k₀)).mp h)
   have hpos : ∑ k, ‖x k‖ ^ 2 > 0 :=
     calc ∑ k, ‖x k‖ ^ 2
         ≥ ‖x k₀‖ ^ 2 :=                                                           -- `k ≠ k_0` の項は実数の二乗で `≥ 0`
