@@ -275,8 +275,8 @@ targets=(
   Ising2D.sum_sigmaZ_sigmaZ_eq_jordanWigner
   Ising2D.V1PauliForm_eq_jordanWigner
   Ising2D.V1_in_Z_Y_epsilon
-  Ising2D.V1_restriction_epsilon_anticomm_Z
-  Ising2D.V1_restriction_epsilon_anticomm_Y
+  Ising2D.epsilon_anticomm_Z
+  Ising2D.epsilon_anticomm_Y
   Ising2D.V1_restriction_epsilon_commute_H1JordanWigner
   Ising2D.mulVec_mem_sector_of_commute_epsilon
   Ising2D.Y_mul_Z_next_mulVec_mem_sector

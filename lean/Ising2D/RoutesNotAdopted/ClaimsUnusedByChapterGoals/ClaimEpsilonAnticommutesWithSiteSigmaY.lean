@@ -9,8 +9,8 @@
 
 人手の証明（`global_spin_flip_kronecker_form` と `def_site_pauli_matrices` によるクロネッカー積の表示、
 第 `k` 因子だけが反可換、`tensor_anticommutation_from_single_site`）は、同じ章の `σ^z` の場合
-`Ising2D.epsilon_anticomm_sigmaZ` と同じ形で、補助補題 `Ising2D.epsilon_anticomm_of_single_site`
-（`PartitionFunction/ProjectionAndJordanWigner/ClaimEpsilonCommutes.lean`）を通る。
+`Ising2D.epsilon_anticomm_sigmaZ` と同じ形で、補助補題 `Ising2D.epsilon_anticomm_sum_of_single_site`
+（`PartitionFunction/ProjectionAndJordanWigner/ClaimEpsilonCommutes.lean`）から和が零になることを得る。
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonCommutes
 
@@ -21,8 +21,9 @@ variable {M : ℕ}
 /-- 退避した人手の主張 `epsilon_anticommutes_with_site_sigma_y` の記録: `ε σ^y_k = -σ^y_k ε`。 -/
 theorem epsilon_anticomm_sigmaY (k : Fin M) :
     epsilon M * sigmaY k = -(sigmaY k * epsilon M) := by
+  apply eq_neg_of_add_eq_zero_tensorPow
   rw [sigmaY, siteOp_apply]
-  refine epsilon_anticomm_of_single_site _ k ?_ ?_
+  refine epsilon_anticomm_sum_of_single_site _ k ?_ ?_
   · simp only [Function.update_self]
     exact pauliY_mul_pauliX
   · intro i hi

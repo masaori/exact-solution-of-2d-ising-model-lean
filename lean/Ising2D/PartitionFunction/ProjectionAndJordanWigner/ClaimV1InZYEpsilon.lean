@@ -32,6 +32,10 @@ Jordan--Wigner 表示を突き合わせることだからである。証明が�
 -/
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimFirstTransferMatrixPauliForm
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 
 namespace Ising2D
 
@@ -39,10 +43,11 @@ variable {M : ℕ}
 
 /-- 人手証明 Step 1 の `ε = σ_1^x⋯σ_{M_col}^x = σ^x⊠⋯⊠σ^x`。人手は Step 1 の中で、接頭積 `σ_1^{a_1}⋯σ_r^{a_r}` の
 クロネッカー積の表示を `r` に関する帰納法で示し、それを `ε`（`def_transfer_matrix_symbols`）に当てる。その帰納法を
-`a_1 = ⋯ = a_r = x` で行ったものが `sigmaXPrefixProduct_eq_xString`（`epsilon_eq_siteProd_pauliX_by_induction` の中）である。 -/
+`a_1 = ⋯ = a_r = x` で行ったものを `global_spin_flip_kronecker_form` から読む。 -/
 private theorem epsilon_eq_siteProd_for_jordanWigner :
-    ∀ M : ℕ, epsilon M = siteProd M (fun _ => pauliX) :=
-  fun _ => epsilon_eq_siteProd_pauliX_by_induction
+    ∀ M : ℕ, epsilon M = siteProd M (fun _ => pauliX)
+  | 0 => epsilon_eq_siteProd_pauliX_by_induction
+  | n + 1 => global_spin_flip_kronecker_form n
 
 private theorem siteProd_smul_family_for_jordanWigner (c : Fin M → ℂ)
     (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
@@ -66,18 +71,18 @@ theorem pauliY_mul_pauliX_eq : pauliY * pauliX = (-Complex.I) • pauliZ := by
       fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
     -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
     _ = !![0 + (-Complex.I) * 1, 0 + (-Complex.I) * 0;
-          Complex.I * 0 + 0, Complex.I * 1 + 0] := by simp only [zero_mul]
-    -- `complex_zero_plus_is_original`（`z → (-i)·1, (-i)·0`）を 2 か所へ（共有の Pauli 積の補題なので具体版を当てず `zero_add`）
+          Complex.I * 0 + 0, Complex.I * 1 + 0] := by simp only [complex_zero_times_is_zero]
+    -- `complex_zero_plus_is_original`（`z → (-i)·1, (-i)·0`）を 2 か所へ
     _ = !![(-Complex.I) * 1, (-Complex.I) * 0; Complex.I * 0 + 0, Complex.I * 1 + 0] := by
-      rw [zero_add, zero_add]
+      rw [complex_zero_plus_is_original, complex_zero_plus_is_original]
     -- `0_ℂ` は加法の単位元（`complex_numbers_form_a_field`。右から足す 0 を 2 か所へ）
     _ = !![(-Complex.I) * 1, (-Complex.I) * 0; Complex.I * 0, Complex.I * 1] := by
-      rw [add_zero, add_zero]
+      rw [complex_numbers_form_a_field_add_zero, complex_numbers_form_a_field_add_zero]
     -- `complex_times_zero_is_zero`
-    _ = !![(-Complex.I) * 1, (-Complex.I) * 0; 0, Complex.I * 1] := by rw [mul_zero Complex.I]
+    _ = !![(-Complex.I) * 1, (-Complex.I) * 0; 0, Complex.I * 1] := by rw [complex_times_zero_is_zero Complex.I]
     -- `complex_times_zero_is_zero`（右辺の `(-i)·0` へ）
     _ = !![(-Complex.I) * 1, (-Complex.I) * 0; (-Complex.I) * 0, Complex.I * 1] := by
-      rw [mul_zero (-Complex.I)]
+      rw [complex_times_zero_is_zero (-Complex.I)]
     -- ℂ で `(-1)·(-1) = 1`（`definition_of_cc` の積。Lean では `(-1)·z = -z` と `-(-1) = 1` の 2 補題で閉じる）
     _ = !![(-Complex.I) * 1, (-Complex.I) * 0;
           (-Complex.I) * 0, Complex.I * ((-1) * (-1))] := by
@@ -85,11 +90,11 @@ theorem pauliY_mul_pauliX_eq : pauliY * pauliX = (-Complex.I) • pauliZ := by
     -- 積の結合律（`complex_numbers_form_a_field`）
     _ = !![(-Complex.I) * 1, (-Complex.I) * 0;
           (-Complex.I) * 0, (Complex.I * (-1)) * (-1)] := by
-      rw [mul_assoc Complex.I]
+      rw [complex_numbers_form_a_field_mul_assoc Complex.I]
     -- 積の可換律（`complex_numbers_form_a_field`）
     _ = !![(-Complex.I) * 1, (-Complex.I) * 0;
           (-Complex.I) * 0, ((-1) * Complex.I) * (-1)] := by
-      rw [mul_comm Complex.I (-1)]
+      rw [complex_numbers_form_a_field_mul_comm Complex.I (-1)]
     -- `multiply_by_minus_one`（`-z := (-1)·z`）
     _ = !![(-Complex.I) * 1, (-Complex.I) * 0; (-Complex.I) * 0, (-Complex.I) * (-1)] := by
       rw [neg_one_mul Complex.I]
@@ -113,24 +118,26 @@ theorem pauliX_mul_pauliY_eq : pauliX * pauliY = Complex.I • pauliZ := by
       fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
     -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
     _ = !![0 + 1 * Complex.I, 0 + 1 * 0; 1 * 0 + 0, 1 * (-Complex.I) + 0] := by
-      simp only [zero_mul]
-    -- `complex_zero_plus_is_original`（`z → 1·i, 1·0`）を 2 か所へ（共有の Pauli 積の補題なので具体版を当てず `zero_add`）
+      simp only [complex_zero_times_is_zero]
+    -- `complex_zero_plus_is_original`（`z → 1·i, 1·0`）を 2 か所へ
     _ = !![1 * Complex.I, 1 * 0; 1 * 0 + 0, 1 * (-Complex.I) + 0] := by
-      rw [zero_add, zero_add]
+      rw [complex_zero_plus_is_original, complex_zero_plus_is_original]
     -- `0_ℂ` は加法の単位元（`complex_numbers_form_a_field`。右から足す 0 を 2 か所へ）
-    _ = !![1 * Complex.I, 1 * 0; 1 * 0, 1 * (-Complex.I)] := by rw [add_zero, add_zero]
+    _ = !![1 * Complex.I, 1 * 0; 1 * 0, 1 * (-Complex.I)] := by
+      rw [complex_numbers_form_a_field_add_zero, complex_numbers_form_a_field_add_zero]
     -- `complex_times_zero_is_zero`（2 か所へ同時に適用）
-    _ = !![1 * Complex.I, 0; 0, 1 * (-Complex.I)] := by rw [mul_zero (1 : ℂ)]
+    _ = !![1 * Complex.I, 0; 0, 1 * (-Complex.I)] := by rw [complex_times_zero_is_zero (1 : ℂ)]
     -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
-    _ = !![1 * Complex.I, 0; 0, -Complex.I] := by rw [one_mul (-Complex.I)]
+    _ = !![1 * Complex.I, 0; 0, -Complex.I] := by rw [complex_numbers_form_a_field_one_mul (-Complex.I)]
     -- `multiply_by_minus_one`（`-z := (-1)·z`）
     _ = !![1 * Complex.I, 0; 0, (-1) * Complex.I] := by rw [neg_one_mul Complex.I]
     -- 積の可換律（`complex_numbers_form_a_field`。2 か所へ同時に適用）
     _ = !![Complex.I * 1, 0; 0, Complex.I * (-1)] := by
-      rw [mul_comm Complex.I 1, mul_comm Complex.I (-1)]
+      rw [complex_numbers_form_a_field_mul_comm Complex.I 1,
+        complex_numbers_form_a_field_mul_comm Complex.I (-1)]
     -- `complex_times_zero_is_zero`（右辺の `i·0` へ。2 か所へ同時に適用）
     _ = !![Complex.I * 1, Complex.I * 0; Complex.I * 0, Complex.I * (-1)] := by
-      rw [mul_zero Complex.I]
+      rw [complex_times_zero_is_zero Complex.I]
     -- `def_matrix_scalar_multiple`
     _ = Complex.I • !![1, 0; 0, -1] := by
       ext i j
@@ -281,7 +288,7 @@ theorem sum_sigmaZ_sigmaZ_eq_jordanWigner (hM : 2 ≤ M) :
 theorem V1PauliForm_eq_jordanWigner (hM : 2 ≤ M) (K1 : ℂ) :
     V1PauliForm M K1 = matExp ((Complex.I * K1) • H1JordanWigner M) := by
   rw [V1PauliForm, sum_sigmaZ_sigmaZ_eq_jordanWigner hM, smul_smul]
-  rw [mul_comm K1 Complex.I]
+  rw [complex_numbers_form_a_field_mul_comm K1 Complex.I]
 
 /-- **人手本文 `V1_in_Z_Y_epsilon` の行列等式**:
 

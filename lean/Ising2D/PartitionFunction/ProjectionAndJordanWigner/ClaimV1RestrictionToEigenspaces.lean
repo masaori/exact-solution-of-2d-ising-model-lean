@@ -11,12 +11,10 @@
 ## 人手の Step との対応
 
 * 記号の固定の `V_1 = exp(G)` → `Ising2D.V1_in_Z_Y_epsilon`（`PartitionFunction/ProjectionAndJordanWigner/ClaimV1InZYEpsilon.lean`）。
-* Step 1（`ε` と `Z_m`, `Y_m` の反交換）→ 下の `V1_restriction_epsilon_anticomm_Z` / `V1_restriction_epsilon_anticomm_Y`
-  （`tensor_anticommutation_from_single_site` の具体版 `Ising2D.siteProd_anticomm_of_single_site` を `X = ε`, `Y = Z_m`（`Y_m`）に）。
-  `ε` のクロネッカー積の表示は `V1_in_Z_Y_epsilon` の証明 Step 1 と同じ有限帰納法 `epsilon_eq_siteProd_pauliX_by_induction`、
-  `Z_m`, `Y_m` のクロネッカー積の表示は Lean の `Z`, `Y` の定義そのものである。
-* Step 2（`ε` と `Y_aZ_b`, `εW`, `G`, `G^{(+)}` の可換性）→ `V1_restriction_epsilon_commute_H1JordanWigner` と、
-  `V1fixed_generator_mulVec_mem_sector` の証明の中の `G^{(+)}` の段（`Y_aZ_b` との可換性は `commute_of_two_anticomm`）。
+* Step 1（`ε` と `Z_m`, `Y_m` の反交換）→ 本文の主張 `epsilon_anticommutes_with_jordan_wigner_Z`・
+  `epsilon_anticommutes_with_jordan_wigner_Y` の具体版 `epsilon_anticomm_Z`・`epsilon_anticomm_Y` を引く。
+* Step 2（`ε` と `Y_aZ_b`, `εW`, `G`, `G^{(+)}` の可換性）→ `V1_restriction_epsilon_commute_YZ` の等号鎖、
+  `V1_restriction_epsilon_commute_H1JordanWigner` と `V1fixed_generator_mulVec_mem_sector` の `G^{(+)}` の段。
 * Step 3〜6 → 下の `mulVec_mem_sector_of_commute_epsilon` から `V1_mulVec_eq_V1pm` まで。Step 3 の主張（`W`, `G`, `G^{(+)}` の三つの不変性）は
   `V1_restriction_sector_invariance` にまとめる。
   Step 6 の `exp` への持ち上げは `end_preserves_matrix_exponential`（`Ising2D.end_preserves_matrix_exponential`）を `A = G`, `A = G^{(+)}` に当てる。
@@ -37,6 +35,8 @@ import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndCon
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndAgreesWithMatrixVectorProduct
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndPreservesMatrixExponential
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.EvenEigenvectors
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
 
 namespace Ising2D
 
@@ -46,39 +46,22 @@ variable {M : ℕ}
 
 /-! ## `V_1` の固有空間への制限
 
-以下は人手本文 `V1_restriction_to_eigenspaces` の Step 3--6 を、同じ順序で
+以下は人手本文 `V1_restriction_to_eigenspaces` の Step 2--6 を、同じ順序で
 固有ベクトルへの `\hat{A} = end(A)` の作用として具体化する。冪の一致を射影子の一般定理へ委ねない。 -/
 
-/-- 人手本文 Step 1: `ε Z_m = -Z_m ε`。`tensor_anticommutation_from_single_site` を `X = ε = σ^x⊠⋯⊠σ^x`,
-`Y = Z_m = σ^x⊠⋯⊠σ^x⊠σ^z⊠I⊠⋯⊠I` に当てる。 -/
-theorem V1_restriction_epsilon_anticomm_Z (m : Fin M) : epsilon M * Z m = -(Z m * epsilon M) := by
-  -- 第 `m` 因子の組 `(σ^x, σ^z)`: `pauli_matrix_products` の `σ^zσ^x = -σ^xσ^z` より反可換
-  have hj : jwFamily m pauliZ m * pauliX = -(pauliX * jwFamily m pauliZ m) := by
-    rw [jwFamily_self, pauliZ_mul_pauliX]
-  -- 第 `k` 因子（`k ≠ m`）の組: `k < m` なら `(σ^x, σ^x)`、`k > m` なら `(σ^x, I)` で可換
-  have hcomm : ∀ i, i ≠ m → jwFamily m pauliZ i * pauliX = pauliX * jwFamily m pauliZ i := by
-    intro i hi
-    rcases Nat.lt_or_gt_of_ne (fun hv => hi (Fin.ext hv)) with h | h
-    · rw [jwFamily_of_lt h]                                    -- `σ^xσ^x = σ^xσ^x`
-    · rw [jwFamily_of_gt h, Matrix.one_mul, Matrix.mul_one]    -- `Iσ^x = σ^xI`
-  have h := siteProd_anticomm_of_single_site (fun _ => pauliX) (jwFamily m pauliZ) m hj hcomm
-                                                               -- `tensor_anticommutation_from_single_site`
-  rw [epsilon_eq_siteProd_pauliX_by_induction, Z]              -- `ε`, `Z_m` のクロネッカー積の表示
-  linear_combination (norm := module) h                        -- `[ε, Z_m]_+ = 0` すなわち `εZ_m = -Z_mε`
-
-/-- 人手本文 Step 1: `ε Y_m = -Y_m ε`（第 `m` 因子の組が `(σ^x, σ^y)` で、`pauli_matrix_products` の `σ^yσ^x = -σ^xσ^y`）。 -/
-theorem V1_restriction_epsilon_anticomm_Y (m : Fin M) : epsilon M * Y m = -(Y m * epsilon M) := by
-  have hj : jwFamily m pauliY m * pauliX = -(pauliX * jwFamily m pauliY m) := by
-    rw [jwFamily_self, pauliY_mul_pauliX]
-  have hcomm : ∀ i, i ≠ m → jwFamily m pauliY i * pauliX = pauliX * jwFamily m pauliY i := by
-    intro i hi
-    rcases Nat.lt_or_gt_of_ne (fun hv => hi (Fin.ext hv)) with h | h
-    · rw [jwFamily_of_lt h]                                    -- `σ^xσ^x = σ^xσ^x`
-    · rw [jwFamily_of_gt h, Matrix.one_mul, Matrix.mul_one]    -- `Iσ^x = σ^xI`
-  have h := siteProd_anticomm_of_single_site (fun _ => pauliX) (jwFamily m pauliY) m hj hcomm
-                                                               -- `tensor_anticommutation_from_single_site`
-  rw [epsilon_eq_siteProd_pauliX_by_induction, Y]              -- `ε`, `Y_m` のクロネッカー積の表示
-  linear_combination (norm := module) h
+/-- 人手 Step 2 の `ε(Y_aZ_b) = (Y_aZ_b)ε` の等号鎖。Step 1 の二つの反交換を順に使う。 -/
+theorem V1_restriction_epsilon_commute_YZ (a b : Fin M) :
+    Commute (epsilon M) (Y a * Z b) := by
+  show epsilon M * (Y a * Z b) = (Y a * Z b) * epsilon M
+  calc epsilon M * (Y a * Z b)
+      = (epsilon M * Y a) * Z b := (mat_mult_associative_tensorPow _ _ _).symm
+    _ = (-(Y a * epsilon M)) * Z b := by rw [epsilon_anticomm_Y a]
+    _ = -((Y a * epsilon M) * Z b) := neg_mul_matrix_tensorPow _ _
+    _ = -(Y a * (epsilon M * Z b)) := by rw [mat_mult_associative_tensorPow]
+    _ = -(Y a * (-(Z b * epsilon M))) := by rw [epsilon_anticomm_Z b]
+    _ = -(-(Y a * (Z b * epsilon M))) := by rw [mul_neg_matrix_tensorPow]
+    _ = Y a * (Z b * epsilon M) := neg_neg_tensorPow _
+    _ = (Y a * Z b) * epsilon M := (mat_mult_associative_tensorPow _ _ _).symm
 
 /-- 人手本文 Step 2: `ε` は各 `Y_mZ_{m+1}`、`εW` と可換なので、`G` の括弧の中の `Σ Y_mZ_{m+1} − εW`
 （Lean の `H1JordanWigner`）とも可換。 -/
@@ -87,8 +70,7 @@ theorem V1_restriction_epsilon_commute_H1JordanWigner : Commute (epsilon M) (H1J
   refine Commute.sum_right _ _ _ fun m _ => ?_
   -- `ε(Y_aZ_b) = (Y_aZ_b)ε`（Step 1 を 2 回）
   have hYZ : Commute (epsilon M) (Y m * Z (nextSite m)) :=
-    commute_of_two_anticomm (V1_restriction_epsilon_anticomm_Y m)
-      (V1_restriction_epsilon_anticomm_Z (nextSite m))
+    V1_restriction_epsilon_commute_YZ m (nextSite m)
   split_ifs
   · -- `ε(εW) = ε(Wε) = (εW)ε`
     rw [mul_assoc]
@@ -142,8 +124,7 @@ theorem Y_mul_Z_next_mulVec_mem_sector (m : Fin M) {η : ℂ} {f : Conf M → �
     endMap (epsilon M) (endMap (Y m * Z (nextSite m)) f)
       = η • endMap (Y m * Z (nextSite m)) f := by
   exact mulVec_mem_sector_of_commute_epsilon
-    (commute_of_two_anticomm (V1_restriction_epsilon_anticomm_Y m)
-      (V1_restriction_epsilon_anticomm_Z (nextSite m))) hf
+    (V1_restriction_epsilon_commute_YZ m (nextSite m)) hf
 
 /-- 人手本文 Step 3 の `G`: Jordan--Wigner 生成子は `η`-固有空間を保つ。 -/
 theorem V1JordanWigner_generator_mulVec_mem_sector {K1 η : ℂ} (_hM : 2 ≤ M)
@@ -164,8 +145,7 @@ theorem V1fixed_generator_mulVec_mem_sector {K1 ηsign η : ℂ}
   have hH1 : Commute (epsilon M) (H1 M ηsign) := by
     rw [H1]
     refine Commute.sum_right _ _ _ fun m _ => ?_
-    exact (commute_of_two_anticomm (V1_restriction_epsilon_anticomm_Y m)
-      (V1_restriction_epsilon_anticomm_Z (nextSite m))).smul_right _
+    exact (V1_restriction_epsilon_commute_YZ m (nextSite m)).smul_right _
   exact mulVec_mem_sector_of_commute_epsilon (hH1.smul_right (Complex.I * K1)) hf
 
 /-- 人手本文 Step 3 の主張そのもの: `\hat{W}`, `\hat{G}`, `\hat{G}^{(+)}`（境界符号を一般の `ηsign` にした形）の三つが

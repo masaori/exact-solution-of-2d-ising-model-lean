@@ -2048,17 +2048,21 @@ G^{(+)} &:= i K_1\left(\sum_{m=1}^{M_{\mathrm{col}}-1} Y_m Z_{m+1} - W\right) \ 
         String.raw`\begin{aligned}
 \varepsilon (Y_a Z_b)
 &= (\varepsilon Y_a) Z_b
-&&(\because\ \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})\ \text{: associativity of the product})\\
+&&(\because\ \blkref{mat_mult_associative})\\
 &= (-Y_a\varepsilon)Z_b
 &&(\because\ \text{Step 1: }\ \varepsilon Y_a = -Y_a\varepsilon)\\
 &= -\left(Y_a\varepsilon\right)Z_b
-&&(\because\ \text{commutativity of scalar multiplication with the product})\\
+&&(\because\ \blkref{negation_factors_out_of_left_factor})\\
 &= -Y_a(\varepsilon Z_b)
-&&(\because\ \mathrm{Mat}(2^{M_{\mathrm{col}}},\mathbb{C})\ \text{: associativity of the product})\\
+&&(\because\ \blkref{mat_mult_associative})\\
 &= -Y_a(-Z_b\varepsilon)
 &&(\because\ \text{Step 1: }\ \varepsilon Z_b = -Z_b\varepsilon)\\
+&= -\left(-Y_a(Z_b\varepsilon)\right)
+&&(\because\ \blkref{negation_factors_out_of_right_factor})\\
+&= Y_a(Z_b\varepsilon)
+&&(\because\ \blkref{matrix_double_negation})\\
 &= (Y_a Z_b)\varepsilon
-&&(\because\ \text{commutativity of scalar multiplication with the product, and}\ -(-1)=1)
+&&(\because\ \blkref{mat_mult_associative})
 \end{aligned}`,
       ),
       paragraph([

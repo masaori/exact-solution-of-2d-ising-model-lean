@@ -56,6 +56,9 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixP
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimTensorCommutationFromAllSites
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimCommutingMatrixCommutesWithExp
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithFiniteSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixEqualsNegationIfSumIsZero
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowProductOfAnticommutingMatricesCommutes
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutingWithDifference
 
 namespace Ising2D
 
@@ -73,13 +76,13 @@ theorem epsilon_eq_siteProd : ∀ M : ℕ, epsilon M = siteProd M (fun _ => paul
   | n + 1 => global_spin_flip_kronecker_form n
 
 /-- ただ 1 サイトで反可換なら `ε` と反交換する、の形にした補助補題。 -/
-theorem epsilon_anticomm_of_single_site (y : Fin M → Matrix (Fin 2) (Fin 2) ℂ) (j : Fin M)
+theorem epsilon_anticomm_sum_of_single_site (y : Fin M → Matrix (Fin 2) (Fin 2) ℂ) (j : Fin M)
     (hj : y j * pauliX = -(pauliX * y j))
     (hcomm : ∀ i, i ≠ j → y i * pauliX = pauliX * y i) :
-    epsilon M * siteProd M y = -(siteProd M y * epsilon M) := by
+    epsilon M * siteProd M y + siteProd M y * epsilon M = 0 := by
   have h := siteProd_anticomm_of_single_site (fun _ => pauliX) y j hj hcomm
   rw [epsilon_eq_siteProd]
-  linear_combination (norm := module) h
+  exact h
 
 /-- **人手 `epsilon_commutes_with_site_sigma_x`**: `ε σ^x_k = σ^x_k ε`。
 
@@ -113,12 +116,13 @@ theorem epsilon_commute_sigmaX (k : Fin M) : Commute (epsilon M) (sigmaX k) := b
 /-- 原文 Step 1 の `ε σ^z_k = -σ^z_k ε`。 -/
 theorem epsilon_anticomm_sigmaZ (k : Fin M) :
     epsilon M * sigmaZ k = -(sigmaZ k * epsilon M) := by
+  apply eq_neg_of_add_eq_zero_tensorPow
   rw [sigmaZ, siteOp_apply]
-  refine epsilon_anticomm_of_single_site _ k ?_ ?_
+  refine epsilon_anticomm_sum_of_single_site _ k ?_ ?_
   · simp only [Function.update_self]
     exact pauliZ_mul_pauliX
   · intro i hi
-    simp [Function.update_of_ne hi]
+    rw [Function.update_of_ne hi, Pi.one_apply, identity_matrix_mul, mul_identity_matrix]
 
 /-- 原文 Step 4 の `ε Z_m = -Z_m ε`。 -/
 theorem epsilon_anticomm_Z (m : Fin M) : epsilon M * Z m = -(Z m * epsilon M) := by
@@ -129,7 +133,8 @@ theorem epsilon_anticomm_Z (m : Fin M) : epsilon M * Z m = -(Z m * epsilon M) :=
       _ = siteProd M (jwFamily m pauliZ) :=
           finiteMatrixProduct_jwFactor_kronecker_form m pauliZ       -- (k)・`site_pauli_prefix_product_kronecker_form`・`a_j` の定義
   rw [hZ]
-  refine epsilon_anticomm_of_single_site _ m ?_ ?_
+  apply eq_neg_of_add_eq_zero_tensorPow
+  refine epsilon_anticomm_sum_of_single_site _ m ?_ ?_
   · rw [jwFamily_self, pauliZ_mul_pauliX]
   · -- 人手の添字 `finIndexToZZ M i, finIndexToZZ M m ∈ {1,…,M}`（`def_index_set_from_one_to_n`）を ℤ の順序で比べ、
     -- `i < m` で `σ^x`、`i > m` で `I` の因子（人手の `v_i`）。像が等しければ単射性で `i = m`（`Fin M` の元）となり、仮定 `hi` に反する
@@ -149,7 +154,8 @@ theorem epsilon_anticomm_Y (m : Fin M) : epsilon M * Y m = -(Y m * epsilon M) :=
       _ = siteProd M (jwFamily m pauliY) :=
           finiteMatrixProduct_jwFactor_kronecker_form m pauliY       -- (k)・`site_pauli_prefix_product_kronecker_form`・`a_j` の定義
   rw [hY]
-  refine epsilon_anticomm_of_single_site _ m ?_ ?_
+  apply eq_neg_of_add_eq_zero_tensorPow
+  refine epsilon_anticomm_sum_of_single_site _ m ?_ ?_
   · rw [jwFamily_self, pauliY_mul_pauliX]
   · -- 人手の添字 `finIndexToZZ M i, finIndexToZZ M m ∈ {1,…,M}`（`def_index_set_from_one_to_n`）を ℤ の順序で比べ、
     -- `i < m` で `σ^x`、`i > m` で `I` の因子（人手の `v_i`）。像が等しければ単射性で `i = m`（`Fin M` の元）となり、仮定 `hi` に反する
@@ -164,7 +170,7 @@ theorem epsilon_anticomm_Y (m : Fin M) : epsilon M * Y m = -(Y m * epsilon M) :=
 theorem commute_of_two_anticomm {a b c : TensorPow M}
     (hb : a * b = -(b * a)) (hc : a * c = -(c * a)) : Commute a (b * c) := by
   show a * (b * c) = (b * c) * a
-  rw [← mul_assoc, hb, neg_mul, mul_assoc, hc, mul_neg, neg_neg, mul_assoc]
+  exact mul_comm_of_anticomm_pair_tensorPow a b c hb hc
 
 /-! ## Step 2, 3: `V_1`, `V_2` との可換性 -/
 
@@ -222,10 +228,28 @@ theorem epsilon_commute_V2 {K2 : ℝ} (hK2 : 0 < K2) : Commute (epsilon M) (V2 M
 /-- **人手 Step 4: `ε H_1^{(+)} = H_1^{(+)} ε`**（各項が `Y·Z` の形で、`ε` と `Y_m`, `Z_{m'}` の
 反可換性を一回ずつ使う）。 -/
 theorem epsilon_commute_H1plus : Commute (epsilon M) (H1plus M) := by
-  rw [H1plus]
-  refine Commute.sum_right _ _ _ fun m _ => ?_
-  exact (commute_of_two_anticomm (epsilon_anticomm_Y m)
-    (epsilon_anticomm_Z (nextSite m))).smul_right _
+  cases M with
+  | zero => simp [H1plus]
+  | succ n =>
+    cases n with
+    | zero =>
+      rw [H1plus]
+      refine Commute.sum_right _ _ _ fun m _ => ?_
+      exact (commute_of_two_anticomm (epsilon_anticomm_Y m)
+        (epsilon_anticomm_Z (nextSite m))).smul_right _
+    | succ r =>
+      rw [H1plus_eq_sub r]
+      have hsum : epsilon (r + 2) *
+          (∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m)) =
+          (∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m)) * epsilon (r + 2) :=
+        commuting_with_finite_sum_tensorPow r (epsilon (r + 2)) _ fun m =>
+          mul_comm_of_anticomm_pair_tensorPow _ _ _
+            (epsilon_anticomm_Y (Fin.castSucc m)) (epsilon_anticomm_Z (Fin.succ m))
+      have hboundary : epsilon (r + 2) * (Y (Fin.last (r + 1)) * Z 0) =
+          (Y (Fin.last (r + 1)) * Z 0) * epsilon (r + 2) :=
+        mul_comm_of_anticomm_pair_tensorPow _ _ _
+          (epsilon_anticomm_Y (Fin.last (r + 1))) (epsilon_anticomm_Z 0)
+      exact mul_sub_eq_sub_mul_of_commute_tensorPow _ _ _ hsum hboundary
 
 /-- **人手 Step 4: `ε V_1^{(+)} = V_1^{(+)} ε`**（`V1_plus_exponential_representation` で
 `V_1^{(+)} = exp(iK_1H_1^{(+)})` と書いてから、Step 2 と同じ「可換なら `exp` とも可換」）。 -/

@@ -58,6 +58,7 @@ Pauli 行列の積の 6 式（`pauliX_mul_pauliX`・`pauliY_mul_pauliY`・`pauli
 `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimGlobalSpinFlipJordanWignerRepresentation.lean` に置く（人手の主張は、二つの最終定理の証明が使わないので参照用ノートへ移した）。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.Representation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
@@ -343,27 +344,27 @@ theorem pauliZ_mul_pauliY : pauliZ * pauliY = (-Complex.I) • pauliX := by
       fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
     -- `complex_zero_times_is_zero`（4 か所へ同時に適用）
     _ = !![1 * 0 + 0, 1 * (-Complex.I) + 0; 0 + (-1) * Complex.I, 0 + (-1) * 0] := by
-      simp only [zero_mul]
-    -- `complex_zero_plus_is_original`（`z → (-1)·i, (-1)·0`）を 2 か所へ（共有の Pauli 積の補題なので具体版を当てず `zero_add`）
+      simp only [complex_zero_times_is_zero]
+    -- `complex_zero_plus_is_original`（`z → (-1)·i, (-1)·0`）を 2 か所へ
     _ = !![1 * 0 + 0, 1 * (-Complex.I) + 0; (-1) * Complex.I, (-1) * 0] := by
-      rw [zero_add, zero_add]
+      rw [complex_zero_plus_is_original, complex_zero_plus_is_original]
     -- `0_ℂ` は加法の単位元（`complex_numbers_form_a_field`。右から足す 0 を 2 か所へ）
     _ = !![1 * 0, 1 * (-Complex.I); (-1) * Complex.I, (-1) * 0] := by
-      rw [add_zero, add_zero]
+      rw [complex_numbers_form_a_field_add_zero, complex_numbers_form_a_field_add_zero]
     -- `complex_times_zero_is_zero`（2 か所へ同時に適用）
-    _ = !![0, 1 * (-Complex.I); (-1) * Complex.I, 0] := by simp only [mul_zero]
+    _ = !![0, 1 * (-Complex.I); (-1) * Complex.I, 0] := by simp only [complex_times_zero_is_zero]
     -- `complex_times_zero_is_zero`（右辺の `(-i)·0` へ。2 か所へ同時に適用）
     _ = !![(-Complex.I) * 0, 1 * (-Complex.I); (-1) * Complex.I, (-Complex.I) * 0] := by
-      rw [mul_zero (-Complex.I)]
+      rw [complex_times_zero_is_zero (-Complex.I)]
     -- 積の可換律（`complex_numbers_form_a_field`）
     _ = !![(-Complex.I) * 0, (-Complex.I) * 1; (-1) * Complex.I, (-Complex.I) * 0] := by
-      rw [mul_comm (-Complex.I) 1]
+      rw [complex_numbers_form_a_field_mul_comm (-Complex.I) 1]
     -- `multiply_by_minus_one`（`-z := (-1)·z`）
     _ = !![(-Complex.I) * 0, (-Complex.I) * 1; -Complex.I, (-Complex.I) * 0] := by
       rw [neg_one_mul Complex.I]
     -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
     _ = !![(-Complex.I) * 0, (-Complex.I) * 1; (-Complex.I) * 1, (-Complex.I) * 0] := by
-      rw [mul_one (-Complex.I)]
+      rw [complex_numbers_form_a_field_mul_one (-Complex.I)]
     -- `def_matrix_scalar_multiple`
     _ = (-Complex.I) • !![0, 1; 1, 0] := by
       ext i j
