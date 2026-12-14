@@ -38,6 +38,8 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDoubleNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfMatricesDistributes
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
 
 namespace Ising2D
 
@@ -268,12 +270,52 @@ theorem epsilon_mul_boundaryG_sq (hM : 2 ≤ M) :
 Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので、人手の `mat_mult_associative` を数ベクトルへ使う段は、
 `Conf M` の数ベクトルの版の具体版 `mat_mult_associative_mulVec_tensorPow` を引く。人手の
 `scalar_multiple_factors_out_of_right_factor`・`finite_sum_of_matrices_distributes_in_left_factor`・
-`finite_sum_of_scalar_multiples_of_one_matrix` を数ベクトルへ使う段は、mathlib の `Matrix.mulVec_smul`・
-`Matrix.sum_mulVec`・`Finset.sum_smul` を引く（いずれも数ベクトルの版の具体版は無い。`finite_sum_of_scalar_multiples_of_one_matrix` の
-具体版 `finite_sum_smul_one_matrix` とその系 `finite_sum_smul_one_tensorPow` は行列の和について述べるので、数ベクトルの和には使えない）。
+`finite_sum_of_scalar_multiples_of_one_matrix` を数ベクトルへ使う段は、各数ベクトルを各列が等しい正方行列として読み、
+具体版 `mul_smul_matrix_tensorPow`・`finite_sum_mul_of_matrices_tensorPow`・`finite_sum_smul_one_tensorPow` を引く。
 `scalar_multiple_is_associative` を数ベクトルへ使う段は、`Conf M` の数ベクトルの版の具体版 `scalar_multiple_is_associative_confVec` を引く。
 `real_inclusion_preserves_finite_sum` は具体版の主の宣言 `real_inclusion_of_finite_sum`（`Fin m` の上の和。`m → M - 1`）を引く
 （人手と同じく `M_col ≥ 2` を仮定するので `m = M_col - 1 ≥ 1` である）。`real_inclusion_preserves_product` は具体版 `real_inclusion_mul` を引く。 -/
+
+private def repeatedColumn (v : Conf M → ℂ) : TensorPow M := fun i _ => v i
+
+private theorem mulVec_as_repeatedColumn (A : TensorPow M) (v : Conf M → ℂ) (i j : Conf M) :
+    (A *ᵥ v) i = (A * repeatedColumn v) i j := by
+  simp [Matrix.mulVec, Matrix.mul_apply, repeatedColumn, dotProduct]
+
+private theorem mulVec_smul_from_matrix (A : TensorPow M) (v : Conf M → ℂ) (c : ℂ) :
+    A *ᵥ (c • v) = c • (A *ᵥ v) := by
+  funext i
+  let B := repeatedColumn v
+  calc
+    (A *ᵥ (c • v)) i = (A * repeatedColumn (c • v)) i i :=
+      mulVec_as_repeatedColumn A (c • v) i i
+    _ = (A * (c • B)) i i := by rfl
+    _ = (c • (A * B)) i i := by rw [mul_smul_matrix_tensorPow]
+    _ = (c • (A *ᵥ v)) i := by
+      simpa only [Matrix.smul_apply, Pi.smul_apply, smul_eq_mul] using
+        congrArg (fun z : ℂ => c * z) (mulVec_as_repeatedColumn A v i i).symm
+
+private theorem sum_mulVec_from_matrix (r : ℕ) (X : Fin (r + 1) → TensorPow M)
+    (v : Conf M → ℂ) : (∑ j, X j) *ᵥ v = ∑ j, X j *ᵥ v := by
+  funext i
+  calc
+    ((∑ j, X j) *ᵥ v) i = ((∑ j, X j) * repeatedColumn v) i i :=
+      mulVec_as_repeatedColumn _ v i i
+    _ = (∑ j, X j * repeatedColumn v) i i := by
+      rw [finite_sum_mul_of_matrices_tensorPow]
+    _ = (∑ j, X j *ᵥ v) i := by
+      simp only [Matrix.sum_apply, Finset.sum_apply, ← mulVec_as_repeatedColumn]
+
+private theorem sum_smul_from_matrix (r : ℕ) (c : Fin (r + 1) → ℂ)
+    (v : Conf M → ℂ) : (∑ j, c j • v) = (∑ j, c j) • v := by
+  funext i
+  calc
+    (∑ j, c j • v) i = (∑ j, c j • repeatedColumn v) i i := by
+      simp [Matrix.sum_apply, Matrix.smul_apply, repeatedColumn]
+    _ = ((∑ j, c j) • repeatedColumn v) i i := by
+      rw [finite_sum_smul_one_tensorPow r c (repeatedColumn v)]
+    _ = ((∑ j, c j) • v) i := by
+      simp [Matrix.smul_apply, repeatedColumn]
 
 /-- **人手 `D0_G_diagonal_action` の準備** `(σ^z_mσ^z_{m+1})f_{ι(s)} = ⋯ = (s(m)s(m+1))_ℂ f_{ι(s)}`。
 
@@ -287,7 +329,7 @@ theorem sigmaZ_mul_sigmaZ_mulVec_basisVec_spin (a b : Fin M) (s : SpinConf M) :
     _ = sigmaZ a *ᵥ ((((s b : ℝ)) : ℂ) • basisVec (configBasisIso M s)) := by
         rw [sigmaZ_mulVec_basisVec_spin b s]            -- `sigma_z_diagonal_action`（`μ → s`、`m → b`）
     _ = (((s b : ℝ)) : ℂ) • (sigmaZ a *ᵥ basisVec (configBasisIso M s)) :=
-        Matrix.mulVec_smul _ _ _                        -- `scalar_multiple_factors_out_of_right_factor`
+        mulVec_smul_from_matrix _ _ _                   -- `scalar_multiple_factors_out_of_right_factor`
     _ = (((s b : ℝ)) : ℂ) • ((((s a : ℝ)) : ℂ) • basisVec (configBasisIso M s)) := by
         rw [sigmaZ_mulVec_basisVec_spin a s]            -- `sigma_z_diagonal_action`（`μ → s`、`m → a`）
     _ = ((((s b : ℝ)) : ℂ) * (((s a : ℝ)) : ℂ)) • basisVec (configBasisIso M s) :=
@@ -296,6 +338,7 @@ theorem sigmaZ_mul_sigmaZ_mulVec_basisVec_spin (a b : Fin M) (s : SpinConf M) :
         rw [real_inclusion_mul]                         -- `real_inclusion_preserves_product`
     _ = (((s a : ℝ) * (s b : ℝ) : ℝ) : ℂ) • basisVec (configBasisIso M s) := by
         rw [mul_comm (s b : ℝ)]                         -- ℝ の積の交換律
+
 
 /-- **人手 `D0_G_diagonal_action` の `D_0f_{ι(s)} = (∑_{m=1}^{M_col-1}s(m)s(m+1))_ℂ f_{ι(s)}`** の 5 行。
 
@@ -306,26 +349,28 @@ theorem sigmaZ_mul_sigmaZ_mulVec_basisVec_spin (a b : Fin M) (s : SpinConf M) :
 theorem openChainD0_mulVec_basisVec (_hM : 2 ≤ M) (s : SpinConf M) :
     openChainD0 M *ᵥ basisVec (configBasisIso M s)
       = ((∑ j : Fin (M - 1), (s (Fin.castLE (Nat.sub_le M 1) j) : ℝ)
-            * (s (nextSite (Fin.castLE (Nat.sub_le M 1) j)) : ℝ) : ℝ) : ℂ) • basisVec (configBasisIso M s) :=
-  calc openChainD0 M *ᵥ basisVec (configBasisIso M s)
-      = (∑ j : Fin (M - 1), sigmaZ (Fin.castLE (Nat.sub_le M 1) j)
-          * sigmaZ (nextSite (Fin.castLE (Nat.sub_le M 1) j))) *ᵥ basisVec (configBasisIso M s) := by
-        rw [openChainD0]                                -- `def_D0_open_chain_operator`
-    _ = ∑ j : Fin (M - 1), (sigmaZ (Fin.castLE (Nat.sub_le M 1) j)
-          * sigmaZ (nextSite (Fin.castLE (Nat.sub_le M 1) j))) *ᵥ basisVec (configBasisIso M s) :=
-        Matrix.sum_mulVec _ _ _                         -- `finite_sum_of_matrices_distributes_in_left_factor`（`r → M_col - 1`）
-    _ = ∑ j : Fin (M - 1), (((s (Fin.castLE (Nat.sub_le M 1) j) : ℝ)
-          * (s (nextSite (Fin.castLE (Nat.sub_le M 1) j)) : ℝ) : ℝ) : ℂ) • basisVec (configBasisIso M s) :=
-        Finset.sum_congr rfl fun j _ =>
-          sigmaZ_mul_sigmaZ_mulVec_basisVec_spin (Fin.castLE (Nat.sub_le M 1) j)
-            (nextSite (Fin.castLE (Nat.sub_le M 1) j)) s
-                                                        -- 準備の等式を各 `m` へ同時に適用
-    _ = (∑ j : Fin (M - 1), (((s (Fin.castLE (Nat.sub_le M 1) j) : ℝ)
-          * (s (nextSite (Fin.castLE (Nat.sub_le M 1) j)) : ℝ) : ℝ) : ℂ)) • basisVec (configBasisIso M s) :=
-        Finset.sum_smul.symm                            -- `finite_sum_of_scalar_multiples_of_one_matrix`
-                                                        -- （`r → M_col - 1`、`c_j → (s(j)s(j+1))_ℂ`）
-    _ = ((∑ j : Fin (M - 1), (s (Fin.castLE (Nat.sub_le M 1) j) : ℝ)
             * (s (nextSite (Fin.castLE (Nat.sub_le M 1) j)) : ℝ) : ℝ) : ℂ) • basisVec (configBasisIso M s) := by
+  obtain ⟨r, rfl⟩ : ∃ r, M = r + 2 := ⟨M - 2, by omega⟩
+  exact
+  calc openChainD0 (r + 2) *ᵥ basisVec (configBasisIso (r + 2) s)
+      = (∑ j : Fin ((r + 2) - 1), sigmaZ (Fin.castLE (Nat.sub_le (r + 2) 1) j)
+          * sigmaZ (nextSite (Fin.castLE (Nat.sub_le (r + 2) 1) j))) *ᵥ basisVec (configBasisIso (r + 2) s) := by
+        rw [openChainD0]                                -- `def_D0_open_chain_operator`
+    _ = ∑ j : Fin ((r + 2) - 1), (sigmaZ (Fin.castLE (Nat.sub_le (r + 2) 1) j)
+          * sigmaZ (nextSite (Fin.castLE (Nat.sub_le (r + 2) 1) j))) *ᵥ basisVec (configBasisIso (r + 2) s) :=
+        sum_mulVec_from_matrix r _ _                    -- `finite_sum_of_matrices_distributes_in_left_factor`（`r → M_col - 1`）
+    _ = ∑ j : Fin ((r + 2) - 1), (((s (Fin.castLE (Nat.sub_le (r + 2) 1) j) : ℝ)
+          * (s (nextSite (Fin.castLE (Nat.sub_le (r + 2) 1) j)) : ℝ) : ℝ) : ℂ) • basisVec (configBasisIso (r + 2) s) :=
+        Finset.sum_congr rfl fun j _ =>
+          sigmaZ_mul_sigmaZ_mulVec_basisVec_spin (Fin.castLE (Nat.sub_le (r + 2) 1) j)
+            (nextSite (Fin.castLE (Nat.sub_le (r + 2) 1) j)) s
+                                                        -- 準備の等式を各 `m` へ同時に適用
+    _ = (∑ j : Fin ((r + 2) - 1), (((s (Fin.castLE (Nat.sub_le (r + 2) 1) j) : ℝ)
+          * (s (nextSite (Fin.castLE (Nat.sub_le (r + 2) 1) j)) : ℝ) : ℝ) : ℂ)) • basisVec (configBasisIso (r + 2) s) :=
+        sum_smul_from_matrix r _ _                      -- `finite_sum_of_scalar_multiples_of_one_matrix`
+                                                        -- （`r → M_col - 1`、`c_j → (s(j)s(j+1))_ℂ`）
+    _ = ((∑ j : Fin ((r + 2) - 1), (s (Fin.castLE (Nat.sub_le (r + 2) 1) j) : ℝ)
+            * (s (nextSite (Fin.castLE (Nat.sub_le (r + 2) 1) j)) : ℝ) : ℝ) : ℂ) • basisVec (configBasisIso (r + 2) s) := by
         rw [real_inclusion_of_finite_sum]               -- `real_inclusion_preserves_finite_sum`
                                                         -- （`m → M_col - 1`、`r_j → s(j)s(j+1)`）
 
@@ -347,7 +392,7 @@ theorem boundaryG_mulVec_basisVec (hM : M ≠ 0) (s : SpinConf M) :
         rw [sigmaZ_mulVec_basisVec_spin (firstSite M hM) s]
                                                         -- `sigma_z_diagonal_action`（`μ → s`、`m → 1`）
     _ = (((s (firstSite M hM) : ℝ)) : ℂ) • (sigmaZ (lastSite M hM) *ᵥ basisVec (configBasisIso M s)) :=
-        Matrix.mulVec_smul _ _ _                        -- `scalar_multiple_factors_out_of_right_factor`
+        mulVec_smul_from_matrix _ _ _                   -- `scalar_multiple_factors_out_of_right_factor`
     _ = (((s (firstSite M hM) : ℝ)) : ℂ)
           • ((((s (lastSite M hM) : ℝ)) : ℂ) • basisVec (configBasisIso M s)) := by
         rw [sigmaZ_mulVec_basisVec_spin (lastSite M hM) s]

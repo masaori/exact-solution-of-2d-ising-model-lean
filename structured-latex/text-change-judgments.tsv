@@ -385,7 +385,7 @@ def_check_Lambda_max	追加	e520219030b02090	記号	主張 eigenvalues_of_V_plus
 id:closing_000_remark_overview	変更	3105f6f00b427e91	記号	添字 ε の出どころを、主張 check_joint_eigenspace_decomposition から定義 def_check_Q_epsilon に替えた（2026-12-13）。
 epsilon_anticommutes_with_check_Z_Y	変更	de23f7f0c9162446	記号	Q̌_ε を得る引用と「Q̌_ε の定義」を定義のブロック def_check_Q_epsilon にした（2026-12-13）。
 def_check_epsilon_weight	追加	1250fed67d72b9b7	記号	主張 epsilon_eigenvalue_on_check_Q の中の |ε| := を、ほかのブロックが使うので定義のブロックにした（2026-12-13）。
-open_chain_bond_map_is_bijective	追加	beef829cd241e4fe	欠け	open_chain_partition_sum の証明の Step 1 の全単射を、open_chain_endpoint_product_sum も使うので主張にした。数値検証: sagemath/check/open_chain_bond_map_is_bijective/（2026-12-13）。
+open_chain_bond_map_is_bijective	追加	3af86d089e6661af	欠け・引用	open_chain_partition_sum の証明の Step 1 の全単射を、open_chain_endpoint_product_sum も使うので主張にした。数値検証: sagemath/check/open_chain_bond_map_is_bijective/（2026-12-13）。スピンの二乗の根拠 real_plus_or_minus_one_times_itself_is_one を明示した（2026-12-14）。
 binary_word_to_sign_word_is_bijective	追加	ea77656e32ce46cf	欠け	open_chain_partition_sum の証明の Step 1 の 0/1 の語から ±1 の語への全単射を、open_chain_endpoint_product_sum も使うので主張にした。数値検証: sagemath/check/binary_word_to_sign_word_is_bijective/（2026-12-13）。
 open_chain_partition_sum	変更	563907f4b7d37c43	引用	Step 1 を、新しい主張 open_chain_bond_map_is_bijective・binary_word_to_sign_word_is_bijective を引く形にした（2026-12-13）。
 open_chain_endpoint_product_sum	変更	4fec15b479cd7d32	引用	Step 1 の「〔open_chain_partition_sum〕 の証明の Step 1 の全単射」を、新しい主張 open_chain_bond_map_is_bijective・binary_word_to_sign_word_is_bijective の引用に替えた（2026-12-13）。

@@ -33,8 +33,8 @@
   `checkPhase M k λ` を `e_{k,λ}` と読む段（`checkPhase_eq_exp_neg_I_mul`）、和 `∑ exp(i(n_ℝ θ~)_ℂ)` を
   `antiperiodic_exp_sum` の Lean の形 `∑ exp(i n_ℂ θ~_ℂ)` に直す段（`exp_I_mul_int_mul_real`）は人手の行ではなく読みである。
 * 指数法則 `scalar_exp_product` の行は、具体版 `complex_scalar_exp_product`（`ClaimScalarExpProductAndZero.lean`）で引く。
-  `finite_sum_of_scalar_multiples`・`finite_sum_of_scalar_multiples_of_one_matrix` の行は `TensorPow M` に当てられる具体版が無く、
-  mathlib の `Finset.smul_sum`・`Finset.sum_smul` で表す。`finite_sum_of_matrices_with_single_nonzero_term` の行は
+  `finite_sum_of_scalar_multiples`・`finite_sum_of_scalar_multiples_of_one_matrix` の行は
+  `finite_sum_smul_tensorPow`・`finite_sum_smul_one_tensorPow` で表す。`finite_sum_of_matrices_with_single_nonzero_term` の行は
   具体版 `finite_sum_of_matrices_with_single_nonzero_term` で表す。`scalar_multiple_is_associative`・
   `finite_double_sum_of_matrices_interchange` の行は具体版 `scalar_multiple_is_associative_tensorPow`・`finite_double_sum_of_matrices_interchange` を当てる。
 * 準備 2 の 2 本の鎖が実際に使うのは、実数の鎖では環の等式（`-(yx) = (-y)x`、分配律、差は加法の逆元の和。可換性は使わない）と
@@ -52,6 +52,10 @@ import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimZYGenera
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesWithSingleNonzeroTerm
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleDistributesOverMatrixSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimCosSinAndITimesAtNegatedReal
@@ -60,6 +64,18 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 namespace Ising2D
 
 variable {M : ℕ}
+
+private theorem recover_sum_smul (hM : M ≠ 0) (c : ℂ) (X : Fin M → TensorPow M) :
+    ∑ j, c • X j = c • ∑ j, X j := by
+  cases M with
+  | zero => contradiction
+  | succ r => exact finite_sum_smul_tensorPow c r X
+
+private theorem recover_sum_smul_one (hM : M ≠ 0) (c : Fin M → ℂ) (A : TensorPow M) :
+    ∑ j, c j • A = (∑ j, c j) • A := by
+  cases M with
+  | zero => contradiction
+  | succ r => exact finite_sum_smul_one_tensorPow r c A
 
 /-- （読み）`checkPhase M (-k) λ` は人手の準備の `f_{k,λ} = exp(i(k_ℝ θ~_λ)_ℂ)` そのもの。
 `checkPhase_eq_exp_neg_I_mul` の `exp((-i)(((-k)_ℝ) θ~_λ)_ℂ)` を、`ℤ → ℝ` が符号反転を保つこと・`(-a)b = -(ab)`・
@@ -128,7 +144,7 @@ theorem recover_off_diagonal_term (hM : M ≠ 0) {j k : Fin M} (hkj : k ≠ j) (
         simp_rw [exp_I_mul_int_mul_real]
         rw [antiperiodic_complex_exp_sum_nonzero_of_abs_lt hM habs hne]
                                 -- `antiperiodic_exp_sum` の「とくに」を `0 < |j_ℤ - k_ℤ| < M_col` の整数で
-    _ = 0 := zero_smul _ A      -- `zero_scalar_multiple_is_zero_matrix`
+    _ = 0 := zero_smul_tensorPow A      -- `zero_scalar_multiple_is_zero_matrix`
 
 /-- **反周期的離散フーリエ逆変換（人手の第 1・2 式の鎖の骨格）**。
 
@@ -146,7 +162,9 @@ theorem inverse_dft_check (hM : M ≠ 0) (x : Fin M → TensorPow M) (m : Fin M)
       -- (∵ finite_sum_of_scalar_multiples を右辺から左辺へ、各 μ へ同時適用)
       = ∑ μ : Fin M, ∑ j : Fin M, checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ) •
           (checkPhase M (finIndexToZZ M j) (finIndexToZZ M μ) • x j) := by
-        simp_rw [Finset.smul_sum]
+        apply Finset.sum_congr rfl
+        intro μ _
+        exact (recover_sum_smul hM _ _).symm
       -- (∵ scalar_multiple_is_associative を N^2 個の項へ同時適用)
     _ = ∑ μ : Fin M, ∑ j : Fin M, (checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ)
           * checkPhase M (finIndexToZZ M j) (finIndexToZZ M μ)) • x j := by
@@ -158,7 +176,9 @@ theorem inverse_dft_check (hM : M ≠ 0) (x : Fin M → TensorPow M) (m : Fin M)
       -- (∵ finite_sum_of_scalar_multiples_of_one_matrix を各 k へ同時適用)
     _ = ∑ j : Fin M, (∑ μ : Fin M, checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ)
           * checkPhase M (finIndexToZZ M j) (finIndexToZZ M μ)) • x j := by
-        simp_rw [Finset.sum_smul]
+        apply Finset.sum_congr rfl
+        intro j _
+        exact recover_sum_smul_one hM _ (x j)
       -- （読み）checkPhase M (-j) λ は f_{j,λ}、checkPhase M k λ は e_{k,λ}
     _ = ∑ j : Fin M, (∑ μ : Fin M,
           Complex.exp (Complex.I * ((((finIndexToZZ M m : ℤ) : ℝ)
@@ -217,14 +237,14 @@ theorem recover_checkY (hM : M ≠ 0) (m : Fin M) :
 theorem Z_eq_inverse_dft_check (hM : M ≠ 0) (m : Fin M) :
     Z m = ((M : ℂ))⁻¹ • ∑ μ : Fin M,
       checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ) • checkZ M (finIndexToZZ M μ) := by
-  rw [recover_checkZ hM, scalar_multiple_is_associative_tensorPow, inv_mul_cancel₀ (Nat.cast_ne_zero.2 hM), one_smul]
+  rw [recover_checkZ hM, scalar_multiple_is_associative_tensorPow, inv_mul_cancel₀ (Nat.cast_ne_zero.2 hM), one_smul_tensorPow]
                                     -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
 /-- **原文第 2 式**: `Y_j = (1/M) ∑_{μ=1}^{M} check(Y)_μ e^{ij θ~_μ}`。 -/
 theorem Y_eq_inverse_dft_check (hM : M ≠ 0) (m : Fin M) :
     Y m = ((M : ℂ))⁻¹ • ∑ μ : Fin M,
       checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ) • checkY M (finIndexToZZ M μ) := by
-  rw [recover_checkY hM, scalar_multiple_is_associative_tensorPow, inv_mul_cancel₀ (Nat.cast_ne_zero.2 hM), one_smul]
+  rw [recover_checkY hM, scalar_multiple_is_associative_tensorPow, inv_mul_cancel₀ (Nat.cast_ne_zero.2 hM), one_smul_tensorPow]
                                     -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
 /-! ## 生成性 -/
