@@ -4161,11 +4161,7 @@ R_\nu^{(\epsilon_\nu)}R_\nu^{(\epsilon'_\nu)}
         math(String.raw`1-\tfrac12=\tfrac12`),
         " follows from ",
         ref("real_one_minus_half_is_half"),
-        ". Hence ",
-        math(String.raw`\epsilon_\mu-\tfrac12=h(\epsilon_\mu)`),
-        " in both cases (",
-        ref("def_half_sign_of_binary_value"),
-        ").",
+        ".",
       ]),
       displayMath(
         String.raw`\begin{aligned}
