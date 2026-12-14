@@ -65,6 +65,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimE
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimCosSinAndITimesAtNegatedReal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimExpOfNegativeIRealAsCosMinusISin
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
@@ -412,19 +413,15 @@ theorem gamma2_neg_eq_neg_conj :
 人手 `periodicity_of_check_fermi` の (1) の `γ_2` 側。後段（`DefinitionCheckFermi.lean` の (2)・(3)、
 整数運動量の経路の `δ^M_{μ+ν,0}` の場面）で使う。 -/
 
-/-- 人手 `periodicity_of_check_fermi` が前提とする全実数上の `cos` の `2π` 周期性
-（`x ∈ ℝ`、`n ∈ ℤ` について `cos(x + 2π n_ℝ) = cos x`）。人手は全実数上の `cos` を未整備の前提として置くので、
-mathlib の `Real.cos_add_int_mul_two_pi`（角度は `n_ℝ (2π)` の順）で受け、積の順を `2π n_ℝ` に揃える。 -/
+/-- 人手 `periodicity_of_check_fermi` が引く `cos` の `2π` 周期性。 -/
 theorem real_cos_add_two_pi_mul_int (x : ℝ) (n : ℤ) :
-    Real.cos (x + 2 * Real.pi * (n : ℝ)) = Real.cos x := by
-  rw [mul_comm (2 * Real.pi) (n : ℝ)]
-  exact Real.cos_add_int_mul_two_pi x n
+    Real.cos (x + 2 * Real.pi * (n : ℝ)) = Real.cos x :=
+  imported_real_cos_period x n
 
 /-- 同じく前提の `sin` の `2π` 周期性（`sin(x + 2π n_ℝ) = sin x`）。 -/
 theorem real_sin_add_two_pi_mul_int (x : ℝ) (n : ℤ) :
-    Real.sin (x + 2 * Real.pi * (n : ℝ)) = Real.sin x := by
-  rw [mul_comm (2 * Real.pi) (n : ℝ)]
-  exact Real.sin_add_int_mul_two_pi x n
+    Real.sin (x + 2 * Real.pi * (n : ℝ)) = Real.sin x :=
+  imported_real_sin_period x n
 
 /-- 人手 `periodicity_of_check_fermi` (1) の `γ_2` 側: `γ_2(θ + 2π k_ℝ) = γ_2(θ)`（人手の 6 行）。
 2・5 行目の「準備の `exp(ix)` の表示」は、人手の準備の「第一に」の最後の鎖 `cos x + i sin x = exp(ix)`
