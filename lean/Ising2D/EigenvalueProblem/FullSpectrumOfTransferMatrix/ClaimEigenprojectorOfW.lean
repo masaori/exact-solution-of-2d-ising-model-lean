@@ -14,6 +14,10 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMultiplicationIsCommutative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMultiplicationIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatColumnwise
 
 set_option maxHeartbeats 200000
 
@@ -43,8 +47,8 @@ private theorem indicator_mul_value (lam z : ℂ) :
   · rw [h]
   · calc
       indicatorComplexValue lam z * z = 0 * z := by rw [indicatorComplexValue_eq_zero h]
-      _ = 0 := zero_mul z
-      _ = 0 * lam := (zero_mul lam).symm
+      _ = 0 := complex_zero_times_is_zero z
+      _ = 0 * lam := (complex_zero_times_is_zero lam).symm
       _ = indicatorComplexValue lam z * lam := by rw [indicatorComplexValue_eq_zero h]
 
 private theorem weighted_eigen_term {M : ℕ} (W Q : TensorPow M) (χ μ lam : ℂ)
@@ -53,17 +57,23 @@ private theorem weighted_eigen_term {M : ℕ} (W Q : TensorPow M) (χ μ lam : �
       lam • ((χ * indicatorComplexValue lam μ) • Q) := by
   let δ := indicatorComplexValue lam μ
   calc
-    W * ((χ * δ) • Q) = W * ((δ * χ) • Q) := by rw [mul_comm χ δ]
+    W * ((χ * δ) • Q) = W * ((δ * χ) • Q) := by
+      rw [complex_multiplication_is_commutative δ χ]
     _ = W * (δ • (χ • Q)) := by rw [smul_smul]
     _ = δ • (W * (χ • Q)) := mul_smul_matrix_tensorPow _ _ _
     _ = δ • ((χ * μ) • Q) := by rw [h]
     _ = (δ * (χ * μ)) • Q := scalar_multiple_is_associative_tensorPow _ _ _
-    _ = (δ * (μ * χ)) • Q := by rw [mul_comm χ μ]
-    _ = ((δ * μ) * χ) • Q := by rw [mul_assoc]
+    _ = (δ * (μ * χ)) • Q := by
+      rw [complex_multiplication_is_commutative μ χ]
+    _ = ((δ * μ) * χ) • Q := by
+      rw [complex_multiplication_is_associative δ μ χ]
     _ = ((δ * lam) * χ) • Q := by rw [indicator_mul_value]
-    _ = ((lam * δ) * χ) • Q := by rw [mul_comm lam δ]
-    _ = (lam * (δ * χ)) • Q := by rw [mul_assoc]
-    _ = (lam * (χ * δ)) • Q := by rw [mul_comm δ χ]
+    _ = ((lam * δ) * χ) • Q := by
+      rw [complex_multiplication_is_commutative lam δ]
+    _ = (lam * (δ * χ)) • Q := by
+      rw [complex_multiplication_is_associative lam δ χ]
+    _ = (lam * (χ * δ)) • Q := by
+      rw [complex_multiplication_is_commutative χ δ]
     _ = lam • ((χ * δ) • Q) := (scalar_multiple_is_associative_tensorPow _ _ _).symm
 
 /-- **本文 `W_times_eigenprojector_is_lambda_times_eigenprojector`**。 -/
@@ -95,7 +105,7 @@ theorem W_times_eigenprojector_is_lambda_times_eigenprojector (r : ℕ)
     calc
       (lam • (1 : TensorPow (r + 2))) * X = lam • ((1 : TensorPow (r + 2)) * X) :=
         smul_mul_matrix_tensorPow _ _ _
-      _ = lam • X := by rw [one_mul]
+      _ = lam • X := by rw [identity_matrix_mul_tensorPow]
   change W * (binaryWordMatrixSum_tensorPow (r + 1) plusTerm +
     binaryWordMatrixSum_tensorPow (r + 1) minusTerm) =
     lam • (binaryWordMatrixSum_tensorPow (r + 1) plusTerm +
@@ -165,7 +175,7 @@ theorem trace_of_eigenprojector_of_W_is_multiplicity (r : ℕ)
           plusCoef ε • Fplus.Qproj (CheckFermi.finsetOfWord ε)) +
           (1 : ℂ) • binaryWordMatrixSum_tensorPow (r + 1) (fun ε =>
           minusCoef ε • Fminus.Qproj (HatFermiSetup.finsetOfBinWord ε))).trace := by
-          rw [one_smul, one_smul]
+          rw [one_smul_tensorPow, one_smul_tensorPow]
     _ = (1 : ℂ) * (binaryWordMatrixSum_tensorPow (r + 1) (fun ε =>
           plusCoef ε • Fplus.Qproj (CheckFermi.finsetOfWord ε))).trace +
         (1 : ℂ) * (binaryWordMatrixSum_tensorPow (r + 1) (fun ε =>
@@ -176,7 +186,8 @@ theorem trace_of_eigenprojector_of_W_is_multiplicity (r : ℕ)
           plusCoef ε • Fplus.Qproj (CheckFermi.finsetOfWord ε))).trace +
         (binaryWordMatrixSum_tensorPow (r + 1) (fun ε =>
           minusCoef ε • Fminus.Qproj (HatFermiSetup.finsetOfBinWord ε))).trace := by
-          rw [one_mul, one_mul]
+          rw [complex_one_is_multiplicative_identity_left,
+            complex_one_is_multiplicative_identity_left]
     _ = binaryWordComplexSum (r + 1) (fun ε =>
           (plusCoef ε • Fplus.Qproj (CheckFermi.finsetOfWord ε)).trace) +
         binaryWordComplexSum (r + 1) (fun ε =>
@@ -205,7 +216,7 @@ theorem trace_of_eigenprojector_of_W_is_multiplicity (r : ℕ)
           simp only [Fminus.trace_Qproj]
     _ = binaryWordComplexSum (r + 1) plusCoef +
         binaryWordComplexSum (r + 1) minusCoef := by
-          simp only [mul_one]
+          simp only [complex_one_is_multiplicative_identity_right]
 
 private def constantColumns {M : ℕ} (v : Conf M → ℂ) : TensorPow M :=
   fun i _ => v i
@@ -450,12 +461,15 @@ theorem eigenprojector_of_W_is_idempotent (r : ℕ)
   let b (j : Conf (r + 2)) : Conf (r + 2) → ℂ := fun i => Pi i j
   let columns : TensorPow (r + 2) := Matrix.of fun i j => b j i
   have hcolumns : columns = Pi := rfl
+  have hcolumnwise (A : TensorPow (r + 2)) :
+      A * columns = Matrix.of (fun i j => (A *ᵥ b j) i) :=
+    mul_columns_tensorPow A columns _ b (by intro j k; rfl) (by intro i k; rfl)
   have hWcol (j : Conf (r + 2)) : W *ᵥ b j = lam • b j := by
     ext k
     calc
       (W *ᵥ b j) k = (Matrix.of fun i j => (W *ᵥ b j) i) k j := rfl
       _ = (W * columns) k j := by
-        simp only [Matrix.of_apply, Matrix.mul_apply, Matrix.mulVec_apply_eq_sum, columns, b]
+        rw [hcolumnwise W]
       _ = (W * Pi) k j := by rw [hcolumns]
       _ = (lam • Pi) k j := congrArg (fun A : TensorPow (r + 2) => A k j) hWPi
       _ = lam * Pi k j := rfl
@@ -466,9 +480,7 @@ theorem eigenprojector_of_W_is_idempotent (r : ℕ)
   change Pi * Pi = Pi
   calc
     Pi * Pi = Pi * columns := by rw [hcolumns]
-    _ = Matrix.of (fun i j => (Pi *ᵥ b j) i) := by
-      ext i j
-      simp only [Matrix.mul_apply, Matrix.mulVec_apply_eq_sum, Matrix.of_apply, columns, b]
+    _ = Matrix.of (fun i j => (Pi *ᵥ b j) i) := hcolumnwise Pi
     _ = Matrix.of (fun i j => b j i) := by
       ext i j
       exact congrArg (fun v : Conf (r + 2) → ℂ => v i) (hfix j).symm
