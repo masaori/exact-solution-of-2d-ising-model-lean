@@ -16,6 +16,10 @@ import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimColVecEqQprojMulOfZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNonzeroKernelIffDetZeroTwoByTwo
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
 
 namespace Ising2D
 
@@ -24,6 +28,34 @@ open Matrix
 section EigenVPlus
 
 variable {M : ℕ}
+
+private theorem smul_sub_smul_confVec_from_matrix (a b : ℂ) (v : Conf M → ℂ) :
+    (a - b) • v = a • v - b • v := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  let vν : Matrix (Fin n) (Fin 1) ℂ := vecToColumn (fun j => v (σ j))
+  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
+  have hi := congrArg (fun B : Matrix (Fin n) (Fin 1) ℂ => B i 0)
+    (smul_sub_smul_matrix a b vν)
+  simpa only [vν, vecToColumn, Matrix.sub_apply, Matrix.smul_apply,
+    Pi.sub_apply, Pi.smul_apply] using hi.symm
+
+private theorem one_smul_confVec_from_matrix (v : Conf M → ℂ) :
+    (1 : ℂ) • v = v := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  let vν : Matrix (Fin n) (Fin 1) ℂ := vecToColumn (fun j => v (σ j))
+  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
+  have hi := congrArg (fun B : Matrix (Fin n) (Fin 1) ℂ => B i 0)
+    (matrix_one_smul vν)
+  simpa only [vν, vecToColumn, Matrix.smul_apply, Pi.smul_apply] using hi
+
+private theorem smul_zero_confVec_from_matrix (a : ℂ) :
+    a • (0 : Conf M → ℂ) = 0 := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
+  have hi := congrArg (fun B : Matrix (Fin n) (Fin 1) ℂ => B i 0)
+    (matrix_smul_zero_matrix (m := n) (n := 1) a)
+  simpa only [Matrix.smul_apply, Pi.smul_apply, Pi.zero_apply,
+    matrix_zero_apply] using hi
 
 /-- **原文 `eigenvalues_of_V_plus` (1) の「固有値はどれもある `(Λ̌_ε)_ℂ` に等しい」の最初の鎖**:
 `V^{(+)}x = λx` なら `(Λ̌_ε)_ℂ(Q̌_εx) = λ(Q̌_εx)`。人手の 5 行と 1 対 1 の calc
@@ -57,7 +89,7 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigenvalue (F : CheckFermiSetup M) (
 （あちらは (2) の狭義の不等号、ここは仮定 `(Λ̌_ε)_ℂ ≠ λ`）。
 `scalar_multiple_is_associative`（`n → 1`）は数ベクトルの具体版 `scalar_multiple_is_associative_confVec` を使う。
 `difference_of_scalar_multiples_of_one_matrix`・`scalar_multiple_by_one`・`scalar_multiple_of_zero_matrix`（いずれも `n → 1`）は
-mathlib の `sub_smul`・`one_smul`・`smul_zero` で受ける（`Qproj_mulVec_eq_zero_of_eigen` と同じ）。 -/
+有限行列の具体版を一列行列へ適用する。 -/
 theorem Qproj_mulVec_eq_zero_of_ne_eigenvalue (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ} {c : ℂ}
     (hK1 : star K1 = K1) (hK2 : star K2star = K2star) (hs2 : 0 < s2)
@@ -83,16 +115,20 @@ theorem Qproj_mulVec_eq_zero_of_ne_eigenvalue (F : CheckFermiSetup M) (g : Check
   have hdv : d • v = 0 :=
     calc d • v
         = (a - lam) • v := by rw [hd_def]               -- `d_ε` の置き方
-      _ = a • v - lam • v := sub_smul _ _ _             -- `difference_of_scalar_multiples_of_one_matrix` を右辺から左辺へ
+      _ = a • v - lam • v := smul_sub_smul_confVec_from_matrix _ _ _
+                                                        -- `difference_of_scalar_multiples_of_one_matrix`（一列行列）
       _ = lam • v - lam • v := by rw [hchain]           -- 上の鎖の両端の等式
-      _ = 0 := sub_self _                               -- `matrix_difference_zero_iff_equal` の `⟸`
+      _ = 0 := (vec_sub_eq_zero_iff_tensorPow _ _).mpr rfl
+                                                        -- `matrix_difference_zero_iff_equal` の逆向き（一列行列）
   calc v
-      = (1 : ℂ) • v := (one_smul ℂ v).symm              -- `scalar_multiple_by_one` を右辺から左辺へ
+      = (1 : ℂ) • v := (one_smul_confVec_from_matrix v).symm
+                                                        -- `scalar_multiple_by_one`（一列行列）
     _ = (d⁻¹ * d) • v := by rw [inv_mul_cancel₀ hd]     -- `d_ε^{-1}d_ε = 1_ℂ`（`complex_numbers_form_a_field` の逆元）を右辺から左辺へ
     _ = d⁻¹ • (d • v) := (scalar_multiple_is_associative_confVec _ _ _).symm
                                                         -- `scalar_multiple_is_associative`（`n → 1`。数ベクトルの具体版）を右辺から左辺へ
     _ = d⁻¹ • (0 : Conf M → ℂ) := by rw [hdv]          -- 上の鎖 `d_ε(Q̌_εx) = O`
-    _ = 0 := smul_zero _                                -- `scalar_multiple_of_zero_matrix`
+    _ = 0 := smul_zero_confVec_from_matrix _
+                                                        -- `scalar_multiple_of_zero_matrix`（一列行列）
 
 /-- **原文 `eigenvalues_of_V_plus` (1) の「`V^{(+)}` の固有値はどれも、ある `ε` の `(Λ̌_ε)_ℂ` に等しい」**:
 `λ` が `V^{(+)}` の固有値（`def_eigenvalue` の `IsEigenvalue`）なら、`(Λ̌_ε)_ℂ = λ` を満たす `ε` がある。
