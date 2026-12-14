@@ -47,7 +47,10 @@ theorem exp_of_i_two_pi_integer_is_one (n : ℤ) :
           _ = 1 := complex_scalar_exp_zero
     | succ m ih =>
         have hcast_succ : (((m + 1 : ℕ) : ℝ)) = (m : ℝ) + 1 := by
-          simpa using inclusion_zz_to_rr_of_successor (m : ℤ)
+          calc
+            (((m + 1 : ℕ) : ℝ)) = (((m : ℤ) + 1 : ℤ) : ℝ) := by norm_cast
+            _ = ((m : ℤ) : ℝ) + 1 := inclusion_zz_to_rr_of_successor (m : ℤ)
+            _ = (m : ℝ) + 1 := by norm_cast
         calc
           Complex.exp (Complex.I * (((2 : ℝ) * Real.pi * ((m + 1 : ℕ) : ℝ) : ℝ) : ℂ))
               = Complex.exp (Complex.I * (((2 : ℝ) * Real.pi * ((m : ℝ) + 1) : ℝ) : ℂ)) := by
