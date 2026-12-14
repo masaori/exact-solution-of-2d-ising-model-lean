@@ -13,14 +13,15 @@
 | 準備 1（`[Y̌_μ, Ž_ν]₊ = O`） | `acomm_checkY_checkZ` |
 | 準備 2（係数を残した展開） | `acomm_checkZY_lincomb` |
 | 準備 3（`δ = 0` の場合） | `checkPsi_car` の場合分けの `δ = 0` の枝 |
-| 準備 4・5（`ν = M+1-μ` の場合の係数） | `checkQ_mul_checkQ`・`checkP_mul_checkP_conj` と、`checkPsi_car` の `hdd`・`hpp`・`hdp` |
+| 準備 4・5（`ν = M+1-μ` の場合の係数） | `checkQ_mul_checkQ`・`checkP_mul_checkP_conj`・`checkP_mul_checkPPlus_conj` と、`checkPsi_car` の `hdd`・`hpp`・`hdp` |
 | 第 1 式・第 3 式・第 2 式 | `checkPsi_car` の 3 つの成分 |
 
-人手の準備 5 は `u^∓_μ u^∓_ν` を `d_μ^{-1} d_ν^{-1}` から求める。Lean は `u^-_μ u^-_ν = -1/(4M)`
-（`checkP_mul_checkP_conj`）と `h h = 1/(4M)`（`checkQ_mul_checkQ`）を先に示し、`u^+ = -u^-`
-（`checkPPlus_eq_neg_checkP`）で `u^+_μ u^+_ν`・`u^-_μ u^+_ν` へ移す。
+準備 5 の `checkP_mul_checkP_conj` は `d_μ^{-1}d_ν^{-1}` を準備 4 の逆元の一意性から求め、
+`ρρ` と打ち消す。`checkQ_mul_checkQ` も `t^{-1}t^{-1}=(tt)^{-1}` を通る。
+交差係数 `u^-_μ u^+_ν` は `(-ρ)d_μ^{-1} · ρd_ν^{-1}` から直接求める。
+`u^+_μ u^+_ν` も本文の逆元の鎖を独立に通って求める。
 
-係数は `r_μ = |γ_2(θ̃_μ)|`（非負実数）で、`checkR_sq`（`(r:ℂ)^2 = -(γ_2(θ̃_μ)γ_2(-θ̃_μ))`）と
+係数は `r_μ = |γ_2(θ̃_μ)|`（非負実数）で、`relation_of_gamma_2_theta_tilde` (2) の `ab = (-r^2)_ℂ` と
 `checkR_conj`（`r_{M+1-μ} = r_μ`）は無条件に成り立つので、平方根の分枝についての仮定は現れない。
 
 ## 仮定として受け取るもの（人手の前置きが `def_check_fermi` から引くもの）
@@ -40,51 +41,358 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfComplexNumberIsProduct
 
 namespace Ising2D
 
 variable {M : ℕ}
 
+/-- `Mat(2^M, ℂ)` について、人手の零行列のスカラー倍を番号付けした成分で使う。 -/
+private theorem scalar_smul_zero_tensorPow {M : ℕ} (a : ℂ) : a • (0 : TensorPow M) = 0 := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  refine ((tensorPow_entries_by_kronecker_numbering M n hord σ hσ).1 _ _).2 fun i k => ?_
+  calc (a • (0 : TensorPow M)) (σ i) (σ k)
+      = a * (0 : ℂ) := by rw [tensorPow_smul_apply, tensorPow_zero_apply]
+    _ = (a • (0 : Matrix (Fin n) (Fin n) ℂ)) i k := by
+        rw [matrix_smul_apply, matrix_zero_apply]
+    _ = (0 : Matrix (Fin n) (Fin n) ℂ) i k := by rw [matrix_smul_zero_matrix a]
+    _ = (0 : TensorPow M) (σ i) (σ k) := by rw [matrix_zero_apply, tensorPow_zero_apply]
+
+/-- 準備 1: 行列和の可換律で `[Y̌_μ, Ž_ν]₊ = O` を得る。 -/
+theorem acomm_checkY_checkZ (μ ν : ℤ) : acomm (checkY M μ) (checkZ M ν) = 0 := by
+  calc
+    acomm (checkY M μ) (checkZ M ν)
+        = checkY M μ * checkZ M ν + checkZ M ν * checkY M μ := rfl
+    _ = checkZ M ν * checkY M μ + checkY M μ * checkZ M ν := add_comm_tensorPow _ _
+    _ = acomm (checkZ M ν) (checkY M μ) := rfl
+    _ = 0 := acomm_checkZ_checkY ν μ
+
+/-- 本文が引く複素体の逆元存在を、Lean の逆元の記法で使う。 -/
+private theorem checkPsi_field_inverse (z : ℂ) (hz : z ≠ 0) :
+    z * z⁻¹ = 1 ∧ z⁻¹ * z = 1 := by
+  rcases z with ⟨a, b⟩
+  obtain ⟨y, hy, hy'⟩ := complex_numbers_form_a_field_chain_exists_inv (⟨a, b⟩ : ℂ) hz
+  let e : ℂ := ⟨a / (a ^ 2 + b ^ 2), -b / (a ^ 2 + b ^ 2)⟩
+  have he := multiplicative_group_of_cc_chain_inverse a b hz
+  have hye : y = e :=
+    multiplicative_group_of_cc_chain_inverse_unique (⟨a, b⟩ : ℂ) y e
+      ⟨hy, hy'⟩ ⟨he.1, he.2.1⟩
+  have hcanonical : (⟨a, b⟩ : ℂ)⁻¹ = e := by
+    rw [Complex.inv_def]
+    apply Complex.ext
+    · simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im,
+        Complex.ofReal_re, Complex.ofReal_im, Complex.normSq_mk,
+        e, mul_zero, sub_zero, pow_two, div_eq_mul_inv]
+    · simp only [Complex.mul_im, Complex.conj_re, Complex.conj_im,
+        Complex.ofReal_re, Complex.ofReal_im, Complex.normSq_mk,
+        e, mul_zero, zero_add, pow_two, div_eq_mul_inv]
+  have hident : (⟨a, b⟩ : ℂ)⁻¹ = y :=
+    hcanonical.trans hye.symm
+  exact ⟨by rw [hident]; exact hy, by rw [hident]; exact hy'⟩
+
+/-- 準備 4 (v)–(vii): 逆元の一意性から積の逆元を求める。 -/
+private theorem checkPsi_inverse_product {z w : ℂ} (hz : z ≠ 0) (hw : w ≠ 0) :
+    (z * w)⁻¹ = z⁻¹ * w⁻¹ := by
+  have hzw : z * w ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero z w hz hw
+  have hleft : (z * w) * (z⁻¹ * w⁻¹) = 1 := calc
+    (z * w) * (z⁻¹ * w⁻¹)
+        = (z * z⁻¹) * (w * w⁻¹) := by
+            calc (z * w) * (z⁻¹ * w⁻¹)
+                = z * (w * (z⁻¹ * w⁻¹)) := complex_numbers_form_a_field_mul_assoc _ _ _
+              _ = z * ((w * z⁻¹) * w⁻¹) := by
+                    rw [← complex_numbers_form_a_field_mul_assoc w z⁻¹ w⁻¹]
+              _ = z * ((z⁻¹ * w) * w⁻¹) := by
+                    rw [complex_numbers_form_a_field_mul_comm w z⁻¹]
+              _ = (z * z⁻¹) * (w * w⁻¹) := by
+                    rw [complex_numbers_form_a_field_mul_assoc z⁻¹ w w⁻¹,
+                      ← complex_numbers_form_a_field_mul_assoc z z⁻¹ (w * w⁻¹)]
+      _ = 1 * 1 := by rw [(checkPsi_field_inverse z hz).1, (checkPsi_field_inverse w hw).1]
+      _ = 1 := complex_numbers_form_a_field_one_mul 1
+  exact multiplicative_group_of_cc_chain_inverse_unique (z * w) (z * w)⁻¹ (z⁻¹ * w⁻¹)
+    ⟨(checkPsi_field_inverse _ hzw).1, (checkPsi_field_inverse _ hzw).2⟩
+    ⟨hleft, by rw [complex_numbers_form_a_field_mul_comm]; exact hleft⟩
+
+/-- 準備 4 (vi)–(viii): 符号反転した数の逆元を求める。 -/
+private theorem checkPsi_inverse_neg {z : ℂ} (hz : z ≠ 0) : (-z)⁻¹ = -(z⁻¹) := by
+  have hnz : -z ≠ 0 := by
+    intro h0
+    apply hz
+    have := congrArg Neg.neg h0
+    simpa only [complex_double_negation, neg_zero] using this
+  have hleft : (-z) * (-(z⁻¹)) = 1 := calc
+    (-z) * (-(z⁻¹)) = -(z * (-(z⁻¹))) := neg_mul_eq_neg_mul_complex z (-(z⁻¹))
+    _ = -(-(z * z⁻¹)) := by rw [mul_neg_eq_neg_mul_complex]
+    _ = z * z⁻¹ := complex_double_negation _
+    _ = 1 := (checkPsi_field_inverse z hz).1
+  exact multiplicative_group_of_cc_chain_inverse_unique (-z) (-z)⁻¹ (-(z⁻¹))
+    ⟨(checkPsi_field_inverse _ hnz).1, (checkPsi_field_inverse _ hnz).2⟩
+    ⟨hleft, by rw [complex_numbers_form_a_field_mul_comm]; exact hleft⟩
+
+/-- 準備 5 で繰り返す四因子の並べ替え。 -/
+private theorem checkPsi_reorder_four (a b c d : ℂ) : (a * b) * (c * d) = (a * c) * (b * d) := calc
+  (a * b) * (c * d) = a * (b * (c * d)) := complex_numbers_form_a_field_mul_assoc _ _ _
+  _ = a * ((b * c) * d) := by rw [← complex_numbers_form_a_field_mul_assoc b c d]
+  _ = a * ((c * b) * d) := by rw [complex_numbers_form_a_field_mul_comm b c]
+  _ = a * (c * (b * d)) := by rw [complex_numbers_form_a_field_mul_assoc c b d]
+  _ = (a * c) * (b * d) := (complex_numbers_form_a_field_mul_assoc _ _ _).symm
+
+/-- 準備 4 (iv) の符号二つの積。 -/
+private theorem checkPsi_neg_mul_neg (z w : ℂ) : (-z) * (-w) = z * w := calc
+  (-z) * (-w) = -(z * (-w)) := neg_mul_eq_neg_mul_complex z (-w)
+  _ = -(-(z * w)) := by rw [mul_neg_eq_neg_mul_complex]
+  _ = z * w := complex_double_negation _
+
+/-- 準備 5 の `tt=4M`: 積の並べ替え、実数包含、平方根の二乗。 -/
+private theorem checkPsi_t_sq (M : ℕ) :
+    ((2 : ℂ) * sqrtM M) * (2 * sqrtM M) = 4 * (M : ℂ) := calc
+  ((2 : ℂ) * sqrtM M) * (2 * sqrtM M)
+      = (2 * 2) * (sqrtM M * sqrtM M) := checkPsi_reorder_four _ _ _ _
+  _ = ((((2 : ℝ) * 2 : ℝ) : ℂ)) *
+        (((Real.sqrt M * Real.sqrt M : ℝ) : ℂ)) := by
+          exact congrArg₂ (· * ·) (real_inclusion_mul (2 : ℝ) 2)
+            (real_inclusion_mul (Real.sqrt M) (Real.sqrt M))
+  _ = (((4 : ℝ) : ℂ)) * (((Real.sqrt M * Real.sqrt M : ℝ) : ℂ)) := by norm_num
+  _ = (((4 : ℝ) : ℂ)) * (((Real.sqrt M ^ 2 : ℝ) : ℂ)) := by
+        rw [square_of_real_number_is_product]
+  _ = (((4 : ℝ) : ℂ)) * ((M : ℝ) : ℂ) := by
+        rw [(real_sqrt_nonneg_and_sq _ (Nat.cast_nonneg M)).2]
+  _ = 4 * (M : ℂ) := by norm_num
+
+/-- 準備 5 の `a_μb_μ = -(ρ_μρ_μ)`。実数の平方を積へ戻してから包含を使う。 -/
+private theorem checkPsi_gamma2_product (K : IsingConst) (M : ℕ) (μ : ℤ) :
+    gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ) =
+      -(((checkR K M μ : ℝ) : ℂ) * ((checkR K M μ : ℝ) : ℂ)) :=
+  calc
+    gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ)
+        = ((-(absGamma2 K (thetaTilde M μ) ^ 2) : ℝ) : ℂ) :=
+            gamma2_mul_gamma2_neg_eq_neg_absSq K (thetaTilde M μ)
+    _ = ((-(checkR K M μ ^ 2) : ℝ) : ℂ) := rfl
+    _ = ((-((checkR K M μ : ℝ) * checkR K M μ) : ℝ) : ℂ) := by
+          rw [square_of_real_number_is_product]
+    _ = (-1 : ℂ) * (((checkR K M μ : ℝ) * checkR K M μ : ℝ) : ℂ) := by
+          apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
+    _ = -((((checkR K M μ : ℝ) * checkR K M μ : ℝ) : ℂ)) := by
+          simpa only [Complex.ofReal_neg, Complex.ofReal_one] using
+            (complex_neg_eq_ofReal_neg_one_mul
+              ((((checkR K M μ : ℝ) * checkR K M μ : ℝ) : ℂ))).symm
+    _ = -(((checkR K M μ : ℝ) : ℂ) * ((checkR K M μ : ℝ) : ℂ)) := by
+          rw [real_inclusion_mul]
+
 /-! ## 準備 5: 係数についてのスカラー恒等式 -/
 
-/-- **人手証明の準備 5 の係数**: `h h = 1/(4M)`。 -/
-theorem checkQ_mul_checkQ (hM : M ≠ 0) : checkQ M * checkQ M = 1 / (4 * (M : ℂ)) := by
-  have hs : sqrtM M ≠ 0 := sqrtM_ne_zero hM
-  have hs2 : sqrtM M ^ 2 = (M : ℂ) := sqrtM_sq M
-  rw [checkQ, div_mul_div_comm, one_mul]
-  rw [show (2 * sqrtM M) * (2 * sqrtM M) = 4 * sqrtM M ^ 2 by ring, hs2]
+/-- **人手証明の準備 5 の係数**: `h h = 1/(4M)`。分母の非零性は `def_check_fermi` からの仮定で受け取る。 -/
+theorem checkQ_mul_checkQ (ht : (2 : ℂ) * sqrtM M ≠ 0) : checkQ M * checkQ M = 1 / (4 * (M : ℂ)) := by
+  have htt := checkPsi_t_sq M
+  calc checkQ M * checkQ M
+      = (1 * ((2 : ℂ) * sqrtM M)⁻¹) * (1 * ((2 : ℂ) * sqrtM M)⁻¹) := by
+          rw [checkQ, complex_div_eq_mul_inv _ _ ht]
+    _ = ((2 : ℂ) * sqrtM M)⁻¹ * ((2 : ℂ) * sqrtM M)⁻¹ :=
+          congrArg₂ (· * ·) (complex_numbers_form_a_field_one_mul _)
+            (complex_numbers_form_a_field_one_mul _)
+    _ = (((2 : ℂ) * sqrtM M) * (2 * sqrtM M))⁻¹ :=
+          (checkPsi_inverse_product ht ht).symm
+    _ = (4 * (M : ℂ))⁻¹ := by rw [htt]
+    _ = 1 / (4 * (M : ℂ)) := by rw [one_div]
 
 /-- **人手証明の準備 5 の係数**: `u^-_μ u^-_{M+1-μ} = -1/(4M)`。
 
 `b_{M+1-μ} = a_μ`（`gamma2_neg_thetaTilde_conj`）、`r_{M+1-μ} = r_μ`（`checkR_conj`）、
-`a_μ b_μ = -r_μ^2`（`checkR_sq`）の 3 つと、前置きの `r_μ > 0`（仮定 `hr`）・`t ≠ 0_ℂ`（仮定 `ht`）を使う。
-人手の「`r ≠ 0_ℝ` より `ρ = (r, 0_ℝ) ≠ 0_ℂ`」が `hρ`、「`t ≠ 0_ℂ`」から `σ ≠ 0_ℂ` を取り出すのが `hs` である。
+`a_μ b_μ = (-r_μ^2)_ℂ`（`relation_of_gamma_2_theta_tilde` (2)）の 3 つと、前置きの `r_μ > 0`（仮定 `hr`）・`t ≠ 0_ℂ`（仮定 `ht`）を使う。
+人手の「`r ≠ 0_ℝ` より `ρ = (r, 0_ℝ) ≠ 0_ℂ`」が `hρ` である。
 `a_μ, b_μ ≠ 0_ℂ`（`hga`・`hgb`）は、人手の `d_μ d_ν = -((tt)(ρρ)) ≠ 0_ℂ` の `b_μ b_ν = -(ρρ)` と同じく、`a_μ b_μ = -(ρ_μ)^2 ≠ 0_ℂ` から出す。 -/
 theorem checkP_mul_checkP_conj (K : IsingConst) (hM : M ≠ 0) {μ : ℤ}
     (hr : 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0) :
     checkP K M μ * checkP K M ((M : ℤ) + 1 - μ) = -(1 / (4 * (M : ℂ))) := by
-  have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM
-  have hs : sqrtM M ≠ 0 := right_ne_zero_of_mul ht          -- 前置きの `t = 2_ℂ σ ≠ 0_ℂ` から `σ ≠ 0_ℂ`
-  have hs2 : sqrtM M ^ 2 = (M : ℂ) := sqrtM_sq M
-  have hρ : ((checkR K M μ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hr.ne'
-                                                            -- 準備 5: `r ≠ 0_ℝ` より `ρ ≠ 0_ℂ`（`inclusion_rr_to_cc`）
-  have hr2 : ((checkR K M μ : ℝ) : ℂ) ^ 2
-      = -(gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ)) := checkR_sq K M μ
+  have hρ : ((checkR K M μ : ℝ) : ℂ) ≠ 0 := by
+    intro h0
+    have hRe := congrArg Complex.re h0
+    have hr0 : checkR K M μ = 0 := by
+      simpa only [complex_ofReal_eq_mk, complex_re_mk, Complex.zero_re] using hRe
+    exact hr.ne' hr0
+                                                            -- `ρ=(r,0)` の第1成分と `r>0`
+  have hρρ : (((checkR K M μ : ℝ) : ℂ) * ((checkR K M μ : ℝ) : ℂ)) ≠ 0 :=
+    multiplicative_group_of_cc_chain_mul_ne_zero _ _ hρ hρ
   have hab : gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ)
-      = -(((checkR K M μ : ℝ) : ℂ) ^ 2) := by rw [hr2, neg_neg]
+      = -(((checkR K M μ : ℝ) : ℂ) * ((checkR K M μ : ℝ) : ℂ)) :=
+    checkPsi_gamma2_product K M μ
   have hprod : gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ) ≠ 0 := by
     rw [hab]
-    exact neg_ne_zero.mpr (pow_ne_zero 2 hρ)        -- `a_μ b_μ = -(ρρ)` と `ρ ≠ 0_ℂ`（準備 4 (vii)(viii)）
-  have hga : gamma2 K (thetaTilde M μ) ≠ 0 := left_ne_zero_of_mul hprod
-  have hgb : gamma2 K (-thetaTilde M μ) ≠ 0 := right_ne_zero_of_mul hprod
-  rw [checkP, checkP, gamma2_neg_thetaTilde_conj K hM μ, checkR_conj K hM μ]
-  rw [div_mul_div_comm]
-  rw [show (-((checkR K M μ : ℝ) : ℂ)) * (-((checkR K M μ : ℝ) : ℂ))
-      = ((checkR K M μ : ℝ) : ℂ) ^ 2 by ring]
-  rw [show (2 * sqrtM M * gamma2 K (-thetaTilde M μ)) * (2 * sqrtM M * gamma2 K (thetaTilde M μ))
-      = 4 * sqrtM M ^ 2 * (gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ)) by ring]
-  rw [hs2, hab, hr2, neg_neg]
-  field_simp
+    exact neg_ne_zero.mpr hρρ
+  have hga : gamma2 K (thetaTilde M μ) ≠ 0 := by
+    intro ha
+    apply hprod
+    rw [ha, complex_zero_times_is_zero]
+  have hgb : gamma2 K (-thetaTilde M μ) ≠ 0 := by
+    intro hb
+    apply hprod
+    rw [hb, complex_times_zero_is_zero]
+  set ρ : ℂ := ((checkR K M μ : ℝ) : ℂ)
+  set t : ℂ := 2 * sqrtM M
+  set a : ℂ := gamma2 K (thetaTilde M μ)
+  set b : ℂ := gamma2 K (-thetaTilde M μ)
+  have hbb : b * a = -(ρ * ρ) := calc
+    b * a = a * b := complex_numbers_form_a_field_mul_comm b a
+    _ = -(ρ * ρ) := hab
+  have htt : t * t = 4 * (M : ℂ) := checkPsi_t_sq M
+  have httne : t * t ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero _ _ ht ht
+  have hboth : (t * t) * (ρ * ρ) ≠ 0 :=
+    multiplicative_group_of_cc_chain_mul_ne_zero _ _ httne hρρ
+  have hdprod : (t * b) * (t * a) = -((t * t) * (ρ * ρ)) := calc
+    (t * b) * (t * a) = (t * t) * (b * a) := checkPsi_reorder_four _ _ _ _
+    _ = (t * t) * (-(ρ * ρ)) := by rw [hbb]
+    _ = -((t * t) * (ρ * ρ)) := mul_neg_eq_neg_mul_complex _ _
+  have htb : t * b ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero _ _ ht hgb
+  have hta : t * a ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero _ _ ht hga
+  have hinvDen : (t * b)⁻¹ * (t * a)⁻¹ = -((t * t)⁻¹ * (ρ * ρ)⁻¹) := calc
+    (t * b)⁻¹ * (t * a)⁻¹ = ((t * b) * (t * a))⁻¹ := (checkPsi_inverse_product htb hta).symm
+    _ = (-((t * t) * (ρ * ρ)))⁻¹ := by rw [hdprod]
+    _ = -(((t * t) * (ρ * ρ))⁻¹) := checkPsi_inverse_neg hboth
+    _ = -((t * t)⁻¹ * (ρ * ρ)⁻¹) := by rw [checkPsi_inverse_product httne hρρ]
+  calc checkP K M μ * checkP K M ((M : ℤ) + 1 - μ)
+      = ((-ρ) * (t * b)⁻¹) * ((-ρ) * (t * a)⁻¹) := by
+          rw [checkP, checkP, gamma2_neg_thetaTilde_conj K hM μ,
+            checkR_conj K hM μ, complex_div_eq_mul_inv _ _ htb,
+            complex_div_eq_mul_inv _ _ hta]
+    _ = ((-ρ) * (-ρ)) * ((t * b)⁻¹ * (t * a)⁻¹) := checkPsi_reorder_four _ _ _ _
+    _ = (ρ * ρ) * ((t * b)⁻¹ * (t * a)⁻¹) := by rw [checkPsi_neg_mul_neg]
+    _ = (ρ * ρ) * (-((t * t)⁻¹ * (ρ * ρ)⁻¹)) := by rw [hinvDen]
+    _ = -((ρ * ρ) * ((t * t)⁻¹ * (ρ * ρ)⁻¹)) := mul_neg_eq_neg_mul_complex _ _
+    _ = -((t * t)⁻¹ * ((ρ * ρ) * (ρ * ρ)⁻¹)) := by
+          rw [← complex_numbers_form_a_field_mul_assoc (ρ * ρ) (t * t)⁻¹ (ρ * ρ)⁻¹,
+            complex_numbers_form_a_field_mul_comm (ρ * ρ) (t * t)⁻¹,
+            complex_numbers_form_a_field_mul_assoc (t * t)⁻¹ (ρ * ρ) (ρ * ρ)⁻¹]
+    _ = -((t * t)⁻¹ * 1) := by rw [(checkPsi_field_inverse _ hρρ).1]
+    _ = -((t * t)⁻¹) := by rw [complex_numbers_form_a_field_mul_one]
+    _ = -(1 / (4 * (M : ℂ))) := by rw [htt, one_div]
+
+/-- 準備 5 の `u⁺_μu⁺_ν`: 本文と同じ逆元の鎖から独立に求める。 -/
+private theorem checkPPlus_mul_checkPPlus_conj (K : IsingConst) (hM : M ≠ 0) {μ : ℤ}
+    (hr : 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0) :
+    checkPPlus K M μ * checkPPlus K M ((M : ℤ) + 1 - μ) = -(1 / (4 * (M : ℂ))) := by
+  have hρ : ((checkR K M μ : ℝ) : ℂ) ≠ 0 := by
+    intro h0
+    have hRe := congrArg Complex.re h0
+    have hr0 : checkR K M μ = 0 := by
+      simpa only [complex_ofReal_eq_mk, complex_re_mk, Complex.zero_re] using hRe
+    exact hr.ne' hr0
+                                                            -- `ρ=(r,0)` の第1成分と `r>0`
+  have hρρ : (((checkR K M μ : ℝ) : ℂ) * ((checkR K M μ : ℝ) : ℂ)) ≠ 0 :=
+    multiplicative_group_of_cc_chain_mul_ne_zero _ _ hρ hρ
+  have hab : gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ)
+      = -(((checkR K M μ : ℝ) : ℂ) * ((checkR K M μ : ℝ) : ℂ)) :=
+    checkPsi_gamma2_product K M μ
+  have hprod : gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ) ≠ 0 := by
+    rw [hab]
+    exact neg_ne_zero.mpr hρρ
+  have hga : gamma2 K (thetaTilde M μ) ≠ 0 := by
+    intro ha
+    apply hprod
+    rw [ha, complex_zero_times_is_zero]
+  have hgb : gamma2 K (-thetaTilde M μ) ≠ 0 := by
+    intro hb
+    apply hprod
+    rw [hb, complex_times_zero_is_zero]
+  set ρ : ℂ := ((checkR K M μ : ℝ) : ℂ)
+  set t : ℂ := 2 * sqrtM M
+  set a : ℂ := gamma2 K (thetaTilde M μ)
+  set b : ℂ := gamma2 K (-thetaTilde M μ)
+  have hbb : b * a = -(ρ * ρ) := calc
+    b * a = a * b := complex_numbers_form_a_field_mul_comm b a
+    _ = -(ρ * ρ) := hab
+  have htt : t * t = 4 * (M : ℂ) := checkPsi_t_sq M
+  have httne : t * t ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero _ _ ht ht
+  have hboth : (t * t) * (ρ * ρ) ≠ 0 :=
+    multiplicative_group_of_cc_chain_mul_ne_zero _ _ httne hρρ
+  have hdprod : (t * b) * (t * a) = -((t * t) * (ρ * ρ)) := calc
+    (t * b) * (t * a) = (t * t) * (b * a) := checkPsi_reorder_four _ _ _ _
+    _ = (t * t) * (-(ρ * ρ)) := by rw [hbb]
+    _ = -((t * t) * (ρ * ρ)) := mul_neg_eq_neg_mul_complex _ _
+  have htb : t * b ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero _ _ ht hgb
+  have hta : t * a ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero _ _ ht hga
+  have hinvDen : (t * b)⁻¹ * (t * a)⁻¹ = -((t * t)⁻¹ * (ρ * ρ)⁻¹) := calc
+    (t * b)⁻¹ * (t * a)⁻¹ = ((t * b) * (t * a))⁻¹ := (checkPsi_inverse_product htb hta).symm
+    _ = (-((t * t) * (ρ * ρ)))⁻¹ := by rw [hdprod]
+    _ = -(((t * t) * (ρ * ρ))⁻¹) := checkPsi_inverse_neg hboth
+    _ = -((t * t)⁻¹ * (ρ * ρ)⁻¹) := by rw [checkPsi_inverse_product httne hρρ]
+  calc checkPPlus K M μ * checkPPlus K M ((M : ℤ) + 1 - μ)
+      = (ρ * (t * b)⁻¹) * (ρ * (t * a)⁻¹) := by
+          rw [checkPPlus, checkPPlus, gamma2_neg_thetaTilde_conj K hM μ,
+            checkR_conj K hM μ, complex_div_eq_mul_inv _ _ htb,
+            complex_div_eq_mul_inv _ _ hta]
+    _ = (ρ * ρ) * ((t * b)⁻¹ * (t * a)⁻¹) := checkPsi_reorder_four _ _ _ _
+    _ = (ρ * ρ) * (-((t * t)⁻¹ * (ρ * ρ)⁻¹)) := by rw [hinvDen]
+    _ = -((ρ * ρ) * ((t * t)⁻¹ * (ρ * ρ)⁻¹)) := mul_neg_eq_neg_mul_complex _ _
+    _ = -((t * t)⁻¹ * ((ρ * ρ) * (ρ * ρ)⁻¹)) := by
+          rw [← complex_numbers_form_a_field_mul_assoc (ρ * ρ) (t * t)⁻¹ (ρ * ρ)⁻¹,
+            complex_numbers_form_a_field_mul_comm (ρ * ρ) (t * t)⁻¹,
+            complex_numbers_form_a_field_mul_assoc (t * t)⁻¹ (ρ * ρ) (ρ * ρ)⁻¹]
+    _ = -((t * t)⁻¹ * 1) := by rw [(checkPsi_field_inverse _ hρρ).1]
+    _ = -((t * t)⁻¹) := by rw [complex_numbers_form_a_field_mul_one]
+    _ = -(1 / (4 * (M : ℂ))) := by rw [htt, one_div]
+
+/-- 準備 5 の交差係数: `u⁺_μu⁺_ν` の鎖から符号を移す。 -/
+private theorem checkP_mul_checkPPlus_conj (K : IsingConst) (hM : M ≠ 0) {μ : ℤ}
+    (hr : 0 < checkR K M μ) (ht : (2 : ℂ) * sqrtM M ≠ 0) :
+    checkP K M μ * checkPPlus K M ((M : ℤ) + 1 - μ)
+      = (((2 : ℂ) * sqrtM M) * (2 * sqrtM M))⁻¹ := by
+  set ρ : ℂ := ((checkR K M μ : ℝ) : ℂ)
+  set t : ℂ := 2 * sqrtM M
+  set a : ℂ := gamma2 K (thetaTilde M μ)
+  set b : ℂ := gamma2 K (-thetaTilde M μ)
+  have hρ : ρ ≠ 0 := by
+    intro h0
+    have hRe := congrArg Complex.re h0
+    have hr0 : checkR K M μ = 0 := by
+      simpa only [ρ, complex_ofReal_eq_mk, complex_re_mk, Complex.zero_re] using hRe
+    exact hr.ne' hr0
+  have hρρ : ρ * ρ ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero _ _ hρ hρ
+  have hab : a * b = -(ρ * ρ) := checkPsi_gamma2_product K M μ
+  have hprod : a * b ≠ 0 := by
+    rw [hab]
+    exact neg_ne_zero.mpr hρρ
+  have ha : a ≠ 0 := by
+    intro h0
+    apply hprod
+    rw [h0, complex_zero_times_is_zero]
+  have hb : b ≠ 0 := by
+    intro h0
+    apply hprod
+    rw [h0, complex_times_zero_is_zero]
+  have hba : b * a = -(ρ * ρ) := calc
+    b * a = a * b := complex_numbers_form_a_field_mul_comm b a
+    _ = -(ρ * ρ) := hab
+  have htb : t * b ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero _ _ ht hb
+  have hta : t * a ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero _ _ ht ha
+  have hcore : (ρ * ρ) * ((t * b)⁻¹ * (t * a)⁻¹) = -((t * t)⁻¹) := calc
+    (ρ * ρ) * ((t * b)⁻¹ * (t * a)⁻¹)
+        = checkPPlus K M μ * checkPPlus K M ((M : ℤ) + 1 - μ) := by
+          rw [checkPPlus, checkPPlus, gamma2_neg_thetaTilde_conj K hM μ,
+            checkR_conj K hM μ, complex_div_eq_mul_inv _ _ htb,
+            complex_div_eq_mul_inv _ _ hta]
+          exact (checkPsi_reorder_four _ _ _ _).symm
+    _ = -(1 / (4 * (M : ℂ))) := checkPPlus_mul_checkPPlus_conj K hM hr ht
+    _ = -((t * t)⁻¹) := by rw [one_div, checkPsi_t_sq]
+  calc checkP K M μ * checkPPlus K M ((M : ℤ) + 1 - μ)
+      = ((-ρ) * (t * b)⁻¹) * (ρ * (t * a)⁻¹) := by
+          rw [checkP, checkPPlus, gamma2_neg_thetaTilde_conj K hM μ,
+            checkR_conj K hM μ, complex_div_eq_mul_inv _ _ htb,
+            complex_div_eq_mul_inv _ _ hta]
+    _ = ((-ρ) * ρ) * ((t * b)⁻¹ * (t * a)⁻¹) := checkPsi_reorder_four _ _ _ _
+    _ = (-(ρ * ρ)) * ((t * b)⁻¹ * (t * a)⁻¹) := by rw [neg_mul_eq_neg_mul_complex]
+    _ = -((ρ * ρ) * ((t * b)⁻¹ * (t * a)⁻¹)) :=
+          neg_mul_eq_neg_mul_complex _ _
+    _ = -(-((t * t)⁻¹)) := by rw [hcore]
+    _ = (t * t)⁻¹ := complex_double_negation _
 
 /-! ## 準備 2: 係数を残した展開 -/
 
@@ -117,7 +425,8 @@ theorem acomm_checkZY_lincomb (hM : M ≠ 0) {μ ν : ℤ}
           + ((h * u') • (0 : TensorPow M) + (h * h) • (ω • (1 : TensorPow M))) := by
         rw [acomm_checkY_checkZ μ ν]  -- 準備 1
     _ = ((u * u') • (ω • (1 : TensorPow M)) + 0) + (0 + (h * h) • (ω • (1 : TensorPow M))) := by
-        rw [smul_zero, smul_zero]     -- `scalar_multiple_of_zero_matrix` を 2 箇所へ同時適用
+        rw [scalar_smul_zero_tensorPow, scalar_smul_zero_tensorPow]
+                                      -- `scalar_multiple_of_zero_matrix` を 2 箇所へ同時適用
     _ = (u * u') • (ω • (1 : TensorPow M)) + (0 + (h * h) • (ω • (1 : TensorPow M))) := by
         rw [matrix_add_zero_matrix_tensorPow]        -- `matrix_plus_zero_matrix`
     _ = (u * u') • (ω • (1 : TensorPow M)) + (h * h) • (ω • (1 : TensorPow M)) := by
@@ -125,10 +434,13 @@ theorem acomm_checkZY_lincomb (hM : M ≠ 0) {μ ν : ℤ}
     _ = ((u * u') * ω) • (1 : TensorPow M) + ((h * h) * ω) • (1 : TensorPow M) := by
         rw [scalar_multiple_is_associative_tensorPow, scalar_multiple_is_associative_tensorPow]
                                       -- `scalar_multiple_is_associative` を 2 箇所へ同時適用
-    _ = ((u * u') * ω + (h * h) * ω) • (1 : TensorPow M) := (add_smul _ _ _).symm
+    _ = ((u * u') * ω + (h * h) * ω) • (1 : TensorPow M) := by
+        let c : Fin 2 → ℂ := ![(u * u') * ω, (h * h) * ω]
+        have hc := finite_sum_smul_one_tensorPow 1 c (1 : TensorPow M)
+        simpa [c, Fin.sum_univ_two] using hc
                                       -- `finite_sum_of_scalar_multiples_of_one_matrix`（`r = 2`）
     _ = ((u * u' + h * h) * ω) • (1 : TensorPow M) := by
-        rw [add_mul]                  -- ℂ の分配法則
+        rw [complex_numbers_form_a_field_add_mul] -- ℂ の分配法則
 
 /-! ## CAR（原文 `anticommutator_of_check_psi`） -/
 
@@ -146,23 +458,53 @@ theorem checkPsi_car (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
   have hdd : (checkP K M μ * checkP K M ν + checkQ M * checkQ M) * (2 * (M : ℂ) * δ) = 0 := by
     by_cases h : ν = (M : ℤ) + 1 - μ
     · subst h
-      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hr ht, checkQ_mul_checkQ hM]
-      ring
-    · rw [hδ, if_neg h]; ring
+      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hr ht, checkQ_mul_checkQ ht]
+      rw [neg_add_self_complex, complex_zero_times_is_zero]
+    · rw [hδ, if_neg h, complex_times_zero_is_zero, complex_times_zero_is_zero]
   -- 準備 3 と準備 5: `(u^-_μ u^+_ν + h h) ω = δ`
   have hdp : (checkP K M μ * checkPPlus K M ν + checkQ M * checkQ M) * (2 * (M : ℂ) * δ) = δ := by
-    rw [checkPPlus_eq_neg_checkP, mul_neg]
     by_cases h : ν = (M : ℤ) + 1 - μ
     · subst h
-      have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM
-      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hr ht, checkQ_mul_checkQ hM]
-      field_simp
-      norm_num
-    · rw [hδ, if_neg h]; ring
+      set t : ℂ := 2 * sqrtM M
+      have htt : t * t = 4 * (M : ℂ) := checkPsi_t_sq M
+      have httne : t * t ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero _ _ ht ht
+      have hinv : 1 / (4 * (M : ℂ)) = (t * t)⁻¹ := by
+        rw [one_div, htt]
+      rw [hδ, if_pos rfl, checkP_mul_checkPPlus_conj K hM hr ht, checkQ_mul_checkQ ht]
+      rw [hinv]
+      calc ((t * t)⁻¹ + (t * t)⁻¹) * (2 * (M : ℂ) * 1)
+          = ((1 * (t * t)⁻¹ + 1 * (t * t)⁻¹) * (2 * (M : ℂ) * 1)) :=
+              congrArg (fun x : ℂ => x * (2 * (M : ℂ) * 1))
+                (congrArg₂ (· + ·) (complex_numbers_form_a_field_one_mul _).symm
+                  (complex_numbers_form_a_field_one_mul _).symm)
+        _ = (((1 + 1) * (t * t)⁻¹) * (2 * (M : ℂ) * 1)) :=
+              congrArg (fun x : ℂ => x * (2 * (M : ℂ) * 1))
+                (complex_numbers_form_a_field_add_mul 1 1 (t * t)⁻¹).symm
+        _ = (2 * (t * t)⁻¹) * (2 * (M : ℂ) * 1) := by
+              have h11 : (1 : ℂ) + 1 = 2 := by
+                apply Complex.ext <;> norm_num
+              rw [h11]
+        _ = (2 * (t * t)⁻¹) * (2 * (M : ℂ)) := by
+              rw [complex_numbers_form_a_field_mul_one]
+        _ = (2 * 2) * ((t * t)⁻¹ * (M : ℂ)) := checkPsi_reorder_four _ _ _ _
+        _ = (2 * 2) * ((M : ℂ) * (t * t)⁻¹) := by
+              rw [complex_numbers_form_a_field_mul_comm (t * t)⁻¹ (M : ℂ)]
+        _ = ((2 * 2) * (M : ℂ)) * (t * t)⁻¹ :=
+              (complex_numbers_form_a_field_mul_assoc _ _ _).symm
+        _ = (t * t) * (t * t)⁻¹ := by
+              have h22 : (2 : ℂ) * 2 = 4 := calc
+                (2 : ℂ) * 2 = (((2 : ℝ) * 2 : ℝ) : ℂ) := real_inclusion_mul (2 : ℝ) 2
+                _ = 4 := by norm_num
+              rw [h22, ← htt]
+        _ = 1 := (checkPsi_field_inverse _ httne).1
+    · rw [hδ, if_neg h, complex_times_zero_is_zero, complex_times_zero_is_zero]
   -- 準備 3 と準備 5: `(u^+_μ u^+_ν + h h) ω = 0`
   have hpp : (checkPPlus K M μ * checkPPlus K M ν + checkQ M * checkQ M) * (2 * (M : ℂ) * δ) = 0 := by
-    rw [checkPPlus_eq_neg_checkP, checkPPlus_eq_neg_checkP, neg_mul_neg]
-    exact hdd
+    by_cases h : ν = (M : ℤ) + 1 - μ
+    · subst h
+      rw [hδ, if_pos rfl, checkPPlus_mul_checkPPlus_conj K hM hr ht, checkQ_mul_checkQ ht]
+      rw [neg_add_self_complex, complex_zero_times_is_zero]
+    · rw [hδ, if_neg h, complex_times_zero_is_zero, complex_times_zero_is_zero]
   refine ⟨?_, ?_, ?_⟩
   · -- 第 1 式
     calc acomm (checkPsiDag K M μ) (checkPsiDag K M ν)

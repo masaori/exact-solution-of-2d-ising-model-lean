@@ -1647,7 +1647,7 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 9 },
     title: { tex: String.raw`\check{Z}, \check{Y} \text{: anticommutation relations}` },
     labels: ["anticommutator_of_check_Z_Y"],
-    lean: ["Ising2D.acomm_checkZ_checkZ_of_mem", "Ising2D.acomm_checkZ_checkY", "Ising2D.acomm_checkY_checkY_of_mem", "Ising2D.acomm_checkY_checkZ", "Ising2D.acomm_checkZ_checkZ", "Ising2D.acomm_checkY_checkY"],
+    lean: ["Ising2D.acomm_checkZ_checkZ_of_mem", "Ising2D.acomm_checkZ_checkY", "Ising2D.acomm_checkY_checkY_of_mem", "Ising2D.acomm_checkZ_checkZ", "Ising2D.acomm_checkY_checkY"],
     statement: [
       paragraph([
         "Let ",
@@ -6498,7 +6498,7 @@ g
     origin: { path: "structured-latex/content/016_even_sector_fermions.ts", ordinal: 5 },
     title: { tex: String.raw`\check\psi \text{: anticommutation relations}` },
     labels: ["anticommutator_of_check_psi"],
-    lean: ["Ising2D.checkPsi_car'", "Ising2D.checkPsi_car"],
+    lean: ["Ising2D.checkPsi_car'", "Ising2D.checkPsi_car", "Ising2D.acomm_checkY_checkZ"],
     statement: [
       paragraph([
         "For ",

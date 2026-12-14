@@ -34,14 +34,14 @@ theorem checkPsi_car_of_necSuf (K : IsingConst) (hM : M ≠ 0) {μ ν : ℤ}
   have hzero : (checkP K M μ * checkP K M ν + checkQ M * checkQ M) * (2 * (M : ℂ) * δ) = 0 := by
     by_cases h : ν = (M : ℤ) + 1 - μ
     · subst h
-      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hr ht, checkQ_mul_checkQ hM]
+      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hr ht, checkQ_mul_checkQ ht]
       ring
     · rw [hδ, if_neg h]; ring
   have hone : (-(checkP K M μ * checkP K M ν) + checkQ M * checkQ M) * (2 * (M : ℂ) * δ) = δ := by
     by_cases h : ν = (M : ℤ) + 1 - μ
     · subst h
       have hMC : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM
-      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hr ht, checkQ_mul_checkQ hM]
+      rw [hδ, if_pos rfl, checkP_mul_checkP_conj K hM hr ht, checkQ_mul_checkQ ht]
       field_simp
       norm_num
     · rw [hδ, if_neg h]; ring

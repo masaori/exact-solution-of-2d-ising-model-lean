@@ -22,13 +22,13 @@
   **008 章の `ψ` と違い、平方根の分枝を選ぶ仮定（`hbr`）が要らない**のはこのためである
   （人手 `anticommutator_of_check_psi` の Step 1 の指摘そのもの）。
   `r` は非負実数として一意に定まり、`(r : ℂ)^2 = -(γ_2(θ̃_μ)γ_2(-θ̃_μ))` が無条件に成り立つ
-  （`checkR_sq`）。
+  （採用経路では `relation_of_gamma_2_theta_tilde` の実数の二乗の式を直接使う）。
 * 人手の「定義が意味をもつ」段落は、係数の分母 `u := 2_ℂ s`・`d := u b` が `ℂ^×` に属することを
   `diagonalization_check_P_D` Step 1 から引く（Lean では `checkU_ne_zero`・`checkD_ne_zero`、`ClaimEigenATildeDiag.lean`。
   Lean の割り算は分母 `0` でも値を返すので、定義そのものに仮定は要らない）。`r > 0`（人手は `relation_of_gamma_2_theta_tilde` (4)。Lean は `absGamma2_pos_of_ne_zero`）を
   使う反交換関係の具体版は、`r > 0` と `t ≠ 0` を仮定に取り、人手どおり `def_check_fermi` の前置き・後段の具体版
   `checkFermi_r_pos`・`checkFermi_u_d_ne_zero`（`ClaimCommutationVPlusCheckPsi.lean`）から受け取る。
-  （`γ_2(-θ̃_μ) ≠ 0` は反交換関係の証明で `(r_μ)_ℂ ≠ 0` と `checkR_sq` から示すので、別に仮定しない。）
+  （`γ_2(-θ̃_μ) ≠ 0` は反交換関係の証明で `(r_μ)_ℂ ≠ 0` と `relation_of_gamma_2_theta_tilde` から示すので、別に仮定しない。）
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexConjugate
@@ -39,7 +39,6 @@ import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma1Lo
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimConjugateIndex
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRecoverZYFromCheckZY
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
-import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionInclusionOfNaturalNumbersIntoComplexNumbers
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRelationGamma2Tilde
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
@@ -281,19 +280,6 @@ theorem gamma1R_thetaTilde_conj (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
 noncomputable def checkR (K : IsingConst) (M : ℕ) (μ : ℤ) : ℝ :=
   Real.sqrt (Complex.normSq (gamma2 K (thetaTilde M μ)))
 
-/-- **分枝の議論が要らないことの核**: `(r : ℂ)^2 = -(γ_2(θ̃_μ) γ_2(-θ̃_μ))` が**無条件**に成り立つ。
-
-008 章では `t^2 = γ_2(θ_μ)γ_2(-θ_μ)` を満たす `t` を仮定として受け取るため
-`t = ±r i` の自由度が残り、`μ` と `ν` で同じ分枝を選ぶ仮定 `hbr` が必要だった。 -/
-theorem checkR_sq (K : IsingConst) (M : ℕ) (μ : ℤ) :
-    ((checkR K M μ : ℝ) : ℂ) ^ 2
-      = -(gamma2 K (thetaTilde M μ) * gamma2 K (-thetaTilde M μ)) := by
-  rw [gamma2_mul_gamma2_neg_eq_neg_absSq]
-  simp only [Complex.ofReal_neg, neg_neg]
-  change ((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ) ^ 2
-    = ((absGamma2 K (thetaTilde M μ) ^ 2 : ℝ) : ℂ)
-  exact (Complex.ofReal_pow _ 2).symm
-
 /-- 人手 `abs_basic_properties` (1) の `|(x, y)| = √(x^2 + y^2)` を、`checkR` の表し方 `√(normSq ·)` で読んだもの。
 二乗は `def_power_of_real_number` の冪（mathlib の `^ 2`）である。mathlib の `Complex.normSq ⟨x, y⟩` は積 `x x + y y` なので、
 `square_of_real_number_is_product` で冪へ戻す。 -/
@@ -382,21 +368,6 @@ theorem sqrtM_ne_zero {M : ℕ} (hM : M ≠ 0) : sqrtM M ≠ 0 := by
                                       -- `inclusion_rr_to_cc`: `(0_ℝ)_ℂ = (0, 0)`
       _ = 0 := complex_re_mk 0 0      -- `def_real_imag_parts`: `Re((0, 0)) = 0`
   exact hpos.ne' h0                   -- 段 2: 第 1 成分 `√M_col` は `0` でない
-
-/-- `σ^2 = (M_col)_ℂ`（人手 `anticommutator_of_check_psi` の `s := √((M_col)_ℝ)`、`σ := s_ℂ`。`(M_col)_ℂ` は
-`antiperiodic_exp_sum` の ℤ の元の略記 `a_ℂ := (ι_{ℤ→ℝ}(a))_ℂ` である）。Lean は `M_col` を `ι_{ℕ→ℤ}(M)`（`M ∈ ℕ`）と書くので、
-`inclusion_nn_to_cc` の定義によりこれは `ι_{ℕ→ℂ}(M)` であり、一致の補題で `Nat.cast` の形へ移す。 -/
-@[simp]
-theorem sqrtM_sq (M : ℕ) : sqrtM M ^ 2 = (M : ℂ) :=
-  calc sqrtM M ^ 2 = ((Real.sqrt M ^ 2 : ℝ) : ℂ) := (Complex.ofReal_pow _ _).symm
-                                      -- `s` の定義と、`(·)_ℂ` が冪を保つこと
-    _ = ((M : ℝ) : ℂ) := by rw [(real_sqrt_nonneg_and_sq _ (Nat.cast_nonneg M)).2]
-                                      -- `definition_of_sqrt_r_positive` の `y^2 = x`（`x → M_col`。根号の中 `ι_{ℤ→ℝ}(M_col) ≥ 0`）
-    _ = inclusionNNtoCC M := by
-          rw [inclusionNNtoCC, inclusionNNtoZZ_eq_natCast, inclusionZZtoRR_eq_intCast, Int.cast_natCast]
-                                      -- `inclusion_nn_to_cc`: `(ι_{ℤ→ℝ}(ι_{ℕ→ℤ}(M)))_ℂ = ι_{ℕ→ℂ}(M)`（Lean の `(M : ℝ)` は `ι_{ℤ→ℝ}(ι_{ℕ→ℤ}(M))`）
-    _ = (M : ℂ) := inclusionNNtoCC_eq_natCast M
-                                      -- `ι_{ℕ→ℂ}` と Lean の `Nat.cast`（ℕ → ℂ）の一致
 
 /-! ## `ψ̌_μ^†`, `ψ̌_μ` の定義（人手 `def_check_fermi`） -/
 

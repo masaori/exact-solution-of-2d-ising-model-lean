@@ -50,6 +50,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfSumIsSumOfNegations
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 
 namespace Ising2D
 
@@ -316,10 +317,6 @@ theorem acomm_checkZ_checkY (μ ν : ℤ) : acomm (checkZ M μ) (checkY M ν) = 
         simp_rw [hzero]
       -- (∵ finite_sum_of_zero_matrices)
     _ = 0 := by simp_rw [Finset.sum_const_zero]
-
-/-- `[check(Y)_μ, check(Z)_ν]₊ = 0`（上の左右を入れ替えた形）。 -/
-theorem acomm_checkY_checkZ (μ ν : ℤ) : acomm (checkY M μ) (checkZ M ν) = 0 := by
-  rw [acomm_comm]; exact acomm_checkZ_checkY ν μ
 
 /-! ## `μ, ν ∈ 𝓜̌` に絞った形（原文の主張そのもの） -/
 

@@ -1,11 +1,8 @@
 /-
-# ℕ から ℂ への包含写像（具体版）
+# ℕ から ℂ への包含写像（参照用）
 
-正本: `structured-latex/content/000_calculation_formulae_00_09.ts`
-（`calc_formulae_definition_inclusion_nn_to_cc`、ラベル **`inclusion_nn_to_cc`**）
-
-人手は `ι_{ℕ→ℂ} : ℕ → ℂ` を、名前の付いた三つの写像の合成 `ι_{ℕ→ℂ}(n) := (ι_{ℤ→ℝ}(ι_{ℕ→ℤ}(n)))_ℂ` と定める
-（`inclusion_nn_to_zz`・`inclusion_zz_to_rr`・`inclusion_rr_to_cc`）。具体版 `inclusionNNtoCC` も同じ合成で定める。
+`ι_{ℕ→ℂ} : ℕ → ℂ` を、三つの写像の合成 `ι_{ℕ→ℂ}(n) := (ι_{ℤ→ℝ}(ι_{ℕ→ℤ}(n)))_ℂ` と定める
+別経路である。採用した本文はこの写像を定義せず、最終定理の証明にも使わない。
 
 Lean の ℕ から ℂ への写像 `Nat.cast` との一致は、補題一本 `inclusionNNtoCC_eq_natCast` で示す。
 ほかの具体版は ℕ の元を ℂ へ送るのに `Nat.cast` を使っているので、人手の `ι_{ℕ→ℂ}` を引く段はこの補題を通して

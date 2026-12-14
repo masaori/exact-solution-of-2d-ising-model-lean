@@ -45,6 +45,8 @@ Lean も `negSpinConf_twice`（`def_negated_row_configuration` を 2 回と `−
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteProductsOfComplexOnesAndWithZeroFactor
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixOperationsOverMultiIndices
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimOpenChainSpinSums
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonD0GCommuteAndDiagonalAction
@@ -99,9 +101,9 @@ open Classical in
 1 行目 `(f_{ι(s)})_{ord(s')} = (f_{ι(s)})_{ν(ι(s'))}`（`config_numbering_equals_kronecker_numbering`）は、Lean では
 ベクトルの添字が `ι(s')` そのものなので（`PartitionFunction/TransferMatrixRepresentation/DefinitionTransferMatrix.lean` 冒頭の「行列の添字」）、
 添字の読み方であって段は無い。2 行目は `basisVec_apply_eq_prod`、3 行目は人手の場合分けである:
-`s = s'` なら全ての因子が `(e_i)_i = 1_ℂ` で、積は `finite_product_of_complex_ones`（Lean は `Finset.prod_const_one`）。
+`s = s'` なら全ての因子が `(e_i)_i = 1_ℂ` で、積は `finite_product_of_complex_ones`。
 `s ≠ s'` なら `ι` の単射性（`configBasisIso_eq_iff`）より、ある `m` で `ι(s)_m ≠ ι(s')_m` となってその因子は `0_ℂ`、
-積は `finite_product_with_zero_factor_is_zero`（Lean は `Finset.prod_eq_zero`）。 -/
+積は `finite_product_with_zero_factor_is_zero`。 -/
 theorem basisVec_configBasisIso_apply (s s' : SpinConf M) :
     basisVec (configBasisIso M s) (configBasisIso M s') = if s = s' then 1 else 0 :=
   calc basisVec (configBasisIso M s) (configBasisIso M s')
@@ -117,19 +119,24 @@ theorem basisVec_configBasisIso_apply (s s' : SpinConf M) :
                 (Pi.single (configBasisIso M s m) (1 : ℂ) : Fin 2 → ℂ) (configBasisIso M s m)
               = ∏ _m : Fin M, (1 : ℂ) :=
                 Finset.prod_congr rfl fun m _ => Pi.single_eq_same _ _
-            _ = 1 := Finset.prod_const_one  -- `finite_product_of_complex_ones`
+            _ = 1 := by
+              by_cases hM : M = 0
+              · subst M
+                simp
+              · exact finite_product_of_complex_ones M (Nat.one_le_iff_ne_zero.mpr hM)
         · -- `s ≠ s'`: `ι` の単射性より `ι(s)_m ≠ ι(s')_m` なる `m` があり、その因子は `0_ℂ`
           rw [if_neg h]
           have hne : configBasisIso M s ≠ configBasisIso M s' :=
             fun hc => h ((configBasisIso_eq_iff s s').mp hc)
           obtain ⟨m, hm⟩ := Function.ne_iff.mp hne
-          -- `finite_product_with_zero_factor_is_zero`
-          exact Finset.prod_eq_zero (Finset.mem_univ m) (Pi.single_eq_of_ne (Ne.symm hm) _)
+          exact finite_product_with_zero_factor_is_zero M (by have := m.isLt; omega)
+            (fun k => (Pi.single (configBasisIso M s k) (1 : ℂ) : Fin 2 → ℂ)
+              (configBasisIso M s' k)) m (Pi.single_eq_of_ne (Ne.symm hm) _)
 
 /-- **人手 準備 (P5) の列の読み取りの 4 行**: `X ∈ Mat(2^{M_col},ℂ)` について
 `(Xf_{ι(s)})_{ord(s')} = X_{ord(s'),ord(s)}`。
 
-2 行目の `finite_sum_with_single_nonzero_term`（Lean は `Finset.sum_eq_single`）の仮定は人手どおりに示す:
+2 行目の `finite_sum_with_single_nonzero_term` の仮定は人手どおりに示す:
 `row_configuration_numbering_bijective` より `l ≠ ord(s)` の番号は `t ≠ s` なる `l = ord(t)` と書け
 （Lean では `ι` の全射性 `(configBasisIso M).surjective`）、(P5) より `(f_{ι(s)})_l = 0_ℂ`、
 `complex_times_zero_is_zero` より `X_{ord(s'),l}(f_{ι(s)})_l = 0_ℂ` である。 -/
@@ -142,8 +149,7 @@ theorem mulVec_basisVec_configBasisIso_apply (X : TensorPow M) (s s' : SpinConf 
     _ = X (configBasisIso M s') (configBasisIso M s)
           * basisVec (configBasisIso M s) (configBasisIso M s) := by
         -- `finite_sum_with_single_nonzero_term`
-        refine Finset.sum_eq_single (configBasisIso M s) (fun l _ hl => ?_)
-          (fun hs => absurd (Finset.mem_univ _) hs)
+        refine finite_sum_with_single_nonzero_term_fintype _ (configBasisIso M s) (fun l hl => ?_)
         obtain ⟨t, rfl⟩ := (configBasisIso M).surjective l
         have hst : s ≠ t := fun hc => hl (by rw [hc])
         rw [basisVec_configBasisIso_apply, if_neg hst, complex_times_zero_is_zero]  -- (P5)・`complex_times_zero_is_zero`
@@ -167,8 +173,7 @@ theorem mul_apply_configBasisIso_of_single_nonzero {A : TensorPow M} (X : Matrix
         rw [tensorPow_mul_matrix_conf_apply]                       -- `mat_mult`
     _ = A (configBasisIso M s) (configBasisIso M u) * X (configBasisIso M u) J := by
         -- `finite_sum_with_single_nonzero_term`
-        refine Finset.sum_eq_single (configBasisIso M u) (fun k _ hk => ?_)
-          (fun h => absurd (Finset.mem_univ _) h)
+        refine finite_sum_with_single_nonzero_term_fintype _ (configBasisIso M u) (fun k hk => ?_)
         obtain ⟨t, rfl⟩ := (configBasisIso M).surjective k
         have htu : t ≠ u := fun hc => hk (by rw [hc])
         rw [hA t htu, complex_zero_times_is_zero]                  -- `complex_zero_times_is_zero`
