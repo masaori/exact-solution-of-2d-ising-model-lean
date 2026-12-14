@@ -66,6 +66,17 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowCommutatorViaAnticommutators
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimTensorPowMatrixMultiplicationContinuity
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfMatricesDistributes
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfNegatedMatrices
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarIdentityCommutes
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixDifferenceZeroIffEqual
 
@@ -116,24 +127,18 @@ theorem matExp_mul_eq_mul_matExp_add_smul_one {X a : TensorPow M} {c : ℂ}
   -- Step 5: 部分和の等式とその両辺の極限。
   have hsum_mul (N : ℕ) (f : ℕ → TensorPow M) :
       (∑ n ∈ Finset.range N, f n) * a = ∑ n ∈ Finset.range N, f n * a := by
-    induction N with
+    cases N with
     | zero => simp
-    | succ N ih =>
-        rw [Finset.sum_range_succ, Finset.sum_range_succ]
-        calc
-          ((∑ n ∈ Finset.range N, f n) + f N) * a
-              = (∑ n ∈ Finset.range N, f n) * a + f N * a := add_mul_matrix_tensorPow _ _ _
-          _ = (∑ n ∈ Finset.range N, f n * a) + f N * a := by rw [ih]
+    | succ N =>
+        simpa only [← Fin.sum_univ_eq_sum_range] using
+          finite_sum_mul_of_matrices_tensorPow a N (fun n : Fin (N + 1) => f n)
   have hmul_sum (N : ℕ) (f : ℕ → TensorPow M) :
       a * (∑ n ∈ Finset.range N, f n) = ∑ n ∈ Finset.range N, a * f n := by
-    induction N with
+    cases N with
     | zero => simp
-    | succ N ih =>
-        rw [Finset.sum_range_succ, Finset.sum_range_succ]
-        calc
-          a * ((∑ n ∈ Finset.range N, f n) + f N)
-              = a * (∑ n ∈ Finset.range N, f n) + a * f N := mul_add_matrix_tensorPow _ _ _
-          _ = (∑ n ∈ Finset.range N, a * f n) + a * f N := by rw [ih]
+    | succ N =>
+        simpa only [← Fin.sum_univ_eq_sum_range] using
+          mul_finite_sum_of_matrices_tensorPow a N (fun n : Fin (N + 1) => f n)
   have hpartial (N : ℕ) :
       (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a =
         a * (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • Y ^ n) := by
@@ -173,8 +178,13 @@ theorem matExp_mul_eq_mul_matExp_add_smul_one {X a : TensorPow M} {c : ℂ}
       Filter.atTop (nhds (a * matExp Y)) :=
     (tendsto_iff_norm_sub_tendsto_zero).mpr
       (mul_left_tendsto_tensorPow a _ (matExp Y) ((tendsto_iff_norm_sub_tendsto_zero).mp hY))
-  apply tendsto_nhds_unique hlimX
-  exact hlimY.congr' (Filter.Eventually.of_forall fun N => (hpartial N).symm)
+  have hlimY' : Filter.Tendsto
+      (fun N => (∑ n ∈ Finset.range N, ((n.factorial : ℂ))⁻¹ • X ^ n) * a)
+      Filter.atTop (nhds (a * matExp Y)) :=
+    hlimY.congr' (Filter.Eventually.of_forall fun N => (hpartial N).symm)
+  exact matrix_limit_unique _ _ _
+    ((tendsto_iff_norm_sub_tendsto_zero).mp hlimX)
+    ((tendsto_iff_norm_sub_tendsto_zero).mp hlimY')
 
 /-- 人手証明の Step 6 の準備 8 の可換性: `(X + cI)(-X) = (-X)(X + cI)`。 -/
 theorem add_smul_one_mul_neg_comm (X : TensorPow M) (c : ℂ) :
@@ -225,16 +235,108 @@ set_option backward.isDefEq.respectTransparency false in
 /-- 汎用のスカラー行列指数を級数の冪・部分和・極限から得る版。 -/
 theorem matExp_conj_eigen {X a : TensorPow M} {c : ℂ} (h : X * a - a * X = c • a) :
     matExp X * a * matExp (-X) = Complex.exp c • a := by
+  have scalar_one_eq_diagonal (z : ℂ) :
+      z • (1 : TensorPow M) = Matrix.diagonal (fun _ => z) := by
+    ext i j
+    rw [Matrix.smul_apply, Matrix.one_apply, Matrix.diagonal_apply]
+    by_cases hij : i = j
+    · simp only [hij, ↓reduceIte]
+      change z * 1 = z
+      exact complex_numbers_form_a_field_mul_one z
+    · simp only [hij, ↓reduceIte]
+      change z * 0 = 0
+      exact complex_times_zero_is_zero z
   have hscalar : matExp (c • (1 : TensorPow M)) = Complex.exp c • (1 : TensorPow M) := by
-    rw [show c • (1 : TensorPow M) = Matrix.diagonal (fun _ => c) by
-      simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) c)]
+    rw [scalar_one_eq_diagonal c]
     rw [matExp_diagonal]
-    simpa using (Matrix.smul_one_eq_diagonal (m := Conf M) (Complex.exp c)).symm
+    exact (scalar_one_eq_diagonal (Complex.exp c)).symm
   exact matExp_conj_eigen_of_scalar h hscalar
 
 /-! ## 準備 5: `X̌` との交換子の展開 -/
 
 variable (K : IsingConst) (g : ℤ → ℂ)
+
+private theorem smul_zero_tensorPow_concrete (c : ℂ) : c • (0 : TensorPow M) = 0 := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  apply numberedMatrix_injective hord hσ
+  calc
+    numberedMatrix σ (c • (0 : TensorPow M)) = c • numberedMatrix σ (0 : TensorPow M) :=
+      numberedMatrix_smul c 0
+    _ = c • (0 : Matrix (Fin n) (Fin n) ℂ) := rfl
+    _ = 0 := matrix_smul_zero_matrix c
+    _ = numberedMatrix σ (0 : TensorPow M) := rfl
+
+private theorem sub_sub_sub_cancel_right_tensorPow (A B C : TensorPow M) :
+    (A - B) - (C - B) = A - C := by
+  ext i k
+  change (A i k - B i k) - (C i k - B i k) = A i k - C i k
+  calc
+    (A i k - B i k) - (C i k - B i k)
+        = (A i k - B i k) + -(C i k - B i k) := sub_eq_add_neg _ _
+    _ = (A i k - B i k) + (B i k - C i k) := by
+      rw [← complex_reversed_difference]
+    _ = (A i k + -B i k) + (B i k + -C i k) := by
+      rw [sub_eq_add_neg, sub_eq_add_neg]
+    _ = A i k + (-B i k + (B i k + -C i k)) :=
+      complex_numbers_form_a_field_add_assoc _ _ _
+    _ = A i k + ((-B i k + B i k) + -C i k) := by
+      rw [← complex_numbers_form_a_field_add_assoc (-B i k) (B i k) (-C i k)]
+    _ = A i k + (0 + -C i k) := by rw [neg_add_self_complex]
+    _ = A i k + -C i k := by rw [complex_zero_plus_is_original]
+    _ = A i k - C i k := (sub_eq_add_neg _ _).symm
+
+private theorem sub_mul_tensorPow_expanded (A B C : TensorPow M) :
+    (A - B) * C = A * C - B * C := by
+  calc
+    (A - B) * C = (A + -B) * C := by rw [sub_eq_add_neg_tensorPow]
+    _ = A * C + (-B) * C := add_mul_matrix_tensorPow _ _ _
+    _ = A * C + -(B * C) := by rw [neg_mul_matrix_tensorPow]
+    _ = A * C - B * C := (sub_eq_add_neg_tensorPow _ _).symm
+
+private theorem mul_sub_tensorPow_expanded (A B C : TensorPow M) :
+    C * (A - B) = C * A - C * B := by
+  calc
+    C * (A - B) = C * (A + -B) := by rw [sub_eq_add_neg_tensorPow]
+    _ = C * A + C * (-B) := mul_add_matrix_tensorPow _ _ _
+    _ = C * A + -(C * B) := by rw [mul_neg_matrix_tensorPow]
+    _ = C * A - C * B := (sub_eq_add_neg_tensorPow _ _).symm
+
+private theorem sum_mul_tensorPow_all (C : TensorPow M) (A : Fin M → TensorPow M) :
+    (∑ j, A j) * C = ∑ j, A j * C := by
+  cases M with
+  | zero => simp
+  | succ r => exact finite_sum_mul_of_matrices_tensorPow C r A
+
+private theorem mul_sum_tensorPow_all (C : TensorPow M) (A : Fin M → TensorPow M) :
+    C * (∑ j, A j) = ∑ j, C * A j := by
+  cases M with
+  | zero => simp
+  | succ r => exact mul_finite_sum_of_matrices_tensorPow C r A
+
+private theorem sum_sub_tensorPow_all (A B : Fin M → TensorPow M) :
+    (∑ j, (A j - B j)) = (∑ j, A j) - (∑ j, B j) := by
+  cases M with
+  | zero => simp
+  | succ r =>
+      calc
+        (∑ j, (A j - B j)) = ∑ j, (A j + -B j) := by
+          apply Finset.sum_congr rfl
+          intro j _
+          exact sub_eq_add_neg_tensorPow _ _
+        _ = (∑ j, A j) + (∑ j, -B j) := by
+          ext i k
+          calc
+            (∑ j, (A j + -B j)) i k = ∑ j, (A j + -B j) i k :=
+              finite_sum_of_matrices_entrywise r _ i k
+            _ = ∑ j, (A j i k + (-B j) i k) := by simp only [Matrix.add_apply]
+            _ = (∑ j, A j i k) + (∑ j, (-B j) i k) :=
+              finite_sum_of_complex_sums (r + 1) _ _
+            _ = (∑ j, A j) i k + (∑ j, -B j) i k := by
+              rw [finite_sum_of_matrices_entrywise r A i k,
+                finite_sum_of_matrices_entrywise r (fun j => -B j) i k]
+            _ = ((∑ j, A j) + (∑ j, -B j)) i k := (Matrix.add_apply _ _ i k).symm
+        _ = (∑ j, A j) + -(∑ j, B j) := by rw [neg_finite_sum_tensorPow r B]
+        _ = (∑ j, A j) - (∑ j, B j) := (sub_eq_add_neg_tensorPow _ _).symm
 
 /-- 本文 `anticommutator_of_check_psi` の三式を、Step 1・1′ へ渡す形。 -/
 def CheckPsiCAR (K : IsingConst) (M : ℕ) : Prop :=
@@ -266,15 +368,15 @@ theorem lie_checkX_eq_sum (W : TensorPow M) :
       _ = c • ((P - U) * W) - c • (W * (P - U)) := by
           rw [mul_smul_matrix_tensorPow]                  -- `scalar_multiple_factors_out_of_right_factor`
       _ = c • (P * W - U * W) - c • (W * (P - U)) := by
-          rw [Matrix.sub_mul]                             -- 準備 2 の第 1 式
+          rw [sub_mul_tensorPow_expanded]                  -- 準備 2 の第 1 式
       _ = c • (P * W - U * W) - c • (W * P - W * U) := by
-          rw [Matrix.mul_sub]                             -- 準備 2 の第 2 式
+          rw [mul_sub_tensorPow_expanded]                  -- 準備 2 の第 2 式
       _ = c • (P * W - U * W) - c • (W * P - U * W) := by
           rw [hUW]                                        -- 準備 1 を右辺から左辺へ
       _ = c • ((P * W - U * W) - (W * P - U * W)) := by
           exact (smul_sub_tensorPow _ _ _).symm           -- `scalar_multiple_distributes_over_matrix_difference`
       _ = c • (P * W - W * P) := by
-          rw [sub_sub_sub_cancel_right]                   -- 準備 3
+          rw [sub_sub_sub_cancel_right_tensorPow]         -- 準備 3
   calc checkX K M g * W - W * checkX K M g
       = (∑ j : Fin M, g (finIndexToZZ M j) •
             (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) * W
@@ -285,17 +387,17 @@ theorem lie_checkX_eq_sum (W : TensorPow M) :
             (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) * W)
           - W * (∑ j : Fin M, g (finIndexToZZ M j) •
             (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) := by
-        rw [Finset.sum_mul]                               -- `finite_sum_of_matrices_distributes_in_left_factor`
+        rw [sum_mul_tensorPow_all]                        -- `finite_sum_of_matrices_distributes_in_left_factor`
     _ = (∑ j : Fin M, (g (finIndexToZZ M j) •
             (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) * W)
           - (∑ j : Fin M, W * (g (finIndexToZZ M j) •
             (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U))) := by
-        rw [Finset.mul_sum]                               -- `finite_sum_of_matrices_distributes_in_right_factor`
+        rw [mul_sum_tensorPow_all]                        -- `finite_sum_of_matrices_distributes_in_right_factor`
     _ = ∑ j : Fin M, ((g (finIndexToZZ M j) •
             (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U)) * W
           - W * (g (finIndexToZZ M j) •
             (checkPsiDag K M (finIndexToZZ M j) * checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j) - U))) := by
-        rw [Finset.sum_sub_distrib]                       -- 準備 4 を右辺から左辺へ
+        rw [sum_sub_tensorPow_all]                        -- 準備 4 を右辺から左辺へ
     _ = _ := Finset.sum_congr rfl fun j _ => hterm _ _    -- `[C_ν, W]` の式を各項へ同時適用
 
 /-! ## Step 1 / Step 1': 1 項ぶんの交換子 -/
@@ -411,7 +513,7 @@ theorem lie_checkX_checkPsiDag
         refine finite_sum_of_matrices_with_single_nonzero_term
           (fun j : Fin M => g (finIndexToZZ M j) •
             ((if j = j₀ then (1 : ℂ) else 0) • checkPsiDag K M (finIndexToZZ M j))) j₀ fun j hj => ?_
-        rw [if_neg hj, zero_smul_tensorPow, smul_zero]
+        rw [if_neg hj, zero_smul_tensorPow, smul_zero_tensorPow_concrete]
                                                           -- `finite_sum_of_matrices_with_single_nonzero_term`
     _ = g (finIndexToZZ M j₀) • ((1 : ℂ) • checkPsiDag K M (finIndexToZZ M j₀)) := by
         rw [if_pos rfl]                                   -- `def_kronecker_delta`
@@ -452,7 +554,7 @@ theorem lie_checkX_checkPsi
           (fun j : Fin M => g (finIndexToZZ M j) •
             (-((if j = Fin.rev j₀ then (1 : ℂ) else 0)
               • checkPsi K M ((M : ℤ) + 1 - finIndexToZZ M j)))) (Fin.rev j₀) fun j hj => ?_
-        rw [if_neg hj, zero_smul_tensorPow, neg_zero, smul_zero]
+        rw [if_neg hj, zero_smul_tensorPow, neg_zero, smul_zero_tensorPow_concrete]
                                                           -- `finite_sum_of_matrices_with_single_nonzero_term`
     _ = g (finIndexToZZ M (Fin.rev j₀)) •
           (-((if Fin.rev j₀ = Fin.rev j₀ then (1 : ℂ) else 0) • checkPsi K M (finIndexToZZ M j₀))) := by

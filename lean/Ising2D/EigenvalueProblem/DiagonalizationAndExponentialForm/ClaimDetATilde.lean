@@ -48,6 +48,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.Defini
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenATildeDiag
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfComplexNumberIsProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimExpOfNegativeIRealAsCosMinusISin
@@ -272,8 +273,11 @@ theorem complex_sub_sq_chain (x y : ℂ) :
         rw [← complex_numbers_form_a_field_add_mul (-1 : ℂ) (-1) (x * y)]
                           -- 9 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ
     _ = x * x + (((-1) + (-1) : ℝ) : ℂ) * (x * y) + ((-1) * (-1)) * (y * y) := by
-        rw [← real_inclusion_add, Complex.ofReal_neg, Complex.ofReal_one]
-                          -- 10 行目: `real_inclusion_preserves_finite_sum` を `m = 2` で（2 項の場合の `real_inclusion_preserves_sum`。`-1_ℂ` は略記 `(-1)_ℂ`）
+        have hsum : ((-1 : ℂ) + (-1 : ℂ)) = (((-1) + (-1) : ℝ) : ℂ) := by
+          simpa only [Fin.sum_univ_two, Complex.ofReal_neg, Complex.ofReal_one] using
+            real_inclusion_of_finite_sum 2 (fun _ => (-1 : ℝ))
+        rw [hsum]
+                          -- 10 行目: `real_inclusion_preserves_finite_sum` を `m = 2` で（`-1_ℂ` は略記 `(-1)_ℂ`）
     _ = x * x + (((-1) + (-1) : ℝ) : ℂ) * (x * y) + (((-1) * (-1) : ℝ) : ℂ) * (y * y) := by
         rw [← real_inclusion_mul (-1) (-1), Complex.ofReal_neg, Complex.ofReal_one]
                           -- 11 行目: `real_inclusion_preserves_product`
