@@ -61,10 +61,6 @@ section RowVector
 
 variable {A : Type*} [AddCommMonoid A] [Module ℂ A]
 
-/-- 行ベクトルと単位行列の積: `(A_0, B_0) I = (A_0, B_0)`（行ベクトルと `2×2` 行列の積の定義）。
-`T_V_plus_eq_T_check_Vprime_on_check_Z_Y` の Step 1 が使う。 -/
-theorem rowMul_one (p : A × A) : rowMul p (1 : Matrix (Fin 2) (Fin 2) ℂ) = p := by
-  simp [rowMul]
 
 /-- **人手 proof の準備 3**: `T((A_0, B_0) G) = (T(A_0), T(B_0)) G`（`T` の線型性を 2 列へ同時適用）。 -/
 theorem rowApply_rowMul (T : A → A) (hTlin : PreservesLinComb T) (p : A × A)

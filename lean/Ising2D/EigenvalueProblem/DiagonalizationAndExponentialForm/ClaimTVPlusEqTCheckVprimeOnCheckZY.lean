@@ -14,15 +14,13 @@
 | 人手の箇所 | Lean |
 | --- | --- |
 | 準備 1（`ψ̌_μ^†, ψ̌_μ` を `Ž_μ, Y̌_μ` で書く 7 個の等号） | `checkPsi_row_eq_rowMul_checkPmat`（`ClaimCommutationVPlusCheckPsi.lean`） |
-| 準備 2 の鎖 `X_l = q_{1l}Ψ_1 + q_{2l}Ψ_2`（`P̌_μ P̌_μ^{-1} = I` から 14 個の等号） | `checkZY_row_eq_rowMul_checkPmat_inv` の `calc` と `checkZ_eq_checkPmat_inv_col`・`checkY_eq_checkPmat_inv_col` |
+| 準備 2 の鎖 `X_l = q_{1l}Ψ_1 + q_{2l}Ψ_2`（`P̌_μ P̌_μ^{-1} = I` から 14 個の等号） | `rowMul_one_checkZY` の単一非零項の有限和、`rowMul_rowMul` の二重和の鎖、`checkZY_row_eq_rowMul_checkPmat_inv`、`checkZ_eq_checkPmat_inv_col`・`checkY_eq_checkPmat_inv_col` |
 | 準備 2 が使う `P̌_μ P̌_μ^{-1} = I` | `Matrix.mul_nonsing_inv` と `det_checkPmat_ne_zero`（`diagonalization_check_P_D`） |
 | 準備 3（`T_{(V^{(+)})} = T_{V^{(+)}}`、`T_{(V̌')} = T_{V̌'}`） | 呼び出し元が `TConj` の線型写像を渡すこと |
 | 本体の 10 個の等号（`l = 1, 2`） | `eq_on_checkZY_of_eq_on_checkPsi` の 2 つの `calc` と `TVPlus_eq_TCheckVprime_on_checkZY` の 2 つの `calc` |
 
-申し送り: 人手の準備 2 は行列の組の積の結合律を使わず、成分の和の入れ替えの鎖で `X_l = q_{1l}Ψ_1 + q_{2l}Ψ_2` を示す。
-Lean の `checkZY_row_eq_rowMul_checkPmat_inv` は旧い Step 1（`rowMul_one`・`rowMul_rowMul`）のままで、1 対 1 の対応の見直しが要る。
-本文の準備 2 が引く `scalar_multiple_is_associative`・`finite_double_sum_of_matrices_interchange` は、Lean では `rowMul_rowMul` の中で使われるだけで、本文の行とは対応しない。
-本体は人手が一本の鎖（`T_{(V^{(+)})}(X_l)` から `T_{(V̌')}(X_l)` まで）で書き、Lean は Step 2 と Step 3 の `calc` に分けている。
+準備 2 の最初の三行は `rowMul_one_checkZY` が、残る成分の和の入れ替えは `rowMul_rowMul` が受け持つ。
+本体の一本の鎖は、`TVPlus_eq_TCheckVprime_on_checkZY_generic` と実際の転送行列への特殊化に分けて書く。
 
 `eq_on_checkZY_of_eq_on_checkPsi` は任意の ℂ 線型写像で述べる。
 `TVPlus_eq_TCheckVprime_on_checkZY_generic` は `T_{(V̌')}` の側に可逆元 `V̌'` による共役を渡し、
@@ -39,6 +37,9 @@ import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimActionTC
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCommutationVPlusCheckPsi
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCheckFermiActionsUnconditional
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheck
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesWithSingleNonzeroTerm
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 
 namespace Ising2D
 
@@ -48,6 +49,29 @@ variable {M : ℕ}
 
 /-! ## 人手 Step 1: `Ž_μ, Y̌_μ` を `ψ̌_μ^†, ψ̌_μ` で書く -/
 
+/-- 単位行列との行ベクトル積。人手の準備 2 の最初の三行を、各成分の有限和で読む。 -/
+private theorem rowMul_one_checkZY (p : TensorPow M × TensorPow M) :
+    rowMul p (1 : Matrix (Fin 2) (Fin 2) ℂ) = p := by
+  let X : Fin 2 → TensorPow M := ![p.1, p.2]
+  have hcol (l : Fin 2) :
+      (∑ i : Fin 2, (1 : Matrix (Fin 2) (Fin 2) ℂ) i l • X i) = X l := by
+    have hzero (i : Fin 2) (hi : i ≠ l) :
+        (1 : Matrix (Fin 2) (Fin 2) ℂ) i l • X i = 0 := by
+      have hentry : (1 : Matrix (Fin 2) (Fin 2) ℂ) i l = 0 := by simp [hi]
+      rw [hentry]
+      exact zero_smul_tensorPow (X i)
+    calc
+      (∑ i : Fin 2, (1 : Matrix (Fin 2) (Fin 2) ℂ) i l • X i)
+          = (1 : Matrix (Fin 2) (Fin 2) ℂ) l l • X l :=
+            finite_sum_of_matrices_with_single_nonzero_term _ l hzero
+      _ = X l := by
+        have hdiag : (1 : Matrix (Fin 2) (Fin 2) ℂ) l l = 1 := by simp
+        rw [hdiag]
+        exact one_smul_tensorPow (X l)
+  apply Prod.ext
+  · convert hcol 0 using 1 <;> simp [rowMul, X, Fin.sum_univ_two]
+  · convert hcol 1 using 1 <;> simp [rowMul, X, Fin.sum_univ_two]
+
 /-- **人手 Step 1 の鎖**: `(Ž_μ, Y̌_μ) = (ψ̌_μ^†, ψ̌_μ) P̌_μ^{-1}`。 -/
 theorem checkZY_row_eq_rowMul_checkPmat_inv (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
     (checkZ M μ, checkY M μ)
@@ -56,7 +80,7 @@ theorem checkZY_row_eq_rowMul_checkPmat_inv (P : IsingParam) (hM : M ≠ 0) (μ 
     isUnit_iff_ne_zero.2 (det_checkPmat_ne_zero P hM μ)               -- `det P̌_μ ≠ 0`
   calc (checkZ M μ, checkY M μ)
       = rowMul (checkZ M μ, checkY M μ) (checkPmat P.const M μ * (checkPmat P.const M μ)⁻¹) := by
-        rw [Matrix.mul_nonsing_inv _ hdet, rowMul_one]                  -- `P̌_μ P̌_μ^{-1} = I`、`(A_0, B_0) I = (A_0, B_0)`
+        rw [Matrix.mul_nonsing_inv _ hdet, rowMul_one_checkZY]         -- `P̌_μ P̌_μ^{-1} = I`、人手の準備 2 の最初の三行
     _ = rowMul (rowMul (checkZ M μ, checkY M μ) (checkPmat P.const M μ)) (checkPmat P.const M μ)⁻¹ :=
         (rowMul_rowMul _ _ _).symm                                      -- 結合律
     _ = rowMul (checkPsiDag P.const M μ, checkPsi P.const M μ) (checkPmat P.const M μ)⁻¹ := by

@@ -18,6 +18,7 @@ import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimTVPlusEq
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRecoverZYFromCheckZY
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesScalarMultiple
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowConjugationPreservesFiniteSum
 import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimTensorPowConjugationIsRingHom
 
 namespace Ising2D
@@ -44,8 +45,18 @@ theorem TConj_eq_of_eq_on_checkZY (hM : M ≠ 0) (u v : (TensorPow M)ˣ)
         (Units.mul_inv w) (Units.inv_mul w) a b)
   have hsmul (w : (TensorPow M)ˣ) (c : ℂ) (a : TensorPow M) :
       TConj w (c • a) = c • TConj w a := by
-    simpa only [TConj_apply, TConjMatrix, zero_smul, add_zero] using
-      (linearity_of_T_on_check w c 0 a 0)
+    simpa only [TConj_apply] using
+      (conj_smul_tensorPow (w : TensorPow M)
+        (((w⁻¹ : (TensorPow M)ˣ) : TensorPow M)) (Units.mul_inv w) (Units.inv_mul w) c a)
+  have hsum (w : (TensorPow M)ˣ) (X : Fin M → TensorPow M) :
+      TConj w (∑ j, X j) = ∑ j, TConj w (X j) := by
+    cases M with
+    | zero => exact (hM rfl).elim
+    | succ r =>
+        simpa only [TConj_apply] using
+          (conj_finite_sum_tensorPow (w : TensorPow (r + 1))
+            (((w⁻¹ : (TensorPow (r + 1))ˣ) : TensorPow (r + 1)))
+            (Units.mul_inv w) (Units.inv_mul w) r X)
   have hmul (w : (TensorPow M)ˣ) (a b : TensorPow M) :
       TConj w (a * b) = TConj w a * TConj w b := by
     exact Conjugation.conj_mul_tensorPow (w : TensorPow M)
@@ -66,13 +77,33 @@ theorem TConj_eq_of_eq_on_checkZY (hM : M ≠ 0) (u v : (TensorPow M)ˣ)
       intro a b ha hb
       change TConj u (a * b) = TConj v (a * b)
       rw [hmul u, hmul v, ha, hb] }
-  have hAll : E = ZYGenerated M :=
-    (checkZ_checkY_generate_algebra hM E hE hZ hY).trans (Z_Y_generate_algebra M).symm
+  have hFourier (X : Fin M → TensorPow M)
+      (hX : ∀ j, TConj u (X j) = TConj v (X j)) (m : Fin M) :
+      TConj u (((M : ℂ))⁻¹ • ∑ μ : Fin M,
+        checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ) • X μ) =
+      TConj v (((M : ℂ))⁻¹ • ∑ μ : Fin M,
+        checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ) • X μ) := by
+    let a : Fin M → ℂ := fun μ => checkPhase M (-(finIndexToZZ M m)) (finIndexToZZ M μ)
+    calc
+      TConj u (((M : ℂ))⁻¹ • ∑ μ : Fin M, a μ • X μ)
+          = ((M : ℂ))⁻¹ • TConj u (∑ μ : Fin M, a μ • X μ) := hsmul u _ _
+      _ = ((M : ℂ))⁻¹ • ∑ μ : Fin M, TConj u (a μ • X μ) := by rw [hsum u]
+      _ = ((M : ℂ))⁻¹ • ∑ μ : Fin M, a μ • TConj u (X μ) := by simp_rw [hsmul u]
+      _ = ((M : ℂ))⁻¹ • ∑ μ : Fin M, a μ • TConj v (X μ) := by simp_rw [hX]
+      _ = ((M : ℂ))⁻¹ • ∑ μ : Fin M, TConj v (a μ • X μ) := by simp_rw [hsmul v]
+      _ = ((M : ℂ))⁻¹ • TConj v (∑ μ : Fin M, a μ • X μ) := by rw [hsum v]
+      _ = TConj v (((M : ℂ))⁻¹ • ∑ μ : Fin M, a μ • X μ) := (hsmul v _ _).symm
+  have hZorig (m : Fin M) : TConj u (Z m) = TConj v (Z m) := by
+    rw [Z_eq_inverse_dft_check hM m]
+    exact hFourier (fun μ => checkZ M (finIndexToZZ M μ)) hZ m
+  have hYorig (m : Fin M) : TConj u (Y m) = TConj v (Y m) := by
+    rw [Y_eq_inverse_dft_check hM m]
+    exact hFourier (fun μ => checkY M (finIndexToZZ M μ)) hY m
+  have hZY : ZYClosed M E := { hE with containsZ := hZorig, containsY := hYorig }
   intro x
   have hx : x ∈ ZYGenerated M := by rw [Z_Y_generate_algebra]; trivial
   change x ∈ E
-  rw [hAll]
-  exact hx
+  exact hx E hZY
 
 /-- **原文 `T_V_plus_eq_T_check_Vprime` の生成元から全行列への段**。
 

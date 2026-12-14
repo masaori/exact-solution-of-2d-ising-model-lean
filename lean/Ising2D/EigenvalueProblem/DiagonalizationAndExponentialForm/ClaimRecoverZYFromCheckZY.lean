@@ -14,9 +14,6 @@
   `Z_j = (1/M) ∑_{μ=1}^{M} check(Z)_μ e^{ij θ~_μ}`,
   `Y_j = (1/M) ∑_{μ=1}^{M} check(Y)_μ e^{ij θ~_μ}`
 
-とくに `check(Z)_1,…,check(Z)_M, check(Y)_1,…,check(Y)_M` は `Mat(2^M, ℂ)` を
-単位的 `ℂ` 代数として生成する。
-
 ## 形式化の方針
 
 整数運動量版（(−) セクターの章の `ClaimRecoverZYFromHatZY.lean` の `inverse_dft_integer`）と同じく、まず族 `x : Fin M → TensorPow M`
@@ -247,32 +244,5 @@ theorem Y_eq_inverse_dft_check (hM : M ≠ 0) (m : Fin M) :
   rw [recover_checkY hM, scalar_multiple_is_associative_tensorPow, inv_mul_cancel₀ (Nat.cast_ne_zero.2 hM), one_smul_tensorPow]
                                     -- `scalar_multiple_is_associative`、`c` は逆元、`scalar_multiple_by_one`
 
-/-! ## 生成性 -/
-
-/-- 復元公式で `check(Z), check(Y)` を含む四則閉包は全行列を含む。 -/
-theorem checkZ_checkY_generate_algebra (hM : M ≠ 0)
-    (A : Set (TensorPow M)) (hA : MatrixClosed M A)
-    (hCheckZ : ∀ μ : Fin M, checkZ M (finIndexToZZ M μ) ∈ A)
-    (hCheckY : ∀ μ : Fin M, checkY M (finIndexToZZ M μ) ∈ A) :
-    A = Set.univ := by
-  have hZ : ∀ m : Fin M, Z m ∈ A := by
-    intro m
-    rw [Z_eq_inverse_dft_check hM m]
-    apply hA.closedSmul
-    apply hA.sum_mem
-    intro μ _
-    exact hA.closedSmul _ (hCheckZ μ)
-  have hY : ∀ m : Fin M, Y m ∈ A := by
-    intro m
-    rw [Y_eq_inverse_dft_check hM m]
-    apply hA.closedSmul
-    apply hA.sum_mem
-    intro μ _
-    exact hA.closedSmul _ (hCheckY μ)
-  have hZY : ZYClosed M A := { hA with containsZ := hZ, containsY := hY }
-  apply Set.eq_univ_of_forall
-  intro X
-  have hX : X ∈ ZYGenerated M := by rw [Z_Y_generate_algebra]; trivial
-  exact hX A hZY
 
 end Ising2D
