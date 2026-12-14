@@ -11,7 +11,7 @@
 特殊化の中身は、係数を `ℂ`、`g := γ_1(θ)`、`a := γ_2(θ)`、`b := γ_2(-θ)`、`s := |γ_2(θ)|` とし、
 `A(θ) = !![g, a; -b, g]`（`AMat_eq`、人手 `def_gamma1_gamma2_of_theta`）、
 `λ_{±,μ} = g ± s`（`lambdaPlusR_ofReal`・`lambdaMinusR_ofReal`）、
-`a b = -s^2`（`gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq`、人手 `relation_of_gamma_2_theta_tilde` (2)）
+`a b = -s^2`（`gamma2_mul_gamma2_neg_eq_neg_absSq` と実数の包含による符号・冪の変換、人手 `relation_of_gamma_2_theta_tilde` (2)）
 を渡すことだけである（Step 1 の det の鎖だけは、具体版と同じく (2) の形 `a b = (-|γ_2(θ)|^2)_ℂ`（`gamma2_mul_gamma2_neg_eq_neg_absSq`）と
 乗法の準同型 `ι_{ℝ→ℂ}`（`Complex.ofRealHom`）を渡す）。仮定として渡す `γ_2` の関係は `a b = -r^2` だけで、具体版の Step 2 が経る
 `b = -ā` と `a ā = r^2` の 2 段は渡していない（`a b = -r^2` 自体は上流で `b = -ā` から導かれている）。
@@ -45,14 +45,14 @@ theorem det_AMat_sub_smul_eq_zero_iff_of_necSuf (lam : ℂ) :
     (AMat K θ - lam • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0
       ↔ lam = ((lambdaPlusR K θ : ℝ) : ℂ) ∨ lam = ((lambdaMinusR K θ : ℝ) : ℂ) := by
   rw [AMat_eq, lambdaPlusR_ofReal, lambdaMinusR_ofReal]
-  exact NecSuf.skew2_det_eq_zero_iff _ _ _ _ lam (gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq K θ)
+  exact NecSuf.skew2_det_eq_zero_iff _ _ _ _ lam ((by simpa only [Complex.ofReal_neg, Complex.ofReal_pow] using gamma2_mul_gamma2_neg_eq_neg_absSq K θ))
 
 /-- **`eigenvalue_AMat_iff`（Step 1 の主張）を `NecSuf.skew2_eigenvalue_iff` の特殊化として導いたもの**。 -/
 theorem eigenvalue_AMat_iff_of_necSuf (lam : ℂ) :
     IsEigenvalue (AMat K θ) lam
       ↔ lam = ((lambdaPlusR K θ : ℝ) : ℂ) ∨ lam = ((lambdaMinusR K θ : ℝ) : ℂ) := by
   rw [AMat_eq, lambdaPlusR_ofReal, lambdaMinusR_ofReal]
-  exact NecSuf.skew2_eigenvalue_iff _ _ _ _ lam (gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq K θ)
+  exact NecSuf.skew2_eigenvalue_iff _ _ _ _ lam ((by simpa only [Complex.ofReal_neg, Complex.ofReal_pow] using gamma2_mul_gamma2_neg_eq_neg_absSq K θ))
 
 /-- **`lambdaPlusR_ne_lambdaMinusR`（Step 1 の末尾）を `NecSuf.skew2_eigenvalues_ne` の特殊化（係数 `ℝ`）として導いたもの**。 -/
 theorem lambdaPlusR_ne_lambdaMinusR_of_necSuf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
@@ -65,14 +65,14 @@ theorem AMat_mulVec_eigen_pos_of_necSuf :
     AMat K θ *ᵥ ![-((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)]
       = ((lambdaPlusR K θ : ℝ) : ℂ) • ![-((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)] := by
   rw [AMat_eq, lambdaPlusR_ofReal]
-  exact NecSuf.skew2_mulVec_pos _ _ _ _ (gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq K θ)
+  exact NecSuf.skew2_mulVec_pos _ _ _ _ ((by simpa only [Complex.ofReal_neg, Complex.ofReal_pow] using gamma2_mul_gamma2_neg_eq_neg_absSq K θ))
 
 /-- **`AMat_mulVec_eigen_neg`（Step 2）を `NecSuf.skew2_mulVec_neg` の特殊化として導いたもの**。 -/
 theorem AMat_mulVec_eigen_neg_of_necSuf :
     AMat K θ *ᵥ ![((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)]
       = ((lambdaMinusR K θ : ℝ) : ℂ) • ![((absGamma2 K θ : ℝ) : ℂ), gamma2 K (-θ)] := by
   rw [AMat_eq, lambdaMinusR_ofReal]
-  exact NecSuf.skew2_mulVec_neg _ _ _ _ (gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq K θ)
+  exact NecSuf.skew2_mulVec_neg _ _ _ _ ((by simpa only [Complex.ofReal_neg, Complex.ofReal_pow] using gamma2_mul_gamma2_neg_eq_neg_absSq K θ))
 
 /-- **`AMat_mulVec_smul_eigen_pos`（Step 2 の `c` 倍）を `NecSuf.mulVec_smul_of_mulVec_eq` の特殊化として導いたもの**。 -/
 theorem AMat_mulVec_smul_eigen_pos_of_necSuf (c : ℂ) :
@@ -93,7 +93,7 @@ theorem AMat_mul_checkPmat_of_necSuf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (
       = checkPmat P.const M μ * checkDmat P.const M μ := by
   rw [AMat_eq, checkDmat, lambdaPlusR_ofReal, lambdaMinusR_ofReal]
   exact NecSuf.skew2_mul_of_cols _ _ _ _ _
-    (gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq P.const (thetaTilde M μ))
+    ((by simpa only [Complex.ofReal_neg, Complex.ofReal_pow] using gamma2_mul_gamma2_neg_eq_neg_absSq P.const (thetaTilde M μ)))
     (checkPmat_col_pos P hM μ) (checkPmat_col_neg P hM μ)
 
 /-- **`det_checkPmat_eq_mul_inv`（`diagonalization_check_P_D` Step 3 の鎖の 1〜28 行目）を

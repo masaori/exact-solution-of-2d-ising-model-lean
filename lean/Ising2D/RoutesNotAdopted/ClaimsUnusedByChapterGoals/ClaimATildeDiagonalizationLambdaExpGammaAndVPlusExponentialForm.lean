@@ -1,7 +1,7 @@
 /-
 # `A(θ̃_μ)` の対角化と `V^{(+)}` の指数表示の章の章末の主張
 
-対応する人手証明（正本は `structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts`）:
+対応する人手証明（参照先は `structured-latex/notes/blocks_unreached_from_final_theorems.ts`）:
 
 * `diagonalization_and_exponential_form_claim_A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form`
   （ラベル **`A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form`**）
@@ -27,7 +27,7 @@
 
 人手の主張は既存の主張を並べるだけなので、必要十分版は置かない。
 -/
-import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimVPlusEqCExpSumCheckNumberOperator
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimVPlusEqCExpSumCheckNumberOperator
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCheckFermiResultsUnconditional
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenATildeDiag
 

@@ -1414,7 +1414,7 @@ Q_{s+1}
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 7 },
     title: { tex: String.raw`\check{\mathcal{M}} \text{: taking the conjugate index inside it}` },
     labels: ["conjugate_index_of_check_Z_Y"],
-    lean: ["Ising2D.thetaTilde_conj", "Ising2D.checkPhase_conj'", "Ising2D.checkZ_conj", "Ising2D.checkY_conj", "Ising2D.checkPhase_conj"],
+    lean: ["Ising2D.thetaTilde_conj", "Ising2D.checkPhase_conj'", "Ising2D.checkPhase_conj"],
     statement: [
       paragraph([
         "For ",

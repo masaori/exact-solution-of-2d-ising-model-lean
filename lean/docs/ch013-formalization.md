@@ -58,7 +58,7 @@
 | `Ising2D.neg_I_mul_real_inclusion_neg` | (2) の準備の第二の鎖 `(-i)(-x)_ℂ = i x_ℂ`（人手の 7 行。積の像は `real_inclusion_mul`） | 同上 (2) |
 | `Ising2D.checkPhase_conj'` | (2) `e^{-ijθ~_{M+1-μ}} = e^{ijθ~_μ}`（主張の左辺からの鎖の 15 行。二項の和の像は `real_inclusion_add`） | 同上 (2) |
 | `Ising2D.checkPhase_conj` | (2) の右辺を `2M` 乗根の位相因子で書いた形 | 同上 (2) |
-| `Ising2D.checkZ_conj` / `checkY_conj`（`ClaimConjugateIndex.lean`） | (3) `check(Z)_{M+1-μ} = check(Z)_{1-μ}` | 同上 (3) |
+| `Ising2D.checkZ_conj` / `checkY_conj`（`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimCheckZYConjugateIndex.lean`） | `check(Z)_{M+1-μ} = check(Z)_{1-μ}`（本文から参照用ノートへ移した主張） | 同上の (3)（参照用ノート） |
 | `Ising2D.checkZ_conj_eq`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimH1H2ViaCheckZY.lean`） | (2) を使った `check(Z)_{M+1-μ}` の展開形（参照用ノートへ退避した `H_1, H_2` の証明だけが使う） | 同上 |
 | `Ising2D.sum_sum_smul_two_deltaM_smul_one` | 証明中の行「`1 ≤ j,k ≤ M` では `δ^M_{(j,k)} = 1 ⟺ j = k`」（二重和の `j = k` の項だけが残る） | `anticommutator_of_check_Z_Y` |
 | `Ising2D.deltaMod_neg_sub_one` | 証明中の行 `δ^M_{(κ,0)} = δ^M_{(μ+ν,1)}`（`κ = -(μ+ν-1)`。`def_delta_M`） | `anticommutator_of_check_Z_Y` |

@@ -1812,7 +1812,6 @@ targets=(
   Ising2D.absGamma2_thetaTilde_sq_pos_of_necSuf
   Ising2D.neg_absGamma2_thetaTilde_sq_neg_of_necSuf
   Ising2D.gamma2_mul_conj_eq_absGamma2_sq
-  Ising2D.gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq
   Ising2D.factor_identity_thetaTilde
   Ising2D.charPoly_factor_thetaTilde
   Ising2D.det_AMat_sub_smul_eq_zero_iff
