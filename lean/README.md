@@ -275,8 +275,8 @@ cd lean
   | `000_calculation_formulae_20_29.ts` の `<first_and_second_projections>` | `Ising2D/MathematicalTools/AnglesPolarCoordinatesComplexProductsAndQuotients/DefinitionFirstAndSecondProjections.lean`（射影 `polarPr1`・`polarPr2`。定義なので必要十分版は無い） |
   | `000_calculation_formulae_20_29.ts` の `<def_phi_cartesian>` | `Ising2D/MathematicalTools/AnglesPolarCoordinatesComplexProductsAndQuotients/DefinitionPhiCartesian.lean`（`phiCartesian`。定義なので必要十分版は無い） |
   | `000_calculation_formulae_20_29.ts` の `<def_phi_polar>` | `Ising2D/MathematicalTools/AnglesPolarCoordinatesComplexProductsAndQuotients/DefinitionPhiPolar.lean`（`phiPolar`。定義なので必要十分版は無い） |
-  | `000_calculation_formulae_30_44.ts` の `<def_sqrt_cc>` | `Ising2D/MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot/DefinitionSqrtOfComplexNumber.lean`（`sqrtCC`。定義なので必要十分版は無い） |
-  | `000_calculation_formulae_30_44.ts` の `<sqrt_expansion_via_polar>` | `Ising2D/MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot/ClaimSqrtExpansionViaPolar.lean`（必要十分版は無い） |
+  | 参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` の `<def_sqrt_cc>` | `Ising2D/RoutesNotAdopted/TrigonometryAndPolarForm/DefinitionSqrtOfComplexNumber.lean`（`sqrtCC`。定義なので必要十分版は無い） |
+  | 参照用ノート `trigonometry_and_polar_form_replaced_by_imported_properties.ts` の `<sqrt_expansion_via_polar>` | `Ising2D/RoutesNotAdopted/TrigonometryAndPolarForm/ClaimSqrtExpansionViaPolar.lean`（必要十分版は無い） |
   | `020_critical_point.ts` の `<arctan_zero>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/ClaimArctanZero.lean`（必要十分版は無い） |
   | `000_calculation_formulae_30_44.ts` の `<def_abs_arg>` の絶対値 | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionComplexAbsoluteValue.lean`（mathlib の `‖z‖` が `φ_polar` の六つの場合のそれぞれで代表の第 1 成分に等しいことの補題 `complex_norm_mk_eq_first_component_of_phi_polar`。定義なので必要十分版は無い。偏角の具体版は無い） |
   | `020_critical_point.ts` の `<def_derivative_of_real_function>` | `Ising2D/MathematicalTools/TrigonometricEstimatesFiniteSumsAndIntegrals/DefinitionDerivativeOfRealFunction.lean`（補題 `real_deriv_eq_of_hasDerivAt`。定義なので必要十分版は無い） |
