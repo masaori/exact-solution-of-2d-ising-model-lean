@@ -19,6 +19,9 @@ Matrix.smul_apply	PREMISE	def_matrix_scalar_multiple	本文が定める複素数
 Matrix.transpose_apply	PREMISE	def_matrix_transpose	本文が定める複素行列の転置の各成分の式である。	Matrix.Complex
 Matrix.one_apply	PREMISE	def_identity_matrix	本文が定める複素行列の単位行列の対角成分と非対角成分の式である。	Matrix.Complex
 Matrix.zero_apply	PREMISE	def_zero_matrix	本文が定める複素行列の零行列の各成分が零となる式である。	Matrix.Complex
+Matrix.ext	PREMISE	mat_mult	本文が複素行列を成分で定めるため、すべての成分が等しい二つの複素行列は等しいという等号の判定である。	Matrix.Complex
+Matrix.ext_iff	PREMISE	mat_mult	本文が複素行列を成分で定めるため、すべての成分が等しいことと二つの複素行列が等しいことの同値である。	Matrix.Complex
+Matrix.of_apply	PREMISE	mat_mult	本文の複素行列の成分表示に対する、成分関数から作った行列の成分を読む式である。	Matrix.Complex
 Matrix.diagonal_apply	DIFFERENT	-	mathlib は構成子 Matrix.diagonal の成分式を述べる。本文は任意の複素行列で非対角成分が零となることを対角行列の条件として定める。
 Matrix.sub_apply	PREMISE	def_matrix_difference	本文が定める複素行列の差 (A−B)ᵢⱼ=Aᵢⱼ−Bᵢⱼ の式である。	Matrix.Complex
 Matrix.neg_apply	PREMISE	def_matrix_negation	本文が定める複素行列の符号反転 (−A)ᵢⱼ=−Aᵢⱼ の式である。	Matrix.Complex
@@ -51,3 +54,9 @@ Complex.zero_re	PREMISE	inclusion_rr_to_cc	本文の略記 0_C=(0_R)_C と r_C=(
 Complex.zero_im	PREMISE	inclusion_rr_to_cc	本文の略記 0_C=(0_R)_C と r_C=(r,0) による零元の虚部の式である。
 Complex.one_re	PREMISE	inclusion_rr_to_cc	本文の略記 1_C=(1_R)_C と r_C=(r,0) による単位元の実部の式である。
 Complex.one_im	PREMISE	inclusion_rr_to_cc	本文の略記 1_C=(1_R)_C と r_C=(r,0) による単位元の虚部の式である。
+Complex.eta	PREMISE	definition_of_cc	本文の複素数の台集合 C=R² における、実部と虚部の組がもとの複素数であるという成分表示である。
+Complex.ext	PREMISE	definition_of_cc	本文の複素数の台集合 C=R² における、二成分が等しい組は等しいという等号の判定である。
+Complex.ofRealHom_eq_coe	DIFFERENT	-	mathlib が持つ環準同型 Complex.ofRealHom と強制型変換の一致を述べる。本文は実数から複素数への包含を r↦(r,0) と定める。
+Complex.ofReal_natCast	PREMISE	inclusion_rr_to_cc	自然数を実数へ入れてから複素数へ包含した値と自然数を直接複素数へ入れた値が等しいという、本文の包含の略記である。
+Complex.ofReal_intCast	PREMISE	inclusion_rr_to_cc	整数を実数へ入れてから複素数へ包含した値と整数を直接複素数へ入れた値が等しいという、本文の包含の略記である。
+Complex.ofReal_ofNat	PREMISE	inclusion_rr_to_cc	自然数の数詞を実数へ入れてから複素数へ包含した値と複素数の数詞が等しいという、本文の包含の略記である。
