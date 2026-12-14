@@ -12,6 +12,29 @@ const UNUSED = paragraph<Label>([
 
 export default defineNotes([
   {
+    id: "note_pauli_matrix_products_unused_commutativity_observation",
+    targets: ["pauli_matrix_products"],
+    title: { text: "Pauli 行列の積の証明後の可換性の補足" },
+    body: [
+      paragraph(["【本文の主張から外した証明後の補足。理由: 六つの積公式の証明にも後続の証明にも使われないため。】"]),
+      paragraph([
+        "六つの積公式を確かめた後の補足: ",
+        math(String.raw`\sigma^x\sigma^x = I`),
+        " より ",
+        math(String.raw`\sigma^x`),
+        " は自身と可換である。また単位行列 ",
+        math(String.raw`I`),
+        " は ",
+        math(String.raw`\mathrm{Mat}(2,\mathbb{C})`),
+        " の任意の元 ",
+        math(String.raw`A`),
+        " と可換である。〔identity_matrix_is_left_unit_of_mat_mult〕と〔identity_matrix_is_right_unit_of_mat_mult〕より ",
+        math(String.raw`IA = A = AI`),
+        "。",
+      ]),
+    ],
+  },
+  {
     id: "note_periodicity_of_check_fermi_index_periodicity",
     targets: ["periodicity_of_check_fermi"],
     title: { text: "フェルミ角の添字 M 周期性" },
