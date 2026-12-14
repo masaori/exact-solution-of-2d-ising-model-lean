@@ -263,10 +263,10 @@ targets=(
   Ising2D.centralizer_is_scalar_of_necSuf
   Ising2D.E_mul_E_of_necSuf
   Ising2D.one_eq_sum_E_of_necSuf
-  # --- 全章の土台（Representation.lean。必要十分版の行列単位は NecSuf/MatrixUnits.lean）と、転送行列・射影の章の一部 ---
+  # --- 行列の土台、クロネッカー積の行列単位、転送行列・射影の章の一部 ---
   Ising2D.tensorPowAlgEquiv
-  Ising2D.E_mul_E
-  Ising2D.one_eq_sum_E
+  Ising2D.end_iso_step3_basisMat_mul
+  Ising2D.end_iso_step4_one_eq_sum
   Ising2D.NecSuf.single_mul_single_eq_ite
   Ising2D.NecSuf.one_eq_sum_single
   Ising2D.matExp_hasSum
@@ -952,8 +952,12 @@ targets=(
   Ising2D.nat_factorial_zero_and_succ
   Ising2D.nat_factorial_ne_zero
   Ising2D.finset_sum_range_complex_eq_finite_sum_of_complex_numbers_from_index_zero
-  Ising2D.complex_norm_mk_eq_first_component_of_phi_polar
-  Ising2D.abs_basic_properties
+  Ising2D.complex_norm_mk_eq_sqrt_sq_add_sq
+  Ising2D.abs_basic_properties_sq
+  Ising2D.abs_basic_properties_eq_zero_iff
+  Ising2D.abs_basic_properties_mul
+  Ising2D.abs_basic_properties_add_le
+  Ising2D.abs_basic_properties_ofReal
   Ising2D.matrix_frobenius_norm_eq_sqrt_sum_sq
   Ising2D.matrix_frobenius_norm_nonneg
   Ising2D.matrix_norm_add_le

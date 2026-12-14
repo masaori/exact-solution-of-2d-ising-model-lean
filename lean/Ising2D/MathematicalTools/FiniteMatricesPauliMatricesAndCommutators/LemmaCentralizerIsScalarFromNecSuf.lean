@@ -1,12 +1,12 @@
 /-
 # 全行列と可換な行列はスカラー（具体版を必要十分版から導く）
 
-具体版 `LemmaCentralizerIsScalar.lean` の主張（人手 `centralizer_is_scalar`）と、その Step 2 の具体版
-`Representation.lean` の `E_mul_E`・`one_eq_sum_E` を、必要十分版の特殊化として得る。
+具体版 `LemmaCentralizerIsScalar.lean` の主張（人手 `centralizer_is_scalar`）と、参照用の
+`Matrix.single` の行列単位の積・単位元の公式を、必要十分版の特殊化として得る。
 
 * `centralizer_is_scalar`: `NecSuf/ScalarCentral.lean` の `NecSuf.centralizer_is_scalar_commSemiring` を
   係数 `α := ℂ`、添字 `n := Conf M` へ特殊化する（一般の添字の `Matrix n n ℂ` の版も置く）。
-* `E_mul_E`・`one_eq_sum_E`: `NecSuf/MatrixUnits.lean` の `NecSuf.single_mul_single_eq_ite`・
+* 参照用の `E_mul_E`・`one_eq_sum_E`: `NecSuf/MatrixUnits.lean` の `NecSuf.single_mul_single_eq_ite`・
   `NecSuf.one_eq_sum_single` を係数 `ℂ`、添字 `Conf M` へ特殊化する。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.LemmaCentralizerIsScalar

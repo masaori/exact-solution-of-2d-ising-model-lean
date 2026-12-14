@@ -425,7 +425,7 @@ theorem relation_of_gamma_2_nonzero_general_theta (P : IsingParam) (θ : ℝ)
     have hn : ‖gamma2 P.const θ‖ = 0 := by
       rw [Complex.norm_def]
       exact h
-    exact (abs_basic_properties.2.2.1 (gamma2 P.const θ)).1 hn
+    exact (abs_basic_properties_eq_zero_iff (gamma2 P.const θ)).1 hn
   have hr : 0 < absGamma2 P.const θ := lt_of_le_of_ne hnonneg (Ne.symm hne)
   have hr2 : 0 < absGamma2 P.const θ ^ 2 := by
     calc (0 : ℝ)

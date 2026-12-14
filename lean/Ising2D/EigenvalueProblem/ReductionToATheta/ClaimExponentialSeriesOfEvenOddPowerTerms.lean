@@ -408,7 +408,7 @@ theorem evenOddBeta_sub_sinh_abs_le (x : ℝ) (N : ℕ) :
 
 ノルムは `def_matrix_norm` の行列ノルム（成分の絶対値の二乗和の平方根）と値が一致する mathlib の Frobenius ノルムである
 （一致は `matrix_frobenius_norm_eq_sqrt_sum_sq`。`ClaimScalarSequenceTimesMatrixConverges.lean` と同じ入れ方）。
-`‖A‖ ≥ 0`・`|c| ≥ 0` は `matrix_frobenius_norm_nonneg`・`complex_norm_mk_eq_first_component_of_phi_polar` の最後の成分で引く。人手 `matrix_norm_triangle_inequality` (2)・(3) は
+`‖A‖ ≥ 0`・`|c| ≥ 0` は `matrix_frobenius_norm_nonneg`・`complex_norm_mk_eq_sqrt_sq_add_sq` の最後の成分で引く。人手 `matrix_norm_triangle_inequality` (2)・(3) は
 このノルムでの `norm_smul`・`norm_add_le`、`abs_basic_properties` (4)・(6) は `norm_mul`・`Complex.norm_real` と
 `Real.norm_eq_abs`（Lean の具体版は無い）。 -/
 
@@ -448,8 +448,8 @@ theorem evenOddPartialSum_sub_limit_norm_le (A B : Matrix (Fin d) (Fin d) ℂ) (
           + (‖c‖ * ((evenOddErrPlus x N + evenOddErrMinus x N) / 2)) * ‖B‖ := by
         have hA : ‖A‖ ≥ 0 := matrix_frobenius_norm_nonneg A    -- `def_matrix_norm` の `‖A‖ ∈ ℝ_{≥0}`
         have hB : ‖B‖ ≥ 0 := matrix_frobenius_norm_nonneg B    -- `def_matrix_norm` の `‖B‖ ∈ ℝ_{≥0}`
-        have hc : ‖c‖ ≥ 0 :=                                  -- `def_abs_arg` の `|c| ∈ ℝ_{≥0}`（`c = (Re c, Im c)`）
-          (complex_norm_mk_eq_first_component_of_phi_polar c.re c.im).2.2.2.2.2.2
+        have hc : ‖c‖ ≥ 0 :=                                  -- `def_complex_absolute_value` の `|c| ∈ ℝ_{≥0}`（`c = (Re c, Im c)`）
+          (complex_norm_mk_eq_sqrt_sq_add_sq c.re c.im).2.2
         exact add_le_add
           (mul_le_mul_of_nonneg_right (evenOddAlpha_sub_cosh_abs_le x N) hA)
           (mul_le_mul_of_nonneg_right
@@ -495,7 +495,7 @@ theorem evenOddPartialSum_sub_limit_norm_tendsto (A B : Matrix (Fin d) (Fin d) �
     have hA : ‖A‖ ≥ 0 := matrix_frobenius_norm_nonneg A        -- `def_matrix_norm` の `‖A‖ ∈ ℝ_{≥0}`
     have hB : ‖B‖ ≥ 0 := matrix_frobenius_norm_nonneg B        -- `def_matrix_norm` の `‖B‖ ∈ ℝ_{≥0}`
     have hc : ‖c‖ ≥ 0 :=
-      (complex_norm_mk_eq_first_component_of_phi_polar c.re c.im).2.2.2.2.2.2  -- `def_abs_arg` の `|c| ∈ ℝ_{≥0}`（`c = (Re c, Im c)`）
+      (complex_norm_mk_eq_sqrt_sq_add_sq c.re c.im).2.2  -- `def_complex_absolute_value` の `|c| ∈ ℝ_{≥0}`（`c = (Re c, Im c)`）
     rw [evenOddKappa]
     exact add_nonneg hA (mul_nonneg hc hB)                    -- `κ := ‖A‖ + |c|‖B‖ ∈ ℝ_{≥0}`
   refine Metric.tendsto_atTop.2 fun ε hε => ?_

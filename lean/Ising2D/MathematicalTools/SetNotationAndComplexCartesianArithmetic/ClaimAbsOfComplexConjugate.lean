@@ -10,11 +10,11 @@
 | --- | --- |
 | `z = (x, y)`（`definition_of_cc`） | `x := z.re`・`y := z.im`（`z = ⟨z.re, z.im⟩` は構造体の等式） |
 | 1 行目: `def_complex_conjugate` | `calc` の 1 段目（`complex_star_mk`） |
-| 2 行目: `abs_basic_properties` (1) の `|(x, y)| = √(x²+y²)` | 2 段目（具体版 `abs_basic_properties` の (1)） |
+| 2 行目: `def_complex_absolute_value` の `|(x, y)| = √(x²+y²)` | 2 段目（具体版 `def_complex_absolute_value`） |
 | 3 行目: `ℝ` で `(-y)² = y²` | 3 段目（`neg_sq`） |
-| 4 行目: `abs_basic_properties` (1) を右辺から左辺へ | 4 段目 |
+| 4 行目: `def_complex_absolute_value` を右辺から左辺へ | 4 段目 |
 
-人手の `|·|`（`def_abs_arg`）は Lean の `‖·‖`、人手の複素共役は Lean の `star` である。
+人手の `|·|`（`def_complex_absolute_value`）は Lean の `‖·‖`、人手の複素共役は Lean の `star` である。
 
 必要十分版は置かない: `ℂ` の成分の計算だけで、取り除ける構造が無い。
 -/
@@ -29,8 +29,8 @@ theorem abs_of_complex_conjugate (z : ℂ) : ‖star z‖ = ‖z‖ :=
   calc ‖star z‖
       = ‖(⟨z.re, -z.im⟩ : ℂ)‖ := congrArg _ (complex_star_mk z.re z.im)     -- `def_complex_conjugate`
     _ = Real.sqrt (z.re ^ 2 + (-z.im) ^ 2) :=
-          abs_basic_properties.1 z.re (-z.im)                              -- `abs_basic_properties` (1)
+          (complex_norm_mk_eq_sqrt_sq_add_sq z.re (-z.im)).2.1                              -- `def_complex_absolute_value`
     _ = Real.sqrt (z.re ^ 2 + z.im ^ 2) := by rw [neg_sq]                   -- `ℝ` で `(-y)² = y²`
-    _ = ‖z‖ := (abs_basic_properties.1 z.re z.im).symm                      -- `abs_basic_properties` (1)
+    _ = ‖z‖ := ((complex_norm_mk_eq_sqrt_sq_add_sq z.re z.im).2.1).symm                      -- `def_complex_absolute_value`
 
 end Ising2D

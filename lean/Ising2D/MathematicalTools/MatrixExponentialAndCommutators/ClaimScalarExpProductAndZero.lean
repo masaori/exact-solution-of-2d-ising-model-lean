@@ -38,7 +38,7 @@
 * 本文の `‖S_N([0]_K) − [1]_K‖ = ‖[1]_K − [1]_K‖ = ‖O‖ = 0` の 3 行は `oneByOne_exp_zero_real`・`_complex` の `hnorm` の
   `calc` の 3 段で、ノルムは `def_matrix_norm` の Frobenius ノルム（`Matrix.frobeniusNormedRing`）。値が 0 の定数の実数列の収束から
   行列の列の収束へは `tendsto_iff_norm_sub_tendsto_zero`（収束の定義の読み替え）。極限の一意性
-  （`matrix_norm_triangle_inequality` (4)）は mathlib の `tendsto_nhds_unique`。
+  （`matrix_norm_triangle_inequality` (4)）は具体版 `matrix_limit_unique`。
 * 本文で `K = ℝ` の場合に根拠を挙げない演算（零行列のスカラー倍・零行列の和・零行列を足すこと）は mathlib の
   `smul_zero`・`Finset.sum_const_zero`・`add_zero` で受ける。`K = ℂ` の場合は本文が引く具体版
   `matrix_smul_zero_matrix`・`matrix_add_zero_matrix`・`finite_sum_of_zero_matrices` を引く。`finite_sum_of_zero_matrices` は
@@ -50,6 +50,7 @@ import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Topology.Instances.Matrix
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimScalarLimitIsUnique
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
@@ -225,7 +226,8 @@ theorem oneByOne_exp_zero_real : NormedSpace.exp (oneByOneReal (0 : ℝ)) = oneB
                                                       -- `N = 0` と `N ≥ 1` の部分和の鎖
       _ = ‖(0 : Matrix (Fin 1) (Fin 1) ℝ)‖ := by
           rw [sub_self _]                             -- 行列の差は成分ごと
-      _ = 0 := norm_zero                              -- `matrix_norm_triangle_inequality` (1)
+      _ = 0 := (matrix_norm_nonneg_and_eq_zero_iff _).2.mpr rfl
+                                                      -- `matrix_norm_triangle_inequality` (1)
   -- 値が 0 の定数の実数列は 0 に収束するので、`def_matrix_norm` の意味で `S_N([0]_ℝ) → [1]_ℝ`
   have hC : Tendsto S atTop (𝓝 (oneByOneReal (1 : ℝ))) := by
     refine tendsto_iff_norm_sub_tendsto_zero.mpr ?_
@@ -234,7 +236,10 @@ theorem oneByOne_exp_zero_real : NormedSpace.exp (oneByOneReal (0 : ℝ)) = oneB
   -- `S_N([0]_ℝ) → exp([0]_ℝ)`（`def_exp` (1)）
   have hE : Tendsto S atTop (𝓝 (NormedSpace.exp (oneByOneReal (0 : ℝ)))) := by
     exact (matrix_exp_series_converges (oneByOneReal (0 : ℝ))).1  -- `matrix_exp_series_converges` (1)
-  exact tendsto_nhds_unique hE hC                     -- 極限の一意性（`matrix_norm_triangle_inequality` (4)）
+  exact matrix_limit_unique S _ _
+    (tendsto_iff_norm_sub_tendsto_zero.mp hE)
+    (tendsto_iff_norm_sub_tendsto_zero.mp hC)
+                                                      -- 極限の一意性（`matrix_norm_triangle_inequality` (4)）
 
 /-- **`scalar_exp_zero`**（`K = ℝ`）: `exp(0) = 1`。本文の結びの 3 行と 1 対 1。 -/
 theorem real_scalar_exp_zero : Real.exp 0 = 1 :=
@@ -405,7 +410,8 @@ theorem oneByOne_exp_zero_complex : NormedSpace.exp (oneByOneComplex (0 : ℂ)) 
                                                       -- `N = 0` と `N ≥ 1` の部分和の鎖
       _ = ‖(0 : Matrix (Fin 1) (Fin 1) ℂ)‖ := by
           rw [(matrix_sub_eq_zero_iff _ _).2 rfl]                             -- `matrix_difference_zero_iff_equal` の `⇐`（`A, B → [1]_ℂ`）
-      _ = 0 := norm_zero                              -- `matrix_norm_triangle_inequality` (1)
+      _ = 0 := (matrix_norm_nonneg_and_eq_zero_iff _).2.mpr rfl
+                                                      -- `matrix_norm_triangle_inequality` (1)
   -- 値が 0 の定数の実数列は 0 に収束するので、`def_matrix_norm` の意味で `S_N([0]_ℂ) → [1]_ℂ`
   have hC : Tendsto S atTop (𝓝 (oneByOneComplex (1 : ℂ))) := by
     refine tendsto_iff_norm_sub_tendsto_zero.mpr ?_
@@ -414,7 +420,10 @@ theorem oneByOne_exp_zero_complex : NormedSpace.exp (oneByOneComplex (0 : ℂ)) 
   -- `S_N([0]_ℂ) → exp([0]_ℂ)`（`def_exp` (1)）
   have hE : Tendsto S atTop (𝓝 (NormedSpace.exp (oneByOneComplex (0 : ℂ)))) := by
     exact (matrix_exp_series_converges (oneByOneComplex (0 : ℂ))).1  -- `matrix_exp_series_converges` (1)
-  exact tendsto_nhds_unique hE hC                     -- 極限の一意性（`matrix_norm_triangle_inequality` (4)）
+  exact matrix_limit_unique S _ _
+    (tendsto_iff_norm_sub_tendsto_zero.mp hE)
+    (tendsto_iff_norm_sub_tendsto_zero.mp hC)
+                                                      -- 極限の一意性（`matrix_norm_triangle_inequality` (4)）
 
 /-- **`scalar_exp_zero`**（`K = ℂ`）: `exp(0) = 1`。本文の結びの 3 行と 1 対 1。 -/
 theorem complex_scalar_exp_zero : Complex.exp 0 = 1 :=

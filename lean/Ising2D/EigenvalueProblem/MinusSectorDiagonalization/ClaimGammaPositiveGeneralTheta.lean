@@ -14,7 +14,7 @@ private theorem absGamma2_sq_pos_general_theta (P : IsingParam) (θ : ℝ)
     intro h
     apply hγ
     have hn : ‖gamma2 P.const θ‖ = 0 := by rw [Complex.norm_def]; exact h
-    exact (abs_basic_properties.2.2.1 (gamma2 P.const θ)).1 hn
+    exact (abs_basic_properties_eq_zero_iff (gamma2 P.const θ)).1 hn
   have hr : 0 < absGamma2 P.const θ := lt_of_le_of_ne hr0 (Ne.symm hrne)
   have hmul : 0 * absGamma2 P.const θ <
       absGamma2 P.const θ * absGamma2 P.const θ := mul_lt_mul_of_pos_right hr hr
@@ -94,7 +94,7 @@ private theorem sinh_gamma_general_theta (P : IsingParam) (θ : ℝ)
     intro h
     apply hγ
     have hn : ‖gamma2 P.const θ‖ = 0 := by rw [Complex.norm_def]; exact h
-    exact (abs_basic_properties.2.2.1 (gamma2 P.const θ)).1 hn
+    exact (abs_basic_properties_eq_zero_iff (gamma2 P.const θ)).1 hn
   have hrpos : 0 < absGamma2 P.const θ := lt_of_le_of_ne hr0 (Ne.symm hrne)
   have hd : gamma1R P.const θ ^ 2 = 1 + absGamma2 P.const θ ^ 2 :=
     (det_A_general_theta P θ).2

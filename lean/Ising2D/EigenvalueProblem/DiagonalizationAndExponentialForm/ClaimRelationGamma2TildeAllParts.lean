@@ -12,7 +12,7 @@
 
 - 人手の `r := |γ_2(θ)|^2` は Lean の `absGamma2 K θ ^ 2`、`r > 0` は (2) で示した `absGamma2_thetaTilde_sq_pos`。
 - (3) の `arg^{[0,2π)}(z)` は `def_abs_arg` の定義 `s_{[0,2π)}(pr_2(φ_polar(z)))` を展開した形 `angleSection (polarPr2 (phiPolar z))` で述べる
-  （`def_abs_arg` の具体版 `complex_norm_mk_eq_first_component_of_phi_polar` は絶対値の側だけを述べている）。
+  （`def_complex_absolute_value` の具体版 `complex_norm_mk_eq_sqrt_sq_add_sq` は絶対値の側だけを述べている）。
 - 人手の `cos(π/2) = 0`・`sin(π/2) = 1` は、具体版 `cosine_of_half_pi_is_zero`・`sine_of_half_pi_is_one` で受ける。
 - 人手の「`r ≥ 0` かつ `r^2 = r^2` なので、`definition_of_sqrt_r_positive` のただ一つの元は `r`」は、
   `sqrt_nonnegative_existence_uniqueness` の一意性と `real_sqrt_nonneg_and_sq` で受ける（`sqrt_sq_eq_self_of_nonneg_for_relation_of_gamma2`）。

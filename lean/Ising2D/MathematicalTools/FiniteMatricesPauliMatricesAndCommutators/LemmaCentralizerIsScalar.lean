@@ -10,21 +10,17 @@
 
 | 人手証明 | 本ファイル |
 | --- | --- |
-| Step 1: 行列単位 `E_{IJ}` | `Ising2D.E`（`Representation.lean`） |
-| Step 2: `E_{IJ}E_{KL} = δ_{JK}E_{IL}`、`I = Σ_P E_{PP}` | `Ising2D.E_mul_E`・`Ising2D.one_eq_sum_E`（`Representation.lean`） |
-| Step 3: `W = Σ_{I,J} w_{IJ} E_{IJ}` の展開 | 証明の中の `hexp`（係数 `w_{IJ}` は成分 `W_{IJ}`） |
+| Step 1: クロネッカー積の行列単位 `E_{IJ}` | `endBasisMat`（`DefinitionEndIsomorphism.lean`） |
+| Step 2: `E_{IJ}E_{KL} = δ_{JK}E_{IL}`、`I = Σ_P E_{PP}` | `end_iso_step3_basisMat_mul`・`end_iso_step4_one_eq_sum`（積の規則と多重線型性の鎖） |
+| Step 3: `W = Σ_{I,J} w_{IJ} E_{IJ}` の展開 | `tensor_basis` (1) から係数 `c` を取り、成分を比較して `c(I,J) = W I J` とする `hcoeff`、`hexp` |
 | Step 3: `W E_{KL} = Σ_I w_{IK} E_{IL}` の 4 行の鎖 | `hleft` の `calc`（展開 → 積の双線型性 → Step 2 の積公式 → `δ_{JK}` は `J = K` でのみ非零） |
 | Step 3: `E_{KL} W = Σ_J w_{LJ} E_{KJ}` の 4 行の鎖 | `hright` の `calc`（同じ 4 段） |
 | Step 3: 係数の比較・場合 1（`w_{KK} = w_{LL}`）・場合 2（`w_{LK} = 0`） | `hcoefL`・`hcoefR`・`hcomm`・`hdiag`・`hoff` |
 | Step 4: `W = Σ w_{IJ}E_{IJ} = Σ_P w_{PP}E_{PP} = Σ_P c E_{PP} = c Σ_P E_{PP} = c I` の 5 行の鎖 | 最後の `calc`（同じ 5 段） |
 
-本文と違う点（一対一の観点の件として残す）:
-
-* 本文は `E_{IJ}` をクロネッカー積で定め、`𝓔` が基底であること（`tensor_basis` (1)・
-  `def_basis_indexed_by_finite_set`）から展開の一意性と係数の比較を引く。Lean の `E` は `Conf M` で添字づけた
-  行列の単位なので、展開と係数の比較を成分の計算で受ける（`E_{PQ}` の係数は `(P, Q)` 成分）。
-* 本文の `c := w_{KK}` の `K` は任意であり、Lean は全スピンが同じ値の配置 `K₀` を取る
-  （`Conf M` の元を一つ名指すため。`M = 0` でも主張は成り立つ）。
+Lean の添字 `Conf M` は本文の多重添字と同じで、`endBasisMat` は `siteProd` で定めるクロネッカー積である。
+本文の `c := w_{KK}` の `K` は任意であり、Lean は全スピンが同じ値の配置 `K₀` を取る
+（`Conf M` の元を一つ名指すため。`M = 0` でも主張は成り立つ）。
 
 必要十分版は `Ising2D/NecSuf/ScalarCentral.lean` の `Ising2D.NecSuf.centralizer_is_scalar_semiring`
 （係数は任意の半環）と `centralizer_is_scalar_commSemiring`（係数が可換な場合）。具体版がその特殊化として
@@ -32,6 +28,9 @@
 -/
 import Mathlib.Data.Matrix.Basis
 import Ising2D.Representation
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.TheoremTensorBasis
+import Ising2D.MathematicalTools.InvertibleMatricesLinearMapCorrespondenceAndConjugation.ClaimEndIsAlgebraIsomorphism
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -39,53 +38,57 @@ namespace Ising2D
 theorem centralizer_is_scalar {M : ℕ} (W : TensorPow M)
     (h : ∀ x : TensorPow M, W * x = x * W) :
     ∃ c : ℂ, W = c • (1 : TensorPow M) := by
-  have hE : ∀ A B P Q : Conf M, E A B P Q = if A = P ∧ B = Q then 1 else 0 :=
-    fun A B P Q => Matrix.single_apply A B 1 P Q
-  -- Step 3 の準備: W の行列単位による展開
-  have hexp : W = ∑ I : Conf M, ∑ J : Conf M, W I J • E I J := by
-    ext P Q
-    rw [Matrix.sum_apply, Finset.sum_eq_single P]
-    · rw [Matrix.sum_apply, Finset.sum_eq_single Q]
-      · rw [Matrix.smul_apply, hE, if_pos ⟨rfl, rfl⟩, smul_eq_mul, mul_one]
-      · intro J _ hJ
-        rw [Matrix.smul_apply, hE, if_neg (fun hc => hJ hc.2), smul_zero]
-      · intro hQ; exact absurd (Finset.mem_univ Q) hQ
-    · intro I _ hI
-      rw [Matrix.sum_apply]
-      refine Finset.sum_eq_zero fun J _ => ?_
-      rw [Matrix.smul_apply, hE, if_neg (fun hc => hI hc.1), smul_zero]
-    · intro hP; exact absurd (Finset.mem_univ P) hP
+  have hE : ∀ A B P Q : Conf M, endBasisMat A B P Q = if A = P ∧ B = Q then 1 else 0 :=
+    fun A B P Q => endBasisMat_apply A B P Q
+  -- Step 3: クロネッカー積の行列単位が基底をなすので、係数は成分で一意に決まる。
+  obtain ⟨c, hc, _⟩ := (tensor_basis (M := M)).1.1 W
+  have hcE : W = ∑ IJ : Conf M × Conf M, c IJ • endBasisMat IJ.1 IJ.2 := hc
+  have hcoeff (I J : Conf M) : c (I, J) = W I J := by
+    have h := congrArg (fun X : TensorPow M => X I J) hcE
+    rw [Matrix.sum_apply, Finset.sum_eq_single (I, J)] at h
+    · simpa only [Matrix.smul_apply, hE, and_self, ↓reduceIte, smul_eq_mul,
+        complex_numbers_form_a_field_mul_one] using h.symm
+    · intro IJ _ hIJ
+      rw [Matrix.smul_apply, hE, if_neg (fun hh => hIJ (Prod.ext hh.1 hh.2)), smul_zero]
+    · exact fun hmem => absurd (Finset.mem_univ (I, J)) hmem
+  have hexp : W = ∑ I : Conf M, ∑ J : Conf M, W I J • endBasisMat I J := by
+    calc W = ∑ IJ : Conf M × Conf M, c IJ • endBasisMat IJ.1 IJ.2 := hcE
+      _ = ∑ I : Conf M, ∑ J : Conf M, c (I, J) • endBasisMat I J := by
+        rw [← Fintype.sum_prod_type']
+      _ = ∑ I : Conf M, ∑ J : Conf M, W I J • endBasisMat I J := by
+        refine Finset.sum_congr rfl fun I _ => Finset.sum_congr rfl fun J _ => ?_
+        rw [hcoeff I J]
   -- Step 3 の左辺
-  have hleft : ∀ K L : Conf M, W * E K L = ∑ I : Conf M, W I K • E I L := by
+  have hleft : ∀ K L : Conf M, W * endBasisMat K L = ∑ I : Conf M, W I K • endBasisMat I L := by
     intro K L
-    calc W * E K L
-        = (∑ I : Conf M, ∑ J : Conf M, W I J • E I J) * E K L := by rw [← hexp]
-      _ = ∑ I : Conf M, ∑ J : Conf M, W I J • (E I J * E K L) := by
+    calc W * endBasisMat K L
+        = (∑ I : Conf M, ∑ J : Conf M, W I J • endBasisMat I J) * endBasisMat K L := by rw [← hexp]
+      _ = ∑ I : Conf M, ∑ J : Conf M, W I J • (endBasisMat I J * endBasisMat K L) := by
           rw [Finset.sum_mul]
           refine Finset.sum_congr rfl fun I _ => ?_
           rw [Finset.sum_mul]
           exact Finset.sum_congr rfl fun J _ => smul_mul_assoc _ _ _
-      _ = ∑ I : Conf M, ∑ J : Conf M, W I J • (if J = K then E I L else 0) := by
-          simp_rw [E_mul_E]
-      _ = ∑ I : Conf M, W I K • E I L := by
+      _ = ∑ I : Conf M, ∑ J : Conf M, W I J • (if J = K then endBasisMat I L else 0) := by
+          simp_rw [end_iso_step3_basisMat_mul]
+      _ = ∑ I : Conf M, W I K • endBasisMat I L := by
           refine Finset.sum_congr rfl fun I _ => ?_
           rw [Finset.sum_eq_single K]
           · rw [if_pos rfl]
           · intro J _ hJ; rw [if_neg hJ, smul_zero]
           · intro hK; exact absurd (Finset.mem_univ K) hK
   -- Step 3 の右辺
-  have hright : ∀ K L : Conf M, E K L * W = ∑ J : Conf M, W L J • E K J := by
+  have hright : ∀ K L : Conf M, endBasisMat K L * W = ∑ J : Conf M, W L J • endBasisMat K J := by
     intro K L
-    calc E K L * W
-        = E K L * (∑ I : Conf M, ∑ J : Conf M, W I J • E I J) := by rw [← hexp]
-      _ = ∑ I : Conf M, ∑ J : Conf M, W I J • (E K L * E I J) := by
+    calc endBasisMat K L * W
+        = endBasisMat K L * (∑ I : Conf M, ∑ J : Conf M, W I J • endBasisMat I J) := by rw [← hexp]
+      _ = ∑ I : Conf M, ∑ J : Conf M, W I J • (endBasisMat K L * endBasisMat I J) := by
           rw [Finset.mul_sum]
           refine Finset.sum_congr rfl fun I _ => ?_
           rw [Finset.mul_sum]
           exact Finset.sum_congr rfl fun J _ => mul_smul_comm _ _ _
-      _ = ∑ I : Conf M, ∑ J : Conf M, W I J • (if L = I then E K J else 0) := by
-          simp_rw [E_mul_E]
-      _ = ∑ J : Conf M, W L J • E K J := by
+      _ = ∑ I : Conf M, ∑ J : Conf M, W I J • (if L = I then endBasisMat K J else 0) := by
+          simp_rw [end_iso_step3_basisMat_mul]
+      _ = ∑ J : Conf M, W L J • endBasisMat K J := by
           rw [Finset.sum_eq_single L]
           · exact Finset.sum_congr rfl fun J _ => by rw [if_pos rfl]
           · intro I _ hI
@@ -93,7 +96,7 @@ theorem centralizer_is_scalar {M : ℕ} (W : TensorPow M)
           · intro hL; exact absurd (Finset.mem_univ L) hL
   -- 係数の比較（E_{PQ} の係数は (P, Q) 成分）
   have hcoefL : ∀ (a : Conf M → ℂ) (L P Q : Conf M),
-      (∑ I : Conf M, a I • E I L) P Q = if L = Q then a P else 0 := by
+      (∑ I : Conf M, a I • endBasisMat I L) P Q = if L = Q then a P else 0 := by
     intro a L P Q
     rw [Matrix.sum_apply, Finset.sum_eq_single P]
     · rw [Matrix.smul_apply, hE]
@@ -102,7 +105,7 @@ theorem centralizer_is_scalar {M : ℕ} (W : TensorPow M)
       rw [Matrix.smul_apply, hE, if_neg (fun hc => hI hc.1), smul_zero]
     · intro hP; exact absurd (Finset.mem_univ P) hP
   have hcoefR : ∀ (b : Conf M → ℂ) (K P Q : Conf M),
-      (∑ J : Conf M, b J • E K J) P Q = if K = P then b Q else 0 := by
+      (∑ J : Conf M, b J • endBasisMat K J) P Q = if K = P then b Q else 0 := by
     intro b K P Q
     rw [Matrix.sum_apply, Finset.sum_eq_single Q]
     · rw [Matrix.smul_apply, hE]
@@ -130,15 +133,15 @@ theorem centralizer_is_scalar {M : ℕ} (W : TensorPow M)
   let K₀ : Conf M := fun _ => 0
   refine ⟨W K₀ K₀, ?_⟩
   calc W
-      = ∑ I : Conf M, ∑ J : Conf M, W I J • E I J := hexp
-    _ = ∑ P : Conf M, W P P • E P P := by
+      = ∑ I : Conf M, ∑ J : Conf M, W I J • endBasisMat I J := hexp
+    _ = ∑ P : Conf M, W P P • endBasisMat P P := by
         refine Finset.sum_congr rfl fun I _ => ?_
         rw [Finset.sum_eq_single I]
         · intro J _ hJ; rw [hoff J I hJ, zero_smul]
         · intro hI; exact absurd (Finset.mem_univ I) hI
-    _ = ∑ P : Conf M, W K₀ K₀ • E P P :=
+    _ = ∑ P : Conf M, W K₀ K₀ • endBasisMat P P :=
         Finset.sum_congr rfl fun P _ => by rw [hdiag P K₀]
-    _ = W K₀ K₀ • ∑ P : Conf M, E P P := (Finset.smul_sum ..).symm
-    _ = W K₀ K₀ • (1 : TensorPow M) := by rw [← one_eq_sum_E]
+    _ = W K₀ K₀ • ∑ P : Conf M, endBasisMat P P := (Finset.smul_sum ..).symm
+    _ = W K₀ K₀ • (1 : TensorPow M) := by rw [← end_iso_step4_one_eq_sum M]
 
 end Ising2D

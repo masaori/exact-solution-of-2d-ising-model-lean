@@ -7,7 +7,7 @@ export default defineBlocks([
     origin: { path: "_old/typst/parts/000_計算公式/030_definition_絶対値と偏角_abs_arg.typ", ordinal: 31 },
     title: { text: "絶対値" },
     labels: ["def_complex_absolute_value"],
-    lean: ["Ising2D.complex_norm_mk_eq_first_component_of_phi_polar"],
+    lean: ["Ising2D.complex_norm_mk_eq_sqrt_sq_add_sq"],
     statement: [
       paragraph([
         math(String.raw`z=(x,y)\in\mathbb{C}`),
@@ -61,7 +61,7 @@ x^2+y^2
     origin: { path: "structured-latex/content/000_calculation_formulae_30_44.ts", ordinal: 31 },
     title: { text: "絶対値の基本性質" },
     labels: ["abs_basic_properties"],
-    lean: ["Ising2D.abs_basic_properties", "Ising2D.abs_basic_properties_sqrt_zero_sq_add_zero_sq", "Ising2D.abs_basic_properties_component", "Ising2D.abs_basic_properties_sq", "Ising2D.abs_basic_properties_eq_zero_iff", "Ising2D.abs_basic_properties_nonneg_eq_of_sq_eq", "Ising2D.abs_basic_properties_nonneg_le_of_sq_le", "Ising2D.abs_basic_properties_mul", "Ising2D.abs_basic_properties_lagrange_identity", "Ising2D.abs_basic_properties_cauchy_schwarz", "Ising2D.abs_basic_properties_add_le", "Ising2D.abs_basic_properties_ofReal"],
+    lean: ["Ising2D.abs_basic_properties_sq", "Ising2D.abs_basic_properties_sqrt_zero_sq_add_zero_sq", "Ising2D.abs_basic_properties_eq_zero_iff", "Ising2D.abs_basic_properties_nonneg_eq_of_sq_eq", "Ising2D.abs_basic_properties_nonneg_le_of_sq_le", "Ising2D.abs_basic_properties_mul", "Ising2D.abs_basic_properties_lagrange_identity", "Ising2D.abs_basic_properties_cauchy_schwarz", "Ising2D.abs_basic_properties_add_le", "Ising2D.abs_basic_properties_ofReal"],
     statement: [
       paragraph([
         ref("def_complex_absolute_value"),
