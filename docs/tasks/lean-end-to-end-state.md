@@ -1338,7 +1338,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 未着手 | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
 | 一対一 | 本文の 12/13 の変更に具体版を合わせる: 複素数の exp の四つの主張 | 未着手 | なし | `exp_of_i_pi_is_minus_one`・`exp_of_i_two_pi_integer_is_one`・`complex_exp_of_natural_number_multiple_is_power`・`finite_geometric_sum_in_cc` の具体版を、本文と同じく Euler の公式と指数法則から導く形で置く。主に `MathematicalTools/MatrixExponentialAndCommutators` と `RealSquareRootExponentialAndHyperbolicFunctions`。これらを引く章の具体版の付け替えは、その章の行で行う |
 | 一対一 | 数学的道具立ての章の一対一（計算公式・線型空間の一般論・行列の指数関数など。約 160 行） | 進行中（指数級数、クロネッカー積、複素指数、行列ノルム、列行列と行列の有限和の具体版を本文へ接続） | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` の残りのフォルダ |
-| 一対一 | 固有値問題の (+) セクターの章の一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル。約 300 行） | 進行中（共役・逆元・最大固有値の証明を接続） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue`。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
+| 一対一 | 固有値問題の (+) セクターの章の一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル。約 300 行） | 進行中（共役・逆元・最大固有値・固有ベクトル・反交換関係の証明を接続） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue`。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
 | 一対一 | 熱力学極限の最大固有値と半整数運動量の積の一対一 | 進行中（実数有限和・二進語の和の複素包含、包含の単射性、非負有限和、複素数の体、スカラー倍の結合則を具体版へ接続） | なし | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean` と `TheoremCPlusEqualsLambda.lean` を、本文 `c_plus_equals_Lambda_half_integer` の残る一対一の行へ合わせる |
 | 一対一 | 比熱の対数発散の一対一 | 進行中（微分・絶対値・有限和・対数の具体補題へ接続。本文と異なる数値評価・極限の結論が残る） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean` と本文 `specific_heat_log_divergence` の残る引用を合わせる |
 | 一対一 | 二階導関数の対数発散の一対一 | 進行中（本文どおり二階導関数の発散を最終結論へ加え、絶対値・有限和・指数関数の具体補題へ接続。残る 5 行は上流の実数解析の対応） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSecondDerivativeLogDivergence.lean` と本文 `second_derivative_log_divergence` の引用を合わせる |
@@ -1363,6 +1363,8 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 2026-12-14: 最終定理から届かない最大値・内積・実数逆数などの具体版を参照用へ移し、指数の共役の主張を本文の三つの等号へ揃えた。本文で使わない正則性と級数収束の主張も参照用へ移し、証明で必要な箇所は本文の引用を明示した。この変更で一対一の台帳を 13 行、繋がりの台帳を 5 行減らした。
 
 2026-12-14: 分配関数の全スピン反転行列の二乗、射影の可換性と平方根、二行二列の転送行列の具体版を本文の引用へ接続した。一対一の台帳を 16 行減らして 901 行とし、繋がりの台帳は 56 行のままである。
+
+2026-12-14: 行列 A(θ̃) の固有ベクトルとフェルミ演算子の反交換関係の証明を、本文の引用する具体補題へ接続した。指数の包含の等号を本文・Lean・検算で一段ずつ対応させ、一対一の台帳を 20 行減らした。
 
 **Lean の点検で見つかった直し（2026-11-21、代表の指示（複素行列版イジングの Lean を全て直すこと）。最優先。runbook「Lean の点検で見つかった直し」）。** 上から、依存の済んだ行を一つずつ進める。済んだ行は消し、下の「現在地」へ一行で書く。
 
