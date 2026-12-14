@@ -46,6 +46,7 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionFirstDualCouplingConstant
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 
 namespace Ising2D
 
@@ -77,7 +78,7 @@ theorem cos_thetaTilde_eq_neg_one_of_sin_eq_zero {M : ℕ} (hM : M ≠ 0) (μ : 
   have hMR : ((inclusionNNtoZZ M : ℤ) : ℝ) ≠ 0 := by
     rw [inclusionNNtoZZ_eq_natCast]
     exact_mod_cast hM
-  have hpi : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
+  have hpi : Real.pi ≠ 0 := ne_of_gt pi_is_positive
     -- `pi_is_positive`
   -- Step 2 の鎖の 1 行目: `sin θ~_μ = 0 ⟹ ∃k ∈ ℤ, θ~_μ = kπ`
   obtain ⟨k, hk⟩ : ∃ k : ℤ, thetaTilde M μ = (k : ℝ) * Real.pi :=
