@@ -1283,8 +1283,16 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 数学的道具立ての章の一対一（計算公式・線型空間の一般論・行列の指数関数など。約 160 行） | 未着手 | 三角関数・極形式・平方根の行、exp の四つの主張の行 | `MathematicalTools/` の残りのフォルダ |
 | 一対一 | 分配関数の章の一対一 | 進行中 | なし | `PartitionFunction/` の本文との対応を直す |
 | 一対一 | 固有値問題の (+) セクターの章の一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル。約 300 行） | 未着手 | 三角関数・極形式・平方根の行（λ±・v± と γ₂ の関係の項目） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue`。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
-| 一対一 | (−) セクターの対角化の章の一対一（約 310 行） | 未着手 | exp の四つの主張の行（それを引く行だけ） | `EigenvalueProblem/MinusSectorDiagonalization` |
-| 一対一 | (−) セクターの選択則と転送行列の全固有値の章の一対一（約 160 行） | 未着手 | exp の四つの主張の行（それを引く行だけ） | `EigenvalueProblem/MinusSectorSelectionRule`・`FullSpectrumOfTransferMatrix` |
+| 一対一 | 負セクターの実対称性と正定値性の具体版を本文に合わせる | 進行中（複素数の体と実数の 1/2 の包含に関する 3 行は済み） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimVMinusPositiveDefinite.lean`。残る行を同じファイルの単位で進める |
+| 一対一 | 負セクターのフェルミオン反交換関係の具体版を本文に合わせる | 進行中 | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatPsi.lean`。本文との引用の差 13 行 |
+| 一対一 | 負セクターの零モード対角化の具体版を本文に合わせる | 進行中 | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeSignedDiagonalization.lean`。本文との引用の差 12 行 |
+| 一対一 | 負セクターの固有値の具体版を本文に合わせる | 未着手 | 本文が引く有限和の補題の添字を合わせる | `EigenvalueProblem/MinusSectorDiagonalization/ClaimEigenvaluesHatVprime.lean`。本文との引用の差 12 行。有限和の補題は `Fin (r+1)`、この証明の添字は `HatIdx M` |
+| 一対一 | (−) セクターの対角化の章の残るファイルの一対一 | 未着手 | exp の四つの主張の行（それを引く行だけ） | `EigenvalueProblem/MinusSectorDiagonalization`。着手前に対象ファイルを行として分ける |
+| 一対一 | 全固有値の重み計算の具体版を本文に合わせる | 進行中（重みの値と総数の 11 行は済み） | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimEpsilonProjectorsOnEigenmatrix.lean`・`ClaimSectorWeightCounts.lean`。残る行をファイルごとに進める |
+| 一対一 | 転送行列の全固有値定理の具体版を本文に合わせる | 進行中 | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/TheoremFullSpectrumOfSymmetrizedTransferMatrix.lean`。本文との引用の差 6 行 |
+| 一対一 | 固有値によるトレース公式の具体版を本文に合わせる | 進行中 | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/TraceFormula.lean`。本文との引用の差 5 行 |
+| 一対一 | 転送行列の固有射影の具体版を本文に合わせる | 進行中 | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimEigenprojectorOfW.lean`。本文との引用の差 16 行 |
+| 一対一 | (−) セクターの選択則と転送行列の全固有値の残るファイルの一対一 | 未着手 | exp の四つの主張の行（それを引く行だけ） | `EigenvalueProblem/MinusSectorSelectionRule`・`FullSpectrumOfTransferMatrix`。着手前に対象ファイルを行として分ける |
 | 一対一 | 熱力学極限と臨界点の章の一対一（約 160 行） | 未着手 | 三角関数・極形式・平方根の行 | `ThermodynamicLimit/`・`CriticalPoint/`。12/13 に書き直した臨界点の章の段（`specific_heat_log_divergence` の Step 4・7 など）と、三つの注記が明示した実数解析の事実の具体版をここで合わせる |
 | 本文・引用 | 主張の中の定義の一覧 `lean/claim-statement-definitions.txt` を消す（行は空）。一対一の検査がこの一覧を読む箇所も外す | 未着手 | なし | `lean/scripts/text-and-concrete-one-to-one/` |
 | 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 未着手 | なし | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない。表は本文のラベルと mathlib の補題の名前の組で持つ。検査は `lean/scripts/` に足し、ゴール台帳の検査の表に載せる |

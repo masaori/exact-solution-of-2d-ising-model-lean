@@ -6,6 +6,8 @@ import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.TheoremMaxEigenvecto
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonEigenvalueOnCheckQ
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimEpsilonEigenvalueOnHatQ
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimRealInclusionPreservesSumOverBinaryWords
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealSumOfTwoEqualTermsIsTwice
 
 namespace Ising2D
 
@@ -115,8 +117,12 @@ theorem sum_of_plus_and_minus_sector_weights {r : ℕ} (Fplus : CheckFermi (r + 
           rw [(count_of_plus_sector_weights Fplus).1]
     _ = ((2 : ℝ) ^ (r + 1) : ℂ) + ((2 : ℝ) ^ (r + 1) : ℂ) := by
       rw [count_of_minus_sector_weights Fminus]
-    _ = (((2 : ℝ) ^ (r + 1) + (2 : ℝ) ^ (r + 1) : ℝ) : ℂ) := by norm_cast
-    _ = ((2 * (2 : ℝ) ^ (r + 1) : ℝ) : ℂ) := by rw [two_mul]
+    _ = ((((2 : ℝ) ^ (r + 1) : ℝ) : ℂ) +
+        (((2 : ℝ) ^ (r + 1) : ℝ) : ℂ)) := by norm_cast
+    _ = (((2 : ℝ) ^ (r + 1) + (2 : ℝ) ^ (r + 1) : ℝ) : ℂ) :=
+      real_inclusion_add ((2 : ℝ) ^ (r + 1)) ((2 : ℝ) ^ (r + 1))
+    _ = ((2 * (2 : ℝ) ^ (r + 1) : ℝ) : ℂ) := by
+      rw [real_sum_of_two_equal_terms_is_twice]
     _ = (((2 : ℝ) ^ (r + 1) * 2 : ℝ) : ℂ) := by rw [mul_comm]
     _ = ((2 : ℝ) ^ (r + 2) : ℂ) := by
       norm_cast

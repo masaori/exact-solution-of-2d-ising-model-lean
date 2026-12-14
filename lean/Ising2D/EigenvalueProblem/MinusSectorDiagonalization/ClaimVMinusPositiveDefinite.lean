@@ -6,6 +6,7 @@
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimVPlusPositiveDefinite
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionV1MinusSquareRoot
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimSumsOfRealEntryMatricesHaveRealEntries
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionOfOneHalfIsInverseOfTwo
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowTransposeOfMatrixSumsProductsAndScalarMultiples
 
 namespace Ising2D
@@ -357,9 +358,12 @@ theorem S1minus_eq_K1_smul_add (K1 : ℂ) (r : ℕ) :
           exact (smul_add_tensorPow (-Complex.I) D G).symm
     _ = ((Complex.I * K1) * (-Complex.I)) • (D + G) :=
           scalar_multiple_is_associative_tensorPow _ _ _
-    _ = (Complex.I * (K1 * (-Complex.I))) • (D + G) := by rw [mul_assoc]
-    _ = (Complex.I * ((-Complex.I) * K1)) • (D + G) := by rw [mul_comm K1 (-Complex.I)]
-    _ = ((Complex.I * (-Complex.I)) * K1) • (D + G) := by rw [← mul_assoc]
+    _ = (Complex.I * (K1 * (-Complex.I))) • (D + G) := by
+          rw [complex_numbers_form_a_field_mul_assoc Complex.I K1 (-Complex.I)]
+    _ = (Complex.I * ((-Complex.I) * K1)) • (D + G) := by
+          rw [complex_numbers_form_a_field_mul_comm K1 (-Complex.I)]
+    _ = ((Complex.I * (-Complex.I)) * K1) • (D + G) := by
+          rw [← complex_numbers_form_a_field_mul_assoc Complex.I (-Complex.I) K1]
     _ = (1 * K1) • (D + G) := by rw [I_mul_neg_I]
     _ = K1 • (D + G) := by rw [one_mul]
     _ = K1 • D + K1 • G := smul_add_tensorPow _ _ _
@@ -446,16 +450,24 @@ theorem VMinus_posDef (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {M : ℕ} (hM : 2 ≤
   have hS1 : ((Complex.I * (K1 : ℂ)) • H1minus M).IsHermitian :=
     real_symmetric_isHermitian_tensorPow _
       (S1minus_isRealSymmetric_and_isHermitian K1 hM).1
-  have hXeq : X = (1 / 2 : ℂ) • ((Complex.I * (K1 : ℂ)) • H1minus M) := by
+  have hXeq : X = ((1 / 2 : ℝ) : ℂ) • ((Complex.I * (K1 : ℂ)) • H1minus M) := by
     change (((Complex.I / 2) * (K1 : ℂ)) • H1minus M) = _
     rw [scalar_multiple_is_associative_tensorPow]
     congr 1
-    ring
+    calc
+      (Complex.I / 2) * (K1 : ℂ)
+          = (Complex.I * ((2 : ℝ) : ℂ)⁻¹) * (K1 : ℂ) := by
+              rw [div_eq_mul_inv]
+              norm_num
+      _ = (Complex.I * ((1 / 2 : ℝ) : ℂ)) * (K1 : ℂ) := by
+            rw [real_inclusion_half_eq_inv_two]
+      _ = (((1 / 2 : ℝ) : ℂ) * Complex.I) * (K1 : ℂ) := by
+            rw [complex_numbers_form_a_field_mul_comm Complex.I ((1 / 2 : ℝ) : ℂ)]
+      _ = ((1 / 2 : ℝ) : ℂ) * (Complex.I * (K1 : ℂ)) :=
+            complex_numbers_form_a_field_mul_assoc _ _ _
   have hX : X.IsHermitian := by
     rw [hXeq]
-    have h := real_multiple_isHermitian_tensorPow (1 / 2) hS1
-    have hhalf : ((1 / 2 : ℝ) : ℂ) = (1 / 2 : ℂ) := by push_cast; rfl
-    rwa [hhalf] at h
+    exact real_multiple_isHermitian_tensorPow (1 / 2) hS1
   have hY : Y.IsHermitian := by
     change ((Complex.I * (((Kstar K2 : ℝ) : ℂ))) • H2 M).IsHermitian
     exact real_symmetric_isHermitian_tensorPow _

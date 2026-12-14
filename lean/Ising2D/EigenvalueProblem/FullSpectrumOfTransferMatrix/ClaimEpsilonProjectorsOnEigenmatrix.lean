@@ -3,6 +3,11 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonEigenvalueOnCheckQ
 import Ising2D.EigenvalueProblem.MinusSectorSelectionRule.ClaimEpsilonEigenvalueOnHatQ
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 
 namespace Ising2D
 
@@ -121,16 +126,19 @@ theorem plus_sector_weight_by_value_of_eta {M : ℕ} (F : CheckFermi M)
     calc
       plusSectorWeight F T = (1 / 2 : ℂ) * (1 + F.eta T) := rfl
       _ = (1 / 2 : ℂ) * (1 + 1) := by rw [h]
-      _ = (1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * 1 := by rw [mul_add]
-      _ = (1 / 2 : ℂ) + (1 / 2 : ℂ) := by rw [mul_one]
+      _ = (1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * 1 :=
+        complex_numbers_form_a_field_mul_add _ _ _
+      _ = (1 / 2 : ℂ) + (1 / 2 : ℂ) := by
+        rw [complex_one_is_multiplicative_identity_right]
       _ = 1 := by norm_num
   · intro h
     calc
       plusSectorWeight F T = (1 / 2 : ℂ) * (1 + F.eta T) := rfl
       _ = (1 / 2 : ℂ) * (1 + (-1)) := by rw [h]
-      _ = (1 / 2 : ℂ) * ((-1) + 1) := by rw [add_comm]
-      _ = (1 / 2 : ℂ) * 0 := by rw [neg_add_cancel]
-      _ = 0 := mul_zero _
+      _ = (1 / 2 : ℂ) * ((-1) + 1) := by
+        rw [complex_numbers_form_a_field_add_comm]
+      _ = (1 / 2 : ℂ) * 0 := by rw [neg_add_self_complex]
+      _ = 0 := complex_times_zero_is_zero _
 
 /-- **本文 `minus_sector_weight_by_value_of_hat_eta`**。 -/
 theorem minus_sector_weight_by_value_of_hat_eta {M : ℕ} (F : HatFermiSetup M)
@@ -143,17 +151,20 @@ theorem minus_sector_weight_by_value_of_hat_eta {M : ℕ} (F : HatFermiSetup M)
       minusSectorWeight F T = (1 / 2 : ℂ) * (1 - F.eta T) := rfl
       _ = (1 / 2 : ℂ) * (1 + -F.eta T) := by rw [sub_eq_add_neg]
       _ = (1 / 2 : ℂ) * (1 + -(-1)) := by rw [h]
-      _ = (1 / 2 : ℂ) * (1 + 1) := by rw [neg_neg]
-      _ = (1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * 1 := by rw [mul_add]
-      _ = (1 / 2 : ℂ) + (1 / 2 : ℂ) := by rw [mul_one]
+      _ = (1 / 2 : ℂ) * (1 + 1) := by rw [complex_double_negation]
+      _ = (1 / 2 : ℂ) * 1 + (1 / 2 : ℂ) * 1 :=
+        complex_numbers_form_a_field_mul_add _ _ _
+      _ = (1 / 2 : ℂ) + (1 / 2 : ℂ) := by
+        rw [complex_one_is_multiplicative_identity_right]
       _ = 1 := by norm_num
   · intro h
     calc
       minusSectorWeight F T = (1 / 2 : ℂ) * (1 - F.eta T) := rfl
       _ = (1 / 2 : ℂ) * (1 + -F.eta T) := by rw [sub_eq_add_neg]
       _ = (1 / 2 : ℂ) * (1 + -1) := by rw [h]
-      _ = (1 / 2 : ℂ) * ((-1) + 1) := by rw [add_comm]
-      _ = (1 / 2 : ℂ) * 0 := by rw [neg_add_cancel]
-      _ = 0 := mul_zero _
+      _ = (1 / 2 : ℂ) * ((-1) + 1) := by
+        rw [complex_numbers_form_a_field_add_comm]
+      _ = (1 / 2 : ℂ) * 0 := by rw [neg_add_self_complex]
+      _ = 0 := complex_times_zero_is_zero _
 
 end Ising2D
