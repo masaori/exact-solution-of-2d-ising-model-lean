@@ -15,6 +15,8 @@
 特殊化としての導出は `ClaimSineIntegralTwoSidedFromNecSuf.lean` の `sine_integral_two_sided_of_necSuf`。
 -/
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSineZero
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimElementarySineBounds
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimClosedFormLogIntegral
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
@@ -40,11 +42,22 @@ theorem Bconst_le : Bconst ≤ 0.88 := by
 section
 variable {δ : ℝ}
 
+/-- 本文で外部前提とした実数の正弦の連続性。 -/
+private theorem continuous_real_sin_imported : Continuous Real.sin := by
+  apply Metric.continuous_iff.mpr
+  intro θ₀ ε hε
+  obtain ⟨δ, hδ, h⟩ := imported_real_cos_sin_continuous θ₀ ε hε
+  refine ⟨δ, hδ, fun θ hθ => ?_⟩
+  rw [Real.dist_eq] at hθ ⊢
+  exact (h θ hθ).2
+
 /-- 被積分関数 `1/√(δ²+sin²(θ/2))` は連続。 -/
 theorem continuous_sineIntegrand (hδ : 0 < δ) :
     Continuous fun θ : ℝ => (Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2))⁻¹ := by
   apply Continuous.inv₀
-  · fun_prop
+  · have hsin : Continuous (fun θ : ℝ => Real.sin (θ / 2)) :=
+      continuous_real_sin_imported.comp (continuous_id.div_const 2)
+    exact Real.continuous_sqrt.comp ((continuous_const.pow 2).add (hsin.pow 2))
   · intro θ
     exact ne_of_gt (Real.sqrt_pos.2 (by positivity))
 
@@ -62,10 +75,10 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
         ≤ (∫ θ in (0:ℝ)..Real.pi, (Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2))⁻¹) ∧
       (∫ θ in (0:ℝ)..Real.pi, (Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2))⁻¹)
         ≤ 2 * Real.log (Real.pi / δ) + 2 * δ ^ 2 / Real.pi ^ 2 + Bconst := by
-  -- 人手の準備: `π > 0`（人手 `pi_is_positive` には具体版の宣言が無いので mathlib の `Real.pi_pos` で受ける）、
+  -- 人手の準備: `π > 0` は `pi_is_positive` の具体版を引く。
   -- `c₀ ≥ 0.5887 > 0`（人手 `sine_bound_constant_numerical_bounds` には欄 `lean` が無いので、
   -- `c0_bounds` から得る `c0_pos` で受ける）
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  have hpi : (0:ℝ) < Real.pi := pi_is_positive
   have hc0 : 0 < c0 := c0_pos
   set f2 : ℝ → ℝ := fun θ => (Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2))⁻¹ with hf2
   set f1 : ℝ → ℝ := fun θ => (Real.sqrt (δ ^ 2 + θ ^ 2 / 4))⁻¹ with hf1

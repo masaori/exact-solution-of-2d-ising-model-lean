@@ -11,7 +11,7 @@
 | 主張の前置き: `2_ℂ = (2,0) ≠ (0,0) = 0_ℂ` なので `2_ℂ ∈ ℂ^×` | `complex_two_ne_zero_by_re`（`ClaimITimesInverseOfTwoIIsInverseOfTwoInCC.lean`） |
 | 1 行目: `complex_numbers_form_a_field` の積の可換律 | `calc` の 1 段目（`complex_numbers_form_a_field_mul_comm 2 z`） |
 | 2 行目: 積の結合律 | 2 段目（`complex_numbers_form_a_field_mul_assoc`） |
-| 3 行目: `multiplicative_group_of_cc` の逆元（`2_ℂ ∈ ℂ^×`） | 3 段目（`def_complex_inverse` の具体版 `complex_mul_inv_cancel 2 complex_two_ne_zero_by_re`） |
+| 3 行目: `multiplicative_group_of_cc` の逆元（`2_ℂ ∈ ℂ^×`） | 3 段目（`def_complex_inverse` の具体版 `multiplicative_group_of_cc_chain_inverse` と `multiplicative_group_of_cc_chain_inv_eq`） |
 | 4 行目: 積の単位元 | 4 段目（`complex_numbers_form_a_field_mul_one`） |
 
 - 人手の逆元の式 `2_ℂ 2_ℂ^{-1} = 1_ℂ` は、`multiplicative_group_of_cc` の逆元を定める `def_complex_inverse` の具体版
@@ -27,6 +27,7 @@
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesInverseOfTwoIIsInverseOfTwoInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 
 namespace Ising2D
 
@@ -35,7 +36,15 @@ theorem complex_two_mul_mul_inv_two (z : ℂ) : (2 * z) * 2⁻¹ = z :=
   calc (2 * z) * 2⁻¹
       = (z * 2) * 2⁻¹ := by rw [complex_numbers_form_a_field_mul_comm 2 z]                         -- 1 行目: 積の可換律
     _ = z * (2 * 2⁻¹) := complex_numbers_form_a_field_mul_assoc _ _ _                              -- 2 行目: 積の結合律
-    _ = z * 1 := by rw [complex_mul_inv_cancel 2 complex_two_ne_zero_by_re]   -- 3 行目: `multiplicative_group_of_cc` の逆元（`2_ℂ ∈ ℂ^×`）
+    _ = z * 1 := by
+      have htwo : (⟨(2 : ℝ), 0⟩ : ℂ) ≠ 0 := by
+        rw [← complex_ofReal_eq_mk, ← complex_two_eq_ofReal_two]
+        exact complex_two_ne_zero_by_re
+      have h : (2 : ℂ) * 2⁻¹ = 1 := by
+        change (⟨(2 : ℝ), 0⟩ : ℂ) * (⟨(2 : ℝ), 0⟩ : ℂ)⁻¹ = 1
+        rw [multiplicative_group_of_cc_chain_inv_eq 2 0 htwo]
+        exact (multiplicative_group_of_cc_chain_inverse 2 0 htwo).1
+      rw [h]   -- 3 行目: `multiplicative_group_of_cc` の逆元（`2_ℂ ∈ ℂ^×`）
     _ = z := complex_numbers_form_a_field_mul_one z                                                -- 4 行目: 積の単位元
 
 end Ising2D
