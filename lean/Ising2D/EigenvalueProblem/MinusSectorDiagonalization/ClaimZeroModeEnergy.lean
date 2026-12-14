@@ -4,7 +4,6 @@
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimGamma1LowerBound
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshIsEven
-import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimCosineZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 
 namespace Ising2D
@@ -20,7 +19,7 @@ theorem gamma1R_zero_eq_cosh_zeroModeEnergy (P : IsingParam) :
     gamma1R P.const 0
         = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star * Real.cos 0 := rfl
     _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star * 1 := by
-      rw [cosine_zero]
+      rw [Real.cos_zero]
     _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star := by
       rw [mul_one]
     _ = Real.cosh (2 * P.K1) * Real.cosh (2 * P.K2star) -

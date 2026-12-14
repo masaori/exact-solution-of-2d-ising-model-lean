@@ -1364,9 +1364,9 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 負セクターの転送行列の作用の具体版を本文に合わせる | 進行中（実数の複素包含を合わせ、2 行が残る） | 指数共役と複素指数の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimActionTHatVprime.lean`。残る行は別章の証明経路を揃えてから進める |
 | 一対一 | 負セクターの同時固有空間の具体版を本文に合わせる | 進行中（乗法の単位元を具体版へ接続し、1 行が残る） | 複素数の体の具体版の間接依存 | `MinusSectorDiagonalization/ClaimHatJointEigenspace.lean`。残る行は複素数の体の具体版を介する間接依存 |
 | 一対一 | 負セクターの転送作用の同値を本文に合わせる | 進行中（二重和と零項の 5 行は済み、3 行が残る） | 二行二列の逆元と単位行列の作用の本文への接続 | `MinusSectorDiagonalization/ClaimTVMinusEqTHatVprimeOnHatZY.lean`。残る行は逆元と単位行列の具体版の引用 |
-| 一対一 | 負セクターの零モードのエネルギーを本文に合わせる | 未着手 | 三角関数の具体版（該当する1行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeEnergy.lean` の余弦の零角の値を本文の前提に合わせ、引用差10行を照合する |
-| 一対一 | 負セクターの零モードの帰結を本文に合わせる | 未着手 | 三角関数と整数の実数包含の具体版（該当する2行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeConsequences.lean` の余弦の零角の値を本文の前提に合わせ、引用差11行を照合する |
-| 一対一 | 負セクターの符号反転共役を本文に合わせる | 未着手 | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimSignFlipConjugationMinus.lean` の共役の証明を本文の Step 0〜4 に合わせ、引用差 3 行を解消する |
+| 一対一 | 負セクターの零モードのエネルギーを本文に合わせる | 進行中（9行を解消し、三角関数の引用1行が残る） | 三角関数の具体版（該当する1行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeEnergy.lean` の余弦の零角の値を本文の前提に合わせ、引用差10行を照合する |
+| 一対一 | 負セクターの零モードの帰結を本文に合わせる | 進行中（10行を解消し、三角関数の引用1行が残る） | 三角関数と整数の実数包含の具体版（該当する2行だけ） | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeConsequences.lean` の余弦の零角の値を本文の前提に合わせ、引用差11行を照合する |
+| 一対一 | 負セクターの符号反転共役を本文に合わせる | 進行中（2行を解消し、クロネッカー積の引用1行が残る） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimSignFlipConjugationMinus.lean` の共役の証明を本文の Step 0〜4 に合わせ、引用差 3 行を解消する |
 | 一対一 | (−) セクターの対角化の章のさらに残るファイルの一対一 | 進行中（零モードの計算、一般角の指数、奇セクターの零行列を具体版へ接続） | 各ファイルの引用先の具体版 | `EigenvalueProblem/MinusSectorDiagonalization` のうち上の個別行と `ClaimEveryEigenvalueVMinus.lean` を除く残りを、着手前にファイル単位へ分ける |
 | 一対一 | 負セクターの第1転送行列の Pauli 表示を本文に合わせる | 未着手 | 本文のクロネッカー積の規則と `siteProd_mul` の対応 | `MinusSectorSelectionRule/ClaimH1MinusInSigmaZForm.lean`。上流の対応欄に行列積の定理を登録した後に確かめる |
 | 一対一 | 負セクター射影の ε 固有値を本文に合わせる | 進行中（4 行が残る） | 像の次元から生成元を取る上流の補題の本文での位置づけ | `MinusSectorSelectionRule/ClaimEpsilonEigenvalueOnHatQ.lean`。残る行は上流の `matDim_spec` と `subspace_has_basis` の内部依存 |
@@ -1387,6 +1387,8 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 
 2026-12-14: 偶セクターの転送作用を有限和の単一非零項・零倍・一倍の具体補題へ接続し、一対一の台帳を 5 行減らした。最終定理から届かなくなった一般形の行ベクトルの単位行列の作用と、Fourier 成分による代数生成の具体版を参照用へ移した。代数生成の主張と証明も本文から参照用ノートへ移した。
 2026-12-14: 対角化の複素数・実数の具体補題と共役添字の有限和を本文の引用へ接続した。最終定理から届かない角度添字の周期性は、主張・証明・具体版・検算を参照用へ移し、現行の引用番号を揃えた。一対一の台帳は 8 行、繋がりの台帳は 5 宣言減った。
+
+2026-12-14: 負セクターの零モードのエネルギーと帰結、符号反転の共役、半整数運動量の積で用いる絶対値の具体版を本文の証明に合わせ、一対一の台帳を22行減らした。各ファイルに上流の具体版を待つ引用が残る。
 
 **Lean の点検で見つかった直し（2026-11-21、代表の指示（複素行列版イジングの Lean を全て直すこと）。最優先。runbook「Lean の点検で見つかった直し」）。** 上から、依存の済んだ行を一つずつ進める。済んだ行は消し、下の「現在地」へ一行で書く。
 

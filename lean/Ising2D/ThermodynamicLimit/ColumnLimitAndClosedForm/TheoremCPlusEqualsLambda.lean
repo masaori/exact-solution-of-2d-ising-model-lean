@@ -19,6 +19,7 @@ import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.DefinitionSectorRayle
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealVectorInclusion
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimAbsBasicProperties
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateTimesSelf
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifference
@@ -65,6 +66,22 @@ theorem star_dotProduct_self {n : Type*} [Fintype n] (v : n → ℂ) :
                                       -- 2 行目: `real_inclusion_preserves_finite_sum`
     _ = ((∑ k, Complex.normSq (v k) : ℝ) : ℂ) := by simp only [Complex.normSq_eq_norm_sq]
                                       -- `|u_k|²` の Lean の二つの書き方の読み替え
+
+/-- 人手 `c_plus_equals_Lambda_half_integer` の準備 4: 実ベクトルの包含は各成分の絶対値を保つ。 -/
+theorem cvec_normSq_eq_vecNormSq {n : Type*} [Fintype n] [DecidableEq n] (x : n → ℝ) :
+    (∑ k, Complex.normSq (cvec x k)) = vecNormSq x := by
+  calc
+    (∑ k, Complex.normSq (cvec x k)) = ∑ k, ‖(x k : ℂ)‖ ^ 2 := by
+      simp only [Complex.normSq_eq_norm_sq, cvec]
+    _ = ∑ k, |x k| ^ 2 := Finset.sum_congr rfl fun k _ => by
+      rw [abs_basic_properties_ofReal]
+    _ = ∑ k, x k ^ 2 := Finset.sum_congr rfl fun k _ => by
+      calc |x k| ^ 2 = ‖((x k : ℝ) : ℂ)‖ ^ 2 :=
+          congrArg (fun t : ℝ => t ^ 2) (abs_basic_properties_ofReal (x k)).symm
+        _ = (x k) ^ 2 := by
+          simpa only [complex_ofReal_eq_mk, sq, mul_zero, add_zero] using
+            abs_basic_properties_sq (x k) 0
+    _ = vecNormSq x := (vecNormSq_eq_sum x).symm
 
 /-- 複素数の有限和の共役は共役の和（人手 `complex_conjugate_of_sum` の `\overline{z+w} = \bar z + \bar w` を項の数だけ繰り返す）。 -/
 theorem star_finset_sum_of_complex {ι : Type*} (s : Finset ι) (f : ι → ℂ) :

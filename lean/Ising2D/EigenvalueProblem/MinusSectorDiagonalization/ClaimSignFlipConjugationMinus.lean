@@ -53,16 +53,42 @@ theorem sign_flip_conjugation_minus (r : ℕ) (K1 : ℝ) :
       UflipInv (r + 2) * Uflip (r + 2) = 1) ∧
     Uflip (r + 2) * ((Complex.I * (K1 : ℂ)) • H1minus (r + 2)) *
         UflipInv (r + 2) = -((Complex.I * (K1 : ℂ)) • H1minus (r + 2)) := by
-  let C : TensorPow (r + 2) :=
-    (K1 : ℂ) • (∑ m : Fin (r + 1), sigmaZ (Fin.castSucc m) * sigmaZ (Fin.succ m)) +
-      (K1 : ℂ) • siteProd (r + 2) (boundaryYXYFamily (r + 2) (by omega))
-  have hS1 : (Complex.I * (K1 : ℂ)) • H1minus (r + 2) = C :=
-    S1minus_eq_K1_smul_add (K1 : ℂ) r
+  have hF : Fflip (r + 2) * Fflip (r + 2) = 1 :=
+    calc
+      Fflip (r + 2) * Fflip (r + 2)
+          = siteProd (r + 2) (fun _ => pauliZ) *
+              siteProd (r + 2) (fun _ => pauliZ) := rfl
+      _ = siteProd (r + 2) (fun _ => pauliZ * pauliZ) :=
+            (siteProd_mul (r + 2) _ _).symm
+      _ = siteProd (r + 2) (fun _ => (1 : Matrix (Fin 2) (Fin 2) ℂ)) := by
+            rw [pauliZ_mul_pauliZ]
+      _ = 1 := siteProd_one (r + 2)
+  have hE : Eflip (r + 2) * Eflip (r + 2) = 1 :=
+    calc
+      Eflip (r + 2) * Eflip (r + 2)
+          = siteProd (r + 2) (eFlipFam (r + 2)) *
+              siteProd (r + 2) (eFlipFam (r + 2)) := rfl
+      _ = siteProd (r + 2)
+            (fun i => eFlipFam (r + 2) i * eFlipFam (r + 2) i) :=
+              (siteProd_mul (r + 2) _ _).symm
+      _ = siteProd (r + 2) (fun _ => (1 : Matrix (Fin 2) (Fin 2) ℂ)) := by
+            simp only [eFlipFam_mul_self]
+      _ = 1 := siteProd_one (r + 2)
+  have hU : Uflip (r + 2) * UflipInv (r + 2) = 1 :=
+    calc
+      Uflip (r + 2) * UflipInv (r + 2)
+          = (Eflip (r + 2) * Fflip (r + 2)) *
+              (Fflip (r + 2) * Eflip (r + 2)) := rfl
+      _ = 1 := invertible_product_right_inverse_tensorPow hE hF
+  have hUinv : UflipInv (r + 2) * Uflip (r + 2) = 1 :=
+    calc
+      UflipInv (r + 2) * Uflip (r + 2)
+          = (Fflip (r + 2) * Eflip (r + 2)) *
+              (Eflip (r + 2) * Fflip (r + 2)) := rfl
+      _ = 1 := invertible_product_left_inverse_tensorPow hE hF
   constructor
-  · exact (Uflip_conj_S1plus (M := r + 2) (K1 : ℂ)).1
-  · have hC : Uflip (r + 2) * C * UflipInv (r + 2) = -C := by
-      rw [← hS1]
-      calc
+  · exact ⟨hU, hUinv⟩
+  · calc
       Uflip (r + 2) * ((Complex.I * (K1 : ℂ)) • H1minus (r + 2)) *
           UflipInv (r + 2)
           = ((Complex.I * (K1 : ℂ)) • (Uflip (r + 2) * H1minus (r + 2))) *
@@ -74,10 +100,5 @@ theorem sign_flip_conjugation_minus (r : ℕ) (K1 : ℝ) :
             rw [Uflip_conj_H1minus]
       _ = -((Complex.I * (K1 : ℂ)) • H1minus (r + 2)) :=
             smul_neg_matrix_tensorPow _ _
-    calc
-      Uflip (r + 2) * ((Complex.I * (K1 : ℂ)) • H1minus (r + 2)) *
-          UflipInv (r + 2) = Uflip (r + 2) * C * UflipInv (r + 2) := by rw [hS1]
-      _ = -C := hC
-      _ = -((Complex.I * (K1 : ℂ)) • H1minus (r + 2)) := by rw [← hS1]
 
 end Ising2D

@@ -22,10 +22,11 @@ theorem gamma1R_integer_zero_mode (P : IsingParam) (M : ℕ) (hM : 2 ≤ M) :
           rw [integerMomentum_theta_zero_mode M hM]
     _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star *
           Real.cos (2 * Real.pi) := rfl
-    _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star * 1 := by
-          rw [Real.cos_two_pi]
     _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star *
-          Real.cos 0 := by rw [cosine_zero]
+          Real.cos (0 + 2 * Real.pi * ((1 : ℤ) : ℝ)) := by
+            rw [inclusion_zz_to_rr_of_one_intCast, mul_one, zero_add]
+    _ = P.const.c1 * P.const.c2star - P.const.s1 * P.const.s2star *
+          Real.cos 0 := by rw [real_cos_add_two_pi_mul_int]
     _ = gamma1R P.const 0 := rfl
 
 /-- 本文 `gamma_at_zero_mode`: 零モードの `γ₁` と `γ` は零位相での値。 -/

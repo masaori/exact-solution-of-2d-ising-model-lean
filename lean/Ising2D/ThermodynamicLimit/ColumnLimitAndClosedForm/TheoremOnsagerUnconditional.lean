@@ -386,8 +386,9 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
         _ = star (cvec x) ⬝ᵥ cvec x := rfl
         _ = ((∑ k, Complex.normSq (cvec x k) : ℝ) : ℂ) := star_dotProduct_self _
                                       -- 準備 4 の `∑_k \overline{u_k}u_k = (‖u‖²)_ℂ`
-        _ = ((vecNormSq x : ℝ) : ℂ) := by
-            simp only [cvec, Complex.normSq_ofReal]; rfl
+        _ = ((vecNormSq x : ℝ) : ℂ) :=
+            congrArg (fun t : ℝ => (t : ℂ)) (cvec_normSq_eq_vecNormSq x)
+                                      -- 準備 4 の `abs_basic_properties` (5)
     exact inclusion_rr_to_cc_is_injective hC
   -- `(x^⊤W_ℝx)_ℂ = u^*Wu = u^*V^{(+)}u = ∑_ε Λ̌_ε ‖Q̌_εu‖²`（準備 2 と実数の埋め込みの単射性）
   have hquad : x ⬝ᵥ physicalSymTransferR (r + 1) P.K1 P.K2 *ᵥ x
@@ -602,8 +603,7 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
       hEig _ hx0Im, dotProduct_smul, smul_eq_mul, star_dotProduct_self]
     have hn : ∑ k, Complex.normSq (cvec (c • v) k) = 1 := by
       rw [← hunit]
-      simp only [cvec, Complex.normSq_ofReal]
-      rfl
+      exact cvec_normSq_eq_vecNormSq (c • v)
     rw [hn, Complex.ofReal_one, mul_one]
   exact_mod_cast hC
 
