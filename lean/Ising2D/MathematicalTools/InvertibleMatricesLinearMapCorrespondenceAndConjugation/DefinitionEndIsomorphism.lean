@@ -22,6 +22,7 @@
 使って `Θ_{I,J}(v) := Σ_K v_K Θ_{I,J}(f_K)` と書き下し、`end` も `A` の基底 `(E_{I,J})` による係数 `A_{I,J}`
 （`A = Σ_{I,J} A_{I,J} E_{I,J}`。`sum_smul_endBasisMat`）を使って `end(A) := Σ_{I,J} A_{I,J} Θ_{I,J}` と書き下す。
 -/
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
 import Ising2D.Representation
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionKroneckerProductOfVectors
 
@@ -102,11 +103,27 @@ theorem endMap_apply_smul (A : TensorPow M) (c : ℂ) (v : Conf M → ℂ) :
   refine Finset.sum_congr rfl fun I _ => Finset.sum_congr rfl fun J _ => ?_
   rw [smul_comm]
 
+/-- 数ベクトルを一列行列として読んで `finite_sum_of_matrices_entrywise` を当てる。 -/
+theorem vector_sum_apply_from_matrix {ι : Type*} [Fintype ι]
+    (X : ι → Conf M → ℂ) (L : Conf M) :
+    (∑ i, X i) L = ∑ i, X i L := by
+  let col : (Conf M → ℂ) →+ Matrix (Conf M) (Fin 1) ℂ :=
+    { toFun := fun w => Matrix.of (fun K _ => w K)
+      map_zero' := rfl
+      map_add' := by intros; rfl }
+  have hsum := map_sum col X Finset.univ
+  have hentry := finite_sum_of_matrices_entrywise_fintype (fun i => col (X i)) L (0 : Fin 1)
+  calc (∑ i, X i) L
+      = col (∑ i, X i) L 0 := rfl
+    _ = (∑ i, col (X i)) L 0 := by rw [hsum]
+    _ = ∑ i, col (X i) L 0 := hentry
+    _ = ∑ i, X i L := rfl
+
 /-- 人手 `end_agrees_with_matrix_vector_product` の準備「基底による展開」の 2 本目: `v = Σ_K v_K f_K`
 （`finite_sum_of_matrices_entrywise`・`def_matrix_scalar_multiple` を各項へ、`(f_K)_L = δ_{K,L}`、`δ` の和）。 -/
 theorem sum_smul_endBasisVec (v : Conf M → ℂ) : ∑ K : Conf M, v K • endBasisVec K = v := by
   funext L
-  rw [Finset.sum_apply, Finset.sum_eq_single L]
+  rw [vector_sum_apply_from_matrix, Finset.sum_eq_single L]
   · rw [Pi.smul_apply, endBasisVec_apply, if_pos rfl, smul_eq_mul, mul_one]
   · intro K _ hK
     rw [Pi.smul_apply, endBasisVec_apply, if_neg hK, smul_zero]
@@ -117,8 +134,8 @@ theorem sum_smul_endBasisVec (v : Conf M → ℂ) : ∑ K : Conf M, v K • endB
 theorem sum_smul_endBasisMat (A : TensorPow M) :
     ∑ I : Conf M, ∑ J : Conf M, A I J • endBasisMat I J = A := by
   ext K L
-  rw [Matrix.sum_apply, Finset.sum_eq_single K]
-  · rw [Matrix.sum_apply, Finset.sum_eq_single L]
+  rw [finite_sum_of_matrices_entrywise_fintype, Finset.sum_eq_single K]
+  · rw [finite_sum_of_matrices_entrywise_fintype, Finset.sum_eq_single L]
     · rw [Matrix.smul_apply, endBasisMat_apply, if_pos ⟨rfl, rfl⟩, smul_eq_mul, mul_one]
     · intro J _ hJ
       rw [Matrix.smul_apply, endBasisMat_apply, if_neg (fun h => hJ h.2), smul_zero]
