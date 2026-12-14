@@ -1,7 +1,7 @@
 /-
 # arctan の定義（**具体版**）
 
-正本: `structured-latex/content/000_calculation_formulae_10_19.ts`
+参照用ノート: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`calc_formulae_014d_definition_arctan`、ラベル **`def_arctan`**）
 
 人手は `x ∈ ℝ` について `arctan(x) := arcsin(x/√(1+x²)^{(ℝ_{≥0})})` と定める（`arcsin` は `def_arcsin`、`√` は
@@ -18,7 +18,7 @@ Lean の `Real.arctan` を人手の `arctan` として使い、`Real.arctan x` �
 定義であり、主張に固有の構造は定義の式だけなので、必要十分版は置かない。
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import Ising2D.MathematicalTools.AnglesPolarCoordinatesComplexProductsAndQuotients.ClaimArctanArgumentInUnitInterval
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimArctanArgumentInUnitInterval
 
 namespace Ising2D
 
