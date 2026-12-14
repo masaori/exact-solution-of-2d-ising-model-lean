@@ -10,6 +10,13 @@ if (!pairsPath || !reviewedPath || !dumpPath || !contentDir) {
 }
 
 type Block = { name: string; kind: string; lean: string[]; hasProof: boolean };
+function hasStatementProof(value: unknown): boolean {
+  if (Array.isArray(value)) return value.some(hasStatementProof);
+  if (!value || typeof value !== "object") return false;
+  const node = value as Record<string, unknown>;
+  if (node.type === "displayMath" && typeof node.tex === "string" && node.tex.includes("\\because")) return true;
+  return Object.values(node).some(hasStatementProof);
+}
 const blocks = new Map<string, Block>();
 const byDeclaration = new Map<string, Block>();
 const seenIds = new Set<string>();
@@ -23,7 +30,7 @@ for (const file of readdirSync(contentDir).filter((x) => x.endsWith(".ts")).sort
       if (seenIds.has(raw.id)) continue;
       seenIds.add(raw.id);
       const block: Block = { name: raw.labels[0], kind: raw.kind, lean: raw.lean ?? [],
-        hasProof: Array.isArray(raw.proof) && raw.proof.length > 0 };
+        hasProof: (Array.isArray(raw.proof) && raw.proof.length > 0) || hasStatementProof(raw.statement) };
       for (const label of raw.labels) {
         if (blocks.has(label)) throw new Error(`本文のラベルが重複: ${label}`);
         blocks.set(label, block);
@@ -51,7 +58,7 @@ for (const [index, line] of pairLines.entries()) {
   }
   const [label, theorem, type] = parts;
   const block = blocks.get(label);
-  if (!block || !["claim", "theorem"].includes(block.kind) || !block.hasProof) {
+  if (!block || !block.hasProof) {
     throw new Error(`証明を持つ本文の主張ではない: ${label}`);
   }
   const set = pairs.get(label) ?? new Set<string>();
@@ -89,7 +96,7 @@ for (const [index, line] of readFileSync(reviewedPath, "utf8").split("\n").entri
     throw new Error(`同じ mathlib 定理を重複分類: ${theorem}`);
   }
   const block = blocks.get(paper);
-  if (category === "PREMISE" && (!block || block.hasProof)) {
+  if (category === "PREMISE" && (!block || (block.kind !== "definition" && block.hasProof))) {
     throw new Error(`本文の無証明の前提ではない: ${paper}`);
   }
   if (category === "DIFFERENT" && paper !== "-") {

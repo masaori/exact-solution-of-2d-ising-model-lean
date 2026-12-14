@@ -14,6 +14,10 @@ try {
     { id: "assoc", kind: "claim", labels: ["mat_mult_associative"], lean: ["Ising2D.assoc"], proof: ["step"] },
     { id: "other", kind: "claim", labels: ["other_claim"], lean: ["Ising2D.other"], proof: ["step"] },
     { id: "premise", kind: "theorem", labels: ["trigonometric_premise"], lean: [], statement: ["step"] },
+    { id: "embedded", kind: "definition", labels: ["complex_absolute_value"], lean: ["Ising2D.abs"],
+      statement: [{ type: "displayMath", tex: "x²+y² ≥ 0 \\because squares are nonnegative" }] },
+    { id: "plain", kind: "definition", labels: ["plain_definition"], lean: [],
+      statement: [{ type: "displayMath", tex: "x := 0" }] },
   ])};\n`);
   const pairs = join(work, "pairs.tsv");
   writeFileSync(pairs, "mat_mult_associative\tMatrix.mul_assoc\n");
@@ -30,6 +34,18 @@ try {
   const result = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
   if (result.status !== 1 || !result.stdout.includes("BYPASS\tmat_mult_associative\tMatrix.mul_assoc\tIsing2D.assoc\tIsing2D.assoc") ||
       result.stdout.includes("Ising2D.other")) throw new Error(`境界の負テストが失敗: ${result.stdout} ${result.stderr}`);
+  writeFileSync(pairs, "complex_absolute_value\tComplex.normSq_nonneg\n");
+  writeFileSync(deps, "CONCRETE\tIsing2D.abs\nEXTERNAL\tIsing2D.abs\tComplex.normSq_nonneg\nMATHLIB_THEOREM\tComplex.normSq_nonneg\n");
+  const embedded = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (embedded.status !== 1 || !embedded.stdout.includes("BYPASS\tcomplex_absolute_value\tComplex.normSq_nonneg\tIsing2D.abs\tIsing2D.abs")) {
+    throw new Error(`定義の記述内の証明を見落とした: ${embedded.stdout} ${embedded.stderr}`);
+  }
+  writeFileSync(pairs, "plain_definition\tComplex.normSq_nonneg\n");
+  const plain = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (plain.status !== 1 || !plain.stderr.includes("証明を持つ本文の主張ではない")) {
+    throw new Error(`証明のない定義を証明として扱った: ${plain.stdout} ${plain.stderr}`);
+  }
+  writeFileSync(pairs, "mat_mult_associative\tMatrix.mul_assoc\n");
   writeFileSync(deps, [
     "CONCRETE\tIsing2D.assoc",
     "CONCRETE\tIsing2D.other",
