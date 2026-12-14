@@ -1846,7 +1846,7 @@ s_2^*
 &= \frac{\cosh^2 K_2 - \sinh^2 K_2}{2\sinh K_2\cosh K_2}
 &&(\because \text{reducing to a common denominator; the denominator } \sinh K_2\cosh K_2 \neq 0\ \text{was checked in the preparation}) \\
 &= \frac{1}{\sinh 2K_2}
-&&(\because \cosh^2 x - \sinh^2 x = 1\ (\blkref{cosh_sinh_basic_properties}\ \text{(2)}),\ 2\sinh x\cosh x = \sinh 2x) \\
+&&(\because \cosh^2 x - \sinh^2 x = 1\ (\blkref{cosh_sinh_basic_properties}\ \text{(2)}),\ 2\sinh x\cosh x = \sinh 2x\ (\blkref{sinh_double_angle_formula})) \\
 &= \frac{1}{s_2}
 &&(\because s_2 = \sinh 2K_2\ \text{by definition})
 \end{aligned}`,
@@ -1865,7 +1865,7 @@ c_2^*
 &= \frac{\cosh^2 K_2 + \sinh^2 K_2}{2\sinh K_2\cosh K_2}
 &&(\because \text{reducing to a common denominator; the denominator } \sinh K_2\cosh K_2 \neq 0\ \text{was checked in the preparation}) \\
 &= \frac{\cosh 2K_2}{\sinh 2K_2}
-&&(\because \cosh^2 x + \sinh^2 x = \cosh 2x,\ 2\sinh x\cosh x = \sinh 2x) \\
+&&(\because \cosh^2 x + \sinh^2 x = \cosh 2x,\ 2\sinh x\cosh x = \sinh 2x\ (\blkref{sinh_double_angle_formula})) \\
 &= \frac{c_2}{s_2}
 &&(\because c_2 = \cosh 2K_2\ \text{by definition})
 \end{aligned}`,

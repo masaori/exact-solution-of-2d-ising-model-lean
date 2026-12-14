@@ -21,7 +21,7 @@
   通分 → `cosh²+sinh²=cosh 2x` と倍角 → `c_2` の定義）。
 * `duality_c2_star_eq_s2_star_c2`: 最後の鎖（`c_2/s_2 = c_2 · (1/s_2) = c_2 s_2^* = s_2^* c_2`）。
 
-倍角公式 `sinh 2x = 2 sinh x cosh x` は、本文がこの証明でブロックを引かないので mathlib の `Real.sinh_two_mul` で受け、
+倍角公式 `sinh 2x = 2 sinh x cosh x` は具体版 `sinh_eq_two_sinh_half_mul_cosh_half` を `2x` に適用し、
 `cosh 2x = cosh²x + sinh²x` は指数関数の定義から導く（`cosh_two_eq_cosh_sq_add_sinh_sq`）。実数の順序は分母が 0 でないことを得るためだけに使う。
 
 ## 必要十分版について
@@ -32,6 +32,7 @@
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSecondDualCouplingRelation
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
 
 namespace Ising2D
 
@@ -104,6 +105,9 @@ theorem s2star_eq_inv_s2 {K2 : ℝ} (hK2 : 0 < K2) :
     Real.sinh (2 * Kstar K2) = 1 / Real.sinh (2 * K2) := by
   have hs : Real.sinh K2 ≠ 0 := ne_of_gt (real_sinh_pos_of_pos hK2)
   have hc : Real.cosh K2 ≠ 0 := ne_of_gt (cosh_pos_of_two_cosh_pos K2)
+  have hsinh : Real.sinh (2 * K2) = 2 * Real.sinh K2 * Real.cosh K2 := by
+    simpa [show (2 * K2) / 2 = K2 by ring] using
+      sinh_eq_two_sinh_half_mul_cosh_half (2 * K2)
   calc
     Real.sinh (2 * Kstar K2) = (1 / Real.tanh K2 - Real.tanh K2) / 2 :=
       -- `sinh` の指数表示と準備の `exp(±2K_2^*)` の代入
@@ -117,13 +121,16 @@ theorem s2star_eq_inv_s2 {K2 : ℝ} (hK2 : 0 < K2) :
       field_simp
     _ = 1 / Real.sinh (2 * K2) := by
       -- `cosh² x - sinh² x = 1`、`2 sinh x cosh x = sinh 2x`
-      rw [cosh_sinh_basic_properties_2, Real.sinh_two_mul]
+      rw [cosh_sinh_basic_properties_2, hsinh]
 
 /-- **人手 `duality_c2_star_eq_s2_star_c2` の第二式** `c_2^* = c_2/s_2`。 -/
 theorem c2star_eq_c2_div_s2 {K2 : ℝ} (hK2 : 0 < K2) :
     Real.cosh (2 * Kstar K2) = Real.cosh (2 * K2) / Real.sinh (2 * K2) := by
   have hs : Real.sinh K2 ≠ 0 := ne_of_gt (real_sinh_pos_of_pos hK2)
   have hc : Real.cosh K2 ≠ 0 := ne_of_gt (cosh_pos_of_two_cosh_pos K2)
+  have hsinh : Real.sinh (2 * K2) = 2 * Real.sinh K2 * Real.cosh K2 := by
+    simpa [show (2 * K2) / 2 = K2 by ring] using
+      sinh_eq_two_sinh_half_mul_cosh_half (2 * K2)
   calc
     Real.cosh (2 * Kstar K2) = (1 / Real.tanh K2 + Real.tanh K2) / 2 :=
       -- `cosh` の指数表示と準備の `exp(±2K_2^*)` の代入
@@ -137,7 +144,7 @@ theorem c2star_eq_c2_div_s2 {K2 : ℝ} (hK2 : 0 < K2) :
       field_simp
     _ = Real.cosh (2 * K2) / Real.sinh (2 * K2) := by
       -- `cosh² x + sinh² x = cosh 2x`、`2 sinh x cosh x = sinh 2x`
-      rw [← cosh_two_eq_cosh_sq_add_sinh_sq, Real.sinh_two_mul]
+      rw [← cosh_two_eq_cosh_sq_add_sinh_sq, hsinh]
 
 /-- **人手 `duality_c2_star_eq_s2_star_c2`**: `c_2^* = s_2^* c_2`。 -/
 theorem duality_c2_star_eq_s2_star_c2 {K2 : ℝ} (hK2 : 0 < K2) :
