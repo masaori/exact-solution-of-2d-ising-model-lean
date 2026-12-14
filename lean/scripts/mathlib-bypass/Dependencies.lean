@@ -129,6 +129,48 @@ def necSufOrDerivationName (u : Name) : Bool :=
 def dottedName (s : String) : Name :=
   (s.splitOn ".").foldl (fun n part => Name.str n part) Name.anonymous
 
+/-- 型に依存する有限和の補題を、適用先の値の型ごとに記録する。未認識の型は OTHER のまま残す。 -/
+partial def finiteSumUseTypesAux (e : Expr) : StateM (Std.HashSet Expr × Std.HashSet String) Unit := do
+  if (← get).1.contains e then return
+  modify fun (v, s) => (v.insert e, s)
+  match e with
+  | .app f a =>
+    if let .lam _ _ b _ := f then
+      if !b.hasLooseBVar 0 then
+        finiteSumUseTypesAux b
+        return
+    if e.isAppOfArity ``letFun 4 then
+      if let .lam _ _ b _ := e.appArg! then
+        if !b.hasLooseBVar 0 then
+          finiteSumUseTypesAux b
+          return
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    if fn.isConst &&
+        ((fn.constName! == ``Finset.sum_range_one && args.size >= 3) ||
+         (fn.constName! == ``Finset.sum_range_succ && args.size >= 4)) then
+      let valueType := args[0]!
+      let kind := if valueType.getAppFn.constName? == some ``Complex then "Complex"
+        else if valueType.getAppFn.constName? == some ``Real then "Real"
+        else if valueType.getAppFn.constName? == some ``Matrix then "Matrix"
+        else "OTHER"
+      modify fun (v, s) => (v, s.insert s!"{fn.constName!}\t{kind}")
+    finiteSumUseTypesAux f
+    finiteSumUseTypesAux a
+  | .letE _ t v b _ =>
+    if b.hasLooseBVar 0 then
+      finiteSumUseTypesAux t
+      finiteSumUseTypesAux v
+    finiteSumUseTypesAux b
+  | .lam _ t b _ | .forallE _ t b _ =>
+    finiteSumUseTypesAux t
+    finiteSumUseTypesAux b
+  | .mdata _ b | .proj _ _ b => finiteSumUseTypesAux b
+  | _ => pure ()
+
+def finiteSumUseTypes (e : Expr) : Array String :=
+  ((finiteSumUseTypesAux e).run ({}, {})).2.2.toArray
+
 /- 各宣言の証明項に現れる依存だけを数える。型に現れる定数は代用の証拠にならない。 -/
 #eval show CoreM Unit from do
   let env ← getEnv
@@ -145,7 +187,7 @@ def dottedName (s : String) : Name :=
         | throwError "表の対象のモジュールが分からない: {target}"
       unless (`Mathlib).isPrefixOf env.header.moduleNames[idx.toNat]! do
         throwError "表の対象は mathlib の定理ではない: {target}"
-    | [target, category, _paper, _reason] =>
+    | [target, category, _paper, _reason] | [target, category, _paper, _reason, _type] =>
       unless category == "PREMISE" || category == "DIFFERENT" do
         throwError "分類が違う: {line}"
       let name := dottedName target
@@ -166,6 +208,7 @@ def dottedName (s : String) : Name :=
   let mut concrete : Std.HashSet Name := {}
   let mut rootModules : Std.HashMap Name Name := {}
   let mut mathlibTheorems : Std.HashSet Name := {}
+  let mut typedUses : Std.HashMap Name (Std.HashSet String) := {}
   for (n, ci) in env.constants.toList do
     unless inIsing n do continue
     let r := rootDecl env n
@@ -175,6 +218,8 @@ def dottedName (s : String) : Name :=
     if countedModule m && !necSufOrDerivationName (userName r) && !isCoercionInstance ci then
       concrete := concrete.insert r
     let some value := ci.value? (allowOpaque := true) | continue
+    for typed in finiteSumUseTypes value do
+      typedUses := typedUses.insert r ((typedUses.getD r {}).insert typed)
     for d in liveConstants value do
       if inIsing d then
         let child := rootDecl env d
@@ -200,3 +245,6 @@ def dottedName (s : String) : Name :=
       out.putStrLn s!"EXTERNAL\t{userName r}\t{d}"
   for d in mathlibTheorems.toList do
     out.putStrLn s!"MATHLIB_THEOREM\t{d}"
+  for (r, entries) in typedUses.toList do
+    for entry in entries.toList do
+      out.putStrLn s!"TYPE_USE\t{userName r}\t{entry}"

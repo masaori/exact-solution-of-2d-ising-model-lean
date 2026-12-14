@@ -66,15 +66,15 @@ for (const [label, targets] of pairs) {
   }
 }
 
-const reviewed = new Map<string, { category: string; paper: string; reason: string }>();
+const reviewed = new Map<string, { category: string; paper: string; reason: string; type?: string }>();
 for (const [index, line] of readFileSync(reviewedPath, "utf8").split("\n").entries()) {
   if (!line || line.startsWith("#")) continue;
   const parts = line.split("\t");
-  if (parts.length !== 4 || !parts.every(Boolean) || !/^[A-Za-z0-9_.]+$/.test(parts[0]) ||
+  if (![4, 5].includes(parts.length) || !parts.every(Boolean) || !/^[A-Za-z0-9_.]+$/.test(parts[0]) ||
       !["PREMISE", "DIFFERENT"].includes(parts[1]) || parts[3].trim().length < 8) {
     throw new Error(`前提・別内容の分類の形式が違う: ${index + 1} 行目`);
   }
-  const [theorem, category, paper, reason] = parts;
+  const [theorem, category, paper, reason, type] = parts;
   if (labelsByTheorem.has(theorem) || reviewed.has(theorem)) {
     throw new Error(`同じ mathlib 定理を重複分類: ${theorem}`);
   }
@@ -85,18 +85,22 @@ for (const [index, line] of readFileSync(reviewedPath, "utf8").split("\n").entri
   if (category === "DIFFERENT" && paper !== "-") {
     throw new Error(`別内容の分類の本文欄は - とする: ${theorem}`);
   }
-  reviewed.set(theorem, { category, paper, reason });
+  if (type && (category !== "PREMISE" || !["Complex", "Real", "Matrix"].includes(type))) {
+    throw new Error(`型付きの前提の分類が違う: ${theorem}`);
+  }
+  reviewed.set(theorem, { category, paper, reason, type });
 }
 
 const concrete = new Set<string>();
 const modules = new Map<string, string>();
 const uses = new Map<string, Set<string>>();
 const external = new Map<string, Set<string>>();
+const typeUses = new Map<string, Map<string, Set<string>>>();
 const mathlibTheorems = new Set<string>();
 for (const [index, line] of readFileSync(dumpPath, "utf8").split("\n").entries()) {
   if (!line) continue;
   const parts = line.split("\t");
-  if (parts.length < 2 || parts.length > 3 || !parts.every(Boolean)) {
+  if (parts.length < 2 || parts.length > 4 || !parts.every(Boolean)) {
     throw new Error(`Lean の依存の形式が違う: ${index + 1} 行目`);
   }
   const [kind, from, to] = parts;
@@ -107,12 +111,17 @@ for (const [index, line] of readFileSync(dumpPath, "utf8").split("\n").entries()
     const set = uses.get(from) ?? new Set<string>(); set.add(to!); uses.set(from, set);
   } else if (kind === "EXTERNAL" && parts.length === 3) {
     const set = external.get(from) ?? new Set<string>(); set.add(to!); external.set(from, set);
+  } else if (kind === "TYPE_USE" && parts.length === 4) {
+    const byTheorem = typeUses.get(from) ?? new Map<string, Set<string>>();
+    const set = byTheorem.get(to!) ?? new Set<string>(); set.add(parts[3]); byTheorem.set(to!, set);
+    typeUses.set(from, byTheorem);
   } else throw new Error(`Lean の依存の種類が違う: ${index + 1} 行目`);
 }
 if (concrete.size === 0) throw new Error("Lean の具体版の宣言がない");
 if (mathlibTheorems.size === 0) throw new Error("mathlib の定理名が依存一覧にない");
 
 const violations = new Set<string>();
+const unreviewedUses = new Set<string>();
 const usedMathlibTheorems = new Set<string>();
 for (const start of concrete) {
   const owner = byDeclaration.get(start);
@@ -126,6 +135,14 @@ for (const start of concrete) {
     if (current !== start && boundary && boundary !== owner) continue;
     for (const theorem of external.get(current) ?? []) {
       if (mathlibTheorems.has(theorem)) usedMathlibTheorems.add(theorem);
+      const allowedType = reviewed.get(theorem)?.type;
+      if (allowedType) {
+        const actualTypes = typeUses.get(current)?.get(theorem);
+        if (!actualTypes?.size) unreviewedUses.add([theorem, start, current, "?"].join("\t"));
+        else for (const actual of actualTypes) {
+          if (actual !== allowedType) unreviewedUses.add([theorem, start, current, actual].join("\t"));
+        }
+      }
       for (const label of labelsByTheorem.get(theorem) ?? []) {
         violations.add([label, theorem, start, current,
           modules.get(start) ?? "?", modules.get(current) ?? "?"].join("\t"));
@@ -135,12 +152,13 @@ for (const start of concrete) {
   }
 }
 for (const row of [...violations].sort()) console.log(`BYPASS\t${row}`);
+for (const row of [...unreviewedUses].sort()) console.log(`UNREVIEWED_USE\t${row}`);
 const unreviewed = [...usedMathlibTheorems].filter((name) =>
   !labelsByTheorem.has(name) && !reviewed.has(name)).sort();
 for (const name of unreviewed) console.log(`UNREVIEWED\t${name}`);
 const violatingDeclarations = new Set([...violations].map((row) => row.split("\t")[2]));
-console.error(`具体版 ${concrete.size} 宣言、表 ${[...pairs.values()].reduce((n, s) => n + s.size, 0)} 組、迂回する具体版 ${violatingDeclarations.size} 宣言（組 ${violations.size}）、未分類の mathlib 定理 ${unreviewed.length} 件`);
-if (violations.size || unreviewed.length) process.exit(1);
+console.error(`具体版 ${concrete.size} 宣言、表 ${[...pairs.values()].reduce((n, s) => n + s.size, 0)} 組、迂回する具体版 ${violatingDeclarations.size} 宣言（組 ${violations.size}）、型が前提と合わない利用 ${unreviewedUses.size} 件、未分類の mathlib 定理 ${unreviewed.length} 件`);
+if (violations.size || unreviewedUses.size || unreviewed.length) process.exit(1);
 if (incompleteInventory) {
   console.error("NG: 本文の主張と mathlib 補題の対応表の網羅性が未確認");
   process.exit(1);

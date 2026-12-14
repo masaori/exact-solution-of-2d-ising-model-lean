@@ -63,6 +63,31 @@ try {
   if (premise.status !== 0 || premise.stdout.trim() !== "") {
     throw new Error(`確認済みの前提を拒んだ: ${premise.stdout} ${premise.stderr}`);
   }
+  writeFileSync(reviewed, "Finset.sum_range_succ\tPREMISE\ttrigonometric_premise\t複素数有限和の終端を分ける式\tComplex\n");
+  writeFileSync(deps, [
+    "CONCRETE\tIsing2D.other",
+    "EXTERNAL\tIsing2D.other\tFinset.sum_range_succ",
+    "MATHLIB_THEOREM\tFinset.sum_range_succ",
+    "TYPE_USE\tIsing2D.other\tFinset.sum_range_succ\tComplex",
+  ].join("\n") + "\n");
+  const complexSum = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (complexSum.status !== 0) throw new Error(`複素数有限和の定義を拒んだ: ${complexSum.stdout} ${complexSum.stderr}`);
+  writeFileSync(deps, [
+    "CONCRETE\tIsing2D.other",
+    "EXTERNAL\tIsing2D.other\tFinset.sum_range_succ",
+    "MATHLIB_THEOREM\tFinset.sum_range_succ",
+    "TYPE_USE\tIsing2D.other\tFinset.sum_range_succ\tComplex",
+    "TYPE_USE\tIsing2D.other\tFinset.sum_range_succ\tReal",
+  ].join("\n") + "\n");
+  const realSum = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (realSum.status !== 1 || !realSum.stdout.includes("UNREVIEWED_USE\tFinset.sum_range_succ\tIsing2D.other\tIsing2D.other\tReal")) {
+    throw new Error(`実数有限和を複素数の定義で許した: ${realSum.stdout} ${realSum.stderr}`);
+  }
+  writeFileSync(deps, "CONCRETE\tIsing2D.other\nEXTERNAL\tIsing2D.other\tFinset.sum_range_succ\nMATHLIB_THEOREM\tFinset.sum_range_succ\n");
+  const missingType = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (missingType.status !== 1 || !missingType.stdout.includes("UNREVIEWED_USE\tFinset.sum_range_succ\tIsing2D.other\tIsing2D.other\t?")) {
+    throw new Error(`型の記録がない利用を許した: ${missingType.stdout} ${missingType.stderr}`);
+  }
   console.log("OK: mathlib 迂回の検査の境界・補助宣言・未分類の定理・網羅性の未確認");
 } finally {
   rmSync(work, { recursive: true, force: true });
