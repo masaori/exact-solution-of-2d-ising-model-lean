@@ -13,17 +13,21 @@ try {
   writeFileSync(join(content, "blocks.ts"), `export const blocks = ${JSON.stringify([
     { id: "assoc", kind: "claim", labels: ["mat_mult_associative"], lean: ["Ising2D.assoc"], proof: ["step"] },
     { id: "other", kind: "claim", labels: ["other_claim"], lean: ["Ising2D.other"], proof: ["step"] },
+    { id: "premise", kind: "theorem", labels: ["trigonometric_premise"], lean: [], statement: ["step"] },
   ])};\n`);
   const pairs = join(work, "pairs.tsv");
   writeFileSync(pairs, "mat_mult_associative\tMatrix.mul_assoc\n");
+  const reviewed = join(work, "reviewed.tsv");
+  writeFileSync(reviewed, "");
   const deps = join(work, "deps.tsv");
   writeFileSync(deps, [
     "CONCRETE\tIsing2D.assoc",
     "CONCRETE\tIsing2D.other",
     "USES\tIsing2D.other\tIsing2D.assoc",
     "EXTERNAL\tIsing2D.assoc\tMatrix.mul_assoc",
+    "MATHLIB_THEOREM\tMatrix.mul_assoc",
   ].join("\n") + "\n");
-  const result = spawnSync("node", [join(here, "check.ts"), pairs, deps, content], { encoding: "utf8" });
+  const result = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
   if (result.status !== 1 || !result.stdout.includes("BYPASS\tmat_mult_associative\tMatrix.mul_assoc\tIsing2D.assoc\tIsing2D.assoc") ||
       result.stdout.includes("Ising2D.other")) throw new Error(`境界の負テストが失敗: ${result.stdout} ${result.stderr}`);
   writeFileSync(deps, [
@@ -32,22 +36,34 @@ try {
     "USES\tIsing2D.other\tIsing2D.helper",
     "USES\tIsing2D.helper\tIsing2D.assoc",
     "EXTERNAL\tIsing2D.helper\tMatrix.mul_assoc",
+    "MATHLIB_THEOREM\tMatrix.mul_assoc",
   ].join("\n") + "\n");
-  const indirect = spawnSync("node", [join(here, "check.ts"), pairs, deps, content], { encoding: "utf8" });
+  const indirect = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
   if (indirect.status !== 1 || !indirect.stdout.includes("BYPASS\tmat_mult_associative\tMatrix.mul_assoc\tIsing2D.other\tIsing2D.helper")) {
     throw new Error(`補助宣言の負テストが失敗: ${indirect.stdout} ${indirect.stderr}`);
   }
-  writeFileSync(deps, "CONCRETE\tIsing2D.other\nUSES\tIsing2D.other\tIsing2D.assoc\n");
-  const clean = spawnSync("node", [join(here, "check.ts"), pairs, deps, content], { encoding: "utf8" });
+  writeFileSync(deps, "CONCRETE\tIsing2D.other\nUSES\tIsing2D.other\tIsing2D.assoc\nMATHLIB_THEOREM\tMatrix.mul_assoc\n");
+  const clean = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
   if (clean.status !== 0 || clean.stdout.trim() !== "") {
     throw new Error(`正のテストが失敗: ${clean.stdout} ${clean.stderr}`);
   }
   writeFileSync(pairs, "# INVENTORY_INCOMPLETE: semantic review pending\nmat_mult_associative\tMatrix.mul_assoc\n");
-  const incomplete = spawnSync("node", [join(here, "check.ts"), pairs, deps, content], { encoding: "utf8" });
+  const incomplete = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
   if (incomplete.status !== 1 || !incomplete.stderr.includes("網羅性が未確認")) {
     throw new Error(`未完の表を通してしまった: ${incomplete.stdout} ${incomplete.stderr}`);
   }
-  console.log("OK: mathlib 迂回の検査の境界・補助宣言・網羅性の未確認");
+  writeFileSync(pairs, "mat_mult_associative\tMatrix.mul_assoc\n");
+  writeFileSync(deps, "CONCRETE\tIsing2D.other\nEXTERNAL\tIsing2D.other\tReal.cos_neg\nMATHLIB_THEOREM\tReal.cos_neg\n");
+  const unknown = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (unknown.status !== 1 || !unknown.stdout.includes("UNREVIEWED\tReal.cos_neg")) {
+    throw new Error(`未分類の定理を通してしまった: ${unknown.stdout} ${unknown.stderr}`);
+  }
+  writeFileSync(reviewed, "Real.cos_neg\tPREMISE\ttrigonometric_premise\t本文が証明せずに使う余弦の偶性\n");
+  const premise = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (premise.status !== 0 || premise.stdout.trim() !== "") {
+    throw new Error(`確認済みの前提を拒んだ: ${premise.stdout} ${premise.stderr}`);
+  }
+  console.log("OK: mathlib 迂回の検査の境界・補助宣言・未分類の定理・網羅性の未確認");
 } finally {
   rmSync(work, { recursive: true, force: true });
 }

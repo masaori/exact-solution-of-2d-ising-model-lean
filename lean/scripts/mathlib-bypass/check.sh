@@ -8,7 +8,7 @@ mkdir -p "$work"
 rm -f "$work/dependencies.tsv" "$work/violations.tsv"
 lake env lean "$here/Dependencies.lean"
 [ -s "$work/dependencies.tsv" ] || { echo 'NG: Lean の依存を書き出せなかった' >&2; exit 1; }
-node "$here/check.ts" mathlib-bypass-pairs.tsv "$work/dependencies.tsv" ../structured-latex/content > "$work/violations.tsv" || {
+node "$here/check.ts" mathlib-bypass-pairs.tsv mathlib-bypass-reviewed.tsv "$work/dependencies.tsv" ../structured-latex/content > "$work/violations.tsv" || {
   cat "$work/violations.tsv"
   exit 1
 }

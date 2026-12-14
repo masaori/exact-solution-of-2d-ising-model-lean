@@ -3,9 +3,9 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const [pairsPath, dumpPath, contentDir] = process.argv.slice(2);
-if (!pairsPath || !dumpPath || !contentDir) {
-  console.error("使い方: node check.ts <主張と補題の表> <Lean の依存> <本文のディレクトリ>");
+const [pairsPath, reviewedPath, dumpPath, contentDir] = process.argv.slice(2);
+if (!pairsPath || !reviewedPath || !dumpPath || !contentDir) {
+  console.error("使い方: node check.ts <主張と補題の表> <前提・別内容の分類> <Lean の依存> <本文のディレクトリ>");
   process.exit(2);
 }
 
@@ -66,10 +66,33 @@ for (const [label, targets] of pairs) {
   }
 }
 
+const reviewed = new Map<string, { category: string; paper: string; reason: string }>();
+for (const [index, line] of readFileSync(reviewedPath, "utf8").split("\n").entries()) {
+  if (!line || line.startsWith("#")) continue;
+  const parts = line.split("\t");
+  if (parts.length !== 4 || !parts.every(Boolean) || !/^[A-Za-z0-9_.]+$/.test(parts[0]) ||
+      !["PREMISE", "DIFFERENT"].includes(parts[1]) || parts[3].trim().length < 8) {
+    throw new Error(`前提・別内容の分類の形式が違う: ${index + 1} 行目`);
+  }
+  const [theorem, category, paper, reason] = parts;
+  if (labelsByTheorem.has(theorem) || reviewed.has(theorem)) {
+    throw new Error(`同じ mathlib 定理を重複分類: ${theorem}`);
+  }
+  const block = blocks.get(paper);
+  if (category === "PREMISE" && (!block || block.hasProof)) {
+    throw new Error(`本文の無証明の前提ではない: ${paper}`);
+  }
+  if (category === "DIFFERENT" && paper !== "-") {
+    throw new Error(`別内容の分類の本文欄は - とする: ${theorem}`);
+  }
+  reviewed.set(theorem, { category, paper, reason });
+}
+
 const concrete = new Set<string>();
 const modules = new Map<string, string>();
 const uses = new Map<string, Set<string>>();
 const external = new Map<string, Set<string>>();
+const mathlibTheorems = new Set<string>();
 for (const [index, line] of readFileSync(dumpPath, "utf8").split("\n").entries()) {
   if (!line) continue;
   const parts = line.split("\t");
@@ -78,6 +101,7 @@ for (const [index, line] of readFileSync(dumpPath, "utf8").split("\n").entries()
   }
   const [kind, from, to] = parts;
   if (kind === "CONCRETE" && parts.length === 2) concrete.add(from);
+  else if (kind === "MATHLIB_THEOREM" && parts.length === 2) mathlibTheorems.add(from);
   else if (kind === "MODULE" && parts.length === 3) modules.set(from, to!);
   else if (kind === "USES" && parts.length === 3) {
     const set = uses.get(from) ?? new Set<string>(); set.add(to!); uses.set(from, set);
@@ -86,8 +110,10 @@ for (const [index, line] of readFileSync(dumpPath, "utf8").split("\n").entries()
   } else throw new Error(`Lean の依存の種類が違う: ${index + 1} 行目`);
 }
 if (concrete.size === 0) throw new Error("Lean の具体版の宣言がない");
+if (mathlibTheorems.size === 0) throw new Error("mathlib の定理名が依存一覧にない");
 
 const violations = new Set<string>();
+const usedMathlibTheorems = new Set<string>();
 for (const start of concrete) {
   const owner = byDeclaration.get(start);
   const seen = new Set<string>();
@@ -99,6 +125,7 @@ for (const start of concrete) {
     const boundary = byDeclaration.get(current);
     if (current !== start && boundary && boundary !== owner) continue;
     for (const theorem of external.get(current) ?? []) {
+      if (mathlibTheorems.has(theorem)) usedMathlibTheorems.add(theorem);
       for (const label of labelsByTheorem.get(theorem) ?? []) {
         violations.add([label, theorem, start, current,
           modules.get(start) ?? "?", modules.get(current) ?? "?"].join("\t"));
@@ -108,9 +135,12 @@ for (const start of concrete) {
   }
 }
 for (const row of [...violations].sort()) console.log(`BYPASS\t${row}`);
+const unreviewed = [...usedMathlibTheorems].filter((name) =>
+  !labelsByTheorem.has(name) && !reviewed.has(name)).sort();
+for (const name of unreviewed) console.log(`UNREVIEWED\t${name}`);
 const violatingDeclarations = new Set([...violations].map((row) => row.split("\t")[2]));
-console.error(`具体版 ${concrete.size} 宣言、表 ${[...pairs.values()].reduce((n, s) => n + s.size, 0)} 組、迂回する具体版 ${violatingDeclarations.size} 宣言（組 ${violations.size}）`);
-if (violations.size) process.exit(1);
+console.error(`具体版 ${concrete.size} 宣言、表 ${[...pairs.values()].reduce((n, s) => n + s.size, 0)} 組、迂回する具体版 ${violatingDeclarations.size} 宣言（組 ${violations.size}）、未分類の mathlib 定理 ${unreviewed.length} 件`);
+if (violations.size || unreviewed.length) process.exit(1);
 if (incompleteInventory) {
   console.error("NG: 本文の主張と mathlib 補題の対応表の網羅性が未確認");
   process.exit(1);

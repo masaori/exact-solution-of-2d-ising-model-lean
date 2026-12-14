@@ -133,7 +133,8 @@ def dottedName (s : String) : Name :=
 #eval show CoreM Unit from do
   let env ← getEnv
   let table ← IO.FS.readFile "mathlib-bypass-pairs.tsv"
-  for line in table.splitOn "\n" do
+  let reviewed ← IO.FS.readFile "mathlib-bypass-reviewed.tsv"
+  for line in (table ++ "\n" ++ reviewed).splitOn "\n" do
     if line.isEmpty || line.startsWith "#" then continue
     match line.splitOn "\t" with
     | [_label, target] =>
@@ -144,6 +145,16 @@ def dottedName (s : String) : Name :=
         | throwError "表の対象のモジュールが分からない: {target}"
       unless (`Mathlib).isPrefixOf env.header.moduleNames[idx.toNat]! do
         throwError "表の対象は mathlib の定理ではない: {target}"
+    | [target, category, _paper, _reason] =>
+      unless category == "PREMISE" || category == "DIFFERENT" do
+        throwError "分類が違う: {line}"
+      let name := dottedName target
+      let some (.thmInfo _) := env.find? name
+        | throwError "分類した対象は Lean の定理ではない: {target}"
+      let some idx := env.getModuleIdxFor? name
+        | throwError "分類した対象のモジュールが分からない: {target}"
+      unless (`Mathlib).isPrefixOf env.header.moduleNames[idx.toNat]! do
+        throwError "分類した対象は mathlib の定理ではない: {target}"
     | _ => throwError "主張と補題の表の形式が違う: {line}"
   let modules := env.header.moduleNames
   let inIsing (n : Name) : Bool :=
@@ -154,6 +165,7 @@ def dottedName (s : String) : Name :=
   let mut external : Std.HashMap Name (Std.HashSet Name) := {}
   let mut concrete : Std.HashSet Name := {}
   let mut rootModules : Std.HashMap Name Name := {}
+  let mut mathlibTheorems : Std.HashSet Name := {}
   for (n, ci) in env.constants.toList do
     unless inIsing n do continue
     let r := rootDecl env n
@@ -170,6 +182,10 @@ def dottedName (s : String) : Name :=
           uses := uses.insert r ((uses.getD r {}).insert child)
       else
         external := external.insert r ((external.getD r {}).insert d)
+        if let some (.thmInfo _) := env.find? d then
+          if let some idx := env.getModuleIdxFor? d then
+            if (`Mathlib).isPrefixOf modules[idx.toNat]! then
+              mathlibTheorems := mathlibTheorems.insert d
   let out ← IO.FS.Handle.mk
     (System.FilePath.mk ".lake/mathlib-bypass/dependencies.tsv") .write
   for r in concrete.toList do
@@ -182,3 +198,5 @@ def dottedName (s : String) : Name :=
   for (r, ds) in external.toList do
     for d in ds.toList do
       out.putStrLn s!"EXTERNAL\t{userName r}\t{d}"
+  for d in mathlibTheorems.toList do
+    out.putStrLn s!"MATHLIB_THEOREM\t{d}"

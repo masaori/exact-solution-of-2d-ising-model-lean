@@ -1,0 +1,5 @@
+# mathlib の定理名、分類、本文の前提ラベル（別内容なら -）、分類の根拠。
+# 同内容の定理は mathlib-bypass-pairs.tsv に置く。未分類の定理は検査で失敗する。
+Real.cos_neg	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む余弦の偶性 cos(-θ)=cos θ。
+Real.sin_neg	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む正弦の奇性 sin(-θ)=-sin θ。
+Real.cos_le_one	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む余弦の上界 cos θ≤1。
