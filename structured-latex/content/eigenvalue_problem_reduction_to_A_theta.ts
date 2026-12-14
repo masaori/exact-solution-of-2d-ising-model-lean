@@ -2901,7 +2901,7 @@ k
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 6 },
     title: { tex: String.raw`\text{添字集合 } \check{\mathcal{M}} := \{1, \dots, M_{\mathrm{col}}\}` },
     labels: ["def_check_index_set"],
-    lean: ["Ising2D.CheckIndex", "Ising2D.thetaTilde_ne", "Ising2D.thetaTilde_pos", "Ising2D.thetaTilde_lt_two_pi", "Ising2D.conj_index_sub", "Ising2D.conj_index_self_iff", "Ising2D.thetaTilde_of_self_conj", "Ising2D.dvd_add_sub_one_iff", "Ising2D.deltaMod_add_one_eq", "Ising2D.CheckIdx"],
+    lean: ["Ising2D.CheckIndex", "Ising2D.dvd_add_sub_one_iff", "Ising2D.deltaMod_add_one_eq", "Ising2D.CheckIdx"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),

@@ -40,19 +40,19 @@
 | `Ising2D.checkZ`（`DefinitionHalfIntegerModes.lean`） | `check(Z)_μ` | `def_half_integer_checkZ` |
 | `Ising2D.checkY` | `check(Y)_μ` | `def_half_integer_checkY` |
 | `Ising2D.checkPhase_antiperiodic` | `e^{-iMθ~_μ} = -1` | `half_integer_phase_antiperiodicity` |
-| `Ising2D.thetaTilde_period_for_checkZY` | 準備の鎖 `θ~_{μ+M} = θ~_μ + 2π`（人手の 11 行と 1 段ずつ） | `half_integer_phase_periodicity`（本文から参照用ノート `blocks_unreached_from_final_theorems.ts` へ移した） |
-| `Ising2D.checkPhase_eq_exp_neg_I_mul` | 定義の係数の読み `exp((-i)(k_ℝθ~_l)_ℂ)`（`checkPhase` を人手の形に直す。`anticommutator_of_check_Z_Y` の準備でも使う） | `def_half_integer_checkZ`・`def_half_integer_checkY` |
+| `Ising2D.thetaTilde_period_for_checkZY`（`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimHalfIntegerModePeriodicity.lean`） | 準備の鎖 `θ~_{μ+M} = θ~_μ + 2π`（人手の 11 行と 1 段ずつ） | `half_integer_phase_periodicity`（本文から参照用ノート `blocks_unreached_from_final_theorems.ts` へ移した） |
+| `Ising2D.checkPhase_eq_exp_neg_I_mul` | 定義の係数を `exp((-i)(k_ℝθ~_l)_ℂ)` と読む。反交換関係・重ねた交換子・逆変換の証明も使う | `def_half_integer_checkZ`・`def_half_integer_checkY` |
 | `Ising2D.checkPhase_period_for_checkZY` | `e^{-ijθ~_{μ+M}} = e^{-ijθ~_μ}`（主張の鎖の 7 行。3 行目だけ 2 段） | `half_integer_phase_periodicity`（本文から参照用ノート `blocks_unreached_from_final_theorems.ts` へ移した） |
 | `Ising2D.checkZ_period` | `check(Z)_{μ+M} = check(Z)_μ` | `half_integer_checkZ_periodicity`（本文から参照用ノート `blocks_unreached_from_final_theorems.ts` へ移した） |
 | `Ising2D.checkY_period` | `check(Y)_{μ+M} = check(Y)_μ` | `half_integer_checkY_periodicity`（本文から参照用ノート `blocks_unreached_from_final_theorems.ts` へ移した） |
 | `Ising2D.thetaTilde_one_sub` | (3) `θ~_{1-μ} = -θ~_μ`（人手の 14 行と 1 段ずつ） | `def_half_integer_modes` (3)（本文から参照用ノート `blocks_unreached_from_final_theorems.ts` へ移した） |
 | `Ising2D.CheckIndex`（`DefinitionCheckIndexSet.lean`） | `μ ∈ 𝓜̌ = {1,…,M}` | `def_check_index_set` |
-| `Ising2D.thetaTilde_ne` | (1) `μ ≠ ν ⟹ θ~_μ ≠ θ~_ν` | 同上 (1) |
-| `Ising2D.thetaTilde_pos` / `thetaTilde_lt_two_pi`（`DefinitionCheckIndexSet.lean`） | (1) `0 < θ~_μ < 2π` | 同上 (1) |
-| `Ising2D.conj_index_sub` | (3) `(M+1-μ)-(1-μ) = M` | 同上 (3) |
-| `Ising2D.conj_index_self_iff` / `thetaTilde_of_self_conj` | (4) 自己共役点と `θ~_μ = π` | 同上 (4) |
-| `Ising2D.dvd_add_sub_one_iff` | (5) `μ+ν ≡ 1 (mod M) ⟺ ν = M+1-μ` | 同上 (5) |
-| `Ising2D.deltaMod_add_one_eq` | (5) のデルタ版 | 同上 (5) |
+| `Ising2D.thetaTilde_ne`（`Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimCheckIndexUnusedProperties.lean`） | (1) `μ ≠ ν ⟹ θ~_μ ≠ θ~_ν` | 同上の (1)（参照用ノート） |
+| `Ising2D.thetaTilde_pos` / `thetaTilde_lt_two_pi`（同じ参照用モジュール） | (1) `0 < θ~_μ < 2π` | 同上の (1)（参照用ノート） |
+| `Ising2D.conj_index_sub`（同じ参照用モジュール） | (3) `(M+1-μ)-(1-μ) = M` | 同上の (3)（参照用ノート） |
+| `Ising2D.conj_index_self_iff` / `thetaTilde_of_self_conj`（同じ参照用モジュール） | (4) 自己共役点と `θ~_μ = π` | 同上の (4)（参照用ノート） |
+| `Ising2D.dvd_add_sub_one_iff` | (5) `μ+ν ≡ 1 (mod M) ⟺ ν = M+1-μ` | `def_check_index_set` (5) |
+| `Ising2D.deltaMod_add_one_eq` | (5) のデルタ版 | `def_check_index_set` (5) |
 | `Ising2D.thetaTilde_conj`（`ClaimConjugateIndex.lean`） | (1) `θ~_{M+1-μ} = 2π - θ~_μ`（人手の 26 行と 1 対 1 の `calc`。商は `def_real_quotient` の `y z^{-1}` で開く） | `conjugate_index_of_check_Z_Y` |
 | `Ising2D.conj_index_exponent_real_chain` | (2) の準備の第一の鎖 `j_ℝθ~_{M+1-μ} = 2πj_ℝ + (-(j_ℝθ~_μ))`（人手の 4 行） | 同上 (2) |
 | `Ising2D.neg_I_mul_real_inclusion_neg` | (2) の準備の第二の鎖 `(-i)(-x)_ℂ = i x_ℂ`（人手の 7 行。積の像は `real_inclusion_mul`） | 同上 (2) |

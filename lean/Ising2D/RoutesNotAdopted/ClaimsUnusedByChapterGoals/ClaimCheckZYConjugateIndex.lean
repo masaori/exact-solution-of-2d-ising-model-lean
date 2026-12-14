@@ -3,6 +3,7 @@
 対応するノート: `note_evensector_003b_claim_conjugate_index_of_check_Z_Y_unused_item_conjugate_index_matrices`
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimConjugateIndex
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimHalfIntegerModePeriodicity
 
 namespace Ising2D
 
