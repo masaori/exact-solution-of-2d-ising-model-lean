@@ -1,6 +1,6 @@
 // 本文のブロックと具体版の宣言を突き合わせ、一対一でない箇所を一行ずつ標準出力へ書く。check.sh から呼ばれる。
 //
-// 使い方: node compare.ts <Dependencies.lean の書き出し lean.tsv> <本文の content ディレクトリ> <件数の書き出し先> [<主張の中の定義の一覧>]
+// 使い方: node compare.ts <Dependencies.lean の書き出し lean.tsv> <本文の content ディレクトリ> <件数の書き出し先>
 //
 // 本文の側（structured-latex/content/*.ts）:
 //   - 数えるブロックは定義・主張・定理（kind が definition・claim・theorem）である。ブロックの名前はラベルの最初のものとする。
@@ -42,11 +42,6 @@
 //   LEAN_FIELD_SHARED_DECLARATION  <宣言>  <ブロック>  二つ以上のブロックの欄 `lean` に書いた宣言（台帳に載せない）
 //   LEAN_FIELD_CLAIM_NOT_THEOREM  <ブロック>  <宣言>  主張・定理のブロックの欄 `lean` に定理でない宣言（def・abbrev）がある
 //                                                 （台帳に載せない。定義を開くだけで主張を使ったことになるため。定義は定義のブロックの欄に置く）
-//       ただし、本文の主張そのものが記号を `:=` で定める（`trace_of_idempotent` の `\mathrm{im}\,Q := \{Qx \mid x \in \mathbb{C}^n\}` など）
-//       ときは、その記号の具体版の定義はその主張の欄に置く。本文はその記号の出どころとしてその主張を引くので、定義を開くことは主張を使うことである。
-//       この定義は、主張の中の定義の一覧（第 4 引数。lean/claim-statement-definitions.txt）に「宣言<TAB>ラベル<TAB>本文の主張の中の定義の式」の
-//       形で載せたときだけ認める。式は `:=` を含み、そのブロックの主張（statement）の文字列にそのまま現れなければならない。
-//   LEAN_FIELD_CLAIM_DEFINITION_LIST_INVALID  <宣言>  <ラベル>  <理由>  主張の中の定義の一覧の行が、上の条件を満たさない（台帳に載せない）
 //   LEAN_FIELD_DOCSTRING_CONFLICT  <宣言>  <docstring が指すブロック>  欄と docstring が別のブロックを指す（台帳に載せない）
 //   LEAN_FIELD_MISSING_DECLARATION  <ブロック>  <宣言>  docstring がこのブロックを指すのに、どの欄にも無い具体版の宣言（台帳に載せない）
 //   UNKNOWN_LABEL_IN_DOCSTRING  <具体版の宣言>  <語>  docstring の先頭の太字が、本文に無いラベルを指す具体版の宣言（たどり方は他の宣言と同じ）
@@ -57,31 +52,18 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const [leanTsv, contentDir, countsPath, claimDefinitionsPath] = process.argv.slice(2);
+const [leanTsv, contentDir, countsPath] = process.argv.slice(2);
 if (!leanTsv || !contentDir || !countsPath) {
   console.error("使い方: node compare.ts <lean.tsv> <content ディレクトリ> <件数の書き出し先>");
   process.exit(2);
 }
 
-type TextBlock = { name: string; kind: string; file: string; labels: string[]; cites: Set<string>; lean?: string[]; statementText: string };
+type TextBlock = { name: string; kind: string; file: string; labels: string[]; cites: Set<string>; lean?: string[] };
 
 const countedKinds = new Set(["definition", "claim", "theorem"]);
 const claimKinds = new Set(["claim", "theorem"]);
 
 // --- 本文 ---------------------------------------------------------------------
-
-/** 主張の木の文字列を全てつなぐ（主張の中の定義の式を探すため）。 */
-function collectStrings(node: unknown, out: string[]): void {
-  if (typeof node === "string") {
-    out.push(node);
-    return;
-  }
-  if (Array.isArray(node)) {
-    for (const x of node) collectStrings(x, out);
-    return;
-  }
-  if (node !== null && typeof node === "object") for (const v of Object.values(node as Record<string, unknown>)) collectStrings(v, out);
-}
 
 /** 証明の木から、参照の宛先と \blkref の宛先を集める。 */
 function collectRefs(node: unknown, out: Set<string>): void {
@@ -116,8 +98,6 @@ for (const f of readdirSync(contentDir).filter((f) => f.endsWith(".ts")).sort())
       const cites = new Set<string>();
       collectRefs(b.proof ?? [], cites);
       collectRefs((b as { statement?: unknown }).statement ?? [], cites);
-      const strs: string[] = [];
-      collectStrings((b as { statement?: unknown }).statement ?? [], strs);
       const tb: TextBlock = {
         name: b.labels[0],
         kind: b.kind!,
@@ -125,7 +105,6 @@ for (const f of readdirSync(contentDir).filter((f) => f.endsWith(".ts")).sort())
         labels: [...b.labels],
         cites,
         lean: b.lean ? [...b.lean] : undefined,
-        statementText: strs.join("\n"),
       };
       blocks.push(tb);
       for (const l of b.labels) blockOfLabel.set(l, tb);
@@ -187,24 +166,7 @@ for (const line of readFileSync(leanTsv, "utf8").split("\n")) {
 }
 for (const [a, b] of pendingUses) decls.get(a)?.uses.push(b);
 
-// 主張の中の定義の一覧（宣言 → ブロック）。条件を満たさない行は LEAN_FIELD_CLAIM_DEFINITION_LIST_INVALID に出し、認めない。
 const fieldRows: string[] = [];
-const claimDefinitions = new Map<string, TextBlock>();
-if (claimDefinitionsPath) {
-  for (const line of readFileSync(claimDefinitionsPath, "utf8").split("\n")) {
-    if (line.trim() === "" || line.startsWith("#")) continue;
-    const [decl = "", label = "", tex = ""] = line.split("\t");
-    const b = blockOfLabel.get(label);
-    const d = decls.get(decl);
-    const bad = (why: string) => fieldRows.push(`LEAN_FIELD_CLAIM_DEFINITION_LIST_INVALID\t${decl}\t${label}\t${why}`);
-    if (!b || !claimKinds.has(b.kind)) bad("ラベルが本文の主張・定理のブロックでない");
-    else if (!b.lean?.includes(decl)) bad("宣言がそのブロックの欄 lean に無い");
-    else if (!d || d.theorem) bad("宣言が定理でない宣言（def・abbrev）でない");
-    else if (!tex.includes(":=")) bad("本文の主張の中の定義の式が := を含まない");
-    else if (!b.statementText.includes(tex)) bad("本文の主張の中の定義の式がそのブロックの主張に無い");
-    else claimDefinitions.set(decl, b);
-  }
-}
 // 欄 `lean` から対応を決める。
 const fieldOwner = new Map<string, TextBlock>();
 const fieldStarts = new Map<TextBlock, Decl[]>();
@@ -224,7 +186,7 @@ for (const b of blocks) {
       continue;
     }
     fieldOwner.set(n, b);
-    if (claimKinds.has(b.kind) && !d.theorem && claimDefinitions.get(n) !== b) fieldRows.push(`LEAN_FIELD_CLAIM_NOT_THEOREM\t${b.name}\t${n}`);
+    if (claimKinds.has(b.kind) && !d.theorem) fieldRows.push(`LEAN_FIELD_CLAIM_NOT_THEOREM\t${b.name}\t${n}`);
     if (d.docBlock && d.docBlock !== b) fieldRows.push(`LEAN_FIELD_DOCSTRING_CONFLICT\t${n}\t${d.docBlock.name}`);
     d.block = b;
     starts.push(d);

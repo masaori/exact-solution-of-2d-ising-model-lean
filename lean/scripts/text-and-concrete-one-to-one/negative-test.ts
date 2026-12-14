@@ -33,9 +33,9 @@ try {
     { id: "j", kind: "claim", labels: ["block_j_label"], statement: [], lean: ["Ising2D.jMain", "Ising2D.jDef"] },
     { id: "k", kind: "claim", labels: ["block_k_label"], statement: [], lean: ["Ising2D.kMain"] },
     { id: "l", kind: "claim", labels: ["block_l_label"], statement: [], lean: ["Ising2D.lMain"] },
-    // 主張そのものが記号を := で定め、その定義 mDef を主張の欄に置き、主張の中の定義の一覧に載せる（認める）。
+    // 主張そのものに := があっても、欄に定義 mDef を置くことは認めない。
     { id: "m", kind: "claim", labels: ["block_m_label"], statement: [{ type: "math", tex: "T := A + B" }], lean: ["Ising2D.mMain", "Ising2D.mDef"] },
-    // 一覧に載せたが、式が主張に無い（認めない）。
+    // 主張の欄に定義 nDef を置くことは認めない。
     { id: "n", kind: "claim", labels: ["block_n_label"], statement: [{ type: "math", tex: "U = A" }], lean: ["Ising2D.nMain", "Ising2D.nDef"] },
     // 演算律の章の名前のファイルの主張 law を、o は本文で引くのに具体版が使わず、p は具体版が使うのに本文が引かない（どちらも比べる）。
     { id: "o", kind: "claim", labels: ["block_o_label"], proof: [{ type: "ref", target: "block_law_label" }], lean: ["Ising2D.oMain"] },
@@ -79,11 +79,7 @@ try {
     ["USES", "Ising2D.NecSuf.y", "Ising2D.hMain"],
   ].map((r) => r.join("\t")).join("\n") + "\n";
   writeFileSync(join(work, "lean.tsv"), tsv);
-  writeFileSync(
-    join(work, "claim-definitions.txt"),
-    "# 注\nIsing2D.mDef\tblock_m_label\tT := A + B\nIsing2D.nDef\tblock_n_label\tU := A\n",
-  );
-  const out = execFileSync("node", [join(here, "compare.ts"), join(work, "lean.tsv"), content, join(work, "counts.tsv"), join(work, "claim-definitions.txt")], {
+  const out = execFileSync("node", [join(here, "compare.ts"), join(work, "lean.tsv"), content, join(work, "counts.tsv")], {
     encoding: "utf8",
   });
   const expected = [
@@ -99,10 +95,9 @@ try {
     "UNKNOWN_LABEL_IN_DOCSTRING\tIsing2D.helper\tsome_unknown_label",
     // 本文に無いラベルを指す補題の中へ進み、その先の i の欄の宣言で止まって i を使ったと数える。
     "USED_ONLY_IN_LEAN\tblock_f_label\tblock_i_label",
-    // 主張の欄の定義。
+    // 主張の欄の定義は、主張に := がある場合も全て拒否する。
     "LEAN_FIELD_CLAIM_NOT_THEOREM\tblock_j_label\tIsing2D.jDef",
-    // 一覧の式が主張に無いので認めず、主張の欄の定義としても出す。
-    "LEAN_FIELD_CLAIM_DEFINITION_LIST_INVALID\tIsing2D.nDef\tblock_n_label\t本文の主張の中の定義の式がそのブロックの主張に無い",
+    "LEAN_FIELD_CLAIM_NOT_THEOREM\tblock_m_label\tIsing2D.mDef",
     "LEAN_FIELD_CLAIM_NOT_THEOREM\tblock_n_label\tIsing2D.nDef",
     // 補助の定義の本体の中へ進み、l を使ったと数える。
     "USED_ONLY_IN_LEAN\tblock_k_label\tblock_l_label",
@@ -111,11 +106,9 @@ try {
     "USED_ONLY_IN_LEAN\tblock_p_label\tblock_law_label",
   ];
   // 同じ補題を経た g は使ったと数え、必要十分版を経た h は数えない。
-  // 主張そのものが定める記号の定義で、一覧に正しく載せた m の mDef は出さない。
   const unexpected = [
     "CITED_ONLY_IN_TEXT\tblock_f_label\tblock_g_label",
     "USED_ONLY_IN_LEAN\tblock_f_label\tblock_h_label",
-    "LEAN_FIELD_CLAIM_NOT_THEOREM\tblock_m_label\tIsing2D.mDef",
   ];
   const lines = new Set(out.split("\n"));
   const missing = expected.filter((e) => !lines.has(e));
