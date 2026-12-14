@@ -17,7 +17,7 @@ namespace Ising2D
 必要十分版の右辺 `-((normSq : ℝ) : ℂ)` の符号反転を像の中へ入れるのは `Complex.ofReal_neg`。 -/
 theorem gamma2_mul_gamma2_neg_eq_neg_absSq_of_necSuf (K : IsingConst) (θ : ℝ) :
     gamma2 K θ * gamma2 K (-θ) = ((-(absGamma2 K θ ^ 2) : ℝ) : ℂ) := by
-  rw [Complex.ofReal_neg, absGamma2_sq]
+  rw [Complex.ofReal_neg, absGamma2, Real.sq_sqrt (Complex.normSq_nonneg _)]
   exact NecSuf.mul_of_eq_neg_conj (gamma2_neg_eq_neg_conj K θ)
 
 /-- (4) の最初の鎖の具体版 `sq_absGamma2` を `NecSuf.sq_absOf_eq_neg_mul` の特殊化として得る。

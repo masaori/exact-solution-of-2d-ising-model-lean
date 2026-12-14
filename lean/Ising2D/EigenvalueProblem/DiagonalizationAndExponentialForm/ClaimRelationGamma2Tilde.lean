@@ -47,10 +47,6 @@ noncomputable def absGamma2 : ℝ := Real.sqrt (Complex.normSq (gamma2 K θ))
 /-- `|γ_2(θ)| ≥ 0`。 -/
 theorem absGamma2_nonneg : 0 ≤ absGamma2 K θ := Real.sqrt_nonneg _
 
-/-- `|γ_2(θ)|^2 = normSq(γ_2(θ))`。 -/
-theorem absGamma2_sq : absGamma2 K θ ^ 2 = Complex.normSq (gamma2 K θ) :=
-  Real.sq_sqrt (Complex.normSq_nonneg _)
-
 /-- **人手証明 (1)**: `γ_2(-θ~_μ) = -\overline{γ_2(θ~_μ)}`（既存の定理の特殊化）。 -/
 theorem gamma2_neg_thetaTilde_eq (M : ℕ) (μ : ℤ) :
     gamma2 K (-thetaTilde M μ) = -star (gamma2 K (thetaTilde M μ)) :=

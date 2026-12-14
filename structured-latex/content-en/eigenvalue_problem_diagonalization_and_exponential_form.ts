@@ -1857,7 +1857,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-(\mu+\nu-1)\right)_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_negation}\ (a\to\mu+\nu-1)\text{ from right to left}\bigr) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\kappa_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \text{the definition }\kappa:=-(\mu+\nu-1)\text{ and the image notation of }\blkref{def_theta_tilde}\bigr) \\
+&&\bigl(\because\ \kappa:=-(\mu+\nu-1)\text{ by its definition and the image notation of }\blkref{def_theta_tilde}\bigr) \\
 &= \frac{j_{\mathbb R}\left(2\pi\left(-\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{: }a\cdot\tfrac{b}{c}=\tfrac{ab}{c}) \\
 &= \frac{j_{\mathbb R}\left(-\left(2\pi\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}

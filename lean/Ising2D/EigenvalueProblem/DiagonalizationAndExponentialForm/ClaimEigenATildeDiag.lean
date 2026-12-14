@@ -565,9 +565,12 @@ theorem checkU_ne_zero {M : ℕ} (hM : M ≠ 0) : (2 : ℂ) * sqrtM M ≠ 0 :=
 
 /-- **人手証明 Step 1**: `d = u b ∈ ℂ^×`（`b ≠ 0_ℂ` と `multiplicative_group_of_cc` の群の積）。 -/
 theorem checkD_ne_zero (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
-    (2 : ℂ) * sqrtM M * gamma2 P.const (-thetaTilde M μ) ≠ 0 :=
-  mul_ne_zero (checkU_ne_zero hM)
-    (gamma2_neg_thetaTilde_ne_zero P hM μ)
+    (2 : ℂ) * sqrtM M * gamma2 P.const (-thetaTilde M μ) ≠ 0 := by
+  have ha : gamma2 P.const (thetaTilde M μ) ≠ 0 := gamma2_thetaTilde_ne_zero P hM μ
+  have hb : gamma2 P.const (-thetaTilde M μ) ≠ 0 := by
+    rw [gamma2_neg_thetaTilde_eq]
+    simpa using ha
+  exact mul_ne_zero (checkU_ne_zero hM) hb
 
 /-- **人手証明 Step 1**: `c = 1_ℂ/d = 1_ℂ d^{-1} = d^{-1}`（3 行）。仮定 `hdne` は同じ Step 1 の `d ∈ ℂ^×`（`checkD_ne_zero`）である。 -/
 theorem checkC_eq_inv (K : IsingConst) (M : ℕ) (μ : ℤ)
