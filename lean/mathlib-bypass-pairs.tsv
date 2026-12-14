@@ -12,6 +12,7 @@ antiperiodic_exp_sum	Odd.neg_one_zpow
 star_preserves_norm_and_limits	Matrix.conjTranspose_mul
 star_preserves_norm_and_limits	Matrix.conjTranspose_sub
 star_preserves_norm_and_limits	Matrix.conjTranspose_smul
+star_preserves_norm_and_limits	Matrix.conjTranspose_sum	Matrix.Complex
 real_exp_positive	Real.exp_pos
 real_exp_strictly_increasing	Real.exp_lt_exp
 cosh_addition_formula	Real.cosh_add

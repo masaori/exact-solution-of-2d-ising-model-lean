@@ -13,16 +13,19 @@ Real.sin_pi	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せず
 Real.cos_pi	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む cos π=-1。
 Real.continuous_cos	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む余弦の全実数上の連続性である。
 Real.continuous_sin	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む正弦の全実数上の連続性である。
-Matrix.add_apply	PREMISE	def_matrix_sum	本文が定める行列和の各成分の式であり、定理として証明する主張ではない。
-Matrix.mul_apply	PREMISE	mat_mult	本文が定める行列積の各成分の有限和の式である。
-Matrix.smul_apply	PREMISE	def_matrix_scalar_multiple	本文が定める行列のスカラー倍の各成分の式である。
-Matrix.transpose_apply	PREMISE	def_matrix_transpose	本文が定める転置行列の各成分の式である。
-Matrix.one_apply	PREMISE	def_identity_matrix	本文が定める単位行列の対角成分と非対角成分の式である。
-Matrix.zero_apply	PREMISE	def_zero_matrix	本文が定める零行列の各成分が零となる式である。
-Matrix.diagonal_apply	PREMISE	def_diagonal_matrix	本文が定める対角行列の対角成分と非対角成分の式である。
-Matrix.sub_apply	PREMISE	def_matrix_difference	本文が定める行列の差 (A−B)ᵢⱼ=Aᵢⱼ−Bᵢⱼ の式である。
-Matrix.one_apply_eq	PREMISE	def_identity_matrix	本文が定める単位行列の対角成分が 1 である式である。
-Matrix.one_apply_ne	PREMISE	def_identity_matrix	本文が定める単位行列の非対角成分が 0 である式である。
+Matrix.add_apply	PREMISE	def_matrix_sum	本文が定める複素行列の和の各成分の式である。	Matrix.Complex
+Matrix.mul_apply	PREMISE	mat_mult	本文が定める複素行列の積の各成分の有限和の式である。	Matrix.Complex
+Matrix.smul_apply	PREMISE	def_matrix_scalar_multiple	本文が定める複素数による複素行列のスカラー倍の各成分の式である。	Matrix.Complex
+Matrix.transpose_apply	PREMISE	def_matrix_transpose	本文が定める複素行列の転置の各成分の式である。	Matrix.Complex
+Matrix.one_apply	PREMISE	def_identity_matrix	本文が定める複素行列の単位行列の対角成分と非対角成分の式である。	Matrix.Complex
+Matrix.zero_apply	PREMISE	def_zero_matrix	本文が定める複素行列の零行列の各成分が零となる式である。	Matrix.Complex
+Matrix.diagonal_apply	DIFFERENT	-	mathlib は構成子 Matrix.diagonal の成分式を述べる。本文は任意の複素行列で非対角成分が零となることを対角行列の条件として定める。
+Matrix.sub_apply	PREMISE	def_matrix_difference	本文が定める複素行列の差 (A−B)ᵢⱼ=Aᵢⱼ−Bᵢⱼ の式である。	Matrix.Complex
+Matrix.neg_apply	PREMISE	def_matrix_negation	本文が定める複素行列の符号反転 (−A)ᵢⱼ=−Aᵢⱼ の式である。	Matrix.Complex
+Matrix.det_fin_two	PREMISE	def_det_two_by_two	本文が定める 2 次複素行列の行列式 B₁₁B₂₂−B₁₂B₂₁ の式である。	Matrix.Fin2.Complex
+Matrix.det_fin_two_of	PREMISE	def_det_two_by_two	本文が定める 2 次複素行列の行列式を四つの成分で書いた式である。	Matrix.Fin2.Complex
+Matrix.one_apply_eq	PREMISE	def_identity_matrix	本文が定める複素行列の単位行列の対角成分が 1 である式である。	Matrix.Complex
+Matrix.one_apply_ne	PREMISE	def_identity_matrix	本文が定める複素行列の単位行列の非対角成分が 0 である式である。	Matrix.Complex
 Complex.I_im	PREMISE	def_imaginary_unit	本文が定める虚数単位 i=(0,1) の虚部を取り出す式である。
 Complex.conj_re	PREMISE	def_complex_conjugate	本文が定める複素共役 (x,y)↦(x,-y) の実部を取り出す式である。
 Complex.conj_im	PREMISE	def_complex_conjugate	本文が定める複素共役 (x,y)↦(x,-y) の虚部を取り出す式である。
@@ -39,8 +42,8 @@ Finset.sum_range_one	PREMISE	def_finite_sum_of_real_numbers	実数有限和を�
 Finset.sum_range_succ	PREMISE	def_finite_sum_of_real_numbers	実数有限和を先行する和と終端の一項に分ける、本文の帰納的定義の式である。	Real
 Finset.sum_range_one	PREMISE	def_finite_sum_of_matrices	複素行列の有限和を一項とする定義上の式であり、添字を零始まりで書いたときの一項に当たる。	Matrix.Complex
 Finset.sum_range_succ	PREMISE	def_finite_sum_of_matrices	複素行列の有限和を先行する和と終端の一項に分ける、本文の帰納的定義の式である。	Matrix.Complex
-Matrix.diagonal_apply_eq	PREMISE	def_diagonal_matrix	本文が定める対角行列の同じ添字での成分の式である。
-Matrix.diagonal_apply_ne	PREMISE	def_diagonal_matrix	本文が定める対角行列の異なる添字での成分が零である式である。
+Matrix.diagonal_apply_eq	DIFFERENT	-	mathlib は構成子 Matrix.diagonal の対角成分を述べる。本文は任意の複素行列の非対角成分が零という条件を定める。
+Matrix.diagonal_apply_ne	DIFFERENT	-	mathlib は構成子 Matrix.diagonal の非対角成分を述べる。本文は任意の複素行列の非対角成分が零という条件を定める。
 Complex.ofReal_re	PREMISE	inclusion_rr_to_cc	包含写像を r↦(r,0) と定めたとき、その実部を取り出す定義上の式である。
 Complex.ofReal_zero	PREMISE	inclusion_rr_to_cc	本文の略記 0_C=(0_R)_C に対応する、実数の零元の包含の式である。
 Complex.ofReal_one	PREMISE	inclusion_rr_to_cc	本文の略記 1_C=(1_R)_C に対応する、実数の単位元の包含の式である。

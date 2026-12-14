@@ -155,6 +155,29 @@ try {
   if (exactDimension.status !== 1 || !exactDimension.stdout.includes("BYPASS\tother_claim\tMatrix.conjTranspose_one")) {
     throw new Error(`2 次の複素行列を検出しなかった: ${exactDimension.stdout} ${exactDimension.stderr}`);
   }
+  writeFileSync(pairs, "mat_mult_associative\tMatrix.mul_assoc\n");
+  writeFileSync(reviewed,
+    "Matrix.det_fin_two\tPREMISE\ttrigonometric_premise\t2 次複素行列の行列式の定義\tMatrix.Fin2.Complex\n");
+  writeFileSync(deps, [
+    "CONCRETE\tIsing2D.other",
+    "EXTERNAL\tIsing2D.other\tMatrix.det_fin_two",
+    "MATHLIB_THEOREM\tMatrix.det_fin_two",
+    "TYPE_USE\tIsing2D.other\tMatrix.det_fin_two\tMatrix.Other",
+  ].join("\n") + "\n");
+  const otherDet = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (otherDet.status !== 1 || !otherDet.stdout.includes("UNREVIEWED_USE\tMatrix.det_fin_two")) {
+    throw new Error(`複素数以外の 2 次行列式を許した: ${otherDet.stdout} ${otherDet.stderr}`);
+  }
+  writeFileSync(deps, [
+    "CONCRETE\tIsing2D.other",
+    "EXTERNAL\tIsing2D.other\tMatrix.det_fin_two",
+    "MATHLIB_THEOREM\tMatrix.det_fin_two",
+    "TYPE_USE\tIsing2D.other\tMatrix.det_fin_two\tMatrix.Fin2.Complex",
+  ].join("\n") + "\n");
+  const exactDet = spawnSync("node", [join(here, "check.ts"), pairs, reviewed, deps, content], { encoding: "utf8" });
+  if (exactDet.status !== 0 || exactDet.stdout.trim() !== "") {
+    throw new Error(`2 次複素行列式の定義を拒んだ: ${exactDet.stdout} ${exactDet.stderr}`);
+  }
   console.log("OK: mathlib 迂回の検査の境界・補助宣言・未分類の定理・網羅性の未確認");
 } finally {
   rmSync(work, { recursive: true, force: true });

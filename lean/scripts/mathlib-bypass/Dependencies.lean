@@ -175,10 +175,28 @@ partial def finiteSumUseTypesAux (e : Expr) : StateM (Std.HashSet Expr × Std.Ha
         else "OTHER"
       modify fun (v, s) => (v, s.insert s!"{fn.constName!}\t{kind}")
     if fn.isConst &&
-        ((fn.constName! == ``Matrix.sum_apply && args.size >= 3) ||
+        (([``Matrix.sum_apply, ``Matrix.conjTranspose_sum, ``Matrix.sub_apply,
+              ``Matrix.neg_apply].contains fn.constName! && args.size >= 3) ||
          (fn.constName! == ``Matrix.mulVec_smul && args.size >= 4)) then
-      let scalar := if fn.constName! == ``Matrix.sum_apply then args[2]! else args[3]!
+      let scalar := if [``Matrix.sum_apply, ``Matrix.conjTranspose_sum, ``Matrix.sub_apply,
+          ``Matrix.neg_apply].contains fn.constName! then args[2]! else args[3]!
       let kind := if scalar.getAppFn.constName? == some ``Complex then "Matrix.Complex"
+        else if scalar.getAppFn.constName? == some ``Real then "Matrix.Real"
+        else "Matrix.Other"
+      modify fun (v, s) => (v, s.insert s!"{fn.constName!}\t{kind}")
+    if fn.isConst &&
+        (([``Matrix.add_apply, ``Matrix.transpose_apply, ``Matrix.zero_apply,
+              ``Matrix.smul_apply].contains fn.constName! && args.size >= 4) ||
+         (fn.constName! == ``Matrix.mul_apply && args.size >= 4) ||
+         ([``Matrix.one_apply, ``Matrix.one_apply_eq, ``Matrix.one_apply_ne].contains fn.constName! &&
+           args.size >= 2)) then
+      let scalar := if fn.constName! == ``Matrix.mul_apply then args[3]!
+        else if [``Matrix.one_apply, ``Matrix.one_apply_eq, ``Matrix.one_apply_ne].contains fn.constName! then
+          args[1]!
+        else args[2]!
+      let scalarFits := scalar.getAppFn.constName? == some ``Complex &&
+        (fn.constName! != ``Matrix.smul_apply || args[3]!.getAppFn.constName? == some ``Complex)
+      let kind := if scalarFits then "Matrix.Complex"
         else if scalar.getAppFn.constName? == some ``Real then "Matrix.Real"
         else "Matrix.Other"
       modify fun (v, s) => (v, s.insert s!"{fn.constName!}\t{kind}")
@@ -192,6 +210,11 @@ partial def finiteSumUseTypesAux (e : Expr) : StateM (Std.HashSet Expr × Std.Ha
       let kind := if isFin2 && scalar.getAppFn.constName? == some ``Complex then
         "Matrix.Fin2.Complex"
       else "Matrix.Other"
+      modify fun (v, s) => (v, s.insert s!"{fn.constName!}\t{kind}")
+    if fn.isConst && [``Matrix.det_fin_two, ``Matrix.det_fin_two_of].contains fn.constName! &&
+        args.size >= 1 then
+      let kind := if args[0]!.getAppFn.constName? == some ``Complex then
+        "Matrix.Fin2.Complex" else "Matrix.Other"
       modify fun (v, s) => (v, s.insert s!"{fn.constName!}\t{kind}")
     finiteSumUseTypesAux f
     finiteSumUseTypesAux a

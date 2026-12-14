@@ -95,7 +95,7 @@ for (const [index, line] of readFileSync(reviewedPath, "utf8").split("\n").entri
   if (category === "DIFFERENT" && paper !== "-") {
     throw new Error(`別内容の分類の本文欄は - とする: ${theorem}`);
   }
-  if (type && (category !== "PREMISE" || !["Complex", "Real", "Matrix.Complex", "Matrix.Real", "Matrix.Other", "Int", "Nat"].includes(type))) {
+  if (type && (category !== "PREMISE" || !["Complex", "Real", "Matrix.Complex", "Matrix.Fin2.Complex", "Matrix.Real", "Matrix.Other", "Int", "Nat"].includes(type))) {
     throw new Error(`型付きの前提の分類が違う: ${theorem}`);
   }
   reviewed.set(theorem, [...entries, { category, paper, reason, type }]);
