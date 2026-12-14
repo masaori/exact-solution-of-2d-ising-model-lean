@@ -48,7 +48,7 @@
 （`EigenvalueProblem/ReductionToATheta/DefinitionVPlus.lean`。逆元は人手 `V2_invertible` の `(a^{-1})_ℂ exp(-Y)`）による共役
 （`TConj_V2_checkZ`・`TConj_V2_checkY`）を人手の鎖と 1 対 1 に示す。主張の係数は人手どおり `(cosh 2K_2^*)_ℂ` の像で書く。
 Lean の `B2mat`（`DefinitionB1B2.lean`）の成分は複素数の `cosh (2K)`・`sinh (2K)` で、人手 `def_B1_theta_B2` の
-`(cosh 2K_2^*)_ℂ` と定義が違う。`actsBy_TConj_V2_check` はその読み替えを `Complex.ofReal_cosh`・`Complex.ofReal_mul` の段で行う
+`(cosh 2K_2^*)_ℂ` と定義が違う。`actsBy_TConj_V2_check` はその読み替えを `Complex.ofReal_cosh`・`real_inclusion_mul` の段で行う
 （人手の行ではない）。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExtractTaylor
@@ -272,11 +272,11 @@ theorem actsBy_TConj_V2_check {K2 : ℝ} (hK2 : 0 < K2) (μ : ℤ) :
     rw [TConj_V2_checkZ hK2 μ, B2mat_zero_zero, B2mat_one_zero]
     -- Lean の `B2mat` の成分は複素数の `cosh`・`sinh` で、人手 `def_B1_theta_B2` の像 `(cosh 2K_2^*)_ℂ` と定義が違う。
     -- その読み替えの段（人手の行ではない）
-    simp only [Complex.ofReal_cosh, Complex.ofReal_sinh, Complex.ofReal_mul, ← complex_two_eq_ofReal_two]
+    simp only [Complex.ofReal_cosh, Complex.ofReal_sinh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
   · change TConj (V2Units M hK2) (checkY M μ) = _
     rw [TConj_V2_checkY hK2 μ, B2mat_zero_one, B2mat_one_one]
     -- `B2mat` の成分の読み替えの段（上と同じ。人手の行ではない）
-    simp only [Complex.ofReal_cosh, Complex.ofReal_sinh, Complex.ofReal_mul, ← complex_two_eq_ofReal_two]
+    simp only [Complex.ofReal_cosh, Complex.ofReal_sinh, ← real_inclusion_mul, ← complex_two_eq_ofReal_two]
 
 /-! ## 共役写像の一般線型性と半指数行列への特殊化 -/
 
