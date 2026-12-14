@@ -6,7 +6,7 @@
 
 具体版は本文の (−) の側の鎖を、`HatFermiSetup`（`n̂_μ = ψ̂_μ^†ψ̂_{μ̄}` は `nOp`、`ψ̂_μ^†` は `cre`、`ψ̂_{μ̄}` は `ann`、`Q̂_ε` は `Qproj`）の上に
 一行ずつ置く。人手の `ε ∈ {0,1}^{𝓜̂}` は Lean の `T`（`ε_μ = 1` となる `μ ∈ 𝓜̂` の集合）、`ε[μ→1]` は `insert μ T`、`(1,…,1)` は `Finset.univ`、
-`|ε|` は `T.card` で、`ε_μ` を `ℂ` の元として読んだものは `epsC T μ` である。人手の `A_ν^δ := δ_νn̂_ν + (1 − δ_ν)(I − n̂_ν)` は
+`|ε|` は `numberOfOnesOfHatWord T` で、`ε_μ` を `ℂ` の元として読んだものは `epsC T μ` である。人手の `A_ν^δ := δ_νn̂_ν + (1 − δ_ν)(I − n̂_ν)` は
 `hat_joint_eigenspace_decomposition` の `Q̂_δ` の定義の因子 `coefFactor`（`Q̂_δ = ∏_{ν=1}^{M_col}A_ν^δ` は `Qproj` の定義そのもの）で、
 人手の添字 `ν ∈ 𝓜̂` は写像の像 `hatIdxOfFin j` である。`HatFermiSetup` は `M_col ≥ 2` を持つ。
 
@@ -63,6 +63,9 @@ open Matrix
 variable {M : ℕ}
 
 namespace HatFermiSetup
+
+/-- **本文 `def_number_of_ones_of_hat_word`**: `ε_μ = 1` である `μ ∈ 𝓜̂` の個数。`T` はその添字の集合。 -/
+def numberOfOnesOfHatWord {M : ℕ} (T : Finset (HatIdx M)) : ℕ := T.card
 
 variable (F : HatFermiSetup M)
 
@@ -737,23 +740,26 @@ theorem eta_eq_neg_eta_insert {T : Finset (HatIdx M)} {μ : HatIdx M} (hμ : μ 
     _ = -F.eta (insert μ T) := by rw [F.eta_insert hμ]  -- (2)
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (3) の `k := M_col − |ε|` についての帰納法**。`|ε| ≤ M_col` なので、
-人手の整数の差 `M_col − |ε|` と Lean の自然数の差 `M - T.card` は一致する。 -/
+人手の整数の差 `M_col − |ε|` と Lean の自然数の差 `M - numberOfOnesOfHatWord T` は一致する。 -/
 theorem eta_eq_eta_univ_mul_of_sub_card (k : ℕ) :
-    ∀ T : Finset (HatIdx M), M - T.card = k → F.eta T = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) := by
+    ∀ T : Finset (HatIdx M), M - numberOfOnesOfHatWord T = k → F.eta T = F.eta Finset.univ * (-1 : ℂ) ^ (M - numberOfOnesOfHatWord T) := by
   induction k with
   | zero =>
       intro T hk
+      change M - T.card = 0 at hk
       -- `k = 0` なら全ての `μ` で `ε_μ = 1`、すなわち `ε = (1,…,1)`
       have hT : T = Finset.univ := by
         apply Finset.eq_univ_of_card
-        have hle : T.card ≤ M := by simpa [HatIdx.card] using Finset.card_le_univ T
+        have hle : T.card ≤ M := by
+          simpa [HatIdx.card] using Finset.card_le_univ T
         rw [HatIdx.card]
         omega
       calc F.eta T = F.eta Finset.univ := by rw [hT]     -- `ε = (1,…,1)`
         _ = F.eta Finset.univ * 1 := (complex_numbers_form_a_field_mul_one _).symm    -- `complex_numbers_form_a_field` の積の単位元
         _ = F.eta Finset.univ * (-1 : ℂ) ^ 0 := by rw [(complex_pow_zero_and_succ _).1]
                                                           -- `def_power_of_complex_number` の `z^0 := 1_ℂ`
-        _ = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) := by rw [hk]
+        _ = F.eta Finset.univ * (-1 : ℂ) ^ (M - numberOfOnesOfHatWord T) := by
+          simp only [numberOfOnesOfHatWord, hk]
                                                           -- `0 = M_col − |ε|`
   | succ k ih =>
       intro T hk
@@ -762,32 +768,34 @@ theorem eta_eq_eta_univ_mul_of_sub_card (k : ℕ) :
         by_contra hall
         have hT : T = Finset.univ :=
           Finset.eq_univ_iff_forall.2 fun μ => by_contra fun hμ => hall ⟨μ, hμ⟩
-        rw [hT, Finset.card_univ, HatIdx.card, Nat.sub_self] at hk
+        rw [hT, numberOfOnesOfHatWord, Finset.card_univ, HatIdx.card, Nat.sub_self] at hk
         omega
       -- `|ε'| = |ε| + 1`、すなわち `M_col − |ε'| = k − 1`
-      have hcard : (insert μ T).card = T.card + 1 := Finset.card_insert_of_notMem hμ
-      have hk' : M - (insert μ T).card = k := by rw [hcard]; omega
-      have hpos : 1 ≤ M - T.card := by omega
+      have hcard : numberOfOnesOfHatWord (insert μ T) = numberOfOnesOfHatWord T + 1 :=
+        Finset.card_insert_of_notMem hμ
+      have hk' : M - numberOfOnesOfHatWord (insert μ T) = k := by rw [hcard]; omega
+      have hpos : 1 ≤ M - numberOfOnesOfHatWord T := by omega
       calc F.eta T = -F.eta (insert μ T) := F.eta_eq_neg_eta_insert hμ
                                                           -- (2)
-        _ = -(F.eta Finset.univ * (-1 : ℂ) ^ (M - (insert μ T).card)) := by rw [ih (insert μ T) hk']
+        _ = -(F.eta Finset.univ * (-1 : ℂ) ^ (M - numberOfOnesOfHatWord (insert μ T))) := by rw [ih (insert μ T) hk']
                                                           -- 帰納法の仮定
-        _ = -(F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card - 1)) := by rw [hcard, Nat.sub_add_eq]
+        _ = -(F.eta Finset.univ * (-1 : ℂ) ^ (M - numberOfOnesOfHatWord T - 1)) := by rw [hcard, Nat.sub_add_eq]
                                                           -- `|ε'| = |ε| + 1`
-        _ = (-1) * (F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card - 1)) := (neg_one_mul _).symm
+        _ = (-1) * (F.eta Finset.univ * (-1 : ℂ) ^ (M - numberOfOnesOfHatWord T - 1)) := (neg_one_mul _).symm
                                                           -- `multiply_by_minus_one`
-        _ = (F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card - 1)) * (-1) := complex_numbers_form_a_field_mul_comm _ _
+        _ = (F.eta Finset.univ * (-1 : ℂ) ^ (M - numberOfOnesOfHatWord T - 1)) * (-1) := complex_numbers_form_a_field_mul_comm _ _
                                                           -- `complex_numbers_form_a_field` の積の可換律
-        _ = F.eta Finset.univ * ((-1 : ℂ) ^ (M - T.card - 1) * (-1)) := complex_numbers_form_a_field_mul_assoc _ _ _
+        _ = F.eta Finset.univ * ((-1 : ℂ) ^ (M - numberOfOnesOfHatWord T - 1) * (-1)) := complex_numbers_form_a_field_mul_assoc _ _ _
                                                           -- `complex_numbers_form_a_field` の積の結合律
-        _ = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) := by
+        _ = F.eta Finset.univ * (-1 : ℂ) ^ (M - numberOfOnesOfHatWord T) := by
             rw [← (complex_pow_zero_and_succ _).2, Nat.sub_add_cancel hpos]
                                                           -- `def_power_of_complex_number` の `z^{m+1} = z^m z`
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q` (3)**: `η̂_ε = η̂_{(1,…,1)}(-1)^{M-|ε|}`。 -/
 theorem eta_eq_eta_univ_mul (T : Finset (HatIdx M)) :
-    F.eta T = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) :=
-  F.eta_eq_eta_univ_mul_of_sub_card (M - T.card) T rfl
+    F.eta T = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) := by
+  simpa only [numberOfOnesOfHatWord] using
+    F.eta_eq_eta_univ_mul_of_sub_card (M - numberOfOnesOfHatWord T) T rfl
 
 /-- **本文 `epsilon_eigenvalue_on_hat_Q`**（主の宣言。(1)〜(3) を `∧` で束ねる）:
 (1) `εQ̂_ε = η̂Q̂_ε` なる `η̂ ∈ {±1}` はただ一つで、それを `η̂_ε` と書くと `η̂_ε ∈ {±1}`・`εQ̂_ε = η̂_εQ̂_ε`、

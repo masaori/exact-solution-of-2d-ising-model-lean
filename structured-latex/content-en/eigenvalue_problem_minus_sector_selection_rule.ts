@@ -1960,6 +1960,7 @@ Q_{ii}
     kind: "definition",
     title: { tex: String.raw`|\epsilon| \ \left(\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}\right)` },
     labels: ["def_number_of_ones_of_hat_word"],
+    lean: ["Ising2D.HatFermiSetup.numberOfOnesOfHatWord"],
     statement: [
       paragraph([
         "For ",

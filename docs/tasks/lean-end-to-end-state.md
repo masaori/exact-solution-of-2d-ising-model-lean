@@ -1381,7 +1381,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 負セクターの一般角の行列式を本文に合わせる | 進行中（有限和の複素包含と積の逆元を本文の具体版へ接続） | 使う三角関数の性質の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimDetAGeneralTheta.lean` と `ClaimDetAGeneralThetaPreparations.lean` の本文 `det_A_general_theta` との残る引用差 5 行を照合する |
 | 一対一 | (−) セクターの対角化の章のさらに残るファイルの一対一 | 進行中（零モードの計算、一般角の指数、奇セクターの零行列、転送行列の零スカラー倍を具体版へ接続） | 各ファイルの引用先の具体版 | `EigenvalueProblem/MinusSectorDiagonalization` のうち上の個別行と `ClaimDetAGeneralTheta.lean`・`ClaimDetAGeneralThetaPreparations.lean`・`ClaimEveryEigenvalueVMinus.lean`・`ClaimConstantCOddSectorPreparations.lean`・`ClaimEigenvaluesVMinusPreparations.lean`・`ClaimVMinusEqCHatVprime.lean` を除く残りを、着手前にファイル単位へ分ける |
 | 一対一 | 負セクターの第1転送行列の Pauli 表示を本文に合わせる | 未着手 | 本文のクロネッカー積の規則と `siteProd_mul` の対応 | `MinusSectorSelectionRule/ClaimH1MinusInSigmaZForm.lean`。上流の対応欄に行列積の定理を登録した後に確かめる |
-| 一対一 | 負セクター射影の ε 固有値を本文に合わせる | 進行中（4 行が残る） | 像の次元から生成元を取る上流の補題の本文での位置づけ | `MinusSectorSelectionRule/ClaimEpsilonEigenvalueOnHatQ.lean`。残る行は上流の `matDim_spec` と `subspace_has_basis` の内部依存 |
+| 一対一 | 負セクター射影の ε 固有値を本文に合わせる | 進行中（「1 の個数」の定義を接続し、引用差 4 行が残る） | 像の次元から生成元を取る上流の補題の本文での位置づけ | `MinusSectorSelectionRule/ClaimEpsilonEigenvalueOnHatQ.lean`。残る行は上流の `matDim_spec` と `subspace_has_basis` の内部依存 |
 | 一対一 | 整数運動量のガンマ係数の下界を本文に合わせる | 進行中（余弦の零角の値を本文の前提に合わせ、1 行が残る） | 三角関数と円周率の具体版（該当する 1 行だけ） | `MinusSectorSelectionRule/ClaimGammaThetaIntegerMomentumExceedsAbsZeroModeEnergy.lean`。残る 1 行 |
 
 
