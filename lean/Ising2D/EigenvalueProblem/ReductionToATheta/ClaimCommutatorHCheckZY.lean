@@ -33,17 +33,17 @@
 `ClaimCommutatorHCheckZYFromNecSuf.lean`。`NecSuf/CommutatorClifford.lean` は `H` を `check(Z), check(Y)` の和で表してから
 計算する別の経路（参照用ノートへ退避した `H1_H2_via_check_Z_Y` を使う）の一般化で、この証明とは対応しない。
 
-## 人手の行と Lean の行がまとまっている箇所
+## 和の段の対応
 
-* Lean の `H1plus` は境界項を `lastSign (-1)` 付きの 1 項として含む `M` 項の和なので、人手の
-  「和と境界項に分ける」「境界項（または和の項）を 0 で消す」「零行列の和」の行は、
-  `lie_H1Plus_Z`・`lie_H1Plus_Y` の `Finset.sum_eq_single` 1 回にまとまる（`lie_H2_Z`・`lie_H2_Y` も同じ）。
-  境界項の等式 `[-Y_M Z_1, Z_1] = 2Y♭_0`・`[-Y_M Z_1, Y_M] = -2Z♭_{M+1}` は、その場合分けの中の `rw` で出す。
-  人手のこの段の根拠は、`O` を足して消す行が `matrix_plus_zero_matrix`・`zero_matrix_plus_matrix`、`O` を引いて消す行が
-  `matrix_minus_zero_matrix`、零行列の有限和を `O` にする行が `finite_sum_of_zero_matrices`（添字が `1, …, M-1` の 2 か所）と
-  名前の根拠「零行列の和は零行列」（一つの添字を除いた集合の上の和の 4 か所。`M = 2` では空の和）である。
-  具体版（`ClaimAddAndSubtractZeroMatrix.lean`）は添字が `Fin m` の行列についてのもので、`TensorPow M` の添字 `Conf M` に当てはまらない。
-  加えて有限和の添字の付け方が本文でまだ定まっていない（状態台帳の「有限和の添字の付け方」の件）ので、`Finset.sum_eq_single` にまとめたままにしてある。
+* `lie_H2_Z`・`lie_H2_Y` は `a = j` の項を残余和から分け、残余の各項を零行列へ直し、
+  零行列の和を消した後、`matrix_add_zero_matrix_tensorPow`（`matrix_plus_zero_matrix`）を当てる。
+* `lie_H1Plus_Z_nonfirst`・`lie_H1Plus_Y_nonlast` は `H1plus_eq_sub` で本文の「和−境界項」を取り、
+  境界の交換子を零行列へ直し、`matrix_sub_zero_matrix_tensorPow`（`matrix_minus_zero_matrix`）を当てる。
+  残る和も、主項と零行列の和に分け、`matrix_add_zero_matrix_tensorPow` で閉じる。
+* 境界の二つの場合は、和を主項と残余に分ける。残余の零行列の和を
+  `finite_sum_of_zero_matrices` の `Mat(2^M, ℂ)` の場合へ移し、
+  `zero_matrix_plus_matrix_tensorPow`（`zero_matrix_plus_matrix`）を当てる。
+  任意の有限添字集合の零行列の和は、その集合と同じ要素数の `Fin` へ全単射で移す。
 * Step 3 の添字の付け替え `l = j - 1` と Step 4 の `l = j + 1` は、人手の `j_ℤ` に当たる像 `finIndexToZZ M j` のまま、位相の添字を
   `finIndexToZZ M j - 1_ℤ`・`finIndexToZZ M j + 1_ℤ` と書き、`checkPhase_add_left`（`theorem_exp_product` の `n = 1`、`K = ℂ`）と同じ行で行う（像の定義を開かない）。
 * 人手の項を分ける準備（`hsumM`・`hsum0`・`hsumLast`・`hsumFirst`）は、人手の位相の添字 `l ∈ {1,…,M}` を像 `finIndexToZZ (n+1) k`、
@@ -78,10 +78,49 @@ import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimAnticomm
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInTensorPowProduct
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatrixDifferenceZeroIffEqual
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroMatrixPlusMatrixAndRightZero
 
 namespace Ising2D
 
 variable {M : ℕ}
+
+/-- 本文の `Σ_{m=1}^{r+1} O = O` を `Mat(2^M, ℂ)` の番号で読んだ成分へ移した形。 -/
+private theorem finite_sum_of_zero_tensorPow (M r : ℕ) :
+    ∑ _j : Fin (r + 1), (0 : TensorPow M) = 0 := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  refine ((tensorPow_entries_by_kronecker_numbering M n hord σ hσ).1 _ _).2 fun i k => ?_
+  have h := congrArg (fun X : Matrix (Fin n) (Fin n) ℂ => X i k)
+    (finite_sum_of_zero_matrices (m := n) (n := n) r)
+  simpa only [Matrix.sum_apply, Matrix.zero_apply] using h
+
+private theorem finite_sum_of_zero_tensorPow_all (M n : ℕ) :
+    ∑ _j : Fin n, (0 : TensorPow M) = 0 := by
+  cases n with
+  | zero => simp
+  | succ r => exact finite_sum_of_zero_tensorPow M r
+
+private theorem finite_sum_of_zero_tensorPow_finset {ι : Type*} [DecidableEq ι]
+    (M : ℕ) (s : Finset ι) : (∑ _i ∈ s, (0 : TensorPow M)) = 0 := by
+  classical
+  let e := Fintype.equivFin {i // i ∈ s}
+  calc
+    (∑ _i ∈ s, (0 : TensorPow M)) = ∑ _i : {i // i ∈ s}, (0 : TensorPow M) := by
+      simpa only [Finset.attach_eq_univ] using
+        (Finset.sum_attach s (fun _ : ι => (0 : TensorPow M))).symm
+    _ = ∑ _i : Fin (Fintype.card {i // i ∈ s}), (0 : TensorPow M) :=
+      Fintype.sum_equiv e _ _ (fun _ => rfl)
+    _ = 0 := finite_sum_of_zero_tensorPow_all M _
+
+private theorem lie_add_left' (A B C : TensorPow M) :
+    ⁅A + B, C⁆ = ⁅A, C⁆ + ⁅B, C⁆ := by
+  simp only [Ring.lie_def, add_mul, mul_add]
+  abel
+
+private theorem lie_neg_left' (A C : TensorPow M) :
+    ⁅-A, C⁆ = -⁅A, C⁆ := by
+  simp only [Ring.lie_def, neg_mul, mul_neg]
+  abel
 
 /-! ## 準備: `anticommutator_of_Z_and_Y` から従う関係式 -/
 
@@ -285,8 +324,18 @@ theorem lie_H2_Z (j : Fin M) : ⁅H2 M, Z j⁆ = (-2 : ℂ) • Y j := by
   calc ⁅H2 M, Z j⁆
       = ⁅∑ a : Fin M, Z a * Y a, Z j⁆ := rfl
     _ = ∑ a : Fin M, ⁅Z a * Y a, Z j⁆ := sum_lie' _ _
-    _ = ⁅Z j * Y j, Z j⁆ := Finset.sum_eq_single j (fun a _ ha => lie_ZY_Z_of_ne ha)
-          (fun h => absurd (Finset.mem_univ j) h)
+    _ = ⁅Z j * Y j, Z j⁆ + ∑ a ∈ (Finset.univ : Finset (Fin M)).erase j,
+          ⁅Z a * Y a, Z j⁆ := by
+          rw [← Finset.sum_erase_add Finset.univ (fun a => ⁅Z a * Y a, Z j⁆)
+            (Finset.mem_univ j), add_comm]
+    _ = ⁅Z j * Y j, Z j⁆ + ∑ _a ∈ (Finset.univ : Finset (Fin M)).erase j,
+          (0 : TensorPow M) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro a ha
+          exact lie_ZY_Z_of_ne (Finset.mem_erase.mp ha).1
+    _ = ⁅Z j * Y j, Z j⁆ + 0 := by simp only [Finset.sum_const_zero]
+    _ = ⁅Z j * Y j, Z j⁆ := matrix_add_zero_matrix_tensorPow _
     _ = (-2 : ℂ) • Y j := lie_ZY_Z_self j
 
 /-- **Step 1 の第 2 式** `[H_2, Y_j] = 2 Z_j`。 -/
@@ -294,9 +343,72 @@ theorem lie_H2_Y (j : Fin M) : ⁅H2 M, Y j⁆ = (2 : ℂ) • Z j := by
   calc ⁅H2 M, Y j⁆
       = ⁅∑ a : Fin M, Z a * Y a, Y j⁆ := rfl
     _ = ∑ a : Fin M, ⁅Z a * Y a, Y j⁆ := sum_lie' _ _
-    _ = ⁅Z j * Y j, Y j⁆ := Finset.sum_eq_single j (fun a _ ha => lie_ZY_Y_of_ne ha)
-          (fun h => absurd (Finset.mem_univ j) h)
+    _ = ⁅Z j * Y j, Y j⁆ + ∑ a ∈ (Finset.univ : Finset (Fin M)).erase j,
+          ⁅Z a * Y a, Y j⁆ := by
+          rw [← Finset.sum_erase_add Finset.univ (fun a => ⁅Z a * Y a, Y j⁆)
+            (Finset.mem_univ j), add_comm]
+    _ = ⁅Z j * Y j, Y j⁆ + ∑ _a ∈ (Finset.univ : Finset (Fin M)).erase j,
+          (0 : TensorPow M) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro a ha
+          exact lie_ZY_Y_of_ne (Finset.mem_erase.mp ha).1
+    _ = ⁅Z j * Y j, Y j⁆ + 0 := by simp only [Finset.sum_const_zero]
+    _ = ⁅Z j * Y j, Y j⁆ := matrix_add_zero_matrix_tensorPow _
     _ = (2 : ℂ) • Z j := lie_ZY_Y_self j
+
+/-- `2 ≤ j ≤ M` の本文の鎖。境界の項が零になった後、零行列を引く段を保つ。 -/
+private theorem lie_H1Plus_Z_nonfirst (r : ℕ) (k : Fin (r + 2))
+    (hk : finIndexToZZ (r + 2) k ≠ 1) :
+    ⁅H1plus (r + 2), Z k⁆ = (2 : ℂ) • Yflat (r + 2) (k : ℕ) := by
+  have hk0 : k ≠ 0 := by
+    intro h
+    apply hk
+    rw [h]
+    exact finIndexToZZ_firstSite (Nat.succ_ne_zero (r + 1))
+  let i : Fin (r + 1) := k.pred hk0
+  have hki : Fin.succ i = k := Fin.succ_pred k hk0
+  calc
+    ⁅H1plus (r + 2), Z k⁆
+        = ⁅(∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m)) -
+              Y (Fin.last (r + 1)) * Z 0, Z k⁆ := by rw [H1plus_eq_sub]
+    _ = (∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Z k⁆) -
+          ⁅Y (Fin.last (r + 1)) * Z 0, Z k⁆ := by
+          rw [sub_eq_add_neg, lie_add_left', lie_neg_left', sum_lie', sub_eq_add_neg]
+    _ = (∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Z k⁆) - 0 := by
+          rw [lie_YZ_Z_of_ne _ hk0.symm]
+    _ = ∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Z k⁆ :=
+          matrix_sub_zero_matrix_tensorPow _
+    _ = ⁅Y (Fin.castSucc i) * Z (Fin.succ i), Z k⁆ +
+          ∑ m ∈ (Finset.univ : Finset (Fin (r + 1))).erase i,
+            ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Z k⁆ := by
+          exact (Finset.sum_erase_add Finset.univ _ (Finset.mem_univ i)).symm.trans
+            (add_comm _ _)
+    _ = ⁅Y (Fin.castSucc i) * Z (Fin.succ i), Z k⁆ +
+          ∑ _m ∈ (Finset.univ : Finset (Fin (r + 1))).erase i,
+            (0 : TensorPow (r + 2)) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro m hm
+          have hne : Fin.succ m ≠ k := by
+            intro he
+            apply (Finset.mem_erase.mp hm).1
+            apply Fin.ext
+            have hmv := congrArg Fin.val he
+            have hiv := congrArg Fin.val hki
+            simp only [Fin.val_succ] at hmv hiv
+            omega
+          exact lie_YZ_Z_of_ne _ hne
+    _ = ⁅Y (Fin.castSucc i) * Z (Fin.succ i), Z k⁆ + 0 := by
+          rw [finite_sum_of_zero_tensorPow_finset]
+    _ = ⁅Y (Fin.castSucc i) * Z (Fin.succ i), Z k⁆ :=
+          matrix_add_zero_matrix_tensorPow _
+    _ = (2 : ℂ) • Y (Fin.castSucc i) := by rw [hki, lie_YZ_Z_right]
+    _ = (2 : ℂ) • Yflat (r + 2) (k : ℕ) := by
+          have hkval : (k : ℕ) = ((Fin.castSucc i : Fin (r + 2)) : ℕ) + 1 := by
+            have hiv := congrArg Fin.val hki
+            simpa only [Fin.val_succ, Fin.val_castSucc] using hiv.symm
+          rw [hkval, Yflat_succ]
 
 /-- **Step 1 の第 3 式** `[H_1^{(+)}, Z_j] = 2 Y♭_{j-1}`。人手の添字 `j` は `finIndexToZZ M k`（`def_index_set_from_one_to_n`）で、
 延長の自然数の添字 `ι_{ℕ→ℤ}(k.val) = finIndexToZZ M k − 1_ℤ` が人手の `j − 1` である。
@@ -311,9 +423,9 @@ theorem lie_H1Plus_Z (k : Fin M) : ⁅H1plus M, Z k⁆ = (2 : ℂ) • Yflat M (
   have hinj := (finIndexToZZ_bijective_onto_index_set M).1
   have hrange := (finIndexToZZ_bijective_onto_index_set M).2.1
   have hsurj := (finIndexToZZ_bijective_onto_index_set M).2.2
-  rw [H1plus, lie_sum_smul_left']
   by_cases hk : finIndexToZZ M k = 1
   · -- `j = 1`: 境界項 `m = M`（人手のサイト `M` は `lastSite`）だけが残る
+    rw [H1plus, lie_sum_smul_left']
     set last : Fin M := lastSite M hM.ne'
     have hlastZ : finIndexToZZ M last = inclusionNNtoZZ M := finIndexToZZ_lastSite hM.ne'
     have hlast : (last : ℕ) + 1 = M := (finIndexToZZ_eq_iff_val_add_one_eq M last).1 hlastZ
@@ -321,68 +433,109 @@ theorem lie_H1Plus_Z (k : Fin M) : ⁅H1plus M, Z k⁆ = (2 : ℂ) • Yflat M (
     -- 延長 `Y♭` の添字（ℕ）へ移す: 人手の `j - 1 = 0`（`inclusion_nn_to_zz` の `ι(0_ℕ) := 0_ℤ` と ℤ の `0 + 1 = 1`）
     have hk0 : (k : ℕ) = 0 :=
       (finIndexToZZ_eq_inclusion_add_one_iff_val_eq M k 0).1 (by rw [hk]; exact (zero_add (1 : ℤ)).symm)
-    rw [Finset.sum_eq_single last]
-    · rw [lastSign_of_last hlast, hnext, lie_YZ_Z_right, hk0, Yflat_zero hM.ne', smul_smul,
-        smul_neg, ← neg_smul]
-      congr 1
-      norm_num
-    · intro m _ hm
-      -- 人手の `m + 1 = 1` となる和の添字は `m = M` だけ
-      have hne : nextSite m ≠ k := by
-        intro he
-        apply hm
-        by_cases hmlast : finIndexToZZ M m = inclusionNNtoZZ M
-        · exact hinj _ _ (by rw [hmlast, hlastZ])
-        · have hlt : (m : ℕ) + 1 < M := by
-            have := (finIndexToZZ_eq_iff_val_add_one_eq M m).not.1 hmlast
-            have := m.isLt
-            omega
-          have h1 := finIndexToZZ_nextSite_of_lt hlt
-          rw [he, hk] at h1
-          have := (hrange m).1
+    calc
+      (∑ m : Fin M, lastSign (-1) m • ⁅Y m * Z (nextSite m), Z k⁆)
+          = (∑ m ∈ (Finset.univ : Finset (Fin M)).erase last,
+                lastSign (-1) m • ⁅Y m * Z (nextSite m), Z k⁆) +
+              lastSign (-1) last • ⁅Y last * Z (nextSite last), Z k⁆ := by
+              exact (Finset.sum_erase_add Finset.univ _ (Finset.mem_univ last)).symm
+      _ = (∑ _m ∈ (Finset.univ : Finset (Fin M)).erase last,
+              (0 : TensorPow M)) +
+              lastSign (-1) last • ⁅Y last * Z (nextSite last), Z k⁆ := by
+              congr 1
+              apply Finset.sum_congr rfl
+              intro m hm
+              have hne : nextSite m ≠ k := by
+                intro he
+                apply (Finset.mem_erase.mp hm).1
+                by_cases hmlast : finIndexToZZ M m = inclusionNNtoZZ M
+                · exact hinj _ _ (by rw [hmlast, hlastZ])
+                · have hlt : (m : ℕ) + 1 < M := by
+                    have := (finIndexToZZ_eq_iff_val_add_one_eq M m).not.1 hmlast
+                    have := m.isLt
+                    omega
+                  have h1 := finIndexToZZ_nextSite_of_lt hlt
+                  rw [he, hk] at h1
+                  have := (hrange m).1
+                  omega
+              rw [lie_YZ_Z_of_ne _ hne, smul_zero]
+      _ = 0 + lastSign (-1) last • ⁅Y last * Z (nextSite last), Z k⁆ := by
+              rw [finite_sum_of_zero_tensorPow_finset]
+      _ = lastSign (-1) last • ⁅Y last * Z (nextSite last), Z k⁆ :=
+              zero_matrix_plus_matrix_tensorPow _
+      _ = (2 : ℂ) • Yflat M (k : ℕ) := by
+              rw [lastSign_of_last hlast, hnext, lie_YZ_Z_right, hk0, Yflat_zero hM.ne',
+                smul_smul, smul_neg, ← neg_smul]
+              congr 1
+              norm_num
+  · -- `2 ≤ j ≤ M`: 本文の「有限和−境界項」の鎖を使う
+    have hM2 : 2 ≤ M := by
+      have hkpos : 0 < (k : ℕ) := by
+        by_contra h
+        have hkzero : k = firstSite M hM.ne' := by
+          apply Fin.ext
+          simp only [firstSite, Fin.val_mk]
           omega
-      rw [lie_YZ_Z_of_ne _ hne, smul_zero]
-    · exact fun h => absurd (Finset.mem_univ _) h
-  · -- `2 ≤ j ≤ M`: `m = j - 1` の項だけが残る
-    have hkr := hrange k
-    obtain ⟨prev, hprevZ⟩ := hsurj (finIndexToZZ M k - 1) (by omega) (by omega)
-    have hprevNotLast : (prev : ℕ) + 1 ≠ M := fun h => by
-      have := (finIndexToZZ_eq_iff_val_add_one_eq M prev).2 h
+        apply hk
+        rw [hkzero]
+        exact finIndexToZZ_firstSite hM.ne'
+      have := k.isLt
       omega
-    have hprev : (prev : ℕ) + 1 < M := by have := prev.isLt; omega
-    have hnext : nextSite prev = k :=
-      hinj _ _ (by rw [finIndexToZZ_nextSite_of_lt hprev, hprevZ]; ring)
-    -- 延長 `Y♭` の添字（ℕ）へ移す: 人手の `j - 1 = m`。`m` の像は `j - 1_ℤ` なので `j` は `m` の像に `1_ℤ` を足したもので、
-    -- それは `inclusion_nn_to_zz` の再帰の式 `ι(k + 1_ℕ) := ι(k) + 1_ℤ` により `ι(m.val + 1_ℕ) + 1_ℤ`（定義どおり）
-    have hkval : (k : ℕ) = (prev : ℕ) + 1 := by
-      refine (finIndexToZZ_eq_inclusion_add_one_iff_val_eq M k ((prev : ℕ) + 1)).1 ?_
-      calc finIndexToZZ M k
-          = (finIndexToZZ M k - 1) + 1 := (sub_add_cancel (finIndexToZZ M k) 1).symm
-        _ = finIndexToZZ M prev + 1 := by rw [hprevZ]
-        _ = inclusionNNtoZZ ((prev : ℕ) + 1) + 1 := rfl
-    rw [Finset.sum_eq_single prev]
-    · rw [lastSign_of_not_last hprevNotLast, hnext, lie_YZ_Z_right, one_smul]
-      congr 1
-      rw [hkval, Yflat_succ]
-    · intro m _ hm
-      -- 人手の `m + 1 = j`（`j ≥ 2`）となる和の添字は `m = j - 1` だけ
-      have hne : nextSite m ≠ k := by
-        intro he
-        apply hm
-        apply hinj
-        by_cases hmlast : finIndexToZZ M m = inclusionNNtoZZ M
-        · have h1 := finIndexToZZ_nextSite_of_last ((finIndexToZZ_eq_iff_val_add_one_eq M m).1 hmlast)
-          rw [he] at h1
-          exact absurd h1 hk
-        · have hlt : (m : ℕ) + 1 < M := by
-            have := (finIndexToZZ_eq_iff_val_add_one_eq M m).not.1 hmlast
-            have := m.isLt
+    obtain ⟨r, rfl⟩ : ∃ r, M = r + 2 := ⟨M - 2, by omega⟩
+    exact lie_H1Plus_Z_nonfirst r k hk
+
+/-- `1 ≤ j ≤ M-1` の本文の鎖。境界の項が零になった後、零行列を引く段を保つ。 -/
+private theorem lie_H1Plus_Y_nonlast (r : ℕ) (k : Fin (r + 2))
+    (hk : finIndexToZZ (r + 2) k ≠ inclusionNNtoZZ (r + 2)) :
+    ⁅H1plus (r + 2), Y k⁆ = (-2 : ℂ) • Zflat (r + 2) ((k : ℕ) + 2) := by
+  have hkLast : k ≠ Fin.last (r + 1) := by
+    intro h
+    apply hk
+    rw [h]
+    exact finIndexToZZ_lastSite (Nat.succ_ne_zero (r + 1))
+  let i : Fin (r + 1) := k.castPred hkLast
+  have hki : Fin.castSucc i = k := Fin.castSucc_castPred k hkLast
+  calc
+    ⁅H1plus (r + 2), Y k⁆
+        = ⁅(∑ m : Fin (r + 1), Y (Fin.castSucc m) * Z (Fin.succ m)) -
+              Y (Fin.last (r + 1)) * Z 0, Y k⁆ := by rw [H1plus_eq_sub]
+    _ = (∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Y k⁆) -
+          ⁅Y (Fin.last (r + 1)) * Z 0, Y k⁆ := by
+          rw [sub_eq_add_neg, lie_add_left', lie_neg_left', sum_lie', sub_eq_add_neg]
+    _ = (∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Y k⁆) - 0 := by
+          rw [lie_YZ_Y_of_ne _ hkLast.symm]
+    _ = ∑ m : Fin (r + 1), ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Y k⁆ :=
+          matrix_sub_zero_matrix_tensorPow _
+    _ = ⁅Y (Fin.castSucc i) * Z (Fin.succ i), Y k⁆ +
+          ∑ m ∈ (Finset.univ : Finset (Fin (r + 1))).erase i,
+            ⁅Y (Fin.castSucc m) * Z (Fin.succ m), Y k⁆ := by
+          exact (Finset.sum_erase_add Finset.univ _ (Finset.mem_univ i)).symm.trans
+            (add_comm _ _)
+    _ = ⁅Y (Fin.castSucc i) * Z (Fin.succ i), Y k⁆ +
+          ∑ _m ∈ (Finset.univ : Finset (Fin (r + 1))).erase i,
+            (0 : TensorPow (r + 2)) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro m hm
+          have hne : Fin.castSucc m ≠ k := by
+            intro he
+            apply (Finset.mem_erase.mp hm).1
+            apply Fin.ext
+            have hmv := congrArg Fin.val he
+            have hiv := congrArg Fin.val hki
+            simp only [Fin.val_castSucc] at hmv hiv
             omega
-          have h1 := finIndexToZZ_nextSite_of_lt hlt
-          rw [he] at h1
-          omega
-      rw [lie_YZ_Z_of_ne _ hne, smul_zero]
-    · exact fun h => absurd (Finset.mem_univ _) h
+          exact lie_YZ_Y_of_ne _ hne
+    _ = ⁅Y (Fin.castSucc i) * Z (Fin.succ i), Y k⁆ + 0 := by
+          rw [finite_sum_of_zero_tensorPow_finset]
+    _ = ⁅Y (Fin.castSucc i) * Z (Fin.succ i), Y k⁆ :=
+          matrix_add_zero_matrix_tensorPow _
+    _ = (-2 : ℂ) • Z (Fin.succ i) := by rw [hki, lie_YZ_Y_left]
+    _ = (-2 : ℂ) • Zflat (r + 2) ((k : ℕ) + 2) := by
+          have hkval : (k : ℕ) + 2 = ((Fin.succ i : Fin (r + 2)) : ℕ) + 1 := by
+            have hiv := congrArg Fin.val hki
+            simpa only [Fin.val_succ, Fin.val_castSucc] using congrArg (· + 2) hiv.symm
+          rw [hkval, Zflat_succ]
 
 /-- **Step 1 の第 4 式** `[H_1^{(+)}, Y_j] = -2 Z♭_{j+1}`。人手の添字 `j` は `finIndexToZZ M k`（`def_index_set_from_one_to_n`）で、
 延長の自然数の添字 `ι_{ℕ→ℤ}(k.val + 2) = finIndexToZZ M k + 1_ℤ` が人手の `j + 1` である。
@@ -397,36 +550,44 @@ theorem lie_H1Plus_Y (k : Fin M) : ⁅H1plus M, Y k⁆ = (-2 : ℂ) • Zflat M 
   have hinj := (finIndexToZZ_bijective_onto_index_set M).1
   have hrange := (finIndexToZZ_bijective_onto_index_set M).2.1
   have hsurj := (finIndexToZZ_bijective_onto_index_set M).2.2
-  rw [H1plus, lie_sum_smul_left',
-    Finset.sum_eq_single k (fun m _ hm => by rw [lie_YZ_Y_of_ne _ hm, smul_zero])
-      (fun h => absurd (Finset.mem_univ k) h),
-    lie_YZ_Y_left, smul_smul]
   by_cases hkZ : finIndexToZZ M k = inclusionNNtoZZ M
   · -- `j = M`: 境界項。次のサイトは人手のサイト `1`（`firstSite`）
+    rw [H1plus, lie_sum_smul_left']
     have hk : (k : ℕ) + 1 = M := (finIndexToZZ_eq_iff_val_add_one_eq M k).1 hkZ
-    rw [lastSign_of_last hk, show (k : ℕ) + 2 = M + 1 by omega, Zflat_last hM.ne', smul_neg,
-      ← neg_smul]
     have hnext : nextSite k = firstSite M hM.ne' :=
       hinj _ _ (by rw [finIndexToZZ_nextSite_of_last hk, finIndexToZZ_firstSite])
-    rw [hnext]
-    congr 1
-    norm_num
-  · -- `1 ≤ j ≤ M - 1`: 次のサイトは人手の添字 `j + 1` のサイト
-    have hk : (k : ℕ) + 1 ≠ M := fun h => hkZ ((finIndexToZZ_eq_iff_val_add_one_eq M k).2 h)
-    have hlt : (k : ℕ) + 1 < M := by have := k.isLt; omega
-    have hkr := hrange k
-    obtain ⟨nk, hnkZ⟩ := hsurj (finIndexToZZ M k + 1) (by omega) (by omega)
-    have hnext : nextSite k = nk := hinj _ _ (by rw [finIndexToZZ_nextSite_of_lt hlt, hnkZ])
-    -- 延長 `Z♭` の添字（ℕ）へ移す: 人手の `j + 1`
-    -- `nk` の像は `j + 1_ℤ` で、`inclusion_nn_to_zz` の再帰の式 `ι(k + 1_ℕ) := ι(k) + 1_ℤ` により `ι(k.val + 1_ℕ) + 1_ℤ`（定義どおり）
-    have hnkval : (k : ℕ) + 2 = (nk : ℕ) + 1 := by
-      have hnk : (nk : ℕ) = (k : ℕ) + 1 := by
-        refine (finIndexToZZ_eq_inclusion_add_one_iff_val_eq M nk ((k : ℕ) + 1)).1 ?_
-        calc finIndexToZZ M nk
-            = finIndexToZZ M k + 1 := hnkZ
-          _ = inclusionNNtoZZ ((k : ℕ) + 1) + 1 := rfl
+    calc
+      (∑ m : Fin M, lastSign (-1) m • ⁅Y m * Z (nextSite m), Y k⁆)
+          = (∑ m ∈ (Finset.univ : Finset (Fin M)).erase k,
+                lastSign (-1) m • ⁅Y m * Z (nextSite m), Y k⁆) +
+              lastSign (-1) k • ⁅Y k * Z (nextSite k), Y k⁆ := by
+              exact (Finset.sum_erase_add Finset.univ _ (Finset.mem_univ k)).symm
+      _ = (∑ _m ∈ (Finset.univ : Finset (Fin M)).erase k,
+              (0 : TensorPow M)) +
+              lastSign (-1) k • ⁅Y k * Z (nextSite k), Y k⁆ := by
+              congr 1
+              apply Finset.sum_congr rfl
+              intro m hm
+              rw [lie_YZ_Y_of_ne _ (Finset.mem_erase.mp hm).1, smul_zero]
+      _ = 0 + lastSign (-1) k • ⁅Y k * Z (nextSite k), Y k⁆ := by
+              rw [finite_sum_of_zero_tensorPow_finset]
+      _ = lastSign (-1) k • ⁅Y k * Z (nextSite k), Y k⁆ :=
+              zero_matrix_plus_matrix_tensorPow _
+      _ = (-2 : ℂ) • Zflat M ((k : ℕ) + 2) := by
+              rw [lastSign_of_last hk, lie_YZ_Y_left, smul_smul,
+                show (k : ℕ) + 2 = M + 1 by omega, Zflat_last hM.ne', smul_neg,
+                ← neg_smul, hnext]
+              congr 1
+              norm_num
+  · -- `1 ≤ j ≤ M - 1`: 本文の「有限和−境界項」の鎖を使う
+    have hM2 : 2 ≤ M := by
+      have hnotLast : (k : ℕ) + 1 ≠ M := by
+        intro h
+        exact hkZ ((finIndexToZZ_eq_iff_val_add_one_eq M k).2 h)
+      have := k.isLt
       omega
-    rw [lastSign_of_not_last hk, hnext, hnkval, Zflat_succ, one_mul]
+    obtain ⟨r, rfl⟩ : ∃ r, M = r + 2 := ⟨M - 2, by omega⟩
+    exact lie_H1Plus_Y_nonlast r k hkZ
 
 /-! ## Step 2: (C)(D) -/
 
