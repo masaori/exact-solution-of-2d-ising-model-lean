@@ -29,6 +29,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhZero
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhEquationSolvedByArcsinh
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSecondDualCouplingRelation
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.DefinitionFirstDualCouplingConstant
 
@@ -100,10 +101,11 @@ theorem gammaFn_eq_two_arsinh (P : IsingParam) (θ : ℝ) :
     · exact (real_sinh_pos_of_pos hpos).le
   have hsq := sinh_half_gammaFn_sq P θ
   -- `sqrt_nonnegative_existence_uniqueness` の一意性: `√S`（`S ≥ 0` は `Sparam_nonneg`）も `sinh(γ(θ)/2) ≥ 0` も、
-  -- 0 以上で 2 乗が `S` の実数である。一意性は具体版の宣言が無いので mathlib の `pow_left_inj₀` で読む。
+  -- 0 以上で 2 乗が `S` の実数である。
   have hs := real_sqrt_nonneg_and_sq (Sparam P θ) (Sparam_nonneg P θ)
   have hval : Real.sinh (gammaFn P θ / 2) = Real.sqrt (Sparam P θ) :=
-    (pow_left_inj₀ hsnn hs.1 two_ne_zero).mp (hsq.trans hs.2.symm)
+    (sqrt_nonnegative_existence_uniqueness (Sparam P θ) (Sparam_nonneg P θ)).unique
+      ⟨hsnn, hsq⟩ hs
   -- 人手 Step 3 の鎖: `γ(θ) = 2·(γ(θ)/2)`（ℝ の四則）`= 2 arcsinh(sinh(γ(θ)/2))`（`sinh_equation_solved_by_arcsinh` を
   -- `u = γ(θ)/2`, `y = sinh(γ(θ)/2)` に適用）`= 2 arcsinh(√S)`（上の一意性の `sinh(γ(θ)/2) = √S`）
   calc gammaFn P θ

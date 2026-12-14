@@ -2397,6 +2397,7 @@ S
     kind: "definition",
     title: { tex: String.raw`\gamma \text{ の積分 } G(\kappa)` },
     labels: ["def_integral_of_gamma_G"],
+    lean: ["Ising2D.Gfun", "Ising2D.Gfun_eq_integral_gammaK"],
     statement: [
       paragraph([
         ref("def_S_and_gamma_of_theta_kappa"),
@@ -2422,7 +2423,7 @@ S
     origin: { path: "structured-latex/content/020_critical_point.ts", ordinal: 13 },
     title: { tex: String.raw`\left|G''(\kappa) - \frac{1}{2\pi}\log\frac{1}{|\kappa|}\right| \leq \frac{6}{5} \quad \left(0 < |\kappa| \leq \tfrac12\right)` },
     labels: ["second_derivative_log_divergence"],
-    lean: ["Ising2D.second_derivative_log_divergence", "Ising2D.second_derivative_log_divergence_pos", "Ising2D.abs_Gfirst_le", "Ising2D.Gfun_eq_integral_gammaK", "Ising2D.Gfun_kappaK_is_integral_term_of_free_energy", "Ising2D.hasDerivAt_Gfun", "Ising2D.hasDerivAt_Gfirst"],
+    lean: ["Ising2D.second_derivative_log_divergence", "Ising2D.second_derivative_log_divergence_pos", "Ising2D.abs_Gfirst_le", "Ising2D.Gfun_kappaK_is_integral_term_of_free_energy", "Ising2D.hasDerivAt_Gfun", "Ising2D.hasDerivAt_Gfirst"],
     statement: [
       paragraph([
         ref("def_integral_of_gamma_G"),

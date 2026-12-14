@@ -47,7 +47,7 @@ open Real MeasureTheory intervalIntegral
 noncomputable def Gfun (κ : ℝ) : ℝ :=
   (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaK θ κ
 
-/-- 人手 `second_derivative_log_divergence` の主張の `G(κ) := (1/4π)∫_0^{2π} γ(θ,κ) dθ`（`G` の定義の式）。 -/
+/-- **人手定義 `def_integral_of_gamma_G`** の `G(κ) := (1/4π)∫_0^{2π} γ(θ,κ) dθ`。 -/
 theorem Gfun_eq_integral_gammaK (κ : ℝ) :
     Gfun κ = (1 / (4 * Real.pi)) * ∫ θ in (0:ℝ)..(2 * Real.pi), gammaK θ κ :=
   rfl
