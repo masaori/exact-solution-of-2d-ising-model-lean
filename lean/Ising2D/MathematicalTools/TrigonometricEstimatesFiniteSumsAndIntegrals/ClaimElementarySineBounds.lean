@@ -7,11 +7,14 @@
 **具体版**（人手証明と同じ抽象度）。必要十分版は置かない（主張に固有の内容は `t = θ/2` と置いて `θ ∈ [0,π]` に制限することだけで、
 効いている評価 `t - sin t ≥ 0`・`sin t - t + t³/6 ≥ 0` はそれぞれの主張の具体版にある）。
 
-- 一般の `t ∈ [0,π/2]` の評価は、人手どおり `argument_minus_sine_nonnegative`・`sine_cubic_lower_bound` の具体版
-  （`ClaimArgumentMinusSineNonnegative.lean`・`ClaimSineCubicLowerBound.lean`）を `t = θ/2` に当てて引く。
+- `elementary_sine_bounds` は、本文で証明せずに用いる原点付近の正弦評価
+  `imported_real_sin_near_zero` を `t = θ/2` に当てる。
+- `sine_half_angle_linear_bounds` は一般の `t ∈ [0,π/2]` の評価
+  `argument_minus_sine_nonnegative`・`sine_cubic_lower_bound` を用いる。
 - `π` の数値評価は `Real.pi_gt_d6` / `Real.pi_lt_d6`。
 -/
 import Mathlib.Analysis.Real.Pi.Bounds
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSineCubicLowerBound
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
@@ -62,14 +65,12 @@ theorem elementary_sine_bounds_cube {θ : ℝ} (h0 : 0 ≤ θ) (hπ : θ ≤ Rea
   -- `0 ≤ θ ≤ π` の各辺を `2 > 0` で割って `θ/2 ∈ [0, π/2]`
   have hh : (0:ℝ) ≤ θ / 2 := by linarith
   have hhπ : θ / 2 ≤ Real.pi / 2 := by linarith
+  have hsine : θ / 2 - (θ / 2) ^ 3 / 6 ≤ Real.sin (θ / 2) :=
+    (imported_real_sin_near_zero (θ / 2) ⟨hh, hhπ⟩).1
   calc θ / 2 - Real.sin (θ / 2)
-      = 1 / 6 * (θ / 2) ^ 3 - (Real.sin (θ / 2) - θ / 2 + (θ / 2) ^ 3 / 6) := by ring
-                                  -- ℝ の四則
-    _ ≤ 1 / 6 * (θ / 2) ^ 3 - 0 := sub_le_sub_left (sine_cubic_lower_bound hh hhπ) _
-                                  -- `sine_cubic_lower_bound` を `t = θ/2` に
-    _ = 1 / 6 * (θ / 2) ^ 3 := real_minus_zero_is_self _
-                                  -- `real_minus_zero_is_self`（`a → (1/6)(θ/2)³`）
-    _ = θ ^ 3 / 48 := by ring     -- ℝ の四則
+      ≤ θ / 2 - (θ / 2 - (θ / 2) ^ 3 / 6) := sub_le_sub_left hsine _
+    _ = (1 / 6) * (θ / 2) ^ 3 := by ring
+    _ = θ ^ 3 / 48 := by ring
 
 /-- **人手 `sine_half_angle_linear_bounds`**: `c_0 θ/2 ≤ sin(θ/2) ≤ θ/2`（`0 ≤ θ ≤ π`）。
 準備の `0 < π/2` と `(θ/2)² ≤ π²/4` の鎖、上からの評価の鎖、下からの評価の鎖を人手どおりに写す
