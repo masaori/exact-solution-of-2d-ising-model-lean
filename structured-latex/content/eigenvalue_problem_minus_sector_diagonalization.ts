@@ -14175,8 +14175,8 @@ V^{(-)}\,x\,\left(V^{(-)}\right)^{-1}
       ),
       paragraph([
         "である。",
-        ref("conjugation_is_ring_homomorphism"),
-        " の ",
+        ref("def_invertible_elements_of_R"),
+        " (ii) の ",
         math(String.raw`(AB)^{-1} = B^{-1}A^{-1}`),
         " より Step 1 の ",
         math(String.raw`V^{(-)} = \hat{V}'W`),
@@ -17116,6 +17116,7 @@ E_K \hat{Q}_\epsilon
     kind: "definition",
     title: { tex: String.raw`S_1^{(-)}\ \text{の定義}` },
     labels: ["def_S1_minus"],
+    lean: ["Ising2D.S1minusMat"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -19928,6 +19929,7 @@ V^{(-)}
     kind: "definition",
     title: { tex: String.raw`\hat\Lambda_\epsilon` },
     labels: ["def_hat_Lambda_epsilon"],
+    lean: ["Ising2D.HatFermiSetup.minusLambda", "Ising2D.HatFermiSetup.minusLambda_eq_explicit_sum"],
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),
@@ -19963,7 +19965,7 @@ V^{(-)}
     standing: "mainTheorem",
     title: { tex: String.raw`V^{(-)} \text{ の固有値}` },
     labels: ["eigenvalues_of_V_minus"],
-    lean: ["Ising2D.HatFermiSetup.eigenvalues_VMinus", "Ising2D.HatFermiSetup.minusLambda_eq_explicit_sum", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_prefactor", "Ising2D.HatFermiSetup.minusLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.HatFermiSetup.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.HatFermiSetup.colVec_eq_Qproj_mul_of_zero", "Ising2D.HatFermiSetup.exists_minusLambda_eq_of_eigenvalue", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_setup"],
+    lean: ["Ising2D.HatFermiSetup.eigenvalues_VMinus", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_prefactor", "Ising2D.HatFermiSetup.minusLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.HatFermiSetup.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.HatFermiSetup.colVec_eq_Qproj_mul_of_zero", "Ising2D.HatFermiSetup.exists_minusLambda_eq_of_eigenvalue", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_setup"],
     statement: [
       paragraph([
         math(String.raw`\epsilon \in \{0,1\}^{\hat{\mathcal{M}}}`),

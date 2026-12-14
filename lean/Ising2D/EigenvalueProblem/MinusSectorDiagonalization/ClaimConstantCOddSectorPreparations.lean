@@ -7,7 +7,7 @@ import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimConstantCEvenSector
 namespace Ising2D
 open Matrix
 
-/-- 本文の `S₁^{(-)} = i(K₁)_C H₁^{(-)}`。 -/
+/-- 本文 `def_S1_minus` の `S₁^{(-)} := i(K₁)_C H₁^{(-)}`。 -/
 noncomputable def S1minusMat (M : ℕ) (K1 : ℝ) : TensorPow M :=
   (Complex.I * (K1 : ℂ)) • H1minus M
 

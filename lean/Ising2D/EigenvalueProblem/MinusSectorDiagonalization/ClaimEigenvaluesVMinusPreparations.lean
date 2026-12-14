@@ -9,6 +9,7 @@ open Matrix
 namespace HatFermiSetup
 variable {M : ℕ} (F : HatFermiSetup M)
 
+/-- **人手定義 `def_hat_Lambda_epsilon`** の実数値。 -/
 noncomputable def minusLambda (K2 : ℝ) (T : Finset (HatIdx M)) : ℝ :=
   (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) *
     Real.exp (∑ j : Fin M,
@@ -22,7 +23,7 @@ private theorem minusLambda_eq_gval_for_prefactor (K2 : ℝ) (T : Finset (HatIdx
   exact (Fintype.sum_bijective hatIdxOfFin
     ⟨hatIdxOfFin_injective, hatIdxOfFin_surjective⟩ _ _ (fun _ => rfl))
 
-/-- 本文の `Λ̂_ε` を `μ=1,…,M_col` の添字で書いた式。 -/
+/-- **人手定義 `def_hat_Lambda_epsilon`** を `μ=1,…,M_col` の添字で書いた等式。 -/
 theorem minusLambda_eq_explicit_sum (K2 : ℝ) (T : Finset (HatIdx M)) :
     F.minusLambda K2 T = (2 * Real.sinh (2 * K2)) ^ ((M : ℝ) / 2) *
       Real.exp (∑ j : Fin M,

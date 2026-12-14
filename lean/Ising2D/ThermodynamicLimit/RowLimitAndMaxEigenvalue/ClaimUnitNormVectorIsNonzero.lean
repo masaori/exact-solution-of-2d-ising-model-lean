@@ -23,7 +23,6 @@
 -/
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.RealMatrixBilinearFormAndNorm
-import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealAbsoluteValueAndOfRealSum
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfRealZeroIsZero
 
 namespace Ising2D
@@ -40,8 +39,8 @@ theorem ne_zero_of_unit_norm {x : n → ℝ} (hx : vecNorm x = 1) : x ≠ 0 := b
     calc vecNorm (0 : n → ℝ)
         = Real.sqrt (∑ j, |(0 : n → ℝ) j| ^ 2) := by
           rw [vecNorm, vecNormSq_eq_sum]
-          simp only [square_of_real_absolute_value]                         -- `def_matrix_norm`（`K = ℝ`、`w → x`）。`square_of_real_absolute_value` は
-                                                                            -- Lean の `vecNormSq`（`Σ x_j^2`）と `def_matrix_norm`（`Σ|x_j|^2`）の書き方の差を埋める段
+          simp only [Pi.zero_apply]
+          rw [(real_abs_of_nonneg_and_of_neg _).1 (le_refl (0 : ℝ))]       -- `def_matrix_norm`（`K = ℝ`、`w → x`）。零ベクトルの成分だけを対応させる
       _ = Real.sqrt (∑ _j : n, |(0 : ℝ)| ^ 2) := rfl                         -- `x_j = 0` を各項へ
       _ = Real.sqrt (∑ _j : n, (0 : ℝ) ^ 2) := by
           rw [(real_abs_of_nonneg_and_of_neg _).1 (le_refl (0 : ℝ))]        -- `def_real_absolute_value` の `0 ≥ 0` の場合 `|0| = 0` を各項へ

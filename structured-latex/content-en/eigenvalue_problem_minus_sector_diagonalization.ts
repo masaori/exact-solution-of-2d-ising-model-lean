@@ -14304,8 +14304,8 @@ V^{(-)}\,x\,\left(V^{(-)}\right)^{-1}
         "By ",
         math(String.raw`(AB)^{-1} = B^{-1}A^{-1}`),
         " of ",
-        ref("conjugation_is_ring_homomorphism"),
-        ", ",
+        ref("def_invertible_elements_of_R"),
+        " (ii), ",
         math(String.raw`V^{(-)} = \hat{V}'W`),
         " of Step 1 gives ",
         math(String.raw`\left(V^{(-)}\right)^{-1} = W^{-1}\left(\hat{V}'\right)^{-1}`),
@@ -17272,6 +17272,7 @@ E_K \hat{Q}_\epsilon
     kind: "definition",
     title: { tex: String.raw`S_1^{(-)}\ \text{(definition)}` },
     labels: ["def_S1_minus"],
+    lean: ["Ising2D.S1minusMat"],
     statement: [
       paragraph([
         "With the notation of ",
@@ -20103,6 +20104,7 @@ V^{(-)}
     kind: "definition",
     title: { tex: String.raw`\hat\Lambda_\epsilon` },
     labels: ["def_hat_Lambda_epsilon"],
+    lean: ["Ising2D.HatFermiSetup.minusLambda", "Ising2D.HatFermiSetup.minusLambda_eq_explicit_sum"],
     statement: [
       paragraph([
         "For ",
@@ -20139,7 +20141,7 @@ V^{(-)}
     standing: "mainTheorem",
     title: { tex: String.raw`V^{(-)} \text{: eigenvalues}` },
     labels: ["eigenvalues_of_V_minus"],
-    lean: ["Ising2D.HatFermiSetup.eigenvalues_VMinus", "Ising2D.HatFermiSetup.minusLambda_eq_explicit_sum", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_prefactor", "Ising2D.HatFermiSetup.minusLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.HatFermiSetup.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.HatFermiSetup.colVec_eq_Qproj_mul_of_zero", "Ising2D.HatFermiSetup.exists_minusLambda_eq_of_eigenvalue", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_setup"],
+    lean: ["Ising2D.HatFermiSetup.eigenvalues_VMinus", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_prefactor", "Ising2D.HatFermiSetup.minusLambda_smul_Qproj_mulVec_of_eigenvalue", "Ising2D.HatFermiSetup.Qproj_mulVec_eq_zero_of_ne_eigenvalue", "Ising2D.HatFermiSetup.colVec_eq_Qproj_mul_of_zero", "Ising2D.HatFermiSetup.exists_minusLambda_eq_of_eigenvalue", "Ising2D.HatFermiSetup.eigenvalues_VMinus_of_setup"],
     statement: [
       paragraph([
         "Let ",
