@@ -56,7 +56,16 @@ theorem epsilon_real_is_symmetric (n : ℕ) :
 準備（`ε ∈ Mat^re`、`ε_ℝ = ϱ(ε)` なので `real_matrix_of_real_entry_matrix_preserves_product`（`A, B → ε`）・
 `real_matrix_of_real_entry_matrix_preserves_power`（`A → ε`）が当てはまる）は `epsilonReal` の定義と `epsilon_hasRealEntries` である。
 人手の `εε = I`（`epsilon_square_and_eigenvalues`）は Lean の `epsilon_sq`。 -/
-theorem epsilon_real_square_is_identity (n : ℕ) : epsilonReal n * epsilonReal n = 1 :=
+theorem epsilon_real_square_is_identity (n : ℕ) : epsilonReal n * epsilonReal n = 1 := by
+  have hεε : epsilon (n + 1) * epsilon (n + 1) = 1 := by
+    calc epsilon (n + 1) * epsilon (n + 1)
+        = ((1 : TensorPow (n + 1)) * epsilon (n + 1)) * epsilon (n + 1) := by
+            rw [identity_matrix_mul_tensorPow]
+      _ = (epsilon (n + 1) ^ 0 * epsilon (n + 1)) * epsilon (n + 1) := by rw [pow_zero]
+      _ = epsilon (n + 1) ^ 1 * epsilon (n + 1) := by rw [pow_succ]
+      _ = epsilon (n + 1) ^ 2 := by
+            simpa only [show (2 : ℕ) = 1 + 1 by omega, pow_succ]
+      _ = 1 := by simpa only [pow_two] using (epsilon_sq (M := n + 1))
   calc epsilonReal n * epsilonReal n
       = realMatrixOfRealEntries (epsilon (n + 1) * epsilon (n + 1))
           (matrix_mul_hasRealEntries_tensorPow _ _ (epsilon_hasRealEntries n) (epsilon_hasRealEntries n)) :=
@@ -65,7 +74,7 @@ theorem epsilon_real_square_is_identity (n : ℕ) : epsilonReal n * epsilonReal 
                                                                             -- `real_matrix_of_real_entry_matrix_preserves_product`（`A, B → ε`）を右辺から左辺へ
     _ = realMatrixOfRealEntries (1 : Matrix (Conf (n + 1)) (Conf (n + 1)) ℂ)
           (identity_matrix_tensorPow_hasRealEntries (card_conf_is_at_least_one (n + 1))) :=
-        realMatrixOfRealEntries_congr_tensorPow epsilon_sq _ _                        -- `epsilon_square_and_eigenvalues` の `εε = I_{Mat(d,ℂ)}`
+        realMatrixOfRealEntries_congr_tensorPow hεε _ _                        -- `epsilon_square_and_eigenvalues` の `εε = I_{Mat(d,ℂ)}`
     _ = realMatrixOfRealEntries (epsilon (n + 1) ^ 0)
           (matrix_pow_hasRealEntries_tensorPow _ (epsilon_hasRealEntries n) 0) :=
         realMatrixOfRealEntries_congr_tensorPow (pow_zero _).symm _ _                 -- `def_matrix_power` の `A^0 := I`（`K = ℂ`, `A → ε`）を右辺から左辺へ

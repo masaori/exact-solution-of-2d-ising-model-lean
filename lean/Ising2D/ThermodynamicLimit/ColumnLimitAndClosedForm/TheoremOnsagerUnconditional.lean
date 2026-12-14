@@ -531,9 +531,13 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
     show star (q k + star (q k)) = q k + star (q k)
     rw [complex_conjugate_of_add, star_star, add_comm]
   have hp' : star (Complex.I • (q - star q)) = Complex.I • (q - star q) := by
+    have hconjI : star Complex.I = -Complex.I := by
+      calc star Complex.I = star (⟨0, 1⟩ : ℂ) := rfl
+        _ = (⟨0, -1⟩ : ℂ) := complex_star_mk _ _
+        _ = -Complex.I := Complex.ext (by norm_num) (by norm_num)
     funext k
     show star (Complex.I * (q k - star (q k))) = Complex.I * (q k - star (q k))
-    rw [complex_conjugate_of_product_eq, complex_conjugate_of_difference_eq, star_star, conj_I_eq_neg_I]
+    rw [complex_conjugate_of_product_eq, complex_conjugate_of_difference_eq, star_star, hconjI]
     ring
   have hpIm : ∃ z, q + star q = F.Qproj Finset.univ *ᵥ z := by
     rw [hqbar, show q + zc • q = (1 + zc) • q by rw [add_smul, one_smul_confVec_from_matrix_for_half_integer_product]]
