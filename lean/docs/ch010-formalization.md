@@ -49,7 +49,7 @@
 | `Ising2D.instInvertibleTwoTensorPow` | `Mat(2^M,ℂ)` で `2` が可逆 | `def_epsilon_projectors`（`/2` の意味づけ） |
 | `Ising2D.epsProjPlus` / `epsProjPlus_eq_epsProj` | **`P^{(+)} = (I + ε)/2`**（一般形 `epsProj M η` の `η = 1`） | `def_epsilon_projectors` |
 | `Ising2D.epsilon_sq` | `ε² = I` | `epsilon_square_and_eigenvalues` |
-| `Ising2D.epsilon_square_and_eigenvalues_kronecker_form`（`PartitionFunction/ProjectionAndJordanWigner/ClaimEpsilonSquareAndEigenvaluesKroneckerForm.lean`） | `ε = σ^x ⊠ ⋯ ⊠ σ^x`（`P_r` の帰納法で得る表示） | `epsilon_square_and_eigenvalues` の証明で得た表示 |
+| `Ising2D.epsilon_square_and_eigenvalues_kronecker_form`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimEpsilonSquareKroneckerFormRestatement.lean`） | `ε = σ^x ⊠ ⋯ ⊠ σ^x`（正のサイト数での言い換え） | 本文は `global_spin_flip_kronecker_form` を直接引くため参照用 |
 | `Ising2D.epsProjPlus_sq` | `(P^{(+)})² = P^{(+)}` | `epsilon_projector_properties` (1) |
 | `Ising2D.epsProjPlus_mulVec_mem` / `epsProjPlus_mulVec_eq_self` / `epsilon_projector_properties_image` | `im P^{(+)} = 𝓕^{(+)}`（2 つの包含と集合の等式） | 同 (2) |
 | `Ising2D.V1plusHalf` / `V1plusHalfUnits` | `(V_1^{(+)})^{1/2} := exp((i/2)K_1H_1^{(+)})`（`PartitionFunction/ProjectionAndJordanWigner/DefinitionV1PlusSquareRoot.lean`） | `def_V1_plus_square_root` |
