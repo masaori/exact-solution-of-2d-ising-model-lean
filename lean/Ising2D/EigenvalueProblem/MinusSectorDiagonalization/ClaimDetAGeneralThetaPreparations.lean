@@ -8,16 +8,37 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesDifference
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimExpOfNegativeIRealAsCosMinusISin
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMinusOneTimesMinusOneIsOneInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 
 namespace Ising2D.DetAGeneralTheta
+
+/-- 本文 `det_A_general_theta` の前置きで用いる、非零な複素数の積の逆元。 -/
+private theorem inverse_of_complex_product (a b : ℂ) (ha : a ≠ 0) (hb : b ≠ 0) :
+    (a * b)⁻¹ = a⁻¹ * b⁻¹ := by
+  have hab : a * b ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero a b ha hb
+  have hright : (a * b) * (a⁻¹ * b⁻¹) = 1 := by
+    calc (a * b) * (a⁻¹ * b⁻¹)
+        = a * (b * (a⁻¹ * b⁻¹)) := complex_numbers_form_a_field_mul_assoc a b (a⁻¹ * b⁻¹)
+      _ = a * ((b * a⁻¹) * b⁻¹) := by rw [← complex_numbers_form_a_field_mul_assoc b a⁻¹ b⁻¹]
+      _ = a * ((a⁻¹ * b) * b⁻¹) := by rw [complex_numbers_form_a_field_mul_comm b a⁻¹]
+      _ = (a * (a⁻¹ * b)) * b⁻¹ := (complex_numbers_form_a_field_mul_assoc a (a⁻¹ * b) b⁻¹).symm
+      _ = ((a * a⁻¹) * b) * b⁻¹ := by rw [← complex_numbers_form_a_field_mul_assoc a a⁻¹ b]
+      _ = (a * a⁻¹) * (b * b⁻¹) := complex_numbers_form_a_field_mul_assoc (a * a⁻¹) b b⁻¹
+      _ = 1 * 1 := by rw [complex_mul_inv_cancel a ha, complex_mul_inv_cancel b hb]
+      _ = 1 := complex_numbers_form_a_field_one_mul 1
+  have hleft : (a⁻¹ * b⁻¹) * (a * b) = 1 :=
+    (complex_numbers_form_a_field_mul_comm _ _).trans hright
+  exact (multiplicative_group_of_cc_chain_inverse_unique (a * b) (a⁻¹ * b⁻¹) (a * b)⁻¹
+    ⟨hright, hleft⟩ ⟨complex_mul_inv_cancel _ hab, complex_inv_mul_cancel _ hab⟩).symm
 
 variable (P : IsingParam)
 
@@ -205,7 +226,10 @@ theorem complex_sub_sq_chain (x y : ℂ) :
         rw [← complex_numbers_form_a_field_add_mul (-1 : ℂ) (-1) (x * y)]
                           -- 9 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ
     _ = x * x + (((-1) + (-1) : ℝ) : ℂ) * (x * y) + ((-1) * (-1)) * (y * y) := by
-        rw [← real_inclusion_add, Complex.ofReal_neg, Complex.ofReal_one]
+        have hsum : ((-1 : ℂ) + (-1 : ℂ)) = (((-1) + (-1) : ℝ) : ℂ) := by
+          simpa only [Fin.sum_univ_two, Complex.ofReal_neg, Complex.ofReal_one] using
+            real_inclusion_of_finite_sum 2 (fun _ : Fin 2 => (-1 : ℝ))
+        rw [← hsum]
                           -- 10 行目: `real_inclusion_preserves_finite_sum` を `m = 2` で（2 項の場合の `real_inclusion_preserves_sum`。`-1_ℂ` は略記 `(-1)_ℂ`）
     _ = x * x + (((-1) + (-1) : ℝ) : ℂ) * (x * y) + (((-1) * (-1) : ℝ) : ℂ) * (y * y) := by
         rw [← real_inclusion_mul (-1) (-1), Complex.ofReal_neg, Complex.ofReal_one]
@@ -259,7 +283,7 @@ theorem complex_cos_add_I_mul_sin_chain (θ : ℝ) :
         rw [← complex_numbers_form_a_field_mul_assoc Complex.I (ep - em), complex_numbers_form_a_field_mul_comm Complex.I (ep - em), complex_numbers_form_a_field_mul_assoc (ep - em) Complex.I]
                           -- 3 行目: `complex_numbers_form_a_field` の積の結合律・可換律
     _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * (Complex.I * ((2 : ℂ)⁻¹ * Complex.I⁻¹)) := by
-        rw [mul_inv (2 : ℂ) Complex.I]
+        rw [inverse_of_complex_product 2 Complex.I h2 complex_I_ne_zero_by_im]
                           -- 4 行目: `complex_numbers_form_a_field` の乗法の逆元の一意性より `(2i)^{-1} = 2^{-1}i^{-1}`
     _ = (ep + em) * (2 : ℂ)⁻¹ + (ep - em) * ((2 : ℂ)⁻¹ * (Complex.I * Complex.I⁻¹)) := by
         rw [← complex_numbers_form_a_field_mul_assoc Complex.I (2 : ℂ)⁻¹, complex_numbers_form_a_field_mul_comm Complex.I (2 : ℂ)⁻¹, complex_numbers_form_a_field_mul_assoc (2 : ℂ)⁻¹ Complex.I]
@@ -284,7 +308,9 @@ theorem complex_cos_add_I_mul_sin_chain (θ : ℝ) :
     _ = ((1 + 1) * ep) * (2 : ℂ)⁻¹ := by rw [← complex_numbers_form_a_field_add_mul (1 : ℂ) 1 ep]
                           -- 14 行目: `complex_numbers_form_a_field` の分配律を右辺から左辺へ
     _ = ((((1 + 1 : ℝ)) : ℂ) * ep) * (2 : ℂ)⁻¹ := by
-        rw [← real_inclusion_add, Complex.ofReal_one]
+        simpa only [Fin.sum_univ_two, Complex.ofReal_one] using
+          congrArg (fun z : ℂ => (z * ep) * (2 : ℂ)⁻¹)
+            (real_inclusion_of_finite_sum 2 (fun _ : Fin 2 => (1 : ℝ)))
                           -- 15 行目: `real_inclusion_preserves_finite_sum` を `m = 2` で（`1_ℂ` は略記 `(1)_ℂ`）
     _ = ((2 : ℂ) * ep) * (2 : ℂ)⁻¹ := by
         rw [← real_two_eq_one_add_one, ← complex_two_eq_ofReal_two]
