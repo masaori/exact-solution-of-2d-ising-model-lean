@@ -99,7 +99,7 @@ theorem norm_sq_pos_of_component_ne_zero {z : Conf M → ℝ} {j0 : Conf M} (hj0
           (fun j => abs_sq_of_real_number_nonneg (z j)) j0                  -- `finite_sum_of_nonnegative_reals_is_at_least_each_term`（`a_j → |z_j|^2`, `k → j_0`）。各項が非負なのは上の `|z_j|^2 ≥ 0`
     _ = |z j0| * |z j0| := square_of_real_number_is_product |z j0|          -- `square_of_real_number_is_product`（`r → |z_{j_0}|`）
     _ > 0 := real_product_of_positives_is_positive _ _ (abs_pos_of_real_number_ne_zero hj0)
-        (abs_pos_of_real_number_ne_zero hj0)                                -- 上の `|z_{j_0}| > 0` と `real_product_of_positives_is_positive`（`a, b → |z_{j_0}|`）
+        (abs_pos_of_real_number_ne_zero hj0)                                -- `real_product_of_positives_is_positive`（`a, b → |z_{j_0}|`）
 
 /-- 人手【`(W_ℝ)^n` の半正定値性】の `‖z‖ ≥ 0` と `‖z‖ ≠ 0` から `‖z‖ > 0`。 -/
 theorem norm_pos_of_component_ne_zero {z : Conf M → ℝ} {j0 : Conf M} (hj0 : z j0 ≠ 0) :
@@ -282,7 +282,7 @@ theorem power_of_W_real_is_positive_semidefinite (n : ℕ) (z : Conf M → ℝ) 
         _ = vecNorm z ^ 2 * (realBilinearValue hd w P w) :=
             congrArg (vecNorm z ^ 2 * ·) (dotProduct_mulVec_eq_real_bilinear_value w w P).symm  -- `def_real_bilinear_value`
         _ > 0 :=
-            real_product_of_positives_is_positive _ _ hsq hwpos  -- 上の `‖z‖^2 > 0` と `w^⊤(W_ℝ)^nw > 0` で `real_product_of_positives_is_positive`（`a → ‖z‖^2, b → w^⊤(W_ℝ)^nw`）
+            real_product_of_positives_is_positive _ _ hsq hwpos  -- `real_product_of_positives_is_positive`（`a → ‖z‖^2, b → w^⊤(W_ℝ)^nw`）
     exact hpos.le
 
 /-- 人手【`(W_ℝ)^n` の成分の評価】: `2x_k((W_ℝ)^n)_klx_l ≤ x_l^2((W_ℝ)^n)_kk + x_k^2((W_ℝ)^n)_ll`

@@ -2331,6 +2331,12 @@ I_{\mathbb{R}}
         " より ",
         math(String.raw`W_{\mathbb{R}}`),
         " である。",
+        ref("product_of_real_entry_matrices_has_real_entries"),
+        " を ",
+        math(String.raw`C W^a`),
+        " と ",
+        math(String.raw`W^b(CW^a)`),
+        " に順に適用すると、両方の積の成分は実数である。",
       ]),
       paragraph([
         "【冪の対称性】",
@@ -2491,9 +2497,9 @@ x^\top\Bigl((W_{\mathbb{R}})^b\bigl(C_{\mathbb{R}}(W_{\mathbb{R}})^a\bigr)\Bigr)
 &=\sum_{i=1}^{d}\sum_{j=1}^{d}\sum_{l=1}^{d}\sum_{m=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{il}\,(C_{\mathbb{R}})_{lm}\,\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j
 &&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の結合律}\bigr)\\
 &=\sum_{l=1}^{d}\sum_{m=1}^{d}\sum_{i=1}^{d}\sum_{j=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{il}\,(C_{\mathbb{R}})_{lm}\,\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j
-&&\bigl(\because\ \mathbb{R}\ \text{の有限和の順序の交換}\bigr)\\
+&&\bigl(\because\ \blkref{finite_double_sum_of_real_numbers_interchange}\ \text{を二重和に適用}\bigr)\\
 &=\sum_{l=1}^{d}\sum_{m=1}^{d}\Bigl(\sum_{i=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{il}\Bigr)(C_{\mathbb{R}})_{lm}\Bigl(\sum_{j=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j\Bigr)
-&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の交換律・結合律}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の交換律・結合律、}\blkref{finite_sum_of_real_scalar_multiples}\ \text{を内側と外側の和へ適用}\bigr)\\
 &=\sum_{l=1}^{d}\sum_{m=1}^{d}\Bigl(\sum_{i=1}^{d}x_i\,\bigl((W_{\mathbb{R}})^b\bigr)_{li}\Bigr)(C_{\mathbb{R}})_{lm}\Bigl(\sum_{j=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j\Bigr)
 &&\bigl(\because\ \text{【冪の対称性】の}\ ((W_{\mathbb{R}})^b)_{il} = ((W_{\mathbb{R}})^b)_{li}\bigr)\\
 &=\sum_{l=1}^{d}\sum_{m=1}^{d}\Bigl(\sum_{i=1}^{d}\bigl((W_{\mathbb{R}})^b\bigr)_{li}\,x_i\Bigr)(C_{\mathbb{R}})_{lm}\Bigl(\sum_{j=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{mj}\,x_j\Bigr)
@@ -2687,7 +2693,7 @@ u^{(a+1)}_l
 &=\sum_{m=1}^{d}\sum_{n=1}^{d}(W_{\mathbb{R}})_{ln}\,\bigl((W_{\mathbb{R}})^a\bigr)_{nm}\,x_m
 &&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の結合律}\bigr)\\
 &=\sum_{n=1}^{d}\sum_{m=1}^{d}(W_{\mathbb{R}})_{ln}\,\bigl((W_{\mathbb{R}})^a\bigr)_{nm}\,x_m
-&&\bigl(\because\ \mathbb{R}\ \text{の有限和の順序の交換}\bigr)\\
+&&\bigl(\because\ \blkref{finite_double_sum_of_real_numbers_interchange}\ \text{を二重和に適用}\bigr)\\
 &=\sum_{n=1}^{d}(W_{\mathbb{R}})_{ln}\sum_{m=1}^{d}\bigl((W_{\mathbb{R}})^a\bigr)_{nm}\,x_m
 &&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の結合律}\bigr)\\
 &=\sum_{n=1}^{d}(W_{\mathbb{R}})_{ln}\,u^{(a)}_n
@@ -3093,7 +3099,17 @@ a+b+1 &= p+(p+1)+1
         " であり、",
       ]),
       displayMath(String.raw`(W^p)_{\mathbb{R}} = (W_{\mathbb{R}})^p`),
-      paragraph(["である。とくに"]),
+      paragraph([
+        "である。とくに ",
+        ref("product_of_real_entry_matrices_has_real_entries"),
+        " を ",
+        math(String.raw`W^0 W`),
+        " に適用できる（上の ",
+        math(String.raw`W^0`),
+        " と ",
+        math(String.raw`W`),
+        " は成分が実数）。",
+      ]),
       displayMath(String.raw`\begin{aligned}
 (W_{\mathbb{R}})^1
 &=(W^1)_{\mathbb{R}}
@@ -3237,7 +3253,7 @@ z^\top (W_{\mathbb{R}})^nz
 &=|z_{j_0}|\,|z_{j_0}|
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to |z_{j_0}|)\bigr)\\
 &>0
-&&\bigl(\because\ \text{上の}\ |z_{j_0}| > 0\ \text{と、}\mathbb{R}\ \text{の順序で正の数の積は正}\bigr)
+&&\bigl(\because\ \text{上の}\ |z_{j_0}| > 0\ \text{と、}\blkref{real_product_of_positives_is_positive}\bigr)
 \end{aligned}`),
       paragraph([
         "である。",
@@ -3355,7 +3371,7 @@ z^\top (W_{\mathbb{R}})^nz
 &=\|z\|^2\,\bigl(w^\top (W_{\mathbb{R}})^nw\bigr)
 &&\bigl(\because\ \blkref{def_real_bilinear_value}\bigr)\\
 &>0
-&&\bigl(\because\ \text{上の}\ \|z\|^2 > 0\ \text{と}\ w^\top (W_{\mathbb{R}})^nw > 0\ \text{で、}\mathbb{R}\ \text{の順序で正の数の積は正}\bigr)
+&&\bigl(\because\ \text{上の}\ \|z\|^2 > 0\ \text{と}\ w^\top (W_{\mathbb{R}})^nw > 0\ \text{で、}\blkref{real_product_of_positives_is_positive}\bigr)
 \end{aligned}`),
       paragraph([
         "である。いずれの場合も ",
@@ -3461,7 +3477,7 @@ z^\top (W_{\mathbb{R}})^nz
  - x_lx_k\sum_{i=1}^{d}\sum_{j=1}^{d}(e_k)_i((W_{\mathbb{R}})^n)_{ij}(e_l)_j\\
 &\qquad - x_kx_l\sum_{i=1}^{d}\sum_{j=1}^{d}(e_l)_i((W_{\mathbb{R}})^n)_{ij}(e_k)_j
  + (x_kx_k)\sum_{i=1}^{d}\sum_{j=1}^{d}(e_l)_i((W_{\mathbb{R}})^n)_{ij}(e_l)_j
-&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の交換律・結合律、}\blkref{finite_sum_of_real_scalar_multiples}\ \text{を内側と外側の和へ適用}\bigr)\\
+&&\bigl(\because\ \mathbb{R}\ \text{の分配律と乗法の交換律・結合律、}\blkref{finite_sum_of_real_scalar_multiples}\ \text{・}\blkref{finite_sum_of_real_differences}\ \text{・}\blkref{finite_sum_of_real_sums}\ \text{を内側と外側の和へ適用}\bigr)\\
 &=x_l^2\sum_{i=1}^{d}\sum_{j=1}^{d}(e_k)_i((W_{\mathbb{R}})^n)_{ij}(e_k)_j
  - x_lx_k\sum_{i=1}^{d}\sum_{j=1}^{d}(e_k)_i((W_{\mathbb{R}})^n)_{ij}(e_l)_j\\
 &\qquad - x_kx_l\sum_{i=1}^{d}\sum_{j=1}^{d}(e_l)_i((W_{\mathbb{R}})^n)_{ij}(e_k)_j
@@ -3643,9 +3659,9 @@ m_n
 &=2^{-1}\sum_{k=1}^{d}\sum_{l=1}^{d}2\,x_k\,((W_{\mathbb{R}})^n)_{kl}\,x_l
 &&\bigl(\because\ 2^{-1}\cdot 2 = 1\ \text{と}\ \blkref{finite_sum_of_real_scalar_multiples}\ (c \to 2^{-1})\ \text{を内側と外側の和へ適用}\bigr)\\
 &\leq 2^{-1}\sum_{k=1}^{d}\sum_{l=1}^{d}\bigl(x_l^2\,((W_{\mathbb{R}})^n)_{kk} + x_k^2\,((W_{\mathbb{R}})^n)_{ll}\bigr)
-&&\bigl(\because\ \text{【}(W_{\mathbb{R}})^n\text{ の成分の評価】を}\ k, l \in \{1,\dots,d\}\ \text{の組}\ (k,l)\ \text{ごとの項へ同時に適用し、項ごとの不等式の有限和と}\ 2^{-1} > 0\ \text{倍は順序を保つ}\bigr)\\
+&&\bigl(\because\ \text{【}(W_{\mathbb{R}})^n\text{ の成分の評価】を}\ k, l \in \{1,\dots,d\}\ \text{の組}\ (k,l)\ \text{ごとの項へ同時に適用し、}\blkref{finite_sum_of_real_numbers_is_monotone}\ \text{を内側と外側の和へ、さらに}\ 2^{-1} > 0\ \text{倍は順序を保つ}\bigr)\\
 &=2^{-1}\Bigl(\sum_{k=1}^{d}\sum_{l=1}^{d}x_l^2\,((W_{\mathbb{R}})^n)_{kk} + \sum_{k=1}^{d}\sum_{l=1}^{d}x_k^2\,((W_{\mathbb{R}})^n)_{ll}\Bigr)
-&&\bigl(\because\ \mathbb{R}\ \text{の有限和の加法の交換律・結合律}\bigr)\\
+&&\bigl(\because\ \blkref{finite_sum_of_real_sums}\ \text{を内側と外側の和へ適用}\bigr)\\
 &=2^{-1}\Bigl(\sum_{k=1}^{d}((W_{\mathbb{R}})^n)_{kk}\sum_{l=1}^{d}x_l^2 + \sum_{k=1}^{d}x_k^2\sum_{l=1}^{d}((W_{\mathbb{R}})^n)_{ll}\Bigr)
 &&\bigl(\because\ \mathbb{R}\ \text{の乗法の交換律と、}\blkref{finite_sum_of_real_scalar_multiples}\ \text{を内側の和へ適用}\bigr)\\
 &=2^{-1}\Bigl(\Bigl(\sum_{k=1}^{d}((W_{\mathbb{R}})^n)_{kk}\Bigr)\Bigl(\sum_{l=1}^{d}x_l^2\Bigr) + \Bigl(\sum_{k=1}^{d}x_k^2\Bigr)\Bigl(\sum_{l=1}^{d}((W_{\mathbb{R}})^n)_{ll}\Bigr)\Bigr)
