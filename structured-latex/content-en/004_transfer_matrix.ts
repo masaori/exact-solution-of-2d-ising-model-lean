@@ -209,7 +209,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
         "). Here ",
         math(String.raw`\left[\,b_1\ \cdots\ b_p\,\right] \in \mathrm{Mat}(n,p,\mathbb{C})`),
         " is the matrix formed from columns of ",
-        ref("mat_columnwise"),
+        ref("def_column_matrix"),
         " (the ",
         math(String.raw`j`),
         "-th entry of the ",
@@ -255,7 +255,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
 &= \sum_{j=1}^{p} \Bigl(\left[\,b_1\ \cdots\ b_p\,\right]\Bigr)_{ij}\,D_{jk}
 &&\bigl(\because\ \blkref{mat_mult}\ (m \to n,\ n \to p,\ p \to p,\ A \to \left[\,b_1\ \cdots\ b_p\,\right],\ B \to D)\ \text{, entries of the product}\bigr)\\
 &= \sum_{j=1}^{p} (b_j)_i\,D_{jk}
-&&\bigl(\because\ \blkref{mat_columnwise}\ \text{, the definition of the entries of the matrix formed from columns, applied to each term}\bigr)\\
+&&\bigl(\because\ \blkref{def_column_matrix}\ \text{, the definition of the entries of the matrix formed from columns, applied to each term}\bigr)\\
 &= (b_k)_i\,D_{kk}
 &&\bigl(\because\ \blkref{finite_sum_with_single_nonzero_term}\ (m \to p,\ n \to k,\ z_j \to (b_j)_i\,D_{jk})\ \text{and the terms with}\ j \neq k\ \text{above}\bigr)\\
 &= D_{kk}\,(b_k)_i
@@ -263,7 +263,7 @@ E_{I,J} := E_{i_1j_1}\boxtimes\cdots\boxtimes E_{i_Mj_M} \in \mathrm{Mat}(2^M,\m
 &= \bigl(D_{kk}\,b_k\bigr)_i
 &&\bigl(\because\ \blkref{def_matrix_scalar_multiple}\ (m \to n,\ n \to 1,\ a \to D_{kk},\ A \to b_k,\ (i, j) \to (i, 1))\ \text{from the right-hand side to the left-hand side}\bigr)\\
 &= \Bigl(\left[\,D_{11}\,b_1\ \cdots\ D_{pp}\,b_p\,\right]\Bigr)_{ik}
-&&\bigl(\because\ \blkref{mat_columnwise}\ \text{, the definition of the entries of the matrix formed from columns, from the right-hand side to the left-hand side}\bigr)
+&&\bigl(\because\ \blkref{def_column_matrix}\ \text{, the definition of the entries of the matrix formed from columns, from the right-hand side to the left-hand side}\bigr)
 \end{aligned}`),
       paragraph(["Hence all entries agree, and we obtain the claim."]),
     ],

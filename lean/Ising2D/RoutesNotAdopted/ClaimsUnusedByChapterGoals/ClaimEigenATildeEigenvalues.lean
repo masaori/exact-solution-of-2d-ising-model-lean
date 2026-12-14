@@ -5,6 +5,7 @@
 相異なることは最終定理の証明で使わないため、この経路に分離する。
 -/
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenATildeDiag
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimNonzeroKernelIffDetZeroTwoByTwo
 
 namespace Ising2D
 
