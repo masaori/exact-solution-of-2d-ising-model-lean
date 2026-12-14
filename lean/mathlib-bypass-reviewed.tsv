@@ -11,6 +11,8 @@ Real.sin_zero	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せ�
 Real.cos_zero	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む cos 0=1。
 Real.sin_pi	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む sin π=0。
 Real.cos_pi	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む cos π=-1。
+Real.continuous_cos	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む余弦の全実数上の連続性である。
+Real.continuous_sin	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む正弦の全実数上の連続性である。
 Matrix.add_apply	PREMISE	def_matrix_sum	本文が定める行列和の各成分の式であり、定理として証明する主張ではない。
 Matrix.mul_apply	PREMISE	mat_mult	本文が定める行列積の各成分の有限和の式である。
 Matrix.smul_apply	PREMISE	def_matrix_scalar_multiple	本文が定める行列のスカラー倍の各成分の式である。
@@ -18,6 +20,9 @@ Matrix.transpose_apply	PREMISE	def_matrix_transpose	本文が定める転置行�
 Matrix.one_apply	PREMISE	def_identity_matrix	本文が定める単位行列の対角成分と非対角成分の式である。
 Matrix.zero_apply	PREMISE	def_zero_matrix	本文が定める零行列の各成分が零となる式である。
 Matrix.diagonal_apply	PREMISE	def_diagonal_matrix	本文が定める対角行列の対角成分と非対角成分の式である。
+Matrix.sub_apply	PREMISE	def_matrix_difference	本文が定める行列の差 (A−B)ᵢⱼ=Aᵢⱼ−Bᵢⱼ の式である。
+Matrix.one_apply_eq	PREMISE	def_identity_matrix	本文が定める単位行列の対角成分が 1 である式である。
+Matrix.one_apply_ne	PREMISE	def_identity_matrix	本文が定める単位行列の非対角成分が 0 である式である。
 Complex.I_im	PREMISE	def_imaginary_unit	本文が定める虚数単位 i=(0,1) の虚部を取り出す式である。
 Complex.conj_re	PREMISE	def_complex_conjugate	本文が定める複素共役 (x,y)↦(x,-y) の実部を取り出す式である。
 Complex.conj_im	PREMISE	def_complex_conjugate	本文が定める複素共役 (x,y)↦(x,-y) の虚部を取り出す式である。
@@ -25,3 +30,5 @@ Complex.mul_re	PREMISE	definition_of_cc	本文が定める複素数の積 (a,b)(
 Complex.mul_im	PREMISE	definition_of_cc	本文が定める複素数の積 (a,b)(c,d)=(ac-bd,ad+bc) の虚部を取り出す式である。
 Real.cosh_eq	PREMISE	def_cosh_sinh	本文が定める cosh x=(exp x+exp(-x))/2 の式である。
 Real.sinh_eq	PREMISE	def_cosh_sinh	本文が定める sinh x=(exp x-exp(-x))/2 の式である。
+Real.exp_log	PREMISE	def_real_logarithm_positive	本文が正の実数上の対数を exp の逆写像として定める式 exp(log y)=y（y>0）である。
+Real.log_exp	PREMISE	def_real_logarithm_positive	本文が正の実数上の対数を exp の逆写像として定める式 log(exp x)=x である。
