@@ -8,7 +8,7 @@
 
 | 人手 | Lean |
 | --- | --- |
-| Step 0 `u, v ∈ ℝ_{≥0}` について `u ≤ v ⟺ u² ≤ v²` | `nonneg_real_le_iff_sq_le` |
+| Step 0 `u, v ∈ ℝ_{≥0}` について `u ≤ v ⟺ u² ≤ v²` | `nonneg_real_le_iff_sq_le` が `nonnegative_real_square_is_monotone` と `nonnegative_real_order_from_squares` を使う |
 | `def_matrix_norm` の `‖A‖² = Σ_i Σ_j |a_{ij}|²`（`(√t)² = t`） | `matrix_norm_sq_eq_sum_sq`・`matrix_norm_eq_sqrt_sum_sq` |
 | Step 2 (1) `‖A‖ ≥ 0`、`‖A‖ = 0 ⟺ A = O` | `matrix_norm_nonneg_and_eq_zero_iff` |
 | Step 3 (2) `‖cA‖ = |c| ‖A‖` | `matrix_norm_smul` |
@@ -22,8 +22,9 @@
   （`matrix_exp_series_converges` と同じ）。人手の `n ≥ 1` は証明に使わないので仮定に置かない。
 - ノルムは `def_matrix_norm` の行列のノルムで、Lean の Frobenius ノルム（局所インスタンス `Matrix.frobeniusNormedAddCommGroup`）。
   人手の収束 `A_N → A :⟺ ‖A_N − A‖ → 0` は、(4) の仮定にそのまま実数列の収束として書く。
-- 人手の Step 1（絶対値の非負性・乗法性・三角不等式・非退化性）は `abs_basic_properties` の演算律で、Lean では
-  `norm_nonneg`・`norm_mul`・`norm_add_le`・`norm_eq_zero` である。
+- 人手の Step 1（絶対値の乗法性・三角不等式・非退化性）は
+  `absolute_value_of_real_or_complex_basic_properties` を使う。複素数の `|−1|=1` は
+  `abs_basic_properties_ofReal` を使う。非負性はノルムの定義から得る。
 - 人手の Step 7 の `K^d` の数ベクトル `w` は Lean の `n → 𝕂` で、そのノルムは `‖WithLp.toLp 2 w‖`（`EuclideanSpace.norm_eq`）である。
   `K^d` の (4)（極限の一意性）は、具体版で使う箇所が無いので置かない。数ベクトルの極限の一意性を使う
   `V1_restriction_to_eigenspaces` の Step 6 は、本文どおり (1)〜(3) から直接鎖を組む。
@@ -32,6 +33,9 @@
 -/
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.DefinitionMatrixNorm
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimRealFiniteSequenceCauchySchwarz
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimAbsoluteValueOfRealOrComplexBasicProperties
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimNonnegativeRealSquareIsMonotone
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
@@ -41,22 +45,8 @@ open Filter Topology
 
 /-- 人手 `matrix_norm_triangle_inequality` の Step 0: `u, v ∈ ℝ_{≥0}` について `u ≤ v ⟺ u² ≤ v²`。 -/
 theorem nonneg_real_le_iff_sq_le {u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) : u ≤ v ↔ u ^ 2 ≤ v ^ 2 := by
-  constructor
-  · intro h
-    calc u ^ 2 = u * u := sq u                              -- 平方の定義
-      _ ≤ v * u := mul_le_mul_of_nonneg_right h hu          -- `u ≤ v`、`u ≥ 0`
-      _ ≤ v * v := mul_le_mul_of_nonneg_left h hv           -- `u ≤ v`、`v ≥ 0`
-      _ = v ^ 2 := (sq v).symm                              -- 平方の定義
-  · intro h
-    by_contra hlt
-    have hvu : v < u := lt_of_not_ge hlt
-    have hu0 : 0 < u := lt_of_le_of_lt hv hvu
-    have hlt2 : v ^ 2 < u ^ 2 :=
-      calc v ^ 2 = v * v := sq v                            -- 平方の定義
-        _ ≤ v * u := mul_le_mul_of_nonneg_left hvu.le hv    -- `u > v`、`v ≥ 0`
-        _ < u * u := mul_lt_mul_of_pos_right hvu hu0        -- `u > v`、`u > 0`
-        _ = u ^ 2 := (sq u).symm                            -- 平方の定義
-    exact absurd h (not_le.2 hlt2)                          -- 対偶
+  exact ⟨nonnegative_real_square_is_monotone hu hv,
+    nonnegative_real_order_from_squares hu hv⟩
 
 variable {𝕂 : Type*} [RCLike 𝕂] {n : Type*} [Fintype n]
 
@@ -92,7 +82,10 @@ theorem matrix_norm_nonneg_and_eq_zero_iff (A : Matrix n n 𝕂) : 0 ≤ ‖A‖
         rw [Finset.sum_eq_zero_iff_of_nonneg fun j _ => sq_nonneg _]
         simp only [Finset.mem_univ, true_implies]
     _ ↔ ∀ i j, A i j = 0 := by                              -- Step 1 の `|z| = 0 ⟺ z = 0`
-        simp only [pow_eq_zero_iff two_ne_zero, norm_eq_zero]
+        apply forall_congr' fun i => ?_
+        apply forall_congr' fun j => ?_
+        simpa only [pow_eq_zero_iff two_ne_zero] using
+          (absolute_value_of_real_or_complex_basic_properties (A i j) (0 : 𝕂)).2.2
     _ ↔ A = 0 := ⟨fun h => Matrix.ext h, fun h i j => by rw [h]; rfl⟩
 
 /-- 人手 Step 3 の (2): `‖cA‖ = |c| ‖A‖`。 -/
@@ -101,7 +94,9 @@ theorem matrix_norm_smul (c : 𝕂) (A : Matrix n n 𝕂) : ‖c • A‖ = ‖c
     calc ‖c • A‖ ^ 2
         = ∑ i, ∑ j, ‖c * A i j‖ ^ 2 := by rw [matrix_norm_sq_eq_sum_sq]; rfl
                                                            -- ノルムの定め方と `(cA)_{ij} = c a_{ij}`
-      _ = ∑ i, ∑ j, (‖c‖ * ‖A i j‖) ^ 2 := by simp only [norm_mul]   -- Step 1 の乗法性
+      _ = ∑ i, ∑ j, (‖c‖ * ‖A i j‖) ^ 2 := by
+          refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+          rw [(absolute_value_of_real_or_complex_basic_properties c (A i j)).1]
       _ = ∑ i, ∑ j, ‖c‖ ^ 2 * ‖A i j‖ ^ 2 := by simp only [mul_pow] -- 積の平方は平方の積
       _ = ‖c‖ ^ 2 * ∑ i, ∑ j, ‖A i j‖ ^ 2 := by                    -- 有限和についての分配律
           rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => (Finset.mul_sum _ _ _).symm
@@ -122,7 +117,7 @@ theorem matrix_norm_add_le (A B : Matrix n n 𝕂) : ‖A + B‖ ≤ ‖A‖ + �
       calc ‖A i j + B i j‖ ^ 2
           ≤ (‖A i j‖ + ‖B i j‖) ^ 2 :=
             (nonneg_real_le_iff_sq_le (norm_nonneg _) (add_nonneg (norm_nonneg _) (norm_nonneg _))).1
-              (norm_add_le _ _)                             -- Step 1 の三角不等式と Step 0
+              (absolute_value_of_real_or_complex_basic_properties (A i j) (B i j)).2.1
         _ = ‖A i j‖ ^ 2 + 2 * (‖A i j‖ * ‖B i j‖) + ‖B i j‖ ^ 2 := by ring  -- 分配律
   set S := ∑ i, ∑ j, ‖A i j‖ * ‖B i j‖
   have hsum : ‖A + B‖ ^ 2 ≤ ‖A‖ ^ 2 + 2 * S + ‖B‖ ^ 2 :=
@@ -164,13 +159,22 @@ theorem matrix_norm_add_le (A B : Matrix n n 𝕂) : ‖A + B‖ ≤ ‖A‖ + �
 theorem matrix_limit_unique (AN : ℕ → Matrix n n 𝕂) (A A' : Matrix n n 𝕂)
     (h : Tendsto (fun N => ‖AN N - A‖) atTop (𝓝 0)) (h' : Tendsto (fun N => ‖AN N - A'‖) atTop (𝓝 0)) :
     A = A' := by
+  have hneg_one : ‖(-1 : 𝕂)‖ = 1 := by
+    rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hI | hI
+    · rw [norm_neg, norm_one]
+    · let e : 𝕂 ≃+* ℂ := RCLike.complexRingEquiv hI
+      calc ‖(-1 : 𝕂)‖
+          = ‖e (-1 : 𝕂)‖ := (RCLike.norm_to_complex (-1 : 𝕂)).symm
+        _ = ‖((-1 : ℝ) : ℂ)‖ := by simp [e]
+        _ = |(-1 : ℝ)| := abs_basic_properties_ofReal (-1)
+        _ = 1 := by norm_num
   have hbound : ∀ N, ‖A - A'‖ ≤ ‖AN N - A‖ + ‖AN N - A'‖ := fun N =>
     calc ‖A - A'‖
         = ‖(A - AN N) + (AN N - A')‖ := by rw [sub_add_sub_cancel]
       _ ≤ ‖A - AN N‖ + ‖AN N - A'‖ := matrix_norm_add_le _ _   -- Step 5
       _ = ‖AN N - A‖ + ‖AN N - A'‖ := by                         -- Step 3（`c = −1`）と `|−1| = 1`
           rw [show A - AN N = (-1 : 𝕂) • (AN N - A) by rw [neg_one_smul, neg_sub], matrix_norm_smul,
-            norm_neg, norm_one, one_mul]
+            hneg_one, one_mul]
   have hsum : Tendsto (fun N => ‖AN N - A‖ + ‖AN N - A'‖) atTop (𝓝 0) := by
     simpa using h.add h'
   -- 非負の定数が `0` に収束する列で上から抑えられるなら、その定数は `0`
@@ -207,7 +211,9 @@ theorem vector_norm_nonneg_and_eq_zero_iff (w : n → 𝕂) :
         rw [Finset.sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg _]
         simp only [Finset.mem_univ, true_implies]
     _ ↔ ∀ i, w i = 0 := by                                  -- Step 1 の `|z| = 0 ⟺ z = 0`
-        simp only [pow_eq_zero_iff two_ne_zero, norm_eq_zero]
+        apply forall_congr' fun i => ?_
+        simpa only [pow_eq_zero_iff two_ne_zero] using
+          (absolute_value_of_real_or_complex_basic_properties (w i) (0 : 𝕂)).2.2
     _ ↔ w = 0 := ⟨fun h => funext h, fun h i => by rw [h]; rfl⟩
 
 /-- 人手 Step 7 の (2)（Step 3 の添字 `(i,j)` を `i` にしたもの）: `‖cw‖ = |c| ‖w‖`。 -/
@@ -217,7 +223,9 @@ theorem vector_norm_smul (c : 𝕂) (w : n → 𝕂) :
     calc ‖WithLp.toLp 2 (c • w)‖ ^ 2
         = ∑ i, ‖c * w i‖ ^ 2 := by rw [vector_norm_sq_eq_sum_sq]; rfl
                                                            -- ノルムの定め方と `(cw)_i = c w_i`
-      _ = ∑ i, (‖c‖ * ‖w i‖) ^ 2 := by simp only [norm_mul]       -- Step 1 の乗法性
+      _ = ∑ i, (‖c‖ * ‖w i‖) ^ 2 := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [(absolute_value_of_real_or_complex_basic_properties c (w i)).1]
       _ = ∑ i, ‖c‖ ^ 2 * ‖w i‖ ^ 2 := by simp only [mul_pow]      -- 積の平方は平方の積
       _ = ‖c‖ ^ 2 * ∑ i, ‖w i‖ ^ 2 := by rw [Finset.mul_sum]      -- 有限和についての分配律
       _ = ‖c‖ ^ 2 * ‖WithLp.toLp 2 w‖ ^ 2 := by rw [vector_norm_sq_eq_sum_sq]  -- ノルムの定め方
@@ -237,7 +245,7 @@ theorem vector_norm_add_le (v w : n → 𝕂) :
     calc ‖v i + w i‖ ^ 2
         ≤ (‖v i‖ + ‖w i‖) ^ 2 :=
           (nonneg_real_le_iff_sq_le (norm_nonneg _) (add_nonneg (norm_nonneg _) (norm_nonneg _))).1
-            (norm_add_le _ _)                               -- Step 1 の三角不等式と Step 0
+            (absolute_value_of_real_or_complex_basic_properties (v i) (w i)).2.1
       _ = ‖v i‖ ^ 2 + 2 * (‖v i‖ * ‖w i‖) + ‖w i‖ ^ 2 := by ring  -- 分配律
   set S := ∑ i, ‖v i‖ * ‖w i‖
   have hsum : ‖WithLp.toLp 2 (v + w)‖ ^ 2 ≤ ‖WithLp.toLp 2 v‖ ^ 2 + 2 * S + ‖WithLp.toLp 2 w‖ ^ 2 :=

@@ -20,10 +20,11 @@
   多重添字の和に当てられる（成分の鎖の 2 段目は `finite_sum_with_single_nonzero_term_fintype` で、番号付けの埋め合わせはそこにある）。
   人手の行と列の添字 `{1, …, m}`・`{1, …, n}` は任意の型 `α`・`β` で受ける（成分を読むだけで、行と列の添字の有限性は使わない。
   `TensorPow M` の `Conf M` にもそのまま当たる）。
-- `finite_sum_of_matrices_entrywise` は mathlib の `Matrix.sum_apply`（`ClaimKroneckerFamilyOfIndependentFamilyIsIndependent.lean` と同じ）、
+- `finite_sum_of_matrices_entrywise` は本文の帰納法による具体版を、有限添字の番号付けで適用し、
   `def_zero_matrix` の `O_{ik} = 0_ℂ` は `Matrix.zero_apply`（`matrix_zero_apply` と同じく定義そのもの）である。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
 import Mathlib.Data.Matrix.Basic
 
 namespace Ising2D
@@ -37,7 +38,7 @@ theorem finite_sum_of_matrices_with_single_nonzero_term_apply {κ α β : Type*}
   have hzero : ∀ a, a ≠ q → X a i k = 0 := fun a ha => by
     rw [hX a ha]; exact Matrix.zero_apply i k                                     -- `(X_a)_{ik} = O_{ik} = 0_ℂ`（`def_zero_matrix`）
   calc (∑ a, X a) i k
-      = ∑ a, X a i k := Matrix.sum_apply i k Finset.univ X                       -- `finite_sum_of_matrices_entrywise`
+      = ∑ a, X a i k := finite_sum_of_matrices_entrywise_fintype X i k
     _ = X q i k :=
         finite_sum_with_single_nonzero_term_fintype (fun a => X a i k) q hzero    -- `finite_sum_with_single_nonzero_term`（`m → r`、`z_a → (X_a)_{ik}`、`n → q`）
 

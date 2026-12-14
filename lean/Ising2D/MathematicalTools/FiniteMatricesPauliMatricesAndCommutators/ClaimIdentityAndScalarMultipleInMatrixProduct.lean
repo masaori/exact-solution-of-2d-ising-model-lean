@@ -25,6 +25,7 @@
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -48,7 +49,8 @@ theorem identity_matrix_mul_apply {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) (
         · rw [kroneckerDelta_self]                                                     -- `δ` の値
         · refine Finset.sum_congr rfl fun j hj => ?_
           rw [kroneckerDelta_of_ne (Finset.ne_of_mem_erase hj).symm]                   -- `δ` の値
-    _ = A i k + ∑ j ∈ Finset.univ.erase i, 0 * A j k := by rw [one_mul]               -- `1` は積の単位元
+    _ = A i k + ∑ j ∈ Finset.univ.erase i, 0 * A j k := by
+        rw [complex_numbers_form_a_field_one_mul]                                    -- `complex_numbers_form_a_field` の積の単位元
     _ = A i k + ∑ j ∈ Finset.univ.erase i, (0 : ℂ) := by simp only [complex_zero_times_is_zero]  -- `complex_zero_times_is_zero` を各項へ
     _ = A i k := by rw [Finset.sum_const_zero, add_zero]                               -- `0` は加法の単位元
 
@@ -70,7 +72,8 @@ theorem mul_identity_matrix_apply {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℂ) (
         · rw [kroneckerDelta_self]                                                     -- `δ` の値
         · refine Finset.sum_congr rfl fun j hj => ?_
           rw [kroneckerDelta_of_ne (Finset.ne_of_mem_erase hj)]                        -- `δ` の値
-    _ = A i k + ∑ j ∈ Finset.univ.erase k, A i j * 0 := by rw [mul_one]               -- `1` は積の単位元
+    _ = A i k + ∑ j ∈ Finset.univ.erase k, A i j * 0 := by
+        rw [complex_numbers_form_a_field_mul_one]                                    -- `complex_numbers_form_a_field` の積の単位元
     _ = A i k + ∑ j ∈ Finset.univ.erase k, (0 : ℂ) := by simp only [complex_times_zero_is_zero]  -- `complex_times_zero_is_zero` を各項へ
     _ = A i k := by rw [Finset.sum_const_zero, add_zero]                               -- `0` は加法の単位元
 
@@ -86,7 +89,8 @@ theorem smul_mul_matrix_apply {m n p : ℕ} (a : ℂ) (A : Matrix (Fin m) (Fin n
   calc ((a • A) * B) i k
       = ∑ j, (a • A) i j * B j k := matrix_mul_apply_sum _ _ _ _    -- `mat_mult`
     _ = ∑ j, (a * A i j) * B j k := by simp only [matrix_smul_apply] -- `def_matrix_scalar_multiple`
-    _ = ∑ j, a * (A i j * B j k) := by simp only [mul_assoc]        -- 積の結合律
+    _ = ∑ j, a * (A i j * B j k) := by
+        simp only [complex_numbers_form_a_field_mul_assoc]                          -- `complex_numbers_form_a_field` の積の結合律
     _ = a * ∑ j, A i j * B j k := (Finset.mul_sum _ _ _).symm       -- 分配律
     _ = a * (A * B) i k := by rw [matrix_mul_apply_sum]             -- `mat_mult`
     _ = (a • (A * B)) i k := (matrix_smul_apply _ _ _ _).symm       -- `def_matrix_scalar_multiple`
@@ -103,9 +107,12 @@ theorem mul_smul_matrix_apply {m n p : ℕ} (a : ℂ) (A : Matrix (Fin m) (Fin n
   calc (A * (a • B)) i k
       = ∑ j, A i j * (a • B) j k := matrix_mul_apply_sum _ _ _ _    -- `mat_mult`
     _ = ∑ j, A i j * (a * B j k) := by simp only [matrix_smul_apply] -- `def_matrix_scalar_multiple`
-    _ = ∑ j, (A i j * a) * B j k := by simp only [mul_assoc]        -- 積の結合律
-    _ = ∑ j, (a * A i j) * B j k := by simp only [mul_comm _ a]     -- 積の交換律
-    _ = ∑ j, a * (A i j * B j k) := by simp only [mul_assoc]        -- 積の結合律
+    _ = ∑ j, (A i j * a) * B j k := by
+        simp only [← complex_numbers_form_a_field_mul_assoc]                       -- `complex_numbers_form_a_field` の積の結合律
+    _ = ∑ j, (a * A i j) * B j k := by
+        simp only [complex_numbers_form_a_field_mul_comm _ a]                        -- `complex_numbers_form_a_field` の積の交換律
+    _ = ∑ j, a * (A i j * B j k) := by
+        simp only [complex_numbers_form_a_field_mul_assoc]                          -- `complex_numbers_form_a_field` の積の結合律
     _ = a * ∑ j, A i j * B j k := (Finset.mul_sum _ _ _).symm       -- 分配律
     _ = a * (A * B) i k := by rw [matrix_mul_apply_sum]             -- `mat_mult`
     _ = (a • (A * B)) i k := (matrix_smul_apply _ _ _ _).symm       -- `def_matrix_scalar_multiple`

@@ -11,7 +11,8 @@
 * 行列の有限和 `def_finite_sum_of_matrices` と複素数の有限和 `def_finite_sum_of_complex_numbers` の 2 つの式は、
   `Fin` の上の `Finset.sum` の `Fin.sum_univ_one`（`Σ_{j=1}^{1} := 1 項目`）と `Fin.sum_univ_castSucc`（`Σ_{j=1}^{r+1} := (Σ_{j=1}^{r}) + (r+1) 項目`）
   で引く（`numberedMatrix_finite_sum` と同じ読み方）。`def_matrix_sum` は `Matrix.add_apply` で成分の定義を開く。
-* 人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は任意の有限添字型を許す（成分が無い場合も主張はそのまま成り立つ）。
+* 人手の `m, n ∈ ℤ_{≥1}` に対し、Lean は任意の行・列添字型を許す（成分が無い場合も主張はそのまま成り立つ）。
+  有限和の添字は `Fintype.equivFin` で番号付けし、同じ帰納法を適用する。
 
 必要十分版は置かない。有限和と和の定義を開いて帰納法を回すだけで、取り除ける構造が無い。
 -/
@@ -23,8 +24,7 @@ namespace Ising2D
 open Matrix
 
 /-- **`finite_sum_of_matrices_entrywise`**: `(Σ_{j=1}^{r+1} X_j)_{ik} = Σ_{j=1}^{r+1} (X_j)_{ik}`（人手の `r` は Lean の `r + 1`）。 -/
-theorem finite_sum_of_matrices_entrywise {m n : Type*} [Fintype m] [Fintype n]
-    [DecidableEq m] [DecidableEq n] :
+theorem finite_sum_of_matrices_entrywise {m n : Type*} :
     ∀ (r : ℕ) (X : Fin (r + 1) → Matrix m n ℂ) (i : m) (k : n),
       (∑ j, X j) i k = ∑ j, X j i k
   | 0, X, i, k =>
@@ -43,5 +43,27 @@ theorem finite_sum_of_matrices_entrywise {m n : Type*} [Fintype m] [Fintype n]
                                                               -- 帰納法の仮定
       _ = ∑ j, X j i k := (Fin.sum_univ_castSucc (fun j => X j i k)).symm
                                                               -- `def_finite_sum_of_complex_numbers`
+
+/-- 有限添字型を番号付けし、上の帰納法による成分公式を適用する。 -/
+theorem finite_sum_of_matrices_entrywise_fintype {κ m n : Type*}
+    [Fintype κ]
+    (X : κ → Matrix m n ℂ) (i : m) (k : n) :
+    (∑ j, X j) i k = ∑ j, X j i k := by
+  classical
+  cases isEmpty_or_nonempty κ with
+  | inl => simp
+  | inr _ =>
+    obtain ⟨r, hr⟩ : ∃ r, Fintype.card κ = r + 1 :=
+      Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt Fintype.card_pos)
+    let e : κ ≃ Fin (r + 1) := (Fintype.equivFin κ).trans (Equiv.cast (congrArg Fin hr))
+    calc
+      (∑ j, X j) i k = (∑ j : Fin (r + 1), X (e.symm j)) i k := by
+        exact congrArg (fun A : Matrix m n ℂ => A i k)
+          ((Fintype.sum_equiv e.symm
+            (fun j : Fin (r + 1) => X (e.symm j)) X (fun j => rfl)).symm)
+      _ = ∑ j : Fin (r + 1), X (e.symm j) i k :=
+        finite_sum_of_matrices_entrywise r (fun j => X (e.symm j)) i k
+      _ = ∑ j, X j i k := Fintype.sum_equiv e.symm
+        (fun j : Fin (r + 1) => X (e.symm j) i k) (fun j : κ => X j i k) (fun j => rfl)
 
 end Ising2D
