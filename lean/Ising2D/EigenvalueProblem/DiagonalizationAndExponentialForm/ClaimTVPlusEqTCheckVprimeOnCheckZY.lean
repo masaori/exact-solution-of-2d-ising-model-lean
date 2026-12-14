@@ -40,6 +40,7 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimTActionsOnCheck
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesWithSingleNonzeroTerm
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfRealArgument
 
 namespace Ising2D
 
@@ -202,8 +203,8 @@ theorem TVPlus_eq_TCheckVprime_on_checkZY (P : IsingParam) (hM : M ≠ 0) (j : F
     (fun k => by
       obtain ⟨hd, hp⟩ := TCheckVprime_checkPsi_pair P hM k
       constructor
-      · simpa [gammaTildeC, Complex.ofReal_exp] using hd
-      · simpa [gammaTildeC, Complex.ofReal_exp, Complex.ofReal_neg] using hp) j
+      · simpa only [gammaTildeC, complex_exp_of_real_argument] using hd
+      · simpa only [gammaTildeC, ← Complex.ofReal_neg, complex_exp_of_real_argument] using hp) j
   constructor
   · calc
       TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos)
