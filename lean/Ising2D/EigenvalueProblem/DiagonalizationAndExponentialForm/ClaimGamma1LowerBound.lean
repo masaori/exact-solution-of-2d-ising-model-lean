@@ -39,6 +39,7 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimDualityC2StarEqS2StarC2
 import Mathlib.Analysis.SpecialFunctions.Arcosh
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimArccoshProperties
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealDifference
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAtLeastOne
@@ -96,7 +97,7 @@ theorem IsingParam.s2star_pos (P : IsingParam) : 0 < P.const.s2star :=
 `γ_1(θ) ≥ cosh(2K_1 - 2K_2^*)`。人手の準備（`s_1s_2^* > 0` の 2 行と、`cos θ ≤ 1` からの 2 つの含意）と、
 `γ_1(θ)` から `cosh(2K_1 − 2K_2^*)` までの 5 行の鎖に 1 対 1 に対応する。
 人手の鎖の最後の行 `cosh(2K_1 − 2K_2^*) ≥ 1` は `one_le_gamma1R` が持つ。
-全実数上の `cos θ ≤ 1` は、人手の主張が前提とする性質で、mathlib の `Real.cos_le_one` で受け取る。 -/
+全実数上の `cos θ ≤ 1` は、本文で証明を省いた上界の具体版 `imported_real_cos_le_one` から得る。 -/
 theorem gamma1R_ge_cosh_sub (P : IsingParam) (θ : ℝ) :
     Real.cosh (2 * P.K1 - 2 * P.K2star) ≤ gamma1R P.const θ := by
   -- 準備: `s_1s_2^* > 0`
@@ -107,8 +108,8 @@ theorem gamma1R_ge_cosh_sub (P : IsingParam) (θ : ℝ) :
       _ = 0 := zero_mul P.const.s2star
           -- ℝ では `0` との積は `0`
   -- 準備: `cos θ ≤ 1 ⟹ s_1s_2^* cos θ ≤ s_1s_2^*·1 ⟹ −s_1s_2^*·1 ≤ −s_1s_2^* cos θ`
-  have hcos : Real.cos θ ≤ 1 := Real.cos_le_one θ
-    -- 主張の前提（全実数上の `cos` の性質）
+  have hcos : Real.cos θ ≤ 1 := imported_real_cos_le_one θ
+    -- `real_cos_sin_and_pi_used_without_proof` の余弦の上界
   have h1 : P.const.s1 * P.const.s2star * Real.cos θ ≤ P.const.s1 * P.const.s2star * 1 :=
     mul_le_mul_of_nonneg_left hcos (le_of_lt hs)
     -- 両辺に `s_1s_2^* > 0` を掛ける
