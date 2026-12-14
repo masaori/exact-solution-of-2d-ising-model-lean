@@ -547,6 +547,7 @@ y
     kind: "definition",
     title: { text: "二項係数" },
     labels: ["def_binomial_coefficient"],
+    lean: ["Ising2D.ad_binomial_choose_eq_factorial_div", "Ising2D.ad_binomial_choose_eq_zero_of_lt"],
     statement: [
       paragraph([
         math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
@@ -577,6 +578,7 @@ y
     kind: "claim",
     title: { text: "二項係数の Pascal の法則" },
     labels: ["binomial_coefficient_pascal_rule"],
+    lean: ["Ising2D.ad_binomial_pascal", "Ising2D.ad_binomial_pascal_zero"],
     statement: [
       paragraph([
         ref("def_binomial_coefficient"),
@@ -682,7 +684,7 @@ y
     },
     title: { text: "ad 展開の二項定理的公式（Brian Hall exercise 14）" },
     labels: ["ad_binomial"],
-    lean: ["Ising2D.adPow_eq_sum_choose", "Ising2D.ad_binomial_pascal", "Ising2D.ad_binomial_pascal_zero", "Ising2D.nestedComm_eq_adPow"],
+    lean: ["Ising2D.adPow_eq_sum_choose", "Ising2D.nestedComm_eq_adPow"],
     statement: [
       paragraph(["行列の積は ", ref("mat_mult"), " の成分計算による。"]),
       paragraph([

@@ -16,24 +16,57 @@
 `real_scalar_exp_product`、`real_exp_positive` は具体版 `real_exp_positive` で引く。
 人手の Step 1 は、`E_N(a) → E(a)` と `E_N(a) → exp(a)` を 1 行 1 列の行列 `[·]_ℝ` の `def_matrix_norm` の収束に読み替え、
 `‖[u]_ℝ − [v]_ℝ‖ = |u − v|` を経て `matrix_norm_triangle_inequality` (4)（極限の一意性）で `E(a) = exp(a)` を出す。
-`‖[u]_ℝ − [v]_ℝ‖ = |u − v|` によりその収束は ℝ の列の収束そのものなので、Lean は ℝ の列の極限の一意性（mathlib の
-`tendsto_nhds_unique`。`matrix_norm_triangle_inequality` は演算律の章の主張で、Lean の具体版は無い）で受ける。
+`‖[u]_ℝ − [v]_ℝ‖ = |u − v|` を平方根の一意性から示し、行列の極限の一意性を適用する。
 -/
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpSeriesConverges
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpIsLimitOfPartialSums
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
 
 namespace Ising2D
 
 open Filter Topology
 
+attribute [local instance] Matrix.frobeniusNormedAddCommGroup
+
+private def expOneByOneReal (u : ℝ) : Matrix (Fin 1) (Fin 1) ℝ := Matrix.of fun _ _ => u
+
+private theorem expOneByOneReal_sub (u v : ℝ) :
+    expOneByOneReal u - expOneByOneReal v = expOneByOneReal (u - v) := by
+  ext i j
+  rfl
+
+private theorem expOneByOneReal_norm (u : ℝ) : ‖expOneByOneReal u‖ = |u| := by
+  have hroot : Real.sqrt (|u| ^ 2) = |u| := by
+    obtain ⟨y, hy, huniq⟩ := sqrt_nonnegative_existence_uniqueness (|u| ^ 2) (sq_nonneg _)
+    have hsqrt : 0 ≤ Real.sqrt (|u| ^ 2) ∧ (Real.sqrt (|u| ^ 2)) ^ 2 = |u| ^ 2 :=
+      ⟨Real.sqrt_nonneg _, Real.sq_sqrt (sq_nonneg _)⟩
+    have habs : 0 ≤ |u| ∧ |u| ^ 2 = |u| ^ 2 := ⟨abs_nonneg _, rfl⟩
+    exact (huniq _ hsqrt).trans (huniq _ habs).symm
+  calc
+    ‖expOneByOneReal u‖
+        = Real.sqrt (∑ i, ∑ j, ‖expOneByOneReal u i j‖ ^ 2) :=
+            matrix_norm_eq_sqrt_sum_sq _
+    _ = Real.sqrt (|u| ^ 2) := by simp [expOneByOneReal, Real.norm_eq_abs]
+    _ = |u| := hroot
+
 /-- **`real_exp_strictly_increasing`** Step 1: `a > 0` なら `exp(a) > 1`。 -/
 theorem real_exp_gt_one_of_pos (a : ℝ) (ha : 0 < a) : Real.exp a > 1 := by
-  -- `E_N(a) → E(a)`（`real_exp_series_converges` (1)）と `E_N(a) → exp(a)`（`scalar_exp_is_limit_of_partial_sums` を
-  -- `K = ℝ`、`x = a` で）と極限の一意性（`matrix_norm_triangle_inequality` (4)）から `E(a) = exp(a)`
+  have hconv (b : ℝ) (hb : Tendsto (realExpPartialSum a) atTop (𝓝 b)) :
+      Tendsto (fun N => ‖expOneByOneReal (realExpPartialSum a N) - expOneByOneReal b‖)
+        atTop (𝓝 0) := by
+    have hb' := tendsto_iff_norm_sub_tendsto_zero.mp hb
+    convert hb' using 1
+    funext N
+    rw [expOneByOneReal_sub, expOneByOneReal_norm, Real.norm_eq_abs]
+  have hmat := matrix_limit_unique (fun N => expOneByOneReal (realExpPartialSum a N))
+    (expOneByOneReal (realExpSeriesSum a)) (expOneByOneReal (Real.exp a))
+    (hconv _ (real_exp_series_converges ha.le).1.2.2)
+    (hconv _ (real_exp_partial_sum_tendsto a))
   have hE : realExpSeriesSum a = Real.exp a :=
-    tendsto_nhds_unique (real_exp_series_converges ha.le).1.2.2 (real_exp_partial_sum_tendsto a)
+    congrArg (fun M : Matrix (Fin 1) (Fin 1) ℝ => M 0 0) hmat
   calc Real.exp a
       = realExpSeriesSum a := hE.symm                 -- 上の `E(a) = exp(a)`
     _ ≥ realExpPartialSum a 1 := (real_exp_series_converges ha.le).2.1 1

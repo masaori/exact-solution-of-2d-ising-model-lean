@@ -560,6 +560,7 @@ y
     kind: "definition",
     title: { text: "Binomial coefficients" },
     labels: ["def_binomial_coefficient"],
+    lean: ["Ising2D.ad_binomial_choose_eq_factorial_div", "Ising2D.ad_binomial_choose_eq_zero_of_lt"],
     statement: [
       paragraph([
         "For ",
@@ -591,6 +592,7 @@ y
     kind: "claim",
     title: { text: "Pascal's rule for binomial coefficients" },
     labels: ["binomial_coefficient_pascal_rule"],
+    lean: ["Ising2D.ad_binomial_pascal", "Ising2D.ad_binomial_pascal_zero"],
     statement: [
       paragraph([
         "For the binomial coefficients of ",
@@ -701,7 +703,7 @@ y
     },
     title: { text: "Binomial-theorem-type formula for the ad expansion (Brian Hall, Exercise 14)" },
     labels: ["ad_binomial"],
-    lean: ["Ising2D.adPow_eq_sum_choose", "Ising2D.ad_binomial_pascal", "Ising2D.ad_binomial_pascal_zero", "Ising2D.nestedComm_eq_adPow"],
+    lean: ["Ising2D.adPow_eq_sum_choose", "Ising2D.nestedComm_eq_adPow"],
     statement: [
       paragraph(["The product of matrices is given by the entrywise computation of ", ref("mat_mult"), "."]),
       paragraph([

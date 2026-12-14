@@ -2856,6 +2856,40 @@ S_N([0]_K)
         math(String.raw`\exp\!\left(\frac{x}{2}\right) \in \mathbb{R}`),
         ".",
       ]),
+      paragraph([
+        "As a preparatory calculation, let ",
+        math(String.raw`r \in \mathbb{R}`),
+        ". If ",
+        math(String.raw`r \ge 0`),
+        ", then",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+0
+&\le r\,r
+&&\bigl(\because\ 0 \le r\ \text{and multiplication preserves the real order}\bigr)\\
+&= r^2
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to r)\bigr)
+\end{aligned}`),
+      paragraph(["If ", math(String.raw`r < 0`), ", then ", math(String.raw`r \le 0`), " by the total order on the reals, and"]),
+      displayMath(String.raw`\begin{aligned}
+0
+&= r+(-r)
+&&\bigl(\because\ \text{additive inverse}\bigr)\\
+&\le 0+(-r)
+&&\bigl(\because\ r \le 0\ \text{and addition preserves the order}\bigr)\\
+&= -r
+&&\bigl(\because\ 0\ \text{is the additive identity}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+0
+&\le (-r)(-r)
+&&\bigl(\because\ 0 \le -r\ \text{and multiplication preserves the real order}\bigr)\\
+&= r\,r
+&&\bigl(\because\ \blkref{real_negation_times_negation_is_product}\ (a,b \to r)\bigr)\\
+&= r^2
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to r)\bigr)
+\end{aligned}`),
+      paragraph(["Thus ", math(String.raw`r^2 \ge 0`), " in either case."]),
       displayMath(
         String.raw`\begin{aligned}
 \exp(x)
@@ -2866,7 +2900,7 @@ S_N([0]_K)
 &= \left(\exp\!\left(\frac{x}{2}\right)\right)^2
    \quad (\because \text{definition of powers}) \\
 &\ge 0
-   \quad (\because \text{the square of a real number is nonnegative})
+   \quad (\because \text{the calculation above with } r = \exp(x/2) \text{ applied})
 \end{aligned}`,
       ),
       paragraph([

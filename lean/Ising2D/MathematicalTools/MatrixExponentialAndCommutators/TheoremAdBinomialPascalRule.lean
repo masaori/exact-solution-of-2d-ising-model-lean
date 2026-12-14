@@ -65,7 +65,7 @@ theorem ad_binomial_choose_self_eq_one (m : ℕ) : m.choose m = 1 := by
         rw [Nat.sub_self, nat_factorial_zero_and_succ.1]; norm_num  -- `0! = 1`（`def_factorial`）
     _ = ((1 : ℕ) : ℚ) := by rw [mul_one, div_self hm, Nat.cast_one]
 
-/-- **`ad_binomial`** の Step 1（Pascal の法則）: `m, k ∈ ℤ_{≥0}` について `C(m,k) + C(m,k+1) = C(m+1,k+1)`
+/-- **`binomial_coefficient_pascal_rule`** の Step 1（Pascal の法則）: `m, k ∈ ℤ_{≥0}` について `C(m,k) + C(m,k+1) = C(m+1,k+1)`
 （人手の `k` を `k+1` と書いた。人手の `1 ≤ k ≤ m` の場合は `k < m`、`k = m+1` の場合は `k = m`、`k > m+1` の場合は `k > m`）。 -/
 theorem ad_binomial_pascal (m k : ℕ) : m.choose k + m.choose (k + 1) = (m + 1).choose (k + 1) := by
   rcases lt_trichotomy k m with hkm | rfl | hkm
@@ -115,7 +115,7 @@ theorem ad_binomial_pascal (m k : ℕ) : m.choose k + m.choose (k + 1) = (m + 1)
     rw [ad_binomial_choose_eq_zero_of_lt hkm, ad_binomial_choose_eq_zero_of_lt (Nat.lt_succ_of_lt hkm),
       ad_binomial_choose_eq_zero_of_lt (Nat.succ_lt_succ hkm)]
 
-/-- **`ad_binomial`** の Step 1（Pascal の法則）の `k = 0` の場合: `C(m,0) = 1 = C(m+1,0)`。 -/
+/-- **`binomial_coefficient_pascal_rule`** の Step 1（Pascal の法則）の `k = 0` の場合: `C(m,0) = 1 = C(m+1,0)`。 -/
 theorem ad_binomial_pascal_zero (m : ℕ) : m.choose 0 = (m + 1).choose 0 := by
   calc m.choose 0
       = 1 := ad_binomial_choose_zero_eq_one m                  -- 二項係数の定義と `0! = 1`

@@ -2818,6 +2818,40 @@ S_N([0]_K)
         math(String.raw`\exp\!\left(\frac{x}{2}\right) \in \mathbb{R}`),
         " である。",
       ]),
+      paragraph([
+        "補助計算として、",
+        math(String.raw`r \in \mathbb{R}`),
+        " の平方が非負であることを示す。",
+        math(String.raw`r \ge 0`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+0
+&\le r\,r
+&&\bigl(\because\ 0 \le r\ \text{と実数の乗法の順序保存}\bigr)\\
+&= r^2
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to r)\bigr)
+\end{aligned}`),
+      paragraph([math(String.raw`r < 0`), " なら、実数の全順序より ", math(String.raw`r \le 0`), " であり、"]),
+      displayMath(String.raw`\begin{aligned}
+0
+&= r+(-r)
+&&\bigl(\because\ \text{加法の逆元}\bigr)\\
+&\le 0+(-r)
+&&\bigl(\because\ r \le 0\ \text{と加法の順序保存}\bigr)\\
+&= -r
+&&\bigl(\because\ 0\ \text{は加法の単位元}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+0
+&\le (-r)(-r)
+&&\bigl(\because\ 0 \le -r\ \text{と実数の乗法の順序保存}\bigr)\\
+&= r\,r
+&&\bigl(\because\ \blkref{real_negation_times_negation_is_product}\ (a,b \to r)\bigr)\\
+&= r^2
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to r)\bigr)
+\end{aligned}`),
+      paragraph(["どちらの場合も ", math(String.raw`r^2 \ge 0`), " である。" ]),
       displayMath(
         String.raw`\begin{aligned}
 \exp(x)
@@ -2828,7 +2862,7 @@ S_N([0]_K)
 &= \left(\exp\!\left(\frac{x}{2}\right)\right)^2
    \quad (\because \text{冪の定義}) \\
 &\ge 0
-   \quad (\because \text{実数の平方は非負})
+   \quad (\because \text{上の補助計算を } r = \exp(x/2) \text{ に適用})
 \end{aligned}`,
       ),
       paragraph([

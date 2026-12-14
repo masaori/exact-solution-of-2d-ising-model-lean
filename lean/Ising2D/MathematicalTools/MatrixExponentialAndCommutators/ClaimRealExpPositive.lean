@@ -62,7 +62,7 @@ theorem real_exp_nonneg (x : ℝ) : Real.exp x ≥ 0 :=
     _ = (Real.exp (x / 2)) ^ 2 := (sq _).symm
                                         -- 冪の定義
     _ ≥ 0 := real_square_is_nonnegative _
-                                        -- `real_square_is_nonnegative`（`r → exp(x/2)`）
+                                        -- 実数の平方は非負（本文の補助計算）
 
 /-- **人手 `real_exp_positive`**: `x ∈ ℝ` について `exp(x) > 0`。Step 2 の `exp(x) ≥ 0` と Step 1 の `exp(x) ≠ 0` から。 -/
 theorem real_exp_positive (x : ℝ) : Real.exp x > 0 :=

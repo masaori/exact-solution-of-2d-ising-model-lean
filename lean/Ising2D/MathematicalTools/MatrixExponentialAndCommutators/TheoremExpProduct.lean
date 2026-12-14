@@ -22,15 +22,16 @@
   `matrix_exp_series_converges` の具体版の部分和 `matrixExpPartialSum`（`A`・`B`・`A+B`）である。
 - 添字集合 `D_N`・`Q_N` は `expProductTriangle`・`expProductSquare`、和の項 `(1/(j!l!))A^jB^l` は `expProductTerm` である。
   Step 5 の `P_N`（`P_N ≥ (N+1)/2` を満たす最小の整数）は、自然数の切り捨ての割り算で `N / 2 + 1` と書く。
-- Step 2・Step 3 の二項係数（`ad_binomial` の主張で定義した `C(k,j) := k!/(j!(k-j)!)`）とその Pascal の関係式は、
+- Step 2・Step 3 の二項係数（`def_binomial_coefficient` の `C(k,j) := k!/(j!(k-j)!)`）と
+  `binomial_coefficient_pascal_rule` の関係式は、
   `TheoremAdBinomialPascalRule.lean` の `ad_binomial_choose_eq_factorial_div`・`ad_binomial_choose_eq_zero_of_lt`・
   `ad_binomial_pascal`・`ad_binomial_pascal_zero` を引く。
 - 本文が引く `real_exp_series_converges` (2)(3) と `matrix_exp_series_converges` (1)(2) は、それぞれの具体版
   `real_exp_series_converges`・`matrix_exp_series_converges` を引く。Step 4 の `matrix_exp_series_converges` の Step 1 は、
   その具体版の Step 1 の補題 `norm_matrix_pow_le` を引く。
 - 本文が引く `matrix_norm_submultiplicativity` は、その具体版 `matrix_norm_submultiplicativity` を引く。
-  `matrix_norm_triangle_inequality` (1)(2)(3) は mathlib の Frobenius ノルムの補題（`norm_smul`・`norm_sub_le_norm_sub_add_norm_sub`・
-  `norm_sum_le`・`norm_sub_rev`・`norm_eq_zero`）で受ける。ノルムは本文の `def_matrix_norm` と同じ Frobenius ノルムである。
+  `matrix_norm_triangle_inequality` (1)(2)(3) は具体版の `matrix_norm_nonneg_and_eq_zero_iff`・
+  `matrix_norm_smul`・`matrix_norm_add_le` を引く。ノルムは本文の `def_matrix_norm` と同じ Frobenius ノルムである。
 - 本文の `n ≥ 1` は Step 4 の `‖I‖ ≥ 1` で使う。Lean の添字の有限集合 `m` が空のときは `Mat` の元が一つしかないので、
   主張はそのまま成り立つ（`matrix_exp_product` の冒頭の場合分け）。
 - 本文の `K = ℝ` または `ℂ` は、Lean では `RCLike 𝕂`（`ℝ` と `ℂ` をまとめて受ける型クラス）の `𝕂` である。
@@ -45,7 +46,9 @@ import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormSubmultiplicativity
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremAdBinomialPascalRule
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -136,6 +139,28 @@ section Frobenius
 -- 行列のノルムは `def_matrix_norm` のノルム（Frobenius ノルム）
 attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNormedSpace
 
+omit [DecidableEq m] in
+private theorem matrix_norm_sub_triangle (X Y Z : Matrix m m 𝕂) :
+    ‖X - Z‖ ≤ ‖X - Y‖ + ‖Y - Z‖ := by
+  have h : X - Z = (X - Y) + (Y - Z) := by abel
+  rw [h]
+  exact matrix_norm_add_le _ _
+
+omit [DecidableEq m] in
+private theorem matrix_norm_sum_le {α : Type*} [DecidableEq α] (s : Finset α)
+    (f : α → Matrix m m 𝕂) : ‖∑ i ∈ s, f i‖ ≤ ∑ i ∈ s, ‖f i‖ := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    simp only [sum_insert ha]
+    exact (matrix_norm_add_le _ _).trans (add_le_add_right ih _)
+
+omit [DecidableEq m] in
+private theorem matrix_norm_sub_rev (X Y : Matrix m m 𝕂) : ‖X - Y‖ = ‖Y - X‖ := by
+  have h : X - Y = (-1 : 𝕂) • (Y - X) := by simp [sub_eq_add_neg]; abel
+  rw [h, matrix_norm_smul]
+  simp
+
 /-- 人手の Step 3 の和の項 `(1/(j! l!)) A^jB^l`（`(j,l) ∈ ℤ_{≥0}²`）。 -/
 noncomputable def expProductTerm (A B : Matrix m m 𝕂) (p : ℕ × ℕ) : Matrix m m 𝕂 :=
   (((p.1 ! : 𝕂)⁻¹) * ((p.2 ! : 𝕂)⁻¹)) • (A ^ p.1 * B ^ p.2)
@@ -157,7 +182,7 @@ theorem mem_expProductTriangle {N : ℕ} {p : ℕ × ℕ} : p ∈ expProductTria
   · intro hp
     exact ⟨p.1 + p.2, by omega, rfl⟩
 
-/-- 人手の Step 3 の `C(k,j)/k! = 1/(j!(k-j)!)`（`ad_binomial` の二項係数の定義 `C(k,j) = k!/(j!(k-j)!)`）。 -/
+/-- 人手の Step 3 の `C(k,j)/k! = 1/(j!(k-j)!)`（`def_binomial_coefficient` の定義 `C(k,j) = k!/(j!(k-j)!)`）。 -/
 theorem inv_factorial_mul_choose (k j : ℕ) (hjk : j ≤ k) :
     ((k ! : 𝕂)⁻¹) * ((k.choose j : ℕ) : 𝕂) = ((j ! : 𝕂)⁻¹) * (((k - j) ! : 𝕂)⁻¹) := by
   have hq := congrArg (fun q : ℚ => (q : 𝕂)) (ad_binomial_choose_eq_factorial_div hjk)
@@ -253,7 +278,7 @@ theorem norm_expProductTerm_le [Nonempty m] (A B : Matrix m m 𝕂) (p : ℕ × 
   calc ‖expProductTerm A B p‖
       = ‖A ^ p.1 * B ^ p.2‖ / ((p.1 ! : ℝ) * (p.2 ! : ℝ)) := by
         -- ノルムのスカラー倍についての等式（`matrix_norm_triangle_inequality` (2)）と `1/(j! l!) > 0`
-        rw [expProductTerm, norm_smul, norm_mul, norm_inv, norm_inv, RCLike.norm_natCast,
+        rw [expProductTerm, matrix_norm_smul, norm_mul, norm_inv, norm_inv, RCLike.norm_natCast,
           RCLike.norm_natCast]
         field_simp
     _ ≤ ‖A ^ p.1‖ * ‖B ^ p.2‖ / ((p.1 ! : ℝ) * (p.2 ! : ℝ)) := by
@@ -341,7 +366,7 @@ theorem norm_matrix_exp_partial_sums_sub_le [Nonempty m] (A B : Matrix m m 𝕂)
         rw [matrix_exp_partial_sums_sub_eq_sum_sdiff A B h N]               -- Step 3
     _ ≤ ∑ p ∈ expProductSquare N \ expProductTriangle N, ‖expProductTerm A B p‖ :=
         -- 三角不等式（`matrix_norm_triangle_inequality` (3)）を有限個の項に繰り返し用いる
-        norm_sum_le _ _
+        matrix_norm_sum_le _ _
     _ ≤ ∑ p ∈ expProductSquare N \ expProductTriangle N,
           ‖(1 : Matrix m m 𝕂)‖ ^ 2 * ((‖A‖ ^ p.1 / (p.1 ! : ℝ)) * (‖B‖ ^ p.2 / (p.2 ! : ℝ))) :=
         sum_le_sum fun p _ => norm_expProductTerm_le A B p                  -- Step 4 を各項へ当てる
@@ -400,7 +425,7 @@ theorem norm_matrix_exp_partial_sums_mul_sub_le (A B : Matrix m m 𝕂) (N : ℕ
   calc ‖matrixExpPartialSum A N * matrixExpPartialSum B N - NormedSpace.exp A * NormedSpace.exp B‖
       ≤ ‖matrixExpPartialSum A N * matrixExpPartialSum B N - matrixExpPartialSum A N * NormedSpace.exp B‖
         + ‖matrixExpPartialSum A N * NormedSpace.exp B - NormedSpace.exp A * NormedSpace.exp B‖ :=
-        norm_sub_le_norm_sub_add_norm_sub _ _ _                             -- 三角不等式（`matrix_norm_triangle_inequality` (3)）
+        matrix_norm_sub_triangle _ _ _                             -- 三角不等式（`matrix_norm_triangle_inequality` (3)）
     _ = ‖matrixExpPartialSum A N * (matrixExpPartialSum B N - NormedSpace.exp B)‖
         + ‖(matrixExpPartialSum A N - NormedSpace.exp A) * NormedSpace.exp B‖ := by
         rw [Matrix.mul_sub, Matrix.sub_mul]                                 -- 積の分配律
@@ -453,16 +478,16 @@ theorem matrix_exp_product (A B : Matrix m m 𝕂) (h : A * B = B * A) :
     calc ‖NormedSpace.exp A * NormedSpace.exp B - NormedSpace.exp (A + B)‖
         ≤ ‖NormedSpace.exp A * NormedSpace.exp B - matrixExpPartialSum A N * matrixExpPartialSum B N‖
           + ‖matrixExpPartialSum A N * matrixExpPartialSum B N - NormedSpace.exp (A + B)‖ :=
-          norm_sub_le_norm_sub_add_norm_sub _ _ _                           -- 三角不等式
+          matrix_norm_sub_triangle _ _ _                           -- 三角不等式
       _ ≤ ‖NormedSpace.exp A * NormedSpace.exp B - matrixExpPartialSum A N * matrixExpPartialSum B N‖
           + (‖matrixExpPartialSum A N * matrixExpPartialSum B N - matrixExpPartialSum (A + B) N‖
             + ‖matrixExpPartialSum (A + B) N - NormedSpace.exp (A + B)‖) :=
-          add_le_add_right (norm_sub_le_norm_sub_add_norm_sub _ _ _) _      -- 第 2 項へもう一度三角不等式
+          add_le_add_right (matrix_norm_sub_triangle _ _ _) _      -- 第 2 項へもう一度三角不等式
       _ = ‖matrixExpPartialSum A N * matrixExpPartialSum B N - NormedSpace.exp A * NormedSpace.exp B‖
           + ‖matrixExpPartialSum A N * matrixExpPartialSum B N - matrixExpPartialSum (A + B) N‖
           + ‖matrixExpPartialSum (A + B) N - NormedSpace.exp (A + B)‖ := by
           -- `‖exp(A)exp(B) - S_NT_N‖ = ‖S_NT_N - exp(A)exp(B)‖`（`matrix_norm_triangle_inequality` (2) を `c = -1` に）
-          rw [norm_sub_rev (NormedSpace.exp A * NormedSpace.exp B), add_assoc]
+          rw [matrix_norm_sub_rev (NormedSpace.exp A * NormedSpace.exp B), add_assoc]
   -- 右辺は Step 5・Step 6・Step 7 より `0` に収束する
   have hlim := (h6.add h5).add h7
   rw [add_zero, add_zero] at hlim
@@ -470,12 +495,11 @@ theorem matrix_exp_product (A B : Matrix m m 𝕂) (h : A * B = B * A) :
   have hzero : ‖NormedSpace.exp A * NormedSpace.exp B - NormedSpace.exp (A + B)‖ = 0 :=
     le_antisymm (ge_of_tendsto' hlim h8) (norm_nonneg _)
   -- `matrix_norm_triangle_inequality` (1)（`‖X‖ = 0 ⟺ X = O`）
-  exact sub_eq_zero.mp (norm_eq_zero.mp hzero)
+  exact sub_eq_zero.mp ((matrix_norm_nonneg_and_eq_zero_iff _).2.mp hzero)
 
 end Frobenius
 
-/-- `theorem_exp_product` の `n = 1`: `Mat(1, K)` の対角行列 `diag(a)`・`diag(b)` に当てて `(1,1)` 成分を読む。 -/
-theorem scalar_exp_add_of_exp_product (a b : 𝕂) :
+private theorem scalar_exp_add_of_exp_product_of_comm (a b : 𝕂) (hab : a * b = b * a) :
     NormedSpace.exp (a + b) = NormedSpace.exp a * NormedSpace.exp b := by
   -- `diag(a) diag(b) = diag(b) diag(a)`（成分の積の可換律）
   have hcomm : Matrix.diagonal (fun _ : Fin 1 => a) * Matrix.diagonal (fun _ : Fin 1 => b)
@@ -483,7 +507,7 @@ theorem scalar_exp_add_of_exp_product (a b : 𝕂) :
     rw [Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
     congr 1
     funext _
-    exact mul_comm a b
+    exact hab
   -- `exp(diag(a)) exp(diag(b)) = exp(diag(a) + diag(b))`（`theorem_exp_product` の `n = 1`）
   have h := matrix_exp_product _ _ hcomm
   -- 対角行列の `exp`・積・和は成分ごとに読める
@@ -493,6 +517,11 @@ theorem scalar_exp_add_of_exp_product (a b : 𝕂) :
   simp only [Matrix.diagonal_apply_eq, Pi.coe_exp] at h00
   exact h00.symm
 
+/-- `theorem_exp_product` の `n = 1`: `Mat(1, K)` の対角行列 `diag(a)`・`diag(b)` に当てて `(1,1)` 成分を読む。 -/
+theorem scalar_exp_add_of_exp_product (a b : 𝕂) :
+    NormedSpace.exp (a + b) = NormedSpace.exp a * NormedSpace.exp b :=
+  scalar_exp_add_of_exp_product_of_comm a b (mul_comm a b)
+
 /-- **人手 `theorem_exp_product` の `n = 1`、`K = ℝ`**: `exp(a+b) = exp(a)exp(b)`（`a, b ∈ ℝ`）。 -/
 theorem real_exp_add_of_exp_product (a b : ℝ) : Real.exp (a + b) = Real.exp a * Real.exp b := by
   rw [Real.exp_eq_exp_ℝ]
@@ -501,7 +530,7 @@ theorem real_exp_add_of_exp_product (a b : ℝ) : Real.exp (a + b) = Real.exp a 
 /-- **人手 `theorem_exp_product` の `n = 1`、`K = ℂ`**: `exp(a+b) = exp(a)exp(b)`（`a, b ∈ ℂ`）。 -/
 theorem complex_exp_add_of_exp_product (a b : ℂ) : Complex.exp (a + b) = Complex.exp a * Complex.exp b := by
   rw [Complex.exp_eq_exp_ℂ]
-  exact scalar_exp_add_of_exp_product a b
+  exact scalar_exp_add_of_exp_product_of_comm a b ((complex_numbers_form_a_field.2.1.1) a b).symm
 
 /-- `theorem_exp_product` を `n = 1`、`K = ℝ` で有限和へ繰り返し当てる: `exp(Σ_{i∈s} x_i) = Π_{i∈s} exp(x_i)`
 （`s` の元の数についての帰納法。空の和は `exp(0) = 1`）。 -/
