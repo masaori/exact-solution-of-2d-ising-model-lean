@@ -55,6 +55,11 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.SubspacesBasesAndDimension.SubspacesBasesAndDimension
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpStrictlyIncreasing
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 
 namespace Ising2D
 
@@ -98,6 +103,51 @@ end SimpleEigenvalue
 section MaxSimple
 
 variable {M : ℕ}
+
+private theorem smul_sub_smul_confVec_max (a b : ℂ) (v : Conf M → ℂ) :
+    (a - b) • v = a • v - b • v := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  let vν : Matrix (Fin n) (Fin 1) ℂ := vecToColumn (fun j => v (σ j))
+  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
+  have hi := congrArg (fun B : Matrix (Fin n) (Fin 1) ℂ => B i 0)
+    (smul_sub_smul_matrix a b vν)
+  simpa only [vν, vecToColumn, Matrix.sub_apply, Matrix.smul_apply,
+    Pi.sub_apply, Pi.smul_apply] using hi.symm
+
+private theorem one_smul_confVec_max (v : Conf M → ℂ) :
+    (1 : ℂ) • v = v := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  let vν : Matrix (Fin n) (Fin 1) ℂ := vecToColumn (fun j => v (σ j))
+  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
+  have hi := congrArg (fun B : Matrix (Fin n) (Fin 1) ℂ => B i 0)
+    (matrix_one_smul vν)
+  simpa only [vν, vecToColumn, Matrix.smul_apply, Pi.smul_apply] using hi
+
+private theorem smul_zero_confVec_max (a : ℂ) :
+    a • (0 : Conf M → ℂ) = 0 := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
+  have hi := congrArg (fun B : Matrix (Fin n) (Fin 1) ℂ => B i 0)
+    (matrix_smul_zero_matrix (m := n) (n := 1) a)
+  simpa only [Matrix.smul_apply, Pi.smul_apply, Pi.zero_apply,
+    matrix_zero_apply] using hi
+
+private theorem mulVec_smul_confVec_max (a : ℂ) (A : TensorPow M) (v : Conf M → ℂ) :
+    A *ᵥ (a • v) = a • (A *ᵥ v) := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  let Aν : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i j => A (σ i) (σ j)
+  let vν : Matrix (Fin n) (Fin 1) ℂ := vecToColumn (fun j => v (σ j))
+  refine (confVec_eq_iff_entries_by_kronecker_numbering M n hord σ hσ _ _).2 fun i => ?_
+  calc (A *ᵥ (a • v)) (σ i)
+      = (Aν * (a • vν)) i 0 := by
+        rw [tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ, matrix_mul_apply_sum]
+        simp only [Aν, vν, Matrix.smul_apply, Matrix.of_apply, vecToColumn,
+          Pi.smul_apply]
+    _ = (a • (Aν * vν)) i 0 := congrArg (fun B => B i 0) (mul_smul_matrix a Aν vν)
+    _ = (a • (A *ᵥ v)) (σ i) := by
+        simp only [matrix_smul_apply, matrix_mul_apply_sum, Pi.smul_apply, smul_eq_mul,
+          Aν, vν, Matrix.of_apply, vecToColumn,
+          tensorPow_mulVec_apply_eq_mat_mult M n hord σ hσ]
 
 /-- `def_Lambda_delta_M` の添字 `μ = 1, …, M_col` の和を、人手の有限和の Lean での書き方（`Fin M` の上の和、`μ` は写像の像 `finIndexToZZ M j`。
 `ClaimFiniteSumsOfRealNumbers.lean` の冒頭）へ付け替える。`LambdaM` は `Finset.Icc 1 M` の上の和で書いてあるので、
@@ -245,7 +295,8 @@ theorem checkBigLambda_lt_max_of_gammaFn (F : CheckFermiSetup M) (P : IsingParam
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の固有方程式に左から `Q̌_{ε'}` を掛ける鎖**:
 `V^{(+)}x = Λ̌_max x` なら `Λ̌_{ε'}(Q̌_{ε'}x) = Λ̌_max(Q̌_{ε'}x)`。人手の 5 行と 1 対 1 の calc。
 Lean の数ベクトルは 1 列の行列ではなく `Conf M → ℂ` なので、`q → 1`・`p → 1` で引く人手の主張は
-mathlib の `Matrix.smul_mulVec`・`Matrix.mulVec_smul` で書き、`mat_mult_associative`（`q → 1`）は具体版 `mat_mult_associative_mulVec_tensorPow` を引く。
+左因子のスカラー倍は `Matrix.smul_mulVec`、右因子のスカラー倍は有限行列の具体版から得た
+`mulVec_smul_confVec_max` を引き、`mat_mult_associative`（`q → 1`）は具体版 `mat_mult_associative_mulVec_tensorPow` を引く。
 必要十分版 `NecSuf.eq_proj_of_eigen` の中の `hchain` が同じ 5 段の calc である。 -/
 theorem checkBigLambda_smul_Qproj_mulVec_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     {K1 K2star : ℂ} {s2 : ℝ}
@@ -270,7 +321,7 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigen (F : CheckFermiSetup M) (g : C
     _ = (F.Qproj T).mulVec (((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • x) := by rw [hx]
                                                         -- `V^{(+)}x = Λ̌_max x`
     _ = ((checkBigLambda F g s2 Finset.univ : ℝ) : ℂ) • (F.Qproj T).mulVec x :=
-        Matrix.mulVec_smul _ _ _
+        mulVec_smul_confVec_max _ _ _
                                                         -- `scalar_multiple_factors_out_of_right_factor`（`p → 1`）
 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の `Q̌_{ε'}x = O` の 2 本の鎖**（`ε' ≠ (1,…,1)`）:
@@ -280,7 +331,7 @@ theorem checkBigLambda_smul_Qproj_mulVec_of_eigen (F : CheckFermiSetup M) (g : C
 （mathlib の `Complex.ofReal_injective`）と加法の群構造（主張から取り出した和の結合律・可換律・零元・逆元と、`def_complex_difference` の `sub_eq_add_neg`）から出す。
 Lean の数ベクトルは `Conf M → ℂ` で、零ベクトルは `0`。`scalar_multiple_is_associative`（`n → 1`）は
 この型の具体版 `scalar_multiple_is_associative_confVec` を使う。`difference_of_scalar_multiples_of_one_matrix`・
-`scalar_multiple_by_one`・`scalar_multiple_of_zero_matrix`（いずれも `n → 1`）は mathlib の `sub_smul`・`one_smul`・`smul_zero` で受ける。 -/
+`scalar_multiple_by_one`・`scalar_multiple_of_zero_matrix`（いずれも `n → 1`）は有限行列の具体版を一列行列へ適用する。 -/
 theorem Qproj_mulVec_eq_zero_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M → ℝ)
     (hgpos : ∀ i, 0 < g i) {K1 K2star : ℂ} {s2 : ℝ} (hs2 : 0 < s2)
     (hL : ∀ T : Finset (CheckIdx M), F.Qproj T * VPlus M s2 K1 K2star
@@ -312,16 +363,19 @@ theorem Qproj_mulVec_eq_zero_of_eigen (F : CheckFermiSetup M) (g : CheckIdx M �
   have hdv : d • v = 0 :=
     calc d • v
         = (a - b) • v := by rw [hd_def]                 -- `d` の置き方
-      _ = a • v - b • v := sub_smul _ _ _               -- `difference_of_scalar_multiples_of_one_matrix` を右辺から左辺へ
+      _ = a • v - b • v := smul_sub_smul_confVec_max _ _ _
+                                                        -- `difference_of_scalar_multiples_of_one_matrix` を右辺から左辺へ
       _ = b • v - b • v := by rw [hchain]               -- 上の鎖の両端の等式
-      _ = 0 := sub_self _                               -- `matrix_difference_zero_iff_equal` の `⟸`
+      _ = 0 := (vec_sub_eq_zero_iff_tensorPow _ _).mpr rfl
+                                                        -- `matrix_difference_zero_iff_equal` の `⟸`
   calc v
-      = (1 : ℂ) • v := (one_smul ℂ v).symm              -- `scalar_multiple_by_one` を右辺から左辺へ
+      = (1 : ℂ) • v := (one_smul_confVec_max v).symm
+                                                        -- `scalar_multiple_by_one` を右辺から左辺へ
     _ = (d⁻¹ * d) • v := by rw [inv_mul_cancel₀ hd]     -- `d^{-1}d = 1_ℂ`（`complex_numbers_form_a_field` の逆元）を右辺から左辺へ
     _ = d⁻¹ • (d • v) := (scalar_multiple_is_associative_confVec _ _ _).symm
                                                         -- `scalar_multiple_is_associative`（`n → 1`。数ベクトルの具体版）を右辺から左辺へ
     _ = d⁻¹ • (0 : Conf M → ℂ) := by rw [hdv]          -- 上の鎖 `d(Q̌_{ε'}x) = O`
-    _ = 0 := smul_zero _                                -- `scalar_multiple_of_zero_matrix`
+    _ = 0 := smul_zero_confVec_max _                    -- `scalar_multiple_of_zero_matrix`
 
 /-- **原文 `max_eigenvalue_of_V_plus_simple` (3) の `x ∈ im Q̌_{(1,…,1)}`**: 固有値 `Λ̌_max` の固有ベクトルは
 `x = Q̌_{(1,…,1)}x` を満たす。
