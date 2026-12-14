@@ -1,8 +1,6 @@
 # mathlib の定理名、分類、本文の前提ラベル（別内容なら -）、分類の根拠。
 # 同内容の定理は mathlib-bypass-pairs.tsv に置く。未分類の定理は検査で失敗する。
 Complex.exp_conj	DIFFERENT	-	mathlib は任意の複素数について指数と複素共役の交換を述べる。本文の指数の共役の計算は特定の位相について Euler の式から進める。
-Complex.exp_neg	DIFFERENT	-	mathlib は任意の複素数について負の指数が逆数に等しいと述べる。本文の反周期位相の計算と指数の積の主張はこの等式を結論としない。
-Complex.normSq_conj	DIFFERENT	-	mathlib は複素数のノルム平方が共役で不変と述べる。本文は絶対値と共役の関係を主張し、ノルム平方を結論としない。
 Complex.exp_mul_I	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む Euler の公式であり、実数の角を複素数へ包含した場合に一致する。
 Complex.ofReal_cos	DIFFERENT	-	mathlib は実余弦の複素数への包含と複素余弦の実数引数での値を結ぶ。本文は複素余弦を定義せず、Euler の公式では実余弦の包含だけを使う。
 Complex.ofReal_sin	DIFFERENT	-	mathlib は実正弦の複素数への包含と複素正弦の実数引数での値を結ぶ。本文は複素正弦を定義せず、Euler の公式では実正弦の包含だけを使う。
@@ -10,6 +8,7 @@ Complex.ofReal_cosh	DIFFERENT	-	mathlib は実双曲線余弦の複素数への�
 Complex.ofReal_sinh	DIFFERENT	-	mathlib は実双曲線正弦の複素数への包含と複素双曲線正弦の実数引数での値を結ぶ。本文の双曲線正弦は実数の指数から定義し、複素双曲線正弦を主張しない。
 Complex.norm_def	PREMISE	def_complex_absolute_value	mathlib の複素数ノルムを normSq の平方根として読む定義の式であり、本文の成分による絶対値の定義を Lean のノルムへ移す前提である。
 Complex.normSq_mk	PREMISE	def_complex_absolute_value	mathlib の normSq を成分の平方和 x²+y² として読む式であり、本文の絶対値の定義を Lean のノルムへ移す前提である。
+Complex.normSq_apply	PREMISE	def_complex_absolute_value	mathlib の補助量 normSq の値を実部・虚部の積の和として開く定義上の式であり、本文の絶対値の平方和の成分表示へ移す前提である。
 Real.cos_eq_one_iff	PREMISE	real_cos_sin_and_pi_used_without_proof	具体版は左から右への向きだけを使い、本文が無証明で持ち込む cos θ=1 なら θ は 2π の整数倍という性質に一致する。
 Real.sin_eq_zero_iff	PREMISE	real_cos_sin_and_pi_used_without_proof	具体版は左から右への向きだけを使い、本文が無証明で持ち込む sin θ=0 なら θ は π の整数倍という性質に一致する。
 Real.cos_neg	PREMISE	real_cos_sin_and_pi_used_without_proof	本文が証明せずに持ち込む余弦の偶性 cos(-θ)=cos θ。

@@ -1,6 +1,9 @@
 # 本文の証明を持つ主張と、同じ内容を述べる mathlib の補題。具体版は右の補題で左を代用しない。
 # INVENTORY_INCOMPLETE: 候補の網羅性を全ての本文の主張と Lean の外部依存で確認するまで消さない。
 def_complex_absolute_value	Complex.normSq_nonneg
+abs_of_complex_conjugate	Complex.normSq_conj
+abs_basic_properties	Complex.sq_norm
+abs_basic_properties	Complex.normSq_eq_norm_sq
 mat_mult_associative	Matrix.mul_assoc
 scalar_exp_product	Real.exp_add
 scalar_exp_product	Complex.exp_add
