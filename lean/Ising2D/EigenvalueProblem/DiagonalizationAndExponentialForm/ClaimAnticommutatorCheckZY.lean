@@ -33,7 +33,7 @@
 * 指数法則 `scalar_exp_product` の行は、具体版 `complex_scalar_exp_product`（`ClaimScalarExpProductAndZero.lean`）で引く。
 * 準備 2 の 2 本の鎖が実際に使うのは、実数の鎖では標数 2 でない体の等式（`1/2 + 1/2 = 1`）と `ℤ` からの環準同型が
   和・符号反転・`1` を保つこと（`π` は任意の元でよく、ℝ の順序・完備性は使わない）、複素数の鎖では可換環への環準同型
-  （包含）が和・積を保つこと（`real_inclusion_add` と、`neg_I_mul_real_neg_eq_I_mul` が使う `real_inclusion_mul`）と、`-1`・`i` の積の計算（`neg_I_mul_eq_neg_of_I_mul`・`neg_I_mul_real_neg_eq_I_mul` が持つ）だけである。
+  （包含）が有限和・積を保つこと（`real_inclusion_of_finite_sum` と、`neg_I_mul_real_neg_eq_I_mul` が使う `real_inclusion_mul`）と、`-1`・`i` の積の計算（`neg_I_mul_eq_neg_of_I_mul`・`neg_I_mul_real_neg_eq_I_mul` が持つ）だけである。
   2 本の鎖ごとの必要十分版は置かない。主張全体の必要十分版 `acomm_antiperiodic_fourier_clifford` が、位相
   `exp((-i)(j_ℝθ~_λ)_ℂ)` を `ξ^{j(2λ-1)}` と抽象し、`scalar_exp_product` と準備 2 の 2 本の鎖を `ξ` の冪の指数の足し算
   `(2μ-1)+(2ν-1) = 2(μ+ν-1)` に吸収しているからである。必要十分版は `ξ` を `e^{-iθ~}` の向きに取り、指数和を
@@ -46,29 +46,87 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionHalfIntegerModes
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZY
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSum
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimCosSinAndITimesAtNegatedReal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesNegationIsNegationOfProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfSumIsSumOfNegations
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowFiniteSumOfScalarMultiplesOfOneMatrix
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
 
 namespace Ising2D
 
 variable {M : ℕ}
 
+private theorem checkZY_finite_sum_smul_one_of_ne_zero {K : ℕ} :
+    ∀ (n : ℕ), n ≠ 0 → ∀ (c : Fin n → ℂ) (A : TensorPow K),
+      ∑ j, c j • A = (∑ j, c j) • A
+  | 0, h, _, _ => absurd rfl h
+  | r + 1, _, c, A => finite_sum_smul_one_tensorPow r c A
+
+private theorem checkZY_finite_sum_of_zero_matrices (M n : ℕ) :
+    ∑ _j : Fin n, (0 : TensorPow M) = 0 := by
+  by_cases hn : n = 0
+  · subst n
+    simp
+  · obtain ⟨r, hr⟩ := Nat.exists_eq_succ_of_ne_zero hn
+    subst n
+    apply Matrix.ext
+    intro i k
+    have h := congrArg
+      (fun A : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ =>
+        A (finFunctionFinEquiv i) (finFunctionFinEquiv k))
+      (finite_sum_of_zero_matrices (m := 2 ^ M) (n := 2 ^ M) r)
+    simpa only [Matrix.sum_apply, Matrix.zero_apply] using h
+
 /-- 原文の行「`1 ≤ j, k ≤ M` では `δ^M_{(j,k)} = 1 ⟺ j = k`」:
 二重和 `∑_j ∑_k c_j d_k · 2I δ^M_{(j,k)}` は `j = k` の項だけが残り `2I ∑_j c_j d_j` になる。 -/
-theorem sum_sum_smul_two_deltaM_smul_one (c d : Fin M → ℂ) :
+theorem sum_sum_smul_two_deltaM_smul_one (hM : M ≠ 0) (c d : Fin M → ℂ) :
     ∑ j, ∑ k, (c j * d k) • ((2 * deltaM j k) • (1 : TensorPow M))
       = (2 * ∑ j, c j * d j) • (1 : TensorPow M) := by
-  rw [Finset.mul_sum, Finset.sum_smul]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j)]
-  · rw [deltaM_self, smul_smul]
-    congr 1
-    ring
-  · intro k _ hkj
-    rw [deltaM_of_ne (Ne.symm hkj), mul_zero, zero_smul, smul_zero]
+  calc
+    ∑ j, ∑ k, (c j * d k) • ((2 * deltaM j k) • (1 : TensorPow M))
+        = ∑ j, ∑ k, (c j * d k) • (deltaM j k • ((2 : ℂ) • (1 : TensorPow M))) := by
+          refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
+          congr 1
+          calc (2 * deltaM j k) • (1 : TensorPow M)
+              = (deltaM j k * 2) • (1 : TensorPow M) := by
+                  rw [complex_numbers_form_a_field_mul_comm]
+            _ = deltaM j k • ((2 : ℂ) • (1 : TensorPow M)) :=
+                  (scalar_multiple_is_associative_tensorPow _ _ _).symm
+      _ = ∑ j, ∑ k, ((c j * d k) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
+          refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
+          exact scalar_multiple_is_associative_tensorPow _ _ _
+      _ = ∑ j, (∑ k, (c j * d k) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) := by
+          refine Finset.sum_congr rfl fun j _ => ?_
+          exact checkZY_finite_sum_smul_one_of_ne_zero M hM _ _
+      _ = (∑ j, ∑ k, (c j * d k) * deltaM j k) • ((2 : ℂ) • (1 : TensorPow M)) :=
+            checkZY_finite_sum_smul_one_of_ne_zero M hM _ _
+      _ = (∑ j, (c j * d j) * deltaM j j) • ((2 : ℂ) • (1 : TensorPow M)) := by
+          congr 1
+          refine Finset.sum_congr rfl fun j _ => ?_
+          exact finite_sum_with_single_nonzero_term_fintype
+            (fun k => (c j * d k) * deltaM j k) j
+            (fun k hk => by
+              rw [deltaM_of_ne (Ne.symm hk)]
+              exact complex_times_zero_is_zero _)
+      _ = (∑ j, (c j * d j) * 1) • ((2 : ℂ) • (1 : TensorPow M)) := by
+          congr 1
+          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [deltaM_self]
+      _ = (∑ j, c j * d j) • ((2 : ℂ) • (1 : TensorPow M)) := by
+          congr 1
+          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [complex_numbers_form_a_field_mul_one]
+      _ = ((∑ j, c j * d j) * 2) • (1 : TensorPow M) :=
+            scalar_multiple_is_associative_tensorPow _ _ _
+      _ = (2 * ∑ j, c j * d j) • (1 : TensorPow M) := by
+          rw [complex_numbers_form_a_field_mul_comm]
 
 /-- 人手の行 `δ^{(M_col)}_{(κ,0)} = δ^{(M_col)}_{(μ+ν,1)}`（`κ = -((μ+ν)-1)`。`def_delta_M`）:
 `κ - 0 = -((μ+ν)-1)` なので `κ ≡ 0 ⟺ μ+ν ≡ 1 (mod M_col)`。 -/
@@ -139,15 +197,20 @@ theorem anticomm_exponent_real_chain (k μ ν : ℤ) :
 
 /-- **準備 2 の複素数の鎖**: `(-i)(a)_ℂ + (-i)(b)_ℂ = i(y)_ℂ`（`a + b = -y`。人手では `a = j_ℝθ~_μ`、
 `b = j_ℝθ~_ν`、`y = y_j`、`h` は直前の実数の鎖 `anticomm_exponent_real_chain`）。人手の 5 行に 1 段ずつ対応する。
-2 段目の二項の和の像は具体版 `real_inclusion_add`（人手 `real_inclusion_preserves_finite_sum` を `m = 2` で）、
+2 段目の二項の和の像は具体版 `real_inclusion_of_finite_sum`（人手 `real_inclusion_preserves_finite_sum` を `m = 2` で）、
 4 段目は `neg_I_mul_eq_neg_of_I_mul`（人手 `negative_i_times_complex_is_negation_of_i_times`、`z → (-y_j)_ℂ`）、
 5 段目は `neg_I_mul_real_neg_eq_I_mul`（人手 `negation_of_i_times_negated_real_is_i_times`、`θ → y_j`）である。 -/
 theorem anticomm_exponent_complex_chain {a b y : ℝ} (h : a + b = -y) :
     (-Complex.I) * (a : ℂ) + (-Complex.I) * (b : ℂ) = Complex.I * (y : ℂ) :=
   calc (-Complex.I) * (a : ℂ) + (-Complex.I) * (b : ℂ)
-      = (-Complex.I) * ((a : ℂ) + (b : ℂ)) := (mul_add _ _ _).symm    -- ℂ の分配律
+      = (-Complex.I) * ((a : ℂ) + (b : ℂ)) :=
+        (complex_numbers_form_a_field_mul_add _ _ _).symm           -- ℂ の分配律
     _ = (-Complex.I) * ((a + b : ℝ) : ℂ) := by
-        rw [real_inclusion_add]                                       -- `real_inclusion_preserves_finite_sum`（m = 2）
+        have hsum := real_inclusion_of_finite_sum 2
+          (fun j : Fin 2 => if j = 0 then a else b)
+        simpa only [Fin.sum_univ_two, show (1 : Fin 2) ≠ 0 by decide,
+          if_true, if_false] using
+          congrArg (fun z : ℂ => (-Complex.I) * z) hsum
     _ = (-Complex.I) * ((-y : ℝ) : ℂ) := by rw [h]                    -- 直前の実数の鎖
     _ = -(Complex.I * ((-y : ℝ) : ℂ)) :=
         neg_I_mul_eq_neg_of_I_mul _                                   -- `negative_i_times_complex_is_negation_of_i_times`（`z → (-y_j)_ℂ`）
@@ -202,7 +265,7 @@ theorem acomm_checkZ_checkZ (hM : M ≠ 0) (μ ν : ℤ) :
     _ = (2 * ∑ j : Fin M,
           checkPhase M (finIndexToZZ M j) μ * checkPhase M (finIndexToZZ M j) ν)
             • (1 : TensorPow M) :=
-        sum_sum_smul_two_deltaM_smul_one _ _
+        sum_sum_smul_two_deltaM_smul_one hM _ _
       -- （読み）checkPhase M j λ は人手の e_{j,λ} = exp((-i)(j_ℝ θ~_λ)_ℂ) そのもの
     _ = (2 * ∑ j : Fin M,
           Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaTilde M μ : ℝ) : ℂ))
@@ -231,7 +294,7 @@ theorem acomm_checkZ_checkZ (hM : M ≠ 0) (μ ν : ℤ) :
         rw [deltaMod_neg_sub_one]
       -- (∵ ℂ の積の結合律)
     _ = (2 * (M : ℂ) * deltaMod M (μ + ν) 1) • (1 : TensorPow M) := by
-        rw [mul_assoc]
+        rw [complex_numbers_form_a_field_mul_assoc]
 
 /-- **原文第 3 式（合同式版）**: `[check(Y)_μ, check(Y)_ν]₊ = 2M δ^M_{(μ+ν,1)} I`。 -/
 theorem acomm_checkY_checkY (hM : M ≠ 0) (μ ν : ℤ) :
@@ -256,7 +319,7 @@ theorem acomm_checkY_checkY (hM : M ≠ 0) (μ ν : ℤ) :
     _ = (2 * ∑ j : Fin M,
           checkPhase M (finIndexToZZ M j) μ * checkPhase M (finIndexToZZ M j) ν)
             • (1 : TensorPow M) :=
-        sum_sum_smul_two_deltaM_smul_one _ _
+        sum_sum_smul_two_deltaM_smul_one hM _ _
       -- （読み）checkPhase M j λ は人手の e_{j,λ} = exp((-i)(j_ℝ θ~_λ)_ℂ) そのもの
     _ = (2 * ∑ j : Fin M,
           Complex.exp ((-Complex.I) * ((((finIndexToZZ M j : ℤ) : ℝ) * thetaTilde M μ : ℝ) : ℂ))
@@ -285,7 +348,7 @@ theorem acomm_checkY_checkY (hM : M ≠ 0) (μ ν : ℤ) :
         rw [deltaMod_neg_sub_one]
       -- (∵ ℂ の積の結合律)
     _ = (2 * (M : ℂ) * deltaMod M (μ + ν) 1) • (1 : TensorPow M) := by
-        rw [mul_assoc]
+        rw [complex_numbers_form_a_field_mul_assoc]
 
 /-- **原文第 2 式**: `[check(Z)_μ, check(Y)_ν]₊ = 0`（二重和のすべての項が `0`）。 -/
 theorem acomm_checkZ_checkY (μ ν : ℤ) : acomm (checkZ M μ) (checkY M ν) = 0 := by
@@ -316,7 +379,10 @@ theorem acomm_checkZ_checkY (μ ν : ℤ) : acomm (checkZ M μ) (checkY M ν) = 
     _ = ∑ j : Fin M, ∑ k : Fin M, (0 : TensorPow M) := by
         simp_rw [hzero]
       -- (∵ finite_sum_of_zero_matrices)
-    _ = 0 := by simp_rw [Finset.sum_const_zero]
+    _ = ∑ j : Fin M, (0 : TensorPow M) := by
+        refine Finset.sum_congr rfl fun _ _ => ?_
+        exact checkZY_finite_sum_of_zero_matrices M M
+    _ = 0 := checkZY_finite_sum_of_zero_matrices M M
 
 /-! ## `μ, ν ∈ 𝓜̌` に絞った形（原文の主張そのもの） -/
 

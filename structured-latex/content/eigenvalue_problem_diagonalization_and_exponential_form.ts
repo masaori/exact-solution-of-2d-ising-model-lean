@@ -1740,7 +1740,9 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
         math(String.raw`-i(x)_{\mathbb C}`),
         " は積 ",
         math(String.raw`(-i)(x)_{\mathbb C}`),
-        " を表す。周期デルタ ",
+        " を表す。指数の中の実数の積を複素数の積として読むときは ",
+        ref("real_inclusion_preserves_product"),
+        " を用いる。周期デルタ ",
         math(String.raw`\delta^{(M_{\mathrm{col}})}`),
         "（",
         ref("def_delta_M"),
@@ -1833,7 +1835,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{ で }-(-x)=x) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\kappa_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \iota_{\mathbb Z\to\mathbb R}\text{ は和・零・単位元を保つので差と加法の逆元を保ち、}\kappa_{\mathbb R}=-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\text{。}\blkref{def_theta_tilde}\bigr) \\
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a\to\mu,b\to\nu),\ \blkref{inclusion_zz_to_rr_of_one},\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a\to\mu+\nu,b\to1)\text{ と加法の逆元の保存。}\kappa_{\mathbb R}=-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\text{。}\blkref{def_theta_tilde}\bigr) \\
 &= \frac{j_{\mathbb R}\left(2\pi\left(-\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{ で }a\cdot\tfrac{b}{c}=\tfrac{ab}{c}) \\
 &= \frac{j_{\mathbb R}\left(-\left(2\pi\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}

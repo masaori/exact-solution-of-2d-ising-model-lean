@@ -1754,7 +1754,9 @@ j_{\mathbb R}\tilde\theta_{M_{\mathrm{col}}+1-\mu}
         math(String.raw`-i(x)_{\mathbb C}`),
         " denotes the product ",
         math(String.raw`(-i)(x)_{\mathbb C}`),
-        ". The modulus of the periodic delta ",
+        ". We use ",
+        ref("real_inclusion_preserves_product"),
+        " when reading a product of real numbers in the exponent as a product of their complex images. The modulus of the periodic delta ",
         math(String.raw`\delta^{(M_{\mathrm{col}})}`),
         " (",
         ref("def_delta_M"),
@@ -1847,7 +1849,7 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{: }-(-x)=x) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\kappa_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \iota_{\mathbb Z\to\mathbb R}\text{ preserves sums, zero and the identity element, hence differences and additive inverses, and }\kappa_{\mathbb R}=-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\text{. }\blkref{def_theta_tilde}\bigr) \\
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a\to\mu,b\to\nu),\ \blkref{inclusion_zz_to_rr_of_one},\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a\to\mu+\nu,b\to1)\text{, and preservation of additive inverses. }\kappa_{\mathbb R}=-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\text{. }\blkref{def_theta_tilde}\bigr) \\
 &= \frac{j_{\mathbb R}\left(2\pi\left(-\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{: }a\cdot\tfrac{b}{c}=\tfrac{ab}{c}) \\
 &= \frac{j_{\mathbb R}\left(-\left(2\pi\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
