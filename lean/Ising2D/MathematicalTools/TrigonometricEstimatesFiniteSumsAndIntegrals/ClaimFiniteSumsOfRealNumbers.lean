@@ -117,14 +117,14 @@ theorem finite_sum_of_real_differences_succ (m : ℕ) (a b : Fin (m + 1) → ℝ
       _ = (∑ j, a j) - ∑ j, b j := by
           rw [Fin.sum_univ_castSucc a, Fin.sum_univ_castSucc b]               -- `def_finite_sum_of_real_numbers`（`r_j → a_j`; `r_j → b_j`）を右辺から左辺へ 2 か所同時適用
 
-/-- **`finite_sum_of_real_differences`**（`m ∈ ℤ_{≥0}`）: `m = 0` の段は人手の `m = 0` の 3 行、`m ≥ 1` は `finite_sum_of_real_differences_succ`。 -/
+/-- `finite_sum_of_real_differences`（Lean だけの零項を含む補助、`m ∈ ℤ_{≥0}`）: `m = 0` は空の和、`m ≥ 1` は人手の `finite_sum_of_real_differences_succ`。 -/
 theorem finite_sum_of_real_differences (m : ℕ) (a b : Fin m → ℝ) :
     ∑ j, (a j - b j) = (∑ j, a j) - ∑ j, b j := by
   cases m with
   | zero =>
     calc ∑ j : Fin 0, (a j - b j)
-        = 0 := finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 _                    -- `def_finite_sum_of_real_numbers` の `Σ_{j=1}^{0} r_j := 0`（`r_j → a_j - b_j`）
-      _ = 0 - 0 := (real_minus_zero_is_self 0).symm                          -- `real_minus_zero_is_self`（`a → 0`）を右辺から左辺へ
+        = 0 := finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 _                    -- Lean の `Finset.sum` の空和
+      _ = 0 - 0 := (sub_zero (0 : ℝ)).symm                                    -- 零項の場合の `0 - 0 = 0`
       _ = (∑ j : Fin 0, a j) - ∑ j : Fin 0, b j := by
           rw [finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 a, finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 b]
                                                                               -- `def_finite_sum_of_real_numbers` の `Σ_{j=1}^{0} r_j := 0`（`r_j → a_j`; `r_j → b_j`）を右辺から左辺へ 2 か所同時適用
@@ -290,14 +290,14 @@ theorem finite_sum_of_negated_real_numbers_succ (m : ℕ) (x : Fin (m + 1) → �
           (real_negation_of_sum_is_sum_of_negations _ _).symm                 -- `real_negation_of_sum_is_sum_of_negations` を右辺から左辺へ
       _ = -(∑ j, x j) := by rw [Fin.sum_univ_castSucc x]                      -- `def_finite_sum_of_real_numbers` を右辺から左辺へ
 
-/-- **`finite_sum_of_negated_real_numbers`**（`m ∈ ℤ_{≥0}`）: `m = 0` の段は人手の `m = 0` の 3 行、`m ≥ 1` は `finite_sum_of_negated_real_numbers_succ`。 -/
+/-- `finite_sum_of_negated_real_numbers`（Lean だけの零項を含む補助、`m ∈ ℤ_{≥0}`）: `m = 0` は空の和、`m ≥ 1` は人手の `finite_sum_of_negated_real_numbers_succ`。 -/
 theorem finite_sum_of_negated_real_numbers (m : ℕ) (x : Fin m → ℝ) :
     ∑ j, -(x j) = -(∑ j, x j) := by
   cases m with
   | zero =>
     calc ∑ j : Fin 0, -(x j)
-        = 0 := finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 _                    -- `def_finite_sum_of_real_numbers` の `Σ_{j=1}^{0} r_j := 0`（`r_j → -x_j`）
-      _ = -0 := real_negation_of_zero_is_zero.symm                            -- `real_negation_of_zero_is_zero` を右辺から左辺へ
+        = 0 := finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 _                    -- Lean の `Finset.sum` の空和
+      _ = -0 := (neg_zero : -(0 : ℝ) = 0).symm                                 -- 零項の場合の `-0 = 0`
       _ = -(∑ j : Fin 0, x j) := by rw [finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 x]
                                                                               -- `def_finite_sum_of_real_numbers` の `Σ_{j=1}^{0} r_j := 0`（`r_j → x_j`）を右辺から左辺へ
   | succ m => exact finite_sum_of_negated_real_numbers_succ m x
@@ -320,19 +320,19 @@ theorem finite_sum_of_real_scalar_multiples_succ (m : ℕ) (c : ℝ) (x : Fin (m
           (mul_add _ _ _).symm                                                -- ℝ の分配律 `ca + cb = c(a + b)`
       _ = c * ∑ j, x j := by rw [Fin.sum_univ_castSucc x]                     -- `def_finite_sum_of_real_numbers` を右辺から左辺へ
 
-/-- **`finite_sum_of_real_scalar_multiples`**（`m ∈ ℤ_{≥0}`）: `m = 0` の段は人手の `m = 0` の 3 行、`m ≥ 1` は `finite_sum_of_real_scalar_multiples_succ`。 -/
+/-- `finite_sum_of_real_scalar_multiples`（Lean だけの零項を含む補助、`m ∈ ℤ_{≥0}`）: `m = 0` は空の和、`m ≥ 1` は人手の `finite_sum_of_real_scalar_multiples_succ`。 -/
 theorem finite_sum_of_real_scalar_multiples (m : ℕ) (c : ℝ) (x : Fin m → ℝ) :
     ∑ j, c * x j = c * ∑ j, x j := by
   cases m with
   | zero =>
     calc ∑ j : Fin 0, c * x j
-        = 0 := finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 _                    -- `def_finite_sum_of_real_numbers` の `Σ_{j=1}^{0} r_j := 0`（`r_j → c x_j`）
-      _ = c * 0 := (real_times_zero_is_zero c).symm                           -- `real_times_zero_is_zero`（`x → c`）を右辺から左辺へ
+        = 0 := finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 _                    -- Lean の `Finset.sum` の空和
+      _ = c * 0 := (mul_zero c).symm                                          -- 零項の場合の `c · 0 = 0`
       _ = c * ∑ j : Fin 0, x j := by rw [finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 x]
                                                                               -- `def_finite_sum_of_real_numbers` の `Σ_{j=1}^{0} r_j := 0`（`r_j → x_j`）を右辺から左辺へ
   | succ m => exact finite_sum_of_real_scalar_multiples_succ m c x
 
-/-- **`finite_sum_of_real_scalar_multiples`**（添字が有限型 `κ` の和）。
+/-- `finite_sum_of_real_scalar_multiples`（Lean だけの有限型添字への補助）。
 人手の和は添字 `1, …, m` の上の和なので、`κ` に `Fintype.equivFin κ` で番号を付け、`Fin (card κ)` の上の和として
 `finite_sum_of_real_scalar_multiples` を当てる（番号を付ける段と外す段は mathlib の `Equiv.sum_comp` による）。 -/
 theorem finite_sum_of_real_scalar_multiples_fintype {κ : Type*} [Fintype κ] (c : ℝ) (x : κ → ℝ) :

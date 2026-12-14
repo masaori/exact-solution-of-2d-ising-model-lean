@@ -19,13 +19,11 @@
   `κ := Fin M → Fin 4` で Step 6 の多重添字の和に当たる）。人手の `r, s ≥ 1` は証明で使わないので仮定に置かない。
   行と列の添字は `ClaimFiniteSumOfMatricesWithSingleNonzeroTerm.lean` と同じく任意の型 `α`・`β` で受ける。
 - `finite_sum_of_matrices_entrywise` は本文の帰納法による具体版を、有限添字の番号付けで適用する。
-- 3 段目「ℂ の加法の結合律・交換律による有限和の順序交換（`complex_numbers_form_a_field`）」は、本文に ℂ の二重和の主張が無く、
-  人手がこの 1 行で結合律・交換律から順序交換を引いているので、Lean も 1 段で mathlib の `Finset.sum_comm` を当てる
-  （`Finset.sum_comm` が使うのは加法の結合律・交換律だけである。人手が名前だけで引き本文に主張が無い有限和の順序交換に
-  `Finset.sum_comm` を引くのは、`ClaimTransposePreservesMatrixNormAndLimits.lean`・`ClaimCongruencePreservesPositiveDefinite.lean`・
-  `ClaimMomentLogConvexity.lean` と同じ扱いである。実数の版 `finite_double_sum_of_real_numbers_interchange` は本文に主張があるので帰納法で書いてある）。
+- 3 段目は、`complex_numbers_form_a_field_add_assoc`・`complex_numbers_form_a_field_add_comm` を
+  有限和の項へ順に当て、二重和の順序を入れ替える。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -33,6 +31,48 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 namespace Ising2D
 
 open Matrix
+
+/-- 複素数の加法の結合律・交換律で四項を並べ替える。 -/
+private theorem complex_add_four_swap_finite (a b c d : ℂ) :
+    (a + b) + (c + d) = (a + c) + (b + d) := by
+  calc
+    (a + b) + (c + d) = ((a + b) + c) + d :=
+      (complex_numbers_form_a_field_add_assoc _ _ _).symm
+    _ = (a + (b + c)) + d := by rw [complex_numbers_form_a_field_add_assoc a b c]
+    _ = (a + (c + b)) + d := by rw [complex_numbers_form_a_field_add_comm b c]
+    _ = ((a + c) + b) + d := by rw [complex_numbers_form_a_field_add_assoc a c b]
+    _ = (a + c) + (b + d) := complex_numbers_form_a_field_add_assoc _ _ _
+
+/-- 複素数の加法の結合律・交換律を有限和の項へ順に当てる。 -/
+private theorem complex_sum_add_finite {ι : Type*} (s : Finset ι) (f g : ι → ℂ) :
+    (∑ b ∈ s, f b) + (∑ b ∈ s, g b) = ∑ b ∈ s, (f b + g b) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert b s hb ih =>
+      simp only [Finset.sum_insert hb]
+      calc
+        (f b + ∑ c ∈ s, f c) + (g b + ∑ c ∈ s, g c)
+            = (f b + g b) + ((∑ c ∈ s, f c) + (∑ c ∈ s, g c)) :=
+              complex_add_four_swap_finite _ _ _ _
+        _ = (f b + g b) + ∑ c ∈ s, (f c + g c) := by rw [ih]
+
+/-- 複素数の加法の結合律・交換律を繰り返した二重有限和の順序交換。 -/
+private theorem complex_double_sum_swap_finite {κ ι : Type*} [Fintype κ] [Fintype ι]
+    (f : κ → ι → ℂ) : (∑ a, ∑ b, f a b) = ∑ b, ∑ a, f a b := by
+  classical
+  have h (s : Finset κ) :
+      (∑ a ∈ s, ∑ b, f a b) = ∑ b, ∑ a ∈ s, f a b := by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | @insert a s ha ih =>
+        simp only [Finset.sum_insert ha]
+        calc
+          (∑ b, f a b) + ∑ a' ∈ s, ∑ b, f a' b
+              = (∑ b, f a b) + ∑ b, ∑ a' ∈ s, f a' b := by rw [ih]
+          _ = ∑ b, (f a b + ∑ a' ∈ s, f a' b) :=
+              complex_sum_add_finite Finset.univ _ _
+  exact h Finset.univ
 
 /-- **`finite_double_sum_of_matrices_interchange`** の成分の鎖:
 `(Σ_a Σ_b X_{a,b})_{ik} = (Σ_b Σ_a X_{a,b})_{ik}`。 -/
@@ -43,7 +83,7 @@ theorem finite_double_sum_of_matrices_interchange_apply {κ ι α β : Type*} [F
       = ∑ a, (∑ b, X a b) i k := finite_sum_of_matrices_entrywise_fintype _ i k
     _ = ∑ a, ∑ b, X a b i k :=
         Finset.sum_congr rfl fun a _ => finite_sum_of_matrices_entrywise_fintype (X a) i k
-    _ = ∑ b, ∑ a, X a b i k := Finset.sum_comm                                      -- ℂ の加法の結合律・交換律による有限和の順序交換
+    _ = ∑ b, ∑ a, X a b i k := complex_double_sum_swap_finite _                         -- ℂ の加法の結合律・交換律による有限和の順序交換
     _ = ∑ b, (∑ a, X a b) i k :=
         Finset.sum_congr rfl fun b _ =>
           (finite_sum_of_matrices_entrywise_fintype (fun a => X a b) i k).symm

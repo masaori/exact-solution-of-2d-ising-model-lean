@@ -297,12 +297,12 @@ noncomputable def threeHalvesPower (w : ℝ) : ℝ := w * Real.sqrt w
 微分の公式は mathlib の `hasDerivAt_id'`・`HasDerivAt.mul`・`HasDerivAt.const_mul`・`HasDerivAt.div_const`・
 `HasDerivAt.const_add`・`HasDerivAt.sqrt`・`HasDerivAt.div`・`HasDerivAt.inv`（商 `1/x` を逆数で書く）、「微分可能な関数は連続」は
 `HasDerivAt.continuousAt`、(R4) は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、
-順序体の積の正値性は `real_product_of_positives_is_positive`、準備の `δ² = δδ` は `square_of_real_number_is_product`、逆数の正値性は `real_inverse_of_positive_is_positive`、
+順序体の積の正値性は `mul_pos`、準備の `δ² = δδ` は `square_of_real_number_is_product`、逆数の正値性は `real_inverse_of_positive_is_positive`、
 商は `def_real_quotient` の具体版 `real_div_eq_mul_inv` で受ける。準備の `4 ≠ 0`・`0 ≤ 4⁻¹`・`0 ≤ a²θ²/4`・`δ² ≤ w(θ)`・
 `0 < w(θ)`・`0 < r(θ)`・`r(θ) ≠ 0`・`δ² r(θ) ≠ 0` は人手の鎖どおり、有理数の大小比較の `0 < 4`（`norm_num`）・`def_real_strict_order`・
 論理積の前半と後半・等号の対称律の対偶・`real_inverse_of_positive_is_positive`・`real_square_is_nonnegative`・順序と乗法の両立
 （`mul_nonneg`）・`def_real_quotient`・加法の単位元（`zero_add`）・順序と加法の両立（`add_le_add_left`）・加法の交換律（`add_comm`）・
-順序の推移律（`le_trans`）・反対称律（`le_antisymm`）・`sqrt_of_positive_real_is_positive`・`real_product_of_positives_is_positive` で受ける。
+順序の推移律（`le_trans`）・反対称律（`le_antisymm`）・`sqrt_of_positive_real_is_positive`・実数の順序体における積の正値性 で受ける。
 人手は `θ ∈ [0,π]` について述べるが、この鎖は `θ ≥ 0` を使わないので Lean は `θ ∈ ℝ` 全体で述べる。 -/
 theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) :
     (∫ θ in (0:ℝ)..Real.pi,
@@ -312,8 +312,8 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
   set w : ℝ → ℝ := fun θ => δ ^ 2 + a ^ 2 * θ ^ 2 / 4 with hw_def
   -- 準備の `0 < δ²` の鎖
   have hδsq : 0 < δ ^ 2 :=
-    calc 0 < δ * δ := real_product_of_positives_is_positive δ δ hδ hδ
-                                        -- 仮定の `0 < δ` に `real_product_of_positives_is_positive`（`a → δ, b → δ`）
+    calc 0 < δ * δ := mul_pos hδ hδ
+                                        -- 仮定の `0 < δ` に 実数の順序体における積の正値性（`a → δ, b → δ`）
       _ = δ ^ 2 := (square_of_real_number_is_product δ).symm
                                         -- `square_of_real_number_is_product`（`r → δ`）を右辺から左辺へ
   -- 準備の `4 ≠ 0` と `0 ≤ 4⁻¹` の鎖
@@ -370,15 +370,15 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
                                         -- `def_real_strict_order`（`x → 0, y → r(θ)`）、論理積の後半、
                                         -- 等号の対称律（`x → r(θ), y → 0`）の対偶
   have hdpos : ∀ θ : ℝ, 0 < δ ^ 2 * r θ := fun θ =>
-    real_product_of_positives_is_positive _ _ hδsq (hrpos θ)
-                                        -- 上の `0 < δ²` に `real_product_of_positives_is_positive`（`a → δ², b → r(θ)`）
+    mul_pos hδsq (hrpos θ)
+                                        -- 上の `0 < δ²` に 実数の順序体における積の正値性（`a → δ², b → r(θ)`）
   have hdne' : ∀ θ : ℝ, δ ^ 2 * r θ ≠ 0 := fun θ =>
     have h : 0 ≤ δ ^ 2 * r θ ∧ (0 : ℝ) ≠ δ ^ 2 * r θ := (real_lt_iff_le_and_ne 0 _).mp (hdpos θ)
                                         -- `def_real_strict_order`（`x → 0, y → δ² r(θ)`）
     fun e => h.2 e.symm                 -- 論理積の後半と、等号の対称律（`x → δ² r(θ), y → 0`）の対偶
   have hwrpos : ∀ θ : ℝ, 0 < w θ * r θ := fun θ =>
-    real_product_of_positives_is_positive _ _ (hw θ) (hrpos θ)
-                                        -- 上の `0 < w(θ)` に `real_product_of_positives_is_positive`（`a → w(θ), b → r(θ)`）
+    mul_pos (hw θ) (hrpos θ)
+                                        -- 上の `0 < w(θ)` に 実数の順序体における積の正値性（`a → w(θ), b → r(θ)`）
   have hwrne : ∀ θ : ℝ, w θ * r θ ≠ 0 := fun θ =>
     have h : 0 ≤ w θ * r θ ∧ (0 : ℝ) ≠ w θ * r θ := (real_lt_iff_le_and_ne 0 _).mp (hwrpos θ)
                                         -- `def_real_strict_order`（`x → 0, y → w(θ) r(θ)`）
@@ -454,23 +454,23 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
                                         -- 積と商（`1/x` を逆数で書く）の微分の公式と「微分可能な関数は連続」
   -- 正値性の段
   have hpi : 0 < Real.pi := Real.pi_pos -- `pi_is_positive`
-  have hapi : 0 < a * Real.pi := real_product_of_positives_is_positive a Real.pi ha hpi
-                                        -- `real_product_of_positives_is_positive`（`a → a, b → π`）
+  have hapi : 0 < a * Real.pi := mul_pos ha hpi
+                                        -- 実数の順序体における積の正値性（`a → a, b → π`）
   have hapine : a * Real.pi ≠ 0 := fun h => ((real_lt_iff_le_and_ne 0 _).1 hapi).2 h.symm
                                         -- `def_real_strict_order` の `≠` の側（`x → 0, y → aπ`）と等号の対称律
   have hapi2 : 0 < a * Real.pi / 2 := by
-    have h : 0 < a * Real.pi * (1 / 2) := real_product_of_positives_is_positive _ _ hapi (by norm_num)
-                                        -- `0 < 1/2`（有理数の大小比較）と `real_product_of_positives_is_positive`
+    have h : 0 < a * Real.pi * (1 / 2) := mul_pos hapi (by norm_num)
+                                        -- `0 < 1/2`（有理数の大小比較）と 実数の順序体における積の正値性
     rwa [mul_one_div] at h
-  have hapir : 0 < a * Real.pi * r Real.pi := real_product_of_positives_is_positive _ _ hapi (hrpos Real.pi)  -- 同じ理由（`b → r(π)`）
+  have hapir : 0 < a * Real.pi * r Real.pi := mul_pos hapi (hrpos Real.pi)  -- 同じ理由（`b → r(π)`）
   have hapirne : a * Real.pi * r Real.pi ≠ 0 := fun h => ((real_lt_iff_le_and_ne 0 _).1 hapir).2 h.symm
                                         -- `def_real_strict_order` の `≠` の側（`x → 0, y → aπr(π)`）と等号の対称律
   have hinvapir : 0 < (a * Real.pi * r Real.pi)⁻¹ := real_inverse_of_positive_is_positive _ hapir
                                         -- `real_inverse_of_positive_is_positive`（`a → aπr(π)`）
   have h2apir : 0 < 2 / (a * Real.pi * r Real.pi) := by
     have h : 0 < 2 * (a * Real.pi * r Real.pi)⁻¹ :=
-      real_product_of_positives_is_positive _ _ real_zero_less_than_two hinvapir
-                                        -- `real_zero_less_than_two` と `real_product_of_positives_is_positive`（`a → 2, b → (aπr(π))^{-1}`）
+      mul_pos real_zero_less_than_two hinvapir
+                                        -- `real_zero_less_than_two` と 実数の順序体における積の正値性（`a → 2, b → (aπr(π))^{-1}`）
     rwa [← real_div_eq_mul_inv 2 _ hapirne] at h
                                         -- `def_real_quotient`（`y → 2, z → aπr(π)`）を右辺から左辺へ
   have hδ2ne : δ ^ 2 ≠ 0 := fun h => ((real_lt_iff_le_and_ne 0 _).1 hδsq).2 h.symm
@@ -478,8 +478,8 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
   have hinvδ2 : 0 < (δ ^ 2)⁻¹ := real_inverse_of_positive_is_positive _ hδsq
                                         -- `real_inverse_of_positive_is_positive`（`a → δ²`）
   have hpiδ2 : 0 < Real.pi / δ ^ 2 := by
-    have h : 0 < Real.pi * (δ ^ 2)⁻¹ := real_product_of_positives_is_positive _ _ hpi hinvδ2
-                                        -- `real_product_of_positives_is_positive`（`a → π, b → (δ²)^{-1}`）
+    have h : 0 < Real.pi * (δ ^ 2)⁻¹ := mul_pos hpi hinvδ2
+                                        -- 実数の順序体における積の正値性（`a → π, b → (δ²)^{-1}`）
     rwa [← real_div_eq_mul_inv Real.pi _ hδ2ne] at h
                                         -- `def_real_quotient`（`y → π, z → δ²`）を右辺から左辺へ
   -- 背理法: `r(π) ≤ aπ/2` なら `r(π)² < r(π)²`

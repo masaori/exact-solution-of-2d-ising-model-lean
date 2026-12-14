@@ -31,11 +31,27 @@
   （`dvd_succ_sub_iff_eq_nextSite`）にまとめてある。原文の場合分けは、この一意性を
   `k_2 = k_1 + 1` と `k_1 = M, k_2 = 1` に手で分けたものにほかならない。
 -/
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSum
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionH1H2V1V2
 import Ising2D.RoutesNotAdopted.IntegerMomentum.DefinitionHatZHatY
 
 namespace Ising2D
+
+section SumSmulMul
+
+variable {R : Type*} [Ring R] {S : Type*} [CommSemiring S] [Algebra S R]
+variable {ι κ : Type*} [Fintype ι] [Fintype κ]
+
+/-- 線型結合どうしの積の展開 `(∑ᵢ cᵢ xᵢ)(∑ⱼ dⱼ yⱼ) = ∑ᵢ∑ⱼ (cᵢdⱼ) (xᵢ yⱼ)`。 -/
+theorem sum_smul_mul_sum_smul (c : ι → S) (d : κ → S) (x : ι → R) (y : κ → R) :
+    (∑ i, c i • x i) * (∑ j, d j • y j) = ∑ i, ∑ j, (c i * d j) • (x i * y j) := by
+  rw [Finset.sum_mul_sum]
+  exact Finset.sum_congr rfl fun i _ =>
+    Finset.sum_congr rfl fun j _ => smul_mul_smul_comm _ _ _ _
+
+end SumSmulMul
 
 variable {M : ℕ}
 

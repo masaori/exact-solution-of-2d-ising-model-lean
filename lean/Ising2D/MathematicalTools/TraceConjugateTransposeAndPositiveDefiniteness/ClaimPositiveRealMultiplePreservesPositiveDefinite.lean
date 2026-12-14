@@ -17,7 +17,7 @@
 | --- | --- |
 | エルミート性（`real_multiple_of_hermitian_is_hermitian`） | `real_multiple_isHermitian` |
 | 正値性の 13 行の鎖 | `conjugate_bilinear_value_of_positive_real_multiple` の `calc` の 13 段 |
-| `α, r ∈ ℝ_{>0}` なので `αr ∈ ℝ_{>0}`（`real_product_of_positives_is_positive`） | `real_product_of_positives_is_positive` |
+| `α, r ∈ ℝ_{>0}` なので `αr ∈ ℝ_{>0}`（実数の順序体における積の正値性） | 実数の順序体における積の正値性 |
 
 - 人手の鎖の「分配律を項の数だけ繰り返す」（`complex_numbers_form_a_field`）は、mathlib の `Finset.mul_sum` を、
   人手と同じ 1 行に当たる段の中でだけ使う。積の結合律・可換律は、主張から取り出した `complex_numbers_form_a_field_mul_assoc`・`complex_numbers_form_a_field_mul_comm` を各項へ 1 回ずつ引く。
@@ -70,6 +70,6 @@ theorem positive_real_multiple_preserves_positive_definite {n : ℕ} {A : Matrix
   refine ⟨real_multiple_isHermitian α hA.1, fun x hx => ?_⟩                       -- エルミート性
   -- `A` が正定値なので `x^*Ax = r_ℂ` を満たす `r ∈ ℝ_{>0}` がある
   obtain ⟨r, hr, hrA⟩ := hA.2 x hx
-  exact ⟨α * r, real_product_of_positives_is_positive α r hα hr, conjugate_bilinear_value_of_positive_real_multiple α A x hrA⟩  -- `real_product_of_positives_is_positive`（`a → α, b → r`）
+  exact ⟨α * r, mul_pos hα hr, conjugate_bilinear_value_of_positive_real_multiple α A x hrA⟩  -- 実数の順序体における積の正値性（`a → α, b → r`）
 
 end Ising2D

@@ -2734,7 +2734,7 @@ a_{\mathbb{C}} + b_{\mathbb{C}}
     kind: "claim",
     title: { text: "A finite sum of differences of real numbers is the difference of the finite sums" },
     labels: ["finite_sum_of_real_differences"],
-    lean: ["Ising2D.finite_sum_of_real_differences", "Ising2D.finite_sum_of_real_differences_succ", "Ising2D.finite_sum_of_real_differences_step"],
+    lean: ["Ising2D.finite_sum_of_real_differences_succ", "Ising2D.finite_sum_of_real_differences_step"],
     statement: [
       paragraph([
         "Let ",
@@ -2979,7 +2979,7 @@ a_{\mathbb{C}} + b_{\mathbb{C}}
     kind: "claim",
     title: { text: "A finite sum of negations of real numbers is the negation of the finite sum" },
     labels: ["finite_sum_of_negated_real_numbers"],
-    lean: ["Ising2D.finite_sum_of_negated_real_numbers", "Ising2D.finite_sum_of_negated_real_numbers_succ"],
+    lean: ["Ising2D.finite_sum_of_negated_real_numbers_succ"],
     statement: [
       paragraph([
         "Let ",
@@ -3042,7 +3042,7 @@ a_{\mathbb{C}} + b_{\mathbb{C}}
     kind: "claim",
     title: { text: "A common real factor can be taken out of a finite sum" },
     labels: ["finite_sum_of_real_scalar_multiples"],
-    lean: ["Ising2D.finite_sum_of_real_scalar_multiples", "Ising2D.finite_sum_of_real_scalar_multiples_succ", "Ising2D.finite_sum_of_real_scalar_multiples_fintype"],
+    lean: ["Ising2D.finite_sum_of_real_scalar_multiples_succ"],
     statement: [
       paragraph([
         "Let ",

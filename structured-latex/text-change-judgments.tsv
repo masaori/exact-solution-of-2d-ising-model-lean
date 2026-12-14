@@ -1,5 +1,6 @@
 # 基準の版（commit c22c2e2d の本文）から変わった本文のブロックの判定表。判定の種類と意味は docs/ゴール台帳.md の本文の段の節が正本である。
 # 一行に「ブロック<TAB>変化<TAB>今の中身のハッシュ<TAB>判定<TAB>理由」。tools/verify-text-changes-are-judged.ts が確かめる。
+kronecker_multilinear	変更	c00afe292150c14f	欠け	クロネッカー積の各因子についての線型性の証明で、有限個の行列の和とスカラー倍の成分表示に使う主張の引用を補い、複素数の分配律・結合律・可換律を各式変形の行に明記した。
 real_bilinear_value_of_symmetric_matrix_is_symmetric	変更	37afafc7ea7d2e92	組み・引用	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。 実数で述べる理由として psd_cauchy_schwarz と熱力学極限の章での使い方を紹介する文を外し、参照用ノート notes/non_ground_citation_sentences.ts へ移した（2026-12-13）。
 real_bilinear_value_is_additive_in_right_vector	変更	cb6507eecfb90e95	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
 real_bilinear_value_is_additive_in_left_vector	変更	b5db55045560289c	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。

@@ -2680,7 +2680,7 @@ a_{\mathbb{C}} + b_{\mathbb{C}}
     kind: "claim",
     title: { text: "実数の差の有限和は有限和の差" },
     labels: ["finite_sum_of_real_differences"],
-    lean: ["Ising2D.finite_sum_of_real_differences", "Ising2D.finite_sum_of_real_differences_succ", "Ising2D.finite_sum_of_real_differences_step"],
+    lean: ["Ising2D.finite_sum_of_real_differences_succ", "Ising2D.finite_sum_of_real_differences_step"],
     statement: [
       paragraph([
         math(String.raw`m \in \mathbb{Z}_{\geq 1}`),
@@ -2919,7 +2919,7 @@ a_{\mathbb{C}} + b_{\mathbb{C}}
     kind: "claim",
     title: { text: "実数の符号反転の有限和は有限和の符号反転" },
     labels: ["finite_sum_of_negated_real_numbers"],
-    lean: ["Ising2D.finite_sum_of_negated_real_numbers", "Ising2D.finite_sum_of_negated_real_numbers_succ"],
+    lean: ["Ising2D.finite_sum_of_negated_real_numbers_succ"],
     statement: [
       paragraph([
         math(String.raw`m \in \mathbb{Z}_{\geq 1}`),
@@ -2980,7 +2980,7 @@ a_{\mathbb{C}} + b_{\mathbb{C}}
     kind: "claim",
     title: { text: "実数の共通の因子は有限和の外へ出せる" },
     labels: ["finite_sum_of_real_scalar_multiples"],
-    lean: ["Ising2D.finite_sum_of_real_scalar_multiples", "Ising2D.finite_sum_of_real_scalar_multiples_succ", "Ising2D.finite_sum_of_real_scalar_multiples_fintype"],
+    lean: ["Ising2D.finite_sum_of_real_scalar_multiples_succ"],
     statement: [
       paragraph([
         math(String.raw`m \in \mathbb{Z}_{\geq 1}`),

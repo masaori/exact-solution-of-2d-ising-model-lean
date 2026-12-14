@@ -2492,7 +2492,7 @@ X - (-Y)
     kind: "claim",
     title: { text: "The anticommutator of two finite sums of scalar multiples equals the double sum of the anticommutators" },
     labels: ["anticommutator_of_finite_sums_of_scalar_multiples"],
-    lean: ["Ising2D.acomm_sum_smul"],
+    lean: ["Ising2D.matAcomm_sum_smul"],
     statement: [
       paragraph([
         "Let ",
@@ -5199,14 +5199,24 @@ G(X - W)
 \left(A_1\boxtimes\cdots\boxtimes\left(\sum_{a=1}^{r}c_aB_a\right)\boxtimes\cdots\boxtimes A_M\right)_{\nu(I),\nu(J)}
 &= \left(\prod_{k\neq j}(A_k)_{i_kj_k}\right)\left(\sum_{a=1}^{r}c_aB_a\right)_{i_jj_j}
 &&(\because \boxtimes \text{: definition}) \\
+&= \left(\prod_{k\neq j}(A_k)_{i_kj_k}\right)\sum_{a=1}^{r}(c_aB_a)_{i_jj_j}
+&&(\because \blkref{finite_sum_of_matrices_entrywise}) \\
 &= \left(\prod_{k\neq j}(A_k)_{i_kj_k}\right)\left(\sum_{a=1}^{r}c_a(B_a)_{i_jj_j}\right)
-&&(\because \text{the sum and scalar multiple of matrices are entrywise operations}) \\
+&&(\because \blkref{def_matrix_scalar_multiple}) \\
+&= \sum_{a=1}^{r}\left(\prod_{k\neq j}(A_k)_{i_kj_k}\right)\left(c_a(B_a)_{i_jj_j}\right)
+&&(\because \blkref{complex_numbers_form_a_field}\text{: distributivity}) \\
+&= \sum_{a=1}^{r}\left(\left(\prod_{k\neq j}(A_k)_{i_kj_k}\right)c_a\right)(B_a)_{i_jj_j}
+&&(\because \blkref{complex_numbers_form_a_field}\text{: associativity}) \\
+&= \sum_{a=1}^{r}\left(c_a\left(\prod_{k\neq j}(A_k)_{i_kj_k}\right)\right)(B_a)_{i_jj_j}
+&&(\because \blkref{complex_numbers_form_a_field}\text{: commutativity}) \\
 &= \sum_{a=1}^{r}c_a\left(\prod_{k\neq j}(A_k)_{i_kj_k}\right)(B_a)_{i_jj_j}
-&&(\because \text{distributivity of complex numbers}) \\
+&&(\because \blkref{complex_numbers_form_a_field}\text{: associativity}) \\
 &= \sum_{a=1}^{r}c_a\left(A_1\boxtimes\cdots\boxtimes B_a\boxtimes\cdots\boxtimes A_M\right)_{\nu(I),\nu(J)}
 &&(\because \boxtimes \text{: definition}) \\
+&= \sum_{a=1}^{r}\left(c_a\left(A_1\boxtimes\cdots\boxtimes B_a\boxtimes\cdots\boxtimes A_M\right)\right)_{\nu(I),\nu(J)}
+&&(\because \blkref{def_matrix_scalar_multiple}) \\
 &= \left(\sum_{a=1}^{r}c_a\left(A_1\boxtimes\cdots\boxtimes B_a\boxtimes\cdots\boxtimes A_M\right)\right)_{\nu(I),\nu(J)}
-&&(\because \text{the sum and scalar multiple of matrices are entrywise operations})
+&&(\because \blkref{finite_sum_of_matrices_entrywise})
 \end{aligned}`,
       ),
       paragraph([

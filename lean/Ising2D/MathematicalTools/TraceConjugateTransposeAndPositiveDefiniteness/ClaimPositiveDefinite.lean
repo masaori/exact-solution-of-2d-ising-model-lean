@@ -41,6 +41,7 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -289,7 +290,8 @@ section PosDef
 `T' := exp(-S/2)` が `T'T = I` を満たすこと（`exp_of_negative_is_left_inverse`）から `congruence_preserves_positive_definite` で示す。
 Lean も同じ段で示す: `I` の正定値は `identity_matrix_is_positive_definite_tensorPow`、`T'T = I` は `matExp_neg_mul_matExp_tensorPow`、
 合同は `congruence_preserves_positive_definite_tensorPow`（`A → I`, `B → T`, `B' → T'`）を引く。
-人手の `H := (1/2)_ℂ S` の `H^* = H`（`real_multiple_of_hermitian_is_hermitian` の `α = 1/2`）と、`T^* = T`（`exp_of_hermitian_is_hermitian` を
+人手の `H+H=S` の成分の鎖は `hdouble` の8段で、複素数の分配律と乗法の単位元を
+`complex_numbers_form_a_field_add_mul`・`complex_numbers_form_a_field_one_mul` で引く。人手の `H := (1/2)_ℂ S` の `H^* = H`（`real_multiple_of_hermitian_is_hermitian` の `α = 1/2`）と、`T^* = T`（`exp_of_hermitian_is_hermitian` を
 `H` に当てはめる）は、それぞれの具体版 `real_multiple_isHermitian_tensorPow`・`matExp_conjTranspose_of_conjTranspose_eq` を引き、
 人手の `exp(H)exp(H) = exp(H+H)`（`theorem_exp_product` の `K = ℂ`）はその具体版 `matrix_exp_product` を引く。 -/
 theorem posDef_exp_of_isHermitian {M : ℕ} (hd : 1 ≤ Fintype.card (Conf M)) {S : TensorPow M} (hS : S.IsHermitian) :
@@ -298,22 +300,39 @@ theorem posDef_exp_of_isHermitian {M : ℕ} (hd : 1 ≤ Fintype.card (Conf M)) {
   set X : TensorPow M := ((1 / 2 : ℝ) : ℂ) • S with hX
   -- 人手の `H^* = H`（`real_multiple_of_hermitian_is_hermitian` の `α = 1/2`）
   have hhalf : X.IsHermitian := real_multiple_isHermitian_tensorPow (1 / 2) hS
-  have hsq : NormedSpace.exp X * NormedSpace.exp X = NormedSpace.exp S := by
-    -- 人手の `exp(H)exp(H) = exp(H+H)`（`theorem_exp_product` の `K = ℂ` と `HH = HH`）
-    rw [matrix_exp_product X X rfl, hX, ← two_smul ℂ, smul_smul]
-    norm_num
+  have hdouble : X + X = S := by
+    apply Matrix.ext
+    intro i j
+    calc
+      (X + X) i j = X i j + X i j := Matrix.add_apply _ _ _ _
+      _ = (((1 / 2 : ℝ) : ℂ) * S i j) + (((1 / 2 : ℝ) : ℂ) * S i j) := by
+        simp only [hX, Matrix.smul_apply, smul_eq_mul]
+      _ = ((((1 / 2 : ℝ) : ℂ) + ((1 / 2 : ℝ) : ℂ)) * S i j) :=
+        (complex_numbers_form_a_field_add_mul _ _ _).symm
+      _ = ((⟨(1 / 2 : ℝ), 0⟩ : ℂ) + ⟨(1 / 2 : ℝ), 0⟩) * S i j := rfl
+      _ = (⟨(1 / 2 : ℝ) + (1 / 2 : ℝ), 0 + 0⟩ : ℂ) * S i j := by
+        rw [complex_mk_add_mk]
+      _ = (⟨(1 : ℝ), 0⟩ : ℂ) * S i j := by norm_num
+      _ = (1 : ℂ) * S i j := rfl
+      _ = S i j := complex_numbers_form_a_field_one_mul _
+  set T : TensorPow M := NormedSpace.exp X with hTdef
   -- 人手 `T^* = T`（`exp_of_hermitian_is_hermitian`、`S → H = S/2`）
-  have hT : (NormedSpace.exp X)ᴴ = NormedSpace.exp X := matExp_conjTranspose_of_conjTranspose_eq hd X hhalf
+  have hT : Tᴴ = T := by
+    rw [hTdef]
+    exact matExp_conjTranspose_of_conjTranspose_eq hd X hhalf
   -- 人手 `T'T = I`（`exp_of_negative_is_left_inverse` を `H` に当てはめる。`T' := exp(-H)`）
-  have hT' : matExp (-X) * NormedSpace.exp X = 1 := matExp_neg_mul_matExp_tensorPow X
+  have hT' : matExp (-X) * T = 1 := by
+    rw [hTdef]
+    exact matExp_neg_mul_matExp_tensorPow X
   -- 人手の主の鎖 `exp(S) = exp(H+H) = exp(H)exp(H) = TT = T^*T = T^*(IT)`
-  have hchain : NormedSpace.exp S = (NormedSpace.exp X)ᴴ * (1 * NormedSpace.exp X) :=
+  have hchain : NormedSpace.exp S = Tᴴ * (1 * T) :=
     calc NormedSpace.exp S
-        = NormedSpace.exp X * NormedSpace.exp X := hsq.symm
-                                  -- `H+H = S`、`theorem_exp_product`（`K = ℂ`、`HH = HH`）、`T` の定義
-      _ = (NormedSpace.exp X)ᴴ * NormedSpace.exp X := by rw [hT]               -- `T^* = T`
-      _ = (NormedSpace.exp X)ᴴ * (1 * NormedSpace.exp X) := by
-          rw [identity_matrix_mul_tensorPow]                                     -- `identity_matrix_is_left_unit_of_mat_mult`
+        = NormedSpace.exp (X + X) := by rw [hdouble]                -- `H+H = S`
+      _ = NormedSpace.exp X * NormedSpace.exp X :=
+        (matrix_exp_product X X rfl).symm                       -- `theorem_exp_product`
+      _ = T * T := by rw [hTdef]                                -- `T` の定義
+      _ = Tᴴ * T := by rw [hT]                                   -- `T^* = T`
+      _ = Tᴴ * (1 * T) := by rw [identity_matrix_mul_tensorPow] -- `identity_matrix_is_left_unit_of_mat_mult`
   -- 人手 `identity_matrix_is_positive_definite` より `I` は正定値、`T'T = I` なので
   -- `congruence_preserves_positive_definite`（`A = I`, `B = T`, `B' = T'`）より `T^*(IT)` は正定値
   rw [hchain]

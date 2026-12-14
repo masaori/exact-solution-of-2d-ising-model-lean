@@ -9,7 +9,7 @@
 
 | 人手の段 | Lean |
 | --- | --- |
-| 準備: `real_product_of_positives_is_positive` より `ab > 0` | `real_product_of_positives_is_positive` |
+| 準備: 実数の順序体における積の正値性 より `ab > 0` | 実数の順序体における積の正値性 |
 | 準備の鎖 `exp(log a + log b) = exp(log a)exp(log b) = ab` | `hprep` の 2 段の `calc` |
 | 本体の鎖 `log(ab) = log(exp(log a + log b)) = log a + log b` | 2 段の `calc` |
 
@@ -38,7 +38,7 @@ theorem real_log_of_product {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
                                         -- `scalar_exp_product` を右辺から左辺へ
       _ = a * b := by rw [Real.exp_log ha, Real.exp_log hb]
                                         -- `def_real_logarithm_positive` の `exp(log y) = y` を 2 箇所へ
-  refine ⟨real_product_of_positives_is_positive a b ha hb, ?_⟩  -- 準備: `real_product_of_positives_is_positive`（`a → a, b → b`）
+  refine ⟨mul_pos ha hb, ?_⟩  -- 準備: 実数の順序体における積の正値性（`a → a, b → b`）
   calc Real.log (a * b)
       = Real.log (Real.exp (Real.log a + Real.log b)) := by rw [hprep]
                                         -- 準備の鎖

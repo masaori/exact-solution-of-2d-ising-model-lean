@@ -23,6 +23,9 @@ import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Matrix.Basic
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
 
@@ -42,43 +45,6 @@ theorem acomm_comm (a b : R) : acomm a b = acomm b a := by
   simp [acomm, add_comm]
 
 end Ring
-
-/-! ## 反交換子の双線型性（線型結合の展開）
-
-`acomm_sum_smul` は、本文の `anticommutator_of_finite_sums_of_scalar_multiples`（`Mat(n, ℂ)` の反交換子
-`[X, W]_+` についての主張）を任意の環 `R` へ一般化した形である。本文どおりの `Mat(n, ℂ)` と `matAcomm`（下の節）についての
-具体版は無く、証明も本文の成分ごとの計算ではなく `Finset.sum_mul_sum` による。
-左の引数だけの線型性 `acomm_sum_smul_left` は、使うのが本文から退避した主張の形式化だけなので、
-`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimZYLinearlyIndependent.lean` に置く。 -/
-
-section Bilinear
-
-variable {R : Type*} [Ring R] {S : Type*} [CommSemiring S] [Algebra S R]
-variable {ι κ : Type*} [Fintype ι] [Fintype κ]
-
-/-- 線型結合どうしの積の展開 `(∑ᵢ cᵢ xᵢ)(∑ⱼ dⱼ yⱼ) = ∑ᵢ∑ⱼ (cᵢdⱼ) (xᵢ yⱼ)`。 -/
-theorem sum_smul_mul_sum_smul (c : ι → S) (d : κ → S) (x : ι → R) (y : κ → R) :
-    (∑ i, c i • x i) * (∑ j, d j • y j) = ∑ i, ∑ j, (c i * d j) • (x i * y j) := by
-  rw [Finset.sum_mul_sum]
-  exact Finset.sum_congr rfl fun i _ =>
-    Finset.sum_congr rfl fun j _ => smul_mul_smul_comm _ _ _ _
-
-/-- 反交換子の両引数を線型結合で展開する:
-`[∑ᵢ cᵢ xᵢ, ∑ⱼ dⱼ yⱼ]₊ = ∑ᵢ∑ⱼ (cᵢdⱼ) [xᵢ, yⱼ]₊`。 -/
-theorem acomm_sum_smul (c : ι → S) (d : κ → S) (x : ι → R) (y : κ → R) :
-    acomm (∑ i, c i • x i) (∑ j, d j • y j)
-      = ∑ i, ∑ j, (c i * d j) • acomm (x i) (y j) := by
-  have hBA : (∑ j, d j • y j) * (∑ i, c i • x i)
-      = ∑ i, ∑ j, (c i * d j) • (y j * x i) := by
-    rw [sum_smul_mul_sum_smul, Finset.sum_comm]
-    exact Finset.sum_congr rfl fun i _ =>
-      Finset.sum_congr rfl fun j _ => by rw [mul_comm]
-  rw [acomm_def, sum_smul_mul_sum_smul, hBA, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun j _ => by rw [acomm_def, smul_add]
-
-end Bilinear
 
 /-! ## 原文と 1 対 1 に対応する具体版（複素行列）
 
@@ -105,13 +71,143 @@ variable {n : ℕ}
 def matComm (x y : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ := x * y - y * x
 
 /-- 原文の反交換子 `[x, y]₊ := x y + y x`（複素行列に対する演算として定義）。 -/
-def matAcomm (x y : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ := x * y + y * x
+def matAcomm {m : Type*} [Fintype m] (x y : Matrix m m ℂ) : Matrix m m ℂ := x * y + y * x
 
 @[simp]
 theorem matComm_def (x y : Matrix (Fin n) (Fin n) ℂ) : matComm x y = x * y - y * x := rfl
 
 @[simp]
-theorem matAcomm_def (x y : Matrix (Fin n) (Fin n) ℂ) : matAcomm x y = x * y + y * x := rfl
+theorem matAcomm_def {m : Type*} [Fintype m] (x y : Matrix m m ℂ) : matAcomm x y = x * y + y * x := rfl
+
+private theorem sum_add_complex_fintype {α : Type*} [Fintype α]
+    (a b : α → ℂ) :
+    Finset.univ.sum (fun i : α => a i + b i) =
+      Finset.univ.sum a + Finset.univ.sum b := by
+  let e : α ≃ Fin (Fintype.card α) := Fintype.equivFin α
+  calc
+    Finset.univ.sum (fun i : α => a i + b i) =
+        Finset.univ.sum (fun j : Fin (Fintype.card α) => a (e.symm j) + b (e.symm j)) :=
+      (Fintype.sum_equiv e.symm _ _ (fun _ => rfl)).symm
+    _ = (∑ j : Fin (Fintype.card α), a (e.symm j)) +
+        ∑ j : Fin (Fintype.card α), b (e.symm j) :=
+      finite_sum_of_complex_sums _ _ _
+    _ = Finset.univ.sum a + Finset.univ.sum b := by
+      rw [Fintype.sum_equiv e.symm (fun j => a (e.symm j)) a (fun _ => rfl),
+        Fintype.sum_equiv e.symm (fun j => b (e.symm j)) b (fun _ => rfl)]
+
+private theorem complex_coeff_reorder (a b x y : ℂ) :
+    (a * x) * (b * y) = (a * b) * (x * y) := by
+  calc
+    (a * x) * (b * y) = a * (x * (b * y)) := complex_numbers_form_a_field_mul_assoc _ _ _
+    _ = a * ((x * b) * y) := by rw [← complex_numbers_form_a_field_mul_assoc x b y]
+    _ = a * ((b * x) * y) := by rw [complex_numbers_form_a_field_mul_comm x b]
+    _ = a * (b * (x * y)) := by rw [complex_numbers_form_a_field_mul_assoc b x y]
+    _ = (a * b) * (x * y) := (complex_numbers_form_a_field_mul_assoc a b (x * y)).symm
+
+/-- **`anticommutator_of_finite_sums_of_scalar_multiples`**: 複素行列のスカラー倍の有限和どうしについて、反交換子を成分ごとに展開する。 -/
+theorem matAcomm_sum_smul {m ι κ : Type*} [Fintype m] [Fintype ι] [Fintype κ]
+    (c : ι → ℂ) (d : κ → ℂ)
+    (X : ι → Matrix m m ℂ) (W : κ → Matrix m m ℂ) :
+    matAcomm (∑ i, c i • X i) (∑ j, d j • W j) =
+      ∑ i, ∑ j, (c i * d j) • matAcomm (X i) (W j) := by
+  classical
+  ext p q
+  let S : Matrix m m ℂ := ∑ i, c i • X i
+  let T : Matrix m m ℂ := ∑ j, d j • W j
+  have hcomm (z w : ℂ) : z * w = w * z := complex_numbers_form_a_field_mul_comm z w
+  have hdistrib (z w u : ℂ) : z * (w + u) = z * w + z * u :=
+    complex_numbers_form_a_field_mul_add z w u
+  change matAcomm S T p q = (∑ i, ∑ j, (c i * d j) • matAcomm (X i) (W j)) p q
+  calc
+    matAcomm S T p q = (S * T + T * S) p q := by rw [matAcomm_def]
+    _ = (S * T) p q + (T * S) p q := Matrix.add_apply _ _ _ _
+    _ = (∑ l : m, S p l * T l q) + ∑ l : m, T p l * S l q := by
+      simp only [Matrix.mul_apply]
+    _ = (∑ l : m, (∑ i : ι, (c i • X i) p l) * (∑ j : κ, (d j • W j) l q)) +
+        ∑ l : m, (∑ j : κ, (d j • W j) p l) * (∑ i : ι, (c i • X i) l q) := by
+      simp only [S, T, finite_sum_of_matrices_entrywise_fintype]
+    _ = (∑ l : m, (∑ i : ι, c i * X i p l) * (∑ j : κ, d j * W j l q)) +
+        ∑ l : m, (∑ j : κ, d j * W j p l) * (∑ i : ι, c i * X i l q) := by
+      simp only [Matrix.smul_apply, smul_eq_mul]
+    _ = (∑ l : m, (∑ i : ι, c i * X i p l) * (∑ j : κ, d j * W j l q)) +
+        ∑ l : m, (∑ i : ι, c i * X i l q) * (∑ j : κ, d j * W j p l) := by
+      apply congrArg₂ (· + ·) rfl
+      apply Finset.sum_congr rfl
+      intro l _
+      exact hcomm _ _
+    _ = (∑ l : m, ∑ i : ι, (c i * X i p l) * (∑ j : κ, d j * W j l q)) +
+        ∑ l : m, ∑ i : ι, (c i * X i l q) * (∑ j : κ, d j * W j p l) := by
+      simp only [Finset.sum_mul]
+    _ = (∑ l : m, ∑ i : ι, ∑ j : κ, (c i * X i p l) * (d j * W j l q)) +
+        ∑ l : m, ∑ i : ι, ∑ j : κ, (c i * X i l q) * (d j * W j p l) := by
+      simp only [Finset.mul_sum]
+    _ = (∑ l : m, ∑ i : ι, ∑ j : κ, (c i * d j) * (X i p l * W j l q)) +
+        ∑ l : m, ∑ i : ι, ∑ j : κ, (c i * d j) * (W j p l * X i l q) := by
+      apply congrArg₂ (· + ·)
+      · refine Finset.sum_congr rfl fun l _ => ?_
+        refine Finset.sum_congr rfl fun i _ => ?_
+        refine Finset.sum_congr rfl fun j _ => ?_
+        exact complex_coeff_reorder (c i) (d j) (X i p l) (W j l q)
+      · refine Finset.sum_congr rfl fun l _ => ?_
+        refine Finset.sum_congr rfl fun i _ => ?_
+        refine Finset.sum_congr rfl fun j _ => ?_
+        calc
+          (c i * X i l q) * (d j * W j p l)
+              = (c i * d j) * (X i l q * W j p l) :=
+                complex_coeff_reorder _ _ _ _
+          _ = (c i * d j) * (W j p l * X i l q) := by rw [hcomm (X i l q) (W j p l)]
+    _ = (∑ i : ι, ∑ l : m, ∑ j : κ, (c i * d j) * (X i p l * W j l q)) +
+        ∑ i : ι, ∑ l : m, ∑ j : κ, (c i * d j) * (W j p l * X i l q) := by
+      apply congrArg₂ (· + ·) <;> exact Finset.sum_comm
+    _ = (∑ i : ι, ∑ j : κ, ∑ l : m, (c i * d j) * (X i p l * W j l q)) +
+        ∑ i : ι, ∑ j : κ, ∑ l : m, (c i * d j) * (W j p l * X i l q) := by
+      apply congrArg₂ (· + ·)
+      · exact Finset.sum_congr rfl fun i _ => Finset.sum_comm
+      · exact Finset.sum_congr rfl fun i _ => Finset.sum_comm
+    _ = ∑ i : ι,
+        ((∑ j : κ, ∑ l : m, (c i * d j) * (X i p l * W j l q)) +
+         ∑ j : κ, ∑ l : m, (c i * d j) * (W j p l * X i l q)) := by
+      simp only [sum_add_complex_fintype]
+    _ = ∑ i : ι, ∑ j : κ,
+        ((∑ l : m, (c i * d j) * (X i p l * W j l q)) +
+         ∑ l : m, (c i * d j) * (W j p l * X i l q)) := by
+      exact Finset.sum_congr rfl fun i _ => by simp only [sum_add_complex_fintype]
+    _ = ∑ i : ι, ∑ j : κ,
+        ((c i * d j) * (∑ l : m, X i p l * W j l q) +
+         (c i * d j) * (∑ l : m, W j p l * X i l q)) := by
+      simp only [Finset.mul_sum]
+    _ = ∑ i : ι, ∑ j : κ,
+        (c i * d j) * ((∑ l : m, X i p l * W j l q) +
+                       ∑ l : m, W j p l * X i l q) := by
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
+        (hdistrib _ _ _).symm
+    _ = ∑ i : ι, ∑ j : κ,
+        (c i * d j) * ((X i * W j) p q + (W j * X i) p q) := by
+      simp only [Matrix.mul_apply]
+    _ = ∑ i : ι, ∑ j : κ,
+        (c i * d j) * (X i * W j + W j * X i) p q := by
+      simp only [Matrix.add_apply]
+    _ = ∑ i : ι, ∑ j : κ, (c i * d j) * (matAcomm (X i) (W j)) p q := by
+      simp only [matAcomm_def]
+    _ = ∑ i : ι, ∑ j : κ, ((c i * d j) • matAcomm (X i) (W j)) p q := by
+      simp only [Matrix.smul_apply, smul_eq_mul]
+    _ = ∑ i : ι, (∑ j : κ, (c i * d j) • matAcomm (X i) (W j)) p q := by
+      exact Finset.sum_congr rfl fun i _ =>
+        (finite_sum_of_matrices_entrywise_fintype
+          (fun j : κ => (c i * d j) • matAcomm (X i) (W j)) p q).symm
+    _ = (∑ i : ι, ∑ j : κ, (c i * d j) • matAcomm (X i) (W j)) p q := by
+      exact (finite_sum_of_matrices_entrywise_fintype
+        (fun i : ι => ∑ j : κ, (c i * d j) • matAcomm (X i) (W j)) p q).symm
+
+/-- 複素行列で使う `acomm` の形を、成分計算による具体定理へ結ぶ。 -/
+theorem acomm_sum_smul {m ι κ : Type*} [Fintype m] [DecidableEq m] [Fintype ι] [Fintype κ]
+    (c : ι → ℂ) (d : κ → ℂ)
+    (X : ι → Matrix m m ℂ) (W : κ → Matrix m m ℂ) :
+    acomm (∑ i, c i • X i) (∑ j, d j • W j) =
+      ∑ i, ∑ j, (c i * d j) • acomm (X i) (W j) := by
+  change matAcomm (∑ i, c i • X i) (∑ j, d j • W j) =
+    ∑ i, ∑ j, (c i * d j) • matAcomm (X i) (W j)
+  exact matAcomm_sum_smul c d X W
 
 /-- **`<commutator_via_anticommutators>` の具体版（原文と 1 対 1 に対応する形）**:
 `n ∈ ℤ_{≥1}`、`a, b, c ∈ Mat(n, ℂ)` について `[a b, c] = a [b, c]₊ - [a, c]₊ b`。
