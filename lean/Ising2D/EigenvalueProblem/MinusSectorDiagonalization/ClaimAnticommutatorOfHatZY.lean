@@ -32,7 +32,8 @@
   `finite_sum_with_single_nonzero_term` は `finite_sum_with_single_nonzero_term_fintype`、`complex_times_zero_is_zero` は
   `complex_times_zero_is_zero`、`complex_numbers_form_a_field` の積の単位元・結合律・交換律は
   `complex_numbers_form_a_field_mul_one`・`_mul_assoc`・`_mul_comm`。
-* 準備 2 の複素数の鎖（`anticomm_exponent_complex_chain`）と、`exp_sum` を人手の読みの形に当てた
+* 準備 2 の複素数の鎖は `hatZY_anticomm_exponent_complex_chain` に置き、二項の和の包含は
+  `real_inclusion_preserves_finite_sum` の具体版から得る。`exp_sum` を人手の読みの形に当てた
   `exp_sum_as_I_mul_real` は、位相の角度に依らないので (+) の側のファイルのものを使う。
 
 ## (+) の側との違い（本文の注のとおり）
@@ -53,6 +54,8 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimAddAndSubtractZeroMatrix
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
 
 namespace Ising2D
 
@@ -94,6 +97,23 @@ theorem finite_sum_smul_one_tensorPow_of_ne_zero {K : ℕ} :
     ∀ (n : ℕ), n ≠ 0 → ∀ (c : Fin n → ℂ) (A : TensorPow K), ∑ j, c j • A = (∑ j, c j) • A
   | 0, h, _, _ => absurd rfl h
   | r + 1, _, c, A => finite_sum_smul_one_tensorPow r c A
+
+/-- `Mat(2^M, ℂ)` の零行列の有限和。添字が空でない場合は、成分を番号で読んで
+本文の `finite_sum_of_zero_matrices` を当てる。 -/
+private theorem hatZY_finite_sum_of_zero_matrices (M n : ℕ) :
+    ∑ _j : Fin n, (0 : TensorPow M) = 0 := by
+  by_cases hn : n = 0
+  · subst n
+    simp
+  · obtain ⟨r, hr⟩ := Nat.exists_eq_succ_of_ne_zero hn
+    subst n
+    apply Matrix.ext
+    intro i k
+    have h := congrArg
+      (fun A : Matrix (Fin (2 ^ M)) (Fin (2 ^ M)) ℂ =>
+        A (finFunctionFinEquiv i) (finFunctionFinEquiv k))
+      (finite_sum_of_zero_matrices (m := 2 ^ M) (n := 2 ^ M) r)
+    simpa only [Matrix.sum_apply, Matrix.zero_apply] using h
 
 /-- （読み）本文の `anticommutator_of_Z_and_Y` の行の注「右辺の `2Iδ` を、`2_ℂ I` の `δ` 倍と書いた」:
 `(2_ℂ δ) I = δ (2_ℂ I)`（`ℂ` の積の交換律と `scalar_multiple_is_associative`）。 -/
@@ -144,6 +164,19 @@ theorem integer_anticomm_exponent_real_chain (k μ ν : ℤ) :
     _ = -(2 * Real.pi * (k : ℝ) * ((-(μ + ν) : ℤ) : ℝ) / ((inclusionNNtoZZ M : ℤ) : ℝ)) := neg_div _ _
                                                                       -- ℝ で `(-a)/c = -(a/c)`
 
+/-- 本文の準備 2 の複素数の鎖。二項の包含には `real_inclusion_preserves_finite_sum` を使う。 -/
+private theorem hatZY_anticomm_exponent_complex_chain {a b y : ℝ} (h : a + b = -y) :
+    (-Complex.I) * (a : ℂ) + (-Complex.I) * (b : ℂ) = Complex.I * (y : ℂ) :=
+  calc (-Complex.I) * (a : ℂ) + (-Complex.I) * (b : ℂ)
+      = (-Complex.I) * ((a : ℂ) + (b : ℂ)) := (mul_add _ _ _).symm
+    _ = (-Complex.I) * ((a + b : ℝ) : ℂ) := by
+        have hsum := real_inclusion_of_finite_sum 2 (fun j : Fin 2 => if j = 0 then a else b)
+        simpa only [Fin.sum_univ_two, show (1 : Fin 2) ≠ 0 by decide,
+          if_true, if_false] using congrArg (fun z : ℂ => (-Complex.I) * z) hsum
+    _ = (-Complex.I) * ((-y : ℝ) : ℂ) := by rw [h]
+    _ = -(Complex.I * ((-y : ℝ) : ℂ)) := neg_I_mul_eq_neg_of_I_mul _
+    _ = Complex.I * (y : ℂ) := neg_I_mul_real_neg_eq_I_mul y
+
 /-- **`anticommutator_of_hat_Z_Y`** 第 2 式: `[Ẑ_μ, Ŷ_ν]₊ = 0`（二重和のすべての項が `0`）。 -/
 theorem acomm_integerHatZ_integerHatY (μ ν : ℤ) :
     acomm (integerHatZ M μ) (integerHatY M ν) = 0 := by
@@ -178,7 +211,11 @@ theorem acomm_integerHatZ_integerHatY (μ ν : ℤ) :
     _ = ∑ j : Fin M, ∑ k : Fin M, (0 : TensorPow M) := by
         simp_rw [hzero]
       -- (∵ finite_sum_of_zero_matrices を各 j へ、続けて外側の和へ)
-    _ = 0 := by simp_rw [Finset.sum_const_zero]
+    _ = ∑ j : Fin M, (0 : TensorPow M) := by
+        refine Finset.sum_congr rfl fun _ _ => ?_
+        exact hatZY_finite_sum_of_zero_matrices M M
+                                                        -- `finite_sum_of_zero_matrices` を各 `j` へ
+    _ = 0 := hatZY_finite_sum_of_zero_matrices M M     -- `finite_sum_of_zero_matrices`
 
 /-! ## `μ, ν ∈ 𝓜̂` に絞った形（原文の主張そのもの。本文の 16 行の一続きの式変形） -/
 
@@ -246,7 +283,7 @@ theorem acomm_integerHatZ_integerHatZ_of_mem (hM : 2 ≤ M) {μ ν : ℤ}
           • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
-        rw [anticomm_exponent_complex_chain
+        rw [hatZY_anticomm_exponent_complex_chain
           (integer_anticomm_exponent_real_chain (M := M) (finIndexToZZ M j) μ ν)]
       -- (∵ exp_sum を N と κ で。準備 2 の読み)
     _ = ((M : ℂ) * deltaMod M (-(μ + ν)) 0) • ((2 : ℂ) • (1 : TensorPow M)) := by
@@ -328,7 +365,7 @@ theorem acomm_integerHatY_integerHatY_of_mem (hM : 2 ≤ M) {μ ν : ℤ}
           • ((2 : ℂ) • (1 : TensorPow M)) := by
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
-        rw [anticomm_exponent_complex_chain
+        rw [hatZY_anticomm_exponent_complex_chain
           (integer_anticomm_exponent_real_chain (M := M) (finIndexToZZ M j) μ ν)]
       -- (∵ exp_sum を N と κ で。準備 2 の読み)
     _ = ((M : ℂ) * deltaMod M (-(μ + ν)) 0) • ((2 : ℂ) • (1 : TensorPow M)) := by

@@ -10,6 +10,8 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationDistributesOverTensorPowSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleOfNegatedMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
 
 namespace Ising2D
 
@@ -21,12 +23,30 @@ variable {M : ℕ}
 noncomputable def epsProjMinus (M : ℕ) : TensorPow M :=
   (1 / 2 : ℂ) • (1 - epsilon M)
 
+private def projectorColumns {M : ℕ} (v : Conf M → ℂ) : TensorPow M :=
+  fun i _ => v i
+
+private theorem projectorVecSmulNeg {M : ℕ} (c : ℂ) (v : Conf M → ℂ) :
+    c • (-v) = -(c • v) := by
+  funext i
+  have h := congrArg (fun X : TensorPow M => X i default)
+    (smul_neg_matrix_tensorPow c (projectorColumns v))
+  simpa only [projectorColumns, Matrix.smul_apply, Matrix.neg_apply,
+    Pi.smul_apply, Pi.neg_apply] using h
+
+private theorem projectorVecOneSmul {M : ℕ} (v : Conf M → ℂ) :
+    (1 : ℂ) • v = v := by
+  funext i
+  have h := congrArg (fun X : TensorPow M => X i default)
+    (one_smul_tensorPow (projectorColumns v))
+  simpa only [projectorColumns, Matrix.smul_apply, Pi.smul_apply] using h
+
 /-- **本文 `epsilon_minus_projector_properties` (1)**。
 本文の `J := I+(-ε)` による鎖を一段ずつ辿る。 -/
 theorem epsProjMinus_sq : epsProjMinus M * epsProjMinus M = epsProjMinus M := by
   let J : TensorPow M := 1 + -epsilon M
   have hJ : (1 : TensorPow M) - epsilon M = J := by
-    simp only [J, sub_eq_add_neg]
+    exact sub_eq_add_neg_tensorPow _ _
   have hquarter : (1 / 2 : ℂ) * (1 / 2 : ℂ) = (1 / 4 : ℂ) :=
     calc (1 / 2 : ℂ) * (1 / 2 : ℂ)
         = ((1 / 2 : ℝ) : ℂ) * ((1 / 2 : ℝ) : ℂ) := by norm_num
@@ -72,13 +92,13 @@ theorem epsProjMinus_sq : epsProjMinus M * epsProjMinus M = epsProjMinus M := by
           rw [epsilon_mul_self]
     _ = (1 / 4 : ℂ) • ((1 + -epsilon M) + (1 + -epsilon M)) :=
           congrArg (fun Y : TensorPow M => (1 / 4 : ℂ) • ((1 + -epsilon M) + Y))
-            (Matrix.ext fun I K => by rw [tensorPow_add_apply, tensorPow_add_apply, add_comm])
+            (add_comm_tensorPow _ _)
     _ = (1 / 4 : ℂ) • ((2 : ℂ) • (1 + -epsilon M)) := by
           rw [two_smul]
     _ = ((1 / 4 : ℂ) * 2) • (1 + -epsilon M) :=
           scalar_multiple_is_associative_tensorPow _ _ _
     _ = (1 / 2 : ℂ) • (1 + -epsilon M) := by rw [hhalf]
-    _ = (1 / 2 : ℂ) • (1 - epsilon M) := by simp only [sub_eq_add_neg]
+    _ = (1 / 2 : ℂ) • (1 - epsilon M) := by rw [sub_eq_add_neg_tensorPow]
     _ = epsProjMinus M := rfl
 
 /-- **本文 `epsilon_minus_projector_properties` (2) の順向き**。
@@ -120,7 +140,7 @@ theorem epsProjMinus_mulVec_mem (x : Conf M → ℂ) :
     _ = (1 / 2 : ℂ) • (-(J *ᵥ y)) := by
           rw [show J = (1 : TensorPow M) + -epsilon M from rfl,
             Matrix.neg_mulVec]
-    _ = -((1 / 2 : ℂ) • (J *ᵥ y)) := by rw [smul_neg]
+    _ = -((1 / 2 : ℂ) • (J *ᵥ y)) := projectorVecSmulNeg _ _
     _ = -(((1 / 2 : ℂ) • J) *ᵥ y) := by rw [Matrix.smul_mulVec]
     _ = -(epsProjMinus M *ᵥ y) := by rw [epsProjMinus, hJ]
     _ = -y := by rw [hPy]
@@ -141,7 +161,7 @@ theorem epsProjMinus_mulVec_eq_self {f : Conf M → ℂ}
     _ = (1 / 2 : ℂ) • ((2 : ℂ) • f) := by rw [two_smul]
     _ = ((1 / 2 : ℂ) * 2) • f := by rw [smul_smul]
     _ = (1 : ℂ) • f := by norm_num
-    _ = f := one_smul ℂ f
+    _ = f := projectorVecOneSmul f
 
 /-- **本文 `epsilon_minus_projector_properties` (2)**: `im P^{(-)}=𝓕^{(-)}`。 -/
 theorem epsProjMinus_image :
@@ -162,7 +182,7 @@ theorem commute_epsProjMinus_of_commute_epsilon {X : TensorPow M}
   calc epsProjMinus M * X
       = ((1 / 2 : ℂ) • (1 - epsilon M)) * X := rfl
     _ = ((1 / 2 : ℂ) • (1 + -epsilon M)) * X := by
-          simp only [sub_eq_add_neg]
+          rw [sub_eq_add_neg_tensorPow]
     _ = (1 / 2 : ℂ) • ((1 + -epsilon M) * X) :=
           smul_mul_matrix_tensorPow _ _ _
     _ = (1 / 2 : ℂ) • (1 * X + (-epsilon M) * X) := by
@@ -181,7 +201,7 @@ theorem commute_epsProjMinus_of_commute_epsilon {X : TensorPow M}
     _ = X * ((1 / 2 : ℂ) • (1 + -epsilon M)) :=
           (mul_smul_matrix_tensorPow _ _ _).symm
     _ = X * ((1 / 2 : ℂ) • (1 - epsilon M)) := by
-          simp only [sub_eq_add_neg]
+          rw [sub_eq_add_neg_tensorPow]
     _ = X * epsProjMinus M := rfl
 
 /-- **本文 `epsilon_minus_projector_commutes_with_V2`**。 -/

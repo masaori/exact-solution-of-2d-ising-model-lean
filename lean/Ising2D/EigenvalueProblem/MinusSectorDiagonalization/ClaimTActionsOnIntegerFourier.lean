@@ -9,6 +9,7 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimExtractTaylorIn
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimFactorizationATheta
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimPairTimesMatrixTimesColumnAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 
 namespace Ising2D
 
@@ -83,9 +84,10 @@ private theorem TConj_V2_as_matExp_integer (M : ℕ) {K2 : ℝ}
       matExp ((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M) * X *
         matExp (-((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M)) := by
   let s2 := Real.sinh (2 * K2)
+  let a : ℝ := (2 * s2) ^ ((M : ℝ) / 2)
   let c : ℂ := (((2 * s2) ^ ((M : ℝ) / 2) : ℝ) : ℂ)
+  have ha : a ≠ 0 := ne_of_gt (V2_prefactor_pos hK2 M)
   let Y : TensorPow M := (Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M
-  have hcne : c ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt (V2_prefactor_pos hK2 M))
   have hu : (isUnit_V2 (M := M) hK2).unit = V2Units M hK2 := by
     apply Units.ext
     exact (isUnit_V2 (M := M) hK2).unit_spec
@@ -106,7 +108,13 @@ private theorem TConj_V2_as_matExp_integer (M : ℕ) {K2 : ℝ}
       rw [mul_smul_matrix_tensorPow]
     _ = (c * c⁻¹) • ((matExp Y * X) * matExp (-Y)) :=
       scalar_multiple_is_associative_tensorPow _ _ _
-    _ = (1 : ℂ) • ((matExp Y * X) * matExp (-Y)) := by rw [mul_inv_cancel₀ hcne]
+    _ = ((a : ℂ) * ((a⁻¹ : ℝ) : ℂ)) • ((matExp Y * X) * matExp (-Y)) := by
+      simp only [c, a, s2, Complex.ofReal_inv]
+    _ = (((a * a⁻¹ : ℝ) : ℂ)) • ((matExp Y * X) * matExp (-Y)) := by
+      rw [real_inclusion_mul]                         -- `real_inclusion_preserves_product`
+    _ = (((1 : ℝ) : ℂ)) • ((matExp Y * X) * matExp (-Y)) := by
+      rw [mul_inv_cancel₀ ha]                         -- `ℝ` で `a a⁻¹ = 1`
+    _ = (1 : ℂ) • ((matExp Y * X) * matExp (-Y)) := rfl
     _ = (matExp Y * X) * matExp (-Y) := one_smul_tensorPow _
     _ = matExp ((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M) * X *
           matExp (-((Complex.I * ((Kstar K2 : ℝ) : ℂ)) • H2 M)) := rfl

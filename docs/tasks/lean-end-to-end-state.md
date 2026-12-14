@@ -434,6 +434,8 @@
 
 ## 現在地
 
+2026-12-14: 負セクターの反交換関係と射影の可換性、整数 Fourier 成分への転送作用を本文の有限和・行列計算に合わせ、一対一の台帳から 11 行を削除した。反交換関係の本文には、実際に使う整数包含の和と差の根拠を明示した。
+
 2026-12-14: 奇固有空間への制限、負セクターの転送作用の二重和と零項、冪等行列の非零固定列、零モードを通る係数分解を本文の証明経路へ合わせ、一対一の台帳から 12 行を削除した。転送作用の残る 3 行は二行二列の逆元と単位行列の作用に関わる。
 
 2026-12-14: 零モードの逆元の一意性、負セクターの同時固有空間と固有値のトレースを本文の証明経路に合わせ、一対一の台帳から 11 行を削除した。
@@ -1321,9 +1323,6 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 負セクターの転送行列の作用の具体版を本文に合わせる | 進行中（実数の複素包含を合わせ、2 行が残る） | 指数共役と複素指数の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimActionTHatVprime.lean`。残る行は別章の証明経路を揃えてから進める |
 | 一対一 | 負セクターの同時固有空間の具体版を本文に合わせる | 進行中（スカラー倍の 1 行は済み、5 行が残る） | 引用先の証明をたどる依存の特定 | `MinusSectorDiagonalization/ClaimHatJointEigenspace.lean`。残る行はこのファイルから直接使わない主張 |
 | 一対一 | 負セクターの転送作用の同値を本文に合わせる | 進行中（二重和と零項の 5 行は済み、3 行が残る） | 二行二列の逆元と単位行列の作用の本文への接続 | `MinusSectorDiagonalization/ClaimTVMinusEqTHatVprimeOnHatZY.lean`。残る行は逆元と単位行列の具体版の引用 |
-| 一対一 | 負セクターの反交換関係を本文に合わせる | 未着手 | なし | `MinusSectorDiagonalization/ClaimAnticommutatorOfHatZY.lean`。残る 5 行 |
-| 一対一 | 負セクター射影の可換性を本文に合わせる | 未着手 | なし | `MinusSectorDiagonalization/ClaimMinusProjectorCommutes.lean`。残る 4 行 |
-| 一対一 | 整数 Fourier 成分への転送作用を本文に合わせる | 未着手 | なし | `MinusSectorDiagonalization/ClaimTActionsOnIntegerFourier.lean`。残る 1 行 |
 | 一対一 | 負セクターの粒子数のトレースを本文に合わせる | 未着手 | なし | `MinusSectorDiagonalization/ClaimTraceOfHatNumberOperatorProduct.lean`。残る 1 行 |
 | 一対一 | (−) セクターの対角化の章のさらに残るファイルの一対一 | 未着手 | 各ファイルの引用先の具体版 | `EigenvalueProblem/MinusSectorDiagonalization`。上の個別行を除く残りを、着手前にファイル単位へ分ける |
 | 一対一 | 負セクターの第1転送行列の Pauli 表示を本文に合わせる | 未着手 | 本文のクロネッカー積の規則と `siteProd_mul` の対応 | `MinusSectorSelectionRule/ClaimH1MinusInSigmaZForm.lean`。上流の対応欄に行列積の定理を登録した後に確かめる |

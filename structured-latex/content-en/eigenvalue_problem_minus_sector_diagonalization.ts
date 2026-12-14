@@ -9291,7 +9291,7 @@ j_{\mathbb R}\theta_\mu + j_{\mathbb R}\theta_\nu
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\mu_{\mathbb R}+\nu_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{: }-(-x)=x) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\kappa_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \iota_{\mathbb Z\to\mathbb R}\text{ preserves sums and zero, hence additive inverses, so }\kappa_{\mathbb R}=-\left(\mu_{\mathbb R}+\nu_{\mathbb R}\right)\text{; }\blkref{def_theta_tilde}\bigr) \\
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\text{ at }0-(\mu+\nu)\text{ and }\blkref{inclusion_zz_to_rr_preserves_sum}\text{ at }\mu+\nu\text{ give }\kappa_{\mathbb R}=-\left(\mu_{\mathbb R}+\nu_{\mathbb R}\right)\text{; }\blkref{def_theta_tilde}\bigr) \\
 &= \frac{j_{\mathbb R}\left(2\pi\left(-\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{: }a\cdot\tfrac{b}{c}=\tfrac{ab}{c}) \\
 &= \frac{j_{\mathbb R}\left(-\left(2\pi\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
