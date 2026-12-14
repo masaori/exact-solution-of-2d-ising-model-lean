@@ -37,6 +37,7 @@
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAntiperiodicExpSum
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimExpOfNegativeIRealAsCosMinusISin
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 
 namespace Ising2D
@@ -106,8 +107,7 @@ theorem checkPhase_eq_exp_neg_I_mul (hM : M ≠ 0) (k l : ℤ) :
 calc の 2〜9 段目が人手の主張の鎖の 7 行に対応する（人手の 3 行目だけが 4・5 段目の 2 段で、ほかは 1 段ずつ）。1 段目と末尾の段は `checkPhase` を人手の
 `exp((-i)(·)_ℂ)` と読む段（`checkPhase_eq_exp_neg_I_mul`）である。人手の「上の鎖を 2 箇所へ同時代入」は
 `thetaTilde_period_for_checkZY` と、`j_ℝ(θ~_μ + 2π) = j_ℝθ~_μ + j_ℝ·2π` の ℝ の分配律の 2 段で受ける
-（人手は分配と積の交換を準備の鎖 `j_ℝθ~_{μ+M} = j_ℝθ~_μ + 2πj_ℝ` で済ませ、Lean は `2πj_ℝ` を `j_ℝ·(2π)` の形のまま
-`Real.cos_add_int_mul_two_pi` に渡す）。 -/
+（人手は分配と積の交換を準備の鎖 `j_ℝθ~_{μ+M} = j_ℝθ~_μ + 2πj_ℝ` で済ませる）。 -/
 theorem checkPhase_period_for_checkZY (hM : M ≠ 0) (j μ : ℤ) :
     checkPhase M j (μ + inclusionNNtoZZ M) = checkPhase M j μ := by
   calc
@@ -134,11 +134,11 @@ theorem checkPhase_period_for_checkZY (hM : M ≠ 0) (j μ : ℤ) :
     _ = (Real.cos ((j : ℝ) * thetaTilde M μ) : ℂ)
             - Complex.I *
                 (Real.sin ((j : ℝ) * thetaTilde M μ + (j : ℝ) * (2 * Real.pi)) : ℂ) := by
-          rw [Real.cos_add_int_mul_two_pi]
+          rw [mul_comm (j : ℝ) (2 * Real.pi), imported_real_cos_period]
     -- 人手 5 行目: `j ∈ ℤ` と `sin` の `2π` 周期性（`x → j_ℝθ~_μ`、`n → j`）
     _ = (Real.cos ((j : ℝ) * thetaTilde M μ) : ℂ)
             - Complex.I * (Real.sin ((j : ℝ) * thetaTilde M μ) : ℂ) := by
-          rw [Real.sin_add_int_mul_two_pi]
+          rw [mul_comm (j : ℝ) (2 * Real.pi), imported_real_sin_period]
     -- 人手 6 行目: `exp_of_negative_i_real_as_cos_minus_i_sin`（`θ = j_ℝθ~_μ`、右辺から左辺へ）
     _ = Complex.exp (-(Complex.I * (((j : ℝ) * thetaTilde M μ : ℝ) : ℂ))) :=
           (exp_neg_I_mul_real_eq_cos_sub_I_mul_sin _).symm
