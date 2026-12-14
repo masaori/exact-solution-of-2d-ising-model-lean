@@ -33,6 +33,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleOfZeroMatrix
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowNegationIsScalarMultipleByMinusOne
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 
 namespace Ising2D
 namespace HatFermiSetup
@@ -340,7 +341,16 @@ theorem TVprime_psi_pair (k : HatIdx M) :
           Complex.exp (-((hatEpsilon F.P M k.1 : ℝ) : ℂ)) • F.psi k.1 :=
         matExp_conj_eigen (F.lie_Xop_psi k)
       _ = ((Real.exp (-hatEpsilon F.P M k.1) : ℝ) : ℂ) • F.psi k.1 := by
-        rw [← Complex.ofReal_neg, complex_exp_of_real_argument]
+        have hneg : -((hatEpsilon F.P M k.1 : ℝ) : ℂ) =
+            ((-hatEpsilon F.P M k.1 : ℝ) : ℂ) := by
+          calc
+            -((hatEpsilon F.P M k.1 : ℝ) : ℂ)
+                = ((-1 : ℝ) : ℂ) * ((hatEpsilon F.P M k.1 : ℝ) : ℂ) :=
+                  complex_neg_eq_ofReal_neg_one_mul _
+            _ = (((-1 : ℝ) * hatEpsilon F.P M k.1 : ℝ) : ℂ) :=
+              real_inclusion_mul _ _
+            _ = ((-hatEpsilon F.P M k.1 : ℝ) : ℂ) := by rw [neg_one_mul]
+        rw [hneg, complex_exp_of_real_argument]
 
 end HatFermiSetup
 end Ising2D
