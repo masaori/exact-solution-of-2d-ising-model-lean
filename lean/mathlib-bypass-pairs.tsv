@@ -82,6 +82,7 @@ sqrt_of_real_zero_is_zero	Real.sqrt_zero
 sqrt_of_positive_real_is_positive	Real.sqrt_pos
 sqrt_of_positive_real_is_positive	Real.sqrt_pos_of_pos
 complex_conjugate_of_real_inclusion	Complex.conj_ofReal
+complex_conjugate_of_inverse	Complex.conj_inv
 complex_conjugate_times_self	Complex.mul_conj
 complex_exp_of_real_argument	Complex.ofReal_exp
 transpose_of_matrix_scalar_multiple	Matrix.transpose_smul

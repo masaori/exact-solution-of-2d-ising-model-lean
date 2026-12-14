@@ -10,3 +10,8 @@ Matrix.transpose_apply	PREMISE	def_matrix_transpose	本文が定める転置行�
 Matrix.one_apply	PREMISE	def_identity_matrix	本文が定める単位行列の対角成分と非対角成分の式である。
 Matrix.zero_apply	PREMISE	def_zero_matrix	本文が定める零行列の各成分が零となる式である。
 Matrix.diagonal_apply	PREMISE	def_diagonal_matrix	本文が定める対角行列の対角成分と非対角成分の式である。
+Complex.I_im	PREMISE	def_imaginary_unit	本文が定める虚数単位 i=(0,1) の虚部を取り出す式である。
+Complex.conj_re	PREMISE	def_complex_conjugate	本文が定める複素共役 (x,y)↦(x,-y) の実部を取り出す式である。
+Complex.conj_im	PREMISE	def_complex_conjugate	本文が定める複素共役 (x,y)↦(x,-y) の虚部を取り出す式である。
+Complex.mul_re	PREMISE	definition_of_cc	本文が定める複素数の積 (a,b)(c,d)=(ac-bd,ad+bc) の実部を取り出す式である。
+Complex.mul_im	PREMISE	definition_of_cc	本文が定める複素数の積 (a,b)(c,d)=(ac-bd,ad+bc) の虚部を取り出す式である。
