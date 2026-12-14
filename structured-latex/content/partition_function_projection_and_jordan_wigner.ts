@@ -1686,42 +1686,12 @@ V_1
       paragraph([
         "Step 1: ",
         math(String.raw`Z_m,Y_m,\sigma_m^x`),
-        " のクロネッカー積表示。まず ",
-        math(String.raw`1\le r\le M_{\mathrm{col}}`),
-        " と ",
-        math(String.raw`a_1,\dots,a_r\in\{x,y,z\}`),
-        " について",
+        " のクロネッカー積表示。",
+        ref("site_pauli_prefix_product_kronecker_form"),
+        " を ",
+        math(String.raw`r=m`),
+        " として Jordan–Wigner 行列の有限積へ適用する。サイト作用素の定義と合わせると",
       ]),
-      displayMath(
-        String.raw`\sigma_1^{a_1}\cdots\sigma_r^{a_r}
-= \sigma^{a_1}\boxtimes\cdots\boxtimes\sigma^{a_r}\boxtimes
-\overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-r}`,
-      ),
-      paragraph([
-        "が成り立つ。",
-        math(String.raw`r=1`),
-        " は ",
-        ref("def_transfer_matrix_symbols"),
-        " の定義である。",
-        math(String.raw`r`),
-        " で成り立つと仮定して ",
-        math(String.raw`\sigma_{r+1}^{a_{r+1}}`),
-        " を右から掛けると、",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-\sigma_1^{a_1}\cdots\sigma_r^{a_r}\sigma_{r+1}^{a_{r+1}}
-&= \left(\sigma^{a_1}\boxtimes\cdots\boxtimes\sigma^{a_r}\boxtimes I\boxtimes\cdots\boxtimes I\right)
-   \left(I\boxtimes\cdots\boxtimes I\boxtimes\overbrace{\sigma^{a_{r+1}}}^{(r+1)\text{th}}\boxtimes I\boxtimes\cdots\boxtimes I\right)
-&& (\because \text{帰納法の仮定とサイト作用素の定義}) \\
-&= (\sigma^{a_1}I)\boxtimes\cdots\boxtimes(\sigma^{a_r}I)\boxtimes(I\sigma^{a_{r+1}})\boxtimes(II)\boxtimes\cdots\boxtimes(II)
-&& (\because \text{クロネッカー積の積の規則}) \\
-&= \sigma^{a_1}\boxtimes\cdots\boxtimes\sigma^{a_{r+1}}\boxtimes
-   \overbrace{I\boxtimes\cdots\boxtimes I}^{M_{\mathrm{col}}-(r+1)}
-&& (\because AI=IA=A)
-\end{aligned}`,
-      ),
-      paragraph(["よって帰納法により一般式が成り立つ。定義へ適用すると"]),
       displayMath(
         String.raw`\begin{aligned}
 Z_m &= \overbrace{\sigma^x\boxtimes\cdots\boxtimes\sigma^x}^{m-1}
@@ -1752,7 +1722,7 @@ Z_mY_m
 &= \overbrace{(\sigma^x\sigma^x)\boxtimes\cdots\boxtimes(\sigma^x\sigma^x)}^{m-1}\boxtimes(\sigma^z\sigma^y)\boxtimes(II)\boxtimes\cdots\boxtimes(II)
 && (\because \text{クロネッカー積の積の規則}) \\
 &= \overbrace{I\boxtimes\cdots\boxtimes I}^{m-1}\boxtimes(-i\,\sigma^x)\boxtimes I\boxtimes\cdots\boxtimes I
-&& (\because \sigma^x\sigma^x=I\ \text{（}\blkref{pauli_matrix_products}\text{）と Step 0}) \\
+&& (\because \sigma^x\sigma^x=I\ \text{（}\blkref{pauli_matrix_products}\text{）、}\ I I=I\ \text{（}\blkref{identity_matrix_is_left_unit_of_mat_mult}\text{）と Step 0}) \\
 &= -i\,\sigma_m^x
 && (\because \text{第 }m\text{ 因子についての複素線型性と Step 1})
 \end{aligned}`,

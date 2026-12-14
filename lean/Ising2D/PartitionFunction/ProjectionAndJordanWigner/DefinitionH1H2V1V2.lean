@@ -78,6 +78,7 @@ Lean では site 添字を `Fin M`（`0, …, M-1`）で表し、原文の `m` �
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols
+import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimSitePauliPrefixProductKroneckerForm
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionIndexSetFromOneToN
 import Ising2D.Representation
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
@@ -206,7 +207,8 @@ noncomputable def H2 (M : ℕ) : TensorPow M := ∑ m : Fin M, Z m * Y m
 /-- 原文 `V2_in_Z_Y` の Step 0–2 に対応する等式。
 
 Step 0–2 の単一サイト計算とクロネッカー積への持ち上げは
-`Ising2D.Z_mul_Y_same` が担い、本定理が各サイトの等式を有限和へ持ち上げる。
+`Ising2D.Z_prefix_kronecker_form`・`Ising2D.Y_prefix_kronecker_form` で有限積表示を
+クロネッカー積表示に直した後、`Ising2D.Z_mul_Y_same` が担い、本定理が各サイトの等式を有限和へ持ち上げる。
 これにより `second_transfer_matrix_pauli_form` の `V_2` の指数
 `K_2^*(σ^x_1 + ⋯)` と `V2_exponential_representation` の指数
 `√-1 K_2^* H_2` が一致する（人手 `V2_in_Z_Y` Step 3）。
@@ -216,7 +218,12 @@ theorem I_smul_H2_eq_sum_sigmaX :
     (Complex.I • H2 M) = ∑ m : Fin M, sigmaX m := by
   rw [H2, Finset.smul_sum]
   refine Finset.sum_congr rfl fun m _ => ?_
-  rw [Z_mul_Y_same, smul_smul]
+  have hsite : Z m * Y m = (-Complex.I) • sigmaX m :=
+    calc Z m * Y m
+        = siteProd M (jwFamily m pauliZ) * siteProd M (jwFamily m pauliY) := by
+          rw [Z_prefix_kronecker_form, Y_prefix_kronecker_form]
+      _ = (-Complex.I) • sigmaX m := Z_mul_Y_same m
+  rw [hsite, smul_smul]
   norm_num [Complex.I_mul_I]
 
 /-! ## 双曲線関数の添字つき略記 -/
