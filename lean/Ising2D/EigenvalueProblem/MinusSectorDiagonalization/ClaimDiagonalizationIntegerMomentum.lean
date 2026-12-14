@@ -76,6 +76,6 @@ theorem diagonalization_of_A_integer_momentum
     have hexp := lambda_eq_exp_gamma_general_theta P (thetaInteger M μ) hγ
     constructor
     · simpa [integerDiagonalP, hγ] using hdiag.2.1
-    · simpa [integerDiagonalP, hγ, aGeneralDmat, hexp.2.2.1, hexp.2.2.2] using hdiag.2.2
+    · simpa [integerDiagonalP, hγ, aGeneralDmat, hexp.1, hexp.2] using hdiag.2.2
 
 end Ising2D

@@ -55,6 +55,7 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionDiago
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimRealExpPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteProductOfPositiveRealsIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
 
 namespace Ising2D
 
@@ -204,8 +205,8 @@ theorem physicalV1halfC_apply_mul_V2_apply_of_ne (K1 K2 : ℝ) (μ μ' : SpinCon
 /-- **人手 Step 3 の主の鎖**（`k := ν(ι(μ))`、`l := ν(ι(μ'))`、`B := V_1^{1/2}`）:
 `W_{kl} = (((b(μ)v(μ,μ'))b(μ'))_ℂ`。人手の 9 行と同じ順に、外側の和（`t`）を先に、内側の和（`s`）を後に潰す。
 
-`mat_mult` は外側の積が `matrix_conf_mul_tensorPow_apply`、内側の積が `tensorPow_mul_apply`（どちらも積の成分の式）、`finite_sum_with_single_nonzero_term` は具体版が無く `Finset.sum_eq_single`
-（既存の慣行どおり）。和から除く項の値は Step 3 の補助の鎖 2 本である。 -/
+`mat_mult` は外側の積が `matrix_conf_mul_tensorPow_apply`、内側の積が `tensorPow_mul_apply`（どちらも積の成分の式）、`finite_sum_with_single_nonzero_term` は `finite_sum_with_single_nonzero_term_fintype`。
+和から除く項の値は Step 3 の補助の鎖 2 本である。 -/
 theorem physicalSymTransferC_apply_configBasisIso (K1 K2 : ℝ) (μ μ' : SpinConf M) :
     physicalSymTransferC M K1 K2 (configBasisIso M μ) (configBasisIso M μ')
       = (((squareRootV1DiagonalEntry K1 μ * secondTransferEntry K2 μ μ')
@@ -218,18 +219,18 @@ theorem physicalSymTransferC_apply_configBasisIso (K1 K2 : ℝ) (μ μ' : SpinCo
         matrix_conf_mul_tensorPow_apply _ _ _ _               -- `mat_mult`
     _ = (physicalV1halfC M K1 * V2 M K2) (configBasisIso M μ) (configBasisIso M μ')
           * physicalV1halfC M K1 (configBasisIso M μ') (configBasisIso M μ') :=
-        Finset.sum_eq_single (configBasisIso M μ')
-          (fun _t _ htl => physicalV1halfC_mul_V2_apply_mul_apply_of_ne K1 K2 μ μ' htl)
-          (fun h => absurd (Finset.mem_univ _) h)             -- `finite_sum_with_single_nonzero_term`（上の `t ≠ l` の項の値）
+        finite_sum_with_single_nonzero_term_fintype _ (configBasisIso M μ')
+          (fun _t htl => physicalV1halfC_mul_V2_apply_mul_apply_of_ne K1 K2 μ μ' htl)
+                                                              -- `finite_sum_with_single_nonzero_term`（上の `t ≠ l` の項の値）
     _ = (∑ s : Conf M, physicalV1halfC M K1 (configBasisIso M μ) s * V2 M K2 s (configBasisIso M μ'))
           * physicalV1halfC M K1 (configBasisIso M μ') (configBasisIso M μ') := by
         rw [tensorPow_mul_apply]                              -- `mat_mult`
     _ = (physicalV1halfC M K1 (configBasisIso M μ) (configBasisIso M μ)
             * V2 M K2 (configBasisIso M μ) (configBasisIso M μ'))
           * physicalV1halfC M K1 (configBasisIso M μ') (configBasisIso M μ') := by
-        rw [Finset.sum_eq_single (configBasisIso M μ)
-          (fun _s _ hsk => physicalV1halfC_apply_mul_V2_apply_of_ne K1 K2 μ μ' hsk)
-          (fun h => absurd (Finset.mem_univ _) h)]            -- `finite_sum_with_single_nonzero_term`（上の `s ≠ k` の項の値）
+        rw [finite_sum_with_single_nonzero_term_fintype _ (configBasisIso M μ)
+          (fun _s hsk => physicalV1halfC_apply_mul_V2_apply_of_ne K1 K2 μ μ' hsk)]
+                                                              -- `finite_sum_with_single_nonzero_term`（上の `s ≠ k` の項の値）
     _ = (((squareRootV1DiagonalEntry K1 μ : ℝ) : ℂ) * V2 M K2 (configBasisIso M μ) (configBasisIso M μ'))
           * ((squareRootV1DiagonalEntry K1 μ' : ℝ) : ℂ) := by
         rw [physicalV1halfC_apply_configBasisIso_self K1 μ,

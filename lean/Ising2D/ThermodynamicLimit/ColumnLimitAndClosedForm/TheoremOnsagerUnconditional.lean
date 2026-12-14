@@ -64,6 +64,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowExpansionOfFiniteProductOfTwoTermSums
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleByOne
 
 namespace Ising2D
 
@@ -71,6 +72,17 @@ open Matrix Filter
 open scoped Topology
 
 variable {M : ℕ}
+
+/-- 一列行列として読む複素ベクトルの `scalar_multiple_by_one`。 -/
+private theorem one_smul_confVec_from_matrix_for_half_integer_product {N : ℕ} (v : Conf N → ℂ) : (1 : ℂ) • v = v := by
+  let e := Fintype.equivFin (Conf N)
+  let vν : Matrix (Fin (Fintype.card (Conf N))) (Fin 1) ℂ :=
+    vecToColumn (fun j => v (e.symm j))
+  funext i
+  have hi := congrArg (fun B : Matrix (Fin (Fintype.card (Conf N))) (Fin 1) ℂ => B (e i) 0)
+    (matrix_one_smul vν)
+  simpa only [vν, vecToColumn, Matrix.smul_apply, Pi.smul_apply,
+    Equiv.symm_apply_apply] using hi
 
 /-! ## `c_+(M) = Λ^{(1/2)}_M` -/
 
@@ -475,12 +487,12 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
     rw [complex_conjugate_of_product_eq, complex_conjugate_of_difference_eq, star_star, conj_I_eq_neg_I]
     ring
   have hpIm : ∃ z, q + star q = F.Qproj Finset.univ *ᵥ z := by
-    rw [hqbar, show q + zc • q = (1 + zc) • q by rw [add_smul, one_smul]]
+    rw [hqbar, show q + zc • q = (1 + zc) • q by rw [add_smul, one_smul_confVec_from_matrix_for_half_integer_product]]
     exact hmemIm _
   have hp'Im : ∃ z, Complex.I • (q - star q) = F.Qproj Finset.univ *ᵥ z := by
     rw [hqbar, show Complex.I • (q - zc • q) = (Complex.I * (1 - zc)) • q by
       calc Complex.I • (q - zc • q)
-          = Complex.I • ((1 - zc) • q) := by rw [sub_smul, one_smul]
+          = Complex.I • ((1 - zc) • q) := by rw [sub_smul, one_smul_confVec_from_matrix_for_half_integer_product]
         _ = (Complex.I * (1 - zc)) • q := scalar_multiple_is_associative_confVec _ _ _]
     exact hmemIm _
   have hw : ∃ w : Conf (r + 1) → ℂ, w ≠ 0 ∧ star w = w ∧ ∃ z, w = F.Qproj Finset.univ *ᵥ z := by

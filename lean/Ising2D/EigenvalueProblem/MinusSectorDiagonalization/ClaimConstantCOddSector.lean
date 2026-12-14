@@ -7,15 +7,8 @@ namespace Ising2D
 /-- `V^{(-)} = cV̂′` の係数は、トレースの二つの鎖と正値性から決まる。 -/
 theorem constant_c_value_odd_sector_of_eq {r : ℕ} (F : HatFermiSetup (r + 2))
     (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {c : ℂ}
-    (hVeq : VMinusOfTransfer (r + 2) K1 K2 = c • F.Vprime) :
+    (hcne : c ≠ 0) (hVeq : VMinusOfTransfer (r + 2) K1 K2 = c • F.Vprime) :
     c = (((2 * Real.sinh (2 * K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) : ℝ) : ℂ) := by
-  have hcne : c ≠ 0 := by
-    intro h0
-    have h := VMinus_mul_explicitInv (M := r + 2) (K2 := K2) K1 hK2
-    rw [hVeq, h0, zero_smul_tensorPow, zero_matrix_mul_tensorPow] at h
-    have hentry := congrArg
-      (fun A : TensorPow (r + 2) => A (fun _ => 0) (fun _ => 0)) h
-    norm_num at hentry
   let a : ℝ := (2 * Real.sinh (2 * K2)) ^ (((r + 2 : ℕ) : ℝ) / 2)
   let t : ℝ := ∏ j : Fin (r + 2),
     2 * Real.cosh (hatEpsilon F.P (r + 2) (HatFermiSetup.hatIdxOfFin j).1 / 2)
@@ -34,15 +27,15 @@ theorem constant_c_value_odd_sector_of_eq {r : ℕ} (F : HatFermiSetup (r + 2))
 
 /-- 本文 `constant_c_value_odd_sector`: 係数の一意性と代入後の等式。 -/
 theorem constant_c_value_odd_sector {r : ℕ} (F : HatFermiSetup (r + 2)) :
-    (∀ c : ℂ, VMinusOfTransfer (r + 2) F.P.K1 F.P.K2 = c • F.Vprime →
+    (∀ c : ℂ, c ≠ 0 → VMinusOfTransfer (r + 2) F.P.K1 F.P.K2 = c • F.Vprime →
       c = (((2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) : ℝ) : ℂ)) ∧
     VMinusOfTransfer (r + 2) F.P.K1 F.P.K2 =
       ((((2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) : ℝ) : ℂ)) • F.Vprime := by
   constructor
-  · intro c hVeq
-    exact constant_c_value_odd_sector_of_eq F F.P.K1 F.P.K2_pos hVeq
-  · obtain ⟨c, _, hVeq⟩ := F.VMinus_eq_smul_Vprime
-    have hc := constant_c_value_odd_sector_of_eq F F.P.K1 F.P.K2_pos hVeq
+  · intro c hcne hVeq
+    exact constant_c_value_odd_sector_of_eq F F.P.K1 F.P.K2_pos hcne hVeq
+  · obtain ⟨c, hcne, hVeq⟩ := F.VMinus_eq_smul_Vprime
+    have hc := constant_c_value_odd_sector_of_eq F F.P.K1 F.P.K2_pos hcne hVeq
     rw [hc] at hVeq
     exact hVeq
 

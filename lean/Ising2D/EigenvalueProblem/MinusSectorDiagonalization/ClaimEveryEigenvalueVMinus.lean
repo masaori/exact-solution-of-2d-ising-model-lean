@@ -113,11 +113,11 @@ private theorem colVec_smul_zero {M : ℕ} (a : ℂ) :
 
 /-- 定数係数を代入した本文の左右の固有値等式。 -/
 theorem eigenvalues_VMinus (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {c : ℂ}
-    (hVeq : VMinusOfTransfer (r + 2) K1 K2 = c • F.Vprime)
+    (hcne : c ≠ 0) (hVeq : VMinusOfTransfer (r + 2) K1 K2 = c • F.Vprime)
     (T : Finset (HatIdx (r + 2))) :
     VMinusOfTransfer (r + 2) K1 K2 * F.Qproj T = ((F.minusLambda K2 T : ℝ) : ℂ) • F.Qproj T ∧
     F.Qproj T * VMinusOfTransfer (r + 2) K1 K2 = ((F.minusLambda K2 T : ℝ) : ℂ) • F.Qproj T := by
-  have hc := constant_c_value_odd_sector_of_eq F K1 hK2 hVeq
+  have hc := constant_c_value_odd_sector_of_eq F K1 hK2 hcne hVeq
   have hPref : VMinusOfTransfer (r + 2) K1 K2 =
       ((((2 * Real.sinh (2 * K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) : ℝ) : ℂ)) • F.Vprime := by
     rw [hVeq, hc]
@@ -125,7 +125,7 @@ theorem eigenvalues_VMinus (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2) {c : ℂ}
 
 /-- 本文の固有ベクトルへ左から射影を掛ける5行。 -/
 theorem minusLambda_smul_Qproj_mulVec_of_eigenvalue (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2)
-    {c : ℂ} (hVeq : VMinusOfTransfer (r + 2) K1 K2 = c • F.Vprime)
+    {c : ℂ} (hcne : c ≠ 0) (hVeq : VMinusOfTransfer (r + 2) K1 K2 = c • F.Vprime)
     {lam : ℂ} {x : Conf (r + 2) → ℂ}
     (hx : (VMinusOfTransfer (r + 2) K1 K2).mulVec x = lam • x)
     (T : Finset (HatIdx (r + 2))) :
@@ -134,7 +134,7 @@ theorem minusLambda_smul_Qproj_mulVec_of_eigenvalue (K1 : ℝ) {K2 : ℝ} (hK2 :
       = (((F.minusLambda K2 T : ℝ) : ℂ) • F.Qproj T).mulVec x :=
           (smul_mulVec_tensorPow _ _ _).symm
     _ = (F.Qproj T * VMinusOfTransfer (r + 2) K1 K2).mulVec x := by
-          rw [(F.eigenvalues_VMinus K1 hK2 hVeq T).2]
+          rw [(F.eigenvalues_VMinus K1 hK2 hcne hVeq T).2]
     _ = (F.Qproj T).mulVec ((VMinusOfTransfer (r + 2) K1 K2).mulVec x) :=
           mat_mult_associative_mulVec_tensorPow _ _ _
     _ = (F.Qproj T).mulVec (lam • x) := by rw [hx]
@@ -149,12 +149,12 @@ theorem minusLambda_smul_Qproj_mulVec_of_eigenvalue (K1 : ℝ) {K2 : ℝ} (hK2 :
 
 /-- 本文の `Λ̂_ε ≠ λ` なら `Q̂_εx=0` の鎖。 -/
 theorem Qproj_mulVec_eq_zero_of_ne_eigenvalue (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2)
-    {c : ℂ} (hVeq : VMinusOfTransfer (r + 2) K1 K2 = c • F.Vprime)
+    {c : ℂ} (hcne : c ≠ 0) (hVeq : VMinusOfTransfer (r + 2) K1 K2 = c • F.Vprime)
     {lam : ℂ} {x : Conf (r + 2) → ℂ}
     (hx : (VMinusOfTransfer (r + 2) K1 K2).mulVec x = lam • x)
     {T : Finset (HatIdx (r + 2))} (hne : ((F.minusLambda K2 T : ℝ) : ℂ) ≠ lam) :
     (F.Qproj T).mulVec x = 0 := by
-  have hchain := F.minusLambda_smul_Qproj_mulVec_of_eigenvalue K1 hK2 hVeq hx T
+  have hchain := F.minusLambda_smul_Qproj_mulVec_of_eigenvalue K1 hK2 hcne hVeq hx T
   set a : ℂ := ((F.minusLambda K2 T : ℝ) : ℂ)
   set v : Conf (r + 2) → ℂ := (F.Qproj T).mulVec x
   set d : ℂ := a - lam with hd_def
@@ -220,14 +220,14 @@ theorem colVec_eq_Qproj_mul_of_zero
 
 /-- 本文の、固有値がすべてある二進語の値に等しいこと。 -/
 theorem exists_minusLambda_eq_of_eigenvalue (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2)
-    {c : ℂ} (hVeq : VMinusOfTransfer (r + 2) K1 K2 = c • F.Vprime)
+    {c : ℂ} (hcne : c ≠ 0) (hVeq : VMinusOfTransfer (r + 2) K1 K2 = c • F.Vprime)
     {lam : ℂ} (hlam : IsEigenvalue (VMinusOfTransfer (r + 2) K1 K2) lam) :
     ∃ T : Finset (HatIdx (r + 2)), ((F.minusLambda K2 T : ℝ) : ℂ) = lam := by
   obtain ⟨x, hx0, hx⟩ := hlam
   by_contra hall
   push Not at hall
   have hz : ∀ T : Finset (HatIdx (r + 2)), (F.Qproj T).mulVec x = 0 :=
-    fun T => F.Qproj_mulVec_eq_zero_of_ne_eigenvalue K1 hK2 hVeq hx (hall T)
+    fun T => F.Qproj_mulVec_eq_zero_of_ne_eigenvalue K1 hK2 hcne hVeq hx (hall T)
   have hε₀ : finsetOfBinWord (fun _ : Fin (r + 2) => (1 : Fin 2)) =
       (Finset.univ : Finset (HatIdx (r + 2))) := by
     ext i

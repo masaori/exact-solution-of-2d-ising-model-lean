@@ -197,7 +197,7 @@ theorem epsilon_real_permutes_entries_by_spin_flip (n : ℕ) (u : Conf (n + 1) �
       _ = 1 * ((u J : ℝ) : ℂ) := by
           rw [epsilon_entries_in_row_configuration_numbering (Nat.le_add_left 1 n) s (negSpinConf s) I J hI hJ,
             if_pos rfl]                                             -- `epsilon_entries_in_row_configuration_numbering`（`s' → -s`）
-      _ = ((u J : ℝ) : ℂ) := one_mul _                              -- `complex_numbers_form_a_field` の積の単位元
+      _ = ((u J : ℝ) : ℂ) := complex_numbers_form_a_field_one_mul _  -- `complex_numbers_form_a_field` の積の単位元
   apply inclusion_rr_to_cc_is_injective                             -- `a → (ε_ℝu)_{ord(s)}`, `b → u_{ord(-s)}`
   calc (((epsilonReal n *ᵥ u) I : ℝ) : ℂ)
       = ((∑ l, epsilonReal n I l * u l : ℝ) : ℂ) := rfl             -- `def_real_matrix_vector_product`（`i → ord(s)`）

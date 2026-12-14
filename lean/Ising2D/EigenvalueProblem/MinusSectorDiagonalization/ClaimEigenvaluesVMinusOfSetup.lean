@@ -10,6 +10,7 @@
 必要十分版は置かない。
 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimEveryEigenvalueVMinus
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionRealMatrixOfRealEntryMatrix
 
 namespace Ising2D
 
@@ -26,8 +27,15 @@ theorem eigenvalues_VMinus_of_setup {r : ℕ} (F : HatFermiSetup (r + 2)) (T : F
     (∀ lam : ℂ, IsEigenvalue (VMinusOfTransfer (r + 2) F.P.K1 F.P.K2) lam →
       ∃ T' : Finset (HatIdx (r + 2)), ((F.minusLambda F.P.K2 T' : ℝ) : ℂ) = lam) := by
   have hV := (constant_c_value_odd_sector F).2
-  exact ⟨F.eigenvalues_VMinus F.P.K1 F.P.K2_pos hV T,
-    fun _ hlam => F.exists_minusLambda_eq_of_eigenvalue F.P.K1 F.P.K2_pos hV hlam⟩
+  have hpositive := V2_prefactor_pos F.P.K2_pos (r + 2)
+  have hcne :
+      ((((2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) : ℝ) : ℂ)) ≠ 0 := by
+    intro hzero
+    have hreal : (2 * Real.sinh (2 * F.P.K2)) ^ (((r + 2 : ℕ) : ℝ) / 2) = (0 : ℝ) :=
+      inclusion_rr_to_cc_is_injective (by simpa only [Complex.ofReal_zero] using hzero)
+    exact (ne_of_gt hpositive) hreal
+  exact ⟨F.eigenvalues_VMinus F.P.K1 F.P.K2_pos hcne hV T,
+    fun _ hlam => F.exists_minusLambda_eq_of_eigenvalue F.P.K1 F.P.K2_pos hcne hV hlam⟩
 
 end HatFermiSetup
 

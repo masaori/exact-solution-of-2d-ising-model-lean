@@ -7,6 +7,9 @@ import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimRelationGamma2G
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimDetAGeneralTheta
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshSinhBasicProperties
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSinhZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
 
 namespace Ising2D
 
@@ -86,6 +89,10 @@ theorem gamma2_integer_zero_mode_ne_zero_iff
       dsimp [r, absGamma2]
       rw [hzero]
       norm_num
+  have hzero_sq : (0 : ℝ) ^ 2 = 0 := by
+    calc
+      (0 : ℝ) ^ 2 = 0 * 0 := pow_two 0
+      _ = 0 := real_zero_times_is_zero 0
   have h_from_energy : zeroModeEnergy P = 0 → gamma2 P.const θ = 0 := by
     intro hezero
     have hchain : 1 + r ^ 2 = 1 := by
@@ -93,9 +100,9 @@ theorem gamma2_integer_zero_mode_ne_zero_iff
         1 + r ^ 2 = g ^ 2 := hdet.symm
         _ = (Real.cosh (zeroModeEnergy P)) ^ 2 := by rw [hg]
         _ = (Real.cosh 0) ^ 2 := by rw [hezero]
-        _ = (Real.cosh 0) ^ 2 - (Real.sinh 0) ^ 2 := by
-          rw [real_sinh_zero]
-          ring
+        _ = (Real.cosh 0) ^ 2 - 0 := by rw [sub_zero]
+        _ = (Real.cosh 0) ^ 2 - (0 : ℝ) ^ 2 := by rw [hzero_sq]
+        _ = (Real.cosh 0) ^ 2 - (Real.sinh 0) ^ 2 := by rw [real_sinh_zero]
         _ = 1 := cosh_sinh_basic_properties_2 0
     have hr_sq : r ^ 2 = 0 := by linarith
     have hr0 : r = 0 := sq_eq_zero_iff.mp hr_sq
@@ -107,7 +114,8 @@ theorem gamma2_integer_zero_mode_ne_zero_iff
       calc
         g ^ 2 = 1 + r ^ 2 := hdet
         _ = 1 + (0 : ℝ) ^ 2 := by rw [hr0]
-        _ = 1 := by ring
+        _ = 1 + (0 : ℝ) := by rw [hzero_sq]
+        _ = 1 := by rw [add_zero]
     have hg_lower : 1 ≤ g := one_le_gamma1R P θ
     have hone_pos : (0 : ℝ) < 1 := by norm_num
     have hg_pos : 0 < g := lt_of_lt_of_le hone_pos hg_lower
@@ -125,12 +133,12 @@ theorem gamma2_integer_zero_mode_ne_zero_iff
         zeroModeEnergy P = |zeroModeEnergy P| := (abs_of_nonneg he_nonneg).symm
         _ = 0 := he_abs_zero
     · have he_neg : zeroModeEnergy P < 0 := lt_of_not_ge he_nonneg
-      have hneg : -zeroModeEnergy P = 0 := by
-        calc
-          -zeroModeEnergy P = |zeroModeEnergy P| := (abs_of_neg he_neg).symm
-          _ = 0 := he_abs_zero
-      have hezero : zeroModeEnergy P = 0 := by linarith
-      exact (False.elim ((ne_of_lt he_neg) hezero))
+      calc
+        zeroModeEnergy P = -(-zeroModeEnergy P) :=
+          (real_double_negation (zeroModeEnergy P)).symm
+        _ = -|zeroModeEnergy P| := by rw [abs_of_neg he_neg]
+        _ = -(0 : ℝ) := by rw [he_abs_zero]
+        _ = 0 := real_negation_of_zero_is_zero
   exact not_congr ⟨h_from_gamma2, h_from_energy⟩
 
 /-- 本文 `A_theta_zero_mode_identity_when_zero_mode_energy_vanishes`。 -/

@@ -1,7 +1,6 @@
 /- 本文の `gamma1_gt_1_general_theta`、`gamma_positive_general_theta`、
    `lambda_eq_exp_gamma_general_theta` の具体計算。 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimDetAGeneralTheta
-import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimEigenvectorAGeneralTheta
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.DefinitionGammaTildeMu
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimPositiveRealSquareInjective
 
@@ -113,19 +112,13 @@ private theorem sinh_gamma_general_theta (P : IsingParam) (θ : ℝ)
 /-- 本文 `lambda_eq_exp_gamma_general_theta` の二つの等式。 -/
 theorem lambda_eq_exp_gamma_general_theta (P : IsingParam) (θ : ℝ)
     (hγ : gamma2 P.const θ ≠ 0) :
-    IsEigenvector (AMat P.const θ) ((lambdaPlusR P.const θ : ℝ) : ℂ)
-      ((1 : ℂ) • ![-((absGamma2 P.const θ : ℝ) : ℂ), gamma2 P.const (-θ)]) ∧
-    IsEigenvector (AMat P.const θ) ((lambdaMinusR P.const θ : ℝ) : ℂ)
-      ((1 : ℂ) • ![((absGamma2 P.const θ : ℝ) : ℂ), gamma2 P.const (-θ)]) ∧
     lambdaPlusR P.const θ = Real.exp (gammaFn P θ) ∧
     lambdaMinusR P.const θ = Real.exp (-gammaFn P θ) := by
   have hcosh : Real.cosh (gammaFn P θ) = gamma1R P.const θ :=
     cosh_gammaFn P θ
   have hsinh : Real.sinh (gammaFn P θ) = absGamma2 P.const θ :=
     sinh_gamma_general_theta P θ hγ
-  have heig := eigenvector_of_A_general_theta P θ hγ (c := 1)
-    (by norm_num : (1 : ℂ) ≠ 0)
-  refine ⟨heig.1, heig.2, ?_, ?_⟩
+  constructor
   · calc lambdaPlusR P.const θ
         = gamma1R P.const θ + absGamma2 P.const θ := rfl
       _ = Real.cosh (gammaFn P θ) + absGamma2 P.const θ := by rw [hcosh]

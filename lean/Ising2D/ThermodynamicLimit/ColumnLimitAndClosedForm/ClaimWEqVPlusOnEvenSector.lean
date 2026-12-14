@@ -31,6 +31,8 @@ import Ising2D.ThermodynamicLimit.RowLimitAndMaxEigenvalue.PhysicalPartitionFunc
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonIsRealSymmetric
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonRealFixedVectorIffInclusionInEvenEigenvectors
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
 
 namespace Ising2D
 
@@ -40,17 +42,42 @@ variable {M : ℕ}
 
 /-! ## 人手 Step 0 -/
 
+private def constantColumnsForEvenSector {M : ℕ} (f : Conf M → ℂ) : TensorPow M :=
+  fun i _ => f i
+
+private theorem productColumnForEvenSector {M : ℕ} (A : TensorPow M) (f : Conf M → ℂ)
+    (i : Conf M) :
+    (A * constantColumnsForEvenSector f) i default = (A *ᵥ f) i := by
+  simp [Matrix.mul_apply, Matrix.mulVec, constantColumnsForEvenSector, dotProduct]
+
+/-- 本文の行列和と数ベクトルの積を、一列行列の積として読む。 -/
+private theorem add_mulVec_from_matrix_distrib {M : ℕ} (A B : TensorPow M)
+    (f : Conf M → ℂ) : (A + B) *ᵥ f = A *ᵥ f + B *ᵥ f := by
+  funext i
+  calc
+    ((A + B) *ᵥ f) i = ((A + B) * constantColumnsForEvenSector f) i default :=
+      (productColumnForEvenSector (A + B) f i).symm
+    _ = (A * constantColumnsForEvenSector f + B * constantColumnsForEvenSector f) i default :=
+      congrArg (fun C : TensorPow M => C i default)
+        (add_mul_matrix_tensorPow A B (constantColumnsForEvenSector f))
+    _ = (A *ᵥ f) i + (B *ᵥ f) i := by
+      rw [Matrix.add_apply, productColumnForEvenSector, productColumnForEvenSector]
+    _ = (A *ᵥ f + B *ᵥ f) i := rfl
+
 /-- **人手 `c_plus_equals_Lambda_half_integer` Step 0 の前半**: `x ∈ 𝓕^{(+)}` なら `P^{(+)}x = x`。 -/
 theorem epsProjPlus_mulVec_of_even {f : Conf M → ℂ} (hf : epsilon M *ᵥ f = f) :
     epsProjPlus M *ᵥ f = f :=
   calc epsProjPlus M *ᵥ f
-      = (1 / 2 : ℂ) • (f + epsilon M *ᵥ f) := by
-        -- `def_epsilon_projectors` の `P^{(+)} := ½(I + ε)`
-        rw [epsProjPlus, Matrix.smul_mulVec, Matrix.add_mulVec, Matrix.one_mulVec]
-    _ = (1 / 2 : ℂ) • (f + f) := by
+      = (1 / 2 : ℂ) • ((1 + epsilon M) *ᵥ f) := by
+        rw [epsProjPlus, smul_mulVec_tensorPow]
+      _ = (1 / 2 : ℂ) • ((1 : TensorPow M) *ᵥ f + epsilon M *ᵥ f) := by
+        rw [add_mulVec_from_matrix_distrib]
+      _ = (1 / 2 : ℂ) • (f + epsilon M *ᵥ f) := by
+        rw [identity_matrix_mulVec_tensorPow]
+      _ = (1 / 2 : ℂ) • (f + f) := by
         -- `x ∈ 𝓕^{(+)}` より `εx = x`（`def_even_eigenvectors_of_epsilon`）
         rw [hf]
-    _ = f := by
+      _ = f := by
         -- スカラー倍を整理する
         rw [← two_smul ℂ f, smul_smul]
         norm_num
