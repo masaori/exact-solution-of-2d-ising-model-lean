@@ -5,7 +5,6 @@ Ising2D.CheckFermi.epsilon_eq_neg_one_pow_smul_parityProd
 Ising2D.CheckFermi.epsilon_mul_Qproj_eq_neg_one_pow_add_card
 Ising2D.CheckFermi.eta_eq_neg_one_pow_add_card
 Ising2D.HatFermiSetup.Xop_nonzero_and_zero_mode
-Ising2D.IsMaxValueOfRealFamily
 Ising2D.T_V_plus_check_Z_Y_via_B1_B2_B1
 Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum
 Ising2D.V_plus_eq_c_exp_sum_gamma_check_number_operator
@@ -28,7 +27,6 @@ Ising2D.det_mul_v1_eq_zero
 Ising2D.eigenvalue_AMat_iff
 Ising2D.exists_ne_zero_mulVec_eq_zero_iff_det_fin_two
 Ising2D.factor_identity_thetaTilde
-Ising2D.frobeniusInnerProduct
 Ising2D.gamma1R_thetaTilde_add_int_mul
 Ising2D.gamma2_mul_gamma2_neg_eq_neg_absGamma2_sq
 Ising2D.gamma2_integer_step1_a_ne_zero
@@ -43,11 +41,8 @@ Ising2D.integer_conjugate_phase
 Ising2D.lambdaPlusR_ne_lambdaMinusR
 Ising2D.lambda_mul_lambda_thetaTilde
 Ising2D.lambda_separation
-Ising2D.maxOfRealFamily
-Ising2D.maxOfRealFamily_eq
 Ising2D.max_eigenvector_in_even_sector
 Ising2D.max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus
-Ising2D.maximum_value_of_real_family_is_unique
 Ising2D.mulVec_row0_ne_zero
 Ising2D.mulVec_row0_zero_row1_ne_zero
 Ising2D.mulVec_rows_zero

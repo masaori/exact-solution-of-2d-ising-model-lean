@@ -406,7 +406,7 @@ def_number_of_ones_of_hat_word	追加	9da8226bb69d2e10	記号	主張 epsilon_eig
 def_hat_varkappa	追加	98fbbe32a3433ac5	記号	主張 trace_of_epsilon_V_minus_via_hat_eigenvalues の中の κ̂ := を、ほかのブロックが使うので定義のブロックにした（2026-12-13）。
 def_hat_varkappa_circ	追加	cf406f76b20e9d22	記号	主張 hat_varkappa_factorizes_through_zero_mode の中の κ̂° := を、ほかのブロックが使うので定義のブロックにした（2026-12-13）。
 def_epsilon_circ_odd_sector_max_word	追加	ed065e9a120089e6	記号	主張 max_odd_sector_eigenvalue_of_V_minus の中の ε° := を、ほかのブロックが使うので定義のブロックにした（2026-12-13）。
-exp_X_Y_exp_-X	変更	66bf7034de0dad34	記号・引用	Step 2 の ad を def_iterated_commutator から得る形にした（2026-12-13）。 冒頭の Lie 群・Lie 環の断りの文、「同ブロックは 〔ad_binomial〕…」の文、最後の 〔matrix_completeness〕 の文を、説明の文なのでノートへ移した（2026-12-13）。
+exp_X_Y_exp_-X	変更	728c0984bee4d83d	移す・記号・引用	2026-12-14: 最終定理の証明が使わない正則性と級数の収束の主張を参照用ノートへ移し、三つの等号を主張に残した。Step 2 の ad は def_iterated_commutator の再帰を根拠にする（2026-12-13）。
 def_second_transfer_matrix_prefactor_abbreviation	追加	6be67771ec0a608c	記号	主張 V2_invertible の中の a を、ほかのブロックが使うので定義のブロックにした（2026-12-13）。
 def_exponent_of_second_transfer_matrix	追加	b29262a25b94b962	記号	主張 V2_invertible の中の Y を、ほかのブロックが使うので定義のブロックにした（2026-12-13）。
 V2_invertible	変更	d812014a3c521b30	記号	主張の中の a・Y を定義のブロックへ移し、それを引く形にした（2026-12-13）。

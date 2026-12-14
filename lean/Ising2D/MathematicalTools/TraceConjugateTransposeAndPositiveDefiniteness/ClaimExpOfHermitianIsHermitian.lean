@@ -29,9 +29,9 @@
   `check_number_operator_is_hermitian` の `Z_j^*` の鎖の空の積 `I`（`ClaimPositiveDefinite.lean` の `xString_conjTranspose`）などが使う。
 * `def_matrix_power` の冪 `A^0 := I`・`A^{m+1} := A^mA` は、`TensorPow M` での一致の補題 `tensorPow_pow_zero_and_succ`
   （`DefinitionMatrixOperationsOverMultiIndices.lean`）の二つの式で引く。
-* 部分和の係数 `(1/m!)_ℂ` は Lean では `((m! : ℂ))⁻¹` と書いてある（`expPartialSum`）。8 行のうち 5 行目の
-  `complex_conjugate_of_real_inclusion` は、`((m! : ℂ))⁻¹ = ((m! : ℝ)⁻¹)_ℂ` を
-  `real_inclusion_preserves_inverse` で示してから当てる（`star_inv_factorial`）。
+* 部分和の係数 `(1/m!)_ℂ`（実数 `1/m!` の包含）は Lean では `((m! : ℂ))⁻¹` と書いてある（`expPartialSum`）。8 行のうち 5 行目の
+  `complex_conjugate_of_real_inclusion` は、Lean の書き方の係数を人手の書き方 `((m! : ℝ)⁻¹)_ℂ` へ読み替えてから当てる
+  （`star_inv_factorial`。読み替えは mathlib の包含の補題 `Complex.ofReal_inv`・`Complex.ofReal_natCast` で、人手の行ではない）。
 * 複素共役の性質 `complex_conjugate_of_sum`・`complex_conjugate_of_product` は、和の具体版を添字 `0, …, N`（`Finset.range (N + 1)`）へ
   読み替えた `complex_conjugate_star_sum_range`（`N → N + 1`。`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifferenceStarForm.lean`）と、積の具体版 `complex_conjugate_of_product_eq`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifference.lean`）を引く。
 * `def_exp` (1) の「部分和 `Σ_{m=0}^{N}` が `exp(S)` へ収束する」は、`def_exp` の具体版 `matrix_exp_eq_limit_of_partial_sums` で引く。ノルムは mathlib の Frobenius ノルムで、
@@ -47,7 +47,6 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowStarOfProductAndLinearCombination
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimRealSymmetricMatrixIsHermitian
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.DefinitionConjugateTransposeAndHermitian
-import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesInverse
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionFactorial
 
 namespace Ising2D
@@ -104,10 +103,8 @@ theorem tensorPow_pow_conjTranspose_of_conjTranspose_eq (hd : 1 ≤ Fintype.card
 /-- 部分和の係数 `(1/m!)_ℂ` は共役で動かない（`complex_conjugate_of_real_inclusion` の `r → 1/m!`）。
 Lean の係数 `((m! : ℂ))⁻¹` を `((m! : ℝ)⁻¹)_ℂ` と書き直してから当てる。 -/
 theorem star_inv_factorial (m : ℕ) : star ((m.factorial : ℂ))⁻¹ = ((m.factorial : ℂ))⁻¹ := by
-  have hfact : (m.factorial : ℝ) ≠ 0 := by
-    exact_mod_cast nat_factorial_ne_zero m
   have h : ((m.factorial : ℂ))⁻¹ = (((m.factorial : ℝ))⁻¹ : ℝ) := by
-    simpa only [Complex.ofReal_natCast] using (real_inclusion_inv hfact).symm
+    rw [Complex.ofReal_inv, Complex.ofReal_natCast]                            -- Lean の係数を `(1/m!)_ℂ` へ読み替える
   rw [h]
   exact complex_conjugate_of_real_inclusion _                                    -- `complex_conjugate_of_real_inclusion`
 

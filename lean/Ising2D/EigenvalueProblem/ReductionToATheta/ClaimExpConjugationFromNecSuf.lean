@@ -5,9 +5,10 @@
 （`structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts` の
 `TV1_hatZ_hatY_006_claim_exp_conjugation`）。
 
-具体版は `ClaimExpConjugation.lean`（本文 `<matrix_exp_conjugation>` の段どおりに示した
-`Ising2D.hasSum_matExp_conj`）。必要十分版は `Ising2D/NecSuf/ExpConjugation.lean`。
-本ファイルは、具体版の主張が必要十分版 `NecSuf.hasSum_exp_conj` の特殊化としても得られることを述べる。
+具体版は `ClaimExpConjugation.lean`（本文 `<matrix_exp_conjugation>` の段どおりに示した等式の両端
+`Ising2D.matExp_conj_eq_tsum`）。必要十分版は `Ising2D/NecSuf/ExpConjugation.lean`。
+本ファイルは、具体版の主張が必要十分版 `NecSuf.hasSum_exp_conj` の特殊化としても得られることを述べる
+（級数の和 `HasSum` の形 `hasSum_matExp_conj_of_necSuf` と、等式の形 `matExp_conj_eq_tsum_of_necSuf`）。
 
 ## 2 次元不変部分空間での閉じた形
 
@@ -52,10 +53,15 @@ private theorem hasSum_matExp_conj_aux_of_necSuf (X A : TensorPow M) :
       (NormedSpace.exp X * A * NormedSpace.exp (-X)) := by
   simpa only [adPow_eq_adCLM_of_necSuf] using NecSuf.hasSum_exp_conj X A
 
-/-- 具体版 `Ising2D.hasSum_matExp_conj` と同じ主張を、必要十分版 `NecSuf.hasSum_exp_conj` の特殊化として得る。 -/
+/-- 級数 `Σ_n (1/n!) ad_X^n(A)` の和が `exp(X) A exp(-X)` であることを、必要十分版 `NecSuf.hasSum_exp_conj` の特殊化として得る。 -/
 theorem hasSum_matExp_conj_of_necSuf (X A : TensorPow M) :
     HasSum (fun n : ℕ => ((n ! : ℂ))⁻¹ • adPow X n A) (matExp X * A * matExp (-X)) :=
   hasSum_matExp_conj_aux_of_necSuf X A
+
+/-- 具体版 `Ising2D.matExp_conj_eq_tsum` と同じ主張を、必要十分版 `NecSuf.hasSum_exp_conj` の特殊化として得る。 -/
+theorem matExp_conj_eq_tsum_of_necSuf (X A : TensorPow M) :
+    matExp X * A * matExp (-X) = ∑' n : ℕ, ((n ! : ℂ))⁻¹ • adPow X n A :=
+  (hasSum_matExp_conj_of_necSuf X A).tsum_eq.symm
 
 /-! ## 2 次元不変部分空間での閉じた形 -/
 

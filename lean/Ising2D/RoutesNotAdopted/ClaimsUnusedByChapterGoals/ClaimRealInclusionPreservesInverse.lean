@@ -1,8 +1,12 @@
 /-
 # `(r^{-1})_ℂ = (r_ℂ)^{-1}`（具体版）
 
-正本: `structured-latex/content/000_calculation_formulae_20_29.ts`
-（`calc_formulae_claim_real_inclusion_preserves_inverse`、ラベル **`real_inclusion_preserves_inverse`**）
+もと `structured-latex/content/000_calculation_formulae_20_29.ts`
+（`calc_formulae_claim_real_inclusion_preserves_inverse`、ラベル **`real_inclusion_preserves_inverse`**）。
+2026-12-13 に、本文のどのブロックからも引かれないので、参照用ノート `structured-latex/notes/blocks_unreached_from_final_theorems.ts` へ移した。
+もと `exp_of_hermitian_is_hermitian` の具体版 `star_inv_factorial` が、Lean の係数 `((m! : ℂ))⁻¹` を `((m! : ℝ)⁻¹)_ℂ` へ
+読み替えるために使っていたが、本文の行は係数を `(1/m!)_ℂ`（実数の包含）として `complex_conjugate_of_real_inclusion` だけを引くので、
+その読み替えは人手の行でない mathlib の包含の補題に替えた。
 
 ## 人手証明との対応
 

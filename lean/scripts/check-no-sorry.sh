@@ -560,7 +560,9 @@ targets=(
   Ising2D.pauli_y_times_pauli_x
   Ising2D.hasSum_matExp_conj
   Ising2D.matExp_conj_eq_tsum
-  Ising2D.exp_X_Y_exp_neg_X
+  Ising2D.exp_X_Y_exp_neg_X_eq_adConj
+  Ising2D.exp_X_Y_exp_neg_X_adConj_eq_exp_ad
+  Ising2D.exp_X_Y_exp_neg_X_exp_ad_eq_tsum
   Ising2D.matrix_exp_conjugation
   Ising2D.adConj
   Ising2D.matExp_mul_matExp_neg

@@ -17,6 +17,20 @@ const UNREACHED = paragraph<Label>([
 
 export default defineNotes([
   {
+    id: "note_exp_conjugation_unused_statement_parts",
+    targets: ["exp_X_Y_exp_-X"],
+    title: { text: "行列の指数による共役の主張から移した部分" },
+    body: [
+      UNREACHED,
+      paragraph([
+        "主張 exp_X_Y_exp_-X の文から、後の証明が使わない次の部分を移した。",
+        "exp(X) は正則であり、右辺の級数は Mat(d, C) において収束する。",
+        "正則性は matrix_exp_conjugation (3)、級数の収束は同 (1) で証明され、",
+        "同じ主張の証明はこれらを引いて三つの等号を導く。",
+      ]),
+    ],
+  },
+  {
     id: "note_calc_formulae_definition_maximum_value_of_real_family_unreached_from_final_theorems",
     targets: ["eigenvalues_of_V_plus"],
     title: { text: "実数の族の最大値" },

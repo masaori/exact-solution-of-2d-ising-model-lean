@@ -1598,7 +1598,7 @@ Y_\nu Y_\mu
     },
     title: null,
     labels: ["exp_X_Y_exp_-X"],
-    lean: ["Ising2D.exp_X_Y_exp_neg_X", "Ising2D.matExp_conj_eq_tsum", "Ising2D.hasSum_matExp_conj"],
+    lean: ["Ising2D.matExp_conj_eq_tsum", "Ising2D.exp_X_Y_exp_neg_X_eq_adConj", "Ising2D.exp_X_Y_exp_neg_X_adConj_eq_exp_ad", "Ising2D.exp_X_Y_exp_neg_X_exp_ad_eq_tsum"],
     statement: [
       paragraph([
         math(String.raw`d\in\mathbb{Z}_{\ge 1}`),
@@ -1618,11 +1618,7 @@ Y_\nu Y_\mu
         math(String.raw`g`),
         " は正則行列）も ",
         ref("def_ad_X_matrix"),
-        " の記号とする。このとき ",
-        math(String.raw`\exp(X)`),
-        " は正則であり、右辺の級数は ",
-        math(String.raw`\mathrm{Mat}(d,\mathbb{C})`),
-        " において収束して、",
+        " の記号とする。このとき、",
       ]),
       displayMath(
         String.raw`\exp(X)\,Y\,\exp(-X)

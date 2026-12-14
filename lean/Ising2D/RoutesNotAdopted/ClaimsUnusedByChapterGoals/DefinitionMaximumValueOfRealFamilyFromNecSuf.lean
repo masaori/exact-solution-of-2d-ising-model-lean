@@ -7,7 +7,7 @@
 具体版の `IsMaxValueOfRealFamily` と必要十分版の `IsMaxValueOfFamily'` は、`α := ℝ` で定義が一致する（`Iff.rfl`）。
 -/
 import Ising2D.NecSuf.MaximumValueOfFamilyIsUnique
-import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionMaximumValueOfRealFamily
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.DefinitionMaximumValueOfRealFamily
 
 namespace Ising2D
 

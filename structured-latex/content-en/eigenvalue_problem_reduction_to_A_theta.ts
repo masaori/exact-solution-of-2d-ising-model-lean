@@ -1635,7 +1635,7 @@ Y_\nu Y_\mu
     },
     title: null,
     labels: ["exp_X_Y_exp_-X"],
-    lean: ["Ising2D.exp_X_Y_exp_neg_X", "Ising2D.matExp_conj_eq_tsum", "Ising2D.hasSum_matExp_conj"],
+    lean: ["Ising2D.matExp_conj_eq_tsum", "Ising2D.exp_X_Y_exp_neg_X_eq_adConj", "Ising2D.exp_X_Y_exp_neg_X_adConj_eq_exp_ad", "Ising2D.exp_X_Y_exp_neg_X_exp_ad_eq_tsum"],
     statement: [
       paragraph([
         "Let ",
@@ -1656,11 +1656,7 @@ Y_\nu Y_\mu
         math(String.raw`g`),
         " is an invertible matrix) also be the notation of ",
         ref("def_ad_X_matrix"),
-        ". Then ",
-        math(String.raw`\exp(X)`),
-        " is invertible, the series on the right-hand side converges in ",
-        math(String.raw`\mathrm{Mat}(d,\mathbb{C})`),
-        ", and",
+        ". Then",
       ]),
       displayMath(
         String.raw`\exp(X)\,Y\,\exp(-X)

@@ -2,9 +2,10 @@
 # 実数の族の最大値と記号 max（**具体版**）
 
 対応する人手証明のラベル: `def_maximum_value_of_real_family`, `maximum_value_of_real_family_is_unique`,
-`def_max_of_real_family`（`structured-latex/content/000_calculation_formulae_00_09.ts` の
+`def_max_of_real_family`（もと `structured-latex/content/000_calculation_formulae_00_09.ts` の
 `calc_formulae_definition_maximum_value_of_real_family`, `calc_formulae_claim_maximum_value_of_real_family_is_unique`,
-`calc_formulae_definition_max_of_real_family`）。
+`calc_formulae_definition_max_of_real_family`）。2026-12-13 に、二つの最終定理の証明が使わないので、三つとも
+参照用ノート `structured-latex/notes/blocks_unreached_from_final_theorems.ts` へ移した。
 
 ## 人手証明との対応
 
