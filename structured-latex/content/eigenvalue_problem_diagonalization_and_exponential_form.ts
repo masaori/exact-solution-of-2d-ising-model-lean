@@ -1834,8 +1834,16 @@ j_{\mathbb R}\tilde\theta_\mu + j_{\mathbb R}\tilde\theta_\nu
 &&(\because\ \mathbb R\text{ の差は加法の逆元の和}) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{ で }-(-x)=x) \\
+&= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-(1_{\mathbb Z})_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\text{ を右辺から左辺へ}\bigr) \\
+&= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-\left((\mu+\nu)_{\mathbb R}-(1_{\mathbb Z})_{\mathbb R}\right)\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a\to\mu,b\to\nu)\text{ を右辺から左辺へ}\bigr) \\
+&= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-(\mu+\nu-1)_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a\to\mu+\nu,b\to1)\text{ を右辺から左辺へ}\bigr) \\
+&= j_{\mathbb R}\cdot\frac{2\pi\left(-\left(-(\mu+\nu-1)\right)_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_negation}\ (a\to\mu+\nu-1)\text{ を右辺から左辺へ}\bigr) \\
 &= j_{\mathbb R}\cdot\frac{2\pi\left(-\kappa_{\mathbb R}\right)}{(M_{\mathrm{col}})_{\mathbb R}}
-&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a\to\mu,b\to\nu),\ \blkref{inclusion_zz_to_rr_of_one},\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a\to\mu+\nu,b\to1)\text{ と加法の逆元の保存。}\kappa_{\mathbb R}=-\left(\mu_{\mathbb R}+\nu_{\mathbb R}-1_{\mathbb R}\right)\text{。}\blkref{def_theta_tilde}\bigr) \\
+&&\bigl(\because\ \kappa:=-(\mu+\nu-1)\text{ の定義と像の記法 }\blkref{def_theta_tilde}\bigr) \\
 &= \frac{j_{\mathbb R}\left(2\pi\left(-\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}
 &&(\because\ \mathbb R\text{ で }a\cdot\tfrac{b}{c}=\tfrac{ab}{c}) \\
 &= \frac{j_{\mathbb R}\left(-\left(2\pi\kappa_{\mathbb R}\right)\right)}{(M_{\mathrm{col}})_{\mathbb R}}

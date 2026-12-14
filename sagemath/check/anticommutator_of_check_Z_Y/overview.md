@@ -6,7 +6,7 @@
 
 - ファイル: `structured-latex/content/eigenvalue_problem_diagonalization_and_exponential_form.ts`
 - ブロック: `evensector_005_claim_anticommutator_check_Z_Y`（Ž・Y̌ の反交換関係）
-- 範囲: 準備 1 と 2 等号の鎖、準備 2 の実数の鎖（20 等号）と複素数の鎖（5 等号）、第 1 式（16 等号）、第 2 式（6 等号）、第 3 式（16 等号）、主張
+- 範囲: 準備 1 と 2 等号の鎖、準備 2 の実数の鎖（24 等号）と複素数の鎖（5 等号）、第 1 式（16 等号）、第 2 式（6 等号）、第 3 式（16 等号）、主張
 
 ## 証明の行との対応
 

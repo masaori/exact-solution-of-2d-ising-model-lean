@@ -1,8 +1,8 @@
 # 対象ラベル: anticommutator_of_check_Z_Y
 # 準備 2 の二つの鎖を一行ずつ確かめる。
-# - 実数の鎖（20 等号）: π・μ・ν・M・j を不定元にした QQ 上の有理関数体で各行を組み、隣と比べる。
-#   1/2 は QQ の元、κ_R = -(μ_R + ν_R - 1_R) は ι_{Z→R} が和・零・単位元を保つことによる像の式。
-#   κ_R をこの式で作るので、κ_R を置く行（-(-(μ+ν-1)) = -κ_R）の比較は作り方で自明である。
+# - 実数の鎖（24 等号）: π・μ・ν・M・j を不定元にした QQ 上の有理関数体で各行を組み、隣と比べる。
+#   1/2 は QQ の元。整数から実数への包含の単位元・和・差・加法逆元の保存は、F の像を行ごとに明示する。
+#   κ_R を -(μ+ν-1) で作るので、最後の κ_R への代入は作り方で自明である。
 #   有理関数体は結合律・交換律で並べ替えた式を同じ元にするので、並べ替えだけの行の比較も中身を持たない。
 # - 複素数の鎖（5 等号）: ℂ を本文どおり実数の対で持ち（complex_as_real_pairs.sage）、同じ有理関数体の上で各行を組み、隣と比べる。
 #   -1_C は 1_C + w = 0_C の解として作り、-i := (-1_C)i を組むのに使う。
@@ -31,6 +31,10 @@ real_lines = [
     j * (2 * pi_ * ((mu + nu) + (-1)) / M),
     j * (2 * pi_ * (mu + nu - 1) / M),
     j * (2 * pi_ * (-(-(mu + nu - 1))) / M),
+    j * (2 * pi_ * (-(-(mu + nu - F(1)))) / M),        # ι(1_Z) = 1_R
+    j * (2 * pi_ * (-(-(F(mu + nu) - F(1)))) / M),      # ι(μ+ν) = μ_R+ν_R
+    j * (2 * pi_ * (-(-(F(mu + nu - 1)))) / M),         # ι((μ+ν)-1) = ι(μ+ν)-ι(1)
+    j * (2 * pi_ * (-F(-(mu + nu - 1))) / M),           # ι(-(μ+ν-1)) = -ι(μ+ν-1)
     j * (2 * pi_ * (-kappa_R) / M),
     (j * (2 * pi_ * (-kappa_R))) / M,
     (j * (-(2 * pi_ * kappa_R))) / M,
@@ -39,13 +43,13 @@ real_lines = [
     (-((2 * pi_ * j) * kappa_R)) / M,
     -(2 * pi_ * j * kappa_R / M),
 ]
-assert len(real_lines) == 21   # 証明の 20 等号
+assert len(real_lines) == 25   # 証明の 24 等号
 for t in range(len(real_lines) - 1):
     assert real_lines[t] == real_lines[t + 1], ("real", t)
 assert h + h == 1
 # 対照: 整数運動量 2πμ/M では右辺と一致しない
 assert j * (2 * pi_ * mu / M) + j * (2 * pi_ * nu / M) != -(2 * pi_ * j * kappa_R / M)
-print("  real chain: 20 equalities hold in QQ(pi, mu, nu, M, j)")
+print("  real chain: 24 equalities hold in QQ(pi, mu, nu, M, j)")
 
 iF = (F(0), F(1))
 oneF = iota(1, F)
