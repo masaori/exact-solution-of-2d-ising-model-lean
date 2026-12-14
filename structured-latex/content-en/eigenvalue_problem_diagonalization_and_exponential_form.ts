@@ -4693,7 +4693,7 @@ A(\tilde\theta_\mu)
     origin: { path: "structured-latex/content/015_A_theta_tilde_diagonalization.ts", ordinal: 8 },
     title: { tex: String.raw`\gamma_1(\tilde\theta_\mu)^2 = 1 + \left|\gamma_2(\tilde\theta_\mu)\right|^2` },
     labels: ["det_A_theta_tilde"],
-    lean: ["Ising2D.det_AMat_thetaTilde_eq_one", "Ising2D.gamma1_sq_add_gamma2_mul_thetaTilde", "Ising2D.lambda_mul_lambda_thetaTilde", "Ising2D.gamma1R_sq_thetaTilde", "Ising2D.det_AMat_eq_gamma1_sq_add", "Ising2D.gamma1_sq_add_gamma2_mul_chain_first_half", "Ising2D.gamma1_sq_add_gamma2_mul_chain_second_half", "Ising2D.gamma2_a0_form", "Ising2D.gamma2_neg_a0_form", "Ising2D.gamma2_mul_gamma2_neg_sin_form", "Ising2D.exp_I_mul_exp_neg_I_mul", "Ising2D.complex_neg_neg_chain", "Ising2D.complex_I_mul_I_chain", "Ising2D.complex_sub_I_mul_mul_add_I_mul", "Ising2D.complex_sub_sq_chain", "Ising2D.complex_cos_add_I_mul_sin_chain", "Ising2D.cos_sq_add_sin_sq_complex_chain"],
+    lean: ["Ising2D.gamma1_sq_add_gamma2_mul_thetaTilde", "Ising2D.gamma1R_sq_thetaTilde", "Ising2D.gamma1_sq_add_gamma2_mul_chain_first_half", "Ising2D.gamma1_sq_add_gamma2_mul_chain_second_half", "Ising2D.gamma2_a0_form", "Ising2D.gamma2_neg_a0_form", "Ising2D.gamma2_mul_gamma2_neg_sin_form", "Ising2D.exp_I_mul_exp_neg_I_mul", "Ising2D.complex_neg_neg_chain", "Ising2D.complex_I_mul_I_chain", "Ising2D.complex_sub_I_mul_mul_add_I_mul", "Ising2D.complex_sub_sq_chain", "Ising2D.complex_cos_add_I_mul_sin_chain", "Ising2D.cos_sq_add_sin_sq_complex_chain"],
     statement: [
       paragraph([
         "With the notation of ",
