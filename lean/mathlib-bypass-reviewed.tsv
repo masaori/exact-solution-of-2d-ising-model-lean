@@ -32,3 +32,5 @@ Real.cosh_eq	PREMISE	def_cosh_sinh	本文が定める cosh x=(exp x+exp(-x))/2 �
 Real.sinh_eq	PREMISE	def_cosh_sinh	本文が定める sinh x=(exp x-exp(-x))/2 の式である。
 Real.exp_log	PREMISE	def_real_logarithm_positive	本文が正の実数上の対数を exp の逆写像として定める式 exp(log y)=y（y>0）である。
 Real.log_exp	PREMISE	def_real_logarithm_positive	本文が正の実数上の対数を exp の逆写像として定める式 log(exp x)=x である。
+Finset.sum_range_one	PREMISE	def_finite_sum_of_complex_numbers_from_index_zero	本文の零始まり有限和で K=0 とした一項の式である。
+Finset.sum_range_succ	PREMISE	def_finite_sum_of_complex_numbers_from_index_zero	本文の零始まり有限和を、終端の一項と先行する有限和に分ける定義上の式である。
