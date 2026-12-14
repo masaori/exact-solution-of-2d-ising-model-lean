@@ -2668,6 +2668,7 @@ D_0G
     kind: "claim",
     title: { text: "1 次元開鎖の配置を端のスピンと隣接スピンの積の組へ写す写像は全単射" },
     labels: ["open_chain_bond_map_is_bijective"],
+    lean: ["Ising2D.openChainPhi_bijective"],
     statement: [
       paragraph([
         ref("def_open_chain_spin_energy"),
@@ -2697,6 +2698,9 @@ D_0G
         math(String.raw`s(2),\dots,s(M_{\mathrm{col}})`),
         " が順に一意に定まり（",
         math(String.raw`s(m)s(m) = 1`),
+        "（",
+        ref("real_plus_or_minus_one_times_itself_is_one"),
+        "）",
         " なので ",
         math(String.raw`s(m+1) = s(m)\tau_m`),
         " は ",
@@ -2724,6 +2728,7 @@ D_0G
     kind: "claim",
     title: { text: "0 と 1 の語を ±1 の語へ成分ごとに写す写像は全単射" },
     labels: ["binary_word_to_sign_word_is_bijective"],
+    lean: ["Ising2D.varsigmaWord_bijective"],
     statement: [
       paragraph([
         math(String.raw`r \in \mathbb{Z}_{\geq 1}`),
@@ -2777,7 +2782,7 @@ D_0G
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 7 },
     title: { text: "端点因子のない1次元開鎖のスピン和" },
     labels: ["open_chain_partition_sum"],
-    lean: ["Ising2D.open_chain_partition_sum", "Ising2D.openChainPhi_bijective", "Ising2D.varsigmaWord_bijective"],
+    lean: ["Ising2D.open_chain_partition_sum"],
     statement: [
       paragraph([
         ref("def_open_chain_spin_energy"),
