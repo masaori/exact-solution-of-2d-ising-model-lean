@@ -1279,14 +1279,15 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 **本文と一対一に合わせる行**（2026-12-14 に、本文の段の終わりの origin/main（ef0a6852）の台帳で作り直した。一対一 1,211 行・繋がり 71 行・分離 0・一般論 0）。
 行は章（`lean/Ising2D/` のフォルダ）ごとに分け、触るファイルが重ならないようにした。各章の行は、その章の本文のブロックの一対一の行（台帳の二列目のブロックがその章のもの）と、その章のフォルダの宣言の繋がりの行・docstring の行を、同じ行の中で消す。
 一つの組で消す行は、台帳の三列目（引く主張）ごとにまとめる。章の行が一回に収まらなければ、章の中のファイルの単位で割って表に足す。済んだ行は消し、上の「現在地」へ一行で書く。
+三角関数・円周率の性質は、それを使う章の具体版も合わせて最終定理への繋がりを確かめる。使う章は三角関数の行全体の完了を待たず、必要な性質の具体版ができた項目から進める。
 
 | ゴール | 行 | 状態 | 依存 | 備考 |
 |---|---|---|---|---|
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 未着手 | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
 | 一対一 | 本文の 12/13 の変更に具体版を合わせる: 複素数の exp の四つの主張 | 未着手 | なし | `exp_of_i_pi_is_minus_one`・`exp_of_i_two_pi_integer_is_one`・`complex_exp_of_natural_number_multiple_is_power`・`finite_geometric_sum_in_cc` の具体版を、本文と同じく Euler の公式と指数法則から導く形で置く。主に `MathematicalTools/MatrixExponentialAndCommutators` と `RealSquareRootExponentialAndHyperbolicFunctions`。これらを引く章の具体版の付け替えは、その章の行で行う |
-| 一対一 | 数学的道具立ての章の一対一（計算公式・線型空間の一般論・行列の指数関数など。約 160 行） | 未着手 | 三角関数・極形式・平方根の行、exp の四つの主張の行 | `MathematicalTools/` の残りのフォルダ |
+| 一対一 | 数学的道具立ての章の一対一（計算公式・線型空間の一般論・行列の指数関数など。約 160 行） | 未着手 | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` の残りのフォルダ |
 | 一対一 | 分配関数の章の一対一 | 進行中 | なし | `PartitionFunction/` の本文との対応を直す |
-| 一対一 | 固有値問題の (+) セクターの章の一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル。約 300 行） | 未着手 | 三角関数・極形式・平方根の行（λ±・v± と γ₂ の関係の項目） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue`。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
+| 一対一 | 固有値問題の (+) セクターの章の一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル。約 300 行） | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue`。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
 | 一対一 | 負セクターの実対称性と正定値性の具体版を本文に合わせる | 進行中（複素数の体と実数の 1/2 の包含に関する 3 行は済み） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimVMinusPositiveDefinite.lean`。残る行を同じファイルの単位で進める |
 | 一対一 | 負セクターのフェルミオン反交換関係の具体版を本文に合わせる | 進行中（本文のみ 12 行は済み） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimAnticommutatorOfHatPsi.lean`。本文のみ・Lean のみが各 1 行残る |
 | 一対一 | 負セクターの零モード対角化の具体版を本文に合わせる | 進行中（本文のみ 12 行は済み） | なし | `EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeSignedDiagonalization.lean`。Lean のみ 7 行が残る |
@@ -1305,7 +1306,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 重み付き同時固有射影における転送行列の作用の具体版を本文に合わせる | 進行中 | なし | `EigenvalueProblem/FullSpectrumOfTransferMatrix/ClaimWOnWeightedJointEigenprojectors.lean`。本文との引用の差 4 行 |
 | 一対一 | 負セクターの固有値全体の具体版を本文に合わせる | 進行中 | 引用先の補題の内部依存を本文の経路に合わせる | `EigenvalueProblem/MinusSectorSelectionRule/ClaimOddSectorEigenvaluesOfVMinus.lean`。本文との引用の差 10 行のうち 6 行は別の補題と共通する内部依存 |
 | 一対一 | (−) セクターの選択則と転送行列の全固有値の残るファイルの一対一 | 未着手 | exp の四つの主張の行（それを引く行だけ） | `EigenvalueProblem/MinusSectorSelectionRule`・`FullSpectrumOfTransferMatrix`。着手前に対象ファイルを行として分ける |
-| 一対一 | 熱力学極限と臨界点の章の一対一（約 160 行） | 未着手 | 三角関数・極形式・平方根の行 | `ThermodynamicLimit/`・`CriticalPoint/`。12/13 に書き直した臨界点の章の段（`specific_heat_log_divergence` の Step 4・7 など）と、三つの注記が明示した実数解析の事実の具体版をここで合わせる |
+| 一対一 | 熱力学極限と臨界点の章の一対一（約 160 行） | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `ThermodynamicLimit/`・`CriticalPoint/`。12/13 に書き直した臨界点の章の段（`specific_heat_log_divergence` の Step 4・7 など）と、三つの注記が明示した実数解析の事実の具体版をここで合わせる |
 | 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 未着手 | なし | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない。表は本文のラベルと mathlib の補題の名前の組で持つ。検査は `lean/scripts/` に足し、ゴール台帳の検査の表に載せる |
 
 
