@@ -22,7 +22,7 @@ open scoped Topology
 `d²f/dK² ≥ (8/π)log(1/|κ(K)|) - 45`。`K → K_c` で `|κ(K)| → 0` なので右辺は `+∞` に発散する。 -/
 theorem fSecond_ge {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
     (8 / Real.pi) * Real.log (1 / |kappaK K|) - 45 ≤ deriv (deriv fFun) K := by
-  have h := (specific_heat_log_divergence hK hKc).2.2.2.2.2
+  have h := (specific_heat_log_divergence hK hKc).2.2.2.2
   linarith [(abs_le.1 h).1]
 
 /-- `K → K_c`（`K ≠ K_c`）のとき `log(1/|K-K_c|) → +∞`。 -/
@@ -79,5 +79,95 @@ theorem specific_heat_ratio_tendsto :
     exact h1.congr (fun K => (div_eq_mul_inv (49:ℝ) _).symm)
   rw [← tendsto_sub_nhds_zero_iff]
   exact squeeze_zero_norm' (by simpa [Real.norm_eq_abs] using hbound) hzero
+
+/-- Step 8 の準備: `|K-K_c| ≤ exp(-b)` なら `log(1/|K-K_c|) ≥ b`。 -/
+private theorem log_inv_dist_ge_of_le_exp_neg {K b : ℝ}
+    (hpos : 0 < |K - Kc|) (hsmall : |K - Kc| ≤ Real.exp (-b)) :
+    b ≤ Real.log (1 / |K - Kc|) := by
+  have hprod : Real.exp b * Real.exp (-b) = 1 := by
+    rw [real_scalar_exp_product, add_neg_cancel, real_scalar_exp_zero]
+  have hle : Real.exp b ≤ 1 / |K - Kc| := by
+    rw [le_div_iff₀ hpos]
+    calc Real.exp b * |K - Kc|
+        ≤ Real.exp b * Real.exp (-b) :=
+          mul_le_mul_of_nonneg_left hsmall (real_exp_positive b).le
+      _ = 1 := hprod
+  calc b = Real.log (Real.exp b) := (Real.log_exp b).symm
+    _ ≤ Real.log (1 / |K - Kc|) := by
+      rcases eq_or_lt_of_le hle with heq | hlt
+      · rw [← heq]
+      · exact (real_log_strictly_increasing (real_exp_positive b)
+          (one_div_pos.2 hpos) hlt).le
+
+/-- **人手 `specific_heat_log_divergence` Step 8**: 係数 `8/π` の極限と `f'' → +∞` を、本文の `ε`・`η` と `M`・`η` で述べる。 -/
+theorem specific_heat_log_divergence_limits :
+    (∀ ε : ℝ, 0 < ε → ∃ η : ℝ, 0 < η ∧
+      ∀ K : ℝ, 0 < |K - Kc| → |K - Kc| ≤ η →
+        0 < Real.log (1 / |K - Kc|) ∧
+        |deriv (deriv fFun) K / Real.log (1 / |K - Kc|) - 8 / Real.pi| ≤ ε) ∧
+    (∀ M : ℝ, ∃ η : ℝ, 0 < η ∧
+      ∀ K : ℝ, 0 < |K - Kc| → |K - Kc| ≤ η →
+        M ≤ deriv (deriv fFun) K) := by
+  constructor
+  · intro ε hε
+    let η : ℝ := min (1/10) (Real.exp (-(49 / ε)))
+    refine ⟨η, lt_min (by norm_num) (real_exp_positive _), ?_⟩
+    intro K hpos hη
+    have hD : K ∈ Dnbhd := by
+      have hsmall : |K - Kc| ≤ (1/10 : ℝ) := hη.trans (min_le_left _ _)
+      rcases abs_le.mp hsmall with ⟨hl, hu⟩
+      exact ⟨by linarith, by linarith⟩
+    have hKc : K ≠ Kc := by
+      intro heq
+      simp [heq] at hpos
+    have hLge : 49 / ε ≤ Real.log (1 / |K - Kc|) :=
+      log_inv_dist_ge_of_le_exp_neg hpos (hη.trans (min_le_right _ _))
+    set L : ℝ := Real.log (1 / |K - Kc|) with hL
+    have hLpos : 0 < L := lt_of_lt_of_le (div_pos (by norm_num) hε) hLge
+    refine ⟨hLpos, ?_⟩
+    have h49 := specific_heat_log_divergence_dist hD hKc
+    have hInv : 0 < (1 / L : ℝ) := by
+      simpa [one_div] using real_inverse_of_positive_is_positive L hLpos
+    calc |deriv (deriv fFun) K / L - 8 / Real.pi|
+        = |(1 / L) * (deriv (deriv fFun) K - (8 / Real.pi) * L)| := by
+          congr 1
+          field_simp
+      _ = |1 / L| * |deriv (deriv fFun) K - (8 / Real.pi) * L| :=
+          real_abs_of_product _ _
+      _ = (1 / L) * |deriv (deriv fFun) K - (8 / Real.pi) * L| := by
+          rw [abs_of_pos hInv]
+      _ = |deriv (deriv fFun) K - (8 / Real.pi) * L| / L := by ring
+      _
+        ≤ 49 / L := (div_le_div_of_nonneg_right h49 hLpos.le)
+      _ ≤ 49 / (49 / ε) := by
+        rw [div_le_div_iff₀ hLpos (div_pos (by norm_num) hε)]
+        nlinarith [hLge]
+      _ = ε := by field_simp
+  · intro M
+    let b : ℝ := Real.pi * (M + 49) / 8
+    let η : ℝ := min (1/10) (Real.exp (-b))
+    refine ⟨η, lt_min (by norm_num) (real_exp_positive _), ?_⟩
+    intro K hpos hη
+    have hD : K ∈ Dnbhd := by
+      have hsmall : |K - Kc| ≤ (1/10 : ℝ) := hη.trans (min_le_left _ _)
+      rcases abs_le.mp hsmall with ⟨hl, hu⟩
+      exact ⟨by linarith, by linarith⟩
+    have hKc : K ≠ Kc := by
+      intro heq
+      simp [heq] at hpos
+    have hLge : b ≤ Real.log (1 / |K - Kc|) :=
+      log_inv_dist_ge_of_le_exp_neg hpos (hη.trans (min_le_right _ _))
+    have h49 := specific_heat_log_divergence_dist hD hKc
+    have hlow : (8 / Real.pi) * Real.log (1 / |K - Kc|) - 49
+        ≤ deriv (deriv fFun) K := by linarith [(abs_le.mp h49).1]
+    have hcoefpos : 0 < (8:ℝ) / Real.pi :=
+      div_pos (by norm_num) pi_is_positive
+    calc M = (8 / Real.pi) * b - 49 := by
+          dsimp [b]
+          field_simp
+          ring
+      _ ≤ (8 / Real.pi) * Real.log (1 / |K - Kc|) - 49 := by
+          nlinarith [hLge]
+      _ ≤ deriv (deriv fFun) K := hlow
 
 end Ising2D

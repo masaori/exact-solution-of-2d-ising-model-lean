@@ -68,7 +68,7 @@ sinh²(γ(θ)/2) = sinh²(κ/2) + A sin²(θ/2)
 | 02 | check_02_critical_equivalence.sage | `s1s2=1 ⟺ K1=K2* ⟺ κ=0 ⟺ c1=s1c2`、等方で `A=1`、`κ'`/`κ''` の式、`|K−K_c|≤1/10` の定数 10 件 | PASS | （run-log.txt 参照） |
 | 03 | check_03_elementary_bounds.sage | `elementary_sine_bounds`（`c_0`）、`closed_form_log_integral`・`arcsinh_two_sided_log_bounds`・`log_integral_two_sided_bounds`・`three_halves_power_integral_bound`（旧 `closed_form_log_integral` の三つの主張）、`sine_integral_two_sided` の両側評価、`γ` の導関数の式と `\|∂_κγ\|≤1` | PASS | （run-log.txt 参照） |
 | 04 | check_04_G_second_derivative.sage | 本文 Step 1（(R5) の交換・`\|G'\|≤1/2`）／Step 2,3（折り返しと `J,T` 分解）／Step 4,5,6 の各定数／Step 7 の `6/5`、偶関数性、発散 | PASS | （run-log.txt 参照） |
-| 05 | check_05_specific_heat.sage | `f''` の分解式、主定理の `45` / `49`、比 `f''/log(1/\|K−K_c\|) → 8/π`、有限 `M` からの収束、`C = k_B K² f''` | PASS | （run-log.txt 参照） |
+| 05 | check_05_specific_heat.sage | `f''` の分解式、主定理の `45` / `49`、有限 `M` からの収束、`C = k_B K² f''` | PASS | （run-log.txt 参照） |
 
 ## 実測値（本文の定数はいずれも最適化していない）
 
@@ -87,11 +87,6 @@ Step 6 の実測 2.1492 は本文の限界 2.201 に最も近い。**この段�
 
 ## 備考
 
-- **`κ → 0` の比の収束は遅い**（`|比 − 8/π| ≤ 49/log(1/|K−K_c|)` の速さしか出ない）。
-  `|K−K_c| = 1e-24` でも比は 2.480 で `8/π = 2.5465` に届かない。これは対数発散の性質であって
-  誤りではないので、check 05 では「理論限界内にあること」と「単調に近づくこと」で判定する。
-- **`|K−K_c|` は `1e-24` までしか下げていない。** `dps = 40` では `K_c ± 1e-48` が `K_c` と
-  区別できず値が壊れるためで、これは精度の制約であって主張の制約ではない（黙って切り捨てず明示する）。
 - **有限 `M` からの収束は単調ではない**（`M = 8` より `M = 16` の方が誤差が大きい）。
   半整数運動量の標本点の並びによる振動で、`M = 64, 256, 1024` では単調に減り
   `M = 1024` で `4.4e-34` まで落ちる。

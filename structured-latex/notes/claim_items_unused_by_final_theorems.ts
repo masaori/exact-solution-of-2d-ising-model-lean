@@ -14,7 +14,7 @@ export default defineNotes([
   {
     id: "note_gamma_kappa_identity_evenness",
     targets: ["gamma_kappa_identity"],
-    title: { text: "γ の κ に関する偶関数性" },
+    title: { text: "sinh²(κ/2) の偶関数性" },
     body: [
       UNUSED,
       paragraph([

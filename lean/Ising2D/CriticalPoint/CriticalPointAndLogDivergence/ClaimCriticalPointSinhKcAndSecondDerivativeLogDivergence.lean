@@ -94,7 +94,7 @@ theorem critical_point_sinh_K_c_and_second_derivative_log_divergence :
     exact Set.mem_Icc.2 ⟨by linarith [h1.1], by linarith [h1.2]⟩
   have hKc : K ≠ Kc := fun h => by rw [h, sub_self, abs_zero] at h0; exact lt_irrefl 0 h0
   -- 人手 (2): specific_heat_log_divergence（2 回微分可能であることと二つ目の不等式）
-  obtain ⟨-, -, hnear, h2, -, -⟩ := specific_heat_log_divergence hKD hKc
+  obtain ⟨-, hnear, h2, -, -⟩ := specific_heat_log_divergence hKD hKc
   refine ⟨hnear, ?_, specific_heat_log_divergence_dist hKD hKc⟩
   -- deriv fFun は K で微分可能で、微分係数は f''(K) := (f')'(K)（def_second_derivative_of_real_function）
   rwa [← real_second_deriv_eq_of_hasDerivAt h2] at h2

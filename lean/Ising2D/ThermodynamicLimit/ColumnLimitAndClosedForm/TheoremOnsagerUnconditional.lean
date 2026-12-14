@@ -61,6 +61,9 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimOpenChainSpinSums
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowIdentityScalarMultipleAndDifferenceOnVectors
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowExpansionOfFiniteProductOfTwoTermSums
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 
 namespace Ising2D
 
@@ -200,6 +203,42 @@ theorem sum_finsets_vector_apply {N r : ℕ} (v : Finset (Fin (r + 1)) → Conf 
     _ = ∑ ε : Fin (r + 1) → Fin 2, v (CheckFermi.wordFinset ε) I := sum_binaryWords_vector_apply _ I
     _ = ∑ T, v T I := Fintype.sum_bijective _ CheckFermi.wordFinset_bijective _ _ (fun _ => rfl)
 
+private def constantColumnsForWordSum {M : ℕ} (v : Conf M → ℂ) : TensorPow M :=
+  fun i _ => v i
+
+private theorem productColumnForWordSum {M : ℕ} (A : TensorPow M) (v : Conf M → ℂ)
+    (i : Conf M) :
+    (A * constantColumnsForWordSum v) i default = (A *ᵥ v) i := by
+  simp [Matrix.mul_apply, Matrix.mulVec, constantColumnsForWordSum, dotProduct]
+
+/-- 二進語で添字付けた数ベクトルを全列が同じ行列へ写し、任意の一列に右因子への分配律を当てる。 -/
+private theorem mul_binaryWordVectorSum_tensorPow {M : ℕ} (r : ℕ)
+    (A : TensorPow M) (v : (Fin (r + 1) → Fin 2) → Conf M → ℂ) :
+    A *ᵥ (∑ ε, v ε) = ∑ ε, A *ᵥ v ε := by
+  have hcolumns : binaryWordMatrixSum_tensorPow r
+      (fun ε => constantColumnsForWordSum (v ε)) =
+      constantColumnsForWordSum (∑ ε, v ε) := by
+    ext i j
+    simp only [binaryWordMatrixSum_tensorPow_eq_sum, Matrix.sum_apply,
+      constantColumnsForWordSum, Finset.sum_apply]
+  have h := mul_binaryWordMatrixSum_tensorPow r A
+    (fun ε => constantColumnsForWordSum (v ε))
+  funext i
+  calc
+    (A *ᵥ (∑ ε, v ε)) i =
+        (A * constantColumnsForWordSum (∑ ε, v ε)) i default :=
+      (productColumnForWordSum A (∑ ε, v ε) i).symm
+    _ = (A * binaryWordMatrixSum_tensorPow r
+          (fun ε => constantColumnsForWordSum (v ε))) i default := by rw [hcolumns]
+    _ = (binaryWordMatrixSum_tensorPow r
+          (fun ε => A * constantColumnsForWordSum (v ε))) i default :=
+      congrArg (fun B : TensorPow M => B i default) h
+    _ = ∑ ε, (A * constantColumnsForWordSum (v ε)) i default := by
+      rw [binaryWordMatrixSum_tensorPow_eq_sum, Matrix.sum_apply]
+    _ = ∑ ε, (A *ᵥ v ε) i :=
+      Finset.sum_congr rfl fun ε _ => productColumnForWordSum A (v ε) i
+    _ = (∑ ε, A *ᵥ v ε) i := (Finset.sum_apply ..).symm
+
 /-- **人手 `c_plus_equals_Lambda_half_integer` の Step 1**: `x ∈ ℝ^{2^{M_col}}`, `ε_ℝx = x`, `‖x‖ = 1` なら
 `x^⊤W_ℝx ≤ Λ̌_max`（`x^⊤W_ℝx` は `def_real_bilinear_value` の具体版 `realBilinearValue`。前提は人手の準備 1 の `card_conf_is_at_least_one`）。 -/
 theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 ≤ r + 1)
@@ -221,21 +260,40 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
   -- Step 0: `Wu = V^{(+)}u`
   have hWV : physicalSymTransferC (r + 1) P.K1 P.K2 *ᵥ cvec x = V *ᵥ cvec x :=
     physicalSymTransferC_mulVec_eq_VPlus_mulVec P hM2 hu
-  -- `∑_ε Q̌_ε = I`（`check_joint_eigenspace_decomposition` (2)）と `V^{(+)}Q̌_ε = Λ̌_εQ̌_ε`（`eigenvalues_of_V_plus` (1)）
-  have hV : V *ᵥ cvec x
-      = ∑ T : Finset (Fin (r + 1)), ((L T : ℝ) : ℂ) • ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) := by
-    conv_lhs => rw [show V = V * 1 from (mul_one _).symm, ← (checkFermiOf P (Nat.succ_ne_zero r)).sum_Qproj]
-    rw [Finset.mul_sum, Matrix.sum_mulVec]
-    exact Finset.sum_congr rfl fun T _ => by rw [checkFermiOf_Qproj_eq P T, (VPlus_mul_Qproj_checkFermiSetupOf P _ _).1, Matrix.smul_mulVec]
   -- `u = Σ_ε Q̌_ε u`（`check_joint_eigenspace_decomposition` (2)）
   have hu_sum : cvec x = ∑ T : Finset (Fin (r + 1)), (checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x :=
     calc cvec x
-        = (1 : Matrix (Conf (r + 1)) (Conf (r + 1)) ℂ) *ᵥ cvec x := (Matrix.one_mulVec _).symm
+        = (1 : Matrix (Conf (r + 1)) (Conf (r + 1)) ℂ) *ᵥ cvec x := (identity_matrix_mulVec_tensorPow _).symm
                                       -- 単位行列を掛ける
       _ = (∑ T : Finset (Fin (r + 1)), (checkFermiOf P (Nat.succ_ne_zero r)).Qproj T) *ᵥ cvec x := by rw [(checkFermiOf P (Nat.succ_ne_zero r)).sum_Qproj]
                                       -- `check_joint_eigenspace_decomposition` (2)
       _ = ∑ T : Finset (Fin (r + 1)), (checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x := by rw [Matrix.sum_mulVec]
                                       -- 和の分配
+  -- `V^{(+)}(Σ_ε Q̌_ε u) = Σ_ε V^{(+)}(Q̌_ε u) = Σ_ε (V^{(+)}Q̌_ε)u`
+  have hV : V *ᵥ cvec x
+      = ∑ T : Finset (Fin (r + 1)), ((L T : ℝ) : ℂ) • ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) := by
+    let F := checkFermiOf P (Nat.succ_ne_zero r)
+    calc V *ᵥ cvec x
+        = V *ᵥ (∑ ε : Fin (r + 1) → Fin 2,
+            F.Qproj (CheckFermi.wordFinset ε) *ᵥ cvec x) := by
+          conv_lhs => rw [hu_sum]
+          congr 1
+          exact (Fintype.sum_bijective _ CheckFermi.wordFinset_bijective
+            (fun ε : Fin (r + 1) → Fin 2 => F.Qproj (CheckFermi.wordFinset ε) *ᵥ cvec x)
+            (fun T => F.Qproj T *ᵥ cvec x) (fun _ => rfl)).symm
+      _ = ∑ ε : Fin (r + 1) → Fin 2,
+            V *ᵥ (F.Qproj (CheckFermi.wordFinset ε) *ᵥ cvec x) :=
+          mul_binaryWordVectorSum_tensorPow r V _
+      _ = ∑ ε : Fin (r + 1) → Fin 2,
+            (V * F.Qproj (CheckFermi.wordFinset ε)) *ᵥ cvec x :=
+          Finset.sum_congr rfl fun ε _ =>
+            (mat_mult_associative_mulVec_tensorPow V (F.Qproj (CheckFermi.wordFinset ε)) (cvec x)).symm
+      _ = ∑ T : Finset (Fin (r + 1)), (V * F.Qproj T) *ᵥ cvec x :=
+          Fintype.sum_bijective _ CheckFermi.wordFinset_bijective _ _ (fun _ => rfl)
+      _ = ∑ T : Finset (Fin (r + 1)), ((L T : ℝ) : ℂ) • (F.Qproj T *ᵥ cvec x) := by
+          exact Finset.sum_congr rfl fun T _ => by
+            rw [checkFermiOf_Qproj_eq P T, (VPlus_mul_Qproj_checkFermiSetupOf P _ _).1,
+              smul_mulVec_tensorPow]
   -- `sum_over_binary_words_entrywise` より `u_k = Σ_ε (w_ε)_k`、`(V^{(+)}u)_k = Σ_ε (Λ̌_ε)_ℂ (w_ε)_k`
   -- （後者は `def_matrix_scalar_multiple` も使う。`((c) • w)_k = c w_k` は定義上の等号）
   have huk : ∀ k, cvec x k = ∑ T : Finset (Fin (r + 1)), ((checkFermiOf P (Nat.succ_ne_zero r)).Qproj T *ᵥ cvec x) k :=

@@ -55,7 +55,7 @@
 | `Ising2D.sinh_eq_iff_eq_arsinh` | **`sinh u = y ⟺ u = arcsinh(y)`**（人手の両方向の含意と 1 対 1。`ClaimSinhEquationSolvedByArcsinh.lean`） | `sinh_equation_solved_by_arcsinh` |
 | `Ising2D.sqrt_of_square_plus_one_is_positive` / `arcsinh_argument_times_conjugate_is_one` / `arcsinh_argument_is_positive` | **`√(y²+1) > 0`**・**`(y+√(y²+1))(√(y²+1)−y) = 1`**・**`y+√(y²+1) > 0`**（本文の鎖と 1 対 1） | `sqrt_of_square_plus_one_is_positive`・`arcsinh_argument_times_conjugate_is_one`・`arcsinh_argument_is_positive` |
 | `Ising2D.hasDerivAt_arsinh_form` | **`arcsinh'(y) = 1/√(y²+1)`**（本文の `r'`・`s'`・`arcsinh'` の三つの鎖と 1 対 1。mathlib の `Real.hasDerivAt_arsinh` は使わない） | (4)・`arcsinh_derivative` |
-| `Ising2D.self_le_sinh_of_nonneg` / `sinh_le_mul_cosh_of_nonneg` | `t ≤ sinh t`・`sinh t ≤ t cosh t`（`t ≥ 0`）。`kappa_of_K_basic` の数値の評価 `cosh_02_bounds`・`sinh_02_bounds` だけが使う（本文の主張の具体版は下の `ClaimSinhAtLeastArgument.lean`・`ClaimSinhAtMostArgumentTimesCosh.lean`） | なし |
+| `Ising2D.self_le_sinh_of_nonneg` / `sinh_le_mul_cosh_of_nonneg`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSinhNumericalBounds.lean`） | 数値評価の別経路。最終定理の証明には使わない | なし |
 | `Ising2D.cosh_monotone_on_nonnegative` | **`0 ≤ u ≤ t ⟹ cosh u ≤ cosh t`**（人手の準備・含意の 3 行・差の 4 行・最後の含意と 1 対 1。`ClaimCoshMonotoneOnNonnegative.lean`。mathlib の `Real.cosh_le_cosh` は使わない） | `cosh_monotone_on_nonnegative` |
 | `Ising2D.sinh_at_least_argument` / `cosh_continuous_by_derivative_formulas` | **`t ≤ sinh t`**（`t ≥ 0`。人手の `t = 0` の場合・準備の「`cosh` は連続」・6 行の鎖と 1 対 1。`ClaimSinhAtLeastArgument.lean`。mathlib の `Real.self_le_sinh_iff`・`Real.continuous_cosh` は使わない） | `sinh_at_least_argument` |
 | `Ising2D.sinh_at_most_argument_times_cosh` | **`sinh t ≤ t cosh t`**（`t ≥ 0`。人手の `t = 0` の場合と 7 行の鎖と 1 対 1。`ClaimSinhAtMostArgumentTimesCosh.lean`） | `sinh_at_most_argument_times_cosh` |
@@ -127,17 +127,17 @@
 | `Ising2D.hasDerivAt_kappaDeriv` / `kappaSecond` | **`κ''(K)`** | (3) |
 | `Ising2D.kappaK_Kc` / `kappaK_eq_zero_iff` | **`κ(K_c) = 0`、`κ(K) = 0 ⟺ K = K_c`**（`isotropic_kappa_equals_kappa_of_K` の `κ = κ(K)`、`critical_point_iff_kappa_zero` の (1) ⟺ (3) と `sinh` の単射性） | (2) |
 | `Ising2D.Dnbhd` / `pos_of_mem_Dnbhd` | 近傍 `D = [K_c-0.1, K_c+0.1]` と、その点が正であること | (4) |
-| `Ising2D.sinh_two_Kc_sub_fifth` / `sinh_two_Kc_sub_fifth_ge` / `two_Kc_sub_fifth_pos` | 端点の式 `sinh(2K_c − 1/5) = cosh(1/5) − √2 sinh(1/5)`、`sinh(2K_c − 1/5) ≥ 0.7313`（原文は `0.7353`）、`2K_c − 1/5 > 0` | (4) |
+| `Ising2D.sinh_two_Kc_sub_fifth` / `sinh_two_Kc_sub_fifth_ge` / `two_Kc_sub_fifth_pos` | 端点の式 `sinh(2K_c − 1/5) = cosh(1/5) − √2 sinh(1/5)`、`sinh(2K_c − 1/5) ≥ 0.7353`、`2K_c − 1/5 > 0` | (4) |
 | `Ising2D.sinh_two_K_bounds` | `D` 上での `sinh 2K` の上下界 | (4) |
-| `Ising2D.kappaDeriv_bounds` | **`D` 上で `3.52 ≤ κ' ≤ 4.74`**（原文は `[3.53, 4.72]`） | (4) |
+| `Ising2D.kappaDeriv_bounds` | **`D` 上で `3.53 ≤ κ' ≤ 4.72`** | (4) |
 | `Ising2D.hCoshOverSinhSq` / `hasDerivAt_hCoshOverSinhSq` / `hCoshOverSinhSq_deriv_neg` / `hCoshOverSinhSq_antitone` | `h(t) = cosh t/sinh² t`、`h'(t) = (−1 − cosh² t)/sinh³ t < 0`、(R3)(R4) による `0 < a ≤ b ⟹ h(b) ≤ h(a)` | (4) の証明 |
-| `Ising2D.cosh_two_Kc_sub_fifth_le` | `cosh(2K_c − 1/5) ≤ 1.2431`（原文は `1.2413`） | (4) の証明 |
-| `Ising2D.abs_kappaSecond_le` | **`D` 上で `\|κ''\| ≤ 9.3`**（原文は `9.19`。`4h(2K) ≤ 4h(2K_c − 1/5)` の鎖） | (4) |
-| `Ising2D.abs_kappaK_bounds` | **`3.52\|K-K_c\| ≤ \|κ(K)\| ≤ 4.74\|K-K_c\|`**（人手の準備 `a = min{K,K_c}`, `b = max{K,K_c}` と (R3)(R4) の鎖を証明の中の段で 1 対 1 に書き、必要十分版を使わない） | (5) |
+| `Ising2D.cosh_two_Kc_sub_fifth_le` | `cosh(2K_c − 1/5) ≤ 1.2413` | (4) の証明 |
+| `Ising2D.abs_kappaSecond_le` | **`D` 上で `\|κ''\| ≤ 9.19`**（`4h(2K) ≤ 4h(2K_c − 1/5)` の鎖） | (4) |
+| `Ising2D.abs_kappaK_bounds` | **`3.53\|K-K_c\| ≤ \|κ(K)\| ≤ 4.72\|K-K_c\|`**（人手の準備 `a = min{K,K_c}`, `b = max{K,K_c}` と (R3)(R4) の鎖を証明の中の段で 1 対 1 に書き、必要十分版を使わない） | (5) |
 | `Ising2D.Dnbhd_convex` / `interior_Dnbhd` / `mem_Dnbhd_of_mem_interior` / `Kc_mem_Dnbhd` / `deriv_kappaK_on` / `continuousOn_kappaK` / `differentiableOn_kappaK` / `kappaDerivSq_Kc` / `continuousOn_kappaDerivSq` / `differentiableOn_kappaDerivSq`（`ClaimKappaOfKBasicFromNecSuf.lean`） | 必要十分版の平均値の評価が取る仮定（`D` の凸性、連続性と内部での微分可能性、`deriv` の値、`K_c ∈ D`、`κ'(K_c)² = 16`）を `D = Dnbhd` で満たす導出だけの補題。具体版は使わない | (5) の導出 |
 | `Ising2D.abs_kappaK_bounds_of_necSuf`（`ClaimKappaOfKBasicFromNecSuf.lean`） | `abs_kappaK_bounds` を `NecSuf.abs_sub_bounds_of_deriv_bounds` の `D = Dnbhd`, `f = κ`, `c_lo = 3.52`, `c_hi = 4.74` への特殊化として導出した版 | (5) |
-| `Ising2D.kappaDerivSq` / `abs_deriv_kappaDerivSq_le` | `(κ'²)'` と **`\|(κ'²)'\| ≤ 88.2`**（原文は `87`） | (4) |
-| `Ising2D.abs_kappaDerivSq_sub_le` | **`\|κ'(K)² - 16\| ≤ 25.1\|κ(K)\|`**（原文は `24.7`。人手の `G = κ'²`・`κ'(K_c) = 4`・`∫_a^b G'` の挟み込みと 7 行の鎖を証明の中の段で 1 対 1 に書き、必要十分版を使わない） | (5) |
+| `Ising2D.kappaDerivSq` / `abs_deriv_kappaDerivSq_le` | `(κ'²)'` と **`\|(κ'²)'\| ≤ 87`** | (4) |
+| `Ising2D.abs_kappaDerivSq_sub_le` | **`\|κ'(K)² - 16\| ≤ 24.7\|κ(K)\|`**（人手の `G = κ'²`・`κ'(K_c) = 4`・`∫_a^b G'` の挟み込みと 7 行の鎖を証明の中の段で 1 対 1 に書き、必要十分版を使わない） | (5) |
 | `Ising2D.abs_kappaDerivSq_sub_le_of_necSuf`（`ClaimKappaOfKBasicFromNecSuf.lean`） | `abs_kappaDerivSq_sub_le` を `NecSuf.abs_sub_le_of_abs_deriv_le` の `f = κ'²`, `C = 88.2` への特殊化として導出した版 | (5) |
 
 ### 1.4 `CriticalPoint/CriticalPointAndLogDivergence/ClaimGammaDerivativesInKappa.lean`（ラベル `gamma_derivatives_in_kappa`）
@@ -245,14 +245,14 @@
 | `Ising2D.hasDerivAt_logTerm` / `hasDerivAt_logTermDeriv` | `((1/2)log(2 sinh 2K))' = cosh 2K/sinh 2K`、`(cosh 2K/sinh 2K)' = -2/sinh²2K` | Step 2 |
 | `Ising2D.hasDerivAt_fFun` / `hasDerivAt_fFirst` | 合成関数の 1・2 階微分（`f'' = G''κ'² + G'κ''`） | Step 3 |
 | `Ising2D.eventually_hasDerivAt_fFun` / `hasDerivAt_deriv_fFun` / `deriv_deriv_fFun` | `K ≠ K_c` の近傍で `deriv f = fFirst` となることを経由して、**`deriv (deriv fFun) K = fSecond K`** | Step 3 |
-| `Ising2D.abs_logTerm_second_le` | **Step 2**: `\|((1/2)log(2 sinh 2K))''\| ≤ 3.74`（原文 `3.70`） | Step 2 |
-| `Ising2D.abs_Gfirst_mul_kappaSecond_le` | **Step 3**: `\|G'κ''\| ≤ 4.65`（原文 `4.60`） | Step 3 |
+| `Ising2D.abs_logTerm_second_le` | **Step 2**: `\|((1/2)log(2 sinh 2K))''\| ≤ 3.70` | Step 2 |
+| `Ising2D.abs_Gfirst_mul_kappaSecond_le` | **Step 3**: `\|G'κ''\| ≤ 4.60` | Step 3 |
 | `Ising2D.abs_Gsecond_le` | `\|G''(κ)\| ≤ (1/2π)log(1/\|κ\|) + 6/5` | Step 4 の下準備 |
-| `Ising2D.abs_kappaDerivSq_sub_mul_Gsecond_le` | **Step 4**: `\|(κ'²-16)G''\| ≤ 15.75`（原文 `15.44`） | Step 4 |
+| `Ising2D.abs_kappaDerivSq_sub_mul_Gsecond_le` | **Step 4**: `\|(κ'²-16)G''\| ≤ 15.96` | Step 4 |
 | `Ising2D.abs_sixteen_Gsecond_sub_le` | **Step 5**: `\|16G'' - (8/π)log(1/\|κ\|)\| ≤ 19.2` | Step 5 |
-| `Ising2D.abs_fSecond_sub_le` | **Step 6**: `\|f''(K) - (8/π)log(1/\|κ(K)\|)\| ≤ 45` | Step 6 |
+| `Ising2D.abs_fSecond_sub_le` | **Step 6**: `\|f''(K) - (8/π)log(1/\|κ(K)\|)\| ≤ 43.46` | Step 6 |
 | `Ising2D.specific_heat_log_divergence` | **主張全体**: `K ∈ D`, `K ≠ K_c` で `f` は 2 回微分可能かつ **`\|d²f/dK² - (8/π)log(1/\|κ(K)\|)\| ≤ 45`** | **主張全体** |
-| `Ising2D.log_474_le` / `abs_log_kappa_sub_log_dist_le` | **Step 7**: `log 4.74 ≤ 1.5636`、`\|log(1/\|κ\|) - log(1/\|K-K_c\|)\| ≤ 1.5636` | Step 7 |
+| `Ising2D.log_472_le` / `abs_log_kappa_sub_log_dist_le` | **Step 7**: `log 4.72 ≤ 1.896`、`\|log(1/\|κ\|) - log(1/\|K-K_c\|)\| ≤ 1.896` | Step 7 |
 | `Ising2D.specific_heat_log_divergence_dist` | **Step 7**: `\|d²f/dK² - (8/π)log(1/\|K-K_c\|)\| ≤ 49` | Step 7 |
 | `Ising2D.fSecond_ge`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSpecificHeatRatioTendsToEightOverPi.lean`） | `d²f/dK² ≥ (8/π)log(1/\|κ\|) - 45` | 45 の評価の下側（本文の主張ではない） |
 | `Ising2D.tendsto_log_inv_dist_atTop`（同上） | `K → K_c` で `log(1/\|K-K_c\|) → +∞` | 参照用ノートへ退避した Step 8 |
@@ -315,44 +315,18 @@
 | `critical_013_remark_physical_specific_heat`（`remark_physical_specific_heat`） | 物理的な比熱 `C = k_B K² d²f/dK²` との対応 | **形式化の対象外。** 数学的主張ではなく、無次元量と物理量の辞書（記号の読み替え）を述べる注記である。2026-10-31 に本文から参照用ノート `structured-latex/notes/critical_point_physical_specific_heat_not_adopted.ts` へ退避した。 |
 | `critical_000_remark_escape_to_real_analysis_chapter_E`（`remark_real_analysis_escape_chapter_E`） | (R3)〜(R6) の宣言 | **形式化の対象外（ただし全項目を mathlib へ対応づけ済み）。** これは「この章でどこまで実数解析へ脱出するか」を宣言するメタな注記であり、定理ではない。対応表は §0 に、(R5) の導出は `NecSuf/DiffUnderIntegral.lean` にある。 |
 
-## 4. 人手証明との定数の差（原文の数値評価を持ち込まなかったことによる）
+## 数値境界
 
-原文は `cosh 0.2 ≤ 1.020067` 等を「初等関数の数値評価」として外から持ち込むと宣言している。
-本形式化はこれを持ち込まない。`cosh 0.2` の評価 `cosh_02_bounds` は、mathlib の `Real.cosh_two_mul`・
-`self_le_sinh_of_nonneg`・`sinh_le_mul_cosh_of_nonneg`・`cosh_sq_eq_one_add_sinh_sq` から導いた。
-この評価では、そのぶん定数が悪くなる。
+`kappa_of_K_basic` の具体版は、本文と同じ `0.7353 ≤ sinh 2K ≤ 1.3048`、
+`3.53 ≤ κ′ ≤ 4.72`、`|κ″| ≤ 9.19`、`|(κ′²)′| ≤ 87`、
+`|κ′²−16| ≤ 24.7|κ|` を証明する。
 
-| 量 | 原文 | 本形式化 |
-| --- | --- | --- |
-| `sinh 2K` の下界（`D` 上） | `0.7353` | `0.7313` |
-| `sinh 2K` の上界（`D` 上） | `1.3048` | `1.3091` |
-| `κ'` の範囲 | `[3.53, 4.72]` | `[3.52, 4.74]` |
-| `\|κ''\|` の上界 | `9.19` | `9.3` |
-| `\|(κ'²)'\|` の上界 | `87` | `88.2` |
-| `\|κ'²-16\|/\|κ\|` | `24.7` | `25.1` |
+`specific_heat_log_divergence` の具体版は Step 2 の `3.70`、Step 3 の `4.60`、
+Step 4 の `15.96`、Step 5 の `19.2` を証明し、Step 6 で誤差 `43.46 ≤ 45`、
+Step 7 で `log 4.72 ≤ 1.896` と距離による誤差 `48.29 ≤ 49` を示す。
 
-`second_derivative_log_divergence` が持ち込む `sinh(1/4)`・`cosh(1/4)`・`log cosh(1/4)`・`cosh(1/2)`・`log 2`・`log(2π)` の評価は、
-`step6_bound`・`second_derivative_log_divergence_pos` の証明の中で mathlib の指数関数の級数の評価（`Real.exp_bound'`・
-`Real.sum_le_exp_of_nonneg`・`Real.quadratic_le_exp_of_nonneg`）と `Real.log_two_lt_d9`・`Real.log_two_gt_d9` から受けるので、
-この定理の途中の定数（`|R| ≤ 1.621`・`T ≤ 3.615`・Step 6 の `2.201`・`|2πG'' - log(1/κ)| ≤ 6.731`）は原文と同じである。
-
-`specific_heat_log_divergence`（章の到達点）では、上の表の `kappa_of_K_basic` の定数の差を受けて各段の定数がわずかに悪くなる。
-
-| Step | 原文 | 本形式化 |
-| --- | --- | --- |
-| Step 2 `\|((1/2)log(2 sinh 2K))''\|` | `3.70` | `3.74` |
-| Step 3 `\|G'κ''\|` | `4.60` | `4.65` |
-| Step 4 `\|(κ'²-16)G''\|` | `15.44` | `15.75` |
-| Step 5 `\|16G'' - (8/π)log(1/\|κ\|)\|` | `19.2` | `19.2` |
-| 合計 | `42.94` | `43.34` |
-| Step 7 `log 4.74`（原文は `log 4.72 ≤ 1.5518`） | `1.5518` | `1.5636` |
-
-**結論の定数 `45` と `49` はいずれも原文のまま成立する**
-（`43.34 ≤ 45`、`45 + (8/π)·1.5636 ≤ 48.99 ≤ 49`）。
-
-また原文 (4) は `\|κ''\|` の上界に「`t ↦ 4cosh t/sinh²t` が `t > 0` で単調減少」を使うが、
-本形式化では `cosh 2K = √(1+sinh²2K)` に直して「`s ↦ 4√(1+s²)/s²` が `s > 0` で単調減少」という
-**代数的な**形で使った（`sinh` の単調性しか要らず、微分が要らない）。
+`second_derivative_log_divergence` の数値評価は `step6_bound` と
+`second_derivative_log_divergence_pos` に置く。
 
 ## 5. 人手証明に見つけた不備
 

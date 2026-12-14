@@ -1,7 +1,7 @@
 /-
-# `κ(K)` の増分の評価（具体版を必要十分版から導く）
+# `κ(K)` の増分の評価（必要十分版の特殊化）
 
-具体版 `ClaimKappaOfKBasic.lean` の `abs_kappaK_bounds`・`abs_kappaDerivSq_sub_le` の主張を、必要十分版
+具体版 `ClaimKappaOfKBasic.lean` より弱い増分の境界を、必要十分版
 `Ising2D/NecSuf/MeanValueTwoSided.lean` の `abs_sub_bounds_of_deriv_bounds`（`D = [K_c − 1/10, K_c + 1/10]`,
 `f = κ`, `c_lo = 3.52`, `c_hi = 4.74`）と `abs_sub_le_of_abs_deriv_le`（`f = κ'²`, `C = 88.2`）への特殊化から得る
 （人手のラベルは `kappa_of_K_basic` (5)）。
@@ -80,10 +80,12 @@ theorem abs_kappaK_bounds_of_necSuf {K : ℝ} (hK : K ∈ Dnbhd) :
     (f := kappaK) (clo := 3.52) (chi := 4.74) continuousOn_kappaK differentiableOn_kappaK
     (fun x hx => by
       rw [deriv_kappaK_on (mem_Dnbhd_of_mem_interior hx)]
-      exact (kappaDeriv_bounds (mem_Dnbhd_of_mem_interior hx)).1)
+      exact (show (3.52:ℝ) ≤ 3.53 by norm_num).trans
+        (kappaDeriv_bounds (mem_Dnbhd_of_mem_interior hx)).1)
     (fun x hx => by
       rw [deriv_kappaK_on (mem_Dnbhd_of_mem_interior hx)]
-      exact (kappaDeriv_bounds (mem_Dnbhd_of_mem_interior hx)).2)
+      exact (kappaDeriv_bounds (mem_Dnbhd_of_mem_interior hx)).2.trans
+        (show (4.72:ℝ) ≤ 4.74 by norm_num))
     (by norm_num) Kc_mem_Dnbhd hK
   rw [kappaK_Kc, sub_zero] at hb
   have habs : |K - Kc| ≤ 0.1 := by
@@ -101,7 +103,8 @@ theorem abs_kappaDerivSq_sub_le_of_necSuf {K : ℝ} (hK : K ∈ Dnbhd) :
     (f := kappaDerivSq) (C := 88.2) continuousOn_kappaDerivSq differentiableOn_kappaDerivSq
     (fun x hx => by
       rw [(hasDerivAt_kappaDerivSq (pos_of_mem_Dnbhd (mem_Dnbhd_of_mem_interior hx))).deriv]
-      exact abs_deriv_kappaDerivSq_le (mem_Dnbhd_of_mem_interior hx))
+      exact (abs_deriv_kappaDerivSq_le (mem_Dnbhd_of_mem_interior hx)).trans
+        (show (87:ℝ) ≤ 88.2 by norm_num))
     Kc_mem_Dnbhd hK
   rw [kappaDerivSq_Kc] at hb
   have hlow := (abs_kappaK_bounds_of_necSuf hK).1

@@ -21,12 +21,11 @@
    `Ising2D.kappa_of_K_basic` 系の評価（`CriticalPoint/CriticalPointAndLogDivergence/ClaimKappaOfKBasic.lean`）から
    `|f''(K) - (8/π) log(1/|κ(K)|)| ≤ 45` を出す。
 
-## 原文との差
+## 数値評価
 
-各段の定数は `ClaimKappaOfKBasic.lean` / `TheoremSecondDerivativeLogDivergence.lean` と同じく、原文の外部数値
-（`cosh 0.2 ≤ 1.02007` 等）を持ち込まずに導いた値を使う。そのため原文の
-`3.70 + 4.60 + 15.44 + 19.2 = 42.94` に対し本形式化では
-`3.74 + 4.65 + 15.75 + 19.2 = 43.34` となるが、**結論の定数 45 は原文のまま成立する**。
+Step 2〜6 の上界は `3.70 + 4.60 + 15.96 + 19.2 = 43.46 ≤ 45`。
+Step 7 の上界は `43.46 + 4.83 = 48.29 ≤ 49`。
+
 -/
 import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.ClaimKappaOfKBasic
 import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.TheoremSecondDerivativeLogDivergence
@@ -39,6 +38,11 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimFiniteSumsOfRealNumbers
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimRealLogOfProduct
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimLogOnePlusAtMostArgument
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimNonnegativeRealSquareIsMonotone
 
 namespace Ising2D
 
@@ -148,18 +152,25 @@ theorem deriv_deriv_fFun {K : ℝ} (hK : 0 < K) (hKc : K ≠ Kc) :
 
 /-! ## 3. 各項の評価（人手証明 Step 2, 3, 4, 5） -/
 
-/-- **人手証明 Step 2**: `|(1/2 log(2 sinh 2K))''| ≤ 3.74`（原文は `3.70`）。 -/
+/-- **人手証明 Step 2**: `|(1/2 log(2 sinh 2K))''| ≤ 3.70`。 -/
 theorem abs_logTerm_second_le {K : ℝ} (hK : K ∈ Dnbhd) :
-    |(-(2 / Real.sinh (2 * K) ^ 2))| ≤ 3.74 := by
+    |(-(2 / Real.sinh (2 * K) ^ 2))| ≤ 3.70 := by
   obtain ⟨hl, _⟩ := sinh_two_K_bounds hK
   have hs : 0 < Real.sinh (2 * K) := by linarith
+  have hsq : (0.7353:ℝ) ^ 2 ≤ Real.sinh (2 * K) ^ 2 :=
+    nonnegative_real_square_is_monotone (by norm_num) hs.le hl
+  have hinv : 1 / (Real.sinh (2 * K) ^ 2) ≤ 1 / ((0.7353:ℝ) ^ 2) :=
+    one_div_le_one_div_of_le (by norm_num) hsq
   rw [abs_neg, abs_of_nonneg (by positivity)]
-  rw [div_le_iff₀ (by positivity)]
-  nlinarith [hl, hs]
+  calc 2 / Real.sinh (2 * K) ^ 2
+      = 2 * (1 / Real.sinh (2 * K) ^ 2) := by ring
+    _ ≤ 2 * (1 / ((0.7353:ℝ) ^ 2)) :=
+        mul_le_mul_of_nonneg_left hinv (by norm_num)
+    _ ≤ 3.70 := by norm_num
 
-/-- **人手証明 Step 3**: `|G'(κ)κ''| ≤ 4.65`（原文は `4.60`）。 -/
+/-- **人手証明 Step 3**: `|G'(κ)κ''| ≤ 4.60`。 -/
 theorem abs_Gfirst_mul_kappaSecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : kappaK K ≠ 0) :
-    |Gfirst (kappaK K) * kappaSecond K| ≤ 4.65 := by
+    |Gfirst (kappaK K) * kappaSecond K| ≤ 4.60 := by
   rw [real_abs_of_product]
   have h1 := abs_Gfirst_le hκ
   have h2 := abs_kappaSecond_le hK
@@ -168,146 +179,68 @@ theorem abs_Gfirst_mul_kappaSecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : kappaK
 /-- `|G''(κ)| ≤ (1/2π)log(1/|κ|) + 6/5`（`second_derivative_log_divergence` の系）。 -/
 theorem abs_Gsecond_le {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
     |Gsecond κ| ≤ (1 / (2 * Real.pi)) * Real.log (1 / |κ|) + 6/5 := by
-  have h := abs_le.1 (second_derivative_log_divergence.2 h0 h1)
+  have h := second_derivative_log_divergence.2 h0 h1
   have hkpos : 0 < |κ| := abs_pos.2 h0
   have hL0 : 0 ≤ Real.log (1 / |κ|) := by
-    apply Real.log_nonneg
-    rw [le_div_iff₀ hkpos]; linarith
+    have hinv : 1 < 1 / |κ| := by
+      rw [lt_div_iff₀ hkpos]
+      linarith
+    have hlog1 : Real.log 1 = 0 := by
+      rw [← real_scalar_exp_zero, Real.log_exp]
+    have hlogpos : Real.log 1 < Real.log (1 / |κ|) :=
+      real_log_strictly_increasing (by norm_num) (one_div_pos.2 hkpos) hinv
+    rw [hlog1] at hlogpos
+    exact hlogpos.le
   have hterm : 0 ≤ (1 / (2 * Real.pi)) * Real.log (1 / |κ|) :=
     mul_nonneg (by positivity) hL0
-  rw [abs_le]
-  constructor <;> linarith [h.1, h.2]
+  calc |Gsecond κ|
+      = |(Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|))
+          + (1 / (2 * Real.pi)) * Real.log (1 / |κ|)| := by ring
+    _ ≤ |Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|)|
+          + |(1 / (2 * Real.pi)) * Real.log (1 / |κ|)| :=
+        real_abs_triangle_inequality _ _
+    _ = |Gsecond κ - (1 / (2 * Real.pi)) * Real.log (1 / |κ|)|
+          + (1 / (2 * Real.pi)) * Real.log (1 / |κ|) := by rw [abs_of_nonneg hterm]
+    _ ≤ (1 / (2 * Real.pi)) * Real.log (1 / |κ|) + 6 / 5 := by linarith
 
-/-- **人手証明 Step 4**: `|(κ'² - 16)G''(κ)| ≤ 15.75`（原文は `15.44`）。
-
-本文の鎖（絶対値の積の性質 → `kappa_of_K_basic` (5) と `second_derivative_log_divergence` → 分配律 →
-`|κ| ≤ 0.474` と `|κ| log(1/|κ|) ≤ 1/e` → 有理数評価 → 有理数計算）の順に一行ずつ書く。
-`|κ| log(1/|κ|) ≤ 1/e` は、本文の Step 4 の準備と同じく、`g(x) := x log(1/x)` の導関数
-`g'(t) = log(1/t) - 1` の符号（`t = 1/e` で 0）と (R4)・(R3) の鎖 `g(1/e) - g(x) = ∫_x^{1/e} g' ≥ ∫ 0 = 0`
-（`0 < x ≤ 1/e`）、`g(x) - g(1/e) = ∫_{1/e}^x g' ≤ ∫ 0 = 0`（`1/e ≤ x ≤ 1`）と `g(1/e) = 1/e` で示し、
-証明の冒頭の準備に置く。 -/
+/-- **人手証明 Step 4**: `|(κ'² - 16)G''(κ)| ≤ 15.96`。
+`q = √|κ|` と `log(1+y) ≤ y` から `|κ| log(1/|κ|) ≤ 1/2` を示す。 -/
 theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : kappaK K ≠ 0) :
-    |(kappaDeriv K ^ 2 - 16) * Gsecond (kappaK K)| ≤ 15.75 := by
-  -- 準備: `|κ| ≤ 0.474 ≤ 1/2`、`|κ| > 0`、`L := log(1/|κ|)`
+    |(kappaDeriv K ^ 2 - 16) * Gsecond (kappaK K)| ≤ 15.96 := by
+  -- 準備: `|κ| ≤ 0.472 ≤ 1/2`、`|κ| > 0`、`L := log(1/|κ|)`
   have hbnd := abs_kappaK_bounds hK
-  have hka : |kappaK K| ≤ 0.474 := hbnd.2.2
+  have hka : |kappaK K| ≤ 0.472 := hbnd.2.2
   have hkpos : 0 < |kappaK K| := abs_pos.2 hκ
   have hhalf : |kappaK K| ≤ 1/2 := by linarith
   set L : ℝ := Real.log (1 / |kappaK K|) with hLdef
-  -- 準備: `e := exp 1 ∈ ℝ_{>0}`（`real_exp_positive`）
-  have hexp0 : (0:ℝ) < Real.exp 1 := real_exp_positive 1
-  -- 準備: `0 < x ≤ 1` なら `g(x) := x log(1/x) ≤ 1/e`（本文の Step 4 の準備）
-  have hxlog : ∀ x : ℝ, 0 < x → x ≤ 1 → x * Real.log (1 / x) ≤ (Real.exp 1)⁻¹ := by
-    set g : ℝ → ℝ := fun x => x * Real.log (1 / x) with hgdef
-    set g' : ℝ → ℝ := fun t => Real.log (1 / t) - 1 with hg'def
-    set e₀ : ℝ := (Real.exp 1)⁻¹ with he₀def
-    have he₀pos : 0 < e₀ := inv_pos.2 hexp0
-    -- `(t ↦ 1/t)'(t) = (0·t − 1·1)/t²`（微分の公式の商と、定数関数・恒等関数の導関数 0, 1）`= −1/t²`（ℝ の四則）
-    have hinv : ∀ t : ℝ, 0 < t → HasDerivAt (fun y : ℝ => 1 / y) (-(1 / t ^ 2)) t := by
-      intro t ht
-      have hquot := (hasDerivAt_const t (1 : ℝ)).div (hasDerivAt_id' t) (ne_of_gt ht)
-      refine hquot.congr_deriv ?_
-      ring
-    -- `(t ↦ log(1/t))'(t) = (1/(1/t))·(−1/t²)`（微分の公式の合成と `log' w = 1/w`）
-    have hlog : ∀ t : ℝ, 0 < t →
-        HasDerivAt (fun y : ℝ => Real.log (1 / y)) ((1 / t)⁻¹ * (-(1 / t ^ 2))) t := fun t ht =>
-      (Real.hasDerivAt_log (ne_of_gt (one_div_pos.2 ht))).comp t (hinv t ht)
-    -- `g'(t) = 1·log(1/t) + t·((1/(1/t))·(−1/t²))`（微分の公式の積と恒等関数の導関数 1）`= log(1/t) − 1`（ℝ の四則）
-    have hderiv : ∀ t : ℝ, 0 < t → HasDerivAt g (g' t) t := by
-      intro t ht
-      have hprod := (hasDerivAt_id' t).mul (hlog t ht)
-      refine hprod.congr_deriv ?_
-      have ht0 : t ≠ 0 := ne_of_gt ht
-      simp only [hg'def]
-      field_simp
-      ring
-    -- `g'` は `t ↦ log(1/t)` と定数関数の差として微分可能なので `ℝ_{>0}` 上で連続（微分の公式）
-    have hcont' : ∀ a b : ℝ, 0 < a → a ≤ b → ContinuousOn g' (Set.uIcc a b) := by
-      intro a b ha hab t ht
-      rw [Set.uIcc_of_le hab] at ht
-      have ht0 : 0 < t := lt_of_lt_of_le ha ht.1
-      exact ((hlog t ht0).sub_const 1).continuousAt.continuousWithinAt
-    -- `log(exp 1) = 1`（`def_real_logarithm_positive` の `log(exp x) = x`）
-    have hlogE : Real.log (Real.exp 1) = 1 := Real.log_exp 1
-    -- (R4) を `F = g` で、(R3) の単調性、(R4) を定数関数 `F = 0` で
-    have hR4 : ∀ a b : ℝ, 0 < a → a ≤ b → g b - g a = ∫ t in a..b, g' t := by
-      intro a b ha hab
-      have hpos : ∀ t ∈ Set.uIcc a b, 0 < t := by
-        intro t ht
-        rw [Set.uIcc_of_le hab] at ht
-        exact lt_of_lt_of_le ha ht.1
-      rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t ht => hderiv t (hpos t ht))
-        (hcont' a b ha hab).intervalIntegrable]
-    have hzero : ∀ a b : ℝ, ∫ _ in a..b, (0 : ℝ) = 0 - 0 := fun a b =>
-      intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun _ : ℝ => (0 : ℝ))
-        (fun t _ => hasDerivAt_const t (0 : ℝ)) intervalIntegrable_const
-    -- `0 < x ≤ 1/e` なら `g(1/e) − g(x) ≥ 0`（`0 < t < 1/e` で `g'(t) > 0`）
-    have hleft : ∀ x : ℝ, 0 < x → x ≤ e₀ → g e₀ - g x ≥ 0 := by
-      intro x hx hxe
-      have hint := (hcont' x e₀ hx hxe).intervalIntegrable (μ := MeasureTheory.volume)
-      calc g e₀ - g x = ∫ t in x..e₀, g' t := hR4 x e₀ hx hxe
-        _ ≥ ∫ _ in x..e₀, (0 : ℝ) := by
-            refine intervalIntegral.integral_mono_on hxe intervalIntegrable_const hint ?_
-            intro t ht
-            have ht0 : 0 < t := lt_of_lt_of_le hx ht.1
-            -- `0 < t < 1/e` なら `e < 1/t` と `real_log_strictly_increasing` で `g'(t) > 0`、`t = 1/e` なら `g'(t) = log(exp 1) − 1 = 0`
-            rcases lt_or_eq_of_le ht.2 with hlt | heq
-            · have h1 : Real.exp 1 < 1 / t := by
-                rw [lt_div_iff₀ ht0]
-                calc Real.exp 1 * t < Real.exp 1 * (Real.exp 1)⁻¹ :=
-                      mul_lt_mul_of_pos_left hlt hexp0
-                  _ = 1 := mul_inv_cancel₀ (ne_of_gt hexp0)
-              have h2 := real_log_strictly_increasing hexp0 (by positivity) h1
-              simp only [hg'def]
-              linarith
-            · simp only [hg'def, heq, he₀def, one_div, inv_inv]
-              linarith
-        _ = 0 - 0 := hzero x e₀
-        _ = 0 := sub_self 0
-    -- `1/e ≤ x ≤ 1` なら `g(x) − g(1/e) ≤ 0`（`1/e < t` で `g'(t) < 0`）
-    have hright : ∀ x : ℝ, e₀ ≤ x → g x - g e₀ ≤ 0 := by
-      intro x hxe
-      have hint := (hcont' e₀ x he₀pos hxe).intervalIntegrable (μ := MeasureTheory.volume)
-      calc g x - g e₀ = ∫ t in e₀..x, g' t := hR4 e₀ x he₀pos hxe
-        _ ≤ ∫ _ in e₀..x, (0 : ℝ) := by
-            refine intervalIntegral.integral_mono_on hxe hint intervalIntegrable_const ?_
-            intro t ht
-            have ht0 : 0 < t := lt_of_lt_of_le he₀pos ht.1
-            rcases lt_or_eq_of_le ht.1 with hlt | heq
-            · have h1 : 1 / t < Real.exp 1 := by
-                rw [div_lt_iff₀ ht0]
-                calc (1:ℝ) = Real.exp 1 * (Real.exp 1)⁻¹ :=
-                      (mul_inv_cancel₀ (ne_of_gt hexp0)).symm
-                  _ < Real.exp 1 * t := mul_lt_mul_of_pos_left hlt hexp0
-              have h2 := real_log_strictly_increasing (by positivity) hexp0 h1
-              simp only [hg'def]
-              linarith
-            · simp only [hg'def, ← heq, he₀def, one_div, inv_inv]
-              linarith
-        _ = 0 - 0 := hzero e₀ x
-        _ = 0 := sub_self 0
-    -- `g(1/e) = (1/e) log(1/(1/e)) = (1/e) log(exp 1) = 1/e`
-    have hge : g e₀ = e₀ :=
-      calc g e₀ = e₀ * Real.log (1 / e₀) := rfl
-        _ = e₀ * Real.log (Real.exp 1) := by rw [he₀def, one_div, inv_inv]
-        _ = e₀ := by rw [hlogE, mul_one]
+  -- Step 4: `q = √x` と `log(1+y) ≤ y` による `x log(1/x) ≤ 1/2`。
+  have hxlog : ∀ x : ℝ, 0 < x → x ≤ 1 → x * Real.log (1 / x) ≤ 1/2 := by
     intro x hx0 hx1
-    rcases le_total x e₀ with hxe | hxe
-    · have := hleft x hx0 hxe
-      calc x * Real.log (1 / x) = g x := rfl
-        _ ≤ g e₀ := by linarith
-        _ = e₀ := hge
-    · have := hright x hxe
-      calc x * Real.log (1 / x) = g x := rfl
-        _ ≤ g e₀ := by linarith
-        _ = e₀ := hge
-  have hkL : |kappaK K| * L ≤ (Real.exp 1)⁻¹ := hxlog _ hkpos (by linarith)
-  -- 準備: 有理数評価に使う `1/(2π) ≤ 0.1592` と `1/e ≤ 0.36788`
-  have hexp : (Real.exp 1)⁻¹ ≤ 0.36788 := by
-    have h := Real.exp_one_gt_d9
-    have hp : (0:ℝ) < Real.exp 1 := hexp0
-    rw [inv_le_comm₀ hp (by norm_num)]
-    linarith
+    set q := Real.sqrt x with hqdef
+    have hqsqrt := real_sqrt_nonneg_and_sq x hx0.le
+    have hq2 : q ^ 2 = x := hqsqrt.2
+    have hq0 : 0 < q := by nlinarith [hqsqrt.1, hq2]
+    have hq1 : q ≤ 1 :=
+      nonnegative_real_order_from_squares hq0.le (by norm_num) (by nlinarith [hq2, hx1])
+    have hqinv : 0 ≤ 1 / q - 1 := by
+      rw [sub_nonneg, le_div_iff₀ hq0]
+      nlinarith
+    have hlog : Real.log (1 / x) = 2 * Real.log (1 / q) := by
+      have hprod : (1 / x : ℝ) = (1 / q) * (1 / q) := by
+        rw [← hq2]
+        field_simp
+      rw [hprod, (real_log_of_product (one_div_pos.2 hq0) (one_div_pos.2 hq0)).2]
+      ring
+    have hlogq : Real.log (1 / q) ≤ 1 / q - 1 := by
+      have h := (log_one_plus_at_most_argument hqinv).2
+      simpa [show (1:ℝ) + (1 / q - 1) = 1 / q by ring] using h
+    calc x * Real.log (1 / x)
+        = q ^ 2 * (2 * Real.log (1 / q)) := by rw [hq2, hlog]
+      _ ≤ q ^ 2 * (2 * (1 / q - 1)) := by gcongr
+      _ = 2 * q - 2 * q ^ 2 := by field_simp
+      _ = 1/2 - 2 * (q - 1/2) ^ 2 := by ring
+      _ ≤ 1/2 := by nlinarith [sq_nonneg (q - 1/2)]
+  have hkL : |kappaK K| * L ≤ 1/2 := hxlog _ hkpos (by linarith)
   have hinv2pi : 1 / (2 * Real.pi) ≤ 0.1592 := by
     have hpil : (3.141592:ℝ) < Real.pi := Real.pi_gt_d6
     rw [div_le_iff₀ (by positivity)]
@@ -318,22 +251,24 @@ theorem abs_kappaDerivSq_sub_mul_Gsecond_le {K : ℝ} (hK : K ∈ Dnbhd) (hκ : 
   calc |(kappaDeriv K ^ 2 - 16) * Gsecond (kappaK K)|
       = |kappaDeriv K ^ 2 - 16| * |Gsecond (kappaK K)| := real_abs_of_product _ _
     -- (∵ kappa_of_K_basic (5) と second_derivative_log_divergence)
-    _ ≤ (25.1 * |kappaK K|) * ((1 / (2 * Real.pi)) * L + 6/5) :=
+    _ ≤ (24.7 * |kappaK K|) * ((1 / (2 * Real.pi)) * L + 6/5) :=
         mul_le_mul hq hGa (abs_nonneg _) (by positivity)
     -- (∵ ℝ の分配律)
-    _ = 25.1 * ((1 / (2 * Real.pi)) * (|kappaK K| * L) + 6/5 * |kappaK K|) := by ring
-    -- (∵ |κ| ≤ 0.474 と |κ| log(1/|κ|) ≤ 1/e)
-    _ ≤ 25.1 * ((1 / (2 * Real.pi)) * (Real.exp 1)⁻¹ + 6/5 * 0.474) := by
+    _ = 24.7 * ((1 / (2 * Real.pi)) * (|kappaK K| * L) + 6/5 * |kappaK K|) := by ring
+    -- (∵ |κ| ≤ 0.472 と |κ| log(1/|κ|) ≤ 1/2)
+    _ ≤ 24.7 * ((1 / (2 * Real.pi)) * (1/2 : ℝ) + 6/5 * 0.472) := by
         gcongr
-    -- (∵ ℝ の有理数評価)
-    _ ≤ 25.1 * (0.0586 + 0.5688) := by
-        have h1 : (1 / (2 * Real.pi)) * (Real.exp 1)⁻¹ ≤ 0.1592 * 0.36788 :=
-          mul_le_mul hinv2pi hexp (inv_nonneg.2 hexp0.le) (by norm_num)
-        have h2 : (0.1592 : ℝ) * 0.36788 ≤ 0.0586 := by norm_num
-        have h3 : (6/5 : ℝ) * 0.474 = 0.5688 := by norm_num
-        linarith
-    -- (∵ ℝ の有理数計算)
-    _ ≤ 15.75 := by norm_num
+    _ = 24.7 * (1 / (4 * Real.pi) + 0.5664) := by
+        field_simp [ne_of_gt pi_is_positive] <;> ring
+    _ ≤ 24.7 * (0.0796 + 0.5664) := by
+        have hhalfInv : 1 / (4 * Real.pi) = (1 / (2 * Real.pi)) / 2 := by
+          field_simp [ne_of_gt pi_is_positive] <;> ring
+        have hnum : 1 / (4 * Real.pi) ≤ 0.0796 := by
+          rw [hhalfInv]
+          linarith [hinv2pi]
+        nlinarith [hnum]
+    _ = 24.7 * 0.646 := by norm_num
+    _ ≤ 15.96 := by norm_num
 
 /-- **人手証明 Step 5**: `|16 G''(κ) - (8/π)log(1/|κ|)| ≤ 19.2`。 -/
 theorem abs_sixteen_Gsecond_sub_le {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2) :
@@ -347,10 +282,10 @@ theorem abs_sixteen_Gsecond_sub_le {κ : ℝ} (h0 : κ ≠ 0) (h1 : |κ| ≤ 1/2
 /-- **人手証明 `specific_heat_log_divergence` の中心の評価**:
 `|f''(K) - (8/π)log(1/|κ(K)|)| ≤ 45`。 -/
 theorem abs_fSecond_sub_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
-    |fSecond K - (8 / Real.pi) * Real.log (1 / |kappaK K|)| ≤ 45 := by
+    |fSecond K - (8 / Real.pi) * Real.log (1 / |kappaK K|)| ≤ 43.46 := by
   have hKpos : 0 < K := pos_of_mem_Dnbhd hK
   have hκ : kappaK K ≠ 0 := fun h => hKc ((kappaK_eq_zero_iff hKpos).1 h)
-  have hka : |kappaK K| ≤ 0.474 := (abs_kappaK_bounds hK).2.2
+  have hka : |kappaK K| ≤ 0.472 := (abs_kappaK_bounds hK).2.2
   have hhalf : |kappaK K| ≤ 1/2 := by linarith
   have hpi : (0:ℝ) < Real.pi := pi_is_positive
   have hpiq : (8:ℝ) / Real.pi = 16 * (1 / (2 * Real.pi)) := by field_simp; ring
@@ -375,12 +310,11 @@ theorem abs_fSecond_sub_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
     have h := finite_sum_of_real_numbers_triangle_inequality 4 ![a1, a2, a3, a4]
     simpa [Fin.sum_univ_four] using h
   calc |a1 + a2 + a3 + a4| ≤ |a1| + |a2| + |a3| + |a4| := htriangle
-    _ ≤ ((3.74 + 4.65) + 15.75) + 19.2 := by linarith
-    _ ≤ 45 := by norm_num
+    _ ≤ ((3.70 + 4.60) + 15.96) + 19.2 := by linarith
+    _ ≤ 43.46 := by norm_num
 
 /-- **人手証明 `specific_heat_log_divergence` そのもの**:
 `f` は `onsager_exact_solution` の自由エネルギーを等方な場合 `K_1 = K_2 = K` で取ったもの（人手 Step 1）であり、
-`K_c` は臨界条件 `sinh 2K_1 sinh 2K_2 = 1` を満たす点（`critical_point_iff_kappa_zero`）である。
 `0 < |K - K_c| ≤ 1/10` なる `K` について `f` は 2 回微分可能で（`def_second_derivative_of_real_function`: `K` のまわりの
 開区間の各点で微分可能で、導関数 `deriv fFun` が `K` で微分可能）
 
@@ -393,23 +327,18 @@ theorem specific_heat_log_divergence {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ K
           Tendsto (fun N : ℕ => 1 / ((M : ℝ) * N) * Real.log (partitionFunction N M K K))
             atTop (𝓝 (f M)))
         ∧ Tendsto f atTop (𝓝 (fFun K)))
-      ∧ Real.sinh (2 * Kc) * Real.sinh (2 * Kc) = 1
       ∧ (∃ ε : ℝ, 0 < ε ∧ ∀ y : ℝ, |y - K| < ε → HasDerivAt fFun (deriv fFun y) y)
       ∧ HasDerivAt (deriv fFun) (fSecond K) K
       ∧ deriv (deriv fFun) K = fSecond K
       ∧ |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |kappaK K|)| ≤ 45 := by
   have hKpos : 0 < K := pos_of_mem_Dnbhd hK
-  refine ⟨?_, ?_, ?_, hasDerivAt_deriv_fFun hKpos hKc, deriv_deriv_fFun hKpos hKc, ?_⟩
+  refine ⟨?_, ?_, hasDerivAt_deriv_fFun hKpos hKc, deriv_deriv_fFun hKpos hKc, ?_⟩
   · -- 人手 Step 1: `onsager_exact_solution` の自由エネルギー（2 重極限）は、等方な場合 `f(K)` である
     obtain ⟨hN, hM⟩ := onsager_exact_solution_unconditional (isoParam K hKpos)
     -- `onsager_exact_solution` の自由エネルギーの積分項は、`isotropic_gamma_in_kappa` より `γ(θ) = γ(θ,κ(K))`
     -- （`gamma_derivatives_in_kappa` の記法）なので `G(κ(K))` に一致する（`integral_gammaFn_isoParam`）
     rw [integral_gammaFn_isoParam K hKpos] at hM
     exact ⟨fun M => 1 / (M : ℝ) * Real.log (physicalRayleighSup M K K), hN, hM⟩
-  · -- 主張の「臨界点 `K → K_c`（`sinh 2K_1 sinh 2K_2 = 1`、`critical_point_iff_kappa_zero`）」:
-    -- `κ(K_c) = 2K_c − 2K_c^* = 0`（`kappa_of_K_basic` (2)）から (3) ⟹ (2) ⟹ (1)
-    have hcrit := critical_point_iff_kappa_zero Kc_pos Kc_pos
-    exact hcrit.1.2 (hcrit.2.1.2 kappaK_Kc)
   · -- `K` のまわりの開区間の各点で `fFun` は微分可能で、微分係数は `deriv fFun` の値
     -- （`def_derivative_of_real_function` の `f'(y)` の定め方）
     obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.1 (eventually_hasDerivAt_fFun hKpos hKc)
@@ -417,32 +346,26 @@ theorem specific_heat_log_divergence {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ K
     have h := hball (by rwa [Real.dist_eq])
     rwa [← real_deriv_eq_of_hasDerivAt h] at h
   · rw [deriv_deriv_fFun hKpos hKc]
-    exact abs_fSecond_sub_le hK hKc
+    exact (abs_fSecond_sub_le hK hKc).trans (by norm_num)
 
 /-! ## 5. `|K - K_c|` による表示（人手証明 Step 7） -/
 
-/-- `log 4.74 ≤ 1.5636`（外部の数値を持ち込まず `log 2` と `log y ≤ y - 1` だけから）。 -/
-theorem log_474_le : Real.log 4.74 ≤ 1.5636 := by
-  have hfac : (4.74 : ℝ) = 4 * (11/10) * (237/220) := by norm_num
-  have h4 : Real.log (4:ℝ) = 2 * Real.log 2 := by
-    rw [show (4:ℝ) = 2 ^ 2 by norm_num, Real.log_pow]
-    push_cast; ring
-  have hsplit : Real.log (4.74 : ℝ)
-      = Real.log 4 + Real.log (11/10) + Real.log (237/220) := by
-    rw [hfac, Real.log_mul (by norm_num) (by norm_num), Real.log_mul (by norm_num) (by norm_num)]
-  have h1 : Real.log ((11:ℝ)/10) ≤ 1/10 := by
-    have := Real.log_le_sub_one_of_pos (show (0:ℝ) < 11/10 by norm_num)
-    linarith
-  have h2 : Real.log ((237:ℝ)/220) ≤ 17/220 := by
-    have := Real.log_le_sub_one_of_pos (show (0:ℝ) < 237/220 by norm_num)
-    linarith
-  have hlog2 : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
-  rw [hsplit, h4]
-  linarith
+/-- Step 7: 本文の `4.72 ≤ 1.474⁴` と `log(1+x) ≤ x` による対数の上界。 -/
+theorem log_472_le : Real.log 4.72 ≤ 1.896 := by
+  have hpow : (4.72 : ℝ) < 1.474 ^ 4 := by norm_num
+  have hlogpow := (real_log_of_power (show (0:ℝ) < 1.474 by norm_num) 4 (by omega)).2
+  have hlogone := (log_one_plus_at_most_argument (show (0:ℝ) ≤ 0.474 by norm_num)).2
+  calc Real.log 4.72
+      ≤ Real.log (1.474 ^ 4) :=
+        (real_log_strictly_increasing (by norm_num) (by positivity) hpow).le
+    _ = (4:ℝ) * Real.log 1.474 := hlogpow
+    _ = 4 * Real.log (1 + 0.474) := by norm_num
+    _ ≤ 4 * 0.474 := mul_le_mul_of_nonneg_left hlogone (by norm_num)
+    _ = 1.896 := by norm_num
 
-/-- **人手証明 Step 7 の各点評価**: `|log(1/|κ(K)|) - log(1/|K-K_c|)| ≤ 1.5636`。 -/
+/-- **人手証明 Step 7 の各点評価**: `|log(1/|κ(K)|) - log(1/|K-K_c|)| ≤ 1.896`。 -/
 theorem abs_log_kappa_sub_log_dist_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ Kc) :
-    |Real.log (1 / |kappaK K|) - Real.log (1 / |K - Kc|)| ≤ 1.5636 := by
+    |Real.log (1 / |kappaK K|) - Real.log (1 / |K - Kc|)| ≤ 1.896 := by
   have ht : 0 < |K - Kc| := abs_pos.2 (sub_ne_zero.2 hKc)
   obtain ⟨hlo, hhi, -⟩ := abs_kappaK_bounds hK
   have hkpos : 0 < |kappaK K| := by nlinarith [ht, hlo]
@@ -455,12 +378,22 @@ theorem abs_log_kappa_sub_log_dist_le {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K ≠ 
     rw [hfactor] at hprod
     linarith
   rw [hratio, abs_neg]
-  have hq1 : (3.52:ℝ) ≤ |kappaK K| / |K - Kc| := by rw [le_div_iff₀ ht]; linarith
-  have hq2 : |kappaK K| / |K - Kc| ≤ 4.74 := by rw [div_le_iff₀ ht]; linarith
-  have hlb : (0:ℝ) ≤ Real.log (|kappaK K| / |K - Kc|) :=
-    Real.log_nonneg (by linarith)
-  have hub : Real.log (|kappaK K| / |K - Kc|) ≤ 1.5636 :=
-    le_trans (Real.log_le_log (by linarith) hq2) log_474_le
+  have hq1 : (3.53:ℝ) ≤ |kappaK K| / |K - Kc| := by rw [le_div_iff₀ ht]; linarith
+  have hq2 : |kappaK K| / |K - Kc| ≤ 4.72 := by rw [div_le_iff₀ ht]; linarith
+  have hlb : (0:ℝ) ≤ Real.log (|kappaK K| / |K - Kc|) := by
+    have hgt : (1:ℝ) < |kappaK K| / |K - Kc| := by linarith
+    have hlog1 : Real.log 1 = 0 := by
+      rw [← real_scalar_exp_zero, Real.log_exp]
+    have hlogpos : Real.log 1 < Real.log (|kappaK K| / |K - Kc|) :=
+      real_log_strictly_increasing (by norm_num) (by linarith) hgt
+    rw [hlog1] at hlogpos
+    exact hlogpos.le
+  have hub : Real.log (|kappaK K| / |K - Kc|) ≤ 1.896 := by
+    have hlogle : Real.log (|kappaK K| / |K - Kc|) ≤ Real.log 4.72 := by
+      rcases eq_or_lt_of_le hq2 with heq | hlt
+      · rw [heq]
+      · exact (real_log_strictly_increasing (by linarith) (by norm_num) hlt).le
+    exact le_trans hlogle log_472_le
   rw [abs_of_nonneg hlb]
   exact hub
 
@@ -469,19 +402,20 @@ theorem specific_heat_log_divergence_dist {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K 
     |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |K - Kc|)| ≤ 49 := by
   have hpil : (3.141592:ℝ) < Real.pi := Real.pi_gt_d6
   have hpi : (0:ℝ) < Real.pi := pi_is_positive
-  have h45 := (specific_heat_log_divergence hK hKc).2.2.2.2.2
+  have h43 : |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |kappaK K|)| ≤ 43.46 := by
+    rw [deriv_deriv_fFun (pos_of_mem_Dnbhd hK) hKc]
+    exact abs_fSecond_sub_le hK hKc
   have hlog := abs_log_kappa_sub_log_dist_le hK hKc
   have hcoef : (8:ℝ) / Real.pi ≤ 2.5465 := by
     rw [div_le_iff₀ hpi]; nlinarith [hpil]
   have hcoefnn : (0:ℝ) ≤ 8 / Real.pi := by positivity
   have hmid : |(8 / Real.pi) * Real.log (1 / |kappaK K|)
-      - (8 / Real.pi) * Real.log (1 / |K - Kc|)| ≤ 3.9821 := by
+      - (8 / Real.pi) * Real.log (1 / |K - Kc|)|
+      = (8 / Real.pi) * |Real.log (1 / |kappaK K|) - Real.log (1 / |K - Kc|)| := by
     rw [show (8 / Real.pi) * Real.log (1 / |kappaK K|)
         - (8 / Real.pi) * Real.log (1 / |K - Kc|)
         = (8 / Real.pi) * (Real.log (1 / |kappaK K|) - Real.log (1 / |K - Kc|)) by ring,
       real_abs_of_product, abs_of_nonneg hcoefnn]
-    nlinarith [hlog, hcoef, hcoefnn, abs_nonneg (Real.log (1 / |kappaK K|)
-      - Real.log (1 / |K - Kc|))]
   calc |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |K - Kc|)|
       ≤ |deriv (deriv fFun) K - (8 / Real.pi) * Real.log (1 / |kappaK K|)|
         + |(8 / Real.pi) * Real.log (1 / |kappaK K|)
@@ -490,7 +424,10 @@ theorem specific_heat_log_divergence_dist {K : ℝ} (hK : K ∈ Dnbhd) (hKc : K 
           ((8 / Real.pi) * Real.log (1 / |kappaK K|)
             - (8 / Real.pi) * Real.log (1 / |K - Kc|))
         simpa using this
-    _ ≤ 45 + 3.9821 := by linarith
+    _ ≤ 43.46 + (8 / Real.pi) * 1.896 := by rw [hmid]; nlinarith [h43, hlog, hcoefnn]
+    _ ≤ 43.46 + 4.83 := by nlinarith [hcoef]
+    _ = 48.29 := by norm_num
     _ ≤ 49 := by norm_num
+
 
 end Ising2D

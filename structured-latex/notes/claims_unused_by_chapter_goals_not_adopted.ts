@@ -8423,4 +8423,329 @@ E(s)
       paragraph(["である。"]),
     ],
   },
+  {
+    id: "note_critical_012_theorem_specific_heat_log_divergence_ratio_tends_to_eight_over_pi_unused_by_chapter_goals",
+    targets: ["specific_heat_log_divergence"],
+    title: { text: "比熱の両側評価と係数 8/π の対数発散" },
+    body: [
+      NOT_ADOPTED,
+      paragraph(["もと本文の specific_heat_log_divergence の使われない結論と Step 8。以下に日本語の主張と証明、続けて英訳を保存する。"]),
+      paragraph(["主張"]),
+      paragraph([
+        "も成り立つ。とくに",
+      ]),
+      displayMath(
+        String.raw`\frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|} - 49
+\ \leq\ \frac{d^2f}{dK^2}(K)
+\ \leq\ \frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|} + 49`,
+      ),
+      paragraph([
+        "であり、**臨界点 ",
+        math(String.raw`K \to K_c`),
+        "（",
+        math(String.raw`\sinh 2K_1\sinh 2K_2 = 1`),
+        "、",
+        ref("critical_point_iff_kappa_zero"),
+        "）で ",
+        math(String.raw`\dfrac{d^2f}{dK^2} \to +\infty`),
+        " が係数 ",
+        math(String.raw`\dfrac{8}{\pi}`),
+        " の対数発散として起こる**：",
+      ]),
+      displayMath(
+        String.raw`\lim_{K\to K_c}\ \frac{\dfrac{d^2f}{dK^2}(K)}{\log\dfrac{1}{\left|K-K_c\right|}} = \frac{8}{\pi}`,
+      ),
+      paragraph([
+        "ここで極限の式は、任意の ",
+        math(String.raw`\epsilon \in \mathbb{R}_{>0}`),
+        " に対して ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        " があって、",
+        math(String.raw`0 < |K-K_c| \leq \eta`),
+        " ならば分母 ",
+        math(String.raw`\log\frac{1}{|K-K_c|}`),
+        " が正で ",
+        math(String.raw`\left|\dfrac{d^2f}{dK^2}(K)\Big/\log\dfrac{1}{|K-K_c|} - \dfrac{8}{\pi}\right| \leq \epsilon`),
+        " となることを意味する。",
+        math(String.raw`\dfrac{d^2f}{dK^2} \to +\infty`),
+        " は、任意の ",
+        math(String.raw`M \in \mathbb{R}`),
+        " に対して ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        " があって、",
+        math(String.raw`0 < |K-K_c| \leq \eta`),
+        " ならば ",
+        math(String.raw`\dfrac{d^2f}{dK^2}(K) \geq M`),
+        " となることを意味する。",
+      ]),
+      paragraph(["証明"]),
+      paragraph([
+        "Step 8（極限）。主張に書いた意味で 2 つの極限を示す。",
+        math(String.raw`0 < |K-K_c| \leq \tfrac{1}{10}`),
+        " のもとで ",
+        math(String.raw`L := \log\frac{1}{|K-K_c|}`),
+        " とおく。",
+        math(String.raw`\tfrac{1}{|K-K_c|} \geq 10 > 1`),
+        " と ",
+        ref("real_log_strictly_increasing"),
+        " と Step 4 の ",
+        math(String.raw`\log 1 = 0`),
+        " より ",
+        math(String.raw`L > 0`),
+        " である。まず、",
+        math(String.raw`b \in \mathbb{R}`),
+        " について ",
+        math(String.raw`|K-K_c| \leq \exp(-b)`),
+        " なら ",
+        math(String.raw`L \geq b`),
+        " であることを示す。",
+        ref("scalar_exp_product"),
+        " と ",
+        ref("scalar_exp_zero"),
+        " より ",
+        math(String.raw`\exp(b)\exp(-b) = \exp(0) = 1`),
+        " であり、",
+        math(String.raw`|K-K_c| \leq \exp(-b)`),
+        " の両辺に正の数 ",
+        math(String.raw`\tfrac{\exp(b)}{|K-K_c|}`),
+        " を掛けて（",
+        ref("real_exp_positive"),
+        "）",
+        math(String.raw`\exp(b) \leq \tfrac{1}{|K-K_c|}`),
+        " を得るので、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+L
+&\geq\log\exp(b)
+&&\bigl(\because\ \exp(b)\leq\tfrac{1}{|K-K_c|}\ \text{と}\ \blkref{real_log_strictly_increasing}\text{（等しいときは両辺が等しい）}\bigr)\\
+&=b
+&&\bigl(\because\ \blkref{def_real_logarithm_positive}\bigr).
+\end{aligned}`),
+      paragraph([
+        "極限の式。",
+        math(String.raw`\epsilon \in \mathbb{R}_{>0}`),
+        " を任意にとり、",
+        math(String.raw`\eta := \min\left\{\tfrac{1}{10},\ \exp\!\left(-\tfrac{49}{\epsilon}\right)\right\}`),
+        " とおくと、",
+        ref("real_exp_positive"),
+        " より ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        " である。",
+        math(String.raw`0 < |K-K_c| \leq \eta`),
+        " とすると、分母 ",
+        math(String.raw`L`),
+        " は正であり、上の ",
+        math(String.raw`b = \tfrac{49}{\epsilon}`),
+        " の場合より ",
+        math(String.raw`L \geq \tfrac{49}{\epsilon} > 0`),
+        " なので、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\left|\frac{\dfrac{d^2f}{dK^2}(K)}{L} - \frac{8}{\pi}\right|
+&=\left|\frac{1}{L}\left(\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}L\right)\right|
+&&\bigl(\because\ L\neq0\ \text{と}\ \mathbb R\text{ の分配律}\bigr)\\
+&=\left|\frac{1}{L}\right|\left|\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}L\right|
+&&\bigl(\because\ \blkref{real_abs_of_product}\bigr)\\
+&=\frac{1}{L}\left|\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}L\right|
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{と}\ L>0\ \text{に}\ \blkref{real_inverse_of_positive_is_positive}\ \text{を当てた}\ \tfrac1L>0\bigr)\\
+&\leq\frac{49}{L}
+&&\bigl(\because\ \text{Step 7 の評価と}\ 0<\tfrac1L\bigr)\\
+&\leq\frac{49}{49/\epsilon}
+&&\bigl(\because\ L\geq\tfrac{49}{\epsilon}>0\ \text{と正の数の逆数の順序（}\mathbb R\ \text{は順序体}\ \blkref{set_and_algebra_notation}\text{）}\bigr)\\
+&=\epsilon
+&&\bigl(\because\ \mathbb R\text{ の四則}\bigr).
+\end{aligned}`),
+      paragraph([
+        "発散。",
+        math(String.raw`M \in \mathbb{R}`),
+        " を任意にとり、",
+        math(String.raw`\eta := \min\left\{\tfrac{1}{10},\ \exp\!\left(-\tfrac{\pi(M+49)}{8}\right)\right\}`),
+        " とおくと、",
+        ref("real_exp_positive"),
+        " より ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        " である。",
+        math(String.raw`0 < |K-K_c| \leq \eta`),
+        " とすると、上の ",
+        math(String.raw`b = \tfrac{\pi(M+49)}{8}`),
+        " の場合より ",
+        math(String.raw`L \geq \tfrac{\pi(M+49)}{8}`),
+        " なので、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\frac{d^2f}{dK^2}(K)
+&\geq\frac{8}{\pi}L-49
+&&\bigl(\because\ \text{Step 7 の評価と}\ \blkref{def_real_absolute_value}\bigr)\\
+&\geq\frac{8}{\pi}\cdot\frac{\pi(M+49)}{8}-49
+&&\bigl(\because\ L\geq\tfrac{\pi(M+49)}{8}\ \text{と}\ 0<\tfrac8\pi\bigr)\\
+&=M
+&&\bigl(\because\ \mathbb R\text{ の四則}\bigr).
+\end{aligned}`),
+      paragraph([
+        math(String.raw`\epsilon`),
+        " と ",
+        math(String.raw`M`),
+        " は任意だったので、主張の 2 つの極限が成り立つ。",
+      ]),
+      paragraph(["English statement"]),
+      paragraph([
+        "also holds. In particular,",
+      ]),
+      displayMath(
+        String.raw`\frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|} - 49
+\ \leq\ \frac{d^2f}{dK^2}(K)
+\ \leq\ \frac{8}{\pi}\log\frac{1}{\left|K-K_c\right|} + 49`,
+      ),
+      paragraph([
+        "and **at the critical point, as ",
+        math(String.raw`K \to K_c`),
+        " (",
+        math(String.raw`\sinh 2K_1\sinh 2K_2 = 1`),
+        ", ",
+        ref("critical_point_iff_kappa_zero"),
+        "), the divergence ",
+        math(String.raw`\dfrac{d^2f}{dK^2} \to +\infty`),
+        " occurs as a logarithmic divergence with coefficient ",
+        math(String.raw`\dfrac{8}{\pi}`),
+        "**:",
+      ]),
+      displayMath(
+        String.raw`\lim_{K\to K_c}\ \frac{\dfrac{d^2f}{dK^2}(K)}{\log\dfrac{1}{\left|K-K_c\right|}} = \frac{8}{\pi}`,
+      ),
+      paragraph([
+        "Here the limit formula means that for every ",
+        math(String.raw`\epsilon \in \mathbb{R}_{>0}`),
+        " there is ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        " such that ",
+        math(String.raw`0 < |K-K_c| \leq \eta`),
+        " implies that the denominator ",
+        math(String.raw`\log\frac{1}{|K-K_c|}`),
+        " is positive and ",
+        math(String.raw`\left|\dfrac{d^2f}{dK^2}(K)\Big/\log\dfrac{1}{|K-K_c|} - \dfrac{8}{\pi}\right| \leq \epsilon`),
+        ". ",
+        math(String.raw`\dfrac{d^2f}{dK^2} \to +\infty`),
+        " means that for every ",
+        math(String.raw`M \in \mathbb{R}`),
+        " there is ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        " such that ",
+        math(String.raw`0 < |K-K_c| \leq \eta`),
+        " implies ",
+        math(String.raw`\dfrac{d^2f}{dK^2}(K) \geq M`),
+        ".",
+      ]),
+      paragraph(["English proof"]),
+      paragraph([
+        "Step 8 (limits). We show the two limits in the sense stated in the claim. Under ",
+        math(String.raw`0 < |K-K_c| \leq \tfrac{1}{10}`),
+        ", set ",
+        math(String.raw`L := \log\frac{1}{|K-K_c|}`),
+        ". By ",
+        math(String.raw`\tfrac{1}{|K-K_c|} \geq 10 > 1`),
+        ", ",
+        ref("real_log_strictly_increasing"),
+        ", and ",
+        math(String.raw`\log 1 = 0`),
+        " of Step 4, ",
+        math(String.raw`L > 0`),
+        ". First we show that for ",
+        math(String.raw`b \in \mathbb{R}`),
+        ", ",
+        math(String.raw`|K-K_c| \leq \exp(-b)`),
+        " implies ",
+        math(String.raw`L \geq b`),
+        ". By ",
+        ref("scalar_exp_product"),
+        " and ",
+        ref("scalar_exp_zero"),
+        ", ",
+        math(String.raw`\exp(b)\exp(-b) = \exp(0) = 1`),
+        ", and multiplying both sides of ",
+        math(String.raw`|K-K_c| \leq \exp(-b)`),
+        " by the positive number ",
+        math(String.raw`\tfrac{\exp(b)}{|K-K_c|}`),
+        " (",
+        ref("real_exp_positive"),
+        ") gives ",
+        math(String.raw`\exp(b) \leq \tfrac{1}{|K-K_c|}`),
+        ", so",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+L
+&\geq\log\exp(b)
+&&\bigl(\because\ \exp(b)\leq\tfrac{1}{|K-K_c|}\ \text{and}\ \blkref{real_log_strictly_increasing}\text{ (if they are equal, both sides are equal)}\bigr)\\
+&=b
+&&\bigl(\because\ \blkref{def_real_logarithm_positive}\bigr).
+\end{aligned}`),
+      paragraph([
+        "The limit formula. Take any ",
+        math(String.raw`\epsilon \in \mathbb{R}_{>0}`),
+        " and set ",
+        math(String.raw`\eta := \min\left\{\tfrac{1}{10},\ \exp\!\left(-\tfrac{49}{\epsilon}\right)\right\}`),
+        "; by ",
+        ref("real_exp_positive"),
+        ", ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        ". If ",
+        math(String.raw`0 < |K-K_c| \leq \eta`),
+        ", the denominator ",
+        math(String.raw`L`),
+        " is positive, and the case ",
+        math(String.raw`b = \tfrac{49}{\epsilon}`),
+        " above gives ",
+        math(String.raw`L \geq \tfrac{49}{\epsilon} > 0`),
+        ", so",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\left|\frac{\dfrac{d^2f}{dK^2}(K)}{L} - \frac{8}{\pi}\right|
+&=\left|\frac{1}{L}\left(\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}L\right)\right|
+&&\bigl(\because\ L\neq0\ \text{and}\ \mathbb R\text{: distributivity}\bigr)\\
+&=\left|\frac{1}{L}\right|\left|\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}L\right|
+&&\bigl(\because\ \blkref{real_abs_of_product}\bigr)\\
+&=\frac{1}{L}\left|\frac{d^2f}{dK^2}(K) - \frac{8}{\pi}L\right|
+&&\bigl(\because\ \blkref{def_real_absolute_value}\ \text{and, for}\ L>0\ \text{,}\ \blkref{real_inverse_of_positive_is_positive}\ \text{giving}\ \tfrac1L>0\bigr)\\
+&\leq\frac{49}{L}
+&&\bigl(\because\ \text{the estimate of Step 7, and}\ 0<\tfrac1L\bigr)\\
+&\leq\frac{49}{49/\epsilon}
+&&\bigl(\because\ L\geq\tfrac{49}{\epsilon}>0\ \text{and the order of reciprocals of positive numbers (}\mathbb R\ \text{is an ordered field,}\ \blkref{set_and_algebra_notation}\text{)}\bigr)\\
+&=\epsilon
+&&\bigl(\because\ \mathbb R\text{: arithmetic operations}\bigr).
+\end{aligned}`),
+      paragraph([
+        "The divergence. Take any ",
+        math(String.raw`M \in \mathbb{R}`),
+        " and set ",
+        math(String.raw`\eta := \min\left\{\tfrac{1}{10},\ \exp\!\left(-\tfrac{\pi(M+49)}{8}\right)\right\}`),
+        "; by ",
+        ref("real_exp_positive"),
+        ", ",
+        math(String.raw`\eta \in \mathbb{R}_{>0}`),
+        ". If ",
+        math(String.raw`0 < |K-K_c| \leq \eta`),
+        ", the case ",
+        math(String.raw`b = \tfrac{\pi(M+49)}{8}`),
+        " above gives ",
+        math(String.raw`L \geq \tfrac{\pi(M+49)}{8}`),
+        ", so",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\frac{d^2f}{dK^2}(K)
+&\geq\frac{8}{\pi}L-49
+&&\bigl(\because\ \text{the estimate of Step 7, and}\ \blkref{def_real_absolute_value}\bigr)\\
+&\geq\frac{8}{\pi}\cdot\frac{\pi(M+49)}{8}-49
+&&\bigl(\because\ L\geq\tfrac{\pi(M+49)}{8}\ \text{and}\ 0<\tfrac8\pi\bigr)\\
+&=M
+&&\bigl(\because\ \mathbb R\text{: arithmetic operations}\bigr).
+\end{aligned}`),
+      paragraph([
+        "Since ",
+        math(String.raw`\epsilon`),
+        " and ",
+        math(String.raw`M`),
+        " were arbitrary, the two limits in the claim hold.",
+      ]),
+    ],
+  },
+
 ]);

@@ -6,36 +6,16 @@
 
 **具体版**（人手証明と同じ抽象度）。必要十分版は
 `Ising2D/NecSuf/MeanValueTwoSided.lean`（(5) の増分評価）と
-`Ising2D/NecSuf/HyperbolicBounds.lean`（`cosh` の上下界）。数値の下準備 `cosh_02_bounds` は必要十分版を使わず、
-`cosh` の倍角の式と `sinh` の上下界から出す。その必要十分版の特殊化としての導出は `ClaimKappaOfKBasicFromNecSuf.lean` にある。
+`Ising2D/NecSuf/HyperbolicBounds.lean`（`cosh` の上下界）。数値の下準備 `cosh_02_bounds` は
+`Real.exp_bound` の有理数評価から示す。必要十分版の特殊化としての導出は `ClaimKappaOfKBasicFromNecSuf.lean` にある。
 (5) の具体版 `abs_kappaK_bounds`・`abs_kappaDerivSq_sub_le` は人手の (R3)(R4) の鎖どおりに書き、
 `MeanValueTwoSided.lean` を使わない。その特殊化としての導出は `ClaimKappaOfKBasicFromNecSuf.lean` にある。
 
-## 人手証明の数値評価との差（重要）
+## 数値評価
 
-原文 (4)(5) は `cosh 0.2 ≤ 1.020067` のような**具体的な数値評価を外から持ち込んでいる**
-（原文自身が `remark_real_analysis_escape_chapter_E` の末尾でそう宣言している）。
-本形式化では**外から数値を持ち込まず**、`cosh 0.2` を mathlib の `Real.cosh_two_mul`（`cosh 2t = cosh² t + sinh² t`）、
-`self_le_sinh_of_nonneg`（`t ≤ sinh t`）、`sinh_le_mul_cosh_of_nonneg`（`sinh t ≤ t cosh t`）、
-`cosh_sq_eq_one_add_sinh_sq` だけで `[1.02, 1.0204082]` と評価する（`cosh_02_bounds`）。
-そのぶん定数はわずかに悪くなる（原文の値 → 本形式化の値）:
+`cosh(1/5)`・`sinh(1/5)` の上下界は、`Real.exp_bound` による有理数の部分和と余項の評価から示す。
+この上下界を本文の端点の鎖へ当て、`sinh 2K`・`κ'`・`κ''`・`κ'²-16` の数値を得る。
 
-| 量 | 原文 | 本形式化 |
-| --- | --- | --- |
-| `sinh 2K` の下界 | `0.7353` | `0.7313` |
-| `sinh 2K` の上界 | `1.3048` | `1.3091` |
-| `κ'` の範囲 | `[3.53, 4.72]` | `[3.52, 4.74]` |
-| `cosh(2K_c − 1/5)` の上界 | `1.2413` | `1.2431` |
-| `\|κ''\|` の上界 | `9.19` | `9.3` |
-| `\|(κ'²)'\|` の上界 | `87` | `88.2` |
-| `\|κ'²-16\|/\|κ\|` | `24.7` | `25.1` |
-
-**この差は `second_derivative_log_divergence` の結論の定数 `6/5` を変えない**ことを
-`TheoremSecondDerivativeLogDivergence.lean` で確認してある。
-
-`|κ''|` の上界は原文どおり、`h(t) = cosh t/sinh² t` の導関数が負であることと
-(R3)(R4)（区間積分の単調性と微分積分学の基本定理）から `h` の単調減少を出し、
-`cosh(2K_c − 1/5)` を加法定理で評価して得る（`hCoshOverSinhSq_antitone`・`cosh_two_Kc_sub_fifth_le`・`abs_kappaSecond_le`）。
 -/
 import Ising2D.CriticalPoint.CriticalPointAndLogDivergence.DefinitionKappaAndCritical
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -52,6 +32,18 @@ namespace Ising2D
 open Real
 
 /-! ## 数値評価の下準備 -/
+
+private theorem exp_fifth_bounds :
+    (1.221402757 : ℝ) ≤ Real.exp (1/5) ∧ Real.exp (1/5) ≤ 1.221402759 := by
+  have h := Real.exp_bound (x := (1/5 : ℝ)) (n := 8) (by norm_num) (by norm_num)
+  norm_num [Finset.sum_range_succ, abs_le] at h
+  constructor <;> linarith
+
+private theorem exp_neg_fifth_bounds :
+    (0.818730751 : ℝ) ≤ Real.exp (-(1/5)) ∧ Real.exp (-(1/5)) ≤ 0.818730754 := by
+  have h := Real.exp_bound (x := (-(1/5) : ℝ)) (n := 8) (by norm_num) (by norm_num)
+  norm_num [Finset.sum_range_succ, abs_le] at h
+  constructor <;> linarith
 
 /-- 人手 `kappa_of_K_basic` の準備 `1.414213 ≤ √2 ≤ 1.414214`（本形式化の定数は `1.4142135`・`1.4142136`）。
 人手の鎖 `1.414213² ≤ 2 = (√2)² ≤ 1.414214²`（`definition_of_sqrt_r_positive`）の二つの不等号に
@@ -72,23 +64,15 @@ theorem sqrt_two_bounds : (1.4142135 : ℝ) ≤ Real.sqrt 2 ∧ Real.sqrt 2 ≤ 
 半角の公式の具体版 `cosh_eq_one_add_two_sinh_half_sq` を使わないのは、本文 `kappa_of_K_basic` がそれを引かないからである
 （使うと一対一の検査が、本文の引かない主張を Lean が使う組に数える）。
 上界は `s² ≤ 0.01·c² = 0.01·(1 + s²)` から `s² ≤ 1/99` を出す。 -/
-theorem cosh_02_bounds : (1.02 : ℝ) ≤ Real.cosh 0.2 ∧ Real.cosh 0.2 ≤ 1.0204082 := by
-  have hs_lo : (0.1 : ℝ) ≤ Real.sinh 0.1 := self_le_sinh_of_nonneg (by norm_num)
-  have hs_hi : Real.sinh 0.1 ≤ 0.1 * Real.cosh 0.1 := sinh_le_mul_cosh_of_nonneg (by norm_num)
-  have hch : Real.cosh 0.1 ^ 2 = 1 + Real.sinh 0.1 ^ 2 := cosh_sq_eq_one_add_sinh_sq 0.1
-  have hhalf : Real.cosh 0.2 = 1 + 2 * Real.sinh 0.1 ^ 2 := by
-    rw [show (0.2 : ℝ) = 2 * 0.1 by norm_num, Real.cosh_two_mul, hch]; ring
-  have hsq : Real.sinh 0.1 ^ 2 ≤ (0.1 * Real.cosh 0.1) ^ 2 := by nlinarith [hs_lo, hs_hi]
-  constructor
-  · rw [hhalf]; nlinarith [hs_lo]
-  · rw [hhalf]; nlinarith [hsq, hch]
+theorem cosh_02_bounds : (1.02006 : ℝ) ≤ Real.cosh 0.2 ∧ Real.cosh 0.2 ≤ 1.020067 := by
+  rw [show (0.2 : ℝ) = 1/5 by norm_num, Real.cosh_eq]
+  constructor <;> nlinarith [exp_fifth_bounds.1, exp_fifth_bounds.2,
+    exp_neg_fifth_bounds.1, exp_neg_fifth_bounds.2]
 
-theorem sinh_02_bounds : (0.2 : ℝ) ≤ Real.sinh 0.2 ∧ Real.sinh 0.2 ≤ 0.2040817 := by
-  constructor
-  · exact self_le_sinh_of_nonneg (by norm_num)
-  · have h := sinh_le_mul_cosh_of_nonneg (t := (0.2 : ℝ)) (by norm_num)
-    have hc := cosh_02_bounds.2
-    nlinarith [h, hc]
+theorem sinh_02_bounds : (0.201336 : ℝ) ≤ Real.sinh 0.2 ∧ Real.sinh 0.2 ≤ 0.2013361 := by
+  rw [show (0.2 : ℝ) = 1/5 by norm_num, Real.sinh_eq]
+  constructor <;> nlinarith [exp_fifth_bounds.1, exp_fifth_bounds.2,
+    exp_neg_fifth_bounds.1, exp_neg_fifth_bounds.2]
 
 /-! ## 臨界点 `K_c` -/
 
@@ -255,8 +239,8 @@ theorem sinh_two_Kc_sub_fifth :
   rw [sinh_sub_formula, sinh_two_Kc, cosh_two_Kc]; ring
 
 /-- 人手 `kappa_of_K_basic` (4) の「一つ目の鎖の 2 行目以降は `K` に依らないので
-`sinh(2K_c − 1/5) ≥ 0.7353` でもある」（本形式化の定数は `0.7313`）。 -/
-theorem sinh_two_Kc_sub_fifth_ge : (0.7313 : ℝ) ≤ Real.sinh (2 * Kc - 0.2) := by
+`sinh(2K_c − 1/5) ≥ 0.7353` でもある」。 -/
+theorem sinh_two_Kc_sub_fifth_ge : (0.7353 : ℝ) ≤ Real.sinh (2 * Kc - 0.2) := by
   have hs2 := sqrt_two_bounds
   have hc02 := cosh_02_bounds
   have hs02 := sinh_02_bounds
@@ -265,24 +249,24 @@ theorem sinh_two_Kc_sub_fifth_ge : (0.7313 : ℝ) ≤ Real.sinh (2 * Kc - 0.2) :
       = Real.cosh 0.2 - Real.sqrt 2 * Real.sinh 0.2 :=
         -- 上の端点の式の複号 −
         sinh_two_Kc_sub_fifth
-    _ ≥ 1.02 - Real.sqrt 2 * Real.sinh 0.2 := by
+    _ ≥ 1.02006 - Real.sqrt 2 * Real.sinh 0.2 := by
         -- `cosh(1/5) ≥ 1.02`
         linarith [hc02.1]
-    _ ≥ 1.02 - 1.4142136 * Real.sinh 0.2 := by
+    _ ≥ 1.02006 - 1.414214 * Real.sinh 0.2 := by
         -- `√2 ≤ 1.4142136` と `sinh(1/5) > 0`
         have := mul_le_mul_of_nonneg_right hs2.2 hspos.le
         linarith
-    _ ≥ 1.02 - 1.4142136 * 0.2040817 := by
+    _ ≥ 1.02006 - 1.414214 * 0.2013361 := by
         -- `sinh(1/5) ≤ 0.2040817`
-        have := mul_le_mul_of_nonneg_left hs02.2 (by norm_num : (0 : ℝ) ≤ 1.4142136)
+        have := mul_le_mul_of_nonneg_left hs02.2 (by norm_num : (0 : ℝ) ≤ 1.414214)
         linarith
-    _ ≥ 0.7313 := by
+    _ ≥ 0.7353 := by
         -- `ℚ` の四則と大小
         norm_num
 
 /-- 人手 `kappa_of_K_basic` (4) の「同じ理由で `2K_c − 1/5 > 0`」。
 `2K_c − 1/5 ≤ 0` なら `sinh_strictly_increasing`（等号のときは等しい。`sinh_le_sinh_of_le`）と
-`sinh_zero`（具体版 `real_sinh_zero`）で `sinh(2K_c − 1/5) ≤ 0 < 0.7313` となり、
+`sinh_zero`（具体版 `real_sinh_zero`）で `sinh(2K_c − 1/5) ≤ 0 < 0.7353` となり、
 `sinh_two_Kc_sub_fifth_ge` に反する。 -/
 theorem two_Kc_sub_fifth_pos : (0 : ℝ) < 2 * Kc - 0.2 := by
   refine lt_of_not_ge fun hle => ?_
@@ -290,9 +274,9 @@ theorem two_Kc_sub_fifth_pos : (0 : ℝ) < 2 * Kc - 0.2 := by
   rw [real_sinh_zero] at h1                            -- `sinh_zero`
   linarith [sinh_two_Kc_sub_fifth_ge]
 
-/-- **人手証明 `kappa_of_K_basic` (4)**: `0.7313 ≤ sinh 2K ≤ 1.3091`。 -/
+/-- **人手証明 `kappa_of_K_basic` (4)**: `0.7353 ≤ sinh 2K ≤ 1.3048`。 -/
 theorem sinh_two_K_bounds {K : ℝ} (hK : K ∈ Dnbhd) :
-    (0.7313 : ℝ) ≤ Real.sinh (2 * K) ∧ Real.sinh (2 * K) ≤ 1.3091 := by
+    (0.7353 : ℝ) ≤ Real.sinh (2 * K) ∧ Real.sinh (2 * K) ≤ 1.3048 := by
   have hl : Kc - 1/10 ≤ K := hK.1
   have hu : K ≤ Kc + 1/10 := hK.2
   have hs2 := sqrt_two_bounds
@@ -301,6 +285,7 @@ theorem sinh_two_K_bounds {K : ℝ} (hK : K ∈ Dnbhd) :
   have hhigh : Real.sinh (2 * Kc + 0.2) = Real.cosh 0.2 + Real.sqrt 2 * Real.sinh 0.2 := by
     -- 人手 (4) の端点の式の複号 + の側。読み方は `sinh_two_Kc_sub_fifth` と同じ。
     rw [sinh_add_formula, sinh_two_Kc, cosh_two_Kc]; ring
+  have hs2upper : Real.sqrt 2 ≤ 1.414214 := le_trans hs2.2 (by norm_num)
   constructor
   · -- `2K_c − 1/5 ≤ 2K` と `sinh_strictly_increasing`（等号のときは等しい）、続く行は `sinh_two_Kc_sub_fifth_ge`
     have hmono : Real.sinh (2 * Kc - 0.2) ≤ Real.sinh (2 * K) :=
@@ -309,20 +294,30 @@ theorem sinh_two_K_bounds {K : ℝ} (hK : K ∈ Dnbhd) :
   · -- `2K ≤ 2K_c + 1/5` と `sinh_strictly_increasing`（等号のときは等しい）
     have hmono : Real.sinh (2 * K) ≤ Real.sinh (2 * Kc + 0.2) :=
       sinh_le_sinh_of_le (by norm_num at hu ⊢; linarith)
-    rw [hhigh] at hmono
-    nlinarith [hs2.1, hs2.2, hc02.1, hc02.2, hs02.1, hs02.2, hmono]
+    have hhighBound : Real.sinh (2 * Kc + 0.2) ≤ 1.3048 :=
+      calc Real.sinh (2 * Kc + 0.2)
+          = Real.cosh 0.2 + Real.sqrt 2 * Real.sinh 0.2 := hhigh
+        _ ≤ 1.020067 + Real.sqrt 2 * Real.sinh 0.2 := by linarith [hc02.2]
+        _ ≤ 1.020067 + 1.414214 * Real.sinh 0.2 := by
+            have := mul_le_mul_of_nonneg_right hs2upper (by linarith [hs02.1] : 0 ≤ Real.sinh 0.2)
+            linarith
+        _ ≤ 1.020067 + 1.414214 * 0.2013361 := by
+            have := mul_le_mul_of_nonneg_left hs02.2 (by norm_num : (0:ℝ) ≤ 1.414214)
+            linarith
+        _ ≤ 1.3048 := by norm_num
+    exact hmono.trans hhighBound
 
-/-- **人手証明 `kappa_of_K_basic` (4)**: `3.52 ≤ κ'(K) ≤ 4.74`。 -/
+/-- **人手証明 `kappa_of_K_basic` (4)**: `3.53 ≤ κ'(K) ≤ 4.72`。 -/
 theorem kappaDeriv_bounds {K : ℝ} (hK : K ∈ Dnbhd) :
-    (3.52 : ℝ) ≤ kappaDeriv K ∧ kappaDeriv K ≤ 4.74 := by
+    (3.53 : ℝ) ≤ kappaDeriv K ∧ kappaDeriv K ≤ 4.72 := by
   obtain ⟨hl, hu⟩ := sinh_two_K_bounds hK
   have hs : 0 < Real.sinh (2 * K) := by linarith
   simp only [kappaDeriv]
   constructor
-  · have h : (1.52 : ℝ) ≤ 2 / Real.sinh (2 * K) := by
+  · have h : (1.53 : ℝ) ≤ 2 / Real.sinh (2 * K) := by
       rw [le_div_iff₀ hs]; linarith
     linarith
-  · have h : 2 / Real.sinh (2 * K) ≤ 2.74 := by
+  · have h : 2 / Real.sinh (2 * K) ≤ 2.72 := by
       rw [div_le_iff₀ hs]; linarith
     linarith
 
@@ -414,12 +409,13 @@ theorem hCoshOverSinhSq_antitone {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
       _ = 0 := sub_self 0
   linarith
 
-/-- 人手 (4) の証明の `cosh(2K_c − 1/5) ≤ 1.2413`（本形式化の定数は `1.2431`）。人手の 6 行の鎖と 1 対 1。 -/
-theorem cosh_two_Kc_sub_fifth_le : Real.cosh (2 * Kc - 0.2) ≤ 1.2431 := by
+/-- 人手 (4) の証明の `cosh(2K_c − 1/5) ≤ 1.2413`。人手の 6 行の鎖と 1 対 1。 -/
+theorem cosh_two_Kc_sub_fifth_le : Real.cosh (2 * Kc - 0.2) ≤ 1.2413 := by
   have hs2 := sqrt_two_bounds
   have hc02 := cosh_02_bounds
   have hs02 := sinh_02_bounds
   have hcpos : (0 : ℝ) < Real.cosh 0.2 := by linarith [hc02.1]
+  have hs2upper : Real.sqrt 2 ≤ 1.414214 := le_trans hs2.2 (by norm_num)
   calc Real.cosh (2 * Kc - 0.2)
       = Real.cosh (2 * Kc) * Real.cosh 0.2 - Real.sinh (2 * Kc) * Real.sinh 0.2 :=
         -- `cosh_addition_formula` の複号 −
@@ -427,23 +423,23 @@ theorem cosh_two_Kc_sub_fifth_le : Real.cosh (2 * Kc - 0.2) ≤ 1.2431 := by
     _ = Real.sqrt 2 * Real.cosh 0.2 - Real.sinh 0.2 := by
         -- 準備の `cosh 2K_c = √2` と `K_c` の定義（`sinh 2K_c = 1`）
         rw [cosh_two_Kc, sinh_two_Kc, one_mul]
-    _ ≤ 1.4142136 * Real.cosh 0.2 - Real.sinh 0.2 := by
-        -- `√2 ≤ 1.4142136` と `cosh(1/5) > 0`
-        have := mul_le_mul_of_nonneg_right hs2.2 hcpos.le
+    _ ≤ 1.414214 * Real.cosh 0.2 - Real.sinh 0.2 := by
+        -- `√2 ≤ 1.414214` と `cosh(1/5) > 0`
+        have := mul_le_mul_of_nonneg_right hs2upper hcpos.le
         linarith
-    _ ≤ 1.4142136 * 1.0204082 - Real.sinh 0.2 := by
-        -- `cosh(1/5) ≤ 1.0204082`
-        have := mul_le_mul_of_nonneg_left hc02.2 (by norm_num : (0 : ℝ) ≤ 1.4142136)
+    _ ≤ 1.414214 * 1.020067 - Real.sinh 0.2 := by
+        -- `cosh(1/5) ≤ 1.020067`
+        have := mul_le_mul_of_nonneg_left hc02.2 (by norm_num : (0 : ℝ) ≤ 1.414214)
         linarith
-    _ ≤ 1.4142136 * 1.0204082 - 0.2 := by
-        -- `sinh(1/5) ≥ 0.2`
+    _ ≤ 1.414214 * 1.020067 - 0.201336 := by
+        -- `sinh(1/5) ≥ 0.201336`
         linarith [hs02.1]
-    _ ≤ 1.2431 := by
+    _ ≤ 1.2413 := by
         -- `ℚ` の四則と大小
         norm_num
 
-/-- **人手証明 `kappa_of_K_basic` (4)**: `|κ''(K)| ≤ 9.3`（原文は `9.19`）。人手の 8 行の鎖と 1 対 1。 -/
-theorem abs_kappaSecond_le {K : ℝ} (hK : K ∈ Dnbhd) : |kappaSecond K| ≤ 9.3 := by
+/-- **人手証明 `kappa_of_K_basic` (4)**: `|κ''(K)| ≤ 9.19`。人手の 8 行の鎖と 1 対 1。 -/
+theorem abs_kappaSecond_le {K : ℝ} (hK : K ∈ Dnbhd) : |kappaSecond K| ≤ 9.19 := by
   have hl : Kc - 1/10 ≤ K := hK.1
   have hs : 0 < Real.sinh (2 * K) := by linarith [(sinh_two_K_bounds hK).1]
   have hc : 0 < Real.cosh (2 * K) := cosh_pos_of_two_cosh_pos _
@@ -468,29 +464,29 @@ theorem abs_kappaSecond_le {K : ℝ} (hK : K ∈ Dnbhd) : |kappaSecond K| ≤ 9.
     _ = 4 * Real.cosh (2 * Kc - 0.2) / Real.sinh (2 * Kc - 0.2) ^ 2 := by
         -- `h` の定義
         simp only [hCoshOverSinhSq]; ring
-    _ ≤ 4 * 1.2431 / Real.sinh (2 * Kc - 0.2) ^ 2 := by
-        -- 上の `cosh(2K_c − 1/5) ≤ 1.2431`
+    _ ≤ 4 * 1.2413 / Real.sinh (2 * Kc - 0.2) ^ 2 := by
+        -- 上の `cosh(2K_c − 1/5) ≤ 1.2413`
         have := cosh_two_Kc_sub_fifth_le
         exact div_le_div_of_nonneg_right (by linarith) hscpos.le
-    _ ≤ 4 * 1.2431 / 0.7313 ^ 2 := by
-        -- `sinh(2K_c − 1/5) ≥ 0.7313 > 0`
-        have h7 : (0.7313 : ℝ) ^ 2 ≤ Real.sinh (2 * Kc - 0.2) ^ 2 :=
+    _ ≤ 4 * 1.2413 / 0.7353 ^ 2 := by
+        -- `sinh(2K_c − 1/5) ≥ 0.7353 > 0`
+        have h7 : (0.7353 : ℝ) ^ 2 ≤ Real.sinh (2 * Kc - 0.2) ^ 2 :=
           pow_le_pow_left₀ (by norm_num) hsc 2
         exact div_le_div_of_nonneg_left (by norm_num) (by norm_num) h7
-    _ ≤ 9.3 := by
+    _ ≤ 9.19 := by
         -- `ℚ` の四則と大小
         norm_num
 
 /-! ## 増分の評価（原文 (5)） -/
 
 /-- **人手証明 `kappa_of_K_basic` (5) の第 1 式**:
-`3.52|K-K_c| ≤ |κ(K)| ≤ 4.74|K-K_c| ≤ 0.474`（原文の定数は `3.53`・`4.72`・`0.472`）。
+`3.53|K-K_c| ≤ |κ(K)| ≤ 4.72|K-K_c| ≤ 0.472`。
 人手の準備（`a := min{K, K_c}`、`b := max{K, K_c}`、`b − a = |K − K_c|`、`[a, b]` の点で (4) を使えること、
 `κ(b) − κ(a) = |κ(K) − κ(K_c)|`）と 13 行の鎖と 1 対 1。
 (R4)（微分積分学の基本定理）は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、
 (R3)（積分の単調性）は `intervalIntegral.integral_mono_on` で読む。 -/
 theorem abs_kappaK_bounds {K : ℝ} (hK : K ∈ Dnbhd) :
-    (3.52 : ℝ) * |K - Kc| ≤ |kappaK K| ∧ |kappaK K| ≤ 4.74 * |K - Kc| ∧ |kappaK K| ≤ 0.474 := by
+    (3.53 : ℝ) * |K - Kc| ≤ |kappaK K| ∧ |kappaK K| ≤ 4.72 * |K - Kc| ∧ |kappaK K| ≤ 0.472 := by
   -- 準備: `a := min{K, K_c}`、`b := max{K, K_c}`
   set a := min K Kc
   set b := max K Kc
@@ -547,16 +543,16 @@ theorem abs_kappaK_bounds {K : ℝ} (hK : K ∈ Dnbhd) :
       rw [ha', hb'] at hmono ⊢
       rw [abs_of_nonneg (by linarith)]
   -- 人手の鎖の 1〜6 行目
-  have hlow : (3.52 : ℝ) * |K - Kc| ≤ |kappaK K| :=
-    calc (3.52 : ℝ) * |K - Kc|
-        = 3.52 * (b - a) := by
+  have hlow : (3.53 : ℝ) * |K - Kc| ≤ |kappaK K| :=
+    calc (3.53 : ℝ) * |K - Kc|
+        = 3.53 * (b - a) := by
           -- `b − a = |K − K_c|`
           rw [hba]
-      _ = ∫ _ in a..b, (3.52 : ℝ) := by
-          -- (R4) を `F(t) = 3.52 t` で
+      _ = ∫ _ in a..b, (3.53 : ℝ) := by
+          -- (R4) を `F(t) = 3.53 t` で
           rw [hconst]; ring
       _ ≤ ∫ t in a..b, kappaDeriv t := by
-          -- (R3) の単調性と (4) の `κ'(t) ≥ 3.52`
+          -- (R3) の単調性と (4) の `κ'(t) ≥ 3.53`
           refine intervalIntegral.integral_mono_on hab intervalIntegrable_const hint ?_
           intro t ht
           exact (kappaDeriv_bounds (hmem t ht)).1
@@ -570,7 +566,7 @@ theorem abs_kappaK_bounds {K : ℝ} (hK : K ∈ Dnbhd) :
           -- (2) の `κ(K_c) = 0`
           rw [kappaK_Kc, sub_zero]
   -- 人手の鎖の 7〜11 行目
-  have hup : |kappaK K| ≤ 4.74 * |K - Kc| :=
+  have hup : |kappaK K| ≤ 4.72 * |K - Kc| :=
     calc |kappaK K|
         = kappaK b - kappaK a := by
           -- (2) の `κ(K_c) = 0` と上の `κ(b) − κ(a)` の表示
@@ -578,15 +574,15 @@ theorem abs_kappaK_bounds {K : ℝ} (hK : K ∈ Dnbhd) :
       _ = ∫ t in a..b, kappaDeriv t := by
           -- (R4) を `F = κ` で
           exact hFTC.symm
-      _ ≤ ∫ _ in a..b, (4.74 : ℝ) := by
-          -- (R3) の単調性と (4) の `κ'(t) ≤ 4.74`
+      _ ≤ ∫ _ in a..b, (4.72 : ℝ) := by
+          -- (R3) の単調性と (4) の `κ'(t) ≤ 4.72`
           refine intervalIntegral.integral_mono_on hab hint intervalIntegrable_const ?_
           intro t ht
           exact (kappaDeriv_bounds (hmem t ht)).2
-      _ = 4.74 * (b - a) := by
-          -- (R4) を `F(t) = 4.74 t` で
+      _ = 4.72 * (b - a) := by
+          -- (R4) を `F(t) = 4.72 t` で
           rw [hconst]; ring
-      _ = 4.74 * |K - Kc| := by
+      _ = 4.72 * |K - Kc| := by
           -- `b − a = |K − K_c|`
           rw [hba]
   -- 人手の鎖の 12〜13 行目。人手の仮定 `|K − K_c| ≤ 1/10` は、Lean では仮定 `K ∈ D = [K_c − 1/10, K_c + 1/10]` から読む
@@ -595,13 +591,13 @@ theorem abs_kappaK_bounds {K : ℝ} (hK : K ∈ Dnbhd) :
     have h2 : K ≤ Kc + 1/10 := hK.2
     rw [abs_le]
     constructor <;> linarith
-  have hfin : |kappaK K| ≤ 0.474 :=
+  have hfin : |kappaK K| ≤ 0.472 :=
     calc |kappaK K|
-        ≤ 4.74 * |K - Kc| := hup
-      _ ≤ 4.74 * (1/10) := by
+        ≤ 4.72 * |K - Kc| := hup
+      _ ≤ 4.72 * (1/10) := by
           -- `|K − K_c| ≤ 1/10`
           exact mul_le_mul_of_nonneg_left hsmall (by norm_num)
-      _ = 0.474 := by
+      _ = 0.472 := by
           -- `ℚ` の四則
           norm_num
   exact ⟨hlow, hup, hfin⟩
@@ -621,7 +617,7 @@ theorem hasDerivAt_kappaDerivSq {K : ℝ} (hK : 0 < K) :
   exact h
 
 theorem abs_deriv_kappaDerivSq_le {K : ℝ} (hK : K ∈ Dnbhd) :
-    |2 * kappaDeriv K * kappaSecond K| ≤ 88.2 := by
+    |2 * kappaDeriv K * kappaSecond K| ≤ 87 := by
   obtain ⟨h1, h2⟩ := kappaDeriv_bounds hK
   have h3 := abs_kappaSecond_le hK
   have hpos : (0:ℝ) ≤ kappaDeriv K := by linarith
@@ -629,11 +625,11 @@ theorem abs_deriv_kappaDerivSq_le {K : ℝ} (hK : K ∈ Dnbhd) :
     abs_of_nonneg hpos]
   nlinarith [h2, h3, abs_nonneg (kappaSecond K)]
 
-/-- **人手証明 `kappa_of_K_basic` (5) の第 2 式**: `|κ'(K)² - 16| ≤ 25.1 |κ(K)|`（原文の定数は `24.7`）。
+/-- **人手証明 `kappa_of_K_basic` (5) の第 2 式**: `|κ'(K)² - 16| ≤ 24.7 |κ(K)|`。
 人手の準備（`a`・`b` は第 1 式と同じ、`G := κ'²` の `G' = 2κ'κ''` とその連続、`κ'(K_c) = 4` の 3 行の鎖、
 `∫_a^b G'` の 4 行の挟み込み）と 7 行の鎖と 1 対 1。 -/
 theorem abs_kappaDerivSq_sub_le {K : ℝ} (hK : K ∈ Dnbhd) :
-    |kappaDeriv K ^ 2 - 16| ≤ 25.1 * |kappaK K| := by
+    |kappaDeriv K ^ 2 - 16| ≤ 24.7 * |kappaK K| := by
   -- 準備: `a := min{K, K_c}`、`b := max{K, K_c}`（第 1 式と同じ）
   set a := min K Kc
   set b := max K Kc
@@ -681,33 +677,33 @@ theorem abs_kappaDerivSq_sub_le {K : ℝ} (hK : K ∈ Dnbhd) :
       _ = 4 := by
           -- `ℝ` の四則
           norm_num
-  -- (4) より `t ∈ [a, b]` で `−88.2 ≤ G'(t) ≤ 88.2`
+  -- (4) より `t ∈ [a, b]` で `−87 ≤ G'(t) ≤ 87`
   have hGb : ∀ t ∈ Set.Icc a b,
-      -88.2 ≤ 2 * kappaDeriv t * kappaSecond t ∧ 2 * kappaDeriv t * kappaSecond t ≤ 88.2 :=
+      -87 ≤ 2 * kappaDeriv t * kappaSecond t ∧ 2 * kappaDeriv t * kappaSecond t ≤ 87 :=
     fun t ht => abs_le.1 (abs_deriv_kappaDerivSq_le (hmem t ht))
   -- `∫_a^b G'` の挟み込み。人手の 1 本の 4 行の鎖を、1〜2 行目（`hsand_lo`）と 2〜4 行目（`hsand_hi`）に分けて書く
   -- （2 行目は人手では二つの不等号の間にある `∫_a^b G'` そのもの）
-  have hsand_lo : -88.2 * (b - a) ≤ ∫ t in a..b, 2 * kappaDeriv t * kappaSecond t :=
-    calc -88.2 * (b - a)
-        = ∫ _ in a..b, (-88.2 : ℝ) := by
-          -- (R4) を `F(t) = −88.2 t` で
+  have hsand_lo : -87 * (b - a) ≤ ∫ t in a..b, 2 * kappaDeriv t * kappaSecond t :=
+    calc -87 * (b - a)
+        = ∫ _ in a..b, (-87 : ℝ) := by
+          -- (R4) を `F(t) = −87 t` で
           rw [hconst]; ring
       _ ≤ ∫ t in a..b, 2 * kappaDeriv t * kappaSecond t := by
-          -- (R3) の単調性と `−88.2 ≤ G'(t)`
+          -- (R3) の単調性と `−87 ≤ G'(t)`
           refine intervalIntegral.integral_mono_on hab intervalIntegrable_const hintG ?_
           intro t ht
           exact (hGb t ht).1
-  have hsand_hi : (∫ t in a..b, 2 * kappaDeriv t * kappaSecond t) ≤ 88.2 * (b - a) :=
+  have hsand_hi : (∫ t in a..b, 2 * kappaDeriv t * kappaSecond t) ≤ 87 * (b - a) :=
     calc (∫ t in a..b, 2 * kappaDeriv t * kappaSecond t)
-        ≤ ∫ _ in a..b, (88.2 : ℝ) := by
-          -- (R3) の単調性と `G'(t) ≤ 88.2`
+        ≤ ∫ _ in a..b, (87 : ℝ) := by
+          -- (R3) の単調性と `G'(t) ≤ 87`
           refine intervalIntegral.integral_mono_on hab hintG intervalIntegrable_const ?_
           intro t ht
           exact (hGb t ht).2
-      _ = 88.2 * (b - a) := by
-          -- (R4) を `F(t) = 88.2 t` で
+      _ = 87 * (b - a) := by
+          -- (R4) を `F(t) = 87 t` で
           rw [hconst]; ring
-  have hlow : (3.52 : ℝ) * |K - Kc| ≤ |kappaK K| := (abs_kappaK_bounds hK).1
+  have hlow : (3.53 : ℝ) * |K - Kc| ≤ |kappaK K| := (abs_kappaK_bounds hK).1
   calc |kappaDeriv K ^ 2 - 16|
       = |kappaDerivSq K - kappaDerivSq Kc| := by
         -- `G` の定義と `κ'(K_c) = 4`
@@ -726,23 +722,23 @@ theorem abs_kappaDerivSq_sub_le {K : ℝ} (hK : K ∈ Dnbhd) :
     _ = |∫ t in a..b, 2 * kappaDeriv t * kappaSecond t| := by
         -- (R4) を `F = G` で
         rw [hFTC]
-    _ ≤ 88.2 * (b - a) := by
+    _ ≤ 87 * (b - a) := by
         -- 上の `∫_a^b G'` の挟み込みと絶対値の定義
         rw [abs_le]
         constructor
         · linarith [hsand_lo]
         · exact hsand_hi
-    _ = 88.2 * |K - Kc| := by
+    _ = 87 * |K - Kc| := by
         -- `b − a = |K − K_c|`
         rw [hba]
-    _ ≤ 88.2 * (|kappaK K| / 3.52) := by
-        -- 上の `3.52|K − K_c| ≤ |κ(K)|`
+    _ ≤ 87 * (|kappaK K| / 3.53) := by
+        -- 上の `3.53|K − K_c| ≤ |κ(K)|`
         refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
         rw [le_div_iff₀ (by norm_num)]
         linarith
-    _ ≤ 25.1 * |kappaK K| := by
+    _ ≤ 24.7 * |kappaK K| := by
         -- `ℚ` の四則と大小
-        have heq : (88.2 : ℝ) * (|kappaK K| / 3.52) = (88.2 / 3.52) * |kappaK K| := by ring
+        have heq : (87 : ℝ) * (|kappaK K| / 3.53) = (87 / 3.53) * |kappaK K| := by ring
         rw [heq]
         exact mul_le_mul_of_nonneg_right (by norm_num) (abs_nonneg _)
 

@@ -3523,7 +3523,7 @@ targets=(
   Ising2D.abs_sixteen_Gsecond_sub_le
   Ising2D.abs_fSecond_sub_le
   Ising2D.specific_heat_log_divergence
-  Ising2D.log_474_le
+  Ising2D.log_472_le
   Ising2D.abs_log_kappa_sub_log_dist_le
   Ising2D.specific_heat_log_divergence_dist
   Ising2D.Kc_eq_half_log_and_unique
