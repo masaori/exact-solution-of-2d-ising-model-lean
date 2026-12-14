@@ -8064,6 +8064,7 @@ W
     kind: "claim",
     title: { text: "Monotonicity of squaring on nonnegative real numbers" },
     labels: ["nonnegative_real_square_is_monotone"],
+    lean: ["Ising2D.nonnegative_real_square_is_monotone"],
     statement: [
       paragraph([
         "If ",
@@ -8095,6 +8096,7 @@ u^2&=u\cdot u &&(\because\ \text{definition of the square})\\
     kind: "claim",
     title: { text: "Multiplicativity, triangle inequality, and nondegeneracy of the absolute value on real and complex numbers" },
     labels: ["absolute_value_of_real_or_complex_basic_properties"],
+    lean: ["Ising2D.absolute_value_of_real_or_complex_basic_properties"],
     statement: [
       paragraph([
         "Let ",
@@ -8742,13 +8744,15 @@ R^2
 \end{aligned}`,
       ),
       paragraph([
-        "Step 4: conclusion. Since ",
+        "Step 4: conclusion. The inequalities ",
         math(String.raw`\|AB\|\ge 0`),
         " and ",
         math(String.raw`\|A\|\cdot\|B\|\ge 0`),
-        ", by ",
+        " follow from the nonnegativity in ",
+        ref("matrix_norm_triangle_inequality"),
+        " (1). Applying ",
         ref("nonnegative_real_order_from_squares"),
-        ",",
+        " to the inequality of squares in Step 3 gives",
       ]),
       displayMath(String.raw`\|AB\|\le\|A\|\cdot\|B\|
 \qquad(\because\ \blkref{nonnegative_real_order_from_squares}\text{ applied to the inequality of squares in Step 3})`),

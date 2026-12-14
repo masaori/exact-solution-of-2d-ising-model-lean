@@ -807,6 +807,25 @@ y^2>x\ \land\ x>0
     },
   },
   {
+    id: "calc_formulae_definition_column_matrix",
+    kind: "definition",
+    title: { text: "A matrix formed from columns" },
+    labels: ["def_column_matrix"],
+    lean: ["Ising2D.columnMatrix"],
+    statement: [
+      paragraph([
+        "For ",
+        math(String.raw`n,p \in \mathbb{Z}_{\geq 1}`),
+        " and ",
+        math(String.raw`b_1,\dots,b_p \in \mathbb{C}^n`),
+        ", define the matrix formed from columns ",
+        math(String.raw`\left[\,b_1\ \cdots\ b_p\,\right] \in \mathrm{Mat}(n,p,\mathbb{C})`),
+        " by its entries:",
+      ]),
+      displayMath(String.raw`\bigl(\left[\,b_1\ \cdots\ b_p\,\right]\bigr)_{jk}:=(b_k)_j\qquad(1\le j\le n,\ 1\le k\le p)`),
+    ],
+  },
+  {
     id: "calc_formulae_004_action_on_matrix_pair",
     kind: "theorem",
     origin: { path: "_old/typst/parts/000_計算公式/004_theorem_行列の組みへの作用.typ", ordinal: 5 },
@@ -821,15 +840,9 @@ y^2>x\ \land\ x>0
         math(String.raw`A \in \mathrm{Mat}(m,n,\mathbb{C})`),
         ", and ",
         math(String.raw`b_1,\dots,b_p \in \mathbb{C}^n`),
-        ", and write the matrix obtained by arranging these as columns as ",
-        math(String.raw`\left[\,b_1\ \cdots\ b_p\,\right] \in \mathrm{Mat}(n,p,\mathbb{C})`),
-        " (the matrix whose entry in column ",
-        math(String.raw`k`),
-        " and row ",
-        math(String.raw`j`),
-        " is ",
-        math(String.raw`(b_k)_j`),
-        "). Then",
+        ". Use the notation for the matrix formed from columns in ",
+        ref("def_column_matrix"),
+        ". Then",
       ]),
       displayMath(String.raw`A\left[\,b_1\ \cdots\ b_p\,\right]
 = \left[\,Ab_1\ \cdots\ Ab_p\,\right]`),
@@ -848,11 +861,11 @@ y^2>x\ \land\ x>0
 &=\sum_{j=1}^{n} A_{ij}\,\left(\left[\,b_1\ \cdots\ b_p\,\right]\right)_{jk}
   &&\bigl(\because\ \text{definition of the matrix product }\blkref{mat_mult}\bigr)\\
 &=\sum_{j=1}^{n} A_{ij}\,(b_k)_j
-  &&\bigl(\because\ \text{definition of the entries of the matrix arranged from columns}\bigr)\\
+  &&\bigl(\because\ \blkref{def_column_matrix}\text{, definition of its entries}\bigr)\\
 &=(Ab_k)_i
   &&\bigl(\because\ \text{applying the definition of the matrix product }\blkref{mat_mult}\ \text{to}\ Ab_k\ \text{}\bigr)\\
 &=\left(\left[\,Ab_1\ \cdots\ Ab_p\,\right]\right)_{ik}
-  &&\bigl(\because\ \text{definition of the entries of the matrix arranged from columns}\bigr)
+  &&\bigl(\because\ \blkref{def_column_matrix}\text{, definition of its entries}\bigr)
 \end{aligned}`),
       paragraph(["Hence all entries agree, and we obtain the claim."]),
     ],

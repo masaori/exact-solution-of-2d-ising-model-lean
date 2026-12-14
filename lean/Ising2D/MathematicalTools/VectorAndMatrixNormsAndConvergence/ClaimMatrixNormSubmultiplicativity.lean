@@ -14,11 +14,14 @@
 
 - 行列・ノルムの置き方は `ClaimMatrixNormTriangleInequality.lean` と同じ（`Matrix n n 𝕂`、`RCLike 𝕂`、Frobenius ノルム）。
 - 人手の帰納法は `m` 個の数の有限和についてのもので、Lean では有限集合についての帰納法（`Finset.induction_on`）で書く。
-- 人手が引く `matrix_norm_triangle_inequality` の Step 0・Step 4 は、`nonneg_real_le_iff_sq_le`・`real_finite_sum_cauchy_schwarz` である。
+- 平方の単調性・平方から順序への推論・有限列の Cauchy--Schwarz は、それぞれ本文の独立した具体補題を引く。
 
 必要十分版は置かない。主張はこのノルムの式についての評価で、取り払える構造は無い。
 -/
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimNonnegativeRealSquareIsMonotone
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimAbsoluteValueOfRealOrComplexBasicProperties
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
 
 namespace Ising2D
 
@@ -32,7 +35,8 @@ theorem norm_finite_sum_le {α : Type*} [DecidableEq α] (s : Finset α) (z : α
   | insert a s ha ih =>
       calc ‖∑ k ∈ insert a s, z k‖
           = ‖z a + ∑ k ∈ s, z k‖ := by rw [Finset.sum_insert ha]
-        _ ≤ ‖z a‖ + ‖∑ k ∈ s, z k‖ := norm_add_le _ _       -- `matrix_norm_triangle_inequality` の Step 1
+        _ ≤ ‖z a‖ + ‖∑ k ∈ s, z k‖ :=
+          (absolute_value_of_real_or_complex_basic_properties _ _).2.1
         _ ≤ ‖z a‖ + ∑ k ∈ s, ‖z k‖ := by linarith            -- 帰納法の仮定
         _ = ∑ k ∈ insert a s, ‖z k‖ := by rw [Finset.sum_insert ha]  -- 有限和の項の吸収
 
@@ -45,12 +49,15 @@ theorem matrix_mul_entry_norm_sq_le (A B : Matrix n n 𝕂) (i j : n) :
     calc ‖(A * B) i j‖
         = ‖∑ k, A i k * B k j‖ := by rw [Matrix.mul_apply]   -- 行列の積の定義
       _ ≤ ∑ k, ‖A i k * B k j‖ := norm_finite_sum_le _ _       -- Step 1
-      _ = ∑ k, ‖A i k‖ * ‖B k j‖ := by simp only [norm_mul]   -- 絶対値の乗法性
+      _ = ∑ k, ‖A i k‖ * ‖B k j‖ := by
+          apply Finset.sum_congr rfl
+          intro k _
+          exact (absolute_value_of_real_or_complex_basic_properties _ _).1
   calc ‖(A * B) i j‖ ^ 2
       ≤ (∑ k, ‖A i k‖ * ‖B k j‖) ^ 2 :=
-        (nonneg_real_le_iff_sq_le (norm_nonneg _)
-          (Finset.sum_nonneg fun k _ => mul_nonneg (norm_nonneg _) (norm_nonneg _))).1 hle
-                                                           -- 直前の評価と `matrix_norm_triangle_inequality` の Step 0
+        nonnegative_real_square_is_monotone (norm_nonneg _)
+          (Finset.sum_nonneg fun k _ => mul_nonneg (norm_nonneg _) (norm_nonneg _)) hle
+                                                           -- 直前の評価と非負実数の平方の単調性
     _ ≤ (∑ k, ‖A i k‖ ^ 2) * (∑ k, ‖B k j‖ ^ 2) :=
         real_finite_sum_cauchy_schwarz _ _ _               -- `matrix_norm_triangle_inequality` の Step 4
     _ = (∑ k, ‖A i k‖ ^ 2) * (∑ l, ‖B l j‖ ^ 2) := rfl      -- 第 2 因子の和の添字の付け替え
@@ -74,8 +81,8 @@ theorem matrix_norm_submultiplicativity (A B : Matrix n n 𝕂) : ‖A * B‖ �
           rw [matrix_norm_sq_eq_sum_sq A, matrix_norm_sq_eq_sum_sq B, Finset.sum_comm (f := fun j l => ‖B l j‖ ^ 2)]
       _ = (‖A‖ * ‖B‖) ^ 2 := (mul_pow _ _ _).symm           -- 非負実数の積の平方
   -- Step 4
-  exact (nonneg_real_le_iff_sq_le (matrix_norm_nonneg_and_eq_zero_iff _).1
-    (mul_nonneg (matrix_norm_nonneg_and_eq_zero_iff _).1 (matrix_norm_nonneg_and_eq_zero_iff _).1)).2 hsq
+  exact nonnegative_real_order_from_squares (matrix_norm_nonneg_and_eq_zero_iff _).1
+    (mul_nonneg (matrix_norm_nonneg_and_eq_zero_iff _).1 (matrix_norm_nonneg_and_eq_zero_iff _).1) hsq
 
 end Frobenius
 

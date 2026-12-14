@@ -22,9 +22,10 @@
 - ノルムは `def_matrix_norm` の行列のノルムで、Lean の Frobenius ノルム（局所インスタンス）。人手の収束 `A_N → A` は
   `‖A_N − A‖ → 0` と書く。
 - 人手 Step 2 の `z = (x, y)` は、`RCLike` の実部 `re z`・虚部 `im z` で受ける（`K = ℝ` では虚部が `0`）。
-  `|z|² = x² + y²`（`abs_basic_properties` (2)）は、`K` を `RCLike 𝕂` で受けるので `ℂ` の具体版 `abs_basic_properties` を
-  当てられず、`RCLike.norm_sq_eq_def` で受ける。実数の絶対値の定義は具体版 `real_abs_of_nonneg_and_of_neg`、
-  `matrix_norm_triangle_inequality` の Step 0 は具体版 `nonneg_real_le_iff_sq_le` で引く。`ℝ` の完備性は
+  `|z|² = x² + y²` は `real_or_complex_norm_sq_components` から、成分ごとの減法は
+  `matrix_completeness_sub_components` から得る。実数の絶対値の定義は具体版 `real_abs_of_nonneg_and_of_neg`、
+  平方からの順序は `nonnegative_real_order_from_squares`、平方の単調性は
+  `nonnegative_real_square_is_monotone` で引く。`ℝ` の完備性は
   `cauchySeq_tendsto_of_complete`（`ℝ` について）で引く。
 - 人手 (2) の「`Σ_m B_m` は収束する」は部分和 `S_N := Σ_{m=0}^{N} B_m` の収束である。Lean の和 `∑'` は和の順序に依らない収束
   （無条件収束）なので、`Σ‖B_m‖` の収束の下で部分和の収束と無条件収束が同じであること（`hasSum_iff_tendsto_nat_of_summable_norm`）で
@@ -33,6 +34,10 @@
 必要十分版は置かない。主張はこのノルムの式についての評価と実数の完備性で、取り払える構造は無い。
 -/
 import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimMatrixNormTriangleInequality
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimNonnegativeRealSquareIsMonotone
+import Ising2D.MathematicalTools.VectorAndMatrixNormsAndConvergence.ClaimAbsoluteValueOfRealOrComplexBasicProperties
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionRealAbsoluteValue
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.Real
@@ -42,6 +47,44 @@ namespace Ising2D
 open Filter Topology
 
 variable {𝕂 : Type*} [RCLike 𝕂] {n : Type*} [Fintype n]
+
+/-- `abs_basic_properties` (1) の `RCLike` の実数型・複素数型での表示。 -/
+theorem real_or_complex_norm_sq_components (z : 𝕂) :
+    ‖z‖ ^ 2 = RCLike.re z ^ 2 + RCLike.im z ^ 2 := by
+  rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hI | hI
+  · rw [RCLike.im_eq_zero hI]
+    rw [← RCLike.re_add_im z, RCLike.im_eq_zero hI, hI]
+    simp [sq_abs]
+  · have hnorm := RCLike.norm_to_complex z
+    have hsq := abs_basic_properties_sq (RCLike.re z) (RCLike.im z)
+    have hrepr : (⟨RCLike.re z, RCLike.im z⟩ : ℂ) =
+        (RCLike.re z : ℂ) + (RCLike.im z : ℂ) * Complex.I := by
+      apply Complex.ext <;> simp
+    rw [hrepr, hnorm] at hsq
+    exact hsq
+
+/-- `K = ℂ` の減法が実部・虚部ごとの差であること。加法の逆元を
+`complex_numbers_form_a_field` の具体版から得る。 -/
+theorem matrix_completeness_sub_components (z w : 𝕂) :
+    RCLike.re (z - w) = RCLike.re z - RCLike.re w ∧
+      RCLike.im (z - w) = RCLike.im z - RCLike.im w := by
+  rcases RCLike.I_eq_zero_or_im_I_eq_one (K := 𝕂) with hI | hI
+  · constructor
+    · exact map_sub RCLike.re z w
+    · simp [RCLike.im_eq_zero hI]
+  · let e : 𝕂 ≃+* ℂ := RCLike.complexRingEquiv hI
+    have hneg : e (-w) = -(e w) := by
+      apply add_left_cancel (a := e w)
+      calc e w + e (-w) = e (w + -w) := (map_add e w (-w)).symm
+        _ = 0 := by rw [add_neg_cancel, map_zero]
+        _ = e w + -(e w) := (complex_numbers_form_a_field_add_neg (e w)).symm
+    have hsub : e (z - w) = e z - e w := by
+      rw [sub_eq_add_neg, map_add, hneg, sub_eq_add_neg]
+    constructor
+    · have := congrArg Complex.re hsub
+      simpa [e] using this
+    · have := congrArg Complex.im hsub
+      simpa [e] using this
 
 /-- 人手 Step 2 の末尾: 非負の実数列 `u_N` について `u_N² → 0` ならば `u_N → 0`。`ε > 0` に対し `u_N² < ε²` なる `N` 以降で
 `matrix_norm_triangle_inequality` の Step 0 より `u_N < ε`。 -/
@@ -56,7 +99,7 @@ theorem matrix_completeness_tendsto_zero_of_sq (u : ℕ → ℝ) (hu : ∀ N, 0 
     rwa [Real.dist_eq, sub_zero, abs_of_nonneg (sq_nonneg _)] at this
   have hlt : u N < ε := by
     by_contra hge
-    exact absurd ((nonneg_real_le_iff_sq_le hε.le (hu N)).1 (not_lt.1 hge)) (not_le.2 hsq)
+    exact absurd (nonnegative_real_square_is_monotone hε.le (hu N) (not_lt.1 hge)) (not_le.2 hsq)
                                                             -- `matrix_norm_triangle_inequality` の Step 0
   rwa [Real.dist_eq, sub_zero, abs_of_nonneg (hu N)]
 
@@ -70,8 +113,8 @@ theorem matrix_completeness_abs_re_le_norm (z : 𝕂) : |RCLike.re z| ≤ ‖z�
           · rw [(real_abs_of_nonneg_and_of_neg _).1 hx]         -- 実数の絶対値の定義（`x ≥ 0`）
           · rw [(real_abs_of_nonneg_and_of_neg _).2.1 hx, neg_sq] -- 実数の絶対値の定義（`x < 0`）
       _ ≤ RCLike.re z ^ 2 + RCLike.im z ^ 2 := le_add_of_nonneg_right (sq_nonneg _)   -- `y² ≥ 0`
-      _ = ‖z‖ ^ 2 := by rw [RCLike.norm_sq_eq_def, sq, sq]      -- 複素数の絶対値の平方（`abs_basic_properties` (2)）
-  exact (nonneg_real_le_iff_sq_le (abs_nonneg _) (norm_nonneg _)).2 hsq
+      _ = ‖z‖ ^ 2 := (real_or_complex_norm_sq_components z).symm
+  exact nonnegative_real_order_from_squares (abs_nonneg _) (norm_nonneg _) hsq
                                                             -- `matrix_norm_triangle_inequality` の Step 0
 
 /-- 人手 Step 2 の評価の第 2 成分版: `z = (x, y) ∈ K` について `|y| ≤ |z|`。 -/
@@ -83,8 +126,8 @@ theorem matrix_completeness_abs_im_le_norm (z : 𝕂) : |RCLike.im z| ≤ ‖z�
           · rw [(real_abs_of_nonneg_and_of_neg _).1 hy]         -- 実数の絶対値の定義（`y ≥ 0`）
           · rw [(real_abs_of_nonneg_and_of_neg _).2.1 hy, neg_sq] -- 実数の絶対値の定義（`y < 0`）
       _ ≤ RCLike.re z ^ 2 + RCLike.im z ^ 2 := le_add_of_nonneg_left (sq_nonneg _)    -- `x² ≥ 0`
-      _ = ‖z‖ ^ 2 := by rw [RCLike.norm_sq_eq_def, sq, sq]      -- 複素数の絶対値の平方（`abs_basic_properties` (2)）
-  exact (nonneg_real_le_iff_sq_le (abs_nonneg _) (norm_nonneg _)).2 hsq
+      _ = ‖z‖ ^ 2 := (real_or_complex_norm_sq_components z).symm
+  exact nonnegative_real_order_from_squares (abs_nonneg _) (norm_nonneg _) hsq
                                                             -- `matrix_norm_triangle_inequality` の Step 0
 
 /-- 人手 Step 2: `K` の Cauchy 列は収束する。実部 `x_N` と虚部 `y_N` は `|x_N − x_M| ≤ |z_N − z_M|`、
@@ -100,7 +143,7 @@ theorem matrix_completeness_scalar (z : ℕ → 𝕂)
     obtain ⟨N₀, hN₀⟩ := h ε hε
     refine ⟨N₀, fun N hN M hM => ?_⟩
     calc dist (RCLike.re (z N)) (RCLike.re (z M))
-        = |RCLike.re (z N - z M)| := by rw [Real.dist_eq, map_sub]   -- `K` の減法は成分ごと
+        = |RCLike.re (z N - z M)| := by rw [Real.dist_eq, (matrix_completeness_sub_components _ _).1]
       _ ≤ ‖z N - z M‖ := matrix_completeness_abs_re_le_norm _  -- 直前の第 1 成分の評価
       _ < ε := hN₀ N hN M hM
   have him : CauchySeq fun N => RCLike.im (z N) := by
@@ -109,7 +152,7 @@ theorem matrix_completeness_scalar (z : ℕ → 𝕂)
     obtain ⟨N₀, hN₀⟩ := h ε hε
     refine ⟨N₀, fun N hN M hM => ?_⟩
     calc dist (RCLike.im (z N)) (RCLike.im (z M))
-        = |RCLike.im (z N - z M)| := by rw [Real.dist_eq, map_sub]   -- `K` の減法は成分ごと
+        = |RCLike.im (z N - z M)| := by rw [Real.dist_eq, (matrix_completeness_sub_components _ _).2]
       _ ≤ ‖z N - z M‖ := matrix_completeness_abs_im_le_norm _  -- 同じ評価の第 2 成分版
       _ < ε := hN₀ N hN M hM
   -- `ℝ` の完備性
@@ -122,10 +165,11 @@ theorem matrix_completeness_scalar (z : ℕ → 𝕂)
     refine matrix_completeness_tendsto_zero_of_sq _ (fun N => norm_nonneg _) ?_
     have hsq : ∀ N, ‖z N - w‖ ^ 2 = (RCLike.re (z N) - x) ^ 2 + (RCLike.im (z N) - y) ^ 2 := fun N =>
       calc ‖z N - w‖ ^ 2
-          = RCLike.re (z N - w) ^ 2 + RCLike.im (z N - w) ^ 2 := by
-            rw [RCLike.norm_sq_eq_def, sq, sq]               -- 複素数の絶対値の平方（`abs_basic_properties` (2)）
+          = RCLike.re (z N - w) ^ 2 + RCLike.im (z N - w) ^ 2 :=
+            real_or_complex_norm_sq_components _
         _ = (RCLike.re (z N) - RCLike.re w) ^ 2 + (RCLike.im (z N) - RCLike.im w) ^ 2 := by
-            rw [map_sub, map_sub]                            -- `K` の減法は成分ごと
+            rw [(matrix_completeness_sub_components _ _).1,
+              (matrix_completeness_sub_components _ _).2]
         _ = (RCLike.re (z N) - x) ^ 2 + (RCLike.im (z N) - y) ^ 2 := by rw [hwx, hwy]   -- `w = (x, y)`
     simp only [hsq]
     have h0 : Tendsto (fun N => (RCLike.re (z N) - x) ^ 2 + (RCLike.im (z N) - y) ^ 2) atTop
@@ -153,7 +197,7 @@ theorem matrix_completeness_entry_le (A : Matrix n n 𝕂) (i j : n) : ‖A i j�
             (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ i)
                                                             -- 非負項の有限和は各項以上
       _ = ‖A‖ ^ 2 := (matrix_norm_sq_eq_sum_sq A).symm       -- 行列ノルムの定義
-  exact (nonneg_real_le_iff_sq_le (norm_nonneg _) (norm_nonneg _)).2 hsq
+  exact nonnegative_real_order_from_squares (norm_nonneg _) (norm_nonneg _) hsq
                                                             -- `matrix_norm_triangle_inequality` の Step 0
 
 /-- 人手 Step 3（`matrix_completeness` (1)）: `Mat(n, K)` の Cauchy 列は収束する。 -/

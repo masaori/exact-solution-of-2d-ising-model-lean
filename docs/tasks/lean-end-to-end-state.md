@@ -436,6 +436,8 @@
 
 2026-12-14: 複素数の −1 の読み、負セクターの反復交換子と係数変換の帰納法、転送行列の共役作用を本文の証明経路へ合わせ、一対一の台帳から 11 行を削除した。係数変換に残る 1 行は、上流の反復交換子のスカラー倍補題の内部依存に関わる。
 
+2026-12-14: 行列ノルムの完備性と劣乗法性、対角行列が列に作用する式を本文の具体補題と定義に合わせた。一対一の台帳から 12 行を削除した。
+
 2026-12-14: 負セクターの反交換関係と射影の可換性、整数 Fourier 成分への転送作用を本文の有限和・行列計算に合わせ、一対一の台帳から 11 行を削除した。反交換関係の本文には、実際に使う整数包含の和と差の根拠を明示した。
 
 2026-12-14: 負セクター射影の非零固定列、非臨界点の選択則、射影による冪のトレース分解、射影の和を本文の証明経路へ合わせ、一対一の台帳から 10 行を削除した。ε 固有値の残りは、像の次元から生成元を取る上流の補題の内部依存に関わる。
@@ -1322,7 +1324,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 |---|---|---|---|---|
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 未着手 | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
 | 一対一 | 本文の 12/13 の変更に具体版を合わせる: 複素数の exp の四つの主張 | 未着手 | なし | `exp_of_i_pi_is_minus_one`・`exp_of_i_two_pi_integer_is_one`・`complex_exp_of_natural_number_multiple_is_power`・`finite_geometric_sum_in_cc` の具体版を、本文と同じく Euler の公式と指数法則から導く形で置く。主に `MathematicalTools/MatrixExponentialAndCommutators` と `RealSquareRootExponentialAndHyperbolicFunctions`。これらを引く章の具体版の付け替えは、その章の行で行う |
-| 一対一 | 数学的道具立ての章の一対一（計算公式・線型空間の一般論・行列の指数関数など。約 160 行） | 進行中（指数級数、クロネッカー積の張る族、複素指数とスカラー極限、行列ノルムと指数の具体版を本文へ接続） | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` の残りのフォルダ |
+| 一対一 | 数学的道具立ての章の一対一（計算公式・線型空間の一般論・行列の指数関数など。約 160 行） | 進行中（指数級数、クロネッカー積の張る族、複素指数とスカラー極限、行列ノルムと列行列の具体版を本文へ接続） | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` の残りのフォルダ |
 | 一対一 | 固有値問題の (+) セクターの章の一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル。約 300 行） | 進行中（共役・逆元・最大固有値の証明を接続） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue`。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
 | 一対一 | 熱力学極限と臨界点の章の一対一（約 160 行） | 未着手 | 使う三角関数の性質の具体版（行全体の完了は待たない） | `ThermodynamicLimit/`・`CriticalPoint/`。12/13 に書き直した臨界点の章の段（`specific_heat_log_divergence` の Step 4・7 など）と、三つの注記が明示した実数解析の事実の具体版をここで合わせる |
 | 一対一 | 分配関数の転送行列記号の一対一 | 進行中（全スピン反転行列の二乗と V₂ の表示を接続） | なし | V₂ の表示と、クロネッカー積の積の引用を本文へ合わせる |

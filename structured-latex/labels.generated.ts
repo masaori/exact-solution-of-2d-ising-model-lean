@@ -212,6 +212,7 @@ export const ALL_LABELS = [
   "def_check_index_set",
   "def_check_number_operator",
   "def_closed_subset_containing_Z_Y",
+  "def_column_matrix",
   "def_complex_absolute_value",
   "def_complex_conjugate",
   "def_complex_difference",

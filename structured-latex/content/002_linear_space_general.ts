@@ -7887,6 +7887,7 @@ W
     kind: "claim",
     title: { text: "非負実数の平方の単調性" },
     labels: ["nonnegative_real_square_is_monotone"],
+    lean: ["Ising2D.nonnegative_real_square_is_monotone"],
     statement: [
       paragraph([
         math(String.raw`u,v\in\mathbb{R}_{\ge 0}`),
@@ -7917,6 +7918,7 @@ u^2&=u\cdot u &&(\because\ \text{平方の定義})\\
     kind: "claim",
     title: { text: "実数・複素数の絶対値の乗法性・三角不等式・非退化性" },
     labels: ["absolute_value_of_real_or_complex_basic_properties"],
+    lean: ["Ising2D.absolute_value_of_real_or_complex_basic_properties"],
     statement: [
       paragraph([
         math(String.raw`K := \mathbb{R}`),
@@ -8558,7 +8560,9 @@ R^2
         math(String.raw`\|AB\|\ge 0`),
         " かつ ",
         math(String.raw`\|A\|\cdot\|B\|\ge 0`),
-        " であるから、",
+        " である（",
+        ref("matrix_norm_triangle_inequality"),
+        " (1) の非負性）。したがって、",
         ref("nonnegative_real_order_from_squares"),
         " より",
       ]),

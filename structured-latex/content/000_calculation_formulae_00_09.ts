@@ -796,6 +796,24 @@ y^2>x\ \land\ x>0
     },
   },
   {
+    id: "calc_formulae_definition_column_matrix",
+    kind: "definition",
+    title: { text: "列に並べた行列" },
+    labels: ["def_column_matrix"],
+    lean: ["Ising2D.columnMatrix"],
+    statement: [
+      paragraph([
+        math(String.raw`n,p \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`b_1,\dots,b_p \in \mathbb{C}^n`),
+        " について、列に並べた行列 ",
+        math(String.raw`\left[\,b_1\ \cdots\ b_p\,\right] \in \mathrm{Mat}(n,p,\mathbb{C})`),
+        " を、各成分が次の式を満たす行列として定める。",
+      ]),
+      displayMath(String.raw`\bigl(\left[\,b_1\ \cdots\ b_p\,\right]\bigr)_{jk}:=(b_k)_j\qquad(1\le j\le n,\ 1\le k\le p)`),
+    ],
+  },
+  {
     id: "calc_formulae_004_action_on_matrix_pair",
     kind: "theorem",
     origin: { path: "_old/typst/parts/000_計算公式/004_theorem_行列の組みへの作用.typ", ordinal: 5 },
@@ -809,15 +827,9 @@ y^2>x\ \land\ x>0
         math(String.raw`A \in \mathrm{Mat}(m,n,\mathbb{C})`),
         "、",
         math(String.raw`b_1,\dots,b_p \in \mathbb{C}^n`),
-        " とし、これらを列に並べた行列を ",
-        math(String.raw`\left[\,b_1\ \cdots\ b_p\,\right] \in \mathrm{Mat}(n,p,\mathbb{C})`),
-        " と書く（第 ",
-        math(String.raw`k`),
-        " 列の第 ",
-        math(String.raw`j`),
-        " 成分が ",
-        math(String.raw`(b_k)_j`),
-        " である行列）。このとき",
+        " とし、列に並べた行列は ",
+        ref("def_column_matrix"),
+        " の記法を使う。このとき",
       ]),
       displayMath(String.raw`A\left[\,b_1\ \cdots\ b_p\,\right]
 = \left[\,Ab_1\ \cdots\ Ab_p\,\right]`),
@@ -836,11 +848,11 @@ y^2>x\ \land\ x>0
 &=\sum_{j=1}^{n} A_{ij}\,\left(\left[\,b_1\ \cdots\ b_p\,\right]\right)_{jk}
   &&\bigl(\because\ \text{行列の積の定義 }\blkref{mat_mult}\bigr)\\
 &=\sum_{j=1}^{n} A_{ij}\,(b_k)_j
-  &&\bigl(\because\ \text{列に並べた行列の成分の定め方}\bigr)\\
+  &&\bigl(\because\ \blkref{def_column_matrix}\text{ の成分の定め方}\bigr)\\
 &=(Ab_k)_i
   &&\bigl(\because\ \text{行列の積の定義 }\blkref{mat_mult}\ \text{を}\ Ab_k\ \text{へ適用}\bigr)\\
 &=\left(\left[\,Ab_1\ \cdots\ Ab_p\,\right]\right)_{ik}
-  &&\bigl(\because\ \text{列に並べた行列の成分の定め方}\bigr)
+  &&\bigl(\because\ \blkref{def_column_matrix}\text{ の成分の定め方}\bigr)
 \end{aligned}`),
       paragraph(["よって全ての成分が一致し、主張を得る。"]),
     ],
