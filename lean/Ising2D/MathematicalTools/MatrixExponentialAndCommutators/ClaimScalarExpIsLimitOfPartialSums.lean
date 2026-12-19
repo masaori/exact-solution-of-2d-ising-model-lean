@@ -137,12 +137,12 @@ theorem real_exp_partial_sum_tendsto (x : ℝ) :
         _ = Matrix.of fun _ _ => x ^ (m + 1) := by rw [h11]                    -- 上の鎖
   -- 部分和 `S_N([x]) := Σ_{m=0}^{N} (1/m!) [x]^m`（`matrix_exp_series_converges`）
   set S : ℕ → Matrix (Fin 1) (Fin 1) ℝ :=
-    fun N => ∑ m ∈ Finset.range (N + 1), ((m.factorial : ℝ))⁻¹ • X ^ m with hSdef
+    matrixExpPartialSumReal X with hSdef
   -- Step 2: 部分和の成分
   have hS : ∀ N : ℕ, S N 0 0 = ∑ m ∈ Finset.range (N + 1), x ^ m / (m.factorial : ℝ) := fun N =>
     calc S N 0 0
         = ∑ m ∈ Finset.range (N + 1), ((m.factorial : ℝ))⁻¹ * (X ^ m) 0 0 := by
-          simp only [hSdef, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]  -- 行列の和とスカラー倍は成分ごと
+          simp only [hSdef, matrixExpPartialSumReal, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]  -- 行列の和とスカラー倍は成分ごと
       _ = ∑ m ∈ Finset.range (N + 1),
             ((m.factorial : ℝ))⁻¹ * (Matrix.of fun _ _ => x ^ m : Matrix (Fin 1) (Fin 1) ℝ) 0 0 := by
           simp only [hpow]                                                     -- Step 1 を各項へ適用

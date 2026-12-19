@@ -61,6 +61,16 @@ theorem matrix_exp_eq_tsum (A : Matrix n n 𝕂) :
 noncomputable def matrixExpPartialSum (A : Matrix n n 𝕂) (N : ℕ) : Matrix n n 𝕂 :=
   ∑ m ∈ Finset.range (N + 1), ((Nat.factorial m : 𝕂))⁻¹ • A ^ m
 
+/-- **人手 `def_matrix_exp_partial_sum`**（`K = ℂ`）: 非空の有限添字集合で表した複素正方行列の部分和。 -/
+noncomputable def matrixExpPartialSumComplex {d : Type*} [Fintype d] [DecidableEq d]
+    [Nonempty d] (A : Matrix d d ℂ) (N : ℕ) : Matrix d d ℂ :=
+  ∑ m ∈ Finset.range (N + 1), ((Nat.factorial m : ℂ))⁻¹ • A ^ m
+
+/-- **人手 `def_matrix_exp_partial_sum`**（`K = ℝ`）: 非空の有限添字集合で表した実正方行列の部分和。 -/
+noncomputable def matrixExpPartialSumReal {d : Type*} [Fintype d] [DecidableEq d]
+    [Nonempty d] (A : Matrix d d ℝ) (N : ℕ) : Matrix d d ℝ :=
+  ∑ m ∈ Finset.range (N + 1), ((Nat.factorial m : ℝ))⁻¹ • A ^ m
+
 section Frobenius
 
 attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNormedSpace

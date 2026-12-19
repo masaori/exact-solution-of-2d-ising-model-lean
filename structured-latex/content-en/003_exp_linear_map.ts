@@ -238,6 +238,7 @@ export default defineBlocks([
     kind: "definition",
     title: { text: "Partial sums of the exp series of a matrix" },
     labels: ["def_matrix_exp_partial_sum"],
+    lean: ["Ising2D.matrixExpPartialSumComplex", "Ising2D.matrixExpPartialSumReal"],
     statement: [
       paragraph(["The matrix product is that of ", ref("mat_mult"), ", and the inclusion used when real coefficients are treated as complex numbers is that of ", ref("inclusion_rr_to_cc"), "."]),
       paragraph([

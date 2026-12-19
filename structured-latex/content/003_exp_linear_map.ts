@@ -236,6 +236,7 @@ export default defineBlocks([
     kind: "definition",
     title: { text: "行列の exp 級数の部分和" },
     labels: ["def_matrix_exp_partial_sum"],
+    lean: ["Ising2D.matrixExpPartialSumComplex", "Ising2D.matrixExpPartialSumReal"],
     statement: [
       paragraph(["行列積は ", ref("mat_mult"), "、実数係数を複素数として使うときの包含は ", ref("inclusion_rr_to_cc"), " による。"]),
       paragraph([

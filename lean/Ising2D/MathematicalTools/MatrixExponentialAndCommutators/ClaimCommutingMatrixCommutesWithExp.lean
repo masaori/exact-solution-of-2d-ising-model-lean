@@ -8,7 +8,7 @@
 
 | 人手 | Lean |
 | --- | --- |
-| 準備の `S_N := ∑_{p=0}^{N}(1/p!)_ℂB^p`、`S_0 = c_0B^0`、`S_{N+1} = S_N + c_{N+1}B^{N+1}` | `matrixExpPartialSum`（`Finset.sum_range_one`・`Finset.sum_range_succ`） |
+| 準備の `S_N := ∑_{p=0}^{N}(1/p!)_ℂB^p`、`S_0 = c_0B^0`、`S_{N+1} = S_N + c_{N+1}B^{N+1}` | `matrixExpPartialSumComplex`（`Finset.sum_range_one`・`Finset.sum_range_succ`） |
 | 準備の `S_N → E := exp(B)`（`def_exp` (1) と `matrix_exp_series_converges` (1)） | `matrix_exp_series_converges` の (1) |
 | Step 1 `AB^p = B^pA`（`p = 0` の 4 行、`p + 1` の 7 行） | `commuting_matrix_commutes_with_pow` |
 | Step 2 `AS_N = S_NA`（`N = 0` の 5 行、`N + 1` の 8 行） | `commuting_matrix_commutes_with_exp_partial_sum` |
@@ -68,38 +68,38 @@ theorem commuting_matrix_commutes_with_pow {A B : TensorPow M} (h : A * B = B * 
 
 /-- 人手 `commuting_matrix_commutes_with_exp` の Step 2: `AB = BA` ならすべての `N` で `AS_N = S_NA`。 -/
 theorem commuting_matrix_commutes_with_exp_partial_sum {A B : TensorPow M} (h : A * B = B * A) :
-    ∀ N : ℕ, A * matrixExpPartialSum B N = matrixExpPartialSum B N * A
+    ∀ N : ℕ, A * matrixExpPartialSumComplex B N = matrixExpPartialSumComplex B N * A
   | 0 => by
-    have hS0 : matrixExpPartialSum B 0 = ((Nat.factorial 0 : ℂ))⁻¹ • B ^ 0 := by
-      rw [matrixExpPartialSum, Finset.sum_range_one]                -- 準備の `S_0 = c_0B^0`
-    calc A * matrixExpPartialSum B 0
+    have hS0 : matrixExpPartialSumComplex B 0 = ((Nat.factorial 0 : ℂ))⁻¹ • B ^ 0 := by
+      rw [matrixExpPartialSumComplex, Finset.sum_range_one]                -- 準備の `S_0 = c_0B^0`
+    calc A * matrixExpPartialSumComplex B 0
         = A * (((Nat.factorial 0 : ℂ))⁻¹ • B ^ 0) := by rw [hS0]
       _ = ((Nat.factorial 0 : ℂ))⁻¹ • (A * B ^ 0) := mul_smul_matrix_tensorPow _ _ _
                                                                       -- `scalar_multiple_factors_out_of_right_factor`
       _ = ((Nat.factorial 0 : ℂ))⁻¹ • (B ^ 0 * A) := by rw [commuting_matrix_commutes_with_pow h 0]  -- Step 1 の `p = 0`
       _ = (((Nat.factorial 0 : ℂ))⁻¹ • B ^ 0) * A := (smul_mul_matrix_tensorPow _ _ _).symm
                                                                       -- `scalar_multiple_factors_out_of_left_factor`
-      _ = matrixExpPartialSum B 0 * A := by rw [hS0]
+      _ = matrixExpPartialSumComplex B 0 * A := by rw [hS0]
   | N + 1 => by
-    have hS : matrixExpPartialSum B (N + 1)
-        = matrixExpPartialSum B N + ((Nat.factorial (N + 1) : ℂ))⁻¹ • B ^ (N + 1) := by
-      rw [matrixExpPartialSum, Finset.sum_range_succ]; rfl         -- 準備の `S_{N+1} = S_N + c_{N+1}B^{N+1}`
+    have hS : matrixExpPartialSumComplex B (N + 1)
+        = matrixExpPartialSumComplex B N + ((Nat.factorial (N + 1) : ℂ))⁻¹ • B ^ (N + 1) := by
+      rw [matrixExpPartialSumComplex, Finset.sum_range_succ]; rfl         -- 準備の `S_{N+1} = S_N + c_{N+1}B^{N+1}`
     set c : ℂ := ((Nat.factorial (N + 1) : ℂ))⁻¹
-    calc A * matrixExpPartialSum B (N + 1)
-        = A * (matrixExpPartialSum B N + c • B ^ (N + 1)) := by rw [hS]
-      _ = A * matrixExpPartialSum B N + A * (c • B ^ (N + 1)) := mul_add_matrix_tensorPow _ _ _
+    calc A * matrixExpPartialSumComplex B (N + 1)
+        = A * (matrixExpPartialSumComplex B N + c • B ^ (N + 1)) := by rw [hS]
+      _ = A * matrixExpPartialSumComplex B N + A * (c • B ^ (N + 1)) := mul_add_matrix_tensorPow _ _ _
                                                                       -- `mat_mult_distributes_over_sum_in_right_factor`
-      _ = matrixExpPartialSum B N * A + A * (c • B ^ (N + 1)) := by
+      _ = matrixExpPartialSumComplex B N * A + A * (c • B ^ (N + 1)) := by
           rw [commuting_matrix_commutes_with_exp_partial_sum h N]   -- 帰納法の仮定
-      _ = matrixExpPartialSum B N * A + c • (A * B ^ (N + 1)) := by
+      _ = matrixExpPartialSumComplex B N * A + c • (A * B ^ (N + 1)) := by
           rw [mul_smul_matrix_tensorPow]                            -- `scalar_multiple_factors_out_of_right_factor`
-      _ = matrixExpPartialSum B N * A + c • (B ^ (N + 1) * A) := by
+      _ = matrixExpPartialSumComplex B N * A + c • (B ^ (N + 1) * A) := by
           rw [commuting_matrix_commutes_with_pow h (N + 1)]         -- Step 1 の `p = N + 1`
-      _ = matrixExpPartialSum B N * A + (c • B ^ (N + 1)) * A := by
+      _ = matrixExpPartialSumComplex B N * A + (c • B ^ (N + 1)) * A := by
           rw [smul_mul_matrix_tensorPow]                            -- `scalar_multiple_factors_out_of_left_factor`
-      _ = (matrixExpPartialSum B N + c • B ^ (N + 1)) * A := (add_mul_matrix_tensorPow _ _ _).symm
+      _ = (matrixExpPartialSumComplex B N + c • B ^ (N + 1)) * A := (add_mul_matrix_tensorPow _ _ _).symm
                                                                       -- `mat_mult_distributes_over_sum_in_left_factor`
-      _ = matrixExpPartialSum B (N + 1) * A := by rw [hS]
+      _ = matrixExpPartialSumComplex B (N + 1) * A := by rw [hS]
 
 section Frobenius
 
@@ -109,38 +109,40 @@ attribute [local instance] Matrix.frobeniusNormedAddCommGroup Matrix.frobeniusNo
 theorem commuting_matrix_commutes_with_exp {A B : TensorPow M} (h : Commute A B) :
     Commute A (matExp B) := by
   -- 準備: `S_N → E`（`def_exp` (1) と `matrix_exp_series_converges` (1)）
-  have hSE : Tendsto (matrixExpPartialSum B) atTop (𝓝 (matExp B)) := (matrix_exp_series_converges B).1
-  have hSE0 : Tendsto (fun N => ‖matrixExpPartialSum B N - matExp B‖) atTop (𝓝 0) :=
+  have hSE : Tendsto (matrixExpPartialSumComplex B) atTop (𝓝 (matExp B)) := by
+    change Tendsto (matrixExpPartialSum B) atTop (𝓝 (NormedSpace.exp B))
+    exact (matrix_exp_series_converges B).1
+  have hSE0 : Tendsto (fun N => ‖matrixExpPartialSumComplex B N - matExp B‖) atTop (𝓝 0) :=
     tendsto_iff_norm_sub_tendsto_zero.mp hSE                      -- `def_matrix_norm` の収束
   -- Step 3: `AS_N → AE`
-  have hL : Tendsto (fun N => A * matrixExpPartialSum B N) atTop (𝓝 (A * matExp B)) := by
+  have hL : Tendsto (fun N => A * matrixExpPartialSumComplex B N) atTop (𝓝 (A * matExp B)) := by
     refine tendsto_iff_norm_sub_tendsto_zero.mpr ?_
     have hdiff (N : ℕ) :
-        A * matrixExpPartialSum B N - A * matExp B = A * (matrixExpPartialSum B N - matExp B) := by
-      calc A * matrixExpPartialSum B N - A * matExp B
-          = A * matrixExpPartialSum B N + (-(A * matExp B)) :=
+        A * matrixExpPartialSumComplex B N - A * matExp B = A * (matrixExpPartialSumComplex B N - matExp B) := by
+      calc A * matrixExpPartialSumComplex B N - A * matExp B
+          = A * matrixExpPartialSumComplex B N + (-(A * matExp B)) :=
             sub_eq_add_neg_tensorPow _ _
-        _ = A * matrixExpPartialSum B N + A * (-matExp B) := by
+        _ = A * matrixExpPartialSumComplex B N + A * (-matExp B) := by
             rw [mul_neg_matrix_tensorPow]
-        _ = A * (matrixExpPartialSum B N + (-matExp B)) :=
+        _ = A * (matrixExpPartialSumComplex B N + (-matExp B)) :=
             (mul_add_matrix_tensorPow _ _ _).symm
-        _ = A * (matrixExpPartialSum B N - matExp B) := by
+        _ = A * (matrixExpPartialSumComplex B N - matExp B) := by
             rw [sub_eq_add_neg_tensorPow]
-    have hle : ∀ N, ‖A * matrixExpPartialSum B N - A * matExp B‖ ≤ ‖A‖ * ‖matrixExpPartialSum B N - matExp B‖ :=
+    have hle : ∀ N, ‖A * matrixExpPartialSumComplex B N - A * matExp B‖ ≤ ‖A‖ * ‖matrixExpPartialSumComplex B N - matExp B‖ :=
       fun N =>
-        calc ‖A * matrixExpPartialSum B N - A * matExp B‖
-            = ‖A * (matrixExpPartialSum B N - matExp B)‖ := by rw [hdiff N]  -- `AS_N − AE = A(S_N − E)` の鎖
-          _ ≤ ‖A‖ * ‖matrixExpPartialSum B N - matExp B‖ := matrix_norm_submultiplicativity _ _
+        calc ‖A * matrixExpPartialSumComplex B N - A * matExp B‖
+            = ‖A * (matrixExpPartialSumComplex B N - matExp B)‖ := by rw [hdiff N]  -- `AS_N − AE = A(S_N − E)` の鎖
+          _ ≤ ‖A‖ * ‖matrixExpPartialSumComplex B N - matExp B‖ := matrix_norm_submultiplicativity _ _
                                                                       -- `matrix_norm_submultiplicativity`
-    have h0 : Tendsto (fun N => ‖A‖ * ‖matrixExpPartialSum B N - matExp B‖) atTop (𝓝 0) := by
+    have h0 : Tendsto (fun N => ‖A‖ * ‖matrixExpPartialSumComplex B N - matExp B‖) atTop (𝓝 0) := by
       simpa using hSE0.const_mul ‖A‖
     exact squeeze_zero (fun N => (matrix_norm_nonneg_and_eq_zero_iff
-      (A * matrixExpPartialSum B N - A * matExp B)).1) hle h0
+      (A * matrixExpPartialSumComplex B N - A * matExp B)).1) hle h0
   -- Step 4: `S_NA → EA`（`matrix_multiplication_continuity` を `A_N → S_N`、`A → E`、`B → A` で）
-  have hR : Tendsto (fun N => matrixExpPartialSum B N * A) atTop (𝓝 (matExp B * A)) :=
-    tendsto_iff_norm_sub_tendsto_zero.mpr (mul_right_tendsto_tensorPow A (matrixExpPartialSum B) (matExp B) hSE0)
+  have hR : Tendsto (fun N => matrixExpPartialSumComplex B N * A) atTop (𝓝 (matExp B * A)) :=
+    tendsto_iff_norm_sub_tendsto_zero.mpr (mul_right_tendsto_tensorPow A (matrixExpPartialSumComplex B) (matExp B) hSE0)
   -- 結論: `C_N := AS_N` は Step 3 より `AE` に、Step 2 より `C_N = S_NA` なので `EA` にも収束する
-  have hR' : Tendsto (fun N => A * matrixExpPartialSum B N) atTop (𝓝 (matExp B * A)) := by
+  have hR' : Tendsto (fun N => A * matrixExpPartialSumComplex B N) atTop (𝓝 (matExp B * A)) := by
     simpa only [commuting_matrix_commutes_with_exp_partial_sum h.eq] using hR
   exact matrix_limit_unique _ _ _
     (tendsto_iff_norm_sub_tendsto_zero.mp hL)
