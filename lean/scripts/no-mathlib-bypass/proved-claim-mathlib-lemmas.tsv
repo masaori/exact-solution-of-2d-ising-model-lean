@@ -107,3 +107,21 @@ exp_of_i_pi_is_minus_one	Complex.exp_pi_mul_I	-
 exp_of_i_two_pi_integer_is_one	Complex.exp_int_mul_two_pi_mul_I	-
 # 区間の端点を読み替え、r-r^(n+1)=r(1-r^n) を使う。
 finite_geometric_sum_in_cc	geom_sum_Ico'	0:Complex
+# 本文の Frobenius ノルムに型を固定する。
+matrix_power_norm_bound	norm_pow_le'	0:MatrixReal
+matrix_power_norm_bound	norm_pow_le'	0:MatrixComplex
+# 本文の行列指数と NormedSpace.exp の定義の一致を使う。
+commuting_matrix_commutes_with_exp	Commute.exp_right	0:MatrixComplex
+scalar_limit_is_unique	tendsto_nhds_unique	0:Real
+scalar_limit_is_unique	tendsto_nhds_unique	0:Complex
+# 級数の HasSum から部分和の極限へ移し、複素係数の包含とスカラー指数の定義の一致を使う。
+scalar_exp_is_limit_of_partial_sums	NormedSpace.expSeries_div_hasSum_exp	0:Real
+scalar_exp_is_limit_of_partial_sums	NormedSpace.expSeries_div_hasSum_exp	0:Complex
+complex_conjugate_of_sum	star_sum	0:Complex
+complex_conjugate_of_product	star_mul'	0:Complex
+complex_conjugate_of_difference	star_sub	0:Complex
+# 複素絶対値とノルムを同一視し、star を共役と読む。
+abs_of_complex_conjugate	Complex.norm_conj	-
+complex_conjugate_of_real_inclusion	Complex.conj_ofReal	-
+# 複素絶対値の平方の複素数への包含には Complex.ofReal_pow を使い、star を共役と読む。
+complex_conjugate_times_self	Complex.conj_mul'	-
