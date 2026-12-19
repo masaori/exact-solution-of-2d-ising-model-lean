@@ -270,8 +270,9 @@ theorem integral_inv_sqrt_pi_bounds {δ : ℝ} (hδ : 0 < δ) :
     2 * Real.log (Real.pi / δ) ≤ (∫ θ in (0:ℝ)..Real.pi, (Real.sqrt (δ ^ 2 + θ ^ 2 / 4))⁻¹) ∧
       (∫ θ in (0:ℝ)..Real.pi, (Real.sqrt (δ ^ 2 + θ ^ 2 / 4))⁻¹)
         ≤ 2 * Real.log (Real.pi / δ) + 2 * δ ^ 2 / Real.pi ^ 2 := by
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
-  have hy : (0:ℝ) < Real.pi / (2 * δ) := by positivity
+  have hpi : (0:ℝ) < Real.pi := pi_is_positive
+  have hy : (0:ℝ) < Real.pi / (2 * δ) :=
+    div_pos hpi (mul_pos (by norm_num) hδ)
   obtain ⟨hlo, hhi⟩ := arsinh_log_bounds hy
   have hlog : Real.log (2 * (Real.pi / (2 * δ))) = Real.log (Real.pi / δ) := by
     congr 1; field_simp
