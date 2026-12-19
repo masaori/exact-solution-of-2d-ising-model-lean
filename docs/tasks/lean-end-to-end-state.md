@@ -1365,6 +1365,8 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 
 2026-12-19: 複素数の非零集合を本文どおり ℂ\{(0,0)} と定義し、乗法群の積で閉じる証明にその所属条件を使わせた。本文の定義と具体版の未対応を一行解消し、一対一の台帳は299行から298行になった。分離0・繋がり14・一般論0。
 
+2026-12-19: トレース冪の半正定値性の二箇所で、本文に存在しない正数の積の補題への引用を実数の順序体の公理に直し、具体版も `mul_pos` に揃えた。不要になった具体版の依存を一対一の台帳から削除し、297行になった。
+
 | ゴール | 行 | 状態 | 依存 | 備考 |
 |---|---|---|---|---|
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 進行中（複素絶対値の定義と基本性質 (1)〜(5) を本文へ接続） | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |

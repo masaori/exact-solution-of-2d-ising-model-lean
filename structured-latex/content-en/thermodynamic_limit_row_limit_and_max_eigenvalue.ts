@@ -3285,7 +3285,7 @@ z^\top (W_{\mathbb{R}})^nz
 &=|z_{j_0}|\,|z_{j_0}|
 &&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to |z_{j_0}|)\bigr)\\
 &>0
-&&\bigl(\because\ \text{the above}\ |z_{j_0}| > 0\ \text{and }\blkref{real_product_of_positives_is_positive}\bigr)
+&&\bigl(\because\ \text{the above}\ |z_{j_0}| > 0\ \text{and }\mathbb{R}\ \text{as an ordered field (}\blkref{set_and_algebra_notation}\text{): a product of positive reals is positive}\bigr)
 \end{aligned}`),
       paragraph([
         "holds. Assuming ",
@@ -3403,7 +3403,7 @@ z^\top (W_{\mathbb{R}})^nz
 &=\|z\|^2\,\bigl(w^\top (W_{\mathbb{R}})^nw\bigr)
 &&\bigl(\because\ \blkref{def_real_bilinear_value}\bigr)\\
 &>0
-&&\bigl(\because\ \text{the above}\ \|z\|^2 > 0\ \text{and}\ w^\top (W_{\mathbb{R}})^nw > 0\ \text{and }\blkref{real_product_of_positives_is_positive}\bigr)
+&&\bigl(\because\ \text{the above}\ \|z\|^2 > 0\ \text{and}\ w^\top (W_{\mathbb{R}})^nw > 0\ \text{and }\mathbb{R}\ \text{as an ordered field (}\blkref{set_and_algebra_notation}\text{): a product of positive reals is positive}\bigr)
 \end{aligned}`),
       paragraph([
         "holds. In either case ",
