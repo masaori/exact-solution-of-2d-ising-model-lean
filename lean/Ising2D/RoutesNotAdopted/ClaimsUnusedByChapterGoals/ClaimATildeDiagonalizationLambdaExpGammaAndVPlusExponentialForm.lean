@@ -37,7 +37,7 @@ variable {M : ℕ}
 
 /-- **人手 `A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form`**。 -/
 theorem A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form
-    (P : IsingParam) (hM : M ≠ 0) :
+    (P : IsingParam) (hM : M ≠ 0) (hM2 : 2 ≤ M) :
     (∀ j : Fin M,
         (checkPmat P.const M (finIndexToZZ M j)).det ≠ 0
           ∧ AMat P.const (thetaTilde M (finIndexToZZ M j))
@@ -67,12 +67,13 @@ theorem A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_fo
             = c • matExp (∑ j : Fin M, gammaTildeC P M (finIndexToZZ M j) •
                 ((checkFermiOf P hM).nOp j - (1 / 2 : ℂ) • (1 : TensorPow M)))) :=
   ⟨fun j => ⟨det_checkPmat_ne_zero P hM (finIndexToZZ M j),                         -- 人手の (1)
-      AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv P hM (finIndexToZZ M j)⟩,
+      AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv P hM hM2
+        (finIndexToZZ M j) (checkIndex_checkIdx M j)⟩,
     fun j => ⟨lambdaPlusR_eq_exp P hM (finIndexToZZ M j),    -- 人手の (2)
       lambdaMinusR_eq_exp P hM (finIndexToZZ M j)⟩,
     gammaFn_eq P,                                                                  -- 人手の (3)
     fun j => ⟨checkPsiDag_eq_checkPmat_col P.const M (finIndexToZZ M j),              -- 人手の (4)
       checkPsi_eq_checkPmat_col P.const M (finIndexToZZ M j), checkFermiOf_nOp P hM j⟩,
-    V_plus_eq_c_exp_sum_gamma_check_number_operator P hM⟩                         -- 人手の (5)
+    V_plus_eq_c_exp_sum_gamma_check_number_operator P hM hM2⟩                     -- 人手の (5)
 
 end Ising2D

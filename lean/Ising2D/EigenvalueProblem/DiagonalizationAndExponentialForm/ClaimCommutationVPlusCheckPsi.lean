@@ -158,7 +158,8 @@ theorem checkFermi_u_d_ne_zero (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
 
 /-- **人手 proof の本体の鎖**: `(T(ψ̌_μ^†), T(ψ̌_μ)) = (λ_{+,μ} ψ̌_μ^†, λ_{-,μ} ψ̌_μ)`。
 人手の本体は 17 式で、`P̌^{-1}P̌ = I`・単位行列・`Ď` の成分・零行列の行を分けているが、ここでは `rw`・`simp` の 1 段にまとめている。 -/
-theorem rowApply_checkPsi_row (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : ℤ)
+theorem rowApply_checkPsi_row (P : IsingParam) (M : ℕ) (hM : M ≠ 0)
+    (hM2 : 2 ≤ M) (μ : ℤ) (hμ : CheckIndex M μ)
     {T : TensorPow M → TensorPow M} (hTlin : PreservesLinComb T)
     (hT : ActsBy T (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ))) :
     rowApply T (checkPsiDag P.const M μ, checkPsi P.const M μ)
@@ -181,7 +182,7 @@ theorem rowApply_checkPsi_row (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : �
     _ = rowMul (checkZ M μ, checkY M μ)
           (checkPmat P.const M μ * checkDmat P.const M μ * (checkPmat P.const M μ)⁻¹
             * checkPmat P.const M μ) := by
-        rw [← AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv P hM μ] -- `A = P̌ Ď P̌^{-1}`
+        rw [← AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv P hM hM2 μ hμ] -- `A = P̌ Ď P̌^{-1}`
     _ = rowMul (checkZ M μ, checkY M μ) (checkPmat P.const M μ * checkDmat P.const M μ) := by
         rw [mat_mult_associative (checkPmat P.const M μ * checkDmat P.const M μ),
           Matrix.nonsing_inv_mul _ hdet, mul_identity_matrix]         -- `mat_mult_associative`、`P̌^{-1} P̌ = I`、右単位元
@@ -210,7 +211,8 @@ theorem rowApply_checkPsi_row (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : �
 /-! ## 第 1 列・第 2 列を比べ、`λ_{±,μ} = e^{±γ(θ̃_μ)}` を代入する -/
 
 /-- **人手 `commutation_V_plus_check_psi` の第 1 列**: `T(ψ̌_μ^†) = λ_{+,μ} ψ̌_μ^†`。 -/
-theorem TVPlus_checkPsiDag_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : ℤ)
+theorem TVPlus_checkPsiDag_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0)
+    (hM2 : 2 ≤ M) (μ : ℤ) (hμ : CheckIndex M μ)
     {T : TensorPow M → TensorPow M} (hTlin : PreservesLinComb T)
     (hT : ActsBy T (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ))) :
     T (checkPsiDag P.const M μ)
@@ -218,10 +220,11 @@ theorem TVPlus_checkPsiDag_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (
   calc T (checkPsiDag P.const M μ)
       = (rowApply T (checkPsiDag P.const M μ, checkPsi P.const M μ)).1 := rfl
     _ = ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsiDag P.const M μ := by
-        rw [rowApply_checkPsi_row P M hM μ hTlin hT]                          -- 本体の鎖の第 1 成分
+        rw [rowApply_checkPsi_row P M hM hM2 μ hμ hTlin hT]                    -- 本体の鎖の第 1 成分
 
 /-- **人手 `commutation_V_plus_check_psi` の第 2 列**: `T(ψ̌_μ) = λ_{-,μ} ψ̌_μ`。 -/
-theorem TVPlus_checkPsi_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : ℤ)
+theorem TVPlus_checkPsi_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0)
+    (hM2 : 2 ≤ M) (μ : ℤ) (hμ : CheckIndex M μ)
     {T : TensorPow M → TensorPow M} (hTlin : PreservesLinComb T)
     (hT : ActsBy T (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ))) :
     T (checkPsi P.const M μ)
@@ -229,13 +232,14 @@ theorem TVPlus_checkPsi_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ 
   calc T (checkPsi P.const M μ)
       = (rowApply T (checkPsiDag P.const M μ, checkPsi P.const M μ)).2 := rfl
     _ = ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsi P.const M μ := by
-        rw [rowApply_checkPsi_row P M hM μ hTlin hT]                          -- 本体の鎖の第 2 成分
+        rw [rowApply_checkPsi_row P M hM hM2 μ hμ hTlin hT]                    -- 本体の鎖の第 2 成分
 
 /-- **人手 `commutation_V_plus_check_psi`**（`T` の `Ž, Y̌` への作用と `λ_{±,μ}` の指数表示を仮定に取る形）。
 
 `T_V_plus_check_Z_Y` を `hT`、`lambda_eq_exp_gamma_theta_tilde` を `hlamPlus` / `hlamMinus` として受け取り、
 各列へ代入する。仮定を埋めた主張は `ClaimCheckFermiResultsUnconditional.lean` の `TVPlus_checkPsiDag_checkPsi`。 -/
-theorem TVPlus_checkPsiDag_psi_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : ℤ) {r : ℝ}
+theorem TVPlus_checkPsiDag_psi_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0)
+    (hM2 : 2 ≤ M) (μ : ℤ) (hμ : CheckIndex M μ) {r : ℝ}
     (hlamPlus : ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) = ((Real.exp r : ℝ) : ℂ))
     (hlamMinus : ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) = ((Real.exp (-r) : ℝ) : ℂ))
     {T : TensorPow M → TensorPow M} (hTlin : PreservesLinComb T)
@@ -245,11 +249,11 @@ theorem TVPlus_checkPsiDag_psi_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 
   constructor
   · calc T (checkPsiDag P.const M μ)
         = ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsiDag P.const M μ :=
-          TVPlus_checkPsiDag_of_action P M hM μ hTlin hT                      -- 第 1 列
+          TVPlus_checkPsiDag_of_action P M hM hM2 μ hμ hTlin hT             -- 第 1 列
       _ = ((Real.exp r : ℝ) : ℂ) • checkPsiDag P.const M μ := by rw [hlamPlus]   -- `λ_{+,μ} = e^{+γ(θ̃_μ)}`
   · calc T (checkPsi P.const M μ)
         = ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsi P.const M μ :=
-          TVPlus_checkPsi_of_action P M hM μ hTlin hT                         -- 第 2 列
+          TVPlus_checkPsi_of_action P M hM hM2 μ hμ hTlin hT                -- 第 2 列
       _ = ((Real.exp (-r) : ℝ) : ℂ) • checkPsi P.const M μ := by rw [hlamMinus]  -- `λ_{-,μ} = e^{-γ(θ̃_μ)}`
 
 end Ising2D

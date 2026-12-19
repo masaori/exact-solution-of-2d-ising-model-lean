@@ -37,13 +37,14 @@ theorem checkFermiOf_nOp (P : IsingParam) (hM : M ≠ 0) (j : Fin M) :
   rfl
 
 /-- **人手 `V_plus_eq_c_exp_sum_gamma_check_number_operator`**。 -/
-theorem V_plus_eq_c_exp_sum_gamma_check_number_operator (P : IsingParam) (hM : M ≠ 0) :
+theorem V_plus_eq_c_exp_sum_gamma_check_number_operator (P : IsingParam)
+    (hM : M ≠ 0) (hM2 : 2 ≤ M) :
     ∃ c : ℂ, c ≠ 0 ∧
       VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
         = c • matExp (∑ j : Fin M, gammaTildeC P M (finIndexToZZ M j) •
             ((checkFermiOf P hM).nOp j - (1 / 2 : ℂ) • (1 : TensorPow M))) := by
   obtain ⟨c, hc, h⟩ :=
-    VPlus_eq_smul_checkVprime_of_dual P hM  -- 人手の 1 行目
+    VPlus_eq_smul_checkVprime_of_dual P hM hM2  -- 人手の 1 行目
   refine ⟨c, hc, ?_⟩
   rw [h, checkVprime, checkX]  -- 人手の 2 行目・3 行目
   simp only [checkFermiOf_nOp]  -- 人手の 4 行目

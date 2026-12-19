@@ -428,23 +428,20 @@ noncomputable def checkLambdas (K : IsingConst) (M : ℕ) (μ : ℤ) : Fin 2 →
 人手どおり、Step 1 の `c ∈ ℂ^×`（`checkC_ne_zero`）で statement の「`c v_{±,μ}` は固有ベクトル」
 （`isEigenvector_smul_eigen_pos`・`isEigenvector_smul_eigen_neg`）を当て、固有ベクトルの定義（`def_eigenvector`）の
 `A(c v_±) = λ_± (c v_±)` を取り出す。 -/
-theorem AMat_mulVec_checkCols (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
+theorem AMat_mulVec_checkCols (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
+    (hM2 : 2 ≤ M) (μ : ℤ) (hμ : CheckIndex M μ) :
     Matrix.of (fun i k => (AMat P.const (thetaTilde M μ) *ᵥ checkCols P.const M μ k) i)
       = Matrix.of (fun i k => (checkLambdas P.const M μ k • checkCols P.const M μ k) i) := by
   ext i k
-  by_cases h : 2 ≤ M ∧ CheckIndex M μ
-  · obtain ⟨hM2, hμ⟩ := h
-    fin_cases k
-    · exact congrFun (isEigenvector_smul_eigen_pos P hM hM2 μ hμ
-        (checkC_ne_zero P hM μ)).2 i
-    · exact congrFun (isEigenvector_smul_eigen_neg P hM hM2 μ hμ
-        (checkC_ne_zero P hM μ)).2 i
-  · fin_cases k
-    · exact congrFun (AMat_mulVec_smul_eigen_pos P.const M μ (checkC P.const M μ)) i
-    · exact congrFun (AMat_mulVec_smul_eigen_neg P.const M μ (checkC P.const M μ)) i
+  fin_cases k
+  · exact congrFun (isEigenvector_smul_eigen_pos P hM hM2 μ hμ
+      (checkC_ne_zero P hM μ)).2 i
+  · exact congrFun (isEigenvector_smul_eigen_neg P hM hM2 μ hμ
+      (checkC_ne_zero P hM μ)).2 i
 
 /-- **人手証明 Step 2**: `A(θ~_μ) P̌_μ = P̌_μ Ď_μ`（6 行。人手と 1 段ずつの `calc`）。 -/
-theorem AMat_mul_checkPmat (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
+theorem AMat_mul_checkPmat (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
+    (hM2 : 2 ≤ M) (μ : ℤ) (hμ : CheckIndex M μ) :
     AMat P.const (thetaTilde M μ) * checkPmat P.const M μ
       = checkPmat P.const M μ * checkDmat P.const M μ := by
   calc AMat P.const (thetaTilde M μ) * checkPmat P.const M μ
@@ -453,7 +450,7 @@ theorem AMat_mul_checkPmat (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) 
     _ = Matrix.of (fun i k => (AMat P.const (thetaTilde M μ) *ᵥ checkCols P.const M μ k) i) :=
         matrix_mul_columns _ _                  -- 2 行目: `mat_columnwise`（`m, n, p → 2`）
     _ = Matrix.of (fun i k => (checkLambdas P.const M μ k • checkCols P.const M μ k) i) :=
-        AMat_mulVec_checkCols P hM μ            -- 3 行目: `eigenvector_of_A_theta_tilde` を 2 列へ同時適用
+        AMat_mulVec_checkCols P hM hM2 μ hμ      -- 3 行目: `eigenvector_of_A_theta_tilde` を 2 列へ同時適用
     _ = Matrix.of (fun i k => (checkDmat P.const M μ k k • checkCols P.const M μ k) i) := by
         ext i k
         fin_cases k <;> rfl                     -- 4 行目: `Ď_μ` の定義（`(Ď_μ)_{kk} = λ_{±,μ}`）を右辺から左辺へ
@@ -657,7 +654,8 @@ mathlib との接点は `P̌⁻¹ P̌ = I` の 1 段）を `inv_eq_detInv_smul_a
 人手の右辺 `P̌_μ Ď_μ P̌_μ^{-1}` は `(P̌_μ Ď_μ) P̌_μ^{-1}` と読み（statement）、Lean の積は左結合なので鎖の最後の辺がそのまま右辺である。
 本文 `mat_mult_associative` は、その具体版を `m, n, p, q → 2` で引く。 -/
 theorem AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv
-    (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
+    (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (hM2 : 2 ≤ M)
+    (μ : ℤ) (hμ : CheckIndex M μ) :
     AMat P.const (thetaTilde M μ)
       = checkPmat P.const M μ * checkDmat P.const M μ * (checkPmat P.const M μ)⁻¹ := by
   have hdet : (checkPmat P.const M μ).det ≠ 0 := det_checkPmat_ne_zero P hM μ   -- Step 3 の `det P̌_μ ≠ 0`
@@ -673,7 +671,7 @@ theorem AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv
         (mat_mult_associative _ _ _).symm
           -- 3 行目: `mat_mult_associative`（`m, n, p, q → 2`、`A → A(θ~_μ)`、`B → P̌_μ`、`C → P̌_μ^{-1}`）を右辺から左辺へ
     _ = (checkPmat P.const M μ * checkDmat P.const M μ) * (checkPmat P.const M μ)⁻¹ := by
-        rw [AMat_mul_checkPmat P hM μ]
+        rw [AMat_mul_checkPmat P hM hM2 μ hμ]
           -- 4 行目: Step 2 の `A(θ~_μ) P̌_μ = P̌_μ Ď_μ`
 
 end Ising2D

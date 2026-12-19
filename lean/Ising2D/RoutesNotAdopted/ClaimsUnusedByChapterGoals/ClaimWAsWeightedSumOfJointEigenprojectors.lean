@@ -7,7 +7,7 @@ theorem W_as_weighted_sum_of_joint_eigenprojectors (r : ℕ)
     (Fminus : HatFermiSetup (r + 2)) :
     let M := r + 2
     let Fplus := checkFermiOf Fminus.P (by omega : M ≠ 0)
-    let D := vPlusDataOf Fminus.P (by omega : M ≠ 0)
+    let D := vPlusDataOf Fminus.P (by omega : M ≠ 0) (by omega)
     let W := physicalSymTransferC M Fminus.P.K1 Fminus.P.K2
     W = binaryWordMatrixSum_tensorPow (r + 1) (fun ε =>
           (plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) *
@@ -20,7 +20,7 @@ theorem W_as_weighted_sum_of_joint_eigenprojectors (r : ℕ)
   dsimp only
   let M := r + 2
   let Fplus := checkFermiOf Fminus.P (by omega : M ≠ 0)
-  let D := vPlusDataOf Fminus.P (by omega : M ≠ 0)
+  let D := vPlusDataOf Fminus.P (by omega : M ≠ 0) (by omega)
   let W := physicalSymTransferC M Fminus.P.K1 Fminus.P.K2
   have hplus : binaryWordMatrixSum_tensorPow (r + 1) (fun ε =>
       W * (plusSectorWeight Fplus (CheckFermi.finsetOfWord ε) •

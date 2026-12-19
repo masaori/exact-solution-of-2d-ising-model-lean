@@ -83,7 +83,7 @@ theorem W_on_weighted_check_Q (P : IsingParam) (r : ℕ)
             Fs.Qproj U := by rw [hQ]
       _ = ((checkBigLambda Fs (fun i => gammaTilde P M i.1)
           (Real.sinh (2 * P.K2)) U : ℝ) : ℂ) • Fs.Qproj U := by
-            exact (VPlus_mul_Qproj_checkFermiSetupOf P (by omega) U).1
+            exact (VPlus_mul_Qproj_checkFermiSetupOf P (by omega) (by omega) U).1
       _ = lam • F.Qproj T := by rw [hLam, ← hQ]
   have hrightEigen : F.Qproj T *
       VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) =
@@ -95,7 +95,7 @@ theorem W_on_weighted_check_Q (P : IsingParam) (r : ℕ)
           VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) := by rw [hQ]
       _ = ((checkBigLambda Fs (fun i => gammaTilde P M i.1)
           (Real.sinh (2 * P.K2)) U : ℝ) : ℂ) • Fs.Qproj U := by
-            exact (VPlus_mul_Qproj_checkFermiSetupOf P (by omega) U).2
+            exact (VPlus_mul_Qproj_checkFermiSetupOf P (by omega) (by omega) U).2
       _ = lam • F.Qproj T := by rw [hLam, ← hQ]
   have hWP : W * epsProjPlus M = VPlusOfTransfer M (P.K1 : ℂ) P.K2 * epsProjPlus M :=
     symmetrized_transfer_matrix_on_sectors P.K1 (by omega) P.K2_pos
