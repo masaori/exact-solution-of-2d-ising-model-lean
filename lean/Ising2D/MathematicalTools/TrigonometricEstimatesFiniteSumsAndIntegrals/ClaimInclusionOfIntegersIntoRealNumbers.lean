@@ -51,8 +51,8 @@
 * `finite_sum_of_constant_real_number_succ` は人手の `m ∈ ℤ_{≥1}` の帰納法を Lean の `m + 1`（`Fin (m + 1)` の上の和）で書き、`m = 1` の 3 行と
   帰納法の段の 5 行が人手の行と 1 対 1 の `calc` である。`def_finite_sum_of_real_numbers` の一項の式と帰納の式は、Lean の `Fin` の上の和がそれを満たす補題
   `finset_sum_fin_real_eq_finite_sum_of_real_numbers`（`DefinitionFiniteSumOverIndexSet.lean`）で出す。
-  人手の `m = 0` の 3 行は `finite_sum_of_constant_real_number` の `m = 0` の段で、1 対 1 の `calc` である（`0_ℝ r = 0_ℝ` は `real_zero_times_is_zero`、`ι(0_ℤ) := 0_ℝ` は `inclusion_zz_to_rr_zero_intCast`）。
-  この版の主張は `ι` を `Int.cast` で書き、`m ≥ 1` の段は `_succ` の `Nat.cast` の形を `inclusion_zz_to_rr_of_natCast` で移す。
+  主張は人手と同じ `m ≥ 1` に限り、`ι` を `Int.cast` で書く。`_succ` の `Nat.cast` の形を
+  `inclusion_zz_to_rr_of_natCast` で移す。
   多重添字の集合 `𝓘_M`（Lean の `Conf M`）の上の和には、`ClaimFiniteSumsOverMultiIndices.lean` の `finite_sum_over_multi_indices_of_constant_real_number` を使う。
 * `inclusion_zz_to_rr_of_positive_is_at_least_one` は人手と同じく `n` についての帰納法で、`n = 1` の 2 行と帰納法の段の 4 行が人手の行と 1 対 1 の `calc` である
   （`calc` は `1 ≤ …` の向きに書くので、人手の行を下から上へ並べている）。
@@ -409,17 +409,12 @@ theorem finite_sum_of_constant_real_number_succ (m : ℕ) (r : ℝ) :
       _ = ((m + 1 + 1 : ℕ) : ℝ) * r := by rw [inclusion_zz_to_rr_succ (m + 1)]
                                                                            -- `inclusion_zz_to_rr` の `ι(n + 1) := ι(n) + 1`（`n → m`）を右辺から左辺へ
 
-/-- **人手 `finite_sum_of_constant_real_number`**（`m ∈ ℤ_{≥0}`）: `Σ_{j=1}^{m} r = ι_{ℤ→ℝ}(m) r`。人手の `m ∈ ℤ_{≥0}` は Lean の `m : ℕ` を
-`ℤ` へ送ったもの、`ι_{ℤ→ℝ}` は `Int.cast` である。`m = 0` の段は人手の `m = 0` の 3 行、`m ≥ 1` は `finite_sum_of_constant_real_number_succ`
-（`Nat.cast` の形）を `inclusion_zz_to_rr_of_natCast` で `Int.cast` の形へ移す（Lean だけの読み替えの段）。 -/
-theorem finite_sum_of_constant_real_number (m : ℕ) (r : ℝ) :
+/-- **人手 `finite_sum_of_constant_real_number`**（`m ∈ ℤ_{≥1}`）: `Σ_{j=1}^{m} r = ι_{ℤ→ℝ}(m) r`。
+人手の正の整数 `m` は Lean の `m : ℕ` と `1 ≤ m` で表す。`ι_{ℤ→ℝ}` は `Int.cast` である。 -/
+theorem finite_sum_of_constant_real_number (m : ℕ) (hm : 1 ≤ m) (r : ℝ) :
     ∑ _j : Fin m, r = (((m : ℤ)) : ℝ) * r := by
   cases m with
-  | zero =>
-    calc ∑ _j : Fin 0, r
-        = 0 := finset_sum_fin_real_eq_finite_sum_of_real_numbers.1 _      -- `def_finite_sum_of_real_numbers` の `Σ_{j=1}^{0} r_j := 0`（`r_j → r`）
-      _ = 0 * r := (real_zero_times_is_zero r).symm                        -- `real_zero_times_is_zero`（`x → r`）を右辺から左辺へ
-      _ = ((0 : ℤ) : ℝ) * r := by rw [inclusion_zz_to_rr_zero_intCast]     -- `inclusion_zz_to_rr` の `ι(0_ℤ) := 0_ℝ` を右辺から左辺へ
+  | zero => omega
   | succ m =>
     calc ∑ _j : Fin (m + 1), r
         = ((m + 1 : ℕ) : ℝ) * r := finite_sum_of_constant_real_number_succ m r   -- `m ≥ 1` の帰納法
