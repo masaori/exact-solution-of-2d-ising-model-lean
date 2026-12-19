@@ -1,5 +1,6 @@
 import Ising2D
 import Lean.Meta.Basic
+import Lean.Meta.Tactic.Delta
 
 open Lean Meta
 
@@ -59,6 +60,40 @@ def complexFieldAxiomProjections : List Name :=
     ``Semiring.left_distrib, ``Semiring.right_distrib,
     ``DivisionRing.mul_inv_cancel, ``Field.mul_inv_cancel]
 
+partial def isComplexScalarType (e : Expr) (fuel : Nat := 12) : MetaM Bool := do
+  let head := e.getAppFn
+  unless head.isConst do return false
+  let name := head.constName!
+  if name == ``Complex then return true
+  if fuel == 0 then return false
+  if let some unfolded ← Lean.Meta.delta? e (fun n => n == name) then
+    return ← isComplexScalarType unfolded (fuel - 1)
+  return false
+
+partial def isComplexMatrixType (e : Expr) (fuel : Nat := 12) : MetaM Bool := do
+  let head := e.getAppFn
+  unless head.isConst do return false
+  let name := head.constName!
+  if name == ``Matrix then
+    let args := e.getAppArgs
+    if args.size != 3 then return false
+    return ← isComplexScalarType args[2]!
+  if fuel == 0 then return false
+  if let some unfolded ← Lean.Meta.delta? e (fun n => n == name) then
+    return ← isComplexMatrixType unfolded (fuel - 1)
+  return false
+
+/-- 行列積の結合律を、複素正方行列の Semigroup インスタンスから直接取り出す経路。 -/
+def directComplexMatrixAssoc? (e : Expr) : MetaM Bool := do
+  let fn := e.getAppFn
+  unless fn.isConst && fn.constName! == ``Semigroup.mul_assoc do return false
+  let env ← getEnv
+  let some info := env.getProjectionFnInfo? ``Semigroup.mul_assoc | return false
+  unless info.fromClass do return false
+  let args := e.getAppArgs
+  unless info.numParams < args.size && !args.isEmpty do return false
+  return ← isComplexMatrixType args[0]!
+
 /-- 複素数の体の主張と同じ等式を返すクラス射影を、通常の演算射影と区別する。 -/
 def directComplexFieldAxiom? (e : Expr) : MetaM (Option Name) := do
   let fn := e.getAppFn
@@ -77,11 +112,13 @@ def directComplexFieldAxiom? (e : Expr) : MetaM (Option Name) := do
   return if proof then some name else none
 
 partial def complexFieldAxiomsAux (e : Expr) :
-    StateT (Std.HashSet Expr × Std.HashSet Name) MetaM Unit := do
+    StateT (Std.HashSet Expr × Std.HashSet (String × Name)) MetaM Unit := do
   if (← get).1.contains e then return
   modify fun (seen, found) => (seen.insert e, found)
   if let some name ← directComplexFieldAxiom? e then
-    modify fun (seen, found) => (seen, found.insert name)
+    modify fun (seen, found) => (seen, found.insert ("complex_numbers_form_a_field", name))
+  if ← directComplexMatrixAssoc? e then
+    modify fun (seen, found) => (seen, found.insert ("mat_mult_associative", ``Semigroup.mul_assoc))
   match e with
   | .app f a =>
     if let .lam _ _ b _ := f then
@@ -110,7 +147,7 @@ partial def complexFieldAxiomsAux (e : Expr) :
   | .mdata _ b | .proj _ _ b => complexFieldAxiomsAux b
   | _ => pure ()
 
-def complexFieldAxioms (e : Expr) : MetaM (Std.HashSet Name) := do
+def complexFieldAxioms (e : Expr) : MetaM (Std.HashSet (String × Name)) := do
   return (← (complexFieldAxiomsAux e).run ({}, {})).2.2
 
 theorem directFieldAxiomForNegativeTest (a b c : ℂ) :
@@ -129,22 +166,57 @@ theorem alternateInstanceAxiomForNegativeTest (a b c : ℂ) :
 theorem ordinaryComplexOperationForPositiveTest (z : ℂ) : z + 0 = z :=
   add_zero z
 
+theorem matrixAssocProjectionForNegativeTest (A B C : Ising2D.TensorPow 1) :
+    A * B * C = A * (B * C) :=
+  (inferInstance : Semigroup (Ising2D.TensorPow 1)).mul_assoc A B C
+
+theorem explicitMatrixAssocProjectionForNegativeTest
+    (A B C : Matrix (Fin 2) (Fin 2) ℂ) : A * B * C = A * (B * C) :=
+  (inferInstance : Semigroup (Matrix (Fin 2) (Fin 2) ℂ)).mul_assoc A B C
+
+private abbrev ComplexAliasForNegativeTest := ℂ
+
+theorem matrixCoefficientAliasForNegativeTest
+    (A B C : Matrix (Fin 2) (Fin 2) ComplexAliasForNegativeTest) :
+    A * B * C = A * (B * C) :=
+  (inferInstance : Semigroup (Matrix (Fin 2) (Fin 2) ComplexAliasForNegativeTest)).mul_assoc A B C
+
+theorem realAssocProjectionForPositiveTest (a b c : ℝ) :
+    a * b * c = a * (b * c) :=
+  (inferInstance : Semigroup ℝ).mul_assoc a b c
+
 def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
 
 #eval show MetaM Unit from do
   let env ← getEnv
   let some bad := env.find? ``directFieldAxiomForNegativeTest | throwError "負テストが無い"
   let some badValue := bad.value? (allowOpaque := true) | throwError "負テストの証明が無い"
-  unless (← complexFieldAxioms badValue).contains ``AddSemigroup.add_assoc do
+  unless (← complexFieldAxioms badValue).contains ("complex_numbers_form_a_field", ``AddSemigroup.add_assoc) do
     throwError "体公理の直接射影を検出できない"
   let some inverse := env.find? ``inverseFieldAxiomForNegativeTest | throwError "逆元の負テストが無い"
   let some inverseValue := inverse.value? (allowOpaque := true) | throwError "逆元の負テストの証明が無い"
-  unless (← complexFieldAxioms inverseValue).contains ``Field.mul_inv_cancel do
+  unless (← complexFieldAxioms inverseValue).contains ("complex_numbers_form_a_field", ``Field.mul_inv_cancel) do
     throwError "逆元の公理の直接射影を検出できない"
   let some alternate := env.find? ``alternateInstanceAxiomForNegativeTest | throwError "別インスタンスの負テストが無い"
   let some alternateValue := alternate.value? (allowOpaque := true) | throwError "別インスタンスの負テストの証明が無い"
-  unless (← complexFieldAxioms alternateValue).contains ``AddSemigroup.add_assoc do
+  unless (← complexFieldAxioms alternateValue).contains ("complex_numbers_form_a_field", ``AddSemigroup.add_assoc) do
     throwError "別インスタンスからの体公理の直接射影を検出できない"
+  let some matrixAssoc := env.find? ``matrixAssocProjectionForNegativeTest | throwError "行列積の負テストが無い"
+  let some matrixAssocValue := matrixAssoc.value? (allowOpaque := true) | throwError "行列積の負テストの証明が無い"
+  unless (← complexFieldAxioms matrixAssocValue).contains ("mat_mult_associative", ``Semigroup.mul_assoc) do
+    throwError "行列積の結合律の直接射影を検出できない"
+  let some explicitMatrixAssoc := env.find? ``explicitMatrixAssocProjectionForNegativeTest | throwError "明示的な行列型の負テストが無い"
+  let some explicitMatrixAssocValue := explicitMatrixAssoc.value? (allowOpaque := true) | throwError "明示的な行列型の負テストの証明が無い"
+  unless (← complexFieldAxioms explicitMatrixAssocValue).contains ("mat_mult_associative", ``Semigroup.mul_assoc) do
+    throwError "明示的な行列型で積の結合律の直接射影を検出できない"
+  let some matrixAlias := env.find? ``matrixCoefficientAliasForNegativeTest | throwError "係数型の略記の負テストが無い"
+  let some matrixAliasValue := matrixAlias.value? (allowOpaque := true) | throwError "係数型の略記の負テストの証明が無い"
+  unless (← complexFieldAxioms matrixAliasValue).contains ("mat_mult_associative", ``Semigroup.mul_assoc) do
+    throwError "係数型の略記から行列積の結合律の直接射影を検出できない"
+  let some realAssoc := env.find? ``realAssocProjectionForPositiveTest | throwError "実数の正テストが無い"
+  let some realAssocValue := realAssoc.value? (allowOpaque := true) | throwError "実数の正テストの証明が無い"
+  unless (← complexFieldAxioms realAssocValue).isEmpty do
+    throwError "実数の結合律を行列積と誤判定した"
   let some good := env.find? ``ordinaryComplexOperationForPositiveTest | throwError "正テストが無い"
   let some goodValue := good.value? (allowOpaque := true) | throwError "正テストの証明が無い"
   unless (← complexFieldAxioms goodValue).isEmpty do
@@ -180,7 +252,7 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
       unless reached.contains next do
         reached := reached.insert next
         queue := queue.push next
-  let mut violations : Std.HashSet (Name × Name) := {}
+  let mut violations : Std.HashSet (String × Name × Name) := {}
   let moduleNames := env.header.moduleNames
   for (name, ci) in env.constants.toList do
     let some moduleIndex := env.getModuleIdxFor? name | continue
@@ -188,10 +260,10 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
     let root := fieldProjectionUserName (fieldProjectionRoot env name)
     unless inspected.contains root do continue
     let some value := ci.value? (allowOpaque := true) | continue
-    for projection in (← complexFieldAxioms value).toList do
-      violations := violations.insert (root, projection)
-  for (name, projection) in violations.toList do
-    IO.eprintln s!"BYPASS\tcomplex_numbers_form_a_field\t{name}\t{projection}"
+    for (label, projection) in (← complexFieldAxioms value).toList do
+      violations := violations.insert (label, root, projection)
+  for (label, name, projection) in violations.toList do
+    IO.eprintln s!"BYPASS\t{label}\t{name}\t{projection}"
   unless violations.isEmpty do
-    throwError "具体版が複素数の体の公理を mathlib のインスタンスから直接取り出した"
-  IO.println s!"OK: 具体版から到達する宣言 {inspected.size} 件は複素数の体の公理を直接引用しない"
+    throwError "具体版が本文で証明する演算律を mathlib のインスタンスから直接取り出した"
+  IO.println s!"OK: 具体版から到達する宣言 {inspected.size} 件は本文で証明する演算律を直接引用しない"
