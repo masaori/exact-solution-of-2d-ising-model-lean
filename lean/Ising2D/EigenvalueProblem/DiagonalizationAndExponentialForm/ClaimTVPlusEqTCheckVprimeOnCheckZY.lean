@@ -201,7 +201,7 @@ theorem TVPlus_eq_TCheckVprime_on_checkZY (P : IsingParam) (hM : M ≠ 0) (j : F
     (gammaTilde P M) hM
     (TConj_preservesLinComb _)
     (fun k => TVPlus_checkPsiDag_checkPsi P hM (finIndexToZZ M k))
-    (fun k => (TCheckVprime_checkPsi_pair P hM k).2) j
+    (fun k => TCheckVprime_checkPsi_pair P hM k) j
   constructor
   · calc
       TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos)
