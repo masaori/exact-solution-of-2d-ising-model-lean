@@ -125,3 +125,9 @@ abs_of_complex_conjugate	Complex.norm_conj	-
 complex_conjugate_of_real_inclusion	Complex.conj_ofReal	-
 # 複素絶対値の平方の複素数への包含には Complex.ofReal_pow を使い、star を共役と読む。
 complex_conjugate_times_self	Complex.conj_mul'	-
+# 実対称性による転置の書き換えと、双線型値の有限和の定義を使う。
+real_bilinear_value_of_symmetric_matrix_is_symmetric	Matrix.dotProduct_transpose_mulVec	2:Real
+real_symmetric_matrix_moves_between_factors_of_sum_of_products	Matrix.dotProduct_transpose_mulVec	2:Real
+# Matrix.toBilin' の成分表示と数ベクトルの関数等式を使う。
+real_bilinear_value_is_additive_in_right_vector	LinearMap.BilinForm.add_right	0:Real
+real_bilinear_value_is_additive_in_left_vector	LinearMap.BilinForm.add_left	0:Real
