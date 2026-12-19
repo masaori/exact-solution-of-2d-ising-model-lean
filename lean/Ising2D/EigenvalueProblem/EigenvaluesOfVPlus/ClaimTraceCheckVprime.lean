@@ -204,15 +204,15 @@ theorem exp_gval_eq_prod (g : CheckIdx M → ℝ) (T : Finset (CheckIdx M)) :
     · simp [halfSign_one]; ring_nf
 
 /-- **原文 `trace_of_check_Vprime` Step 2 の展開の 2 行**:
-`Σ_ε exp(ǧ(ε)) = Σ_ε Π_μ exp(γ(θ̃_μ)h(ε(μ))) = Π_μ (exp(γ(θ̃_μ)h(1)) + exp(γ(θ̃_μ)h(0)))`
+`Σ_ε exp(ǧ(ε)) = Σ_ε Π_μ exp(γ(θ̃_μ)h(ε(μ))) = Π_μ (exp(γ(θ̃_μ)(1−1/2)) + exp(γ(θ̃_μ)(0−1/2)))`
 （人手の `M_col` が Lean の `r + 1`、人手の `μ` が Lean の `checkIdxOfFin j`、人手の和 `Σ_{ε∈{0,1}^𝓜̌}`
 （`def_sum_over_binary_words_of_real_numbers`）が具体版 `binaryWordRealSum r`、
 人手の `e ∈ {0,1}` を ℝ の元として使う箇所が Lean の `((e : ℕ) : ℝ)`）。 -/
 theorem sum_exp_gval_step2_expansion {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckIdx (r + 1) → ℝ) :
     binaryWordRealSum r (fun ε => Real.exp (F.gval g (finsetOfBinWord ε)))
       = ∏ j : Fin (r + 1),
-          (Real.exp (g (checkIdxOfFin j) * halfSign 1)
-            + Real.exp (g (checkIdxOfFin j) * halfSign 0)) :=
+          (Real.exp (g (checkIdxOfFin j) * (1 - 1 / 2))
+            + Real.exp (g (checkIdxOfFin j) * (0 - 1 / 2))) :=
   calc binaryWordRealSum r (fun ε => Real.exp (F.gval g (finsetOfBinWord ε)))
       = binaryWordRealSum r
           (fun ε => ∏ j : Fin (r + 1), Real.exp (g (checkIdxOfFin j) * halfSign (ε j))) := by
@@ -225,28 +225,34 @@ theorem sum_exp_gval_step2_expansion {r : ℕ} (F : CheckFermiSetup (r + 1)) (g 
           (fun j e => Real.exp (g (checkIdxOfFin j) * halfSign e))).symm
                                                         -- `expansion_of_finite_product_of_two_term_sums_of_real_numbers`
                                                         -- （`r → M_col`、`j → μ`、`a_j^{(e)} → exp(γ(θ̃_μ)h(e))`）を右辺から左辺へ
+    _ = ∏ j : Fin (r + 1),
+          (Real.exp (g (checkIdxOfFin j) * (1 - 1 / 2))
+            + Real.exp (g (checkIdxOfFin j) * (0 - 1 / 2))) := by
+        rw [halfSign_one, halfSign_zero, real_one_minus_half_is_half, zero_sub]
+                                                        -- `halfSign` の値を本文の `e−1/2` に戻す表記の橋渡し
 
 /-- **原文 `trace_of_check_Vprime` Step 2 の展開の行に続く 6 行**:
-`Π_μ(exp(γh(1)) + exp(γh(0))) = Π_μ(exp(γ·1/2) + exp(γh(0))) = Π_μ(exp(γ·1/2) + exp(γ(−1/2)))
+`Π_μ(exp(γ(1−1/2)) + exp(γ(0−1/2))) = Π_μ(exp(γ·1/2) + exp(γ(0−1/2)))
+= Π_μ(exp(γ·1/2) + exp(γ(−1/2)))
 = Π_μ(exp(γ·1/2) + exp(−(γ·1/2))) = Π_μ(exp(γ/2) + exp(−(γ/2))) = Π_μ 2·((exp(γ/2) + exp(−(γ/2)))/2) = Π_μ 2cosh(γ/2)`
 （人手の `M_col` が Lean の `r + 1`、人手の `γ(θ̃_μ)` が Lean の `g (checkIdxOfFin j)`、`h` が `halfSign`。
-各行は人手どおり各因子へ同時に書き換える。6 段は人手の 6 行と 1 対 1 である）。 -/
+各行は人手どおり各因子へ同時に書き換え、6 段は人手の 6 行と 1 対 1 である）。 -/
 theorem prod_step2_cosh {r : ℕ} (g : CheckIdx (r + 1) → ℝ) :
     ∏ j : Fin (r + 1),
-        (Real.exp (g (checkIdxOfFin j) * halfSign 1)
-          + Real.exp (g (checkIdxOfFin j) * halfSign 0))
+        (Real.exp (g (checkIdxOfFin j) * (1 - 1 / 2))
+          + Real.exp (g (checkIdxOfFin j) * (0 - 1 / 2)))
       = ∏ j : Fin (r + 1), 2 * Real.cosh (g (checkIdxOfFin j) / 2) :=
   calc ∏ j : Fin (r + 1),
-        (Real.exp (g (checkIdxOfFin j) * halfSign 1)
-          + Real.exp (g (checkIdxOfFin j) * halfSign 0))
+        (Real.exp (g (checkIdxOfFin j) * (1 - 1 / 2))
+          + Real.exp (g (checkIdxOfFin j) * (0 - 1 / 2)))
       = ∏ j : Fin (r + 1),
           (Real.exp (g (checkIdxOfFin j) * (1 / 2))
-            + Real.exp (g (checkIdxOfFin j) * halfSign 0)) := by
-        rw [halfSign_one]                               -- `def_half_sign_of_binary_value` の `h(1) := ½` を各因子へ同時に
+            + Real.exp (g (checkIdxOfFin j) * (0 - 1 / 2))) := by
+        rw [real_one_minus_half_is_half]                -- `real_one_minus_half_is_half` を各因子へ同時に
     _ = ∏ j : Fin (r + 1),
           (Real.exp (g (checkIdxOfFin j) * (1 / 2))
             + Real.exp (g (checkIdxOfFin j) * (-(1 / 2)))) := by
-        rw [halfSign_zero]                              -- `def_half_sign_of_binary_value` の `h(0) := −(½)` を各因子へ同時に
+        rw [zero_sub]                                   -- `0−a = −a` を各因子へ同時に
     _ = ∏ j : Fin (r + 1),
           (Real.exp (g (checkIdxOfFin j) * (1 / 2))
             + Real.exp (-(g (checkIdxOfFin j) * (1 / 2)))) := by
@@ -364,8 +370,8 @@ theorem trace_Vprime (g : CheckIdx M → ℝ) :
           binaryWordComplexSum_ofReal r _               -- Step 2 の 1 行目: `real_inclusion_preserves_sum_over_binary_words`
                                                         -- （`x_ε → exp(ǧ(ε))`）
       _ = ((∏ j : Fin (r + 1),
-              (Real.exp (g (checkIdxOfFin j) * halfSign 1)
-                + Real.exp (g (checkIdxOfFin j) * halfSign 0)) : ℝ) : ℂ) := by
+              (Real.exp (g (checkIdxOfFin j) * (1 - 1 / 2))
+                + Real.exp (g (checkIdxOfFin j) * (0 - 1 / 2))) : ℝ) : ℂ) := by
           rw [sum_exp_gval_step2_expansion F g]         -- Step 2 の指数法則の 3 行と展開の 2 行
       _ = ((∏ j : Fin (r + 1), 2 * Real.cosh (g (checkIdxOfFin j) / 2) : ℝ) : ℂ) := by
           rw [prod_step2_cosh g]                        -- Step 2 の展開の行に続く 6 行
@@ -443,13 +449,13 @@ theorem exp_neg_gval_step3_product {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : 
         real_exp_of_finite_sum r _                      -- `real_exp_of_finite_sum`（`m → M_col`、`j → μ`、`x_j → (−γ(θ̃_μ))h(ε(μ))`）
 
 /-- **原文 `trace_of_check_Vprime` Step 3 のトレースの鎖の 10・11 行目**（`(·)_ℂ` の中身）:
-`Σ_ε exp(−ǧ(ε)) = Σ_ε Π_μ exp((−γ(θ̃_μ))h(ε(μ))) = Π_μ (exp((−γ(θ̃_μ))h(1)) + exp((−γ(θ̃_μ))h(0)))`
+`Σ_ε exp(−ǧ(ε)) = Σ_ε Π_μ exp((−γ(θ̃_μ))h(ε(μ))) = Π_μ (exp((−γ(θ̃_μ))(1−1/2)) + exp((−γ(θ̃_μ))(0−1/2)))`
 （`sum_exp_gval_step2_expansion` と同じ並び。1 行目は `exp_neg_gval_step3_product` を各項へ）。 -/
 theorem sum_exp_neg_gval_step3_expansion {r : ℕ} (F : CheckFermiSetup (r + 1)) (g : CheckIdx (r + 1) → ℝ) :
     binaryWordRealSum r (fun ε => Real.exp (-(F.gval g (finsetOfBinWord ε))))
       = ∏ j : Fin (r + 1),
-          (Real.exp ((-(g (checkIdxOfFin j))) * halfSign 1)
-            + Real.exp ((-(g (checkIdxOfFin j))) * halfSign 0)) :=
+          (Real.exp ((-(g (checkIdxOfFin j))) * (1 - 1 / 2))
+            + Real.exp ((-(g (checkIdxOfFin j))) * (0 - 1 / 2))) :=
   calc binaryWordRealSum r (fun ε => Real.exp (-(F.gval g (finsetOfBinWord ε))))
       = binaryWordRealSum r
           (fun ε => ∏ j : Fin (r + 1), Real.exp ((-(g (checkIdxOfFin j))) * halfSign (ε j))) := by
@@ -462,6 +468,11 @@ theorem sum_exp_neg_gval_step3_expansion {r : ℕ} (F : CheckFermiSetup (r + 1))
           (fun j e => Real.exp ((-(g (checkIdxOfFin j))) * halfSign e))).symm
                                                         -- `expansion_of_finite_product_of_two_term_sums_of_real_numbers`
                                                         -- （`r → M_col`、`j → μ`、`a_j^{(e)} → exp((−γ(θ̃_μ))h(e))`）を右辺から左辺へ
+    _ = ∏ j : Fin (r + 1),
+          (Real.exp ((-(g (checkIdxOfFin j))) * (1 - 1 / 2))
+            + Real.exp ((-(g (checkIdxOfFin j))) * (0 - 1 / 2))) := by
+        rw [halfSign_one, halfSign_zero, real_one_minus_half_is_half, zero_sub]
+                                                        -- `halfSign` の値を本文の `e−1/2` に戻す表記の橋渡し
 
 /-- **原文 `trace_of_check_Vprime` Step 3**: `tr((V̌')^{-1}) = tr(V̌')`。
 左辺の `F.Vprime (fun i => -(g i))` は人手の `(V̌')^{-1}` の Lean の表し方で、`VprimeUnits_inv` で `↑(F.VprimeUnits g)⁻¹` と付け替える。
@@ -483,8 +494,8 @@ theorem trace_Vprime_inv (g : CheckIdx M → ℝ) :
       _ = ((binaryWordRealSum r (fun ε => Real.exp (-(F.gval g (finsetOfBinWord ε)))) : ℝ) : ℂ) :=
           trace_Vprime_inv_step3 F g                    -- Step 3 のトレースの鎖
       _ = ((∏ j : Fin (r + 1),
-              (Real.exp ((-(g (checkIdxOfFin j))) * halfSign 1)
-                + Real.exp ((-(g (checkIdxOfFin j))) * halfSign 0)) : ℝ) : ℂ) := by
+              (Real.exp ((-(g (checkIdxOfFin j))) * (1 - 1 / 2))
+                + Real.exp ((-(g (checkIdxOfFin j))) * (0 - 1 / 2))) : ℝ) : ℂ) := by
           rw [sum_exp_neg_gval_step3_expansion F g]     -- トレースの鎖の 10・11 行目
       _ = ((∏ j : Fin (r + 1), 2 * Real.cosh ((-(g (checkIdxOfFin j))) / 2) : ℝ) : ℂ) :=
           congrArg (fun x : ℝ => (x : ℂ)) (prod_step2_cosh (fun i => -(g i)))

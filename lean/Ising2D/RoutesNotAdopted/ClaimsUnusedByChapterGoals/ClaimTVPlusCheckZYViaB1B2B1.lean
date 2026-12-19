@@ -1,7 +1,7 @@
 /-
 # `V^{(+)}` による `check(Z)_μ, check(Y)_μ` の共役の、`2×2` 行列 `A(θ~_μ)` による表示
 
-対応する人手証明（正本は `structured-latex/content/eigenvalue_problem_reduction_to_A_theta.ts`）:
+対応する人手証明は `structured-latex/notes/blocks_unreached_from_final_theorems.ts` にある:
 
 * `reduction_to_A_theta_claim_T_V_plus_check_Z_Y_via_B1_B2_B1`
   （ラベル **`T_V_plus_check_Z_Y_via_B1_B2_B1`**）
@@ -37,7 +37,7 @@ namespace Ising2D
 
 variable {M : ℕ}
 
-/-- **人手 `T_V_plus_check_Z_Y_via_B1_B2_B1`**。 -/
+/-- 参照用ノートの行列表示を、既存の具体版から組み立てた主張。 -/
 theorem T_V_plus_check_Z_Y_via_B1_B2_B1 (hM : M ≠ 0) (K : IsingConst) (μ : ℤ) (K1 : ℝ) {K2 : ℝ} (hK2 : 0 < K2)
     (hc1 : (K.c1 : ℂ) = Complex.cosh (2 * K1))
     (hs1 : (K.s1 : ℂ) = Complex.sinh (2 * K1))

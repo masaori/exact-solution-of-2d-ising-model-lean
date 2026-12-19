@@ -38,7 +38,10 @@ theorem plus_projector_as_weighted_sum_of_check_Q {r : ℕ} (F : CheckFermi (r +
     epsProjPlus (r + 1) = epsProjPlus (r + 1) * 1 :=
       (mul_identity_matrix_tensorPow _).symm
     _ = epsProjPlus (r + 1) * binaryWordMatrixSum_tensorPow r
-      (fun ε => F.Qproj (CheckFermi.finsetOfWord ε)) := by rw [F.binWordSum_Qproj]
+      (fun ε => F.Qproj (CheckFermi.finsetOfWord ε)) := by
+        rw [show binaryWordMatrixSum_tensorPow r
+          (fun ε => F.Qproj (CheckFermi.finsetOfWord ε)) = 1 from by
+            simpa only [CheckFermi.finsetOfWord, CheckFermi.wordFinset] using F.sum_Qproj_step2]
     _ = binaryWordMatrixSum_tensorPow r
       (fun ε => epsProjPlus (r + 1) * F.Qproj (CheckFermi.finsetOfWord ε)) :=
         mul_binaryWordMatrixSum_tensorPow r _ _

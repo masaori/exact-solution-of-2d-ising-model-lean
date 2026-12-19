@@ -11,6 +11,7 @@
 必要十分版の特殊化に替えたもの（`q` を取る段・`Q̌_ε q = q`・`M = 1`・最後に約す段は具体版と共通）。
 -/
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimEpsilonEigenvalueOnCheckQ
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimCheckEpsilonParityForm
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimZeroScalarMultipleAndMatrixSumCommutativeFromNecSuf
 import Ising2D.NecSuf.SignReversalOnGeneratorVector
 import Ising2D.NecSuf.SignAfterReplacingComponents
@@ -187,7 +188,7 @@ theorem epsilon_mul_Qproj_eq_smul_parityProd_mul_of_necSuf (T : Finset (Fin M)) 
 theorem epsilon_eq_parityProd_succ_of_necSuf {r : ℕ} (F : CheckFermi (r + 1)) :
     epsilon (r + 1) = (F.eta Finset.univ * (-1 : ℂ) ^ (r + 1)) • finiteMatrixProduct r F.parityFactor :=
   NecSuf.eq_smul_of_mul_eq_smul_mul' r (epsilon (r + 1)) F.parityProd _ (fun ε => F.Qproj (finsetOfWord ε))
-    ((Ising2D.binaryWordMatrixSum_tensorPow_eq_binWordSum r _).symm.trans (binWordSum_Qproj F))
+    ((Ising2D.binaryWordMatrixSum_tensorPow_eq_binWordSum r _).symm.trans (sum_Qproj_step2 F))
     (fun ε => F.epsilon_mul_Qproj_eq_smul_parityProd_mul_of_necSuf (finsetOfWord ε))
 
 end CheckFermi

@@ -22,7 +22,7 @@
 人手の `log`（`def_real_logarithm_positive`）は `Real.log` で、その `exp(log z) = z`・`log(exp x) = x` は具体版 `real_exp_log_and_log_exp` で引く。
 人手の `cosh`・`sinh`（`def_cosh_sinh`）は `Real.cosh`・`Real.sinh` で、定義の式は具体版 `real_cosh_sinh_eq` で引く。
 `√` の値（`definition_of_sqrt_r_positive`）は具体版 `real_sqrt_nonneg_and_sq` で引く。その一意性（`sqrt_nonnegative_existence_uniqueness`）は
-具体版の宣言が無いので、非負の数の二乗が等しければ数も等しいことを述べる mathlib の `pow_left_inj₀` で読む。
+具体版 `sqrt_nonnegative_existence_uniqueness` で引く。
 mathlib の `Real.arcosh_nonneg`・`Real.cosh_arcosh`・`Real.sqrt_sq` は使わない。
 -/
 import Mathlib.Analysis.SpecialFunctions.Arcosh
@@ -33,6 +33,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPowerOfRealOneIsOne
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfRealZeroIsZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimSqrtNonnegativeExistenceUniqueness
 
 namespace Ising2D
 
@@ -158,7 +159,8 @@ theorem arccosh_properties_3 {y t : ℝ} (hy : 1 ≤ y) (ht : 0 ≤ t) (hc : Rea
   have hsr : Real.sinh t = √(y ^ 2 - 1) := by
     have hr := real_sqrt_nonneg_and_sq (y ^ 2 - 1) (real_arcosh_eq hy).1
                                         -- `definition_of_sqrt_r_positive`: `r ≥ 0` と `r² = y² − 1`（`r` の定め方）
-    exact (pow_left_inj₀ hs hr.1 two_ne_zero).mp (hsq.trans hr.2.symm)
+    exact (sqrt_nonnegative_existence_uniqueness (y ^ 2 - 1) (real_arcosh_eq hy).1).unique
+      ⟨hs, hsq⟩ ⟨hr.1, hr.2⟩
                                         -- `sinh t ≥ 0`、`(sinh t)² = y² − 1` と √ の一意性（`sqrt_nonnegative_existence_uniqueness`）
   calc t
       = Real.log (Real.exp t) := (real_exp_log_and_log_exp.2 t).symm

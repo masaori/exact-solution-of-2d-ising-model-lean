@@ -784,11 +784,6 @@ theorem nOp_mul_Qproj_and_Qproj_mul_nOp {M : ℕ} (F : CheckFermi M) (ν : Fin M
       F.Qproj T * F.nOp ν = (if ν ∈ T then (1 : ℂ) else 0) • F.Qproj T :=
   ⟨nOp_mul_Qproj F ν T, Qproj_mul_nOp F ν T⟩
 
-/-- **原文 (3) の `ε_ν = 1` の場合**: `ň_νQ̌_ε = Q̌_ε`（`ε_ν = 1` は Lean の `ν ∈ T`）。 -/
-theorem nOp_mul_Qproj_of_mem {ν : Fin M} {T : Finset (Fin M)} (hν : ν ∈ T) :
-    F.nOp ν * F.Qproj T = F.Qproj T := by
-  rw [(F.nOp_mul_Qproj_and_Qproj_mul_nOp ν T).1, if_pos hν, one_smul_tensorPow]
-
 /-- **原文 (3) の `ε_ν = 0` の場合**: `ň_νQ̌_ε = O`（`ε_ν = 0` は Lean の `ν ∉ T`）。 -/
 theorem nOp_mul_Qproj_of_notMem {ν : Fin M} {T : Finset (Fin M)} (hν : ν ∉ T) :
     F.nOp ν * F.Qproj T = 0 := by

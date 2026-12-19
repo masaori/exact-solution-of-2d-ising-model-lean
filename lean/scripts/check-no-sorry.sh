@@ -1741,7 +1741,6 @@ targets=(
   Ising2D.TVPlus_apply_checkY
   Ising2D.TVPlus_checkZ_checkY
   Ising2D.TVPlus_checkZ_checkY_of_necSuf
-  Ising2D.T_V_plus_check_Z_Y_via_B1_B2_B1
   Ising2D.V_plus_eq_c_exp_sum_gamma_check_number_operator
   Ising2D.A_theta_tilde_diagonalization_lambda_exp_gamma_and_V_plus_exponential_form
   Ising2D.V_plus_eigenvalues_with_c_value_and_strict_maximum
@@ -2806,7 +2805,6 @@ targets=(
   Ising2D.CheckFermi.neg_one_pow_mul_self
   Ising2D.CheckFermi.epsilon_mul_Qproj_eq_smul_parityProd_mul
   Ising2D.CheckFermi.finsetOfWord
-  Ising2D.CheckFermi.binWordSum_Qproj
   Ising2D.binaryWordMatrixSum_tensorPow_eq_binWordSum
   Ising2D.CheckFermi.finiteMatrixProductOmitting_tensorPow_eq_finProdLeftOmitting
   Ising2D.CheckFermi.epsilon_eq_parityProd_succ
@@ -3668,6 +3666,9 @@ trap 'rm -f "$axiom_check_file"' EXIT
 {
   echo "import Ising2D"
   echo "import Ising2D.EigenvalueProblem.FullSpectrumOfTransferMatrix.TransferMatrixFullSpectrumEndToEnd"
+  echo "import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimCheckEpsilonParityForm"
+  echo "import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimMaxEigenvectorInEvenSectorViaTraceOfEpsilonVPlus"
+  echo "import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimTVPlusCheckZYViaB1B2B1"
   for t in "${targets[@]}"; do
     echo "#print axioms $t"
   done

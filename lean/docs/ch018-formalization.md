@@ -158,7 +158,7 @@
 | **`Ising2D.vPlusDataOf_eta_univ_eq_one`** | **`η_{(1,…,1)} = +1`**（具体的な `V^{(+)}`、`vPlusDataOf`） | **(1)** の 3 行の含意（`trace_of_epsilon_V_plus` の等号と `∈ ℝ_{>0}` の読み方、`z > 0` の定め方、`trace_of_epsilon_V_plus_via_check_eigenvalues` (3) の `⟸`） |
 | `CheckFermi.eta_eq_neg_one_pow_sub_card` / `eta_eq_neg_one_pow_add_card` | `η_ε = (−1)^{M−|ε|}` / `η_ε = (−1)^{M+|ε|}` | (2) の鎖の 1〜3 行 / 3〜8 行（`η_{(1,…,1)} = 1` を仮定 `heta` で受け取る） |
 | `CheckFermi.epsilon_mul_Qproj_eq_neg_one_pow_add_card` | `εQ̌_ε = (−1)^{M+|ε|}Q̌_ε` | (2) の行列の式 2 行 |
-| `CheckFermi.epsilon_eq_neg_one_pow_smul_parityProd` | `ε = (−1)^M ∏_μ(I − 2ň_μ)` | (3) の 3 行 |
+| `CheckFermi.epsilon_eq_neg_one_pow_smul_parityProd`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimCheckEpsilonParityForm.lean`） | `ε = (−1)^M ∏_μ(I − 2ň_μ)` | 参照用ノートの 3 行 |
 | `CheckFermi.epsilon_mul_Qproj_univ_of_eta` | `εQ̌_{(1,…,1)} = Q̌_{(1,…,1)}` | (4) の 1 つ目の鎖 3 行 |
 | `CheckFermi.Qproj_univ_mulVec_of_mem_range` | `y = Q̌_{(1,…,1)}x` なら `Q̌_{(1,…,1)}y = y` | (4) の 2 つ目の鎖 4 行（3 行目の冪等性は仮定 `hidem` で受け取る） |
 | `CheckFermi.epsilon_mulVec_of_mem_range_univ` | `y = Q̌_{(1,…,1)}x` なら `εy = y` | (4) の 3 つ目の鎖 4 行（冪等性は仮定 `hidem` で受け取る） |
@@ -166,13 +166,13 @@
 | `Ising2D.checkFermiOf_Qproj_univ_mul_self` | `Q̌_{(1,…,1)}Q̌_{(1,…,1)} = Q̌_{(1,…,1)}`（人手と 1 対 1 の `CheckFermiSetup.Qproj_mul_self` から運んだもの） | (4) の 2 つ目の鎖の 3 行目が引く `check_joint_eigenspace_decomposition` (1) |
 | `Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf` | `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)}`（具体的な `V^{(+)}`、`CheckFermiSetup` の `Q̌`。一般の `Ising2D.eigenspace_VPlus_max_eq_range_Qproj_univ` の特殊化。その仮定 `hR`・`hL` は `eigenvalues_of_V_plus` (1) の具体版 `Ising2D.VPlus_mul_Qproj_checkFermiSetupOf` で埋める） | `max_eigenvalue_of_V_plus_simple` (3) の集合の等号 |
 | `Ising2D.eigenspace_VPlus_max_subset_evenSector` | `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}` | (4) の言い換えの 2 行 |
-| **`Ising2D.max_eigenvector_in_even_sector`** | **(1)〜(4)** と言い換え（具体的な `V^{(+)}`。仮定は `IsingParam` の `K_1, K_2 > 0` と `2 ≤ M`） | **主張** |
+| **`Ising2D.max_eigenvector_in_even_sector`** | **(1)、(2)、(4)** と言い換え（具体的な `V^{(+)}`。仮定は `IsingParam` の `K_1, K_2 > 0` と `2 ≤ M`） | **主張** |
 
-#### `EigenvalueProblem/EigenvectorOfMaxEigenvalue/ClaimMaxEigenvectorInEvenSectorViaTraceOfEpsilonVPlus.lean`（ラベル `max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus`）
+#### `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimMaxEigenvectorInEvenSectorViaTraceOfEpsilonVPlus.lean`（参照用ノートの主張）
 
 | Lean の名前 | 内容 | 人手証明 |
 | --- | --- | --- |
-| `Ising2D.max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus` | (1) `tr(εV^{(+)}) = (2e^{−K_2}cosh K_1)^M + (2e^{K_2}sinh K_1)^M` かつ実部が正（`V^{(+)}` は人手 `def_V_plus` の `VPlusOfTransfer`。`trace_of_epsilon_V_plus` そのもの）、(2) `Q̌_{(1,…,1)}` の像の元 `y` は `εy = y`（仮定は `IsingParam` の `K_1, K_2 > 0` と `2 ≤ M`） | 章末の主張の (1)・(2) |
+| `Ising2D.max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus` | (1) `tr(εV^{(+)}) = (2e^{−K_2}cosh K_1)^M + (2e^{K_2}sinh K_1)^M` かつ実部が正（`V^{(+)}` は人手 `def_V_plus` の `VPlusOfTransfer`。`trace_of_epsilon_V_plus` そのもの）、(2) `Q̌_{(1,…,1)}` の像の元 `y` は `εy = y`（仮定は `IsingParam` の `K_1, K_2 > 0` と `2 ≤ M`） | 参照用ノートの主張の (1)・(2) |
 
 #### `c_plus_equals_Lambda_half_integer`（`TheoremCPlusEqualsLambda.lean` の準備と `TheoremOnsagerUnconditional.lean` の本体）
 

@@ -180,7 +180,10 @@ theorem trace_epsilon_mul_V_step1 {r : ℕ} {F : CheckFermi (r + 1)} (D : VPlusD
       = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V * 1) := by rw [mul_identity_matrix_tensorPow]
                                                         -- `identity_matrix_is_right_unit_of_mat_mult`（`A → εV^{(+)}`）を右辺から左辺へ
     _ = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (epsilon (r + 1) * D.V * binaryWordMatrixSum_tensorPow r (fun ε => F.Qproj (CheckFermi.finsetOfWord ε))) := by
-        rw [CheckFermi.binWordSum_Qproj F]              -- `check_joint_eigenspace_decomposition` (2) を右辺から左辺へ
+        rw [show binaryWordMatrixSum_tensorPow r
+          (fun ε => F.Qproj (CheckFermi.finsetOfWord ε)) = 1 from by
+            simpa only [CheckFermi.finsetOfWord, CheckFermi.wordFinset] using F.sum_Qproj_step2]
+                                                        -- `check_joint_eigenspace_decomposition` (2) を右辺から左辺へ
     _ = tensorPowTrace (card_conf_is_at_least_one (r + 1)) (binaryWordMatrixSum_tensorPow r (fun ε => epsilon (r + 1) * D.V * F.Qproj (CheckFermi.finsetOfWord ε))) := by
         rw [mul_binaryWordMatrixSum_tensorPow]          -- `sum_over_binary_words_distributes_in_right_factor`
                                                         -- （`C → εV^{(+)}`、`X_ε → Q̌_ε`）
@@ -374,7 +377,7 @@ theorem eta_mul_checkLambda_eq_checkT_mul_checkH {r : ℕ} {F : CheckFermi (r + 
   calc F.eta (CheckFermi.finsetOfWord ε) * ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
       = (F.eta Finset.univ * (-1 : ℂ) ^ ((r + 1) - (CheckFermi.finsetOfWord ε).card))
           * ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) := by
-        rw [F.epsilon_eigenvalue_on_check_Q.2.2.1]      -- `epsilon_eigenvalue_on_check_Q` (3)
+        rw [F.epsilon_eigenvalue_on_check_Q.2.2]      -- `epsilon_eigenvalue_on_check_Q` (3)
     _ = (F.eta Finset.univ * ((∏ μ, checkU (ε μ) : ℝ) : ℂ))
           * ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) := by
         rw [checkU_prod_univ_eq_neg_one_pow r ε]        -- Step 2 の最後の鎖を右辺から左辺へ

@@ -22,12 +22,11 @@
 | (1) 3 行の含意 | `vPlusDataOf_eta_univ_eq_one`（具体的な `V^{(+)}`） |
 | (2) 8 行の鎖 | `CheckFermi.eta_eq_neg_one_pow_sub_card`（1〜3 行）・`CheckFermi.eta_eq_neg_one_pow_add_card`（3〜8 行） |
 | (2) 行列の式 2 行 | `CheckFermi.epsilon_mul_Qproj_eq_neg_one_pow_add_card` |
-| (3) 3 行 | `CheckFermi.epsilon_eq_neg_one_pow_smul_parityProd` |
 | (4) `εQ̌_{(1,…,1)} = Q̌_{(1,…,1)}` の 3 行 | `CheckFermi.epsilon_mul_Qproj_univ_of_eta` |
 | (4) `Q̌_{(1,…,1)}y = y` の 4 行 | `CheckFermi.Qproj_univ_mulVec_of_mem_range`（3 行目の冪等性は `checkFermiOf_Qproj_univ_mul_self`） |
 | (4) `εy = y` の 4 行 | `CheckFermi.epsilon_mulVec_of_mem_range_univ` |
 | (4) 言い換えの 2 行 `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}` | `eigenspace_VPlus_max_subset_evenSector`（1 行目は `eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf`） |
-| 主張 (1)〜(4) | `max_eigenvector_in_even_sector` |
+| 主張 (1)、(2)、(4) | `max_eigenvector_in_even_sector` |
 
 (2)〜(4) の鎖は (1) の結論 `η_{(1,…,1)} = +1` だけを使うので、`CheckFermi` について仮定 `heta` で受け取る形で置く。
 人手の主張は具体的な `V^{(+)}`（`vPlusDataOf`）について述べるので、主張 `max_eigenvector_in_even_sector` は
@@ -36,7 +35,7 @@
 人手の「ℂ の積の結合律・単位元」（`complex_numbers_form_a_field`）は具体版の取り出し補題（`complex_numbers_form_a_field_mul_assoc` など）で当てる。
 「可換な二数の冪の積」「`1_ℂ^k = 1_ℂ`」「非負の指数の指数法則」（`def_power_of_complex_number` からの帰納法）は mathlib の
 `mul_pow`・`one_pow`・`pow_add` を引き、(2) の 7 行目の指数
-`(M_col − |ε|) + |ε| = M_col` は (P2) と `Nat.sub_add_cancel` で閉じる。(4) の 2 つ目と 3 つ目の鎖の `mat_mult_associative` は、mathlib の `Matrix.mulVec_mulVec` を引く。
+`(M_col − |ε|) + |ε| = M_col` は (P2) と `Nat.sub_add_cancel` で閉じる。(4) の 2 つ目と 3 つ目の鎖の `mat_mult_associative` は、具体版 `mat_mult_associative_mulVec_tensorPow` を引く。
 
 `max_eigenvalue_of_V_plus_simple`・`check_joint_eigenspace_decomposition` と 1 対 1 の Lean は `CheckFermiSetup`（添字 `CheckIdx M`）の
 上にあり、この章の鎖は `CheckFermi`（添字 `Fin M`）の上にある。具体的な `ψ̌` から作った二つの `Q̌_ε` が同じ行列であることを
@@ -49,6 +48,7 @@ import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.ClaimTraceEpsilonVPl
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimVPlusDataFromEigenvaluesOfVPlus
 import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.TheoremEigenvaluesVPlusForCheckFermiSetupOf
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.ClaimEpsilonIsRealSymmetric
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
@@ -82,7 +82,7 @@ theorem card_le_of_finset (T : Finset (Fin M)) : T.card ≤ M :=
           Finset.card_le_card (Finset.subset_univ T)         -- 人手 2: 有限集合の部分集合の元の個数は全体以下
     _ = M := by rw [Finset.card_univ, Fintype.card_fin]      -- 人手 3: `def_check_index_set` の `𝓜̌ = {1,…,M_col}`
 
-/-! ## (2)〜(4) の鎖（(1) の結論 `η_{(1,…,1)} = +1` を仮定 `heta` で受け取る） -/
+/-! ## (2) と (4) の鎖（(1) の結論 `η_{(1,…,1)} = +1` を仮定 `heta` で受け取る） -/
 
 namespace CheckFermi
 
@@ -92,7 +92,7 @@ variable (F : CheckFermi M)
 theorem eta_eq_neg_one_pow_sub_card (heta : F.eta Finset.univ = 1) (T : Finset (Fin M)) :
     F.eta T = (-1 : ℂ) ^ (M - T.card) :=
   calc F.eta T
-      = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) := F.epsilon_eigenvalue_on_check_Q.2.2.1 T  -- 人手 1: `epsilon_eigenvalue_on_check_Q` (3)
+      = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) := F.epsilon_eigenvalue_on_check_Q.2.2 T  -- 人手 1: `epsilon_eigenvalue_on_check_Q` (3)
     _ = 1 * (-1 : ℂ) ^ (M - T.card) := by rw [heta]                            -- 人手 2: (1)
     _ = (-1 : ℂ) ^ (M - T.card) := complex_numbers_form_a_field_one_mul _      -- 人手 3: `1_ℂ` は乗法の単位元
 
@@ -118,14 +118,6 @@ theorem epsilon_mul_Qproj_eq_neg_one_pow_add_card (heta : F.eta Finset.univ = 1)
     _ = (-1 : ℂ) ^ (M + T.card) • F.Qproj T := by
           rw [F.eta_eq_neg_one_pow_add_card heta T]                            -- 人手 2: 上の鎖の `η_ε = (-1)^{M_col+|ε|}`
 
-/-- **人手 (3)**: `ε = (-1)^{M_col} ∏_μ (I - 2ň_μ)`。 -/
-theorem epsilon_eq_neg_one_pow_smul_parityProd (heta : F.eta Finset.univ = 1) :
-    epsilon M = (-1 : ℂ) ^ M • F.parityProd :=
-  calc epsilon M
-      = (F.eta Finset.univ * (-1 : ℂ) ^ M) • F.parityProd := F.epsilon_eigenvalue_on_check_Q.2.2.2  -- 人手 1: `epsilon_eigenvalue_on_check_Q` (4)
-    _ = (1 * (-1 : ℂ) ^ M) • F.parityProd := by rw [heta]                             -- 人手 2: (1)
-    _ = (-1 : ℂ) ^ M • F.parityProd := by rw [complex_numbers_form_a_field_one_mul]   -- 人手 3: `1_ℂ` は乗法の単位元
-
 /-- **人手 (4) の 1 つ目の鎖**: `εQ̌_{(1,…,1)} = Q̌_{(1,…,1)}`。 -/
 theorem epsilon_mul_Qproj_univ_of_eta (heta : F.eta Finset.univ = 1) :
     epsilon M * F.Qproj (Finset.univ : Finset (Fin M)) = F.Qproj Finset.univ :=
@@ -144,7 +136,7 @@ theorem Qproj_univ_mulVec_of_mem_range
   calc F.Qproj Finset.univ *ᵥ y
       = F.Qproj Finset.univ *ᵥ (F.Qproj Finset.univ *ᵥ x) := by rw [← hy]   -- 人手 1: `y` の取り方
     _ = (F.Qproj Finset.univ * F.Qproj Finset.univ) *ᵥ x :=
-          Matrix.mulVec_mulVec _ _ _                                       -- 人手 2: `mat_mult_associative`
+          (mat_mult_associative_mulVec_tensorPow _ _ _).symm               -- 人手 2: `mat_mult_associative`
     _ = F.Qproj Finset.univ *ᵥ x := by rw [hidem]                          -- 人手 3: `check_joint_eigenspace_decomposition` (1)
     _ = y := hy.symm                                                       -- 人手 4: `y` の取り方
 
@@ -157,7 +149,7 @@ theorem epsilon_mulVec_of_mem_range_univ (heta : F.eta Finset.univ = 1)
       = epsilon M *ᵥ (F.Qproj Finset.univ *ᵥ y) := by
           rw [F.Qproj_univ_mulVec_of_mem_range hidem hy]                   -- 人手 1: 直前の鎖の `Q̌y = y`
     _ = (epsilon M * F.Qproj Finset.univ) *ᵥ y :=
-          Matrix.mulVec_mulVec _ _ _                                       -- 人手 2: `mat_mult_associative`
+          (mat_mult_associative_mulVec_tensorPow _ _ _).symm               -- 人手 2: `mat_mult_associative`
     _ = F.Qproj Finset.univ *ᵥ y := by
           rw [F.epsilon_mul_Qproj_univ_of_eta heta]                        -- 人手 3: 1 つ目の鎖
     _ = y := F.Qproj_univ_mulVec_of_mem_range hidem hy                     -- 人手 4: 直前の鎖の `Q̌y = y`
@@ -256,7 +248,6 @@ theorem eigenspace_VPlus_max_subset_evenSector (P : IsingParam) (hM2 : 2 ≤ M) 
 /-- **人手 `max_eigenvector_in_even_sector`**（`K_1, K_2 > 0` は `IsingParam` が持つ。`M_col ≥ 2`）:
 (1) `η_{(1,…,1)} = +1`、
 (2) `η_ε = (-1)^{M_col−|ε|} = (-1)^{M_col+|ε|}`、`εQ̌_ε = (-1)^{M_col+|ε|}Q̌_ε`、
-(3) `ε = (-1)^{M_col}∏_μ(I − 2ň_μ)`、
 (4) `im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`（`im Q̌_{(1,…,1)}` の元は `Q̌_{(1,…,1)} *ᵥ x`、`𝓕^{(+)}` の元であることは `ε *ᵥ y = y`）、
 すなわち `{x | V^{(+)}x = Λ̌_max x} = im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`（`eigenspace_VPlus_max_subset_evenSector`）。
 (4) の第 1 の形 `∀ x, ε(Q̌_{(1,…,1)}x) = Q̌_{(1,…,1)}x` は、最後の包含を像の元ごとに書いたもので、内容は同じである。 -/
@@ -267,7 +258,6 @@ theorem max_eigenvector_in_even_sector (P : IsingParam) (hM2 : 2 ≤ M) :
         ∧ (checkFermiOf P (by omega : M ≠ 0)).eta T = (-1 : ℂ) ^ (M + T.card)
         ∧ epsilon M * (checkFermiOf P (by omega : M ≠ 0)).Qproj T
             = (-1 : ℂ) ^ (M + T.card) • (checkFermiOf P (by omega : M ≠ 0)).Qproj T)
-    ∧ epsilon M = (-1 : ℂ) ^ M • (checkFermiOf P (by omega : M ≠ 0)).parityProd
     ∧ (∀ x : Conf M → ℂ,
         epsilon M *ᵥ ((checkFermiOf P (by omega : M ≠ 0)).Qproj (Finset.univ : Finset (Fin M)) *ᵥ x)
           = (checkFermiOf P (by omega : M ≠ 0)).Qproj Finset.univ *ᵥ x)
@@ -288,7 +278,14 @@ theorem max_eigenvector_in_even_sector (P : IsingParam) (hM2 : 2 ≤ M) :
   exact ⟨heta,
     fun T => ⟨F.eta_eq_neg_one_pow_sub_card heta T, F.eta_eq_neg_one_pow_add_card heta T,
       F.epsilon_mul_Qproj_eq_neg_one_pow_add_card heta T⟩,
-    F.epsilon_eq_neg_one_pow_smul_parityProd heta,
     fun x => F.epsilon_mulVec_of_mem_range_univ heta hidem rfl, hsub.1, hsub.2⟩
+
+
+/-- 人手 `max_eigenvector_in_even_sector` (4) の射影像に対する形。 -/
+theorem max_eigenvector_univ_even (P : IsingParam) (hM2 : 2 ≤ M)
+    (z : Conf M → ℂ) :
+    epsilon M *ᵥ ((checkFermiOf P (by omega : M ≠ 0)).Qproj Finset.univ *ᵥ z)
+      = (checkFermiOf P (by omega : M ≠ 0)).Qproj Finset.univ *ᵥ z :=
+  (max_eigenvector_in_even_sector P hM2).2.2.1 z
 
 end Ising2D
