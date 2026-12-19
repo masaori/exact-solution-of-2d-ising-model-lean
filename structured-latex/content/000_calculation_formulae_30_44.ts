@@ -1568,6 +1568,7 @@ i\,i
     kind: "claim",
     title: { tex: String.raw`\exp(i\pi_{\mathbb C})=-1_{\mathbb C}` },
     labels: ["exp_of_i_pi_is_minus_one"],
+    lean: ["Ising2D.exp_of_i_pi_is_minus_one"],
     statement: [
       paragraph([
         math(String.raw`\pi`),
@@ -1625,6 +1626,7 @@ i\,i
     kind: "claim",
     title: { tex: String.raw`\exp\bigl(i(2\pi\,\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\bigr)=1_{\mathbb C}` },
     labels: ["exp_of_i_two_pi_integer_is_one"],
+    lean: ["Ising2D.exp_of_i_two_pi_integer_is_one"],
     statement: [
       paragraph([
         math(String.raw`n\in\mathbb Z`),
