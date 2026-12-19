@@ -118,14 +118,31 @@ theorem jw_anticomm (μ ν : Fin M) (A B : Matrix (Fin 2) (Fin 2) ℂ)
   have hlt := finIndexToZZ_lt_iff_val_lt M
   rcases lt_trichotomy (finIndexToZZ M μ) (finIndexToZZ M ν) with h | h | h
   · -- `μ < ν`: 食い違うのはサイト `μ`（`σ^x` と `A`）
-    refine siteProd_anticomm_of_single_site _ _ μ ?_ ?_
-    · rw [jwFamily_of_lt ((hlt μ ν).1 h), jwFamily_self, hAx, neg_neg]
-    · intro i hi
+    have hj : (jwFamily ν B) μ * (jwFamily μ A) μ =
+        -((jwFamily μ A) μ * (jwFamily ν B) μ) := by
+      rw [jwFamily_of_lt ((hlt μ ν).1 h), jwFamily_self, hAx, neg_neg]
+    have hcomm : ∀ i, i ≠ μ →
+        (jwFamily ν B) i * (jwFamily μ A) i =
+          (jwFamily μ A) i * (jwFamily ν B) i := by
+      intro i hi
       rcases lt_trichotomy (finIndexToZZ M i) (finIndexToZZ M μ) with h1 | h1 | h1
       · rw [jwFamily_of_lt ((hlt i μ).1 h1), jwFamily_of_lt ((hlt i ν).1 (lt_trans h1 h))]
       · exact absurd (hinj i μ h1) hi
       · -- `Iσ = σ`・`σI = σ`（`identity_matrix_is_left_unit_of_mat_mult`・`identity_matrix_is_right_unit_of_mat_mult`）
         rw [jwFamily_of_gt ((hlt μ i).1 h1), identity_matrix_mul, mul_identity_matrix]
+    have hswap : siteProd M (jwFamily ν B) * siteProd M (jwFamily μ A) =
+        -(siteProd M (jwFamily μ A) * siteProd M (jwFamily ν B)) := by
+      rw [← siteProd_mul, ← siteProd_mul]
+      have hfam : (jwFamily ν B * jwFamily μ A : Fin M → Matrix (Fin 2) (Fin 2) ℂ) =
+          Function.update (jwFamily μ A * jwFamily ν B) μ
+            ((-1 : ℂ) • ((jwFamily μ A * jwFamily ν B) μ)) := by
+        funext i
+        by_cases hi : i = μ
+        · subst i
+          simpa only [Pi.mul_apply, Function.update_self, neg_one_smul] using hj
+        · simpa only [Pi.mul_apply, Function.update_of_ne hi] using hcomm i hi
+      rw [hfam, siteProd_update_smul, Function.update_eq_self, neg_one_smul]
+    rw [hswap, add_neg_cancel]
   · -- `μ = ν`: 食い違うのはサイト `μ`（`A` と `B`）
     have he : μ = ν := hinj μ ν h
     refine siteProd_anticomm_of_single_site _ _ μ ?_ ?_
