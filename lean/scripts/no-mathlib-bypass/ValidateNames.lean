@@ -1,5 +1,6 @@
 import Ising2D
 import Mathlib.Algebra.Ring.Identities
+import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 open Lean
 
 #eval show CoreM Unit from do

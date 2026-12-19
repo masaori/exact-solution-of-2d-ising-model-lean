@@ -279,3 +279,5 @@ V1_minus_half_invertible	Matrix.isUnit_exp	1:Complex
 conjugation_commutes_with_matrix_exp	Matrix.exp_conj	1:Complex
 complex_one_ne_negative_complex_one	Ring.neg_one_ne_one_of_char_ne_two	0:Complex
 inclusion_zz_to_rr_preserves_sum_of_nonnegatives	Int.cast_add	0:Real
+set_of_eigenvalues_of_W_is_finite	Module.End.finite_hasEigenvalue	0:Complex
+scalar_identity_commutes	Matrix.scalar_commute	1:Complex
