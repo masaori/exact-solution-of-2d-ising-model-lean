@@ -204,4 +204,9 @@ theorem relation_of_gamma_2_theta_tilde (P : IsingParam) {M : ℕ} (hM : M ≠ 0
     sqrtCC_neg_gamma2_mul_gamma2_neg P.const (thetaTilde M μ) hr, hpos,
     sqrtCC_gamma2_mul_gamma2_neg P.const (thetaTilde M μ) hr, gamma2_neg_thetaTilde_ne_zero P hM μ⟩
 
+/-- **原文 `relation_of_gamma_2_theta_tilde` (3)** の `|γ₂(θ̃_μ)| > 0` を主の関係式から取り出す。 -/
+theorem relation_of_gamma_2_theta_tilde_abs_pos (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
+    0 < absGamma2 P.const (thetaTilde M μ) :=
+  (relation_of_gamma_2_theta_tilde P hM μ).2.2.2.2.2.1
+
 end Ising2D
