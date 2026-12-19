@@ -3,6 +3,7 @@
 kronecker_multilinear	変更	c00afe292150c14f	欠け	クロネッカー積の各因子についての線型性の証明で、有限個の行列の和とスカラー倍の成分表示に使う主張の引用を補い、複素数の分配律・結合律・可換律を各式変形の行に明記した。
 column_matrix_times_diagonal_matrix_scales_columns	変更	e5d5589b3732bb5e	引用	列行列の定義を使う式変形の根拠を、その定義のブロックへの引用に直した。
 real_bilinear_value_of_symmetric_matrix_is_symmetric	変更	37afafc7ea7d2e92	組み・引用	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。 実数で述べる理由として psd_cauchy_schwarz と熱力学極限の章での使い方を紹介する文を外し、参照用ノート notes/non_ground_citation_sentences.ts へ移した（2026-12-13）。
+real_bilinear_value_of_normalized_vector	変更	47781fd573f735bf	移す・引用	主張の結論の後にあった使用先と証明方法の説明を参照用ノートへ移した。平方根の存在への引用はこの主張の証明の根拠ではない。主張の結論と証明は不変。
 real_bilinear_value_is_additive_in_right_vector	変更	cb6507eecfb90e95	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
 real_bilinear_value_is_additive_in_left_vector	変更	b5db55045560289c	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
 real_bilinear_value_with_nonnegative_entries_is_nonnegative	変更	8f7e42c29cffcfc4	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。

@@ -1360,6 +1360,8 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 
 三角関数・円周率の性質は、それを使う章の具体版も合わせて最終定理への繋がりを確かめる。使う章は三角関数の行全体の完了を待たず、必要な性質の具体版ができた項目から進める。
 
+2026-12-19: 正規化した実ベクトルの二次形式の主張では、証明に使わない平方根の存在の説明を参照用ノートへ移し、残る一対一の引用差を解消した。
+
 | ゴール | 行 | 状態 | 依存 | 備考 |
 |---|---|---|---|---|
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 進行中（複素絶対値の定義と基本性質 (1)〜(5) を本文へ接続） | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
@@ -1371,7 +1373,6 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 熱力学極限の最大固有値と半整数運動量の積の一対一 | 進行中（有限和の複素包含と非負性、スカラー倍の結合則、単位行列・行列和の作用、単位係数、二進語の行列和の分配律、虚数単位の共役、ノルムの平方の正値性を本文へ接続） | 同時固有空間の一次元性で使う線型空間の証明経路 | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean` と `TheoremCPlusEqualsLambda.lean` を、本文 `c_plus_equals_Lambda_half_integer` の残る一対一の行へ合わせる |
 | 一対一 | 比熱の対数発散の一対一 | 進行中（本文の数値境界と誤差49の評価を具体版へ接続し、最終定理が使わない極限と発散を参照用へ移した。定義と等方ガンマの対応を修正し、三角関数の引用差 1 行が残る） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean` と本文 `specific_heat_log_divergence` の残る引用を合わせる |
 | 一対一 | 二階導関数の対数発散の一対一 | 進行中（本文どおり二階導関数の発散を最終結論へ加え、絶対値・有限和・指数関数の具体補題へ接続。正の積と逆数の根拠を揃え、残る三角関数の引用 1 行は上流の対応） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSecondDerivativeLogDivergence.lean` と本文 `second_derivative_log_divergence` の引用を合わせる |
-| 一対一 | 正規化した実ベクトルの二次形式を本文に合わせる | 進行中（平方根の存在の引用1行が残る） | 平方根の具体補題との対応 | `ThermodynamicLimit/RowLimitAndMaxEigenvalue/ClaimRealBilinearValueOfNormalizedVector.lean` の引用差2行を本文の証明経路に合わせる |
 | 一対一 | 熱力学極限と臨界点の章の残りの一対一 | 進行中（ε の複素数体、W の非零項、偶セクターの行列和、Rayleigh 上限の定義、トレース上界、ガンマ係数の微分に使う双曲線余弦の導関数と平方根、臨界点の恒等式に使う平方根の一意性、積分 G の定義、零ベクトルのノルムの絶対値を具体版へ接続） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `ThermodynamicLimit/`・`CriticalPoint/` のうち上の個別行と二階導関数のファイルを除く。12/13 に書き直した臨界点の章の段と実数解析の具体版を合わせる |
 | 一対一 | 分配関数の転送行列記号の一対一 | 依存待ち（全スピン反転行列の二乗と V₂ の表示は接続済み） | 数学的道具立てのクロネッカー積の積の具体版を本文の六行に合わせ、対応欄へ登録する | V₂ の証明は具体版 `siteProd_mul` を使うが、その証明と本文 `kronecker_product_rule` (1) の対応が未整備 |
 | 一対一 | 分配関数の射影と Jordan–Wigner の残りの一対一 | 依存待ち（可換性・平方根・スカラー倍の引用は接続済み） | 数学的道具立てのクロネッカー積の積の具体版を本文の六行に合わせ、対応欄へ登録する | `site_pauli_prefix_product_kronecker_form` と `V1_in_Z_Y_epsilon` の引用差は、Lean の `siteProd_mul` と本文 `kronecker_product_rule` (1) の対応が未整備なため残る |

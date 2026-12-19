@@ -13,6 +13,19 @@ const MOVED = paragraph<Label>([
 
 export default defineNotes([
   {
+    id: "note_real_bilinear_value_of_normalized_vector_explanatory_sentences",
+    targets: ["real_bilinear_value_of_normalized_vector"],
+    title: { text: "実数を使う理由とノルムの存在" },
+    body: [
+      MOVED,
+      paragraph([
+        "主張の結論に続けていた説明: 実数を使うのは、熱力学極限の章で成分が実数の値をとる行列とベクトルにこの主張を使うためである。",
+        "ノルムの存在には実数の完備性を使う（〔sqrt_nonnegative_existence_uniqueness〕）。",
+        "証明は実数の四則演算と〔def_power_of_real_number〕から従う〔square_of_real_number_is_product〕だけを使い、極限を使わない、と記していた。",
+      ]),
+    ],
+  },
+  {
     id: "note_minus_sector_claim_commutator_of_H_minus_and_hat_Z_Y_antiperiodic_comparison",
     targets: ["commutator_of_H_minus_and_hat_Z_Y"],
     title: { text: "(+) の側の延長との比較" },
