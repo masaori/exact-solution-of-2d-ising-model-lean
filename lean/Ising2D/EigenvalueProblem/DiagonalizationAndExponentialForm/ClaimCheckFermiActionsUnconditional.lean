@@ -105,14 +105,20 @@ theorem TVPlus_checkPsiDag_checkPsi (hM : M ≠ 0) (μ : ℤ) :
 /-- **`action_of_T_check_Vprime_on_check_psi`（015 章の仮定なし）**:
 `T_{(V̌')}(ψ̌_μ^†) = (exp(+γ(θ̃_μ)))_ℂ ψ̌_μ^†`、`T_{(V̌')}(ψ̌_μ) = (exp(-γ(θ̃_μ)))_ℂ ψ̌_μ`。
 Step 6 の一般形は `TCheckVprime_checkPsiDag`・`TCheckVprime_checkPsi`（`W → ψ̌_μ^†, c → g_μ` と `W → ψ̌_μ, c → -g_μ`）で、
-結論の鎖の最後の行は `complex_exp_of_real_argument`（`x → ±γ(θ̃_μ)`）である。 -/
+主張の前半は Step 6 の複素指数形、後半は結論の実指数形であり、後半の鎖の最後の行は `complex_exp_of_real_argument`（`x → ±γ(θ̃_μ)`）である。 -/
 theorem TCheckVprime_checkPsi_pair (hM : M ≠ 0) (j : Fin M) :
-    TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
+    (TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
+        = Complex.exp (gammaTildeC P M (finIndexToZZ M j))
+          • checkPsiDag P.const M (finIndexToZZ M j)
+      ∧ TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsi P.const M (finIndexToZZ M j))
+        = Complex.exp (-gammaTildeC P M (finIndexToZZ M j))
+          • checkPsi P.const M (finIndexToZZ M j))
+    ∧ (TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
         = ((Real.exp (gammaTilde P M (finIndexToZZ M j)) : ℝ) : ℂ)
           • checkPsiDag P.const M (finIndexToZZ M j)
       ∧ TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsi P.const M (finIndexToZZ M j))
         = ((Real.exp (-gammaTilde P M (finIndexToZZ M j)) : ℝ) : ℂ)
-          • checkPsi P.const M (finIndexToZZ M j) := by
+          • checkPsi P.const M (finIndexToZZ M j)) := by
   have hcar : CheckPsiCAR P.const M := fun μ ν hμ hν => checkPsi_car' P hM hμ hν
   -- Step 6（`W → ψ̌_μ^†`、`c → g_μ`）
   have hDag : TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
@@ -137,7 +143,7 @@ theorem TCheckVprime_checkPsi_pair (hM : M ≠ 0) (j : Fin M) :
                                         -- `real_inclusion_preserves_product`
       _ = ((-gammaTilde P M (finIndexToZZ M j) : ℝ) : ℂ) := by rw [neg_one_mul]
                                         -- `ℝ` の `(-1)x = -x`
-  refine ⟨?_, ?_⟩
+  refine ⟨⟨hDag, hPsi⟩, ?_, ?_⟩
   · calc TConj (checkVprimeUnits P.const M (gammaTildeC P M)) (checkPsiDag P.const M (finIndexToZZ M j))
         = Complex.exp (gammaTildeC P M (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j) := hDag
                                         -- Step 6（`W → ψ̌_μ^†`、`c → g_μ`）
