@@ -10,6 +10,8 @@ const temp = mkdtempSync(join(tmpdir(), "no-mathlib-bypass-"));
 
 function runCase(name: string, input: {
   labels: string[];
+  leanByLabel?: Record<string, string[]>;
+  definitions?: Array<{ label: string; lean: string }>;
   pairs: string;
   noEquivalent?: string;
   declarations: string;
@@ -20,7 +22,10 @@ expectedLines?: { bypass?: number; unresolved?: number }): void {
   const content = join(directory, "content");
   mkdirSync(content, { recursive: true });
   writeFileSync(join(content, "claims.ts"),
-    `export default ${JSON.stringify(input.labels.map((label) => ({ kind: "claim", labels: [label], proof: [{}] })))};\n`);
+    `export default ${JSON.stringify([
+      ...input.labels.map((label) => ({ kind: "claim", labels: [label], lean: input.leanByLabel?.[label] ?? ["Ising2D.example"], proof: [{}] })),
+      ...(input.definitions ?? []).map(({ label, lean }) => ({ kind: "definition", labels: [label], lean: [lean] })),
+    ])};\n`);
   const pairs = join(directory, "pairs.tsv");
   const noEquivalent = join(directory, "no-equivalent.tsv");
   const declarations = join(directory, "lean.tsv");
@@ -60,6 +65,34 @@ try {
       "USES\tIsing2D.example\tIsing2D.helper\n",
     external: "USES\tIsing2D.helper\tmul_assoc\tMatrixComplex\n",
   }, 1, "BYPASS.*Ising2D\\.example → Ising2D\\.helper");
+
+  runCase("unrelated-claim-does-not-inherit-bypass", {
+    labels: ["mat_mult_associative", "another_proved_claim"],
+    leanByLabel: { mat_mult_associative: ["Ising2D.example"], another_proved_claim: ["Ising2D.other"] },
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    noEquivalent: "another_proved_claim\tno matching mathlib lemma\n",
+    declarations: declaration + "DECL\tIsing2D.other\tIsing2D.Test\ttheorem\t1\t\n",
+    external: "USES\tIsing2D.other\tmul_assoc\tMatrixComplex\n",
+  }, 0, "OK: 本文の証明付き主張を全て査定");
+
+  runCase("cited-claim-is-a-proof-boundary", {
+    labels: ["mat_mult_associative", "another_proved_claim"],
+    leanByLabel: { mat_mult_associative: ["Ising2D.example"], another_proved_claim: ["Ising2D.other"] },
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    noEquivalent: "another_proved_claim\tits separate proof has no matching lemma\n",
+    declarations: declaration + "DECL\tIsing2D.other\tIsing2D.Test\ttheorem\t1\t\n" +
+      "USES\tIsing2D.example\tIsing2D.other\n",
+    external: "USES\tIsing2D.other\tmul_assoc\tMatrixComplex\n",
+  }, 0, "OK: 本文の証明付き主張を全て査定");
+
+  runCase("definition-body-is-not-a-proof-boundary", {
+    labels: ["mat_mult_associative"],
+    definitions: [{ label: "auxiliary_definition", lean: "Ising2D.defined" }],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration + "DECL\tIsing2D.defined\tIsing2D.Test\tother\t1\t\n" +
+      "USES\tIsing2D.example\tIsing2D.defined\n",
+    external: "USES\tIsing2D.defined\tmul_assoc\tMatrixComplex\n",
+  }, 1, "BYPASS.*Ising2D\\.example → Ising2D\\.defined");
 
   runCase("shared-direct-use-has-one-path", {
     labels: ["mat_mult_associative"],

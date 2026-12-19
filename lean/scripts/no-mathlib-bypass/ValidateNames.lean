@@ -3,6 +3,16 @@ import Mathlib.Algebra.Ring.Identities
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.Normed.Module.Normalize
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Topology.Algebra.MulAction
+import Mathlib.Algebra.Lie.NonUnitalNonAssocAlgebra
+import Mathlib.Topology.Instances.Matrix
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.LinearAlgebra.Projection
 open Lean
 
 #eval show CoreM Unit from do

@@ -46,14 +46,24 @@ for (const raw of readFileSync(noEquivalentPath, "utf8").split("\n")) {
 }
 
 const proved = new Set<string>();
+const claimRoots = new Map<string, string[]>();
+const textBlockRoots = new Set<string>();
 for (const file of readdirSync(contentDir).filter((f) => f.endsWith(".ts")).sort()) {
   const mod = await import(resolve(join(contentDir, file)));
   for (const value of Object.values(mod)) {
     if (!Array.isArray(value)) continue;
     for (const block of value) {
+      if (block && ["claim", "theorem"].includes(block.kind) &&
+          Array.isArray(block.proof) && block.proof.length > 0 &&
+          Array.isArray(block.labels) && Array.isArray(block.lean)) {
+        for (const declaration of block.lean) textBlockRoots.add(declaration);
+      }
       if (!block || !["claim", "theorem"].includes(block.kind) ||
           !Array.isArray(block.labels) || !Array.isArray(block.proof) || !block.proof.length) continue;
-      for (const label of block.labels) proved.add(label);
+      for (const label of block.labels) {
+        proved.add(label);
+        claimRoots.set(label, Array.isArray(block.lean) ? block.lean : []);
+      }
     }
   }
 }
@@ -79,14 +89,14 @@ for (const line of readFileSync(declarationsPath, "utf8").split("\n")) {
 }
 if (![...decls.values()].some(Boolean)) throw new Error("具体版の宣言が書き出されていない");
 
-const reverse = new Map<string, Set<string>>();
+const forward = new Map<string, Set<string>>();
 for (const [source, target] of uses) {
   if (!decls.has(source) || !decls.has(target)) {
     throw new Error(`Lean の依存が宣言を指さない: ${source} → ${target}`);
   }
-  const parents = reverse.get(target) ?? new Set<string>();
-  parents.add(source);
-  reverse.set(target, parents);
+  const children = forward.get(source) ?? new Set<string>();
+  children.add(target);
+  forward.set(source, children);
 }
 
 const directByLemma = new Map<string, Map<string, Set<string>>>();
@@ -113,41 +123,40 @@ for (const line of readFileSync(usesPath, "utf8").split("\n")) {
   directByLemma.set(cols[2], byGuard);
 }
 
-const representative = new Map<string, string[] | null>();
-function pathToConcrete(direct: string): string[] | null {
-  if (representative.has(direct)) return representative.get(direct)!;
-  const queue = [direct];
-  const next = new Map<string, string | null>([[direct, null]]);
+const reachable = new Map<string, Map<string, string[]>>();
+function pathsFromClaim(label: string): Map<string, string[]> {
+  if (reachable.has(label)) return reachable.get(label)!;
+  const paths = new Map<string, string[]>();
+  const queue = [...(claimRoots.get(label) ?? [])];
+  for (const root of queue) {
+    if (!decls.has(root)) throw new Error(`欄 lean の宣言が無い: ${label} → ${root}`);
+    paths.set(root, [root]);
+  }
   for (let i = 0; i < queue.length; i++) {
     const current = queue[i];
-    if (decls.get(current)) {
-      const path = [current];
-      while (next.get(path.at(-1)!) !== null) {
-        const following = next.get(path.at(-1)!);
-        if (following === undefined) throw new Error(`依存経路が途切れた: ${path.at(-1)}`);
-        path.push(following);
-      }
-      representative.set(direct, path);
-      return path;
-    }
-    for (const parent of [...(reverse.get(current) ?? [])].sort()) {
-      if (next.has(parent)) continue;
-      next.set(parent, current);
-      queue.push(parent);
+    for (const child of [...(forward.get(current) ?? [])].sort()) {
+      // 別の本文ブロックに対応する宣言は引用済みの前提であり、その証明は当該ブロックとして検査する。
+      if (textBlockRoots.has(child) && !(claimRoots.get(label) ?? []).includes(child)) continue;
+      if (paths.has(child)) continue;
+      paths.set(child, [...paths.get(current)!, child]);
+      queue.push(child);
     }
   }
-  representative.set(direct, null);
-  return null;
+  reachable.set(label, paths);
+  return paths;
 }
 
 const violations = new Set<string>();
 const bypassDirect = new Set<string>();
 for (const [lemma, byGuard] of labelsByLemma) for (const [tag, labels] of byGuard) {
-  for (const direct of directByLemma.get(lemma)?.get(tag) ?? []) {
-    const path = pathToConcrete(direct);
-    if (!path) continue;
-    bypassDirect.add(`${direct}\t${lemma}\t${tag}`);
-    for (const label of labels) violations.add(`${label}\t${lemma}\t${direct}\t${tag}\t${path.join(" → ")}`);
+  for (const label of labels) {
+    const paths = pathsFromClaim(label);
+    for (const direct of directByLemma.get(lemma)?.get(tag) ?? []) {
+      const path = paths.get(direct);
+      if (!path) continue;
+      bypassDirect.add(`${direct}\t${lemma}\t${tag}`);
+      violations.add(`${label}\t${lemma}\t${direct}\t${tag}\t${path.join(" → ")}`);
+    }
   }
 }
 for (const line of [...violations].sort()) console.error(`BYPASS\t${line}`);
@@ -157,13 +166,17 @@ const reachableBareDecls = new Set<string>();
 for (const line of unresolved) {
   const [direct, lemma, reason] = line.split("\t");
   if (reason === "UNRESOLVED_BARE") bareDecls.add(direct);
-  const path = pathToConcrete(direct);
-  if (!path) continue;
-  if (reason === "UNRESOLVED_BARE") reachableBareDecls.add(direct);
-  const key = `${lemma}\t${direct}\t${path.join(" → ")}`;
-  const reasons = reachableUnresolved.get(key) ?? new Set<string>();
-  reasons.add(reason);
-  reachableUnresolved.set(key, reasons);
+  const guards = labelsByLemma.get(lemma);
+  if (!guards) continue;
+  for (const labels of guards.values()) for (const label of labels) {
+    const path = pathsFromClaim(label).get(direct);
+    if (!path) continue;
+    if (reason === "UNRESOLVED_BARE") reachableBareDecls.add(direct);
+    const key = `${label}\t${lemma}\t${direct}\t${path.join(" → ")}`;
+    const reasons = reachableUnresolved.get(key) ?? new Set<string>();
+    reasons.add(reason);
+    reachableUnresolved.set(key, reasons);
+  }
 }
 for (const [key, reasons] of [...reachableUnresolved].sort(([a], [b]) => a.localeCompare(b))) {
   console.error(`UNRESOLVED\t${key}\t${[...reasons].sort().join(",")}`);
