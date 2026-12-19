@@ -350,7 +350,7 @@ ad_binomial	変更	3bde3fa50028ac3e	記号・欠け・移す	[P,Q]・ad_X^m・�
 def_ad_X_matrix	変更	b69665541b5cd945	記号・引用	交換子と ad_X^m を、主張 ad_binomial を引いて得ていたのを定義のブロック def_iterated_commutator から得る形にした（2026-12-13）。 M(n,ℂ) の出どころを def_frobenius_inner_product から mat_mult に替えた（2026-12-13）。 (2) の中の正則の意味と逆行列の一意性の鎖を、定義 def_invertible_matrix と主張 inverse_of_matrix_is_unique へ移し、それを引く形にした（2026-12-13）。 交換子の定義を繰り返さず、独立した def_matrix_commutator を引用する。 交換子の定義を複素行列に限定したため、不要な K の代入指定を外した。
 matrix_exp_conjugation	変更	f8d32a83acb55668	記号・引用・欠け・指示	2026-12-13 の代表の指示「実数上の cos sin の諸性質については、定理として一通り記述した上で全て証明は省き、lean側の証明は、mathlibの同じものと同値とするように定義することとする。ただし、上記のような複素数のexpの性質は代数的性質とした方が流れとして自然なイメージなのでちょっと整理し直して」「前提、必要のない性質は定義も定理として記述もしない」で、複素数の絶対値の定義のラベルを def_abs_arg から def_complex_absolute_value へ改め、abs_basic_properties の旧 (1)（偏角の一意性）を除いて項目を (1)〜(5) に繰り下げたので、その引用を付け替えた。ほかの文は変えていない。 それより前の変更: ad_X^m・E_N・E・R_N・二項係数を新しい定義のブロックから得る形にした（2026-12-13）。 Step 3 の「〔ad_binomial〕 の証明 Step 0」を、その行が使う有限和の分配律 finite_sum_of_matrices_distributes_in_left_factor・…_right_factor の引用に替えた（2026-12-13）。 (3) と証明の「正則」「逆行列の定義」の出どころとして def_invertible_matrix を引き、(3) の Ad_{exp X}(Y) := を def_ad_X_matrix の Ad の値として = で書いた（2026-12-13）。 ad_X^m・E_N・E・R_N・二項係数を新しい定義のブロックから得る形にした（2026-12-13）。 Step 3 の「〔ad_binomial〕 の証明 Step 0」を、その行が使う有限和の分配律 finite_sum_of_matrices_distributes_in_left_factor・…_right_factor の引用に替えた（2026-12-13）。 (3) と証明の「正則」「逆行列の定義」の出どころとして def_invertible_matrix を引き、(3) の Ad_{exp X}(Y) := を def_ad_X_matrix の Ad の値として = で書いた（2026-12-13）。 Step 4 が引用なしで使っていた (−X)^l = (−1)^l X^l をやめ、‖X^l‖ ≤ a^l と ‖(−X)^l‖ ≤ a^l を、冪のノルムの評価 matrix_power_norm_bound と、−X = (−1)X（def_matrix_negation・multiply_by_minus_one）、ノルムの斉次性で示す形にした。Step 4 の中の帰納法は matrix_power_norm_bound と同じ内容なので、その引用に替えた。Step 3 の使っていない断り「(−X)^q = (−1)^q X^q に注意すると」を外した（2026-12-13）。 ad_X^m・E_N・E・R_N・二項係数を新しい定義のブロックから得る形にした（2026-12-13）。 Step 3 の「〔ad_binomial〕 の証明 Step 0」を、その行が使う有限和の分配律 finite_sum_of_matrices_distributes_in_left_factor・…_right_factor の引用に替えた（2026-12-13）。 (3) と証明の「正則」「逆行列の定義」の出どころとして def_invertible_matrix を引き、(3) の Ad_{exp X}(Y) := を def_ad_X_matrix の Ad の値として = で書いた（2026-12-13）。 Step 4 が引用なしで使っていた (−X)^l = (−1)^l X^l をやめ、‖X^l‖ ≤ a^l と ‖(−X)^l‖ ≤ a^l を、冪のノルムの評価 matrix_power_norm_bound と、−X = (−1)X（def_matrix_negation・multiply_by_minus_one）、ノルムの斉次性で示す形にした。Step 4 の中の帰納法は matrix_power_norm_bound と同じ内容なので、その引用に替えた。Step 3 の使っていない断り「(−X)^q = (−1)^q X^q に注意すると」を外した（2026-12-13）。 行列指数級数と実指数級数の収束が行列・実数の完備性へ遡るという説明はこの定理の証明が直接使う根拠ではないため、参照用ノートへ移した。
 def_matrix_image	追加	2d7ba584e6af0a42	記号	主張 trace_of_idempotent の中の im := を、ほかのブロックが使うので定義のブロックにした（2026-12-13）。
-trace_of_idempotent	変更	adc2140e1ef06f70	記号	主張の中の im := を定義のブロック def_matrix_image へ移し、それを引く形にした（2026-12-13）。
+trace_of_idempotent	変更	d64653223562ae49	記号	主張の中の im := を定義のブロック def_matrix_image へ移し、それを引く形にした（2026-12-13）。 次元と基底の記号を定めた本文の定義への引用を補った。
 sinh_at_most_argument_times_cosh	変更	5b89874b81fe0c1e	引用	「〔sinh_at_least_argument〕 の証明と同じく cosh は連続である」を、cosh_derivative と remark_real_analysis_facts_R3_R4 の微分の公式で連続を示す文に替えた（2026-12-13）。
 gamma_kappa_identity	変更	2d4f8d06f30a629b	引用・指示・欠け・移す	2026-12-13 の代表の指示「実数上の cos sin の諸性質については、定理として一通り記述した上で全て証明は省き、lean側の証明は、mathlibの同じものと同値とするように定義することとする。ただし、上記のような複素数のexpの性質は代数的性質とした方が流れとして自然なイメージなのでちょっと整理し直して」「前提、必要のない性質は定義も定理として記述もしない」で、本文に無かった倍角公式の行を real_cos_sin_and_pi_used_without_proof の半角の公式と ℝ の四則の行に替えた。 それより前の変更: 記号 sinh²(a) の出どころとして主張 cosh_half_angle_formula を引いていたのを、冪の定義 def_power_of_real_number の引用にした（記号の出どころは定義を引く）（2026-12-13）。 2026-12-14: 最終定理の証明で使わない偶関数性の文と証明の段を、参照用ノートへ移した。三つの式は残した。
 def_S_and_gamma_of_theta_kappa	追加	6d4128b0d1dd318e	記号	主張 gamma_derivatives_in_kappa の中の S(θ,κ)・γ(θ,κ) を、ほかのブロックが使うので定義のブロックにした（2026-12-13）。
@@ -506,3 +506,20 @@ commutator_via_anticommutators	変更	ed46380aeb9c05f0	記号	交換子と反交
 def_matrix_commutator	追加	7a2c4b19b4c92155	記号・移す	複数の主張が使う行列の交換子を、独立した定義ブロックにした。 実数行列の場合は最終定理の証明で使わないため、参照用ノートへ移し、複素行列に限定した。
 scalar_identity_commutes	変更	ad6f4cb6de16c631	記号・引用	交換子の定義を交換子と反交換子の恒等式の主張から切り離し、定義ブロックを引用した。
 commutator_of_scalar_multiples	変更	21d731d00645f167	記号・引用	交換子の展開を、交換子の定義ブロックから得る形にした。
+def_subspace	追加	6550237fa20a7a7c	欠け	像と核の基底を取る段が部分空間を前提とするため、閉性の定義を補った。
+def_linear_combination	追加	f645c098f35ec618	欠け	基底存在の証明が使う有限線型結合の値を定めた。
+def_is_linear_combination	追加	1c20b763fd2d764b	欠け	基底存在の証明が使う、族の線型結合で表せるという性質を定めた。
+def_spanning_family	追加	62f66c897ae55d40	欠け	基底存在の証明が使う、族が部分空間を張るという性質を定めた。
+def_linearly_independent	追加	840f38d8d3377572	欠け	基底存在の証明が使う、族の線型独立性を定めた。
+def_basis	追加	e5dca137cfd749b8	欠け	像と核の基底を選ぶ段が使う、張ることと線型独立性を合わせた基底の定義を補った。
+def_matrix_unit	追加	82e1f221a86d0359	欠け	基底存在の上界に使う行列単位の記号を定めた。
+matrix_units_form_basis	追加	7c2591fc8cc82f9a	欠け	基底存在の上界に使う行列単位の基底性を成分計算で証明した。
+finite_sum_of_complex_numbers_times_complex_number	追加	aff1341531e55de6	欠け	斉次連立一次方程式の非零解の証明が使う有限和の分配を証明した。
+linear_combination_splits_off_last_term	追加	2cdad5c124ce2ca6	欠け	線型独立な族の拡張が使う最後の項の分離を証明した。
+linearly_independent_family_has_no_zero_element	追加	aa9c2be73cb4eb98	欠け	基底長の一意性で零族の場合に必要な、線型独立な族の元の非零性を証明した。
+homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution	追加	afb15e479d43bf76	欠け	線型独立な族の長さの上界に必要な斉次連立一次方程式の非零解を証明した。
+linearly_independent_family_is_no_longer_than_spanning_family	追加	d8e1e46570ffcfcf	欠け	基底存在の有限上界に必要な、線型独立な族の長さの上界を証明した。
+extending_independent_family_by_element_outside_span	追加	ca0ef8d651adb666	欠け	基底存在の最大性の段に必要な、族の外の元を足す補題を証明した。
+subspace_has_basis	追加	94a05547a64d0e2d	欠け	像と核の基底の存在を得るため、行列単位と有限上界から部分空間の基底を構成した。
+bases_of_subspace_have_same_number_of_elements	追加	8550f068a59e741f	欠け	次元を基底の選び方によらず定義するため、二つの基底の長さの一致を証明した。
+def_dimension	追加	5c6996eadca625ee	欠け	トレースと像の次元の等式に使う次元を、基底の元の個数で定めた。
