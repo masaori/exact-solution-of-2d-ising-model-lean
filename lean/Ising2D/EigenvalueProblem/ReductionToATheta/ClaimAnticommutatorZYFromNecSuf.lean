@@ -27,6 +27,7 @@
 -/
 import Ising2D.NecSuf.SiteLocalAnticomm
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimAnticommutatorZY
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimSiteProdSmulFamily
 
 namespace Ising2D
 

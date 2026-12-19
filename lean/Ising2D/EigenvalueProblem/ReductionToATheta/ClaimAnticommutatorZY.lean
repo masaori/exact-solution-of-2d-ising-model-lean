@@ -31,7 +31,7 @@
 1. `siteProd_anticomm_of_single_site`:
    テンソル積の因子のうち **ただ 1 つのサイト `j` でだけ反可換**で、
    他のサイトでは可換ならば、2 つのテンソル積は反交換する。
-   各サイトのスカラー倍がクロネッカー積の外へ出ること（成分の有限積の計算 `siteProd_smul_family`）から、
+   第 `j` 因子のスカラー倍がクロネッカー積の外へ出ること（`siteProd_update_smul`）から、
    符号 `-1` がテンソル積の外へ出る、というのが証明の核。
 2. `jw_anticomm`: `Z_μ, Y_ν` の形（Jordan–Wigner 文字列）に 1 を適用する。
    `μ < ν`, `μ = ν`, `μ > ν` の 3 通りで「食い違うサイト `j`」がそれぞれ
@@ -42,19 +42,13 @@ import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMat
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimIdentityAndScalarMultipleInMatrixProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionIndexSetFromOneToN
 import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimExpSum
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimKroneckerMultilinear
 
 namespace Ising2D
 
 variable {M : ℕ}
 
 /-! ## テンソル積の反交換に関する一般補題 -/
-
-/-- `siteProd` の多重線型性: 各サイトのスカラー倍はテンソル積の外へ出る。 -/
-theorem siteProd_smul_family (c : Fin M → ℂ) (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
-    siteProd M (fun i => c i • x i) = (∏ i, c i) • siteProd M x := by
-  -- 成分ごとに、`(c_i A_i)` の成分の積を `∏ c_i` と `∏ (A_i)` の成分の積に分ける（`def_kronecker` (2)）
-  ext s t
-  simp only [siteProd_apply, Matrix.smul_apply, smul_eq_mul, Finset.prod_mul_distrib]
 
 /-- **原文の計算の一般化**。
 
@@ -73,22 +67,13 @@ theorem siteProd_anticomm_of_single_site
   have hswap : siteProd M y * siteProd M x = -(siteProd M x * siteProd M y) := by
     rw [← siteProd_mul, ← siteProd_mul]
     have hfam : (y * x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) =
-        fun i => (Function.update (1 : Fin M → ℂ) j (-1) i) •
-          ((x * y : Fin M → Matrix (Fin 2) (Fin 2) ℂ) i) := by
+        Function.update (x * y) j ((-1 : ℂ) • ((x * y) j)) := by
       funext i
       by_cases hij : i = j
-      · have hupd : Function.update (1 : Fin M → ℂ) j (-1) i = -1 := by
-          rw [Function.update_apply, if_pos hij]
-        rw [Pi.mul_apply, Pi.mul_apply, hupd, hij, hj, neg_smul, one_smul]
-      · have hupd : Function.update (1 : Fin M → ℂ) j (-1) i = 1 := by
-          rw [Function.update_apply, if_neg hij]; rfl
-        rw [Pi.mul_apply, Pi.mul_apply, hupd, one_smul]
-        exact hcomm i hij
-    rw [hfam, siteProd_smul_family]
-    have hprod : (∏ i, Function.update (1 : Fin M → ℂ) j (-1) i) = -1 := by
-      rw [Finset.prod_update_of_mem (Finset.mem_univ j)]
-      simp
-    rw [hprod, neg_smul, one_smul]
+      · subst i
+        simpa only [Pi.mul_apply, Function.update_self, neg_one_smul] using hj
+      · simpa only [Pi.mul_apply, Function.update_of_ne hij] using hcomm i hij
+    rw [hfam, siteProd_update_smul, Function.update_eq_self, neg_one_smul]
   rw [hswap, add_neg_cancel]
 
 /-! ## Jordan–Wigner 文字列の反交換関係 -/
