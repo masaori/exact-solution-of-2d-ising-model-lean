@@ -2157,7 +2157,7 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
     origin: { path: "structured-latex/content/013_even_sector_modes.ts", ordinal: 4 },
     title: { tex: String.raw`\tilde\theta_\mu \text{ と指数和 } \sum_{\mu=1}^{M_{\mathrm{col}}}\exp(ik\tilde\theta_\mu)` },
     labels: ["antiperiodic_exp_sum"],
-    lean: ["Ising2D.antiperiodic_complex_exp_sum_dvd", "Ising2D.antiperiodic_complex_exp_sum_not_dvd", "Ising2D.antiperiodic_exp_sum_dvd", "Ising2D.antiperiodic_exp_sum_not_dvd", "Ising2D.antiperiodic_complex_exp_sum_zero", "Ising2D.antiperiodic_complex_exp_sum_nonzero_of_abs_lt"],
+    lean: ["Ising2D.antiperiodic_complex_exp_sum_eq_checkPhase", "Ising2D.antiperiodic_complex_exp_sum_dvd", "Ising2D.antiperiodic_complex_exp_sum_not_dvd", "Ising2D.antiperiodic_exp_sum_dvd", "Ising2D.antiperiodic_exp_sum_not_dvd", "Ising2D.antiperiodic_complex_exp_sum_zero", "Ising2D.antiperiodic_complex_exp_sum_nonzero_of_abs_lt"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
