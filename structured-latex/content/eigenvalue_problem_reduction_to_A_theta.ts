@@ -2449,6 +2449,23 @@ S_{M_{\mathrm{col}},k}
 &&\bigl(\because\ M_{\mathrm{col}}\ne0\text{ による整数の約分}\bigr).
 \end{aligned}`,
       ),
+      paragraph(["まず整数冪の周期を、負の整数も含めて確かめる。"]),
+      displayMath(
+        String.raw`\begin{aligned}
+(-1_{\mathbb C})^2
+&=(-1_{\mathbb C})(-1_{\mathbb C})
+&&\bigl(\because\ \text{整数冪の定義}\bigr)\\
+&=1_{\mathbb C}
+&&\bigl(\because\ \blkref{minus_one_times_minus_one_is_one_in_cc}\bigr)\\
+(-1_{\mathbb C})^{n+2}
+&=(-1_{\mathbb C})^n(-1_{\mathbb C})^2
+&&\bigl(\because\ \text{複素数の整数冪の乗法則}\ (n\in\mathbb Z)\bigr)\\
+&=(-1_{\mathbb C})^n\cdot1_{\mathbb C}
+&&\bigl(\because\ (-1_{\mathbb C})^2=1_{\mathbb C}\bigr)\\
+&=(-1_{\mathbb C})^n
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{ の積の単位元}\bigr).
+\end{aligned}`,
+      ),
       paragraph([
         math(String.raw`l`),
         " が偶数なら、",
@@ -2481,7 +2498,7 @@ S_{M_{\mathrm{col}},k}
 &=(M_{\mathrm{col}})_{\mathbb C}\cdot1_{\mathbb C}
 &&\bigl(\because\ \mathbb C\text{ の積の交換律}\ (\blkref{complex_numbers_form_a_field})\bigr)\\
 &=(M_{\mathrm{col}})_{\mathbb C}(-1_{\mathbb C})^l
-&&\bigl(\because\ (-1_{\mathbb C})(-1_{\mathbb C})=1_{\mathbb C}\text{ と }(-1_{\mathbb C})^{-1}=-1_{\mathbb C}\text{ から、すべての }l\in\mathbb Z\text{ で }(-1_{\mathbb C})^{l+2}=(-1_{\mathbb C})^l\text{ であり、}(-1_{\mathbb C})^0=1_{\mathbb C}\text{ なので偶数の }l\text{ では }(-1_{\mathbb C})^l=1_{\mathbb C}\bigr).
+&&\bigl(\because\ l=2q\ (q\in\mathbb Z),\ \text{上の整数冪の周期と }(-1_{\mathbb C})^0=1_{\mathbb C}\bigr).
 \end{aligned}`,
       ),
       paragraph([
@@ -2512,7 +2529,7 @@ S_{M_{\mathrm{col}},k}
 &=(M_{\mathrm{col}})_{\mathbb C}(-1_{\mathbb C})
 &&\bigl(\because\ \mathbb C\text{ の積の交換律}\ (\blkref{complex_numbers_form_a_field})\bigr)\\
 &=(M_{\mathrm{col}})_{\mathbb C}(-1_{\mathbb C})^l
-&&\bigl(\because\ (-1_{\mathbb C})(-1_{\mathbb C})=1_{\mathbb C}\text{ と }(-1_{\mathbb C})^{-1}=-1_{\mathbb C}\text{ から、すべての }l\in\mathbb Z\text{ で }(-1_{\mathbb C})^{l+2}=(-1_{\mathbb C})^l\text{ であり、}(-1_{\mathbb C})^1=-1_{\mathbb C}\text{ なので奇数の }l\text{ では }(-1_{\mathbb C})^l=-1_{\mathbb C}\bigr).
+&&\bigl(\because\ l=2q+1\ (q\in\mathbb Z),\ \text{上の整数冪の周期と }(-1_{\mathbb C})^1=-1_{\mathbb C}\bigr).
 \end{aligned}`,
       ),
       paragraph([

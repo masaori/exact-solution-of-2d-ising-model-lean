@@ -2498,6 +2498,23 @@ S_{M_{\mathrm{col}},k}
 &&\bigl(\because\ M_{\mathrm{col}}\ne0\text{ allows cancellation in the integers}\bigr).
 \end{aligned}`,
       ),
+      paragraph(["First verify the period of the integer powers, including negative integers."]),
+      displayMath(
+        String.raw`\begin{aligned}
+(-1_{\mathbb C})^2
+&=(-1_{\mathbb C})(-1_{\mathbb C})
+&&\bigl(\because\ \text{definition of integer powers}\bigr)\\
+&=1_{\mathbb C}
+&&\bigl(\because\ \blkref{minus_one_times_minus_one_is_one_in_cc}\bigr)\\
+(-1_{\mathbb C})^{n+2}
+&=(-1_{\mathbb C})^n(-1_{\mathbb C})^2
+&&\bigl(\because\ \text{multiplication law for integer powers of complex numbers}\ (n\in\mathbb Z)\bigr)\\
+&=(-1_{\mathbb C})^n\cdot1_{\mathbb C}
+&&\bigl(\because\ (-1_{\mathbb C})^2=1_{\mathbb C}\bigr)\\
+&=(-1_{\mathbb C})^n
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\text{: multiplicative identity}\bigr).
+\end{aligned}`,
+      ),
       paragraph([
         "If ",
         math(String.raw`l`),
@@ -2531,7 +2548,7 @@ S_{M_{\mathrm{col}},k}
 &=(M_{\mathrm{col}})_{\mathbb C}\cdot1_{\mathbb C}
 &&\bigl(\because\ \mathbb C\text{: commutativity of multiplication}\ (\blkref{complex_numbers_form_a_field})\bigr)\\
 &=(M_{\mathrm{col}})_{\mathbb C}(-1_{\mathbb C})^l
-&&\bigl(\because\ (-1_{\mathbb C})(-1_{\mathbb C})=1_{\mathbb C}\text{ and }(-1_{\mathbb C})^{-1}=-1_{\mathbb C}\text{ give, for all }l\in\mathbb Z\text{, }(-1_{\mathbb C})^{l+2}=(-1_{\mathbb C})^l\text{, and since }(-1_{\mathbb C})^0=1_{\mathbb C}\text{, for even }l\text{ we have }(-1_{\mathbb C})^l=1_{\mathbb C}\bigr).
+&&\bigl(\because\ l=2q\ (q\in\mathbb Z),\ \text{the integer-power period above and }(-1_{\mathbb C})^0=1_{\mathbb C}\bigr).
 \end{aligned}`,
       ),
       paragraph([
@@ -2563,7 +2580,7 @@ S_{M_{\mathrm{col}},k}
 &=(M_{\mathrm{col}})_{\mathbb C}(-1_{\mathbb C})
 &&\bigl(\because\ \mathbb C\text{: commutativity of multiplication}\ (\blkref{complex_numbers_form_a_field})\bigr)\\
 &=(M_{\mathrm{col}})_{\mathbb C}(-1_{\mathbb C})^l
-&&\bigl(\because\ (-1_{\mathbb C})(-1_{\mathbb C})=1_{\mathbb C}\text{ and }(-1_{\mathbb C})^{-1}=-1_{\mathbb C}\text{ give, for all }l\in\mathbb Z\text{, }(-1_{\mathbb C})^{l+2}=(-1_{\mathbb C})^l\text{, and since }(-1_{\mathbb C})^1=-1_{\mathbb C}\text{, for odd }l\text{ we have }(-1_{\mathbb C})^l=-1_{\mathbb C}\bigr).
+&&\bigl(\because\ l=2q+1\ (q\in\mathbb Z),\ \text{the integer-power period above and }(-1_{\mathbb C})^1=-1_{\mathbb C}\bigr).
 \end{aligned}`,
       ),
       paragraph([

@@ -9,6 +9,10 @@
 #     各等号・不等号として確かめ、仮定 |k| < M が成り立つのは l = 0 だけであることを見る。k = 0 の鎖の 2 等号。
 load("_prelude.sage")
 one, zero = UCF(1), UCF(0)
+minus_one = UCF(-1)
+assert minus_one_power(2) == minus_one * minus_one == one
+for n in range(-6, 7):
+    assert minus_one_power(n + 2) == minus_one_power(n) * minus_one_power(2) == minus_one_power(n)
 for M in M_RANGE:
     MN = Integer(M)
     MC = to_C(M)

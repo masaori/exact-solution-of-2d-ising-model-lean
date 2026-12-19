@@ -40,8 +40,7 @@
   同じ主張の非整除の場合と、`l = 0` とした整除の場合から導く。
 * `antiperiodic_exp_sum_not_dvd`（`M ∤ k`）の `calc` と `antiperiodic_exp_sum_dvd` の `l` が偶数・奇数の 2 本の `calc` は、
   人手の鎖（7 行・10 行・8 行）と 1 段ずつ対応する（段のコメントに人手の行を書いた）。ただし偶数の 10 行目・奇数の 8 行目の
-  根拠 `(-1_ℂ)^l = ±1_ℂ`（人手は `(-1)^{l+2} = (-1)^l` と `(-1)^0`・`(-1)^1` の値から導く）は、mathlib の `Even.neg_one_zpow`・
-  `Odd.neg_one_zpow` を当てた `hpow` のままで、人手の手順と対応していない。偶数の 5 行目の `real_inclusion_preserves_product` は具体版 `real_inclusion_mul`、
+  根拠 `(-1_ℂ)^l = ±1_ℂ` は、`minus_one_times_minus_one_is_one_in_cc` から平方・全整数の周期式を示し、整数の正負両方向の帰納法で導く。偶数の 5 行目の `real_inclusion_preserves_product` は具体版 `real_inclusion_mul`、
   8 行目の `2_ℂ - 1_ℂ = 1_ℂ` は `two_real_inclusion_sub_one` である。人手の `n_ℂ := (n_ℝ)_ℂ` は、Lean では
   `(n : ℂ)`（`Nat.cast`）と `((n : ℝ) : ℂ)` が別の項なので、4 行目・5 行目で `Complex.ofReal_natCast` により読み替える。
   人手のこのブロックで実数の包含の性質の主張（`real_inclusion_preserves_*`）を引くのはこの 5 行目だけである。
@@ -82,6 +81,7 @@ import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.Cl
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMinusOneTimesMinusOneIsOneInCC
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpProduct
 
 namespace Ising2D
@@ -460,6 +460,26 @@ theorem antiperiodic_exp_sum_dvd (hM : M ≠ 0) (l : ℤ) :
       _ = 2 * ((inclusionNNtoZZ M : ℤ) : ℝ) := htwoR (inclusionNNtoZZ M)    -- `(2M_col)_ℝ = 2_ℝ(M_col)_ℝ`
       _ = 2 * (M : ℝ) := by
           rw [inclusionNNtoZZ_eq_natCast, Int.cast_natCast]                 -- `(M_col)_ℕ` の定義と略記 `n_ℝ` を右辺から左辺へ
+  have hminus_square : (-1 : ℂ) ^ (2 : ℤ) = 1 := by
+    calc
+      (-1 : ℂ) ^ (2 : ℤ) = (-1 : ℂ) * (-1 : ℂ) := by simp only [zpow_ofNat, pow_two]
+      _ = 1 := by simpa only [Complex.ofReal_neg, Complex.ofReal_one] using complex_minus_one_mul_minus_one
+  have hminus_period (n : ℤ) : (-1 : ℂ) ^ (n + 2) = (-1 : ℂ) ^ n := by
+    rw [zpow_add₀ (by norm_num : (-1 : ℂ) ≠ 0), hminus_square,
+      complex_numbers_form_a_field_mul_one]
+  have hminus_even_power (q : ℤ) : (-1 : ℂ) ^ (2 * q) = 1 := by
+    refine Int.induction_on q ?_ ?_ ?_
+    · simp only [mul_zero, zpow_zero]
+    · intro i hi
+      calc
+        (-1 : ℂ) ^ (2 * ((i : ℤ) + 1)) = (-1 : ℂ) ^ (2 * (i : ℤ) + 2) := by congr 1
+        _ = (-1 : ℂ) ^ (2 * (i : ℤ)) := hminus_period (2 * (i : ℤ))
+        _ = 1 := hi
+    · intro i hi
+      have hp := hminus_period (2 * (-(i : ℤ) - 1))
+      have heq : 2 * (-(i : ℤ) - 1) + 2 = 2 * (-(i : ℤ)) := by ring
+      rw [heq, hi] at hp
+      exact hp.symm
   by_cases hl : Even l
   · have hdelta2 : deltaMod (2 * M) (l * (M : ℤ)) 0 = 1 := by
       rw [deltaMod, sub_zero, if_pos]
@@ -469,7 +489,10 @@ theorem antiperiodic_exp_sum_dvd (hM : M ≠ 0) (l : ℤ) :
       calc
         l * (M : ℤ) = (2 * q) * (M : ℤ) := by rw [hq]
         _ = 2 * (M : ℤ) * q := by ring
-    have hpow : (-1 : ℂ) ^ l = 1 := hl.neg_one_zpow
+    have hpow : (-1 : ℂ) ^ l = 1 := by
+      rcases hl.two_dvd with ⟨q, hq⟩
+      rw [hq]
+      exact hminus_even_power q
     calc
       ∑ μ : Fin M, checkPhase M (-(l * (M : ℤ))) (finIndexToZZ M μ) =
           ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) (l * (M : ℤ)) 0 -
@@ -500,7 +523,10 @@ theorem antiperiodic_exp_sum_dvd (hM : M ≠ 0) (l : ℤ) :
         ring
       have hlq : l = 2 * q := mul_right_cancel₀ hMint heq
       exact hl ⟨q, by rw [hlq, two_mul]⟩
-    have hpow : (-1 : ℂ) ^ l = -1 := hodd.neg_one_zpow
+    have hpow : (-1 : ℂ) ^ l = -1 := by
+      rcases hodd with ⟨q, hq⟩
+      rw [hq, zpow_add₀ (by norm_num : (-1 : ℂ) ≠ 0),
+        hminus_even_power, zpow_one, one_mul]
     calc
       ∑ μ : Fin M, checkPhase M (-(l * (M : ℤ))) (finIndexToZZ M μ) =
           ((2 * M : ℕ) : ℂ) * deltaMod (2 * M) (l * (M : ℤ)) 0 -
