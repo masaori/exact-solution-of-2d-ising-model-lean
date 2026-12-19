@@ -156,32 +156,25 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
 
 #eval show MetaM Unit from do
   let env ← getEnv
-  let lines ← IO.FS.lines ".lake/no-mathlib-bypass/complex-field-boundaries.txt"
-  let target := lines[0]!.trimAscii.toString.toName
-  unless env.contains target do throwError "複素数の体の主張の宣言が無い: {target}"
-  let boundaries := (lines.drop 1).foldl (fun s line =>
-    let name := line.trimAscii.toString
-    if name.isEmpty then s else s.insert name.toName) ({} : Std.HashSet Name)
   let mut links : Std.HashMap Name (Std.HashSet Name) := {}
-  let mut targetDeclared := false
+  let mut concrete : Std.HashSet Name := {}
   let rows ← IO.FS.lines ".lake/text-and-concrete-one-to-one/lean.tsv"
   for row in rows do
     match row.splitOn "\t" with
-    | "DECL" :: source :: _ =>
-      if source.toName == target then targetDeclared := true
+    | ["DECL", source, _, _, "1", _] =>
+      concrete := concrete.insert source.toName
     | ["USES", source, destination] =>
       let name := source.toName
       links := links.insert name ((links.getD name {}).insert destination.toName)
     | _ => pure ()
-  unless targetDeclared do throwError "対応宣言が依存の書き出しに無い: {target}"
-  let mut queue := #[target]
-  let mut reached : Std.HashSet Name := {target}
+  if concrete.isEmpty then throwError "具体版の宣言が無い"
+  let mut queue := concrete.toArray
+  let mut reached := concrete
   let mut inspected : Std.HashSet Name := {}
   let mut i := 0
   while i < queue.size do
     let name := queue[i]!
     i := i + 1
-    if name != target && boundaries.contains name then continue
     inspected := inspected.insert name
     for next in (links.getD name {}).toList do
       unless reached.contains next do
@@ -200,5 +193,5 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
   for (name, projection) in violations.toList do
     IO.eprintln s!"BYPASS\tcomplex_numbers_form_a_field\t{name}\t{projection}"
   unless violations.isEmpty do
-    throwError "複素数の体の公理を mathlib のインスタンスから直接取り出した"
-  IO.println s!"OK: 複素数の体の主張と補助宣言 {inspected.size} 件は体公理の直接射影を使わない"
+    throwError "具体版が複素数の体の公理を mathlib のインスタンスから直接取り出した"
+  IO.println s!"OK: 具体版から到達する宣言 {inspected.size} 件は複素数の体の公理を直接引用しない"
