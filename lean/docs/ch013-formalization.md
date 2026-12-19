@@ -19,6 +19,7 @@
 
 | Lean の名前 | 内容 | 人手証明のラベル |
 | --- | --- | --- |
+| `Ising2D.siteProd_smul_family`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimSiteProdSmulFamily.lean`） | 全サイト同時のスカラー倍を外へ出す帰結。必要十分版への導出で使う | 参照用 |
 | `Ising2D.lie_H2_hatZMinus_eq`（`ClaimWhyIntegerMomentumOnlyMinusSector.lean`） | `[H_2, hat(Z)^{(-)}_μ] = -2 hat(Y)_μ`（本文の `commutator_of_H_minus_and_hat_Z_Y` の具体版 `EigenvalueProblem/MinusSectorDiagonalization/ClaimCommutatorOfHMinusAndHatZY.lean` のサイトごとの交換関係から出す） | `why_008_applies_only_to_minus_sector` |
 | `Ising2D.lie_H2_hatZPlus_eq` | `[H_2, hat(Z)^{(+)}_μ] = -2 hat(Y)_μ + 4 e^{-iθ_μ} Y_1`（同上） | 同上 |
 | `Ising2D.lie_H2_hatZPlus_ne_lie_H2_hatZMinus` | `[H_2, hat(Z)^{(+)}_μ] ≠ -2 hat(Y)_μ`（**本章で新規**） | 同上 |
