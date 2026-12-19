@@ -3176,7 +3176,7 @@ s_1c_2
       tex: String.raw`\gamma_2(-\tilde\theta_\mu) = -\overline{\gamma_2(\tilde\theta_\mu)} \text{ and its consequences}`,
     },
     labels: ["relation_of_gamma_2_theta_tilde"],
-    lean: ["Ising2D.gamma2_neg_thetaTilde_eq", "Ising2D.relation_of_gamma_2_theta_tilde_abs_pos", "Ising2D.gamma2_neg_for_relation", "Ising2D.gamma2_neg_thetaTilde_ne_zero", "Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq", "Ising2D.sq_absGamma2", "Ising2D.absGamma2_thetaTilde_pos"],
+    lean: ["Ising2D.gamma2_neg_thetaTilde_eq", "Ising2D.relation_of_gamma_2_theta_tilde_abs_pos", "Ising2D.gamma2_neg_for_relation", "Ising2D.gamma2_neg_thetaTilde_ne_zero", "Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq", "Ising2D.absGamma2_thetaTilde_pos"],
     statement: [
       paragraph([
         "For ",

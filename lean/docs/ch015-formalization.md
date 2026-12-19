@@ -31,9 +31,8 @@
 | `Ising2D.gamma2_relation_with_polar_and_sqrt`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimGamma2PolarAndSqrt.lean`） | 偏角・複素平方根を含む表示（参照用） | 本文では使わない |
 | `Ising2D.absGamma2_pos_of_ne_zero` | `γ_2(θ) ≠ 0` なら `|γ_2(θ)| > 0`（人手の (2) の狭義部分の前置きの 3 段: `def_abs_arg`、`abs_basic_properties` (3)、ℝ の順序。導出は `Ising2D.absGamma2_pos_of_ne_zero_of_necSuf`（`NecSuf.absOf_pos` から）） | 同 (3) の `|γ_2| > 0` |
 | `Ising2D.absGamma2_thetaTilde_pos` | `|γ_2(θ~_μ)| > 0`（`absGamma2_pos_of_ne_zero` を `gamma_2_theta_tilde_nonzero` に当てたもの） | 同 (3) |
-| `Ising2D.absGamma2_thetaTilde_sq_pos` | `0 < |γ_2(θ~_μ)|^2`（人手の 3 行の鎖と 1 対 1 の `calc`） | 同 (2) の狭義部分 |
-| `Ising2D.neg_absGamma2_thetaTilde_sq_neg` | `-|γ_2(θ~_μ)|^2 < 0`（人手の 2 行の鎖と 1 対 1 の `calc`） | 同 (2) の狭義部分 |
-| `Ising2D.absGamma2_thetaTilde_sq_pos_of_necSuf` / `neg_absGamma2_thetaTilde_sq_neg_of_necSuf`（`ClaimRelationGamma2TildeFromNecSuf.lean`） | 上の 2 つを必要十分版 `NecSuf.sq_pos_of_pos_chain`・`neg_neg_of_pos_chain` の `R := ℝ` の特殊化として導出した版 | 同 (2) の狭義部分 |
+| `Ising2D.absGamma2_thetaTilde_sq_pos` / `Ising2D.neg_absGamma2_thetaTilde_sq_neg`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimGamma2PolarAndSqrt.lean`） | 積の狭義の負を示す鎖（参照用） | 本文では使わない |
+| `Ising2D.absGamma2_thetaTilde_sq_pos_of_necSuf` / `neg_absGamma2_thetaTilde_sq_neg_of_necSuf`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimGamma2PolarAndSqrtFromNecSuf.lean`） | 参照用の鎖を必要十分版から導く | 本文では使わない |
 | `Ising2D.lambdaPlusR` / `lambdaMinusR` | `λ_{±,μ} = γ_1(θ~_μ) ± |γ_2(θ~_μ)| ∈ ℝ` | `eigenvector_of_A_theta_tilde` |
 | `Ising2D.gamma2_mul_conj_eq_absGamma2_sq` | `a ā = r^2`。負セクターの固有ベクトル計算が使う | `ClaimEigenATildeDiag.lean` に残す |
 | `Ising2D.factor_identity_thetaTilde`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimEigenATildeEigenvalues.lean`） | 準備の因数分解の恒等式 | 同 Step 1（参照用へ移動） |
@@ -105,8 +104,7 @@
 | 人手証明のラベル | 具体版 | 必要十分版 | 必要十分版から具体版の導出 |
 | --- | --- | --- | --- |
 | `gamma_2_theta_tilde_nonzero` | `gamma2_thetaTilde_ne_zero` | `NecSuf.cos_eq_neg_one_of_sin_eq_zero_of_odd` | `ClaimGamma2TildeNonzeroFromNecSuf.lean` の `cos_thetaTilde_eq_neg_one_of_sin_eq_zero_of_necSuf`（必要十分版へ `N := M`, `m := 2μ-1` を代入。具体版 `cos_thetaTilde_eq_neg_one_of_sin_eq_zero` は人手の Step 2・Step 3 の鎖と 1 対 1 で、必要十分版を使わない） |
-| `relation_of_gamma_2_theta_tilde` | `gamma2_mul_gamma2_neg_eq_neg_absSq`, `sq_absGamma2` | `NecSuf.mul_of_eq_neg_conj`, `sq_absOf_eq_neg_mul` | 具体版はいずれも必要十分版に `gamma2_neg_eq_neg_conj` を渡しただけ |
-| `relation_of_gamma_2_theta_tilde` (2) の狭義の負の鎖 | `absGamma2_thetaTilde_sq_pos`, `neg_absGamma2_thetaTilde_sq_neg` | `NecSuf.sq_pos_of_pos_chain`（`Monoid`・`Zero`・`Preorder`・`MulPosStrictMono` と `a` での `0·a = 0` だけ）, `neg_neg_of_pos_chain`（`AddGroup`・`LT`・`AddLeftStrictMono`・`AddRightStrictMono` だけ。第一の鎖の結論を入力に取る） | `*_of_necSuf`（`ClaimRelationGamma2TildeFromNecSuf.lean`。`R := ℝ`） |
+| `relation_of_gamma_2_theta_tilde` | `gamma2_mul_gamma2_neg_eq_neg_absSq` | `NecSuf.mul_of_eq_neg_conj` | 必要十分版に `gamma2_neg_eq_neg_conj` を渡して導く |
 | `eigenvector_of_A_theta_tilde`, `diagonalization_check_P_D` | `AMat_mulVec_eigen_pos/neg`, `AMat_mulVec_smul_eigen_pos/neg`, `AMat_mul_checkPmat`, `det_checkPmat_eq_mul_inv`, `det_checkPmat(_ne_zero)`, `AMat_thetaTilde_eq_checkPmat_mul_checkDmat_mul_inv` | `NecSuf.skew2_mulVec_pos/neg`, `mulVec_smul_of_mulVec_eq`, `skew2_diag_offdiag`, `skew2_mul_of_cols`, `det_of_quotient_entries_eq_mul_inv`, `det_of_quotient_entries(_ne_zero)`, `eq_conj_of_mul_eq` | 各具体版の `*_of_necSuf`。固有値を尽くす証明は参照用へ移動 |
 | `nonzero_kernel_iff_det_zero_two_by_two`（`eigenvector_of_A_theta_tilde` Step 1 の同値の鎖の最後の段） | `exists_ne_zero_mulVec_eq_zero_iff_det_fin_two` | `NecSuf.exists_ne_zero_mulVec_eq_zero_iff_det` | `exists_ne_zero_mulVec_eq_zero_iff_det_fin_two_of_necSuf`（係数 `R := ℂ`）（本文から参照用ノート `blocks_unreached_from_final_theorems.ts` へ移した） |
 | 参照用ノートへ移した `det A(θ̃_μ) = 1` | `det_AMat_thetaTilde_eq_one`（`ClaimDetATildeUnusedEqualities.lean`） | `NecSuf.gamma_det_identity` | `det_AMat_thetaTilde_eq_one_of_necSuf`（`ClaimDetATildeUnusedEqualitiesFromNecSuf.lean`。同じ主張の別証明） |
