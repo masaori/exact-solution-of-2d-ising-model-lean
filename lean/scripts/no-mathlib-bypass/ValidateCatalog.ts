@@ -19,7 +19,7 @@ for (const file of readdirSync(contentDir).filter((name) => name.endsWith(".ts")
 const seen = new Set<string>();
 function validGuard(guard: string): boolean {
   if (guard === "-") return true;
-  if (!/^\d+:(Real|Complex|MatrixReal|MatrixComplex)(,\d+:(Real|Complex|MatrixReal|MatrixComplex))*$/.test(guard)) return false;
+  if (!/^\d+:(Int|Real|Complex|MatrixReal|MatrixComplex)(,\d+:(Int|Real|Complex|MatrixReal|MatrixComplex))*$/.test(guard)) return false;
   const positions = guard.split(",").map((part) => Number(part.split(":")[0]));
   return positions.every((position, index) => index === 0 || positions[index - 1] < position);
 }

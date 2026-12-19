@@ -1,6 +1,8 @@
 import Ising2D
 import Mathlib.Algebra.Ring.Identities
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+import Mathlib.Analysis.Matrix.Normed
 open Lean
 
 #eval show CoreM Unit from do
@@ -21,7 +23,7 @@ open Lean
           | [index, kind] =>
             match index.toNat? with
             | some i =>
-              if !( ["Real", "Complex", "MatrixReal", "MatrixComplex"].contains kind) ||
+              if !( ["Int", "Real", "Complex", "MatrixReal", "MatrixComplex"].contains kind) ||
                   positions.any (· ≥ i) then valid := false
               positions := positions ++ [i]
             | none => valid := false

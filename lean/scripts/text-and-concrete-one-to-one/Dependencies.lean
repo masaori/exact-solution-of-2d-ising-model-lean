@@ -149,6 +149,7 @@ partial def bypassTypeTag (e : Expr) (fuel : Nat := 12) : CoreM String := do
   let head := e.getAppFn
   if !head.isConst then return "UNRESOLVED"
   let name := head.constName!
+  if name == ``Int then return "Int"
   if name == ``Real then return "Real"
   if name == ``Complex then return "Complex"
   if name == ``Matrix then

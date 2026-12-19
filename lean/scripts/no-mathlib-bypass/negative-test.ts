@@ -116,6 +116,22 @@ try {
     external: "USES\tIsing2D.example\tmul_assoc\tReal\n",
   }, 0, "OK: 本文の証明付き主張を全て査定");
 
+  runCase("integer-power-bound-matches-integer", {
+    labels: ["power_of_two_in_integers_is_at_least_one"],
+    pairs: "power_of_two_in_integers_is_at_least_one\tone_le_pow₀\t0:Int\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tone_le_pow₀\tInt\n",
+  }, 1, "BYPASS.*one_le_pow₀");
+
+  for (const type of ["Real", "Complex"]) {
+    runCase(`integer-power-bound-rejects-${type}`, {
+      labels: ["power_of_two_in_integers_is_at_least_one"],
+      pairs: "power_of_two_in_integers_is_at_least_one\tone_le_pow₀\t0:Int\n",
+      declarations: declaration,
+      external: `USES\tIsing2D.example\tone_le_pow₀\t${type}\n`,
+    }, 0, "OK: 本文の証明付き主張を全て査定");
+  }
+
   runCase("inductive-type-associativity-does-not-match-matrix", {
     labels: ["mat_mult_associative"],
     pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
