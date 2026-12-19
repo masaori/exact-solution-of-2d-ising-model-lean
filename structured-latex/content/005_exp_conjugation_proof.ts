@@ -495,26 +495,18 @@ y
   {
     id: "exp_conjugation_proof_004_definition_iterated_commutator",
     kind: "definition",
-    title: { text: "交換子と m 重の交換子" },
+    title: { text: "m 重の交換子" },
     labels: ["def_iterated_commutator"],
     statement: [
-      paragraph(["行列の積は ", ref("mat_mult"), " の成分計算による。"]),
+      paragraph(["交換子は ", ref("def_matrix_commutator"), " の定義による。"]),
       paragraph([
-        math(String.raw`K := \mathbb{R}`),
-        " もしくは ",
-        math(String.raw`K := \mathbb{C}`),
-        "、",
         math(String.raw`d \in \mathbb{Z}_{\geq 1}`),
         "、",
-        math(String.raw`X, Y \in M(K,d) := \mathrm{Mat}(d,K)`),
-        " とする。交換子を ",
-        math(String.raw`[P,Q] := PQ-QP \in \mathrm{Mat}(d,K)`),
-        "（",
-        math(String.raw`P, Q \in \mathrm{Mat}(d,K)`),
-        "）と定め、",
+        math(String.raw`X, Y \in M(\mathbb{C},d) := \mathrm{Mat}(d,\mathbb{C})`),
+        " とする。",
         math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
         " 重の交換子 ",
-        math(String.raw`\mathrm{ad}_X^{m}(Y)\in\mathrm{Mat}(d,K)`),
+        math(String.raw`\mathrm{ad}_X^{m}(Y)\in\mathrm{Mat}(d,\mathbb{C})`),
         " を ",
         math(String.raw`m`),
         " についての再帰で",
@@ -688,19 +680,15 @@ y
     statement: [
       paragraph(["行列の積は ", ref("mat_mult"), " の成分計算による。"]),
       paragraph([
-        math(String.raw`K := \mathbb{R}`),
-        " もしくは ",
-        math(String.raw`K := \mathbb{C}`),
-        "、",
         math(String.raw`d \in \mathbb{Z}_{\geq 1}`),
         "、",
-        math(String.raw`X, Y \in M(K,d) := \mathrm{Mat}(d,K)`),
+        math(String.raw`X, Y \in M(\mathbb{C},d) := \mathrm{Mat}(d,\mathbb{C})`),
         " とし、交換子 ",
         math(String.raw`[P,Q]`),
         " と ",
         math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
         " 重の交換子 ",
-        math(String.raw`\mathrm{ad}_X^{m}(Y)\in\mathrm{Mat}(d,K)`),
+        math(String.raw`\mathrm{ad}_X^{m}(Y)\in\mathrm{Mat}(d,\mathbb{C})`),
         " は ",
         ref("def_iterated_commutator"),
         " のものとする。また ",
@@ -721,9 +709,9 @@ y
     proof: [
       paragraph([
         "この主張は ",
-        math(String.raw`\mathrm{Mat}(d,K)`),
+        math(String.raw`\mathrm{Mat}(d,\mathbb{C})`),
         " の環構造（加法・乗法・分配律・結合律）と ",
-        math(String.raw`K`),
+        math(String.raw`\mathbb{C}`),
         " のスカラー倍だけを使う純代数的な主張であり、収束・極限は一切使わない。",
         math(String.raw`m`),
         " についての帰納法で示す。",
@@ -736,7 +724,7 @@ y
         " であり（",
         math(String.raw`-X=(-1)X`),
         " と、スカラー ",
-        math(String.raw`(-1)\in K`),
+        math(String.raw`(-1)\in \mathbb{C}`),
         " が行列と可換であることによる ",
         math(String.raw`l`),
         " についての帰納法）、",
@@ -795,7 +783,7 @@ y
 &= \left[X,\ \mathrm{ad}_X^{m}(Y)\right]
    \quad (\because \mathrm{ad}_X^{m+1} \text{ の定義。}\blkref{def_iterated_commutator}) \\
 &= X\,\mathrm{ad}_X^{m}(Y)-\mathrm{ad}_X^{m}(Y)\,X
-   \quad (\because [P,Q]=PQ-QP\text{。}\blkref{def_iterated_commutator}) \\
+   \quad (\because [P,Q]=PQ-QP\text{。}\blkref{def_matrix_commutator}) \\
 &= X\left(\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}\right)
    -\left(\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}\right)X
    \quad (\because \text{帰納法の仮定}) \\
@@ -899,12 +887,8 @@ y
         " に属する ",
         math(String.raw`n\times n`),
         " 行列全体）。交換子は ",
-        ref("def_iterated_commutator"),
-        "（",
-        math(String.raw`K \to \mathbb{C},\ d \to n`),
-        "）と同じく ",
-        math(String.raw`[P,Q] := PQ-QP\in\mathrm{M}(n,\mathbb{C})`),
-        " とする。",
+        ref("def_matrix_commutator"),
+        "（", math(String.raw`d \to n`), "）の定義による。",
       ]),
       paragraph([
         "（1）",
@@ -995,7 +979,7 @@ y
       displayMath(String.raw`\begin{aligned}
 [\alpha X, \beta W]
 &= (\alpha X)(\beta W) - (\beta W)(\alpha X)
-&&\bigl(\because\ \text{交換子の定義。}\blkref{def_ad_X_matrix}\bigr)\\
+&&\bigl(\because\ \text{交換子の定義。}\blkref{def_matrix_commutator}\bigr)\\
 &= \alpha\bigl(X(\beta W)\bigr) - (\beta W)(\alpha X)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\bigr)\\
 &= \alpha\bigl(\beta(XW)\bigr) - (\beta W)(\alpha X)
@@ -1013,7 +997,7 @@ y
 &= (\alpha\beta)(XW - WX)
 &&\bigl(\because\ \blkref{scalar_multiple_distributes_over_matrix_difference}\bigr)\\
 &= (\alpha\beta)[X, W]
-&&\bigl(\because\ \text{交換子の定義。}\blkref{def_ad_X_matrix}\bigr)
+&&\bigl(\because\ \text{交換子の定義。}\blkref{def_matrix_commutator}\bigr)
 \end{aligned}`),
     ],
     conversion: {

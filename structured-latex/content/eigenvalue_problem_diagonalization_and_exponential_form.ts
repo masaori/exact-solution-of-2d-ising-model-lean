@@ -8097,12 +8097,12 @@ c\,\delta_{kl}
         " で ",
         math(String.raw`M_{\mathrm{col}}+1-\nu = M_{\mathrm{col}}+1-\mu \iff \mu = \nu`),
         "）。",
-        ref("commutator_via_anticommutators"),
-        " の交換子・反交換子は ",
+        ref("def_matrix_commutator"),
+        " の交換子は ",
         ref("def_ad_X_matrix"),
-        "・",
+        " と同じ式であり、反交換子は ",
         ref("def_matrix_anticommutator"),
-        " のものと同じ式である。",
+        " による。",
       ]),
       displayMath(String.raw`\begin{aligned}
 [P_\nu, \check\psi_\mu^\dagger]

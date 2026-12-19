@@ -12972,12 +12972,12 @@ c\,\delta_{kl}
         " およびその逆 ",
         math(String.raw`\nu = \mu \implies \bar\nu = \bar\mu`),
         "）。",
-        ref("commutator_via_anticommutators"),
-        " の交換子・反交換子は ",
+        ref("def_matrix_commutator"),
+        " の交換子は ",
         ref("def_ad_X_matrix"),
-        "・",
+        " と同じ式であり、反交換子は ",
         ref("def_matrix_anticommutator"),
-        " のものと同じ式である。",
+        " による。",
       ]),
       displayMath(String.raw`\begin{aligned}
 [P_\nu, \hat\psi_\mu^\dagger]

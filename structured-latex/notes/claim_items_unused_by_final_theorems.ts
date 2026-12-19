@@ -2034,4 +2034,171 @@ P_{k+1}\hat{Q}_\epsilon
       ]),
     ],
   },
+  {
+    id: "note_real_matrix_commutator_and_ad_binomial",
+    targets: ["def_matrix_commutator", "def_iterated_commutator", "ad_binomial"],
+    title: { text: "実行列の交換子と反復交換子の二項展開" },
+    body: [
+      UNUSED,
+      paragraph([
+        "本文の複素行列についての定義と証明は、実数成分の行列にも同じ式で成り立つ。",
+        "ただし、最終定理が使う指数関数の共役は複素行列についての主張なので、実数の場合を本文の主張から外した。",
+      ]),
+      paragraph([
+        math(String.raw`d\in\mathbb{Z}_{\geq1}`), "、",
+        math(String.raw`P,Q,X,Y\in\mathrm{Mat}(d,\mathbb{R})`), " とする。",
+      ]),
+      displayMath(String.raw`[P,Q]:=PQ-QP,\qquad
+\mathrm{ad}_X^0(Y):=Y,\qquad
+\mathrm{ad}_X^{m+1}(Y):=[X,\mathrm{ad}_X^m(Y)]\quad(m\in\mathbb{Z}_{\geq0}).`),
+      paragraph(["実数成分についても、行列積の結合律・分配律と Pascal の法則により、次が成り立つ。"]),
+      displayMath(String.raw`\mathrm{ad}_X^m(Y)
+=\sum_{k=0}^m\binom{m}{k}X^kY(-X)^{m-k}\quad(m\in\mathbb{Z}_{\geq0}).`),
+      paragraph(["以下は実数行列での帰納法の各段である。"]),
+      paragraph([
+        "この主張は ",
+        math(String.raw`\mathrm{Mat}(d,\mathbb{R})`),
+        " の環構造（加法・乗法・分配律・結合律）と ",
+        math(String.raw`\mathbb{R}`),
+        " のスカラー倍だけを使う純代数的な主張であり、収束・極限は一切使わない。",
+        math(String.raw`m`),
+        " についての帰納法で示す。",
+      ]),
+      paragraph([
+        "Step 0: 準備（符号の処理）。",
+        math(String.raw`l\in\mathbb{Z}_{\ge 0}`),
+        " について ",
+        math(String.raw`(-X)^l=(-1)^l X^l`),
+        " であり（",
+        math(String.raw`-X=(-1)X`),
+        " と、スカラー ",
+        math(String.raw`(-1)\in \mathbb{R}`),
+        " が行列と可換であることによる ",
+        math(String.raw`l`),
+        " についての帰納法）、",
+        math(String.raw`X`),
+        " は自分自身と可換なので",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+(-X)^{l}\,X
+&= (-1)^{l}X^{l}X
+   \quad (\because (-X)^{l}=(-1)^{l}X^{l}) \\
+&= (-1)^{l}X^{l+1}
+   \quad (\because \text{冪の定義}) \\
+&= -\left((-1)^{l+1}X^{l+1}\right)
+   \quad (\because (-1)^{l}=-(-1)^{l+1}) \\
+&= -(-X)^{l+1}
+   \quad (\because (-X)^{l+1}=(-1)^{l+1}X^{l+1})
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 1: ",
+        math(String.raw`m=0`),
+        " の場合。",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\sum_{k=0}^{0}\binom{0}{k}X^{k}Y(-X)^{0-k}
+&= \binom{0}{0}X^{0}Y(-X)^{0}
+   \quad (\because \text{和の項が } k=0 \text{ の 1 つだけである}) \\
+&= 1\cdot X^{0}Y(-X)^{0}
+   \quad (\because \binom{0}{0}=1) \\
+&= 1\cdot I\,Y\,I
+   \quad (\because P^{0}:=I \text{ という約束}) \\
+&= Y
+   \quad (\because \text{単位行列との積とスカラー } 1 \text{ 倍}) \\
+&= \mathrm{ad}_X^{0}(Y)
+   \quad (\because \mathrm{ad}_X^{0} \text{ の定義。}\text{このノートの反復交換子の再帰})
+\end{aligned}`,
+      ),
+      paragraph([
+        "Step 2: 帰納段階。ある ",
+        math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
+        " について",
+      ]),
+      displayMath(
+        String.raw`\mathrm{ad}_X^{m}(Y)=\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}`,
+      ),
+      paragraph([
+        "が成り立つと仮定する（帰納法の仮定）。",
+        "このノートの反復交換子の再帰",
+        " の定義と分配律より",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\mathrm{ad}_X^{m+1}(Y)
+&= \left[X,\ \mathrm{ad}_X^{m}(Y)\right]
+   \quad (\because \mathrm{ad}_X^{m+1} \text{ の定義。}\text{このノートの反復交換子の再帰}) \\
+&= X\,\mathrm{ad}_X^{m}(Y)-\mathrm{ad}_X^{m}(Y)\,X
+   \quad (\because [P,Q]=PQ-QP\text{。}\text{このノートの交換子の定義}) \\
+&= X\left(\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}\right)
+   -\left(\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}\right)X
+   \quad (\because \text{帰納法の仮定}) \\
+&= \sum_{k=0}^{m}\binom{m}{k}X^{k+1}Y(-X)^{m-k}
+   -\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}X
+   \quad (\because \text{分配律・結合律・スカラーの可換性})
+\end{aligned}`,
+      ),
+      paragraph(["第 2 項に Step 0 を ", math(String.raw`l=m-k`), " として適用すると"]),
+      displayMath(
+        String.raw`\begin{aligned}
+-\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}X
+&= -\sum_{k=0}^{m}\binom{m}{k}X^{k}Y\left(-(-X)^{m+1-k}\right)
+   \quad (\because \text{Step 0}) \\
+&= \sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m+1-k}
+   \quad (\because \text{符号の反転が 2 度で打ち消し合うこと})
+\end{aligned}`,
+      ),
+      paragraph([
+        "第 1 項は添字を ",
+        math(String.raw`j:=k+1`),
+        "（",
+        math(String.raw`k=0,\dots,m`),
+        " に対し ",
+        math(String.raw`j=1,\dots,m+1`),
+        "）と付け替えると",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\sum_{k=0}^{m}\binom{m}{k}X^{k+1}Y(-X)^{m-k}
+&= \sum_{j=1}^{m+1}\binom{m}{j-1}X^{j}Y(-X)^{m+1-j}
+   \quad (\because \text{添字の付け替え } j:=k+1 \text{（全単射なので和の値は変わらない）})
+\end{aligned}`,
+      ),
+      paragraph([
+        "第 2 項の添字を ",
+        math(String.raw`j:=k`),
+        " と書き換え、",
+        math(String.raw`\binom{m}{-1}=0`),
+        "、",
+        math(String.raw`\binom{m}{m+1}=0`),
+        "（",
+        ref("def_binomial_coefficient"),
+        " の約束）により両方の和の範囲を ",
+        math(String.raw`j=0,\dots,m+1`),
+        " に揃えると",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+\mathrm{ad}_X^{m+1}(Y)
+&= \sum_{j=0}^{m+1}\binom{m}{j-1}X^{j}Y(-X)^{m+1-j}
+   +\sum_{j=0}^{m+1}\binom{m}{j}X^{j}Y(-X)^{m+1-j}
+   \quad (\because \binom{m}{-1}=0,\ \binom{m}{m+1}=0 \text{ の約束により足した項が } 0 \text{ である。}\blkref{def_binomial_coefficient}) \\
+&= \sum_{j=0}^{m+1}\left(\binom{m}{j-1}+\binom{m}{j}\right)X^{j}Y(-X)^{m+1-j}
+   \quad (\because \text{分配律}) \\
+&= \sum_{j=0}^{m+1}\binom{m+1}{j}X^{j}Y(-X)^{m+1-j}
+   \quad (\because \text{Pascal の法則。}\blkref{binomial_coefficient_pascal_rule}\ (k \to j))
+\end{aligned}`,
+      ),
+      paragraph([
+        "これは ",
+        math(String.raw`m+1`),
+        " についての主張である。したがって帰納法により、すべての ",
+        math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
+        " について主張が成り立つ。",
+      ]),
+    ],
+  },
+
 ]);

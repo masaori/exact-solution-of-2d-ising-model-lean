@@ -224,10 +224,10 @@ T_B(I)
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
         ". For ",
         math(String.raw`a, b, c \in \mathrm{Mat}(n,\mathbb{C})`),
-        ", defining the commutator by ",
-        math(String.raw`[x, y] := xy - yx`),
-        " and the anticommutator by ",
-        math(String.raw`[x, y]_+ := xy + yx`),
+        ", using the commutator defined in ",
+        ref("def_matrix_commutator"),
+        " and the anticommutator defined in ",
+        ref("def_matrix_anticommutator"),
         ", the identity",
       ]),
       displayMath(String.raw`[ab, c] = a[b, c]_+ - [a, c]_+ b`),
@@ -237,12 +237,12 @@ T_B(I)
       displayMath(
         String.raw`\begin{aligned}
 [ab, c]
-&= (ab)c - c(ab) &&\bigl(\because \text{definition of the commutator}\bigr) \\
+&= (ab)c - c(ab) &&\bigl(\because\ \blkref{def_matrix_commutator}\bigr) \\
 &= abc - cab &&\bigl(\because \text{associativity of matrix multiplication}\bigr) \\
 &= abc + acb - acb - cab &&\bigl(\because\ acb - acb = O\bigr) \\
 &= a(bc + cb) - acb - cab &&\bigl(\because \text{distributivity of matrix multiplication}\bigr) \\
 &= a(bc + cb) - (ac + ca)b &&\bigl(\because \text{distributivity of matrix multiplication}\bigr) \\
-&= a[b, c]_+ - [a, c]_+ b &&\bigl(\because \text{definition of the anticommutator}\bigr)
+&= a[b, c]_+ - [a, c]_+ b &&\bigl(\because\ \blkref{def_matrix_anticommutator}\bigr)
 \end{aligned}`,
       ),
     ],

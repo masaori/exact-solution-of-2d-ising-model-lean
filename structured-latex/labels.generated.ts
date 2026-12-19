@@ -287,6 +287,7 @@ export const ALL_LABELS = [
   "def_lambda_pm_theta_tilde",
   "def_lattice_size",
   "def_matrix_anticommutator",
+  "def_matrix_commutator",
   "def_matrix_conjugation",
   "def_matrix_difference",
   "def_matrix_exp_partial_sum",

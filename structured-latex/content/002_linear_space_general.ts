@@ -2405,6 +2405,21 @@ X - (-Y)
     },
   },
   {
+    id: "linear_space_general_definition_matrix_commutator",
+    kind: "definition",
+    title: { text: "行列の交換子" },
+    labels: ["def_matrix_commutator"],
+    lean: ["Ising2D.matrixCommutatorComplex", "Ising2D.matrixCommutatorComplex_def"],
+    statement: [
+      paragraph([
+        math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
+        "、", math(String.raw`P,Q \in \mathrm{Mat}(n,\mathbb{C})`), " とする。",
+      ]),
+      displayMath(String.raw`[P,Q] := PQ-QP \in \mathrm{Mat}(n,\mathbb{C})`),
+      paragraph(["と定める。積は ", ref("mat_mult"), "、差は ", ref("def_matrix_difference"), " による。"]),
+    ],
+  },
+  {
     id: "linear_space_general_definition_matrix_anticommutator",
     kind: "definition",
     title: { text: "行列の反交換子" },
@@ -7459,7 +7474,7 @@ A_1\boxtimes\cdots\boxtimes A_M
       displayMath(String.raw`[c \cdot I_{\mathrm{Mat}(n,\mathbb{C})},\, A] = O`),
       paragraph([
         "行列積は ", ref("mat_mult"),
-        "、交換子は ", ref("commutator_via_anticommutators"),
+        "、交換子は ", ref("def_matrix_commutator"),
         "、単位行列 ", math(String.raw`I_{\mathrm{Mat}(n,\mathbb{C})}`), " は ", ref("def_identity_matrix"),
         "、スカラー倍は ", ref("def_matrix_scalar_multiple"),
         "、差は ", ref("def_matrix_difference"),
@@ -7477,7 +7492,7 @@ A_1\boxtimes\cdots\boxtimes A_M
         String.raw`\begin{aligned}
 [c \cdot I,\, A]
 &= (c \cdot I)A - A(c \cdot I)
-&&\bigl(\because\ \text{交換子の定義 }\blkref{commutator_via_anticommutators}\bigr) \\
+&&\bigl(\because\ \blkref{def_matrix_commutator}\bigr) \\
 &= c(IA) - A(c \cdot I)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\bigr) \\
 &= c(IA) - c(AI)

@@ -223,10 +223,10 @@ T_B(I)
         " とする。",
         math(String.raw`a, b, c \in \mathrm{Mat}(n,\mathbb{C})`),
         " について、交換子を ",
-        math(String.raw`[x, y] := xy - yx`),
+        ref("def_matrix_commutator"),
         "、反交換子を ",
-        math(String.raw`[x, y]_+ := xy + yx`),
-        " と定めるとき、",
+        ref("def_matrix_anticommutator"),
+        " の定義で読む。このとき、",
       ]),
       displayMath(String.raw`[ab, c] = a[b, c]_+ - [a, c]_+ b`),
       paragraph(["が成り立つ。"]),
@@ -235,12 +235,12 @@ T_B(I)
       displayMath(
         String.raw`\begin{aligned}
 [ab, c]
-&= (ab)c - c(ab) &&\bigl(\because \text{交換子の定義}\bigr) \\
+&= (ab)c - c(ab) &&\bigl(\because\ \blkref{def_matrix_commutator}\bigr) \\
 &= abc - cab &&\bigl(\because \text{行列の積の結合法則}\bigr) \\
 &= abc + acb - acb - cab &&\bigl(\because\ acb - acb = O\bigr) \\
 &= a(bc + cb) - acb - cab &&\bigl(\because \text{行列の積の分配法則}\bigr) \\
 &= a(bc + cb) - (ac + ca)b &&\bigl(\because \text{行列の積の分配法則}\bigr) \\
-&= a[b, c]_+ - [a, c]_+ b &&\bigl(\because \text{反交換子の定義}\bigr)
+&= a[b, c]_+ - [a, c]_+ b &&\bigl(\because\ \blkref{def_matrix_anticommutator}\bigr)
 \end{aligned}`,
       ),
     ],

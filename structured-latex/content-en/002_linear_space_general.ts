@@ -2456,6 +2456,21 @@ X - (-Y)
     },
   },
   {
+    id: "linear_space_general_definition_matrix_commutator",
+    kind: "definition",
+    title: { text: "Commutator of matrices" },
+    labels: ["def_matrix_commutator"],
+    lean: ["Ising2D.matrixCommutatorComplex", "Ising2D.matrixCommutatorComplex_def"],
+    statement: [
+      paragraph([
+        "Let ", math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
+        " and ", math(String.raw`P,Q \in \mathrm{Mat}(n,\mathbb{C})`), ".",
+      ]),
+      displayMath(String.raw`[P,Q] := PQ-QP \in \mathrm{Mat}(n,\mathbb{C})`),
+      paragraph(["We define the commutator by this formula, using the product of ", ref("mat_mult"), " and the difference of ", ref("def_matrix_difference"), "."]),
+    ],
+  },
+  {
     id: "linear_space_general_definition_matrix_anticommutator",
     kind: "definition",
     title: { text: "Anticommutator of matrices" },
@@ -7628,7 +7643,7 @@ A_1\boxtimes\cdots\boxtimes A_M
       displayMath(String.raw`[c \cdot I_{\mathrm{Mat}(n,\mathbb{C})},\, A] = O`),
       paragraph([
         "We use the definitions of the matrix product in ", ref("mat_mult"),
-        ", the commutator in ", ref("commutator_via_anticommutators"),
+        ", the commutator in ", ref("def_matrix_commutator"),
         ", the identity matrix ", math(String.raw`I_{\mathrm{Mat}(n,\mathbb{C})}`), " in ", ref("def_identity_matrix"),
         ", the scalar multiple in ", ref("def_matrix_scalar_multiple"),
         ", the difference in ", ref("def_matrix_difference"),
@@ -7646,7 +7661,7 @@ A_1\boxtimes\cdots\boxtimes A_M
         String.raw`\begin{aligned}
 [c \cdot I,\, A]
 &= (c \cdot I)A - A(c \cdot I)
-&&\bigl(\because\ \text{definition of the commutator }\blkref{commutator_via_anticommutators}\bigr) \\
+&&\bigl(\because\ \blkref{def_matrix_commutator}\bigr) \\
 &= c(IA) - A(c \cdot I)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\bigr) \\
 &= c(IA) - c(AI)

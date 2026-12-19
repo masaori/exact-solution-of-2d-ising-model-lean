@@ -507,27 +507,19 @@ y
   {
     id: "exp_conjugation_proof_004_definition_iterated_commutator",
     kind: "definition",
-    title: { text: "The commutator and the m-fold nested commutator" },
+    title: { text: "The m-fold nested commutator" },
     labels: ["def_iterated_commutator"],
     statement: [
-      paragraph(["The product of matrices is given by the entrywise computation of ", ref("mat_mult"), "."]),
+      paragraph(["The commutator is defined in ", ref("def_matrix_commutator"), "."]),
       paragraph([
         "Let ",
-        math(String.raw`K := \mathbb{R}`),
-        " or ",
-        math(String.raw`K := \mathbb{C}`),
-        ", ",
         math(String.raw`d \in \mathbb{Z}_{\geq 1}`),
         ", and ",
-        math(String.raw`X, Y \in M(K,d) := \mathrm{Mat}(d,K)`),
-        ". Define the commutator by ",
-        math(String.raw`[P,Q] := PQ-QP \in \mathrm{Mat}(d,K)`),
-        " (",
-        math(String.raw`P, Q \in \mathrm{Mat}(d,K)`),
-        "), and define the ",
+        math(String.raw`X, Y \in M(\mathbb{C},d) := \mathrm{Mat}(d,\mathbb{C})`),
+        ". Define the ",
         math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
         "-fold nested commutator ",
-        math(String.raw`\mathrm{ad}_X^{m}(Y)\in\mathrm{Mat}(d,K)`),
+        math(String.raw`\mathrm{ad}_X^{m}(Y)\in\mathrm{Mat}(d,\mathbb{C})`),
         " by recursion on ",
         math(String.raw`m`),
         " as",
@@ -708,19 +700,15 @@ y
       paragraph(["The product of matrices is given by the entrywise computation of ", ref("mat_mult"), "."]),
       paragraph([
         "Let ",
-        math(String.raw`K := \mathbb{R}`),
-        " or ",
-        math(String.raw`K := \mathbb{C}`),
-        ", ",
         math(String.raw`d \in \mathbb{Z}_{\geq 1}`),
         ", and ",
-        math(String.raw`X, Y \in M(K,d) := \mathrm{Mat}(d,K)`),
+        math(String.raw`X, Y \in M(\mathbb{C},d) := \mathrm{Mat}(d,\mathbb{C})`),
         ", and let the commutator ",
         math(String.raw`[P,Q]`),
         " and the ",
         math(String.raw`m\in\mathbb{Z}_{\ge 0}`),
         "-fold nested commutator ",
-        math(String.raw`\mathrm{ad}_X^{m}(Y)\in\mathrm{Mat}(d,K)`),
+        math(String.raw`\mathrm{ad}_X^{m}(Y)\in\mathrm{Mat}(d,\mathbb{C})`),
         " be those of ",
         ref("def_iterated_commutator"),
         ". Also put ",
@@ -741,9 +729,9 @@ y
     proof: [
       paragraph([
         "This claim is purely algebraic: it uses only the ring structure of ",
-        math(String.raw`\mathrm{Mat}(d,K)`),
+        math(String.raw`\mathrm{Mat}(d,\mathbb{C})`),
         " (addition, multiplication, distributivity, associativity) and scalar multiples by ",
-        math(String.raw`K`),
+        math(String.raw`\mathbb{C}`),
         ", and uses no convergence or limits at all. We prove it by induction on ",
         math(String.raw`m`),
         ".",
@@ -758,7 +746,7 @@ y
         " using ",
         math(String.raw`-X=(-1)X`),
         " and the fact that the scalar ",
-        math(String.raw`(-1)\in K`),
+        math(String.raw`(-1)\in \mathbb{C}`),
         " commutes with matrices), and since ",
         math(String.raw`X`),
         " commutes with itself,",
@@ -815,7 +803,7 @@ y
 &= \left[X,\ \mathrm{ad}_X^{m}(Y)\right]
    \quad (\because \mathrm{ad}_X^{m+1} \text{: definition; }\blkref{def_iterated_commutator}) \\
 &= X\,\mathrm{ad}_X^{m}(Y)-\mathrm{ad}_X^{m}(Y)\,X
-   \quad (\because [P,Q]=PQ-QP\text{; }\blkref{def_iterated_commutator}) \\
+   \quad (\because [P,Q]=PQ-QP\text{; }\blkref{def_matrix_commutator}) \\
 &= X\left(\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}\right)
    -\left(\sum_{k=0}^{m}\binom{m}{k}X^{k}Y(-X)^{m-k}\right)X
    \quad (\because \text{induction hypothesis}) \\
@@ -919,13 +907,11 @@ y
         math(String.raw`\mathbb{C}`),
         " of ",
         ref("definition_of_cc"),
-        "). As in ",
-        ref("def_iterated_commutator"),
+        "). The commutator is defined in ",
+        ref("def_matrix_commutator"),
         " (",
-        math(String.raw`K \to \mathbb{C},\ d \to n`),
-        "), the commutator is ",
-        math(String.raw`[P,Q] := PQ-QP\in\mathrm{M}(n,\mathbb{C})`),
-        ".",
+        math(String.raw`d \to n`),
+        ").",
       ]),
       paragraph([
         "(1) For ",
@@ -1017,7 +1003,7 @@ y
       displayMath(String.raw`\begin{aligned}
 [\alpha X, \beta W]
 &= (\alpha X)(\beta W) - (\beta W)(\alpha X)
-&&\bigl(\because\ \text{definition of the commutator; }\blkref{def_ad_X_matrix}\bigr)\\
+&&\bigl(\because\ \text{definition of the commutator; }\blkref{def_matrix_commutator}\bigr)\\
 &= \alpha\bigl(X(\beta W)\bigr) - (\beta W)(\alpha X)
 &&\bigl(\because\ \blkref{scalar_multiple_factors_out_of_left_factor}\bigr)\\
 &= \alpha\bigl(\beta(XW)\bigr) - (\beta W)(\alpha X)
@@ -1035,7 +1021,7 @@ y
 &= (\alpha\beta)(XW - WX)
 &&\bigl(\because\ \blkref{scalar_multiple_distributes_over_matrix_difference}\bigr)\\
 &= (\alpha\beta)[X, W]
-&&\bigl(\because\ \text{definition of the commutator; }\blkref{def_ad_X_matrix}\bigr)
+&&\bigl(\because\ \text{definition of the commutator; }\blkref{def_matrix_commutator}\bigr)
 \end{aligned}`),
     ],
     conversion: {

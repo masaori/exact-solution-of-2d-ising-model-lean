@@ -12,14 +12,14 @@
 
 | 人手の行の根拠 | Lean |
 | --- | --- |
-| 交換子の定義（`commutator_via_anticommutators`） | `matComm_def` |
+| 交換子の定義（`def_matrix_commutator`） | `matrixCommutatorComplex` |
 | `scalar_multiple_factors_out_of_left_factor` | `smul_mul_matrix` |
 | `scalar_multiple_factors_out_of_right_factor` | `mul_smul_matrix` |
 | `identity_matrix_is_left_unit_of_mat_mult` | `identity_matrix_mul` |
 | `identity_matrix_is_right_unit_of_mat_mult` | `mul_identity_matrix` |
 | `matrix_difference_zero_iff_equal` の `⟸` | `matrix_sub_eq_zero_iff` |
 
-仮定 `1 ≤ n` は証明では使わない（`n = 0` でも成分が無いだけで成り立つ）。人手の主張との対応のために引数として残す。
+仮定 `1 ≤ n` は交換子の定義の次数の型に含まれる。
 
 **必要十分版**: `Ising2D/NecSuf/ScalarCentral.lean` の `Ising2D.NecSuf.smul_one_sub_comm`。
 具体版をその系として導くのは `LemmaScalarIdentityCommutesFromNecSuf.lean`。
@@ -30,11 +30,11 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 namespace Ising2D
 
 /-- **`<scalar_identity_commutes>`**: `[c · I_{Mat(n,ℂ)}, A] = O`。 -/
-theorem scalar_identity_commutes {n : ℕ} (_hn : 1 ≤ n) (c : ℂ) (A : Matrix (Fin n) (Fin n) ℂ) :
-    matComm (c • (1 : Matrix (Fin n) (Fin n) ℂ)) A = 0 :=
-  calc matComm (c • (1 : Matrix (Fin n) (Fin n) ℂ)) A
+theorem scalar_identity_commutes {n : ℕ} (hn : 1 ≤ n) (c : ℂ) (A : Matrix (Fin n) (Fin n) ℂ) :
+    matrixCommutatorComplex ⟨n, hn⟩ (c • (1 : Matrix (Fin n) (Fin n) ℂ)) A = 0 :=
+  calc matrixCommutatorComplex ⟨n, hn⟩ (c • (1 : Matrix (Fin n) (Fin n) ℂ)) A
       = (c • (1 : Matrix (Fin n) (Fin n) ℂ)) * A - A * (c • (1 : Matrix (Fin n) (Fin n) ℂ)) :=
-        matComm_def _ _                                                    -- 交換子の定義
+        matrixCommutatorComplex_def ⟨n, hn⟩ _ _                            -- 交換子の定義
     _ = c • ((1 : Matrix (Fin n) (Fin n) ℂ) * A) - A * (c • (1 : Matrix (Fin n) (Fin n) ℂ)) := by
         rw [smul_mul_matrix]                                               -- `scalar_multiple_factors_out_of_left_factor`
     _ = c • ((1 : Matrix (Fin n) (Fin n) ℂ) * A) - c • (A * (1 : Matrix (Fin n) (Fin n) ℂ)) := by

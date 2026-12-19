@@ -6,7 +6,7 @@
 (`<commutator_via_anticommutators>`)
 
 原文: `n ∈ ℤ_{≥1}`、`a, b, c ∈ Mat(n, ℂ)` について、
-交換子 `[x, y] := x y - y x`、反交換子 `[x, y]₊ := x y + y x` とするとき
+交換子 `def_matrix_commutator` と反交換子 `def_matrix_anticommutator` について
 
   `[a b, c] = a [b, c]₊ - [a, c]₊ b`
 
@@ -53,11 +53,11 @@ end Ring
 対応する形**をここで立てる。原文は
 
 > `n ∈ ℤ_{≥1}`、`a, b, c ∈ Mat(n, ℂ)`、
-> `[x, y] := x y - y x`、`[x, y]₊ := x y + y x` とするとき
+> `[x, y] := x y - y x`、`[x, y]₊ := x y + y x` について
 > `[a b, c] = a [b, c]₊ - [a, c]₊ b`
 
 であり、`Mat(n, ℂ)` は `Matrix (Fin n) (Fin n) ℂ` である。
-交換子・反交換子も、原文と同じく**複素行列に対する演算として**定義し直す
+交換子・反交換子も、原文と同じく**複素行列に対する演算として**定義する
 （任意の環の上の `acomm` は、記法としては原文と一致しない）。
 
 仮定 `1 ≤ n` は**証明では使わない**。この恒等式は分配律と
@@ -67,14 +67,18 @@ section ConcreteMatrix
 
 variable {n : ℕ}
 
-/-- 原文の交換子 `[x, y] := x y - y x`（複素行列に対する演算として定義）。 -/
-def matComm (x y : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ := x * y - y * x
+/-- **`def_matrix_commutator`**: `n ≥ 1` の複素行列の交換子。 -/
+def matrixCommutatorComplex (n : {n : ℕ // 1 ≤ n})
+    (x y : Matrix (Fin n.val) (Fin n.val) ℂ) : Matrix (Fin n.val) (Fin n.val) ℂ :=
+  x * y - y * x
+
+/-- **`def_matrix_commutator`**: 複素行列の交換子を積と差に展開する。 -/
+theorem matrixCommutatorComplex_def (n : {n : ℕ // 1 ≤ n})
+    (x y : Matrix (Fin n.val) (Fin n.val) ℂ) :
+    matrixCommutatorComplex n x y = x * y - y * x := rfl
 
 /-- 原文の反交換子 `[x, y]₊ := x y + y x`（複素行列に対する演算として定義）。 -/
 def matAcomm {m : Type*} [Fintype m] (x y : Matrix m m ℂ) : Matrix m m ℂ := x * y + y * x
-
-@[simp]
-theorem matComm_def (x y : Matrix (Fin n) (Fin n) ℂ) : matComm x y = x * y - y * x := rfl
 
 @[simp]
 theorem matAcomm_def {m : Type*} [Fintype m] (x y : Matrix m m ℂ) : matAcomm x y = x * y + y * x := rfl
@@ -213,11 +217,11 @@ theorem acomm_sum_smul {m ι κ : Type*} [Fintype m] [DecidableEq m] [Fintype ι
 `n ∈ ℤ_{≥1}`、`a, b, c ∈ Mat(n, ℂ)` について `[a b, c] = a [b, c]₊ - [a, c]₊ b`。
 
 証明は人手証明の 6 段の鎖と同じ段の `calc` である。 -/
-theorem matComm_mul_eq_matAcomm_sub_matAcomm (_hn : 1 ≤ n)
+theorem matComm_mul_eq_matAcomm_sub_matAcomm (hn : 1 ≤ n)
     (a b c : Matrix (Fin n) (Fin n) ℂ) :
-    matComm (a * b) c = a * matAcomm b c - matAcomm a c * b := by
-  calc matComm (a * b) c
-      = (a * b) * c - c * (a * b) := matComm_def _ _                          -- 交換子の定義
+    matrixCommutatorComplex ⟨n, hn⟩ (a * b) c = a * matAcomm b c - matAcomm a c * b := by
+  calc matrixCommutatorComplex ⟨n, hn⟩ (a * b) c
+      = (a * b) * c - c * (a * b) := matrixCommutatorComplex_def ⟨n, hn⟩ _ _ -- 交換子の定義
     _ = a * (b * c) - c * a * b := by
         rw [Matrix.mul_assoc a b c, ← Matrix.mul_assoc c a b]                -- 行列の積の結合律
     _ = a * (b * c) + a * (c * b) - a * (c * b) - c * a * b := by
