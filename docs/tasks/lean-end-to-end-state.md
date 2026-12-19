@@ -1398,6 +1398,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 
 2026-12-19: 負セクターの零モード分割、ガンマ係数の非零性、自己共役添字の分類は最終定理の証明で使われないため、本文の該当部分と具体版を参照用へ移した。繋がりの台帳は3行から空になった。
 2026-12-19: 偶セクターの定数 c の正値性を本文どおり実数の順序から示し、本文が引かない補助補題への依存を外した。負セクターの定数の台帳に残る同じ補助補題への依存も解消し、一対一の台帳は236行から234行になった。繋がり3・分離0・一般論0。
+2026-12-19: 固有値問題の正セクターに残っていた未接続の具体版は整理済みで、最終定理に繋がらない宣言の台帳は空になった。残る引用差は同じ章の一対一の行で扱う。
 
 | ゴール | 行 | 状態 | 依存 | 備考 |
 |---|---|---|---|---|
@@ -1405,7 +1406,6 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 本文の 12/13 の変更に具体版を合わせる: 複素数の exp の四つの主張 | 未着手 | なし | `exp_of_i_pi_is_minus_one`・`exp_of_i_two_pi_integer_is_one`・`complex_exp_of_natural_number_multiple_is_power`・`finite_geometric_sum_in_cc` の具体版を、本文と同じく Euler の公式と指数法則から導く形で置く。主に `MathematicalTools/MatrixExponentialAndCommutators` と `RealSquareRootExponentialAndHyperbolicFunctions`。これらを引く章の具体版の付け替えは、その章の行で行う |
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 進行中（複素絶対値の定義と基本性質 (1)〜(5) を本文へ接続） | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
 | 一対一 | 数学的道具立ての章の残りの一対一（計算公式・線型空間の一般論・行列の指数関数など） | 進行中（指数級数、クロネッカー積、複素指数、零でない複素数の集合、行列ノルム、列行列、中心化子、逆元の共役、指数関数の零、零行列の積、トレース、基底と次元、双曲線関数の評価、対数積分、正の実数の有限積、指数の部分和、複素共役の有限和・有限積を本文へ接続） | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` のうち、上の繋がりの行で扱うファイルを除く残りのフォルダ |
-| 繋がり・一対一 | 固有値問題の (+) セクターで最終定理へ繋がらない具体版を整理する | 進行中（章末の複合主張、固有値の排他性、共役添字の行列公式、転送作用、ε 固有値の奇偶性を参照用へ移した） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue` に残る 30 宣言を、本文の最終定理への依存と照合する。使う宣言は本文の引用に沿って繋ぎ、使わない宣言は参照用へ移す。同じファイルの一対一の行もまとめて扱う |
 | 一対一 | 固有値問題の (+) セクターの章の残りの一対一（A(θ) への帰着・A(θ̃) の対角化・V^(+) の固有値・最大固有ベクトル） | 進行中（共役・逆元・最大固有値・固有ベクトル・反交換関係、重ねた交換子の単位律、平方根の係数を本文へ接続） | 使う三角関数の性質の具体版（行全体の完了は待たない） | 上の繋がりの行で扱うファイルを除く `EigenvalueProblem/ReductionToATheta`・`DiagonalizationAndExponentialForm`・`EigenvaluesOfVPlus`・`EigenvectorOfMaxEigenvalue` のファイル。12/13 に書き直した λ± := γ₁ ± \|γ₂\|、v±、`relation_of_gamma_2_theta_tilde`・`relation_of_gamma_2_nonzero_general_theta` の項目の具体版をここで合わせる |
 | 一対一 | 熱力学極限の最大固有値と半整数運動量の積の一対一 | 進行中（有限和の複素包含と非負性、スカラー倍の結合則、単位行列・行列和の作用、単位係数、二進語の行列和の分配律、虚数単位の共役、ノルムの平方の正値性を本文へ接続） | 同時固有空間の一次元性で使う線型空間の証明経路 | `ThermodynamicLimit/ColumnLimitAndClosedForm/TheoremOnsagerUnconditional.lean` と `TheoremCPlusEqualsLambda.lean` を、本文 `c_plus_equals_Lambda_half_integer` の残る一対一の行へ合わせる |
 | 一対一 | 比熱の対数発散の一対一 | 進行中（本文の数値境界と誤差49の評価を具体版へ接続し、最終定理が使わない極限と発散を参照用へ移した。定義と等方ガンマの対応を修正し、三角関数の引用差 1 行が残る） | 使う三角関数の性質の具体版（行全体の完了は待たない） | `CriticalPoint/CriticalPointAndLogDivergence/TheoremSpecificHeatLogDivergence.lean` と本文 `specific_heat_log_divergence` の残る引用を合わせる |
