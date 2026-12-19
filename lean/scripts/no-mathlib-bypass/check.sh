@@ -6,6 +6,7 @@ cd "$here/../.."
 mkdir -p .lake/text-and-concrete-one-to-one
 lake env lean "$here/ValidateNames.lean"
 lake env lean "$here/../text-and-concrete-one-to-one/Dependencies.lean"
+node "$here/negative-test.ts"
 node "$here/check.ts" "$here/proved-claim-mathlib-lemmas.tsv" "$here/no-mathlib-equivalent.tsv" \
   .lake/text-and-concrete-one-to-one/lean.tsv \
   .lake/text-and-concrete-one-to-one/external.tsv ../structured-latex/content

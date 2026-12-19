@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const checker = join(dirname(new URL(import.meta.url).pathname), "check.ts");
+const table = join(dirname(new URL(import.meta.url).pathname), "proved-claim-mathlib-lemmas.tsv");
 const temp = mkdtempSync(join(tmpdir(), "no-mathlib-bypass-"));
 
 function runCase(name: string, input: {
@@ -39,34 +40,79 @@ try {
   const declaration = "DECL\tIsing2D.example\tIsing2D.Test\ttheorem\t1\t\n";
   runCase("direct", {
     labels: ["mat_mult_associative"],
-    pairs: "mat_mult_associative\tMatrix.mul_assoc\n",
+    pairs: "mat_mult_associative\tMatrix.mul_assoc\t4:Complex\n",
     declarations: declaration,
-    external: "USES\tIsing2D.example\tMatrix.mul_assoc\n",
+    external: "USES\tIsing2D.example\tMatrix.mul_assoc\tComplex\n",
   }, 1, "BYPASS.*Matrix\\.mul_assoc");
 
   runCase("through-helper", {
     labels: ["mat_mult_associative"],
-    pairs: "mat_mult_associative\tmul_assoc\n",
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
     declarations: declaration +
       "DECL\tIsing2D.helper\tIsing2D.Test\ttheorem\t0\t\n" +
       "USES\tIsing2D.example\tIsing2D.helper\n",
-    external: "USES\tIsing2D.helper\tmul_assoc\n",
+    external: "USES\tIsing2D.helper\tmul_assoc\tMatrixComplex\n",
   }, 1, "BYPASS.*Ising2D\\.example → Ising2D\\.helper → mul_assoc");
 
   runCase("unassessed", {
     labels: ["mat_mult_associative", "another_proved_claim"],
-    pairs: "mat_mult_associative\tMatrix.mul_assoc\n",
+    pairs: "mat_mult_associative\tMatrix.mul_assoc\t4:Complex\n",
     declarations: declaration,
     external: "",
   }, 1, "UNASSESSED.*another_proved_claim");
 
   runCase("permitted-premise", {
     labels: ["mat_mult_associative", "another_proved_claim"],
-    pairs: "mat_mult_associative\tMatrix.mul_assoc\n",
+    pairs: "mat_mult_associative\tMatrix.mul_assoc\t4:Complex\n",
     noEquivalent: "another_proved_claim\tno matching mathlib lemma\n",
     declarations: declaration,
-    external: "USES\tIsing2D.example\tReal.cos_zero\n",
+    external: "USES\tIsing2D.example\tReal.cos_zero\t-\n",
   }, 0, "OK: 本文の証明付き主張を全て査定");
+
+  for (const [index, line] of readFileSync(table, "utf8").split("\n")
+    .filter((row) => row && !row.startsWith("#")).entries()) {
+    const [label, lemma, guard] = line.split("\t");
+    const tag = guard === "-" ? "-" : guard.split(":")[1];
+    runCase(`table-pair-${index}`, {
+      labels: [label], pairs: `${line}\n`, declarations: declaration,
+      external: `USES\tIsing2D.example\t${lemma}\t${tag}\n`,
+    }, 1, `BYPASS.*${lemma.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`);
+  }
+
+  runCase("scalar-associativity-does-not-match-matrix", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tmul_assoc\tReal\n",
+  }, 0, "OK: 本文の証明付き主張を全て査定");
+
+  runCase("inductive-type-associativity-does-not-match-matrix", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tmul_assoc\tOther\n",
+  }, 0, "OK: 本文の証明付き主張を全て査定");
+
+  runCase("matrix-sum-does-not-match-real-sum", {
+    labels: ["finite_sum_of_negated_real_numbers"],
+    pairs: "finite_sum_of_negated_real_numbers\tFinset.sum_neg_distrib\t1:Real\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tFinset.sum_neg_distrib\tMatrixComplex\n",
+  }, 0, "OK: 本文の証明付き主張を全て査定");
+
+  runCase("unknown-type-fails", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tmul_assoc\tUNRESOLVED\n",
+  }, 1, "UNRESOLVED.*mul_assoc");
+
+  runCase("invalid-type-tag-fails", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tmul_assoc\tUnknownTag\n",
+  }, 1, "mathlib の使用の書き出しが不正");
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }

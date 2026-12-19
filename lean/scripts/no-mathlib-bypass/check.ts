@@ -8,21 +8,25 @@ if (!pairsPath || !noEquivalentPath || !declarationsPath || !usesPath || !conten
 }
 
 const pairs = new Set<string>();
-const labelsByLemma = new Map<string, Set<string>>();
+const labelsByLemma = new Map<string, Map<string, Set<string>>>();
 const assessed = new Set<string>();
 for (const raw of readFileSync(pairsPath, "utf8").split("\n")) {
   const line = raw.trim();
   if (!line || line.startsWith("#")) continue;
   const cols = line.split("\t");
-  if (cols.length !== 2 || !cols[0] || !cols[1] || pairs.has(line)) {
+  if (cols.length !== 3 || !cols[0] || !cols[1] ||
+      !(/^\d+:(Real|Complex|MatrixReal|MatrixComplex)$/.test(cols[2]) || cols[2] === "-") || pairs.has(line)) {
     throw new Error(`主張と補題の表の行が不正または重複: ${line}`);
   }
-  const [label, lemma] = cols;
+  const [label, lemma, guard] = cols;
+  const tag = guard === "-" ? "-" : guard.split(":")[1];
   pairs.add(line);
   assessed.add(label);
-  const labels = labelsByLemma.get(lemma) ?? new Set<string>();
+  const byGuard = labelsByLemma.get(lemma) ?? new Map<string, Set<string>>();
+  const labels = byGuard.get(tag) ?? new Set<string>();
   labels.add(label);
-  labelsByLemma.set(lemma, labels);
+  byGuard.set(tag, labels);
+  labelsByLemma.set(lemma, byGuard);
 }
 for (const raw of readFileSync(noEquivalentPath, "utf8").split("\n")) {
   const line = raw.trim();
@@ -78,23 +82,33 @@ for (const [source, target] of uses) {
   reverse.set(target, parents);
 }
 
-const directByLemma = new Map<string, Set<string>>();
+const directByLemma = new Map<string, Map<string, Set<string>>>();
+const unresolved = new Set<string>();
 for (const line of readFileSync(usesPath, "utf8").split("\n")) {
   if (!line) continue;
   const cols = line.split("\t");
-  if (cols.length !== 3 || cols[0] !== "USES" || !decls.has(cols[1])) {
+  if (cols.length !== 4 || cols[0] !== "USES" || !decls.has(cols[1]) ||
+      !["-", "Real", "Complex", "MatrixReal", "MatrixComplex", "Other", "UNRESOLVED"].includes(cols[3])) {
     throw new Error(`mathlib の使用の書き出しが不正: ${line}`);
   }
-  if (!labelsByLemma.has(cols[2])) continue;
-  const users = directByLemma.get(cols[2]) ?? new Set<string>();
+  const guards = labelsByLemma.get(cols[2]);
+  if (!guards) continue;
+  if (cols[3] === "UNRESOLVED") {
+    unresolved.add(`${cols[1]}\t${cols[2]}`);
+    continue;
+  }
+  if (!guards.has(cols[3])) continue;
+  const byGuard = directByLemma.get(cols[2]) ?? new Map<string, Set<string>>();
+  const users = byGuard.get(cols[3]) ?? new Set<string>();
   users.add(cols[1]);
-  directByLemma.set(cols[2], users);
+  byGuard.set(cols[3], users);
+  directByLemma.set(cols[2], byGuard);
 }
 
 const violations = new Set<string>();
-for (const [lemma, labels] of labelsByLemma) {
+for (const [lemma, byGuard] of labelsByLemma) for (const [guard, labels] of byGuard) {
   const next = new Map<string, string | null>();
-  const queue = [...(directByLemma.get(lemma) ?? [])];
+  const queue = [...(directByLemma.get(lemma)?.get(guard) ?? [])];
   for (const user of queue) next.set(user, null);
   for (let i = 0; i < queue.length; i++) {
     const target = queue[i];
@@ -118,6 +132,22 @@ for (const [lemma, labels] of labelsByLemma) {
   }
 }
 for (const line of [...violations].sort()) console.error(`BYPASS\t${line}`);
-console.error(`査定済み ${assessed.size} 件、未査定 ${unassessed.length} 件、迂回 ${violations.size} 件`);
-if (unassessed.length || violations.size) process.exit(1);
+const reachableUnresolved = new Set<string>();
+for (const line of unresolved) {
+  const [source, lemma] = line.split("\t");
+  const queue = [source];
+  const seen = new Set(queue);
+  for (let i = 0; i < queue.length; i++) {
+    const current = queue[i];
+    if (decls.get(current)) reachableUnresolved.add(`${current}\t${lemma}`);
+    for (const parent of reverse.get(current) ?? []) {
+      if (seen.has(parent)) continue;
+      seen.add(parent);
+      queue.push(parent);
+    }
+  }
+}
+for (const line of [...reachableUnresolved].sort()) console.error(`UNRESOLVED\t${line}`);
+console.error(`査定済み ${assessed.size} 件、未査定 ${unassessed.length} 件、迂回 ${violations.size} 件、型未判定 ${reachableUnresolved.size} 件`);
+if (unassessed.length || violations.size || reachableUnresolved.size) process.exit(1);
 console.log("OK: 本文の証明付き主張を全て査定し、具体版から mathlib への迂回が無い");
