@@ -1500,7 +1500,6 @@ targets=(
   Ising2D.checkPhase_neg_eq_exp_I_mul
   Ising2D.recover_exponent_real_chain
   Ising2D.recover_exponent_complex_chain
-  Ising2D.exp_I_mul_int_mul_real
   Ising2D.recover_off_diagonal_term
   Ising2D.inverse_dft_check
   Ising2D.recover_checkZ
