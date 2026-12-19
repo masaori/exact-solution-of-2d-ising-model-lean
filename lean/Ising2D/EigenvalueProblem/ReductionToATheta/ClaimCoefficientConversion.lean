@@ -33,7 +33,7 @@ import Ising2D.EigenvalueProblem.ReductionToATheta.ClaimNestedCommutator
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimCommutatorOfScalarMultiples
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleByOne
-import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpIsLimitOfPartialSums
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionPowerOfComplexNumber
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesNegationIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealTimesZeroIsZero
@@ -57,7 +57,7 @@ theorem adPow_smul_left (α : ℂ) (X W : TensorPow M) :
     calc adPow (α • X) 0 W
         = W := adPow_zero _ _                                  -- `ad^0_X(W) = W`（`def_ad_X_matrix`）
       _ = (1 : ℂ) • W := (one_smul_tensorPow W).symm          -- `scalar_multiple_by_one`
-      _ = α ^ 0 • W := by rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto α).2.1] -- 冪の約束 `x^0 := 1_ℂ`（`scalar_exp_is_limit_of_partial_sums`）
+      _ = α ^ 0 • W := by rw [(complex_pow_zero_and_succ α).1] -- 冪の約束 `x^0 := 1_ℂ`（`def_power_of_complex_number`）
       _ = α ^ 0 • adPow X 0 W := by rw [adPow_zero]           -- `ad^0_X(W) = W`（`def_ad_X_matrix`）
   | n + 1 => by
     calc adPow (α • X) (n + 1) W
@@ -72,9 +72,9 @@ theorem adPow_smul_left (α : ℂ) (X W : TensorPow M) :
       -- `ℂ` の積の可換律（`complex_numbers_form_a_field`）
       _ = (α ^ n * α) • (X * adPow X n W - adPow X n W * X) := by
           rw [complex_numbers_form_a_field_mul_comm α (α ^ n)]
-      -- 冪の約束 `x^{m+1} := x^m x`（`scalar_exp_is_limit_of_partial_sums`）
+      -- 冪の約束 `x^{m+1} := x^m x`（`def_power_of_complex_number`）
       _ = α ^ (n + 1) • (X * adPow X n W - adPow X n W * X) := by
-          rw [← (CheckFermiSetup.complex_exp_partial_sum_tendsto α).2.2 n]
+          rw [← (complex_pow_zero_and_succ α).2 n]
       -- `ad^{m+1}_X(W) = [X, ad^m_X(W)]` の再帰（`def_ad_X_matrix`）
       _ = α ^ (n + 1) • adPow X (n + 1) W := by rw [adPow_succ]
 
@@ -84,17 +84,17 @@ theorem adPow_smul_left (α : ℂ) (X W : TensorPow M) :
 theorem coefficient_power_induction (k : ℂ) : ∀ m : ℕ,
     ((Complex.I / 2) ^ m) * (2 * k) ^ m = Complex.I ^ m * k ^ m
   | 0 => by
-      rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto (Complex.I / 2)).2.1,
-        (CheckFermiSetup.complex_exp_partial_sum_tendsto (2 * k)).2.1,
-        (CheckFermiSetup.complex_exp_partial_sum_tendsto Complex.I).2.1,
-        (CheckFermiSetup.complex_exp_partial_sum_tendsto k).2.1]
+      rw [(complex_pow_zero_and_succ (Complex.I / 2)).1,
+        (complex_pow_zero_and_succ (2 * k)).1,
+        (complex_pow_zero_and_succ Complex.I).1,
+        (complex_pow_zero_and_succ k).1]
   | m + 1 => by
     calc
       ((Complex.I / 2) ^ (m + 1)) * (2 * k) ^ (m + 1)
           = ((Complex.I / 2) ^ m * (Complex.I / 2)) *
               ((2 * k) ^ m * (2 * k)) := by
-                rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto (Complex.I / 2)).2.2,
-                  (CheckFermiSetup.complex_exp_partial_sum_tendsto (2 * k)).2.2]
+                rw [(complex_pow_zero_and_succ (Complex.I / 2)).2,
+                  (complex_pow_zero_and_succ (2 * k)).2]
       _ = (((Complex.I / 2) ^ m) * (2 * k) ^ m) *
             ((Complex.I / 2) * (2 * k)) := by ring
       _ = (Complex.I ^ m * k ^ m) * ((Complex.I / 2) * (2 * k)) := by
@@ -122,8 +122,8 @@ theorem coefficient_power_induction (k : ℂ) : ∀ m : ℕ,
       _ = (Complex.I ^ m * k ^ m) * (Complex.I * k) := by ring
       _ = (Complex.I ^ m * Complex.I) * (k ^ m * k) := by ring
       _ = Complex.I ^ (m + 1) * k ^ (m + 1) := by
-            rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto Complex.I).2.2,
-              (CheckFermiSetup.complex_exp_partial_sum_tendsto k).2.2]
+            rw [(complex_pow_zero_and_succ Complex.I).2,
+              (complex_pow_zero_and_succ k).2]
 
 /-- 人手の準備での `i i = -1` を複素数の二成分の積で確かめる。 -/
 private theorem imaginary_unit_mul_self : Complex.I * Complex.I = (-1 : ℂ) := by
@@ -160,8 +160,8 @@ theorem imaginary_even_power_induction : ∀ l : ℕ,
     Complex.I ^ (2 * l) * (-1 : ℂ) ^ l = 1
   | 0 => by
       simp only [Nat.mul_zero]
-      rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto Complex.I).2.1,
-        (CheckFermiSetup.complex_exp_partial_sum_tendsto (-1 : ℂ)).2.1]
+      rw [(complex_pow_zero_and_succ Complex.I).1,
+        (complex_pow_zero_and_succ (-1 : ℂ)).1]
       ring
   | l + 1 => by
     calc
@@ -170,9 +170,9 @@ theorem imaginary_even_power_induction : ∀ l : ℕ,
               rw [show 2 * (l + 1) = (2 * l + 1) + 1 by omega]
       _ = ((Complex.I ^ (2 * l) * Complex.I) * Complex.I) *
             ((-1 : ℂ) ^ l * (-1)) := by
-              rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto Complex.I).2.2,
-                (CheckFermiSetup.complex_exp_partial_sum_tendsto Complex.I).2.2,
-                (CheckFermiSetup.complex_exp_partial_sum_tendsto (-1 : ℂ)).2.2]
+              rw [(complex_pow_zero_and_succ Complex.I).2,
+                (complex_pow_zero_and_succ Complex.I).2,
+                (complex_pow_zero_and_succ (-1 : ℂ)).2]
       _ = (Complex.I ^ (2 * l) * (-1 : ℂ) ^ l) *
             ((Complex.I * Complex.I) * (-1 : ℂ)) := by ring
       _ = 1 * ((Complex.I * Complex.I) * (-1 : ℂ)) := by
@@ -238,7 +238,7 @@ theorem conversion_H1Plus_checkZ_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
     -- 冪の再帰と準備 (‡)。
     _ = (((Complex.I ^ (2 * k) * Complex.I) * K1 ^ (2 * k + 1)) *
           ((-1 : ℂ) ^ k * checkPhase M 1 μ)) • checkY M μ := by
-        rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto Complex.I).2.2]
+        rw [(complex_pow_zero_and_succ Complex.I).2]
     _ = ((Complex.I ^ (2 * k) * (-1 : ℂ) ^ k) *
           (Complex.I * K1 ^ (2 * k + 1) * checkPhase M 1 μ)) • checkY M μ := by
         congr 1
@@ -302,8 +302,8 @@ theorem conversion_H1Plus_checkY_odd (hM : M ≠ 0) (K1 : ℂ) (μ : ℤ) (k : �
     -- 二つの冪の再帰と準備 (‡)。
     _ = (((Complex.I ^ (2 * k) * Complex.I) * K1 ^ (2 * k + 1)) *
           (((-1 : ℂ) ^ k * (-1)) * checkPhase M (-1) μ)) • checkZ M μ := by
-        rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto Complex.I).2.2,
-          (CheckFermiSetup.complex_exp_partial_sum_tendsto (-1 : ℂ)).2.2 k]
+        rw [(complex_pow_zero_and_succ Complex.I).2,
+          (complex_pow_zero_and_succ (-1 : ℂ)).2 k]
     _ = ((Complex.I ^ (2 * k) * (-1 : ℂ) ^ k) *
           (-Complex.I * K1 ^ (2 * k + 1) * checkPhase M (-1) μ)) • checkZ M μ := by
         congr 1
@@ -350,8 +350,8 @@ theorem conversion_H2_checkZ_odd (K2star : ℂ) (μ : ℤ) (k : ℕ) :
     -- 二つの冪の再帰と準備 (‡)。
     _ = ((Complex.I ^ (2 * k) * Complex.I) •
           (((-1 : ℂ) ^ k * (-1) * (2 * K2star) ^ (2 * k + 1)) • checkY M μ)) := by
-        rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto Complex.I).2.2,
-          (CheckFermiSetup.complex_exp_partial_sum_tendsto (-1 : ℂ)).2.2 k]
+        rw [(complex_pow_zero_and_succ Complex.I).2,
+          (complex_pow_zero_and_succ (-1 : ℂ)).2 k]
     _ = ((Complex.I ^ (2 * k) * (-1 : ℂ) ^ k) *
           (-Complex.I * (2 * K2star) ^ (2 * k + 1))) • checkY M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
@@ -397,7 +397,7 @@ theorem conversion_H2_checkY_odd (K2star : ℂ) (μ : ℤ) (k : ℕ) :
     -- 冪の再帰と準備 (‡)。
     _ = (Complex.I ^ (2 * k) * Complex.I) •
           (((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)) • checkZ M μ) := by
-        rw [(CheckFermiSetup.complex_exp_partial_sum_tendsto Complex.I).2.2]
+        rw [(complex_pow_zero_and_succ Complex.I).2]
     _ = ((Complex.I ^ (2 * k) * (-1 : ℂ) ^ k) *
           (Complex.I * (2 * K2star) ^ (2 * k + 1))) • checkZ M μ := by
         rw [scalar_multiple_is_associative_tensorPow]
