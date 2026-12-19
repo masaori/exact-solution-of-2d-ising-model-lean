@@ -10,6 +10,8 @@
 必要十分版（`Ising2D/NecSuf/RiemannSum.lean`）からの特殊化は導出のファイル
 `TheoremRiemannSumToIntegralFromNecSuf.lean` だけが述べ、本ファイルはそれを import しない。
 
+区間長 `2π > 0` は本文の `pi_is_positive` の具体版を使う。
+
 **本証明で実数解析（Riemann 積分）へ移行するのはこの主張だけである。**
 人手証明が外部前提（一様連続性）と積分の基本性質として挙げた事実に対応する mathlib の補題:
 
@@ -27,6 +29,7 @@
 Lean の `Tendsto` は `dist < ε` の形なので、Step 6 の結論（`≤ ε`）は人手の議論を `ε/2` で行って `< ε` へ移す。
 -/
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Topology.UniformSpace.HeineCantor
 
@@ -73,7 +76,7 @@ theorem uniform_continuity_on_zero_two_pi {g : ℝ → ℝ} (hg : Continuous g) 
 `K` 個の刻み `u_j` でつないで、`|g(t)-g(s)| ≤ K` を示す。 -/
 theorem abs_sub_le_of_steps_on_zero_two_pi {g : ℝ → ℝ} (hg : Continuous g) :
     ∃ K : ℕ, ∀ s ∈ Icc 0 (2 * Real.pi), ∀ t ∈ Icc 0 (2 * Real.pi), |g t - g s| ≤ K := by
-  have hpi : (0 : ℝ) < 2 * Real.pi := by positivity
+  have hpi : (0 : ℝ) < 2 * Real.pi := mul_pos (by norm_num) pi_is_positive
   -- 一様連続性を `ε = 1` で適用して `η_1` を取る
   obtain ⟨η₁, hη₁, hη₁g⟩ := uniform_continuity_on_zero_two_pi hg one_pos
   -- `ℝ` のアルキメデス性より `K η_1 ≥ 2π` となる `K` を取る（`2π/η_1 ≤ K`）
@@ -148,7 +151,7 @@ theorem continuityModulus_well_defined_nonneg {g : ℝ → ℝ} (hg : Continuous
     (hh : 0 < h) :
     BddAbove (continuityModulusSet g h) ∧ (continuityModulusSet g h).Nonempty ∧
       0 ≤ continuityModulus g h := by
-  have hpi : (0 : ℝ) ≤ 2 * Real.pi := by positivity
+  have hpi : (0 : ℝ) ≤ 2 * Real.pi := (mul_pos (by norm_num) pi_is_positive).le
   have h0mem : (0 : ℝ) ∈ Icc 0 (2 * Real.pi) := ⟨le_refl 0, hpi⟩
   -- Step 1 の前半: 集合は上に `K` で抑えられる
   obtain ⟨K, hK⟩ := abs_sub_le_of_steps_on_zero_two_pi hg
@@ -171,7 +174,7 @@ theorem riemann_sum_to_integral_error
     |1 / (M : ℝ) * ∑ μ ∈ Finset.Icc 1 M, g (tagPoint δ M μ)
       - 1 / (2 * Real.pi) * ∫ t in (0:ℝ)..(2 * Real.pi), g t|
       ≤ continuityModulus g (2 * Real.pi / M) := by
-  have hpi : (0 : ℝ) < 2 * Real.pi := by positivity
+  have hpi : (0 : ℝ) < 2 * Real.pi := mul_pos (by norm_num) pi_is_positive
   have hMpos : (0 : ℝ) < M := by exact_mod_cast Nat.pos_of_ne_zero hM
   have hMne : (M : ℝ) ≠ 0 := ne_of_gt hMpos
   have hL : (0 : ℝ) < 2 * Real.pi / M := by positivity
@@ -344,7 +347,7 @@ theorem riemann_sum_to_integral
     {g : ℝ → ℝ} (hg : Continuous g) {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1) :
     Tendsto (fun M : ℕ => 1 / (M : ℝ) * ∑ μ ∈ Finset.Icc 1 M, g (tagPoint δ M μ))
       atTop (𝓝 (1 / (2 * Real.pi) * ∫ t in (0:ℝ)..(2 * Real.pi), g t)) := by
-  have hpi : (0 : ℝ) < 2 * Real.pi := by positivity
+  have hpi : (0 : ℝ) < 2 * Real.pi := mul_pos (by norm_num) pi_is_positive
   rw [Metric.tendsto_atTop]
   intro ε hε
   -- `ω(h) → 0` を `ε/2` で適用して `η_0` を取る（Lean の `Tendsto` は `< ε` の形なので `ε/2` で行う）

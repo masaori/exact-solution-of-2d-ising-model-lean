@@ -4647,10 +4647,44 @@ r^2
     ],
     proof: [
       paragraph([
-        "Since the square of a real number is nonnegative, ",
+        "First, we prove ",
         math(String.raw`0 \leq (a - b)^2`),
         ".",
       ]),
+      paragraph([
+        "If ",
+        math(String.raw`0 \leq a-b`),
+        ", then",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+0 &\leq (a-b)(a-b)
+&&\bigl(\because\ \mathbb{R}\ \text{has multiplication compatible with its order}\bigr)\\
+&= (a-b)^2
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ \text{from right to left}\bigr)
+\end{aligned}`),
+      paragraph([
+        "If ",
+        math(String.raw`a-b<0`),
+        ", then the total order on the reals gives ",
+        math(String.raw`a-b\leq 0`),
+        ". Hence",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+0 &= (a-b) + (-(a-b))
+&&\bigl(\because\ \mathbb{R}\ \text{has additive inverses, from right to left}\bigr)\\
+&\leq 0 + (-(a-b))
+&&\bigl(\because\ a-b\leq 0\ \text{and}\ \mathbb{R}\ \text{has addition compatible with its order}\bigr)\\
+&= -(a-b)
+&&\bigl(\because\ \mathbb{R}\ \text{has an additive identity}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+0 &\leq (-(a-b))(-(a-b))
+&&\bigl(\because\ \mathbb{R}\ \text{has multiplication compatible with its order}\bigr)\\
+&= (a-b)(a-b)
+&&\bigl(\because\ \blkref{real_negation_times_negation_is_product}\ (r,s\to a-b)\bigr)\\
+&= (a-b)^2
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ \text{from right to left}\bigr)
+\end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 (a + b)^2
 &= (a + b)^2 + 0

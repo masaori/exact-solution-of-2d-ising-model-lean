@@ -25,8 +25,9 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 
 namespace Ising2D
 
-/-- 本文にブロックの無い補助（実数の平方が `0` 以上であること）: `r ∈ ℝ` について `0 ≤ r^2`
-（人手の論法: `0 ≤ r` なら順序と乗法の両立、そうでなければ全順序で `r ≤ 0` とし、両辺に `−r` を足して `0 ≤ −r` から同じく）。 -/
+/-- 人手本文 `square_of_real_sum_is_at_most_twice_sum_of_squares` の準備（実数の平方が `0` 以上であること）:
+`r ∈ ℝ` について `0 ≤ r^2`。`0 ≤ r` なら順序と乗法の両立、そうでなければ全順序で `r ≤ 0` とし、
+両辺に `−r` を足して `0 ≤ −r` から同じく示す。 -/
 theorem real_square_is_nonnegative (r : ℝ) : 0 ≤ r ^ 2 := by
   by_cases hr : 0 ≤ r
   · calc (0 : ℝ)

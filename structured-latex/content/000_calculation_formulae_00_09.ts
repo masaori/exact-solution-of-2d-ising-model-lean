@@ -4547,10 +4547,42 @@ r^2
     ],
     proof: [
       paragraph([
-        "実数の平方は非負なので、",
+        "まず ",
         math(String.raw`0 \leq (a - b)^2`),
-        " である。",
+        " を示す。",
       ]),
+      paragraph([
+        math(String.raw`0 \leq a-b`),
+        " ならば、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+0 &\leq (a-b)(a-b)
+&&\bigl(\because\ \mathbb{R}\ \text{の順序と乗法の両立}\bigr)\\
+&= (a-b)^2
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`),
+      paragraph([
+        math(String.raw`a-b<0`),
+        " ならば、実数の全順序より ",
+        math(String.raw`a-b\leq 0`),
+        " である。このとき、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+0 &= (a-b) + (-(a-b))
+&&\bigl(\because\ \mathbb{R}\ \text{の加法の逆元を右辺から左辺へ}\bigr)\\
+&\leq 0 + (-(a-b))
+&&\bigl(\because\ a-b\leq 0\ \text{と}\ \mathbb{R}\ \text{の順序と加法の両立}\bigr)\\
+&= -(a-b)
+&&\bigl(\because\ \mathbb{R}\ \text{の加法の単位元}\bigr)
+\end{aligned}`),
+      displayMath(String.raw`\begin{aligned}
+0 &\leq (-(a-b))(-(a-b))
+&&\bigl(\because\ \mathbb{R}\ \text{の順序と乗法の両立}\bigr)\\
+&= (a-b)(a-b)
+&&\bigl(\because\ \blkref{real_negation_times_negation_is_product}\ (r,s\to a-b)\bigr)\\
+&= (a-b)^2
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 (a + b)^2
 &= (a + b)^2 + 0
