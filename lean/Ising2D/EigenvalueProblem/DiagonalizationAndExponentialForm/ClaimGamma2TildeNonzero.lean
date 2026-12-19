@@ -42,6 +42,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimInclusionOfIntegersIntoRealNumbers
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
@@ -199,7 +200,14 @@ theorem gamma2_step1_a_mul_b (θ : ℝ) :
     _ = ((-1) * (Complex.I * Complex.I)) * (e₁ * e₂) * r := by
         ring                                             -- ℂ の積の結合律と可換律（`complex_numbers_form_a_field`）
     _ = ((-1) * (-1)) * (e₁ * e₂) * r := by
-        rw [Complex.I_mul_I]                             -- `definition_of_cc` の積で `(0,1)(0,1) = (-1,0)`
+        have hI : Complex.I * Complex.I = (-1 : ℂ) :=
+          calc Complex.I * Complex.I
+              = (⟨0, 1⟩ : ℂ) * (⟨0, 1⟩ : ℂ) := by rw [complex_I_eq_mk]
+            _ = (⟨0 * 0 - 1 * 1, 0 * 1 + 1 * 0⟩ : ℂ) := complex_mk_mul_mk 0 1 0 1
+            _ = (⟨-1, 0⟩ : ℂ) := by apply Complex.ext <;> norm_num
+            _ = ((-1 : ℝ) : ℂ) := (complex_ofReal_eq_mk (-1)).symm
+            _ = -1 := by norm_num
+        rw [hI]                                          -- `definition_of_cc` の積で `(0,1)(0,1) = (-1,0)`
     _ = 1 * (e₁ * e₂) * r := by
         norm_num                                         -- `definition_of_cc` の積で `(-1,0)(-1,0) = (1,0)`
     _ = 1 * Complex.exp (Complex.I * (θ : ℂ) + -(Complex.I * (θ : ℂ))) * r := by
