@@ -424,6 +424,7 @@ export default defineBlocks([
     kind: "definition",
     title: { tex: String.raw`|\epsilon|\ \text{(definition)}` },
     labels: ["def_check_epsilon_weight"],
+    lean: ["Ising2D.CheckFermi.epsilonWeight"],
     statement: [
       paragraph([
         "For ",

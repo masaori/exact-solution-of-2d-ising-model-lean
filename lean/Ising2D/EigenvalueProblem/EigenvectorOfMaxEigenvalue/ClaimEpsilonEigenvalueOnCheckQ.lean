@@ -36,6 +36,7 @@
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.CheckFermiInput
+import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.ClaimConstantCEvenSectorForCheckFermiSetupOf
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.ClaimEpsilonSquareAndEigenvaluesKroneckerForm
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatColumnwise
@@ -824,6 +825,37 @@ theorem eta_eq_eta_univ_mul (T : Finset (Fin M)) :
 def finsetOfWord (ε : Fin M → Fin 2) : Finset (Fin M) :=
   Finset.univ.filter fun j => ε j = 1
 
+/-- **人手 `def_check_epsilon_weight`**: 二進語 `ε` で値が `1` の添字の個数 `|ε|`。
+人手の整数添字 `μ ∈ 𝓜̌` は `finCheckIdxEquiv M : Fin M ≃ CheckIdx M` で運ぶ。
+その集合は `CheckFermiSetup.finsetOfBinWord ε` であり、`epsilonWeight_eq_checkIdx_card` が濃度の一致を示す。 -/
+def epsilonWeight (ε : Fin M → Fin 2) : ℕ := (finsetOfWord ε).card
+
+/-- 値が `1` の添字集合を `finCheckIdxEquiv M` で整数添字へ運ぶと、本文の集合になる。 -/
+theorem finsetOfWord_map_eq_finsetOfBinWord (ε : Fin M → Fin 2) :
+    (finsetOfWord ε).map (finCheckIdxEquiv M).toEmbedding =
+      CheckFermiSetup.finsetOfBinWord ε := by
+  unfold finsetOfWord CheckFermiSetup.finsetOfBinWord
+  rw [Finset.map_eq_image]
+  rfl
+
+/-- 本文の整数添字集合 `{μ ∈ 𝓜̌ | ε_μ = 1}` と `Fin M` 上の集合は、`finCheckIdxEquiv M` により同じ濃度を持つ。 -/
+theorem epsilonWeight_eq_checkIdx_card (ε : Fin M → Fin 2) :
+    epsilonWeight ε = (CheckFermiSetup.finsetOfBinWord ε).card := by
+  rw [epsilonWeight, ← finsetOfWord_map_eq_finsetOfBinWord ε, Finset.card_map]
+
+/-- 集合 `T` が表す二進語では、`|ε|` は `T` の要素数である。 -/
+theorem epsilonWeight_epsVal (T : Finset (Fin M)) :
+    epsilonWeight (epsVal T) = T.card := by
+  have hset : finsetOfWord (epsVal T) = T := by
+    ext μ
+    simp [finsetOfWord, epsVal]
+  calc epsilonWeight (epsVal T)
+      = (CheckFermiSetup.finsetOfBinWord (epsVal T)).card := epsilonWeight_eq_checkIdx_card _
+    _ = ((finsetOfWord (epsVal T)).map (finCheckIdxEquiv M).toEmbedding).card := by
+          rw [finsetOfWord_map_eq_finsetOfBinWord]
+    _ = (finsetOfWord (epsVal T)).card := Finset.card_map _
+    _ = T.card := by rw [hset]
+
 end CheckFermi
 
 /-- 数え上げの項 `[e = 1]` は `e ∈ {0,1}` の値に等しい。 -/
@@ -860,12 +892,14 @@ theorem epsilon_eigenvalue_on_check_Q :
       (∃! η : ℂ, (η = 1 ∨ η = -1) ∧ epsilon M * F.Qproj T = η • F.Qproj T) ∧
       (F.eta T = 1 ∨ F.eta T = -1) ∧ epsilon M * F.Qproj T = F.eta T • F.Qproj T) ∧
     (∀ (T : Finset (Fin M)) (μ : Fin M), μ ∉ T → F.eta (insert μ T) = -F.eta T) ∧
-    (∀ T : Finset (Fin M), F.eta T = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card)) := by
+    (∀ T : Finset (Fin M), F.eta T = F.eta Finset.univ * (-1 : ℂ) ^ (M - epsilonWeight (epsVal T))) := by
   refine ⟨fun T => ⟨?_, F.eta_mem T, F.epsilon_mul_Qproj T⟩, fun T μ hμ => F.eta_insert hμ,
-    F.eta_eq_eta_univ_mul⟩
+    fun T => ?_⟩
   obtain ⟨η, hpm, hmat⟩ := F.exists_eta T
   refine ⟨η, ⟨hpm, hmat⟩, fun η' h' => ?_⟩
   rw [F.eta_unique h'.2, F.eta_unique hmat]   -- `η' = η_ε = η`
+  rw [epsilonWeight_epsVal]
+  exact F.eta_eq_eta_univ_mul T
 
 end CheckFermi
 
