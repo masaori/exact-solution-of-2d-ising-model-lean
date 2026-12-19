@@ -52,6 +52,7 @@ import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.TheoremExpConve
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowMatMultAssociative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowScalarMultipleIsAssociative
+import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckG
 
 namespace Ising2D
 
@@ -737,6 +738,37 @@ theorem eigenvalues_of_check_Vprime (g : CheckIdx M → ℝ) :
   obtain ⟨r, rfl⟩ : ∃ r, M = r + 1 := ⟨M - 1, by omega⟩
   obtain ⟨x, rfl⟩ := hy                                -- `y = Q̌_ε x` と書く
   exact ⟨hy0, Vprime_mulVec_of_mem_range F g T x⟩      -- Step 4 の鎖
+
+/-- 本文 `def_check_g` の式と指数表示で使う実数和の一致。 -/
+theorem checkG_eq_gval (P : IsingParam) (hM2 : 2 ≤ M)
+    (T : Finset (CheckIdx M)) :
+    checkG P hM2 (binOfMem T) = F.gval (fun μ => gammaTilde P M μ.1) T := by
+  unfold checkG gval
+  refine Finset.sum_congr rfl fun μ _ => ?_
+  congr 1
+  by_cases hμ : μ ∈ T
+  · rw [binOfMem_of_mem hμ, halfSign_one]
+    norm_num
+  · rw [binOfMem_of_not_mem hμ, halfSign_zero]
+    norm_num
+
+/-- 本文 `eigenvalues_of_check_Vprime` を `K₁,K₂ > 0`、`M ≥ 2`、`ǧ(ε)` の式で述べた具体版。 -/
+theorem eigenvalues_of_check_Vprime_concrete (P : IsingParam) (hM2 : 2 ≤ M) :
+    (∀ T : Finset (CheckIdx M),
+      F.Vprime (fun μ => gammaTilde P M μ.1) * F.Qproj T =
+        ((Real.exp (checkG P hM2 (binOfMem T)) : ℝ) : ℂ) • F.Qproj T ∧
+      F.Qproj T * F.Vprime (fun μ => gammaTilde P M μ.1) =
+        ((Real.exp (checkG P hM2 (binOfMem T)) : ℝ) : ℂ) • F.Qproj T) ∧
+    (∀ (T : Finset (CheckIdx M)) (y : Conf M → ℂ),
+      (∃ x, y = (F.Qproj T).mulVec x) → y ≠ 0 →
+      y ≠ 0 ∧ (F.Vprime (fun μ => gammaTilde P M μ.1)).mulVec y =
+        ((Real.exp (checkG P hM2 (binOfMem T)) : ℝ) : ℂ) • y) := by
+  obtain ⟨hmat, hvec⟩ := F.eigenvalues_of_check_Vprime (fun μ => gammaTilde P M μ.1)
+  constructor
+  · intro T
+    simpa only [F.checkG_eq_gval P hM2 T] using hmat T
+  · intro T y hy hy0
+    simpa only [F.checkG_eq_gval P hM2 T] using hvec T y (by omega : M ≠ 0) hy hy0
 
 end CheckFermiSetup
 
