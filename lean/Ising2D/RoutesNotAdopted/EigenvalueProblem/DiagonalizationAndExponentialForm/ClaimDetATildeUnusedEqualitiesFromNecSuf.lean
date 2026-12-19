@@ -1,10 +1,9 @@
 /-
-# 行列式の補足等式を必要十分版から導く（参照用）
+# 参照用の行列式恒等式を必要十分版から導く
 
-本文から移した主張の項目は `structured-latex/notes/claim_items_unused_by_final_theorems.ts` の
-`note_Athetatilde_006_claim_det_A_unused_equalities` にある。
+`det A(θ̃_μ) = 1` の別証明。
 -/
-import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimDetATildeUnusedEqualities
+import Ising2D.RoutesNotAdopted.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimDetATildeUnusedEqualities
 import Ising2D.NecSuf.GammaDetIdentity
 
 namespace Ising2D

@@ -40,6 +40,13 @@ P = B1 * N           # Step 2〜5 の P
 TRIG_CO = c1*co - i*si
 TRIG_CO_M = c1*co + i*si
 CHAINS = {
+    '(-i)(-i)': [
+        ((-i)*(-i), None),
+        (-(i*(-i)), []),
+        (-(-(i*i)), []),
+        (i*i, []),
+        (-1, []),
+    ],
     'e_+ + e_-': [
         (ep + em, None),
         (2*((ep + em)/2), []),

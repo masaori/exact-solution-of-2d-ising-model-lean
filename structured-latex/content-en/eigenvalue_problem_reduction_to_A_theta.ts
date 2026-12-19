@@ -7347,6 +7347,18 @@ C
 &= S\,(c_2)_{\mathbb{C}}
 &&(\because\ \blkref{real_inclusion_preserves_product},\ S\ \text{: definition})
 \end{aligned}`),
+      paragraph(["First, compute the product of imaginary units used in Step 1."]),
+      displayMath(String.raw`\begin{aligned}
+(-i)(-i)
+&= -\bigl(i(-i)\bigr)
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\bigr)\\
+&= -\bigl(-(ii)\bigr)
+&&\bigl(\because\ \blkref{complex_times_negation_is_negation_of_product_in_cc}\bigr)\\
+&= ii
+&&\bigl(\because\ \blkref{double_negation_in_cc}\bigr)\\
+&= -1_{\mathbb C}
+&&\bigl(\because\ \blkref{i_times_i_is_minus_one_in_cc}\bigr).
+\end{aligned}`),
       paragraph([
         "Step 1: the entries of ",
         math(String.raw`N := B_2\, B_1(\theta) \in \mathrm{Mat}(2,\mathbb{C})`),
@@ -7359,7 +7371,7 @@ N_{11}
 &= C a + (iS)\bigl((i e_-) b\bigr)
 &&(\because\ \blkref{mat_mult})\\
 &= Ca - S b e_-
-&&(\because\ i i = -1_{\mathbb{C}}\ \text{and}\ \mathbb{C}\ \text{: commutativity and associativity of multiplication})
+&&(\because\ \blkref{i_times_i_is_minus_one_in_cc}\ \text{and}\ \mathbb{C}\ \text{: commutativity and associativity of multiplication})
 \end{aligned}`),
       displayMath(String.raw`\begin{aligned}
 N_{12}
@@ -7380,7 +7392,7 @@ N_{22}
 &= \bigl((-i)S\bigr)\bigl(((-i)e_+) b\bigr) + C a
 &&(\because\ \blkref{mat_mult})\\
 &= Ca - S b e_+
-&&(\because\ (-i)(-i) = -1_{\mathbb{C}}\ \text{and}\ \mathbb{C}\ \text{: commutativity and associativity of multiplication})
+&&(\because\ \text{the calculation above, }(-i)(-i)=-1_{\mathbb C}\ \text{and}\ \mathbb{C}\ \text{: commutativity and associativity of multiplication})
 \end{aligned}`),
       paragraph([
         "Step 2: the (1,1) entry of ",
@@ -7394,7 +7406,7 @@ P_{11}
 &= a\left(Ca - S b e_-\right) + \bigl(((-i)e_+)b\bigr)\, i\left(C b e_- - S a\right)
 &&(\because\ \text{Step 1: } N_{11}, N_{21})\\
 &= a\left(Ca - S b e_-\right) + e_+ b\left(C b e_- - S a\right)
-&&(\because\ (-i) i = 1_{\mathbb{C}}\ \text{and}\ \mathbb{C}\ \text{: commutativity and associativity of multiplication})\\
+&&(\because\ \blkref{negative_i_times_i_is_one_in_cc}\ \text{and}\ \mathbb{C}\ \text{: commutativity and associativity of multiplication})\\
 &= C a^2 - S ab e_- + C b^2 e_+ e_- - S ab e_+
 &&(\because\ \mathbb{C}\ \text{: distributivity, and commutativity and associativity of multiplication})\\
 &= C a^2 - S ab e_- + C b^2 - S ab e_+
@@ -7435,7 +7447,7 @@ P_{22}
 &= \bigl((i e_-) b\bigr)\, i\left(Sa - C b e_+\right) + a\left(Ca - S b e_+\right)
 &&(\because\ \text{Step 1: } N_{12}, N_{22})\\
 &= (-1_{\mathbb{C}})\, e_- b\left(Sa - C b e_+\right) + a\left(Ca - S b e_+\right)
-&&(\because\ i i = -1_{\mathbb{C}}\ \text{and}\ \mathbb{C}\ \text{: commutativity and associativity of multiplication})\\
+&&(\because\ \blkref{i_times_i_is_minus_one_in_cc}\ \text{and}\ \mathbb{C}\ \text{: commutativity and associativity of multiplication})\\
 &= - S ab e_- + C b^2 e_+ e_- + C a^2 - S ab e_+
 &&(\because\ \mathbb{C}\ \text{: distributivity, and commutativity and associativity of multiplication})\\
 &= - S ab e_- + C b^2 + C a^2 - S ab e_+

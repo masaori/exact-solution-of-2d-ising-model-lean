@@ -63,6 +63,7 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimCosSinAndITimesAtNegatedReal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifference
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimExpOfNegativeIRealAsCosMinusISin
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
@@ -124,8 +125,19 @@ noncomputable def AMat : Matrix (Fin 2) (Fin 2) ℂ :=
 その具体版 `I_mul_real_neg_eq_neg_I_mul`・`real_inclusion_cos_neg`・`real_inclusion_sin_neg` は
 `MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimCosSinAndITimesAtNegatedReal.lean` にある。 -/
 
-/-- `γ_2(-θ)` の明示形。人手 `def_gamma1_gamma2_of_theta` の `(2,1)` 成分の `γ_2(-θ)` の 6 行の鎖、
-および人手 `relation_of_gamma_2_theta_tilde` の証明の「第三に」の 6 行の鎖（同じ鎖）と 1 段ずつ対応する。 -/
+/-- 複素数の差の定義と `complex_numbers_form_a_field` の加法の性質による `a-(-b)=a+b`。 -/
+private theorem complex_sub_neg_eq_add_from_field (a b : ℂ) : a - (-b) = a + b := by
+  have hdouble (z : ℂ) : -(-z) = z := by
+    calc -(-z) = -(-z) + 0 := (complex_numbers_form_a_field_add_zero _).symm
+      _ = 0 + -(-z) := complex_numbers_form_a_field_add_comm _ _
+      _ = (z + -z) + -(-z) := by rw [complex_numbers_form_a_field_add_neg z]
+      _ = z + (-z + -(-z)) := complex_numbers_form_a_field_add_assoc _ _ _
+      _ = z + 0 := by rw [complex_numbers_form_a_field_add_neg (-z)]
+      _ = z := complex_numbers_form_a_field_add_zero z
+  calc a - (-b) = a + -(-b) := complex_sub_eq_add_neg a (-b)
+    _ = a + b := by rw [hdouble b]
+
+/-- `γ_2(-θ)` の明示形。人手 `def_gamma1_gamma2_of_theta` の `(2,1)` 成分の 6 行の鎖に対応する。 -/
 theorem gamma2_neg :
     gamma2 K (-θ) = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
       ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) -
@@ -145,10 +157,39 @@ theorem gamma2_neg :
         rw [real_inclusion_sin_neg]               -- 4 行目: `sin_of_negated_real`
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) - (-(Complex.I * (Real.sin θ : ℂ))) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
-        rw [mul_neg]                              -- 5 行目: ℂ で `x(-y) = -(xy)`（`x → i`, `y → sin θ`）
+        rw [← I_mul_real_neg_eq_neg_I_mul (Real.sin θ)]
+        rw [Complex.ofReal_neg]
+                                                  -- 5 行目: `i_times_negated_real_is_negation_of_i_times`（`θ → sin θ`）
     _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
-        rw [sub_neg_eq_add]                       -- 6 行目: ℂ で `a - (-b) = a + b`（`a → c_1cos θ`, `b → i sin θ`）
+        rw [complex_sub_neg_eq_add_from_field]    -- 6 行目: ℂ で `a - (-b) = a + b`（`a → c_1cos θ`, `b → i sin θ`）
+
+/-- 人手 `relation_of_gamma_2_theta_tilde` の「第二に」の `γ_2(-θ)` の 6 行の鎖。
+`cos`・`sin` の偶奇性は本文が前提とする `real_cos_sin_and_pi_used_without_proof` の性質を使う。 -/
+theorem gamma2_neg_for_relation :
+    gamma2 K (-θ) = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
+      ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) -
+        (K.s1 : ℂ) * (K.c2 : ℂ)) := by
+  calc gamma2 K (-θ)
+      = Complex.I * Complex.exp (Complex.I * ((-θ : ℝ) : ℂ)) * (K.s2star : ℂ) *
+          ((K.c1 : ℂ) * (Real.cos (-θ) : ℂ) - Complex.I * (Real.sin (-θ) : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) :=
+        rfl                                       -- 1 行目: `def_gamma1_gamma2_of_theta`
+    _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
+          ((K.c1 : ℂ) * (Real.cos (-θ) : ℂ) - Complex.I * (Real.sin (-θ) : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
+        rw [I_mul_real_neg_eq_neg_I_mul]          -- 2 行目: `i_times_negated_real_is_negation_of_i_times`
+    _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
+          ((K.c1 : ℂ) * (Real.cos θ : ℂ) - Complex.I * (Real.sin (-θ) : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
+        rw [Real.cos_neg]                         -- 3 行目: 前提の `cos(-θ) = cos θ`
+    _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
+          ((K.c1 : ℂ) * (Real.cos θ : ℂ) - Complex.I * ((-(Real.sin θ) : ℝ) : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
+        rw [Real.sin_neg]                         -- 4 行目: 前提の `sin(-θ) = -sin θ`
+    _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
+          ((K.c1 : ℂ) * (Real.cos θ : ℂ) - (-(Complex.I * (Real.sin θ : ℂ))) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
+        rw [I_mul_real_neg_eq_neg_I_mul (Real.sin θ)]
+                                                  -- 5 行目: `i_times_negated_real_is_negation_of_i_times`
+    _ = Complex.I * Complex.exp (-(Complex.I * (θ : ℂ))) * (K.s2star : ℂ) *
+          ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
+        rw [complex_sub_neg_eq_add_from_field]    -- 6 行目: `complex_numbers_form_a_field` の加法の性質
 
 /-- 人手 `def_gamma1_gamma2_of_theta` の `A(θ)_{2,1}` の 5 行の鎖。`def_A_theta` の定義に書いた読みのとおり、先頭の `-i` は
 `multiply_by_minus_one` の `-i`、積は左から括る（Lean の `-Complex.I * e * s * P` は `(((-I) * e) * s) * P` と読まれる）。
@@ -395,7 +436,7 @@ theorem conj_gamma2_eq_neg_gamma2_neg :
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) + Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ))) := by
         rw [neg_mul]                              -- 17 行目: ℂ で `(-x)y = -(xy)`（`x → i exp(-iθ) s_2^*`）
     _ = -gamma2 K (-θ) := by
-        rw [gamma2_neg]                           -- 18 行目: 上の `γ_2(-θ)` の表示（「第三に」）
+        rw [gamma2_neg_for_relation]              -- 18 行目: 上の `γ_2(-θ)` の表示
 
 /-- 人手 `relation_of_gamma_2_theta_tilde` (1) の証明の鎖（人手の略記 `θ := θ~_μ` のもと）: `γ_2(-θ) = -\overline{γ_2(θ)}`（人手の 2 行）。
 主張 (1) の具体版は `EigenvalueProblem/DiagonalizationAndExponentialForm/ClaimRelationGamma2Tilde.lean` の `gamma2_neg_thetaTilde_eq`（この定理の特殊化）。
@@ -427,10 +468,14 @@ theorem real_sin_add_two_pi_mul_int (x : ℝ) (n : ℤ) :
   exact Real.sin_add_int_mul_two_pi x n
 
 /-- 人手 `periodicity_of_check_fermi` (1) の `γ_2` 側: `γ_2(θ + 2π k_ℝ) = γ_2(θ)`（人手の 6 行）。
-2・5 行目の「準備の `exp(ix)` の表示」は、人手の準備の「第一に」の最後の鎖 `cos x + i sin x = exp(ix)`
-（`relation_of_gamma_2_theta_tilde` の「第一に」の最後の鎖と同じ 22 行）の具体版 `real_inclusion_cos_add_I_mul_sin` である。 -/
+2・5 行目は人手が前提とした `real_cos_sin_and_pi_used_without_proof` の Euler の公式を使う。 -/
 theorem gamma2_add_two_pi_mul_int (k : ℤ) :
-    gamma2 K (θ + 2 * Real.pi * (k : ℝ)) = gamma2 K θ :=
+    gamma2 K (θ + 2 * Real.pi * (k : ℝ)) = gamma2 K θ := by
+  have hEuler (x : ℝ) :
+      Complex.exp (Complex.I * (x : ℂ)) =
+        (Real.cos x : ℂ) + Complex.I * (Real.sin x : ℂ) := by
+    rw [mul_comm Complex.I (x : ℂ), Complex.exp_ofReal_mul_I x,
+      mul_comm (Real.sin x : ℂ) Complex.I]
   calc gamma2 K (θ + 2 * Real.pi * (k : ℝ))
       = Complex.I * Complex.exp (Complex.I * ((θ + 2 * Real.pi * (k : ℝ) : ℝ) : ℂ)) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos (θ + 2 * Real.pi * (k : ℝ)) : ℂ)
@@ -440,8 +485,8 @@ theorem gamma2_add_two_pi_mul_int (k : ℤ) :
             + Complex.I * ((Real.sin (θ + 2 * Real.pi * (k : ℝ)) : ℝ) : ℂ)) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos (θ + 2 * Real.pi * (k : ℝ)) : ℂ)
             - Complex.I * (Real.sin (θ + 2 * Real.pi * (k : ℝ)) : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
-        rw [real_inclusion_cos_add_I_mul_sin (θ + 2 * Real.pi * (k : ℝ))]
-                                                  -- 2 行目: 準備の `exp(ix)` の表示を `x = θ + 2π k_ℝ` で
+        rw [hEuler (θ + 2 * Real.pi * (k : ℝ))]
+                                                  -- 2 行目: 前提の Euler の公式を `x = θ + 2π k_ℝ` で
     _ = Complex.I * (((Real.cos θ : ℝ) : ℂ)
             + Complex.I * ((Real.sin (θ + 2 * Real.pi * (k : ℝ)) : ℝ) : ℂ)) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ)
@@ -452,7 +497,7 @@ theorem gamma2_add_two_pi_mul_int (k : ℤ) :
         rw [real_sin_add_two_pi_mul_int θ k]      -- 4 行目: `sin` の `2π` 周期性を `n = k` で 2 箇所へ同時適用
     _ = Complex.I * Complex.exp (Complex.I * (θ : ℂ)) * (K.s2star : ℂ) *
           ((K.c1 : ℂ) * (Real.cos θ : ℂ) - Complex.I * (Real.sin θ : ℂ) - (K.s1 : ℂ) * (K.c2 : ℂ)) := by
-        rw [real_inclusion_cos_add_I_mul_sin θ]   -- 5 行目: 準備の `exp(ix)` の表示を `x = θ` で
+        rw [← hEuler θ]                            -- 5 行目: 前提の Euler の公式を右辺から左辺へ
     _ = gamma2 K θ := by
         rw [gamma2]                               -- 6 行目: `def_gamma1_gamma2_of_theta`
 

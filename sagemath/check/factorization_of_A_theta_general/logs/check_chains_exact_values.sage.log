@@ -9,6 +9,7 @@ PASS (y,x)=(2,3) duality_c2_star_eq_s2_star_c2: c_2^* = s_2^* c_2（独立に作
 PASS (y,x)=(2,3), θ=2π·0/1 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(2,3), θ=2π·0/1 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(2,3), θ=2π·0/1 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(2,3), θ=2π·0/1 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·0/1 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·0/1 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·0/1 e_- の鎖の全 5 行が同じ値
@@ -31,6 +32,7 @@ SKIP (y,x)=(2,3), θ=2π·0/1 対照 B_1(-θ)（e_+ = e_- なので意味を持�
 PASS (y,x)=(2,3), θ=2π·1/3 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(2,3), θ=2π·1/3 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(2,3), θ=2π·1/3 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(2,3), θ=2π·1/3 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·1/3 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·1/3 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·1/3 e_- の鎖の全 5 行が同じ値
@@ -53,6 +55,7 @@ PASS (y,x)=(2,3), θ=2π·1/3 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(2,3), θ=2π·1/4 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(2,3), θ=2π·1/4 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(2,3), θ=2π·1/4 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(2,3), θ=2π·1/4 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·1/4 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·1/4 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·1/4 e_- の鎖の全 5 行が同じ値
@@ -75,6 +78,7 @@ PASS (y,x)=(2,3), θ=2π·1/4 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(2,3), θ=2π·1/5 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(2,3), θ=2π·1/5 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(2,3), θ=2π·1/5 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(2,3), θ=2π·1/5 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·1/5 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·1/5 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·1/5 e_- の鎖の全 5 行が同じ値
@@ -97,6 +101,7 @@ PASS (y,x)=(2,3), θ=2π·1/5 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(2,3), θ=2π·2/5 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(2,3), θ=2π·2/5 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(2,3), θ=2π·2/5 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(2,3), θ=2π·2/5 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·2/5 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·2/5 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·2/5 e_- の鎖の全 5 行が同じ値
@@ -119,6 +124,7 @@ PASS (y,x)=(2,3), θ=2π·2/5 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(2,3), θ=2π·1/6 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(2,3), θ=2π·1/6 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(2,3), θ=2π·1/6 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(2,3), θ=2π·1/6 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·1/6 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·1/6 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·1/6 e_- の鎖の全 5 行が同じ値
@@ -141,6 +147,7 @@ PASS (y,x)=(2,3), θ=2π·1/6 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(2,3), θ=2π·3/7 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(2,3), θ=2π·3/7 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(2,3), θ=2π·3/7 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(2,3), θ=2π·3/7 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·3/7 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·3/7 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·3/7 e_- の鎖の全 5 行が同じ値
@@ -163,6 +170,7 @@ PASS (y,x)=(2,3), θ=2π·3/7 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(2,3), θ=2π·5/8 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(2,3), θ=2π·5/8 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(2,3), θ=2π·5/8 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(2,3), θ=2π·5/8 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·5/8 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·5/8 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·5/8 e_- の鎖の全 5 行が同じ値
@@ -185,6 +193,7 @@ PASS (y,x)=(2,3), θ=2π·5/8 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(2,3), θ=2π·7/12 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(2,3), θ=2π·7/12 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(2,3), θ=2π·7/12 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(2,3), θ=2π·7/12 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·7/12 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·7/12 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(2,3), θ=2π·7/12 e_- の鎖の全 5 行が同じ値
@@ -214,6 +223,7 @@ PASS (y,x)=(3,7/3) duality_c2_star_eq_s2_star_c2: c_2^* = s_2^* c_2（独立に�
 PASS (y,x)=(3,7/3), θ=2π·0/1 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(3,7/3), θ=2π·0/1 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(3,7/3), θ=2π·0/1 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(3,7/3), θ=2π·0/1 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·0/1 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·0/1 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·0/1 e_- の鎖の全 5 行が同じ値
@@ -236,6 +246,7 @@ SKIP (y,x)=(3,7/3), θ=2π·0/1 対照 B_1(-θ)（e_+ = e_- なので意味を�
 PASS (y,x)=(3,7/3), θ=2π·1/3 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(3,7/3), θ=2π·1/3 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(3,7/3), θ=2π·1/3 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(3,7/3), θ=2π·1/3 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·1/3 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·1/3 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·1/3 e_- の鎖の全 5 行が同じ値
@@ -258,6 +269,7 @@ PASS (y,x)=(3,7/3), θ=2π·1/3 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(3,7/3), θ=2π·1/4 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(3,7/3), θ=2π·1/4 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(3,7/3), θ=2π·1/4 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(3,7/3), θ=2π·1/4 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·1/4 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·1/4 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·1/4 e_- の鎖の全 5 行が同じ値
@@ -280,6 +292,7 @@ PASS (y,x)=(3,7/3), θ=2π·1/4 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(3,7/3), θ=2π·1/5 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(3,7/3), θ=2π·1/5 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(3,7/3), θ=2π·1/5 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(3,7/3), θ=2π·1/5 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·1/5 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·1/5 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·1/5 e_- の鎖の全 5 行が同じ値
@@ -302,6 +315,7 @@ PASS (y,x)=(3,7/3), θ=2π·1/5 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(3,7/3), θ=2π·2/5 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(3,7/3), θ=2π·2/5 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(3,7/3), θ=2π·2/5 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(3,7/3), θ=2π·2/5 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·2/5 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·2/5 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·2/5 e_- の鎖の全 5 行が同じ値
@@ -324,6 +338,7 @@ PASS (y,x)=(3,7/3), θ=2π·2/5 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(3,7/3), θ=2π·1/6 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(3,7/3), θ=2π·1/6 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(3,7/3), θ=2π·1/6 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(3,7/3), θ=2π·1/6 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·1/6 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·1/6 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·1/6 e_- の鎖の全 5 行が同じ値
@@ -346,6 +361,7 @@ PASS (y,x)=(3,7/3), θ=2π·1/6 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(3,7/3), θ=2π·3/7 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(3,7/3), θ=2π·3/7 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(3,7/3), θ=2π·3/7 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(3,7/3), θ=2π·3/7 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·3/7 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·3/7 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·3/7 e_- の鎖の全 5 行が同じ値
@@ -368,6 +384,7 @@ PASS (y,x)=(3,7/3), θ=2π·3/7 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(3,7/3), θ=2π·5/8 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(3,7/3), θ=2π·5/8 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(3,7/3), θ=2π·5/8 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(3,7/3), θ=2π·5/8 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·5/8 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·5/8 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·5/8 e_- の鎖の全 5 行が同じ値
@@ -390,6 +407,7 @@ PASS (y,x)=(3,7/3), θ=2π·5/8 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(3,7/3), θ=2π·7/12 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(3,7/3), θ=2π·7/12 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(3,7/3), θ=2π·7/12 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(3,7/3), θ=2π·7/12 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·7/12 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·7/12 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(3,7/3), θ=2π·7/12 e_- の鎖の全 5 行が同じ値
@@ -419,6 +437,7 @@ PASS (y,x)=(5/2,2) duality_c2_star_eq_s2_star_c2: c_2^* = s_2^* c_2（独立に�
 PASS (y,x)=(5/2,2), θ=2π·0/1 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(5/2,2), θ=2π·0/1 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(5/2,2), θ=2π·0/1 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(5/2,2), θ=2π·0/1 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·0/1 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·0/1 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·0/1 e_- の鎖の全 5 行が同じ値
@@ -441,6 +460,7 @@ SKIP (y,x)=(5/2,2), θ=2π·0/1 対照 B_1(-θ)（e_+ = e_- なので意味を�
 PASS (y,x)=(5/2,2), θ=2π·1/3 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(5/2,2), θ=2π·1/3 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(5/2,2), θ=2π·1/3 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(5/2,2), θ=2π·1/3 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·1/3 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·1/3 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·1/3 e_- の鎖の全 5 行が同じ値
@@ -463,6 +483,7 @@ PASS (y,x)=(5/2,2), θ=2π·1/3 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(5/2,2), θ=2π·1/4 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(5/2,2), θ=2π·1/4 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(5/2,2), θ=2π·1/4 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(5/2,2), θ=2π·1/4 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·1/4 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·1/4 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·1/4 e_- の鎖の全 5 行が同じ値
@@ -485,6 +506,7 @@ PASS (y,x)=(5/2,2), θ=2π·1/4 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(5/2,2), θ=2π·1/5 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(5/2,2), θ=2π·1/5 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(5/2,2), θ=2π·1/5 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(5/2,2), θ=2π·1/5 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·1/5 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·1/5 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·1/5 e_- の鎖の全 5 行が同じ値
@@ -507,6 +529,7 @@ PASS (y,x)=(5/2,2), θ=2π·1/5 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(5/2,2), θ=2π·2/5 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(5/2,2), θ=2π·2/5 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(5/2,2), θ=2π·2/5 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(5/2,2), θ=2π·2/5 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·2/5 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·2/5 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·2/5 e_- の鎖の全 5 行が同じ値
@@ -529,6 +552,7 @@ PASS (y,x)=(5/2,2), θ=2π·2/5 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(5/2,2), θ=2π·1/6 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(5/2,2), θ=2π·1/6 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(5/2,2), θ=2π·1/6 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(5/2,2), θ=2π·1/6 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·1/6 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·1/6 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·1/6 e_- の鎖の全 5 行が同じ値
@@ -551,6 +575,7 @@ PASS (y,x)=(5/2,2), θ=2π·1/6 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(5/2,2), θ=2π·3/7 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(5/2,2), θ=2π·3/7 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(5/2,2), θ=2π·3/7 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(5/2,2), θ=2π·3/7 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·3/7 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·3/7 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·3/7 e_- の鎖の全 5 行が同じ値
@@ -573,6 +598,7 @@ PASS (y,x)=(5/2,2), θ=2π·3/7 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(5/2,2), θ=2π·5/8 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(5/2,2), θ=2π·5/8 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(5/2,2), θ=2π·5/8 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(5/2,2), θ=2π·5/8 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·5/8 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·5/8 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·5/8 e_- の鎖の全 5 行が同じ値
@@ -595,6 +621,7 @@ PASS (y,x)=(5/2,2), θ=2π·5/8 対照: B_1(-θ) では A(θ) にならない
 PASS (y,x)=(5/2,2), θ=2π·7/12 準備の 4 本目 e_+e_- = 1_C の全行
 PASS (y,x)=(5/2,2), θ=2π·7/12 negative_i_times_complex_is_negation_of_i_times の当てはめ exp((-i)(θ)_C) = exp(-(i(θ)_C))
 PASS (y,x)=(5/2,2), θ=2π·7/12 euler_formula_cos_sin の当てはめ（cos・sin と e_± を独立に作って）
+PASS (y,x)=(5/2,2), θ=2π·7/12 (-i)(-i) の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·7/12 e_+ + e_- の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·7/12 e_+ の鎖の全 5 行が同じ値
 PASS (y,x)=(5/2,2), θ=2π·7/12 e_- の鎖の全 5 行が同じ値
@@ -614,5 +641,5 @@ PASS (y,x)=(5/2,2), θ=2π·7/12 Step 2〜5 の始点 P_jk が Sage の行列積
 PASS (y,x)=(5/2,2), θ=2π·7/12 主張 B_1(θ)B_2B_1(θ) = A(θ)（両方の括弧の付け方で）
 PASS (y,x)=(5/2,2), θ=2π·7/12 対照: 非対角成分の c_2 を c_2^* に替えた A とは一致しない
 PASS (y,x)=(5/2,2), θ=2π·7/12 対照: B_1(-θ) では A(θ) にならない
--- factorization_of_A_theta_general: 具体値での厳密検算: 612/612 PASS
+-- factorization_of_A_theta_general: 具体値での厳密検算: 639/639 PASS
 RESULT: PASS
