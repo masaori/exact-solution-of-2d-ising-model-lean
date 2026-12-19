@@ -15,7 +15,10 @@ import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.Multilinear.Basic
 import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 import Mathlib.LinearAlgebra.Matrix.StdBasis
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Fin.Tuple.Basic
 import Ising2D.Basic
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 open scoped TensorProduct
 open Module
@@ -41,21 +44,121 @@ noncomputable def siteProd (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) : TensorPo
 theorem siteProd_apply (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) (s t : Conf M) :
     siteProd M x s t = ∏ i : Fin M, x i (s i) (t i) := rfl
 
-/-- `siteProd` は単位元を単位元に送る。 -/
+private theorem sum_conf_succ_eq_sum_last_sum_init (N : ℕ)
+    (c : Fin (N + 2) → Fin 2 → ℂ) :
+    ∑ K : Conf (N + 2), ∏ k, c k (K k)
+      = ∑ t : Fin 2, ∑ K : Conf (N + 1),
+          (∏ k : Fin (N + 1), c (Fin.castSucc k) (K k)) * c (Fin.last (N + 1)) t :=
+  calc ∑ K : Conf (N + 2), ∏ k, c k (K k)
+      = ∑ t : Fin 2, ∑ K : Conf (N + 1), ∏ k, c k ((Fin.snoc K t : Conf (N + 2)) k) :=
+        calc ∑ K : Conf (N + 2), ∏ k, c k (K k)
+            = ∑ p : Fin 2 × Conf (N + 1),
+                ∏ k, c k ((Fin.snoc p.2 p.1 : Conf (N + 2)) k) :=
+              (Fintype.sum_equiv (Fin.snocEquiv (fun _ => Fin 2)) _ _ (fun _ => rfl)).symm
+          _ = ∑ t : Fin 2, ∑ K : Conf (N + 1),
+                ∏ k, c k ((Fin.snoc K t : Conf (N + 2)) k) :=
+              Fintype.sum_prod_type _
+    _ = ∑ t : Fin 2, ∑ K : Conf (N + 1),
+          (∏ k : Fin (N + 1), c (Fin.castSucc k) (K k)) * c (Fin.last (N + 1)) t :=
+        Finset.sum_congr rfl fun t _ => Finset.sum_congr rfl fun K _ => by
+          rw [Fin.prod_univ_castSucc]
+          simp only [Fin.snoc_castSucc, Fin.snoc_last]
+
+/-- 多重添字の和を因子ごとの和の積へ直す、本文 `kronecker_product_rule` の帰納法。 -/
+theorem sum_over_multi_index_of_product_eq_product_of_sums :
+    ∀ (N : ℕ) (c : Fin (N + 1) → Fin 2 → ℂ),
+      ∑ K : Conf (N + 1), ∏ k, c k (K k) = ∏ k, ∑ t : Fin 2, c k t
+  | 0, c =>
+    calc ∑ K : Conf 1, ∏ k, c k (K k)
+        = c 0 0 + c 0 1 := by
+          rw [Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin 2)) _ (fun t => c 0 t)
+            (fun K => Fin.prod_univ_one _)]
+          exact Fin.sum_univ_two _
+      _ = ∏ k, ∑ t : Fin 2, c k t := by
+          rw [Fin.prod_univ_one, Fin.sum_univ_two]
+  | N + 1, c =>
+    calc ∑ K : Conf (N + 2), ∏ k, c k (K k)
+        = ∑ t : Fin 2, ∑ K : Conf (N + 1),
+            (∏ k : Fin (N + 1), c (Fin.castSucc k) (K k)) * c (Fin.last (N + 1)) t :=
+          sum_conf_succ_eq_sum_last_sum_init N c
+      _ = (∑ K : Conf (N + 1), ∏ k : Fin (N + 1), c (Fin.castSucc k) (K k))
+            * ∑ t : Fin 2, c (Fin.last (N + 1)) t := by
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun t _ => (Finset.sum_mul _ _ _).symm
+      _ = (∏ k : Fin (N + 1), ∑ s : Fin 2, c (Fin.castSucc k) s)
+            * ∑ t : Fin 2, c (Fin.last (N + 1)) t := by
+          rw [sum_over_multi_index_of_product_eq_product_of_sums N
+            (fun k => c (Fin.castSucc k))]
+      _ = ∏ k, ∑ t : Fin 2, c k t :=
+          (Fin.prod_univ_castSucc (fun k => ∑ t : Fin 2, c k t)).symm
+
+private theorem prod_complex_mul {ι : Type*} [DecidableEq ι] (s : Finset ι)
+    (a b : ι → ℂ) :
+    s.prod a * s.prod b = s.prod (fun k => a k * b k) := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert k s hk ih =>
+    simp only [Finset.prod_insert hk]
+    calc (a k * s.prod a) * (b k * s.prod b)
+        = a k * (s.prod a * (b k * s.prod b)) :=
+          complex_numbers_form_a_field_mul_assoc _ _ _
+      _ = a k * ((s.prod a * b k) * s.prod b) := by
+          rw [← complex_numbers_form_a_field_mul_assoc (s.prod a) (b k) (s.prod b)]
+      _ = a k * ((b k * s.prod a) * s.prod b) := by
+          rw [complex_numbers_form_a_field_mul_comm (s.prod a) (b k)]
+      _ = a k * (b k * (s.prod a * s.prod b)) := by
+          rw [complex_numbers_form_a_field_mul_assoc (b k) (s.prod a) (s.prod b)]
+      _ = (a k * b k) * (s.prod a * s.prod b) :=
+          (complex_numbers_form_a_field_mul_assoc _ _ _).symm
+      _ = (a k * b k) * s.prod (fun k => a k * b k) := by rw [ih]
+
+/-- 本文 `kronecker_product_rule` (2)。各成分で、添字が一致するときだけ積が 1 になる。 -/
 theorem siteProd_one : siteProd M 1 = 1 := by
   ext s t
-  simp only [siteProd_apply, Pi.one_apply, Matrix.one_apply]
-  rw [Finset.prod_boole]
-  simp [funext_iff]
+  calc
+    siteProd M 1 s t = ∏ i : Fin M, (if s i = t i then (1 : ℂ) else 0) := by
+      simp only [siteProd_apply, Pi.one_apply, Matrix.one_apply]
+    _ = if s = t then 1 else 0 := by
+      by_cases h : s = t
+      · subst t
+        simp
+      · have hdiff : ∃ i : Fin M, s i ≠ t i := by
+          by_contra hn
+          apply h
+          funext i
+          by_contra hi
+          exact hn ⟨i, hi⟩
+        obtain ⟨i, hi⟩ := hdiff
+        simp only [if_neg h]
+        exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+    _ = (1 : TensorPow M) s t := rfl
 
-/-- `siteProd` は積を保つ。証明の要は `Finset.prod_univ_sum`
-（積と和の入れ替えで、行列積の添字和がスピン配置全体の和になる）。 -/
+/-- 本文 `kronecker_product_rule` (1)。成分を開き、本文の多重添字和の帰納法を適用する。 -/
 theorem siteProd_mul (x y : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
     siteProd M (x * y) = siteProd M x * siteProd M y := by
-  ext s t
-  simp only [siteProd_apply, Pi.mul_apply, Matrix.mul_apply]
-  rw [Finset.prod_univ_sum, Fintype.piFinset_univ]
-  exact Finset.sum_congr rfl fun u _ => Finset.prod_mul_distrib
+  cases M with
+  | zero =>
+    ext s t
+    simp [siteProd, Matrix.mul_apply]
+  | succ N =>
+    apply Eq.symm
+    ext s t
+    calc
+      (siteProd (N + 1) x * siteProd (N + 1) y) s t
+          = ∑ K : Conf (N + 1), siteProd (N + 1) x s K * siteProd (N + 1) y K t := rfl
+      _ = ∑ K : Conf (N + 1),
+            (∏ k : Fin (N + 1), x k (s k) (K k)) *
+            (∏ k : Fin (N + 1), y k (K k) (t k)) := rfl
+      _ = ∑ K : Conf (N + 1), ∏ k : Fin (N + 1),
+            x k (s k) (K k) * y k (K k) (t k) :=
+            Finset.sum_congr rfl fun K _ =>
+              prod_complex_mul Finset.univ
+                (fun k => x k (s k) (K k)) (fun k => y k (K k) (t k))
+      _ = ∏ k : Fin (N + 1), ∑ u : Fin 2, x k (s k) u * y k u (t k) :=
+            sum_over_multi_index_of_product_eq_product_of_sums N
+              (fun k u => x k (s k) u * y k u (t k))
+      _ = ∏ k : Fin (N + 1), (x k * y k) (s k) (t k) := rfl
+      _ = siteProd (N + 1) (x * y) s t := rfl
 
 end Bridge
 

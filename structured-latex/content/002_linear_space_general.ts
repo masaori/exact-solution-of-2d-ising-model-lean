@@ -4827,7 +4827,7 @@ G(X - W)
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 1 },
     title: { text: "クロネッカー積の積の規則（各因子ごとの積になること）" },
     labels: ["kronecker_product_rule"],
-    lean: ["Ising2D.kronecker_product_rule_mulVec", "Ising2D.sum_over_multi_index_of_product_eq_product_of_sums"],
+    lean: ["Ising2D.siteProd_mul", "Ising2D.siteProd_one", "Ising2D.kronecker_product_rule_mulVec", "Ising2D.sum_over_multi_index_of_product_eq_product_of_sums"],
     statement: [
       paragraph([
         ref("def_kronecker"),
