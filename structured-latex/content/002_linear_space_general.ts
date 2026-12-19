@@ -6873,6 +6873,7 @@ I_{st}
     kind: "definition",
     title: { text: "行列単位のクロネッカー積" },
     labels: ["def_kronecker_matrix_units"],
+    lean: ["Ising2D.kroneckerMatrixUnits"],
     statement: [
       paragraph([
         math(String.raw`M \in \mathbb{Z}_{\geq 1}`),
@@ -7105,6 +7106,7 @@ I\neq K \text{ ならば } i_k\neq k_k \text{ となる } k \text{ があって�
     kind: "definition",
     title: { text: "4 つの 2 次行列から作るクロネッカー積の族" },
     labels: ["def_kronecker_family_of_four_matrices"],
+    lean: ["Ising2D.kroneckerFamilyOfFourMatrices"],
     statement: [
       paragraph([
         math(String.raw`M \in \mathbb{Z}_{\geq 1}`),

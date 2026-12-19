@@ -13,7 +13,7 @@ Lean は (1)・(2) の「基底である」を「係数がただ一つ存在す�
 
 | 人手 | Lean |
 | --- | --- |
-| `E_{I,J} := E_{i_1j_1} ⊠ ⋯ ⊠ E_{i_Mj_M}` | `siteProd M (fun k => Matrix.single (I k) (J k) 1)` |
+| `E_{I,J} := E_{i_1j_1} ⊠ ⋯ ⊠ E_{i_Mj_M}`（`M ≥ 1`） | `kroneckerMatrixUnits hM I J` |
 | `f_I := e_{i_1} ⊠ ⋯ ⊠ e_{i_M}` | `vecKron M (fun k => Pi.single (I k) 1)` |
 | Step 1 の 3 行の鎖（`f_I` は第 `ν(I)` 標準基底ベクトル） | `vecKron_single_apply` |
 | Step 1 の結び（成分比較で一意に書ける。元数 `2^M`） | `tensor_basis` の (2) |
@@ -30,6 +30,11 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionK
 namespace Ising2D
 
 variable {M : ℕ}
+
+/-- **`def_kronecker_matrix_units`**: `M ≥ 1` について、`I,J` で添字づけた
+`2 × 2` 行列単位を各因子とするクロネッカー積。 -/
+noncomputable def kroneckerMatrixUnits (_hM : 1 ≤ M) (I J : Conf M) : TensorPow M :=
+  siteProd M (fun k => Matrix.single (I k) (J k) (1 : ℂ))
 
 /-- 人手 Step 1 の 3 行の鎖: `(f_I)_{ν(K)} = Π_k (e_{i_k})_{k_k} = Π_k δ_{i_kk_k}`、これは `I = K` のとき `1`、他は `0`。 -/
 theorem vecKron_single_apply (I K : Conf M) :
@@ -48,19 +53,27 @@ theorem vecKron_single_apply (I K : Conf M) :
 （クロネッカー積の成分の定め方・`(E_{ij})_{st} = δ_{is}δ_{jt}`・添字の一致による場合分けの順）。 -/
 theorem E_eq_siteProd_single (I J : Conf M) :
     E I J = siteProd M (fun k => Matrix.single (I k) (J k) (1 : ℂ)) := by
-  ext K L
-  symm
-  calc siteProd M (fun k => Matrix.single (I k) (J k) (1 : ℂ)) K L
-      = ∏ k, Matrix.single (I k) (J k) (1 : ℂ) (K k) (L k) :=
-        siteProd_apply M _ K L                                            -- クロネッカー積の成分の定め方
-    _ = ∏ k, (if I k = K k ∧ J k = L k then (1 : ℂ) else 0) := by
-        simp only [Matrix.single_apply]                                   -- `(E_{ij})_{st} = δ_{is}δ_{jt}`
-    _ = (if I = K ∧ J = L then (1 : ℂ) else 0) := by
-        rw [Finset.prod_boole]                                            -- 添字の一致による場合分け
-        simp [funext_iff, forall_and]
-    _ = E I J K L := by
-        show _ = Matrix.single I J (1 : ℂ) K L
-        rw [Matrix.single_apply]                                          -- `E_{I,J}` は行列単位
+  by_cases hM : 1 ≤ M
+  · change E I J = kroneckerMatrixUnits hM I J
+    ext K L
+    symm
+    calc kroneckerMatrixUnits hM I J K L
+        = ∏ k, Matrix.single (I k) (J k) (1 : ℂ) (K k) (L k) :=
+          siteProd_apply M _ K L
+      _ = ∏ k, (if I k = K k ∧ J k = L k then (1 : ℂ) else 0) := by
+          simp only [Matrix.single_apply]
+      _ = (if I = K ∧ J = L then (1 : ℂ) else 0) := by
+          rw [Finset.prod_boole]
+          simp [funext_iff, forall_and]
+      _ = E I J K L := by
+          show _ = Matrix.single I J (1 : ℂ) K L
+          rw [Matrix.single_apply]
+  · have hzero : M = 0 := by omega
+    subst M
+    ext K L
+    have hKI : K = I := Subsingleton.elim _ _
+    have hLJ : L = J := Subsingleton.elim _ _
+    simp [E, siteProd, Matrix.single_apply, hKI, hLJ]
 
 /-- **`tensor_basis`**:
 (1) 任意の `X ∈ Mat(2^M, ℂ)` は `E_{I,J} = E_{i_1j_1} ⊠ ⋯ ⊠ E_{i_Mj_M}` の ℂ-線型結合としてただ一通りに書け

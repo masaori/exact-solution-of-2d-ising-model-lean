@@ -5,15 +5,15 @@
 `structured-latex/content/002_linear_space_general.ts` の `kronecker_family_of_spanning_family_spans`
 
 人手の `b_1, …, b_4` は Lean の `b : Fin 4 → Mat(2, ℂ)`（添字は `0, …, 3`）、人手の `𝒫 = {1,2,3,4}^M` の元
-`π(q) = (a_1, …, a_M)` は Lean の `p : Fin M → Fin 4` である。人手は `def_finite_sum_of_matrices` の
-`1, …, N` の和に合わせるために `𝒫` を全単射 `π` で並べるが、Lean は `p` を添字とする有限和で書き、並べ替えは置かない。
+`π(q) = (a_1, …, a_M)` は Lean の `π q : Fin M → Fin 4` である。本文の `F_q` は `kroneckerFamilyOfFourMatrices` とする。
+有限和では `p : Fin M → Fin 4` を直接添字とし、`kroneckerFamily_eq_numbered` で `p = π(q)` の並べ替えを示す。
 人手のサイト `k`（`1 ≤ k ≤ M`）は Lean の `k - 1`（0 始まり）である。
 
 ## 人手証明との対応
 
 | 人手 | Lean |
 | --- | --- |
-| `F_q := b_{π(q)_1} ⊠ ⋯ ⊠ b_{π(q)_M}` | `kroneckerFamily b p` |
+| `F_q := b_{π(q)_1} ⊠ ⋯ ⊠ b_{π(q)_M}`（`M ≥ 1`） | `kroneckerFamilyOfFourMatrices hM b π q` |
 | `𝒮 := {Σ_q d_q F_q}` | `kroneckerFamilyCombinations b` |
 | Step 1（`𝒮` は ℂ-線型結合について閉じる。5 行の鎖） | `linComb_mem_kroneckerFamilyCombinations`（`calc` の 5 段） |
 | Step 2 の `kronecker_multilinear`（`j → s+1, r → 4, B_a → b_a`） | `siteProd_update_sum_smul`（`ClaimKroneckerMultilinear.lean` の具体版） |
@@ -78,6 +78,20 @@ noncomputable def kroneckerFamily (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ) (p 
     TensorPow M :=
   siteProd M (fun k => b (p k))
 
+/-- **`def_kronecker_family_of_four_matrices`**: `M ≥ 1` と全単射
+`π : {1,…,4^M} ≃ {1,2,3,4}^M` についての `F_q`。 -/
+noncomputable def kroneckerFamilyOfFourMatrices (_hM : 1 ≤ M)
+    (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
+    (π : Fin (4 ^ M) ≃ (Fin M → Fin 4)) (q : Fin (4 ^ M)) : TensorPow M :=
+  siteProd M (fun k => b (π q k))
+
+/-- 有限和で使う組による添字づけは、`F_q` を全単射 `π` で並べ替えたもの。 -/
+theorem kroneckerFamily_eq_numbered (hM : 1 ≤ M)
+    (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
+    (π : Fin (4 ^ M) ≃ (Fin M → Fin 4)) (p : Fin M → Fin 4) :
+    kroneckerFamily b p = kroneckerFamilyOfFourMatrices hM b π (π.symm p) := by
+  simp [kroneckerFamily, kroneckerFamilyOfFourMatrices]
+
 /-- 人手の `𝒮 := {Σ_q d_q F_q : d_1, …, d_N ∈ ℂ}`。 -/
 def kroneckerFamilyCombinations (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ) : Set (TensorPow M) :=
   {X | ∃ d : (Fin M → Fin 4) → ℂ, X = ∑ p, d p • kroneckerFamily b p}
@@ -122,11 +136,21 @@ theorem siteProd_mem_kroneckerFamilyCombinations (b : Fin 4 → Matrix (Fin 2) (
         siteProd M x ∈ kroneckerFamilyCombinations b
   | 0, _, x, hx => by
     choose p hp using fun k => hx k (Nat.zero_le _)                       -- `X_k = b_{a_k}`
+    have hF : siteProd M (fun k => b (p k)) = kroneckerFamily b p := by
+      by_cases hM : 1 ≤ M
+      · have hcard : Fintype.card (Fin M → Fin 4) = 4 ^ M := by simp
+        let π : Fin (4 ^ M) ≃ (Fin M → Fin 4) :=
+          (Fintype.equivFinOfCardEq hcard).symm
+        calc siteProd M (fun k => b (p k))
+            = kroneckerFamilyOfFourMatrices hM b π (π.symm p) := by
+              simp [kroneckerFamilyOfFourMatrices]
+          _ = kroneckerFamily b p := (kroneckerFamily_eq_numbered hM b π p).symm
+      · rfl
     refine ⟨fun q => if q = p then 1 else 0, ?_⟩                          -- `d_q := δ_{qq_0}`
     calc siteProd M x
         = siteProd M (fun k => b (p k)) := by
           congr 1; funext k; exact (hp k).symm                            -- `X_k = b_{a_k}`
-      _ = kroneckerFamily b p := rfl                                      -- `q_0` と `F_{q_0}` の定義
+      _ = kroneckerFamily b p := hF                                       -- `q_0` と `F_{q_0}` の定義
       _ = (1 : ℂ) • kroneckerFamily b p := (one_smul_tensorPow _).symm      -- `scalar_multiple_by_one` を右辺から左辺へ
       _ = (if p = p then (1 : ℂ) else 0) • kroneckerFamily b p := by
           rw [if_pos rfl]                                                 -- `def_kronecker_delta`
