@@ -235,21 +235,21 @@ theorem TVPlus_checkPsi_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ 
 
 `T_V_plus_check_Z_Y` を `hT`、`lambda_eq_exp_gamma_theta_tilde` を `hlamPlus` / `hlamMinus` として受け取り、
 各列へ代入する。仮定を埋めた主張は `ClaimCheckFermiResultsUnconditional.lean` の `TVPlus_checkPsiDag_checkPsi`。 -/
-theorem TVPlus_checkPsiDag_psi_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : ℤ) {g : ℂ}
-    (hlamPlus : ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) = Complex.exp g)
-    (hlamMinus : ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) = Complex.exp (-g))
+theorem TVPlus_checkPsiDag_psi_of_action (P : IsingParam) (M : ℕ) (hM : M ≠ 0) (μ : ℤ) {r : ℝ}
+    (hlamPlus : ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) = ((Real.exp r : ℝ) : ℂ))
+    (hlamMinus : ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) = ((Real.exp (-r) : ℝ) : ℂ))
     {T : TensorPow M → TensorPow M} (hTlin : PreservesLinComb T)
     (hT : ActsBy T (checkZ M μ) (checkY M μ) (AMat P.const (thetaTilde M μ))) :
-    T (checkPsiDag P.const M μ) = Complex.exp g • checkPsiDag P.const M μ
-      ∧ T (checkPsi P.const M μ) = Complex.exp (-g) • checkPsi P.const M μ := by
+    T (checkPsiDag P.const M μ) = ((Real.exp r : ℝ) : ℂ) • checkPsiDag P.const M μ
+      ∧ T (checkPsi P.const M μ) = ((Real.exp (-r) : ℝ) : ℂ) • checkPsi P.const M μ := by
   constructor
   · calc T (checkPsiDag P.const M μ)
         = ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsiDag P.const M μ :=
           TVPlus_checkPsiDag_of_action P M hM μ hTlin hT                      -- 第 1 列
-      _ = Complex.exp g • checkPsiDag P.const M μ := by rw [hlamPlus]   -- `λ_{+,μ} = e^{+γ(θ̃_μ)}`
+      _ = ((Real.exp r : ℝ) : ℂ) • checkPsiDag P.const M μ := by rw [hlamPlus]   -- `λ_{+,μ} = e^{+γ(θ̃_μ)}`
   · calc T (checkPsi P.const M μ)
         = ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ) • checkPsi P.const M μ :=
           TVPlus_checkPsi_of_action P M hM μ hTlin hT                         -- 第 2 列
-      _ = Complex.exp (-g) • checkPsi P.const M μ := by rw [hlamMinus]  -- `λ_{-,μ} = e^{-γ(θ̃_μ)}`
+      _ = ((Real.exp (-r) : ℝ) : ℂ) • checkPsi P.const M μ := by rw [hlamMinus]  -- `λ_{-,μ} = e^{-γ(θ̃_μ)}`
 
 end Ising2D
