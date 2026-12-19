@@ -15,6 +15,8 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowDifferenceIsSumWithNegation
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimNegationFactorsOutOfTensorPowProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
+import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.DefinitionFactorial
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimMatrixExpSeriesConverges
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpIsLimitOfPartialSums
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimComplexExpOfRealArgument
@@ -292,7 +294,17 @@ theorem partialExpSum_mul_Qproj (T : Finset (HatIdx M)) (K : ℕ) :
               (1 / (k.factorial : ℂ)) * G ^ k
                   = G ^ k * (1 / (k.factorial : ℂ)) :=
                     complex_numbers_form_a_field_mul_comm _ _
-              _ = G ^ k / (k.factorial : ℂ) := by simp only [div_eq_mul_inv, one_mul]
+              _ = G ^ k / (k.factorial : ℂ) := by
+                    have hk : (k.factorial : ℂ) ≠ 0 := by
+                      exact_mod_cast nat_factorial_ne_zero k
+                    calc
+                      G ^ k * (1 / (k.factorial : ℂ))
+                          = G ^ k * (1 * (k.factorial : ℂ)⁻¹) := by
+                              rw [complex_div_eq_mul_inv 1 _ hk]
+                      _ = G ^ k * (k.factorial : ℂ)⁻¹ := by
+                            rw [complex_numbers_form_a_field_one_mul]
+                      _ = G ^ k / (k.factorial : ℂ) :=
+                            (complex_div_eq_mul_inv _ _ hk).symm
 
 /-- 本文 Step 3 の右の部分和の鎖。 -/
 theorem Qproj_mul_partialExpSum (T : Finset (HatIdx M)) (K : ℕ) :
@@ -319,7 +331,17 @@ theorem Qproj_mul_partialExpSum (T : Finset (HatIdx M)) (K : ℕ) :
               (1 / (k.factorial : ℂ)) * G ^ k
                   = G ^ k * (1 / (k.factorial : ℂ)) :=
                     complex_numbers_form_a_field_mul_comm _ _
-              _ = G ^ k / (k.factorial : ℂ) := by simp only [div_eq_mul_inv, one_mul]
+              _ = G ^ k / (k.factorial : ℂ) := by
+                    have hk : (k.factorial : ℂ) ≠ 0 := by
+                      exact_mod_cast nat_factorial_ne_zero k
+                    calc
+                      G ^ k * (1 / (k.factorial : ℂ))
+                          = G ^ k * (1 * (k.factorial : ℂ)⁻¹) := by
+                              rw [complex_div_eq_mul_inv 1 _ hk]
+                      _ = G ^ k * (k.factorial : ℂ)⁻¹ := by
+                            rw [complex_numbers_form_a_field_one_mul]
+                      _ = G ^ k / (k.factorial : ℂ) :=
+                            (complex_div_eq_mul_inv _ _ hk).symm
 
 /-- 本文 Step 3 の準備: 指数行列の部分和は `V̂'` へ収束する。 -/
 theorem partialExpSum_tendsto : Tendsto (fun K => F.partialExpSum K) atTop (𝓝 F.Vprime) := by

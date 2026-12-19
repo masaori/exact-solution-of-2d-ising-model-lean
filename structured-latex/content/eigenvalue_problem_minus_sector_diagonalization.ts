@@ -6461,8 +6461,37 @@ c_2s_2^*
         math(String.raw`c = 1`),
         " とした ",
         math(String.raw`v_\pm := (\mp r,\ b)^{\mathsf{T}}`),
-        " を代入すると、第 1 成分は",
+        " を代入する。",
       ]),
+      paragraph(["第 1 成分の最後に使う積を、上の符号について計算すると"]),
+      displayMath(
+        String.raw`\begin{aligned}
+(g_1+r)(-r)
+&=g_1(-r)+r(-r)
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の分配律}) \\
+&=-(g_1r)+r(-r)
+   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z\to g_1,\ w\to r)) \\
+&=-(g_1r)+-(rr)
+   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z\to r,\ w\to r)) \\
+&=-(g_1r)-rr
+   \quad (\because \blkref{def_complex_difference})
+\end{aligned}`,
+      ),
+      paragraph(["下の符号については"]),
+      displayMath(
+        String.raw`\begin{aligned}
+(g_1-r)r
+&=(g_1+(-r))r
+   \quad (\because \blkref{def_complex_difference}) \\
+&=g_1r+(-r)r
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の分配律}) \\
+&=g_1r+-(rr)
+   \quad (\because \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z\to r,\ w\to r)) \\
+&=g_1r-rr
+   \quad (\because \blkref{def_complex_difference})
+\end{aligned}`,
+      ),
+      paragraph(["この二つの等式を使うと、第 1 成分は"]),
       displayMath(
         String.raw`\begin{aligned}
 \left(A(\theta)v_\pm\right)_1
@@ -6487,25 +6516,47 @@ c_2s_2^*
 &= \mp g_1 r - r\,r
    \quad (\because \blkref{def_complex_difference}\text{ を右辺から左辺へ}) \\
 &= \left(g_1 \pm r\right)\left(\mp r\right)
-   \quad (\because \text{分配律}\ (\left(g_1 \pm r\right)\left(\mp r\right) = \mp g_1 r - r\,r)) \\
+   \quad (\because \text{上の符号と下の符号について示した積の等式を右辺から左辺へ}) \\
 &= \lambda_{\pm}(\theta)\,\left(v_\pm\right)_1
    \quad (\because \blkref{def_lambda_pm_general_theta}\ (\lambda_{\pm}(\theta) = g_1 \pm r),\ \left(v_\pm\right)_1 = \mp r)
 \end{aligned}`,
       ),
-      paragraph(["第 2 成分は"]),
+      paragraph(["第 2 成分に現れる符号の積は、上の符号では次のとおりである。"]),
+      displayMath(
+        String.raw`\begin{aligned}
+(-b)(-r)
+&= -(b(-r))
+   \quad (\because \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to b,\ w \to -r)) \\
+&= -(-(br))
+   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to b,\ w \to r)) \\
+&= br
+   \quad (\because \blkref{double_negation_in_cc}\ (z \to br))
+\end{aligned}`,
+      ),
+      paragraph(["下の符号では次のとおりである。"]),
+      displayMath(
+        String.raw`\begin{aligned}
+(-b)r
+&= -(br)
+   \quad (\because \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to b,\ w \to r)) \\
+&= b(-r)
+   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to b,\ w \to r)\text{ を右辺から左辺へ})
+\end{aligned}`,
+      ),
+      paragraph(["したがって、第 2 成分は"]),
       displayMath(
         String.raw`\begin{aligned}
 \left(A(\theta)v_\pm\right)_2
 &= (-b)(\mp r) + g_1 b
    \quad (\because \blkref{def_gamma1_gamma2_of_theta}\text{ と行列とベクトルの積の定義}) \\
 &= b(\pm r) + g_1 b
-   \quad (\because \mathbb{C}\text{ の四則}\ ((-b)(\mp r) = b(\pm r))) \\
+   \quad (\because \text{上の符号と下の符号について示した積の等式}) \\
 &= (\pm r)\,b + g_1 b
-   \quad (\because \mathbb{C}\text{ の乗法の可換律}) \\
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の乗法の可換律}) \\
 &= \left(\pm r + g_1\right)b
-   \quad (\because \text{分配律で } b \text{ を括り出す}) \\
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の分配律を右辺から左辺へ}) \\
 &= \left(g_1 \pm r\right)b
-   \quad (\because \mathbb{C}\text{ の加法の交換律（下の符号では } g_1 + (-r) = g_1 - r \text{ と書く）}) \\
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の加法の交換律（下の符号では } g_1 + (-r) = g_1 - r \text{ と書く）}) \\
 &= \lambda_{\pm}(\theta)\,\left(v_\pm\right)_2
    \quad (\because \blkref{def_lambda_pm_general_theta}\ (\lambda_{\pm}(\theta) = g_1 \pm r),\ \left(v_\pm\right)_2 = b)
 \end{aligned}`,
@@ -6530,8 +6581,12 @@ A(\theta)(cv)
    \quad (\because \text{行列とベクトルの積の各成分の分配律（スカラー倍は積の外へ出る）}) \\
 &= c(\lambda v)
    \quad (\because \text{上で示した } A(\theta)v = \lambda v \text{ の代入}) \\
+&= (c\lambda)v
+   \quad (\because \blkref{scalar_multiple_is_associative}\text{ を }2\times1\text{ の列行列へ}) \\
+&= (\lambda c)v
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{ の積の可換律}) \\
 &= \lambda(cv)
-   \quad (\because \text{複素数の積の可換性と、ベクトルのスカラー倍の結合})
+   \quad (\because \blkref{scalar_multiple_is_associative}\text{ を }2\times1\text{ の列行列へ})
 \end{aligned}`,
       ),
       paragraph([
@@ -11576,7 +11631,7 @@ u^{+}_\mu u^{+}_\nu + h\,h
 &= \bigl((1_{\mathbb C} + 1_{\mathbb C})(t\,t)^{-1}\bigr)\,\omega
 &&\bigl(\because\ \mathbb{C}\text{ の分配法則。}\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl(2_{\mathbb C}(t\,t)^{-1}\bigr)\,\omega
-&&\bigl(\because\ 1_{\mathbb C} + 1_{\mathbb C} = (1_{\mathbb R} + 1_{\mathbb R}, 0_{\mathbb R}) = 2_{\mathbb C}\ (\blkref{definition_of_cc}\text{ の和})\bigr)\\
+&&\bigl(\because\ 1_{\mathbb C} + 1_{\mathbb C} = (1_{\mathbb R} + 1_{\mathbb R}, 0_{\mathbb R}) = 2_{\mathbb C}\ (\blkref{one_plus_one_is_two_in_cc})\bigr)\\
 &= \bigl(2_{\mathbb C}(t\,t)^{-1}\bigr)\Bigl(\bigl(2_{\mathbb C}(M_{\mathrm{col}})_{\mathbb C}\bigr)1_{\mathbb C}\Bigr)
 &&(\because\ \omega\text{ の定義と }\delta = 1_{\mathbb C})\\
 &= \bigl(2_{\mathbb C}(t\,t)^{-1}\bigr)\bigl(2_{\mathbb C}(M_{\mathrm{col}})_{\mathbb C}\bigr)
@@ -16473,7 +16528,7 @@ E_K \hat{Q}_\epsilon
    \quad \left(\because\ \text{鎖の係数 } \hat{g}(\epsilon) \in \mathbb{R} \text{ は }\blkref{inclusion_rr_to_cc}\text{ の } \hat{g}(\epsilon)_{\mathbb{C}} \text{ として掛けている}\right) \\
 &= \lim_{K\to\infty}\left(\left(\sum_{k=0}^{K}\frac{\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)^k}{k!}\right)
    \hat{Q}_\epsilon\right)
-   \quad \left(\because\ \tfrac{1}{k!}\,z = z \cdot \tfrac{1}{k!} =: \tfrac{z}{k!}\ (z \in \mathbb{C}\text{。乗法の可換律と、}\blkref{scalar_exp_is_limit_of_partial_sums}\text{ の部分和の項の書き方})\ \text{を各項へ}\right) \\
+   \quad \left(\because\ \tfrac{1}{k!}\,z = z \cdot \tfrac{1}{k!} =: \tfrac{z}{k!}\ (z \in \mathbb{C}\text{。}k!\neq0\text{ は }\blkref{def_factorial}\text{ の二式からの帰納法。}\tfrac{1}{k!}=1\cdot(k!)^{-1}=(k!)^{-1}\text{ は }\blkref{def_complex_quotient}\text{ と }\blkref{complex_numbers_form_a_field}\text{ の積の単位元。積の交換は }\blkref{complex_numbers_form_a_field}\text{、部分和の項は }\blkref{scalar_exp_is_limit_of_partial_sums})\ \text{を各項へ}\right) \\
 &= \exp\!\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)\hat{Q}_\epsilon
    \quad \left(\because\ \blkref{scalar_exp_is_limit_of_partial_sums}\ (\text{係数の集合 } K \to \mathbb{C},\ x \to \hat{g}(\epsilon)_{\mathbb{C}})\ \text{の極限 } c_N \to c \text{ を仮定に置いた}\ \blkref{scalar_sequence_times_matrix_converges}\ (n \to 2^{M_{\mathrm{col}}},\ c_N \to \textstyle\sum_{k=0}^{N}\frac{(\hat{g}(\epsilon)_{\mathbb{C}})^k}{k!},\ c \to \exp(\hat{g}(\epsilon)_{\mathbb{C}}),\ A \to \hat{Q}_\epsilon)\ \text{と、}\blkref{matrix_norm_triangle_inequality}\ (4)\right) \\
 &= \left(\exp(\hat{g}(\epsilon))\right)_{\mathbb{C}}\hat{Q}_\epsilon
@@ -16563,7 +16618,7 @@ E_K \hat{Q}_\epsilon
    \hat{Q}_\epsilon\right)
    \quad \left(\because\ \text{鎖の係数 } \hat{g}(\epsilon) \in \mathbb{R} \text{ は }\blkref{inclusion_rr_to_cc}\text{ の } \hat{g}(\epsilon)_{\mathbb{C}} \text{ として掛けている}\right) \\
 &= \lim_{K\to\infty}\left(\left(\sum_{k=0}^{K}\frac{\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)^k}{k!}\right)\hat{Q}_\epsilon\right)
-   \quad \left(\because\ \tfrac{1}{k!}\,z = z \cdot \tfrac{1}{k!} =: \tfrac{z}{k!}\ (z \in \mathbb{C}\text{。乗法の可換律と、}\blkref{scalar_exp_is_limit_of_partial_sums}\text{ の部分和の項の書き方})\ \text{を各項へ}\right) \\
+   \quad \left(\because\ \tfrac{1}{k!}\,z = z \cdot \tfrac{1}{k!} =: \tfrac{z}{k!}\ (z \in \mathbb{C}\text{。}k!\neq0\text{ は }\blkref{def_factorial}\text{ の二式からの帰納法。}\tfrac{1}{k!}=1\cdot(k!)^{-1}=(k!)^{-1}\text{ は }\blkref{def_complex_quotient}\text{ と }\blkref{complex_numbers_form_a_field}\text{ の積の単位元。積の交換は }\blkref{complex_numbers_form_a_field}\text{、部分和の項は }\blkref{scalar_exp_is_limit_of_partial_sums})\ \text{を各項へ}\right) \\
 &= \exp\!\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)\hat{Q}_\epsilon
    \quad \left(\because\ \blkref{scalar_exp_is_limit_of_partial_sums}\ (\text{係数の集合 } K \to \mathbb{C},\ x \to \hat{g}(\epsilon)_{\mathbb{C}})\ \text{の極限 } c_N \to c \text{ を仮定に置いた}\ \blkref{scalar_sequence_times_matrix_converges}\ (n \to 2^{M_{\mathrm{col}}},\ c_N \to \textstyle\sum_{k=0}^{N}\frac{(\hat{g}(\epsilon)_{\mathbb{C}})^k}{k!},\ c \to \exp(\hat{g}(\epsilon)_{\mathbb{C}}),\ A \to \hat{Q}_\epsilon)\ \text{と、}\blkref{matrix_norm_triangle_inequality}\ (4)\right) \\
 &= \left(\exp(\hat{g}(\epsilon))\right)_{\mathbb{C}}\hat{Q}_\epsilon

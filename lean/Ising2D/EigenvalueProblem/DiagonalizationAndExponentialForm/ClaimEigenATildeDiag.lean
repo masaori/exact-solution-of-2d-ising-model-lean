@@ -117,15 +117,6 @@ theorem lambdaMinusR_ofReal :
 
 /-! ## 固有ベクトル（人手証明 `eigenvector_of_A_theta_tilde` Step 2） -/
 
-/-- `complex_conjugate_times_self` に積の可換律を当てた `a ā = |a|^2`（`a := γ_2(θ)`）。 -/
-theorem gamma2_mul_conj_eq_absGamma2_sq :
-    gamma2 K θ * star (gamma2 K θ) = ((absGamma2 K θ : ℝ) : ℂ) ^ 2 := by
-  calc
-    gamma2 K θ * star (gamma2 K θ)
-        = star (gamma2 K θ) * gamma2 K θ := complex_numbers_form_a_field_mul_comm _ _
-    _ = ((‖gamma2 K θ‖ ^ 2 : ℝ) : ℂ) := complex_conjugate_times_self _
-    _ = ((absGamma2 K θ : ℝ) : ℂ) ^ 2 := by rw [Complex.norm_def, Complex.ofReal_pow]; rfl
-
 /-- **人手証明 Step 2**: `v_{+,μ} = (-r, b)` は固有値 `λ_{+,μ} = g_1 + r` の固有ベクトル。 -/
 theorem AMat_mulVec_eigen_pos (M : ℕ) (μ : ℤ) :
     AMat K (thetaTilde M μ) *ᵥ ![-((absGamma2 K (thetaTilde M μ) : ℝ) : ℂ), gamma2 K (-thetaTilde M μ)]

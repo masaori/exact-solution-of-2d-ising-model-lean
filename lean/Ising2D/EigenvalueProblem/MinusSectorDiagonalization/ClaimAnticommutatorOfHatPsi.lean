@@ -15,7 +15,7 @@
 | 準備 1（`[Ŷ_μ, Ẑ_ν]₊ = O`） | `hatPsiCar_acomm_Y_Z` |
 | 準備 2（係数を残した展開） | `hatPsiCar_acomm_lincomb` |
 | 準備 3（`ν ≠ μ̄` の場合） | `hatPsiCar_prep3` |
-| 準備 4（`ℂ` の符号と逆元の規則） | 演算律の章の内容なので、各行で mathlib の同じ内容の補題（`mul_neg`・`neg_mul`・`neg_neg`・`mul_inv`・`inv_neg` など）を引く |
+| 準備 4（`ℂ` の符号と逆元の規則） | このファイルの `hatPsiCar_neg_mul_neg`・`hatPsiCar_mul_inv`・`hatPsiCar_inv_neg` |
 | 準備 5 場合 (a)（`μ ∈ 𝓜̂°`） | `hatPsiCar_prep5_nonzero`（`r_ν = r_μ`・`b_μ b_ν = -(ρρ)` は `hatPsiCar_r_conj`・`hatPsiCar_b_mul_b_conj`） |
 | 準備 5 の `t t = 4_ℂ (M_col)_ℂ`・`h h = (t t)^{-1}` | `hatPsiCar_t_mul_t`・`hatPsiCar_h_mul_h` |
 | 準備 5 場合 (b)（`μ = M_col`） | `hatPsiCar_prep5_zero_mode` |
@@ -27,7 +27,7 @@
 * `δ_{ν, μ̄}` は `if ν = integerMomentumConjugateIndex M μ then 1 else 0`、`ω := (2_ℂ (M_col)_ℂ) δ` は
   `2 * (M : ℂ) * δ`（`anticommutator_of_hat_Z_Y` の具体版 `acomm_integerHatZ_integerHatZ_of_mem` の右辺の係数と同じ形）。
 * `s = √(M_col)_ℝ` は `Real.sqrt (M : ℝ)`、`σ = s_ℂ`、`t = 2_ℂ σ`。商 `z/w` は `z w^{-1}`（`def_complex_quotient`）なので、
-  `def_hat_fermi` の具体版の分数の係数を `div_eq_mul_inv` で積の形 `u^∓_λ`・`h` に読む。
+  `def_hat_fermi` の具体版の分数の係数を `complex_div_eq_mul_inv` で積の形 `u^∓_λ`・`h` に読む。
 * `r_λ > 0` と分母が `ℂ^×` に属することは、本文どおり `def_hat_fermi` の具体版（`hatFermi_r_pos` など）から取る。
 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.DefinitionHatFermi
@@ -44,6 +44,9 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimOnePlusOneIsTwoInCC
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
@@ -51,6 +54,65 @@ import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealIn
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 
 namespace Ising2D
+
+/-- 四つの複素係数を組み替える本文の積の結合律・交換律の段。 -/
+private theorem hatPsiCar_mul_pair_rearrange (a b c d : ℂ) :
+    (a * b) * (c * d) = (a * c) * (b * d) :=
+  calc (a * b) * (c * d)
+      = a * (b * (c * d)) := complex_numbers_form_a_field_mul_assoc _ _ _
+    _ = a * ((b * c) * d) :=
+        congrArg (fun z : ℂ => a * z) (complex_numbers_form_a_field_mul_assoc b c d).symm
+    _ = a * ((c * b) * d) := by rw [complex_numbers_form_a_field_mul_comm b c]
+    _ = a * (c * (b * d)) := by rw [complex_numbers_form_a_field_mul_assoc c b d]
+    _ = (a * c) * (b * d) := (complex_numbers_form_a_field_mul_assoc _ _ _).symm
+
+private theorem hatPsiCar_two_mul_two : (2 : ℂ) * 2 = 4 :=
+  calc (2 : ℂ) * 2
+      = ((2 : ℝ) : ℂ) * ((2 : ℝ) : ℂ) := by norm_num
+    _ = (((2 : ℝ) * 2 : ℝ) : ℂ) := real_inclusion_mul 2 2
+    _ = ((4 : ℝ) : ℂ) := by norm_num
+    _ = 4 := by norm_num
+
+/-- 準備 4 (iv): 符号を二度反転した積。 -/
+private theorem hatPsiCar_neg_mul_neg (z w : ℂ) : (-z) * (-w) = z * w :=
+  calc (-z) * (-w)
+      = -(z * (-w)) := neg_mul_eq_neg_mul_complex _ _
+    _ = -(-(z * w)) := by rw [mul_neg_eq_neg_mul_complex]
+    _ = z * w := complex_double_negation _
+
+private theorem hatPsiCar_neg_ne_zero {z : ℂ} (hz : z ≠ 0) : -z ≠ 0 := by
+  intro h
+  apply hz
+  calc z = -(-z) := (complex_double_negation z).symm
+    _ = -0 := by rw [h]
+    _ = 0 := neg_zero
+
+/-- 準備 4 (v)・(vii): 非零の複素数の積の逆元。 -/
+private theorem hatPsiCar_mul_inv (z w : ℂ) (hz : z ≠ 0) (hw : w ≠ 0) :
+    (z * w)⁻¹ = z⁻¹ * w⁻¹ := by
+  have hzw : z * w ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero z w hz hw
+  have hright : (z * w) * (z⁻¹ * w⁻¹) = 1 :=
+    calc (z * w) * (z⁻¹ * w⁻¹)
+        = (z * z⁻¹) * (w * w⁻¹) := hatPsiCar_mul_pair_rearrange _ _ _ _
+      _ = 1 * 1 := by rw [complex_mul_inv_cancel z hz, complex_mul_inv_cancel w hw]
+      _ = 1 := complex_numbers_form_a_field_one_mul 1
+  have hleft : (z⁻¹ * w⁻¹) * (z * w) = 1 :=
+    (complex_numbers_form_a_field_mul_comm _ _).trans hright
+  exact multiplicative_group_of_cc_chain_inverse_unique (z * w) (z * w)⁻¹ (z⁻¹ * w⁻¹)
+    ⟨complex_mul_inv_cancel _ hzw, complex_inv_mul_cancel _ hzw⟩ ⟨hright, hleft⟩
+
+/-- 準備 4 (vi)・(viii): 負号を付けた複素数の逆元。 -/
+private theorem hatPsiCar_inv_neg (z : ℂ) (hz : z ≠ 0) : (-z)⁻¹ = -(z⁻¹) := by
+  have hright : (-z) * (-(z⁻¹)) = 1 :=
+    (hatPsiCar_neg_mul_neg z z⁻¹).trans (complex_mul_inv_cancel z hz)
+  have hleft : (-(z⁻¹)) * (-z) = 1 :=
+    (complex_numbers_form_a_field_mul_comm _ _).trans hright
+  have hneg : -z ≠ 0 := by
+    intro hzero
+    have hzeroProduct : (-z) * (-(z⁻¹)) = 0 := by rw [hzero, complex_zero_times_is_zero]
+    exact complex_numbers_form_a_field.2.2.2.1 (hright.symm.trans hzeroProduct)
+  exact multiplicative_group_of_cc_chain_inverse_unique (-z) (-z)⁻¹ (-(z⁻¹))
+    ⟨complex_mul_inv_cancel _ hneg, complex_inv_mul_cancel _ hneg⟩ ⟨hright, hleft⟩
 
 /-! ## 準備（記号と読み方） -/
 
@@ -89,11 +151,14 @@ theorem hatPsiCar_hatPsiDag_eq (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {lam : 
       = hatPsiCarUMinus P.const M lam • integerHatZ M lam + hatPsiCarH M • integerHatY M lam := by
   by_cases h : lam = (M : ℤ)
   · subst h
-    rw [hatPsiDag_zero_mode, hatPsiCarUMinus, if_pos rfl, hatPsiCarH, div_eq_mul_inv, div_eq_mul_inv]
+    rw [hatPsiDag_zero_mode, hatPsiCarUMinus, if_pos rfl, hatPsiCarH,
+      complex_div_eq_mul_inv _ _ (hatFermi_two_sqrt_ne_zero hM),
+      complex_div_eq_mul_inv _ _ (hatFermi_two_sqrt_ne_zero hM)]
     rfl
   · have hlam' : IntegerMomentumNonzeroIndex M lam := ⟨hlam.1, by have := hlam.2; omega⟩
     rw [hatPsiDag_of_nonzero P hM hlam', hatPsiCarUMinus, if_neg h, hatPsiCarH,
-      div_eq_mul_inv, div_eq_mul_inv]
+      complex_div_eq_mul_inv _ _ (hatFermi_two_sqrt_mul_b_ne_zero P hM hlam'),
+      complex_div_eq_mul_inv _ _ (hatFermi_two_sqrt_ne_zero hM)]
     rfl
 
 /-- 本文の準備: `λ ∈ 𝓜̂` について `ψ̂_λ = u^+_λ Ẑ_λ + h Ŷ_λ`（∵ `def_hat_fermi`）。 -/
@@ -103,11 +168,14 @@ theorem hatPsiCar_hatPsi_eq (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {lam : ℤ
       = hatPsiCarUPlus P.const M lam • integerHatZ M lam + hatPsiCarH M • integerHatY M lam := by
   by_cases h : lam = (M : ℤ)
   · subst h
-    rw [hatPsi_zero_mode, hatPsiCarUPlus, if_pos rfl, hatPsiCarH, div_eq_mul_inv, div_eq_mul_inv]
+    rw [hatPsi_zero_mode, hatPsiCarUPlus, if_pos rfl, hatPsiCarH,
+      complex_div_eq_mul_inv _ _ (hatFermi_two_sqrt_ne_zero hM),
+      complex_div_eq_mul_inv _ _ (hatFermi_two_sqrt_ne_zero hM)]
     rfl
   · have hlam' : IntegerMomentumNonzeroIndex M lam := ⟨hlam.1, by have := hlam.2; omega⟩
     rw [hatPsi_of_nonzero P hM hlam', hatPsiCarUPlus, if_neg h, hatPsiCarH,
-      div_eq_mul_inv, div_eq_mul_inv]
+      complex_div_eq_mul_inv _ _ (hatFermi_two_sqrt_mul_b_ne_zero P hM hlam'),
+      complex_div_eq_mul_inv _ _ (hatFermi_two_sqrt_ne_zero hM)]
     rfl
 
 /-! ## 準備 1・準備 2 -/
@@ -206,23 +274,31 @@ theorem hatPsiCar_prep3 {M : ℕ} {μ ν : ℤ} (h : ¬ ν = integerMomentumConj
 
 /-- 本文の準備 5 の `t t = 4_ℂ (M_col)_ℂ`（場合 (a) の仮定を使わない）。 -/
 theorem hatPsiCar_t_mul_t (M : ℕ) : hatPsiCarT M * hatPsiCarT M = 4 * (M : ℂ) := by
+  have hs : Real.sqrt (M : ℝ) ^ 2 = (M : ℝ) :=
+    (real_sqrt_nonneg_and_sq (M : ℝ) (Nat.cast_nonneg M)).2
   have hss : ((Real.sqrt (M : ℝ) : ℝ) : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ) = (M : ℂ) := by
-    rw [real_inclusion_mul, Real.mul_self_sqrt (Nat.cast_nonneg M)]   -- (∵ definition_of_sqrt_r_positive の y² = x)
-    push_cast; rfl
+    calc ((Real.sqrt (M : ℝ) : ℝ) : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ)
+        = ((Real.sqrt (M : ℝ) * Real.sqrt (M : ℝ) : ℝ) : ℂ) := real_inclusion_mul _ _
+      _ = ((Real.sqrt (M : ℝ) ^ 2 : ℝ) : ℂ) :=
+          congrArg (fun r : ℝ => (r : ℂ)) (square_of_real_number_is_product _).symm
+      _ = (M : ℂ) := by rw [hs]; push_cast; rfl
   calc hatPsiCarT M * hatPsiCarT M
       = ((2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ)) * ((2 : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ)) := rfl
                                                       -- (∵ t の定義)
-    _ = ((2 : ℂ) * 2) * (((Real.sqrt (M : ℝ) : ℝ) : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ)) := by ring
+    _ = ((2 : ℂ) * 2) * (((Real.sqrt (M : ℝ) : ℝ) : ℂ) * ((Real.sqrt (M : ℝ) : ℝ) : ℂ)) := by rw [hatPsiCar_mul_pair_rearrange]
                                                       -- (∵ ℂ の積の結合律と交換律)
     _ = ((2 : ℂ) * 2) * (M : ℂ) := by rw [hss]        -- (∵ s s = s² = (M_col)_ℝ と real_inclusion_preserves_product)
-    _ = 4 * (M : ℂ) := by norm_num                    -- (∵ ℝ で 2·2 = 4)
+    _ = 4 * (M : ℂ) := by rw [hatPsiCar_two_mul_two] -- (∵ real_inclusion_preserves_product・ℝ で 2·2 = 4)
 
 /-- 本文の準備 5 の `h h = (t t)^{-1}`（場合 (a) の仮定を使わない）。 -/
-theorem hatPsiCar_h_mul_h (M : ℕ) : hatPsiCarH M * hatPsiCarH M = (hatPsiCarT M * hatPsiCarT M)⁻¹ :=
+theorem hatPsiCar_h_mul_h {M : ℕ} (hM : 2 ≤ M) :
+    hatPsiCarH M * hatPsiCarH M = (hatPsiCarT M * hatPsiCarT M)⁻¹ :=
   calc hatPsiCarH M * hatPsiCarH M
       = (1 * (hatPsiCarT M)⁻¹) * (1 * (hatPsiCarT M)⁻¹) := rfl   -- (∵ h の定義)
-    _ = (hatPsiCarT M)⁻¹ * (hatPsiCarT M)⁻¹ := by rw [one_mul]   -- (∵ 1_ℂ は積の単位元を 2 箇所へ同時適用)
-    _ = (hatPsiCarT M * hatPsiCarT M)⁻¹ := (mul_inv _ _).symm      -- (∵ 準備 4 (vii) を右辺から左辺へ)
+    _ = (hatPsiCarT M)⁻¹ * (hatPsiCarT M)⁻¹ := by rw [complex_numbers_form_a_field_one_mul]   -- (∵ 1_ℂ は積の単位元を 2 箇所へ同時適用)
+    _ = (hatPsiCarT M * hatPsiCarT M)⁻¹ :=
+      (hatPsiCar_mul_inv _ _ (hatPsiCar_t_ne_zero hM) (hatPsiCar_t_ne_zero hM)).symm
+                                                      -- (∵ 準備 4 (vii) を右辺から左辺へ)
 
 /-- 本文の準備 5 場合 (a): `μ ∈ 𝓜̂°`、`ν = μ̄` で `r_ν = r_μ`（すなわち `ρ_ν = ρ_μ`）。 -/
 theorem hatPsiCar_r_conj (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ}
@@ -257,7 +333,7 @@ theorem hatPsiCar_b_mul_b_conj (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : �
   calc hatPsiCarB P.const M μ * hatPsiCarB P.const M (integerMomentumConjugateIndex M μ)
       = gamma2 P.const (-thetaInteger M μ) * gamma2 P.const (thetaInteger M μ) := by
         rw [hatPsiCarB, hatPsiCarB, hbν]               -- (∵ 上の b_ν = a_μ)
-    _ = gamma2 P.const (thetaInteger M μ) * gamma2 P.const (-thetaInteger M μ) := mul_comm _ _
+    _ = gamma2 P.const (thetaInteger M μ) * gamma2 P.const (-thetaInteger M μ) := complex_numbers_form_a_field_mul_comm _ _
                                                       -- (∵ ℂ の積の交換律)
     _ = ((-(absGamma2 P.const (thetaInteger M μ) ^ 2) : ℝ) : ℂ) := hab
                                                       -- (∵ relation_of_gamma_2_general_theta (2))
@@ -293,20 +369,38 @@ theorem hatPsiCar_prep5_nonzero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : 
   -- d_μ d_ν = -((t t)(ρρ))
   have hdd : (t * hatPsiCarB P.const M μ) * (t * hatPsiCarB P.const M ν) = -((t * t) * (ρ * ρ)) :=
     calc (t * hatPsiCarB P.const M μ) * (t * hatPsiCarB P.const M ν)
-        = (t * t) * (hatPsiCarB P.const M μ * hatPsiCarB P.const M ν) := by ring
+        = (t * t) * (hatPsiCarB P.const M μ * hatPsiCarB P.const M ν) := by rw [hatPsiCar_mul_pair_rearrange]
                                                       -- (∵ ℂ の積の結合律と交換律)
       _ = (t * t) * (-(ρ * ρ)) := by rw [hatPsiCar_b_mul_b_conj P hM hμI]
                                                       -- (∵ 上の b_μ b_ν = -(ρρ))
       _ = -((t * t) * (ρ * ρ)) := mul_neg_eq_neg_mul_complex _ _         -- (∵ 準備 4 (i))
+  have htt_ne : t * t ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero t t ht ht
+  have hρρ_ne : ρ * ρ ≠ 0 := multiplicative_group_of_cc_chain_mul_ne_zero ρ ρ hρ hρ
+  have hbase_ne : (t * t) * (ρ * ρ) ≠ 0 :=
+    multiplicative_group_of_cc_chain_mul_ne_zero _ _ htt_ne hρρ_ne
+  have hdd_ne : (t * hatPsiCarB P.const M μ) * (t * hatPsiCarB P.const M ν) ≠ 0 := by
+    rw [hdd]
+    exact hatPsiCar_neg_ne_zero hbase_ne
+  have hdμ_ne : t * hatPsiCarB P.const M μ ≠ 0 := by
+    intro h
+    apply hdd_ne
+    rw [h, complex_zero_times_is_zero]
+  have hdν_ne : t * hatPsiCarB P.const M ν ≠ 0 := by
+    intro h
+    apply hdd_ne
+    rw [h, complex_numbers_form_a_field_mul_comm, complex_zero_times_is_zero]
   -- d_μ^{-1} d_ν^{-1} = -((t t)^{-1} (ρρ)^{-1})
   have hdinv : (t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹
       = -((t * t)⁻¹ * (ρ * ρ)⁻¹) :=
     calc (t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹
-        = ((t * hatPsiCarB P.const M μ) * (t * hatPsiCarB P.const M ν))⁻¹ := (mul_inv _ _).symm
+        = ((t * hatPsiCarB P.const M μ) * (t * hatPsiCarB P.const M ν))⁻¹ :=
+          (hatPsiCar_mul_inv _ _ hdμ_ne hdν_ne).symm
                                                       -- (∵ 準備 4 (vii) を右辺から左辺へ)
       _ = (-((t * t) * (ρ * ρ)))⁻¹ := by rw [hdd]     -- (∵ 上の d_μ d_ν = -((tt)(ρρ)))
-      _ = -(((t * t) * (ρ * ρ))⁻¹) := inv_neg         -- (∵ 準備 4 (viii))
-      _ = -((t * t)⁻¹ * (ρ * ρ)⁻¹) := by rw [mul_inv] -- (∵ 準備 4 (vii))
+      _ = -(((t * t) * (ρ * ρ))⁻¹) := hatPsiCar_inv_neg _ hbase_ne
+                                                      -- (∵ 準備 4 (viii))
+      _ = -((t * t)⁻¹ * (ρ * ρ)⁻¹) := by rw [hatPsiCar_mul_inv _ _ htt_ne hρρ_ne]
+                                                      -- (∵ 準備 4 (vii))
   -- (ρρ)(d_μ^{-1} d_ν^{-1}) = -((t t)^{-1})（u^+_μ u^+_ν の鎖の第 2 行から最後の行まで）
   have hρd : (ρ * ρ) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹)
       = -((t * t)⁻¹) :=
@@ -315,12 +409,15 @@ theorem hatPsiCar_prep5_nonzero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : 
                                                       -- (∵ 上の d_μ^{-1} d_ν^{-1} の鎖)
       _ = -((ρ * ρ) * ((t * t)⁻¹ * (ρ * ρ)⁻¹)) := mul_neg_eq_neg_mul_complex _ _
                                                       -- (∵ 準備 4 (i))
-      _ = -((t * t)⁻¹ * ((ρ * ρ) * (ρ * ρ)⁻¹)) := by ring
+      _ = -((t * t)⁻¹ * ((ρ * ρ) * (ρ * ρ)⁻¹)) := by
+        rw [← complex_numbers_form_a_field_mul_assoc (ρ * ρ) (t * t)⁻¹ (ρ * ρ)⁻¹,
+          complex_numbers_form_a_field_mul_comm (ρ * ρ) (t * t)⁻¹,
+          complex_numbers_form_a_field_mul_assoc]
                                                       -- (∵ ℂ の積の結合律と交換律)
       _ = -((t * t)⁻¹ * 1) := by
-        rw [mul_inv_cancel₀ (multiplicative_group_of_cc_chain_mul_ne_zero ρ ρ hρ hρ)]
+        rw [complex_mul_inv_cancel _ hρρ_ne]
                                                       -- (∵ 逆元。complex_numbers_form_a_field)
-      _ = -((t * t)⁻¹) := by rw [mul_one]             -- (∵ 1_ℂ は積の単位元)
+      _ = -((t * t)⁻¹) := by rw [complex_numbers_form_a_field_mul_one]             -- (∵ 1_ℂ は積の単位元)
   have hUm : ∀ lam, lam ≠ (M : ℤ) → hatPsiCarUMinus P.const M lam
       = (-hatPsiCarRho P.const M lam) * (t * hatPsiCarB P.const M lam)⁻¹ := fun lam h => by
     rw [hatPsiCarUMinus, if_neg h]
@@ -331,21 +428,21 @@ theorem hatPsiCar_prep5_nonzero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : 
   · calc hatPsiCarUMinus P.const M μ * hatPsiCarUMinus P.const M ν
         = ((-ρ) * (t * hatPsiCarB P.const M μ)⁻¹) * ((-ρ) * (t * hatPsiCarB P.const M ν)⁻¹) := by
           rw [hUm μ hμne, hUm ν hνne, hρν]           -- (∵ u^-_λ の定義と ρ_μ = ρ_ν = ρ)
-      _ = ((-ρ) * (-ρ)) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹) := by ring
+      _ = ((-ρ) * (-ρ)) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹) := by rw [hatPsiCar_mul_pair_rearrange]
                                                       -- (∵ ℂ の積の結合律と交換律)
       _ = (ρ * ρ) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹) := by
-          rw [neg_mul_neg]                            -- (∵ 準備 4 (iv))
+          rw [hatPsiCar_neg_mul_neg]                   -- (∵ 準備 4 (iv))
       _ = -((t * t)⁻¹) := hρd                         -- (∵ 上の d_μ^{-1}d_ν^{-1} の鎖・準備 4 (i)・逆元)
   · calc hatPsiCarUPlus P.const M μ * hatPsiCarUPlus P.const M ν
         = (ρ * (t * hatPsiCarB P.const M μ)⁻¹) * (ρ * (t * hatPsiCarB P.const M ν)⁻¹) := by
           rw [hUp μ hμne, hUp ν hνne, hρν]           -- (∵ u^+_λ の定義と ρ_μ = ρ_ν = ρ)
-      _ = (ρ * ρ) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹) := by ring
+      _ = (ρ * ρ) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹) := by rw [hatPsiCar_mul_pair_rearrange]
                                                       -- (∵ ℂ の積の結合律と交換律)
       _ = -((t * t)⁻¹) := hρd                         -- (∵ 上の d_μ^{-1}d_ν^{-1} の鎖・準備 4 (i)・逆元・単位元)
   · calc hatPsiCarUMinus P.const M μ * hatPsiCarUPlus P.const M ν
         = ((-ρ) * (t * hatPsiCarB P.const M μ)⁻¹) * (ρ * (t * hatPsiCarB P.const M ν)⁻¹) := by
           rw [hUm μ hμne, hUp ν hνne, hρν]           -- (∵ u^∓_λ の定義と ρ_μ = ρ_ν = ρ)
-      _ = ((-ρ) * ρ) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹) := by ring
+      _ = ((-ρ) * ρ) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹) := by rw [hatPsiCar_mul_pair_rearrange]
                                                       -- (∵ ℂ の積の結合律と交換律)
       _ = (-(ρ * ρ)) * ((t * hatPsiCarB P.const M μ)⁻¹ * (t * hatPsiCarB P.const M ν)⁻¹) := by
           rw [neg_mul_eq_neg_mul_complex]                                -- (∵ 準備 4 (ii))
@@ -356,36 +453,41 @@ theorem hatPsiCar_prep5_nonzero (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : 
 
 /-- 本文の準備 5 場合 (b): `μ = ν = M_col` で
 `u^-_μ u^-_ν = u^+_μ u^+_ν = -((t t)^{-1})`、`u^-_μ u^+_ν = (t t)^{-1}`。 -/
-theorem hatPsiCar_prep5_zero_mode (K : IsingConst) (M : ℕ) :
+theorem hatPsiCar_prep5_zero_mode (K : IsingConst) {M : ℕ} (hM : 2 ≤ M) :
     hatPsiCarUMinus K M (M : ℤ) * hatPsiCarUMinus K M (M : ℤ) = -((hatPsiCarT M * hatPsiCarT M)⁻¹)
       ∧ hatPsiCarUPlus K M (M : ℤ) * hatPsiCarUPlus K M (M : ℤ) = -((hatPsiCarT M * hatPsiCarT M)⁻¹)
       ∧ hatPsiCarUMinus K M (M : ℤ) * hatPsiCarUPlus K M (M : ℤ) = (hatPsiCarT M * hatPsiCarT M)⁻¹ := by
   set t := hatPsiCarT M with htdef
+  have ht : t ≠ 0 := hatPsiCar_t_ne_zero hM
   have hm : hatPsiCarUMinus K M (M : ℤ) = Complex.I * t⁻¹ := by rw [hatPsiCarUMinus, if_pos rfl]
   have hp : hatPsiCarUPlus K M (M : ℤ) = (-Complex.I) * t⁻¹ := by rw [hatPsiCarUPlus, if_pos rfl]
   have hmm : hatPsiCarUMinus K M (M : ℤ) * hatPsiCarUMinus K M (M : ℤ) = -((t * t)⁻¹) :=
     calc hatPsiCarUMinus K M (M : ℤ) * hatPsiCarUMinus K M (M : ℤ)
         = (Complex.I * t⁻¹) * (Complex.I * t⁻¹) := by rw [hm]   -- (∵ u^-_{M_col} の定義)
-      _ = (Complex.I * Complex.I) * (t⁻¹ * t⁻¹) := by ring       -- (∵ ℂ の積の結合律と交換律)
+      _ = (Complex.I * Complex.I) * (t⁻¹ * t⁻¹) := by rw [hatPsiCar_mul_pair_rearrange]       -- (∵ ℂ の積の結合律と交換律)
       _ = (-1) * (t⁻¹ * t⁻¹) := by rw [complex_I_mul_I]; norm_num        -- (∵ i_times_i_is_minus_one_in_cc)
-      _ = (-1) * (t * t)⁻¹ := by rw [mul_inv]                    -- (∵ 準備 4 (vii) を右辺から左辺へ)
-      _ = -((t * t)⁻¹) := neg_one_mul _                          -- (∵ multiply_by_minus_one を右辺から左辺へ)
+      _ = (-1) * (t * t)⁻¹ := by rw [hatPsiCar_mul_inv _ _ ht ht] -- (∵ 準備 4 (vii) を右辺から左辺へ)
+      _ = -((t * t)⁻¹) := by
+        rw [← Complex.ofReal_one, ← Complex.ofReal_neg]
+        exact (complex_neg_eq_ofReal_neg_one_mul _).symm
+                                                      -- (∵ multiply_by_minus_one を右辺から左辺へ)
   refine ⟨hmm, ?_, ?_⟩
   · calc hatPsiCarUPlus K M (M : ℤ) * hatPsiCarUPlus K M (M : ℤ)
         = ((-Complex.I) * t⁻¹) * ((-Complex.I) * t⁻¹) := by rw [hp]   -- (∵ u^+_{M_col} の定義)
-      _ = ((-Complex.I) * (-Complex.I)) * (t⁻¹ * t⁻¹) := by ring       -- (∵ ℂ の積の結合律と交換律)
-      _ = (Complex.I * Complex.I) * (t⁻¹ * t⁻¹) := by rw [neg_mul_neg] -- (∵ 準備 4 (iv) を z, w → i で)
+      _ = ((-Complex.I) * (-Complex.I)) * (t⁻¹ * t⁻¹) := by rw [hatPsiCar_mul_pair_rearrange]       -- (∵ ℂ の積の結合律と交換律)
+      _ = (Complex.I * Complex.I) * (t⁻¹ * t⁻¹) := by rw [hatPsiCar_neg_mul_neg] -- (∵ 準備 4 (iv) を z, w → i で)
       _ = -((t * t)⁻¹) := by
-          rw [← hmm, hm]; ring                        -- (∵ u^-_μ u^-_ν の鎖の第 2 式から最後の式までの等号)
+          rw [← hmm, hm, hatPsiCar_mul_pair_rearrange]
+                                                      -- (∵ u^-_μ u^-_ν の鎖の第 2 式から最後の式までの等号)
   · calc hatPsiCarUMinus K M (M : ℤ) * hatPsiCarUPlus K M (M : ℤ)
         = (Complex.I * t⁻¹) * ((-Complex.I) * t⁻¹) := by rw [hm, hp]  -- (∵ u^∓_{M_col} の定義)
-      _ = (Complex.I * (-Complex.I)) * (t⁻¹ * t⁻¹) := by ring          -- (∵ ℂ の積の結合律と交換律)
+      _ = (Complex.I * (-Complex.I)) * (t⁻¹ * t⁻¹) := by rw [hatPsiCar_mul_pair_rearrange]          -- (∵ ℂ の積の結合律と交換律)
       _ = (-(Complex.I * Complex.I)) * (t⁻¹ * t⁻¹) := by
         rw [mul_neg_eq_neg_mul_complex]  -- (∵ 準備 4 (i) を z, w → i で)
       _ = (-(-1)) * (t⁻¹ * t⁻¹) := by rw [complex_I_mul_I]; norm_num           -- (∵ i_times_i_is_minus_one_in_cc)
       _ = 1 * (t⁻¹ * t⁻¹) := by rw [complex_double_negation]                         -- (∵ 準備 4 (iii) を z → 1_ℂ で)
-      _ = t⁻¹ * t⁻¹ := one_mul _                                     -- (∵ 1_ℂ は積の単位元)
-      _ = (t * t)⁻¹ := (mul_inv _ _).symm                            -- (∵ 準備 4 (vii) を右辺から左辺へ)
+      _ = t⁻¹ * t⁻¹ := complex_numbers_form_a_field_one_mul _                                     -- (∵ 1_ℂ は積の単位元)
+      _ = (t * t)⁻¹ := (hatPsiCar_mul_inv _ _ ht ht).symm            -- (∵ 準備 4 (vii) を右辺から左辺へ)
 
 /-- 本文の準備 5 の最後の三つの等式: `μ ∈ 𝓜̂`、`ν = μ̄`（`δ = 1_ℂ`）で
 `u^-_μ u^-_ν + h h = 0_ℂ`、`u^+_μ u^+_ν + h h = 0_ℂ`、`(u^-_μ u^+_ν + h h) ω = 1_ℂ`。 -/
@@ -410,10 +512,10 @@ theorem hatPsiCar_prep5_sums (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ
     by_cases hzero : μ = (M : ℤ)
     · subst hzero                                     -- 場合 (b): μ = M_col、ν = μ̄ = M_col
       rw [integerMomentumConjugateIndex_zero]
-      exact hatPsiCar_prep5_zero_mode P.const M
+      exact hatPsiCar_prep5_zero_mode P.const hM
     · exact hatPsiCar_prep5_nonzero P hM ⟨hμ.1, by have := hμ.2; omega⟩   -- 場合 (a): μ ∈ 𝓜̂°
   obtain ⟨hmm, hpp, hmp⟩ := hcoef
-  have hhh : hatPsiCarH M * hatPsiCarH M = (t * t)⁻¹ := hatPsiCar_h_mul_h M
+  have hhh : hatPsiCarH M * hatPsiCarH M = (t * t)⁻¹ := hatPsiCar_h_mul_h hM
   have htt : t * t = 4 * (M : ℂ) := hatPsiCar_t_mul_t M
   refine ⟨?_, ?_, ?_⟩
   · calc hatPsiCarUMinus P.const M μ * hatPsiCarUMinus P.const M (integerMomentumConjugateIndex M μ)
@@ -428,14 +530,24 @@ theorem hatPsiCar_prep5_sums (P : IsingParam) {M : ℕ} (hM : 2 ≤ M) {μ : ℤ
           + hatPsiCarH M * hatPsiCarH M) * (2 * (M : ℂ) * 1)
         = ((t * t)⁻¹ + (t * t)⁻¹) * (2 * (M : ℂ) * 1) := by rw [hmp, hhh]
                                                       -- (∵ 上の段落でまとめた等式。ω の定義と δ = 1_ℂ)
-      _ = ((1 + 1) * (t * t)⁻¹) * (2 * (M : ℂ) * 1) := by ring
+      _ = ((1 + 1) * (t * t)⁻¹) * (2 * (M : ℂ) * 1) := by
+        rw [complex_numbers_form_a_field_add_mul (1 : ℂ) 1 (t * t)⁻¹,
+          complex_numbers_form_a_field_one_mul]
                                                       -- (∵ 1_ℂ は積の単位元・ℂ の分配法則)
-      _ = (2 * (t * t)⁻¹) * (2 * (M : ℂ)) := by norm_num
+      _ = (2 * (t * t)⁻¹) * (2 * (M : ℂ)) := by
+        rw [complex_one_add_one, complex_numbers_form_a_field_mul_one]
                                                       -- (∵ 1_ℂ + 1_ℂ = 2_ℂ（definition_of_cc の和）・1_ℂ は積の単位元)
-      _ = ((2 * 2) * (M : ℂ)) * (t * t)⁻¹ := by ring  -- (∵ ℂ の積の結合律と交換律)
-      _ = (4 * (M : ℂ)) * (t * t)⁻¹ := by norm_num    -- (∵ real_inclusion_preserves_product・ℝ で 2·2 = 4)
+      _ = ((2 * 2) * (M : ℂ)) * (t * t)⁻¹ := by
+        rw [hatPsiCar_mul_pair_rearrange,
+          complex_numbers_form_a_field_mul_comm (t * t)⁻¹ (M : ℂ)]
+        exact (complex_numbers_form_a_field_mul_assoc (2 * 2) (M : ℂ) (t * t)⁻¹).symm
+                                                      -- (∵ ℂ の積の結合律と交換律)
+      _ = (4 * (M : ℂ)) * (t * t)⁻¹ := by rw [hatPsiCar_two_mul_two]
+                                                      -- (∵ real_inclusion_preserves_product・ℝ で 2·2 = 4)
       _ = (t * t) * (t * t)⁻¹ := by rw [htt]          -- (∵ 上の t t = 4_ℂ (M_col)_ℂ)
-      _ = 1 := mul_inv_cancel₀ (mul_ne_zero ht ht)    -- (∵ 逆元。complex_numbers_form_a_field)
+      _ = 1 := complex_mul_inv_cancel _
+        (multiplicative_group_of_cc_chain_mul_ne_zero t t ht ht)
+                                                      -- (∵ 逆元。complex_numbers_form_a_field)
 
 /-! ## 主張 -/
 

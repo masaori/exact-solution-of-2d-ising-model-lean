@@ -3,10 +3,21 @@
 -/
 import Ising2D.EigenvalueProblem.MinusSectorDiagonalization.ClaimRelationGamma2GeneralTheta
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimEigenATildeDiag
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimScalarMultipleIsAssociative
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
+import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 
 namespace Ising2D
 
 open Matrix
+
+private theorem vector_two_scalar_multiple_is_associative (a b : ℂ) (v : Fin 2 → ℂ) :
+    a • (b • v) = (a * b) • v := by
+  funext i
+  have h := scalar_multiple_is_associative_apply a b
+    (Matrix.of fun j (_ : Fin 1) => v j) i 0
+  simpa using h
 
 private theorem AMat_mulVec_eigen_pos_minus_general_theta (P : IsingParam) (θ : ℝ) :
     AMat P.const (θ) *ᵥ ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]
@@ -16,7 +27,13 @@ private theorem AMat_mulVec_eigen_pos_minus_general_theta (P : IsingParam) (θ :
   set b := gamma2 P.const (-θ) with hb₀
   set r : ℂ := ((absGamma2 P.const (θ) : ℝ) : ℂ)
   have hb : b = -star a := (relation_of_gamma_2_general_theta P θ).1
-  have haa : a * star a = r ^ 2 := gamma2_mul_conj_eq_absGamma2_sq P.const (θ)
+  have haa : a * star a = r * r := by
+    calc a * star a = star a * a := complex_numbers_form_a_field_mul_comm _ _
+      _ = ((‖a‖ ^ 2 : ℝ) : ℂ) := complex_conjugate_times_self a
+      _ = (((absGamma2 P.const θ : ℝ) ^ 2 : ℝ) : ℂ) := by rw [ha, Complex.norm_def]; rfl
+      _ = (((absGamma2 P.const θ : ℝ) * absGamma2 P.const θ : ℝ) : ℂ) := by
+            rw [square_of_real_number_is_product]
+      _ = r * r := by rw [real_inclusion_mul]
   rw [lambdaPlusR_ofReal]
   ext i
   fin_cases i
@@ -25,19 +42,28 @@ private theorem AMat_mulVec_eigen_pos_minus_general_theta (P : IsingParam) (θ :
         = g₁ * (-r) + a * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
           rw [AMat_eq P.const θ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
-      _ = -(g₁ * r) + a * (-star a) := by rw [hb, mul_neg]           -- `b = -ā`
-      _ = -(g₁ * r) - r ^ 2 := by rw [mul_neg, haa, ← sub_eq_add_neg]          -- `a ā = r^2`
-      _ = (g₁ + r) * (-r) := by ring                                          -- 分配律
+      _ = -(g₁ * r) + a * (-star a) := by rw [hb, mul_neg_eq_neg_mul_complex g₁ r]
+      _ = -(g₁ * r) - r * r := by rw [mul_neg_eq_neg_mul_complex a (star a), haa, ← sub_eq_add_neg]
+      _ = (g₁ + r) * (-r) := by
+        calc -(g₁ * r) - r * r
+            = -(g₁ * r) + -(r * r) := by rw [sub_eq_add_neg]
+          _ = g₁ * (-r) + -(r * r) := by rw [mul_neg_eq_neg_mul_complex g₁ r]
+          _ = g₁ * (-r) + r * (-r) := by rw [mul_neg_eq_neg_mul_complex r r]
+          _ = (g₁ + r) * (-r) := (complex_numbers_form_a_field_add_mul g₁ r (-r)).symm
       _ = ((g₁ + r) • ![-r, b]) 0 := by simp                                   -- `(v_+)_1 = -r`
   · -- 第 2 成分（`b = -ā` を使わない）
     calc (AMat P.const (θ) *ᵥ ![-r, b]) 1
         = (-b) * (-r) + g₁ * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
           rw [AMat_eq P.const θ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
-      _ = b * r + g₁ * b := by rw [neg_mul_neg]                   -- ℂ の四則 `(-b)(-r) = b r`
-      _ = r * b + g₁ * b := by rw [mul_comm b r]                  -- ℂ の乗法の可換律
-      _ = (r + g₁) * b := by rw [add_mul]                          -- 分配律で `b` を括り出す
-      _ = (g₁ + r) * b := by rw [add_comm r g₁]                    -- ℂ の加法の交換律
+      _ = b * r + g₁ * b := by
+        congr 1
+        calc (-b) * (-r) = -(b * (-r)) := neg_mul_eq_neg_mul_complex b (-r)
+          _ = -(-(b * r)) := by rw [mul_neg_eq_neg_mul_complex b r]
+          _ = b * r := complex_double_negation (b * r)
+      _ = r * b + g₁ * b := by rw [complex_numbers_form_a_field_mul_comm b r]                  -- ℂ の乗法の可換律
+      _ = (r + g₁) * b := by rw [complex_numbers_form_a_field_add_mul]                          -- 分配律で `b` を括り出す
+      _ = (g₁ + r) * b := by rw [complex_numbers_form_a_field_add_comm r g₁]                    -- ℂ の加法の交換律
       _ = ((g₁ + r) • ![-r, b]) 1 := by simp                       -- `λ_+ = g_1 + r`、`(v_+)_2 = b`
 
 
@@ -49,7 +75,13 @@ private theorem AMat_mulVec_eigen_neg_minus_general_theta (P : IsingParam) (θ :
   set b := gamma2 P.const (-θ) with hb₀
   set r : ℂ := ((absGamma2 P.const (θ) : ℝ) : ℂ)
   have hb : b = -star a := (relation_of_gamma_2_general_theta P θ).1
-  have haa : a * star a = r ^ 2 := gamma2_mul_conj_eq_absGamma2_sq P.const (θ)
+  have haa : a * star a = r * r := by
+    calc a * star a = star a * a := complex_numbers_form_a_field_mul_comm _ _
+      _ = ((‖a‖ ^ 2 : ℝ) : ℂ) := complex_conjugate_times_self a
+      _ = (((absGamma2 P.const θ : ℝ) ^ 2 : ℝ) : ℂ) := by rw [ha, Complex.norm_def]; rfl
+      _ = (((absGamma2 P.const θ : ℝ) * absGamma2 P.const θ : ℝ) : ℂ) := by
+            rw [square_of_real_number_is_product]
+      _ = r * r := by rw [real_inclusion_mul]
   rw [lambdaMinusR_ofReal]
   ext i
   fin_cases i
@@ -59,18 +91,26 @@ private theorem AMat_mulVec_eigen_neg_minus_general_theta (P : IsingParam) (θ :
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
           rw [AMat_eq P.const θ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
       _ = g₁ * r + a * (-star a) := by rw [hb]                      -- `b = -ā`
-      _ = g₁ * r - r ^ 2 := by rw [mul_neg, haa, ← sub_eq_add_neg]             -- `a ā = r^2`
-      _ = (g₁ - r) * r := by ring                                             -- 分配律
+      _ = g₁ * r - r * r := by rw [mul_neg_eq_neg_mul_complex a (star a), haa, ← sub_eq_add_neg]
+      _ = (g₁ - r) * r := by
+        calc g₁ * r - r * r
+            = g₁ * r + -(r * r) := by rw [sub_eq_add_neg]
+          _ = g₁ * r + (-r) * r := by rw [neg_mul_eq_neg_mul_complex]
+          _ = (g₁ + -r) * r := (complex_numbers_form_a_field_add_mul g₁ (-r) r).symm
+          _ = (g₁ - r) * r := by rw [sub_eq_add_neg]
       _ = ((g₁ - r) • ![r, b]) 0 := by simp                                    -- `(v_-)_1 = +r`
   · -- 第 2 成分（`b = -ā` を使わない）
     calc (AMat P.const (θ) *ᵥ ![r, b]) 1
         = (-b) * r + g₁ * b := by
           -- `def_gamma1_gamma2_of_theta` と行列とベクトルの積の定義
           rw [AMat_eq P.const θ]; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, ← hg₁, ← ha, ← hb₀]
-      _ = b * (-r) + g₁ * b := by rw [neg_mul_comm]               -- ℂ の四則 `(-b) r = b (-r)`
-      _ = (-r) * b + g₁ * b := by rw [mul_comm b (-r)]            -- ℂ の乗法の可換律
-      _ = (-r + g₁) * b := by rw [add_mul]                         -- 分配律で `b` を括り出す
-      _ = (g₁ - r) * b := by rw [add_comm, ← sub_eq_add_neg]       -- ℂ の加法の交換律（`g_1 + (-r) = g_1 - r`）
+      _ = b * (-r) + g₁ * b := by
+        congr 1
+        calc (-b) * r = -(b * r) := neg_mul_eq_neg_mul_complex b r
+          _ = b * (-r) := (mul_neg_eq_neg_mul_complex b r).symm
+      _ = (-r) * b + g₁ * b := by rw [complex_numbers_form_a_field_mul_comm b (-r)]            -- ℂ の乗法の可換律
+      _ = (-r + g₁) * b := by rw [complex_numbers_form_a_field_add_mul]                         -- 分配律で `b` を括り出す
+      _ = (g₁ - r) * b := by rw [complex_numbers_form_a_field_add_comm (-r) g₁, ← sub_eq_add_neg]       -- ℂ の加法の交換律（`g_1 + (-r) = g_1 - r`）
       _ = ((g₁ - r) • ![r, b]) 1 := by simp                        -- `λ_- = g_1 - r`、`(v_-)_2 = b`
 
 
@@ -82,8 +122,14 @@ private theorem AMat_mulVec_smul_eigen_pos_minus_general_theta (P : IsingParam) 
         Matrix.mulVec_smul _ _ _                       -- スカラー倍は積の外へ出る
     _ = c • (((lambdaPlusR P.const (θ) : ℝ) : ℂ) • ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) := by
         rw [AMat_mulVec_eigen_pos_minus_general_theta P θ]                     -- `A(θ)v = λv` の代入
-    _ = ((lambdaPlusR P.const (θ) : ℝ) : ℂ) • (c • ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) :=
-        smul_comm _ _ _                                -- 積の可換性とスカラー倍の結合
+    _ = ((lambdaPlusR P.const (θ) : ℝ) : ℂ) • (c • ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) := by
+        calc c • (((lambdaPlusR P.const (θ) : ℝ) : ℂ) • ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)])
+            = (c * ((lambdaPlusR P.const (θ) : ℝ) : ℂ)) • ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)] :=
+                vector_two_scalar_multiple_is_associative _ _ _
+          _ = (((lambdaPlusR P.const (θ) : ℝ) : ℂ) * c) • ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)] := by
+                rw [complex_numbers_form_a_field_mul_comm c]
+          _ = ((lambdaPlusR P.const (θ) : ℝ) : ℂ) • (c • ![-((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) :=
+                (vector_two_scalar_multiple_is_associative _ _ _).symm
 
 
 private theorem AMat_mulVec_smul_eigen_neg_minus_general_theta (P : IsingParam) (θ : ℝ) (c : ℂ) :
@@ -94,8 +140,14 @@ private theorem AMat_mulVec_smul_eigen_neg_minus_general_theta (P : IsingParam) 
         Matrix.mulVec_smul _ _ _                       -- スカラー倍は積の外へ出る
     _ = c • (((lambdaMinusR P.const (θ) : ℝ) : ℂ) • ![((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) := by
         rw [AMat_mulVec_eigen_neg_minus_general_theta P θ]                     -- `A(θ)v = λv` の代入
-    _ = ((lambdaMinusR P.const (θ) : ℝ) : ℂ) • (c • ![((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) :=
-        smul_comm _ _ _                                -- 積の可換性とスカラー倍の結合
+    _ = ((lambdaMinusR P.const (θ) : ℝ) : ℂ) • (c • ![((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) := by
+        calc c • (((lambdaMinusR P.const (θ) : ℝ) : ℂ) • ![((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)])
+            = (c * ((lambdaMinusR P.const (θ) : ℝ) : ℂ)) • ![((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)] :=
+                vector_two_scalar_multiple_is_associative _ _ _
+          _ = (((lambdaMinusR P.const (θ) : ℝ) : ℂ) * c) • ![((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)] := by
+                rw [complex_numbers_form_a_field_mul_comm c]
+          _ = ((lambdaMinusR P.const (θ) : ℝ) : ℂ) • (c • ![((absGamma2 P.const (θ) : ℝ) : ℂ), gamma2 P.const (-θ)]) :=
+                (vector_two_scalar_multiple_is_associative _ _ _).symm
 
 
 /-- 本文の固有ベクトルの非零性と固有値等式。 -/

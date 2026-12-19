@@ -35,6 +35,23 @@ for sgn, tag in [(1, "+"), (-1, "-")]:
     lam = ic(g1 + sgn * r)                           # λ_± = g_1 ± r
     v = (ic(-sgn * r), b)                            # v_± = (∓r, b)
     Av = matvec(Amat, v)
+    if sgn == 1:
+        first_product = [
+            (cc_mul(ic(g1 + r), ic(-r)), []),
+            (cc_add(cc_mul(ic(g1), ic(-r)), cc_mul(ic(r), ic(-r))), []),
+            (cc_add(cc_neg(cc_mul(ic(g1), ic(r)), R), cc_mul(ic(r), ic(-r))), []),
+            (cc_add(cc_neg(cc_mul(ic(g1), ic(r)), R), cc_neg(cc_mul(ic(r), ic(r)), R)), []),
+            (ic(-g1 * r - r * r), []),
+        ]
+    else:
+        first_product = [
+            (cc_mul(ic(g1 - r), ic(r)), []),
+            (cc_mul(cc_add(ic(g1), ic(-r)), ic(r)), []),
+            (cc_add(cc_mul(ic(g1), ic(r)), cc_mul(ic(-r), ic(r))), []),
+            (cc_add(cc_mul(ic(g1), ic(r)), cc_neg(cc_mul(ic(r), ic(r)), R)), []),
+            (ic(g1 * r - r * r), []),
+        ]
+    chain(f"[{tag}] 第 1 成分の符号の積", first_product)
     first = [
         (cc_add(cc_mul(ic(g1), ic(-sgn * r)), cc_mul(a, b)), []),
         (cc_add(ic(-sgn * g1 * r), cc_mul(a, cc_neg(cc_conj(a), R))), ['b']),
@@ -44,6 +61,20 @@ for sgn, tag in [(1, "+"), (-1, "-")]:
     ]
     rep.check(first[0][0] == Av[0], f"[{tag}] 第 1 成分の鎖 第 1 行は (A(θ)v_{tag})_1 を行列とベクトルの積の定義で計算したもの")
     chain(f"[{tag}] 第 1 成分の鎖", first)
+    if sgn == 1:
+        sign_product = [
+            (cc_mul(cc_neg(b, R), ic(-r)), []),
+            (cc_neg(cc_mul(b, ic(-r)), R), []),
+            (cc_neg(cc_neg(cc_mul(b, ic(r)), R), R), []),
+            (cc_mul(b, ic(r)), []),
+        ]
+    else:
+        sign_product = [
+            (cc_mul(cc_neg(b, R), ic(r)), []),
+            (cc_neg(cc_mul(b, ic(r)), R), []),
+            (cc_mul(b, ic(-r)), []),
+        ]
+    chain(f"[{tag}] 第 2 成分の符号の積", sign_product)
     second = [
         (cc_add(cc_mul(cc_neg(b, R), ic(-sgn * r)), cc_mul(ic(g1), b)), []),
         (cc_add(cc_mul(b, ic(sgn * r)), cc_mul(ic(g1), b)), []),
@@ -74,9 +105,14 @@ def mv(Am, v):
 scal = lambda c, v: (cc_mul(c, v[0]), cc_mul(c, v[1]))
 Av_ = mv(Am, vv)
 Jev = S.ideal([Av_[i][j] - cc_mul(lm, vv[i])[j] for i in range(2) for j in range(2)])
-r1, r2, r3, r4 = mv(Am, scal(cc0, vv)), scal(cc0, Av_), scal(cc0, scal(lm, vv)), scal(lm, scal(cc0, vv))
+r1, r2, r3 = mv(Am, scal(cc0, vv)), scal(cc0, Av_), scal(cc0, scal(lm, vv))
+r4 = scal(cc_mul(cc0, lm), vv)
+r5 = scal(cc_mul(lm, cc0), vv)
+r6 = scal(lm, scal(cc0, vv))
 rep.check(r1 == r2, "c 倍の鎖 第 1 行 = 第 2 行: A(cv) = c(Av)（スカラー倍は積の外へ出る）")
 rep.check(all((r2[i][j] - r3[i][j]) in Jev for i in range(2) for j in range(2)), "c 倍の鎖 第 2 行 = 第 3 行（法: Av = λv）")
 rep.check(not all((r2[i][j] - r3[i][j]) in S.ideal(0) for i in range(2) for j in range(2)), "  対照: 同じ行は Av = λv なしでは一致しない")
-rep.check(r3 == r4, "c 倍の鎖 第 3 行 = 第 4 行: c(λv) = λ(cv)（積の可換律と結合律）")
+rep.check(r3 == r4, "c 倍の鎖 第 3 行 = 第 4 行: c(λv) = (cλ)v（スカラー倍の結合）")
+rep.check(r4 == r5, "c 倍の鎖 第 4 行 = 第 5 行: (cλ)v = (λc)v（複素数の積の可換律）")
+rep.check(r5 == r6, "c 倍の鎖 第 5 行 = 第 6 行: (λc)v = λ(cv)（スカラー倍の結合）")
 rep.finish()

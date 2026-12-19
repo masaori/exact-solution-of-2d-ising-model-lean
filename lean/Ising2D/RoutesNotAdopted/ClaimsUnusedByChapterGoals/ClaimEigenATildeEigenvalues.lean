@@ -13,6 +13,15 @@ open Matrix
 
 variable (K : IsingConst) (θ : ℝ)
 
+/-- 参照用: `complex_conjugate_times_self` に積の可換律を当てた `a ā = |a|^2`（`a := γ_2(θ)`）。 -/
+theorem gamma2_mul_conj_eq_absGamma2_sq :
+    gamma2 K θ * star (gamma2 K θ) = ((absGamma2 K θ : ℝ) : ℂ) ^ 2 := by
+  calc
+    gamma2 K θ * star (gamma2 K θ)
+        = star (gamma2 K θ) * gamma2 K θ := complex_numbers_form_a_field_mul_comm _ _
+    _ = ((‖gamma2 K θ‖ ^ 2 : ℝ) : ℂ) := complex_conjugate_times_self _
+    _ = ((absGamma2 K θ : ℝ) : ℂ) ^ 2 := by rw [Complex.norm_def, Complex.ofReal_pow]; rfl
+
 /-- **人手証明 Step 1 の準備**: 因数分解の恒等式（`λ, x, y ∈ ℂ`）
 `(λ - (x+y))(λ - (x-y)) = λ^2 - 2_ℂxλ + (x^2 - y^2)`。人手の 30 行の鎖と 1 段ずつ対応する。
 `charPoly_factor_thetaTilde` の最後の段で `x → (g_1)_ℂ`、`y → r_ℂ` として引く。 -/

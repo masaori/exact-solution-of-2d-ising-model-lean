@@ -6529,8 +6529,37 @@ c_2s_2^*
         ref("def_v_pm_general_theta"),
         " and substituting ",
         math(String.raw`v_\pm := (\mp r,\ b)^{\mathsf{T}}`),
-        ", the first component is",
+        ".",
       ]),
+      paragraph(["For the upper sign, the product used at the end of the first-component calculation is"]),
+      displayMath(
+        String.raw`\begin{aligned}
+(g_1+r)(-r)
+&=g_1(-r)+r(-r)
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{: distributivity}) \\
+&=-(g_1r)+r(-r)
+   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z\to g_1,\ w\to r)) \\
+&=-(g_1r)+-(rr)
+   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z\to r,\ w\to r)) \\
+&=-(g_1r)-rr
+   \quad (\because \blkref{def_complex_difference})
+\end{aligned}`,
+      ),
+      paragraph(["For the lower sign,"]),
+      displayMath(
+        String.raw`\begin{aligned}
+(g_1-r)r
+&=(g_1+(-r))r
+   \quad (\because \blkref{def_complex_difference}) \\
+&=g_1r+(-r)r
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{: distributivity}) \\
+&=g_1r+-(rr)
+   \quad (\because \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z\to r,\ w\to r)) \\
+&=g_1r-rr
+   \quad (\because \blkref{def_complex_difference})
+\end{aligned}`,
+      ),
+      paragraph(["Using these two equalities, the first component is"]),
       displayMath(
         String.raw`\begin{aligned}
 \left(A(\theta)v_\pm\right)_1
@@ -6555,25 +6584,47 @@ c_2s_2^*
 &= \mp g_1 r - r\,r
    \quad (\because \blkref{def_complex_difference}\text{, from right to left}) \\
 &= \left(g_1 \pm r\right)\left(\mp r\right)
-   \quad (\because \text{distributivity}\ (\left(g_1 \pm r\right)\left(\mp r\right) = \mp g_1 r - r\,r)) \\
+   \quad (\because \text{the equality for the upper and lower signs above, from right to left}) \\
 &= \lambda_{\pm}(\theta)\,\left(v_\pm\right)_1
    \quad (\because \blkref{def_lambda_pm_general_theta}\ (\lambda_{\pm}(\theta) = g_1 \pm r),\ \left(v_\pm\right)_1 = \mp r)
 \end{aligned}`,
       ),
-      paragraph(["The second component is"]),
+      paragraph(["For the upper sign, the product appearing in the second component is"]),
+      displayMath(
+        String.raw`\begin{aligned}
+(-b)(-r)
+&= -(b(-r))
+   \quad (\because \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to b,\ w \to -r)) \\
+&= -(-(br))
+   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to b,\ w \to r)) \\
+&= br
+   \quad (\because \blkref{double_negation_in_cc}\ (z \to br))
+\end{aligned}`,
+      ),
+      paragraph(["For the lower sign,"]),
+      displayMath(
+        String.raw`\begin{aligned}
+(-b)r
+&= -(br)
+   \quad (\because \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to b,\ w \to r)) \\
+&= b(-r)
+   \quad (\because \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to b,\ w \to r)\text{, from right to left})
+\end{aligned}`,
+      ),
+      paragraph(["Thus the second component is"]),
       displayMath(
         String.raw`\begin{aligned}
 \left(A(\theta)v_\pm\right)_2
 &= (-b)(\mp r) + g_1 b
    \quad (\because \blkref{def_gamma1_gamma2_of_theta}\text{ and the definition of the product of a matrix and a vector}) \\
 &= b(\pm r) + g_1 b
-   \quad (\because \mathbb{C}\text{: the arithmetic operations}\ ((-b)(\mp r) = b(\pm r))) \\
+   \quad (\because \text{the product equalities for the upper and lower signs above}) \\
 &= (\pm r)\,b + g_1 b
-   \quad (\because \mathbb{C}\text{: commutativity of multiplication}) \\
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}) \\
 &= \left(\pm r + g_1\right)b
-   \quad (\because \text{distributivity, factoring out } b \text{}) \\
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{: distributivity, from right to left}) \\
 &= \left(g_1 \pm r\right)b
-   \quad (\because \mathbb{C}\text{: commutativity of addition (for the lower sign we write } g_1 + (-r) = g_1 - r \text{)}) \\
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{: commutativity of addition (for the lower sign we write } g_1 + (-r) = g_1 - r \text{)}) \\
 &= \lambda_{\pm}(\theta)\,\left(v_\pm\right)_2
    \quad (\because \blkref{def_lambda_pm_general_theta}\ (\lambda_{\pm}(\theta) = g_1 \pm r),\ \left(v_\pm\right)_2 = b)
 \end{aligned}`,
@@ -6598,8 +6649,12 @@ A(\theta)(cv)
    \quad (\because \text{distributivity in each entry of the product of a matrix and a vector (a scalar multiple moves outside the product)}) \\
 &= c(\lambda v)
    \quad (\because \text{substituting } A(\theta)v = \lambda v \text{ shown above}) \\
+&= (c\lambda)v
+   \quad (\because \blkref{scalar_multiple_is_associative}\text{ for a }2\times1\text{ column matrix}) \\
+&= (\lambda c)v
+   \quad (\because \blkref{complex_numbers_form_a_field}\text{: commutativity of multiplication}) \\
 &= \lambda(cv)
-   \quad (\because \text{commutativity of the product of complex numbers, and associativity of scalar multiplication of vectors})
+   \quad (\because \blkref{scalar_multiple_is_associative}\text{ for a }2\times1\text{ column matrix})
 \end{aligned}`,
       ),
       paragraph([
@@ -11684,7 +11739,7 @@ u^{+}_\mu u^{+}_\nu + h\,h
 &= \bigl((1_{\mathbb C} + 1_{\mathbb C})(t\,t)^{-1}\bigr)\,\omega
 &&\bigl(\because\ \mathbb{C}\text{: distributivity; }\blkref{complex_numbers_form_a_field}\bigr)\\
 &= \bigl(2_{\mathbb C}(t\,t)^{-1}\bigr)\,\omega
-&&\bigl(\because\ 1_{\mathbb C} + 1_{\mathbb C} = (1_{\mathbb R} + 1_{\mathbb R}, 0_{\mathbb R}) = 2_{\mathbb C}\ (\blkref{definition_of_cc}\text{: sum})\bigr)\\
+&&\bigl(\because\ 1_{\mathbb C} + 1_{\mathbb C} = (1_{\mathbb R} + 1_{\mathbb R}, 0_{\mathbb R}) = 2_{\mathbb C}\ (\blkref{one_plus_one_is_two_in_cc})\bigr)\\
 &= \bigl(2_{\mathbb C}(t\,t)^{-1}\bigr)\Bigl(\bigl(2_{\mathbb C}(M_{\mathrm{col}})_{\mathbb C}\bigr)1_{\mathbb C}\Bigr)
 &&(\because\ \omega\text{: definition, and }\delta = 1_{\mathbb C})\\
 &= \bigl(2_{\mathbb C}(t\,t)^{-1}\bigr)\bigl(2_{\mathbb C}(M_{\mathrm{col}})_{\mathbb C}\bigr)
@@ -16626,7 +16681,7 @@ E_K \hat{Q}_\epsilon
    \quad \left(\because\ \text{the coefficient } \hat{g}(\epsilon) \in \mathbb{R} \text{ in the chain is multiplied as the element given by }\blkref{inclusion_rr_to_cc}\text{, namely } \hat{g}(\epsilon)_{\mathbb{C}} \text{}\right) \\
 &= \lim_{K\to\infty}\left(\left(\sum_{k=0}^{K}\frac{\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)^k}{k!}\right)
    \hat{Q}_\epsilon\right)
-   \quad \left(\because\ \tfrac{1}{k!}\,z = z \cdot \tfrac{1}{k!} =: \tfrac{z}{k!}\ (z \in \mathbb{C}\text{; commutativity of multiplication and the notation for the terms of the partial sums in }\blkref{scalar_exp_is_limit_of_partial_sums}\text{})\ \text{applied to each term}\right) \\
+   \quad \left(\because\ \tfrac{1}{k!}\,z = z \cdot \tfrac{1}{k!} =: \tfrac{z}{k!}\ (z \in \mathbb{C}\text{. }k!\neq0\text{ follows by induction from the two equations of }\blkref{def_factorial}\text{. }\tfrac{1}{k!}=1\cdot(k!)^{-1}=(k!)^{-1}\text{ follows from }\blkref{def_complex_quotient}\text{ and the multiplicative unit of }\blkref{complex_numbers_form_a_field}\text{. Commutativity of multiplication is in }\blkref{complex_numbers_form_a_field}\text{, and the partial-sum term is in }\blkref{scalar_exp_is_limit_of_partial_sums})\ \text{applied to each term}\right) \\
 &= \exp\!\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)\hat{Q}_\epsilon
    \quad \left(\because\ \blkref{scalar_exp_is_limit_of_partial_sums}\ (\text{the set of coefficients } K \to \mathbb{C},\ x \to \hat{g}(\epsilon)_{\mathbb{C}})\ \text{gives the limit } c_N \to c \text{, which is taken as the assumption of}\ \blkref{scalar_sequence_times_matrix_converges}\ (n \to 2^{M_{\mathrm{col}}},\ c_N \to \textstyle\sum_{k=0}^{N}\frac{(\hat{g}(\epsilon)_{\mathbb{C}})^k}{k!},\ c \to \exp(\hat{g}(\epsilon)_{\mathbb{C}}),\ A \to \hat{Q}_\epsilon)\ \text{and }\blkref{matrix_norm_triangle_inequality}\ (4)\right) \\
 &= \left(\exp(\hat{g}(\epsilon))\right)_{\mathbb{C}}\hat{Q}_\epsilon
@@ -16717,7 +16772,7 @@ E_K \hat{Q}_\epsilon
    \hat{Q}_\epsilon\right)
    \quad \left(\because\ \text{the coefficient } \hat{g}(\epsilon) \in \mathbb{R} \text{ in the chain is multiplied as the element given by }\blkref{inclusion_rr_to_cc}\text{, namely } \hat{g}(\epsilon)_{\mathbb{C}} \text{}\right) \\
 &= \lim_{K\to\infty}\left(\left(\sum_{k=0}^{K}\frac{\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)^k}{k!}\right)\hat{Q}_\epsilon\right)
-   \quad \left(\because\ \tfrac{1}{k!}\,z = z \cdot \tfrac{1}{k!} =: \tfrac{z}{k!}\ (z \in \mathbb{C}\text{; commutativity of multiplication and the notation for the terms of the partial sums in }\blkref{scalar_exp_is_limit_of_partial_sums}\text{})\ \text{applied to each term}\right) \\
+   \quad \left(\because\ \tfrac{1}{k!}\,z = z \cdot \tfrac{1}{k!} =: \tfrac{z}{k!}\ (z \in \mathbb{C}\text{. }k!\neq0\text{ follows by induction from the two equations of }\blkref{def_factorial}\text{. }\tfrac{1}{k!}=1\cdot(k!)^{-1}=(k!)^{-1}\text{ follows from }\blkref{def_complex_quotient}\text{ and the multiplicative unit of }\blkref{complex_numbers_form_a_field}\text{. Commutativity of multiplication is in }\blkref{complex_numbers_form_a_field}\text{, and the partial-sum term is in }\blkref{scalar_exp_is_limit_of_partial_sums})\ \text{applied to each term}\right) \\
 &= \exp\!\left(\hat{g}(\epsilon)_{\mathbb{C}}\right)\hat{Q}_\epsilon
    \quad \left(\because\ \blkref{scalar_exp_is_limit_of_partial_sums}\ (\text{the set of coefficients } K \to \mathbb{C},\ x \to \hat{g}(\epsilon)_{\mathbb{C}})\ \text{gives the limit } c_N \to c \text{, which is taken as the assumption of}\ \blkref{scalar_sequence_times_matrix_converges}\ (n \to 2^{M_{\mathrm{col}}},\ c_N \to \textstyle\sum_{k=0}^{N}\frac{(\hat{g}(\epsilon)_{\mathbb{C}})^k}{k!},\ c \to \exp(\hat{g}(\epsilon)_{\mathbb{C}}),\ A \to \hat{Q}_\epsilon)\ \text{and }\blkref{matrix_norm_triangle_inequality}\ (4)\right) \\
 &= \left(\exp(\hat{g}(\epsilon))\right)_{\mathbb{C}}\hat{Q}_\epsilon

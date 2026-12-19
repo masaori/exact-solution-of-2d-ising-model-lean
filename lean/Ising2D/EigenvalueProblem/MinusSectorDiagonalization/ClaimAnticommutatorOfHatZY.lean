@@ -168,7 +168,8 @@ theorem integer_anticomm_exponent_real_chain (k μ ν : ℤ) :
 private theorem hatZY_anticomm_exponent_complex_chain {a b y : ℝ} (h : a + b = -y) :
     (-Complex.I) * (a : ℂ) + (-Complex.I) * (b : ℂ) = Complex.I * (y : ℂ) :=
   calc (-Complex.I) * (a : ℂ) + (-Complex.I) * (b : ℂ)
-      = (-Complex.I) * ((a : ℂ) + (b : ℂ)) := (mul_add _ _ _).symm
+      = (-Complex.I) * ((a : ℂ) + (b : ℂ)) :=
+        (complex_numbers_form_a_field_mul_add _ _ _).symm
     _ = (-Complex.I) * ((a + b : ℝ) : ℂ) := by
         have hsum := real_inclusion_of_finite_sum 2 (fun j : Fin 2 => if j = 0 then a else b)
         simpa only [Fin.sum_univ_two, show (1 : Fin 2) ≠ 0 by decide,
