@@ -139,18 +139,19 @@ theorem eq_on_checkZY_of_eq_on_checkPsi (P : IsingParam) (hM : M ≠ 0) (μ : �
 
 `T_{(V^{(+)})}` の側は `commutation_V_plus_check_psi` の二つの作用を仮定として受け取る。
 `T_{(V̌')}` の側は `action_of_T_check_Vprime_on_check_psi` の作用を受け取る。 -/
-theorem TVPlus_eq_TCheckVprime_on_checkZY_generic (P : IsingParam) (g : ℤ → ℂ) (hM : M ≠ 0)
+theorem TVPlus_eq_TCheckVprime_on_checkZY_generic (P : IsingParam) (g : ℤ → ℂ)
+    (r : ℤ → ℝ) (hM : M ≠ 0)
     {TPlus : TensorPow M → TensorPow M} (hTPluslin : PreservesLinComb TPlus)
     (hcomm : ∀ j : Fin M,
       TPlus (checkPsiDag P.const M (finIndexToZZ M j)) =
-        Complex.exp (g (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j)
+        ((Real.exp (r (finIndexToZZ M j)) : ℝ) : ℂ) • checkPsiDag P.const M (finIndexToZZ M j)
       ∧ TPlus (checkPsi P.const M (finIndexToZZ M j)) =
-        Complex.exp (-g (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j))
+        ((Real.exp (-r (finIndexToZZ M j)) : ℝ) : ℂ) • checkPsi P.const M (finIndexToZZ M j))
     (hcheck : ∀ j : Fin M,
       TConj (checkVprimeUnits P.const M g) (checkPsiDag P.const M (finIndexToZZ M j)) =
-        Complex.exp (g (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j)
+        ((Real.exp (r (finIndexToZZ M j)) : ℝ) : ℂ) • checkPsiDag P.const M (finIndexToZZ M j)
       ∧ TConj (checkVprimeUnits P.const M g) (checkPsi P.const M (finIndexToZZ M j)) =
-        Complex.exp (-g (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j))
+        ((Real.exp (-r (finIndexToZZ M j)) : ℝ) : ℂ) • checkPsi P.const M (finIndexToZZ M j))
     (j : Fin M) :
     TPlus (checkZ M (finIndexToZZ M j))
         = TConj (checkVprimeUnits P.const M g) (checkZ M (finIndexToZZ M j))
@@ -162,12 +163,12 @@ theorem TVPlus_eq_TCheckVprime_on_checkZY_generic (P : IsingParam) (g : ℤ → 
     (T₂ := (TConj (checkVprimeUnits P.const M g))) P hM (finIndexToZZ M j)
     hTPluslin (TConj_preservesLinComb _) ?_ ?_
   · calc TPlus (checkPsiDag P.const M (finIndexToZZ M j))
-        = Complex.exp (g (finIndexToZZ M j)) • checkPsiDag P.const M (finIndexToZZ M j) :=
+        = ((Real.exp (r (finIndexToZZ M j)) : ℝ) : ℂ) • checkPsiDag P.const M (finIndexToZZ M j) :=
           hcomm.1                                                       -- `V^{(+)}` と `ψ̌` の交換関係
       _ = TConj (checkVprimeUnits P.const M g) (checkPsiDag P.const M (finIndexToZZ M j)) :=
           hcheck.1.symm                                                 -- `T_{(V̌')}` の `ψ̌` への作用
   · calc TPlus (checkPsi P.const M (finIndexToZZ M j))
-        = Complex.exp (-g (finIndexToZZ M j)) • checkPsi P.const M (finIndexToZZ M j) :=
+        = ((Real.exp (-r (finIndexToZZ M j)) : ℝ) : ℂ) • checkPsi P.const M (finIndexToZZ M j) :=
           hcomm.2                                                       -- `V^{(+)}` と `ψ̌` の交換関係
       _ = TConj (checkVprimeUnits P.const M g) (checkPsi P.const M (finIndexToZZ M j)) :=
           hcheck.2.symm                                                 -- `T_{(V̌')}` の `ψ̌` への作用
@@ -196,14 +197,11 @@ theorem TVPlus_eq_TCheckVprime_on_checkZY (P : IsingParam) (hM : M ≠ 0) (j : F
             rw [hunit_eq]
             exact TVPlus_eq_TConj P.K2_pos (P.K1 : ℂ)
       _ = TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) := by rw [hunit_eq]
-  have h := TVPlus_eq_TCheckVprime_on_checkZY_generic P (gammaTildeC P M) hM
+  have h := TVPlus_eq_TCheckVprime_on_checkZY_generic P (gammaTildeC P M)
+    (gammaTilde P M) hM
     (TConj_preservesLinComb _)
     (fun k => TVPlus_checkPsiDag_checkPsi P hM (finIndexToZZ M k))
-    (fun k => by
-      obtain ⟨hd, hp⟩ := TCheckVprime_checkPsi_pair P hM k
-      constructor
-      · simpa [gammaTildeC, Complex.ofReal_exp] using hd
-      · simpa [gammaTildeC, Complex.ofReal_exp, Complex.ofReal_neg] using hp) j
+    (fun k => TCheckVprime_checkPsi_pair P hM k) j
   constructor
   · calc
       TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos)
