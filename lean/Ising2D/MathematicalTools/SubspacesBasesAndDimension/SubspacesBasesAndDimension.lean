@@ -1,8 +1,7 @@
 /-
 # 部分空間・線型結合・張る・線型独立・基底・次元・直和（具体版）
 
-対応する人手証明: `structured-latex/content/002_linear_space_general.ts` の、`def_subspace` から
-`matrix_of_basis_columns_has_inverse` までのブロック。
+対応する人手証明: `structured-latex/content/002_linear_space_general.ts` の、`def_subspace` から `def_dimension` までの基底・次元のブロック。
 
 記号の読み替え:
 - 人手の `Mat(m,n,ℂ)` は Lean の `Matrix ι κ ℂ`（`ι, κ` は有限型）。本文の行列の添字は `Fin m` か
@@ -13,7 +12,7 @@
   `ℂ^m` を扱う（`def_subspace` の `n = 1`）ので、同じ型の上の同じ定義で済む列行列を採った。
 - 人手の族 `(u_1,…,u_p)` は `u : Fin p → Matrix ι κ ℂ`（添字は `0, …, p-1`）、線型結合は `Fin p` の上の和。
   人手の `p = 0` の場合分け（`def_linear_combination`）は、Lean では空の和が `0` であることに含まれる。
-- 人手の `δ^{q}_{j_0}`（`def_index_skipping_map`）は `j₀.succAbove`、人手の `u_{p+1} := x` は `Fin.snoc u x`、
+- 人手の `δ^{q}_{j_0}`（`def_index_skipping_map`）は `skipIndex j₀`、人手の `u_{p+1} := x` は `Fin.snoc u x`、
   人手の二つの族をつないだ `v_t` は `Fin.append u w`。
 
 必要十分版は `Ising2D/NecSuf/SubspacesBasesAndDimension.lean`、特殊化による導出は同じフォルダの
@@ -28,23 +27,32 @@ import Mathlib.Data.Nat.Find
 import Mathlib.Data.Complex.Basic
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.DefinitionSumOverBinaryWords
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroPlusIsOriginal
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumWithSingleNonzeroTerm
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimFiniteSumOfComplexZeros
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultDistributesOverSum
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesEntrywise
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimIndexSkippingMapProperties
+import Ising2D.MathematicalTools.SubspacesBasesAndDimension.ConcreteFiniteMatrixArithmetic
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexOneIsMultiplicativeIdentity
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexMultiplicationIsAssociative
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexZeroTimesIsZero
 
 namespace Ising2D
 
 open Finset
 
-private theorem field_mul_neg (a b : ℂ) : a * -b = -(a * b) := by
-  apply eq_neg_of_add_eq_zero_left
-  calc
-    a * -b + a * b = a * (-b + b) := (complex_numbers_form_a_field_mul_add a (-b) b).symm
-    _ = a * 0 := by rw [complex_numbers_form_a_field_add_comm (-b) b,
-      complex_numbers_form_a_field_add_neg b]
-    _ = 0 := complex_times_zero_is_zero a
-
 private theorem field_zero_mul (a : ℂ) : (0 : ℂ) * a = 0 := by
-  rw [complex_numbers_form_a_field_mul_comm 0 a, complex_times_zero_is_zero a]
+  exact complex_zero_times_is_zero a
+
+private theorem finite_sum_of_complex_zeros_any (n : ℕ) :
+    ∑ _j : Fin n, (0 : ℂ) = 0 := by
+  cases n with
+  | zero => rfl
+  | succ n => exact finite_sum_of_complex_zeros n
 
 section Definitions
 
@@ -56,18 +64,18 @@ structure IsSubspaceMat (U : Set (Matrix ι κ ℂ)) : Prop where
   add_mem : ∀ {A B : Matrix ι κ ℂ}, A ∈ U → B ∈ U → A + B ∈ U
   smul_mem : ∀ (a : ℂ) {A : Matrix ι κ ℂ}, A ∈ U → a • A ∈ U
 
-/-- 本文にブロックの無い補助（線型結合の定義）: `Σ_{t=1}^{p} c_t u_t`（`p = 0` では `O`）。 -/
+/-- `def_linear_combination`: `Σ_{t=1}^{p} c_t u_t`（`p = 0` では `O`）。 -/
 def matLinComb {p : ℕ} (c : Fin p → ℂ) (u : Fin p → Matrix ι κ ℂ) : Matrix ι κ ℂ := ∑ t, c t • u t
 
-/-- `A` は族 `(u_1,…,u_p)` の線型結合である（`def_linear_combination` の最後の文）。 -/
+/-- `def_is_linear_combination`: `A` が族 `(u_1,…,u_p)` の線型結合であること。 -/
 def MatIsLinComb (A : Matrix ι κ ℂ) {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
   ∃ c : Fin p → ℂ, A = matLinComb c u
 
-/-- 本文にブロックの無い補助（部分空間を張る族の定義）。 -/
+/-- `def_spanning_family`: 部分空間を張る族の定義。 -/
 def MatSpans (U : Set (Matrix ι κ ℂ)) {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
   (∀ t, u t ∈ U) ∧ ∀ A ∈ U, MatIsLinComb A u
 
-/-- 本文にブロックの無い補助（数ベクトルの族の線型独立性の定義）。 -/
+/-- `def_linearly_independent`: 複素行列の族の線型独立性の定義。 -/
 def MatLinIndep {p : ℕ} (u : Fin p → Matrix ι κ ℂ) : Prop :=
   ∀ c : Fin p → ℂ, matLinComb c u = 0 → ∀ t, c t = 0
 
@@ -81,7 +89,7 @@ def IsDirectSumOfTwoMat (Vs U W : Set (Matrix ι κ ℂ)) : Prop :=
 
 end Definitions
 
-/-- 本文にブロックの無い補助（複素数の有限和に複素数を右から掛ける分配）: `Σ_{j=1}^{m} (y_j w) = (Σ y_j) w`（人手の `m ≥ 1` は Lean の `m + 1`）。 -/
+/-- `finite_sum_of_complex_numbers_times_complex_number`（複素数の有限和に複素数を右から掛ける分配）: `Σ_{j=1}^{m} (y_j w) = (Σ y_j) w`（人手の `m ≥ 1` は Lean の `m + 1`）。 -/
 theorem finite_sum_of_complex_numbers_times_complex_number :
     ∀ (m : ℕ) (y : Fin (m + 1) → ℂ) (w : ℂ), ∑ j, y j * w = (∑ j, y j) * w
   | 0, y, w => by
@@ -89,7 +97,7 @@ theorem finite_sum_of_complex_numbers_times_complex_number :
   | m + 1, y, w => by
     rw [Fin.sum_univ_castSucc, Fin.sum_univ_castSucc (f := y), -- `def_finite_sum_of_complex_numbers`
       finite_sum_of_complex_numbers_times_complex_number m (fun j => y j.castSucc) w,  -- 帰納法の仮定
-      add_mul]                                                -- `complex_numbers_form_a_field` の分配律を右辺から左辺へ
+      complex_numbers_form_a_field_add_mul]                   -- `complex_numbers_form_a_field` の分配律を右辺から左辺へ
 
 /-- 長さ `0` の和も含めた `finite_sum_of_complex_numbers_times_complex_number`（消去の段の `p - 1` 個の和で使う）。 -/
 theorem finite_sum_of_complex_numbers_times_complex_number' {m : ℕ} (y : Fin m → ℂ) (w : ℂ) :
@@ -102,10 +110,17 @@ section MatrixSpace
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- 本文にブロックの無い補助（線型結合から最後の項を分けること）。 -/
+/-- `linear_combination_splits_off_last_term`: 線型結合から最後の項を分ける。 -/
 theorem linear_combination_splits_off_last_term {p : ℕ} (c : Fin (p + 1) → ℂ) (u : Fin (p + 1) → Matrix ι κ ℂ) :
     matLinComb c u = matLinComb (fun t => c t.castSucc) (fun t => u t.castSucc) + c (Fin.last p) • u (Fin.last p) :=
-  Fin.sum_univ_castSucc _                                    -- `def_linear_combination`・`def_finite_sum_of_matrices`（`p = 0` では `zero_matrix_plus_matrix`）
+  by
+    cases p with
+    | zero =>
+        change (∑ t : Fin 1, c t • u t) = (0 : Matrix ι κ ℂ) + c (Fin.last 0) • u (Fin.last 0)
+        rw [Fin.sum_univ_one]
+        exact (zero_add_finite_matrix (c (Fin.last 0) • u (Fin.last 0))).symm -- `zero_matrix_plus_matrix`
+    | succ p =>
+        exact Fin.sum_univ_castSucc _                         -- `def_finite_sum_of_matrices`
 
 /-- 本文にブロックの無い補助（行列の和の結合律）（成分ごとの `ℂ` の和の結合律）。 -/
 theorem matrix_sum_is_associative (A B C : Matrix ι κ ℂ) : (A + B) + C = A + (B + C) := by
@@ -120,7 +135,7 @@ theorem linear_combination_splits_into_two_blocks {r : ℕ} :
         = matLinComb (fun t => c (Fin.castAdd s t)) (fun t => v (Fin.castAdd s t))
           + matLinComb (fun t => c (Fin.natAdd r t)) (fun t => v (Fin.natAdd r t))
   | 0, c, v => by
-    simp only [matLinComb, Finset.univ_eq_empty, Finset.sum_empty, add_zero]  -- `matrix_plus_zero_matrix`・`def_linear_combination` の `p = 0`
+    simp only [matLinComb, Finset.univ_eq_empty, Finset.sum_empty, add_zero_finite_matrix] -- `matrix_plus_zero_matrix`・`def_linear_combination` の `p = 0`
     rfl
   | s + 1, c, v => by
     have h1 := linear_combination_splits_off_last_term (p := r + s) c v  -- `linear_combination_splits_off_last_term`（`p → r+s`）
@@ -141,24 +156,27 @@ theorem linear_combination_of_subspace_elements_stays_in_subspace {U : Set (Matr
       (linear_combination_of_subspace_elements_stays_in_subspace hU _ _ fun t => hu _)  -- 帰納法の仮定
       (hU.smul_mem _ (hu _))                                  -- `def_subspace` (iii)
 
-/-- 本文にブロックの無い補助（線型独立な族が零を含まないこと）（`c_t := δ_{ts}`）。 -/
+/-- `linearly_independent_family_has_no_zero_element`（`c_t := δ_{ts}`）。 -/
 theorem linearly_independent_family_has_no_zero_element {p : ℕ} {u : Fin p → Matrix ι κ ℂ}
     (hu : MatLinIndep u) (s : Fin p) : u s ≠ 0 := by
   intro hs
   have hsum : matLinComb (fun t => if t = s then (1 : ℂ) else 0) u = 0 := by
     unfold matLinComb
-    refine Finset.sum_eq_zero fun t _ => ?_                   -- `finite_sum_of_zero_matrices`
-    show (if t = s then (1 : ℂ) else 0) • u t = 0
-    by_cases hts : t = s
-    · rw [if_pos hts, hts, hs, smul_zero]                    -- `u_s = O`・`scalar_multiple_of_zero_matrix`
-    · rw [if_neg hts, zero_smul]                             -- `def_kronecker_delta`・`zero_scalar_multiple_is_zero_matrix`
+    calc
+      (∑ t, (if t = s then (1 : ℂ) else 0) • u t) =
+          (∑ _t : Fin p, (0 : Matrix ι κ ℂ)) := by
+        refine Finset.sum_congr rfl fun t _ => ?_
+        by_cases hts : t = s
+        · rw [if_pos hts, hts, hs, smul_zero_finite_matrix] -- `scalar_multiple_of_zero_matrix`
+        · rw [if_neg hts, zero_smul_finite_matrix]          -- `zero_scalar_multiple_is_zero_matrix`
+      _ = 0 := sum_zero_finite_matrix                         -- `finite_sum_of_zero_matrices`
   have := hu _ hsum s                                        -- 線型独立性
   rw [if_pos rfl] at this
   exact one_ne_zero this                                     -- `1_ℂ = (1,0) ≠ (0,0) = 0_ℂ`
 
 end MatrixSpace
 
-/-- 本文にブロックの無い補助（未知数の方が多い斉次連立一次方程式が零でない解を持つこと）（`q` についての帰納法。
+/-- `homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution`（`q` についての帰納法。
 人手の `p` は Lean の `p' + 1`。`q = 0` の段の `δ` を置かない場合分けは、Lean では `Fin 0` の上の空の条件に含まれる）。 -/
 theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
     ∀ (q p : ℕ), q < p → ∀ a : Fin p → Fin q → ℂ,
@@ -173,7 +191,7 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
       refine ⟨Fin.snoc (α := fun _ => ℂ) (fun _ => 0) 1, ⟨Fin.last p', by simp⟩, fun j => ?_⟩
       rw [Fin.sum_univ_castSucc]                             -- `def_finite_sum_of_complex_numbers`（`m → p-1`）
       simp only [Fin.snoc_castSucc, Fin.snoc_last, field_zero_mul,  -- `c_i` の置き方・`complex_numbers_form_a_field` の交換律・`complex_times_zero_is_zero`
-        Finset.sum_const_zero, complex_zero_plus_is_original, complex_numbers_form_a_field_one_mul] -- `finite_sum_of_complex_zeros`・`complex_zero_plus_is_original`・`complex_numbers_form_a_field`
+        finite_sum_of_complex_zeros_any, complex_zero_plus_is_original, complex_one_is_multiplicative_identity_left] -- `finite_sum_of_complex_zeros`・`complex_zero_plus_is_original`・`complex_one_is_multiplicative_identity`
       exact hcase j                                           -- 場合 1 の仮定
     · -- 場合 2
       push_neg at hcase
@@ -185,37 +203,40 @@ theorem homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution :
       have hg₀ : ∀ k, g k j₀ = 0 := fun k => by
         show a k.castSucc j₀ + a k.castSucc j₀ * (-(α * a (Fin.last p') j₀)) = 0
         rw [hαa,                                              -- `α a_{pj_0} = 1_ℂ`
-          field_mul_neg,                                            -- `complex_numbers_form_a_field`
-          complex_numbers_form_a_field_mul_one,       -- `complex_numbers_form_a_field`
+          mul_neg_eq_neg_mul_complex,                   -- `complex_times_negation_is_negation_of_product_in_cc`
+          complex_one_is_multiplicative_identity_right, -- `complex_one_is_multiplicative_identity`
           complex_numbers_form_a_field_add_neg]             -- `complex_numbers_form_a_field` の加法の逆元
       obtain ⟨c', ⟨k₀, hk₀⟩, hc'⟩ :=
         homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution q p' (by omega)
-          (fun k l => g k (j₀.succAbove l))                   -- 帰納法の仮定（`b_{kl} := g_{k δ^{q}_{j_0}(l)}`）
+          (fun k l => g k (skipIndex j₀ l))                   -- 帰納法の仮定（`b_{kl} := g_{k δ^{q}_{j_0}(l)}`）
       set S := ∑ k, c' k * a k.castSucc j₀ with hS
       refine ⟨Fin.snoc (α := fun _ => ℂ) c' (-(S * α)), ⟨k₀.castSucc, by simpa using hk₀⟩, fun j => ?_⟩
       have hchain : ∑ i, Fin.snoc (α := fun _ => ℂ) c' (-(S * α)) i * a i j = ∑ k, c' k * g k j := by
         rw [Fin.sum_univ_castSucc]                            -- `def_finite_sum_of_complex_numbers`（`m → p-1`）
         simp only [Fin.snoc_castSucc, Fin.snoc_last]          -- `c_i` の置き方
-        rw [neg_mul,                                          -- `negation_times_complex_is_negation_of_product_in_cc`
-          complex_numbers_form_a_field_mul_assoc,              -- `complex_numbers_form_a_field` の積の結合律
-          ← field_mul_neg]                                          -- `complex_numbers_form_a_field` を右辺から左辺へ
+        rw [neg_mul_eq_neg_mul_complex,                       -- `negation_times_complex_is_negation_of_product_in_cc`
+          complex_multiplication_is_associative,       -- `complex_multiplication_is_associative`
+          ← mul_neg_eq_neg_mul_complex]                -- `complex_times_negation_is_negation_of_product_in_cc` を右辺から左辺へ
         show _ + S * τ j = _                                  -- `τ_j` の置き方
         rw [hS, ← finite_sum_of_complex_numbers_times_complex_number' (fun k => c' k * a k.castSucc j₀) (τ j),
-          ← Finset.sum_add_distrib]                           -- `finite_sum_of_complex_sums` を右辺から左辺へ
+          ← finite_sum_of_complex_sums p' _ _]                -- `finite_sum_of_complex_sums` を右辺から左辺へ
         refine Finset.sum_congr rfl fun k _ => ?_
-        rw [complex_numbers_form_a_field_mul_assoc, ← mul_add] -- `complex_numbers_form_a_field` の積の結合律・分配律を右辺から左辺へ
+        rw [complex_multiplication_is_associative, ← mul_add] -- `complex_multiplication_is_associative`・分配律
       rw [hchain]
       by_cases hj : j = j₀
       · subst hj
-        simp only [hg₀, complex_times_zero_is_zero, Finset.sum_const_zero]  -- `g_{kj_0} = 0`・`complex_times_zero_is_zero`・`finite_sum_of_complex_zeros`
-      · obtain ⟨l, rfl⟩ := Fin.exists_succAbove_eq hj         -- `index_skipping_map_reaches_every_other_index`
-        exact hc' l                                           -- `c'` の取り方
+        simp only [hg₀, complex_times_zero_is_zero, finite_sum_of_complex_zeros_any]  -- `g_{kj_0} = 0`・`complex_times_zero_is_zero`・`finite_sum_of_complex_zeros`
+      · cases q with
+        | zero => exact False.elim (hj (by fin_cases j; fin_cases j₀; rfl))
+        | succ q =>
+          obtain ⟨l, rfl⟩ := skipIndex_reaches_every_other_index j₀ j hj -- `index_skipping_map_reaches_every_other_index`
+          exact hc' l                                         -- `c'` の取り方
 
 section MatrixSpace2
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- 本文にブロックの無い補助（線型独立な族の長さが張る族の長さ以下であること）（人手の `q ≥ 1`。Lean の証明はこれを使わない）。 -/
+/-- `linearly_independent_family_is_no_longer_than_spanning_family`（人手の `q ≥ 1`。Lean の証明はこれを使わない）。 -/
 theorem linearly_independent_family_is_no_longer_than_spanning_family {p q : ℕ} (_hq : 1 ≤ q)
     (u : Fin p → Matrix ι κ ℂ) (w : Fin q → Matrix ι κ ℂ) (hu : ∀ i, MatIsLinComb (u i) w)
     (hind : MatLinIndep u) : p ≤ q := by
@@ -229,14 +250,31 @@ theorem linearly_independent_family_is_no_longer_than_spanning_family {p q : ℕ
   calc matLinComb c u
       = ∑ i, c i • ∑ j, a i j • w j := by
         unfold matLinComb; refine Finset.sum_congr rfl fun i _ => ?_; rw [ha i]; rfl   -- `u_i` の表示
-    _ = ∑ i, ∑ j, c i • (a i j • w j) := by simp only [Finset.smul_sum]               -- `finite_sum_of_scalar_multiples`
-    _ = ∑ i, ∑ j, (c i * a i j) • w j := by simp only [mul_smul]                      -- `scalar_multiple_is_associative`
-    _ = ∑ j, ∑ i, (c i * a i j) • w j := Finset.sum_comm                               -- `finite_double_sum_of_matrices_interchange`
-    _ = ∑ j, (∑ i, c i * a i j) • w j := by simp only [Finset.sum_smul]               -- `finite_sum_of_scalar_multiples_of_one_matrix`
+    _ = ∑ i, ∑ j, c i • (a i j • w j) := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      obtain ⟨r, rfl⟩ : ∃ r, q = r + 1 := ⟨q - 1, by omega⟩
+      exact (finite_sum_smul_finite_matrix_nonempty r (c i) (fun j => a i j • w j)).symm -- `finite_sum_of_scalar_multiples`
+    _ = ∑ i, ∑ j, (c i * a i j) • w j := by
+      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+      exact smul_smul_finite_matrix (c i) (a i j) (w j) -- `scalar_multiple_is_associative`
+    _ = ∑ j, ∑ i, (c i * a i j) • w j :=
+      finite_double_sum_of_matrices_interchange (fun i j => (c i * a i j) • w j) -- `finite_double_sum_of_matrices_interchange`
+    _ = ∑ j, (∑ i, c i * a i j) • w j := by
+      refine Finset.sum_congr rfl fun j _ => ?_
+      exact sum_smul_one_finite_matrix (fun i => c i * a i j) (w j) -- `finite_sum_of_scalar_multiples_of_one_matrix`
     _ = ∑ j, (0 : ℂ) • w j := by simp only [hc]                                        -- `c` の取り方
-    _ = 0 := by simp only [zero_smul, Finset.sum_const_zero]                            -- `zero_scalar_multiple_is_zero_matrix`・`finite_sum_of_zero_matrices`
+    _ = 0 := by simp only [zero_smul_finite_matrix, sum_zero_finite_matrix] -- `zero_scalar_multiple_is_zero_matrix`・`finite_sum_of_zero_matrices`
 
-/-- 本文にブロックの無い補助（張る空間の外の元を足しても線型独立な族のままであること）: `u_{p+1} := x`。 -/
+/-- 基底長の一意性で、空の族が張る空間の線型独立な族も空であること。 -/
+theorem linearly_independent_family_is_no_longer_than_spanning_family_of_zero {p : ℕ}
+    (u : Fin p → Matrix ι κ ℂ) (w : Fin 0 → Matrix ι κ ℂ) (hu : ∀ i, MatIsLinComb (u i) w)
+    (hind : MatLinIndep u) : p = 0 := by
+  by_contra hp
+  obtain ⟨c, hc⟩ := hu ⟨0, Nat.pos_of_ne_zero hp⟩
+  have h0 : u ⟨0, Nat.pos_of_ne_zero hp⟩ = 0 := by rw [hc]; simp [matLinComb]
+  exact linearly_independent_family_has_no_zero_element hind _ h0
+
+/-- `extending_independent_family_by_element_outside_span`: `u_{p+1} := x`。 -/
 theorem extending_independent_family_by_element_outside_span {p : ℕ} {u : Fin p → Matrix ι κ ℂ}
     {x : Matrix ι κ ℂ} (hu : MatLinIndep u) (hx : ¬ MatIsLinComb x u) :
     MatLinIndep (Fin.snoc (α := fun _ => Matrix ι κ ℂ) u x) := by
@@ -244,28 +282,32 @@ theorem extending_independent_family_by_element_outside_span {p : ℕ} {u : Fin 
   rw [linear_combination_splits_off_last_term] at hc          -- `linear_combination_splits_off_last_term`
   simp only [Fin.snoc_castSucc, Fin.snoc_last] at hc
   set L := matLinComb (fun t => c t.castSucc) u with hL
-  have hneg : c (Fin.last p) • x = -L := eq_neg_of_add_eq_zero_left (by rw [add_comm]; exact hc)
-    -- `matrix_sum_is_commutative`・`matrix_equals_negation_if_sum_is_zero`
+  have hneg : c (Fin.last p) • x = -L := by
+    apply eq_neg_of_add_eq_zero_finite_matrix -- `matrix_equals_negation_if_sum_is_zero`
+    calc
+      c (Fin.last p) • x + L = L + c (Fin.last p) • x :=
+        add_comm_finite_matrix _ _           -- `matrix_sum_is_commutative`
+      _ = 0 := hc
   -- Step 1: `c_{p+1} = 0_ℂ`
   have hlast : c (Fin.last p) = 0 := by
     by_contra hne
     apply hx
     set β := (c (Fin.last p))⁻¹
     refine ⟨fun t => -β * c t.castSucc, ?_⟩
-    calc x = (1 : ℂ) • x := (one_smul ℂ x).symm               -- `scalar_multiple_by_one`
+    calc x = (1 : ℂ) • x := (one_smul_finite_matrix x).symm   -- `scalar_multiple_by_one`
       _ = (β * c (Fin.last p)) • x := by rw [inv_mul_cancel₀ hne]  -- `β c_{p+1} = 1_ℂ`
-      _ = β • (c (Fin.last p) • x) := mul_smul _ _ _         -- `scalar_multiple_is_associative`
+      _ = β • (c (Fin.last p) • x) := (smul_smul_finite_matrix β (c (Fin.last p)) x).symm -- `scalar_multiple_is_associative`
       _ = β • (-L) := by rw [hneg]                            -- `c_{p+1}x = -L`
-      _ = β • ((-1 : ℂ) • L) := by rw [neg_one_smul]          -- `negation_is_scalar_multiple_by_minus_one`（`A → L`）
-      _ = (β * (-1 : ℂ)) • L := (mul_smul _ _ _).symm         -- `scalar_multiple_is_associative`
-      _ = (-(β * 1)) • L := by rw [field_mul_neg β 1]  -- `complex_numbers_form_a_field`（`z → β, w → 1_ℂ`）
-      _ = (-β) • L := by rw [complex_numbers_form_a_field_mul_one β]  -- `complex_numbers_form_a_field`
+      _ = β • ((-1 : ℂ) • L) := by rw [neg_one_smul_finite_matrix] -- `negation_is_scalar_multiple_by_minus_one`（`A → L`）
+      _ = (β * (-1 : ℂ)) • L := smul_smul_finite_matrix β (-1) L -- `scalar_multiple_is_associative`
+      _ = (-(β * 1)) • L := by rw [mul_neg_eq_neg_mul_complex β 1] -- `complex_times_negation_is_negation_of_product_in_cc`
+      _ = (-β) • L := by rw [complex_one_is_multiplicative_identity_right β] -- `complex_one_is_multiplicative_identity`
       _ = matLinComb (fun t => -β * c t.castSucc) u := by
         rw [hL]; unfold matLinComb
-        rw [Finset.smul_sum]                                  -- `finite_sum_of_scalar_multiples`
-        exact Finset.sum_congr rfl fun t _ => (mul_smul _ _ _).symm  -- `scalar_multiple_is_associative`
+        rw [← finite_sum_smul_finite_matrix]                  -- `finite_sum_of_scalar_multiples`
+        exact Finset.sum_congr rfl fun t _ => smul_smul_finite_matrix (-β) (c t.castSucc) (u t) -- `scalar_multiple_is_associative`
   -- Step 2: `t ≤ p` の係数
-  have hL0 : L = 0 := by rw [hlast, zero_smul, add_zero] at hc; exact hc
+  have hL0 : L = 0 := by rw [hlast, zero_smul_finite_matrix, add_zero_finite_matrix] at hc; exact hc
   intro t
   refine Fin.lastCases ?_ (fun t => ?_) t
   · exact hlast
@@ -277,7 +319,7 @@ section MatrixUnits
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
-/-- 人手の行列単位 `(E^{(m,n)}_{ij})_{kl} := δ_{ik} δ_{jl}`。 -/
+/-- `def_matrix_unit`: `(E^{(m,n)}_{ij})_{kl} := δ_{ik} δ_{jl}`。 -/
 def matUnit (i : ι) (j : κ) : Matrix ι κ ℂ :=
   Matrix.of fun k l => (if i = k then (1 : ℂ) else 0) * (if j = l then (1 : ℂ) else 0)
 
@@ -285,13 +327,11 @@ def matUnit (i : ι) (j : κ) : Matrix ι κ ℂ :=
 theorem matUnit_linComb_apply {N : ℕ} (π : Fin N ≃ ι × κ) (b : Fin N → ℂ) (k : ι) (l : κ) :
     matLinComb b (fun t => matUnit (π t).1 (π t).2) k l = b (π.symm (k, l)) := by
   unfold matLinComb
-  rw [Matrix.sum_apply]                                       -- `finite_sum_of_matrices_entrywise`
+  rw [finite_sum_of_matrices_entrywise_fintype]               -- `finite_sum_of_matrices_entrywise`
   simp only [Matrix.smul_apply, matUnit, Matrix.of_apply, smul_eq_mul]  -- `def_matrix_scalar_multiple`
-  rw [Finset.sum_eq_single (π.symm (k, l))]                  -- `finite_sum_with_single_nonzero_term`
-  · simp only [Equiv.apply_symm_apply, ↓reduceIte]          -- `π(t_0) = (k, l)`・`δ_{kk} δ_{ll} = 1_ℂ 1_ℂ`
-    rw [complex_numbers_form_a_field_mul_one,
-      complex_numbers_form_a_field_mul_one]           -- `complex_numbers_form_a_field` を二回
-  · intro t _ ht
+  have hz : ∀ t, t ≠ π.symm (k, l) →
+      b t * ((if (π t).1 = k then (1 : ℂ) else 0) * (if (π t).2 = l then (1 : ℂ) else 0)) = 0 := by
+    intro t ht
     have hne : π t ≠ (k, l) := fun h => ht (by rw [← h, Equiv.symm_apply_apply])
     by_cases h1 : (π t).1 = k
     · have h2 : (π t).2 ≠ l := fun h2 => hne (Prod.ext h1 h2)
@@ -301,9 +341,12 @@ theorem matUnit_linComb_apply {N : ℕ} (π : Fin N ≃ ι × κ) (b : Fin N →
     · rw [if_neg h1,                                          -- `δ_{π_1(t)k} = 0_ℂ`（`def_kronecker_delta`）
         field_zero_mul,                           -- `0_ℂ δ_{π_2(t)l} = 0_ℂ`（`complex_numbers_form_a_field` の交換律・`complex_times_zero_is_zero`）
         complex_times_zero_is_zero]                           -- `b_t 0_ℂ = 0_ℂ`（`complex_times_zero_is_zero`）
-  · intro h; exact absurd (Finset.mem_univ _) h
+  rw [finite_sum_with_single_nonzero_term_fintype _ (π.symm (k, l)) hz]
+  simp only [Equiv.apply_symm_apply, ↓reduceIte]          -- `π(t_0) = (k, l)`・`δ_{kk} δ_{ll} = 1_ℂ 1_ℂ`
+  rw [complex_numbers_form_a_field_mul_one,
+    complex_numbers_form_a_field_mul_one]                  -- `complex_numbers_form_a_field` を二回
 
-/-- 本文にブロックの無い補助（行列単位が基底をなすこと）: どの全単射 `π : {1,…,N} → {1,…,m}×{1,…,n}` で並べても基底。 -/
+/-- `matrix_units_form_basis`: どの全単射 `π : {1,…,N} → {1,…,m}×{1,…,n}` で並べても基底。 -/
 theorem matrix_units_form_basis {N : ℕ} (π : Fin N ≃ ι × κ) :
     MatIsBasis (Set.univ : Set (Matrix ι κ ℂ)) (fun t => matUnit (π t).1 (π t).2) := by
   refine ⟨⟨fun _ => trivial, fun A _ => ⟨fun t => A (π t).1 (π t).2, ?_⟩⟩, fun c hc t₀ => ?_⟩
@@ -327,7 +370,7 @@ section BasisExistence
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- 本文にブロックの無い補助（部分空間が基底を持つこと）（人手の `N := mn` は `Fintype.card (ι × κ)`）。 -/
+/-- `subspace_has_basis`: 部分空間が基底を持つ（人手の `N := mn` は `Fintype.card (ι × κ)`）。 -/
 theorem subspace_has_basis (U : Set (Matrix ι κ ℂ)) (_hU : IsSubspaceMat U) :
     ∃ p, p ≤ Fintype.card ι * Fintype.card κ ∧ ∃ u : Fin p → Matrix ι κ ℂ, MatIsBasis U u := by
   classical
@@ -343,8 +386,9 @@ theorem subspace_has_basis (U : Set (Matrix ι κ ℂ)) (_hU : IsSubspaceMat U) 
       have hemp : IsEmpty (ι × κ) := Fintype.card_eq_zero_iff.mp (by omega)
       rcases Nat.eq_zero_or_pos p with hp | hp
       · omega
-      · exact absurd (Matrix.ext fun k l => (hemp.false (k, l)).elim)
-          (linearly_independent_family_has_no_zero_element hind ⟨0, hp⟩)
+      · have hsum : matLinComb (fun _ => (1 : ℂ)) u = 0 :=
+          Matrix.ext fun k l => (hemp.false (k, l)).elim
+        exact False.elim (one_ne_zero (hind _ hsum ⟨0, hp⟩))
   -- Step 3: 最大元 `p₀` と、その族が張ること
   set p₀ := Nat.findGreatest S (Fintype.card (ι × κ))
   obtain ⟨u, huU, hind⟩ : S p₀ := Nat.findGreatest_spec (Nat.zero_le _) h0
@@ -356,13 +400,39 @@ theorem subspace_has_basis (U : Set (Matrix ι κ ℂ)) (_hU : IsSubspaceMat U) 
       extending_independent_family_by_element_outside_span hind hx⟩   -- `extending_independent_family_by_element_outside_span`
   exact Nat.findGreatest_is_greatest (Nat.lt_succ_self p₀) (hle _ hS) hS
 
-/-- **`def_dimension`**: 基底の元の個数（存在は `subspace_has_basis`）。 -/
+/-- `bases_of_subspace_have_same_number_of_elements`: 同じ部分空間の二つの基底の元数は等しい。 -/
+theorem bases_of_subspace_have_same_number_of_elements {U : Set (Matrix ι κ ℂ)} (_hU : IsSubspaceMat U)
+    {p q : ℕ} {u : Fin p → Matrix ι κ ℂ} {w : Fin q → Matrix ι κ ℂ}
+    (hu : MatIsBasis U u) (hw : MatIsBasis U w) : p = q := by
+  rcases Nat.eq_zero_or_pos q with hq | hq
+  · subst hq
+    exact (linearly_independent_family_is_no_longer_than_spanning_family_of_zero u w
+      (fun s => hw.1.2 _ (hu.1.1 s)) hu.2).trans rfl
+  rcases Nat.eq_zero_or_pos p with hp | hp
+  · subst hp
+    exact (linearly_independent_family_is_no_longer_than_spanning_family_of_zero w u
+      (fun s => hu.1.2 _ (hw.1.1 s)) hw.2).symm
+  exact le_antisymm
+    (linearly_independent_family_is_no_longer_than_spanning_family hq u w (fun s => hw.1.2 _ (hu.1.1 s)) hu.2)
+    (linearly_independent_family_is_no_longer_than_spanning_family hp w u (fun s => hu.1.2 _ (hw.1.1 s)) hw.2)
+
+/-- `def_dimension`: 基底の元の個数。存在は `subspace_has_basis`、一意性は
+`bases_of_subspace_have_same_number_of_elements` による。 -/
 noncomputable def matDim (U : Set (Matrix ι κ ℂ)) (hU : IsSubspaceMat U) : ℕ :=
   Classical.choose (subspace_has_basis U hU)
 
+/-- `def_dimension` の一意性: どの基底の元数も次元に等しい。 -/
+theorem matDim_eq_of_isBasis {U : Set (Matrix ι κ ℂ)} (hU : IsSubspaceMat U)
+    {p : ℕ} {u : Fin p → Matrix ι κ ℂ} (hu : MatIsBasis U u) : matDim U hU = p := by
+  obtain ⟨w, hw⟩ := (Classical.choose_spec (subspace_has_basis U hU)).2
+  exact bases_of_subspace_have_same_number_of_elements hU hw hu
+
+/-- `def_dimension` で選ぶ基底は、基底長一意性で `matDim` 個の元を持つ。 -/
 theorem matDim_spec (U : Set (Matrix ι κ ℂ)) (hU : IsSubspaceMat U) :
-    ∃ u : Fin (matDim U hU) → Matrix ι κ ℂ, MatIsBasis U u :=
-  (Classical.choose_spec (subspace_has_basis U hU)).2
+    ∃ u : Fin (matDim U hU) → Matrix ι κ ℂ, MatIsBasis U u := by
+  obtain ⟨p, _, u, hu⟩ := subspace_has_basis U hU
+  rw [matDim_eq_of_isBasis hU hu]
+  exact ⟨u, hu⟩
 
 end BasisExistence
 
