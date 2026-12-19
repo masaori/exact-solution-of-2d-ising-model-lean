@@ -282,3 +282,4 @@ inclusion_zz_to_rr_preserves_sum_of_nonnegatives	Int.cast_add	0:Real
 set_of_eigenvalues_of_W_is_finite	Module.End.finite_hasEigenvalue	0:Complex
 scalar_identity_commutes	Matrix.scalar_commute	1:Complex
 W_real_is_positive_semidefinite	Matrix.PosDef.posSemidef	1:Real
+centralizer_is_scalar	Matrix.center_eq_range	1:Complex

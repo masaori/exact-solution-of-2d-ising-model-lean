@@ -109,3 +109,21 @@ W_on_weighted_check_Q	本文は偶セクターの重み χ⁽⁺⁾ と射影 Q�
 W_on_weighted_hat_Q	本文は奇セクターの重み χ⁽⁻⁾ と射影 Q̂ について W(χQ̂)=(χQ̂)W=(χΛ̂)Q̂ を両側で示し、χ=1 の場合も述べる。一般のスカラー倍・固有射影の補題は、W が奇セクターで V⁽⁻⁾ と一致する関係と、Q̂ の固有値 Λ̂ を単独では与えない。
 V1_plus_square_root_property	Matrix.exp_nsmul と Matrix.exp_add_of_commute は指数行列の積を変形するだけで、本文の V₁⁽⁺⁾ の平方根性には指数の係数の計算と V1_plus_exponential_representation による転送行列への同定が要る。
 V1_minus_square_root_property	Matrix.exp_nsmul と Matrix.exp_add_of_commute は指数行列の積を変形するだけで、本文の V₁⁽⁻⁾ の平方根性には指数の係数の計算と def_V1_minus による転送行列への同定が要る。
+ad_binomial	本文は複素行列 X,Y の m 重交換子を、全ての k=0,…,m について二項係数を持つ X^k Y (−X)^(m−k) の有限和に同定する。一般の二項定理は非可換積の Y の位置を扱わず、交換子の反復定義からこの順序付き有限和を導く帰納計算が要る。Mathlib/ に結論全体の単一補題は無い。
+antiperiodic_exp_sum	本文は半整数運動量 θ̃μ に沿う複素指数和を、k が M_col の倍数なら M_col(−1)^l、そうでなければ零と求め、|k|<M_col の特例も示す。一般の等比級数・根の和の補題だけでは、θ̃μ の反周期位相から (−1)^l を得る計算と整数の剰余の場合分けを同時に与えない。Mathlib/ に結論全体の単一補題は無い。
+arcsinh_argument_is_positive	本文は任意の実数 y に対して y+√(y²+1)>0 を示す。mathlib の平方根の非負性だけでは y<0 の場合の厳密不等式を与えず、(y+√(y²+1))(√(y²+1)−y)=1 と両因子の和が正であることを組み合わせる計算が要る。Mathlib/ にこの結論の単一補題は無い。
+arcsinh_argument_times_conjugate_is_one	本文は任意の実数 y について (y+√(y²+1))(√(y²+1)−y)=1 を示す。一般の平方差の公式だけでは √(y²+1) の二乗を y²+1 と同定する具体的な平方根の計算が残る。Mathlib/ の Real.arsinh 関連補題にもこの積の結論を直接述べるものは無い。
+arcsinh_argument_two_sided_bounds	本文は y>0 で 2y≤y+√(y²+1)≤2y+1/(2y) の両側を同時に示す。一般の平方根の単調性や逆数の単調性だけでは、平方根を含むこの二つの境界値と上限の係数 1/(2y) を決められない。Mathlib/ に結論全体の単一補題は無い。
+arcsinh_two_sided_log_bounds	本文は y>0 で log(2y)≤arcsinh(y)≤log(2y)+1/(4y²) の両側を同時に示す。mathlib の Real.arsinh の定義や対数単調性だけでは、平方根の両側評価と log(1+t)≤t を組み合わせた具体的な誤差 1/(4y²) を与えない。Mathlib/ に結論全体の単一補題は無い。
+binary_word_to_sign_word_is_bijective	本文は e↦2e−1 による {0,1} から {−1,1} への具体的な写像を各成分に適用し、長さ r の語の全単射を示す。mathlib の全単射を成分ごとに持ち上げる一般定理だけでは、基底の二値写像が逆写像 τ↦(τ+1)/2 を持つことを決定しない。Mathlib/ にこの写像の全結論を述べる単一補題は無い。
+closed_form_log_integral	本文は δ>0 に対し ∫₀^π 1/√(δ²+θ²/4)dθ=2 arcsinh(π/(2δ)) を示す。mathlib の Real.arsinh の導関数や積分の基本定理だけでは、θ/(2δ) への置換、被積分関数との一致、および両端点の値を一度の特殊化で与えない。Mathlib/ にこの定積分の単一補題は無い。
+config_numbering_equals_kronecker_numbering	本文はスピン配置 μ の順序番号 ord(μ) と、その配置をクロネッカー積の基底添字へ写した後の番号 ν(ι(μ)) が一致すると示す。mathlib の有限列や基数の一般定理だけでは、二つの具体的な二進番号付けの各桁の式と ι の成分を同定できない。Mathlib/ にこの結論の単一補題は無い。
+W_times_eigenprojector_is_lambda_times_eigenprojector	本文は具体的な転送行列 W と、偶・奇セクターの重み付き固有射影から定義した Πλ について WΠλ=λΠλ を示す。一般の固有空間の射影に関する定理を代入するには、Πλ の各項が W の λ 固有空間へ入ることを、二系列の固有値・符号重み・δλ の具体式から示す必要がある。
+Z_equals_trace_of_W	本文は具体的な転送行列 V₁・V₂ と対称化行列 W について、任意の正整数 n で tr((V₁V₂)^n)=tr(W^n) を示し、さらに Ising 分配関数 Z(K₁,K₂) が tr(W^N_row) に等しいと結論する。mathlib の Matrix.trace_mul_cycle は積の巡回だけで、V₁ の平方根による W の具体的な対称化と、配置和で定義した Z の転送行列表示を単独では与えない。
+V_plus_factors_invertible	本文は半指数行列 B と第二転送行列 V₂ の可逆性から、具体的な積 V⁽⁺⁾=(BV₂)B が可逆であると示す。一般の可逆元の積の補題は二度の適用と V⁽⁺⁾ の定義による同定を要し、単独ではこの結論を与えない。
+V_minus_factors_invertible	本文は半指数行列 B と第二転送行列 V₂ の可逆性から、具体的な積 V⁽⁻⁾=(BV₂)B が可逆であると示す。一般の可逆元の積の補題は二度の適用と V⁽⁻⁾ の定義による同定を要し、単独ではこの結論を与えない。
+V_plus_is_positive_definite	本文は V⁽⁺⁾ を正の係数と三つの具体的な行列指数の積で表示し、その行列の正定値性も示す。一般の指数行列・正定値合同変換の補題は係数と生成子を持つ表示の同定を単独では与えない。
+V_minus_is_positive_definite	本文は V⁽⁻⁾ を正の係数と三つの具体的な行列指数の積で表示し、その行列の正定値性も示す。一般の指数行列・正定値合同変換の補題は係数と生成子を持つ表示の同定を単独では与えない。
+V_plus_eq_c_check_Vprime	本文は二つの転送行列の共役作用が一致することを用い、V⁽⁺⁾ が V̌′ の非零複素数倍であると示す。一般の行列中心や共役作用の補題は、この二つの具体的な共役作用が一致することを単独では与えない。
+V_minus_eq_c_hat_Vprime	本文は二つの転送行列の共役作用が一致することを用い、V⁽⁻⁾ が V̂′ の非零複素数倍であると示す。一般の行列中心や共役作用の補題は、この二つの具体的な共役作用が一致することを単独では与えない。
+W_real_bilinear_value_at_sum_of_nonnegative_vector_and_its_epsilon_real_image_is_at_least_twice	本文は非負ベクトル u とパリティ像 εℝu の和について、具体的な Wℝ の二次形式が u の値の二倍以上と示す。一般の双線形形式の展開・非負性の補題は Wℝ の成分の正値性、εℝ との可換性、εℝ²=I を単独では与えない。
