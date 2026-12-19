@@ -13,6 +13,14 @@ import Ising2D.NecSuf.CommutatorViaAnticommutators
 
 namespace Ising2D
 
+/-- 必要十分版からの導出で使う、空の添字も許す交換子。 -/
+def matComm {n : ℕ} (x y : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=
+  x * y - y * x
+
+@[simp]
+theorem matComm_def {n : ℕ} (x y : Matrix (Fin n) (Fin n) ℂ) :
+    matComm x y = x * y - y * x := rfl
+
 /-- 具体版の `[a, b]₊` は、必要十分版の `[a, b]₊` と一致する（同じ式の定義）。 -/
 theorem acomm_eq_acomm_necSuf {R : Type*} [Ring R] (a b : R) : acomm a b = NecSuf.acomm' a b :=
   rfl

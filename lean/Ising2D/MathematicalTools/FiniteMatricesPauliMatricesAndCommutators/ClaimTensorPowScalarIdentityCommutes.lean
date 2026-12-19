@@ -37,8 +37,9 @@ theorem scalar_identity_commutes_tensorPow {M : ℕ} (c : ℂ) (A : TensorPow M)
           - numberedMatrix σ A * (c • (1 : Matrix (Fin n) (Fin n) ℂ)) := by
         rw [numberedMatrix_sub, numberedMatrix_mul hord hσ, numberedMatrix_mul hord hσ,
           numberedMatrix_smul, numberedMatrix_one hσ]                          -- `def_matrix_difference`, `mat_mult`, `def_matrix_scalar_multiple`, `def_identity_matrix`
-    _ = matComm (c • (1 : Matrix (Fin n) (Fin n) ℂ)) (numberedMatrix σ A) :=
-        (matComm_def _ _).symm                                                 -- 交換子の定義（`def_ad_X_matrix`）
+    _ = matrixCommutatorComplex ⟨n, Nat.succ_le_of_lt k.pos⟩
+          (c • (1 : Matrix (Fin n) (Fin n) ℂ)) (numberedMatrix σ A) :=
+        (matrixCommutatorComplex_def ⟨n, Nat.succ_le_of_lt k.pos⟩ _ _).symm    -- `def_matrix_commutator`
     _ = 0 := scalar_identity_commutes (Nat.succ_le_of_lt k.pos) c _           -- `scalar_identity_commutes`（`Mat(n, ℂ)`）
     _ = numberedMatrix σ (0 : TensorPow M) := Matrix.ext fun _ _ => rfl        -- `def_zero_matrix`
 

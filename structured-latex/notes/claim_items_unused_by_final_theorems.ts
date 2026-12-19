@@ -2051,6 +2051,7 @@ P_{k+1}\hat{Q}_\epsilon
       displayMath(String.raw`[P,Q]:=PQ-QP,\qquad
 \mathrm{ad}_X^0(Y):=Y,\qquad
 \mathrm{ad}_X^{m+1}(Y):=[X,\mathrm{ad}_X^m(Y)]\quad(m\in\mathbb{Z}_{\geq0}).`),
+      paragraph([math(String.raw`P^0:=I`), "（単位行列）とし、二項係数は ", ref("def_binomial_coefficient"), " による。"]),
       paragraph(["実数成分についても、行列積の結合律・分配律と Pascal の法則により、次が成り立つ。"]),
       displayMath(String.raw`\mathrm{ad}_X^m(Y)
 =\sum_{k=0}^m\binom{m}{k}X^kY(-X)^{m-k}\quad(m\in\mathbb{Z}_{\geq0}).`),

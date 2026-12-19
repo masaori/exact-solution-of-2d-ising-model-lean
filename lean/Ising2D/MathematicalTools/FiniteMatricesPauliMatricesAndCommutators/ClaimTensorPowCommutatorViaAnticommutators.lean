@@ -21,7 +21,7 @@
   述べてあり、ここはその `2^M` の場合である。`n ≥ 1` は、多重添字 `(1, …, 1)` に番号が付くことから出す。
 * 行列の等号を、番号で読んだ全ての成分の等号にする（`tensorPow_entries_by_kronecker_numbering`、`def_complex_matrices`）。
 
-交換子・反交換子は、`matComm`・`matAcomm` の添字が `Fin n` なので、`TensorPow M` の側では式 `x y - y x`・`x y + y x` のまま書く。
+交換子・反交換子は、`matrixCommutatorComplex`・`matAcomm` の添字が `Fin n` なので、`TensorPow M` の側では式 `x y - y x`・`x y + y x` のまま書く。
 必要十分版は置かない（同じ主張の必要十分版 `NecSuf.commutator_via_anticommutators'` が、任意の環の上で既に述べている）。
 -/
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimCommutatorViaAnticommutators
@@ -70,7 +70,8 @@ theorem matComm_mul_eq_matAcomm_sub_matAcomm_tensorPow {M : ℕ} (a b c : Tensor
     calc ν (a * b * c - c * (a * b))
         = ν a * ν b * ν c - ν c * (ν a * ν b) := by
           simp only [hνsub, hνmul]                           -- 番号で読んだ成分の行列へ移す
-      _ = matComm (ν a * ν b) (ν c) := (matComm_def _ _).symm               -- 交換子の定義
+      _ = matrixCommutatorComplex ⟨n, hn⟩ (ν a * ν b) (ν c) :=
+          (matrixCommutatorComplex_def ⟨n, hn⟩ _ _).symm                    -- `def_matrix_commutator`
       _ = ν a * matAcomm (ν b) (ν c) - matAcomm (ν a) (ν c) * ν b :=
           matComm_mul_eq_matAcomm_sub_matAcomm hn _ _ _                    -- `commutator_via_anticommutators`
       _ = ν a * (ν b * ν c + ν c * ν b) - (ν a * ν c + ν c * ν a) * ν b := by
