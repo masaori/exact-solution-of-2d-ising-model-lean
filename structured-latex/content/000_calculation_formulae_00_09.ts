@@ -868,6 +868,7 @@ y^2>x\ \land\ x>0
     kind: "claim",
     title: { text: "左から掛けて単位行列になる行列と右から掛けて単位行列になる行列は等しい" },
     labels: ["inverse_of_matrix_is_unique"],
+    lean: ["Ising2D.inverse_of_matrix_is_unique"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
@@ -915,6 +916,7 @@ h &= hI
     kind: "definition",
     title: { text: "正則な行列と逆行列の定義" },
     labels: ["def_invertible_matrix"],
+    lean: ["Ising2D.invertibleMatrix", "Ising2D.invertibleMatricesSet", "Ising2D.inverseMatrix", "Ising2D.inverseMatrix_eq", "Ising2D.unitMatrixInvertible", "Ising2D.inverseMatrix_of_unit"],
     statement: [
       paragraph([
         math(String.raw`n \in \mathbb{Z}_{\geq 1}`),
@@ -960,6 +962,7 @@ h &= hI
     kind: "definition",
     title: { text: "行列の共役写像の定義" },
     labels: ["def_matrix_conjugation"],
+    lean: ["Ising2D.Conjugation.Tmatrix", "Ising2D.Conjugation.Tmatrix_eq_T"],
     statement: [
       paragraph([
         math("n\\in\\mathbb{Z}_{\\geq 1}"),

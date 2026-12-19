@@ -881,6 +881,7 @@ y^2>x\ \land\ x>0
     kind: "claim",
     title: { text: "A left inverse and a right inverse of a matrix are equal" },
     labels: ["inverse_of_matrix_is_unique"],
+    lean: ["Ising2D.inverse_of_matrix_is_unique"],
     statement: [
       paragraph([
         "Let ",
@@ -929,6 +930,7 @@ h &= hI
     kind: "definition",
     title: { text: "Definition of invertible matrices and the inverse matrix" },
     labels: ["def_invertible_matrix"],
+    lean: ["Ising2D.invertibleMatrix", "Ising2D.invertibleMatricesSet", "Ising2D.inverseMatrix", "Ising2D.inverseMatrix_eq", "Ising2D.unitMatrixInvertible", "Ising2D.inverseMatrix_of_unit"],
     statement: [
       paragraph([
         "Let ",
@@ -975,6 +977,7 @@ h &= hI
     kind: "definition",
     title: { text: "Definition of the conjugation map of matrices" },
     labels: ["def_matrix_conjugation"],
+    lean: ["Ising2D.Conjugation.Tmatrix", "Ising2D.Conjugation.Tmatrix_eq_T"],
     statement: [
       paragraph([
         "Let ",
