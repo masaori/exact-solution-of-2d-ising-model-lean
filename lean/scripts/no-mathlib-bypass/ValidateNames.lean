@@ -1,0 +1,37 @@
+import Ising2D
+open Lean
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  let lines ← IO.FS.lines "scripts/no-mathlib-bypass/proved-claim-mathlib-lemmas.tsv"
+  for line in lines do
+    let line := line.trimAscii.toString
+    if line.isEmpty || line.startsWith "#" then continue
+    match line.splitOn "\t" with
+    | [_label, lemmaName, guard] =>
+      unless guard == "-" ||
+          (match guard.splitOn ":" with
+            | [index, kind] => index.toNat?.isSome &&
+                ["Real", "Complex", "MatrixReal", "MatrixComplex"].contains kind
+            | _ => false) do
+        throwError "表の型ガードが不正: {line}"
+      let name := lemmaName.toName
+      unless env.contains name do
+        throwError "表の mathlib 補題が Lean の環境に無い: {lemmaName}"
+      if guard != "-" then
+        let index := (guard.splitOn ":").head!.toNat!
+        let mut ty := (env.find? name).get!.type
+        for _ in [0:index] do
+          match ty with
+          | .forallE _ _ body _ => ty := body
+          | _ => throwError "表の型引数の位置が定理型を超える: {line}"
+        match ty with
+        | .forallE _ domain _ _ =>
+          unless domain.isSort do throwError "表の位置が型引数でない: {line}"
+        | _ => throwError "表の型引数の位置が定理型を超える: {line}"
+      let some idx := env.getModuleIdxFor? name
+        | throwError "表の補題の所属モジュールが分からない: {lemmaName}"
+      let moduleName := env.header.moduleNames[idx.toNat]!
+      unless (`Mathlib).isPrefixOf moduleName do
+        throwError "表の補題が mathlib に属さない: {lemmaName} ({moduleName})"
+    | _ => throwError "表の行がタブ区切りの三列でない: {line}"
