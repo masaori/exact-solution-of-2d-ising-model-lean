@@ -931,7 +931,9 @@ theorem Uflip_conj_matExp (B Binv : TensorPow M) (hB : B * Binv = 1) (hB' : Binv
       (fun n => ∑ k ∈ Finset.range n, ((k.factorial : ℂ))⁻¹ • (B * S * Binv) ^ k)
       Filter.atTop (nhds (matExp (B * S * Binv))) :=
     (Filter.tendsto_add_atTop_iff_nat 1).1 (matrix_exp_series_converges (B * S * Binv)).1
-  exact tendsto_nhds_unique hconj' hUSU
+  exact matrix_limit_unique _ _ _
+    (tendsto_iff_norm_sub_tendsto_zero.mp hconj')
+    (tendsto_iff_norm_sub_tendsto_zero.mp hUSU)
 
 end SignFlip
 

@@ -3304,6 +3304,9 @@ v^\top W_{\mathbb{R}}v
         ref("cosh_sinh_basic_properties"),
         ") and the positivity of ",
         math(String.raw`\exp`),
+        " (",
+        ref("real_exp_positive"),
+        ")",
         ", we have ",
         math(String.raw`\Lambda > 0`),
         ", so ",
@@ -3318,7 +3321,7 @@ v^\top W_{\mathbb{R}}v
 &&\left(\because\ \Lambda^{(\delta)}_{M_{\mathrm{col}}}\text{: definition in }\blkref{def_Lambda_delta_M}\right)\\
 &=\log\left(\left(2\sinh 2K_2\right)^{M_{\mathrm{col}}/2}\right)
 +\log\left(\exp\left(\frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(\delta)}_{M_{\mathrm{col}},\mu}\bigr)\right)\right)
-&&\left(\because\ \text{logarithm of a product }\log(ab)=\log a+\log b\right)\\
+&&\left(\because\ \text{logarithm of a product }\log(ab)=\log a+\log b\ (\blkref{real_log_of_product})\right)\\
 &=\frac{M_{\mathrm{col}}}{2}\log\left(2\sinh 2K_2\right)
 +\log\left(\exp\left(\frac{1}{2}\sum_{\mu=1}^{M_{\mathrm{col}}}\gamma\bigl(\theta^{(\delta)}_{M_{\mathrm{col}},\mu}\bigr)\right)\right)
 &&\left(\because\ \text{logarithm of a power }\log(x^{r})=r\log x\right)\\
