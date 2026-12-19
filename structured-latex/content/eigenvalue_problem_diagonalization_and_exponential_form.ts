@@ -3832,6 +3832,7 @@ A(\theta)(cv)
     kind: "definition",
     title: { tex: String.raw`\check{P}_\mu\ \text{の定義}` },
     labels: ["def_check_P_mu"],
+    lean: ["Ising2D.checkPmatOfCheckIndex"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
@@ -3949,6 +3950,7 @@ A(\theta)(cv)
     kind: "definition",
     title: { tex: String.raw`\check{D}_\mu\ \text{の定義}` },
     labels: ["def_check_D_mu"],
+    lean: ["Ising2D.checkDmatOfCheckIndex"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
