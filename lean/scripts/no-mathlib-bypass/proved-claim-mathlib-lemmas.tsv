@@ -1,4 +1,4 @@
-# 本文で証明する主張のラベル<TAB>同じ結論の候補となる mathlib の定理<TAB>型引数の位置:型
+# 本文で証明する主張のラベル<TAB>同じ結論の候補となる mathlib の定理・定義<TAB>型引数の位置:型
 mat_mult_associative	Matrix.mul_assoc	4:Complex
 mat_mult_associative	mul_assoc	0:MatrixComplex
 exp_of_diagonal_matrix	Matrix.exp_diagonal	1:Complex
@@ -80,3 +80,11 @@ finite_product_of_complex_ones	Finset.prod_const_one	1:Complex
 finite_product_with_zero_factor_is_zero	Finset.prod_eq_zero	1:Complex
 finite_sum_of_real_numbers_triangle_inequality	Finset.abs_sum_le_sum_abs	1:Real
 finite_sum_of_real_numbers_is_invariant_under_bijective_reindexing	Fintype.sum_bijective	2:Real
+matrix_difference_zero_iff_equal	sub_eq_zero	0:MatrixComplex
+matrix_difference_mul_vector	Matrix.sub_mulVec	2:Complex
+matrix_difference_mul_vector	Matrix.sub_mul	3:Complex
+mat_mult_vector_difference	Matrix.mul_sub	3:Complex
+mat_mult_vector_difference	Matrix.mulVec_sub	2:Complex
+matrix_times_adjugate_two_by_two	Matrix.mul_adjugate	1:Complex
+adjugate_times_matrix_two_by_two	Matrix.adjugate_mul	1:Complex
+two_sided_inverse_of_two_by_two_with_nonzero_det	Matrix.invertibleOfDetInvertible	1:Complex
