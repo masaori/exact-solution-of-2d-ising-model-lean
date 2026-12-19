@@ -18,6 +18,30 @@ namespace Ising2D
 
 variable {M : ℕ}
 
+/-- 生成子のスカラー倍を、本文の冪の再帰に沿って扱う。 -/
+private theorem adPow_smul_left_integer (α : ℂ) (X W : TensorPow M) :
+    ∀ n : ℕ, adPow (α • X) n W = α ^ n • adPow X n W
+  | 0 => by
+    calc
+      adPow (α • X) 0 W = W := adPow_zero _ _
+      _ = (1 : ℂ) • W := (one_smul_tensorPow W).symm
+      _ = α ^ 0 • W := by rw [(complex_pow_zero_and_succ α).1]
+      _ = α ^ 0 • adPow X 0 W := by rw [adPow_zero]
+  | n + 1 => by
+    calc
+      adPow (α • X) (n + 1) W
+          = (α • X) * adPow (α • X) n W - adPow (α • X) n W * (α • X) :=
+            adPow_succ _ _ _
+      _ = (α • X) * (α ^ n • adPow X n W) - (α ^ n • adPow X n W) * (α • X) := by
+            rw [adPow_smul_left_integer α X W n]
+      _ = (α * α ^ n) • (X * adPow X n W - adPow X n W * X) :=
+            commutator_of_scalar_multiples_tensorPow α (α ^ n) X (adPow X n W)
+      _ = (α ^ n * α) • (X * adPow X n W - adPow X n W * X) := by
+            rw [complex_numbers_form_a_field_mul_comm α (α ^ n)]
+      _ = α ^ (n + 1) • (X * adPow X n W - adPow X n W * X) := by
+            rw [← (complex_pow_zero_and_succ α).2 n]
+      _ = α ^ (n + 1) • adPow X (n + 1) W := by rw [adPow_succ]
+
 /-! ## 本文の準備にある係数の冪 -/
 
 /-- 本文の係数の冪の準備で用いる `2_ℂ⁻¹2_ℂ=1_ℂ`。 -/
@@ -217,7 +241,7 @@ theorem conversion_H1_hatZ_even_integer (hM : 2 ≤ M) (K1 : ℂ) (μ : ℤ) (k 
         rw [scalar_multiple_is_associative_tensorPow]
     -- 準備（生成子のスカラー倍）
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k) • adPow (K1 • H1minus M) (2 * k) (integerHatZ M μ) :=
-        adPow_smul_left _ _ _ _
+        adPow_smul_left_integer _ _ _ _
     -- `nesting_of_commutator_of_H_and_Z` (h1.z)
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k)
           • (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k)) • integerHatZ M μ) := by
@@ -248,7 +272,7 @@ theorem conversion_H1_hatZ_odd_integer (hM : 2 ≤ M) (K1 : ℂ) (μ : ℤ) (k :
     -- 準備（生成子のスカラー倍）
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1)
           • adPow (K1 • H1minus M) (2 * k + 1) (integerHatZ M μ) :=
-        adPow_smul_left _ _ _ _
+        adPow_smul_left_integer _ _ _ _
     -- `nesting_of_commutator_of_H_and_Z` (h1.z)
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1)
           • (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k + 1) * Complex.exp ((-Complex.I) * ((thetaInteger M μ : ℝ) : ℂ))) • integerHatY M μ) := by
@@ -286,7 +310,7 @@ theorem conversion_H1_hatY_even_integer (hM : 2 ≤ M) (K1 : ℂ) (μ : ℤ) (k 
         rw [scalar_multiple_is_associative_tensorPow]
     -- 準備（生成子のスカラー倍）
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k) • adPow (K1 • H1minus M) (2 * k) (integerHatY M μ) :=
-        adPow_smul_left _ _ _ _
+        adPow_smul_left_integer _ _ _ _
     -- `nesting_of_commutator_of_H_and_Z` (h1.y)
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k)
           • (((-1 : ℂ) ^ k * (2 * K1) ^ (2 * k)) • integerHatY M μ) := by
@@ -317,7 +341,7 @@ theorem conversion_H1_hatY_odd_integer (hM : 2 ≤ M) (K1 : ℂ) (μ : ℤ) (k :
     -- 準備（生成子のスカラー倍）
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1)
           • adPow (K1 • H1minus M) (2 * k + 1) (integerHatY M μ) :=
-        adPow_smul_left _ _ _ _
+        adPow_smul_left_integer _ _ _ _
     -- `nesting_of_commutator_of_H_and_Z` (h1.y)
     _ = ((1 / 2 : ℂ) * Complex.I) ^ (2 * k + 1)
           • (((-1 : ℂ) ^ (k + 1) * (2 * K1) ^ (2 * k + 1) * Complex.exp (Complex.I * ((thetaInteger M μ : ℝ) : ℂ)))
@@ -357,7 +381,7 @@ theorem conversion_H2_hatZMinus_even_integer (hM : 2 ≤ M) (K2star : ℂ) (μ :
       = adPow (Complex.I • (K2star • H2 M)) (2 * k) (integerHatZ M μ) := by rw [scalar_multiple_is_associative_tensorPow]
     -- 準備（生成子のスカラー倍）
     _ = Complex.I ^ (2 * k) • adPow (K2star • H2 M) (2 * k) (integerHatZ M μ) :=
-        adPow_smul_left _ _ _ _
+        adPow_smul_left_integer _ _ _ _
     -- `nesting_of_commutator_of_H_and_Z` (h2.z−)
     _ = Complex.I ^ (2 * k) • (((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k)) • integerHatZ M μ) := by
         rw [nesting_H2_hatZMinus_even_integer hM K2star μ k]
@@ -378,7 +402,7 @@ theorem conversion_H2_hatZMinus_odd_integer (hM : 2 ≤ M) (K2star : ℂ) (μ : 
       = adPow (Complex.I • (K2star • H2 M)) (2 * k + 1) (integerHatZ M μ) := by rw [scalar_multiple_is_associative_tensorPow]
     -- 準備（生成子のスカラー倍）
     _ = Complex.I ^ (2 * k + 1) • adPow (K2star • H2 M) (2 * k + 1) (integerHatZ M μ) :=
-        adPow_smul_left _ _ _ _
+        adPow_smul_left_integer _ _ _ _
     -- `nesting_of_commutator_of_H_and_Z` (h2.z−)
     _ = Complex.I ^ (2 * k + 1)
           • (((-1 : ℂ) ^ (k + 1) * (2 * K2star) ^ (2 * k + 1)) • integerHatY M μ) := by
@@ -398,7 +422,7 @@ theorem conversion_H2_hatY_even_integer (hM : 2 ≤ M) (K2star : ℂ) (μ : ℤ)
       = adPow (Complex.I • (K2star • H2 M)) (2 * k) (integerHatY M μ) := by rw [scalar_multiple_is_associative_tensorPow]
     -- 準備（生成子のスカラー倍）
     _ = Complex.I ^ (2 * k) • adPow (K2star • H2 M) (2 * k) (integerHatY M μ) :=
-        adPow_smul_left _ _ _ _
+        adPow_smul_left_integer _ _ _ _
     -- `nesting_of_commutator_of_H_and_Z` (h2.y)
     _ = Complex.I ^ (2 * k) • (((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k)) • integerHatY M μ) := by
         rw [nesting_H2_hatY_even_integer hM K2star μ k]
@@ -419,7 +443,7 @@ theorem conversion_H2_hatY_odd_integer (hM : 2 ≤ M) (K2star : ℂ) (μ : ℤ) 
       = adPow (Complex.I • (K2star • H2 M)) (2 * k + 1) (integerHatY M μ) := by rw [scalar_multiple_is_associative_tensorPow]
     -- 準備（生成子のスカラー倍）
     _ = Complex.I ^ (2 * k + 1) • adPow (K2star • H2 M) (2 * k + 1) (integerHatY M μ) :=
-        adPow_smul_left _ _ _ _
+        adPow_smul_left_integer _ _ _ _
     -- `nesting_of_commutator_of_H_and_Z` (h2.y)
     _ = Complex.I ^ (2 * k + 1)
           • (((-1 : ℂ) ^ k * (2 * K2star) ^ (2 * k + 1)) • integerHatZ M μ) := by
