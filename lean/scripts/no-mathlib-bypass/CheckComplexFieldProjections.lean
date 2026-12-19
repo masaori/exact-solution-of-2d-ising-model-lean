@@ -89,6 +89,10 @@ def complexMatrixLawLabel? (name : Name) : Option String :=
     some "mat_mult_distributes_over_sum_in_right_factor"
   else if [``Distrib.right_distrib, ``Semiring.right_distrib].contains name then
     some "mat_mult_distributes_over_sum_in_left_factor"
+  else if [``MulOneClass.one_mul, ``Monoid.one_mul].contains name then
+    some "identity_matrix_is_left_unit_of_mat_mult"
+  else if [``MulOneClass.mul_one, ``Monoid.mul_one].contains name then
+    some "identity_matrix_is_right_unit_of_mat_mult"
   else none
 
 /-- 複素正方行列の演算律を、mathlib のインスタンスの射影から直接取り出す経路。 -/
@@ -213,6 +217,22 @@ theorem matrixSemiringRightDistribProjectionForNegativeTest (A B C : Ising2D.Ten
     (A + B) * C = A * C + B * C :=
   (inferInstance : Semiring (Ising2D.TensorPow 1)).right_distrib A B C
 
+theorem matrixMulOneClassLeftUnitProjectionForNegativeTest (A : Ising2D.TensorPow 1) :
+    1 * A = A :=
+  (inferInstance : MulOneClass (Ising2D.TensorPow 1)).one_mul A
+
+theorem matrixMulOneClassRightUnitProjectionForNegativeTest (A : Ising2D.TensorPow 1) :
+    A * 1 = A :=
+  (inferInstance : MulOneClass (Ising2D.TensorPow 1)).mul_one A
+
+theorem matrixMonoidLeftUnitProjectionForNegativeTest (A : Ising2D.TensorPow 1) :
+    1 * A = A :=
+  (inferInstance : Monoid (Ising2D.TensorPow 1)).one_mul A
+
+theorem matrixMonoidRightUnitProjectionForNegativeTest (A : Ising2D.TensorPow 1) :
+    A * 1 = A :=
+  (inferInstance : Monoid (Ising2D.TensorPow 1)).mul_one A
+
 theorem realAssocProjectionForPositiveTest (a b c : ℝ) :
     a * b * c = a * (b * c) :=
   (inferInstance : Semigroup ℝ).mul_assoc a b c
@@ -269,6 +289,16 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
   unless (← complexFieldAxioms matrixSemiringRightDistribValue).contains
       ("mat_mult_distributes_over_sum_in_left_factor", ``Semiring.right_distrib) do
     throwError "Semiring から右分配律の直接射影を検出できない"
+  let unitTests : Array (Name × String × Name) := #[
+    (``matrixMulOneClassLeftUnitProjectionForNegativeTest, "identity_matrix_is_left_unit_of_mat_mult", ``MulOneClass.one_mul),
+    (``matrixMulOneClassRightUnitProjectionForNegativeTest, "identity_matrix_is_right_unit_of_mat_mult", ``MulOneClass.mul_one),
+    (``matrixMonoidLeftUnitProjectionForNegativeTest, "identity_matrix_is_left_unit_of_mat_mult", ``Monoid.one_mul),
+    (``matrixMonoidRightUnitProjectionForNegativeTest, "identity_matrix_is_right_unit_of_mat_mult", ``Monoid.mul_one)]
+  for (testName, label, projection) in unitTests do
+    let some declaration := env.find? testName | throwError "単位行列の負テストが無い: {testName}"
+    let some value := declaration.value? (allowOpaque := true) | throwError "単位行列の負テストの証明が無い: {testName}"
+    unless (← complexFieldAxioms value).contains (label, projection) do
+      throwError "単位行列の直接射影を検出できない: {testName}"
   let some realAssoc := env.find? ``realAssocProjectionForPositiveTest | throwError "実数の正テストが無い"
   let some realAssocValue := realAssoc.value? (allowOpaque := true) | throwError "実数の正テストの証明が無い"
   unless (← complexFieldAxioms realAssocValue).isEmpty do
