@@ -4,7 +4,7 @@
 #  - 角度 θ = θ~_μ = π(2μ - 1)/M_col は円分体 F = Q(ζ_{4M}) の中で exp(iθ) = ζ_{4M}^{2(2μ-1)}、i = ζ_{4M}^M として持つ。
 #    exp(-iθ) はその逆元（scalar_exp_product・scalar_exp_zero）。cos・sin は euler_formula_cos_sin の式で作る。
 #    F の複素共役は Sage の conjugate()（ζ ↦ ζ^{-1}）で、本文の def_complex_conjugate とは QQbar の実部・虚部で照合する。
-#  - 極座標表現・φ_polar・φ_cartesian・s_{[0,2π)}・√z は sagemath/_shared/polar_trigonometry_exact.sage（角度を a + bπ で持つ）。
+#  - 絶対値は sagemath/_shared/polar_trigonometry_exact.sage の代数的実数の計算を使う。
 #  - ℂ を実数の対で持つ和・積・共役・包含は sagemath/_shared/complex_as_real_pairs.sage。
 # 浮動小数点（RR・RIF・CC）は使わない。
 import sys

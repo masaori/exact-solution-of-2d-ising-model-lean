@@ -177,22 +177,4 @@ zero = iz(0)
 rep.check(cc_neg(zero, Rz) == cc_mul(m1, zero), "背理の鎖: -0_C = (-1_C)0_C（multiply_by_minus_one）")
 rep.check(cc_mul(m1, zero) == zero, "背理の鎖: (-1_C)0_C = 0_C（complex_times_zero_is_zero）")
 rep.check(cc_conj(zero) == zero, "背理の鎖: conj(0_C) = 0_C")
-Pz = (g0, x)   # γ_2(θ)γ_2(-θ) を一般の対で
-rep.check(cc_neg(Pz, Rz) == cc_mul(m1, Pz), "(4) の準備 第 1 行: -z = (-1_C) z")
-rep.check(cc_mul(iz(-1), iz(-r0)) == iz((-1) * (-r0)) and iz((-1) * (-r0)) == iz(r0), "(4) の準備 第 3・4 行: (-1_C)(-r)_C = ((-1)(-r))_C = r_C")
-five_tail = [
-    (g0 * 0, g0 * 1),
-    (0 * g0, 1 * g0),                      # 積の可換律を 2 成分へ
-    (0 * g0 - 0, 1 * g0),                  # real_minus_zero_is_self（a → 0·|γ| を右辺から左辺へ）
-    (0 * g0 - 1 * 0, 1 * g0),              # real_times_zero_is_zero（x → 1）
-    (0 * g0 - 1 * 0, 0 + 1 * g0),          # 0 + a = a
-    (0 * g0 - 1 * 0, 0 * 0 + 1 * g0),      # real_zero_times_is_zero（x → 0）
-    cc_mul((Rz(0), Rz(1)), iz(g0)),        # definition_of_cc の積
-]
-for k in range(len(five_tail) - 1):
-    rep.check(five_tail[k] == five_tail[k + 1], f"(5) の鎖 (|γ|·0, |γ|·1) から (0,1)(|γ|,0) までの第 {k+1} 段")
-rep.check(cc_mul((Rz(1), Rz(0)), iz(g0)) != (Rz(0), g0), "(5) 否定の対照: (1,0)(|γ|,0) は (0,|γ|) にならない")
-rep.check(iz(g0) == (g0, Rz(0)), "(5) の鎖 最後の行: (|γ|, 0) = |γ|_C")
-rep.check(cc_mul(iz(g0), (Rz(1), Rz(0))) == (g0, Rz(0)) and (g0 * 1, g0 * 0) == (g0, g0 * 0) and (g0, g0 * 0) == (g0, 0), "(4) 第 9〜11 行: (|γ|·1, |γ|·0) = (|γ|, |γ|·0) = (|γ|, 0)")
-
 rep.finish()

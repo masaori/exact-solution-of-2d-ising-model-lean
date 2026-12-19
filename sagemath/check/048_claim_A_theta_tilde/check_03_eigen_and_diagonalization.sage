@@ -2,7 +2,7 @@
 # SageMath: A(theta~_mu) の固有値・固有ベクトルと対角化
 # 対象: structured-latex eigenvector_of_A_theta_tilde, diagonalization_check_P_D
 #   (1) 特性多項式 lambda^2 - 2 gamma_1 lambda + (gamma_1^2 + gamma_2 gamma_2(-)) = 0 の解が
-#       lambda_{pm} = gamma_1 pm sqrt(-gamma_2(theta~) gamma_2(-theta~)) = gamma_1 pm |gamma_2|
+#       lambda_{pm} = gamma_1 pm |gamma_2|
 #   (2) v_{pm} = (mp |gamma_2|, gamma_2(-theta~)) が A v = lambda v を満たす
 #   (3) checkP_mu（008 章の P_mu と同じ正規化 c = 1/(2 sqrt(M) gamma_2(-theta~))）について
 #       det checkP_mu = -|gamma_2| / (2 M gamma_2(-theta~)) != 0 かつ A = checkP checkD checkP^{-1}
@@ -15,7 +15,7 @@ print("=== 固有値・固有ベクトル・対角化 ===")
 all_ok = True
 for (K1, K2) in K_CASES:
     P = coeffs(K1, K2)
-    w = {'char': 0.0, 'sqrt': 0.0, 'eigp': 0.0, 'eigm': 0.0, 'detP': 0.0,
+    w = {'char': 0.0, 'eigp': 0.0, 'eigm': 0.0, 'detP': 0.0,
          'diag': 0.0, 'spec': 0.0}
     detP_min = None
     for M in M_CASES:
@@ -27,10 +27,8 @@ for (K1, K2) in K_CASES:
             u = g1(t, P)
             A = A_mat(t, P)
 
-            s = sqrt_cc(clean_real(-a * b))         # = |gamma_2|
-            w['sqrt'] = max(w['sqrt'], abs(s - r))
-            lp = u + s
-            lm = u - s
+            lp = u + r
+            lm = u - r
 
             # (1) 特性方程式
             for lam in (lp, lm):
@@ -58,7 +56,7 @@ for (K1, K2) in K_CASES:
     worst = max(w.values())
     ok = worst <= 1e-9 and detP_min > 1e-9
     all_ok = ok and all_ok
-    print(f"  {case_label(K1, K2)}: 特性式 {w['char']:.1e}, sqrt {w['sqrt']:.1e}, "
+    print(f"  {case_label(K1, K2)}: 特性式 {w['char']:.1e}, "
           f"固有ベクトル(+) {w['eigp']:.1e} (-) {w['eigm']:.1e}, 固有値集合 {w['spec']:.1e}, "
           f"det式 {w['detP']:.1e}, min|det checkP| {float(detP_min):.2e}, "
           f"対角化 {w['diag']:.1e} -> {'PASS' if ok else 'FAIL'}")

@@ -60,39 +60,6 @@ def th_int(M, mu):
     return RDF(2 * pi * RDF(mu) / M)
 
 
-def arg_02pi(z):
-    """arg^{[0,2pi)}"""
-    z = CDF(z)
-    if z == 0:
-        raise ValueError("arg is undefined for 0")
-    a = RDF(z.argument())
-    if a < 0:
-        a += 2 * RDF(pi)
-    return a
-
-
-def sqrt_cc(z):
-    """本プロジェクト定義の sqrt（arg を [0,2pi) で取り半分にする）"""
-    z = CDF(z)
-    if z == 0:
-        return CDF(0)
-    return CDF(RDF(abs(z)).sqrt() * exp(CI * arg_02pi(z) / 2))
-
-
-def clean_real(z, rel=1e-12):
-    """虚部が相対的に無視できるなら実数へ丸める。
-
-    本プロジェクトの sqrt は arg^{[0,2pi)} を半分にする定義なので、**正の実軸で不連続**である
-    （arg = 0 なら +sqrt、arg -> 2pi なら -sqrt）。-gamma_2(th) gamma_2(-th) = |gamma_2|^2 は
-    数学的には正の実数だが、倍精度計算では虚部に -0 や -1e-17 が残り、arg^{[0,2pi)} が 2pi 側に
-    落ちて符号が反転してしまう。数値検証ではその丸めを明示的に取り除く。
-    """
-    z = CDF(z)
-    if abs(z.imag()) <= rel * max(1.0, abs(z)):
-        return CDF(z.real())
-    return z
-
-
 def K2_critical(K1):
     """sinh(2K_1) sinh(2K_2) = 1 を満たす K_2（臨界点）"""
     K1 = RDF(K1)
