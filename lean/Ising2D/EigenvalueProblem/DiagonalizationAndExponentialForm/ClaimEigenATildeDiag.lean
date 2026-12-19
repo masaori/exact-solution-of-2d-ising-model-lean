@@ -247,16 +247,18 @@ theorem AMat_mulVec_smul_eigen_neg (M : ℕ) (μ : ℤ) (c : ℂ) :
 /-- **人手証明の statement**: `c ∈ ℂ^×` について `c v_{+,μ}` は `A(θ~_μ)` の `λ_{+,μ}` に属する固有ベクトル
 （`def_eigenvector`）。`c v_{+,μ} ≠ 0` は `c ≠ 0` と `eigenvector_pos_ne_zero`、`A(c v_+) = λ_+ (c v_+)` は
 `AMat_mulVec_smul_eigen_pos` による。 -/
-theorem isEigenvector_smul_eigen_pos (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) {c : ℂ} (hc : c ≠ 0) :
+theorem isEigenvector_smul_eigen_pos (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
+    (hM2 : 2 ≤ M) (μ : ℤ) (hμ : CheckIndex M μ) {c : ℂ} (hc : c ≠ 0) :
     IsEigenvector (AMat P.const (thetaTilde M μ)) ((lambdaPlusR P.const (thetaTilde M μ) : ℝ) : ℂ)
-      (vPlusThetaTilde P.const M μ (Units.mk0 c hc)) := by
+      (vPlusThetaTilde P M hM2 μ hμ (Units.mk0 c hc)) := by
   exact ⟨smul_ne_zero hc (eigenvector_pos_ne_zero P hM μ), AMat_mulVec_smul_eigen_pos P.const M μ c⟩
 
 /-- **人手証明の statement**: `c ∈ ℂ^×` について `c v_{-,μ}` は `A(θ~_μ)` の `λ_{-,μ}` に属する固有ベクトル
 （`def_eigenvector`）。 -/
-theorem isEigenvector_smul_eigen_neg (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) {c : ℂ} (hc : c ≠ 0) :
+theorem isEigenvector_smul_eigen_neg (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
+    (hM2 : 2 ≤ M) (μ : ℤ) (hμ : CheckIndex M μ) {c : ℂ} (hc : c ≠ 0) :
     IsEigenvector (AMat P.const (thetaTilde M μ)) ((lambdaMinusR P.const (thetaTilde M μ) : ℝ) : ℂ)
-      (vMinusThetaTilde P.const M μ (Units.mk0 c hc)) := by
+      (vMinusThetaTilde P M hM2 μ hμ (Units.mk0 c hc)) := by
   exact ⟨smul_ne_zero hc (eigenvector_neg_ne_zero P hM μ), AMat_mulVec_smul_eigen_neg P.const M μ c⟩
 
 /-! ## 対角化（人手証明 `diagonalization_check_P_D`） -/
@@ -430,9 +432,16 @@ theorem AMat_mulVec_checkCols (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : �
     Matrix.of (fun i k => (AMat P.const (thetaTilde M μ) *ᵥ checkCols P.const M μ k) i)
       = Matrix.of (fun i k => (checkLambdas P.const M μ k • checkCols P.const M μ k) i) := by
   ext i k
-  fin_cases k
-  · exact congrFun (isEigenvector_smul_eigen_pos P hM μ (checkC_ne_zero P hM μ)).2 i
-  · exact congrFun (isEigenvector_smul_eigen_neg P hM μ (checkC_ne_zero P hM μ)).2 i
+  by_cases h : 2 ≤ M ∧ CheckIndex M μ
+  · obtain ⟨hM2, hμ⟩ := h
+    fin_cases k
+    · exact congrFun (isEigenvector_smul_eigen_pos P hM hM2 μ hμ
+        (checkC_ne_zero P hM μ)).2 i
+    · exact congrFun (isEigenvector_smul_eigen_neg P hM hM2 μ hμ
+        (checkC_ne_zero P hM μ)).2 i
+  · fin_cases k
+    · exact congrFun (AMat_mulVec_smul_eigen_pos P.const M μ (checkC P.const M μ)) i
+    · exact congrFun (AMat_mulVec_smul_eigen_neg P.const M μ (checkC P.const M μ)) i
 
 /-- **人手証明 Step 2**: `A(θ~_μ) P̌_μ = P̌_μ Ď_μ`（6 行。人手と 1 段ずつの `calc`）。 -/
 theorem AMat_mul_checkPmat (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : ℤ) :
