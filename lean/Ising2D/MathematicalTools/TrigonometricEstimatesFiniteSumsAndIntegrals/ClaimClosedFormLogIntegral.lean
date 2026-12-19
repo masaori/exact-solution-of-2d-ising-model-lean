@@ -18,7 +18,8 @@
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealProductOfPositivesIsPositive
 import Ising2D.MathematicalTools.MatrixExponentialAndCommutators.ClaimScalarExpProductAndZero
-import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealSquareIsNonnegative
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationTimesNegationIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealInverseOfPositiveIsPositive
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroLessThanTwo
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
@@ -301,7 +302,7 @@ noncomputable def threeHalvesPower (w : ℝ) : ℝ := w * Real.sqrt w
 順序体の積の正値性は `mul_pos`、準備の `δ² = δδ` は `square_of_real_number_is_product`、逆数の正値性は `real_inverse_of_positive_is_positive`、
 商は `def_real_quotient` の具体版 `real_div_eq_mul_inv` で受ける。準備の `4 ≠ 0`・`0 ≤ 4⁻¹`・`0 ≤ a²θ²/4`・`δ² ≤ w(θ)`・
 `0 < w(θ)`・`0 < r(θ)`・`r(θ) ≠ 0`・`δ² r(θ) ≠ 0` は人手の鎖どおり、有理数の大小比較の `0 < 4`（`norm_num`）・`def_real_strict_order`・
-論理積の前半と後半・等号の対称律の対偶・`real_inverse_of_positive_is_positive`・`real_square_is_nonnegative`・順序と乗法の両立
+論理積の前半と後半・等号の対称律の対偶・`real_inverse_of_positive_is_positive`・実数の全順序・`real_negation_times_negation_is_product`・順序と乗法の両立
 （`mul_nonneg`）・`def_real_quotient`・加法の単位元（`zero_add`）・順序と加法の両立（`add_le_add_left`）・加法の交換律（`add_comm`）・
 順序の推移律（`le_trans`）・反対称律（`le_antisymm`）・`sqrt_of_positive_real_is_positive`・実数の順序体における積の正値性 で受ける。
 人手は `θ ∈ [0,π]` について述べるが、この鎖は `θ ≥ 0` を使わないので Lean は `θ ∈ ℝ` 全体で述べる。 -/
@@ -327,11 +328,26 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
     ((real_lt_iff_le_and_ne 0 (4 : ℝ)⁻¹).mp (real_inverse_of_positive_is_positive 4 h4)).1
                                         -- `real_inverse_of_positive_is_positive`（`a → 4`）、
                                         -- `def_real_strict_order`（`x → 0, y → 4⁻¹`）、論理積の前半
+  have hsquare_nonneg (t : ℝ) : 0 ≤ t ^ 2 := by
+    by_cases ht : 0 ≤ t
+    · calc (0 : ℝ)
+          ≤ t * t := mul_nonneg ht ht
+        _ = t ^ 2 := (square_of_real_number_is_product t).symm
+    · have ht0 : t ≤ 0 := (le_total 0 t).resolve_left ht
+      have hneg : 0 ≤ -t :=
+        calc (0 : ℝ)
+            = t + -t := (add_neg_cancel t).symm
+          _ ≤ 0 + -t := add_le_add_left ht0 (-t)
+          _ = -t := zero_add (-t)
+      calc (0 : ℝ)
+          ≤ (-t) * (-t) := mul_nonneg hneg hneg
+        _ = t * t := real_negation_times_negation_is_product t t
+        _ = t ^ 2 := (square_of_real_number_is_product t).symm
   -- 準備の `0 ≤ a²θ²/4` の鎖
   have haθ4 : ∀ θ : ℝ, 0 ≤ a ^ 2 * θ ^ 2 / 4 := fun θ => by
     have h1 : 0 ≤ a ^ 2 * θ ^ 2 :=
-      mul_nonneg (real_square_is_nonnegative a) (real_square_is_nonnegative θ)
-                                        -- `real_square_is_nonnegative`（`r → a`, `r → θ`）と順序と乗法の両立（`x → a², y → θ²`）
+      mul_nonneg (hsquare_nonneg a) (hsquare_nonneg θ)
+                                        -- 上の `t² ≥ 0`（`t → a`, `t → θ`）と順序と乗法の両立（`x → a², y → θ²`）
     have h2 : 0 ≤ a ^ 2 * θ ^ 2 * (4 : ℝ)⁻¹ := mul_nonneg h1 h4inv
                                         -- 上の `0 ≤ 4⁻¹` と順序と乗法の両立（`x → a²θ², y → 4⁻¹`）
     rw [real_div_eq_mul_inv (a ^ 2 * θ ^ 2) 4 h4ne]
