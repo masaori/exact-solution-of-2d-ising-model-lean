@@ -127,8 +127,8 @@ theorem trace_of_W_power_via_full_spectrum (r : ℕ) (P : IsingParam) (n : ℕ) 
       binaryWordComplexSum (r + 1) (fun e =>
         plusSectorWeight (checkFermiOf P (by omega : r + 2 ≠ 0))
           (CheckFermi.finsetOfWord e) *
-        ((checkLambda (vPlusDataOf P (by omega : r + 2 ≠ 0)).C
-            (vPlusDataOf P (by omega : r + 2 ≠ 0)).gam
+        ((checkLambda (vPlusDataOf P (by omega : r + 2 ≠ 0) (by omega)).C
+            (vPlusDataOf P (by omega : r + 2 ≠ 0) (by omega)).gam
             (CheckFermi.finsetOfWord e) ^ n : ℝ) : ℂ)) +
       binaryWordComplexSum (r + 1) (fun e =>
         minusSectorWeight (⟨P, by omega⟩ : HatFermiSetup (r + 2))
@@ -137,7 +137,7 @@ theorem trace_of_W_power_via_full_spectrum (r : ℕ) (P : IsingParam) (n : ℕ) 
             (HatFermiSetup.finsetOfBinWord e)) ^ n : ℝ) : ℂ)) := by
   let Fp : CheckFermi (r + 2) := checkFermiOf P (by omega)
   let Fm : HatFermiSetup (r + 2) := ⟨P, by omega⟩
-  let D : VPlusData (r + 2) Fp := vPlusDataOf P (by omega)
+  let D : VPlusData (r + 2) Fp := vPlusDataOf P (by omega) (by omega)
   change (physicalSymTransferC (r + 2) P.K1 P.K2 ^ n).trace =
       binaryWordComplexSum (r + 1) (fun e =>
         plusSectorWeight Fp (CheckFermi.finsetOfWord e) *

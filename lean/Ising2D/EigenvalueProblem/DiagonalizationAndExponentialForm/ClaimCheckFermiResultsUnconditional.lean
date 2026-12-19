@@ -50,7 +50,7 @@ variable (P : IsingParam)
 
 /-- 本文の `T_{(V^{(+)})} = T_{(V̌')}` を実際の転送行列で述べた形。
 `T_V_plus_is_conjugation` で二つの共役写像を同じ作用へ運ぶ。 -/
-theorem TVPlus_eq_TCheckVprime' (hM : M ≠ 0) :
+theorem TVPlus_eq_TCheckVprime' (hM : M ≠ 0) (hM2 : 2 ≤ M) :
     ∀ x : TensorPow M,
       TV (V1plusHalfUnits M (P.K1 : ℂ)) (V2Units M P.K2_pos) x =
         TConj (checkVprimeUnits P.const M (gammaTildeC P M)) x := by
@@ -68,7 +68,7 @@ theorem TVPlus_eq_TCheckVprime' (hM : M ≠ 0) :
             rw [hunit_eq]
             exact TVPlus_eq_TConj P.K2_pos (P.K1 : ℂ)
       _ = TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) := by rw [hunit_eq]
-  have hZY (j : Fin M) := TVPlus_eq_TCheckVprime_on_checkZY P hM j
+  have hZY (j : Fin M) := TVPlus_eq_TCheckVprime_on_checkZY P hM hM2 j
   have heq := TVPlus_eq_TCheckVprime P (gammaTildeC P M) hM
     (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) (fun j => by
       rw [← hconj]
@@ -80,7 +80,7 @@ theorem TVPlus_eq_TCheckVprime' (hM : M ≠ 0) :
     _ = TConj (checkVprimeUnits P.const M (gammaTildeC P M)) x := heq x
 
 /-- **本章の結論の完全な無条件版**: `∃ c ≠ 0, V^{(+)} = c V̌'`。 -/
-theorem VPlus_eq_smul_checkVprime_of_dual (hM : M ≠ 0) :
+theorem VPlus_eq_smul_checkVprime_of_dual (hM : M ≠ 0) (hM2 : 2 ≤ M) :
     ∃ c : ℂ, c ≠ 0 ∧
       VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
         = c • checkVprime P.const M (gammaTildeC P M) := by
@@ -94,7 +94,7 @@ theorem VPlus_eq_smul_checkVprime_of_dual (hM : M ≠ 0) :
         TConj (checkVprimeUnits P.const M (gammaTildeC P M)) x := by
     intro x
     rw [hunit_eq, ← TVPlus_eq_TConj P.K2_pos (P.K1 : ℂ)]
-    exact TVPlus_eq_TCheckVprime' P hM x
+    exact TVPlus_eq_TCheckVprime' P hM hM2 x
   obtain ⟨c, hc, h⟩ := exists_smul_of_TConj_eq hunit.unit
     (checkVprimeUnits P.const M (gammaTildeC P M)) heq
   refine ⟨c, hc, ?_⟩

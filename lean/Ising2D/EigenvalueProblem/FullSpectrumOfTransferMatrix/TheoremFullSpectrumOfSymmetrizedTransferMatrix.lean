@@ -52,7 +52,7 @@ theorem full_spectrum_of_symmetrized_transfer_matrix (r : ℕ)
         lam = ((Fminus.minusLambda Fminus.P.K2
           (HatFermiSetup.finsetOfBinWord ε) : ℝ) : ℂ)) := by
   let Fplus := checkFermiOf Fminus.P (by omega : r + 2 ≠ 0)
-  let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0)
+  let D := vPlusDataOf Fminus.P (by omega : r + 2 ≠ 0) (by omega)
   let W := physicalSymTransferC (r + 2) Fminus.P.K1 Fminus.P.K2
   let checkMu (ε : Fin (r + 2) → Fin 2) : ℂ :=
     ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)

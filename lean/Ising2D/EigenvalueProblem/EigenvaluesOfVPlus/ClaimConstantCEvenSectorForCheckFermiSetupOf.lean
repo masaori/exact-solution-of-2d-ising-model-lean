@@ -67,7 +67,8 @@ theorem checkFermiSetupOf_Vprime (P : IsingParam) (hM : M ≠ 0) :
   rw [CheckFermiSetup.Vprime, checkVprime, checkFermiSetupOf_Xop]
 
 /-- **人手 `constant_c_value_even_sector`** を具体的な `V^{(+)}` について述べた形: `V^{(+)} = ((2 sinh 2K_2)^{M/2})_ℂ V̌'`。 -/
-theorem constant_c_value_even_sector_checkFermiSetupOf (P : IsingParam) (hM : M ≠ 0) :
+theorem constant_c_value_even_sector_checkFermiSetupOf (P : IsingParam)
+    (hM : M ≠ 0) (hM2 : 2 ≤ M) :
     VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
       = ((((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ))
           • (checkFermiSetupOf P hM).Vprime (fun i => gammaTilde P M i.1) := by
@@ -76,7 +77,7 @@ theorem constant_c_value_even_sector_checkFermiSetupOf (P : IsingParam) (hM : M 
     have h := secondTransferPrefactor_base_pos P.K2_pos
     linarith
   -- 主張の `c`: `V_plus_eq_c_check_Vprime` の `V^{(+)} = cV̌'` を満たす `c ∈ ℂ^×`
-  obtain ⟨c, -, hc⟩ := VPlus_eq_smul_checkVprime_of_dual P hM
+  obtain ⟨c, -, hc⟩ := VPlus_eq_smul_checkVprime_of_dual P hM hM2
   have hVeq : VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
       = c • (checkFermiSetupOf P hM).Vprime (fun i => gammaTilde P M i.1) := by
     rw [hc, checkFermiSetupOf_Vprime]                   -- 運ぶ段（二つの `V̌'` は同じ行列）

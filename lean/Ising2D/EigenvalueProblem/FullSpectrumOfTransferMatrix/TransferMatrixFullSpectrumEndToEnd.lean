@@ -15,8 +15,8 @@ theorem transfer_matrix_full_spectrum_end_to_end (P : IsingParam) (r Nrow : ℕ)
           plusSectorWeight (checkFermiOf P (by omega : r + 2 ≠ 0))
               (CheckFermi.finsetOfWord ε) = 1 ∧
           lam = ((checkLambda
-            (vPlusDataOf P (by omega : r + 2 ≠ 0)).C
-            (vPlusDataOf P (by omega : r + 2 ≠ 0)).gam
+            (vPlusDataOf P (by omega : r + 2 ≠ 0) (by omega)).C
+            (vPlusDataOf P (by omega : r + 2 ≠ 0) (by omega)).gam
             (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)) ∨
         (∃ ε : Fin (r + 2) → Fin 2,
           minusSectorWeight (⟨P, by omega⟩ : HatFermiSetup (r + 2))
@@ -29,8 +29,8 @@ theorem transfer_matrix_full_spectrum_end_to_end (P : IsingParam) (r Nrow : ℕ)
           (checkFermiOf P (by omega : r + 2 ≠ 0))
           (⟨P, by omega⟩ : HatFermiSetup (r + 2))
           (fun ε => checkLambda
-            (vPlusDataOf P (by omega : r + 2 ≠ 0)).C
-            (vPlusDataOf P (by omega : r + 2 ≠ 0)).gam
+            (vPlusDataOf P (by omega : r + 2 ≠ 0) (by omega)).C
+            (vPlusDataOf P (by omega : r + 2 ≠ 0) (by omega)).gam
             (CheckFermi.finsetOfWord ε))
           (fun ε => (⟨P, by omega⟩ : HatFermiSetup (r + 2)).minusLambda P.K2
             (HatFermiSetup.finsetOfBinWord ε)) lam)
@@ -52,8 +52,8 @@ theorem transfer_matrix_full_spectrum_end_to_end (P : IsingParam) (r Nrow : ℕ)
             (checkFermiOf P (by omega : r + 2 ≠ 0))
             (⟨P, by omega⟩ : HatFermiSetup (r + 2))
             (fun ε => checkLambda
-              (vPlusDataOf P (by omega : r + 2 ≠ 0)).C
-              (vPlusDataOf P (by omega : r + 2 ≠ 0)).gam
+              (vPlusDataOf P (by omega : r + 2 ≠ 0) (by omega)).C
+              (vPlusDataOf P (by omega : r + 2 ≠ 0) (by omega)).gam
               (CheckFermi.finsetOfWord ε))
             (fun ε => (⟨P, by omega⟩ : HatFermiSetup (r + 2)).minusLambda P.K2
               (HatFermiSetup.finsetOfBinWord ε)) lam) =
@@ -106,8 +106,8 @@ theorem transfer_matrix_full_spectrum_end_to_end (P : IsingParam) (r Nrow : ℕ)
         plusSectorWeight (checkFermiOf P (by omega : r + 2 ≠ 0))
           (CheckFermi.finsetOfWord ε) = 1 ∧
         lam = ((checkLambda
-          (vPlusDataOf P (by omega : r + 2 ≠ 0)).C
-          (vPlusDataOf P (by omega : r + 2 ≠ 0)).gam
+          (vPlusDataOf P (by omega : r + 2 ≠ 0) (by omega)).C
+          (vPlusDataOf P (by omega : r + 2 ≠ 0) (by omega)).gam
           (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)) ∨
       (∃ ε : Fin (r + 2) → Fin 2,
         minusSectorWeight F (HatFermiSetup.finsetOfBinWord ε) = 1 ∧

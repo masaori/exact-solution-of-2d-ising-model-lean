@@ -84,7 +84,8 @@ theorem TVPlus_actsBy_checkZY (P : IsingParam) {M : ℕ} (hM : M ≠ 0) (μ : �
 /-- **人手 `commutation_V_plus_check_psi`（仮定なし）**:
 `T_{(V^{(+)})}(ψ̌_μ^†) = e^{+γ(θ̃_μ)} ψ̌_μ^†`、`T_{(V^{(+)})}(ψ̌_μ) = e^{-γ(θ̃_μ)} ψ̌_μ`。
 `hT` を `TVPlus_actsBy_checkZY`、`λ_{±,μ}` の指数表示を `lambdaPlusR_eq_exp_gammaTildeC`・`lambdaMinusR_eq_exp_gammaTildeC` で埋める。 -/
-theorem TVPlus_checkPsiDag_checkPsi (hM : M ≠ 0) (μ : ℤ) :
+theorem TVPlus_checkPsiDag_checkPsi (hM : M ≠ 0) (hM2 : 2 ≤ M)
+    (μ : ℤ) (hμ : CheckIndex M μ) :
     TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) (checkPsiDag P.const M μ)
         = Complex.exp (gammaTildeC P M μ) • checkPsiDag P.const M μ
       ∧ TConj (VPlusOfTransferUnits M P.K2_pos (P.K1 : ℂ)) (checkPsi P.const M μ)
@@ -95,7 +96,7 @@ theorem TVPlus_checkPsiDag_checkPsi (hM : M ≠ 0) (μ : ℤ) :
     apply Units.ext
     rw [hunit.unit_spec, VPlusOfTransferUnits_val]
   rw [← hunit_eq]
-  exact TVPlus_checkPsiDag_psi_of_action P M hM μ
+  exact TVPlus_checkPsiDag_psi_of_action P M hM hM2 μ hμ
     (lambdaPlusR_eq_exp_gammaTildeC P hM μ)
     (lambdaMinusR_eq_exp_gammaTildeC P hM μ)
     (TConj_preservesLinComb hunit.unit)

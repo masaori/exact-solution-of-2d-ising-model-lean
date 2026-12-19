@@ -21,7 +21,8 @@ variable {M : ℕ}
 
 /-- **人手 `eigenvalues_of_V_plus` (1)** を具体的な `V^{(+)}` について述べた形:
 `V^{(+)}Q̌_ε = (Λ̌_ε)_ℂ Q̌_ε` かつ `Q̌_εV^{(+)} = (Λ̌_ε)_ℂ Q̌_ε`。 -/
-theorem VPlus_mul_Qproj_checkFermiSetupOf (P : IsingParam) (hM : M ≠ 0) (T : Finset (CheckIdx M)) :
+theorem VPlus_mul_Qproj_checkFermiSetupOf (P : IsingParam) (hM : M ≠ 0)
+    (hM2 : 2 ≤ M) (T : Finset (CheckIdx M)) :
     VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) * (checkFermiSetupOf P hM).Qproj T
         = ((checkBigLambda (checkFermiSetupOf P hM) (fun i => gammaTilde P M i.1)
             (Real.sinh (2 * P.K2)) T : ℝ) : ℂ) • (checkFermiSetupOf P hM).Qproj T
@@ -33,7 +34,7 @@ theorem VPlus_mul_Qproj_checkFermiSetupOf (P : IsingParam) (hM : M ≠ 0) (T : F
     have h := secondTransferPrefactor_base_pos P.K2_pos
     linarith
   -- 二つの鎖の 1 行目が引く `constant_c_value_even_sector` の `V^{(+)} = ((2 sinh 2K_2)^{M/2})_ℂ V̌'`
-  have hVeq := constant_c_value_even_sector_checkFermiSetupOf P hM
+  have hVeq := constant_c_value_even_sector_checkFermiSetupOf P hM hM2
   exact (eigenvalues_of_V_plus (checkFermiSetupOf P hM) P (fun i => gammaTilde P M i.1) (fun _ => rfl)
     (star_ofReal_self P.K1) (star_ofReal_self P.K2star) hs2 hVeq).1 T
 

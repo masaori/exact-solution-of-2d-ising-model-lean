@@ -79,7 +79,8 @@ theorem checkFermiOf_Qproj_eq (P : IsingParam) {r : ℕ} (T : Finset (Fin (r + 1
 
 `C = (2 sinh 2K_2)^{M/2}`、`γ_μ = γ(θ̃_μ)`、`ψ̌` の組は `checkFermiSetupOf`。欄 `hQ` は二つの `Q̌_ε` が同じ行列であること
 （`checkFermiOf_Qproj_eq`）で作る。 -/
-noncomputable def vPlusDataOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) :
+noncomputable def vPlusDataOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0)
+    (hM2 : 2 ≤ M) :
     VPlusData M (checkFermiOf P hM) where
   V := VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
   C := ((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ)
@@ -89,6 +90,7 @@ noncomputable def vPlusDataOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) :
   hVdef := rfl
   hCdef := rfl
   hM := hM
+  hM2 := hM2
   Fs := checkFermiSetupOf P hM
   hFs := rfl
   hQ T := by
@@ -96,7 +98,7 @@ noncomputable def vPlusDataOf (P : IsingParam) {M : ℕ} (hM : M ≠ 0) :
     exact checkFermiOf_Qproj_eq P T
 
 @[simp]
-theorem vPlusDataOf_V (P : IsingParam) (hM : M ≠ 0) :
-    (vPlusDataOf P hM).V = VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) := rfl
+theorem vPlusDataOf_V (P : IsingParam) (hM : M ≠ 0) (hM2 : 2 ≤ M) :
+    (vPlusDataOf P hM hM2).V = VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) := rfl
 
 end Ising2D

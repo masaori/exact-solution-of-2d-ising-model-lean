@@ -352,7 +352,7 @@ theorem quad_physicalSymTransferR_le_lamMax (P : IsingParam) {r : ℕ} (hM2 : 2 
           Fintype.sum_bijective _ CheckFermi.wordFinset_bijective _ _ (fun _ => rfl)
       _ = ∑ T : Finset (Fin (r + 1)), ((L T : ℝ) : ℂ) • (F.Qproj T *ᵥ cvec x) := by
           exact Finset.sum_congr rfl fun T _ => by
-            rw [checkFermiOf_Qproj_eq P T, (VPlus_mul_Qproj_checkFermiSetupOf P _ _).1,
+            rw [checkFermiOf_Qproj_eq P T, (VPlus_mul_Qproj_checkFermiSetupOf P _ hM2 _).1,
               smul_mulVec_tensorPow]
   -- `sum_over_binary_words_entrywise` より `u_k = Σ_ε (w_ε)_k`、`(V^{(+)}u)_k = Σ_ε (Λ̌_ε)_ℂ (w_ε)_k`
   -- （後者は `def_matrix_scalar_multiple` も使う。`((c) • w)_k = c w_k` は定義上の等号）
@@ -482,7 +482,7 @@ theorem exists_even_unit_real_max_eigenvector (P : IsingParam) {r : ℕ} (hM2 : 
   set V := VPlus (r + 1) (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) with hVdef
   set Wc := physicalSymTransferC (r + 1) P.K1 P.K2 with hWc
   -- `max_eigenvalue_of_V_plus_simple` (3): `{y | V^{(+)}y = Λ̌_max y} = im Q̌_{(1,…,1)}`
-  have hE := eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf P (r := r)
+  have hE := eigenspace_VPlus_max_eq_range_Qproj_univ_checkFermiSetupOf P (r := r) hM2
   rw [← checkFermiOf_Qproj_univ_eq P] at hE
   have hEig : ∀ y : Conf (r + 1) → ℂ, (∃ z, y = F.Qproj Finset.univ *ᵥ z) → V *ᵥ y = (L : ℂ) • y :=
     fun y hy => by

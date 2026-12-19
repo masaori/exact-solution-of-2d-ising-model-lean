@@ -58,7 +58,8 @@ namespace Ising2D
 variable {M : ℕ}
 
 /-- **人手 `V_plus_eigenvalues_with_c_value_and_strict_maximum`**。 -/
-theorem V_plus_eigenvalues_with_c_value_and_strict_maximum (P : IsingParam) (hM : M ≠ 0) :
+theorem V_plus_eigenvalues_with_c_value_and_strict_maximum (P : IsingParam)
+    (hM : M ≠ 0) (hM2 : 2 ≤ M) :
     VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
         = ((((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ))
           • matExp (∑ j : Fin M, gammaTildeC P M (finIndexToZZ M j) •
@@ -132,7 +133,7 @@ theorem V_plus_eigenvalues_with_c_value_and_strict_maximum (P : IsingParam) (hM 
   · -- (1) 4 行
     calc VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ)
         = ((((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ)) • F.Vprime g :=
-          constant_c_value_even_sector_checkFermiSetupOf P hM
+          constant_c_value_even_sector_checkFermiSetupOf P hM hM2
                                                         -- `constant_c_value_even_sector`
       _ = ((((2 * Real.sinh (2 * P.K2)) ^ ((M : ℝ) / 2) : ℝ) : ℂ))
             • checkVprime P.const M (gammaTildeC P M) := by
@@ -150,7 +151,7 @@ theorem V_plus_eigenvalues_with_c_value_and_strict_maximum (P : IsingParam) (hM 
                 ((checkFermiOf P hM).nOp j - (1 / 2 : ℂ) • (1 : TensorPow M))) := by
           simp only [checkFermiOf_nOp]                  -- `def_check_number_operator` の `ň_μ := ψ̌_μ^†ψ̌_{M+1-μ}` を右辺から左辺へ
   · -- (1) の「すなわち」: `V_plus_eq_c_exp_sum_gamma_check_number_operator` の `c ∈ ℂ^×` は `((2 sinh 2K_2)^{M/2})_ℂ`
-    obtain ⟨c, hc0, hc⟩ := V_plus_eq_c_exp_sum_gamma_check_number_operator P hM
+    obtain ⟨c, hc0, hc⟩ := V_plus_eq_c_exp_sum_gamma_check_number_operator P hM hM2
     refine ⟨c, hc0, hc, ?_⟩
     -- その式を `def_check_Vprime`・`def_check_number_operator` の定義で `V^{(+)} = cV̌'` と読む
     have hVeq0 : VPlus M (Real.sinh (2 * P.K2)) (P.K1 : ℂ) (P.K2star : ℂ) = c • F.Vprime g := by
@@ -160,7 +161,7 @@ theorem V_plus_eigenvalues_with_c_value_and_strict_maximum (P : IsingParam) (hM 
                                                         -- `constant_c_value_even_sector`
   · -- (2)
     intro T
-    exact (VPlus_mul_Qproj_checkFermiSetupOf P hM T).1  -- `eigenvalues_of_V_plus` (1)
+    exact (VPlus_mul_Qproj_checkFermiSetupOf P hM hM2 T).1  -- `eigenvalues_of_V_plus` (1)
   · -- (3) 前の鎖
     calc LambdaM P (1 / 2) M
         = checkBigLambda F g (Real.sinh (2 * P.K2)) Finset.univ :=
