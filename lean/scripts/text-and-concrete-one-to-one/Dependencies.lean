@@ -13,6 +13,8 @@
   自動生成の補助（`._proof_1`・`.match_1` など）の本体が使うものも、それを生んだ宣言が使うものに数える。
   存在から一つを選ぶ `Classical.choose`・`Exists.choose`（と `choose_spec`）の述語の引数は数えない（`bodyConstants`）。
   使わない束縛の値（`have _h := 補題; …` の `補題`）も数えない（`bodyConstants`）。
+別の `.lake/text-and-concrete-one-to-one/external.tsv` には、同じ数え方で Ising2D の宣言の本体が直接使う
+Ising2D の外の定数を `USES  <宣言>  <定数>` の行で書く。迂回の検査は、具体版から補助宣言をたどって読む。
 -/
 import Ising2D
 open Lean
@@ -152,6 +154,7 @@ def leadingBold (doc : String) : String :=
     | none => false
   -- 親の宣言ごとに、証明が使う宣言を集める。
   let mut uses : Std.HashMap Name (Std.HashSet Name) := {}
+  let mut externalUses : Std.HashMap Name (Std.HashSet Name) := {}
   let mut roots : Std.HashSet Name := {}
   for (n, ci) in env.constants.toList do
     unless inIsing n do continue
@@ -162,12 +165,17 @@ def leadingBold (doc : String) : String :=
     -- 定義を開いて使う定理が使うものに数えるため、定義の分も書き出す（たどるかは compare.ts が決める）。
     let some v := ci.value? (allowOpaque := true) | continue
     let mut s := uses.getD r {}
+    let mut ext := externalUses.getD r {}
     for d in bodyConstants v do
       if inIsing d then
         let dr := rootDecl env d
         if dr != r && inIsing dr then s := s.insert dr
+      else
+        ext := ext.insert d
     uses := uses.insert r s
+    externalUses := externalUses.insert r ext
   let out ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/lean.tsv") .write
+  let externalOut ← IO.FS.Handle.mk (System.FilePath.mk ".lake/text-and-concrete-one-to-one/external.tsv") .write
   for r in roots.toList do
     let some ridx := env.getModuleIdxFor? r | continue
     let m := moduleNames[ridx.toNat]!
@@ -181,3 +189,5 @@ def leadingBold (doc : String) : String :=
     out.putStrLn s!"DECL\t{u}\t{m}\t{kind}\t{if concrete then 1 else 0}\t{bold}"
     for d in (uses.getD r {}).toList do
       out.putStrLn s!"USES\t{u}\t{userName d}"
+    for d in (externalUses.getD r {}).toList do
+      externalOut.putStrLn s!"USES\t{u}\t{d}"
