@@ -149,14 +149,23 @@ theorem realExpPartialSum_bddAbove {a : ℝ} (ha : 0 ≤ a) : BddAbove (Set.rang
 (2) すべての `N` で `E_N(a) ≤ E(a)`。
 (3) `R_N(a) := E(a) − E_N(a) ≥ 0`、`R_N(a) → 0`、`1 ≤ p ≤ q` なら `∑_{m=p}^{q} a^m/m! ≤ R_{p−1}(a)`。 -/
 theorem real_exp_series_converges {a : ℝ} (ha : 0 ≤ a) :
-    (Monotone (nonnegRealExpPartialSum a ha) ∧ BddAbove (Set.range (nonnegRealExpPartialSum a ha)) ∧
-        Tendsto (nonnegRealExpPartialSum a ha) atTop (𝓝 (nonnegRealExpSeriesSum a ha))) ∧
-      (∀ N, nonnegRealExpPartialSum a ha N ≤ nonnegRealExpSeriesSum a ha) ∧
-      ((∀ N, 0 ≤ nonnegRealExpRemainder a ha N) ∧
-        Tendsto (nonnegRealExpRemainder a ha) atTop (𝓝 0) ∧
+    (Monotone (realExpPartialSum a) ∧ BddAbove (Set.range (realExpPartialSum a)) ∧
+        Tendsto (realExpPartialSum a) atTop (𝓝 (realExpSeriesSum a))) ∧
+      (∀ N, realExpPartialSum a N ≤ realExpSeriesSum a) ∧
+      ((∀ N, 0 ≤ realExpSeriesSum a - realExpPartialSum a N) ∧
+        Tendsto (fun N => realExpSeriesSum a - realExpPartialSum a N) atTop (𝓝 0) ∧
         ∀ p q : ℕ, 1 ≤ p → p ≤ q →
           ∑ m ∈ Finset.Icc p q, a ^ m / (Nat.factorial m : ℝ)
-            ≤ nonnegRealExpRemainder a ha (p - 1)) := by
+            ≤ realExpSeriesSum a - realExpPartialSum a (p - 1)) := by
+  change (Monotone (nonnegRealExpPartialSum a ha) ∧
+      BddAbove (Set.range (nonnegRealExpPartialSum a ha)) ∧
+      Tendsto (nonnegRealExpPartialSum a ha) atTop (𝓝 (nonnegRealExpSeriesSum a ha))) ∧
+    (∀ N, nonnegRealExpPartialSum a ha N ≤ nonnegRealExpSeriesSum a ha) ∧
+    ((∀ N, 0 ≤ nonnegRealExpRemainder a ha N) ∧
+      Tendsto (nonnegRealExpRemainder a ha) atTop (𝓝 0) ∧
+      ∀ p q : ℕ, 1 ≤ p → p ≤ q →
+        ∑ m ∈ Finset.Icc p q, a ^ m / (Nat.factorial m : ℝ)
+          ≤ nonnegRealExpRemainder a ha (p - 1))
   have hmono : Monotone (nonnegRealExpPartialSum a ha) :=
     realExpPartialSum_monotone ha                             -- Step 1
   have hbdd : BddAbove (Set.range (nonnegRealExpPartialSum a ha)) :=
