@@ -2919,7 +2919,6 @@ targets=(
   Ising2D.CheckFermiSetup.ann_mul_cre_of_necSuf
   Ising2D.CheckFermiSetup.nOp_sq
   Ising2D.CheckFermiSetup.nOp_mul_self
-  Ising2D.CheckFermiSetup.ite_one_zero_eq_delta_smul
   Ising2D.CheckFermiSetup.anticomm_cre_cre_eq_zero
   Ising2D.CheckFermiSetup.anticomm_cre_ann_eq_zero
   Ising2D.CheckFermiSetup.anticomm_ann_cre_eq_zero

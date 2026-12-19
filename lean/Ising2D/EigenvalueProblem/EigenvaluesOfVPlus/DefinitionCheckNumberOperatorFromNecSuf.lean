@@ -6,7 +6,7 @@
 （対合 `σ(μ) = M+1-μ` で対をなす `NecSuf.numPaired`）の、係数 `TensorPow M`・添字 `𝓜̌`（`CheckIdx M`）の特殊化として得る。
 `Mat(2^M, ℂ)` に 2-捩れが無いことは数学的道具の `eq_zero_of_add_self_eq_zero_tensorPow` を渡す。
 -/
-import Ising2D.EigenvalueProblem.EigenvaluesOfVPlus.DefinitionCheckNumberOperator
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimCheckNumberOperatorUnusedCARForms
 import Ising2D.NecSuf.PairedFermion
 import Ising2D.NecSuf.NumberOperator
 

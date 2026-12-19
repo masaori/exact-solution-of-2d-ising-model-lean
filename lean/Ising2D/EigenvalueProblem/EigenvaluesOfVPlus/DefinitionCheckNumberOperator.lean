@@ -38,7 +38,7 @@
   `[ψ̌_μ^†, ψ̌_ν]_+ = δ_{ν, M+1-μ} I`,
   `[ψ̌_μ, ψ̌_ν]_+ = 0`
 
-は、本文 `anticommutator_of_check_psi` の具体版 `Ising2D.checkPsi_car'` から得る（`CheckFermiSetup.hcc`・`hca`・`haa`）。
+は、本文 `anticommutator_of_check_psi` の具体版 `Ising2D.checkPsi_car'` から得る（`CheckFermiSetup.hcc`・`haa`）。
 -/
 import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionCheckIndexSet
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimCheckFermiActionsUnconditional
@@ -173,19 +173,6 @@ theorem haa (μ ν : ℤ) (hμ : CheckIndex M μ) (hν : CheckIndex M ν) :
     F.psi μ * F.psi ν + F.psi ν * F.psi μ = 0 :=
   (checkPsi_car' F.P F.hM hμ hν).2.2                   -- `anticommutator_of_check_psi` の第 3 式
 
-/-- `[ψ̌_μ^†, ψ̌_ν]_+ = δ_{ν, M+1-μ} I`（`μ, ν ∈ 𝓜̌`）。本文 `anticommutator_of_check_psi` の第 2 式（具体版 `checkPsi_car'`）。
-右辺の `δ I`（係数 `δ ∈ ℂ` のスカラー倍）を、下流が使う `if … then I else O` の形で書く。 -/
-theorem hca (μ ν : ℤ) (hμ : CheckIndex M μ) (hν : CheckIndex M ν) :
-    F.psiDag μ * F.psi ν + F.psi ν * F.psiDag μ
-      = if ν = (M : ℤ) + 1 - μ then (1 : TensorPow M) else 0 := by
-  have h : F.psiDag μ * F.psi ν + F.psi ν * F.psiDag μ
-      = (if ν = (M : ℤ) + 1 - μ then (1 : ℂ) else 0) • (1 : TensorPow M) :=
-    (checkPsi_car' F.P F.hM hμ hν).2.1                 -- `anticommutator_of_check_psi` の第 2 式
-  rw [h]
-  by_cases hc : ν = (M : ℤ) + 1 - μ
-  · rw [if_pos hc, if_pos hc, one_smul_tensorPow]      -- `scalar_multiple_by_one`
-  · rw [if_neg hc, if_neg hc, zero_smul_tensorPow]     -- `zero_scalar_multiple_is_zero_matrix`
-
 /-- `𝓜̌` へ制限した生成演算子。 -/
 noncomputable def cre (i : CheckIdx M) : TensorPow M := F.psiDag i.1
 
@@ -208,27 +195,6 @@ theorem acomm_cre_cre (i j : CheckIdx M) : F.cre i * F.cre j + F.cre j * F.cre i
 theorem acomm_ann_ann (i j : CheckIdx M) : F.ann i * F.ann j + F.ann j * F.ann i = 0 :=
   F.haa ((M : ℤ) + 1 - i.1) ((M : ℤ) + 1 - j.1)
     (CheckIdx.prop' (conjIdx M i)) (CheckIdx.prop' (conjIdx M j))
-
-/-- **本章の要点**（`check_number_operator_idempotent` (2) と
-`check_number_operators_commute` Step 1 が共有する）:
-原文の `δ_{ν, M+1-μ}` は、消滅演算子を共役添字で付け替えると
-Kronecker のデルタ `δ_{μν}` になる。**合同式の書き換えは要らない。** -/
-theorem acomm_cre_ann (i j : CheckIdx M) :
-    F.cre i * F.ann j + F.ann j * F.cre i = if i = j then (1 : TensorPow M) else 0 := by
-  have h : F.cre i * F.ann j + F.ann j * F.cre i
-      = if (conjIdx M j).1 = (M : ℤ) + 1 - i.1 then (1 : TensorPow M) else 0 :=
-    F.hca i.1 (conjIdx M j).1 (CheckIdx.prop' i) (CheckIdx.prop' (conjIdx M j))
-                                                  -- `anticommutator_of_check_psi` の第 2 式（`ν → M+1-ν`）
-  have hiff : (conjIdx M j).1 = (M : ℤ) + 1 - i.1 ↔ i = j := by
-    -- `M+1-ν = M+1-μ ⟺ μ = ν`。`⟹` は `μ ↦ M+1-μ` の単射性（`def_check_number_operator` (1) の対合）
-    constructor
-    · intro hh
-      exact (conjIdx_injective M (Subtype.ext (hh.trans (conjIdx_val i).symm))).symm
-    · intro hh; rw [hh]; rfl
-  rw [h]
-  by_cases hij : i = j
-  · rw [if_pos (hiff.2 hij), if_pos hij]
-  · rw [if_neg (fun hc => hij (hiff.1 hc)), if_neg hij]
 
 /-! ## 原文 `check_number_operator_idempotent` -/
 
@@ -254,16 +220,16 @@ theorem ann_sq (i : CheckIdx M) : F.ann i * F.ann i = 0 :=
   eq_zero_of_add_self_eq_zero_tensorPow _ (F.ann_add_self_eq_zero i)
 
 /-- **原文 `check_number_operator_idempotent` (2)** の第 1 の鎖:
-`ψ̌_μ^†ψ̌_{M+1-μ} + ψ̌_{M+1-μ}ψ̌_μ^† = [ψ̌_μ^†, ψ̌_{M+1-μ}]_+ = δ I = 1_ℂ I = I`。
-`CheckFermiSetup.hca` は反交換関係の右辺 `δ I` を `if … then I else O` の形で書いている（`acomm_cre_ann` は対の添字を
-付け替えた後の形）。このため人手の `δ_{M+1-μ, M+1-μ} = 1_ℂ`（`def_kronecker_delta`）と `1_ℂ I = I`（`scalar_multiple_by_one`）の
-2 行は、`if` の条件が成り立つことによる 1 段（`if_pos rfl`）になる。 -/
+`ψ̌_μ^†ψ̌_{M+1-μ} + ψ̌_{M+1-μ}ψ̌_μ^† = [ψ̌_μ^†, ψ̌_{M+1-μ}]_+ = δ I = 1_ℂ I = I`。 -/
 theorem cre_ann_add_ann_cre_eq_one (i : CheckIdx M) : F.cre i * F.ann i + F.ann i * F.cre i = 1 :=
   calc F.cre i * F.ann i + F.ann i * F.cre i
       = matAnticomm (F.cre i) (F.ann i) := rfl              -- `def_matrix_anticommutator` を右辺から左辺へ
-    _ = (if i = i then (1 : TensorPow M) else 0) := F.acomm_cre_ann i i
+    _ = (if (conjIdx M i).1 = (M : ℤ) + 1 - i.1 then (1 : ℂ) else 0) • (1 : TensorPow M) :=
+          (checkPsi_car' F.P F.hM (CheckIdx.prop' i) (CheckIdx.prop' (conjIdx M i))).2.1
                                                             -- `anticommutator_of_check_psi` の第 2 式（`ν → M+1-μ`）
-    _ = 1 := if_pos rfl                                     -- `def_kronecker_delta` の `i = j` の場合と `scalar_multiple_by_one`
+    _ = (1 : ℂ) • (1 : TensorPow M) := by rw [if_pos (conjIdx_val i)]
+                                                            -- `def_kronecker_delta` の同じ添字の場合
+    _ = 1 := one_smul_tensorPow _                            -- `scalar_multiple_by_one`
 
 /-- **原文 `check_number_operator_idempotent` (2)**: `ψ̌_{M+1-μ} ψ̌_μ^† = I - ň_μ`。人手の 2 行の鎖と 1 対 1。 -/
 theorem ann_mul_cre (i : CheckIdx M) : F.ann i * F.cre i = 1 - F.nOp i :=
@@ -357,25 +323,23 @@ theorem mul_nOp_of_anticommute (X : TensorPow M) (j : CheckIdx M)
 theorem anticomm_cre_cre_eq_zero (i j : CheckIdx M) : matAnticomm (F.cre i) (F.cre j) = 0 :=
   F.acomm_cre_cre i j                                   -- `anticommutator_of_check_psi` の第 1 式
 
-/-- `CheckFermiSetup.hca` が反交換関係の右辺 `δ I` を書く形 `if c then I else O` を、人手の `δ I`（係数 `δ ∈ ℂ` のスカラー倍）へ読み替える。
-人手の式には現れない、場の形と人手の記法をつなぐ段である。 -/
-theorem ite_one_zero_eq_delta_smul (c : Prop) [Decidable c] :
-    (if c then (1 : TensorPow M) else 0) = (if c then (1 : ℂ) else 0) • (1 : TensorPow M) := by
-  by_cases hc : c
-  · rw [if_pos hc, if_pos hc, one_smul_tensorPow]
-                                              -- `scalar_multiple_by_one`
-  · rw [if_neg hc, if_neg hc, zero_smul_tensorPow]
-                                              -- `zero_scalar_multiple_is_zero_matrix`
-
 /-- **原文 `check_number_operators_commute` Step 1** の第 2 式（`μ ≠ ν`）: `[ψ̌_μ^†, ψ̌_{M+1-ν}]_+ = δ I = 0_ℂ I = O`。
 `acomm_cre_ann` は右辺の `δ_{M+1-ν, M+1-μ}` を付け替え後の `δ_{μ,ν}`（`if μ = ν`）で書く。
 付け替え `δ_{M+1-ν, M+1-μ} = δ_{μ,ν}` は人手の直前の `δ` の計算の 1 行目で、`acomm_cre_ann` の中で済んでいる。 -/
 theorem anticomm_cre_ann_eq_zero {i j : CheckIdx M} (hij : i ≠ j) :
     matAnticomm (F.cre i) (F.ann j) = 0 :=
   calc matAnticomm (F.cre i) (F.ann j)
-      = (if i = j then (1 : ℂ) else 0) • (1 : TensorPow M) := by
-          rw [← ite_one_zero_eq_delta_smul]; exact F.acomm_cre_ann i j
+      = (if (conjIdx M j).1 = (M : ℤ) + 1 - i.1 then (1 : ℂ) else 0) • (1 : TensorPow M) :=
+          (checkPsi_car' F.P F.hM (CheckIdx.prop' i) (CheckIdx.prop' (conjIdx M j))).2.1
                                                         -- `anticommutator_of_check_psi` の第 2 式（`ν → M+1-ν`）
+    _ = (if i = j then (1 : ℂ) else 0) • (1 : TensorPow M) := by
+          have hiff : (conjIdx M j).1 = (M : ℤ) + 1 - i.1 ↔ i = j := by
+            constructor
+            · intro hh
+              exact (conjIdx_injective M (Subtype.ext (hh.trans (conjIdx_val i).symm))).symm
+            · intro hh; rw [hh]; rfl
+          simp only [hiff]
+                                                        -- 直前の `δ_{M+1-ν,M+1-μ} = δ_{μ,ν}`
     _ = (0 : ℂ) • (1 : TensorPow M) := by rw [if_neg hij]
                                                         -- 直前の `δ` の計算（`μ ≠ ν`）
     _ = 0 := zero_smul_tensorPow _                      -- `zero_scalar_multiple_is_zero_matrix`（`A → I`）
@@ -390,9 +354,17 @@ theorem anticomm_ann_cre_eq_zero {i j : CheckIdx M} (hij : i ≠ j) :
     _ = F.cre j * F.ann i + F.ann i * F.cre j := add_comm_tensorPow _ _
                                                         -- `matrix_sum_is_commutative`
     _ = matAnticomm (F.cre j) (F.ann i) := rfl          -- `def_matrix_anticommutator` を右辺から左辺へ
-    _ = (if j = i then (1 : ℂ) else 0) • (1 : TensorPow M) := by
-          rw [← ite_one_zero_eq_delta_smul]; exact F.acomm_cre_ann j i
+    _ = (if (conjIdx M i).1 = (M : ℤ) + 1 - j.1 then (1 : ℂ) else 0) • (1 : TensorPow M) :=
+          (checkPsi_car' F.P F.hM (CheckIdx.prop' j) (CheckIdx.prop' (conjIdx M i))).2.1
                                                         -- `anticommutator_of_check_psi` の第 2 式（`μ → ν`, `ν → M+1-μ`）
+    _ = (if j = i then (1 : ℂ) else 0) • (1 : TensorPow M) := by
+          have hiff : (conjIdx M i).1 = (M : ℤ) + 1 - j.1 ↔ j = i := by
+            constructor
+            · intro hh
+              exact (conjIdx_injective M (Subtype.ext (hh.trans (conjIdx_val j).symm))).symm
+            · intro hh; rw [hh]; rfl
+          simp only [hiff]
+                                                        -- 直前の `δ_{M+1-μ,M+1-ν} = δ_{ν,μ}`
     _ = (if i = j then (1 : ℂ) else 0) • (1 : TensorPow M) := by
           simp only [eq_comm]
                                                         -- `def_kronecker_delta`（`i = j` と `j = i` は同値）
