@@ -1,4 +1,5 @@
 import Ising2D
+import Mathlib.Algebra.Ring.Identities
 open Lean
 
 #eval show CoreM Unit from do

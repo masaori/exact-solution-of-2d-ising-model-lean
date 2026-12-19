@@ -1401,7 +1401,7 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 
 | ゴール | 行 | 状態 | 依存 | 備考 |
 |---|---|---|---|---|
-| 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 進行中（本文の証明付き233主張と mathlib の補題候補252組を照合した。未査定400主張、検出した迂回と型未判定が残る） | なし | 補助宣言を介した mathlib 補題の使用まで検出する検査を追加した。型の異なる一般補題の使用を区別するため、複数の型引数を照合する。未査定主張の対応候補を確定し、本文を迂回する具体版の証明を本文の経路に直す |
+| 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 進行中（本文の証明付き251主張と mathlib の補題候補260組を照合した。未査定382主張、検出した迂回と型未判定が残る） | なし | 補助宣言を介した mathlib 補題の使用まで検出する検査を追加した。型の異なる一般補題の使用を区別するため、複数の型引数を照合する。未査定主張の対応候補を確定し、本文を迂回する具体版の証明を本文の経路に直す |
 | 一対一 | 本文の 12/13 の変更に具体版を合わせる: 複素数の exp の四つの主張 | 未着手 | なし | `exp_of_i_pi_is_minus_one`・`exp_of_i_two_pi_integer_is_one`・`complex_exp_of_natural_number_multiple_is_power`・`finite_geometric_sum_in_cc` の具体版を、本文と同じく Euler の公式と指数法則から導く形で置く。主に `MathematicalTools/MatrixExponentialAndCommutators` と `RealSquareRootExponentialAndHyperbolicFunctions`。これらを引く章の具体版の付け替えは、その章の行で行う |
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 進行中（複素絶対値の定義と基本性質 (1)〜(5) を本文へ接続） | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |
 | 一対一 | 数学的道具立ての章の残りの一対一（計算公式・線型空間の一般論・行列の指数関数など） | 進行中（指数級数、クロネッカー積、複素指数、零でない複素数の集合、行列ノルム、列行列、中心化子、逆元の共役、指数関数の零、零行列の積、トレース、基底と次元、双曲線関数の評価、対数積分、正の実数の有限積、指数の部分和、複素共役の有限和・有限積を本文へ接続） | 使う三角関数の性質と exp の四つの主張の具体版（各行の完了は待たない） | `MathematicalTools/` のうち、上の繋がりの行で扱うファイルを除く残りのフォルダ |

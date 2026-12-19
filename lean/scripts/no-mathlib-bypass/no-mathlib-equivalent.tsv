@@ -1,1 +1,11 @@
 # 本文の証明付き主張のラベル<TAB>対応する mathlib 補題が無いと査定した根拠
+onsager_exact_solution	本文の結論は Ising 分配関数の二重極限を特定の γ 積分に等置する。mathlib の Ising・Onsager 定理の検索に該当がなく、一般の極限・積分定理の変数への代入だけでは分配関数の値を固定できない。
+onsager_free_energy_expression	本文の結論は定義済み Λ の対数の極限を γ 積分と 2 sinh(2K₂) の対数の和に同定する。mathlib にこの Λ・γ の関係を結論とする定理はなく、一般の Riemann 和の定理だけでは係数と対数項を定めない。
+partition_function_four_term_formula	本文の結論は Ising 分配関数を二つの運動量族の cosh・sinh 有限積四項で表す。mathlib に Ising・Onsager 定理の該当がなく、一般の和・トレースの定理はこの四項とその符号を単独では定めない。
+second_derivative_log_divergence	本文の結論は定義済み積分 G の二階導関数と (2π)⁻¹ log(1/|κ|) の差を 6/5 以下に抑える具体的評価である。一般の微分・積分定理の特殊化だけでは G の被積分関数に依存する係数と定数や、同時に主張する G の一次導関数の評価を与えない。
+specific_heat_log_divergence	本文の結論は Ising 自由エネルギー f の二階導関数の対数発散を係数 8/π と誤差 45・49 で評価する。mathlib に Ising・Onsager 定理の該当がなく、一般の連鎖律・積分定理の特殊化だけではこれらの定数を導けない。
+det_A_general_theta	本文は固有の γ₁・γ₂ の複素等式と絶対値を使う実等式の二つを示す。mathlib の Matrix.det_fin_two は一般の 2 次行列式を a*d-b*c に展開するだけで、本文の γ₂(θ)γ₂(-θ) の計算と cos²θ+sin²θ=1・双曲線関数の恒等式を経なければ両結論を得られない。Mathlib/ に γ₁・γ₂ の定義もこの結論の補題も無い。
+det_A_theta_tilde	本文の γ₁(θ̃μ)²=1+|γ₂(θ̃μ)|² は、固有の γ₂(−θ̃μ) と γ₂(θ̃μ) の共役関係、および行列式の具体計算を合わせた結論である。mathlib の Matrix.det_fin_two は成分式まで、Complex.normSq 等は絶対値の一般式までで、この二つを代入するだけでは結論にならない。Mathlib/ に γ₁・γ₂ の定義と同じ結論の補題は無い。
+factorization_of_A_theta_general	本文の具体的な B₁(θ)・B₂・A(θ) について B₁(θ)B₂B₁(θ)=A(θ) を示す。mathlib の Matrix.mul_apply は積の各成分を和に展開するだけで、本文の exp(iθ)=cosθ+i sinθ と双曲線係数の恒等式を各成分へ適用しなければ等式にならない。Mathlib/ にこの三行列の定義と同じ結論の補題は無い。
+critical_point_iff_kappa_zero	本文は sinh(2K₁)sinh(2K₂)=1、K₁=K₂*、κ=0 の三条件の同値を示す。mathlib の sub_eq_zero は K₁=K₂* と κ=0 の段だけを扱い、残る同値には本文で定める双対結合定数 K₂* と sinh の積の具体的関係を証明する必要がある。Mathlib/ に双対結合定数の定義と三条件を結ぶ補題は無い。
+gamma_kappa_identity	本文は γ₁(θ)=cosh γ(θ)=cosh κ+2A sin²(θ/2)、sinh²(γ(θ)/2) の式、γ(θ) の arcsinh 表示の三結論を同時に示す。mathlib の cosh 半角公式・sinh 二乗公式・arsinh の逆関数定理は各変形の一部だけで、本文固有の κ・A と γ₁ の関係を代入するだけで三結論を与えない。Mathlib/ にこれらを結ぶ単一定理は無い。
