@@ -122,7 +122,12 @@ theorem matrix_sub_eq_zero_iff {m p : ℕ} (A B : Matrix (Fin m) (Fin p) ℂ) : 
     _ ↔ ∀ i k, A i k - B i k = (0 : Matrix (Fin m) (Fin p) ℂ) i k := by
         simp only [matrix_sub_apply]                                                    -- `def_matrix_difference`
     _ ↔ ∀ i k, A i k - B i k = 0 := by simp only [matrix_zero_apply]                    -- `def_zero_matrix`
-    _ ↔ ∀ i k, A i k = B i k := by simp only [sub_eq_zero]                              -- 移項
+    _ ↔ ∀ i k, A i k = B i k := by
+        apply forall_congr'
+        intro i
+        apply forall_congr'
+        intro k
+        exact sub_eq_zero                                                                -- 成分ごとの移項
     _ ↔ A = B := Matrix.ext_iff                                                         -- 行列の等号は成分ごと
 
 /-- **`matrix_difference_zero_iff_equal`** の数ベクトルの場合（`p = 1`）: `u - w = 0 ⟺ u = w`。 -/
@@ -131,7 +136,10 @@ theorem vec_sub_eq_zero_iff {m : ℕ} (u w : Fin m → ℂ) : u - w = 0 ↔ u = 
       ↔ ∀ i, (u - w) i = (0 : Fin m → ℂ) i := funext_iff               -- 数ベクトルの等号は成分ごと
     _ ↔ ∀ i, u i - w i = (0 : Fin m → ℂ) i := by simp only [vec_sub_apply]  -- `def_matrix_difference`
     _ ↔ ∀ i, u i - w i = 0 := by simp only [vec_zero_apply]                 -- `def_zero_matrix`
-    _ ↔ ∀ i, u i = w i := by simp only [sub_eq_zero]                    -- 移項
+    _ ↔ ∀ i, u i = w i := by
+        apply forall_congr'
+        intro i
+        exact sub_eq_zero                                             -- 成分ごとの移項
     _ ↔ u = w := funext_iff.symm                                        -- 数ベクトルの等号は成分ごと
 
 /-- **`identity_matrix_is_left_unit_of_mat_mult`**（右の因子が数ベクトル）の成分の鎖: `(I v)_i = v_i`。 -/
