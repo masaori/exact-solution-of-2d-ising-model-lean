@@ -1,10 +1,10 @@
 /-
-# `tr(εV^{(+)}) > 0` から `im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`
+# `tr(εV^{(+)}) > 0` から `im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`（参照用）
 
-対応する人手証明（正本は `structured-latex/content/eigenvalue_problem_eigenvector_of_max_eigenvalue.ts`）:
+対応する人手証明は `structured-latex/notes/blocks_unreached_from_final_theorems.ts` に置く。
 
 * `eigenvector_of_max_eigenvalue_claim_trace_positive_implies_even_eigenvector`
-  （ラベル **`max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus`**）
+  （旧ラベル `max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus`）
 
 主張（`K_1, K_2 > 0` は `IsingParam` が持つ。`M_col ≥ 2`）:
 
@@ -55,7 +55,7 @@ open Matrix
 
 variable {M : ℕ}
 
-/-- **人手 `max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus`**:
+/-- 参照用ノートの `max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus`:
 (1) `tr(εV^{(+)}) = (2exp(-K_2)cosh K_1)^{M_col} + (2exp(K_2)sinh K_1)^{M_col} ∈ ℝ_{>0}`、
 (2) `im Q̌_{(1,…,1)} ⊆ 𝓕^{(+)}`。 -/
 theorem max_eigenvector_in_even_sector_via_trace_of_epsilon_V_plus (P : IsingParam) (hM2 : 2 ≤ M) :
