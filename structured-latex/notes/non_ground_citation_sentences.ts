@@ -13,6 +13,23 @@ const MOVED = paragraph<Label>([
 
 export default defineNotes([
   {
+    id: "note_matrix_exp_conjugation_completeness_ancestry",
+    targets: ["matrix_exp_conjugation"],
+    title: { text: "行列指数関数の収束が依拠する完備性" },
+    body: [
+      MOVED,
+      paragraph([
+        "証明の前置きから外した説明: ",
+        math(String.raw`S_N(X)\to\exp(X)`),
+        " と ",
+        math(String.raw`S_N(-X)\to\exp(-X)`),
+        " の収束と、後で使う実指数級数の剰余 ",
+        math(String.raw`R_N(a)\to 0`),
+        " の根拠は実数の完備性（〔matrix_completeness〕および〔real_exp_series_converges〕）へ遡る。",
+      ]),
+    ],
+  },
+  {
     id: "note_norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four_sqrt_explanation",
     targets: ["norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four"],
     title: { text: "ノルムの平方根の存在" },
