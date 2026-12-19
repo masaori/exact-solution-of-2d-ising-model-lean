@@ -87,6 +87,7 @@ theorem sum_norm_matrix_exp_term_le (A : Matrix n n 𝕂) (N : ℕ) :
     ∑ m ∈ Finset.range (N + 1), ‖((Nat.factorial m : 𝕂))⁻¹ • A ^ m‖
       ≤ ‖(1 : Matrix n n 𝕂)‖ + realExpSeriesSum ‖A‖ := by
   have hE := (real_exp_series_converges (norm_nonneg A)).2.1 N  -- `real_exp_series_converges` (2)（`a → ‖A‖`）
+  change realExpPartialSum ‖A‖ N ≤ realExpSeriesSum ‖A‖ at hE
   -- `E_N(‖A‖)` の `m = 0` の項は `‖A‖^0/0! = 1`
   have hEN : realExpPartialSum ‖A‖ N
       = ∑ m ∈ Finset.range N, ‖A‖ ^ (m + 1) / (Nat.factorial (m + 1) : ℝ) + 1 := by

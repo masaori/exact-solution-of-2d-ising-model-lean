@@ -8,8 +8,9 @@
 
 | 人手 | Lean |
 | --- | --- |
-| `E_N(a) := ∑_{m=0}^{N} a^m/m!` | `realExpPartialSum`（和は `Finset.range (N + 1)`、`m!` は `def_factorial` の `Nat.factorial`） |
-| (1) の極限 `E(a) := lim_{N→∞} E_N(a)` | `realExpSeriesSum`（`limUnder atTop`。収束する列での値が人手の `lim` に当たることは `def_matrix_norm` の `limUnder_matrix_eq_of_tendsto` と同じ読み方） |
+| `E_N(a) := ∑_{m=0}^{N} a^m/m!` | `nonnegRealExpPartialSum`（和は `Finset.range (N + 1)`、`m!` は `def_factorial` の `Nat.factorial`） |
+| (1) の極限 `E(a) := lim_{N→∞} E_N(a)` | `nonnegRealExpSeriesSum`（`limUnder atTop`。収束する列での値が人手の `lim` に当たることは `def_matrix_norm` の `limUnder_matrix_eq_of_tendsto` と同じ読み方） |
+| `R_N(a) := E(a)-E_N(a)` | `nonnegRealExpRemainder` |
 | Step 1 `E_{N+1}(a) − E_N(a) = a^{N+1}/(N+1)! ≥ 0` | `realExpPartialSum_succ_sub`・`realExpPartialSum_monotone` |
 | Step 2 の比の評価 `a^{m+1}/(m+1)! = (a/(m+1))·a^m/m! ≤ ½·a^m/m!`（`m ≥ m_0 ≥ 2a`） | `real_exp_term_succ_le_half` の 2 段 |
 | Step 2 の帰納法 `a^{m_0+k}/(m_0+k)! ≤ (½)^k a^{m_0}/m_0!` | `real_exp_term_le_geometric` |
@@ -40,6 +41,18 @@ noncomputable def realExpPartialSum (a : ℝ) (N : ℕ) : ℝ :=
 /-- 人手 `real_exp_series_converges` (1) の極限 `E(a) := lim_{N→∞} E_N(a)`（Lean の `lim` は `limUnder atTop`）。 -/
 noncomputable def realExpSeriesSum (a : ℝ) : ℝ :=
   limUnder atTop (realExpPartialSum a)
+
+/-- **`def_real_exp_series`**: `a ≥ 0` における部分和 `E_N(a)`。 -/
+noncomputable def nonnegRealExpPartialSum (a : ℝ) (_ha : 0 ≤ a) (N : ℕ) : ℝ :=
+  ∑ m ∈ Finset.range (N + 1), a ^ m / (Nat.factorial m : ℝ)
+
+/-- **`def_real_exp_series`**: `a ≥ 0` における極限 `E(a)`。 -/
+noncomputable def nonnegRealExpSeriesSum (a : ℝ) (ha : 0 ≤ a) : ℝ :=
+  limUnder atTop (nonnegRealExpPartialSum a ha)
+
+/-- **`def_real_exp_series`**: `a ≥ 0` における剰余 `R_N(a)`。 -/
+noncomputable def nonnegRealExpRemainder (a : ℝ) (ha : 0 ≤ a) (N : ℕ) : ℝ :=
+  nonnegRealExpSeriesSum a ha - nonnegRealExpPartialSum a ha N
 
 /-- 各項 `a^m/m!` は `a ≥ 0` なら非負。 -/
 theorem real_exp_term_nonneg {a : ℝ} (ha : 0 ≤ a) (m : ℕ) : 0 ≤ a ^ m / (Nat.factorial m : ℝ) :=
@@ -136,37 +149,46 @@ theorem realExpPartialSum_bddAbove {a : ℝ} (ha : 0 ≤ a) : BddAbove (Set.rang
 (2) すべての `N` で `E_N(a) ≤ E(a)`。
 (3) `R_N(a) := E(a) − E_N(a) ≥ 0`、`R_N(a) → 0`、`1 ≤ p ≤ q` なら `∑_{m=p}^{q} a^m/m! ≤ R_{p−1}(a)`。 -/
 theorem real_exp_series_converges {a : ℝ} (ha : 0 ≤ a) :
-    (Monotone (realExpPartialSum a) ∧ BddAbove (Set.range (realExpPartialSum a)) ∧
-        Tendsto (realExpPartialSum a) atTop (𝓝 (realExpSeriesSum a))) ∧
-      (∀ N, realExpPartialSum a N ≤ realExpSeriesSum a) ∧
-      ((∀ N, 0 ≤ realExpSeriesSum a - realExpPartialSum a N) ∧
-        Tendsto (fun N => realExpSeriesSum a - realExpPartialSum a N) atTop (𝓝 0) ∧
+    (Monotone (nonnegRealExpPartialSum a ha) ∧ BddAbove (Set.range (nonnegRealExpPartialSum a ha)) ∧
+        Tendsto (nonnegRealExpPartialSum a ha) atTop (𝓝 (nonnegRealExpSeriesSum a ha))) ∧
+      (∀ N, nonnegRealExpPartialSum a ha N ≤ nonnegRealExpSeriesSum a ha) ∧
+      ((∀ N, 0 ≤ nonnegRealExpRemainder a ha N) ∧
+        Tendsto (nonnegRealExpRemainder a ha) atTop (𝓝 0) ∧
         ∀ p q : ℕ, 1 ≤ p → p ≤ q →
           ∑ m ∈ Finset.Icc p q, a ^ m / (Nat.factorial m : ℝ)
-            ≤ realExpSeriesSum a - realExpPartialSum a (p - 1)) := by
-  have hmono := realExpPartialSum_monotone ha                -- Step 1
-  have hbdd := realExpPartialSum_bddAbove ha                 -- Step 2
+            ≤ nonnegRealExpRemainder a ha (p - 1)) := by
+  have hmono : Monotone (nonnegRealExpPartialSum a ha) :=
+    realExpPartialSum_monotone ha                             -- Step 1
+  have hbdd : BddAbove (Set.range (nonnegRealExpPartialSum a ha)) :=
+    realExpPartialSum_bddAbove ha                              -- Step 2
   -- Step 3: 単調非減少かつ上に有界な実数列は収束する（`ℝ` の連続性）
   have hsup := tendsto_atTop_ciSup hmono hbdd
-  have hlim : Tendsto (realExpPartialSum a) atTop (𝓝 (realExpSeriesSum a)) := by
-    rw [realExpSeriesSum, hsup.limUnder_eq]
+  have hlim : Tendsto (nonnegRealExpPartialSum a ha) atTop
+      (𝓝 (nonnegRealExpSeriesSum a ha)) := by
+    rw [nonnegRealExpSeriesSum, hsup.limUnder_eq]
     exact hsup
   -- Step 4: 単調非減少な収束列の極限はその上限
-  have hle : ∀ N, realExpPartialSum a N ≤ realExpSeriesSum a := hmono.ge_of_tendsto hlim
+  have hle : ∀ N, nonnegRealExpPartialSum a ha N ≤ nonnegRealExpSeriesSum a ha :=
+    hmono.ge_of_tendsto hlim
   refine ⟨⟨hmono, hbdd, hlim⟩, hle, fun N => sub_nonneg.mpr (hle N), ?_, ?_⟩
   · -- Step 5: `E_N(a) → E(a)` より `R_N(a) → 0`
-    simpa using (tendsto_const_nhds (x := realExpSeriesSum a)).sub hlim
+    change Tendsto (fun N => nonnegRealExpSeriesSum a ha - nonnegRealExpPartialSum a ha N)
+      atTop (𝓝 0)
+    simpa using (tendsto_const_nhds (x := nonnegRealExpSeriesSum a ha)).sub hlim
   · -- Step 5 の 3 行の鎖
     intro p q hp hpq
     obtain ⟨p', rfl⟩ : ∃ p', p = p' + 1 := ⟨p - 1, by omega⟩
     calc ∑ m ∈ Finset.Icc (p' + 1) q, a ^ m / (Nat.factorial m : ℝ)
-        = realExpPartialSum a q - realExpPartialSum a p' := by
+        = nonnegRealExpPartialSum a ha q - nonnegRealExpPartialSum a ha p' := by
           have hIcc : Finset.Icc (p' + 1) q = Finset.Ico (p' + 1) (q + 1) := by
             ext m; simp only [Finset.mem_Icc, Finset.mem_Ico]; omega
-          rw [realExpPartialSum, realExpPartialSum,
+          rw [nonnegRealExpPartialSum, nonnegRealExpPartialSum,
             ← Finset.sum_range_add_sum_Ico _ (show p' + 1 ≤ q + 1 by omega), hIcc]
           ring                                              -- `E_N(a) = ∑_{m=0}^{N} a^m/m!` の差
-      _ ≤ realExpSeriesSum a - realExpPartialSum a p' := by linarith [hle q]  -- (2)
-      _ = realExpSeriesSum a - realExpPartialSum a (p' + 1 - 1) := by rw [Nat.add_sub_cancel]
+      _ ≤ nonnegRealExpSeriesSum a ha - nonnegRealExpPartialSum a ha p' := by
+          linarith [hle q]                                  -- (2)
+      _ = nonnegRealExpRemainder a ha (p' + 1 - 1) := by
+          rw [Nat.add_sub_cancel]
+          rfl
 
 end Ising2D

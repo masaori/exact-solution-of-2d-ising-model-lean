@@ -14,6 +14,7 @@ export default defineBlocks([
     kind: "definition",
     title: { text: "非負実数の指数級数の部分和・極限・剰余" },
     labels: ["def_real_exp_series"],
+    lean: ["Ising2D.nonnegRealExpPartialSum", "Ising2D.nonnegRealExpSeriesSum", "Ising2D.nonnegRealExpRemainder"],
     statement: [
       paragraph([
         math(String.raw`a \in \mathbb{R}_{\ge 0}`),

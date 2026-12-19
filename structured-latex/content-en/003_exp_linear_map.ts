@@ -14,6 +14,7 @@ export default defineBlocks([
     kind: "definition",
     title: { text: "Partial sums, limit and remainder of the exponential series of a nonnegative real number" },
     labels: ["def_real_exp_series"],
+    lean: ["Ising2D.nonnegRealExpPartialSum", "Ising2D.nonnegRealExpSeriesSum", "Ising2D.nonnegRealExpRemainder"],
     statement: [
       paragraph([
         "Let ",
