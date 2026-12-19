@@ -131,3 +131,16 @@ real_symmetric_matrix_moves_between_factors_of_sum_of_products	Matrix.dotProduct
 # Matrix.toBilin' の成分表示と数ベクトルの関数等式を使う。
 real_bilinear_value_is_additive_in_right_vector	LinearMap.BilinForm.add_right	0:Real
 real_bilinear_value_is_additive_in_left_vector	LinearMap.BilinForm.add_left	0:Real
+# 引数を x/2 として二倍角の式を読む。
+sinh_double_angle_formula	Real.sinh_two_mul	-
+sinh_derivative	Real.hasDerivAt_sinh	-
+cosh_derivative	Real.hasDerivAt_cosh	-
+# sinh と arsinh の相互逆性を Equiv の両側逆元法則から読む。
+sinh_equation_solved_by_arcsinh	Real.sinhEquiv	-
+arcsinh_derivative	Real.hasDerivAt_arsinh	-
+# 非負の引数について絶対値を外す。
+cosh_monotone_on_nonnegative	Real.cosh_le_cosh	-
+sinh_at_least_argument	Real.self_le_sinh_iff	-
+inclusion_zz_to_rr_of_power_of_two	Int.cast_pow	0:Real
+# 非負の実数では平方の大小と元の大小が同値である。
+nonnegative_real_order_from_squares	sq_le_sq₀	0:Real
