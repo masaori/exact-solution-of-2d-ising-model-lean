@@ -94,3 +94,18 @@ W_real_has_positive_entries	本文は W の全成分の正値性を Wℝ の定�
 W_is_real_symmetric_positive_definite	本文は W の全成分が実数、転置対称、正定値、可逆という四性質を同時に示す。一般の行列の正定値・合同変換・可逆性の定理は、W を構成する転送行列の具体係数と対称化の関係を単独では決定しない。
 cosh_sinh_coefficient_conversion_for_hat	本文は奇セクターの具体行列 H₁⁽⁻⁾・H₂ と整数運動量の Ẑμ・Ŷμ について、四種類の n 重交換子を n の奇偶ごとに exp(±iθμ)、K₁^n、(2K₂*)^n の係数で同定する。mathlib の一般の ad の冪や双曲線関数の補題は、これら行列間の交換関係と運動量位相を計算しないため四つの結論を与えない。
 cosh_sinh_coefficient_conversion_for_check	本文は偶セクターの具体行列 H₁⁽⁺⁾・H₂ と半整数運動量の Žμ・Y̌μ について、四種類の n 重交換子を n の奇偶ごとに exp(±iθ̃μ)、K₁^n、(2K₂*)^n の係数で同定する。mathlib の一般の ad の冪や双曲線関数の補題は、これら行列間の交換関係と運動量位相を計算しないため四つの結論を与えない。
+conjugate_transpose_of_pauli_x	本文は具体的な二次 Pauli 行列 σˣ の共役転置が σˣ 自身に等しいと示す。mathlib の Matrix.conjTranspose_apply は成分を転置して共役にする一般式までで、σˣ の四成分 0・1 を代入して固定点であることを計算する必要がある。Mathlib/ にこの具体行列の結論を述べる補題は無い。
+conjugate_transpose_of_pauli_y	本文は具体的な二次 Pauli 行列 σʸ の共役転置が σʸ 自身に等しいと示す。mathlib の Matrix.conjTranspose_apply は成分式までで、σʸ の非対角成分 i・−i を入れ替え、Complex.conj_I と符号反転の式で一致を計算する必要がある。Mathlib/ にこの具体行列の結論を述べる補題は無い。
+conjugate_transpose_of_pauli_z	本文は具体的な二次 Pauli 行列 σᶻ の共役転置が σᶻ 自身に等しいと示す。mathlib の Matrix.conjTranspose_apply は成分式までで、σᶻ の四成分 1・0・−1 を代入して固定点であることを計算する必要がある。Mathlib/ にこの具体行列の結論を述べる補題は無い。
+kronecker_product_rule	本文は M 個の二次行列についてクロネッカー積の積の規則、単位行列、数ベクトルへの作用の三結論を示す。mathlib の Matrix.mul_kronecker_mul は二因子の行列積の式だけで、本文の M 重の添字付け、単位行列の式、ベクトル作用と多重和の積への変換を一度の特殊化では与えない。Mathlib/ に結論全体の補題は無い。
+kronecker_multilinear	本文は M 重クロネッカー積の任意の第 j 因子で有限線型結合を外へ出す式、単一スカラー倍の式、数ベクトル版の同じ式を示す。mathlib の二因子の kroneckerMap 加法・スカラー倍補題だけでは、任意位置の第 j 因子と有限和、およびベクトル版までを一度の特殊化では与えない。Mathlib/ に結論全体の補題は無い。
+kronecker_transpose	本文は M 個の二次行列のクロネッカー積を転置すると各因子を転置した M 重クロネッカー積になると示す。mathlib の Matrix.kroneckerMap_transpose は二因子の式であり、本文の M 重の具体的な添字付けに従う全因子の式へは反復計算が要る。Mathlib/ にこの M 重の結論の補題は無い。
+kronecker_of_real_entry_matrices_has_real_entries	本文は各因子が実数成分を持つ M 重クロネッカー積の全成分が実数であると示す。mathlib の二因子のクロネッカー積の成分式だけでは、本文の M 重の番号付けに従う成分を実数の有限積として同定し、その複素包含を構成する計算まで与えない。Mathlib/ にこの M 重の結論の補題は無い。
+sum_of_multiplicities_over_distinct_eigenvalues_of_W	本文は具体的な転送行列 W の異なる固有値 λ に対し、偶・奇セクターの射影重みから定義した重複度 mλ の総和を 2^M_col と示す。一般の有限次元行列の重複度総和定理を使うにも、この mλ が抽象的な代数的重複度と一致すること、両セクターの重み付き射影が全空間を尽くすことを具体的に示す必要があり、定理の単純な代入では本文の結論にならない。
+sum_of_nonnegative_vector_and_its_epsilon_real_image_is_nonzero	本文は具体的な行反転行列 ε_R と、非負成分を持つ非零ベクトル u について u+ε_Ru≠0 を示す。一般のベクトル和・順序の補題だけでは、ε_R が各成分を非負のまま置換する作用と u の正成分が和で消えないことを固定できない。
+V1_plus_exponential_representation	本文は有限和で定めた第一転送行列 V₁⁽⁺⁾ を、境界項を含む具体的な生成子 H₁⁽⁺⁾ の行列指数と同定する。一般の指数関数の合同性は、両方の定義に現れる Jordan–Wigner 作用素の和と境界項の一致を単独では決定しない。
+V2_exponential_representation	本文は Jordan–Wigner 表示の第二転送行列 V₂ を、具体的な係数 (2s₂)^(M/2) と生成子 H₂ の行列指数によって表す。一般の指数関数・スカラー倍の補題は、V₂ の表示の有限和が H₂ と一致することを単独では決定しない。
+W_on_weighted_check_Q	本文は偶セクターの重み χ⁽⁺⁾ と射影 Q̌ について W(χQ̌)=(χQ̌)W=(χΛ̌)Q̌ を両側で示し、χ=1 の場合も述べる。一般のスカラー倍・固有射影の補題は、W が偶セクターで V⁽⁺⁾ と一致する関係と、Q̌ の固有値 Λ̌ を単独では与えない。
+W_on_weighted_hat_Q	本文は奇セクターの重み χ⁽⁻⁾ と射影 Q̂ について W(χQ̂)=(χQ̂)W=(χΛ̂)Q̂ を両側で示し、χ=1 の場合も述べる。一般のスカラー倍・固有射影の補題は、W が奇セクターで V⁽⁻⁾ と一致する関係と、Q̂ の固有値 Λ̂ を単独では与えない。
+V1_plus_square_root_property	Matrix.exp_nsmul と Matrix.exp_add_of_commute は指数行列の積を変形するだけで、本文の V₁⁽⁺⁾ の平方根性には指数の係数の計算と V1_plus_exponential_representation による転送行列への同定が要る。
+V1_minus_square_root_property	Matrix.exp_nsmul と Matrix.exp_add_of_commute は指数行列の積を変形するだけで、本文の V₁⁽⁻⁾ の平方根性には指数の係数の計算と def_V1_minus による転送行列への同定が要る。
