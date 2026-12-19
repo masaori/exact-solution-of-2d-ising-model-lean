@@ -83,16 +83,27 @@ partial def isComplexMatrixType (e : Expr) (fuel : Nat := 12) : MetaM Bool := do
     return ← isComplexMatrixType unfolded (fuel - 1)
   return false
 
-/-- 行列積の結合律を、複素正方行列の Semigroup インスタンスから直接取り出す経路。 -/
-def directComplexMatrixAssoc? (e : Expr) : MetaM Bool := do
+def complexMatrixLawLabel? (name : Name) : Option String :=
+  if name == ``Semigroup.mul_assoc then some "mat_mult_associative"
+  else if [``Distrib.left_distrib, ``Semiring.left_distrib].contains name then
+    some "mat_mult_distributes_over_sum_in_right_factor"
+  else if [``Distrib.right_distrib, ``Semiring.right_distrib].contains name then
+    some "mat_mult_distributes_over_sum_in_left_factor"
+  else none
+
+/-- 複素正方行列の演算律を、mathlib のインスタンスの射影から直接取り出す経路。 -/
+def directComplexMatrixLaw? (e : Expr) : MetaM (Option (String × Name)) := do
   let fn := e.getAppFn
-  unless fn.isConst && fn.constName! == ``Semigroup.mul_assoc do return false
+  unless fn.isConst do return none
+  let name := fn.constName!
+  let some label := complexMatrixLawLabel? name | return none
   let env ← getEnv
-  let some info := env.getProjectionFnInfo? ``Semigroup.mul_assoc | return false
-  unless info.fromClass do return false
+  let some info := env.getProjectionFnInfo? name | return none
+  unless info.fromClass do return none
   let args := e.getAppArgs
-  unless info.numParams < args.size && !args.isEmpty do return false
-  return ← isComplexMatrixType args[0]!
+  unless info.numParams < args.size && !args.isEmpty do return none
+  if ← isComplexMatrixType args[0]! then return some (label, name)
+  return none
 
 /-- 複素数の体の主張と同じ等式を返すクラス射影を、通常の演算射影と区別する。 -/
 def directComplexFieldAxiom? (e : Expr) : MetaM (Option Name) := do
@@ -105,8 +116,7 @@ def directComplexFieldAxiom? (e : Expr) : MetaM (Option Name) := do
   unless info.fromClass do return none
   let args := e.getAppArgs
   unless info.numParams < args.size && !args.isEmpty do return none
-  let typeArg := args[0]!.getAppFn
-  unless typeArg.isConst && typeArg.constName! == ``Complex do return none
+  unless ← isComplexScalarType args[0]! do return none
   let some ci := env.find? name | return none
   let proof ← forallTelescope ci.type fun _ body => isProp body
   return if proof then some name else none
@@ -117,8 +127,8 @@ partial def complexFieldAxiomsAux (e : Expr) :
   modify fun (seen, found) => (seen.insert e, found)
   if let some name ← directComplexFieldAxiom? e then
     modify fun (seen, found) => (seen, found.insert ("complex_numbers_form_a_field", name))
-  if ← directComplexMatrixAssoc? e then
-    modify fun (seen, found) => (seen, found.insert ("mat_mult_associative", ``Semigroup.mul_assoc))
+  if let some law ← directComplexMatrixLaw? e then
+    modify fun (seen, found) => (seen, found.insert law)
   match e with
   | .app f a =>
     if let .lam _ _ b _ := f then
@@ -163,6 +173,12 @@ theorem alternateInstanceAxiomForNegativeTest (a b c : ℂ) :
   let alternate : AddSemigroup ℂ := inferInstance
   exact alternate.add_assoc a b c
 
+private abbrev ComplexFieldAliasForNegativeTest := ℂ
+
+theorem fieldAliasAssocForNegativeTest (a b c : ComplexFieldAliasForNegativeTest) :
+    (a + b) + c = a + (b + c) :=
+  (inferInstance : Field ComplexFieldAliasForNegativeTest).add_assoc a b c
+
 theorem ordinaryComplexOperationForPositiveTest (z : ℂ) : z + 0 = z :=
   add_zero z
 
@@ -180,6 +196,22 @@ theorem matrixCoefficientAliasForNegativeTest
     (A B C : Matrix (Fin 2) (Fin 2) ComplexAliasForNegativeTest) :
     A * B * C = A * (B * C) :=
   (inferInstance : Semigroup (Matrix (Fin 2) (Fin 2) ComplexAliasForNegativeTest)).mul_assoc A B C
+
+theorem matrixLeftDistribProjectionForNegativeTest (A B C : Ising2D.TensorPow 1) :
+    A * (B + C) = A * B + A * C :=
+  (inferInstance : Distrib (Ising2D.TensorPow 1)).left_distrib A B C
+
+theorem matrixRightDistribProjectionForNegativeTest (A B C : Ising2D.TensorPow 1) :
+    (A + B) * C = A * C + B * C :=
+  (inferInstance : Distrib (Ising2D.TensorPow 1)).right_distrib A B C
+
+theorem matrixSemiringDistribProjectionForNegativeTest (A B C : Ising2D.TensorPow 1) :
+    A * (B + C) = A * B + A * C :=
+  (inferInstance : Semiring (Ising2D.TensorPow 1)).left_distrib A B C
+
+theorem matrixSemiringRightDistribProjectionForNegativeTest (A B C : Ising2D.TensorPow 1) :
+    (A + B) * C = A * C + B * C :=
+  (inferInstance : Semiring (Ising2D.TensorPow 1)).right_distrib A B C
 
 theorem realAssocProjectionForPositiveTest (a b c : ℝ) :
     a * b * c = a * (b * c) :=
@@ -201,6 +233,10 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
   let some alternateValue := alternate.value? (allowOpaque := true) | throwError "別インスタンスの負テストの証明が無い"
   unless (← complexFieldAxioms alternateValue).contains ("complex_numbers_form_a_field", ``AddSemigroup.add_assoc) do
     throwError "別インスタンスからの体公理の直接射影を検出できない"
+  let some fieldAlias := env.find? ``fieldAliasAssocForNegativeTest | throwError "複素数型の略記の負テストが無い"
+  let some fieldAliasValue := fieldAlias.value? (allowOpaque := true) | throwError "複素数型の略記の負テストの証明が無い"
+  unless (← complexFieldAxioms fieldAliasValue).contains ("complex_numbers_form_a_field", ``AddSemigroup.add_assoc) do
+    throwError "複素数型の略記から体公理の射影を検出できない"
   let some matrixAssoc := env.find? ``matrixAssocProjectionForNegativeTest | throwError "行列積の負テストが無い"
   let some matrixAssocValue := matrixAssoc.value? (allowOpaque := true) | throwError "行列積の負テストの証明が無い"
   unless (← complexFieldAxioms matrixAssocValue).contains ("mat_mult_associative", ``Semigroup.mul_assoc) do
@@ -213,6 +249,26 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
   let some matrixAliasValue := matrixAlias.value? (allowOpaque := true) | throwError "係数型の略記の負テストの証明が無い"
   unless (← complexFieldAxioms matrixAliasValue).contains ("mat_mult_associative", ``Semigroup.mul_assoc) do
     throwError "係数型の略記から行列積の結合律の直接射影を検出できない"
+  let some matrixLeftDistrib := env.find? ``matrixLeftDistribProjectionForNegativeTest | throwError "行列積の左分配律の負テストが無い"
+  let some matrixLeftDistribValue := matrixLeftDistrib.value? (allowOpaque := true) | throwError "行列積の左分配律の負テストの証明が無い"
+  unless (← complexFieldAxioms matrixLeftDistribValue).contains
+      ("mat_mult_distributes_over_sum_in_right_factor", ``Distrib.left_distrib) do
+    throwError "行列積の左分配律の直接射影を検出できない"
+  let some matrixRightDistrib := env.find? ``matrixRightDistribProjectionForNegativeTest | throwError "行列積の右分配律の負テストが無い"
+  let some matrixRightDistribValue := matrixRightDistrib.value? (allowOpaque := true) | throwError "行列積の右分配律の負テストの証明が無い"
+  unless (← complexFieldAxioms matrixRightDistribValue).contains
+      ("mat_mult_distributes_over_sum_in_left_factor", ``Distrib.right_distrib) do
+    throwError "行列積の右分配律の直接射影を検出できない"
+  let some matrixSemiringDistrib := env.find? ``matrixSemiringDistribProjectionForNegativeTest | throwError "Semiring の分配律の負テストが無い"
+  let some matrixSemiringDistribValue := matrixSemiringDistrib.value? (allowOpaque := true) | throwError "Semiring の分配律の負テストの証明が無い"
+  unless (← complexFieldAxioms matrixSemiringDistribValue).contains
+      ("mat_mult_distributes_over_sum_in_right_factor", ``Semiring.left_distrib) do
+    throwError "Semiring から分配律の直接射影を検出できない"
+  let some matrixSemiringRightDistrib := env.find? ``matrixSemiringRightDistribProjectionForNegativeTest | throwError "Semiring の右分配律の負テストが無い"
+  let some matrixSemiringRightDistribValue := matrixSemiringRightDistrib.value? (allowOpaque := true) | throwError "Semiring の右分配律の負テストの証明が無い"
+  unless (← complexFieldAxioms matrixSemiringRightDistribValue).contains
+      ("mat_mult_distributes_over_sum_in_left_factor", ``Semiring.right_distrib) do
+    throwError "Semiring から右分配律の直接射影を検出できない"
   let some realAssoc := env.find? ``realAssocProjectionForPositiveTest | throwError "実数の正テストが無い"
   let some realAssocValue := realAssoc.value? (allowOpaque := true) | throwError "実数の正テストの証明が無い"
   unless (← complexFieldAxioms realAssocValue).isEmpty do
