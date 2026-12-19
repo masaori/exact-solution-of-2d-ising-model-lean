@@ -87,4 +87,23 @@ mat_mult_vector_difference	Matrix.mul_sub	3:Complex
 mat_mult_vector_difference	Matrix.mulVec_sub	2:Complex
 matrix_times_adjugate_two_by_two	Matrix.mul_adjugate	1:Complex
 adjugate_times_matrix_two_by_two	Matrix.adjugate_mul	1:Complex
+# 行列式の非零性から逆元のインスタンスを作り、本文の余因子行列の表示へ戻す。
 two_sided_inverse_of_two_by_two_with_nonzero_det	Matrix.invertibleOfDetInvertible	1:Complex
+# 対角行列を対角成分から作る行列へ書き換え、列行列の成分と積の可換律を使う。
+column_matrix_times_diagonal_matrix_scales_columns	Matrix.mul_diagonal	2:Complex
+i_times_negated_real_is_negation_of_i_times	mul_neg	0:Complex
+# a+a=2a には複素数の 1+1=2 の具体版を使う。
+sum_plus_difference_is_twice_first_in_cc	add_add_sub_cancel	0:Complex
+sum_minus_difference_is_twice_second_in_cc	add_sub_sub_cancel	0:Complex
+twice_times_inverse_of_two_is_original_in_cc	mul_inv_cancel_right₀	0:Complex
+# 実数の余弦・正弦を複素数へ含める式を使う。
+exp_of_negative_i_real_as_cos_minus_i_sin	Complex.cos_sub_sin_I	-
+negative_i_times_complex_is_negation_of_i_times	neg_mul	0:Complex
+# 外側の負号を左因子へ移し、実数の負号の複素数への包含を使う。
+negation_of_i_times_negated_real_is_i_times	neg_mul_neg	0:Complex
+complex_exp_of_natural_number_multiple_is_power	Complex.exp_nat_mul	-
+exp_of_i_pi_is_minus_one	Complex.exp_pi_mul_I	-
+# 本文の整数から実数への包含と標準の cast の一致を使う。
+exp_of_i_two_pi_integer_is_one	Complex.exp_int_mul_two_pi_mul_I	-
+# 区間の端点を読み替え、r-r^(n+1)=r(1-r^n) を使う。
+finite_geometric_sum_in_cc	geom_sum_Ico'	0:Complex
