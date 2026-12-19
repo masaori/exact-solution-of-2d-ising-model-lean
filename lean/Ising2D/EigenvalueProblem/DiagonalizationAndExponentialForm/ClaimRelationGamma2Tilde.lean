@@ -17,9 +17,8 @@
   `θ` が実数でありさえすれば成り立つ」と書いている）。
 * 人手証明の `|γ_2(θ~_μ)|` は `Ising2D.absGamma2 K θ := √(normSq(γ_2(θ)))` として置く
   （`Complex.normSq` は既存ファイルで使われている API）。
-* (3)(4)(5) の偏角と複素平方根 `√`（`def_sqrt_cc`）の本文どおりの形と、(1)〜(5) を束ねた主の宣言 `relation_of_gamma_2_theta_tilde` は
-  `ClaimRelationGamma2TildeAllParts.lean` にある。このファイルの `sq_absGamma2` は (4) の最初の鎖 `-γ_2γ_2(-θ) = (|γ_2|^2)_ℂ` で、
-  (4) の本体の鎖 `sqrtCC_neg_gamma2_mul_gamma2_neg` がこれを引く。
+* (3) の `|γ_2(θ~_μ)| > 0` は `absGamma2_thetaTilde_pos` で示す。行列式の証明は同じ主張を `ClaimRelationGamma2TildeAllParts.lean` の `relation_of_gamma_2_theta_tilde_abs_pos` から使う。
+* 偏角と複素平方根の表示は `RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimGamma2PolarAndSqrt.lean` にある。
 * (2) の狭義の負は、人手の `0 < |γ_2(θ)|^2` の 3 行の鎖と `-|γ_2(θ)|^2 < 0` の 2 行の鎖を
   `absGamma2_thetaTilde_sq_pos`・`neg_absGamma2_thetaTilde_sq_neg` の `calc` と 1 対 1 に置く。
   人手の二乗は `def_power_of_real_number` の冪（`m = 2`）で、Lean の `r ^ 2`（`Monoid.npow`）である。

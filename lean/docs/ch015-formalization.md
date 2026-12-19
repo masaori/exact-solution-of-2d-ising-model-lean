@@ -27,14 +27,10 @@
 | `Ising2D.absGamma2`（`ClaimRelationGamma2Tilde.lean`） | `|γ_2(θ)| := √(normSq γ_2(θ))` | `relation_of_gamma_2_theta_tilde` |
 | `Ising2D.gamma2_neg_thetaTilde_eq` | (1) `γ_2(-θ~) = -conj γ_2(θ~)` | 同 (1) |
 | `Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq` | (2) `γ_2(θ~)γ_2(-θ~) = (-|γ_2|^2)_ℂ`（右辺は実数 `-|γ_2|^2` の像） | 同 (2) |
-| `Ising2D.sq_absGamma2` | (4) の最初の鎖 `-γ_2(θ~)γ_2(-θ~) = (|γ_2|^2)_ℂ`（(4) の本体の鎖 `sqrtCC_neg_gamma2_mul_gamma2_neg` が引く） | 同 (4) |
-| **`Ising2D.relation_of_gamma_2_theta_tilde`**（`ClaimRelationGamma2TildeAllParts.lean`） | **(1)〜(5) と `γ_2(-θ~) ≠ 0` を束ねた主の宣言** | **`relation_of_gamma_2_theta_tilde`** |
-| `Ising2D.arg_gamma2_mul_gamma2_neg`（同） | (3) `s_{[0,2π)}(pr_2(φ_polar(γ_2(θ)γ_2(-θ)))) = π`（`arg^{[0,2π)}` を `def_abs_arg` の定義で展開した形） | 同 (3) |
-| `Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg`（同） | (4) `√(-γ_2(θ)γ_2(-θ)) = |γ_2(θ)|`（`√` は `def_sqrt_cc` の `Ising2D.sqrtCC`） | 同 (4) |
-| `Ising2D.sqrtCC_gamma2_mul_gamma2_neg`（同） | (5) `√(γ_2(θ)γ_2(-θ)) = i|γ_2(θ)|` | 同 (5) |
-| `Ising2D.phiPolar_ofReal_neg_of_pos` / `phiPolar_ofReal_of_pos`（同） | `φ_polar((-r)_ℂ) = [(r,π)]_∼`・`φ_polar(r_ℂ) = [(r,0)]_∼`（`r > 0`） | 同 (3)(4) の準備の鎖 |
-| `Ising2D.absGamma2_pos_of_ne_zero` | `γ_2(θ) ≠ 0` なら `|γ_2(θ)| > 0`（人手の (2) の狭義部分の前置きの 3 段: `def_abs_arg`、`abs_basic_properties` (3)、ℝ の順序。導出は `Ising2D.absGamma2_pos_of_ne_zero_of_necSuf`（`NecSuf.absOf_pos` から）） | 同 (4) の `|γ_2| > 0` |
-| `Ising2D.absGamma2_thetaTilde_pos` | `|γ_2(θ~_μ)| > 0`（`absGamma2_pos_of_ne_zero` を `gamma_2_theta_tilde_nonzero` に当てたもの） | 同 (4) |
+| `Ising2D.relation_of_gamma_2_theta_tilde_abs_pos`（`ClaimRelationGamma2TildeAllParts.lean`） | (3) `|γ_2(θ~_μ)| > 0`。行列式の証明が使う形 | `relation_of_gamma_2_theta_tilde` (3) |
+| `Ising2D.gamma2_relation_with_polar_and_sqrt`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimGamma2PolarAndSqrt.lean`） | 偏角・複素平方根を含む表示（参照用） | 本文では使わない |
+| `Ising2D.absGamma2_pos_of_ne_zero` | `γ_2(θ) ≠ 0` なら `|γ_2(θ)| > 0`（人手の (2) の狭義部分の前置きの 3 段: `def_abs_arg`、`abs_basic_properties` (3)、ℝ の順序。導出は `Ising2D.absGamma2_pos_of_ne_zero_of_necSuf`（`NecSuf.absOf_pos` から）） | 同 (3) の `|γ_2| > 0` |
+| `Ising2D.absGamma2_thetaTilde_pos` | `|γ_2(θ~_μ)| > 0`（`absGamma2_pos_of_ne_zero` を `gamma_2_theta_tilde_nonzero` に当てたもの） | 同 (3) |
 | `Ising2D.absGamma2_thetaTilde_sq_pos` | `0 < |γ_2(θ~_μ)|^2`（人手の 3 行の鎖と 1 対 1 の `calc`） | 同 (2) の狭義部分 |
 | `Ising2D.neg_absGamma2_thetaTilde_sq_neg` | `-|γ_2(θ~_μ)|^2 < 0`（人手の 2 行の鎖と 1 対 1 の `calc`） | 同 (2) の狭義部分 |
 | `Ising2D.absGamma2_thetaTilde_sq_pos_of_necSuf` / `neg_absGamma2_thetaTilde_sq_neg_of_necSuf`（`ClaimRelationGamma2TildeFromNecSuf.lean`） | 上の 2 つを必要十分版 `NecSuf.sq_pos_of_pos_chain`・`neg_neg_of_pos_chain` の `R := ℝ` の特殊化として導出した版 | 同 (2) の狭義部分 |
@@ -127,11 +123,9 @@
   Ising 模型の定数も効いていない。整数運動量が `M θ_μ = 2μ·π`（偶数倍）であることと対比すると、
   008 章が臨界点で場合分けを強いられた原因がこの偶奇の 1 点にあると分かる。
   正値性の側で使うのは `c_1, s_1, c_2, s_2^* > 0` の 4 つだけである。
-- **`relation_of_gamma_2_theta_tilde` の (1)〜(5) に効いているのは `w = -conj z` の 1 本だけ。**
-  `γ_2` の具体形も `θ` が半整数運動量であることも `M` も効かない。
-  `z ≠ 0` が効くのは狭義の不等号（`|γ_2| > 0`）だけで、等式は `z = 0` でも成り立つ。
-  さらに、人手証明が `arg^{[0,2π)}` 分岐の複素平方根 `def_sqrt_cc` を経由して (3)(4)(5) を出す部分は、
-  **「2 乗が何になるか」だけを述べれば分岐の議論が完全に消える**（本形式化はそうしている）。
+- **`relation_of_gamma_2_theta_tilde` の (1)(2)(3) では、負角の共役と非零性が中心である。**
+  `γ_2(-θ~_μ) = -\overline{γ_2(θ~_μ)}` と `γ_2(θ~_μ) ≠ 0` から、積の表示と絶対値の正値性を得る。
+  偏角と複素平方根の表示は最終定理が使わないため参照用に置く。
 - **`A(θ~_μ)` の固有値・固有ベクトル・対角化に効いているのは、
   「行列が `!![g,a;-b,g]` の形（対角成分が等しい）」「`ab = -s^2` を満たす `s` が取れる」「`2s ≠ 0`」の 3 つと、
   固有値が `g ± s` に限る段と `det P ≠ 0` の段での「係数に零因子が無いこと」だけ**で、係数は**任意の可換環**でよい。
@@ -151,14 +145,8 @@
 
 ## 3. 形式化できなかった主張とその理由
 
-**無い。** 章 015 の 9 主張はすべて形式化した。ただし 1 点目は形式化の形が人手証明と異なる。2 点目は人手証明の本文から退避した側なので、形式化の対象に無い。
+**本文の主張は具体版に対応する。** 採用しない偏角と複素平方根の表示は参照用の Lean ファイルに置く。
 
-1. **`relation_of_gamma_2_theta_tilde` (3)（`arg^{[0,2π)}(γ_2γ_2(-θ~)) = π`）に直接の対応物を置いていない。**
-   これは人手証明が (4)(5) を `def_sqrt_cc`（偏角 `[0,2π)` の一価な複素平方根）から導くための
-   中間段階である。本形式化は複素平方根関数を導入せず、(4)(5) を 2 乗の等式
-   （`sq_absGamma2`）として述べるので、偏角の計算が不要になる。
-   「積が負の実数である」という (3) の内容自体は (2)（`gamma2_mul_gamma2_neg_eq_neg_absSq` と
-   `absGamma2_thetaTilde_pos`）で述べてある。(−) セクターの章の `ClaimEigenvectorAGeneralTheta.lean` も同じ方針である。
 2. **固有値を尽くす証明は参照用にある。**
    本文が使う固有ベクトルの式 `A v_± = λ_± v_±` は `AMat_mulVec_eigen_pos/neg` で述べる。
 
