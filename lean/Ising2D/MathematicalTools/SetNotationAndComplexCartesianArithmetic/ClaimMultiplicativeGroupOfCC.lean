@@ -36,6 +36,7 @@
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNumbers
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionNonzeroComplexNumbers
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexInverse
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionSetAndAlgebraNotation
@@ -107,6 +108,14 @@ theorem multiplicative_group_of_cc_chain_mul_ne_zero (z w : ℂ) (hz : z ≠ 0) 
     rw [product_of_sums_of_two_squares_identity a b c d]; exact h12  -- `product_of_sums_of_two_squares_identity`
   rw [complex_mk_mul_mk]                                           -- `z w = (ac − bd, ad + bc)`（`definition_of_cc` の積）
   exact (multiplicative_group_of_cc_chain_ne_zero_iff _ _).2 hsum   -- 再び上の同値
+
+/-- `ℂˣ` が複素数の積について閉じることを、定義した集合の上で述べる。 -/
+theorem multiplicative_group_of_cc_chain_mul_mem (z w : ℂ)
+    (hz : z ∈ nonzeroComplexNumbers) (hw : w ∈ nonzeroComplexNumbers) :
+    z * w ∈ nonzeroComplexNumbers :=
+  (mem_nonzeroComplexNumbers _).2
+    (multiplicative_group_of_cc_chain_mul_ne_zero z w
+      ((mem_nonzeroComplexNumbers z).1 hz) ((mem_nonzeroComplexNumbers w).1 hw))
 
 /-- **`multiplicative_group_of_cc`** の証明の `1_ℂ ∈ ℂ^×`。 -/
 theorem multiplicative_group_of_cc_chain_one_ne_zero : (1 : ℂ) ≠ 0 := by
@@ -188,7 +197,10 @@ theorem multiplicative_group_of_cc :
       (∀ a b : ℝ, (⟨a, b⟩ : ℂ) ≠ 0 →
         (⟨a, b⟩ : ℂ)⁻¹ = ⟨a / (a ^ 2 + b ^ 2), -b / (a ^ 2 + b ^ 2)⟩) ∧
       (∀ z : ℂ, z ≠ 0 → z⁻¹ = 1 / z) := by
-  refine ⟨multiplicative_group_of_cc_chain_mul_ne_zero, complex_multiplication_is_associative,
+  refine ⟨(fun z w hz hw => (mem_nonzeroComplexNumbers _).1
+      (multiplicative_group_of_cc_chain_mul_mem z w
+        ((mem_nonzeroComplexNumbers z).2 hz) ((mem_nonzeroComplexNumbers w).2 hw))),
+    complex_multiplication_is_associative,
     ⟨multiplicative_group_of_cc_chain_one_ne_zero, complex_one_is_multiplicative_identity⟩, ?_,
     multiplicative_group_of_cc_chain_inv_eq, multiplicative_group_of_cc_chain_one_div⟩
   intro z hz

@@ -347,6 +347,7 @@ z\cdot 1_{\mathbb{C}}
       tex: "\\mathbb{C}^{\\times}\\text{: definition}",
     },
     labels: ["def_nonzero_complex_numbers"],
+    lean: ["Ising2D.nonzeroComplexNumbers", "Ising2D.mem_nonzeroComplexNumbers"],
     statement: [
       paragraph([
         "For ",
