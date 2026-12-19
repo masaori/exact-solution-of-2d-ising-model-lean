@@ -1031,8 +1031,8 @@ theorem epsilon_mul_identity_eq_identity_mul_epsilon (M : ℕ) : epsilon M * 1 =
                                                         -- `identity_matrix_is_left_unit_of_mat_mult`
 
 /-- **原文 (4)** の `εA_ν = A_νε`。本文の二つのスカラー倍の可換性を使う。 -/
-theorem commute_epsilon_defFactor (T : Finset (Fin M)) (ν : Fin M) :
-    epsilon M * F.defFactor T ν = F.defFactor T ν * epsilon M := by
+theorem commute_epsilon_coefFactor (T : Finset (Fin M)) (ν : Fin M) :
+    epsilon M * F.coefFactor T ν = F.coefFactor T ν * epsilon M := by
   have hn : epsilon M * F.nOp ν = F.nOp ν * epsilon M := F.commute_epsilon_nOp ν
                                                         -- 上の `εň_ν = ň_νε`（`μ → ν`）
   have h1 : epsilon M * (1 - F.nOp ν) = (1 - F.nOp ν) * epsilon M :=
@@ -1041,27 +1041,27 @@ theorem commute_epsilon_defFactor (T : Finset (Fin M)) (ν : Fin M) :
                                                         -- （`G → ε`、`X → I`、`W → ň_ν`。仮定は `εI = Iε` と `εň_ν = ň_νε`）
   have h2 := mul_smul_comm_of_commute_tensorPow (epsC T ν) (epsilon M) (F.nOp ν) hn
   have h3 := mul_smul_comm_of_commute_tensorPow (1 - epsC T ν) (epsilon M) (1 - F.nOp ν) h1
-  calc epsilon M * F.defFactor T ν
-      = epsilon M * (epsC T ν • F.nOp ν + (1 - epsC T ν) • (1 - F.nOp ν)) := by rw [F.defFactor_eq_weighted_sum]
+  calc epsilon M * F.coefFactor T ν
+      = epsilon M * (epsC T ν • F.nOp ν + (1 - epsC T ν) • (1 - F.nOp ν)) := rfl
     _ = epsilon M * (epsC T ν • F.nOp ν) + epsilon M * ((1 - epsC T ν) • (1 - F.nOp ν)) :=
       mul_add_matrix_tensorPow _ _ _
     _ = (epsC T ν • F.nOp ν) * epsilon M + ((1 - epsC T ν) • (1 - F.nOp ν)) * epsilon M := by rw [h2, h3]
     _ = (epsC T ν • F.nOp ν + (1 - epsC T ν) • (1 - F.nOp ν)) * epsilon M :=
       (add_mul_matrix_tensorPow _ _ _).symm
-    _ = F.defFactor T ν * epsilon M := by rw [F.defFactor_eq_weighted_sum]
+    _ = F.coefFactor T ν * epsilon M := rfl
 
 /-- **原文 (4) 後半**の `Q̌_ε` の鎖（人手の `M_col` が Lean の `r + 1`）。 -/
 theorem commute_epsilon_Qproj_succ {r : ℕ} (F : CheckFermi (r + 1)) (T : Finset (Fin (r + 1))) :
     epsilon (r + 1) * F.Qproj T = F.Qproj T * epsilon (r + 1) :=
   calc epsilon (r + 1) * F.Qproj T
-      = epsilon (r + 1) * finiteMatrixProduct r (fun ν => F.defFactor T ν) := by rw [Qproj_succ]
-                                                        -- `Q̌_ε` の定義（冒頭）
-    _ = finiteMatrixProduct r (fun ν => F.defFactor T ν) * epsilon (r + 1) :=
+      = epsilon (r + 1) * finiteMatrixProduct r (fun ν => F.coefFactor T ν) := rfl
+                                                        -- `Q̌_ε` の定義
+    _ = finiteMatrixProduct r (fun ν => F.coefFactor T ν) * epsilon (r + 1) :=
         matrix_commuting_with_each_factor_commutes_with_finite_product_tensorPow r _ _
-          fun ν => F.commute_epsilon_defFactor T ν
+          fun ν => F.commute_epsilon_coefFactor T ν
                                                         -- `matrix_commuting_with_each_factor_commutes_with_finite_product`
                                                         -- （`n → 2^{M_col}`、`r → M_col`、`X → ε`、`A_j → R_j^{(ε(j))}`）
-    _ = F.Qproj T * epsilon (r + 1) := by rw [Qproj_succ] -- `Q̌_ε` の定義（冒頭）を右辺から左辺へ
+    _ = F.Qproj T * epsilon (r + 1) := rfl              -- `Q̌_ε` の定義を右辺から左辺へ
 
 /-- **原文 (4) 後半**: `ε Q̌_ε = Q̌_ε ε`。人手の主張は `M_col ≥ 2` で、それは `M = r + 1` の場合
 `commute_epsilon_Qproj_succ`（人手の鎖）である。`M = 0` は人手の主張の外で、`Q̌ = I` なので `εI = Iε`（下流が `M` を限らないため）。 -/

@@ -2750,7 +2750,7 @@ targets=(
   Ising2D.CheckFermi.commute_epsilon_nOp_of_necSuf
   Ising2D.CheckFermi.defFactor
   Ising2D.CheckFermi.epsilon_mul_identity_eq_identity_mul_epsilon
-  Ising2D.CheckFermi.commute_epsilon_defFactor
+  Ising2D.CheckFermi.commute_epsilon_coefFactor
   Ising2D.CheckFermi.Qproj_eq_finProdLeft_defFactor
   Ising2D.CheckFermi.commute_epsilon_Qproj_succ
   Ising2D.CheckFermi.commute_epsilon_Qproj_succ_of_necSuf

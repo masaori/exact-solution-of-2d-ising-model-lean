@@ -149,7 +149,7 @@ export default defineBlocks([
     origin: { path: "structured-latex/content/018_even_sector_closing.ts", ordinal: 3 },
     title: { tex: String.raw`\varepsilon \text{ は } \check{Z}, \check{Y}, \check\psi \text{ と反可換}` },
     labels: ["epsilon_anticommutes_with_check_Z_Y"],
-    lean: ["Ising2D.epsilon_anticomm_checkZ", "Ising2D.epsilon_anticomm_checkY", "Ising2D.epsilon_anticomm_checkZ_succ", "Ising2D.epsilon_anticomm_checkY_succ", "Ising2D.epsilon_anticomm_phase_sum", "Ising2D.epsilon_anticomm_checkPsiDag", "Ising2D.epsilon_anticomm_checkPsi", "Ising2D.epsilon_anticomm_two_term", "Ising2D.CheckFermi.commute_epsilon_nOp", "Ising2D.CheckFermi.commute_epsilon_defFactor", "Ising2D.CheckFermi.epsilon_mul_identity_eq_identity_mul_epsilon", "Ising2D.CheckFermi.commute_epsilon_Qproj", "Ising2D.CheckFermi.commute_epsilon_Qproj_succ"],
+    lean: ["Ising2D.epsilon_anticomm_checkZ", "Ising2D.epsilon_anticomm_checkY", "Ising2D.epsilon_anticomm_checkZ_succ", "Ising2D.epsilon_anticomm_checkY_succ", "Ising2D.epsilon_anticomm_phase_sum", "Ising2D.epsilon_anticomm_checkPsiDag", "Ising2D.epsilon_anticomm_checkPsi", "Ising2D.epsilon_anticomm_two_term", "Ising2D.CheckFermi.commute_epsilon_nOp", "Ising2D.CheckFermi.commute_epsilon_coefFactor", "Ising2D.CheckFermi.epsilon_mul_identity_eq_identity_mul_epsilon", "Ising2D.CheckFermi.commute_epsilon_Qproj", "Ising2D.CheckFermi.commute_epsilon_Qproj_succ"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),
