@@ -108,20 +108,6 @@ theorem gamma2_integer_step1_a_mul_b (θ : ℝ) :
         rw [complex_numbers_form_a_field_mul_one, complex_numbers_form_a_field_mul_one]
                                                        -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
 
-/-- **人手証明 `gamma_2_theta_integer_momentum_nonzero` の Step 1**: `a(θ) ≠ 0_ℂ`。 -/
-theorem gamma2_integer_step1_a_ne_zero (θ : ℝ) :
-    Complex.I * Complex.exp (Complex.I * (θ : ℂ)) * (P.const.s2star : ℂ) ≠ 0 := by
-  intro ha
-  have h10 : (1 : ℂ) = 0 :=
-    calc (1 : ℂ)
-        = (Complex.I * Complex.exp (Complex.I * (θ : ℂ)) * (P.const.s2star : ℂ)) *
-            ((-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * ((P.const.s2star⁻¹ : ℝ) : ℂ)) :=
-          (gamma2_integer_step1_a_mul_b P θ).symm
-      _ = 0 * ((-Complex.I) * Complex.exp (-(Complex.I * (θ : ℂ))) * ((P.const.s2star⁻¹ : ℝ) : ℂ)) := by
-          rw [ha]
-      _ = 0 := complex_zero_times_is_zero _
-  exact complex_numbers_form_a_field_chain_one_ne_zero h10
-
 /-- **人手証明 `gamma_2_theta_integer_momentum_nonzero` の Step 1**（零点の必要条件）: `γ_2(θ) = 0_ℂ` なら
 `c_1cos θ = s_1c_2` かつ `sin θ = 0`。本文の同値の鎖の左から右への向き（6 段）で、`w(θ)` の成分の鎖と、
 `a(θ)w(θ) = 0_ℂ` から `w(θ) = 0_ℂ` への鎖（6 行）と、`-sin θ = 0` から `sin θ = 0` への鎖（3 行）を踏む。 -/

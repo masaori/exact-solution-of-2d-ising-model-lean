@@ -2260,7 +2260,7 @@ X^{k+1}P
     kind: "definition",
     title: { tex: String.raw`\text{Index set } \hat{\mathcal{M}} := \{1, \dots, M_{\mathrm{col}}\} \text{ of integer momenta and the conjugate index } \bar\mu` },
     labels: ["def_hat_index_set"],
-    lean: ["Ising2D.IntegerMomentumIndex", "Ising2D.IntegerMomentumNonzeroIndex", "Ising2D.integerMomentumConjugateIndex", "Ising2D.integerMomentumNonzeroIndex_subset", "Ising2D.integerMomentumConjugateIndex_zero", "Ising2D.integerMomentumConjugateIndex_nonzero", "Ising2D.integerMomentumConjugateIndex_closed", "Ising2D.integerMomentum_pair_iff", "Ising2D.integerMomentum_delta_pair", "Ising2D.integerMomentum_self_conjugate_iff"],
+    lean: ["Ising2D.IntegerMomentumIndex", "Ising2D.IntegerMomentumNonzeroIndex", "Ising2D.integerMomentumConjugateIndex", "Ising2D.integerMomentumNonzeroIndex_subset", "Ising2D.integerMomentumConjugateIndex_zero", "Ising2D.integerMomentumConjugateIndex_nonzero", "Ising2D.integerMomentumConjugateIndex_closed", "Ising2D.integerMomentum_pair_iff", "Ising2D.integerMomentum_delta_pair"],
     statement: [
       paragraph([
         "Let ",
@@ -2318,22 +2318,6 @@ X^{k+1}P
           ", ",
           math(String.raw`\delta^{(M_{\mathrm{col}})}_{(\mu+\nu,\,0)} = \delta_{\nu,\,\bar\mu}`),
           " (the right-hand side is the usual Kronecker delta).",
-        ],
-        [
-          math(
-            String.raw`\text{Self-conjugate indices:}\quad \mu \in \hat{\mathcal{M}} \implies \left(\bar\mu = \mu \iff \mu = M_{\mathrm{col}}\ \text{or}\ 2\mu = M_{\mathrm{col}}\right)`,
-          ),
-          ". That is, the self-conjugate indices are only the zero mode ",
-          math(String.raw`\mu = M_{\mathrm{col}}`),
-          " and, when ",
-          math(String.raw`M_{\mathrm{col}}`),
-          " is even, ",
-          math(String.raw`\mu = M_{\mathrm{col}}/2`),
-          "; the other indices split into pairs ",
-          math(String.raw`\{\mu, \bar\mu\}`),
-          " (",
-          math(String.raw`\mu \neq \bar\mu`),
-          ").",
         ],
         [
           math(String.raw`\text{Involutivity of the conjugate index:}\quad \mu \in \hat{\mathcal{M}} \implies \bar{\bar\mu} = \mu`),
@@ -2439,31 +2423,6 @@ X^{k+1}P
         math(String.raw`\delta^{(M_{\mathrm{col}})}_{(\mu+\nu,0)} = 1 \iff \mu+\nu \equiv 0 \pmod{M_{\mathrm{col}}}`),
         ", and by the equivalence just shown this is equivalent to ",
         math(String.raw`\nu = \bar\mu`),
-        ".",
-      ]),
-      paragraph([
-        "Self-conjugate indices. If ",
-        math(String.raw`\mu = M_{\mathrm{col}}`),
-        ", then by definition ",
-        math(String.raw`\bar\mu = M_{\mathrm{col}} = \mu`),
-        ". If ",
-        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
-        ", then ",
-        math(String.raw`\bar\mu = \mu \iff M_{\mathrm{col}} - \mu = \mu \iff M_{\mathrm{col}} = 2\mu`),
-        " (adding or subtracting ",
-        math(String.raw`\mu`),
-        " on both sides in ",
-        math(String.raw`\mathbb Z`),
-        "). Conversely, if ",
-        math(String.raw`2\mu = M_{\mathrm{col}}`),
-        ", then ",
-        math(String.raw`\mu = M_{\mathrm{col}} - \mu \leq M_{\mathrm{col}} - 1`),
-        " (",
-        math(String.raw`\mu \geq 1`),
-        "), so ",
-        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
-        ", and by the equivalence just shown, ",
-        math(String.raw`\bar\mu = \mu`),
         ".",
       ]),
       paragraph([
@@ -7915,7 +7874,7 @@ g
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\theta_\mu) \neq 0\ (\mu \in \hat{\mathcal{M}}^{\circ})` },
     labels: ["gamma_2_theta_integer_momentum_nonzero"],
-    lean: ["Ising2D.cos_thetaInteger_eq_neg_one_of_sin_eq_zero", "Ising2D.gamma2_thetaInteger_ne_zero", "Ising2D.gamma2_integer_step1_a_mul_b", "Ising2D.gamma2_integer_step1_a_ne_zero", "Ising2D.gamma2_integer_step1_first_equation_iff", "Ising2D.gamma2_integer_step1_zero"],
+    lean: ["Ising2D.cos_thetaInteger_eq_neg_one_of_sin_eq_zero", "Ising2D.gamma2_thetaInteger_ne_zero", "Ising2D.gamma2_integer_step1_a_mul_b", "Ising2D.gamma2_integer_step1_first_equation_iff", "Ising2D.gamma2_integer_step1_zero"],
     statement: [
       paragraph([
         "With the notation of ",
@@ -8047,29 +8006,6 @@ a(\theta)\,b(\theta)
 \end{aligned}`,
       ),
       paragraph([
-        "Hence ",
-        math(String.raw`a(\theta) \neq 0_{\mathbb{C}}`),
-        ". Indeed, if we assume ",
-        math(String.raw`a(\theta) = 0_{\mathbb{C}}`),
-        ", then",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-1_{\mathbb{C}}
-&= a(\theta)\,b(\theta)
-   \quad (\because \text{the preceding chain}) \\
-&= 0_{\mathbb{C}}\,b(\theta)
-   \quad (\because \text{assumption } a(\theta) = 0_{\mathbb{C}}) \\
-&= 0_{\mathbb{C}}
-   \quad (\because \blkref{complex_zero_times_is_zero})
-\end{aligned}`,
-      ),
-      paragraph([
-        ", which contradicts ",
-        math(String.raw`1_{\mathbb{C}} \neq 0_{\mathbb{C}}`),
-        " (",
-        ref("complex_numbers_form_a_field"),
-        "). ",
         math(String.raw`a(\theta)\,w(\theta) = 0_{\mathbb{C}}`),
         " and ",
         math(String.raw`w(\theta) = 0_{\mathbb{C}}`),
@@ -12394,7 +12330,7 @@ T(\hat\psi_\mu)
     kind: "definition",
     title: { tex: String.raw`\hat{V}' \text{}` },
     labels: ["def_hat_Vprime"],
-    lean: ["Ising2D.HatFermiSetup.Vprime", "Ising2D.HatFermiSetup.Xop", "Ising2D.HatFermiSetup.VprimeUnits", "Ising2D.HatFermiSetup.Vprime_mul_exp_neg_Xop", "Ising2D.HatFermiSetup.exp_neg_Xop_mul_Vprime", "Ising2D.HatFermiSetup.Xop_nonzero_and_zero_mode"],
+    lean: ["Ising2D.HatFermiSetup.Vprime", "Ising2D.HatFermiSetup.Xop", "Ising2D.HatFermiSetup.VprimeUnits", "Ising2D.HatFermiSetup.Vprime_mul_exp_neg_Xop", "Ising2D.HatFermiSetup.exp_neg_Xop_mul_Vprime"],
     statement: [
       paragraph([
         "With the notation of ",

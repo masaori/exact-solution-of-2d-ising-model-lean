@@ -1,4 +1,4 @@
-import { defineNotes, paragraph, math, displayMath, ref } from "../schema.ts";
+import { defineNotes, paragraph, math, displayMath, ref, list } from "../schema.ts";
 import type { Label } from "../schema.ts";
 
 // 本文の主張から外した、どのブロックも使わない項目とその証明。文書本体ではない。
@@ -11,6 +11,93 @@ const UNUSED = paragraph<Label>([
 ]);
 
 export default defineNotes([
+  {
+    id: "note_integer_momentum_self_conjugacy_unused",
+    targets: ["def_hat_index_set"],
+    title: { text: "整数運動量の自己共役な添字の分類" },
+    body: [
+      UNUSED,
+      paragraph(["〔def_hat_index_set〕から移した自己共役な添字の分類。"]),
+      list([
+        [
+          math(
+            String.raw`\text{自己共役な添字：}\quad \mu \in \hat{\mathcal{M}} \implies \left(\bar\mu = \mu \iff \mu = M_{\mathrm{col}}\ \text{または}\ 2\mu = M_{\mathrm{col}}\right)`,
+          ),
+          "。すなわち自己共役な添字は、零モード ",
+          math(String.raw`\mu = M_{\mathrm{col}}`),
+          " と、",
+          math(String.raw`M_{\mathrm{col}}`),
+          " が偶数のときの ",
+          math(String.raw`\mu = M_{\mathrm{col}}/2`),
+          " だけであり、それ以外の添字は ",
+          math(String.raw`\{\mu, \bar\mu\}`),
+          "（",
+          math(String.raw`\mu \neq \bar\mu`),
+          "）の対に分かれる。",
+        ],
+      ]),
+      paragraph([
+        "自己共役な添字。",
+        math(String.raw`\mu = M_{\mathrm{col}}`),
+        " なら定義より ",
+        math(String.raw`\bar\mu = M_{\mathrm{col}} = \mu`),
+        "。",
+        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
+        " なら、",
+        math(String.raw`\bar\mu = \mu \iff M_{\mathrm{col}} - \mu = \mu \iff M_{\mathrm{col}} = 2\mu`),
+        "（",
+        math(String.raw`\mathbb Z`),
+        " で両辺に ",
+        math(String.raw`\mu`),
+        " を足す・引く）。逆に ",
+        math(String.raw`2\mu = M_{\mathrm{col}}`),
+        " なら ",
+        math(String.raw`\mu = M_{\mathrm{col}} - \mu \leq M_{\mathrm{col}} - 1`),
+        "（",
+        math(String.raw`\mu \geq 1`),
+        "）なので ",
+        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
+        " であり、いまの同値から ",
+        math(String.raw`\bar\mu = \mu`),
+        "。",
+      ]),
+    ],
+  },
+  {
+    id: "note_gamma2_integer_step1_a_nonzero_unused",
+    targets: ["gamma_2_theta_integer_momentum_nonzero"],
+    title: { text: "非零モードの証明で使わない係数の非零性" },
+    body: [
+      UNUSED,
+      paragraph([
+        "〔gamma_2_theta_integer_momentum_nonzero〕の Step 1 で ",
+        math(String.raw`a(\theta)b(\theta)=1_{\mathbb{C}}`),
+        " と示した後、係数の非零性も導ける。",
+      ]),
+      paragraph([
+        "したがって ",
+        math(String.raw`a(\theta) \neq 0_{\mathbb{C}}`),
+        " である。実際 ",
+        math(String.raw`a(\theta) = 0_{\mathbb{C}}`),
+        " と仮定すると",
+      ]),
+      displayMath(
+        String.raw`\begin{aligned}
+1_{\mathbb{C}}
+&= a(\theta)\,b(\theta)
+   \quad (\because \text{直前の鎖}) \\
+&= 0_{\mathbb{C}}\,b(\theta)
+   \quad (\because \text{仮定 } a(\theta) = 0_{\mathbb{C}}) \\
+&= 0_{\mathbb{C}}
+   \quad (\because \blkref{complex_zero_times_is_zero})
+\end{aligned}`,
+      ),
+      paragraph([
+        "これは ", math(String.raw`1_{\mathbb{C}} \neq 0_{\mathbb{C}}`),
+        "（〔complex_numbers_form_a_field〕）に反する。",
+      ]),
+    ],
+  },
   {
     id: "note_pauli_matrix_products_unused_commutativity_observation",
     targets: ["pauli_matrix_products"],

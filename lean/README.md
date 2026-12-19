@@ -455,6 +455,9 @@ cd lean
 | 本文が使わない共役添字の位相（参照用） | `Ising2D/RoutesNotAdopted/ClaimConjugateIndexOfHatZYPhase.lean` |
 | 零モードの非零性と行列 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimZeroModeConsequences.lean` |
 | 整数運動量での固有値係数の非零性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGamma2IntegerMomentumNonzero.lean` |
+| 本文が使わない整数運動量の自己共役な添字の分類（参照用） | `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/DefinitionIntegerMomentumIndexSetSelfConjugacy.lean` |
+| 本文が使わない固有値係数の非零性（参照用） | `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimGamma2IntegerMomentumNonzeroAuxiliary.lean` |
+| 本文が使わない X̂ の零モード分割（参照用） | `Ising2D/RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimHatXNonzeroAndZeroMode.lean` |
 | 負セクターの半指数・転送行列の可逆性と共役作用 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimVMinusInvertibilityAndConjugation.lean` |
 | 一般角度の固有値係数と指数表示 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGammaPositiveGeneralTheta.lean` |
 | 整数運動量の固有値係数の正値性 | `Ising2D/EigenvalueProblem/MinusSectorDiagonalization/ClaimGammaIntegerMomentumPositive.lean` |

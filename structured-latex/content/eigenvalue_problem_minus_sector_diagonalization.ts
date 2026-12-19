@@ -2220,7 +2220,7 @@ X^{k+1}P
     kind: "definition",
     title: { tex: String.raw`\text{整数運動量の添字集合 } \hat{\mathcal{M}} := \{1, \dots, M_{\mathrm{col}}\} \text{ と共役添字 } \bar\mu` },
     labels: ["def_hat_index_set"],
-    lean: ["Ising2D.IntegerMomentumIndex", "Ising2D.IntegerMomentumNonzeroIndex", "Ising2D.integerMomentumConjugateIndex", "Ising2D.integerMomentumNonzeroIndex_subset", "Ising2D.integerMomentumConjugateIndex_zero", "Ising2D.integerMomentumConjugateIndex_nonzero", "Ising2D.integerMomentumConjugateIndex_closed", "Ising2D.integerMomentum_pair_iff", "Ising2D.integerMomentum_delta_pair", "Ising2D.integerMomentum_self_conjugate_iff"],
+    lean: ["Ising2D.IntegerMomentumIndex", "Ising2D.IntegerMomentumNonzeroIndex", "Ising2D.integerMomentumConjugateIndex", "Ising2D.integerMomentumNonzeroIndex_subset", "Ising2D.integerMomentumConjugateIndex_zero", "Ising2D.integerMomentumConjugateIndex_nonzero", "Ising2D.integerMomentumConjugateIndex_closed", "Ising2D.integerMomentum_pair_iff", "Ising2D.integerMomentum_delta_pair"],
     statement: [
       paragraph([
         math(String.raw`M_{\mathrm{col}} \in \mathbb{Z}_{\geq 2}`),
@@ -2276,22 +2276,6 @@ X^{k+1}P
           " では ",
           math(String.raw`\delta^{(M_{\mathrm{col}})}_{(\mu+\nu,\,0)} = \delta_{\nu,\,\bar\mu}`),
           " である（右辺は通常のクロネッカーのデルタ）。",
-        ],
-        [
-          math(
-            String.raw`\text{自己共役な添字：}\quad \mu \in \hat{\mathcal{M}} \implies \left(\bar\mu = \mu \iff \mu = M_{\mathrm{col}}\ \text{または}\ 2\mu = M_{\mathrm{col}}\right)`,
-          ),
-          "。すなわち自己共役な添字は、零モード ",
-          math(String.raw`\mu = M_{\mathrm{col}}`),
-          " と、",
-          math(String.raw`M_{\mathrm{col}}`),
-          " が偶数のときの ",
-          math(String.raw`\mu = M_{\mathrm{col}}/2`),
-          " だけであり、それ以外の添字は ",
-          math(String.raw`\{\mu, \bar\mu\}`),
-          "（",
-          math(String.raw`\mu \neq \bar\mu`),
-          "）の対に分かれる。",
         ],
         [
           math(String.raw`\text{共役添字の対合：}\quad \mu \in \hat{\mathcal{M}} \implies \bar{\bar\mu} = \mu`),
@@ -2398,31 +2382,6 @@ X^{k+1}P
         " であり、いま示した同値によりこれが ",
         math(String.raw`\nu = \bar\mu`),
         " と同値だからである。",
-      ]),
-      paragraph([
-        "自己共役な添字。",
-        math(String.raw`\mu = M_{\mathrm{col}}`),
-        " なら定義より ",
-        math(String.raw`\bar\mu = M_{\mathrm{col}} = \mu`),
-        "。",
-        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
-        " なら、",
-        math(String.raw`\bar\mu = \mu \iff M_{\mathrm{col}} - \mu = \mu \iff M_{\mathrm{col}} = 2\mu`),
-        "（",
-        math(String.raw`\mathbb Z`),
-        " で両辺に ",
-        math(String.raw`\mu`),
-        " を足す・引く）。逆に ",
-        math(String.raw`2\mu = M_{\mathrm{col}}`),
-        " なら ",
-        math(String.raw`\mu = M_{\mathrm{col}} - \mu \leq M_{\mathrm{col}} - 1`),
-        "（",
-        math(String.raw`\mu \geq 1`),
-        "）なので ",
-        math(String.raw`\mu \in \hat{\mathcal{M}}^{\circ}`),
-        " であり、いまの同値から ",
-        math(String.raw`\bar\mu = \mu`),
-        "。",
       ]),
       paragraph([
         "共役添字の対合。",
@@ -7834,7 +7793,7 @@ g
     kind: "claim",
     title: { tex: String.raw`\gamma_2(\theta_\mu) \neq 0\ (\mu \in \hat{\mathcal{M}}^{\circ})` },
     labels: ["gamma_2_theta_integer_momentum_nonzero"],
-    lean: ["Ising2D.cos_thetaInteger_eq_neg_one_of_sin_eq_zero", "Ising2D.gamma2_thetaInteger_ne_zero", "Ising2D.gamma2_integer_step1_a_mul_b", "Ising2D.gamma2_integer_step1_a_ne_zero", "Ising2D.gamma2_integer_step1_first_equation_iff", "Ising2D.gamma2_integer_step1_zero"],
+    lean: ["Ising2D.cos_thetaInteger_eq_neg_one_of_sin_eq_zero", "Ising2D.gamma2_thetaInteger_ne_zero", "Ising2D.gamma2_integer_step1_a_mul_b", "Ising2D.gamma2_integer_step1_first_equation_iff", "Ising2D.gamma2_integer_step1_zero"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -7965,29 +7924,6 @@ a(\theta)\,b(\theta)
 \end{aligned}`,
       ),
       paragraph([
-        "したがって ",
-        math(String.raw`a(\theta) \neq 0_{\mathbb{C}}`),
-        " である。実際 ",
-        math(String.raw`a(\theta) = 0_{\mathbb{C}}`),
-        " と仮定すると",
-      ]),
-      displayMath(
-        String.raw`\begin{aligned}
-1_{\mathbb{C}}
-&= a(\theta)\,b(\theta)
-   \quad (\because \text{直前の鎖}) \\
-&= 0_{\mathbb{C}}\,b(\theta)
-   \quad (\because \text{仮定 } a(\theta) = 0_{\mathbb{C}}) \\
-&= 0_{\mathbb{C}}
-   \quad (\because \blkref{complex_zero_times_is_zero})
-\end{aligned}`,
-      ),
-      paragraph([
-        "となり、",
-        math(String.raw`1_{\mathbb{C}} \neq 0_{\mathbb{C}}`),
-        "（",
-        ref("complex_numbers_form_a_field"),
-        "）に反する。",
         math(String.raw`a(\theta)\,w(\theta) = 0_{\mathbb{C}}`),
         " と ",
         math(String.raw`w(\theta) = 0_{\mathbb{C}}`),
@@ -12280,7 +12216,7 @@ T(\hat\psi_\mu)
     kind: "definition",
     title: { tex: String.raw`\hat{V}' \text{ の定義}` },
     labels: ["def_hat_Vprime"],
-    lean: ["Ising2D.HatFermiSetup.Vprime", "Ising2D.HatFermiSetup.Xop", "Ising2D.HatFermiSetup.VprimeUnits", "Ising2D.HatFermiSetup.Vprime_mul_exp_neg_Xop", "Ising2D.HatFermiSetup.exp_neg_Xop_mul_Vprime", "Ising2D.HatFermiSetup.Xop_nonzero_and_zero_mode"],
+    lean: ["Ising2D.HatFermiSetup.Vprime", "Ising2D.HatFermiSetup.Xop", "Ising2D.HatFermiSetup.VprimeUnits", "Ising2D.HatFermiSetup.Vprime_mul_exp_neg_Xop", "Ising2D.HatFermiSetup.exp_neg_Xop_mul_Vprime"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),

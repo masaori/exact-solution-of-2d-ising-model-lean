@@ -52,12 +52,12 @@ noncomputable def VprimeUnits : (TensorPow M)ˣ :=
 
 @[simp] theorem VprimeUnits_inv : (((F.VprimeUnits)⁻¹ : (TensorPow M)ˣ) : TensorPow M) = matExp (-F.Xop) := rfl
 
-/-- 本文 (3) の零モードの添字 `M_col`。 -/
+/-- 本文 `def_hat_index_set` の零モードの添字 `M_col`。 -/
 def zeroHatIdx {r : ℕ} : HatIdx (r + 1) :=
   ⟨((r + 1 : ℕ) : ℤ), mem_hatIdxFinset.2 (by
     dsimp [IntegerMomentumIndex]; omega)⟩
 
-/-- 本文 (3) の非零モードの添字集合。 -/
+/-- 本文 `def_hat_index_set` の非零モードの添字集合。 -/
 def nonzeroHatIdxFinset {r : ℕ} : Finset (HatIdx (r + 1)) :=
   Finset.univ.erase zeroHatIdx
 
@@ -81,52 +81,6 @@ theorem mem_nonzeroHatIdxFinset {r : ℕ} (i : HatIdx (r + 1)) :
       have hval := nonzero_index_ne_zero_mode hi'
       exact hval (congrArg Subtype.val h)
     · exact Finset.mem_univ i
-
-/-- 本文 (3) の全添字の和を、非零モードの和と零モード項に分ける等号の鎖。 -/
-theorem Xop_nonzero_and_zero_mode {r : ℕ} (F : HatFermiSetup (r + 1)) :
-    F.Xop =
-      (∑ i ∈ (nonzeroHatIdxFinset (r := r)),
-        ((gammaFn F.P (thetaInteger (r + 1) i.1) : ℝ) : ℂ) •
-          (F.psiDag i.1 * F.psi (integerMomentumConjugateIndex (r + 1) i.1) -
-            (1 / 2 : ℂ) • (1 : TensorPow (r + 1)))) +
-      ((zeroModeEnergy F.P : ℝ) : ℂ) •
-        (F.psiDag ((r + 1 : ℕ) : ℤ) * F.psi ((r + 1 : ℕ) : ℤ) -
-          (1 / 2 : ℂ) • (1 : TensorPow (r + 1))) := by
-  let B : HatIdx (r + 1) → TensorPow (r + 1) := fun i =>
-    F.psiDag i.1 * F.psi (integerMomentumConjugateIndex (r + 1) i.1) -
-      (1 / 2 : ℂ) • (1 : TensorPow (r + 1))
-  calc F.Xop
-      = ∑ i : HatIdx (r + 1), ((hatEpsilon F.P (r + 1) i.1 : ℝ) : ℂ) • B i := rfl
-    _ = (∑ i ∈ (nonzeroHatIdxFinset (r := r)),
-          ((hatEpsilon F.P (r + 1) i.1 : ℝ) : ℂ) • B i) +
-        ((hatEpsilon F.P (r + 1) (zeroHatIdx : HatIdx (r + 1)).1 : ℝ) : ℂ) •
-          B zeroHatIdx := by
-          simpa [nonzeroHatIdxFinset] using
-            (Finset.sum_erase_add (Finset.mem_univ (zeroHatIdx : HatIdx (r + 1)))
-              (fun i : HatIdx (r + 1) => ((hatEpsilon F.P (r + 1) i.1 : ℝ) : ℂ) • B i)).symm
-    _ = (∑ i ∈ (nonzeroHatIdxFinset (r := r)),
-          ((gammaFn F.P (thetaInteger (r + 1) i.1) : ℝ) : ℂ) • B i) +
-        ((hatEpsilon F.P (r + 1) (zeroHatIdx : HatIdx (r + 1)).1 : ℝ) : ℂ) •
-          B zeroHatIdx := by
-          congr 1
-          apply Finset.sum_congr rfl
-          intro i hi
-          rw [hatEpsilon_of_nonzero F.P ((mem_nonzeroHatIdxFinset i).mp hi)]
-    _ = (∑ i ∈ (nonzeroHatIdxFinset (r := r)),
-          ((gammaFn F.P (thetaInteger (r + 1) i.1) : ℝ) : ℂ) • B i) +
-        ((zeroModeEnergy F.P : ℝ) : ℂ) • B zeroHatIdx := by
-          rw [zeroHatIdx, hatEpsilon_zero_mode]
-    _ = (∑ i ∈ (nonzeroHatIdxFinset (r := r)),
-          ((gammaFn F.P (thetaInteger (r + 1) i.1) : ℝ) : ℂ) • B i) +
-        ((zeroModeEnergy F.P : ℝ) : ℂ) •
-          (F.psiDag ((r + 1 : ℕ) : ℤ) * F.psi ((r + 1 : ℕ) : ℤ) -
-            (1 / 2 : ℂ) • (1 : TensorPow (r + 1))) := by
-          rw [show B zeroHatIdx =
-            F.psiDag ((r + 1 : ℕ) : ℤ) *
-              F.psi (integerMomentumConjugateIndex (r + 1) ((r + 1 : ℕ) : ℤ)) -
-                (1 / 2 : ℂ) • (1 : TensorPow (r + 1)) from rfl,
-            integerMomentumConjugateIndex_zero]
-    _ = _ := rfl
 
 end HatFermiSetup
 
