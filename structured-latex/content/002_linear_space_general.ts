@@ -9308,4 +9308,1191 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
       ],
     },
   },
+  {
+    id: "linear_space_general_definition_subspace",
+    kind: "definition",
+    title: { text: "複素行列の部分空間" },
+    labels: ["def_subspace"],
+    lean: ["Ising2D.IsSubspaceMat"],
+    statement: [
+      paragraph([
+        math(String.raw`m,n\in\mathbb Z_{\geq1}`), " とし、",
+        math(String.raw`U\subseteq\mathrm{Mat}(m,n,\mathbb C)`),
+        " とする。", math(String.raw`U`), " が部分空間であるとは、次の三条件を満たすことである。",
+      ]),
+      list([
+        [math(String.raw`O_{m,n}\in U`), "（零行列は ", ref("def_zero_matrix"), "）。"],
+        [math(String.raw`A,B\in U\Rightarrow A+B\in U`), "（和は ", ref("def_matrix_sum"), "）。"],
+        [math(String.raw`a\in\mathbb C,\ A\in U\Rightarrow aA\in U`), "（スカラー倍は ", ref("def_matrix_scalar_multiple"), "）。"],
+      ]),
+    ],
+    conversion: { status: "added", notes: ["像と核の基底を取る段で、部分空間の意味が本文に無かったため補った。"] },
+  },
+  {
+    id: "linear_space_general_definition_linear_combination",
+    kind: "definition",
+    title: { text: "複素行列の線型結合" },
+    labels: ["def_linear_combination"],
+    lean: ["Ising2D.matLinComb"],
+    statement: [
+      paragraph([math(String.raw`m,n\in\mathbb Z_{\geq1}`), "、", math(String.raw`p\in\mathbb Z_{\geq0}`), "、",
+        math(String.raw`u_1,\dots,u_p\in\mathrm{Mat}(m,n,\mathbb C)`), "、",
+        math(String.raw`c_1,\dots,c_p\in\mathbb C`), " とする。線型結合を次で定める。"]),
+      displayMath(String.raw`\sum_{t=1}^{p}c_tu_t\in\mathrm{Mat}(m,n,\mathbb C),\qquad
+\sum_{t=1}^{0}c_tu_t:=O_{m,n}.`),
+      paragraph(["有限和は ", ref("def_finite_sum_of_matrices"), "、スカラー倍は ", ref("def_matrix_scalar_multiple"), " による。"]),
+    ],
+    conversion: { status: "added", notes: ["基底存在の証明が使う線型結合の値を定めた。"] },
+  },
+  {
+    id: "linear_space_general_definition_is_linear_combination",
+    kind: "definition",
+    title: { text: "族の線型結合である行列" },
+    labels: ["def_is_linear_combination"],
+    lean: ["Ising2D.MatIsLinComb"],
+    statement: [
+      paragraph([math(String.raw`m,n\in\mathbb Z_{\geq1}`), "、", math(String.raw`p\in\mathbb Z_{\geq0}`), "、",
+        math(String.raw`A,u_1,\dots,u_p\in\mathrm{Mat}(m,n,\mathbb C)`), " とする。",
+        math(String.raw`A`), " が族 ", math(String.raw`(u_t)_{t=1}^{p}`),
+        " の線型結合であるとは、", math(String.raw`A=\sum_{t=1}^{p}c_tu_t`),
+        " となる係数 ", math(String.raw`c_1,\dots,c_p\in\mathbb C`),
+        " が存在することである（有限和は ", ref("def_linear_combination"), "）。"]),
+    ],
+    conversion: { status: "added", notes: ["線型結合の値と、その値で表せるという性質を分けて定めた。"] },
+  },
+  {
+    id: "linear_space_general_definition_spanning_family",
+    kind: "definition",
+    title: { text: "部分空間を張る族" },
+    labels: ["def_spanning_family"],
+    lean: ["Ising2D.MatSpans"],
+    statement: [
+      paragraph([math(String.raw`m,n\in\mathbb Z_{\geq1}`), "、", math(String.raw`p\in\mathbb Z_{\geq0}`),
+        "、部分空間 ", math(String.raw`U\subseteq\mathrm{Mat}(m,n,\mathbb C)`), "（", ref("def_subspace"), "）と、",
+        math(String.raw`u_1,\dots,u_p\in U`), " を取る。この族が ", math(String.raw`U`),
+        " を張るとは、全ての ", math(String.raw`A\in U`),
+        " がこの族の線型結合であることをいう（", ref("def_is_linear_combination"), "）。"]),
+    ],
+    conversion: { status: "added", notes: ["基底の張る条件を独立に定めた。"] },
+  },
+  {
+    id: "linear_space_general_definition_linearly_independent",
+    kind: "definition",
+    title: { text: "複素行列の線型独立な族" },
+    labels: ["def_linearly_independent"],
+    lean: ["Ising2D.MatLinIndep"],
+    statement: [
+      paragraph([math(String.raw`m,n\in\mathbb Z_{\geq1}`), "、", math(String.raw`p\in\mathbb Z_{\geq0}`), "、",
+        math(String.raw`u_1,\dots,u_p\in\mathrm{Mat}(m,n,\mathbb C)`), " を取る。この族が線型独立であるとは、",
+        math(String.raw`c_1,\dots,c_p\in\mathbb C`), " について ",
+        math(String.raw`\sum_{t=1}^{p}c_tu_t=O_{m,n}`), " ならば全ての ",
+        math(String.raw`c_t=0_{\mathbb C}`), " となることである（", ref("def_linear_combination"), "）。"]),
+    ],
+    conversion: { status: "added", notes: ["基底の線型独立条件を独立に定めた。"] },
+  },
+  {
+    id: "linear_space_general_definition_basis",
+    kind: "definition",
+    title: { text: "複素行列の部分空間の基底" },
+    labels: ["def_basis"],
+    lean: ["Ising2D.MatIsBasis"],
+    statement: [
+      paragraph([math(String.raw`m,n\in\mathbb Z_{\geq1}`), "、", math(String.raw`p\in\mathbb Z_{\geq0}`),
+        "、部分空間 ", math(String.raw`U\subseteq\mathrm{Mat}(m,n,\mathbb C)`), "（", ref("def_subspace"), "）と ",
+        math(String.raw`u_1,\dots,u_p\in U`), " を取る。",
+        "この族が ", math(String.raw`U`), " の基底であるとは、", ref("def_spanning_family"),
+        " の意味で ", math(String.raw`U`), " を張り、かつ ", ref("def_linearly_independent"),
+        " の意味で線型独立であることをいう。"]),
+    ],
+    conversion: { status: "added", notes: ["張ることと線型独立を引用して基底を定めた。"] },
+  },
+  {
+    id: "linear_space_general_definition_matrix_unit",
+    kind: "definition",
+    title: { text: "長方形の複素行列の行列単位" },
+    labels: ["def_matrix_unit"],
+    lean: ["Ising2D.matUnit"],
+    statement: [
+      paragraph([math(String.raw`m,n\in\mathbb Z_{\geq1}`), "、",
+        math(String.raw`i,k\in\{1,\dots,m\}`), "、",
+        math(String.raw`j,l\in\{1,\dots,n\}`), " とする。",
+        math(String.raw`E_{ij}^{(m,n)}\in\mathrm{Mat}(m,n,\mathbb C)`), " を成分ごとに定める。"]),
+      displayMath(String.raw`(E_{ij}^{(m,n)})_{kl}:=\delta_{ik}\delta_{jl}.`),
+      paragraph(["右辺のデルタは ", ref("def_kronecker_delta"), " による。"]),
+    ],
+    conversion: { status: "added", notes: ["有限次元の上界に使う行列単位の記号を定義した。"] },
+  },
+  {
+    id: "linear_space_general_claim_matrix_units_form_basis",
+    kind: "claim",
+    title: { text: "長方形の複素行列の行列単位は基底" },
+    labels: ["matrix_units_form_basis"],
+    lean: ["Ising2D.matrix_units_form_basis", "Ising2D.matUnit_linComb_apply", "Ising2D.matUnit_spans"],
+    statement: [
+      paragraph([math(String.raw`m,n\in\mathbb Z_{\geq1}`), " とし、",
+        math(String.raw`N:=mn`), " とする。",
+        math(String.raw`\{1,\dots,N\}`), " と ",
+        math(String.raw`\{1,\dots,m\}\times\{1,\dots,n\}`),
+        " の任意の全単射 ", math(String.raw`\pi`), " で ",
+        math(String.raw`(E_{\pi(t)}^{(m,n)})_{t=1}^{N}`),
+        " を並べると、これは ", math(String.raw`\mathrm{Mat}(m,n,\mathbb C)`),
+        " の基底（", ref("def_basis"), "）である。"]),
+    ],
+    proof: [
+      paragraph(["任意の係数 ", math(String.raw`b_t\in\mathbb C`), " と ",
+        math(String.raw`(k,l)\in\{1,\dots,m\}\times\{1,\dots,n\}`),
+        " を取る。成分ごとの有限和と ", ref("def_matrix_unit"), " より、",
+        math(String.raw`t_0:=\pi^{-1}(k,l)`), " と置けば"]),
+      paragraph([math(String.raw`t\ne t_0`), " なら ", math(String.raw`\pi(t)\ne(k,l)`),
+        " であり、二つのデルタの少なくとも一方は零（", ref("def_kronecker_delta"), "）。",
+        "その積と ", math(String.raw`b_t`), " を掛けた項も零（", ref("complex_times_zero_is_zero"),
+        " と ", ref("complex_numbers_form_a_field"), " の乗法の交換律）。"]),
+      displayMath(String.raw`\begin{aligned}
+\left(\sum_{t=1}^{N}b_tE_{\pi(t)}^{(m,n)}\right)_{kl}
+&=\sum_{t=1}^{N}b_t\delta_{\pi_1(t),k}\delta_{\pi_2(t),l}
+&& (\because\ \blkref{finite_sum_of_matrices_entrywise},\ \blkref{def_matrix_scalar_multiple},\ \blkref{def_matrix_unit})\\
+&=b_{t_0}\delta_{k,k}\delta_{l,l}
+&& (\because\ \blkref{finite_sum_with_single_nonzero_term},\ t\ne t_0\ \text{の項は上で零と示した})\\
+&=b_{t_0}1_{\mathbb C}1_{\mathbb C}
+&& (\because\ \blkref{def_kronecker_delta})\\
+&=b_{t_0}
+&& (\because\ \blkref{complex_numbers_form_a_field}\ \text{の乗法の単位元}).
+\end{aligned}`),
+      paragraph(["任意の ", math(String.raw`A\in\mathrm{Mat}(m,n,\mathbb C)`),
+        " について ", math(String.raw`b_t:=A_{\pi(t)}`),
+        " とすれば、上の成分等式により ",
+        math(String.raw`A=\sum_{t=1}^{N}b_tE_{\pi(t)}^{(m,n)}`),
+        "。ゆえにこの族は全体を張る（", ref("def_basis"), "）。",
+        "また、この和が零行列なら各 ", math(String.raw`b_t`),
+        " は上の式の ", math(String.raw`(k,l)=\pi(t)`),
+        " 成分により零である。ゆえに線型独立であり、基底である（", ref("def_basis"), "）。"]),
+    ],
+    conversion: { status: "added", notes: ["部分空間の基底存在で使う全空間の有限基底を成分ごとに示した。"] },
+  },
+  {
+    id: "linear_space_general_claim_finite_sum_of_complex_numbers_times_complex_number",
+    kind: "claim",
+    title: { text: "複素数の有限和に右から複素数を掛けると、各項に掛けた和になる" },
+    labels: ["finite_sum_of_complex_numbers_times_complex_number"],
+    lean: ["Ising2D.finite_sum_of_complex_numbers_times_complex_number"],
+    statement: [
+      paragraph([
+        math(String.raw`m \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`y_1,\dots,y_m, w \in \mathbb{C}`),
+        " とする。有限和は ",
+        ref("def_finite_sum_of_complex_numbers"),
+        "、積は ",
+        ref("definition_of_cc"),
+        " による。このとき",
+      ]),
+      displayMath(String.raw`\sum_{j=1}^{m} (y_j w) = \Bigl(\sum_{j=1}^{m} y_j\Bigr) w`),
+      paragraph(["が成り立つ。"]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`m`),
+        " についての帰納法で示す。",
+        math(String.raw`m = 1`),
+        " のとき",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{j=1}^{1} (y_j w)
+&= y_1 w
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ (z_j \to y_j w)\bigr)\\
+&= \Bigl(\sum_{j=1}^{1} y_j\Bigr) w
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`m`),
+        " で成り立つと仮定し、",
+        math(String.raw`y_1,\dots,y_{m+1} \in \mathbb{C}`),
+        " を取る。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{j=1}^{m+1} (y_j w)
+&= \Bigl(\sum_{j=1}^{m} (y_j w)\Bigr) + y_{m+1} w
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ (z_j \to y_j w)\bigr)\\
+&= \Bigl(\sum_{j=1}^{m} y_j\Bigr) w + y_{m+1} w
+&&\bigl(\because\ \text{帰納法の仮定}\bigr)\\
+&= \Bigl(\Bigl(\sum_{j=1}^{m} y_j\Bigr) + y_{m+1}\Bigr) w
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の分配律}\ (a + b)c = ac + bc\ \text{を右辺から左辺へ}\bigr)\\
+&= \Bigl(\sum_{j=1}^{m+1} y_j\Bigr) w
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`),
+      paragraph(["である。"]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution の証明で、係数の有限和に共通の因子を掛けた形を各項へ配るのに要る。実数の版 finite_sum_of_real_scalar_multiples と同じ帰納法で示した。数値検証: sagemath/check/finite_sum_of_complex_numbers_times_complex_number/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_linear_combination_splits_off_last_term",
+    kind: "claim",
+    title: { text: "線型結合から最後の項を切り離す" },
+    labels: ["linear_combination_splits_off_last_term"],
+    lean: ["Ising2D.linear_combination_splits_off_last_term"],
+    statement: [
+      paragraph([
+        math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`p \in \mathbb{Z}_{\geq 0}`),
+        "、",
+        math(String.raw`u_1,\dots,u_{p+1} \in \mathrm{Mat}(m,n,\mathbb{C})`),
+        "、",
+        math(String.raw`c_1,\dots,c_{p+1} \in \mathbb{C}`),
+        " とする。線型結合は ",
+        ref("def_linear_combination"),
+        "、和は ",
+        ref("def_matrix_sum"),
+        " による。このとき",
+      ]),
+      displayMath(String.raw`\sum_{t=1}^{p+1} c_t u_t = \Bigl(\sum_{t=1}^{p} c_t u_t\Bigr) + c_{p+1} u_{p+1}`),
+      paragraph(["が成り立つ。"]),
+    ],
+    proof: [
+      paragraph([math(String.raw`p = 0`), " のとき"]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{t=1}^{1} c_t u_t
+&= \sum_{t=1}^{1} (c_t u_t)
+&&\bigl(\because\ \blkref{def_linear_combination}\ \text{の}\ p \geq 1\ \text{の場合}\ (p \to 1)\bigr)\\
+&= c_1 u_1
+&&\bigl(\because\ \blkref{def_finite_sum_of_matrices}\ (r \to 1)\bigr)\\
+&= O + c_1 u_1
+&&\bigl(\because\ \blkref{zero_matrix_plus_matrix}\ (X \to c_1 u_1)\ \text{を右辺から左辺へ}\bigr)\\
+&= \Bigl(\sum_{t=1}^{0} c_t u_t\Bigr) + c_1 u_1
+&&\bigl(\because\ \blkref{def_linear_combination}\ \text{の}\ p = 0\ \text{の場合を右辺から左辺へ}\bigr)
+\end{aligned}`),
+      paragraph(["である。", math(String.raw`p \geq 1`), " のとき"]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{t=1}^{p+1} c_t u_t
+&= \sum_{t=1}^{p+1} (c_t u_t)
+&&\bigl(\because\ \blkref{def_linear_combination}\ (p \to p+1)\bigr)\\
+&= \Bigl(\sum_{t=1}^{p} (c_t u_t)\Bigr) + c_{p+1} u_{p+1}
+&&\bigl(\because\ \blkref{def_finite_sum_of_matrices}\ (r \to p,\ X_t \to c_t u_t)\bigr)\\
+&= \Bigl(\sum_{t=1}^{p} c_t u_t\Bigr) + c_{p+1} u_{p+1}
+&&\bigl(\because\ \blkref{def_linear_combination}\ \text{を右辺から左辺へ。}p \geq 1\bigr)
+\end{aligned}`),
+      paragraph(["である。"]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。def_linear_combination は元を持たない族（p = 0）の線型結合を零行列と定めたので、def_finite_sum_of_matrices の漸化式を p = 0 から使える形にした。数値検証: sagemath/check/linear_combination_splits_off_last_term/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_linearly_independent_family_has_no_zero_element",
+    kind: "claim",
+    title: { text: "線型独立な族の元は零行列でない" },
+    labels: ["linearly_independent_family_has_no_zero_element"],
+    lean: ["Ising2D.linearly_independent_family_has_no_zero_element"],
+    statement: [
+      paragraph([
+        math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`p \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`u_1,\dots,u_p \in \mathrm{Mat}(m,n,\mathbb{C})`),
+        " とし、族 ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " は線型独立（",
+        ref("def_linearly_independent"),
+        "）とする。このとき、すべての ",
+        math(String.raw`s \in \{1,\dots,p\}`),
+        " について ",
+        math(String.raw`u_s \neq O`),
+        "（",
+        ref("def_zero_matrix"),
+        " の零行列）である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`u_s = O`),
+        " となる ",
+        math(String.raw`s \in \{1,\dots,p\}`),
+        " があると仮定して矛盾を導く。",
+        math(String.raw`t \in \{1,\dots,p\}`),
+        " について ",
+        math(String.raw`c_t := \delta_{ts}`),
+        "（",
+        ref("def_kronecker_delta"),
+        "、",
+        math(String.raw`n \to p`),
+        "）とおく。",
+        math(String.raw`t \neq s`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+c_t u_t
+&= 0_{\mathbb{C}}\,u_t
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ (n \to p),\ t \neq s\bigr)\\
+&= O
+&&\bigl(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}\ (A \to u_t)\bigr)
+\end{aligned}`),
+      paragraph(["であり、"]),
+      displayMath(String.raw`\begin{aligned}
+c_s u_s
+&= c_s\,O
+&&(\because\ u_s = O\ \text{の仮定})\\
+&= O
+&&\bigl(\because\ \blkref{scalar_multiple_of_zero_matrix}\ (a \to c_s)\bigr)
+\end{aligned}`),
+      paragraph(["である。よって"]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{t=1}^{p} c_t u_t
+&= \sum_{t=1}^{p} (c_t u_t)
+&&\bigl(\because\ \blkref{def_linear_combination}\ \text{の}\ p \geq 1\ \text{の場合}\bigr)\\
+&= \sum_{t=1}^{p} O
+&&\bigl(\because\ \text{上の二つの鎖を各}\ t\ \text{へ同時に適用}\bigr)\\
+&= O
+&&\bigl(\because\ \blkref{finite_sum_of_zero_matrices}\ (r \to p)\bigr)
+\end{aligned}`),
+      paragraph([
+        "であり、線型独立性の仮定より ",
+        math(String.raw`c_s = 0_{\mathbb{C}}`),
+        " である。一方 ",
+        math(String.raw`c_s = \delta_{ss} = 1_{\mathbb{C}}`),
+        "（",
+        ref("def_kronecker_delta"),
+        "）であり、",
+        math(String.raw`1_{\mathbb{C}} = (1,0) \neq (0,0) = 0_{\mathbb{C}}`),
+        "（",
+        ref("inclusion_rr_to_cc"),
+        "。",
+        math(String.raw`\mathbb{R}`),
+        " で ",
+        math(String.raw`1 \neq 0`),
+        "）なので矛盾する。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。bases_of_subspace_have_same_number_of_elements（零部分空間の基底は元を持たない族だけ）と one_dimensional_subspace_is_multiples_of_nonzero_element（1 次元の部分空間の基底の元は 0 でない）で要る。数値検証: sagemath/check/linearly_independent_family_has_no_zero_element/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution",
+    kind: "claim",
+    title: { text: "未知数が式より多い斉次連立一次方程式は、0 でない解を持つ" },
+    labels: ["homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution"],
+    lean: ["Ising2D.homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution"],
+    statement: [
+      paragraph([
+        math(String.raw`q \in \mathbb{Z}_{\geq 0}`),
+        "、",
+        math(String.raw`p \in \mathbb{Z}_{\geq 1}`),
+        " が ",
+        math(String.raw`p > q`),
+        " を満たすとし、",
+        math(String.raw`i \in \{1,\dots,p\}`),
+        "、",
+        math(String.raw`j \in \{1,\dots,q\}`),
+        " について ",
+        math(String.raw`a_{ij} \in \mathbb{C}`),
+        " とする。このとき、",
+        math(String.raw`c_1,\dots,c_p \in \mathbb{C}`),
+        " であって、ある ",
+        math(String.raw`i_0 \in \{1,\dots,p\}`),
+        " で ",
+        math(String.raw`c_{i_0} \neq 0_{\mathbb{C}}`),
+        " であり、すべての ",
+        math(String.raw`j \in \{1,\dots,q\}`),
+        " について",
+      ]),
+      displayMath(String.raw`\sum_{i=1}^{p} c_i a_{ij} = 0_{\mathbb{C}}`),
+      paragraph([
+        "を満たすものが存在する（",
+        math(String.raw`q = 0`),
+        " のとき後者の条件は空である）。有限和は ",
+        ref("def_finite_sum_of_complex_numbers"),
+        "、",
+        math(String.raw`0_{\mathbb{C}}, 1_{\mathbb{C}}`),
+        " は ",
+        ref("inclusion_rr_to_cc"),
+        " の略記による。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`q`),
+        " についての帰納法で、すべての ",
+        math(String.raw`p > q`),
+        " とすべての ",
+        math(String.raw`(a_{ij})`),
+        " について示す。",
+      ]),
+      paragraph([
+        math(String.raw`q = 0`),
+        " のとき。",
+        math(String.raw`c_1 := 1_{\mathbb{C}}`),
+        "、",
+        math(String.raw`c_i := 0_{\mathbb{C}}\ (2 \leq i \leq p)`),
+        " とおく。",
+        math(String.raw`c_1 = 1_{\mathbb{C}} = (1,0) \neq (0,0) = 0_{\mathbb{C}}`),
+        "（",
+        ref("inclusion_rr_to_cc"),
+        "）であり、方程式の条件は空である。",
+      ]),
+      paragraph([
+        math(String.raw`q`),
+        " で成り立つと仮定し、",
+        math(String.raw`p > q+1`),
+        " と ",
+        math(String.raw`a_{ij} \in \mathbb{C}\ (i \in \{1,\dots,p\},\ j \in \{1,\dots,q+1\})`),
+        " を取る。",
+        math(String.raw`p \geq 2`),
+        " なので ",
+        math(String.raw`p-1 \in \mathbb{Z}_{\geq 1}`),
+        "、また ",
+        math(String.raw`p - 1 > q`),
+        " である。",
+      ]),
+      paragraph([
+        "場合 1: すべての ",
+        math(String.raw`j \in \{1,\dots,q+1\}`),
+        " で ",
+        math(String.raw`a_{pj} = 0_{\mathbb{C}}`),
+        " のとき。",
+        math(String.raw`c_i := 0_{\mathbb{C}}\ (1 \leq i \leq p-1)`),
+        "、",
+        math(String.raw`c_p := 1_{\mathbb{C}}`),
+        " とおく。",
+        math(String.raw`c_p \neq 0_{\mathbb{C}}`),
+        " であり、",
+        math(String.raw`j \in \{1,\dots,q+1\}`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{i=1}^{p} c_i a_{ij}
+&= \Bigl(\sum_{i=1}^{p-1} c_i a_{ij}\Bigr) + c_p a_{pj}
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ (m \to p-1)\bigr)\\
+&= \Bigl(\sum_{i=1}^{p-1} 0_{\mathbb{C}}\,a_{ij}\Bigr) + 1_{\mathbb{C}}\,a_{pj}
+&&(\because\ c_i\ \text{の置き方})\\
+&= \Bigl(\sum_{i=1}^{p-1} 0_{\mathbb{C}}\Bigr) + 1_{\mathbb{C}}\,a_{pj}
+&&\bigl(\because\ \blkref{complex_zero_times_is_zero}\ \text{を各}\ i\ \text{へ同時に適用}\bigr)\\
+&= 0_{\mathbb{C}} + 1_{\mathbb{C}}\,a_{pj}
+&&\bigl(\because\ \blkref{finite_sum_of_complex_zeros}\ (m \to p-1)\bigr)\\
+&= 1_{\mathbb{C}}\,a_{pj}
+&&\bigl(\because\ \blkref{complex_zero_plus_is_original}\bigr)\\
+&= a_{pj}
+&&\bigl(\because\ \blkref{complex_one_is_multiplicative_identity}\bigr)\\
+&= 0_{\mathbb{C}}
+&&(\because\ \text{場合 1 の仮定})
+\end{aligned}`),
+      paragraph(["である。"]),
+      paragraph([
+        "場合 2: ",
+        math(String.raw`a_{pj_0} \neq 0_{\mathbb{C}}`),
+        " となる ",
+        math(String.raw`j_0 \in \{1,\dots,q+1\}`),
+        " があるとき。",
+        math(String.raw`\alpha := a_{pj_0}^{-1} \in \mathbb{C}`),
+        "（",
+        ref("complex_numbers_form_a_field"),
+        " の乗法の逆元。",
+        math(String.raw`\alpha a_{pj_0} = 1_{\mathbb{C}}`),
+        "）とし、",
+        math(String.raw`j \in \{1,\dots,q+1\}`),
+        "、",
+        math(String.raw`k \in \{1,\dots,p-1\}`),
+        " について",
+      ]),
+      displayMath(String.raw`\tau_j := -(\alpha a_{pj}) \in \mathbb{C},
+\qquad
+g_{kj} := a_{kj} + a_{kj_0}\tau_j \in \mathbb{C}`),
+      paragraph([
+        "とおく。",
+        math(String.raw`k \in \{1,\dots,p-1\}`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+g_{kj_0}
+&= a_{kj_0} + a_{kj_0}\bigl(-(\alpha a_{pj_0})\bigr)
+&&(\because\ g_{kj_0},\ \tau_{j_0}\ \text{の置き方})\\
+&= a_{kj_0} + a_{kj_0}(-1_{\mathbb{C}})
+&&(\because\ \alpha a_{pj_0} = 1_{\mathbb{C}})\\
+&= a_{kj_0} + \bigl(-(a_{kj_0}1_{\mathbb{C}})\bigr)
+&&\bigl(\because\ \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to a_{kj_0},\ w \to 1_{\mathbb{C}})\bigr)\\
+&= a_{kj_0} + (-a_{kj_0})
+&&\bigl(\because\ \blkref{complex_one_is_multiplicative_identity}\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の加法の逆元}\bigr)
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`q \geq 1`),
+        " のときは ",
+        math(String.raw`\delta^{q}_{j_0} : \{1,\dots,q\} \to \{1,\dots,q+1\}`),
+        "（",
+        ref("def_index_skipping_map"),
+        "、",
+        math(String.raw`m \to q,\ k \to j_0`),
+        "）を使い、",
+        math(String.raw`b_{kl} := g_{k\,\delta^{q}_{j_0}(l)}\ (k \in \{1,\dots,p-1\},\ l \in \{1,\dots,q\})`),
+        " とおく（",
+        math(String.raw`q = 0`),
+        " のときは ",
+        math(String.raw`b`),
+        " を置かない）。帰納法の仮定（",
+        math(String.raw`p \to p-1,\ a_{ij} \to b_{ij}`),
+        "）より、",
+        math(String.raw`c'_1,\dots,c'_{p-1} \in \mathbb{C}`),
+        " であって、ある ",
+        math(String.raw`k_0`),
+        " で ",
+        math(String.raw`c'_{k_0} \neq 0_{\mathbb{C}}`),
+        " であり、すべての ",
+        math(String.raw`l \in \{1,\dots,q\}`),
+        " で ",
+        math(String.raw`\sum_{k=1}^{p-1} c'_k b_{kl} = 0_{\mathbb{C}}`),
+        " を満たすものが取れる。",
+      ]),
+      displayMath(String.raw`S := \sum_{k=1}^{p-1} c'_k a_{kj_0} \in \mathbb{C},
+\qquad
+c_i := c'_i\ (1 \leq i \leq p-1),
+\qquad
+c_p := -(S\alpha)`),
+      paragraph([
+        "とおく。",
+        math(String.raw`c_{k_0} = c'_{k_0} \neq 0_{\mathbb{C}}`),
+        " である。",
+        math(String.raw`j \in \{1,\dots,q+1\}`),
+        " について",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{i=1}^{p} c_i a_{ij}
+&= \Bigl(\sum_{i=1}^{p-1} c_i a_{ij}\Bigr) + c_p a_{pj}
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ (m \to p-1)\bigr)\\
+&= \Bigl(\sum_{k=1}^{p-1} c'_k a_{kj}\Bigr) + \bigl(-(S\alpha)\bigr)a_{pj}
+&&(\because\ c_i\ \text{の置き方})\\
+&= \Bigl(\sum_{k=1}^{p-1} c'_k a_{kj}\Bigr) + \bigl(-((S\alpha)a_{pj})\bigr)
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to S\alpha,\ w \to a_{pj})\bigr)\\
+&= \Bigl(\sum_{k=1}^{p-1} c'_k a_{kj}\Bigr) + \bigl(-(S(\alpha a_{pj}))\bigr)
+&&\bigl(\because\ \blkref{complex_multiplication_is_associative}\bigr)\\
+&= \Bigl(\sum_{k=1}^{p-1} c'_k a_{kj}\Bigr) + S\bigl(-(\alpha a_{pj})\bigr)
+&&\bigl(\because\ \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to S,\ w \to \alpha a_{pj})\ \text{を右辺から左辺へ}\bigr)\\
+&= \Bigl(\sum_{k=1}^{p-1} c'_k a_{kj}\Bigr) + S\tau_j
+&&(\because\ \tau_j\ \text{の置き方})\\
+&= \Bigl(\sum_{k=1}^{p-1} c'_k a_{kj}\Bigr) + \sum_{k=1}^{p-1} \bigl((c'_k a_{kj_0})\tau_j\bigr)
+&&\bigl(\because\ S\ \text{の置き方と}\ \blkref{finite_sum_of_complex_numbers_times_complex_number}\ (m \to p-1,\ y_k \to c'_k a_{kj_0},\ w \to \tau_j)\ \text{を右辺から左辺へ}\bigr)\\
+&= \sum_{k=1}^{p-1} \bigl(c'_k a_{kj} + (c'_k a_{kj_0})\tau_j\bigr)
+&&\bigl(\because\ \blkref{finite_sum_of_complex_sums}\ (n \to p-1)\ \text{を右辺から左辺へ}\bigr)\\
+&= \sum_{k=1}^{p-1} \bigl(c'_k a_{kj} + c'_k (a_{kj_0}\tau_j)\bigr)
+&&\bigl(\because\ \blkref{complex_multiplication_is_associative}\ \text{を各}\ k\ \text{へ同時に適用}\bigr)\\
+&= \sum_{k=1}^{p-1} c'_k \bigl(a_{kj} + a_{kj_0}\tau_j\bigr)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{の分配律を右辺から左辺へ、各}\ k\ \text{へ同時に適用}\bigr)\\
+&= \sum_{k=1}^{p-1} c'_k g_{kj}
+&&(\because\ g_{kj}\ \text{の置き方})
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`j = j_0`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{k=1}^{p-1} c'_k g_{kj_0}
+&= \sum_{k=1}^{p-1} c'_k\,0_{\mathbb{C}}
+&&\bigl(\because\ \text{上の}\ g_{kj_0} = 0_{\mathbb{C}}\ \text{を各}\ k\ \text{へ同時に適用}\bigr)\\
+&= \sum_{k=1}^{p-1} 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ \text{を各}\ k\ \text{へ同時に適用}\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{finite_sum_of_complex_zeros}\ (m \to p-1)\bigr)
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`j \neq j_0`),
+        " なら、",
+        math(String.raw`\{1,\dots,q+1\}`),
+        " に ",
+        math(String.raw`j_0`),
+        " 以外の元があるので ",
+        math(String.raw`q \geq 1`),
+        " であり、",
+        ref("index_skipping_map_reaches_every_other_index"),
+        "（",
+        math(String.raw`m \to q,\ k \to j_0,\ i \to j`),
+        "）より ",
+        math(String.raw`\delta^{q}_{j_0}(l) = j`),
+        " を満たす ",
+        math(String.raw`l \in \{1,\dots,q\}`),
+        " が取れて",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{k=1}^{p-1} c'_k g_{kj}
+&= \sum_{k=1}^{p-1} c'_k g_{k\,\delta^{q}_{j_0}(l)}
+&&\bigl(\because\ \delta^{q}_{j_0}(l) = j\bigr)\\
+&= \sum_{k=1}^{p-1} c'_k b_{kl}
+&&(\because\ b_{kl}\ \text{の置き方})\\
+&= 0_{\mathbb{C}}
+&&(\because\ c'\ \text{の取り方})
+\end{aligned}`),
+      paragraph(["である。"]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。基底の元の個数が基底の取り方によらないこと（bases_of_subspace_have_same_number_of_elements）を示すための、交換の議論の中身である。" +
+          "消去する未知数を最後の c_p に固定し、c_p の係数が 0 でない式 j_0 を使って消去するので、和の添字を並べ替える議論が要らない（式の番号 j は和の添字ではないので、j_0 を飛ばす写像 δ^q_{j_0} は値を選び直すだけに使う）。" +
+          "数値検証: sagemath/check/homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_linearly_independent_family_is_no_longer_than_spanning_family",
+    kind: "claim",
+    title: { text: "線型独立な族の元の個数は、それらを線型結合で表す族の元の個数以下" },
+    labels: ["linearly_independent_family_is_no_longer_than_spanning_family"],
+    lean: ["Ising2D.linearly_independent_family_is_no_longer_than_spanning_family"],
+    statement: [
+      paragraph([
+        math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`p \in \mathbb{Z}_{\geq 0}`),
+        "、",
+        math(String.raw`q \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`u_1,\dots,u_p, w_1,\dots,w_q \in \mathrm{Mat}(m,n,\mathbb{C})`),
+        " とする。各 ",
+        math(String.raw`u_i`),
+        " が族 ",
+        math(String.raw`(w_1,\dots,w_q)`),
+        " の線型結合（",
+        ref("def_linear_combination"),
+        "）であり、族 ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " が線型独立（",
+        ref("def_linearly_independent"),
+        "）ならば、",
+        math(String.raw`p \leq q`),
+        " である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`p = 0`),
+        " なら ",
+        math(String.raw`p \leq q`),
+        " である。",
+        math(String.raw`p \geq 1`),
+        " かつ ",
+        math(String.raw`p > q`),
+        " と仮定して矛盾を導く。各 ",
+        math(String.raw`i \in \{1,\dots,p\}`),
+        " について ",
+        math(String.raw`u_i = \sum_{j=1}^{q} a_{ij} w_j`),
+        " を満たす ",
+        math(String.raw`a_{i1},\dots,a_{iq} \in \mathbb{C}`),
+        " を取る。",
+        math(String.raw`q \geq 1`),
+        " なので ",
+        ref("def_linear_combination"),
+        " より ",
+        math(String.raw`u_i = \sum_{j=1}^{q} (a_{ij} w_j)`),
+        "（",
+        ref("def_finite_sum_of_matrices"),
+        " の有限和）である。",
+        ref("homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution"),
+        " より、",
+        math(String.raw`c_1,\dots,c_p \in \mathbb{C}`),
+        " であって、ある ",
+        math(String.raw`i_0`),
+        " で ",
+        math(String.raw`c_{i_0} \neq 0_{\mathbb{C}}`),
+        " であり、すべての ",
+        math(String.raw`j \in \{1,\dots,q\}`),
+        " で ",
+        math(String.raw`\sum_{i=1}^{p} c_i a_{ij} = 0_{\mathbb{C}}`),
+        " を満たすものが取れる。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{i=1}^{p} c_i u_i
+&= \sum_{i=1}^{p} (c_i u_i)
+&&\bigl(\because\ \blkref{def_linear_combination}\ \text{の}\ p \geq 1\ \text{の場合}\bigr)\\
+&= \sum_{i=1}^{p} \Bigl(c_i \sum_{j=1}^{q} (a_{ij} w_j)\Bigr)
+&&(\because\ u_i\ \text{の表示を各}\ i\ \text{へ同時に適用})\\
+&= \sum_{i=1}^{p} \sum_{j=1}^{q} \bigl(c_i (a_{ij} w_j)\bigr)
+&&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples}\ (r \to q,\ c \to c_i,\ X_j \to a_{ij} w_j)\ \text{を右辺から左辺へ、各}\ i\ \text{へ同時に適用}\bigr)\\
+&= \sum_{i=1}^{p} \sum_{j=1}^{q} \bigl((c_i a_{ij}) w_j\bigr)
+&&\bigl(\because\ \blkref{scalar_multiple_is_associative}\ (a \to c_i,\ b \to a_{ij},\ A \to w_j)\ \text{を各項へ同時に適用}\bigr)\\
+&= \sum_{j=1}^{q} \sum_{i=1}^{p} \bigl((c_i a_{ij}) w_j\bigr)
+&&\bigl(\because\ \blkref{finite_double_sum_of_matrices_interchange}\ (r \to p,\ s \to q)\bigr)\\
+&= \sum_{j=1}^{q} \Bigl(\Bigl(\sum_{i=1}^{p} c_i a_{ij}\Bigr) w_j\Bigr)
+&&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (r \to p,\ c_i \to c_i a_{ij},\ A \to w_j)\ \text{を各}\ j\ \text{へ同時に適用}\bigr)\\
+&= \sum_{j=1}^{q} (0_{\mathbb{C}}\,w_j)
+&&(\because\ c\ \text{の取り方を各}\ j\ \text{へ同時に適用})\\
+&= \sum_{j=1}^{q} O
+&&\bigl(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}\ \text{を各}\ j\ \text{へ同時に適用}\bigr)\\
+&= O
+&&\bigl(\because\ \blkref{finite_sum_of_zero_matrices}\ (r \to q)\bigr)
+\end{aligned}`),
+      paragraph([
+        "である。族 ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " は線型独立なので ",
+        math(String.raw`c_{i_0} = 0_{\mathbb{C}}`),
+        " となり、",
+        math(String.raw`c_{i_0} \neq 0_{\mathbb{C}}`),
+        " に矛盾する。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。基底の存在（subspace_has_basis）と、基底の元の個数が取り方によらないこと（bases_of_subspace_have_same_number_of_elements）の両方の根拠である。" +
+          "q ≥ 1 に限ったのは、q = 0 の場合（元を持たない族の線型結合は O）を使う箇所が bases_of_subspace_have_same_number_of_elements の一か所だけで、そこでは linearly_independent_family_has_no_zero_element で直接済むからである。" +
+          "数値検証: sagemath/check/linearly_independent_family_is_no_longer_than_spanning_family/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_extending_independent_family_by_element_outside_span",
+    kind: "claim",
+    title: { text: "線型独立な族に、その線型結合でない元を足しても線型独立" },
+    labels: ["extending_independent_family_by_element_outside_span"],
+    lean: ["Ising2D.extending_independent_family_by_element_outside_span"],
+    statement: [
+      paragraph([
+        math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`p \in \mathbb{Z}_{\geq 0}`),
+        "、",
+        math(String.raw`u_1,\dots,u_p, x \in \mathrm{Mat}(m,n,\mathbb{C})`),
+        " とし、族 ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " は線型独立（",
+        ref("def_linearly_independent"),
+        "）、",
+        math(String.raw`x`),
+        " は族 ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " の線型結合（",
+        ref("def_linear_combination"),
+        "）でないとする。",
+        math(String.raw`u_{p+1} := x`),
+        " とおくと、族 ",
+        math(String.raw`(u_1,\dots,u_{p+1})`),
+        " は線型独立である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`c_1,\dots,c_{p+1} \in \mathbb{C}`),
+        " が ",
+        math(String.raw`\sum_{t=1}^{p+1} c_t u_t = O`),
+        " を満たすとする。",
+        ref("linear_combination_splits_off_last_term"),
+        " より ",
+        math(String.raw`\bigl(\sum_{t=1}^{p} c_t u_t\bigr) + c_{p+1}x = O`),
+        " であり、",
+        math(String.raw`L := \sum_{t=1}^{p} c_t u_t`),
+        " とおくと、",
+        ref("matrix_sum_is_commutative"),
+        " より ",
+        math(String.raw`c_{p+1}x + L = O`),
+        "、",
+        ref("matrix_equals_negation_if_sum_is_zero"),
+        "（",
+        math(String.raw`X \to c_{p+1}x,\ Y \to L`),
+        "）より ",
+        math(String.raw`c_{p+1}x = -L`),
+        " である。",
+      ]),
+      paragraph([
+        "Step 1: ",
+        math(String.raw`c_{p+1} = 0_{\mathbb{C}}`),
+        "。",
+        math(String.raw`c_{p+1} \neq 0_{\mathbb{C}}`),
+        " と仮定し、",
+        math(String.raw`\beta := c_{p+1}^{-1}`),
+        "（",
+        ref("complex_numbers_form_a_field"),
+        " の乗法の逆元。",
+        math(String.raw`\beta c_{p+1} = 1_{\mathbb{C}}`),
+        "）、",
+        math(String.raw`\gamma := -\beta`),
+        " とおく。",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+x
+&= 1_{\mathbb{C}}\,x
+&&\bigl(\because\ \blkref{scalar_multiple_by_one}\ \text{を右辺から左辺へ}\bigr)\\
+&= (\beta c_{p+1})\,x
+&&(\because\ \beta c_{p+1} = 1_{\mathbb{C}})\\
+&= \beta\,(c_{p+1}x)
+&&\bigl(\because\ \blkref{scalar_multiple_is_associative}\ \text{を右辺から左辺へ}\bigr)\\
+&= \beta\,(-L)
+&&(\because\ c_{p+1}x = -L)\\
+&= \beta\bigl((-1_{\mathbb{C}})L\bigr)
+&&\bigl(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}\ (A \to L)\bigr)\\
+&= \bigl(\beta(-1_{\mathbb{C}})\bigr)L
+&&\bigl(\because\ \blkref{scalar_multiple_is_associative}\bigr)\\
+&= \bigl(-(\beta 1_{\mathbb{C}})\bigr)L
+&&\bigl(\because\ \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to \beta,\ w \to 1_{\mathbb{C}})\bigr)\\
+&= \gamma L
+&&\bigl(\because\ \blkref{complex_one_is_multiplicative_identity}\ \text{と}\ \gamma\ \text{の置き方}\bigr)
+\end{aligned}`),
+      paragraph([
+        "である。",
+        math(String.raw`p = 0`),
+        " なら ",
+        math(String.raw`L = O`),
+        "（",
+        ref("def_linear_combination"),
+        "）なので ",
+        math(String.raw`x = \gamma O = O`),
+        "（",
+        ref("scalar_multiple_of_zero_matrix"),
+        "）",
+        math(String.raw`= \sum_{t=1}^{0} c_t u_t`),
+        " となり、",
+        math(String.raw`x`),
+        " は元を持たない族の線型結合である。",
+        math(String.raw`p \geq 1`),
+        " なら",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\gamma L
+&= \gamma \sum_{t=1}^{p} (c_t u_t)
+&&\bigl(\because\ L\ \text{の置き方と}\ \blkref{def_linear_combination}\ \text{の}\ p \geq 1\ \text{の場合}\bigr)\\
+&= \sum_{t=1}^{p} \bigl(\gamma (c_t u_t)\bigr)
+&&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples}\ (r \to p,\ c \to \gamma,\ X_t \to c_t u_t)\ \text{を右辺から左辺へ}\bigr)\\
+&= \sum_{t=1}^{p} \bigl((\gamma c_t) u_t\bigr)
+&&\bigl(\because\ \blkref{scalar_multiple_is_associative}\ \text{を各}\ t\ \text{へ同時に適用}\bigr)\\
+&= \sum_{t=1}^{p} (\gamma c_t) u_t
+&&\bigl(\because\ \blkref{def_linear_combination}\ \text{を右辺から左辺へ}\bigr)
+\end{aligned}`),
+      paragraph([
+        "なので、",
+        math(String.raw`x`),
+        " は族 ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " の係数 ",
+        math(String.raw`\gamma c_1,\dots,\gamma c_p`),
+        " による線型結合である。どちらの場合も仮定に矛盾する。",
+      ]),
+      paragraph([
+        "Step 2: ",
+        math(String.raw`t \leq p`),
+        " の係数。Step 1 より",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+L
+&= L + O
+&&\bigl(\because\ \blkref{matrix_plus_zero_matrix}\ \text{を右辺から左辺へ}\bigr)\\
+&= L + 0_{\mathbb{C}}\,x
+&&\bigl(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}\ (A \to x)\ \text{を右辺から左辺へ}\bigr)\\
+&= L + c_{p+1}x
+&&(\because\ \text{Step 1})\\
+&= O
+&&(\because\ \text{冒頭の}\ L + c_{p+1}x = O)
+\end{aligned}`),
+      paragraph([
+        "であり、族 ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " の線型独立性より ",
+        math(String.raw`c_1 = \dots = c_p = 0_{\mathbb{C}}`),
+        " である。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。subspace_has_basis（極大な線型独立な族は張る）と linearly_independent_family_of_n_vectors_is_basis で要る。数値検証: sagemath/check/extending_independent_family_by_element_outside_span/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_subspace_has_basis",
+    kind: "claim",
+    title: { text: "部分空間は基底を持つ" },
+    labels: ["subspace_has_basis"],
+    lean: ["Ising2D.subspace_has_basis"],
+    statement: [
+      paragraph([
+        math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`U`),
+        " を ",
+        math(String.raw`\mathrm{Mat}(m,n,\mathbb{C})`),
+        " の部分空間（",
+        ref("def_subspace"),
+        "）とする。このとき ",
+        math(String.raw`U`),
+        " の基底（",
+        ref("def_basis"),
+        "）",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " であって ",
+        math(String.raw`p \leq mn`),
+        " のものが存在する。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`N := mn`),
+        " とし、",
+        ref("matrix_units_form_basis"),
+        " の全単射 ",
+        math(String.raw`\pi`),
+        " を一つ取り、その族 ",
+        math(String.raw`(F_1,\dots,F_N)`),
+        " を使う。",
+        math(String.raw`\mathcal{S} \subseteq \mathbb{Z}_{\geq 0}`),
+        " を、",
+        math(String.raw`u_1,\dots,u_p \in U`),
+        " であって族 ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " が線型独立（",
+        ref("def_linearly_independent"),
+        "）なものが存在する ",
+        math(String.raw`p \in \mathbb{Z}_{\geq 0}`),
+        " の全体とする。",
+      ]),
+      paragraph([
+        "Step 1: ",
+        math(String.raw`0 \in \mathcal{S}`),
+        "。元を持たない族は線型独立である（",
+        ref("def_linearly_independent"),
+        "）。",
+      ]),
+      paragraph([
+        "Step 2: ",
+        math(String.raw`p \in \mathcal{S}`),
+        " ならば ",
+        math(String.raw`p \leq N`),
+        "。",
+        math(String.raw`u_1,\dots,u_p \in U`),
+        " を線型独立な族とする。各 ",
+        math(String.raw`u_t \in \mathrm{Mat}(m,n,\mathbb{C})`),
+        " は、",
+        ref("matrix_units_form_basis"),
+        " より族 ",
+        math(String.raw`(F_1,\dots,F_N)`),
+        " が ",
+        math(String.raw`\mathrm{Mat}(m,n,\mathbb{C})`),
+        " を張るので、その線型結合である。",
+        math(String.raw`N \geq 1`),
+        " なので ",
+        ref("linearly_independent_family_is_no_longer_than_spanning_family"),
+        "（",
+        math(String.raw`q \to N,\ w_j \to F_j`),
+        "）より ",
+        math(String.raw`p \leq N`),
+        " である。",
+      ]),
+      paragraph([
+        "Step 3: 結論。Step 1・2 より ",
+        math(String.raw`\mathcal{S}`),
+        " は ",
+        math(String.raw`\{0,1,\dots,N\}`),
+        " の空でない部分集合なので最大元 ",
+        math(String.raw`p_0`),
+        " を持ち、",
+        math(String.raw`u_1,\dots,u_{p_0} \in U`),
+        " であって族 ",
+        math(String.raw`(u_1,\dots,u_{p_0})`),
+        " が線型独立なものが取れる。この族が ",
+        math(String.raw`U`),
+        " を張る（",
+        ref("def_spanning_family"),
+        "）ことを示す。",
+        math(String.raw`x \in U`),
+        " が族 ",
+        math(String.raw`(u_1,\dots,u_{p_0})`),
+        " の線型結合でないとすると、",
+        ref("extending_independent_family_by_element_outside_span"),
+        "（",
+        math(String.raw`p \to p_0`),
+        "）より ",
+        math(String.raw`(u_1,\dots,u_{p_0},x)`),
+        " は線型独立で、その元はすべて ",
+        math(String.raw`U`),
+        " に属するので ",
+        math(String.raw`p_0 + 1 \in \mathcal{S}`),
+        " となり、",
+        math(String.raw`p_0`),
+        " が最大であることに矛盾する。よって ",
+        math(String.raw`U`),
+        " のすべての元は族 ",
+        math(String.raw`(u_1,\dots,u_{p_0})`),
+        " の線型結合であり、この族は ",
+        math(String.raw`U`),
+        " の基底で、",
+        math(String.raw`p_0 \leq N = mn`),
+        " である。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。次元（def_dimension）が意味を持つための一つ目の主張（基底の存在）である。trace_of_idempotent の Step 2 が im Q と ker Q の基底を取るところ、def_simple_eigenvalue の dim_ℂ E_λ(A) などが使う。" +
+          "線型独立な族の元の個数が mn 以下であることから、元の個数が最大の線型独立な族を取り、それが張ることを示した（有限集合の最大元しか使わない）。数値検証: sagemath/check/subspace_has_basis/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_bases_of_subspace_have_same_number_of_elements",
+    kind: "claim",
+    title: { text: "同じ部分空間の二つの基底は元の個数が等しい" },
+    labels: ["bases_of_subspace_have_same_number_of_elements"],
+    lean: ["Ising2D.bases_of_subspace_have_same_number_of_elements", "Ising2D.linearly_independent_family_is_no_longer_than_spanning_family_of_zero"],
+    statement: [
+      paragraph([
+        math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`U`),
+        " を ",
+        math(String.raw`\mathrm{Mat}(m,n,\mathbb{C})`),
+        " の部分空間（",
+        ref("def_subspace"),
+        "）とし、",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " と ",
+        math(String.raw`(w_1,\dots,w_q)`),
+        "（",
+        math(String.raw`p, q \in \mathbb{Z}_{\geq 0}`),
+        "）をどちらも ",
+        math(String.raw`U`),
+        " の基底（",
+        ref("def_basis"),
+        "）とする。このとき ",
+        math(String.raw`p = q`),
+        " である。",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "Step 1: ",
+        math(String.raw`q = 0`),
+        " ならば ",
+        math(String.raw`p = 0`),
+        "。",
+        math(String.raw`q = 0`),
+        " かつ ",
+        math(String.raw`p \geq 1`),
+        " と仮定する。",
+        math(String.raw`u_1 \in U`),
+        " であり、元を持たない族 ",
+        math(String.raw`(w_1,\dots,w_q)`),
+        " は ",
+        math(String.raw`U`),
+        " を張るので、",
+        math(String.raw`u_1 = \sum_{t=1}^{0} c_t w_t = O`),
+        "（",
+        ref("def_spanning_family"),
+        "・",
+        ref("def_linear_combination"),
+        "）である。一方、族 ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " は線型独立なので ",
+        ref("linearly_independent_family_has_no_zero_element"),
+        " より ",
+        math(String.raw`u_1 \neq O`),
+        " であり、矛盾する。",
+        math(String.raw`(u_t)`),
+        " と ",
+        math(String.raw`(w_t)`),
+        " の役を入れ替えて、",
+        math(String.raw`p = 0`),
+        " ならば ",
+        math(String.raw`q = 0`),
+        " でもある。",
+      ]),
+      paragraph([
+        "Step 2: ",
+        math(String.raw`p, q \geq 1`),
+        " のとき。各 ",
+        math(String.raw`u_s \in U`),
+        " は、族 ",
+        math(String.raw`(w_1,\dots,w_q)`),
+        " が ",
+        math(String.raw`U`),
+        " を張る（",
+        ref("def_basis"),
+        "・",
+        ref("def_spanning_family"),
+        "）のでその線型結合であり、族 ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " は線型独立なので、",
+        ref("linearly_independent_family_is_no_longer_than_spanning_family"),
+        " より ",
+        math(String.raw`p \leq q`),
+        " である。役を入れ替えて ",
+        math(String.raw`q \leq p`),
+        " でもあるので ",
+        math(String.raw`p = q`),
+        " である。",
+      ]),
+      paragraph([
+        "Step 1・2 で ",
+        math(String.raw`p, q`),
+        " のすべての場合が尽くされている。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。次元（def_dimension）が意味を持つための二つ目の主張（基底の元の個数が基底の取り方によらないこと）である。交換の議論の中身は homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution と linearly_independent_family_is_no_longer_than_spanning_family に置いた。数値検証: sagemath/check/bases_of_subspace_have_same_number_of_elements/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_definition_dimension",
+    kind: "definition",
+    title: { text: "次元" },
+    labels: ["def_dimension"],
+    lean: ["Ising2D.matDim", "Ising2D.matDim_eq_of_isBasis"],
+    statement: [
+      paragraph([
+        math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
+        "、",
+        math(String.raw`U`),
+        " を ",
+        math(String.raw`\mathrm{Mat}(m,n,\mathbb{C})`),
+        " の部分空間（",
+        ref("def_subspace"),
+        "）とする。",
+        ref("subspace_has_basis"),
+        " より ",
+        math(String.raw`U`),
+        " の基底（",
+        ref("def_basis"),
+        "）",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " が存在し、",
+        ref("bases_of_subspace_have_same_number_of_elements"),
+        " よりその元の個数 ",
+        math(String.raw`p`),
+        " は基底の取り方によらない。この ",
+        math(String.raw`p \in \mathbb{Z}_{\geq 0}`),
+        " を ",
+        math(String.raw`U`),
+        " の次元と呼び、",
+        math(String.raw`\dim_{\mathbb{C}} U`),
+        " と書く。",
+        math(String.raw`\dim_{\mathbb{C}} U = d`),
+        " のとき、",
+        math(String.raw`U`),
+        " を ",
+        math(String.raw`d`),
+        " 次元の部分空間とも呼ぶ。",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。dim_ℂ は tensor_basis・trace_of_idempotent・check_joint_eigenspace_decomposition・def_simple_eigenvalue などで定義されずに使われていた。" +
+          "well-defined であるための二つの主張（subspace_has_basis、bases_of_subspace_have_same_number_of_elements）を定義の前に置き、定義の中で引いた。",
+      ],
+    },
+  },
 ]);
