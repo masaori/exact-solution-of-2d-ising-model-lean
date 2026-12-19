@@ -13544,6 +13544,38 @@ T_{(V^{(-)})}\!\left(\hat{Y}_\mu\right) = T_{(\hat{V}')}\!\left(\hat{Y}_\mu\righ
         " による。",
       ]),
       paragraph([
+        "非零モードでは ",
+        ref("diagonalization_P_D_general_theta"),
+        " より ",
+        math(String.raw`\det\hat{P}_\mu\neq0_{\mathbb C}`),
+        " である。",
+        math(String.raw`h_\mu:=(\det\hat{P}_\mu)^{-1}\operatorname{adj}(\hat{P}_\mu)`),
+        " と置く（",
+        ref("two_sided_inverse_of_two_by_two_with_nonzero_det"),
+        "）。逆元の一意性は、",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\hat{P}_\mu^{-1}
+&=\hat{P}_\mu^{-1}I_{\mathrm{Mat}(2,\mathbb C)}
+&&\bigl(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\text{ を右辺から左辺へ}\bigr)\\
+&=\hat{P}_\mu^{-1}(\hat{P}_\mu h_\mu)
+&&\bigl(\because\ \blkref{two_sided_inverse_of_two_by_two_with_nonzero_det}\text{ の }\hat{P}_\mu h_\mu=I\bigr)\\
+&=(\hat{P}_\mu^{-1}\hat{P}_\mu)h_\mu
+&&\bigl(\because\ \blkref{mat_mult_associative}\text{ を右辺から左辺へ}\bigr)\\
+&=I_{\mathrm{Mat}(2,\mathbb C)}h_\mu
+&&\bigl(\because\ \blkref{def_invertible_elements_of_R}\text{ の }\hat{P}_\mu^{-1}\hat{P}_\mu=I\bigr)\\
+&=h_\mu
+&&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\bigr).
+\end{aligned}`),
+      paragraph(["したがって非零モードでは"]),
+      displayMath(String.raw`\begin{aligned}
+\hat{P}_\mu\hat{P}_\mu^{-1}
+&=\hat{P}_\mu h_\mu
+&&\bigl(\because\ \text{上の逆元の一意性の鎖}\bigr)\\
+&=I_{\mathrm{Mat}(2,\mathbb C)}
+&&\bigl(\because\ \blkref{two_sided_inverse_of_two_by_two_with_nonzero_det}\text{ の }\hat{P}_\mu h_\mu=I\bigr).
+\end{aligned}`),
+      paragraph([
         "準備 1（",
         math(String.raw`\hat\psi_\mu^\dagger, \hat\psi_\mu`),
         " を ",

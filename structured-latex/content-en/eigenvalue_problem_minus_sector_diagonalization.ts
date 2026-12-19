@@ -13666,6 +13666,38 @@ T_{(V^{(-)})}\!\left(\hat{Y}_\mu\right) = T_{(\hat{V}')}\!\left(\hat{Y}_\mu\righ
         ".",
       ]),
       paragraph([
+        "For a nonzero mode, ",
+        ref("diagonalization_P_D_general_theta"),
+        " gives ",
+        math(String.raw`\det\hat{P}_\mu\neq0_{\mathbb C}`),
+        ". Put ",
+        math(String.raw`h_\mu:=(\det\hat{P}_\mu)^{-1}\operatorname{adj}(\hat{P}_\mu)`),
+        " (",
+        ref("two_sided_inverse_of_two_by_two_with_nonzero_det"),
+        "). Uniqueness of the inverse follows from",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\hat{P}_\mu^{-1}
+&=\hat{P}_\mu^{-1}I_{\mathrm{Mat}(2,\mathbb C)}
+&&\bigl(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\text{ from right to left}\bigr)\\
+&=\hat{P}_\mu^{-1}(\hat{P}_\mu h_\mu)
+&&\bigl(\because\ \blkref{two_sided_inverse_of_two_by_two_with_nonzero_det}\text{: }\hat{P}_\mu h_\mu=I\bigr)\\
+&=(\hat{P}_\mu^{-1}\hat{P}_\mu)h_\mu
+&&\bigl(\because\ \blkref{mat_mult_associative}\text{ from right to left}\bigr)\\
+&=I_{\mathrm{Mat}(2,\mathbb C)}h_\mu
+&&\bigl(\because\ \blkref{def_invertible_elements_of_R}\text{: }\hat{P}_\mu^{-1}\hat{P}_\mu=I\bigr)\\
+&=h_\mu
+&&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\bigr).
+\end{aligned}`),
+      paragraph(["Hence, for a nonzero mode,"]),
+      displayMath(String.raw`\begin{aligned}
+\hat{P}_\mu\hat{P}_\mu^{-1}
+&=\hat{P}_\mu h_\mu
+&&\bigl(\because\ \text{the uniqueness chain above}\bigr)\\
+&=I_{\mathrm{Mat}(2,\mathbb C)}
+&&\bigl(\because\ \blkref{two_sided_inverse_of_two_by_two_with_nonzero_det}\text{: }\hat{P}_\mu h_\mu=I\bigr).
+\end{aligned}`),
+      paragraph([
         "Preparation 1 (writing ",
         math(String.raw`\hat\psi_\mu^\dagger, \hat\psi_\mu`),
         " in terms of ",

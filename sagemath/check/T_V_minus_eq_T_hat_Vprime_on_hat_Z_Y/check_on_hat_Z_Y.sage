@@ -23,6 +23,23 @@ for M in MS:
                 Pinv = matrix(QQbar, 2, 2, [-QQbar.zeta(4) * sq, sq, QQbar.zeta(4) * sq, sq])        # R_0
             else:
                 Pinv = P.inverse()
+                I2 = identity_matrix(QQbar, 2)
+                hmu = (1 / P.det()) * P.adjugate()
+                inverse_rows = [
+                    Pinv,
+                    Pinv * I2,
+                    Pinv * (P * hmu),
+                    (Pinv * P) * hmu,
+                    I2 * hmu,
+                    hmu,
+                ]
+                for step in range(len(inverse_rows) - 1):
+                    rep.check(inverse_rows[step] == inverse_rows[step + 1],
+                              f"(b) {tg} μ={m}: 逆元一意性の等号 {step + 1}", quiet=True)
+                rep.check(P * Pinv == P * hmu,
+                          f"(b) {tg} μ={m}: P̂P̂^{{-1}} = P̂h", quiet=True)
+                rep.check(P * hmu == I2,
+                          f"(b) {tg} μ={m}: P̂h = I", quiet=True)
             okb = P * Pinv == identity_matrix(QQbar, 2) and Pinv * P == identity_matrix(QQbar, 2)
             # (a)(b) の行列の等式
             if ex:

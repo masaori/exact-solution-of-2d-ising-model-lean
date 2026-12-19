@@ -11,6 +11,7 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimTensorPowZeroScalarMultipleAndMatrixSumCommutative
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteSumOfMatricesWithSingleNonzeroTerm
 import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimFiniteDoubleSumOfMatricesInterchange
+import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.ClaimMatMultAssociative
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 
 namespace Ising2D
@@ -32,8 +33,25 @@ theorem hatPmat_mul_inv (P : IsingParam) (hM : 2 ≤ M) (i : HatIdx M) :
     have hgamma := gamma2_thetaInteger_ne_zero P M hM i.1 hnonzero
     have hdiag := diagonalization_P_D_general_theta P
       (show (2 : ℤ) ≤ (M : ℤ) by exact_mod_cast hM) (thetaInteger M i.1) hgamma
-    rw [inv_eq_detInv_smul_adjTwo _ hdiag.2.1,
-      mul_detInv_smul_adjTwo _ hdiag.2.1]
+    let B := aGeneralPmat P.const (M : ℤ) (thetaInteger M i.1)
+    have hdet : B.det ≠ 0 := hdiag.2.1
+    let h := B.det⁻¹ • adjTwo B
+    have hright : B * h = 1 := (two_sided_inverse_of_two_by_two B hdet).1
+    have hinv : B⁻¹ = h := calc
+      B⁻¹ = B⁻¹ * 1 := (mul_identity_matrix _).symm
+        -- `identity_matrix_is_right_unit_of_mat_mult`
+      _ = B⁻¹ * (B * h) := by rw [hright]
+        -- `two_sided_inverse_of_two_by_two_with_nonzero_det` の右逆元
+      _ = (B⁻¹ * B) * h := (mat_mult_associative _ _ _).symm
+        -- `mat_mult_associative`
+      _ = 1 * h := by rw [Matrix.nonsing_inv_mul B (isUnit_iff_ne_zero.2 hdet)]
+        -- `def_invertible_elements_of_R` の逆行列との接点
+      _ = h := identity_matrix_mul _
+        -- `identity_matrix_is_left_unit_of_mat_mult`
+    change B * B⁻¹ = 1
+    calc
+      B * B⁻¹ = B * h := by rw [hinv]
+      _ = 1 := hright
 
 /-- 本文準備 2 の成分ごとの有限二重和の鎖。 -/
 theorem hatZY_component_eq_inv_sum (P : IsingParam) (hM : 2 ≤ M)
