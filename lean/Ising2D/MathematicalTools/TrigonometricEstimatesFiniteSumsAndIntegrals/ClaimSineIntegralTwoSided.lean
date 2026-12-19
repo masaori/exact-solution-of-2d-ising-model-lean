@@ -14,8 +14,8 @@
 `sin` であることは効いておらず `c_0 (θ/2) ≤ w(θ) ≤ θ/2` と `θ/2 - w(θ) ≤ θ³/48` の 2 つの各点評価だけが効くことを示す。
 特殊化としての導出は `ClaimSineIntegralTwoSidedFromNecSuf.lean` の `sine_integral_two_sided_of_necSuf`。
 -/
-import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSineZero
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimElementarySineBounds
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.TheoremRealCosSinAndPiUsedWithoutProof
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimClosedFormLogIntegral
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimNonnegativeRealOrderFromSquares
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -40,11 +40,24 @@ theorem Bconst_le : Bconst ≤ 0.88 := by
 section
 variable {δ : ℝ}
 
+/-- The continuity of sine is the continuity clause imported in the text. -/
+private theorem continuous_real_sin_from_imported : Continuous Real.sin := by
+  apply Metric.continuous_iff.mpr
+  intro θ₀ ε hε
+  obtain ⟨η, hη, h⟩ := imported_real_cos_sin_continuous θ₀ ε hε
+  refine ⟨η, hη, ?_⟩
+  intro θ hθ
+  simpa only [Real.dist_eq] using (h θ (by simpa only [Real.dist_eq] using hθ)).2
+
 /-- 被積分関数 `1/√(δ²+sin²(θ/2))` は連続。 -/
 theorem continuous_sineIntegrand (hδ : 0 < δ) :
     Continuous fun θ : ℝ => (Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2))⁻¹ := by
+  have hsin : Continuous (fun θ : ℝ => Real.sin (θ / 2)) :=
+    continuous_real_sin_from_imported.comp (continuous_id.div_const 2)
+  have hinner : Continuous (fun θ : ℝ => δ ^ 2 + Real.sin (θ / 2) ^ 2) :=
+    continuous_const.add (hsin.pow 2)
   apply Continuous.inv₀
-  · fun_prop
+  · exact Real.continuous_sqrt.comp hinner
   · intro θ
     exact ne_of_gt (Real.sqrt_pos.2 (by positivity))
 
@@ -62,10 +75,8 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
         ≤ (∫ θ in (0:ℝ)..Real.pi, (Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2))⁻¹) ∧
       (∫ θ in (0:ℝ)..Real.pi, (Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2))⁻¹)
         ≤ 2 * Real.log (Real.pi / δ) + 2 * δ ^ 2 / Real.pi ^ 2 + Bconst := by
-  -- 人手の準備: `π > 0`（人手 `pi_is_positive` には具体版の宣言が無いので mathlib の `Real.pi_pos` で受ける）、
-  -- `c₀ ≥ 0.5887 > 0`（人手 `sine_bound_constant_numerical_bounds` には欄 `lean` が無いので、
-  -- `c0_bounds` から得る `c0_pos` で受ける）
-  have hpi : (0:ℝ) < Real.pi := Real.pi_pos
+  -- 人手の準備: `pi_is_positive` と `sine_bound_constant_numerical_bounds`。
+  have hpi : (0:ℝ) < Real.pi := pi_is_positive
   have hc0 : 0 < c0 := c0_pos
   set f2 : ℝ → ℝ := fun θ => (Real.sqrt (δ ^ 2 + Real.sin (θ / 2) ^ 2))⁻¹ with hf2
   set f1 : ℝ → ℝ := fun θ => (Real.sqrt (δ ^ 2 + θ ^ 2 / 4))⁻¹ with hf1
@@ -226,8 +237,8 @@ theorem sine_integral_two_sided (hδ : 0 < δ) :
               field_simp
               ring
       · -- `p = 0` のとき: `s = sin 0 = 0 = p` なので `D₂ = D₁`、`θ = 2p = 0`
-        -- （人手 `sine_zero`）
-        have hsp' : s = p := by rw [hs, ← hpz, Ising2D.sine_zero]
+        -- 本文が持ち込む `sin 0 = 0`。
+        have hsp' : s = p := by rw [hs, ← hpz, imported_real_sin_zero]
         have hDe : D2 = D1 := by rw [hD2, hD1, hsp']
         have hθ0 : θ = 0 := by linarith [hp, hpz]
         rw [hDe, hθ0, sub_self, zero_div]
