@@ -160,6 +160,15 @@ theorem neg_I_mul_real_inclusion_neg (x : ℝ) :
         rw [neg_one_mul, neg_neg]          -- `(-1_ℂ)(-1_ℂ) = 1_ℂ`（`(-1)(-1) = -(-1) = 1`）
     _ = Complex.I * (x : ℂ) := complex_numbers_form_a_field_one_mul _       -- `1_ℂ` は積の単位元
 
+/-- (2) の準備の第三の鎖: 整数 `0-j` の実数への像を本文の四段で書き直す。 -/
+theorem conj_index_int_neg_real_chain (k : ℤ) :
+    (((0 : ℤ) - k : ℤ) : ℝ) = -(k : ℝ) :=
+  calc (((0 : ℤ) - k : ℤ) : ℝ)
+      = ((0 : ℤ) : ℝ) - (k : ℝ) := inclusion_zz_to_rr_preserves_difference 0 k
+    _ = 0 - (k : ℝ) := by rw [inclusion_zz_to_rr_zero_intCast]
+    _ = 0 + -(k : ℝ) := sub_eq_add_neg _ _
+    _ = -(k : ℝ) := zero_add _
+
 /-- **(2)**: `e^{-ij θ~_{M+1-μ}} = e^{ij θ~_μ}`（`j ∈ ℤ`）。
 
 人手の整数 `j` は Lean の `k` である。右辺の `e^{ij θ~_μ}` は `e^{-i(-j) θ~_μ} = checkPhase M (-j) μ` である。
@@ -258,7 +267,12 @@ theorem checkPhase_conj' (hM : M ≠ 0) (k μ : ℤ) :
     _ = checkPhase M (-k) μ := by
         rw [checkPhase_eq_exp hM, ← real_inclusion_mul, Complex.ofReal_intCast]
         congr 1
-        push_cast
+        have hk : ((-k : ℤ) : ℝ) = -(k : ℝ) := by
+          calc
+            ((-k : ℤ) : ℝ) = (((0 : ℤ) - k : ℤ) : ℝ) := by rw [zero_sub]
+            _ = -(k : ℝ) := conj_index_int_neg_real_chain k
+        have hkc : ((-k : ℤ) : ℂ) = -(k : ℂ) := by exact_mod_cast hk
+        rw [hkc]
         ring
 
 /-- (2) を `2M` 乗根の位相因子で書いた形: `e^{-ij θ~_{M+1-μ}} = exp(2π√-1 · j(2μ-1)/(2M))`。

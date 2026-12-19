@@ -1,4 +1,8 @@
 == factorization_of_A_theta_general: 鎖の各行（一般の不定元）
+PASS (-i)(-i) 第 1 行 → 第 2 行（環の演算だけで等しい）
+PASS (-i)(-i) 第 2 行 → 第 3 行（環の演算だけで等しい）
+PASS (-i)(-i) 第 3 行 → 第 4 行（環の演算だけで等しい）
+PASS (-i)(-i) 第 4 行 → 第 5 行（環の演算だけで等しい）
 PASS e_+ + e_- 第 1 行 → 第 2 行（環の演算だけで等しい）
 PASS e_+ + e_- 第 2 行 → 第 3 行（環の演算だけで等しい）
 PASS e_+ + e_- 第 3 行 → 第 4 行（引く関係式 ['em=emn'] のイデアルで等しく、多項式としては異なる）
@@ -108,5 +112,5 @@ PASS 対照: 関係式 euler2 を抜くと主張が従わない
 PASS 対照: 関係式 C=c2s を抜くと主張が従わない
 PASS 対照: 関係式 S=s2s を抜くと主張が従わない
 PASS 対照: 関係式 dual を抜くと主張が従わない
--- factorization_of_A_theta_general: 鎖の各行（一般の不定元）: 109/109 PASS
+-- factorization_of_A_theta_general: 鎖の各行（一般の不定元）: 113/113 PASS
 RESULT: PASS

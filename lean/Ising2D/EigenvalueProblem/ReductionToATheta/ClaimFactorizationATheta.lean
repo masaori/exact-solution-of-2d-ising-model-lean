@@ -89,7 +89,7 @@ Step 1 の `N := B_2B_1(θ)` の 4 成分を、記号 `a, b, C, S, e_±` を ℂ
 （`K_1 ∈ ℝ` の `(cosh K_1)_ℂ`、指数 `i(θ)_ℂ`・`-i(θ)_ℂ`）と式の形が違う。実数の `K_1, K_2^*, θ` の像を入れた `B1mat`・`B2mat` については
 `factorization_B1mat_eq_symbols`・`factorization_B2mat_eq_symbols` がその橋で、
 `Complex.cosh (x)_ℂ = (cosh x)_ℂ` は mathlib の `Complex.ofReal_cosh`・`Complex.ofReal_sinh` で受ける。
-`mat_mult` は Lean の `Matrix.mul_apply` と `Fin.sum_univ_two`、「`i i = -1_ℂ`」は mathlib の `Complex.I_mul_I`（`factorization_I_mul_I`）で受ける。
+`mat_mult` は Lean の `Matrix.mul_apply` と `Fin.sum_univ_two`、「`i i = -1_ℂ`」は具体版の `complex_I_mul_I` で受ける。
 
 Step 2・3 の ℂ の元とした版は `C, S` のまま述べる。人手の 11 行目「`C, S` の定義を 2 箇所へ」の置き換えは、`_real` 版で `C, S` に `(cosh 2K_2^*)_ℂ, (sinh 2K_2^*)_ℂ` を入れるところで起き、`c_2^*` を `cosh 2K_2^*` のまま置くので式を変えない。このため calc の段を置かない。
 Step 4・5 の ℂ の元とした版も `S` のまま述べ、人手の 9 行目「`S` の定義」の段を同じ理由で置かない（`_real` 版で `S` に `(sinh 2K_2^*)_ℂ` を入れる）。
@@ -109,6 +109,9 @@ import Ising2D.MathematicalTools.FiniteMatricesPauliMatricesAndCommutators.Claim
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimEulerFormulaCosSin
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimExpOfNegativeIRealAsCosMinusISin
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSum
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesIAndNegativeITimesIInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimNegationInProductAndNegationPlusSelfInCC
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimDoubleNegationAndReversedDifferenceInCC
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesProduct
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesSum
 import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions.ClaimCoshAdditionAndHalfAngle
@@ -386,12 +389,17 @@ theorem factorization_B2mat_eq_symbols (K2star : ℝ) :
 
 /-! ## Step 1: `N := B_2 B_1(θ)` の成分 -/
 
-/-- 人手 Step 1 の `N_{11}` の根拠「`i i = -1_ℂ`」（mathlib `Complex.I_mul_I`）。 -/
-theorem factorization_I_mul_I : Complex.I * Complex.I = -1 := Complex.I_mul_I
+/-- 人手 Step 1 の `N_{11}` の根拠「`i i = -1_ℂ`」。 -/
+theorem factorization_I_mul_I : Complex.I * Complex.I = -1 := by
+  simpa only [Complex.ofReal_neg, Complex.ofReal_one] using complex_I_mul_I
 
 /-- 人手 Step 1 の `N_{22}` の根拠「`(-i)(-i) = -1_ℂ`」。 -/
 theorem factorization_neg_I_mul_neg_I : (-Complex.I) * (-Complex.I) = -1 := by
-  rw [neg_mul_neg, Complex.I_mul_I]
+  calc (-Complex.I) * (-Complex.I)
+      = -(Complex.I * (-Complex.I)) := neg_mul_eq_neg_mul_complex _ _
+    _ = -(-(Complex.I * Complex.I)) := by rw [mul_neg_eq_neg_mul_complex]
+    _ = Complex.I * Complex.I := complex_double_negation _
+    _ = -1 := factorization_I_mul_I
 
 /-- **人手 Step 1 の `N_{11}`**: `N_{11} = Ca - Sbe_-`。人手の 2 行と calc の 2 段が 1 対 1 である。 -/
 theorem factorization_step1_N11 (a b C S ep em : ℂ) :
@@ -439,7 +447,7 @@ theorem factorization_step1_N22 (a b C S ep em : ℂ) :
 
 /-- 人手 Step 2 の 3 行目の根拠「`(-i) i = 1_ℂ`」。 -/
 theorem factorization_neg_I_mul_I : (-Complex.I) * Complex.I = 1 := by
-  rw [neg_mul, Complex.I_mul_I, neg_neg]
+  exact complex_neg_I_mul_I
 
 /-- **人手 Step 2 の `P_{11}`**（人手の 12 行目 `P_{11} = (c_1)_ℂ(c_2^*)_ℂ - (s_1)_ℂ(s_2^*)_ℂ(cos θ)_ℂ`。人手の結論（15 行目）はその実数の像 `(c_1c_2^* - s_1s_2^* cos θ)_ℂ`）。
 この版の右辺は `c1 C - s1 S cθ` である。

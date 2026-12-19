@@ -2319,7 +2319,7 @@ c\sum_{\mu=1}^{N} f_{j,\mu}\check{Y}_{\mu_{\mathbb Z}}
     origin: { path: "structured-latex/content/015_A_theta_tilde_diagonalization.ts", ordinal: 3 },
     title: { tex: String.raw`\gamma_1(\theta), \gamma_2(\theta)\ (\theta \in \mathbb{R})` },
     labels: ["def_gamma1_gamma2_of_theta"],
-    lean: ["Ising2D.gamma1R", "Ising2D.gamma2", "Ising2D.gamma1", "Ising2D.AMat_thetaTilde_eq"],
+    lean: ["Ising2D.gamma1R", "Ising2D.gamma2", "Ising2D.gamma1", "Ising2D.gamma2_neg", "Ising2D.AMat_two_one_eq_neg_gamma2_neg", "Ising2D.AMat_eq", "Ising2D.AMat_thetaTilde_eq"],
     statement: [
       paragraph([
         ref("def_transfer_matrix_symbols"),
@@ -3153,7 +3153,7 @@ s_1c_2
       tex: String.raw`\gamma_2(-\tilde\theta_\mu) = -\overline{\gamma_2(\tilde\theta_\mu)} \text{ とその帰結}`,
     },
     labels: ["relation_of_gamma_2_theta_tilde"],
-    lean: ["Ising2D.relation_of_gamma_2_theta_tilde", "Ising2D.gamma2_neg_thetaTilde_eq", "Ising2D.gamma2_neg_thetaTilde_ne_zero", "Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq", "Ising2D.sq_absGamma2", "Ising2D.absGamma2_thetaTilde_pos", "Ising2D.arg_gamma2_mul_gamma2_neg", "Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg", "Ising2D.sqrtCC_gamma2_mul_gamma2_neg"],
+    lean: ["Ising2D.relation_of_gamma_2_theta_tilde", "Ising2D.gamma2_neg_thetaTilde_eq", "Ising2D.gamma2_neg_for_relation", "Ising2D.gamma2_neg_thetaTilde_ne_zero", "Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq", "Ising2D.sq_absGamma2", "Ising2D.absGamma2_thetaTilde_pos", "Ising2D.arg_gamma2_mul_gamma2_neg", "Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg", "Ising2D.sqrtCC_gamma2_mul_gamma2_neg"],
     statement: [
       paragraph([
         math(String.raw`K_1, K_2 \in \mathbb{R}_{>0}`),

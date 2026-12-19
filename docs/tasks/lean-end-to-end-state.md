@@ -1385,6 +1385,8 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 2026-12-19: 単位ベクトルと全スピン反転の像の和のノルムの平方、および実行列の固定ベクトルの正規化について、証明に使わない平方根・ノルムの存在説明を参照用ノートへ移した。一対一の台帳から引用差二行を削除し、295行になった。
 2026-12-19: 二行二列の逆元と複素数の二倍の逆で、逆元の表示と積の証明を本文の等号の段に直接対応させた。リーマン和では区間長の正値性を円周率の正値性の具体版から導いた。二つの実数の和の二乗の評価では、平方の非負性を示す場合分けを本文に補った。一対一の引用差を二行解消し、台帳は287行になった。
 
+2026-12-19: 半整数角の行列式、周期性、行列因数分解、共役添字、ガンマ係数の負角計算を本文の各段へ合わせた。行列式が使う定義の対応欄を揃え、別章で不要になった引用差も含め、一対一の台帳を31行減らした。残りは一対一245行・繋がり3行。
+
 | ゴール | 行 | 状態 | 依存 | 備考 |
 |---|---|---|---|---|
 | 一対一・迂回しない | 本文の 12/13 の変更に具体版を合わせる: 三角関数・極形式・平方根 | 進行中（複素絶対値の定義と基本性質 (1)〜(5) を本文へ接続） | なし | 実数の cos・sin・π に mathlib の `Real.cos`・`Real.sin`・`Real.pi` を当て、`real_cos_sin_and_pi_used_without_proof` の性質を mathlib の補題で示す。参照用ノートへ移した 36 ブロック（弧の長さ・arcsin・偏角・極形式・複素数の平方根など）の具体版を `Ising2D/RoutesNotAdopted/` へ移す。主に `MathematicalTools/AbsoluteValueArgumentAndComplexSquareRoot`・`AnglesPolarCoordinatesComplexProductsAndQuotients`・`TrigonometricEstimatesFiniteSumsAndIntegrals`。`def_complex_absolute_value` と `abs_basic_properties` (1)〜(5) の具体版もここで合わせる |

@@ -151,11 +151,9 @@ theorem gamma2_neg_thetaTilde_conj (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
     _ = gamma2 K (thetaTilde M μ) := gamma2_add_two_pi_mul_int K (thetaTilde M μ) (-1)
                                                   -- 2 行目: (1) を `θ = θ̃_μ`, `k = -1` で
 
-/-- 人手 `periodicity_of_check_fermi` の準備の第二: `x ∈ ℝ` について ℝ の等式 `cos(-x) = cos x`。
-人手は `cos_of_negated_real`（`θ → x`。具体版 `real_inclusion_cos_neg`）で `(cos(-x))_ℂ = (cos x)_ℂ` を得て、
-`inclusion_rr_to_cc_is_injective`（`a → cos(-x)`, `b → cos x`）を当てる。 -/
+/-- 人手 `periodicity_of_check_fermi` の準備の第二: 前提の余弦の偶性 `cos(-x) = cos x`。 -/
 theorem periodicity_prep_cos_neg (x : ℝ) : Real.cos (-x) = Real.cos x :=
-  inclusion_rr_to_cc_is_injective (real_inclusion_cos_neg x)
+  Real.cos_neg x
 
 /-- 人手 `periodicity_of_check_fermi` (2): `γ_1(θ̃_{M+1-μ}) = γ_1(θ̃_μ)`（人手の 5 行）。
 人手の `γ_1` は ℝ の値なので、ℝ の `gamma1R` の上で書く。 -/
