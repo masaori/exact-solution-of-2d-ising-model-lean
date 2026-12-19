@@ -29,6 +29,7 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.PartitionFunction.TransferMatrixRepresentation.ClaimRealLogStrictlyIncreasing
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfRealOneIsOne
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfPositiveRealIsPositive
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSquareOfRealNumberIsProduct
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealMinusZeroIsSelf
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimLogOnePlusAtMostArgument
@@ -291,9 +292,9 @@ noncomputable def threeHalvesPower (w : ℝ) : ℝ := w * Real.sqrt w
 `∫_0^π dθ/(δ² + a²θ²/4)^{3/2} ≤ 2/(a δ²)`。
 
 人手の準備・`w'`・`r'`・`G'` の鎖・`G'` の連続性・正値性の段・背理法の鎖・`1/r(π)` の鎖・積分の鎖と 1 対 1 に書く。
-3/2 乗は `def_three_halves_power` の具体版 `threeHalvesPower`（`w·√w`）で、主張の被積分関数はそれを展開した `w·√w` で書く。人手が引く主張のうち `pi_is_positive`・
+3/2 乗は `def_three_halves_power` の具体版 `threeHalvesPower`（`w·√w`）で、主張の被積分関数はそれを展開した `w·√w` で書く。人手が引く
 `remark_real_analysis_facts_R3_R4`・`set_and_algebra_notation` には具体版の宣言が
-無いので、証明の中の段で受ける。`π > 0` は mathlib の `Real.pi_pos`、`r(θ)² = w(θ)` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq` の二つ目の成分、
+無いので、証明の中の段で受ける。`π > 0` は `pi_is_positive`、`r(θ)² = w(θ)` は `definition_of_sqrt_r_positive` の具体版 `real_sqrt_nonneg_and_sq` の二つ目の成分、
 微分の公式は mathlib の `hasDerivAt_id'`・`HasDerivAt.mul`・`HasDerivAt.const_mul`・`HasDerivAt.div_const`・
 `HasDerivAt.const_add`・`HasDerivAt.sqrt`・`HasDerivAt.div`・`HasDerivAt.inv`（商 `1/x` を逆数で書く）、「微分可能な関数は連続」は
 `HasDerivAt.continuousAt`、(R4) は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、
@@ -453,7 +454,7 @@ theorem integral_inv_pow_three_half_pi {δ a : ℝ} (hδ : 0 < δ) (ha : 0 < a) 
     exact (((hw' θ).mul (hr' θ)).inv (hwrne θ)).continuousAt.continuousWithinAt
                                         -- 積と商（`1/x` を逆数で書く）の微分の公式と「微分可能な関数は連続」
   -- 正値性の段
-  have hpi : 0 < Real.pi := Real.pi_pos -- `pi_is_positive`
+  have hpi : 0 < Real.pi := pi_is_positive -- `pi_is_positive`
   have hapi : 0 < a * Real.pi := mul_pos ha hpi
                                         -- 実数の順序体における積の正値性（`a → a, b → π`）
   have hapine : a * Real.pi ≠ 0 := fun h => ((real_lt_iff_le_and_ne 0 _).1 hapi).2 h.symm
