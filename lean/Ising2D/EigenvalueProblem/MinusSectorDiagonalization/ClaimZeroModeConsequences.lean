@@ -10,6 +10,8 @@ import Ising2D.MathematicalTools.RealSquareRootExponentialAndHyperbolicFunctions
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealDoubleNegation
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealNegationOfZeroIsZero
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimRealZeroTimesIsZero
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 
 namespace Ising2D
 
@@ -165,13 +167,16 @@ theorem AMat_integer_zero_mode_eq_identity_of_energy_zero
       _ = -(0 : ℂ) := by
         simpa only [Complex.ofReal_zero] using
           congrArg Neg.neg (complex_conjugate_of_real_inclusion (0 : ℝ))
-      _ = 0 := neg_zero
+      _ = ((-1 : ℝ) : ℂ) * 0 := complex_neg_eq_ofReal_neg_one_mul 0
+      _ = 0 := complex_times_zero_is_zero _
   have hcosh_zero : Real.cosh 0 = 1 := by
     have hsquare : Real.cosh 0 ^ 2 = 1 := by
       calc
         Real.cosh 0 ^ 2 = 1 + Real.sinh 0 ^ 2 := cosh_sq_eq_one_add_sinh_sq 0
         _ = 1 + (0 : ℝ) ^ 2 := by rw [real_sinh_zero]
-        _ = 1 := by ring
+        _ = 1 + (0 : ℝ) := by
+          rw [pow_two, real_zero_times_is_zero]
+        _ = 1 := by rw [add_zero]
     have hpositive : 0 < Real.cosh 0 := (cosh_sinh_basic_properties_1 0).2.2.1
     exact (positive_real_sq_eq_iff_eq_zero_mode (Real.cosh 0) 1 hpositive (by norm_num)).mp
       (by simpa only [one_pow] using hsquare)
