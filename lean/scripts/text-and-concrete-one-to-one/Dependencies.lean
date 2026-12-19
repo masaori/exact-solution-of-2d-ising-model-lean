@@ -169,7 +169,7 @@ partial def bypassTypeTag (e : Expr) (fuel : Nat := 12) : CoreM String := do
   | _ => return "UNRESOLVED"
 
 /-- 補題の最大の適用から型引数を読む。部分適用を重ねて記録しない。 -/
-partial def typedExternalUsesAux (guards : Std.HashMap Name (Option Nat))
+partial def typedExternalUsesAux (guards : Std.HashMap Name (Option (Array Nat)))
     (e : Expr) : StateT (Std.HashSet Expr × Std.HashSet (Name × String)) CoreM Unit := do
   if (← get).1.contains e then return
   modify fun (seen, found) => (seen.insert e, found)
@@ -195,11 +195,15 @@ partial def typedExternalUsesAux (guards : Std.HashMap Name (Option Nat))
       if let some guard := guards[name]? then
         let tag ← match guard with
           | none => pure "-"
-          | some index =>
-            if index < args.size then
-              let classified ← bypassTypeTag args[index]!
-              pure (if classified == "UNRESOLVED" then "UNRESOLVED_TYPE" else classified)
-            else pure "UNRESOLVED_PARTIAL"
+          | some indices =>
+            if indices.any (· ≥ args.size) then pure "UNRESOLVED_PARTIAL"
+            else do
+              let mut tags : Array String := #[]
+              for index in indices do
+                let classified ← bypassTypeTag args[index]!
+                tags := tags.push classified
+              pure (if tags.contains "UNRESOLVED" then "UNRESOLVED_TYPE" else
+                String.intercalate "," tags.toList)
         modify fun (seen, found) => (seen, found.insert (name, tag))
       if choicePredicateFns.contains name && args.size ≥ 2 then
         for i in [0:args.size] do
@@ -218,25 +222,29 @@ partial def typedExternalUsesAux (guards : Std.HashMap Name (Option Nat))
   | .mdata _ b | .proj _ _ b => typedExternalUsesAux guards b
   | _ => pure ()
 
-def typedExternalUses (guards : Std.HashMap Name (Option Nat)) (e : Expr) : CoreM (Std.HashSet (Name × String)) := do
+def typedExternalUses (guards : Std.HashMap Name (Option (Array Nat))) (e : Expr) : CoreM (Std.HashSet (Name × String)) := do
   return (← (typedExternalUsesAux guards e).run ({}, {})).2.2
 
 #eval show CoreM Unit from do
   let env ← getEnv
-  let mut guards : Std.HashMap Name (Option Nat) := {}
+  let mut guards : Std.HashMap Name (Option (Array Nat)) := {}
   let guardLines ← IO.FS.lines "scripts/no-mathlib-bypass/proved-claim-mathlib-lemmas.tsv"
   for raw in guardLines do
     let line := raw.trimAscii.toString
     if line.isEmpty || line.startsWith "#" then continue
     match line.splitOn "\t" with
     | [_label, lemmaName, guard] =>
-      let index := if guard == "-" then none else
-        (guard.splitOn ":").head!.toNat?
-      if guard != "-" && index.isNone then throwError "不正な型ガード: {line}"
+      let mut indices : Array Nat := #[]
+      if guard != "-" then
+        for part in guard.splitOn "," do
+          let some index := (part.splitOn ":").head!.toNat?
+            | throwError "不正な型ガード: {line}"
+          indices := indices.push index
+      let positions := if guard == "-" then none else some indices
       let name := lemmaName.toName
       if let some old := guards[name]? then
-        unless old == index do throwError "同じ補題の型引数の位置が一致しない: {lemmaName}"
-      guards := guards.insert name index
+        unless old == positions do throwError "同じ補題の型引数の位置が一致しない: {lemmaName}"
+      guards := guards.insert name positions
     | _ => throwError "不正な対応表の行: {line}"
   let moduleNames := env.header.moduleNames
   let isingModules : Array Bool := moduleNames.map isIsingModule

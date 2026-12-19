@@ -102,7 +102,7 @@ try {
   for (const [index, line] of readFileSync(table, "utf8").split("\n")
     .filter((row) => row && !row.startsWith("#")).entries()) {
     const [label, lemma, guard] = line.split("\t");
-    const tag = guard === "-" ? "-" : guard.split(":")[1];
+    const tag = guard === "-" ? "-" : guard.split(",").map((part) => part.split(":")[1]).join(",");
     runCase(`table-pair-${index}`, {
       labels: [label], pairs: `${line}\n`, declarations: declaration,
       external: `USES\tIsing2D.example\t${lemma}\t${tag}\n`,
@@ -129,6 +129,27 @@ try {
     declarations: declaration,
     external: "USES\tIsing2D.example\tFinset.sum_neg_distrib\tMatrixComplex\n",
   }, 0, "OK: 本文の証明付き主張を全て査定");
+
+  runCase("multiple-type-guards-match", {
+    labels: ["transpose_of_matrix_scalar_multiple"],
+    pairs: "transpose_of_matrix_scalar_multiple\tMatrix.transpose_smul\t2:Complex,3:Complex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tMatrix.transpose_smul\tComplex,Complex\n",
+  }, 1, "BYPASS.*Matrix\\.transpose_smul");
+
+  runCase("multiple-type-guards-reject-other-coefficient", {
+    labels: ["transpose_of_matrix_scalar_multiple"],
+    pairs: "transpose_of_matrix_scalar_multiple\tMatrix.transpose_smul\t2:Complex,3:Complex\n",
+    declarations: declaration,
+    external: "USES\tIsing2D.example\tMatrix.transpose_smul\tOther,Complex\n",
+  }, 0, "OK: 本文の証明付き主張を全て査定");
+
+  runCase("multiple-type-guards-reject-duplicate-position", {
+    labels: ["transpose_of_matrix_scalar_multiple"],
+    pairs: "transpose_of_matrix_scalar_multiple\tMatrix.transpose_smul\t2:Complex,2:Complex\n",
+    declarations: declaration,
+    external: "",
+  }, 1, "主張と補題の表の行が不正");
 
   runCase("unknown-type-fails", {
     labels: ["mat_mult_associative"],

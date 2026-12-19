@@ -8,6 +8,13 @@ if (!pairsPath || !noEquivalentPath || !declarationsPath || !usesPath || !conten
 }
 
 const pairs = new Set<string>();
+const guardPattern = /^\d+:(Real|Complex|MatrixReal|MatrixComplex)(,\d+:(Real|Complex|MatrixReal|MatrixComplex))*$/;
+function validGuard(guard: string): boolean {
+  if (guard === "-") return true;
+  if (!guardPattern.test(guard)) return false;
+  const positions = guard.split(",").map((part) => Number(part.split(":")[0]));
+  return positions.every((position, index) => index === 0 || positions[index - 1] < position);
+}
 const labelsByLemma = new Map<string, Map<string, Set<string>>>();
 const assessed = new Set<string>();
 for (const raw of readFileSync(pairsPath, "utf8").split("\n")) {
@@ -15,11 +22,11 @@ for (const raw of readFileSync(pairsPath, "utf8").split("\n")) {
   if (!line || line.startsWith("#")) continue;
   const cols = line.split("\t");
   if (cols.length !== 3 || !cols[0] || !cols[1] ||
-      !(/^\d+:(Real|Complex|MatrixReal|MatrixComplex)$/.test(cols[2]) || cols[2] === "-") || pairs.has(line)) {
+      !validGuard(cols[2]) || pairs.has(line)) {
     throw new Error(`主張と補題の表の行が不正または重複: ${line}`);
   }
   const [label, lemma, guard] = cols;
-  const tag = guard === "-" ? "-" : guard.split(":")[1];
+  const tag = guard === "-" ? "-" : guard.split(",").map((part) => part.split(":")[1]).join(",");
   pairs.add(line);
   assessed.add(label);
   const byGuard = labelsByLemma.get(lemma) ?? new Map<string, Set<string>>();
@@ -89,7 +96,7 @@ for (const line of readFileSync(usesPath, "utf8").split("\n")) {
   if (!line) continue;
   const cols = line.split("\t");
   if (cols.length !== 4 || cols[0] !== "USES" || !decls.has(cols[1]) ||
-      !["-", "Real", "Complex", "MatrixReal", "MatrixComplex", "Other", ...unresolvedTags].includes(cols[3])) {
+      !(cols[3] === "-" || /^(Real|Complex|MatrixReal|MatrixComplex|Other)(,(Real|Complex|MatrixReal|MatrixComplex|Other))*$/.test(cols[3]) || unresolvedTags.has(cols[3]))) {
     throw new Error(`mathlib の使用の書き出しが不正: ${line}`);
   }
   const guards = labelsByLemma.get(cols[2]);
