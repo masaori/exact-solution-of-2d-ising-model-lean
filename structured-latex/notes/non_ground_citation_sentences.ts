@@ -13,6 +13,24 @@ const MOVED = paragraph<Label>([
 
 export default defineNotes([
   {
+    id: "note_norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four_sqrt_explanation",
+    targets: ["norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four"],
+    title: { text: "ノルムの平方根の存在" },
+    body: [
+      MOVED,
+      paragraph(["主張の結論に続けていた説明: ノルムの平方根は〔definition_of_sqrt_r_positive〕のもので、その存在に実数の完備性を使う（〔sqrt_nonnegative_existence_uniqueness〕）。証明は極限を使わず、実数の四則演算・順序・有限和、冪の性質〔power_of_real_one_is_one〕、ノルムの定義〔def_matrix_norm〕などを使う。"]),
+    ],
+  },
+  {
+    id: "note_real_matrix_fixed_vector_stays_fixed_after_normalization_norm_existence",
+    targets: ["real_matrix_fixed_vector_stays_fixed_after_normalization"],
+    title: { text: "ノルムの存在" },
+    body: [
+      MOVED,
+      paragraph(["主張の結論に続けていた説明: ‖v‖ の存在に実数の完備性を使う（〔sqrt_nonnegative_existence_uniqueness〕）。証明は実数の四則演算、ノルムの正値性〔norm_of_normalized_real_vector_is_one〕、行列とベクトルの積のスカラー倍との可換性〔real_matrix_vector_product_commutes_with_real_scalar_multiple〕を使い、極限を使わない。"]),
+    ],
+  },
+  {
     id: "note_real_bilinear_value_of_normalized_vector_explanatory_sentences",
     targets: ["real_bilinear_value_of_normalized_vector"],
     title: { text: "実数を使う理由とノルムの存在" },

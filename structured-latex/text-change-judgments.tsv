@@ -227,7 +227,7 @@ epsilon_real_is_symmetric	変更	6a8a1e707595e7b4	欠け	本文の定義（行�
 epsilon_real_square_is_identity	変更	e604f84dc2e2aee6	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。 ε² を def_exp (1) の冪として積 εε に読む 5 行の鎖を足した（もとは読み替えを書かずに使っていた）（2026-12-13）。
 epsilon_real_fixes_sum_of_vector_and_its_image	変更	333c97910cbbd585	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
 sum_of_nonnegative_vector_and_its_epsilon_real_image_is_nonzero	変更	b2aea6d41a2b0f2a	組み・引用	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。 x = 0 の意味の説明に添えた「def_rayleigh_sup・W_real_is_positive_definite と同じ」を外し、参照用ノート notes/non_ground_citation_sentences.ts へ移した（2026-12-13）。
-norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four	変更	2ec37de16e23bfe1	組み	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）で、PDF に出る文は基準の版と同じ。
+norm_squared_of_sum_of_unit_vector_and_its_epsilon_real_image_is_at_most_four	変更	dc553576fe61e3b7	組み・移す・引用	英語版の PDF を組むための書き方の変更（題を text から tex へ、2026-12-11）に加え、証明の根拠ではない平方根の存在と証明の範囲の説明を参照用ノートへ移した。主張と証明の式は変えていない。
 epsilon_real_fixed_vector_iff_inclusion_in_even_eigenvectors	変更	4895a43ad7d3f6c2	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
 c_plus_le_c	変更	f933df899089197e	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
 epsilon_real_commutes_with_W_real	変更	02fe1770d3e0245d	欠け	本文の定義（行列の全体 Mat(n)・トレース def_trace・実対称・正定値など）は行や列の数 n ∈ ℤ≥1 を前提にするが、基準の版の証明は大きさ 2^M が 1 以上であることを示さずに使っていた。power_of_two_in_integers_is_at_least_one を引いてこの前提を示す文を足した（2026-12-11）。ほかの文は基準の版と同じ。
@@ -500,3 +500,4 @@ trace_power_upper_bound	変更	df9318857a7acb41	欠け・引用	実数の絶対�
 moment_log_convexity	変更	4f531018bc8cd5cc	欠け	有限二重和の順序交換と有限和のスカラー倍の根拠を引用し、複素行列の積を実数成分の行列として読む前提を明記した。
 trace_power_sandwich	変更	127829b7e94a6020	欠け・引用	有限和の差・和・単調性の根拠と、W の冪と W の積を実数成分の行列として読む前提を明記した。実在しない正数の積の補題への引用を、実数の順序体の公理とその定義の引用へ直した。
 pauli_matrix_products	変更	9c847abdbb517ef1	移す	六つの行列積の証明に使わない末尾の自己可換性と単位行列の可換性の補足を参照用ノートへ移した。主張と六式の証明は変えていない。
+real_matrix_fixed_vector_stays_fixed_after_normalization	変更	13ab5ee9c85c85f0	移す・引用	証明の根拠ではないノルムの存在と証明の範囲の説明を参照用ノートへ移した。主張の結論と証明は変えていない。
