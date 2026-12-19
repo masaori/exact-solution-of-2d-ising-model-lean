@@ -283,3 +283,7 @@ set_of_eigenvalues_of_W_is_finite	Module.End.finite_hasEigenvalue	0:Complex
 scalar_identity_commutes	Matrix.scalar_commute	1:Complex
 W_real_is_positive_semidefinite	Matrix.PosDef.posSemidef	1:Real
 centralizer_is_scalar	Matrix.center_eq_range	1:Complex
+W_real_is_symmetric	Matrix.isSymm_map_iff	0:Real,1:Complex
+gamma_positive_general_theta	Real.arcosh_pos	-
+gamma_theta_tilde_mu_positive	Real.arcosh_pos	-
+gamma_theta_integer_momentum_positive	Real.arcosh_pos	-
