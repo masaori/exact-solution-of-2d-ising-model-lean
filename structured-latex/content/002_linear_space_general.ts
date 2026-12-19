@@ -7152,7 +7152,7 @@ I\neq K \text{ ならば } i_k\neq k_k \text{ となる } k \text{ があって�
     origin: { path: "structured-latex/content/002_linear_space_general.ts", ordinal: 1 },
     title: { text: "張る族のクロネッカー積の族は全体を張る" },
     labels: ["kronecker_family_of_spanning_family_spans"],
-    lean: ["Ising2D.kronecker_family_of_spanning_family_spans"],
+    lean: ["Ising2D.kronecker_family_of_spanning_family_spans_numbered"],
     statement: [
       paragraph([
         math(String.raw`M \in \mathbb{Z}_{\geq 1}`),

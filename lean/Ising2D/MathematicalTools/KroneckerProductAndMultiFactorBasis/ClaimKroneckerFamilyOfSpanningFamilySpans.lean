@@ -18,7 +18,7 @@
 | Step 1（`𝒮` は ℂ-線型結合について閉じる。5 行の鎖） | `linComb_mem_kroneckerFamilyCombinations`（`calc` の 5 段） |
 | Step 2 の `kronecker_multilinear`（`j → s+1, r → 4, B_a → b_a`） | `siteProd_update_sum_smul`（`ClaimKroneckerMultilinear.lean` の具体版） |
 | Step 2（`C(s)` の帰納法。`s = 0` の 5 行の鎖と一段の 2 行の鎖） | `siteProd_mem_kroneckerFamilyCombinations` |
-| Step 3（`tensor_basis` (1) の展開、`C(M)`、Step 1 で結ぶ） | `kronecker_family_of_spanning_family_spans` |
+| Step 3（`tensor_basis` (1) の展開、`C(M)`、Step 1 で結ぶ） | `kronecker_family_of_spanning_family_spans_numbered` |
 
 Step 3 の `tensor_basis` (1) の展開 `X = Σ_t κ_t E_{I_t,J_t}` は、`tensor_basis` の具体版 `tensor_basis` の (1) の存在の側で引く。
 人手は全単射で `𝓘_M × 𝓘_M` の元を並べるが、Lean は組 `(I, J)` を添字とする和で書く。
@@ -92,9 +92,45 @@ theorem kroneckerFamily_eq_numbered (hM : 1 ≤ M)
     kroneckerFamily b p = kroneckerFamilyOfFourMatrices hM b π (π.symm p) := by
   simp [kroneckerFamily, kroneckerFamilyOfFourMatrices]
 
+/-- 本文の `𝒮 = {Σ_q d_q F_q}`。 -/
+def kroneckerFamilyNumberedCombinations (hM : 1 ≤ M)
+    (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
+    (π : Fin (4 ^ M) ≃ (Fin M → Fin 4)) : Set (TensorPow M) :=
+  {X | ∃ d : Fin (4 ^ M) → ℂ,
+    X = ∑ q, d q • kroneckerFamilyOfFourMatrices hM b π q}
+
+/-- `π` による本文の `q` 添字の和と、組 `p` を直接添字にした和の一致。 -/
+theorem kroneckerFamily_sum_reindex (hM : 1 ≤ M)
+    (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
+    (π : Fin (4 ^ M) ≃ (Fin M → Fin 4)) (d : Fin (4 ^ M) → ℂ) :
+    (∑ q, d q • kroneckerFamilyOfFourMatrices hM b π q) =
+      ∑ p, d (π.symm p) • kroneckerFamily b p := by
+  calc
+    (∑ q, d q • kroneckerFamilyOfFourMatrices hM b π q)
+        = ∑ p, d (π.symm p) • kroneckerFamilyOfFourMatrices hM b π (π.symm p) :=
+          (Equiv.sum_comp π.symm _).symm
+    _ = ∑ p, d (π.symm p) • kroneckerFamily b p := by
+          simp_rw [← kroneckerFamily_eq_numbered hM b π]
+
 /-- 人手の `𝒮 := {Σ_q d_q F_q : d_1, …, d_N ∈ ℂ}`。 -/
 def kroneckerFamilyCombinations (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ) : Set (TensorPow M) :=
   {X | ∃ d : (Fin M → Fin 4) → ℂ, X = ∑ p, d p • kroneckerFamily b p}
+
+/-- 本文の `q` 添字の線型結合集合と、組 `p` を直接添字にした線型結合集合の一致。 -/
+theorem kroneckerFamily_combinations_eq_numbered (hM : 1 ≤ M)
+    (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
+    (π : Fin (4 ^ M) ≃ (Fin M → Fin 4)) :
+    kroneckerFamilyCombinations b = kroneckerFamilyNumberedCombinations hM b π := by
+  ext X
+  constructor
+  · rintro ⟨d, hd⟩
+    refine ⟨fun q => d (π q), ?_⟩
+    rw [kroneckerFamily_sum_reindex]
+    simpa using hd
+  · rintro ⟨d, hd⟩
+    refine ⟨fun p => d (π.symm p), ?_⟩
+    rw [kroneckerFamily_sum_reindex] at hd
+    exact hd
 
 /-- 人手 Step 1: `𝒮` は ℂ-線型結合について閉じる。人手の `a = 1, …, r` は Lean の有限集合 `t` の元で、
 `X_a = Σ_q d^{(a)}_q F_q` の係数 `d^{(a)}` は `choose!` で取る。 -/
@@ -136,21 +172,11 @@ theorem siteProd_mem_kroneckerFamilyCombinations (b : Fin 4 → Matrix (Fin 2) (
         siteProd M x ∈ kroneckerFamilyCombinations b
   | 0, _, x, hx => by
     choose p hp using fun k => hx k (Nat.zero_le _)                       -- `X_k = b_{a_k}`
-    have hF : siteProd M (fun k => b (p k)) = kroneckerFamily b p := by
-      by_cases hM : 1 ≤ M
-      · have hcard : Fintype.card (Fin M → Fin 4) = 4 ^ M := by simp
-        let π : Fin (4 ^ M) ≃ (Fin M → Fin 4) :=
-          (Fintype.equivFinOfCardEq hcard).symm
-        calc siteProd M (fun k => b (p k))
-            = kroneckerFamilyOfFourMatrices hM b π (π.symm p) := by
-              simp [kroneckerFamilyOfFourMatrices]
-          _ = kroneckerFamily b p := (kroneckerFamily_eq_numbered hM b π p).symm
-      · rfl
     refine ⟨fun q => if q = p then 1 else 0, ?_⟩                          -- `d_q := δ_{qq_0}`
     calc siteProd M x
         = siteProd M (fun k => b (p k)) := by
           congr 1; funext k; exact (hp k).symm                            -- `X_k = b_{a_k}`
-      _ = kroneckerFamily b p := hF                                       -- `q_0` と `F_{q_0}` の定義
+      _ = kroneckerFamily b p := rfl                                      -- `q_0` と `F_{q_0}` の定義
       _ = (1 : ℂ) • kroneckerFamily b p := (one_smul_tensorPow _).symm      -- `scalar_multiple_by_one` を右辺から左辺へ
       _ = (if p = p then (1 : ℂ) else 0) • kroneckerFamily b p := by
           rw [if_pos rfl]                                                 -- `def_kronecker_delta`
@@ -180,15 +206,19 @@ theorem siteProd_mem_kroneckerFamilyCombinations (b : Fin 4 → Matrix (Fin 2) (
       have hne : (k : ℕ) ≠ s := fun h => hks (Fin.ext h)
       exact hx k (by omega)
 
-/-- **`<kronecker_family_of_spanning_family_spans>` の形式化**: `b_1, …, b_4` が `Mat(2, ℂ)` を張るならば、
-任意の `X ∈ Mat(2^M, ℂ)` は `b_{a_1} ⊠ ⋯ ⊠ b_{a_M}` の ℂ-線型結合である。
+/-- **`<kronecker_family_of_spanning_family_spans>` の形式化**: `M ≥ 1` で
+`b_1, …, b_4` が `Mat(2, ℂ)` を張るならば、任意の全単射 `π` について
+`X ∈ Mat(2^M, ℂ)` は本文の `F_q` の ℂ-線型結合である。
 
 人手 Step 3: `tensor_basis` (1) の展開 `X = Σ_t κ_t E_{I_t,J_t}`、
 各 `E_{I,J}` が `C(M)`（条件は空）で `𝒮` に入ること、Step 1 で結ぶ。 -/
-theorem kronecker_family_of_spanning_family_spans (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
+theorem kronecker_family_of_spanning_family_spans_numbered (hM : 1 ≤ M)
+    (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
     (hb : ∀ A : Matrix (Fin 2) (Fin 2) ℂ, ∃ c : Fin 4 → ℂ, A = ∑ a, c a • b a)
+    (π : Fin (4 ^ M) ≃ (Fin M → Fin 4))
     (X : TensorPow M) :
-    ∃ d : (Fin M → Fin 4) → ℂ, X = ∑ p, d p • siteProd M (fun k => b (p k)) := by
+    ∃ d : Fin (4 ^ M) → ℂ,
+      X = ∑ q, d q • kroneckerFamilyOfFourMatrices hM b π q := by
   obtain ⟨κ, hX, -⟩ := tensor_basis.1.1 X                                -- `tensor_basis` (1): `X = Σ κ_t E_{I_t,J_t}`
   have hE : ∀ IJ ∈ (Finset.univ : Finset (Conf M × Conf M)),
       siteProd M (fun k => Matrix.single (IJ.1 k) (IJ.2 k) (1 : ℂ)) ∈ kroneckerFamilyCombinations b :=
@@ -198,6 +228,31 @@ theorem kronecker_family_of_spanning_family_spans (b : Fin 4 → Matrix (Fin 2) 
     (fun IJ : Conf M × Conf M => siteProd M (fun k => Matrix.single (IJ.1 k) (IJ.2 k) (1 : ℂ))) κ hE
                                                                           -- Step 1（`r → N, X_t → E_{I_t,J_t}`）
   rw [← hX] at h
-  exact h
+  exact (Set.ext_iff.mp (kroneckerFamily_combinations_eq_numbered hM b π) X).1 h
+
+/-- 組 `p` を直接添字にした線型結合での表示。本文の `q` 添字の主張から全単射で導く。 -/
+theorem kronecker_family_of_spanning_family_spans (b : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)
+    (hb : ∀ A : Matrix (Fin 2) (Fin 2) ℂ, ∃ c : Fin 4 → ℂ, A = ∑ a, c a • b a)
+    (X : TensorPow M) :
+    ∃ d : (Fin M → Fin 4) → ℂ, X = ∑ p, d p • siteProd M (fun k => b (p k)) := by
+  by_cases hM : 1 ≤ M
+  · have hcard : Fintype.card (Fin M → Fin 4) = 4 ^ M := by simp
+    let π : Fin (4 ^ M) ≃ (Fin M → Fin 4) :=
+      (Fintype.equivFinOfCardEq hcard).symm
+    obtain ⟨d, hd⟩ := kronecker_family_of_spanning_family_spans_numbered hM b hb π X
+    refine ⟨fun p => d (π.symm p), ?_⟩
+    calc X = ∑ q, d q • kroneckerFamilyOfFourMatrices hM b π q := hd
+      _ = ∑ p, d (π.symm p) • kroneckerFamily b p := kroneckerFamily_sum_reindex hM b π d
+      _ = ∑ p, d (π.symm p) • siteProd M (fun k => b (p k)) := rfl
+  · obtain ⟨κ, hX, -⟩ := tensor_basis.1.1 X
+    have hE : ∀ IJ ∈ (Finset.univ : Finset (Conf M × Conf M)),
+        siteProd M (fun k => Matrix.single (IJ.1 k) (IJ.2 k) (1 : ℂ)) ∈ kroneckerFamilyCombinations b :=
+      fun _ _ => siteProd_mem_kroneckerFamilyCombinations b hb M le_rfl _
+        fun k hk => absurd hk (by omega)
+    have h := linComb_mem_kroneckerFamilyCombinations b Finset.univ
+      (fun IJ : Conf M × Conf M => siteProd M
+        (fun k => Matrix.single (IJ.1 k) (IJ.2 k) (1 : ℂ))) κ hE
+    rw [← hX] at h
+    exact h
 
 end Ising2D
