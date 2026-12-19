@@ -133,7 +133,11 @@ theorem congruence_preserves_positive_definite_tensorPow {M : ℕ} {hd : 1 ≤ F
       _ = kroneckerDelta i k := tensorPow_one_apply_eq_identity_matrix M n σ hσ i k  -- `def_identity_matrix`
       _ = (1 : Matrix (Fin n) (Fin n) ℂ) i k := (identity_matrix_apply i k).symm    -- `def_identity_matrix`
   refine (hpd _ (Bνᴴ * (Aν * Bν)) fun i k => by rw [← hC]; rfl).2 ?_
-  exact congruence_preserves_positive_definite ((hpd A Aν fun _ _ => rfl).1 hA) hBinv            -- `congruence_preserves_positive_definite` の `n → 2^M`
+  have hn : 0 < n := by
+    obtain ⟨k, _⟩ := hord (fun _ => 0)
+    have := k.isLt
+    omega
+  exact congruence_preserves_positive_definite hn ((hpd A Aν fun _ _ => rfl).1 hA) hBinv            -- `congruence_preserves_positive_definite` の `n → 2^M`
 
 /-- **`positive_real_multiple_preserves_positive_definite`**（`Mat(2^M, ℂ)`）: `A ∈ TensorPow M` が正定値、`α ∈ ℝ_{>0}` なら `α_ℂA` は正定値。 -/
 theorem positive_real_multiple_preserves_positive_definite_tensorPow {M : ℕ} {hd : 1 ≤ Fintype.card (Conf M)}

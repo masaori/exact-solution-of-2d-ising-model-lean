@@ -28,7 +28,7 @@ export default defineBlocks([
     kind: "claim",
     title: { text: "複素共役は有限和を保つ" },
     labels: ["complex_conjugate_of_sum"],
-    lean: ["Ising2D.complex_conjugate_star_finite_sum", "Ising2D.complex_conjugate_of_finite_sum_succ", "Ising2D.complex_conjugate_of_add", "Ising2D.complex_conjugate_of_sum_two"],
+    lean: ["Ising2D.complex_conjugate_of_finite_sum_succ", "Ising2D.complex_conjugate_of_add", "Ising2D.complex_conjugate_of_sum_two"],
     statement: [
       paragraph([
         math(String.raw`m \in \mathbb{Z}_{\geq 1}`),

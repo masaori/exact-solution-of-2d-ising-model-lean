@@ -7,7 +7,8 @@
 共役の仮定には、人手の `complex_conjugate_of_sum`（`hsum`、`hadd` は `m = 2`）・`complex_conjugate_of_product`（`hmul`）・
 `complex_conjugate_of_difference`（`hsub`）の具体版 `complex_conjugate_of_sum_two`・`complex_conjugate_of_product_eq`・
 `complex_conjugate_of_difference_eq`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifference.lean`）と、和の具体版を添字 `Fin n` へ読み替えた
-`complex_conjugate_star_finite_sum`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifferenceStarForm.lean`）を渡す。
+正の項数には `complex_conjugate_star_finite_sum` を、任意の項数を仮定する必要十分版には
+`complex_conjugate_star_finite_sum_of_necSuf` を渡す。
 `abs_of_complex_conjugate`（`hnorm`）は具体版と同じく、Lean の具体版が無いので mathlib の `norm_star` を渡す。
 
 `TensorPow M`（添字 `Conf M`）の (1) の具体版 `ClaimTensorPowStarOfProductAndLinearCombination.lean` の `conjTranspose_mul_tensorPow`・
@@ -21,6 +22,7 @@ import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.
 import Ising2D.MathematicalTools.TraceConjugateTransposeAndPositiveDefiniteness.ClaimTensorPowStarOfProductAndLinearCombination
 import Ising2D.NecSuf.StarPreservesNormAndLimits
 import Mathlib.Logic.Equiv.Fin.Basic
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumFromNecSuf
 import Ising2D.Basic
 
 namespace Ising2D
@@ -37,13 +39,13 @@ theorem complex_conjugate_star_sum_conf (M : ℕ) (z : (Fin M → Fin 2) → ℂ
       = star (∑ i : Fin (2 ^ M), z (finFunctionFinEquiv.symm i)) := by
         rw [Equiv.sum_comp finFunctionFinEquiv.symm z]          -- 添字 `Conf M` を `Fin (2^M)` へ移す
     _ = ∑ i : Fin (2 ^ M), star (z (finFunctionFinEquiv.symm i)) :=
-        complex_conjugate_star_finite_sum (2 ^ M) _               -- `complex_conjugate_of_sum` の `m = 2^M`
+        complex_conjugate_star_finite_sum (2 ^ M) (pow_pos (by norm_num : 0 < (2 : ℕ)) _) _               -- `complex_conjugate_of_sum` の `m = 2^M`
     _ = ∑ s, star (z s) :=
         Equiv.sum_comp finFunctionFinEquiv.symm (fun s => star (z s)) -- 添字を `Conf M` へ戻す
 
 /-- `matrix_conjTranspose_mul` を `NecSuf.conjTranspose_mul_matrix'` の特殊化として得る。 -/
 theorem matrix_conjTranspose_mul_of_necSuf {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) : (A * B)ᴴ = Bᴴ * Aᴴ :=
-  NecSuf.conjTranspose_mul_matrix' (complex_conjugate_star_finite_sum n) complex_conjugate_of_product_eq A B
+  NecSuf.conjTranspose_mul_matrix' (complex_conjugate_star_finite_sum_of_necSuf n) complex_conjugate_of_product_eq A B
 
 /-- `matrix_conjTranspose_add_smul` を `NecSuf.conjTranspose_add_smul_matrix'` の特殊化として得る。 -/
 theorem matrix_conjTranspose_add_smul_of_necSuf {n : ℕ} (α β : ℂ) (A B : Matrix (Fin n) (Fin n) ℂ) :

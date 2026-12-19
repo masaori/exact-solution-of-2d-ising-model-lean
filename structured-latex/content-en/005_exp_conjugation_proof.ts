@@ -28,7 +28,7 @@ export default defineBlocks([
     kind: "claim",
     title: { text: "The complex conjugate preserves finite sums" },
     labels: ["complex_conjugate_of_sum"],
-    lean: ["Ising2D.complex_conjugate_star_finite_sum", "Ising2D.complex_conjugate_of_finite_sum_succ", "Ising2D.complex_conjugate_of_add", "Ising2D.complex_conjugate_of_sum_two"],
+    lean: ["Ising2D.complex_conjugate_of_finite_sum_succ", "Ising2D.complex_conjugate_of_add", "Ising2D.complex_conjugate_of_sum_two"],
     statement: [
       paragraph([
         "For ",

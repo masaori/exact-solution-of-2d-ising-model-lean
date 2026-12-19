@@ -6,7 +6,7 @@
 人手のラベルは `exp_of_hermitian_is_hermitian`。
 共役の仮定には、人手の `complex_conjugate_of_sum`（`hsumRange`）・`complex_conjugate_of_product`（`hmul`）・
 `complex_conjugate_of_difference`（`hsub`）の具体版 `complex_conjugate_of_product_eq`・`complex_conjugate_of_difference_eq`
-（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifference.lean`）と、和の具体版を添字 `0, …, N − 1` へ読み替えた `complex_conjugate_star_sum_range`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifferenceStarForm.lean`）と、
+（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifference.lean`）と、必要十分版の任意の項数の和を `0, …, N − 1` へ読み替えた `complex_conjugate_star_sum_range_of_necSuf`と、
 `complex_conjugate_of_sum` の添字 `Conf M` の和（`hsum`）に、添字を `finFunctionFinEquiv` で `Fin (2^M)` へ付け替えて当てる `complex_conjugate_star_sum_conf`（`ClaimStarPreservesNormAndLimitsFromNecSuf.lean`）、
 `abs_of_complex_conjugate`（`hnorm`）に mathlib の `norm_star`（Lean の具体版が無い）と、
 人手 `complex_conjugate_of_real_inclusion` の具体版（`h0`・`h1`、係数の `hc` は `star_inv_factorial`）を渡す。
@@ -42,7 +42,7 @@ theorem tensorPow_pow_conjTranspose_of_conjTranspose_eq_of_necSuf (S : TensorPow
 /-- `expPartialSum_conjTranspose` を `NecSuf.partialSum_conjTranspose'`（`c m := (m!)^{-1}`）の特殊化として得る。 -/
 theorem expPartialSum_conjTranspose_of_necSuf (S : TensorPow M) (hS : Sᴴ = S) (N : ℕ) :
     (expPartialSum S N)ᴴ = expPartialSum S N :=
-  NecSuf.partialSum_conjTranspose' (complex_conjugate_star_sum_conf M) complex_conjugate_star_sum_range complex_conjugate_of_product_eq
+  NecSuf.partialSum_conjTranspose' (complex_conjugate_star_sum_conf M) complex_conjugate_star_sum_range_of_necSuf complex_conjugate_of_product_eq
     (complex_conjugate_of_real_inclusion 1)
     (fun m => ((m.factorial : ℂ))⁻¹) star_inv_factorial S hS N
 
@@ -50,7 +50,7 @@ theorem expPartialSum_conjTranspose_of_necSuf (S : TensorPow M) (hS : Sᴴ = S) 
 特殊化として得る。部分和が `exp(S)` へ収束することは `matExp_hasSum` から渡す。 -/
 theorem matExp_conjTranspose_of_conjTranspose_eq_of_necSuf (S : TensorPow M) (hS : Sᴴ = S) :
     (matExp S)ᴴ = matExp S :=
-  NecSuf.limit_conjTranspose_of_conjTranspose_eq' (complex_conjugate_star_sum_conf M) complex_conjugate_star_sum_range complex_conjugate_of_product_eq
+  NecSuf.limit_conjTranspose_of_conjTranspose_eq' (complex_conjugate_star_sum_conf M) complex_conjugate_star_sum_range_of_necSuf complex_conjugate_of_product_eq
     (complex_conjugate_of_real_inclusion 1) norm_star complex_conjugate_of_difference_eq
     (fun m => ((m.factorial : ℂ))⁻¹) star_inv_factorial S hS (matExp S)
     (tendsto_iff_norm_sub_tendsto_zero.1

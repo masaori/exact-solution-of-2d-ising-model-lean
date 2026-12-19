@@ -489,8 +489,6 @@ targets=(
   Ising2D.complex_conjugate_mul_complex_conjugate_inv
   Ising2D.complex_conjugate_of_inverse
   Ising2D.complex_conjugate_of_difference_eq
-  Ising2D.complex_conjugate_star_zero
-  Ising2D.complex_conjugate_star_one
   Ising2D.complex_conjugate_star_finite_prod
   Ising2D.complex_conjugate_star_finite_sum
   Ising2D.complex_conjugate_star_sum_range

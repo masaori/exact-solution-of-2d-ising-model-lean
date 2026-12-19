@@ -50,7 +50,10 @@ theorem conjTranspose_mul_tensorPow {M : ℕ} (A B : TensorPow M) : (A * B)ᴴ =
     _ = star (∑ j : Fin n, A (σ l) (σ j) * B (σ j) (σ k)) := by
         rw [tensorPow_mul_apply_eq_mat_mult M n hord σ hσ]                       -- `mat_mult`
     _ = ∑ j : Fin n, star (A (σ l) (σ j) * B (σ j) (σ k)) :=
-        complex_conjugate_star_finite_sum _ _                                    -- `complex_conjugate_of_sum` の `m = n`
+        complex_conjugate_star_finite_sum n (by
+          obtain ⟨k, _⟩ := hord (fun _ => 0)
+          have := k.isLt
+          omega) _                                    -- `complex_conjugate_of_sum` の `m = n`
     _ = ∑ j : Fin n, star (A (σ l) (σ j)) * star (B (σ j) (σ k)) := by
         simp only [complex_conjugate_of_product_eq]                              -- `complex_conjugate_of_product` を各項へ
     _ = ∑ j : Fin n, star (B (σ j) (σ k)) * star (A (σ l) (σ j)) :=

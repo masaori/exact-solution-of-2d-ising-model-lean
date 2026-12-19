@@ -5,9 +5,8 @@
 必要十分版は `Ising2D/NecSuf/AdditiveMapPreservesFiniteSum.lean` の `NecSuf.map_finSumLeft_of_map_add'`。
 `f := \overline{(·)}`（`ℂ` の `star`）、`hadd` に具体版の準備 `complex_conjugate_of_add` を渡す。
 必要十分版の主張は `Σ f(x_j) = f(Σ x_j)` の向きなので、最後に左右を入れ替える。
-項の無い族を含む具体版 `complex_conjugate_star_finite_sum`（`ClaimComplexConjugateOfSumProductDifferenceStarForm.lean`）は、
-`NecSuf.map_finSumLeftFromEmpty_of_map_add_of_map_zero'` の `f := star`、`hzero := complex_conjugate_star_zero` として得る
-（`Finset.sum` との読み替え `complex_finset_sum_eq_finSumLeftFromEmpty` は `ClaimRealInclusionPreservesFiniteSumFromNecSuf.lean`）。
+項の無い族を含む必要十分版は、`NecSuf.map_finSumLeftFromEmpty_of_map_add_of_map_zero'` に
+`star 0 = 0` と `complex_conjugate_of_add` を渡して得る。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexConjugateOfSumProductDifference
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.ClaimRealInclusionPreservesFiniteSumFromNecSuf
@@ -21,11 +20,20 @@ theorem complex_conjugate_of_finite_sum_succ_of_necSuf (m : ℕ) (z : Fin (m + 1
   rw [complex_finset_sum_eq_finSumLeft, complex_finset_sum_eq_finSumLeft]
   exact (NecSuf.map_finSumLeft_of_map_add' star complex_conjugate_of_add m z).symm
 
-/-- `complex_conjugate_star_finite_sum` を `NecSuf.map_finSumLeftFromEmpty_of_map_add_of_map_zero'` の `f := star` として得る。 -/
+/-- 項の無い族も含む必要十分版の有限和を `NecSuf.map_finSumLeftFromEmpty_of_map_add_of_map_zero'` の `f := star` として得る。 -/
 theorem complex_conjugate_star_finite_sum_of_necSuf (n : ℕ) (z : Fin n → ℂ) :
     star (∑ j, z j) = ∑ j, star (z j) := by
   rw [complex_finset_sum_eq_finSumLeftFromEmpty, complex_finset_sum_eq_finSumLeftFromEmpty]
-  exact (NecSuf.map_finSumLeftFromEmpty_of_map_add_of_map_zero' star complex_conjugate_star_zero
+  exact (NecSuf.map_finSumLeftFromEmpty_of_map_add_of_map_zero' star (by simp : star (0 : ℂ) = 0)
     complex_conjugate_of_add n z).symm
+
+/-- 必要十分版の有限和を `Finset.range` の添字へ読み替える。 -/
+theorem complex_conjugate_star_sum_range_of_necSuf (N : ℕ) (z : ℕ → ℂ) :
+    star (∑ m ∈ Finset.range N, z m) = ∑ m ∈ Finset.range N, star (z m) :=
+  calc star (∑ m ∈ Finset.range N, z m)
+      = star (∑ i : Fin N, z i) := by rw [Finset.sum_range]
+    _ = ∑ i : Fin N, star (z i) := complex_conjugate_star_finite_sum_of_necSuf N _
+    _ = ∑ m ∈ Finset.range N, star (z m) :=
+      (Finset.sum_range (fun m => star (z m))).symm
 
 end Ising2D

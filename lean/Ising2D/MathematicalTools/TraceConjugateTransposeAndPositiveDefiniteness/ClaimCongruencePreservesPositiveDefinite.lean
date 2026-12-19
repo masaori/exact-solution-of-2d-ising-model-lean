@@ -24,13 +24,13 @@
 | 正値性の最後の 2 行の鎖と `x^*(B^*(AB))x ∈ ℝ_{>0}` | `congruence_preserves_positive_definite` の `calc` の 2 段 |
 
 - 人手の `complex_conjugate_of_product`・`complex_conjugate_of_sum` は、積の具体版 `complex_conjugate_of_product_eq`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifference.lean`）と、
-  和の具体版を添字 `Fin n`（`n = 0` を含む）へ読み替えた `complex_conjugate_star_finite_sum`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifferenceStarForm.lean`）を引く。
+  和の具体版を添字 `Fin n`（`0 < n`）へ読み替えた `complex_conjugate_star_finite_sum`（`MathematicalTools/SetNotationAndComplexCartesianArithmetic/ClaimComplexConjugateOfSumProductDifferenceStarForm.lean`）を引く。
   `star_preserves_norm_and_limits` (1) の第 1 式（`(AB)^* = B^*A^*`）は具体版
   `matrix_conjTranspose_mul`（`ClaimStarPreservesNormAndLimits.lean`）を引く。`mat_mult_associative` は具体版 `mat_mult_associative`
   （`ClaimMatMultAssociative.lean`。行列と数ベクトルの積では同じファイルの `q = 1` の場合 `mat_mult_associative_mulVec`）を 1 段に 1 回ずつ引く。
 - 人手の鎖の「分配律を項の数だけ繰り返す」「加法の結合律・交換律による有限和の順序の入れ替え」（`complex_numbers_form_a_field`）は、
   mathlib の `Finset.mul_sum`・`Finset.sum_mul`・`Finset.sum_comm` を、人手と同じ 1 行に当たる段の中でだけ使う。
-- 人手の `n ∈ ℤ_{≥1}` は効かないので仮定に置かない（`n = 0` でも主張は成り立つ）。
+- 人手の `n ∈ ℤ_{≥1}` は `0 < n` として仮定に置く。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
@@ -47,7 +47,7 @@ open Matrix
 open scoped ComplexOrder
 
 /-- **人手 `conjugate_bilinear_value_of_congruence`**: `x^*(B^*(AB))y = (Bx)^*A(By)`（14 行の鎖と同じ並び）。 -/
-theorem conjugate_bilinear_value_of_congruence {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℂ) (x y : Fin n → ℂ) :
+theorem conjugate_bilinear_value_of_congruence {n : ℕ} (hn : 0 < n) (A B : Matrix (Fin n) (Fin n) ℂ) (x y : Fin n → ℂ) :
     conjugateBilinearValue x (Bᴴ * (A * B)) y = conjugateBilinearValue (B *ᵥ x) A (B *ᵥ y) :=
   calc conjugateBilinearValue x (Bᴴ * (A * B)) y
       = ∑ k, ∑ l, (star (x k) * (Bᴴ * (A * B)) k l) * y l := rfl                -- `def_conjugate_bilinear_value`
@@ -78,7 +78,7 @@ theorem conjugate_bilinear_value_of_congruence {n : ℕ} (A B : Matrix (Fin n) (
     _ = ∑ j, ∑ m, (∑ k, star (B j k * x k)) * A j m * (∑ l, B m l * y l) := by
         simp only [complex_conjugate_of_product_eq]                                    -- `complex_conjugate_of_product` を各項へ
     _ = ∑ j, ∑ m, star (∑ k, B j k * x k) * A j m * (∑ l, B m l * y l) := by
-        simp only [complex_conjugate_star_finite_sum]                             -- `complex_conjugate_of_sum` の `m = n`
+        simp only [complex_conjugate_star_finite_sum n hn]                             -- `complex_conjugate_of_sum` の `m = n`
     _ = ∑ j, ∑ m, star ((B *ᵥ x) j) * A j m * (B *ᵥ y) m := by
         simp only [mulVec_apply_sum B]                                            -- `mat_mult`
     _ = conjugateBilinearValue (B *ᵥ x) A (B *ᵥ y) := rfl                         -- `def_conjugate_bilinear_value`
@@ -142,7 +142,7 @@ theorem mulVec_ne_zero_of_left_inverse {n : ℕ} {B B' : Matrix (Fin n) (Fin n) 
 
 /-- **人手 `congruence_preserves_positive_definite`**: `A` が正定値で `B'B = I` なら `B^*(AB)` は正定値。 -/
 theorem congruence_preserves_positive_definite {n : ℕ} {A B B' : Matrix (Fin n) (Fin n) ℂ}
-    (hA : (Aᴴ = A ∧ ∀ x : Fin n → ℂ, x ≠ 0 → ∃ r : ℝ, 0 < r ∧ conjugateBilinearValue x A x = (r : ℂ))) (hB : B' * B = 1) :
+    (hn : 0 < n) (hA : (Aᴴ = A ∧ ∀ x : Fin n → ℂ, x ≠ 0 → ∃ r : ℝ, 0 < r ∧ conjugateBilinearValue x A x = (r : ℂ))) (hB : B' * B = 1) :
     ((Bᴴ * (A * B))ᴴ = Bᴴ * (A * B) ∧
       ∀ x : Fin n → ℂ, x ≠ 0 → ∃ r : ℝ, 0 < r ∧ conjugateBilinearValue x (Bᴴ * (A * B)) x = (r : ℂ)) := by
   refine ⟨congruence_isHermitian hA.1 B, fun x hx => ?_⟩                           -- エルミート性（`def_hermitian_positive_definite`）
@@ -151,7 +151,7 @@ theorem congruence_preserves_positive_definite {n : ℕ} {A B B' : Matrix (Fin n
   refine ⟨r, hr, ?_⟩
   calc conjugateBilinearValue x (Bᴴ * (A * B)) x
       = conjugateBilinearValue (B *ᵥ x) A (B *ᵥ x) :=
-        conjugate_bilinear_value_of_congruence A B x x                            -- `conjugate_bilinear_value_of_congruence` の `y = x`
+        conjugate_bilinear_value_of_congruence hn A B x x                            -- `conjugate_bilinear_value_of_congruence` の `y = x`
     _ = (r : ℂ) := hrA                                                            -- `r` の取り方
 
 end Ising2D

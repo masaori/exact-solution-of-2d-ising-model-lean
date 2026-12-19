@@ -65,26 +65,26 @@ Pauli 行列と 2 次の単位行列の共役転置 `pauliX_conjTranspose`・`pa
 共役転置は、人手 `check_number_operator_is_hermitian`（正本 `structured-latex/content/thermodynamic_limit_column_limit_and_closed_form.ts`）の
 (1) の証明の中の成分の鎖（5 行）と 1 対 1 である。人手のクロネッカー積 `A_1⊠⋯⊠A_M` は Lean の `siteProd M x` で、添字は
 `Conf M` なので番号付け `ν` は現れない（`siteProd_transpose_apply` と同じ）。人手は `M_col ≥ 2` で述べるが、鎖はどの `M` でも同じである
-（`M ≤ 1` の段は `complex_conjugate_star_finite_prod` の中にある）。 -/
+（`M = 1` の段は `complex_conjugate_star_finite_prod` の中にある）。 -/
 
 /-- **人手 `check_number_operator_is_hermitian` の (1) の成分の鎖**: `((A_1⊠⋯⊠A_M)^*)_{I,J} = (A_1^*⊠⋯⊠A_M^*)_{I,J}`。 -/
-theorem siteProd_conjTranspose_apply (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) (s t : Conf M) :
+theorem siteProd_conjTranspose_apply (hM : 0 < M) (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) (s t : Conf M) :
     (siteProd M x)ᴴ s t = siteProd M (fun k => (x k)ᴴ) s t :=
   calc (siteProd M x)ᴴ s t
       = star (siteProd M x t s) := matrix_conf_conjTranspose_apply _ s t     -- `def_hermitian_positive_definite`
     _ = star (∏ k : Fin M, x k (t k) (s k)) := by
         rw [siteProd_apply]                                                 -- `def_kronecker` (2)
     _ = ∏ k : Fin M, star (x k (t k) (s k)) :=
-        complex_conjugate_star_finite_prod M _                              -- `complex_conjugate_of_product` の反復適用
+        complex_conjugate_star_finite_prod M hM _                           -- `complex_conjugate_of_product` の反復適用
     _ = ∏ k : Fin M, (x k)ᴴ (s k) (t k) :=
         Finset.prod_congr rfl (fun k _ => (matrix_fin_conjTranspose_apply _ _ _).symm)                        -- `def_hermitian_positive_definite` を各因子へ
     _ = siteProd M (fun k => (x k)ᴴ) s t :=
         (siteProd_apply M (fun k => (x k)ᴴ) s t).symm                      -- `def_kronecker` (2)
 
 /-- **人手 `check_number_operator_is_hermitian` の (1) の `(A_1⊠⋯⊠A_M)^* = A_1^*⊠⋯⊠A_M^*`**（全ての成分が等しい）。 -/
-theorem siteProd_conjTranspose (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
+theorem siteProd_conjTranspose (hM : 0 < M) (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
     (siteProd M x)ᴴ = siteProd M (fun k => (x k)ᴴ) :=
-  Matrix.ext (siteProd_conjTranspose_apply x)   -- 両辺のすべての成分が一致する
+  Matrix.ext (siteProd_conjTranspose_apply hM x)   -- 両辺のすべての成分が一致する
 
 /-! ## `σ_k^a` の共役転置
 
@@ -99,6 +99,7 @@ theorem siteProd_conjTranspose (x : Fin M → Matrix (Fin 2) (Fin 2) ℂ) :
 /-- **人手 `check_number_operator_is_hermitian` の (1) の `(σ_k^a)^* = σ_k^a` の 5 行の鎖**（人手の `k ∈ {1, …, M_col}` は Lean の 0 始まりの `k : Fin M`。第 `k` 因子 `A` で、`A^* = A` を 4 行目に使う）。 -/
 theorem siteOp_conjTranspose_of_conjTranspose_eq (k : Fin M) {A : Matrix (Fin 2) (Fin 2) ℂ} (hA : Aᴴ = A) :
     (siteOp k A)ᴴ = siteOp k A := by
+  have hM : 0 < M := lt_of_le_of_lt (Nat.zero_le k.val) k.isLt
   have hform : ∀ B : Matrix (Fin 2) (Fin 2) ℂ,
       Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) k B = fun l => if l = k then B else 1 := by
     intro B
@@ -111,7 +112,7 @@ theorem siteOp_conjTranspose_of_conjTranspose_eq (k : Fin M) {A : Matrix (Fin 2)
         = (siteProd M (Function.update (1 : Fin M → Matrix (Fin 2) (Fin 2) ℂ) k A))ᴴ := rfl
                                                         -- `def_site_pauli_matrices`
     _ = siteProd M (fun l => if l = k then Aᴴ else (1 : Matrix (Fin 2) (Fin 2) ℂ)ᴴ) := by
-      rw [siteProd_conjTranspose, hform]                -- 直前の式（`siteProd_conjTranspose`。`M → M_col`, `A_k → A`, `A_l → I`（`l ≠ k`））
+      rw [siteProd_conjTranspose hM, hform]             -- 直前の式（`siteProd_conjTranspose`。`M → M_col`, `A_k → A`, `A_l → I`（`l ≠ k`））
       congr 1
       funext l
       dsimp only

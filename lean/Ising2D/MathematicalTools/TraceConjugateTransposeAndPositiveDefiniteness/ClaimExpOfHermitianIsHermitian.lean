@@ -117,7 +117,7 @@ theorem expPartialSum_conjTranspose_apply (hd : 1 ≤ Fintype.card (Conf M)) (S 
     _ = star (∑ m ∈ Finset.range (N + 1), ((m.factorial : ℂ))⁻¹ * (S ^ m) l k) := by
         rw [expPartialSum_apply]                                                             -- `(E_N)_{lk}` の成分の式
     _ = ∑ m ∈ Finset.range (N + 1), star (((m.factorial : ℂ))⁻¹ * (S ^ m) l k) :=
-        complex_conjugate_star_sum_range (N + 1) _                                           -- `complex_conjugate_of_sum` の `m = N+1`
+        complex_conjugate_star_sum_range (N + 1) (Nat.zero_lt_succ N) _                                           -- `complex_conjugate_of_sum` の `m = N+1`
     _ = ∑ m ∈ Finset.range (N + 1), star ((m.factorial : ℂ))⁻¹ * star ((S ^ m) l k) := by
         simp only [complex_conjugate_of_product_eq]                                               -- `complex_conjugate_of_product` を各項へ
     _ = ∑ m ∈ Finset.range (N + 1), ((m.factorial : ℂ))⁻¹ * star ((S ^ m) l k) := by

@@ -56,7 +56,7 @@ theorem matrix_conjTranspose_mul_apply {n : ℕ} (A B : Matrix (Fin n) (Fin n) �
   calc (A * B)ᴴ k l
       = star ((A * B) l k) := rfl                                             -- `def_hermitian_positive_definite`
     _ = star (∑ j, A l j * B j k) := by rw [matrix_mul_apply_sum]             -- `mat_mult`
-    _ = ∑ j, star (A l j * B j k) := complex_conjugate_star_finite_sum _ _    -- `complex_conjugate_of_sum` の `m = n`
+    _ = ∑ j, star (A l j * B j k) := complex_conjugate_star_finite_sum n (by have := k.isLt; omega) _    -- `complex_conjugate_of_sum` の `m = n`
     _ = ∑ j, star (A l j) * star (B j k) := by
         simp only [complex_conjugate_of_product_eq]                                -- `complex_conjugate_of_product` を各項へ
     _ = ∑ j, star (B j k) * star (A l j) :=
