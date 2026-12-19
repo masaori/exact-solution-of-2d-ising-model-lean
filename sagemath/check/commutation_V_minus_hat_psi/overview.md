@@ -15,6 +15,7 @@
 |---|---|---|---|
 | 本体の鎖の第 1〜3 行（`def_hat_fermi`、準備 3 の `T_V_minus_is_conjugation`・`linearity_of_T`、`T_V_minus_hat_Z_Y`） | (i) V^{(−)} を実の行列として作り、V Ẑ_μ V^{-1}・V Ŷ_μ V^{-1} が (Ẑ_μ, Ŷ_μ) A(θ_μ) の成分に等しい（全 μ ∈ M̂） | **PASS** | 厳密 |
 | 準備 4（`diagonalization_of_A_theta_integer_momentum`、`diagonalization_of_A_theta_zero_mode_signed`） | (ii) P̂_μ の 2 列が A(θ_μ) の固有値 exp(±ε̂_μ) の固有ベクトル。exp γ(θ_μ) = γ_1 + \|γ_2\| | **PASS** | 厳密 |
+| 準備 4 の非零モードの逆元 | (ii) det P̂_μ ≠ 0、h_μ = (det P̂_μ)⁻¹ adj P̂_μ の両側逆元、P̂_μ⁻¹ = P̂_μ⁻¹ I = P̂_μ⁻¹(P̂_μ h_μ) = (P̂_μ⁻¹P̂_μ)h_μ = I h_μ = h_μ を各段で照合 | **PASS** | 厳密 |
 | 本体の鎖の残りと主張 | (iii) 零モードは F の行列で直接、M_col = 2, 3 は全 μ を QQbar の行列で直接 | **PASS** | 厳密 |
 | 対照 | e(0) < 0 で零モードに Q_M = P_A(θ_M) の列を使うと固有値が exp(−e(0)) になり、符号つきの主張と異なる | **PASS** | 厳密 |
 

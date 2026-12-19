@@ -12279,6 +12279,42 @@ T\!\left(\mathrm{pr}_2\!\left(\begin{pmatrix}X_1, & X_2\end{pmatrix}G\right)\rig
         ".",
       ]),
       paragraph([
+        "For a nonzero mode, ",
+        ref("diagonalization_P_D_general_theta"),
+        " gives ",
+        math(String.raw`\det\hat{P}_\mu\neq0_{\mathbb C}`),
+        ". Applying ",
+        ref("two_sided_inverse_of_two_by_two_with_nonzero_det"),
+        " with ",
+        math(String.raw`B\to\hat{P}_\mu`),
+        ", put",
+      ]),
+      displayMath(String.raw`h_\mu:= (\det\hat{P}_\mu)^{-1}\operatorname{adj}(\hat{P}_\mu),\qquad
+\hat{P}_\mu h_\mu=I_{\mathrm{Mat}(2,\mathbb C)},\qquad
+h_\mu\hat{P}_\mu=I_{\mathrm{Mat}(2,\mathbb C)}`),
+      paragraph(["The inverse is identified by the following chain."]),
+      displayMath(String.raw`\begin{aligned}
+\hat{P}_\mu^{-1}
+&=\hat{P}_\mu^{-1}I_{\mathrm{Mat}(2,\mathbb C)}
+&&\bigl(\because\ \blkref{identity_matrix_is_right_unit_of_mat_mult}\text{, from right to left}\bigr)\\
+&=\hat{P}_\mu^{-1}(\hat{P}_\mu h_\mu)
+&&\bigl(\because\ \blkref{two_sided_inverse_of_two_by_two_with_nonzero_det}\text{: }\hat{P}_\mu h_\mu=I\bigr)\\
+&=(\hat{P}_\mu^{-1}\hat{P}_\mu)h_\mu
+&&\bigl(\because\ \blkref{mat_mult_associative}\text{, from right to left}\bigr)\\
+&=I_{\mathrm{Mat}(2,\mathbb C)}h_\mu
+&&\bigl(\because\ \blkref{def_invertible_elements_of_R}\text{: }\hat{P}_\mu^{-1}\hat{P}_\mu=I\bigr)\\
+&=h_\mu
+&&\bigl(\because\ \blkref{identity_matrix_is_left_unit_of_mat_mult}\bigr).
+\end{aligned}`),
+      paragraph(["Thus, for a nonzero mode, the inverse cancels as follows."]),
+      displayMath(String.raw`\begin{aligned}
+\hat{P}_\mu^{-1}\hat{P}_\mu
+&=h_\mu\hat{P}_\mu
+&&\bigl(\because\ \text{the chain above}\bigr)\\
+&=I_{\mathrm{Mat}(2,\mathbb C)}
+&&\bigl(\because\ \blkref{two_sided_inverse_of_two_by_two_with_nonzero_det}\text{: }h_\mu\hat{P}_\mu=I\bigr).
+\end{aligned}`),
+      paragraph([
         "Main computation. From ",
         math(String.raw`\left(\hat\psi_\mu^\dagger, \hat\psi_\mu\right) := \left(\hat{Z}_\mu, \hat{Y}_\mu\right)\hat{P}_\mu`),
         " of ",

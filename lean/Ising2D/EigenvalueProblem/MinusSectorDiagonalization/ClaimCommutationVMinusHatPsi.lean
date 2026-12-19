@@ -98,8 +98,11 @@ theorem hatPmat_inv_mul_hatPmat (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)
       (thetaInteger M μ) hgamma
     have hdet : (aGeneralPmat P.const (M : ℤ) (thetaInteger M μ)).det ≠ 0 := by
       exact hdiag.2.1
-    rw [inv_eq_detInv_smul_adjTwo _ hdet,
-      detInv_smul_adjTwo_mul _ hdet]
+    let B := aGeneralPmat P.const (M : ℤ) (thetaInteger M μ)
+    change B⁻¹ * B = 1
+    calc B⁻¹ * B
+        = (B.det⁻¹ • adjTwo B) * B := by rw [inv_eq_detInv_smul_adjTwo B hdet]
+      _ = 1 := (two_sided_inverse_of_two_by_two B hdet).2
 
 /-- 本文の準備 4 の `A(θ_μ) = (P̂_μ D̂_μ) P̂_μ⁻¹`。 -/
 theorem AMat_eq_hatPmat_hatDmat_mul_inv (P : IsingParam) {M : ℕ} (hM : 2 ≤ M)

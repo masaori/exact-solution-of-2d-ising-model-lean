@@ -27,6 +27,8 @@ for M in [2, 3, 4]:
         Zh = {m: toF(S0.hatZ(m)) for m in range(1, M+1)}; Yh = {m: toF(S0.hatY(m)) for m in range(1, M+1)}
         co = hat_coefficients(M, k)
         ok_i = ok_ii = ok_w = True
+        ok_inv_det = ok_inv_right = ok_inv_left = True
+        ok_inv_steps = [True] * 5
         Amats = {}
         for mv in range(1, M+1):
             Lc, I_, Ep, Em, c_, s_ = integer_angle(M, mv)
@@ -47,9 +49,25 @@ for M in [2, 3, 4]:
                 lam = QQbar(r0)
             c1v = vector(QQbar, [um, h]); c2v = vector(QQbar, [up, h])
             ok_ii &= AQ*c1v == lam*c1v and AQ*c2v == (1/lam)*c2v
+            if mv < M:
+                B = matrix(QQbar, 2, 2, [um, up, h, h])
+                detB = B.det()
+                ok_inv_det &= detB != 0
+                if detB != 0:
+                    Id2 = identity_matrix(QQbar, 2)
+                    H = (1/detB) * B.adjugate()
+                    Bin = B.inverse()
+                    ok_inv_right &= B*H == Id2
+                    ok_inv_left &= H*B == Id2
+                    inverse_rows = [Bin, Bin*Id2, Bin*(B*H), (Bin*B)*H, Id2*H, H]
+                    for j in range(5):
+                        ok_inv_steps[j] &= inverse_rows[j] == inverse_rows[j+1]
         rep.check(ok_i, f"(i) M={M}, Y={Yq}: V Ẑ_μ V^{{-1}}・V Ŷ_μ V^{{-1}} = (Ẑ_μ, Ŷ_μ) A(θ_μ) の成分（全 μ ∈ M̂）")
         rep.check(ok_ii, f"(ii) M={M}, Y={Yq}: P̂_μ の列が固有値 exp(±ε̂_μ) の固有ベクトル（全 μ、e(0) の符号 {sign(r0-1)}）")
         rep.check(ok_w, f"(ii) M={M}, Y={Yq}: exp γ(θ_μ) = γ_1 + |γ_2|（μ ∈ M̂°）")
+        rep.check(ok_inv_det and ok_inv_right and ok_inv_left, f"(ii) M={M}, Y={Yq}: 非零モードで det P̂_μ ≠ 0、P̂_μ h_μ = I、h_μ P̂_μ = I")
+        for j, ok in enumerate(ok_inv_steps, start=1):
+            rep.check(ok, f"(ii) M={M}, Y={Yq}: 非零モードの P̂_μ^{{-1}} = h_μ の鎖 第 {j} 行 = 第 {j+1} 行")
         # (iii) 零モードを F で直接
         Lc = CyclotomicField(4*M)
         sq = [w for w in Lc(M).sqrt(all=True) if to_QQbar(w, M) > 0][0]

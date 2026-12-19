@@ -1409,6 +1409,8 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 
 2026-12-19: 負セクターの固有ベクトルで複素数の符号・積と列ベクトルのスカラー倍を本文の式変形へ接続し、SageMath も同じ段で検算した。反交換関係と指数部分和では本文の複素数の演算律・逆元・除法を具体版へ接続した。使われなくなった複素共役の補助定理を参照用へ移し、一対一の台帳は226行から223行、未接続・分離・一般論の台帳は空のまま。
 
+2026-12-19: 負セクターのフェルミ演算子と転送作用の交換で、非零モードの行列式の非零性、二行二列の両側逆元、逆元の一意性の五段を本文・具体版・SageMath で対応させた。一対一の台帳は222行から220行、未接続・分離・一般論の台帳は空のまま。
+
 | ゴール | 行 | 状態 | 依存 | 備考 |
 |---|---|---|---|---|
 | 迂回しない | 本文の主張と同じ内容の mathlib の補題の表と、具体版がそれを使わないことの検査を作る | 進行中（本文の証明付き134主張と mathlib の定理・定義の候補146組を照合して表に記録した。網羅性と具体版の迂回を止める検査は未完） | なし | 本文が引用を書かずに事実を使う段での迂回は、一対一の検査では見えない。表は本文のラベルと mathlib の補題の名前の組で持つ。検査は `lean/scripts/` に足し、ゴール台帳の検査の表に載せる |
@@ -1436,7 +1438,6 @@ runbook のゴールラインの確認を続ける。先頭の一つだけを行
 | 一対一 | 負セクターの一般角のガンマ係数を本文に合わせる | 進行中（23行を解消し、三角関数の引用1行が残る） | 三角関数の性質の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimRelationGamma2GeneralTheta.lean` の二つの主張と、下流の固有ベクトル・対角化・フェルミ演算子の射影を本文の現行結論に揃える |
 | 一対一 | 負セクターの定数行列と値の一対一 | 依存待ち（`S₁^{(-)}` の定義を接続済み。定数の値の非零積の引用一行が残る） | 実数の非零積の具体版を本文の証明へ接続する | `MinusSectorDiagonalization/ClaimConstantCOddSectorPreparations.lean` の残る引用を本文に合わせる |
 | 一対一 | 負セクターの一般角の行列式を本文に合わせる | 進行中（有限和の複素包含と積の逆元を本文の具体版へ接続） | 使う三角関数の性質の具体版 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimDetAGeneralTheta.lean` と `ClaimDetAGeneralThetaPreparations.lean` の本文 `det_A_general_theta` との残る引用差 5 行を照合する |
-| 一対一 | 負セクターのフェルミ演算子と転送作用の交換を本文に合わせる | 未着手 | 二行二列の逆元の具体版は既存 | `EigenvalueProblem/MinusSectorDiagonalization/ClaimCommutationVMinusHatPsi.lean` と本文 `commutation_V_minus_hat_psi` の準備で、逆元の二行二列の具体証明と単位行列の左作用を本文の式変形へ合わせ、引用差2行を解消する |
 | 一対一 | (−) セクターの対角化の章のさらに残るファイルの一対一 | 進行中（零モードの計算と零積、一般角の指数、奇セクターの零行列、転送行列の零スカラー倍、係数変換の冪の再帰を具体版へ接続） | 各ファイルの引用先の具体版 | `EigenvalueProblem/MinusSectorDiagonalization` のうち上の個別行と `DefinitionHatVprime.lean`・`ClaimGamma2IntegerMomentumNonzero.lean`・`DefinitionIntegerMomentumIndexSet.lean`・`ClaimDetAGeneralTheta.lean`・`ClaimDetAGeneralThetaPreparations.lean`・`ClaimEveryEigenvalueVMinus.lean`・`ClaimConstantCOddSectorPreparations.lean`・`ClaimEigenvaluesVMinusPreparations.lean`・`ClaimVMinusEqCHatVprime.lean`・`ClaimCommutationVMinusHatPsi.lean` を除く残りを、着手前にファイル単位へ分ける |
 | 一対一 | 負セクターの第1転送行列の Pauli 表示を本文に合わせる | 未着手 | 本文のクロネッカー積の規則と `siteProd_mul` の対応 | `MinusSectorSelectionRule/ClaimH1MinusInSigmaZForm.lean`。上流の対応欄に行列積の定理を登録した後に確かめる |
 | 一対一 | 負セクター射影の ε 固有値を本文に合わせる | 進行中（「1 の個数」の定義を接続し、引用差 4 行が残る） | 像の次元から生成元を取る上流の補題の本文での位置づけ | `MinusSectorSelectionRule/ClaimEpsilonEigenvalueOnHatQ.lean`。残る行は上流の `matDim_spec` と `subspace_has_basis` の内部依存 |
