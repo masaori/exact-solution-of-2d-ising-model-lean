@@ -374,7 +374,7 @@ theorem eta_mul_checkLambda_eq_checkT_mul_checkH {r : ℕ} {F : CheckFermi (r + 
   calc F.eta (CheckFermi.finsetOfWord ε) * ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ)
       = (F.eta Finset.univ * (-1 : ℂ) ^ ((r + 1) - (CheckFermi.finsetOfWord ε).card))
           * ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) := by
-        rw [F.epsilon_eigenvalue_on_check_Q.2.2.1]      -- `epsilon_eigenvalue_on_check_Q` (3)
+        rw [F.epsilon_eigenvalue_on_check_Q.2.2]      -- `epsilon_eigenvalue_on_check_Q` (3)
     _ = (F.eta Finset.univ * ((∏ μ, checkU (ε μ) : ℝ) : ℂ))
           * ((checkLambda D.C D.gam (CheckFermi.finsetOfWord ε) : ℝ) : ℂ) := by
         rw [checkU_prod_univ_eq_neg_one_pow r ε]        -- Step 2 の最後の鎖を右辺から左辺へ

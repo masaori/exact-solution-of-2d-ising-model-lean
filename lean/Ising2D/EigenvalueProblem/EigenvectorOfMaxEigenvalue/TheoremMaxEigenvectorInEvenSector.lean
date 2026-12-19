@@ -91,7 +91,7 @@ variable (F : CheckFermi M)
 theorem eta_eq_neg_one_pow_sub_card (heta : F.eta Finset.univ = 1) (T : Finset (Fin M)) :
     F.eta T = (-1 : ℂ) ^ (M - T.card) :=
   calc F.eta T
-      = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) := F.epsilon_eigenvalue_on_check_Q.2.2.1 T  -- 人手 1: `epsilon_eigenvalue_on_check_Q` (3)
+      = F.eta Finset.univ * (-1 : ℂ) ^ (M - T.card) := F.epsilon_eigenvalue_on_check_Q.2.2 T  -- 人手 1: `epsilon_eigenvalue_on_check_Q` (3)
     _ = 1 * (-1 : ℂ) ^ (M - T.card) := by rw [heta]                            -- 人手 2: (1)
     _ = (-1 : ℂ) ^ (M - T.card) := complex_numbers_form_a_field_one_mul _      -- 人手 3: `1_ℂ` は乗法の単位元
 
