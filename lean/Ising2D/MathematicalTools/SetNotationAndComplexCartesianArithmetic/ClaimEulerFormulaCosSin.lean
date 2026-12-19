@@ -29,6 +29,7 @@
 `euler_formula_cos_sin` は、本文が証明せずに持ち込む Euler の公式と具体版 `exp_neg_I_mul_real_eq_cos_sub_I_mul_sin` を引き、残りは体の演算の当てはめなので、必要十分版の対象にならない。
 -/
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimMultiplicativeGroupOfCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimExpOfNegativeIRealAsCosMinusISin
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimSumPlusAndMinusDifferenceInCC
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimITimesInverseOfTwoIIsInverseOfTwoInCC
@@ -57,13 +58,20 @@ theorem euler_formula_cos_sin (θ : ℝ) :
   have hprep : Complex.exp (-(Complex.I * (θ : ℂ))) = c - Complex.I * s :=
     exp_neg_I_mul_real_eq_cos_sub_I_mul_sin θ
   have h2 : (2 : ℂ) ≠ 0 := complex_two_ne_zero_by_re
-  have h2I : (2 : ℂ) * Complex.I ≠ 0 := complex_two_mul_I_ne_zero
+  have h2I : (2 : ℂ) * Complex.I ≠ 0 :=
+    multiplicative_group_of_cc.1 2 Complex.I h2 complex_I_ne_zero_by_im
+  have hgroupInv (z : ℂ) (hz : z ≠ 0) : z⁻¹ * z = 1 := by
+    have hzmk : (⟨z.re, z.im⟩ : ℂ) ≠ 0 := by
+      simpa only [Complex.eta] using hz
+    have hprod := (multiplicative_group_of_cc_chain_inverse z.re z.im hzmk).2.1
+    rw [← multiplicative_group_of_cc_chain_inv_eq z.re z.im hzmk] at hprod
+    simpa only [Complex.eta] using hprod
   constructor
   · -- 第 1 の等式
     calc c
         = 1 * c := (complex_numbers_form_a_field_one_mul c).symm
                                                   -- `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
-      _ = ((2 : ℂ)⁻¹ * 2) * c := by rw [complex_inv_mul_cancel 2 h2]
+      _ = ((2 : ℂ)⁻¹ * 2) * c := by rw [hgroupInv 2 h2]
                                                   -- `multiplicative_group_of_cc` の逆元（`2_ℂ ∈ ℂ^×`）を右辺から左辺へ
       _ = (2 : ℂ)⁻¹ * (2 * c) := complex_numbers_form_a_field_mul_assoc _ _ _
                                                   -- `complex_numbers_form_a_field` の積の結合律
@@ -82,7 +90,7 @@ theorem euler_formula_cos_sin (θ : ℝ) :
     calc s
         = 1 * s := (complex_numbers_form_a_field_one_mul s).symm
                                                   -- `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
-      _ = (((2 : ℂ) * Complex.I)⁻¹ * (2 * Complex.I)) * s := by rw [complex_inv_mul_cancel _ h2I]
+      _ = (((2 : ℂ) * Complex.I)⁻¹ * (2 * Complex.I)) * s := by rw [hgroupInv _ h2I]
                                                   -- `multiplicative_group_of_cc` の逆元（`2_ℂ i ∈ ℂ^×`）を右辺から左辺へ
       _ = ((2 : ℂ) * Complex.I)⁻¹ * ((2 * Complex.I) * s) := complex_numbers_form_a_field_mul_assoc _ _ _
                                                   -- `complex_numbers_form_a_field` の積の結合律
