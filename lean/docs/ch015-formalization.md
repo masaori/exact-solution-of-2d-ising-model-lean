@@ -26,7 +26,7 @@
 | `Ising2D.gamma2_neg_thetaTilde_ne_zero` | `γ_2(-θ~_μ) ≠ 0` | 同上（statement 末尾） |
 | `Ising2D.absGamma2`（`ClaimRelationGamma2Tilde.lean`） | `|γ_2(θ)| := √(normSq γ_2(θ))` | `relation_of_gamma_2_theta_tilde` |
 | `Ising2D.gamma2_neg_thetaTilde_eq` | (1) `γ_2(-θ~) = -conj γ_2(θ~)` | 同 (1) |
-| `Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq` | (2) `γ_2(θ~)γ_2(-θ~) = (-|γ_2|^2)_ℂ`（右辺は実数 `-|γ_2|^2` の像） | 同 (2) |
+| `Ising2D.gamma2_mul_gamma2_neg_eq_neg_absSq`（`ClaimRelationGamma2TildeFromNecSuf.lean` に必要十分版からの導出を置く） | (2) `γ_2(θ~)γ_2(-θ~) = (-|γ_2|^2)_ℂ`（右辺は実数 `-|γ_2|^2` の像） | 同 (2) |
 | `Ising2D.relation_of_gamma_2_theta_tilde_abs_pos`（`ClaimRelationGamma2TildeAllParts.lean`） | (3) `|γ_2(θ~_μ)| > 0`。行列式の証明が使う形 | `relation_of_gamma_2_theta_tilde` (3) |
 | `Ising2D.gamma2_relation_with_polar_and_sqrt`（`RoutesNotAdopted/ClaimsUnusedByChapterGoals/ClaimGamma2PolarAndSqrt.lean`） | 偏角・複素平方根を含む表示（参照用） | 本文では使わない |
 | `Ising2D.absGamma2_pos_of_ne_zero` | `γ_2(θ) ≠ 0` なら `|γ_2(θ)| > 0`（人手の (2) の狭義部分の前置きの 3 段: `def_abs_arg`、`abs_basic_properties` (3)、ℝ の順序。導出は `Ising2D.absGamma2_pos_of_ne_zero_of_necSuf`（`NecSuf.absOf_pos` から）） | 同 (3) の `|γ_2| > 0` |

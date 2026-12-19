@@ -2,7 +2,8 @@
 # ガンマ係数の積と絶対値の正値性の必要十分版からの導出
 
 本文の (2) の積の式と (3) の絶対値の正値性を、対応する必要十分版から導く。
--/import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRelationGamma2Tilde
+-/
+import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimRelationGamma2Tilde
 import Ising2D.NecSuf.NegConjPair
 
 namespace Ising2D

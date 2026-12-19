@@ -1781,7 +1781,8 @@ targets=(
   Ising2D.cos_thetaTilde_eq_neg_one_of_sin_eq_zero
   Ising2D.gamma2_neg_thetaTilde_ne_zero
   Ising2D.gamma2_neg_thetaTilde_eq
-  Ising2D.relation_of_gamma_2_theta_tilde
+  Ising2D.relation_of_gamma_2_theta_tilde_abs_pos
+  Ising2D.gamma2_relation_with_polar_and_sqrt
   Ising2D.arg_gamma2_mul_gamma2_neg
   Ising2D.sqrtCC_neg_gamma2_mul_gamma2_neg
   Ising2D.sqrtCC_gamma2_mul_gamma2_neg
