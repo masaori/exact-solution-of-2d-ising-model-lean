@@ -1,7 +1,7 @@
 /-
 # `cos t - 1 + t²/2 ≥ 0`（`0 ≤ t ≤ π/2`）（**具体版**）
 
-正本: `structured-latex/content/020_critical_point.ts`
+正本: `structured-latex/notes/trigonometry_and_polar_form_replaced_by_imported_properties.ts`
 （`critical_claim_cosine_quadratic_lower_bound`、ラベル `cosine_quadratic_lower_bound`）
 
 - 人手の (R4)（微分積分学の基本定理）は `intervalIntegral.integral_eq_sub_of_hasDerivAt`、(R3) の単調性は
@@ -13,7 +13,7 @@
 -/
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimCosineZero
-import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimArgumentMinusSineNonnegative
+import Ising2D.RoutesNotAdopted.ClaimsUnusedByChapterGoals.ClaimArgumentMinusSineNonnegative
 
 namespace Ising2D
 
