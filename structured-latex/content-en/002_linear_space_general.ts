@@ -7034,6 +7034,7 @@ I_{st}
     kind: "definition",
     title: { text: "Kronecker products of matrix units" },
     labels: ["def_kronecker_matrix_units"],
+    lean: ["Ising2D.kroneckerMatrixUnits"],
     statement: [
       paragraph([
         "Let ",
@@ -7268,6 +7269,7 @@ I\neq K \text{ gives } i_k\neq k_k \text{ for some } k \text{, and that factor i
     kind: "definition",
     title: { text: "The family of Kronecker products made from four matrices of order 2" },
     labels: ["def_kronecker_family_of_four_matrices"],
+    lean: ["Ising2D.kroneckerFamilyOfFourMatrices"],
     statement: [
       paragraph([
         "Let ",
