@@ -1821,6 +1821,7 @@ u+v
     kind: "claim",
     title: { tex: String.raw`\sum_{j=1}^{n}r^j=\frac{r\,(1_{\mathbb C}-r^n)}{1_{\mathbb C}-r}` },
     labels: ["finite_geometric_sum_in_cc"],
+    lean: ["Ising2D.finite_geometric_sum_in_cc", "Ising2D.finite_geometric_sum_in_cc_denominator"],
     statement: [
       paragraph([
         math(String.raw`r\in\mathbb C`),

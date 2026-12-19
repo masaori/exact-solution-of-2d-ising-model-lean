@@ -1482,6 +1482,7 @@ i\,i
     kind: "claim",
     title: { tex: String.raw`\exp\bigl((\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\,z\bigr)=\exp(z)^n` },
     labels: ["complex_exp_of_natural_number_multiple_is_power"],
+    lean: ["Ising2D.complex_exp_of_natural_number_multiple_is_power"],
     statement: [
       paragraph([
         "Let ",
@@ -1827,6 +1828,7 @@ u+v
     kind: "claim",
     title: { tex: String.raw`\sum_{j=1}^{n}r^j=\frac{r\,(1_{\mathbb C}-r^n)}{1_{\mathbb C}-r}` },
     labels: ["finite_geometric_sum_in_cc"],
+    lean: ["Ising2D.finite_geometric_sum_in_cc", "Ising2D.finite_geometric_sum_in_cc_denominator"],
     statement: [
       paragraph([
         "Let ",
