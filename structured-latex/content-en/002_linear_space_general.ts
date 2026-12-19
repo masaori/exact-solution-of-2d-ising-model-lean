@@ -9501,4 +9501,1075 @@ z_N-z_M&=(x_N-x_M,\ y_N-y_M)
       ],
     },
   },
+  {
+    id: "linear_space_general_definition_subspace",
+    kind: "definition",
+    title: { text: "Subspaces of complex matrices" },
+    labels: ["def_subspace"],
+    lean: ["Ising2D.IsSubspaceMat"],
+    statement: [
+      paragraph([
+        "Let ", math(String.raw`m,n\in\mathbb Z_{\geq1}`), " and ",
+        math(String.raw`U\subseteq\mathrm{Mat}(m,n,\mathbb C)`),
+        ". We call ", math(String.raw`U`), " a subspace if the following three conditions hold.",
+      ]),
+      list([
+        [math(String.raw`O_{m,n}\in U`), " (zero matrix from ", ref("def_zero_matrix"), ")."],
+        [math(String.raw`A,B\in U\Rightarrow A+B\in U`), " (sum from ", ref("def_matrix_sum"), ")."],
+        [math(String.raw`a\in\mathbb C,\ A\in U\Rightarrow aA\in U`), " (scalar multiple from ", ref("def_matrix_scalar_multiple"), ")."],
+      ]),
+    ],
+    conversion: { status: "added", notes: ["像と核の基底を取る段で、部分空間の意味が本文に無かったため補った。"] },
+  },
+  {
+    id: "linear_space_general_definition_linear_combination",
+    kind: "definition",
+    title: { text: "Linear combinations of complex matrices" },
+    labels: ["def_linear_combination"],
+    lean: ["Ising2D.matLinComb"],
+    statement: [
+      paragraph(["Let ", math(String.raw`m,n\in\mathbb Z_{\geq1}`), ", ", math(String.raw`p\in\mathbb Z_{\geq0}`), ", ",
+        math(String.raw`u_1,\dots,u_p\in\mathrm{Mat}(m,n,\mathbb C)`), ", and ",
+        math(String.raw`c_1,\dots,c_p\in\mathbb C`), ". Define their linear combination by"]),
+      displayMath(String.raw`\sum_{t=1}^{p}c_tu_t\in\mathrm{Mat}(m,n,\mathbb C),\qquad
+\sum_{t=1}^{0}c_tu_t:=O_{m,n}.`),
+      paragraph(["The finite sum is from ", ref("def_finite_sum_of_matrices"), " and scalar multiplication from ", ref("def_matrix_scalar_multiple"), "."]),
+    ],
+    conversion: { status: "added", notes: ["基底存在の証明が使う線型結合の値を定めた。"] },
+  },
+  {
+    id: "linear_space_general_definition_is_linear_combination",
+    kind: "definition",
+    title: { text: "A matrix that is a linear combination of a family" },
+    labels: ["def_is_linear_combination"],
+    lean: ["Ising2D.MatIsLinComb"],
+    statement: [
+      paragraph(["Let ", math(String.raw`m,n\in\mathbb Z_{\geq1}`), ", ", math(String.raw`p\in\mathbb Z_{\geq0}`), ", and ",
+        math(String.raw`A,u_1,\dots,u_p\in\mathrm{Mat}(m,n,\mathbb C)`), ". We say that ", math(String.raw`A`),
+        " is a linear combination of ", math(String.raw`(u_t)_{t=1}^{p}`), " if there are ",
+        math(String.raw`c_1,\dots,c_p\in\mathbb C`), " such that ", math(String.raw`A=\sum_{t=1}^{p}c_tu_t`),
+        " (sum from ", ref("def_linear_combination"), ")."]),
+    ],
+    conversion: { status: "added", notes: ["線型結合の値と、その値で表せるという性質を分けて定めた。"] },
+  },
+  {
+    id: "linear_space_general_definition_spanning_family",
+    kind: "definition",
+    title: { text: "Family spanning a subspace" },
+    labels: ["def_spanning_family"],
+    lean: ["Ising2D.MatSpans"],
+    statement: [
+      paragraph(["Let ", math(String.raw`m,n\in\mathbb Z_{\geq1}`), ", ", math(String.raw`p\in\mathbb Z_{\geq0}`),
+        ", a subspace ", math(String.raw`U\subseteq\mathrm{Mat}(m,n,\mathbb C)`), " (", ref("def_subspace"), "), and ",
+        math(String.raw`u_1,\dots,u_p\in U`), ". The family spans ", math(String.raw`U`),
+        " if every ", math(String.raw`A\in U`), " is its linear combination (", ref("def_is_linear_combination"), ")."]),
+    ],
+    conversion: { status: "added", notes: ["基底の張る条件を独立に定めた。"] },
+  },
+  {
+    id: "linear_space_general_definition_linearly_independent",
+    kind: "definition",
+    title: { text: "Linearly independent family of complex matrices" },
+    labels: ["def_linearly_independent"],
+    lean: ["Ising2D.MatLinIndep"],
+    statement: [
+      paragraph(["Let ", math(String.raw`m,n\in\mathbb Z_{\geq1}`), ", ", math(String.raw`p\in\mathbb Z_{\geq0}`), ", and ",
+        math(String.raw`u_1,\dots,u_p\in\mathrm{Mat}(m,n,\mathbb C)`), ". The family is linearly independent if, for ",
+        math(String.raw`c_1,\dots,c_p\in\mathbb C`), ", the equation ",
+        math(String.raw`\sum_{t=1}^{p}c_tu_t=O_{m,n}`), " implies ",
+        math(String.raw`c_t=0_{\mathbb C}`), " for every index (", ref("def_linear_combination"), ")."]),
+    ],
+    conversion: { status: "added", notes: ["基底の線型独立条件を独立に定めた。"] },
+  },
+  {
+    id: "linear_space_general_definition_basis",
+    kind: "definition",
+    title: { text: "Basis of a subspace of complex matrices" },
+    labels: ["def_basis"],
+    lean: ["Ising2D.MatIsBasis"],
+    statement: [
+      paragraph(["Let ", math(String.raw`m,n\in\mathbb Z_{\geq1}`), ", ", math(String.raw`p\in\mathbb Z_{\geq0}`),
+        ", a subspace ", math(String.raw`U\subseteq\mathrm{Mat}(m,n,\mathbb C)`), " (", ref("def_subspace"), "), and ",
+        math(String.raw`u_1,\dots,u_p\in U`), ". The family is a basis of ", math(String.raw`U`),
+        " if it spans ", math(String.raw`U`), " as in ", ref("def_spanning_family"),
+        " and is linearly independent as in ", ref("def_linearly_independent"), "."]),
+    ],
+    conversion: { status: "added", notes: ["張ることと線型独立を引用して基底を定めた。"] },
+  },
+  {
+    id: "linear_space_general_definition_matrix_unit",
+    kind: "definition",
+    title: { text: "Matrix units of rectangular complex matrices" },
+    labels: ["def_matrix_unit"],
+    lean: ["Ising2D.matUnit"],
+    statement: [
+      paragraph(["Let ", math(String.raw`m,n\in\mathbb Z_{\geq1}`), ", ",
+        math(String.raw`i,k\in\{1,\dots,m\}`), ", and ",
+        math(String.raw`j,l\in\{1,\dots,n\}`), ". Define ",
+        math(String.raw`E_{ij}^{(m,n)}\in\mathrm{Mat}(m,n,\mathbb C)`), " entrywise by"]),
+      displayMath(String.raw`(E_{ij}^{(m,n)})_{kl}:=\delta_{ik}\delta_{jl}.`),
+      paragraph(["The deltas are from ", ref("def_kronecker_delta"), "."]),
+    ],
+    conversion: { status: "added", notes: ["有限次元の上界に使う行列単位の記号を定義した。"] },
+  },
+  {
+    id: "linear_space_general_claim_matrix_units_form_basis",
+    kind: "claim",
+    title: { text: "Matrix units form a basis of rectangular complex matrices" },
+    labels: ["matrix_units_form_basis"],
+    lean: ["Ising2D.matrix_units_form_basis", "Ising2D.matUnit_linComb_apply", "Ising2D.matUnit_spans"],
+    statement: [
+      paragraph(["Let ", math(String.raw`m,n\in\mathbb Z_{\geq1}`), " and put ",
+        math(String.raw`N:=mn`), ". For any bijection ", math(String.raw`\pi`), " from ",
+        math(String.raw`\{1,\dots,N\}`), " onto ",
+        math(String.raw`\{1,\dots,m\}\times\{1,\dots,n\}`),
+        ", the family ", math(String.raw`(E_{\pi(t)}^{(m,n)})_{t=1}^{N}`),
+        " is a basis (", ref("def_basis"), ") of ",
+        math(String.raw`\mathrm{Mat}(m,n,\mathbb C)`), "."]),
+    ],
+    proof: [
+      paragraph(["Take arbitrary coefficients ", math(String.raw`b_t\in\mathbb C`), " and ",
+        math(String.raw`(k,l)\in\{1,\dots,m\}\times\{1,\dots,n\}`),
+        ". Put ", math(String.raw`t_0:=\pi^{-1}(k,l)`),
+        ". The entrywise finite sum and ", ref("def_matrix_unit"), " give"]),
+      paragraph(["For ", math(String.raw`t\ne t_0`), ", we have ", math(String.raw`\pi(t)\ne(k,l)`),
+        ", so at least one of the deltas is zero (", ref("def_kronecker_delta"), ").",
+        "Their product, also multiplied by ", math(String.raw`b_t`), ", is zero (",
+        ref("complex_times_zero_is_zero"), " and commutativity of multiplication in ", ref("complex_numbers_form_a_field"), ")."]),
+      displayMath(String.raw`\begin{aligned}
+\left(\sum_{t=1}^{N}b_tE_{\pi(t)}^{(m,n)}\right)_{kl}
+&=\sum_{t=1}^{N}b_t\delta_{\pi_1(t),k}\delta_{\pi_2(t),l}
+&& (\because\ \blkref{finite_sum_of_matrices_entrywise},\ \blkref{def_matrix_scalar_multiple},\ \blkref{def_matrix_unit})\\
+&=b_{t_0}\delta_{k,k}\delta_{l,l}
+&& (\because\ \blkref{finite_sum_with_single_nonzero_term},\ t\ne t_0\ \text{terms vanish as shown above})\\
+&=b_{t_0}1_{\mathbb C}1_{\mathbb C}
+&& (\because\ \blkref{def_kronecker_delta})\\
+&=b_{t_0}
+&& (\because\ \blkref{complex_numbers_form_a_field}\ \text{multiplicative identity}).
+\end{aligned}`),
+      paragraph(["For arbitrary ", math(String.raw`A\in\mathrm{Mat}(m,n,\mathbb C)`),
+        ", set ", math(String.raw`b_t:=A_{\pi(t)}`),
+        ". The entry identity gives ",
+        math(String.raw`A=\sum_{t=1}^{N}b_tE_{\pi(t)}^{(m,n)}`),
+        ", so the family spans the whole matrix space (", ref("def_basis"), ").",
+        "If this sum is zero, its ", math(String.raw`(k,l)=\pi(t)`),
+        " entry shows that each ", math(String.raw`b_t`),
+        " is zero. Hence the family is linearly independent and is a basis (", ref("def_basis"), ")."]),
+    ],
+    conversion: { status: "added", notes: ["部分空間の基底存在で使う全空間の有限基底を成分ごとに示した。"] },
+  },
+  {
+    id: "linear_space_general_claim_finite_sum_of_complex_numbers_times_complex_number",
+    kind: "claim",
+    title: { text: "Right multiplication distributes over a finite sum of complex numbers" },
+    labels: ["finite_sum_of_complex_numbers_times_complex_number"],
+    lean: ["Ising2D.finite_sum_of_complex_numbers_times_complex_number"],
+    statement: [
+      paragraph([
+        math(String.raw`m \in \mathbb{Z}_{\geq 1}`),
+        ", ",
+        math(String.raw`y_1,\dots,y_m, w \in \mathbb{C}`),
+        ". The finite sum is from ",
+        ref("def_finite_sum_of_complex_numbers"),
+        ", and multiplication from ",
+        ref("definition_of_cc"),
+        ". Then",
+      ]),
+      displayMath(String.raw`\sum_{j=1}^{m} (y_j w) = \Bigl(\sum_{j=1}^{m} y_j\Bigr) w`),
+      paragraph(["."]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`m`),
+        " by induction. For ",
+        math(String.raw`m = 1`),
+        ", we have",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{j=1}^{1} (y_j w)
+&= y_1 w
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ (z_j \to y_j w)\bigr)\\
+&= \Bigl(\sum_{j=1}^{1} y_j\Bigr) w
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ \text{in reverse}\bigr)
+\end{aligned}`),
+      paragraph([
+        "This proves the base case. Assume the assertion for ",
+        math(String.raw`m`),
+        ", and take ",
+        math(String.raw`y_1,\dots,y_{m+1} \in \mathbb{C}`),
+        ".",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{j=1}^{m+1} (y_j w)
+&= \Bigl(\sum_{j=1}^{m} (y_j w)\Bigr) + y_{m+1} w
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ (z_j \to y_j w)\bigr)\\
+&= \Bigl(\sum_{j=1}^{m} y_j\Bigr) w + y_{m+1} w
+&&\bigl(\because\ \text{induction hypothesis}\bigr)\\
+&= \Bigl(\Bigl(\sum_{j=1}^{m} y_j\Bigr) + y_{m+1}\Bigr) w
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{distributive law}\ (a + b)c = ac + bc\ \text{in reverse}\bigr)\\
+&= \Bigl(\sum_{j=1}^{m+1} y_j\Bigr) w
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ \text{in reverse}\bigr)
+\end{aligned}`),
+      paragraph(["This completes the induction step."]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution の証明で、係数の有限和に共通の因子を掛けた形を各項へ配るのに要る。実数の版 finite_sum_of_real_scalar_multiples と同じ帰納法で示した。数値検証: sagemath/check/finite_sum_of_complex_numbers_times_complex_number/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_linear_combination_splits_off_last_term",
+    kind: "claim",
+    title: { text: "Splitting off the last term of a linear combination" },
+    labels: ["linear_combination_splits_off_last_term"],
+    lean: ["Ising2D.linear_combination_splits_off_last_term"],
+    statement: [
+      paragraph([
+        math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
+        ", ",
+        math(String.raw`p \in \mathbb{Z}_{\geq 0}`),
+        ", ",
+        math(String.raw`u_1,\dots,u_{p+1} \in \mathrm{Mat}(m,n,\mathbb{C})`),
+        ", ",
+        math(String.raw`c_1,\dots,c_{p+1} \in \mathbb{C}`),
+        ". Linear combinations are from ",
+        ref("def_linear_combination"),
+        ", and matrix sums from ",
+        ref("def_matrix_sum"),
+        ". Then",
+      ]),
+      displayMath(String.raw`\sum_{t=1}^{p+1} c_t u_t = \Bigl(\sum_{t=1}^{p} c_t u_t\Bigr) + c_{p+1} u_{p+1}`),
+      paragraph(["."]),
+    ],
+    proof: [
+      paragraph(["If ", math(String.raw`p = 0`), ", then"]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{t=1}^{1} c_t u_t
+&= \sum_{t=1}^{1} (c_t u_t)
+&&\bigl(\because\ \blkref{def_linear_combination}\ \text{for }\ p \geq 1\ \text{case}\ (p \to 1)\bigr)\\
+&= c_1 u_1
+&&\bigl(\because\ \blkref{def_finite_sum_of_matrices}\ (r \to 1)\bigr)\\
+&= O + c_1 u_1
+&&\bigl(\because\ \blkref{zero_matrix_plus_matrix}\ (X \to c_1 u_1)\ \text{in reverse}\bigr)\\
+&= \Bigl(\sum_{t=1}^{0} c_t u_t\Bigr) + c_1 u_1
+&&\bigl(\because\ \blkref{def_linear_combination}\ \text{for }\ p = 0\ \text{case, in reverse}\bigr)
+\end{aligned}`),
+      paragraph(["This proves the first case. If ", math(String.raw`p \geq 1`), ", then"]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{t=1}^{p+1} c_t u_t
+&= \sum_{t=1}^{p+1} (c_t u_t)
+&&\bigl(\because\ \blkref{def_linear_combination}\ (p \to p+1)\bigr)\\
+&= \Bigl(\sum_{t=1}^{p} (c_t u_t)\Bigr) + c_{p+1} u_{p+1}
+&&\bigl(\because\ \blkref{def_finite_sum_of_matrices}\ (r \to p,\ X_t \to c_t u_t)\bigr)\\
+&= \Bigl(\sum_{t=1}^{p} c_t u_t\Bigr) + c_{p+1} u_{p+1}
+&&\bigl(\because\ \blkref{def_linear_combination}\ \text{in reverse; }p \geq 1\bigr)
+\end{aligned}`),
+      paragraph(["This proves the case."]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。def_linear_combination は元を持たない族（p = 0）の線型結合を零行列と定めたので、def_finite_sum_of_matrices の漸化式を p = 0 から使える形にした。数値検証: sagemath/check/linear_combination_splits_off_last_term/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_linearly_independent_family_has_no_zero_element",
+    kind: "claim",
+    title: { text: "No element of a linearly independent family is zero" },
+    labels: ["linearly_independent_family_has_no_zero_element"],
+    lean: ["Ising2D.linearly_independent_family_has_no_zero_element"],
+    statement: [
+      paragraph([
+        math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
+        ", ",
+        math(String.raw`p \in \mathbb{Z}_{\geq 1}`),
+        ", ",
+        math(String.raw`u_1,\dots,u_p \in \mathrm{Mat}(m,n,\mathbb{C})`),
+        " and suppose the family ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " is linearly independent (",
+        ref("def_linearly_independent"),
+        "). Then for every ",
+        math(String.raw`s \in \{1,\dots,p\}`),
+        " we have ",
+        math(String.raw`u_s \neq O`),
+        " (",
+        ref("def_zero_matrix"),
+        " is the zero matrix).",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "Assume ", math(String.raw`u_s = O`),
+        " for some ",
+        math(String.raw`s \in \{1,\dots,p\}`),
+        " and derive a contradiction. For ",
+        math(String.raw`t \in \{1,\dots,p\}`),
+        " put ",
+        math(String.raw`c_t := \delta_{ts}`),
+        " (",
+        ref("def_kronecker_delta"),
+        ", ",
+        math(String.raw`n \to p`),
+        "). If ",
+        math(String.raw`t \neq s`),
+        ", then",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+c_t u_t
+&= 0_{\mathbb{C}}\,u_t
+&&\bigl(\because\ \blkref{def_kronecker_delta}\ (n \to p),\ t \neq s\bigr)\\
+&= O
+&&\bigl(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}\ (A \to u_t)\bigr)
+\end{aligned}`),
+      paragraph([". Also"]),
+      displayMath(String.raw`\begin{aligned}
+c_s u_s
+&= c_s\,O
+&&(\because\ u_s = O\ \text{by assumption})\\
+&= O
+&&\bigl(\because\ \blkref{scalar_multiple_of_zero_matrix}\ (a \to c_s)\bigr)
+\end{aligned}`),
+      paragraph([". Therefore"]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{t=1}^{p} c_t u_t
+&= \sum_{t=1}^{p} (c_t u_t)
+&&\bigl(\because\ \blkref{def_linear_combination}\ \text{for }\ p \geq 1\ \text{case}\bigr)\\
+&= \sum_{t=1}^{p} O
+&&\bigl(\because\ \text{the two calculations above for each}\ t\ \text{}\bigr)\\
+&= O
+&&\bigl(\because\ \blkref{finite_sum_of_zero_matrices}\ (r \to p)\bigr)
+\end{aligned}`),
+      paragraph([
+        ". Linear independence gives ",
+        math(String.raw`c_s = 0_{\mathbb{C}}`),
+        ". On the other hand, ",
+        math(String.raw`c_s = \delta_{ss} = 1_{\mathbb{C}}`),
+        " (",
+        ref("def_kronecker_delta"),
+        "), and ",
+        math(String.raw`1_{\mathbb{C}} = (1,0) \neq (0,0) = 0_{\mathbb{C}}`),
+        " (",
+        ref("inclusion_rr_to_cc"),
+        ", since ",
+        math(String.raw`1 \neq 0`),
+        " in ",
+        math(String.raw`\mathbb{R}`),
+        "), a contradiction.",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。bases_of_subspace_have_same_number_of_elements（零部分空間の基底は元を持たない族だけ）と one_dimensional_subspace_is_multiples_of_nonzero_element（1 次元の部分空間の基底の元は 0 でない）で要る。数値検証: sagemath/check/linearly_independent_family_has_no_zero_element/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution",
+    kind: "claim",
+    title: { text: "A homogeneous linear system with more unknowns than equations has a nonzero solution" },
+    labels: ["homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution"],
+    lean: ["Ising2D.homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution"],
+    statement: [
+      paragraph([
+        math(String.raw`q \in \mathbb{Z}_{\geq 0}`),
+        ", and let ",
+        math(String.raw`p \in \mathbb{Z}_{\geq 1}`),
+        " satisfy ",
+        math(String.raw`p > q`),
+        ". For ",
+        math(String.raw`i \in \{1,\dots,p\}`),
+        " and ",
+        math(String.raw`j \in \{1,\dots,q\}`),
+        " let ",
+        math(String.raw`a_{ij} \in \mathbb{C}`),
+        ". Then there are coefficients ",
+        math(String.raw`c_1,\dots,c_p \in \mathbb{C}`),
+        " such that for some ",
+        math(String.raw`i_0 \in \{1,\dots,p\}`),
+        " we have ",
+        math(String.raw`c_{i_0} \neq 0_{\mathbb{C}}`),
+        ", and for every ",
+        math(String.raw`j \in \{1,\dots,q\}`),
+        " we have",
+      ]),
+      displayMath(String.raw`\sum_{i=1}^{p} c_i a_{ij} = 0_{\mathbb{C}}`),
+      paragraph([
+        "When ",
+        math(String.raw`q = 0`),
+        ", the equation condition is vacuous. Finite sums are as in ",
+        ref("def_finite_sum_of_complex_numbers"),
+        ", and ",
+        math(String.raw`0_{\mathbb{C}}, 1_{\mathbb{C}}`),
+        " denote the elements from ",
+        ref("inclusion_rr_to_cc"),
+        ".",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`q`),
+        " is the induction parameter. We prove the claim simultaneously for all ",
+        math(String.raw`p > q`),
+        " and coefficient arrays ",
+        math(String.raw`(a_{ij})`),
+        ".",
+      ]),
+      paragraph([
+        math(String.raw`q = 0`),
+        ". Choose ",
+        math(String.raw`c_1 := 1_{\mathbb{C}}`),
+        ", and ",
+        math(String.raw`c_i := 0_{\mathbb{C}}\ (2 \leq i \leq p)`),
+        ". We have ",
+        math(String.raw`c_1 = 1_{\mathbb{C}} = (1,0) \neq (0,0) = 0_{\mathbb{C}}`),
+        " (",
+        ref("inclusion_rr_to_cc"),
+        "), so the solution is nonzero; there are no equations to check.",
+      ]),
+      paragraph([
+        math(String.raw`q`),
+        " is the induction hypothesis. Now take ",
+        math(String.raw`p > q+1`),
+        " and ",
+        math(String.raw`a_{ij} \in \mathbb{C}\ (i \in \{1,\dots,p\},\ j \in \{1,\dots,q+1\})`),
+        ". Since ",
+        math(String.raw`p \geq 2`),
+        ", we have ",
+        math(String.raw`p-1 \in \mathbb{Z}_{\geq 1}`),
+        " and ",
+        math(String.raw`p - 1 > q`),
+        ".",
+      ]),
+      paragraph([
+        "Case 1. Suppose for every ",
+        math(String.raw`j \in \{1,\dots,q+1\}`),
+        " we have ",
+        math(String.raw`a_{pj} = 0_{\mathbb{C}}`),
+        ". Choose ",
+        math(String.raw`c_i := 0_{\mathbb{C}}\ (1 \leq i \leq p-1)`),
+        ", and ",
+        math(String.raw`c_p := 1_{\mathbb{C}}`),
+        ". Then ",
+        math(String.raw`c_p \neq 0_{\mathbb{C}}`),
+        ", and for each ",
+        math(String.raw`j \in \{1,\dots,q+1\}`),
+        " we have",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{i=1}^{p} c_i a_{ij}
+&= \Bigl(\sum_{i=1}^{p-1} c_i a_{ij}\Bigr) + c_p a_{pj}
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ (m \to p-1)\bigr)\\
+&= \Bigl(\sum_{i=1}^{p-1} 0_{\mathbb{C}}\,a_{ij}\Bigr) + 1_{\mathbb{C}}\,a_{pj}
+&&(\because\ c_i\ \text{by the chosen definition})\\
+&= \Bigl(\sum_{i=1}^{p-1} 0_{\mathbb{C}}\Bigr) + 1_{\mathbb{C}}\,a_{pj}
+&&\bigl(\because\ \blkref{complex_zero_times_is_zero}\ \text{applied to each}\ i\ \text{ simultaneously}\bigr)\\
+&= 0_{\mathbb{C}} + 1_{\mathbb{C}}\,a_{pj}
+&&\bigl(\because\ \blkref{finite_sum_of_complex_zeros}\ (m \to p-1)\bigr)\\
+&= 1_{\mathbb{C}}\,a_{pj}
+&&\bigl(\because\ \blkref{complex_zero_plus_is_original}\bigr)\\
+&= a_{pj}
+&&\bigl(\because\ \blkref{complex_one_is_multiplicative_identity}\bigr)\\
+&= 0_{\mathbb{C}}
+&&(\because\ \text{the assumption of Case 1})
+\end{aligned}`),
+      paragraph(["Thus the equation holds."]),
+      paragraph([
+        "Case 2. Suppose ",
+        math(String.raw`a_{pj_0} \neq 0_{\mathbb{C}}`),
+        " for some ",
+        math(String.raw`j_0 \in \{1,\dots,q+1\}`),
+        ". Define ",
+        math(String.raw`\alpha := a_{pj_0}^{-1} \in \mathbb{C}`),
+        " (",
+        ref("complex_numbers_form_a_field"),
+        " gives a multiplicative inverse satisfying ",
+        math(String.raw`\alpha a_{pj_0} = 1_{\mathbb{C}}`),
+        "). For ",
+        math(String.raw`j \in \{1,\dots,q+1\}`),
+        " and ",
+        math(String.raw`k \in \{1,\dots,p-1\}`),
+        " define",
+      ]),
+      displayMath(String.raw`\tau_j := -(\alpha a_{pj}) \in \mathbb{C},
+\qquad
+g_{kj} := a_{kj} + a_{kj_0}\tau_j \in \mathbb{C}`),
+      paragraph([
+        "For ",
+        math(String.raw`k \in \{1,\dots,p-1\}`),
+        " we have",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+g_{kj_0}
+&= a_{kj_0} + a_{kj_0}\bigl(-(\alpha a_{pj_0})\bigr)
+&&(\because\ g_{kj_0},\ \tau_{j_0}\ \text{by the chosen definition})\\
+&= a_{kj_0} + a_{kj_0}(-1_{\mathbb{C}})
+&&(\because\ \alpha a_{pj_0} = 1_{\mathbb{C}})\\
+&= a_{kj_0} + \bigl(-(a_{kj_0}1_{\mathbb{C}})\bigr)
+&&\bigl(\because\ \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to a_{kj_0},\ w \to 1_{\mathbb{C}})\bigr)\\
+&= a_{kj_0} + (-a_{kj_0})
+&&\bigl(\because\ \blkref{complex_one_is_multiplicative_identity}\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{additive inverse law}\bigr)
+\end{aligned}`),
+      paragraph([
+        "Thus the pivot column vanishes. If ",
+        math(String.raw`q \geq 1`),
+        ", use ",
+        math(String.raw`\delta^{q}_{j_0} : \{1,\dots,q\} \to \{1,\dots,q+1\}`),
+        " (",
+        ref("def_index_skipping_map"),
+        " with ",
+        math(String.raw`m \to q,\ k \to j_0`),
+        ") and set ",
+        math(String.raw`b_{kl} := g_{k\,\delta^{q}_{j_0}(l)}\ (k \in \{1,\dots,p-1\},\ l \in \{1,\dots,q\})`),
+        "; when ",
+        math(String.raw`q = 0`),
+        " we omit ",
+        math(String.raw`b`),
+        ". The induction hypothesis with ",
+        math(String.raw`p \to p-1,\ a_{ij} \to b_{ij}`),
+        " yields coefficients ",
+        math(String.raw`c'_1,\dots,c'_{p-1} \in \mathbb{C}`),
+        " and an index ",
+        math(String.raw`k_0`),
+        " with ",
+        math(String.raw`c'_{k_0} \neq 0_{\mathbb{C}}`),
+        ", such that for every ",
+        math(String.raw`l \in \{1,\dots,q\}`),
+        " we have ",
+        math(String.raw`\sum_{k=1}^{p-1} c'_k b_{kl} = 0_{\mathbb{C}}`),
+        ".",
+      ]),
+      displayMath(String.raw`S := \sum_{k=1}^{p-1} c'_k a_{kj_0} \in \mathbb{C},
+\qquad
+c_i := c'_i\ (1 \leq i \leq p-1),
+\qquad
+c_p := -(S\alpha)`),
+      paragraph([
+        "With this choice, ",
+        math(String.raw`c_{k_0} = c'_{k_0} \neq 0_{\mathbb{C}}`),
+        ". For every ",
+        math(String.raw`j \in \{1,\dots,q+1\}`),
+        " we have",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{i=1}^{p} c_i a_{ij}
+&= \Bigl(\sum_{i=1}^{p-1} c_i a_{ij}\Bigr) + c_p a_{pj}
+&&\bigl(\because\ \blkref{def_finite_sum_of_complex_numbers}\ (m \to p-1)\bigr)\\
+&= \Bigl(\sum_{k=1}^{p-1} c'_k a_{kj}\Bigr) + \bigl(-(S\alpha)\bigr)a_{pj}
+&&(\because\ c_i\ \text{by the chosen definition})\\
+&= \Bigl(\sum_{k=1}^{p-1} c'_k a_{kj}\Bigr) + \bigl(-((S\alpha)a_{pj})\bigr)
+&&\bigl(\because\ \blkref{negation_times_complex_is_negation_of_product_in_cc}\ (z \to S\alpha,\ w \to a_{pj})\bigr)\\
+&= \Bigl(\sum_{k=1}^{p-1} c'_k a_{kj}\Bigr) + \bigl(-(S(\alpha a_{pj}))\bigr)
+&&\bigl(\because\ \blkref{complex_multiplication_is_associative}\bigr)\\
+&= \Bigl(\sum_{k=1}^{p-1} c'_k a_{kj}\Bigr) + S\bigl(-(\alpha a_{pj})\bigr)
+&&\bigl(\because\ \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to S,\ w \to \alpha a_{pj})\ \text{from right to left}\bigr)\\
+&= \Bigl(\sum_{k=1}^{p-1} c'_k a_{kj}\Bigr) + S\tau_j
+&&(\because\ \tau_j\ \text{by the chosen definition})\\
+&= \Bigl(\sum_{k=1}^{p-1} c'_k a_{kj}\Bigr) + \sum_{k=1}^{p-1} \bigl((c'_k a_{kj_0})\tau_j\bigr)
+&&\bigl(\because\ S\ \text{by the definition and}\ \blkref{finite_sum_of_complex_numbers_times_complex_number}\ (m \to p-1,\ y_k \to c'_k a_{kj_0},\ w \to \tau_j)\ \text{from right to left}\bigr)\\
+&= \sum_{k=1}^{p-1} \bigl(c'_k a_{kj} + (c'_k a_{kj_0})\tau_j\bigr)
+&&\bigl(\because\ \blkref{finite_sum_of_complex_sums}\ (n \to p-1)\ \text{from right to left}\bigr)\\
+&= \sum_{k=1}^{p-1} \bigl(c'_k a_{kj} + c'_k (a_{kj_0}\tau_j)\bigr)
+&&\bigl(\because\ \blkref{complex_multiplication_is_associative}\ \text{applied to each}\ k\ \text{ simultaneously}\bigr)\\
+&= \sum_{k=1}^{p-1} c'_k \bigl(a_{kj} + a_{kj_0}\tau_j\bigr)
+&&\bigl(\because\ \blkref{complex_numbers_form_a_field}\ \text{distributive law from right to left, applied to each}\ k\ \text{ simultaneously}\bigr)\\
+&= \sum_{k=1}^{p-1} c'_k g_{kj}
+&&(\because\ g_{kj}\ \text{by the chosen definition})
+\end{aligned}`),
+      paragraph([
+        "If ",
+        math(String.raw`j = j_0`),
+        ", then",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{k=1}^{p-1} c'_k g_{kj_0}
+&= \sum_{k=1}^{p-1} c'_k\,0_{\mathbb{C}}
+&&\bigl(\because\ \text{the equality above}\ g_{kj_0} = 0_{\mathbb{C}}\ \text{applied to each}\ k\ \text{ simultaneously}\bigr)\\
+&= \sum_{k=1}^{p-1} 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{complex_times_zero_is_zero}\ \text{applied to each}\ k\ \text{ simultaneously}\bigr)\\
+&= 0_{\mathbb{C}}
+&&\bigl(\because\ \blkref{finite_sum_of_complex_zeros}\ (m \to p-1)\bigr)
+\end{aligned}`),
+      paragraph([
+        "If ",
+        math(String.raw`j \neq j_0`),
+        ", then the set ",
+        math(String.raw`\{1,\dots,q+1\}`),
+        " contains an element ",
+        math(String.raw`j_0`),
+        " distinct from ",
+        math(String.raw`q \geq 1`),
+        ". By ",
+        ref("index_skipping_map_reaches_every_other_index"),
+        " (",
+        math(String.raw`m \to q,\ k \to j_0,\ i \to j`),
+        ") there is an index ",
+        math(String.raw`\delta^{q}_{j_0}(l) = j`),
+        " satisfying ",
+        math(String.raw`l \in \{1,\dots,q\}`),
+        ", and",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{k=1}^{p-1} c'_k g_{kj}
+&= \sum_{k=1}^{p-1} c'_k g_{k\,\delta^{q}_{j_0}(l)}
+&&\bigl(\because\ \delta^{q}_{j_0}(l) = j\bigr)\\
+&= \sum_{k=1}^{p-1} c'_k b_{kl}
+&&(\because\ b_{kl}\ \text{by the chosen definition})\\
+&= 0_{\mathbb{C}}
+&&(\because\ c'\ \text{by the choice of})
+\end{aligned}`),
+      paragraph(["Thus the equations hold."]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。基底の元の個数が基底の取り方によらないこと（bases_of_subspace_have_same_number_of_elements）を示すための、交換の議論の中身である。" +
+          "消去する未知数を最後の c_p に固定し、c_p の係数が 0 でない式 j_0 を使って消去するので、和の添字を並べ替える議論が要らない（式の番号 j は和の添字ではないので、j_0 を飛ばす写像 δ^q_{j_0} は値を選び直すだけに使う）。" +
+          "数値検証: sagemath/check/homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_linearly_independent_family_is_no_longer_than_spanning_family",
+    kind: "claim",
+    title: { text: "An independent family has no more members than a family spanning its members" },
+    labels: ["linearly_independent_family_is_no_longer_than_spanning_family"],
+    lean: ["Ising2D.linearly_independent_family_is_no_longer_than_spanning_family"],
+    statement: [
+      paragraph([
+        math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
+        ", ",
+        math(String.raw`p \in \mathbb{Z}_{\geq 0}`),
+        ", and ",
+        math(String.raw`q \in \mathbb{Z}_{\geq 1}`),
+        ", with families ",
+        math(String.raw`u_1,\dots,u_p, w_1,\dots,w_q \in \mathrm{Mat}(m,n,\mathbb{C})`),
+        ". Assume that every ",
+        math(String.raw`u_i`),
+        " is a linear combination of ",
+        math(String.raw`(w_1,\dots,w_q)`),
+        " (",
+        ref("def_linear_combination"),
+        ") and that ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " is linearly independent (",
+        ref("def_linearly_independent"),
+        "). Then ",
+        math(String.raw`p \leq q`),
+        ".",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`p = 0`),
+        " implies ",
+        math(String.raw`p \leq q`),
+        ". Otherwise suppose ",
+        math(String.raw`p \geq 1`),
+        " and ",
+        math(String.raw`p > q`),
+        " and seek a contradiction. For each ",
+        math(String.raw`i \in \{1,\dots,p\}`),
+        " write ",
+        math(String.raw`u_i = \sum_{j=1}^{q} a_{ij} w_j`),
+        " with ",
+        math(String.raw`a_{i1},\dots,a_{iq} \in \mathbb{C}`),
+        ". Since ",
+        math(String.raw`q \geq 1`),
+        ", ",
+        ref("def_linear_combination"),
+        " says that ",
+        math(String.raw`u_i = \sum_{j=1}^{q} (a_{ij} w_j)`),
+        " is a finite sum of matrices (",
+        ref("def_finite_sum_of_matrices"),
+        "). By ",
+        ref("homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution"),
+        " there are coefficients ",
+        math(String.raw`c_1,\dots,c_p \in \mathbb{C}`),
+        " and an index ",
+        math(String.raw`i_0`),
+        " with ",
+        math(String.raw`c_{i_0} \neq 0_{\mathbb{C}}`),
+        ", and for every ",
+        math(String.raw`j \in \{1,\dots,q\}`),
+        " we have ",
+        math(String.raw`\sum_{i=1}^{p} c_i a_{ij} = 0_{\mathbb{C}}`),
+        ".",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\sum_{i=1}^{p} c_i u_i
+&= \sum_{i=1}^{p} (c_i u_i)
+&&\bigl(\because\ \blkref{def_linear_combination}\ \text{of}\ p \geq 1\ \text{case}\bigr)\\
+&= \sum_{i=1}^{p} \Bigl(c_i \sum_{j=1}^{q} (a_{ij} w_j)\Bigr)
+&&(\because\ u_i\ \text{the representation ofapplied to each}\ i\ \text{ simultaneously})\\
+&= \sum_{i=1}^{p} \sum_{j=1}^{q} \bigl(c_i (a_{ij} w_j)\bigr)
+&&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples}\ (r \to q,\ c \to c_i,\ X_j \to a_{ij} w_j)\ \text{from right to left, applied to each}\ i\ \text{ simultaneously}\bigr)\\
+&= \sum_{i=1}^{p} \sum_{j=1}^{q} \bigl((c_i a_{ij}) w_j\bigr)
+&&\bigl(\because\ \blkref{scalar_multiple_is_associative}\ (a \to c_i,\ b \to a_{ij},\ A \to w_j)\ \text{applied to every term}\bigr)\\
+&= \sum_{j=1}^{q} \sum_{i=1}^{p} \bigl((c_i a_{ij}) w_j\bigr)
+&&\bigl(\because\ \blkref{finite_double_sum_of_matrices_interchange}\ (r \to p,\ s \to q)\bigr)\\
+&= \sum_{j=1}^{q} \Bigl(\Bigl(\sum_{i=1}^{p} c_i a_{ij}\Bigr) w_j\Bigr)
+&&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples_of_one_matrix}\ (r \to p,\ c_i \to c_i a_{ij},\ A \to w_j)\ \text{applied to each}\ j\ \text{ simultaneously}\bigr)\\
+&= \sum_{j=1}^{q} (0_{\mathbb{C}}\,w_j)
+&&(\because\ c\ \text{by the choice ofapplied to each}\ j\ \text{ simultaneously})\\
+&= \sum_{j=1}^{q} O
+&&\bigl(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}\ \text{applied to each}\ j\ \text{ simultaneously}\bigr)\\
+&= O
+&&\bigl(\because\ \blkref{finite_sum_of_zero_matrices}\ (r \to q)\bigr)
+\end{aligned}`),
+      paragraph([
+        "The displayed sum is zero. Since ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " is linearly independent, ",
+        math(String.raw`c_{i_0} = 0_{\mathbb{C}}`),
+        ", contradicting ",
+        math(String.raw`c_{i_0} \neq 0_{\mathbb{C}}`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。基底の存在（subspace_has_basis）と、基底の元の個数が取り方によらないこと（bases_of_subspace_have_same_number_of_elements）の両方の根拠である。" +
+          "q ≥ 1 に限ったのは、q = 0 の場合（元を持たない族の線型結合は O）を使う箇所が bases_of_subspace_have_same_number_of_elements の一か所だけで、そこでは linearly_independent_family_has_no_zero_element で直接済むからである。" +
+          "数値検証: sagemath/check/linearly_independent_family_is_no_longer_than_spanning_family/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_extending_independent_family_by_element_outside_span",
+    kind: "claim",
+    title: { text: "Adding an element outside the span preserves linear independence" },
+    labels: ["extending_independent_family_by_element_outside_span"],
+    lean: ["Ising2D.extending_independent_family_by_element_outside_span"],
+    statement: [
+      paragraph([
+        "Let ", math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`), ", ",
+        math(String.raw`p \in \mathbb{Z}_{\geq 0}`), ", and ",
+        math(String.raw`u_1,\dots,u_p, x \in \mathrm{Mat}(m,n,\mathbb{C})`),
+        ". Suppose that the family ", math(String.raw`(u_1,\dots,u_p)`),
+        " is linearly independent (", ref("def_linearly_independent"),
+        ") and that ", math(String.raw`x`), " is not a linear combination (",
+        ref("def_linear_combination"), ") of ", math(String.raw`(u_1,\dots,u_p)`),
+        ". Set ", math(String.raw`u_{p+1} := x`),
+        ". Then ", math(String.raw`(u_1,\dots,u_{p+1})`), " is linearly independent.",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "Suppose that ", math(String.raw`c_1,\dots,c_{p+1} \in \mathbb{C}`),
+        " satisfy ", math(String.raw`\sum_{t=1}^{p+1} c_t u_t = O`),
+        ". By ", ref("linear_combination_splits_off_last_term"), ", we have ",
+        math(String.raw`\bigl(\sum_{t=1}^{p} c_t u_t\bigr) + c_{p+1}x = O`),
+        ". Put ", math(String.raw`L := \sum_{t=1}^{p} c_t u_t`),
+        ". By ", ref("matrix_sum_is_commutative"), ", ",
+        math(String.raw`c_{p+1}x + L = O`), "; hence by ",
+        ref("matrix_equals_negation_if_sum_is_zero"), " (",
+        math(String.raw`X \to c_{p+1}x,\ Y \to L`), "), ",
+        math(String.raw`c_{p+1}x = -L`), ".",
+      ]),
+      paragraph([
+        "Step 1: ", math(String.raw`c_{p+1} = 0_{\mathbb{C}}`),
+        ". Suppose instead that ", math(String.raw`c_{p+1} \neq 0_{\mathbb{C}}`),
+        ", and put ", math(String.raw`\beta := c_{p+1}^{-1}`),
+        " (the multiplicative inverse from ", ref("complex_numbers_form_a_field"),
+        ", so ", math(String.raw`\beta c_{p+1} = 1_{\mathbb{C}}`),
+        ") and ", math(String.raw`\gamma := -\beta`), ".",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+x
+&= 1_{\mathbb{C}}\,x
+&&\bigl(\because\ \blkref{scalar_multiple_by_one}\ \text{from right to left}\bigr)\\
+&= (\beta c_{p+1})\,x
+&&(\because\ \beta c_{p+1} = 1_{\mathbb{C}})\\
+&= \beta\,(c_{p+1}x)
+&&\bigl(\because\ \blkref{scalar_multiple_is_associative}\ \text{from right to left}\bigr)\\
+&= \beta\,(-L)
+&&(\because\ c_{p+1}x = -L)\\
+&= \beta\bigl((-1_{\mathbb{C}})L\bigr)
+&&\bigl(\because\ \blkref{negation_is_scalar_multiple_by_minus_one}\ (A \to L)\bigr)\\
+&= \bigl(\beta(-1_{\mathbb{C}})\bigr)L
+&&\bigl(\because\ \blkref{scalar_multiple_is_associative}\bigr)\\
+&= \bigl(-(\beta 1_{\mathbb{C}})\bigr)L
+&&\bigl(\because\ \blkref{complex_times_negation_is_negation_of_product_in_cc}\ (z \to \beta,\ w \to 1_{\mathbb{C}})\bigr)\\
+&= \gamma L
+&&\bigl(\because\ \blkref{complex_one_is_multiplicative_identity}\ \text{and}\ \gamma\ \text{was defined}\bigr)
+\end{aligned}`),
+      paragraph([
+        "If ", math(String.raw`p = 0`), ", then ", math(String.raw`L = O`),
+        " (", ref("def_linear_combination"), "), so ",
+        math(String.raw`x = \gamma O = O`), " (", ref("scalar_multiple_of_zero_matrix"),
+        ") ", math(String.raw`= \sum_{t=1}^{0} c_t u_t`),
+        ". Thus ", math(String.raw`x`),
+        " is a linear combination of the empty family. If ",
+        math(String.raw`p \geq 1`), ", then",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+\gamma L
+&= \gamma \sum_{t=1}^{p} (c_t u_t)
+&&\bigl(\because\ L\ \text{was defined and}\ \blkref{def_linear_combination}\ \text{the}\ p \geq 1\ \text{case}\bigr)\\
+&= \sum_{t=1}^{p} \bigl(\gamma (c_t u_t)\bigr)
+&&\bigl(\because\ \blkref{finite_sum_of_scalar_multiples}\ (r \to p,\ c \to \gamma,\ X_t \to c_t u_t)\ \text{from right to left}\bigr)\\
+&= \sum_{t=1}^{p} \bigl((\gamma c_t) u_t\bigr)
+&&\bigl(\because\ \blkref{scalar_multiple_is_associative}\ \text{applied to every}\ t\ \text{simultaneously}\bigr)\\
+&= \sum_{t=1}^{p} (\gamma c_t) u_t
+&&\bigl(\because\ \blkref{def_linear_combination}\ \text{from right to left}\bigr)
+\end{aligned}`),
+      paragraph([
+        "so ", math(String.raw`x`), " is a linear combination of ",
+        math(String.raw`(u_1,\dots,u_p)`), " with coefficients ",
+        math(String.raw`\gamma c_1,\dots,\gamma c_p`),
+        ". Both cases contradict the hypothesis.",
+      ]),
+      paragraph([
+        "Step 2: the coefficients with ", math(String.raw`t \leq p`),
+        ". By Step 1,",
+      ]),
+      displayMath(String.raw`\begin{aligned}
+L
+&= L + O
+&&\bigl(\because\ \blkref{matrix_plus_zero_matrix}\ \text{from right to left}\bigr)\\
+&= L + 0_{\mathbb{C}}\,x
+&&\bigl(\because\ \blkref{zero_scalar_multiple_is_zero_matrix}\ (A \to x)\ \text{from right to left}\bigr)\\
+&= L + c_{p+1}x
+&&(\because\ \text{Step 1})\\
+&= O
+&&(\because\ \text{from the opening assumption}\ L + c_{p+1}x = O)
+\end{aligned}`),
+      paragraph([
+        "and linear independence of ", math(String.raw`(u_1,\dots,u_p)`),
+        " gives ", math(String.raw`c_1 = \dots = c_p = 0_{\mathbb{C}}`), ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。subspace_has_basis（極大な線型独立な族は張る）と linearly_independent_family_of_n_vectors_is_basis で要る。数値検証: sagemath/check/extending_independent_family_by_element_outside_span/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_subspace_has_basis",
+    kind: "claim",
+    title: { text: "Every subspace has a basis" },
+    labels: ["subspace_has_basis"],
+    lean: ["Ising2D.subspace_has_basis"],
+    statement: [
+      paragraph([
+        math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
+        " and let ",
+        math(String.raw`U`),
+        " be a subspace of ",
+        math(String.raw`\mathrm{Mat}(m,n,\mathbb{C})`),
+        " (",
+        ref("def_subspace"),
+        "). Then ",
+        math(String.raw`U`),
+        " has a basis (",
+        ref("def_basis"),
+        ") ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " with ",
+        math(String.raw`p \leq mn`),
+        ".",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        math(String.raw`N := mn`),
+        ". Choose a bijection as in ",
+        ref("matrix_units_form_basis"),
+        " and denote it by ",
+        math(String.raw`\pi`),
+        ". Write its matrix unit family as ",
+        math(String.raw`(F_1,\dots,F_N)`),
+        ". Let ",
+        math(String.raw`\mathcal{S} \subseteq \mathbb{Z}_{\geq 0}`),
+        " be the set of all lengths for which there are members ",
+        math(String.raw`u_1,\dots,u_p \in U`),
+        " forming a family ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        " that is linearly independent (",
+        ref("def_linearly_independent"),
+        "). Its length is ",
+        math(String.raw`p \in \mathbb{Z}_{\geq 0}`),
+        ".",
+      ]),
+      paragraph([
+        "Step 1: ",
+        math(String.raw`0 \in \mathcal{S}`),
+        ". The empty family is independent by ",
+        ref("def_linearly_independent"),
+        ").",
+      ]),
+      paragraph([
+        "Step 2: ",
+        math(String.raw`p \in \mathcal{S}`),
+        " implies ",
+        math(String.raw`p \leq N`),
+        ". Let ",
+        math(String.raw`u_1,\dots,u_p \in U`),
+        " be an independent family. Each ",
+        math(String.raw`u_t \in \mathrm{Mat}(m,n,\mathbb{C})`),
+        " is a linear combination of the family in ",
+        ref("matrix_units_form_basis"),
+        ", because ",
+        math(String.raw`(F_1,\dots,F_N)`),
+        " spans ",
+        math(String.raw`\mathrm{Mat}(m,n,\mathbb{C})`),
+        ". Since ",
+        math(String.raw`N \geq 1`),
+        ", applying ",
+        ref("linearly_independent_family_is_no_longer_than_spanning_family"),
+        " (",
+        math(String.raw`q \to N,\ w_j \to F_j`),
+        ") gives ",
+        math(String.raw`p \leq N`),
+        ".",
+      ]),
+      paragraph([
+        "Step 3: Conclusion. Steps 1 and 2 show that ",
+        math(String.raw`\mathcal{S}`),
+        " is a nonempty subset of ",
+        math(String.raw`\{0,1,\dots,N\}`),
+        ". It therefore has a largest element ",
+        math(String.raw`p_0`),
+        ". Choose members ",
+        math(String.raw`u_1,\dots,u_{p_0} \in U`),
+        " forming the family ",
+        math(String.raw`(u_1,\dots,u_{p_0})`),
+        ", which is independent. We show that it spans ",
+        math(String.raw`U`),
+        " (",
+        ref("def_spanning_family"),
+        "). If some ",
+        math(String.raw`x \in U`),
+        " is not a linear combination of ",
+        math(String.raw`(u_1,\dots,u_{p_0})`),
+        ", then ",
+        ref("extending_independent_family_by_element_outside_span"),
+        " (",
+        math(String.raw`p \to p_0`),
+        ") shows that ",
+        math(String.raw`(u_1,\dots,u_{p_0},x)`),
+        " is independent. All its members lie in ",
+        math(String.raw`U`),
+        ", hence ",
+        math(String.raw`p_0 + 1 \in \mathcal{S}`),
+        ", contradicting the maximality of ",
+        math(String.raw`p_0`),
+        ". Therefore every member of ",
+        math(String.raw`U`),
+        " is a linear combination of ",
+        math(String.raw`(u_1,\dots,u_{p_0})`),
+        ". This family is a basis of ",
+        math(String.raw`U`),
+        " and ",
+        math(String.raw`p_0 \leq N = mn`),
+        ".",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。次元（def_dimension）が意味を持つための一つ目の主張（基底の存在）である。trace_of_idempotent の Step 2 が im Q と ker Q の基底を取るところ、def_simple_eigenvalue の dim_ℂ E_λ(A) などが使う。" +
+          "線型独立な族の元の個数が mn 以下であることから、元の個数が最大の線型独立な族を取り、それが張ることを示した（有限集合の最大元しか使わない）。数値検証: sagemath/check/subspace_has_basis/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_claim_bases_of_subspace_have_same_number_of_elements",
+    kind: "claim",
+    title: { text: "Two bases of the same subspace have the same number of elements" },
+    labels: ["bases_of_subspace_have_same_number_of_elements"],
+    lean: ["Ising2D.bases_of_subspace_have_same_number_of_elements", "Ising2D.linearly_independent_family_is_no_longer_than_spanning_family_of_zero"],
+    statement: [
+      paragraph([
+        "Let ", math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`), ", and let ",
+        math(String.raw`U`), " be a subspace (", ref("def_subspace"), ") of ",
+        math(String.raw`\mathrm{Mat}(m,n,\mathbb{C})`),
+        ". Let ", math(String.raw`(u_1,\dots,u_p)`), " and ",
+        math(String.raw`(w_1,\dots,w_q)`), " (",
+        math(String.raw`p, q \in \mathbb{Z}_{\geq 0}`),
+        ") both be bases (", ref("def_basis"), ") of ", math(String.raw`U`),
+        ". Then ", math(String.raw`p = q`), ".",
+      ]),
+    ],
+    proof: [
+      paragraph([
+        "Step 1: if ", math(String.raw`q = 0`), ", then ",
+        math(String.raw`p = 0`), ". Suppose ", math(String.raw`q = 0`),
+        " and ", math(String.raw`p \geq 1`),
+        ". Since ", math(String.raw`u_1 \in U`), " and the empty family ",
+        math(String.raw`(w_1,\dots,w_q)`), " spans ", math(String.raw`U`),
+        ", we have ", math(String.raw`u_1 = \sum_{t=1}^{0} c_t w_t = O`),
+        " (", ref("def_spanning_family"), " and ", ref("def_linear_combination"),
+        "). On the other hand, ", math(String.raw`(u_1,\dots,u_p)`),
+        " is linearly independent, so ", ref("linearly_independent_family_has_no_zero_element"),
+        " gives ", math(String.raw`u_1 \neq O`), ", a contradiction. Interchanging ",
+        math(String.raw`(u_t)`), " and ", math(String.raw`(w_t)`),
+        " also shows that ", math(String.raw`p = 0`), " implies ",
+        math(String.raw`q = 0`), ".",
+      ]),
+      paragraph([
+        "Step 2: suppose ", math(String.raw`p, q \geq 1`),
+        ". Every ", math(String.raw`u_s \in U`),
+        " is a linear combination of ", math(String.raw`(w_1,\dots,w_q)`),
+        " because that family spans ", math(String.raw`U`), " (",
+        ref("def_basis"), " and ", ref("def_spanning_family"),
+        "). Since ", math(String.raw`(u_1,\dots,u_p)`),
+        " is linearly independent, ",
+        ref("linearly_independent_family_is_no_longer_than_spanning_family"),
+        " gives ", math(String.raw`p \leq q`),
+        ". Interchanging the families also gives ", math(String.raw`q \leq p`),
+        ", hence ", math(String.raw`p = q`), ".",
+      ]),
+      paragraph(["Steps 1 and 2 exhaust all cases for ", math(String.raw`p, q`), "."]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。次元（def_dimension）が意味を持つための二つ目の主張（基底の元の個数が基底の取り方によらないこと）である。交換の議論の中身は homogeneous_linear_equations_with_more_unknowns_have_nonzero_solution と linearly_independent_family_is_no_longer_than_spanning_family に置いた。数値検証: sagemath/check/bases_of_subspace_have_same_number_of_elements/。",
+      ],
+    },
+  },
+  {
+    id: "linear_space_general_definition_dimension",
+    kind: "definition",
+    title: { text: "Dimension" },
+    labels: ["def_dimension"],
+    lean: ["Ising2D.matDim", "Ising2D.matDim_eq_of_isBasis"],
+    statement: [
+      paragraph([
+        "Let ", math(String.raw`m, n \in \mathbb{Z}_{\geq 1}`),
+        ", and let ", math(String.raw`U`), " be a subspace (",
+        ref("def_subspace"), ") of ", math(String.raw`\mathrm{Mat}(m,n,\mathbb{C})`),
+        ". By ", ref("subspace_has_basis"), ", ", math(String.raw`U`),
+        " has a basis (", ref("def_basis"), ") ",
+        math(String.raw`(u_1,\dots,u_p)`),
+        ". By ", ref("bases_of_subspace_have_same_number_of_elements"),
+        ", its number of elements ", math(String.raw`p`),
+        " is independent of the choice of basis. This ",
+        math(String.raw`p \in \mathbb{Z}_{\geq 0}`),
+        " is called the dimension of ", math(String.raw`U`),
+        " and is written ", math(String.raw`\dim_{\mathbb{C}} U`),
+        ". When ", math(String.raw`\dim_{\mathbb{C}} U = d`),
+        ", we also call ", math(String.raw`U`), " a ", math(String.raw`d`),
+        "-dimensional subspace.",
+      ]),
+    ],
+    conversion: {
+      status: "added",
+      notes: [
+        "2026-11-21: 原文（Typst）に対応ブロックは無い。dim_ℂ は tensor_basis・trace_of_idempotent・check_joint_eigenspace_decomposition・def_simple_eigenvalue などで定義されずに使われていた。" +
+          "well-defined であるための二つの主張（subspace_has_basis、bases_of_subspace_have_same_number_of_elements）を定義の前に置き、定義の中で引いた。",
+      ],
+    },
+  },
 ]);
