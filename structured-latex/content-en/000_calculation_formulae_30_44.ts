@@ -1482,6 +1482,7 @@ i\,i
     kind: "claim",
     title: { tex: String.raw`\exp\bigl((\iota_{\mathbb Z\to\mathbb R}(n))_{\mathbb C}\,z\bigr)=\exp(z)^n` },
     labels: ["complex_exp_of_natural_number_multiple_is_power"],
+    lean: ["Ising2D.complex_exp_of_natural_number_multiple_is_power"],
     statement: [
       paragraph([
         "Let ",
