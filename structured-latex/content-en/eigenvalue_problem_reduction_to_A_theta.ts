@@ -2267,23 +2267,73 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
     ],
     proof: [
       paragraph(["First, we relate the images of the number of terms (a natural number) and of the lattice width (an integer). By the preservation properties of the inclusion maps,"]),
+      paragraph(["First, for ", math(String.raw`a\in\mathbb Z`), ", we calculate the integer-to-real inclusion one step at a time."]),
+      displayMath(
+        String.raw`\begin{aligned}
+(2_{\mathbb Z})_{\mathbb R}
+&=((1_{\mathbb Z}+1_{\mathbb Z}))_{\mathbb R}
+&&\bigl(\because\ \blkref{def_power_of_integer}\text{: }2_{\mathbb Z}:=1_{\mathbb Z}+1_{\mathbb Z}\bigr)\\
+&=(1_{\mathbb Z})_{\mathbb R}+(1_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a,b\to1_{\mathbb Z})\bigr)\\
+&=1_{\mathbb R}+1_{\mathbb R}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\text{ applied twice}\bigr)\\
+&=2_{\mathbb R}
+&&\bigl(\because\ \blkref{def_real_two}\text{: }2_{\mathbb R}:=1_{\mathbb R}+1_{\mathbb R}\bigr),\\
+(2_{\mathbb Z}a)_{\mathbb R}
+&=(2_{\mathbb Z})_{\mathbb R}a_{\mathbb R}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_product}\ (a\to2_{\mathbb Z},\ b\to a)\bigr)\\
+&=2_{\mathbb R}a_{\mathbb R}
+&&\bigl(\because\ (2_{\mathbb Z})_{\mathbb R}=2_{\mathbb R}\bigr).
+\end{aligned}`,
+      ),
+      paragraph(["We also prepare the natural-to-integer image for ", math(String.raw`n\in\mathbb N`), "."]),
+      displayMath(
+        String.raw`\begin{aligned}
+(2n)_{\mathbb Z}
+&=(2_{\mathbb N})_{\mathbb Z}n_{\mathbb Z}
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}\text{ preserves products}\bigr)\\
+&=((1_{\mathbb N}+1_{\mathbb N})_{\mathbb Z})n_{\mathbb Z}
+&&\bigl(\because\ 2_{\mathbb N}:=1_{\mathbb N}+1_{\mathbb N}\bigr)\\
+&=((1_{\mathbb N})_{\mathbb Z}+1_{\mathbb Z})n_{\mathbb Z}
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}(m+1)=m_{\mathbb Z}+1_{\mathbb Z}\ (m\to1_{\mathbb N})\bigr)\\
+&=((0_{\mathbb N}+1_{\mathbb N})_{\mathbb Z}+1_{\mathbb Z})n_{\mathbb Z}
+&&\bigl(\because\ 1_{\mathbb N}=0_{\mathbb N}+1_{\mathbb N}\bigr)\\
+&=(((0_{\mathbb N})_{\mathbb Z}+1_{\mathbb Z})+1_{\mathbb Z})n_{\mathbb Z}
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}(m+1)=m_{\mathbb Z}+1_{\mathbb Z}\ (m\to0_{\mathbb N})\bigr)\\
+&=((0_{\mathbb Z}+1_{\mathbb Z})+1_{\mathbb Z})n_{\mathbb Z}
+&&\bigl(\because\ (0_{\mathbb N})_{\mathbb Z}=0_{\mathbb Z}\bigr)\\
+&=(1_{\mathbb Z}+1_{\mathbb Z})n_{\mathbb Z}
+&&\bigl(\because\ \mathbb Z\text{: additive identity}\bigr)\\
+&=2_{\mathbb Z}n_{\mathbb Z}
+&&\bigl(\because\ \blkref{def_power_of_integer}\text{: }2_{\mathbb Z}:=1_{\mathbb Z}+1_{\mathbb Z}\bigr).
+\end{aligned}`,
+      ),
+      paragraph(["We apply this calculation to the number of terms and the lattice width."]),
       displayMath(
         String.raw`\begin{aligned}
 (2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}
+&=2_{\mathbb Z}((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}
+&&\bigl(\because\ (2n)_{\mathbb Z}=2_{\mathbb Z}n_{\mathbb Z}\ (n\to(M_{\mathrm{col}})_{\mathbb N})\bigr)\\
+&=2_{\mathbb Z}M_{\mathrm{col}}
+&&\bigl(\because\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr)\\
 &=2M_{\mathrm{col}}
-&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}\text{ preserves products},\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr)\\
+&&\bigl(\because\ \text{product notation}\bigr),\\
 ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}
 &=(M_{\mathrm{col}})_{\mathbb R}
-&&\bigl(\because\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr)\\
+&&\bigl(\because\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr),\\
 (2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}
+&=((2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ n_{\mathbb R}:=(n_{\mathbb Z})_{\mathbb R}\bigr)\\
+&=(2_{\mathbb Z}M_{\mathrm{col}})_{\mathbb R}
+&&\bigl(\because\ (2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=2_{\mathbb Z}M_{\mathrm{col}}\bigr)\\
 &=2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}
-&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z},\iota_{\mathbb Z\to\mathbb R}\text{ preserve products}\bigr)\\
+&&\bigl(\because\ (2_{\mathbb Z}a)_{\mathbb R}=2_{\mathbb R}a_{\mathbb R}\ (a\to M_{\mathrm{col}})\bigr),\\
 (2M_{\mathrm{col}})_{\mathbb R}
 &=2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}
-&&\bigl(\because\ \iota_{\mathbb Z\to\mathbb R}\text{ preserves products}\bigr)\\
+&&\bigl(\because\ (2_{\mathbb Z}a)_{\mathbb R}=2_{\mathbb R}a_{\mathbb R}\ (a\to M_{\mathrm{col}})\bigr),\\
 ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb C}
 &=(M_{\mathrm{col}})_{\mathbb C}
-&&\bigl(\because\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}=(M_{\mathrm{col}})_{\mathbb R}\bigr)\\
+&&\bigl(\because\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}=(M_{\mathrm{col}})_{\mathbb R}\bigr),\\
 (2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb C}
 &=(2M_{\mathrm{col}})_{\mathbb C}
 &&\bigl(\because\ (2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}=2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}=(2M_{\mathrm{col}})_{\mathbb R}\bigr).
@@ -2348,7 +2398,9 @@ S_{M_{\mathrm{col}},k}
       paragraph([
         "Also, for a positive natural number ",
         math(String.raw`N\in\mathbb N_{\ge1}`),
-        ", since the inclusion maps preserve order, ",
+        ", by ",
+        ref("inclusion_zz_to_rr_is_monotone_on_nonnegatives"),
+        " and the order preservation of the natural-to-integer inclusion, ",
         math(String.raw`N_{\mathbb R}\ge1_{\mathbb R}>0_{\mathbb R}`),
         ", so ",
         math(String.raw`N_{\mathbb R}\ne0_{\mathbb R}`),
@@ -2369,6 +2421,40 @@ S_{M_{\mathrm{col}},k}
         math(String.raw`1\le\mu\le (M_{\mathrm{col}})_{\mathbb N}`),
         "). Hence, splitting the finite sum into the odd-numbered and the even-numbered terms,",
       ]),
+      paragraph(["For ", math(String.raw`1\le\mu\le(M_{\mathrm{col}})_{\mathbb N}`), ", we calculate the integer and real images of the odd and even indices."]),
+      displayMath(
+        String.raw`\begin{aligned}
+(2\mu-1)_{\mathbb Z}
+&=(2\mu-1)_{\mathbb Z}+0_{\mathbb Z}
+&&\bigl(\because\ \mathbb Z\text{: additive identity}\bigr)\\
+&=(2\mu-1)_{\mathbb Z}+(1_{\mathbb Z}+(-1_{\mathbb Z}))
+&&\bigl(\because\ 1_{\mathbb Z}+(-1_{\mathbb Z})=0_{\mathbb Z}\bigr)\\
+&=((2\mu-1)_{\mathbb Z}+1_{\mathbb Z})+(-1_{\mathbb Z})
+&&\bigl(\because\ \mathbb Z\text{: associativity of addition}\bigr)\\
+&=((2\mu-1)+1)_{\mathbb Z}+(-1_{\mathbb Z})
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}(n+1)=n_{\mathbb Z}+1_{\mathbb Z}\bigr)\\
+&=(2\mu)_{\mathbb Z}+(-1_{\mathbb Z})
+&&\bigl(\because\ (2\mu-1)+1=2\mu\bigr)\\
+&=2_{\mathbb Z}\mu_{\mathbb Z}+(-1_{\mathbb Z})
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}\text{ preserves products}\bigr)\\
+&=2_{\mathbb Z}\mu_{\mathbb Z}-1_{\mathbb Z}
+&&\bigl(\because\ \mathbb Z\text{: definition of difference}\bigr),\\
+((2\mu-1)_{\mathbb Z})_{\mathbb R}
+&=(2_{\mathbb Z}\mu_{\mathbb Z}-1_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ \text{the preceding integer chain}\bigr)\\
+&=(2_{\mathbb Z}\mu_{\mathbb Z})_{\mathbb R}-(1_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a\to2_{\mathbb Z}\mu_{\mathbb Z},\ b\to1_{\mathbb Z})\bigr)\\
+&=2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}-(1_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ (2_{\mathbb Z}a)_{\mathbb R}=2_{\mathbb R}a_{\mathbb R}\ (a\to\mu_{\mathbb Z})\bigr)\\
+&=2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}-1_{\mathbb R}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\bigr),\\
+((2\mu)_{\mathbb Z})_{\mathbb R}
+&=(2_{\mathbb Z}\mu_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}\text{ preserves products}\bigr)\\
+&=2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ (2_{\mathbb Z}a)_{\mathbb R}=2_{\mathbb R}a_{\mathbb R}\ (a\to\mu_{\mathbb Z})\bigr).
+\end{aligned}`,
+      ),
       displayMath(
         String.raw`\begin{aligned}
 T_{2(M_{\mathrm{col}})_{\mathbb N},k}
@@ -2380,8 +2466,11 @@ T_{2(M_{\mathrm{col}})_{\mathbb N},k}
 +\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi((2\mu)_{\mathbb Z})_{\mathbb R}k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
 &&\bigl(\because\ r\text{: splitting the finite sum according to whether it is odd or even}\bigr)\\
 &=\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi(2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}-1_{\mathbb R})k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
++\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi((2\mu)_{\mathbb Z})_{\mathbb R}k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
+&&\bigl(\because\ \text{the preceding odd-index image chain}\bigr)\\
+&=\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi(2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}-1_{\mathbb R})k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
 +\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi(2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R})k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
-&&\bigl(\because\ (2\mu-1)+1=2\mu\text{ and, since }\iota_{\mathbb N\to\mathbb Z},\iota_{\mathbb Z\to\mathbb R}\text{ preserve the identity element, sums, and products, }((2\mu-1)_{\mathbb Z})_{\mathbb R}+1_{\mathbb R}=2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}\bigr)\\
+&&\bigl(\because\ \text{the preceding even-index image chain}\bigr)\\
 &=S_{M_{\mathrm{col}},k}+\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi(2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R})k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
 &&\bigl(\because\ S_{M_{\mathrm{col}},k}\text{: the expression above}\bigr)\\
 &=S_{M_{\mathrm{col}},k}+\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2_{\mathbb R}\left(2\pi(\mu_{\mathbb Z})_{\mathbb R}k_{\mathbb R}\right)}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
@@ -2679,6 +2768,7 @@ k
     conversion: {
       status: "added",
       notes: [
+        "2026-12-19: 包含写像の積・和・単位元・差・順序保存を使う段の根拠を明示し、2 の像と奇偶の添字の像を一行一操作の鎖に分けた。主張の式と値は変えていない。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: k ≢ 0 (mod M) の鎖と l が奇数の鎖で、左から足す 0_C を消す行（0_C + (−0_C) = −0_C と 0_C + (−(M_col)_C) = −(M_col)_C）の根拠を、complex_numbers_form_a_field の「和の単位元」（右から足す z + 0_C = z しか示していない）から complex_zero_plus_is_original に替えた。式は不変。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: 二つの鎖で右から 0_C を掛ける行（(2M_col)_C·0_C = 0_C の 2 行、(M_col)_C·0_C = 0_C、(−1_C)·0_C = 0_C）の根拠を、complex_numbers_form_a_field（体の公理は z·0 = 0 を含まない）から complex_times_zero_is_zero（z → (2M_col)_C、(M_col)_C、−1_C）に替えた。式は不変。",
       ],

@@ -134,12 +134,12 @@ theorem expPhase_two_mul (hM : M ≠ 0) (n : ℤ) : expPhase (2 * M) (2 * n) = e
       _ = ((inclusionNNtoZZ 0 + 1) + 1) * inclusionNNtoZZ n := rfl         -- `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ`（`m → 0_ℕ`）
       _ = ((0 + 1) + 1) * inclusionNNtoZZ n := rfl                         -- `inclusion_nn_to_zz` の `ι(0_ℕ) := 0_ℤ`
       _ = (1 + 1) * inclusionNNtoZZ n := by rw [zero_add (1 : ℤ)]          -- ℤ の和の単位元 `0 + x = x`（`x → 1_ℤ`）
-      _ = 2 * inclusionNNtoZZ n := rfl                                     -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ` を右辺から左辺へ（最後の行の略記 `n_ℤ` は Lean では同じ項）
+      _ = 2 * inclusionNNtoZZ n := by rw [(int_pow_zero_and_succ_and_two 2).2.2] -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ` を右辺から左辺へ（最後の行の略記 `n_ℤ` は Lean では同じ項）
   -- 人手証明の準備の鎖 `(2_ℤ·a)_ℝ = 2_ℝ·a_ℝ`（`a ∈ ℤ`）。
   have htwoR : ∀ a : ℤ, (((2 : ℤ) * a : ℤ) : ℝ) = 2 * (a : ℝ) := fun a =>
     calc (((2 : ℤ) * a : ℤ) : ℝ)
         = ((2 : ℤ) : ℝ) * (a : ℝ) := inclusion_zz_to_rr_preserves_product 2 a  -- `inclusion_zz_to_rr_preserves_product`（`a → 2_ℤ, b → a`）
-      _ = (((1 : ℤ) + 1 : ℤ) : ℝ) * (a : ℝ) := rfl                          -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ`
+      _ = (((1 : ℤ) + 1 : ℤ) : ℝ) * (a : ℝ) := by rw [(int_pow_zero_and_succ_and_two 2).2.2] -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ`
       _ = (((1 : ℤ) : ℝ) + ((1 : ℤ) : ℝ)) * (a : ℝ) := by
           rw [inclusion_zz_to_rr_preserves_sum 1 1]                         -- `inclusion_zz_to_rr_preserves_sum`（`a, b → 1_ℤ`）
       _ = ((1 : ℝ) + 1) * (a : ℝ) := by
@@ -262,7 +262,7 @@ theorem antiperiodic_exp_sum_delta_difference (hM : M ≠ 0) (k : ℤ) :
       _ = ((inclusionNNtoZZ 0 + 1) + 1) * inclusionNNtoZZ n := rfl         -- `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ`（`m → 0_ℕ`）
       _ = ((0 + 1) + 1) * inclusionNNtoZZ n := rfl                         -- `inclusion_nn_to_zz` の `ι(0_ℕ) := 0_ℤ`
       _ = (1 + 1) * inclusionNNtoZZ n := by rw [zero_add (1 : ℤ)]          -- ℤ の和の単位元 `0 + x = x`（`x → 1_ℤ`）
-      _ = 2 * inclusionNNtoZZ n := rfl                                     -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ` を右辺から左辺へ（最後の行の略記 `n_ℤ` は Lean では同じ項）
+      _ = 2 * inclusionNNtoZZ n := by rw [(int_pow_zero_and_succ_and_two 2).2.2] -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ` を右辺から左辺へ（最後の行の略記 `n_ℤ` は Lean では同じ項）
   -- 人手証明の準備の鎖 `(2μ - 1)_ℤ = 2_ℤ·μ_ℤ - 1_ℤ`（`μ ∈ ℕ`, `1 ≤ μ`）の 7 行と、Lean だけの 1 段（下の 8 段目）。以下のコードの束縛変数 `μ` は Lean の和の添字 `μ' ∈ {0,…,M-1}` で、人手の `μ` は `μ' + 1_ℕ` で、
   -- その像 `μ_ℤ = ι_{ℕ→ℤ}(μ' + 1_ℕ)` は `inclusion_nn_to_zz` の定義の式で `ι_{ℕ→ℤ}(μ') + 1_ℤ`（`finIndexToZZ` の値）。人手の ℕ の差 `2μ - 1` は
   -- ℕ の差を使わずに `2μ' + 1` と書く（人手の `(2μ - 1) + 1 = 2μ` は、Lean では ℕ の和と積の再帰の式で `(2μ' + 1) + 1 = 2(μ' + 1)` が定義として成り立つこと）。
@@ -368,12 +368,12 @@ theorem antiperiodic_complex_exp_sum_eq_checkPhase (hM : M ≠ 0) (k : ℤ) :
       _ = ((inclusionNNtoZZ 0 + 1) + 1) * inclusionNNtoZZ n := rfl         -- `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ`（`m → 0_ℕ`）
       _ = ((0 + 1) + 1) * inclusionNNtoZZ n := rfl                         -- `inclusion_nn_to_zz` の `ι(0_ℕ) := 0_ℤ`
       _ = (1 + 1) * inclusionNNtoZZ n := by rw [zero_add (1 : ℤ)]          -- ℤ の和の単位元 `0 + x = x`（`x → 1_ℤ`）
-      _ = 2 * inclusionNNtoZZ n := rfl                                     -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ` を右辺から左辺へ（最後の行の略記 `n_ℤ` は Lean では同じ項）
+      _ = 2 * inclusionNNtoZZ n := by rw [(int_pow_zero_and_succ_and_two 2).2.2] -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ` を右辺から左辺へ（最後の行の略記 `n_ℤ` は Lean では同じ項）
   -- 人手証明の準備の鎖 `(2_ℤ·a)_ℝ = 2_ℝ·a_ℝ`（`a ∈ ℤ`）。
   have htwoR : ∀ a : ℤ, (((2 : ℤ) * a : ℤ) : ℝ) = 2 * (a : ℝ) := fun a =>
     calc (((2 : ℤ) * a : ℤ) : ℝ)
         = ((2 : ℤ) : ℝ) * (a : ℝ) := inclusion_zz_to_rr_preserves_product 2 a  -- `inclusion_zz_to_rr_preserves_product`（`a → 2_ℤ, b → a`）
-      _ = (((1 : ℤ) + 1 : ℤ) : ℝ) * (a : ℝ) := rfl                          -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ`
+      _ = (((1 : ℤ) + 1 : ℤ) : ℝ) * (a : ℝ) := by rw [(int_pow_zero_and_succ_and_two 2).2.2] -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ`
       _ = (((1 : ℤ) : ℝ) + ((1 : ℤ) : ℝ)) * (a : ℝ) := by
           rw [inclusion_zz_to_rr_preserves_sum 1 1]                         -- `inclusion_zz_to_rr_preserves_sum`（`a, b → 1_ℤ`）
       _ = ((1 : ℝ) + 1) * (a : ℝ) := by
@@ -439,12 +439,12 @@ theorem antiperiodic_exp_sum_dvd (hM : M ≠ 0) (l : ℤ) :
       _ = ((inclusionNNtoZZ 0 + 1) + 1) * inclusionNNtoZZ n := rfl         -- `inclusion_nn_to_zz` の `ι(m + 1_ℕ) := ι(m) + 1_ℤ`（`m → 0_ℕ`）
       _ = ((0 + 1) + 1) * inclusionNNtoZZ n := rfl                         -- `inclusion_nn_to_zz` の `ι(0_ℕ) := 0_ℤ`
       _ = (1 + 1) * inclusionNNtoZZ n := by rw [zero_add (1 : ℤ)]          -- ℤ の和の単位元 `0 + x = x`（`x → 1_ℤ`）
-      _ = 2 * inclusionNNtoZZ n := rfl                                     -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ` を右辺から左辺へ（最後の行の略記 `n_ℤ` は Lean では同じ項）
+      _ = 2 * inclusionNNtoZZ n := by rw [(int_pow_zero_and_succ_and_two 2).2.2] -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ` を右辺から左辺へ（最後の行の略記 `n_ℤ` は Lean では同じ項）
   -- 人手証明の準備の鎖 `(2_ℤ·a)_ℝ = 2_ℝ·a_ℝ`（`a ∈ ℤ`）。
   have htwoR : ∀ a : ℤ, (((2 : ℤ) * a : ℤ) : ℝ) = 2 * (a : ℝ) := fun a =>
     calc (((2 : ℤ) * a : ℤ) : ℝ)
         = ((2 : ℤ) : ℝ) * (a : ℝ) := inclusion_zz_to_rr_preserves_product 2 a  -- `inclusion_zz_to_rr_preserves_product`（`a → 2_ℤ, b → a`）
-      _ = (((1 : ℤ) + 1 : ℤ) : ℝ) * (a : ℝ) := rfl                          -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ`
+      _ = (((1 : ℤ) + 1 : ℤ) : ℝ) * (a : ℝ) := by rw [(int_pow_zero_and_succ_and_two 2).2.2] -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ`
       _ = (((1 : ℤ) : ℝ) + ((1 : ℤ) : ℝ)) * (a : ℝ) := by
           rw [inclusion_zz_to_rr_preserves_sum 1 1]                         -- `inclusion_zz_to_rr_preserves_sum`（`a, b → 1_ℤ`）
       _ = ((1 : ℝ) + 1) * (a : ℝ) := by
@@ -566,7 +566,7 @@ theorem antiperiodic_exp_sum_not_dvd (hM : M ≠ 0) {k : ℤ} (hk : ¬ (M : ℤ)
       _ = ((inclusionNNtoZZ 0 + 1) + 1) * inclusionNNtoZZ M := rfl         -- `inclusion_nn_to_zz` の `ι(n + 1_ℕ) := ι(n) + 1_ℤ`（`n → 0_ℕ`）
       _ = ((0 + 1) + 1) * inclusionNNtoZZ M := rfl                         -- `inclusion_nn_to_zz` の `ι(0_ℕ) := 0_ℤ`
       _ = (1 + 1) * inclusionNNtoZZ M := by rw [zero_add (1 : ℤ)]          -- ℤ の和の単位元 `0 + x = x`（`x → 1_ℤ`）
-      _ = 2 * inclusionNNtoZZ M := rfl                                     -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ` を右辺から左辺へ
+      _ = 2 * inclusionNNtoZZ M := by rw [(int_pow_zero_and_succ_and_two 2).2.2] -- `def_power_of_integer` の `2_ℤ := 1_ℤ + 1_ℤ` を右辺から左辺へ
       _ = 2 * (M : ℤ) := by rw [inclusionNNtoZZ_eq_natCast M]              -- 略記 `n_ℤ` を右辺から左辺へ・`(M_col)_ℕ` の定義
   -- 人手の「`2M_col ∣ k` なら `M_col ∣ k` となることの対偶から `2M_col ∤ k`」。`M_col ∣ 2M_col` は ℤ の乗法の交換律 `2M_col = M_col·2`。
   have hk2 : ¬ (2 * (M : ℤ)) ∣ k := by

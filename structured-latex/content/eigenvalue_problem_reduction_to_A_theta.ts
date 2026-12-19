@@ -2221,23 +2221,73 @@ c_1 c_2^* - s_1 s_2^*\cos\theta
     ],
     proof: [
       paragraph(["最初に、自然数の項数と整数の格子幅の像を対応させる。包含写像の保存性より"]),
+      paragraph(["まず、", math(String.raw`a\in\mathbb Z`), " に対する整数から実数への包含写像の計算を一行ずつ示す。"]),
+      displayMath(
+        String.raw`\begin{aligned}
+(2_{\mathbb Z})_{\mathbb R}
+&=((1_{\mathbb Z}+1_{\mathbb Z}))_{\mathbb R}
+&&\bigl(\because\ \blkref{def_power_of_integer}\text{ の }2_{\mathbb Z}:=1_{\mathbb Z}+1_{\mathbb Z}\bigr)\\
+&=(1_{\mathbb Z})_{\mathbb R}+(1_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_sum}\ (a,b\to1_{\mathbb Z})\bigr)\\
+&=1_{\mathbb R}+1_{\mathbb R}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\text{ を二か所に適用}\bigr)\\
+&=2_{\mathbb R}
+&&\bigl(\because\ \blkref{def_real_two}\text{ の }2_{\mathbb R}:=1_{\mathbb R}+1_{\mathbb R}\bigr),\\
+(2_{\mathbb Z}a)_{\mathbb R}
+&=(2_{\mathbb Z})_{\mathbb R}a_{\mathbb R}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_product}\ (a\to2_{\mathbb Z},\ b\to a)\bigr)\\
+&=2_{\mathbb R}a_{\mathbb R}
+&&\bigl(\because\ (2_{\mathbb Z})_{\mathbb R}=2_{\mathbb R}\bigr).
+\end{aligned}`,
+      ),
+      paragraph([math(String.raw`n\in\mathbb N`), " について、自然数から整数への像も準備する。"]),
+      displayMath(
+        String.raw`\begin{aligned}
+(2n)_{\mathbb Z}
+&=(2_{\mathbb N})_{\mathbb Z}n_{\mathbb Z}
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}\text{ は積を保つ}\bigr)\\
+&=((1_{\mathbb N}+1_{\mathbb N})_{\mathbb Z})n_{\mathbb Z}
+&&\bigl(\because\ 2_{\mathbb N}:=1_{\mathbb N}+1_{\mathbb N}\bigr)\\
+&=((1_{\mathbb N})_{\mathbb Z}+1_{\mathbb Z})n_{\mathbb Z}
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}(m+1)=m_{\mathbb Z}+1_{\mathbb Z}\ (m\to1_{\mathbb N})\bigr)\\
+&=((0_{\mathbb N}+1_{\mathbb N})_{\mathbb Z}+1_{\mathbb Z})n_{\mathbb Z}
+&&\bigl(\because\ 1_{\mathbb N}=0_{\mathbb N}+1_{\mathbb N}\bigr)\\
+&=(((0_{\mathbb N})_{\mathbb Z}+1_{\mathbb Z})+1_{\mathbb Z})n_{\mathbb Z}
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}(m+1)=m_{\mathbb Z}+1_{\mathbb Z}\ (m\to0_{\mathbb N})\bigr)\\
+&=((0_{\mathbb Z}+1_{\mathbb Z})+1_{\mathbb Z})n_{\mathbb Z}
+&&\bigl(\because\ (0_{\mathbb N})_{\mathbb Z}=0_{\mathbb Z}\bigr)\\
+&=(1_{\mathbb Z}+1_{\mathbb Z})n_{\mathbb Z}
+&&\bigl(\because\ \mathbb Z\text{ の和の単位元}\bigr)\\
+&=2_{\mathbb Z}n_{\mathbb Z}
+&&\bigl(\because\ \blkref{def_power_of_integer}\text{ の }2_{\mathbb Z}:=1_{\mathbb Z}+1_{\mathbb Z}\bigr).
+\end{aligned}`,
+      ),
+      paragraph(["これを項数と格子幅に適用する。"]),
       displayMath(
         String.raw`\begin{aligned}
 (2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}
+&=2_{\mathbb Z}((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}
+&&\bigl(\because\ (2n)_{\mathbb Z}=2_{\mathbb Z}n_{\mathbb Z}\ (n\to(M_{\mathrm{col}})_{\mathbb N})\bigr)\\
+&=2_{\mathbb Z}M_{\mathrm{col}}
+&&\bigl(\because\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr)\\
 &=2M_{\mathrm{col}}
-&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}\text{ は積を保つ},\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr)\\
+&&\bigl(\because\ \text{積の略記}\bigr),\\
 ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}
 &=(M_{\mathrm{col}})_{\mathbb R}
-&&\bigl(\because\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr)\\
+&&\bigl(\because\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=M_{\mathrm{col}}\bigr),\\
 (2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}
+&=((2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ n_{\mathbb R}:=(n_{\mathbb Z})_{\mathbb R}\bigr)\\
+&=(2_{\mathbb Z}M_{\mathrm{col}})_{\mathbb R}
+&&\bigl(\because\ (2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb Z}=2_{\mathbb Z}M_{\mathrm{col}}\bigr)\\
 &=2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}
-&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z},\iota_{\mathbb Z\to\mathbb R}\text{ は積を保つ}\bigr)\\
+&&\bigl(\because\ (2_{\mathbb Z}a)_{\mathbb R}=2_{\mathbb R}a_{\mathbb R}\ (a\to M_{\mathrm{col}})\bigr),\\
 (2M_{\mathrm{col}})_{\mathbb R}
 &=2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}
-&&\bigl(\because\ \iota_{\mathbb Z\to\mathbb R}\text{ は積を保つ}\bigr)\\
+&&\bigl(\because\ (2_{\mathbb Z}a)_{\mathbb R}=2_{\mathbb R}a_{\mathbb R}\ (a\to M_{\mathrm{col}})\bigr),\\
 ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb C}
 &=(M_{\mathrm{col}})_{\mathbb C}
-&&\bigl(\because\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}=(M_{\mathrm{col}})_{\mathbb R}\bigr)\\
+&&\bigl(\because\ ((M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}=(M_{\mathrm{col}})_{\mathbb R}\bigr),\\
 (2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb C}
 &=(2M_{\mathrm{col}})_{\mathbb C}
 &&\bigl(\because\ (2(M_{\mathrm{col}})_{\mathbb N})_{\mathbb R}=2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}=(2M_{\mathrm{col}})_{\mathbb R}\bigr).
@@ -2301,7 +2351,9 @@ S_{M_{\mathrm{col}},k}
       paragraph([
         "また、正の自然数 ",
         math(String.raw`N\in\mathbb N_{\ge1}`),
-        " については、順序を保つ包含写像により ",
+        " については、",
+        ref("inclusion_zz_to_rr_is_monotone_on_nonnegatives"),
+        " と自然数から整数への包含写像の順序保存により ",
         math(String.raw`N_{\mathbb R}\ge1_{\mathbb R}>0_{\mathbb R}`),
         " なので ",
         math(String.raw`N_{\mathbb R}\ne0_{\mathbb R}`),
@@ -2322,6 +2374,40 @@ S_{M_{\mathrm{col}},k}
         math(String.raw`1\le\mu\le (M_{\mathrm{col}})_{\mathbb N}`),
         "）と書ける。ゆえに有限和を奇数番目と偶数番目へ分けると",
       ]),
+      paragraph(["奇数番目の項の整数像と実数像を、", math(String.raw`1\le\mu\le(M_{\mathrm{col}})_{\mathbb N}`), " について計算する。"]),
+      displayMath(
+        String.raw`\begin{aligned}
+(2\mu-1)_{\mathbb Z}
+&=(2\mu-1)_{\mathbb Z}+0_{\mathbb Z}
+&&\bigl(\because\ \mathbb Z\text{ の和の単位元}\bigr)\\
+&=(2\mu-1)_{\mathbb Z}+(1_{\mathbb Z}+(-1_{\mathbb Z}))
+&&\bigl(\because\ 1_{\mathbb Z}+(-1_{\mathbb Z})=0_{\mathbb Z}\bigr)\\
+&=((2\mu-1)_{\mathbb Z}+1_{\mathbb Z})+(-1_{\mathbb Z})
+&&\bigl(\because\ \mathbb Z\text{ の和の結合律}\bigr)\\
+&=((2\mu-1)+1)_{\mathbb Z}+(-1_{\mathbb Z})
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}(n+1)=n_{\mathbb Z}+1_{\mathbb Z}\bigr)\\
+&=(2\mu)_{\mathbb Z}+(-1_{\mathbb Z})
+&&\bigl(\because\ (2\mu-1)+1=2\mu\bigr)\\
+&=2_{\mathbb Z}\mu_{\mathbb Z}+(-1_{\mathbb Z})
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}\text{ は積を保つ}\bigr)\\
+&=2_{\mathbb Z}\mu_{\mathbb Z}-1_{\mathbb Z}
+&&\bigl(\because\ \mathbb Z\text{ の差の定義}\bigr),\\
+((2\mu-1)_{\mathbb Z})_{\mathbb R}
+&=(2_{\mathbb Z}\mu_{\mathbb Z}-1_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ \text{直前の整数の鎖}\bigr)\\
+&=(2_{\mathbb Z}\mu_{\mathbb Z})_{\mathbb R}-(1_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_preserves_difference}\ (a\to2_{\mathbb Z}\mu_{\mathbb Z},\ b\to1_{\mathbb Z})\bigr)\\
+&=2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}-(1_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ (2_{\mathbb Z}a)_{\mathbb R}=2_{\mathbb R}a_{\mathbb R}\ (a\to\mu_{\mathbb Z})\bigr)\\
+&=2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}-1_{\mathbb R}
+&&\bigl(\because\ \blkref{inclusion_zz_to_rr_of_one}\bigr),\\
+((2\mu)_{\mathbb Z})_{\mathbb R}
+&=(2_{\mathbb Z}\mu_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ \iota_{\mathbb N\to\mathbb Z}\text{ は積を保つ}\bigr)\\
+&=2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}
+&&\bigl(\because\ (2_{\mathbb Z}a)_{\mathbb R}=2_{\mathbb R}a_{\mathbb R}\ (a\to\mu_{\mathbb Z})\bigr).
+\end{aligned}`,
+      ),
       displayMath(
         String.raw`\begin{aligned}
 T_{2(M_{\mathrm{col}})_{\mathbb N},k}
@@ -2333,8 +2419,11 @@ T_{2(M_{\mathrm{col}})_{\mathbb N},k}
 +\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi((2\mu)_{\mathbb Z})_{\mathbb R}k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
 &&\bigl(\because\ r\text{ の奇偶による有限和の分割}\bigr)\\
 &=\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi(2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}-1_{\mathbb R})k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
++\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi((2\mu)_{\mathbb Z})_{\mathbb R}k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
+&&\bigl(\because\ \text{直前の奇数番目の像の鎖}\bigr)\\
+&=\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi(2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}-1_{\mathbb R})k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
 +\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi(2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R})k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
-&&\bigl(\because\ (2\mu-1)+1=2\mu\text{ と、}\iota_{\mathbb N\to\mathbb Z},\iota_{\mathbb Z\to\mathbb R}\text{ が単位元・和・積を保つことから }((2\mu-1)_{\mathbb Z})_{\mathbb R}+1_{\mathbb R}=2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R}\bigr)\\
+&&\bigl(\because\ \text{直前の偶数番目の像の鎖}\bigr)\\
 &=S_{M_{\mathrm{col}},k}+\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2\pi(2_{\mathbb R}(\mu_{\mathbb Z})_{\mathbb R})k_{\mathbb R}}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
 &&\bigl(\because\ S_{M_{\mathrm{col}},k}\text{ の上の式}\bigr)\\
 &=S_{M_{\mathrm{col}},k}+\sum_{\mu=1}^{(M_{\mathrm{col}})_{\mathbb N}}\exp(i\left(\frac{2_{\mathbb R}\left(2\pi(\mu_{\mathbb Z})_{\mathbb R}k_{\mathbb R}\right)}{2_{\mathbb R}(M_{\mathrm{col}})_{\mathbb R}}\right)_{\mathbb C})
@@ -2627,6 +2716,7 @@ k
     conversion: {
       status: "added",
       notes: [
+        "2026-12-19: 包含写像の積・和・単位元・差・順序保存を使う段の根拠を明示し、2 の像と奇偶の添字の像を一行一操作の鎖に分けた。主張の式と値は変えていない。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: k ≢ 0 (mod M) の鎖と l が奇数の鎖で、左から足す 0_C を消す行（0_C + (−0_C) = −0_C と 0_C + (−(M_col)_C) = −(M_col)_C）の根拠を、complex_numbers_form_a_field の「和の単位元」（右から足す z + 0_C = z しか示していない）から complex_zero_plus_is_original に替えた。式は不変。",
         "2026-11-14（Lean の通しの証明のゴールラインの確認）: 二つの鎖で右から 0_C を掛ける行（(2M_col)_C·0_C = 0_C の 2 行、(M_col)_C·0_C = 0_C、(−1_C)·0_C = 0_C）の根拠を、complex_numbers_form_a_field（体の公理は z·0 = 0 を含まない）から complex_times_zero_is_zero（z → (2M_col)_C、(M_col)_C、−1_C）に替えた。式は不変。",
       ],
