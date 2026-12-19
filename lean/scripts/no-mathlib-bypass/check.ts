@@ -84,17 +84,18 @@ for (const [source, target] of uses) {
 
 const directByLemma = new Map<string, Map<string, Set<string>>>();
 const unresolved = new Set<string>();
+const unresolvedTags = new Set(["UNRESOLVED", "UNRESOLVED_BARE", "UNRESOLVED_PARTIAL", "UNRESOLVED_TYPE"]);
 for (const line of readFileSync(usesPath, "utf8").split("\n")) {
   if (!line) continue;
   const cols = line.split("\t");
   if (cols.length !== 4 || cols[0] !== "USES" || !decls.has(cols[1]) ||
-      !["-", "Real", "Complex", "MatrixReal", "MatrixComplex", "Other", "UNRESOLVED"].includes(cols[3])) {
+      !["-", "Real", "Complex", "MatrixReal", "MatrixComplex", "Other", ...unresolvedTags].includes(cols[3])) {
     throw new Error(`mathlib の使用の書き出しが不正: ${line}`);
   }
   const guards = labelsByLemma.get(cols[2]);
   if (!guards) continue;
-  if (cols[3] === "UNRESOLVED") {
-    unresolved.add(`${cols[1]}\t${cols[2]}`);
+  if (unresolvedTags.has(cols[3])) {
+    unresolved.add(`${cols[1]}\t${cols[2]}\t${cols[3]}`);
     continue;
   }
   if (!guards.has(cols[3])) continue;
@@ -105,49 +106,61 @@ for (const line of readFileSync(usesPath, "utf8").split("\n")) {
   directByLemma.set(cols[2], byGuard);
 }
 
-const violations = new Set<string>();
-for (const [lemma, byGuard] of labelsByLemma) for (const [guard, labels] of byGuard) {
-  const next = new Map<string, string | null>();
-  const queue = [...(directByLemma.get(lemma)?.get(guard) ?? [])];
-  for (const user of queue) next.set(user, null);
+const representative = new Map<string, string[] | null>();
+function pathToConcrete(direct: string): string[] | null {
+  if (representative.has(direct)) return representative.get(direct)!;
+  const queue = [direct];
+  const next = new Map<string, string | null>([[direct, null]]);
   for (let i = 0; i < queue.length; i++) {
-    const target = queue[i];
-    for (const parent of reverse.get(target) ?? []) {
+    const current = queue[i];
+    if (decls.get(current)) {
+      const path = [current];
+      while (next.get(path.at(-1)!) !== null) {
+        const following = next.get(path.at(-1)!);
+        if (following === undefined) throw new Error(`依存経路が途切れた: ${path.at(-1)}`);
+        path.push(following);
+      }
+      representative.set(direct, path);
+      return path;
+    }
+    for (const parent of [...(reverse.get(current) ?? [])].sort()) {
       if (next.has(parent)) continue;
-      next.set(parent, target);
+      next.set(parent, current);
       queue.push(parent);
     }
   }
-  for (const source of queue) {
-    if (!decls.get(source)) continue;
-    const path = [source];
-    let current = source;
-    while (next.get(current) !== null) {
-      const following = next.get(current);
-      if (following === undefined) throw new Error(`依存経路が途切れた: ${current}`);
-      path.push(following);
-      current = following;
-    }
-    for (const label of labels) violations.add(`${label}\t${path.join(" → ")} → ${lemma}`);
+  representative.set(direct, null);
+  return null;
+}
+
+const violations = new Set<string>();
+const bypassDirect = new Set<string>();
+for (const [lemma, byGuard] of labelsByLemma) for (const [tag, labels] of byGuard) {
+  for (const direct of directByLemma.get(lemma)?.get(tag) ?? []) {
+    const path = pathToConcrete(direct);
+    if (!path) continue;
+    bypassDirect.add(`${direct}\t${lemma}\t${tag}`);
+    for (const label of labels) violations.add(`${label}\t${lemma}\t${direct}\t${tag}\t${path.join(" → ")}`);
   }
 }
 for (const line of [...violations].sort()) console.error(`BYPASS\t${line}`);
-const reachableUnresolved = new Set<string>();
+const reachableUnresolved = new Map<string, Set<string>>();
+const bareDecls = new Set<string>();
+const reachableBareDecls = new Set<string>();
 for (const line of unresolved) {
-  const [source, lemma] = line.split("\t");
-  const queue = [source];
-  const seen = new Set(queue);
-  for (let i = 0; i < queue.length; i++) {
-    const current = queue[i];
-    if (decls.get(current)) reachableUnresolved.add(`${current}\t${lemma}`);
-    for (const parent of reverse.get(current) ?? []) {
-      if (seen.has(parent)) continue;
-      seen.add(parent);
-      queue.push(parent);
-    }
-  }
+  const [direct, lemma, reason] = line.split("\t");
+  if (reason === "UNRESOLVED_BARE") bareDecls.add(direct);
+  const path = pathToConcrete(direct);
+  if (!path) continue;
+  if (reason === "UNRESOLVED_BARE") reachableBareDecls.add(direct);
+  const key = `${lemma}\t${direct}\t${path.join(" → ")}`;
+  const reasons = reachableUnresolved.get(key) ?? new Set<string>();
+  reasons.add(reason);
+  reachableUnresolved.set(key, reasons);
 }
-for (const line of [...reachableUnresolved].sort()) console.error(`UNRESOLVED\t${line}`);
-console.error(`査定済み ${assessed.size} 件、未査定 ${unassessed.length} 件、迂回 ${violations.size} 件、型未判定 ${reachableUnresolved.size} 件`);
+for (const [key, reasons] of [...reachableUnresolved].sort(([a], [b]) => a.localeCompare(b))) {
+  console.error(`UNRESOLVED\t${key}\t${[...reasons].sort().join(",")}`);
+}
+console.error(`査定済み ${assessed.size} 件、未査定 ${unassessed.length} 件、迂回 ${violations.size} 組（直接使用 ${bypassDirect.size} 件）、型未判定 ${reachableUnresolved.size} 件（直接使用 ${reachableUnresolved.size} 件）、裸の多相補題 ${bareDecls.size} 宣言（具体版から到達 ${reachableBareDecls.size} 宣言）`);
 if (unassessed.length || violations.size || reachableUnresolved.size) process.exit(1);
 console.log("OK: 本文の証明付き主張を全て査定し、具体版から mathlib への迂回が無い");

@@ -14,7 +14,8 @@ function runCase(name: string, input: {
   noEquivalent?: string;
   declarations: string;
   external: string;
-}, expectedExit: number, expectedText: string): void {
+}, expectedExit: number, expectedText: string,
+expectedLines?: { bypass?: number; unresolved?: number }): void {
   const directory = join(temp, name);
   const content = join(directory, "content");
   mkdirSync(content, { recursive: true });
@@ -34,6 +35,12 @@ function runCase(name: string, input: {
     { encoding: "utf8" });
   assert.equal(result.status, expectedExit, `${name}: ${result.stderr}\n${result.stdout}`);
   assert.match(result.stderr + result.stdout, new RegExp(expectedText), name);
+  if (expectedLines?.bypass !== undefined) {
+    assert.equal((result.stderr.match(/^BYPASS\t/gm) ?? []).length, expectedLines.bypass, name);
+  }
+  if (expectedLines?.unresolved !== undefined) {
+    assert.equal((result.stderr.match(/^UNRESOLVED\t/gm) ?? []).length, expectedLines.unresolved, name);
+  }
 }
 
 try {
@@ -52,7 +59,30 @@ try {
       "DECL\tIsing2D.helper\tIsing2D.Test\ttheorem\t0\t\n" +
       "USES\tIsing2D.example\tIsing2D.helper\n",
     external: "USES\tIsing2D.helper\tmul_assoc\tMatrixComplex\n",
-  }, 1, "BYPASS.*Ising2D\\.example → Ising2D\\.helper → mul_assoc");
+  }, 1, "BYPASS.*Ising2D\\.example → Ising2D\\.helper");
+
+  runCase("shared-direct-use-has-one-path", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration +
+      "DECL\tIsing2D.second\tIsing2D.Test\ttheorem\t1\t\n" +
+      "DECL\tIsing2D.helper\tIsing2D.Test\ttheorem\t0\t\n" +
+      "USES\tIsing2D.example\tIsing2D.helper\n" +
+      "USES\tIsing2D.second\tIsing2D.helper\n",
+    external: "USES\tIsing2D.helper\tmul_assoc\tMatrixComplex\n",
+  }, 1, "直接使用 1 件", { bypass: 1 });
+
+  runCase("shared-unresolved-use-has-one-path", {
+    labels: ["mat_mult_associative"],
+    pairs: "mat_mult_associative\tmul_assoc\t0:MatrixComplex\n",
+    declarations: declaration +
+      "DECL\tIsing2D.second\tIsing2D.Test\ttheorem\t1\t\n" +
+      "DECL\tIsing2D.helper\tIsing2D.Test\ttheorem\t0\t\n" +
+      "USES\tIsing2D.example\tIsing2D.helper\n" +
+      "USES\tIsing2D.second\tIsing2D.helper\n",
+    external: "USES\tIsing2D.helper\tmul_assoc\tUNRESOLVED_BARE\n" +
+      "USES\tIsing2D.helper\tmul_assoc\tUNRESOLVED_TYPE\n",
+  }, 1, "裸の多相補題 1 宣言", { unresolved: 1 });
 
   runCase("unassessed", {
     labels: ["mat_mult_associative", "another_proved_claim"],

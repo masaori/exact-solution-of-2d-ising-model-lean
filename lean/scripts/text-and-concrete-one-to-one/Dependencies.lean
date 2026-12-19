@@ -176,7 +176,7 @@ partial def typedExternalUsesAux (guards : Std.HashMap Name (Option Nat))
   match e with
   | .const name _ =>
     if let some guard := guards[name]? then
-      let tag := if guard.isNone then "-" else "UNRESOLVED"
+      let tag := if guard.isNone then "-" else "UNRESOLVED_BARE"
       modify fun (seen, found) => (seen, found.insert (name, tag))
   | .app f a =>
     if let .lam _ _ b _ := f then
@@ -196,8 +196,10 @@ partial def typedExternalUsesAux (guards : Std.HashMap Name (Option Nat))
         let tag ← match guard with
           | none => pure "-"
           | some index =>
-            if index < args.size then bypassTypeTag args[index]!
-            else pure "UNRESOLVED"
+            if index < args.size then
+              let classified ← bypassTypeTag args[index]!
+              pure (if classified == "UNRESOLVED" then "UNRESOLVED_TYPE" else classified)
+            else pure "UNRESOLVED_PARTIAL"
         modify fun (seen, found) => (seen, found.insert (name, tag))
       if choicePredicateFns.contains name && args.size ≥ 2 then
         for i in [0:args.size] do
