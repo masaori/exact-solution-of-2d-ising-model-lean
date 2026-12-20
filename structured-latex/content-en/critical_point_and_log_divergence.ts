@@ -337,7 +337,7 @@ c_1^2
 &= (s_1 c_2)^2
    \quad (\because\ c_1 = s_1 c_2\ \text{(assumption)}) \\
 &= s_1^2 c_2^2
-   \quad (\because\ \text{the square of a product is the product of the squares}) \\
+   \quad (\because\ \blkref{product_of_real_powers_is_power_of_product}\text{ with }m=2\text{, used right to left}) \\
 &= s_1^2 (1 + s_2^2)
    \quad (\because\ \text{Step 0: } c_2^2 = 1 + s_2^2) \\
 &= s_1^2 + s_1^2 s_2^2
@@ -349,7 +349,7 @@ c_1^2
         String.raw`\begin{aligned}
 (s_1 s_2)^2
 &= s_1^2 s_2^2
-   \quad (\because\ \text{the square of a product is the product of the squares}) \\
+   \quad (\because\ \blkref{product_of_real_powers_is_power_of_product}\text{ with }m=2\text{, used right to left}) \\
 &= c_1^2 - s_1^2
    \quad (\because\ \text{subtracting } s_1^2 \text{ from both sides of the equality above}) \\
 &= (1 + s_1^2) - s_1^2
@@ -377,13 +377,13 @@ s_1s_2>0\ \land\ 1>0\ \land\ (s_1s_2)^2=1^2
         String.raw`\begin{aligned}
 (s_1 c_2)^2
 &= s_1^2 c_2^2
-   \quad (\because\ \text{the square of a product is the product of the squares}) \\
+   \quad (\because\ \blkref{product_of_real_powers_is_power_of_product}\text{ with }m=2\text{, used right to left}) \\
 &= s_1^2 (1 + s_2^2)
    \quad (\because\ \text{Step 0: } c_2^2 = 1 + s_2^2) \\
 &= s_1^2 + s_1^2 s_2^2
    \quad (\because\ \text{distributivity}) \\
 &= s_1^2 + (s_1 s_2)^2
-   \quad (\because\ \text{the square of a product is the product of the squares}) \\
+   \quad (\because\ \blkref{product_of_real_powers_is_power_of_product}\text{ with }m=2\text{, used left to right}) \\
 &= s_1^2 + 1
    \quad (\because\ s_1 s_2 = 1\ \text{(assumption) and } 1^2 = 1) \\
 &= c_1^2
