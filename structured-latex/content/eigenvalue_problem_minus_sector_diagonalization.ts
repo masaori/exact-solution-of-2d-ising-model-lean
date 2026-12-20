@@ -8765,6 +8765,8 @@ e(0)
 &&\bigl(\because\ \blkref{cosh_sinh_basic_properties}\ (2)\ (x \to 0)\bigr)\\
 &= 1 + 0^2
 &&\bigl(\because\ \blkref{sinh_zero}\bigr)\\
+&= 1 + 0\cdot 0
+&&\bigl(\because\ \blkref{square_of_real_number_is_product}\ (r \to 0)\bigr)\\
 &= 1 + 0
 &&\bigl(\because\ \blkref{real_zero_times_is_zero}\ (x \to 0)\bigr)\\
 &= 1
