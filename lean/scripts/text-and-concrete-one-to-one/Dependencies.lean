@@ -20,6 +20,16 @@ import Ising2D
 import Lean.Meta.Tactic.Delta
 open Lean
 
+example {m : Type*} [Fintype m] [DecidableEq m]
+    (A B : Matrix m m ℝ) (h : A * B = B * A) :
+    NormedSpace.exp A * NormedSpace.exp B = NormedSpace.exp (A + B) :=
+  Ising2D.matrix_exp_product A B h
+
+example {m : Type*} [Fintype m] [DecidableEq m]
+    (A B : Matrix m m ℂ) (h : A * B = B * A) :
+    NormedSpace.exp A * NormedSpace.exp B = NormedSpace.exp (A + B) :=
+  Ising2D.matrix_exp_product A B h
+
 def userName (n : Name) : Name := (privateToUserName? n).getD n
 
 /-- 親の名前を環境で引く。private の宣言から生まれた match の式などは、親が private の接頭辞付きの名前では
@@ -752,3 +762,5 @@ def generatedCalls (targets : Std.HashSet Name) (e : Expr) : Array (Name × Expr
         bypassFlowOut.putStrLn s!"FLOW\t{u}\t{userName d}\t{tag}"
   for (caller, child, tag) in indexTypeFlow.toList do
     bypassFlowOut.putStrLn s!"INDEX_FLOW\t{userName caller}\t{userName child}\t{tag}"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_exp_product\tReal"
+  bypassFlowOut.putStrLn "ROOT\tIsing2D.matrix_exp_product\tComplex"
