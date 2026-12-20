@@ -86,6 +86,12 @@ partial def isComplexMatrixType (e : Expr) (fuel : Nat := 12) : MetaM Bool := do
 
 def complexMatrixLawLabel? (name : Name) : Option String :=
   if name == ``Semigroup.mul_assoc then some "mat_mult_associative"
+  else if [``AddCommMagma.add_comm, ``AddCommMonoid.add_comm].contains name then
+    some "matrix_sum_is_commutative"
+  else if [``AddZeroClass.add_zero, ``AddMonoid.add_zero].contains name then
+    some "matrix_plus_zero_matrix"
+  else if [``AddZeroClass.zero_add, ``AddMonoid.zero_add].contains name then
+    some "zero_matrix_plus_matrix"
   else if [``Distrib.left_distrib, ``Semiring.left_distrib].contains name then
     some "mat_mult_distributes_over_sum_in_right_factor"
   else if [``Distrib.right_distrib, ``Semiring.right_distrib].contains name then
@@ -361,6 +367,14 @@ theorem genericAssocProjectionForNegativeTest {α : Type*} [Semigroup α] (a b c
     a * b * c = a * (b * c) :=
   (inferInstance : Semigroup α).mul_assoc a b c
 
+theorem genericAddCommProjectionForNegativeTest {α : Type*} [AddCommMagma α] (a b : α) :
+    a + b = b + a :=
+  (inferInstance : AddCommMagma α).add_comm a b
+
+theorem genericMatrixAddCommProjectionForNegativeTest {α : Type*} [AddCommMagma α]
+    (A B : Matrix (Fin 2) (Fin 2) α) : A + B = B + A :=
+  (inferInstance : AddCommMagma (Matrix (Fin 2) (Fin 2) α)).add_comm A B
+
 def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
 
 #eval show MetaM Unit from do
@@ -447,6 +461,19 @@ def ordinaryComplexAdditionForPositiveTest (z : ℂ) : ℂ := z + 0
     throwError "多相の負テストの証明が無い"
   unless (← genericFieldProjections genericAssocValue).contains (``Semigroup.mul_assoc, "Any") do
     throwError "型変数を介した結合律の射影を検出できない"
+  let some genericAddComm := env.find? ``genericAddCommProjectionForNegativeTest |
+    throwError "多相の行列和の負テストが無い"
+  let some genericAddCommValue := genericAddComm.value? (allowOpaque := true) |
+    throwError "多相の行列和の負テストの証明が無い"
+  unless (← genericFieldProjections genericAddCommValue).contains (``AddCommMagma.add_comm, "Any") do
+    throwError "型変数を介した行列和の交換律の射影を検出できない"
+  let some genericMatrixAddComm := env.find? ``genericMatrixAddCommProjectionForNegativeTest |
+    throwError "行列係数型の負テストが無い"
+  let some genericMatrixAddCommValue := genericMatrixAddComm.value? (allowOpaque := true) |
+    throwError "行列係数型の負テストの証明が無い"
+  unless (← genericFieldProjections genericMatrixAddCommValue).contains
+      (``AddCommMagma.add_comm, "Matrix") do
+    throwError "係数型を介した行列和の交換律の射影を検出できない"
   let some good := env.find? ``ordinaryComplexOperationForPositiveTest | throwError "正テストが無い"
   let some goodValue := good.value? (allowOpaque := true) | throwError "正テストの証明が無い"
   unless (← complexFieldAxioms goodValue).isEmpty do

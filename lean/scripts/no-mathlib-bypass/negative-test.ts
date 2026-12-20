@@ -58,7 +58,7 @@ try {
   const genericProjection =
     "GENERIC\tIsing2D.genericHelper\tmat_mult_associative\tSemigroup.mul_assoc\tMatrixComplex\n";
   for (const [name, flow, exit, message] of [
-    ["generic-projection-complex-matrix", "MatrixComplex", 1, "BYPASS\\tmat_mult_associative"],
+    ["generic-projection-complex-matrix", "MatrixComplex", 1, "UNRESOLVED\\tSemigroup\\.mul_assoc"],
     ["generic-projection-real", "MatrixReal", 0, "OK: 本文の証明付き主張"],
     ["generic-projection-unknown", "UNKNOWN", 1, "UNRESOLVED\\tSemigroup\\.mul_assoc"],
   ] as const) {
@@ -69,6 +69,25 @@ try {
       external: "",
       typeFlow: `FLOW\tIsing2D.example\tIsing2D.genericHelper\t${flow}\n`,
       generic: genericProjection,
+    }, exit, message);
+  }
+  for (const [name, desired, flow, exit, message] of [
+    ["generic-matrix-addition-complex", "MatrixComplex", "MatrixComplex", 1,
+      "UNRESOLVED\\tAddCommMagma\\.add_comm"],
+    ["generic-matrix-addition-real", "MatrixComplex", "MatrixReal", 0,
+      "OK: 本文の証明付き主張"],
+    ["generic-coefficient-addition-complex", "Complex", "Complex", 1,
+      "UNRESOLVED\\tAddCommMagma\\.add_comm"],
+    ["generic-coefficient-addition-real", "Complex", "Real", 0,
+      "OK: 本文の証明付き主張"],
+  ] as const) {
+    runCase(name, {
+      labels: ["matrix_sum_is_commutative"],
+      pairs: "matrix_sum_is_commutative\tadd_comm\t0:MatrixComplex\n",
+      declarations: genericProjectionDeclarations,
+      external: "",
+      typeFlow: `FLOW\tIsing2D.example\tIsing2D.genericHelper\t${flow}\n`,
+      generic: `GENERIC\tIsing2D.genericHelper\tmatrix_sum_is_commutative\tAddCommMagma.add_comm\t${desired}\n`,
     }, exit, message);
   }
   const sqrtPairs = readFileSync(table, "utf8").split("\n").filter((line) =>
