@@ -54,13 +54,14 @@ theorem star_two_mul_sqrtM (M : ℕ) : star (2 * sqrtM M) = 2 * sqrtM M :=
 
 /-- 人手 `check_number_operator_is_hermitian` (3) の準備 (f): `\overline{β} = β`
 （前置きの `β = 1_ℂ/u`、`u := 2_ℂ s`。`def_check_fermi` の `Y̌_μ` の係数の読みで、Lean の `checkQ` の定義。人手の 8 行に、略記の読み替えの 2 段を挟む）。
-引数 `hM` は `u ∈ ℂ^×`（`checkU_ne_zero`、人手の `diagonalization_check_P_D` Step 1）に要り、
+引数 `hM` は `u ∈ ℂ^×`（`def_check_P_mu` の分母、`checkU_ne_zero`）に要り、
 `complex_conjugate_of_inverse`（`w → u`）がそれを仮定に取るからである。 -/
 theorem star_checkQ (hM : M ≠ 0) : star (checkQ M) = checkQ M :=
   calc star (checkQ M)
       = star (1 / (2 * sqrtM M)) := rfl
                                       -- 1 行目: 前置きの `β = 1_ℂ/u`（Lean の `checkQ` の定義）
-    _ = star (1 * (2 * sqrtM M)⁻¹) := by rw [complex_div_eq_mul_inv 1 _ (checkU_ne_zero hM)]
+    _ = star (1 * (2 * sqrtM M)⁻¹) := by
+        rw [complex_div_eq_mul_inv 1 _ (checkU_ne_zero hM)]
                                       -- 2 行目: `def_complex_quotient`（`z → 1_ℂ`, `w → u`）
     _ = star 1 * star (2 * sqrtM M)⁻¹ := complex_conjugate_of_product_eq _ _
                                       -- 3 行目: `complex_conjugate_of_product`（`z → 1_ℂ`, `w → u^{-1}`）
@@ -75,7 +76,8 @@ theorem star_checkQ (hM : M ≠ 0) : star (checkQ M) = checkQ M :=
                                       -- 5 行目: `complex_conjugate_of_inverse`（`w → u`）
     _ = 1 * (2 * sqrtM M)⁻¹ := by rw [star_two_mul_sqrtM]
                                       -- 6 行目: 準備 (b)
-    _ = 1 / (2 * sqrtM M) := (complex_div_eq_mul_inv 1 _ (checkU_ne_zero hM)).symm
+    _ = 1 / (2 * sqrtM M) :=
+      (complex_div_eq_mul_inv 1 _ (checkU_ne_zero hM)).symm
                                       -- 7 行目: `def_complex_quotient`（`z → 1_ℂ`, `w → u`）を右辺から左辺へ
     _ = checkQ M := rfl
                                       -- 8 行目: 前置きの `β = 1_ℂ/u` を右辺から左辺へ
@@ -107,7 +109,8 @@ theorem star_gamma2_neg_thetaTilde (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
         rw [gamma2_thetaTilde_conj K hM μ]
                                       -- 2 行目: `periodicity_of_check_fermi` (2) の `γ_2(θ̃_ν) = γ_2(-θ̃_μ)` を右辺から左辺へ
                                       -- （1 行目の `b_μ` の定義は `rfl`）
-    _ = 1 * star (gamma2 K (thetaTilde M ((M : ℤ) + 1 - μ))) := (one_mul _).symm
+    _ = 1 * star (gamma2 K (thetaTilde M ((M : ℤ) + 1 - μ))) :=
+      (complex_numbers_form_a_field_one_mul _).symm
                                       -- 3 行目: `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
     _ = ((-1) * (-1)) * star (gamma2 K (thetaTilde M ((M : ℤ) + 1 - μ))) := by
         rw [show ((-1 : ℂ) * (-1)) = 1 by
@@ -115,7 +118,8 @@ theorem star_gamma2_neg_thetaTilde (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
           exact complex_minus_one_mul_minus_one]
                                       -- Lean の `(-1 : ℂ)` は `-(1_ℂ)` で、`multiply_by_minus_one`（`z → 1_ℂ`）と積の単位元で `(-1)_ℂ` へ読み替える
                                       -- 4 行目: `minus_one_times_minus_one_is_one_in_cc` を右辺から左辺へ
-    _ = (-1) * ((-1) * star (gamma2 K (thetaTilde M ((M : ℤ) + 1 - μ)))) := mul_assoc _ _ _
+    _ = (-1) * ((-1) * star (gamma2 K (thetaTilde M ((M : ℤ) + 1 - μ)))) :=
+      complex_numbers_form_a_field_mul_assoc _ _ _
                                       -- 5 行目: `complex_numbers_form_a_field` の積の結合律
     _ = (-1) * (-star (gamma2 K (thetaTilde M ((M : ℤ) + 1 - μ)))) :=
         congrArg ((-1) * ·) (neg_one_mul _)
@@ -139,11 +143,14 @@ theorem star_checkD (K : IsingConst) (hM : M ≠ 0) (μ : ℤ) :
                                       -- 3 行目: 準備 (b)
     _ = (2 * sqrtM M) * ((-1) * gamma2 K (thetaTilde M μ)) := by rw [star_gamma2_neg_thetaTilde K hM μ]
                                       -- 4 行目: 上の `\overline{b_μ}` の鎖
-    _ = ((2 * sqrtM M) * (-1)) * gamma2 K (thetaTilde M μ) := (mul_assoc _ _ _).symm
+    _ = ((2 * sqrtM M) * (-1)) * gamma2 K (thetaTilde M μ) :=
+      (complex_numbers_form_a_field_mul_assoc _ _ _).symm
                                       -- 5 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
-    _ = ((-1) * (2 * sqrtM M)) * gamma2 K (thetaTilde M μ) := by rw [mul_comm (2 * sqrtM M) (-1)]
+    _ = ((-1) * (2 * sqrtM M)) * gamma2 K (thetaTilde M μ) := by
+      rw [complex_numbers_form_a_field_mul_comm (2 * sqrtM M) (-1)]
                                       -- 6 行目: `complex_numbers_form_a_field` の積の可換律
-    _ = (-1) * ((2 * sqrtM M) * gamma2 K (thetaTilde M μ)) := mul_assoc _ _ _
+    _ = (-1) * ((2 * sqrtM M) * gamma2 K (thetaTilde M μ)) :=
+      complex_numbers_form_a_field_mul_assoc _ _ _
                                       -- 7 行目: `complex_numbers_form_a_field` の積の結合律
     _ = (-1) * (2 * sqrtM M * gamma2 K (-thetaTilde M ((M : ℤ) + 1 - μ))) := by
         rw [gamma2_neg_thetaTilde_conj K hM μ]
@@ -171,17 +178,26 @@ theorem check_hermitian_prep_neg_one_ne_zero : (-1 : ℂ) ≠ 0 := by
 
 /-- 人手 `check_number_operator_is_hermitian` (3) の準備 (d) の第一の鎖: `t((-1_ℂ)d^{-1}) = 1_ℂ`（`t := (-1_ℂ)d`、`d ∈ ℂ^×`。人手の 9 行）。 -/
 theorem check_hermitian_prep_neg_one_mul_inv {d : ℂ} (hd : d ≠ 0) :
-    ((-1) * d) * ((-1) * d⁻¹) = 1 :=
+    ((-1) * d) * ((-1) * d⁻¹) = 1 := by
+  obtain ⟨w, hw, hUnique⟩ := multiplicative_group_of_cc.2.2.2.1 d hd
+  have hwEq : w = d⁻¹ :=
+    (hUnique d⁻¹ ⟨inv_ne_zero hd, complex_mul_inv_cancel d hd,
+      complex_inv_mul_cancel d hd⟩).symm
+  have hGroupInv : d * d⁻¹ = 1 := by rw [← hwEq]; exact hw.2.1
   calc ((-1) * d) * ((-1) * d⁻¹)
-      = (-1) * (d * ((-1) * d⁻¹)) := mul_assoc _ _ _
+      = (-1) * (d * ((-1) * d⁻¹)) := complex_numbers_form_a_field_mul_assoc _ _ _
                                       -- 2 行目: `complex_numbers_form_a_field` の積の結合律（1 行目の `t` の定義は `rfl`）
-    _ = (-1) * ((d * (-1)) * d⁻¹) := by rw [← mul_assoc d (-1) d⁻¹]
+    _ = (-1) * ((d * (-1)) * d⁻¹) := by
+      rw [← complex_numbers_form_a_field_mul_assoc d (-1) d⁻¹]
                                       -- 3 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
-    _ = (-1) * (((-1) * d) * d⁻¹) := by rw [mul_comm d (-1)]
+    _ = (-1) * (((-1) * d) * d⁻¹) := by
+      rw [complex_numbers_form_a_field_mul_comm d (-1)]
                                       -- 4 行目: `complex_numbers_form_a_field` の積の可換律
-    _ = (-1) * ((-1) * (d * d⁻¹)) := by rw [mul_assoc (-1) d d⁻¹]
+    _ = (-1) * ((-1) * (d * d⁻¹)) := by
+      rw [complex_numbers_form_a_field_mul_assoc (-1) d d⁻¹]
                                       -- 5 行目: `complex_numbers_form_a_field` の積の結合律
-    _ = ((-1) * (-1)) * (d * d⁻¹) := (mul_assoc _ _ _).symm
+    _ = ((-1) * (-1)) * (d * d⁻¹) :=
+      (complex_numbers_form_a_field_mul_assoc _ _ _).symm
                                       -- 6 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
     _ = 1 * (d * d⁻¹) := by
         rw [show ((-1 : ℂ) * (-1)) = 1 by
@@ -189,30 +205,41 @@ theorem check_hermitian_prep_neg_one_mul_inv {d : ℂ} (hd : d ≠ 0) :
           exact complex_minus_one_mul_minus_one]
                                       -- Lean の `(-1 : ℂ)` は `-(1_ℂ)` で、`multiply_by_minus_one`（`z → 1_ℂ`）と積の単位元で `(-1)_ℂ` へ読み替える
                                       -- 7 行目: `minus_one_times_minus_one_is_one_in_cc`
-    _ = 1 * 1 := by rw [complex_mul_inv_cancel d hd]
+    _ = 1 * 1 := by rw [hGroupInv]
                                       -- 8 行目: `multiplicative_group_of_cc` の逆元（`d ∈ ℂ^×`）
-    _ = 1 := one_mul 1                -- 9 行目: `complex_numbers_form_a_field` の積の単位元
+    _ = 1 := complex_numbers_form_a_field_one_mul 1
+                                      -- 9 行目: `complex_numbers_form_a_field` の積の単位元
 
 /-- 人手 `check_number_operator_is_hermitian` (3) の準備 (d): `((-1_ℂ)d)^{-1} = (-1_ℂ)d^{-1}`（`d ∈ ℂ^×`。人手の第二の鎖 5 行）。 -/
 theorem check_hermitian_prep_inv_neg_one_mul {d : ℂ} (hd : d ≠ 0) :
     ((-1) * d)⁻¹ = (-1) * d⁻¹ := by
-  have ht : (-1) * d ≠ 0 := mul_ne_zero check_hermitian_prep_neg_one_ne_zero hd
+  have ht : (-1) * d ≠ 0 :=
+    multiplicative_group_of_cc.1 (-1) d check_hermitian_prep_neg_one_ne_zero hd
                                       -- `t = (-1_ℂ)d ∈ ℂ^×`（`multiplicative_group_of_cc` の群の積）
+  obtain ⟨w, hw, hUnique⟩ := multiplicative_group_of_cc.2.2.2.1 ((-1) * d) ht
+  have hwEq : w = ((-1) * d)⁻¹ :=
+    (hUnique _ ⟨inv_ne_zero ht, complex_mul_inv_cancel _ ht,
+      complex_inv_mul_cancel _ ht⟩).symm
+  have hGroupInv : ((-1) * d)⁻¹ * ((-1) * d) = 1 := by
+    rw [← hwEq]
+    exact hw.2.2
   calc ((-1) * d)⁻¹
-      = ((-1) * d)⁻¹ * 1 := (mul_one _).symm
+      = ((-1) * d)⁻¹ * 1 := (complex_numbers_form_a_field_mul_one _).symm
                                       -- 1 行目: `complex_numbers_form_a_field` の積の単位元を右辺から左辺へ
     _ = ((-1) * d)⁻¹ * (((-1) * d) * ((-1) * d⁻¹)) := by rw [check_hermitian_prep_neg_one_mul_inv hd]
                                       -- 2 行目: 第一の鎖を右辺から左辺へ
-    _ = (((-1) * d)⁻¹ * ((-1) * d)) * ((-1) * d⁻¹) := (mul_assoc _ _ _).symm
+    _ = (((-1) * d)⁻¹ * ((-1) * d)) * ((-1) * d⁻¹) :=
+      (complex_numbers_form_a_field_mul_assoc _ _ _).symm
                                       -- 3 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
-    _ = 1 * ((-1) * d⁻¹) := by rw [complex_inv_mul_cancel _ ht]
+    _ = 1 * ((-1) * d⁻¹) := by rw [hGroupInv]
                                       -- 4 行目: `multiplicative_group_of_cc` の逆元（`t ∈ ℂ^×`）
-    _ = (-1) * d⁻¹ := one_mul _       -- 5 行目: `complex_numbers_form_a_field` の積の単位元
+    _ = (-1) * d⁻¹ := complex_numbers_form_a_field_one_mul _
+                                      -- 5 行目: `complex_numbers_form_a_field` の積の単位元
 
 /-- **人手 `check_number_operator_is_hermitian` (3) の `\overline{α_μ} = -α_ν`**（人手の主鎖 13 行）。
 `α_μ` は Lean の `checkP K M μ = -(r_ℂ)/(2 √M γ_2(-θ̃_μ))`（`def_check_fermi` の読みの `(-(r_ℂ))/d_μ`）、
 `-α_ν` の `α_ν` は `checkP K M ν`（`ν := M+1-μ`）で、分子の `r_ν` は `checkR_conj` で `r_μ` に等しい。
-引数が `IsingParam`（結合定数が正）なのは、`d_μ, d_ν ∈ ℂ^×`（人手の `diagonalization_check_P_D` Step 1。`u ≠ 0` は `checkU_ne_zero`、
+引数が `IsingParam`（結合定数が正）なのは、`d_μ, d_ν ∈ ℂ^×`（人手の `def_check_P_mu` の分母。`u ≠ 0` は `checkU_ne_zero`、
 `γ_2(-θ̃) = -\overline{γ_2(θ̃)} ≠ 0` は `gamma2_neg_thetaTilde_eq` と `gamma2_thetaTilde_ne_zero`）に `γ_2(θ̃) ≠ 0` が要り、
 それが結合定数の正値性を使うからである。 -/
 theorem star_checkP (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
@@ -220,10 +247,10 @@ theorem star_checkP (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
   set r : ℂ := ((checkR P.const M μ : ℝ) : ℂ) with hr
   set dμ : ℂ := 2 * sqrtM M * gamma2 P.const (-thetaTilde M μ) with hdμ
   set dν : ℂ := 2 * sqrtM M * gamma2 P.const (-thetaTilde M ((M : ℤ) + 1 - μ)) with hdν
-  -- `d = u b ∈ ℂ^×`（`diagonalization_check_P_D` の Step 1。`u ≠ 0` と、`b = γ_2(-θ̃) = -\overline{γ_2(θ̃)}`
+  -- `d = u b ∈ ℂ^×`（`def_check_P_mu` の分母。`u ≠ 0` と、`b = γ_2(-θ̃) = -\overline{γ_2(θ̃)}`
   -- （`relation_of_gamma_2_theta_tilde` (1)）が `γ_2(θ̃) ≠ 0`（`gamma_2_theta_tilde_nonzero`）から `0` でないこと）
   have hd0 : ∀ ν : ℤ, (2 : ℂ) * sqrtM M * gamma2 P.const (-thetaTilde M ν) ≠ 0 := fun ν =>
-    mul_ne_zero (checkU_ne_zero hM) (by
+    multiplicative_group_of_cc.1 _ _ (checkU_ne_zero hM) (by
       rw [gamma2_neg_thetaTilde_eq]
       exact neg_ne_zero.mpr (star_ne_zero.mpr (gamma2_thetaTilde_ne_zero P hM ν)))
   have hdμ0 : dμ ≠ 0 := hd0 μ
@@ -245,11 +272,14 @@ theorem star_checkP (P : IsingParam) (hM : M ≠ 0) (μ : ℤ) :
                                       -- 6 行目: 準備 (c)
     _ = (-r) * ((-1) * dν⁻¹) := by rw [check_hermitian_prep_inv_neg_one_mul hdν0]
                                       -- 7 行目: 準備 (d)
-    _ = ((-r) * (-1)) * dν⁻¹ := (mul_assoc _ _ _).symm
+    _ = ((-r) * (-1)) * dν⁻¹ :=
+      (complex_numbers_form_a_field_mul_assoc _ _ _).symm
                                       -- 8 行目: `complex_numbers_form_a_field` の積の結合律を右辺から左辺へ
-    _ = ((-1) * (-r)) * dν⁻¹ := by rw [mul_comm (-r) (-1)]
+    _ = ((-1) * (-r)) * dν⁻¹ := by
+      rw [complex_numbers_form_a_field_mul_comm (-r) (-1)]
                                       -- 9 行目: `complex_numbers_form_a_field` の積の可換律
-    _ = (-1) * ((-r) * dν⁻¹) := mul_assoc _ _ _
+    _ = (-1) * ((-r) * dν⁻¹) :=
+      complex_numbers_form_a_field_mul_assoc _ _ _
                                       -- 10 行目: `complex_numbers_form_a_field` の積の結合律
     _ = (-1) * ((-r) / dν) := by rw [complex_div_eq_mul_inv _ _ hdν0]
                                       -- 11 行目: `def_complex_quotient`（`z → -(r_ℂ)`, `w → d_ν`）を右辺から左辺へ

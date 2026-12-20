@@ -31,6 +31,7 @@ import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimR
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealQuotient
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionRealStrictOrder
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.DefinitionSqrtOfNonnegativeReal
+import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimSqrtOfPositiveRealIsPositive
 import Ising2D.ThermodynamicLimit.ColumnLimitAndClosedForm.TheoremOnsagerUnconditional
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimPiIsPositive
 import Ising2D.MathematicalTools.TrigonometricEstimatesFiniteSumsAndIntegrals.ClaimRealAbsoluteValueBoundsTriangleAndProduct
@@ -219,6 +220,19 @@ noncomputable def Tint (κ : ℝ) : ℝ :=
   ∫ θ in (0:ℝ)..Real.pi,
     Real.sinh κ ^ 2 * (1 + 2 * Sfun θ κ) / (8 * Qfun θ κ * Real.sqrt (Qfun θ κ))
 
+/-- 人手証明 Step 3 の `r := √S > 0`。`r ≥ 0` と `r² = S > 0` から `r ≠ 0` を示す。 -/
+private theorem sqrt_Sfun_pos (θ : ℝ) {κ : ℝ} (hκ : κ ≠ 0) :
+    0 < Real.sqrt (Sfun θ κ) := by
+  have hS : 0 < Sfun θ κ := Sfun_pos_of_ne_zero θ hκ
+  have hrnonneg : 0 ≤ Real.sqrt (Sfun θ κ) := (real_sqrt_nonneg_and_sq _ hS.le).1
+  have hrsq : Real.sqrt (Sfun θ κ) ^ 2 = Sfun θ κ :=
+    (real_sqrt_nonneg_and_sq _ hS.le).2
+  have hrne : Real.sqrt (Sfun θ κ) ≠ 0 := by
+    intro hrzero
+    have hSzero : Sfun θ κ = 0 := by simpa [hrzero] using hrsq.symm
+    exact (ne_of_gt hS) hSzero
+  exact lt_of_le_of_ne hrnonneg (Ne.symm hrne)
+
 theorem continuous_Jintegrand {κ : ℝ} (hκ : κ ≠ 0) :
     Continuous fun θ : ℝ => (Real.sqrt (Qfun θ κ))⁻¹ := by
   refine (continuous_sqrtQfun_fixed κ).inv₀ ?_
@@ -228,7 +242,7 @@ theorem continuous_Iintegrand {κ : ℝ} (hκ : κ ≠ 0) :
     Continuous fun θ : ℝ => (Real.sqrt (Sfun θ κ))⁻¹ := by
   refine ((continuous_Sfun_fixed κ).sqrt).inv₀ ?_
   intro θ
-  exact ne_of_gt (Real.sqrt_pos.2 (Sfun_pos_of_ne_zero θ hκ))
+  exact ne_of_gt (sqrt_Sfun_pos θ hκ)
 
 theorem continuous_Tintegrand {κ : ℝ} (hκ : κ ≠ 0) :
     Continuous fun θ : ℝ =>
@@ -282,7 +296,7 @@ theorem inv_sqrt_diff_S_Q {θ κ : ℝ} (hκ : κ ≠ 0) :
   have hS : 0 < Sfun θ κ := Sfun_pos_of_ne_zero θ hκ
   set a : ℝ := Real.sqrt (Sfun θ κ) with ha
   set v : ℝ := Real.sqrt (1 + Sfun θ κ) with hv
-  have hapos : 0 < a := Real.sqrt_pos.2 hS
+  have hapos : 0 < a := by simpa only [ha] using sqrt_Sfun_pos θ hκ
   have hasq : a ^ 2 = Sfun θ κ := (real_sqrt_nonneg_and_sq _ hS.le).2  -- `definition_of_sqrt_r_positive` の `r^2 = S`
   have hvsq : v ^ 2 = 1 + Sfun θ κ := (real_sqrt_nonneg_and_sq _ (by linarith)).2  -- `definition_of_sqrt_r_positive` の `t^2 = 1 + S`
   have hv1 : 1 ≤ v := by
@@ -351,7 +365,7 @@ theorem coshgamma_div_sinhgamma_cube_le {θ κ : ℝ} (hκ : κ ≠ 0) :
   have hS : 0 < Sfun θ κ := Sfun_pos_of_ne_zero θ hκ
   set a : ℝ := Real.sqrt (Sfun θ κ) with ha
   set v : ℝ := Real.sqrt (1 + Sfun θ κ) with hv
-  have hapos : 0 < a := Real.sqrt_pos.2 hS
+  have hapos : 0 < a := by simpa only [ha] using sqrt_Sfun_pos θ hκ
   have hasq : a ^ 2 = Sfun θ κ := (real_sqrt_nonneg_and_sq _ hS.le).2  -- `definition_of_sqrt_r_positive` の `r^2 = S`
   have hvsq : v ^ 2 = 1 + Sfun θ κ := (real_sqrt_nonneg_and_sq _ (by linarith)).2  -- `definition_of_sqrt_r_positive` の `t^2 = 1 + S`
   have hv1 : 1 ≤ v := by
@@ -372,8 +386,8 @@ theorem coshgamma_div_sinhgamma_cube_le {θ κ : ℝ} (hκ : κ ≠ 0) :
 theorem inv_pow_three_half_mono {w S : ℝ} (hw : 0 < w) (hle : w ≤ S) :
     1 / (4 * S * Real.sqrt S) ≤ 1 / (4 * w * Real.sqrt w) := by
   have hS : 0 < S := lt_of_lt_of_le hw hle
-  have hsw : 0 < Real.sqrt w := Real.sqrt_pos.2 hw
-  have hsS : 0 < Real.sqrt S := Real.sqrt_pos.2 hS
+  have hsw : 0 < Real.sqrt w := sqrt_of_positive_real_is_positive w hw
+  have hsS : 0 < Real.sqrt S := sqrt_of_positive_real_is_positive S hS
   have hsle : Real.sqrt w ≤ Real.sqrt S := Real.sqrt_le_sqrt hle
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith [hsle, hsw, hw, hle]
@@ -397,7 +411,7 @@ theorem Tint_le {κ : ℝ} (hκ : 0 < κ) :
     · intro θ
       have h1 : (0:ℝ) < Real.sinh (κ / 2) ^ 2 + c0 ^ 2 * θ ^ 2 / 4 := by positivity
       have h2 : 0 < Real.sqrt (Real.sinh (κ / 2) ^ 2 + c0 ^ 2 * θ ^ 2 / 4) :=
-        Real.sqrt_pos.2 h1
+        sqrt_of_positive_real_is_positive _ h1
       positivity
   constructor
   · refine intervalIntegral.integral_nonneg hpi.le ?_

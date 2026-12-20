@@ -23,6 +23,7 @@
 -/
 import Ising2D.EigenvalueProblem.EigenvectorOfMaxEigenvalue.CheckFermiInput
 import Ising2D.EigenvalueProblem.DiagonalizationAndExponentialForm.ClaimConjugateIndex
+import Ising2D.EigenvalueProblem.ReductionToATheta.DefinitionThetaGamma
 
 namespace Ising2D
 
@@ -33,11 +34,56 @@ variable {M : ℕ}
 /-- 位相因子の複素共役: `\overline{e^{-2πik/M}} = e^{2πik/M}`。 -/
 theorem expPhase_conj (M : ℕ) (k : ℤ) :
     star (expPhase M k) = expPhase M (-k) := by
-  rw [expPhase, expPhase, ← starRingEnd_apply, ← Complex.exp_conj]
-  congr 1
-  simp only [map_div₀, map_neg, map_mul, map_ofNat, Complex.conj_I, Complex.conj_ofReal,
-    map_intCast, map_natCast, Int.cast_neg]
-  ring
+  let x : ℝ := 2 * Real.pi * (k : ℝ) / (M : ℝ)
+  have hphase : expPhase M k = Complex.exp ((-Complex.I) * (x : ℂ)) := by
+    unfold expPhase x
+    congr 1
+    push_cast
+    ring
+  have hphaseNeg : expPhase M (-k) = Complex.exp (Complex.I * (x : ℂ)) := by
+    unfold expPhase x
+    congr 1
+    push_cast
+    ring
+  calc
+    star (expPhase M k)
+        = star (Complex.exp ((-Complex.I) * (x : ℂ))) := by rw [hphase]
+    _ = star (Complex.exp (-(Complex.I * (x : ℂ)))) := by
+      rw [neg_I_mul_eq_neg_of_I_mul]
+    _ = star (((Real.cos x : ℝ) : ℂ) - Complex.I * ((Real.sin x : ℝ) : ℂ)) := by
+      rw [exp_neg_I_mul_real_eq_cos_sub_I_mul_sin]
+    _ = star ((Real.cos x : ℝ) : ℂ) - star (Complex.I * ((Real.sin x : ℝ) : ℂ)) := by
+      rw [complex_conjugate_of_difference_eq]
+    _ = star ((Real.cos x : ℝ) : ℂ) - star Complex.I * star ((Real.sin x : ℝ) : ℂ) := by
+      rw [complex_conjugate_of_product_eq]
+    _ = ((Real.cos x : ℝ) : ℂ) - star Complex.I * ((Real.sin x : ℝ) : ℂ) := by
+      rw [complex_conjugate_of_real_inclusion (Real.cos x),
+        complex_conjugate_of_real_inclusion (Real.sin x)]
+    _ = ((Real.cos x : ℝ) : ℂ) - (-Complex.I) * ((Real.sin x : ℝ) : ℂ) := by
+      rw [conj_I_eq_neg_I]
+    _ = ((Real.cos x : ℝ) : ℂ) + Complex.I * ((Real.sin x : ℝ) : ℂ) := by
+      let z : ℂ := Complex.I * ((Real.sin x : ℝ) : ℂ)
+      have h₁ : -z + -(-z) = 0 := complex_numbers_form_a_field_add_neg (-z)
+      have h₂ : -z + z = 0 :=
+        (complex_numbers_form_a_field_add_comm (-z) z).trans
+          (complex_numbers_form_a_field_add_neg z)
+      have hneg : -(-z) = z := add_left_cancel (h₁.trans h₂.symm)
+      calc
+        ((Real.cos x : ℝ) : ℂ) - (-Complex.I) * ((Real.sin x : ℝ) : ℂ)
+            = ((Real.cos x : ℝ) : ℂ) + -((-Complex.I) * ((Real.sin x : ℝ) : ℂ)) :=
+              complex_sub_eq_add_neg _ _
+        _ = ((Real.cos x : ℝ) : ℂ) + -(-z) := by rw [neg_I_mul_eq_neg_of_I_mul]
+        _ = ((Real.cos x : ℝ) : ℂ) + z := by rw [hneg]
+    _ = Complex.exp (Complex.I * (x : ℂ)) := by
+      symm
+      calc
+        Complex.exp (Complex.I * (x : ℂ))
+            = Complex.exp ((x : ℂ) * Complex.I) := by rw [complex_numbers_form_a_field_mul_comm Complex.I]
+        _ = ((Real.cos x : ℝ) : ℂ) + ((Real.sin x : ℝ) : ℂ) * Complex.I := by
+          rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
+        _ = ((Real.cos x : ℝ) : ℂ) + Complex.I * ((Real.sin x : ℝ) : ℂ) := by
+          rw [complex_numbers_form_a_field_mul_comm _ Complex.I]
+    _ = expPhase M (-k) := hphaseNeg.symm
 
 theorem checkPhase_conj_star (hM : M ≠ 0) (k μ : ℤ) :
     star (checkPhase M k μ) = checkPhase M k ((M : ℤ) + 1 - μ) := by
