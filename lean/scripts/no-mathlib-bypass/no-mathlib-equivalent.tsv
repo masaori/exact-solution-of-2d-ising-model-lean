@@ -1,4 +1,5 @@
 # 本文の証明付き主張のラベル<TAB>対応する mathlib 補題が無いと査定した根拠
+sqrt_of_square_plus_one_is_positive	本文は y²+1≥0 と √(y²+1)>0 をともに証明する。Real.sqrt_pos は任意の正の実数の平方根が正であることだけを与え、y²+1>0 は示さないため、同じ内容を単独で与える mathlib 補題は無い。
 onsager_exact_solution	本文の結論は Ising 分配関数の二重極限を特定の γ 積分に等置する。mathlib の Ising・Onsager 定理の検索に該当がなく、一般の極限・積分定理の変数への代入だけでは分配関数の値を固定できない。
 onsager_free_energy_expression	本文の結論は定義済み Λ の対数の極限を γ 積分と 2 sinh(2K₂) の対数の和に同定する。mathlib にこの Λ・γ の関係を結論とする定理はなく、一般の Riemann 和の定理だけでは係数と対数項を定めない。
 partition_function_four_term_formula	本文の結論は Ising 分配関数を二つの運動量族の cosh・sinh 有限積四項で表す。mathlib に Ising・Onsager 定理の該当がなく、一般の和・トレースの定理はこの四項とその符号を単独では定めない。
