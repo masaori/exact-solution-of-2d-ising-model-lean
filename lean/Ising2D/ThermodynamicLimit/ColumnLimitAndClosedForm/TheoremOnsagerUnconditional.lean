@@ -159,12 +159,6 @@ theorem physicalSymTransferC_mulVec_eq_VPlus_mulVec (P : IsingParam) (hM2 : 2 �
 def numberedVector {N n : ℕ} (σ : Fin n → Conf N) (v : Conf N → ℂ) : Matrix (Fin n) (Fin 1) ℂ :=
   Matrix.of fun i _ => v (σ i)
 
-/-- 本文にブロックの無い補助（運ぶ段）: 語の上の和を番号で読むと、番号で読んだ 1 列の行列の語の上の和である。 -/
-theorem numberedVector_sum {N n r : ℕ} (σ : Fin n → Conf N) (v : (Fin (r + 1) → Fin 2) → Conf N → ℂ) :
-    numberedVector σ (∑ ε, v ε) = ∑ ε, numberedVector σ (v ε) :=
-  Matrix.ext fun i k => by
-    simp only [numberedVector, Matrix.of_apply, Matrix.sum_apply, Finset.sum_apply]
-
 /-- `{0,1}^{r+1}` の上の複素数の和 `binaryWordComplexSum` は、語の上の `Finset.sum` に等しい（Lean だけの読み替え。人手の証明の行ではない。
 `binaryWordMatrixSum_eq_sum` の複素数の版）。 -/
 theorem binaryWordComplexSum_eq_sum :
@@ -185,10 +179,25 @@ theorem binaryWordComplexSum_eq_sum :
       _ = ∑ ε : Fin (r + 2) → Fin 2, z ε :=
           Fintype.sum_equiv ((Equiv.prodComm _ _).trans (Fin.snocEquiv (fun _ => Fin 2))) _ _ (fun _ => rfl)
 
+/-- 本文にブロックの無い補助（運ぶ段）: 語の上の数ベクトルの和を番号で読むと、一列行列の二進語の和になる。 -/
+theorem numberedVector_sum {N n r : ℕ} (σ : Fin n → Conf N)
+    (v : (Fin (r + 1) → Fin 2) → Conf N → ℂ) :
+    numberedVector σ (∑ ε, v ε) =
+      binaryWordMatrixSum r (fun ε => numberedVector σ (v ε)) :=
+  Matrix.ext fun i k => by
+    calc
+      numberedVector σ (∑ ε, v ε) i k = ∑ ε, v ε (σ i) := by
+        simp only [numberedVector, Matrix.of_apply, Finset.sum_apply]
+      _ = binaryWordComplexSum r (fun ε => v ε (σ i)) :=
+        (binaryWordComplexSum_eq_sum r _).symm
+      _ = binaryWordMatrixSum r (fun ε => numberedVector σ (v ε)) i k :=
+        by simpa only [numberedVector, Matrix.of_apply] using
+          (binaryWordMatrixSum_apply r (fun ε => numberedVector σ (v ε)) i k).symm
+
 /-- 人手 `c_plus_equals_Lambda_half_integer` Step 1 の「`sum_over_binary_words_entrywise` より `u_k = Σ_ε (w_ε)_k`、
 `(V^{(+)}u)_k = Σ_ε (Λ̌_ε)_ℂ (w_ε)_k`」の段: 語 `ε ∈ {0,1}^{M̌}` で添字付けた数ベクトルの和の第 `I` 成分は、成分の和である。
 数ベクトルを番号で読んだ `Fin n` 行 1 列の行列にし（`numberedVector`）、語の上の `Finset.sum` を `binaryWordMatrixSum` へ付け替えて
-（`numberedVector_sum`・`binaryWordMatrixSum_eq_sum`。運ぶ段）、具体版 `binaryWordMatrixSum_apply`（`m → 2^{M_col}`、`n → 1`、`k → 1`）を引く。 -/
+（`numberedVector_sum`。運ぶ段）、具体版 `binaryWordMatrixSum_apply`（`m → 2^{M_col}`、`n → 1`、`k → 1`）を引く。 -/
 theorem sum_binaryWords_vector_apply {N r : ℕ} (v : (Fin (r + 1) → Fin 2) → Conf N → ℂ) (I : Conf N) :
     (∑ ε, v ε) I = ∑ ε, v ε I := by
   obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering N
@@ -198,12 +207,32 @@ theorem sum_binaryWords_vector_apply {N r : ℕ} (v : (Fin (r + 1) → Fin 2) �
   calc (∑ ε, v ε) (σ i)
       = numberedVector σ (∑ ε, v ε) i 0 := rfl
     _ = binaryWordMatrixSum r (fun ε => numberedVector σ (v ε)) i 0 := by
-        rw [numberedVector_sum, binaryWordMatrixSum_eq_sum]
+        rw [numberedVector_sum]
                                       -- 運ぶ段（人手の行は無い）: 番号で読み、同じ和の二つの表し方を付け替える
     _ = binaryWordComplexSum r (fun ε => numberedVector σ (v ε) i 0) := binaryWordMatrixSum_apply r _ i 0
                                       -- `sum_over_binary_words_entrywise`
     _ = ∑ ε, v ε (σ i) := binaryWordComplexSum_eq_sum r _
                                       -- 運ぶ段（人手の行は無い）: 同じ和の二つの表し方を付け替える
+
+/-- `sum_over_binary_words_entrywise` を、クロネッカー番号で読んだ行列から `TensorPow` の成分へ戻す。 -/
+private theorem binaryWordMatrixSum_tensorPow_apply_for_cplus {M : ℕ} (r : ℕ)
+    (X : (Fin (r + 1) → Fin 2) → TensorPow M) (i j : Conf M) :
+    (binaryWordMatrixSum_tensorPow r X) i j =
+      binaryWordComplexSum r (fun ε => X ε i j) := by
+  obtain ⟨n, σ, hord, hσ⟩ := exists_inverse_of_kronecker_numbering M
+  obtain ⟨a, ha⟩ := hord i
+  obtain ⟨b, hb⟩ := hord j
+  have hai : σ a = i := kronecker_numbering_injective _ _ (by rw [hσ, ha])
+  have hbj : σ b = j := kronecker_numbering_injective _ _ (by rw [hσ, hb])
+  rw [← hai, ← hbj]
+  calc
+    (binaryWordMatrixSum_tensorPow r X) (σ a) (σ b)
+        = numberedMatrix σ (binaryWordMatrixSum_tensorPow r X) a b := rfl
+    _ = binaryWordMatrixSum r (fun ε => numberedMatrix σ (X ε)) a b := by
+          rw [numberedMatrix_binaryWordMatrixSum]
+    _ = binaryWordComplexSum r (fun ε => numberedMatrix σ (X ε) a b) :=
+          binaryWordMatrixSum_apply r _ a b
+    _ = binaryWordComplexSum r (fun ε => X ε (σ a) (σ b)) := rfl
 
 /-- `sum_binaryWords_vector_apply` を、Lean の `Qproj` の添字（`𝓜̌` の部分集合 `T`）の上の和で述べたもの。
 語から部分集合への全単射 `CheckFermi.wordFinset` で添字を付け替える（運ぶ段。人手の行は無い）。 -/
@@ -254,7 +283,14 @@ private theorem binaryWordMatrixSum_mulVec_for_cplus {M : ℕ} (r : ℕ)
           (fun ε => X ε * constantColumnsForWordSum v)) i default :=
       congrArg (fun A : TensorPow M => A i default) h
     _ = ∑ ε, (X ε * constantColumnsForWordSum v) i default := by
-      rw [binaryWordMatrixSum_tensorPow_eq_sum, Matrix.sum_apply]
+      calc
+        (binaryWordMatrixSum_tensorPow r
+          (fun ε => X ε * constantColumnsForWordSum v)) i default
+            = binaryWordComplexSum r
+                (fun ε => (X ε * constantColumnsForWordSum v) i default) :=
+                  binaryWordMatrixSum_tensorPow_apply_for_cplus r _ i default
+        _ = ∑ ε, (X ε * constantColumnsForWordSum v) i default :=
+          binaryWordComplexSum_eq_sum r _
     _ = ∑ ε, (X ε *ᵥ v) i :=
       Finset.sum_congr rfl fun ε _ => productColumnForWordSum (X ε) v i
     _ = (∑ ε, X ε *ᵥ v) i := (Finset.sum_apply ..).symm
@@ -267,8 +303,16 @@ private theorem mul_binaryWordVectorSum_tensorPow {M : ℕ} (r : ℕ)
       (fun ε => constantColumnsForWordSum (v ε)) =
       constantColumnsForWordSum (∑ ε, v ε) := by
     ext i j
-    simp only [binaryWordMatrixSum_tensorPow_eq_sum, Matrix.sum_apply,
-      constantColumnsForWordSum, Finset.sum_apply]
+    calc
+      (binaryWordMatrixSum_tensorPow r
+        (fun ε => constantColumnsForWordSum (v ε))) i j
+          = binaryWordComplexSum r (fun ε => v ε i) := by
+              simpa only [constantColumnsForWordSum] using
+                binaryWordMatrixSum_tensorPow_apply_for_cplus r
+                  (fun ε => constantColumnsForWordSum (v ε)) i j
+      _ = ∑ ε, v ε i := binaryWordComplexSum_eq_sum r _
+      _ = (constantColumnsForWordSum (∑ ε, v ε)) i j := by
+            exact (sum_binaryWords_vector_apply v i).symm
   have h := mul_binaryWordMatrixSum_tensorPow r A
     (fun ε => constantColumnsForWordSum (v ε))
   funext i
@@ -282,7 +326,14 @@ private theorem mul_binaryWordVectorSum_tensorPow {M : ℕ} (r : ℕ)
           (fun ε => A * constantColumnsForWordSum (v ε))) i default :=
       congrArg (fun B : TensorPow M => B i default) h
     _ = ∑ ε, (A * constantColumnsForWordSum (v ε)) i default := by
-      rw [binaryWordMatrixSum_tensorPow_eq_sum, Matrix.sum_apply]
+      calc
+        (binaryWordMatrixSum_tensorPow r
+          (fun ε => A * constantColumnsForWordSum (v ε))) i default
+            = binaryWordComplexSum r
+                (fun ε => (A * constantColumnsForWordSum (v ε)) i default) :=
+                  binaryWordMatrixSum_tensorPow_apply_for_cplus r _ i default
+        _ = ∑ ε, (A * constantColumnsForWordSum (v ε)) i default :=
+          binaryWordComplexSum_eq_sum r _
     _ = ∑ ε, (A *ᵥ v ε) i :=
       Finset.sum_congr rfl fun ε _ => productColumnForWordSum A (v ε) i
     _ = (∑ ε, A *ᵥ v ε) i := (Finset.sum_apply ..).symm
