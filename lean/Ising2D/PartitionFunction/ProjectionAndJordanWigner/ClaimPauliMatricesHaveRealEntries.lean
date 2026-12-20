@@ -22,7 +22,7 @@
 
 - 人手の `r_ℂ = ι_{ℝ→ℂ}(r)`（`inclusion_rr_to_cc`）は Lean の `(r : ℂ)` である。人手の `0_ℂ = ι(0)`・`1_ℂ = ι(1)`・`-1_ℂ = ι(-1)` の略記は、
   Lean では mathlib の `Complex.ofReal_zero`・`Complex.ofReal_one`・`Complex.ofReal_neg` で読む。
-- 人手の `multiply_by_minus_one`（`-z := (-1_ℂ)·z`）は mathlib の `neg_one_mul`、`complex_numbers_form_a_field` の積の可換律・単位元は `mul_comm`・`mul_one` で読む。
+- 人手の `multiply_by_minus_one`（`-z := (-1_ℂ)·z`）と `complex_numbers_form_a_field` の積の可換律・単位元はそれぞれの具体版で読む。
   `complex_times_zero_is_zero` は具体版 `complex_times_zero_is_zero` を使う。`def_matrix_scalar_multiple` の段は、成分ごとに `(c • A) p q = c * A p q` が定義から成り立つことを
   `fin_cases` で 4 成分について確かめる。
 - 人手が場合ごとに書く `r`（`p = q` なら `1`、`p ≠ q` なら `0` など）は、実の行列 `!![1, 0; 0, 1]` などの `(p, q)` 成分としてまとめて取る。
@@ -31,6 +31,8 @@
 -/
 import Ising2D.PartitionFunction.ProjectionAndJordanWigner.DefinitionTransferMatrixSymbols
 import Ising2D.MathematicalTools.KroneckerProductAndMultiFactorBasis.DefinitionMatrixWithRealEntries
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.DefinitionComplexNegationAndDifference
+import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexNumbersFormAField
 import Ising2D.MathematicalTools.SetNotationAndComplexCartesianArithmetic.ClaimComplexTimesZeroIsZero
 
 namespace Ising2D
@@ -98,11 +100,11 @@ theorem pauliY_eq_I_smul_pauliYReal : pauliY = Complex.I • pauliYReal :=
   calc pauliY
       = !![0, -Complex.I; Complex.I, 0] := rfl                         -- `def_pauli_matrices` の `σ^y`
     _ = !![0, (-1) * Complex.I; Complex.I, 0] := by
-        rw [neg_one_mul]                                               -- `multiply_by_minus_one`（`z → i`）
+        simpa using (complex_neg_eq_ofReal_neg_one_mul Complex.I)       -- `multiply_by_minus_one`（`z → i`）
     _ = !![0, Complex.I * (-1); Complex.I, 0] := by
-        rw [mul_comm (-1 : ℂ) Complex.I]                               -- 積の可換律（`complex_numbers_form_a_field`）
+        rw [complex_numbers_form_a_field_mul_comm (-1) Complex.I]       -- 積の可換律（`complex_numbers_form_a_field`）
     _ = !![0, Complex.I * (-1); Complex.I * 1, 0] := by
-        rw [mul_one]                                                   -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
+        rw [complex_numbers_form_a_field_mul_one Complex.I]            -- `1_ℂ` は積の単位元（`complex_numbers_form_a_field`）
     _ = !![Complex.I * 0, Complex.I * (-1); Complex.I * 1, Complex.I * 0] := by
         rw [complex_times_zero_is_zero Complex.I]                      -- `complex_times_zero_is_zero`（`z → i`）を `(1,1)` 成分と `(2,2)` 成分へ同時に適用
     _ = Complex.I • !![(0 : ℂ), -1; 1, 0] := by
